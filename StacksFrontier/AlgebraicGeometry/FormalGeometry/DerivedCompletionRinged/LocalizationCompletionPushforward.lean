@@ -39,7 +39,7 @@ adjoint to the derived direct image `Rj_*` of the localization morphism of ringe
 * [Stacks Project, Tag 0A0F](https://stacks.math.columbia.edu/tag/0A0F)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_overIdeal
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_overIdeal
 
 @[expose] public noncomputable section
 
@@ -89,19 +89,19 @@ namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   (I : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
 
 /-- Every map into a derived-complete object factors through the completion map. -/
-theorem exists_comp_derivedCompletionUnit_eq
-    [(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_comp_derivedCompletionUnit_eq
+    [(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).IsRightAdjoint]
     {M N : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))}
-    (hN : IsDerivedComplete.{u, u, u, u} X I N) (f : M ⟶ N) :
-    ∃ g : (derivedCompletion X I).obj M ⟶ N, (derivedCompletionUnit X I).app M ≫ g = f :=
-  ⟨(ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} X I)).map
-      (((derivedCompletionAdjunction X I).homEquiv M ⟨N, hN⟩).symm f),
-    ((derivedCompletionAdjunction X I).homEquiv_unit _ _ _).symm.trans
+    (hN : Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I N) (f : M ⟶ N) :
+    ∃ g : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj M ⟶ N, (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I).app M ≫ g = f :=
+  ⟨(ObjectProperty.ι (Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I)).map
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdjunction X I).homEquiv M ⟨N, hN⟩).symm f),
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdjunction X I).homEquiv_unit _ _ _).symm.trans
       (Equiv.apply_symm_apply _ _)⟩
 
 variable [I.toSheafOfModules.IsFiniteType] (U : X.C)
@@ -120,62 +120,62 @@ sheaf of ideals of finite type, `U` an object of `𝒞` and `j` the localization
   `ℐ|_U` to objects derived complete along `ℐ`, so there is a unique map
   `b : K^∧ ⟶ Rj_*((K|_U)^∧)` compatible with the completion maps, and the adjoint of `b` under
   `(-)|_U ⊣ Rj_*` is the inverse of the map `a` of `derivedCompletion_restrict`"]
-theorem derivedCompletion_restrict_secondMap :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedCompletion_restrict_secondMap :
     (∀ E : DerivedCategory
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O))),
-      IsDerivedComplete.{u, u, u, u} (X.over U) (overIdeal I U) E →
-        IsDerivedComplete.{u, u, u, u} X I ((localizationDerivedPushforward X U).obj E)) ∧
+      Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U) E →
+        Stacks.AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} X I ((Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U).obj E)) ∧
     (∀ K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))),
-      ∃! b : (derivedCompletion X I).obj K ⟶ (localizationDerivedPushforward X U).obj
-          ((derivedCompletion (X.over U) (overIdeal I U)).obj
+      ∃! b : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj K ⟶ (Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U).obj
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)).obj
             ((SheafOfModules.overFunctor.{u}
               ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).mapDerivedCategory.obj K)),
-        (derivedCompletionUnit X I).app K ≫ b =
-          (overFunctorDerivedAdjunction X U).unit.app K ≫
-            (localizationDerivedPushforward X U).map
-              ((derivedCompletionUnit (X.over U) (overIdeal I U)).app
+        (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I).app K ≫ b =
+          (Stacks.AlgebraicGeometry.RingedSite.overFunctorDerivedAdjunction X U).unit.app K ≫
+            (Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U).map
+              ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)).app
                 ((SheafOfModules.overFunctor.{u}
                   ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).mapDerivedCategory.obj K))) ∧
     (∀ (K : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-      (b : (derivedCompletion X I).obj K ⟶ (localizationDerivedPushforward X U).obj
-          ((derivedCompletion (X.over U) (overIdeal I U)).obj
+      (b : (Stacks.AlgebraicGeometry.RingedSite.derivedCompletion X I).obj K ⟶ (Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U).obj
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletion (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)).obj
             ((SheafOfModules.overFunctor.{u}
               ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).mapDerivedCategory.obj K))),
-      (derivedCompletionUnit X I).app K ≫ b =
-          (overFunctorDerivedAdjunction X U).unit.app K ≫
-            (localizationDerivedPushforward X U).map
-              ((derivedCompletionUnit (X.over U) (overIdeal I U)).app
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I).app K ≫ b =
+          (Stacks.AlgebraicGeometry.RingedSite.overFunctorDerivedAdjunction X U).unit.app K ≫
+            (Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward X U).map
+              ((Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)).app
                 ((SheafOfModules.overFunctor.{u}
                   ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).mapDerivedCategory.obj K)) →
-        ((overFunctorDerivedAdjunction X U).homEquiv _ _).symm b ≫
-            (derivedCompletionRestrictComparison X I U (overIdeal I U) (fun _ _ hg ↦ hg)).app K =
+        ((Stacks.AlgebraicGeometry.RingedSite.overFunctorDerivedAdjunction X U).homEquiv _ _).symm b ≫
+            (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionRestrictComparison X I U (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U) (fun _ _ hg ↦ hg)).app K =
           𝟙 _ ∧
-        (derivedCompletionRestrictComparison X I U (overIdeal I U) (fun _ _ hg ↦ hg)).app K ≫
-            ((overFunctorDerivedAdjunction X U).homEquiv _ _).symm b = 𝟙 _) := by
-  have hc := fun K => localizationDerivedPushforward_isDerivedComplete X I U _
-    (isDerivedComplete_derivedCompletion_obj (X.over U) (overIdeal I U) K)
-  refine ⟨fun E hE => localizationDerivedPushforward_isDerivedComplete X I U _ hE,
+        (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionRestrictComparison X I U (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U) (fun _ _ hg ↦ hg)).app K ≫
+            ((Stacks.AlgebraicGeometry.RingedSite.overFunctorDerivedAdjunction X U).homEquiv _ _).symm b = 𝟙 _) := by
+  have hc := fun K => Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward_isDerivedComplete X I U _
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedCompletion_obj (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U) K)
+  refine ⟨fun E hE => Stacks.AlgebraicGeometry.RingedSite.localizationDerivedPushforward_isDerivedComplete X I U _ hE,
     fun K => ?_, fun K b hb => ⟨?_, ?_⟩⟩
-  · obtain ⟨b, hb⟩ := exists_comp_derivedCompletionUnit_eq X I (hc _) _
-    exact ⟨b, hb, fun b' hb' => hom_ext_derivedCompletionUnit X I (hc _) (hb'.trans hb.symm)⟩
+  · obtain ⟨b, hb⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_comp_derivedCompletionUnit_eq X I (hc _) _
+    exact ⟨b, hb, fun b' hb' => Stacks.AlgebraicGeometry.RingedSite.hom_ext_derivedCompletionUnit X I (hc _) (hb'.trans hb.symm)⟩
   · exact Stacks.Algebraization.ReflectiveAdjunction.homEquiv_symm_comp_a_eq_id
-      (overFunctorDerivedAdjunction X U) (derivedCompletionUnit X I)
-      (derivedCompletionUnit (X.over U) (overIdeal I U))
-      (isDerivedComplete_derivedCompletion_obj (X.over U) (overIdeal I U))
-      (fun hN _ _ h => hom_ext_derivedCompletionUnit (X.over U) (overIdeal I U) hN h)
-      (fun K => (derivedCompletionRestrictComparison X I U (overIdeal I U)
+      (Stacks.AlgebraicGeometry.RingedSite.overFunctorDerivedAdjunction X U) (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U))
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedCompletion_obj (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U))
+      (fun hN _ _ h => Stacks.AlgebraicGeometry.RingedSite.hom_ext_derivedCompletionUnit (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U) hN h)
+      (fun K => (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionRestrictComparison X I U (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
         (fun _ _ hg ↦ hg)).app K)
-      (isIso_derivedCompletionRestrictComparison_overIdeal_app X I U)
-      (derivedCompletionUnit_comp_derivedCompletionRestrictComparison X I U (overIdeal I U)
+      (Stacks.AlgebraicGeometry.RingedSite.isIso_derivedCompletionRestrictComparison_overIdeal_app X I U)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit_comp_derivedCompletionRestrictComparison X I U (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
         (fun _ _ hg ↦ hg)) K b hb
   · exact Stacks.Algebraization.ReflectiveAdjunction.a_comp_homEquiv_symm_eq_id
-      (overFunctorDerivedAdjunction X U) (derivedCompletionUnit X I)
-      (derivedCompletionUnit (X.over U) (overIdeal I U))
-      (isDerivedComplete_derivedCompletion_obj (X.over U) (overIdeal I U))
-      (fun hN _ _ h => hom_ext_derivedCompletionUnit (X.over U) (overIdeal I U) hN h)
-      (fun K => (derivedCompletionRestrictComparison X I U (overIdeal I U)
+      (Stacks.AlgebraicGeometry.RingedSite.overFunctorDerivedAdjunction X U) (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit X I)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U))
+      (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedCompletion_obj (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U))
+      (fun hN _ _ h => Stacks.AlgebraicGeometry.RingedSite.hom_ext_derivedCompletionUnit (X.over U) (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U) hN h)
+      (fun K => (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionRestrictComparison X I U (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
         (fun _ _ hg ↦ hg)).app K)
-      (derivedCompletionUnit_comp_derivedCompletionRestrictComparison X I U (overIdeal I U)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit_comp_derivedCompletionRestrictComparison X I U (Stacks.AlgebraicGeometry.RingedSite.overIdeal I U)
         (fun _ _ hg ↦ hg)) K b hb
 
 end AlgebraicGeometry.RingedSite

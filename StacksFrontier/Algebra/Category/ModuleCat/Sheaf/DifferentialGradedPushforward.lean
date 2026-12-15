@@ -109,13 +109,15 @@ the universe `m` because `SheafOfModules.pushforward` preserves it.
 * [Stacks Project, Tag 0FRF](https://stacks.math.columbia.edu/tag/0FRF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a m v u a' m' v' u' v₀ u₀ z
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -174,7 +176,7 @@ variable {D : Type u₀} [Category.{v₀} D] {K : GrothendieckTopology D} {S : S
 /-- The map on sections induced by a morphism of sheaves of modules is compatible with integer
 scalar multiplication of morphisms. -/
 theorem homSections_zsmul {S T : SheafOfModules.{m} R} (k : ℤ) (f : S ⟶ T) (U : Cᵒᵖ)
-    (x : S.val.obj U) : homSections (k • f) U x = k • homSections f U x := by
+    (x : S.val.obj U) : Root.SheafOfModules.homSections (k • f) U x = k • Root.SheafOfModules.homSections f U x := by
   have hv : (k • f).val = k • f.val := by
     change (SheafOfModules.forget R).map (k • f) = _
     rw [Functor.map_zsmul]
@@ -337,7 +339,7 @@ noncomputable def semilinearHomEquiv (φ : DifferentialGradedAlgebra.SemilinearH
             exact (θ.comm_d i V x).symm }
       map_mul := fun n i V x b => θ.map_mul n i V x b }
   invFun h :=
-    { app := fun i V => homSections (h.toHomologicalComplex.f i) V
+    { app := fun i V => Root.SheafOfModules.homSections (h.toHomologicalComplex.f i) V
       map_smul := fun i V s x => (h.toHomologicalComplex.f i).val.app V |>.hom.map_smul s x
       naturality := fun i {V W} k x =>
         PresheafOfModules.naturality_apply (h.toHomologicalComplex.f i).val k x
@@ -382,13 +384,13 @@ noncomputable def precompCochain (θ : SemilinearHom φ P Q) {n : ℤ}
     Cochain P.complex (pushforwardObj φ M).complex n :=
   Cochain.mk fun p q h =>
     semilinearSheafHom (σ := σ)
-      (fun V => (homSections (z.v p q h) (u.op.obj V)).comp (θ.app p V))
+      (fun V => (Root.SheafOfModules.homSections (z.v p q h) (u.op.obj V)).comp (θ.app p V))
       (fun V s x => by
-        change homSections (z.v p q h) (u.op.obj V) (θ.app p V (s • x)) = _
+        change Root.SheafOfModules.homSections (z.v p q h) (u.op.obj V) (θ.app p V (s • x)) = _
         rw [θ.map_smul]
         exact homSections_smul _ _ _ _)
       (fun V W k x => by
-        change homSections (z.v p q h) (u.op.obj W)
+        change Root.SheafOfModules.homSections (z.v p q h) (u.op.obj W)
           (θ.app p W ((P.complex.X p).val.map k x)) = _
         rw [θ.naturality]
         exact (homSections_naturality (z.v p q h) (u.op.map k) (θ.app p V x)).symm)
@@ -463,6 +465,7 @@ end DifferentialGradedModule
 end SheafOfModules
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open AlgebraicGeometry CochainComplex.HomComplex
 
@@ -530,3 +533,4 @@ end GradedPullbackData
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

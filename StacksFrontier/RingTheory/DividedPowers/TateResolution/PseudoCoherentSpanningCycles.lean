@@ -47,11 +47,13 @@ spanning property at the lower stages, so the two are established by a single in
 * [Stacks Project, Tag 0BZ9](https://stacks.math.columbia.edu/tag/0BZ9)
 -/
 
+namespace Stacks
 open StacksDraft.PseudoCoherence
 
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v
 
@@ -234,3 +236,4 @@ end Stage
 end DividedPowers.TateResolution
 
 end
+end Stacks

@@ -64,18 +64,20 @@ exactly the restriction of the extended section along the unit of that adjunctio
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section FiberPoints
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)] (s : GeometricPoint Y.obj)
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (s : GeometricPoint Y.obj)
 
 /-- A point of the geometric fibre of `j ≫ f` gives a point of the geometric fibre of `f`, by
 composing with the open immersion. -/
@@ -88,7 +90,7 @@ public def openFiberPoint (x : GeometricFiberPoint B (j ≫ f) s) : GeometricFib
 public theorem openFiberPoint_injective : Function.Injective (openFiberPoint B j f s) :=
   fun _ _ h => Subtype.ext ((cancel_mono (B.inclusion.map j)).1 (congrArg Subtype.val h))
 
-omit [IsOpenImmersion (B.inclusion.map j)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] in
 /-- The geometric point of `X` underlying the image of a point of the geometric fibre of `j ≫ f`
 is the image of the geometric point of `X'` underlying it. -/
 public theorem openFiberPoint_toGeometricPoint (x : GeometricFiberPoint B (j ≫ f) s) :
@@ -101,7 +103,7 @@ end FiberPoints
 section Lifts
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)] (s : GeometricPoint Y.obj)
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] (s : GeometricPoint Y.obj)
 
 /-- The induced open immersion of étale base changes is a morphism over `X`, so it carries the
 structure morphism of `X'_V` composed with `j` to the structure morphism of `X_V`. -/
@@ -215,7 +217,7 @@ end Germ
 section Generator
 
 variable (B : BigEtaleSite.{u}) {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Y.obj)
 
@@ -298,7 +300,7 @@ of the geometric fibre of `j ≫ f`: the germ of the extended section at the ima
 germ of the original section, read through the identification of the two stalks. -/
 @[stacks 0F6S "part (1), stalk compatibility on a generator, summand in the open"]
 public theorem fiberStalkComponent_covarianceSectionMap
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (u : (geometricPointFiber B Y.obj Y.property s).obj V)
     (E : FiniteSupport B (j ≫ f) V)
@@ -367,9 +369,9 @@ public theorem exists_openFiberPoint_of_mem_image (V : SmallEtale B Y.obj Y.prop
       Set.range (openBaseChangeHom B j f V).base := by
     rintro _ ⟨z, rfl⟩
     rwa [Subsingleton.elim z default]
-  set g := IsOpenImmersion.lift (openBaseChangeHom B j f V) (fiberPointLift B f s V u y) hr
+  set g := AlgebraicGeometry.IsOpenImmersion.lift (openBaseChangeHom B j f V) (fiberPointLift B f s V u y) hr
   have hfac : g ≫ openBaseChangeHom B j f V = fiberPointLift B f s V u y :=
-    IsOpenImmersion.lift_fac _ _ hr
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hr
   have hfst : g ≫ B.inclusion.map (pullback.fst V.obj.hom (j ≫ f)) = u.val :=
     calc g ≫ B.inclusion.map (pullback.fst V.obj.hom (j ≫ f))
         = g ≫ (openBaseChangeHom B j f V ≫
@@ -437,7 +439,7 @@ variable (B : BigEtaleSite.{u})
 a pointed étale neighbourhood of `t`, as a map into the stalk of the finite-support direct
 image. -/
 public def finiteSupportStalkGenerator {S T : B.Scheme} (g : S ⟶ T)
-    [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
     (G : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v})
     (t : GeometricPoint T.obj)
     (U : (geometricPointFiber B T.obj T.property t).Elements) (E : FiniteSupport B g U.obj) :
@@ -453,7 +455,7 @@ public def finiteSupportStalkGenerator {S T : B.Scheme} (g : S ⟶ T)
 /-- The germ of a supported section is the colimit generator of the finite-support direct image
 followed by the canonical map into the stalk. -/
 public theorem finiteSupportStalkGenerator_def {S T : B.Scheme} (g : S ⟶ T)
-    [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
     (G : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v})
     (t : GeometricPoint T.obj)
     (U : (geometricPointFiber B T.obj T.property t).Elements) (E : FiniteSupport B g U.obj) :
@@ -467,7 +469,7 @@ public theorem finiteSupportStalkGenerator_def {S T : B.Scheme} (g : S ⟶ T)
 /-- **Stacks 0F6P** on a generator: the stalk decomposition sends the germ of a supported section
 to the family of its germs over the geometric fibre. -/
 public theorem finiteSupportStalkGenerator_comp_stalkIso {S T : B.Scheme} (g : S ⟶ T)
-    [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
     (G : Sheaf (SmallEtale.topology B S.obj S.property) AddCommGrpCat.{max (u + 1) v})
     (t : GeometricPoint T.obj) (V : SmallEtale B T.obj T.property)
     (w : (geometricPointFiber B T.obj T.property t).obj V) (E : FiniteSupport B g V) :
@@ -480,8 +482,8 @@ public theorem finiteSupportStalkGenerator_comp_stalkIso {S T : B.Scheme} (g : S
       (Functor.elementsMk (geometricPointFiber B T.obj T.property t) V w) E)
 
 variable {X' X Y : B.Scheme} (j : X' ⟶ X) (f : X ⟶ Y)
-  [IsOpenImmersion (B.inclusion.map j)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (s : GeometricPoint Y.obj)
 
@@ -619,3 +621,4 @@ end Stalk
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

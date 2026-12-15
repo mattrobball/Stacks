@@ -66,15 +66,17 @@ is the structure sheaf of `Z` itself rather than a pushforward of it to `X`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X : AlgebraicSpaces B S hS}
 
 /-- **The chosen lift into a base-changed chart projects to the chosen lift.** -/
@@ -125,7 +127,7 @@ theorem length_chartLocalRing_baseChange (i : Z ⟶ X) (hi : IsClosedImmersion B
     (ha : ((BigFppfOver.toScheme B S hS).map (hi.rep.snd A.chart.obj.hom)).base
       (chartPoint B S hS Z.obj
         ((SmallEtaleNeighborhood.baseChange B S hS i hi.rep z).obj A)) = a)
-    (U : (chartScheme A.chart).Opens) (hU : IsAffineOpen U) (hmem : a ∈ U) :
+    (U : (chartScheme A.chart).Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hmem : a ∈ U) :
     letI : AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map (hi.rep.snd A.chart.obj.hom)) :=
       hi.property_snd A.chart.obj.hom
@@ -150,3 +152,4 @@ theorem length_chartLocalRing_baseChange (i : Z ⟶ X) (hi : IsClosedImmersion B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

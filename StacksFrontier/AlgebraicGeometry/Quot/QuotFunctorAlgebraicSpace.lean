@@ -74,15 +74,17 @@ source's proof (Stacks 09TT, 04SZ, 0DP6, 09DS, 05UM, 09TP and 08K6).
 * [Stacks Project, Tag 0DP6](https://stacks.math.columbia.edu/tag/0DP6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Shrinking a presheaf with small sets of sections -/
 
@@ -134,7 +136,7 @@ an étale chart of `F`.
 
 This is what carries local finite presentation of the morphism to the base from one model of a
 presheaf to another. -/
-theorem holdsOnEveryEtaleChart_of_isoSource (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_of_isoSource (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F F' G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ F') {f : F ⟶ G} {f' : F' ⟶ G}
     (hcomp : e.hom ≫ f' = f) (h : HoldsOnEveryEtaleChart B S hS P f) :
     HoldsOnEveryEtaleChart B S hS P f' := by
@@ -235,3 +237,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

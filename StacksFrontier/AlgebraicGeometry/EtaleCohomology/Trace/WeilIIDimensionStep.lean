@@ -27,7 +27,7 @@ one over `κ(y)` bounds the weights of `Hʳ_c(U_y, G)` by `w + r`, and through t
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -37,10 +37,10 @@ namespace Stacks.EtaleCohomology
 structure of `κ(x)`. -/
 theorem fromSpecResidueField_comp_eq_specMap_algebraMap {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (x : X) :
-    letI : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+    letI : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
     X.fromSpecResidueField x ≫ f =
       Spec.map (CommRingCat.ofHom (algebraMap k (X.residueField x))) := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have h := (fromSpecResidueField_comp_eq_iff f (X.residueField x) x
     (𝟙 (X.residueField x))).2 (by rw [Category.comp_id]; rfl)
   rw [Spec.map_id] at h
@@ -49,20 +49,20 @@ theorem fromSpecResidueField_comp_eq_specMap_algebraMap {k : Type u} [Field k] {
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- Pointwise mixedness only depends on the structure morphism. -/
-theorem LAdicSheaf.IsPointwiseMixedOfWeightLE.congr {X : B.Scheme} [IsNoetherian X.obj]
+theorem LAdicSheaf.IsPointwiseMixedOfWeightLE.congr {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
     {k : Type u} [Field k] [Finite k] {f f' : X.obj ⟶ Spec (.of k)} [LocallyOfFiniteType f]
     [LocallyOfFiniteType f'] (h : f = f') {F : LAdicSheaf B X ℓ} {q : ℕ} {ι : ℚ_[ℓ] →+* ℂ}
     {w : ℤ} (hF : LAdicSheaf.IsPointwiseMixedOfWeightLE B X ℓ f F q ι w) :
@@ -82,9 +82,9 @@ theorem LAdicSheaf.isPointwiseMixedOfWeightLE_higherDirectImage
     (hS1 : LAdicSheaf.WeightBoundInDimension B ℓ 1)
     {k : Type u} [Field k] [Fintype k] {p q : ℕ} [Fact p.Prime] [CharP k p]
     (hcard : Fintype.card k = p ^ q) (hℓ : ℓ ≠ p) (ι : ℚ_[ℓ] →+* ℂ)
-    {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+    {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
     [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+    [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
     (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
     (hdim : ∀ y : W.obj, topologicalKrullDim ↥((B.inclusion.map g).base ⁻¹' ({y} : Set W.obj)) ≤
       (1 : WithBot ℕ∞))
@@ -96,7 +96,7 @@ theorem LAdicSheaf.isPointwiseMixedOfWeightLE_higherDirectImage
   -- the residue field at `y`, a finite extension of degree `d` of `k`
   have : Finite (W.obj.residueField y.val) := finite_residueField fW y.val y.property
   let : Fintype (W.obj.residueField y.val) := Fintype.ofFinite _
-  let : Algebra k (W.obj.residueField y.val) := (fieldToResidue fW y.val).hom.toAlgebra
+  let : Algebra k (W.obj.residueField y.val) := (AlgebraicGeometry.fieldToResidue fW y.val).hom.toAlgebra
   have : CharP (W.obj.residueField y.val) p :=
     charP_of_injective_algebraMap (algebraMap k (W.obj.residueField y.val)).injective p
   have hcardκ : Fintype.card (W.obj.residueField y.val) =
@@ -104,10 +104,10 @@ theorem LAdicSheaf.isPointwiseMixedOfWeightLE_higherDirectImage
     rw [Module.card_eq_pow_finrank (K := k), hcard, pow_mul]
   -- the fibre `U_y` over `κ(y)`
   have hSpec : B.Contains (Spec (W.obj.residueField y.val)) :=
-    Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit
+    AlgebraicGeometry.Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit
       (W.obj.fromSpecResidueField y.val) W.property
   have hB : B.Contains ((B.inclusion.map g).fiber y.val) :=
-    Scheme.size_pullback_lt _ _ U.property hSpec
+    AlgebraicGeometry.Scheme.size_pullback_lt _ _ U.property hSpec
   have : IsClosedImmersion ((B.inclusion.obj W).fromSpecResidueField y.val) :=
     isClosed_singleton_iff_isClosedImmersion.mp y.property
   have : IsClosedImmersion ((B.inclusion.map g).fiberι y.val) :=
@@ -118,11 +118,11 @@ theorem LAdicSheaf.isPointwiseMixedOfWeightLE_higherDirectImage
     inferInstanceAs (QuasiCompact (pullback.snd _ _))
   have : IsSeparated ((B.inclusion.map g).fiberToSpecResidueField y.val) :=
     inferInstanceAs (IsSeparated (pullback.snd _ _))
-  have : IsNoetherian ((B.inclusion.map g).fiber y.val) :=
-    isNoetherian_of_locallyOfFiniteType_over_field (k := W.obj.residueField y.val)
+  have : AlgebraicGeometry.IsNoetherian ((B.inclusion.map g).fiber y.val) :=
+    AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_over_field (k := W.obj.residueField y.val)
       ((B.inclusion.map g).fiberToSpecResidueField y.val)
   let Fb : B.Scheme := B.obj ((B.inclusion.map g).fiber y.val) hB
-  have : IsNoetherian Fb.obj := ‹IsNoetherian ((B.inclusion.map g).fiber y.val)›
+  have : AlgebraicGeometry.IsNoetherian Fb.obj := ‹AlgebraicGeometry.IsNoetherian ((B.inclusion.map g).fiber y.val)›
   let ιF : Fb ⟶ U := ObjectProperty.homMk ((B.inclusion.map g).fiberι y.val)
   have : IsClosedImmersion (B.inclusion.map ιF) :=
     ‹IsClosedImmersion ((B.inclusion.map g).fiberι y.val)›
@@ -179,7 +179,7 @@ theorem LAdicSheaf.isPointwiseMixedOfWeightLE_higherDirectImage
   ring_nf
 
 /-- The weight bound for one sheaf only depends on the structure morphism. -/
-theorem LAdicSheaf.CompactSupportWeightLE.congr {X : B.Scheme} [IsNoetherian X.obj]
+theorem LAdicSheaf.CompactSupportWeightLE.congr {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj]
     {k : Type u} [Field k] [Fintype k] {kbar : Type u} [Field kbar] [Algebra k kbar]
     {p q : ℕ} [Fact p.Prime] [CharP k p] {hcard : Fintype.card k = p ^ q} {ι : ℚ_[ℓ] →+* ℂ}
     {f f' : X.obj ⟶ Spec (.of k)} [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
@@ -205,9 +205,9 @@ theorem LAdicSheaf.compactSupportWeightLE_of_higherDirectImage
     {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar] {p q : ℕ} [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
     (hℓ : ℓ ≠ p) (ι : ℚ_[ℓ] →+* ℂ)
-    {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
+    {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W)
     [LocallyOfFiniteType (B.inclusion.map g)] [QuasiCompact (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map g)] (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
+    [IsSeparated (B.inclusion.map g)] (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g)))
     (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW]
     (hdimW : topologicalKrullDim W.obj ≤ n)
     (hdim : ∀ y : W.obj, topologicalKrullDim ↥((B.inclusion.map g).base ⁻¹' ({y} : Set W.obj)) ≤

@@ -48,7 +48,8 @@ situation of [Stacks, Tag 0B4W] attached to the identity modification of `Spec(A
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -90,6 +91,7 @@ theorem length_quotient_pow_succ_eq_add_finrank_gradedPiece [IsNoetherianRing A]
 end IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BlowUpDualizing
 
@@ -99,20 +101,20 @@ theorem finrank_cotangentSpace_eq_three_of_isGorensteinLocalRing
     (T : RationalSingularitySituation.{u}) (hG : Dualizing.IsGorensteinLocalRing T.A)
     (hreg : ¬ IsRegularLocalRing T.A) :
     Module.finrank (ResidueField T.A) (CotangentSpace T.A) = 3 := by
-  have : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint T.A)) :=
+  have : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint T.A)) :=
     isProper_exceptionalDivisorToCentre_residuePoint T.A
-  have hH : ∀ n : ℕ, (Module.finrank (ResidueField T.A) (gradedPiece T.A n) : ℤ) =
+  have hH : ∀ n : ℕ, (Module.finrank (ResidueField T.A) (IsLocalRing.gradedPiece T.A n) : ℤ) =
       (n : ℤ) * ((Module.finrank (ResidueField T.A) (CotangentSpace T.A) : ℤ) - 1) + 1 :=
     BlowUpDualizing.finrank_gradedPiece_eq T
   have hlow : 3 ≤ Module.finrank (ResidueField T.A) (CotangentSpace T.A) := by
     have h := BlowUpDualizing.two_mul_add_one_le_finrank_gradedPiece T hreg 1
-    rwa [finrank_gradedPiece_one] at h
+    rwa [IsLocalRing.finrank_gradedPiece_one] at h
   set d := Module.finrank (ResidueField T.A) (CotangentSpace T.A) with hd
   have hle := hG.le_two_of_length_quotient_pow_succ T.dimension_two (d - 1) fun n => by
-    rw [length_quotient_pow_succ_eq_add_finrank_gradedPiece]
+    rw [IsLocalRing.length_quotient_pow_succ_eq_add_finrank_gradedPiece]
     congr 1
     have h1 : ((d - 1 : ℕ) : ℤ) = (d : ℤ) - 1 := by lia
-    have : (Module.finrank (ResidueField T.A) (gradedPiece T.A n) : ℤ) =
+    have : (Module.finrank (ResidueField T.A) (IsLocalRing.gradedPiece T.A n) : ℤ) =
         ((n * (d - 1) + 1 : ℕ) : ℤ) := by
       rw [hH n]; push_cast [h1]; ring
     exact_mod_cast this
@@ -124,13 +126,13 @@ namespace RationalDoublePointSituation
 
 /-- The special fibre of the identity of `Spec(A)` has finitely many irreducible components. -/
 private theorem finite_irreducibleComponents_fiber_id (S : RationalDoublePointSituation.{u}) :
-    (irreducibleComponents (Scheme.Hom.fiber (𝟙 S.base) S.closedPoint)).Finite := by
-  have : Finite (Scheme.Hom.fiber (𝟙 S.base) S.closedPoint) := by
+    (irreducibleComponents (AlgebraicGeometry.Scheme.Hom.fiber (𝟙 S.base) S.closedPoint)).Finite := by
+  have : Finite (AlgebraicGeometry.Scheme.Hom.fiber (𝟙 S.base) S.closedPoint) := by
     have hfin : Finite ↥((𝟙 S.base : S.base ⟶ S.base) ⁻¹' {S.closedPoint}) := by
       refine Set.Finite.to_subtype ((Set.finite_singleton S.closedPoint).subset ?_)
       intro x hx
       simpa using hx
-    exact Finite.of_equiv _ (Scheme.Hom.fiberHomeo (𝟙 S.base) S.closedPoint).toEquiv.symm
+    exact Finite.of_equiv _ (AlgebraicGeometry.Scheme.Hom.fiberHomeo (𝟙 S.base) S.closedPoint).toEquiv.symm
   exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
 
 /-- The rational singularity situation of [Stacks, Tag 0B4W] attached to `A` and the identity
@@ -166,9 +168,9 @@ theorem exists_span_range_eq_maximalIdeal (S : RationalDoublePointSituation.{u})
 /-- **The Hilbert function of a rational double point**: in Situation [Stacks, Tag 0BGC],
 `dim_κ(𝔪ⁿ/𝔪ⁿ⁺¹) = 2n + 1` for all `n`. -/
 theorem finrank_gradedPiece_eq_two_mul_add_one (S : RationalDoublePointSituation.{u}) (n : ℕ) :
-    Module.finrank (ResidueField S.A) (gradedPiece S.A n) = 2 * n + 1 := by
+    Module.finrank (ResidueField S.A) (IsLocalRing.gradedPiece S.A n) = 2 * n + 1 := by
   let T := S.idSituation
-  have : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint T.A)) :=
+  have : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint T.A)) :=
     isProper_exceptionalDivisorToCentre_residuePoint T.A
   exact BlowUpDualizing.finrank_gradedPiece_eq_two_mul_add_one T n
     S.finrank_cotangentSpace_eq_three
@@ -176,3 +178,4 @@ theorem finrank_gradedPiece_eq_two_mul_add_one (S : RationalDoublePointSituation
 end RationalDoublePointSituation
 
 end AlgebraicGeometry
+end Stacks

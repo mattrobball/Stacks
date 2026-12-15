@@ -41,7 +41,7 @@ which the situation is the pullback of the coordinate situation along an étale
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DeRham.BlowupTriangle
 
 universe u
@@ -61,20 +61,20 @@ proper. -/
 theorem quasiCompact_blowUpToBase_of_smooth {S X Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X)
     [IsClosedImmersion i] [Smooth f] [Smooth (i ≫ f)] :
     QuasiCompact (Stacks.Blowup.blowUpToBase i.ker) := by
-  have : LocallyOfFinitePresentation i := locallyOfFinitePresentation_of_comp i f
+  have : LocallyOfFinitePresentation i := AlgebraicGeometry.locallyOfFinitePresentation_of_comp i f
   exact Stacks.Blowup.quasiCompact_blowUpToBase_of_fg i.ker
-    ((locallyOfFinitePresentation_iff_fg_ker i).1 this)
+    ((AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker i).1 this)
 
 /-- The blowing-up morphism of the coordinate situation `𝐀^m_S ⊆ 𝐀^{m+n}_S` is quasi-compact. -/
 theorem quasiCompact_blowUpToBase_coordinateSubspaceEmbedding (S : Scheme.{u}) (m n : ℕ) :
     QuasiCompact (Stacks.Blowup.blowUpToBase
       (Stacks.AlgebraicGeometry.coordinateSubspaceEmbedding S m n).ker) := by
   have := Stacks.AlgebraicGeometry.coordinateSubspaceEmbedding_isClosedImmersion S m n
-  have := smooth_affineSpace_over (ULift.{u} (Fin (m + n))) S
+  have := AlgebraicGeometry.smooth_affineSpace_over (ULift.{u} (Fin (m + n))) S
   have : Smooth (Stacks.AlgebraicGeometry.coordinateSubspaceEmbedding S m n ≫
       𝔸(ULift.{u} (Fin (m + n)); S) ↘ S) := by
     rw [Stacks.AlgebraicGeometry.coordinateSubspaceEmbedding_over]
-    exact smooth_affineSpace_over _ S
+    exact AlgebraicGeometry.smooth_affineSpace_over _ S
   exact quasiCompact_blowUpToBase_of_smooth (𝔸(ULift.{u} (Fin (m + n)); S) ↘ S) _
 
 /-! ### The coordinate subspace of codimension zero -/
@@ -101,7 +101,7 @@ theorem isZero_rightDerivedPlus_pushforward_of_isIso {Y Y' : Scheme.{u}} (g : Y'
     [HasDerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))]
     [EnoughInjectives (_root_.SheafOfModules.{u} (structureSheafRing Y'.toRingedSpace))]
     (F : _root_.SheafOfModules.{u} (structureSheafRing Y'.toRingedSpace)) (q : ℤ) (hq : q ≠ 0) :
-    IsZero (((modulePushforward g.toLRSHom.toShHom).rightDerivedPlus q).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward g.toLRSHom.toShHom) q)).obj F) := by
   have hpl : PreservesFiniteLimits (modulePushforward g.toLRSHom.toShHom) := by
     have : PreservesLimitsOfSize.{0, 0} (modulePushforward g.toLRSHom.toShHom) :=
       (modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).rightAdjoint_preservesLimits
@@ -226,7 +226,7 @@ theorem isIso_blowupFormsDirectImage_of_coordinate
           (isPullback_restrictCentre i _) (𝟙 S) (Category.comp_id _).symm a
           (isIso_blowupFormsDirectImage_of_isIso_blowUpToBase _ _ _)⟩
   choose U hxU hU using hcov
-  refine Scheme.Modules.isIso_of_isIso_pullback_ι U ?_ _ hU
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι U ?_ _ hU
   exact iSup_eq_top_of_forall_mem U hxU
 
 /-- **Clause (2) of [Stacks, Tag 0FUU] from the coordinate situation.** If the comparison map
@@ -250,7 +250,7 @@ theorem isIso_exceptionalFormsDirectImage_of_coordinate
     exact ⟨i ⁻¹ᵁ U, hzU, isIso_pullback_map_exceptionalFormsDirectImage_of_isPullback f (U.ι ≫ f)
       (isPullback_restrictCentre i U) (𝟙 S) (Category.comp_id _).symm a hU⟩
   choose V hzV hV using hcov
-  refine Scheme.Modules.isIso_of_isIso_pullback_ι V ?_ _ hV
+  refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι V ?_ _ hV
   exact iSup_eq_top_of_forall_mem V hzV
 
 /-- **The vanishing form of clause (3) of [Stacks, Tag 0FUU] from the coordinate situation.** If
@@ -300,11 +300,11 @@ theorem isZero_rightDerivedPlus_pushforward_of_isEmpty {Y Y' : Scheme.{u}} (g : 
     [HasDerivedCategory (_root_.SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))]
     [EnoughInjectives (_root_.SheafOfModules.{u} (structureSheafRing Y'.toRingedSpace))]
     (F : _root_.SheafOfModules.{u} (structureSheafRing Y'.toRingedSpace)) (q : ℤ) (hq : q ≠ 0) :
-    IsZero (((modulePushforward g.toLRSHom.toShHom).rightDerivedPlus q).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (modulePushforward g.toLRSHom.toShHom) q)).obj F) := by
   have hF : IsZero F := Stacks.SheafOfModules.isZero_of_subsingleton_sections
     (fun V => inferInstanceAs (Subsingleton Γ(Y', V))) F
   have : Injective F := Injective.of_iso hF.isoZero.symm inferInstance
-  exact Functor.isZero_rightDerivedPlus_obj_injective _ q hq F
+  exact CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective _ q hq F
 
 /-- **In codimension `0` the blowup of the coordinate situation is empty**: the coordinate
 subspace is the whole affine space, its ideal is zero, and the blowup in the zero ideal is

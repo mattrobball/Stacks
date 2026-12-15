@@ -36,7 +36,7 @@ inclusion of `D` does, `i` being that inclusion composed with an isomorphism.
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyMap)
-open AlgebraicGeometry.SheafOfModules (baseRingedSpace hodgeCohomologyComponent
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (baseRingedSpace hodgeCohomologyComponent
   toHodgeComponentBase)
 
 universe u
@@ -58,7 +58,7 @@ private theorem iso_hom_comp_subschemeι_comp_hom (i : Y ⟶ X)
 theorem hasLogPolesDeRhamComplex_of_divisor (i : Y ⟶ X)
     (D : ((toScheme k).obj X).IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (e : (toScheme k).obj Y ≅ D.subscheme) (he : e.hom ≫ D.subschemeι = (toScheme k).map i) :
-    X.obj.hom.HasLogPolesDeRhamComplex D := by
+    (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex X.obj.hom D) := by
   have : Smooth X.obj.hom := X.property.1
   have : Smooth (D.subschemeι ≫ X.obj.hom) := by
     have h : D.subschemeι ≫ X.obj.hom = e.inv ≫ Y.obj.hom := by
@@ -67,7 +67,7 @@ theorem hasLogPolesDeRhamComplex_of_divisor (i : Y ⟶ X)
     rw [h]
     have : Smooth Y.obj.hom := Y.property.1
     infer_instance
-  have h := Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth X.obj.hom (𝟙 _) D hD
+  have h := AlgebraicGeometry.Scheme.Hom.hasLogPolesDeRhamComplex_of_smooth X.obj.hom (𝟙 _) D hD
   rwa [Category.comp_id] at h
 
 
@@ -77,7 +77,7 @@ of the divisor does**; here the direction used: if `i^* x = 0` then `x` restrict
 theorem hodgePullback_subschemeι_eq_zero (i : Y ⟶ X)
     (D : ((toScheme k).obj X).IdealSheafData)
     (e : (toScheme k).obj Y ≅ D.subscheme) (he : e.hom ≫ D.subschemeι = (toScheme k).map i)
-    (p : ℕ) (q : ℤ) (x : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras X.obj.hom) p q)
+    (p : ℕ) (q : ℤ) (x : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom) p q)
     (hx : hodgePullback i.hom.left Y.obj.hom X.obj.hom (𝟙 _) (hodgeSquare_w i) p q x = 0) :
     hodgePullback D.subschemeι (D.subschemeι ≫ X.obj.hom) X.obj.hom (𝟙 _)
       (subschemeι_square X.obj.hom D) p q x = 0 := by
@@ -92,8 +92,8 @@ theorem hodgePullback_subschemeι_eq_zero (i : Y ⟶ X)
 
 /-- Reindexing the cohomological degree of a Hodge class keeps the zero class. -/
 theorem reindexHodgeDeg_zero {Z : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} Z.carrier}
-    {φ : A ⟶ Z.sheaf} (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-      (Opens.grothendieckTopology Z.carrier) (SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+    {φ : A ⟶ Z.sheaf} (B : SheafOfModules.TensorExteriorSymmetricAlgebras
+      (Opens.grothendieckTopology Z.carrier) (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
     {p : ℕ} {q q' : ℤ} (hq : q = q') :
     AlgebraicGeometry.SheafOfModules.reindexHodgeDeg B (p := p) hq 0 = 0 := by
   subst hq
@@ -105,7 +105,7 @@ and `i^* a = 0`, then `a ∪ c = 0`. -/
 theorem mul_hodgeClass_eq_zero_of_pull_eq_zero (i : Y ⟶ X)
     (D : ((toScheme k).obj X).IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (e : (toScheme k).obj Y ≅ D.subscheme) (he : e.hom ≫ D.subschemeι = (toScheme k).map i)
-    (c : hodgeCohomologyComponent (Scheme.Hom.deRhamAlgebras X.obj.hom) 1 1)
+    (c : hodgeCohomologyComponent (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom) 1 1)
     (hc : (cohomologyMap (S := baseRingedSpace ((TopCat.Sheaf.pullback CommRingCat.{u}
         X.obj.hom.base).obj (Spec (.of k)).sheaf))
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map

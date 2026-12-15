@@ -75,13 +75,13 @@ over `Spec k`, so locally of finite type over a field and quasi-compact; the fir
 locally Noetherian and the two together make it Noetherian. -/
 theorem noetherianSpace_projectiveSpaceOfModule {m : ℕ}
     (b : Module.Basis (Fin (m + 1)) D.k D.V) :
-    NoetherianSpace (projectiveSpaceOfModule D.k D.V) := by
+    NoetherianSpace (AlgebraicGeometry.projectiveSpaceOfModule D.k D.V) := by
   have : Nontrivial D.V := D.nontrivial_of_basis b
-  have : IsLocallyNoetherian (projectiveSpaceOfModule D.k D.V) :=
-    LocallyOfFiniteType.isLocallyNoetherian (projectiveSpaceOfModuleToSpec D.k D.V)
-  have : CompactSpace (projectiveSpaceOfModule D.k D.V) :=
-    QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOfModuleToSpec D.k D.V)
-  have : IsNoetherian (projectiveSpaceOfModule D.k D.V) := {}
+  have : IsLocallyNoetherian (AlgebraicGeometry.projectiveSpaceOfModule D.k D.V) :=
+    LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.projectiveSpaceOfModuleToSpec D.k D.V)
+  have : CompactSpace (AlgebraicGeometry.projectiveSpaceOfModule D.k D.V) :=
+    QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.projectiveSpaceOfModuleToSpec D.k D.V)
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.projectiveSpaceOfModule D.k D.V) := {}
   infer_instance
 
 /-- **Hypothesis (3) of [Stacks, Tag 0FD6] makes the underlying space of `X` Noetherian.** The

@@ -164,7 +164,7 @@ theorem properChowPushforward_baseChangeChowPullback_of_base
     (B : FlatBaseChangeSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ B.base.S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
     [IsProper f] (hbase : f ≫ sY = sX)
-    (f' : (pullback sX B.g : Scheme.{u}) ⟶ (pullback sY B.g : Scheme.{u})) [IsProper f']
+    (f' : (Limits.pullback sX B.g : Scheme.{u}) ⟶ (Limits.pullback sY B.g : Scheme.{u})) [IsProper f']
     (hfst : f' ≫ pullback.fst sY B.g = pullback.fst sX B.g ≫ f)
     (hsnd : f' ≫ pullback.snd sY B.g = pullback.snd sX B.g) (k : ℤ)
     (w : chowGroup B.base sX k) :
@@ -195,7 +195,7 @@ written out. -/
 theorem baseChange_flatPullbackChow_apply (B : FlatBaseChangeSituation.{u}) {Y X : Scheme.{u}}
     (sY : Y ⟶ B.base.S) [LocallyOfFiniteType sY] (sX : X ⟶ B.base.S) [LocallyOfFiniteType sX]
     (f : Y ⟶ X) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sX = sY)
-    (f' : (pullback sY B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}))
+    (f' : (Limits.pullback sY B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}))
     [LocallyOfFiniteType f'] [Flat f']
     (hbase' : f' ≫ pullback.snd sX B.g = pullback.snd sY B.g)
     (hcomm : pullback.fst sY B.g ≫ f = f' ≫ pullback.fst sX B.g)
@@ -219,19 +219,19 @@ attribute [local instance] Stacks.LineBundle.Situation.flat_totalSpaceToBase
 
 /-- The projection `X' = X ×_S S' ⟶ X` of the base change, along which the line bundle is pulled
 back. -/
-abbrev baseProjection : (pullback sX B.g : Scheme.{u}) ⟶ D.X := pullback.fst sX B.g
+abbrev baseProjection : (Limits.pullback sX B.g : Scheme.{u}) ⟶ D.X := pullback.fst sX B.g
 
 /-- The base-changed line-bundle situation: the module `ℒ'` on `X' = X ×_S S'`. This is
 `Stacks.LineBundle.Situation.baseChange` of `D` along `X' ⟶ X`, written out field by field so
 that its underlying scheme is the fibre product `X ×_S S'` for instance search and not an opaque
 projection; `Stacks.Chow.baseChangeSituation_eq` records that the two agree. -/
 abbrev baseChangeSituation : Stacks.LineBundle.Situation.{u} where
-  X := (pullback sX B.g : Scheme.{u})
+  X := (Limits.pullback sX B.g : Scheme.{u})
   S := D.S
   f := baseProjection B D sX ≫ D.f
   L := (Scheme.Modules.pullback (baseProjection B D sX)).obj D.L
   invertible := @Stacks.InvertiblePullback.isInvertible_pullback_ringCatSheaf
-    (pullback sX B.g : Scheme.{u}) D.X (baseProjection B D sX) D.L D.invertible
+    (Limits.pullback sX B.g : Scheme.{u}) D.X (baseProjection B D sX) D.L D.invertible
 
 omit [LocallyOfFiniteType sX] in
 /-- The line-bundle situation `Stacks.Chow.baseChangeSituation` is the base change of `D` along
@@ -242,7 +242,7 @@ theorem baseChangeSituation_eq :
 /-- The base change of the projection `p : Tot(ℒ) ⟶ X` of the line bundle, as a morphism
 `Tot(ℒ) ×_S S' ⟶ X'`. -/
 abbrev totalSpaceBaseChangeMorphism :
-    (pullback (D.totalSpaceToBase ≫ sX) B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}) :=
+    (Limits.pullback (D.totalSpaceToBase ≫ sX) B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}) :=
   baseChangeMorphism B sX D.totalSpaceToBase
 
 /-- The base change `Tot(ℒ) ×_S S' ⟶ X'` of the projection of the line bundle is locally of
@@ -274,7 +274,7 @@ Both `Tot_{X'}(ℒ')` and `Tot(ℒ) ×_S S'` are cartesian over the cospan forme
 `Stacks.Chow.isPullback_baseChangeMorphism` — so they are canonically isomorphic. -/
 def lineBundleBaseChangeIso :
     (baseChangeSituation B D sX).totalSpace ≅
-      (pullback (D.totalSpaceToBase ≫ sX) B.g : Scheme.{u}) :=
+      (Limits.pullback (D.totalSpaceToBase ≫ sX) B.g : Scheme.{u}) :=
   (D.isPullback_baseChange (baseProjection B D sX)).isoPullback ≪≫
     (isPullback_baseChangeMorphism B sX D.totalSpaceToBase).isoPullback.symm
 
@@ -313,8 +313,8 @@ theorem lineBundleBaseChangeIso_hom_comp_snd :
 /-- The zero section of the base-changed line bundle, read in the fibre product
 `Tot(ℒ) ×_S S'`. -/
 abbrev zeroSectionBaseChange :
-    (pullback sX B.g : Scheme.{u}) ⟶
-      (pullback (D.totalSpaceToBase ≫ sX) B.g : Scheme.{u}) :=
+    (Limits.pullback sX B.g : Scheme.{u}) ⟶
+      (Limits.pullback (D.totalSpaceToBase ≫ sX) B.g : Scheme.{u}) :=
   (baseChangeSituation B D sX).zeroSection ≫ (lineBundleBaseChangeIso B D sX).hom
 
 omit [LocallyOfFiniteType sX] in
@@ -367,13 +367,13 @@ theorem comparisonChowPushforward_flatPullbackChow (j : ℤ)
         (totalSpaceBaseChangeMorphism B D sX)
         (baseChangeMorphism_comp_snd B sX D.totalSpaceToBase) 1
         (relativeDimension_totalSpaceBaseChangeMorphism B D sX) j γ := by
-  have hsq : (baseChangeSituation B D sX).totalSpaceToBase ≫ (𝟙 (pullback sX B.g)) =
+  have hsq : (baseChangeSituation B D sX).totalSpaceToBase ≫ (𝟙 (Limits.pullback sX B.g)) =
       (lineBundleBaseChangeIso B D sX).hom ≫ totalSpaceBaseChangeMorphism B D sX := by
     rw [Category.comp_id, lineBundleBaseChangeIso_hom_comp_baseChangeMorphism]
   have h := flatPullbackChow_chowPushforwardOfIso B.baseChange (pullback.snd sX B.g)
     ((baseChangeSituation B D sX).totalSpaceToBase ≫ pullback.snd sX B.g)
     (pullback.snd sX B.g) (pullback.snd (D.totalSpaceToBase ≫ sX) B.g)
-    (𝟙 (pullback sX B.g)) (Category.id_comp _) (lineBundleBaseChangeIso B D sX).hom
+    (𝟙 (Limits.pullback sX B.g)) (Category.id_comp _) (lineBundleBaseChangeIso B D sX).hom
     (lineBundleBaseChangeIso_hom_comp_snd B D sX)
     (baseChangeSituation B D sX).totalSpaceToBase rfl (totalSpaceBaseChangeMorphism B D sX)
     (baseChangeMorphism_comp_snd B sX D.totalSpaceToBase) hsq 1
@@ -389,11 +389,11 @@ theorem comparisonChowPushforward_flatPullbackChow (j : ℤ)
       (baseChangeMorphism_comp_snd B sX D.totalSpaceToBase) 1
       (relativeDimension_totalSpaceBaseChangeMorphism B D sX) j) γ
   have hid : chowPushforwardOfIso B.baseChange (pullback.snd sX B.g) (pullback.snd sX B.g)
-      (𝟙 (pullback sX B.g)) (Category.id_comp _) j γ = γ :=
+      (𝟙 (Limits.pullback sX B.g)) (Category.id_comp _) j γ = γ :=
     congrFun (congrArg DFunLike.coe
       (properChowPushforward_id B.baseChange (pullback.snd sX B.g) j
         (properPushforwardFactorsThroughRationalEquivalence_of_isIso B.baseChange
-          (pullback.snd sX B.g) (pullback.snd sX B.g) (𝟙 (pullback sX B.g))
+          (pullback.snd sX B.g) (pullback.snd sX B.g) (𝟙 (Limits.pullback sX B.g))
           (Category.id_comp _) j))) γ
   rw [hid] at h
   exact h.symm

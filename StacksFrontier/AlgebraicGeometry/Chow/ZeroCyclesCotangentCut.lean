@@ -80,13 +80,13 @@ namespace AlgebraicGeometry.IdealSheafData
 stalks.** Geometrically, the local ring of a scheme-theoretic intersection of a family of closed
 subschemes at a point is the quotient of the local ring of the ambient scheme by the supremum of
 the local ideals. -/
-theorem stalk_iSup {X : Scheme.{u}} {ι : Type*} (J : ι → X.IdealSheafData) (x : X) :
-    IdealSheafData.stalk (⨆ i, J i) x = ⨆ i, IdealSheafData.stalk (J i) x := by
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.stalk_iSup {X : Scheme.{u}} {ι : Type*} (J : ι → X.IdealSheafData) (x : X) :
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (⨆ i, J i) x = ⨆ i, Stacks.AlgebraicGeometry.IdealSheafData.stalk (J i) x := by
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x U hxU]
+  rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x U hxU]
   simp only [Scheme.IdealSheafData.ideal_iSup, iSup_apply, Ideal.map_iSup]
   exact iSup_congr fun i =>
-    (AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ (J i) x U hxU).symm
+    (Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ (J i) x U hxU).symm
 
 end AlgebraicGeometry.IdealSheafData
 
@@ -163,16 +163,16 @@ theorem stalk_iSup_zeroScheme_eq_maximalIdeal {ι : Type*} (s : ι → Γ(L, ⊤
     (hgen : Submodule.span (X.presheaf.stalk x)
         (Set.range fun i => (L.presheaf.Γgerm x).hom (s i)) =
       Stacks.ModuleStalk.maximalSmul L x) :
-    AlgebraicGeometry.IdealSheafData.stalk (⨆ i, zeroScheme X L (s i)) x =
+    AlgebraicGeometry.IdealSheafData.stalk (⨆ i, AlgebraicGeometry.zeroScheme X L (s i)) x =
       IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
   obtain ⟨U, hxU, e, hβ⟩ := exists_affineOpen_linearEquiv_isStalkBasis L x
   set β : L.presheaf.stalk x := L.presheaf.germ U.val x hxU (e.symm 1) with hβdef
   set c : ι → X.presheaf.stalk x := fun i =>
     (X.presheaf.germ U.val x hxU).hom (e (L.presheaf.map (homOfLE le_top).op (s i))) with hcdef
-  have h1 : AlgebraicGeometry.IdealSheafData.stalk (⨆ i, zeroScheme X L (s i)) x =
+  have h1 : AlgebraicGeometry.IdealSheafData.stalk (⨆ i, AlgebraicGeometry.zeroScheme X L (s i)) x =
       Ideal.span (Set.range c) := by
     rw [AlgebraicGeometry.IdealSheafData.stalk_iSup]
-    have hi : ∀ i, AlgebraicGeometry.IdealSheafData.stalk (zeroScheme X L (s i)) x =
+    have hi : ∀ i, AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.zeroScheme X L (s i)) x =
         Ideal.span {c i} := fun i =>
       Stacks.Divisors.stalk_zeroScheme_eq_span_germ L (s i) U e _ rfl x hxU
     simp only [hi]
@@ -343,12 +343,12 @@ invertible `ℒ` generating `𝔪_x ℒ_x/𝔪_x^2 ℒ_x` cuts out a closed subs
 cycle is the prime cycle of the reduced point `x`, with multiplicity one, plus the cycle of a
 residual closed subscheme supported away from `x`. -/
 theorem exists_cycleAssociatedToClosedSubscheme_eq_add_of_generatesCotangentAt
-    (C : ChowSituation.{u}) (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsNoetherian X] {ι : Type*}
+    (C : ChowSituation.{u}) (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian X] {ι : Type*}
     (s : ι → Γ(L, ⊤)) (x : X) (hx : IsClosed ({x} : Set X))
     (hU : GeneratesCotangentAt L s x) (k : ℤ) :
     ∃ (Z : Scheme.{u}) (ι₂ : Z ⟶ X) (_ : IsClosedImmersion ι₂),
-      Set.range ι₂.base = ((⨆ i, zeroScheme X L (s i)).support : Set X) \ {x} ∧
-        cycleAssociatedToClosedSubscheme C p (⨆ i, zeroScheme X L (s i)).subschemeι k =
+      Set.range ι₂.base = ((⨆ i, AlgebraicGeometry.zeroScheme X L (s i)).support : Set X) \ {x} ∧
+        cycleAssociatedToClosedSubscheme C p (⨆ i, AlgebraicGeometry.zeroScheme X L (s i)).subschemeι k =
           cycleAssociatedToClosedSubscheme C p (integralComponentAt x).subschemeι k +
             cycleAssociatedToClosedSubscheme C p ι₂ k :=
   exists_cycleAssociatedToClosedSubscheme_eq_add_integralComponentAt C p _ x hx
@@ -358,13 +358,13 @@ theorem exists_cycleAssociatedToClosedSubscheme_eq_add_of_generatesCotangentAt
 /-- **`[H_1 ∩ … ∩ H_d]_k = [x]_k + [Z]_k` in the Chow group `A_k(X)`** for a tuple in the open `U`
 of Step 4 of [Stacks, Tag 0FH5]. -/
 theorem exists_mk_cycleAssociatedToClosedSubscheme_eq_add_of_generatesCotangentAt
-    (C : ChowSituation.{u}) (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsNoetherian X] {ι : Type*}
+    (C : ChowSituation.{u}) (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsNoetherian X] {ι : Type*}
     (s : ι → Γ(L, ⊤)) (x : X) (hx : IsClosed ({x} : Set X))
     (hU : GeneratesCotangentAt L s x) (k : ℤ) :
     ∃ (Z : Scheme.{u}) (ι₂ : Z ⟶ X) (_ : IsClosedImmersion ι₂),
-      Set.range ι₂.base = ((⨆ i, zeroScheme X L (s i)).support : Set X) \ {x} ∧
+      Set.range ι₂.base = ((⨆ i, AlgebraicGeometry.zeroScheme X L (s i)).support : Set X) \ {x} ∧
         QuotientAddGroup.mk' (rationalEquivalences C p k)
-            (cycleAssociatedToClosedSubscheme C p (⨆ i, zeroScheme X L (s i)).subschemeι k) =
+            (cycleAssociatedToClosedSubscheme C p (⨆ i, AlgebraicGeometry.zeroScheme X L (s i)).subschemeι k) =
           QuotientAddGroup.mk' (rationalEquivalences C p k)
               (cycleAssociatedToClosedSubscheme C p (integralComponentAt x).subschemeι k) +
             QuotientAddGroup.mk' (rationalEquivalences C p k)

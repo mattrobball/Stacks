@@ -36,9 +36,10 @@ injectivity of the classes in the proof of [Stacks Project, Tag 0D1K].
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.Sheaf
 open Deformation Deformation.Artin Deformation.AlgebraExtension AlgebraicGeometry.Space
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
@@ -46,12 +47,13 @@ attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 universe u
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   {x₀ : CartesianProperFlatSpaces B S hS}
   {hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ k)) ≫ iΛ)}
 
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
@@ -113,24 +115,24 @@ local instance smallEtalePostcomp_deformationThickeningIso_isCocontinuous'
 section Base
 
 variable (V : FGModuleCat.{u} k)
-  (hV : B.Contains (Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))))
+  (hV : B.Contains (AlgebraicGeometry.Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))))
 
 /-- **`Spec k[V]` as an object of the big fppf site of `S`**, through `Spec k[V] ⟶ Spec Λ ⟶ S`. -/
 abbrev tangentBase : BigFppfOver B S hS :=
   algebraOver ((artinianSquareZeroExtensionFunctor Λ k).obj V) B S hS
-    (Spec.map (CommRingCat.ofHom (algebraMap Λ ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫
       iΛ) hV
 
 /-- The base `Spec k[V]` is affine. -/
 instance isAffine_toScheme_tangentBase :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (tangentBase B S hS iΛ V hV)) := by
-  change IsAffine (Spec _); infer_instance
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (tangentBase B S hS iΛ V hV)) := by
+  change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _); infer_instance
 
 /-- `k[V] ≃ Γ(Spec k[V])`. -/
 abbrev tangentAlgebraEquiv :
     (artinianSquareZeroExtensionFunctor Λ k).obj V ≃+*
       baseRing B S hS (tangentBase B S hS iΛ V hV) :=
-  (Scheme.ΓSpecIso (CommRingCat.of
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
     ((artinianSquareZeroExtensionFunctor Λ k).obj V))).symm.commRingCatIsoToRingEquiv
 
 /-- **The generators `k ∪ V` of the functions of `Spec k[V]`**: the constants and the elements of
@@ -158,7 +160,7 @@ theorem closure_tangentGenerators :
 /-- The structure object of `Spec A` over `S` for `A = k[V]` is that of `Spec k[V]`. -/
 theorem over_mk_eq_post_tangentBase (A : ArtinianLocalAlgCat.{u, u, u} Λ k)
     (h : A = (artinianSquareZeroExtensionFunctor Λ k).obj V) :
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) =
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ A)) ≫ iΛ) =
       (Over.post B.inclusion).obj (tangentBase B S hS iΛ V hV) := by
   subst h
   rfl
@@ -183,20 +185,20 @@ abbrev tangentStructureMap :
 
 /-- Pulling back functions along a transport of affine schemes along `A = k[V]`. -/
 theorem Γ_map_eqToHom_ΓSpecIso_inv (A : ArtinianLocalAlgCat.{u, u, u} Λ k)
-    (h : A = (artinianSquareZeroExtensionFunctor Λ k).obj V) (X : Scheme.{u})
-    (E₁ : X = Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V)))
-    (E₂ : X = Spec (.of A)) (a : (artinianSquareZeroExtensionFunctor Λ k).obj V) :
-    (Scheme.Γ.map (eqToHom E₁).op).hom
-        ((Scheme.ΓSpecIso (CommRingCat.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))).inv.hom
+    (h : A = (artinianSquareZeroExtensionFunctor Λ k).obj V) (X : AlgebraicGeometry.Scheme.{u})
+    (E₁ : X = AlgebraicGeometry.Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V)))
+    (E₂ : X = AlgebraicGeometry.Spec (.of A)) (a : (artinianSquareZeroExtensionFunctor Λ k).obj V) :
+    (AlgebraicGeometry.Scheme.Γ.map (eqToHom E₁).op).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))).inv.hom
           a) =
-      (Scheme.Γ.map (eqToHom E₂).op).hom
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom ((eqToHom h.symm).hom.toRingHom a)) := by
+      (AlgebraicGeometry.Scheme.Γ.map (eqToHom E₂).op).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom ((eqToHom h.symm).hom.toRingHom a)) := by
   subst h
   rfl
 
 /-- **Functions of `Spec k[V]` pulled back to the base of a deformation over `k[V]`.** -/
 theorem Γ_map_eqToHom_tangentAlgebraEquiv (a : (artinianSquareZeroExtensionFunctor Λ k).obj V) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (eqToHom (base_eq_tangentBase B S hS iΛ hV x hx))).op).hom
         (tangentAlgebraEquiv B S hS iΛ V hV a) =
       deformationAlgebraEquiv B S hS x ((eqToHom hx.symm).hom.toRingHom a) := by
@@ -207,29 +209,29 @@ theorem Γ_map_eqToHom_tangentAlgebraEquiv (a : (artinianSquareZeroExtensionFunc
 and `k ≅ Γ(Spec k)`, pullback of functions along the retraction attached to a section `σ` of the
 residue map is `σ`. -/
 theorem Γ_map_baseRetraction (σ : k →+* x.algebra)
-    (hσΛ : σ.comp (algebraMap Λ k) = algebraMap Λ x.algebra) (c : k) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (hσΛ : σ.comp (_root_.Algebra.algebraMap Λ k) = _root_.Algebra.algebraMap Λ x.algebra) (c : k) :
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (baseRetraction (cartesianProperFlatProjection B S hS) x σ hσΛ)).op).hom
         (baseResidueFieldEquiv B S hS hx₀ c) =
       deformationAlgebraEquiv B S hS x (σ c) := by
   have hF : (BigFppfOver.toScheme B S hS).map
       (baseRetraction (cartesianProperFlatProjection B S hS) x σ hσΛ) =
-      eqToHom (congrArg Over.left x.base) ≫ Spec.map (CommRingCat.ofHom σ) ≫
+      eqToHom (congrArg Over.left x.base) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫
         eqToHom (congrArg Over.left hx₀).symm := by
     change ((Over.post B.inclusion).map
       (baseRetraction (cartesianProperFlatProjection B S hS) x σ hσΛ)).left = _
     rw [baseRetraction, Functor.map_preimage]
     simp only [Over.comp_left, Over.eqToHom_left, Over.homMk_left]
-  have key : ∀ (X Y : Scheme.{u}) (ex : X = Spec (.of x.algebra)) (e₀ : Y = Spec (.of k)),
-      (Scheme.Γ.map (eqToHom ex ≫ Spec.map (CommRingCat.ofHom σ) ≫ eqToHom e₀.symm).op).hom
-          ((Scheme.Γ.map (eqToHom e₀).op).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) =
-        (Scheme.Γ.map (eqToHom ex).op).hom
-          ((Scheme.ΓSpecIso (CommRingCat.of x.algebra)).inv.hom (σ c)) := by
+  have key : ∀ (X Y : AlgebraicGeometry.Scheme.{u}) (ex : X = AlgebraicGeometry.Spec (.of x.algebra)) (e₀ : Y = AlgebraicGeometry.Spec (.of k)),
+      (AlgebraicGeometry.Scheme.Γ.map (eqToHom ex ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ) ≫ eqToHom e₀.symm).op).hom
+          ((AlgebraicGeometry.Scheme.Γ.map (eqToHom e₀).op).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) =
+        (AlgebraicGeometry.Scheme.Γ.map (eqToHom ex).op).hom
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of x.algebra)).inv.hom (σ c)) := by
     intro X Y ex e₀
     subst ex e₀
     simp only [eqToHom_refl, Category.id_comp, Category.comp_id, op_id,
       CategoryTheory.Functor.map_id]
-    exact (congrArg (fun m => m.hom c) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom σ))).symm
+    exact (congrArg (fun m => m.hom c) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom σ))).symm
   rw [hF]
   exact key _ _ (congrArg Over.left x.base) (congrArg Over.left hx₀)
 
@@ -237,10 +239,10 @@ theorem Γ_map_baseRetraction (σ : k →+* x.algebra)
 /-- Pulling back the constant `c` along `Spec A ⟶ Spec k[V]` is pulling it back along the
 retraction of the constants. -/
 theorem Γ_map_eqToHom_inl (c : k) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (eqToHom (base_eq_tangentBase B S hS iΛ hV x hx))).op).hom
         (tangentAlgebraEquiv B S hS iΛ V hV (TrivSqZeroExt.inl (M := V.obj) c)) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (tangentRetraction B S hS V x hx)).op).hom (baseResidueFieldEquiv B S hS hx₀ c) :=
   (Γ_map_eqToHom_tangentAlgebraEquiv B S hS iΛ hV x hx _).trans
     (Γ_map_baseRetraction B S hS iΛ x (tangentSection B S hS V x hx)
@@ -249,7 +251,7 @@ theorem Γ_map_eqToHom_inl (c : k) :
 /-- Pulling back the function `v ∈ V` along `Spec A ⟶ Spec k[V]` is the function of the base given
 by `v`. -/
 theorem Γ_map_eqToHom_inr (v : V.obj) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (eqToHom (base_eq_tangentBase B S hS iΛ hV x hx))).op).hom
         (tangentAlgebraEquiv B S hS iΛ V hV (TrivSqZeroExt.inr (R := k) v)) =
       deformationTangentFunction B S hS V hx v :=
@@ -276,16 +278,16 @@ abbrev tangentRingComparison :=
 theorem tangentExtension_incl_baseRingTensorSection_eq_sectionE
     (v : (forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V)
     (W : (Space.SmallEtale B S hS x₀.obj.obj.left.obj)ᵒᵖ)
-    (p : (sectionsFunctor _ W).obj
+    (p : (CategoryTheory.Sheaf.sectionsFunctor _ W).obj
       (⊤_ Sheaf (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj) (Type u))) :
     (deformationTangentExtension B S hS V x hx).incl
         ((baseRingTensorSection B S hS x₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hx₀))
           ((forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V) v).val.app W
           (1 : (Space.structureRingSheaf B S hS x₀.obj.obj.left).obj.obj W)) =
-      (sectionsFunctor _ W).map (deformationFunctionSectionE B S hS x
+      (CategoryTheory.Sheaf.sectionsFunctor _ W).map (deformationFunctionSectionE B S hS x
         (ker_residueMap_sq_of_eq B S hS V x hx) (deformationTangentFunction B S hS V hx v)) p :=
   (deformationTangentExtension_incl_baseRingTensorSection B S hS V hx v W p).trans
-    (sectionsFunctor_map_congr (deformationFunctionSection_eq B S hS x
+    (CategoryTheory.Sheaf.sectionsFunctor_map_congr (deformationFunctionSection_eq B S hS x
       (ker_residueMap_sq_of_eq B S hS V x hx) (deformationTangentFunction B S hS V hx v)) W p)
 
 end Base
@@ -295,7 +297,7 @@ end Base
 section Iso
 
 variable {V : FGModuleCat.{u} k}
-  (hV : B.Contains (Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))))
+  (hV : B.Contains (AlgebraicGeometry.Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))))
 
 /-- The category of extensions of `f₀⁻¹𝒪_{Spec k}`-algebras of `𝒪_{X₀}` by `𝒪_{X₀} ⊗_k V`, with its
 universes named (instance search does not find them here). -/
@@ -337,10 +339,10 @@ extensions.** -/
 theorem deformationFunctionSectionE_tangentRetraction
     (c : baseRing B S hS ((cartesianProperFlatProjection B S hS).obj x₀)) :
     deformationFunctionSectionE B S hS x' (ker_residueMap_sq_of_eq B S hS V x' hx')
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (tangentRetraction B S hS V x' hx')).op).hom c) =
       deformationFunctionSectionE B S hS x (ker_residueMap_sq_of_eq B S hS V x hx)
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             (tangentRetraction B S hS V x hx)).op).hom c) ≫
         (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
@@ -376,19 +378,19 @@ theorem deformationFunctionSectionE_tangentFunction (v : V.obj) :
 theorem globalSectionMap_tangentInclusion_functionGlobalSection
     (a : baseRing B S hS (tangentBase B S hS iΛ V hV))
     (h : deformationFunctionSectionE B S hS x' (ker_residueMap_sq_of_eq B S hS V x' hx')
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (eqToHom (base_eq_tangentBase B S hS iΛ hV x' hx'))).op).hom a) =
       deformationFunctionSectionE B S hS x (ker_residueMap_sq_of_eq B S hS V x hx)
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             (eqToHom (base_eq_tangentBase B S hS iΛ hV x hx))).op).hom a) ≫
         (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
           (AlgebraExtension.extensionRingIso.{u, u + 1, u} e).hom) :
-    (Space.smallEtaleRingedToposHom B S hS
-        (tangentInclusion B S hS iΛ x' hx')).toToposHom.inverseImage.globalSectionMap
+    (CategoryTheory.Functor.globalSectionMap (Space.smallEtaleRingedToposHom B S hS
+        (tangentInclusion B S hS iΛ x' hx')).toToposHom.inverseImage)
         (functionGlobalSection (tangentStructureMap B S hS iΛ hV x' hx') a) =
-      (Space.smallEtaleRingedToposHom B S hS
-          (tangentInclusion B S hS iΛ x hx)).toToposHom.inverseImage.globalSectionMap
+      (CategoryTheory.Functor.globalSectionMap (Space.smallEtaleRingedToposHom B S hS
+          (tangentInclusion B S hS iΛ x hx)).toToposHom.inverseImage)
           (functionGlobalSection (tangentStructureMap B S hS iΛ hV x hx) a) ≫
         (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
@@ -398,20 +400,20 @@ theorem globalSectionMap_tangentInclusion_functionGlobalSection
       (hy : y.algebra = (artinianSquareZeroExtensionFunctor Λ k).obj V),
       functionGlobalSection (tangentStructureMap B S hS iΛ hV y hy) a =
         functionGlobalSection (deformationStructureMap B S hS y)
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             (eqToHom (base_eq_tangentBase B S hS iΛ hV y hy))).op).hom a) := fun y hy =>
-    congrArg (fun t => (ringOneHom (Space.structureRingSheaf B S hS (deformationSpace B S hS y)) ≫
-      (moduleSheafFunctor (Space.structureRingSheaf B S hS (deformationSpace B S hS y))).map
+    congrArg (fun t => (CategoryTheory.Sheaf.ringOneHom (Space.structureRingSheaf B S hS (deformationSpace B S hS y)) ≫
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Space.structureRingSheaf B S hS (deformationSpace B S hS y))).map
         (unitModuleMul B S hS (deformationSpace B S hS y) t) :
       ⊤_ _ ⟶ (sheafCompose (Space.SmallEtale.topology B S hS (deformationSpace B S hS y).obj)
         (forget CommRingCat.{u})).obj
           (Space.smallEtaleRingedTopos B S hS (deformationSpace B S hS y)).O))
       (globalFunctionsOfMap_comp B S hS _ _ a)
-  refine (congrArg (Space.smallEtaleRingedToposHom B S hS
-      (tangentInclusion B S hS iΛ x' hx')).toToposHom.inverseImage.globalSectionMap
+  refine (congrArg (CategoryTheory.Functor.globalSectionMap (Space.smallEtaleRingedToposHom B S hS
+      (tangentInclusion B S hS iΛ x' hx')).toToposHom.inverseImage)
         (hfun x' hx')).trans ?_
-  refine Eq.trans ?_ (congrArg (fun t => (Space.smallEtaleRingedToposHom B S hS
-      (tangentInclusion B S hS iΛ x hx)).toToposHom.inverseImage.globalSectionMap t ≫
+  refine Eq.trans ?_ (congrArg (fun t => (CategoryTheory.Functor.globalSectionMap (Space.smallEtaleRingedToposHom B S hS
+      (tangentInclusion B S hS iΛ x hx)).toToposHom.inverseImage t) ≫
         (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
           (tangentInverseImageIso B S hS iΛ e).hom) (hfun x hx)).symm
@@ -462,7 +464,7 @@ section FiberIso
 attribute [local instance] PredeformationConstruction.category
 
 variable {V : FGModuleCat.{u} k}
-  (hV : B.Contains (Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))))
+  (hV : B.Contains (AlgebraicGeometry.Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))))
 
 /-- The closed immersion `Spec k ⟶ Spec A` of a deformation over `A = k[V]`, followed by the
 identification of its base with `Spec k[V]`, is the spectrum of the residue map of `k[V]`. -/
@@ -472,13 +474,13 @@ theorem left_post_map_arrow_comp_eqToHom
     ((Over.post B.inclusion).map ((cartesianProperFlatProjection B S hS).map x.arrow ≫
         eqToHom (base_eq_tangentBase B S hS iΛ hV x hx))).left =
       eqToHom (congrArg Over.left hx₀) ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (residueMap ((artinianSquareZeroExtensionFunctor Λ k).obj V))) := by
   have key : ∀ (A : ArtinianLocalAlgCat.{u, u, u} Λ k)
       (h : A = (artinianSquareZeroExtensionFunctor Λ k).obj V)
-      (E : Spec (.of A) = Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))),
-      Spec.map (CommRingCat.ofHom (residueMap A)) ≫ eqToHom E =
-        Spec.map (CommRingCat.ofHom
+      (E : AlgebraicGeometry.Spec (.of A) = AlgebraicGeometry.Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))),
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap A)) ≫ eqToHom E =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (residueMap ((artinianSquareZeroExtensionFunctor Λ k).obj V))) := by
     intro A h E
     subst h
@@ -487,7 +489,7 @@ theorem left_post_map_arrow_comp_eqToHom
   rw [Functor.map_comp, Over.comp_left, eqToHom_map, Over.eqToHom_left]
   have h1 :
       ((Over.post B.inclusion).map ((cartesianProperFlatProjection B S hS).map x.arrow)).left =
-      eqToHom (congrArg Over.left hx₀) ≫ Spec.map (CommRingCat.ofHom (residueMap x.algebra)) ≫
+      eqToHom (congrArg Over.left hx₀) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueMap x.algebra)) ≫
         eqToHom (congrArg Over.left x.base).symm := by
     rw [← hb]
     simp only [Functor.comp_map, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
@@ -576,8 +578,8 @@ theorem arrow_comp_tangentArrowOfIso :
 /-- A transport of spectra along an identification of algebras is the spectrum of the
 identification. -/
 theorem eqToHom_eq_spec_map_eqToHom (A A' : ArtinianLocalAlgCat.{u, u, u} Λ k) (h : A = A')
-    (E : Spec (.of A') = Spec (.of A)) :
-    eqToHom E = Spec.map (CommRingCat.ofHom (eqToHom h).hom.toRingHom) := by
+    (E : AlgebraicGeometry.Spec (.of A') = AlgebraicGeometry.Spec (.of A)) :
+    eqToHom E = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (eqToHom h).hom.toRingHom) := by
   subst h
   simp
 
@@ -672,9 +674,9 @@ attribute [local instance] PredeformationConstruction.category
 /-- The spectrum of `k[V]` lies in the site. -/
 theorem contains_spec_squareZero (y₀ : CartesianProperFlatSpaces B S hS)
     (hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) (V : FGModuleCat.{u} k) :
-    B.Contains (Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))) := by
-  have h : B.inclusion.obj ((cartesianProperFlatProjection B S hS).obj y₀).left = Spec (.of k) :=
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (_root_.Algebra.algebraMap Λ k)) ≫ iΛ)) (V : FGModuleCat.{u} k) :
+    B.Contains (AlgebraicGeometry.Spec (.of ((artinianSquareZeroExtensionFunctor Λ k).obj V))) := by
+  have h : B.inclusion.obj ((cartesianProperFlatProjection B S hS).obj y₀).left = AlgebraicGeometry.Spec (.of k) :=
     congrArg Comma.left hy₀
   exact contains_spec_of_artinianLocalAlgCat _
     (h ▸ ((cartesianProperFlatProjection B S hS).obj y₀).left.property)
@@ -712,3 +714,4 @@ end Injective
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

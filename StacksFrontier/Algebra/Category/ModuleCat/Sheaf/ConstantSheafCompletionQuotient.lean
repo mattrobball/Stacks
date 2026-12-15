@@ -466,9 +466,9 @@ theorem shortExact_map_completedConstantIdealShortComplex_sections (U : C) :
   have hev : PreservesLimitsOfShape ℕᵒᵖ ((sheafSections J (ModuleCat.{w} R)).obj (op U)) :=
     preservesLimitsOfShape_of_natIso
       (sheafSectionsNatIsoEvaluation (J := J) (A := ModuleCat.{w} R) (X := U)).symm
-  have hlim := (adicIdealSectionsTower J I U).shortExact_map_lim_of_isMittagLeffler
+  have hlim := (CategoryTheory.ShortComplex.shortExact_map_lim_of_isMittagLeffler (adicIdealSectionsTower J I U)
     (shortExact_adicIdealSectionsTower_app J I U)
-    (isMittagLeffler_adicIdealSectionsTower J I U)
+    (isMittagLeffler_adicIdealSectionsTower J I U))
   refine ShortComplex.shortExact_of_iso (ShortComplex.isoMk
     (preservesLimitIso ((sheafSections J (ModuleCat.{w} R)).obj (op U))
       (adicIdealQuotientSheafSystem J I))

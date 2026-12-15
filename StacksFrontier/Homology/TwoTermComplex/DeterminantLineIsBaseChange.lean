@@ -30,6 +30,7 @@ quasi-isomorphism and of its base change.
   of a degreewise-surjective quasi-isomorphism commutes with base change.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -326,3 +327,4 @@ end QuasiIso
 end TwoTermComplex
 
 end
+end Stacks

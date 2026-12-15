@@ -57,6 +57,7 @@ Stacks 0DKI (3), which needs `g` of finite Tor dimension, and `Spec ℤ/2 ⟶ Sp
 * [Stacks Project, Tag 0DKI](https://stacks.math.columbia.edu/tag/0DKI)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance]
   AlgebraicGeometry.Space.modulePullback_representedSpaceMap_preservesZeroMorphisms
@@ -73,12 +74,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space.SheafHomBaseChangeCounterexample
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -231,8 +233,8 @@ end Ring
 
 section Affine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- The algebraic space represented by `U`. -/
 abbrev space : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
@@ -245,7 +247,7 @@ abbrev structureComplex :
 
 /-- Every term of `structureComplex U` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_structureComplex_X (n : ℤ) :
-    ((structureComplex U).X n).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((structureComplex U).X n)) := by
   by_cases hn : n = 0
   · subst hn
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -305,7 +307,7 @@ theorem isZero_homology_sheafHom_iff
   let e₁ : (DerivedCategory.homologyFunctor _ q).obj K ≅
       (representedAffineAssociated B S hS U).obj ((DerivedCategory.homologyFunctor _ q).obj N) :=
     (DerivedCategory.homologyFunctor _ q).mapIso (asIso (adj.counit.app K)).symm ≪≫
-      ((representedAffineAssociated B S hS U).mapDerivedCategoryHomologyIso q).app N
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAffineAssociated B S hS U) q)).app N
   have h₁ : IsZero ((DerivedCategory.homologyFunctor _ q).obj K) ↔
       IsZero ((DerivedCategory.homologyFunctor _ q).obj N) := by
     have := (representedAffineAssociatedFullyFaithful B S hS U).faithful
@@ -416,8 +418,8 @@ end Affine
 
 section Pullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U U' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U U' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g₀ : U' ⟶ U)
   (h2 : (1 + 1 : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) * (1 + 1) = 0)
   (hker : ∀ r : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤),
@@ -463,7 +465,7 @@ def pullbackQuotDerivedIso :
     DerivedCategory.Q.mapIso
       ((representedAffineComplexPullbackIso B S hS g₀).app res.cochainComplex)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 variable {g₀ h2 hker} in
 /-- The differentials of `(R' ⊗_R P)^~` vanish when `2 = 0` in `R'`. -/
 theorem reducedComplex_d_eq_zero
@@ -550,18 +552,18 @@ abbrev reduction : R₄ ⟶ R₂ := CommRingCat.ofHom Stacks.Examples.ZModFour.t
 
 /-- A big fppf site containing `Spec ℤ/4` and `Spec ℤ/2`. -/
 abbrev site : BigFppfSite.{0} :=
-  (BigFppfSite.exists_containing ({Spec R₄, Spec R₂} : Set Scheme.{0})).choose
+  (BigFppfSite.exists_containing ({AlgebraicGeometry.Spec R₄, AlgebraicGeometry.Spec R₂} : Set AlgebraicGeometry.Scheme.{0})).choose
 
 /-- `site` contains `Spec ℤ/4`. -/
-theorem site_contains_four : site.Contains (Spec R₄) :=
-  (BigFppfSite.exists_containing ({Spec R₄, Spec R₂} : Set Scheme.{0})).choose_spec _ (by simp)
+theorem site_contains_four : site.Contains (AlgebraicGeometry.Spec R₄) :=
+  (BigFppfSite.exists_containing ({AlgebraicGeometry.Spec R₄, AlgebraicGeometry.Spec R₂} : Set AlgebraicGeometry.Scheme.{0})).choose_spec _ (by simp)
 
 /-- `site` contains `Spec ℤ/2`. -/
-theorem site_contains_two : site.Contains (Spec R₂) :=
-  (BigFppfSite.exists_containing ({Spec R₄, Spec R₂} : Set Scheme.{0})).choose_spec _ (by simp)
+theorem site_contains_two : site.Contains (AlgebraicGeometry.Spec R₂) :=
+  (BigFppfSite.exists_containing ({AlgebraicGeometry.Spec R₄, AlgebraicGeometry.Spec R₂} : Set AlgebraicGeometry.Scheme.{0})).choose_spec _ (by simp)
 
 /-- The base scheme `Spec ℤ/4`. -/
-abbrev base : Scheme.{0} := Spec R₄
+abbrev base : AlgebraicGeometry.Scheme.{0} := AlgebraicGeometry.Spec R₄
 
 /-- `Spec ℤ/4` over itself. -/
 abbrev U₄ : BigFppfOver site base site_contains_four :=
@@ -569,31 +571,31 @@ abbrev U₄ : BigFppfOver site base site_contains_four :=
 
 /-- `Spec ℤ/2` over `Spec ℤ/4`. -/
 abbrev U₂ : BigFppfOver site base site_contains_four :=
-  BigFppfOver.mk site base site_contains_four site_contains_two (Spec.map reduction)
+  BigFppfOver.mk site base site_contains_four site_contains_two (AlgebraicGeometry.Spec.map reduction)
 
 /-- The scheme underlying `U₄` is affine. -/
-instance : IsAffine ((BigFppfOver.toScheme site base site_contains_four).obj U₄) :=
-  inferInstanceAs (IsAffine (Spec R₄))
+instance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme site base site_contains_four).obj U₄) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R₄))
 
 /-- The scheme underlying `U₂` is affine. -/
-instance : IsAffine ((BigFppfOver.toScheme site base site_contains_four).obj U₂) :=
-  inferInstanceAs (IsAffine (Spec R₂))
+instance : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme site base site_contains_four).obj U₂) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R₂))
 
 /-- The closed immersion `Spec ℤ/2 ⟶ Spec ℤ/4`, over `Spec ℤ/4`. -/
 abbrev closedPoint : U₂ ⟶ U₄ :=
   BigFppfOver.homMk site base site_contains_four site_contains_four (𝟙 base)
-    (Spec.map reduction) (Category.comp_id _)
+    (AlgebraicGeometry.Spec.map reduction) (Category.comp_id _)
 
 /-- `g = g' : Spec ℤ/2 ⟶ Spec ℤ/4`, as a morphism of algebraic spaces. -/
 abbrev g : space U₂ ⟶ space U₄ := representedSpaceMap site base site_contains_four closedPoint
 
 /-- The ring of functions of `Spec ℤ/4` is `ℤ/4`. -/
 def ringEquivFour : ZMod 4 ≃+* Γ((BigFppfOver.toScheme site base site_contains_four).obj U₄, ⊤) :=
-  (Scheme.ΓSpecIso R₄).symm.commRingCatIsoToRingEquiv
+  (AlgebraicGeometry.Scheme.ΓSpecIso R₄).symm.commRingCatIsoToRingEquiv
 
 /-- The ring of functions of `Spec ℤ/2` is `ℤ/2`. -/
 def ringEquivTwo : ZMod 2 ≃+* Γ((BigFppfOver.toScheme site base site_contains_four).obj U₂, ⊤) :=
-  (Scheme.ΓSpecIso R₂).symm.commRingCatIsoToRingEquiv
+  (AlgebraicGeometry.Scheme.ΓSpecIso R₂).symm.commRingCatIsoToRingEquiv
 
 /-- `2 * 2 = 0` in the ring of functions of `Spec ℤ/4`. -/
 theorem two_mul_two_four :
@@ -697,12 +699,12 @@ every cartesian square, the base change map
 `AlgebraicGeometry.Space.smallEtaleDerivedSheafHomBaseChangeMap` is an isomorphism: it fails for
 `Y = X = Spec ℤ/4`, `f = id`, `E = (ℤ/4 ⧸ 2)^~`, `𝒢^• = 𝒪_X` and `g = g' : Spec ℤ/2 ⟶ Spec ℤ/4`. -/
 theorem not_forall_isIso_smallEtaleDerivedSheafHomBaseChangeMap_of_isPseudoCoherent :
-    ¬ ∀ {B : BigFppfSite.{0}} {S : Scheme.{0}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+    ¬ ∀ {B : BigFppfSite.{0}} {S : AlgebraicGeometry.Scheme.{0}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
       (f : X ⟶ Y), IsQuasiCompact B S hS f.hom → IsQuasiSeparated B S hS f.hom →
       ∀ (E : DerivedCategory (SheafOfModules.{0} (ringedToposStructureRingSheaf B S hS X))),
         RingedSite.IsPseudoCoherent (smallEtaleRingedSite B S hS X.obj X.property) E →
       ∀ (G : CochainComplex (SheafOfModules.{0} (ringedToposStructureRingSheaf B S hS X)) ℤ),
-        (∀ n, (G.X n).IsQuasicoherentOnSite) → (∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) →
+        (∀ n, (SheafOfModules.IsQuasicoherentOnSite (G.X n))) → (∀ n, IsFlatOver B S hS X.property f.hom (G.X n)) →
         (∃ a b : ℤ, ∀ i, (i < a ∨ b < i) → IsZero (G.X i)) →
       ∀ {X' Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
         (sq : IsPullback g' f' f g),
@@ -721,3 +723,4 @@ end Example
 end AlgebraicGeometry.Space.SheafHomBaseChangeCounterexample
 
 end
+end Stacks

@@ -168,13 +168,15 @@ conditions refer to are the pinned ones, so no choice is left open in them.
 * [Stacks Project, Tag 01YX](https://stacks.math.columbia.edu/tag/01YX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C] {X Y T : C} {a : X ⟶ Y} {b : Y ⟶ T}
   {c : X ⟶ T}
@@ -343,6 +345,7 @@ theorem pullbackSquareObjIso_paste {N' Wni Wnj Wi Wj M' : C} {pNi : N' ⟶ Wni} 
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The point-set lemma -/
 
@@ -360,7 +363,7 @@ theorem mem_union_of_eq_compl_singleton {X : Type u} {s : X} {U W : Set X} (hU :
   · exact Or.inl h
 
 /-- **The complement of a point and any open neighbourhood of it cover a scheme.** -/
-theorem sup_eq_top_of_eq_compl_singleton {S : Scheme.{u}} {s : S} {U W : S.Opens}
+theorem sup_eq_top_of_eq_compl_singleton {S : AlgebraicGeometry.Scheme.{u}} {s : S} {U W : S.Opens}
     (hU : (U : Set S) = {s}ᶜ) (hW : s ∈ W) : U ⊔ W = ⊤ := by
   apply le_antisymm le_top
   intro x _
@@ -368,7 +371,7 @@ theorem sup_eq_top_of_eq_compl_singleton {S : Scheme.{u}} {s : S} {U W : S.Opens
 
 namespace FinitePresentationSpacesOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The equivalence at a single neighbourhood of the point -/
 
@@ -387,14 +390,14 @@ theorem toScheme_map_eq_inclusion_map_hom (jU : U ⟶ Over.mk (𝟙 (B.obj hS)))
 /-- **The equivalence of Stacks 0E8Z at a single open neighbourhood of the point.** -/
 theorem isEquivalence_glueingFunctor_of_compl_singleton
     {iU : V ⟶ U} {iW : V ⟶ W} (hV : IsPullback iU iW jU jW)
-    (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-    (hWopen : IsOpenImmersion (B.inclusion.map W.hom))
+    (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+    (hWopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map W.hom))
     (hU : Set.range (B.inclusion.map U.hom) = {s}ᶜ)
     (hW : s ∈ Set.range (B.inclusion.map W.hom)) :
     (glueingFunctor B S hS hV.w).IsEquivalence := by
   have key : ∀ {X : BigFppfOver B S hS} (j : X ⟶ Over.mk (𝟙 (B.obj hS))),
-      IsOpenImmersion (B.inclusion.map X.hom) →
-        Mono j ∧ IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) := fun j h => by
+      AlgebraicGeometry.IsOpenImmersion (B.inclusion.map X.hom) →
+        Mono j ∧ AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j) := fun j h => by
     rw [toScheme_map_eq_inclusion_map_hom]
     exact ⟨(BigFppfOver.toScheme B S hS).mono_of_mono_map
       (by rw [toScheme_map_eq_inclusion_map_hom]; infer_instance), h⟩
@@ -419,7 +422,7 @@ noncomputable def baseChangeFactorIso {X Y T : BigFppfOver B S hS} {a : X ⟶ Y}
     baseChange B S hS c ≅ baseChange B S hS b ⋙ baseChange B S hS a :=
   Functor.fullyFaithfulCancelRight (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS X))
     (Functor.isoWhiskerLeft (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS T))
-      (Over.pullbackFactorIso (by rw [← Functor.map_comp, h])))
+      (CategoryTheory.Over.pullbackFactorIso (by rw [← Functor.map_comp, h])))
 
 /-- The comparison isomorphism of a factorisation is the one of
 `CategoryTheory.Over.pullbackFactorIso`, read in the slice of presheaves. -/
@@ -427,7 +430,7 @@ theorem baseChangeFactorIso_hom_app_left {X Y T : BigFppfOver B S hS} {a : X ⟶
     {c : X ⟶ T} (h : a ≫ b = c) (A : FinitePresentationSpacesOver B S hS T) :
     (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS X)).map
         ((baseChangeFactorIso B S hS h).hom.app A) =
-      (Over.pullbackFactorIso (a := yoneda.map a) (b := yoneda.map b) (c := yoneda.map c)
+      (CategoryTheory.Over.pullbackFactorIso (a := yoneda.map a) (b := yoneda.map b) (c := yoneda.map c)
         (by rw [← Functor.map_comp, h])).hom.app A.obj :=
   Functor.map_preimage _ _
 
@@ -452,7 +455,7 @@ theorem baseChangeFactorIso_assoc {X₁ X₂ X₃ X₄ : BigFppfOver B S hS} {a 
   rw [Functor.map_comp, Functor.map_comp, baseChangeFactorIso_hom_app_left,
     baseChangeFactorIso_hom_app_left, ι_map_baseChange_map, baseChangeFactorIso_hom_app_left,
     baseChangeFactorIso_hom_app_left]
-  exact Over.pullbackFactorObjIso_assoc (by rw [← Functor.map_comp, hab])
+  exact CategoryTheory.Over.pullbackFactorObjIso_assoc (by rw [← Functor.map_comp, hab])
     (by rw [← Functor.map_comp, hbc]) (by rw [← Functor.map_comp, h₁])
     (by rw [← Functor.map_comp, h₂]) A.obj
 
@@ -473,7 +476,7 @@ theorem baseChangeSquareIso_comp_map {Z' U' M₁ M₂ N₁ N₂ : BigFppfOver B 
   refine (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS N₁)).map_injective ?_
   simp only [Functor.map_comp, baseChangeSquareIso_hom_app_left, ι_map_baseChange_map,
     baseChangeFactorIso_hom_app_left]
-  exact Over.pullbackSquareObjIso_comp_map
+  exact CategoryTheory.Over.pullbackSquareObjIso_comp_map
     (by rw [← Functor.map_comp, ← Functor.map_comp, w₁])
     (by rw [← Functor.map_comp, ← Functor.map_comp, w₂])
     (by rw [← Functor.map_comp, c₁]) (by rw [← Functor.map_comp, ← Functor.map_comp, c₂])
@@ -543,7 +546,7 @@ theorem baseChangeSquareIso_paste {N' Wni Wnj Wi Wj M' : BigFppfOver B S hS} {pN
   refine (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS N')).map_injective ?_
   simp only [Functor.map_comp, baseChangeSquareIso_hom_app_left, ι_map_baseChange_map,
     baseChangeFactorIso_hom_app_left]
-  exact Over.pullbackSquareObjIso_paste (by rw [← Functor.map_comp, h₁])
+  exact CategoryTheory.Over.pullbackSquareObjIso_paste (by rw [← Functor.map_comp, h₁])
     (by rw [← Functor.map_comp, ← Functor.map_comp, h₂])
     (by rw [← Functor.map_comp, ← Functor.map_comp, h₃])
     (by rw [← Functor.map_comp, ← Functor.map_comp, h₄]) (by rw [← Functor.map_comp, h₅]) A.obj
@@ -751,8 +754,8 @@ variable {U M N : BigFppfOver B S hS} {s : S} {iU : N ⟶ U} {iM : N ⟶ M}
   (hiWn : ∀ {i j : I} (e : j ⟶ i), Wn.map e ≫ iWn i = iWn j ≫ W.map e)
   (hloc : IsFinitePresentationColimit B S hS W M pM hpM)
   (hoverlap : IsFinitePresentationColimit B S hS Wn N pN hpN)
-  (hUopen : IsOpenImmersion (B.inclusion.map U.hom))
-  (hWopen : ∀ i, IsOpenImmersion (B.inclusion.map (W.obj i).hom))
+  (hUopen : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.hom))
+  (hWopen : ∀ i, AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (W.obj i).hom))
   (hU : Set.range (B.inclusion.map U.hom) = {s}ᶜ)
   (hW : ∀ i, s ∈ Set.range (B.inclusion.map (W.obj i).hom))
 
@@ -870,12 +873,12 @@ theorem essSurj_glueingFunctor_of_colimit :
     (hWopen j) hU (hW j)
   obtain ⟨X, ⟨Ξ⟩⟩ := Functor.EssSurj.mem_essImage (F := glueingFunctor B S hS (hsqW j).w)
     (⟨⟨T.obj.left, (baseChange B S hS (W.map e)).obj Bi, φj.hom⟩, inferInstance⟩ :
-      IsoComma (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j)))
+      CategoryTheory.IsoComma (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j)))
   refine ⟨X, ⟨ObjectProperty.isoMk _ (Comma.isoMk
-    ((IsoComma.fst (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ)
+    ((CategoryTheory.IsoComma.fst (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ)
     (Iso.app (coneIso B S hS M W pM j) X ≪≫
       (baseChange B S hS (pM j)).mapIso
-        ((IsoComma.snd (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ) ≪≫ χ)
+        ((CategoryTheory.IsoComma.snd (baseChange B S hS (iUn j)) (baseChange B S hS (iWn j))).mapIso Ξ) ≪≫ χ)
     ?_)⟩⟩
   simp only [Functor.mapIso_hom]
   exact squareCondition_of_stage B S hS hsq.w (hsqW j).w (hpNU j) (hpNW j)
@@ -912,3 +915,4 @@ end FinitePresentationSpacesOver
 end AlgebraicGeometry
 
 end
+end Stacks

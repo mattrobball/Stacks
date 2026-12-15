@@ -37,16 +37,16 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable]
 
 /-- **The degree-zero points of the Picard functor form a subgroup.** -/
-def degreeZeroAddSubgroup (T : BigFppfOver B (Spec (.of k)) hk) :
+def degreeZeroAddSubgroup (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     AddSubgroup ((picardFunctor B hX hk f).obj (op T)) where
   carrier := (curveDegreeSubfunctor B hX hk f σ hσ 0).obj (op T)
   zero_mem' t := by
@@ -68,7 +68,7 @@ def degreeZeroAddSubgroup (T : BigFppfOver B (Spec (.of k)) hk) :
     omega
 
 /-- Restriction of degree-zero points along a morphism of test schemes, as a homomorphism. -/
-def degreeZeroMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
+def degreeZeroMap {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
     degreeZeroAddSubgroup B hX hk f σ hσ T →+ degreeZeroAddSubgroup B hX hk f σ hσ T' where
   toFun x := ⟨(picardFunctor B hX hk f).map g.op x.val,
     (curveDegreeSubfunctor B hX hk f σ hσ 0).map g.op x.property⟩
@@ -77,7 +77,7 @@ def degreeZeroMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T) :
 
 /-- **The degree-zero points of the Picard functor, as a presheaf of groups** (written
 multiplicatively). -/
-def degreeZeroGrpFunctor : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ GrpCat.{u + 1} where
+def degreeZeroGrpFunctor : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ GrpCat.{u + 1} where
   obj T := GrpCat.of (Multiplicative (degreeZeroAddSubgroup B hX hk f σ hσ T.unop))
   map {T T'} g := GrpCat.ofHom (degreeZeroMap B hX hk f σ hσ g.unop).toMultiplicative
   map_id T := by
@@ -118,7 +118,7 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
   Functor.Monoidal.ofChosenFiniteProducts in
 /-- **The Jacobian `Pic^0_{X/k}` of the curve**, as a group object in schemes over `k`. -/
 def jacobianGrp : Grp (Over (Spec (.of k))) :=
-  haveI := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  haveI := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
   letI := jacobianGrpObj B hX hk f σ hσ
   (Over.post B.inclusion).mapGrp.obj (Grp.mk (picardSchemeDegreeComponent B hX hk f σ hσ 0))
 
@@ -136,29 +136,29 @@ include σ hσ in
 variety** (Definition [Stacks, Tag 03RO]): a proper, geometrically integral group scheme. -/
 @[sga "2 XII 5.11" "(6), special case", sga "6 XII 1.2" "special case"]
 theorem isAbelianVariety_jacobian :
-    IsAbelianVariety k (jacobianGrp B hX hk f σ hσ).X := by
+    AlgebraicGeometry.IsAbelianVariety k (jacobianGrp B hX hk f σ hσ).X := by
   set J := (jacobianGrp B hX hk f σ hσ).X
   have hhom : J.hom = B.inclusion.map (picardSchemeDegreeComponent B hX hk f σ hσ 0).hom := rfl
   obtain ⟨hUC, hcpt, hirr⟩ := universallyClosed_picardSchemeDegreeComponent_zero B hX hk f σ hσ
   have : CompactSpace J.left := hcpt
   have : IrreducibleSpace J.left := hirr
-  have : SmoothOfRelativeDimension (genus (B.inclusion.map f)) J.hom :=
+  have : SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f)) J.hom :=
     smoothOfRelativeDimension_picardSchemeDegreeComponent B hX hk f σ hσ 0
-  have : Smooth J.hom := SmoothOfRelativeDimension.smooth (genus (B.inclusion.map f)) _
+  have : Smooth J.hom := SmoothOfRelativeDimension.smooth (AlgebraicGeometry.genus (B.inclusion.map f)) _
   have : UniversallyClosed J.hom := hUC
   have : CompactSpace (Spec (.of k)) := inferInstance
   have : QuasiCompact J.hom := (quasiCompact_iff_compactSpace J.hom).2 hcpt
-  have : J.left.IsSeparated := isSeparated_of_groupScheme_over_field (jacobianGrp B hX hk f σ hσ)
+  have : J.left.IsSeparated := AlgebraicGeometry.isSeparated_of_groupScheme_over_field (jacobianGrp B hX hk f σ hσ)
   have : IsSeparated (J.hom ≫ terminal.from _) := by
     rw [Subsingleton.elim (J.hom ≫ terminal.from _) (terminal.from J.left)]
     infer_instance
   have : IsSeparated J.hom := IsSeparated.of_comp J.hom (terminal.from _)
   have : IsProper J.hom := ⟨⟩
-  have : IsReduced J.left := isReduced_of_smooth J.hom
-  have : IsIntegral J.left := isIntegral_of_irreducibleSpace_of_isReduced _
-  have : GeometricallyIrreducible J.hom :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k J.left J.hom
-  have : GeometricallyIntegral J.hom := Stacks.AbelMap.geometricallyIntegral_of_smooth J.hom
+  have : AlgebraicGeometry.IsReduced J.left := AlgebraicGeometry.isReduced_of_smooth J.hom
+  have : AlgebraicGeometry.IsIntegral J.left := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.GeometricallyIrreducible J.hom :=
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k J.left J.hom
+  have : AlgebraicGeometry.GeometricallyIntegral J.hom := Stacks.AbelMap.geometricallyIntegral_of_smooth J.hom
   exact { toIsProperVariety := { }, toGeometricallyIntegral := inferInstance }
 
 end Stacks.PicardFunctor

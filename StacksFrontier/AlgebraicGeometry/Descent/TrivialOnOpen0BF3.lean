@@ -62,18 +62,20 @@ is carried by `RingedSpaceModuleAdjunction.modulePullbackComp`.
 * [Stacks Project, Tag 01CS](https://stacks.math.columbia.edu/tag/01CS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- **Pullback preserves triviality.** The pullback of a sheaf of modules isomorphic to the
 structure sheaf is isomorphic to the structure sheaf, for every morphism of ringed spaces. -/
-theorem isTrivial_modulePullback {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
+theorem isTrivial_modulePullback {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (h : X ⟶ Y)
     {L : _root_.SheafOfModules.{u} (structureSheafRing Y)}
     (hL : Nonempty (L ≅ _root_.SheafOfModules.unit (structureSheafRing Y))) :
     Nonempty ((modulePullback h).obj L ≅ _root_.SheafOfModules.unit (structureSheafRing X)) :=
@@ -82,7 +84,7 @@ theorem isTrivial_modulePullback {X Y : RingedSpace.{u, u}} (h : X ⟶ Y)
 
 /-- **Triviality of a restriction passes to a further restriction.** If `c` factors as
 `a ≫ b` and the pullback of `L` along `b` is trivial, then so is the pullback of `L` along `c`. -/
-theorem isTrivial_modulePullback_of_comp {X Y Z : RingedSpace.{u, u}}
+theorem isTrivial_modulePullback_of_comp {X Y Z : AlgebraicGeometry.RingedSpace.{u, u}}
     (a : X ⟶ Y) (b : Y ⟶ Z) (c : X ⟶ Z) (hc : a ≫ b = c)
     {L : _root_.SheafOfModules.{u} (structureSheafRing Z)}
     (hL : Nonempty ((modulePullback b).obj L ≅ _root_.SheafOfModules.unit (structureSheafRing Y))) :
@@ -93,7 +95,7 @@ theorem isTrivial_modulePullback_of_comp {X Y Z : RingedSpace.{u, u}}
 
 /-- `isTrivial_modulePullback` for a morphism of schemes, in the spelling of `IsTrivial` that
 names the structure sheaf by the scheme's presheaf of rings. -/
-theorem isTrivial_modulePullback_scheme {X Y : Scheme.{u}} (h : X ⟶ Y)
+theorem isTrivial_modulePullback_scheme {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y)
     {L : _root_.SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)}
     (hL : IsTrivial Y.presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) Y.IsSheaf) L) :
@@ -103,7 +105,7 @@ theorem isTrivial_modulePullback_scheme {X Y : Scheme.{u}} (h : X ⟶ Y)
   isTrivial_modulePullback _ hL
 
 /-- `isTrivial_modulePullback_of_comp` for morphisms of schemes. -/
-theorem isTrivial_modulePullback_scheme_of_comp {X Y Z : Scheme.{u}}
+theorem isTrivial_modulePullback_scheme_of_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (a : X ⟶ Y) (b : Y ⟶ Z) (c : X ⟶ Z) (hc : a ≫ b = c)
     {L : _root_.SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)}
     (hL : IsTrivial Y.presheaf
@@ -117,7 +119,7 @@ theorem isTrivial_modulePullback_scheme_of_comp {X Y Z : Scheme.{u}}
 
 section Faces
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **The three triviality hypotheses of Tag 0BF3 are necessary.** If `L` is trivial on all of
 `X ×_S Y` then its restrictions to the face `1 × τ`, to the face `σ × 1` and to the fibre over
@@ -194,7 +196,7 @@ end Faces
 
 /-- **The conclusion of Tag 0BF3 is monotone in the open.** If the restriction of `L` to
 `P ×_S U` is trivial and `V ≤ U`, then the restriction of `L` to `P ×_S V` is trivial. -/
-theorem isTrivial_modulePullback_fst_ι_of_le {S P : Scheme.{u}} (p : P ⟶ S)
+theorem isTrivial_modulePullback_fst_ι_of_le {S P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S)
     {U V : S.Opens} (hVU : V ≤ U)
     (L : _root_.SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
     (h : IsTrivial (pullback p U.ι).presheaf
@@ -207,9 +209,10 @@ theorem isTrivial_modulePullback_fst_ι_of_le {S P : Scheme.{u}} (p : P ⟶ S)
       ((modulePullback (pullback.fst p V.ι).toLRSHom.toShHom).obj L) :=
   isTrivial_modulePullback_scheme_of_comp
     (pullback.lift (pullback.fst p V.ι) (pullback.snd p V.ι ≫ S.homOfLE hVU)
-      (by rw [pullback.condition, Category.assoc, Scheme.homOfLE_ι]))
+      (by rw [pullback.condition, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]))
     (pullback.fst p U.ι) (pullback.fst p V.ι) (by rw [pullback.lift_fst]) h
 
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

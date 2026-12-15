@@ -140,12 +140,12 @@ section Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
@@ -156,7 +156,7 @@ pullback `f^*K`.
 
 This is the computation assertion of Stacks 06YY, packaged as an isomorphism with the two
 comparisons between `Q` and `Qh ∘ quotient` inserted at either end. -/
-def flatPullbackIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def flatPullbackIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) K)
@@ -175,7 +175,7 @@ def flatPullbackIso (hmos : f.u.IsMorphismOfSites Y.J X.J)
 
 /-- **The identification of the derived pullback of a K-flat complex with flat terms with its
 degreewise pullback is natural in the complex.** -/
-lemma flatPullbackIso_naturality (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma flatPullbackIso_naturality (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     {K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ}
     (a : K ⟶ L)
     (hK : CochainComplex.KFlatBifunctor.KFlat

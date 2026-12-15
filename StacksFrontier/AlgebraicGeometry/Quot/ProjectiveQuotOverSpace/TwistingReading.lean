@@ -46,86 +46,86 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
 
-open ProjectiveQuot
+open _root_.Stacks.AlgebraicGeometry.ProjectiveQuot
 
 universe u
 
-variable {B : BigFppfSite.{u}} {n : ℕ}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {n : ℕ}
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- The twisting sheaf `𝒪(d)` on `ℙⁿ_V` is quasi-coherent, being invertible. -/
-theorem isQuasicoherent_twistingSheaf (V : Scheme.{u}) (d : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isQuasicoherent_twistingSheaf (V : Scheme.{u}) (d : ℤ) :
     SheafOfModules.IsQuasicoherent (twistingSheaf n V d) :=
   Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule _
 
 /-- `𝓛₀ = 𝒪(1)` on `h_{ℙⁿ_ℤ}` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_twistingModuleBase :
-    (twistingModuleBase B n).IsQuasicoherentOnSite :=
-  Space.isQuasicoherentOnSite_associatedModule_schemeSpace (projectiveSiteBase B n) _
-    (isQuasicoherent_twistingSheaf ((𝒯).obj (siteBase B)) 1)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isQuasicoherentOnSite_twistingModuleBase :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_associatedModule_schemeSpace (projectiveSiteBase B n) _
+    (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isQuasicoherent_twistingSheaf ((𝒯).obj (siteBase B)) 1)
 
 /-- **The reading of `𝓛₀` on `ℙⁿ_ℤ` is the twisting sheaf** (Stacks 03DX): the inverse of the
 unit of the associated-module adjunction at the quasi-coherent twisting sheaf. -/
-def zariskiReadingTwistingModuleBaseIso :
-    Space.representedZariskiModule B integerBase B.contains_integerBase (projectiveSiteBase B n)
-        (twistingModuleBase B n) ≅
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.zariskiReadingTwistingModuleBaseIso :
+    Stacks.AlgebraicGeometry.Space.representedZariskiModule B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (projectiveSiteBase B n)
+        (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n) ≅
       twistingSheaf n ((𝒯).obj (siteBase B)) 1 :=
   haveI := isIso_zariskiAdjunction_unit_app (projectiveSiteBase B n)
     (twistingSheaf n ((𝒯).obj (siteBase B)) 1)
-    (isQuasicoherent_twistingSheaf ((𝒯).obj (siteBase B)) 1)
+    (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isQuasicoherent_twistingSheaf ((𝒯).obj (siteBase B)) 1)
   (asIso ((zariskiAdjunction B (projectiveSiteBase B n)).unit.app
     (twistingSheaf n ((𝒯).obj (siteBase B)) 1))).symm
 
 /-- **The reading on `ℙⁿ_V` of the inverse image of `𝓛₀` along `h_{ℙⁿ_V} ⟶ h_{ℙⁿ_ℤ}` is
 `𝒪_{ℙⁿ_V}(1)`**: the reading commutes with that inverse image, and `ℙⁿ_V ⟶ ℙⁿ_ℤ` carries the
 twisting sheaf to the twisting sheaf. -/
-def readingTwistingModuleBaseIso (V : BigFppfOver B integerBase B.contains_integerBase) :
-    Space.representedZariskiModule B integerBase B.contains_integerBase (projectiveSite B n V)
-        ((Space.modulePullback B integerBase B.contains_integerBase
-          (Space.representedSpaceMap B integerBase B.contains_integerBase
-            (projectiveSiteMap B n (toSiteBase B V)))).obj (twistingModuleBase B n)) ≅
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.readingTwistingModuleBaseIso (V : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase) :
+    Stacks.AlgebraicGeometry.Space.representedZariskiModule B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (projectiveSite B n V)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+            (projectiveSiteMap B n (toSiteBase B V)))).obj (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)) ≅
       twistingSheaf n ((𝒯).obj V) 1 :=
-  (Space.representedZariskiModulePullbackIso B integerBase B.contains_integerBase
+  (Stacks.AlgebraicGeometry.Space.representedZariskiModulePullbackIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
       (projectiveSiteMap B n (toSiteBase B V))
-      (Space.relativelyRepresentable_yoneda_map B integerBase B.contains_integerBase _)
-      (twistingModuleBase B n) isQuasicoherentOnSite_twistingModuleBase).symm ≪≫
-    (Scheme.Modules.pullback (projectiveSpaceOverMap n ((𝒯).map (toSiteBase B V)))).mapIso
-      zariskiReadingTwistingModuleBaseIso ≪≫
-    ProjectiveQuot.twistingSheafPullbackIso (n := n) ((𝒯).map (toSiteBase B V)) 1
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase _)
+      (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n) Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.isQuasicoherentOnSite_twistingModuleBase).symm ≪≫
+    (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.projectiveSpaceOverMap n ((𝒯).map (toSiteBase B V)))).mapIso
+      Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.zariskiReadingTwistingModuleBaseIso ≪≫
+    twistingSheafPullbackIso (n := n) ((𝒯).map (toSiteBase B V)) 1
 
-variable {D : Space.QuotSituation B integerBase B.contains_integerBase} (E : ProjectiveFrame B n D)
+variable {D : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase} (E : Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.ProjectiveFrame B n D)
 
 /-- **The reading of `𝓛_T` on `ℙⁿ_T` is `𝒪_{ℙⁿ_T}(1)`**, for a test scheme `T` over `B`: the
 composite `h_{ℙⁿ_T} ≅ X_T ⟶ X ⟶ ℙⁿ_ℤ` is the morphism represented by `ℙⁿ_T ⟶ ℙⁿ_ℤ`. -/
-def readingTwistingModuleIso (T : Space.SchemesOver D.Y) :
-    (reading E T).obj ((Space.modulePullback B integerBase B.contains_integerBase
-        (D.sourceProjection T)).obj (twistingModule E)) ≅
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.readingTwistingModuleIso (T : Stacks.AlgebraicGeometry.Space.SchemesOver D.Y) :
+    (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.reading E T).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+        (D.sourceProjection T)).obj (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E)) ≅
       twistingSheaf n ((𝒯).obj T.left) 1 :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       ((𝒯).obj (projectiveSite B n T.left)) (projectiveSite B n T.left).left.property).mapIso
-    ((Space.representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
       (projectiveSite B n T.left)).inverse.mapIso
-      ((Space.modulePullback B integerBase B.contains_integerBase (spaceIso E T).hom).mapIso
-          ((Space.modulePullbackTriangle B integerBase B.contains_integerBase
-            (rfl : D.sourceProjection T ≫ E.toProjective = _)).app (twistingModuleBase B n)).symm ≪≫
-        ((Space.modulePullbackTriangle B integerBase B.contains_integerBase
-          (spaceIso_hom_sourceProjection_toProjective E T)).app (twistingModuleBase B n)).symm)) ≪≫
-    readingTwistingModuleBaseIso T.left
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.spaceIso E T).hom).mapIso
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+            (rfl : D.sourceProjection T ≫ E.toProjective = _)).app (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)).symm ≪≫
+        ((Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+          (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.spaceIso_hom_sourceProjection_toProjective E T)).app (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)).symm)) ≪≫
+    Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.readingTwistingModuleBaseIso T.left
 
 /-- **The reading of `𝓛` on `ℙⁿ_W` is `𝒪_{ℙⁿ_W}(1)`**, when `B ≅ h_W`: the composite
 `h_{ℙⁿ_W} ≅ X ⟶ ℙⁿ_ℤ` is the morphism represented by `ℙⁿ_W ⟶ ℙⁿ_ℤ`. -/
-def baseReadingTwistingModuleIso {W : BigFppfOver B integerBase B.contains_integerBase}
-    (φ : schemeSpace W ≅ D.Y) :
-    (baseReading E φ).obj (twistingModule E) ≅
+def _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.baseReadingTwistingModuleIso {W : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase}
+    (φ : Stacks.AlgebraicGeometry.schemeSpace W ≅ D.Y) :
+    (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.baseReading E φ).obj (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModule E) ≅
       Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n ((𝒯).obj W) :=
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       ((𝒯).obj (projectiveSite B n W)) (projectiveSite B n W).left.property).mapIso
-    ((Space.representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
       (projectiveSite B n W)).inverse.mapIso
-      ((Space.modulePullbackTriangle B integerBase B.contains_integerBase
-          (baseSpaceIso_hom_toProjective E φ)).app (twistingModuleBase B n)).symm) ≪≫
-    readingTwistingModuleBaseIso W
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackTriangle B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+          (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.baseSpaceIso_hom_toProjective E φ)).app (Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.twistingModuleBase B n)).symm) ≪≫
+    Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace.readingTwistingModuleBaseIso W
 
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 

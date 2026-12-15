@@ -69,15 +69,17 @@ the closed immersions anyway in order to reach the scheme-level pushout.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of the big fppf category over `S` whose underlying morphism of schemes is a
 monomorphism has monomorphic Yoneda image.**
@@ -101,7 +103,7 @@ theorem ker_le_of_mem_range_yoneda_map {R V : BigFppfOver B S hS} (j : R ⟶ V)
   change ((BigFppfOver.toScheme B S hS).map j).ker ≤
       ((BigFppfOver.toScheme B S hS).map (ψ ≫ j)).ker
   rw [Functor.map_comp]
-  exact Scheme.Hom.le_ker_comp _ _
+  exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 /-- **A point of `h_V` lies in the range of a closed immersion `j` of the site exactly when the
 ideal sheaf of `j` is contained in its kernel.**
@@ -151,7 +153,7 @@ theorem exists_closedImmersion_ker_eq (V : BigFppfOver B S hS)
   · rw [← hε]
     exact (MorphismProperty.cancel_left_of_respectsIso
       (P := @AlgebraicGeometry.IsClosedImmersion.{u}) ε.hom K.subschemeι).2 inferInstance
-  · rw [← hε, Scheme.Hom.ker_comp_of_isIso, Scheme.IdealSheafData.ker_subschemeι]
+  · rw [← hε, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
 
 /-- **The scheme-theoretic intersection of two closed subspaces of a representable algebraic
 space is cut out by the sum of their ideal sheaves.**
@@ -219,3 +221,4 @@ theorem schemeTheoreticUnion_eq_range_yoneda_map {R₁ R₂ R₃ V : BigFppfOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -89,11 +89,11 @@ theorem derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit
     (letI := derivedMonoidalStructure Rc
     derivedTensorDualToSheafHom Rc L M ▷ L ≫ derivedSheafHomCounit Rc L M =
       derivedDualContraction Rc M L) := by
-  have h := compositionApplicationLaw Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc)) M
+  have h := compositionApplicationLaw Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M
   unfold CompositionApplicationLaw at h
   rw [derivedSheafHomCounit_structureSheaf_eq_derivedDualEvaluation] at h
   exact derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_laws
-    Rc L M (RingedSite.derivedDualEvaluation (ringedSite Rc) L) h
+    Rc L M (AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) L) h
     (derivedStructureSheafHomIso_inv_whiskerRight_comp_derivedSheafHomCounit_monoidal Rc M)
 
 section RingedSpace
@@ -137,13 +137,13 @@ theorem derivedDualPairingSquare
     (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).map
           (derivedDualContraction X.sheaf K E))
-        ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
           (((derivedTensor X.sheaf).obj
             (((derivedTensor X.sheaf).obj K).obj (derivedDual X.sheaf E))).obj E)).symm
           (derivedSectionTensor X.sheaf
-            (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf)
               (((derivedTensor X.sheaf).obj K).obj (derivedDual X.sheaf E)) ξ)
-            (RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) E η))) =
+            (AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite X.sheaf) E η))) =
       (DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
         ((derivedModuleGlobalSections (ringedSite X.sheaf)).map
           (derivedTensorDualGlobalSectionsMap X.sheaf E K ξ)) η := by

@@ -45,9 +45,9 @@ family of the scheme `W`, and they are charts of the `Yᵢ`.
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -57,34 +57,34 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-attribute [local instance] etaleModulePullback_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.etaleModulePullback_additive
 
 section Covering
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-variable {Y : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS} {f : Y ⟶ schemeSpace T}
-  {ι : Type u} {Tᵢ : ι → BigFppfOver B S hS} {τ : ∀ i, Tᵢ i ⟶ T}
-  (hτet : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (τ i)))
-  (hτsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj T,
-    ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (τ i)))
-  {Yᵢ : ι → AlgebraicSpaces B S hS} {p : ∀ i, Yᵢ i ⟶ Y} {q : ∀ i, Yᵢ i ⟶ schemeSpace (Tᵢ i)}
-  (hsq : ∀ i, IsPullback (p i) (q i) f (schemeSpaceMap (τ i)))
+variable {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {f : Y ⟶ Stacks.AlgebraicGeometry.schemeSpace T}
+  {ι : Type u} {Tᵢ : ι → Stacks.AlgebraicGeometry.BigFppfOver B S hS} {τ : ∀ i, Tᵢ i ⟶ T}
+  (hτet : ∀ i, Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (τ i)))
+  (hτsurj : ∀ x : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T,
+    ∃ i, x ∈ Set.range ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (τ i)))
+  {Yᵢ : ι → Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {p : ∀ i, Yᵢ i ⟶ Y} {q : ∀ i, Yᵢ i ⟶ Stacks.AlgebraicGeometry.schemeSpace (Tᵢ i)}
+  (hsq : ∀ i, IsPullback (p i) (q i) f (Stacks.AlgebraicGeometry.schemeSpaceMap (τ i)))
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 include hτet hsq in
 /-- The base change of an étale morphism of schemes of the site is étale. -/
-theorem isEtale_of_isPullback_of_etale (i : ι) : IsEtale B S hS (p i).hom :=
-  isEtale_of_isPullback B S hS (q i) (p i) (schemeSpaceMap (τ i)) f (hsq i).flip
-    ((isEtale_iff_presheaf_of_yoneda B S hS _).2
-      ((presheaf_yoneda_map_etale_iff B S hS (τ i)).2 (hτet i)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback_of_etale (i : ι) : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (p i).hom :=
+  Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback B S hS (q i) (p i) (Stacks.AlgebraicGeometry.schemeSpaceMap (τ i)) f (hsq i).flip
+    ((Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS _).2
+      ((Stacks.AlgebraicGeometry.Space.presheaf_yoneda_map_etale_iff B S hS (τ i)).2 (hτet i)))
 
 /-- **Base change of a cartesian square along a pullback of representables.** Given a cartesian
 square `Y' ⟶ Y`, `Y' ⟶ yoneda T'` over `F : Y ⟶ yoneda T` and `yoneda τ`, and a morphism
 `g : yoneda X ⟶ Y` lifting `yoneda w`, the projection `yoneda (X ×_T T') ⟶ yoneda X` is a
 pullback of `Y' ⟶ Y` along `g`. -/
-private theorem exists_isPullback_yoneda_map_pullback_fst {C : Type*} [Category C] {X T T' : C}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_yoneda_map_pullback_fst {C : Type*} [Category C] {X T T' : C}
     (w : X ⟶ T) (τ : T' ⟶ T) [HasPullback w τ] {Y Y' : Cᵒᵖ ⥤ Type _} {F : Y ⟶ yoneda.obj T}
     {P : Y' ⟶ Y} {Q : Y' ⟶ yoneda.obj T'} (hsq : IsPullback P Q F (yoneda.map τ))
     (g : yoneda.obj X ⟶ Y) (hw : yoneda.map w = g ≫ F) :
@@ -104,12 +104,12 @@ include hτet hτsurj hsq in
 be an étale covering family of a scheme `T` of the site and `Yᵢ = Y ×_T Tᵢ` for an algebraic
 space `Y` over `T`. Every étale scheme chart `W` of `Y` has a covering sieve whose members are all
 isomorphic to charts of `Y` obtained by postcomposing a chart of some `Yᵢ` with `Yᵢ ⟶ Y`. -/
-theorem exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering
-    (hp : ∀ i, IsEtale B S hS (p i).hom) (W : SmallEtale B S hS Y.obj) :
-    ∃ R : Sieve W, R ∈ SmallEtale.topology B S hS Y.obj W ∧
-      ∀ ⦃W' : SmallEtale B S hS Y.obj⦄ (a : W' ⟶ W), R a →
-        ∃ (i : ι) (W'' : SmallEtale B S hS (Yᵢ i).obj),
-          Nonempty ((smallEtalePostcomp B S hS (p i) (hp i)).obj W'' ≅ W') := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering
+    (hp : ∀ i, Stacks.AlgebraicGeometry.Space.IsEtale B S hS (p i).hom) (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    ∃ R : Sieve W, R ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj W ∧
+      ∀ ⦃W' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj⦄ (a : W' ⟶ W), R a →
+        ∃ (i : ι) (W'' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Yᵢ i).obj),
+          Nonempty ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (p i) (hp i)).obj W'' ≅ W') := by
   have : PreservesLimitsOfShape WalkingCospan (𝒯) := comp_preservesLimitsOfShape _ _
   let w : W.obj.left ⟶ T := yoneda.preimage (W.obj.hom ≫ f.hom)
   have hw : yoneda.map w = W.obj.hom ≫ f.hom := yoneda.map_preimage _
@@ -117,18 +117,18 @@ theorem exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering
       ((𝒯).map w) ((𝒯).map (τ i)) := fun i => (IsPullback.of_hasPullback w (τ i)).map (𝒯)
   have hfstEt : ∀ i, Etale ((𝒯).map (pullback.fst w (τ i))) := fun i =>
     MorphismProperty.of_isPullback (hP i).flip (hτet i)
-  choose v hv₁ hvsq using fun i => exists_isPullback_yoneda_map_pullback_fst w (τ i)
-    (AlgebraicSpaces.isPullback_hom B S hS (hsq i)) W.obj.hom hw
-  let Vc : ι → SmallEtale B S hS Y.obj := fun i =>
+  choose v hv₁ hvsq using fun i => Stacks.AlgebraicGeometry.Space.exists_isPullback_yoneda_map_pullback_fst w (τ i)
+    (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS (hsq i)) W.obj.hom hw
+  let Vc : ι → Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj := fun i =>
     ⟨CostructuredArrow.mk (yoneda.map (pullback.fst w (τ i)) ≫ W.obj.hom),
-      etale_comp_of_scheme B S hS (pullback.fst w (τ i)) W.obj.hom (hfstEt i) W.property⟩
+      Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS (pullback.fst w (τ i)) W.obj.hom (hfstEt i) W.property⟩
   let a : ∀ i, Vc i ⟶ W := fun i =>
     ObjectProperty.homMk (CostructuredArrow.homMk (pullback.fst w (τ i)) rfl)
-  let E : PreZeroHypercover.{u + 1} ((SmallEtale.toSchemes B S hS Y.obj).obj W) :=
+  let E : PreZeroHypercover.{u + 1} ((Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS Y.obj).obj W) :=
     { I₀ := ULift.{u + 1} ι
-      X := fun i => (SmallEtale.toSchemes B S hS Y.obj).obj (Vc i.down)
-      f := fun i => (SmallEtale.toSchemes B S hS Y.obj).map (a i.down) }
-  have hE : _root_.AlgebraicGeometry.IsEtaleCovering (⟨_, E⟩ : Covering B.Schemes) := by
+      X := fun i => (Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS Y.obj).obj (Vc i.down)
+      f := fun i => (Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes B S hS Y.obj).map (a i.down) }
+  have hE : Stacks.AlgebraicGeometry.IsEtaleCovering (⟨_, E⟩ : Stacks.Covering B.Schemes) := by
     change (E.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _
     rw [PreZeroHypercover.presieve₀_map]
     change Presieve.map B.inclusion (Presieve.ofArrows E.X E.f) ∈ Scheme.etalePrecoverage _
@@ -141,18 +141,18 @@ theorem exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering
     rw [← Scheme.Hom.comp_apply, (hP i).isoPullback_inv_fst, hz]
   let Rpre : Presieve W :=
     Presieve.ofArrows (fun i : ULift.{u + 1} ι => Vc i.down) (fun i => a i.down)
-  have hpre : Rpre ∈ SmallEtale.precoverage B S hS Y.obj W := by
-    rw [SmallEtale.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
+  have hpre : Rpre ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage B S hS Y.obj W := by
+    rw [Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
     exact B.presieve₀_mem_etalePrecoverage E hE
   refine ⟨Sieve.generate Rpre, Precoverage.generate_mem_toGrothendieck hpre, ?_⟩
   rintro W' g ⟨Z, h, k, hk, rfl⟩
   obtain ⟨⟨i⟩⟩ := hk
-  have hφ : Etale ((𝒯).map h.hom.left) := etale_toScheme_toOver_map B S hS _ h
-  let W'' : SmallEtale B S hS (Yᵢ i).obj :=
+  have hφ : Etale ((𝒯).map h.hom.left) := Stacks.AlgebraicGeometry.Space.etale_toScheme_toOver_map B S hS _ h
+  let W'' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (Yᵢ i).obj :=
     ⟨CostructuredArrow.mk (yoneda.map h.hom.left ≫ v i),
-      etale_comp_of_scheme B S hS h.hom.left (v i) hφ (presheaf_etale_of_isEtale B S hS
-        (isEtale_of_isPullback_yoneda B S hS (hvsq i).flip
-          ((isEtale_iff_presheaf_of_yoneda B S hS _).2 W.property)))⟩
+      Stacks.AlgebraicGeometry.Space.etale_comp_of_scheme B S hS h.hom.left (v i) hφ (Stacks.AlgebraicGeometry.Space.presheaf_etale_of_isEtale B S hS
+        (Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback_yoneda B S hS (hvsq i).flip
+          ((Stacks.AlgebraicGeometry.Space.isEtale_iff_presheaf_of_yoneda B S hS _).2 W.property)))⟩
   refine ⟨i, W'', ⟨ObjectProperty.isoMk _ (CostructuredArrow.isoMk (Iso.refl _) ?_)⟩⟩
   change 𝟙 _ ≫ W'.obj.hom = (yoneda.map h.hom.left ≫ v i) ≫ (p i).hom
   rw [Category.id_comp, Category.assoc, hv₁, ← CostructuredArrow.w h.hom]
@@ -161,19 +161,19 @@ theorem exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering
 include hτet hτsurj hsq in
 /-- **The restrictions to the members of a base-changed étale covering jointly reflect
 isomorphisms of sheaves of rings.** -/
-theorem isIso_of_forall_isIso_smallEtaleRingRestriction_map
-    (hp : ∀ i, IsEtale B S hS (p i).hom)
-    {F G : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u}} (φ : F ⟶ G)
-    (hφ : ∀ i, IsIso ((smallEtaleRingRestriction B S hS (p i) (hp i)).map φ)) : IsIso φ := by
-  refine Sheaf.isIso_of_forall_exists_mem_isIso_app φ fun W => ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_smallEtaleRingRestriction_map
+    (hp : ∀ i, Stacks.AlgebraicGeometry.Space.IsEtale B S hS (p i).hom)
+    {F G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) RingCat.{u}} (φ : F ⟶ G)
+    (hφ : ∀ i, IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleRingRestriction B S hS (p i) (hp i)).map φ)) : IsIso φ := by
+  refine Stacks.CategoryTheory.Sheaf.isIso_of_forall_exists_mem_isIso_app φ fun W => ?_
   obtain ⟨R, hR, hRW⟩ :=
-    exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering hτet hτsurj hsq hp W
+    Stacks.AlgebraicGeometry.Space.exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering hτet hτsurj hsq hp W
   refine ⟨R, hR, fun W' a ha => ?_⟩
   obtain ⟨i, W'', ⟨e⟩⟩ := hRW a ha
   have := hφ i
-  have h1 : IsIso (φ.hom.app (op ((smallEtalePostcomp B S hS (p i) (hp i)).obj W''))) :=
+  have h1 : IsIso (φ.hom.app (op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (p i) (hp i)).obj W''))) :=
     inferInstanceAs
-      (IsIso (((smallEtaleRingRestriction B S hS (p i) (hp i)).map φ).hom.app (op W'')))
+      (IsIso (((Stacks.AlgebraicGeometry.Space.smallEtaleRingRestriction B S hS (p i) (hp i)).map φ).hom.app (op W'')))
   have : IsIso (φ.hom.app (op W') ≫ G.obj.map e.op.hom) := by
     rw [← φ.hom.naturality e.op.hom]
     infer_instance
@@ -182,22 +182,22 @@ theorem isIso_of_forall_isIso_smallEtaleRingRestriction_map
 include hτet hτsurj hsq in
 /-- **The restrictions to the members of a base-changed étale covering jointly detect the zero
 module.** -/
-theorem isZero_of_forall_isZero_etaleModulePullback (hp : ∀ i, IsEtale B S hS (p i).hom)
-    (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (hM : ∀ i, IsZero ((etaleModulePullback.{u, u} B S hS (p i) (hp i)).obj M)) : IsZero M := by
-  rw [SheafOfModules.isZero_iff_forall_isZero_obj]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_of_forall_isZero_etaleModulePullback (hp : ∀ i, Stacks.AlgebraicGeometry.Space.IsEtale B S hS (p i).hom)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+    (hM : ∀ i, IsZero ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (p i) (hp i)).obj M)) : IsZero M := by
+  rw [Stacks.SheafOfModules.isZero_iff_forall_isZero_obj]
   intro W
   suffices hAb : IsZero (((SheafOfModules.toSheaf _).obj M).obj.obj (Opposite.op W)) by
     exact ModuleCat.isZero_iff_subsingleton.2 (AddCommGrpCat.isZero_iff_subsingleton.1 hAb)
   obtain ⟨R, hR, hRW⟩ :=
-    exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering hτet hτsurj hsq hp W
-  refine CategoryTheory.Sheaf.isZero_obj_of_mem_of_forall_isZero
+    Stacks.AlgebraicGeometry.Space.exists_mem_forall_smallEtalePostcomp_iso_of_isPullback_of_covering hτet hτsurj hsq hp W
+  refine Stacks.CategoryTheory.Sheaf.isZero_obj_of_mem_of_forall_isZero
     ((SheafOfModules.toSheaf _).obj M) hR fun W' a ha => ?_
   obtain ⟨i, W'', ⟨e⟩⟩ := hRW a ha
   have : Subsingleton
-      (M.val.obj (Opposite.op ((smallEtalePostcomp B S hS (p i) (hp i)).obj W''))) :=
+      (M.val.obj (Opposite.op ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (p i) (hp i)).obj W''))) :=
     ModuleCat.isZero_iff_subsingleton.1
-      ((SheafOfModules.isZero_iff_forall_isZero_obj _ _).1 (hM i) W'')
+      ((Stacks.SheafOfModules.isZero_iff_forall_isZero_obj _ _).1 (hM i) W'')
   exact (AddCommGrpCat.isZero_iff_subsingleton.2 this).of_iso (M.val.presheaf.mapIso e.op)
 
 include hτet hτsurj hsq in
@@ -205,18 +205,18 @@ include hτet hτsurj hsq in
 `f : Y ⟶ T` be a morphism from an algebraic space to a scheme of the site, `{τᵢ : Tᵢ ⟶ T}` an
 étale covering family, `Yᵢ = Y ×_T Tᵢ` and `cᵢ : Xᵢ ⟶ Yᵢ` the base change of `c : X ⟶ Y`. If
 every `cᵢ` has `cᵢ♯ : 𝒪_{Yᵢ} ≅ cᵢ,*𝒪_{Xᵢ}` and `R¹cᵢ,*𝒪_{Xᵢ} = 0`, so does `c`. -/
-theorem isStructureContraction_of_isPullback_of_covering {X : AlgebraicSpaces B S hS}
-    {c : X ⟶ Y} {Xᵢ : ι → AlgebraicSpaces B S hS} {pX : ∀ i, Xᵢ i ⟶ X} {cᵢ : ∀ i, Xᵢ i ⟶ Yᵢ i}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isStructureContraction_of_isPullback_of_covering {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {c : X ⟶ Y} {Xᵢ : ι → Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {pX : ∀ i, Xᵢ i ⟶ X} {cᵢ : ∀ i, Xᵢ i ⟶ Yᵢ i}
     (hX : ∀ i, IsPullback (pX i) (cᵢ i) c (p i))
-    (h : ∀ i, IsStructureContraction B S hS (cᵢ i)) : IsStructureContraction B S hS c := by
-  have hp := isEtale_of_isPullback_of_etale hτet hsq
-  refine ⟨isIso_of_forall_isIso_smallEtaleRingRestriction_map hτet hτsurj hsq hp _
-      fun i => (isIso_structureSharp_iff_of_isPullback (hX i) (hp i)).1 (h i).1, ?_⟩
-  have := hasInjectiveResolutions_modules B S hS X.obj X.property
-  refine isZero_of_forall_isZero_etaleModulePullback hτet hτsurj hsq hp _ fun i => ?_
-  have := hasInjectiveResolutions_modules B S hS (Xᵢ i).obj (Xᵢ i).property
+    (h : ∀ i, Stacks.AlgebraicGeometry.Space.IsStructureContraction B S hS (cᵢ i)) : Stacks.AlgebraicGeometry.Space.IsStructureContraction B S hS c := by
+  have hp := Stacks.AlgebraicGeometry.Space.isEtale_of_isPullback_of_etale hτet hsq
+  refine ⟨Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_smallEtaleRingRestriction_map hτet hτsurj hsq hp _
+      fun i => (Stacks.AlgebraicGeometry.Space.isIso_structureSharp_iff_of_isPullback (hX i) (hp i)).1 (h i).1, ?_⟩
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS X.obj X.property
+  refine Stacks.AlgebraicGeometry.Space.isZero_of_forall_isZero_etaleModulePullback hτet hτsurj hsq hp _ fun i => ?_
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS (Xᵢ i).obj (Xᵢ i).property
   exact IsZero.of_iso (h i).2
-    (firstHigherDirectImageStructureSheafEtaleBaseChangeIso (hX i) (hp i)).symm
+    (Stacks.AlgebraicGeometry.Space.firstHigherDirectImageStructureSheafEtaleBaseChangeIso (hX i) (hp i)).symm
 
 end Covering
 

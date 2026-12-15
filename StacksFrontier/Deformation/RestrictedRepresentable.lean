@@ -33,9 +33,10 @@ power series ring over `R`" is expressed by an `R`-algebra equivalence with
 `MvPowerSeries (Fin n) R`, where the `R`-algebra structure on `S` is the given morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -85,3 +86,4 @@ abbrev IsPowerSeriesOver
 end Deformation
 
 end
+end Stacks

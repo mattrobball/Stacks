@@ -42,7 +42,7 @@ the comparison of twists gives `ψ_{Proj}` of the pulled-back section `Φ⁻¹(q
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjBridge

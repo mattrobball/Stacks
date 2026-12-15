@@ -80,9 +80,10 @@ out of the same family of triangles.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open StacksDraft.BrutalPostnikov
 open scoped Simplicial
 
@@ -271,7 +272,7 @@ theorem distinguished_map_truncTriangle_moduleResolution
 /-- **Stacks 0D9Q(2) for the structure sheaf.** The structure sheaf of the total site is the
 derived colimit of the system `Yₙ[n]` of brutal truncations of its module resolution. -/
 theorem isHomotopyColimit_moduleResolutionSystem :
-    IsHomotopyColimit (moduleResolutionSystem D)
+    Pretriangulated.IsHomotopyColimit (moduleResolutionSystem D)
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} O) 0).obj (SheafOfModules.unit O)) :=
   isHomotopyColimit_of_iso
     (isHomotopyColimit_truncTower (A := SheafOfModules.{u} O) (moduleResolutionComplex D))
@@ -306,7 +307,7 @@ theorem isHomotopyColimit_map_moduleResolutionSystem
     (T : DerivedCategory (SheafOfModules.{u} O) ⥤ DerivedCategory (SheafOfModules.{u} O))
     [T.CommShift ℤ] [T.IsTriangulated]
     [PreservesColimit (Discrete.functor (moduleResolutionSystem D).obj) T] :
-    IsHomotopyColimit (moduleResolutionSystem D ⋙ T)
+    Pretriangulated.IsHomotopyColimit (moduleResolutionSystem D ⋙ T)
       (T.obj ((DerivedCategory.singleFunctor (SheafOfModules.{u} O) 0).obj
         (SheafOfModules.unit O))) :=
   (isHomotopyColimit_moduleResolutionSystem D).map T
@@ -317,3 +318,4 @@ end Derived
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -68,15 +68,17 @@ adic Noetherian rings.
 * [Stacks Project, Tag 0GCG](https://stacks.math.columbia.edu/tag/0GCG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The neighbourhoods of zero in an adic topological ring are countably generated, by the
 powers of an ideal of definition. -/
@@ -138,7 +140,7 @@ theorem flat_quotientMap_closure_of_hasPropertyULift_flatPropertyULift
   obtain ⟨⟨K, hKw⟩, hKeq, hIK, hst⟩ :=
     isPullback_formalSpectrumMap_stage_of_isTaut B S hS hA hC D E g hgt ⟨I, hI⟩
   subst hKeq
-  set y := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  set y := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   set G := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
   set k := (BigAffineFppf.inclusion B S hS).map
     (g.stageMap ⟨I, hI⟩ ⟨Ideal.closure (I.map g.toRingHom), hKw⟩ hIK) with hk
@@ -152,12 +154,12 @@ theorem flat_quotientMap_closure_of_hasPropertyULift_flatPropertyULift
       (by rw [hg, Iso.symm_hom, Iso.symm_hom]; exact (eU.inv_hom_id_assoc _).symm)
       (by rw [Iso.refl_hom, Category.id_comp]; rfl)
   -- The map `U ⟶ V ×_Y X` is representable étale.
-  set m : U ⟶ pullback b f := pullback.lift t a hsq.symm
+  set m : U ⟶ Limits.pullback b f := pullback.lift t a hsq.symm
   have hmet : IsRepresentableEtale B S hS m :=
     isRepresentableEtale_of_comp' B S hS m (pullback.snd b f)
       (isRepresentableEtale_pullback_snd B S hS b f hb) (by rw [pullback.lift_snd]; exact ha)
   -- Its base change `W ⟶ (V ×_Y X) ×_V T`.
-  set φ : y.obj _ ⟶ pullback vT (pullback.fst b f) :=
+  set φ : y.obj _ ⟶ Limits.pullback vT (pullback.fst b f) :=
     pullback.lift (y.map k) (uW ≫ m) (by rw [Category.assoc, pullback.lift_fst]; exact hW.w.symm)
     with hφ
   have hφsq : IsPullback uW φ m (pullback.snd vT (pullback.fst b f)) := by
@@ -208,7 +210,7 @@ theorem flat_quotientMap_closure_of_hasPropertyULift_flatPropertyULift
   have hk' := hfl _ _ _ (𝟙 _) k hc (Space.relative_id_etale.{u + 1} B S hS _) hchart
   rw [hk] at hk'
   exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp
-    (show AlgebraicGeometry.Flat (Spec.map (CommRingCat.ofHom
+    (show AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map g.toRingHom)) g.toRingHom hIK))) from hk')
 
 /-- **Stacks 0GCG.** A morphism `f : X ⟶ Y` of formal algebraic spaces over `S` which is
@@ -239,3 +241,4 @@ theorem isFlat_of_hasPropertyULift_flatPropertyULift {X Y : FppfSheaf B S hS} (f
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

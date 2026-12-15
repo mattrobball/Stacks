@@ -51,16 +51,18 @@ for the same reason, rather than with the definitionally equal
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The top open of an integral chart scheme is nonempty. -/
@@ -102,11 +104,11 @@ theorem chartFunctionFieldAlgebra_algebraMap (U : SmallEtale B S hS X.obj)
 /-- **The function field of an integral affine chart is the total ring of fractions of its
 regular functions.** -/
 theorem isFractionRing_chartFunctionField (U : SmallEtale B S hS X.obj)
-    [AlgebraicGeometry.IsIntegral (chartScheme U)] (hU : IsAffine (chartScheme U)) :
+    [AlgebraicGeometry.IsIntegral (chartScheme U)] (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     IsFractionRing ((structurePresheaf B S hS X.obj).obj (op U))
       ↥(chartScheme U).functionField :=
   have := hU
-  functionField_isFractionRing_of_isAffineOpen (chartScheme U) ⊤ (isAffineOpen_top _)
+  AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen (chartScheme U) ⊤ (AlgebraicGeometry.isAffineOpen_top _)
 
 /-- **The meromorphic functions on an integral affine chart are its function field.** Both are
 total rings of fractions of the regular functions on the chart — the first by Stacks 0EN6,
@@ -117,7 +119,7 @@ def chartMeromorphicFunctionFieldEquiv
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (U : SmallEtale B S hS X.obj)
-    [AlgebraicGeometry.IsIntegral (chartScheme U)] (hU : IsAffine (chartScheme U)) :
+    [AlgebraicGeometry.IsIntegral (chartScheme U)] (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op U)) ≃ₐ[
         (structurePresheaf B S hS X.obj).obj (op U)] ↥(chartScheme U).functionField :=
   letI := isFractionRing_meromorphicFunctionSheaf_obj B S hS X hwa hfin U hU
@@ -130,7 +132,7 @@ theorem chartMeromorphicFunctionFieldEquiv_algebraMap
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (U : SmallEtale B S hS X.obj)
-    [AlgebraicGeometry.IsIntegral (chartScheme U)] (hU : IsAffine (chartScheme U))
+    [AlgebraicGeometry.IsIntegral (chartScheme U)] (hU : AlgebraicGeometry.IsAffine (chartScheme U))
     (a : (structurePresheaf B S hS X.obj).obj (op U)) :
     chartMeromorphicFunctionFieldEquiv B S hS X hwa hfin U hU
         (algebraMap ((structurePresheaf B S hS X.obj).obj (op U))
@@ -141,3 +143,4 @@ theorem chartMeromorphicFunctionFieldEquiv_algebraMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

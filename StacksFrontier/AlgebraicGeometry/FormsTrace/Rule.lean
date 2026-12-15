@@ -35,18 +35,20 @@ local form of `Y` is the pull-back of the map of `Y/X` on that form.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A rule of trace maps on forms** (Stacks, Lemma 0FLB): to every finite syntomic morphism of
 schemes `f : Y ⟶ X` it assigns maps of `𝒪_X`-modules `Θ^p_{Y/X} : f_*Ω^p_{Y/ℤ} ⟶ Ω^p_{X/ℤ}`,
 `p ≥ 0`. -/
 abbrev FormsTraceRule : Type (u + 1) :=
-  ∀ ⦃X Y : Scheme.{u}⦄ (f : Y ⟶ X) [IsFinite f], Syntomic f → ∀ p : ℕ,
-    (Scheme.Modules.pushforward f).obj (Scheme.absoluteDifferentialForms Y p) ⟶
+  ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f], Syntomic f → ∀ p : ℕ,
+    (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (Scheme.absoluteDifferentialForms Y p) ⟶
       Scheme.absoluteDifferentialForms X p
 
 namespace FormsTraceRule
@@ -57,12 +59,12 @@ variable (Θ : FormsTraceRule.{u})
 `b ∈ Γ(Y, f⁻¹U)` and every `ω ∈ Γ(Ω^p_{X/ℤ}, U)`,
 `Θ^p_{Y/X}(b · f^*ω) = Trace_f(b) · ω`. -/
 def IsTrace : Prop :=
-  ∀ ⦃X Y : Scheme.{u}⦄ (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f) (p : ℕ) (U : X.Opens)
+  ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (hf : Syntomic f) (p : ℕ) (U : X.Opens)
     (b : Γ(Y, f ⁻¹ᵁ U)) (ω : Γ(Scheme.absoluteDifferentialForms X p, U)),
     haveI := AlgebraicGeometry.flat hf
     haveI := AlgebraicGeometry.locallyOfFinitePresentation hf
-    (Θ f hf p).app U (b • f.absoluteFormsPullback p U ω) =
-      (show Γ(X, U) from (f.finiteTrace).app U b) • ω
+    (Θ f hf p).app U (b • (AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback f) p U ω) =
+      (show Γ(X, U) from ((AlgebraicGeometry.Scheme.Hom.finiteTrace f)).app U b) • ω
 
 /-- **Condition (2) of Stacks, Lemma 0FLB**, on local sections: for every cartesian square
 `Y' = X' ×_X Y` of schemes (with `f : Y ⟶ X`, `f' : Y' ⟶ X'` finite syntomic), every open `U` of
@@ -70,34 +72,35 @@ def IsTrace : Prop :=
 `f'` on the restriction of the pull-back of `η` is the restriction of the pull-back of the map of
 `f` on `η`. -/
 def IsBaseChange : Prop :=
-  ∀ ⦃X Y X' Y' : Scheme.{u}⦄ (f : Y ⟶ X) (f' : Y' ⟶ X') (a : X' ⟶ X) (b : Y' ⟶ Y)
-    (sq : IsPullback b f' f a) [IsFinite f] [IsFinite f'] (hf : Syntomic f) (hf' : Syntomic f')
+  ∀ ⦃X Y X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (f : Y ⟶ X) (f' : Y' ⟶ X') (a : X' ⟶ X) (b : Y' ⟶ Y)
+    (sq : IsPullback b f' f a) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.IsFinite f'] (hf : Syntomic f) (hf' : Syntomic f')
     (p : ℕ) (U : X.Opens) (U' : X'.Opens) (hU : U' ≤ a ⁻¹ᵁ U)
     (η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)),
     (Θ f' hf' p).app U' ((Scheme.absoluteDifferentialForms Y' p).presheaf.map
         (homOfLE (AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hU)).op
-        (b.absoluteFormsPullback p (f ⁻¹ᵁ U) η)) =
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p (f ⁻¹ᵁ U) η))) =
       (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hU).op
-        (a.absoluteFormsPullback p U ((Θ f hf p).app U η))
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p U ((Θ f hf p).app U η)))
 
 /-- The unit form `1 ∈ Γ(Ω^0_{X/ℤ}, U)`. -/
-abbrev unitForm (X : Scheme.{u}) (U : X.Opens) : Γ(Scheme.absoluteDifferentialForms X (0 : ℕ), U) :=
+abbrev unitForm (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) : Γ(Scheme.absoluteDifferentialForms X (0 : ℕ), U) :=
   (Scheme.absoluteDifferentialFormsAlgebra X).one.eval (op U)
 
 /-- **In degree `0`, a rule with condition (1) is the trace** (Stacks, Proposition 0FLC (1)):
 `Θ^0_{Y/X}(b · 1) = Trace_f(b) · 1` for every local section `b` of `f_*𝒪_Y`. -/
-theorem IsTrace.apply_smul_unitForm {Θ : FormsTraceRule.{u}} (h : Θ.IsTrace) ⦃X Y : Scheme.{u}⦄
-    (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f) (U : X.Opens) (b : Γ(Y, f ⁻¹ᵁ U)) :
+theorem IsTrace.apply_smul_unitForm {Θ : FormsTraceRule.{u}} (h : Θ.IsTrace) ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄
+    (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (hf : Syntomic f) (U : X.Opens) (b : Γ(Y, f ⁻¹ᵁ U)) :
     haveI := AlgebraicGeometry.flat hf
     haveI := AlgebraicGeometry.locallyOfFinitePresentation hf
     (Θ f hf 0).app U (b • unitForm Y (f ⁻¹ᵁ U)) =
-      (show Γ(X, U) from (f.finiteTrace).app U b) • unitForm X U := by
+      (show Γ(X, U) from ((AlgebraicGeometry.Scheme.Hom.finiteTrace f)).app U b) • unitForm X U := by
   have h1 := h f hf 0 U b (unitForm X U)
-  have h2 : f.absoluteFormsPullback ((0 : ℕ) : ℤ) U (unitForm X U) = unitForm Y (f ⁻¹ᵁ U) :=
-    Scheme.Hom.relativeDifferentialFormsPullback_one f X.toSpecZ Y.toSpecZ (𝟙 _)
+  have h2 : (AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback f ((0 : ℕ) : ℤ) U (unitForm X U)) = unitForm Y (f ⁻¹ᵁ U) :=
+    Scheme.Hom.relativeDifferentialFormsPullback_one f (AlgebraicGeometry.Scheme.toSpecZ X) (AlgebraicGeometry.Scheme.toSpecZ Y) (𝟙 _)
       (Scheme.comp_toSpecZ f) U
   rwa [h2] at h1
 
 end FormsTraceRule
 
 end AlgebraicGeometry
+end Stacks

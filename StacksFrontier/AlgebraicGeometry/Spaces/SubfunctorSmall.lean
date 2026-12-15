@@ -42,13 +42,15 @@ above applicable to it, is `AlgebraicGeometry.BigFppfOver.essentiallySmall`.
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F : C ⥤ Type w}
 
@@ -92,3 +94,4 @@ theorem small [EssentiallySmall.{w} C] (F : C ⥤ Type w) : Small.{w} (Subfuncto
 end CategoryTheory.Subfunctor
 
 end
+end Stacks

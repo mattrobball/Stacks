@@ -23,12 +23,14 @@ strictly over `𝒞` is already enough to transport the weaker predicate `IsHomL
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴]
 
 /-- A functor `G` strictly over `𝒞` transports `IsHomLift` from the source structure
 functor to the target one: if `φ` lies over `f` for `p`, then `G.map φ` lies over the
@@ -38,7 +40,7 @@ lemma isHomLift_map_of_comp_eq {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {G : 𝒳
     q.IsHomLift f (G.map φ) := by
   subst hG
   obtain ⟨⟩ := ‹(G ⋙ q).IsHomLift f φ›
-  exact IsHomLift.map (p := q) (G.map φ)
+  exact CategoryTheory.Functor.IsHomLift.map (p := q) (G.map φ)
 
 /-- A *1-morphism of fibred categories over `𝒞`* (Stacks Definition 4.33.9 (2)) from
 `p : 𝒳 ⥤ 𝒞` to `q : 𝒴 ⥤ 𝒞`: a functor `G : 𝒳 ⥤ 𝒴` strictly over `𝒞` which preserves
@@ -66,10 +68,10 @@ lemma id (p : 𝒳 ⥤ 𝒞) : IsFibredOneMorphism p p (𝟭 𝒳) where
 
 /-- A composite of 1-morphisms of fibred categories over `𝒞` is a 1-morphism of fibred
 categories over `𝒞`. -/
-lemma comp {𝒵 : Type*} [Category 𝒵] {r : 𝒵 ⥤ 𝒞} {H : 𝒴 ⥤ 𝒵}
+lemma comp {𝒵 : Type*} [CategoryTheory.Category 𝒵] {r : 𝒵 ⥤ 𝒞} {H : 𝒴 ⥤ 𝒵}
     (hG : IsFibredOneMorphism p q G) (hH : IsFibredOneMorphism q r H) :
     IsFibredOneMorphism p r (G ⋙ H) where
-  comp_eq := by rw [Functor.assoc, hH.comp_eq, hG.comp_eq]
+  comp_eq := by rw [CategoryTheory.Functor.assoc, hH.comp_eq, hG.comp_eq]
   map_isStronglyCartesian := by
     intro _ _ f _ _ φ h
     exact hH.map_isStronglyCartesian f (G.map φ) (hG.map_isStronglyCartesian f φ h)
@@ -77,3 +79,4 @@ lemma comp {𝒵 : Type*} [Category 𝒵] {r : 𝒵 ⥤ 𝒞} {H : 𝒴 ⥤ 𝒵
 end IsFibredOneMorphism
 
 end CategoryTheory.Functor
+end Stacks

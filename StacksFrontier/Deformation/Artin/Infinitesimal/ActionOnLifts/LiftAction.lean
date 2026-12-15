@@ -23,9 +23,10 @@ diagonal of `A' ×_A A'` and the Eckmann–Hilton argument
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] Deformation.Artin.squareZeroRing
   CategoryTheory.Functor.Fiber
@@ -39,9 +40,9 @@ namespace Deformation.Artin
 section Deformations
 
 variable (A : Type u) [CommRing A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 namespace BasedRing
@@ -83,7 +84,7 @@ private lemma squareZeroMap_right (R : AffineDeformation A B S hS toS hA) {M N :
     (f : M ⟶ N) : (squareZeroMap R f).toHom.right =
       squareZeroOverMap A B S hS toS f := rfl
 
-private lemma tangent_natural (R : AffineDeformation A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+private lemma tangent_natural (R : AffineDeformation A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (T : TangentFunctorData A B S hS toS hA p x hx)
     {M N : SiteModule A B} (f : M ⟶ N)
     (a : T.functor.obj M) :
@@ -104,7 +105,7 @@ private lemma RingMap.toHom_id (R : AffineDeformation A B S hS toS hA)
     (D : BasedRing A B S hS toS hA R) : (RingMap.id R D).toHom = 𝟙 D.toAffine.under :=
   AffineDeformation.hom_ext (Spec.map_id _)
 
-private lemma map_id (R : AffineDeformation A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+private lemma map_id (R : AffineDeformation A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (D : BasedRing A B S hS toS hA R) (z : classes p x hx D) :
     map p x hx hp (RingMap.id R D) z = z := by
   change AffineDeformation.map p x hx hp _ z = z
@@ -144,7 +145,7 @@ private lemma RingMap.comp_inverse (R : AffineDeformation A B S hS toS hA)
   rw [he]
   exact e.apply_symm_apply r
 
-private def equivOfRingEquiv (R : AffineDeformation A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+private def equivOfRingEquiv (R : AffineDeformation A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {D E : BasedRing A B S hS toS hA R}
     (f : RingMap D E) (e : D.ring ≃+* E.ring) (he : f.hom = e.toRingHom) :
     classes p x hx D ≃ classes p x hx E where
@@ -245,7 +246,7 @@ private lemma squareZeroPair_snd (R : AffineDeformation A B S hS toS hA)
   · exact TrivSqZeroExt.snd_map (siteModuleSnd A B hA M N).hom.hom _
 
 private lemma tangent_pair_add (R : AffineDeformation A B S hS toS hA)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (T : TangentFunctorData A B S hS toS hA p x hx)
     {D : BasedRing A B S hS toS hA R}
     {M : SiteModule A B}
@@ -389,7 +390,7 @@ end BasedRing
 
 
 private theorem nonempty_actionOnLiftsData
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     (A' : Type u) [CommRing A']
     (hA' : B.Contains (Spec (.of A')))
@@ -398,7 +399,7 @@ private theorem nonempty_actionOnLiftsData
     (hq : Function.Surjective q)
     (hsq : (RingHom.ker q) ^ 2 = ⊥)
     (g : algebraOver A B S hS toS hA ⟶
-      (Over.mk toS' : BigFppfOver B S hS))
+      (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q)) :
     Nonempty (ActionOnLiftsData A B S hS toS hA p x hx
       (tangentFunctor A B S hS toS hA p x hx hp hRS)
@@ -545,7 +546,7 @@ with kernel `I`. Every orbit map is bijective, so the action is simply transitiv
 there is a lift. -/
 @[stacks 07Y9 "part (2)(b), the action of T_x(I) on the lifts over A'"]
 public noncomputable def exists_actionOnLifts
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp)
     (A' : Type u) [CommRing A']
     (hA' : B.Contains (Spec (.of A')))
@@ -554,7 +555,7 @@ public noncomputable def exists_actionOnLifts
     (hq : Function.Surjective q)
     (hsq : (RingHom.ker q) ^ 2 = ⊥)
     (g : algebraOver A B S hS toS hA ⟶
-      (Over.mk toS' : BigFppfOver B S hS))
+      (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q)) :
     ActionOnLiftsData A B S hS toS hA p x hx
       (tangentFunctor A B S hS toS hA p x hx hp hRS)
@@ -591,8 +592,8 @@ variable {A B S hS toS hA}
 pullback square. -/
 private lemma prod_isPullbackSquare {R : AffineDeformation A B S hS toS hA}
     (D E : BasedRing A B S hS toS hA R) :
-    IsPullback ((BigFppfOver.toScheme B S hS).map (fst D E).toHom.right).appTop
-      ((BigFppfOver.toScheme B S hS).map (snd D E).toHom.right).appTop
+    IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (fst D E).toHom.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (snd D E).toHom.right).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop
       (Spec.map (CommRingCat.ofHom E.aug)).appTop := by
   apply (ringPullbackIsPullback D.aug E.aug).of_iso'
@@ -756,3 +757,4 @@ end Deformations
 end Deformation.Artin
 
 end
+end Stacks

@@ -75,32 +75,34 @@ a pattern which the goal visibly contains.
 * [Stacks Project, Tag 0ETP](https://stacks.math.columbia.edu/tag/0ETP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Equal composites of morphisms of schemes agree on points. -/
-private theorem apply_apply_eq_of_comp_eq {X Y Z W : Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ W}
+private theorem apply_apply_eq_of_comp_eq {X Y Z W : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ Y} {b : Y ⟶ W}
     {c : X ⟶ Z} {d : Z ⟶ W} (h : a ≫ b = c ≫ d) (x : X) : b (a x) = d (c x) :=
-  (Scheme.Hom.comp_apply a b x).symm.trans
-    ((congrArg (fun k : X ⟶ W => k x) h).trans (Scheme.Hom.comp_apply c d x))
+  (AlgebraicGeometry.Scheme.Hom.comp_apply a b x).symm.trans
+    ((congrArg (fun k : X ⟶ W => k x) h).trans (AlgebraicGeometry.Scheme.Hom.comp_apply c d x))
 
 /-- The members of a standard V covering are jointly surjective.
 
 Given `t` in the base, the residue field `κ(t)` is a valuation ring, so the canonical morphism
 `Spec κ(t) ⟶ T` lifts, after an extension of valuation rings `κ(t) ⊆ W`, to some member of the
 family. The image of any point of `Spec W` under that lift is then a preimage of `t`. -/
-theorem IsStandardVCovering.exists_mem_range {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    [Finite I] {X : I → Scheme.{u}} [∀ i, IsAffine (X i)] {f : ∀ i, X i ⟶ T}
+theorem IsStandardVCovering.exists_mem_range {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    [Finite I] {X : I → AlgebraicGeometry.Scheme.{u}} [∀ i, AlgebraicGeometry.IsAffine (X i)] {f : ∀ i, X i ⟶ T}
     (hf : IsStandardVCovering X f) (t : T) : ∃ i, t ∈ Set.range (f i).base := by
   obtain ⟨W, _, _, _, e, _, i, h, hcomm⟩ :=
     hf (IsLocalRing.ResidueField (T.presheaf.stalk t)) (T.fromSpecResidueField t)
   refine ⟨i, h (IsLocalRing.closedPoint W), ?_⟩
-  exact (apply_apply_eq_of_comp_eq hcomm.symm _).trans (Scheme.fromSpecResidueField_apply t _)
+  exact (apply_apply_eq_of_comp_eq hcomm.symm _).trans (AlgebraicGeometry.Scheme.fromSpecResidueField_apply t _)
 
 /-- The members of a V covering are jointly surjective.
 
@@ -108,52 +110,52 @@ An affine open `U` containing the given point carries a standard V covering refi
 pullback of the family to `U`; that covering hits the point by
 `AlgebraicGeometry.IsStandardVCovering.exists_mem_range`, and the first projection of the
 fibre product carries the witness back to a member of the original family. -/
-theorem IsVCovering.exists_mem_range {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
+theorem IsVCovering.exists_mem_range {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ T} (hV : IsVCovering X f) (t : T) : ∃ i, t ∈ Set.range (f i).base := by
   obtain ⟨U, hU, htU, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := T) (x := t) (U := ⊤) (Opens.mem_top t)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := T) (x := t) (U := ⊤) (Opens.mem_top t)
   obtain ⟨𝒰, hfinite, haffine, hstd, ⟨ρ⟩⟩ := hV U hU
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   have : Finite 𝒰.I₀ := hfinite
-  have : ∀ j, IsAffine (𝒰.X j) := haffine
+  have : ∀ j, AlgebraicGeometry.IsAffine (𝒰.X j) := haffine
   obtain ⟨j, p, hp⟩ := hstd.exists_mem_range (⟨t, htU⟩ : U.toScheme)
   refine ⟨ρ.s₀ j, pullback.fst (f (ρ.s₀ j)) U.ι (ρ.h₀ j p), ?_⟩
   have hsnd : pullback.snd (f (ρ.s₀ j)) U.ι (ρ.h₀ j p) = (⟨t, htU⟩ : U.toScheme) :=
-    ((Scheme.Hom.comp_apply _ _ _).symm.trans
+    ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm.trans
       (congrArg (fun k : 𝒰.X j ⟶ U.toScheme => k p) (ρ.w₀ j))).trans hp
   exact (apply_apply_eq_of_comp_eq pullback.condition (ρ.h₀ j p)).trans
     (congrArg (fun y : U.toScheme => U.ι y) hsnd)
 
 /-- A standard ph covering stays one after composing every member with an isomorphism of the
 base, presented by the same proper surjection composed with that isomorphism. -/
-theorem StandardPHCovering.comp_isIso {ι : Type v} {T T' : Scheme.{u}} [IsAffine T]
-    [IsAffine T'] {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : StandardPHCovering f)
+theorem StandardPHCovering.comp_isIso {ι : Type v} {T T' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsAffine T'] {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T} (hf : StandardPHCovering f)
     (e : T ⟶ T') [IsIso e] : StandardPHCovering fun i ↦ f i ≫ e := by
   obtain ⟨P, g, j, hg, hgsurj, hj, hcover, hcomp⟩ := hf.exists_presentation
   have : Finite ι := hf.finite
-  have : IsProper g := hg
-  have : Surjective g := hgsurj
+  have : AlgebraicGeometry.IsProper g := hg
+  have : AlgebraicGeometry.Surjective g := hgsurj
   exact StandardPHCovering.of_presentation _ hf.isAffine (g ≫ e) j inferInstance inferInstance
     hj hcover fun i ↦ by rw [← Category.assoc, hcomp i]
 
 /-- A standard V covering whose members are flat and locally of finite presentation is an
 fppf covering: joint surjectivity is
 `AlgebraicGeometry.IsStandardVCovering.exists_mem_range`. -/
-theorem mem_fppfPrecoverage_of_isStandardVCovering {T : Scheme.{u}} [IsAffine T] {I : Type v}
-    [Finite I] (X : I → Scheme.{u}) [∀ i, IsAffine (X i)] (f : ∀ i, X i ⟶ T)
-    (hflat : ∀ i, Flat (f i)) (hfp : ∀ i, LocallyOfFinitePresentation (f i))
+theorem mem_fppfPrecoverage_of_isStandardVCovering {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] {I : Type v}
+    [Finite I] (X : I → AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsAffine (X i)] (f : ∀ i, X i ⟶ T)
+    (hflat : ∀ i, AlgebraicGeometry.Flat (f i)) (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i))
     (hstd : IsStandardVCovering X f) :
-    Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage T :=
-  (Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
     ⟨hstd.exists_mem_range, fun i ↦ ⟨hflat i, hfp i⟩⟩
 
 /-- A V covering whose members are flat and locally of finite presentation is an fppf
 covering: joint surjectivity is `AlgebraicGeometry.IsVCovering.exists_mem_range`. -/
-theorem mem_fppfPrecoverage_of_isVCovering {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u})
-    (f : ∀ i, X i ⟶ T) (hflat : ∀ i, Flat (f i))
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) (hV : IsVCovering X f) :
-    Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage T :=
-  (Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
+theorem mem_fppfPrecoverage_of_isVCovering {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, X i ⟶ T) (hflat : ∀ i, AlgebraicGeometry.Flat (f i))
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) (hV : IsVCovering X f) :
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
     ⟨hV.exists_mem_range, fun i ↦ ⟨hflat i, hfp i⟩⟩
 
 /-- **The flat case of Stacks 0ETR (2) ⟹ (1)**, granted
@@ -168,8 +170,8 @@ the general statement, which also needs the flattening step that
 `StacksFrontier/AlgebraicGeometry/Topologies/V/PhVFlatteningModification.lean`, and that is where
 0ETR is registered. -/
 theorem isPHCovering_of_isVCovering_of_flat (H : FppfHasFiniteDomination.{u, v})
-    {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hflat : ∀ i, Flat (f i)) (hfp : ∀ i, LocallyOfFinitePresentation (f i))
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hflat : ∀ i, AlgebraicGeometry.Flat (f i)) (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i))
     (hV : IsVCovering X f) : IsPHCovering X f :=
   isPHCovering_of_mem_fppfPrecoverage H X f
     (mem_fppfPrecoverage_of_isVCovering X f hflat hfp hV)
@@ -180,8 +182,8 @@ presentation, the ph and V covering conditions agree. Unlike
 `AlgebraicGeometry.isPHCovering_iff_isVCovering`, Stacks 0ETR, this needs no flattening
 input. -/
 theorem isPHCovering_iff_isVCovering_of_flat (H : FppfHasFiniteDomination.{u, v})
-    {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hflat : ∀ i, Flat (f i)) (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hflat : ∀ i, AlgebraicGeometry.Flat (f i)) (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
     IsPHCovering X f ↔ IsVCovering X f :=
   ⟨isVCovering_of_isPHCovering X f, isPHCovering_of_isVCovering_of_flat H X f hflat hfp⟩
 
@@ -196,18 +198,18 @@ to the flat one, i.e. the flattening. The proof reads
 the refinement off `AlgebraicGeometry.isPHCovering_of_mem_fppfPrecoverage` at the top open of
 the affine base and transports it along `AlgebraicGeometry.Scheme.topIso`. -/
 theorem standardVCoveringHasPHRefinement_of_flat (H : FppfHasFiniteDomination.{u, u})
-    (U : Scheme.{u}) (hU : IsAffine U) (K : Type u) (hK : Finite K) (A : K → Scheme.{u})
-    (hA : ∀ κ, IsAffine (A κ)) (a : ∀ κ, A κ ⟶ U) (hflat : ∀ κ, Flat (a κ))
-    (hfp : ∀ κ, LocallyOfFinitePresentation (a κ))
+    (U : AlgebraicGeometry.Scheme.{u}) (hU : AlgebraicGeometry.IsAffine U) (K : Type u) (hK : Finite K) (A : K → AlgebraicGeometry.Scheme.{u})
+    (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ)) (a : ∀ κ, A κ ⟶ U) (hflat : ∀ κ, AlgebraicGeometry.Flat (a κ))
+    (hfp : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ))
     (hstd : @IsStandardVCovering U hU K hK A hA a) :
     ∃ 𝒱 : PreZeroHypercover.{u} U, @StandardPHCovering 𝒱.I₀ U hU 𝒱.X 𝒱.f ∧
       Nonempty (𝒱.Hom ({ I₀ := K, X := A, f := a } : PreZeroHypercover.{u} U)) := by
-  have : IsAffine U := hU
+  have : AlgebraicGeometry.IsAffine U := hU
   have : Finite K := hK
-  have : ∀ κ, IsAffine (A κ) := hA
-  have htop : IsAffine (⊤ : U.Opens).toScheme := isAffineOpen_top U
+  have : ∀ κ, AlgebraicGeometry.IsAffine (A κ) := hA
+  have htop : AlgebraicGeometry.IsAffine (⊤ : U.Opens).toScheme := AlgebraicGeometry.isAffineOpen_top U
   obtain ⟨𝒲, hstdph, ⟨ρ⟩⟩ := (isPHCovering_of_mem_fppfPrecoverage H A a
-    (mem_fppfPrecoverage_of_isStandardVCovering A a hflat hfp hstd)).2 ⊤ (isAffineOpen_top U)
+    (mem_fppfPrecoverage_of_isStandardVCovering A a hflat hfp hstd)).2 ⊤ (AlgebraicGeometry.isAffineOpen_top U)
   refine ⟨⟨𝒲.I₀, 𝒲.X, fun i ↦ 𝒲.f i ≫ U.topIso.hom⟩, hstdph.comp_isIso U.topIso.hom, ?_⟩
   refine ⟨⟨ρ.s₀, fun i ↦ ρ.h₀ i ≫ pullback.fst (a (ρ.s₀ i)) U.topIso.hom, fun i ↦ ?_⟩⟩
   have h₁ : ρ.h₀ i ≫ pullback.snd (a (ρ.s₀ i)) U.topIso.hom = 𝒲.f i := ρ.w₀ i
@@ -220,3 +222,4 @@ theorem standardVCoveringHasPHRefinement_of_flat (H : FppfHasFiniteDomination.{u
 end AlgebraicGeometry
 
 end
+end Stacks

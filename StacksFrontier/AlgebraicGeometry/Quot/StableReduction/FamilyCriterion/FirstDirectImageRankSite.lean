@@ -20,24 +20,26 @@ gives a presentation of `M` as a coproduct of `r` copies of the structure sheaf.
   isFiniteLocallyFreeOfRank_zariskiRingedSite`: the pointwise form implies the site form.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **Pointwise rank `r` gives rank `r` on the small Zariski ringed site.** A sheaf of modules on
 a scheme which is free of rank `r` on an open neighbourhood of every point is finite locally free
 of rank `r` on the small Zariski ringed site of the scheme. -/
-theorem IsFiniteLocallyFreeOfRank.isFiniteLocallyFreeOfRank_zariskiRingedSite {X : Scheme.{u}}
+theorem IsFiniteLocallyFreeOfRank.isFiniteLocallyFreeOfRank_zariskiRingedSite {X : AlgebraicGeometry.Scheme.{u}}
     {M : X.Modules} {r : ℕ} (h : IsFiniteLocallyFreeOfRank M r) :
-    RingedSite.IsFiniteLocallyFreeOfRank X.zariskiRingedSite M r := by
+    RingedSite.IsFiniteLocallyFreeOfRank (zariskiRingedSite X) M r := by
   classical
   choose U hU hiso using h
   refine (RingedSite.isFiniteLocallyFreeOfRank_iff_exists_cover_isColimit
-    X.zariskiRingedSite M r).2 ⟨X, U, ?_, fun x => ?_⟩
+    (zariskiRingedSite X) M r).2 ⟨X, U, ?_, fun x => ?_⟩
   · refine (Opens.coversTop_iff (X : Type u) U).mpr (eq_top_iff.mpr fun x _ => ?_)
     simp only [TopologicalSpace.Opens.mem_iSup]
     exact ⟨x, hU x⟩
@@ -54,3 +56,4 @@ theorem IsFiniteLocallyFreeOfRank.isFiniteLocallyFreeOfRank_zariskiRingedSite {X
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

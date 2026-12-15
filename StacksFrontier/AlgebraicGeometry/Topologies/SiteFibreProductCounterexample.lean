@@ -209,10 +209,10 @@ theorem cexSite_left (A : CexSite) :
 
 /-- The underlying scheme of an object of the site is affine, integral, nonempty and a point. -/
 theorem cexSite_left_props (A : CexSite) :
-    IsAffine (cexToOver.obj A).left ∧ IsIntegral (cexToOver.obj A).left ∧
+    IsAffine (cexToOver.obj A).left ∧ AlgebraicGeometry.IsIntegral (cexToOver.obj A).left ∧
       Subsingleton (cexToOver.obj A).left ∧ Nonempty (cexToOver.obj A).left := by
   rcases cexSite_cases A with rfl | rfl <;>
-    exact ⟨(inferInstance : IsAffine (Spec _)), (inferInstance : IsIntegral (Spec _)),
+    exact ⟨(inferInstance : IsAffine (Spec _)), (inferInstance : AlgebraicGeometry.IsIntegral (Spec _)),
       (inferInstance : Subsingleton (Spec _)), (inferInstance : Nonempty (Spec _))⟩
 
 /-- **Condition (4) of Tag 03OJ for the site: every covering is an fpqc covering of schemes.** -/
@@ -225,7 +225,7 @@ theorem cex_fpqc (T : CexSite) (Q : Presieve T) (hQ : Q ∈ cexK T) :
   obtain ⟨hTa, hTi, hTs, -⟩ := cexSite_left_props T
   obtain ⟨hYa, -, -, hYn⟩ := cexSite_left_props (Z i₀)
   have : IsAffine ((cexToOver ⋙ Over.forget cexBase).obj T) := hTa
-  have : IsIntegral ((cexToOver ⋙ Over.forget cexBase).obj T) := hTi
+  have : AlgebraicGeometry.IsIntegral ((cexToOver ⋙ Over.forget cexBase).obj T) := hTi
   have : Subsingleton ((cexToOver ⋙ Over.forget cexBase).obj T) := hTs
   have : IsAffine ((cexToOver ⋙ Over.forget cexBase).obj (Z i₀)) := hYa
   have : Surjective ((cexToOver ⋙ Over.forget cexBase).map (g i₀)) :=

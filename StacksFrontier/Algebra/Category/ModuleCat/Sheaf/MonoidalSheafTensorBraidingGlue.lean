@@ -30,9 +30,10 @@ re-seated structure. It is a separate module because it needs imports that
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Functor.LaxMonoidal Functor.Monoidal
 
 universe v u
@@ -45,6 +46,7 @@ are stated without them, at the re-seated structure.
 -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{max u v}) [HasWeakSheafify J AddCommGrpCat.{max u v}]
@@ -53,7 +55,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 section Localized
 
-attribute [local instance] monoidalCategory braidedCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory Root.SheafOfModules.braidedCategory
 
 /-- **`SheafOfModules.sheafTensorIsoApp` carries the localized braiding to the braiding of the
 re-seated structure.**  This is `CategoryTheory.MonoidalCategory.reseat_braiding_aux` at the
@@ -65,13 +67,13 @@ theorem sheafTensorIsoApp_comp_braiding :
           (@SymmetricCategory.toBraidedCategory _ _ (monoidalCategorySheafTensor R)
             (symmetricCategorySheafTensor R)) A B).hom =
       (β_ A B).hom ≫ ((sheafTensorIsoApp R B).app A).hom :=
-  reseat_braiding_aux (sheafTensorNatIso R) (unitIso R) A B
+  CategoryTheory.MonoidalCategory.reseat_braiding_aux (sheafTensorNatIso R) (unitIso R) A B
 
 end Localized
 
 section Crossing
 
-attribute [local instance] monoidalCategory braidedCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory Root.SheafOfModules.braidedCategory
   Stacks.SheafOfModules.monoidalCategory Stacks.SheafOfModules.braidedCategory
 
 /-- **`Stacks.SheafOfModules.tensorObjIso` is the component of
@@ -158,3 +160,4 @@ instance hasTrivialSelfBraiding_sheafTensor
 end SheafOfModules
 
 end
+end Stacks

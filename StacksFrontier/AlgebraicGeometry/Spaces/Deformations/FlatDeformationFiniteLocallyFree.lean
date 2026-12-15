@@ -48,15 +48,17 @@ the base change of `ψ'` along it is a base change of `f` over `V`, of rank `d`;
 * [Stacks Project, Tag 05WT](https://stacks.math.columbia.edu/tag/05WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Finite local freeness in the sense of Section 03HA — representable, with every represented
 base change a finite locally free morphism of schemes — is invariant under a flat deformation of
@@ -64,10 +66,10 @@ algebraic spaces. -/
 theorem presheaf_isFiniteLocallyFree_iff_of_flatDeformationDiagram
     (D : FlatDeformationDiagram B S hS) :
     (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf D.f.hom ↔
       (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf D.f'.hom := by
   refine ⟨fun h ↦ ?_, isFiniteLocallyFree_presheaf_of_isPullback B S hS D.isPullback_f⟩
   obtain ⟨h₁, h₂, -⟩ := (isFiniteLocallyFree_presheaf_iff B S hS D.X.property D.Y.property
@@ -82,7 +84,7 @@ and every represented base change of `f` has rank `d`, then every represented ba
 private theorem presheaf_isFiniteLocallyFreeOfRank_f'_of_flatDeformationDiagram
     (D : FlatDeformationDiagram B S hS) (d : ℕ)
     (hf' : (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf D.f'.hom)
     (hf : (MorphismProperty.inverseImage
         (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} d)
@@ -120,7 +122,7 @@ private theorem presheaf_isFiniteLocallyFreeOfRank_f'_of_flatDeformationDiagram
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mp hflf
   have : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j) :=
     hthick.1
-  have : Surjective ((BigFppfOver.toScheme B S hS).map j) := ⟨hthick.2⟩
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) := ⟨hthick.2⟩
   exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback_of_isClosedImmersion_of_surjective
     (hsite.map (BigFppfOver.toScheme B S hS)) hrank
 
@@ -140,7 +142,7 @@ theorem presheaf_isFiniteLocallyFreeOfRank_iff_of_flatDeformationDiagram
         (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} d)
         (BigFppfOver.toScheme B S hS)).presheaf h →
       (MorphismProperty.inverseImage
-        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf h := fun h =>
     ⟨h.rep, fun _ _ g fst snd sq => by
       have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
@@ -175,3 +177,4 @@ theorem isFiniteLocallyFree_iff_and_isFiniteLocallyFreeOfRank_iff_of_flatDeforma
 end AlgebraicGeometry.Space
 
 end
+end Stacks

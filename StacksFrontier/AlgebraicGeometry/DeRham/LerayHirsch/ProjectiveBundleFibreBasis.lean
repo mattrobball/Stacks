@@ -62,7 +62,7 @@ variable {R : CommRingCat.{u}} {X X' : Scheme.{u}} (ψ : X' ⟶ X) (p : X ⟶ Sp
 /-- `H^m_{dR}(X/R)` as an `R`-module, through `R ≅ Γ(Spec R, 𝒪)`. -/
 abbrev coeffDeRhamModule {X : Scheme.{u}} (p : X ⟶ Spec R) (m : ℤ) : ModuleCat.{u} R :=
   (ModuleCat.restrictScalars.{u} (Scheme.ΓSpecIso R).inv.hom).obj
-    (Scheme.Hom.deRhamCohomologyBaseModule p m)
+    (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p m)
 
 /-- **Pullback of de Rham cohomology along a morphism over `Spec R` is `R`-linear.** -/
 def coeffDeRhamPullback (m : ℤ) : coeffDeRhamModule p m →ₗ[R] coeffDeRhamModule p' m where
@@ -107,27 +107,27 @@ Picard group**: both are logarithmic differentiation, carried to the module real
 theorem deRhamCohomologyFirstChernClass_eq_deRhamFirstChernClassPicard (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
     (hL' : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.sheaf.obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property L) :
+      (structureSheaf X.toRingedSpace.sheaf).property L) :
     Stacks.DeRhamBaseChange.deRhamFirstChernClassPicard p
         (Stacks.WeilCohomology.picardClassOf X L hL) =
-      SheafOfModules.deRhamCohomologyFirstChernClass (X := X.toRingedSpace)
-        (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) L hL' := by
+      AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass (X := X.toRingedSpace)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) L hL' := by
   have e : Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
       (Stacks.WeilCohomology.picardClassOf X L hL) =
       Stacks.SheafOfModules.Picard.classOf X.toRingedSpace.sheaf.obj
-        (_root_.structureSheaf X.toRingedSpace.sheaf).property L hL' :=
+        (structureSheaf X.toRingedSpace.sheaf).property L hL' :=
     Stacks.GluePicard.picardModelAddEquiv_classOf X.toRingedSpace L _
-  refine (congrArg (fun c => (SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-    (Scheme.Hom.deRhamAlgebras p) (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))
-      2).hom.hom (SheafOfModules.deRhamFirstChernClassAbelian (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) c)) e).trans ?_
+  refine (congrArg (fun c => (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))
+      2).hom.hom (AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) c)) e).trans ?_
   rfl
 
 /-- `c₁^{dR}(𝒪_P(1))` is the first Chern class of the class of `𝒪_P(1)` in `Pic(P)`. -/
 theorem projectiveBundleChernClass_eq_deRhamFirstChernClassPicard (g : X ⟶ S) (E : X.Modules)
     [E.IsQuasicoherent] :
-    DeRhamLerayHirsch.projectiveBundleChernClass g E =
+    AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E =
       Stacks.DeRhamBaseChange.deRhamFirstChernClassPicard (projectiveBundleToBase X E ≫ g)
         (Stacks.WeilCohomology.picardClassOf _ (tautologicalDatumTwist E)
           (isInvertible_tautologicalDatumTwist E)) :=
@@ -141,11 +141,11 @@ section FibreBasis
 
 /-- The fibre class is the pullback along the fibre square, on the module realization. -/
 theorem fibreClassOverS_eq {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (y : Y) (m : ℤ)
-    (ξ : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (f ≫ g))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
-    DeRhamLerayHirsch.fibreClassOverS f g y m ξ =
+    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
+    AlgebraicGeometry.DeRhamLerayHirsch.fibreClassOverS f g y m ξ =
       Stacks.DeRhamBaseChange.deRhamPullbackSquare (f.fiberι y) (f.fiberToSpecResidueField y)
-        (f ≫ g) (Y.fromSpecResidueField y ≫ g) (DeRhamLerayHirsch.fiberι_comp_comp f g y) m ξ :=
+        (f ≫ g) (Y.fromSpecResidueField y ≫ g) (AlgebraicGeometry.DeRhamLerayHirsch.fiberι_comp_comp f g y) m ξ :=
   rfl
 
 open Stacks.AlgebraicGeometry.ProjPolyChart (projToSpecCoeff)
@@ -160,13 +160,13 @@ variable {X S : Scheme.{u}} (g : X ⟶ S) (E : X.Modules) [E.IsQuasicoherent] (n
 theorem exists_basis_fibreClassOverS_classPow (y : X) :
     ∃ b : Module.Basis (Fin (n + 1)) (X.residueField y)
         (DirectSum ℤ fun m : ℤ =>
-          ↥(DeRhamLerayHirsch.fibreDeRhamModule (projectiveBundleToBase X E) y m)),
+          ↥(AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamModule (projectiveBundleToBase X E) y m)),
       ∀ i : Fin (n + 1), b i = DirectSum.lof (X.residueField y) ℤ
-        (fun m : ℤ => ↥(DeRhamLerayHirsch.fibreDeRhamModule (projectiveBundleToBase X E) y m))
+        (fun m : ℤ => ↥(AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamModule (projectiveBundleToBase X E) y m))
         ((2 * (i : ℕ) : ℕ) : ℤ)
-        (DeRhamLerayHirsch.fibreClassOverS (projectiveBundleToBase X E) g y ((2 * (i : ℕ) : ℕ) : ℤ)
-          (DeRhamLerayHirsch.classPow (projectiveBundleToBase X E ≫ g) 2
-            (DeRhamLerayHirsch.projectiveBundleChernClass g E) i)) := by
+        (AlgebraicGeometry.DeRhamLerayHirsch.fibreClassOverS (projectiveBundleToBase X E) g y ((2 * (i : ℕ) : ℕ) : ℤ)
+          (AlgebraicGeometry.DeRhamLerayHirsch.classPow (projectiveBundleToBase X E ≫ g) 2
+            (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) i)) := by
   classical
   obtain ⟨φ, hpb, htw⟩ := Stacks.ProjectiveBundleFibre.exists_isPullback_projectiveBundle E n y
   let q : AlgebraicGeometry.Proj
@@ -180,7 +180,7 @@ theorem exists_basis_fibreClassOverS_classPow (y : X) :
   have w : ψ.hom ≫ (projectiveBundleToBase X E).fiberToSpecResidueField y = q ≫ 𝟙 _ :=
     hψ2.trans (Category.comp_id _).symm
   let e : ∀ m : ℤ,
-      DeRhamLerayHirsch.fibreDeRhamModule (projectiveBundleToBase X E) y m ≃ₗ[X.residueField y]
+      AlgebraicGeometry.DeRhamLerayHirsch.fibreDeRhamModule (projectiveBundleToBase X E) y m ≃ₗ[X.residueField y]
         coeffDeRhamModule q m := fun m =>
     coeffDeRhamPullbackEquiv ψ.hom ((projectiveBundleToBase X E).fiberToSpecResidueField y) q w m
   let eS := DFinsupp.mapRange.linearEquiv e
@@ -193,32 +193,32 @@ theorem exists_basis_fibreClassOverS_classPow (y : X) :
       q ≫ (𝟙 _ ≫ (X.fromSpecResidueField y ≫ g)) := by
     rw [hψ1, Category.id_comp]
     exact w4
-  have key : e _ (DeRhamLerayHirsch.fibreClassOverS (projectiveBundleToBase X E) g y
-      ((2 * (i : ℕ) : ℕ) : ℤ) (DeRhamLerayHirsch.classPow (projectiveBundleToBase X E ≫ g) 2
-        (DeRhamLerayHirsch.projectiveBundleChernClass g E) i)) =
-      SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass (X.residueField y) n) i := by
+  have key : e _ (AlgebraicGeometry.DeRhamLerayHirsch.fibreClassOverS (projectiveBundleToBase X E) g y
+      ((2 * (i : ℕ) : ℕ) : ℤ) (AlgebraicGeometry.DeRhamLerayHirsch.classPow (projectiveBundleToBase X E ≫ g) 2
+        (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) i)) =
+      AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass (X.residueField y) n) i := by
     -- Each junction of the chain below meets the same maps, applied to the same classes, on both
     -- sides: unifying a map applied in one spelling with the map applied in another unfolds both
     -- through the realizations of de Rham cohomology. Hence the fibre class is read as a pullback,
     -- the powers as `SheafOfModules.deRhamCohomologyPow`, and the degree `((2 : ℕ) : ℤ)` and the
     -- morphism `q` are matched on the maps themselves (`DFunLike.congr_fun`, `DFunLike.congr`).
     rw [fibreClassOverS_eq]
-    simp only [DeRhamLerayHirsch.classPow]
+    simp only [AlgebraicGeometry.DeRhamLerayHirsch.classPow]
     have h_comp := Stacks.DeRhamBaseChange.deRhamPullbackSquare_comp
       ((projectiveBundleToBase X E).fiberι y)
       ((projectiveBundleToBase X E).fiberToSpecResidueField y) (projectiveBundleToBase X E ≫ g)
-      (X.fromSpecResidueField y ≫ g) (DeRhamLerayHirsch.fiberι_comp_comp _ g y) ψ.hom q (𝟙 _) w w3
-      _ (SheafOfModules.deRhamCohomologyPow _ _ 2
-        (DeRhamLerayHirsch.projectiveBundleChernClass g E) i)
+      (X.fromSpecResidueField y ≫ g) (AlgebraicGeometry.DeRhamLerayHirsch.fiberι_comp_comp _ g y) ψ.hom q (𝟙 _) w w3
+      _ (AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2
+        (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) i)
     have h_congr := Stacks.DeRhamBaseChange.deRhamPullbackSquare_congr (f' := q)
       (f := projectiveBundleToBase X E ≫ g) hψ1 (Category.id_comp _) w3 w4 _
-      (SheafOfModules.deRhamCohomologyPow _ _ 2
-        (DeRhamLerayHirsch.projectiveBundleChernClass g E) i)
+      (AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2
+        (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) i)
     have h_pow := Stacks.DeRhamBaseChange.deRhamPullbackSquare_deRhamCohomologyPow φ q
       (projectiveBundleToBase X E ≫ g) (X.fromSpecResidueField y ≫ g) w4 2
-      (DeRhamLerayHirsch.projectiveBundleChernClass g E) i
+      (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) i
     have h_c : Stacks.DeRhamBaseChange.deRhamPullbackSquare φ q (projectiveBundleToBase X E ≫ g)
-        (X.fromSpecResidueField y ≫ g) w4 _ (DeRhamLerayHirsch.projectiveBundleChernClass g E) =
+        (X.fromSpecResidueField y ≫ g) w4 _ (AlgebraicGeometry.DeRhamLerayHirsch.projectiveBundleChernClass g E) =
         projectiveChernClass (X.residueField y) n := by
       refine ((congrArg (Stacks.DeRhamBaseChange.deRhamPullbackSquare φ q
         (projectiveBundleToBase X E ≫ g) (X.fromSpecResidueField y ≫ g) w4 _)
@@ -238,7 +238,7 @@ theorem exists_basis_fibreClassOverS_classPow (y : X) :
     exact (coeffDeRhamPullbackEquiv_apply ψ.hom
       ((projectiveBundleToBase X E).fiberToSpecResidueField y) q w _ _).trans
       ((h_comp.trans h_congr).trans
-        (h_pow.trans (congrArg (fun c => SheafOfModules.deRhamCohomologyPow _ _ 2 c i) h_c)))
+        (h_pow.trans (congrArg (fun c => AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2 c i) h_c)))
   rw [← key]
   -- through `Stacks.mapRange_linearEquiv_lof`: unifying the goal with `mapRange_single` here
   -- unfolds the coercions of `e` through `coeffDeRhamPullbackEquiv`

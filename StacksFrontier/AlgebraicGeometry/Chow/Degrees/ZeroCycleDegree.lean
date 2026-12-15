@@ -86,7 +86,7 @@ instance (k : Type u) [Field k] : Nonempty (fieldChowSituation k).S :=
 
 /-- A closed subscheme of the base has, at each of its points, the relative dimension that the
 image point has in the base. -/
-theorem relativeDimension_of_isClosedImmersion {S X : Scheme.{u}} (δ : DimensionFunction S)
+theorem relativeDimension_of_isClosedImmersion {S X : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S)
     (g : X ⟶ S) [IsClosedImmersion g] (x : X) :
     relativeDimension δ g x = δ (g.base x) := by
   conv_lhs => rw [← Category.comp_id g]

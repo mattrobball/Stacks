@@ -56,7 +56,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-private lemma exists_finset_avoiding_submodules
+private lemma _root_.Stacks.AlgebraicGeometry.exists_finset_avoiding_submodules
     {k V T : Type*} [Field k] [Infinite k] [AddCommGroup V] [Module k V]
     [TopologicalSpace T] [NoetherianSpace T]
     (B : T → Submodule k V) (hB : ∀ x, B x ≠ ⊤)
@@ -110,7 +110,7 @@ private lemma exists_finset_avoiding_submodules
 conclusions are independent: that lemma evaluates `topologicalKrullDim (closure {x})` as the
 `toENat` of the transcendence degree, which does not record that the degree is finite, whereas
 this one bounds the degree by `ℵ₀` and says nothing about the dimension. -/
-private lemma trdeg_residueField_lt_aleph0
+private lemma _root_.Stacks.AlgebraicGeometry.trdeg_residueField_lt_aleph0
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] (x : X) :
     letI : Algebra k (X.residueField x) :=
@@ -139,18 +139,18 @@ private lemma trdeg_residueField_lt_aleph0
       (LocallyOfFiniteType.stalkMap f x))
   exact trdeg_lt_aleph0 k (X.residueField x)
 
-private lemma topologicalKrullDim_ne_top_of_finiteType
+private lemma _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_ne_top_of_finiteType
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] : topologicalKrullDim X ≠ ⊤ := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : IsNoetherian X := { __ := LocallyOfFiniteType.isLocallyNoetherian f }
   have : Finite (genericPoints X) :=
     (genericPoints.finite (NoetherianSpace.finite_irreducibleComponents (α := X))).to_subtype
-  rw [topologicalKrullDim_eq_iSup_trdeg_residueField k X f]
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDim_eq_iSup_trdeg_residueField k X f]
   exact iSup_ne_top fun x ↦ ne_of_lt <| WithBot.coe_lt_coe.mpr (Cardinal.toENat_lt_top.mpr
-    (trdeg_residueField_lt_aleph0 k X f x.val))
+    (Stacks.AlgebraicGeometry.trdeg_residueField_lt_aleph0 k X f x.val))
 
-private lemma span_singleton_eq_top_of_notMem_maximalIdeal_smul
+private lemma _root_.Stacks.AlgebraicGeometry.span_singleton_eq_top_of_notMem_maximalIdeal_smul
     {R M : Type*} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M]
     (e : M ≃ₗ[R] R) {m : M}
     (hm : m ∉ IsLocalRing.maximalIdeal R • (⊤ : Submodule R M)) :
@@ -167,7 +167,7 @@ private lemma span_singleton_eq_top_of_notMem_maximalIdeal_smul
   refine (Submodule.span_singleton_eq_top_iff R m).mpr fun y ↦ ⟨e y * ↑a⁻¹, e.injective ?_⟩
   simp [← ha, mul_assoc]
 
-private lemma nat_le_dimension_toNat {n : ℕ} {d : WithBot ℕ∞}
+private lemma _root_.Stacks.AlgebraicGeometry.nat_le_dimension_toNat {n : ℕ} {d : WithBot ℕ∞}
     (h : (n : WithBot ℕ∞) ≤ d) (hd : d ≠ ⊤) :
     n ≤ (d.unbotD 0).toNat := by
   cases d using WithBot.recBotCoe with
@@ -179,22 +179,22 @@ private lemma nat_le_dimension_toNat {n : ℕ} {d : WithBot ℕ∞}
 
 /-- `Stacks.SheafOfModules.sectionsOfTop_eval_top` at the spelling a scheme gives its structure
 sheaf, where it is needed as a rewriting rule. -/
-private theorem sectionsOfTopEvalTop (X : Scheme.{u}) (L : X.Modules) (t : Γ(L, ⊤)) :
+private theorem _root_.Stacks.AlgebraicGeometry.sectionsOfTopEvalTop (X : Scheme.{u}) (L : X.Modules) (t : Γ(L, ⊤)) :
     (Stacks.SheafOfModules.sectionsOfTop L t).eval (Opposite.op ⊤) = t :=
   Stacks.SheafOfModules.sectionsOfTop_eval_top L t
 
 /-- The locus where a section of an invertible module vanishes in the residue fibre. -/
-private noncomputable def vanishingLocus (X : Scheme.{u}) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+private noncomputable def _root_.Stacks.AlgebraicGeometry.vanishingLocus (X : Scheme.{u}) (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : L.sections) : Set X :=
   (Stacks.NonvanishingTrivialize.nonvanishingLocus X.toRingedSpace L s)ᶜ
 
-private theorem isClosed_vanishingLocus (X : Scheme.{u}) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (s : L.sections) : IsClosed (vanishingLocus X L s) :=
+private theorem _root_.Stacks.AlgebraicGeometry.isClosed_vanishingLocus (X : Scheme.{u}) (L : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    (s : L.sections) : IsClosed (Stacks.AlgebraicGeometry.vanishingLocus X L s) :=
   (Stacks.NonvanishingTrivialize.isOpen_nonvanishingLocus X.toRingedSpace L s).isClosed_compl
 
-private noncomputable def stalkScalarMap (k : Type u) [Field k] (X : Scheme.{u})
+private noncomputable def _root_.Stacks.AlgebraicGeometry.stalkScalarMap (k : Type u) [Field k] (X : Scheme.{u})
     (A : Algebra k Γ(X, ⊤)) (x : X) :
     k →+*
       (TopCat.Presheaf.stalk (C := CommRingCat.{u}) X.toRingedSpace.presheaf x : CommRingCat) := by
@@ -202,7 +202,7 @@ private noncomputable def stalkScalarMap (k : Type u) [Field k] (X : Scheme.{u})
   exact ((TopCat.Presheaf.Γgerm X.toRingedSpace.presheaf x).hom).comp
     (algebraMap k Γ(X, ⊤))
 
-private theorem globalSection_germ_smul
+private theorem _root_.Stacks.AlgebraicGeometry.globalSection_germ_smul
     (k : Type u) [Field k] (X : Scheme.{u})
     (A : Algebra k Γ(X, ⊤)) (L : X.Modules) (x : X)
     (r : k) (t : Γ(L, ⊤)) :
@@ -213,10 +213,10 @@ private theorem globalSection_germ_smul
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.toRingedSpace.presheaf) L.val x
     letI : Module k (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
-      Module.compHom _ (stalkScalarMap k X A x)
+      Module.compHom _ (Stacks.AlgebraicGeometry.stalkScalarMap k X A x)
     (TopCat.Presheaf.Γgerm (C := Ab.{u}) L.val.presheaf x).hom
       ((algebraMap k Γ(X, ⊤) r) • t) =
-      (stalkScalarMap k X A x r) •
+      (Stacks.AlgebraicGeometry.stalkScalarMap k X A x r) •
         (TopCat.Presheaf.Γgerm (C := Ab.{u}) L.val.presheaf x).hom t := by
   let := A
   let : Module
@@ -232,7 +232,7 @@ private theorem globalSection_germ_smul
   exact PresheafOfModules.germ_smul (M := L.val) x ⊤ (Set.mem_univ x)
     (algebraMap k Γ(X, ⊤) r) t
 
-private noncomputable def vanishingVectors
+private noncomputable def _root_.Stacks.AlgebraicGeometry.vanishingVectors
     (k : Type u) [Field k] (X : Scheme.{u})
     (A : Algebra k Γ(X, ⊤)) (L : X.Modules) [Module k Γ(L, ⊤)]
     (V : Type u) [AddCommGroup V] [Module k V]
@@ -246,7 +246,7 @@ private noncomputable def vanishingVectors
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.toRingedSpace.presheaf) L.val x
   let : Module k (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
-    Module.compHom _ (stalkScalarMap k X A x)
+    Module.compHom _ (Stacks.AlgebraicGeometry.stalkScalarMap k X A x)
   let R := (TopCat.Presheaf.stalk (C := CommRingCat.{u}) X.toRingedSpace.presheaf x : Type u)
   let M : Submodule R (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
     IsLocalRing.maximalIdeal R • ⊤
@@ -264,15 +264,15 @@ private noncomputable def vanishingVectors
     smul_mem' := fun a v hv ↦ by
       change g (s (a • v)) ∈ M
       rw [s.map_smul, hsmul a (s v)]
-      exact (globalSection_germ_smul k X A L x a (s v)).symm ▸
-        M.smul_mem (stalkScalarMap k X A x a) hv }
+      exact (Stacks.AlgebraicGeometry.globalSection_germ_smul k X A L x a (s v)).symm ▸
+        M.smul_mem (Stacks.AlgebraicGeometry.stalkScalarMap k X A x a) hv }
 
 /-- The stalk of an invertible module at a point is free of rank one over the stalk of the
 structure sheaf: a local trivialization of the module identifies it with the free module on a
 one-element index set over the open it trivializes on, and taking stalks there. -/
-private lemma nonempty_stalk_linearEquiv_of_invertible
+private lemma _root_.Stacks.AlgebraicGeometry.nonempty_stalk_linearEquiv_of_invertible
     (X : Scheme.{u}) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (x : X) :
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (x : X) :
     letI : Module (X.presheaf.stalk x) (L.presheaf.stalk x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) L.val x
@@ -281,12 +281,12 @@ private lemma nonempty_stalk_linearEquiv_of_invertible
   let : Module (X.presheaf.stalk x) (L.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) L.val x
-  let hfree : SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
+  let hfree : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) L 1 :=
     (Stacks.ModuleDescent.isInvertible_iff_isFiniteLocallyFreeOfRank_one X L).mp inferInstance
   obtain ⟨q, hq, hr⟩ := hfree.exists_isFiniteLocallyFreeOfRankData
   have hcover := (Opens.coversTop_iff X q.X).mp q.coversTop
   obtain ⟨i, hi⟩ := hcover.exists_mem x
-  let R := LocallyFreeRank.toRingSheaf X.toTopCat X.sheaf
+  let R := Stacks.LocallyFreeRank.toRingSheaf X.toTopCat X.sheaf
   let U := q.X i
   let E := U.sheafOfModulesEquivOver R
   have : IsIso (q.generators i).π := hq.isIso i
@@ -295,10 +295,10 @@ private lemma nonempty_stalk_linearEquiv_of_invertible
       (SheafOfModules.free (q.generators i).I) :=
     SheafOfModules.mapFreeIso E.functor (q.generators i).I
       (U.sheafOfModulesEquivOverUnit R)
-  let t : LocallyFreeRank.Trivialization X.toTopCat R L U := ⟨(q.generators i).I, by
+  let t : Stacks.LocallyFreeRank.Trivialization X.toTopCat R L U := ⟨(q.generators i).I, by
     exact (eFree ≪≫ E.functor.mapIso e ≪≫
-      LocallyFreeRank.restrictModIsoOver X.toTopCat U R L).symm⟩
-  obtain ⟨e⟩ := LocallyFreeRank.Trivialization.stalk_linearEquiv_finsupp
+      Stacks.LocallyFreeRank.restrictModIsoOver X.toTopCat U R L).symm⟩
+  obtain ⟨e⟩ := Stacks.LocallyFreeRank.Trivialization.stalk_linearEquiv_finsupp
     X.toTopCat X.sheaf L x hi t
   change L.presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
     (t.ι →₀ X.presheaf.stalk x) at e
@@ -306,63 +306,63 @@ private lemma nonempty_stalk_linearEquiv_of_invertible
   exact ⟨e.trans (Finsupp.uniqueLinearEquiv
     (X.presheaf.stalk x) (X.presheaf.stalk x) (default : t.ι))⟩
 
-private noncomputable def stalkRingEquiv (X : Scheme.{u}) (x : X) :
-    (TopCat.Presheaf.stalk (structureSheaf X.sheaf).obj x : RingCat) ≃+*
+private noncomputable def _root_.Stacks.AlgebraicGeometry.stalkRingEquiv (X : Scheme.{u}) (x : X) :
+    (TopCat.Presheaf.stalk (Stacks.structureSheaf X.sheaf).obj x : RingCat) ≃+*
       (X.presheaf.stalk x : CommRingCat) :=
   (preservesColimitIso (forget₂ CommRingCat RingCat)
     ((OpenNhds.inclusion x).op ⋙ X.sheaf.obj)).symm.ringCatIsoToRingEquiv
 
-private lemma stalkRingEquiv_germ (X : Scheme.{u}) (x : X)
+private lemma _root_.Stacks.AlgebraicGeometry.stalkRingEquiv_germ (X : Scheme.{u}) (x : X)
     (U : X.Opens) (hx : x ∈ U) (r : Γ(X, U)) :
-    stalkRingEquiv X x ((TopCat.Presheaf.germ (structureSheaf X.sheaf).obj U x hx).hom r) =
+    Stacks.AlgebraicGeometry.stalkRingEquiv X x ((TopCat.Presheaf.germ (Stacks.structureSheaf X.sheaf).obj U x hx).hom r) =
       (X.presheaf.germ U x hx).hom r :=
   congrArg (fun g ↦ (ConcreteCategory.hom g) r) (ι_preservesColimitIso_inv
     (forget₂ CommRingCat RingCat) ((OpenNhds.inclusion x).op ⋙ X.sheaf.obj) (Opposite.op ⟨U, hx⟩))
 
-private lemma stalk_smul_eq (X : Scheme.{u}) (L : X.Modules) (x : X)
-    (r : TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheaf X.sheaf).obj x)
+private lemma _root_.Stacks.AlgebraicGeometry.stalk_smul_eq (X : Scheme.{u}) (L : X.Modules) (x : X)
+    (r : TopCat.Presheaf.stalk (C := RingCat.{u}) (Stacks.structureSheaf X.sheaf).obj x)
     (m : TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :
     letI : Module
-        (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheaf X.sheaf).obj x)
+        (TopCat.Presheaf.stalk (C := RingCat.{u}) (Stacks.structureSheaf X.sheaf).obj x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkRingCatCarrierAbPresheafOpensCarrier L.val x
     letI : Module (X.presheaf.stalk x) (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier L.val x
-    r • m = stalkRingEquiv X x r • m := by
+    r • m = Stacks.AlgebraicGeometry.stalkRingEquiv X x r • m := by
   let : Module
-      (TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheaf X.sheaf).obj x)
+      (TopCat.Presheaf.stalk (C := RingCat.{u}) (Stacks.structureSheaf X.sheaf).obj x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
     PresheafOfModules.instModuleCarrierStalkRingCatCarrierAbPresheafOpensCarrier L.val x
   let : Module (X.presheaf.stalk x) (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier L.val x
   obtain ⟨U, hxU, m₀, rfl⟩ := TopCat.Presheaf.exists_germ_eq L.val.presheaf m
-  obtain ⟨V, hxV, r₀, rfl⟩ := TopCat.Presheaf.exists_germ_eq (structureSheaf X.sheaf).obj r
+  obtain ⟨V, hxV, r₀, rfl⟩ := TopCat.Presheaf.exists_germ_eq (Stacks.structureSheaf X.sheaf).obj r
   let W : X.Opens := U ⊓ V
   have hxW : x ∈ W := ⟨hxU, hxV⟩
-  have hr : (TopCat.Presheaf.germ (structureSheaf X.sheaf).obj V x hxV).hom r₀ =
-      (TopCat.Presheaf.germ (structureSheaf X.sheaf).obj W x hxW).hom
-        ((structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀) := by
+  have hr : (TopCat.Presheaf.germ (Stacks.structureSheaf X.sheaf).obj V x hxV).hom r₀ =
+      (TopCat.Presheaf.germ (Stacks.structureSheaf X.sheaf).obj W x hxW).hom
+        ((Stacks.structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀) := by
     rw [TopCat.Presheaf.germ_res_apply]
   have hm : (TopCat.Presheaf.germ L.val.presheaf U x hxU).hom m₀ =
       (TopCat.Presheaf.germ L.val.presheaf W x hxW).hom
         (L.val.presheaf.map (homOfLE inf_le_left).op m₀) := by
     rw [TopCat.Presheaf.germ_res_apply]
   rw [hr, hm]
-  have hcompat : stalkRingEquiv X x
-      ((TopCat.Presheaf.germ (structureSheaf X.sheaf).obj W x hxW).hom
-        ((structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀)) =
+  have hcompat : Stacks.AlgebraicGeometry.stalkRingEquiv X x
+      ((TopCat.Presheaf.germ (Stacks.structureSheaf X.sheaf).obj W x hxW).hom
+        ((Stacks.structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀)) =
       (X.presheaf.germ W x hxW).hom
-        ((structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀) :=
-    stalkRingEquiv_germ X x W hxW _
+        ((Stacks.structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀) :=
+    Stacks.AlgebraicGeometry.stalkRingEquiv_germ X x W hxW _
   rw [hcompat]
   exact (PresheafOfModules.germ_ringCat_smul (M := L.val) x W hxW
-    ((structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀)
+    ((Stacks.structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀)
     (L.val.presheaf.map (homOfLE inf_le_left).op m₀)).symm.trans
       (PresheafOfModules.germ_smul (M := L.val) x W hxW
-        ((structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀)
+        ((Stacks.structureSheaf X.sheaf).obj.map (homOfLE inf_le_right).op r₀)
         (L.val.presheaf.map (homOfLE inf_le_left).op m₀))
 
-private lemma span_eq_top_of_smul_compatible
+private lemma _root_.Stacks.AlgebraicGeometry.span_eq_top_of_smul_compatible
     {R S M : Type*} [Semiring R] [Semiring S] [AddCommMonoid M]
     [Module R M] [Module S M] (e : R → S)
     (he : ∀ (r : R) (m : M), r • m = e r • m) (s : Set M)
@@ -378,19 +378,19 @@ private lemma span_eq_top_of_smul_compatible
       exact Submodule.smul_mem _ _ ih
   exact eq_top_iff.mpr fun m _ ↦ hmem m (h ▸ Submodule.mem_top)
 
-private lemma span_eq_top_iff_of_equiv_smul
+private lemma _root_.Stacks.AlgebraicGeometry.span_eq_top_iff_of_equiv_smul
     {R S M : Type*} [Semiring R] [Semiring S] [AddCommMonoid M]
     [Module R M] [Module S M] (e : R ≃+* S)
     (he : ∀ (r : R) (m : M), r • m = e r • m) (s : Set M) :
     Submodule.span R s = ⊤ ↔ Submodule.span S s = ⊤ :=
-  ⟨span_eq_top_of_smul_compatible e he s,
-    span_eq_top_of_smul_compatible e.symm
+  ⟨Stacks.AlgebraicGeometry.span_eq_top_of_smul_compatible e he s,
+    Stacks.AlgebraicGeometry.span_eq_top_of_smul_compatible e.symm
       (fun r m ↦ by simpa using (he (e.symm r) m).symm) s⟩
 
-private theorem vanishingVectors_ne_top
+private theorem _root_.Stacks.AlgebraicGeometry.vanishingVectors_ne_top
     (k : Type u) [Field k] (X : Scheme.{u})
     (A : Algebra k Γ(X, ⊤)) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [Module k Γ(L, ⊤)]
     (V : Type u) [AddCommGroup V] [Module k V]
     (s : V →ₗ[k] Γ(L, ⊤))
@@ -398,10 +398,10 @@ private theorem vanishingVectors_ne_top
       a • t = (algebraMap k Γ(X, ⊤) a) • t)
     (x : X)
     (hspan : Submodule.span (R :=
-      (TopCat.Presheaf.stalk (structureSheaf X.sheaf).obj x : RingCat))
+      (TopCat.Presheaf.stalk (Stacks.structureSheaf X.sheaf).obj x : RingCat))
       (Set.range fun v : V ↦ (TopCat.Presheaf.Γgerm L.val.presheaf x).hom
         ((Stacks.SheafOfModules.sectionsOfTop L (s v)).eval (Opposite.op ⊤))) = ⊤) :
-    vanishingVectors k X A L V s hsmul x ≠ ⊤ := by
+    Stacks.AlgebraicGeometry.vanishingVectors k X A L V s hsmul x ≠ ⊤ := by
   classical
   let := A
   let R : Type u := X.presheaf.stalk x
@@ -413,7 +413,7 @@ private theorem vanishingVectors_ne_top
       (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) L.val x
-  obtain ⟨e⟩ := nonempty_stalk_linearEquiv_of_invertible X L x
+  obtain ⟨e⟩ := Stacks.AlgebraicGeometry.nonempty_stalk_linearEquiv_of_invertible X L x
   let : Nontrivial M := e.toEquiv.nontrivial
   let : Module.Finite R M := Module.Finite.of_surjective
     e.symm.toLinearMap e.symm.surjective
@@ -428,45 +428,45 @@ private theorem vanishingVectors_ne_top
   have hmem (v : V) :
       (TopCat.Presheaf.Γgerm (C := Ab.{u}) L.val.presheaf x).hom (s v) ∈
         IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) := by
-    have : v ∈ (vanishingVectors k X A L V s hsmul x : Submodule k V) := by simp [htop]
+    have : v ∈ (Stacks.AlgebraicGeometry.vanishingVectors k X A L V s hsmul x : Submodule k V) := by simp [htop]
     change (TopCat.Presheaf.Γgerm (C := Ab.{u}) L.val.presheaf x).hom (s v) ∈
       IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) at this
     simpa [R, M] using this
   have hspan' : Submodule.span (R := (X.presheaf.stalk x : CommRingCat))
       (Set.range fun v : V ↦ (TopCat.Presheaf.Γgerm
         (C := Ab.{u}) L.val.presheaf x).hom (s v)) = ⊤ :=
-    (span_eq_top_iff_of_equiv_smul (stalkRingEquiv X x)
-      (stalk_smul_eq X L x) _).mp (by simpa only [sectionsOfTopEvalTop] using hspan)
+    (Stacks.AlgebraicGeometry.span_eq_top_iff_of_equiv_smul (Stacks.AlgebraicGeometry.stalkRingEquiv X x)
+      (Stacks.AlgebraicGeometry.stalk_smul_eq X L x) _).mp (by simpa only [Stacks.AlgebraicGeometry.sectionsOfTopEvalTop] using hspan)
   have hle : Submodule.span R
       (Set.range fun v : V ↦ (TopCat.Presheaf.Γgerm L.val.presheaf x).hom (s v)) ≤
       IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) :=
     Submodule.span_le.mpr (Set.range_subset_iff.mpr hmem)
   exact hproper (top_le_iff.mp (hspan' ▸ hle))
 
-private theorem isClosed_setOf_mem_vanishingVectors
+private theorem _root_.Stacks.AlgebraicGeometry.isClosed_setOf_mem_vanishingVectors
     (k : Type u) [Field k] (X : Scheme.{u})
     (A : Algebra k Γ(X, ⊤)) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [Module k Γ(L, ⊤)]
     (V : Type u) [AddCommGroup V] [Module k V]
     (s : V →ₗ[k] Γ(L, ⊤))
     (hsmul : ∀ (a : k) (t : Γ(L, ⊤)),
       a • t = (algebraMap k Γ(X, ⊤) a) • t)
-    (v : V) : IsClosed {x | v ∈ vanishingVectors k X A L V s hsmul x} := by
-  convert isClosed_vanishingLocus X L (Stacks.SheafOfModules.sectionsOfTop L (s v)) using 1
+    (v : V) : IsClosed {x | v ∈ Stacks.AlgebraicGeometry.vanishingVectors k X A L V s hsmul x} := by
+  convert Stacks.AlgebraicGeometry.isClosed_vanishingLocus X L (Stacks.SheafOfModules.sectionsOfTop L (s v)) using 1
   ext x
-  simp only [vanishingLocus, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not,
-    Stacks.NonvanishingTrivialize.nonvanishingLocus, sectionsOfTopEvalTop]
+  simp only [Stacks.AlgebraicGeometry.vanishingLocus, Set.mem_compl_iff, Set.mem_ofPred_eq, not_not,
+    Stacks.NonvanishingTrivialize.nonvanishingLocus, Stacks.AlgebraicGeometry.sectionsOfTopEvalTop]
   rfl
 
 /-- An invertible sheaf generated by a linear family of sections is generated by a
 subspace of dimension at most one more than the dimension of the scheme. -/
 @[stacks 0B3Z]
-theorem exists_submodule_generatingSections_finrank_le_dimension_add_one
+theorem _root_.Stacks.AlgebraicGeometry.exists_submodule_generatingSections_finrank_le_dimension_add_one
     (k : Type u) [Field k] [Infinite k] (X : Scheme.{u})
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
     (L : X.Modules)
-    [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (V : Type u) [AddCommGroup V] [Module k V] :
     letI : Algebra k Γ(X, ⊤) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
@@ -484,25 +484,25 @@ theorem exists_submodule_generatingSections_finrank_le_dimension_add_one
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let : Module k Γ(L, ⊤) := Module.compHom _ (algebraMap k Γ(X, ⊤))
   have hgen : ∀ x : X,
-      Submodule.span (R := (TopCat.Presheaf.stalk (structureSheaf X.sheaf).obj x : RingCat))
+      Submodule.span (R := (TopCat.Presheaf.stalk (Stacks.structureSheaf X.sheaf).obj x : RingCat))
         (Set.range fun v : V ↦
           (TopCat.Presheaf.Γgerm L.val.presheaf x).hom
             ((Stacks.SheafOfModules.sectionsOfTop L (s v)).eval (Opposite.op ⊤))) = ⊤ :=
-    (generates_iff_stalkwise_generates (structureSheaf X.sheaf) L
+    (Stacks.AlgebraicGeometry.generates_iff_stalkwise_generates (Stacks.structureSheaf X.sheaf) L
       (fun v : V ↦ Stacks.SheafOfModules.sectionsOfTop L (s v))).mp hs
   have hsmul : ∀ (a : k) (t : Γ(L, ⊤)), a • t = (algebraMap k Γ(X, ⊤) a) • t := fun _ _ ↦ rfl
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : IsNoetherian X := { __ := LocallyOfFiniteType.isLocallyNoetherian f }
-  obtain ⟨S, hSn, hS⟩ := exists_finset_avoiding_submodules
-    (vanishingVectors k X (inferInstance : Algebra k Γ(X, ⊤)) L V s hsmul)
-    (fun x ↦ vanishingVectors_ne_top k X _ L V s hsmul x (hgen x))
-    (isClosed_setOf_mem_vanishingVectors k X _ L V s hsmul)
+  obtain ⟨S, hSn, hS⟩ := Stacks.AlgebraicGeometry.exists_finset_avoiding_submodules
+    (Stacks.AlgebraicGeometry.vanishingVectors k X (inferInstance : Algebra k Γ(X, ⊤)) L V s hsmul)
+    (fun x ↦ Stacks.AlgebraicGeometry.vanishingVectors_ne_top k X _ L V s hsmul x (hgen x))
+    (Stacks.AlgebraicGeometry.isClosed_setOf_mem_vanishingVectors k X _ L V s hsmul)
     (((topologicalKrullDim X).unbotD 0).toNat + 1) Set.univ isClosed_univ fun p _ ↦
-      Nat.lt_succ_of_le (nat_le_dimension_toNat (Order.LTSeries.length_le_krullDim p)
-        (topologicalKrullDim_ne_top_of_finiteType k X f))
+      Nat.lt_succ_of_le (Stacks.AlgebraicGeometry.nat_le_dimension_toNat (Order.LTSeries.length_le_krullDim p)
+        (Stacks.AlgebraicGeometry.topologicalKrullDim_ne_top_of_finiteType k X f))
   let W : Submodule k V := Submodule.span k (S : Set V)
   refine ⟨W, inferInstance, (finrank_span_finset_le_card S).trans hSn, ?_⟩
-  refine (generates_iff_stalkwise_generates (structureSheaf X.sheaf) L
+  refine (Stacks.AlgebraicGeometry.generates_iff_stalkwise_generates (Stacks.structureSheaf X.sheaf) L
     (fun w : W ↦ Stacks.SheafOfModules.sectionsOfTop L (s w.val))).mpr fun x => ?_
   obtain ⟨v, hv, hnv⟩ := hS x (Set.mem_univ x)
   let R : Type u := X.presheaf.stalk x
@@ -514,17 +514,17 @@ theorem exists_submodule_generatingSections_finrank_le_dimension_add_one
       (TopCat.Presheaf.stalk (C := Ab.{u}) L.val.presheaf x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) L.val x
-  obtain ⟨e⟩ := nonempty_stalk_linearEquiv_of_invertible X L x
+  obtain ⟨e⟩ := Stacks.AlgebraicGeometry.nonempty_stalk_linearEquiv_of_invertible X L x
   have hnv' : (TopCat.Presheaf.Γgerm L.val.presheaf x).hom (s v) ∉
       IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) := hnv
   have htop : Submodule.span (X.presheaf.stalk x : CommRingCat)
       {(TopCat.Presheaf.Γgerm L.val.presheaf x).hom (s v)} = ⊤ :=
-    span_singleton_eq_top_of_notMem_maximalIdeal_smul e hnv'
+    Stacks.AlgebraicGeometry.span_singleton_eq_top_of_notMem_maximalIdeal_smul e hnv'
   have hspan : Submodule.span R
       (Set.range fun w : W ↦ (TopCat.Presheaf.Γgerm L.val.presheaf x).hom (s w.val)) = ⊤ :=
     top_le_iff.mp <| htop.symm.trans_le <|
       Submodule.span_mono (Set.singleton_subset_iff.mpr ⟨⟨v, Submodule.subset_span hv⟩, rfl⟩)
-  simpa only [sectionsOfTopEvalTop] using
-    (span_eq_top_iff_of_equiv_smul (stalkRingEquiv X x) (stalk_smul_eq X L x) _).mpr hspan
+  simpa only [Stacks.AlgebraicGeometry.sectionsOfTopEvalTop] using
+    (Stacks.AlgebraicGeometry.span_eq_top_iff_of_equiv_smul (Stacks.AlgebraicGeometry.stalkRingEquiv X x) (Stacks.AlgebraicGeometry.stalk_smul_eq X L x) _).mpr hspan
 
 end AlgebraicGeometry

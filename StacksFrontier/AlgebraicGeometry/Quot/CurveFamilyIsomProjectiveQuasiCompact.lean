@@ -39,13 +39,15 @@ morphism `Isom_V(Y, X) ⟶ V` is quasi-compact.
 * [Stacks Project, Tag 05Y4](https://stacks.math.columbia.edu/tag/05Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] AlgebraicGeometry.schemeSpace
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,7 +61,7 @@ theorem topologicalKrullDim_pullback_le_one (F : CurveFamily B hZ)
     {Z : BigFppfOver B integerBase hZ} (q : Z ⟶ F.base) (e : F.total.obj ≅ yoneda.obj Z)
     (he : F.toBase.hom = e.hom ≫ yoneda.map q) {T : BigFppfOver B integerBase hZ}
     (a : T ⟶ F.base) (hT : Subsingleton ((𝒯).obj T)) :
-    topologicalKrullDim ((𝒯).obj (pullback a q)) ≤ 1 := by
+    topologicalKrullDim ((𝒯).obj (Limits.pullback a q)) ≤ 1 := by
   have he' : IsPullback e.inv (yoneda.map q) F.toBase.hom (𝟙 (yoneda.obj F.base)) :=
     IsPullback.of_horiz_isIso ⟨by simp [he]⟩
   have hV : IsPullback (yoneda.map (pullback.snd a q) ≫ e.inv) (yoneda.map (pullback.fst a q))
@@ -76,7 +78,7 @@ and locally of finite presentation. -/
 theorem flat_and_locallyOfFinitePresentation (F : CurveFamily B hZ)
     {Z V : BigFppfOver B integerBase hZ} (q : Z ⟶ V) (h : V = F.base)
     (e : F.total.obj ≅ yoneda.obj Z) (he : e.inv ≫ F.toBase.hom = yoneda.map (q ≫ eqToHom h)) :
-    Flat ((𝒯).map q) ∧ LocallyOfFinitePresentation ((𝒯).map q) := by
+    AlgebraicGeometry.Flat ((𝒯).map q) ∧ AlgebraicGeometry.LocallyOfFinitePresentation ((𝒯).map q) := by
   subst h
   rw [eqToHom_refl, Category.comp_id] at he
   have hsq : IsPullback (ObjectProperty.homMk e.inv : schemeSpace Z ⟶ F.total)
@@ -94,8 +96,8 @@ theorem flat_and_locallyOfFinitePresentation (F : CurveFamily B hZ)
 /-- **`Isom_V(Y, X) ⟶ V` is quasi-compact for families of curves which are H-projective schemes
 over a Noetherian affine base.** -/
 theorem isQuasiCompact_isomFunctorProjection_of_isProjectiveMorphism (F G : CurveFamily B hZ)
-    (hb : G.base = F.base) (haff : IsAffine ((𝒯).obj F.base))
-    (hnoeth : IsNoetherian ((𝒯).obj F.base)) (Z₁ Z₂ : BigFppfOver B integerBase hZ)
+    (hb : G.base = F.base) (haff : AlgebraicGeometry.IsAffine ((𝒯).obj F.base))
+    (hnoeth : AlgebraicGeometry.IsNoetherian ((𝒯).obj F.base)) (Z₁ Z₂ : BigFppfOver B integerBase hZ)
     (q₁ : Z₁ ⟶ F.base) (q₂ : Z₂ ⟶ F.base) (e₁ : F.total.obj ≅ yoneda.obj Z₁)
     (e₂ : G.total.obj ≅ yoneda.obj Z₂) (he₁ : F.toBase.hom = e₁.hom ≫ yoneda.map q₁)
     (he₂ : G.toBase.hom ≫ yoneda.map (eqToHom hb) = e₂.hom ≫ yoneda.map q₂)
@@ -129,3 +131,4 @@ theorem isQuasiCompact_isomFunctorProjection_of_isProjectiveMorphism (F G : Curv
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

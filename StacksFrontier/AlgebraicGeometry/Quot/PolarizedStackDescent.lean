@@ -45,13 +45,15 @@ effective. This file proves the second condition and reduces the third to two in
 * [Stacks Project, Tag 0D1G](https://stacks.math.columbia.edu/tag/0D1G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -60,8 +62,8 @@ two polarized families over a scheme of the big fppf site are sheaves. This is t
 condition of Stacks 02ZI, `AlgebraicGeometry.polarizedProjection_isomIsSheafFor`, read through
 `CategoryTheory.Functor.isMorSheaf_of_isomIsSheaf`, the category being fibred in groupoids. -/
 theorem polarizedProjection_isMorSheaf (U : B.Schemes) (x y : (polarizedProjection B).Fiber U) :
-    (polarizedProjection B).IsMorSheaf B.topology U x y :=
-  Functor.isMorSheaf_of_isomIsSheaf polarizedProjection_isFiberedInGroupoids_unconditional
+    (CategoryTheory.Functor.IsMorSheaf (polarizedProjection B) B.topology U x y) :=
+  CategoryTheory.Functor.isMorSheaf_of_isomIsSheaf polarizedProjection_isFiberedInGroupoids_unconditional
     (fun a b ha hb _ V g hg Vij pr₁ pr₂ hVij ar br arij brij =>
       polarizedProjection_isomIsSheafFor a b ha hb V g hg Vij pr₁ pr₂ hVij ar br arij brij)
     U x y
@@ -77,12 +79,12 @@ effective as soon as its restriction to a covering refinement is
 (`CategoryTheory.Functor.hasEffectiveDescent_of_familyRefinements`). -/
 theorem polarizedProjection_isStack_of_isEffective
     (heff : ∀ ⦃U : B.Schemes⦄ (E : PreZeroHypercover.{u + 1} U), B.IsCovering ⟨U, E⟩ →
-      ∀ D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows E.X E.f), D.IsEffective) :
-    (polarizedProjection B).IsStack B.topology where
+      ∀ D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows E.X E.f)), D.IsEffective) :
+    (CategoryTheory.Functor.IsStack (polarizedProjection B) B.topology) where
   isFibered := inferInstance
   isMorSheaf := polarizedProjection_isMorSheaf B
   hasEffectiveDescent := by
-    refine Functor.hasEffectiveDescent_of_familyRefinements (polarizedProjection_isMorSheaf B)
+    refine CategoryTheory.Functor.hasEffectiveDescent_of_familyRefinements (polarizedProjection_isMorSheaf B)
       fun U R hR => ?_
     obtain ⟨E, hE, hle⟩ := exists_covering_le_of_mem_topology B hR
     exact ⟨E.I₀, E.X, E.f, fun i => hle _ _ (Presieve.ofArrows.mk i),
@@ -92,12 +94,12 @@ theorem polarizedProjection_isStack_of_isEffective
 site: it is strictly over the site, and every morphism of its target is strongly cartesian, the
 target being fibred in groupoids (Stacks 0D1E). -/
 theorem forgetPolarization_isFibredOneMorphism :
-    Functor.IsFibredOneMorphism (polarizedProjection B) (polarizedFamiliesProperFlatProjection B)
+    CategoryTheory.Functor.IsFibredOneMorphism (polarizedProjection B) (polarizedFamiliesProperFlatProjection B)
       (forgetPolarization B) where
   comp_eq := forgetPolarization_comp_polarizedFamiliesProperFlatProjection B
   map_isStronglyCartesian {_ _} f _ _ φ hφ := by
     have : (polarizedFamiliesProperFlatProjection B).IsHomLift f ((forgetPolarization B).map φ) :=
-      Functor.isHomLift_map_of_comp_eq
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq
         (forgetPolarization_comp_polarizedFamiliesProperFlatProjection B) f φ
     exact (polarizedFamiliesProperFlatProjection_isFiberedInGroupoids B).isStronglyCartesian_homLift
       f _
@@ -108,7 +110,7 @@ is a descent datum of finitely presented, flat and proper families of algebraic 
 terminal scheme, and it is effective because these form a stack over the big fppf site
 (Stacks 0D1G, `AlgebraicGeometry.polarizedFamiliesProperFlatProjection_isStack`). -/
 theorem isEffective_mapF_forgetPolarization {U : B.Schemes} {R : Sieve U} (hR : R ∈ B.topology U)
-    (D : (polarizedProjection B).SieveDescentDatum R) :
+    (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) R)) :
     haveI := (polarizedFamiliesProperFlatProjection_isStack B).isFibered
     (D.mapF (forgetPolarization_isFibredOneMorphism B)).IsEffective :=
   have := (polarizedFamiliesProperFlatProjection_isStack B).isFibered
@@ -161,3 +163,4 @@ theorem PolarizedFamily.isPullback_of_forgetPolarization_hom {x : PolarizedFamil
 end AlgebraicGeometry
 
 end
+end Stacks

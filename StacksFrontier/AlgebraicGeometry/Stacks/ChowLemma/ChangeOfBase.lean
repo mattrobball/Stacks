@@ -29,13 +29,15 @@ conclusion for `f`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Construction A of the algebraic stack of an algebraic space is the algebraic stack of its
@@ -44,7 +46,7 @@ lower-shriek extension**, as a 1-morphism of algebraic stacks over `S'`. Its und
 noncomputable def changeBaseAlgebraicSpaceStackHom {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) :
     changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS Y hY) ⟶
-      algebraicSpaceStack.{u, w} B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj Y)
+      algebraicSpaceStack.{u, w} B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
         (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY) :=
   Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom (changeBaseFibredCategoryHom B S S' hS hS' g Y))
@@ -57,7 +59,7 @@ noncomputable abbrev changeBaseToAlgebraicSpace {𝒳 : AlgebraicStacks.{u, w} B
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY) :
     changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g 𝒳 ⟶
-      algebraicSpaceStack.{u, w} B S' hS' ((OverShriek.relocalizePresheafFunctor g).obj Y)
+      algebraicSpaceStack.{u, w} B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y)
         (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY) :=
   changeBaseHomAlgebraicStacks.{u, w, w} B S S' hS hS' g f ≫
     changeBaseAlgebraicSpaceStackHom.{u, w} B S S' hS hS' g hY
@@ -105,10 +107,10 @@ theorem changeBaseFibredCategoryHom_comp_eq_associatedMap {𝒳 : AlgebraicStack
     (a : algebraicSpaceStack.{u, w} B S' hS' X hX ⟶
       changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g 𝒳)
     {X₀ Xbar₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (θ : (OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X) (i : X ⟶ Xbar)
-    (gb : Xbar ⟶ (OverShriek.relocalizePresheafFunctor g).obj Y) (i₀ : X₀ ⟶ Xbar₀)
+    (θ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X) (i : X ⟶ Xbar)
+    (gb : Xbar ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y) (i₀ : X₀ ⟶ Xbar₀)
     (g₀ : Xbar₀ ⟶ Y)
-    (hΛ : (OverShriek.relocalizePresheafFunctor g).map (i₀ ≫ g₀) = θ.hom ≫ i ≫ gb)
+    (hΛ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (i₀ ≫ g₀) = θ.hom ≫ i ≫ gb)
     (hea' : a.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor ⋙
       (changeBaseFibredCategoryHom B S S' hS hS' g Y).toFunctor =
       (associatedMap B S' hS' (i ≫ gb)).val.hom.toFunctor) :
@@ -122,7 +124,7 @@ theorem changeBaseFibredCategoryHom_comp_eq_associatedMap {𝒳 : AlgebraicStack
   let A₀ := (associatedMap B S hS (i₀ ≫ g₀)).val.hom.toFunctor
   have hEE : EY ⋙ EY' = 𝟭 _ :=
     congrArg (fun q => q.toFunctor) (changeBaseFibredCategoryHom_comp_inv B S S' hS hS' g Y)
-  have hnat : A₀ ⋙ EY = EX ⋙ (associatedMap B S' hS' ((OverShriek.relocalizePresheafFunctor g).map
+  have hnat : A₀ ⋙ EY = EX ⋙ (associatedMap B S' hS' ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
       (i₀ ≫ g₀))).val.hom.toFunctor :=
     congrArg (fun q => q.toFunctor)
       (changeBaseFunctor_associatedMap_comp B S S' hS hS' g (i₀ ≫ g₀))
@@ -150,10 +152,10 @@ theorem changeBaseStructureHom_comp_eq {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (a : algebraicSpaceStack.{u, w} B S' hS' X hX ⟶
       changeBaseAlgebraicStacks.{u, w, w} B S S' hS hS' g 𝒳)
     {X₀ Xbar₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX₀ : IsAlgebraicSpace B S hS X₀)
-    (θ : (OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X) (i : X ⟶ Xbar)
-    (gb : Xbar ⟶ (OverShriek.relocalizePresheafFunctor g).obj Y) (i₀ : X₀ ⟶ Xbar₀)
+    (θ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X₀ ≅ X) (i : X ⟶ Xbar)
+    (gb : Xbar ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y) (i₀ : X₀ ⟶ Xbar₀)
     (g₀ : Xbar₀ ⟶ Y)
-    (hΛ : (OverShriek.relocalizePresheafFunctor g).map (i₀ ≫ g₀) = θ.hom ≫ i ≫ gb)
+    (hΛ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (i₀ ≫ g₀) = θ.hom ≫ i ≫ gb)
     (hea' : a.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor ⋙
       (changeBaseFibredCategoryHom B S S' hS hS' g Y).toFunctor =
       (associatedMap B S' hS' (i ≫ gb)).val.hom.toFunctor) :
@@ -161,7 +163,7 @@ theorem changeBaseStructureHom_comp_eq {𝒳 : AlgebraicStacks.{u, w} B S hS}
       algebraicSpaceStackMap.{u, w} B S' hS' (isAlgebraicSpace_viewOver B S S' hS hS' g X₀ hX₀)
         hX θ.hom) ≫ a).hom ≫ changeBaseStructureHom B S S' hS hS' g 𝒳 =
       changeBaseStructureHom B S S' hS hS' g (algebraicSpaceStack.{u, w} B S hS X₀ hX₀) := by
-  refine Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' ?_)
+  refine Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' ?_)
   let EX := (changeBaseFibredCategoryHom B S S' hS hS' g X₀).toFunctor
   let EY := (changeBaseFibredCategoryHom B S S' hS hS' g Y).toFunctor
   let σY := (relocalizeElementsStructureHom B S S' hS hS' g Y).toFunctor
@@ -176,8 +178,8 @@ theorem changeBaseStructureHom_comp_eq {𝒳 : AlgebraicStacks.{u, w} B S hS}
   have hLX : EX ⋙ σX = (fibredCategory B S hS X₀).val.p ⋙ ι :=
     congrArg (fun q => q.toFunctor) (changeBaseFibredCategoryHom_comp_structureHom
       B S S' hS hS' g X₀)
-  have hm : (θ.hom ≫ i ≫ gb) ≫ OverShriek.relocalizeToYoneda g Y =
-      OverShriek.relocalizeToYoneda g X₀ := by
+  have hm : (θ.hom ≫ i ≫ gb) ≫ CategoryTheory.OverShriek.relocalizeToYoneda g Y =
+      CategoryTheory.OverShriek.relocalizeToYoneda g X₀ := by
     rw [← hΛ]
     exact relocalizeToYoneda_naturality B S S' hS hS' g (i₀ ≫ g₀)
   have hL3 : (associatedMap B S' hS' (θ.hom ≫ i ≫ gb)).val.hom.toFunctor ⋙ σY = σX :=
@@ -222,7 +224,7 @@ theorem hasChowCover_of_changeBase {𝒳 : AlgebraicStacks.{u, w} B S hS}
   let k := changeBaseAlgebraicSpaceStackHom.{u, w} B S S' hS hS' g hX₀ ≫
     algebraicSpaceStackMap.{u, w} B S' hS' (isAlgebraicSpace_viewOver B S S' hS hS' g X₀ hX₀)
       hX θ.hom
-  have hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom) := by
+  have hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) := by
     have := isEquivalence_associatedMap_of_iso B S' hS' θ
     exact (inferInstance : Functor.IsEquivalence
       ((changeBaseFibredCategoryHom B S S' hS hS' g X₀).toFunctor ⋙
@@ -230,7 +232,7 @@ theorem hasChowCover_of_changeBase {𝒳 : AlgebraicStacks.{u, w} B S hS}
   have hea : (a ≫ changeBaseToAlgebraicSpace.{u, w} B S S' hS hS' g hY f).hom =
       (algebraicSpaceStackMap.{u, w} B S' hS' hX
         (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY) (i ≫ gb)).hom :=
-    hom_eq_of_hom₂ B S' hS' (Bicategory.InducedBicategory.isoHom ea).hom
+    hom_eq_of_hom₂ B S' hS' (CategoryTheory.Bicategory.InducedBicategory.isoHom ea).hom
   have hea' : a.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor ⋙
       (changeBaseFibredCategoryHom B S S' hS hS' g Y).toFunctor =
       (associatedMap B S' hS' (i ≫ gb)).val.hom.toFunctor :=
@@ -249,10 +251,11 @@ theorem hasChowCover_of_changeBase {𝒳 : AlgebraicStacks.{u, w} B S hS}
       (isSurjective_comp_of_isEquivalence B S' hS' k a hk has),
     hi₀, hg₀, ⟨eqToIso ?_⟩⟩
   exact Bicategory.InducedBicategory.hom_ext (Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext'
+    (CategoryTheory.BasedCategory.BasedFunctor.ext'
       (changeBaseFibredCategoryHom_comp_eq_associatedMap B S S' hS hS' g hY f hX a θ i gb i₀ g₀
         hΛ hea')))
 
 end AlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end Stacks

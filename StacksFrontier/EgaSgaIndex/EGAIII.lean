@@ -509,9 +509,9 @@ add_to_ega "III 7.7.12" "more general" Module.Flat.projective_of_finitePresentat
 add_to_ega "III 7.7.12" "special case" Module.free_of_flat_of_finrank_eq
 add_to_ega "III 7.7.12" "special case" Module.free_of_flat_of_isLocalRing
 add_to_ega "III 7.8.6" Algebra.Etale.iff_exists_algEquiv_prod
-add_to_ega "III 7.8.6.1" "special case" PrimeSpectrum.connectedSpace_iff_isIdempotentElem
+add_to_ega "III 7.8.6.1" "special case" Stacks.PrimeSpectrum.connectedSpace_iff_isIdempotentElem
 add_to_ega "III 7.8.6.1" "affine case Z = Spec R"
-  PrimeSpectrum.preconnectedSpace_iff_isIdempotentElem
+  Stacks.PrimeSpectrum.preconnectedSpace_iff_isIdempotentElem
 add_to_ega "III 7.9.1" "more general" Ideal.finrank_fiber_eq_rankAtStalk
 add_to_ega "III 7.9.1" Module.Finite
 add_to_ega "III 7.9.1" Module.Projective

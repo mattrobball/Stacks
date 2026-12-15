@@ -311,7 +311,7 @@ def derivedTensorOverObjIso (K L : DerivedCategory (Sheaf J (ModuleCat.{u} Λ)))
         ((tensorBackward Λ R α).obj K)).obj ((tensorBackward Λ R α).obj L)) ≪≫
     (toModuleSheaf.{u} Λ (J.over U) (overRingMap Λ J α U)).mapDerivedCategory.mapIso
       ((Stacks.DerivedTensor.SliceRestriction.derivedTensorRestrictNatIso
-            ({ C := C, J := J, O := R } : RingedSite.{u, u, u}) U
+            ({ C := C, J := J, O := R } : AlgebraicGeometry.RingedSite.{u, u, u}) U
             (canonicalDerivedTensorProduct R)
             (canonicalDerivedTensorProduct (R.over U))).app
           ((tensorBackward Λ R α).obj K, (tensorBackward Λ R α).obj L) ≪≫

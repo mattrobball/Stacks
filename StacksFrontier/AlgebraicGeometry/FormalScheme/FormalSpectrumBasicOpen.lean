@@ -44,12 +44,14 @@ basic open, but is what makes the resulting ring `A_{\{f\}}` admissible in turn.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -123,7 +125,7 @@ theorem isCompact_spfBasicOpen (hA : IsPreAdmissible A) (f : A) :
 the structure sheaf of `Spec (A/I_λ)` over the basic open of the image of `f`. -/
 noncomputable instance algebra_spfComponentOn_spfBasicOpen (f : A) (I : SpfIndex A P) :
     Algebra (A ⧸ I.val) ((spfComponentOn A I).obj (op (spfBasicOpen A f))) :=
-  StructureSheaf.openAlgebra _ _
+  AlgebraicGeometry.StructureSheaf.openAlgebra _ _
 
 /-- The sections of `𝒪_λ` over `D(f) ∩ Spf A` form an algebra over `A/I_λ`, being the sections of
 the structure sheaf of `Spec (A/I_λ)` over the basic open of the image of `f`.
@@ -138,7 +140,7 @@ from the image of `f`, because `D(f) ∩ Spf A` pulls back to a basic open of `S
 instance isLocalization_spfComponentOn_spfBasicOpen (f : A) (I : SpfIndex A P) :
     IsLocalization.Away (Ideal.Quotient.mk I.val f)
       ((spfComponentOn A I).obj (op (spfBasicOpen A f))) :=
-  StructureSheaf.IsLocalization.to_basicOpen _ _
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_basicOpen _ _
 
 /-- The sections of `𝒪_λ` over `D(f) ∩ Spf A` are the localization `(A/I_λ)_f` of `A/I_λ` away
 from the image of `f`, because `D(f) ∩ Spf A` pulls back to a basic open of `Spec (A/I_λ)`.
@@ -251,7 +253,7 @@ theorem spfTransitionOn_app_spfBasicOpen (f : A) {I J : SpfIndex A P} (h : I.val
       = IsLocalization.map (M := Submonoid.powers (Ideal.Quotient.mk I.val f))
           (T := Submonoid.powers (Ideal.Quotient.mk J.val f)) _ (Ideal.Quotient.factor h)
           (Submonoid.powers_le.2 (Submonoid.mem_powers _)) :=
-  StructureSheaf.comap_basicOpen _ _
+  AlgebraicGeometry.StructureSheaf.comap_basicOpen _ _
 
 /-- On sections over `D(f) ∩ Spf A` the transition map of the inverse system defining `𝒪_{Spf A}`
 is the localization of the surjection `A/I → A/J`.
@@ -466,3 +468,4 @@ The ideals-of-definition case of `spfBasicOpenIsoOn`. -/
     (hA := isWeaklyPreAdmissible_of_isPreAdmissible hA) (f := f)
 
 end AlgebraicGeometry
+end Stacks

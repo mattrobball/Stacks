@@ -42,13 +42,14 @@ both models can appear in one statement.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u w₁ w₂ w₃ w₄
 
@@ -241,27 +242,27 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- `AlgebraicGeometry.RingedSpace.pushforwardToDerivedCategory` at two models of `D(𝒪_Y)`. -/
 def ringedSpacePushforwardToDerivedCategoryModelEquivIso :
-    @RingedSpace.pushforwardToDerivedCategory X Y f hY₁ ⋙ (modelEquiv hY₁ hY₂).functor ≅
-      @RingedSpace.pushforwardToDerivedCategory X Y f hY₂ :=
+    @AlgebraicGeometry.RingedSpace.pushforwardToDerivedCategory X Y f hY₁ ⋙ (modelEquiv hY₁ hY₂).functor ≅
+      @AlgebraicGeometry.RingedSpace.pushforwardToDerivedCategory X Y f hY₂ :=
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Localization.compUniqFunctor _ _ _)
 
 /-- **`AlgebraicGeometry.RingedSpace.derivedPushforward` does not depend on the model.** At two
 arbitrary models of `D(𝒪_X)` and `D(𝒪_Y)` it commutes with the comparison equivalences. -/
 def ringedSpaceDerivedPushforwardModelEquivIso :
-    @RingedSpace.derivedPushforward X Y f hX₁ hY₁ ⋙ (modelEquiv hY₁ hY₂).functor ≅
-      (modelEquiv hX₁ hX₂).functor ⋙ @RingedSpace.derivedPushforward X Y f hX₂ hY₂ :=
+    @AlgebraicGeometry.RingedSpace.derivedPushforward X Y f hX₁ hY₁ ⋙ (modelEquiv hY₁ hY₂).functor ≅
+      (modelEquiv hX₁ hX₂).functor ⋙ @AlgebraicGeometry.RingedSpace.derivedPushforward X Y f hX₂ hY₂ :=
   rightDerivedModelIso
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (.up ℤ))
-    (@RingedSpace.derivedPushforwardUnit X Y f hX₁ hY₁)
-    (@RingedSpace.derivedPushforwardUnit X Y f hX₂ hY₂) (Localization.compUniqFunctor _ _ _)
+    (@AlgebraicGeometry.RingedSpace.derivedPushforwardUnit X Y f hX₁ hY₁)
+    (@AlgebraicGeometry.RingedSpace.derivedPushforwardUnit X Y f hX₂ hY₂) (Localization.compUniqFunctor _ _ _)
     (ringedSpacePushforwardToDerivedCategoryModelEquivIso f hY₁ hY₂)
 
 /-- The comparison `f_* K ⟶ Rf_* K` of `AlgebraicGeometry.RingedSpace.derivedPushforward` is
 invertible in one model if and only if it is in the other. -/
 theorem isIso_ringedSpaceDerivedPushforwardUnit_app_iff_model
     (K : HomotopyCategory (SheafOfModules.{u} (structureSheafRing X)) (.up ℤ)) :
-    IsIso ((@RingedSpace.derivedPushforwardUnit X Y f hX₁ hY₁).app K) ↔
-      IsIso ((@RingedSpace.derivedPushforwardUnit X Y f hX₂ hY₂).app K) :=
+    IsIso ((@AlgebraicGeometry.RingedSpace.derivedPushforwardUnit X Y f hX₁ hY₁).app K) ↔
+      IsIso ((@AlgebraicGeometry.RingedSpace.derivedPushforwardUnit X Y f hX₂ hY₂).app K) :=
   isIso_app_iff_of_isRightDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (.up ℤ)) _ _
     (Localization.compUniqFunctor _ _ (HomotopyCategory.subcategoryAcyclic _).trW)
@@ -271,16 +272,16 @@ theorem isIso_ringedSpaceDerivedPushforwardUnit_app_iff_model
 if it inverts its transport in the other. -/
 theorem isIso_ringedSpaceDerivedPushforward_map_iff_model
     {K L : @DerivedCategory _ _ _ hX₁} (φ : K ⟶ L) :
-    IsIso ((@RingedSpace.derivedPushforward X Y f hX₁ hY₁).map φ) ↔
-      IsIso ((@RingedSpace.derivedPushforward X Y f hX₂ hY₂).map
+    IsIso ((@AlgebraicGeometry.RingedSpace.derivedPushforward X Y f hX₁ hY₁).map φ) ↔
+      IsIso ((@AlgebraicGeometry.RingedSpace.derivedPushforward X Y f hX₂ hY₂).map
         ((modelEquiv hX₁ hX₂).functor.map φ)) :=
   isIso_map_iff_of_iso (ringedSpaceDerivedPushforwardModelEquivIso f hX₁ hY₁ hX₂ hY₂) φ
 
 /-- `AlgebraicGeometry.RingedSpace.derivedPushforward` kills an object in one model if and only if
 it kills its transport in the other. -/
 theorem isZero_ringedSpaceDerivedPushforward_obj_iff_model (K : @DerivedCategory _ _ _ hX₁) :
-    IsZero ((@RingedSpace.derivedPushforward X Y f hX₁ hY₁).obj K) ↔
-      IsZero ((@RingedSpace.derivedPushforward X Y f hX₂ hY₂).obj
+    IsZero ((@AlgebraicGeometry.RingedSpace.derivedPushforward X Y f hX₁ hY₁).obj K) ↔
+      IsZero ((@AlgebraicGeometry.RingedSpace.derivedPushforward X Y f hX₂ hY₂).obj
         ((modelEquiv hX₁ hX₂).functor.obj K)) :=
   isZero_obj_iff_of_iso (ringedSpaceDerivedPushforwardModelEquivIso f hX₁ hY₁ hX₂ hY₂) K
 
@@ -293,11 +294,11 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 /-- `ringedSpaceDerivedPushforwardModelEquivIso` from the standard model to the locally small
 model, along `SheafOfModules.derivedModelEquiv`. -/
 abbrev ringedSpaceDerivedPushforwardStandardIso :
-    @RingedSpace.derivedPushforward X Y f (HasDerivedCategory.standard _)
+    @AlgebraicGeometry.RingedSpace.derivedPushforward X Y f (HasDerivedCategory.standard _)
         (HasDerivedCategory.standard _) ⋙
         (SheafOfModules.derivedModelEquiv (structureSheafRing Y)).functor ≅
       (SheafOfModules.derivedModelEquiv (structureSheafRing X)).functor ⋙
-        RingedSpace.derivedPushforward f :=
+        AlgebraicGeometry.RingedSpace.derivedPushforward f :=
   ringedSpaceDerivedPushforwardModelEquivIso f _ _ _ _
 
 end RingedSpaceDerivedPushforwardStandard
@@ -369,8 +370,8 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 abbrev schemeDerivedPushforwardStandardIso :
     @Stacks.Duality.derivedPushforward X Y f (HasDerivedCategory.standard _)
         (HasDerivedCategory.standard _) ⋙
-        (Scheme.Modules.derivedModelEquiv Y).functor ≅
-      (Scheme.Modules.derivedModelEquiv X).functor ⋙
+        (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv Y).functor ≅
+      (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor ⋙
         Stacks.Duality.derivedPushforward f :=
   schemeDerivedPushforwardModelEquivIso f _ _ _ _
 
@@ -381,7 +382,7 @@ theorem isZero_schemeDerivedPushforward_obj_iff_standard
     IsZero ((@Stacks.Duality.derivedPushforward X Y f (HasDerivedCategory.standard _)
         (HasDerivedCategory.standard _)).obj K) ↔
       IsZero ((Stacks.Duality.derivedPushforward f).obj
-        ((Scheme.Modules.derivedModelEquiv X).functor.obj K)) :=
+        ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.obj K)) :=
   isZero_schemeDerivedPushforward_obj_iff_model f _ _ _ _ K
 
 /-- `Rf_*` on schemes inverts a morphism of the standard model if and only if it inverts its
@@ -391,7 +392,7 @@ theorem isIso_schemeDerivedPushforward_map_iff_standard
     IsIso ((@Stacks.Duality.derivedPushforward X Y f (HasDerivedCategory.standard _)
         (HasDerivedCategory.standard _)).map φ) ↔
       IsIso ((Stacks.Duality.derivedPushforward f).map
-        ((Scheme.Modules.derivedModelEquiv X).functor.map φ)) :=
+        ((AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X).functor.map φ)) :=
   isIso_schemeDerivedPushforward_map_iff_model f _ _ _ _ φ
 
 end SchemeStandard
@@ -399,3 +400,4 @@ end SchemeStandard
 end StacksDraft.DerivedModel
 
 end
+end Stacks

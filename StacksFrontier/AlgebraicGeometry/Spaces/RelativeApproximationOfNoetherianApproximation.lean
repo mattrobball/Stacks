@@ -35,13 +35,15 @@ which is what the limit criteria of Stacks 0CP4 need.
 * [Stacks Project, Tag 0CP4](https://stacks.math.columbia.edu/tag/0CP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RelativeApproximation.preorder RelativeApproximation.nonempty
   RelativeApproximation.isDirected
@@ -95,17 +97,17 @@ repackaged with the two consequences of the finite-type condition and with the l
 site of its base changes along affine points, which its chart systems' limit bridges along étale
 charts supply with no size condition. -/
 private noncomputable def bridgedStageSystemOfDominant (B : BigFppfSite.{u})
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X)
     (hdom : ∀ j, letI := A.preorder;
-      schemeTheoreticImageSubfunctor B (⊤_ Scheme.{u}) hZ (A.π.app j) = ⊤) :
+      schemeTheoreticImageSubfunctor B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.π.app j) = ⊤) :
     StageSystem B hZ X :=
   letI := A.preorder
   letI := A.nonempty
   letI := A.isDirected
   letI : IsCofiltered (A.I)ᵒᵖ := A.isCofiltered_op
-  have hqc (j : (A.I)ᵒᵖ) : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (A.diagram.obj j) :=
+  have hqc (j : (A.I)ᵒᵖ) : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj j) :=
     isQuasiCompactSpace_of_isQuasiCompact_viewOverIntegers B hZ (A.isFiniteTypeOverIntegers j).2
   { I := A.I
     diagram := A.diagram
@@ -125,8 +127,8 @@ private noncomputable def bridgedStageSystemOfDominant (B : BigFppfSite.{u})
 
 section BridgedCompatible
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0GS3 from two Noetherian approximations of any size, with the two component
 limits.** Given Noetherian approximations of the source and of the target of `f`, with no bound
@@ -138,9 +140,9 @@ projections, whose chart systems have limit bridges with no size condition; that
 limit criteria of Stacks 0CP4 need, and without it they fail for systems too large for the
 site. -/
 theorem exists_relativeApproximation_isLimit_fst_snd_of_hasNoetherianApproximation (f : X ⟶ Y)
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X) (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hXA : HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X)
-    (hYA : HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Y) :
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X) (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hXA : HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X)
+    (hYA : HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y) :
     ∃ R : RelativeApproximation B hZ f,
       Nonempty (IsLimit ((Comma.fst (𝟭 _) (𝟭 _)).mapCone (Cone.mk (Arrow.mk f) R.π))) ∧
         Nonempty (IsLimit ((Comma.snd (𝟭 _) (𝟭 _)).mapCone (Cone.mk (Arrow.mk f) R.π))) := by
@@ -167,3 +169,4 @@ end BridgedCompatible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

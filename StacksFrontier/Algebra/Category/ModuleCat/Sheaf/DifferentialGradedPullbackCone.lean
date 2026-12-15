@@ -71,9 +71,10 @@ this file.
 * [Stacks Project, Tag 0FRU](https://stacks.math.columbia.edu/tag/0FRU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a a' m m' v u v' u'
 
@@ -100,6 +101,7 @@ theorem biprod.isIso_desc {D : Type u} [Category.{v} D] [Preadditive D] {X Y Z :
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -518,7 +520,7 @@ coordinate and the pullback of the degreewise retraction as the two components o
 theorem isIso_coneDesc_f (n : ℤ) : IsIso ((PD.coneDesc ψ).toHomologicalComplex.f n) := by
   have hdesc : IsIso (biprod.desc (PD.coneDescFamily ψ n)
       ((PD.map (conePackage ψ).inclusion).toHomologicalComplex.f n)) :=
-    biprod.isIso_desc _ _ ((PD.coneFirstFamily ψ).app n) (PD.coneRetrApp ψ n)
+    CategoryTheory.Limits.biprod.isIso_desc _ _ ((PD.coneFirstFamily ψ).app n) (PD.coneRetrApp ψ n)
       (PD.coneDescFamily_coneFirstFamily ψ n) (PD.coneDescFamily_coneRetrApp ψ n)
       (PD.coneIncl_f_coneFirstFamily ψ n) (PD.coneIncl_f_coneRetrApp ψ n)
       (PD.coneFirstFamily_coneDescFamily_add ψ n)
@@ -562,3 +564,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

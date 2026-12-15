@@ -71,7 +71,8 @@ images.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u w
 
@@ -139,8 +140,9 @@ lemma Function.Bijective.of_tmul_eq {R : Type*} [CommRing R] {M N M' N' T : Type
   exact hΦ.comp (TensorProduct.congr τ σ).bijective
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (a : 𝒴 ⟶ 𝒳) (b : 𝒵 ⟶ 𝒳)
 
 /-! ### Rings of functions and the maps between them -/
@@ -155,7 +157,7 @@ abbrev baseRingHom {U V : BigFppfOver B S hS} (g : U ⟶ V) :
 lemma baseRingHom_comp {U V W : BigFppfOver B S hS} (g : U ⟶ V) (h : V ⟶ W)
     (r : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)) :
     baseRingHom (g ≫ h) r = baseRingHom g (baseRingHom h r) := by
-  rw [baseRingHom, Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [baseRingHom, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- The ring maps of two composable identifications `U = V`, `V = W` compose to the ring map of
@@ -176,7 +178,7 @@ lemma baseRingHom_comp_eq {U V V' W : BigFppfOver B S hS} (g₁ : U ⟶ V) (h₁
 section ScalarPi
 
 variable {𝒜 : Type*} [Category 𝒜] {𝒬 : Type*} [Category 𝒬] (p : 𝒜 ⥤ BigFppfOver B S hS)
-  (q : 𝒬 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (q : 𝒬 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (F : 𝒜 ⥤ 𝒬) (hF : F ⋙ q = p) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   [F.IsCocontinuous (associatedTopology B S hS p τ) (associatedTopology B S hS q τ)]
   [∀ G : 𝒜ᵒᵖ ⥤ RingCat.{u}, F.op.HasPointwiseRightKanExtension G]
@@ -205,7 +207,7 @@ variable {𝒴₀ : Type*} [Category 𝒴₀] {𝒵₀ : Type*} [Category 𝒵�
 /-- Pulling a function on `y₀` back to the 2-fibre product through `k : P.x ⟶ y₀` is pulling it
 back through `β`. -/
 lemma baseRingHom_fst_eq_snd (hF : F ⋙ p𝒳 = p𝒴) (hG : G ⋙ p𝒳 = p𝒵)
-    (P : TwoFibreProductOver p𝒴 p𝒵 p𝒳 F G) {y₀ : 𝒴₀} {z₁ : 𝒵₀} (k : P.x ⟶ y₀)
+    (P : CategoryTheory.TwoFibreProductOver p𝒴 p𝒵 p𝒳 F G) {y₀ : 𝒴₀} {z₁ : 𝒵₀} (k : P.x ⟶ y₀)
     (β : G.obj z₁ ⟶ F.obj y₀) (hPy : P.y = z₁) (hk : P.iso.hom ≫ G.map (eqToHom hPy) ≫ β = F.map k)
     (z : Γ((BigFppfOver.toScheme B S hS).obj (p𝒴.obj y₀), ⊤)) :
     baseRingHom (eqToHom P.hx.symm) (baseRingHom (p𝒴.map k) z) =
@@ -214,13 +216,13 @@ lemma baseRingHom_fst_eq_snd (hF : F ⋙ p𝒳 = p𝒴) (hG : G ⋙ p𝒳 = p�
           (baseRingHom (eqToHom (Functor.congr_obj hF y₀)) z)))) := by
   subst hPy
   simp only [eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp] at hk
-  have h := TwoFibreProductOver.eqToHom_comp_map_eq_of_iso_comp hF hG k β hk
+  have h := CategoryTheory.TwoFibreProductOver.eqToHom_comp_map_eq_of_iso_comp hF hG k β hk
   simp only [← baseRingHom_comp, eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp]
   rw [← h]
 
 /-- `(α.op ≫ β.op) ≫ G.op.map (eqToHom hPy).op = (F.map k ≫ α).op ≫ P.iso.inv.op` when
 `P.iso.hom ≫ G.map (eqToHom hPy) ≫ β = F.map k`. -/
-lemma op_comp_map_eqToHom_op_eq {P : TwoFibreProductOver p𝒴 p𝒵 p𝒳 F G} {y₀ : 𝒴₀} {z₁ : 𝒵₀}
+lemma op_comp_map_eqToHom_op_eq {P : CategoryTheory.TwoFibreProductOver p𝒴 p𝒵 p𝒳 F G} {y₀ : 𝒴₀} {z₁ : 𝒵₀}
     {x : 𝒳₀} (k : P.x ⟶ y₀) (β : G.obj z₁ ⟶ F.obj y₀) (hPy : P.y = z₁)
     (hk : P.iso.hom ≫ G.map (eqToHom hPy) ≫ β = F.map k) (α : F.obj y₀ ⟶ x) :
     (α.op ≫ β.op) ≫ G.op.map (eqToHom hPy).op = (F.map k ≫ α).op ≫ P.iso.inv.op := by
@@ -241,8 +243,8 @@ image along its underlying cocontinuous functor (isomorphic to
 abbrev canonicalDirectImage (g : 𝒲 ⟶ 𝒱) :
     Stack.fppfModules B S hS 𝒲 ⥤ Stack.fppfModules B S hS 𝒱 :=
   moduleDirectImage.{u, u + 1, u, u + 1, u, u} B S hS 𝒲.val.val.p 𝒱.val.val.p
-    𝒲.val.isFiberedInGroupoids 𝒱.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl
+    𝒲.val.isFiberedInGroupoids 𝒱.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl
 
 /-- The structure sheaf `𝒪_𝒲` as a module over itself. -/
 abbrev unitModule (𝒲 : AlgebraicStacks.{u, w} B S hS) : Stack.fppfModules B S hS 𝒲 :=
@@ -254,59 +256,59 @@ abbrev pushUnit (g : 𝒲 ⟶ 𝒱) : Stack.fppfModules B S hS 𝒱 :=
 
 /-- The leg at `(w, ψ : g w ⟶ x)` of the limit computing the sections of `g_*𝒪_𝒲` over `x`. -/
 abbrev unitLeg (g : 𝒲 ⟶ 𝒱) {x : 𝒱.val.val.obj}
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor g.hom).op) :
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op) :
     (pushUnit g).val.obj (op x) →+ FibredSite.objRing B S hS 𝒲.val.val.p j.right.unop :=
-  (Stacks.SheafOfModules.ranπ (CatFiberedInGroupoids.homFunctor g.hom).op
+  (Stacks.SheafOfModules.ranπ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op
     (unitModule 𝒲).val.presheaf (op x) j).hom
 
 /-- The structure ring map at a leg. -/
 abbrev legRingHom (g : 𝒲 ⟶ 𝒱) {x : 𝒱.val.val.obj}
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor g.hom).op) :
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op) :
     FibredSite.objRing B S hS 𝒱.val.val.p x →+*
       FibredSite.objRing B S hS 𝒲.val.val.p j.right.unop :=
-  (Stacks.SheafOfModules.scalarπ (CatFiberedInGroupoids.homFunctor g.hom)
+  (Stacks.SheafOfModules.scalarπ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
     (moduleDirectImageStructureMap B S hS 𝒲.val.val.p 𝒱.val.val.p 𝒲.val.isFiberedInGroupoids
-      𝒱.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl).hom (op x) j).hom
+      𝒱.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl).hom (op x) j).hom
 
 /-- The structure ring map at a leg `(w, ψ)` is restriction of functions along the morphism of
 schemes underneath `ψ`. -/
 lemma legRingHom_apply (g : 𝒲 ⟶ 𝒱) {x : 𝒱.val.val.obj}
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (r : FibredSite.objRing B S hS 𝒱.val.val.p x) :
     legRingHom g j r = baseRingHom (eqToHom (Functor.congr_obj
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom) j.right.unop).symm)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) j.right.unop).symm)
         (baseRingHom (𝒱.val.val.p.map j.hom.unop) r) :=
   scalarπ_moduleDirectImageStructureMap_apply _ _ _ _ _ _ _ _ j r
 
 /-- The legs are semilinear along `legRingHom`. -/
 lemma unitLeg_smul (g : 𝒲 ⟶ 𝒱) {x : 𝒱.val.val.obj}
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (r : (FibredSite.ringStructureSheafCore B S hS 𝒱.val.val.p 𝒱.val.isFiberedInGroupoids
       .fppf).obj.obj (op x)) (m : (pushUnit g).val.obj (op x)) :
     unitLeg g j (r • m) = legRingHom g j r * unitLeg g j m :=
   ConcreteCategory.congr_hom (Stacks.SheafOfModules.ranSMul_π
-    (CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
     (moduleDirectImageStructureMap B S hS 𝒲.val.val.p 𝒱.val.val.p 𝒲.val.isFiberedInGroupoids
-      𝒱.val.isFiberedInGroupoids (CatFiberedInGroupoids.homFunctor g.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl).hom
+      𝒱.val.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl).hom
     (unitModule 𝒲).val (op x) r j) m
 
 /-- The legs form a cone. -/
 lemma unitLeg_naturality (g : 𝒲 ⟶ 𝒱) {x : 𝒱.val.val.obj}
-    {j₁ j₂ : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor g.hom).op} (φ : j₁ ⟶ j₂)
+    {j₁ j₂ : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op} (φ : j₁ ⟶ j₂)
     (m : (pushUnit g).val.obj (op x)) :
     baseRingHom (𝒲.val.val.p.map φ.right.unop) (unitLeg g j₁ m) = unitLeg g j₂ m :=
   ConcreteCategory.congr_hom (Stacks.SheafOfModules.ranπ_naturality
-    (CatFiberedInGroupoids.homFunctor g.hom).op (unitModule 𝒲).val.presheaf φ) m
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op (unitModule 𝒲).val.presheaf φ) m
 
 /-- Restriction followed by a leg is a leg. -/
 lemma unitLeg_map (g : 𝒲 ⟶ 𝒱) {x x' : 𝒱.val.val.obj} (k : op x ⟶ op x')
-    (j : StructuredArrow (op x') (CatFiberedInGroupoids.homFunctor g.hom).op)
+    (j : StructuredArrow (op x') (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op)
     (m : (pushUnit g).val.obj (op x)) :
     unitLeg g j ((pushUnit g).val.map k m) = unitLeg g ((StructuredArrow.map k).obj j) m :=
   ConcreteCategory.congr_hom (Stacks.SheafOfModules.ranπ_map
-    (CatFiberedInGroupoids.homFunctor g.hom).op (unitModule 𝒲).val.presheaf k j) m
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op (unitModule 𝒲).val.presheaf k j) m
 
 end Legs
 
@@ -331,14 +333,14 @@ variable {a b} {x : 𝒳.val.val.obj}
 
 /-- The leg of `a_*𝒪_𝒴` underneath a leg `(c, h : a c.x ⟶ x)` of `f_*𝒪`. -/
 abbrev legFst
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
-    StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor a.hom).op :=
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
+    StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).op :=
   StructuredArrow.mk (Y := op j.right.unop.x) j.hom
 
 /-- The leg of `b_*𝒪_𝒵` underneath a leg `(c, h : a c.x ⟶ x)` of `f_*𝒪`: `b c.y ≅ a c.x ⟶ x`. -/
 abbrev legSnd
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
-    StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor b.hom).op :=
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
+    StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).op :=
   StructuredArrow.mk (Y := op j.right.unop.y) (j.hom ≫ j.right.unop.iso.inv.op)
 
 /-- `Γ(c.x, 𝒪_𝒴) = Γ(c, 𝒪_𝒫)`: both are the functions on the scheme `c` lies over. -/
@@ -356,7 +358,7 @@ abbrev sndRingHom (c : (tensorApex a b).val.val.obj) :
 /-- Restricting a function on `x` to a leg `(c, h)` of `f_*𝒪_𝒫` through `c.x` is restricting it
 directly. -/
 lemma fstRingHom_legRingHom
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
     (r : FibredSite.objRing B S hS 𝒳.val.val.p x) :
     fstRingHom j.right.unop (legRingHom a (legFst j) r) = legRingHom (tensorProj a b) j r := by
   rw [legRingHom_apply, legRingHom_apply]
@@ -365,24 +367,24 @@ lemma fstRingHom_legRingHom
 /-- Restricting a function on `x` to a leg `(c, h)` of `f_*𝒪_𝒫` through `c.y` is restricting it
 directly. -/
 lemma sndRingHom_legRingHom
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
     (r : FibredSite.objRing B S hS 𝒳.val.val.p x) :
     sndRingHom j.right.unop (legRingHom b (legSnd j) r) = legRingHom (tensorProj a b) j r := by
   have hv := j.right.unop.vertical
   have : 𝒳.val.val.p.IsHomLift (𝟙 j.right.unop.base) j.right.unop.iso.inv := inferInstance
   have h : 𝒳.val.val.p.map (legSnd j).hom.unop =
-      eqToHom ((Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p b.hom)
+      eqToHom ((Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b.hom)
         j.right.unop.y).trans (j.right.unop.hy.trans (j.right.unop.hx.symm.trans
-          (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p a.hom)
+          (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom)
             j.right.unop.x).symm))) ≫ 𝒳.val.val.p.map j.hom.unop := by
     rw [show (legSnd j).hom.unop = j.right.unop.iso.inv ≫ j.hom.unop from rfl]
     refine (Functor.map_comp 𝒳.val.val.p j.right.unop.iso.inv j.hom.unop).trans ?_
     rw [IsHomLift.fac' 𝒳.val.val.p (𝟙 j.right.unop.base) j.right.unop.iso.inv]
     simp
   have h2 : ∀ r', baseRingHom (𝒳.val.val.p.map (legSnd j).hom.unop) r' =
-      baseRingHom (eqToHom ((Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p b.hom)
+      baseRingHom (eqToHom ((Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b.hom)
         j.right.unop.y).trans (j.right.unop.hy.trans (j.right.unop.hx.symm.trans
-          (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p a.hom)
+          (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom)
             j.right.unop.x).symm))))
         (baseRingHom (𝒳.val.val.p.map j.hom.unop) r') := fun r' =>
     (congrArg (fun m => baseRingHom m r') h).trans (baseRingHom_comp _ _ r')
@@ -394,7 +396,7 @@ lemma sndRingHom_legRingHom
 /-- The bilinear map `(s, t) ↦ pr₁^*s · pr₂^*t` on the sections over `x` of `a_*𝒪_𝒴` and
 `b_*𝒪_𝒵`, at the leg `(c, h)` of `f_*𝒪_𝒫`. -/
 def tensorLegBilin
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
     (pushUnit a).val.obj (op x) →+ (pushUnit b).val.obj (op x) →+
       FibredSite.objRing B S hS (tensorApex a b).val.val.p j.right.unop :=
   (AddMonoidHom.mul.comp ((fstRingHom j.right.unop).toAddMonoidHom.comp
@@ -403,7 +405,7 @@ def tensorLegBilin
 
 /-- `tensorLegBilin j s t = pr₁^*s · pr₂^*t`. -/
 lemma tensorLegBilin_apply
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
     (s : (pushUnit a).val.obj (op x)) (t : (pushUnit b).val.obj (op x)) :
     tensorLegBilin j s t =
       fstRingHom j.right.unop (unitLeg a (legFst j) s) *
@@ -419,7 +421,7 @@ abbrev tensorPushforwardSections :=
 
 /-- The leg at `(c, h)` of the map `a_*𝒪_𝒴 ⊗ b_*𝒪_𝒵 ⟶ f_*𝒪_𝒫` over `x`. -/
 def tensorLeg
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op) :
     tensorPushforwardSections a b x →+
       FibredSite.objRing B S hS (tensorApex a b).val.val.p j.right.unop :=
   TensorProduct.liftAddHom (tensorLegBilin j) (fun r s t => by
@@ -433,7 +435,7 @@ def tensorLeg
 
 /-- `tensorLeg j (s ⊗ₜ t) = pr₁^*s · pr₂^*t`. -/
 lemma tensorLeg_tmul
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
     (s : (pushUnit a).val.obj (op x)) (t : (pushUnit b).val.obj (op x)) :
     tensorLeg j (s ⊗ₜ t) =
       fstRingHom j.right.unop (unitLeg a (legFst j) s) *
@@ -442,37 +444,37 @@ lemma tensorLeg_tmul
 
 /-- The morphism of legs of `a_*𝒪_𝒴` underneath a morphism of legs of `f_*𝒪_𝒫`. -/
 abbrev legFstMap
-    {j₁ j₂ : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
+    {j₁ j₂ : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
     (φ : j₁ ⟶ j₂) : legFst j₁ ⟶ legFst j₂ :=
   StructuredArrow.homMk (φ.right.unop.a).op (StructuredArrow.w φ)
 
 /-- The morphism of legs of `b_*𝒪_𝒵` underneath a morphism of legs of `f_*𝒪_𝒫`. -/
 abbrev legSndMap
-    {j₁ j₂ : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
+    {j₁ j₂ : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
     (φ : j₁ ⟶ j₂) : legSnd j₁ ⟶ legSnd j₂ :=
   StructuredArrow.homMk (φ.right.unop.b).op (Quiver.Hom.unop_inj
-    ((TwoFibreProductOver.Hom.map_b_comp_iso_inv_comp φ.right.unop j₁.hom.unop).trans
+    ((CategoryTheory.TwoFibreProductOver.Hom.map_b_comp_iso_inv_comp φ.right.unop j₁.hom.unop).trans
       (congrArg (j₂.right.unop.iso.inv ≫ ·) (congrArg Quiver.Hom.unop (StructuredArrow.w φ)))))
 
 /-- `fstRingHom` is natural in morphisms of legs of `f_*𝒪_𝒫`. -/
 lemma fstRingHom_naturality
-    {j₁ j₂ : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
+    {j₁ j₂ : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
     (φ : j₁ ⟶ j₂) (z : FibredSite.objRing B S hS 𝒴.val.val.p j₁.right.unop.x) :
     baseRingHom ((tensorApex a b).val.val.p.map φ.right.unop) (fstRingHom j₁.right.unop z) =
       fstRingHom j₂.right.unop (baseRingHom (𝒴.val.val.p.map φ.right.unop.a) z) :=
-  baseRingHom_comp_eq _ _ _ _ (TwoFibreProductOver.Hom.hbase_comp_eqToHom_fst φ.right.unop) z
+  baseRingHom_comp_eq _ _ _ _ (CategoryTheory.TwoFibreProductOver.Hom.hbase_comp_eqToHom_fst φ.right.unop) z
 
 /-- `sndRingHom` is natural in morphisms of legs of `f_*𝒪_𝒫`. -/
 lemma sndRingHom_naturality
-    {j₁ j₂ : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
+    {j₁ j₂ : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
     (φ : j₁ ⟶ j₂) (z : FibredSite.objRing B S hS 𝒵.val.val.p j₁.right.unop.y) :
     baseRingHom ((tensorApex a b).val.val.p.map φ.right.unop) (sndRingHom j₁.right.unop z) =
       sndRingHom j₂.right.unop (baseRingHom (𝒵.val.val.p.map φ.right.unop.b) z) :=
-  baseRingHom_comp_eq _ _ _ _ (TwoFibreProductOver.Hom.hbase_comp_eqToHom_snd φ.right.unop) z
+  baseRingHom_comp_eq _ _ _ _ (CategoryTheory.TwoFibreProductOver.Hom.hbase_comp_eqToHom_snd φ.right.unop) z
 
 /-- The tensor legs form a cone: they are compatible with morphisms of legs of `f_*𝒪_𝒫`. -/
 lemma tensorLeg_naturality
-    {j₁ j₂ : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
+    {j₁ j₂ : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op}
     (φ : j₁ ⟶ j₂) (m : tensorPushforwardSections a b x) :
     baseRingHom ((tensorApex a b).val.val.p.map φ.right.unop) (tensorLeg j₁ m) =
       tensorLeg j₂ m := by
@@ -498,7 +500,7 @@ lemma baseRingHom_map_id (𝒲 : AlgebraicStacks.{u, w} B S hS) (w : 𝒲.val.va
 /-- Restriction along `g : op x ⟶ op x'` followed by a tensor leg at `j` is the tensor leg at the
 leg `j` precomposed with `g`. -/
 lemma tensorLeg_map {x' : 𝒳.val.val.obj} (g : op x ⟶ op x')
-    (j : StructuredArrow (op x') (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
+    (j : StructuredArrow (op x') (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
     (m : tensorPushforwardSections a b x) :
     tensorLeg j ((PresheafOfModulesOfCommRing.Monoidal.tensorObj
       (R := (FibredSite.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj)
@@ -510,7 +512,7 @@ lemma tensorLeg_map {x' : 𝒳.val.val.obj} (g : op x ⟶ op x')
         unitLeg b (legSnd ((StructuredArrow.map g).obj j)) t :=
       (unitLeg_map b g (legSnd j) t).trans ((baseRingHom_map_id 𝒵 _ _).symm.trans
         (unitLeg_naturality b (StructuredArrow.homMk (𝟙 _) (((congrArg (_ ≫ ·)
-          ((CatFiberedInGroupoids.homFunctor b.hom).op.map_id _)).trans (Category.comp_id _)).trans
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).op.map_id _)).trans (Category.comp_id _)).trans
             (Category.assoc _ _ _).symm) :
           (StructuredArrow.map g).obj (legSnd j) ⟶ legSnd ((StructuredArrow.map g).obj j)) t))
     exact (tensorLeg_tmul j _ _).trans ((congrArg₂ (· * ·)
@@ -526,7 +528,7 @@ lemma tensorLeg_map {x' : 𝒳.val.val.obj} (g : op x ⟶ op x')
 variable (a b x) in
 /-- The cone of tensor legs over the diagram computing the sections of `f_*𝒪_𝒫` over `x`. -/
 def tensorCone : Cone (StructuredArrow.proj (op x)
-    (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op ⋙
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op ⋙
       (unitModule (tensorApex a b)).val.presheaf) where
   pt := AddCommGrpCat.of (tensorPushforwardSections a b x)
   π :=
@@ -541,21 +543,21 @@ defined by its legs. -/
 def tensorPushforwardMapApp :
     AddCommGrpCat.of (tensorPushforwardSections a b x) ⟶
       (pushUnit (tensorProj a b)).val.presheaf.obj (op x) :=
-  (Stacks.SheafOfModules.ranIsLimit (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op
+  (Stacks.SheafOfModules.ranIsLimit (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op
     (unitModule (tensorApex a b)).val.presheaf (op x)).lift (tensorCone a b x)
 
 /-- The leg of `f_*𝒪_𝒫` at `j` of `tensorPushforwardMapApp a b x m` is `tensorLeg j m`. -/
 lemma unitLeg_tensorPushforwardMapApp
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
     (m : tensorPushforwardSections a b x) :
     unitLeg (tensorProj a b) j (tensorPushforwardMapApp a b x m) = tensorLeg j m :=
   ConcreteCategory.congr_hom ((Stacks.SheafOfModules.ranIsLimit
-    (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op
     (unitModule (tensorApex a b)).val.presheaf (op x)).fac (tensorCone a b x) j) m
 
 /-- The tensor legs are semilinear along `legRingHom`. -/
 lemma tensorLeg_smul
-    (j : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
+    (j : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op)
     (r : ((FibredSite.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj ⋙
       forget₂ CommRingCat RingCat).obj (op x)) (m : tensorPushforwardSections a b x) :
     tensorLeg j (r • m) = legRingHom (tensorProj a b) j r * tensorLeg j m := by
@@ -600,11 +602,11 @@ def tensorPushforwardPresheafMap :
         AddCommGrpCat.ofHom (AddMonoidHom.mk' (fun m => r • m) (smul_add r))
       have h : σ ≫ tensorPushforwardMapApp a b X.unop =
           tensorPushforwardMapApp a b X.unop ≫ Stacks.SheafOfModules.ranSMul
-            (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom)
             (moduleDirectImageStructureMap B S hS (tensorApex a b).val.val.p 𝒳.val.val.p
               (tensorApex a b).val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-              (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom)
-              (CatFiberedInGroupoids.homFunctor_comp_p (tensorProj a b).hom) B.topology
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom)
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (tensorProj a b).hom) B.topology
               le_rfl).hom
             (unitModule (tensorApex a b)).val X r := by
         refine Stacks.SheafOfModules.ran_hom_ext _ _ (fun j => ?_)
@@ -683,12 +685,12 @@ attribute [local instance] FibredSite.objModule
 
 /-- The leg of a direct image at a terminal arrow is bijective. -/
 lemma bijective_unitLeg_of_isTerminal {𝒲 𝒱 : AlgebraicStacks.{u, w} B S hS} (g : 𝒲 ⟶ 𝒱)
-    {x : 𝒱.val.val.obj} {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor g.hom) x}
+    {x : 𝒱.val.val.obj} {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) x}
     (ht : IsTerminal t) :
     Function.Bijective (unitLeg g (StructuredArrow.mk (Y := op t.left) t.hom.op)) := by
   have := Stacks.SheafOfModules.isIso_ranπ_of_isTerminal
-    (CatFiberedInGroupoids.homFunctor g.hom) (unitModule 𝒲).val.presheaf ht
-  set π := Stacks.SheafOfModules.ranπ (CatFiberedInGroupoids.homFunctor g.hom).op
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (unitModule 𝒲).val.presheaf ht
+  set π := Stacks.SheafOfModules.ranπ (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom).op
     (unitModule 𝒲).val.presheaf (op x) (StructuredArrow.mk (Y := op t.left) t.hom.op) with hπ
   have e₁ : ∀ m, inv π (π m) = m := fun m => by
     have e := ConcreteCategory.congr_hom (IsIso.hom_inv_id π) m
@@ -740,13 +742,13 @@ private lemma bijective_sheafificationForgetAdjunction_unit_app {C : Type*} [Cat
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).unit.app M).app X)) :
     Function.Bijective (((sheafificationForgetAdjunction R).unit.app M).app X) := by
   have e : ⇑(((sheafificationForgetAdjunction R).unit.app M).app X) =
-      ⇑(((sheafificationIso R).hom.app M).val.app X) ∘
+      ⇑(((Stacks.SheafOfModules.Tensor.sheafificationIso R).hom.app M).val.app X) ∘
         ⇑(((PresheafOfModules.sheafificationAdjunction (𝟙 _)).unit.app M).app X) := by
     funext m
     rw [sheafificationForgetAdjunction_unit_app_app_apply, ← unit_comp_sheafificationIso_hom_app]
     rfl
   rw [e]
-  exact (bijective_val_app_of_iso ((sheafificationIso R).app M) X).comp h
+  exact (bijective_val_app_of_iso ((Stacks.SheafOfModules.Tensor.sheafificationIso R).app M) X).comp h
 
 /-- Equal morphisms of presheaves of modules have equal components. -/
 lemma presheafOfModules_congr_app {C : Type*} [Category C] {R : Cᵒᵖ ⥤ RingCat.{u}}
@@ -779,33 +781,33 @@ scheme. -/
 theorem bijective_tensorPushforwardMapApp (ha : AlgebraicStacks.IsAffineHom B S hS a)
     (haf : AlgebraicStacks.IsFlat B S hS a)
     (hbr : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒵.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor b.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (hbqc : IsQuasiCompactMorphism B S hS b) (hbqs : AlgebraicStacks.IsQuasiSeparated B S hS b)
     {x : 𝒳.val.val.obj} (hx : flatObject B S hS 𝒳.val x)
-    (hxa : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) :
+    (hxa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) :
     Function.Bijective (tensorPushforwardMapApp a b x) := by
   obtain ⟨ta, ⟨hta⟩, hVa, hαf⟩ :=
     exists_isTerminal_of_isAffineHom_of_isFlat B S hS a ha haf x hxa
   obtain ⟨tb, ⟨htb⟩⟩ := Stacks.RepresentableMorphism.exists_isTerminal_costructuredArrow
-    (CatFiberedInGroupoids.homFunctor_comp_p b.hom) 𝒳.val.isFiberedInGroupoids hbr
-    ((CatFiberedInGroupoids.homFunctor a.hom).obj ta.left)
-  obtain ⟨P, k, hPy, hk, ⟨htf⟩⟩ := TwoFibreProductOver.exists_isTerminal_fst_comp
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b.hom) 𝒳.val.isFiberedInGroupoids hbr
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj ta.left)
+  obtain ⟨P, k, hPy, hk, ⟨htf⟩⟩ := CategoryTheory.TwoFibreProductOver.exists_isTerminal_fst_comp
     𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor_comp_p a.hom) (CatFiberedInGroupoids.homFunctor_comp_p b.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b.hom)
     hta htb
-  let jF : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op :=
-    StructuredArrow.mk (Y := op P) ((CatFiberedInGroupoids.homFunctor a.hom).map k ≫ ta.hom).op
+  let jF : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor (tensorProj a b).hom).op :=
+    StructuredArrow.mk (Y := op P) ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).map k ≫ ta.hom).op
   have hπF : Function.Bijective (unitLeg (tensorProj a b) jF) :=
     bijective_unitLeg_of_isTerminal (tensorProj a b) htf
   refine (Function.Bijective.of_comp_iff' hπF _).1 ?_
   have hcomp : (unitLeg (tensorProj a b) jF) ∘ (tensorPushforwardMapApp a b x) = tensorLeg jF :=
     funext (unitLeg_tensorPushforwardMapApp jF)
   rw [hcomp]
-  let y := (CatFiberedInGroupoids.homFunctor a.hom).obj ta.left
+  let y := (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj ta.left
   let α : y ⟶ x := ta.hom
-  have hya : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) := by
+  have hya : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y)) := by
     rw [show 𝒳.val.val.p.obj y = 𝒴.val.val.p.obj ta.left from
-      Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p a.hom) ta.left]
+      Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom) ta.left]
     exact hVa
   have hyf : flatObject B S hS 𝒳.val y := flatObject_of_flat B S hS 𝒳 α hαf hx
   let QB := (quasicoherentInclusion B S hS 𝒳).obj (pushforwardUnit b)
@@ -821,11 +823,11 @@ theorem bijective_tensorPushforwardMapApp (ha : AlgebraicStacks.IsAffineHom B S 
   have : IsScalarTower (FibredSite.objRing B S hS 𝒳.val.val.p x)
       (FibredSite.objRing B S hS 𝒳.val.val.p y) (QB.val.obj (op y)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  let jA : StructuredArrow (op x) (CatFiberedInGroupoids.homFunctor a.hom).op :=
+  let jA : StructuredArrow (op x) (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).op :=
     StructuredArrow.mk (Y := op ta.left) ta.hom.op
   let ι : FibredSite.objRing B S hS 𝒴.val.val.p ta.left →+*
       FibredSite.objRing B S hS 𝒳.val.val.p y :=
-    baseRingHom (eqToHom (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p a.hom)
+    baseRingHom (eqToHom (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom)
       ta.left))
   have hι : ∀ r : FibredSite.objRing B S hS 𝒳.val.val.p x,
       ι (legRingHom a jA r) = algebraMap _ (FibredSite.objRing B S hS 𝒳.val.val.p y) r := by
@@ -856,7 +858,7 @@ theorem bijective_tensorPushforwardMapApp (ha : AlgebraicStacks.IsAffineHom B S 
   have hL : Function.Bijective L :=
     FibredSite.bijective_liftBaseChange_of_eq_restriction QB (pushforwardUnit b).property α hxa hya
       (FibredSite.restrictionLinear QB α) (fun _ => rfl)
-  let jB' : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor b.hom).op :=
+  let jB' : StructuredArrow (op y) (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom).op :=
     StructuredArrow.mk (Y := op tb.left) tb.hom.op
   let pe := baseRingHom (𝒵.val.val.p.map (eqToHom hPy))
   have hpe : Function.Bijective pe := by
@@ -875,8 +877,8 @@ theorem bijective_tensorPushforwardMapApp (ha : AlgebraicStacks.IsAffineHom B S 
   have hring : ∀ z : FibredSite.objRing B S hS 𝒴.val.val.p ta.left,
       fstRingHom P (baseRingHom (𝒴.val.val.p.map k) z) =
         sndRingHom P (pe (legRingHom b jB' (ι z))) := fun z =>
-    (baseRingHom_fst_eq_snd (CatFiberedInGroupoids.homFunctor_comp_p a.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p b.hom) P k tb.hom hPy hk z).trans
+    (baseRingHom_fst_eq_snd (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p b.hom) P k tb.hom hPy hk z).trans
       (congrArg (fun w => sndRingHom P (pe w)) (legRingHom_apply b jB' (ι z)).symm)
   have H : ∀ s q, tensorLeg jF (s ⊗ₜ ψx q) = Φ (τl s ⊗ₜ q) := by
     intro s q
@@ -907,10 +909,10 @@ sections over every flat object lying over an affine scheme is an isomorphism.**
 objects. -/
 theorem isIso_of_flatObject_of_isAffine
     {T P : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids .fppf)} (hT : T.IsQuasicoherentOnSite)
-    (hP : P.IsQuasicoherentOnSite) (ψ : T ⟶ P)
+      𝒳.val.isFiberedInGroupoids .fppf)} (hT : (Stacks.SheafOfModules.IsQuasicoherentOnSite T))
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (ψ : T ⟶ P)
     (h : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
         Function.Bijective (ψ.val.app (op x))) : IsIso ψ := by
   have hloc : ∀ ⦃z Y : 𝒳.val.val.obj⦄ (f : Y ⟶ z), affineFlatFactorization B S hS 𝒳 z f →
       Function.Bijective (ψ.val.app (op Y)) := by
@@ -928,7 +930,7 @@ theorem isIso_of_flatObject_of_isAffine
     have hsh : Presieve.IsSheafFor (T.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u})
         R := by
       rw [Presieve.isSheafFor_iff_generate]
-      exact T.isSheaf_sections.isSheafFor _ (affineFlatFactorization_mem B S hS 𝒳 y)
+      exact (Stacks.SheafOfModules.isSheaf_sections T).isSheafFor _ (affineFlatFactorization_mem B S hS 𝒳 y)
     let pre : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y), R f → T.val.obj (op Y) := fun Y f hf =>
       (Equiv.ofBijective _ (hloc f hf)).symm (P.val.map f.op s)
     have ht : ∀ ⦃Y : 𝒳.val.val.obj⦄ (f : Y ⟶ y) (hf : R f),
@@ -980,10 +982,10 @@ lemma tensorPushforwardPresheafMap_app_apply {x : 𝒳.val.val.obj}
 lemma bijective_tensorPushforwardPresheafMap_app (ha : AlgebraicStacks.IsAffineHom B S hS a)
     (haf : AlgebraicStacks.IsFlat B S hS a)
     (hbr : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒵.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor b.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (hbqc : IsQuasiCompactMorphism B S hS b) (hbqs : AlgebraicStacks.IsQuasiSeparated B S hS b)
     {x : 𝒳.val.val.obj} (hx : flatObject B S hS 𝒳.val x)
-    (hxa : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) :
+    (hxa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) :
     Function.Bijective ((tensorPushforwardPresheafMap a b).app (op x)) := by
   have h : ⇑((tensorPushforwardPresheafMap a b).app (op x)) = ⇑(tensorPushforwardMapApp a b x) :=
     funext (tensorPushforwardPresheafMap_app_apply a b)
@@ -997,10 +999,10 @@ lemma bijective_tensorPushforwardPresheafComp_app (ha : AlgebraicStacks.IsAffine
     (haqc : IsQuasiCompactMorphism B S hS a) (haqs : AlgebraicStacks.IsQuasiSeparated B S hS a)
     (haf : AlgebraicStacks.IsFlat B S hS a)
     (hbr : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒵.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor b.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (hbqc : IsQuasiCompactMorphism B S hS b) (hbqs : AlgebraicStacks.IsQuasiSeparated B S hS b)
     {x : 𝒳.val.val.obj} (hx : flatObject B S hS 𝒳.val x)
-    (hxa : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) :
+    (hxa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x))) :
     Function.Bijective ((tensorPushforwardPresheafComp a b).app (op x)) := by
   have h1 : Function.Bijective ((tensorPushforwardCounitTensor a b).app (op x)) :=
     bijective_tensorHom_app _ _ (op x)
@@ -1045,7 +1047,7 @@ theorem isIso_tensorPushforwardMap (ha : AlgebraicStacks.IsAffineHom B S hS a)
     (haqc : IsQuasiCompactMorphism B S hS a) (haqs : AlgebraicStacks.IsQuasiSeparated B S hS a)
     (haf : AlgebraicStacks.IsFlat B S hS a)
     (hbr : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒵.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor b.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (hbqc : IsQuasiCompactMorphism B S hS b) (hbqs : AlgebraicStacks.IsQuasiSeparated B S hS b) :
     IsIso (tensorPushforwardMap a b) := by
   suffices IsIso ((quasicoherentInclusion B S hS 𝒳).map (tensorPushforwardMap a b)) from
@@ -1110,7 +1112,7 @@ theorem nonempty_iso_tensorPushforward (ha : AlgebraicStacks.IsAffineHom B S hS 
     (haqc : IsQuasiCompactMorphism B S hS a) (haqs : AlgebraicStacks.IsQuasiSeparated B S hS a)
     (haf : AlgebraicStacks.IsFlat B S hS a)
     (hbr : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒵.val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor b.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom))
     (hbqc : IsQuasiCompactMorphism B S hS b) (hbqs : AlgebraicStacks.IsQuasiSeparated B S hS b) :
     Nonempty ((quasicoherentDirectImage B S hS a).obj (𝟙_ _) ⊗
         (quasicoherentDirectImage B S hS b).obj (𝟙_ _) ≅
@@ -1122,3 +1124,4 @@ theorem nonempty_iso_tensorPushforward (ha : AlgebraicStacks.IsAffineHom B S hS 
 end Bijective
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

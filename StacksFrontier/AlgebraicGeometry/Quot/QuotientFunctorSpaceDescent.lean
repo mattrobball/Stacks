@@ -55,20 +55,22 @@ algebraic space `T` into the functor of quotients `Q_{F/X/Y}` of Stacks 082P are
 * [Stacks Project, Tag 060V](https://stacks.math.columbia.edu/tag/060V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.Space.QuasiCoherentDescent (pairFst pairSnd)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pairFst pairSnd)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -262,7 +264,7 @@ theorem isEtale_isSurjective_relativeMap {T' T : SchemesOver D.Y} (m : T' ⟶ T)
     surjective_pointsMap_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq.flip) hs⟩
 
 /-- **Restriction of quotients along a surjective étale morphism is injective.** -/
-theorem _root_.AlgebraicGeometry.Space.quotientRestrictAlong_injective_of_isEtale
+theorem _root_.Stacks.AlgebraicGeometry.Space.quotientRestrictAlong_injective_of_isEtale
     {A W W' : AlgebraicSpaces B S hS}
     (F : Modules.{u, u} B S hS A.obj A.property) {π : W ⟶ A} {π' : W' ⟶ A} (a : W' ⟶ W)
     (ha : a ≫ π = π') (he : IsEtale B S hS a.hom) (hs : IsSurjective B S hS a.hom) :
@@ -529,9 +531,9 @@ variable {Q : ∀ T : SchemesOver D.Y, Set (Subobject (D.baseChangeModule T))}
   (hQ : ∀ {T' T : SchemesOver D.Y} (m : T' ⟶ T) (K : Subobject (D.baseChangeModule T)),
     K ∈ Q T → D.quotientPullback m K ∈ Q T')
   (hQq : ∀ (T' : SchemesOver D.Y) (K : Subobject (D.baseChangeModule T')), K ∈ Q T' →
-    (cokernel K.arrow).IsQuasicoherentOnSite)
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)))
   (hdesc : ∀ (C : SpaceChart T) (h : T ⟶ D.Y) (K : Subobject (D.spaceBaseModule h)),
-    (cokernel K.arrow).IsQuasicoherentOnSite →
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)) →
       D.spaceQuotientRestrict h C.α K ∈ Q (D.testAt (C.α ≫ h)) → K ∈ Qs T h)
   (v : T.obj ⋙ uliftFunctor.{u + 1, u} ⟶ D.totalQuotientFunctor hc Q hQ)
 
@@ -541,7 +543,7 @@ quotient over `T`. -/
 theorem exists_spaceQuotientRestrict_eq_chartQuotient (C : SpaceChart T) :
     ∃ K : Subobject (D.spaceBaseModule (D.morBase hc hQ v)),
       D.spaceQuotientRestrict (D.morBase hc hQ v) C.α K = D.chartQuotient hc hQ v C ∧
-        (cokernel K.arrow).IsQuasicoherentOnSite := by
+        (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)) := by
   obtain ⟨K, hK, hq⟩ := exists_quotientRestrictAlong_eq_of_isEtaleCovering
     (D.chartFamily (D.morBase hc hQ v) C) (D.chartFamilyMap _ C) hc D.F D.quasicoherent
     (πW := D.spaceBaseToSource _)
@@ -644,15 +646,15 @@ end Equivalence
 /-- A quasi-coherent quotient over `T` whose restriction to a surjective étale chart `U ⟶ T` is
 flat over `U` is flat over `T`. -/
 theorem isFlatOver_of_spaceQuotientRestrict (h : T ⟶ D.Y) (C : SpaceChart T)
-    (K : Subobject (D.spaceBaseModule h)) (hqc : (cokernel K.arrow).IsQuasicoherentOnSite)
+    (K : Subobject (D.spaceBaseModule h)) (hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)))
     (hK : IsFlatOver B S hS (D.space (D.testAt (C.α ≫ h))).property
       (D.projection (D.testAt (C.α ≫ h))).hom
       (cokernel (D.spaceQuotientRestrict h C.α K).arrow)) :
     IsFlatOver B S hS (D.spaceBaseChange h).property (D.spaceBaseToSpace h).hom (cokernel
         K.arrow) := by
   have := hqc
-  have hpb : ((modulePullback B S hS (D.spaceChartMap h C.α)).obj
-      (cokernel K.arrow)).IsQuasicoherentOnSite :=
+  have hpb : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.spaceChartMap h C.α)).obj
+      (cokernel K.arrow))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _ hqc
   refine (isFlatOver_modulePullback_iff_of_isSurjective_of_isFlat B S hS (D.spaceChartMap h C.α)
     (D.spaceBaseToSpace h) (cokernel K.arrow) (D.isSurjective_spaceChartMap h C)
@@ -667,7 +669,7 @@ theorem isFlatOver_of_spaceQuotientRestrict (h : T ⟶ D.Y) (C : SpaceChart T)
 /-- A quasi-coherent quotient over `T` whose restriction to a surjective étale chart `U ⟶ T` is
 quasi-coherent and flat over `U` is quasi-coherent and flat over `T`. -/
 theorem mem_spaceQuotients_of_spaceQuotientRestrict (C : SpaceChart T) (h : T ⟶ D.Y)
-    (K : Subobject (D.spaceBaseModule h)) (hqc : (cokernel K.arrow).IsQuasicoherentOnSite)
+    (K : Subobject (D.spaceBaseModule h)) (hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)))
     (hK : D.spaceQuotientRestrict h C.α K ∈ D.quotients (D.testAt (C.α ≫ h))) :
     K ∈ D.spaceQuotients h :=
   ⟨hqc, D.isFlatOver_of_spaceQuotientRestrict h C K hqc hK.2⟩
@@ -712,7 +714,7 @@ theorem morEquivSpaceQuotientOfAlgebraicSpace_symm_app {T : AlgebraicSpaces B S 
 flat over `U` and of finite presentation is flat over `T` and of finite presentation. -/
 theorem mem_spaceFinitePresentationQuotients_of_spaceQuotientRestrict (C : SpaceChart T)
     (h : T ⟶ D.Y) (K : Subobject (D.spaceBaseModule h))
-    (hqc : (cokernel K.arrow).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)))
     (hK : D.spaceQuotientRestrict h C.α K ∈ D.finitePresentationQuotients (D.testAt (C.α ≫ h))) :
     K ∈ D.spaceFinitePresentationQuotients h :=
   ⟨D.mem_spaceQuotients_of_spaceQuotientRestrict C h K hqc hK.1,
@@ -779,3 +781,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

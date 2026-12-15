@@ -45,13 +45,15 @@ immersion.
 * [Stacks Project, Tag 055Q](https://stacks.math.columbia.edu/tag/055Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -59,12 +61,12 @@ noncomputable section
 
 /-- In a pullback square, the fibre of `f` through `f x` is geometrically reduced iff the fibre of
 `f₀` through `f₀ (g' x)` is. -/
-private theorem geometricallyReduced_fiber_iff_of_isPullback {X₀ Y₀ X Y : Scheme.{u}}
+private theorem geometricallyReduced_fiber_iff_of_isPullback {X₀ Y₀ X Y : AlgebraicGeometry.Scheme.{u}}
     (f₀ : X₀ ⟶ Y₀) (f : X ⟶ Y) (g' : X ⟶ X₀) (g : Y ⟶ Y₀) (h : IsPullback g' f f₀ g) (x : X) :
-    GeometricallyReduced (f.fiberToSpecResidueField (f x)) ↔
-      GeometricallyReduced (f₀.fiberToSpecResidueField (f₀ (g' x))) := by
+    AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (f x)) ↔
+      AlgebraicGeometry.GeometricallyReduced (f₀.fiberToSpecResidueField (f₀ (g' x))) := by
   have hfib : f₀ (g' x) = g (f x) := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun m => m x) h.w
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun m => m x) h.w
   rw [hfib]
   exact Set.ext_iff.mp (geometricallyReduced_fiber_set_eq_preimage_of_isPullback f₀ f g' g h) _
 
@@ -72,39 +74,39 @@ private theorem geometricallyReduced_fiber_iff_of_isPullback {X₀ Y₀ X Y : Sc
 flat sectioned morphism of finite presentation over `Spec A` and a point `x` of the source
 whose fibre is geometrically reduced, every point specializing to `x` lies in `X⁰` as soon as
 `x` does. -/
-theorem mem_locus_of_specializes_over_spec_of_fiber {X : Scheme.{u}} (A : CommRingCat.{u})
-    (f : X ⟶ Spec A) (s : Spec A ⟶ X) (hsec : s ≫ f = 𝟙 (Spec A))
-    (hfp : FinitePresentation f) [Flat f] {x x' : X}
-    (hgr : GeometricallyReduced (f.fiberToSpecResidueField (f x)))
-    (hx : x ∈ (⟨X, Spec A, f, s, hsec⟩ : ConnectedAlongSection.{u}).locus) (hspec : x' ⤳ x) :
-    x' ∈ (⟨X, Spec A, f, s, hsec⟩ : ConnectedAlongSection.{u}).locus := by
-  let D : ConnectedAlongSection.{u} := ⟨X, Spec A, f, s, hsec⟩
-  let Dg := (Algebra.adjoinFinsetDiagram ℤ A).op ⋙ Scheme.Spec
-  let cBase := Scheme.Spec.mapCone (Algebra.adjoinFinsetCocone ℤ A).op
-  let c : Cone Dg := { pt := Spec A, π := cBase.π }
+theorem mem_locus_of_specializes_over_spec_of_fiber {X : AlgebraicGeometry.Scheme.{u}} (A : CommRingCat.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec A) (s : AlgebraicGeometry.Spec A ⟶ X) (hsec : s ≫ f = 𝟙 (AlgebraicGeometry.Spec A))
+    (hfp : FinitePresentation f) [AlgebraicGeometry.Flat f] {x x' : X}
+    (hgr : AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (f x)))
+    (hx : x ∈ (⟨X, AlgebraicGeometry.Spec A, f, s, hsec⟩ : ConnectedAlongSection.{u}).locus) (hspec : x' ⤳ x) :
+    x' ∈ (⟨X, AlgebraicGeometry.Spec A, f, s, hsec⟩ : ConnectedAlongSection.{u}).locus := by
+  let D : ConnectedAlongSection.{u} := ⟨X, AlgebraicGeometry.Spec A, f, s, hsec⟩
+  let Dg := (Algebra.adjoinFinsetDiagram ℤ A).op ⋙ AlgebraicGeometry.Scheme.Spec
+  let cBase := AlgebraicGeometry.Scheme.Spec.mapCone (Algebra.adjoinFinsetCocone ℤ A).op
+  let c : Cone Dg := { pt := AlgebraicGeometry.Spec A, π := cBase.π }
   have hc : IsLimit c := by
     change IsLimit cBase
     exact isLimitOfPreserves _ (Algebra.isColimitAdjoinFinsetCocone ℤ A).op
-  have : ∀ i, IsAffine (Dg.obj i) := fun i => inferInstanceAs (IsAffine (Spec _))
+  have : ∀ i, AlgebraicGeometry.IsAffine (Dg.obj i) := fun i => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   obtain ⟨k, X₀, f₀, s₀, g', hfp₀, hflat₀, hs₀, hpb, hsc⟩ :=
     exists_flat_section_model_of_isLimit Dg c hc f s hsec hfp inferInstance
   let D₀ : ConnectedAlongSection.{u} := ⟨X₀, Dg.obj k, f₀, s₀, hs₀⟩
   -- The stage `k` is the spectrum of a finitely generated `ℤ`-algebra, hence Noetherian.
-  have hNoeth : IsNoetherian (Dg.obj k) := by
+  have hNoeth : AlgebraicGeometry.IsNoetherian (Dg.obj k) := by
     have : Algebra.FiniteType ℤ (Algebra.adjoin ℤ ((unop k : Finset A) : Set A)) :=
       (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _)
     have : IsNoetherianRing (Algebra.adjoin ℤ ((unop k : Finset A) : Set A)) :=
       Algebra.FiniteType.isNoetherianRing ℤ _
-    change IsNoetherian (Spec (CommRingCat.of (Algebra.adjoin ℤ ((unop k : Finset A) : Set A))))
+    change AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (CommRingCat.of (Algebra.adjoin ℤ ((unop k : Finset A) : Set A))))
     exact AlgebraicGeometry.IsNoetherian.mk
-  have : LocallyOfFinitePresentation f₀ := hfp₀.1
-  have hln : IsLocallyNoetherian D₀.X := LocallyOfFiniteType.isLocallyNoetherian f₀
-  have hflat : Flat D₀.f := hflat₀
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀ := hfp₀.1
+  have hln : AlgebraicGeometry.IsLocallyNoetherian D₀.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f₀
+  have hflat : AlgebraicGeometry.Flat D₀.f := hflat₀
   -- The locus downstairs pulls back to the locus upstairs.
   have hloc : D.locus = g' ⁻¹' D₀.locus :=
     locus_eq_preimage_of_isPullback D₀ D g' (c.π.app k) hpb hsc
   -- Geometric reducedness of the one relevant fibre passes to the model.
-  have hgr₀ : GeometricallyReduced (f₀.fiberToSpecResidueField (D₀.f (g' x))) :=
+  have hgr₀ : AlgebraicGeometry.GeometricallyReduced (f₀.fiberToSpecResidueField (D₀.f (g' x))) :=
     (geometricallyReduced_fiber_iff_of_isPullback f₀ f g' (c.π.app k) hpb x).mp hgr
   -- Apply the locally Noetherian case to the model.
   rw [hloc]
@@ -115,27 +117,27 @@ theorem mem_locus_of_specializes_over_spec_of_fiber {X : Scheme.{u}} (A : CommRi
 of finite presentation and a point `x` of the source whose fibre is geometrically reduced, every
 point specializing to `x` lies in the locus `X⁰` of Situation 055L as soon as `x` does. -/
 theorem mem_locus_of_specializes_of_fiber (D : ConnectedAlongSection.{u})
-    (hfp : FinitePresentation D.f) [Flat D.f] {x x' : D.X}
-    (hgr : GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x)))
+    (hfp : FinitePresentation D.f) [AlgebraicGeometry.Flat D.f] {x x' : D.X}
+    (hgr : AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x)))
     (hx : x ∈ D.locus) (hspec : x' ⤳ x) : x' ∈ D.locus := by
   -- Shrink the target to an affine open containing the image of `x`.
   obtain ⟨i, z, hz⟩ := D.Y.affineCover.exists_eq (D.f x)
   let Rᵢ : CommRingCat.{u} := Classical.choose (Classical.choose_spec (D.Y.local_affine i))
-  let g : Spec Rᵢ ⟶ D.Y := D.Y.affineCover.f i
-  have hoig : IsOpenImmersion g := inferInstanceAs (IsOpenImmersion (D.Y.affineCover.f i))
-  let prᵢ : pullback D.f g ⟶ D.X := pullback.fst D.f g
-  let fᵢ : pullback D.f g ⟶ Spec Rᵢ := pullback.snd D.f g
-  let sᵢ : Spec Rᵢ ⟶ pullback D.f g := pullback.lift (g ≫ D.s) (𝟙 _)
+  let g : AlgebraicGeometry.Spec Rᵢ ⟶ D.Y := D.Y.affineCover.f i
+  have hoig : AlgebraicGeometry.IsOpenImmersion g := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (D.Y.affineCover.f i))
+  let prᵢ : Limits.pullback D.f g ⟶ D.X := pullback.fst D.f g
+  let fᵢ : Limits.pullback D.f g ⟶ AlgebraicGeometry.Spec Rᵢ := pullback.snd D.f g
+  let sᵢ : AlgebraicGeometry.Spec Rᵢ ⟶ Limits.pullback D.f g := pullback.lift (g ≫ D.s) (𝟙 _)
     (by rw [Category.assoc, D.section_fac, Category.comp_id, Category.id_comp])
-  have hsecᵢ : sᵢ ≫ fᵢ = 𝟙 (Spec Rᵢ) := pullback.lift_snd _ _ _
-  let Dᵢ : ConnectedAlongSection.{u} := ⟨pullback D.f g, Spec Rᵢ, fᵢ, sᵢ, hsecᵢ⟩
+  have hsecᵢ : sᵢ ≫ fᵢ = 𝟙 (AlgebraicGeometry.Spec Rᵢ) := pullback.lift_snd _ _ _
+  let Dᵢ : ConnectedAlongSection.{u} := ⟨Limits.pullback D.f g, AlgebraicGeometry.Spec Rᵢ, fᵢ, sᵢ, hsecᵢ⟩
   have hPB : IsPullback prᵢ fᵢ D.f g := IsPullback.of_hasPullback D.f g
   have hloc : Dᵢ.locus = prᵢ ⁻¹' D.locus :=
     locus_eq_preimage_of_isPullback D Dᵢ prᵢ g hPB (pullback.lift_fst _ _ _)
-  have hoipr : IsOpenImmersion prᵢ := MorphismProperty.of_isPullback hPB.flip hoig
+  have hoipr : AlgebraicGeometry.IsOpenImmersion prᵢ := MorphismProperty.of_isPullback hPB.flip hoig
   -- The two points lie in the open subscheme over the affine open.
   have hrange : ∀ y : D.X, D.f y ∈ Set.range g → y ∈ Set.range prᵢ := fun y hy => by
-    rwa [IsOpenImmersion.range_pullbackFst g D.f]
+    rwa [AlgebraicGeometry.IsOpenImmersion.range_pullbackFst g D.f]
   have hgx : D.f x ∈ Set.range g := ⟨z, hz⟩
   have hgx' : D.f x' ∈ Set.range g :=
     (hspec.map D.f.continuous).mem_open g.isOpenEmbedding.isOpen_range hgx
@@ -147,9 +149,9 @@ theorem mem_locus_of_specializes_of_fiber (D : ConnectedAlongSection.{u})
   have hfpᵢ : FinitePresentation fᵢ :=
     ⟨MorphismProperty.of_isPullback hPB hfp.1, MorphismProperty.of_isPullback hPB hfp.2.1,
       MorphismProperty.of_isPullback hPB hfp.2.2⟩
-  have : Flat fᵢ := MorphismProperty.of_isPullback hPB inferInstance
+  have : AlgebraicGeometry.Flat fᵢ := MorphismProperty.of_isPullback hPB inferInstance
   -- The one geometrically reduced fibre passes to the base change.
-  have hgrᵢ : GeometricallyReduced (fᵢ.fiberToSpecResidueField (fᵢ w)) := by
+  have hgrᵢ : AlgebraicGeometry.GeometricallyReduced (fᵢ.fiberToSpecResidueField (fᵢ w)) := by
     have := (geometricallyReduced_fiber_iff_of_isPullback D.f fᵢ prᵢ g hPB w).mpr
     rw [hw] at this
     exact this hgr
@@ -165,3 +167,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

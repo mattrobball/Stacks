@@ -32,6 +32,7 @@ Then $\varphi$ is injective.
 
 -- # Main Statement(s)
 
+namespace Stacks
 variable {R : Type*} [CommRing R] [IsNoetherianRing R]
 variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
@@ -75,3 +76,4 @@ theorem injective_of_injective_localized_at_associatedPrimes (φ : M →ₗ[R] N
       exact hu
     exact Ideal.mem_primeCompl_iff.mp u.prop (hx.ge (Ideal.le_radical hcolon))
   · exact hnot hpM
+end Stacks

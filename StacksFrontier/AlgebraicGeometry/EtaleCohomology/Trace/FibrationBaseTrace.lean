@@ -40,7 +40,7 @@ there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -119,29 +119,29 @@ def directImageExtensionByZeroResolutionIso (sq : IsPullback b f' fb i)
   haveI := etaleModules_enoughInjectives.{u, 0} Λ A
   haveI := isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic
     (etaleModuleDirectImage.{u, 0} Λ fb) T
-    (fun n => have := hT n; Functor.rightAcyclic_of_injective _ _)
+    (fun n => have := hT n; CategoryTheory.Functor.rightAcyclic_of_injective _ _)
   haveI := isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic
     (etaleModuleDirectImage.{u, 0} Λ f') TA
-    (fun n => have := hTA n; Functor.rightAcyclic_of_injective _ _)
+    (fun n => have := hTA n; CategoryTheory.Functor.rightAcyclic_of_injective _ _)
   haveI := isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic
-    (etaleModuleExtensionByZero.{u, 0} Λ b) L (fun _ => Functor.rightAcyclic_of_exact _ _)
+    (etaleModuleExtensionByZero.{u, 0} Λ b) L (fun _ => CategoryTheory.Functor.rightAcyclic_of_exact _ _)
   haveI := isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic
     (etaleModuleExtensionByZero.{u, 0} Λ i)
     ((etaleModuleDirectImage.{u, 0} Λ f').mapCochainComplexPlus.obj TA)
-    (fun _ => Functor.rightAcyclic_of_exact _ _)
+    (fun _ => CategoryTheory.Functor.rightAcyclic_of_exact _ _)
   haveI := isIso_plusQ_map_of_quasiIso Λ ψ hψ
   haveI := isIso_plusQ_map_of_quasiIso Λ ψA hψA
-  asIso ((etaleModuleDirectImage.{u, 0} Λ fb).mapCochainComplexPlusDerivedUnit.app T) ≪≫
+  asIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ fb)).app T) ≪≫
     (etaleModuleDerivedDirectImage.{u, 0} Λ fb).mapIso
       ((asIso (DerivedCategory.Plus.Q.map ψ)).symm ≪≫
-        asIso ((etaleModuleExtensionByZero.{u, 0} Λ b).mapCochainComplexPlusDerivedUnit.app L)) ≪≫
+        asIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleExtensionByZero.{u, 0} Λ b)).app L)) ≪≫
     (etaleModuleDerivedExtensionByZeroDirectImageIsoOfIsProper Λ fb i b f' sq).app
       ⟨DerivedCategory.Plus.Q.obj L, isTorsionPlus_of_finite Λ Pa _⟩ ≪≫
     (etaleModuleDerivedExtensionByZero.{u, 0} Λ i).mapIso
       ((etaleModuleDerivedDirectImage.{u, 0} Λ f').mapIso (asIso (DerivedCategory.Plus.Q.map ψA)) ≪≫
-        (asIso ((etaleModuleDirectImage.{u, 0} Λ
-          f').mapCochainComplexPlusDerivedUnit.app TA)).symm) ≪≫
-    (asIso ((etaleModuleExtensionByZero.{u, 0} Λ i).mapCochainComplexPlusDerivedUnit.app
+        (asIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleDirectImage.{u, 0} Λ
+          f')).app TA)).symm) ≪≫
+    (asIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (etaleModuleExtensionByZero.{u, 0} Λ i)).app
       ((etaleModuleDirectImage.{u, 0} Λ f').mapCochainComplexPlus.obj TA))).symm
 
 /-- **The trace formula on the base of a fibration.** In the situation of

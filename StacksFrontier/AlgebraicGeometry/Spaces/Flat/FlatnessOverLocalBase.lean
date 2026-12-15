@@ -119,13 +119,15 @@ of the relative assassin.
 * [Stacks Project, Tag 05AF](https://stacks.math.columbia.edu/tag/05AF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.CoherentOfFiniteType in
 /-- **Finitely many points of the relative weak assassin lie over a point of the base**, for a
@@ -138,21 +140,21 @@ locally Noetherian, being locally of finite type over the residue field of `v`; 
 `N_v` is quasi-coherent of finite type, so coherent (Stacks 01XZ), and a coherent module on a
 Noetherian scheme has finitely many associated points (Stacks 05AF). -/
 theorem finite_relativeWeaklyAssociatedPoints_inter_preimage_singleton
-    {U V : Scheme.{u}} (q : U ⟶ V) [LocallyOfFiniteType q] [IsAffine U] [IsAffine V]
+    {U V : AlgebraicGeometry.Scheme.{u}} (q : U ⟶ V) [AlgebraicGeometry.LocallyOfFiniteType q] [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine V]
     (N : U.Modules) [N.IsQuasicoherent] [N.IsFiniteType] (v : V) :
     (relativeWeaklyAssociatedPoints q N ∩ q ⁻¹' {v}).Finite := by
   rw [relativeWeaklyAssociatedPoints_eq_relativeAssassin]
-  have : IsLocallyNoetherian (q.fiber v) := by
-    have hft : LocallyOfFiniteType (q.fiberToSpecResidueField v) := by
-      change LocallyOfFiniteType (Limits.pullback.snd q (V.fromSpecResidueField v))
+  have : AlgebraicGeometry.IsLocallyNoetherian (q.fiber v) := by
+    have hft : AlgebraicGeometry.LocallyOfFiniteType (q.fiberToSpecResidueField v) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd q (V.fromSpecResidueField v))
       infer_instance
-    exact LocallyOfFiniteType.isLocallyNoetherian (q.fiberToSpecResidueField v)
-  have : ((Scheme.Modules.pullback (q.fiberι v)).obj N).IsQuasicoherent := inferInstance
-  have : ((Scheme.Modules.pullback (q.fiberι v)).obj N).IsFiniteType :=
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (q.fiberToSpecResidueField v)
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (q.fiberι v)).obj N).IsQuasicoherent := inferInstance
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (q.fiberι v)).obj N).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType (q.fiberι v).toLRSHom.toShHom N
   have := isCoherent_of_isQuasicoherent_of_isFiniteType
-    ((Scheme.Modules.pullback (q.fiberι v)).obj N)
-  refine ((associatedPoints_finite ((Scheme.Modules.pullback (q.fiberι v)).obj N)).image
+    ((AlgebraicGeometry.Scheme.Modules.pullback (q.fiberι v)).obj N)
+  refine ((associatedPoints_finite ((AlgebraicGeometry.Scheme.Modules.pullback (q.fiberι v)).obj N)).image
     (q.fiberι v)).subset ?_
   rintro w ⟨hw, hwv⟩
   obtain ⟨v', hv'⟩ := Set.mem_iUnion.1 hw
@@ -168,8 +170,9 @@ theorem finite_relativeWeaklyAssociatedPoints_inter_preimage_singleton
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -190,10 +193,10 @@ chart `V` have finitely many points above `t` (Stacks 03JV, (4) ⇒ (1)), and ab
 (`AlgebraicGeometry.finite_relativeWeaklyAssociatedPoints_inter_preimage_singleton`). -/
 theorem finite_chartFibre_of_isRelativeWeaklyAssociatedPoint {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFft : SheafOfModules.IsFiniteTypeOnSite F) (hYdec : IsDecentSpace B S hS Y.obj)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     {x' : points B S hS X.obj} (hx' : IsRelativeWeaklyAssociatedPoint B S hS f F x') :
     {w : chartScheme d.U | chartSchemeToPoints B S hS X.obj d.U w = x'}.Finite := by
   have := locallyOfFiniteType_chartDiagramSchemeMap B S hS f hf d
@@ -238,7 +241,7 @@ the chart the scheme case `AlgebraicGeometry.isFlatOverAt_of_specializes_acrossF
 applies. -/
 theorem isFlatOverAtPoint_of_specializes_of_isRelativeWeaklyAssociatedPoint
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFft : SheafOfModules.IsFiniteTypeOnSite F) (hYdec : IsDecentSpace B S hS Y.obj)
     {θ x' : points B S hS X.obj} (hx' : IsRelativeWeaklyAssociatedPoint B S hS f F x')
     (hflat : IsFlatOverAtPoint B S hS X.property f.hom F θ) (hspec : x' ⤳ θ) :
@@ -311,7 +314,7 @@ point of the relative assassin specializing to it
 `X` need not be decent. -/
 theorem isFlatOver_of_forall_specializes_fibre {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (y : points B S hS Y.obj)
-    (hlft : IsLocallyOfFiniteType B S hS f.hom) (hqc : F.IsQuasicoherentOnSite)
+    (hlft : IsLocallyOfFiniteType B S hS f.hom) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (hYdec : IsDecentSpace B S hS Y.obj)
     (hass : ∀ x' ∈ relativeWeaklyAssociatedPoints B S hS f F,
       ∃ θ : points B S hS X.obj, x' ⤳ θ ∧ pointsMap B S hS X.obj f.hom θ = y)
@@ -353,9 +356,9 @@ isFlatOver_of_isPureAbove_of_isAffineLocalAt and exists_specializes_closedFibre_
 theorem isFlatOver_of_forall_specializes_closedFibre {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (F : Modules.{u, u} B S hS X.obj X.property) (s : points B S hS Y.obj)
     (hlocal : ∃ (T : BigFppfOver B S hS) (A : CommRingCat.{u}), IsLocalRing A ∧
-      Nonempty (Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
+      Nonempty (AlgebraicGeometry.Spec A ≅ (BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (yoneda.obj T ≅ Y.obj))
     (_hs : IsClosed ({s} : Set (points B S hS Y.obj)))
-    (hlft : IsLocallyOfFiniteType B S hS f.hom) (hqc : F.IsQuasicoherentOnSite)
+    (hlft : IsLocallyOfFiniteType B S hS f.hom) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hass : ∀ x' ∈ relativeWeaklyAssociatedPoints B S hS f F,
       ∃ θ : points B S hS X.obj, x' ⤳ θ ∧ pointsMap B S hS X.obj f.hom θ = s)
@@ -395,3 +398,4 @@ theorem isFlatOver_of_isPureAbove_of_isAffineLocalAt (P : PrePureSituation.{u, u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,13 +34,15 @@ preservation, and the openness conditions `hM` of `𝓜` and `hMg` of the `𝓜_
 * [Stacks Project, Tag 0DZX](https://stacks.math.columbia.edu/tag/0DZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
   (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
@@ -74,3 +76,4 @@ theorem isSmoothOverIntegers_moduliSmoothCurves_of_isLimitPreserving
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

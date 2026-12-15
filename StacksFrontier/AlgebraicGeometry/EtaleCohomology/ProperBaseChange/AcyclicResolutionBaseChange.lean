@@ -82,8 +82,8 @@ the goal as expected type.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -113,10 +113,10 @@ public theorem rightAcyclic_iff_isZero_homology_obj_singleFunctor
     [Rw.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (hres : ∀ K : CochainComplex A ℤ, ∃ (I : CochainComplex A ℤ) (f : K ⟶ I),
       I.IsKInjective ∧ QuasiIso f) (M : A) :
-    w.rightAcyclic M ↔ ∀ q : ℤ, 0 < q →
+    (CategoryTheory.Functor.rightAcyclic w M) ↔ ∀ q : ℤ, 0 < q →
       IsZero ((DerivedCategory.homologyFunctor B q).obj
         (Rw.obj ((DerivedCategory.singleFunctor A 0).obj M))) := by
-  rw [rightAcyclic_iff_isZero_rightDerived]
+  rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   constructor
   · intro hM q hq
     obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hq.le
@@ -180,7 +180,7 @@ variable {X X' Y Y' : Scheme.{u}}
 images `H^q(Rf_*(M[0]))`, `q > 0`, read in the unbounded derived category, vanish. -/
 public theorem rightAcyclic_etaleAbelianDirectImage_iff (f : X ⟶ Y)
     (M : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
-    (etaleAbelianDirectImage.{u, v} f).rightAcyclic M ↔ ∀ q : ℤ, 0 < q →
+    (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) M) ↔ ∀ q : ℤ, 0 < q →
       IsZero ((DerivedCategory.homologyFunctor
         (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) q).obj
         ((etaleAbelianDerivedDirectImage.{u, v} f).obj
@@ -196,10 +196,10 @@ acyclic for `f_*`. Then the derived-functor unit `f_* K ⟶ Rf_* K` is an isomor
 `D(Y_étale)`. -/
 public theorem isIso_etaleAbelianDerivedDirectImageUnit_app_of_plus_of_rightAcyclic (f : X ⟶ Y)
     (K : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hK : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hK : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       CochainComplex.plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) K)
-    (hac : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-      ∀ n : ℤ, (etaleAbelianDirectImage.{u, v} f).rightAcyclic (K.X n)) :
+    (hac : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (K.X n))) :
     IsIso ((etaleAbelianDerivedDirectImageUnit.{u, v} f).app
       ((HomotopyCategory.quotient (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
           (ComplexShape.up ℤ)).obj K)) :=
@@ -210,9 +210,9 @@ terms given as the vanishing of their higher direct images `H^q(Rf_*(K^n[0]))`, 
 public theorem isIso_etaleAbelianDerivedDirectImageUnit_app_of_plus_of_isZero_homology
     (f : X ⟶ Y)
     (K : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hK : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hK : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       CochainComplex.plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) K)
-    (hac : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hac : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ (n q : ℤ), 0 < q →
       IsZero ((DerivedCategory.homologyFunctor
         (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) q).obj
@@ -230,7 +230,7 @@ variable (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y') (h : g' �
 /-- The single-complex case, for a variable transformation of the shape of the base change
 comparison. -/
 private theorem isIso_Qh_map_comp_mapHomotopyCategory_app_single_iff
-    (α : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (α : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       etaleAbelianDirectImage.{u, v} f ⋙ etaleAbelianInverseImage.{u, v} g ⟶
         etaleAbelianInverseImage.{u, v} g' ⋙ etaleAbelianDirectImage.{u, v} f')
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
@@ -260,13 +260,13 @@ along `g'` are right acyclic for `f'_*`. Then the base change map
 exactness comparisons are invertible. -/
 public theorem isIso_etaleAbelianDerivedBaseChange_app_iff
     (K : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hK : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hK : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       CochainComplex.plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) K)
-    (hac : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-      ∀ n : ℤ, (etaleAbelianDirectImage.{u, v} f).rightAcyclic (K.X n))
-    (hac' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-      ∀ n : ℤ, (etaleAbelianDirectImage.{u, v} f').rightAcyclic
-      ((etaleAbelianInverseImage.{u, v} g').obj (K.X n))) :
+    (hac : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (K.X n)))
+    (hac' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f')
+      ((etaleAbelianInverseImage.{u, v} g').obj (K.X n)))) :
     IsIso ((etaleAbelianDerivedBaseChange.{u, v} f g g' f' h).app
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient
           (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (ComplexShape.up ℤ)).obj K))) ↔
@@ -322,14 +322,14 @@ base change map `g^{-1} Rf_* G ⟶ Rf'_* (g')^{-1} G` is an isomorphism if and o
 underived comparison `g^{-1} f_* G ⟶ f'_* (g')^{-1} G` is. -/
 public theorem isIso_etaleAbelianSheafDerivedBaseChange_iff_of_rightAcyclic
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (hG : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hG : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ q : ℤ, 0 < q →
       IsZero ((DerivedCategory.homologyFunctor
         (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) q).obj
         ((etaleAbelianDerivedDirectImage.{u, v} f).obj
           ((DerivedCategory.singleFunctor
             (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) 0).obj G))))
-    (hG' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hG' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ∀ q : ℤ, 0 < q →
       IsZero ((DerivedCategory.homologyFunctor
         (Sheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) q).obj
@@ -340,10 +340,10 @@ public theorem isIso_etaleAbelianSheafDerivedBaseChange_iff_of_rightAcyclic
     IsIso (etaleAbelianSheafDerivedBaseChange.{u, v} f g g' f' h G) ↔
       IsIso ((etaleAbelianBaseChange.{u, v} f g g' f' h).app G) :=
   by
-  have hG₁ : (etaleAbelianDirectImage.{u, v} f).rightAcyclic G :=
+  have hG₁ : (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) G) :=
     (rightAcyclic_etaleAbelianDirectImage_iff f G).2 hG
-  have hG₂ : (etaleAbelianDirectImage.{u, v} f').rightAcyclic
-      ((etaleAbelianInverseImage.{u, v} g').obj G) :=
+  have hG₂ : (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f')
+      ((etaleAbelianInverseImage.{u, v} g').obj G)) :=
     (rightAcyclic_etaleAbelianDirectImage_iff f' _).2 fun q hq ↦ (hG' q hq).of_iso
       ((DerivedCategory.homologyFunctor
         (Sheaf Y'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) q).mapIso
@@ -369,9 +369,9 @@ public theorem isIso_etaleAbelianSheafDerivedBaseChange_iff_of_rightAcyclic
     rcases eq_or_ne n 0 with rfl | hn
     · exact P.prop_of_iso (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 G).symm hP
     · exact hZ _ (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 G n hn)
-  have hac := aux (etaleAbelianDirectImage.{u, v} f).rightAcyclic
+  have hac := aux (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f))
     (fun _ hZ ↦ Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _ hZ) hG₁
-  have hac' := aux ((etaleAbelianDirectImage.{u, v} f').rightAcyclic.inverseImage
+  have hac' := aux ((CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f')).inverseImage
       (etaleAbelianInverseImage.{u, v} g'))
     (fun _ hZ ↦ Stacks.RightAcyclicProduct.rightAcyclic_of_isZero _
       ((etaleAbelianInverseImage.{u, v} g').map_isZero hZ)) hG₂

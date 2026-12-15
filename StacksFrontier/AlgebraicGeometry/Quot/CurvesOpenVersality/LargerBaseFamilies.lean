@@ -49,11 +49,12 @@ base attached to a family over a smaller one, with its finite presentation, flat
 properness.
 -/
 
+namespace Stacks
 @[expose] public section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
 
@@ -163,20 +164,20 @@ private theorem quasiCompact_of_largerBase
     [MorphismProperty.IsLocalAtTarget (@Surjective.{u}) Scheme.fppfPrecoverage]
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsQuasiCompact B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)) :
     AlgebraicGeometry.Space.IsQuasiCompact B S hS f.hom := by
   intro Z hZ hZqc a
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   have hZ' := AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g Z hZ
   have hZqc' : AlgebraicGeometry.Space.IsQuasiCompactSpace B S' hS' (R.obj Z) :=
     (isQuasiCompact_relocalize_iff B S S' hS hS' g ⟨Z, hZ⟩).mpr hZqc
   have h := hf (R.obj Z) hZ' hZqc' (R.map a)
   let e := (IsPullback.of_hasPullback a f.hom).map R |>.isoPullback
-  have h' : AlgebraicGeometry.Space.IsQuasiCompactSpace B S' hS' (R.obj (pullback a f.hom)) :=
+  have h' : AlgebraicGeometry.Space.IsQuasiCompactSpace B S' hS' (R.obj (Limits.pullback a f.hom)) :=
     Space.isQuasiCompactSpace_of_iso B S' hS' e.symm h
   let hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS a f.hom hZ F.property G.property
   exact (isQuasiCompact_relocalize_iff B S S' hS hS' g
-    ⟨pullback a f.hom, hP⟩).mp h'
+    ⟨Limits.pullback a f.hom, hP⟩).mp h'
 
 /-- The comparison of `f` under the smaller base equivalence with its relocalization. -/
 private noncomputable def smallerBase_relocalize_arrowIso
@@ -185,7 +186,7 @@ private noncomputable def smallerBase_relocalize_arrowIso
     (g : B.obj hS ⟶ B.obj hS')
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     Arrow.mk ((smallerBaseEquivalenceData B S S' hS hS' g).1.functor.map f).hom.left ≅
-      Arrow.mk ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      Arrow.mk ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
   let d := smallerBaseEquivalenceData B S S' hS hS' g
   Arrow.isoMk (d.2.app X) (d.2.app Y) (d.2.hom.naturality f).symm
 
@@ -199,7 +200,7 @@ private theorem property_relocalize_of_equiv
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : P ((smallerBaseEquivalenceData
       B S S' hS hS' g).1.functor.map f).hom.left) :
-    P ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+    P ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
   (P.arrow_mk_iso_iff (smallerBase_relocalize_arrowIso B S S' hS hS' g f)).mp hf
 
 private theorem property_equiv_of_relocalize
@@ -210,7 +211,7 @@ private theorem property_equiv_of_relocalize
       ((AlgebraicGeometry.BigFppfOver B S' hS')ᵒᵖ ⥤ Type u))
     [P.RespectsIso]
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (hf : P ((OverShriek.relocalizePresheafFunctor g).map f.hom)) :
+    (hf : P ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)) :
     P ((smallerBaseEquivalenceData
       B S S' hS hS' g).1.functor.map f).hom.left :=
   (P.arrow_mk_iso_iff (smallerBase_relocalize_arrowIso B S S' hS hS' g f)).mpr hf
@@ -280,7 +281,7 @@ private noncomputable def diagonal_arrowIso
   let r := Arrow.rightFunc.mapIso e
   letI : IsIso e.hom.left := by change IsIso l.hom; infer_instance
   letI : IsIso e.hom.right := by change IsIso r.hom; infer_instance
-  let p : pullback f f ≅ pullback f' f' :=
+  let p : Limits.pullback f f ≅ Limits.pullback f' f' :=
     asIso (pullback.map f f f' f' e.hom.left e.hom.left e.hom.right
       e.hom.w.symm e.hom.w.symm)
   have hp : pullback.diagonal f ≫ p.hom =
@@ -359,7 +360,7 @@ private theorem universallyClosed_of_arrowIso
   let : IsIso e.hom.right := by
     change IsIso (Arrow.rightFunc.mapIso e).hom
     infer_instance
-  let p : pullback a f ≅ pullback a' f' :=
+  let p : Limits.pullback a f ≅ Limits.pullback a' f' :=
     asIso (pullback.map a f a' f' (𝟙 Z) e.hom.left e.hom.right
       (by simp [a']) e.hom.w.symm)
   have hp : p.hom ≫ pullback.fst a' f' = pullback.fst a f := by
@@ -425,10 +426,10 @@ private theorem relativeDimensionLE_of_relocalize
     [MorphismProperty.IsLocalAtTarget (@Etale.{u}) Scheme.fppfPrecoverage]
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : Space.HasRelativeDimensionLE 1 B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)) :
     Space.HasRelativeDimensionLE 1 B S hS f.hom := by
   intro x
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let ex := pointsOverLargerBaseEquiv B S S' hS hS' g X.obj
   obtain ⟨d, hd, hdim⟩ := hf (ex x)
   refine ⟨d, hd, ?_⟩
@@ -492,10 +493,10 @@ private theorem finitePresentation_of_largerBase
     [MorphismProperty.IsLocalAtTarget (@Surjective.{u}) Scheme.fppfPrecoverage]
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsFinitePresentation B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom))
     (hlfp : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS f.hom) :
     AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom := by
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   refine ⟨hlfp, quasiCompact_of_largerBase B S S' hS hS' g f hf.2.1, ?_⟩
   let hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS f.hom f.hom
     F.property F.property G.property
@@ -513,7 +514,7 @@ private theorem finitePresentation_of_largerBase
     simpa only [Iso.symm_hom] using h
   exact quasiCompact_of_largerBase B S S' hS hS' g
     (ObjectProperty.homMk (pullback.diagonal f.hom) :
-      F ⟶ (⟨pullback f.hom f.hom, hP⟩ : AlgebraicSpaces B S hS)) hqc
+      F ⟶ (⟨Limits.pullback f.hom f.hom, hP⟩ : AlgebraicSpaces B S hS)) hqc
 
 private theorem proper_of_largerBase
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S S' : Scheme.{u})
@@ -525,7 +526,7 @@ private theorem proper_of_largerBase
     (hf : spaceIsProper B S' hS'
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g F.obj F.property)
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g G.obj G.property)
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom))
     (hfp : AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom) :
     spaceIsProper B S hS F.property G.property f.hom := by
   refine ⟨separated_of_relocalize B S S' hS hS' g f hf.1,
@@ -545,7 +546,7 @@ private theorem finitePresentation_of_relocalize
     [MorphismProperty.IsLocalAtTarget (@Surjective.{u}) Scheme.fppfPrecoverage]
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : AlgebraicGeometry.Space.IsFinitePresentation B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)) :
     AlgebraicGeometry.Space.IsFinitePresentation B S hS f.hom := by
   have hlfp' : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S' hS'
       ((smallerBaseEquivalenceData B S S' hS hS' g).1.functor.map f).hom.left :=
@@ -562,7 +563,7 @@ private theorem flat_of_relocalize
     [MorphismProperty.IsLocalAtTarget (@Etale.{u}) Scheme.fppfPrecoverage]
     {F G : AlgebraicSpaces B S hS} (f : F ⟶ G)
     (hf : Space.IsFlat B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom)) :
     Space.IsFlat B S hS f.hom := by
   exact flat_of_largerBase B S S' hS hS' g f
     (holdsOnEveryEtaleChart_of_arrowIso B S' hS'
@@ -598,12 +599,12 @@ private noncomputable def spaceFamilyOfLargerBase_arrowIso
     (T : AlgebraicGeometry.BigFppfOver B S hS)
     (Z : SpacesOverSmallerBase B S S' hS hS' g)
     (a : Z ⟶ schemeSpaceOverLargerBase B S S' hS hS' g T) :
-    Arrow.mk ((OverShriek.relocalizePresheafFunctor g).map
+    Arrow.mk ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
       (spaceFamilyOfLargerBase B S S' hS hS' g T Z a).hom) ≅
       Arrow.mk a.hom.left := by
   let d := smallerBaseEquivalenceData B S S' hS hS' g
   let e := d.1
-  let R := OverShriek.relocalizePresheafFunctor g
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   let U := schemeSpace_ T
   let H := ObjectProperty.ι (fun Y : Over (yoneda.obj (Over.mk g)) =>
     AlgebraicGeometry.IsAlgebraicSpace B S' hS' Y.left) ⋙
@@ -663,7 +664,7 @@ private theorem spaceFamilyOfLargerBase_finitePresentation
   let C := spaceFamilyOfLargerBase B S S' hS hS' g T Z a
   let f : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
   have hR : AlgebraicGeometry.Space.IsFinitePresentation B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     finitePresentation_of_arrowIso B S' hS'
       (spaceFamilyOfLargerBase_arrowIso B S S' hS hS' g T Z a) ha
   exact finitePresentation_of_relocalize B S S' hS hS' g f hR
@@ -682,7 +683,7 @@ private theorem spaceFamilyOfLargerBase_flat
   let C := spaceFamilyOfLargerBase B S S' hS hS' g T Z a
   let f : C.left ⟶ schemeSpace_ C.right := ObjectProperty.homMk C.hom
   have hR : Space.IsFlat B S' hS'
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     holdsOnEveryEtaleChart_of_arrowIso B S' hS'
       (@Flat : MorphismProperty Scheme.{u})
       (spaceFamilyOfLargerBase_arrowIso B S S' hS hS' g T Z a) ha
@@ -713,7 +714,7 @@ private theorem spaceFamilyOfLargerBase_proper
         C.left.obj C.left.property)
       (AlgebraicGeometry.isAlgebraicSpace_viewOver B S S' hS hS' g
         (schemeSpace_ C.right).obj (schemeSpace_ C.right).property)
-      ((OverShriek.relocalizePresheafFunctor g).map f.hom) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f.hom) :=
     proper_of_arrowIso B S' hS' _ _ Z.property
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S' hS' ((Over.map g).obj T)) e ha
   exact proper_of_largerBase B S S' hS hS' g f hR
@@ -788,3 +789,4 @@ end CurvesVersality
 end AlgebraicGeometry
 
 end
+end Stacks

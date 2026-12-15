@@ -40,11 +40,13 @@ stabilises the `V`-module spanned by `1, x, …, x^{n-1}`, because
   algebraic extensions).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
 
 namespace ValuationRing
+open scoped _root_.ValuationRing
 
 section Integrality
 
@@ -264,3 +266,4 @@ end Henselian
 end ValuationRing
 
 end
+end Stacks

@@ -72,22 +72,24 @@ of the unit of the `Γ`–`Spec` adjunction and not one of the assertions of tha
 * [Stacks Project, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of presheafed spaces between the restrictions to subsets induced by a morphism
 of schemes `g : X ⟶ Y` and subsets `E ⊆ Y`, `E' ⊆ X` with `E' ⊆ g⁻¹(E)`: on spaces the
 restriction `AlgebraicGeometry.subsetBaseMap` of `g`, on sheaves the map
 `AlgebraicGeometry.inverseImageSheafMap` whose value at `⊤` is
 `AlgebraicGeometry.Scheme.sectionsRingOnSubsetMap`. -/
-def subsetPresheafedSpaceMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y) (E' : Set X)
+def subsetPresheafedSpaceMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (E : Set Y) (E' : Set X)
     (h : E' ⊆ g.base ⁻¹' E) :
     (subsetLocallyRingedSpace X.toLocallyRingedSpace E').toPresheafedSpace ⟶
       (subsetLocallyRingedSpace Y.toLocallyRingedSpace E).toPresheafedSpace where
@@ -97,11 +99,11 @@ def subsetPresheafedSpaceMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y) (E' : 
 /-- The induced morphism of restrictions commutes with the canonical morphisms to the ambient
 spaces. This is the defining property of `AlgebraicGeometry.inverseImageSheafMap` read as a
 square of presheafed spaces. -/
-lemma subsetPresheafedSpaceMap_comp_ofSubset {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
+lemma subsetPresheafedSpaceMap_comp_ofSubset {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
     (E' : Set X) (h : E' ⊆ g.base ⁻¹' E) :
     subsetPresheafedSpaceMap g E E' h ≫ ofSubset Y.toLocallyRingedSpace E =
       ofSubset X.toLocallyRingedSpace E' ≫ g.toLRSHom.toHom := by
-  refine PresheafedSpace.ext _ _ rfl ?_
+  refine AlgebraicGeometry.PresheafedSpace.ext _ _ rfl ?_
   change (subsetPresheafedSpaceMap g E E' h ≫ ofSubset Y.toLocallyRingedSpace E).c ≫
       Functor.whiskerRight (𝟙 _) _ = _
   rw [Functor.whiskerRight_id']
@@ -112,16 +114,16 @@ lemma subsetPresheafedSpaceMap_comp_ofSubset {X Y : Scheme.{u}} (g : X ⟶ Y) (E
 `AlgebraicGeometry.subsetPresheafedSpaceMap_comp_ofSubset`: through the stalk maps of the two
 canonical morphisms to the ambient spaces, the stalk map of the induced morphism of restrictions
 is the stalk map of `g`. -/
-lemma stalkMap_subsetPresheafedSpaceMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
+lemma stalkMap_subsetPresheafedSpaceMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
     (E' : Set X) (h : E' ⊆ g.base ⁻¹' E) (x : E') :
     (ofSubset Y.toLocallyRingedSpace E).stalkMap ((subsetPresheafedSpaceMap g E E' h).base x) ≫
         (subsetPresheafedSpaceMap g E E' h).stalkMap x =
       g.toLRSHom.toHom.stalkMap x.val ≫ (ofSubset X.toLocallyRingedSpace E').stalkMap x := by
-  have H1 := PresheafedSpace.stalkMap.comp (subsetPresheafedSpaceMap g E E' h)
+  have H1 := AlgebraicGeometry.PresheafedSpace.stalkMap.comp (subsetPresheafedSpaceMap g E E' h)
     (ofSubset Y.toLocallyRingedSpace E) x
-  have H2 := PresheafedSpace.stalkMap.comp (ofSubset X.toLocallyRingedSpace E')
+  have H2 := AlgebraicGeometry.PresheafedSpace.stalkMap.comp (ofSubset X.toLocallyRingedSpace E')
     g.toLRSHom.toHom x
-  have H := PresheafedSpace.stalkMap.congr_hom _ _
+  have H := AlgebraicGeometry.PresheafedSpace.stalkMap.congr_hom _ _
     (subsetPresheafedSpaceMap_comp_ofSubset g E E' h) x
   refine H1.symm.trans (H.trans ?_)
   change (𝟙 _ : _ ⟶ _) ≫ _ = _
@@ -130,7 +132,7 @@ lemma stalkMap_subsetPresheafedSpaceMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Se
 /-- **The induced morphism of restrictions is local on stalks.** Its stalk map is, through the
 isomorphisms `AlgebraicGeometry.isIso_ofSubset_stalkMap`, the stalk map of `g`, which is local
 because `g` is a morphism of schemes. -/
-lemma isLocalHom_stalkMap_subsetPresheafedSpaceMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
+lemma isLocalHom_stalkMap_subsetPresheafedSpaceMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
     (E' : Set X) (h : E' ⊆ g.base ⁻¹' E) (x : E') :
     IsLocalHom ((subsetPresheafedSpaceMap g E E' h).stalkMap x).hom := by
   have hY := isIso_ofSubset_stalkMap Y.toLocallyRingedSpace E
@@ -152,7 +154,7 @@ lemma isLocalHom_stalkMap_subsetPresheafedSpaceMap {X Y : Scheme.{u}} (g : X ⟶
   rw [key] at ha
   have h1 : IsUnit (((g.toLRSHom.toHom.stalkMap x.val).hom) b) := hlocX.map_nonunit _ ha
   have h2 : IsUnit b :=
-    (LocallyRingedSpace.isLocalHomStalkMap g.toLRSHom x.val).map_nonunit _ h1
+    (AlgebraicGeometry.LocallyRingedSpace.isLocalHomStalkMap g.toLRSHom x.val).map_nonunit _ h1
   exact h2.map ((ofSubset Y.toLocallyRingedSpace E).stalkMap
     ((subsetPresheafedSpaceMap g E E' h).base x)).hom
 
@@ -160,7 +162,7 @@ lemma isLocalHom_stalkMap_subsetPresheafedSpaceMap {X Y : Scheme.{u}} (g : X ⟶
 `g : X ⟶ Y` and subsets `E ⊆ Y`, `E' ⊆ X` with `E' ⊆ g⁻¹(E)` induce a morphism of locally ringed
 spaces `(E', 𝒪_X|_{E'}) ⟶ (E, 𝒪_Y|_E)`, whose map on global sections is
 `AlgebraicGeometry.Scheme.sectionsRingOnSubsetMap`. -/
-def subsetLocallyRingedSpaceMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y) (E' : Set X)
+def subsetLocallyRingedSpaceMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (E : Set Y) (E' : Set X)
     (h : E' ⊆ g.base ⁻¹' E) :
     subsetLocallyRingedSpace X.toLocallyRingedSpace E' ⟶
       subsetLocallyRingedSpace Y.toLocallyRingedSpace E :=
@@ -171,28 +173,28 @@ def subsetLocallyRingedSpaceMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y) (E'
 [Stacks, Tag 0API](https://stacks.math.columbia.edu/tag/0API).** The embedding
 `j : (E, 𝒪_Y|_E) ⟶ Spec Γ(E, 𝒪_Y|_E)` commutes with the morphisms induced by a morphism of
 schemes `g : X ⟶ Y` carrying `E'` into `E`. -/
-lemma subsetLocallyRingedSpaceMap_comp_toΓSpec {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
+lemma subsetLocallyRingedSpaceMap_comp_toΓSpec {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
     (E' : Set X) (h : E' ⊆ g.base ⁻¹' E) :
     subsetLocallyRingedSpaceMap g E E' h ≫
         (subsetLocallyRingedSpace Y.toLocallyRingedSpace E).toΓSpec =
       (subsetLocallyRingedSpace X.toLocallyRingedSpace E').toΓSpec ≫
-        Spec.locallyRingedSpaceMap (Scheme.sectionsRingOnSubsetMap g E E' h) :=
-  identityToΓSpec.naturality (subsetLocallyRingedSpaceMap g E E' h)
+        AlgebraicGeometry.Spec.locallyRingedSpaceMap (Scheme.sectionsRingOnSubsetMap g E E' h) :=
+  AlgebraicGeometry.identityToΓSpec.naturality (subsetLocallyRingedSpaceMap g E E' h)
 
 /-- **Naturality of the canonical embedding of
 [Stacks, Tag 0API](https://stacks.math.columbia.edu/tag/0API) on points.** The image under `j` of
 a point of `E'` pushed into `Spec Γ(E, 𝒪_Y|_E)` along the induced map on sections is the image
 under `j` of the point of `E` it maps to. -/
-theorem toΓSpec_base_sectionsRingOnSubsetMap {X Y : Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
+theorem toΓSpec_base_sectionsRingOnSubsetMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (E : Set Y)
     (E' : Set X) (h : E' ⊆ g.base ⁻¹' E) (x : E') :
-    (Spec.map (Scheme.sectionsRingOnSubsetMap g E E' h)).base
+    (AlgebraicGeometry.Spec.map (Scheme.sectionsRingOnSubsetMap g E E' h)).base
         ((subsetLocallyRingedSpace X.toLocallyRingedSpace E').toΓSpec.base x) =
       (subsetLocallyRingedSpace Y.toLocallyRingedSpace E).toΓSpec.base ⟨g.base x.val,
           h x.property⟩ :=
   (congrArg
     (fun m : subsetLocallyRingedSpace X.toLocallyRingedSpace E' ⟶
-        Spec.toLocallyRingedSpace.obj
-          (op (LocallyRingedSpace.Γ.obj
+        AlgebraicGeometry.Spec.toLocallyRingedSpace.obj
+          (op (AlgebraicGeometry.LocallyRingedSpace.Γ.obj
             (op (subsetLocallyRingedSpace Y.toLocallyRingedSpace E)))) => m.base x)
     (subsetLocallyRingedSpaceMap_comp_toΓSpec g E E' h)).symm
 
@@ -201,3 +203,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

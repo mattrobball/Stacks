@@ -42,8 +42,8 @@ second.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -151,28 +151,28 @@ open Stacks.Sites
 
 section Comparison
 
-variable (B : BigEtaleSite.{u})
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u})
 
 variable {S T : B.Scheme} (f : T ⟶ S) {A : Type*} [Category* A] in
 /-- **The component of the comparison of direct images along the two presentations of the small
 étale site** is restriction along the comparison of the two base changes. -/
-public theorem toEtaleSitePushforwardBaseChangeIso_hom_app_app
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso_hom_app_app
     (M : Sheaf T.obj.smallEtaleTopology A)
-    (V : SmallEtale B S.obj S.property) :
-    ((toEtaleSitePushforwardBaseChangeIso B f A).hom.app M).hom.app (op V) =
-      M.obj.map ((toEtaleSiteBaseChangeIso B f).hom.app V).op := by
+    (V : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B f A).hom.app M).hom.app (op V) =
+      M.obj.map ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B f).hom.app V).op := by
   have : (Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)).IsContinuous
       S.obj.smallEtaleTopology T.obj.smallEtaleTopology :=
     Stacks.EtaleCohomology.smallEtaleBaseChange_isContinuous (B.inclusion.map f)
-  have : (toEtaleSite B S.obj S.property ⋙
+  have : (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B S.obj S.property ⋙
       Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)).IsContinuous
-      (topology B S.obj S.property) T.obj.smallEtaleTopology :=
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) T.obj.smallEtaleTopology :=
     Functor.isContinuous_comp _ _ _ S.obj.smallEtaleTopology _
-  have : (AlgebraicGeometry.smallEtaleBaseChange B f ⋙
-      toEtaleSite B T.obj T.property).IsContinuous
-      (topology B S.obj S.property) T.obj.smallEtaleTopology :=
-    Functor.isContinuous_comp _ _ _ (topology B T.obj T.property) _
-  unfold toEtaleSitePushforwardBaseChangeIso
+  have : (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f ⋙
+      Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B T.obj T.property).IsContinuous
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) T.obj.smallEtaleTopology :=
+    Functor.isContinuous_comp _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) _
+  unfold Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso
   rw [Iso.trans_hom, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, NatTrans.comp_app,
     ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom,
     NatTrans.comp_app, NatTrans.comp_app, sheafPushforwardContinuousComp'_refl_hom_app,
@@ -189,7 +189,7 @@ base change of étale schemes**, for abelian groups in every universe at least `
 coefficient universe left free: base change is representably flat, so the costructured-arrow
 categories indexing the Kan extension are filtered, and the forgetful functor preserves filtered
 colimits of their size. -/
-public instance preservesLeftKanExtensions_forget_smallEtaleBaseChange_max {X Y : Scheme.{u}}
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.preservesLeftKanExtensions_forget_smallEtaleBaseChange_max {X Y : Scheme.{u}}
     (i : Y ⟶ X) :
     (forget AddCommGrpCat.{max (u + 1) v}).PreservesLeftKanExtensions
       (Stacks.EtaleCohomology.smallEtaleBaseChange i).op := by
@@ -204,10 +204,10 @@ public instance preservesLeftKanExtensions_forget_smallEtaleBaseChange_max {X Y 
 
 end Forget
 
-variable (B : BigEtaleSite.{u}) {P X : B.Scheme} (p : P ⟶ X)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {P X : B.Scheme} (p : P ⟶ X)
 
 /-- Equal morphisms of sheaves act equally on sections. -/
-private theorem sheafHom_app_apply_congr {C : Type*} [Category* C] {J : GrothendieckTopology C}
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.sheafHom_app_apply_congr {C : Type*} [Category* C] {J : GrothendieckTopology C}
     {A : Type*} [Category* A] {FA : A → A → Type*} {CA : A → Type*}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA] {M N : Sheaf J A}
     {f g : M ⟶ N} (h : f = g) (U : Cᵒᵖ) (x : ToType (M.obj.obj U)) :
@@ -233,55 +233,55 @@ pullback of `t` to Mathlib's inverse image along the corresponding morphism of M
 This is the unit identity of a mate, `CategoryTheory.unit_mateEquiv`, for the square whose mate
 is the comparison of direct images
 (`AlgebraicGeometry.SmallEtale.mateEquiv_restrictionPullbackBaseChange`). -/
-public theorem restrictionPullbackBaseChange_unit_apply
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange_unit_apply
     (M : Sheaf X.obj.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
-    (V : SmallEtale B X.obj X.property)
-    (a : SmallEtale.final B P.obj P.property ⟶ (smallEtaleBaseChange B p).obj V)
-    (t : M.obj.obj (op ((toEtaleSite B X.obj X.property).obj V))) :
-    ((restrictionPullbackBaseChange B AddCommGrpCat.{max (u + 1) v} p adjU
-        ((smallEtaleBaseChange B p).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-          (SmallEtale.topology B X.obj X.property)
-          (SmallEtale.topology B P.obj P.property))).app M).hom.app
-        (op (SmallEtale.final B P.obj P.property))
-      ((((smallEtaleBaseChange B p).sheafPullback AddCommGrpCat.{max (u + 1) v}
-          (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B P.obj P.property)).obj
-          (((toEtaleSite B X.obj X.property).sheafPushforwardContinuous
-            AddCommGrpCat.{max (u + 1) v} (SmallEtale.topology B X.obj X.property)
+    (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (a : Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property ⟶ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).obj V)
+    (t : M.obj.obj (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V))) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B AddCommGrpCat.{max (u + 1) v} p adjU
+        ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B P.obj P.property))).app M).hom.app
+        (op (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property))
+      ((((Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafPullback AddCommGrpCat.{max (u + 1) v}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B P.obj P.property)).obj
+          (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).sheafPushforwardContinuous
+            AddCommGrpCat.{max (u + 1) v} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
             X.obj.smallEtaleTopology).obj M)).obj.map a.op
-        ((((smallEtaleBaseChange B p).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-          (SmallEtale.topology B X.obj X.property)
-          (SmallEtale.topology B P.obj P.property)).unit.app
-          (((toEtaleSite B X.obj X.property).sheafPushforwardContinuous
-            AddCommGrpCat.{max (u + 1) v} (SmallEtale.topology B X.obj X.property)
+        ((((Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B P.obj P.property)).unit.app
+          (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).sheafPushforwardContinuous
+            AddCommGrpCat.{max (u + 1) v} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
             X.obj.smallEtaleTopology).obj M)).hom.app (op V) t)) =
-      (LU.obj M).obj.map ((toEtaleSite B P.obj P.property).map a ≫
-          (toEtaleSiteBaseChangeIso B p).hom.app V).op
-        ((adjU.unit.app M).hom.app (op ((toEtaleSite B X.obj X.property).obj V)) t) := by
-  set adjB := (smallEtaleBaseChange B p).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
-    (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B P.obj P.property)
-  set α := restrictionPullbackBaseChange B AddCommGrpCat.{max (u + 1) v} p adjU adjB
-  have h2 := sheafHom_app_apply_congr (unit_mateEquiv adjU adjB α M) (op V) t
+      (LU.obj M).obj.map ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).map a ≫
+          (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B p).hom.app V).op
+        ((adjU.unit.app M).hom.app (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V)) t) := by
+  set adjB := (Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v}
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B P.obj P.property)
+  set α := Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B AddCommGrpCat.{max (u + 1) v} p adjU adjB
+  have h2 := Stacks.AlgebraicGeometry.SmallEtale.sheafHom_app_apply_congr (unit_mateEquiv adjU adjB α M) (op V) t
   simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app] at h2
   refine (NatTrans.naturality_apply (α.app M).hom a.op _).trans ?_
   have hm' : ((mateEquiv adjU adjB) α).app (LU.obj M) =
-      (toEtaleSitePushforwardBaseChangeIso B p AddCommGrpCat.{max (u + 1) v}).hom.app (LU.obj M) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B p AddCommGrpCat.{max (u + 1) v}).hom.app (LU.obj M) :=
     NatTrans.congr_app
-      (mateEquiv_restrictionPullbackBaseChange B AddCommGrpCat.{max (u + 1) v} p adjU adjB) _
+      (Stacks.AlgebraicGeometry.SmallEtale.mateEquiv_restrictionPullbackBaseChange B AddCommGrpCat.{max (u + 1) v} p adjU adjB) _
   have h3 : ConcreteCategory.hom ((α.app M).hom.app
-        (op ((smallEtaleBaseChange B p).obj V)))
+        (op ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).obj V)))
         (ConcreteCategory.hom ((adjB.unit.app
-          (((toEtaleSite B X.obj X.property).sheafPushforwardContinuous
-            AddCommGrpCat.{max (u + 1) v} (SmallEtale.topology B X.obj X.property)
+          (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).sheafPushforwardContinuous
+            AddCommGrpCat.{max (u + 1) v} (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
             X.obj.smallEtaleTopology).obj M)).hom.app (op V)) t) =
-      ConcreteCategory.hom ((LU.obj M).obj.map ((toEtaleSiteBaseChangeIso B p).hom.app V).op)
+      ConcreteCategory.hom ((LU.obj M).obj.map ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B p).hom.app V).op)
         (ConcreteCategory.hom ((adjU.unit.app M).hom.app
-          (op ((toEtaleSite B X.obj X.property).obj V))) t) := by
+          (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V))) t) := by
     refine h2.symm.trans ?_
-    refine (sheafHom_app_apply_congr hm' (op V) _).trans ?_
-    exact ConcreteCategory.congr_hom (toEtaleSitePushforwardBaseChangeIso_hom_app_app B p _ _) _
+    refine (Stacks.AlgebraicGeometry.SmallEtale.sheafHom_app_apply_congr hm' (op V) _).trans ?_
+    exact ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso_hom_app_app B p _ _) _
   rw [h3]
   exact (ConcreteCategory.congr_hom ((LU.obj M).obj.map_comp
-    ((toEtaleSiteBaseChangeIso B p).hom.app V).op ((toEtaleSite B P.obj P.property).map a).op)
+    ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B p).hom.app V).op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).map a).op)
     _).symm
 
 end MateUnit
@@ -289,36 +289,36 @@ end MateUnit
 /-- The morphism `a.hom.left ≫ baseChangeObjProjection B p V`, read in all schemes, lies over
 `p`: it is the condition under which it lifts to a morphism of Mathlib's small étale site of `P`
 from the identity object into the base change of `V`. -/
-public theorem baseChangeLift_condition (V : SmallEtale B X.obj X.property)
-    (a : SmallEtale.final B P.obj P.property ⟶ (smallEtaleBaseChange B p).obj V) :
-    B.inclusion.map (a.hom.left ≫ baseChangeObjProjection B p V) ≫
-      ((toEtaleSite B X.obj X.property).obj V).hom = B.inclusion.map p := by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.baseChangeLift_condition (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (a : Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property ⟶ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).obj V) :
+    B.inclusion.map (a.hom.left ≫ Stacks.AlgebraicGeometry.SmallEtale.baseChangeObjProjection B p V) ≫
+      ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V).hom = B.inclusion.map p := by
   change B.inclusion.map _ ≫ B.inclusion.map V.obj.hom = _
-  rw [← B.inclusion.map_comp, Category.assoc, (isPullback_baseChangeObjProjection B p V).w,
+  rw [← B.inclusion.map_comp, Category.assoc, (Stacks.AlgebraicGeometry.SmallEtale.isPullback_baseChangeObjProjection B p V).w,
     ← Category.assoc, Over.w a.hom]
   exact congrArg B.inclusion.map (Category.id_comp p)
 
 /-- A morphism of Mathlib's small étale site of `P` from the identity object whose underlying
 morphism is the identity, followed by the image of `a` and the comparison of base changes, is the
 lift of `a.hom.left ≫ baseChangeObjProjection B p V`. -/
-public theorem comp_toEtaleSiteBaseChangeIso_hom_eq_smallEtaleBaseChangeLift
-    (V : SmallEtale B X.obj X.property)
-    (a : SmallEtale.final B P.obj P.property ⟶ (smallEtaleBaseChange B p).obj V)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.comp_toEtaleSiteBaseChangeIso_hom_eq_smallEtaleBaseChangeLift
+    (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (a : Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property ⟶ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).obj V)
     (τ : Scheme.Etale.mk (𝟙 P.obj) ⟶
-      (toEtaleSite B P.obj P.property).obj (SmallEtale.final B P.obj P.property))
+      (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).obj (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property))
     (hτ : τ.left = 𝟙 P.obj) :
-    τ ≫ (toEtaleSite B P.obj P.property).map a ≫ (toEtaleSiteBaseChangeIso B p).hom.app V =
+    τ ≫ (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).map a ≫ (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B p).hom.app V =
       Stacks.EtaleCohomology.smallEtaleBaseChangeLift (B.inclusion.map p)
-        ((toEtaleSite B X.obj X.property).obj V)
-        (B.inclusion.map (a.hom.left ≫ baseChangeObjProjection B p V))
-        (baseChangeLift_condition B p V a) := by
+        ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V)
+        (B.inclusion.map (a.hom.left ≫ Stacks.AlgebraicGeometry.SmallEtale.baseChangeObjProjection B p V))
+        (Stacks.AlgebraicGeometry.SmallEtale.baseChangeLift_condition B p V a) := by
   apply MorphismProperty.Over.Hom.ext
   refine Eq.trans ?_ (Stacks.EtaleCohomology.smallEtaleBaseChangeLift_left (B.inclusion.map p) _
-    _ (baseChangeLift_condition B p V a)).symm
+    _ (Stacks.AlgebraicGeometry.SmallEtale.baseChangeLift_condition B p V a)).symm
   apply pullback.hom_ext
   · refine Eq.trans ?_ (pullback.lift_fst _ _ _).symm
-    have hml : (τ ≫ (toEtaleSite B P.obj P.property).map a ≫
-        (toEtaleSiteBaseChangeIso B p).hom.app V).left = τ.left ≫ B.inclusion.map a.hom.left ≫
+    have hml : (τ ≫ (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).map a ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B p).hom.app V).left = τ.left ≫ B.inclusion.map a.hom.left ≫
           (PreservesPullback.iso B.inclusion V.obj.hom p).hom := rfl
     rw [hml, hτ]
     refine (congrArg (· ≫ _) (Category.id_comp _)).trans ?_
@@ -349,84 +349,84 @@ coefficients from abelian groups to sets
 sections is the unit identity of the first as a mate
 (`AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange_unit_apply`) and of the second
 (`Stacks.Sites.coefficientPullbackTwoSquare_unit`). -/
-public theorem exists_sectionPullback_transfer
-    (G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v}) :
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_sectionPullback_transfer
+    (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v}) :
     ∃ (H : Sheaf (Scheme.smallEtaleTopology X.obj) (Type (max (u + 1) v)))
-      (eX : ∀ U : SmallEtale B X.obj X.property,
-        G.obj.obj (op U) ≃ H.obj.obj (op ((toEtaleSite B X.obj X.property).obj U)))
-      (eP : ((((smallEtaleBaseChange B p).sheafPullback AddCommGrpCat.{max (u + 1) v}
-          (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B P.obj P.property)).obj
-            G).obj.obj (op (SmallEtale.final B P.obj P.property))) ≃
+      (eX : ∀ U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property,
+        G.obj.obj (op U) ≃ H.obj.obj (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj U)))
+      (eP : ((((Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafPullback AddCommGrpCat.{max (u + 1) v}
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B P.obj P.property)).obj
+            G).obj.obj (op (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property))) ≃
         ((Stacks.EtaleCohomology.smallEtaleInverseImage.{u, v} (B.inclusion.map p)).obj H).obj.obj
           (op (Scheme.Etale.mk (𝟙 P.obj)))),
-      ∀ (V : SmallEtale B X.obj X.property)
-        (a : SmallEtale.final B P.obj P.property ⟶ (smallEtaleBaseChange B p).obj V)
+      ∀ (V : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property)
+        (a : Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property ⟶ (Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).obj V)
         (s : G.obj.obj (op V)),
-        eP (pullbackSectionAlongHom B p AddCommGrpCat.{max (u + 1) v} G V _ a s) =
+        eP (Stacks.AlgebraicGeometry.pullbackSectionAlongHom B p AddCommGrpCat.{max (u + 1) v} G V _ a s) =
           ((Stacks.EtaleCohomology.smallEtaleInverseImage.{u, v} (B.inclusion.map p)).obj H).obj.map
             (Stacks.EtaleCohomology.smallEtaleBaseChangeLift (B.inclusion.map p)
-              ((toEtaleSite B X.obj X.property).obj V)
-              (B.inclusion.map (a.hom.left ≫ baseChangeObjProjection B p V))
-              (baseChangeLift_condition B p V a)).op
+              ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V)
+              (B.inclusion.map (a.hom.left ≫ Stacks.AlgebraicGeometry.SmallEtale.baseChangeObjProjection B p V))
+              (Stacks.AlgebraicGeometry.SmallEtale.baseChangeLift_condition B p V a)).op
             (Stacks.EtaleCohomology.smallEtaleSectionPullback.{u, v} (B.inclusion.map p) H
-              ((toEtaleSite B X.obj X.property).obj V) (eX V s)) := by
+              ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V) (eX V s)) := by
   let Ab := AddCommGrpCat.{max (u + 1) v}
-  let JX := SmallEtale.topology B X.obj X.property
-  let JP := SmallEtale.topology B P.obj P.property
+  let JX := Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property
+  let JP := Stacks.AlgebraicGeometry.SmallEtale.topology B P.obj P.property
   let KX := Scheme.smallEtaleTopology X.obj
   let KP := Scheme.smallEtaleTopology P.obj
   let uU := Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map p)
-  let E := sheafEquiv B X.obj X.property Ab
+  let E := Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property Ab
   let GU := E.functor.obj G
   let H := (sheafCompose KX (forget Ab)).obj GU
-  let adjB := (smallEtaleBaseChange B p).sheafAdjunctionContinuous Ab JX JP
+  let adjB := (Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafAdjunctionContinuous Ab JX JP
   let adjU := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous uU Ab KX KP
-  let β := restrictionPullbackBaseChange B Ab p adjU adjB
-  let η : G ≅ ((toEtaleSite B X.obj X.property).sheafPushforwardContinuous Ab JX KX).obj GU :=
+  let β := Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange B Ab p adjU adjB
+  let η : G ≅ ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).sheafPushforwardContinuous Ab JX KX).obj GU :=
     E.unitIso.app G
-  let θ := ((smallEtaleBaseChange B p).sheafPullback Ab JX JP).mapIso η ≪≫
+  let θ := ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafPullback Ab JX JP).mapIso η ≪≫
     asIso (β.app GU)
-  let τ : Scheme.Etale.mk (𝟙 P.obj) ≅ (toEtaleSite B P.obj P.property).obj
-      (SmallEtale.final B P.obj P.property) :=
-    MorphismProperty.Over.isoMk (Iso.refl _) (by simp [toEtaleSite, SmallEtale.final])
+  let τ : Scheme.Etale.mk (𝟙 P.obj) ≅ (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).obj
+      (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property) :=
+    MorphismProperty.Over.isoMk (Iso.refl _) (by simp [Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite, Stacks.AlgebraicGeometry.SmallEtale.final])
   let comp :=
     (Stacks.EtaleCohomology.coefficientPullbackTwoSquare uU KX KP (forget Ab)).app GU
-  let eX : ∀ U : SmallEtale B X.obj X.property,
-      G.obj.obj (op U) ≃ H.obj.obj (op ((toEtaleSite B X.obj X.property).obj U)) := fun U =>
+  let eX : ∀ U : Stacks.AlgebraicGeometry.SmallEtale B X.obj X.property,
+      G.obj.obj (op U) ≃ H.obj.obj (op ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj U)) := fun U =>
     ((forget Ab).mapIso (((sheafToPresheaf JX Ab).mapIso η).app (op U))).toEquiv
   let eP := ((forget Ab).mapIso (((sheafToPresheaf JP Ab).mapIso θ).app
-      (op (SmallEtale.final B P.obj P.property)) ≪≫
+      (op (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property)) ≪≫
       ((Functor.sheafPullbackConstruction.sheafPullback uU Ab KX KP).obj GU).obj.mapIso τ.op) ≪≫
     (((sheafToPresheaf KP (Type (max (u + 1) v))).mapIso (asIso comp)).app
       (op (Scheme.Etale.mk (𝟙 P.obj)))).symm).toEquiv
   refine ⟨H, eX, eP, fun V a s => ?_⟩
-  let LB := (smallEtaleBaseChange B p).sheafPullback Ab JX JP
+  let LB := (Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).sheafPullback Ab JX JP
   let LU := Functor.sheafPullbackConstruction.sheafPullback uU Ab KX KP
-  let W := (toEtaleSite B X.obj X.property).obj V
+  let W := (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj V
   let x : H.obj.obj (op W) := eX V s
   let unitU := (adjU.unit.app GU).hom.app (op W)
-  have hA : ConcreteCategory.hom ((θ.hom).hom.app (op (SmallEtale.final B P.obj P.property)))
-      (pullbackSectionAlongHom B p Ab G V _ a s) =
-      ConcreteCategory.hom ((LU.obj GU).obj.map ((toEtaleSite B P.obj P.property).map a ≫
-        (toEtaleSiteBaseChangeIso B p).hom.app V).op) (ConcreteCategory.hom unitU x) := by
-    have hη := sheafHom_app_apply_congr (adjB.unit.naturality η.hom) (op V) s
+  have hA : ConcreteCategory.hom ((θ.hom).hom.app (op (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property)))
+      (Stacks.AlgebraicGeometry.pullbackSectionAlongHom B p Ab G V _ a s) =
+      ConcreteCategory.hom ((LU.obj GU).obj.map ((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).map a ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B p).hom.app V).op) (ConcreteCategory.hom unitU x) := by
+    have hη := Stacks.AlgebraicGeometry.SmallEtale.sheafHom_app_apply_congr (adjB.unit.naturality η.hom) (op V) s
     simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app,
       ConcreteCategory.comp_apply] at hη
     refine (ConcreteCategory.comp_apply _ _ _).trans ?_
     refine (congrArg _ (NatTrans.naturality_apply (LB.map η.hom).hom a.op _)).trans ?_
     refine (congrArg (fun z => ConcreteCategory.hom ((β.app GU).hom.app
-      (op (SmallEtale.final B P.obj P.property))) (ConcreteCategory.hom
-        ((LB.obj (((toEtaleSite B X.obj X.property).sheafPushforwardContinuous Ab JX KX).obj
+      (op (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property))) (ConcreteCategory.hom
+        ((LB.obj (((Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).sheafPushforwardContinuous Ab JX KX).obj
           GU)).obj.map a.op) z)) hη.symm).trans ?_
-    exact restrictionPullbackBaseChange_unit_apply B p adjU GU V a x
+    exact Stacks.AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChange_unit_apply B p adjU GU V a x
   let adjT := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous uU
     (Type (max (u + 1) v)) KX KP
   let LT := Functor.sheafPullbackConstruction.sheafPullback uU (Type (max (u + 1) v)) KX KP
   let m : Scheme.Etale.mk (𝟙 P.obj) ⟶ uU.obj W :=
-    τ.hom ≫ (toEtaleSite B P.obj P.property).map a ≫ (toEtaleSiteBaseChangeIso B p).hom.app V
+    τ.hom ≫ (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B P.obj P.property).map a ≫ (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSiteBaseChangeIso B p).hom.app V
   let y := (adjT.unit.app H).hom.app (op W) x
   have hcU : comp.hom.app (op (uU.obj W)) y = ConcreteCategory.hom unitU x := by
-    have h1 := sheafHom_app_apply_congr
+    have h1 := Stacks.AlgebraicGeometry.SmallEtale.sheafHom_app_apply_congr
       (coefficientPullbackTwoSquare_unit uU KX KP (forget Ab) GU) (op W) x
     simp only [ObjectProperty.FullSubcategory.comp_hom, NatTrans.comp_app,
       ConcreteCategory.comp_apply, sheafCompose_map_hom, Functor.whiskerRight_app] at h1
@@ -436,18 +436,18 @@ public theorem exists_sectionPullback_transfer
     have h2 := NatTrans.naturality_apply comp.hom m.op y
     rwa [hcU] at h2
   have hE : ConcreteCategory.hom ((LU.obj GU).obj.map τ.hom.op)
-      (ConcreteCategory.hom ((θ.hom).hom.app (op (SmallEtale.final B P.obj P.property)))
-        (pullbackSectionAlongHom B p Ab G V _ a s)) =
+      (ConcreteCategory.hom ((θ.hom).hom.app (op (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property)))
+        (Stacks.AlgebraicGeometry.pullbackSectionAlongHom B p Ab G V _ a s)) =
       ConcreteCategory.hom ((LU.obj GU).obj.map m.op) (ConcreteCategory.hom unitU x) := by
     rw [hA]
     exact (ConcreteCategory.congr_hom ((LU.obj GU).obj.map_comp _ τ.hom.op) _).symm
   let Ic := ((sheafToPresheaf KP (Type (max (u + 1) v))).mapIso (asIso comp)).app
     (op (Scheme.Etale.mk (𝟙 P.obj)))
-  have hP : eP (pullbackSectionAlongHom B p Ab G V _ a s) = (LT.obj H).obj.map m.op y := by
-    have h1 : eP (pullbackSectionAlongHom B p Ab G V _ a s) =
+  have hP : eP (Stacks.AlgebraicGeometry.pullbackSectionAlongHom B p Ab G V _ a s) = (LT.obj H).obj.map m.op y := by
+    have h1 : eP (Stacks.AlgebraicGeometry.pullbackSectionAlongHom B p Ab G V _ a s) =
         Ic.inv (ConcreteCategory.hom ((LU.obj GU).obj.map τ.hom.op)
-          (ConcreteCategory.hom ((θ.hom).hom.app (op (SmallEtale.final B P.obj P.property)))
-            (pullbackSectionAlongHom B p Ab G V _ a s))) := rfl
+          (ConcreteCategory.hom ((θ.hom).hom.app (op (Stacks.AlgebraicGeometry.SmallEtale.final B P.obj P.property)))
+            (Stacks.AlgebraicGeometry.pullbackSectionAlongHom B p Ab G V _ a s))) := rfl
     have h2 : Ic.hom ((LT.obj H).obj.map m.op y) =
         ConcreteCategory.hom ((LU.obj GU).obj.map m.op) (ConcreteCategory.hom unitU x) := hC
     rw [h1, hE, ← h2]
@@ -457,9 +457,9 @@ public theorem exists_sectionPullback_transfer
     have h3 := NatTrans.congr_app (sheafPullbackConstruction_unit_app_hom uU KX KP H) (op W)
     exact ConcreteCategory.congr_hom h3 x
   have hm : m = Stacks.EtaleCohomology.smallEtaleBaseChangeLift (B.inclusion.map p) W
-      (B.inclusion.map (a.hom.left ≫ baseChangeObjProjection B p V))
-      (baseChangeLift_condition B p V a) :=
-    comp_toEtaleSiteBaseChangeIso_hom_eq_smallEtaleBaseChangeLift B p V a τ.hom rfl
+      (B.inclusion.map (a.hom.left ≫ Stacks.AlgebraicGeometry.SmallEtale.baseChangeObjProjection B p V))
+      (Stacks.AlgebraicGeometry.SmallEtale.baseChangeLift_condition B p V a) :=
+    Stacks.AlgebraicGeometry.SmallEtale.comp_toEtaleSiteBaseChangeIso_hom_eq_smallEtaleBaseChangeLift B p V a τ.hom rfl
   refine hP.trans ?_
   rw [← hy, ← hm]
   rfl

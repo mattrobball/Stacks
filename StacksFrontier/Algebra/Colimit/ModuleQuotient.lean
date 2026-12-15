@@ -23,7 +23,9 @@ the maps `φ_i = π ∘ ι_i`, is the colimit of the system (Stacks Lemma 10.8.2
 * `Module.ColimitQuotient.existsUnique_comp_eq`: the universal property of the colimit.
 -/
 
+namespace Stacks
 namespace Module
+open scoped _root_.Module
 
 section ColimitQuotient
 
@@ -78,3 +80,4 @@ public theorem ColimitQuotient.existsUnique_comp_eq {Y : Type*} [AddCommGroup Y]
 end ColimitQuotient
 
 end Module
+end Stacks

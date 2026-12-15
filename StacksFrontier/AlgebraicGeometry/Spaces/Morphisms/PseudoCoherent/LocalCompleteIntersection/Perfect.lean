@@ -42,44 +42,47 @@ proved; the chartwise form of those two implications is Stacks 06C2 and Stacks 0
 * [Stacks Project, Tag 06C6](https://stacks.math.columbia.edu/tag/06C6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 06C6, part (1).** A local complete intersection morphism of algebraic spaces over
 `S` is locally of finite presentation. -/
 @[stacks 06C6 "part (1): locally of finite presentation"]
 theorem isLocallyOfFinitePresentation_of_isLocalCompleteIntersection (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : IsLocalCompleteIntersection B S hS f) :
     IsLocallyOfFinitePresentation B S hS f := fun U V a b h ha hb comm =>
-  @_root_.AlgebraicGeometry.locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism
+  @locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism
     _ _ _ (hf U V a b h ha hb comm)
 
 /-- **Stacks 06C6, part (2).** A local complete intersection morphism of algebraic spaces over
 `S` is pseudo-coherent. -/
 @[stacks 06C6 "part (2): pseudo-coherent"]
 theorem isPseudoCoherent_of_isLocalCompleteIntersection (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : IsLocalCompleteIntersection B S hS f) :
     IsPseudoCoherent B S hS f := fun U V a b h ha hb comm =>
-  @_root_.AlgebraicGeometry.pseudoCoherent_of_isLocalCompleteIntersectionMorphism
+  @pseudoCoherent_of_isLocalCompleteIntersectionMorphism
     _ _ _ (hf U V a b h ha hb comm)
 
 /-- **Stacks 06C6, part (3).** A local complete intersection morphism of algebraic spaces over
 `S` is perfect. -/
 @[stacks 06C6 "part (3): perfect"]
 theorem isPerfect_of_isLocalCompleteIntersection (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     (hf : IsLocalCompleteIntersection B S hS f) :
     IsPerfect B S hS f := fun U V a b h ha hb comm =>
-  @_root_.AlgebraicGeometry.perfect_of_isLocalCompleteIntersectionMorphism
+  @perfect_of_isLocalCompleteIntersectionMorphism
     _ _ _ (hf U V a b h ha hb comm)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

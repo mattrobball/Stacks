@@ -34,6 +34,7 @@ public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-! # Geometrically connected algebras
@@ -61,6 +62,7 @@ spectrum, so `ℂ` is not geometrically connected over `ℝ`.
 open scoped TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A `k`-algebra `S` over a field `k` is *geometrically connected over `k`* if for every field
 extension `K/k` the spectrum of `K ⊗[k] S` is connected. -/
@@ -74,3 +76,4 @@ public class IsGeometricallyConnected (k : Type u) (S : Type v) [Field k] [CommR
 end Algebra
 
 end
+end Stacks

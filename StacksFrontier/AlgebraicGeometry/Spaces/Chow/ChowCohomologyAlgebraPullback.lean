@@ -57,13 +57,15 @@ composition of bivariant classes.
 * [Stacks Project, Tag 0ERJ](https://stacks.math.columbia.edu/tag/0ERJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}}
 
@@ -233,3 +235,4 @@ end ChowCohomologyAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

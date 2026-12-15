@@ -18,6 +18,7 @@ Stacks 04D7 itself, under its factorization hypothesis, is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u₁ v₁ u₂ v₂
@@ -91,3 +92,4 @@ theorem preservesEpi
           = G.obj.map (u.map (a ≫ f i)).op from rfl]
     rw [u.map_comp, op_comp, Functor.map_comp_apply]
   exact Sheaf.epi_of_isLocallySurjective _
+end Stacks

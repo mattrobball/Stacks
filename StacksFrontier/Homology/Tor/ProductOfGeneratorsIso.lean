@@ -42,14 +42,16 @@ standard model: uses `RingTheory.TorProducts.tensorGen` and
 * [Stacks Project, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.DerivedTensor CochainComplex.DerivedTensor.ToTotal
 
 universe u
 
 namespace RingTheory.TorProducts
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -190,3 +192,4 @@ theorem isIso_of_homologyFromSingle_eq_tensorGen (i j : ℤ)
 end RingTheory.TorProducts
 
 end
+end Stacks

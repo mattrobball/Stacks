@@ -57,10 +57,11 @@ commuting with countable direct sums, such as `- ⊗^L_ℤ K` for an object `K`.
 * [Stacks Project, Tag 09WI](https://stacks.math.columbia.edu/tag/09WI)
 * [Stacks Project, Tag 0D9K](https://stacks.math.columbia.edu/tag/0D9K)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
-open ComplexShape HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
+open ComplexShape _root_.HomologicalComplex
 open scoped Simplicial
 open StacksDraft.StupidTruncation
 
@@ -213,7 +214,7 @@ variable {D : Type u} [Category.{v} D] [Preadditive D] [HasZeroObject D] [HasShi
 
 /-- Being a derived colimit of a system is invariant under isomorphism of the target. -/
 theorem isHomotopyColimit_of_iso {F : ℕ ⥤ D} [HasCoproduct F.obj] {K K' : D}
-    (h : IsHomotopyColimit F K) (e : K ≅ K') : IsHomotopyColimit F K' := by
+    (h : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) (e : K ≅ K') : CategoryTheory.Pretriangulated.IsHomotopyColimit F K' := by
   obtain ⟨p, q, hT⟩ := h
   refine ⟨p ≫ e.hom, e.inv ≫ q, isomorphic_distinguished _ hT _
     (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) e.symm ?_ ?_ ?_)⟩
@@ -753,7 +754,7 @@ concentrated in degrees `≤ 0` and every length `N`, the triangles
 the length-`N` truncation `X_N ⟶ ⋯ ⟶ X₁ ⟶ X₀` of the complex of terms of `L`, with
 totalisation `Y_N = σ^{≥-N}L[-N]`. -/
 def postnikovSystem (N : ℕ) [L.IsStrictlyLE 0] :
-    Triangulated.PostnikovSystem (fun i : Fin (N + 1) => term L (i : ℕ))
+    CategoryTheory.Triangulated.PostnikovSystem (fun i : Fin (N + 1) => term L (i : ℕ))
       (fun i : Fin N => termDiff L (i : ℕ)) where
   obj i := tot L (i : ℕ)
   π i := totProj L (i : ℕ)
@@ -793,7 +794,7 @@ theorem postnikovSystem_δ (N : ℕ) [L.IsStrictlyLE 0] (i : Fin N) :
 coprojections**, when colimits over `ℕ` are exact. -/
 theorem isHomotopyColimitWith_truncTower [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A]
     [HasCoproduct (truncTower L ⋙ DerivedCategory.Q).obj] :
-    IsHomotopyColimitWith (truncTower L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj L)
+    CategoryTheory.Pretriangulated.IsHomotopyColimitWith (truncTower L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj L)
       (fun n ↦ DerivedCategory.Q.map (ιStupidTrunc L (embeddingUpIntGE (-(n : ℤ))))) :=
   ((DerivedCategory.isHomotopyColimitWith_Q_obj_colimit (truncTower L)).of_iso
       (DerivedCategory.Q.mapIso (colimitTruncTowerIso L))).congr_coprojections fun n ↦ by
@@ -805,7 +806,7 @@ theorem isHomotopyColimitWith_truncTower [HasColimitsOfShape ℕ A] [HasExactCol
 `L = hocolim Yₙ[n]`, when colimits over `ℕ` are exact. -/
 theorem isHomotopyColimit_truncTower [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A]
     [HasCoproduct (truncTower L ⋙ DerivedCategory.Q).obj] :
-    IsHomotopyColimit (truncTower L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj L) :=
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (truncTower L ⋙ DerivedCategory.Q) (DerivedCategory.Q.obj L) :=
   isHomotopyColimit_of_iso (DerivedCategory.isHomotopyColimit_Q_obj_colimit (truncTower L))
     (DerivedCategory.Q.mapIso (colimitTruncTowerIso L))
 
@@ -906,7 +907,7 @@ abbrev integerResolutionSystem : ℕ ⥤ DerivedCategory (Sheaf S.totalTopology 
 the integral resolution is the derived colimit of the system `Yₙ[n]` of its brutal truncations,
 **with the inclusions of the truncations as coprojections**. -/
 theorem isHomotopyColimitWith_integerResolutionSystem :
-    IsHomotopyColimitWith (integerResolutionSystem S)
+    Pretriangulated.IsHomotopyColimitWith (integerResolutionSystem S)
       (DerivedCategory.Q.obj (integerResolutionComplex S))
       (fun n ↦ DerivedCategory.Q.map (ιStupidTrunc (integerResolutionComplex S)
         (embeddingUpIntGE (-(n : ℤ))))) :=
@@ -916,7 +917,7 @@ theorem isHomotopyColimitWith_integerResolutionSystem :
 the integral resolution is the derived colimit of the system `Yₙ[n]` of its brutal
 truncations. -/
 theorem isHomotopyColimit_integerResolutionSystem :
-    IsHomotopyColimit (integerResolutionSystem S)
+    Pretriangulated.IsHomotopyColimit (integerResolutionSystem S)
       (DerivedCategory.Q.obj (integerResolutionComplex S)) :=
   isHomotopyColimit_truncTower _
 
@@ -950,7 +951,7 @@ theorem isHomotopyColimitWith_map_integerResolutionSystem
     (T : DerivedCategory (Sheaf S.totalTopology Ab.{u}) ⥤
       DerivedCategory (Sheaf S.totalTopology Ab.{u})) [T.CommShift ℤ] [T.IsTriangulated]
     [PreservesColimit (Discrete.functor (integerResolutionSystem S).obj) T] :
-    IsHomotopyColimitWith (integerResolutionSystem S ⋙ T)
+    Pretriangulated.IsHomotopyColimitWith (integerResolutionSystem S ⋙ T)
       (T.obj (DerivedCategory.Q.obj (integerResolutionComplex S)))
       (fun n ↦ T.map (DerivedCategory.Q.map (ιStupidTrunc (integerResolutionComplex S)
         (embeddingUpIntGE (-(n : ℤ)))))) :=
@@ -964,7 +965,7 @@ theorem isHomotopyColimit_map_integerResolutionSystem
     (T : DerivedCategory (Sheaf S.totalTopology Ab.{u}) ⥤
       DerivedCategory (Sheaf S.totalTopology Ab.{u})) [T.CommShift ℤ] [T.IsTriangulated]
     [PreservesColimit (Discrete.functor (integerResolutionSystem S).obj) T] :
-    IsHomotopyColimit (integerResolutionSystem S ⋙ T)
+    Pretriangulated.IsHomotopyColimit (integerResolutionSystem S ⋙ T)
       (T.obj (DerivedCategory.Q.obj (integerResolutionComplex S))) :=
   (isHomotopyColimit_integerResolutionSystem S).map T
 
@@ -973,3 +974,4 @@ end Derived
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

@@ -325,7 +325,7 @@ variable {A : Type u} [CommRing A] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A))
   (L : Y.Modules) [Stacks.Ample.IsInvertibleModule Y L]
 
 /-- An invertible module on a scheme flat over a base is flat over the base. -/
-theorem isFlatOver_of_isInvertibleModule' [Flat f] : IsFlatOver f.toLRSHom.toShHom L := by
+theorem isFlatOver_of_isInvertibleModule' [Flat f] : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom L := by
   have hL' : SheafOfModules.IsInvertible _ _ L := isInvertible_of_isInvertibleModule L
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
     (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry L).mp
@@ -343,7 +343,7 @@ theorem surjective_cechD_of_fibres' [IsNoetherianRing A] [IsProper f] [Flat f]
   have : L.IsQuasicoherent := Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule L
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
   have hL' := isInvertible_of_isInvertibleModule L
-  have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible Y L
+  have : (Root.SheafOfModules.IsCoherent L) := Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isInvertible Y L
   have hflat := isFlatOver_of_isInvertibleModule' f L
   have hmodel := hasFiniteProjectiveModel f U L hU hUaff hflat
   have := flat_X f U L hUaff hflat 1

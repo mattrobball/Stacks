@@ -88,15 +88,17 @@ to an étale chart, not an assertion of any tag.
 * [Stacks Project, Tag 01YB](https://stacks.math.columbia.edu/tag/01YB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Postcomposition along a monomorphism is full -/
 
@@ -233,3 +235,4 @@ theorem pcMap_idealComplementChartHom (A : SmallEtale B S hS X.obj) {V' V : (cha
 end AlgebraicGeometry.Space
 
 end
+end Stacks

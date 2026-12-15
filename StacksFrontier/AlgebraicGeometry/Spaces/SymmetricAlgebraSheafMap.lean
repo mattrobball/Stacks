@@ -138,13 +138,15 @@ analogue of `Stacks.SymAlgSheaf.algebraLift`.
 * [Stacks Project, Tag 082A](https://stacks.math.columbia.edu/tag/082A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A morphism of sheaves of rings with commuting sections
 
@@ -246,7 +248,7 @@ end Ungraded
 
 section GradedAlgebraSheafMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (W : AlgebraicSpaces B S hS)
 
 /-- Abbreviation for the graded commutativity hypothesis of
@@ -312,7 +314,7 @@ end GradedAlgebraSheafMap
 
 section SymmetricAlgebraFunctorial
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (W : AlgebraicSpaces B S hS)
     {F G H : SheafOfModules.{u} (structureRingSheaf B S hS W)}
 
@@ -423,3 +425,4 @@ end SymmetricAlgebraFunctorial
 end AlgebraicGeometry.Space
 
 end
+end Stacks

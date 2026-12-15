@@ -66,12 +66,13 @@ closes the existential.
 * [Stacks Project, Tag 07NZ](https://stacks.math.columbia.edu/tag/07NZ), which consumes it
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped PowerSeries LaurentSeries RatFunc
+open scoped _root_.PowerSeries LaurentSeries RatFunc
 open LaurentSeries
-open Polynomial IsLocalRing WithZero
-open AdicCompletion
+open _root_.Polynomial _root_.IsLocalRing WithZero
+open _root_.AdicCompletion
 open Stacks.Nagata.PthRootDescent
 
 universe u v
@@ -304,7 +305,7 @@ private theorem bad_ring_of_square_root {D K : Type v} [CommRing D] [IsDomain D]
       ringKrullDim R = 1 ∧ ¬ IsAnalyticallyUnramified R := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   let R := AdjoinRoot (X ^ 2 - C a)
-  have : IsDomain R := isDomain_adjoinRoot_of_monic (K := K)
+  have : IsDomain R := Nagata.PthRootDescent.isDomain_adjoinRoot_of_monic (K := K)
     (monic_X_pow_sub_C a (by decide)) (by
       simpa using irreducible_X_pow_sub_C_of_prime Nat.prime_two hK)
   have : IsLocalRing R := isLocalRing_adjoinRoot (p := 2) a
@@ -401,3 +402,4 @@ public theorem exists_noetherianLocalDomain_adicCompletion_not_reduced :
   exact ⟨2, Nat.prime_two, bad_ring_of_square_root (K := K) a hα hK⟩
 
 end
+end Stacks

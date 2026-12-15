@@ -66,7 +66,7 @@ modules and `rw` reports them as not type-correct at `implicit` transparency.
 
 open CategoryTheory MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistSheafOfModules)
 open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection
   tensorSheafMap_app_toTensorSheafSection)
 open Stacks.SheafOfModules.OnSpace (tensorObjTmul unitSection)

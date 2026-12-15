@@ -37,20 +37,20 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ProjectiveDeformation
 
-open PolarizedFamily PolarizedFamily.AdmissibleDeformation
+open PolarizedFamily _root_.Stacks.AlgebraicGeometry.PolarizedFamily PolarizedFamily.AdmissibleDeformation
 
 /-- The sections over an affine open of a degree-`d` piece of the Laurent algebra pushed forward
 along `f'` are finitely presented once `𝒜'_d` is finite locally free. -/
 theorem moduleFinitePresentation_laurentPushforward_sections {P : PolarizedFamily.{u}}
     (D : P.AdmissibleDeformation) (d : ℕ)
-    (hd : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hd : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := D.S'.ringCatSheaf) (D.sectionPiece d)) (U : D.S'.Opens) (hU : IsAffineOpen U) :
     Module.FinitePresentation Γ(D.S', U)
       Γ((Scheme.Modules.pushforward D.f').obj
         ((Stacks.RelativeAmple.laurentPowers D.L').piece (d : ℤ)), U) := by
-  have := _root_.AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree
+  have := SheafOfModules.isFinitePresentation_of_isFiniteLocallyFree
     (D.sectionPiece d) hd
-  have := _root_.AlgebraicGeometry.finitePresentation_sections_on_affine (D.sectionPiece d)
+  have := finitePresentation_sections_on_affine (D.sectionPiece d)
     ⟨U, hU⟩
   let φ : (Scheme.Modules.pushforward D.f').obj
       ((Stacks.RelativeAmple.laurentPowers D.L').piece (d : ℤ)) ≅ D.sectionPiece d :=

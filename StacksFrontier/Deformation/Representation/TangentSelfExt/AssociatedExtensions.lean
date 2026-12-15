@@ -17,7 +17,8 @@ self-extension, and the uniqueness of the extension class of an associated self-
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Deformation
 
 attribute [local instance] HasDerivedCategory.standard
@@ -621,7 +622,8 @@ theorem associatedSelfExtension_extClass_eq
     change e' (a (f.hom (g.hom z))) = e' (f'.hom (g.hom z))
     rw [ha, heε, ← hq, heε']
     exact congrArg _ (ha z).symm
-  exact (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).2.1
+  exact (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).2.1
     _ _ _ _ _ _ _ _ h h' |>.2 ⟨l.toModuleIso, hi, by ext z; exact hq z⟩
 
 end Deformation
+end Stacks

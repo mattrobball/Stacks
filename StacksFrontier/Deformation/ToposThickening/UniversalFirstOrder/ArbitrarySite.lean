@@ -70,10 +70,11 @@ builds on and neither a change to what is asserted.
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w' v'' u'' w'' v''' u''' w'''
@@ -367,7 +368,7 @@ public noncomputable def isomorphicSetoid (S : ArbitrarySiteExtensionProblem X B
 
 /-- Isomorphism classes of solutions, allowing all equivalent source sites. -/
 public noncomputable def IsomorphismClasses (S : ArbitrarySiteExtensionProblem X B B') :=
-  Quotient (isomorphicSetoid S)
+  _root_.Quotient (isomorphicSetoid S)
 
 /-- Arbitrary-site solutions and their isomorphisms form a groupoid. -/
 public noncomputable instance groupoid (S : ArbitrarySiteExtensionProblem X B B') :
@@ -391,3 +392,4 @@ end ArbitrarySiteSolution
 end Deformation.ToposThickening
 
 end
+end Stacks

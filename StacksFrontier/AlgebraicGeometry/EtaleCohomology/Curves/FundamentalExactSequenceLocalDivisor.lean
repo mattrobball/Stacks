@@ -34,7 +34,7 @@ attribute [local instance] Classical.decEq
 attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
   hasCoproduct_closedPointSkyscraper_obj
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsCurve k fX]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fX]
   [Smooth fX]
 
 /-- The instances carried by an affine open subscheme of an integral étale `X`-scheme containing
@@ -48,7 +48,7 @@ private theorem isIntegral_etaleOpenSub {W : X.Etale} [AlgebraicGeometry.IsInteg
 
 /-- The instances carried by an affine open subscheme of an integral étale `X`-scheme containing
 a given point, together with local noetherianity. -/
-private theorem instances_etaleOpenSub (f : X ⟶ Spec (.of k)) [IsCurve k f] {W : X.Etale}
+private theorem instances_etaleOpenSub (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] {W : X.Etale}
     [AlgebraicGeometry.IsIntegral W.left] {O : W.left.Opens} {w : W.left} (hw : w ∈ O)
     (hO : IsAffineOpen O) :
     AlgebraicGeometry.IsIntegral (etaleOpenSub W O).left ∧ IsAffine (etaleOpenSub W O).left ∧
@@ -59,7 +59,7 @@ private theorem instances_etaleOpenSub (f : X ⟶ Spec (.of k)) [IsCurve k f] {W
 
 /-- A point of the fibre of an open subscheme over a point of `X` has image in the open. -/
 private theorem mem_of_fibre_etaleOpenSub {W : X.Etale} (O : W.left.Opens) (z : X)
-    (q : ↥(pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z))) :
+    (q : ↥(Limits.pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z))) :
     O.ι.base ((pullback.fst (etaleOpenSub W O).hom (X.fromSpecResidueField z)).base q) ∈
       (O : Set W.left) := by
   rw [← Scheme.Opens.range_ι]
@@ -67,7 +67,7 @@ private theorem mem_of_fibre_etaleOpenSub {W : X.Etale} (O : W.left.Opens) (z : 
 
 /-- The image in `X` of a point of the fibre of an open subscheme over `z` is `z`. -/
 private theorem hom_base_fibre_etaleOpenSub {W : X.Etale} (O : W.left.Opens) (z : X)
-    (q : ↥(pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z))) :
+    (q : ↥(Limits.pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z))) :
     W.hom.base
         (O.ι.base ((pullback.fst (etaleOpenSub W O).hom (X.fromSpecResidueField z)).base q)) =
       z :=
@@ -145,9 +145,9 @@ private theorem imageSieve_of_mem_fibre {W : X.Etale}
     isDominant_of_flat (A := (etaleOpenSub W O).left) (B := X) (etaleOpenSub W O).hom
   obtain ⟨a, ha⟩ := exists_units_genericFibreToFunctionField_eq
     (X := X) (V := (etaleOpenSub W O).left) (etaleOpenSub W O).hom
-    (Units.map (dominantFunctionFieldMap (X := (etaleOpenSub W O).left) (S := X)
+    (Units.map (AlgebraicGeometry.dominantFunctionFieldMap (X := (etaleOpenSub W O).left) (S := X)
       (etaleOpenSub W O).hom).toMonoidHom g)
-  have hval : ∀ (z : X) (q : ↥(pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z))),
+  have hval : ∀ (z : X) (q : ↥(Limits.pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z))),
       residueFibreOrd.{u, v} (etaleOpenSub W O) z (Additive.ofMul a) q =
         ULift.up (X.ord (g : ↥X.functionField) z) := by
     intro z q
@@ -155,7 +155,7 @@ private theorem imageSieve_of_mem_fibre {W : X.Etale}
     refine congrArg ULift.up ?_
     refine (etaleGenericFibreOrd_eq_ord (etaleOpenSub W O) a (g : ↥X.functionField) ha _).trans ?_
     exact congrArg _ (hom_base_fibre_etaleOpenSub (W := W) O z q)
-  have hmemVx : ∀ (z : X) (q : ↥(pullback (etaleOpenSub W O).hom
+  have hmemVx : ∀ (z : X) (q : ↥(Limits.pullback (etaleOpenSub W O).hom
       (X.fromSpecResidueField z))), z ∈ (Vx : Set X) := by
     intro z q
     rw [← hom_base_fibre_etaleOpenSub (W := W) O z q]
@@ -169,13 +169,13 @@ private theorem imageSieve_of_mem_fibre {W : X.Etale}
         (residueFibreOrd.{u, v} (etaleOpenSub W O) z.val (Additive.ofMul a)) := rfl
   by_cases hz : z = x
   · subst hz
-    have hq : ∀ q : ↥(pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z.val)),
+    have hq : ∀ q : ↥(Limits.pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z.val)),
         ((smallEtaleBaseChange (X.fromSpecResidueField z.val)).map
           (etaleOpenSubHom W O)).left.base q = p := by
       intro q
       refine injective_base_pullback_fst_fromSpecResidueField z.val W ?_
       refine Eq.trans (congrArg
-        (fun φ : pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z.val) ⟶ W.left =>
+        (fun φ : Limits.pullback (etaleOpenSub W O).hom (X.fromSpecResidueField z.val) ⟶ W.left =>
           φ.base q) (smallEtaleBaseChange_map_left_comp_fst (X.fromSpecResidueField z.val)
             (etaleOpenSubHom W O))) ?_
       have h2 : O.ι.base ((pullback.fst (etaleOpenSub W O).hom
@@ -244,7 +244,7 @@ theorem imageSieve_closedPointDivisorMap_ι_mem (U : X.Etale) (x : closedPoints 
     (β : (closedPointSkyscraper.{u, v} X x).obj.obj (op U)) :
     Presheaf.imageSieve (closedPointDivisorMap.{u, v} fX).hom
       ((closedPointDivisorSheaf.ι.{u, v} X x).hom.app (op U) β) ∈ X.smallEtaleTopology U := by
-  have : IsNormal X := isNormal_of_smooth_isCurve fX
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_smooth_isCurve fX
   refine X.smallEtaleTopology.transitive
     ((isIntegralEtale X).ι.is_cover_of_isCoverDense X.smallEtaleTopology U) _ ?_
   intro V f hf

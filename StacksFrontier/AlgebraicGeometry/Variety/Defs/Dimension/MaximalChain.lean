@@ -42,16 +42,18 @@ maximal chain to an open subset meeting its head stays maximal.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The Krull dimension of a finitely generated algebra over a field is finite. -/
-private alias ringKrullDim_ne_top_of_finiteType_aux := _root_.ringKrullDim_ne_top_of_finiteType
+private alias ringKrullDim_ne_top_of_finiteType_aux := ringKrullDim_ne_top_of_finiteType
 
 /-- Inserting a term into a strict chain does not lose any of its terms. -/
 private lemma range_subset_insertNth_ltSeries {α : Type*} [Preorder α]
@@ -119,8 +121,8 @@ private lemma exists_maximalRelSeries_extending {α : Type*} [PartialOrder α]
 over a field extends to a maximal chain. -/
 @[stacks 0A21 "extend_irreducible_chain"]
 lemma exists_maximalChain_extending
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [IrreducibleSpace X]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X]
     (p : LTSeries (IrreducibleCloseds X)) :
     ∃ q : RelSeries {(Y, Z) : IrreducibleCloseds X × IrreducibleCloseds X | Y ⋖ Z},
       IsMin q.head ∧ IsMax q.last ∧ Set.range p ⊆ Set.range q := by
@@ -132,15 +134,15 @@ lemma exists_maximalChain_extending
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   let U' : X.affineOpens := ⟨V, hV⟩
   have hU'nonempty : (U' : Set X).Nonempty := ⟨x, hxV⟩
-  let : Field Γ(Spec (.of k), ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+  let : Field Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
       (Field.toIsField k)).toField
-  let : Algebra (Γ(Spec (.of k), ⊤)) (Γ(X, U')) := (f.appLE ⊤ U' (by simp)).hom.toAlgebra
-  have : Algebra.FiniteType (Γ(Spec (.of k), ⊤)) (Γ(X, U')) :=
-    RingHom.finiteType_algebraMap.mp (f.finiteType_appLE (isAffineOpen_top _) U'.property (by simp))
+  let : Algebra (Γ(AlgebraicGeometry.Spec (.of k), ⊤)) (Γ(X, U')) := (f.appLE ⊤ U' (by simp)).hom.toAlgebra
+  have : Algebra.FiniteType (Γ(AlgebraicGeometry.Spec (.of k), ⊤)) (Γ(X, U')) :=
+    RingHom.finiteType_algebraMap.mp (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) U'.property (by simp))
   have hdimU : topologicalKrullDim (U' : Set X) = ringKrullDim Γ(X, U') := by
     calc
-      topologicalKrullDim (U' : Set X) = topologicalKrullDim (Spec Γ(X, U')) :=
+      topologicalKrullDim (U' : Set X) = topologicalKrullDim (AlgebraicGeometry.Spec Γ(X, U')) :=
         IsHomeomorph.topologicalKrullDim_eq _ U'.property.isoSpec.hom.homeomorph.isHomeomorph
       _ = ringKrullDim Γ(X, U') := by
         change topologicalKrullDim (PrimeSpectrum Γ(X, U')) = ringKrullDim Γ(X, U')
@@ -148,7 +150,7 @@ lemma exists_maximalChain_extending
   have hdimXne : topologicalKrullDim X ≠ ⊤ := by
     rw [topologicalKrullDim_eq_of_isOpen k X f (U' : Set X) U'.val.is_open' hU'nonempty, hdimU]
     exact ringKrullDim_ne_top_of_finiteType_aux
-      (κ := Γ(Spec (.of k), ⊤)) (A := Γ(X, U'))
+      (κ := Γ(AlgebraicGeometry.Spec (.of k), ⊤)) (A := Γ(X, U'))
   have : FiniteDimensionalOrder α := by
     rw [Order.finiteDimensionalOrder_iff_krullDim_ne_bot_and_top]
     refine ⟨Order.krullDim_ne_bot_iff.mpr hαnonempty, ?_⟩
@@ -253,8 +255,8 @@ private lemma maximalChain_length_eq_ringKrullDim_of_irreducible
 scheme over a field has length equal to the dimension of the scheme. -/
 @[stacks 0A21 "maximal_chain_length"]
 theorem maximalChain_length_eq_topologicalKrullDim
-    (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IrreducibleSpace X]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X]
     (s : RelSeries {p : IrreducibleCloseds X × IrreducibleCloseds X | p.1 ⋖ p.2})
     (hmin : IsMin s.head) (hmax : IsMax s.last) :
     (s.length : WithBot ℕ∞) = topologicalKrullDim X := by
@@ -286,12 +288,12 @@ theorem maximalChain_length_eq_topologicalKrullDim
   have : IrreducibleSpace (PrimeSpectrum Γ(X, U)) :=
     hU.isoSpec.hom.homeomorph.irreducibleSpace_iff.mp hUirr
   let : Algebra k Γ(X, U) :=
-    ((f.appLE ⊤ U (by simp)).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
+    ((f.appLE ⊤ U (by simp)).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
   have : Algebra.FiniteType k Γ(X, U) := by
     apply RingHom.FiniteType.comp
-      (f.finiteType_appLE (isAffineOpen_top (Spec (.of k))) hU (by simp))
+      (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of k))) hU (by simp))
     exact RingHom.FiniteType.of_surjective _
-      (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective
   have hqmin : IsMin q.head := by
     rw [hq.1]
     exact isMin_restrictToOpen U U.isOpen s.head hmeet hmin
@@ -322,3 +324,4 @@ theorem maximalChain_length_eq_topologicalKrullDim
 end AlgebraicGeometry
 
 end
+end Stacks

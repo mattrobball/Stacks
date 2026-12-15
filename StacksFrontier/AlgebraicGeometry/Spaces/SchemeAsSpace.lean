@@ -52,15 +52,17 @@ to infer them from and so takes them explicitly.
 * [Stacks Project, Tag 04U8](https://stacks.math.columbia.edu/tag/04U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A scheme over `S`, regarded as an algebraic space over `S`: its presheaf of points. -/
 def schemeSpace (U : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
@@ -128,3 +130,4 @@ end Functor
 end AlgebraicGeometry
 
 end
+end Stacks

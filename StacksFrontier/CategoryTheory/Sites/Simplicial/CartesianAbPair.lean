@@ -36,9 +36,10 @@ condition are its compositors.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Sites
 open scoped Simplicial
 
 universe u
@@ -83,9 +84,9 @@ theorem abelianForget_map_abelianPasteIso_hom {l m n : SimplexCategory} (ψ : l 
     (F : Sheaf (S.componentTopology l) Ab.{u}) :
     (S.abelianForget n).map (S.abelianPasteIso ψ φ F).hom =
       (S.pasteIso ψ φ ((S.abelianForget l).obj F)).hom :=
-  (S.abelianForget n).map_inv_of_map_hom ((abelianCompIso S ψ φ).app F)
+  (Functor.map_inv_of_map_hom (S.abelianForget n) ((abelianCompIso S ψ φ).app F)
     ((canonicalCompositionComparison S ψ φ).app ((S.abelianForget l).obj F))
-    (forget_map_abelianCompIso_app S ψ φ F)
+    (forget_map_abelianCompIso_app S ψ φ F))
 
 /-- The underlying map of sheaves of sets of the inverse of the abelian compositor is the inverse
 of the compositor. -/
@@ -93,7 +94,7 @@ theorem abelianForget_map_abelianPasteIso_inv {l m n : SimplexCategory} (ψ : l 
     (F : Sheaf (S.componentTopology l) Ab.{u}) :
     (S.abelianForget n).map (S.abelianPasteIso ψ φ F).inv =
       (S.pasteIso ψ φ ((S.abelianForget l).obj F)).inv :=
-  (S.abelianForget n).map_inv_of_map_hom _ _ (S.abelianForget_map_abelianPasteIso_hom ψ φ F)
+  (Functor.map_inv_of_map_hom (S.abelianForget n) _ _ (S.abelianForget_map_abelianPasteIso_hom ψ φ F))
 
 /-- The abelian compositor, written at a chosen factorization of a simplex map. -/
 noncomputable def abelianPasteIsoOfEq {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n)
@@ -133,8 +134,8 @@ theorem abelianForget_map_abelianGlueOfEq_hom {l m n : SimplexCategory} (ψ ψ' 
   rw [abelianGlueOfEq, glueOfEq_hom, Iso.trans_hom, Iso.symm_hom,
     CategoryTheory.Functor.map_comp, S.abelianForget_map_abelianPasteIsoOfEq_hom ψ φ v h F]
   congr 1
-  exact (S.abelianForget n).map_inv_of_map_hom _ _
-    (S.abelianForget_map_abelianPasteIsoOfEq_hom ψ' φ' v h' F)
+  exact (Functor.map_inv_of_map_hom (S.abelianForget n) _ _
+    (S.abelianForget_map_abelianPasteIsoOfEq_hom ψ' φ' v h' F))
 
 /-- The underlying map of sheaves of sets of the inverse of the identification of two
 factorizations is the inverse of that identification. -/
@@ -143,8 +144,8 @@ theorem abelianForget_map_abelianGlueOfEq_inv {l m n : SimplexCategory} (ψ ψ' 
     (F : Sheaf (S.componentTopology l) Ab.{u}) :
     (S.abelianForget n).map (S.abelianGlueOfEq ψ ψ' φ φ' v h h' F).inv =
       (S.glueOfEq ψ ψ' φ φ' v h h' ((S.abelianForget l).obj F)).inv :=
-  (S.abelianForget n).map_inv_of_map_hom _ _
-    (S.abelianForget_map_abelianGlueOfEq_hom ψ ψ' φ φ' v h h' F)
+  (Functor.map_inv_of_map_hom (S.abelianForget n) _ _
+    (S.abelianForget_map_abelianGlueOfEq_hom ψ ψ' φ φ' v h h' F))
 
 /-! ### The three identifications occurring in the cocycle condition -/
 
@@ -299,3 +300,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

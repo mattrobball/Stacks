@@ -36,19 +36,21 @@ in place of quasi-coherence.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **The canonical epimorphism of a morphism of `𝒪_F`-modules cartesian on affine charts onto its
@@ -57,7 +59,7 @@ theorem surjective_val_app_factorThruImage_of_cartesian
     {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective ((Abelian.factorThruImage f).val.app (op U)) :=
   surjective_val_app_of_epi_of_cartesian (Abelian.factorThruImage f) hM
     (isCartesianOnAffineCharts_kernel_factorThruImage f hM hN) U hU
@@ -88,7 +90,7 @@ theorem surjective_val_app_cokernel_π_of_cartesian
     {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective ((cokernel.π f).val.app (op U)) :=
   surjective_val_app_of_epi_of_cartesian (cokernel.π f) hN
     (isCartesianOnAffineCharts_image_of_cartesian f hM hN) U hU
@@ -110,10 +112,11 @@ the small étale site.** -/
 theorem isQuasicoherentOnSite_cokernel_of_cartesian
     {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N) :
-    (cokernel f).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_cokernel_of_cartesian f hM hN)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

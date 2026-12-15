@@ -102,25 +102,27 @@ rather than for the scheme-theoretic image alone, because the comparison of the 
 * [Stacks Project, Tag 088G](https://stacks.math.columbia.edu/tag/088G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullback, as a subobject, of the closed subscheme cut out by a quasi-coherent ideal is
 the closed subscheme cut out by the inverse image of that ideal. -/
 @[ega "I 4.4.1" "Closed case"]
-private theorem Scheme.IdealSheafData.pullback_obj_mk_subschemeι {X Y : Scheme.{u}}
+private theorem Scheme.IdealSheafData.pullback_obj_mk_subschemeι {X Y : AlgebraicGeometry.Scheme.{u}}
     (I : Y.IdealSheafData) (g : X ⟶ Y) :
     (Subobject.pullback g).obj (Subobject.mk I.subschemeι) =
       Subobject.mk (I.comap g).subschemeι := by
   have hfac : (I.comapIso g).hom ≫ (pullbackSymmetry g I.subschemeι).hom ≫
       pullback.snd I.subschemeι g = (I.comap g).subschemeι := by
     rw [pullbackSymmetry_hom_comp_snd]
-    exact Scheme.IdealSheafData.comapIso_hom_fst I g
+    exact AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I g
   rw [Subobject.pullback_obj_mk (IsPullback.of_hasPullback I.subschemeι g)]
   refine Subobject.mk_eq_mk_of_comm _ _
     (I.comapIso g ≪≫ pullbackSymmetry g I.subschemeι).symm ?_
@@ -129,13 +131,13 @@ private theorem Scheme.IdealSheafData.pullback_obj_mk_subschemeι {X Y : Scheme.
 
 /-- A morphism which factors through a monomorphism factors through the subobject that the
 monomorphism determines. -/
-private theorem mk_factors_of_eq_comp {W Y Z : Scheme.{u}} (i : Z ⟶ Y) [Mono i] {k : W ⟶ Y}
+private theorem mk_factors_of_eq_comp {W Y Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Y) [Mono i] {k : W ⟶ Y}
     {l : W ⟶ Z} (h : l ≫ i = k) : (Subobject.mk i).Factors k :=
   h ▸ Subobject.factors_of_factors_right l (Subobject.mk_factors_self i)
 
 /-- A subobject through which the identity factors is the whole object: its inclusion is a split
 epimorphism, and a split epimorphism which is a monomorphism is an isomorphism. -/
-private theorem isIso_of_mk_factors_id {Y Z : Scheme.{u}} (i : Z ⟶ Y) [Mono i]
+private theorem isIso_of_mk_factors_id {Y Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ Y) [Mono i]
     (h : (Subobject.mk i).Factors (𝟙 Y)) : IsIso i := by
   obtain ⟨g, hg⟩ : ∃ g : Y ⟶ Z, g ≫ i = 𝟙 Y := (Subobject.mk_factors_iff i (𝟙 Y)).mp h
   refine ⟨⟨g, ?_, hg⟩⟩
@@ -143,7 +145,7 @@ private theorem isIso_of_mk_factors_id {Y Z : Scheme.{u}} (i : Z ⟶ Y) [Mono i]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Invariance of the scheme-theoretic image of a chart base change -/
 
@@ -163,7 +165,7 @@ private theorem pullback_obj_mk_imageι_snd {f : G ⟶ X}
     (hf : yoneda.relativelyRepresentable f) {U R : BigFppfOver B S hS}
     (p : yoneda.obj U ⟶ X) (r : R ⟶ U) (ψ : yoneda.obj R ⟶ X)
     (hψ : yoneda.map r ≫ p = ψ)
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map r))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map r))
     (hqc : _root_.AlgebraicGeometry.QuasiCompact
       ((BigFppfOver.toScheme B S hS).map (hf.snd p))) :
     (Subobject.pullback ((BigFppfOver.toScheme B S hS).map r)).obj
@@ -188,7 +190,7 @@ private theorem pullback_obj_mk_imageι_snd {f : G ⟶ X}
   have hker : ((BigFppfOver.toScheme B S hS).map (hf.snd ψ)).ker =
       ((BigFppfOver.toScheme B S hS).map (hf.snd p)).ker.comap
         ((BigFppfOver.toScheme B S hS).map r) := by
-    rw [← hcomp, Scheme.Hom.ker_comp_of_isIso]
+    rw [← hcomp, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
     exact ker_pullback_snd_eq_comap ((BigFppfOver.toScheme B S hS).map r)
       ((BigFppfOver.toScheme B S hS).map (hf.snd p))
   rw [Scheme.IdealSheafData.pullback_obj_mk_subschemeι, ← hker]
@@ -202,10 +204,10 @@ both pullbacks of the subscheme are the scheme-theoretic image of one and the sa
 private theorem isInvariantSubscheme_mk_imageι {U : BigFppfOver B S hS}
     {φ : yoneda.obj U ⟶ X}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) φ)
     {f : G ⟶ X} (hf : yoneda.relativelyRepresentable f)
     (hqc : _root_.AlgebraicGeometry.QuasiCompact
@@ -282,7 +284,7 @@ theorem isOpenImmersion_of_schemeTheoreticImageSubfunctor_eq_top
       (l := (BigFppfOver.toScheme B S hS).map
           (hrep.lift (yonedaEquiv.symm (Z.map g.op z)) f' hw) ≫
         ((BigFppfOver.toScheme B S hS).map (hrep.snd φ)).toImage) ?_)
-    rw [Category.assoc, Scheme.Hom.toImage_imageι, ← CategoryTheory.Functor.map_comp, hlift]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, ← CategoryTheory.Functor.map_comp, hlift]
   -- Minimality of the scheme-theoretic image makes it the whole target.
   have hWtop : invariantSubspace B S hS φ
       (Subobject.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd φ)).imageι) = ⊤ :=
@@ -305,14 +307,14 @@ theorem isOpenImmersion_of_schemeTheoreticImageSubfunctor_eq_top
   -- Stacks 01RG upgrades the base change to an open immersion.
   have hopen : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (hrep.snd φ)) := by
-    rw [← Scheme.Hom.toImage_imageι ((BigFppfOver.toScheme B S hS).map (hrep.snd φ))]
+    rw [← AlgebraicGeometry.Scheme.Hom.toImage_imageι ((BigFppfOver.toScheme B S hS).map (hrep.snd φ))]
     exact MorphismProperty.comp_mem (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) _ _
       (isOpenImmersion_toImage _ (Or.inl hqc)) inferInstance
   have _hsbc : MorphismProperty.IsStableUnderBaseChange
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) := inferInstance
   have _hlat : MorphismProperty.IsLocalAtTarget
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact (presheaf_inverseImage_iff_atlas_snd B S hS
     (@_root_.AlgebraicGeometry.IsOpenImmersion.{u}) f hrep U φ hs he).2 hopen
 
@@ -353,17 +355,17 @@ private theorem eq_top_of_isClosedSubspace_of_range_le (f : Z ⟶ X) {C : Subfun
     (hD : IsClosedSubspace B S hS D) (hgD : Subfunctor.range g ≤ D) : D = ⊤ := by
   have hqClosed : IsClosedImmersion B S hS (D.ι ≫ C.ι) := by
     have _hci : MorphismProperty.IsStableUnderComposition
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       (inferInstance : MorphismProperty.IsMultiplicative
         (@_root_.AlgebraicGeometry.IsClosedImmersion.{u})).toIsStableUnderComposition
     have _hmul : MorphismProperty.IsStableUnderComposition
         (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
     have _hcomp : MorphismProperty.IsStableUnderComposition
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) :=
       MorphismProperty.relative_isStableUnderComposition _
     exact MorphismProperty.comp_mem _ _ _ hD.2 hC.2
@@ -375,7 +377,7 @@ private theorem eq_top_of_isClosedSubspace_of_range_le (f : Z ⟶ X) {C : Subfun
     refine ⟨isAlgebraicSpace_of_iso B S hS (asIso (Subfunctor.toRange (D.ι ≫ C.ι))) hD.1, ?_⟩
     refine (MorphismProperty.cancel_left_of_respectsIso
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)))
       (asIso (Subfunctor.toRange (D.ι ≫ C.ι))).hom (Subfunctor.range (D.ι ≫ C.ι)).ι).1 ?_
     rw [hfac]
@@ -439,7 +441,7 @@ theorem isOpenImmersion_toSchemeTheoreticImage (hX : IsAlgebraicSpace B S hS X) 
     isPullback_lift B S hS f (range_le_schemeTheoreticImageSubfunctor B S hS f)
   have _hsbc : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact isOpenImmersion_of_schemeTheoreticImageSubfunctor_eq_top B S hS hCclosed.1
@@ -474,3 +476,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

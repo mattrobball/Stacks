@@ -20,21 +20,23 @@ topological Krull dimension at most zero. Then every restriction map of `F` is s
 * [Stacks Project, Tag 0B3J](https://stacks.math.columbia.edu/tag/0B3J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open TopologicalSpace.Opens (infLELeft infLERight)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every subset of the support of a coherent module with zero-dimensional support is closed. -/
 theorem isClosed_of_subset_supp_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     {T : Set X} (hT : T ⊆ SheafOfModules.supp F) : IsClosed T := by
-  have : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   rw [← closure_subset_iff_isClosed]
   intro y hy
   have hyS : y ∈ SheafOfModules.supp F :=
@@ -47,7 +49,7 @@ theorem isClosed_of_subset_supp_of_support_dim_le_zero
 /-- **A section of a coherent module with zero-dimensional support extends to any larger open.**
 This is the surjectivity of the restriction maps of such a module. -/
 theorem exists_restrict_eq_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
     {U V : X.Opens} (hUV : U ≤ V) (s : F.presheaf.obj (op U)) :
     ∃ t : F.presheaf.obj (op V), F.presheaf.map (homOfLE hUV).op t = s := by
@@ -113,7 +115,7 @@ theorem exists_restrict_eq_of_support_dim_le_zero
 /-- **A coherent module whose support has dimension at most zero on a locally Noetherian scheme
 is flasque.** -/
 theorem isFlasque_of_support_dim_le_zero
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0) :
     TopCat.Presheaf.IsFlasque (X := TopCat.of X)
       ((SheafOfModules.toSheaf X.ringCatSheaf).obj F).obj where
@@ -126,3 +128,4 @@ theorem isFlasque_of_support_dim_le_zero
 end AlgebraicGeometry
 
 end
+end Stacks

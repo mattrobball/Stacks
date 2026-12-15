@@ -43,9 +43,10 @@ fibre.
 * [Stacks Project, Tag 0B2M](https://stacks.math.columbia.edu/tag/0B2M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -99,3 +100,4 @@ public theorem topologicalKrullDim_le_of_slice_le {m : ℕ}
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

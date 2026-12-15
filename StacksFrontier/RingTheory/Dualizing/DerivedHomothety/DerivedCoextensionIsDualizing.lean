@@ -57,9 +57,10 @@ file identifies it with `B`: the tensor unit of `D(A)` is the lifted ring in deg
 * [Stacks Project, Tag 0A7C](https://stacks.math.columbia.edu/tag/0A7C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -196,3 +197,4 @@ end Final
 end Dualizing
 
 end
+end Stacks

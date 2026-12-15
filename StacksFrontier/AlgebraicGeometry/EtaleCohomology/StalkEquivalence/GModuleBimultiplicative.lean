@@ -21,9 +21,10 @@ Tag 0DV5.
   descends to a bimultiplicative morphism of their internal group objects.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory MonoidalCategory CartesianMonoidalCategory
 
 universe u w
 
@@ -73,3 +74,4 @@ theorem isBimultiplicative_preimage_internalGModule (M N L : ContinuousGAddCommG
 end CategoryTheory
 
 end
+end Stacks

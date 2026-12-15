@@ -36,9 +36,10 @@ from `U₁ ×_U U₁` by (N2); a point with both coordinates on the boundary has
 * [Stacks Project, Tag 0F46](https://stacks.math.columbia.edu/tag/0F46)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
@@ -68,7 +69,7 @@ theorem inter_range_compl_closure_union_closure_eq (hι₂ : IsOpenEmbedding ι�
   · rintro _ ⟨a, ha, rfl⟩
     refine ⟨?_, a, rfl⟩
     rintro (h | h)
-    · obtain ⟨a', ha', he⟩ := (hι₂.closure_image_inter_range hA₂).subset ⟨h, a, rfl⟩
+    · obtain ⟨a', ha', he⟩ := ((Topology.IsOpenEmbedding.closure_image_inter_range hι₂ hA₂)).subset ⟨h, a, rfl⟩
       exact ha (hι₂.injective he ▸ ha')
     · exact hcl h ⟨a, rfl⟩
 
@@ -109,8 +110,9 @@ theorem mem_of_mem_compl_closure_union_closure (hb : b ⁻¹' Set.range ι₁ = 
 end PointSet
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -129,17 +131,17 @@ be such a point. -/
 theorem false_of_mem_closure_offDiagonal_of_comp {Y X₁ X₂ U₁ U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : U₁ ⟶ U} {π₁ : X₁ ⟶ Y} {π₂ : X₂ ⟶ Y} {b : X₂ ⟶ X₁} (hb : b ≫ π₁ = π₂)
     {e₁ : U₁ ⟶ X₁} {e₂ : U₁ ⟶ X₂} (he : e₂ ≫ b = e₁) {R : Set (points B S hS X₁)}
-    (hR : ∀ ρ₁ : pullback f f ⟶ pullback π₁ π₁,
+    (hR : ∀ ρ₁ : Limits.pullback f f ⟶ Limits.pullback π₁ π₁,
       ρ₁ ≫ pullback.fst π₁ π₁ = pullback.fst f f ≫ e₁ →
       ρ₁ ≫ pullback.snd π₁ π₁ = pullback.snd f f ≫ e₁ →
       ∀ w ∈ closure (pointsMap B S hS _ ρ₁ ''
           (Set.range (pointsMap B S hS U₁ (pullback.diagonal f)))ᶜ),
-        pointsMap B S hS (pullback π₁ π₁) (pullback.fst π₁ π₁) w ∈ R →
-        pointsMap B S hS (pullback π₁ π₁) (pullback.snd π₁ π₁) w ∈ R → False)
-    {ρ₂ : pullback f f ⟶ pullback π₂ π₂}
+        pointsMap B S hS (Limits.pullback π₁ π₁) (pullback.fst π₁ π₁) w ∈ R →
+        pointsMap B S hS (Limits.pullback π₁ π₁) (pullback.snd π₁ π₁) w ∈ R → False)
+    {ρ₂ : Limits.pullback f f ⟶ Limits.pullback π₂ π₂}
     (h₁ : ρ₂ ≫ pullback.fst π₂ π₂ = pullback.fst f f ≫ e₂)
     (h₂ : ρ₂ ≫ pullback.snd π₂ π₂ = pullback.snd f f ≫ e₂)
-    {w : points B S hS (pullback π₂ π₂)}
+    {w : points B S hS (Limits.pullback π₂ π₂)}
     (hw : w ∈ closure (pointsMap B S hS _ ρ₂ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal f)))ᶜ))
     (hw₁ : pointsMap B S hS _ b (pointsMap B S hS _ (pullback.fst π₂ π₂) w) ∈ R)
@@ -164,7 +166,7 @@ section Chart
 
 variable {X Y : AlgebraicSpaces B S hS} {π : X ⟶ Y} {V U U₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {ι : V ⟶ X.obj} {ψ : V ⟶ U} {q : U ⟶ Y.obj} {j : U₁ ⟶ V}
-  {ρ : pullback (j ≫ ψ) (j ≫ ψ) ⟶ pullback π.hom π.hom}
+  {ρ : Limits.pullback (j ≫ ψ) (j ≫ ψ) ⟶ Limits.pullback π.hom π.hom}
   (hρ₁ : ρ ≫ pullback.fst π.hom π.hom = pullback.fst (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι)
   (hρ₂ : ρ ≫ pullback.snd π.hom π.hom = pullback.snd (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι)
   (hV : IsAlgebraicSpace B S hS V) (hU : IsAlgebraicSpace B S hS U)
@@ -175,7 +177,7 @@ include hρ₁ hρ₂ hV hU hψ hπ hι h in
 /-- **Lemma 1 for either coordinate.** A point of the closure of the off-diagonal points with a
 coordinate in `V` comes from `V ×_U V`. -/
 theorem mem_range_of_mem_closure_offDiagonal_of_mem_range
-    {w : points B S hS (pullback π.hom π.hom)}
+    {w : points B S hS (Limits.pullback π.hom π.hom)}
     (hw : w ∈ closure (pointsMap B S hS _ ρ ''
       (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ))
     (hwV : pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈ Set.range (pointsMap B S hS V ι) ∨
@@ -195,9 +197,9 @@ in the image of `K`: by Lemma 1 it comes from `V ×_U V`, then from `U₁ ×_U U
 theorem mem_image_of_mem_closure_image_of_mem_range (hj : IsOpenImmersion B S hS j)
     {N : Set (points B S hS X.obj)}
     (hN : N ∩ Set.range (pointsMap B S hS V ι) ⊆ Set.range (pointsMap B S hS U₁ (j ≫ ι)))
-    {K : Set (points B S hS (pullback (j ≫ ψ) (j ≫ ψ)))} (hK : IsClosed K)
+    {K : Set (points B S hS (Limits.pullback (j ≫ ψ) (j ≫ ψ)))} (hK : IsClosed K)
     (hKΔ : Disjoint K (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ)))))
-    {w : points B S hS (pullback π.hom π.hom)} (hw : w ∈ closure (pointsMap B S hS _ ρ '' K))
+    {w : points B S hS (Limits.pullback π.hom π.hom)} (hw : w ∈ closure (pointsMap B S hS _ ρ '' K))
     (hw₁ : pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈ N)
     (hw₂ : pointsMap B S hS _ (pullback.snd π.hom π.hom) w ∈ N)
     (hwV : pointsMap B S hS _ (pullback.fst π.hom π.hom) w ∈ Set.range (pointsMap B S hS V ι) ∨
@@ -252,17 +254,17 @@ Then for every closed set `K` of points of `U₁ ×_U U₁` off the diagonal, th
 theorem closure_image_inter_subset_image_of_comp (hj : IsOpenImmersion B S hS j)
     {X₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π₁ : X₁ ⟶ Y.obj} {b : X.obj ⟶ X₁}
     (hb : b ≫ π₁ = π.hom) {ι₁ : V ⟶ X₁} (hιb : ι ≫ b = ι₁) {R : Set (points B S hS X₁)}
-    (hR : ∀ ρ₁ : pullback (j ≫ ψ) (j ≫ ψ) ⟶ pullback π₁ π₁,
+    (hR : ∀ ρ₁ : Limits.pullback (j ≫ ψ) (j ≫ ψ) ⟶ Limits.pullback π₁ π₁,
       ρ₁ ≫ pullback.fst π₁ π₁ = pullback.fst (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι₁ →
       ρ₁ ≫ pullback.snd π₁ π₁ = pullback.snd (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι₁ →
       ∀ w ∈ closure (pointsMap B S hS _ ρ₁ ''
           (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))ᶜ),
-        pointsMap B S hS (pullback π₁ π₁) (pullback.fst π₁ π₁) w ∈ R →
-        pointsMap B S hS (pullback π₁ π₁) (pullback.snd π₁ π₁) w ∈ R → False)
+        pointsMap B S hS (Limits.pullback π₁ π₁) (pullback.fst π₁ π₁) w ∈ R →
+        pointsMap B S hS (Limits.pullback π₁ π₁) (pullback.snd π₁ π₁) w ∈ R → False)
     {N : Set (points B S hS X.obj)}
     (hN : N ∩ Set.range (pointsMap B S hS V ι) ⊆ Set.range (pointsMap B S hS U₁ (j ≫ ι)))
     (hNR : ∀ x ∈ N, x ∉ Set.range (pointsMap B S hS V ι) → pointsMap B S hS _ b x ∈ R)
-    {K : Set (points B S hS (pullback (j ≫ ψ) (j ≫ ψ)))} (hK : IsClosed K)
+    {K : Set (points B S hS (Limits.pullback (j ≫ ψ) (j ≫ ψ)))} (hK : IsClosed K)
     (hKΔ : Disjoint K (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ))))) :
     closure (pointsMap B S hS _ ρ '' K) ∩
         (pointsMap B S hS _ (pullback.fst π.hom π.hom) ⁻¹' N ∩
@@ -297,7 +299,7 @@ subspace on a closed set `Z ⊆ |U|`. There are a proper `b : X' ⟶ X` (a compo
 * `N` contains the closure of `f⁻¹ Z`;
 * for every closed set `K` of points of `U₁ ×_U U₁` off the diagonal, the image of `K` in
   `X' ×_Y X'` is closed among the points with both coordinates in `N`. -/
-theorem exists_isProper_offDiagonal_chart (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isProper_offDiagonal_chart (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hπ : IsProper B S hS π.hom) (hYN : IsNoetherian B S hS hZ Y.obj)
     (hV : IsAlgebraicSpace B S hS V) (hU : IsAlgebraicSpace B S hS U)
     (hU₁ : IsAlgebraicSpace B S hS U₁) (hψ : IsProper B S hS ψ) (hι : IsOpenImmersion B S hS ι)
@@ -312,10 +314,10 @@ theorem exists_isProper_offDiagonal_chart (hZ : B.Contains (⊤_ Scheme.{u}))
       N ∩ Set.range (pointsMap B S hS V ι') ⊆ Set.range (pointsMap B S hS U₁ (j ≫ ι')) ∧
       closure (pointsMap B S hS U₁ (j ≫ ι') '' (pointsMap B S hS U₁ (j ≫ ψ) ⁻¹' Zs)) ⊆ N ∧
       ∀ (π' : X' ⟶ Y), b ≫ π = π' →
-      ∀ ρ' : pullback (j ≫ ψ) (j ≫ ψ) ⟶ pullback π'.hom π'.hom,
+      ∀ ρ' : Limits.pullback (j ≫ ψ) (j ≫ ψ) ⟶ Limits.pullback π'.hom π'.hom,
         ρ' ≫ pullback.fst π'.hom π'.hom = pullback.fst (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι' →
         ρ' ≫ pullback.snd π'.hom π'.hom = pullback.snd (j ≫ ψ) (j ≫ ψ) ≫ j ≫ ι' →
-        ∀ K : Set (points B S hS (pullback (j ≫ ψ) (j ≫ ψ))), IsClosed K →
+        ∀ K : Set (points B S hS (Limits.pullback (j ≫ ψ) (j ≫ ψ))), IsClosed K →
           Disjoint K (Set.range (pointsMap B S hS U₁ (pullback.diagonal (j ≫ ψ)))) →
           closure (pointsMap B S hS _ ρ' '' K) ∩
               (pointsMap B S hS _ (pullback.fst π'.hom π'.hom) ⁻¹' N ∩
@@ -403,3 +405,4 @@ end Package
 end AlgebraicGeometry.Space
 
 end
+end Stacks

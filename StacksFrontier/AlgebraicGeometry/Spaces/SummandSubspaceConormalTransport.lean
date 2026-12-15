@@ -115,15 +115,17 @@ to that section; the packaged statement below is proved with the inverse image r
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W X' : AlgebraicSpaces B S hS} (Y Z : ClosedSubspaces B S hS W.obj)
     (XX : ClosedSubspaces B S hS X'.obj) (g : W ⟶ X')
     (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -246,3 +248,4 @@ theorem isIso_conormalMap_of_definingIdealSheafSplitting (hZY : Z.val ≤ Y.val)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

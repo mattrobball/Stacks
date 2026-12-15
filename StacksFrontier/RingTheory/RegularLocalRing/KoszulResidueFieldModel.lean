@@ -43,9 +43,10 @@ claimed.
 * [Stacks Project, Tag 0ECC](https://stacks.math.columbia.edu/tag/0ECC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -82,7 +83,7 @@ Koszul complex of a Koszul-regular generating family of the maximal ideal is K-f
 in the derived category is `A ⧸ 𝔪` placed in degree zero. -/
 theorem exists_kFlat_seqCochainComplex_iso_residueField (A : Type u) [CommRing A]
     [IsRegularLocalRing A] :
-    ∃ (r : ℕ) (x : Fin r → A), (seqCochainComplex x).KFlat ∧
+    ∃ (r : ℕ) (x : Fin r → A), CochainComplex.KFlat.{u, u} (seqCochainComplex x) ∧
       Nonempty (DerivedCategory.Q.obj (seqCochainComplex x) ≅
         (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (A ⧸ IsLocalRing.maximalIdeal A))) := by
@@ -95,3 +96,4 @@ theorem exists_kFlat_seqCochainComplex_iso_residueField (A : Type u) [CommRing A
 end Koszul
 
 end
+end Stacks

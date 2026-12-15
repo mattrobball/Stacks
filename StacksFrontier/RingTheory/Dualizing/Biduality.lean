@@ -79,9 +79,10 @@ whence `Dualizing.isIso_derivedHomothety_of_injectiveRepresentative` and
 * [Stacks Project, Tag 0A62](https://stacks.math.columbia.edu/tag/0A62)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace StacksDraft.DerivedHom
 
@@ -174,7 +175,7 @@ comparison clause of that tag and
 `StacksDraft.DerivedHom.DerivedHomData.internalCurryMor_comparison` identify both with the same
 composite of the chain-level evaluation map of [stacks 0A60]. -/
 private theorem evaluationChoice_eq_internalCurryMor
-    (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
+    (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
     [L.IsKInjective] [M.IsKInjective] :
     Classical.choose (exists_evaluationToIteratedDerivedHom (R := R))
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj M) =
@@ -505,7 +506,7 @@ exactly the statement that this chain map is a quasi-isomorphism. This is what t
 condition of [stacks 0A7B] is about: for `ω` a dualizing complex and `L = I` that chain map is
 the scalar homothety `A[0] ⟶ Hom•(I, I)`. -/
 public theorem isIso_derivedHomothety_of_quasiIso
-    (ω : DerivedCategory (ModuleCat.{u₃} R)) (L I : Model.Complex R) (hL : L.KFlat)
+    (ω : DerivedCategory (ModuleCat.{u₃} R)) (L I : Model.Complex R) (hL : (Stacks.CochainComplex.KFlat L))
     [I.IsKInjective] (f : L ⟶ I)
     (iL : DerivedCategory.Q.obj L ≅ ω) (iI : DerivedCategory.Q.obj I ≅ ω)
     (hf : DerivedCategory.Q.map f = iL.hom ≫ iI.inv)
@@ -711,3 +712,4 @@ end Dualizing
 
 
 end
+end Stacks

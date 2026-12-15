@@ -69,14 +69,14 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [QuasiCompact f] [Quas
 map `d_1^{0, q} : ℋ^q_dR(X/Y) ⟶ Ω^1_{Y/S} ⊗ ℋ^q_dR(X/Y)` of the spectral sequence of
 [Stacks, Tag 0FMM], read on `ℋ^q_dR(X/Y) ⊗ Ω^1_{Y/S}`; it is a connection by the Katz–Oda rule
 `isKatzOdaLeibniz_deRhamFirstPageFlatDifferential`. -/
-def gaussManinConnection (q : ℤ) : ModuleConnection g (deRhamCohomologySheaf f q) :=
-  katzOdaConnection (isKatzOdaLeibniz_deRhamFirstPageFlatDifferential f g hflat q)
+def gaussManinConnection (q : ℤ) : AlgebraicGeometry.Scheme.Hom.ModuleConnection g (deRhamCohomologySheaf f q) :=
+  AlgebraicGeometry.Scheme.Hom.katzOdaConnection (isKatzOdaLeibniz_deRhamFirstPageFlatDifferential f g hflat q)
 
 /-- **The de Rham complex of the Gauss–Manin connection**, `ℋ^q_dR(X/Y) ⊗ Ω^•_{Y/S}`, whose
 differential in degree `p` is `d_1^{p, q}` read on `ℋ^q_dR(X/Y) ⊗ Ω^p_{Y/S}`. -/
 def gaussManinTwistedDifferential (q : ℤ) :
-    TwistedDeRhamDifferential (gaussManinConnection f g hflat q) :=
-  katzOdaTwistedDifferential (isKatzOdaLeibniz_deRhamFirstPageFlatDifferential f g hflat q)
+    AlgebraicGeometry.Scheme.Hom.TwistedDeRhamDifferential (gaussManinConnection f g hflat q) :=
+  AlgebraicGeometry.Scheme.Hom.katzOdaTwistedDifferential (isKatzOdaLeibniz_deRhamFirstPageFlatDifferential f g hflat q)
 
 /-- **Stacks Project, Tag 0FMN.** Let `f : X ⟶ Y` be a quasi-compact, quasi-separated, smooth
 morphism of schemes over `S`, with `g : Y ⟶ S` the structure morphism of the target, and suppose
@@ -100,8 +100,8 @@ source to a future reference and is not included. -/
 Gauss–Manin connection and d_1^{•,q} its de Rham complex; the finite local freeness for proper f \
 over ℚ is deferred by the source and omitted"]
 theorem deRhamSmoothSpectralSequence_gaussManin (q : ℤ) :
-    _root_.IsBounded (deRhamSmoothSpectralSequence f g) ∧
-      SpectralSequence.AbutsTo (deRhamSmoothSpectralSequence f g)
+    IsBounded (deRhamSmoothSpectralSequence f g) ∧
+      CategoryTheory.SpectralSequence.AbutsTo (deRhamSmoothSpectralSequence f g)
         (fun n => deRhamHigherDirectImage f g n) ∧
       (∀ p : ℤ, Nonempty (((deRhamSmoothSpectralSequence f g).page 1).X (p, q) ≅
         deRhamFirstPageFlat f g p q)) ∧
@@ -109,33 +109,33 @@ theorem deRhamSmoothSpectralSequence_gaussManin (q : ℤ) :
         (deRhamSmoothFirstPageFlatIso f g hflat p q).hom ≫
           deRhamFirstPageFlatDifferential f g hflat p q ≫
             (deRhamSmoothFirstPageFlatIso f g hflat (p + 1) q).inv) ∧
-      IsKatzOdaLeibniz g (deRhamCohomologySheaf f q)
+      AlgebraicGeometry.Scheme.Hom.IsKatzOdaLeibniz g (deRhamCohomologySheaf f q)
         (fun p => deRhamFirstPageFlatDifferential f g hflat p q) ∧
       (∀ (U : (Y.Opens)ᵒᵖ) (s : (deRhamCohomologySheaf f q).val.obj U),
         (gaussManinConnection f g hflat q).d U s =
-          (formsTensorConnectionIso g (deRhamCohomologySheaf f q)).hom.val.app U
+          (AlgebraicGeometry.Scheme.Hom.formsTensorConnectionIso g (deRhamCohomologySheaf f q)).hom.val.app U
             ((deRhamFirstPageFlatDifferential f g hflat 0 q).val.app U
-              (formsTensorUnitTmul g (deRhamCohomologySheaf f q) U s))) ∧
+              (AlgebraicGeometry.Scheme.Hom.formsTensorUnitTmul g (deRhamCohomologySheaf f q) U s))) ∧
       (gaussManinConnection f g hflat q).IsIntegrable (gaussManinTwistedDifferential f g hflat q) ∧
       (gaussManinTwistedDifferential f g hflat q).IsComplex ∧
       ∀ p : ℕ, (gaussManinTwistedDifferential f g hflat q).d p =
-        (_root_.pushforward (toInverseImageBase g)).map
-            (β_ (modulesOnRing (deRhamCohomologySheaf f q)) (formsOnRing g p)).hom ≫
+        (pushforward (toInverseImageBase g)).map
+            (β_ (AlgebraicGeometry.Scheme.Hom.modulesOnRing (deRhamCohomologySheaf f q)) (AlgebraicGeometry.Scheme.Hom.formsOnRing g p)).hom ≫
           deRhamFirstPageFlatDifferential f g hflat p q ≫
-          (_root_.pushforward (toInverseImageBase g)).map
-            ((formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom ≫
-              (β_ (formsOnRing g ((p + 1 : ℕ) : ℤ))
-                (modulesOnRing (deRhamCohomologySheaf f q))).hom) :=
+          (pushforward (toInverseImageBase g)).map
+            ((AlgebraicGeometry.Scheme.Hom.formsTensorSuccIso g (deRhamCohomologySheaf f q) p).hom ≫
+              (β_ (AlgebraicGeometry.Scheme.Hom.formsOnRing g ((p + 1 : ℕ) : ℤ))
+                (AlgebraicGeometry.Scheme.Hom.modulesOnRing (deRhamCohomologySheaf f q))).hom) :=
   ⟨deRhamSmoothSpectralSequence_isBounded f g, deRhamSmoothSpectralSequence_abutsTo f g,
     fun p => ⟨deRhamSmoothFirstPageFlatIso f g hflat p q⟩,
     fun p => deRhamSmoothSpectralSequence_d_flat f g hflat p q,
     isKatzOdaLeibniz_deRhamFirstPageFlatDifferential f g hflat q,
-    katzOdaConnection_d _,
-    isIntegrable_katzOdaConnection _
+    AlgebraicGeometry.Scheme.Hom.katzOdaConnection_d _,
+    AlgebraicGeometry.Scheme.Hom.isIntegrable_katzOdaConnection _
       (fun p => deRhamFirstPageFlatDifferential_comp f g hflat p q),
-    katzOdaTwistedDifferential_isComplex _
+    AlgebraicGeometry.Scheme.Hom.katzOdaTwistedDifferential_isComplex _
       (fun p => deRhamFirstPageFlatDifferential_comp f g hflat p q),
-    katzOdaTwistedDifferential_d _⟩
+    AlgebraicGeometry.Scheme.Hom.katzOdaTwistedDifferential_d _⟩
 
 end Stacks.DeRhamSmooth
 

@@ -59,15 +59,17 @@ and no pullback square has to be exhibited by hand.
 * [Stacks Project, Tag 084N](https://stacks.math.columbia.edu/tag/084N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Equalizer
 
@@ -179,3 +181,4 @@ end Equalizer
 end AlgebraicGeometry.Space
 
 end
+end Stacks

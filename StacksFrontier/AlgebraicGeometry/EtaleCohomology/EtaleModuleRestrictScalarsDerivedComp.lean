@@ -38,26 +38,26 @@ variable {A B C : Type*} [Category* A] [Category* B] [Category* C]
 
 /-- **Transformations out of `RT ⋙ r⁺` are determined after the unit**, for an exact `r`:
 `RT ⋙ r⁺` is the right derived functor of `T ⋙ r`, with unit `r⁺` of the unit of `RT`. -/
-theorem rightDerivedFunctorPlus_comp_mapDerivedCategoryPlus_ext
+theorem _root_.Stacks.CategoryTheory.Functor.rightDerivedFunctorPlus_comp_mapDerivedCategoryPlus_ext
     {G : DerivedCategory.Plus A ⥤ DerivedCategory.Plus C}
-    (γ₁ γ₂ : T.rightDerivedFunctorPlus ⋙ r.mapDerivedCategoryPlus ⟶ G)
+    (γ₁ γ₂ : T.rightDerivedFunctorPlus ⋙ (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus r) ⟶ G)
     (h : ∀ K : HomotopyCategory.Plus A,
-      r.mapDerivedCategoryPlus.map (T.rightDerivedFunctorPlusUnith.app K) ≫
+      (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus r).map (T.rightDerivedFunctorPlusUnith.app K) ≫
           γ₁.app (DerivedCategory.Plus.Qh.obj K) =
-        r.mapDerivedCategoryPlus.map (T.rightDerivedFunctorPlusUnith.app K) ≫
+        (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus r).map (T.rightDerivedFunctorPlusUnith.app K) ≫
           γ₂.app (DerivedCategory.Plus.Qh.obj K)) :
     γ₁ = γ₂ := by
-  let τ : (T ⋙ r).rightDerivedFunctorPlus ≅ T.rightDerivedFunctorPlus ⋙ r.mapDerivedCategoryPlus :=
-    rightDerivedFunctorPlusCompIsoOfRightAcyclic T r (fun _ _ => rightAcyclic_of_exact _ _) ≪≫
-      isoWhiskerLeft _ (rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r)
+  let τ : (T ⋙ r).rightDerivedFunctorPlus ≅ T.rightDerivedFunctorPlus ⋙ (Stacks.CategoryTheory.Functor.mapDerivedCategoryPlus r) :=
+    Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic T r (fun _ _ => Stacks.CategoryTheory.Functor.rightAcyclic_of_exact _ _) ≪≫
+      isoWhiskerLeft _ (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r)
   suffices hτ : τ.hom ≫ γ₁ = τ.hom ≫ γ₂ by simpa using hτ
   refine rightDerived_ext (T ⋙ r).rightDerivedFunctorPlus (T ⋙ r).rightDerivedFunctorPlusUnith
     (HomotopyCategory.Plus.quasiIso A) G _ _ ?_
   refine NatTrans.ext (funext fun K => ?_)
   have hu := Stacks.EtaleCohomology.unit_comp_compExact_app T r K
   have hτ : τ.hom.app (DerivedCategory.Plus.Qh.obj K) =
-      (rightDerivedFunctorPlusComp T r).app (DerivedCategory.Plus.Qh.obj K) ≫
-        (rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
+      (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusComp T r).app (DerivedCategory.Plus.Qh.obj K) ≫
+        (Stacks.CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus r).hom.app
           (T.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) := rfl
   simp only [NatTrans.comp_app, whiskerLeft_app, hτ, Category.assoc]
   rw [reassoc_of% hu, reassoc_of% hu]
@@ -89,51 +89,51 @@ theorem restrictScalars_Qh_map_mapH_compIso_inv_app :
 /-- The coherence isomorphism of a composite of direct images, on the derived category, commutes
 with the factorization of the derived action of `res_ρ`. -/
 theorem restrictScalars_mapDerivedCategoryPlusFactorsh_compIso :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map (DerivedCategory.Plus.Qh.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map (DerivedCategory.Plus.Qh.map
         ((Functor.mapHomotopyCategoryPlusCompIso
         (etaleModuleDirectImageComp.{u, 0} Λ' f g fg hfg)).inv.app K)) ≫
-        (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
             ((etaleModuleDirectImage.{u, 0} Λ' g).mapHomotopyCategoryPlus.obj
             ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)) =
-      (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
           ((etaleModuleDirectImage.{u, 0} Λ' fg).mapHomotopyCategoryPlus.obj K) ≫
         DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
             (etaleModuleDirectImageComp.{u, 0} Λ f g fg hfg)).inv.app
             ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K)) :=
-  ((etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.naturality
+  ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.naturality
       ((Functor.mapHomotopyCategoryPlusCompIso
       (etaleModuleDirectImageComp.{u, 0} Λ' f g fg hfg)).inv.app K)).trans
     (congrArg (_ ≫ ·) (restrictScalars_Qh_map_mapH_compIso_inv_app ρ f g fg hfg K))
 
 /-- `res_ρ` of the composition comparison of `Λ'`-coefficients after the unit. -/
 theorem restrictScalars_map_unit_comp_derivedDirectImageComp :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
         ((etaleModuleDirectImage.{u, 0} Λ' fg).rightDerivedFunctorPlusUnith.app K) ≫
-        (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
             ((etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).hom.app
             (DerivedCategory.Plus.Qh.obj K)) =
-      (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map (DerivedCategory.Plus.Qh.map
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map (DerivedCategory.Plus.Qh.map
           ((Functor.mapHomotopyCategoryPlusCompIso
           (etaleModuleDirectImageComp.{u, 0} Λ' f g fg hfg)).inv.app K)) ≫
-        (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
             ((etaleModuleDirectImage.{u, 0} Λ' g).rightDerivedFunctorPlusUnith.app
             ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)) ≫
-        (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
           ((etaleModuleDirectImage.{u, 0} Λ' g).rightDerivedFunctorPlus.map
               ((etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlusUnith.app K)) :=
-  ((etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map_comp _ _).symm.trans ((congrArg
-      (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
-    (Functor.unit_comp_rightDerivedFunctorPlusCompIsoOfIso_hom_app _ _ _ _ K)).trans
-      (((etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map_comp _ _).trans
-        (congrArg (_ ≫ ·) ((etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map_comp _ _))))
+  ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map_comp _ _).symm.trans ((congrArg
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
+    (CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusCompIsoOfIso_hom_app _ _ _ _ K)).trans
+      (((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map_comp _ _).trans
+        (congrArg (_ ≫ ·) ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map_comp _ _))))
 
 /-- `Rg_*` of the restriction comparison for `f` after the unit of `Rf_*`. -/
 theorem derivedDirectImage_map_restrictScalars_directImage_unit :
     (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
-        ((etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlusFactorsh.inv.app
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Y)).inv.app
         ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)) ≫
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
-          ((etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlus.map
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Y)).map
               ((etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlusUnith.app K)) ≫
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
             ((etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app
@@ -143,7 +143,7 @@ theorem derivedDirectImage_map_restrictScalars_directImage_unit :
           ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K)) ≫
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
           ((etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlus.map
-              ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K)) := by
+              ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K)) := by
   refine (congrArg (_ ≫ ·)
       ((etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map_comp _ _).symm).trans ?_
   refine ((etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map_comp _ _).symm.trans ?_
@@ -155,14 +155,14 @@ theorem derivedDirectImage_map_restrictScalars_directImage_unit :
 /-- The composite `res_ρ ∘ R(f ≫ g)_* ≅ R(f ≫ g)_* ∘ res_ρ ≅ Rg_* ∘ Rf_* ∘ res_ρ` after the
 unit of `R(f ≫ g)_*`. -/
 theorem restrictScalars_derivedDirectImageComp_unit_right :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
         ((etaleModuleDirectImage.{u, 0} Λ' fg).rightDerivedFunctorPlusUnith.app K) ≫
         (etaleModuleDerivedDirectImageRestrictScalars ρ fg).hom.app
             (DerivedCategory.Plus.Qh.obj K) ≫
             (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).hom.app
-            ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlus.obj
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ X)).obj
             (DerivedCategory.Plus.Qh.obj K)) =
-            (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+            (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
             ((etaleModuleDirectImage.{u, 0} Λ' fg).mapHomotopyCategoryPlus.obj K) ≫
             DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
             (etaleModuleDirectImageComp.{u, 0} Λ f g fg hfg)).inv.app
@@ -175,24 +175,24 @@ theorem restrictScalars_derivedDirectImageComp_unit_right :
             ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K)) ≫
             (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
             ((etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlus.map
-            ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K)) := by
-  let a := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+            ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K)) := by
+  let a := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
       ((etaleModuleDirectImage.{u, 0} Λ' fg).rightDerivedFunctorPlusUnith.app K)
   let t := (etaleModuleDerivedDirectImageRestrictScalars ρ fg).hom.app
       (DerivedCategory.Plus.Qh.obj K)
   let e := (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).hom.app
-      ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj K))
-  let F := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ X)).obj (DerivedCategory.Plus.Qh.obj K))
+  let F := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
       ((etaleModuleDirectImage.{u, 0} Λ' fg).mapHomotopyCategoryPlus.obj K)
   let v := (etaleModuleDirectImage.{u, 0} Λ fg).rightDerivedFunctorPlusUnith.app
       ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K)
   let w := (etaleModuleDirectImage.{u, 0} Λ fg).rightDerivedFunctorPlus.map
-      ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K)
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K)
   let e2 := (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).hom.app
       (DerivedCategory.Plus.Qh.obj ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K))
   let z := (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
     ((etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlus.map
-        ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K))
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K))
   let c := DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
       (etaleModuleDirectImageComp.{u, 0} Λ f g fg hfg)).inv.app
       ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K))
@@ -204,9 +204,9 @@ theorem restrictScalars_derivedDirectImageComp_unit_right :
       ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K))
   have h1 : a ≫ t = F ≫ v ≫ w := restrictScalars_directImage_unit ρ fg K
   have h2 : w ≫ e = e2 ≫ z := (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).hom.naturality
-      ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K)
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K)
   have h3 : v ≫ e2 = c ≫ ug ≫ uf :=
-    Functor.unit_comp_rightDerivedFunctorPlusCompIsoOfIso_hom_app _ _ _ _ _
+    CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusCompIsoOfIso_hom_app _ _ _ _ _
   change a ≫ t ≫ e = F ≫ c ≫ ug ≫ uf ≫ z
   erw [reassoc_of% h1, Category.assoc, h2, ← Category.assoc v e2 z, h3,
     Category.assoc, Category.assoc]
@@ -215,19 +215,19 @@ theorem restrictScalars_derivedDirectImageComp_unit_right :
 /-- The restriction comparison for `g` after the unit of `Rg_*` at `f_* K`, with the unit of
 `Rg_*` read at `f_*(res_ρ K)`. -/
 theorem restrictScalars_directImage_unit_directImage :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
         ((etaleModuleDirectImage.{u, 0} Λ' g).rightDerivedFunctorPlusUnith.app
         ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)) ≫
         (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app (DerivedCategory.Plus.Qh.obj
             ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)) =
-      (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
           ((etaleModuleDirectImage.{u, 0} Λ' g).mapHomotopyCategoryPlus.obj
           ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)) ≫
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlusUnith.app
             ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj
             ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K)) ≫
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
-            ((etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlusFactorsh.inv.app
+            ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Y)).inv.app
             ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)) :=
   restrictScalars_directImage_unit ρ g
       ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K)
@@ -235,9 +235,9 @@ theorem restrictScalars_directImage_unit_directImage :
 /-- The composite `res_ρ ∘ R(f ≫ g)_* ≅ res_ρ ∘ Rg_* ∘ Rf_* ≅ Rg_* ∘ res_ρ ∘ Rf_*
 ≅ Rg_* ∘ Rf_* ∘ res_ρ` after the unit of `R(f ≫ g)_*`. -/
 theorem restrictScalars_derivedDirectImageComp_unit_left :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
         ((etaleModuleDirectImage.{u, 0} Λ' fg).rightDerivedFunctorPlusUnith.app K) ≫
-        (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
             ((etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).hom.app
             (DerivedCategory.Plus.Qh.obj K)) ≫
         (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app
@@ -246,7 +246,7 @@ theorem restrictScalars_derivedDirectImageComp_unit_left :
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
             ((etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app
             (DerivedCategory.Plus.Qh.obj K)) =
-            (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+            (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
             ((etaleModuleDirectImage.{u, 0} Λ' fg).mapHomotopyCategoryPlus.obj K) ≫
             DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
             (etaleModuleDirectImageComp.{u, 0} Λ f g fg hfg)).inv.app
@@ -259,10 +259,10 @@ theorem restrictScalars_derivedDirectImageComp_unit_left :
             ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K)) ≫
             (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
             ((etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlus.map
-            ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K)) := by
-  let a := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+            ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K)) := by
+  let a := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
       ((etaleModuleDirectImage.{u, 0} Λ' fg).rightDerivedFunctorPlusUnith.app K)
-  let b := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+  let b := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
       ((etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).hom.app
       (DerivedCategory.Plus.Qh.obj K))
   let t := (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app
@@ -270,30 +270,30 @@ theorem restrictScalars_derivedDirectImageComp_unit_left :
       (DerivedCategory.Plus.Qh.obj K))
   let y := (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
       ((etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app (DerivedCategory.Plus.Qh.obj K))
-  let p := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map (DerivedCategory.Plus.Qh.map
+  let p := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map (DerivedCategory.Plus.Qh.map
       ((Functor.mapHomotopyCategoryPlusCompIso
       (etaleModuleDirectImageComp.{u, 0} Λ' f g fg hfg)).inv.app K))
-  let q := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+  let q := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
       ((etaleModuleDirectImage.{u, 0} Λ' g).rightDerivedFunctorPlusUnith.app
       ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K))
-  let m := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+  let m := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
     ((etaleModuleDirectImage.{u, 0} Λ' g).rightDerivedFunctorPlus.map
         ((etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlusUnith.app K))
   let s₀ := (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app (DerivedCategory.Plus.Qh.obj
       ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K))
   let n := (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
-    ((etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlus.map
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Y)).map
         ((etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlusUnith.app K))
-  let F' := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+  let F' := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
       ((etaleModuleDirectImage.{u, 0} Λ' g).mapHomotopyCategoryPlus.obj
       ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K))
   let ug' := (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlusUnith.app
       ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj
       ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K))
   let j := (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
-      ((etaleModuleRestrictScalars ρ Y).mapDerivedCategoryPlusFactorsh.inv.app
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Y)).inv.app
       ((etaleModuleDirectImage.{u, 0} Λ' f).mapHomotopyCategoryPlus.obj K))
-  let F := (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlusFactorsh.hom.app
+  let F := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ Z)).hom.app
       ((etaleModuleDirectImage.{u, 0} Λ' fg).mapHomotopyCategoryPlus.obj K)
   let c := DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso
       (etaleModuleDirectImageComp.{u, 0} Λ f g fg hfg)).inv.app
@@ -303,7 +303,7 @@ theorem restrictScalars_derivedDirectImageComp_unit_left :
       ((etaleModuleRestrictScalars ρ X).mapHomotopyCategoryPlus.obj K))
   let z := (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
     ((etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlus.map
-        ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlusFactorsh.inv.app K))
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleRestrictScalars ρ X)).inv.app K))
   have hab : a ≫ b = p ≫ q ≫ m :=
     restrictScalars_map_unit_comp_derivedDirectImageComp ρ f g fg hfg K
   have hmt : m ≫ t = s₀ ≫ n := (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.naturality
@@ -319,9 +319,9 @@ theorem restrictScalars_derivedDirectImageComp_unit_left :
 /-- **The restriction comparison is compatible with the composition of derived direct images**,
 after the unit of `R(f ≫ g)_*`. -/
 theorem restrictScalars_derivedDirectImageComp_unit :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
         ((etaleModuleDirectImage.{u, 0} Λ' fg).rightDerivedFunctorPlusUnith.app K) ≫
-        (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
             ((etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).hom.app
             (DerivedCategory.Plus.Qh.obj K)) ≫
         (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app
@@ -330,12 +330,12 @@ theorem restrictScalars_derivedDirectImageComp_unit :
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
             ((etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app
             (DerivedCategory.Plus.Qh.obj K)) =
-      (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
           ((etaleModuleDirectImage.{u, 0} Λ' fg).rightDerivedFunctorPlusUnith.app K) ≫
         (etaleModuleDerivedDirectImageRestrictScalars ρ fg).hom.app
             (DerivedCategory.Plus.Qh.obj K) ≫
             (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).hom.app
-            ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlus.obj
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ X)).obj
             (DerivedCategory.Plus.Qh.obj K)) :=
   (restrictScalars_derivedDirectImageComp_unit_left ρ f g fg hfg K).trans
     (restrictScalars_derivedDirectImageComp_unit_right ρ f g fg hfg K).symm
@@ -345,7 +345,7 @@ for `M` in `D⁺(X_étale, Λ')`, the two identifications of `res_ρ R(f ≫ g)_
 `Rg_* Rf_* res_ρ M` agree. -/
 theorem restrictScalars_derivedDirectImageComp (M : DerivedCategory.Plus
     (EtaleModules.{u, 0} Λ' X)) :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
         ((etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).hom.app M) ≫
         (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app
             ((etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlus.obj M) ≫
@@ -353,17 +353,17 @@ theorem restrictScalars_derivedDirectImageComp (M : DerivedCategory.Plus
             ((etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app M) =
       (etaleModuleDerivedDirectImageRestrictScalars ρ fg).hom.app M ≫
           (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).hom.app
-          ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlus.obj M) := by
-  have h := Functor.rightDerivedFunctorPlus_comp_mapDerivedCategoryPlus_ext
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ X)).obj M) := by
+  have h := CategoryTheory.Functor.rightDerivedFunctorPlus_comp_mapDerivedCategoryPlus_ext
       (etaleModuleDirectImage.{u, 0} Λ' fg) (etaleModuleRestrictScalars ρ Z)
     (Functor.whiskerRight (etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).hom
-        (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus ≫ (Functor.associator _ _ _).hom ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)) ≫ (Functor.associator _ _ _).hom ≫
       Functor.whiskerLeft (etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlus
           (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom ≫ (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight (etaleModuleDerivedDirectImageRestrictScalars ρ f).hom
           (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus)
     ((etaleModuleDerivedDirectImageRestrictScalars ρ fg).hom ≫ Functor.whiskerLeft
-        (etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlus
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ X))
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).hom ≫
         (Functor.associator _ _ _).inv)
     (fun K => by
@@ -379,7 +379,7 @@ theorem restrictScalars_derivedDirectImageComp (M : DerivedCategory.Plus
 images, for the inverse of the composition isomorphisms. -/
 theorem restrictScalars_derivedDirectImageComp_inv
     (M : DerivedCategory.Plus (EtaleModules.{u, 0} Λ' X)) :
-    (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
         ((etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).inv.app M) ≫
             (etaleModuleDerivedDirectImageRestrictScalars ρ fg).hom.app M =
       (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app
@@ -387,15 +387,15 @@ theorem restrictScalars_derivedDirectImageComp_inv
         (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
             ((etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app M) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).inv.app
-          ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlus.obj M) := by
-  have h' : (etaleModuleRestrictScalars ρ Z).mapDerivedCategoryPlus.map
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ X)).obj M) := by
+  have h' : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ Z)).map
       ((etaleModuleDerivedDirectImageComp.{u, 0} Λ' f g fg hfg).hom.app M) ≫
       (etaleModuleDerivedDirectImageRestrictScalars ρ g).hom.app
           ((etaleModuleDirectImage.{u, 0} Λ' f).rightDerivedFunctorPlus.obj M) ≫
       (etaleModuleDirectImage.{u, 0} Λ g).rightDerivedFunctorPlus.map
           ((etaleModuleDerivedDirectImageRestrictScalars ρ f).hom.app M) ≫
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g fg hfg).inv.app
-        ((etaleModuleRestrictScalars ρ X).mapDerivedCategoryPlus.obj M) =
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ X)).obj M) =
             (etaleModuleDerivedDirectImageRestrictScalars ρ fg).hom.app M := by
     rw [reassoc_of% restrictScalars_derivedDirectImageComp ρ f g fg hfg M, Iso.hom_inv_id_app,
       Category.comp_id]

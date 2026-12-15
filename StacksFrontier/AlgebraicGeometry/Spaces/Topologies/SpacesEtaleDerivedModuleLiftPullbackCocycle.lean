@@ -28,6 +28,7 @@ sites no global `HasDerivedCategory` instance applies, and the standard model is
 local instance.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules_2
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
@@ -38,11 +39,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on the small étale sites; at low
 -- priority the standard model chooses nothing where a global one exists.
@@ -52,11 +54,11 @@ attribute [local instance 5000] Space.SmallEtale.instHasSheafify
 attribute [local instance] Space.etaleModulePullback_additive
   Space.preservesFiniteLimits_etaleModulePullback Space.preservesFiniteColimits_etaleModulePullback
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : Y ⟶ X) (g : Z ⟶ Y)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) {X Y Z : T.Spaces} (f : Y ⟶ X) (g : Z ⟶ Y)
 
 open Space.SimplicialSpacesEtaleSite Stacks.Cohomology.DerivedPullbackOfToposHom
 
-open AlgebraicGeometry.Space renaming
+open _root_.Stacks.AlgebraicGeometry.Space renaming
   preservesFiniteLimits_spacesEtaleRingedToposHom_pullbackModules_spacesEtaleModulePullbackFlatExact
   → preservesFiniteLimits_pullbackModules_of_isFlat
 
@@ -185,3 +187,4 @@ theorem smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso_comp
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

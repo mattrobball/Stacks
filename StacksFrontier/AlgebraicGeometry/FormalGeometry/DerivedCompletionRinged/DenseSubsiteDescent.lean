@@ -56,15 +56,17 @@ spellings so that the two do not have to be mixed inside one statement.
 * [Stacks Project, Tag 00X6](https://stacks.math.columbia.edu/tag/00X6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.Localization
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -74,7 +76,7 @@ variable (A Z : RingedSite.{u, u, u}) (v : A.C ⥤ Z.C) [v.IsDenseSubsite A.J Z.
 
 /-- The underlying functor of a dense subsite inclusion is a morphism of sites: its inverse image
 is the inverse of an equivalence of topoi, hence exact. -/
-theorem isMorphismOfSites_of_isDenseSubsite : v.IsMorphismOfSites A.J Z.J :=
+theorem isMorphismOfSites_of_isDenseSubsite : (CategoryTheory.Functor.IsMorphismOfSites v A.J Z.J) :=
   (IsMorphismOfSites.ofIsDenseSubsite.{u} v).toSmallIsMorphismOfSites
 
 /-- **Restriction to a dense subsite, as a morphism of ringed sites.** The underlying functor is
@@ -407,3 +409,4 @@ theorem isDerivedCompleteAtSection_of_derivedPushforward_iso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

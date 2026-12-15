@@ -28,22 +28,24 @@ property of Stacks 0GHG.
 * [Stacks Project, Tag 0GHG](https://stacks.math.columbia.edu/tag/0GHG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The sheaf property of the contraction functor for a jointly surjective étale family**
 (Stacks 0GHG), for any family, not only a chosen covering family of the site: such a family
 generates the same sieve as a chosen one. -/
 theorem existsUnique_mapTriple_eq_of_etale (c : ContractionSituation B S hS)
     {X : LocallyNoetherianOver B S hS} {α : Type u} (Y : α → LocallyNoetherianOver B S hS)
-    (f : ∀ a, Y a ⟶ X) (het : ∀ a, Etale ((LocallyNoetherianOver.toScheme B S hS).map (f a)))
+    (f : ∀ a, Y a ⟶ X) (het : ∀ a, AlgebraicGeometry.Etale ((LocallyNoetherianOver.toScheme B S hS).map (f a)))
     (hsurj : ∀ x : (LocallyNoetherianOver.toScheme B S hS).obj X,
       ∃ a, x ∈ Set.range ((LocallyNoetherianOver.toScheme B S hS).map (f a)).base)
     (t : ∀ a, Triple c (Y a).obj)
@@ -52,9 +54,9 @@ theorem existsUnique_mapTriple_eq_of_etale (c : ContractionSituation B S hS)
     ∃! s : Triple c X.obj, ∀ a, mapTriple c (f a).hom s = t a := by
   let E : PreZeroHypercover.{u + 1} X := ⟨ULift.{u + 1} α, fun a => Y a.down, fun a => f a.down⟩
   have hE : (E.map (LocallyNoetherianOver.toSchemes B S hS ⋙ B.inclusion)).presieve₀ ∈
-      Scheme.etalePrecoverage
+      AlgebraicGeometry.Scheme.etalePrecoverage
         (B.inclusion.obj ((LocallyNoetherianOver.toSchemes B S hS).obj X)) := by
-    refine (Scheme.presieve₀_mem_precoverage_iff _).2 ⟨fun x => ?_, fun a => het a.down⟩
+    refine (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).2 ⟨fun x => ?_, fun a => het a.down⟩
     obtain ⟨a, hx⟩ := hsurj x
     exact ⟨⟨a⟩, hx⟩
   obtain ⟨E', hE', hgen⟩ := LocallyNoetherianOver.exists_isEtaleCovering_generate_eq B S hS E hE
@@ -70,38 +72,38 @@ theorem existsUnique_mapTriple_eq_of_etale (c : ContractionSituation B S hS)
 
 /-- The second projection of a fibre product along an étale morphism is étale. -/
 theorem etale_pullback_snd {V Vi Vj : BigFppfOver B S hS} (f : Vi ⟶ V) (g : Vj ⟶ V)
-    (hf : Etale ((BigFppfOver.toScheme B S hS).map f)) :
-    Etale ((BigFppfOver.toScheme B S hS).map (pullback.snd f g)) :=
+    (hf : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.snd f g)) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     ((IsPullback.of_hasPullback f g).map (BigFppfOver.toScheme B S hS)) hf
 
 /-- A fibre product of affine objects over an affine object is affine. -/
 theorem isAffine_pullback {V Vi Vj : BigFppfOver B S hS} (f : Vi ⟶ V) (g : Vj ⟶ V)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Vi)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Vj)] :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback f g)) :=
-  IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) f g).hom
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vi)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vj)] :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback f g)) :=
+  AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) f g).hom
 
 /-- A fibre product along an étale morphism, with locally Noetherian first factor, is locally
 Noetherian (the first projection is a base change of the étale morphism). -/
 theorem isLocallyNoetherian_pullback_of_etale_right {V Vi Vj : BigFppfOver B S hS} (f : Vi ⟶ V)
-    (g : Vj ⟶ V) (hg : Etale ((BigFppfOver.toScheme B S hS).map g))
-    (hi : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Vi)) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (pullback f g)) := by
+    (g : Vj ⟶ V) (hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g))
+    (hi : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Vi)) :
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (Limits.pullback f g)) := by
   have hsq : IsPullback ((BigFppfOver.toScheme B S hS).map (pullback.snd f g))
       ((BigFppfOver.toScheme B S hS).map (pullback.fst f g))
       ((BigFppfOver.toScheme B S hS).map g) ((BigFppfOver.toScheme B S hS).map f) :=
     ((IsPullback.of_hasPullback f g).map _).flip
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (pullback.fst f g)) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (pullback.fst f g)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  exact LocallyOfFiniteType.isLocallyNoetherian
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
     ((BigFppfOver.toScheme B S hS).map (pullback.fst f g))
 
 /-- The first projection of a fibre product along an étale morphism is étale. -/
 theorem etale_pullback_fst {V Vi Vj : BigFppfOver B S hS} (f : Vi ⟶ V) (g : Vj ⟶ V)
-    (hg : Etale ((BigFppfOver.toScheme B S hS).map g)) :
-    Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst f g)) :=
+    (hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (pullback.fst f g)) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     ((IsPullback.of_hasPullback f g).map (BigFppfOver.toScheme B S hS)).flip hg
 
@@ -112,7 +114,7 @@ theorem exists_pullback_point {X Y Z : BigFppfOver B S hS} (f : X ⟶ Z) (g : Y 
       ((BigFppfOver.toScheme B S hS).map g).base y) :
     ∃ z, ((BigFppfOver.toScheme B S hS).map (pullback.fst f g)).base z = x ∧
       ((BigFppfOver.toScheme B S hS).map (pullback.snd f g)).base z = y := by
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback x y h
+  obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y h
   refine ⟨((PreservesPullback.iso (BigFppfOver.toScheme B S hS) f g).inv).base z, ?_, ?_⟩
   · rw [← hz₁, ← PreservesPullback.iso_inv_fst (BigFppfOver.toScheme B S hS) f g]
     rfl
@@ -133,9 +135,9 @@ structure LocalLift (ξ : Triple c κ.pt.obj) (i : I) where
   /-- Its structure morphism to the stage. -/
   e : E ⟶ D.obj i
   /-- The structure morphism is étale. -/
-  etale : Etale ((BigFppfOver.toScheme B S hS).map e.hom)
+  etale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map e.hom)
   /-- The neighbourhood is affine. -/
-  affine : IsAffine ((BigFppfOver.toScheme B S hS).obj E.obj)
+  affine : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E.obj)
   /-- The local element. -/
   y : Triple c E.obj
   /-- Its restriction to `E ×_{V_i} V` is the restriction of `ξ`. -/
@@ -146,22 +148,22 @@ variable {c κ}
 
 /-- The base change of a local lift to a later stage. -/
 noncomputable def LocalLift.baseChange {ξ : Triple c κ.pt.obj} {i j : I} (L : LocalLift c κ ξ i)
-    (f : j ⟶ i) (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) :
+    (f : j ⟶ i) (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) :
     LocalLift c κ ξ j where
   E := LocallyNoetherianOver.overlap B S hS L.e (D.map f) L.etale
   e := LocallyNoetherianOver.overlapSnd B S hS L.e (D.map f) L.etale
   etale := etale_pullback_snd L.e.hom (D.map f).hom L.etale
   affine := by
     have := L.affine
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) := hD i
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD j
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i).obj) := hD i
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD j
     exact isAffine_pullback L.e.hom (D.map f).hom
   y := mapTriple c (pullback.fst L.e.hom (D.map f).hom) L.y
   agree := by
     have hw : (κ.π.app j).hom ≫ (D.map f).hom = (κ.π.app i).hom :=
       congrArg (fun k => k.hom) (κ.w f)
-    let m : pullback (pullback.snd L.e.hom (D.map f).hom) (κ.π.app j).hom ⟶
-        pullback L.e.hom (κ.π.app i).hom :=
+    let m : Limits.pullback (pullback.snd L.e.hom (D.map f).hom) (κ.π.app j).hom ⟶
+        Limits.pullback L.e.hom (κ.π.app i).hom :=
       pullback.lift (pullback.fst _ _ ≫ pullback.fst _ _) (pullback.snd _ _) (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
           Category.assoc, hw])
@@ -179,14 +181,14 @@ noncomputable def LocalLift.baseChange {ξ : Triple c κ.pt.obj} {i j : I} (L : 
 /-- The base change of a local lift covers the same points of the limit. -/
 theorem LocalLift.range_subset_baseChange {ξ : Triple c κ.pt.obj} {i j : I}
     (L : LocalLift c κ ξ i) (f : j ⟶ i)
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) :
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) :
     Set.range ((BigFppfOver.toScheme B S hS).map (pullback.snd L.e.hom (κ.π.app i).hom)).base ⊆
       Set.range ((BigFppfOver.toScheme B S hS).map
         (pullback.snd (L.baseChange f hD).e.hom (κ.π.app j).hom)).base := by
   have hw : (κ.π.app j).hom ≫ (D.map f).hom = (κ.π.app i).hom :=
     congrArg (fun k => k.hom) (κ.w f)
-  let m : pullback L.e.hom (κ.π.app i).hom ⟶
-      pullback (pullback.snd L.e.hom (D.map f).hom) (κ.π.app j).hom :=
+  let m : Limits.pullback L.e.hom (κ.π.app i).hom ⟶
+      Limits.pullback (pullback.snd L.e.hom (D.map f).hom) (κ.π.app j).hom :=
     pullback.lift (pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ (κ.π.app j).hom) (by
       rw [Category.assoc, hw, pullback.condition])) (pullback.snd _ _) (pullback.lift_snd _ _ _)
   change _ ⊆ Set.range ((BigFppfOver.toScheme B S hS).map
@@ -203,8 +205,8 @@ theorem LocalLift.range_subset_baseChange {ξ : Triple c κ.pt.obj} {i j : I}
 section Overlap
 
 variable [IsCofiltered I] (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-  (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
+  (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+  (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
 
 include hκ hD hpt in
 /-- **Two local lifts at a stage agree on their overlap at a later stage**: both restrict to `ξ`
@@ -216,38 +218,38 @@ theorem LocalLift.exists_agree {ξ : Triple c κ.pt.obj} {k : I} (L₁ L₂ : Lo
         mapTriple c a₁.hom L₁.y = mapTriple c a₂.hom L₂.y := by
   have := L₁.affine
   have := L₂.affine
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj k).obj) := hD k
-  let O := pullback L₁.e.hom L₂.e.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj k).obj) := hD k
+  let O := Limits.pullback L₁.e.hom L₂.e.hom
   let n₀ : O ⟶ (D.obj k).obj := pullback.fst L₁.e.hom L₂.e.hom ≫ L₁.e.hom
-  have hn₀ : Etale ((BigFppfOver.toScheme B S hS).map n₀) := by
+  have hn₀ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map n₀) := by
     have := etale_pullback_fst L₁.e.hom L₂.e.hom L₂.etale
     have := L₁.etale
     rw [Functor.map_comp]
     infer_instance
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj O) := isAffine_pullback _ _
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj O) := isAffine_pullback _ _
   let E := D ⋙ ObjectProperty.ι _
   let D' : Over k ⥤ LocallyNoetherianOver B S hS :=
-    ObjectProperty.lift _ (overBaseChangeDiagram E k n₀) fun h =>
+    ObjectProperty.lift _ (CategoryTheory.Limits.overBaseChangeDiagram E k n₀) fun h =>
       isLocallyNoetherian_pullback_of_etale_right _ n₀ hn₀ (D.obj h.left).property
   let P : LocallyNoetherianOver B S hS :=
-    ⟨pullback (κ.π.app k).hom n₀,
+    ⟨Limits.pullback (κ.π.app k).hom n₀,
       isLocallyNoetherian_pullback_of_etale_right _ n₀ hn₀ κ.pt.property⟩
   let κ' : Cone D' :=
     { pt := P
       π :=
         { app := fun h => ObjectProperty.homMk
-            ((overBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) k n₀).π.app h)
+            ((CategoryTheory.Limits.overBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) k n₀).π.app h)
           naturality := fun h h' φ => ObjectProperty.hom_ext _
-            ((overBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) k n₀).π.naturality φ) } }
+            ((CategoryTheory.Limits.overBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) k n₀).π.naturality φ) } }
   have hκ' : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ') :=
-    isLimitMapOverBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) k n₀
+    CategoryTheory.Limits.isLimitMapOverBaseChangeCone E ((ObjectProperty.ι _).mapCone κ) k n₀
       (BigFppfOver.toScheme B S hS) hκ
-  have hD' : ∀ h, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D'.obj h)) := fun h => by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj h.left).obj) := hD h.left
+  have hD' : ∀ h, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D'.obj h)) := fun h => by
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj h.left).obj) := hD h.left
     exact isAffine_pullback (D.map h.hom).hom n₀
-  have hpt' : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ'.pt) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := hpt
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hpt' : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ'.pt) := by
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := hpt
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (((Functor.const I).obj κ.pt).obj k).obj) := hpt
     exact isAffine_pullback (κ.π.app k).hom n₀
   let h₀ : Over k := Over.mk (𝟙 k)
@@ -286,7 +288,7 @@ theorem LocalLift.exists_agree {ξ : Triple c κ.pt.obj} {k : I} (L₁ L₂ : Lo
   have hcond : b.hom ≫ (D.map j'.hom).hom = pullback.lift a₁.hom a₂.hom hab ≫ n₀ := by
     rw [pullback.lift_fst_assoc]
     exact h₁'.symm
-  let hY : Y.obj ⟶ pullback (D.map j'.hom).hom n₀ :=
+  let hY : Y.obj ⟶ Limits.pullback (D.map j'.hom).hom n₀ :=
     pullback.lift b.hom (pullback.lift a₁.hom a₂.hom hab) hcond
   calc mapTriple c a₁.hom L₁.y
       = mapTriple c (hY ≫ pullback.snd (D.map j'.hom).hom n₀ ≫
@@ -312,7 +314,7 @@ theorem exists_stage_of_localLift (ξ : Triple c κ.pt.obj)
     ∃ (i : I) (y : Triple c (D.obj i).obj), mapTriple c (κ.π.app i).hom y = ξ := by
   classical
   choose i₀ L₀ hL₀ using H
-  have : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt) := hpt
+  have : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt) := hpt
   have hopen : ∀ v, IsOpen (Set.range ((BigFppfOver.toScheme B S hS).map
       (pullback.snd (L₀ v).e.hom (κ.π.app (i₀ v)).hom)).base) := fun v => by
     have := etale_pullback_snd (L₀ v).e.hom (κ.π.app (i₀ v)).hom (L₀ v).etale
@@ -331,9 +333,9 @@ theorem exists_stage_of_localLift (ξ : Triple c κ.pt.obj)
     exact ⟨⟨v, hv⟩, (L₀ v).range_subset_baseChange (φ ⟨v, hv⟩) hD hxv⟩
   -- the images of the neighbourhoods cover a later stage
   let X := D ⋙ LocallyNoetherianOver.toScheme B S hS
-  have : ∀ i, IsAffine (X.obj i) := hD
-  have : IsLocallyNoetherian (X.obj k) := (D.obj k).property
-  have : IsNoetherian (X.obj k) := {}
+  have : ∀ i, AlgebraicGeometry.IsAffine (X.obj i) := hD
+  have : AlgebraicGeometry.IsLocallyNoetherian (X.obj k) := (D.obj k).property
+  have : AlgebraicGeometry.IsNoetherian (X.obj k) := {}
   have hUo : IsOpen (⋃ v : t, Set.range ((BigFppfOver.toScheme B S hS).map (L₁ v).e.hom).base) :=
     isOpen_iUnion fun v => by
       have := (L₁ v).etale
@@ -354,7 +356,7 @@ theorem exists_stage_of_localLift (ξ : Triple c κ.pt.obj)
       (pullback.fst (L₁ v).e.hom (κ.π.app k).hom)).base p, ?_⟩
     rw [← hp]
     exact congrArg (fun φ => φ.base p) e
-  obtain ⟨j₁, g₁, hg₁⟩ := exists_map_preimage_eq_map_preimage X
+  obtain ⟨j₁, g₁, hg₁⟩ := AlgebraicGeometry.exists_map_preimage_eq_map_preimage X
     ((LocallyNoetherianOver.toScheme B S hS).mapCone κ) hκ (i := k) (U := Uk) (V := ⊤)
     (TopologicalSpace.NoetherianSpace.isCompact _)
     (TopologicalSpace.NoetherianSpace.isCompact _) hpre
@@ -375,7 +377,7 @@ theorem exists_stage_of_localLift (ξ : Triple c κ.pt.obj)
     have hx : ((LocallyNoetherianOver.toScheme B S hS).map (D.map g)).base x ∈ Uk := by
       have hgm : g = m₁.left ≫ g₁ := (Over.w m₁).symm
       change x ∈ X.map g ⁻¹ᵁ Uk
-      rw [hgm, Functor.map_comp, Scheme.Hom.comp_preimage, hg₁]
+      rw [hgm, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage, hg₁]
       simp
     obtain ⟨v, p, hp⟩ := Set.mem_iUnion.1 hx
     obtain ⟨z, -, hz⟩ := exists_pullback_point (L₁ v).e.hom (D.map g).hom p x hp
@@ -408,7 +410,7 @@ theorem exists_stage_of_localLift (ξ : Triple c κ.pt.obj)
     LocallyNoetherianOver.overlap B S hS (L₂ v).e (κ.π.app j) (L₂ v).etale
   let q : ∀ v, P v ⟶ κ.pt := fun v =>
     LocallyNoetherianOver.overlapSnd B S hS (L₂ v).e (κ.π.app j) (L₂ v).etale
-  have hqet : ∀ v, Etale ((LocallyNoetherianOver.toScheme B S hS).map (q v)) := fun v =>
+  have hqet : ∀ v, AlgebraicGeometry.Etale ((LocallyNoetherianOver.toScheme B S hS).map (q v)) := fun v =>
     etale_pullback_snd _ _ (L₂ v).etale
   have hqsurj : ∀ x : (LocallyNoetherianOver.toScheme B S hS).obj κ.pt, ∃ v,
       x ∈ Set.range ((LocallyNoetherianOver.toScheme B S hS).map (q v)).base := fun x => by
@@ -435,3 +437,4 @@ end Local
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

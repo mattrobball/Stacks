@@ -75,25 +75,27 @@ each case, so it is produced by the induction and not assumed.
 * [Stacks Project, Tag 05UC](https://stacks.math.columbia.edu/tag/05UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A condition `P` on schemes over `S` is *represented near `s` inside `V`* if there are an open
 `U ⊆ V` containing `s` and a monomorphism `i : Z ⟶ U` of finite presentation through which a
 scheme over `U` factors exactly when it satisfies `P`. -/
-def IsRepresentableNear {S : Scheme.{u}} (P : Over S → Prop) (s : S) (V : S.Opens) : Prop :=
-  ∃ U : S.Opens, U ≤ V ∧ s ∈ U ∧ ∃ (Z : Scheme.{u}) (i : Z ⟶ U.toScheme),
+def IsRepresentableNear {S : AlgebraicGeometry.Scheme.{u}} (P : Over S → Prop) (s : S) (V : S.Opens) : Prop :=
+  ∃ U : S.Opens, U ≤ V ∧ s ∈ U ∧ ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ U.toScheme),
     Mono i ∧ FinitePresentation i ∧
       ∀ T : Over U.toScheme, P ((Over.map U.ι).obj T) ↔ ∃ g : T.left ⟶ Z, g ≫ i = T.hom
 
 namespace IsRepresentableNear
 
-variable {S : Scheme.{u}} {P Q : Over S → Prop} {s : S} {V : S.Opens}
+variable {S : AlgebraicGeometry.Scheme.{u}} {P Q : Over S → Prop} {s : S} {V : S.Opens}
 
 /-- Representability near a point transfers between two conditions which agree on the schemes
 over `V`. -/
@@ -113,7 +115,7 @@ end IsRepresentableNear
 
 /-- A condition satisfied by every scheme over `V` is represented near any point of `V`, by the
 identity of `V`. -/
-theorem isRepresentableNear_of_forall {S : Scheme.{u}} {P : Over S → Prop} {s : S}
+theorem isRepresentableNear_of_forall {S : AlgebraicGeometry.Scheme.{u}} {P : Over S → Prop} {s : S}
     {V : S.Opens} (hs : s ∈ V) (hP : ∀ T : Over S, (∀ t, T.hom t ∈ V) → P T) :
     IsRepresentableNear P s V := by
   refine ⟨V, le_rfl, hs, V.toScheme, 𝟙 _, inferInstance,
@@ -122,12 +124,12 @@ theorem isRepresentableNear_of_forall {S : Scheme.{u}} {P : Over S → Prop} {s 
 
 /-- A condition represented over the whole base by a monomorphism of finite presentation is
 represented near any point inside any open, by the restriction of that monomorphism. -/
-theorem isRepresentableNear_of_global {S : Scheme.{u}} {P : Over S → Prop} {s : S}
-    {V : S.Opens} (hs : s ∈ V) {Z : Scheme.{u}} (i : Z ⟶ S) [Mono i]
+theorem isRepresentableNear_of_global {S : AlgebraicGeometry.Scheme.{u}} {P : Over S → Prop} {s : S}
+    {V : S.Opens} (hs : s ∈ V) {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ S) [Mono i]
     (hfp : FinitePresentation i) (hP : ∀ T : Over S, P T ↔ ∃ g : T.left ⟶ Z, g ≫ i = T.hom) :
     IsRepresentableNear P s V := by
   obtain ⟨_, _, _⟩ := hfp
-  refine ⟨V, le_rfl, hs, pullback i V.ι, pullback.snd i V.ι, inferInstance,
+  refine ⟨V, le_rfl, hs, Limits.pullback i V.ι, pullback.snd i V.ι, inferInstance,
     FinitePresentation.mk inferInstance inferInstance inferInstance, fun T ↦ ?_⟩
   rw [hP]
   constructor
@@ -140,28 +142,28 @@ theorem isRepresentableNear_of_global {S : Scheme.{u}} {P : Over S → Prop} {s 
 
 /-- The base change of the zero module is flat in all dimensions: every stalk of the pullback of
 the zero module vanishes. -/
-theorem baseChangeFlatInDimensionsGE_of_isZero {X S : Scheme.{u}} (f : X ⟶ S) {F : X.Modules}
+theorem baseChangeFlatInDimensionsGE_of_isZero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {F : X.Modules}
     (hF : IsZero F) (n : ℕ) (T : Over S) : BaseChangeFlatInDimensionsGE f F n T := by
   intro x _ hx
   refine (hx (isFlatOverAt_of_subsingleton_stalk _ _ x ?_)).elim
-  have hz := Functor.map_isZero (Scheme.Modules.pullback (pullback.fst f T.hom)) hF
+  have hz := Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f T.hom)) hF
   have : PreservesFiniteColimits
-      (Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) :=
+      (AlgebraicGeometry.Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) :=
     (Scheme.Modules.presheafStalk_preservesFiniteLimitsAndColimits x).2
   have hz' := Functor.map_isZero
-    (Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) hz
+    (AlgebraicGeometry.Scheme.Modules.toPresheaf _ ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) hz
   exact AddCommGrpCat.isZero_iff_subsingleton.mp hz'
 
 /-- The base change of the zero module is represented near any point of `V`, by the identity of
 `V`. -/
-private theorem isRepresentableNear_of_isZero {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
+private theorem isRepresentableNear_of_isZero {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
     (hF : IsZero F) (n : ℕ) {s : S} {V : S.Opens} (hs : s ∈ V) :
     IsRepresentableNear (BaseChangeFlatInDimensionsGE f F n) s V :=
   isRepresentableNear_of_forall hs fun T _ ↦ baseChangeFlatInDimensionsGE_of_isZero _ hF n T
 
 namespace DevissageStage
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFiniteType f] {F : X.Modules}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFiniteType f] {F : X.Modules}
   [F.IsQuasicoherent] [F.IsFiniteType] {s : S}
 
 attribute [local instance] OneStepDevissage.quasi_coherent_G OneStepDevissage.finite_type_G
@@ -171,8 +173,8 @@ attribute [local instance] OneStepDevissage.quasi_coherent_G OneStepDevissage.fi
 and both are affine. -/
 theorem finitePresentation_g (stage : DevissageStage f F s) :
     FinitePresentation stage.oneStep.g := by
-  have : IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
-  have : IsAffine S := stage.oneStep.affine_S
+  have : AlgebraicGeometry.IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
+  have : AlgebraicGeometry.IsAffine S := stage.oneStep.affine_S
   exact FinitePresentation.mk inferInstance inferInstance inferInstance
 
 /-- The cokernel of the free map of a stage is of finite presentation when `X` is of finite
@@ -180,7 +182,7 @@ presentation over `S` and `F` is of finite presentation: it is the cokernel of a
 of finite type to `π_* G`, which is of finite presentation (Stacks 0H96). -/
 theorem isFinitePresentation_coker (stage : DevissageStage f F s) (hf : FinitePresentation f)
     [F.IsFinitePresentation] : stage.coker.IsFinitePresentation := by
-  have : LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
   have := stage.oneStep.isFinitePresentation_pushforward
   exact Stacks.SheafOfModules.isFinitePresentation_cokernel stage.alpha
 
@@ -190,9 +192,9 @@ non-flat points, like all its points, have transcendence degree less than `n` ov
 theorem baseChangeFlatInDimensionsGE_of_lt (stage : DevissageStage f F s) (n : ℕ)
     (hlt : topologicalKrullDim (stage.oneStep.g.fiber s) < (n : WithBot ℕ∞)) (T : Over S) :
     BaseChangeFlatInDimensionsGE stage.oneStep.g
-      ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n T := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n T := by
   have hall : IsFlatOverInDimensionsGEOn stage.oneStep.g
-      ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n Set.univ := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n Set.univ := by
     intro y _ _
     refine toENat_trdeg_lt_of_topologicalKrullDim_fiber_lt stage.oneStep.g y n ?_
     rwa [stage.oneStep.fiber_dimension, ← stage.oneStep.fiber_dimension s]
@@ -204,28 +206,28 @@ whole base by a monomorphism of finite presentation, the coproduct of the strata
 theorem exists_mono_of_eq (stage : DevissageStage f F s) (n : ℕ)
     (hf : FinitePresentation f) [F.IsFinitePresentation]
     (heq : topologicalKrullDim (stage.oneStep.g.fiber s) = (n : WithBot ℕ∞)) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ S), Mono i ∧ FinitePresentation i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ S), Mono i ∧ FinitePresentation i ∧
       ∀ T : Over S, BaseChangeFlatInDimensionsGE stage.oneStep.g
-        ((Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n T ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G) n T ↔
           ∃ g : T.left ⟶ Z, g ≫ i = T.hom := by
-  have : LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
   have := stage.oneStep.isFinitePresentation_pushforward
-  have : IsAffine S := stage.oneStep.affine_S
-  have : IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
+  have : AlgebraicGeometry.IsAffine S := stage.oneStep.affine_S
+  have : AlgebraicGeometry.IsAffine stage.oneStep.Y := stage.oneStep.affine_Y
   let E : FreeAtGenericPointsSituation.{u} :=
     { S := S
       X := stage.oneStep.Y
       f := stage.oneStep.g
       geometricallyIrreducibleFibers :=
-        (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber stage.oneStep.g).mp
+        (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber stage.oneStep.g).mp
           stage.oneStep.geometrically_irreducible
-      F := (Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G
+      F := (AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj stage.oneStep.G
       isFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation.{u, u, u} _ }
-  have : IsAffine E.S := stage.oneStep.affine_S
-  have : QuasiCompact E.f := inferInstanceAs (QuasiCompact stage.oneStep.g)
-  have : QuasiSeparated E.f := inferInstanceAs (QuasiSeparated stage.oneStep.g)
+  have : AlgebraicGeometry.IsAffine E.S := stage.oneStep.affine_S
+  have : AlgebraicGeometry.QuasiCompact E.f := inferInstanceAs (AlgebraicGeometry.QuasiCompact stage.oneStep.g)
+  have : AlgebraicGeometry.QuasiSeparated E.f := inferInstanceAs (AlgebraicGeometry.QuasiSeparated stage.oneStep.g)
   have : E.F.IsFinitePresentation :=
-    inferInstanceAs ((Scheme.Modules.pushforward stage.oneStep.π).obj
+    inferInstanceAs ((AlgebraicGeometry.Scheme.Modules.pushforward stage.oneStep.π).obj
       stage.oneStep.G).IsFinitePresentation
   exact E.exists_mono_baseChangeFlatInDimensionsGE fun s' ↦
     (stage.oneStep.fiber_dimension s').trans ((stage.oneStep.fiber_dimension s).symm.trans heq)
@@ -240,9 +242,9 @@ theorem isRepresentableNear (stage : DevissageStage f F s) (n : ℕ)
       IsFlatOverInDimensionsGEOn stage.oneStep.g stage.coker (n + 1) V' →
         IsRepresentableNear (BaseChangeFlatInDimensionsGE stage.oneStep.g stage.coker n) s V') :
     IsRepresentableNear (BaseChangeFlatInDimensionsGE f F n) s V := by
-  have : LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
   set O := stage.oneStep
-  set M := (Scheme.Modules.pushforward O.π).obj O.G
+  set M := (AlgebraicGeometry.Scheme.Modules.pushforward O.π).obj O.G
   have hM : IsFlatOverInDimensionsGEOn O.g M (n + 1) V :=
     (O.isFlatOverInDimensionsGEOn_iff (n + 1) V).1 h
   suffices hrep : IsRepresentableNear (BaseChangeFlatInDimensionsGE O.g M n) s V from
@@ -262,8 +264,8 @@ end DevissageStage
 with at least one stage, let `X` be of finite presentation over `S` and `F` of finite
 presentation. For every open `V` containing `s` over which `F` is flat in dimensions `≥ n + 1`,
 the functor `F_n` is represented near `s` inside `V` by a monomorphism of finite presentation. -/
-theorem DevissageChain.isRepresentableNear {S : Scheme.{u}} {s : S} (n : ℕ) {X : Scheme.{u}}
-    {f : X ⟶ S} {F : X.Modules} {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent}
+theorem DevissageChain.isRepresentableNear {S : AlgebraicGeometry.Scheme.{u}} {s : S} (n : ℕ) {X : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ S} {F : X.Modules} {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent}
     {ht : F.IsFiniteType} (c : DevissageChain s X f F hl hq ht) (hf : FinitePresentation f)
     (hF : F.IsFinitePresentation) {V : S.Opens} (hs : s ∈ V)
     (h : IsFlatOverInDimensionsGEOn f F (n + 1) V) :
@@ -300,12 +302,12 @@ theorem nonempty_openFlatDimensionFunctor_obj_iff (T : Over U.toScheme) :
 /-- The elementary form of the representability assertion of Tag 05UF: a morphism
 `i : Z ⟶ U` such that a scheme over `U` factors through `i` exactly when the base change of
 the module to it is flat in dimensions `≥ n`. -/
-abbrev FactorizationCriterion {Z : Scheme.{u}} (i : Z ⟶ U.toScheme) : Prop :=
+abbrev FactorizationCriterion {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ U.toScheme) : Prop :=
   ∀ T : Over U.toScheme, D.IsFlatInDimensionsGEAfterBaseChange ((Over.map U.ι).obj T) ↔
     ∃ g : T.left ⟶ Z, g ≫ i = T.hom
 
 /-- A monomorphism satisfying the factorization criterion represents `F_n` over `U`. -/
-def representableByOfFactorizationCriterion {Z : Scheme.{u}} (i : Z ⟶ U.toScheme)
+def representableByOfFactorizationCriterion {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ U.toScheme)
     (hmono : Mono i) (hi : D.FactorizationCriterion U i) :
     (D.openFlatDimensionFunctor U).RepresentableBy (Over.mk i) :=
   FreeAtGenericPointsSituation.representableByOfSubsingleton _ (Over.mk i) hmono fun T ↦ by
@@ -378,3 +380,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

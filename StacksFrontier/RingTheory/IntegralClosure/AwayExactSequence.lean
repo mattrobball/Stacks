@@ -60,6 +60,7 @@ second is Stacks 052I, proved here from `LinearMap.exists_monic_and_aeval_eq_zer
 
 @[expose] public section
 
+namespace Stacks
 open scoped nonZeroDivisors
 
 variable {R : Type*} [CommRing R] (x y : R)
@@ -375,3 +376,4 @@ theorem shortExact_fmap_gmap
   rw [Axy_inf_Ayx_eq_bot x y hx hy hint, Algebra.mem_bot] at hb
   obtain ⟨r, hr⟩ := Set.mem_range.1 hb
   exact ⟨r, by rw [hr, ← eq_neg_of_add_eq_zero_left hab], hr⟩
+end Stacks

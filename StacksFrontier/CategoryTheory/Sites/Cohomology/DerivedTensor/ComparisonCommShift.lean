@@ -51,7 +51,7 @@ omit [G.Additive] [FC.Additive] [∀ X, (FC.obj X).Additive] [FD.Additive]
 /-- The inclusion of the summand `(K₁[x])^{n₁} ⊗ K₂^{n₂}` into `Tot(K₁[x] ⊗ K₂)^n`, followed by
 the shift isomorphism `Tot(K₁[x] ⊗ K₂) ≅ Tot(K₁ ⊗ K₂)[x]` in degree `n`, is the inclusion of the
 summand `K₁^{n₁ + x} ⊗ K₂^{n₂}` into `Tot(K₁ ⊗ K₂)^{n + x}`. -/
-lemma ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f {E₁ E₂ E : Type*} [Category E₁]
+lemma _root_.Stacks.CochainComplex.ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f {E₁ E₂ E : Type*} [Category E₁]
     [Category E₂] [Category E] [Preadditive E₁] [Preadditive E₂] [Preadditive E]
     (K₁ : CochainComplex E₁ ℤ) (K₂ : CochainComplex E₂ ℤ) (F : E₁ ⥤ E₂ ⥤ E) [F.Additive]
     [∀ X, (F.obj X).Additive] (x : ℤ)
@@ -69,7 +69,7 @@ lemma ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f {E₁ E₂ E : Type*} [C
 
 /-- Auxiliary for `commShift_of_ιMapBifunctor`: the shift compatibility of `Φ` in degree `d`,
 precomposed with the image under `G` of the inclusion of the summand `(K[n])^p ⊗ L^q`. -/
-lemma commShift_of_ιMapBifunctor_aux (L K : CochainComplex C ℤ)
+lemma _root_.Stacks.CochainComplex.commShift_of_ιMapBifunctor_aux (L K : CochainComplex C ℤ)
     (Φ : FC.map₂CochainComplex.flip.obj L ⋙ G.mapHomologicalComplex (ComplexShape.up ℤ) ⟶
       G.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         FD.map₂CochainComplex.flip.obj ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj L))
@@ -95,9 +95,9 @@ lemma commShift_of_ιMapBifunctor_aux (L K : CochainComplex C ℤ)
           (CochainComplex.mapBifunctorShift₁Iso
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) FD n).hom.f d := by
-  have e1 := ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f K L FC n p q d h
+  have e1 := Stacks.CochainComplex.ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f K L FC n p q d h
   have e2 := (G.map_comp _ _).symm.trans (congrArg G.map e1)
-  have e3 := ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f
+  have e3 := Stacks.CochainComplex.ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f
     ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
     ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj L) FD n p q d h
   have e4 := HomologicalComplex.ι_mapBifunctorMap
@@ -113,7 +113,7 @@ lemma commShift_of_ιMapBifunctor_aux (L K : CochainComplex C ℤ)
 
 /-- A comparison of total complexes `G(Tot(K ⊗ L)) ≅ Tot(GK ⊗ GL)`, natural in `K` and given on
 each summand by a comparison `σ` of the terms, commutes with the shift in `K`. -/
-theorem commShift_of_ιMapBifunctor (L : CochainComplex C ℤ)
+theorem _root_.Stacks.CochainComplex.commShift_of_ιMapBifunctor (L : CochainComplex C ℤ)
     (Φ : FC.map₂CochainComplex.flip.obj L ⋙ G.mapHomologicalComplex (ComplexShape.up ℤ) ⟶
       G.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         FD.map₂CochainComplex.flip.obj ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj L))
@@ -139,7 +139,7 @@ theorem commShift_of_ιMapBifunctor (L : CochainComplex C ℤ)
       HomologicalComplex.comp_f, HomologicalComplex.comp_f]
     simp only [Functor.mapHomologicalComplex_commShiftIso_hom_app_f, Functor.comp_obj,
       Category.comp_id]
-    exact commShift_of_ιMapBifunctor_aux G FC FD L K Φ σ hΦ n p q d h
+    exact Stacks.CochainComplex.commShift_of_ιMapBifunctor_aux G FC FD L K Φ σ hΦ n p q d h
 
 
 section Single
@@ -152,7 +152,7 @@ variable {C D : Type*} [Category C] [Category D] [Preadditive C] [Preadditive D]
 /-- A transformation `Tot(F(K, L)) ⟶ K`, natural in `K`, for a complex `L` concentrated in
 degree zero, given on the summand `F(K^p, L^0)` by a morphism `σ` independent of the complex,
 commutes with the shift in `K`. -/
-theorem commShift_of_ιMapBifunctor_single (L : CochainComplex D ℤ)
+theorem _root_.Stacks.CochainComplex.commShift_of_ιMapBifunctor_single (L : CochainComplex D ℤ)
     (hL : ∀ q : ℤ, q ≠ 0 → IsZero (L.X q))
     (Φ : FC.map₂CochainComplex.flip.obj L ⟶ 𝟭 (CochainComplex C ℤ))
     (σ : ∀ A : C, (FC.obj A).obj (L.X 0) ⟶ A)
@@ -169,7 +169,7 @@ theorem commShift_of_ιMapBifunctor_single (L : CochainComplex D ℤ)
     by_cases hq : q = 0
     · subst hq
       obtain rfl : p = d := by simpa using h
-      have e1 := ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f K L FC m p 0 p h
+      have e1 := Stacks.CochainComplex.ιMapBifunctor_comp_mapBifunctorShift₁Iso_hom_f K L FC m p 0 p h
       have e2 : ((CategoryTheory.shiftFunctor (CochainComplex C ℤ) m).map (Φ.app K)).f p =
           (Φ.app K).f (p + m) := rfl
       refine Eq.trans ?_ (hΦ _ p h).symm
@@ -225,7 +225,7 @@ lemma kFlatComparisonFlipIso_hom_app
 instance kFlatComparisonFlipIso_commShift
     (N : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     NatTrans.CommShift (kFlatComparisonFlipIso X N).hom ℤ :=
-  Localization.objCommShift_fst_iso_hom (M := ℤ) DerivedCategory.Q
+  CategoryTheory.Localization.objCommShift_fst_iso_hom (M := ℤ) DerivedCategory.Q
     (kFlatComplexQ X)
     (HomologicalComplex.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ))
@@ -382,8 +382,8 @@ theorem unitNatIso_commShift_ofExact :
   -- instance search does not find the composite: the target instance of `i1` is that of
   -- `kFlatTensorToDerived`, so the factors are composed by hand
   have i8 := @NatTrans.CommShift.comp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ i1 i6
-  refine NatTrans.commShift_of_whiskerLeft (kFlatComplexQ X) _ ?_
-  refine @NatTrans.commShift_of_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ i8 ?_
+  refine CategoryTheory.NatTrans.commShift_of_whiskerLeft (kFlatComplexQ X) _ ?_
+  refine @CategoryTheory.NatTrans.commShift_of_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ i8 ?_
   ext P
   refine (DerivedTensorProduct.unitNatIso_hom_app_Q _ P.obj).trans ?_
   refine Eq.trans (congrArg (· ≫ _) (toTensor_eq_kFlatComparison X P.property _)) ?_

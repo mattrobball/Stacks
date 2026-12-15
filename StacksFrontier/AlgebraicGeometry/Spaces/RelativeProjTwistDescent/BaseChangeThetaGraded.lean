@@ -67,13 +67,15 @@ presentations of two relative Projs; it is instantiated at the twists in
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -81,7 +83,7 @@ attribute [local instance] modulesMonoidalCategory
 
 section Readings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A multiplication `μ_K` read along `Y` through `ℓ` as `μ_L`, through Stacks 03EL. -/
 def ChartMulReading {U'' U : AlgebraicSpaces B S hS} (Y : U'' ⟶ U)
@@ -222,7 +224,7 @@ end Readings
 
 section Assembly
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U'' U X'' X : AlgebraicSpaces B S hS} (c'' : U'' ⟶ X'') (c : U ⟶ X) (h : X'' ⟶ X)
   (Y : U'' ⟶ U) (hY : c'' ≫ h = Y ≫ c)
 
@@ -285,7 +287,7 @@ end Assembly
 
 section GradedIso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X'' X : AlgebraicSpaces B S hS}
 
 /-- **The multiplication `𝒜_i ⊗ 𝒜_j ⟶ 𝒜_{i+j}` of a sheaf of `ℤ`-graded `𝒪_X`-algebras**, as a
@@ -354,7 +356,7 @@ namespace RelativeProjPoints
 
 section DescendedReadings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X.obj}
   (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P)
@@ -415,7 +417,7 @@ end DescendedReadings
 
 section GradedReadings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : P ⟶ X.obj}
   (d : RelativeProjPoints B S hS π) (Px : Presentation B S hS X.obj X.property)
   (hP : IsAlgebraicSpace B S hS P) {Mn : ℤ → (SheafOfModules.isQuasicoherent
@@ -459,7 +461,7 @@ end GradedReadings
 
 section PullbackAlongReadings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {XA XA' : AlgebraicSpaces B S hS} {PA PA' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {πA : PA ⟶ XA.obj} {πA' : PA' ⟶ XA'.obj} {dA : RelativeProjPoints B S hS πA}
   {dA' : RelativeProjPoints B S hS πA'} {hA : PA' ⟶ PA}
@@ -802,7 +804,7 @@ theorem atlasInjective_unit_presentationDescendedModule :
           (dA'.spacePresentation Px' hP') (Mn'' 0) (τ'' 0) (hc'' 0) (hu'' 0)).obj := by
   intro φ ψ hφψ
   exact @presentationAtlas_map_injective _ _ _ _ (dA'.spacePresentation Px' hP') _ _
-    (SheafOfModules.isQuasicoherentOnSite_unit _)
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _)
     (isQuasicoherentOnSite_presentationDescendedModule _ _ _ _ _) _ _ hφψ
 
 include hΘ hΘu in
@@ -903,3 +905,4 @@ end RelativeProjPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

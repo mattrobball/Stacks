@@ -81,7 +81,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] {G H : C ⥤ D}
 /-- A natural transformation which is an isomorphism on each member of a family of objects is an
 isomorphism on the coproduct of the family, provided both functors take the coproduct cofan to a
 colimit cofan. -/
-lemma isIso_app_of_isColimit_cofan (τ : G ⟶ H) {ι : Type*} {f : ι → C} (c : Cofan f)
+lemma _root_.Stacks.CategoryTheory.NatTrans.isIso_app_of_isColimit_cofan (τ : G ⟶ H) {ι : Type*} {f : ι → C} (c : Cofan f)
     (hG : IsColimit (G.mapCocone c)) (hH : IsColimit (H.mapCocone c))
     (h : ∀ i, IsIso (τ.app (f i))) : IsIso (τ.app c.pt) := by
   let d : Cocone ((Discrete.functor f) ⋙ H) :=
@@ -384,7 +384,7 @@ instance isIso_trans_app_finsupp (ι : Type u) :
     IsIso ((trans F).app (ModuleCat.of R (ι →₀ R))) := by
   have : PreservesColimitsOfShape (Discrete ι) (tensorLeft (F.obj (ModuleCat.of R R))) :=
     inferInstance
-  exact NatTrans.isIso_app_of_isColimit_cofan (trans F) (Stacks.ModuleCat.finsuppCofan ι)
+  exact CategoryTheory.NatTrans.isIso_app_of_isColimit_cofan (trans F) (Stacks.ModuleCat.finsuppCofan ι)
     (isColimitOfPreserves _ (Stacks.ModuleCat.isColimitFinsuppCofan ι))
     (isColimitOfPreserves _ (Stacks.ModuleCat.isColimitFinsuppCofan ι))
     (fun _ => isIso_trans_app_self F)

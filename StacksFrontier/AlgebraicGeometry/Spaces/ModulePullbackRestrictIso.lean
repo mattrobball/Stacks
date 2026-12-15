@@ -44,15 +44,17 @@ merely *equals* a composite without first rewriting.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A A' A'' Z Z₂ Z₃ : AlgebraicSpaces B S hS}
 
 /-- **The restriction of an isomorphism of inverse images along a further morphism.**  For
@@ -227,3 +229,4 @@ theorem restrictPullbackIso_injective {M : Modules.{u, u} B S hS A.obj A.propert
 end AlgebraicGeometry.Space
 
 end
+end Stacks

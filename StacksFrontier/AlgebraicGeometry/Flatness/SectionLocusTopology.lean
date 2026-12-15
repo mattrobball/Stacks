@@ -31,6 +31,7 @@ file identifies it with a purely topological construction: `X⁰` is the union, 
 * [Stacks Project, Tag 055L](https://stacks.math.columbia.edu/tag/055L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -49,6 +50,7 @@ theorem Homeomorph.image_connectedComponent {α β : Type*} [TopologicalSpace α
   exact ⟨e.symm z, h ⟨z, hz, rfl⟩, e.apply_symm_apply z⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -56,7 +58,7 @@ namespace ConnectedAlongSection
 theorem section_mem_preimage (D : ConnectedAlongSection.{u}) (y : D.Y) :
     D.s y ∈ D.f ⁻¹' {y} := by
   change D.f (D.s y) = y
-  rw [← Scheme.Hom.comp_apply, D.section_fac]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, D.section_fac]
   rfl
 
 /-- **The topological description of `X⁰`.** The union of the connected components of the
@@ -110,16 +112,17 @@ end ConnectedAlongSection
 
 /-- If the fibre of `f : X ⟶ Y` over `y` is reduced, then so is the fibre over `y` of the
 restriction of `f` to an open subscheme `U` of `X`. -/
-theorem isReduced_fiber_opens_ι_comp {X Y : Scheme.{u}} (U : X.Opens) (f : X ⟶ Y) (y : Y)
+theorem isReduced_fiber_opens_ι_comp {X Y : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (f : X ⟶ Y) (y : Y)
     [AlgebraicGeometry.IsReduced (f.fiber y)] :
     AlgebraicGeometry.IsReduced ((U.ι ≫ f).fiber y) := by
   have e₁ : (U.ι ≫ f).fiber y ≅ Limits.pullback U.ι (f.fiberι y) :=
     (Limits.pullbackRightPullbackFstIso f (Y.fromSpecResidueField y) U.ι).symm
   have e₂ : Limits.pullback U.ι (f.fiberι y) ≅ (f.fiberι y ⁻¹ᵁ U).toScheme :=
-    (Limits.pullbackSymmetry _ _).trans (pullbackRestrictIsoRestrict (f.fiberι y) U)
-  exact ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} => AlgebraicGeometry.IsReduced Z)
+    (Limits.pullbackSymmetry _ _).trans (AlgebraicGeometry.pullbackRestrictIsoRestrict (f.fiberι y) U)
+  exact ObjectProperty.prop_of_iso (P := fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (e₁.trans e₂).symm inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

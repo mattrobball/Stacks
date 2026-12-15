@@ -50,23 +50,25 @@ property, and the induced short exact sequence of stalks is
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05AM.** Every associated point of a sheaf of modules is weakly
 associated. -/
 @[stacks 05AM "associated points"]
-lemma associatedPoints_subset_weaklyAssociatedPoints {X : Scheme.{u}} (F : X.Modules) :
+lemma associatedPoints_subset_weaklyAssociatedPoints {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     Stacks.Divisors.associatedPoints F ⊆ Stacks.Divisors.weaklyAssociatedPoints F :=
   Stacks.Divisors.associatedPoints_subset F
 
 /-- **Stacks Project, Tag 05AM.** Every weakly associated point of a sheaf of modules belongs
 to its support. -/
 @[stacks 05AM "weakly associated points"]
-lemma weaklyAssociatedPoints_subset_supp {X : Scheme.{u}} (F : X.Modules) :
+lemma weaklyAssociatedPoints_subset_supp {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     Stacks.Divisors.weaklyAssociatedPoints F ⊆ SheafOfModules.supp F := fun x hx =>
   (SheafOfModules.mem_supp_iff_nontrivial_stalk
     (show SheafOfModules X.ringCatSheaf from F) x).mpr hx.nontrivial
@@ -75,7 +77,7 @@ lemma weaklyAssociatedPoints_subset_supp {X : Scheme.{u}} (F : X.Modules) :
 scheme, the weakly associated points of the first module are weakly associated points of the
 middle module. -/
 @[stacks 05AN "subsheaf_inclusion"]
-theorem weaklyAssociatedPoints_subset_of_shortExact {X : Scheme.{u}}
+theorem weaklyAssociatedPoints_subset_of_shortExact {X : AlgebraicGeometry.Scheme.{u}}
     (S : ShortComplex X.Modules) [S.X₁.IsQuasicoherent] [S.X₂.IsQuasicoherent]
     [S.X₃.IsQuasicoherent] (hS : S.ShortExact) :
     Stacks.Divisors.weaklyAssociatedPoints S.X₁ ⊆ Stacks.Divisors.weaklyAssociatedPoints S.X₂ :=
@@ -86,7 +88,7 @@ theorem weaklyAssociatedPoints_subset_of_shortExact {X : Scheme.{u}}
 /-- **Stacks Project, Tag 05AN.** In a short exact sequence of sheaves of modules, every weakly
 associated point of the middle term is weakly associated to an outer term. -/
 @[stacks 05AN "middle_term_inclusion"]
-theorem weaklyAssociatedPoints_subset_union_of_shortExact {X : Scheme.{u}}
+theorem weaklyAssociatedPoints_subset_union_of_shortExact {X : AlgebraicGeometry.Scheme.{u}}
     (S : ShortComplex X.Modules) (hS : S.ShortExact) :
     Stacks.Divisors.weaklyAssociatedPoints S.X₂ ⊆
       Stacks.Divisors.weaklyAssociatedPoints S.X₁ ∪
@@ -101,7 +103,7 @@ theorem weaklyAssociatedPoints_subset_union_of_shortExact {X : Scheme.{u}}
 /-- **Stacks Project, Tag 05AR.** At a point whose local-ring maximal ideal is finitely
 generated, associated and weakly associated membership of a sheaf of modules coincide. -/
 @[stacks 05AR "finite_generated_maximal_ideal"]
-theorem mem_associatedPoints_iff_mem_weaklyAssociatedPoints {X : Scheme.{u}} (F : X.Modules)
+theorem mem_associatedPoints_iff_mem_weaklyAssociatedPoints {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     (x : X) (h : (IsLocalRing.maximalIdeal (X.presheaf.stalk x)).FG) :
     x ∈ Stacks.Divisors.associatedPoints F ↔
       x ∈ Stacks.Divisors.weaklyAssociatedPoints F := by
@@ -117,7 +119,7 @@ theorem mem_associatedPoints_iff_mem_weaklyAssociatedPoints {X : Scheme.{u}} (F 
 /-- **Stacks Project, Tag 05AR.** On a locally Noetherian scheme, the associated points and
 weakly associated points of a sheaf of modules coincide. -/
 @[stacks 05AR "locally_noetherian"]
-lemma associatedPoints_eq_weaklyAssociatedPoints (X : Scheme.{u}) [IsLocallyNoetherian X]
+lemma associatedPoints_eq_weaklyAssociatedPoints (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     (F : X.Modules) :
     Stacks.Divisors.associatedPoints F = Stacks.Divisors.weaklyAssociatedPoints F := by
   ext x
@@ -125,3 +127,4 @@ lemma associatedPoints_eq_weaklyAssociatedPoints (X : Scheme.{u}) [IsLocallyNoet
     (IsLocalRing.maximalIdeal (X.presheaf.stalk x)).fg_of_isNoetherianRing
 
 end AlgebraicGeometry
+end Stacks

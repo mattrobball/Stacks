@@ -195,7 +195,7 @@ add_to_sga "5 IIIB 5.1" "A as a left Aᵉ-module" instModuleTensorProductMop
 add_to_sga "5 IIIB 5.2" "special case" TensorProduct.AlgebraTensorModule.lift.equiv
 add_to_sga "5 IIIB 5.4" "special case" LinearMap.tensorProduct
 add_to_sga "5 IIIB 5.4" "special case" LinearMap.tensorProductEnd
-add_to_sga "5 IIIB 5.4" "5.4(a), special case" SkolemNoether.Algebra.tensorMopToEnd
+add_to_sga "5 IIIB 5.4" "5.4(a), special case" Stacks.SkolemNoether.Algebra.tensorMopToEnd
 add_to_sga "5 IIIB 5.4" "more general" TensorProduct.AlgebraTensorModule.homTensorHomMap
 add_to_sga "5 IIIB 5.4" "5.4.1" TensorProduct.lTensorHomToHomLTensor_apply
 add_to_sga "5 IIIB 5.4" "5.4.1" TensorProduct.rTensorHomToHomRTensor_apply
@@ -216,7 +216,7 @@ add_to_sga "5 IIIB 5.7" "For A = K and F = K" LinearMap.trace_eq_contract_of_bas
 add_to_sga "5 IIIB 5.7" "For A = K and F = K" LinearMap.trace_eq_contract_of_basis'
 add_to_sga "5 IIIB 5.7" "partial" RingEquiv.moduleEndSelf
 add_to_sga "5 IIIB 5.7" "partial" RingEquiv.moduleEndSelf_symm_apply
-add_to_sga "5 IIIB 5.7" "partial" Subalgebra.centralizer_range_lmul
+add_to_sga "5 IIIB 5.7" "partial" Stacks.Subalgebra.centralizer_range_lmul
 add_to_sga "5 IIIB 5.8" "special case" LinearMap.trace_comp_comm
 add_to_sga "5 IIIB 5.8" "special case" LinearMap.trace_comp_comm'
 add_to_sga "5 IIIB 5.8" "special case" LinearMap.trace_comp_cycle
@@ -228,7 +228,7 @@ add_to_sga "5 IIIB 5.8" "special case" LinearMap.trace_mul_cycle
 add_to_sga "5 IIIB 5.8" "special case" LinearMap.trace_mul_cycle'
 add_to_sga "5 IIIB 5.8" "special case" Matrix.trace_mul_cycle
 add_to_sga "5 IIIB 5.8" "special case" Matrix.trace_mul_cycle'
-add_to_sga "5 IIIB 5.10" "special case" Algebra.trace'
+add_to_sga "5 IIIB 5.10" "special case" Stacks.Algebra.trace'
 add_to_sga "5 IIIB 5.10" Module.FinitePresentation
 add_to_sga "5 IIIB 5.10" Module.Flat
 add_to_sga "5 IIIB 5.10" "partial" Module.Flat.projective_of_finitePresentation
@@ -236,8 +236,8 @@ add_to_sga "5 IIIB 5.10.11" "special case" Algebra.trace_comp_trace
 add_to_sga "5 IIIB 5.10.11" "special case" Algebra.trace_comp_trace_of_basis
 add_to_sga "5 IIIB 5.10.11" "special case" Algebra.trace_trace
 add_to_sga "5 IIIB 5.10.11" "special case" Algebra.trace_trace_of_basis
-add_to_sga "5 IIIB 5.10.11" "special case" trace_restrictScalars
-add_to_sga "5 IIIB 5.10.11" "special case" trace_trace
+add_to_sga "5 IIIB 5.10.11" "special case" Stacks.trace_restrictScalars
+add_to_sga "5 IIIB 5.10.11" "special case" Stacks.trace_trace
 add_to_sga "5 IIIB 5.11" ConjClasses
 add_to_sga "5 IIIB 5.11" "finiteness of G" Finite
 add_to_sga "5 IIIB 5.11" FiniteGrp.of
@@ -282,8 +282,8 @@ add_to_sga "5 IIIB 6.1" "partial" Module.Flat
 add_to_sga "5 IIIB 6.1" MulOpposite
 add_to_sga "5 IIIB 6.1" MulOpposite.instAlgebra
 add_to_sga "5 IIIB 6.5" CategoryTheory.Limits.pullback
-add_to_sga "5 IIIB 6.7" "special case" trace_restrictScalars
-add_to_sga "5 IIIB 6.7" "special case" trace_trace
+add_to_sga "5 IIIB 6.7" "special case" Stacks.trace_restrictScalars
+add_to_sga "5 IIIB 6.7" "special case" Stacks.trace_trace
 add_to_sga "5 IIIB 6.9" "more general" Action
 add_to_sga "5 IIIB 6.9" "Point case" Rep.equivalenceModuleMonoidAlgebra
 add_to_sga "5 IIIB 6.9" "Point case"
@@ -372,12 +372,12 @@ add_to_sga "5 V 2.3.4" "partial" CategoryTheory.Localization.instAdditiveLocaliz
 add_to_sga "5 V 2.3.4" "partial" CategoryTheory.Localization.instPreadditiveLocalization
 add_to_sga "5 V 2.3.4" "partial" CategoryTheory.Localization.instPreadditiveLocalization'
 add_to_sga "5 V 2.3.4" "partial" CategoryTheory.Localization.preadditive
-add_to_sga "5 V 2.3.4" "special case" CategoryTheory.Localization.preservesFiniteColimits
+add_to_sga "5 V 2.3.4" "special case" Stacks.CategoryTheory.Localization.preservesFiniteColimits
 add_to_sga "5 V 2.3.4" "special case"
   CategoryTheory.ObjectProperty.SerreClassLocalization.preservesFiniteColimits
-add_to_sga "5 V 2.3.5" CategoryTheory.Localization.abelian
-add_to_sga "5 V 2.3.5" "right exactness of P_S" CategoryTheory.Localization.preservesFiniteColimits
-add_to_sga "5 V 2.3.5" "left exactness of P_S" CategoryTheory.Localization.preservesFiniteLimits
+add_to_sga "5 V 2.3.5" Stacks.CategoryTheory.Localization.abelian
+add_to_sga "5 V 2.3.5" "right exactness of P_S" Stacks.CategoryTheory.Localization.preservesFiniteColimits
+add_to_sga "5 V 2.3.5" "left exactness of P_S" Stacks.CategoryTheory.Localization.preservesFiniteLimits
 add_to_sga "5 V 2.3.5" "special case" CategoryTheory.ObjectProperty.SerreClassLocalization.abelian
 add_to_sga "5 V 2.3.5" "special case"
   CategoryTheory.ObjectProperty.SerreClassLocalization.isZero_obj_iff
@@ -475,7 +475,7 @@ add_to_sga "5 XII 6.2" "special case" LinearMap.traceAux
 add_to_sga "5 XII 6.2" "partial" Representation.dual
 add_to_sga "5 XV 1.Definition2" "affine case" frobenius
 add_to_sga "5 XV 1.Definition2" "affine case at n = 1" iterateFrobenius
-add_to_sga "5 XV 3.Lemma3" "more general" Module.projective_iff_lift_map_range_le
+add_to_sga "5 XV 3.Lemma3" "more general" Stacks.Module.projective_iff_lift_map_range_le
 add_to_sga "5 XV 3.Lemma3" "more general" Module.projective_lifting_property
 add_to_sga "5 XV 4.Definition4" "spectra of fields" PerfectField
 add_to_sga "5 XV 4.Definition4" "affine schemes" PerfectRing

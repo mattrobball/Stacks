@@ -41,9 +41,10 @@ invertibility of `oneSubSmulShift K f : ∏ₙ K ⟶ ∏ₙ K`.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -475,3 +476,4 @@ end Adic
 end
 
 end
+end Stacks

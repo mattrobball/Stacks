@@ -30,15 +30,17 @@ section over `T` whose first component is `φ`.
 * [Stacks Project, Tag 0AQ3](https://stacks.math.columbia.edu/tag/0AQ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Sections over `T` exist for compatible families over the `W_n` of a `ULift`ed algebraic space,
 as soon as they exist for algebraic spaces. -/
@@ -107,7 +109,7 @@ theorem hasImageIn_of_isAdicMorphism_of_truncations {V : BigFppfOver B S hS}
     Space.HasImageIn B S hS (yoneda.obj V) Z T φ := by
   let C := (Space.completionSheaf B S hS (yoneda.obj V) Z).obj
   let ωm : uliftYoneda.{u + 1}.obj T ⟶ W.obj := uliftYonedaEquiv.symm ω
-  let P := pullback ωm xhat.hom
+  let P := Limits.pullback ωm xhat.hom
   have hφτ : ∀ n, τ n ≫ ι (n + 1) ≫ φ = ι n ≫ φ := fun n => by rw [← Category.assoc, hτ n]
   let a : ∀ n, C.obj (op (Wn n)) := fun n =>
     presheafSection B S hS (F := yoneda.obj V) (ι n ≫ φ) (hφ n)
@@ -151,3 +153,4 @@ theorem hasImageIn_of_isAdicMorphism_of_truncations {V : BigFppfOver B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

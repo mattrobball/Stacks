@@ -64,8 +64,8 @@ public theorem lt_localCohomologyCutoff_iff_forall_isCoherent_rightDerivedZeroLo
       Stacks.LocalCohomology.FormalFibersHavePropertySk (Localization.AtPrime q.asIdeal) n) :
     (n : ℕ∞) < Stacks.LocalCohomology.localCohomologyCutoff (ToType A) I M ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-          ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent :=
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+          ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι))) :=
   (Stacks.LocalCohomology.lt_localCohomologyCutoff_iff_forall_finite_succZeroLocus
       (ToType A) I M hA n hformal).trans
     (forall_congr' fun p => forall_congr' fun _ =>

@@ -81,7 +81,7 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 `coker(𝒪_X ⟶ ℒ^{⊗ n}) ⊗ ℱ`, and `Stacks.Divisors.cokernelActionPowIso` identifies its `j`-th
 twist with the cokernel of multiplication by `s` on `ℱ ⊗ ℒ^{⊗ j}`, for every `j`. -/
 abbrev cokernelModule (F : X.Modules) (n : ℤ) (s : Stacks.Divisors.powSection L n) : X.Modules :=
-  Scheme.Modules.tensorObj (cokernel (Stacks.Divisors.powSectionHom L n s)) F
+  AlgebraicGeometry.Scheme.Modules.tensorObj (cokernel (Stacks.Divisors.powSectionHom L n s)) F
 
 /-- The degree-zero cokernel of multiplication by `s` is `cokernelModule`: the zeroth tensor
 power is the structure sheaf, and tensoring with it changes nothing. -/
@@ -94,15 +94,15 @@ def cokernelModuleIso (F : X.Modules) (n : ℤ) (s : Stacks.Divisors.powSection 
 /-- `cokernelModule` is coherent: it is isomorphic to the cokernel of a morphism of coherent
 modules. -/
 theorem isCoherent_cokernelModule [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] (n : ℤ) (s : Stacks.Divisors.powSection L n) :
-    (cokernelModule L F n s).IsCoherent :=
+    [(Root.SheafOfModules.IsCoherent F)] (n : ℤ) (s : Stacks.Divisors.powSection L n) :
+    (Root.SheafOfModules.IsCoherent (cokernelModule L F n s)) :=
   AlgebraicGeometry.isCoherent_of_moduleIso (cokernelModuleIso L F n s)
     (Stacks.Divisors.isCoherent_cokernel_actionOf L F n 0 s)
 
 /-- **No closed point is an associated point of `cokernelModule`**, when `ℱ` has depth at least
 two at every closed point and `s` does not vanish at any associated point of `ℱ`. -/
 theorem notMem_associatedPoints_cokernelModule [AlgebraicGeometry.IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (n : ℤ) (s : Stacks.Divisors.powSection L n)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℤ) (s : Stacks.Divisors.powSection L n)
     (hs : ∀ x ∈ Stacks.Divisors.associatedPoints F,
       x ∈ Stacks.Ample.nonvanishingLocus (Stacks.Algebraization.tensorPowScheme X L n)
         (AlgebraicGeometry.restrictTerminalTopEquiv _ s))
@@ -120,7 +120,7 @@ variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k)) [IsProper f]
 sufficiently negative twists.**  This is [Stacks, Tag 0FD7] applied once, to `cokernelModule`;
 the cokernels in every degree are its twists. -/
 theorem exists_forall_le_isZero_cohomologyOverField_cokernel_actionPow
-    (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [F.IsCoherent] (n : ℤ)
+    (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℤ)
     (s : Stacks.Divisors.powSection L n)
     (hs : ∀ x ∈ Stacks.Divisors.associatedPoints F,
       x ∈ Stacks.Ample.nonvanishingLocus (Stacks.Algebraization.tensorPowScheme X L n)
@@ -146,7 +146,7 @@ monomorphism, so it sits in a short exact sequence whose third term is the coker
 cokernel's `H⁰` vanishes in all sufficiently negative twists, and the long exact sequence turns
 that into injectivity one degree up. -/
 theorem exists_forall_le_injective_cohomologyOverFieldMap_actionPow
-    (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [F.IsCoherent] (n : ℤ)
+    (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℤ)
     (s : Stacks.Divisors.powSection L n)
     (hs : ∀ x ∈ Stacks.Divisors.associatedPoints F,
       x ∈ Stacks.Ample.nonvanishingLocus (Stacks.Algebraization.tensorPowScheme X L n)
@@ -176,7 +176,7 @@ locus across. -/
 /-- **A positive power of `ℒ` has a global section vanishing at no associated point of `ℱ`**, at
 the spelling of the tensor power that multiplication on the twists is stated over. -/
 theorem exists_regular_powSection [AlgebraicGeometry.IsLocallyNoetherian X] [CompactSpace X]
-    (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [F.IsCoherent] :
+    (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ e : ℕ, 1 ≤ e ∧ ∃ s : Stacks.Divisors.powSection L (e : ℤ),
       ∀ x ∈ Stacks.Divisors.associatedPoints F,
         x ∈ Stacks.Ample.nonvanishingLocus (Stacks.Algebraization.tensorPowScheme X L (e : ℤ))
@@ -252,7 +252,7 @@ theorem injective_cohomologyOverFieldMap_of_inverse (k : Type u) [Field k]
 /-- **Along an arithmetic progression of twist degrees going down, the dimensions of `H¹` are
 non-increasing, hence eventually constant.**  One step down is an injection, by hypothesis. -/
 theorem exists_forall_eq_finrank_cohomologyOverField_twistPow (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) [F.IsCoherent] {e : ℕ} (he : 1 ≤ e)
+    (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {e : ℕ} (he : 1 ≤ e)
     (s : Stacks.Divisors.powSection L (e : ℤ)) (j₀ m : ℤ) (hm : m ≤ j₀)
     (hinj : ∀ j : ℤ, j ≤ j₀ → Function.Injective
       (AlgebraicGeometry.cohomologyOverFieldMap k f
@@ -383,7 +383,7 @@ vanish somewhere down the progression. -/
 progression.** -/
 theorem exists_isZero_cohomologyOverField_of_annihilating (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hL : Stacks.Ample.IsAmple X L) (F : X.Modules)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hdepth : ∀ y : X, IsClosed ({y} : Set X) → (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y)) (F.presheaf.stalk y))
     {e : ℕ} (he : 1 ≤ e) (σ : Stacks.Divisors.powSection L (e : ℤ)) (j₀ : ℤ)
@@ -444,7 +444,7 @@ theorem h1Pairing_apply (k : Type u) [Field k] (f : X ⟶ Spec (.of k)) (F : X.M
 /-- **The sections annihilating `H¹` in one degree form a subspace of codimension at most the
 product of the two dimensions.** -/
 theorem finrank_quotient_ker_h1Pairing_le (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
-    [IsProper f] (F : X.Modules) [F.IsCoherent] (d j : ℤ) :
+    [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (d j : ℤ) :
     Module.finrank k (AlgebraicGeometry.globalSectionsOverField k f
           (Stacks.Algebraization.tensorPowScheme X L d) ⧸
         LinearMap.ker (h1Pairing L k f F d j)) ≤
@@ -470,7 +470,7 @@ more, which is why the codimension asked for below is `t.card + N²`. -/
 be selected**, provided the sections vanishing at each associated point have codimension at least
 `t.card + N²`. -/
 theorem exists_annihilating_regular_section (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
-    [IsProper f] (F : X.Modules) [F.IsCoherent] (d j : ℤ) (t : Finset X)
+    [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (d j : ℤ) (t : Finset X)
     (W : X → Submodule k (AlgebraicGeometry.globalSectionsOverField k f
       (Stacks.Algebraization.tensorPowScheme X L d)))
     (hW : ∀ x ∈ t, t.card +
@@ -487,7 +487,7 @@ theorem exists_annihilating_regular_section (k : Type u) [Field k] (f : X ⟶ Sp
   have : AlgebraicGeometry.IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : Stacks.Ample.IsInvertibleModule X (Stacks.Algebraization.tensorPowScheme X L d) :=
     Stacks.Algebraization.isInvertibleModule_tensorPowScheme X L d
-  have : (Stacks.Algebraization.tensorPowScheme X L d).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (Stacks.Algebraization.tensorPowScheme X L d)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X _
   have : FiniteDimensional k (AlgebraicGeometry.globalSectionsOverField k f
       (Stacks.Algebraization.tensorPowScheme X L d)) :=

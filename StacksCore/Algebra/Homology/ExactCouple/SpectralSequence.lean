@@ -63,11 +63,13 @@ Im d^{(n)}` of the derived couple. Stacks
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.ExactCouple
+open scoped _root_.CategoryTheory
 
-open Limits Category SpectralSequence
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Category _root_.CategoryTheory.SpectralSequence
 
-variable {C : Type*} [Category* C] [Abelian C] (X : ExactCouple C)
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C] (X : ExactCouple C)
 
 /-! ### Iterated derived couples -/
 
@@ -82,9 +84,9 @@ structure IterData (n : ℕ) where
   /-- The projection `A ↠ Y.A`. -/
   π : X.A ⟶ Y.A
   /-- `ι` is a monomorphism. -/
-  [mono_ι : Mono ι]
+  [mono_ι : CategoryTheory.Mono ι]
   /-- `π` is an epimorphism. -/
-  [epi_π : Epi π]
+  [epi_π : CategoryTheory.Epi π]
   /-- `π ≫ ι = α ^ n`. -/
   π_ι : π ≫ ι = (X.α ^ n).asHom
   /-- `ι` intertwines `Y.α` and `α`. -/
@@ -102,10 +104,10 @@ variable {X} {n : ℕ} (D : X.IterData n)
 An `abbrev` on purpose (load-bearing): `D.step.Y`, `D.step.ι`, `D.step.π` must reduce. -/
 noncomputable abbrev step : X.IterData (n + 1) where
   Y := D.Y.derived
-  ι := Abelian.image.ι D.Y.α.asHom ≫ D.ι
-  π := D.π ≫ Abelian.factorThruImage D.Y.α.asHom
+  ι := CategoryTheory.Abelian.image.ι D.Y.α.asHom ≫ D.ι
+  π := D.π ≫ CategoryTheory.Abelian.factorThruImage D.Y.α.asHom
   π_ι := by
-    rw [assoc, ← assoc (Abelian.factorThruImage D.Y.α.asHom), Abelian.image.fac, D.α_ι, ← assoc,
+    rw [assoc, ← assoc (CategoryTheory.Abelian.factorThruImage D.Y.α.asHom), CategoryTheory.Abelian.image.fac, D.α_ι, ← assoc,
       D.π_ι, X.pow_succ_eq']
   α_ι := by
     rw [show D.Y.derived.α.asHom = D.Y.α' from rfl, ← assoc, α'_ι, assoc, D.α_ι, assoc]
@@ -115,13 +117,13 @@ noncomputable abbrev step : X.IterData (n + 1) where
 
 /-- Transport of `Y.f ≫ ι` along an equality of iterated data. -/
 lemma f_ι_eqToHom {D' : X.IterData n} (hD : D = D') :
-    D.Y.f ≫ D.ι = eqToHom (congrArg (fun D : X.IterData n ↦ D.Y.E) hD) ≫ D'.Y.f ≫ D'.ι := by
+    D.Y.f ≫ D.ι = CategoryTheory.eqToHom (congrArg (fun D : X.IterData n ↦ D.Y.E) hD) ≫ D'.Y.f ≫ D'.ι := by
   subst hD
   simp
 
 /-- Transport of `π ≫ Y.g` along an equality of iterated data. -/
 lemma π_g_eqToHom {D' : X.IterData n} (hD : D = D') :
-    D.π ≫ D.Y.g = D'.π ≫ D'.Y.g ≫ eqToHom (congrArg (fun D : X.IterData n ↦ D.Y.E) hD).symm := by
+    D.π ≫ D.Y.g = D'.π ≫ D'.Y.g ≫ CategoryTheory.eqToHom (congrArg (fun D : X.IterData n ↦ D.Y.E) hD).symm := by
   subst hD
   simp
 
@@ -166,23 +168,23 @@ lemma derivedIter_one : X.derivedIter 1 = X.derived := rfl
 derived couple's `E` with the `(n + 1)`-st derived couple's `E`, an `eqToIso` along
 `iterData_succ`. -/
 noncomputable def derivedIterSuccIso (n : ℕ) :
-    (ShortComplex.mk (X.derivedIter n).d (X.derivedIter n).d
+    (CategoryTheory.ShortComplex.mk (X.derivedIter n).d (X.derivedIter n).d
       (X.derivedIter n).d_comp_d).homology ≅ (X.derivedIter (n + 1)).E :=
-  (eqToIso (congrArg (fun D : X.IterData (n + 1) ↦ D.Y.E) (X.iterData_succ n))).symm
+  (CategoryTheory.eqToIso (congrArg (fun D : X.IterData (n + 1) ↦ D.Y.E) (X.iterData_succ n))).symm
 
 /-- `derivedIterSuccIso` is an `eqToHom` (in the `hom` direction). -/
 lemma derivedIterSuccIso_hom (n : ℕ) :
     (X.derivedIterSuccIso n).hom =
-      eqToHom (congrArg (fun D : X.IterData (n + 1) ↦ D.Y.E) (X.iterData_succ n)).symm := by
+      CategoryTheory.eqToHom (congrArg (fun D : X.IterData (n + 1) ↦ D.Y.E) (X.iterData_succ n)).symm := by
   unfold derivedIterSuccIso
-  rw [Iso.symm_hom, eqToIso.inv]
+  rw [CategoryTheory.Iso.symm_hom, CategoryTheory.eqToIso.inv]
 
 /-- `derivedIterSuccIso` is an `eqToHom` (in the `inv` direction). -/
 lemma derivedIterSuccIso_inv (n : ℕ) :
     (X.derivedIterSuccIso n).inv =
-      eqToHom (congrArg (fun D : X.IterData (n + 1) ↦ D.Y.E) (X.iterData_succ n)) := by
+      CategoryTheory.eqToHom (congrArg (fun D : X.IterData (n + 1) ↦ D.Y.E) (X.iterData_succ n)) := by
   unfold derivedIterSuccIso
-  rw [Iso.symm_inv, eqToIso.hom]
+  rw [CategoryTheory.Iso.symm_inv, CategoryTheory.eqToIso.hom]
 
 /-! ### The spectral sequence (011S) -/
 
@@ -191,8 +193,8 @@ lemma derivedIterSuccIso_inv (n : ℕ) :
 `E_{n+2} ≅ Ker d^{(n)}/Im d^{(n)}` is `derivedIterSuccIso n`. An `abbrev` of `Ungraded.ofNat`
 on purpose (load-bearing): `X.spectralSequence.X r hr` must reduce to `(X.derivedIter _).E`. -/
 @[stacks 011S "`(E_r, d_r)_{r ≥ 1}`: `E_1 = E`, `d_1 = d`, `E_{r+1} = E_r'`, `d_{r+1} = d_r'`"]
-noncomputable abbrev spectralSequence : Ungraded C 1 :=
-  Ungraded.ofNat 1 (fun n ↦ (X.derivedIter n).E) (fun n ↦ (X.derivedIter n).d)
+noncomputable abbrev spectralSequence : SpectralSequence.Ungraded C 1 :=
+  SpectralSequence.Ungraded.ofNat 1 (fun n ↦ (X.derivedIter n).E) (fun n ↦ (X.derivedIter n).d)
     (fun n ↦ (X.derivedIter n).d_comp_d) X.derivedIterSuccIso
 
 /-! ### Spectral sequences whose pages are the derived couples -/
@@ -203,7 +205,7 @@ the iterated derived couples of `X`, in Tower's `(r, hr, n, h : (r - 1).toNat = 
 `X.spectralSequence` carries it canonically (`spectralSequenceDerivedPages`); 011T is proved
 for any `E` with such data. Write `E.X r hr`, `E.d r hr` with the explicit `hr` (the `by lia`
 autoParam fails inside a structure). -/
-structure DerivedPages (E : Ungraded C 1) where
+structure DerivedPages (E : SpectralSequence.Ungraded C 1) where
   /-- `E_r ≅ E^{(n)}` for `n = r - 1`. -/
   pageIso (r : ℤ) (hr : 1 ≤ r) (n : ℕ) (h : (r - 1).toNat = n) : E.X r hr ≅ (X.derivedIter n).E
   /-- `d_r = d^{(n)}` under `pageIso`. -/
@@ -231,18 +233,18 @@ structure DerivedPages (E : Ungraded C 1) where
 
 /-- `X.spectralSequence` realises the derived couples on its pages (the `ofNat` API). -/
 noncomputable def spectralSequenceDerivedPages : X.DerivedPages X.spectralSequence where
-  pageIso r hr n h := Ungraded.ofNatPageXIso _ _ _ _ _ r hr n h
-  d_pageIso_hom r hr n h := Ungraded.ofNat_d_ofNatPageXIso_hom _ _ _ _ _ r hr n h
-  cyclesIso r hr n h := Ungraded.ofNatPageCyclesIso _ _ _ _ _ r hr n h
-  cyclesIso_hom_iCycles r hr n h := Ungraded.ofNatPageCyclesIso_hom_iCycles _ _ _ _ _ r hr n h
-  homologyIso r hr n h := Ungraded.ofNatPageHomologyIso _ _ _ _ _ r hr n h
+  pageIso r hr n h := SpectralSequence.Ungraded.ofNatPageXIso _ _ _ _ _ r hr n h
+  d_pageIso_hom r hr n h := SpectralSequence.Ungraded.ofNat_d_ofNatPageXIso_hom _ _ _ _ _ r hr n h
+  cyclesIso r hr n h := SpectralSequence.Ungraded.ofNatPageCyclesIso _ _ _ _ _ r hr n h
+  cyclesIso_hom_iCycles r hr n h := SpectralSequence.Ungraded.ofNatPageCyclesIso_hom_iCycles _ _ _ _ _ r hr n h
+  homologyIso r hr n h := SpectralSequence.Ungraded.ofNatPageHomologyIso _ _ _ _ _ r hr n h
   homologyπ_homologyIso_hom r hr n h :=
-    Ungraded.homologyπ_ofNatPageHomologyIso_hom _ _ _ _ _ r hr n h
-  homologyIso_pageIso r hr n h := Ungraded.ofNat_homologyIso_hom _ _ _ _ _ r hr n h
+    SpectralSequence.Ungraded.homologyπ_ofNatPageHomologyIso_hom _ _ _ _ _ r hr n h
+  homologyIso_pageIso r hr n h := SpectralSequence.Ungraded.ofNat_homologyIso_hom _ _ _ _ _ r hr n h
 
 namespace DerivedPages
 
-variable {X} {E : Ungraded C 1} (D : X.DerivedPages E)
+variable {X} {E : SpectralSequence.Ungraded C 1} (D : X.DerivedPages E)
 
 /-- Classes of cycles correspond under `homologyIso`: the class of a cycle `z : T ⟶ E_r` is the
 class of `z ≫ pageIso.hom` in `Ker d^{(n)}/Im d^{(n)}` (the `hψ` hypothesis of the 011T
@@ -256,73 +258,73 @@ lemma liftCycles_homologyπ_homologyIso_hom (r : ℤ) (hr : 1 ≤ r) (n : ℕ) (
         (X.derivedIter n).dComplex.homologyπ := by
   rw [D.homologyπ_homologyIso_hom, ← assoc]
   congr 1
-  rw [← cancel_mono (X.derivedIter n).dComplex.iCycles, assoc, D.cyclesIso_hom_iCycles,
-    HomologicalComplex.liftCycles_i_assoc, ShortComplex.liftCycles_i]
+  rw [← CategoryTheory.cancel_mono (X.derivedIter n).dComplex.iCycles, assoc, D.cyclesIso_hom_iCycles,
+    HomologicalComplex.liftCycles_i_assoc, CategoryTheory.ShortComplex.liftCycles_i]
 
 /-- `d_r` as a conjugate of `d^{(n)}` by `pageIso`. -/
 lemma d_eq (r : ℤ) (hr : 1 ≤ r) (n : ℕ) (h : (r - 1).toNat = n) :
     E.d r hr = (D.pageIso r hr n h).hom ≫ (X.derivedIter n).d ≫ (D.pageIso r hr n h).inv := by
-  rw [← assoc, Iso.eq_comp_inv]
+  rw [← assoc, CategoryTheory.Iso.eq_comp_inv]
   exact D.d_pageIso_hom r hr n h
 
 /-- `pageIso` at `r + 1` is `E_{r+1} ≅ H(E_r) ≅ Ker d^{(n)}/Im d^{(n)} ≅ E^{(n+1)}`. -/
 lemma pageIso_succ_hom (r : ℤ) (hr : 1 ≤ r) (n : ℕ) (h : (r - 1).toNat = n) :
     (D.pageIso (r + 1) (by omega) (n + 1) (by omega)).hom =
       (E.homologyIso r hr).inv ≫ (D.homologyIso r hr n h).hom ≫ (X.derivedIterSuccIso n).hom := by
-  rw [Iso.eq_inv_comp]
+  rw [CategoryTheory.Iso.eq_inv_comp]
   exact D.homologyIso_pageIso r hr n h
 
 /-- The inverse of `pageIso` at `r + 1`, see `pageIso_succ_hom`. -/
 lemma pageIso_succ_inv (r : ℤ) (hr : 1 ≤ r) (n : ℕ) (h : (r - 1).toNat = n) :
     (D.pageIso (r + 1) (by omega) (n + 1) (by omega)).inv =
       (X.derivedIterSuccIso n).inv ≫ (D.homologyIso r hr n h).inv ≫ (E.homologyIso r hr).hom := by
-  rw [← cancel_epi (D.pageIso (r + 1) (by omega) (n + 1) (by omega)).hom, Iso.hom_inv_id,
+  rw [← CategoryTheory.cancel_epi (D.pageIso (r + 1) (by omega) (n + 1) (by omega)).hom, CategoryTheory.Iso.hom_inv_id,
     D.pageIso_succ_hom r hr n h]
-  simp [assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id]
+  simp [assoc, CategoryTheory.Iso.hom_inv_id_assoc, CategoryTheory.Iso.inv_hom_id]
 
 /-- `E_1 ≅ E`: `pageIso` at `r = 1` followed by `E^{(0)} = E`. -/
 noncomputable def pageOneIso : E.X 1 ≅ X.E :=
-  D.pageIso 1 le_rfl 0 rfl ≪≫ eqToIso (congrArg (fun D : X.IterData 0 ↦ D.Y.E) X.iterData_zero)
+  D.pageIso 1 le_rfl 0 rfl ≪≫ CategoryTheory.eqToIso (congrArg (fun D : X.IterData 0 ↦ D.Y.E) X.iterData_zero)
 
 /-- `pageOneIso.hom` is `pageIso.hom` followed by an `eqToHom`. -/
 lemma pageOneIso_hom :
     D.pageOneIso.hom = (D.pageIso 1 le_rfl 0 rfl).hom ≫
-      eqToHom (congrArg (fun D : X.IterData 0 ↦ D.Y.E) X.iterData_zero) := by
+      CategoryTheory.eqToHom (congrArg (fun D : X.IterData 0 ↦ D.Y.E) X.iterData_zero) := by
   unfold pageOneIso
-  rw [Iso.trans_hom, eqToIso.hom]
+  rw [CategoryTheory.Iso.trans_hom, CategoryTheory.eqToIso.hom]
 
 /-- `pageOneIso.inv` is an `eqToHom` followed by `pageIso.inv`. -/
 lemma pageOneIso_inv :
-    D.pageOneIso.inv = eqToHom (congrArg (fun D : X.IterData 0 ↦ D.Y.E) X.iterData_zero).symm ≫
+    D.pageOneIso.inv = CategoryTheory.eqToHom (congrArg (fun D : X.IterData 0 ↦ D.Y.E) X.iterData_zero).symm ≫
       (D.pageIso 1 le_rfl 0 rfl).inv := by
   unfold pageOneIso
-  rw [Iso.trans_inv, eqToIso.inv]
+  rw [CategoryTheory.Iso.trans_inv, CategoryTheory.eqToIso.inv]
 
 /-- `d_1 = d` under `E_1 ≅ E`. -/
 lemma d_one : E.d 1 ≫ D.pageOneIso.hom = D.pageOneIso.hom ≫ X.d := by
   rw [D.pageOneIso_hom, ← assoc, D.d_pageIso_hom 1 le_rfl 0 rfl, assoc, assoc,
-    eqToHom_naturality (fun D : X.IterData 0 ↦ D.Y.d) X.iterData_zero]
+    CategoryTheory.eqToHom_naturality (fun D : X.IterData 0 ↦ D.Y.d) X.iterData_zero]
 
 /-- `d_1` as a conjugate of `d` by `E_1 ≅ E`. -/
 lemma d_one_eq : E.d 1 = D.pageOneIso.hom ≫ X.d ≫ D.pageOneIso.inv := by
-  rw [← assoc, Iso.eq_comp_inv]
+  rw [← assoc, CategoryTheory.Iso.eq_comp_inv]
   exact D.d_one
 
 /-- `E_2 ≅ E'`: `pageIso` at `r = 2` followed by `E^{(1)} = E'`. -/
 noncomputable def pageTwoIso : E.X 2 ≅ X.derived.E :=
-  D.pageIso 2 (by omega) 1 rfl ≪≫ eqToIso (congrArg ExactCouple.E X.derivedIter_one)
+  D.pageIso 2 (by omega) 1 rfl ≪≫ CategoryTheory.eqToIso (congrArg ExactCouple.E X.derivedIter_one)
 
 /-- `pageTwoIso.hom` is `pageIso.hom` followed by an `eqToHom`. -/
 lemma pageTwoIso_hom :
     D.pageTwoIso.hom = (D.pageIso 2 (by omega) 1 rfl).hom ≫
-      eqToHom (congrArg ExactCouple.E X.derivedIter_one) := by
+      CategoryTheory.eqToHom (congrArg ExactCouple.E X.derivedIter_one) := by
   unfold pageTwoIso
-  rw [Iso.trans_hom, eqToIso.hom]
+  rw [CategoryTheory.Iso.trans_hom, CategoryTheory.eqToIso.hom]
 
 /-- `d_2 = g' ∘ f'` under `E_2 ≅ E'`. -/
 lemma d_two : E.d 2 ≫ D.pageTwoIso.hom = D.pageTwoIso.hom ≫ (X.f' ≫ X.g') := by
   rw [D.pageTwoIso_hom, ← assoc, D.d_pageIso_hom 2 (by omega) 1 rfl, assoc, assoc,
-    eqToHom_naturality (fun Y : ExactCouple C ↦ Y.d) X.derivedIter_one, d_def]
+    CategoryTheory.eqToHom_naturality (fun Y : ExactCouple C ↦ Y.d) X.derivedIter_one, d_def]
 
 end DerivedPages
 
@@ -371,35 +373,35 @@ lemma spectralSequence_d_two :
 
 section Generic
 
-variable (E : Ungraded C 1) (e₁ : E.X 1 le_rfl ≅ X.E)
+variable (E : SpectralSequence.Ungraded C 1) (e₁ : E.X 1 le_rfl ≅ X.E)
 
 /-- `g ≫ e₁⁻¹ : A ⟶ E_1` factors through `f⁻¹(Im α^n)`, since `g ≫ f = 0`. -/
 lemma pullback_factors_g (n : ℕ) :
-    ((Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)).Factors
+    ((CategoryTheory.Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)).Factors
       (X.g ≫ e₁.inv) :=
   pullback_factors _ _ _
-    (by rw [assoc, Iso.inv_hom_id_assoc, X.g_f]; exact Subobject.factors_zero)
+    (by rw [assoc, CategoryTheory.Iso.inv_hom_id_assoc, X.g_f]; exact CategoryTheory.Subobject.factors_zero)
 
 /-- `g ≫ e₁⁻¹` factors through `Z_s` as soon as `Z_s = f⁻¹(Im α^n)`. -/
 lemma factors_of_eq {s : ℤ} {n : ℕ}
-    (hZ : E.Z () s = (Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)) :
-    (E.Z () s).Factors (X.g ≫ e₁.inv) := by
+    (hZ : (SpectralSequence.Z E () s) = (CategoryTheory.Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)) :
+    ((SpectralSequence.Z E () s)).Factors (X.g ≫ e₁.inv) := by
   rw [hZ]
   exact X.pullback_factors_g E e₁ n
 
 /-- `Z_1 = E_1 = f⁻¹(Im α^0)` under `E_1 ≅ E`. -/
 theorem Z_one :
-    E.Z () 1 = (Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ 0).asHom) := by
-  rw [Z_self]
-  simp only [pow_zero, End.one_asHom]
-  rw [Subobject.imageSubobject_eq_top_of_epi, Subobject.pullback_top]
+    (SpectralSequence.Z E () 1) = (CategoryTheory.Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ 0).asHom) := by
+  rw [SpectralSequence.Z_self]
+  simp only [pow_zero, CategoryTheory.End.one_asHom]
+  rw [Subobject.imageSubobject_eq_top_of_epi, CategoryTheory.Subobject.pullback_top]
 
 /-- `B_1 = 0 = g(Ker α^0)` under `E_1 ≅ E`. -/
 theorem B_one :
-    E.B () 1 = (Subobject.exists (X.g ≫ e₁.inv)).obj (kernelSubobject (X.α ^ 0).asHom) := by
-  rw [B_self]
-  simp only [pow_zero, End.one_asHom]
-  rw [Subobject.kernelSubobject_eq_bot_of_mono, (Subobject.existsPullbackAdj _).gc.l_bot]
+    (SpectralSequence.B E () 1) = (CategoryTheory.Subobject.«exists» (X.g ≫ e₁.inv)).obj (kernelSubobject (X.α ^ 0).asHom) := by
+  rw [SpectralSequence.B_self]
+  simp only [pow_zero, CategoryTheory.End.one_asHom]
+  rw [Subobject.kernelSubobject_eq_bot_of_mono, (CategoryTheory.Subobject.existsPullbackAdj _).gc.l_bot]
 
 /-- The data carried through the 011T induction at stage `s` (with `n = s - 1`), for an
 ungraded spectral sequence `E` with `e₁ : E_1 ≅ E`: an exact couple `Y` with `E_s ≅ Y.E`
@@ -418,11 +420,11 @@ structure Package (s : ℤ) (hs : 1 ≤ s) (n : ℕ) where
   /-- The inclusion `Y.A ↪ A`. -/
   ι : Y.A ⟶ X.A
   /-- `ι` is a monomorphism. -/
-  [mono_ι : Mono ι]
+  [mono_ι : CategoryTheory.Mono ι]
   /-- The projection `A ↠ Y.A`. -/
   π : X.A ⟶ Y.A
   /-- `π` is an epimorphism. -/
-  [epi_π : Epi π]
+  [epi_π : CategoryTheory.Epi π]
   /-- `π ≫ ι = α ^ n`. -/
   π_ι : π ≫ ι = (X.α ^ n).asHom
   /-- `ι` intertwines `Y.α` and `α`. -/
@@ -430,17 +432,17 @@ structure Package (s : ℤ) (hs : 1 ≤ s) (n : ℕ) where
   /-- `π` intertwines `α` and `Y.α`. -/
   π_α : π ≫ Y.α.asHom = X.α.asHom ≫ π
   /-- `Z_s = f⁻¹(Im α^n)` under `E_1 ≅ E`. -/
-  hZ : E.Z () s = (Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)
+  hZ : (SpectralSequence.Z E () s) = (CategoryTheory.Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)
   /-- `B_s = g(Ker α^n)` under `E_1 ≅ E`. -/
-  hB : E.B () s = (Subobject.exists (X.g ≫ e₁.inv)).obj (kernelSubobject (X.α ^ n).asHom)
+  hB : (SpectralSequence.B E () s) = (CategoryTheory.Subobject.«exists» (X.g ≫ e₁.inv)).obj (kernelSubobject (X.α ^ n).asHom)
   /-- `q_s ≫ φ ≫ Y.f ≫ ι` is the restriction of `f` to `Z_s ⊆ E_1 ≅ E`. -/
-  q_f : E.q () s hs ≫ φ.hom ≫ Y.f ≫ ι = (E.Z () s).arrow ≫ e₁.hom ≫ X.f
+  q_f : (SpectralSequence.q E () s hs) ≫ φ.hom ≫ Y.f ≫ ι = ((SpectralSequence.Z E () s)).arrow ≫ e₁.hom ≫ X.f
   /-- The lift of `g ≫ e₁⁻¹` to `Z_s`. -/
-  ℓ : X.A ⟶ (E.Z () s : C)
+  ℓ : X.A ⟶ ((SpectralSequence.Z E () s) : C)
   /-- `ℓ` lifts `g ≫ e₁⁻¹`. -/
-  ℓ_arrow : ℓ ≫ (E.Z () s).arrow = X.g ≫ e₁.inv
+  ℓ_arrow : ℓ ≫ ((SpectralSequence.Z E () s)).arrow = X.g ≫ e₁.inv
   /-- `π ≫ Y.g ≫ φ⁻¹` is the class of the lift `ℓ` of `g` in `E_s = Z_s/B_s`. -/
-  π_g : π ≫ Y.g ≫ φ.inv = ℓ ≫ E.q () s hs
+  π_g : π ≫ Y.g ≫ φ.inv = ℓ ≫ (SpectralSequence.q E () s hs)
 
 namespace Package
 
@@ -452,9 +454,9 @@ variable (P : Package X E e₁ s hs n)
 
 /-- `ι(Im Y.α) = Im α^{n+1}`. -/
 lemma map_ι_imageSubobject_α :
-    (Subobject.map P.ι).obj (imageSubobject P.Y.α.asHom) =
+    (CategoryTheory.Subobject.map P.ι).obj (imageSubobject P.Y.α.asHom) =
       imageSubobject (X.α ^ (n + 1)).asHom := by
-  rw [← Subobject.exists_iso_map, ← Subobject.imageSubobject_comp_eq_exists, P.α_ι,
+  rw [← CategoryTheory.Subobject.exists_iso_map, ← Subobject.imageSubobject_comp_eq_exists, P.α_ι,
     Subobject.imageSubobject_comp_eq_exists, ← Subobject.exists_obj_top P.ι,
     ← Subobject.imageSubobject_eq_top_of_epi P.π, ← Subobject.imageSubobject_comp_eq_exists,
     P.π_ι, ← Subobject.imageSubobject_comp_eq_exists, pow_succ_eq']
@@ -462,57 +464,57 @@ lemma map_ι_imageSubobject_α :
 /-- `Ker Y.α = π(Ker α^{n+1})`. -/
 lemma kernelSubobject_α_eq_exists_π :
     kernelSubobject P.Y.α.asHom =
-      (Subobject.exists P.π).obj (kernelSubobject (X.α ^ (n + 1)).asHom) := by
+      (CategoryTheory.Subobject.«exists» P.π).obj (kernelSubobject (X.α ^ (n + 1)).asHom) := by
   rw [← Abelian.Subobject.exists_pullback_eq_self_of_epi P.π (kernelSubobject P.Y.α.asHom),
-    Subobject.pullback_kernelSubobject, P.π_α, ← kernelSubobject_comp_mono (X.α.asHom ≫ P.π) P.ι,
+    CategoryTheory.Subobject.pullback_kernelSubobject, P.π_α, ← kernelSubobject_comp_mono (X.α.asHom ≫ P.π) P.ι,
     pow_succ_eq, ← P.π_ι, ← assoc]
 
 /-- `Ker d_s = (φ ≫ Y.f ≫ ι)⁻¹(Im α^{n+1})`, by 011R (1) for `Y`. -/
 lemma kernelSubobject_d_eq :
-    kernelSubobject (E.d s hs) = (Subobject.pullback (P.φ.hom ≫ P.Y.f ≫ P.ι)).obj
+    kernelSubobject (E.d s hs) = (CategoryTheory.Subobject.pullback (P.φ.hom ≫ P.Y.f ≫ P.ι)).obj
       (imageSubobject (X.α ^ (n + 1)).asHom) := by
-  rw [P.hd, ← assoc, kernelSubobject_comp_mono, ← Subobject.pullback_kernelSubobject,
+  rw [P.hd, ← assoc, kernelSubobject_comp_mono, ← CategoryTheory.Subobject.pullback_kernelSubobject,
     P.Y.kernelSubobject_d_eq_pullback_imageSubobject,
-    ← Subobject.pullback_map_self P.ι (imageSubobject P.Y.α.asHom),
-    P.map_ι_imageSubobject_α, Subobject.pullback_comp, Subobject.pullback_comp]
+    ← CategoryTheory.Subobject.pullback_map_self P.ι (imageSubobject P.Y.α.asHom),
+    P.map_ι_imageSubobject_α, CategoryTheory.Subobject.pullback_comp, CategoryTheory.Subobject.pullback_comp]
 
 /-- `Im d_s = (ℓ ≫ q_s)(Ker α^{n+1})`, by 011R (2) for `Y`. -/
 lemma imageSubobject_d_eq :
     imageSubobject (E.d s hs) =
-      (Subobject.exists (P.ℓ ≫ E.q () s hs)).obj (kernelSubobject (X.α ^ (n + 1)).asHom) := by
+      (CategoryTheory.Subobject.«exists» (P.ℓ ≫ (SpectralSequence.q E () s hs))).obj (kernelSubobject (X.α ^ (n + 1)).asHom) := by
   rw [P.hd, ← assoc, Subobject.imageSubobject_comp_eq_exists, Subobject.imageSubobject_iso_comp',
     P.Y.imageSubobject_d_eq_exists_kernelSubobject, P.kernelSubobject_α_eq_exists_π,
-    ← Subobject.exists_comp, ← Subobject.exists_comp, P.π_g]
+    ← CategoryTheory.Subobject.exists_comp, ← CategoryTheory.Subobject.exists_comp, P.π_g]
 
 include P in
 /-- `Z_{s+1} = f⁻¹(Im α^{n+1})`, from `Z_{s+1} = q_s⁻¹(Ker d_s)` pushed into `E_1`. -/
 theorem Z_step :
-    E.Z () (s + 1) =
-      (Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ (n + 1)).asHom) := by
-  have hle : (Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ (n + 1)).asHom) ≤
-      E.Z () s := by
+    (SpectralSequence.Z E () (s + 1)) =
+      (CategoryTheory.Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ (n + 1)).asHom) := by
+  have hle : (CategoryTheory.Subobject.pullback (e₁.hom ≫ X.f)).obj (imageSubobject (X.α ^ (n + 1)).asHom) ≤
+      (SpectralSequence.Z E () s) := by
     rw [P.hZ]
-    exact (Subobject.pullback _).monotone.imp (X.imageSubobject_pow_succ_le n)
-  rw [Ungraded.Z_add_one E s hs, P.kernelSubobject_d_eq,
-    ← Subobject.pullback_comp, P.q_f, Subobject.pullback_comp, ← Subobject.inf_eq_map_pullback,
+    exact (CategoryTheory.Subobject.pullback _).monotone.imp (X.imageSubobject_pow_succ_le n)
+  rw [SpectralSequence.Ungraded.Z_add_one E s hs, P.kernelSubobject_d_eq,
+    ← CategoryTheory.Subobject.pullback_comp, P.q_f, CategoryTheory.Subobject.pullback_comp, ← CategoryTheory.Subobject.inf_eq_map_pullback,
     inf_eq_right.2 hle]
 
 include P in
 /-- `B_{s+1} = g(Ker α^{n+1})`, from `B_{s+1} = q_s⁻¹(Im d_s)` pushed into `E_1`. -/
 theorem B_step :
-    E.B () (s + 1) =
-      (Subobject.exists (X.g ≫ e₁.inv)).obj (kernelSubobject (X.α ^ (n + 1)).asHom) := by
-  rw [Ungraded.B_add_one E s hs, P.imageSubobject_d_eq,
-    Subobject.exists_comp, Abelian.Subobject.pullback_exists_eq_sup, E.kernelSubobject_q () s hs,
-    (Subobject.mapPullbackAdj (E.Z () s).arrow).gc.l_sup, ← Subobject.inf_eq_map_pullback,
-    inf_eq_right.2 (E.B_le_Z () s), ← Subobject.exists_iso_map, ← Subobject.exists_comp,
+    (SpectralSequence.B E () (s + 1)) =
+      (CategoryTheory.Subobject.«exists» (X.g ≫ e₁.inv)).obj (kernelSubobject (X.α ^ (n + 1)).asHom) := by
+  rw [SpectralSequence.Ungraded.B_add_one E s hs, P.imageSubobject_d_eq,
+    CategoryTheory.Subobject.exists_comp, Abelian.Subobject.pullback_exists_eq_sup, (SpectralSequence.kernelSubobject_q E () s hs),
+    (CategoryTheory.Subobject.mapPullbackAdj ((SpectralSequence.Z E () s)).arrow).gc.l_sup, ← CategoryTheory.Subobject.inf_eq_map_pullback,
+    inf_eq_right.2 ((SpectralSequence.B_le_Z E () s)), ← CategoryTheory.Subobject.exists_iso_map, ← CategoryTheory.Subobject.exists_comp,
     P.ℓ_arrow, P.hB,
-    sup_eq_left.2 ((Subobject.exists _).monotone.imp (X.kernelSubobject_pow_le_succ n))]
+    sup_eq_left.2 ((CategoryTheory.Subobject.«exists» _).monotone.imp (X.kernelSubobject_pow_le_succ n))]
 
 /-- `z ≫ d_s = 0` iff `z ≫ φ ≫ Y.d = 0`, as `d_s` is `Y.d` conjugated by `φ`. -/
 private theorem comp_d_eq_zero_iff {T : C} (z : T ⟶ E.X s hs) :
     z ≫ E.d s hs = 0 ↔ (z ≫ P.φ.hom) ≫ P.Y.d = 0 := by
-  rw [P.hd, ← assoc, ← assoc, Preadditive.IsIso.comp_right_eq_zero]
+  rw [P.hd, ← assoc, ← assoc, CategoryTheory.Preadditive.IsIso.comp_right_eq_zero]
 
 /-- The `q_f` compatibility at stage `s + 1`: for any factorisation `f' ≫ ι'` of the derived
 `f` of `Y` through `A'` (`hf'`) and any identification `ψ` of `H(E_s)` with `Ker Y.d/Im Y.d`
@@ -526,13 +528,13 @@ theorem q_f_step {A' : C} (ι' : A' ⟶ P.Y.A) (f' : P.Y.dComplex.homology ⟶ A
       (hz' : (z ≫ P.φ.hom) ≫ P.Y.d = 0),
       (E.page s hs).liftCycles z () rfl hz ≫ (E.page s hs).homologyπ () ≫ ψ.hom =
         P.Y.dComplex.liftCycles (z ≫ P.φ.hom) hz' ≫ P.Y.dComplex.homologyπ) :
-    E.q () (s + 1) (by omega) ≫ (E.homologyIso s hs).inv ≫ ψ.hom ≫ f' ≫ ι' ≫ P.ι =
-      (E.Z () (s + 1)).arrow ≫ e₁.hom ≫ X.f := by
-  have hz := E.ofLE_q_d () s hs
-  rw [E.q_add_one () s hs]
-  simp only [assoc, Iso.hom_inv_id_assoc]
+    (SpectralSequence.q E () (s + 1) (by omega)) ≫ (E.homologyIso s hs).inv ≫ ψ.hom ≫ f' ≫ ι' ≫ P.ι =
+      ((SpectralSequence.Z E () (s + 1))).arrow ≫ e₁.hom ≫ X.f := by
+  have hz := (SpectralSequence.ofLE_q_d E () s hs)
+  rw [(SpectralSequence.q_add_one E () s hs)]
+  simp only [assoc, CategoryTheory.Iso.hom_inv_id_assoc]
   rw [reassoc_of% (hψ _ hz ((P.comp_d_eq_zero_iff _).1 hz)), reassoc_of% hf',
-    ShortComplex.liftCycles_i_assoc, assoc, assoc, P.q_f, Subobject.ofLE_arrow_assoc]
+    CategoryTheory.ShortComplex.liftCycles_i_assoc, assoc, assoc, P.q_f, CategoryTheory.Subobject.ofLE_arrow_assoc]
 
 /-- The `π_g` compatibility at stage `s + 1`: for any factorisation `π' ≫ g'` of the derived
 `g` of `Y` through `A'` (`hg'`), any identification `ψ` of `H(E_s)` with `Ker Y.d/Im Y.d`
@@ -546,51 +548,51 @@ theorem π_g_step {A' : C} (π' : P.Y.A ⟶ A') (g' : A' ⟶ P.Y.dComplex.homolo
       (hz' : (z ≫ P.φ.hom) ≫ P.Y.d = 0),
       (E.page s hs).liftCycles z () rfl hz ≫ (E.page s hs).homologyπ () ≫ ψ.hom =
         P.Y.dComplex.liftCycles (z ≫ P.φ.hom) hz' ≫ P.Y.dComplex.homologyπ)
-    (ℓ' : X.A ⟶ (E.Z () (s + 1) : C)) (hℓ' : ℓ' ≫ (E.Z () (s + 1)).arrow = X.g ≫ e₁.inv) :
-    P.π ≫ π' ≫ g' ≫ ψ.inv ≫ (E.homologyIso s hs).hom = ℓ' ≫ E.q () (s + 1) (by omega) := by
-  have hℓℓ : ℓ' ≫ Subobject.ofLE (E.Z () (s + 1)) (E.Z () s)
-      ((E.Z_antitone ()).imp (by lia)) = P.ℓ := by
-    rw [← cancel_mono (E.Z () s).arrow, assoc, Subobject.ofLE_arrow, hℓ', P.ℓ_arrow]
-  have hπg : (P.ℓ ≫ E.q () s hs) ≫ P.φ.hom = P.π ≫ P.Y.g := by
-    rw [← P.π_g, assoc, assoc, Iso.inv_hom_id, comp_id]
-  have hz' : ((P.ℓ ≫ E.q () s hs) ≫ P.φ.hom) ≫ P.Y.d = 0 := by
+    (ℓ' : X.A ⟶ ((SpectralSequence.Z E () (s + 1)) : C)) (hℓ' : ℓ' ≫ ((SpectralSequence.Z E () (s + 1))).arrow = X.g ≫ e₁.inv) :
+    P.π ≫ π' ≫ g' ≫ ψ.inv ≫ (E.homologyIso s hs).hom = ℓ' ≫ (SpectralSequence.q E () (s + 1) (by omega)) := by
+  have hℓℓ : ℓ' ≫ CategoryTheory.Subobject.ofLE ((SpectralSequence.Z E () (s + 1))) ((SpectralSequence.Z E () s))
+      (((SpectralSequence.Z_antitone E ())).imp (by lia)) = P.ℓ := by
+    rw [← CategoryTheory.cancel_mono ((SpectralSequence.Z E () s)).arrow, assoc, CategoryTheory.Subobject.ofLE_arrow, hℓ', P.ℓ_arrow]
+  have hπg : (P.ℓ ≫ (SpectralSequence.q E () s hs)) ≫ P.φ.hom = P.π ≫ P.Y.g := by
+    rw [← P.π_g, assoc, assoc, CategoryTheory.Iso.inv_hom_id, comp_id]
+  have hz' : ((P.ℓ ≫ (SpectralSequence.q E () s hs)) ≫ P.φ.hom) ≫ P.Y.d = 0 := by
     rw [hπg, assoc, P.Y.g_d, comp_zero]
   have hz := (P.comp_d_eq_zero_iff _).2 hz'
-  have hlift : (E.page s hs).liftCycles (ℓ' ≫ Subobject.ofLE (E.Z () (s + 1)) (E.Z () s)
-      ((E.Z_antitone ()).imp (by lia)) ≫ E.q () s hs) () rfl
+  have hlift : (E.page s hs).liftCycles (ℓ' ≫ CategoryTheory.Subobject.ofLE ((SpectralSequence.Z E () (s + 1))) ((SpectralSequence.Z E () s))
+      (((SpectralSequence.Z_antitone E ())).imp (by lia)) ≫ (SpectralSequence.q E () s hs)) () rfl
         (by rw [← assoc, hℓℓ]; exact hz) =
-      (E.page s hs).liftCycles (P.ℓ ≫ E.q () s hs) () rfl hz := by
-    rw [← cancel_mono ((E.page s hs).iCycles ()), HomologicalComplex.liftCycles_i,
+      (E.page s hs).liftCycles (P.ℓ ≫ (SpectralSequence.q E () s hs)) () rfl hz := by
+    rw [← CategoryTheory.cancel_mono ((E.page s hs).iCycles ()), HomologicalComplex.liftCycles_i,
       HomologicalComplex.liftCycles_i, ← assoc, hℓℓ]
-  have hlift' : P.Y.dComplex.liftCycles ((P.ℓ ≫ E.q () s hs) ≫ P.φ.hom) hz' =
+  have hlift' : P.Y.dComplex.liftCycles ((P.ℓ ≫ (SpectralSequence.q E () s hs)) ≫ P.φ.hom) hz' =
       P.π ≫ P.Y.dComplex.liftCycles P.Y.g P.Y.g_dComplex_g := by
-    rw [← cancel_mono P.Y.dComplex.iCycles, ShortComplex.liftCycles_i, hπg, assoc,
-      ShortComplex.liftCycles_i]
-  rw [E.q_add_one () s hs, HomologicalComplex.comp_liftCycles_assoc, hlift,
-    ← cancel_mono (E.homologyIso s hs).inv, ← cancel_mono ψ.hom]
-  simp only [assoc, Iso.hom_inv_id, Iso.inv_hom_id, comp_id]
+    rw [← CategoryTheory.cancel_mono P.Y.dComplex.iCycles, CategoryTheory.ShortComplex.liftCycles_i, hπg, assoc,
+      CategoryTheory.ShortComplex.liftCycles_i]
+  rw [(SpectralSequence.q_add_one E () s hs), HomologicalComplex.comp_liftCycles_assoc, hlift,
+    ← CategoryTheory.cancel_mono (E.homologyIso s hs).inv, ← CategoryTheory.cancel_mono ψ.hom]
+  simp only [assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Iso.inv_hom_id, comp_id]
   rw [hψ _ hz hz', hlift', assoc, hg']
 
 /-- The formula for `d_s` from the package: for `x : T ⟶ Z_s` and `y : T ⟶ A` with
 `f x = α^n y` (under `E_1 ≅ E`), `d_s(x̄) = \overline{ℓ y}`, the class of the lift `y ≫ ℓ` of
 `g ∘ y` (Lean's `y ≫ g`) to `Z_s`. -/
-theorem q_d {T : C} (x : T ⟶ (E.Z () s : C)) (y : T ⟶ X.A)
-    (h : x ≫ (E.Z () s).arrow ≫ e₁.hom ≫ X.f = y ≫ (X.α ^ n).asHom) :
-    x ≫ E.q () s hs ≫ E.d s hs = (y ≫ P.ℓ) ≫ E.q () s hs := by
-  have h1 : x ≫ E.q () s hs ≫ P.φ.hom ≫ P.Y.f = y ≫ P.π := by
-    rw [← cancel_mono P.ι, assoc, assoc, assoc, P.q_f, assoc, P.π_ι, h]
+theorem q_d {T : C} (x : T ⟶ ((SpectralSequence.Z E () s) : C)) (y : T ⟶ X.A)
+    (h : x ≫ ((SpectralSequence.Z E () s)).arrow ≫ e₁.hom ≫ X.f = y ≫ (X.α ^ n).asHom) :
+    x ≫ (SpectralSequence.q E () s hs) ≫ E.d s hs = (y ≫ P.ℓ) ≫ (SpectralSequence.q E () s hs) := by
+  have h1 : x ≫ (SpectralSequence.q E () s hs) ≫ P.φ.hom ≫ P.Y.f = y ≫ P.π := by
+    rw [← CategoryTheory.cancel_mono P.ι, assoc, assoc, assoc, P.q_f, assoc, P.π_ι, h]
   rw [P.hd, P.Y.d_def, assoc P.Y.f, reassoc_of% h1, P.π_g, assoc]
 
 include P in
 /-- The formula for `d_s` spelled with `Subobject.factorThru`: `d_s(x̄) = \overline{g y}`, with
 the lift of `g ≫ e₁⁻¹` to `Z_s` given by any factorisation witness `hfac`. -/
-theorem q_d_factorThru (hfac : (E.Z () s).Factors (X.g ≫ e₁.inv)) {T : C}
-    (x : T ⟶ (E.Z () s : C)) (y : T ⟶ X.A)
-    (h : x ≫ (E.Z () s).arrow ≫ e₁.hom ≫ X.f = y ≫ (X.α ^ n).asHom) :
-    x ≫ E.q () s hs ≫ E.d s hs =
-      y ≫ (E.Z () s).factorThru (X.g ≫ e₁.inv) hfac ≫ E.q () s hs := by
-  have hℓ : (E.Z () s).factorThru (X.g ≫ e₁.inv) hfac = P.ℓ := by
-    rw [← cancel_mono (E.Z () s).arrow, Subobject.factorThru_arrow, P.ℓ_arrow]
+theorem q_d_factorThru (hfac : ((SpectralSequence.Z E () s)).Factors (X.g ≫ e₁.inv)) {T : C}
+    (x : T ⟶ ((SpectralSequence.Z E () s) : C)) (y : T ⟶ X.A)
+    (h : x ≫ ((SpectralSequence.Z E () s)).arrow ≫ e₁.hom ≫ X.f = y ≫ (X.α ^ n).asHom) :
+    x ≫ (SpectralSequence.q E () s hs) ≫ E.d s hs =
+      y ≫ ((SpectralSequence.Z E () s)).factorThru (X.g ≫ e₁.inv) hfac ≫ (SpectralSequence.q E () s hs) := by
+  have hℓ : ((SpectralSequence.Z E () s)).factorThru (X.g ≫ e₁.inv) hfac = P.ℓ := by
+    rw [← CategoryTheory.cancel_mono ((SpectralSequence.Z E () s)).arrow, CategoryTheory.Subobject.factorThru_arrow, P.ℓ_arrow]
   rw [P.q_d x y h, hℓ, assoc]
 
 end Package
@@ -601,7 +603,7 @@ end Generic
 
 namespace DerivedPages
 
-variable {X} {E : Ungraded C 1} (D : X.DerivedPages E)
+variable {X} {E : SpectralSequence.Ungraded C 1} (D : X.DerivedPages E)
 
 /-- The invariant of the 011T induction at stage `s` (with `n = s - 1`): the closed forms of
 `Z_s` and `B_s` under `E_1 ≅ E`, and the compatibilities of the quotient map `q_s : Z_s ↠ E_s`
@@ -609,15 +611,15 @@ with `f^{(n)} ≫ ι` and `π ≫ g^{(n)}` through `E_s ≅ E^{(n)}`, where `ι 
 `π : A ↠ A^{(n)}` are the iterated data `iterData n`. -/
 structure Invariant (s : ℤ) (hs : 1 ≤ s) (n : ℕ) (h : (s - 1).toNat = n) : Prop where
   /-- `Z_s = f⁻¹(Im α^n)` under `E_1 ≅ E`. -/
-  hZ : E.Z () s = (Subobject.pullback (D.pageOneIso.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)
+  hZ : (SpectralSequence.Z E () s) = (CategoryTheory.Subobject.pullback (D.pageOneIso.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom)
   /-- `B_s = g(Ker α^n)` under `E_1 ≅ E`. -/
-  hB : E.B () s = (Subobject.exists (X.g ≫ D.pageOneIso.inv)).obj (kernelSubobject (X.α ^ n).asHom)
+  hB : (SpectralSequence.B E () s) = (CategoryTheory.Subobject.«exists» (X.g ≫ D.pageOneIso.inv)).obj (kernelSubobject (X.α ^ n).asHom)
   /-- `q_s ≫ pageIso ≫ f^{(n)} ≫ ι` is the restriction of `f` to `Z_s ⊆ E_1 ≅ E`. -/
-  q_f : E.q () s hs ≫ (D.pageIso s hs n h).hom ≫ (X.derivedIter n).f ≫ (X.iterData n).ι =
-    (E.Z () s).arrow ≫ D.pageOneIso.hom ≫ X.f
+  q_f : (SpectralSequence.q E () s hs) ≫ (D.pageIso s hs n h).hom ≫ (X.derivedIter n).f ≫ (X.iterData n).ι =
+    ((SpectralSequence.Z E () s)).arrow ≫ D.pageOneIso.hom ≫ X.f
   /-- `π ≫ g^{(n)} ≫ pageIso⁻¹` is the class in `E_s = Z_s/B_s` of the lift of `g` to `Z_s`. -/
   π_g : (X.iterData n).π ≫ (X.derivedIter n).g ≫ (D.pageIso s hs n h).inv =
-    (E.Z () s).factorThru (X.g ≫ D.pageOneIso.inv) (X.factors_of_eq _ _ hZ) ≫ E.q () s hs
+    ((SpectralSequence.Z E () s)).factorThru (X.g ≫ D.pageOneIso.inv) (X.factors_of_eq _ _ hZ) ≫ (SpectralSequence.q E () s hs)
 
 namespace Invariant
 
@@ -639,8 +641,8 @@ noncomputable abbrev toPackage (I : D.Invariant s hs n h) :
   hZ := I.hZ
   hB := I.hB
   q_f := I.q_f
-  ℓ := (E.Z () s).factorThru (X.g ≫ D.pageOneIso.inv) (X.factors_of_eq _ _ I.hZ)
-  ℓ_arrow := Subobject.factorThru_arrow _ _ _
+  ℓ := ((SpectralSequence.Z E () s)).factorThru (X.g ≫ D.pageOneIso.inv) (X.factors_of_eq _ _ I.hZ)
+  ℓ_arrow := CategoryTheory.Subobject.factorThru_arrow _ _ _
   π_g := I.π_g
 
 /-- The inductive step: the invariant at stage `s` gives the invariant at stage `s + 1`, by the
@@ -652,18 +654,18 @@ theorem step (I : D.Invariant s hs n h) : D.Invariant (s + 1) (by omega) (n + 1)
   q_f := by
     rw [D.pageIso_succ_hom s hs n h, X.derivedIterSuccIso_hom,
       IterData.f_ι_eqToHom _ (X.iterData_succ n)]
-    simp only [assoc, eqToHom_trans_assoc, eqToHom_refl, id_comp]
-    exact (I.toPackage.q_f_step (Abelian.image.ι (X.derivedIter n).α.asHom)
+    simp only [assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, id_comp]
+    exact (I.toPackage.q_f_step (CategoryTheory.Abelian.image.ι (X.derivedIter n).α.asHom)
       (X.derivedIter n).f' (X.derivedIter n).homologyπ_f'_ι (D.homologyIso s hs n h)
       (fun z hz hz' ↦ D.liftCycles_homologyπ_homologyIso_hom s hs n h z hz hz'))
   π_g := by
     rw [D.pageIso_succ_inv s hs n h, X.derivedIterSuccIso_inv, ← assoc,
       IterData.π_g_eqToHom _ (X.iterData_succ n)]
-    simp only [assoc, eqToHom_trans_assoc, eqToHom_refl, id_comp]
-    exact (I.toPackage.π_g_step (Abelian.factorThruImage (X.derivedIter n).α.asHom)
+    simp only [assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, id_comp]
+    exact (I.toPackage.π_g_step (CategoryTheory.Abelian.factorThruImage (X.derivedIter n).α.asHom)
       (X.derivedIter n).g' (X.derivedIter n).factorThruImage_g' (D.homologyIso s hs n h)
       (fun z hz hz' ↦ D.liftCycles_homologyπ_homologyIso_hom s hs n h z hz hz') _
-      (Subobject.factorThru_arrow _ _ _))
+      (CategoryTheory.Subobject.factorThru_arrow _ _ _))
 
 end Invariant
 
@@ -673,11 +675,11 @@ theorem invariant_one : D.Invariant 1 le_rfl 0 rfl where
   hZ := X.Z_one _ _
   hB := X.B_one _ _
   q_f := by
-    rw [q_self, D.pageOneIso_hom, IterData.f_ι_eqToHom _ X.iterData_zero]
+    rw [SpectralSequence.q_self, D.pageOneIso_hom, IterData.f_ι_eqToHom _ X.iterData_zero]
     dsimp only [iterDataZero]
     simp [assoc, comp_id]
   π_g := by
-    rw [q_self, Subobject.factorThru_arrow, D.pageOneIso_inv, ← assoc,
+    rw [SpectralSequence.q_self, CategoryTheory.Subobject.factorThru_arrow, D.pageOneIso_inv, ← assoc,
       IterData.π_g_eqToHom _ X.iterData_zero]
     dsimp only [iterDataZero]
     simp [assoc, id_comp]
@@ -694,42 +696,42 @@ theorem invariant (D : X.DerivedPages E) :
 
 /-- `Z_s = f⁻¹(Im α^n)` under `E_1 ≅ E`, for `n = s - 1`. -/
 theorem Z_eq (s : ℤ) (hs : 1 ≤ s) (n : ℕ) (h : (s - 1).toNat = n) :
-    E.Z () s = (Subobject.pullback (D.pageOneIso.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom) :=
+    (SpectralSequence.Z E () s) = (CategoryTheory.Subobject.pullback (D.pageOneIso.hom ≫ X.f)).obj (imageSubobject (X.α ^ n).asHom) :=
   (D.invariant n s hs h).hZ
 
 /-- `B_s = g(Ker α^n)` under `E_1 ≅ E`, for `n = s - 1`. -/
 theorem B_eq (s : ℤ) (hs : 1 ≤ s) (n : ℕ) (h : (s - 1).toNat = n) :
-    E.B () s = (Subobject.exists (X.g ≫ D.pageOneIso.inv)).obj (kernelSubobject (X.α ^ n).asHom) :=
+    (SpectralSequence.B E () s) = (CategoryTheory.Subobject.«exists» (X.g ≫ D.pageOneIso.inv)).obj (kernelSubobject (X.α ^ n).asHom) :=
   (D.invariant n s hs h).hB
 
 /-- Stacks 011T: `Z_{r+1} = f⁻¹(Im α^r)` under `E_1 ≅ E`, for any ungraded spectral sequence
 `E` whose pages are the derived couples of `X`. -/
 @[stacks 011T "`Z_{r+1} = f⁻¹(Im α^r)` under `E_1 ≅ E`, for any `E` with derived-couple pages"]
 theorem Z_succ (r : ℕ) :
-    E.Z () (r + 1) =
-      (Subobject.pullback (D.pageOneIso.hom ≫ X.f)).obj (imageSubobject (X.α ^ r).asHom) :=
+    (SpectralSequence.Z E () (r + 1)) =
+      (CategoryTheory.Subobject.pullback (D.pageOneIso.hom ≫ X.f)).obj (imageSubobject (X.α ^ r).asHom) :=
   D.Z_eq (r + 1) (by omega) r (by omega)
 
 /-- Stacks 011T: `B_{r+1} = g(Ker α^r)` under `E_1 ≅ E`, for any ungraded spectral sequence
 `E` whose pages are the derived couples of `X`. -/
 @[stacks 011T "`B_{r+1} = g(Ker α^r)` under `E_1 ≅ E`, for any `E` with derived-couple pages"]
 theorem B_succ (r : ℕ) :
-    E.B () (r + 1) =
-      (Subobject.exists (X.g ≫ D.pageOneIso.inv)).obj (kernelSubobject (X.α ^ r).asHom) :=
+    (SpectralSequence.B E () (r + 1)) =
+      (CategoryTheory.Subobject.«exists» (X.g ≫ D.pageOneIso.inv)).obj (kernelSubobject (X.α ^ r).asHom) :=
   D.B_eq (r + 1) (by omega) r (by omega)
 
 /-- `g ≫ pageOneIso⁻¹ : A ⟶ E_1` factors through `Z_{r+1}` (since `g ≫ f = 0`). -/
-theorem factors_g (r : ℕ) : (E.Z () (r + 1)).Factors (X.g ≫ D.pageOneIso.inv) :=
+theorem factors_g (r : ℕ) : ((SpectralSequence.Z E () (r + 1))).Factors (X.g ≫ D.pageOneIso.inv) :=
   X.factors_of_eq E D.pageOneIso (D.Z_succ r)
 
 /-- The formula for `d_s` (`n = s - 1`): for `x : T ⟶ Z_s` and `y : T ⟶ A` with `f x = α^n y`
 under `E_1 ≅ E`, `d_s(x̄) = \overline{g y}`, the class of the lift of `y ≫ g` (Stacks' `g ∘ y`)
 to `Z_s` given by any factorisation witness `hfac`. -/
 theorem q_d_eq (s : ℤ) (hs : 1 ≤ s) (n : ℕ) (h : (s - 1).toNat = n)
-    (hfac : (E.Z () s).Factors (X.g ≫ D.pageOneIso.inv)) {T : C} (x : T ⟶ (E.Z () s : C))
-    (y : T ⟶ X.A) (hxy : x ≫ (E.Z () s).arrow ≫ D.pageOneIso.hom ≫ X.f = y ≫ (X.α ^ n).asHom) :
-    x ≫ E.q () s hs ≫ E.d s hs =
-      y ≫ (E.Z () s).factorThru (X.g ≫ D.pageOneIso.inv) hfac ≫ E.q () s hs :=
+    (hfac : ((SpectralSequence.Z E () s)).Factors (X.g ≫ D.pageOneIso.inv)) {T : C} (x : T ⟶ ((SpectralSequence.Z E () s) : C))
+    (y : T ⟶ X.A) (hxy : x ≫ ((SpectralSequence.Z E () s)).arrow ≫ D.pageOneIso.hom ≫ X.f = y ≫ (X.α ^ n).asHom) :
+    x ≫ (SpectralSequence.q E () s hs) ≫ E.d s hs =
+      y ≫ ((SpectralSequence.Z E () s)).factorThru (X.g ≫ D.pageOneIso.inv) hfac ≫ (SpectralSequence.q E () s hs) :=
   (D.invariant n s hs h).toPackage.q_d_factorThru hfac x y hxy
 
 /-- Stacks 011T, the differential: for `x : T ⟶ Z_{r+1}` and `y : T ⟶ A` with `f x = α^r y`
@@ -737,11 +739,11 @@ under `E_1 ≅ E`, `d_{r+1}(x̄) = \overline{g y}`: here `x̄ = x ≫ q_{r+1} : 
 `\overline{g y}` is the class of the lift of `y ≫ g` (Stacks' `g ∘ y`) to `Z_{r+1}` (which
 exists by `factors_g`). -/
 @[stacks 011T "`d_{r+1}(x̄) = \\overline{g y}` for `x ∈ Z_{r+1}`, `y ∈ A` with `f x = α^r y`"]
-theorem d_succ (r : ℕ) {T : C} (x : T ⟶ (E.Z () (r + 1) : C)) (y : T ⟶ X.A)
-    (hxy : x ≫ (E.Z () (r + 1)).arrow ≫ D.pageOneIso.hom ≫ X.f = y ≫ (X.α ^ r).asHom) :
-    x ≫ E.q () (r + 1) ≫ E.d (r + 1) =
-      y ≫ (E.Z () (r + 1)).factorThru (X.g ≫ D.pageOneIso.inv) (D.factors_g r) ≫
-        E.q () (r + 1) :=
+theorem d_succ (r : ℕ) {T : C} (x : T ⟶ ((SpectralSequence.Z E () (r + 1)) : C)) (y : T ⟶ X.A)
+    (hxy : x ≫ ((SpectralSequence.Z E () (r + 1))).arrow ≫ D.pageOneIso.hom ≫ X.f = y ≫ (X.α ^ r).asHom) :
+    x ≫ (SpectralSequence.q E () (r + 1)) ≫ E.d (r + 1) =
+      y ≫ ((SpectralSequence.Z E () (r + 1))).factorThru (X.g ≫ D.pageOneIso.inv) (D.factors_g r) ≫
+        (SpectralSequence.q E () (r + 1)) :=
   D.q_d_eq (r + 1) (by omega) r (by omega) (D.factors_g r) x y hxy
 
 end DerivedPages
@@ -750,27 +752,27 @@ end DerivedPages
 
 /-- `Z_{r+1} = f⁻¹(Im α^r)` in the spectral sequence of `X`, under `E_1 ≅ E`. -/
 theorem spectralSequence_Z_succ (r : ℕ) :
-    X.spectralSequence.Z () (r + 1) =
-      (Subobject.pullback (X.spectralSequenceXOneIso.hom ≫ X.f)).obj
+    (SpectralSequence.Z X.spectralSequence () (r + 1)) =
+      (CategoryTheory.Subobject.pullback (X.spectralSequenceXOneIso.hom ≫ X.f)).obj
         (imageSubobject (X.α ^ r).asHom) :=
   X.spectralSequenceDerivedPages.Z_succ r
 
 /-- `B_{r+1} = g(Ker α^r)` in the spectral sequence of `X`, under `E_1 ≅ E`. -/
 theorem spectralSequence_B_succ (r : ℕ) :
-    X.spectralSequence.B () (r + 1) =
-      (Subobject.exists (X.g ≫ X.spectralSequenceXOneIso.inv)).obj
+    (SpectralSequence.B X.spectralSequence () (r + 1)) =
+      (CategoryTheory.Subobject.«exists» (X.g ≫ X.spectralSequenceXOneIso.inv)).obj
         (kernelSubobject (X.α ^ r).asHom) :=
   X.spectralSequenceDerivedPages.B_succ r
 
 /-- The differential `d_{r+1}` of the spectral sequence of `X`: for `x : T ⟶ Z_{r+1}` and
 `y : T ⟶ A` with `f x = α^r y` under `E_1 ≅ E`, `d_{r+1}(x̄) = \overline{g y}`. -/
-theorem spectralSequence_d_succ (r : ℕ) {T : C} (x : T ⟶ (X.spectralSequence.Z () (r + 1) : C))
+theorem spectralSequence_d_succ (r : ℕ) {T : C} (x : T ⟶ ((SpectralSequence.Z X.spectralSequence () (r + 1)) : C))
     (y : T ⟶ X.A)
-    (hxy : x ≫ (X.spectralSequence.Z () (r + 1)).arrow ≫ X.spectralSequenceXOneIso.hom ≫ X.f =
+    (hxy : x ≫ ((SpectralSequence.Z X.spectralSequence () (r + 1))).arrow ≫ X.spectralSequenceXOneIso.hom ≫ X.f =
       y ≫ (X.α ^ r).asHom) :
-    x ≫ X.spectralSequence.q () (r + 1) ≫ X.spectralSequence.d (r + 1) =
-      y ≫ (X.spectralSequence.Z () (r + 1)).factorThru (X.g ≫ X.spectralSequenceXOneIso.inv)
-        (X.spectralSequenceDerivedPages.factors_g r) ≫ X.spectralSequence.q () (r + 1) :=
+    x ≫ (SpectralSequence.q X.spectralSequence () (r + 1)) ≫ X.spectralSequence.d (r + 1) =
+      y ≫ ((SpectralSequence.Z X.spectralSequence () (r + 1))).factorThru (X.g ≫ X.spectralSequenceXOneIso.inv)
+        (X.spectralSequenceDerivedPages.factors_g r) ≫ (SpectralSequence.q X.spectralSequence () (r + 1)) :=
   X.spectralSequenceDerivedPages.d_succ r x y hxy
 
 add_to_stacks 011T "the inclusions `B_r ⊆ Z_r` of the towers `0 = B_1 ⊆ … ⊆ Z_1 = E`"
@@ -781,3 +783,4 @@ add_to_stacks 011T "the inclusions `Z_{r+1} ⊆ Z_r` of the tower `… ⊆ Z_2 �
   CategoryTheory.SpectralSequence.Z_antitone
 
 end CategoryTheory.ExactCouple
+end Stacks

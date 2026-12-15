@@ -24,6 +24,7 @@ to finitely many basic opens `D(f)`, `f ∈ R`:
 
 @[expose] public section
 
+namespace Stacks
 open Cardinal CategoryTheory Opposite TopologicalSpace
 
 universe u
@@ -72,22 +73,23 @@ lemma prod_le_of_le_of_aleph0_le
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For an affine scheme `S` and `f : Γ(S, ⊤)`, the sections over the basic open `D(f)`
 form the localization of `Γ(S, ⊤)` away from `f`, hence number at most
 `max ℵ₀ #Γ(S, ⊤)`. -/
 lemma Scheme.mk_sections_basicOpen_le_of_isAffine
-    (S : Scheme.{u}) [IsAffine S] (f : Γ(S, ⊤)) :
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (f : Γ(S, ⊤)) :
     #Γ(S, S.basicOpen f) ≤ max ℵ₀ #Γ(S, ⊤) := by
   have : IsLocalization.Away f ↑Γ(S, S.basicOpen f) :=
-    (isAffineOpen_top S).isLocalization_basicOpen f
-  exact mk_le_of_isLocalization (Submonoid.powers f) _
+    (AlgebraicGeometry.isAffineOpen_top S).isLocalization_basicOpen f
+  exact Stacks.Cardinal.mk_le_of_isLocalization (Submonoid.powers f) _
 
 /-- **Sheaf separatedness on a finite cover.** If the open `V` of a scheme `S` is a
 finite union `V = ⨆ i ∈ s, U i`, then restriction `Γ(S, V) → (i : s) → Γ(S, U i)` is
 injective. -/
 lemma Scheme.sections_restrict_injective_of_iSup
-    (S : Scheme.{u}) {ι : Type u} (s : Finset ι) (U : ι → S.Opens)
+    (S : AlgebraicGeometry.Scheme.{u}) {ι : Type u} (s : Finset ι) (U : ι → S.Opens)
     (V : S.Opens) (hV : V = ⨆ i ∈ s, U i) :
     Function.Injective
       (fun (x : Γ(S, V)) =>
@@ -104,10 +106,10 @@ lemma Scheme.sections_restrict_injective_of_iSup
 /-- Injectivity of restriction on a finite cover `V = ⨆ i ∈ s, U i` bounds `#Γ(S, V)` by
 the finite product `∏ i ∈ s, #Γ(S, U i)`. -/
 lemma Scheme.mk_sections_le_prod_of_iSup
-    (S : Scheme.{u}) {ι : Type u} (s : Finset ι) (U : ι → S.Opens)
+    (S : AlgebraicGeometry.Scheme.{u}) {ι : Type u} (s : Finset ι) (U : ι → S.Opens)
     (V : S.Opens) (hV : V = ⨆ i ∈ s, U i) :
     #Γ(S, V) ≤ ∏ i ∈ s, #Γ(S, U i) := by
-  refine (mk_le_of_injective (S.sections_restrict_injective_of_iSup s U V hV)).trans ?_
+  refine (mk_le_of_injective ((sections_restrict_injective_of_iSup S s U V hV))).trans ?_
   rw [mk_pi, prod_eq_of_fintype, lift_id,
       ← Finset.prod_attach (s := s) (f := fun i => #Γ(S, U i))]
   rfl
@@ -115,32 +117,32 @@ lemma Scheme.mk_sections_le_prod_of_iSup
 /-- Every affine open of an affine scheme `S` is a finite union of basic opens `D(f)`
 with `f ∈ Γ(S, ⊤)`: the basic opens form a basis and an affine open is quasi-compact. -/
 lemma Scheme.exists_finset_basicOpen_iSup_of_isAffine
-    (S : Scheme.{u}) [IsAffine S] (U : S.affineOpens) :
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (U : S.affineOpens) :
     ∃ s : Finset Γ(S, ⊤), U.val = ⨆ f ∈ s, S.basicOpen f := by
   classical
   obtain ⟨t, ht_fin, ht_eq⟩ :=
     (Opens.IsBasis.isCompact_open_iff_eq_finite_iUnion
-      (b := (S.basicOpen : Γ(S, ⊤) → S.Opens)) (isBasis_basicOpen S)
-      (fun f => ((isAffineOpen_top S).basicOpen f).isCompact)
+      (b := (S.basicOpen : Γ(S, ⊤) → S.Opens)) (AlgebraicGeometry.isBasis_basicOpen S)
+      (fun f => ((AlgebraicGeometry.isAffineOpen_top S).basicOpen f).isCompact)
       (U.val : Set S)).mp ⟨U.property.isCompact, U.val.isOpen⟩
   refine ⟨ht_fin.toFinset, Opens.ext ?_⟩
   simp [ht_eq]
 
 /-- For an affine scheme `S` with `R = Γ(S, ⊤)`, the affine opens of `S` number at most
 `max ℵ₀ #R`: each one is the union of a `Finset` of basic opens. -/
-lemma Scheme.mk_affineOpens_le_of_isAffine (S : Scheme.{u}) [IsAffine S] :
+lemma Scheme.mk_affineOpens_le_of_isAffine (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
     #S.affineOpens ≤ max ℵ₀ #Γ(S, ⊤) := by
   classical
   set R := Γ(S, ⊤)
   have hSurj :
       Function.Surjective
-        (fun (p : {s : Finset R // IsAffineOpen (⨆ f ∈ s, S.basicOpen f)}) =>
+        (fun (p : {s : Finset R // AlgebraicGeometry.IsAffineOpen (⨆ f ∈ s, S.basicOpen f)}) =>
           (⟨⨆ f ∈ p.val, S.basicOpen f, p.property⟩ : S.affineOpens)) := by
     rintro ⟨V, hV⟩
-    obtain ⟨s, hs⟩ := S.exists_finset_basicOpen_iSup_of_isAffine ⟨V, hV⟩
+    obtain ⟨s, hs⟩ := (exists_finset_basicOpen_iSup_of_isAffine S ⟨V, hV⟩)
     exact ⟨⟨s, hs ▸ hV⟩, Subtype.ext hs.symm⟩
   calc #S.affineOpens
-      ≤ #{s : Finset R // IsAffineOpen (⨆ f ∈ s, S.basicOpen f)} := mk_le_of_surjective hSurj
+      ≤ #{s : Finset R // AlgebraicGeometry.IsAffineOpen (⨆ f ∈ s, S.basicOpen f)} := mk_le_of_surjective hSurj
     _ ≤ #(Finset R) := mk_subtype_le _
     -- `Finset.toList` is injective, so `#(Finset R) ≤ #(List R) = max #R ℵ₀`.
     _ ≤ #(List R) := mk_le_of_injective (f := Finset.toList) fun a b hab => by
@@ -150,23 +152,24 @@ lemma Scheme.mk_affineOpens_le_of_isAffine (S : Scheme.{u}) [IsAffine S] :
 
 /-- For an affine scheme `S` with `R = Γ(S, ⊤)` and any affine open `U`, the sections
 `Γ(S, U)` number at most `max ℵ₀ #R`. -/
-lemma Scheme.mk_sections_le_of_isAffine (S : Scheme.{u}) [IsAffine S]
+lemma Scheme.mk_sections_le_of_isAffine (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     (U : S.affineOpens) :
     #Γ(S, U.val) ≤ max ℵ₀ #Γ(S, ⊤) := by
-  obtain ⟨s, hs⟩ := S.exists_finset_basicOpen_iSup_of_isAffine U
-  exact (S.mk_sections_le_prod_of_iSup s S.basicOpen U.val hs).trans <|
-    prod_le_of_le_of_aleph0_le s _ _ (le_max_left _ _) fun f _ =>
-      S.mk_sections_basicOpen_le_of_isAffine f
+  obtain ⟨s, hs⟩ := (exists_finset_basicOpen_iSup_of_isAffine S U)
+  exact ((mk_sections_le_prod_of_iSup S s S.basicOpen U.val hs)).trans <|
+    Stacks.Cardinal.prod_le_of_le_of_aleph0_le s _ _ (le_max_left _ _) fun f _ =>
+      (mk_sections_basicOpen_le_of_isAffine S f)
 
 /-- **Stacks 000P.** Let `S` be an affine scheme and `R = Γ(S, 𝒪_S)`. Then
 `size S = max ℵ₀ #R`. -/
 @[stacks 000P]
-theorem Scheme.size_of_isAffine (S : Scheme.{u}) [IsAffine S] :
-    S.size = max ℵ₀ #Γ(S, ⊤) := by
-  have : Nonempty S.affineOpens := ⟨⊤, isAffineOpen_top S⟩
-  refine le_antisymm (max_le (le_max_left _ _) (max_le S.mk_affineOpens_le_of_isAffine
-    (ciSup_le S.mk_sections_le_of_isAffine))) (max_le (le_max_left _ _) ?_)
+theorem Scheme.size_of_isAffine (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
+    (size S) = max ℵ₀ #Γ(S, ⊤) := by
+  have : Nonempty S.affineOpens := ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩
+  refine le_antisymm (max_le (le_max_left _ _) (max_le (mk_affineOpens_le_of_isAffine S)
+    (ciSup_le (mk_sections_le_of_isAffine S)))) (max_le (le_max_left _ _) ?_)
   exact le_max_of_le_right <| le_max_of_le_right <|
-    le_ciSup bddAbove_of_small (⟨⊤, isAffineOpen_top S⟩ : S.affineOpens)
+    le_ciSup bddAbove_of_small (⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩ : S.affineOpens)
 
 end AlgebraicGeometry
+end Stacks

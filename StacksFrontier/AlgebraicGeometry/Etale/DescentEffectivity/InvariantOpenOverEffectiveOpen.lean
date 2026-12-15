@@ -70,13 +70,15 @@ the pair `(A, I)` plays no role in the second result: only the emptiness of the 
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### Descent of opens along a surjective universally closed morphism -/
 
@@ -85,8 +87,8 @@ open CategoryTheory CategoryTheory.Limits
 `pr₀⁻¹(W') = pr₁⁻¹(W')` in `T' ×_T T'`. Then there is a unique open `W ⊆ T` with
 `W' = g⁻¹(W)`, namely the image of `W'`: it is saturated, and its complement is the image of the
 closed complement of `W'`. -/
-theorem existsUnique_opens_preimage_eq_of_universallyClosed_of_surjective {T' T : Scheme.{u}}
-    (g : T' ⟶ T) [Surjective g] [UniversallyClosed g] (W' : T'.Opens)
+theorem existsUnique_opens_preimage_eq_of_universallyClosed_of_surjective {T' T : AlgebraicGeometry.Scheme.{u}}
+    (g : T' ⟶ T) [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.UniversallyClosed g] (W' : T'.Opens)
     (hcompat : (pullback.fst g g).base ⁻¹' (W' : Set T') =
       (pullback.snd g g).base ⁻¹' (W' : Set T')) :
     ∃! W : T.Opens, g ⁻¹ᵁ W = W' := by
@@ -104,7 +106,7 @@ theorem existsUnique_opens_preimage_eq_of_universallyClosed_of_surjective {T' T 
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 attribute [local implicit_reducible] restrictOpen
 
@@ -117,19 +119,19 @@ For `f` surjective and universally closed, an open of `V` invariant under the gl
 is the preimage of exactly one open of a scheme descending the datum. The projection of the
 descended scheme is a base change of `f`, hence surjective and universally closed, and the two
 preimages of the open in `V ×_U V ≅ V ×_S X` agree by invariance. -/
-theorem existsUnique_opens_preimage_eq_of_universallyClosed [Surjective f] [UniversallyClosed f]
+theorem existsUnique_opens_preimage_eq_of_universallyClosed [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.UniversallyClosed f]
     (Q : D.Descended) (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W) :
     ∃! W₀ : Q.base.left.Opens, Q.proj ⁻¹ᵁ W₀ = W := by
   have := Q.universallyClosed_proj
   have hpb := Q.isPullback_legs
   have hesurj : Function.Surjective hpb.isoPullback.hom.base :=
-    (Scheme.homeoOfIso hpb.isoPullback).surjective
+    (AlgebraicGeometry.Scheme.homeoOfIso hpb.isoPullback).surjective
   refine existsUnique_opens_preimage_eq_of_universallyClosed_of_surjective
     Q.proj W (hesurj.preimage_injective ?_)
   have hcomp (g : pullback Q.proj Q.proj ⟶ D.over.left) :
       hpb.isoPullback.hom.base ⁻¹' (g.base ⁻¹' (W : Set _)) =
       (hpb.isoPullback.hom ≫ g).base ⁻¹' (W : Set _) := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp]
   rw [hcomp, hcomp, hpb.isoPullback_hom_fst, hpb.isoPullback_hom_snd]
   exact DescentData.preimage_transition_snd_eq_preimage_fst D W hW
 
@@ -144,16 +146,16 @@ variable {W : D.over.left.Opens} {hW : D.IsTransitionInvariant W}
 the descended scheme whose preimage is `Z`. -/
 def shrinkIsoOfPreimageEq (hle : Z ≤ W) (O : Q.base.left.Opens)
     (hO : Q.proj ⁻¹ᵁ O = W.ι ⁻¹ᵁ Z) : Z.toScheme ≅ (Q.proj ⁻¹ᵁ O).toScheme :=
-  IsOpenImmersion.isoOfRangeEq (D.over.left.homOfLE hle) (Q.proj ⁻¹ᵁ O).ι
-    (by simp only [← Scheme.Hom.coe_opensRange, Scheme.Opens.opensRange_ι,
-      Scheme.opensRange_homOfLE, hO])
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (D.over.left.homOfLE hle) (Q.proj ⁻¹ᵁ O).ι
+    (by simp only [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
+      AlgebraicGeometry.Scheme.opensRange_homOfLE, hO])
 
 /-- That identification is the inclusion of the smaller open. -/
 @[reassoc]
 lemma shrinkIsoOfPreimageEq_hom_ι (hle : Z ≤ W) (O : Q.base.left.Opens)
     (hO : Q.proj ⁻¹ᵁ O = W.ι ⁻¹ᵁ Z) :
     (Q.shrinkIsoOfPreimageEq hle O hO).hom ≫ (Q.proj ⁻¹ᵁ O).ι = D.over.left.homOfLE hle :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The projection of the smaller open onto the open `O` of the descended scheme. -/
 @[implicit_reducible]
@@ -167,7 +169,7 @@ is the inclusion of the smaller open followed by the projection. -/
 lemma shrinkProjOfPreimageEq_comp_ι (hle : Z ≤ W) (O : Q.base.left.Opens)
     (hO : Q.proj ⁻¹ᵁ O = W.ι ⁻¹ᵁ Z) :
     Q.shrinkProjOfPreimageEq hle O hO ≫ O.ι = D.over.left.homOfLE hle ≫ Q.proj := by
-  rw [shrinkProjOfPreimageEq, Category.assoc, morphismRestrict_ι, ← Category.assoc,
+  rw [shrinkProjOfPreimageEq, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc,
     Q.shrinkIsoOfPreimageEq_hom_ι]
 
 /-- **The descended scheme of the restriction to a smaller invariant open `Z ⊆ W`**, given an
@@ -182,7 +184,7 @@ def shrinkOfPreimageEq (hZ : D.IsTransitionInvariant Z) (hle : Z ≤ W) (O : Q.b
   isPullback := by
     have s : IsPullback (Q.shrinkProjOfPreimageEq hle O hO) (D.over.left.homOfLE hle)
         O.ι Q.proj :=
-      (isPullback_morphismRestrict Q.proj O).of_iso'
+      (AlgebraicGeometry.isPullback_morphismRestrict Q.proj O).of_iso'
         (Q.shrinkIsoOfPreimageEq hle O hO) (Iso.refl _) (Iso.refl _) (Iso.refl _)
         (by rw [Iso.refl_hom, Category.comp_id]; rfl)
         (by rw [Iso.refl_hom, Category.comp_id]; exact Q.shrinkIsoOfPreimageEq_hom_ι hle O hO)
@@ -191,7 +193,7 @@ def shrinkOfPreimageEq (hZ : D.IsTransitionInvariant Z) (hle : Z ≤ W) (O : Q.b
     rw [show D.over.left.homOfLE hle ≫ (D.restrictOpen W hW).over.hom =
         (D.restrictOpen Z hZ).over.hom from by
       change D.over.left.homOfLE hle ≫ W.ι ≫ D.over.hom = Z.ι ≫ D.over.hom
-      rw [← Category.assoc, Scheme.homOfLE_ι]] at h
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]] at h
     exact h.flip
   proj_invariant := by
     refine (cancel_mono O.ι).mp ?_
@@ -213,10 +215,10 @@ lemma shrinkOfPreimageEq_proj (hZ : D.IsTransitionInvariant Z) (hle : Z ≤ W)
 
 /-- The scheme descending the restriction to the smaller open is étale over `S` when the scheme
 descending the restriction to `W` is, being an open subscheme of it. -/
-instance etale_shrinkOfPreimageEq_base_hom [Etale Q.base.hom] (hZ : D.IsTransitionInvariant Z)
+instance etale_shrinkOfPreimageEq_base_hom [AlgebraicGeometry.Etale Q.base.hom] (hZ : D.IsTransitionInvariant Z)
     (hle : Z ≤ W) (O : Q.base.left.Opens) (hO : Q.proj ⁻¹ᵁ O = W.ι ⁻¹ᵁ Z) :
-    Etale (Q.shrinkOfPreimageEq hZ hle O hO).base.hom := by
-  change Etale (O.ι ≫ Q.base.hom)
+    AlgebraicGeometry.Etale (Q.shrinkOfPreimageEq hZ hle O hO).base.hom := by
+  change AlgebraicGeometry.Etale (O.ι ≫ Q.base.hom)
   infer_instance
 
 end ShrinkOfPreimageEq
@@ -231,12 +233,12 @@ descent datum relative to `f` with `V ⟶ X` étale, étale effective over an op
 `W ⊆ V` be an invariant open whose image in `S` lies in `T`. Then the restriction of the datum
 to `W` is étale effective over `S`: it is descended by the open of the scheme `U'` descending
 the datum over `T` onto which `W` projects, viewed over `S`. -/
-theorem isEtaleEffective_restrictOpen_of_le_baseOpens [Surjective f] [UniversallyClosed f]
-    (D : DescentDatum f) [Etale D.over.hom] {T : S.Opens} (hT : (D.baseDatum T).IsEtaleEffective)
+theorem isEtaleEffective_restrictOpen_of_le_baseOpens [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.UniversallyClosed f]
+    (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom] {T : S.Opens} (hT : (D.baseDatum T).IsEtaleEffective)
     (W : D.over.left.Opens) (hW : D.IsTransitionInvariant W) (hle : W ≤ D.baseOpens T) :
     (D.restrictOpen W hW).IsEtaleEffective := by
   let C := D.baseChartOfIsEtaleEffective T hT
-  have : Etale C.descended.base.hom := inferInstanceAs (Etale (C.base.hom ≫ T.ι))
+  have : AlgebraicGeometry.Etale C.descended.base.hom := inferInstanceAs (AlgebraicGeometry.Etale (C.base.hom ≫ T.ι))
   obtain ⟨O, hO, -⟩ := C.descended.existsUnique_opens_preimage_eq_of_universallyClosed
     ((D.baseOpens T).ι ⁻¹ᵁ W) (Descended.isTransitionInvariant_ι_preimage hW)
   exact (C.descended.shrinkOfPreimageEq hW hle O hO).isEtaleEffective
@@ -250,17 +252,17 @@ effective, as soon as the datum is étale effective over an open containing
 [Stacks, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP) it is applied to the piece
 `V_away` of the splitting of Tag 0BTN. -/
 theorem isEtaleEffective_restrictOpen_of_isEmpty_closedFiber {A : Type u} [CommRing A]
-    (I : Ideal A) {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of A)} [Surjective f]
-    [UniversallyClosed f] (D : DescentDatum f) [Etale D.over.hom]
-    {T : (Spec (CommRingCat.of A)).Opens}
-    (hT : (PrimeSpectrum.zeroLocus (I : Set A))ᶜ ⊆ (T : Set (Spec (CommRingCat.of A))))
+    (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)} [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.UniversallyClosed f] (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
+    {T : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens}
+    (hT : (PrimeSpectrum.zeroLocus (I : Set A))ᶜ ⊆ (T : Set (AlgebraicGeometry.Spec (CommRingCat.of A))))
     (heff : (D.baseDatum T).IsEtaleEffective) (W : D.over.left.Opens)
     (hW : D.IsTransitionInvariant W)
     (hempty : IsEmpty (pullback ((W.ι ≫ D.over.hom) ≫ f)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : Scheme.{u})) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : AlgebraicGeometry.Scheme.{u})) :
     (D.restrictOpen W hW).IsEtaleEffective := by
   refine D.isEtaleEffective_restrictOpen_of_le_baseOpens heff W hW fun w hw ↦ ?_
-  have hdisj := Scheme.isEmpty_pullback_iff.mp hempty
+  have hdisj := AlgebraicGeometry.Scheme.isEmpty_pullback_iff.mp hempty
   rw [range_spec_map_quotient_mk I] at hdisj
   exact hT fun hz ↦ Set.disjoint_left.mp hdisj ⟨⟨w, hw⟩, rfl⟩ hz
 
@@ -269,3 +271,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

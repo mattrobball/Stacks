@@ -304,7 +304,7 @@ theorem existsUnique_setDirectImage_desc
   have hsmall : Small.{max u v} ↥(Set.range DS.obj ∪ {cS.pt} : Set Scheme.{max u v}) := by
     have : Small.{max u v} ↥(Set.range DS.obj) := small_range _
     infer_instance
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small
     (Set.range DS.obj ∪ {cS.pt} : Set Scheme.{max u v})
   obtain ⟨χ, hχ, hχu⟩ := AffineLimitCohomology.existsUnique_setDirectImageDescent DS cS B
     (fun i => hB _ (Or.inl ⟨i, rfl⟩)) (hB _ (Or.inr rfl)) hcS
@@ -408,7 +408,7 @@ theorem existsUnique_desc_of_sectionsColimit :
   have hsmall : Small.{max u v} ↥(Set.range D.obj ∪ {c.pt} : Set Scheme.{max u v}) := by
     have : Small.{max u v} ↥(Set.range D.obj) := small_range _
     infer_instance
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small
     (Set.range D.obj ∪ {c.pt} : Set Scheme.{max u v})
   obtain ⟨χ, hχ, hχu⟩ := AffineLimitCohomology.existsUnique_setDirectImageDescent D c B
     (fun i => hB _ (Or.inl ⟨i, rfl⟩)) (hB _ (Or.inr rfl)) hc 𝓕 𝒦 (fun i => ρ i.unop) hcompat

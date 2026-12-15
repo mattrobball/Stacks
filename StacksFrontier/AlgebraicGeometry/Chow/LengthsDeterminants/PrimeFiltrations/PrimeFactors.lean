@@ -46,7 +46,9 @@ nonzero element is, modulo an earlier span, a multiple of one entry by a scalar 
 
 noncomputable section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w
 
@@ -767,3 +769,4 @@ private theorem annihilator_first_span
   simpa only [hb, Submodule.mem_bot, Submodule.coe_zero] using hx 0 r
 
 end Module.FiniteLength
+end Stacks

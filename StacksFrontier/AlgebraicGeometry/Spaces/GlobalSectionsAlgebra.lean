@@ -101,13 +101,15 @@ decomposition applies to any topology on the points for which the components are
 * [Stacks Project, Tag 0DMY](https://stacks.math.columbia.edu/tag/0DMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- An Artinian ring whose only idempotents are `0` and `1` is local. -/
 theorem of_isArtinianRing_of_forall_isIdempotentElem (R : Type*) [CommRing R] [Nontrivial R]
@@ -125,6 +127,7 @@ theorem of_isArtinianRing_of_forall_isIdempotentElem (R : Type*) [CommRing R] [N
 end IsLocalRing
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Sections of a presheaf of types are the product of the sections of its restrictions to a
 family of full subcategories, provided the family is *locally cofinal* in the following
@@ -176,10 +179,11 @@ theorem bijective_pi_sectionsPrecomp {C : Type*} [Category C] (F : Cᵒᵖ ⥤ T
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Restricting a section of the structure sheaf along `f` and then along `g` is restricting
 it along any `h` with the same endpoints. -/
-theorem presheaf_map_map_apply (X : Scheme.{u}) {U V W : X.Opens}
+theorem presheaf_map_map_apply (X : AlgebraicGeometry.Scheme.{u}) {U V W : X.Opens}
     (f : (op U : (X.Opens)ᵒᵖ) ⟶ op V) (g : (op V : (X.Opens)ᵒᵖ) ⟶ op W)
     (h : (op U : (X.Opens)ᵒᵖ) ⟶ op W) (s : Γ(X, U)) :
     X.presheaf.map g (X.presheaf.map f s) = X.presheaf.map h s := by
@@ -189,8 +193,8 @@ theorem presheaf_map_map_apply (X : Scheme.{u}) {U V W : X.Opens}
 
 /-- Global sections of a scheme are the product of the sections over the members of a
 pairwise disjoint open cover. -/
-theorem bijective_pi_appTop_of_disjoint_cover (X : Scheme.{u}) {I : Type*} (V : I → X.Opens)
-    (hd : Pairwise fun i j => Disjoint (V i) (V j)) (hc : iSup V = ⊤) :
+theorem bijective_pi_appTop_of_disjoint_cover (X : AlgebraicGeometry.Scheme.{u}) {I : Type*} (V : I → X.Opens)
+    (hd : _root_.Pairwise fun i j => Disjoint (V i) (V j)) (hc : iSup V = ⊤) :
     Function.Bijective (fun s : Γ(X, ⊤) => fun i => (V i).ι.appTop s) := by
   have hcomp (t : ∀ i, Γ(X, V i)) : TopCat.Presheaf.IsCompatible X.presheaf V t := by
     intro i j
@@ -217,16 +221,16 @@ theorem bijective_pi_appTop_of_disjoint_cover (X : Scheme.{u}) {I : Type*} (V : 
 
 /-- For an idempotent global function `e`, the basic open of `1 - e` is the complement of the
 basic open of `e`. -/
-theorem mem_basicOpen_one_sub_of_isIdempotentElem (Y : Scheme.{u}) (e : Γ(Y, ⊤))
+theorem mem_basicOpen_one_sub_of_isIdempotentElem (Y : AlgebraicGeometry.Scheme.{u}) (e : Γ(Y, ⊤))
     (he : IsIdempotentElem e) (x : Y) :
     x ∈ Y.basicOpen (1 - e) ↔ x ∉ Y.basicOpen e := by
-  rw [Scheme.mem_basicOpen_top, Scheme.mem_basicOpen_top, map_sub, map_one]
+  rw [AlgebraicGeometry.Scheme.mem_basicOpen_top, AlgebraicGeometry.Scheme.mem_basicOpen_top, map_sub, map_one]
   rcases IsLocalRing.isIdempotentElem_eq_zero_or_one
     (he.map (Y.presheaf.germ ⊤ x trivial).hom) with h | h <;> simp [h]
 
 /-- An idempotent global function with full basic open is `1`, and one with empty basic open
 is `0`. -/
-theorem isIdempotentElem_eq_of_basicOpen (Y : Scheme.{u}) (e : Γ(Y, ⊤))
+theorem isIdempotentElem_eq_of_basicOpen (Y : AlgebraicGeometry.Scheme.{u}) (e : Γ(Y, ⊤))
     (he : IsIdempotentElem e) :
     ((∀ x : Y, x ∈ Y.basicOpen e) → e = 1) ∧ ((∀ x : Y, x ∉ Y.basicOpen e) → e = 0) := by
   constructor
@@ -248,10 +252,11 @@ theorem isIdempotentElem_eq_of_basicOpen (Y : Scheme.{u}) (e : Γ(Y, ⊤))
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Presheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The ring of global regular functions of a presheaf on the big fppf site of `S`: the
@@ -270,33 +275,33 @@ end Presheaf
 
 section Base
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
 
 /-- The canonical ring homomorphism from the base ring to the global regular functions of a
 presheaf over `Spec A`: a scalar is sent to the family of its pullbacks along the structure
 morphisms of the étale charts. -/
 noncomputable def baseToGlobalFunctions :
-    A →+* globalFunctions B (Spec (.of A)) hA X where
+    A →+* globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X where
   toFun a := ⟨fun U =>
-    (((Scheme.ΓSpecIso (.of A)).inv ≫
-      Scheme.Γ.map ((B.inclusion.map
-        ((SmallEtale.toOver B (Spec (.of A)) hA X).obj U.unop).hom).op)).hom a),
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+      AlgebraicGeometry.Scheme.Γ.map ((B.inclusion.map
+        ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X).obj U.unop).hom).op)).hom a),
     by
       intro U V g
-      let T := SmallEtale.toOver B (Spec (.of A)) hA X
+      let T := SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X
       have hw :
           B.inclusion.map (T.map g.unop).left ≫
               B.inclusion.map (T.obj U.unop).hom =
             B.inclusion.map (T.obj V.unop).hom := by
         simpa only [← Functor.map_comp] using
           congrArg B.inclusion.map (Over.w (T.map g.unop))
-      change (((Scheme.ΓSpecIso (.of A)).inv ≫
+      change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
         (B.inclusion.map (T.obj U.unop).hom).appTop ≫
         (B.inclusion.map (T.map g.unop).left).appTop).hom a) =
-        (((Scheme.ΓSpecIso (.of A)).inv ≫
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
           (B.inclusion.map (T.obj V.unop).hom).appTop).hom a)
-      rw [← Scheme.Hom.comp_appTop, hw]⟩
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hw]⟩
   map_one' := Subtype.ext <| funext fun _ => RingHom.map_one _
   map_mul' a b := Subtype.ext <| funext fun _ => RingHom.map_mul _ a b
   map_zero' := Subtype.ext <| funext fun _ => RingHom.map_zero _
@@ -304,23 +309,23 @@ noncomputable def baseToGlobalFunctions :
 
 /-- The value of a constant at an étale chart is its pullback along the structure morphism of
 that chart. -/
-theorem baseToGlobalFunctions_val_apply (a : A) (U : (SmallEtale B (Spec (.of A)) hA X)ᵒᵖ) :
+theorem baseToGlobalFunctions_val_apply (a : A) (U : (SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X)ᵒᵖ) :
     (baseToGlobalFunctions A B hA X a).val U =
-      ((Scheme.ΓSpecIso (.of A)).inv ≫
-        Scheme.Γ.map (B.inclusion.map
-          (((SmallEtale.toOver B (Spec (.of A)) hA X).obj U.unop).hom)).op) a :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+        AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
+          (((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X).obj U.unop).hom)).op) a :=
   rfl
 
 /-- The canonical algebra structure on the global regular functions of a presheaf over
 `Spec A`. -/
 noncomputable instance globalFunctionsAlgebra :
-    Algebra A (globalFunctions B (Spec (.of A)) hA X) :=
+    Algebra A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) :=
   (baseToGlobalFunctions A B hA X).toAlgebra
 
 /-- The algebra map of `AlgebraicGeometry.Space.globalFunctionsAlgebra` is
 `AlgebraicGeometry.Space.baseToGlobalFunctions`. -/
 theorem algebraMap_globalFunctions :
-    algebraMap A (globalFunctions B (Spec (.of A)) hA X) = baseToGlobalFunctions A B hA X :=
+    algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X) = baseToGlobalFunctions A B hA X :=
   rfl
 
 end Base
@@ -329,7 +334,7 @@ end Base
 
 section Charts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- An étale chart of `F` restricted to an open subscheme of its source. -/
@@ -380,10 +385,10 @@ theorem chartOpenRestriction_fac {U W : SmallEtale B S hS F}
     (hg : Set.range ((BigFppfOver.toScheme B S hS).map g.hom.left) ⊆ (V : Set _)) :
     ∃ l : W ⟶ chartOpenRestriction B S hS F U V,
       l ≫ chartOpenRestrictionHom B S hS F U V = g := by
-  let l := IsOpenImmersion.lift V.ι ((BigFppfOver.toScheme B S hS).map g.hom.left)
-    (by rw [Scheme.Opens.range_ι]; exact hg)
+  let l := AlgebraicGeometry.IsOpenImmersion.lift V.ι ((BigFppfOver.toScheme B S hS).map g.hom.left)
+    (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hg)
   have hl : l ≫ V.ι = (BigFppfOver.toScheme B S hS).map g.hom.left :=
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let W' := chartOpenRestriction B S hS F U V
   let lB : W.obj.left.left ⟶ W'.obj.left.left :=
     B.inclusion.preimage (X := W.obj.left.left) (Y := W'.obj.left.left) l
@@ -421,7 +426,7 @@ theorem exists_common_chart (U V : SmallEtale B S hS F)
       (yoneda.map (U.property.rep.snd V.obj.hom)) U.obj.hom V.obj.hom :=
     U.property.rep.isPullback' V.obj.hom
   have hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (U.property.rep.snd V.obj.hom) :=
     U.property.property V.obj.hom _ _ sq
   refine ⟨⟨CostructuredArrow.mk (yoneda.map (U.property.rep.snd V.obj.hom) ≫ V.obj.hom),
@@ -449,7 +454,7 @@ theorem basicOpen_section_map (s : globalFunctions B S hS F)
   exact Iff.of_eq (congrArg
     (fun W : ((BigFppfOver.toScheme B S hS).obj V.obj.left).Opens =>
       pointsToScheme B S hS V.obj.left p ∈ W)
-    (Scheme.preimage_basicOpen_top ((BigFppfOver.toScheme B S hS).map g.hom.left) r))
+    (AlgebraicGeometry.Scheme.preimage_basicOpen_top ((BigFppfOver.toScheme B S hS).map g.hom.left) r))
 
 /-- The *support* of a global function: the points of `F` at which it does not vanish, read
 on any étale chart. -/
@@ -484,7 +489,7 @@ end Charts
 
 section Components
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) [TopologicalSpace (points B S hS F)]
 
 /-- The set of points belonging to a connected component of the point space.  For any
@@ -495,9 +500,9 @@ def connectedComponentCarrier (c : ConnectedComponents (points B S hS F)) :
 
 /-- A connected component of the point space is a connected subset. -/
 theorem isConnected_connectedComponentCarrier (c : ConnectedComponents (points B S hS F)) :
-    IsConnected (connectedComponentCarrier B S hS F c) := by
+    _root_.IsConnected (connectedComponentCarrier B S hS F c) := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
-  change IsConnected (ConnectedComponents.mk ⁻¹' {ConnectedComponents.mk x})
+  change _root_.IsConnected (ConnectedComponents.mk ⁻¹' {ConnectedComponents.mk x})
   rw [connectedComponents_preimage_singleton]
   exact isConnected_connectedComponent
 
@@ -579,13 +584,13 @@ theorem bijective_globalFunctionsRestriction_of_cover
             connectedComponentCarrier B S hS F c ↔
         schemePoint B S hS U.obj.left p ∈ V U c)
     (hc : ∀ U, iSup (V U) = ⊤)
-    (hd : ∀ U, Pairwise fun c d => Disjoint (V U c) (V U d)) :
+    (hd : ∀ U, _root_.Pairwise fun c d => Disjoint (V U c) (V U d)) :
     Function.Bijective (globalFunctionsRestriction B S hS F) := by
   let W U c := chartOpenRestriction B S hS F U (V U c)
   let v U c := chartOpenRestrictionHom B S hS F U (V U c)
   have hW U c : componentChartProperty B S hS F c (W U c) :=
     componentChartProperty_chartOpenRestriction B S hS F U c _ (hVspec U c)
-  apply Functor.bijective_pi_sectionsPrecomp
+  apply CategoryTheory.Functor.bijective_pi_sectionsPrecomp
     (structurePresheaf B S hS F ⋙ forget CommRingCat)
     (componentChartProperty B S hS F) W v hW
   · intro U T c hT g
@@ -609,32 +614,32 @@ end Components
 
 section ComponentsOverBase
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    [TopologicalSpace (points B (Spec (.of A)) hA X)]
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    [TopologicalSpace (points B (AlgebraicGeometry.Spec (.of A)) hA X)]
 
 /-- The base-ring algebra structure on a componentwise factor, induced from the one on
 global functions by restriction. -/
 @[instance_reducible]
 noncomputable def componentFunctionsAlgebra
-    (c : ConnectedComponents (points B (Spec (.of A)) hA X)) :
-    Algebra A (componentFunctions B (Spec (.of A)) hA X c) :=
-  ((componentRestriction B (Spec (.of A)) hA X c).comp
+    (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of A)) hA X)) :
+    Algebra A (componentFunctions B (AlgebraicGeometry.Spec (.of A)) hA X c) :=
+  ((componentRestriction B (AlgebraicGeometry.Spec (.of A)) hA X c).comp
     (baseToGlobalFunctions A B hA X)).toAlgebra
 
 /-- Simultaneous restriction of global functions to the connected components, as a
 homomorphism of base-ring algebras. -/
 noncomputable def globalFunctionsRestrictionAlgHom :
-    letI (c : ConnectedComponents (points B (Spec (.of A)) hA X)) :
-        Algebra A (componentFunctions B (Spec (.of A)) hA X c) :=
+    letI (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of A)) hA X)) :
+        Algebra A (componentFunctions B (AlgebraicGeometry.Spec (.of A)) hA X c) :=
       componentFunctionsAlgebra A B hA X c
-    globalFunctions B (Spec (.of A)) hA X →ₐ[A]
-      (∀ c : ConnectedComponents (points B (Spec (.of A)) hA X),
-        componentFunctions B (Spec (.of A)) hA X c) :=
-  letI (c : ConnectedComponents (points B (Spec (.of A)) hA X)) :
-      Algebra A (componentFunctions B (Spec (.of A)) hA X c) :=
+    globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X →ₐ[A]
+      (∀ c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of A)) hA X),
+        componentFunctions B (AlgebraicGeometry.Spec (.of A)) hA X c) :=
+  letI (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of A)) hA X)) :
+      Algebra A (componentFunctions B (AlgebraicGeometry.Spec (.of A)) hA X c) :=
     componentFunctionsAlgebra A B hA X c
-  { toRingHom := globalFunctionsRestriction B (Spec (.of A)) hA X
+  { toRingHom := globalFunctionsRestriction B (AlgebraicGeometry.Spec (.of A)) hA X
     commutes' _ := funext fun _ => rfl }
 
 end ComponentsOverBase
@@ -643,36 +648,36 @@ end ComponentsOverBase
 over a field, with the equivalence fixed to be simultaneous restriction to the connected
 components. -/
 structure ComponentwiseArtinianFactorization (k : Type u) [Field k] (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    [TopologicalSpace (points B (Spec (.of k)) hS X)] where
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    [TopologicalSpace (points B (AlgebraicGeometry.Spec (.of k)) hS X)] where
   /-- Each connected component is an open subset of the point space. -/
-  isOpen_component : ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-    IsOpen (connectedComponentCarrier B (Spec (.of k)) hS X c)
+  isOpen_component : ∀ c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+    IsOpen (connectedComponentCarrier B (AlgebraicGeometry.Spec (.of k)) hS X c)
   /-- Each factor is an Artinian ring. -/
-  isArtinian : ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-    IsArtinianRing (componentFunctions B (Spec (.of k)) hS X c)
+  isArtinian : ∀ c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+    IsArtinianRing (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c)
   /-- Each factor is a local ring. -/
-  isLocal : ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-    IsLocalRing (componentFunctions B (Spec (.of k)) hS X c)
+  isLocal : ∀ c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+    IsLocalRing (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c)
   /-- The base-field algebra structure on each factor. -/
-  factorAlgebra : ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-    Algebra k (componentFunctions B (Spec (.of k)) hS X c)
+  factorAlgebra : ∀ c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+    Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c)
   /-- Global functions are the product of the factors. -/
   equivalence :
-    letI (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-        Algebra k (componentFunctions B (Spec (.of k)) hS X c) := factorAlgebra c
-    globalFunctions B (Spec (.of k)) hS X ≃ₐ[k]
-      (∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-        componentFunctions B (Spec (.of k)) hS X c)
+    letI (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+        Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := factorAlgebra c
+    globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X ≃ₐ[k]
+      (∀ c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+        componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c)
   /-- The equivalence is simultaneous restriction to the components. -/
   equivalence_apply :
-    letI (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-        Algebra k (componentFunctions B (Spec (.of k)) hS X c) := factorAlgebra c
-    ∀ (s : globalFunctions B (Spec (.of k)) hS X)
-      (c : ConnectedComponents (points B (Spec (.of k)) hS X)),
+    letI (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+        Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := factorAlgebra c
+    ∀ (s : globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)
+      (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)),
       equivalence s c =
-        (componentChartProperty B (Spec (.of k)) hS X c).ι.op.sectionsPrecomp s
+        (componentChartProperty B (AlgebraicGeometry.Spec (.of k)) hS X c).ι.op.sectionsPrecomp s
 
 /-! ### The point topology enters -/
 
@@ -680,7 +685,7 @@ section PointTopology
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Every point of an algebraic space comes from a point of one of its étale charts. -/
@@ -799,6 +804,7 @@ end PointTopology
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The componentwise factorization -/
 
@@ -806,45 +812,45 @@ section Factorization
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
 
 /-- The global functions of an algebraic space over a field, with finitely many connected
 components and an Artinian ring of global functions, split as the product of the rings of
 functions on the charts of each connected component, each factor Artinian and local, and the
 splitting is simultaneous restriction. -/
 theorem nonempty_componentwiseArtinianFactorization
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
-    [Finite (ConnectedComponents (points B (Spec (.of k)) hS X))]
-    (hart : IsArtinianRing (globalFunctions B (Spec (.of k)) hS X)) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
+    [Finite (ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X))]
+    (hart : IsArtinianRing (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)) :
     Nonempty (ComponentwiseArtinianFactorization k B hS X) := by
   classical
-  have hopen := isOpen_connectedComponentCarrier B (Spec (.of k)) hS X
-  let V (U : SmallEtale B (Spec (.of k)) hS X)
-      (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-      ((BigFppfOver.toScheme B (Spec (.of k)) hS).obj U.obj.left).Opens :=
-    (exists_opens_chart_of_isOpen B (Spec (.of k)) hS X U _ (hopen c)).choose
-  have hVspec : ∀ (U : SmallEtale B (Spec (.of k)) hS X)
-      (c : ConnectedComponents (points B (Spec (.of k)) hS X))
-      (p : FieldValuedPoint B (Spec (.of k)) hS (yoneda.obj U.obj.left)),
-      pointsMap B (Spec (.of k)) hS (yoneda.obj U.obj.left) U.obj.hom
-          (p.class B (Spec (.of k)) hS (yoneda.obj U.obj.left)) ∈
-            connectedComponentCarrier B (Spec (.of k)) hS X c ↔
-        schemePoint B (Spec (.of k)) hS U.obj.left p ∈ V U c :=
-    fun U c => (exists_opens_chart_of_isOpen B (Spec (.of k)) hS X U _ (hopen c)).choose_spec
+  have hopen := isOpen_connectedComponentCarrier B (AlgebraicGeometry.Spec (.of k)) hS X
+  let V (U : SmallEtale B (AlgebraicGeometry.Spec (.of k)) hS X)
+      (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).obj U.obj.left).Opens :=
+    (exists_opens_chart_of_isOpen B (AlgebraicGeometry.Spec (.of k)) hS X U _ (hopen c)).choose
+  have hVspec : ∀ (U : SmallEtale B (AlgebraicGeometry.Spec (.of k)) hS X)
+      (c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X))
+      (p : FieldValuedPoint B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj U.obj.left)),
+      pointsMap B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj U.obj.left) U.obj.hom
+          (p.class B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj U.obj.left)) ∈
+            connectedComponentCarrier B (AlgebraicGeometry.Spec (.of k)) hS X c ↔
+        schemePoint B (AlgebraicGeometry.Spec (.of k)) hS U.obj.left p ∈ V U c :=
+    fun U c => (exists_opens_chart_of_isOpen B (AlgebraicGeometry.Spec (.of k)) hS X U _ (hopen c)).choose_spec
   have hVcover : ∀ U, iSup (V U) = ⊤ := by
     intro U
     apply TopologicalSpace.Opens.ext
     ext x
     obtain ⟨p, rfl⟩ :=
-      exists_fieldValuedPoint_schemePoint_eq B (Spec (.of k)) hS U.obj.left x
+      exists_fieldValuedPoint_schemePoint_eq B (AlgebraicGeometry.Spec (.of k)) hS U.obj.left x
     simp only [TopologicalSpace.Opens.coe_iSup, Set.mem_iUnion,
       TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
-    exact ⟨ConnectedComponents.mk (pointsMap B (Spec (.of k)) hS
+    exact ⟨ConnectedComponents.mk (pointsMap B (AlgebraicGeometry.Spec (.of k)) hS
       (yoneda.obj U.obj.left) U.obj.hom
-      (p.class B (Spec (.of k)) hS (yoneda.obj U.obj.left))),
+      (p.class B (AlgebraicGeometry.Spec (.of k)) hS (yoneda.obj U.obj.left))),
       (hVspec U _ p).mp rfl⟩
-  have hVdisjoint : ∀ U, Pairwise fun c d => Disjoint (V U c) (V U d) := by
+  have hVdisjoint : ∀ U, _root_.Pairwise fun c d => Disjoint (V U c) (V U d) := by
     intro U c d hcd
     rw [disjoint_iff]
     apply TopologicalSpace.Opens.ext
@@ -853,24 +859,24 @@ theorem nonempty_componentwiseArtinianFactorization
       TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
     rintro ⟨hxc, hxd⟩
     obtain ⟨p, rfl⟩ :=
-      exists_fieldValuedPoint_schemePoint_eq B (Spec (.of k)) hS U.obj.left x
+      exists_fieldValuedPoint_schemePoint_eq B (AlgebraicGeometry.Spec (.of k)) hS U.obj.left x
     exact hcd (((hVspec U c p).mpr hxc).symm.trans ((hVspec U d p).mpr hxd))
-  have hρ : Function.Bijective (globalFunctionsRestriction B (Spec (.of k)) hS X) :=
-    bijective_globalFunctionsRestriction_of_cover B (Spec (.of k)) hS X V hVspec
+  have hρ : Function.Bijective (globalFunctionsRestriction B (AlgebraicGeometry.Spec (.of k)) hS X) :=
+    bijective_globalFunctionsRestriction_of_cover B (AlgebraicGeometry.Spec (.of k)) hS X V hVspec
       hVcover hVdisjoint
-  let E := RingEquiv.ofBijective (globalFunctionsRestriction B (Spec (.of k)) hS X) hρ
-  have hA : ∀ c, IsArtinianRing (componentFunctions B (Spec (.of k)) hS X c) := by
+  let E := RingEquiv.ofBijective (globalFunctionsRestriction B (AlgebraicGeometry.Spec (.of k)) hS X) hρ
+  have hA : ∀ c, IsArtinianRing (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := by
     intro c
     refine Function.Surjective.isArtinianRing
-      (f := componentRestriction B (Spec (.of k)) hS X c) fun a => ?_
+      (f := componentRestriction B (AlgebraicGeometry.Spec (.of k)) hS X c) fun a => ?_
     obtain ⟨s, hs⟩ := hρ.surjective (Pi.single c a)
     exact ⟨s, (congrFun hs c).trans (Pi.single_eq_same c a)⟩
-  have hL : ∀ c, IsLocalRing (componentFunctions B (Spec (.of k)) hS X c) := by
+  have hL : ∀ c, IsLocalRing (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) := by
     intro c
     have := hA c
-    have := nontrivial_componentFunctions B (Spec (.of k)) hS X hX c (hopen c)
+    have := nontrivial_componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X hX c (hopen c)
     refine IsLocalRing.of_isArtinianRing_of_forall_isIdempotentElem _ fun e he => ?_
-    let t : ∀ d, componentFunctions B (Spec (.of k)) hS X d := Pi.single c e
+    let t : ∀ d, componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X d := Pi.single c e
     have ht : IsIdempotentElem t := by
       change t * t = t
       funext d
@@ -878,12 +884,12 @@ theorem nonempty_componentwiseArtinianFactorization
       · subst d
         simpa [t] using he.eq
       · simp [t, h]
-    have hte : componentRestriction B (Spec (.of k)) hS X c (E.symm t) = e :=
+    have hte : componentRestriction B (AlgebraicGeometry.Spec (.of k)) hS X c (E.symm t) = e :=
       (congrFun (E.apply_symm_apply t) c).trans (Pi.single_eq_same c e)
-    simpa only [hte] using componentRestriction_eq_zero_or_one B (Spec (.of k)) hS X hX
+    simpa only [hte] using componentRestriction_eq_zero_or_one B (AlgebraicGeometry.Spec (.of k)) hS X hX
       (E.symm t) (ht.map E.symm) c
-  let inst : ∀ c : ConnectedComponents (points B (Spec (.of k)) hS X),
-      Algebra k (componentFunctions B (Spec (.of k)) hS X c) :=
+  let inst : ∀ c : ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X),
+      Algebra k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) :=
     fun c => componentFunctionsAlgebra k B hS X c
   exact ⟨{ isOpen_component := hopen
            isArtinian := hA
@@ -897,3 +903,4 @@ end Factorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

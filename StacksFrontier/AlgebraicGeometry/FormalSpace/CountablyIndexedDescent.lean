@@ -71,9 +71,10 @@ schemes.
 * [Stacks Project, Tag 0GHR](https://stacks.math.columbia.edu/tag/0GHR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -183,12 +184,12 @@ theorem isCountablyIndexed_of_isCountablyIndexed_of_surjective_flat
   have : Nonempty I := hI
   have : IsDirected I (· ≤ ·) := hdir
   let J := BigFppfOver.topology B S hS
-  let H := Sheaf.sheafifiedYoneda J
+  let H := CategoryTheory.Sheaf.sheafifiedYoneda J
   let inc := BigAffineFppf.inclusion B S hS
   let T := BigFppfOver.toScheme B S hS
   let FX := D_X ⋙ inc ⋙ H
   let G := D_Y ⋙ inc ⋙ H
-  let FF := Sheaf.fullyFaithfulSheafifiedYoneda J
+  let FF := CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J
   -- Each stage of `X` maps into a stage of `Y`.
   have hsourceStage (n : ℕ) : ∃ (i : I) (g : D_X.obj n ⟶ D_Y.obj i),
       H.map (inc.map g) ≫ colimit.ι G i ≫ eY.inv =
@@ -203,12 +204,12 @@ theorem isCountablyIndexed_of_isCountablyIndexed_of_surjective_flat
   have hGmono : ∀ i j (g : i ⟶ j), Mono (G.map g) := by
     intro i j g
     let := (hD_Y g).1
-    exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying J T (inc.map (D_Y.map g))
+    exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying J T (inc.map (D_Y.map g))
       (by
         change Mono ((BigAffineFppf.toScheme B S hS).map (D_Y.map g))
         infer_instance)
   have hιmono (i : I) : Mono (colimit.ι G i ≫ eY.inv) := by
-    let := Sheaf.mono_colimit_ι_of_mono_transition G hGmono i
+    let := CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition G hGmono i
     infer_instance
   -- For each stage of `Y`, its fibre product with `f` is affine, maps into a stage of `X`,
   -- and its projection is injective on global sections.
@@ -343,10 +344,11 @@ theorem isCountablyIndexed_of_isCountablyIndexed_of_surjective_flat
       colimit.ι G i ≫ eY.inv
     simpa only [Category.assoc, colimit.w_assoc] using hg
   let hcol := isColimit_of_sequence_factors G (colimit.cocone G) (colimit.isColimit G) s
-    (fun i => Sheaf.mono_colimit_ι_of_mono_transition G hGmono i) hcover
+    (fun i => CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition G hGmono i) hcover
   exact ⟨s ⋙ D_Y, fun _ _ g => hD_Y (s.map g),
     ⟨eY ≪≫ hcol.coconePointUniqueUpToIso (colimit.isColimit (s ⋙ G))⟩⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -64,9 +64,10 @@ written as a structure literal, so that its ring and its kernel are the power se
 * [Stacks Project, Tag 0GPU](https://stacks.math.columbia.edu/tag/0GPU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Deformation
+open _root_.CategoryTheory Stacks.Deformation
 
 namespace Deformation.Examples
 
@@ -361,3 +362,4 @@ end Hypersurface
 end Deformation.Examples
 
 end
+end Stacks

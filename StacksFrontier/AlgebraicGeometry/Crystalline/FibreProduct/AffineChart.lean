@@ -12,11 +12,12 @@ ordinary fibre product, and the charts of the general fibre product: triples of 
 affine opens of the base and the two factors, with the divided power fibre product over each.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction Opposite
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -428,7 +429,7 @@ private theorem specDividedPowerMap_globalSections_hom_comp_inv
 /-- The ordinary scheme comparison associated to a divided-power pullback cone. -/
 def coneSchemeComparison {X Y S : DividedPowerScheme.{u}}
     {f : X ⟶ S} {g : Y ⟶ S} (c : PullbackCone f g) :
-    c.pt.scheme ⟶ pullback f.hom g.hom :=
+    c.pt.scheme ⟶ Limits.pullback f.hom g.hom :=
   pullback.lift c.fst.hom c.snd.hom
     (congrArg DividedPowerScheme.Hom.hom c.condition)
 
@@ -596,7 +597,7 @@ instance {T T' S : DividedPowerScheme.{u}} (f : T ⟶ S) (g : T' ⟶ S) :
 
 abbrev DividedPowerPullbackChart.open
     {T T' S : DividedPowerScheme.{u}} {f : T ⟶ S} {g : T' ⟶ S}
-    (a : DividedPowerPullbackChart f g) : (pullback f.hom g.hom).Opens :=
+    (a : DividedPowerPullbackChart f g) : (Limits.pullback f.hom g.hom).Opens :=
   (pullback.fst f.hom g.hom) ⁻¹ᵁ a.left.val ⊓
     (pullback.snd f.hom g.hom) ⁻¹ᵁ a.right.val
 
@@ -716,3 +717,4 @@ theorem DividedPowerPullbackChart.hom_ext
 end Crystalline.DividedPowerScheme
 
 end
+end Stacks

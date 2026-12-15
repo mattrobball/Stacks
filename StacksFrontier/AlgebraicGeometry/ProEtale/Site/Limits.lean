@@ -44,11 +44,13 @@ terminal. In arbitrary universes `ℤ` is lifted to that universe.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-!
 ### Limits supplied by general constructions
@@ -73,39 +75,39 @@ add_to_sga "3 I 1.3" CategoryTheory.Over.mkIdTerminal
 add_to_sga "4 IV 5.11.1" "terminal object (X" CategoryTheory.Over.mkIdTerminal
 add_to_ega "0 8.1.10" "more general" CategoryTheory.Over.mkIdTerminal
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of the affine objects of a category over schemes creates fibre products,
 the fibre product of two affine schemes over an affine base being affine. -/
 noncomputable abbrev affineCreatesPullbacks {C : Type (u + 1)} [Category.{u} C]
-    [HasPullbacks C] (G : C ⥤ Scheme.{u})
+    [HasPullbacks C] (G : C ⥤ AlgebraicGeometry.Scheme.{u})
     [PreservesLimitsOfShape WalkingCospan G] :
     CreatesLimitsOfShape WalkingCospan
-      (ObjectProperty.ι (fun X : C ↦ IsAffine (G.obj X))) where
+      (ObjectProperty.ι (fun X : C ↦ AlgebraicGeometry.IsAffine (G.obj X))) where
   CreatesLimit := fun {F} => by
-    let D := F ⋙ ObjectProperty.ι (fun X : C ↦ IsAffine (G.obj X))
+    let D := F ⋙ ObjectProperty.ι (fun X : C ↦ AlgebraicGeometry.IsAffine (G.obj X))
     let t := pullback.cone (D.map WalkingCospan.Hom.inl) (D.map WalkingCospan.Hom.inr)
     exact createsLimitFullSubcategoryInclusion' F
       ((IsLimit.postcomposeInvEquiv (diagramIsoCospan D) t).symm (limit.isLimit _)) (by
         let e := PreservesPullback.iso G (D.map WalkingCospan.Hom.inl)
           (D.map WalkingCospan.Hom.inr)
-        let : IsAffine (G.obj (D.obj .left)) := (F.obj .left).property
-        let : IsAffine (G.obj (D.obj .right)) := (F.obj .right).property
-        let : IsAffine (G.obj (D.obj .one)) := (F.obj .one).property
-        exact @IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
+        let : AlgebraicGeometry.IsAffine (G.obj (D.obj .left)) := (F.obj .left).property
+        let : AlgebraicGeometry.IsAffine (G.obj (D.obj .right)) := (F.obj .right).property
+        let : AlgebraicGeometry.IsAffine (G.obj (D.obj .one)) := (F.obj .one).property
+        exact @AlgebraicGeometry.IsAffine.of_isIso _ _ e.hom e.isIso_hom inferInstance)
 
 /-- Being weakly étale after inclusion into schemes, as a property of the morphisms of the
 underlying category of a big pro-étale site. -/
 abbrev WeaklyEtaleInBigSite : MorphismProperty B.Scheme :=
-  MorphismProperty.inverseImage @WeaklyEtale B.inclusion
+  MorphismProperty.inverseImage @AlgebraicGeometry.WeaklyEtale B.inclusion
 
 /-- Weakly étale morphisms of the big category are closed under composition. -/
 instance weaklyEtaleInBigSite_isStableUnderComposition :
     (WeaklyEtaleInBigSite B).IsStableUnderComposition where
   comp_mem f g hf hg := by
-    let : WeaklyEtale (B.inclusion.map f) := hf
-    let : WeaklyEtale (B.inclusion.map g) := hg
-    change WeaklyEtale (B.inclusion.map (f ≫ g))
+    let : AlgebraicGeometry.WeaklyEtale (B.inclusion.map f) := hf
+    let : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g) := hg
+    change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (f ≫ g))
     rw [Functor.map_comp]
     exact inferInstance
 
@@ -113,18 +115,18 @@ instance weaklyEtaleInBigSite_isStableUnderComposition :
 instance weaklyEtaleInBigSite_isStableUnderBaseChange :
     (WeaklyEtaleInBigSite B).IsStableUnderBaseChange where
   of_isPullback h hg := by
-    change WeaklyEtale (B.inclusion.map _) at hg ⊢
-    exact MorphismProperty.of_isPullback (P := @WeaklyEtale) (h.map B.inclusion) hg
+    change AlgebraicGeometry.WeaklyEtale (B.inclusion.map _) at hg ⊢
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.WeaklyEtale) (h.map B.inclusion) hg
 
 /-- If a composite and its second factor are weakly étale in the big category, so is the
 first factor. -/
 instance weaklyEtaleInBigSite_hasOfPostcompProperty :
     (WeaklyEtaleInBigSite B).HasOfPostcompProperty (WeaklyEtaleInBigSite B) where
   of_postcomp f g hg hfg := by
-    let : WeaklyEtale (B.inclusion.map g) := hg
-    let : WeaklyEtale (B.inclusion.map (f ≫ g)) := hfg
-    change WeaklyEtale (B.inclusion.map f ≫ B.inclusion.map g) at hfg
-    exact WeaklyEtale.of_comp (B.inclusion.map f) (B.inclusion.map g)
+    let : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g) := hg
+    let : AlgebraicGeometry.WeaklyEtale (B.inclusion.map (f ≫ g)) := hfg
+    change AlgebraicGeometry.WeaklyEtale (B.inclusion.map f ≫ B.inclusion.map g) at hfg
+    exact AlgebraicGeometry.WeaklyEtale.of_comp (B.inclusion.map f) (B.inclusion.map g)
 
 /-- Objects of the slice over `S` with weakly étale structure morphism are closed under
 fibre products. -/
@@ -147,15 +149,15 @@ noncomputable def smallProetaleInclusion_createsPullbacks :
 
 /-- `Spec ℤ` belongs to every big pro-étale site. -/
 @[stacks 098M "part (4), containment of Spec ℤ"]
-theorem specZ_mem : B.Contains (Spec (.of (ULift.{u} ℤ))) := by
-  change (Spec (.of (ULift.{u} ℤ))).size < B.cutoff
+theorem specZ_mem : B.Contains (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := by
+  change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) < B.cutoff
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (Cardinal.mk_le_aleph0.trans_lt B.aleph0_lt_cutoff)
 
 /-- The scheme `Spec ℤ`, regarded as an object of the big pro-étale category. -/
 @[stacks 098M "part (4), final object"]
 noncomputable def specZObject : B.Scheme :=
-  ⟨Spec (.of (ULift.{u} ℤ)), specZ_mem B⟩
+  ⟨AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)), specZ_mem B⟩
 
 /-- `Spec ℤ` is final in the big pro-étale category. -/
 @[stacks 098M "part (4), finality and agreement with schemes"]
@@ -169,7 +171,7 @@ noncomputable def specZObject_isTerminal :
 @[stacks 098M "part (3), small final object"]
 def smallIdentity : SmallProetale B S hS :=
   ⟨Over.mk (𝟙 (⟨S, hS⟩ : B.Scheme)), by
-    change WeaklyEtale (𝟙 S)
+    change AlgebraicGeometry.WeaklyEtale (𝟙 S)
     infer_instance⟩
 
 /-- The identity of `S` is final in the small pro-étale category. -/
@@ -442,3 +444,4 @@ theorem isProetaleCovering_overPullback {S T : B.Scheme} (f : T ⟶ S) {X : Over
   exact baseChange_square (E.f i).left X.hom (E.X i).hom f (Over.w (E.f i))
 
 end AlgebraicGeometry.ProEtale
+end Stacks

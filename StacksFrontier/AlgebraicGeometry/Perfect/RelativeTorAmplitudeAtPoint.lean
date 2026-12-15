@@ -27,18 +27,20 @@ of `E` as a module over the local ring `𝒪_{X, x}`, read over `𝒪_{S, f x}` 
   `AlgebraicGeometry.HasTorAmplitudeOver` is the same stalkwise condition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **`E_x` has Tor amplitude in `[a, b]` over `𝒪_{S, f x}`**: the derived stalk of `E` at `x`,
 read over the local ring of `S` at `f x` along the stalk map of `f`. -/
@@ -198,3 +200,4 @@ theorem locallyHasFiniteTorDimension_derivedScalarRestriction_iff_cover_hasTorAm
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

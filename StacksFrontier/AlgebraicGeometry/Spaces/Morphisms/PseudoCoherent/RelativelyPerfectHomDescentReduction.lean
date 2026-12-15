@@ -32,11 +32,13 @@ the conclusion of Stacks 0DKV for `(K₀, L₀)`, at every shift of `K₀`, foll
 * [Stacks Project, Tag 0DKV](https://stacks.math.columbia.edu/tag/0DKV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -48,8 +50,8 @@ namespace RelativeDescentSituation
 standard model of the derived category, so the declarations below are stated at it too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I) (P : DerivedPullbackComposition B S hS)
 
 /-- The space `X₀` of the situation is quasi-separated: it is of finite presentation over the
@@ -115,3 +117,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

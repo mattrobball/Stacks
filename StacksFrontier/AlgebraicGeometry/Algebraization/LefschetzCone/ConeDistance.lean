@@ -49,7 +49,7 @@ public theorem dimClosureAt_Y_eq_ringKrullDim (z : S.Y) :
       PrimeSpectrum.closure_singleton _,
     show (S.Yι.base z).asIdeal =
       (z : PrimeSpectrum (S.A ⧸ S.I)).asIdeal.comap (Ideal.Quotient.mk S.I) from rfl]
-  exact (_root_.topologicalKrullDim_zeroLocus (R := S.A ⧸ S.I) _).trans
+  exact (topologicalKrullDim_zeroLocus (R := S.A ⧸ S.I) _).trans
     (ringKrullDim_eq_of_ringEquiv (quotientQuotientComapEquiv S.I _))
 
 /-- If every prime of `A` containing `I + 𝔞` is maximal, the points of `Z` are closed in `Y`. -/
@@ -74,12 +74,12 @@ public theorem ringKrullDim_quotient_le_distanceToZ (k : Type u) [Field k] [Alge
   classical
   let fY : S.Y ⟶ Spec (CommRingCat.of k) :=
     Spec.map (CommRingCat.ofHom (algebraMap k (S.A ⧸ S.I)))
-  have : LocallyOfFiniteType fY := locallyOfFiniteType_specMap_algebraMap k (S.A ⧸ S.I)
-  let δ := residueFieldTrdegDimensionFunction k S.Y fY
+  have : LocallyOfFiniteType fY := AlgebraicGeometry.locallyOfFiniteType_specMap_algebraMap k (S.A ⧸ S.I)
+  let δ := AlgebraicGeometry.residueFieldTrdegDimensionFunction k S.Y fY
   have hZ0 : ∀ z' ∈ (S.closedSubsetZ : Set S.Y), δ z' = 0 := by
     intro z' hz'
-    change ((natTrdegResidueField k S.Y fY z' : ℕ) : ℤ) = 0
-    rw [natTrdegResidueField_eq_zero_of_isClosed k S.Y fY z' <|
+    change ((AlgebraicGeometry.natTrdegResidueField k S.Y fY z' : ℕ) : ℤ) = 0
+    rw [AlgebraicGeometry.natTrdegResidueField_eq_zero_of_isClosed k S.Y fY z' <|
       (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).2
         (S.isMaximal_of_mem_closedSubsetZ hZ hz')]
     rfl
@@ -91,8 +91,8 @@ public theorem ringKrullDim_quotient_le_distanceToZ (k : Type u) [Field k] [Alge
         exact (hZ0 z' hz').le⟩
     have hdist := distanceFunction_ge_dimensionFunction_sub_max S.Y S.closedSubsetZ δ 0 hm z
     rw [← dimClosureAt_Y_eq_ringKrullDim S z, dimClosureAt_eq_natTrdegResidueField k fY z]
-    have h1 : ((δ z - 0).toNat : ℕ) = natTrdegResidueField k S.Y fY z := by
-      change (((natTrdegResidueField k S.Y fY z : ℕ) : ℤ) - 0).toNat = _
+    have h1 : ((δ z - 0).toNat : ℕ) = AlgebraicGeometry.natTrdegResidueField k S.Y fY z := by
+      change (((AlgebraicGeometry.natTrdegResidueField k S.Y fY z : ℕ) : ℤ) - 0).toNat = _
       simp
     rw [h1] at hdist
     exact_mod_cast hdist

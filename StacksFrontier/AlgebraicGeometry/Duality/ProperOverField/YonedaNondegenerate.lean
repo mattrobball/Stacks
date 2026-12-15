@@ -34,12 +34,12 @@ with some extension class of `Ω` by `ω_X ≅ 𝒪_X` ([Stacks, Tag 0D1R]).
 
 -- The locally small derived-category models of the duality files (see
 -- `StacksFrontier.Homology.DerivedCategory.LocallySmall`).
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.CorepresentedRightDerived
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.CorepresentedRightDerived
 
 universe u
 
@@ -54,15 +54,15 @@ abbrev structureSheafSingle : DerivedCategory X.Modules :=
 
 /-- **`Hom_{D(𝒪_X)}(𝒪_X[0], M) = H⁰(X, M)`**: `x ↦ H⁰(RΓ x)(1)` is bijective. -/
 theorem bijective_homToHomology_derivedGlobalSectionsOver (M : DerivedCategory X.Modules) :
-    Function.Bijective (homToHomology (globalSectionsOver f)
-      (SheafOfModules.unit X.ringCatSheaf) (globalSectionsOverOne f) (derivedGlobalSectionsOver f)
-      (derivedGlobalSectionsOverUnit f) M) :=
-  bijective_homToHomology _ _ _ _ _ (bijective_globalSectionsOverOne_comp f)
+    Function.Bijective (homToHomology (AlgebraicGeometry.globalSectionsOver f)
+      (SheafOfModules.unit X.ringCatSheaf) (AlgebraicGeometry.globalSectionsOverOne f) (AlgebraicGeometry.derivedGlobalSectionsOver f)
+      (AlgebraicGeometry.derivedGlobalSectionsOverUnit f) M) :=
+  bijective_homToHomology _ _ _ _ _ (AlgebraicGeometry.bijective_globalSectionsOverOne_comp f)
     (fun I hI =>
-      (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
-        (homotopyGlobalSectionsOver f) (Scheme.Modules.exists_quasiIso_isKInjective X)).2
-          DerivedCategory.Qh _ (derivedGlobalSectionsOverUnit f) I hI)
-    (Scheme.Modules.exists_quasiIso_isKInjective X) M
+      (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+        (AlgebraicGeometry.homotopyGlobalSectionsOver f) (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X)).2
+          DerivedCategory.Qh _ (AlgebraicGeometry.derivedGlobalSectionsOverUnit f) I hI)
+    (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) M
 
 variable [IsProper f]
 
@@ -76,9 +76,9 @@ local notation "ωX" =>
 `y ≫ α ≠ 0`. -/
 theorem exists_comp_ne_zero_of_ne_zero (M : quasiCoherentDerivedCategory X)
     (y : structureSheafSingle (X := X) ⟶ M.obj) (hy : y ≠ 0) :
-    ∃ α : DerivedCategory.Ext M.obj (ωX).obj 0, y ≫ α ≠ 0 := by
-  let H := homToHomology (globalSectionsOver f) (SheafOfModules.unit X.ringCatSheaf)
-    (globalSectionsOverOne f) (derivedGlobalSectionsOver f) (derivedGlobalSectionsOverUnit f)
+    ∃ α : CategoryTheory.DerivedCategory.Ext M.obj (ωX).obj 0, y ≫ α ≠ 0 := by
+  let H := homToHomology (AlgebraicGeometry.globalSectionsOver f) (SheafOfModules.unit X.ringCatSheaf)
+    (AlgebraicGeometry.globalSectionsOverOne f) (AlgebraicGeometry.derivedGlobalSectionsOver f) (AlgebraicGeometry.derivedGlobalSectionsOverUnit f)
   have hH0 : ∀ N : DerivedCategory X.Modules, H N 0 = 0 := fun N => by
     simp [H, homToHomology]
   -- the class `v = H⁰(RΓ y)(1)` is nonzero
@@ -94,15 +94,15 @@ theorem exists_comp_ne_zero_of_ne_zero (M : quasiCoherentDerivedCategory X)
   obtain ⟨α, hα⟩ := (bijective_dualityPairing_zero f M).2 (ModuleCat.ofHom φ)
   refine ⟨α, fun h0 => hφ ?_⟩
   have hzero : dualityPairing f structureSheafSingle 0 0 = 0 := by
-    let := Scheme.linearOver f
+    let := AlgebraicGeometry.Scheme.linearOver f
     have h := (dualityLinearMap f (structureSheafSingle (X := X)) 0).map_zero
     rw [dualityLinearMap_apply] at h
     exact ModuleCat.hom_ext h
   have h2 : H M.obj y ≫ dualityPairing f M.obj 0 α = 0 := by
     have e1 : H M.obj y ≫ dualityPairing f M.obj 0 α =
-        unitDerived (globalSectionsOver f) (SheafOfModules.unit X.ringCatSheaf)
-          (globalSectionsOverOne f) (derivedGlobalSectionsOver f)
-          (derivedGlobalSectionsOverUnit f) ≫
+        unitDerived (AlgebraicGeometry.globalSectionsOver f) (SheafOfModules.unit X.ringCatSheaf)
+          (AlgebraicGeometry.globalSectionsOverOne f) (AlgebraicGeometry.derivedGlobalSectionsOver f)
+          (AlgebraicGeometry.derivedGlobalSectionsOverUnit f) ≫
           dualityPairing f structureSheafSingle 0 (y ≫ α) := by
       rw [dualityPairing_comp]
       simp only [H, homToHomology, Category.assoc]

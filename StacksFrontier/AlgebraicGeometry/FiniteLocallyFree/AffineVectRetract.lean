@@ -51,13 +51,15 @@ morphism has to be rebuilt by hand.
 * [Stacks Project, Tag 05JM](https://stacks.math.columbia.edu/tag/05JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u})
 
@@ -67,24 +69,24 @@ variable (R : CommRingCat.{u})
 adds is the linear equivalence `(Fin n → R) ≃ₗ (ULift (Fin n) →₀ R)`, which reindexes along
 `Equiv.ulift` and crosses between functions and finitely supported functions on a finite type. -/
 def tildeFinFreeIso (n : ℕ) :
-    (tilde.functor R).obj (ModuleCat.of R (Fin n → R)) ≅
+    (AlgebraicGeometry.tilde.functor R).obj (ModuleCat.of R (Fin n → R)) ≅
       _root_.SheafOfModules.free.{u} (ULift.{u} (Fin n)) :=
-  (tilde.functor R).mapIso
+  (AlgebraicGeometry.tilde.functor R).mapIso
       ((LinearEquiv.funCongrLeft R R (Equiv.ulift.{u, 0} (α := Fin n))).trans
         (Finsupp.linearEquivFunOnFinite R R (ULift.{u} (Fin n))).symm).toModuleIso ≪≫
-    tildeFinsupp (R := R) (ULift.{u} (Fin n))
+    AlgebraicGeometry.tildeFinsupp (R := R) (ULift.{u} (Fin n))
 
 /-- **A finite locally free `𝒪_{Spec R}`-module is a retract of a finite free one.**
 
 The module of global sections is finite projective, hence a retract of `R^n`, and `M ↦ M^~`
 carries that retract to a retract of `(R^n)^~`, which is the free sheaf on `ULift (Fin n)` by
 `AlgebraicGeometry.tildeFinFreeIso`. -/
-theorem exists_retract_free_of_isFiniteLocallyFree (E : (Spec R).Modules)
+theorem exists_retract_free_of_isFiniteLocallyFree (E : (AlgebraicGeometry.Spec R).Modules)
     (hE : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E) :
     ∃ n : ℕ, Nonempty (Retract E (_root_.SheafOfModules.free.{u} (ULift.{u} (Fin n)))) := by
   let _ := hE
-  obtain ⟨N, ⟨e⟩⟩ : ∃ N : ModuleCat.{u} R, Nonempty ((tilde.functor R).obj N ≅ E) :=
-    ⟨moduleSpecΓFunctor.obj E,
+  obtain ⟨N, ⟨e⟩⟩ : ∃ N : ModuleCat.{u} R, Nonempty ((AlgebraicGeometry.tilde.functor R).obj N ≅ E) :=
+    ⟨AlgebraicGeometry.moduleSpecΓFunctor.obj E,
       ⟨Stacks.AlgebraicGeometry.AffineBaseChangeLocality.tildeΓIso E⟩⟩
   have hprop : finiteProjectiveProperty R N :=
     (isFiniteLocallyFree_tilde_functor_iff N).mp
@@ -96,9 +98,10 @@ theorem exists_retract_free_of_isFiniteLocallyFree (E : (Spec R).Modules)
       r := ModuleCat.ofHom f
       retract := by rw [← ModuleCat.ofHom_comp, hfg, ModuleCat.ofHom_id] }
   exact ⟨n, ⟨(Retract.ofIso e.symm).trans
-      ((hret.map (tilde.functor R)).trans (Retract.ofIso (tildeFinFreeIso R n)))⟩⟩
+      ((hret.map (AlgebraicGeometry.tilde.functor R)).trans (Retract.ofIso (tildeFinFreeIso R n)))⟩⟩
 
 namespace Scheme.Vect
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **A vector bundle on an affine scheme is a retract of a finite free one**, inside the
 category `Vect(Spec R)`.
@@ -107,19 +110,20 @@ This is `AlgebraicGeometry.exists_retract_free_of_isFiniteLocallyFree` reflected
 inclusion of the full subcategory of finite locally free modules, which is fully faithful; the
 ambient free module belongs to that subcategory because a free module on a finite index type is
 finite locally free. -/
-theorem exists_retract_free (E : (Spec R).Vect) :
+theorem exists_retract_free (E : (Scheme.Vect (AlgebraicGeometry.Spec R))) :
     ∃ (n : ℕ) (hfree : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-        (_root_.SheafOfModules.free.{u} (R := (Spec R).ringCatSheaf) (ULift.{u} (Fin n)))),
+        (_root_.SheafOfModules.free.{u} (R := (AlgebraicGeometry.Spec R).ringCatSheaf) (ULift.{u} (Fin n)))),
       Nonempty (Retract E ⟨_root_.SheafOfModules.free.{u} (ULift.{u} (Fin n)), hfree⟩) := by
   obtain ⟨n, ⟨hret⟩⟩ := exists_retract_free_of_isFiniteLocallyFree R E.obj E.property
   have hfree : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (_root_.SheafOfModules.free.{u} (R := (Spec R).ringCatSheaf) (ULift.{u} (Fin n))) :=
+      (_root_.SheafOfModules.free.{u} (R := (AlgebraicGeometry.Spec R).ringCatSheaf) (ULift.{u} (Fin n))) :=
     ⟨AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.exists_isFiniteLocallyFreeData
-      (M := _root_.SheafOfModules.free.{u} (R := (Spec R).ringCatSheaf) (ULift.{u} (Fin n)))⟩
-  exact ⟨n, hfree, ⟨(ObjectProperty.fullyFaithfulι _).retract hret⟩⟩
+      (M := _root_.SheafOfModules.free.{u} (R := (AlgebraicGeometry.Spec R).ringCatSheaf) (ULift.{u} (Fin n)))⟩
+  exact ⟨n, hfree, ⟨(CategoryTheory.Functor.FullyFaithful.retract (ObjectProperty.fullyFaithfulι _) hret)⟩⟩
 
 end Scheme.Vect
 
 end AlgebraicGeometry
 
 end
+end Stacks

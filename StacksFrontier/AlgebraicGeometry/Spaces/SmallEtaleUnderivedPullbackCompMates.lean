@@ -29,18 +29,20 @@ compositor is the degreewise action of `AlgebraicGeometry.RingedToposHom.pullbac
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **`smallEtaleUnderivedPullbackCompIso` unfolded**: the degreewise action of the compositor
@@ -115,11 +117,11 @@ theorem smallEtaleUnderivedPullbackCompIso_counit (f : X ⟶ Y) (g : Y ⟶ Z)
         pushforwardModulesCompTransport B S hS f g := by
     rw [pushforwardModulesCompTransport_eq]
     rfl
-  have k := Adjunction.counit_comp_of_eq_leftAdjointUniq _ _ _ _ _
+  have k := CategoryTheory.Adjunction.counit_comp_of_eq_leftAdjointUniq _ _ _ _ _
     (pullbackModulesCompIso_smallEtale_eq B S hS f g)
-  have ht := Adjunction.counit_comp_of_eq_leftAdjointUniq_ofNatIsoRight _ _ _ _
+  have ht := CategoryTheory.Adjunction.counit_comp_of_eq_leftAdjointUniq_ofNatIsoRight _ _ _ _
     (pullbackModulesCompTransport_eq_leftAdjointUniq B S hS f g)
-  have H := Adjunction.mapHomotopyCategory_counit_mates_of_eq
+  have H := CategoryTheory.Adjunction.mapHomotopyCategory_counit_mates_of_eq
     (af := (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X)
       (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)))
     (ag := (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS Y)
@@ -179,3 +181,4 @@ theorem smallEtaleUnderivedPullbackCompIso_counit_of_eq (f : X ⟶ Y) (g : Y ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

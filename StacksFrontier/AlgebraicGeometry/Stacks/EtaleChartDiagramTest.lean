@@ -36,15 +36,17 @@ slice of a smooth chart into an étale 1-morphism from a scheme to the stack.
   morphisms of the site induce surjective and étale 1-morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.CatFiberedInGroupoids
+open _root_.CategoryTheory CategoryTheory.CatFiberedInGroupoids
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Surjectivity of a 1-morphism of algebraic stacks transfers along a 2-isomorphism. -/
 private theorem isSurjective_of_iso {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f g : 𝒳 ⟶ 𝒴}
@@ -64,7 +66,7 @@ theorem isRelativelyEtale_of_etaleChart_twoFibreProduct
     {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) (hV : IsAlgebraicSpace B S hS V)
     (b : fibredCategory B S hS V ⟶ 𝒴.val) (hb : IsRelativelySmooth B S hS b)
-    (Q₁ : Bicategory.TwoCommSq b f.hom) (hQ₁ : Bicategory.IsTwoFibreProduct Q₁)
+    (Q₁ : CategoryTheory.Bicategory.TwoCommSq b f.hom) (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁)
     (cc : fibredCategory B S hS U ⟶ Q₁.pt) (hcc : IsRelativelyEtale B S hS cc)
     (h : U ⟶ V) (hh : Space.IsEtale B S hS h) (e : (associatedMap B S hS h).val ≅ cc ≫ Q₁.fst)
     (ha : IsSurjective B S hS
@@ -92,48 +94,48 @@ theorem isRelativelyEtale_of_etaleChart_twoFibreProduct_scheme
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     {P W : BigFppfOver B S hS}
     (b : schemeFibredCategory B S hS W ⟶ 𝒴.val) (hb : IsRelativelySmooth B S hS b)
-    (Q₁ : Bicategory.TwoCommSq b f.hom) (hQ₁ : Bicategory.IsTwoFibreProduct Q₁)
+    (Q₁ : CategoryTheory.Bicategory.TwoCommSq b f.hom) (hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₁)
     (cc : schemeFibredCategory B S hS P ⟶ Q₁.pt) (hcc : IsRelativelyEtale B S hS cc)
-    (h : P ⟶ W) (hh : Etale ((BigFppfOver.toScheme B S hS).map h))
+    (h : P ⟶ W) (hh : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h))
     (e : schemeFibredCategoryMap B S hS h ≅ cc ≫ Q₁.fst)
     (ha : IsSurjective B S hS
       (Bicategory.InducedBicategory.mkHom (cc ≫ Q₁.snd) : schemeStack.{u, w} B S hS P ⟶ 𝒳)) :
     IsRelativelyEtale B S hS f.hom := by
   set κW := equivalenceOverInvMap B S hS (𝒳 := schemeFibredCategory B S hS W) (yoneda.obj W)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W)
   set κP := equivalenceOverInvMap B S hS (𝒳 := schemeFibredCategory B S hS P) (yoneda.obj P)
-    (PresheafOfCategories.sliceElementsEquivalenceOver P)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver P)
   have hκWet : IsRelativelyEtale B S hS κW :=
     isRelativelyEtale_equivalenceOverInvMap B S hS _ (isAlgebraicSpace_yoneda B S hS W) _
-  have hκPeq : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor κP) :=
-    (PresheafOfCategories.sliceElementsEquivalenceOver P).toEquivalence.symm.isEquivalence_functor
+  have hκPeq : Functor.IsEquivalence (homFunctor κP) :=
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver P).toEquivalence.symm.isEquivalence_functor
   have hbsm : IsRelativelySmooth B S hS (κW ≫ b) :=
     isRelativelySmooth_comp B S hS κW b (isRelativelySmooth_of_isRelativelyEtale B S hS κW hκWet)
       hb
   obtain ⟨θ₀⟩ := nonempty_twoIso_associatedMap_comp_equivalenceOverInvMap B S hS
-    (PresheafOfCategories.sliceElementsEquivalenceOver P)
-    (PresheafOfCategories.sliceElementsEquivalenceOver W) (schemeFibredCategoryMap B S hS h)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver P)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W) (schemeFibredCategoryMap B S hS h)
   rw [representingMap_schemeFibredCategoryMap] at θ₀
-  set Tsq : Bicategory.TwoCommSq κW Q₁.fst :=
+  set Tsq : CategoryTheory.Bicategory.TwoCommSq κW Q₁.fst :=
     { pt := fibredCategory B S hS (yoneda.obj P)
       fst := (associatedMap B S hS (yoneda.map h)).val
       snd := κP ≫ cc
       iso := θ₀ ≪≫ Bicategory.whiskerLeftIso κP e ≪≫ (Bicategory.associator κP cc Q₁.fst).symm }
   set Lq := twoFibreProductSquare.{u, u, u + 1, u + 1} κW Q₁.fst
-  have hLq : Bicategory.IsTwoFibreProduct Lq :=
+  have hLq : CategoryTheory.Bicategory.IsTwoFibreProduct Lq :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} κW Q₁.fst
   have hLqsndet : IsRelativelyEtale B S hS Lq.snd :=
     isRelativelyEtale_baseChange B S hS (fibredCategory B S hS (yoneda.obj W))
       (schemeFibredCategory B S hS W) Q₁.pt κW Q₁.fst Lq.swap
-      (Bicategory.isTwoFibreProduct_swap hLq) hκWet
-  set m := Bicategory.twoFibreProductPreHom hLq Tsq
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hLq) hκWet
+  set m := CategoryTheory.Bicategory.twoFibreProductPreHom hLq Tsq
   have hmet : IsRelativelyEtale B S hS m.hom :=
     isRelativelyEtale_of_comp B S hS m.hom Lq.snd
       (isRelativelyEtale_congr_twoIso B S hS m.isoSnd
         (isRelativelyEtale_of_isEquivalence_comp B S hS κP cc hκPeq hcc)) hLqsndet
   refine isRelativelyEtale_of_etaleChart_twoFibreProduct B S hS f hf
     (isAlgebraicSpace_yoneda B S hS P) (isAlgebraicSpace_yoneda B S hS W) (κW ≫ b) hbsm
-    (Q₁.pasteFst Lq) (Bicategory.isTwoFibreProduct_pasteFst Q₁ hQ₁ Lq hLq) m.hom hmet
+    (Q₁.pasteFst Lq) (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q₁ hQ₁ Lq hLq) m.hom hmet
     (yoneda.map h)
     (Space.isEtale_of_presheaf_etale B S hS ((Space.presheaf_yoneda_map_etale_iff B S hS h).2 hh))
     m.isoFst ?_
@@ -173,11 +175,11 @@ the composite of the induced 1-morphisms. -/
 theorem schemeFibredCategoryMap_comp {U V W : BigFppfOver B S hS} (a : U ⟶ V) (b : V ⟶ W) :
     schemeFibredCategoryMap B S hS (a ≫ b) =
       schemeFibredCategoryMap B S hS a ≫ schemeFibredCategoryMap B S hS b :=
-  Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' (Over.mapComp_eq a b))
+  Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' (Over.mapComp_eq a b))
 
 /-- **An étale morphism of the site induces an étale 1-morphism** in the sense of Stacks 04XB. -/
 theorem isRelativelyEtale_schemeFibredCategoryMap {U V : BigFppfOver B S hS} (g : U ⟶ V)
-    (hg : Etale ((BigFppfOver.toScheme B S hS).map g)) :
+    (hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g)) :
     IsRelativelyEtale B S hS (schemeFibredCategoryMap B S hS g) :=
   ⟨isRepresentableByAlgebraicSpaces_schemeFibredCategoryMap B S hS g,
     hasRelativeProperty_schemeFibredCategoryMap.{u, u} B S hS (Space.etaleMorphisms B S hS) g
@@ -199,14 +201,14 @@ theorem isRelativelyEtale_comp_of_etaleSlice
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U W E Z EZ P : BigFppfOver B S hS}
     (fU : schemeFibredCategory B S hS U ⟶ 𝒳.val) (b : schemeFibredCategory B S hS W ⟶ 𝒳.val)
     (hb : IsRelativelySmooth B S hS b)
-    (Q₀ : Bicategory.TwoCommSq fU b) (hQ₀ : Bicategory.IsTwoFibreProduct Q₀)
+    (Q₀ : CategoryTheory.Bicategory.TwoCommSq fU b) (hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₀)
     (c : schemeFibredCategory B S hS E ⟶ Q₀.pt) (hc : IsRelativelyEtale B S hS c)
     (s : E ⟶ U) (t : E ⟶ W) (eS : schemeFibredCategoryMap B S hS s ≅ c ≫ Q₀.fst)
     (eT : schemeFibredCategoryMap B S hS t ≅ c ≫ Q₀.snd)
     (ι : Z ⟶ U) {pr₁ : EZ ⟶ E} {pr₂ : EZ ⟶ Z} (hpb : IsPullback pr₁ pr₂ s ι)
-    (p : P ⟶ EZ) (hp : Etale ((BigFppfOver.toScheme B S hS).map p))
+    (p : P ⟶ EZ) (hp : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p))
     (hsurj : Function.Surjective ((BigFppfOver.toScheme B S hS).map (p ≫ pr₂)).base)
-    (het : Etale ((BigFppfOver.toScheme B S hS).map (p ≫ pr₁ ≫ t))) :
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (p ≫ pr₁ ≫ t))) :
     IsRelativelyEtale B S hS (schemeFibredCategoryMap B S hS ι ≫ fU) := by
   let f : schemeStack.{u, w} B S hS Z ⟶ 𝒳 :=
     Bicategory.InducedBicategory.mkHom (schemeFibredCategoryMap B S hS ι ≫ fU)
@@ -215,22 +217,22 @@ theorem isRelativelyEtale_comp_of_etaleSlice
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS Z) _
   -- the base change of `Q₀` along `ι`, pasted onto `Q₀`
   set T := twoFibreProductSquare.{u, u, u + 1, u + 1} (schemeFibredCategoryMap B S hS ι) Q₀.fst
-  have hT : Bicategory.IsTwoFibreProduct T :=
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
-  have hQ₁ : Bicategory.IsTwoFibreProduct (Q₀.pasteFst T).swap :=
-    Bicategory.isTwoFibreProduct_swap (Bicategory.isTwoFibreProduct_pasteFst Q₀ hQ₀ T hT)
+  have hQ₁ : CategoryTheory.Bicategory.IsTwoFibreProduct (Q₀.pasteFst T).swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q₀ hQ₀ T hT)
   -- the fibre product `E ×_U Z` of the site, over `(c ≫ Q₀.fst, ι)`
   set Sq := (schemeFibredCategorySquare B S hS hpb.w).reindexFst eS
-  have hSq : Bicategory.IsTwoFibreProduct Sq :=
-    Bicategory.isTwoFibreProduct_reindexFst eS
+  have hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst eS
       (isTwoFibreProduct_schemeFibredCategorySquare B S hS hpb)
-  set p₀ := Bicategory.twoFibreProductPreHom (Bicategory.isTwoFibreProduct_swap hT)
-    (Bicategory.pasteOuterSq c Sq)
-  have hInner : Bicategory.IsTwoFibreProduct (Bicategory.pasteInnerSq T.swap p₀) :=
-    isTwoFibreProduct_pasteInnerSq B S hS T.swap (Bicategory.isTwoFibreProduct_swap hT) hSq p₀
+  set p₀ := CategoryTheory.Bicategory.twoFibreProductPreHom (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT)
+    (CategoryTheory.Bicategory.pasteOuterSq c Sq)
+  have hInner : CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.pasteInnerSq T.swap p₀) :=
+    isTwoFibreProduct_pasteInnerSq B S hS T.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hT) hSq p₀
   have hp₀ : IsRelativelyEtale B S hS p₀.hom :=
     isRelativelyEtale_baseChange B S hS (schemeFibredCategory B S hS E) Q₀.pt T.pt c T.snd
-      (Bicategory.pasteInnerSq T.swap p₀).swap (Bicategory.isTwoFibreProduct_swap hInner) hc
+      (CategoryTheory.Bicategory.pasteInnerSq T.swap p₀).swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hInner) hc
   set cc := schemeFibredCategoryMap B S hS p ≫ p₀.hom
   have hcc : IsRelativelyEtale B S hS cc :=
     isRelativelyEtale_comp B S hS _ _ (isRelativelyEtale_schemeFibredCategoryMap B S hS p hp) hp₀
@@ -260,3 +262,4 @@ theorem isRelativelyEtale_comp_of_etaleSlice
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

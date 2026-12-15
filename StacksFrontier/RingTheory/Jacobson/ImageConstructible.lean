@@ -44,9 +44,10 @@ hypothesis implies that `ξ` is adherent to `closure {ξ} ∩ f(E)`, and `f(E)` 
 Stacks 00FJ applied to `R/𝔭 → S'/𝔭S'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Topology
+open _root_.Topology
 
 /-- In a Jacobson space, a constructible set `C` meeting a closed set `F` meets it in a point
 which is closed in the whole space. -/
@@ -241,3 +242,4 @@ theorem comap_image_subspaceClosedPoints_and_mem_comap_image_iff :
 end
 
 end
+end Stacks

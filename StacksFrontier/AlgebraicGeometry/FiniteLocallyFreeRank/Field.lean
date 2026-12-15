@@ -55,7 +55,7 @@ namespace Module
 
 /-- Localising a module at a submonoid of units changes nothing: the canonical map to the
 localised module is bijective. -/
-theorem bijective_mkLinearMap_of_le_isUnitSubmonoid {R : Type u} [CommRing R] {M : Type v}
+theorem _root_.Stacks.Module.bijective_mkLinearMap_of_le_isUnitSubmonoid {R : Type u} [CommRing R] {M : Type v}
     [AddCommGroup M] [Module R M] (S : Submonoid R) (hS : S ≤ IsUnit.submonoid R) :
     Function.Bijective (LocalizedModule.mkLinearMap S M) := by
   constructor
@@ -80,14 +80,14 @@ theorem bijective_mkLinearMap_of_le_isUnitSubmonoid {R : Type u} [CommRing R] {M
 
 /-- A module with a basis indexed by `Fin r` is finite locally free of rank `r`: the covering
 family consisting of `1` alone trivialises it. -/
-theorem isFiniteLocallyFreeOfRank_of_basis {R : Type u} [CommRing R] {M : Type v}
+theorem _root_.Stacks.Module.isFiniteLocallyFreeOfRank_of_basis {R : Type u} [CommRing R] {M : Type v}
     [AddCommGroup M] [Module R M] {r : ℕ} (b : Basis (Fin r) R M) :
-    Module.IsFiniteLocallyFreeOfRank R M r := by
+    Stacks.Module.IsFiniteLocallyFreeOfRank R M r := by
   have hS : Submonoid.powers (1 : R) ≤ IsUnit.submonoid R := by
     rintro x ⟨n, rfl⟩; simp
   refine ⟨PUnit.{u + 1}, fun _ ↦ 1, by simp, fun _ ↦ ?_⟩
   let e : M ≃ₗ[R] LocalizedModule (Submonoid.powers (1 : R)) M :=
-    LinearEquiv.ofBijective _ (bijective_mkLinearMap_of_le_isUnitSubmonoid _ hS)
+    LinearEquiv.ofBijective _ (Stacks.Module.bijective_mkLinearMap_of_le_isUnitSubmonoid _ hS)
   let ea : R ≃ₐ[R] Localization.Away (1 : R) :=
     IsLocalization.atUnits R (Submonoid.powers (1 : R)) hS
   refine ⟨(b.map e).mapCoeffs ea.toRingEquiv fun c x ↦ ?_⟩
@@ -95,16 +95,16 @@ theorem isFiniteLocallyFreeOfRank_of_basis {R : Type u} [CommRing R] {M : Type v
   rw [show ea c = algebraMap R (Localization.Away (1 : R)) c from rfl, algebraMap_smul]
 
 /-- A finite locally free module of rank `r` is a finite module. -/
-theorem IsFiniteLocallyFreeOfRank.finite {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M]
-    [Module R M] {r : ℕ} (h : Module.IsFiniteLocallyFreeOfRank R M r) : Module.Finite R M := by
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.finite {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M]
+    [Module R M] {r : ℕ} (h : Stacks.Module.IsFiniteLocallyFreeOfRank R M r) : Module.Finite R M := by
   obtain ⟨ι, f, hspan, hbasis⟩ := h
   refine Module.Finite.of_localizationSpan (Set.range f) hspan ?_
   rintro ⟨g, ⟨i, rfl⟩⟩
   exact Module.Finite.of_basis (hbasis i).some
 
 /-- Over a field, a finite locally free module of rank `r` has dimension `r`. -/
-theorem IsFiniteLocallyFreeOfRank.finrank_eq {K : Type u} [Field K] {M : Type v} [AddCommGroup M]
-    [Module K M] {r : ℕ} (h : Module.IsFiniteLocallyFreeOfRank K M r) :
+theorem _root_.Stacks.Module.IsFiniteLocallyFreeOfRank.finrank_eq {K : Type u} [Field K] {M : Type v} [AddCommGroup M]
+    [Module K M] {r : ℕ} (h : Stacks.Module.IsFiniteLocallyFreeOfRank K M r) :
     Module.finrank K M = r := by
   obtain ⟨ι, f, hspan, hbasis⟩ := h
   obtain ⟨i, hi⟩ : ∃ i, f i ≠ 0 := by
@@ -128,11 +128,11 @@ theorem IsFiniteLocallyFreeOfRank.finrank_eq {K : Type u} [Field K] {M : Type v}
 
 /-- Over a field, a module is finite locally free of rank `r` exactly when it is finite of
 dimension `r`. -/
-theorem isFiniteLocallyFreeOfRank_iff_finrank_eq {K : Type u} [Field K] (M : Type v)
+theorem _root_.Stacks.Module.isFiniteLocallyFreeOfRank_iff_finrank_eq {K : Type u} [Field K] (M : Type v)
     [AddCommGroup M] [Module K M] (r : ℕ) :
-    Module.IsFiniteLocallyFreeOfRank K M r ↔ Module.Finite K M ∧ Module.finrank K M = r := by
+    Stacks.Module.IsFiniteLocallyFreeOfRank K M r ↔ Module.Finite K M ∧ Module.finrank K M = r := by
   refine ⟨fun h ↦ ⟨h.finite, h.finrank_eq⟩, fun ⟨_, hrank⟩ ↦ ?_⟩
-  exact isFiniteLocallyFreeOfRank_of_basis (Module.finBasisOfFinrankEq K M hrank)
+  exact Stacks.Module.isFiniteLocallyFreeOfRank_of_basis (Module.finBasisOfFinrankEq K M hrank)
 
 end Module
 

@@ -12,18 +12,19 @@ objects and arrows.
 This is part 9 of 10 of `StacksFrontier.Homology.RelativelyPerfect.Colimit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 open Stacks.HomologyColimit
 
 namespace PseudoCoherence
 
-open StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
+open _root_.Stacks.StacksDraft.RelativelyPerfect (finite_homCochain_support homCochainBaseChange
     homCochainBaseChange_bijective homCochainBaseChange_tmul homCochainExtendScalars
     homCochainRestrict homComplexBaseChange linearMap_isBaseChange_of_finiteFree)
 
@@ -36,7 +37,7 @@ attribute [-instance] CochainComplex.DerivedTensor.instAdditiveModuleCatExtensio
 namespace ScalarDiagram
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Bicategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -374,7 +375,7 @@ end Strictification
 
 namespace Strictification
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Nerve
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Nerve
 
 universe uIndex vIndex uObj
 
@@ -403,7 +404,7 @@ def catIsColimitOfTruncatedNerve
 
 end Strictification
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Nerve Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Nerve Opposite
 
 namespace Strictification
 
@@ -597,7 +598,7 @@ end Strictification
 
 namespace Strictification
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Bicategory
 
 universe w v u
 
@@ -643,7 +644,7 @@ end Strictification
 
 namespace Strictification
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.Bicategory
 
 universe uIndex vIndex uObject
@@ -834,3 +835,4 @@ end Strictification
 end PseudoCoherence
 
 end
+end Stacks

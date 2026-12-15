@@ -83,7 +83,7 @@ public theorem isIso_constantSheafToSheaf_of_isSepClosed (k : Type u) [Field k] 
   let P := (Functor.const (Spec (.of k)).Etaleᵒᵖ).obj M
   let q : Φ.fiber.obj T := Over.homMk x.hom (by change x.hom ≫ 𝟙 _ = x.hom; simp)
   have hP : IsIso (Φ.presheafFiber.map (toSheafify (smallEtaleTopology (Spec (.of k))) P)) :=
-    Sites.isIso_presheafFiber_map_toSheafify Φ M
+    CategoryTheory.Sites.isIso_presheafFiber_map_toSheafify Φ M
   let c : sheafify (smallEtaleTopology (Spec (.of k))) P ⟶ F.obj := (constantSheafToSheaf F).hom
   have hfac : Φ.presheafFiber.map (toSheafify (smallEtaleTopology (Spec (.of k))) P) ≫
       Φ.presheafFiber.map c = Φ.presheafFiber.map (constantPresheafToPresheaf F) := by
@@ -92,7 +92,7 @@ public theorem isIso_constantSheafToSheaf_of_isSepClosed (k : Type u) [Field k] 
       (toSheafify_sheafifyLift (smallEtaleTopology (Spec (.of k))) _ F.property)
   have hα : IsIso (Φ.presheafFiber.map (constantPresheafToPresheaf F)) := by
     have : IsIso (Φ.toPresheafFiber T q P) := by
-      rw [(Iso.comp_hom_eq_id _).1 (Sites.constantPresheafFiberIso_ι Φ M T q)]
+      rw [(Iso.comp_hom_eq_id _).1 (CategoryTheory.Sites.constantPresheafFiberIso_ι Φ M T q)]
       infer_instance
     have : IsIso ((constantPresheafToPresheaf F).app (op T)) := by
       change IsIso (F.obj.map (toEtaleMkId T).op)

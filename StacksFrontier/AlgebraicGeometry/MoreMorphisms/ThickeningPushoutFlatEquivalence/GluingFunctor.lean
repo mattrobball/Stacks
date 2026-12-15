@@ -104,7 +104,7 @@ variable {X X' Y V' : Scheme.{u}} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
   (g : V' ⟶ pushout i f)
 
 /-- The restriction `U = X ×_{Y'} V' ⟶ V'`. -/
-noncomputable abbrev commonRestriction : pullback (i ≫ pushout.inl i f) g ⟶ V' :=
+noncomputable abbrev commonRestriction : Limits.pullback (i ≫ pushout.inl i f) g ⟶ V' :=
   pullback.snd _ _
 
 /-- The composite `U ⟶ V ⟶ V'` is the restriction `U ⟶ V'`. -/
@@ -236,13 +236,13 @@ variable {i f g}
 
 /-- The first component of a triple, as a functor. -/
 noncomputable abbrev tripleTarget :
-    GluingTriple i f g ⥤ (pullback (pushout.inr i f) g).Modules where
+    GluingTriple i f g ⥤ (Limits.pullback (pushout.inr i f) g).Modules where
   obj T := T.target
   map φ := φ.target
 
 /-- The second component of a triple, as a functor. -/
 noncomputable abbrev tripleAmbient :
-    GluingTriple i f g ⥤ (pullback (pushout.inl i f) g).Modules where
+    GluingTriple i f g ⥤ (Limits.pullback (pushout.inl i f) g).Modules where
   obj T := T.ambient
   map φ := φ.ambient
 
@@ -354,7 +354,7 @@ theorem glueAmbientNat_app (T : GluingTriple i f g) :
 fibre product
 `(V ⟶ V')_* 𝒢 ×_{(U ⟶ V')_* (U ⟶ U')^* ℱ'} (U' ⟶ V')_* ℱ'` on `V'`. -/
 noncomputable def tripleGluingFunctor : GluingTriple i f g ⥤ V'.Modules where
-  obj T := pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)
+  obj T := Limits.pullback ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T)
   map φ := pullback.map _ _ _ _ ((glueTargetFunctor i f g).map φ)
     ((glueAmbientFunctor i f g).map φ) ((glueCommonFunctor i f g).map φ)
     ((glueTargetNat i f g).naturality φ).symm ((glueAmbientNat i f g).naturality φ).symm
@@ -405,12 +405,12 @@ theorem isAffineHom_commonRestriction (hi : IsThickening i) [IsAffineHom f] :
 /-- A fibre product of quasi-coherent modules is quasi-coherent. -/
 private theorem isQuasicoherent_pullback_modules {Z : Scheme.{u}} {P Q R : Z.Modules}
     (u : P ⟶ R) (v : Q ⟶ R) (hP : P.IsQuasicoherent) (hQ : Q.IsQuasicoherent)
-    (hR : R.IsQuasicoherent) : (pullback u v).IsQuasicoherent := by
+    (hR : R.IsQuasicoherent) : (Limits.pullback u v).IsQuasicoherent := by
   have := hR
-  have hbi : (P ⊞ Q).IsQuasicoherent := directSum_isQuasicoherent _ _ _
+  have hbi : (P ⊞ Q).IsQuasicoherent := AlgebraicGeometry.directSum_isQuasicoherent _ _ _
   have : (kernel (biprod.desc u (-v))).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel _
-  have e : kernel (biprod.desc u (-v)) ≅ pullback u v :=
+  have e : kernel (biprod.desc u (-v)) ≅ Limits.pullback u v :=
     IsLimit.conePointUniqueUpToIso (kernelIsKernel (biprod.desc u (-v)))
       (CategoryTheory.Abelian.PullbackToBiproductIsKernel.isLimitPullbackToBiproduct u v)
   exact (SheafOfModules.isQuasicoherent Z.ringCatSheaf).prop_of_iso e inferInstance

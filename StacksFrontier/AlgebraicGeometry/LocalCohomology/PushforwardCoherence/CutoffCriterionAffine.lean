@@ -86,8 +86,8 @@ This is the composite of the tag's (a) ⟺ (b), which is
 @[stacks 0BK0 "(3), (a) ⟺ (c)"]
 public theorem isCoherent_rightDerived_iff_finite_localCohomology [IsNoetherianRing A]
     (I : Ideal A) (M : ModuleCat.{u} A) [Module.Finite A M] (p : ℕ) :
-    (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-        ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent ↔
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+        ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι))) ↔
       Module.Finite A (Stacks.LocalCohomology.localCohomologyWithSupportIn.{u, u} A
         (PrimeSpectrum.zeroLocus (I : Set A))
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) ((p + 1 : ℕ) : ℤ)) :=
@@ -110,8 +110,8 @@ public theorem lt_localCohomologyCutoff_iff_forall_isCoherent_rightDerived [IsNo
       Stacks.LocalCohomology.FormalFibersHavePropertySk (Localization.AtPrime q.asIdeal) n) :
     (n : ℕ∞) < Stacks.LocalCohomology.localCohomologyCutoff (ToType A) I M ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-          ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent :=
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+          ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι))) :=
   (Stacks.LocalCohomology.lt_localCohomologyCutoff_iff_forall_finite_succ
       (ToType A) I M hA n hformal).trans
     (forall_congr' fun p => forall_congr' fun _ =>

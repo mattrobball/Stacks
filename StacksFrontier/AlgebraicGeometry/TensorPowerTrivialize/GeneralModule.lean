@@ -145,7 +145,7 @@ site over `U` is the restriction of their tensor product presheaf: over an objec
 are `ℱ(V) ⊗_{𝒪(V)} 𝒢(V)`, and both restriction maps send a pure tensor to the tensor of the
 restrictions. -/
 noncomputable def tensorPresheafSliceIso
-    (A B : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :
+    (A B : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (PresheafOfModules.tensorObj (O := (SliceRestriction.sliceRingPresheaf 𝒪 U))
         ((A.over U).val) ((B.over U).val)) ≅
       (SliceRestriction.sliceFunctor 𝒪 U).obj
@@ -157,7 +157,7 @@ noncomputable def tensorPresheafSliceIso
 Both tensor product sheaves are read as Mathlib's sheafifications of the tensor product
 presheaves through `Stacks.SheafOfModules.Tensor.sheafTensorObjIso`. -/
 noncomputable def tensorSheafSliceIso
-    (A B : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :
+    (A B : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(SliceRestriction.sliceRingPresheaf 𝒪 U),
         Presheaf.isSheaf_of_isSheaf_comp _ ((SliceRestriction.sliceRingPresheaf 𝒪 U))
           (forget₂ CommRingCat RingCat) ((SliceRestriction.isSheaf_sliceRingPresheaf 𝒪 h𝒪 U))⟩).obj
@@ -178,7 +178,7 @@ noncomputable def tensorSheafSliceIso
 /-- **The comparison preserves pure tensors.** Over `U` itself the section `a ⊗ b` of
 `ℱ|_U ⊗ 𝒢|_U` goes to the section `a ⊗ b` of `ℱ ⊗ 𝒢`. -/
 theorem tensorSheafSliceIso_hom_tensorSectionsAt
-    (A B : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+    (A B : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
     (a : A.val.obj (op U)) (b : B.val.obj (op U)) :
     ((tensorSheafSliceIso 𝒪 h𝒪 U A B).hom.val.app (op (Over.mk (𝟙 U)))).hom
         (tensorSectionsAt (SliceRestriction.sliceRingPresheaf 𝒪 U)
@@ -242,7 +242,7 @@ theorem tensorSheafSliceIso_hom_tensorSectionsAt
 
 /-! ### Tensoring with a trivialized factor -/
 
-variable (F M : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (F M : SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 /-- **Tensoring with a sheaf of modules that is trivial over `U` changes nothing over `U`.**
 If `M` restricted to the localized site over `U` is isomorphic to the structure sheaf there,
@@ -345,10 +345,10 @@ namespace Stacks.TensorPowerTrivialize
 
 variable {X : RingedSpace.{u}}
   (hX : Presheaf.IsSheaf (Opens.grothendieckTopology X) (structureRingPresheaf X.presheaf))
-  (F L : SheafOfModules.{u} (structureSheaf X.presheaf hX))
+  (F L : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf hX))
   [∀ x : X, IsLocalRing (X.presheaf.stalk x)]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
-    (_root_.structureSheaf X.sheaf).property L]
+    (Stacks.structureSheaf X.sheaf).property L]
 
 /-- **A global section trivializes an invertible module on every open inside its nonvanishing
 open**, as an isomorphism with the structure sheaf of the localized site. This is the

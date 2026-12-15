@@ -67,15 +67,17 @@ compatibility of one comparison with one construction.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The comma categories indexing the right Kan extension along the inverse of the comparison of
 Stacks 04M0 have limits of sets in the universe of the sections of the structure sheaves, being
@@ -94,7 +96,7 @@ an equivalence of sites is one, by `IsMorphismOfSites.ofIsDenseSubsite`; the den
 property of this inverse is
 `AlgebraicGeometry.Space.isDenseSubsite_representedSmallEtaleEquivalence_inverse`. -/
 instance isMorphismOfSites_representedSmallEtaleEquivalence_inverse :
-    _root_.IsMorphismOfSites.{u} (representedSmallEtaleEquivalence B S hS U).inverse
+    IsMorphismOfSites.{u} (representedSmallEtaleEquivalence B S hS U).inverse
       (representedSchemeSmallEtaleTopology B S hS U)
       (SmallEtale.topology B S hS (yoneda.obj U)) :=
   IsMorphismOfSites.ofIsDenseSubsite _
@@ -103,7 +105,7 @@ instance isMorphismOfSites_representedSmallEtaleEquivalence_inverse :
 `U`. -/
 noncomputable abbrev representedSchemeCommRingStructureSheaf :
     Sheaf (representedSchemeSmallEtaleTopology B S hS U) CommRingCat.{u} :=
-  _root_.AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
+  AlgebraicGeometry.SmallEtale.commRingStructureSheaf (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
 
 /-- On the small étale site of the scheme underlying `U` the bifunctor of Stacks 03EL is the
@@ -117,7 +119,7 @@ theorem representedSchemeTensorBifunctor_obj
           Presheaf.isSheaf_of_isSheaf_comp _
             (representedSchemeCommRingStructureSheaf B S hS U).obj
             (forget₂ CommRingCat RingCat)
-            (_root_.AlgebraicGeometry.SmallEtale.structure_isSheaf (associatedBigEtaleSite B)
+            (AlgebraicGeometry.SmallEtale.structure_isSheaf (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj U) U.left.property)⟩).obj M).obj N := rfl
 
 /-- On the small étale site of `yoneda.obj U` the bifunctor of Stacks 03EL is the tensor product
@@ -157,3 +159,4 @@ def representedSmallEtaleModuleTensorIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -104,8 +104,8 @@ induction of [Stacks, Tag 0B4T], stated at
 @[ega "IV 16.6.1"]
 theorem relativeDifferentialForms_eq_exteriorPower_relativeDifferentials {X S : Scheme.{u}}
     (q : X ⟶ S) (n : ℤ) :
-    Scheme.Hom.relativeDifferentialForms q n =
-      Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials q) n :=
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms q n =
+      AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q) n :=
   rfl
 
 /-- **`(Ω^n_{W/S₀})^{**}` in the two spellings.** The reflexive hull of the top forms of
@@ -115,8 +115,8 @@ under `reflexiveHull`. -/
 theorem hullForms_eq_reflexiveHull_exteriorPower_relativeDifferentials {S₀ S W : Scheme.{u}}
     (p : S ⟶ S₀) (n : ℤ) (h : W ⟶ S) :
     hullForms p n h =
-      reflexiveHull (Scheme.Modules.exteriorPower
-        (Scheme.Hom.relativeDifferentials (h ≫ p)) n) :=
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (h ≫ p)) n) :=
   rfl
 
 /-! ### The dichotomy in the spelling of the induction -/
@@ -137,19 +137,19 @@ the exterior power of the inverse image, which is not the inverse image of a hul
 theorem nonempty_tensorIso_or_nonempty_iso_hullForms_residuePoint (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2)
     {S₀ : Scheme.{u}} (q : Spec (CommRingCat.of A) ⟶ S₀) (r : ℕ)
-    [((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase
         (Stacks.Blowup.residuePoint A).ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (Stacks.Blowup.blowUpToBase (Stacks.Blowup.residuePoint A).ker ≫ q)).IsCoherent]
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (Stacks.Blowup.blowUpToBase (Stacks.Blowup.residuePoint A).ker ≫ q)))]
     (U : (Stacks.Blowup.blowUp (Stacks.Blowup.residuePoint A).ker).Opens)
     (hU : ∃ x : Stacks.Blowup.blowUp (Stacks.Blowup.residuePoint A).ker, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase
         (Stacks.Blowup.residuePoint A).ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase (Stacks.Blowup.residuePoint A).ker ≫ q)).over U) r] :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -161,14 +161,14 @@ theorem nonempty_tensorIso_or_nonempty_iso_hullForms_residuePoint (A : Type u) [
                   (Stacks.Blowup.residuePoint A).ker).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf'
             (Stacks.Blowup.exceptionalIdeal (Stacks.Blowup.residuePoint A).ker))).obj
-        (reflexiveHull (Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase (Stacks.Blowup.residuePoint A).ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
       hullForms q (r : ℤ) (Stacks.Blowup.blowUpToBase (Stacks.Blowup.residuePoint A).ker)) ∨
     Nonempty
-      (reflexiveHull (Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase (Stacks.Blowup.residuePoint A).ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
       hullForms q (r : ℤ) (Stacks.Blowup.blowUpToBase (Stacks.Blowup.residuePoint A).ker)) :=
   Stacks.Blowup.nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_residuePoint
     A hdim q r U hU
@@ -190,7 +190,7 @@ invertible by
 `b_*` of the canonical section of `𝒪_{X'}(⊤)`, invertible by
 `Stacks.DeRham.TwistDerived.isIso_canonicalSectionHom_top`. -/
 theorem isIso_twistUnderivedMap_top_vanishingIdeal_singleton {X : Scheme.{u}}
-    [AlgebraicGeometry.IsIntegral X] [IsNoetherian X] (hreg : IsRegular X)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] (hreg : AlgebraicGeometry.IsRegular X)
     (hdim : topologicalKrullDim X = 2) (w : X) (hw : IsClosed ({w} : Set X))
     (E : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     IsIso (Stacks.DeRham.TwistDerived.twistUnderivedMap

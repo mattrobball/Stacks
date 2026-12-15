@@ -41,16 +41,16 @@ variable {X : Scheme.{u}}
 
 /-- A directed system of quasi-coherent algebras of finite presentation whose cocone over `A` is
 colimiting presents `A` as a directed colimit of quasi-coherent algebras of finite presentation. -/
-theorem exists_directedSystem_of_isColimit (A : X.QuasicoherentAlgebra)
+theorem exists_directedSystem_of_isColimit (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X))
     (I : Type (u + 1)) [PartialOrder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (F : Functor I X.QuasicoherentAlgebra) (φ : F ⟶ (Functor.const I).obj A)
-    (hqc : ∀ i, Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i))
-    (hfp : ∀ i, Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i))
+    (F : CategoryTheory.Functor I (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (φ : F ⟶ (Functor.const I).obj A)
+    (hqc : ∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i))
+    (hfp : ∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i))
     (hcolim : Nonempty (IsColimit (Cocone.mk A φ))) :
     ∃ (I : Type (u + 1)) (_ : PartialOrder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (F : Functor I X.QuasicoherentAlgebra) (φ : F ⟶ (Functor.const I).obj A),
-      (∀ i, Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
-        Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
+      (F : CategoryTheory.Functor I (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (φ : F ⟶ (Functor.const I).obj A),
+      (∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
+        AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
         Nonempty (IsColimit (Cocone.mk A φ)) :=
   ⟨I, inferInstance, inferInstance, inferInstance, F, φ, fun i => ⟨hqc i, hfp i⟩, hcolim⟩
 
@@ -59,11 +59,11 @@ system of quasi-coherent algebras of finite presentation mapping to `A` presents
 colimit of quasi-coherent algebras of finite presentation as soon as, over every affine open, every
 section of `A` comes from a member of the system and two sections with the same image in `A`
 already agree at a later index. -/
-theorem exists_directedSystem_of_affineSections (A : X.QuasicoherentAlgebra)
+theorem exists_directedSystem_of_affineSections (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X))
     (I : Type (u + 1)) [PartialOrder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (F : Functor I X.QuasicoherentAlgebra) (φ : F ⟶ (Functor.const I).obj A)
-    (hqc : ∀ i, Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i))
-    (hfp : ∀ i, Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i))
+    (F : CategoryTheory.Functor I (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (φ : F ⟶ (Functor.const I).obj A)
+    (hqc : ∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i))
+    (hfp : ∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i))
     (hsurj : ∀ U : X.Opens, IsAffineOpen U → ∀ x : A.right.obj.obj (op U),
       ∃ (i : I) (y : (F.obj i).right.obj.obj (op U)),
         (φ.app i).right.hom.app (op U) y = x)
@@ -74,9 +74,9 @@ theorem exists_directedSystem_of_affineSections (A : X.QuasicoherentAlgebra)
             (F.map (homOfLE h)).right.hom.app (op U) x =
               (F.map (homOfLE h)).right.hom.app (op U) y) :
     ∃ (I : Type (u + 1)) (_ : PartialOrder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (F : Functor I X.QuasicoherentAlgebra) (φ : F ⟶ (Functor.const I).obj A),
-      (∀ i, Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
-        Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
+      (F : CategoryTheory.Functor I (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (φ : F ⟶ (Functor.const I).obj A),
+      (∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
+        AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
         Nonempty (IsColimit (Cocone.mk A φ)) :=
   exists_directedSystem_of_isColimit A I F φ hqc hfp <|
     nonempty_isColimit_of_affineSections (Cocone.mk A φ) hsurj
@@ -90,11 +90,11 @@ mapping to `A` presents `A` as a directed colimit of quasi-coherent algebras of 
 presentation, indexed by a set of `Type (u + 1)`, as soon as, over every affine open, every
 section of `A` comes from a member of the system and two sections with the same image in `A`
 already agree at a later index. -/
-theorem exists_directedSystem_of_affineSections_of_smallIndex (A : X.QuasicoherentAlgebra)
+theorem exists_directedSystem_of_affineSections_of_smallIndex (A : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X))
     (I : Type u) [PartialOrder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (F : Functor I X.QuasicoherentAlgebra) (φ : F ⟶ (Functor.const I).obj A)
-    (hqc : ∀ i, Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i))
-    (hfp : ∀ i, Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i))
+    (F : CategoryTheory.Functor I (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (φ : F ⟶ (Functor.const I).obj A)
+    (hqc : ∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i))
+    (hfp : ∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i))
     (hsurj : ∀ U : X.Opens, IsAffineOpen U → ∀ x : A.right.obj.obj (op U),
       ∃ (i : I) (y : (F.obj i).right.obj.obj (op U)),
         (φ.app i).right.hom.app (op U) y = x)
@@ -105,9 +105,9 @@ theorem exists_directedSystem_of_affineSections_of_smallIndex (A : X.Quasicohere
             (F.map (homOfLE h)).right.hom.app (op U) x =
               (F.map (homOfLE h)).right.hom.app (op U) y) :
     ∃ (I : Type (u + 1)) (_ : PartialOrder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
-      (F : Functor I X.QuasicoherentAlgebra) (φ : F ⟶ (Functor.const I).obj A),
-      (∀ i, Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
-        Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
+      (F : CategoryTheory.Functor I (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X)) (φ : F ⟶ (Functor.const I).obj A),
+      (∀ i, AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (F.obj i) ∧
+        AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (F.obj i)) ∧
         Nonempty (IsColimit (Cocone.mk A φ)) := by
   have hdown : Monotone (ULift.down : ULift.{u + 1} I → I) := fun _ _ h => h
   have : IsDirected (ULift.{u + 1} I) (· ≤ ·) :=

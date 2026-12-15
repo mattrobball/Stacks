@@ -33,7 +33,8 @@ small-site case of
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u v
 
@@ -50,6 +51,7 @@ instance AddCommGrpCat.uliftFunctor_preservesInjectiveObjects :
 namespace CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A : Type*} [Category* A] [Abelian A] {A' : Type*} [Category* A'] [Abelian A']
 
@@ -65,7 +67,7 @@ theorem ext_eq_zero_of_forall_ext_eq_zero [HasExt.{w} A] [HasExt.{v} A'] [Enough
     (e : Abelian.Ext.{v} (L.obj X) (L.obj Y) (n + 1)) : e = 0 := by
   let I := injectiveResolution Y
   let I' : InjectiveResolution (L.obj Y) := Stacks.RightDerivedComp.mapOfAcyclic L I
-    (fun k hk => L.isZero_rightDerived_of_exact Y k hk)
+    (fun k hk => (isZero_rightDerived_of_exact L Y k hk))
   obtain ⟨f, hf, rfl⟩ := I'.extMk_surjective e (n + 2) rfl
   obtain ⟨g, rfl⟩ := L.map_surjective (X := X) (Y := I.cocomplex.X (n + 1)) f
   have hg : g ≫ I.cocomplex.d (n + 1) (n + 2) = 0 :=
@@ -77,3 +79,4 @@ theorem ext_eq_zero_of_forall_ext_eq_zero [HasExt.{w} A] [HasExt.{v} A'] [Enough
 end Functor
 
 end CategoryTheory
+end Stacks

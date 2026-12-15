@@ -33,17 +33,19 @@ global sections of a closed immersion `Spec(A/K) ⟶ Spec A` and shows that it i
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Maps
 
@@ -59,29 +61,29 @@ abbrev quotientTruncationRingHom (n : ℕ) :
 private theorem spec_map_comp_eq_of_comp_eq {R₁ R₂ R₃ R₄ : Type u} [CommRing R₁] [CommRing R₂]
     [CommRing R₃] [CommRing R₄] (f : R₁ →+* R₂) (g : R₂ →+* R₄) (f' : R₁ →+* R₃) (g' : R₃ →+* R₄)
     (h : g.comp f = g'.comp f') :
-    Spec.map (CommRingCat.ofHom g) ≫ Spec.map (CommRingCat.ofHom f) =
-      Spec.map (CommRingCat.ofHom g') ≫ Spec.map (CommRingCat.ofHom f') := by
-  rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, h]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g') ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f') := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, h]
 
 /-- The square of closed immersions `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec(R/𝔪ⁿ⁺¹) ⟶ Spec R` and
 `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec(R/L) ⟶ Spec R` commutes, as a square of schemes. -/
 theorem spec_quotientTruncationRingHom_comp (n : ℕ) :
-    Spec.map (CommRingCat.ofHom (quotientTruncationRingHom A L n)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1)))) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientTruncationRingHom A L n)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1)))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) := by
   exact spec_map_comp_eq_of_comp_eq _ _ _ _ rfl
 
 /-- The closed immersion `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec(R/𝔪ⁿ⁺¹)`. -/
 def quotientTruncationToTruncation (n : ℕ) :
     quotientTruncation hS A hA L n ⟶ truncationOver B S hS A hA n :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (quotientTruncationRingHom A L n))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientTruncationRingHom A L n))))
     (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom (quotientTruncationRingHom A L n)) ≫
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1)))) ≫ A.toS) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) ≫ A.toS)
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientTruncationRingHom A L n)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A.R ^ (n + 1)))) ≫ A.toS) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) ≫ A.toS)
       rw [← Category.assoc, spec_quotientTruncationRingHom_comp, Category.assoc])
 
 /-- The square of closed immersions `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec(R/𝔪ⁿ⁺¹) ⟶ Spec R` and
@@ -109,27 +111,27 @@ abbrev quotientTruncationMapRingHom {L L' : Ideal A.R} (h : L' ≤ L) (n : ℕ) 
 /-- For `L' ≤ L`, the square `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec((R/L')/𝔪ⁿ⁺¹) ⟶ Spec(R/L')` and
 `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec(R/L) ⟶ Spec(R/L')` commutes, as a square of schemes. -/
 theorem spec_quotientTruncationMapRingHom_comp {L L' : Ideal A.R} (h : L' ≤ L) (n : ℕ) :
-    Spec.map (CommRingCat.ofHom (quotientTruncationMapRingHom A h n)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L' n))) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientTruncationMapRingHom A h n)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L' n))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) := by
   exact spec_map_comp_eq_of_comp_eq _ _ _ _ rfl
 
 /-- The map `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec((R/L')/𝔪ⁿ⁺¹)` for `L' ≤ L`. -/
 def quotientTruncationMap {L L' : Ideal A.R} (h : L' ≤ L) (n : ℕ) :
     quotientTruncation hS A hA L n ⟶ quotientTruncation hS A hA L' n :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (quotientTruncationMapRingHom A h n))))
     (by
       apply ObjectProperty.hom_ext
-      change Spec.map (CommRingCat.ofHom (quotientTruncationMapRingHom A h n)) ≫
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L' n))) ≫
-            (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L')) ≫ A.toS)) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) ≫ A.toS)
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (quotientTruncationMapRingHom A h n)) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L' n))) ≫
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L')) ≫ A.toS)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (quotientBaseStage A L n))) ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) ≫ A.toS)
       rw [← Category.assoc, spec_quotientTruncationMapRingHom_comp, Category.assoc,
-        ← Category.assoc (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))),
-        ← Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk])
+        ← Category.assoc (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))),
+        ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk])
 
 /-- For `L' ≤ L`, the square `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec((R/L')/𝔪ⁿ⁺¹) ⟶ Spec(R/L')` and
 `Spec((R/L)/𝔪ⁿ⁺¹) ⟶ Spec(R/L) ⟶ Spec(R/L')` commutes in the site. -/
@@ -147,8 +149,8 @@ theorem quotientTruncationMap_comp_toTruncation {L L' : Ideal A.R} (h : L' ≤ L
       quotientTruncationToTruncation hS A hA L n := by
   apply (BigFppfOver.toScheme B S hS).map_injective
   rw [Functor.map_comp]
-  change Spec.map _ ≫ Spec.map _ = Spec.map _
-  rw [← Spec.map_comp]
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext a
   rfl
@@ -157,16 +159,16 @@ end Maps
 
 section ChartRing
 
-variable {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))} {f : Spec (.of A) ⟶ S}
+variable {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {f : AlgebraicGeometry.Spec (.of A) ⟶ S}
 
 /-- The ring map on global sections of the closed immersion `Spec(A/K) ⟶ Spec A` sends `a` to
 the global section corresponding to its class in `A/K`. -/
 theorem chartRing_quotientToAffineOver (K : Ideal A) (a : A) :
     chartRing (Space.quotientToAffineOver B S hS f hA K) a =
-      (Scheme.ΓSpecIso (.of (A ⧸ K))).inv (Ideal.Quotient.mk K a) := by
-  change ((Scheme.ΓSpecIso (.of A)).inv ≫
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))).appTop).hom a = _
-  rw [← Scheme.ΓSpecIso_inv_naturality]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ K))).inv (Ideal.Quotient.mk K a) := by
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K))).appTop).hom a = _
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
   rfl
 
 /-- The ring map on global sections of the closed immersion `Spec(A/K) ⟶ Spec A` is
@@ -174,7 +176,7 @@ surjective. -/
 theorem surjective_chartRing_quotientToAffineOver (K : Ideal A) :
     Function.Surjective (chartRing (Space.quotientToAffineOver B S hS f hA K)) := by
   intro b
-  obtain ⟨c, rfl⟩ := (Scheme.ΓSpecIso (.of (A ⧸ K))).commRingCatIsoToRingEquiv.symm.surjective b
+  obtain ⟨c, rfl⟩ := (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ K))).commRingCatIsoToRingEquiv.symm.surjective b
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective c
   exact ⟨a, chartRing_quotientToAffineOver K a⟩
 
@@ -183,3 +185,4 @@ end ChartRing
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

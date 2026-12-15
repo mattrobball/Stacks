@@ -136,7 +136,7 @@ local instance linearModulesOfOverField {k : Type u} [Field k] (X : Over (Spec (
 type, so `X` is locally Noetherian, and it is quasi-compact over the compact space `Spec k`, so
 `X` is compact. -/
 theorem isNoetherian_of_isProper_over_field {k : Type u} [Field k]
-    (X : Over (Spec (.of k))) [IsProper X.hom] : IsNoetherian X.left := by
+    (X : Over (Spec (.of k))) [IsProper X.hom] : AlgebraicGeometry.IsNoetherian X.left := by
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   have : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
   exact AlgebraicGeometry.IsNoetherian.mk
@@ -167,9 +167,9 @@ theorem finite_setOf_not_subsingleton_ext_of_isPerfect
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E)
     (D : Stacks.DerivedQCoh.DualPerfectComplexData X.left RΓ E)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K) :
-    {n : ℤ | ¬ Subsingleton (DerivedCategory.Ext E K n)}.Finite := by
-  have : IsNoetherian X.left := isNoetherian_of_isProper_over_field X
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K) :
+    {n : ℤ | ¬ Subsingleton (CategoryTheory.DerivedCategory.Ext E K n)}.Finite := by
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_isProper_over_field X
   -- `E` is perfect, hence bounded above: [Stacks, Tag 0FXU]
   obtain ⟨bE, hbE⟩ :=
     (Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect
@@ -216,9 +216,9 @@ theorem cardinalSum_rank_ext_lt_aleph0
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.left.toRingedSpace) E)
     (D : Stacks.DerivedQCoh.DualPerfectComplexData X.left RΓ E)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => M.IsCoherent) K)
-    (hExtFinite : ∀ n : ℤ, Module.Finite k (DerivedCategory.Ext E K n)) :
-    Cardinal.sum (fun n : ℤ => Module.rank k (DerivedCategory.Ext E K n)) <
+      (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K)
+    (hExtFinite : ∀ n : ℤ, Module.Finite k (CategoryTheory.DerivedCategory.Ext E K n)) :
+    Cardinal.sum (fun n : ℤ => Module.rank k (CategoryTheory.DerivedCategory.Ext E K n)) <
       Cardinal.aleph0 := by
   refine lt_aleph0_cardinalSum ?_ fun n => Module.rank_lt_aleph0_iff.2 (hExtFinite n)
   refine (finite_setOf_not_subsingleton_ext_of_isPerfect X RΓ α E K hE D hK).subset ?_

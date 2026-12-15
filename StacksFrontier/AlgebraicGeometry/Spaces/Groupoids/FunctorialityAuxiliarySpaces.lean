@@ -52,15 +52,17 @@ of `R` over `U`.
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- The map on objects of a morphism of groupoids in algebraic spaces, as a morphism of algebraic
@@ -210,3 +212,4 @@ end Cartesian
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

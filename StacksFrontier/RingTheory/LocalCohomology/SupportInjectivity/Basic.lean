@@ -28,7 +28,7 @@ vanishing and its degree-`i` analogue hold.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open Dualizing.Coreflection
+open _root_.Stacks.Dualizing.Coreflection
 
 attribute [local instance] HasDerivedCategory.standard
 

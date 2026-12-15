@@ -60,10 +60,11 @@ Stacks 0DI2, are in `StacksFrontier/AlgebraicGeometry/Perfect/RelativelyPerfectA
 * [The Stacks Project, Lemma 36.3.5 (06Z0)](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
@@ -71,7 +72,7 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 08E7 and Stacks 06Z0 on an affine open.** Let `E` be an object of the derived
 category of `𝒪_X`-modules with quasi-coherent cohomology sheaves and let `U` be an affine open
@@ -84,15 +85,15 @@ crosses to the module side by Stacks 08E7. -/
 public theorem isPseudoCoherentFrom_derivedRestrictModules_iff_derivedSections
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {U : X.Opens} (hU : IsAffineOpen U) (m : ℤ) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (m : ℤ) :
     RingedSpace.IsPseudoCoherentFrom
         ((RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E) m ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherentFrom
         ((derivedSectionsUnbounded X U).obj E) m := by
   obtain ⟨K, ⟨e₁⟩, ⟨e₂⟩⟩ := affineDerivedSectionsPresentation E hE U hU
   have e₀ : (RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E ≅
-      (Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
-        ((tilde.functor Γ(X, U)).mapDerivedCategory.obj K) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward hU.isoSpec.inv).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor Γ(X, U)).mapDerivedCategory.obj K) :=
     (RingedSpace.derivedRestrictModulesIsoRestrictFunctor X U).app E ≪≫ e₁
   refine Iff.trans ⟨fun h => h.of_iso e₀, fun h => h.of_iso e₀.symm⟩ ?_
   refine Iff.trans (Scheme.Modules.isPseudoCoherentFrom_pushforward_isIso_iff
@@ -118,7 +119,7 @@ and on the module side by Stacks 064W. -/
 public theorem isPseudoCoherent_derivedRestrictModules_iff_derivedSections
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     RingedSpace.IsPseudoCoherent
         ((RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E) ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedSectionsUnbounded X U).obj E) := by
@@ -152,7 +153,7 @@ public theorem pseudoCoherent_derivedSections_tfae (f : X ⟶ S)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent) :
     List.TFAE
       [RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E,
-        ∀ (U : X.Opens), IsAffineOpen U → ∀ (V : S.Opens), IsAffineOpen V → U ≤ f ⁻¹ᵁ V →
+        ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V → U ≤ f ⁻¹ᵁ V →
           StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedSectionsUnbounded X U).obj E),
         ∃ (ι : Type u) (V : ι → S.affineOpens),
           (⨆ i, (V i : S.Opens)) = ⊤ ∧
@@ -168,7 +169,7 @@ public theorem pseudoCoherent_derivedSections_tfae (f : X ⟶ S)
       ((RingedSpace.isPseudoCoherent_iff_forall (X := X.toRingedSpace) E).1 h m) U
   tfae_have 2 → 3 := by
     intro h
-    refine ⟨S.affineOpens, id, iSup_affineOpens_eq_top S, fun V => ?_⟩
+    refine ⟨S.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V => ?_⟩
     exact ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ (V : S.Opens)}, fun U => U.val,
       iSup_affineOpens_subtype_eq _, fun U => h _ U.val.property _ V.property U.property⟩
   tfae_have 3 → 1 := by
@@ -187,3 +188,4 @@ public theorem pseudoCoherent_derivedSections_tfae (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

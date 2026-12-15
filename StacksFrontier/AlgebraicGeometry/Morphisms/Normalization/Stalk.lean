@@ -62,11 +62,13 @@ Mathlib's `integralClosure`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace minimalPrimes
+open scoped _root_.minimalPrimes
 
 /-- The canonical map from a ring to the product of the residue fields of its minimal
 primes. -/
@@ -106,9 +108,10 @@ public theorem isFractionRing_localization_of_artinian
           (Algebra.algebraMapSubmonoid A (nonZeroDivisors R)) B ha)
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The stalk at `x` of the pushforward of the structure sheaf of the normalization of `X`. -/
-public abbrev normalizationPushforwardStalk (X : Scheme.{u})
+public abbrev normalizationPushforwardStalk (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) : CommRingCat.{u} :=
   let ν := normalization X hX
@@ -119,13 +122,13 @@ public abbrev normalizationPushforwardStalk (X : Scheme.{u})
 /-- The canonical `𝒪_{X,x}`-algebra structure on the stalk of the pushforward of the
 structure sheaf of the normalization. -/
 @[instance_reducible]
-public noncomputable def normalizationPushforwardStalkAlgebra (X : Scheme.{u})
+public noncomputable def normalizationPushforwardStalkAlgebra (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
   let ν := normalization X hX
   ((TopCat.Presheaf.stalkFunctor CommRingCat x).map ν.c).hom.toAlgebra
 
-private lemma residueFieldCongr_evaluation_eq {X : Scheme.{u}} (U : X.Opens)
+private lemma residueFieldCongr_evaluation_eq {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     {x y : X} (h : x = y) (hx : x ∈ U) (hy : y ∈ U)
     (a : Γ(X, U)) :
     (X.residueFieldCongr h).symm.hom (X.evaluation U y hy a) =
@@ -147,7 +150,7 @@ private lemma residueFieldEquivOfEq_algebraMap {R : Type*} [CommRing R]
   rfl
 
 /-- The affine chart sends a generic point of `U` to itself. -/
-private lemma fromSpec_isoSpec_hom_generic {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+private lemma fromSpec_isoSpec_hom_generic {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (η : {η : genericPoints X // η.val ∈ U}) :
     hU.fromSpec (hU.isoSpec.hom ⟨η.val.val, η.property⟩) = η.val.val := by
   change (hU.isoSpec.hom ≫ hU.fromSpec) ⟨η.val.val, η.property⟩ = η.val.val
@@ -155,14 +158,14 @@ private lemma fromSpec_isoSpec_hom_generic {X : Scheme.{u}} {U : X.Opens} (hU : 
   rfl
 
 /-- The minimal prime attached to a generic point is the prime of its image in `Spec`. -/
-private lemma genericPointsInOpenEquivMinimalPrimes_eq_isoSpec {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (η : {η : genericPoints X // η.val ∈ U}) :
+private lemma genericPointsInOpenEquivMinimalPrimes_eq_isoSpec {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (η : {η : genericPoints X // η.val ∈ U}) :
     (genericPointsInOpenEquivMinimalPrimes hU η : Ideal Γ(X, U)) =
       (hU.isoSpec.hom ⟨η.val.val, η.property⟩).asIdeal := by
-  simpa [IsAffineOpen.primeIdealOf] using genericPointsInOpenEquivMinimalPrimes_asIdeal hU η
+  simpa [AlgebraicGeometry.IsAffineOpen.primeIdealOf] using genericPointsInOpenEquivMinimalPrimes_asIdeal hU η
 
 private noncomputable def genericPointResidueFieldEquivMinimalPrime
-    (X : Scheme.{u}) (U : X.Opens) (hU : IsAffineOpen U)
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (η : {η : genericPoints X // η.val ∈ U}) :
     X.residueField η.val.val ≃+*
       @Ideal.ResidueField (Γ(X, U)) _
@@ -172,10 +175,10 @@ private noncomputable def genericPointResidueFieldEquivMinimalPrime
   let eIndex := genericPointsInOpenEquivMinimalPrimes hU
   let : (eIndex η).val.IsPrime := (eIndex η).property.1.1
   let xU : U.toScheme := ⟨η.val.val, η.property⟩
-  let xSpec : Spec (.of A) := hU.isoSpec.hom xU
+  let xSpec : AlgebraicGeometry.Spec (.of A) := hU.isoSpec.hom xU
   let : xSpec.asIdeal.IsPrime := xSpec.isPrime
-  let eSpec : Spec (.of A) ≅ U.toScheme := hU.isoSpec.symm
-  let j : Spec (.of A) ⟶ X := eSpec.hom ≫ U.ι
+  let eSpec : AlgebraicGeometry.Spec (.of A) ≅ U.toScheme := hU.isoSpec.symm
+  let j : AlgebraicGeometry.Spec (.of A) ⟶ X := eSpec.hom ≫ U.ι
   have hj : j xSpec = η.val.val := fromSpec_isoSpec_hom_generic hU η
   have hq : (eIndex η : Ideal A) = xSpec.asIdeal :=
     genericPointsInOpenEquivMinimalPrimes_eq_isoSpec hU η
@@ -184,11 +187,11 @@ private noncomputable def genericPointResidueFieldEquivMinimalPrime
   let eRes : X.residueField η.val.val ≃+* xSpec.asIdeal.ResidueField :=
     (X.residueFieldCongr hj).symm.commRingCatIsoToRingEquiv.trans
       ((asIso (j.residueFieldMap xSpec)).commRingCatIsoToRingEquiv.trans
-        ((Scheme.Spec.residueFieldIso (.of A) xSpec).commRingCatIsoToRingEquiv))
+        ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) xSpec).commRingCatIsoToRingEquiv))
   exact eRes.trans eCast.symm
 
 private lemma genericPointResidueFieldEquivMinimalPrime_evaluation
-    (X : Scheme.{u}) (U : X.Opens) (hU : IsAffineOpen U)
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (η' : {η : genericPoints X // η.val ∈ U}) (a : Γ(X, U)) :
     let q := genericPointsInOpenEquivMinimalPrimes hU η'
     let : q.val.IsPrime := q.property.1.1
@@ -200,17 +203,17 @@ private lemma genericPointResidueFieldEquivMinimalPrime_evaluation
   let z := η'.val.val
   have hηU : z ∈ U := η'.property
   let xU : U.toScheme := ⟨z, hηU⟩
-  let xSpec : (Spec (.of A)) := hU.isoSpec.hom xU
+  let xSpec : (AlgebraicGeometry.Spec (.of A)) := hU.isoSpec.hom xU
   let : xSpec.asIdeal.IsPrime := xSpec.isPrime
   let q := eIndex η'
   let : q.val.IsPrime := q.property.1.1
-  let j : Spec (.of A) ⟶ X := hU.fromSpec
+  let j : AlgebraicGeometry.Spec (.of A) ⟶ X := hU.fromSpec
   have hj : j xSpec = z := fromSpec_isoSpec_hom_generic hU η'
   have hq : (q : Ideal A) = xSpec.asIdeal :=
     genericPointsInOpenEquivMinimalPrimes_eq_isoSpec hU η'
-  let eSpecRes : (Spec (.of A)).residueField xSpec ≃+* xSpec.asIdeal.ResidueField :=
-    (Scheme.Spec.residueFieldIso (.of A) xSpec).commRingCatIsoToRingEquiv
-  let eJRes : X.residueField z ≃+* (Spec (.of A)).residueField xSpec :=
+  let eSpecRes : (AlgebraicGeometry.Spec (.of A)).residueField xSpec ≃+* xSpec.asIdeal.ResidueField :=
+    (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) xSpec).commRingCatIsoToRingEquiv
+  let eJRes : X.residueField z ≃+* (AlgebraicGeometry.Spec (.of A)).residueField xSpec :=
     (X.residueFieldCongr hj).symm.commRingCatIsoToRingEquiv.trans
       ((asIso (j.residueFieldMap xSpec)).commRingCatIsoToRingEquiv)
   let eCast : q.val.ResidueField ≃+* xSpec.asIdeal.ResidueField :=
@@ -223,40 +226,40 @@ private lemma genericPointResidueFieldEquivMinimalPrime_evaluation
   have hcongr : (X.residueFieldCongr hj).symm.hom
       (X.evaluation U z hηU a) = X.evaluation U (j xSpec) hxj a :=
     residueFieldCongr_evaluation_eq U hj hxj hηU a
-  have hnat := Scheme.evaluation_naturality_apply j xSpec hxj a
+  have hnat := AlgebraicGeometry.Scheme.evaluation_naturality_apply j xSpec hxj a
   unfold eJRes
   change eCast.symm (eSpecRes (j.residueFieldMap xSpec
     ((X.residueFieldCongr hj).symm.hom (X.evaluation U z hηU a)))) = _
   have hspec : eSpecRes
-      ((Spec (.of A)).evaluation (j ⁻¹ᵁ U) xSpec hxpre (j.app U a)) =
+      ((AlgebraicGeometry.Spec (.of A)).evaluation (j ⁻¹ᵁ U) xSpec hxpre (j.app U a)) =
         algebraMap A xSpec.asIdeal.ResidueField a := by
     rw [← eSpecRes.apply_symm_apply (algebraMap A xSpec.asIdeal.ResidueField a)]
     apply congrArg eSpecRes
-    have heval : (Spec (.of (Γ(X, U)))).evaluation
+    have heval : (AlgebraicGeometry.Spec (.of (Γ(X, U)))).evaluation
         (j ⁻¹ᵁ U) xSpec hxpre (j.app U a) =
-        (Spec (.of (Γ(X, U)))).evaluation ⊤ xSpec (by simp)
-          ((Scheme.ΓSpecIso (Γ(X, U))).inv a) := by
-      change (((Spec (.of (Γ(X, U)))).presheaf.germ
-          (j ⁻¹ᵁ U) xSpec hxpre) ≫ (Spec (.of (Γ(X, U)))).residue xSpec)
+        (AlgebraicGeometry.Spec (.of (Γ(X, U)))).evaluation ⊤ xSpec (by simp)
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (Γ(X, U))).inv a) := by
+      change (((AlgebraicGeometry.Spec (.of (Γ(X, U)))).presheaf.germ
+          (j ⁻¹ᵁ U) xSpec hxpre) ≫ (AlgebraicGeometry.Spec (.of (Γ(X, U)))).residue xSpec)
           (hU.fromSpec.app U a) =
-        (((Spec (.of (Γ(X, U)))).presheaf.germ ⊤ xSpec (by simp)) ≫
-          (Spec (.of (Γ(X, U)))).residue xSpec)
-          ((Scheme.ΓSpecIso (Γ(X, U))).inv a)
+        (((AlgebraicGeometry.Spec (.of (Γ(X, U)))).presheaf.germ ⊤ xSpec (by simp)) ≫
+          (AlgebraicGeometry.Spec (.of (Γ(X, U)))).residue xSpec)
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (Γ(X, U))).inv a)
       have hi : (eqToHom hU.fromSpec_preimage_self) =
           (homOfLE (show j ⁻¹ᵁ U ≤ ⊤ from le_top)) := Subsingleton.elim _ _
       rw [hU.fromSpec_app_self, CommRingCat.comp_apply, hi, CommRingCat.comp_apply]
-      have hgerm := (Spec (CommRingCat.of (↑Γ(X, U)))).presheaf.germ_res_apply
+      have hgerm := (AlgebraicGeometry.Spec (CommRingCat.of (↑Γ(X, U)))).presheaf.germ_res_apply
         (homOfLE (show j ⁻¹ᵁ U ≤ ⊤ from le_top)) xSpec hxpre
-        ((Scheme.ΓSpecIso Γ(X, U)).inv a)
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a)
       exact congrArg
-        (fun t : (Spec (CommRingCat.of (Γ(X, U)))).presheaf.stalk xSpec =>
-          ((Spec (CommRingCat.of (Γ(X, U)))).residue xSpec) t) hgerm
+        (fun t : (AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, U)))).presheaf.stalk xSpec =>
+          ((AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, U)))).residue xSpec) t) hgerm
     rw [heval]
     have hmap := congrArg (fun φ => φ a)
-      (Scheme.Spec.algebraMap_residueFieldIso_inv (.of A) xSpec)
-    change (((Spec (.of A)).presheaf.germ ⊤ xSpec (by simp)) ≫
-        (Spec (.of A)).residue xSpec) ((Scheme.ΓSpecIso (.of A)).inv a) =
-      (Scheme.Spec.residueFieldIso (.of A) xSpec).inv
+      (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of A) xSpec)
+    change (((AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ xSpec (by simp)) ≫
+        (AlgebraicGeometry.Spec (.of A)).residue xSpec) ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a) =
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) xSpec).inv
         (algebraMap A xSpec.asIdeal.ResidueField a)
     exact hmap.symm
   have hcast : eCast (algebraMap A q.val.ResidueField a) =
@@ -267,7 +270,7 @@ private lemma genericPointResidueFieldEquivMinimalPrime_evaluation
 /-- The generic-point sections over an affine open form the total fraction ring of its
 reduction. -/
 private noncomputable def genericPreimageSectionsAlgEquivReductionFractionRing
-    (X : Scheme.{u}) (U : X.Opens) (hU : IsAffineOpen U)
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (hMin : (minimalPrimes Γ(X, U)).Finite)
     [Finite {η : genericPoints X // η.val ∈ U}] :
     let A := Γ(X, U)
@@ -302,12 +305,12 @@ private noncomputable def genericPreimageSectionsAlgEquivReductionFractionRing
     (minimalPrimes.reductionFractionRingAlgEquivResidueFieldProduct A hMin).symm))
 
 /-- The local ring of `X` at `x` has only finitely many minimal primes. -/
-public theorem finite_minimalPrimes_stalk (X : Scheme.{u})
+public theorem finite_minimalPrimes_stalk (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) : (minimalPrimes (X.presheaf.stalk x)).Finite := by
   classical
   obtain ⟨U, hU, hxU, hUtop⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
   let xU : U := ⟨x, hxU⟩
   let R := X.presheaf.obj (.op U)
   have hR : (minimalPrimes R).Finite :=
@@ -343,8 +346,8 @@ public theorem finite_minimalPrimes_stalk (X : Scheme.{u})
 /-- The stalk at `x` of the pushforward `f _* 𝒪_Y` along a quasi-compact quasi-separated
 morphism is the localization of `Γ(Y, f ⁻¹ᵁ U)`, for an affine open `U` containing `x`, at the
 image of the complement of the prime corresponding to `x`. -/
-public lemma pushforwardStalk_isLocalization {Y X : Scheme.{u}} (f : Y ⟶ X)
-    [QuasiCompact f] [QuasiSeparated f] (U : X.Opens) (hU : IsAffineOpen U)
+public lemma pushforwardStalk_isLocalization {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (x : X) (hx : x ∈ U) :
     let F := f.base _* Y.presheaf
     letI : Algebra Γ(Y, f ⁻¹ᵁ U) (F.stalk x) := (F.germ U x hx).hom.toAlgebra
@@ -360,7 +363,7 @@ public lemma pushforwardStalk_isLocalization {Y X : Scheme.{u}} (f : Y ⟶ X)
       IsLocalization.Away (f.app U r) Γ(Y, f ⁻¹ᵁ X.basicOpen r) := by
     dsimp +instances [F, S]
     rw! (castMode := .all) [f.preimage_basicOpen r]
-    exact isLocalization_basicOpen_of_qcqs (f.isCompact_preimage hU.isCompact)
+    exact AlgebraicGeometry.isLocalization_basicOpen_of_qcqs (f.isCompact_preimage hU.isCompact)
       (f.isQuasiSeparated_preimage hU.isQuasiSeparated) (f.app U r)
   have hpr (r : Γ(X, U)) (hr : x ∈ X.basicOpen r) : r ∈ p.asIdeal.primeCompl := by
     change p ∈ PrimeSpectrum.basicOpen r
@@ -513,7 +516,7 @@ fractions of its reduction. -/
 @[stacks 0C3B "the total ring of fractions of the reduction"]
 public noncomputable def
     normalizationPushforwardStalkEquivIntegralClosureReductionFractionRing
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     let A := X.presheaf.stalk x
@@ -533,7 +536,7 @@ public noncomputable def
   let A := X.presheaf.stalk x
   let : Algebra A C := normalizationPushforwardStalkAlgebra X hX x
   obtain ⟨U, hU, hx, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
   let R := Γ(X, U)
   let S := FractionRing (R ⧸ _root_.nilradical R)
   let T := Γ(normalizationScheme X hX, ν ⁻¹ᵁ U)
@@ -591,7 +594,7 @@ residue fields of its minimal primes. -/
 @[stacks 0C3B "the product of the minimal-prime residue fields"]
 public noncomputable def
     normalizationPushforwardStalkEquivIntegralClosureMinimalPrimeResidueFields
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) :
     let A := X.presheaf.stalk x
@@ -621,3 +624,4 @@ public noncomputable def
       (AlgEquiv.ofCommutes (R := A) e₀Ring he₀).mapIntegralClosure⟩)
 
 end AlgebraicGeometry.Scheme
+end Stacks

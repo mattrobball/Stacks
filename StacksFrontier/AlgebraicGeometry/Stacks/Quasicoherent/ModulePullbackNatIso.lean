@@ -40,16 +40,18 @@ structure sheaf of the site applied to `q(e_x)`, which is an `CategoryTheory.eqT
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w m v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   {f f' : 𝒳 ⥤ 𝒴} (hf : f ⋙ q = p) (hf' : f' ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
@@ -102,7 +104,7 @@ variable {B S hS} {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f g : 𝒳 ⟶ �
 stacks. -/
 @[simps]
 def homFunctorIsoOfIso (e : f ≅ g) :
-    CatFiberedInGroupoids.homFunctor f.hom ≅ CatFiberedInGroupoids.homFunctor g.hom where
+    CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ≅ CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom where
   hom := e.hom.hom.hom.toNatTrans
   inv := e.inv.hom.hom.toNatTrans
   hom_inv_id := congrArg (fun t : f ⟶ f => t.hom.hom.toNatTrans) e.hom_inv_id
@@ -116,10 +118,11 @@ noncomputable def fppfModulesPullbackIsoOfIso (e : f ≅ g) :
     fppfModulesPullback B S hS f ≅ fppfModulesPullback B S hS g :=
   modulePullbackIsoOfNatIso.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl (homFunctorIsoOfIso e)
-    (fun x => CatFiberedInGroupoids.isHomLift_app e.hom.hom x)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) B.topology le_rfl (homFunctorIsoOfIso e)
+    (fun x => CategoryTheory.CatFiberedInGroupoids.isHomLift_app e.hom.hom x)
 
 end AlgebraicStacks
 
 end AlgebraicGeometry.Stack
+end Stacks

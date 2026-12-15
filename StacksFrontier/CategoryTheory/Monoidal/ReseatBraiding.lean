@@ -23,15 +23,17 @@ braiding is `CategoryTheory.MonoidalCategory.reseat_braiding` there.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open Category
+open _root_.CategoryTheory.Category
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {T : C ⥤ C ⥤ C} {U : C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] {T : C ⥤ C ⥤ C} {U : C}
 
-omit [MonoidalCategory C] in
+omit [CategoryTheory.MonoidalCategory C] in
 /-- The identity functor's `Functor.preimage` is the identity. -/
 lemma Functor.id_preimage {X Y : C} (f : (𝟭 C).obj X ⟶ (𝟭 C).obj Y) :
     (𝟭 C).preimage f = f :=
@@ -39,11 +41,12 @@ lemma Functor.id_preimage {X Y : C} (f : (𝟭 C).obj X ⟶ (𝟭 C).obj Y) :
 
 /-- The tensorator of the identity functor from the re-seated structure to the given one is
 `reseatIso`. -/
-lemma reseatMonoidal_μ (e : curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C) :
-    @Functor.LaxMonoidal.μ C _ (reseat e ε) C _ _ (𝟭 C)
-        (@Functor.Monoidal.toLaxMonoidal C _ (reseat e ε) C _ _ (𝟭 C) (reseatMonoidal e ε))
+lemma reseatMonoidal_μ (e : CategoryTheory.MonoidalCategory.curriedTensor C ≅ T) (ε : 𝟙_ C ≅ U) (X Y : C) :
+    @CategoryTheory.Functor.LaxMonoidal.μ C _ (reseat e ε) C _ _ (𝟭 C)
+        (@CategoryTheory.Functor.Monoidal.toLaxMonoidal C _ (reseat e ε) C _ _ (𝟭 C) (reseatMonoidal e ε))
         X Y =
       (reseatIso e X Y).hom :=
   rfl
 
 end CategoryTheory.MonoidalCategory
+end Stacks

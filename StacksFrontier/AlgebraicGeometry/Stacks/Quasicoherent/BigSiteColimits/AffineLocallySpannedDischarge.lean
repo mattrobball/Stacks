@@ -87,13 +87,15 @@ morphisms of the slice.
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe y v w u t
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 variable {A Bc : Type*} [CommRing A] [CommRing Bc] [Algebra A Bc]
   {PT NT PW NW : Type*} [AddCommGroup PT] [Module A PT] [AddCommGroup NT] [Module A NT]
@@ -136,9 +138,10 @@ theorem mem_span_image_ker_of_liftBaseChange (bT : PT →ₗ[A] NT) (bW : PW →
 end Module.BaseChange
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x : 𝒳}
 
 section Presentation
@@ -176,7 +179,7 @@ private theorem globalSectionSpan_eq_top_of_surjective_val_app_of_isAffineOver
     (hx : IsAffineOver B S hS (p.obj x)) (W : Over x)
     (hW : IsAffineOver B S hS (p.obj W.left))
     (hsurj : Function.Surjective (b.val.app (op W))) :
-    N.globalSectionSpan (Over.mkIdTerminal (X := x)) W = ⊤ := by
+    (SheafOfModules.globalSectionSpan (N := N) (Over.mkIdTerminal (X := x)) W) = ⊤ := by
   let mod : ∀ (M : SheafOfModules.{max t u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
       (V : Over x), Module Γ((BigFppfOver.toScheme B S hS).obj (p.obj V.left), ⊤)
         (M.val.obj (op V)) := fun M V => inferInstanceAs (Module
@@ -252,7 +255,7 @@ theorem globalSectionSpan_eq_top_of_isColimit_cokernelCofork (hab : a ≫ b = 0)
         Presieve.IsSheafFor
           ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max t u})
           (Presieve.ofArrows Y g)) :
-    N.globalSectionSpan (Over.mkIdTerminal (X := x)) W = ⊤ := by
+    (SheafOfModules.globalSectionSpan (N := N) (Over.mkIdTerminal (X := x)) W) = ⊤ := by
   have hzero : ∀ {Y Z : SheafOfModules.{max t u}
       ((ringStructureSheafCore B S hS p hp .fppf).over x)}, (0 : Y ⟶ Z).val = 0 := rfl
   have hab' : a.val ≫ b.val = 0 := by rw [← SheafOfModules.comp_val, hab, hzero]
@@ -281,7 +284,7 @@ which global presentations are taken is at least that of the objects and that of
 the slice. -/
 theorem globalSectionSpan_eq_top_of_hasGlobalPresentation (hx : IsAffineOver B S hS (p.obj x))
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hM : M.HasGlobalPresentation)
+    (hM : (SheafOfModules.HasGlobalPresentation M))
     (hsheaf : ∀ {K I : Type (max v w u)}
       {Q P : SheafOfModules.{max v w u} ((ringStructureSheafCore B S hS p hp .fppf).over x)}
       (κ : ∀ _ : K, SheafOfModules.uliftForPresentation.{max v w, w, u, u, max v w u}
@@ -297,11 +300,11 @@ theorem globalSectionSpan_eq_top_of_hasGlobalPresentation (hx : IsAffineOver B S
               ((cokernel a.val).presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{max v w u})
               (Presieve.ofArrows Y g))
     (W : Over x) (hW : IsAffineOver B S hS (p.obj W.left)) :
-    M.globalSectionSpan (Over.mkIdTerminal (X := x)) W = ⊤ := by
+    (SheafOfModules.globalSectionSpan (N := M) (Over.mkIdTerminal (X := x)) W) = ⊤ := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hN⟩⟩ := hM
   have _ : HasSheafify ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
       AddCommGrpCat.{max v w u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
   have _ : ((BigFppfOver.associatedTopology B S hS p .fppf).over x).WEqualsLocallyBijective
       AddCommGrpCat.{max v w u} :=
     SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max v w u, max v w, w} _
@@ -316,3 +319,4 @@ theorem globalSectionSpan_eq_top_of_hasGlobalPresentation (hx : IsAffineOver B S
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

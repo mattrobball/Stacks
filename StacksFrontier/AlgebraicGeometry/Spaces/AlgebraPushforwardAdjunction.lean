@@ -45,18 +45,20 @@ that the comparison of iterated direct images carries structure map to structure
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- A morphism of the underlying sheaves of rings which carries the structure map of the source
@@ -75,7 +77,7 @@ theorem homMk_right {A C : AlgebraSheaf.{u, u} B S hS F hF} (ρ : A.right ⟶ C.
 
 end AlgebraSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The direct image functor -/
@@ -323,3 +325,4 @@ def pushforwardAlgebraCompHomEquiv (g : Y ⟶ X) (W : Over Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

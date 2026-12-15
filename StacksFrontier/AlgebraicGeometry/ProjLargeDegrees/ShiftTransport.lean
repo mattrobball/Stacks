@@ -66,13 +66,13 @@ variable {S : Type u} {M : Type v} {σ : Type w} {τ : Type t}
 /-- The constant family of fractions `y ↦ x / 1` of elements of the localized module fibers
 attached to an element `x` of `M`. -/
 def constFraction (x : M) :
-    ∀ y : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), ModuleFiber (M := M) 𝒮 y.val :=
+    ∀ y : (⊤ : Opens (ProjectiveSpectrum.top 𝒮)), ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒮 y.val :=
   fun y => LocalizedModule.mk x (1 : y.val.asHomogeneousIdeal.toIdeal.primeCompl)
 
 /-- Equal gradings have equal groups of sections. -/
 theorem moduleSections_congr {𝒩₁ 𝒩₂ : ℤ → τ} [SetLike.GradedSMul 𝒮 𝒩₁]
     [SetLike.GradedSMul 𝒮 𝒩₂] (h : 𝒩₁ = 𝒩₂) (U : Opens (ProjectiveSpectrum.top 𝒮)) :
-    moduleSections 𝒮 𝒩₁ U = moduleSections 𝒮 𝒩₂ U := by
+    ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒩₁ U = ProjectiveSpectrum.Proj.moduleSections 𝒮 𝒩₂ U := by
   subst h
   rfl
 
@@ -91,7 +91,7 @@ family. -/
 theorem bijective_degreeNToGlobalSections_iff (p : ℤ) :
     Function.Bijective (degreeNToGlobalSections 𝒮 𝒩 p) ↔
       Function.Injective (fun x : 𝒩 p => constFraction 𝒮 (x : M)) ∧
-        ∀ g ∈ moduleSections 𝒮 (shiftedGrading 𝒩 p) ⊤,
+        ∀ g ∈ ProjectiveSpectrum.Proj.moduleSections 𝒮 (shiftedGrading 𝒩 p) ⊤,
           ∃ x : 𝒩 p, constFraction 𝒮 (x : M) = g := by
   constructor
   · rintro ⟨hinj, hsurj⟩

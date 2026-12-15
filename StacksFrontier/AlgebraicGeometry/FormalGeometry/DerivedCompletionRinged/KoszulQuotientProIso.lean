@@ -63,9 +63,10 @@ the two composition identities alone.
 * [Stacks Project, Tag 099M](https://stacks.math.columbia.edu/tag/099M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u
 
@@ -167,3 +168,4 @@ theorem nonempty_proIso_koszulPowerSystem_quotientPowerSystem
 end NoetherianKoszulProIso
 
 end
+end Stacks

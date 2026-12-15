@@ -196,7 +196,7 @@ theorem adjunctionCupProduct_baseChange_square (G H : T)
       αf'.app (Lg.obj (Rf.obj G), Lg.obj (Rf.obj H)) ≫
         B'.map (Lf'.map (Stacks.CategoryTheory.BaseChange.map adjf adjf' eg ef G) ×ₘ
           Lf'.map (Stacks.CategoryTheory.BaseChange.map adjf adjf' eg ef H)) :=
-    bifunctor_comparison_naturality A' B' αf' _ _
+    CategoryTheory.bifunctor_comparison_naturality A' B' αf' _ _
   have h2 : Lf'.map (Lg.map (adjunctionCupProduct adjf A B αf G H)) ≫
       (squareCompositeIso eg ef).hom.app (Rf.obj (B.obj (G, H))) =
       (squareCompositeIso eg ef).hom.app (A.obj (Rf.obj G, Rf.obj H)) ≫
@@ -206,12 +206,12 @@ theorem adjunctionCupProduct_baseChange_square (G H : T)
   have h3 : Lg'.map (B.map (adjf.counit.app G ×ₘ adjf.counit.app H)) ≫ αg'.app (G, H) =
       αg'.app (Lf.obj (Rf.obj G), Lf.obj (Rf.obj H)) ≫
         B'.map (Lg'.map (adjf.counit.app G) ×ₘ Lg'.map (adjf.counit.app H)) :=
-    bifunctor_comparison_naturality B B' αg' _ _
+    CategoryTheory.bifunctor_comparison_naturality B B' αg' _ _
   refine (adjf'.homEquiv _ _).symm.injective ?_
   simp only [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc]
   conv_lhs => rw [adjunctionCupProduct_transpose, reassoc_of% h1,
-    ← bifunctor_map_comp_both, map_baseChangeMap_comp_counit, map_baseChangeMap_comp_counit,
-    bifunctor_map_comp_both, reassoc_of% hsq]
+    ← CategoryTheory.bifunctor_map_comp_both, map_baseChangeMap_comp_counit, map_baseChangeMap_comp_counit,
+    CategoryTheory.bifunctor_map_comp_both, reassoc_of% hsq]
   conv_rhs => rw [Adjunction.counit_naturality, map_baseChangeMap_comp_counit_assoc,
     reassoc_of% h2, ← Functor.map_comp_assoc, adjunctionCupProduct_transpose,
     Functor.map_comp, Category.assoc, h3]

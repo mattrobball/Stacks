@@ -43,24 +43,26 @@ file.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
     (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X, hX⟩ L)
 
 include hX in
@@ -213,7 +215,7 @@ two hypotheses of Stacks 0EN6 hold of `Spec(𝒪_{U, u})` because its ring is re
 Noetherian. -/
 theorem PrimeDivisor.isFractionRing_genericStalkChartMeromorphic
     (W : SmallEtale B S hS (Z.genericStalkSpace B S hS hX hdec).obj)
-    (hW : IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj W)) :
     IsFractionRing ((structurePresheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj).obj (op W))
       ((meromorphicFunctionSheaf B S hS (Z.genericStalkSpace B S hS hX hdec).obj
         (Z.genericStalkSpace B S hS hX hdec).property).obj.obj (op W)) :=
@@ -224,3 +226,4 @@ theorem PrimeDivisor.isFractionRing_genericStalkChartMeromorphic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -141,7 +141,7 @@ theorem qcohCohomology_map_geometricFactor_map {N N' : ModuleCat.{u} Γ((V : Sch
               (inferInstance :
                 ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj
                   F').IsQuasicoherent)⟩).map ψ) =
-      ((moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
+      ((Cohomology.AffineBase.moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
         ((tensorFactor (S.restrictBase V).affineBaseRing
             ((S.restrictBase V).affineBaseOver)
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')).map
@@ -158,7 +158,7 @@ The identification is made in one step, with both sides written out in full, bec
 where it is cheap: inside a partially elaborated composite the same check exhausts the
 elaborator. -/
 theorem rightDerived_tensorSheaf_map_eq {N N' : ModuleCat.{u} Γ((V : Scheme), ⊤)} (ψ : N ⟶ N') :
-    ((moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
+    ((Cohomology.AffineBase.moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((S.restrictBase V).affineBaseOver).left.toRingedSpace.presheaf,
               ((S.restrictBase V).affineBaseOver).left.toRingedSpace.IsSheaf⟩)).map
@@ -166,7 +166,7 @@ theorem rightDerived_tensorSheaf_map_eq {N N' : ModuleCat.{u} Γ((V : Scheme), �
             (pullbackFactor (S.restrictBase V).affineBaseRing
                 ((S.restrictBase V).affineBaseOver)).map
               ((tildeFactor (S.restrictBase V).affineBaseRing).map ψ) : _ ⟶ _))) =
-      ((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+      ((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
               (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).map
@@ -187,7 +187,7 @@ theorem topDegreeFunctor_map_eq_restrictBase {N N' : ModuleCat.{u} Γ((V : Schem
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F').IsQuasicoherent)⟩).map ψ =
       (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map
-        (((moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
+        (((Cohomology.AffineBase.moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((S.restrictBase V).affineBaseOver).left.toRingedSpace.presheaf,
                 ((S.restrictBase V).affineBaseOver).left.toRingedSpace.IsSheaf⟩)).map
@@ -201,7 +201,7 @@ theorem topDegreeFunctor_map_eq_restrictBase {N N' : ModuleCat.{u} Γ((V : Schem
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map z)
       (Eq.trans (qcohCohomology_map_geometricFactor_map S F' ψ)
         (congrArg
-          (fun z => ((moduleGlobalSections
+          (fun z => ((Cohomology.AffineBase.moduleGlobalSections
               ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map z)
           (tensorFactor_map (S.restrictBase V).affineBaseRing
             ((S.restrictBase V).affineBaseOver)
@@ -221,7 +221,7 @@ theorem restrictScalars_rightDerived_tensorSheaf_map_eq
     {N N' : ModuleCat.{u} Γ((V : Scheme), ⊤)} (ψ : N ⟶ N') :
     (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map
-        (((moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
+        (((Cohomology.AffineBase.moduleGlobalSections ((S.restrictBase V).affineBaseOver).left).rightDerived S.d).map
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((S.restrictBase V).affineBaseOver).left.toRingedSpace.presheaf,
                 ((S.restrictBase V).affineBaseOver).left.toRingedSpace.IsSheaf⟩)).map
@@ -231,7 +231,7 @@ theorem restrictScalars_rightDerived_tensorSheaf_map_eq
                 ((tildeFactor (S.restrictBase V).affineBaseRing).map ψ) : _ ⟶ _)))) =
       (ModuleCat.restrictScalars (algebraMap (S.restrictBase V).affineBaseRing
           Γ((((S.restrictBase V).affineBaseOver)).left, ⊤))).map
-        (((moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
+        (((Cohomology.AffineBase.moduleGlobalSections (S.f' ⁻¹ᵁ V : Scheme)).rightDerived S.d).map
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
                 (S.f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).map

@@ -47,7 +47,7 @@ and the compatibility of the twist with inverse images as hypotheses.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -87,16 +87,16 @@ def PurityClassMapStalkIsoInput : Prop :=
     IsIsoStalksOver (Set.range i.base)
       (kummerClassMapAb j N hN₀ hNU i hj.subset hcov H)
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [hℓp : Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [hℓp : Fact ℓ.Prime]
   [hRA : ∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [hWSo : ∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [hWSo : ∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [hWS : ∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [hWS : ∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The ℓ-adic tower form of relative cohomological purity**, from the stalkwise purity of the
@@ -127,7 +127,7 @@ theorem relativeCurvePurityLAdicInput_of_isIsoStalksOver
       (c.app n)) := by
     rintro ⟨n⟩
     have hH : lccModules U.obj (ℓ ^ (n + 1)) (LAdicSheaf.etaleLevel B U ℓ G n) :=
-      (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B U
+      (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B U
         (ZMod (ℓ ^ (n + 1))) (G.level n)).2
         (@LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse B U ℓ hℓp hRA hWSo hWS hUn G hG n)
     have hk : IsUnit (((ℓ ^ (n + 1) : ℕ)) : k) := by rw [Nat.cast_pow]; exact hℓk.pow _
@@ -159,7 +159,7 @@ theorem relativeCurvePurityLAdicInput_of_isIsoStalksOver
       ((purityTowerTarget j G).obj n)) := by
     rintro ⟨n⟩
     have hF : ℓ ^ (n + 1) • 𝟙 ((etaleModuleRestriction.{u, 0} ℤ_[ℓ] j).obj
-        (towerObj (LAdicSheaf.padicTower B U ℓ G) n)) = 0 := by
+        (CategoryTheory.towerObj (LAdicSheaf.padicTower B U ℓ G) n)) = 0 := by
       rw [← CategoryTheory.Functor.map_id, ← Functor.map_nsmul,
         LAdicSheaf.padicTower_annihilated, Functor.map_zero]
     exact isIso_unit_rightDerived_directImage_of_nsmul_id_eq_zero ℤ_[ℓ]

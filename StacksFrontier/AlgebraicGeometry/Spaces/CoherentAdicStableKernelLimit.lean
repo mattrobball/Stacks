@@ -71,19 +71,21 @@ hypothesis `hN` as the `Fact` instance those statements are phrased with, and qu
 * [Stacks Project, Tag 08B4](https://stacks.math.columbia.edu/tag/08B4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -114,12 +116,13 @@ theorem idealPowerQuotientIsoOfIso_hom (k : ℕ) {M N : Modules.{u, u} B S hS F 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {E E' : CoherentAdicSystems B S hS F hF 𝓘}
 
@@ -228,7 +231,7 @@ completions of the stable kernel images. -/
 theorem stableKernelImageLimit_isCoherent (α : E ⟶ E') (n : ℕ) :
     IsCoherent B S hS F hF
       ((stableKernelImageLimitSystem B S hS F hF 𝓘 hZ hN hIcart α).obj (op n)) := by
-  have : Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hN.2.2⟩
   obtain ⟨m, _, -⟩ := exists_isIso_limitπ_succ B S hS F hF 𝓘 hZ hN hIcart α n
   refine (isCoherent.{u, u} B S hS F hF).prop_of_iso
@@ -290,3 +293,4 @@ theorem coherentAdicKernel_obj (α : E ⟶ E') :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

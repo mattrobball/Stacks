@@ -64,6 +64,7 @@ over a Noetherian ring a finite module is finitely presented.
 * [Stacks Project, Tag 0A7Y](https://stacks.math.columbia.edu/tag/0A7Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -143,3 +144,4 @@ theorem exists_linearEquiv_hom_localization_of_surjective {A B : Type u} [CommRi
 end Dualizing
 
 end
+end Stacks

@@ -65,16 +65,18 @@ different category and do not compose with it.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Duality
+open _root_.CategoryTheory Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VanishingSituation
 
@@ -82,11 +84,11 @@ variable (V : VanishingSituation.{u})
 
 /-- The source of a modification of the spectrum of a ring is a quasi-compact space. -/
 instance compactSpace_source : CompactSpace V.X :=
-  QuasiCompact.compactSpace_of_compactSpace V.f
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace V.f
 
 /-- The source of a modification of the spectrum of a ring is a quasi-separated space. -/
 instance quasiSeparatedSpace_source : QuasiSeparatedSpace V.X :=
-  quasiSeparatedSpace_of_quasiSeparated V.f
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated V.f
 
 /-- **`Rf_*𝒪_X` as an object of `D(A)`.** The restricted unbounded derived direct image of the
 structure sheaf of `X`, placed in cohomological degree zero, carried from `D_QCoh(𝒪_S)` to `D(A)`
@@ -137,3 +139,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

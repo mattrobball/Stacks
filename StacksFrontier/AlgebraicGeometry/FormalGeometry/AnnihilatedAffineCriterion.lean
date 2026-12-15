@@ -96,7 +96,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Ideal
 
@@ -105,7 +105,7 @@ variable {A : Type*} [CommRing A] {M N : Type*} [AddCommGroup M] [Module A M]
 
 /-- An ideal annihilates the kernel of a linear map exactly when each of its elements kills every
 element that the map sends to zero. -/
-public theorem le_annihilator_ker_iff (J : Ideal A) (φ : M →ₗ[A] N) :
+public theorem _root_.Stacks.Ideal.le_annihilator_ker_iff (J : Ideal A) (φ : M →ₗ[A] N) :
     J ≤ Module.annihilator A ↥(LinearMap.ker φ) ↔
       ∀ r ∈ J, ∀ x : M, φ x = 0 → r • x = 0 := by
   constructor
@@ -118,7 +118,7 @@ public theorem le_annihilator_ker_iff (J : Ideal A) (φ : M →ₗ[A] N) :
 
 /-- An ideal annihilates the cokernel of a linear map exactly when each of its elements carries
 every element of the target into the image. -/
-public theorem le_annihilator_coker_iff (J : Ideal A) (φ : M →ₗ[A] N) :
+public theorem _root_.Stacks.Ideal.le_annihilator_coker_iff (J : Ideal A) (φ : M →ₗ[A] N) :
     J ≤ Module.annihilator A (N ⧸ LinearMap.range φ) ↔
       ∀ r ∈ J, ∀ y : N, ∃ x : M, φ x = r • y := by
   constructor
@@ -140,7 +140,7 @@ variable {M₁ M₂ N₁ N₂ : Type*} [AddCommGroup M₁] [Module A M₁] [AddC
 
 /-- Annihilation of the kernel transports along a commutative square whose vertical maps are
 linear equivalences. -/
-public theorem kernel_annihilation_congr (eM : M₁ ≃ₗ[A] M₂) (eN : N₁ ≃ₗ[A] N₂)
+public theorem _root_.Stacks.Ideal.kernel_annihilation_congr (eM : M₁ ≃ₗ[A] M₂) (eN : N₁ ≃ₗ[A] N₂)
     (φ : M₁ →ₗ[A] N₁) (ψ : M₂ →ₗ[A] N₂) (hsq : ∀ x, ψ (eM x) = eN (φ x)) (J : Ideal A) :
     (∀ r ∈ J, ∀ x : M₂, ψ x = 0 → r • x = 0) ↔ ∀ r ∈ J, ∀ x : M₁, φ x = 0 → r • x = 0 := by
   constructor
@@ -154,7 +154,7 @@ public theorem kernel_annihilation_congr (eM : M₁ ≃ₗ[A] M₂) (eN : N₁ �
 
 /-- Annihilation of the cokernel transports along a commutative square whose vertical maps are
 linear equivalences. -/
-public theorem cokernel_annihilation_congr (eM : M₁ ≃ₗ[A] M₂) (eN : N₁ ≃ₗ[A] N₂)
+public theorem _root_.Stacks.Ideal.cokernel_annihilation_congr (eM : M₁ ≃ₗ[A] M₂) (eN : N₁ ≃ₗ[A] N₂)
     (φ : M₁ →ₗ[A] N₁) (ψ : M₂ →ₗ[A] N₂) (hsq : ∀ x, ψ (eM x) = eN (φ x)) (J : Ideal A) :
     (∀ r ∈ J, ∀ y : N₂, ∃ x : M₂, ψ x = r • y) ↔
       ∀ r ∈ J, ∀ y : N₁, ∃ x : M₁, φ x = r • y := by
@@ -311,7 +311,7 @@ This is the fixed-exponent form of
 `Stacks.Algebraization.isPowerAnnihilated_kernel_cokernel_of_sections`, which the levelwise
 condition of Tag 0888 needs because it demands one exponent valid at every index at once. -/
 public theorem idealPowerMultiple_kernel_cokernel_eq_bot_of_sections {Y : Scheme.{u}} [IsAffine Y]
-    (K : Ideal Γ(Y, ⊤)) (n : ℕ) {M N : Y.Modules} [M.IsCoherent] [N.IsCoherent] (a : M ⟶ N)
+    (K : Ideal Γ(Y, ⊤)) (n : ℕ) {M N : Y.Modules} [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (a : M ⟶ N)
     (hker : ∀ r ∈ K ^ n, ∀ x : Γ(M, ⊤), a.app ⊤ x = 0 → r • x = 0)
     (hcok : ∀ r ∈ K ^ n, ∀ y : Γ(N, ⊤), ∃ x : Γ(M, ⊤), a.app ⊤ x = r • y) :
     idealPowerMultiple (Scheme.IdealSheafData.ofIdealTop K) n
@@ -325,9 +325,9 @@ public theorem idealPowerMultiple_kernel_cokernel_eq_bot_of_sections {Y : Scheme
     SheafOfModules.Finite.evaluationPreservesFiniteLimits Y.ringCatSheaf (op (⊤ : Y.Opens))
   have hMq : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   have hNq : N.IsQuasicoherent := isQuasicoherent_of_isCoherent N
-  have hKcoh : (kernel (C := Y.Modules) a).IsCoherent :=
+  have hKcoh : (Root.SheafOfModules.IsCoherent (kernel (C := Y.Modules) a)) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel a
-  have hCcoh : (cokernel (C := Y.Modules) a).IsCoherent :=
+  have hCcoh : (Root.SheafOfModules.IsCoherent (cokernel (C := Y.Modules) a)) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel a
   have hKq : (kernel (C := Y.Modules) a).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have hCq : (cokernel (C := Y.Modules) a).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -497,8 +497,8 @@ public theorem isKernelCokernelAnnihilatedByPower_of_affine
   obtain ⟨t, ht, hker, hcok⟩ :=
     (isAffineKernelCokernelAnnihilated_iff_completedModule Y I K f).1 h
   refine ⟨2 * t, by omega, fun k => ?_⟩
-  have hFc : (F.obj.obj (op k)).IsCoherent := F.property.1 k
-  have hGc : (G.obj.obj (op k)).IsCoherent := G.property.1 k
+  have hFc : (Root.SheafOfModules.IsCoherent (F.obj.obj (op k))) := F.property.1 k
+  have hGc : (Root.SheafOfModules.IsCoherent (G.obj.obj (op k))) := G.property.1 k
   obtain ⟨h1, h2⟩ := sections_kernel_cokernel_annihilated_of_module Y I K f hker hcok k
   exact idealPowerMultiple_kernel_cokernel_eq_bot_of_sections K (2 * t)
     (f.hom.app (op k)) h1 h2

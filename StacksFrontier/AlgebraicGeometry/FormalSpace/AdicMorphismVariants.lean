@@ -16,15 +16,17 @@ A primed name `X'` is a variant of the declaration `X` of
   `WAdm^{adic*}`, given the hypotheses of Stacks 0ANK.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Section 0AQ2, condition (1) implies condition (2).** A morphism of locally countably
 indexed formal algebraic spaces over `S` which is representable by algebraic spaces has every
@@ -67,3 +69,4 @@ theorem isAdicOnEveryAffineEtaleDiagram_of_isRepresentable' {X Y : FppfSheaf B S
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

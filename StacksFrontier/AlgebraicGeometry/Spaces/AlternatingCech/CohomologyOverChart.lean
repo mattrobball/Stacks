@@ -53,17 +53,19 @@ the quasi-coherence of `ℱ|_{U_p} ⊗_ℤ ℤ(χ_p)`).
 * [Stacks Project, Tag 07A0](https://stacks.math.columbia.edu/tag/07A0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **[Stacks, Tag 07A0] over an object of the spaces-étale site, in the `Abelian.zExt`
@@ -84,7 +86,7 @@ morphism universe `u + 1` of the sheaf category, and
 `Stacks.Cohomology.SimplicialComponent.extChgUnivAddEquiv` crosses it additively. -/
 def zExtExtensionByZeroConstantAddEquiv (U : SpacesEtale B S hS X)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (p : ℕ) :
-    Abelian.zExt (extensionByZeroConstant B S hS X U) F (p : ℤ) ≃+
+    CategoryTheory.Abelian.zExt (extensionByZeroConstant B S hS X U) F (p : ℤ) ≃+
       Sheaf.H.{u + 1, u + 1}
         (((topology B S hS X).overPullback AddCommGrpCat.{u + 1} U).obj F) p :=
   haveI := Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overPullback.{u + 1, u + 1,
@@ -93,7 +95,7 @@ def zExtExtensionByZeroConstantAddEquiv (U : SpacesEtale B S hS X)
     u + 1} (topology B S hS X) U
   haveI := (extensionByZeroAdjunction B S hS X U).left_adjoint_additive
   let e1 : Abelian.Ext.{u + 2} (extensionByZeroConstant B S hS X U) F p ≃+
-      Abelian.zExt (extensionByZeroConstant B S hS X U) F (p : ℤ) :=
+      CategoryTheory.Abelian.zExt (extensionByZeroConstant B S hS X U) F (p : ℤ) :=
     Abelian.Ext.homAddEquiv
   let e2 : Abelian.Ext.{u + 2} (extensionByZeroConstant B S hS X U) F p ≃+
       Abelian.Ext.{u + 1} (extensionByZeroConstant B S hS X U) F p :=
@@ -114,7 +116,7 @@ cohomology of the chart `U` with coefficients in the restriction of `ℱ`:
 `Ext^p(K^0, ℱ) ≅ H^p(U, ℱ|_U)`. -/
 def zExtKoszulComplexXZeroAddEquiv (U : SpacesEtale B S hS X)
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (p : ℕ) :
-    Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ) ≃+
+    CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ) ≃+
       Sheaf.H.{u + 1, u + 1}
         (((topology B S hS X).overPullback AddCommGrpCat.{u + 1} U).obj F) p :=
   haveI := Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overPullback.{u + 1, u + 1,
@@ -123,7 +125,7 @@ def zExtKoszulComplexXZeroAddEquiv (U : SpacesEtale B S hS X)
     u + 1} (topology B S hS X) U
   haveI := (extensionByZeroAdjunction B S hS X U).left_adjoint_additive
   let e1 : Abelian.Ext.{u + 2} ((koszulComplex B S hS X U).X 0) F p ≃+
-      Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ) :=
+      CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ) :=
     Abelian.Ext.homAddEquiv
   let e2 : Abelian.Ext.{u + 2} ((koszulComplex B S hS X U).X 0) F p ≃+
       Abelian.Ext.{u + 1} ((koszulComplex B S hS X U).X 0) F p :=
@@ -147,11 +149,12 @@ theorem isZero_zExt_koszulComplex_X_zero_of_subsingleton_sheafH (U : SpacesEtale
     (h : Subsingleton (Sheaf.H.{u + 1, u + 1}
       (((topology B S hS X).overPullback AddCommGrpCat.{u + 1} U).obj F) p)) :
     IsZero (AddCommGrpCat.of
-      (Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ))) := by
-  have : Subsingleton (Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ)) :=
+      (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ))) := by
+  have : Subsingleton (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X 0) F (p : ℤ)) :=
     (zExtKoszulComplexXZeroAddEquiv B S hS X U F p).toEquiv.subsingleton_congr.mpr h
   exact AddCommGrpCat.isZero_of_subsingleton _
 
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

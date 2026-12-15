@@ -230,6 +230,7 @@ that hypothesis, and so must anything proving (3).
 * [Stacks Project, Tag 04D3](https://stacks.math.columbia.edu/tag/04D3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -239,7 +240,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe w w' u
 
@@ -270,7 +271,7 @@ def sheafPushforwardCocontinuousIsoOpensMap
         (Opens.grothendieckTopology X) :=
   haveI := isCocontinuous_isOpenMapFunctor hf
   Functor.fullyFaithfulCancelRight (sheafToPresheaf (Opens.grothendieckTopology Y) A)
-    ((Functor.sheafPushforwardCocontinuousIsoRestriction A (Opens.grothendieckTopology X)
+    ((CategoryTheory.Functor.sheafPushforwardCocontinuousIsoRestriction A (Opens.grothendieckTopology X)
         (Opens.grothendieckTopology Y) hf.adjunction).trans
       ((Opens.map f).sheafPushforwardContinuousCompSheafToPresheafIso A
         (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X)).symm)
@@ -348,16 +349,17 @@ def smallChangeBaseZariskiSquare (S S' : GlobalCrystallineSituation.{u}) (f : S.
       ((forgetToOpens S).sheafPushforwardCocontinuous (Type (u + 1)) (smallTopology S)
         (Opens.grothendieckTopology S.X.carrier))
       (StacksOpenMapSite.sheafPushforwardCocontinuousIsoOpensMap hg (Type (u + 1))).symm ≪≫
-    (Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (smallTopology S)
+    (CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (smallTopology S)
       (Opens.grothendieckTopology S.X.carrier) (Opens.grothendieckTopology S'.X.carrier)
       (forgetToOpens S) (IsOpenMap.functor hg)).symm ≪≫
-    Functor.sheafPushforwardCocontinuousCongr (Type (u + 1)) (smallTopology S)
+    CategoryTheory.Functor.sheafPushforwardCocontinuousCongr (Type (u + 1)) (smallTopology S)
       (Opens.grothendieckTopology S'.X.carrier) (forgetToOpens S ⋙ IsOpenMap.functor hg)
       (smallChangeBase S S' f g h ⋙ forgetToOpens S')
       (smallChangeBase_comp_forgetToOpens hg) ≪≫
-    Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (smallTopology S) (smallTopology S')
+    CategoryTheory.Functor.sheafPushforwardCocontinuousComp (Type (u + 1)) (smallTopology S) (smallTopology S')
       (Opens.grothendieckTopology S'.X.carrier) (smallChangeBase S S' f g h) (forgetToOpens S')
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -38,6 +38,7 @@ space; a finite subcover of the base is therefore available.
 * [Stacks Project, Tag 0GTL](https://stacks.math.columbia.edu/tag/0GTL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,6 +46,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite family of fractions lifts to one principal localization. -/
 private lemma exists_lift_finite_family_to_localizationAway
@@ -114,8 +116,8 @@ private lemma exists_factor_through_localizationAway_quotient
   exact DFunLike.congr_fun hE z
 
 /-- Every element of a residue field at a point of an affine open is a fraction of sections. -/
-private lemma exists_fraction_evaluation {X : Scheme} {U : X.Opens}
-    (hU : IsAffineOpen U) (x : U) (a : X.residueField x) :
+private lemma exists_fraction_evaluation {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : U) (a : X.residueField x) :
     ∃ r s : Γ(X, U), X.evaluation U x x.property s ≠ 0 ∧
       a * X.evaluation U x x.property s = X.evaluation U x x.property r := by
   have := hU.isLocalization_stalk x
@@ -134,35 +136,35 @@ private lemma exists_fraction_evaluation {X : Scheme} {U : X.Opens}
 
 /-- Evaluating a section of the target at the image point and transporting along the morphism
 agree. -/
-private lemma appLE_evaluation {X Y : Scheme} (f : X ⟶ Y) {U : Y.Opens}
+private lemma appLE_evaluation {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y) {U : Y.Opens}
     {V : X.Opens} (h : V ≤ f ⁻¹ᵁ U) (x : V) :
     f.appLE U V h ≫ X.evaluation V x x.property =
       Y.evaluation U (f x) (h x.property) ≫ f.residueFieldMap x := by
-  simp only [Scheme.evaluation, Scheme.Hom.appLE, Category.assoc,
-    TopCat.Presheaf.germ_res_assoc, Scheme.residue_residueFieldMap]
+  simp only [AlgebraicGeometry.Scheme.evaluation, AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc,
+    TopCat.Presheaf.germ_res_assoc, AlgebraicGeometry.Scheme.residue_residueFieldMap]
   exact (f.germ_stalkMap_assoc U x (h x.property) (X.residue x)).symm
 
 /-- The spectrum of the residue field at a point of an affine open maps into the ambient
 scheme through the affine open. -/
-private lemma SpecMap_evaluation_fromSpec {X : Scheme} {U : X.Opens}
-    (hU : IsAffineOpen U) (x : U) :
-    Spec.map (X.evaluation U x x.property) ≫ hU.fromSpec = X.fromSpecResidueField x := by
-  rw [Scheme.evaluation, Spec.map_comp, Category.assoc]
-  change Spec.map (X.residue x) ≫ hU.fromSpecStalk x.property = _
+private lemma SpecMap_evaluation_fromSpec {X : AlgebraicGeometry.Scheme} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : U) :
+    AlgebraicGeometry.Spec.map (X.evaluation U x x.property) ≫ hU.fromSpec = X.fromSpecResidueField x := by
+  rw [AlgebraicGeometry.Scheme.evaluation, AlgebraicGeometry.Spec.map_comp, Category.assoc]
+  change AlgebraicGeometry.Spec.map (X.residue x) ≫ hU.fromSpecStalk x.property = _
   rw [hU.fromSpecStalk_eq_fromSpecStalk]
   rfl
 
 /-- A point with unchanged residue field extends to a lift on an affine immersion
 of finite presentation. -/
-private lemma exists_affine_immersion_lift_at {X Y : Scheme} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [QuasiSeparatedSpace Y]
+private lemma exists_affine_immersion_lift_at {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [QuasiSeparatedSpace Y]
     (x : X) [IsIso (f.residueFieldMap x)] :
-    ∃ (C : CommRingCat) (g : Spec C ⟶ Y) (l : Spec C ⟶ X),
-      IsImmersion g ∧ LocallyOfFinitePresentation g ∧ QuasiCompact g ∧ QuasiSeparated g ∧
+    ∃ (C : CommRingCat) (g : AlgebraicGeometry.Spec C ⟶ Y) (l : AlgebraicGeometry.Spec C ⟶ X),
+      AlgebraicGeometry.IsImmersion g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧ AlgebraicGeometry.QuasiCompact g ∧ AlgebraicGeometry.QuasiSeparated g ∧
       l ≫ f = g ∧ f x ∈ Set.range g := by
-  obtain ⟨V, hV, hy, _⟩ := exists_isAffineOpen_mem_and_subset (X := Y)
+  obtain ⟨V, hV, hy, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y)
     (U := ⊤) (x := f x) trivial
-  obtain ⟨U, hU, hx, hUV⟩ := exists_isAffineOpen_mem_and_subset (X := X)
+  obtain ⟨U, hU, hx, hUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X)
     (U := f ⁻¹ᵁ V) (x := x) hy
   let R := Γ(Y, V)
   let B := Γ(X, U)
@@ -181,48 +183,48 @@ private lemma exists_affine_immersion_lift_at {X Y : Scheme} (f : X ⟶ Y)
     exists_factor_through_localizationAway_quotient φ (exists_fraction_evaluation hV ⟨f x, hy⟩)
   let C := CommRingCat.of (Localization.Away s ⧸ J)
   let i : R ⟶ C := CommRingCat.ofHom (algebraMap R C)
-  let g : Spec C ⟶ Y := Spec.map i ≫ hV.fromSpec
-  let l : Spec C ⟶ X := Spec.map (CommRingCat.ofHom q.toRingHom) ≫ hU.fromSpec
+  let g : AlgebraicGeometry.Spec C ⟶ Y := AlgebraicGeometry.Spec.map i ≫ hV.fromSpec
+  let l : AlgebraicGeometry.Spec C ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.toRingHom) ≫ hU.fromSpec
   have hi : i = CommRingCat.ofHom (algebraMap R (Localization.Away s)) ≫
       CommRingCat.ofHom (Ideal.Quotient.mk J) := rfl
-  have : IsImmersion (Spec.map i) := by
-    rw [hi, Spec.map_comp]
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
-      IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : AlgebraicGeometry.IsImmersion (AlgebraicGeometry.Spec.map i) := by
+    rw [hi, AlgebraicGeometry.Spec.map_comp]
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
   have : Algebra.FinitePresentation R C := Algebra.FinitePresentation.quotient hJ
-  have : LocallyOfFinitePresentation (Spec.map i) :=
-    (LocallyOfFinitePresentation.SpecMap_iff i).mpr (by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map i) :=
+    (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff i).mpr (by
       change (algebraMap R C).FinitePresentation
       exact RingHom.finitePresentation_algebraMap.mpr inferInstance)
   refine ⟨C, g, l, inferInstance, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
   · dsimp [l, g]
     rw [Category.assoc, ← hV.SpecMap_appLE_fromSpec f hU hUV, ← Category.assoc,
-      ← Spec.map_comp]
+      ← AlgebraicGeometry.Spec.map_comp]
     congr 2
     ext r
     exact q.commutes r
-  · let z : Spec C := Spec.map (CommRingCat.ofHom t.toRingHom)
+  · let z : AlgebraicGeometry.Spec C := AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom)
       (IsLocalRing.closedPoint (Y.residueField (f x)))
     refine ⟨z, ?_⟩
     have hit : i ≫ CommRingCat.ofHom t.toRingHom = Y.evaluation V (f x) hy := by
       ext r
       exact t.commutes r
-    have hh : Spec.map (CommRingCat.ofHom t.toRingHom) ≫ g =
+    have hh : AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom) ≫ g =
         Y.fromSpecResidueField (f x) := by
       dsimp [g]
-      rw [← Category.assoc, ← Spec.map_comp]
+      rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
       calc
-        _ = Spec.map (Y.evaluation V (f x) hy) ≫ hV.fromSpec :=
-          congrArg (fun k : R ⟶ Y.residueField (f x) => Spec.map k ≫ hV.fromSpec) hit
+        _ = AlgebraicGeometry.Spec.map (Y.evaluation V (f x) hy) ≫ hV.fromSpec :=
+          congrArg (fun k : R ⟶ Y.residueField (f x) => AlgebraicGeometry.Spec.map k ≫ hV.fromSpec) hit
         _ = _ := SpecMap_evaluation_fromSpec hV ⟨f x, hy⟩
-    change (Spec.map (CommRingCat.ofHom t.toRingHom) ≫ g)
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom) ≫ g)
       (IsLocalRing.closedPoint (Y.residueField (f x))) = f x
     rw [hh]
     exact Y.fromSpecResidueField_apply (f x) _
 
 /-- A morphism to `X` over `Y` gives a section of its pullback to the source `Y` scheme. -/
-private lemma exists_section_of_map_over {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y)
+private lemma exists_section_of_map_over {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Z ⟶ Y)
     (q : Z ⟶ X) (hq : q ≫ f = g) :
     ∃ s : Z ⟶ pullback f g, s ≫ pullback.snd f g = 𝟙 Z :=
   have h : q ≫ f = 𝟙 Z ≫ g := by simpa using hq
@@ -230,13 +232,13 @@ private lemma exists_section_of_map_over {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g :
 
 /-- An immersion of finite presentation into the target of `f`, together with a lift of it to
 the source: the local datum out of which the finite family is built. -/
-private structure LocalSectionData {X Y : Scheme.{u}} (f : X ⟶ Y) where
+private structure LocalSectionData {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) where
   /-- The source of the immersion. -/
-  Z : Scheme.{u}
+  Z : AlgebraicGeometry.Scheme.{u}
   /-- The immersion into the target of `f`. -/
   g : Z ⟶ Y
   /-- `g` is an immersion. -/
-  isImmersion : IsImmersion g
+  isImmersion : AlgebraicGeometry.IsImmersion g
   /-- `g` is of finite presentation. -/
   finitePresentation : FinitePresentation g
   /-- The lift of `g` to the source of `f`. -/
@@ -244,17 +246,17 @@ private structure LocalSectionData {X Y : Scheme.{u}} (f : X ⟶ Y) where
   /-- The lift is a morphism over the target. -/
   liftOver : lift ≫ f = g
 
-private lemma LocalSectionData.transportPoint {X Y : Scheme.{u}} {f : X ⟶ Y}
+private lemma LocalSectionData.transportPoint {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (a b : LocalSectionData f) (h : a = b) (z : a.Z) :
     ∃ z' : b.Z, b.g z' = a.g z := by cases h; exact ⟨z, rfl⟩
 
 /-- A constructible family of pointwise section neighborhoods contains a finite subfamily. -/
-private theorem finite_cover_of_pointwise_sections {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem finite_cover_of_pointwise_sections {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace Y] [QuasiSeparatedSpace Y]
     (h : ∀ y : Y, ∃ d : LocalSectionData f, y ∈ Set.range d.g) :
-    ∃ (n : ℕ) (Z : Fin n → Scheme.{u}) (g : ∀ i, Z i ⟶ Y),
-      Surjective (Sigma.desc g) ∧
-        (∀ i, IsImmersion (g i)) ∧
+    ∃ (n : ℕ) (Z : Fin n → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Z i ⟶ Y),
+      AlgebraicGeometry.Surjective (Sigma.desc g) ∧
+        (∀ i, AlgebraicGeometry.IsImmersion (g i)) ∧
         (∀ i, FinitePresentation (g i)) ∧
         (∀ i, ∃ s : Z i ⟶ pullback f (g i),
           s ≫ pullback.snd f (g i) = 𝟙 (Z i)) := by
@@ -262,14 +264,14 @@ private theorem finite_cover_of_pointwise_sections {X Y : Scheme.{u}} (f : X ⟶
   have : SpectralSpace Y := ⟨⟩
   choose d hd using h
   have hconstructible (y : Y) : Topology.IsConstructible (Set.range (d y).g) := by
-    have : LocallyOfFinitePresentation (d y).g := (d y).finitePresentation.1
-    have : QuasiCompact (d y).g := (d y).finitePresentation.2.1
-    convert Scheme.Hom.isConstructible_image (d y).g
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (d y).g := (d y).finitePresentation.1
+    have : AlgebraicGeometry.QuasiCompact (d y).g := (d y).finitePresentation.2.1
+    convert AlgebraicGeometry.Scheme.Hom.isConstructible_image (d y).g
       Topology.IsConstructible.univ using 1
     ext z
     simp
   have hopen (y : Y) : @IsOpen Y (constructibleTopology Y) (Set.range (d y).g) :=
-    (hconstructible y).isOpen_constructibleTopology
+    (Topology.IsConstructible.isOpen_constructibleTopology (hconstructible y))
   have hcompact : @IsCompact Y (constructibleTopology Y) Set.univ :=
     @isCompact_univ Y (constructibleTopology Y) (compactSpace_constructibleTopology Y)
   have hcover : (Set.univ : Set Y) ⊆ ⋃ y : Y, Set.range (d y).g :=
@@ -290,19 +292,19 @@ private theorem finite_cover_of_pointwise_sections {X Y : Scheme.{u}} (f : X ⟶
   intro y
   obtain ⟨i, z, hzy⟩ := hpoint y
   refine ⟨Sigma.ι (fun i => (D i).Z) i z, ?_⟩
-  simpa [← Scheme.Hom.comp_apply] using hzy
+  simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply] using hzy
 
 /-- A completely decomposed morphism locally of finite presentation over a
 quasi-compact, quasi-separated base has a finite surjective cover by immersions
 of finite presentation on each of which the morphism admits a section. -/
 @[stacks 0GTL]
 theorem exists_finite_immersion_cover_with_sections
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : IsCompletelyDecomposed f)
-    [LocallyOfFinitePresentation f] [CompactSpace Y] [QuasiSeparatedSpace Y] :
-    ∃ (n : ℕ) (Z : Fin n → Scheme.{u}) (g : ∀ i, Z i ⟶ Y),
-      Surjective (Sigma.desc g) ∧
-        (∀ i, IsImmersion (g i)) ∧
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [CompactSpace Y] [QuasiSeparatedSpace Y] :
+    ∃ (n : ℕ) (Z : Fin n → AlgebraicGeometry.Scheme.{u}) (g : ∀ i, Z i ⟶ Y),
+      AlgebraicGeometry.Surjective (Sigma.desc g) ∧
+        (∀ i, AlgebraicGeometry.IsImmersion (g i)) ∧
         (∀ i, FinitePresentation (g i)) ∧
         (∀ i, ∃ s : Z i ⟶ pullback f (g i),
           s ≫ pullback.snd f (g i) = 𝟙 (Z i)) := by
@@ -311,8 +313,9 @@ theorem exists_finite_immersion_cover_with_sections
   obtain ⟨x, rfl, hx⟩ := hf y
   have := hx
   obtain ⟨C, g, l, hg, hlfp, hqc, hqs, hl, hy⟩ := exists_affine_immersion_lift_at f x
-  exact ⟨⟨Spec C, g, hg, ⟨hlfp, hqc, hqs⟩, l, hl⟩, hy⟩
+  exact ⟨⟨AlgebraicGeometry.Spec C, g, hg, ⟨hlfp, hqc, hqs⟩, l, hl⟩, hy⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

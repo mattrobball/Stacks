@@ -320,7 +320,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.RingedSpace
 
-open Stacks.SheafOfModules StrictlyPerfect
+open Stacks.SheafOfModules _root_.Stacks.StrictlyPerfect
 
 variable (W : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens W.carrier)
   {y : W.carrier} (hy : y ∈ U)
@@ -328,7 +328,7 @@ variable (W : AlgebraicGeometry.RingedSpace.{u, u}) (U : Opens W.carrier)
 /-- **The stalk of the structure sheaf of an open subspace of a ringed space is the stalk of the
 structure sheaf**: `O_{W|U, y} ≅ O_{W, y}` for `y ∈ U`, an isomorphism in `RingCat`, the
 structure sheaf being read as a sheaf of (not necessarily commutative) rings. -/
-def restrictModulesStalkRingIso :
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictModulesStalkRingIso :
     TopCat.Presheaf.stalk (C := RingCat.{u})
         (structureSheafOfRings (W.restrict U.isOpenEmbedding)).obj ⟨y, hy⟩ ≅
       TopCat.Presheaf.stalk (C := RingCat.{u}) (structureSheafOfRings W).obj y :=
@@ -341,11 +341,11 @@ For `y ∈ U`, restricting an `O_W`-module to `U` and taking its stalk at `y` is
 at `y` on `W` and restricting scalars along `restrictModulesStalkRingIso`. The ringed space `W`
 is *not* assumed to be a scheme, which is what rules out the scheme-level restriction functors
 and their stalk comparisons. -/
-def restrictModulesStalkNatIso :
-    restrictModules.{u, u, u} W U ⋙ AlgebraicGeometry.SheafOfModules.stalkFunctor
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.restrictModulesStalkNatIso :
+    restrictModules.{u, u, u} W U ⋙ Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor
         (structureSheafOfRings (W.restrict U.isOpenEmbedding)) ⟨y, hy⟩ ≅
-      AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings W) y ⋙
-        ModuleCat.restrictScalars.{u} (restrictModulesStalkRingIso W U hy).hom.hom :=
+      Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings W) y ⋙
+        ModuleCat.restrictScalars.{u} (Stacks.AlgebraicGeometry.RingedSpace.restrictModulesStalkRingIso W U hy).hom.hom :=
   stalkRestrictNatIso U.isOpenEmbedding (structureSheafOfRings W) ⟨y, hy⟩
 
 end AlgebraicGeometry.RingedSpace

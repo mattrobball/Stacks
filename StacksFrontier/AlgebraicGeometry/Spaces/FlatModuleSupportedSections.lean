@@ -90,13 +90,15 @@ this one, where `IsRegular` means the predicate on a ring element.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -120,7 +122,7 @@ the pullback of `a` is zero: if that germ is a unit this is immediate, and other
 This is the module form of
 `AlgebraicGeometry.Space.germ_eq_zero_of_pow_mul_eq_zero_of_isFlatAt`, whose structure-sheaf
 case is what part (1) of Stacks 0865 uses. -/
-private theorem eq_zero_of_pow_smul_eq_zero_of_flat {V₀ U₀ : Scheme.{u}} [IsAffine U₀]
+private theorem eq_zero_of_pow_smul_eq_zero_of_flat {V₀ U₀ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U₀]
     (h : V₀ ⟶ U₀) {a : Γ(U₀, ⊤)} (ha : IsSMulRegular Γ(U₀, ⊤) a) (y : V₀)
     (M : Type*) [AddCommGroup M] [Module ↥(V₀.presheaf.stalk y) M] (z : M) (n : ℕ)
     (hz : V₀.presheaf.germ ⊤ y trivial (h.appTop a ^ n) • z = 0)
@@ -137,14 +139,14 @@ private theorem eq_zero_of_pow_smul_eq_zero_of_flat {V₀ U₀ : Scheme.{u}} [Is
     set aR : U₀.presheaf.stalk (h.base y) :=
       U₀.presheaf.germ ⊤ (h.base y) trivial a with haR
     have hregR : IsSMulRegular (U₀.presheaf.stalk (h.base y)) aR :=
-      isSMulRegular_germ_of_isAffineOpen U₀ (isAffineOpen_top U₀) ha ⟨h.base y, trivial⟩
+      isSMulRegular_germ_of_isAffineOpen U₀ (AlgebraicGeometry.isAffineOpen_top U₀) ha ⟨h.base y, trivial⟩
     have hnzd : ∀ {R : Type u} [CommRing R] {c : R},
         IsSMulRegular R c → c ∈ nonZeroDivisors R := fun hc =>
       mem_nonZeroDivisors_iff.mpr
         ⟨fun x hx => hc (by simpa [smul_eq_mul] using hx),
           fun x hx => hc (by simpa [smul_eq_mul, mul_comm] using hx)⟩
     have hscalar : V₀.presheaf.germ ⊤ y trivial (h.appTop a) = (h.stalkMap y).hom aR := by
-      rw [haR, Scheme.Hom.germ_stalkMap_apply h ⊤ y trivial a]
+      rw [haR, AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply h ⊤ y trivial a]
       rfl
     have hsmulR : ∀ x : M, aR ^ n • x = (h.stalkMap y).hom (aR ^ n) • x := fun _ => rfl
     have key : aR ^ n • z = aR ^ n • (0 : M) := by
@@ -153,7 +155,7 @@ private theorem eq_zero_of_pow_smul_eq_zero_of_flat {V₀ U₀ : Scheme.{u}} [Is
 
 /-! ### Flatness at a geometric point read on the Zariski stalk of a chart -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flatness over the target at a geometric point is flatness of the Zariski stalk of the
 chart restriction over the local ring of a chart of the target.**  This composes the chart
@@ -161,7 +163,7 @@ criterion of Stacks 05VU with the reading of its condition (1) on the Zariski st
 Stacks 05VP. -/
 private theorem flat_chartZariskiModuleStalk_of_isFlatOverAtGeometricPoint
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    [G.IsQuasicoherentOnSite] {ybar : GeometricPoint B S hS Y.obj}
+    [(SheafOfModules.IsQuasicoherentOnSite G)] {ybar : GeometricPoint B S hS Y.obj}
     (N : SmallEtaleNeighborhood ybar) (W : SmallEtale B S hS X.obj)
     (g : (SmallEtale.toOver B S hS Y.obj).obj N.chart ⟶ (SmallEtale.toOver B S hS X.obj).obj W)
     (hcomm : N.chart.obj.hom ≫ f.hom = yoneda.map g ≫ W.obj.hom)
@@ -210,7 +212,7 @@ file. -/
 theorem hasNoSectionsSupportedIn_preimage_of_isFlatOverAtGeometricPoint
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (D : ClosedSubspaces B S hS X.obj)
     (hD : HasEffectiveCartierEtalePullbacks B S hS X D)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hflat : ∀ ybar : GeometricPoint B S hS Y.obj,
       pointsMap B S hS Y.obj f.hom ybar.image ∈
           Set.range (pointsMap B S hS D.val.toFunctor D.val.ι) →
@@ -237,8 +239,8 @@ theorem hasNoSectionsSupportedIn_preimage_of_isFlatOverAtGeometricPoint
     obtain ⟨T, π, U, p, a, hp, hTaff, hUaff, hareg, hgen, w, hw⟩ :=
       exists_affine_chartPair_isRegular_span_definingIdealAt B S hS f D hD W₀
         (pointsToScheme B S hS ((SmallEtale.toOver B S hS Y.obj).obj W₀) x)
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T.obj.left) := hTaff
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) := hUaff
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.obj.left) := hTaff
     -- the restriction of the section to `T` is annihilated by a power of the generator
     obtain ⟨t₀, ht₀⟩ : ∃ t₀ : G.val.obj (op T), t₀ = G.val.map π.op s := ⟨_, rfl⟩
     have hsT : SectionSupportedIn B S hS Y.obj Y.property
@@ -286,12 +288,12 @@ theorem hasNoSectionsSupportedIn_preimage_of_isFlatOverAtGeometricPoint
         have hmem : chartPoint B S hS Y.obj N ∈ chartPointsMap T ⁻¹'
             Set.range (pointsMap B S hS Dpre.val.toFunctor Dpre.val.ι) := by
           rw [heq]
-          refine (Scheme.mem_zeroLocus_iff _ _ (chartPoint B S hS Y.obj N)).mpr ?_
+          refine (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ (chartPoint B S hS Y.obj N)).mpr ?_
           rintro z hz
           obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton.mp hz
-          rw [Scheme.basicOpen_mul]
+          rw [AlgebraicGeometry.Scheme.basicOpen_mul]
           intro hmemc
-          exact hnotunit ((Scheme.mem_basicOpen (chartScheme T) (U := ⊤) _
+          exact hnotunit ((AlgebraicGeometry.Scheme.mem_basicOpen (chartScheme T) (U := ⊤) _
             (chartPoint B S hS Y.obj N) trivial).mp hmemc.1)
         exact hmem
       have himage : chartPointsMap T (chartPoint B S hS Y.obj N) = ybar.image :=
@@ -343,7 +345,7 @@ theorem hasNoSectionsSupportedIn_preimage_of_isFlatOverAtGeometricPoint
           wW' :=
         (pointsEquivScheme B S hS _).apply_symm_apply _
       rw [hb, Functor.map_comp (SmallEtale.toOver B S hS Y.obj),
-        Functor.map_comp (BigFppfOver.toScheme B S hS), Scheme.Hom.comp_apply, hcompose]
+        Functor.map_comp (BigFppfOver.toScheme B S hS), AlgebraicGeometry.Scheme.Hom.comp_apply, hcompose]
       exact (congrArg (fun v => (BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS Y.obj).map π) v) hwW').trans hw
   have hzero := eq_zero_of_imageInOpen_zeroImages B S hS Y.obj
@@ -414,7 +416,7 @@ because `b` is a blowup, the pullback `pr_X^*F` is quasi-coherent by Stacks 03GA
 applies to the projection `X ×_A A' ⟶ A'`. -/
 theorem supportedSections_exceptionalPreimage_ι_eq_zero_of_isFlatOverAtGeometricPoint
     (f : X ⟶ A) (b : A' ⟶ A) (Z : ClosedSubspaces B S hS A.obj) (hb : IsBlowupAlong B S hS Z b)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hflat : ∀ xbar : GeometricPoint B S hS X.obj,
       pointsMap B S hS X.obj f.hom xbar.image ∈
           Set.range (pointsMap B S hS Z.val.toFunctor Z.val.ι) →
@@ -427,8 +429,8 @@ theorem supportedSections_exceptionalPreimage_ι_eq_zero_of_isFlatOverAtGeometri
   have hD : HasEffectiveCartierEtalePullbacks B S hS A' (preimageClosedSubspace b Z) :=
     hasEffectiveCartierEtalePullbacks_of_isEffectiveCartier B S hS A'
       (preimageClosedSubspace b Z) hb.isPullbackDefined
-  have hQ : ((modulePullback B S hS
-      (strictTransformPullbackToSource B S hS f b)).obj F).IsQuasicoherentOnSite :=
+  have hQ : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS
+      (strictTransformPullbackToSource B S hS f b)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (strictTransformPullbackToSource B S hS f b) F hF
   have hno := hasNoSectionsSupportedIn_preimage_of_isFlatOverAtGeometricPoint B S hS
@@ -444,3 +446,4 @@ end Blowup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -36,6 +36,7 @@ site, and the triangle relating them commutes by `rfl`.
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,7 +46,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -74,14 +75,14 @@ theorem uliftUnitHomEquiv_pushforward_map
     (Z : SheafOfModules.{u + 1} ((structureSheaf S).over B))
     (φ : SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
       (SheafOfModules.unit ((structureSheaf S).over B)) ⟶ Z) :
-    SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
+    Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
         (Over.mkIdTerminal
           (X := (⊤ : (Over.mk (𝟙 B) : Over B).left.obj.thickening.target.scheme.Opens)))
         ((SheafOfModules.pushforward.{u + 1}
           (ambientOverStructureHom B (Over.mk (𝟙 B)))).obj Z)
         ((SheafOfModules.pushforward.{u + 1}
           (ambientOverStructureHom B (Over.mk (𝟙 B)))).map φ) =
-      SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+      Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
         (isTerminal_ambientOverFunctorObjTop B) Z φ :=
   rfl
 
@@ -98,14 +99,14 @@ theorem bijective_pushforward_map_uliftUnit
           (ambientOverStructureHom B (Over.mk (𝟙 B)))).map φ) := by
   have hcomp : (fun φ : SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
         (SheafOfModules.unit ((structureSheaf S).over B)) ⟶ Z ↦
-      SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
+      Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
         (Over.mkIdTerminal
           (X := (⊤ : (Over.mk (𝟙 B) : Over B).left.obj.thickening.target.scheme.Opens)))
         ((SheafOfModules.pushforward.{u + 1}
           (ambientOverStructureHom B (Over.mk (𝟙 B)))).obj Z)
         ((SheafOfModules.pushforward.{u + 1}
           (ambientOverStructureHom B (Over.mk (𝟙 B)))).map φ)) =
-      fun φ ↦ SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+      fun φ ↦ Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
         (isTerminal_ambientOverFunctorObjTop B) Z φ :=
     funext fun φ ↦ uliftUnitHomEquiv_pushforward_map B Z φ
   have hright : Function.Bijective
@@ -115,18 +116,18 @@ theorem bijective_pushforward_map_uliftUnit
                 (Over.mk (𝟙 B) : Over B).left.obj).over ⊤)) ⟶
           (SheafOfModules.pushforward.{u + 1}
             (ambientOverStructureHom B (Over.mk (𝟙 B)))).obj Z ↦
-        SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
+        Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1}
           (Over.mkIdTerminal
             (X := (⊤ : (Over.mk (𝟙 B) : Over B).left.obj.thickening.target.scheme.Opens)))
           ((SheafOfModules.pushforward.{u + 1}
             (ambientOverStructureHom B (Over.mk (𝟙 B)))).obj Z) ψ) :=
-    (SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1} _ _).bijective
+    (Root.SheafOfModules.uliftUnitHomEquiv.{u, u, u, u + 1} _ _).bijective
   have hleft : Function.Bijective
       (fun φ : SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
           (SheafOfModules.unit ((structureSheaf S).over B)) ⟶ Z ↦
-        SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+        Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
           (isTerminal_ambientOverFunctorObjTop B) Z φ) :=
-    (SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
+    (Root.SheafOfModules.uliftUnitHomEquiv.{u + 1, u, u, u + 1}
       (isTerminal_ambientOverFunctorObjTop B) Z).bijective
   rw [← hcomp] at hleft
   exact (hright.of_comp_iff' _).1 hleft
@@ -138,3 +139,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

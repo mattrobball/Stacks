@@ -42,6 +42,7 @@ than something recovered from the morphism.
 affine scheme, base change, tensor product, pushout, global sections
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -50,6 +51,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The global sections of an affine base change form a pushout square.** For a cartesian
 square whose bottom edge is `Spec` of a ring map `t : R ⟶ T` and whose right edge is `Spec` of a
@@ -57,17 +59,17 @@ ring map `α : R ⟶ Γ(X, ⊤)` read through the canonical isomorphism of the a
 the spectrum of its global functions, the square of rings formed by `α`, `t` and the two maps on
 global functions is cocartesian. -/
 @[sga "3 V 4.1" "more general"]
-theorem isPushout_appTop_of_isPullback_specMap {R T : CommRingCat.{u}} {X P : Scheme.{u}}
-    [IsAffine X] (α : R ⟶ Γ(X, ⊤)) (t : R ⟶ T) {b : P ⟶ X} {c : P ⟶ Spec T}
-    (h : IsPullback b c (X.isoSpec.hom ≫ Spec.map α) (Spec.map t)) :
-    IsPushout α t b.appTop ((Scheme.ΓSpecIso T).inv ≫ c.appTop) := by
-  have hspec : ∀ {R' S' : CommRingCat.{u}} (φ : R' ⟶ S'), (Spec.map φ).appTop =
-      (Scheme.ΓSpecIso R').hom ≫ φ ≫ (Scheme.ΓSpecIso S').inv := fun φ ↦ by
-    simp [Scheme.ΓSpecIso_inv_naturality]
-  refine (isPushout_appTop_of_isPullback h).of_iso (Scheme.ΓSpecIso R) (Iso.refl Γ(X, ⊤))
-    (Scheme.ΓSpecIso T) (Iso.refl Γ(P, ⊤)) ?_ ?_ ?_ ?_
-  · rw [Iso.refl_hom, Category.comp_id, Scheme.Hom.comp_appTop, hspec α, Scheme.isoSpec_hom,
-      Scheme.toSpecΓ_appTop]
+theorem isPushout_appTop_of_isPullback_specMap {R T : CommRingCat.{u}} {X P : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (α : R ⟶ Γ(X, ⊤)) (t : R ⟶ T) {b : P ⟶ X} {c : P ⟶ AlgebraicGeometry.Spec T}
+    (h : IsPullback b c (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map α) (AlgebraicGeometry.Spec.map t)) :
+    IsPushout α t b.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso T).inv ≫ c.appTop) := by
+  have hspec : ∀ {R' S' : CommRingCat.{u}} (φ : R' ⟶ S'), (AlgebraicGeometry.Spec.map φ).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso R').hom ≫ φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso S').inv := fun φ ↦ by
+    simp [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
+  refine (AlgebraicGeometry.isPushout_appTop_of_isPullback h).of_iso (AlgebraicGeometry.Scheme.ΓSpecIso R) (Iso.refl Γ(X, ⊤))
+    (AlgebraicGeometry.Scheme.ΓSpecIso T) (Iso.refl Γ(P, ⊤)) ?_ ?_ ?_ ?_
+  · rw [Iso.refl_hom, Category.comp_id, AlgebraicGeometry.Scheme.Hom.comp_appTop, hspec α, AlgebraicGeometry.Scheme.isoSpec_hom,
+      AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     simp
   · rw [hspec t]
     simp
@@ -76,10 +78,10 @@ theorem isPushout_appTop_of_isPullback_specMap {R T : CommRingCat.{u}} {X P : Sc
 
 section Tensor
 
-variable {R T : Type u} [CommRing R] [CommRing T] [Algebra R T] {X P : Scheme.{u}} [IsAffine X]
-  [Algebra R Γ(X, ⊤)] {b : P ⟶ X} {c : P ⟶ Spec (CommRingCat.of T)}
-  (h : IsPullback b c (X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, ⊤))))
-    (Spec.map (CommRingCat.ofHom (algebraMap R T))))
+variable {R T : Type u} [CommRing R] [CommRing T] [Algebra R T] {X P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+  [Algebra R Γ(X, ⊤)] {b : P ⟶ X} {c : P ⟶ AlgebraicGeometry.Spec (CommRingCat.of T)}
+  (h : IsPullback b c (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, ⊤))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T))))
 
 /-- **The identification of `Γ(X, ⊤) ⊗[R] T` with the global sections of the base change.** -/
 noncomputable def tensorAppTopIso : CommRingCat.of (Γ(X, ⊤) ⊗[R] T) ≅ Γ(P, ⊤) :=
@@ -100,7 +102,7 @@ theorem tensorAppTopIso_includeRight :
     CommRingCat.ofHom
         (Algebra.TensorProduct.includeRight.toRingHom : T →+* Γ(X, ⊤) ⊗[R] T) ≫
       (tensorAppTopIso h).hom =
-      (Scheme.ΓSpecIso (CommRingCat.of T)).inv ≫ c.appTop :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of T)).inv ≫ c.appTop :=
   IsPushout.inr_isoIsPushout_hom _ _ _ _
 
 end Tensor
@@ -108,3 +110,4 @@ end Tensor
 end AlgebraicGeometry
 
 end
+end Stacks

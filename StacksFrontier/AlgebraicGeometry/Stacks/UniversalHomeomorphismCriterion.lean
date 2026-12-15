@@ -39,15 +39,17 @@ The relative side is written out in the unrolled form of Tag 04XB, as
 * [Stacks Project, Tag 0CI7](https://stacks.math.columbia.edu/tag/0CI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CI6.** A 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` representable by
 algebraic spaces is a universal homeomorphism in the relative sense of Tag 04XB — every algebraic
@@ -63,9 +65,9 @@ theorem representable_universalHomeomorphism_iff
         (T : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hT : IsAlgebraicSpace B U.left.obj U.left.property T),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
-            (CatFiberedInGroupoids.homFunctor f.hom))
-          (presheafOfCategories (T ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom))
+          (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) →
         Space.UniversalHomeomorphism B S hS
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -83,3 +85,4 @@ theorem representable_universalHomeomorphism_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

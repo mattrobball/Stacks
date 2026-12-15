@@ -76,7 +76,7 @@ def HasEnoughObjects (S : QuasiCompactObjectsSituation C) : Prop :=
 /-- Condition (2): every object of the distinguished collection is quasi-compact. This is
 condition (2) of Stacks 0937 read for the site of all families generating a covering sieve. -/
 def ObjectsAreQuasiCompact (S : QuasiCompactObjectsSituation C) : Prop :=
-  ∀ U : C, U ∈ S.objects → S.topology.IsQuasiCompactObject U
+  ∀ U : C, U ∈ S.objects → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject S.topology U)
 
 /-- Condition (3): for a covering family of a distinguished object whose members are
 distinguished, every pairwise fibre product exists and is quasi-compact.
@@ -93,7 +93,7 @@ def CoverPullbacksAreQuasiCompact (S : QuasiCompactObjectsSituation C) : Prop :=
       ∀ i j,
         HasPullback (𝒰.f i) (𝒰.f j) ∧
           ∀ [HasPullback (𝒰.f i) (𝒰.f j)],
-            S.topology.IsQuasiCompactObject (pullback (𝒰.f i) (𝒰.f j))
+            (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject S.topology (pullback (𝒰.f i) (𝒰.f j)))
 
 end QuasiCompactObjectsSituation
 

@@ -39,9 +39,10 @@ predicate and the composition theorem.
 * [Stacks Project, Tag 0803](https://stacks.math.columbia.edu/tag/0803)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,3 +72,4 @@ theorem secondCentreFactorization : Stacks.Blowup.SecondCentreFactorization.{u} 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -79,7 +79,7 @@ namespace CommRingCat
 
 /-- In a pushout square of commutative rings whose left vertical map is surjective, the kernel
 of the right vertical map is the extension of the kernel of the left one. -/
-theorem ker_eq_map_of_isPushout_of_surjective
+theorem _root_.Stacks.CommRingCat.ker_eq_map_of_isPushout_of_surjective
     {A B C D : CommRingCat} (f : A ⟶ B) (g : A ⟶ C) (h : B ⟶ D) (k : C ⟶ D)
     (hp : IsPushout f g h k) (hg : Function.Surjective g.hom) :
     RingHom.ker h.hom = (RingHom.ker g.hom).map f.hom := by

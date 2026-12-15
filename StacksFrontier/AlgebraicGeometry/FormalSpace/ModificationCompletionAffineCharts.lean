@@ -38,17 +38,19 @@ glues the solutions.
 * [Stacks Project, Tag 0GI3](https://stacks.math.columbia.edu/tag/0GI3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -113,7 +115,7 @@ theorem completionMap_pullback_snd_comp_eq {X' X W G : (BigFppfOver B S hS)ᵒ�
     (q : G ⟶ X) :
     completionMap B S hS (pullback.snd f q) (pointsMap B S hS G q ⁻¹' T) ≫
         completionMap B S hS q T ≫ ŵ =
-      (completionSubfunctor B S hS (pullback f q)
+      (completionSubfunctor B S hS (Limits.pullback f q)
         (pointsMap B S hS _ (pullback.snd f q) ⁻¹' (pointsMap B S hS G q ⁻¹' T))).ι ≫
         Functor.whiskerRight (pullback.fst f q ≫ w') uliftFunctor.{u + 1} := by
   have ha : pointsMap B S hS _ (pullback.fst f q) ''
@@ -153,14 +155,14 @@ theorem exists_morToModificationCompletion_eq_of_affine_charts
     {X' X W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hX' : IsAlgebraicSpace B S hS X')
     (hW : IsAlgebraicSpace B S hS W)
-    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hXnoeth : HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     {T : Set (points B S hS X)} (hT : IsClosed T)
     (f : X' ⟶ X) (hfproper : IsProper B S hS f)
     (hfU : IsIso (pullback.snd f (openSubspaceOfPoints B S hS X Tᶜ).ι))
-    (hlocal : ∀ (V W₀ : BigFppfOver B S hS) (O : S.Opens), IsAffineOpen O →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      IsNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) →
+    (hlocal : ∀ (V W₀ : BigFppfOver B S hS) (O : S.Opens), AlgebraicGeometry.IsAffineOpen O →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) →
       Set.range (B.inclusion.map V.hom).base ⊆ (O : Set S) →
       Set.range (B.inclusion.map W₀.hom).base ⊆ (O : Set S) →
       ∀ {X'₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B S hS X'₁ →
@@ -182,18 +184,18 @@ theorem exists_morToModificationCompletion_eq_of_affine_charts
         Functor.whiskerRight w' uliftFunctor.{u + 1})
     {Va : BigFppfOver B S hS} (p : yoneda.obj Va ⟶ X)
     (hpsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hpet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hcharts : ∀ v : points B S hS (yoneda.obj Va), pointsMap B S hS _ p v ∈ T →
-      ∃ (P : BigFppfOver B S hS) (r : P ⟶ Va), Etale ((BigFppfOver.toScheme B S hS).map r) ∧
+      ∃ (P : BigFppfOver B S hS) (r : P ⟶ Va), AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) ∧
         pointsToScheme B S hS Va v ∈ Set.range ((BigFppfOver.toScheme B S hS).map r).base ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
-        IsNoetherian ((BigFppfOver.toScheme B S hS).obj P) ∧
-        ∃ (W₀ : BigFppfOver B S hS) (O : S.Opens), IsAffineOpen O ∧
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) ∧
+        AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj P) ∧
+        ∃ (W₀ : BigFppfOver B S hS) (O : S.Opens), AlgebraicGeometry.IsAffineOpen O ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀) ∧
           Set.range (B.inclusion.map P.hom).base ⊆ (O : Set S) ∧
           Set.range (B.inclusion.map W₀.hom).base ⊆ (O : Set S) ∧
           ∃ (π : yoneda.obj W₀ ⟶ W)
@@ -208,7 +210,7 @@ theorem exists_morToModificationCompletion_eq_of_affine_charts
   obtain ⟨P, r, hr, hrange, hPaff, hPnoeth, W₀, O, hO, hW₀aff, hPO, hW₀O, π, ŵ₀, hŵ₀⟩ :=
     hcharts v hv
   refine ⟨P, r, hr, hrange, ?_⟩
-  have hPB : IsAlgebraicSpace B S hS (pullback f (yoneda.map r ≫ p)) :=
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback f (yoneda.map r ≫ p)) :=
     isAlgebraicSpace_pullback B S hS f _ hX' (isAlgebraicSpace_yoneda B S hS P) hX
   have hproper : IsProper B S hS (pullback.snd f (yoneda.map r ≫ p)) := by
     have h := isProper_comp B S hS hPB
@@ -233,3 +235,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

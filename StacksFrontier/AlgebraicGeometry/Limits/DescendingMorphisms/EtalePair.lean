@@ -60,17 +60,19 @@ the quasi-compact, quasi-separated stages that tags 01ZM and 07RP ask for.
 * [Stacks Project, Tag 0GDX](https://stacks.math.columbia.edu/tag/0GDX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism into the base change of `X` along `p` is determined by its composite with the
 first pullback projection. -/
-lemma overPullback_hom_ext_left_fst {S T : Scheme.{u}} (p : T ⟶ S) {A : Over T} {X : Over S}
+lemma overPullback_hom_ext_left_fst {S T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ S) {A : Over T} {X : Over S}
     {m n : A ⟶ (Over.pullback p).obj X}
     (h : m.left ≫ pullback.fst X.hom p = n.left ≫ pullback.fst X.hom p) : m = n := by
   apply Over.OverMorphism.ext
@@ -82,7 +84,7 @@ lemma overPullback_hom_ext_left_fst {S T : Scheme.{u}} (p : T ⟶ S) {A : Over T
 
 /-- The composite of the base change of a morphism into a base change with the comparison
 isomorphism, read through the first pullback projections. -/
-lemma left_fst_overPullback_map_compIso {S T T' : Scheme.{u}} (p : S ⟶ T) (q : T' ⟶ S)
+lemma left_fst_overPullback_map_compIso {S T T' : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ T) (q : T' ⟶ S)
     (r : T' ⟶ T) (hqr : q ≫ p = r) (V : Over S) (X : Over T)
     (m : V ⟶ (Over.pullback p).obj X) :
     ((Over.pullback q).map m ≫ (overPullbackCompIso p q r hqr X).hom).left ≫
@@ -93,7 +95,7 @@ lemma left_fst_overPullback_map_compIso {S T T' : Scheme.{u}} (p : S ⟶ T) (q :
 
 /-- The comparison isomorphisms between iterated and direct base change satisfy a cocycle
 identity for three composable morphisms of bases. -/
-lemma overPullbackCompIso_comp {S₁ S₂ S₃ S₄ : Scheme.{u}} (p : S₂ ⟶ S₁) (q : S₃ ⟶ S₂)
+lemma overPullbackCompIso_comp {S₁ S₂ S₃ S₄ : AlgebraicGeometry.Scheme.{u}} (p : S₂ ⟶ S₁) (q : S₃ ⟶ S₂)
     (r : S₄ ⟶ S₃) (pq : S₃ ⟶ S₁) (hpq : q ≫ p = pq) (qr : S₄ ⟶ S₂) (hqr : r ≫ q = qr)
     (pqr : S₄ ⟶ S₁) (hpqr : r ≫ pq = pqr) (hqrp : qr ≫ p = pqr) (X : Over S₁) :
     (Over.pullback r).map (overPullbackCompIso p q pq hpq X).hom ≫
@@ -108,19 +110,19 @@ lemma overPullbackCompIso_comp {S₁ S₂ S₃ S₄ : Scheme.{u}} (p : S₂ ⟶ 
 
 /-- A morphism between two objects of finite presentation over a common base is locally of finite
 presentation. -/
-lemma locallyOfFinitePresentation_left_of_over {S : Scheme.{u}} {V W : Over S} (f : V ⟶ W)
+lemma locallyOfFinitePresentation_left_of_over {S : AlgebraicGeometry.Scheme.{u}} {V W : Over S} (f : V ⟶ W)
     (hV : FinitePresentation V.hom) (hW : FinitePresentation W.hom) :
-    LocallyOfFinitePresentation f.left := by
-  have : LocallyOfFinitePresentation V.hom := hV.1
-  have : LocallyOfFinitePresentation W.hom := hW.1
-  have : LocallyOfFiniteType W.hom := inferInstance
-  have : LocallyOfFinitePresentation (f.left ≫ W.hom) := by rw [Over.w]; infer_instance
+    AlgebraicGeometry.LocallyOfFinitePresentation f.left := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation V.hom := hV.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation W.hom := hW.1
+  have : AlgebraicGeometry.LocallyOfFiniteType W.hom := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f.left ≫ W.hom) := by rw [Over.w]; infer_instance
   exact locallyOfFinitePresentation_of_comp f.left W.hom
 
 /-- The descent datum for one morphism, transported along a further transition morphism: if `m`
 over the stage `j` recovers `t` over the limit, then its base change to the stage `j'` recovers
 `t` as well. -/
-lemma descent_compat_step {I : Type u} [SmallCategory I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+lemma descent_compat_step {I : Type u} [SmallCategory I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     {i₀ j j' : I} (e : j ⟶ i₀) (w : j' ⟶ j) (X₀ : Over (D.obj i₀)) (V : Over (D.obj j))
     (A : Over c.pt) (t : A ⟶ (Over.pullback (c.π.app i₀)).obj X₀)
     (ε : A ≅ (Over.pullback (c.π.app j)).obj V)
@@ -149,7 +151,7 @@ lemma descent_compat_step {I : Type u} [SmallCategory I] (D : I ⥤ Scheme.{u}) 
 scheme of finite presentation over a stage `i₀` reachable from `j`, descends to a morphism over
 some later stage, compatibly with the model. -/
 lemma exists_descent_compat {I : Type u} [SmallCategory I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
     {i₀ j : I} (e : j ⟶ i₀) (X₀ : Over (D.obj i₀)) (hX₀ : FinitePresentation X₀.hom)
     (V : Over (D.obj j)) (hV : FinitePresentation V.hom)
     (A : Over c.pt) (ε : A ≅ (Over.pullback (c.π.app j)).obj V)
@@ -160,7 +162,7 @@ lemma exists_descent_compat {I : Type u} [SmallCategory I] [IsCofiltered I]
         (Over.pullback (c.π.app j')).map m ≫
           (overPullbackCompIso (D.map (w ≫ e)) (c.π.app j') (c.π.app i₀)
             (c.w (w ≫ e)) X₀).hom = t := by
-  have : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f) := fun _ => inferInstance
+  have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) := fun _ => inferInstance
   have : ∀ i : I, CompactSpace (D.obj i) := fun _ => inferInstance
   have : ∀ i : I, QuasiSeparatedSpace (D.obj i) := fun _ => inferInstance
   have hXj : FinitePresentation ((Over.pullback (D.map e)).obj X₀).hom :=
@@ -190,12 +192,12 @@ lemma exists_descent_compat {I : Type u} [SmallCategory I] [IsCofiltered I]
 
 /-- The underlying morphism of schemes of an isomorphism in an over category is an
 isomorphism. -/
-lemma isIso_left_of_over_iso {S : Scheme.{u}} {V W : Over S} (e : V ≅ W) : IsIso e.hom.left :=
+lemma isIso_left_of_over_iso {S : AlgebraicGeometry.Scheme.{u}} {V W : Over S} (e : V ≅ W) : IsIso e.hom.left :=
   inferInstanceAs (IsIso ((Over.forget S).map e.hom))
 
 /-- The compatibility of a descent datum with the morphism over the limit, read through the first
 pullback projections. -/
-lemma descent_compat_left_fst {I : Type u} [SmallCategory I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+lemma descent_compat_left_fst {I : Type u} [SmallCategory I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
     {i₀ j : I} (e : j ⟶ i₀) (X₀ : Over (D.obj i₀)) (V : Over (D.obj j)) (A : Over c.pt)
     (ε : A ≅ (Over.pullback (c.π.app j)).obj V)
     (m : V ⟶ (Over.pullback (D.map e)).obj X₀)
@@ -210,7 +212,7 @@ lemma descent_compat_left_fst {I : Type u} [SmallCategory I] (D : I ⥤ Scheme.{
 
 /-- A model of a scheme over the base of a base change is compatible with the structure
 morphisms. -/
-lemma descent_compat_base {S T : Scheme.{u}} (p : T ⟶ S) (V : Over S) (A : Over T)
+lemma descent_compat_base {S T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ S) (V : Over S) (A : Over T)
     (ε : A ≅ (Over.pullback p).obj V) :
     (ε.hom.left ≫ pullback.fst V.hom p) ≫ V.hom = A.hom ≫ p := by
   have hw := Over.w ε.hom
@@ -220,11 +222,11 @@ lemma descent_compat_base {S T : Scheme.{u}} (p : T ⟶ S) (V : Over S) (A : Ove
 /-- A scheme of finite presentation over the limit is the base change of a scheme of finite
 presentation over a stage lying below a prescribed stage. -/
 lemma exists_model_over_stage {I : Type u} [SmallCategory I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
     (i₀ : I) (U : Over c.pt) (hU : FinitePresentation U.hom) :
     ∃ (j : I) (_ : j ⟶ i₀) (V : Over (D.obj j)), FinitePresentation V.hom ∧
       Nonempty (U ≅ (Over.pullback (c.π.app j)).obj V) := by
-  have : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f) := fun _ => inferInstance
+  have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) := fun _ => inferInstance
   have : ∀ i : I, CompactSpace (D.obj i) := fun _ => inferInstance
   have : ∀ i : I, QuasiSeparatedSpace (D.obj i) := fun _ => inferInstance
   obtain ⟨j₁, V₁, hV₁, ⟨eU⟩⟩ :=
@@ -240,7 +242,7 @@ lemma exists_model_over_stage {I : Type u} [SmallCategory I] [IsCofiltered I]
 two schemes of finite presentation over a stage, descend to one common later stage together with
 one model of their source. -/
 lemma exists_descent_compat_pair {I : Type u} [SmallCategory I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
     (i₀ : I) (X₀ Y₀ : Over (D.obj i₀)) (hX₀ : FinitePresentation X₀.hom)
     (hY₀ : FinitePresentation Y₀.hom)
     (U : Over c.pt) (hU : FinitePresentation U.hom)
@@ -277,27 +279,27 @@ changes of two schemes of finite presentation over a stage, is the base change o
 morphisms over some later stage. -/
 theorem exists_stage_etale_pair
     {I : Type u} [SmallCategory I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, IsAffine (D.obj i)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)]
     (i₀ : I) (X₀ Y₀ : Over (D.obj i₀))
     (hX₀ : FinitePresentation X₀.hom) (hY₀ : FinitePresentation Y₀.hom)
     (U : Over c.pt) (hU : FinitePresentation U.hom)
     (a : U ⟶ (Over.pullback (c.π.app i₀)).obj X₀)
     (b : U ⟶ (Over.pullback (c.π.app i₀)).obj Y₀)
-    (ha : Etale a.left) (hb : Etale b.left) :
+    (ha : AlgebraicGeometry.Etale a.left) (hb : AlgebraicGeometry.Etale b.left) :
     ∃ (j : I) (e : j ⟶ i₀) (U' : Over (D.obj j))
       (a' : U' ⟶ (Over.pullback (D.map e)).obj X₀)
       (b' : U' ⟶ (Over.pullback (D.map e)).obj Y₀),
-      Etale a'.left ∧ Etale b'.left ∧
+      AlgebraicGeometry.Etale a'.left ∧ AlgebraicGeometry.Etale b'.left ∧
       ∃ ψ : U.left ⟶ U'.left,
         ψ ≫ a'.left ≫ pullback.fst X₀.hom (D.map e) =
           a.left ≫ pullback.fst X₀.hom (c.π.app i₀) ∧
         ψ ≫ b'.left ≫ pullback.fst Y₀.hom (D.map e) =
           b.left ≫ pullback.fst Y₀.hom (c.π.app i₀) ∧
         ψ ≫ U'.hom = U.hom ≫ c.π.app j := by
-  have : ∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f) := fun _ => inferInstance
+  have : ∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f) := fun _ => inferInstance
   have : ∀ i : I, CompactSpace (D.obj i) := fun _ => inferInstance
   have : ∀ i : I, QuasiSeparatedSpace (D.obj i) := fun _ => inferInstance
-  have : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨j₄, e₄, V₄, hV₄, ε₄, ma, mb, hma, hmb⟩ :=
     exists_descent_compat_pair D c hc i₀ X₀ Y₀ hX₀ hY₀ U hU a b
@@ -308,8 +310,8 @@ theorem exists_stage_etale_pair
         (m : V₄ ⟶ (Over.pullback (D.map e₄)).obj Z₀),
       ε₄.hom ≫ (Over.pullback (c.π.app j₄)).map m ≫
         (overPullbackCompIso (D.map e₄) (c.π.app j₄) (c.π.app i₀) (c.w e₄) Z₀).hom = z →
-      Etale z.left → ∃ p : Over j₄, ∀ {k : I} (g : k ⟶ j₄) (f : k ⟶ p.left), f ≫ p.hom = g →
-        Etale (((Over.pullback (D.map g)).map m ≫ (overPullbackCompIso (D.map e₄) (D.map g)
+      AlgebraicGeometry.Etale z.left → ∃ p : Over j₄, ∀ {k : I} (g : k ⟶ j₄) (f : k ⟶ p.left), f ≫ p.hom = g →
+        AlgebraicGeometry.Etale (((Over.pullback (D.map g)).map m ≫ (overPullbackCompIso (D.map e₄) (D.map g)
           (D.map (g ≫ e₄)) (D.map_comp g e₄).symm Z₀).hom).left) := by
     intro Z₀ hZ₀ z m hm hz
     have hZe : FinitePresentation ((Over.pullback (D.map e₄)).obj Z₀).hom :=
@@ -317,30 +319,30 @@ theorem exists_stage_etale_pair
     have : IsIso ε₄.hom.left := isIso_left_of_over_iso ε₄
     have : IsIso (overPullbackCompIso (D.map e₄) (c.π.app j₄) (c.π.app i₀) (c.w e₄) Z₀).hom.left :=
       isIso_left_of_over_iso _
-    have hELim : Etale ((Over.pullback (c.π.app j₄)).map m).left := by
+    have hELim : AlgebraicGeometry.Etale ((Over.pullback (c.π.app j₄)).map m).left := by
       rw [← hm, Over.comp_left, Over.comp_left] at hz
-      exact (MorphismProperty.cancel_right_of_respectsIso (P := @Etale) _ _).mp
-        ((MorphismProperty.cancel_left_of_respectsIso (P := @Etale) _ _).mp hz)
-    have : QuasiCompact V₄.hom := hV₄.2.1
-    have : QuasiSeparated V₄.hom := hV₄.2.2
-    have : CompactSpace V₄.left := QuasiCompact.compactSpace_of_compactSpace V₄.hom
-    have : QuasiSeparatedSpace V₄.left := quasiSeparatedSpace_of_quasiSeparated V₄.hom
-    have : QuasiCompact ((Over.pullback (D.map e₄)).obj Z₀).hom := hZe.2.1
-    have : QuasiSeparated ((Over.pullback (D.map e₄)).obj Z₀).hom := hZe.2.2
+      exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.Etale) _ _).mp
+        ((MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Etale) _ _).mp hz)
+    have : AlgebraicGeometry.QuasiCompact V₄.hom := hV₄.2.1
+    have : AlgebraicGeometry.QuasiSeparated V₄.hom := hV₄.2.2
+    have : CompactSpace V₄.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace V₄.hom
+    have : QuasiSeparatedSpace V₄.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated V₄.hom
+    have : AlgebraicGeometry.QuasiCompact ((Over.pullback (D.map e₄)).obj Z₀).hom := hZe.2.1
+    have : AlgebraicGeometry.QuasiSeparated ((Over.pullback (D.map e₄)).obj Z₀).hom := hZe.2.2
     have : CompactSpace ((Over.pullback (D.map e₄)).obj Z₀).left :=
-      QuasiCompact.compactSpace_of_compactSpace ((Over.pullback (D.map e₄)).obj Z₀).hom
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((Over.pullback (D.map e₄)).obj Z₀).hom
     have : QuasiSeparatedSpace ((Over.pullback (D.map e₄)).obj Z₀).left :=
-      quasiSeparatedSpace_of_quasiSeparated ((Over.pullback (D.map e₄)).obj Z₀).hom
-    have : LocallyOfFinitePresentation m.left := locallyOfFinitePresentation_left_of_over m hV₄ hZe
+      AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((Over.pullback (D.map e₄)).obj Z₀).hom
+    have : AlgebraicGeometry.LocallyOfFinitePresentation m.left := locallyOfFinitePresentation_left_of_over m hV₄ hZe
     obtain ⟨p, hp⟩ := exists_etale_pullback_of_isLimit D c hc j₄ V₄
       ((Over.pullback (D.map e₄)).obj Z₀) m
     refine ⟨p, fun g f hfg => ?_⟩
-    have h := overPullback_map_comp (@Etale) (D.map p.hom) (D.map f) m hp
+    have h := overPullback_map_comp (@AlgebraicGeometry.Etale) (D.map p.hom) (D.map f) m hp
     rw [← D.map_comp, hfg] at h
     have : IsIso (overPullbackCompIso (D.map e₄) (D.map g) (D.map (g ≫ e₄))
         (D.map_comp g e₄).symm Z₀).hom.left := isIso_left_of_over_iso _
     rw [Over.comp_left]
-    exact (MorphismProperty.cancel_right_of_respectsIso (P := @Etale) _ _).2 h
+    exact (MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.Etale) _ _).2 h
   obtain ⟨p₁, hp₁⟩ := key X₀ hX₀ a ma hma ha
   obtain ⟨p₂, hp₂⟩ := key Y₀ hY₀ b mb hmb hb
   obtain ⟨n, n₁, n₂, hn⟩ := IsCofiltered.cospan p₁.hom p₂.hom
@@ -364,3 +366,4 @@ theorem exists_stage_etale_pair
 end AlgebraicGeometry
 
 end
+end Stacks

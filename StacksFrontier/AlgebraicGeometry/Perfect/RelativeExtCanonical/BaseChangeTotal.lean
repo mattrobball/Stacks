@@ -36,7 +36,7 @@ open Stacks.Cohomology.RelativeExt
 
 attribute [local instance] hasSheafifyOpensSpace wEqualsLocallyBijectiveOpensSpace
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} [IsNoetherian S] [LocallyOfFiniteType f]
+variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
   {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g)
   {E : DStd X} {G : CochainComplex (TModules X.toRingedSpace) ℤ}
   {hG : Stacks.Cohomology.PerfectPushforward.FlatProperSupportComplex f G}
@@ -47,7 +47,7 @@ include hG in
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The terms of `𝒢` are quasi-coherent. -/
 theorem isQuasicoherent_G_X (i : ℤ) : (G.X i).IsQuasicoherent := by
-  have : (G.X i).IsCoherent := hG.isCoherent i
+  have : (Root.SheafOfModules.IsCoherent (G.X i)) := hG.isCoherent i
   exact isQuasicoherent_of_isCoherent _
 
 variable (hG) in
@@ -114,7 +114,7 @@ def restrictPhiIso :
 /-- **The base-changed identification on `X'`**: `Hom(Lg^*L, N) ≃ Hom(L(g')^*E, Φ'(N))`,
 naturally in `N ∈ D^+_{QCoh}(𝒪_{S'})`. -/
 def baseChangeHomEquiv :
-    ShiftedHom.NaturalHomEquiv (𝟭 (DStd S'))
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 (DStd S'))
       (pullbackTensorDerivedFunctor (isBoundedFlatOver_total_pullback hsq hG))
       ((stdPullback g.toLRSHom.toShHom).obj W.L) ((stdPullback g'.toLRSHom.toShHom).obj E)
       (plusQCohDerived S') :=
@@ -122,8 +122,8 @@ def baseChangeHomEquiv :
       (exists_isRepresentingUnit_baseChange_witness hsq W).choose
       (fun N hN ↦ (exists_isRepresentingUnit_baseChange_witness hsq W).choose_spec N hN.1
         hN.2.choose hN.2.choose_spec)).trans
-    ((ShiftedHom.NaturalHomEquiv.ofIso (restrictPhiIso hsq W)).trans
-      ((ShiftedHom.NaturalHomEquiv.ofIsoSource (restrictPullbackIso W)).trans
+    ((CategoryTheory.ShiftedHom.NaturalHomEquiv.ofIso (restrictPhiIso hsq W)).trans
+      ((CategoryTheory.ShiftedHom.NaturalHomEquiv.ofIsoSource (restrictPullbackIso W)).trans
         (naturalHomEquivOfBijectiveMap _ _ (plusQCohDerived S') _
           (fun N _ ↦ bijective_restrict_total hsq W N))))
 

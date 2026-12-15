@@ -53,20 +53,20 @@ theorem isSystemColimit_sections_of_isSystemColimit
     {G : Iᵒᵖ → Sheaf X.smallEtaleTopology Ab.{u + 1}} {T : ∀ {i j : Iᵒᵖ}, (i ⟶ j) → (G j ⟶ G i)}
     (hT : ∀ {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k), T (a ≫ b) = T b ≫ T a)
     {𝓕 : Sheaf X.smallEtaleTopology Ab.{u + 1}} {ι : ∀ i, G i ⟶ 𝓕}
-    (hι : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ι i = ι j) (h : IsSystemColimit G T 𝓕 ι)
+    (hι : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), T a ≫ ι i = ι j) (h : CategoryTheory.Limits.IsSystemColimit G T 𝓕 ι)
     (V : X.Etale) (hV : V ∈ qcqsEtaleObjects X) :
-    IsSystemColimit
+    CategoryTheory.Limits.IsSystemColimit
       (fun i => ((sheafSections X.smallEtaleTopology Ab.{u + 1}).obj (op V)).obj (G i))
       (fun a => ((sheafSections X.smallEtaleTopology Ab.{u + 1}).obj (op V)).map (T a))
       (((sheafSections X.smallEtaleTopology Ab.{u + 1}).obj (op V)).obj 𝓕)
       (fun i => ((sheafSections X.smallEtaleTopology Ab.{u + 1}).obj (op V)).map (ι i)) := by
-  obtain ⟨hc⟩ := (SystemLift.isSystemColimit_iff hT ι hι).mp h
+  obtain ⟨hc⟩ := (CategoryTheory.Limits.SystemLift.isSystemColimit_iff hT ι hι).mp h
   let S := (sheafSections X.smallEtaleTopology Ab.{u + 1}).obj (op V)
-  refine IsSystemColimit.of_isColimit_mapCocone hT hι S ?_
-  let F := SystemLift.functor G (fun a => T a) hT
-  let e : AsSmall.{u + 1} (SystemLift I) ≌ SystemLift I := AsSmall.equiv.symm
+  refine CategoryTheory.Limits.IsSystemColimit.of_isColimit_mapCocone hT hι S ?_
+  let F := CategoryTheory.Limits.SystemLift.functor G (fun a => T a) hT
+  let e : AsSmall.{u + 1} (CategoryTheory.Limits.SystemLift I) ≌ CategoryTheory.Limits.SystemLift I := AsSmall.equiv.symm
   let F' := e.functor ⋙ F
-  have : IsFiltered (AsSmall.{u + 1} (SystemLift I)) := IsFiltered.of_equivalence AsSmall.equiv
+  have : IsFiltered (AsSmall.{u + 1} (CategoryTheory.Limits.SystemLift I)) := IsFiltered.of_equivalence AsSmall.equiv
   have h₀ := isIso_colimit_post_rightDerived_sheafSections_of_qcqs.{0} 0 V hV F'
   have : IsIso (colimit.post F' S) :=
     Stacks.Cohomology.isIso_colimit_post_of_natIso F' _ _ (Functor.rightDerivedZeroIsoSelf S)

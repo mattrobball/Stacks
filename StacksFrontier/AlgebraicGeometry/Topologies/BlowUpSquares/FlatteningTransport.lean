@@ -39,15 +39,17 @@ precomposing a modification with it leaves the square almost blowup by
 * [Stacks Project, Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The diagram of Stacks Project, Tag 0EVC base changes.** The conclusion of the tag is stable
 under an arbitrary base change `p : W ⟶ Y`: the centre, both modifications and the relative
@@ -61,7 +63,7 @@ inverse images of one another because the two routes `W ×_Y X ⟶ Y` agree. The
 base changes because `W ×_Y X'` is `(W ×_Y Y') ×_{Y'} X'`, which is what the horizontal pasting
 of the two defining squares says; flatness and finite presentation are then inherited by base
 change. -/
-public theorem HasFlatAlmostBlowUpSquarePair.baseChange {W : Scheme.{u}} {f : X ⟶ Y}
+public theorem HasFlatAlmostBlowUpSquarePair.baseChange {W : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     {V : Y.Opens} (H : HasFlatAlmostBlowUpSquarePair f V) (p : W ⟶ Y) :
     HasFlatAlmostBlowUpSquarePair (pullback.fst p f) (p ⁻¹ᵁ V) := by
   obtain ⟨Z, Y', b, X', c, g, hleft, hright, hdisj, hcomm, hflat, hfp⟩ := H
@@ -70,7 +72,7 @@ public theorem HasFlatAlmostBlowUpSquarePair.baseChange {W : Scheme.{u}} {f : X 
   have hsq₂ : IsPullback (pullback.fst p f) (pullback.snd p f) p f := IsPullback.of_hasPullback _ _
   have hsq₃ : IsPullback (pullback.fst p b) (pullback.snd p b) p b := IsPullback.of_hasPullback _ _
   have hZ : (Z.comap p).comap (pullback.fst p f) = (Z.comap f).comap (pullback.snd p f) := by
-    rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, hsq₂.w]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hsq₂.w]
   have hlift : (pullback.fst (pullback.snd p f) c ≫ pullback.fst p f) ≫ p =
       (pullback.snd (pullback.snd p f) c ≫ g) ≫ b := by
     calc (pullback.fst (pullback.snd p f) c ≫ pullback.fst p f) ≫ p
@@ -87,17 +89,17 @@ public theorem HasFlatAlmostBlowUpSquarePair.baseChange {W : Scheme.{u}} {f : X 
     IsPullback.of_right (by
       rw [pullback.lift_fst, hcomm]; exact hsq₁.paste_horiz hsq₂)
       (pullback.lift_snd _ _ _) hsq₃
-  refine ⟨Z.comap p, pullback p b, pullback.fst p b, pullback (pullback.snd p f) c,
+  refine ⟨Z.comap p, Limits.pullback p b, pullback.fst p b, Limits.pullback (pullback.snd p f) c,
     pullback.fst (pullback.snd p f) c, _, isAlmostBlowUpSquare_baseChange Z b p hleft, ?_, ?_,
     pullback.lift_fst _ _ _,
-    MorphismProperty.of_isPullback (P := @Flat) hsq.flip hflat,
-    ⟨MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hsq.flip hfp.1,
-      MorphismProperty.of_isPullback (P := @QuasiCompact) hsq.flip hfp.2.1,
-      MorphismProperty.of_isPullback (P := @QuasiSeparated) hsq.flip hfp.2.2⟩⟩
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hsq.flip hflat,
+    ⟨MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hsq.flip hfp.1,
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) hsq.flip hfp.2.1,
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiSeparated) hsq.flip hfp.2.2⟩⟩
   · rw [hZ]
     exact isAlmostBlowUpSquare_baseChange (Z.comap f) c (pullback.snd p f) hright
   · have hsupp : (((Z.comap p).support) : Set W) = p.base ⁻¹' (Z.support : Set Y) := by
-      rw [Scheme.IdealSheafData.support_comap]; rfl
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]; rfl
     rw [hsupp]
     exact hdisj.preimage p.base
 
@@ -108,7 +110,7 @@ isomorphism, then `b ≫ e.inv` is the modification of an almost blowup square w
 
 This is the base change of the square along `e.hom`, read through the isomorphism
 `X' ≅ X₂ ×_{X₁} X'` which carries the base-changed modification to `b ≫ e.inv`. -/
-public theorem isAlmostBlowUpSquare_comp_isoInv {X₁ X₂ X' : Scheme.{u}} (I : X₁.IdealSheafData)
+public theorem isAlmostBlowUpSquare_comp_isoInv {X₁ X₂ X' : AlgebraicGeometry.Scheme.{u}} (I : X₁.IdealSheafData)
     {b : X' ⟶ X₁} (h : IsAlmostBlowUpSquare I b) (e : X₂ ≅ X₁) :
     IsAlmostBlowUpSquare (I.comap e.hom) (b ≫ e.inv) := by
   have hcond : (b ≫ e.inv) ≫ e.hom = 𝟙 X' ≫ b := by simp
@@ -129,13 +131,13 @@ public theorem isAlmostBlowUpSquare_comp_isoInv {X₁ X₂ X' : Scheme.{u}} (I :
 If `e : X₂ ≅ X₁` is an isomorphism over `Y`, carrying `f₂` to `f₁`, then the diagram of the tag
 for `f₁` and `V` gives one for `f₂` and `V`: the centre on the base, both modifications and the
 relative morphism are unchanged, and only the right-hand modification is read through `e`. -/
-public theorem HasFlatAlmostBlowUpSquarePair.of_iso {X₁ X₂ : Scheme.{u}} {f₁ : X₁ ⟶ Y}
+public theorem HasFlatAlmostBlowUpSquarePair.of_iso {X₁ X₂ : AlgebraicGeometry.Scheme.{u}} {f₁ : X₁ ⟶ Y}
     {V : Y.Opens} (H : HasFlatAlmostBlowUpSquarePair f₁ V) {f₂ : X₂ ⟶ Y} (e : X₂ ≅ X₁)
     (he : e.hom ≫ f₁ = f₂) : HasFlatAlmostBlowUpSquarePair f₂ V := by
   obtain ⟨Z, Y', b, X', c, g, hleft, hright, hdisj, hcomm, hflat, hfp⟩ := H
   refine ⟨Z, Y', b, X', c ≫ e.inv, g, hleft, ?_, hdisj, ?_, hflat, hfp⟩
   · have hZ : Z.comap f₂ = (Z.comap f₁).comap e.hom := by
-      rw [← he, Scheme.IdealSheafData.comap_comp]
+      rw [← he, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     rw [hZ]
     exact isAlmostBlowUpSquare_comp_isoInv (Z.comap f₁) hright e
   · rw [← he]
@@ -145,3 +147,4 @@ public theorem HasFlatAlmostBlowUpSquarePair.of_iso {X₁ X₂ : Scheme.{u}} {f�
 end AlgebraicGeometry
 
 end
+end Stacks

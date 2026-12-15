@@ -67,7 +67,7 @@ public instance flat_isLocalAtTarget_fppf :
 
 /-- **Stacks 02WH**, entry (16). Being syntomic is fppf local on the base. -/
 public instance syntomic_isLocalAtTarget_fppf :
-    MorphismProperty.IsLocalAtTarget (@Syntomic : MorphismProperty Scheme.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u})
       Scheme.fppfPrecoverage :=
   isLocalAtTarget_fppfPrecoverage _
 
@@ -84,14 +84,14 @@ public instance smooth_isLocalAtTarget_fppf :
 /-- **Stacks 02WH**, entry (18), unramified case. Being unramified is fppf local on the
 base. -/
 public instance unramified_isLocalAtTarget_fppf :
-    MorphismProperty.IsLocalAtTarget (@Unramified : MorphismProperty Scheme.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Unramified : MorphismProperty Scheme.{u})
       Scheme.fppfPrecoverage :=
   isLocalAtTarget_fppfPrecoverage _
 
 /-- **Stacks 02WH**, entry (18), G-unramified case. Being G-unramified is fppf local on the
 base. -/
 public instance gUnramified_isLocalAtTarget_fppf :
-    MorphismProperty.IsLocalAtTarget (@GUnramified : MorphismProperty Scheme.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.GUnramified : MorphismProperty Scheme.{u})
       Scheme.fppfPrecoverage :=
   isLocalAtTarget_fppfPrecoverage _
 

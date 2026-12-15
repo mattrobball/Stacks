@@ -33,9 +33,11 @@ the field extension.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -74,39 +76,39 @@ public lemma connectedSpace_of_clopen_image
 base change of `T` and of `X` itself. -/
 private lemma connectedSpace_baseChange_of_galois
     (k kbar : Type u) [Field k] [Field kbar] [Algebra k kbar] [IsGalois k kbar]
-    {T X : Scheme.{u}} (f : T ⟶ X) (p : X ⟶ Spec (.of k))
+    {T X : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ X) (p : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hT : ConnectedSpace
-      ((pullback (f ≫ p) (Spec.map <| ofHom <| algebraMap k kbar)) : Scheme.{u}))
+      ((pullback (f ≫ p) (AlgebraicGeometry.Spec.map <| ofHom <| algebraMap k kbar)) : AlgebraicGeometry.Scheme.{u}))
     (hX : ConnectedSpace X) :
-    ConnectedSpace ((pullback p (Spec.map <| ofHom <| algebraMap k kbar)) : Scheme.{u}) := by
-  let y : Spec (.of kbar) ⟶ Spec (.of k) := Spec.map (ofHom (algebraMap k kbar))
+    ConnectedSpace ((pullback p (AlgebraicGeometry.Spec.map <| ofHom <| algebraMap k kbar)) : AlgebraicGeometry.Scheme.{u}) := by
+  let y : AlgebraicGeometry.Spec (.of kbar) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k kbar))
   let q : pullback p y ⟶ X := pullback.fst p y
   let qT : pullback (f ≫ p) y ⟶ T := pullback.fst (f ≫ p) y
   let e : pullback f q ≅ pullback (f ≫ p) y := pullbackRightPullbackFstIso p y f
   let i : pullback (f ≫ p) y ⟶ pullback p y := e.inv ≫ pullback.snd f q
-  let : IsIntegralHom y := by
-    change IsIntegralHom (Spec.map (ofHom (algebraMap k kbar)))
-    rw [IsIntegralHom.SpecMap_iff]
+  let : AlgebraicGeometry.IsIntegralHom y := by
+    change AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (ofHom (algebraMap k kbar)))
+    rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff]
     exact algebraMap_isIntegral_iff.mpr ⟨IsGalois.integral k⟩
-  have hclopen (U : Set (pullback p y : Scheme.{u})) (hU : IsClopen U) :
+  have hclopen (U : Set (pullback p y : AlgebraicGeometry.Scheme.{u})) (hU : IsClopen U) :
       IsClopen (q '' U) := ⟨q.isClosedMap U hU.isClosed, q.isOpenMap U hU.isOpen⟩
   have hpull : IsPullback qT i f q := by
     apply IsPullback.of_iso_pullback (by simp [qT, i, q, e]) e.symm
     · exact pullbackRightPullbackFstIso_inv_fst p y f
     · rfl
-  have hlift (a : (pullback (f ≫ p) y : Scheme.{u}))
-      (b : (pullback p y : Scheme.{u}))
-      (hab : q b = q (i a)) : ∃ a' : (pullback (f ≫ p) y : Scheme.{u}), i a' = b := by
+  have hlift (a : (pullback (f ≫ p) y : AlgebraicGeometry.Scheme.{u}))
+      (b : (pullback p y : AlgebraicGeometry.Scheme.{u}))
+      (hab : q b = q (i a)) : ∃ a' : (pullback (f ≫ p) y : AlgebraicGeometry.Scheme.{u}), i a' = b := by
     have hqi : q (i a) = f (qT a) := by
       have h := congrArg (fun g : pullback (f ≫ p) y ⟶ X => g a) hpull.w
-      simpa [Scheme.Hom.comp_apply] using h.symm
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using h.symm
     have hb : b ∈ q ⁻¹' (f '' {qT a}) := by
       change q b ∈ f '' {qT a}
       exact ⟨qT a, rfl, (hab.trans hqi).symm⟩
-    rw [← Scheme.image_preimage_eq_of_isPullback hpull] at hb
+    rw [← AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback hpull] at hb
     obtain ⟨a', _, ha'⟩ := hb
     exact ⟨a', ha'⟩
-  let : ConnectedSpace (pullback (f ≫ p) y : Scheme.{u}) := hT
+  let : ConnectedSpace (pullback (f ≫ p) y : AlgebraicGeometry.Scheme.{u}) := hT
   let : ConnectedSpace X := hX
   exact connectedSpace_of_clopen_image i q i.continuous hclopen hlift
 
@@ -116,12 +118,13 @@ disconnected. -/
 @[stacks 038C]
 public theorem not_connectedSpace_of_galois_baseChange
     (k kbar : Type u) [Field k] [Field kbar] [Algebra k kbar] [IsGalois k kbar]
-    {T X : Scheme.{u}} (f : T ⟶ X) (p : X ⟶ Spec (.of k))
+    {T X : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ X) (p : X ⟶ AlgebraicGeometry.Spec (.of k))
     (hT : ConnectedSpace
-      ((pullback (f ≫ p) (Spec.map <| ofHom <| algebraMap k kbar)) : Scheme.{u}))
+      ((pullback (f ≫ p) (AlgebraicGeometry.Spec.map <| ofHom <| algebraMap k kbar)) : AlgebraicGeometry.Scheme.{u}))
     (hX : ¬ ConnectedSpace
-      ((pullback p (Spec.map <| ofHom <| algebraMap k kbar)) : Scheme.{u})) :
+      ((pullback p (AlgebraicGeometry.Spec.map <| ofHom <| algebraMap k kbar)) : AlgebraicGeometry.Scheme.{u})) :
     ¬ ConnectedSpace X := fun h =>
   hX (connectedSpace_baseChange_of_galois k kbar f p hT h)
 
 end AlgebraicGeometry
+end Stacks

@@ -69,15 +69,15 @@ Leray's acyclicity lemma, up to isomorphisms. -/
 theorem isIso_mapCochainComplexPlusDerivedUnit_app_of_quasiIso_map {L T : CochainComplex.Plus C'}
     (ψ : L ⟶ T) [QuasiIso ψ.hom] (hT : ∀ n, Injective (T.obj.X n))
     (hΦ : QuasiIso ((Φ.mapHomologicalComplex (ComplexShape.up ℤ)).map ψ.hom)) :
-    IsIso ((Functor.mapCochainComplexPlusDerivedUnit Φ).app L) := by
-  have hu : IsIso ((Functor.mapCochainComplexPlusDerivedUnit Φ).app T) :=
+    IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Φ).app L) := by
+  have hu : IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Φ).app T) :=
     isIso_mapCochainComplexPlusDerivedUnit_app_of_rightAcyclic Φ T
-      fun n => have := hT n; Functor.rightAcyclic_of_injective Φ _
+      fun n => have := hT n; CategoryTheory.Functor.rightAcyclic_of_injective Φ _
   have := isIso_plusQ_map_of_quasiIso_of_abelian (Φ.mapCochainComplexPlus.map ψ) hΦ
   have := isIso_plusQ_map_of_quasiIso_of_abelian ψ inferInstance
-  have hn := (Functor.mapCochainComplexPlusDerivedUnit Φ).naturality ψ
+  have hn := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Φ).naturality ψ
   dsimp only [Functor.comp_map] at hn
-  have : IsIso ((Functor.mapCochainComplexPlusDerivedUnit Φ).app L ≫
+  have : IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Φ).app L ≫
       Φ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map ψ)) := by
     rw [← hn]
     infer_instance
@@ -96,9 +96,9 @@ theorem isIso_mapCochainComplexPlusDerivedUnit_app_of_baseChangeQuasiIsoAt.{v₁
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     (I : A ⥤ B) (g : B ⥤ D) (g' : A ⥤ D') [I.Additive] [g.Additive] [g'.Additive]
     (βn : I ⋙ g ⟶ g' ⋙ Φ) [IsIso βn] (M : CochainComplex.Plus A)
-    (h : Functor.BaseChangeQuasiIsoAt Φ I g g' βn M) :
-    IsIso ((Functor.mapCochainComplexPlusDerivedUnit Φ).app (g'.mapCochainComplexPlus.obj M)) := by
-  obtain ⟨T, ψ, hq, hinj, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution (𝟭 _)
+    (h : CategoryTheory.Functor.BaseChangeQuasiIsoAt Φ I g g' βn M) :
+    IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit Φ).app (g'.mapCochainComplexPlus.obj M)) := by
+  obtain ⟨T, ψ, hq, hinj, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution (𝟭 _)
     (g'.mapCochainComplexPlus.obj M) (𝟙 _)
   have := hq
   have : ∀ n, IsIso (((NatTrans.mapHomologicalComplex βn (ComplexShape.up ℤ)).app M.obj).f n) :=
@@ -127,7 +127,7 @@ theorem isIso_mapCochainComplexPlusDerivedUnit_app_fieldBaseChangeMap_of_injecti
     (M : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z.left)) (hMi : ∀ n, Injective (M.obj.X n))
     (hM : isTorsionPlus.{u, 0} Λ Z.left
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj M))) :
-    IsIso ((Functor.mapCochainComplexPlusDerivedUnit
+    IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M)) :=
@@ -150,7 +150,7 @@ theorem isIso_mapCochainComplexPlusDerivedUnit_app_fieldBaseChangeMap_of_injecti
 `RΓ(Z_k̄, -) = RΓ(Y_k̄, R(i_k̄)_* -)`, followed by the inverse of the base change isomorphism. -/
 def frobeniusRestrictionProperDirectImageIsoOfIsIso
     (M : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z.left))
-    [IsIso ((Functor.mapCochainComplexPlusDerivedUnit
+    [IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M))] :
@@ -161,7 +161,7 @@ def frobeniusRestrictionProperDirectImageIsoOfIsIso
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, 0} Λ Y kbar
             ((etaleModuleDirectImage.{u, 0} Λ i.left).mapCochainComplexPlus.obj M))) :=
-  Functor.acyclicTwistTransportIso
+  CategoryTheory.Functor.acyclicTwistTransportIso
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
@@ -179,11 +179,11 @@ omit [Fintype k] in
 /-- **The identification is natural in the complex.** -/
 theorem frobeniusRestrictionProperDirectImageIsoOfIsIso_hom_naturality
     {M M' : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z.left)} (φ : M ⟶ M')
-    [IsIso ((Functor.mapCochainComplexPlusDerivedUnit
+    [IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M))]
-    [IsIso ((Functor.mapCochainComplexPlusDerivedUnit
+    [IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M'))] :
@@ -196,7 +196,7 @@ theorem frobeniusRestrictionProperDirectImageIsoOfIsIso_hom_naturality
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).map
           ((fieldBaseChangeRestrictionFunctor.{u, 0} Λ Y kbar).map
             ((etaleModuleDirectImage.{u, 0} Λ i.left).mapCochainComplexPlus.map φ))) := by
-  have hT := Functor.acyclicTwistTransportIso_hom_naturality
+  have hT := CategoryTheory.Functor.acyclicTwistTransportIso_hom_naturality
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
     (Φ := etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))
@@ -226,7 +226,7 @@ variable (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 canonical geometric Frobenius.** -/
 theorem frobeniusRestrictionProperDirectImageIsoOfIsIso_hom_frobenius
     (M : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z.left))
-    [IsIso ((Functor.mapCochainComplexPlusDerivedUnit
+    [IsIso ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
       (etaleModuleDirectImage.{u, 0} Λ (fieldBaseChangeMap i kbar))).app
         ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
           M))] :
@@ -244,7 +244,7 @@ theorem frobeniusRestrictionProperDirectImageIsoOfIsIso_hom_frobenius
     etaleModuleDirectImageComp.{u, 0} Λ _ _ _ rfl ≪≫
       (etaleModuleDirectImageComp.{u, 0} Λ _ _ _
         (geometricFrobeniusBaseChange_comp_fieldBaseChangeMap i p q hcard kbar)).symm
-  have hT := Functor.derivedTwistEndo_acyclicTransport
+  have hT := CategoryTheory.Functor.derivedTwistEndo_acyclicTransport
     (P := etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (F₁ := etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -272,7 +272,7 @@ theorem frobeniusRestrictionProperDirectImageIsoOfIsIso_hom_frobenius
     ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj M)
     (zTwist Λ kbar p q hcard M)
   have := isIso_etaleModuleBaseChange_fieldBaseChangeMap_of_isProper Λ i kbar
-  have hN := Functor.derivedTwistEndo_baseChangePlusIso
+  have hN := CategoryTheory.Functor.derivedTwistEndo_baseChangePlusIso
     (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))

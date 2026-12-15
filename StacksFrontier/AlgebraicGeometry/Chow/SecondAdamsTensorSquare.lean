@@ -39,17 +39,19 @@ finite locally free module is taken as the hypotheses `hsq` and `halt`.
 * [Stacks Project, Tag 0FDK](https://stacks.math.columbia.edu/tag/0FDK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FiniteLocallyFree TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FiniteLocallyFree _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VectorBundleKZero
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The degree-two piece of the tensor algebra -/
 
@@ -192,3 +194,4 @@ end VectorBundleKZero
 end AlgebraicGeometry
 
 end
+end Stacks

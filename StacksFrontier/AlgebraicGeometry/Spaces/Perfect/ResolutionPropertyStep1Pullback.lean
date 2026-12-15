@@ -89,17 +89,19 @@ point set of the pullback are then the three base-change statements
 * [Stacks Project, Tag 03WI](https://stacks.math.columbia.edu/tag/03WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points of a subspace of a closed subspace, pulled back -/
 
@@ -179,13 +181,13 @@ theorem isAdmissibleBlowup_strictTransform_preimage {A A₁ Y : AlgebraicSpaces 
     isAffineHom_strictTransformSpaceToBlowUp B S hS c b hc _⟩
   · exact isFinitePresentation_of_isPullback B S hS (preimageClosedSubspace c
       Z).property.1 Z.property.1 A₁.property
-      A.property (Subfunctor.isPullback_preimage c.hom Z.val) hZfp
+      A.property (CategoryTheory.Subfunctor.isPullback_preimage c.hom Z.val) hZfp
   · rw [subspacePointSet_preimage B S hS c.hom V.val]
     exact (hZdisj.preimage _).mono_right (subspacePointSet_preimage B S hS c.hom Z.val).le
 
 /-! ### Step 1's pullback of the whole chain -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The omitted details of Step 1 of the proof of Stacks 0GV6.**  Let `a : X ⟶ X₀` be an
 affine morphism of algebraic spaces over `S` with `X₀` quasi-compact and quasi-separated.  If
@@ -222,7 +224,7 @@ theorem IsResolutionBlowupStratified.pullback_of_isAffineHom {X X₀ : Algebraic
   refine ⟨t, fun i => (Z i).preimage a.hom, hWcl, fun i => ?_, fun i => ?_, le_top, ?_, ?_,
     fun i hi => ?_⟩
   · exact isFinitePresentation_of_isPullback B S hS (hWcl i).1 (hZcl i).1 X.property X₀.property
-      (Subfunctor.isPullback_preimage a.hom (Z i)) (hZfp i)
+      (CategoryTheory.Subfunctor.isPullback_preimage a.hom (Z i)) (hZfp i)
   · exact fun n x hx => hZmono i n hx
   · rw [hWpts 0, hZ₀pts, htop, htop, Set.preimage_univ]
   · rw [hWpts t, hZt, Set.preimage_empty]
@@ -242,7 +244,7 @@ theorem IsResolutionBlowupStratified.pullback_of_isAffineHom {X X₀ : Algebraic
       (ObjectProperty.homMk ((Z i).fromPreimage a.hom) :
         (⟨((Z i).preimage a.hom).toFunctor, (hWcl i).1⟩ : AlgebraicSpaces B S hS) ⟶
           ⟨(Z i).toFunctor, (hZcl i).1⟩).hom :=
-    IsAffineHom.of_isPullback (Subfunctor.isPullback_preimage a.hom (Z i)).flip ha
+    IsAffineHom.of_isPullback (CategoryTheory.Subfunctor.isPullback_preimage a.hom (Z i)).flip ha
   obtain ⟨Y₁, b₁, q, hb₁, hq⟩ :=
     isAdmissibleBlowup_strictTransform_preimage B S hS _ hc U f hadm
   refine ⟨⟨U.val.preimage ((Z i).fromPreimage a.hom),
@@ -254,3 +256,4 @@ theorem IsResolutionBlowupStratified.pullback_of_isAffineHom {X X₀ : Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,9 +38,10 @@ an arbitrary abelian category and an arbitrary adjunction, so nothing here is sp
 augmentation beyond naming that adjunction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -113,3 +114,4 @@ theorem inverseImageComputesDerivedPushforward_of_acyclic_coyonedaComplex
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

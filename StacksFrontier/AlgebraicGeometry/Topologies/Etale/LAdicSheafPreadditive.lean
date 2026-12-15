@@ -35,13 +35,15 @@ morphism to its family of components.
 * [Stacks Project, Tag 03UM](https://stacks.math.columbia.edu/tag/03UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
@@ -67,7 +69,7 @@ variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
 variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
   HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
     (ModuleCat.{m} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 namespace LAdicSheaf.Hom
 
@@ -156,3 +158,4 @@ public instance LAdicSheaf.preadditive : Preadditive (LAdicSheaf.{u, m} B X ℓ)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

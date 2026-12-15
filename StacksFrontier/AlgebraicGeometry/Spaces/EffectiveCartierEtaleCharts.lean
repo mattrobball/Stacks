@@ -107,15 +107,17 @@ Mathlib's `Scheme.IdealSheafData.subscheme`.  The equivalence with the kernel fo
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The four conditions of Stacks 083C -/
 
@@ -154,17 +156,17 @@ def HasAffinePrincipalEtaleNeighborhoods (X : AlgebraicSpaces B S hS)
   ∀ x : points B S hS D.val.toFunctor,
     ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ X.obj)
       (v : points B S hS (yoneda.obj U)),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
       IsEtale B S hS g ∧
       pointsMap B S hS (yoneda.obj U) g v =
         pointsMap B S hS D.val.toFunctor D.val.ι x ∧
       ∃ (f : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))
           (R : BigFppfOver B S hS) (j : R ⟶ U)
           (e : (BigFppfOver.toScheme B S hS).obj R ≅
-            (Scheme.IdealSheafData.ofIdealTop (Ideal.span {f})).subscheme),
+            (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.span {f})).subscheme),
         IsRegular f ∧
           (BigFppfOver.toScheme B S hS).map j =
-            e.hom ≫ (Scheme.IdealSheafData.ofIdealTop (Ideal.span {f})).subschemeι ∧
+            e.hom ≫ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.span {f})).subschemeι ∧
           D.val.preimage g = Subfunctor.range (yoneda.map j)
 
 /-! ### The inverse image on a chart has exactly one closed-subscheme presentation -/
@@ -199,19 +201,19 @@ theorem ker_eq_iff_exists_closedSubschemePresentation (X : AlgebraicSpaces B S h
   · rintro rfl
     have hle : (((BigFppfOver.toScheme B S hS).map j₀).ker).subschemeι.ker =
         ((BigFppfOver.toScheme B S hS).map j₀).ker :=
-      Scheme.IdealSheafData.ker_subschemeι _
-    have hiso := IsClosedImmersion.isIso_lift
+      AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _
+    have hiso := AlgebraicGeometry.IsClosedImmersion.isIso_lift
       (((BigFppfOver.toScheme B S hS).map j₀).ker).subschemeι
       ((BigFppfOver.toScheme B S hS).map j₀) hle
-    have hfac := IsClosedImmersion.lift_fac
+    have hfac := AlgebraicGeometry.IsClosedImmersion.lift_fac
       (((BigFppfOver.toScheme B S hS).map j₀).ker).subschemeι
       ((BigFppfOver.toScheme B S hS).map j₀) hle.le
-    exact ⟨R₀, j₀, asIso (IsClosedImmersion.lift
+    exact ⟨R₀, j₀, asIso (AlgebraicGeometry.IsClosedImmersion.lift
       (((BigFppfOver.toScheme B S hS).map j₀).ker).subschemeι
       ((BigFppfOver.toScheme B S hS).map j₀) hle.le), hfac.symm, hpre⟩
   · rintro ⟨R, j, e, hmap, hran⟩
     have hIeq : ((BigFppfOver.toScheme B S hS).map j).ker = I := by
-      rw [hmap, Scheme.Hom.ker_comp_of_isIso, Scheme.IdealSheafData.ker_subschemeι]
+      rw [hmap, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
     have key : ∀ {R₁ R₂ : BigFppfOver B S hS} (k₁ : R₁ ⟶ U) (k₂ : R₂ ⟶ U),
         Subfunctor.range (yoneda.map k₁) = Subfunctor.range (yoneda.map k₂) →
           ((BigFppfOver.toScheme B S hS).map k₂).ker ≤
@@ -221,7 +223,7 @@ theorem ker_eq_iff_exists_closedSubschemePresentation (X : AlgebraicSpaces B S h
         show k₁ ∈ (Subfunctor.range (yoneda.map k₂)).obj (op R₁) from
           h ▸ ⟨𝟙 R₁, by simp⟩
       rw [Functor.map_comp]
-      exact Scheme.Hom.le_ker_comp _ _
+      exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
     have hrr := hran.symm.trans hpre
     rw [le_antisymm (key j j₀ hrr) (key j₀ j hrr.symm), hIeq]
 
@@ -253,14 +255,14 @@ theorem hasAffinePrincipalEtaleNeighborhoods_iff (X : AlgebraicSpaces B S hS)
       ∀ x : points B S hS D.val.toFunctor,
         ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ X.obj)
           (v : points B S hS (yoneda.obj U)),
-          IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
           IsEtale B S hS g ∧
           pointsMap B S hS (yoneda.obj U) g v =
             pointsMap B S hS D.val.toFunctor D.val.ι x ∧
           ∃ f : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤),
             IsRegular f ∧
               ((BigFppfOver.toScheme B S hS).map (D.property.2.rep.snd g)).ker =
-                Scheme.IdealSheafData.ofIdealTop (Ideal.span {f}) := by
+                AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.span {f}) := by
   refine forall_congr' fun x => ?_
   constructor
   · rintro ⟨U, g, v, hU, hg, hv, f, R, j, e, hf, hmap, hran⟩
@@ -282,10 +284,10 @@ are the same data, read on affine charts: the left side is the ideal sheaf of a 
 right side the chart sections of `AlgebraicGeometry.Space.definingIdealSheaf`. -/
 theorem ker_rep_snd_eq_ofIdealTop_definingIdealAt (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (U : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)] :
     ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd U.obj.hom)).ker =
-      Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U)) := by
-  rw [Scheme.ker_of_isAffine, definingIdealAt_eq_ker, Scheme.Γ_map_op]
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (definingIdealAt B S hS X Z (op U)) := by
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine, definingIdealAt_eq_ker, AlgebraicGeometry.Scheme.Γ_map_op]
   rfl
 
 /-! ### Condition (3) implies condition (2) -/
@@ -305,3 +307,4 @@ theorem hasEffectiveCartierEtaleCover_of_hasEffectiveCartierEtalePullbacks
 end AlgebraicGeometry.Space
 
 end
+end Stacks

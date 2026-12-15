@@ -61,16 +61,16 @@ universe u
 
 section CompTwoIso
 
-variable {X Y Y' Z : RingedSite.{u, u, u}}
-  (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
-  (ψ : RingedToposHom (RingedSite.ringedTopos Y) (RingedSite.ringedTopos Z))
-  (χ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Z))
+variable {X Y Y' Z : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
+  (ψ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos Y) (AlgebraicGeometry.RingedSite.ringedTopos Z))
+  (χ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Z))
   (τ : φ.toModulesHom.toToposHom.pushforward ⋙ ψ.toModulesHom.toToposHom.pushforward ≅
       χ.toModulesHom.toToposHom.pushforward)
   (hτ : fSharpSetComp φ.toModulesHom ψ.toModulesHom ≫ τ.hom.app _ =
     fSharpSet χ.toModulesHom)
-  (φ' : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y'))
-  (ψ' : RingedToposHom (RingedSite.ringedTopos Y') (RingedSite.ringedTopos Z))
+  (φ' : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y'))
+  (ψ' : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos Y') (AlgebraicGeometry.RingedSite.ringedTopos Z))
   (τ' : φ'.toModulesHom.toToposHom.pushforward ⋙ ψ'.toModulesHom.toToposHom.pushforward ≅
       χ.toModulesHom.toToposHom.pushforward)
   (hτ' : fSharpSetComp φ'.toModulesHom ψ'.toModulesHom ≫ τ'.hom.app _ =

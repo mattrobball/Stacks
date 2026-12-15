@@ -37,13 +37,15 @@ characteristic is used.
 * [Stacks Project, Tag 0ENU](https://stacks.math.columbia.edu/tag/0ENU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.CoordinateAxesQuotient
+open scoped _root_.AlgebraicGeometry
 
 open AffineLineInvolution
 
@@ -123,41 +125,41 @@ theorem sumAlgHom_isIntegral : (sumAlgHom S).toRingHom.IsIntegral := by
 /-- The sum map `U ⟶ 𝔸¹_k` is the spectrum of `t ↦ x + y`, read through the identification of
 `𝔸¹_k` with the spectrum of the polynomial ring. -/
 theorem coordinateSumMap_left_eq :
-    (coordinateSumMap S).left = Spec.map (CommRingCat.ofHom (sumAlgHom S).toRingHom) ≫
-      (AffineSpace.SpecIso PUnit.{u + 1} (.of S.k)).inv := by
-  refine (AffineSpace.hom_ext ?_ ?_).symm
-  · rw [Category.assoc, AffineSpace.SpecIso_inv_over, ← Spec.map_comp]
-    change _ = AffineSpace.homOfVector (baseMap S) _ ≫ _
-    rw [AffineSpace.homOfVector_over, baseMap]
-    refine congrArg Spec.map ?_
+    (coordinateSumMap S).left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sumAlgHom S).toRingHom) ≫
+      (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of S.k)).inv := by
+  refine (AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_).symm
+  · rw [Category.assoc, AlgebraicGeometry.AffineSpace.SpecIso_inv_over, ← AlgebraicGeometry.Spec.map_comp]
+    change _ = AlgebraicGeometry.AffineSpace.homOfVector (baseMap S) _ ≫ _
+    rw [AlgebraicGeometry.AffineSpace.homOfVector_over, baseMap]
+    refine congrArg AlgebraicGeometry.Spec.map ?_
     ext r
     change sumAlgHom S (MvPolynomial.C r) = algebraMap S.k (NodalRing S.k) r
     exact MvPolynomial.aeval_C _ r
   · intro i
     cases i
-    change (Spec.map (CommRingCat.ofHom (sumAlgHom S).toRingHom)).appTop
-        ((AffineSpace.SpecIso PUnit.{u + 1} (.of S.k)).inv.appTop
-          (AffineSpace.coord _ PUnit.unit)) =
-      (AffineSpace.homOfVector (baseMap S) _).appTop (AffineSpace.coord _ PUnit.unit)
-    rw [AffineSpace.SpecIso_inv_appTop_coord, AffineSpace.homOfVector_appTop_coord,
-      ← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
-    change (Scheme.ΓSpecIso (.of (NodalRing S.k))).inv (sumAlgHom S (MvPolynomial.X _)) = _
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sumAlgHom S).toRingHom)).appTop
+        ((AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of S.k)).inv.appTop
+          (AlgebraicGeometry.AffineSpace.coord _ PUnit.unit)) =
+      (AlgebraicGeometry.AffineSpace.homOfVector (baseMap S) _).appTop (AlgebraicGeometry.AffineSpace.coord _ PUnit.unit)
+    rw [AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord,
+      ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of (NodalRing S.k))).inv (sumAlgHom S (MvPolynomial.X _)) = _
     rw [sumAlgHom, MvPolynomial.aeval_X,
-      RingHom.map_add (Scheme.ΓSpecIso (.of (NodalRing S.k))).inv.hom]
+      RingHom.map_add (AlgebraicGeometry.Scheme.ΓSpecIso (.of (NodalRing S.k))).inv.hom]
     rfl
 
 /-- The sum map `U ⟶ 𝔸¹_k` is an integral morphism of schemes. -/
-instance isIntegralHom_coordinateSumMap : IsIntegralHom (coordinateSumMap S).left := by
+instance isIntegralHom_coordinateSumMap : AlgebraicGeometry.IsIntegralHom (coordinateSumMap S).left := by
   rw [coordinateSumMap_left_eq]
-  have : IsIntegralHom (Spec.map (CommRingCat.ofHom (sumAlgHom S).toRingHom)) :=
-    IsIntegralHom.SpecMap_iff.mpr (sumAlgHom_isIntegral S)
+  have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sumAlgHom S).toRingHom)) :=
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (sumAlgHom_isIntegral S)
   infer_instance
 
 end Integral
 
 /-! ### The descended sum map -/
 
-variable (B : BigFppfSite.{u}) (S : Setup.{u}) (hS : B.Contains (Spec (.of S.k)))
+variable (B : BigFppfSite.{u}) (S : Setup.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of S.k)))
 
 /-- The sum map as a morphism of charts in the site. -/
 noncomputable def sumChart : axesChart S B hS ⟶ affineLineChart S.k B hS :=
@@ -174,37 +176,37 @@ theorem post_map_sumChart :
 /-- The functor of points of the coordinate axes is an algebraic space, being represented by
 the chart `AlgebraicGeometry.CoordinateAxesQuotient.axesChart`. -/
 theorem isAlgebraicSpace_points_axes :
-    IsAlgebraicSpace B (Spec (.of S.k)) hS
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of S.k)) hS
       (Stacks.Groupoids.points (Over.post (X := B.obj hS) B.inclusion) (axesOver S)) :=
-  AlgebraicGeometry.isAlgebraicSpace_of_iso B (Spec (.of S.k)) hS
+  AlgebraicGeometry.isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (.of S.k)) hS
     (Space.pointsYonedaIso (Over.post (X := B.obj hS) B.inclusion) (axesChart S B hS))
-    (isAlgebraicSpace_yoneda B (Spec (.of S.k)) hS (axesChart S B hS))
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of S.k)) hS (axesChart S B hS))
 
-variable [HasSheafify (BigFppfOver.topology B (Spec (.of S.k)) hS) (Type u)]
+variable [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS) (Type u)]
 
 /-- The projection from the chart of the coordinate axes to the quotient sheaf is locally
 surjective. -/
 private theorem isLocallySurjective_toQuotientSheaf :
-    Presheaf.IsLocallySurjective (BigFppfOver.topology B (Spec (.of S.k)) hS)
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+    Presheaf.IsLocallySurjective (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)) :=
   Stacks.Groupoids.toQuotientSheaf_isLocallySurjective _ _ _
 
 /-- The projection `U ⟶ X` is surjective on points: it is locally surjective by construction
 of the quotient sheaf. -/
 theorem isSurjective_quotientMap :
-    Space.IsSurjective B (Spec (.of S.k)) hS (quotientMap S B hS) :=
-  Space.surjective_pointsMap_of_isLocallySurjective B (Spec (.of S.k)) hS _
+    Space.IsSurjective B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientMap S B hS) :=
+  Space.surjective_pointsMap_of_isLocallySurjective B (AlgebraicGeometry.Spec (.of S.k)) hS _
     (isLocallySurjective_toQuotientSheaf B S hS)
 
 /-- The sum map `X ⟶ 𝔸¹_k` is surjective: already its composite with `U ⟶ X` is surjective on
 `T`-points, through the first axis. -/
 theorem isSurjective_sumMap :
-    Space.IsSurjective B (Spec (.of S.k)) hS (sumMap S B hS) := by
-  have hcomp : Function.Surjective (Space.pointsMap B (Spec (.of S.k)) hS _
+    Space.IsSurjective B (AlgebraicGeometry.Spec (.of S.k)) hS (sumMap S B hS) := by
+  have hcomp : Function.Surjective (Space.pointsMap B (AlgebraicGeometry.Spec (.of S.k)) hS _
       (quotientMap S B hS ≫ sumMap S B hS)) := by
     rw [quotientMap_comp_sumMap]
-    exact Space.surjective_pointsMap_of_isLocallySurjective B (Spec (.of S.k)) hS _
+    exact Space.surjective_pointsMap_of_isLocallySurjective B (AlgebraicGeometry.Spec (.of S.k)) hS _
       (Presheaf.isLocallySurjective_of_surjective _ _ (fun T t =>
         ⟨_, axesPoint_coord_zero_comp_coordinateSumMap S t⟩))
   rw [Space.pointsMap_comp] at hcomp
@@ -213,7 +215,7 @@ theorem isSurjective_sumMap :
 /-- The composite `U ⟶ X ⟶ 𝔸¹_k` is universally closed: it is the morphism of represented
 presheaves induced by the integral morphism `(x, y) ↦ x + y`. -/
 theorem universallyClosed_quotientMap_comp_sumMap :
-    Space.UniversallyClosed B (Spec (.of S.k)) hS (quotientMap S B hS ≫ sumMap S B hS) := by
+    Space.UniversallyClosed B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientMap S B hS ≫ sumMap S B hS) := by
   let F := Over.post (X := B.obj hS) B.inclusion
   have hU := isAlgebraicSpace_points_axes B S hS
   have hA := Space.isAlgebraicSpace_points_affineLine B S.k hS
@@ -231,27 +233,27 @@ theorem universallyClosed_quotientMap_comp_sumMap :
     rfl
   rw [hfac]
   have hsq : AlgebraicGeometry.UniversallyClosed
-      ((BigFppfOver.toScheme B (Spec (.of S.k)) hS).map (sumChart B S hS)) := by
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS).map (sumChart B S hS)) := by
     change AlgebraicGeometry.UniversallyClosed (coordinateSumMap S).left
     infer_instance
-  have hyon := (Space.presheaf_yoneda_map_iff B (Spec (.of S.k)) hS
+  have hyon := (Space.presheaf_yoneda_map_iff B (AlgebraicGeometry.Spec (.of S.k)) hS
     AlgebraicGeometry.universallyClosed_isStableUnderBaseChange (sumChart B S hS)).mpr hsq
   have hprop := MorphismProperty.RespectsIso.precomp _ eU.hom _
     (MorphismProperty.RespectsIso.postcomp _ eA.inv _ hyon)
-  exact (Space.presheaf_universallyClosed_iff B (Spec (.of S.k)) hS hU hA hprop.rep).mp hprop
+  exact (Space.presheaf_universallyClosed_iff B (AlgebraicGeometry.Spec (.of S.k)) hS hU hA hprop.rep).mp hprop
 
 /-- The sum map `X ⟶ 𝔸¹_k` is universally closed, because its composite with the surjection
 `U ⟶ X` is. -/
 theorem universallyClosed_sumMap :
-    Space.UniversallyClosed B (Spec (.of S.k)) hS (sumMap S B hS) :=
-  Space.universallyClosed_of_comp_of_isSurjective B (Spec (.of S.k)) hS
+    Space.UniversallyClosed B (AlgebraicGeometry.Spec (.of S.k)) hS (sumMap S B hS) :=
+  Space.universallyClosed_of_comp_of_isSurjective B (AlgebraicGeometry.Spec (.of S.k)) hS
     (isAlgebraicSpace_points_axes B S hS) (isAlgebraicSpace_quotientSpace S B hS)
     (Space.isAlgebraicSpace_points_affineLine B S.k hS) _ (sumMap S B hS)
     (isSurjective_quotientMap B S hS) (universallyClosed_quotientMap_comp_sumMap B S hS)
 
 /-- Over a test object all of whose global functions are zero or units — the spectrum of a
 field — two points of `U` with the same coordinate sum have the same image in `X`. -/
-theorem quotientMap_eq_of_sum_eq (T : BigFppfOver B (Spec (.of S.k)) hS)
+theorem quotientMap_eq_of_sum_eq (T : BigFppfOver B (AlgebraicGeometry.Spec (.of S.k)) hS)
     (hT : ∀ z : Γ(((Over.post (X := B.obj hS) B.inclusion).obj T).left, ⊤), z = 0 ∨ IsUnit z)
     (a b : (Over.post (X := B.obj hS) B.inclusion).obj T ⟶ axesOver S)
     (h : a ≫ coordinateSumMap S = b ≫ coordinateSumMap S) :
@@ -294,22 +296,22 @@ Universal injectivity is tested on field-valued points: two field-valued points 
 after one field extension each, to points of `U`, and two points of `U` over a field with the
 same coordinate sum have the same image in `X`. -/
 theorem universallyInjective_sumMap :
-    Space.UniversallyInjective B (Spec (.of S.k)) hS (sumMap S B hS) := by
-  refine Space.universallyInjective_of_fieldPoints B (Spec (.of S.k)) hS _ ?_
+    Space.UniversallyInjective B (AlgebraicGeometry.Spec (.of S.k)) hS (sumMap S B hS) := by
+  refine Space.universallyInjective_of_fieldPoints B (AlgebraicGeometry.Spec (.of S.k)) hS _ ?_
   intro p y h
   change (sumMap S B hS).app
       (Opposite.op (Over.mk (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS))) p.value =
     (sumMap S B hS).app
       (Opposite.op (Over.mk (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hS))) y at h
   obtain ⟨L₁, hL₁f, hL₁, s₁, c₁, v₁, hv₁⟩ :=
-    Space.exists_fieldSpec_lift_of_isLocallySurjective B (Spec (.of S.k)) hS _
+    Space.exists_fieldSpec_lift_of_isLocallySurjective B (AlgebraicGeometry.Spec (.of S.k)) hS _
       (isLocallySurjective_toQuotientSheaf B S hS)
       p.carrier p.contained p.toBase p.value
   obtain ⟨L₂, hL₂f, hL₂, s₂, c₂, v₂, hv₂⟩ :=
-    Space.exists_fieldSpec_lift_of_isLocallySurjective B (Spec (.of S.k)) hS _
+    Space.exists_fieldSpec_lift_of_isLocallySurjective B (AlgebraicGeometry.Spec (.of S.k)) hS _
       (isLocallySurjective_toQuotientSheaf B S hS)
       L₁ hL₁ s₁ ((quotientSpace S B hS).obj.map c₁.op y)
-  let T₂ : BigFppfOver B (Spec (.of S.k)) hS := Over.mk (⟨s₂⟩ : B.obj hL₂ ⟶ B.obj hS)
+  let T₂ : BigFppfOver B (AlgebraicGeometry.Spec (.of S.k)) hS := Over.mk (⟨s₂⟩ : B.obj hL₂ ⟶ B.obj hS)
   set t₁ : (Over.post (X := B.obj hS) B.inclusion).obj T₂ ⟶ axesOver S :=
     (Stacks.Groupoids.points (Over.post (X := B.obj hS) B.inclusion) (axesOver S)).map
       c₂.op v₁ with ht₁
@@ -326,16 +328,16 @@ theorem universallyInjective_sumMap :
     rw [← sumMap_app_quotientMap S B hS T₂ t₁, ← sumMap_app_quotientMap S B hS T₂ v₂, ← hp, ← hy,
       NatTrans.naturality_apply (sumMap S B hS) (c₂ ≫ c₁).op p.value,
       NatTrans.naturality_apply (sumMap S B hS) (c₂ ≫ c₁).op y, h]
-  have hfield : ∀ z : Γ(Spec (.of L₂), ⊤), z = 0 ∨ IsUnit z := by
+  have hfield : ∀ z : Γ(AlgebraicGeometry.Spec (.of L₂), ⊤), z = 0 ∨ IsUnit z := by
     intro z
     rcases eq_or_ne z 0 with hz | hz
     · exact Or.inl hz
     · refine Or.inr ?_
-      have hne : (Scheme.ΓSpecIso (.of L₂)).commRingCatIsoToRingEquiv z ≠ 0 := fun h0 ↦
-        hz ((Scheme.ΓSpecIso (.of L₂)).commRingCatIsoToRingEquiv.injective
+      have hne : (AlgebraicGeometry.Scheme.ΓSpecIso (.of L₂)).commRingCatIsoToRingEquiv z ≠ 0 := fun h0 ↦
+        hz ((AlgebraicGeometry.Scheme.ΓSpecIso (.of L₂)).commRingCatIsoToRingEquiv.injective
           (h0.trans (map_zero _).symm))
       simpa using (isUnit_iff_ne_zero.mpr hne).map
-        (Scheme.ΓSpecIso (.of L₂)).commRingCatIsoToRingEquiv.symm
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of L₂)).commRingCatIsoToRingEquiv.symm
   have hclass := quotientMap_eq_of_sum_eq B S hS T₂ hfield t₁ v₂ hsum
   exact ⟨{ carrier := L₂
            field := hL₂f
@@ -348,8 +350,8 @@ theorem universallyInjective_sumMap :
 homeomorphism: it is universally injective, universally closed and surjective. No hypothesis
 on the field is needed. -/
 theorem universalHomeomorphism_sumMap :
-    Space.UniversalHomeomorphism B (Spec (.of S.k)) hS (sumMap S B hS) :=
-  Space.universalHomeomorphism_of_universallyInjective_of_universallyClosed B (Spec (.of S.k)) hS
+    Space.UniversalHomeomorphism B (AlgebraicGeometry.Spec (.of S.k)) hS (sumMap S B hS) :=
+  Space.universalHomeomorphism_of_universallyInjective_of_universallyClosed B (AlgebraicGeometry.Spec (.of S.k)) hS
     (isAlgebraicSpace_quotientSpace S B hS)
     (Space.isAlgebraicSpace_points_affineLine B S.k hS)
     (universallyInjective_sumMap B S hS) (universallyClosed_sumMap B S hS)
@@ -358,3 +360,4 @@ theorem universalHomeomorphism_sumMap :
 end AlgebraicGeometry.CoordinateAxesQuotient
 
 end
+end Stacks

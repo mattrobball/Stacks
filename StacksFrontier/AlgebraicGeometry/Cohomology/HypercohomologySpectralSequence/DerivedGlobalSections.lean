@@ -62,9 +62,10 @@ supplied explicitly.
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.FilteredComplex
 
@@ -80,8 +81,9 @@ attribute [local instance]
   Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.evaluation_additive
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The forgetful functor from modules over the ring of global functions of a scheme to abelian
 groups. -/
@@ -112,15 +114,15 @@ quasi-separated scheme.** There is an `N`, depending only on `X`, with `H^p(X, F
 quasi-coherent `𝒪_X`-module `F` and every `p ≥ N`. -/
 theorem exists_isZero_rightDerivedPlus_groupSections [CompactSpace X] [QuasiSeparatedSpace X] :
     ∃ N : ℕ, ∀ (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)), M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((groupSections X).rightDerivedPlus p).obj M) := by
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (groupSections X) p)).obj M) := by
   obtain ⟨n, U, hUaff, hUcov⟩ :=
     exists_finite_affineOpen_cover (⊤ : X.Opens) (by simpa using isCompact_univ (X := X))
-  refine ⟨X.coverDegreeBound U, fun M hM p hp => ?_⟩
+  refine ⟨(Scheme.coverDegreeBound X U), fun M hM p hp => ?_⟩
   have hp0 : (0 : ℤ) ≤ p := le_trans (Int.natCast_nonneg _) hp
   obtain ⟨k, rfl⟩ : ∃ k : ℕ, (k : ℤ) = p := ⟨p.toNat, Int.toNat_of_nonneg hp0⟩
-  have hk : X.coverDegreeBound U ≤ k := by exact_mod_cast hp
+  have hk : (Scheme.coverDegreeBound X U) ≤ k := by exact_mod_cast hp
   have hsep : ∀ i, (U i).toScheme.IsSeparated := fun i => by
-    have : IsAffine (U i).toScheme := hUaff i
+    have : AlgebraicGeometry.IsAffine (U i).toScheme := hUaff i
     infer_instance
   exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (groupSections X)
     (rfl : (k : ℤ) = (k : ℕ)) M).2
@@ -198,7 +200,7 @@ quasi-coherent cohomology lying in degrees `≤ b` has derived global sections i
 `≤ b + N - 1`. -/
 theorem isLE_groupDerivedSections_obj (N : ℕ)
     (hN : ∀ (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)), M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((groupSections X).rightDerivedPlus p).obj M))
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (groupSections X) p)).obj M))
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) j).obj E).IsQuasicoherent)
@@ -267,7 +269,7 @@ the degree of vanishing being shifted by the uniform bound `N` of
 `AlgebraicGeometry.exists_isZero_rightDerivedPlus_groupSections`. -/
 theorem isZero_hypercohomology_of_isLE (N : ℕ)
     (hN : ∀ (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)), M.IsQuasicoherent →
-      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((groupSections X).rightDerivedPlus p).obj M))
+      ∀ p : ℤ, (N : ℤ) ≤ p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (groupSections X) p)).obj M))
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) j).obj E).IsQuasicoherent)
@@ -310,3 +312,4 @@ theorem isIso_homology_RΓ_map_truncLEι
 end AlgebraicGeometry
 
 end
+end Stacks

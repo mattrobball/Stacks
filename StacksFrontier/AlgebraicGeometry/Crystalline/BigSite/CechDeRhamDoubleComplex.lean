@@ -37,6 +37,7 @@ consumed by `Crystalline.CosimplicialDoubleComplex.functor`.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,7 +50,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -108,8 +109,10 @@ instance hasProduct_affineObject {n : ℕ} (x : Fin (n + 1) → ι) :
 module `N` on `CRIS(X/S)` for the cover by the smooth-lift objects `D_i`, in the shape consumed by
 `Crystalline.CosimplicialDoubleComplex.functor`. -/
 def cechDeRhamDoubleComplex (N : SheafOfModules.{u} (crystallineStructureSheaf S))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     CochainComplex (CosimplicialObject (ModuleCat.{u} Γ(S.S.scheme, ⊤))) ℕ :=
   Stacks.CechSite.FinalCover.doubleComplex (affineObject hp L) (bigCrystalDeRhamPresheaf hN)
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

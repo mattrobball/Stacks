@@ -21,9 +21,10 @@ the situation preceding [Stacks Project, Tag 0D3P].
 * [Stacks Project, Tag 0D3P](https://stacks.math.columbia.edu/tag/0D3P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.Conormal (kernelIdeal)
 
@@ -34,7 +35,7 @@ namespace Deformation.AlgebraExtension
 variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasWeakSheafify J CommRingCat.{u}]
   {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
-  {M N : SheafOfModules.{u} (underlyingRingSheaf O)} (φ : M ⟶ N)
+  {M N : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)} (φ : M ⟶ N)
 
 /-- The pushout data of `P` along `φ`: the presentation `𝒪'_P ⟶ 𝒪` with the map
 `Ker(𝒪'_P ⟶ 𝒪) ≅ ℳ ⟶ 𝒩`. -/
@@ -62,9 +63,9 @@ noncomputable def pushoutAlongData (P : AlgebraExtension a M) : PresentationPush
             (congrArg (P.extension.obj.map f).hom (P.incl_kernelPreimage g))))).trans
           (PresheafOfModules.naturality_apply φ.val f (P.kernelPreimage g))
       smul_eq_zero := fun U g m => by
-        have h : (show (underlyingRingSheaf O).obj.obj U from
+        have h : (show (Sheaves.Differentials.underlyingRingSheaf O).obj.obj U from
             P.reduction.hom.app U (g : P.extension.obj.obj U)) = 0 := RingHom.mem_ker.1 g.property
-        have h2 : (show (underlyingRingSheaf O).obj.obj U from
+        have h2 : (show (Sheaves.Differentials.underlyingRingSheaf O).obj.obj U from
               P.reduction.hom.app U (g : P.extension.obj.obj U)) •
             (show N.val.obj U from m) = 0 := by
           rw [h, zero_smul]
@@ -133,3 +134,4 @@ noncomputable def isPushoutFunctor_pushoutFunctor : IsPushoutFunctor φ (pushout
 end Deformation.AlgebraExtension
 
 end
+end Stacks

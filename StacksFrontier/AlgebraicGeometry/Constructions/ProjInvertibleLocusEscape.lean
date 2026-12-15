@@ -334,8 +334,8 @@ is satisfied everywhere here. -/
 public theorem mem_nonvanishingLocus_degreeSection_iff_mem_basicOpen (m : ℕ)
     (f : projectiveGrading E m) (x : ProjectiveSpectrum (projectiveGrading E)) :
     x ∈ Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (projectiveGrading E))
-        (twistingSheaf (projectiveGrading E) (m : ℤ))
-        (degreeSection (projectiveGrading E) m f) ↔
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (projectiveGrading E) (m : ℤ))
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (projectiveGrading E) m f) ↔
       x ∈ AlgebraicGeometry.Proj.basicOpen (projectiveGrading E) (f : E.S) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, m = n * 1 := ⟨m, (Nat.mul_one m).symm⟩
   exact CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff' (projectiveGrading E) 1 n f
@@ -345,7 +345,7 @@ public theorem mem_nonvanishingLocus_degreeSection_iff_mem_basicOpen (m : ℕ)
 degree-preserving substitution `A ↦ X₀`, `B ↦ X₁²`, `C ↦ X₂³` followed by the canonical graded
 ring map of Tag 01MP. -/
 public def psi : letI := ProjTwistSectionRing.gradedRing (projectiveGrading E)
-    E.S →+* (⨁ n : ℕ, twistGlobalSections (projectiveGrading E) n) := by
+    E.S →+* (⨁ n : ℕ, AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (projectiveGrading E) n) := by
   letI := ProjTwistSectionRing.gradedRing (projectiveGrading E)
   exact (ProjTwistSectionRing.sectionsRingHom (projectiveGrading E)).comp
     (coverAlgHom E).toRingHom
@@ -355,8 +355,8 @@ attached to the image of that element under `A ↦ X₀`, `B ↦ X₁²`, `C ↦
 degree-`d` summand. -/
 public theorem psi_apply_homogeneous {d : ℕ} {f : E.S} (hf : f ∈ E.naturalGrading d) :
     letI := ProjTwistSectionRing.gradedRing (projectiveGrading E)
-    psi E f = DirectSum.of (twistGlobalSections (projectiveGrading E)) d
-      (degreeSection (projectiveGrading E) d
+    psi E f = DirectSum.of (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections (projectiveGrading E)) d
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (projectiveGrading E) d
         ⟨coverHom E f, coverAlgHom_mem_projectiveGrading E hf⟩) :=
   ProjTwistSectionRing.sectionsRingHom_apply_homogeneous (projectiveGrading E) d
     ⟨coverHom E f, coverAlgHom_mem_projectiveGrading E hf⟩
@@ -373,8 +373,8 @@ public theorem mem_preimage_basicOpen_iff_mem_nonvanishingLocus {d : ℕ} (_hd :
         AlgebraicGeometry.Proj.basicOpen E.naturalGrading f ↔
       (y.val : ProjectiveSpectrum (projectiveGrading E)) ∈
         Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj (projectiveGrading E))
-          (twistingSheaf (projectiveGrading E) (d : ℤ))
-          (degreeSection (projectiveGrading E) d
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (projectiveGrading E) (d : ℤ))
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (projectiveGrading E) d
             ⟨coverHom E f, coverAlgHom_mem_projectiveGrading E hf⟩) :=
   ((AlgebraicGeometry.Proj.mem_basicOpen E.naturalGrading f _).trans
       ((notMem_mapHom_base_iff E.naturalGrading (projectiveGrading E) (coverHom E) y hf).trans

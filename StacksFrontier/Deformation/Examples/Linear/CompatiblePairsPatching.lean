@@ -3,6 +3,7 @@ module
 public import StacksFrontier.RingTheory.MilnorPatching.ProjectiveModules
 public import StacksFrontier.RingTheory.Localization.Glueing.CategoricalPullback
 
+namespace Stacks
 open ModuleGlueing
 /-!
 # Compatible pairs of finite projective modules over a ring fibre product
@@ -47,7 +48,7 @@ construction below is formed from them.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
 open scoped ChangeOfRings
 
 namespace Deformation.Examples
@@ -176,3 +177,5 @@ public theorem exists_compatiblePairsModule_baseChangeEquiv
   exact ⟨hh.1.symm, hh.2.symm⟩
 
 end Deformation.Examples
+end
+end Stacks

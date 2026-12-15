@@ -44,6 +44,7 @@ separate, the henselization of `(R, ⊤)` being the zero ring.
 * [Stacks Project, Tag 09XI](https://stacks.math.columbia.edu/tag/09XI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uι u
@@ -212,3 +213,4 @@ public theorem exists_ringEquiv_henselization_iInf_pi_localization
     exact hcast _
 
 end
+end Stacks

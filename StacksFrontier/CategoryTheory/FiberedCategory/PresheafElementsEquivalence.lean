@@ -64,9 +64,10 @@ of a fibre with its image under the round trip. The backward direction is the Gr
 construction applied to the family of bijections, whose unit and counit are the identity on bases.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Pseudofunctor
+open _root_.CategoryTheory Opposite Pseudofunctor
 
 universe v₁ u₁ a b v₂ u₂ v₃ u₃
 
@@ -344,7 +345,7 @@ the fibres of the category of elements is not needed explicitly. -/
 noncomputable def elementsIsoClassEquiv {p : 𝒮 ⥤ C} [p.IsFibered] (F : Cᵒᵖ ⥤ Type a)
     (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
     (U : C) :
-    p.isoClassPresheaf.obj (op U) ≃ F.obj (op U) where
+    (Functor.isoClassPresheaf p).obj (op U) ≃ F.obj (op U) where
   toFun c := Quotient.liftOn c
     (fun x => elementsFiberEquiv F U ((fiberFunctorOfComp e.hom.w U).obj x))
     (by
@@ -379,23 +380,23 @@ noncomputable def elementsIsoClassEquiv {p : 𝒮 ⥤ C} [p.IsFibered] (F : Cᵒ
 the class of a chosen pullback of `x` along `f` names the restriction along `f` of the element
 named by the class of `x`. -/
 theorem elementsIsoClassEquiv_naturality {p : 𝒮 ⥤ C} [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (F : Cᵒᵖ ⥤ Type a)
+    (hp : (Functor.IsFiberedInGroupoids p)) (F : Cᵒᵖ ⥤ Type a)
     (e : StacksRepresentableCFG.EquivalenceOver p (presheafOfCategories (F ⋙ typeToCat)).p)
-    {U V : C} (f : V ⟶ U) (c : p.isoClassPresheaf.obj (op U)) :
-    elementsIsoClassEquiv F e V (p.isoClassPresheaf.map f.op c) =
+    {U V : C} (f : V ⟶ U) (c : (Functor.isoClassPresheaf p).obj (op U)) :
+    elementsIsoClassEquiv F e V ((Functor.isoClassPresheaf p).map f.op c) =
       F.map f.op (elementsIsoClassEquiv F e U c) := by
   let _ : p.IsPreFibered := hp.isFibered.toIsPreFibered
   induction c using Quotient.ind with
   | _ x =>
     change elementsIsoClassEquiv F e V
-      (p.isoClassPresheaf.map f.op (Functor.isoClassMk p x)) = _
+      ((Functor.isoClassPresheaf p).map f.op (Functor.isoClassMk p x)) = _
     rw [Functor.isoClassPresheaf_map_isoClassMk]
     change elementsFiberEquiv F V
-      ((fiberFunctorOfComp e.hom.w V).obj (p.pullbackFiber x f)) =
+      ((fiberFunctorOfComp e.hom.w V).obj ((Functor.pullbackFiber p x f))) =
         F.map f.op (elementsFiberEquiv F U ((fiberFunctorOfComp e.hom.w U).obj x))
     exact elementsFiberEquiv_map_of_isHomLift F f
       ((fiberFunctorOfComp e.hom.w U).obj x)
-      ((fiberFunctorOfComp e.hom.w V).obj (p.pullbackFiber x f))
+      ((fiberFunctorOfComp e.hom.w V).obj ((Functor.pullbackFiber p x f)))
       (e.hom.functor.map (Functor.IsPreFibered.pullbackMap x.property f))
       (isHomLift_map_of_comp e.hom.w f (Functor.IsPreFibered.pullbackMap x.property f)
           inferInstance)
@@ -405,3 +406,4 @@ end IsoClass
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

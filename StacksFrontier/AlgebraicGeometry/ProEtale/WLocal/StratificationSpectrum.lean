@@ -26,11 +26,13 @@ decompositions `E = E' ⨿ E''`, of the localizations `A^~_{Z(E', E'')}`. Its sp
 * [Stacks Project, Tag 0970](https://stacks.math.columbia.edu/tag/0970)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -40,26 +42,27 @@ variable {A : Type u} [CommRing A]
 `X_{E', E''} = Spec(A^~_{Z(E', E'')})` over all decompositions `E = E' ⨿ E''`. -/
 @[stacks 0970]
 def specStratificationRingIso (E : Finset A) :
-    Spec (.of (stratificationRing E)) ≅
+    AlgebraicGeometry.Spec (.of (stratificationRing E)) ≅
       ∐ fun E' : {E' : Finset A // E' ⊆ E} =>
-        Spec (.of (localizationRing (stratumIdeal E E') (stratumOpenElement E'.val))) :=
+        AlgebraicGeometry.Spec (.of (localizationRing (stratumIdeal E E') (stratumOpenElement E'.val))) :=
   have : Finite {E' : Finset A // E' ⊆ E} :=
     Finite.of_injective (fun E' => (⟨E'.val, Finset.mem_powerset.mpr E'.property⟩ :
       {s // s ∈ E.powerset})) fun _ _ h =>
         Subtype.ext (congrArg (fun k : {s // s ∈ E.powerset} => k.val) h)
-  (asIso (sigmaSpec fun E' : {E' : Finset A // E' ⊆ E} =>
+  (asIso (AlgebraicGeometry.sigmaSpec fun E' : {E' : Finset A // E' ⊆ E} =>
     CommRingCat.of (localizationRing (stratumIdeal E E') (stratumOpenElement E'.val)))).symm
 
 /-- The summand `X_{E', E''}` of `X_E` is embedded by `Spec` of the projection of `A_E` onto the
 factor `A^~_{Z(E', E'')}`. -/
 theorem ι_specStratificationRingIso_inv (E : Finset A) (E' : {E' : Finset A // E' ⊆ E}) :
     Sigma.ι (fun E' : {E' : Finset A // E' ⊆ E} =>
-        Spec (.of (localizationRing (stratumIdeal E E') (stratumOpenElement E'.val)))) E' ≫
+        AlgebraicGeometry.Spec (.of (localizationRing (stratumIdeal E E') (stratumOpenElement E'.val)))) E' ≫
       (specStratificationRingIso E).inv =
-      Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun E' : {E' : Finset A // E' ⊆ E} =>
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun E' : {E' : Finset A // E' ⊆ E} =>
         localizationRing (stratumIdeal E E') (stratumOpenElement E'.val)) E')) :=
-  ι_sigmaSpec _ E'
+  AlgebraicGeometry.ι_sigmaSpec _ E'
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

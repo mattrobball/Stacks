@@ -44,7 +44,7 @@ proof of [Stacks, Tag 03V0], of the trace formula for `π_X^m` to Tag 03V2 for `
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -52,39 +52,39 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) {X X' : B.Scheme} (g : X' ⟶ X) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X X' : B.Scheme} (g : X' ⟶ X) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- Restriction of scalars from `ℤ/ℓⁿ⁺¹` to `ℤ_ℓ`, on sheaves on the small étale site of
 Stacks 021B. -/
 abbrev padicRestrict (Z : B.Scheme) (n : ℕ) :
-    Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) ⥤
-      Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} ℤ_[ℓ]) :=
-  sheafCompose (SmallEtale.topology B Z.obj Z.property)
+    Sheaf (topology B Z.obj Z.property) (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))) ⥤
+      Sheaf (topology B Z.obj Z.property) (ModuleCat.{u + 1} ℤ_[ℓ]) :=
+  sheafCompose (topology B Z.obj Z.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (n + 1)))
 
 /-- The comparison `g⁻¹ ∘ res ⟶ res ∘ g⁻¹` of inverse image along `g` with restriction of scalars
 from `ℤ/ℓⁿ⁺¹` to `ℤ_ℓ`, on the small étale sites of Stacks 021B. -/
 abbrev padicRestrictInverseImage (n : ℕ) :=
   (coefficientSheafPullbackTwoSquare (AlgebraicGeometry.smallEtaleBaseChange B g)
-    (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B X'.obj X'.property)
+    (topology B X.obj X.property) (topology B X'.obj X'.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (p := ℓ) (n + 1))))
 
 /-- Sheaves of `ℤ_ℓ`-modules on the small étale site of Stacks 021B, read on Mathlib's small étale
 site. -/
 abbrev padicSheafEquiv (Z : B.Scheme) :
-    Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
+    Sheaf (topology B Z.obj Z.property) (ModuleCat.{u + 1} ℤ_[ℓ]) ⥤
       EtaleModules.{u, 0} ℤ_[ℓ] Z.obj :=
-  (SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor
+  (sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor
 
 /-- **The level `g⁻¹ Gₙ`, read on Mathlib's site, is the inverse image of `Gₙ` read on Mathlib's
 site**, for a sheaf `G` of `ℤ/ℓⁿ⁺¹`-modules on the small étale site of Stacks 021B of `X`: the
@@ -101,8 +101,8 @@ def padicLevelInverseImageIso (n : ℕ) (G : FiniteLevelSheaf.{u, u + 1} B X ℓ
         (ModuleCat.{u + 1} ℤ_[ℓ]) _ _)).app ((padicRestrict B ℓ X n).obj G) ≪≫
     (padicSheafEquiv B ℓ X').mapIso (asIso ((padicRestrictInverseImage B g ℓ n).app G))
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- The identification is natural in the sheaf of `ℤ/ℓⁿ⁺¹`-modules. -/
 lemma padicLevelInverseImageIso_hom_naturality (n : ℕ)
@@ -129,7 +129,7 @@ lemma padicLevelInverseImageIso_hom_naturality (n : ℕ)
 `ℤ/ℓⁿ⁺¹`-modules, through `ℤ/ℓⁿ⁺²` or directly. -/
 abbrev padicRestrictLevel (Z : B.Scheme) (n : ℕ) :
     LAdicSheaf.levelRestrict (ℓ := ℓ) Z n ⋙ padicRestrict B ℓ Z (n + 1) ⟶ padicRestrict B ℓ Z n :=
-  sheafCompose_map (SmallEtale.topology B Z.obj Z.property)
+  sheafCompose_map (topology B Z.obj Z.property)
     (ModuleCat.restrictScalarsComp'.{u + 1} (PadicInt.toZModPow (p := ℓ) (n + 2))
       (finiteLevelRingHom ℓ n) (PadicInt.toZModPow (n + 1)) (toZModPow_succ_comp ℓ n)).inv
 
@@ -143,7 +143,7 @@ def levelPullbackRestrict (n : ℕ) (H : FiniteLevelSheaf.{u, u + 1} B X ℓ n) 
     ((LAdicSheaf.levelRestrict X n).map ((LAdicSheaf.levelAdjunction g n).unit.app H) ≫
       (LAdicSheaf.levelPushforwardRestrictIso g n).inv.app _)
 
-variable [IsNoetherian X.obj] [IsNoetherian X'.obj]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian X'.obj]
 
 omit [AlgebraicGeometry.IsNoetherian X'.obj] in
 /-- The transition maps of `g⁻¹F` are the inverse images of those of `F` followed by the
@@ -163,8 +163,8 @@ private lemma level_change_chain {D : Type*} [Category* D] {O₀ O₁ O₂ O₃ 
     (U₀ : r₀ = ηB ≫ x₀) : ηA ≫ x₁ ≫ y ≫ z = ηA ≫ q ≫ x₀ := by
   rw [← reassoc_of% U₁, reassoc_of% K, N, U₀, reassoc_of% Nη]
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian X'.obj] in
 /-- **The comparisons of inverse image with restriction of scalars are compatible with the change
@@ -177,19 +177,19 @@ lemma padicRestrictInverseImage_levelPullbackRestrict (n : ℕ)
         (padicRestrict B ℓ X' (n + 1)).map (levelPullbackRestrict B g ℓ n H) ≫
         (padicRestrictLevel B ℓ X' n).app ((LAdicSheaf.levelPullback g n).obj H) =
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback (ModuleCat.{u + 1} ℤ_[ℓ])
-          (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B X'.obj X'.property)).map
+          (topology B X.obj X.property) (topology B X'.obj X'.property)).map
           ((padicRestrictLevel B ℓ X n).app H) ≫
         (padicRestrictInverseImage B g ℓ n).app H := by
   apply ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafAdjunctionContinuous
-    (ModuleCat.{u + 1} ℤ_[ℓ]) (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.topology B X'.obj X'.property)).homEquiv _ _ |>.injective
+    (ModuleCat.{u + 1} ℤ_[ℓ]) (topology B X.obj X.property)
+    (topology B X'.obj X'.property)).homEquiv _ _ |>.injective
   simp only [Adjunction.homEquiv_unit, Functor.map_comp]
   have U₁ := coefficientSheafPullbackTwoSquare_unit (AlgebraicGeometry.smallEtaleBaseChange B g)
-    (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B X'.obj X'.property)
+    (topology B X.obj X.property) (topology B X'.obj X'.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (p := ℓ) (n + 1 + 1)))
     ((LAdicSheaf.levelRestrict X n).obj H)
   have U₀ := coefficientSheafPullbackTwoSquare_unit (AlgebraicGeometry.smallEtaleBaseChange B g)
-    (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B X'.obj X'.property)
+    (topology B X.obj X.property) (topology B X'.obj X'.property)
     (ModuleCat.restrictScalars.{u + 1, 0, 0} (PadicInt.toZModPow (p := ℓ) (n + 1))) H
   have k : (LAdicSheaf.levelAdjunction g (n + 1)).unit.app ((LAdicSheaf.levelRestrict X n).obj H) ≫
       (LAdicSheaf.levelPushforward g (n + 1)).map (levelPullbackRestrict B g ℓ n H) =
@@ -207,12 +207,12 @@ lemma padicRestrictInverseImage_levelPullbackRestrict (n : ℕ)
     congr 1
   have N := (padicRestrictLevel B ℓ X n).naturality ((LAdicSheaf.levelAdjunction g n).unit.app H)
   have Nη := ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafAdjunctionContinuous
-    (ModuleCat.{u + 1} ℤ_[ℓ]) (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.topology B X'.obj X'.property)).unit.naturality ((padicRestrictLevel B ℓ X n).app H)
+    (ModuleCat.{u + 1} ℤ_[ℓ]) (topology B X.obj X.property)
+    (topology B X'.obj X'.property)).unit.naturality ((padicRestrictLevel B ℓ X n).app H)
   exact level_change_chain U₁ K N Nη U₀
 
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian X'.obj] in
 /-- **The identification of the levels is compatible with the change of level.** -/

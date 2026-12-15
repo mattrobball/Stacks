@@ -57,17 +57,19 @@ Existence of sheafification for presheaves of sets on the big fppf site is assum
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X)
     (hsep : IsSeparated B S hS U.obj.hom.hom) (p : ℕ)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
@@ -105,19 +107,19 @@ theorem exists_alternatingCechQuotientSpectralSequence
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 2} 1,
       (∀ (p : ℕ) (q : ℤ), Nonempty ((E.page 1).X ((p : ℤ), q) ≅
-        AddCommGrpCat.of (zExt ((koszulComplex B S hS X U).X p) F q))) ∧
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F q))) ∧
       (∀ p q : ℕ, Nonempty ((E.page 1).X ((p : ℤ), (q : ℤ)) ≃+
-        zExt (constantIntSheaf B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
+        CategoryTheory.Abelian.zExt (constantIntSheaf B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
           (diagonalComplementTwistedRestriction B S hS X U hsep p F) (q : ℤ))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 1).X (p, q))) ∧
-      SpectralSequence.AbutsTo E
-        (fun n ↦ AddCommGrpCat.of (zExt (constantIntSheaf B S hS X) F n)) ∧
+      CategoryTheory.SpectralSequence.AbutsTo E
+        (fun n ↦ AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F n)) ∧
       (∀ n : ℕ, Nonempty (AddCommGrpCat.of (Sheaf.H F n) ≅
-        AddCommGrpCat.of (zExt (constantIntSheaf B S hS X) F (n : ℤ)))) ∧
+        AddCommGrpCat.of (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS X) F (n : ℤ)))) ∧
       (∀ p q : ℕ, Nonempty (AddCommGrpCat.of
           (Sheaf.H (diagonalComplementTwistedRestriction B S hS X U hsep p F) q) ≅
         AddCommGrpCat.of
-          (zExt (constantIntSheaf B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
+          (CategoryTheory.Abelian.zExt (constantIntSheaf B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
             (diagonalComplementTwistedRestriction B S hS X U hsep p F) (q : ℤ)))) ∧
       ∀ p : ℕ, Nonempty (diagonalComplementTwistedRestriction B S hS X U hsep p F ≅
         (presheafToSheaf (topology B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep))
@@ -131,7 +133,7 @@ theorem exists_alternatingCechQuotientSpectralSequence
   refine ⟨E, hE, fun p q => ?_, hvanish, hAbuts, hH, fun p q =>
     ⟨sheafHIsoZExt B S hS (diagonalComplementQuotient B S hS X U (p + 1) hsep)
       (diagonalComplementTwistedRestriction B S hS X U hsep p F) q⟩,
-    fun p => ⟨characterTwistTensorIso (diagonalComplementSignCharacter (p + 1))
+    fun p => ⟨CategoryTheory.characterTwistTensorIso (diagonalComplementSignCharacter (p + 1))
       ((diagonalComplementQuotientRestriction B S hS X U (p + 1) hsep).obj F).obj
       (diagonalComplementQuotientAut B S hS X U (p + 1) hsep)⟩⟩
   obtain ⟨e⟩ := hE p (q : ℤ)
@@ -141,3 +143,4 @@ theorem exists_alternatingCechQuotientSpectralSequence
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

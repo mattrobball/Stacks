@@ -38,9 +38,10 @@ minimal representative of Stacks 0BCD
 * [Stacks Project, Tag 0DKY](https://stacks.math.columbia.edu/tag/0DKY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u
 
@@ -156,3 +157,4 @@ theorem exists_isStrictlyGE_model_away_of_isGE_totalDerived_field {R L : Type u}
 end StacksDraft.Perfect
 
 end
+end Stacks

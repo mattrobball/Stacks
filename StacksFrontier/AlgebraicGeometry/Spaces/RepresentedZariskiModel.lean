@@ -61,9 +61,10 @@ identifications in play respect the inclusions and the structure maps.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback
 
 universe u
@@ -140,6 +141,7 @@ theorem Adjunction.mapIso_symm_trans_counit_hom_comp {C D : Type*} [Category C] 
 end CategoryTheory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Unit
 
@@ -153,9 +155,9 @@ theorem unitToPushforwardObjUnit_comparisonComp {F : C ⥤ D} {G : D ⥤ E} [F.I
     {R : Sheaf J RingCat.{u}} {R' : Sheaf K RingCat.{u}} {R'' : Sheaf L RingCat.{u}}
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
-    unitToPushforwardObjUnit φ ≫ (pushforward.{u} φ).map (unitToPushforwardObjUnit ψ) ≫
-        (pushforwardComp.{u} φ ψ).hom.app (unit R'') =
-      unitToPushforwardObjUnit (comparisonComp φ ψ) :=
+    _root_.SheafOfModules.unitToPushforwardObjUnit φ ≫ (_root_.SheafOfModules.pushforward.{u} φ).map (_root_.SheafOfModules.unitToPushforwardObjUnit ψ) ≫
+        (_root_.SheafOfModules.pushforwardComp.{u} φ ψ).hom.app (_root_.SheafOfModules.unit R'') =
+      _root_.SheafOfModules.unitToPushforwardObjUnit (comparisonComp φ ψ) :=
   rfl
 
 /-- The unit map is carried by `CategoryTheory.SheafOfModules.pushforwardCongr₂` to the unit map
@@ -165,8 +167,8 @@ theorem unitToPushforwardObjUnit_pushforwardCongr₂ {F G : C ⥤ D} [F.IsContin
     (φ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     {ψ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R'} (e : F ≅ G)
     (he : φ ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom _ _ _).app R' = ψ) :
-    unitToPushforwardObjUnit φ ≫ (pushforwardCongr₂.{u} φ e he).hom.app (unit R') =
-      unitToPushforwardObjUnit ψ := by
+    _root_.SheafOfModules.unitToPushforwardObjUnit φ ≫ (_root_.SheafOfModules.pushforwardCongr₂.{u} φ e he).hom.app (_root_.SheafOfModules.unit R') =
+      _root_.SheafOfModules.unitToPushforwardObjUnit ψ := by
   subst he
   rfl
 
@@ -177,8 +179,8 @@ theorem unitToPushforwardObjUnit_pushforwardCongr₂_inv {F G : C ⥤ D} [F.IsCo
     (φ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     {ψ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R'} (e : F ≅ G)
     (he : φ ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom _ _ _).app R' = ψ) :
-    unitToPushforwardObjUnit ψ ≫ (pushforwardCongr₂.{u} φ e he).inv.app (unit R') =
-      unitToPushforwardObjUnit φ := by
+    _root_.SheafOfModules.unitToPushforwardObjUnit ψ ≫ (_root_.SheafOfModules.pushforwardCongr₂.{u} φ e he).inv.app (_root_.SheafOfModules.unit R') =
+      _root_.SheafOfModules.unitToPushforwardObjUnit φ := by
   rw [← unitToPushforwardObjUnit_pushforwardCongr₂ φ e he, Category.assoc, ← NatTrans.comp_app,
     Iso.hom_inv_id, NatTrans.id_app, Category.comp_id]
 
@@ -187,20 +189,21 @@ end Unit
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pulling a function on an open `O` of `Y` back along a morphism `b : P ⟶ O` is pulling it back
 along `f` to `f⁻¹(O)` and then along `a : P ⟶ f⁻¹(O)`, as soon as `a` and `b` agree over `Y`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop_of_preimage {X Y P : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.topIso_inv_appTop_of_preimage {X Y P : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (O : Y.Opens) (a : P ⟶ (f ⁻¹ᵁ O).toScheme) (b : P ⟶ O.toScheme)
     (h : a ≫ (f ⁻¹ᵁ O).ι ≫ f = b ≫ O.ι) :
     f.app O ≫ (f ⁻¹ᵁ O).topIso.inv ≫ a.appTop = O.topIso.inv ≫ b.appTop := by
   have hb : b = a ≫ f.resLE O (f ⁻¹ᵁ O) le_rfl := by
-    rw [← cancel_mono O.ι, Category.assoc, Scheme.Hom.resLE_comp_ι, ← h]
+    rw [← cancel_mono O.ι, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← h]
   have h2 := Scheme.Opens.topIso_inv_appTop_of_comp f O (f.resLE O (f ⁻¹ᵁ O) le_rfl)
-    (Scheme.Hom.resLE_comp_ι _ _)
-  rw [hb, Scheme.Hom.comp_appTop, ← Category.assoc, ← h2, Category.assoc]
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _)
+  rw [hb, AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc, ← h2, Category.assoc]
 
 section Spelling
 
@@ -280,7 +283,7 @@ noncomputable abbrev zariskiModel :
             AlgebraicSpaces B S hS).obj
         (⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩ :
             AlgebraicSpaces B S hS).property :=
-  (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS T).functor) ⋙
     structureModulesToModules B S hS ⟨yoneda.obj T,
@@ -331,12 +334,12 @@ theorem selfOpensStructureMap_comp_selfOpensFunctorIso :
   apply Sheaf.hom_ext
   refine NatTrans.ext (funext fun O => ?_)
   have h1 : (representedSmallEtaleEquivalence B S hS T).counit.app
-      (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+      (SmallEtale.opensObj (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property O.unop) = 𝟙 _ :=
-    @Subsingleton.elim _ (_root_.AlgebraicGeometry.SmallEtale.subsingleton_hom_opensToSmallEtale
+    @Subsingleton.elim _ (SmallEtale.subsingleton_hom_opensToSmallEtale
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property _ O.unop)
       _ _
-  have h2 : ((((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+  have h2 : ((((SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T)
         T.left.property).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology ↥((BigFppfOver.toScheme B S hS).obj T))
@@ -347,7 +350,7 @@ theorem selfOpensStructureMap_comp_selfOpensFunctorIso :
           (representedSchemeStructureSheaf B S hS T))).hom.app O) = 𝟙 _ := by
     change (representedSchemeStructureSheaf B S hS T).obj.map
         ((representedSmallEtaleEquivalence B S hS T).counit.app
-          (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+          (SmallEtale.opensObj (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property O.unop)).op = 𝟙 _
     exact (congrArg (fun k => (representedSchemeStructureSheaf B S hS T).obj.map
           (Quiver.Hom.op k)) h1).trans
@@ -369,11 +372,11 @@ theorem selfOpensStructureMap_comp_selfOpensFunctorIso :
 restriction to the Zariski opens read as étale charts directly. -/
 noncomputable def zariskiRestrictionIso :
     (representedSmallEtaleModuleEquivalence B S hS T).inverse ⋙
-        _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property ≅
       zariskiRestriction₀ B S hS T :=
   SheafOfModules.pushforwardComp.{u}
-      (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+      (SmallEtale.structureMap (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
       (Stacks.SheafOfModules.reindexBackSharp
         (J' := SmallEtale.topology B S hS (yoneda.obj T))
@@ -387,7 +390,7 @@ noncomputable def zariskiRestrictionIso :
 /-- The Zariski model functor is left adjoint to restriction to the Zariski opens. -/
 noncomputable def zariskiModelAdjunction :
     zariskiModel B S hS T ⊣ zariskiRestriction B S hS T :=
-  (((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+  (((SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).comp
     (representedSmallEtaleModuleEquivalence B S hS T).toAdjunction).comp
     (structureModulesEquivalence B S hS ⟨yoneda.obj T,
@@ -404,20 +407,20 @@ theorem isIso_zariskiModelAdjunction_counit_app
             AlgebraicSpaces B S hS).obj
         (⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩ :
             AlgebraicSpaces B S hS).property)
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     IsIso ((zariskiModelAdjunction B S hS T).counit.app N) := by
   let E := representedSmallEtaleModuleEquivalence B S hS T
-  have hG : (E.inverse.obj N).IsQuasicoherentOnSite :=
+  have hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj N)) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS T _).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (E.counitIso.app N).symm hN)
-  have hc := _root_.AlgebraicGeometry.SmallEtale.isIso_counit (associatedBigEtaleSite B)
+  have hc := SmallEtale.isIso_counit (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj T) T.left.property (E.inverse.obj N) hG
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule _ _ _ _ hG)
+    (SmallEtale.isQuasicoherent_restrictModule _ _ _ _ hG)
   have h : (zariskiModelAdjunction B S hS T).counit.app N =
       (zariskiModel B S hS T).map ((zariskiRestrictionIso B S hS T).inv.app N) ≫
         (structureModulesToModules B S hS
             ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩).map
-          (E.functor.map ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+          (E.functor.map ((SmallEtale.associatedModuleAdjunction
             (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
             T.left.property).counit.app (E.inverse.obj N)) ≫ E.counit.app N) := by
     simp [zariskiModelAdjunction, structureModulesEquivalence]
@@ -425,13 +428,13 @@ theorem isIso_zariskiModelAdjunction_counit_app
   rw [h]
   have h2 : IsIso ((zariskiModel B S hS T).map ((zariskiRestrictionIso B S hS T).inv.app N)) :=
     Iso.isIso_hom ((zariskiModel B S hS T).mapIso ((zariskiRestrictionIso B S hS T).app N).symm)
-  have h3 : IsIso (E.functor.map ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+  have h3 : IsIso (E.functor.map ((SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
       T.left.property).counit.app (E.inverse.obj N))) := Functor.map_isIso _ _
   have h4 : IsIso (E.counit.app N) := Iso.isIso_hom (E.counitIso.app N)
   have h5 : IsIso ((structureModulesToModules B S hS
       ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩).map
-      (E.functor.map ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+      (E.functor.map ((SmallEtale.associatedModuleAdjunction
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
         T.left.property).counit.app (E.inverse.obj N)) ≫ E.counit.app N)) :=
     Functor.map_isIso _ _
@@ -530,7 +533,7 @@ theorem zariskiRestrictionDefiningIdealIso_inv_comp :
         (zariskiRestriction B S hS T).map (representedDefiningIdealι B S hS T Z) =
       Stacks.ClosedImmersion.idealSheafι (zariskiClosedImmersion B S hS T Z).toLRSHom.toShHom ≫
         SheafOfModules.unitToPushforwardObjUnit (zariskiRestrictionSharp B S hS T) :=
-  Iso.inv_comp_eq_comp_hom_of_hom_comp_eq _
+  CategoryTheory.Iso.inv_comp_eq_comp_hom_of_hom_comp_eq _
     (chartUnitIso B S hS ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩
         (idEtaleChart B S hS T))
     (chartSchemePushforwardDefiningIdealIso_hom_comp_ι B S hS T Z)
@@ -563,9 +566,9 @@ theorem definingIdealSheafZariskiModelIso_inv_comp_ι :
     (representedDefiningIdealModule B S hS T Z)
     (isQuasicoherentOnSite_definingIdealSheaf B S hS
       ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩ Z)
-  have h := (zariskiModelAdjunction B S hS T).mapIso_symm_trans_counit_hom_comp
+  have h := (CategoryTheory.Adjunction.mapIso_symm_trans_counit_hom_comp (zariskiModelAdjunction B S hS T)
     (representedDefiningIdealι B S hS T Z) (zariskiRestrictionDefiningIdealIso B S hS T Z) _ _
-    (zariskiRestrictionDefiningIdealIso_inv_comp B S hS T Z)
+    (zariskiRestrictionDefiningIdealIso_inv_comp B S hS T Z))
   exact h
 
 end Ideal
@@ -620,7 +623,7 @@ noncomputable def openChartFunctorBaseChangeIso :
         Functor.isoWhiskerRight (Functor.isoWhiskerLeft _
           (representedSmallEtaleEquivalence B S hS T).counitIso) _ ≪≫
         Functor.isoWhiskerRight (Functor.rightUnitor _) _ ≪≫
-        (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso
+        (SmallEtale.baseChangeOpensIso
           (associatedBigEtaleSite B) g.left).symm)) ≪≫
     Functor.isoWhiskerLeft _ (selfOpensFunctorIso B S hS T').symm
 
@@ -631,10 +634,10 @@ theorem openChartFunctorBaseChangeIso_hom_app_comp
     (V : (chartScheme (idEtaleChart B S hS T)).Opens) :
     (BigFppfOver.toScheme B S hS).map
         ((openChartFunctorBaseChangeIso B S hS g hg).hom.app V).hom.left ≫
-      Scheme.Opens.ι (idChartSchemeHom B S hS g ⁻¹ᵁ V) ≫ idChartSchemeHom B S hS g =
+      AlgebraicGeometry.Scheme.Opens.ι (idChartSchemeHom B S hS g ⁻¹ᵁ V) ≫ idChartSchemeHom B S hS g =
     (BigFppfOver.toScheme B S hS).map
       (hg.snd ((openChartFunctor B S hS (yoneda.obj T) (idEtaleChart B S hS T)).obj V).obj.hom) ≫
-      Scheme.Opens.ι V := by
+      AlgebraicGeometry.Scheme.Opens.ι V := by
   let g₀ := idChartSchemeHom B S hS g
   let k := (openChartFunctorBaseChangeIso B S hS g hg).hom.app V
   let X := (openChartFunctor B S hS (yoneda.obj T) (idEtaleChart B S hS T)).obj V
@@ -701,8 +704,8 @@ theorem structureMap_comp_openChartBaseChangeIso :
     (Scheme.Opens.topIso_inv_appTop_of_preimage g₀ V _ _ hk) x
   have hR : (SheafOfModules.comparisonComp (zariskiRestrictionSharp B S hS T)
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg)).hom.app (op V) =
-      (forget₂ CommRingCat RingCat).map ((Scheme.Opens.topIso V).inv ≫
-        Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
+      (forget₂ CommRingCat RingCat).map ((AlgebraicGeometry.Scheme.Opens.topIso V).inv ≫
+        AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
           (hg.snd ((openChartFunctor B S hS (yoneda.obj T)
               (idEtaleChart B S hS T)).obj V).obj.hom))) := by
     rfl
@@ -712,15 +715,15 @@ theorem structureMap_comp_openChartBaseChangeIso :
           RingCat.{u} (Opens.grothendieckTopology ↥(chartScheme (idEtaleChart B S hS T)))
           (SmallEtale.topology B S hS (yoneda.obj T'))).app
           (representedStructureRingSheaf B S hS T')).hom.app (op V) =
-      (forget₂ CommRingCat RingCat).map (Scheme.Hom.app g₀ V ≫ (g₀ ⁻¹ᵁ V).topIso.inv ≫
-        Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map k.hom.left)) := by
+      (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Hom.app g₀ V ≫ (g₀ ⁻¹ᵁ V).topIso.inv ≫
+        AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map k.hom.left)) := by
     rfl
   rw [hL, hR]
   exact H
 /-- The direct image of sheaves of modules along `g₀` has a left adjoint. -/
 instance isRightAdjoint_pushforward_idChartSchemeHom :
     (SheafOfModules.pushforward.{u} (idChartSchemeHom B S hS g).toRingCatSheafHom).IsRightAdjoint :=
-  inferInstanceAs (Scheme.Modules.pushforward (idChartSchemeHom B S hS g)).IsRightAdjoint
+  inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward (idChartSchemeHom B S hS g)).IsRightAdjoint
 
 /-- **The direct images commute with restriction to the Zariski opens**:
 `R_T ∘ g_* ≅ g₀_* ∘ R_{T'}`, for `g₀` the morphism of schemes underlying `g`. -/
@@ -765,9 +768,9 @@ theorem structureModulePullbackMap_transpose_comp_chartIso :
           ⟨yoneda.obj T', AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩)) =
       SheafOfModules.unitToPushforwardObjUnit
         (smallBaseChangeSharp B S hS (representedSpaceMap B S hS g) hg) := by
-  apply (Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS
+  apply (CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS
       ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩)).map_injective
-  refine ((Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS
+  refine ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS
       ⟨yoneda.obj T, AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T⟩)).map_comp _ _).trans ?_
   have h1 := moduleSheafFunctor_map_homEquiv_structureModulePullbackMap B S hS
     (representedSpaceMap B S hS g)
@@ -950,7 +953,7 @@ theorem zariskiModelPullbackIso_inv_app_unit_comp :
   let adj₂ := (zariskiModelAdjunction B S hS T).comp
     (modulePullbackAdjunction B S hS (representedSpaceMap B S hS g))
   apply (adj₁.homEquiv _ _).injective
-  refine (Adjunction.homEquiv_app_comp_conjugateEquiv adj₂ adj₁
+  refine (CategoryTheory.Adjunction.homEquiv_app_comp_conjugateEquiv adj₂ adj₁
     (zariskiModelPullbackIso B S hS g hg).inv _).trans ?_
   refine (congrArg (_ ≫ ·) (congrArg (fun t => NatTrans.app t _)
     (conjugateEquiv_zariskiModelPullbackIso_inv B S hS g hg))).trans ?_
@@ -961,7 +964,7 @@ theorem zariskiModelPullbackIso_inv_app_unit_comp :
         (zariskiRestriction B S hS T).map
           ((modulePullbackAdjunction B S hS (representedSpaceMap B S hS g)).homEquiv _ _
             (structureModulePullbackMap B S hS (representedSpaceMap B S hS g))) := by
-    exact (Adjunction.comp_homEquiv_map_comp _ _ _ _).trans
+    exact (CategoryTheory.Adjunction.comp_homEquiv_map_comp _ _ _ _).trans
       (congrArg (· ≫ _) (homEquiv_zariskiUnitMap B S hS T))
   have h₁ : adj₁.homEquiv _ (SheafOfModules.unit (representedStructureRingSheaf B S hS T'))
       ((zariskiModel B S hS T').map
@@ -971,7 +974,7 @@ theorem zariskiModelPullbackIso_inv_app_unit_comp :
       SheafOfModules.unitToPushforwardObjUnit (idChartSchemeHom B S hS g).toRingCatSheafHom ≫
         (SheafOfModules.pushforward.{u} (idChartSchemeHom B S hS g).toRingCatSheafHom).map
           (SheafOfModules.unitToPushforwardObjUnit (zariskiRestrictionSharp B S hS T')) := by
-    refine (Adjunction.comp_homEquiv_map_comp _ _ _ _).trans ?_
+    refine (CategoryTheory.Adjunction.comp_homEquiv_map_comp _ _ _ _).trans ?_
     exact congrArg₂ (· ≫ ·) (RingedSpaceModuleAdjunction.homEquiv_modulePullbackUnitToUnit _)
       (congrArg _ (homEquiv_zariskiUnitMap B S hS T'))
   refine (congrArg (· ≫ _) h₂).trans ?_
@@ -1074,7 +1077,7 @@ theorem idealSheafMap_eq_zariskiModel :
   have hu := zariskiModelPullbackIso_inv_app_unit_comp' B S hS g hg
   have := mono_map_definingIdealSheaf_ι B S hS
     (X := ⟨yoneda.obj T', AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T'⟩) Z
-  have key := comp_eq_of_square_of_mono (zariskiModelPullbackIso B S hS g hg)
+  have key := CategoryTheory.comp_eq_of_square_of_mono (zariskiModelPullbackIso B S hS g hg)
     (ι₀_B := Stacks.ClosedImmersion.idealSheafι
       (zariskiClosedImmersion B S hS T Z').toLRSHom.toShHom)
     (ι₀_A := Stacks.ClosedImmersion.idealSheafι
@@ -1099,3 +1102,4 @@ end Key
 end AlgebraicGeometry.Space
 
 end
+end Stacks

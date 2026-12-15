@@ -33,9 +33,10 @@ definitionally `CategoryTheory.OverShriek.fibreOfSection` of `q` over the identi
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -79,18 +80,19 @@ theorem iteratedSliceBackward_comp_fiber_eq_fibreOfSection (V : Over X)
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structural morphism of the fibre of `q : F ⟶ h_V` over the tautological section is
 `q`**, up to the isomorphism identifying the lower-shriek extension of that fibre with `F`. -/
 theorem Space.relocalizeToYoneda_fibreOfSection_eq
     (V : BigFppfOver B S hS) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : F ⟶ yoneda.obj V) :
-    ∃ e : (OverShriek.relocalizePresheafFunctor V.hom).obj
-        (OverShriek.fibreOfSection V.hom q (𝟙 (yoneda.obj V))) ≅ F,
-      OverShriek.relocalizeToYoneda V.hom
-        (OverShriek.fibreOfSection V.hom q (𝟙 (yoneda.obj V))) = e.hom ≫ q := by
-  have hpb := OverShriek.isPullback_relocalizeFibreOfSectionMap V.hom q (𝟙 (yoneda.obj V))
+    ∃ e : (CategoryTheory.OverShriek.relocalizePresheafFunctor V.hom).obj
+        (CategoryTheory.OverShriek.fibreOfSection V.hom q (𝟙 (yoneda.obj V))) ≅ F,
+      CategoryTheory.OverShriek.relocalizeToYoneda V.hom
+        (CategoryTheory.OverShriek.fibreOfSection V.hom q (𝟙 (yoneda.obj V))) = e.hom ≫ q := by
+  have hpb := CategoryTheory.OverShriek.isPullback_relocalizeFibreOfSectionMap V.hom q (𝟙 (yoneda.obj V))
   exact ⟨hpb.isoIsPullback _ _ IsPullback.of_id_fst,
     (hpb.isoIsPullback_hom_snd _ _ IsPullback.of_id_fst).symm⟩
 
@@ -99,13 +101,13 @@ structural morphism of its slice fibre.** The fibre is read over the site of `V`
 structural morphism is the one to the representable presheaf of the terminal object of that
 site. -/
 theorem Space.holdsOnEveryEtaleChart_toYonedaId_iteratedSliceFiber
-    (P : MorphismProperty Scheme.{u}) (V : BigFppfOver B S hS)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (V : BigFppfOver B S hS)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : F ⟶ yoneda.obj V)
     (hq : Space.HoldsOnEveryEtaleChart B S hS P q) :
     Space.HoldsOnEveryEtaleChart B V.left.obj V.left.property P
       (Space.toYonedaId B V.left.obj V.left.property
-        ((Over.iteratedSliceBackward V).op ⋙ OverShriek.fiber (𝟙 (yoneda.obj V)) q)) := by
-  rw [OverShriek.iteratedSliceBackward_comp_fiber_eq_fibreOfSection]
+        ((Over.iteratedSliceBackward V).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V)) q)) := by
+  rw [CategoryTheory.OverShriek.iteratedSliceBackward_comp_fiber_eq_fibreOfSection]
   obtain ⟨e, he⟩ := Space.relocalizeToYoneda_fibreOfSection_eq B S hS V q
   exact (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B V.left.obj S V.left.property hS
     V.hom P _).1 (he ▸ (Space.holdsOnEveryEtaleChart_iso_comp_iff B S hS P e.hom q).2 hq)
@@ -113,3 +115,4 @@ theorem Space.holdsOnEveryEtaleChart_toYonedaId_iteratedSliceFiber
 end AlgebraicGeometry
 
 end
+end Stacks

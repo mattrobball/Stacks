@@ -113,13 +113,14 @@ tagged result of the source, and the covering declarations for [Stacks, Tag 0G03
 * [Stacks Project, Tag 0E2K](https://stacks.math.columbia.edu/tag/0E2K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
@@ -132,6 +133,7 @@ attribute [local instance] Stacks.AssociatedSheaf.hasModuleSheafify
   Stacks.AssociatedSheaf.moduleSheafifyWEqualsLocallyBijective
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The symmetry of the derived tensor product -/
 
@@ -146,7 +148,7 @@ commutativity constraint of [Stacks, Tag 0FPB], read through
 the derived tensor bifunctor of [Stacks, Tag 06YU] as its tensor product on the nose
 (`Stacks.SheafOfModules.DerivedMonoidal.curriedTensor_canonicalDerivedMonoidal`), so no transport
 appears in the statement. -/
-def derivedTensorSymmIso (A B : DerivedCategory (Modules R)) :
+def derivedTensorSymmIso (A B : DerivedCategory (DerivedTensor.RingedSite.Modules R)) :
     ((derivedTensorProductFunctor R).obj A).obj B ≅
       ((derivedTensorProductFunctor R).obj B).obj A :=
   letI := canonicalDerivedMonoidal R
@@ -159,7 +161,7 @@ end Symmetry
 
 section ClosedImmersion
 
-variable {Z W : Scheme.{u}} (i : Z ⟶ W) [IsClosedImmersion i]
+variable {Z W : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion i]
 
 /-- **`Ri_*` of a zero object is a zero object.**  Along a closed immersion `Ri_*` is the functor
 `i_*` induces on derived categories, by
@@ -246,7 +248,7 @@ The hypothesis is carried across the closed immersion by
 `isZero_derivedTensorResidueFieldSkyscraper_of_isZero_derivedPullback` and then handed to
 [Stacks, Tag 0G03] part (6) in the form
 `AlgebraicGeometry.exists_mem_forall_isZero_stalkHomology_of_isZero_derivedTensorSkyscraper`. -/
-theorem exists_mem_forall_isZero_stalkHomology_caseI [IsNoetherian W]
+theorem exists_mem_forall_isZero_stalkHomology_caseI [AlgebraicGeometry.IsNoetherian W]
     (z : Z) (K : DerivedCategory (SheafOfModules.{u} W.ringCatSheaf))
     (hK : RingedSpace.IsPerfect (X := W.toRingedSpace) K)
     (h : IsZero (((derivedTensorProductFunctor Z.toRingedSpace.sheaf).obj
@@ -272,7 +274,7 @@ The hypothesis of `exists_mem_forall_isZero_stalkHomology_caseI` is produced by 
 disjoint-support vanishing of
 `Stacks.SheafOfModules.DerivedTensorStalk.isZero_derivedTensor_of_disjoint_support`: the
 skyscraper at `z` is supported on `closure {z} = {z}`, which is disjoint from `T`. -/
-theorem exists_mem_forall_isZero_stalkHomology_caseI_of_cohomologySupportedOn [IsNoetherian W]
+theorem exists_mem_forall_isZero_stalkHomology_caseI_of_cohomologySupportedOn [AlgebraicGeometry.IsNoetherian W]
     (z : Z) (hz : IsClosed ({z} : Set Z)) (T : Set Z) (hzT : z ∉ T)
     (K : DerivedCategory (SheafOfModules.{u} W.ringCatSheaf))
     (hK : RingedSpace.IsPerfect (X := W.toRingedSpace) K)
@@ -296,8 +298,8 @@ end ClosedImmersion
 
 section FibreSquare
 
-variable {k : Type u} [Field k] {S Y : Scheme.{u}}
-  (q : S ⟶ Spec (.of k)) (g : Y ⟶ S) (s : Spec (.of k) ⟶ S) (hs : s ≫ q = 𝟙 _)
+variable {k : Type u} [Field k] {S Y : AlgebraicGeometry.Scheme.{u}}
+  (q : S ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ S) (s : AlgebraicGeometry.Spec (.of k) ⟶ S) (hs : s ≫ q = 𝟙 _)
 
 /-- **Case I of [Stacks, Tag 0G0R] at the source's own closed immersion.**  With `X = Y_s ×_k S`
 the constant family and `i : Y_s ×_k Y_s ⟶ X ×_S Y` the comparison morphism of
@@ -311,7 +313,7 @@ the hypothesis is the vanishing of its derived tensor product with the skyscrape
 off the diagonal — supplied by
 `Stacks.SheafOfModules.DerivedTensorStalk.isZero_derivedTensor_of_disjoint_support`. -/
 theorem exists_mem_forall_isZero_stalkHomology_caseI_fibreSquare
-    [IsNoetherian (Limits.pullback (constantFamilyπ q g s) g)]
+    [AlgebraicGeometry.IsNoetherian (Limits.pullback (constantFamilyπ q g s) g)]
     (z : ↥(Limits.pullback (fibreAtRationalPointπ g s) (fibreAtRationalPointπ g s)))
     (K : DerivedCategory (SheafOfModules.{u}
       (Limits.pullback (constantFamilyπ q g s) g).ringCatSheaf))
@@ -341,3 +343,4 @@ end FibreSquare
 end AlgebraicGeometry
 
 end
+end Stacks

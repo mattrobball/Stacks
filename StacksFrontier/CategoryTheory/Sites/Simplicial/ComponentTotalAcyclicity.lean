@@ -39,9 +39,10 @@ sheaf, the module sections and the `Ext`-groups all sit at the universe of the s
 * [Stacks Project, Tag 0D6Y](https://stacks.math.columbia.edu/tag/0D6Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Stacks.Cohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Stacks.Cohomology
 
 universe u
 
@@ -129,3 +130,4 @@ theorem isTotallyAcyclic_componentModule_of_injective
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

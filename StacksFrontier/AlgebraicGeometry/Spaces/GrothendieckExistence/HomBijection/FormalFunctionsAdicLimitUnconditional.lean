@@ -53,24 +53,26 @@ of the terms of the two towers
 * [Stacks Project, Tag 02OC](https://stacks.math.columbia.edu/tag/02OC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.IntertwinedFiltration Stacks.IntertwinedFiltration.C1573
+open _root_.CategoryTheory Stacks.IntertwinedFiltration Stacks.IntertwinedFiltration.C1573
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
 section Tower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {A : Type u} [CommRing A]
   (φ : A →+* ↥(GlobalSectionRing
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))))
@@ -100,8 +102,8 @@ end Tower
 
 section OverAffine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {A : Type u} [CommRing A] [IsNoetherianRing A]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] {A : Type u} [CommRing A] [IsNoetherianRing A]
   (α : A ≃+* Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ schemeSpace V) (hf : IsProper B S hS f.hom)
   (φ : A →+* ↥(GlobalSectionRing
@@ -144,10 +146,10 @@ end OverAffine
 
 section Situation
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : AlgebraicSpaces B (Spec (.of A)) hA} [IsNoetherianRing A]
-  (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f.hom)
-  (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) [IsCoherent B (Spec (.of A)) hA X.obj
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} [IsNoetherianRing A]
+  (f : X ⟶ schemeSpace (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+  (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) [IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj
       X.property F]
   (I : Ideal A) (p : ℕ)
 
@@ -217,3 +219,4 @@ end Situation
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

@@ -45,6 +45,7 @@ file shows that their derived categories of modules are the same.
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_smallEtaleRingedToposHomComp
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -56,17 +57,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) {Z : AlgebraicSpaces B W hW} {Y : AlgebraicSpaces B S hS}
-  (ε : (OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
+  (ε : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj ≅ Y.obj)
 
 /-! ### The small étale sites and the modules -/
 
@@ -84,7 +86,7 @@ instance smallerBaseSmallEtaleEquivalenceOfIso_functor_isContinuous :
       (SmallEtale.topology B W hW Z.obj) (SmallEtale.topology B S hS Y.obj) :=
   have := SmallEtale.congr_functor_isContinuous B S hS ε
   Functor.isContinuous_comp _ _ _
-    (SmallEtale.topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj Z.obj)) _
+    (SmallEtale.topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj)) _
 
 /-- The inverse of `AlgebraicGeometry.Space.smallerBaseSmallEtaleEquivalenceOfIso` is
 continuous for the étale topologies. -/
@@ -92,10 +94,10 @@ instance smallerBaseSmallEtaleEquivalenceOfIso_inverse_isContinuous :
     (smallerBaseSmallEtaleEquivalenceOfIso B h ε).inverse.IsContinuous
       (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B W hW Z.obj) :=
   have : (SmallEtale.congr B S hS ε).inverse.IsContinuous (SmallEtale.topology B S hS Y.obj)
-      (SmallEtale.topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj Z.obj)) :=
+      (SmallEtale.topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj)) :=
     Functor.isContinuous_iff_coverPreserving.2 (SmallEtale.congr_inverse_coverPreserving B S hS _)
   Functor.isContinuous_comp _ _ _
-    (SmallEtale.topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj Z.obj)) _
+    (SmallEtale.topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z.obj)) _
 
 /-- The continuity of `AlgebraicGeometry.Space.smallerBaseSmallEtaleEquivalenceOfIso`, at the
 spelling of the topologies as projections of the small étale ringed sites. -/
@@ -179,7 +181,7 @@ theorem smallerBaseSmallEtaleEquivalenceOfIso_functor_map_hom_left {V V' : Small
 
 /-- The base change of a morphism of charts is compatible with the projections to the source
 space. -/
-theorem yoneda_map_smallBaseChange_map_hom_left_fst {T : Scheme.{u}} {hT : B.Contains T}
+theorem yoneda_map_smallBaseChange_map_hom_left_fst {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {X X' : AlgebraicSpaces B T hT} (q : X ⟶ X') (hq : yoneda.relativelyRepresentable q.hom)
     {V V' : SmallEtale B T hT X'.obj} (k : V ⟶ V') :
     yoneda.map ((smallBaseChange B T hT q hq).map k).hom.left ≫ hq.fst V'.obj.hom =
@@ -187,7 +189,7 @@ theorem yoneda_map_smallBaseChange_map_hom_left_fst {T : Scheme.{u}} {hT : B.Con
   hq.lift_fst _ _ _
 
 /-- Two morphisms into a base-changed chart are equal when their projections to the chart agree. -/
-theorem smallBaseChange_hom_ext {T : Scheme.{u}} {hT : B.Contains T}
+theorem smallBaseChange_hom_ext {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {X X' : AlgebraicSpaces B T hT} {q : X ⟶ X'} (hq : yoneda.relativelyRepresentable q.hom)
     {A : SmallEtale B T hT X.obj} {V : SmallEtale B T hT X'.obj}
     (a b : A ⟶ (smallBaseChange B T hT q hq).obj V)
@@ -474,7 +476,7 @@ theorem homotopySquareIso_hom_app {A A' B B' : Type*} [Category* A] [Category* A
     ext n
     simp
   simp only [homotopySquareIso, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, e]
-  exact (Category.comp_id _).trans (Functor.mapHomotopyCategoryCompIso_hom_app_quotient τ K)
+  exact (Category.comp_id _).trans (CategoryTheory.Functor.mapHomotopyCategoryCompIso_hom_app_quotient τ K)
 
 /-- **Degreewise comparisons are coherent on homotopy categories when they are on modules.** -/
 theorem homotopySquareIso_comp_app (μ : ℓg' ⋙ ℓg ≅ ℓgg) (μ' : kf' ⋙ kf ≅ kff)
@@ -492,9 +494,9 @@ theorem homotopySquareIso_comp_app (μ : ℓg' ⋙ ℓg ≅ ℓgg) (μ' : kf' �
   obtain ⟨K, rfl⟩ := HomotopyCategory.quotient_obj_surjective M
   have h1 := homotopySquareIso_hom_app τg ((ℓg'.mapHomologicalComplex _).obj K)
   have h2 := homotopySquareIso_hom_app τg' K
-  have h3 := Functor.mapHomotopyCategoryCompIso_hom_app_quotient μ'
+  have h3 := CategoryTheory.Functor.mapHomotopyCategoryCompIso_hom_app_quotient μ'
     ((E₃.mapHomologicalComplex _).obj K)
-  have h4 := Functor.mapHomotopyCategoryCompIso_hom_app_quotient μ K
+  have h4 := CategoryTheory.Functor.mapHomotopyCategoryCompIso_hom_app_quotient μ K
   have h5 := homotopySquareIso_hom_app τgg K
   refine Eq.trans ?_ ((congrArg₂ (· ≫ ·) (congrArg _ h4) h5).symm)
   refine Eq.trans (congrArg₂ (· ≫ ·) h1 (congrArg₂ (· ≫ ·) (congrArg _ h2) h3)) ?_
@@ -551,10 +553,10 @@ end HomotopyCoherence
 section BaseChange
 
 variable {Z₁ Z₂ : AlgebraicSpaces B W hW} {Y₁ Y₂ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
   {f : Z₁ ⟶ Z₂} {g : Y₁ ⟶ Y₂}
-  (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+  (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
   (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
 
 include hfg in
@@ -567,7 +569,7 @@ theorem isPullback_relocalizeChart_fst {U : BigFppfOver B W hW} (a : yoneda.obj 
       (yoneda.map ((Over.map h).map (hf.snd a))) g.hom
       (relocalizeChart B W S hW hS h a ≫ ε₂.hom) := by
   have := relocalizePresheaf_preservesConnectedLimits (K := WalkingCospan) h
-  have h₁ := (OverShriek.relocalizePresheafFunctor h).map_isPullback (hf.isPullback a)
+  have h₁ := (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map_isPullback (hf.isPullback a)
   refine h₁.of_iso (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h (hf.pullback a)) ε₁
     (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h U) ε₂ ?_ ?_ hfg.symm ?_
   · simp [relocalizeChart]
@@ -676,18 +678,18 @@ def smallerBaseChartPushforwardIso :
     SheafOfModules.pushforwardCongr₂ _ (relocalizeBaseChangeNatIso B h ε₁ ε₂ hfg hf hg) (by
       apply ObjectProperty.hom_ext
       refine NatTrans.ext (funext fun V => ?_)
-      change (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map
+      change (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map
             ((BigFppfOver.toScheme B S hS).map
               (hg.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₂).functor.obj
                 V.unop).obj.hom)).op) ≫
-          (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((relocalizeBaseChangeNatIso B h ε₁ ε₂ hfg hf hg).hom.app V.unop).hom.left).op) =
-        (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map ((BigFppfOver.toScheme B W hW).map
+        (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B W hW).map
             (hf.snd V.unop.obj.hom)).op)
       refine ((forget₂ CommRingCat.{u} RingCat.{u}).map_comp _ _).symm.trans ?_
       refine congrArg (fun q => (forget₂ CommRingCat.{u} RingCat.{u}).map q) ?_
-      refine (Scheme.Γ.map_comp _ _).symm.trans ?_
-      refine congrArg (fun q => Scheme.Γ.map q) ?_
+      refine (AlgebraicGeometry.Scheme.Γ.map_comp _ _).symm.trans ?_
+      refine congrArg (fun q => AlgebraicGeometry.Scheme.Γ.map q) ?_
       refine op_comp.symm.trans ?_
       refine congrArg Quiver.Hom.op ?_
       refine ((BigFppfOver.toScheme B S hS).map_comp _ _).symm.trans ?_
@@ -795,7 +797,7 @@ def smallerBaseDerivedEquivalenceFactors :
 
 /-- Restriction to a chart is right exact on the small étale ringed site of an algebraic
 space. -/
-local instance overFunctorPreservesFiniteColimits_smallerBase {T : Scheme.{u}}
+local instance overFunctorPreservesFiniteColimits_smallerBase {T : AlgebraicGeometry.Scheme.{u}}
     {hT : B.Contains T} (X : AlgebraicSpaces B T
         hT) (U : (smallEtaleRingedSite B T hT X.obj X.property).C) :
     PreservesFiniteColimits (SheafOfModules.overFunctor.{u}
@@ -805,7 +807,7 @@ local instance overFunctorPreservesFiniteColimits_smallerBase {T : Scheme.{u}}
 
 /-- Restriction to a chart is left exact on the small étale ringed site of an algebraic
 space. -/
-local instance overFunctorPreservesFiniteLimits_smallerBase {T : Scheme.{u}}
+local instance overFunctorPreservesFiniteLimits_smallerBase {T : AlgebraicGeometry.Scheme.{u}}
     {hT : B.Contains T} (X : AlgebraicSpaces B T
         hT) (U : (smallEtaleRingedSite B T hT X.obj X.property).C) :
     PreservesFiniteLimits (SheafOfModules.overFunctor.{u}
@@ -814,7 +816,7 @@ local instance overFunctorPreservesFiniteLimits_smallerBase {T : Scheme.{u}}
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U
 
 /-- An object of `D(𝒪_X)` is pseudo-coherent exactly when a complex representing it is. -/
-theorem isPseudoCoherent_iff_isPseudoCoherentComplex_of_iso {T : Scheme.{u}}
+theorem isPseudoCoherent_iff_isPseudoCoherentComplex_of_iso {T : AlgebraicGeometry.Scheme.{u}}
     {hT : B.Contains T} {X : AlgebraicSpaces B T hT}
     [HasDerivedCategory (Modules.{u, u} B T hT X.obj X.property)]
     {L : CochainComplex (Modules.{u, u} B T hT X.obj X.property) ℤ}
@@ -944,7 +946,7 @@ theorem mem_quasiIso_smallerBaseHomotopyEquivalence_inverse_map
 
 /-- The inverse image of modules along the morphism of small étale ringed topoi of `a` is
 additive. -/
-theorem smallEtaleRingedToposHom_pullbackModules_additive {T : Scheme.{u}} {hT : B.Contains T}
+theorem smallEtaleRingedToposHom_pullbackModules_additive {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {X X' : AlgebraicSpaces B T hT} (a : X ⟶ X') :
     (smallEtaleRingedToposHom B T hT a).toModulesHom.pullbackModules.Additive :=
   RingedToposHom.pullbackModules_additive (smallEtaleRingedToposHom B T hT a)
@@ -954,7 +956,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedToposHom_pull
 /-- The inverse image of modules along the composite
 `AlgebraicGeometry.Space.smallEtaleRingedToposHomComp` of morphisms of small étale ringed topoi
 is additive. -/
-theorem smallEtaleRingedToposHomComp_pullbackModules_additive {T : Scheme.{u}}
+theorem smallEtaleRingedToposHomComp_pullbackModules_additive {T : AlgebraicGeometry.Scheme.{u}}
     {hT : B.Contains T} {X X' X'' : AlgebraicSpaces B T hT} (a : X ⟶ X') (b : X' ⟶ X'') :
     (smallEtaleRingedToposHomComp B T hT a b).toModulesHom.pullbackModules.Additive :=
   RingedToposHom.pullbackModules_additive (smallEtaleRingedToposHomComp B T hT a b)
@@ -966,7 +968,7 @@ attribute [local instance]
 complex**: followed by the comparison of the derived pullback along the composite, it is the
 comparison for `g`, then the one for `f`, then the underived compositor followed by the
 2-isomorphism `AlgebraicGeometry.Space.pullbackModulesCompTransport`. -/
-theorem smallEtaleDerivedModulePullbackCompIso_hom_app_comparison_compTransport {T : Scheme.{u}}
+theorem smallEtaleDerivedModulePullbackCompIso_hom_app_comparison_compTransport {T : AlgebraicGeometry.Scheme.{u}}
     {hT : B.Contains T} {X X' X'' : AlgebraicSpaces B T hT} (a : X ⟶ X') (b : X' ⟶ X'')
     (K : HomotopyCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B T hT X''))
       (ComplexShape.up ℤ)) :
@@ -989,10 +991,10 @@ theorem smallEtaleDerivedModulePullbackCompIso_hom_app_comparison_compTransport 
 section Pullback
 
 variable {Z₁ Z₂ : AlgebraicSpaces B W hW} {Y₁ Y₂ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
   {f : Z₁ ⟶ Z₂} {g : Y₁ ⟶ Y₂}
-  (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+  (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
   (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
 
 /-- `AlgebraicGeometry.Space.smallerBasePullbackIso` in the ringed-topos spelling. -/
@@ -1056,7 +1058,7 @@ theorem isLeftDerivedFunctor_smallEtaleDerivedModulePullback_comp_smallerBase :
         Functor.whiskerRight (smallEtaleDerivedModulePullbackComparison B S hS g)
           (smallerBaseToposModulesEquivalence B h ε₁).functor.mapDerivedCategory)
       (smallEtaleModuleQuasiIso B S hS Y₂) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions _
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions _
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := smallEtaleRingedTopos B S hS Y₂))
     (hasResolutions_isKFlat' (Y := smallEtaleRingedTopos B S hS Y₂)) _
@@ -1153,16 +1155,16 @@ end Pullback
 section Comp
 
 variable {Z₁ Z₂ Z₃ : AlgebraicSpaces B W hW} {Y₁ Y₂ Y₃ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
-  (ε₃ : (OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
+  (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₃ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
   {f : Z₁ ⟶ Z₂} {f' : Z₂ ⟶ Z₃} {g : Y₁ ⟶ Y₂} {g' : Y₂ ⟶ Y₃}
-  (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+  (hfg : ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
   (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
-  (hfg' : ε₂.hom ≫ g'.hom = (OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
+  (hfg' : ε₂.hom ≫ g'.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
   (hf' : yoneda.relativelyRepresentable f'.hom) (hg' : yoneda.relativelyRepresentable g'.hom)
   (hfg'' : ε₁.hom ≫ (g ≫ g').hom =
-    (OverShriek.relocalizePresheafFunctor h).map (f ≫ f').hom ≫ ε₃.hom)
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (f ≫ f').hom ≫ ε₃.hom)
   (hf'' : yoneda.relativelyRepresentable (f ≫ f').hom)
   (hg'' : yoneda.relativelyRepresentable (g ≫ g').hom)
 
@@ -1294,3 +1296,4 @@ end DerivedPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

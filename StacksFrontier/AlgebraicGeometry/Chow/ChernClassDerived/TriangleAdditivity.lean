@@ -118,7 +118,7 @@ omitted, exactly as for the criteria of Tag 0GUE"]
 theorem hasDefinedChernClasses_and_additive_of_envelope
     (T : Triangle (DerivedCategory X.Modules))
     (hT : T ∈ distTriang (DerivedCategory X.Modules))
-    {Y : Scheme.{u}} (f : Y ⟶ X) (hf : IsEnvelope f)
+    {Y : Scheme.{u}} (f : Y ⟶ X) (hf : AlgebraicGeometry.IsEnvelope f)
     {P₁ P₂ : CochainComplex Y.Modules ℤ} (α : P₁ ⟶ P₂)
     (h₁ : IsLocallyBoundedFiniteLocallyFree P₁) (h₂ : IsLocallyBoundedFiniteLocallyFree P₂)
     (e₁ : (Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -191,7 +191,7 @@ theorem hasDefinedChernClasses_and_additive_of_map
     (hα : i₁.hom ≫ DerivedCategory.Q.map α = T.mor₁ ≫ i₂.hom) :
     TriangleChernAdditive C sX T := by
   refine hasDefinedChernClasses_and_additive_of_envelope C sX T hT (𝟙 X)
-    ⟨inferInstance, isCompletelyDecomposed_id X⟩ α h₁ h₂
+    ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id X⟩ α h₁ h₂
     ((Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace).app T.obj₁ ≪≫ i₁)
     ((Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso X.toRingedSpace).app T.obj₂ ≪≫ i₂)
     ?_

@@ -36,9 +36,10 @@ Jacobson radical are interchanged by `Ideal.jacobson_bot`.
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.Perfect
 
@@ -77,3 +78,4 @@ public theorem isPerfect_of_isPerfect_quotientBaseChange_of_jacobson_bot {R : Ty
 end StacksDraft.Perfect
 
 end
+end Stacks

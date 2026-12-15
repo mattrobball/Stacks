@@ -86,8 +86,8 @@ theorem isGorenstein_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y)
     [AlgebraicGeometry.IsGorenstein X] [IsLocallyNoetherian Y] [Flat f] :
     ∃ hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y),
       AlgebraicGeometry.Scheme.Hom.IsGorenstein f hf := by
-  refine ⟨fun y => isLocallyNoetherian_fiber f y, fun x => ?_⟩
-  have hfib : IsLocallyNoetherian (f.fiber (f x)) := isLocallyNoetherian_fiber f (f x)
+  refine ⟨fun y => Root.AlgebraicGeometry.isLocallyNoetherian_fiber f y, fun x => ?_⟩
+  have hfib : IsLocallyNoetherian (f.fiber (f x)) := Root.AlgebraicGeometry.isLocallyNoetherian_fiber f (f x)
   refine ⟨(AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp ‹_› x, ?_⟩
   let A := Y.presheaf.stalk (f x)
   let B := X.presheaf.stalk x
@@ -98,7 +98,7 @@ theorem isGorenstein_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y)
   have : Nontrivial (B ⧸ I) :=
     Ideal.Quotient.nontrivial_iff.mpr (IsLocalRing.map_maximalIdeal_lt_top (algebraMap A B)).ne
   have : IsLocalRing (B ⧸ I) := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-  exact Dualizing.isGorensteinLocalRing_of_ringEquiv (quotientStalkEquivFiberStalk f x).symm
+  exact Dualizing.isGorensteinLocalRing_of_ringEquiv (AlgebraicGeometry.quotientStalkEquivFiberStalk f x).symm
     ((Dualizing.isGorensteinLocalRing_iff_of_flat A B).mp
       (AlgebraicGeometry.IsGorenstein.isGorensteinLocalRing x)).2
 

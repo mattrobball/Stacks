@@ -91,15 +91,17 @@ family of all charts may be indexed by the category of charts itself.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- A module on the small étale site is coherent if its restriction to each member of a family of
@@ -159,7 +161,7 @@ The affine étale charts cover the final object of the small étale site by
 that the affine opens of a chart are themselves charts.  The module universe is free. -/
 theorem isCoherentOnSite_of_forall_affine_over (M : Modules.{u, m} B S hS F hF)
     (h : ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
       SheafOfModules.IsCoherentOnSite
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf
           ((smallEtaleRingedSite B S hS F hF).over U).O)) (M.over U)) :
@@ -177,7 +179,7 @@ is `AlgebraicGeometry.Space.isCoherentOnSite_of_over_of_isSurjective`.  The modu
 the universe of the structure rings, which the quasi-coherence clause pins. -/
 theorem isCoherent_of_over_of_isSurjective (M : Modules.{u, u} B S hS F hF)
     (U : (smallEtaleRingedSite B S hS F hF).C) (hsurj : IsSurjective B S hS U.obj.hom)
-    (hqc : (M.over U).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite (M.over U)))
     (hcoh : SheafOfModules.IsCoherentOnSite
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf
         ((smallEtaleRingedSite B S hS F hF).over U).O)) (M.over U)) :
@@ -192,7 +194,7 @@ coherent on that slice.
 The module universe is the universe of the structure rings, which the quasi-coherence clause
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_iff_forall_over` pins. -/
 theorem isCoherent_of_forall_over (M : Modules.{u, u} B S hS F hF)
-    (hqc : ∀ U : (smallEtaleRingedSite B S hS F hF).C, (M.over U).IsQuasicoherentOnSite)
+    (hqc : ∀ U : (smallEtaleRingedSite B S hS F hF).C, (SheafOfModules.IsQuasicoherentOnSite (M.over U)))
     (hcoh : ∀ U : (smallEtaleRingedSite B S hS F hF).C,
       SheafOfModules.IsCoherentOnSite
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -210,10 +212,10 @@ The quasi-coherence clause is Stacks 03M0, conditions (1) and (4), in the form
 the universe of the structure rings, which that clause pins. -/
 theorem isCoherent_of_forall_affine_over (M : Modules.{u, u} B S hS F hF)
     (hqc : ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
-      (M.over U).IsQuasicoherentOnSite)
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
+      (SheafOfModules.IsQuasicoherentOnSite (M.over U)))
     (hcoh : ∀ U : (smallEtaleRingedSite B S hS F hF).C,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)) →
       SheafOfModules.IsCoherentOnSite
         (R := (Stacks.SheafOfModules.Tensor.ringSheaf
           ((smallEtaleRingedSite B S hS F hF).over U).O)) (M.over U)) :
@@ -224,3 +226,4 @@ theorem isCoherent_of_forall_affine_over (M : Modules.{u, u} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

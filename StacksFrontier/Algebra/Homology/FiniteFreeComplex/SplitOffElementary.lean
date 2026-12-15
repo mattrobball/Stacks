@@ -20,6 +20,7 @@ block-diagonal sums, and proves that a complex whose differential `φ_i` has an 
 coefficient splits off `T^{(i)}` (Stacks, Tag 00MT).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -251,7 +252,7 @@ lemma freeComplex_changeOfBasis {R : Type*} [CommRing R] (C D : FreeComplex R)
     ext g i; simp
   simp only [← LinearMap.comp_assoc, hcancel, LinearMap.id_comp]
 
-open Matrix in
+open _root_.Matrix in
 /-- Clearing the first row and column of a block matrix whose `(0,0)` block has been scaled to the
 identity yields `fromBlocks 1 0 0 M`. -/
 private lemma pivot_block_algebra {R : Type*} [CommRing R] {p q : ℕ}
@@ -282,7 +283,7 @@ private lemma perm_isUnit_det {R : Type*} [CommRing R] {p : ℕ} (σ : Equiv.Per
   exact (Int.isUnit_iff.mpr (by rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h|h <;>
     simp [h])).map (Int.castRingHom R)
 
-open Matrix in
+open _root_.Matrix in
 /-- A matrix `u` with a unit entry can be normalized by invertible row and column changes of basis
 to block-diagonal form: there are `P` and `Q` with unit determinant and a block `M` such that
 `P * u * Q`, reindexed along `Fin 1 ⊕ Fin (p-1) ≃ Fin p` and `Fin 1 ⊕ Fin (q-1) ≃ Fin q`, equals
@@ -821,3 +822,4 @@ theorem exists_splitOff_elementaryComplex_of_hasInvertibleCoeff {R : Type*} [Com
   exact ⟨C', hrank, ⟨isoSplit.trans isoBridge⟩⟩
 
 end
+end Stacks

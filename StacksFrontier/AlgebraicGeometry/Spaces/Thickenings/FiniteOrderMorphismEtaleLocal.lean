@@ -111,7 +111,7 @@ part (2) of this tag. No finiteness hypothesis on the source thickening `i` is u
 theorem unramified_iff_of_isFiniteOrderThickening
     {X X' S S' : Scheme.{u}} (i : X ⟶ X') (j : S ⟶ S') (f : X ⟶ S) (f' : X' ⟶ S')
     (hj : Stacks.Thickenings.IsFiniteOrderThickening j) (hcart : IsPullback i f f' j) :
-    Unramified f ↔ Unramified f' := by
+    AlgebraicGeometry.Unramified f ↔ AlgebraicGeometry.Unramified f' := by
   have hft : LocallyOfFiniteType f ↔ LocallyOfFiniteType f' :=
     locallyOfFiniteType_iff_of_isFiniteOrderThickening i j f f' hj hcart
   refine ⟨fun hf => ?_, fun hf' => ?_⟩
@@ -127,7 +127,7 @@ namespace AlgebraicGeometry.Space
 
 namespace CartesianFiniteOrderMorphismOfThickenings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 09ZZ, part (3).** Local quasi-finiteness is invariant under a cartesian morphism of
 thickenings of algebraic spaces whose target thickening is of finite order: the map between the
@@ -143,10 +143,10 @@ proof uses: it reduces to Tag 09ZW, which puts finite order on the target, and s
 induction on the order of the thickening we may assume that Y ⊆ Y' is a first order \
 thickening'. Cartesianness plus target finite order gives source finite order by Tag 09ZX, \
 but not conversely"]
-theorem isLocallyQuasiFinite_iff (M : CartesianFiniteOrderMorphismOfThickenings B S hS) :
-    IsLocallyQuasiFinite B S hS M.f ↔ IsLocallyQuasiFinite B S hS M.f' :=
-  holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderMorphismOfThickenings B S hS M _
-    locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
+theorem _root_.Stacks.AlgebraicGeometry.Space.CartesianFiniteOrderMorphismOfThickenings.isLocallyQuasiFinite_iff (M : Stacks.AlgebraicGeometry.Space.CartesianFiniteOrderMorphismOfThickenings B S hS) :
+    Stacks.AlgebraicGeometry.Space.IsLocallyQuasiFinite B S hS M.f ↔ Stacks.AlgebraicGeometry.Space.IsLocallyQuasiFinite B S hS M.f' :=
+  Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderMorphismOfThickenings B S hS M _
+    Stacks.AlgebraicGeometry.locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget
     fun iU iV g g' hiU hiV hcart =>
       Stacks.Thickenings.locallyQuasiFinite_iff_of_isFiniteOrderThickening iU iV g g'
         hiU.isThickening hiV hcart
@@ -165,10 +165,10 @@ uses: it reduces to Tag 09ZW, which puts finite order on the target, and says 'b
 on the order of the thickening we may assume that Y ⊆ Y' is a first order thickening'. \
 Cartesianness plus target finite order gives source finite order by Tag 09ZX, but not \
 conversely"]
-theorem isUnramified_iff (M : CartesianFiniteOrderMorphismOfThickenings B S hS) :
-    IsUnramified B S hS M.f ↔ IsUnramified B S hS M.f' :=
-  holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderMorphismOfThickenings B S hS M _
-    unramified_isEtaleLocalOnSourceAndTarget
+theorem _root_.Stacks.AlgebraicGeometry.Space.CartesianFiniteOrderMorphismOfThickenings.isUnramified_iff (M : Stacks.AlgebraicGeometry.Space.CartesianFiniteOrderMorphismOfThickenings B S hS) :
+    Stacks.AlgebraicGeometry.Space.IsUnramified B S hS M.f ↔ Stacks.AlgebraicGeometry.Space.IsUnramified B S hS M.f' :=
+  Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderMorphismOfThickenings B S hS M _
+    Stacks.AlgebraicGeometry.unramified_isEtaleLocalOnSourceAndTarget
     fun iU iV g g' _ hiV hcart =>
       Stacks.Thickenings.unramified_iff_of_isFiniteOrderThickening iU iV g g' hiV hcart
 

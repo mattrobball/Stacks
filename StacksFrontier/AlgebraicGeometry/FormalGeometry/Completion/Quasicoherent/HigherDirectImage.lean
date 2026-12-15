@@ -56,7 +56,7 @@ morphism `f : X ⟶ Y`, a quasi-coherent `𝒪_X`-module `F` and a quasi-coheren
 public instance isQuasicoherent_higherDirectImage_idealPowerMultiple {X Y : Scheme.{u}}
     (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent]
     (I : Y.IdealSheafData) (n : ℕ) (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj
       (idealPowerMultiple (I.comap f) n F).toSheafOfModules).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.HigherDirectImageQcoh.isQuasicoherent_higherDirectImage f
     (idealPowerMultiple (I.comap f) n F).toSheafOfModules p
@@ -68,7 +68,7 @@ quasi-compact and quasi-separated morphism of schemes `f : X ⟶ Y`, a quasi-coh
 public theorem isQuasicoherent_sigma_higherDirectImage_idealPowerMultiple {X Y : Scheme.{u}}
     (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent]
     (I : Y.IdealSheafData) (p : ℤ) :
-    (∐ fun n : ℕ ↦ ((Scheme.Modules.pushforward f).rightDerivedPlus p).obj
+    (∐ fun n : ℕ ↦ ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj
       (idealPowerMultiple (I.comap f) n F).toSheafOfModules).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_colimit _ fun n ↦
     isQuasicoherent_higherDirectImage_idealPowerMultiple f F I n.as p
@@ -79,11 +79,11 @@ functor to multiplication by `r`, the morphism of sheaves `I ⁿ F ⟶ I ⁿ⁺�
 public noncomputable def higherDirectImageReesMultipleSmul {X Y : Scheme.{u}} (f : X ⟶ Y)
     (p : ℤ) (I : Y.IdealSheafData) (F : X.Modules) (n i : ℤ)
     (r : (Stacks.Blowup.reesPiece (I.comap f) i).val.sections) :
-    ((Scheme.Modules.pushforward f).rightDerivedPlus p).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj
         (Stacks.Blowup.reesMultiple (I.comap f) n F).toSheafOfModules ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus p).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj
         (Stacks.Blowup.reesMultiple (I.comap f) (n + i) F).toSheafOfModules :=
-  ((Scheme.Modules.pushforward f).rightDerivedPlus p).map
+  ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).map
     (Stacks.Blowup.reesMultipleSmulHom (I.comap f) F n i r)
 
 end Stacks.Algebraization

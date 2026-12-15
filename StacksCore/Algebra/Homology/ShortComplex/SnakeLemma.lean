@@ -6,6 +6,7 @@ import StacksCore.Tactic.StacksAttribute
 
 /-! ## Snake Lemma -/
 
+namespace Stacks
 add_to_stacks 07JW CategoryTheory.ShortComplex.SnakeInput.snake_lemma
 add_to_stacks 010H CategoryTheory.ShortComplex.SnakeInput.snake_lemma
 add_to_stacks 08N7 CategoryTheory.ShortComplex.SnakeInput.naturality_δ
@@ -15,6 +16,7 @@ add_to_stacks 08N7 CategoryTheory.ShortComplex.SnakeInput.naturality_δ
 open CategoryTheory Limits Opposite
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -47,8 +49,8 @@ of the second row is a monomorphism, then the induced short complex
 `kernel α ⟶ kernel β ⟶ kernel γ` is exact. -/
 @[stacks 08N6 "(1)"]
 lemma Exact.exact_kernelShortComplex (hS : S.Exact) [Mono k] :
-    (S.kernelShortComplex comm₁ comm₂).Exact :=
-    exact_iff_exact_up_to_refinements _|>.2 fun A x₂ hx₂ ↦ by
+    ((CategoryTheory.ShortComplex.kernelShortComplex S comm₁ comm₂)).Exact :=
+    CategoryTheory.ShortComplex.exact_iff_exact_up_to_refinements _|>.2 fun A x₂ hx₂ ↦ by
   obtain ⟨A', π, hπ, x₁, hx₁⟩ := hS.exact_up_to_refinements (x₂ ≫ kernel.ι β)
     (by simpa using hx₂ =≫ kernel.ι γ)
   refine ⟨A', π, hπ, kernel.lift α x₁ ?_, ?_⟩
@@ -85,20 +87,20 @@ with the opposite of the short complex of cokernels induced by the ladder, via `
 each component. -/
 noncomputable def kernelShortComplexOpIso
     (w₁ : γ.op ≫ g.op = T.op.f ≫ β.op) (w₂ : β.op ≫ f.op = T.op.g ≫ α.op) :
-    T.op.kernelShortComplex w₁ w₂ ≅ (T.cokernelShortComplex comm₁ comm₂).op :=
+    (CategoryTheory.ShortComplex.kernelShortComplex T.op w₁ w₂) ≅ ((CategoryTheory.ShortComplex.cokernelShortComplex T comm₁ comm₂)).op :=
   have sq₁ : kernel.map γ.op β.op T.op.f g.op w₁ ≫ (kernelOpOp β).hom =
       (kernelOpOp γ).hom ≫ (cokernel.map β γ g T.g comm₂.symm).op := by
-    simp only [← cancel_mono (cokernel.π β).op, op_f, kernelOpOp, op_unop, kernelOpUnop,
+    simp only [← cancel_mono (cokernel.π β).op, CategoryTheory.ShortComplex.op_f, kernelOpOp, op_unop, kernelOpUnop,
       Iso.symm_hom, Iso.op_inv, Category.assoc, ← op_comp, cokernel.π_desc, Quiver.Hom.op_unop,
       kernel.lift_ι, cokernel.π_desc_assoc]
     simp
   have sq₂ : kernel.map β.op α.op T.op.g f.op w₂ ≫ (kernelOpOp α).hom =
       (kernelOpOp β).hom ≫ (cokernel.map α β f T.f comm₁.symm).op := by
-    simp only [← cancel_mono (cokernel.π α).op, op_g, kernelOpOp, op_unop, kernelOpUnop,
+    simp only [← cancel_mono (cokernel.π α).op, CategoryTheory.ShortComplex.op_g, kernelOpOp, op_unop, kernelOpUnop,
       Iso.symm_hom, Iso.op_inv, Category.assoc, ← op_comp, cokernel.π_desc, Quiver.Hom.op_unop,
       kernel.lift_ι, cokernel.π_desc_assoc]
     simp
-  isoMk (kernelOpOp γ) (kernelOpOp β) (kernelOpOp α) sq₁.symm sq₂.symm
+  CategoryTheory.ShortComplex.isoMk (kernelOpOp γ) (kernelOpOp β) (kernelOpOp α) sq₁.symm sq₂.symm
 
 variable {T}
 
@@ -107,12 +109,14 @@ map of the first row is an epimorphism, then the induced short complex
 `cokernel α ⟶ cokernel β ⟶ cokernel γ` is exact. -/
 @[stacks 08N6 "(2)"]
 lemma Exact.exact_cokernelShortComplex (hT : T.Exact) [Epi g] :
-    (T.cokernelShortComplex comm₁ comm₂).Exact := exact_op_iff _|>.1 <|
-  exact_of_iso (kernelShortComplexOpIso T comm₁ comm₂
+    ((CategoryTheory.ShortComplex.cokernelShortComplex T comm₁ comm₂)).Exact := CategoryTheory.ShortComplex.exact_op_iff _|>.1 <|
+  CategoryTheory.ShortComplex.exact_of_iso (kernelShortComplexOpIso T comm₁ comm₂
       (show γ.op ≫ g.op = T.g.op ≫ β.op by rw [← op_comp, ← op_comp, comm₂])
       (show β.op ≫ f.op = T.f.op ≫ α.op by rw [← op_comp, ← op_comp, comm₁]))
-    (hT.op.exact_kernelShortComplex _ _)
+    ((exact_kernelShortComplex (hS := hT.op) _ _))
 
 end CokernelShortComplex
 
 end CategoryTheory.ShortComplex
+end
+end Stacks

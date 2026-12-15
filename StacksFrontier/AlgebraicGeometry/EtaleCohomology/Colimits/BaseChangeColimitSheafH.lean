@@ -33,19 +33,19 @@ open Stacks.EtaleCohomology.BaseChangeAlgebraSystem Stacks.EtaleCohomology.Affin
 /-- Sheafification of abelian groups at the object universe of the small étale site. -/
 local instance hasSheafify_smallEtale_objectUniverse'' (Y : Scheme.{u}) :
     HasSheafify Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, u + 1} Y
 
 variable {I : Type u} [Preorder I] (T : Scheme.{u}) (X : Over T) (Z : Iᵒᵖ ⥤ Over T)
   (F : Sheaf X.left.smallEtaleTopology Ab.{u + 1})
 
 /-- The composition comparison along a transition of the system of base changes. -/
 abbrev levelComp {i j : Iᵒᵖ} (f : i ⟶ j) :=
-  smallEtalePullbackAbCompIso' ((baseChange T X Z).map f) (levelProj T X Z j) (levelProj T X Z i)
+  smallEtalePullbackAbCompIso' ((BaseChangeAlgebraSystem.baseChange T X Z).map f) (levelProj T X Z j) (levelProj T X Z i)
     (levelProj_transition T X Z f)
 
 /-- The restriction map `H^n(Y_j, G_j) ⟶ H^n(Y_i, G_i)` along a transition `f : i ⟶ j`. -/
 abbrev cohomologyTransition {i j : Iᵒᵖ} (f : i ⟶ j) (n : ℕ) :=
-  sheafHRestriction ((baseChange T X Z).map f) ((levelComp T X Z f).hom.app F) n
+  sheafHRestriction ((BaseChangeAlgebraSystem.baseChange T X Z).map f) ((levelComp T X Z f).hom.app F) n
 
 /-- The associativity pentagon of the inverse image comparison, read on components as a formula
 for the composition comparison of `q = j ≫ i` followed by `f`. -/
@@ -70,10 +70,10 @@ theorem cohomologyTransition_comp {i j k : Iᵒᵖ} (f : i ⟶ j) (f' : j ⟶ k)
     cohomologyTransition T X Z F f n (cohomologyTransition T X Z F f' n x) =
       cohomologyTransition T X Z F f'' n x := by
   obtain rfl : f'' = f ≫ f' := Subsingleton.elim _ _
-  refine sheafHRestriction_comp _ _ _ ((baseChange T X Z).map_comp f f') _ _ _ ?_ n x
-  exact pullbackAbCompIso'_hom_app_eq (levelProj T X Z k) ((baseChange T X Z).map f')
-    ((baseChange T X Z).map f) (levelProj T X Z j) (levelProj_transition T X Z f')
-    ((baseChange T X Z).map (f ≫ f')) ((baseChange T X Z).map_comp f f') (levelProj T X Z i)
+  refine sheafHRestriction_comp _ _ _ ((BaseChangeAlgebraSystem.baseChange T X Z).map_comp f f') _ _ _ ?_ n x
+  exact pullbackAbCompIso'_hom_app_eq (levelProj T X Z k) ((BaseChangeAlgebraSystem.baseChange T X Z).map f')
+    ((BaseChangeAlgebraSystem.baseChange T X Z).map f) (levelProj T X Z j) (levelProj_transition T X Z f')
+    ((BaseChangeAlgebraSystem.baseChange T X Z).map (f ≫ f')) ((BaseChangeAlgebraSystem.baseChange T X Z).map_comp f f') (levelProj T X Z i)
     (levelProj_transition T X Z (f ≫ f')) (levelProj_transition T X Z f) F
 
 /-- The restriction map `H^n(Y_i, G_i) ⟶ H^n(Y_i, G_i)` along the identity of `i` is the
@@ -81,8 +81,8 @@ identity. -/
 theorem cohomologyTransition_id (i : Iᵒᵖ) (n : ℕ)
     (x : Sheaf.H.{u + 1, u + 1} (levelSheaf T X Z F i) n) :
     cohomologyTransition T X Z F (𝟙 i) n x = x :=
-  (bijective_sheafHRestriction_of_eq_id ((baseChange T X Z).map (𝟙 i))
-    ((baseChange T X Z).map_id i) ((levelComp T X Z (𝟙 i)).hom.app F) n).1
+  (bijective_sheafHRestriction_of_eq_id ((BaseChangeAlgebraSystem.baseChange T X Z).map (𝟙 i))
+    ((BaseChangeAlgebraSystem.baseChange T X Z).map_id i) ((levelComp T X Z (𝟙 i)).hom.app F) n).1
     (cohomologyTransition_comp T X Z F (𝟙 i) (𝟙 i) (𝟙 i) n x)
 
 /-- **The diagram `a ↦ H^n(Y_a, G_a)` of the étale cohomology of the levels**, with the restriction
@@ -97,7 +97,7 @@ def cohomologyDiagram (n : ℕ) : Iᵒᵖᵒᵖ ⥤ Ab.{u + 1} where
     ext x
     exact (cohomologyTransition_comp T X Z F g'.unop g.unop (g ≫ g').unop n x).symm
 
-variable {T X Z} (cY : Cone (baseChange T X Z)) (p : cY.pt ⟶ X.left)
+variable {T X Z} (cY : Cone (BaseChangeAlgebraSystem.baseChange T X Z)) (p : cY.pt ⟶ X.left)
   (hp : ∀ i, p = cY.π.app i ≫ levelProj T X Z i)
 
 /-- The restriction map `H^n(Y_a, G_a) ⟶ H^n(Y, p⁻¹ F)` along the leg of the limit cone. -/
@@ -112,7 +112,7 @@ theorem cohomologyLeg_transition {i j : Iᵒᵖ} (f : i ⟶ j) (n : ℕ)
     cohomologyLeg F cY p hp i n (cohomologyTransition T X Z F f n x) =
       cohomologyLeg F cY p hp j n x := by
   refine sheafHRestriction_comp _ _ _ (cY.w f).symm _ _ _ ?_ n x
-  exact pullbackAbCompIso'_hom_app_eq (levelProj T X Z j) ((baseChange T X Z).map f) (cY.π.app i)
+  exact pullbackAbCompIso'_hom_app_eq (levelProj T X Z j) ((BaseChangeAlgebraSystem.baseChange T X Z).map f) (cY.π.app i)
     (levelProj T X Z i) (levelProj_transition T X Z f) (cY.π.app j) (cY.w f).symm p (hp j) (hp i) F
 
 variable (T X Z) in
@@ -140,20 +140,20 @@ theorem isIso_colimitDesc_cohomologyCocone [Nonempty I] [IsDirected I (· ≤ ·
     (n : ℕ) :
     IsIso (colimit.desc (cohomologyDiagram T X Z F n) (cohomologyCocone T X Z F cY p hp n)) := by
   obtain ⟨B, hD, hY⟩ := exists_bigEtaleSite_contains T X Z cY
-  let E := affineEtaleSiteColimit.{u, u} (baseChange T X Z) cY B hD hY hcY
+  let E := affineEtaleSiteColimit.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY
   let d := baseChangeCoconeToX T X Z
-  let i₀ : (sys.{u, u} (baseChange T X Z) cY B hD hY hcY).I :=
+  let i₀ : (sys.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY).I :=
     E.indexEquiv.inverse.obj (Opposite.op (Classical.arbitrary I))
-  have : CompactSpace (levelScheme.{u, u} (baseChange T X Z) cY B hD hY hcY i₀) :=
+  have : CompactSpace (levelScheme.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY i₀) :=
     compactSpace_baseChange_obj T X Z _
-  have : QuasiSeparatedSpace (levelScheme.{u, u} (baseChange T X Z) cY B hD hY hcY i₀) :=
+  have : QuasiSeparatedSpace (levelScheme.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY i₀) :=
     quasiSeparatedSpace_baseChange_obj T X Z _
-  have hp' : ∀ i : (sys.{u, u} (baseChange T X Z) cY B hD hY hcY).I,
+  have hp' : ∀ i : (sys.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY).I,
       p = coneProj E i ≫ stageProj E d i := fun i => hp _
-  obtain ⟨h⟩ := nonempty_isColimit_stageExtCocone.{u, u} (baseChange T X Z) cY B hD hY hcY d p hp'
+  obtain ⟨h⟩ := nonempty_isColimit_stageExtCocone.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY d p hp'
     F i₀ n
   let e := E.indexEquiv.op
-  let α : stageExtDiagram.{u, u} (baseChange T X Z) cY B hD hY hcY d (constZ d.pt) F n ≅
+  let α : stageExtDiagram.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY d (constZ d.pt) F n ≅
       e.functor ⋙ cohomologyDiagram T X Z F n :=
     NatIso.ofComponents (fun j => (extPullbackConstIso (stageProj E d j.unop) _ n).toAddCommGrpIso)
       (fun {j k} a => by
@@ -161,7 +161,7 @@ theorem isIso_colimitDesc_cohomologyCocone [Nonempty I] [IsDirected I (· ≤ ·
         exact extPullbackConstIso_naturality (stageMor E a.unop) (stageProj E d j.unop)
           (stageProj E d k.unop) (stageProj_eq E d a.unop) _ n y)
   let c' := (cohomologyCocone T X Z F cY p hp n).whisker e.functor
-  let iso : stageExtCocone.{u, u} (baseChange T X Z) cY B hD hY hcY d p hp' (constZ d.pt) F n ≅
+  let iso : stageExtCocone.{u, u} (BaseChangeAlgebraSystem.baseChange T X Z) cY B hD hY hcY d p hp' (constZ d.pt) F n ≅
       (Cocone.precompose α.hom).obj c' :=
     Cocone.ext (extPullbackConstIso p _ n).toAddCommGrpIso (fun j => by
       ext y

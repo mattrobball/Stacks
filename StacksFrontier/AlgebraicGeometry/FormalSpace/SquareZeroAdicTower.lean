@@ -41,9 +41,10 @@ cofinal among all weak ideals of definition, so the tower exhausts the formal sp
 * [Stacks Project, Tag 049S](https://stacks.math.columbia.edu/tag/049S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -144,3 +145,4 @@ end Adic
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

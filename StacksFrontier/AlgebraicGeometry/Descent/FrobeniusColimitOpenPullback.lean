@@ -85,9 +85,10 @@ each to a stagewise statement about the structure sheaves, which *is* a computat
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Frobenius
 
 universe u
@@ -151,6 +152,7 @@ lemma comp_transpose_eq_id_of_isIso {A : Type*} [Category A] {B : Type*} [Catego
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{u} C] {D : Type u} [Category.{u} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D} {G : D ⥤ C}
@@ -175,7 +177,7 @@ noncomputable def pushforwardAdjOfIsIso (adj : F ⊣ G)
     (ψ : R ⟶ (G.sheafPushforwardContinuous RingCat.{u} K J).obj S)
     (h1 : Functor.whiskerRight (NatTrans.op adj.counit) R.obj =
       ψ.hom ≫ G.op.whiskerLeft φ.hom) :
-    pushforward.{u} φ ⊣ pushforward.{u} ψ := by
+    SheafOfModules.pushforward.{u} φ ⊣ SheafOfModules.pushforward.{u} ψ := by
   let mkA : ∀ P : Sheaf K RingCat.{u},
       P ⟶ (G.sheafPushforwardContinuous RingCat.{u} K J).obj
         ((F.sheafPushforwardContinuous RingCat.{u} J K).obj P) :=
@@ -204,14 +206,15 @@ noncomputable def pushforwardAdjOfIsIso (adj : F ⊣ G)
   have hA : mkA R = ψ ≫ (G.sheafPushforwardContinuous RingCat.{u} K J).map φ :=
     Sheaf.hom_ext h1
   have hB : φ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map ψ ≫ mkB S = 𝟙 S :=
-    comp_transpose_eq_id_of_isIso (mkA R) mkB (fun f => hnatB f) (htri R) φ ψ hA
-  exact pushforwardPushforwardAdj adj φ ψ h1 (Sheaf.hom_ext_iff.mp hB)
+    CategoryTheory.Limits.comp_transpose_eq_id_of_isIso (mkA R) mkB (fun f => hnatB f) (htri R) φ ψ hA
+  exact SheafOfModules.pushforwardPushforwardAdj adj φ ψ h1 (Sheaf.hom_ext_iff.mp hB)
 
 end SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (V : X.Opens)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p) (V : X.Opens)
   (hV : IsInCharacteristic V.toScheme p)
 
 /-- Restriction of a sheaf of modules over `colim_F 𝒪_X` to the open subscheme `V`, realised as
@@ -219,7 +222,7 @@ pushforward along the open-image functor of `V.ι`. -/
 noncomputable def frobeniusColimitSiteRestrict :
     _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX) ⥤
       _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf V.toScheme p hV) := by
-  let H : Topology.IsOpenEmbedding (TopCat.Hom.hom V.ι.base) := Scheme.Hom.isOpenEmbedding V.ι
+  let H : Topology.IsOpenEmbedding (TopCat.Hom.hom V.ι.base) := AlgebraicGeometry.Scheme.Hom.isOpenEmbedding V.ι
   letI : H.isOpenMap.functor.IsContinuous
       (Opens.grothendieckTopology (V.toScheme : TopCat))
       (Opens.grothendieckTopology (X : TopCat)) := H.functor_isContinuous
@@ -242,27 +245,27 @@ lemma frobeniusColimitι_comp_frobeniusColimitRingSheafRestrictIso_hom (n : ℕ)
   have h1 : ((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
           (frobeniusColimitι X p hX n) ≫
         (frobeniusColimitRingSheafOverIso X p hX V).hom =
-      ringSheafEndoColimitι
+      CategoryTheory.Limits.ringSheafEndoColimitι
         (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
           (frobeniusRingSheafOnOpensHom X p hX)) n :=
-    map_ringSheafEndoColimitι_comp_ringSheafEndoColimitOverIso_hom _ V n
+    CategoryTheory.Limits.map_ringSheafEndoColimitι_comp_ringSheafEndoColimitOverIso_hom _ V n
   have h2 : (Opens.sheafEquivOver V (A := RingCat.{u})).functor.map
-          (ringSheafEndoColimitι
+          (CategoryTheory.Limits.ringSheafEndoColimitι
             (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
               (frobeniusRingSheafOnOpensHom X p hX)) n) ≫
-        (ringSheafEndoColimitEquivIso
+        (CategoryTheory.Limits.ringSheafEndoColimitEquivIso
             (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
               (frobeniusRingSheafOnOpensHom X p hX))
             (Opens.sheafEquivOver V (A := RingCat.{u}))).hom =
-      ringSheafEndoColimitι
+      CategoryTheory.Limits.ringSheafEndoColimitι
         ((Opens.sheafEquivOver V (A := RingCat.{u})).functor.map
           (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
             (frobeniusRingSheafOnOpensHom X p hX))) n :=
-    map_ringSheafEndoColimitι_comp_ringSheafEndoColimitEquivIso_hom _ _ n
+    CategoryTheory.Limits.map_ringSheafEndoColimitι_comp_ringSheafEndoColimitEquivIso_hom _ _ n
   -- The trailing morphism is handed in as a variable, so that the reassociation and the two
   -- coprojection formulas are applied in a goal whose type mentions only the site of `V`.
   have gen : ∀ {W : Sheaf (Opens.grothendieckTopology ↥V) RingCat.{u}}
-      (t : ringSheafEndoColimit
+      (t : CategoryTheory.Limits.ringSheafEndoColimit
           ((Opens.sheafEquivOver V (A := RingCat.{u})).functor.map
             (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
               (frobeniusRingSheafOnOpensHom X p hX))) ⟶ W),
@@ -271,11 +274,11 @@ lemma frobeniusColimitι_comp_frobeniusColimitRingSheafRestrictIso_hom (n : ℕ)
               (frobeniusColimitι X p hX n)) ≫
           ((Opens.sheafEquivOver V (A := RingCat.{u})).functor.map
               (frobeniusColimitRingSheafOverIso X p hX V).hom ≫
-            (ringSheafEndoColimitEquivIso
+            (CategoryTheory.Limits.ringSheafEndoColimitEquivIso
                 (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
                   (frobeniusRingSheafOnOpensHom X p hX))
                 (Opens.sheafEquivOver V (A := RingCat.{u}))).hom ≫ t) =
-        ringSheafEndoColimitι
+        CategoryTheory.Limits.ringSheafEndoColimitι
             ((Opens.sheafEquivOver V (A := RingCat.{u})).functor.map
               (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
                 (frobeniusRingSheafOnOpensHom X p hX))) n ≫ t := by
@@ -284,14 +287,14 @@ lemma frobeniusColimitι_comp_frobeniusColimitRingSheafRestrictIso_hom (n : ℕ)
   have hdef : (frobeniusColimitRingSheafRestrictIso X p hX V hV).hom =
       (Opens.sheafEquivOver V (A := RingCat.{u})).functor.map
             (frobeniusColimitRingSheafOverIso X p hX V).hom ≫
-          (ringSheafEndoColimitEquivIso
+          (CategoryTheory.Limits.ringSheafEndoColimitEquivIso
               (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
                 (frobeniusRingSheafOnOpensHom X p hX))
               (Opens.sheafEquivOver V (A := RingCat.{u}))).hom ≫
-            eqToHom (congrArg (fun ψ => ringSheafEndoColimit ψ)
+            eqToHom (congrArg (fun ψ => CategoryTheory.Limits.ringSheafEndoColimit ψ)
               (sheafEquivOver_functor_map_frobeniusRingSheafOnOpensHom X p hX V hV)) :=
     Category.id_comp _
-  refine Eq.trans ?_ (ringSheafEndoColimitι_comp_eqToHom
+  refine Eq.trans ?_ (CategoryTheory.Limits.ringSheafEndoColimitι_comp_eqToHom
     (sheafEquivOver_functor_map_frobeniusRingSheafOnOpensHom X p hX V hV) n)
   exact (congrArg (fun t => (Opens.sheafEquivOver V (A := RingCat.{u})).functor.map
     (((Opens.grothendieckTopology (X : TopCat)).overPullback RingCat.{u} V).map
@@ -299,7 +302,7 @@ lemma frobeniusColimitι_comp_frobeniusColimitRingSheafRestrictIso_hom (n : ℕ)
 
 section General
 
-variable {Y Z : Scheme.{u}} (p : ℕ) [Fact p.Prime] (f : Y ⟶ Z)
+variable {Y Z : AlgebraicGeometry.Scheme.{u}} (p : ℕ) [Fact p.Prime] (f : Y ⟶ Z)
   (hY : IsInCharacteristic Y p) (hZ : IsInCharacteristic Z p)
   {F : Opens (Y : TopCat) ⥤ Opens (Z : TopCat)}
   [F.IsContinuous (Opens.grothendieckTopology (Y : TopCat))
@@ -333,16 +336,16 @@ of the sequential colimit** `colim_F 𝒪_Z`, so the one that is not automatic i
 universal property: `CategoryTheory.Limits.endoColimit_hom_ext` reduces it to `hstruct` and `hk`,
 which are statements about the structure sheaves and the stages. -/
 noncomputable def frobeniusColimitSiteRestrictAdjunctionOfIso (adj : F ⊣ Opens.map f.base)
-    (σ : Y.ringSheafOnOpens ⟶
+    (σ : (AlgebraicGeometry.Scheme.ringSheafOnOpens Y) ⟶
       (F.sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology (Y : TopCat))
-        (Opens.grothendieckTopology (Z : TopCat))).obj Z.ringSheafOnOpens)
+        (Opens.grothendieckTopology (Z : TopCat))).obj (AlgebraicGeometry.Scheme.ringSheafOnOpens Z))
     (φ : frobeniusColimitRingSheaf Y p hY ≅
       (F.sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology (Y : TopCat))
         (Opens.grothendieckTopology (Z : TopCat))).obj (frobeniusColimitRingSheaf Z p hZ))
-    (hstruct : Functor.whiskerRight (NatTrans.op adj.counit) Z.ringSheafOnOpens.obj =
-      f.ringSheafOnOpensHom.hom ≫ (Opens.map f.base).op.whiskerLeft σ.hom)
+    (hstruct : Functor.whiskerRight (NatTrans.op adj.counit) (AlgebraicGeometry.Scheme.ringSheafOnOpens Z).obj =
+      (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f).hom ≫ (Opens.map f.base).op.whiskerLeft σ.hom)
     (hk : ∀ n, σ ≫ (F.sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology (Y : TopCat))
         (Opens.grothendieckTopology (Z : TopCat))).map (frobeniusColimitι Z p hZ n) =
@@ -351,13 +354,13 @@ noncomputable def frobeniusColimitSiteRestrictAdjunctionOfIso (adj : F ⊣ Opens
       _root_.SheafOfModules.pushforward.{u} (frobeniusColimitStructureSheafHom p f hY hZ) := by
   -- the unit of the site-level adjunction, at a sheaf of rings on `Z`
   let mkA : ∀ P : Sheaf (Opens.grothendieckTopology (Z : TopCat)) RingCat.{u},
-      P ⟶ (f.ringSheafPushforward).obj
+      P ⟶ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj
         ((F.sheafPushforwardContinuous RingCat.{u}
           (Opens.grothendieckTopology (Y : TopCat))
           (Opens.grothendieckTopology (Z : TopCat))).obj P) :=
     fun P => ⟨Functor.whiskerRight (NatTrans.op adj.counit) P.obj⟩
   have hnatA : ∀ {P Q : Sheaf (Opens.grothendieckTopology (Z : TopCat)) RingCat.{u}} (α : P ⟶ Q),
-      α ≫ mkA Q = mkA P ≫ (f.ringSheafPushforward).map
+      α ≫ mkA Q = mkA P ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map
         ((F.sheafPushforwardContinuous RingCat.{u}
           (Opens.grothendieckTopology (Y : TopCat))
           (Opens.grothendieckTopology (Z : TopCat))).map α) := by
@@ -365,20 +368,20 @@ noncomputable def frobeniusColimitSiteRestrictAdjunctionOfIso (adj : F ⊣ Opens
     apply Sheaf.hom_ext
     ext W : 2
     exact (α.hom.naturality (adj.counit.app W.unop).op).symm
-  have hstructS : mkA Z.ringSheafOnOpens =
-      f.ringSheafOnOpensHom ≫ (f.ringSheafPushforward).map σ :=
+  have hstructS : mkA (AlgebraicGeometry.Scheme.ringSheafOnOpens Z) =
+      (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map σ :=
     Sheaf.hom_ext hstruct
   have hAstage : ∀ n, frobeniusColimitι Z p hZ n ≫ mkA (frobeniusColimitRingSheaf Z p hZ) =
       frobeniusColimitι Z p hZ n ≫ frobeniusColimitStructureSheafHom p f hY hZ ≫
-        (f.ringSheafPushforward).map φ.hom := by
+        ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map φ.hom := by
     intro n
     rw [hnatA (frobeniusColimitι Z p hZ n), hstructS, Category.assoc, ← Functor.map_comp,
       hk n, Functor.map_comp, ← Category.assoc, ← Category.assoc,
       frobeniusColimitι_comp_frobeniusColimitStructureSheafHom p f hY hZ n]
   have hA : mkA (frobeniusColimitRingSheaf Z p hZ) =
-      frobeniusColimitStructureSheafHom p f hY hZ ≫ (f.ringSheafPushforward).map φ.hom :=
-    endoColimit_hom_ext (frobeniusRingSheafOnOpensHom Z p hZ) hAstage
-  exact _root_.SheafOfModules.pushforwardAdjOfIsIso adj φ.hom _ (Sheaf.hom_ext_iff.mp hA)
+      frobeniusColimitStructureSheafHom p f hY hZ ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).map φ.hom :=
+    CategoryTheory.Limits.endoColimit_hom_ext (frobeniusRingSheafOnOpensHom Z p hZ) hAstage
+  exact SheafOfModules.pushforwardAdjOfIsIso adj φ.hom _ (Sheaf.hom_ext_iff.mp hA)
 
 end General
 
@@ -395,7 +398,7 @@ noncomputable def frobeniusColimitSiteRestrictAdjunction :
     frobeniusColimitSiteRestrict X p hX V hV ⊣
       _root_.SheafOfModules.pushforward.{u}
         (frobeniusColimitStructureSheafHom p V.ι hV hX) := by
-  let H : Topology.IsOpenEmbedding (TopCat.Hom.hom V.ι.base) := Scheme.Hom.isOpenEmbedding V.ι
+  let H : Topology.IsOpenEmbedding (TopCat.Hom.hom V.ι.base) := AlgebraicGeometry.Scheme.Hom.isOpenEmbedding V.ι
   letI : H.isOpenMap.functor.IsContinuous
       (Opens.grothendieckTopology (V.toScheme : TopCat))
       (Opens.grothendieckTopology (X : TopCat)) := H.functor_isContinuous
@@ -416,3 +419,4 @@ noncomputable def frobeniusColimitSiteRestrictIsoPullback :
 end AlgebraicGeometry
 
 end
+end Stacks

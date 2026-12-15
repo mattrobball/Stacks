@@ -59,11 +59,13 @@ for abelian sheaves it is Stacks 077I. The private lemmas `overMapFull_of_mono` 
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Slice
 
@@ -93,7 +95,7 @@ private theorem sheafPullback_full_and_faithful_of_mono {C : Type u₂} [Categor
     ((Over.map f).sheafPullback A J K).Full ∧ ((Over.map f).sheafPullback A J K).Faithful :=
   have : (Over.map f).Full := overMapFull_of_mono f
   have : (Over.map f).Faithful := overMapFaithful_of_mono f
-  have := Functor.isIso_sheafAdjunctionContinuous_unit (Over.map f) A J K
+  have := CategoryTheory.Functor.isIso_sheafAdjunctionContinuous_unit (Over.map f) A J K
   have := ((Over.map f).sheafAdjunctionContinuous A J K).fullyFaithfulLOfIsIsoUnit
   ⟨this.full, this.faithful⟩
 
@@ -150,8 +152,8 @@ public theorem bigSmoothLowerShriek_unit_isIso
         (BigSmoothOver.topology B X.obj X.property) (BigSmoothOver.topology B Y.obj
             Y.property) := by
     simpa [bigSmoothMorphismOfTopoi] using
-      ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1))
-        (BigSmoothOver.topology B X.obj X.property) (BigSmoothOver.topology B Y.obj Y.property))
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f) (Type (u + 1))
+        (BigSmoothOver.topology B X.obj X.property) (BigSmoothOver.topology B Y.obj Y.property)))
   have ⟨_, _⟩ := sheafPullback_full_and_faithful_of_mono f (A := Type (u + 1))
     (BigSmoothOver.topology B X.obj X.property) (BigSmoothOver.topology B Y.obj Y.property)
   have e := Adjunction.leftAdjointUniq
@@ -263,3 +265,4 @@ public theorem bigFppfAbelianLowerShriek_unit_isIso
   abelian_unit_isIso_of_mono f _ _ F
 
 end AlgebraicGeometry
+end Stacks

@@ -30,7 +30,8 @@ family.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -41,10 +42,11 @@ points. -/
 @[stacks 06VX "big_smooth"]
 public theorem bigSmooth_hasConservativeFamily
     (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
-    (AlgebraicGeometry.BigSmoothOver.topology B S hS).HasConservativeFamily.{u + 1} := by
+    (hS : (Scheme.size S) < B.cutoff) :
+    (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u + 1} (AlgebraicGeometry.BigSmoothOver.topology B S hS)) := by
   obtain ⟨_, _⟩ := BigAffineSmooth.inclusion_isSpecialCocontinuous B S hS
-  exact hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1} _ _
+  exact CategoryTheory.hasConservativeFamily_of_denseSubsite.{u + 1, u + 1, u + 1} _ _
     (BigAffineSmooth.inclusion B S hS) (bigAffineSmooth_hasConservativeFamily B S hS)
 
 end AlgebraicGeometry
+end Stacks

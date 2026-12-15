@@ -60,16 +60,18 @@ site of `S` and transported to the cover read over the base through
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
 namespace FiniteHilbert
@@ -86,7 +88,7 @@ theorem isHomLift_map_coverToBase_comp
     (hy : y ⋙ 𝒴.toBasedCategory.p = Over.map P.U.hom) (c : y.obj P.baseOver ⟶ P.y)
     (hc : 𝒴.toBasedCategory.p.IsHomLift (𝟙 P.U) c) :
     𝒴.toBasedCategory.p.IsHomLift P.q (y.map P.coverToBase ≫ c) :=
-  have := PresheafOfCategories.isHomLift_map_of_comp hy P.q P.coverToBase
+  have := CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp hy P.q P.coverToBase
     (isHomLift_coverToBase P)
   have := hc
   IsHomLift.comp_lift_id_right' 𝒴.toBasedCategory.p P.q (y.map P.coverToBase) P.U c
@@ -162,9 +164,9 @@ noncomputable def RelativeMapData.ofPoint
     (Xy : (BigFppfOver B P.U.left.obj P.U.left.property)ᵒᵖ ⥤ Type u)
     (hXy : IsAlgebraicSpace B P.U.left.obj P.U.left.property Xy)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map P.U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map P.U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
         F.toFunctor)
-      (presheafOfCategories (Xy ⋙ typeToCat)).p) : RelativeMapData P where
+      (CategoryTheory.presheafOfCategories (Xy ⋙ typeToCat)).p) : RelativeMapData P where
   y := y
   y_comp := hy
   yUnit := c
@@ -195,7 +197,7 @@ that restriction through the identification `α` of the quintuple. -/
 theorem nonempty_relativeMapData (hFrep : IsRepresentableByAlgebraicSpaces B S hS F) :
     Nonempty (RelativeMapData P) := by
   have _ := 𝒴.isStackInGroupoids.isFiberedInGroupoids.isFibered
-  obtain ⟨y, hy, c, hc⟩ := Functor.exists_slicePoint 𝒴.toBasedCategory.p P.U P.y P.y_over
+  obtain ⟨y, hy, c, hc⟩ := CategoryTheory.Functor.exists_slicePoint 𝒴.toBasedCategory.p P.U P.y P.y_over
   obtain ⟨Xy, hXy, ⟨e⟩⟩ := hFrep P.U y hy
   exact ⟨RelativeMapData.ofPoint P y hy c hc Xy hXy e⟩
 
@@ -204,3 +206,4 @@ end FiniteHilbert
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

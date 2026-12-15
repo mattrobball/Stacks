@@ -111,7 +111,7 @@ instance cechCohomologyFunctor_additive (p : ℕ) :
 space, at four independent universes, including its natural connecting morphisms and the long
 exact Čech cohomology sequence they fit into. -/
 abbrev cechDeltaFunctor :
-    DeltaFunctor (PresheafOfModules.{max u r v w} O.obj)
+    CategoryTheory.DeltaFunctor (PresheafOfModules.{max u r v w} O.obj)
       (ModuleCat.{max u r v w} (O.obj.obj (op 𝒰.U))) :=
   (CechCohomologyDelta.presheafCechCohomologyDeltaFunctor.{u, r, max u r v w, w}
     O.obj 𝒰.U 𝒰.obj 𝒰.le).val

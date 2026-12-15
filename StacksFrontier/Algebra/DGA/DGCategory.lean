@@ -22,6 +22,7 @@ objects `x, y`, such a differential graded module of morphisms, with an
 degree-`0` identities.
 -/
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
@@ -508,3 +509,4 @@ theorem dgFunctor_induces_functors (F : DGFunctor A B) :
   ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, rfl⟩
 
 end DGCategory
+end Stacks

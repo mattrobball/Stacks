@@ -62,13 +62,15 @@ each point is `Deformation.inverseArrow`; neither is re-derived here.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The unit of a groupoid in algebraic spaces, read as a morphism of presheaves, is a section
@@ -431,3 +433,4 @@ theorem groupoidCompose_inverseRight (G : GroupoidInAlgebraicSpaces C S hS B)
   exact he'.trans ((hc'.trans hcId).trans (identityAfterSource_app G a V t).symm)
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
+end Stacks

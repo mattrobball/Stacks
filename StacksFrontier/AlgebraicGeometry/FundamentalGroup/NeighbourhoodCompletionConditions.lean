@@ -63,7 +63,7 @@ an ample invertible module `L` with `colim_𝒱 Γ(V, L^{⊗ m}) → lim Γ(Y_n,
 isomorphism for all `m ≫ 0`, then the completion functor `colim_𝒱 Coh(𝒪_V) ⟶ Coh(X, I)` is fully
 faithful on the finite locally free objects. This is `(2) ⇒ (3)` followed by `(3) ⇒ (4)`. -/
 public theorem completionFullyFaithfulComplete_of_neighbourhoodSectionsCompleteAmplePowers
-    [IsNoetherian X] (h : NeighbourhoodSectionsCompleteAmplePowers Y) :
+    [AlgebraicGeometry.IsNoetherian X] (h : NeighbourhoodSectionsCompleteAmplePowers Y) :
     CompletionFullyFaithfulComplete Y.subschemeι :=
   completionFullyFaithfulComplete_of_finiteLocallyFreeComplete Y.subschemeι
     (finiteLocallyFreeComplete_of_hasAmpleComplete Y.subschemeι
@@ -74,7 +74,7 @@ quasi-affine and `colim_𝒱 Γ(V, 𝒪_V) → lim Γ(Y_n, 𝒪_{Y_n})` is an is
 completion functor `colim_𝒱 Coh(𝒪_V) ⟶ Coh(X, I)` is fully faithful on the finite locally free
 objects. -/
 public theorem completionFullyFaithfulComplete_of_neighbourhoodSectionsCompleteQuasiAffine
-    [IsNoetherian X] (h : NeighbourhoodSectionsCompleteQuasiAffine Y) :
+    [AlgebraicGeometry.IsNoetherian X] (h : NeighbourhoodSectionsCompleteQuasiAffine Y) :
     CompletionFullyFaithfulComplete Y.subschemeι :=
   completionFullyFaithfulComplete_of_finiteLocallyFreeComplete Y.subschemeι
     (finiteLocallyFreeComplete_of_hasAmpleComplete Y.subschemeι

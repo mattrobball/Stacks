@@ -86,14 +86,14 @@ namespace Stacks.ResolutionOfSurfaces
 
 /-- Two lifts through the blowup at a closed point agree as soon as the generic point of their
 integral source does not lie over the centre. -/
-theorem eq_of_comp_pointBlowUpToBase_eq {A Z : Scheme.{u}} [IsIntegral Z] {a : A}
+theorem eq_of_comp_pointBlowUpToBase_eq {A Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] {a : A}
     (ha : IsClosed ({a} : Set A)) {g₁ g₂ : Z ⟶ pointBlowUp ha}
     (h : g₁ ≫ pointBlowUpToBase ha = g₂ ≫ pointBlowUpToBase ha)
     (hgen : (g₁ ≫ pointBlowUpToBase ha) (genericPoint Z) ≠ a) : g₁ = g₂ := by
   set M := Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A) with hM
   set b := pointBlowUpToBase ha with hb
   let Vc : A.Opens := M.support.compl
-  have hiso : IsIso (b ∣_ Vc) := isIso_blowUp_restrict_compl_support M
+  have hiso : IsIso (b ∣_ Vc) := AlgebraicGeometry.isIso_blowUp_restrict_compl_support M
   have hmemVc : ∀ y : A, y ≠ a → y ∈ Vc := by
     intro y hy hy'
     have : y ∈ (M.support : Set A) := hy'
@@ -158,7 +158,7 @@ theorem not_lt_lt_lt {W : Scheme.{u}} (hW : IsIntegralRegularSurface W) {q η ζ
 generalization in its own fibre. -/
 theorem quasiFiniteAt_of_forall_specializes {W A : Scheme.{u}} (f : W ⟶ A)
     [LocallyOfFiniteType f] (w : W) (hw : IsClosed ({w} : Set W))
-    (h : ∀ y : W, y ⤳ w → f y = f w → y = w) : quasiFiniteAt f w := by
+    (h : ∀ y : W, y ⤳ w → f y = f w → y = w) : AlgebraicGeometry.quasiFiniteAt f w := by
   have hinj : Function.Injective (f.fiberι (f w)) := (f.fiberι (f w)).isEmbedding.injective
   have h1 : IsClosed ({f.asFiber w} : Set (f.fiber (f w))) := by
     have : ({f.asFiber w} : Set (f.fiber (f w))) = (f.fiberι (f w)) ⁻¹' {w} := by
@@ -179,7 +179,7 @@ theorem quasiFiniteAt_of_forall_specializes {W A : Scheme.{u}} (f : W ⟶ A)
       rw [← f.range_fiberι]
       exact ⟨x', rfl⟩
     exact hne (hinj (by rw [h _ hsp' hfib, f.fiberι_asFiber w]))
-  have key := (quasiFiniteAt_tfae f w).out 1 3
+  have key := (AlgebraicGeometry.quasiFiniteAt_tfae f w).out 1 3
   exact key.mpr ⟨h1, h2⟩
 
 /-- A point specializing to `w` and lying over `f w` corresponds to a prime of `𝒪_{W,w}`
@@ -313,7 +313,7 @@ private theorem isIso_stalkMap_of_isIso_restrict {X Y : Scheme.{u}} (f : X ⟶ Y
 private theorem isIntegral_subscheme_exceptionalIdeal {W : Scheme.{u}} {w : W}
     (hw : IsClosed ({w} : Set W)) (hreg : IsRegularLocalRing (W.presheaf.stalk w))
     (hdim : ringKrullDim (W.presheaf.stalk w) = 2) :
-    IsIntegral (exceptionalIdeal
+    AlgebraicGeometry.IsIntegral (AlgebraicGeometry.exceptionalIdeal
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).subscheme := by
   obtain ⟨e, -⟩ :=
     Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal
@@ -323,16 +323,16 @@ private theorem isIntegral_subscheme_exceptionalIdeal {W : Scheme.{u}} {w : W}
 /-- The exceptional curve of the blowup at a closed point lies over that point. -/
 theorem pointBlowUpToBase_subschemeι_exceptionalIdeal {W : Scheme.{u}} {w : W}
     (hw : IsClosed ({w} : Set W))
-    (z : (exceptionalIdeal
+    (z : (AlgebraicGeometry.exceptionalIdeal
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).subscheme) :
     pointBlowUpToBase hw
-      ((exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).subschemeι
+      ((AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).subschemeι
         z) = w := by
-  have hmem : ((exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
+  have hmem : ((AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
       (⟨{w}, hw⟩ : Closeds W))).subschemeι z) ∈
       (((Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)).comap
         (pointBlowUpToBase hw)).support : Set (pointBlowUp hw)) := by
-    change _ ∈ ((exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
+    change _ ∈ ((AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
       (⟨{w}, hw⟩ : Closeds W))).support : Set (pointBlowUp hw))
     rw [← Scheme.IdealSheafData.range_subschemeι]
     exact ⟨z, rfl⟩
@@ -354,7 +354,7 @@ theorem ringKrullDim_stalk_eq_one_or_two_of_isClosed {W : Scheme.{u}}
     have hc : Order.coheight w = 0 := by exact_mod_cast h0
     have hs : w ⤳ genericPoint W := Order.coheight_eq_zero.mp hc (show w ≤ (⊤ : W) from le_top)
     have hwη : w = genericPoint W := (hs.antisymm (genericPoint_specializes w)).eq
-    refine genericPoint_notMem_supportSet
+    refine AlgebraicGeometry.genericPoint_notMem_supportSet
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
       (vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw) ?_
     change genericPoint W ∈
@@ -378,7 +378,7 @@ the maximal open over which `f` is an isomorphism, `w ∈ W` a closed point over
 `g' : Bl_w W ⟶ Bl_a A` a morphism over `f`. Then `f` itself factors through `Bl_a A`. -/
 theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hW : IsIntegralRegularSurface W) (f : W ⟶ A)
-    (hf : IsProper f) (hbf : IsBirational f) {a : A} (ha : IsClosed ({a} : Set A))
+    (hf : IsProper f) (hbf : AlgebraicGeometry.IsBirational f) {a : A} (ha : IsClosed ({a} : Set A))
     (haU : ∀ U : A.Opens, IsGreatest { V : A.Opens | IsIso (f ∣_ V) } U → a ∉ U)
     {w : W} (hw : IsClosed ({w} : Set W)) (hwa : f w = a)
     (g' : pointBlowUp hw ⟶ pointBlowUp ha)
@@ -401,27 +401,27 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
   have hZint := hZ.isIntegral
   set π := pointBlowUpToBase hw with hπdef
   set b := pointBlowUpToBase ha with hbdef
-  set E := exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
+  set E := AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))
     with hEdef
   have hπE : ∀ z : E.subscheme, π (E.subschemeι z) = w := fun z =>
     pointBlowUpToBase_subschemeι_exceptionalIdeal hw z
   rcases Stacks.ResolutionOfSurfaces.isIso_pointBlowUpToBase_or_ringKrullDim_stalk_eq_two hW w hw
     with hiso | hdim2
   · exact ⟨inv π ≫ g', by rw [Category.assoc, hsq, IsIso.inv_hom_id_assoc]⟩
-  have hπbir : IsBirational π := isBirational_blowUpToBase _
+  have hπbir : AlgebraicGeometry.IsBirational π := AlgebraicGeometry.isBirational_blowUpToBase _
     (vanishingIdeal_singleton_ne_bot hW.topologicalKrullDim_eq w hw)
   have hπprop : IsProper π := inferInstance
   have hcompprop : IsProper (π ≫ f) := MorphismProperty.comp_mem _ _ _ hπprop hfp
-  have hcompbir : IsBirational (π ≫ f) := hπbir.comp hbf
+  have hcompbir : AlgebraicGeometry.IsBirational (π ≫ f) := hπbir.comp hbf
   have hg'prop : IsProper g' := isProper_of_comp_pointBlowUpToBase ha hcompprop g' hsq
-  have hg'bir : IsBirational g' :=
+  have hg'bir : AlgebraicGeometry.IsBirational g' :=
     isBirational_of_comp_pointBlowUpToBase hA.topologicalKrullDim_eq ha hcompbir g' hsq
   have hg'dom : IsDominant g' := hg'bir.isDominant
   set M := Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A) with hMdef
   have hMbot : M ≠ ⊥ := vanishingIdeal_singleton_ne_bot hA.topologicalKrullDim_eq a ha
   have hgenA : genericPoint A ≠ a := by
     intro h
-    apply genericPoint_notMem_supportSet M hMbot
+    apply AlgebraicGeometry.genericPoint_notMem_supportSet M hMbot
     change genericPoint A ∈ (M.support : Set A)
     rw [hMdef, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     exact h
@@ -430,21 +430,21 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
     exact hgenA
   set IW := M.comap f with hIWdef
   by_cases hcart : Stacks.Divisors.IsEffectiveCartierDivisor IW
-  · have := isIso_blowUp_restrict_compl_support M
+  · have := AlgebraicGeometry.isIso_blowUp_restrict_compl_support M
     exact Stacks.Blowup.exists_hom_blowUp_of_isEffectiveCartierDivisor M f hcart
   have hregw : IsRegularLocalRing (W.presheaf.stalk w) :=
     AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hW.isRegular w
   -- if the exceptional curve collapses, Tag 0C5J factors `f`
   by_cases hconst : ∃ w' : pointBlowUp ha, ∀ z : E.subscheme, g' (E.subschemeι z) = w'
-  · have hcontr : IsContractionOfExceptionalCurve E π :=
-      isContractionOfExceptionalCurve_blowUpToBase w hw hregw hdim2
+  · have hcontr : AlgebraicGeometry.IsContractionOfExceptionalCurve E π :=
+      AlgebraicGeometry.isContractionOfExceptionalCurve_blowUpToBase w hw hregw hdim2
     obtain ⟨ψ, -, hψ⟩ :=
       exists_comp_eq_of_isContraction_of_const_on_exceptionalCurve hcontr f b g' hsq hconst
     exact ⟨ψ, hψ⟩
   exfalso
   have hnc := hconst
   -- the exceptional curve upstairs and its generic point
-  have : IsIntegral E.subscheme := isIntegral_subscheme_exceptionalIdeal hw hregw hdim2
+  have : AlgebraicGeometry.IsIntegral E.subscheme := isIntegral_subscheme_exceptionalIdeal hw hregw hdim2
   set ξ := E.subschemeι (genericPoint E.subscheme) with hξdef
   have hξw : π ξ = w := hπE _
   -- the exceptional curve downstairs
@@ -455,9 +455,9 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
   have hdima : ringKrullDim (A.presheaf.stalk a) = 2 :=
     Stacks.ResolutionOfSurfaces.ringKrullDim_stalk_eq_two_of_notMem_isomorphism_open hA f hbf U hU
       ha haU'
-  set D' := exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
+  set D' := AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
     with hD'def
-  have : IsIntegral D'.subscheme := isIntegral_subscheme_exceptionalIdeal ha hrega hdima
+  have : AlgebraicGeometry.IsIntegral D'.subscheme := isIntegral_subscheme_exceptionalIdeal ha hrega hdima
   have hD'cart : Stacks.Divisors.IsEffectiveCartierDivisor D' := inferInstance
   set η := g' ξ with hηdef
   set ζ := D'.subschemeι (genericPoint D'.subscheme) with hζdef
@@ -481,7 +481,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
     have h3 : genericPoint (pointBlowUp ha) ⤳ ζ := genericPoint_specializes ζ
     have hζgen : ζ ≠ genericPoint (pointBlowUp ha) := by
       intro h
-      apply genericPoint_notMem_supportSet_of_isEffectiveCartierDivisor hD'cart
+      apply AlgebraicGeometry.genericPoint_notMem_supportSet_of_isEffectiveCartierDivisor hD'cart
       rw [← h, Scheme.IdealSheafData.mem_supportSet_iff_mem_support]
       change ζ ∈ (D'.support : Set (pointBlowUp ha))
       rw [← Scheme.IdealSheafData.range_subschemeι]
@@ -506,7 +506,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
   have hdvr : IsDiscreteValuationRing ((pointBlowUp ha).presheaf.stalk η) :=
     htfae.mpr ⟨t, hmη⟩
   -- `g'` is an isomorphism near `η`, so its stalk map at `ξ` is an isomorphism
-  obtain ⟨U', hηU', hisoU'⟩ := exists_isIso_restrict_of_isDiscreteValuationRing g' hg'bir η
+  obtain ⟨U', hηU', hisoU'⟩ := AlgebraicGeometry.exists_isIso_restrict_of_isDiscreteValuationRing g' hg'bir η
   have hstiso : IsIso (g'.stalkMap ξ) := isIso_stalkMap_of_isIso_restrict g' U' ⟨ξ, hηU'⟩
   -- the inverse image of the centre generates the maximal ideal at `ξ`
   have hIZξ : AlgebraicGeometry.IdealSheafData.stalk (IW.comap π) ξ =
@@ -543,7 +543,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
         change x ∉ (Mw.support : Set W)
         rw [hMwdef, Scheme.IdealSheafData.coe_support_vanishingIdeal]
         exact hxw'
-      have hisoU : IsIso (π ∣_ Uw) := isIso_blowUp_restrict_compl_support Mw
+      have hisoU : IsIso (π ∣_ Uw) := AlgebraicGeometry.isIso_blowUp_restrict_compl_support Mw
       obtain ⟨z, hz⟩ := (Scheme.homeoOfIso (asIso (π ∣_ Uw))).surjective ⟨x, hxU⟩
       have hπz : π z.val = x :=
         (morphismRestrict_base_coe π Uw z).symm.trans (congrArg Subtype.val hz)
@@ -586,7 +586,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
     rw [hIWdef, AlgebraicGeometry.stalk_comap, hstM _ hfξ]
   -- so `f` is quasi-finite at `π ξ`, and `a` lies in the isomorphism locus
   have hclosed : IsClosed ({π ξ} : Set W) := by rw [hξw]; exact hw
-  have hqf : quasiFiniteAt f (π ξ) :=
+  have hqf : AlgebraicGeometry.quasiFiniteAt f (π ξ) :=
     quasiFiniteAt_of_forall_specializes f (π ξ) hclosed
       (eq_of_specializes_of_forall_prime f (π ξ) fun p hp hle => hprime p hp (hJ ▸ hle))
   have : IsRegularLocalRing (A.presheaf.stalk (f (π ξ))) :=
@@ -595,7 +595,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
     IsRegularLocalRing.uniqueFactorizationMonoid _
   have hnormal : IsNormalRing (A.presheaf.stalk (f (π ξ))) :=
     IsNormalRing.of_isIntegrallyClosed _
-  have hmem := mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal f hbf U hU (f (π ξ))
+  have hmem := AlgebraicGeometry.mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal f hbf U hU (f (π ξ))
     hnormal (π ξ) rfl hqf
   exact haU' (hfξ ▸ hmem)
 
@@ -606,7 +606,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_square {A W : Scheme.{u}}
 /-- A chain of blowups at closed points of an integral regular surface is birational. -/
 theorem isBirational_of_pointBlowupChain_of_isIntegralRegularSurface {X Z : Scheme.{u}}
     {T : Set X} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p) (hX : IsIntegralRegularSurface X) :
-    IsBirational p := by
+    AlgebraicGeometry.IsBirational p := by
   have hXint := hX.isIntegral
   have hZint :=
     (isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hp hX).1.isIntegral
@@ -627,7 +627,7 @@ theorem surjective_of_pointBlowupChain_of_isIntegralRegularSurface {X Z : Scheme
 closed points of `B` over `a`, yields a factorization of `g` through the blowup at `a`. -/
 theorem exists_comp_eq_pointBlowUpToBase_of_pointBlowupChain_square {A B : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hB : IsIntegralRegularSurface B) (g : B ⟶ A)
-    (hg : IsProper g) (hbg : IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
+    (hg : IsProper g) (hbg : AlgebraicGeometry.IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
     (haU : ∀ U : A.Opens, IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U)
     {Z : Scheme.{u}} {T : Set B} {p : Z ⟶ B} (hT : ∀ b ∈ T, g b = a)
     (hchain : PointBlowupChain B T Z p) :
@@ -644,12 +644,12 @@ theorem exists_comp_eq_pointBlowUpToBase_of_pointBlowupChain_square {A B : Schem
     intro φ hsq
     obtain ⟨hVsurf, hqproper⟩ :=
       isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hq hB
-    have hqbir : IsBirational q :=
+    have hqbir : AlgebraicGeometry.IsBirational q :=
       isBirational_of_pointBlowupChain_of_isIntegralRegularSurface hq hB
     have hqsurj : Function.Surjective q.base :=
       surjective_of_pointBlowupChain_of_isIntegralRegularSurface hq hB
     have hfp : IsProper (q ≫ g) := MorphismProperty.comp_mem _ _ _ hqproper hg
-    have hfb : IsBirational (q ≫ g) := hqbir.comp hbg
+    have hfb : AlgebraicGeometry.IsBirational (q ≫ g) := hqbir.comp hbg
     have hwa : (q ≫ g) w = a := by
       rw [Scheme.Hom.comp_apply]
       exact hT _ hwT
@@ -666,7 +666,7 @@ Noetherian schemes regular of dimension two factors through the blowup of `A` at
 outside the maximal open over which `g` is an isomorphism. -/
 theorem exists_comp_eq_pointBlowUpToBase_of_not_mem_isomorphismLocus {A B : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hB : IsIntegralRegularSurface B) (g : B ⟶ A)
-    (hg : IsProper g) (hbg : IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
+    (hg : IsProper g) (hbg : AlgebraicGeometry.IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
     (haU : ∀ U : A.Opens, IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U) :
     ∃ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g := by
   classical
@@ -682,7 +682,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_not_mem_isomorphismLocus {A B : Sche
       (Scheme.IdealSheafData.vanishingIdeal
         (⟨{a}, ha⟩ : Closeds A)).support.isClosed.isOpen_compl⟩
   have hbiso : IsIso (pointBlowUpToBase ha ∣_ Vc) :=
-    isIso_blowUp_restrict_compl_support _
+    AlgebraicGeometry.isIso_blowUp_restrict_compl_support _
   let : B.Over A := ⟨g⟩
   let : (pointBlowUp ha).Over A := ⟨pointBlowUpToBase ha⟩
   have : IsProper (pointBlowUp ha ↘ A) := (inferInstance : IsProper (pointBlowUpToBase ha))
@@ -691,7 +691,7 @@ theorem exists_comp_eq_pointBlowUpToBase_of_not_mem_isomorphismLocus {A B : Sche
     refine (g ⁻¹ᵁ Vc : B.Opens).is_open'.dense ⟨genericPoint B, ?_⟩
     change g (genericPoint B) ∈ Vc
     rw [hgen]
-    exact genericPoint_notMem_supportSet _ hMbot
+    exact AlgebraicGeometry.genericPoint_notMem_supportSet _ hMbot
   let fpm : B.PartialMap (pointBlowUp ha) :=
     { domain := g ⁻¹ᵁ Vc
       dense_domain := hdense
@@ -745,7 +745,7 @@ irreducible closed pieces of `T`, and equals it, since otherwise a closed point 
 the generic point of the piece and the generic point of the source would be a chain of length three
 in a scheme of dimension two. So a contracted point is the generic point of one of these pieces. -/
 theorem finite_contractedPoints {A B : Scheme.{u}} (hA : IsIntegralRegularSurface A)
-    (hB : IsIntegralRegularSurface B) (g : B ⟶ A) (hp : IsProper g) (hb : IsBirational g) :
+    (hB : IsIntegralRegularSurface B) (g : B ⟶ A) (hp : IsProper g) (hb : AlgebraicGeometry.IsBirational g) :
     (contractedPoints g).Finite := by
   classical
   have hAnoe := hA.isNoetherian
@@ -755,7 +755,7 @@ theorem finite_contractedPoints {A B : Scheme.{u}} (hA : IsIntegralRegularSurfac
   have hpi := hp
   obtain ⟨U, hU⟩ := exists_maximal_isomorphism_open g
   have hgenU : genericPoint A ∈ U :=
-    mem_maximal_isomorphism_open_of_mem_genericPoints g hb U hU _
+    AlgebraicGeometry.mem_maximal_isomorphism_open_of_mem_genericPoints g hb U hU _
       (by rw [genericPoints_eq_singleton]; rfl)
   set T : Set B := g ⁻¹' ((U : Set A)ᶜ) with hT
   have hTcl : IsClosed T := (U.isOpen.isClosed_compl).preimage g.continuous
@@ -814,20 +814,20 @@ a projective line; a preimage of `η` under the surjection `ψ` is therefore a c
 `g` which is not one of `ψ`. -/
 theorem contractedPointCount_lt_of_comp_eq_pointBlowUpToBase {A B : Scheme.{u}}
     (hA : IsIntegralRegularSurface A) (hB : IsIntegralRegularSurface B) {g : B ⟶ A}
-    (hp : IsProper g) (hb : IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
+    (hp : IsProper g) (hb : AlgebraicGeometry.IsBirational g) {a : A} (ha : IsClosed ({a} : Set A))
     (hdim : ringKrullDim (A.presheaf.stalk a) = 2) {ψ : B ⟶ pointBlowUp ha}
-    (hψp : IsProper ψ) (hψb : IsBirational ψ) (hψ : ψ ≫ pointBlowUpToBase ha = g) :
+    (hψp : IsProper ψ) (hψb : AlgebraicGeometry.IsBirational ψ) (hψ : ψ ≫ pointBlowUpToBase ha = g) :
     contractedPointCount (pointBlowUp ha) B ψ < contractedPointCount A B g := by
   have hAnoe := hA.isNoetherian
   have hALN : IsLocallyNoetherian A := hAnoe.toIsLocallyNoetherian
   have hreg : IsRegularLocalRing (A.presheaf.stalk a) :=
     AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hA.isRegular a
-  set D' := exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
+  set D' := AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))
     with hD'def
   obtain ⟨e', -⟩ :=
     Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal
       a ha hreg hdim
-  have : IsIntegral D'.subscheme :=
+  have : AlgebraicGeometry.IsIntegral D'.subscheme :=
     AlgebraicGeometry.isIntegral_subscheme_of_iso_projectiveLineProj D' _ e'
   set η := D'.subschemeι (genericPoint D'.subscheme) with hηdef
   have hηcl : ¬ IsClosed ({η} : Set (pointBlowUp ha)) := by
@@ -876,7 +876,7 @@ points. -/
 @[stacks 0C5R]
 theorem factorsAsPointBlowups_of_isProper_of_isBirational {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hY : IsIntegralRegularSurface Y) (hX : IsIntegralRegularSurface X) (hproper : IsProper f)
-    (hbirational : IsBirational f) : FactorsAsPointBlowups Y Set.univ X f := by
+    (hbirational : AlgebraicGeometry.IsBirational f) : FactorsAsPointBlowups Y Set.univ X f := by
   refine factorsAsPointBlowups_of_pointBlowupStep contractedPointCount
     (fun A a ha hA => isIntegralRegularSurface_blowUp_vanishingIdeal_singleton A a ha hA)
     (fun A B g hA hB hp hb hiso => ?_) f hY hX hproper hbirational
@@ -894,7 +894,7 @@ theorem factorsAsPointBlowups_of_isProper_of_isBirational {X Y : Scheme.{u}} (f 
   obtain ⟨ψ, hψ⟩ := exists_comp_eq_pointBlowUpToBase_of_not_mem_isomorphismLocus hA hB g hp hb ha
     haU'
   have hψp : IsProper ψ := isProper_of_comp_pointBlowUpToBase ha hp ψ hψ
-  have hψb : IsBirational ψ :=
+  have hψb : AlgebraicGeometry.IsBirational ψ :=
     isBirational_of_comp_pointBlowUpToBase hA.topologicalKrullDim_eq ha hb ψ hψ
   exact ⟨a, ha, ψ, hψ, hψp, hψb, contractedPointCount_lt_of_comp_eq_pointBlowUpToBase hA hB hp hb
     ha (Stacks.ResolutionOfSurfaces.ringKrullDim_stalk_eq_two_of_notMem_isomorphism_open hA g hb
@@ -932,9 +932,9 @@ theorem birationalOver_iff_exists_factorsAsPointBlowups_of_isIntegralRegularSurf
   obtain ⟨hZsurface, hZproper⟩ :=
     isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hchain hX
   have hZint := hZsurface.isIntegral
-  have hpbirational : IsBirational p :=
+  have hpbirational : AlgebraicGeometry.IsBirational p :=
     isBirational_of_pointBlowupChain_of_isIntegralRegularSurface hchain hX
-  have hqbirational : IsBirational q :=
+  have hqbirational : AlgebraicGeometry.IsBirational q :=
     isBirational_of_resolves_partialIso pIso p q hpbirational hagree
   have hqproper : IsProper q := by
     have hcomp : IsProper (p ≫ (X ↘ S)) := inferInstance

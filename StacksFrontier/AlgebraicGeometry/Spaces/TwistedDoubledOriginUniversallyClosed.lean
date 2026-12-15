@@ -105,13 +105,15 @@ extension at all does not suffice.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -122,13 +124,13 @@ the morphism `Spec k' ⟶ Spec k` is universally closed, being finite, and surje
 target being a single point. -/
 @[stacks 03KI "Spec(k') → Spec(k) is universally closed and surjective"]
 theorem universallyClosed_surjective_specMap_algebraMap [FiniteDimensional k K] :
-    UniversallyClosed (Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
-      Surjective (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-  have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
-    rw [IsFinite.SpecMap_iff]
+    AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := by
+    rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
     exact RingHom.finite_algebraMap.mpr inferInstance
   refine ⟨inferInstance, ⟨fun x => ?_⟩⟩
-  obtain ⟨y⟩ : Nonempty (Spec (.of K)) := inferInstance
+  obtain ⟨y⟩ : Nonempty (AlgebraicGeometry.Spec (.of K)) := inferInstance
   exact ⟨y, Subsingleton.elim _ _⟩
 
 /-! ### The site contains the formal disc -/
@@ -149,7 +151,7 @@ include hS in
 /-- The formal disc over `k` belongs to every big fppf site containing the affine line: the ring
 `k⟦x⟧` has cardinality `#k ^ ℵ₀`, which is at most `size(𝔸¹_k) ^ ℵ₀`, so Stacks 000R (9)
 applies. -/
-theorem contains_powerSeries : B.Contains (Spec (.of (PowerSeries k))) := by
+theorem contains_powerSeries : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k))) := by
   refine Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _ hS ?_
   rw [Scheme.size_Spec]
   have hinj : Function.Injective (fun (f : PowerSeries k) (n : ℕ) => PowerSeries.coeff n f) :=
@@ -164,7 +166,7 @@ include hS in
 /-- The field of Laurent series belongs to every big fppf site containing the affine line: it
 is the fraction field of `k⟦x⟧`, hence a localization of it, and a localization of the ring of an
 object of the site is again one by part (9)(c) of Stacks 000R. -/
-theorem contains_laurentSeries : B.Contains (Spec (.of (LaurentSeries k))) :=
+theorem contains_laurentSeries : B.Contains (AlgebraicGeometry.Spec (.of (LaurentSeries k))) :=
   Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (nonZeroDivisors (PowerSeries k)) (LaurentSeries k) (contains_powerSeries k B hS)
 
@@ -246,7 +248,7 @@ def coverToBaseSiteObject : coverSiteObject k K B hS ⟶ baseSiteObject k B hS :
 omit [IsGalois k K] in
 /-- The chart is universally closed over the base: `k'[x]` is a finite `k[x]`-module, so the
 morphism of affine lines is finite, hence integral, hence universally closed. -/
-theorem universallyClosed_coverMap : UniversallyClosed (coverMap k K) :=
+theorem universallyClosed_coverMap : AlgebraicGeometry.UniversallyClosed (coverMap k K) :=
   have := isFinite_coverMap k K
   inferInstance
 
@@ -256,7 +258,7 @@ theorem universallyClosed_quotientChart_comp :
     Space.UniversallyClosed B (base k) hS
       (quotientChart k K B hS hdegree σ hσ ≫ quotientBaseMap k K hdegree σ hσ B hS) := by
   set P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.UniversallyClosed.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B (base k) hS)
   have hPresp : P.presheaf.RespectsIso :=
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) P).respectsIso
@@ -310,14 +312,14 @@ The two copies of the affine line cover it, and their union maps to the affine l
 codiagonal, which is finite; so Mathlib's descent of universal closedness along a surjection
 applies. -/
 @[stacks 03KI "the affine line with zero doubled is universally closed over the affine line"]
-theorem universallyClosed_doubledProjOver : UniversallyClosed (doubledProjOver k K).left := by
-  have : Surjective (doubledChartsToGlued k K) := (doubledChartsToGlued_fppf k K).2.2
-  have : UniversallyClosed (doubledChartsToGlued k K ≫ (doubledProjOver k K).left) := by
-    change UniversallyClosed (doubledChartsToGlued k K ≫
+theorem universallyClosed_doubledProjOver : AlgebraicGeometry.UniversallyClosed (doubledProjOver k K).left := by
+  have : AlgebraicGeometry.Surjective (doubledChartsToGlued k K) := (doubledChartsToGlued_fppf k K).2.2
+  have : AlgebraicGeometry.UniversallyClosed (doubledChartsToGlued k K ≫ (doubledProjOver k K).left) := by
+    change AlgebraicGeometry.UniversallyClosed (doubledChartsToGlued k K ≫
       (Stacks.Examples.doubleSectionCover (cover K) (puncturedCover K)).proj)
     rw [doubledChartsToGlued_comp_proj]
     infer_instance
-  exact UniversallyClosed.of_comp_surjective (doubledChartsToGlued k K) _
+  exact AlgebraicGeometry.UniversallyClosed.of_comp_surjective (doubledChartsToGlued k K) _
 
 /-- The comparison map from the self-product of the chart to the affine line with zero doubled
 lies over the first projection to the chart. -/
@@ -349,9 +351,9 @@ theorem exists_isIso_baseChangePresheaf_comp_doubledProjOver :
         pullback.fst (pointsCoverToBase k K B hS) (quotientBaseMap k K hdegree σ hσ B hS) := by
   -- the comparison map to the functor of points of the glued scheme is locally bijective
   obtain ⟨hflat, hfp, hsurj⟩ := doubledChartsToGlued_fppf k K
-  obtain ⟨_, _, _⟩ : Flat (doubledSelfProductToGlued k K hdegree σ hσ).left ∧
-      LocallyOfFinitePresentation (doubledSelfProductToGlued k K hdegree σ hσ).left ∧
-      Surjective (doubledSelfProductToGlued k K hdegree σ hσ).left := by
+  obtain ⟨_, _, _⟩ : AlgebraicGeometry.Flat (doubledSelfProductToGlued k K hdegree σ hσ).left ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation (doubledSelfProductToGlued k K hdegree σ hσ).left ∧
+      AlgebraicGeometry.Surjective (doubledSelfProductToGlued k K hdegree σ hσ).left := by
     rw [doubledSelfProductToGlued_left]
     exact ⟨inferInstance, inferInstance, inferInstance⟩
   have _hR : Presheaf.IsLocallySurjective (BigFppfOver.topology B (base k) hS)
@@ -381,19 +383,19 @@ theorem exists_isIso_baseChangePresheaf_comp_doubledProjOver :
       (quotientToBaseChange k K B hS hdegree σ hσ) :=
     Presheaf.isLocallyInjective_of_injective _ _
       (injective_quotientToBaseChange k K B hS hdegree σ hσ)
-  obtain ⟨χ, hχ, -⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective
+  obtain ⟨χ, hχ, -⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective
     (BigFppfOver.topology B (base k) hS) (quotientToBaseChange k K B hS hdegree σ hσ)
     (Stacks.Groupoids.quotientPresheafToPoints (Over.post (X := B.obj hS) B.inclusion)
       (doubledRelation k K σ) (doubledSelfProductToGlued k K hdegree σ hσ)
       (doubledRelation_comp_doubledSelfProductToGlued k K hdegree σ hσ))
     (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (base k) hS
       (doubledOverBase k K))
-  refine ⟨χ, Presheaf.isIso_of_isLocallyBijective_fac _ _ _
+  refine ⟨χ, CategoryTheory.Presheaf.isIso_of_isLocallyBijective_fac _ _ _
     (isSheaf_baseChangePresheaf k K B hS hdegree σ hσ)
     (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (base k) hS
       (doubledOverBase k K)) hχ, ?_⟩
   -- compatibility with the projections, checked after the locally bijective comparison map
-  obtain ⟨_, -, huniq⟩ := Presheaf.existsUnique_hom_of_isLocallyBijective
+  obtain ⟨_, -, huniq⟩ := CategoryTheory.Presheaf.existsUnique_hom_of_isLocallyBijective
     (BigFppfOver.topology B (base k) hS) (quotientToBaseChange k K B hS hdegree σ hσ)
     (quotientToBaseChange k K B hS hdegree σ hσ ≫
       pullback.fst (pointsCoverToBase k K B hS) (quotientBaseMap k K hdegree σ hσ B hS))
@@ -418,16 +420,16 @@ def zeroBaseToBase : zeroBaseOverBase k ⟶ baseOverBase k :=
 
 /-- The origin of the chart lies over the origin of the base, by `Spec k' ⟶ Spec k`. -/
 def zeroCoverToZeroBase : zeroCoverOverBase k K ⟶ zeroBaseOverBase k :=
-  Over.homMk (Spec.map (CommRingCat.ofHom (algebraMap k K))) (by
+  Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) (by
     dsimp [zeroBaseOverBase, zeroCoverOverBase]
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     apply Polynomial.ringHom_ext <;> intros <;> simp)
 
 /-- The origin of the base is a monomorphism over the base, being a closed immersion. -/
 instance mono_zeroBaseToBase : Mono (zeroBaseToBase k) := by
-  have : IsClosedImmersion (zeroBaseToBase k).left :=
-    IsClosedImmersion.spec_of_surjective _ fun a => ⟨Polynomial.C a, by simp⟩
+  have : AlgebraicGeometry.IsClosedImmersion (zeroBaseToBase k).left :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ fun a => ⟨Polynomial.C a, by simp⟩
   exact Over.mono_of_mono_left _
 
 /-- **Stacks 03KI, the point above the origin.** The point of `X` above `0 ∈ 𝔸¹_k` is a
@@ -468,8 +470,8 @@ theorem exists_mono_isPullback_zeroFibre :
 
 /-- The generic point of the formal disc, read over the affine line: the coordinate of the line
 goes to the power-series variable, taken in the field of Laurent series. -/
-abbrev laurentBaseMap : Spec (.of (LaurentSeries k)) ⟶ base k :=
-  Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) (LaurentSeries k))) ≫
+abbrev laurentBaseMap : AlgebraicGeometry.Spec (.of (LaurentSeries k)) ⟶ base k :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) (LaurentSeries k))) ≫
     formalDiskBaseMap k
 
 omit [FiniteDimensional k K] [IsGalois k K] in
@@ -477,17 +479,17 @@ omit [FiniteDimensional k K] [IsGalois k K] in
 to the power-series variable, which is a nonzero element of a field and so invertible. -/
 theorem laurentBaseMap_preimage_puncturedBase :
     (laurentBaseMap k) ⁻¹ᵁ puncturedBase k = ⊤ := by
-  have h : laurentBaseMap k = Spec.map (CommRingCat.ofHom
+  have h : laurentBaseMap k = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((algebraMap (PowerSeries k) (LaurentSeries k)).comp
         (Polynomial.eval₂RingHom (algebraMap k (PowerSeries k)) PowerSeries.X))) := by
-    rw [laurentBaseMap, formalDiskBaseMap, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  rw [h, SpecMap_preimage_basicOpen]
+    rw [laurentBaseMap, formalDiskBaseMap, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+  rw [h, AlgebraicGeometry.SpecMap_preimage_basicOpen]
   exact eq_top_iff.2 fun p _ hmem =>
     p.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem (by simp))
 
 /-- The generic point of the formal disc, factored through the punctured base. -/
-def laurentPuncturedFactor : Spec (.of (LaurentSeries k)) ⟶ (puncturedBase k).toScheme :=
-  (Spec (.of (LaurentSeries k))).topIso.inv ≫
+def laurentPuncturedFactor : AlgebraicGeometry.Spec (.of (LaurentSeries k)) ⟶ (puncturedBase k).toScheme :=
+  (AlgebraicGeometry.Spec (.of (LaurentSeries k))).topIso.inv ≫
     (laurentBaseMap k).resLE (puncturedBase k) ⊤
       (laurentBaseMap_preimage_puncturedBase k).ge
 
@@ -497,7 +499,7 @@ followed by the inclusion of the punctured base, is the generic point of the for
 @[simp]
 theorem laurentPuncturedFactor_ι :
     laurentPuncturedFactor k ≫ (puncturedBase k).ι = laurentBaseMap k := by
-  simp [laurentPuncturedFactor, Scheme.Hom.resLE_comp_ι]
+  simp [laurentPuncturedFactor, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
 
 /-- The section of the structure morphism of the quotient over the punctured base: away from the
 origin `π` is an isomorphism by Stacks 03FN, and this is its inverse. -/
@@ -602,9 +604,9 @@ theorem quotientBaseMap_example :
           (pointsFunctor k B hS).obj (doubledOverBase k K),
         IsIso χ ∧ χ ≫ (pointsFunctor k B hS).map (doubledProjOver k K) =
           pullback.fst (pointsCoverToBase k K B hS) (quotientBaseMap k K hdegree σ hσ B hS)) ∧
-      UniversallyClosed (doubledProjOver k K).left ∧
-      (UniversallyClosed (Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
-        Surjective (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+      AlgebraicGeometry.UniversallyClosed (doubledProjOver k K).left ∧
+      (AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) ∧
+        AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
       (∃ m : (pointsFunctor k B hS).obj (zeroCoverOverBase k K) ⟶
           (quadraticGaloisTwistedDoubledOrigin k K hdegree σ hσ B hS).obj,
         Mono m ∧ IsPullback m ((pointsFunctor k B hS).map (zeroCoverToZeroBase k K))
@@ -630,3 +632,4 @@ theorem quotientBaseMap_example :
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

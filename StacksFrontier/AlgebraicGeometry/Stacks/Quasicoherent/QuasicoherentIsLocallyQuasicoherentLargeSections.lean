@@ -54,16 +54,18 @@ The proof is the one at universe `u`, each step replaced by its large-universe f
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 open AffineCategory in
 /-- **A quasi-coherent module on `𝒳_{fppf}` is cartesian on `𝒳_{affine}`, at module universe
@@ -72,7 +74,7 @@ restriction of the module is an isomorphism. -/
 theorem isIso_restrictionBaseChange_affine_of_isQuasicoherentOnSite_freeModuleUniverse
     (M : SheafOfModules.{max (u + 1) v w m}
       (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) {y y' : AffineCategory B S hS p} (f : y ⟶ y') :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {y y' : AffineCategory B S hS p} (f : y ⟶ y') :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := affineStructureCommPresheaf B S hS p)
       ((PresheafOfModules.pushforward₀ (AffineCategory.inclusion B S hS p) _).obj M.val)
@@ -131,7 +133,7 @@ lying over `U` its restriction `x^*𝓕|_{U_{étale}}` is quasi-coherent on the 
 theorem isLocallyQuasicoherent_of_isQuasicoherentOnSite_freeModuleUniverse
     (M : SheafOfModules.{max (u + 1) v w m}
       (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsLocallyQuasicoherent B E h S hS p hp M.val := by
   have hsh : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) M.val.presheaf :=
     M.isSheaf.of_le (associatedTopology_etale_le_fppf B S hS p)
@@ -163,9 +165,10 @@ is locally quasi-coherent. -/
 theorem isLocallyQuasicoherent_of_isQuasicoherentOnSite_succ (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (M : SheafOfModules.{u + 1} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids M.val :=
   isLocallyQuasicoherent_of_isQuasicoherentOnSite_freeModuleUniverse.{u, u + 1, u, u}
     B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids M hM
 
 end AlgebraicGeometry.Stack
+end Stacks

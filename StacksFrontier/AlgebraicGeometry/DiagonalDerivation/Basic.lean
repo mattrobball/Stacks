@@ -101,7 +101,7 @@ The ideal sheaf of a closed immersion, which [Stacks, Tag 01C2] writes `idealShe
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

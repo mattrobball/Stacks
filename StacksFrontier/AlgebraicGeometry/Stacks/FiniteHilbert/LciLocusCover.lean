@@ -47,18 +47,20 @@ with `AlgebraicGeometry.Stack.HasFormallySmoothAtlas` carried at every step.
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- The category `ℋ_d` of degree-`d` finite locally free covers has a formally smooth atlas: the
 universal atlas out of the scheme of structure constants, which is limit preserving, formally
 smooth and surjective on objects. -/
-theorem hasFormallySmoothAtlas_finiteCoverFibered (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem hasFormallySmoothAtlas_finiteCoverFibered (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (d : ℕ) [NeZero d] :
     HasFormallySmoothAtlas B S hS (finiteCoverFibered B S hS d) :=
   hasFormallySmoothAtlas_of_onObjects_schemePoint B S hS
@@ -67,8 +69,8 @@ theorem hasFormallySmoothAtlas_finiteCoverFibered (B : BigFppfSite.{u}) (S : Sch
     (isFormallySmoothOnObjects_finiteCoverUniversalAtlas B S hS d)
     (isSurjectiveOnObjects_finiteCoverUniversalAtlas B S hS d)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
@@ -86,7 +88,7 @@ theorem hasFormallySmoothAtlas_absoluteHilbertFibered [NeZero d]
 the formally smooth atlas of `ℋ_d(𝒳)` base changes along `ℋ_d(𝒳/𝒴) ⟶ ℋ_d(𝒳)` to the square of
 the proof of Stacks 06CI, whose apex is representable by an algebraic space. -/
 theorem hasFormallySmoothAtlas_finiteHilbertFibered (hd : 0 < d)
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F)) :
@@ -100,7 +102,7 @@ theorem hasFormallySmoothAtlas_finiteHilbertFibered (hd : 0 < d)
   exact hasFormallySmoothAtlas_of_isTwoFibreProduct B S hS g
     (forgetRelativeStructureFibered (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴)
       (F := F)) hg hgsurj hgsmooth hgfs (hilbertAtlasSquare g)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ g)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ g)
     (isRepresentableByAlgebraicSpace_hilbertAtlasSquare hd h𝒴 h𝒳 hF hFprops
       hHd hℋ
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U) g hg hgsurj hgsmooth)
@@ -121,12 +123,12 @@ private theorem isRepresentableByAlgebraicSpaces_lciInclusion_of_flatPresentatio
 positive `d`: its inclusion into `ℋ_d(𝒳/𝒴)` is representable by algebraic spaces (Stacks 06CL).
 This is the atlas the proof of Stacks 06DC composes with `ℋ_{d,lci}(𝒳/𝒴) ⟶ 𝒴`. -/
 theorem hasFormallySmoothAtlas_lciFiniteHilbertFibered (hd : 0 < d)
-    (h𝒴 : Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
+    (h𝒴 : CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS (targetCFG (𝒴 := 𝒳)))
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F))
-    (h : (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids) :
+    (h : (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p)) :
     HasFormallySmoothAtlas B S hS (lciFiniteHilbertFibered h) :=
   hasFormallySmoothAtlas_of_isRepresentableByAlgebraicSpaces B S hS
     (lciFiniteHilbertInclusionFibered h)
@@ -141,8 +143,8 @@ item (1) of the proof of Stacks 06DC. -/
 theorem isLimitPreservingOnObjects_lciFiniteHilbertToTargetFibered
     (hF : IsRepresentableByAlgebraicSpaces B S hS F)
     (hFprops : RelativeFlatPresentation (F := F))
-    (h : (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids) :
+    (h : (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p)) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS (lciFiniteHilbertFibered h)
       (targetCFG (𝒴 := 𝒴)) (lciFiniteHilbertToTargetFibered h) := by
   have hflat := fun U y hy P hP he => (hFprops U y hy P hP he).2.1
@@ -181,3 +183,4 @@ theorem isJointlySurjectiveOnObjects_lciFiniteHilbertToTarget
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

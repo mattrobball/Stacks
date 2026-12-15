@@ -37,15 +37,17 @@ the image of `V`: the condition of the situation of Stacks 0GUY at the stage `k`
 * [Stacks Project, Tag 07SN](https://stacks.math.columbia.edu/tag/07SN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The point set of the open complement of a subfunctor is the complement of its point set. -/
 private theorem range_pointsMap_openComplement_ι {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -100,7 +102,7 @@ theorem idealZeroLocus_eq_compl_range_of_iso_openComplement {Y : AlgebraicSpaces
     range_pointsMap_ι_eq_idealZeroLocus B S hS Y Z]
 
 variable {I : Type u} [Preorder I] (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (i₀ : I)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The complement of a closed subspace of a stage is the chart `V` at a later stage.**  Let
 `D` be a directed inverse system of quasi-separated algebraic spaces with affine monomorphic
@@ -189,3 +191,4 @@ theorem exists_iso_openComplement_preimage_of_range_eq_compl_of_mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

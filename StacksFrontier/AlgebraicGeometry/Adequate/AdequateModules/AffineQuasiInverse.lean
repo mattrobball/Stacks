@@ -111,7 +111,7 @@ namespace Stacks.Adequate
 
 section QuasiInverse
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The base affine as an object of the site: the spectrum of `A` regarded as an `A`-algebra of
 the site, over the base `Spec A`. -/
@@ -192,7 +192,7 @@ implementation notes for why it is assembled here rather than at the associated 
 public noncomputable def affineSectionsCompareNatTrans :
     affineBaseSectionsFunctor B ⋙
         AdequateFunctor.moduleExtensionFunctorOn
-          (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) ⟶
+          (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ⟶
       affineSectionsFunctor.{u, u} B A (𝟙 (Spec A)) where
   app F := affineSectionsCompare B A (𝟙 (Spec A)) B.base_mem F
   naturality _ _ u :=
@@ -218,7 +218,7 @@ the base affine (`Stacks.Adequate.affineSectionsCompareNatTrans`), and those sec
 again (`Stacks.Adequate.associatedTildeBaseSectionsIso`). -/
 public noncomputable def affineSectionsAssociatedTildeIso :
     AdequateFunctor.moduleExtensionFunctorOn
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) ≅
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) ≅
       associatedTilde B ⋙ affineSectionsFunctor.{u, u} B A (𝟙 (Spec A)) :=
   (Functor.isoWhiskerRight (associatedTildeBaseSectionsIso B) _ ≪≫
       Functor.leftUnitor _).symm ≪≫
@@ -254,9 +254,9 @@ The exact sequence is chosen inside this proof, so no independence of the choice
 construction `M ↦ M^a` of `Stacks.Adequate.associatedTilde` is already a functor. -/
 public theorem exists_isAdequate_affineSectionsFunctor_iso
     (F : AdequateFunctor.ModuleValuedFunctorOn.{u}
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)))
     (hF : AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)) F) :
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)) F) :
     ∃ G : SheafOfModules.{u} B.structureSheaf, IsAdequate B G ∧
       Nonempty ((affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))).obj G ≅ F) := by
   obtain ⟨M, N, ψ, ⟨e⟩⟩ := hF
@@ -266,7 +266,7 @@ public theorem exists_isAdequate_affineSectionsFunctor_iso
   have hArrow : Arrow.mk ((affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))).map
         ((associatedTilde B).map ψ)) ≅
       Arrow.mk ((AdequateFunctor.moduleExtensionFunctorOn
-        (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))).map ψ) :=
+        (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))).map ψ) :=
     Arrow.isoMk ((affineSectionsAssociatedTildeIso B).app M).symm
       ((affineSectionsAssociatedTildeIso B).app N).symm
       ((affineSectionsAssociatedTildeIso B).inv.naturality ψ).symm
@@ -279,7 +279,7 @@ public theorem exists_isAdequate_affineSectionsFunctor_iso
 section Equivalence
 
 variable {Φ : (adequate.{u, u} B).FullSubcategory ⥤
-    (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).FullSubcategory}
+    (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory}
 
 /-- A functor from adequate `𝒪`-modules to adequate module-valued functors which the subcategory
 inclusions identify with the affine-section functor is **fully faithful**: the affine-section
@@ -287,7 +287,7 @@ functor of a chosen big site over an affine base is fully faithful
 (`Stacks.Adequate.fullyFaithfulAffineSectionsFunctor`), so the composite with the inclusion of
 the adequate module-valued functors is, and that inclusion is faithful. -/
 public noncomputable def fullyFaithful_of_affineSectionsFunctor
-    (hΦ : Φ ⋙ (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι ≅
+    (hΦ : Φ ⋙ (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ≅
       (adequate.{u, u} B).ι ⋙ affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))) :
     Φ.FullyFaithful := by
   have : (affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))).Full :=
@@ -303,12 +303,12 @@ inclusions identify with the affine-section functor is **essentially surjective*
 quasi-inverse, `Stacks.Adequate.exists_isAdequate_affineSectionsFunctor_iso`, read through the
 inclusions: the adequate `𝒪`-module it produces is the required preimage. -/
 public theorem essSurj_of_affineSectionsFunctor
-    (hΦ : Φ ⋙ (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι ≅
+    (hΦ : Φ ⋙ (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ≅
       (adequate.{u, u} B).ι ⋙ affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))) :
     Φ.EssSurj where
   mem_essImage Y := by
     obtain ⟨G, hG, ⟨e⟩⟩ := exists_isAdequate_affineSectionsFunctor_iso B Y.obj Y.property
-    exact ⟨⟨G, hG⟩, ⟨(adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).fullyFaithfulι.preimageIso
+    exact ⟨⟨G, hG⟩, ⟨(adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).fullyFaithfulι.preimageIso
       (hΦ.app ⟨G, hG⟩ ≪≫ e)⟩⟩
 
 /-- **[Stacks, Tag 06ZJ], the equivalence.** For `S = Spec A` affine, a functor from the category
@@ -323,7 +323,7 @@ Full faithfulness is `Stacks.Adequate.fullyFaithful_of_affineSectionsFunctor` an
 surjectivity is `Stacks.Adequate.essSurj_of_affineSectionsFunctor`, which is the quasi-inverse
 the source constructs from an exact sequence `0 → F → M̲ → N̲`. -/
 public theorem isEquivalence_of_affineSectionsFunctor
-    (hΦ : Φ ⋙ (adequateOn.{u, u} A (schemeSizeBelow B.cutoff)).ι ≅
+    (hΦ : Φ ⋙ (adequateOn.{u, u} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι ≅
       (adequate.{u, u} B).ι ⋙ affineSectionsFunctor.{u, u} B A (𝟙 (Spec A))) :
     Φ.IsEquivalence where
   faithful := (fullyFaithful_of_affineSectionsFunctor B hΦ).faithful

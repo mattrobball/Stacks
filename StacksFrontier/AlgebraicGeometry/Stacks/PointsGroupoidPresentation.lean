@@ -108,11 +108,13 @@ canonical square is wanted, so no transport of terminality between 2-categories 
 * [Stacks Project, Tag 06D4](https://stacks.math.columbia.edu/tag/06D4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t v' t'
 
@@ -126,9 +128,9 @@ A representative of the given point is an object over a field spectrum; surjecti
 lifts it after a field extension, and the lift is a field-valued point of the source whose image
 dominates the chosen representative. -/
 theorem surjective_pointsMap_of_isSurjectiveOnObjects
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)} (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)} (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (F : 𝒳 ⥤ᵇ 𝒴)
     (h : IsSurjectiveOnObjects B S hS 𝒳.p 𝒴.p F.toFunctor) :
     Function.Surjective (pointsMap B S hS 𝒳 h𝒳 h𝒴 F) := by
@@ -148,9 +150,9 @@ theorem surjective_pointsMap_of_isSurjectiveOnObjects
 /-- If a composite of 1-morphisms is 2-morphic to the identity, the composite of the induced maps
 on points is the identity. -/
 private theorem pointsMap_comp_eq_self_of_basedNatTrans
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)} (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)} (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     {F : 𝒳 ⥤ᵇ 𝒴} {G : 𝒴 ⥤ᵇ 𝒳} (η : BasedNatTrans (F.comp G) (BasedFunctor.id 𝒳))
     (z : points B S hS 𝒳 h𝒳) :
     pointsMap B S hS 𝒴 h𝒴 h𝒳 G (pointsMap B S hS 𝒳 h𝒳 h𝒴 F z) = z := by
@@ -162,10 +164,10 @@ private theorem pointsMap_comp_eq_self_of_basedNatTrans
 two composites are 2-isomorphic to the identities, and 2-isomorphic 1-morphisms induce the same
 map on points. -/
 theorem bijective_pointsMap_of_basedEquivalence
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)} (h𝒳 : 𝒳.p.IsFiberedInGroupoids)
-    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
-    (e : BasedCategory.Equivalence 𝒳 𝒴) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)} (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    {𝒴 : BasedCategory.{v', t'} (BigFppfOver B S hS)} (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴) :
     Function.Bijective (pointsMap B S hS 𝒳 h𝒳 h𝒴 e.functor) := by
   have hleft : ∀ z, pointsMap B S hS 𝒴 h𝒴 h𝒳 e.inverse
       (pointsMap B S hS 𝒳 h𝒳 h𝒴 e.functor z) = z :=
@@ -177,12 +179,12 @@ theorem bijective_pointsMap_of_basedEquivalence
 
 section Quotient
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- The lifted fibred category of an algebraic space is fibred in groupoids. -/
 theorem isFiberedInGroupoids_liftedFibredCategory (X : AlgebraicSpaces C S hS) :
-    (liftedFibredCategory X).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (liftedFibredCategory X).p) :=
   (isStackInGroupoids_liftedFibredCategory.{u, u} X).isFiberedInGroupoids
 
 /-- The points `|U|` of the object space of a groupoid in algebraic spaces, read as the points of
@@ -216,7 +218,7 @@ noncomputable abbrev quotientStackPointsMap (G : GroupoidInAlgebraicSpaces C S h
 /-- The universe lift of the fibred category of an algebraic space is an equivalence over the
 site: the two composites are the identity functor on the nose. -/
 def liftedFibredCategoryEquivalence (X : AlgebraicSpaces C S hS) :
-    BasedCategory.Equivalence (fibredCategory C S hS X.obj).val (liftedFibredCategory X) where
+    CategoryTheory.BasedCategory.Equivalence (fibredCategory C S hS X.obj).val (liftedFibredCategory X) where
   functor := liftedFibredCategoryUp X
   inverse := liftedFibredCategoryDown X
   unitIso := Iso.refl _
@@ -270,8 +272,8 @@ theorem surjective_pointsMap_quotientStackProjection
 /-- The canonical 2-fibre product square `𝒮_U ×_{[U/R]} 𝒮_U` of the quotient-stack projection
 with itself, in the 2-category of categories fibred in groupoids. -/
 noncomputable abbrev quotientStackSelfSquare (G : GroupoidInAlgebraicSpaces C S hS A) :
-    Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq (quotientStackProjectionHom G) (quotientStackProjectionHom G) :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1}
     (quotientStackProjectionHom G) (quotientStackProjectionHom G)
 
 /-- The square `AlgebraicGeometry.Stack.quotientStackSelfSquare`, read in the 2-category of stacks
@@ -280,25 +282,25 @@ in groupoids: its apex is a stack in groupoids by
 those of the square of categories fibred in groupoids. -/
 noncomputable def quotientStackSelfSquareStack (G : GroupoidInAlgebraicSpaces C S hS A) :
     let J := BigFppfOver.topology C S hS
-    let U : StackInGroupoids (BigFppfOver C S hS) J :=
+    let U : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory G.objects, isStackInGroupoids_liftedFibredCategory G.objects⟩
-    let Q : StackInGroupoids (BigFppfOver C S hS) J :=
+    let Q : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack G, isStackInGroupoids_quotientStack G⟩
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G) : U ⟶ Q)
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G) : U ⟶ Q) := by
   let e : BasedFunctor.comp (quotientStackSelfSquare G).fst.hom
         (liftedQuotientStackProjection G) ≅
       BasedFunctor.comp (quotientStackSelfSquare G).snd.hom
         (liftedQuotientStackProjection G) :=
-    Bicategory.InducedBicategory.isoHom (quotientStackSelfSquare G).iso
+    CategoryTheory.Bicategory.InducedBicategory.isoHom (quotientStackSelfSquare G).iso
   exact
     { pt := ⟨(quotientStackSelfSquare G).pt.val, relativeProjection_isStackInGroupoids G⟩
       fst := Bicategory.InducedBicategory.mkHom (quotientStackSelfSquare G).fst.hom
       snd := Bicategory.InducedBicategory.mkHom (quotientStackSelfSquare G).snd.hom
       iso := Bicategory.InducedBicategory.isoMk e }
 
-attribute [local implicit_reducible] StackInGroupoids.bicategory
+attribute [local implicit_reducible] CategoryTheory.StackInGroupoids.bicategory
   Bicategory.InducedBicategory Bicategory.InducedBicategory.forget
   BasedNatTrans.forgetful
 
@@ -372,7 +374,7 @@ end Quotient
 
 namespace GroupoidPresentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS)}
 
 /-- **The tautological presentation of the quotient stack of a smooth groupoid**, which exhibits
@@ -394,21 +396,21 @@ noncomputable def presentingMap (P : GroupoidPresentation B S hS 𝒳) :
 
 /-- The map `|p| : |U| ⟶ |𝒳|` induced by the presenting 1-morphism of a presentation. -/
 noncomputable abbrev presentingPointsMap (P : GroupoidPresentation B S hS 𝒳)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) :
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
     objectSpacePoints P.groupoid → points B S hS 𝒳 h𝒳 :=
   pointsMap B S hS (liftedFibredCategory P.groupoid.objects) _ h𝒳 P.presentingMap
 
 /-- The presenting equivalence of a presentation induces a bijection `|[U/R]| ⟶ |𝒳|`. -/
 theorem bijective_pointsMap_basedFunctor (P : GroupoidPresentation B S hS 𝒳)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) :
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
     Function.Bijective (pointsMap B S hS (quotientStack P.groupoid)
       (isFiberedInGroupoids_quotientStack P.groupoid) h𝒳 P.basedFunctor) :=
   bijective_pointsMap_of_basedEquivalence B S hS
-    (isFiberedInGroupoids_quotientStack P.groupoid) h𝒳 P.equivalence.toBasedEquivalence
+    (isFiberedInGroupoids_quotientStack P.groupoid) h𝒳 (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence P.equivalence)
 
 /-- The map `|p| : |U| ⟶ |𝒳|` factors as `|π|` followed by the bijection `|[U/R]| ⟶ |𝒳|`. -/
 theorem presentingPointsMap_eq (P : GroupoidPresentation B S hS 𝒳)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (z : objectSpacePoints P.groupoid) :
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (z : objectSpacePoints P.groupoid) :
     P.presentingPointsMap h𝒳 z =
       pointsMap B S hS (quotientStack P.groupoid)
         (isFiberedInGroupoids_quotientStack P.groupoid) h𝒳 P.basedFunctor
@@ -420,7 +422,7 @@ theorem presentingPointsMap_eq (P : GroupoidPresentation B S hS 𝒳)
 
 /-- The map `|p| : |U| ⟶ |𝒳|` of a presentation is surjective. -/
 theorem surjective_presentingPointsMap (P : GroupoidPresentation B S hS 𝒳)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) :
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
     Function.Surjective (P.presentingPointsMap h𝒳) := by
   intro y
   obtain ⟨w, hw⟩ := (P.bijective_pointsMap_basedFunctor h𝒳).2 y
@@ -433,7 +435,7 @@ theorem surjective_presentingPointsMap (P : GroupoidPresentation B S hS 𝒳)
 `|p| : |U| ⟶ |𝒳|` induced by the presenting 1-morphism. -/
 @[stacks 04XJ "part 1: the image of |R| → |U| × |U| is an equivalence relation"]
 theorem range_pointsMap_source_target (P : GroupoidPresentation B S hS 𝒳)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) :
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
     Set.range (fun r : arrowSpacePoints P.groupoid ↦
         (sourcePointsMap P.groupoid r, targetPointsMap P.groupoid r)) =
       {q : objectSpacePoints P.groupoid × objectSpacePoints P.groupoid |
@@ -452,8 +454,8 @@ equivalence relation of
 `|R| ⟶ |U| × |U|`. -/
 @[stacks 04XJ "part 2: |X| is the quotient of |U| by that relation"]
 noncomputable def pointsQuotientEquivOfPresentation (P : GroupoidPresentation B S hS 𝒳)
-    (h𝒳 : 𝒳.p.IsFiberedInGroupoids) :
-    Quotient (Setoid.ker (P.presentingPointsMap h𝒳)) ≃ points B S hS 𝒳 h𝒳 :=
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) :
+    _root_.Quotient (Setoid.ker (P.presentingPointsMap h𝒳)) ≃ points B S hS 𝒳 h𝒳 :=
   Setoid.quotientKerEquivOfSurjective _ (P.surjective_presentingPointsMap h𝒳)
 
 end GroupoidPresentation
@@ -461,3 +463,4 @@ end GroupoidPresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

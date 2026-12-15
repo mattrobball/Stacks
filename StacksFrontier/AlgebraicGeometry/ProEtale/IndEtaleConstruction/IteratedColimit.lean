@@ -36,6 +36,7 @@ structure on the colimit is the one induced by the first coprojection.
 * [Stacks Project, Tag 097S](https://stacks.math.columbia.edu/tag/097S)
 -/
 
+namespace Stacks
 open Cardinal CategoryTheory CategoryTheory.Limits
 
 @[expose] public section
@@ -382,3 +383,4 @@ theorem exists_small_faithfullyFlat_ind_etale_algebra_splitting_etale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

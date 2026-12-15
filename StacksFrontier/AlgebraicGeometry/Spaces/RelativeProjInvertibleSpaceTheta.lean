@@ -122,17 +122,17 @@ namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestri
 
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
-variable {s : RelativeProjSituation.{u, m}}
-  {X : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
+variable {s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m}}
+  {X : (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
   (R : s.InvertibleTwistingRestriction f)
-  {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T) (x : yoneda.obj T ⟶ X)
+  {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T) (x : yoneda.obj T ⟶ X)
 
 /-- `U((x ∘ τ)^*ψ) ⊆ U(τ^*(x^*ψ))`: the two opens agree. -/
-theorem coveringOpen_twisting_map_le :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.coveringOpen_twisting_map_le :
     (toGradedPowerMap (R.twisting T' (yoneda.map τ ≫ x))).coveringOpen ≤
       (toGradedPowerMap (s.quadrupleRestriction.squareTwisting
         s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf (R.twisting T x)
-        ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ (yoneda_map_id_comp_assoc s f τ x))).coveringOpen :=
+        ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x))).coveringOpen :=
   coveringOpen_le_of_eq_congrBase_congrModule (CategoryTheory.Functor.map_id _ T') _
     (R.lineIso τ x) _ (R.twisting_map τ x)
 
@@ -140,12 +140,12 @@ theorem coveringOpen_twisting_map_le :
 Tag 01O9 for the restriction `(x ∘ τ)^*ψ` is the map for the pullback `τ^*(x^*ψ)` of the
 restriction `x^*ψ` (the square twisting of Stacks 084A), read along the equal opens and followed
 by the isomorphism of Laurent algebras induced by `R.lineIso τ x`. -/
-theorem theta_map :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.theta_map :
     (toGradedPowerMap (R.twisting T' (yoneda.map τ ≫ x))).theta =
       (toGradedPowerMap (s.quadrupleRestriction.squareTwisting
           s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf (R.twisting T
             x)
-          ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ (yoneda_map_id_comp_assoc s f τ x))).thetaTransportHom
+          ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x))).thetaTransportHom
         (R.lineIso τ x) (R.coveringOpen_twisting_map_le τ x)
         (homOfLE_globalMorphism_of_eq_congrBase_congrModule (CategoryTheory.Functor.map_id _ T') _
           (R.lineIso τ x) _ (R.twisting_map τ x)) :=
@@ -165,50 +165,50 @@ the pullback along tau of theta_x, through the canonical isomorphisms of the sou
 r'^*((+)_d O(d)) and of the targets (+)_d ((x o tau)^*L)^d. This is the last assertion of \
 clause (3) for the square with Y' = X' = T' and f' = id, that is, the compatibility of the \
 restrictions of theta between scheme points"]
-theorem theta_map_eq_pullback :
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.theta_map_eq_pullback :
     (toGradedPowerMap (R.twisting T' (yoneda.map τ ≫ x))).theta =
       ((toGradedPowerMap (s.quadrupleRestriction.squareTwisting
           s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf (R.twisting T
             x)
           ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ
-          (yoneda_map_id_comp_assoc s f τ x))).thetaTransportSourceIso
+          (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x))).thetaTransportSourceIso
         (R.coveringOpen_twisting_map_le τ x)
         (homOfLE_globalMorphism_of_eq_congrBase_congrModule (CategoryTheory.Functor.map_id _ T') _
           (R.lineIso τ x) _ (R.twisting_map τ x))).inv ≫
         pullbackGradedAlgebraMap
           (Scheme.homOfLE
-            ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj T')
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj T')
             (R.coveringOpen_twisting_map_le τ x)).toLRSHom.toShHom
           ((s.quadrupleRestriction.squareThetaSourceIso s.shrink.contains_relativeProj_pointAlgebra
               s.shrink.space.property.isSheaf (R.twisting T x) ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ
-              (yoneda_map_id_comp_assoc s f τ x)).inv ≫
+              (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x)).inv ≫
             pullbackGradedAlgebraMap
               (Scheme.Hom.resLE
-                ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map τ)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map τ)
                 (toGradedPowerMap (R.twisting T x)).coveringOpen
                 (toGradedPowerMap (s.quadrupleRestriction.squareTwisting
                   s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf
                   (R.twisting T x) ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ
-                  (yoneda_map_id_comp_assoc s f τ x))).coveringOpen
+                  (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x))).coveringOpen
                 (s.quadrupleRestriction.coveringOpen_squareTwisting
                   s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf
                   (R.twisting T x) ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ
-                  (yoneda_map_id_comp_assoc s f τ x)).le).toLRSHom.toShHom
+                  (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x)).le).toLRSHom.toShHom
               (toGradedPowerMap (R.twisting T x)).theta ≫
             (s.quadrupleRestriction.squareThetaTargetIso s.shrink.contains_relativeProj_pointAlgebra
               s.shrink.space.property.isSheaf (R.twisting T x) ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ
-              (yoneda_map_id_comp_assoc s f τ x)).hom) ≫
+              (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x)).hom) ≫
         ((toGradedPowerMap (s.quadrupleRestriction.squareTwisting
           s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf (R.twisting T
             x)
           ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ
-          (yoneda_map_id_comp_assoc s f τ x))).thetaTransportTargetIso
+          (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x))).thetaTransportTargetIso
           (R.lineIso τ x) (R.coveringOpen_twisting_map_le τ x)).hom := by
   refine (R.theta_map τ x).trans ?_
   unfold GradedPowerMap.thetaTransportHom
   rw [s.quadrupleRestriction.theta_baseChange_square s.shrink.contains_relativeProj_pointAlgebra
     s.shrink.space.property.isSheaf (R.twisting T x) ((yoneda.map τ ≫ x) ≫ f) (𝟙 T') τ
-    (yoneda_map_id_comp_assoc s f τ x)]
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f τ x)]
   rfl
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
@@ -219,24 +219,24 @@ namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestri
 open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
-variable (s : RelativeProjSituation.{u, m})
-  {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
   (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
   [hL : Stacks.SheafOfModules.IsInvertible
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
-  (ψ : SheafOfModules.GradedAlgebra.UnitalHom
-    ((gradedPull (X := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
-      (Y := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
-      (smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
+  (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom
+    ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
         s.shrink.algebra)
     (Stacks.SheafOfModules.TensorPower.laurentAlgebra
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
-  {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T) (x : yoneda.obj T ⟶ X.obj)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
+  {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T) (x : yoneda.obj T ⟶ X.obj)
 
 /-- **The restriction of `θ` to the scheme point `x ∘ τ` is the pullback along `τ` of its
 restriction to `x`**, for a pair `(ℒ, ψ)` on the small étale site of the algebraic space `X`:
@@ -245,49 +245,49 @@ restriction to `x`**, for a pair `(ℒ, ψ)` on the small étale site of the alg
 site and a homomorphism of graded algebras psi : f^*A -> (+)_n L^n, on the scheme points of \
 U(psi): theta_{x o tau} is the pullback along tau of theta_x, through the canonical isomorphisms \
 of the sources and of the targets"]
-theorem theta_map_eq_pullback_ofUnitalHom :
-    (toGradedPowerMap ((ofUnitalHom s f L ψ).twisting T' (yoneda.map τ ≫ x))).theta =
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.theta_map_eq_pullback_ofUnitalHom :
+    (toGradedPowerMap ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T' (yoneda.map τ ≫ x))).theta =
       ((toGradedPowerMap (s.quadrupleRestriction.squareTwisting
           s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf
-          ((ofUnitalHom s f L ψ).twisting T x)
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x)
           ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
-          (yoneda_map_id_comp_assoc s f.hom τ x))).thetaTransportSourceIso
-        ((ofUnitalHom s f L ψ).coveringOpen_twisting_map_le τ x)
+          (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f.hom τ x))).thetaTransportSourceIso
+        ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).coveringOpen_twisting_map_le τ x)
         (homOfLE_globalMorphism_of_eq_congrBase_congrModule (CategoryTheory.Functor.map_id _ T') _
-          ((ofUnitalHom s f L ψ).lineIso τ x) _ ((ofUnitalHom s f L ψ).twisting_map τ x))).inv ≫
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).lineIso τ x) _ ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting_map τ x))).inv ≫
         pullbackGradedAlgebraMap
           (Scheme.homOfLE
-            ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj T')
-            ((ofUnitalHom s f L ψ).coveringOpen_twisting_map_le τ x)).toLRSHom.toShHom
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).obj T')
+            ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).coveringOpen_twisting_map_le τ x)).toLRSHom.toShHom
           ((s.quadrupleRestriction.squareThetaSourceIso s.shrink.contains_relativeProj_pointAlgebra
-              s.shrink.space.property.isSheaf ((ofUnitalHom s f L ψ).twisting T x)
+              s.shrink.space.property.isSheaf ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x)
               ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
-              (yoneda_map_id_comp_assoc s f.hom τ x)).inv ≫
+              (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f.hom τ x)).inv ≫
             pullbackGradedAlgebraMap
               (Scheme.Hom.resLE
-                ((BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map τ)
-                (toGradedPowerMap ((ofUnitalHom s f L ψ).twisting T x)).coveringOpen
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.shrink.site s.shrink.base s.shrink.containsBase).map τ)
+                (toGradedPowerMap ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x)).coveringOpen
                 (toGradedPowerMap (s.quadrupleRestriction.squareTwisting
                   s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf
-                  ((ofUnitalHom s f L ψ).twisting T x) ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
-                  (yoneda_map_id_comp_assoc s f.hom τ x))).coveringOpen
+                  ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x) ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
+                  (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f.hom τ x))).coveringOpen
                 (s.quadrupleRestriction.coveringOpen_squareTwisting
                   s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf
-                  ((ofUnitalHom s f L ψ).twisting T x) ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
-                  (yoneda_map_id_comp_assoc s f.hom τ x)).le).toLRSHom.toShHom
-              (toGradedPowerMap ((ofUnitalHom s f L ψ).twisting T x)).theta ≫
+                  ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x) ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
+                  (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f.hom τ x)).le).toLRSHom.toShHom
+              (toGradedPowerMap ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x)).theta ≫
             (s.quadrupleRestriction.squareThetaTargetIso s.shrink.contains_relativeProj_pointAlgebra
-              s.shrink.space.property.isSheaf ((ofUnitalHom s f L ψ).twisting T x)
+              s.shrink.space.property.isSheaf ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x)
               ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
-              (yoneda_map_id_comp_assoc s f.hom τ x)).hom) ≫
+              (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f.hom τ x)).hom) ≫
         ((toGradedPowerMap (s.quadrupleRestriction.squareTwisting
           s.shrink.contains_relativeProj_pointAlgebra s.shrink.space.property.isSheaf
-          ((ofUnitalHom s f L ψ).twisting T x)
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).twisting T x)
           ((yoneda.map τ ≫ x) ≫ f.hom) (𝟙 T') τ
-          (yoneda_map_id_comp_assoc s f.hom τ x))).thetaTransportTargetIso
-          ((ofUnitalHom s f L ψ).lineIso τ x)
-          ((ofUnitalHom s f L ψ).coveringOpen_twisting_map_le τ x)).hom :=
-  (ofUnitalHom s f L ψ).theta_map_eq_pullback τ x
+          (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.yoneda_map_id_comp_assoc s f.hom τ x))).thetaTransportTargetIso
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).lineIso τ x)
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).coveringOpen_twisting_map_le τ x)).hom :=
+  (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).theta_map_eq_pullback τ x
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 

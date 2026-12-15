@@ -58,13 +58,15 @@ prescribed affine open, and `Scheme.Hom.resLE` for the restriction of the morphi
 * [Stacks Project, Tag 0CBJ](https://stacks.math.columbia.edu/tag/0CBJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Polynomial
+open _root_.AlgebraicGeometry CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace StandardEtalePair
+open scoped _root_.StandardEtalePair
 
 variable {R : Type u} [CommRing R]
 
@@ -75,18 +77,18 @@ public noncomputable def derivativePair (P : StandardEtalePair R) : StandardEtal
 
 /-- The monic polynomial of `P.derivativePair` is that of `P`. -/
 @[simp]
-public lemma derivativePair_f (P : StandardEtalePair R) : P.derivativePair.f = P.f := rfl
+public lemma derivativePair_f (P : StandardEtalePair R) : (Stacks.StandardEtalePair.derivativePair P).f = P.f := rfl
 
 /-- The localizing polynomial of `P.derivativePair` is the derivative of `P.f`. -/
 @[simp]
 public lemma derivativePair_g (P : StandardEtalePair R) :
-    P.derivativePair.g = P.f.derivative := rfl
+    (Stacks.StandardEtalePair.derivativePair P).g = P.f.derivative := rfl
 
 /-- The canonical `R`-algebra map `A[t]_{f'}/(f) → A[t]_g/(f)`, available because the derivative
 of `f` is invertible in any standard étale algebra built from `f`. -/
 public noncomputable def fromDerivativePair (P : StandardEtalePair R) :
-    P.derivativePair.Ring →ₐ[R] P.Ring :=
-  P.derivativePair.lift P.X ⟨P.hasMap_X.1, P.hasMap_X.isUnit_derivative_f⟩
+    (Stacks.StandardEtalePair.derivativePair P).Ring →ₐ[R] P.Ring :=
+  (Stacks.StandardEtalePair.derivativePair P).lift P.X ⟨P.hasMap_X.1, P.hasMap_X.isUnit_derivative_f⟩
 
 /-- The identification `A[t]_g/(f) ≃ (A[t]/(f))[1/g]` sends `t` to the class of the root. -/
 private lemma equivAwayAdjoinRoot_X (P : StandardEtalePair R) :
@@ -105,17 +107,17 @@ private lemma equivAwayAdjoinRoot_X (P : StandardEtalePair R) :
 /-- Localizing `A[t]_{f'}/(f)` further at `g` gives `A[t]_g/(f)`, so the normalization map of
 `StandardEtalePair.fromDerivativePair` is an open immersion on spectra. -/
 public lemma isOpenImmersion_specMap_fromDerivativePair (P : StandardEtalePair R) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom P.fromDerivativePair.toRingHom) :
-      Spec (CommRingCat.of P.Ring) ⟶ Spec (CommRingCat.of P.derivativePair.Ring)) := by
+    IsOpenImmersion (Spec.map (CommRingCat.ofHom (Stacks.StandardEtalePair.fromDerivativePair P).toRingHom) :
+      Spec (CommRingCat.of P.Ring) ⟶ Spec (CommRingCat.of (Stacks.StandardEtalePair.derivativePair P).Ring)) := by
   classical
-  let P' := P.derivativePair
+  let P' := (Stacks.StandardEtalePair.derivativePair P)
   let A := AdjoinRoot P.f
   let d : A := AdjoinRoot.mk P.f P.f.derivative
   let g : A := AdjoinRoot.mk P.f P.g
   let D := Localization.Away d
   let T := Localization.Away (algebraMap A D g)
   let G := Localization.Away g
-  have hx := P.equivAwayAdjoinRoot_X
+  have hx := (Stacks.StandardEtalePair.equivAwayAdjoinRoot_X P)
   have hd : IsUnit (algebraMap A G d) := by
     have hm := P.hasMap_X.isUnit_derivative_f.map P.equivAwayAdjoinRoot.toRingHom
     have heq : P.equivAwayAdjoinRoot (aeval P.X P.f.derivative) =
@@ -152,9 +154,9 @@ public lemma isOpenImmersion_specMap_fromDerivativePair (P : StandardEtalePair R
     dsimp [j, iP, iD, iTG, o, k, loc]
     rw [← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp]
     exact congrArg Spec.map (CommRingCat.hom_ext (RingHom.ext fun _ => rfl))
-  have hk : k = P.fromDerivativePair := by
+  have hk : k = (Stacks.StandardEtalePair.fromDerivativePair P) := by
     apply StandardEtalePair.hom_ext
-    have heD_X : eD P'.X = algebraMap A D (AdjoinRoot.root P.f) := P'.equivAwayAdjoinRoot_X
+    have heD_X : eD P'.X = algebraMap A D (AdjoinRoot.root P.f) := (Stacks.StandardEtalePair.equivAwayAdjoinRoot_X P')
     have hrootP : P'.HasMap P.X := ⟨P.hasMap_X.1, P.hasMap_X.isUnit_derivative_f⟩
     dsimp [k, loc]
     rw [heD_X]
@@ -320,17 +322,17 @@ private theorem spec_comp_derivativePair_comp_eq_resLE
     (ψ : P.Ring →+* Γ(X, W))
     (hψ : ∀ r, ψ (algebraMap Γ(S, V) P.Ring r) = (f.appLE V W hWV).hom r) :
     ((hW.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ψ)) ≫
-        Spec.map (CommRingCat.ofHom P.fromDerivativePair.toRingHom)) ≫
-      Spec.map (CommRingCat.ofHom (aeval P.derivativePair.X).toRingHom) ≫
+        Spec.map (CommRingCat.ofHom (Stacks.StandardEtalePair.fromDerivativePair P).toRingHom)) ≫
+      Spec.map (CommRingCat.ofHom (aeval (Stacks.StandardEtalePair.derivativePair P).X).toRingHom) ≫
         Spec.map (CommRingCat.ofHom (Polynomial.C : Γ(S, V) →+* Γ(S, V)[X])) =
       f.resLE V W hWV ≫ hV.isoSpec.hom := by
-  have hρ : ψ.comp (P.fromDerivativePair.toRingHom.comp
-      ((aeval P.derivativePair.X).toRingHom.comp Polynomial.C)) = (f.appLE V W hWV).hom :=
+  have hρ : ψ.comp ((Stacks.StandardEtalePair.fromDerivativePair P).toRingHom.comp
+      ((aeval (Stacks.StandardEtalePair.derivativePair P).X).toRingHom.comp Polynomial.C)) = (f.appLE V W hWV).hom :=
     RingHom.ext fun r => by
       simpa [StandardEtalePair.fromDerivativePair] using hψ r
   calc
-    _ = W.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (ψ.comp (P.fromDerivativePair.toRingHom.comp
-        ((aeval P.derivativePair.X).toRingHom.comp Polynomial.C)))) := by
+    _ = W.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (ψ.comp ((Stacks.StandardEtalePair.fromDerivativePair P).toRingHom.comp
+        ((aeval (Stacks.StandardEtalePair.derivativePair P).X).toRingHom.comp Polynomial.C)))) := by
       simp only [Category.assoc, ← Spec.map_comp]
       rfl
     _ = f.resLE V W hWV ≫ hV.isoSpec.hom := by
@@ -370,9 +372,9 @@ public lemma exists_isImmersion_specMap_derivativePair_of_unramifiedAt
   let φW : P.Ring →+* Γ(X, W) := ε.toRingHom.comp φ.toRingHom
   have : IsClosedImmersion (Spec.map (CommRingCat.ofHom φW)) :=
     IsClosedImmersion.spec_of_surjective _ (ε.surjective.comp hφ)
-  have : IsOpenImmersion (Spec.map (CommRingCat.ofHom P.fromDerivativePair.toRingHom)) :=
-    P.isOpenImmersion_specMap_fromDerivativePair
-  exact ⟨W, hW, hxW, hWV, P.derivativePair, rfl, _, inferInstance,
+  have : IsOpenImmersion (Spec.map (CommRingCat.ofHom (Stacks.StandardEtalePair.fromDerivativePair P).toRingHom)) :=
+    (Stacks.StandardEtalePair.isOpenImmersion_specMap_fromDerivativePair P)
+  exact ⟨W, hW, hxW, hWV, (Stacks.StandardEtalePair.derivativePair P), rfl, _, inferInstance,
     spec_comp_derivativePair_comp_eq_resLE f hV hW hWV P φW fun r =>
       (congrArg ε (φ.commutes r)).trans (hε r)⟩
 
@@ -408,12 +410,13 @@ public lemma exists_isOpenImmersion_specMap_derivativePair_of_etaleAt
   let e : P.Ring ≃+* Γ(X, W) := presentation.equivRing.symm.toRingEquiv.trans ε
   have : IsIso (Spec.map (CommRingCat.ofHom e.toRingHom)) :=
     (Scheme.Spec.mapIso e.toCommRingCatIso.op).isIso_hom
-  have : IsOpenImmersion (Spec.map (CommRingCat.ofHom P.fromDerivativePair.toRingHom)) :=
-    P.isOpenImmersion_specMap_fromDerivativePair
-  exact ⟨W, hW, hxW, hWV, P.derivativePair, rfl, _, inferInstance,
+  have : IsOpenImmersion (Spec.map (CommRingCat.ofHom (Stacks.StandardEtalePair.fromDerivativePair P).toRingHom)) :=
+    (Stacks.StandardEtalePair.isOpenImmersion_specMap_fromDerivativePair P)
+  exact ⟨W, hW, hxW, hWV, (Stacks.StandardEtalePair.derivativePair P), rfl, _, inferInstance,
     spec_comp_derivativePair_comp_eq_resLE f hV hW hWV P e.toRingHom fun r =>
       (congrArg ε (presentation.equivRing.symm.commutes r)).trans (hε r)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

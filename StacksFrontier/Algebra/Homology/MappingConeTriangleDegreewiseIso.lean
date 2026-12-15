@@ -26,6 +26,7 @@ The statement is about `CochainComplex.mappingCone.triangle`, which lives in
 import closure.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits HomologicalComplex
@@ -33,6 +34,7 @@ open CategoryTheory CategoryTheory.Limits HomologicalComplex
 universe v u
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {F G : CochainComplex C ℤ} (φ : F ⟶ G)
   [HasHomotopyCofiber φ]
@@ -44,9 +46,9 @@ of `mappingCone.inl φ`, which is an isomorphism there, it is minus the identifi
 `(F⟦1⟧)^p` with `F^{p+1}`. -/
 @[sga "4 XVII 1.1.1" "Clause"]
 theorem isIso_triangle_mor₃_f [HasBinaryBiproducts C] (p : ℤ) (hp : IsZero (G.X p)) :
-    IsIso ((triangle φ).mor₃.f p) := by
-  obtain ⟨u, hu⟩ : ∃ u : F.X (p + 1) ⟶ (mappingCone φ).X p,
-      u = (inl φ).v (p + 1) p (by omega) := ⟨_, rfl⟩
+    IsIso ((_root_.CochainComplex.mappingCone.triangle φ).mor₃.f p) := by
+  obtain ⟨u, hu⟩ : ∃ u : F.X (p + 1) ⟶ (_root_.CochainComplex.mappingCone φ).X p,
+      u = (_root_.CochainComplex.mappingCone.inl φ).v (p + 1) p (by omega) := ⟨_, rfl⟩
   have h₁ : IsIso u := by rw [hu]; exact isIso_inl_v φ (p + 1) p (by omega) hp
   have hneg : IsIso (-(F.shiftFunctorObjXIso 1 p (p + 1) (by omega)).inv) := by
     refine ⟨-(F.shiftFunctorObjXIso 1 p (p + 1) (by omega)).hom, ?_, ?_⟩
@@ -54,11 +56,12 @@ theorem isIso_triangle_mor₃_f [HasBinaryBiproducts C] (p : ℤ) (hp : IsZero (
       exact (F.shiftFunctorObjXIso 1 p (p + 1) (by omega)).inv_hom_id
     · rw [Preadditive.neg_comp_neg]
       exact (F.shiftFunctorObjXIso 1 p (p + 1) (by omega)).hom_inv_id
-  have h₂ : IsIso (u ≫ (triangle φ).mor₃.f p) := by
-    rw [hu, inl_v_triangle_mor₃_f φ (p + 1) p (by omega)]
+  have h₂ : IsIso (u ≫ (_root_.CochainComplex.mappingCone.triangle φ).mor₃.f p) := by
+    rw [hu, _root_.CochainComplex.mappingCone.inl_v_triangle_mor₃_f φ (p + 1) p (by omega)]
     exact hneg
   exact IsIso.of_isIso_comp_left u _
 
 end CochainComplex.mappingCone
 
 end
+end Stacks

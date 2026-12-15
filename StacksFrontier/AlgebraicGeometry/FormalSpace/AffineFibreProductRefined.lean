@@ -36,12 +36,14 @@ satisfying the set-theoretic condition of Stacks 0AIS.
   products.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -126,7 +128,7 @@ private theorem isPullback_map_pullback_of_relativeProducts
 
 end RelativeProductOfPullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An fppf sheaf `X` on the big fppf site of `S` *has charted relative products* when the fibre
 product over `X` of two sheaves represented by objects of the site receives a relatively
@@ -143,11 +145,11 @@ by an object of the site, but it carries a surjective étale atlas by one, and i
 diagonal makes that atlas relatively representable. -/
 abbrev HasChartedRelativeProducts (X : FppfSheaf B S hS) : Prop :=
   ∀ ⦃a b : BigFppfOver B S hS⦄
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
-    (h : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ X),
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj a ⟶ X)
+    (h : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj b ⟶ X),
     ∃ (c : BigFppfOver B S hS)
-      (e : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj c ⟶ pullback g h),
-      Epi e ∧ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable e
+      (e : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj c ⟶ pullback g h),
+      Epi e ∧ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).relativelyRepresentable e
 
 /-- **Representable relative products are charted relative products.** The relative product is
 then represented by an object of the site, and the comparison isomorphism onto the chosen fibre
@@ -157,7 +159,7 @@ theorem hasChartedRelativeProducts_of_hasRepresentableRelativeProducts
     HasChartedRelativeProducts B S hS X := by
   intro a b g h
   obtain ⟨c, snd, fst, sq⟩ := hX g h
-  have hiso : IsPullback fst ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map snd)
+  have hiso : IsPullback fst ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map snd)
       g h := sq
   refine ⟨c, hiso.isoPullback.hom, inferInstance, ?_⟩
   exact Functor.relativelyRepresentable.of_isIso _ _
@@ -178,13 +180,13 @@ theorem hasRepresentableRelativeProducts_pullback
     HasRepresentableRelativeProducts B S hS (pullback p q) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   have : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  have : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  have : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  have : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  have : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   have hpres : PreservesLimitsOfShape WalkingCospan F :=
-    preservesLimitsOfShape_of_natIso (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
+    preservesLimitsOfShape_of_natIso (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).symm
   intro a g b h
   have hcond : pullback.fst p q ≫ p = pullback.snd p q ≫ q := pullback.condition
   obtain ⟨A, αb, fstA, sqA0⟩ := hX (g ≫ pullback.fst p q) (h ≫ pullback.fst p q)
@@ -238,12 +240,12 @@ theorem satisfiesSetTheoreticCondition_pullback_of_hasChartedRelativeProducts
     SatisfiesSetTheoreticCondition B S hS (pullback p q) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let G := sheafToPresheaf J (Type (u + 1))
   have : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  have : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  have : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  have : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  have : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   have chart : ∀ W : FppfSheaf B S hS, SatisfiesSetTheoreticCondition B S hS W →
       ∃ (U : BigFppfOver B S hS) (f : F.obj U ⟶ W), Epi f := by
     intro W hW
@@ -293,3 +295,4 @@ theorem satisfiesSetTheoreticCondition_pullback'
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

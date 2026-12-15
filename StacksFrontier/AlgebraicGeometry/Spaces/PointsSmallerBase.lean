@@ -67,15 +67,17 @@ underlying scheme point — so the two families cut out the same subsets of the 
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 namespace Space
@@ -86,19 +88,19 @@ variable (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u)
 
 /-- A field-valued point of `F` over `W`, read as a field-valued point of `Λ_h F` over `S`. -/
 noncomputable def FieldValuedPoint.relocalize (p : FieldValuedPoint B W hW F) :
-    FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor h).obj F) where
+    FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F) where
   carrier := p.carrier
   field := p.field
   contained := p.contained
   toBase := p.toBase ≫ h.hom
-  value := OverShriek.relocalizeMk h F
+  value := CategoryTheory.OverShriek.relocalizeMk h F
     (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hW) p.value rfl
 
 /-- A field-valued point of `Λ_h F` over `S`, read as a field-valued point of `F` over `W`: its
 section carries a factorization of the structure morphism through `W`, which is the structure
 morphism to take, and a section of `F` over it. -/
 noncomputable def FieldValuedPoint.derelocalize
-    (q : FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)) :
+    (q : FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)) :
     FieldValuedPoint B W hW F where
   carrier := q.carrier
   field := q.field
@@ -110,19 +112,19 @@ noncomputable def FieldValuedPoint.derelocalize
 `f` of field spectra over `S` are the restriction of `p.value` along any `g` with the same
 underlying morphism. -/
 private theorem relocalize_map_value_val (p : FieldValuedPoint B W hW F)
-    {r : FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)}
+    {r : FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)}
     (f : r.siteObject ⟶ (FieldValuedPoint.relocalize B W S hW hS h F p).siteObject)
     {ψ : B.obj r.contained ⟶ B.obj hW}
     (g : (Over.mk ψ : BigFppfOver B W hW) ⟶ Over.mk (⟨p.toBase⟩ : B.obj p.contained ⟶ B.obj hW))
     (hg : f.left = g.left) :
-    (((OverShriek.relocalizePresheafFunctor h).obj F).map f.op
+    (((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F).map f.op
         (FieldValuedPoint.relocalize B W S hW hS h F p).value).val = ⟨ψ, F.map g.op p.value⟩ :=
-  OverShriek.sigmaMk_eq F p.value _ g hg
+  CategoryTheory.OverShriek.sigmaMk_eq F p.value _ g hg
 
 /-- Being a field-valued extension is preserved by reading a point over the larger base. -/
 theorem FieldValuedPoint.dominates_relocalize {r p : FieldValuedPoint B W hW F}
     (hd : FieldValuedPoint.Dominates B W hW F r p) :
-    FieldValuedPoint.Dominates B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)
+    FieldValuedPoint.Dominates B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)
       (FieldValuedPoint.relocalize B W S hW hS h F r)
       (FieldValuedPoint.relocalize B W S hW hS h F p) := by
   obtain ⟨f, hf⟩ := hd
@@ -138,10 +140,10 @@ theorem FieldValuedPoint.dominates_relocalize {r p : FieldValuedPoint B W hW F}
 /-- A field-valued extension over the larger base of the reading of `p` is, read back over `W`,
 a field-valued extension of `p`. The factorization its section carries is the comparison. -/
 theorem FieldValuedPoint.dominates_derelocalize
-    {q : FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)}
+    {q : FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)}
     {p : FieldValuedPoint B W hW F}
     (hd : FieldValuedPoint.Dominates B S hS
-      ((OverShriek.relocalizePresheafFunctor h).obj F) q
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F) q
       (FieldValuedPoint.relocalize B W S hW hS h F p)) :
     FieldValuedPoint.Dominates B W hW F
       (FieldValuedPoint.derelocalize B W S hW hS h F q) p := by
@@ -165,8 +167,8 @@ private theorem class_eq_class_of_dominates {G : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 /-- Reading a field-valued point of `Λ_h F` over `W` and then back over `S` gives a field-valued
 extension of it: the comparison is the identity on the underlying field spectrum. -/
 theorem FieldValuedPoint.dominates_relocalize_derelocalize
-    (q : FieldValuedPoint B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)) :
-    FieldValuedPoint.Dominates B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)
+    (q : FieldValuedPoint B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)) :
+    FieldValuedPoint.Dominates B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)
       (FieldValuedPoint.relocalize B W S hW hS h F
         (FieldValuedPoint.derelocalize B W S hW hS h F q)) q := by
   have hb : (q.value.val.1).hom ≫ h.hom = q.toBase := congrArg (fun k => k.hom) q.value.property
@@ -174,14 +176,14 @@ theorem FieldValuedPoint.dominates_relocalize_derelocalize
     ext
     have hbase : 𝟙 _ ≫ q.toBase = (q.value.val.1).hom ≫ h.hom := by
       rw [hb, Category.id_comp]
-    exact hbase), Subtype.ext (OverShriek.sigmaMk_eq_self F q.value.val.2 _ rfl)⟩
+    exact hbase), Subtype.ext (CategoryTheory.OverShriek.sigmaMk_eq_self F q.value.val.2 _ rfl)⟩
 
 /-! ### Points of a lower-shriek extension -/
 
 /-- **The points of a lower-shriek extension are the points of the original presheaf.** The map
 reads a field-valued point of `F` over `W` as one of `Λ_h F` over `S`. -/
 noncomputable def pointsRelocalize :
-    points B W hW F → points B S hS ((OverShriek.relocalizePresheafFunctor h).obj F) :=
+    points B W hW F → points B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F) :=
   Quot.map (FieldValuedPoint.relocalize B W S hW hS h F)
     (fun _ _ hpq => by
       obtain ⟨r, h₁, h₂⟩ := hpq
@@ -226,7 +228,7 @@ theorem pointsRelocalize_bijective : Function.Bijective (pointsRelocalize B W S 
 theorem pointsRelocalize_naturality {F G : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : F ⟶ G)
     (x : points B W hW F) :
     pointsRelocalize B W S hW hS h G (pointsMap B W hW F k x) =
-      pointsMap B S hS _ ((OverShriek.relocalizePresheafFunctor h).map k)
+      pointsMap B S hS _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)
         (pointsRelocalize B W S hW hS h F x) := by
   induction x using Quot.ind with | _ p =>
   rfl
@@ -312,9 +314,9 @@ theorem class_map_relocalizeChart_relocalizeRep
       = ⟨p.value.left ≫ U.hom,
           a.app (op (Over.mk (p.value.left ≫ U.hom))) (Over.homMk p.value.left rfl)⟩ := by
     rw [heval]
-    exact (OverShriek.sigmaMk_eq_self F _ e rfl).symm
+    exact (CategoryTheory.OverShriek.sigmaMk_eq_self F _ e rfl).symm
   exact class_eq_class_of_dominates B S hS
-    ⟨𝟙 _, Subtype.ext ((OverShriek.sigmaMk_eq_self F _ _ rfl).trans hgoal)⟩
+    ⟨𝟙 _, Subtype.ext ((CategoryTheory.OverShriek.sigmaMk_eq_self F _ _ rfl).trans hgoal)⟩
 
 /-- The converse comparison: a field-valued point of the extended chart's source read back over
 `W` has the same image. -/
@@ -333,7 +335,7 @@ theorem class_relocalize_map_derelocalizeRep
         have hbase : 𝟙 _ ≫ q.toBase = (q.value.left ≫ U.hom).hom ≫ h.hom :=
           (Category.id_comp _).trans (hw'.symm.trans (Category.assoc _ _ _).symm)
         exact hbase),
-      Subtype.ext (OverShriek.sigmaMk_eq_self F _ _ rfl)⟩
+      Subtype.ext (CategoryTheory.OverShriek.sigmaMk_eq_self F _ _ rfl)⟩
 
 
 end Representable
@@ -363,7 +365,7 @@ scheme-valued points over `W`: every scheme-valued point of `Λ_h F` is the exte
 `F`, up to an isomorphism of the site which is the identity on underlying schemes, and
 corresponding scheme-valued points cut out the same subsets of the same scheme. -/
 theorem isOpen_pointsRelocalize_iff
-    (V : Set (points B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))) :
+    (V : Set (points B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))) :
     @IsOpen _ (pointTopology B S hS _) V ↔
       @IsOpen _ (pointTopology B W hW F) (pointsRelocalize B W S hW hS h F ⁻¹' V) := by
   rw [isOpen_pointTopology_iff, isOpen_pointTopology_iff]
@@ -392,10 +394,10 @@ theorem isOpen_pointsRelocalize_iff
 two topologies correspond, so it carries the complement of a closed set to an open set. -/
 theorem isClosedMap_pointsRelocalize :
     @IsClosedMap _ _ (pointTopology B W hW F)
-      (pointTopology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+      (pointTopology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
       (pointsRelocalize B W S hW hS h F) := by
   let _ := pointTopology B W hW F
-  let _ := pointTopology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)
+  let _ := pointTopology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)
   intro C hC
   rw [← isOpen_compl_iff,
     ← Set.image_compl_eq (pointsRelocalize_bijective B W S hW hS h F),
@@ -406,7 +408,7 @@ theorem isClosedMap_pointsRelocalize :
 /-- Reading points over the larger base is continuous. -/
 theorem continuous_pointsRelocalize :
     @Continuous _ _ (pointTopology B W hW F)
-      (pointTopology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+      (pointTopology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
       (pointsRelocalize B W S hW hS h F) :=
   continuous_def.2 fun _ hV => (isOpen_pointsRelocalize_iff B W S hW hS h F _).1 hV
 
@@ -416,15 +418,15 @@ theorem continuous_pointsRelocalize :
 lower-shriek extension is.** Reading points over the larger base is a homeomorphism commuting with
 the two maps on points, so one is closed exactly when the other is. -/
 theorem isClosedMorphism_of_relocalizeMap {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
-    (hk : IsClosedMorphism B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (hk : IsClosedMorphism B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     IsClosedMorphism B W hW k := by
   let _ := pointTopology B W hW X
   let _ := pointTopology B W hW Y
-  let _ := pointTopology B S hS ((OverShriek.relocalizePresheafFunctor h).obj X)
-  let _ := pointTopology B S hS ((OverShriek.relocalizePresheafFunctor h).obj Y)
+  let _ := pointTopology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj X)
+  let _ := pointTopology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Y)
   intro C hC
   have himg : pointsRelocalize B W S hW hS h Y '' (pointsMap B W hW X k '' C) =
-      pointsMap B S hS _ ((OverShriek.relocalizePresheafFunctor h).map k) ''
+      pointsMap B S hS _ ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k) ''
         (pointsRelocalize B W S hW hS h X '' C) := by
     rw [← Set.image_comp, ← Set.image_comp]
     exact Set.image_congr' rfl (fun x => pointsRelocalize_naturality B W S hW hS h k x)
@@ -438,3 +440,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,13 +28,15 @@ Comparing it with `AlgebraicGeometry.PolarizedFamily` through `R` is
   `AlgebraicGeometry.PolarizedOverSpace.representedPolarizedProjection` to the site.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -65,8 +67,8 @@ abbrev zariskiPolarization (X : Pseudofunctor.CoGrothendieck (arrowModules B)) :
 presentation, the module is quasi-coherent, and its Zariski restriction is invertible and
 relatively ample. -/
 structure IsRepresentedPolarized (X : Pseudofunctor.CoGrothendieck (arrowModules B)) : Prop where
-  proper : IsProper (sch B X.base.hom)
-  flat : Flat (sch B X.base.hom)
+  proper : AlgebraicGeometry.IsProper (sch B X.base.hom)
+  flat : AlgebraicGeometry.Flat (sch B X.base.hom)
   finitePresentation : FinitePresentation (sch B X.base.hom)
   quasicoherent : SheafOfModules.IsQuasicoherentOnSite X.fiber
   invertible : SheafOfModules.IsInvertible
@@ -118,3 +120,4 @@ abbrev representedPolarizedProjection : RepresentedPolarized B ⥤ Site B :=
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

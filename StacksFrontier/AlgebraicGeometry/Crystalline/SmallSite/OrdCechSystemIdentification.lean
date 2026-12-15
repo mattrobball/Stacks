@@ -110,6 +110,7 @@ remark's own system, for which see items 1--3 of the "What is and is not proved"
 * [Stacks Project, Tag 07MN](https://stacks.math.columbia.edu/tag/07MN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -119,7 +120,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.CategoryTheory.CechComplex
 
 universe u
@@ -128,7 +129,7 @@ noncomputable section
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-open _root_.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
+open _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 
 variable {S : GlobalCrystallineSituation.{u}} {Λ : Type u}
 
@@ -185,7 +186,7 @@ constant. -/
 def restrictTupleSectionsIso {n : SimplexCategory} (α : Fin (n.len + 1) → Λ) :
     (restrictCechSystem A V).tupleSections F α ≅
       F.obj (op ((restrictOpenFunctor A).obj (inter V α))) :=
-  constLimitIso _ F
+  CategoryTheory.Limits.constLimitIso _ F
 
 /-- **The identification of the modules carries the restriction maps `M_{α ∘ φ} ⟶ M_α` of the Čech
 system to the restriction maps of `F` along the inclusions of the Čech intersections.**  This is
@@ -196,7 +197,7 @@ theorem restrictTupleSectionsIso_restriction {m n : SimplexCategory} (φ : m ⟶
     (restrictCechSystem A V).restriction F φ α ≫ (restrictTupleSectionsIso A V F α).hom =
       (restrictTupleSectionsIso A V F (fun j => α (φ.toOrderHom j))).hom ≫
         F.map ((restrictOpenFunctor A).map (interMap V α fun j => φ.toOrderHom j)).op :=
-  constLimitIso_naturality F _
+  CategoryTheory.Limits.constLimitIso_naturality F _
 
 /-- `restrictTupleSectionsIso_restriction` with both isomorphisms inverted, which is the form the
 comparison of the Čech differentials uses. -/
@@ -556,3 +557,5 @@ end Identification
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

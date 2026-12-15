@@ -73,13 +73,15 @@ for the specialization order. Finiteness is needed, and the T0 axiom, which for 
 * [Stacks Project, Tag 0AC8](https://stacks.math.columbia.edu/tag/0AC8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Isolating a point of a finite subset of a T0 space -/
 
@@ -111,7 +113,7 @@ theorem exists_isOpen_inter_eq_singleton {α : Type*} [TopologicalSpace α] [T0S
     by_contra hne'
     exact hx.1 (Set.mem_iUnion₂.mpr ⟨x, ⟨hx.2, hne'⟩, subset_closure rfl⟩)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Monomorphisms of the site on underlying schemes -/
 
@@ -196,3 +198,4 @@ theorem isInducing_pointsMap_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

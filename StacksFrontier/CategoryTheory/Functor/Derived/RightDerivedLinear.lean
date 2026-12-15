@@ -21,33 +21,36 @@ derived functor is determined by that composite.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor.IsRightDerivedFunctor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsRightDerivedFunctor
 
 variable (R : Type*) [Ring R] {C D H : Type*} [Category* C] [Category* D] [Category* H]
-  [Preadditive C] [Preadditive D] [Preadditive H] [CategoryTheory.Linear R C]
+  [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive H] [CategoryTheory.Linear R C]
   [CategoryTheory.Linear R D] [CategoryTheory.Linear R H]
   {L : C ⥤ D} [L.Linear R] {F : C ⥤ H} [F.Linear R]
-  (RF : D ⥤ H) (α : F ⟶ L ⋙ RF) (W : MorphismProperty C) [L.IsLocalization W]
+  (RF : D ⥤ H) (α : F ⟶ L ⋙ RF) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W]
   [RF.IsRightDerivedFunctor α W]
 
 include α W in
 /-- **A right derived functor of an `R`-linear functor is `R`-linear.** -/
-theorem linear : Functor.Linear R RF := by
-  rw [Functor.linear_iff]
+theorem linear : CategoryTheory.Functor.Linear R RF := by
+  rw [CategoryTheory.Functor.linear_iff]
   intro X r
-  let γ₁ : RF ⟶ RF := Functor.whiskerRight (r • 𝟙 (𝟭 D)) RF
+  let γ₁ : RF ⟶ RF := CategoryTheory.Functor.whiskerRight (r • 𝟙 (𝟭 D)) RF
   let γ₂ : RF ⟶ RF := r • 𝟙 RF
   have h : γ₁ = γ₂ := by
-    refine rightDerived_ext RF α W RF γ₁ γ₂ ?_
+    refine CategoryTheory.Functor.rightDerived_ext RF α W RF γ₁ γ₂ ?_
     ext Y
     have hL : r • 𝟙 (L.obj Y) = L.map (r • 𝟙 Y) := by rw [L.map_smul, L.map_id]
     have hF : F.map (r • 𝟙 Y) = r • 𝟙 (F.obj Y) := by rw [F.map_smul, F.map_id]
     have hnat := α.naturality (r • 𝟙 Y)
-    simp only [Functor.comp_map] at hnat
-    simp only [γ₁, γ₂, NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
-      NatTrans.app_smul, NatTrans.id_app, Functor.id_obj, hL, ← hnat, hF,
-      CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul, Category.id_comp]
-    exact congrArg (r • ·) (Category.comp_id (α.app Y)).symm
+    simp only [CategoryTheory.Functor.comp_map] at hnat
+    simp only [γ₁, γ₂, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.whiskerRight_app,
+      CategoryTheory.NatTrans.app_smul, CategoryTheory.NatTrans.id_app, CategoryTheory.Functor.id_obj, hL, ← hnat, hF,
+      CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul, CategoryTheory.Category.id_comp]
+    exact congrArg (r • ·) (CategoryTheory.Category.comp_id (α.app Y)).symm
   simpa [γ₁, γ₂] using congrArg (fun γ : RF ⟶ RF ↦ γ.app X) h
 
 end CategoryTheory.Functor.IsRightDerivedFunctor
+end Stacks

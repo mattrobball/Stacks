@@ -25,14 +25,16 @@ on the small étale site of `X`, compatible with the surjections onto `𝒪_X`.
   form of `i^♯`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SquareZeroExtension
 
@@ -42,7 +44,7 @@ attribute [local instance] hasSheafify_bigFppfOver
 products (instance search for it times out). -/
 local instance (priority := high)
     preservesFiniteProducts_sheafPushforwardContinuous_squareZeroExtensionAmbientInverseImage
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
     [(smallBaseChange B S hS f hf).IsContinuous
       (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)] :
@@ -50,7 +52,7 @@ local instance (priority := high)
       (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)) :=
   instPreservesFiniteProductsOfPreservesFiniteLimits _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} {E : SquareZeroExtension B S hS f}
   {C : ChartedPresentation B S hS f}
   {hcU : B.Contains (chartThickening B S hS E (presentationChart C.P))}
@@ -145,8 +147,8 @@ instance isIso_ambientSheafIsoHom : IsIso (ambientSheafIsoHom i hi) := by
         ((sheafCompose (smallEtaleRingedTopos B S hS (ambient E C hcU hcR)).J
           (CategoryTheory.forget CommRingCat.{u})).map (ambientSharp i hi)) ≫
       (smallEtaleRingedToposHom B S hS i).toToposHom.adj.counit.app
-        (Stacks.SheafOfModules.Tensor.ringSheaf
-          (J := SmallEtale.topology B S hS X.obj) E.A).ringSheaf :=
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+          (J := SmallEtale.topology B S hS X.obj) E.A)) :=
     (MorphismOfTopoi.ringAdjunction_homEquiv_symm_forget
       (smallEtaleRingedToposHom B S hS i).toToposHom _ _ (ambientSharp i hi)).trans
       ((smallEtaleRingedToposHom B S hS i).toToposHom.adj.homEquiv_counit _ _ _)
@@ -159,7 +161,7 @@ instance isIso_ambientSheafIsoHom : IsIso (ambientSheafIsoHom i hi) := by
         (CategoryTheory.forget CommRingCat.{u})).map (ambientSharp i hi)) :=
       Functor.map_isIso _ _
     have i1 := NatIso.isIso_app_of_isIso (smallEtaleRingedToposHom B S hS i).toToposHom.adj.counit
-      (Stacks.SheafOfModules.Tensor.ringSheaf (J := SmallEtale.topology B S hS X.obj) E.A).ringSheaf
+      (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (J := SmallEtale.topology B S hS X.obj) E.A))
     have i2 : IsIso ((smallEtaleRingedToposHom B S hS i).toToposHom.inverseImage.map
         ((sheafCompose (smallEtaleRingedTopos B S hS (ambient E C hcU hcR)).J
           (CategoryTheory.forget CommRingCat.{u})).map (ambientSharp i hi))) :=
@@ -185,8 +187,8 @@ theorem pushforwardRingIsoRestriction_hom_app
       (smallEtaleRingedToposHom B S hS i).toToposHom).obj A).obj.obj W)) :
     (pushforwardRingIsoRestriction i hi A).hom.hom.app W y =
       ((chartComparison B S hS i (ambRep i hi)).hom.app
-        (Stacks.SheafOfModules.Tensor.ringSheaf (J := SmallEtale.topology B S hS X.obj)
-          A).ringSheaf).hom.app W y := by
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (J := SmallEtale.topology B S hS X.obj)
+          A))).hom.app W y := by
   let := isContinuous_smallBaseChange B S hS i (ambRep i hi)
   have h1 := (fullyFaithfulForgetCommRingSheaf.{u, u, u + 1}
       (SmallEtale.topology B S hS (ambient E C hcU hcR).obj)).map_preimage
@@ -201,7 +203,7 @@ theorem pushforwardRingIsoRestriction_hom_app
   have h2 := congrArg (fun m => (sheafCompose (SmallEtale.topology B S hS (ambient E C hcU hcR).obj)
     (CategoryTheory.forget RingCat.{u})).map m) h1
   simp only [pushforwardRingIsoRestrictionRing] at h2
-  exact Sheaf.hom_congr_app_apply h2 W y
+  exact CategoryTheory.Sheaf.hom_congr_app_apply h2 W y
 
 /-- The comparison of the direct image with restriction along base change commutes with the
 morphisms induced by `E.π : 𝒜 ⟶ 𝒪_X`. -/
@@ -220,10 +222,10 @@ theorem pushforwardRingIsoRestriction_naturality :
         E.π).hom.app W y) =
     E.π.hom.app _ ((pushforwardRingIsoRestriction i hi E.A).hom.hom.app W y)
   rw [pushforwardRingIsoRestriction_hom_app, pushforwardRingIsoRestriction_hom_app]
-  have hπ := Sheaf.hom_congr_app_apply (MorphismOfTopoi.pushforwardRing_map_forget
+  have hπ := CategoryTheory.Sheaf.hom_congr_app_apply (MorphismOfTopoi.pushforwardRing_map_forget
     (smallEtaleRingedToposHom B S hS i).toToposHom E.π) W y
   refine (congrArg _ hπ).trans ?_
-  exact Sheaf.hom_congr_app_apply ((chartComparison B S hS i (ambRep i hi)).hom.naturality
+  exact CategoryTheory.Sheaf.hom_congr_app_apply ((chartComparison B S hS i (ambRep i hi)).hom.naturality
     ((sheafCompose (SmallEtale.topology B S hS X.obj) (CategoryTheory.forget CommRingCat.{u})).map
       E.π)) W y
 
@@ -257,3 +259,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -60,13 +60,13 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
@@ -85,8 +85,8 @@ tensor product,
 `Stacks.SheafOfModules.exists_pullbackStable_kFlatRepresentative_of_hasTorAmplitudeGE`. -/
 theorem exists_pullbackStable_kFlatRepresentative_of_hasTorAmplitudeGE
     (T : DerivedTensorProduct.{u, u, u, d} X)
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a) :
-    ∃ K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ,
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a) :
+    ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ,
       IsKFlat X.O K ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i)) ∧
       (∀ i : ℤ, i < a → IsZero (K.X i)) ∧
@@ -100,8 +100,8 @@ theorem exists_pullbackStable_kFlatRepresentative_of_hasTorAmplitudeGE
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X'.O)) ℤ),
           HomologicalComplex.HasMapBifunctor K₁ K₂
             (Stacks.SheafOfModules.Tensor.sheafTensor X'.O) (ComplexShape.up ℤ)]
-        (f : AlgebraicGeometry.RingedToposSiteHom X' (RingedSite.ringedTopos X)),
-        f.u.IsMorphismOfSites (RingedSite.ringedTopos X).J X'.J →
+        (f : AlgebraicGeometry.RingedToposSiteHom X' (AlgebraicGeometry.RingedSite.ringedTopos X)),
+        (CategoryTheory.Functor.IsMorphismOfSites f.u (AlgebraicGeometry.RingedSite.ringedTopos X).J X'.J) →
           IsKFlat X'.O
               ((Stacks.Sheaves.DerivedPullback.KFlatPullback.pullbackComplex f).obj K) ∧
             ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X'.O)

@@ -99,7 +99,7 @@ theorem comp_comp_eq : φ ≫ (π ≫ ιc) = (π' ≫ ι'c) ≫ h := by
   rw [← Category.assoc, hφ, Category.assoc, hh, Category.assoc]
 
 /-- The comparison `D ×_{Xc} X'c ≅ D ×_X X'` along isomorphisms of the bases. -/
-abbrev pullbackBaseIso : pullback π hc ⟶ pullback (π ≫ ιc) h :=
+abbrev pullbackBaseIso : Limits.pullback π hc ⟶ Limits.pullback (π ≫ ιc) h :=
   pullback.map π hc (π ≫ ιc) h (𝟙 D) ι'c ιc (by simp) hh
 
 omit [IsIso ιc] [IsIso ι'c] in
@@ -169,7 +169,7 @@ include sq in
 /-- **The ideal of `Z'` is the inverse image of the ideal of `Z`.** -/
 theorem coborderIdeal_baseChange :
     (coborderIdeal i).comap (coborderMapOver i i' h) = coborderIdeal i' :=
-  (ker_eq_comap_ker_of_isPullback (isPullback_liftCoborder sq)).symm
+  (AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (isPullback_liftCoborder sq)).symm
 
 /-- **The morphism of deformation spaces `D(Z' ⊆ X') ⟶ D(Z ⊆ X)` over `h`.** -/
 abbrev deformationMapOver :

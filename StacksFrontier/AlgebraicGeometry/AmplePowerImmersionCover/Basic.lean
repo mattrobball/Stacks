@@ -176,7 +176,7 @@ it depend on the member, as the source's `d_j` does.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleProjectiveImmersion
 
@@ -338,37 +338,37 @@ theorem hasImmersionTwistOver_morphismRestrict (f : X ⟶ S) (M : X.Modules) (V 
     HasImmersionTwistOver (f ∣_ V)
       ((modulePullback (f ⁻¹ᵁ V).ι.toLRSHom.toShHom).obj M) := by
   obtain ⟨n, i, him, hover, ⟨e⟩⟩ := h
-  refine ⟨n, liftOver (f ∣_ V) ((f ⁻¹ᵁ V).ι ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n S),
+  refine ⟨n, liftOver (f ∣_ V) ((f ⁻¹ᵁ V).ι ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S),
     ?_, liftOver_fst _ _, ⟨?_⟩⟩
   · have hcomp : IsImmersion ((f ⁻¹ᵁ V).ι ≫ i) := inferInstance
     have key : liftOver (f ∣_ V)
-          ((f ⁻¹ᵁ V).ι ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n S) ≫
+          ((f ⁻¹ᵁ V).ι ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) ≫
           liftOver (pullback.fst (terminal.from V.toScheme)
-              (terminal.from (projectiveSpaceAtUniverse.{u} n)) ≫ V.ι)
-            (projectiveSpaceOver.toIntegralAtUniverse n V.toScheme) =
+              (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ≫ V.ι)
+            (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme) =
         (f ⁻¹ᵁ V).ι ≫ i := by
       refine pullback.hom_ext ?_ ?_
       · simp only [liftOver, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc,
           morphismRestrict_ι, hover]
       · simp only [liftOver, Category.assoc, pullback.lift_snd]
     have hI : IsImmersion (liftOver (f ∣_ V)
-        ((f ⁻¹ᵁ V).ι ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n S) ≫
+        ((f ⁻¹ᵁ V).ι ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S) ≫
         liftOver (pullback.fst (terminal.from V.toScheme)
-            (terminal.from (projectiveSpaceAtUniverse.{u} n)) ≫ V.ι)
-          (projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)) := by
+            (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ≫ V.ι)
+          (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme)) := by
       rw [key]; exact hcomp
     exact IsImmersion.of_comp _
       (liftOver (pullback.fst (terminal.from V.toScheme)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) ≫ V.ι)
-        (projectiveSpaceOver.toIntegralAtUniverse n V.toScheme))
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ≫ V.ι)
+        (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n V.toScheme))
   · exact (Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).mapIso e ≪≫
       (Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).mapIso
         ((Scheme.Modules.pullbackComp i
-          (projectiveSpaceOver.toIntegralAtUniverse n S)).app (twistingSheafAtUniverse n)) ≪≫
+          (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).app (twistingSheafAtUniverse n)) ≪≫
       (Scheme.Modules.pullbackComp (f ⁻¹ᵁ V).ι
-          (i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).app (twistingSheafAtUniverse n) ≪≫
+          (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).app (twistingSheafAtUniverse n) ≪≫
       (liftOverTwistIso (f ∣_ V)
-        ((f ⁻¹ᵁ V).ι ≫ i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).symm
+        ((f ⁻¹ᵁ V).ι ≫ i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).symm
 
 /-- **The clause of condition (b) at one member of the covering already gives relative ampleness
 over that member, with no hypothesis and with no affineness assumed.** If `f : X ⟶ S` is

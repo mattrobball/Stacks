@@ -36,24 +36,26 @@ file identifies the sheaf of ideals of that closed subspace with the kernel of
   `X` the ideal of `X ×_V Spec (A / Iⁿ)` is the extension of `Iⁿ` to `𝒪(U)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Subspace
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
 
 /-- `Spec (A / Iⁿ)` as a closed subspace of the algebraic space represented by `V`. -/
@@ -61,15 +63,15 @@ def adicQuotientSubspace (n : ℕ) : ClosedSubspaces B S hS (yoneda.obj V) :=
   ⟨Subfunctor.range (yoneda.map (adicCompletionQuotientObjHom B S hS V I n)),
     isClosedSubspace_range_yoneda_map B S hS _ inferInstance⟩
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- The kernel of pullback of functions along a morphism `s : P ⟶ V` of the site through which
 `yoneda.map s` factors as an isomorphism onto the range of a monomorphism `yoneda.map j`, followed
 by the inclusion, is the kernel of pullback along `j`. -/
 theorem ker_Γ_map_eq_of_range_iso {W P : BigFppfOver B S hS} (j : W ⟶ V) [Mono (yoneda.map j)]
     (s : P ⟶ V) (t : yoneda.obj P ⟶ (Subfunctor.range (yoneda.map j)).toFunctor) (ht : IsIso t)
     (h : t ≫ (Subfunctor.range (yoneda.map j)).ι = yoneda.map s) :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom =
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
+    RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map s).op).hom =
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
   let e := t ≫ inv (Subfunctor.toRange (yoneda.map j))
   have hr : inv (Subfunctor.toRange (yoneda.map j)) ≫ yoneda.map j =
       (Subfunctor.range (yoneda.map j)).ι := by
@@ -83,7 +85,7 @@ theorem ker_Γ_map_eq_of_range_iso {W P : BigFppfOver B S hS} (j : W ⟶ V) [Mon
   have : IsIso (yoneda.preimage e) := isIso_of_fully_faithful yoneda _
   rw [hsnd, Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp,
     RingHom.ker_comp_of_injective _
-      (ConcreteCategory.bijective_of_isIso (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage e)).op)).1]
 
 /-- **The ideal of `Spec (A / Iⁿ)` on the identity chart of `V` is `Iⁿ`.** -/
@@ -98,7 +100,7 @@ theorem definingIdealAt_adicQuotientSubspace (n : ℕ) :
   have : IsIso (idEtaleChart B S hS V).obj.hom := inferInstanceAs (IsIso (𝟙 (yoneda.obj V)))
   refine (ker_Γ_map_eq_of_range_iso V (adicCompletionQuotientObjHom B S hS V I n) _ _
     hP.isIso_fst_of_isIso (hP.w.trans (Category.comp_id _))).trans ?_
-  rw [Scheme.Γ_map_op]
+  rw [AlgebraicGeometry.Scheme.Γ_map_op]
   exact ker_appTop_adicCompletionQuotientObjHom (V := V) (K := I) n
 
 variable {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace V)
@@ -111,12 +113,12 @@ abbrev fibreThickening (n : ℕ) : ClosedSubspaces B S hS X.obj :=
 /-- **The ideal of `X ×_V Spec (A / Iⁿ)` on an affine étale chart** `U` of `X` is the extension
 of `Iⁿ` along `Γ(V) ⟶ Γ(U)`. -/
 theorem definingIdealAt_fibreThickening (n : ℕ) (U : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)] :
     definingIdealAt B S hS X (fibreThickening V I f n) (op U) =
       Ideal.map ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage (U.obj.hom ≫ f.hom))).appTop.hom (I ^ n) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (idEtaleChart B S hS V).obj.left) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (idEtaleChart B S hS V).obj.left) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
   rw [definingIdealAt_preimage_eq_map B S hS f (adicQuotientSubspace V I n)
     (idEtaleChart B S hS V) U (yoneda.preimage (U.obj.hom ≫ f.hom))
     (by rw [Functor.map_preimage]; exact Category.comp_id _),
@@ -143,7 +145,7 @@ def idealKernel : (structureSheafModule B S hS X).Submodule :=
 /-- The inclusion `J 𝒪_X ⟶ 𝒪_X` factors through the kernel of `𝒪_X ⟶ 𝒪_X / J 𝒪_X`. -/
 def idealMultipleToKernel :
     idealMultiple φ (structureSheafModule B S hS X) J ⟶ (idealKernel φ J).toSheafOfModules :=
-  (idealKernel φ J).factorThru (idealMultipleι φ (structureSheafModule B S hS X) J) fun U x =>
+  (SheafOfModules.Submodule.factorThru (idealKernel φ J) (idealMultipleι φ (structureSheafModule B S hS X) J)) fun U x =>
     (SheafOfModules.Submodule.mem_ker _ U _).2 (by
       change ((idealMultipleι φ (structureSheafModule B S hS X) J) ≫
         idealQuotientπ φ (structureSheafModule B S hS X) J).val.app U x = 0
@@ -156,7 +158,7 @@ is the inclusion `J 𝒪_X ⟶ 𝒪_X`. -/
 theorem idealMultipleToKernel_ι :
     idealMultipleToKernel φ J ≫ (idealKernel φ J).ι =
       idealMultipleι φ (structureSheafModule B S hS X) J :=
-  (idealKernel φ J).factorThru_ι _ _
+  (SheafOfModules.Submodule.factorThru_ι (idealKernel φ J) _ _)
 
 /-- The kernel of `𝒪_X ⟶ 𝒪_X / J 𝒪_X` factors through `J 𝒪_X`. -/
 def kernelToIdealMultiple :
@@ -187,14 +189,14 @@ def idealKernelIso :
 
 /-- The kernel of `𝒪_X ⟶ 𝒪_X / J 𝒪_X` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_idealKernel :
-    (idealKernel φ J).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (idealKernel φ J).toSheafOfModules) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (idealKernelIso φ J).symm
     (isQuasicoherentOnSite_idealMultiple φ _ J inferInstance)
 
 /-- **The sections of `ker (𝒪_X ⟶ 𝒪_X / J 𝒪_X)` over an affine étale chart `U` are the extension
 of `J` to `𝒪(U)`.** -/
 theorem mem_idealKernel_iff_of_isAffine (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (x : ToType ((structureRingSheaf B S hS X).obj.obj (op U))) :
     x ∈ (idealKernel φ J).obj (op U) ↔ x ∈ Ideal.map (idealChartEval φ U) J := by
   have hsmul : ∀ (a : A) (t : ToType ((structureRingSheaf B S hS X).obj.obj (op U))),
@@ -279,10 +281,10 @@ theorem globalSectionsRingHomSite_comp_pullbackRingHom {X Y : AlgebraicSpaces B 
       (pullbackRingHom B V (g ≫ f) a).val (op PC) := by
     rw [RingHom.comp_apply,
       globalSectionsRingHomSite_val_chartDiagram B S hS g (pullbackRingHom B V f a) d]
-    change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep.fst' k)).op).hom
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (hrep.fst' k)).op).hom
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (yoneda.preimage (q ≫ f.hom))).op).hom a) =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (yoneda.preimage ((yoneda.map (hrep.snd k) ≫ U.unop.obj.hom) ≫ (g ≫ f).hom))).op).hom a
     have hpre : yoneda.preimage ((yoneda.map (hrep.snd k) ≫ U.unop.obj.hom) ≫ (g ≫ f).hom) =
         hrep.fst' k ≫ yoneda.preimage (q ≫ f.hom) := by
@@ -294,7 +296,7 @@ theorem globalSectionsRingHomSite_comp_pullbackRingHom {X Y : AlgebraicSpaces B 
     rw [hpre, Functor.map_comp, op_comp, Functor.map_comp, CommRingCat.hom_comp]
     rfl
   have compat : ∀ x : RingCat.sectionsSubring (structureRingSheaf B S hS X).obj,
-      x.val (op PC) = (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      x.val (op PC) = (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (hrep.snd k)).op).hom (x.val U) := fun x => (x.property ι.op).symm
   exact gamma_injective_of_etale_surjection B S hS (hrep.snd k) (hqsurj.2 _ _ _ hpb) hsnd_et
     ((compat _).symm.trans (hL.trans (compat _)))
@@ -303,7 +305,7 @@ end PullbackCompatibility
 
 section FibreIdeal
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ schemeSpace V)
 
@@ -315,7 +317,7 @@ theorem definingIdealSheaf_fibreThickening (n : ℕ) :
     (idealKernel (pullbackRingHom B V f) (I ^ n))
     (isQuasicoherentOnSite_idealKernel (pullbackRingHom B V f) (I ^ n))
   have hcomp : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
       definingIdealAt B S hS X W (op U) =
         definingIdealAt B S hS X (fibreThickening V I f n) (op U) := by
     intro U hU
@@ -397,3 +399,5 @@ theorem idealQuotientπ_comp_idealQuotientIsoPushforwardFibreThickening_hom (n :
 end FibreIdeal
 
 end AlgebraicGeometry.Space
+end
+end Stacks

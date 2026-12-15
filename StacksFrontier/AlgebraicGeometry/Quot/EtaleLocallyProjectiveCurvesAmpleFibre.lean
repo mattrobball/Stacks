@@ -49,15 +49,17 @@ The ampleness on the fibre is
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A sum of effective Cartier divisors along a list, on an effective Cartier seed, is an effective
 Cartier divisor (Stacks 083V). -/
@@ -95,6 +97,7 @@ theorem mem_subspacePointSet_sumClosedSubspacesList_iff (X : AlgebraicSpaces B S
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -118,7 +121,7 @@ theorem notMem_range_pointsMap_of_isFinite {T F V P : BigFppfOver B integerBase 
     {XT : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (fT : XT ⟶ yoneda.obj T) (σ : F ⟶ T)
     (jT : yoneda.obj V ⟶ XT) (v : V ⟶ F) (hsqT : IsPullback jT (yoneda.map v) fT (yoneda.map σ))
     (π : yoneda.obj P ⟶ XT) (hπ : Space.IsClosedImmersion B integerBase hZ π) (p : P ⟶ T)
-    (hπp : π ≫ fT = yoneda.map p) [IsFinite ((𝒯).map p)] [Subsingleton ((𝒯).obj F)]
+    (hπp : π ≫ fT = yoneda.map p) [AlgebraicGeometry.IsFinite ((𝒯).map p)] [Subsingleton ((𝒯).obj F)]
     (ζ : (𝒯).obj V) (hζ : ¬ IsClosed ({ζ} : Set ((𝒯).obj V))) :
     Space.pointsMap B integerBase hZ _ jT (Space.presheafPoint B integerBase hZ V ζ
       (B.residueField_spec_contains V.left.property ζ)) ∉
@@ -129,7 +132,7 @@ theorem notMem_range_pointsMap_of_isFinite {T F V P : BigFppfOver B integerBase 
   let fstQ : Q ⟶ P := rel.fst' jT
   let sndQ : Q ⟶ V := rel.snd jT
   have sqQ : IsPullback (yoneda.map fstQ) (yoneda.map sndQ) π jT := rel.isPullback' jT
-  have hcl : IsClosedImmersion ((𝒯).map sndQ) := hπ.property_snd jT
+  have hcl : AlgebraicGeometry.IsClosedImmersion ((𝒯).map sndQ) := hπ.property_snd jT
   -- `Q` is finite over `F`
   have sq2 :
       IsPullback (yoneda.map fstQ) (yoneda.map (sndQ ≫ v)) (yoneda.map p) (yoneda.map σ) := by
@@ -138,8 +141,8 @@ theorem notMem_range_pointsMap_of_isFinite {T F V P : BigFppfOver B integerBase 
   have sq3 : IsPullback fstQ (sndQ ≫ v) p σ :=
     IsPullback.of_map yoneda (Yoneda.fullyFaithful.map_injective (by
       simpa only [Functor.map_comp] using sq2.w)) sq2
-  have : IsFinite ((𝒯).map (sndQ ≫ v)) :=
-    MorphismProperty.of_isPullback (sq3.map (𝒯)) ‹IsFinite ((𝒯).map p)›
+  have : AlgebraicGeometry.IsFinite ((𝒯).map (sndQ ≫ v)) :=
+    MorphismProperty.of_isPullback (sq3.map (𝒯)) ‹AlgebraicGeometry.IsFinite ((𝒯).map p)›
   -- every point of `Q` is closed
   have hdisc : DiscreteTopology ((𝒯).obj Q) := by
     have hd := ((𝒯).map (sndQ ≫ v)).isDiscrete_preimage_singleton ((𝒯).map v ζ)
@@ -191,7 +194,7 @@ theorem toScheme_map_apply_eq_of_pointsMap_eq (X : CurveFamily B hZ) (s : (𝒯)
     (j : yoneda.obj V ⟶ X.total.obj)
     (hsq : IsPullback j (yoneda.map v) X.toBase.hom (yoneda.map (residueFieldIntegerMap X s)))
     (x : (𝒯).obj V) {W : BigFppfOver B integerBase hZ} (e : yoneda.obj W ⟶ X.total.obj)
-    (w : W.left.obj) (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) (gW : W ⟶ X.base)
+    (w : W.left.obj) (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) (gW : W ⟶ X.base)
     (hgW : e ≫ X.toBase.hom = yoneda.map gW)
     (hpt : Space.pointsMap B integerBase hZ _ e (Space.presheafPoint B integerBase hZ W w hw) =
       Space.pointsMap B integerBase hZ _ j (Space.presheafPoint B integerBase hZ V x
@@ -214,8 +217,8 @@ theorem toScheme_map_apply_eq_of_pointsMap_eq (X : CurveFamily B hZ) (s : (𝒯)
     (B.residueField_spec_contains V.left.property x)
     (B.residueField_spec_contains X.base.left.property _)
   have hr : (𝒯).map (v ≫ r) x = s := by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
-    exact Scheme.fromSpecResidueField_apply _ _
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   rw [← hgW', Space.pointsMap_comp, Function.comp_apply, hpt, ← Function.comp_apply
     (f := Space.pointsMap B integerBase hZ _ fX), ← Space.pointsMap_comp, hsq'.w,
     ← Functor.map_comp] at h1
@@ -234,19 +237,19 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
   let fX : G.total.obj ⟶ yoneda.obj G.base := G.toBase.hom
   have hsq' : IsPullback j (yoneda.map v) fX (yoneda.map r) := hsq
   -- the fibre is a proper scheme of dimension at most one over `κ(s)`
-  have hVp : IsProper ((𝒯).map v) :=
+  have hVp : AlgebraicGeometry.IsProper ((𝒯).map v) :=
     Space.isProper_toScheme_map_of_isProper_yoneda_map B integerBase hZ v
       (Space.isProper_of_isPullback B integerBase hZ (isAlgebraicSpace_yoneda B integerBase hZ V)
         G.total.property (isAlgebraicSpace_yoneda B integerBase hZ _)
         (schemeSpace G.base).property hsq G.proper)
-  let fV : (𝒯).obj V ⟶ Spec (.of (((𝒯).obj G.base).residueField s)) := (𝒯).map v
-  have : IsProper fV := hVp
-  have : IsLocallyNoetherian ((𝒯).obj V) := LocallyOfFiniteType.isLocallyNoetherian fV
-  have : JacobsonSpace ((𝒯).obj V) := LocallyOfFiniteType.jacobsonSpace fV
-  have : IsNoetherian ((𝒯).obj V) :=
+  let fV : (𝒯).obj V ⟶ AlgebraicGeometry.Spec (.of (((𝒯).obj G.base).residueField s)) := (𝒯).map v
+  have : AlgebraicGeometry.IsProper fV := hVp
+  have : AlgebraicGeometry.IsLocallyNoetherian ((𝒯).obj V) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian fV
+  have : JacobsonSpace ((𝒯).obj V) := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace fV
+  have : AlgebraicGeometry.IsNoetherian ((𝒯).obj V) :=
     isNoetherian_of_isProper_over_field (((𝒯).obj G.base).residueField s) fV
-  have : Subsingleton ((𝒯).obj F₁) := inferInstanceAs (Subsingleton (Spec (.of _)))
-  have : Nonempty ((𝒯).obj F₁) := inferInstanceAs (Nonempty (Spec (.of _)))
+  have : Subsingleton ((𝒯).obj F₁) := inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of _)))
+  have : Nonempty ((𝒯).obj F₁) := inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (.of _)))
   have hjmono : Mono j := by
     have : Mono ((𝒯).map r) := (inferInstance :
       Mono (((𝒯).obj G.base).fromSpecResidueField s))
@@ -259,13 +262,13 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
   have : Fintype ι := Fintype.ofFinite ι
   have key : ∀ ζ : ι, ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ G.base) (u : (𝒯).obj U)
       (W : BigFppfOver B integerBase hZ) (e : yoneda.obj W ⟶ G.total.obj) (w : W.left.obj)
-      (hw : B.Contains (Spec (.of (W.left.obj.residueField w)))) (x : (𝒯).obj V),
+      (hw : B.Contains (AlgebraicGeometry.Spec (.of (W.left.obj.residueField w)))) (x : (𝒯).obj V),
       x ∈ closure {ζ.val} ∧
       Space.pointsMap B integerBase hZ _ e (Space.presheafPoint B integerBase hZ W w hw) =
         Space.pointsMap B integerBase hZ _ j (Space.presheafPoint B integerBase hZ V x
           (B.residueField_spec_contains V.left.property x)) ∧
-      Etale ((𝒯).map φ) ∧ (𝒯).map φ u = s ∧ IsIso (((𝒯).map φ).residueFieldMap u) ∧
-      ∀ (T : BigFppfOver B integerBase hZ) (ψ : T ⟶ U), Etale ((𝒯).map ψ) →
+      AlgebraicGeometry.Etale ((𝒯).map φ) ∧ (𝒯).map φ u = s ∧ IsIso (((𝒯).map φ).residueFieldMap u) ∧
+      ∀ (T : BigFppfOver B integerBase hZ) (ψ : T ⟶ U), AlgebraicGeometry.Etale ((𝒯).map ψ) →
       ∀ (XU : AlgebraicSpaces B integerBase hZ) (qU : XU.obj ⟶ G.total.obj)
         (fU : XU.obj ⟶ yoneda.obj T),
         IsPullback qU fU fX (yoneda.map (ψ ≫ φ)) →
@@ -282,9 +285,9 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
       exists_isRegular_isolated_of_mem_genericPointsOne hdim ζ.property
     obtain ⟨W, e, w, hw, gW, he, hmono, hgW, hWaff, hpt⟩ :=
       exists_elementaryEtaleChart_of_mem_fibre G s v j hsq x
-    have : Flat ((𝒯).map gW) :=
+    have : AlgebraicGeometry.Flat ((𝒯).map gW) :=
       Space.prop_toScheme_map_of_holdsOnEveryEtaleChart B integerBase hZ G.flat e he hgW.symm
-    have : LocallyOfFinitePresentation ((𝒯).map gW) :=
+    have : AlgebraicGeometry.LocallyOfFinitePresentation ((𝒯).map gW) :=
       Space.prop_toScheme_map_of_holdsOnEveryEtaleChart B integerBase hZ G.finitePresentation.1 e
         he hgW.symm
     have hws := toScheme_map_apply_eq_of_pointsMap_eq G s v j hsq x e w hw gW hgW hpt
@@ -304,7 +307,7 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
       (B.residueField_spec_contains G.base.left.property s) :=
     Over.homMk (𝟙 _) (by
       apply ObjectProperty.hom_ext
-      exact specULiftZIsTerminal.hom_ext _ _)
+      exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   have hε : ε ≫ Space.residueFieldMap B integerBase hZ G.base s
       (B.residueField_spec_contains G.base.left.property s) = r := by
     apply Over.OverMorphism.ext
@@ -315,13 +318,13 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
     obtain ⟨σ, hσ, hσu⟩ :=
       Space.exists_lift_residueFieldMap_of_isIso_residueFieldMap (φ ζ) (u ζ) s (hu ζ) (hres ζ)
     refine ⟨ε ≫ σ, by rw [Category.assoc, hσ, hε], fun y => ?_⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, hσu]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hσu]
   choose σ' hσ' hσu using hlift
   obtain ⟨T, φT, σT, hφT, hσT, hψ⟩ := Space.exists_etale_common_lift r U φ hφ σ' hσ' Finset.univ
   choose ψ hψet hψφ hψσ using fun ζ => hψ ζ (Finset.mem_univ ζ)
   -- the base change `X_T`
   let XT : AlgebraicSpaces B integerBase hZ :=
-    ⟨pullback fX (yoneda.map φT), isAlgebraicSpace_pullback B integerBase hZ _ _
+    ⟨Limits.pullback fX (yoneda.map φT), isAlgebraicSpace_pullback B integerBase hZ _ _
       G.total.property (isAlgebraicSpace_yoneda B integerBase hZ _)
       (isAlgebraicSpace_yoneda B integerBase hZ _)⟩
   let qT : XT.obj ⟶ G.total.obj := pullback.fst _ _
@@ -359,8 +362,8 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
   let t := (𝒯).map σT y₀
   have hr : ∀ y, (𝒯).map σT y = t := fun y => by rw [Subsingleton.elim y y₀]
   have ht : (𝒯).map φT t = s := by
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hσT]
-    exact Scheme.fromSpecResidueField_apply _ _
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hσT]
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   -- ampleness of the reading of `𝒪(D)` on the fibre
   let k : Space.representedAlgebraicSpace B integerBase hZ V ⟶ XT := ObjectProperty.homMk jT
   let M := Space.pointModule B integerBase hZ L V k
@@ -400,7 +403,7 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
     · intro ζ hζ
       set η : ι := ⟨ζ, hζ⟩
       obtain ⟨v', hv't, hv'w⟩ := hpts η t (by
-        rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hψσ η, hσu])
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hψσ η, hσu])
       refine ⟨x η, hxζ η, (hzeroD _).2 ⟨η, Finset.mem_toList.2 (Finset.mem_univ _), ?_⟩⟩
       refine ⟨Space.presheafPoint B integerBase hZ (P η) v'
         (B.residueField_spec_contains (P η).left.property v'), ?_⟩
@@ -444,3 +447,4 @@ theorem hasEtaleSchemeChartAt (G : CurveFamily B hZ) (s : G.base.left.obj) :
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

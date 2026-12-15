@@ -419,7 +419,7 @@ theorem annihilates_sup_succ (q : ℕ) (hU : Annihilates X L s U (q + 1))
   obtain ⟨m, hm⟩ := exists_delta_mul_eq_zero U V q hEU hEV hUV _
     (isQuasicoherent_twist (L := L) G hG k) τ hτ'
   rw [delta_map, hτ] at hm
-  exact ⟨k + m, map_add_eq_zero X L s (U ⊔ V) (q + 1) G k m ξ hm⟩
+  exact ⟨k + m, SectionPowerComposition.map_add_eq_zero X L s (U ⊔ V) (q + 1) G k m ξ hm⟩
 
 end Step
 

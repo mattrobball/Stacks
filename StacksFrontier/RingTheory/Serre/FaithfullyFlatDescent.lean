@@ -87,7 +87,7 @@ height, Noetherian ring
 /-- A prime `q` minimal over an ideal `I` has height zero in `R ⧸ I`: by
 `Ideal.minimalPrimes_eq_comap` it is the contraction of a minimal prime of `R ⧸ I`, and the
 minimal primes are exactly the primes of height zero. -/
-private theorem Ideal.height_map_quotient_mk_eq_zero_of_mem_minimalPrimes {R : Type u} [CommRing R]
+private theorem _root_.Stacks.Ideal.height_map_quotient_mk_eq_zero_of_mem_minimalPrimes {R : Type u} [CommRing R]
     (I : Ideal R) {q : Ideal R} (hq : q ∈ I.minimalPrimes) :
     (q.map (Ideal.Quotient.mk I)).height = 0 := by
   rw [Ideal.minimalPrimes_eq_comap] at hq
@@ -99,7 +99,7 @@ private theorem Ideal.height_map_quotient_mk_eq_zero_of_mem_minimalPrimes {R : T
 /-- If going-down holds for `R → S`, a prime `q` of `S` minimal over `pS` lies over `p`. Going
 down produces a prime below `q` lying over `p`; it contains `pS`, so minimality identifies it
 with `q`. -/
-private theorem Ideal.liesOver_of_mem_minimalPrimes_map {R : Type u} {S : Type v} [CommRing R]
+private theorem _root_.Stacks.Ideal.liesOver_of_mem_minimalPrimes_map {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.HasGoingDown R S] (p : Ideal R) [p.IsPrime] (q : Ideal S)
     (hq : q ∈ (p.map (algebraMap R S)).minimalPrimes) : q.LiesOver p := by
   have : q.IsPrime := hq.1.1
@@ -112,20 +112,20 @@ private theorem Ideal.liesOver_of_mem_minimalPrimes_map {R : Type u} {S : Type v
 `pS` has the same height as `p`: in the dimension formula
 `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown` (Stacks 00ON) the fibre term is the
 height of the image of `q` in `S ⧸ pS`, and that vanishes because `q` is minimal over `pS`. -/
-private theorem Ideal.height_eq_of_mem_minimalPrimes_map {R : Type u} {S : Type v} [CommRing R]
+private theorem _root_.Stacks.Ideal.height_eq_of_mem_minimalPrimes_map {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [IsNoetherianRing R] [IsNoetherianRing S]
     [Algebra.HasGoingDown R S] (p : Ideal R) [p.IsPrime] (q : Ideal S)
     (hq : q ∈ (p.map (algebraMap R S)).minimalPrimes) : q.height = p.height := by
   have : q.IsPrime := hq.1.1
-  have : q.LiesOver p := Ideal.liesOver_of_mem_minimalPrimes_map p q hq
+  have : q.LiesOver p := Stacks.Ideal.liesOver_of_mem_minimalPrimes_map p q hq
   rw [Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p q,
-    Ideal.height_map_quotient_mk_eq_zero_of_mem_minimalPrimes _ hq, add_zero]
+    Stacks.Ideal.height_map_quotient_mk_eq_zero_of_mem_minimalPrimes _ hq, add_zero]
 
 /-- Lemma 033E: if `R → S` is faithfully flat and `S` is Noetherian, then `R` is Noetherian. -/
-private theorem isNoetherianRing_of_faithfullyFlat (R : Type u) (S : Type v) [CommRing R]
+private theorem _root_.Stacks.isNoetherianRing_of_faithfullyFlat (R : Type u) (S : Type v) [CommRing R]
     [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S] [IsNoetherianRing S] :
     IsNoetherianRing R :=
-  descent_noetherian (algebraMap R S) (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
+  Stacks.descent_noetherian (algebraMap R S) (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
     inferInstance
 
 /-- **Over a faithfully flat map of Noetherian rings, every prime is the contraction of a prime of
@@ -133,21 +133,21 @@ the same height.** This is the source's choice of `q`: faithful flatness makes
 `Spec S → Spec R` surjective, so some prime of `S` contains `pS`, and a prime `q` minimal over
 `pS` inside it lies over `p` and has `p`'s height — the source's `q` corresponding to a minimal
 prime of the fibre ring `S ⊗[R] κ(p)`, for which `𝔪_p S_q` is an ideal of definition. -/
-private theorem Ideal.exists_isPrime_liesOver_height_eq_of_faithfullyFlat {R : Type u} (S : Type v)
+private theorem _root_.Stacks.Ideal.exists_isPrime_liesOver_height_eq_of_faithfullyFlat {R : Type u} (S : Type v)
     [CommRing R] [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S] [IsNoetherianRing R]
     [IsNoetherianRing S] (p : Ideal R) [p.IsPrime] :
     ∃ q : Ideal S, q.IsPrime ∧ q.LiesOver p ∧ q.height = p.height := by
   obtain ⟨q₀, hq₀, hq₀o⟩ := Ideal.exists_isPrime_liesOver_of_faithfullyFlat (A := R) (B := S) p
   obtain ⟨q, hq, -⟩ :=
     Ideal.exists_minimalPrimes_le (J := q₀) (Ideal.map_le_iff_le_comap.mpr hq₀o.over.le)
-  exact ⟨q, hq.1.1, Ideal.liesOver_of_mem_minimalPrimes_map p q hq,
-    Ideal.height_eq_of_mem_minimalPrimes_map p q hq⟩
+  exact ⟨q, hq.1.1, Stacks.Ideal.liesOver_of_mem_minimalPrimes_map p q hq,
+    Stacks.Ideal.height_eq_of_mem_minimalPrimes_map p q hq⟩
 
 namespace Stacks.Serre.DepthConditionDescent
 
 
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A nonzero finite module with zero-dimensional support over a local ring has depth zero: by
 Lemma 00LK its depth is at most `dim(Supp(M)) = 0`, the hypothesis `𝔪 • M ≠ M` of that lemma
@@ -182,7 +182,7 @@ private lemma ringKrullDim_quotient_map_maximalIdeal_eq_zero_of_ringKrullDim_eq 
       (hdim.trans (IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := A)).symm)] at h00ON
   have hfib := WithTop.add_left_cancel (x := (maximalIdeal A).height)
     Ideal.height_ne_top_of_isPrime (h00ON.symm.trans (add_zero _).symm)
-  rw [ringKrullDim_quotient_eq_height_map_maximalIdeal
+  rw [IsLocalRing.ringKrullDim_quotient_eq_height_map_maximalIdeal
     (IsLocalRing.map_maximalIdeal_lt_top (algebraMap A B)).ne, hfib]
   rfl
 
@@ -329,18 +329,18 @@ then `R` is Noetherian and has property `(S_k)`. The depth inequalities are read
   031Q and 031S, the inequality being read in `WithBot ℕ∞`; the ring map `R → S` is an \
   `Algebra R S` instance and its faithful flatness is `Module.FaithfullyFlat R S`. See the \
   module docstring.", ega "IV 6.4.1" "(i), affine E=O,F=O"]
-public theorem isNoetherianRing_and_min_le_depth_atPrime_of_faithfullyFlat
+public theorem _root_.Stacks.isNoetherianRing_and_min_le_depth_atPrime_of_faithfullyFlat
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] [IsNoetherianRing S] {k : ℕ}
     (hS : ∀ (q : Ideal S) [q.IsPrime],
       min (k : WithBot ℕ∞) (ringKrullDim (Localization.AtPrime q)) ≤
-        (Module.depth (Localization.AtPrime q)
+        (Stacks.Module.depth (Localization.AtPrime q)
           (IsLocalRing.maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q) :
             WithBot ℕ∞)) :
     IsNoetherianRing R ∧
       ∀ (p : Ideal R) [p.IsPrime],
         min (k : WithBot ℕ∞) (ringKrullDim (Localization.AtPrime p)) ≤
-          (Module.depth (Localization.AtPrime p)
+          (Stacks.Module.depth (Localization.AtPrime p)
             (IsLocalRing.maximalIdeal (Localization.AtPrime p)) (Localization.AtPrime p) :
               WithBot ℕ∞) :=
   Stacks.Serre.DepthConditionDescent.solution (S := S) hS
@@ -541,7 +541,7 @@ giving the descent of regularity itself (tag 07NG). -/
   non-negative integer to an element of `ℕ∞`, whose top value recovers tag 07NG. The ring map \
   `R → S` is an `Algebra R S` instance and its faithful flatness is `Module.FaithfullyFlat R S`. \
   See the module docstring.", ega "IV 6.5.3" "(i), affine case"]
-public theorem isNoetherianRing_and_isRegularLocalRing_atPrime_of_faithfullyFlat
+public theorem _root_.Stacks.isNoetherianRing_and_isRegularLocalRing_atPrime_of_faithfullyFlat
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] [IsNoetherianRing S] {k : ℕ∞}
     (hS : ∀ (q : Ideal S) [q.IsPrime], q.height ≤ k →

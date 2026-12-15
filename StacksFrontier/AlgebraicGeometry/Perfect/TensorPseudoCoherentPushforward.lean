@@ -47,9 +47,10 @@ formation commutes with arbitrary base change.
 * [Stacks Project, Tag 0CSC](https://stacks.math.columbia.edu/tag/0CSC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
@@ -57,6 +58,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDeriv
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -64,13 +66,13 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- **Pseudo-coherence is local on the base.** An object of `D(𝒪_S)` whose derived pullback to
 every affine open of `S` is pseudo-coherent is pseudo-coherent. -/
-theorem isPseudoCoherent_of_forall_isAffineOpen {S : Scheme.{u}} (K : DerivedCategory S.Modules)
-    (h : ∀ W : S.Opens, IsAffineOpen W →
+theorem isPseudoCoherent_of_forall_isAffineOpen {S : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory S.Modules)
+    (h : ∀ W : S.Opens, AlgebraicGeometry.IsAffineOpen W →
       RingedSpace.IsPseudoCoherent (X := W.toScheme.toRingedSpace)
         ((derivedPullback W.ι.toLRSHom.toShHom).obj K)) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) K :=
-  have : ∀ W : S.affineOpens, SheafedSpace.IsOpenImmersion W.val.ι.toLRSHom.toShHom := fun W =>
-    (inferInstance : IsOpenImmersion W.val.ι)
+  have : ∀ W : S.affineOpens, AlgebraicGeometry.SheafedSpace.IsOpenImmersion W.val.ι.toLRSHom.toShHom := fun W =>
+    (inferInstance : AlgebraicGeometry.IsOpenImmersion W.val.ι)
   RingedSpace.isPseudoCoherent_of_openImmersion_cover
     (fun W : S.affineOpens => W.val.toScheme.toRingedSpace) (fun W => W.val.ι.toLRSHom.toShHom)
     (fun y => by
@@ -79,20 +81,20 @@ theorem isPseudoCoherent_of_forall_isAffineOpen {S : Scheme.{u}} (K : DerivedCat
       let W : S.Opens := W₀
       exact ⟨⟨W, hW⟩, by
         change y ∈ Set.range (W.ι : W.toScheme → S)
-        rwa [Scheme.Opens.range_ι]⟩)
+        rwa [AlgebraicGeometry.Scheme.Opens.range_ι]⟩)
     K fun W => h W.val W.property
 
 /-! ### The affine case -/
 
 section Affine
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **[Stacks, Tag 08D5] for a derived tensor product.** For `f` quasi-compact and
 quasi-separated with `S` quasi-compact there is an `N` such that `Rf_*(K ⊗^L L)` lies in degrees
 `≤ a + b + N` whenever `K` and `L` have quasi-coherent cohomology and lie in degrees `≤ a`,
 resp. `≤ b`. -/
-private theorem exists_isLE_derivedPushforward_tensor [QuasiCompact f] [QuasiSeparated f]
+private theorem exists_isLE_derivedPushforward_tensor [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     [CompactSpace S] :
     ∃ N : ℤ, ∀ (K L : DerivedCategory X.Modules) (a b : ℤ),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent) →
@@ -106,7 +108,7 @@ private theorem exists_isLE_derivedPushforward_tensor [QuasiCompact f] [QuasiSep
     (Scheme.Modules.isLE_derivedTensorProduct X K L a b ha hb)⟩
 
 /-- The terms of a complex of finitely presented modules are quasi-coherent. -/
-private theorem isQuasicoherent_X_of_isFinitePresentation {X : Scheme.{u}}
+private theorem isQuasicoherent_X_of_isFinitePresentation {X : AlgebraicGeometry.Scheme.{u}}
     {G : CochainComplex X.Modules ℤ} (hfp : ∀ i : ℤ, (G.X i).IsFinitePresentation) (i : ℤ) :
     (G.X i).IsQuasicoherent :=
   have := hfp i
@@ -114,7 +116,7 @@ private theorem isQuasicoherent_X_of_isFinitePresentation {X : Scheme.{u}}
 
 /-- **The terms of a brutal truncation `σ^{≥k}𝒢^•`**: the term in degree `i ≥ k` is that of
 `𝒢^•`, the others vanish. -/
-private theorem stupidTruncGE_X {X : Scheme.{u}} (G : CochainComplex X.Modules ℤ) (k i : ℤ) :
+private theorem stupidTruncGE_X {X : AlgebraicGeometry.Scheme.{u}} (G : CochainComplex X.Modules ℤ) (k i : ℤ) :
     (k ≤ i ∧ Nonempty ((G.stupidTrunc (ComplexShape.embeddingUpIntGE k)).X i ≅ G.X i)) ∨
       (i < k ∧ IsZero ((G.stupidTrunc (ComplexShape.embeddingUpIntGE k)).X i)) := by
   by_cases h : k ≤ i
@@ -125,7 +127,7 @@ private theorem stupidTruncGE_X {X : Scheme.{u}} (G : CochainComplex X.Modules �
 
 /-- **A brutal truncation `σ^{≥k}𝒢^•` of a bounded above complex as in [Stacks, Tag 0CSC]
 satisfies the hypothesis of [Stacks, Tag 0A1H].** -/
-private theorem flatProperSupportFinitelyPresented_stupidTruncGE [LocallyOfFinitePresentation f]
+private theorem flatProperSupportFinitelyPresented_stupidTruncGE [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (G : CochainComplex X.Modules ℤ) (b : ℤ) (hb : G.IsStrictlyLE b)
     (hfp : ∀ i : ℤ, (G.X i).IsFinitePresentation)
     (hflat : ∀ i : ℤ, IsFlatOver f.toLRSHom.toShHom (G.X i))
@@ -163,8 +165,8 @@ attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Te
 perfect, `Rf_*(P ⊗^L 𝒢^•)` is `m`-pseudo-coherent for every `m`: for `n` small enough the map
 `Rf_*(P ⊗^L σ^{≥n+1}𝒢^•) ⟶ Rf_*(P ⊗^L 𝒢^•)` has a cone `Rf_*(P ⊗^L σ^{≤n}𝒢^•)` in degrees
 `< m` by [Stacks, Tag 08D5], and its source is perfect by [Stacks, Tag 0A1H]. -/
-private theorem isPseudoCoherentFrom_derivedPushforward_tensor_of_isPerfect [IsAffine S]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+private theorem isPseudoCoherentFrom_derivedPushforward_tensor_of_isPerfect [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (P : DerivedCategory X.Modules) (hP : RingedSpace.IsPerfect (X := X.toRingedSpace) P)
     (G : CochainComplex X.Modules ℤ) (b : ℤ) (hb : G.IsStrictlyLE b)
     (hfp : ∀ i : ℤ, (G.X i).IsFinitePresentation)
@@ -174,7 +176,7 @@ private theorem isPseudoCoherentFrom_derivedPushforward_tensor_of_isPerfect [IsA
     RingedSpace.IsPseudoCoherentFrom (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         (((derivedTensorProductFunctor X.sheaf).obj P).obj (DerivedCategory.Q.obj G))) m := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨N, hN⟩ := exists_isLE_derivedPushforward_tensor f
   obtain ⟨a, ha⟩ := RingedSpace.exists_isZero_homology_of_isPseudoCoherentFrom
     (X := X.toRingedSpace) P 0
@@ -227,8 +229,8 @@ private theorem isPseudoCoherentFrom_derivedPushforward_tensor_of_isPerfect [IsA
 `P ⟶ E` whose cone lies in degrees `< m - b - N`, with `𝒢^i = 0` for `i > b` and `N` the bound of
 [Stacks, Tag 08D5], so `Rf_*(P ⊗^L 𝒢^•) ⟶ Rf_*(E ⊗^L 𝒢^•)` has a cone in degrees `< m`; and
 `Rf_*(P ⊗^L 𝒢^•)` is `m`-pseudo-coherent by the perfect case. -/
-private theorem isPseudoCoherentFrom_derivedPushforward_tensor_of_isAffine [IsAffine S]
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
+private theorem isPseudoCoherentFrom_derivedPushforward_tensor_of_isAffine [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (E : DerivedCategory X.Modules) (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
     (G : CochainComplex X.Modules ℤ) (b : ℤ) (hb : G.IsStrictlyLE b)
     (hfp : ∀ i : ℤ, (G.X i).IsFinitePresentation)
@@ -238,8 +240,8 @@ private theorem isPseudoCoherentFrom_derivedPushforward_tensor_of_isAffine [IsAf
     RingedSpace.IsPseudoCoherentFrom (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) m := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨N, hN⟩ := exists_isLE_derivedPushforward_tensor f
   have hEq : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent :=
     isQuasicoherentDerived_of_isPseudoCoherent X E hE
@@ -300,7 +302,7 @@ section BaseChange
 
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The pseudo-coherence half of [Stacks, Tag 0CSC].** Let `f : X ⟶ S` be a morphism of
 schemes of finite presentation, let `E` be a pseudo-coherent object of `D(𝒪_X)` and let `𝒢^•` be a
@@ -314,21 +316,21 @@ theorem isPseudoCoherent_derivedPushforward_tensor (hf : FinitePresentation f)
     (G : CochainComplex X.Modules ℤ) (hGminus : CochainComplex.minus X.Modules G)
     (hfp : ∀ i : ℤ, (G.X i).IsFinitePresentation)
     (hflat : ∀ i : ℤ, IsFlatOver f.toLRSHom.toShHom (G.X i))
-    (hsupp : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+    (hsupp : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       ∃ Z : Closeds X, IsProperOver f Z ∧ ∀ i : ℤ, SheafOfModules.supp (G.X i) ⊆ (Z : Set X)) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
         (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) := by
-  have : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
   obtain ⟨b, hb⟩ := hGminus
   obtain ⟨Z, hZ, hsub⟩ := hsupp
   have hGq := isQuasicoherent_X_of_isFinitePresentation hfp
   refine isPseudoCoherent_of_forall_isAffineOpen _ fun W hW => ?_
-  have : IsAffine W.toScheme := hW
-  have sq := (isPullback_morphismRestrict f W).flip
-  have : LocallyOfFinitePresentation (f ∣_ W) := MorphismProperty.of_isPullback sq inferInstance
-  have : QuasiCompact (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiCompact
-  have : QuasiSeparated (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiSeparated
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have sq := (AlgebraicGeometry.isPullback_morphismRestrict f W).flip
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ W) := MorphismProperty.of_isPullback sq inferInstance
+  have : AlgebraicGeometry.QuasiCompact (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiCompact
+  have : AlgebraicGeometry.QuasiSeparated (f ∣_ W) := MorphismProperty.of_isPullback sq hf.quasiSeparated
   have := isIso_tensorFlatBaseChangeMap_of_isPullback f W.ι (f ∣_ W) (f ⁻¹ᵁ W).ι sq
     hf.quasiCompact hf.quasiSeparated (comp_toShHom_of_comm sq.w) E
     (isQuasicoherentDerived_of_isPseudoCoherent X E hE) G ⟨b, hb⟩ hGq hflat
@@ -340,13 +342,13 @@ theorem isPseudoCoherent_derivedPushforward_tensor (hf : FinitePresentation f)
   refine isPseudoCoherentFrom_derivedPushforward_tensor_of_isAffine (f ∣_ W) _
     (Scheme.Hom.isPseudoCoherent_derivedPullback (f ⁻¹ᵁ W).ι E hE) _ b
     ((CochainComplex.isStrictlyLE_iff _ b).2 fun i hi =>
-      Functor.map_isZero (Scheme.Modules.pullback (f ⁻¹ᵁ W).ι) (G.isZero_of_isStrictlyLE b i hi))
+      Functor.map_isZero (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ W).ι) (G.isZero_of_isStrictlyLE b i hi))
     (fun i => @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _
       (f ⁻¹ᵁ W).ι.toLRSHom.toShHom (G.X i) (hfp i))
     (fun i => @modulePullback_isFlatOver _ _ _ _ _ _ _ _ sq (G.X i) (hGq i) (hflat i))
     (Z.preimage (f ⁻¹ᵁ W).ι.continuous)
     (isProperOver_preimage_baseChange (f ⁻¹ᵁ W).ι (f ∣_ W) f W.ι sq Z hZ) (fun i => ?_) m
-  change SheafOfModules.supp ((Scheme.Modules.pullback (f ⁻¹ᵁ W).ι).obj (G.X i)) ⊆ _
+  change SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ W).ι).obj (G.X i)) ⊆ _
   rw [@supp_pullback_of_isFinitePresentation _ _ (f ⁻¹ᵁ W).ι (G.X i) (hfp i)]
   exact fun x hx => hsub i hx
 
@@ -367,12 +369,12 @@ theorem isPseudoCoherent_derivedPushforward_tensor_and_isIso_tensorFlatBaseChang
     (G : CochainComplex X.Modules ℤ) (hGminus : CochainComplex.minus X.Modules G)
     (hfp : ∀ i : ℤ, (G.X i).IsFinitePresentation)
     (hflat : ∀ i : ℤ, IsFlatOver f.toLRSHom.toShHom (G.X i))
-    (hsupp : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+    (hsupp : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       ∃ Z : Closeds X, IsProperOver f Z ∧ ∀ i : ℤ, SheafOfModules.supp (G.X i) ⊆ (Z : Set X)) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
         ((derivedPushforward f.toLRSHom.toShHom).obj
           (((derivedTensorProductFunctor X.sheaf).obj E).obj (DerivedCategory.Q.obj G))) ∧
-      ∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+      ∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
         (hsq : IsPullback g' f' f g),
         IsIso (tensorFlatBaseChangeMap f g f' g' (comp_toShHom_of_comm hsq.w) E G) :=
   ⟨isPseudoCoherent_derivedPushforward_tensor f hf E hE G hGminus hfp hflat hsupp,
@@ -385,3 +387,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

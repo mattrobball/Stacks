@@ -41,9 +41,11 @@ equality `K = A ⊗_R B` is stated as bijectivity of its canonical multiplicatio
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory
 
 namespace Subring
+open scoped _root_.Subring
 
 universe u
 
@@ -410,3 +412,4 @@ public theorem intersectionTensorProductTo_bijective
   exact eTotal.bijective
 
 end Subring
+end Stacks

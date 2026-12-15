@@ -58,17 +58,19 @@ No `stacks` attribute is carried: Stacks 06WM is registered at the universe of t
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Limits
 
@@ -102,13 +104,13 @@ end Limits
 
 /-- Abelian presheaves on the small étale site of a scheme have a sheafification at the module
 universe `max (u + 1) m`: the site has objects in `Type (u + 1)` and morphisms in `Type u`. -/
-theorem hasSheafify_smallEtale_freeModuleUniverse (T : Scheme.{u}) (hT : E.Contains T) :
+theorem hasSheafify_smallEtale_freeModuleUniverse (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T) :
     HasSheafify (SmallEtale.topology E T hT) AddCommGrpCat.{max (u + 1) m} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max (u + 1) m, u, u + 1} _
 
 /-- On the small étale site of a scheme, at the module universe `max (u + 1) m`, the morphisms
 inverted by sheafification are the locally bijective ones. -/
-theorem wEqualsLocallyBijective_smallEtale_freeModuleUniverse (T : Scheme.{u})
+theorem wEqualsLocallyBijective_smallEtale_freeModuleUniverse (T : AlgebraicGeometry.Scheme.{u})
     (hT : E.Contains T) :
     (SmallEtale.topology E T hT).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) m} :=
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max (u + 1) m,
@@ -306,8 +308,8 @@ theorem preservesColimitsOfShape_restrictSheafToSmallEtale_freeModuleUniverse (x
         restrictSheafToSmallEtale.{u, v, w, max (u + 1) m} B E h S hS p hp x) :=
     preservesColimitsOfShape_of_natIso
       (asIso (restrictSheafificationComparisonFreeModuleUniverse B E h S hS p hp x))
-  exact (etaleSheafificationAdjunctionFreeModuleUniverse.{u, v, w, m} B S hS p
-    hp).preservesColimitsOfShape_of_comp_reflector _ K
+  exact (CategoryTheory.Adjunction.preservesColimitsOfShape_of_comp_reflector (etaleSheafificationAdjunctionFreeModuleUniverse.{u, v, w, m} B S hS p
+    hp) _ K)
 
 /-- **The restriction of étale sheaves of modules to a small étale site is right exact** at the
 module universe `max (u + 1) m`. -/
@@ -438,7 +440,7 @@ end Sheafification
 section Succ
 
 variable {𝒵 : Type (u + 1)} [Category.{u} 𝒵] (r : 𝒵 ⥤ BigFppfOver B S hS)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
 
 /-- **Stacks 06WM (2), cokernel clause, at module universe `u + 1`** for a category fibred in
 groupoids whose objects lie in `Type (u + 1)` and whose morphisms lie in `Type u` (the
@@ -487,7 +489,7 @@ stack.  This is the locally quasi-coherent half of Stacks 0771 (2) at the univer
 direct images of modules on algebraic stacks live. -/
 theorem isWeakSerreClass_isLocallyQuasicoherent_succ :
     letI := abelian_etaleModuleSheavesSucc B S hS r hr
-    (isLocallyQuasicoherent.{u, u + 1, u, u + 1} B E h S hS r hr).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (isLocallyQuasicoherent.{u, u + 1, u, u + 1} B E h S hS r hr)) :=
   let _ := abelian_etaleModuleSheavesSucc B S hS r hr
   let _ := containsZero_isLocallyQuasicoherent_succ B E h S hS r hr
   let _ := isClosedUnderIsomorphisms_isLocallyQuasicoherent_freeModuleUniverse.{u, u + 1, u, u}
@@ -503,3 +505,4 @@ end Succ
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

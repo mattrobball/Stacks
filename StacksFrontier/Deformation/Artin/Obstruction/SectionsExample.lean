@@ -76,11 +76,12 @@ what lets `𝓕 ⊗_Λ I` be read as `𝓕_A ⊗_A I`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace Deformation.Artin.SectionsExample
 
-open CategoryTheory TensorProduct AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory TensorProduct AlgebraicGeometry Opposite TopologicalSpace
 
 /-! ### Clause (2): the short exact sequence and the role of flatness -/
 
@@ -182,3 +183,4 @@ theorem exists_lift_iff_delta_eq_zero
 end Cohomology
 
 end Deformation.Artin.SectionsExample
+end Stacks

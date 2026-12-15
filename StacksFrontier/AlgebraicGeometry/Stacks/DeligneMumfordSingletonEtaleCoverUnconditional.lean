@@ -79,16 +79,18 @@ the computation `Ω_{R̅/U̅} = 0` of **Stacks 04R9** the source uses. It is tur
 * [Stacks Project, Tag 0CJ1](https://stacks.math.columbia.edu/tag/0CJ1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The reduction of Stacks 06N0 to one clause.** Under the hypotheses of **Stacks 06N0**, a
 field spectrum carrying a 1-morphism to `𝒵` which is locally of finite presentation and
@@ -178,3 +180,4 @@ theorem hasSurjectiveEtaleFieldSpectrumCover_unconditional
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

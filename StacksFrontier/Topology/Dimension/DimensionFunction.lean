@@ -25,7 +25,9 @@ non-trivial specialization and drops by exactly one along every immediate specia
 
 @[expose] public section
 
+namespace Stacks
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -52,3 +54,4 @@ theorem exists_dimensionFunction_iff (δ : X → ℤ) :
   · exact d.step_immediate himm
 
 end TopologicalSpace
+end Stacks

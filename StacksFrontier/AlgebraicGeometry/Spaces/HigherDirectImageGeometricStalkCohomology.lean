@@ -56,6 +56,7 @@ functions of `Spec A` through `Scheme.ΓSpecIso`, which does not terminate in pr
 * [Stacks Project, Tag 08EX](https://stacks.math.columbia.edu/tag/08EX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -63,17 +64,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct Stacks.Cohomology.SiteModules
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (y : GeometricPoint B S hS Y.obj)
-  (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : Scheme.{u} ↦ IsLocallyNoetherian V))
+  (hY : HasEtaleLocalProperty B S hS Y.obj (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V))
 
 /-- The projection `U₀ ×_Y X ⟶ U₀` over the chosen affine neighbourhood `U₀` of `ȳ`. -/
 abbrev geometricChartProjection :
@@ -84,7 +86,7 @@ abbrev geometricChartProjection :
 /-- **The base change `X' = Spec 𝒪_{Y, ȳ} ×_Y X`**, formed as `Spec A ×_{U₀} (U₀ ×_Y X)` over the
 chosen affine neighbourhood `U₀` of `ȳ`. -/
 abbrev geometricBaseChange : AlgebraicSpaces B S hS :=
-  pullback (schemeSpaceMap (etaleLocalRingSpecToChart (y := y) hY)) (geometricChartProjection f y)
+  Limits.pullback (schemeSpaceMap (etaleLocalRingSpecToChart (y := y) hY)) (geometricChartProjection f y)
 
 /-- The pullback `F'` of an `𝒪_X`-module to `X' = Spec 𝒪_{Y, ȳ} ×_Y X`. -/
 abbrev geometricBaseChangeModule (F : Modules.{u, u} B S hS X.obj X.property) :
@@ -99,7 +101,7 @@ abbrev geometricBaseChangeRingHom :
         (geometricBaseChange f y hY).property).O) :=
   (baseFunctionsToGlobalSections B S hS (pullback.fst _ _ :
     geometricBaseChange f y hY ⟶ schemeSpace (etaleLocalRingSpecObject (y := y) hY))).comp
-    (Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).inv.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).inv.hom
 
 /-- The functions on `Spec A` are the étale local ring `𝒪_{Y, ȳ}`. Its body is not exported
 (`@[no_expose]`); `etaleLocalRingSpecFunctionsEquiv_def` is the defining equation. -/
@@ -107,14 +109,14 @@ abbrev geometricBaseChangeRingHom :
 noncomputable def etaleLocalRingSpecFunctionsEquiv :
     Γ((BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤) ≃+*
       etaleLocalRing B S hS Y.obj y :=
-  (Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).commRingCatIsoToRingEquiv.trans
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).commRingCatIsoToRingEquiv.trans
     (etaleLocalRingModelEquiv Y y)
 
 /-- The defining equation of `AlgebraicGeometry.Space.etaleLocalRingSpecFunctionsEquiv`:
 `Scheme.ΓSpecIso` followed by the identification of the model with `𝒪_{Y, ȳ}`. -/
 theorem etaleLocalRingSpecFunctionsEquiv_def :
     etaleLocalRingSpecFunctionsEquiv y hY =
-      ((Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).commRingCatIsoToRingEquiv.trans
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).commRingCatIsoToRingEquiv.trans
           (etaleLocalRingModelEquiv Y y) :
         Γ((BigFppfOver.toScheme B S hS).obj (etaleLocalRingSpecObject (y := y) hY), ⊤) ≃+*
           etaleLocalRing B S hS Y.obj y) :=
@@ -129,14 +131,14 @@ theorem etaleLocalRingSpecFunctionsEquiv_appTop
         (((BigFppfOver.toScheme B S hS).map (etaleLocalRingSpecToChart (y := y) hY)).appTop a) =
       etaleLocalRingGerm B S hS Y.obj y (op (affineEtaleNeighborhood Y y)) a := by
   rw [etaleLocalRingSpecFunctionsEquiv_def]
-  change etaleLocalRingModelEquiv Y y ((Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).hom
+  change etaleLocalRingModelEquiv Y y ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (etaleLocalRingModel Y y))).hom
     ((etaleLocalRingSpecToChartScheme Y y).appTop a)) = _
   rw [etaleLocalRingSpecToChartScheme_appTop, ← CommRingCat.comp_apply, Iso.inv_hom_id,
     CommRingCat.id_apply, etaleLocalRingModelEquiv_germ]
 
 /-- `R ⊗_K M ≃ R' ⊗_K M` along an isomorphism `R ≃ R'` of `K`-algebras is semilinear for the
 left actions. -/
-theorem _root_.AlgEquiv.rTensor_smul {K R R' M : Type*} [CommRing K] [CommRing R] [CommRing R']
+theorem _root_.Stacks.AlgEquiv.rTensor_smul {K R R' M : Type*} [CommRing K] [CommRing R] [CommRing R']
     [Algebra K R] [Algebra K R'] [AddCommGroup M] [Module K M] (θ : R ≃ₐ[K] R') (r : R)
     (z : R ⊗[K] M) :
     θ.toLinearEquiv.rTensor M (r • z) = θ r • θ.toLinearEquiv.rTensor M z := by
@@ -151,7 +153,7 @@ theorem _root_.AlgEquiv.rTensor_smul {K R R' M : Type*} [CommRing K] [CommRing R
 equivalences, as an `R`-linear equivalence** from an `R`-module `N` onto the restriction of
 scalars along `θ` of an `O`-module `M`.  The module structures on the intermediate types are
 read off the equivalences. -/
-def _root_.ModuleCat.restrictScalarsSemilinearCompositeEquiv {R O P Q Q' : Type*} [CommRing R]
+def _root_.Stacks.ModuleCat.restrictScalarsSemilinearCompositeEquiv {R O P Q Q' : Type*} [CommRing R]
     [CommRing O] (θ : R →+* O) {N : ModuleCat.{v} R} {M : ModuleCat.{v} O} {_ : AddCommGroup P}
     {_ : Module R P} {_ : AddCommGroup Q} {_ : Module O Q} {_ : AddCommGroup Q'} {_ : Module O Q'}
     (e₄ : P ≃ₗ[R] N) (e₃ : P ≃+ Q) (h₃ : ∀ (r : R) (x : P), e₃ (r • x) = θ r • e₃ x)
@@ -173,7 +175,7 @@ It is the composite of the base change `𝒪_{Y, ȳ} ⊗_{𝒪(U₀)} G(U₀) �
 base change of Stacks 073K, part (2), along `Spec 𝒪_{Y, ȳ} ⟶ U₀`. -/
 def geometricStalkCohomologyLinearEquiv (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (p : ℕ) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (p : ℕ) :
     cohomologyRes (baseFunctionsToGlobalSections B S hS
         (pullback.fst (schemeSpaceMap (etaleLocalRingSpecToChart (y := y) hY))
           (geometricChartProjection f y))) p
@@ -188,10 +190,10 @@ def geometricStalkCohomologyLinearEquiv (hfqc : IsQuasiCompact B S hS f.hom)
   let N := affineEtaleNeighborhood Y y
   let V := (SmallEtale.toOver B S hS Y.obj).obj N.chart
   let G := moduleHigherPushforward B S hS f F p
-  have hG : G.IsQuasicoherentOnSite :=
+  have hG : (SheafOfModules.IsQuasicoherentOnSite G) :=
     isQuasicoherentOnSite_rightDerived_modulePushforward' B S hS f
       hfqc hfqs F p
-  haveI : ((chartBaseChangeModulePullback B S hS f N.chart).obj F).IsQuasicoherentOnSite :=
+  haveI : (SheafOfModules.IsQuasicoherentOnSite ((chartBaseChangeModulePullback B S hS f N.chart).obj F)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS (chartBaseChangeInclusion B S hS f N.chart)
       (isEtale_chartBaseChangeInclusion B S hS f N.chart) F inferInstance
   letI : Algebra Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) (etaleLocalRing B S hS Y.obj y) :=
@@ -223,3 +225,4 @@ def geometricStalkCohomologyLinearEquiv (hfqc : IsQuasiCompact B S hS f.hom)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

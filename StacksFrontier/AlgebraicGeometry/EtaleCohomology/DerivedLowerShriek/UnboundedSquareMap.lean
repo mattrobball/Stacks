@@ -833,21 +833,21 @@ theorem etaleModuleExtensionByZeroDirectImageUnboundedIsoE_inv
 
 section Refinement
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} {j k : CompactificationOf (Over.mk f)} (ψ : j ⟶ k)
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (ψ : j ⟶ k)
 
 /-- `θ_ψ : k_! ≅ ψ̄_* j_!` for a morphism `ψ` of compactifications, as an isomorphism of the
 square `j ≫ ψ̄ = 𝟙 ≫ k`. -/
 def refinementSquareIso :
     etaleModuleDirectImage.{u, 0} Λ (𝟙 X) ⋙ etaleModuleExtensionByZero.{u, 0} Λ k.immersion ≅
       etaleModuleExtensionByZero.{u, 0} Λ j.immersion ⋙
-        etaleModuleDirectImage.{u, 0} Λ (CompactificationOf.Hom.map ψ) :=
+        etaleModuleDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.Hom.map ψ) :=
   Functor.isoWhiskerRight (etaleModuleDirectImageIdIso.{u, 0} Λ X) _ ≪≫ Functor.leftUnitor _ ≪≫
     refinementIsoUniv Λ ψ
 
 /-- The isomorphism `refinementSquareIso` is the map pinned by `ε`. -/
 lemma refinementSquareIso_hom :
     (refinementSquareIso Λ ψ).hom =
-      etaleModuleRefinementSquare Λ (CompactificationOf.immersion_comp_map ψ) := by
+      etaleModuleRefinementSquare Λ (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ) := by
   ext F
   simp [refinementSquareIso, etaleModuleRefinementSquare, refinementIsoUniv]
 
@@ -864,7 +864,7 @@ theorem derivedRefinementComparisonUnboundedUniv_eq_squareMap :
       (Functor.leftUnitor _).inv ≫
         Functor.whiskerRight (etaleModuleDerivedDirectImageUnboundedIdIso.{u, 0} Λ X).inv _ ≫
         derivedExtensionByZeroSquareMap Λ j.immersion k.immersion (𝟙 X)
-          (CompactificationOf.Hom.map ψ) (refinementSquareIso Λ ψ) := by
+          (AlgebraicGeometry.CompactificationOf.Hom.map ψ) (refinementSquareIso Λ ψ) := by
   refine Functor.rightDerived_ext _
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, 0} Λ k.immersion)
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) _ _ _ (NatTrans.ext (funext fun K => ?_))
@@ -883,7 +883,7 @@ theorem derivedRefinementComparisonUnboundedUniv_eq_squareMap :
           K ≫ (NatIso.mapHomologicalComplex (etaleModuleDirectImageIdIso.{u, 0} Λ X)
             (ComplexShape.up ℤ)).inv.app K) ≫
       (etaleModuleSquareComplexIso Λ j.immersion k.immersion (𝟙 X)
-        (CompactificationOf.Hom.map ψ) (refinementSquareIso Λ ψ)).hom.app K =
+        (AlgebraicGeometry.CompactificationOf.Hom.map ψ) (refinementSquareIso Λ ψ)).hom.app K =
       (Functor.mapHomologicalComplexCompIso (refinementIsoUniv Λ ψ).symm
         (ComplexShape.up ℤ)).inv.app K := by
     ext n : 1

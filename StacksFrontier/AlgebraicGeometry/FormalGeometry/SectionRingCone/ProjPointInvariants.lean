@@ -139,7 +139,7 @@ theorem degZeroRingHom_sectionRingZeroHom (c : Γ(X, ⊤)) :
     (Category.comp_id _).symm).trans h
 
 /-- **Every degree-zero element is a global function put in degree zero.** -/
-theorem sectionRingZeroHom_degZeroRingHom (w : grading L 0) :
+theorem sectionRingZeroHom_degZeroRingHom (w : AmpleFiniteAvoidance.grading L 0) :
     Stacks.SectionRingZero.sectionRingZeroHom X L (degZeroRingHom L w) = (w : sectionRing L) := by
   have h := (Stacks.SectionRingProjMorphism.ToSpecZero.bijective_degZeroRingHom L).1
     (degZeroRingHom_sectionRingZeroHom L (degZeroRingHom L w))
@@ -157,20 +157,20 @@ abbrev sectionRingAlgebra : Algebra k (sectionRing L) :=
 omit [Ample.IsInvertibleModule X L] in
 /-- The image of the base field in the section ring lies in degree zero. -/
 theorem sectionRingAlgebra_mem_grading_zero (c : k) :
-    Stacks.SectionRingZero.sectionRingZeroHom X L (specAlgebraRingHom k g c) ∈ grading L 0 :=
+    Stacks.SectionRingZero.sectionRingZeroHom X L (specAlgebraRingHom k g c) ∈ AmpleFiniteAvoidance.grading L 0 :=
   Stacks.ExternalGrading.of_mem_summand 0 _
 
 
 /-- **The base field in degree zero of the section ring**: `k` acts on the global functions of
 `X` through `g`, and the degree-zero part of the section ring is the ring of global functions. -/
-def baseFieldToDegreeZero : k →+* grading L 0 :=
+def baseFieldToDegreeZero : k →+* AmpleFiniteAvoidance.grading L 0 :=
   (RingEquiv.ofBijective (degZeroRingHom L)
     (Stacks.SectionRingProjMorphism.ToSpecZero.bijective_degZeroRingHom L)).symm.toRingHom.comp
     (specAlgebraRingHom k g)
 
 /-- The base field in degree zero is the base field in the section ring. -/
 theorem coe_baseFieldToDegreeZero (c : k) :
-    ((baseFieldToDegreeZero L k g c : grading L 0) : sectionRing L) =
+    ((baseFieldToDegreeZero L k g c : AmpleFiniteAvoidance.grading L 0) : sectionRing L) =
       Stacks.SectionRingZero.sectionRingZeroHom X L (specAlgebraRingHom k g c) := by
   have h : degZeroRingHom L (baseFieldToDegreeZero L k g c) = specAlgebraRingHom k g c :=
     (RingEquiv.ofBijective (degZeroRingHom L)
@@ -203,7 +203,7 @@ irrelevant ideal every element is a degree-zero element, that is a global functi
 those are integral over `k` because `X` is proper; a domain integral over a field is a field. -/
 theorem isMaximal_sectionRing_of_irrelevant_le [IsProper g] (q : Ideal (sectionRing L))
     [q.IsPrime]
-    (hq : (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ q) : q.IsMaximal := by
+    (hq : (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ q) : q.IsMaximal := by
   let := sectionRingAlgebra L k g
   have hint : (specAlgebraRingHom k g).IsIntegral :=
     RingHom.IsIntegral.trans _ _
@@ -213,7 +213,7 @@ theorem isMaximal_sectionRing_of_irrelevant_le [IsProper g] (q : Ideal (sectionR
   have halg : Algebra.IsIntegral k (sectionRing L ⧸ q) := by
     refine ⟨fun y => ?_⟩
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
-    set w : grading L 0 := ⟨DirectSum.of (powSections L) 0 (x 0),
+    set w : AmpleFiniteAvoidance.grading L 0 := ⟨DirectSum.of (powSections L) 0 (x 0),
       Stacks.ExternalGrading.of_mem_summand 0 _⟩
     have hx : Ideal.Quotient.mk q x = Ideal.Quotient.mk q
         (Stacks.SectionRingZero.sectionRingZeroHom X L (degZeroRingHom L w)) := by
@@ -245,7 +245,7 @@ theorem mem_nvOpen_iff_notMem_asHomogeneousIdeal {d : ℕ} (hd : 0 < d) (a : pow
 
 include g in
 /-- **Every point of `Proj Γ_*(X, L)` comes from a point of `X`.** -/
-theorem exists_projHomOfIsAmple_eq (y : AlgebraicGeometry.Proj (grading L)) :
+theorem exists_projHomOfIsAmple_eq (y : AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)) :
     ∃ x : X, projHomOfIsAmple L hL x = y := by
   have := Stacks.SectionRingProjIso.isIso_projHomOfIsAmple_of_isProper L hL g
   exact ⟨(inv (projHomOfIsAmple L hL)) y, by
@@ -255,15 +255,15 @@ include g in
 /-- **The homogeneous core of a relevant prime of the section ring is the homogeneous prime of a
 point of `X`.** -/
 theorem exists_asHomogeneousIdeal_eq_homogeneousCore (p : Ideal (sectionRing L)) [p.IsPrime]
-    (hp : ¬ (HomogeneousIdeal.irrelevant (grading L)).toIdeal ≤ p) :
-    ∃ x : X, ((projHomOfIsAmple L hL) x).asHomogeneousIdeal = p.homogeneousCore (grading L) := by
-  have hprime : (p.homogeneousCore (grading L)).toIdeal.IsPrime :=
-    Ideal.IsPrime.homogeneousCore (𝒜 := grading L) ‹_›
-  have hrel : ¬ HomogeneousIdeal.irrelevant (grading L) ≤ p.homogeneousCore (grading L) := by
+    (hp : ¬ (HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L)).toIdeal ≤ p) :
+    ∃ x : X, ((projHomOfIsAmple L hL) x).asHomogeneousIdeal = p.homogeneousCore (AmpleFiniteAvoidance.grading L) := by
+  have hprime : (p.homogeneousCore (AmpleFiniteAvoidance.grading L)).toIdeal.IsPrime :=
+    Ideal.IsPrime.homogeneousCore (𝒜 := AmpleFiniteAvoidance.grading L) ‹_›
+  have hrel : ¬ HomogeneousIdeal.irrelevant (AmpleFiniteAvoidance.grading L) ≤ p.homogeneousCore (AmpleFiniteAvoidance.grading L) := by
     intro h
-    exact hp (le_trans h (Ideal.toIdeal_homogeneousCore_le (grading L) p))
+    exact hp (le_trans h (Ideal.toIdeal_homogeneousCore_le (AmpleFiniteAvoidance.grading L) p))
   obtain ⟨x, hx⟩ :=
-    exists_projHomOfIsAmple_eq L k g hL ⟨p.homogeneousCore (grading L), hprime, hrel⟩
+    exists_projHomOfIsAmple_eq L k g hL ⟨p.homogeneousCore (AmpleFiniteAvoidance.grading L), hprime, hrel⟩
   exact ⟨x, congrArg ProjectiveSpectrum.asHomogeneousIdeal hx⟩
 
 
@@ -288,7 +288,7 @@ theorem notMem_support_zeroScheme_of_notMem_asHomogeneousIdeal (s : Γ(L, ⊤))
 /-! ### The local rings -/
 
 /-- The homogeneous ideal of a point of `Proj` is prime, read on a point of the scheme. -/
-theorem isPrime_asHomogeneousIdeal_toIdeal (y : AlgebraicGeometry.Proj (grading L)) :
+theorem isPrime_asHomogeneousIdeal_toIdeal (y : AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)) :
     y.asHomogeneousIdeal.toIdeal.IsPrime :=
   ProjectiveSpectrum.isPrime y
 
@@ -299,34 +299,34 @@ homogeneous prime of `x`**: the stalk map of the isomorphism `X ≅ Proj Γ_*(X,
 Mathlib's identification of the stalks of `Proj`. -/
 def stalkRingEquivAtPrime (x : X) :
     X.presheaf.stalk x ≃+*
-      AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal :=
+      AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal :=
   haveI := Stacks.SectionRingProjIso.isIso_projHomOfIsAmple_of_isProper L hL g
   (asIso ((projHomOfIsAmple L hL).stalkMap x)).symm.commRingCatIsoToRingEquiv.trans
-    (Proj.stalkIso' (grading L) ((projHomOfIsAmple L hL) x))
+    (Proj.stalkIso' (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x))
 
 include g in
 /-- **The depth of `𝒪_{X,x}` is the depth of the homogeneous localization at the point.** -/
 theorem depth_stalk_eq_depth_atPrime (x : X) :
     Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (X.presheaf.stalk x) =
-      Module.depth (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)
+      Module.depth (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)
         (IsLocalRing.maximalIdeal
-          (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))
-        (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal) :=
+          (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))
+        (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal) :=
   Module.depth_self_eq_of_ringEquiv (stalkRingEquivAtPrime L k g hL x)
 
 /-- **On germs of global functions the comparison is the degree-zero fraction.** The germ at `x`
 of the function `c` goes to `w / 1`, where `w ∈ A₀` is `c` read in degree zero. -/
 theorem stalkRingEquivAtPrime_germ (x : X) (c : Γ(X, ⊤)) :
     stalkRingEquivAtPrime L k g hL x (X.presheaf.germ ⊤ x trivial c) =
-      fromZeroRingHom (grading L) _ ⟨Stacks.SectionRingZero.sectionRingZeroHom X L c,
+      fromZeroRingHom (AmpleFiniteAvoidance.grading L) _ ⟨Stacks.SectionRingZero.sectionRingZeroHom X L c,
         Stacks.ExternalGrading.of_mem_summand 0 _⟩ := by
   have := Stacks.SectionRingProjIso.isIso_projHomOfIsAmple_of_isProper L hL g
-  set w : grading L 0 := ⟨Stacks.SectionRingZero.sectionRingZeroHom X L c,
+  set w : AmpleFiniteAvoidance.grading L 0 := ⟨Stacks.SectionRingZero.sectionRingZeroHom X L c,
     Stacks.ExternalGrading.of_mem_summand 0 _⟩
-  set t := (Proj.toSpecZero (grading L)).appTop ((Scheme.ΓSpecIso (.of (grading L 0))).inv w)
+  set t := (Proj.toSpecZero (AmpleFiniteAvoidance.grading L)).appTop ((Scheme.ΓSpecIso (.of (AmpleFiniteAvoidance.grading L 0))).inv w)
   have htri := Stacks.SectionRingProjMorphism.ToSpecZero.projHomOfIsAmple_toSpecZero L hL
-  have key : (Scheme.ΓSpecIso (.of (grading L 0))).inv ≫ (Proj.toSpecZero (grading L)).appTop ≫
+  have key : (Scheme.ΓSpecIso (.of (AmpleFiniteAvoidance.grading L 0))).inv ≫ (Proj.toSpecZero (AmpleFiniteAvoidance.grading L)).appTop ≫
       (projHomOfIsAmple L hL).appTop = CommRingCat.ofHom (degZeroRingHom L) := by
     rw [← Scheme.Hom.comp_appTop, htri, Scheme.Hom.comp_appTop, ← Category.assoc,
       ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, Scheme.toSpecΓ_appTop, Iso.inv_hom_id,
@@ -337,12 +337,12 @@ theorem stalkRingEquivAtPrime_germ (x : X) (c : Γ(X, ⊤)) :
     exact h.trans (degZeroRingHom_sectionRingZeroHom L c)
   have hgerm := Scheme.Hom.germ_stalkMap_apply (projHomOfIsAmple L hL) ⊤ x trivial t
   rw [← hc]
-  change Proj.stalkIso' (grading L) _ ((inv ((projHomOfIsAmple L hL).stalkMap x)) _) = _
+  change Proj.stalkIso' (AmpleFiniteAvoidance.grading L) _ ((inv ((projHomOfIsAmple L hL).stalkMap x)) _) = _
   rw [show X.presheaf.germ ⊤ x trivial ((projHomOfIsAmple L hL).appTop t) =
       (projHomOfIsAmple L hL).stalkMap x
-        ((AlgebraicGeometry.Proj (grading L)).presheaf.germ ⊤ _ trivial t) from hgerm.symm,
+        ((AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)).presheaf.germ ⊤ _ trivial t) from hgerm.symm,
     ← CommRingCat.comp_apply, IsIso.hom_inv_id, CommRingCat.id_apply]
-  exact stalkIso_germ_toSpecZero_appTop (grading L) _ w
+  exact stalkIso_germ_toSpecZero_appTop (AmpleFiniteAvoidance.grading L) _ w
 
 
 /-! ### The dimension of the closure of a point -/
@@ -353,26 +353,26 @@ residue field which is the one induced by the section ring: `k` acts through the
 of `X`, put in degree zero, then as degree-zero fractions. -/
 theorem dimClosureAt_eq_trdeg_residueField_atPrime (x : X)
     [Algebra k (IsLocalRing.ResidueField
-      (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))]
+      (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))]
     (hk : ∀ c : k, algebraMap k (IsLocalRing.ResidueField
-        (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)) c =
-      IsLocalRing.residue _ (fromZeroRingHom (grading L) _
+        (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)) c =
+      IsLocalRing.residue _ (fromZeroRingHom (AmpleFiniteAvoidance.grading L) _
         ⟨Stacks.SectionRingZero.sectionRingZeroHom X L (specAlgebraRingHom k g c),
           sectionRingAlgebra_mem_grading_zero L k g c⟩)) :
     dimClosureAt X x = (Cardinal.toENat (Algebra.trdeg k (IsLocalRing.ResidueField
-      (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))) :
+      (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))) :
         WithBot ℕ∞) := by
   let : Algebra k (X.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop ≫ X.Γevaluation x).hom.toAlgebra
   have hdim : dimClosureAt X x =
       (Cardinal.toENat (Algebra.trdeg k (X.residueField x)) : WithBot ℕ∞) :=
-    topologicalKrullDim_closure_singleton_eq_trdeg k X g x
+    AlgebraicGeometry.topologicalKrullDim_closure_singleton_eq_trdeg k X g x
   rw [hdim]
   let e : X.residueField x ≃+* IsLocalRing.ResidueField
-      (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal) :=
+      (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal) :=
     IsLocalRing.ResidueField.mapEquiv (stalkRingEquivAtPrime L k g hL x)
   let eₐ : X.residueField x ≃ₐ[k] IsLocalRing.ResidueField
-      (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal) :=
+      (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal) :=
     AlgEquiv.ofCommutes e fun c => by
       rw [hk c]
       change IsLocalRing.ResidueField.map _
@@ -388,18 +388,18 @@ field of the homogeneous localization given by
 followed by the degree-zero fractions. -/
 theorem dimClosureAt_eq_trdeg_residueField_atPrime_baseField (x : X) :
     letI : Algebra k (IsLocalRing.ResidueField
-        (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)) :=
+        (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)) :=
       ((IsLocalRing.residue _).comp
-        ((fromZeroRingHom (grading L) _).comp (baseFieldToDegreeZero L k g))).toAlgebra
+        ((fromZeroRingHom (AmpleFiniteAvoidance.grading L) _).comp (baseFieldToDegreeZero L k g))).toAlgebra
     dimClosureAt X x = (Cardinal.toENat (Algebra.trdeg k (IsLocalRing.ResidueField
-      (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))) :
+      (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal))) :
         WithBot ℕ∞) := by
   let : Algebra k (IsLocalRing.ResidueField
-      (AtPrime (grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)) :=
+      (AtPrime (AmpleFiniteAvoidance.grading L) ((projHomOfIsAmple L hL) x).asHomogeneousIdeal.toIdeal)) :=
     ((IsLocalRing.residue _).comp
-      ((fromZeroRingHom (grading L) _).comp (baseFieldToDegreeZero L k g))).toAlgebra
+      ((fromZeroRingHom (AmpleFiniteAvoidance.grading L) _).comp (baseFieldToDegreeZero L k g))).toAlgebra
   refine dimClosureAt_eq_trdeg_residueField_atPrime L k g hL x fun c => ?_
-  change IsLocalRing.residue _ (fromZeroRingHom (grading L) _ (baseFieldToDegreeZero L k g c)) = _
+  change IsLocalRing.residue _ (fromZeroRingHom (AmpleFiniteAvoidance.grading L) _ (baseFieldToDegreeZero L k g c)) = _
   congr 2
   exact Subtype.ext (coe_baseFieldToDegreeZero L k g c)
 

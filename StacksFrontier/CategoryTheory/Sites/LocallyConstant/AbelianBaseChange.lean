@@ -69,15 +69,15 @@ site satisfy this.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.Sites
 
 universe w v₁ v₂ u₁ u₂ uG
 
-attribute [local instance] cartesianMonoidalSheafType braidedSheafType
-  discreteForget₂Type discreteForget₂AddCommGrpCat
-  cartesianMonoidalContinuousGSet braidedContinuousGSet
-  CategoryTheory.braidedContinuousGSetIsFinite
-  CategoryTheory.braidedι_continuousGSetIsFinite
+attribute [local instance] Stacks.cartesianMonoidalSheafType Stacks.braidedSheafType
+  Stacks.discreteForget₂Type Stacks.discreteForget₂AddCommGrpCat
+  Stacks.cartesianMonoidalContinuousGSet Stacks.braidedContinuousGSet
+  Stacks.CategoryTheory.braidedContinuousGSetIsFinite
+  Stacks.CategoryTheory.braidedι_continuousGSetIsFinite
 
 /-! ### The inverse image of abelian sheaves as the inverse image of sheaves of sets -/
 
@@ -146,25 +146,25 @@ variable {G H : Type uG} [Group G] [TopologicalSpace G] [Group H] [TopologicalSp
 
 /-- **Restriction along `φ : G →ₜ* H` on the finite continuous sets.** The underlying set is
 unchanged, so it stays finite. -/
-public def ContinuousGSet.resIsFinite :
-    (ContinuousGSet.isFinite H).FullSubcategory ⥤ (ContinuousGSet.isFinite G).FullSubcategory :=
-  (ContinuousGSet.isFinite G).lift
-    ((ContinuousGSet.isFinite H).ι ⋙ ContinuousGSet.res φ) fun X ↦ X.property
+public def _root_.Stacks.AlgebraicGeometry.ContinuousGSet.resIsFinite :
+    (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite H).FullSubcategory ⥤ (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite G).FullSubcategory :=
+  (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite G).lift
+    ((Stacks.AlgebraicGeometry.ContinuousGSet.isFinite H).ι ⋙ Stacks.AlgebraicGeometry.ContinuousGSet.res φ) fun X ↦ X.property
 
 /-- Restriction on the finite continuous sets is restriction on all of them. -/
-public theorem ContinuousGSet.resIsFinite_comp_ι :
-    ContinuousGSet.resIsFinite φ ⋙ (ContinuousGSet.isFinite G).ι =
-      (ContinuousGSet.isFinite H).ι ⋙ ContinuousGSet.res φ := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.ContinuousGSet.resIsFinite_comp_ι :
+    Stacks.AlgebraicGeometry.ContinuousGSet.resIsFinite φ ⋙ (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite G).ι =
+      (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite H).ι ⋙ Stacks.AlgebraicGeometry.ContinuousGSet.res φ := rfl
 
 /-- Restriction on the finite continuous sets preserves finite products: the inclusion of the
 finite objects creates them, and restriction on all continuous sets preserves them. -/
-public instance resIsFinite_preservesFiniteProducts :
-    PreservesFiniteProducts (ContinuousGSet.resIsFinite φ) :=
+public instance _root_.Stacks.AlgebraicGeometry.resIsFinite_preservesFiniteProducts :
+    PreservesFiniteProducts (Stacks.AlgebraicGeometry.ContinuousGSet.resIsFinite φ) :=
   letI : PreservesFiniteProducts
-      (ContinuousGSet.resIsFinite φ ⋙ (ContinuousGSet.isFinite G).ι) := by
-    rw [ContinuousGSet.resIsFinite_comp_ι]
+      (Stacks.AlgebraicGeometry.ContinuousGSet.resIsFinite φ ⋙ (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite G).ι) := by
+    rw [Stacks.AlgebraicGeometry.ContinuousGSet.resIsFinite_comp_ι]
     infer_instance
-  preservesFiniteProducts_of_reflects_of_preserves _ (ContinuousGSet.isFinite G).ι
+  preservesFiniteProducts_of_reflects_of_preserves _ (Stacks.AlgebraicGeometry.ContinuousGSet.isFinite G).ι
 
 end AlgebraicGeometry
 
@@ -175,17 +175,17 @@ variable {G H : Type uG} [Group G] [TopologicalSpace G] [Group H] [TopologicalSp
 
 /-- **Restriction along `φ : G →ₜ* H` on the finite discrete modules.** The underlying abelian
 group is unchanged, so it stays finite. -/
-public def ContinuousGAddCommGrp.resIsFinite :
-    (ContinuousGAddCommGrp.isFinite H).FullSubcategory ⥤
-      (ContinuousGAddCommGrp.isFinite G).FullSubcategory :=
-  (ContinuousGAddCommGrp.isFinite G).lift
-    ((ContinuousGAddCommGrp.isFinite H).ι ⋙ ContinuousGAddCommGrp.res φ)
+public def _root_.Stacks.CategoryTheory.ContinuousGAddCommGrp.resIsFinite :
+    (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite H).FullSubcategory ⥤
+      (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite G).FullSubcategory :=
+  (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite G).lift
+    ((Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite H).ι ⋙ Stacks.CategoryTheory.ContinuousGAddCommGrp.res φ)
     fun X ↦ X.property
 
 /-- Restriction on the finite discrete modules is restriction on all of them. -/
-public theorem ContinuousGAddCommGrp.resIsFinite_comp_ι :
-    ContinuousGAddCommGrp.resIsFinite φ ⋙ (ContinuousGAddCommGrp.isFinite G).ι =
-      (ContinuousGAddCommGrp.isFinite H).ι ⋙ ContinuousGAddCommGrp.res φ := rfl
+public theorem _root_.Stacks.CategoryTheory.ContinuousGAddCommGrp.resIsFinite_comp_ι :
+    Stacks.CategoryTheory.ContinuousGAddCommGrp.resIsFinite φ ⋙ (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite G).ι =
+      (Stacks.CategoryTheory.ContinuousGAddCommGrp.isFinite H).ι ⋙ Stacks.CategoryTheory.ContinuousGAddCommGrp.res φ := rfl
 
 end CategoryTheory
 
@@ -216,8 +216,8 @@ sheaves of sets whose underlying sheaf is finite locally constant. This is the f
 sheaf-side dictionary. -/
 public def abDictSheafToCommGrpProp :
     (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).FullSubcategory ≌
-      (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J).commGrpProp.FullSubcategory :=
-  (Sites.AbelianSheaf.equivalence J).congrFullSubcategory
+      (CategoryTheory.ObjectProperty.commGrpProp (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J)).FullSubcategory :=
+  (AbelianSheaf.equivalence J).congrFullSubcategory
     (commGrpProp_inverseImage_internalSheaf J)
 
 /-- **The sheaf-side dictionary of the transport of Tag 0DV5 (2).** A finite locally constant
@@ -227,7 +227,7 @@ public def abDictSheaf :
     (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).FullSubcategory ≌
       CommGrp (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J).FullSubcategory :=
   (abDictSheafToCommGrpProp J).trans
-    (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J).commGrpEquivalence.symm
+    (CategoryTheory.ObjectProperty.commGrpEquivalence (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J)).symm
 
 end SheafDictionary
 
@@ -238,17 +238,17 @@ variable (G : Type uG) [Group G] [TopologicalSpace G]
 /-- A commutative group object of the continuous `G`-sets whose underlying set is finite is a
 finite discrete `G`-module. This is the second half of the action-side dictionary. -/
 public def abDictActionFromCommGrpProp :
-    (AlgebraicGeometry.ContinuousGSet.isFinite G).commGrpProp.FullSubcategory ≌
-      (ContinuousGAddCommGrp.isFinite G).FullSubcategory :=
-  (commGrpContinuousGSetEquivalence (G := G)).congrFullSubcategory
-    (isFinite_inverseImage_commGrpContinuousGSetEquivalence G)
+    (CategoryTheory.ObjectProperty.commGrpProp (AlgebraicGeometry.ContinuousGSet.isFinite G)).FullSubcategory ≌
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite G).FullSubcategory :=
+  (CategoryTheory.commGrpContinuousGSetEquivalence (G := G)).congrFullSubcategory
+    (CategoryTheory.isFinite_inverseImage_commGrpContinuousGSetEquivalence G)
 
 /-- **The action-side dictionary of the transport of Tag 0DV5 (2).** A finite discrete
 `G`-module is a commutative group object among the finite continuous `G`-sets. -/
 public def abDictAction :
     CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite G).FullSubcategory ≌
-      (ContinuousGAddCommGrp.isFinite G).FullSubcategory :=
-  (AlgebraicGeometry.ContinuousGSet.isFinite G).commGrpEquivalence.trans
+      (CategoryTheory.ContinuousGAddCommGrp.isFinite G).FullSubcategory :=
+  (CategoryTheory.ObjectProperty.commGrpEquivalence (AlgebraicGeometry.ContinuousGSet.isFinite G)).trans
     (abDictActionFromCommGrpProp G)
 
 end ActionDictionary
@@ -305,15 +305,15 @@ variable
 /-- The inverse image of sheaves of sets, read on the commutative group objects whose underlying
 sheaf is finite locally constant. -/
 public def pullbackCommGrpProp :
-    (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J).commGrpProp.FullSubcategory ⥤
-      (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K).commGrpProp.FullSubcategory :=
+    (CategoryTheory.ObjectProperty.commGrpProp (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J)).FullSubcategory ⥤
+      (CategoryTheory.ObjectProperty.commGrpProp (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K)).FullSubcategory :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ pt.mapCommGrp) fun A ↦ hpt _ A.property
 
 /-- Restriction of continuous sets, read on the commutative group objects whose underlying set is
 finite. -/
 public def resCommGrpProp :
-    (AlgebraicGeometry.ContinuousGSet.isFinite GX).commGrpProp.FullSubcategory ⥤
-      (AlgebraicGeometry.ContinuousGSet.isFinite GY).commGrpProp.FullSubcategory :=
+    (CategoryTheory.ObjectProperty.commGrpProp (AlgebraicGeometry.ContinuousGSet.isFinite GX)).FullSubcategory ⥤
+      (CategoryTheory.ObjectProperty.commGrpProp (AlgebraicGeometry.ContinuousGSet.isFinite GY)).FullSubcategory :=
   ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙ (AlgebraicGeometry.ContinuousGSet.res φ).mapCommGrp)
     fun A ↦ A.property
@@ -326,15 +326,15 @@ public def abDictSheafToCommGrpPropSquare
       (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).FullSubcategory)
     (hPab : Pab ⋙ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι ≅
       (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι ⋙ pab)
-    (hint : Sites.AbelianSheaf.internalSheaf J ⋙ pt.mapCommGrp ≅
-      pab ⋙ Sites.AbelianSheaf.internalSheaf K) :
+    (hint : AbelianSheaf.internalSheaf J ⋙ pt.mapCommGrp ≅
+      pab ⋙ AbelianSheaf.internalSheaf K) :
     (abDictSheafToCommGrpProp J).functor ⋙ pullbackCommGrpProp J K pt hpt ≅
       Pab ⋙ (abDictSheafToCommGrpProp K).functor :=
-  Functor.squareOfAmbient
+  CategoryTheory.Functor.squareOfAmbient
     (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι
     (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι
-    (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J).commGrpProp.ι
-    (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K).commGrpProp.ι
+    (CategoryTheory.ObjectProperty.commGrpProp (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J)).ι
+    (CategoryTheory.ObjectProperty.commGrpProp (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K)).ι
     (Iso.refl _) (Iso.refl _) hPab (Iso.refl _) hint
 
 /-- **The second half of the action-side dictionary commutes with the two restrictions.** Both
@@ -342,15 +342,15 @@ vertical functors are lifts to full subcategories, so the square is the ambient 
 `CategoryTheory.resCommGrpContinuousGSetEquivalenceSquare`. -/
 public def abDictActionFromCommGrpPropSquare :
     resCommGrpProp φ ⋙ (abDictActionFromCommGrpProp GY).functor ≅
-      (abDictActionFromCommGrpProp GX).functor ⋙ ContinuousGAddCommGrp.resIsFinite φ :=
-  Functor.squareOfAmbient
-    (AlgebraicGeometry.ContinuousGSet.isFinite GX).commGrpProp.ι
-    (ContinuousGAddCommGrp.isFinite GX).ι
-    (AlgebraicGeometry.ContinuousGSet.isFinite GY).commGrpProp.ι
-    (ContinuousGAddCommGrp.isFinite GY).ι
+      (abDictActionFromCommGrpProp GX).functor ⋙ CategoryTheory.ContinuousGAddCommGrp.resIsFinite φ :=
+  CategoryTheory.Functor.squareOfAmbient
+    (CategoryTheory.ObjectProperty.commGrpProp (AlgebraicGeometry.ContinuousGSet.isFinite GX)).ι
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite GX).ι
+    (CategoryTheory.ObjectProperty.commGrpProp (AlgebraicGeometry.ContinuousGSet.isFinite GY)).ι
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite GY).ι
     (Iso.refl _) (Iso.refl _) (Iso.refl _)
-    (eqToIso (ContinuousGAddCommGrp.resIsFinite_comp_ι φ))
-    (resCommGrpContinuousGSetEquivalenceSquare φ)
+    (eqToIso (CategoryTheory.ContinuousGAddCommGrp.resIsFinite_comp_ι φ))
+    (CategoryTheory.resCommGrpContinuousGSetEquivalenceSquare φ)
 
 omit [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u₁ v₁}]
   [∀ U : D, HasWeakSheafify (K.over U) AddCommGrpCat.{max u₁ v₁}] in
@@ -383,27 +383,27 @@ public def abDictSheafPullbackSquare
       (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).FullSubcategory)
     (hPab : Pab ⋙ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι ≅
       (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι ⋙ pab)
-    (hint : Sites.AbelianSheaf.internalSheaf J ⋙ pt.mapCommGrp ≅
-      pab ⋙ Sites.AbelianSheaf.internalSheaf K) :
+    (hint : AbelianSheaf.internalSheaf J ⋙ pt.mapCommGrp ≅
+      pab ⋙ AbelianSheaf.internalSheaf K) :
     letI : PreservesFiniteProducts Pfin := preservesFiniteProducts_of_comp_ι J K pt Pfin hPfin
     letI : Pfin.Braided := .ofChosenFiniteProducts _
     Pab ⋙ (abDictSheaf K).functor ≅ (abDictSheaf J).functor ⋙ Pfin.mapCommGrp := by
   letI : PreservesFiniteProducts Pfin := preservesFiniteProducts_of_comp_ι J K pt Pfin hPfin
   letI : Pfin.Braided := .ofChosenFiniteProducts _
-  have γ' : Pfin.mapCommGrp ⋙ (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K).commGrpι ≅
-      (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J).commGrpι ⋙
+  have γ' : Pfin.mapCommGrp ⋙ (CategoryTheory.ObjectProperty.commGrpι (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K)) ≅
+      (CategoryTheory.ObjectProperty.commGrpι (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J)) ⋙
         pullbackCommGrpProp J K pt hpt :=
     Functor.fullyFaithfulCancelRight
-      (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K).commGrpProp.ι
-      (Functor.mapCommGrpSquare hPfin)
+      (CategoryTheory.ObjectProperty.commGrpProp (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K)).ι
+      (CategoryTheory.Functor.mapCommGrpSquare hPfin)
   exact (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
       (abDictSheafToCommGrpPropSquare J K pt pab hpt Pab hPab hint).symm _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (abDictSheafToCommGrpProp J).functor
-      (Equivalence.conjugateSquare
-        (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J).commGrpEquivalence
-        (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K).commGrpEquivalence γ'.symm).symm ≪≫
+      (CategoryTheory.Equivalence.conjugateSquare
+        (CategoryTheory.ObjectProperty.commGrpEquivalence (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} J))
+        (CategoryTheory.ObjectProperty.commGrpEquivalence (isFiniteLocallyConstantSetSheaf.{v₁, u₁, u₁} K)) γ'.symm).symm ≪≫
     (Functor.associator _ _ _).symm
 
 /-- **The square of `CategoryTheory.ObjectProperty.commGrpEquivalence` for restriction.** Both
@@ -412,22 +412,22 @@ finite continuous sets with restriction on all of them, after the fully faithful
 commutative group objects with finite underlying set. -/
 public def resCommGrpιSquare :
     (AlgebraicGeometry.ContinuousGSet.resIsFinite φ).mapCommGrp ⋙
-        (AlgebraicGeometry.ContinuousGSet.isFinite GY).commGrpι ≅
-      (AlgebraicGeometry.ContinuousGSet.isFinite GX).commGrpι ⋙ resCommGrpProp φ :=
+        (CategoryTheory.ObjectProperty.commGrpι (AlgebraicGeometry.ContinuousGSet.isFinite GY)) ≅
+      (CategoryTheory.ObjectProperty.commGrpι (AlgebraicGeometry.ContinuousGSet.isFinite GX)) ⋙ resCommGrpProp φ :=
   Functor.fullyFaithfulCancelRight
-    (AlgebraicGeometry.ContinuousGSet.isFinite GY).commGrpProp.ι
-    (Functor.mapCommGrpSquare
+    (CategoryTheory.ObjectProperty.commGrpProp (AlgebraicGeometry.ContinuousGSet.isFinite GY)).ι
+    (CategoryTheory.Functor.mapCommGrpSquare
       (eqToIso (AlgebraicGeometry.ContinuousGSet.resIsFinite_comp_ι φ)))
 
 /-- **The action-side dictionary commutes with the two restrictions.** -/
 public def abDictActionResSquare :
     (AlgebraicGeometry.ContinuousGSet.resIsFinite φ).mapCommGrp ⋙
         (abDictAction GY).functor ≅
-      (abDictAction GX).functor ⋙ ContinuousGAddCommGrp.resIsFinite φ :=
+      (abDictAction GX).functor ⋙ CategoryTheory.ContinuousGAddCommGrp.resIsFinite φ :=
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (resCommGrpιSquare φ) _ ≪≫
     Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft (AlgebraicGeometry.ContinuousGSet.isFinite GX).commGrpι
+    Functor.isoWhiskerLeft (CategoryTheory.ObjectProperty.commGrpι (AlgebraicGeometry.ContinuousGSet.isFinite GX))
       (abDictActionFromCommGrpPropSquare φ) ≪≫
     (Functor.associator _ _ _).symm
 
@@ -448,17 +448,17 @@ public def finiteLocallyConstantAbelianPullbackSquare
       (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).FullSubcategory)
     (hPab : Pab ⋙ (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} K).ι ≅
       (isFiniteLocallyConstantAbelianSheaf.{v₁, u₁, u₁} J).ι ⋙ pab)
-    (hint : Sites.AbelianSheaf.internalSheaf J ⋙ pt.mapCommGrp ≅
-      pab ⋙ Sites.AbelianSheaf.internalSheaf K)
+    (hint : AbelianSheaf.internalSheaf J ⋙ pt.mapCommGrp ≅
+      pab ⋙ AbelianSheaf.internalSheaf K)
     (α : eX.functor ⋙ AlgebraicGeometry.ContinuousGSet.resIsFinite φ ≅ Pfin ⋙ eY.functor) :
     (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J GX eX).functor ⋙
-        ContinuousGAddCommGrp.resIsFinite φ ≅
+        CategoryTheory.ContinuousGAddCommGrp.resIsFinite φ ≅
       Pab ⋙ (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence K GY eY).functor := by
   letI : PreservesFiniteProducts Pfin := preservesFiniteProducts_of_comp_ι J K pt Pfin hPfin
   letI : Pfin.Braided := .ofChosenFiniteProducts _
   letI : eX.functor.Braided := .ofChosenFiniteProducts _
   letI : eY.functor.Braided := .ofChosenFiniteProducts _
-  exact commGrpTransportSquare (abDictSheaf J) (abDictSheaf K) (abDictAction GX)
+  exact CategoryTheory.commGrpTransportSquare (abDictSheaf J) (abDictSheaf K) (abDictAction GX)
     (abDictAction GY)
     (abDictSheafPullbackSquare J K pt pab hpt Pfin hPfin Pab hPab hint)
     (abDictActionResSquare φ) α

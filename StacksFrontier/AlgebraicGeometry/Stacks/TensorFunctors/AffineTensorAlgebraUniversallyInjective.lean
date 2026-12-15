@@ -30,18 +30,20 @@ coherent modules (Stacks 0GRF,
 * [Stacks Project, Tag 0GRF](https://stacks.math.columbia.edu/tag/0GRF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.monoidalCategoryQuasicoherentModules
   AlgebraicStacks.quasicoherentSymmetricCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 0GRL.**  Let `𝒳` be a Noetherian algebraic stack with affine diagonal, `R` a ring and
@@ -58,8 +60,8 @@ Stacks 0GRF (`AlgebraicGeometry.Stack.AlgebraicStacks.isFiltered_coherentSubobje
 in the form `AlgebraicGeometry.Stack.ind_coherentQuasicoherent`) as its input. -/
 @[stacks 0GRL]
 theorem universallyInjective_affineTensorAlgebra
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (h𝒳 : IsNoetherianStack.{u, w, w'} B S hS 𝒳) (hUaff : IsAffineOver B S hS U)
     {R : Type u} [CommRing R]
@@ -75,3 +77,4 @@ theorem universallyInjective_affineTensorAlgebra
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

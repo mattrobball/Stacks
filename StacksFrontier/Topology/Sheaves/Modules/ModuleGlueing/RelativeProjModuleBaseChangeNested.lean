@@ -113,7 +113,7 @@ two spellings are the same term. -/
 public theorem pullbackIsoOfRestrictIso_comp_moduleMap {t : Situation.{u}}
     (𝒬 : SheafOfModules.LeftGradedModule.{u, u, u} t.algebra)
     [∀ n : ℤ, (𝒬.piece n).IsQuasicoherent] {W W' : t.base.affineOpens} (h : W ≤ W') :
-    (Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (moduleSheafChartIso 𝒬 W')
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart t W') (moduleSheafChartIso 𝒬 W')
           (projInclusionMap t W.val W'.val h W.property W'.property)
           (relativeProjChart_transition t h).symm).hom
         ≫ moduleMap (gradedSectionRestriction t W.val W'.val h)
@@ -121,11 +121,11 @@ public theorem pullbackIsoOfRestrictIso_comp_moduleMap {t : Situation.{u}}
             (sectionModuleRestrictₛₗ 𝒬 h) (sectionModuleRestrictₛₗ_mem_grading 𝒬 h)
       = (((Scheme.Modules.restrictFunctorIsoPullback (relativeProjChart t W)).app
             (moduleSheaf 𝒬)).symm ≪≫ moduleSheafChartIso 𝒬 W).hom :=
-  ((eq_whisker (Scheme.Modules.pullbackIsoOfRestrictIso_hom (relativeProjChart t W')
+  ((eq_whisker (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso_hom (relativeProjChart t W')
         (moduleSheafChartIso 𝒬 W') (projInclusionMap t W.val W'.val h W.property W'.property)
         (relativeProjChart_transition t h).symm) _).trans
       (((Category.assoc _ _ _).trans (whisker_eq _ (Category.assoc _ _ _))).trans
-        (eq_whisker (Scheme.Modules.pullbackCongr_symm_hom_app
+        (eq_whisker (AlgebraicGeometry.Scheme.Modules.pullbackCongr_symm_hom_app
           (relativeProjChart_transition t h) (moduleSheaf 𝒬)) _))).trans
     (pullbackCongr_inv_comp_moduleMap 𝒬 h)
 
@@ -139,7 +139,7 @@ public theorem moduleSheafPullbackChartIso_eq {T : Scheme.{u}} (W : s.base.affin
     (b : T ⟶ AlgebraicGeometry.Proj (s.sectionRingGrading W.val)) {hm : T ⟶ relativeProj s}
     (hfac : hm = b ≫ relativeProjChart s W) :
     moduleSheafPullbackChartIso ℳ W b hfac
-      = Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
+      = AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (relativeProjChart s W)
           (moduleSheafChartIso ℳ W) b hfac :=
   rfl
 

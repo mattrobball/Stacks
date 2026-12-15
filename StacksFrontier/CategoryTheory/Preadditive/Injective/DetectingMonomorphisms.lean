@@ -55,6 +55,7 @@ be abelian; the adjunction transfer needs no additivity at all.
 * [Stacks Project, Tag 079G](https://stacks.math.columbia.edu/tag/079G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -111,6 +112,7 @@ theorem exists_monomorphisms_injective_iff (C : Type u) [Category.{v} C] [Abelia
   exact h t f
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {D : Type u'} [Category.{v'} D]
 
@@ -140,3 +142,4 @@ end Adjunction
 end CategoryTheory
 
 end
+end Stacks

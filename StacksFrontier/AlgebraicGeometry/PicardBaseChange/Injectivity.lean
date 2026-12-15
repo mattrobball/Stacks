@@ -145,7 +145,7 @@ theorem isUnit_linearEquiv_one {R : Type u} [CommRing R] (g : R ≃ₗ[R] R) : I
   exact IsUnit.of_mul_eq_one _ h
 
 variable {X : Scheme.{u}} (L : X.Modules)
-  [hL : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+  [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
 
 /-- The multiplication of a global section of `L` against a global section of `L^{⊗ -1}` is
 linear in the second argument. -/
@@ -163,7 +163,7 @@ isomorphism; this is the step by which [Stacks, Tag 0CDY] passes from a unit of
 theorem isTrivial_of_isUnit_globalSectionsMulNegOne (s : Γ(L, ⊤))
     (t : Γ(tensorPowerModule L (-1), ⊤))
     (hst : IsUnit (globalSectionsMulNegOne L s t)) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property L := by
+    SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property L := by
   have : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hL
   obtain ⟨u, hu⟩ := hst
@@ -189,12 +189,12 @@ theorem isTrivial_of_isTrivial_pullback_of_semilocal
     {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) (hφ : φ.FaithfullyFlat)
     (f : X ⟶ Spec (.of A)) [CompactSpace X] [QuasiSeparatedSpace X]
     [Finite (MaximalSpectrum Γ(X, ⊤))]
-    (hLtriv : _root_.AlgebraicGeometry.SheafOfModules.IsTrivial
+    (hLtriv : SheafOfModules.IsTrivial
       (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf
       (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).ringCatSheaf.property
       ((Scheme.Modules.pullback
         (Limits.pullback.fst f (Spec.map (CommRingCat.ofHom φ)))).obj L)) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property L := by
+    SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property L := by
   obtain ⟨e, he⟩ :=
     exists_mulEquiv_globalSections_of_faithfullyFlat_trivialization φ hφ f L hLtriv
   have hinvM : Module.Invertible Γ(X, ⊤) Γ(L, ⊤) :=
@@ -233,7 +233,7 @@ theorem injective_picardPullback_of_faithfullyFlat
         M.obj M.property = a :=
     ⟨Stacks.Picard.picardRepresentative X.toRingedSpace a,
       Stacks.Picard.classOf_picardRepresentative X.toRingedSpace a⟩
-  have hinvAG : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
+  have hinvAG : SheafOfModules.IsInvertible X.presheaf
       X.ringCatSheaf.property M.obj :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ M.property
   have hzero : ∀ Y : Scheme.{u}, (0 : Stacks.Picard.ofScheme Y) =
@@ -241,7 +241,7 @@ theorem injective_picardPullback_of_faithfullyFlat
         (Stacks.RingedSpace.structureIsSheaf Y.toRingedSpace)
         (_root_.SheafOfModules.unit _)
         (Stacks.SheafOfModules.isInvertible_unit _ _) := fun _ => rfl
-  have hpull : _root_.AlgebraicGeometry.SheafOfModules.IsTrivial
+  have hpull : SheafOfModules.IsTrivial
       (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).presheaf
       (Limits.pullback f (Spec.map (CommRingCat.ofHom φ))).ringCatSheaf.property
       ((Scheme.Modules.pullback

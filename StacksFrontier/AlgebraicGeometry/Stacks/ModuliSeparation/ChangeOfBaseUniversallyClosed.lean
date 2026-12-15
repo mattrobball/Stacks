@@ -6,15 +6,17 @@ public import StacksFrontier.AlgebraicGeometry.Stacks.ChangeOfBaseTwoFibreProduc
 public import StacksFrontier.AlgebraicGeometry.Stacks.ProperAlgebraicStack
 public import StacksFrontier.AlgebraicGeometry.Stacks.UniversalHomeomorphismAlgebraicStack
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- The 1-morphism of Construction A that the hom-bijection of **Stacks 04X5** assigns to a
@@ -107,3 +109,4 @@ theorem universallyClosed_constructionAHom {𝒳 𝒴 : AlgebraicStacks.{u, w} B
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

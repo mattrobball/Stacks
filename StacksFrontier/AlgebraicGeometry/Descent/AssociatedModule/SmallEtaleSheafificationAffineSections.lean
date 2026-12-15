@@ -44,15 +44,17 @@ preimages, which are compatible by injectivity.
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A covering sieve of an affine object of the small étale site restricts to a covering sieve
 of the small affine étale site. -/
@@ -319,3 +321,4 @@ theorem exists_sheafOfModules_sections_iso {t : SmallEtale B S hS} (ht : IsTermi
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

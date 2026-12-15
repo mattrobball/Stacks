@@ -120,9 +120,9 @@ theorem comp_eq_comp_id (pX : X ⟶ S) (f : Y ⟶ X) : f ≫ pX = (f ≫ pX) ≫
 /-- **`∧ⁿ(df)`**, the canonical map `f^*Ω^n_{X/S} ⟶ Ω^n_{Y/S}` on relative differential
 `n`-forms of a morphism `f : Y ⟶ X` over `pX : X ⟶ S`. -/
 abbrev topFormsMap (pX : X ⟶ S) (f : Y ⟶ X) (n : ℕ) :
-    (Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)) ⟶
-      Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ) :=
-  Scheme.Hom.relativeDifferentialFormsMap f pX (f ≫ pX) (𝟙 S) (comp_eq_comp_id pX f) (n : ℤ)
+    (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ) :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f pX (f ≫ pX) (𝟙 S) (comp_eq_comp_id pX f) (n : ℤ)
 
 /-! ### Trivializations out of a comparison with a top exterior power -/
 
@@ -155,7 +155,7 @@ sections**, as a linear equivalence: the existence half of [Stacks, Tag 01UT]. -
 def kaehlerSectionsEquiv (q : X ⟶ S) {W : S.Opens} (hW : IsAffineOpen W) {O : X.Opens}
     (hO : IsAffineOpen O) (hOW : O ≤ q ⁻¹ᵁ W) :
     letI := Stacks.Smooth.algebraAppLE q hOW
-    Ω[Γ(X, O)⁄Γ(S, W)] ≃ₗ[Γ(X, O)] Γ(Scheme.Hom.relativeDifferentials q, O) :=
+    Ω[Γ(X, O)⁄Γ(S, W)] ≃ₗ[Γ(X, O)] Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials q, O) :=
   letI := Stacks.Smooth.algebraAppLE q hOW
   haveI := Stacks.AlgebraicGeometry.AffineDifferentialsIso.isIso_kaehlerToSections q hO hOW hW
   LinearEquiv.ofBijective
@@ -175,11 +175,11 @@ theorem kaehlerSectionsEquiv_apply (q : X ⟶ S) {W : S.Opens} (hW : IsAffineOpe
 of the isomorphism, so the equality is destructured rather than rewritten. -/
 theorem nonempty_invertibleSheafIso_of_eq {Z : Scheme.{u}} (L : Z.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property L]
-    (s : L.sections) (hs : IsRegularSection Z.sheaf.obj Z.ringCatSheaf.property s)
-    {E : Z.IdealSheafData} (hE : zeroScheme Z L (s.eval (op ⊤)) = E) :
+    (s : L.sections) (hs : AlgebraicGeometry.IsRegularSection Z.sheaf.obj Z.ringCatSheaf.property s)
+    {E : Z.IdealSheafData} (hE : AlgebraicGeometry.zeroScheme Z L (s.eval (op ⊤)) = E) :
     Nonempty (Stacks.Divisors.invertibleSheaf' E ≅ L) := by
   cases hE
-  obtain ⟨i, -⟩ := (existsUnique_invertibleSheafIso_zeroScheme Z L s hs).exists
+  obtain ⟨i, -⟩ := (AlgebraicGeometry.existsUnique_invertibleSheafIso_zeroScheme Z L s hs).exists
   exact ⟨i⟩
 
 section Main
@@ -243,9 +243,9 @@ theorem exists_pullbackDifferentialsSectionsEquiv {W : S.Opens} (hW : IsAffineOp
     letI := Stacks.Smooth.algebraAppLE (f ≫ pX) hVW
     letI := isScalarTower_appLE pX f hUW hVU hVW
     ∃ Teq : Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄Γ(S, W)] ≃ₗ[Γ(Y, V)]
-        Γ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pX), V),
-      (Scheme.Modules.sectionsLinearMap
-          (Scheme.Hom.relativeDifferentialsMap f pX (f ≫ pX) (𝟙 S) (comp_eq_comp_id pX f))
+        Γ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX), V),
+      (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f pX (f ≫ pX) (𝟙 S) (comp_eq_comp_id pX f))
           V).comp Teq.toLinearMap =
         (kaehlerSectionsEquiv (f ≫ pX) hW hV hVW).toLinearMap.comp
           (KaehlerDifferential.mapBaseChange Γ(S, W) Γ(X, U) Γ(Y, V)) := by
@@ -253,25 +253,25 @@ theorem exists_pullbackDifferentialsSectionsEquiv {W : S.Opens} (hW : IsAffineOp
   let := Stacks.Smooth.algebraAppLE f hVU
   let := Stacks.Smooth.algebraAppLE (f ≫ pX) hVW
   let := isScalarTower_appLE pX f hUW hVU hVW
-  have : (Scheme.Hom.relativeDifferentials pX).IsQuasicoherent :=
-    Scheme.Hom.isQuasicoherent_relativeDifferentials pX
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials pX
   let : Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj
-      (Scheme.Hom.relativeDifferentials pX), V) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX), V) :=
     Module.compHom _ (algebraMap Γ(X, U) Γ(Y, V))
   have : IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj
-      (Scheme.Hom.relativeDifferentials pX), V) :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX), V) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  let ρ : Γ(Scheme.Hom.relativeDifferentials pX, U) →ₗ[Γ(X, U)]
-      Γ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pX), V) :=
-    { toFun := pullbackSectionHom f (Scheme.Hom.relativeDifferentials pX) U V hVU
+  let ρ : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX, U) →ₗ[Γ(X, U)]
+      Γ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX), V) :=
+    { toFun := AlgebraicGeometry.pullbackSectionHom f (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX) U V hVU
       map_add' := fun a b => map_add _ a b
       map_smul' := fun r a =>
-        pullbackSectionHom_smul f (Scheme.Hom.relativeDifferentials pX) U V hVU r a }
+        AlgebraicGeometry.pullbackSectionHom_smul f (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX) U V hVU r a }
   have hbc : IsBaseChange Γ(Y, V) ρ :=
     AlgebraicGeometry.ModuleCat.isBaseChange_of_extendScalarsIso (f.appLE U V hVU).hom rfl
-      (affinePullbackSectionsBaseChangeIso f (Scheme.Hom.relativeDifferentials pX) hU hV hVU)
-      ρ fun m => affinePullbackSectionsBaseChangeIso_one_tmul f
-        (Scheme.Hom.relativeDifferentials pX) hU hV hVU m
+      (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX) hU hV hVU)
+      ρ fun m => AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul f
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX) hU hV hVU m
   refine ⟨(TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl Γ(Y, V) Γ(Y, V))
     (kaehlerSectionsEquiv pX hW hU hUW)).trans hbc.equiv, LinearMap.ext fun t => ?_⟩
   open Stacks.AlgebraicGeometry.AffineDifferentials in
@@ -300,19 +300,19 @@ theorem exists_trivialization_of_chart {W : S.Opens} {U : X.Opens} {V : Y.Opens}
     letI := Stacks.Smooth.algebraAppLE (f ≫ pX) hVW
     letI := isScalarTower_appLE pX f hUW hVU hVW
     ∀ (Teq : Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄Γ(S, W)] ≃ₗ[Γ(Y, V)]
-        Γ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentials pX), V))
-      (kV : Ω[Γ(Y, V)⁄Γ(S, W)] ≃ₗ[Γ(Y, V)] Γ(Scheme.Hom.relativeDifferentials (f ≫ pX), V)),
-      (Scheme.Modules.sectionsLinearMap
-          (Scheme.Hom.relativeDifferentialsMap f pX (f ≫ pX) (𝟙 S) (comp_eq_comp_id pX f))
+        Γ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials pX), V))
+      (kV : Ω[Γ(Y, V)⁄Γ(S, W)] ≃ₗ[Γ(Y, V)] Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials (f ≫ pX), V)),
+      (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f pX (f ≫ pX) (𝟙 S) (comp_eq_comp_id pX f))
           V).comp Teq.toLinearMap =
         kV.toLinearMap.comp (KaehlerDifferential.mapBaseChange Γ(S, W) Γ(X, U) Γ(Y, V)) →
       ∀ (bA : Module.Basis (Fin n) Γ(X, U) Ω[Γ(X, U)⁄Γ(S, W)])
         (bB : Module.Basis (Fin n) Γ(Y, V) Ω[Γ(Y, V)⁄Γ(S, W)]),
       ∃ (eN : Γ((Scheme.Modules.pullback f).obj
-            (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V) ≃ₗ[Γ(Y, V)] Γ(Y, V))
-        (eG : Γ(Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ), V) ≃ₗ[Γ(Y, V)] Γ(Y, V))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V) ≃ₗ[Γ(Y, V)] Γ(Y, V))
+        (eG : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ), V) ≃ₗ[Γ(Y, V)] Γ(Y, V))
         (ν : Γ((Scheme.Modules.pullback f).obj
-          (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V)),
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V)),
         eN ν = 1 ∧
           eG (Scheme.Modules.Hom.app (topFormsMap pX f n) V ν) =
             (LinearMap.toMatrix (bA.baseChange Γ(Y, V)) bB
@@ -325,7 +325,7 @@ theorem exists_trivialization_of_chart {W : S.Opens} {U : X.Opens} {V : Y.Opens}
   let bN := (bA.baseChange Γ(Y, V)).map Teq
   let bG := bB.map kV
   let cN := formsPullbackAffineOpenΓIso f pX hV n
-  let cG := affineOpenExteriorPowerΓIso (Scheme.Hom.relativeDifferentials (f ≫ pX)) hV
+  let cG := affineOpenExteriorPowerΓIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (f ≫ pX)) hV
     (isExteriorAlgebra_relativeDifferentialFormsAlgebra (f ≫ pX)) n
   have hω : exteriorPower.map n Teq.toLinearMap
       (exteriorPower.ιMulti Γ(Y, V) n (bA.baseChange Γ(Y, V))) =
@@ -357,11 +357,11 @@ theorem exists_chart_trivialization_topFormsMap (y : Y) (T : Y.Opens) (hyT : y �
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
     ∃ (V : Y.affineOpens)
       (eN : Γ((Scheme.Modules.pullback f).obj
-          (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V.val) ≃ₗ[Γ(Y, V.val)] Γ(Y, V.val))
-      (eG : Γ(Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ), V.val) ≃ₗ[Γ(Y, V.val)]
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V.val) ≃ₗ[Γ(Y, V.val)] Γ(Y, V.val))
+      (eG : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ), V.val) ≃ₗ[Γ(Y, V.val)]
         Γ(Y, V.val))
       (ν : Γ((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V.val)) (d : Γ(Y, V.val)),
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), V.val)) (d : Γ(Y, V.val)),
       y ∈ V.val ∧ V.val ≤ T ∧ eN ν = 1 ∧
         eG (Scheme.Modules.Hom.app (topFormsMap pX f n) V.val ν) = d ∧
         (kaehlerDifferent f).ideal V = Ideal.span {d} := by
@@ -395,41 +395,41 @@ theorem zeroScheme_eq_kaehlerDifferent_of_tensorFactorization (M : Y.Modules)
     (σ : M.sections)
     (e : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
         ((Y.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj (M)) ≅
-      Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj (M)) ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ))
     (he : ∀ (O : Y.Opens) (x : Γ((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
       Scheme.Modules.Hom.app e.hom O
           (toTensorSheafSection Y.toRingedSpace ((Scheme.Modules.pullback f).obj
-            (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
             (x ⊗ₜ[Y.presheaf.obj (op O)] σ.eval (op O))) =
         Scheme.Modules.Hom.app (topFormsMap pX f n) O x) :
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
-    zeroScheme Y M (σ.eval (op ⊤)) = kaehlerDifferent f := by
+    AlgebraicGeometry.zeroScheme Y M (σ.eval (op ⊤)) = kaehlerDifferent f := by
   classical
   let : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
   have hN : AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property ((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) :=
     isInvertible_pullback_relativeDifferentialForms pX f n
   have hM : AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property M := ‹_›
   choose UN hyUN gN using
-    exists_affineOpens_generator (X := Y) ((Scheme.Modules.pullback f).obj
-      (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))
-  choose UM hyUM gM using exists_affineOpens_generator (X := Y) M
+    AlgebraicGeometry.exists_affineOpens_generator (X := Y) ((Scheme.Modules.pullback f).obj
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))
+  choose UM hyUM gM using AlgebraicGeometry.exists_affineOpens_generator (X := Y) M
   choose V eN eG ν d hyV hVT hν hd hspan using fun y : Y =>
     exists_chart_trivialization_topFormsMap pX f n y ((UN y).val ⊓ (UM y).val) ⟨hyUN y, hyUM y⟩
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top V
     (le_antisymm le_top fun y _ => TopologicalSpace.Opens.mem_iSup.2 ⟨y, hyV y⟩) fun y => ?_
   -- the two generators, restricted to the chart
   let gNy : GeneratorSections Y.toRingedSpace ((Scheme.Modules.pullback f).obj
-      (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) (V y).val :=
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) (V y).val :=
     Stacks.SheafOfModules.generatorRestrict _ (fun z hz => ((hVT y) hz).1) (gN y).some
   let gMy : GeneratorSections Y.toRingedSpace M (V y).val :=
     Stacks.SheafOfModules.generatorRestrict _ (fun z hz => ((hVT y) hz).2) (gM y).some
   let gNv : Γ((Scheme.Modules.pullback f).obj
-    (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), (V y).val) := gNy.val
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), (V y).val) := gNy.val
   let gMv : Γ(M, (V y).val) := gMy.val
   have hbij : ∀ (L : Y.Modules) (g : GeneratorSections Y.toRingedSpace L (V y).val)
       (v : Γ(L, (V y).val)), v = g.val → Function.Bijective (fun r : Γ(Y, (V y).val) => r • v) := by
@@ -451,12 +451,12 @@ theorem zeroScheme_eq_kaehlerDifferent_of_tensorFactorization (M : Y.Modules)
   -- section of the tensor product is then the one the rest of this proof spells
   let T : Y.Modules := ((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj ((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj M
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))).obj M
   let gTv : Γ(T, (V y).val) := toTensorSheafSection Y.toRingedSpace
-    ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
+    ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
     (op (V y).val) (gNv ⊗ₜ[Y.presheaf.obj (op (V y).val)] gMv)
   let gTa : Γ(T, (V y).val) := toTensorSheafSection Y.toRingedSpace
-    ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
+    ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
     (op (V y).val) (gNv ⊗ₜ[Y.presheaf.obj (op (V y).val)] (a • gMv))
   -- the pure tensor of the two generators trivializes the tensor product over the chart
   have hbijT : Function.Bijective (fun r : Γ(Y, (V y).val) => r • gTv) :=
@@ -464,14 +464,14 @@ theorem zeroScheme_eq_kaehlerDifferent_of_tensorFactorization (M : Y.Modules)
       (V y).val gNy gMy
   -- the two bilinearity steps, stated at this file's spelling of the base ring
   have hleft : toTensorSheafSection Y.toRingedSpace ((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op (V y).val)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op (V y).val)
         ((b • gNv) ⊗ₜ[Y.presheaf.obj (op (V y).val)] (a • gMv)) = b • gTa :=
     Stacks.Cohomology.Generators.toTensorSheafSection_smul_left Y.toRingedSpace
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
       (V y).val b gNv (a • gMv)
   have hright : gTa = a • gTv :=
     Stacks.Cohomology.Generators.toTensorSheafSection_smul_right Y.toRingedSpace
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M
       (V y).val a gNv gMv
   -- so the image under `e` of the pure tensor is a trivializing section of `Ω^n_{Y/S}`
   have hsm : ∀ r : Γ(Y, (V y).val), Scheme.Modules.Hom.app e.hom (V y).val (r • gTv) =
@@ -490,8 +490,8 @@ theorem zeroScheme_eq_kaehlerDifferent_of_tensorFactorization (M : Y.Modules)
     rw [← hd y, ← hb, ← he (V y).val (b • gNv), ← ha, hleft, hright, smul_smul, hsm, map_smul,
       smul_eq_mul]
     ring
-  rw [zeroScheme_ideal_eq_span_singleton_of_bijective_smul Y M (σ.eval (op ⊤)) (V y) gMv
-      (hbij _ gMy gMv rfl) a ((Scheme.Modules.map_eval_top M σ (V y).val).trans ha.symm),
+  rw [AlgebraicGeometry.zeroScheme_ideal_eq_span_singleton_of_bijective_smul Y M (σ.eval (op ⊤)) (V y) gMv
+      (hbij _ gMy gMv rfl) a ((AlgebraicGeometry.Scheme.Modules.map_eval_top M σ (V y).val).trans ha.symm),
     hspan y, hkey, Ideal.span_singleton_mul_left_unit (hbunit.mul hunit)]
 
 /-! ### The bundle identity -/
@@ -522,30 +522,30 @@ theorem nonempty_tensorIso_invertibleSheaf_kaehlerDifferent_of_tensorFactorizati
     (σ : M.sections)
     (e : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
         ((Y.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj (M)) ≅
-      Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj (M)) ≅
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ))
     (he : ∀ (O : Y.Opens) (x : Γ((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)), O)),
       Scheme.Modules.Hom.app e.hom O
           (toTensorSheafSection Y.toRingedSpace ((Scheme.Modules.pullback f).obj
-            (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) M (op O)
             (x ⊗ₜ[Y.presheaf.obj (op O)] σ.eval (op O))) =
         Scheme.Modules.Hom.app (topFormsMap pX f n) O x)
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
         ((Y.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj
           ((Stacks.Divisors.invertibleSheaf' (kaehlerDifferent f)))) ≅
-      Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) := by
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) := by
   let : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
   have hzs := zeroScheme_eq_kaehlerDifferent_of_tensorFactorization pX f n M σ e he
   have : Stacks.Divisors.IsEffectiveCartierDivisor (kaehlerDifferent f) :=
     isEffectiveCartierDivisor_kaehlerDifferent_of_etaleAt pX f n hét
-  have : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme Y M (σ.eval (op ⊤))) :=
+  have : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme Y M (σ.eval (op ⊤))) :=
     Stacks.Divisors.isEffectiveCartierDivisor_of_eq hzs
   obtain ⟨i⟩ := nonempty_invertibleSheafIso_of_eq M σ
-    ((isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection Y M σ).1 ‹_›) hzs
+    ((AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection Y M σ).1 ‹_›) hzs
   exact ⟨Stacks.SheafOfModules.TensorStalkRingedSpace.tensorSheafMapIso
     (X := Y.toRingedSpace) (Iso.refl _) i ≪≫ e⟩
 
@@ -570,26 +570,26 @@ associated points of `Y` then `f^*Ω^n_{X/S} ⊗_{𝒪_Y} 𝒪_Y(R) = Ω^n_{Y/S}
 different equals the different of Tag 0BW4 by Tag 0BWG; the statement for the different itself
 is `nonempty_tensorIso_invertibleSheaf_differentIdealSheaf_of_etaleAt`"]
 theorem nonempty_tensorIso_invertibleSheaf_kaehlerDifferent_of_etaleAt
-    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, EtaleAt f y) :
+    (hét : ∀ y ∈ Stacks.Divisors.schemeAssociatedPoints Y, AlgebraicGeometry.EtaleAt f y) :
     letI : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Y.toRingedSpace)).presheaf,
         ((Y.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback f).obj
-        (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))))).obj
           ((Stacks.Divisors.invertibleSheaf' (kaehlerDifferent f)))) ≅
-      Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) := by
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) := by
   let : LocallyOfFiniteType f := locallyOfFiniteType_of_smoothOfRelativeDimension pX f n
   have hN : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (_root_.structureSheafRing Y.toRingedSpace).property
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) :=
+      (structureSheafRing Y.toRingedSpace).property
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ))) :=
     isInvertible_pullback_relativeDifferentialForms pX f n
   have hL : Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (_root_.structureSheafRing Y.toRingedSpace).property
-      (Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) :=
+      (structureSheafRing Y.toRingedSpace).property
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) :=
     isInvertible_relativeDifferentialForms (f ≫ pX) n
   obtain ⟨M, σ, e, hM, he⟩ :=
     Stacks.SheafOfModules.TensorFactorization.exists_tensorFactorization Y.toRingedSpace
-      ((Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))
-      (Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) (topFormsMap pX f n)
+      ((Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms pX (n : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (f ≫ pX) (n : ℤ)) (topFormsMap pX f n)
   have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M := hM
   exact nonempty_tensorIso_invertibleSheaf_kaehlerDifferent_of_tensorFactorization pX f n M σ e
     (fun O x => he (op O) x) hét

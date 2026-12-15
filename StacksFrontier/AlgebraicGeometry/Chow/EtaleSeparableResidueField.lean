@@ -65,7 +65,7 @@ theorem hasSeparableResidueField_of_smoothOfRelativeDimension_zero (k : Type u) 
     (p.residueFieldMap x).hom.toAlgebra
   have hsep : Algebra.IsSeparable ((Spec (.of k)).residueField (p.base x)) (X.residueField x) :=
     inferInstance
-  exact (isSeparable_residueField_base_iff k p x).mp hsep
+  exact (AlgebraicGeometry.isSeparable_residueField_base_iff k p x).mp hsep
 
 end Stacks.Chow
 

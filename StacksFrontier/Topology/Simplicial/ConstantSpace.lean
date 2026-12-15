@@ -423,7 +423,7 @@ noncomputable def constantLowerShriek_isoKanExtension (X : TopCat.{u}) :
     simpa [F, constantSpace] using
       (levelFunctor_isCocontinuous_mk (constantSpace X) 0)
   exact (inverseImageIsoComponent (constantSpace X) 0).symm ≪≫
-    F.sheafPullbackCocontinuousIsoLan (Type u) J K (constantSiteLevelAdjunction X)
+    (CategoryTheory.Functor.sheafPullbackCocontinuousIsoLan (u := F) (Type u) J K (constantSiteLevelAdjunction X))
 
 end ConstantSpace
 

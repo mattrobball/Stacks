@@ -53,12 +53,14 @@ pointwise, so the matrix is unitriangular for the order by `∑ᵢ α(i)`.
 
 @[expose] public section
 
-open CategoryTheory Limits Opposite Simplicial
-open scoped SimplexCategory.Truncated CategoryTheory.SimplicialObject.Truncated
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite Simplicial
+open scoped SimplexCategory.Truncated _root_.CategoryTheory.SimplicialObject.Truncated
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject
 
 open CategoryTheory.SimplicialObject.EilenbergMacLane
 
@@ -639,21 +641,21 @@ attribute [local instance] hasPointwiseRightKanExtension_of_hasFiniteLimits
 
 /-- The unit `U ⟶ sk_k i_{k!}U` of the left Kan extension `i_{k!}U`. -/
 noncomputable abbrev skUnit (U : SimplicialObject.Truncated 𝒜 k) :
-    U ⟶ (SimplexCategory.Truncated.inclusion k).op ⋙ (Truncated.sk k).obj U :=
+    U ⟶ (SimplexCategory.Truncated.inclusion k).op ⋙ (CategoryTheory.SimplicialObject.Truncated.sk k).obj U :=
   (SimplexCategory.Truncated.inclusion k).op.lanUnit.app U
 
 /-- The counit `sk_k cosk_k U ⟶ U` of the right Kan extension `cosk_k U`. -/
 noncomputable abbrev coskCounit (U : SimplicialObject.Truncated 𝒜 k) :
-    (SimplexCategory.Truncated.inclusion k).op ⋙ (Truncated.cosk k).obj U ⟶ U :=
+    (SimplexCategory.Truncated.inclusion k).op ⋙ (CategoryTheory.SimplicialObject.Truncated.cosk k).obj U ⟶ U :=
   (SimplexCategory.Truncated.inclusion k).op.ranCounit.app U
 
 instance (U : SimplicialObject.Truncated 𝒜 k) :
-    ((Truncated.sk k).obj U).IsLeftKanExtension (skUnit U) :=
+    ((CategoryTheory.SimplicialObject.Truncated.sk k).obj U).IsLeftKanExtension (skUnit U) :=
   (inferInstance : ((SimplexCategory.Truncated.inclusion k).op.lan.obj U).IsLeftKanExtension
     ((SimplexCategory.Truncated.inclusion k).op.lanUnit.app U))
 
 instance (U : SimplicialObject.Truncated 𝒜 k) :
-    ((Truncated.cosk k).obj U).IsRightKanExtension (coskCounit U) :=
+    ((CategoryTheory.SimplicialObject.Truncated.cosk k).obj U).IsRightKanExtension (coskCounit U) :=
   (inferInstance : ((SimplexCategory.Truncated.inclusion k).op.ran.obj U).IsRightKanExtension
     ((SimplexCategory.Truncated.inclusion k).op.ranCounit.app U))
 
@@ -665,8 +667,8 @@ morphism whose restriction to `Δ_{≤ k}`, composed with the unit `U ⟶ sk_k i
 counit `sk_k cosk_k U ⟶ U` (an isomorphism), is the identity of `U`. Equivalently it corresponds,
 under the adjunction `i_{k!} ⊣ sk_k`, to the inverse of the isomorphism `sk_k cosk_k U ⟶ U`. -/
 noncomputable def skToCosk (U : SimplicialObject.Truncated 𝒜 k) :
-    (Truncated.sk k).obj U ⟶ (Truncated.cosk k).obj U :=
-  ((Truncated.sk k).obj U).descOfIsLeftKanExtension (skUnit U) ((Truncated.cosk k).obj U)
+    (CategoryTheory.SimplicialObject.Truncated.sk k).obj U ⟶ (CategoryTheory.SimplicialObject.Truncated.cosk k).obj U :=
+  ((CategoryTheory.SimplicialObject.Truncated.sk k).obj U).descOfIsLeftKanExtension (skUnit U) ((CategoryTheory.SimplicialObject.Truncated.cosk k).obj U)
     (inv (coskCounit U))
 
 @[reassoc]
@@ -733,8 +735,8 @@ theorem exists_iso_sk_surjSum_cosk_injSum {U : SimplicialObject.Truncated 𝒜 k
         ∀ f : V _⦋k⦌ₖ ⟶ U _⦋k⦌ₖ, (∃ g : V ⟶ U, g.app (op ⦋k⦌ₖ) = f) ↔
           ∀ (m : SimplexCategory.Truncated k) (ψ : ⦋k⦌ₖ ⟶ m),
             ¬ Function.Injective ψ.hom.toOrderHom → V.map ψ.op ≫ f = 0)) ∧
-    ∃ (e₁ : (Truncated.sk k).obj U ≅ surjSum (U _⦋k⦌ₖ) k)
-      (e₂ : (Truncated.cosk k).obj U ≅ injSum (U _⦋k⦌ₖ) k),
+    ∃ (e₁ : (CategoryTheory.SimplicialObject.Truncated.sk k).obj U ≅ surjSum (U _⦋k⦌ₖ) k)
+      (e₂ : (CategoryTheory.SimplicialObject.Truncated.cosk k).obj U ≅ injSum (U _⦋k⦌ₖ) k),
       (∀ n : SimplexCategory, (e₁.inv ≫ skToCosk U ≫ e₂.hom).app (op n) =
         biproduct.matrix fun (α : {α : n ⟶ ⦋k⦌ // Function.Surjective α.toOrderHom})
           (β : {β : ⦋k⦌ ⟶ n // Function.Injective β.toOrderHom}) =>
@@ -743,10 +745,10 @@ theorem exists_iso_sk_surjSum_cosk_injSum {U : SimplicialObject.Truncated 𝒜 k
   refine ⟨app_top_injective_and_exists_iff hU, ?_⟩
   have := isLeftKanExtension_surjSum hU
   have := isRightKanExtension_injSum hU
-  let e₁ : (Truncated.sk k).obj U ≅ surjSum (U _⦋k⦌ₖ) k :=
-    Functor.leftKanExtensionUnique ((Truncated.sk k).obj U) (skUnit U) _ (surjUnit hU)
-  let e₂ : (Truncated.cosk k).obj U ≅ injSum (U _⦋k⦌ₖ) k :=
-    Functor.rightKanExtensionUnique ((Truncated.cosk k).obj U) (coskCounit U) _ (injCounit hU)
+  let e₁ : (CategoryTheory.SimplicialObject.Truncated.sk k).obj U ≅ surjSum (U _⦋k⦌ₖ) k :=
+    Functor.leftKanExtensionUnique ((CategoryTheory.SimplicialObject.Truncated.sk k).obj U) (skUnit U) _ (surjUnit hU)
+  let e₂ : (CategoryTheory.SimplicialObject.Truncated.cosk k).obj U ≅ injSum (U _⦋k⦌ₖ) k :=
+    Functor.rightKanExtensionUnique ((CategoryTheory.SimplicialObject.Truncated.cosk k).obj U) (coskCounit U) _ (injCounit hU)
   have h₁ : surjUnit hU ≫ Functor.whiskerLeft (SimplexCategory.Truncated.inclusion k).op e₁.inv =
       skUnit U := by
     simp [e₁]
@@ -781,3 +783,4 @@ theorem exists_iso_sk_surjSum_cosk_injSum {U : SimplicialObject.Truncated 𝒜 k
 end Comparison
 
 end CategoryTheory.SimplicialObject.Truncated
+end Stacks

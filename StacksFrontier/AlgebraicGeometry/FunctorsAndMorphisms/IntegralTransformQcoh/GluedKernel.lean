@@ -53,10 +53,11 @@ spelling of the same product.
 * [Stacks Project, Tag 0FZB](https://stacks.math.columbia.edu/tag/0FZB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -72,7 +73,7 @@ that `X` be affine removed; the proof is the same, since the affineness is used 
 def quasicoherentIntegralTransformSourceChangeIso' (R : Type u) [CommRing R]
     (X X' Y : Over (Spec (.of R))) [CompactSpace X.left] [QuasiSeparatedSpace X.left]
     [CompactSpace X'.left] [QuasiSeparatedSpace X'.left] (f : X' ⟶ X) [IsAffineHom f.left]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     quasicoherentPushforward f.left ⋙ quasicoherentIntegralTransform R X Y K ≅
       quasicoherentIntegralTransform R X' Y (sourceChangeKernel R X X' Y f K) :=
   ((SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).fullyFaithfulι.whiskeringRight
@@ -90,7 +91,7 @@ section ProductOpen
 variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
 
 /-- The open subscheme `pr_1^{-1}(U)` of `X ×_R Y` lying over an open `U` of `X`. -/
-abbrev productOpen (U : X.left.Opens) : (pullback X.hom Y.hom).Opens :=
+abbrev productOpen (U : X.left.Opens) : (Limits.pullback X.hom Y.hom).Opens :=
   pullback.fst X.hom Y.hom ⁻¹ᵁ U
 
 /-- The morphism `U ×_R Y ⟶ X ×_R Y` induced by the inclusion of an open `U` of `X` is an open
@@ -106,7 +107,7 @@ inclusion of `U` along the first projection: the left-hand one by
 `AlgebraicGeometry.isPullback_sourceChangeMap`, the right-hand one by
 `AlgebraicGeometry.isPullback_morphismRestrict`. -/
 def productOpenIso (U : X.left.Opens) :
-    pullback (sourceOver R X U.ι).hom Y.hom ≅ (productOpen R X Y U).toScheme :=
+    Limits.pullback (sourceOver R X U.ι).hom Y.hom ≅ (productOpen R X Y U).toScheme :=
   IsPullback.isoIsPullback _ _
     (isPullback_sourceChangeMap R X (sourceOver R X U.ι) Y (sourceOverHom R X U.ι))
     (isPullback_morphismRestrict (pullback.fst X.hom Y.hom) U)
@@ -156,7 +157,7 @@ It is what reduces an identity between two isomorphisms of kernels — a cocycle
 to the corresponding identity between natural transformations of integral transforms, which is
 where the composition laws of Tag 0FZF live. -/
 theorem integralTransformQcohFunctor_map_kernelIsoOfIntegralTransformIso
-    {K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)}
+    {K L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)}
     (e : quasicoherentIntegralTransform R X Y K ≅ quasicoherentIntegralTransform R X Y L) :
     (integralTransformQcohFunctor R X Y).map (kernelIsoOfIntegralTransformIso R X Y e).hom =
       e.hom :=
@@ -171,7 +172,7 @@ theorem integralTransformQcohFunctor_map_kernelIsoOfIntegralTransformIso
 
 /-- **Two isomorphisms of kernels on an affine source which induce the same isomorphism of
 integral transforms are equal.** -/
-theorem kernelIso_ext {K L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)}
+theorem kernelIso_ext {K L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)}
     (e₁ e₂ : K ≅ L)
     (h : (integralTransformQcohFunctor R X Y).map e₁.hom =
       (integralTransformQcohFunctor R X Y).map e₂.hom) :
@@ -222,3 +223,4 @@ end ChartKernel
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -130,7 +130,7 @@ theorem isRegularLocalRing_atPrime [Smooth A.hom] (m : Ideal (chartRing V)) [m.I
     TopCat.Presheaf.algebra_section_stalk A.left.presheaf ⟨hV.fromSpec y, hy⟩
   have : IsLocalization.AtPrime (A.left.presheaf.stalk (hV.fromSpec y)) m :=
     hV.isLocalization_stalk' y hy
-  have hreg := isRegularLocalRing_stalk_of_smooth_over_field A.hom (hV.fromSpec y)
+  have hreg := Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom (hV.fromSpec y)
   let e : Localization.AtPrime m ≃+* A.left.presheaf.stalk (hV.fromSpec y) :=
     (IsLocalization.algEquiv m.primeCompl (Localization.AtPrime m)
       (A.left.presheaf.stalk (hV.fromSpec y))).toRingEquiv

@@ -170,7 +170,7 @@ def derivedSectionsImageTopIso :
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
       (ComplexShape.up ℤ))
     (Functor.isoWhiskerRight
-      (Functor.mapHomotopyCategoryNatIso (sectionsImageTopNatIsoOf X U) (ComplexShape.up ℤ))
+      (CategoryTheory.Functor.mapHomotopyCategoryNatIso (sectionsImageTopNatIsoOf X U) (ComplexShape.up ℤ))
       DerivedCategory.Qh)
 
 /-- **The equation characterizing the crossing, pointwise.** Composing it with the unit of
@@ -182,7 +182,7 @@ theorem derivedSectionsImageTopIso_hom_app_unit
     (imageTopCompUnit X U).app L ≫
         (derivedSectionsImageTopIso X U).hom.app (DerivedCategory.Qh.obj L) =
       DerivedCategory.Qh.map
-          ((Functor.mapHomotopyCategoryNatIso (sectionsImageTopNatIsoOf X U)
+          ((CategoryTheory.Functor.mapHomotopyCategoryNatIso (sectionsImageTopNatIsoOf X U)
             (ComplexShape.up ℤ)).hom.app L) ≫
         (derivedSectionsOverOpenUnit X.toRingedSpace U).app L :=
   Functor.rightDerivedNatTrans_app _ _ (imageTopCompUnit X U)

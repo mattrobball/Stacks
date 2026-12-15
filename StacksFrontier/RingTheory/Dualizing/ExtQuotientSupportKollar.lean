@@ -87,9 +87,10 @@ monotonicity used for the minimality argument.
 * [Stacks Project, Tag 090R](https://stacks.math.columbia.edu/tag/090R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -331,3 +332,4 @@ theorem finite_support_moduleExtInto_quotient_diff_closedPoint {A : Type u} [Com
 end Dualizing
 
 end
+end Stacks

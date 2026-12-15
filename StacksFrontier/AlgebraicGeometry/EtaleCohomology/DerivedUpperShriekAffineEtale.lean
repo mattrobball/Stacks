@@ -150,7 +150,7 @@ small affine étale site of `X`: the derived lower shriek of `f` applied to `(j_
 By Stacks Tags 0F7J and 0GKM this is `R(U ⟶ Y)_! Λ` for the composite `U ⟶ X ⟶ Y`, and the
 transition maps are those of the discussion preceding the source's lemma. -/
 abbrev affineEtaleConstantLowerShriek {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     X.AffineEtale ⥤ DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) :=
   affineEtaleConstant.{u, r} Λ X ⋙ derivedLowerShriek.{u, r} f j Λ
 
@@ -159,7 +159,7 @@ abbrev affineEtaleConstantLowerShriek {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The presheaf `U ↦ Hom_Y(R(U ⟶ Y)_! Λ, K[n])` on the small affine étale site of `X`, which
 is the presheaf of Stacks Tag 0GLK. -/
 abbrev affineEtaleLowerShriekHomPresheaf {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ Y)) (n : ℤ) :
     X.AffineEtaleᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) r + 1} :=
   (affineEtaleConstantLowerShriek.{u, r} f j Λ).op ⋙
@@ -241,14 +241,14 @@ instance etaleModuleDerivedExtensionByZero_isTriangulated (Λ : Type r) [Ring Λ
 /-- `Rf_! = R(fbar)_* ∘ Rj_!` commutes with the shift, being a composite of two functors that
 do. -/
 instance derivedLowerShriek_commShift {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     (derivedLowerShriek.{u, r} f j Λ).CommShift ℤ :=
   inferInstanceAs ((etaleModuleDerivedExtensionByZero.{u, r} Λ j.immersion ⋙
     etaleModuleDerivedDirectImage.{u, r} Λ j.toBase).CommShift ℤ)
 
 /-- `Rf_!` is additive, being a composite of exact functors of triangulated categories. -/
 instance derivedLowerShriek_additive {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ] :
     (derivedLowerShriek.{u, r} f j Λ).Additive :=
   inferInstanceAs ((etaleModuleDerivedExtensionByZero.{u, r} Λ j.immersion ⋙
     etaleModuleDerivedDirectImage.{u, r} Λ j.toBase).Additive)
@@ -262,7 +262,7 @@ Hom_Y(R(U ⟶ Y)_! Λ, K[n]) = Hom_Y(Rf_!((j_U)_! Λ), K[n]) = Hom_X((j_U)_! Λ,
 The source gives the equality of the groups and omits "the verification that the transition
 maps are given by the transition maps between the objects `Rg_! Λ`". -/
 def affineEtaleHomPresheafAdjIso {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {Uf : DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}
     (adjF : derivedLowerShriek.{u, r} f j Λ ⊣ Uf)
@@ -287,7 +287,7 @@ categories, is `Stacks.EtaleCohomology.derivedUpperShriek_homology_affineEtale`.
 @[stacks 0GLK "D⁺ variant: the comparison of the two sheafifications given by the adjunction \
 Rf_! ⊣ Uf, for an explicit right adjoint Uf of Rf_! on D⁺"]
 def affineEtaleSheafifiedHomIso {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {Uf : DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}
     (adjF : derivedLowerShriek.{u, r} f j Λ ⊣ Uf)
@@ -311,7 +311,7 @@ the open immersion being exact. So the adjunction `Rf_! ⊣ Rf^!` is
 adjoint of the proper pushforward R(fbar)_* on D⁺; the right adjoint of Rj_! along the open \
 immersion is constructed"]
 def affineEtaleSheafifiedHomIsoOfToBase {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {Ubar : DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ j.space)}
     (adjToBase : etaleModuleDerivedDirectImage.{u, r} Λ j.toBase ⊣ Ubar)
@@ -346,7 +346,7 @@ together with the source's recollection `Hom_X(j_! Λ, M[n]) = H^n(U, M)`, at th
 identification of the sheafified Hom presheaf of Uf K with its cohomology sheaf passed as an \
 argument; the unbounded statement is derivedUpperShriek_homology_affineEtale"]
 def derivedUpperShriekHomologyAffineEtale {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     {Uf : DerivedCategory.Plus (EtaleModules.{u, r} Λ Y) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ X)}
     (adjF : derivedLowerShriek.{u, r} f j Λ ⊣ Uf)

@@ -79,12 +79,12 @@ pullback and pushforward of sheaves of modules.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 namespace Stacks.SheafOfModules.ChangeOfRings
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 universe v u w
 
@@ -106,14 +106,14 @@ lemma unitToRestrictScalarsUnit_val_app (U : Cᵒᵖ) (a : R.obj.obj U) :
       (α.hom.app U) a * (1 : R'.obj.obj U) := rfl
   rw [h, mul_one]
 
-variable [J.HasSheafCompose (forget RingCat.{w})] [J.HasSheafCompose (forget AddCommGrpCat.{w})]
+variable [J.HasSheafCompose (CategoryTheory.forget RingCat.{w})] [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
 
 /-- On underlying sheaves of sets, the canonical morphism `unit R ⟶ (restrictScalars α).obj
 (unit R')` of sheaves of modules is `α` itself. -/
 lemma moduleSheafFunctor_map_unitToRestrictScalarsUnit :
-    (Sheaf.moduleSheafFunctor R).map (unitToRestrictScalarsUnit α) =
-      (sheafCompose J (forget RingCat.{w})).map α :=
-  Sheaf.hom_ext_sections fun U a ↦ unitToRestrictScalarsUnit_val_app α U a
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map (unitToRestrictScalarsUnit α) =
+      (sheafCompose J (CategoryTheory.forget RingCat.{w})).map α :=
+  CategoryTheory.Sheaf.hom_ext_sections fun U a ↦ unitToRestrictScalarsUnit_val_app α U a
 
 end Stacks.SheafOfModules.ChangeOfRings
 
@@ -140,9 +140,9 @@ The direct image of the unit module of `O_C` is the unit module of the direct-im
 rings `f_*O_C`, with the scalars restricted along `f♯`; so this is the canonical comparison
 `Stacks.SheafOfModules.ChangeOfRings.unitToRestrictScalarsUnit` of unit modules along the ring
 map `f♯`, and it carries the unit section to the unit section. -/
-noncomputable def unitStructureMap (f : RingedToposHom X Y) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O) ⟶
-      (pushforwardModules f).obj
+      (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) :=
   Stacks.SheafOfModules.ChangeOfRings.unitToRestrictScalarsUnit f.structureRingMap
 
@@ -151,17 +151,17 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
 /-- **The component formula for the unit-module structure map**: on a section `a` of `O_D` over
 an object of the site it is `f♯(a)`. Since a morphism of sheaves of modules is determined by
 its sections, this characterises `unitStructureMap`. -/
-lemma unitStructureMap_val_app (f : RingedToposHom X Y) (U : Y.Cᵒᵖ) (a : Y.O.obj.obj U) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap_val_app (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) (U : Y.Cᵒᵖ) (a : Y.O.obj.obj U) :
     (show (pushforwardRingSheaf f.toToposHom
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)).obj.obj U from
-      PresheafOfModules.Hom.app (unitStructureMap f).val U a) = f.fSharp.hom.app U a :=
+      PresheafOfModules.Hom.app (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f).val U a) = f.fSharp.hom.app U a :=
   Stacks.SheafOfModules.ChangeOfRings.unitToRestrictScalarsUnit_val_app f.structureRingMap U a
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- On underlying sheaves of sets, the unit-module structure map *is* the structure map `f♯`. -/
-lemma moduleSheafFunctor_map_unitStructureMap (f : RingedToposHom X Y) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
-        (unitStructureMap f) =
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_unitStructureMap (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)).map
+        (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f) =
       (sheafCompose Y.J (forget RingCat.{w'})).map f.fSharpRing :=
   Stacks.SheafOfModules.ChangeOfRings.moduleSheafFunctor_map_unitToRestrictScalarsUnit
     f.structureRingMap
@@ -190,21 +190,21 @@ unit-module structure map of `g` followed by the direct image under `g` of that 
 Both sides are determined by their underlying morphisms of sheaves of sets, where the
 comparison is the identity and the statement becomes the composition formula
 `AlgebraicGeometry.RingedToposHom.comp_fSharpRing_underlying` for the structure map itself. -/
-lemma unitStructureMap_comp (g : RingedToposHom Y Z) (f : RingedToposHom X Y) :
-    unitStructureMap (g.comp f) ≫ (pushforwardModulesCompIso f g).hom.app
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap_comp (g : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
+    Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap (g.comp f) ≫ (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso f g).hom.app
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O)) =
-      unitStructureMap g ≫ (pushforwardModules g).map (unitStructureMap f) := by
+      Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap g ≫ (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules g).map (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f) := by
   refine hom_ext_moduleSheafFunctor ?_
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
-    moduleSheafFunctor_map_unitStructureMap, moduleSheafFunctor_map_unitStructureMap,
-    moduleSheafFunctor_map_pushforwardModules_map g (unitStructureMap f),
-    moduleSheafFunctor_map_unitStructureMap]
-  have h1 : (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O)).map
-      ((pushforwardModulesCompIso f g).hom.app
+    Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_unitStructureMap, Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_unitStructureMap,
+    Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModules_map g (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f),
+    Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_unitStructureMap]
+  have h1 : (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J)) Z.O)).map
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso f g).hom.app
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))) = 𝟙 _ :=
     rfl
   rw [h1]
-  exact (Category.comp_id _).trans (comp_fSharpRing_underlying g f)
+  exact (Category.comp_id _).trans (Stacks.AlgebraicGeometry.RingedToposHom.comp_fSharpRing_underlying g f)
 
 end Composition
 
@@ -219,42 +219,42 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  (f : RingedToposHom X Y)
+  (f : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **The canonical comparison `f^*O_D ⟶ O_C`** attached to a morphism of ringed topoi: the
 adjoint transpose, under the adjunction `f^* ⊣ f_*` of Stacks 03D7, of the unit-module
 structure map `O_D ⟶ f_*O_C`. -/
-noncomputable def pullbackUnitStructureMap :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap :
     (f.toModulesHom.pullbackModules).obj
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⟶
       SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-  ((pullbackAdjPushforwardModules f).homEquiv _ _).symm (unitStructureMap f)
+  ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv _ _).symm (Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f)
 
 /-- **The characterisation of `f^*O_D ⟶ O_C`**: its adjoint transpose is the unit-module
 structure map. Since the adjunction bijection is a bijection, this determines the
 comparison. -/
-lemma homEquiv_pullbackUnitStructureMap :
-    (pullbackAdjPushforwardModules f).homEquiv
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackUnitStructureMap :
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J)) X.O))
-        (pullbackUnitStructureMap f) =
-      unitStructureMap f :=
-  ((pullbackAdjPushforwardModules f).homEquiv _ _).apply_symm_apply _
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) =
+      Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f :=
+  ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv _ _).apply_symm_apply _
 
 /-- The transpose of `f^*M ⟶ f^*O_D ⟶ O_C`, for a morphism `ψ : M ⟶ O_D` of sheaves of
 `O_D`-modules, is `ψ` followed by the unit-module structure map. This is the form in which a
 map out of a pullback is reduced to a statement about sections of `M`: the right-hand side
 lives on the target topos, where the structure map has a component formula. -/
-lemma homEquiv_map_comp_pullbackUnitStructureMap
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_map_comp_pullbackUnitStructureMap
     {M : SheafOfModules.{w'} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)}
     (ψ : M ⟶ SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O)) :
-    (pullbackAdjPushforwardModules f).homEquiv M
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv M
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-        ((f.toModulesHom.pullbackModules).map ψ ≫ pullbackUnitStructureMap f) =
-      ψ ≫ unitStructureMap f :=
-  ((pullbackAdjPushforwardModules f).homEquiv_naturality_left ψ
-    (pullbackUnitStructureMap f)).trans
-    (congrArg (fun m ↦ ψ ≫ m) (homEquiv_pullbackUnitStructureMap f))
+        ((f.toModulesHom.pullbackModules).map ψ ≫ Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f) =
+      ψ ≫ Stacks.AlgebraicGeometry.RingedToposHom.unitStructureMap f :=
+  ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).homEquiv_naturality_left ψ
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackUnitStructureMap f)).trans
+    (congrArg (fun m ↦ ψ ≫ m) (Stacks.AlgebraicGeometry.RingedToposHom.homEquiv_pullbackUnitStructureMap f))
 
 end Pullback
 

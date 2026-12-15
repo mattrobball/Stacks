@@ -83,32 +83,34 @@ pullback square of `f` and the blowup.
 * [Stacks Project, Tag 00HM](https://stacks.math.columbia.edu/tag/00HM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two out of three for flatness over the base -/
 
 /-- The map on stalks induced by a morphism of modules on a scheme, as a morphism of abelian
 groups. It is the underlying function of `AlgebraicGeometry.schemeStalkLinearMap`. -/
-def schemeStalkMap {X : Scheme.{u}} {F G : X.Modules} (α : F ⟶ G) (x : X) :
+def schemeStalkMap {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (α : F ⟶ G) (x : X) :
     F.presheaf.stalk x ⟶ G.presheaf.stalk x :=
   (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map α.mapPresheaf
 
 /-- **A short exact sequence of modules on a scheme is short exact on stalks**, [Stacks, Tag
 01AG]. The stalk functor to abelian groups is additive, and it carries exact short complexes to
 exact ones; an additive functor with that property preserves short exactness. -/
-theorem shortExact_schemeStalkMaps {X : Scheme.{u}} (C : ShortComplex X.Modules)
+theorem shortExact_schemeStalkMaps {X : AlgebraicGeometry.Scheme.{u}} (C : ShortComplex X.Modules)
     (hC : C.ShortExact) (x : X) :
     Function.Injective (schemeStalkMap C.f x) ∧
       Function.Exact (schemeStalkMap C.f x) (schemeStalkMap C.g x) ∧
         Function.Surjective (schemeStalkMap C.g x) := by
   let A : X.Modules ⥤ AddCommGrpCat.{u} :=
-    Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
+    AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x
   have : A.Additive := ⟨fun {F G a b} ↦ by
     change (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       (a.mapPresheaf + b.mapPresheaf) = _
@@ -125,7 +127,7 @@ theorem shortExact_schemeStalkMaps {X : Scheme.{u}} (C : ShortComplex X.Modules)
 The stalk is a module over the local ring of `S` through the stalk map of `f`
 (`Module.compHom`), and the stalk map of `α` is linear over the local ring of `X`, hence over
 that of `S`. -/
-def baseStalkLinearMap {X S : Scheme.{u}} (f : X ⟶ S) {F G : X.Modules} (α : F ⟶ G) (x : X) :
+def baseStalkLinearMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {F G : X.Modules} (α : F ⟶ G) (x : X) :
     letI : Module (S.presheaf.stalk (f x)) (F.presheaf.stalk x) :=
       Module.compHom _ (f.stalkMap x).hom
     letI : Module (S.presheaf.stalk (f x)) (G.presheaf.stalk x) :=
@@ -145,7 +147,7 @@ sequence of modules on `X` are flat over `S` at `x`, so is the middle term: flat
 base is flatness of the stalk as a module over the local ring of `S`, the sequence of stalks is
 short exact by [Stacks, Tag 01AG], and [Stacks, Tag 00HM] is two out of three for flatness of
 modules. -/
-theorem isFlatOverAt_middle_of_shortExact {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isFlatOverAt_middle_of_shortExact {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (C : ShortComplex X.Modules) (hC : C.ShortExact) (x : X)
     (h₁ : IsFlatOverAt f.toLRSHom.toShHom C.X₁ x)
     (h₃ : IsFlatOverAt f.toLRSHom.toShHom C.X₃ x) :
@@ -160,7 +162,7 @@ theorem isFlatOverAt_middle_of_shortExact {X S : Scheme.{u}} (f : X ⟶ S)
   have : Module.Flat (S.presheaf.stalk (f x)) (C.X₃.presheaf.stalk x) := h₃
   obtain ⟨hi, he, hs⟩ := shortExact_schemeStalkMaps C hC x
   change Module.Flat (S.presheaf.stalk (f x)) (C.X₂.presheaf.stalk x)
-  exact _root_.flat_of_flat_of_flat (baseStalkLinearMap f C.f x) (baseStalkLinearMap f C.g x)
+  exact flat_of_flat_of_flat (baseStalkLinearMap f C.f x) (baseStalkLinearMap f C.g x)
     hi he hs
 
 /-! ### The strict transform of the middle term -/
@@ -172,11 +174,11 @@ third is flat over the blowup.
 [Stacks, Tag 080W] gives the short exact sequence of strict transforms, and
 `AlgebraicGeometry.isFlatOver_strictTransformSheaf_of_isFlatOver` turns flatness of `C.X₁` over
 `S` into flatness of its strict transform; two out of three finishes. -/
-theorem isFlatOver_strictTransformSheaf_middle_of_shortExact {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isFlatOver_strictTransformSheaf_middle_of_shortExact {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (I : S.IdealSheafData) (C : ShortComplex X.Modules)
     [C.X₁.IsQuasicoherent] [C.X₂.IsQuasicoherent] [C.X₃.IsQuasicoherent]
-    (hC : ∀ {T : Scheme.{u}} (g : T ⟶ S),
-      (C.map (Scheme.Modules.pullback (pullback.fst f g))).ShortExact)
+    (hC : ∀ {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S),
+      (C.map (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g))).ShortExact)
     (h₁ : IsFlatOver f.toLRSHom.toShHom C.X₁)
     (h₃ : IsFlatOver (pullback.snd f (blowUpToBase I)).toLRSHom.toShHom
       (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) C.X₃)) :
@@ -196,15 +198,15 @@ The two are identified by [Stacks, Tag 080G]
 (`AlgebraicGeometry.strictTransformSheafPushforwardIso`) across the direct image along the base
 change `g'` of `g`, which is affine because it is a base change of `g`, so [Stacks, Tag 0FLM]
 (`AlgebraicGeometry.isFlatOver_pushforward_iff`) applies to it. -/
-theorem isFlatOver_strictTransformSheaf_iff_pushforward {X Y S : Scheme.{u}} (g : X ⟶ Y)
-    (f : Y ⟶ S) [IsAffineHom g] (I : S.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent] :
+theorem isFlatOver_strictTransformSheaf_iff_pushforward {X Y S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    (f : Y ⟶ S) [AlgebraicGeometry.IsAffineHom g] (I : S.IdealSheafData) (F : X.Modules) [F.IsQuasicoherent] :
     IsFlatOver (pullback.snd (g ≫ f) (blowUpToBase I)).toLRSHom.toShHom
         (Stacks.StrictTransform.sheaf (g ≫ f) (blowUpToBase I) (exceptionalIdeal I) F) ↔
       IsFlatOver (pullback.snd f (blowUpToBase I)).toLRSHom.toShHom
         (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I)
-          ((Scheme.Modules.pushforward g).obj F)) := by
+          ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj F)) := by
   set b := blowUpToBase I
-  let g' : pullback (g ≫ f) b ⟶ pullback f b :=
+  let g' : Limits.pullback (g ≫ f) b ⟶ Limits.pullback f b :=
     pullback.lift (pullback.fst (g ≫ f) b ≫ g) (pullback.snd (g ≫ f) b)
       (by rw [Category.assoc, pullback.condition])
   have hg' : g' ≫ pullback.snd f b = pullback.snd (g ≫ f) b := pullback.lift_snd _ _ _
@@ -213,7 +215,7 @@ theorem isFlatOver_strictTransformSheaf_iff_pushforward {X Y S : Scheme.{u}} (g 
     exact IsPullback.of_hasPullback (g ≫ f) b
   have hsquare : IsPullback (pullback.fst (g ≫ f) b) g' g (pullback.fst f b) :=
     IsPullback.of_bot houter (pullback.lift_fst _ _ _).symm (IsPullback.of_hasPullback f b)
-  have : IsAffineHom g' := MorphismProperty.of_isPullback hsquare inferInstance
+  have : AlgebraicGeometry.IsAffineHom g' := MorphismProperty.of_isPullback hsquare inferInstance
   have hpush := isFlatOver_pushforward_iff g' (pullback.snd f b)
     (Stacks.StrictTransform.sheaf (g ≫ f) b (exceptionalIdeal I) F)
   rw [hg'] at hpush
@@ -223,3 +225,4 @@ theorem isFlatOver_strictTransformSheaf_iff_pushforward {X Y S : Scheme.{u}} (g 
 end AlgebraicGeometry
 
 end
+end Stacks

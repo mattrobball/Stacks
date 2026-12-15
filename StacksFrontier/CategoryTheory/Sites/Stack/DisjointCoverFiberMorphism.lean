@@ -47,22 +47,25 @@ the fibre is the inverse of `CategoryTheory.Functor.morSection`.
 * [Stacks Project, Tag 02ZB](https://stacks.math.columbia.edu/tag/02ZB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 -- `Fiber` and its inclusion must unfold for the endpoints of the composites below to be seen as
 -- equal at `implicit` transparency, as in
 -- `StacksFrontier.CategoryTheory.FiberedCategory.ChoiceOfPullbacks`.
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮}
 
 /-- **Morphisms of a fibre glue over a pairwise disjoint covering family.** Let `x`, `y` be
@@ -73,40 +76,40 @@ members is the family of base changes of a single morphism `x ⟶ y`.
 
 No compatibility datum is needed: a disjoint covering family imposes none, because an object
 mapping to two distinct members carries only one section of a sheaf. -/
-theorem exists_fiberHom_of_disjointCover {J : GrothendieckTopology 𝒮} {x y : p.Fiber U}
-    (hmor : p.IsMorSheaf J U x y)
-    {K : Type*} (X : K → 𝒮) (jj : ∀ i, X i ⟶ U) (hm : ∀ i, Mono (jj i))
-    (hj : Sieve.ofArrows X jj ∈ J U)
+theorem exists_fiberHom_of_disjointCover {J : CategoryTheory.GrothendieckTopology 𝒮} {x y : p.Fiber U}
+    (hmor : (IsMorSheaf p J U x y))
+    {K : Type*} (X : K → 𝒮) (jj : ∀ i, X i ⟶ U) (hm : ∀ i, CategoryTheory.Mono (jj i))
+    (hj : CategoryTheory.Sieve.ofArrows X jj ∈ J U)
     (hd : ∀ i l, i ≠ l → ∀ {Y : 𝒮} (a : Y ⟶ X i) (b : Y ⟶ X l),
-      a ≫ jj i = b ≫ jj l → (⊥ : Sieve Y) ∈ J Y)
+      a ≫ jj i = b ≫ jj l → (⊥ : CategoryTheory.Sieve Y) ∈ J Y)
     (m : ∀ i, pullbackFiber p x (jj i) ⟶ pullbackFiber p y (jj i)) :
     ∃ c : x ⟶ y, ∀ i, pullbackFiberHom c (jj i) = m i := by
   classical
-  have hm' : ∀ i, Mono (overArrow (U := U) (jj i)) := by
+  have hm' : ∀ i, CategoryTheory.Mono (overArrow (U := U) (jj i)) := by
     intro i
-    have hmono : Mono ((Over.forget U).map (overArrow (U := U) (jj i))) := hm i
-    exact (Over.forget U).mono_of_mono_map hmono
-  have hj' : Sieve.ofArrows (fun i => (Over.mk (jj i) : Over U))
-      (fun i => overArrow (U := U) (jj i)) ∈ (J.over U) (Over.mk (𝟙 U)) := by
+    have hmono : CategoryTheory.Mono ((CategoryTheory.Over.forget U).map (overArrow (U := U) (jj i))) := hm i
+    exact (CategoryTheory.Over.forget U).mono_of_mono_map hmono
+  have hj' : CategoryTheory.Sieve.ofArrows (fun i => (CategoryTheory.Over.mk (jj i) : CategoryTheory.Over U))
+      (fun i => overArrow (U := U) (jj i)) ∈ (J.over U) (CategoryTheory.Over.mk (𝟙 U)) := by
     refine (J.mem_over_iff _).mpr ?_
-    rw [Sieve.overEquiv_ofArrows]
-    change Sieve.ofArrows X jj ∈ J U
+    rw [CategoryTheory.Sieve.overEquiv_ofArrows]
+    change CategoryTheory.Sieve.ofArrows X jj ∈ J U
     exact hj
-  have hd' : ∀ i l, i ≠ l → ∀ {Y : Over U} (a : Y ⟶ (Over.mk (jj i) : Over U))
-      (b : Y ⟶ (Over.mk (jj l) : Over U)),
+  have hd' : ∀ i l, i ≠ l → ∀ {Y : CategoryTheory.Over U} (a : Y ⟶ (CategoryTheory.Over.mk (jj i) : CategoryTheory.Over U))
+      (b : Y ⟶ (CategoryTheory.Over.mk (jj l) : CategoryTheory.Over U)),
       a ≫ overArrow (U := U) (jj i) = b ≫ overArrow (U := U) (jj l) →
-        (⊥ : Sieve Y) ∈ (J.over U) Y := by
+        (⊥ : CategoryTheory.Sieve Y) ∈ (J.over U) Y := by
     intro i l hil Y a b hab
     refine (J.mem_over_iff _).mpr ?_
     simpa using hd i l hil a.left b.left (congrArg (fun q => q.left) hab)
   obtain ⟨t, ht, -⟩ :=
-    ((isSheaf_iff_isSheaf_of_type _ _).1 hmor).existsUnique_section_of_disjoint_arrows
-      (fun i => overArrow (U := U) (jj i)) hj' hm' hd' m
+    (Presieve.IsSheaf.existsUnique_section_of_disjoint_arrows ((CategoryTheory.isSheaf_iff_isSheaf_of_type _ _).1 hmor)
+      (fun i => overArrow (U := U) (jj i)) hj' hm' hd' m)
   refine ⟨(pullbackFiberIdIso x).inv ≫ t ≫ (pullbackFiberIdIso y).hom, fun i => ?_⟩
   have hsec : morSection p x y ((pullbackFiberIdIso x).inv ≫ t ≫ (pullbackFiberIdIso y).hom)
       = t := by
-    simp only [morSection, Category.assoc, Iso.hom_inv_id, Category.comp_id,
-      Iso.hom_inv_id_assoc]
+    simp only [morSection, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id,
+      CategoryTheory.Iso.hom_inv_id_assoc]
   rw [← morRestrict_morSection p x y _ (jj i), hsec]
   exact ht i
 
@@ -121,44 +124,44 @@ vertical: `φ` factors uniquely as a vertical morphism `x ⟶ f^* y` followed by
 cartesian lift of `f`, and the composite of the chosen cartesian lifts of a member and of `f` is
 cartesian, which turns the hypothesis into an equality of the base changes of the two vertical
 factors. -/
-lemma eq_of_comp_pullbackMap_locally_eq {J : GrothendieckTopology 𝒮} {U' : 𝒮}
+lemma eq_of_comp_pullbackMap_locally_eq {J : CategoryTheory.GrothendieckTopology 𝒮} {U' : 𝒮}
     {x : p.Fiber U} {y : p.Fiber U'} (f : U ⟶ U')
-    (hmor : p.IsMorSheaf J U x (pullbackFiber p y f))
-    {R : Sieve U} (hR : R ∈ J U) {φ ψ : x.val ⟶ y.val}
+    (hmor : (IsMorSheaf p J U x (pullbackFiber p y f)))
+    {R : CategoryTheory.Sieve U} (hR : R ∈ J U) {φ ψ : x.val ⟶ y.val}
     (hφ : p.IsHomLift f φ) (hψ : p.IsHomLift f ψ)
     (h : ∀ ⦃V : 𝒮⦄ (g : V ⟶ U), R g →
-      IsPreFibered.pullbackMap x.property g ≫ φ = IsPreFibered.pullbackMap x.property g ≫ ψ) :
+      CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g ≫ φ = CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g ≫ ψ) :
     φ = ψ := by
-  have hκ : p.IsCartesian f (IsPreFibered.pullbackMap y.property f) :=
-    IsPreFibered.pullbackMap.IsCartesian y.property f
+  have hκ : p.IsCartesian f (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) :=
+    CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian y.property f
   have key : ∀ θ : x.val ⟶ y.val, p.IsHomLift f θ → ∃ m : x ⟶ pullbackFiber p y f,
-      Fiber.fiberInclusion.map m ≫ IsPreFibered.pullbackMap y.property f = θ := fun θ hθ =>
-    ⟨⟨IsCartesian.map p f (IsPreFibered.pullbackMap y.property f) θ, inferInstance⟩,
-      IsCartesian.fac p f (IsPreFibered.pullbackMap y.property f) θ⟩
+      CategoryTheory.Functor.Fiber.fiberInclusion.map m ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f = θ := fun θ hθ =>
+    ⟨⟨CategoryTheory.Functor.IsCartesian.map p f (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) θ, inferInstance⟩,
+      CategoryTheory.Functor.IsCartesian.fac p f (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) θ⟩
   obtain ⟨m, hmfac⟩ := key φ hφ
   obtain ⟨n, hnfac⟩ := key ψ hψ
   have hmn : m = n := by
     refine eq_of_pullbackFiberHom_locally_eq p hmor hR ?_
     intro V g hg
     have hcomp : p.IsCartesian (g ≫ f)
-        (IsPreFibered.pullbackMap (pullbackFiber p y f).property g ≫
-          IsPreFibered.pullbackMap y.property f) := by
+        (CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p y f).property g ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) := by
       have h₁ : p.IsStronglyCartesian g
-          (IsPreFibered.pullbackMap (pullbackFiber p y f).property g) := by
-        have : p.IsCartesian g (IsPreFibered.pullbackMap (pullbackFiber p y f).property g) :=
-          IsPreFibered.pullbackMap.IsCartesian (pullbackFiber p y f).property g
+          (CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p y f).property g) := by
+        have : p.IsCartesian g (CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p y f).property g) :=
+          CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian (pullbackFiber p y f).property g
         infer_instance
-      have h₂ : p.IsStronglyCartesian f (IsPreFibered.pullbackMap y.property f) := by
+      have h₂ : p.IsStronglyCartesian f (CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) := by
         have := hκ
         infer_instance
       have := h₁
       have := h₂
       infer_instance
     refine fiber_hom_ext_of_cartesian (g ≫ f)
-      (IsPreFibered.pullbackMap (pullbackFiber p y f).property g ≫
-        IsPreFibered.pullbackMap y.property f) hcomp _ _ ?_
-    rw [← Category.assoc, ← Category.assoc, pullbackFiberHom_fac, pullbackFiberHom_fac,
-      Category.assoc, Category.assoc, hmfac, hnfac]
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p y f).property g ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap y.property f) hcomp _ _ ?_
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, pullbackFiberHom_fac, pullbackFiberHom_fac,
+      CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hmfac, hnfac]
     exact h g hg
   rw [← hmfac, ← hnfac, hmn]
 
@@ -171,10 +174,10 @@ argument supplies its hypothesis in: the cartesian lift at hand is rarely the ch
 covering sieve is rarely presented other than as the sieve generated by a family. A member of the
 generated sieve factors through a member of the family, and the chosen pullback map of such a
 factorization factors through the given cartesian morphism by its universal property. -/
-lemma eq_of_comp_isStronglyCartesian_ofArrows_eq {J : GrothendieckTopology 𝒮} {U' : 𝒮}
+lemma eq_of_comp_isStronglyCartesian_ofArrows_eq {J : CategoryTheory.GrothendieckTopology 𝒮} {U' : 𝒮}
     {x : p.Fiber U} {y : p.Fiber U'} (f : U ⟶ U')
-    (hmor : p.IsMorSheaf J U x (pullbackFiber p y f))
-    {K : Type*} (X : K → 𝒮) (jj : ∀ i, X i ⟶ U) (hj : Sieve.ofArrows X jj ∈ J U)
+    (hmor : (IsMorSheaf p J U x (pullbackFiber p y f)))
+    {K : Type*} (X : K → 𝒮) (jj : ∀ i, X i ⟶ U) (hj : CategoryTheory.Sieve.ofArrows X jj ∈ J U)
     {z : K → 𝒳} (ζ : ∀ i, z i ⟶ x.val) (hζ : ∀ i, p.IsStronglyCartesian (jj i) (ζ i))
     {φ ψ : x.val ⟶ y.val} (hφ : p.IsHomLift f φ) (hψ : p.IsHomLift f ψ)
     (h : ∀ i, ζ i ≫ φ = ζ i ≫ ψ) : φ = ψ := by
@@ -182,16 +185,17 @@ lemma eq_of_comp_isStronglyCartesian_ofArrows_eq {J : GrothendieckTopology 𝒮}
   intro V u hu
   obtain ⟨Y, v, r, hr, hfac⟩ := hu
   obtain ⟨i⟩ := hr
-  have hlift : p.IsHomLift u (IsPreFibered.pullbackMap x.property u) :=
-    (IsPreFibered.pullbackMap.IsCartesian x.property u).toIsHomLift
+  have hlift : p.IsHomLift u (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property u) :=
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian x.property u).toIsHomLift
   have hcart := hζ i
-  have hξ : IsStronglyCartesian.map p (jj i) (ζ i) (f' := u) hfac.symm
-      (IsPreFibered.pullbackMap x.property u) ≫ ζ i = IsPreFibered.pullbackMap x.property u :=
-    IsStronglyCartesian.fac p (jj i) (ζ i) hfac.symm (IsPreFibered.pullbackMap x.property u)
-  rw [← hξ, Category.assoc, Category.assoc, h i]
+  have hξ : CategoryTheory.Functor.IsStronglyCartesian.map p (jj i) (ζ i) (f' := u) hfac.symm
+      (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property u) ≫ ζ i = CategoryTheory.Functor.IsPreFibered.pullbackMap x.property u :=
+    CategoryTheory.Functor.IsStronglyCartesian.fac p (jj i) (ζ i) hfac.symm (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property u)
+  rw [← hξ, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h i]
 
 end Functor
 
 end CategoryTheory
 
 end
+end Stacks

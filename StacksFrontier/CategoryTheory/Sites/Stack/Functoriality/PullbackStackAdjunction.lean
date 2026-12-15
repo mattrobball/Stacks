@@ -106,11 +106,14 @@ big site, then has hom universe `v₂` smaller than the shared one, which the fo
 * [Sites 00X6](https://stacks.math.columbia.edu/tag/00X6).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 namespace FibredMor
 
@@ -120,15 +123,15 @@ section Based
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
-  {𝒳 : Type u₃} [Category.{v₃} 𝒳] (p : 𝒮 ⥤ 𝒞) (q : 𝒳 ⥤ 𝒞)
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
+  {𝒳 : Type u₃} [CategoryTheory.Category.{v₃} 𝒳] (p : 𝒮 ⥤ 𝒞) (q : 𝒳 ⥤ 𝒞)
 
 /-- A 1-morphism of fibred categories over `𝒞`, read as a based functor satisfying
 `Functor.IsFibredOneMorphism`. -/
 @[implicit_reducible]
 def toBased : FibredMor p q ⥤
-    ObjectProperty.FullSubcategory
-      (fun G : BasedCategory.ofFunctor p ⥤ᵇ BasedCategory.ofFunctor q =>
+    CategoryTheory.ObjectProperty.FullSubcategory
+      (fun G : CategoryTheory.BasedCategory.ofFunctor p ⥤ᵇ CategoryTheory.BasedCategory.ofFunctor q =>
         Functor.IsFibredOneMorphism p q G.toFunctor) where
   obj K := ⟨⟨K.functor, K.isFibredOneMorphism.comp_eq⟩, K.isFibredOneMorphism⟩
   map α := ⟨⟨α.trans, α.isHomLift⟩⟩
@@ -137,8 +140,8 @@ def toBased : FibredMor p q ⥤
 category. -/
 @[implicit_reducible]
 def ofBased :
-    ObjectProperty.FullSubcategory
-        (fun G : BasedCategory.ofFunctor p ⥤ᵇ BasedCategory.ofFunctor q =>
+    CategoryTheory.ObjectProperty.FullSubcategory
+        (fun G : CategoryTheory.BasedCategory.ofFunctor p ⥤ᵇ CategoryTheory.BasedCategory.ofFunctor q =>
           Functor.IsFibredOneMorphism p q G.toFunctor) ⥤
       FibredMor p q where
   obj K := ⟨K.obj.toFunctor, K.property⟩
@@ -150,13 +153,13 @@ together with a proof that it is strictly over `𝒞` and preserves strongly car
 with the morphisms of functors whose components lie over identities as morphisms, so every
 structure map of the equivalence is an identity. -/
 def basedEquivalence : FibredMor p q ≌
-    ObjectProperty.FullSubcategory
-      (fun G : BasedCategory.ofFunctor p ⥤ᵇ BasedCategory.ofFunctor q =>
+    CategoryTheory.ObjectProperty.FullSubcategory
+      (fun G : CategoryTheory.BasedCategory.ofFunctor p ⥤ᵇ CategoryTheory.BasedCategory.ofFunctor q =>
         Functor.IsFibredOneMorphism p q G.toFunctor) where
   functor := toBased p q
   inverse := ofBased p q
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
+  unitIso := CategoryTheory.Iso.refl _
+  counitIso := CategoryTheory.Iso.refl _
   functor_unitIso_comp K := by
     simp
 
@@ -170,11 +173,11 @@ section Adjunction
 
 universe w v₁ u₁ u₂ u₃ u₄ u₅
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{max u₂ u₃ w} 𝒟]
-  {𝒮 : Type u₃} [Category.{max u₂ u₃ w} 𝒮] {𝒯 : Type u₄} [Category.{max u₂ u₃ w} 𝒯]
-  {𝒮' : Type u₅} [Category.{max u₂ u₃ w} 𝒮']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{max u₂ u₃ w} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{max u₂ u₃ w} 𝒮] {𝒯 : Type u₄} [CategoryTheory.Category.{max u₂ u₃ w} 𝒯]
+  {𝒮' : Type u₅} [CategoryTheory.Category.{max u₂ u₃ w} 𝒮']
   (u : 𝒞 ⥤ 𝒟) (p : 𝒮 ⥤ 𝒞) (q : 𝒯 ⥤ 𝒟) {p' : 𝒮' ⥤ 𝒟}
-  {K : GrothendieckTopology 𝒟} {G : Comma.pullbackLocalization p u ⥤ 𝒮'}
+  {K : CategoryTheory.GrothendieckTopology 𝒟} {G : Comma.pullbackLocalization p u ⥤ 𝒮'}
   [p.IsFibered] [q.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
   [(Comma.pullbackProj p u).IsFibered]
 
@@ -193,12 +196,12 @@ This statement is *conditional on being given a stackification* `G`: its hypothe
 unfolded clauses of Stacks 02ZN, which that construction supplies once it is assembled. -/
 @[stacks 04WK]
 noncomputable def equivalenceFibredMorStrictPullbackStackification
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u)
-    (hG : (Comma.pullbackProj p u).IsFibredOneMorphism p' G)
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u)
+    (hG : (IsFibredOneMorphism (Comma.pullbackProj p u) p' G))
     (hmor : ∀ (V : 𝒟) (x y : (Comma.pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
     (hqmor : ∀ (V : 𝒟) (x y : q.Fiber V), IsMorSheaf q K V x y)
     (hobj : ∀ (V : 𝒟) (x' : p'.Fiber V), ∃ R ∈ K V, ∀ ⦃W : 𝒟⦄ ⦃f : W ⟶ V⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq W).essImage (pullbackFiber p' x' f))
@@ -217,10 +220,10 @@ section Named
 
 universe v v₁ u₁ u₄ u₅
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type v} [Category.{v} 𝒟]
-  {𝒮 : Type v} [Category.{v} 𝒮] {𝒳 : Type u₄} [Category.{v} 𝒳] {𝒯 : Type u₅} [Category.{v} 𝒯]
-  (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
-  [p.IsFibered] [Limits.HasFiniteLimits 𝒞] [Limits.PreservesFiniteLimits u] [u.IsContinuous J K]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type v} [CategoryTheory.Category.{v} 𝒟]
+  {𝒮 : Type v} [CategoryTheory.Category.{v} 𝒮] {𝒳 : Type u₄} [CategoryTheory.Category.{v} 𝒳] {𝒯 : Type u₅} [CategoryTheory.Category.{v} 𝒯]
+  (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
+  [p.IsFibered] [CategoryTheory.Limits.HasFiniteLimits 𝒞] [CategoryTheory.Limits.PreservesFiniteLimits u] [u.IsContinuous J K]
   {q : 𝒳 ⥤ 𝒟} [q.IsFibered] {G : Comma.pullbackLocalization p u ⥤ 𝒳} {t : 𝒯 ⥤ 𝒟} [t.IsFibered]
 
 /-- **Stacks 04WK**, written with the pushforward `f_*𝒯` of Stacks 04WE and the pullback `f⁻¹𝒮`
@@ -239,14 +242,14 @@ The instance `[t.IsFibered]` is implied by `ht` and is taken separately only bec
 `f_*𝒯` of Stacks 04WE needs it to elaborate. -/
 @[stacks 04WK]
 noncomputable def equivalenceFibredMorPushforwardPullbackStack
-    (hs : p.IsStack J) (hq : q.IsStack K)
-    (hG : (Comma.pullbackProj p u).IsFibredOneMorphism q G)
+    (hs : (IsStack p J)) (hq : (IsStack q K))
+    (hG : (IsFibredOneMorphism (Comma.pullbackProj p u) q G))
     (hmor : ∀ (V : 𝒟) (x y : (Comma.pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
     (hobj : ∀ (V : 𝒟) (x' : q.Fiber V), ∃ R ∈ K V, ∀ ⦃W : 𝒟⦄ ⦃g : W ⟶ V⦄, R.arrows g →
       (fiberFunctorOfCompEq hG.comp_eq W).essImage (pullbackFiber q x' g))
-    (ht : t.IsStack K) :
+    (ht : (IsStack t K)) :
     FibredMor p (pushforwardFibredCategory J K u t) ≌ FibredMor q t :=
   letI : p.IsFibered := hs.isFibered
   letI : q.IsFibered := hq.isFibered
@@ -262,11 +265,11 @@ section AdjunctionUniv
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u₄ u₅
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮] {𝒯 : Type u₄} [Category.{max u₂ u₃ v₂ v₃} 𝒯]
-  {𝒮' : Type u₅} [Category.{max u₂ u₃ v₂ v₃} 𝒮']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮] {𝒯 : Type u₄} [CategoryTheory.Category.{max u₂ u₃ v₂ v₃} 𝒯]
+  {𝒮' : Type u₅} [CategoryTheory.Category.{max u₂ u₃ v₂ v₃} 𝒮']
   (u : 𝒞 ⥤ 𝒟) (p : 𝒮 ⥤ 𝒞) (q : 𝒯 ⥤ 𝒟) {p' : 𝒮' ⥤ 𝒟}
-  {K : GrothendieckTopology 𝒟} {G : Comma.pullbackLocalization p u ⥤ 𝒮'}
+  {K : CategoryTheory.GrothendieckTopology 𝒟} {G : Comma.pullbackLocalization p u ⥤ 𝒮'}
   [p.IsFibered] [q.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
   [(Comma.pullbackProj p u).IsFibered]
 
@@ -284,12 +287,12 @@ stackification `G`.
 This statement is *conditional on being given a stackification* `G`: its hypotheses are the
 unfolded clauses of Stacks 02ZN, which that construction supplies once it is assembled. -/
 noncomputable def equivalenceFibredMorStrictPullbackStackificationUniv
-    (hu : ∀ (J : Type) [SmallCategory J] [FinCategory J] [Nonempty J],
-      Limits.PreservesLimitsOfShape J u)
-    (hG : (Comma.pullbackProj p u).IsFibredOneMorphism p' G)
+    (hu : ∀ (J : Type) [CategoryTheory.SmallCategory J] [CategoryTheory.FinCategory J] [Nonempty J],
+      CategoryTheory.Limits.PreservesLimitsOfShape J u)
+    (hG : (IsFibredOneMorphism (Comma.pullbackProj p u) p' G))
     (hmor : ∀ (V : 𝒟) (x y : (Comma.pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
     (hqmor : ∀ (V : 𝒟) (x y : q.Fiber V), IsMorSheaf q K V x y)
     (hobj : ∀ (V : 𝒟) (x' : p'.Fiber V), ∃ R ∈ K V, ∀ ⦃W : 𝒟⦄ ⦃f : W ⟶ V⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq W).essImage (pullbackFiber p' x' f))
@@ -308,11 +311,11 @@ section NamedUniv
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u₄ u₅
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒟 : Type u₂} [Category.{v₂} 𝒟]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮] {𝒳 : Type u₄} [Category.{max u₂ u₃ v₂ v₃} 𝒳]
-  {𝒯 : Type u₅} [Category.{max u₂ u₃ v₂ v₃} 𝒯]
-  (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
-  [p.IsFibered] [Limits.HasFiniteLimits 𝒞] [Limits.PreservesFiniteLimits u] [u.IsContinuous J K]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{v₂} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮] {𝒳 : Type u₄} [CategoryTheory.Category.{max u₂ u₃ v₂ v₃} 𝒳]
+  {𝒯 : Type u₅} [CategoryTheory.Category.{max u₂ u₃ v₂ v₃} 𝒯]
+  (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) (p : 𝒮 ⥤ 𝒞) (u : 𝒞 ⥤ 𝒟)
+  [p.IsFibered] [CategoryTheory.Limits.HasFiniteLimits 𝒞] [CategoryTheory.Limits.PreservesFiniteLimits u] [u.IsContinuous J K]
   {q : 𝒳 ⥤ 𝒟} [q.IsFibered] {G : Comma.pullbackLocalization p u ⥤ 𝒳} {t : 𝒯 ⥤ 𝒟} [t.IsFibered]
 
 /-- **Stacks 04WK**, written with the pushforward `f_*𝒯` of Stacks 04WE and the pullback `f⁻¹𝒮` of
@@ -331,14 +334,14 @@ assembled.
 The instance `[t.IsFibered]` is implied by `ht` and is taken separately only because the notation
 `f_*𝒯` of Stacks 04WE needs it to elaborate. -/
 noncomputable def equivalenceFibredMorPushforwardPullbackStackUniv
-    (hs : p.IsStack J) (hq : q.IsStack K)
-    (hG : (Comma.pullbackProj p u).IsFibredOneMorphism q G)
+    (hs : (IsStack p J)) (hq : (IsStack q K))
+    (hG : (IsFibredOneMorphism (Comma.pullbackProj p u) q G))
     (hmor : ∀ (V : 𝒟) (x y : (Comma.pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG.morPresheafMap x y))
     (hobj : ∀ (V : 𝒟) (x' : q.Fiber V), ∃ R ∈ K V, ∀ ⦃W : 𝒟⦄ ⦃g : W ⟶ V⦄, R.arrows g →
       (fiberFunctorOfCompEq hG.comp_eq W).essImage (pullbackFiber q x' g))
-    (ht : t.IsStack K) :
+    (ht : (IsStack t K)) :
     FibredMor p (pushforwardFibredCategory J K u t) ≌ FibredMor q t :=
   letI : p.IsFibered := hs.isFibered
   letI : q.IsFibered := hq.isFibered
@@ -353,3 +356,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

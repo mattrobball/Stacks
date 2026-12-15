@@ -61,16 +61,18 @@ datum beyond the square's commutativity is needed.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (p : ℕ) [Fact p.Prime] {X X' Z E : Scheme.{u}}
+variable (p : ℕ) [Fact p.Prime] {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
@@ -127,7 +129,7 @@ lemma frobeniusColimitVectorBundlesComparison_snd (hw : q ≫ b = e ≫ z) :
 
 section OpenImmersion
 
-variable {Y W : Scheme.{u}} (f : W ⟶ Y) (V : Y.Opens)
+variable {Y W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ Y) (V : Y.Opens)
   (hY : IsInCharacteristic Y p) (hW : IsInCharacteristic W p)
   (hV : IsInCharacteristic V.toScheme p)
   (hfV : IsInCharacteristic (f ⁻¹ᵁ V).toScheme p)
@@ -165,10 +167,11 @@ noncomputable def frobeniusColimitVectorBundlesRestrictIso :
       frobeniusColimitVectorBundlesPullback p V.ι hV hY ⋙
         frobeniusColimitVectorBundlesPullback p (f ∣_ V) hfV hV :=
   frobeniusColimitVectorBundlesSquareIso p V.ι f (f ∣_ V) (f ⁻¹ᵁ V).ι hY hV hW hfV
-    (morphismRestrict_ι f V)
+    (AlgebraicGeometry.morphismRestrict_ι f V)
 
 end OpenImmersion
 
 end AlgebraicGeometry
 
 end
+end Stacks

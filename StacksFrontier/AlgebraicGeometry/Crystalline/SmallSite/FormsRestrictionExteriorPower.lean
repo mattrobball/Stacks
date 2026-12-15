@@ -50,9 +50,10 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation`.
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -67,10 +68,10 @@ isomorphism being the image of
 `Crystalline.GlobalCrystallineSituation.restrictedCrysDifferentialsSheafIso` under the degree-`i`
 exterior power functor `AlgebraicGeometry.Scheme.Modules.exteriorPowerFunctor`. -/
 def restrictedCrysDifferentialsSheafExteriorPowerIso (A : Thickening S) (i : ℕ) :
-    Scheme.Modules.exteriorPower (restrictedCrysDifferentialsSheaf S A) (i : ℤ) ≅
-      Scheme.Modules.exteriorPower
+    AlgebraicGeometry.Scheme.Modules.exteriorPower (restrictedCrysDifferentialsSheaf S A) (i : ℤ) ≅
+      AlgebraicGeometry.Scheme.Modules.exteriorPower
         (dpDifferentialsSheaf A.thickening.target S.S.scheme A.toBase.hom) (i : ℤ) :=
-  (Scheme.Modules.exteriorPowerFunctor A.thickening.target.scheme (i : ℤ)).mapIso
+  (AlgebraicGeometry.Scheme.Modules.exteriorPowerFunctor A.thickening.target.scheme (i : ℤ)).mapIso
     (restrictedCrysDifferentialsSheafIso S A).symm
 
 /-- **The sheafification of the degree-`i` identification of the restriction with the sectionwise
@@ -97,7 +98,7 @@ power of the degree-one identification
 [Stacks, Tag 07IZ]. -/
 def restrictedCrysDifferentialFormsSheafExteriorPowerIso (A : Thickening S) (i : ℕ) :
     restrictedCrysDifferentialFormsSheaf S A i ≅
-      Scheme.Modules.exteriorPower
+      AlgebraicGeometry.Scheme.Modules.exteriorPower
         (dpDifferentialsSheaf A.thickening.target S.S.scheme A.toBase.hom) (i : ℤ) :=
   restrictedCrysDifferentialFormsSheafIso S A i ≪≫
     restrictedCrysFormsSheafIso S A i ≪≫
@@ -110,7 +111,7 @@ composite of the three forward directions. -/
     (restrictedCrysDifferentialFormsSheafExteriorPowerIso S A i).hom =
       (restrictedCrysDifferentialFormsSheafIso S A i).hom ≫
         (restrictedCrysFormsSheafIso S A i).hom ≫
-          Scheme.Modules.exteriorPowerMap (restrictedCrysDifferentialsSheafIso S A).inv (i : ℤ) :=
+          AlgebraicGeometry.Scheme.Modules.exteriorPowerMap (restrictedCrysDifferentialsSheafIso S A).inv (i : ℤ) :=
   rfl
 
 /-- The inverse direction of `restrictedCrysDifferentialFormsSheafExteriorPowerIso` is the
@@ -133,7 +134,7 @@ def crysDifferentialFormsRestrictionSheafExteriorPowerIso (A : Thickening S) (i 
     crysDifferentialFormsRestrictionSheaf S A i ≅
       (SheafOfModules.restrictScalars
           (Thickening.ringRestrictionSheafStructureIso A).hom).obj
-        (Scheme.Modules.exteriorPower
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower
           (dpDifferentialsSheaf A.thickening.target S.S.scheme A.toBase.hom) (i : ℤ)) :=
   (SheafOfModules.restrictScalars
       (Thickening.ringRestrictionSheafStructureIso A).hom).mapIso
@@ -142,3 +143,4 @@ def crysDifferentialFormsRestrictionSheafExteriorPowerIso (A : Thickening S) (i 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

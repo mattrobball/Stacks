@@ -125,14 +125,16 @@ than part of this result.
 * [Stacks Project, Tag 0H8N](https://stacks.math.columbia.edu/tag/0H8N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -142,7 +144,7 @@ attribute [local instance] Space.pointTopology
 a closed immersion, and a composition of surjections is a surjection. -/
 private instance isThickening_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u}) where
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   comp_mem f g hf hg := by
     refine ⟨?_, ?_⟩
     · have _ := hf.1
@@ -151,13 +153,13 @@ private instance isThickening_isStableUnderComposition :
     · intro z
       obtain ⟨y, hy⟩ := hg.2 z
       obtain ⟨x, hx⟩ := hf.2 y
-      exact ⟨x, by rw [Scheme.Hom.comp_apply, hx, hy]⟩
+      exact ⟨x, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hx, hy]⟩
 
 /-! ### Subfunctors -/
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Comparing two closed subspaces with the same points -/
 
@@ -179,7 +181,7 @@ theorem reducedClosedSubspace_le_of_isClosedSubspace
       hWclosed.1 Z hZ
       (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS X hX T hT) W.ι).mpr
     (le_of_eq (range_pointsMap_ι_reducedClosedSubspace B S hS X hX T hT))
-  exact Subfunctor.le_of_comp_eq_ι g hg
+  exact CategoryTheory.Subfunctor.le_of_comp_eq_ι g hg
 
 /-- The base change of a scheme-valued point `gs` of `X` along a subfunctor `Z` is surjective
 if the point set of the base lands in the point set of `Z`. -/
@@ -216,7 +218,7 @@ theorem isThickening_homOfLe_of_range_subset
   apply MorphismProperty.relative.of_exists
   intro a ξ
   obtain ⟨P, j, i, hij⟩ := hW.2.1 (ξ ≫ Z.ι)
-  refine ⟨P, i, j, isPullback_of_comp_mono Z.ι ?_, hW.2.2 (ξ ≫ Z.ι) i j hij,
+  refine ⟨P, i, j, CategoryTheory.isPullback_of_comp_mono Z.ι ?_, hW.2.2 (ξ ≫ Z.ι) i j hij,
     surjective_map_of_isPullback_of_range_subset B S hS ?_ hij⟩
   · rw [Subfunctor.homOfLe_ι]
     exact hij
@@ -260,7 +262,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transfers to the value universe of the formal algebraic spaces -/
 
@@ -292,8 +294,8 @@ theorem relative_uliftFunctor_of_presheaf
 value universe of the formal algebraic spaces: the atlas is the universe lift of an atlas
 before lifting. -/
 theorem hasEtaleLocalPropertyULift_comp_uliftFunctor
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] (hF : Space.HasEtaleLocalProperty B S hS F P) :
+    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] (hF : Space.HasEtaleLocalProperty B S hS F P) :
     Space.HasEtaleLocalPropertyULift.{u + 1} B S hS (F ⋙ uliftFunctor.{u + 1}) P := by
   obtain ⟨U, f, hs, he, hU⟩ := hF
   exact ⟨U, Functor.whiskerRight f uliftFunctor.{u + 1},
@@ -307,7 +309,7 @@ theorem isRepresentableThickeningULift_comp
     (hb : Space.IsRepresentableThickeningULift.{u + 1} B S hS b) :
     Space.IsRepresentableThickeningULift.{u + 1} B S hS (a ≫ b) := by
   have _ : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage
       (BigFppfOver.toScheme B S hS)
@@ -322,15 +324,15 @@ isomorphism. -/
 private theorem exists_app_eq_of_isReduced
     {Xr Xt : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {m : Xr ⟶ Xt}
     (hm : Space.IsRepresentableThickeningULift.{u + 1} B S hS m)
-    {T : BigFppfOver B S hS} (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T))
     (v : Xt.obj (op T)) : ∃ a : Xr.obj (op T), m.app (op T) a = v := by
   obtain ⟨b, snd, fst, sq⟩ := hm.rep (uliftYonedaEquiv.{u + 1}.symm v)
   obtain ⟨hclosed, hsurj⟩ := hm.property _ fst snd sq
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hT
-  have _ : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map snd) := ⟨hsurj⟩
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) := ⟨hsurj⟩
   have _ : IsIso ((BigFppfOver.toScheme B S hS).map snd) :=
-    isIso_of_isClosedImmersion_of_surjective _
+    AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have _ : IsIso snd := isIso_of_reflects_iso snd (BigFppfOver.toScheme B S hS)
   have _ : IsIso ((uliftYoneda.{u + 1}).map snd) := inferInstance
   refine ⟨uliftYonedaEquiv.{u + 1} (inv ((uliftYoneda.{u + 1}).map snd) ≫ fst), ?_⟩
@@ -356,7 +358,7 @@ private theorem injective_app_of_isRepresentableThickening
   have hw₂ : uliftYonedaEquiv.{u + 1}.symm a₂ ≫ m
       = 𝟙 _ ≫ uliftYonedaEquiv.{u + 1}.symm (m.app (op T) a₁) := by
     rw [Category.id_comp, uliftYonedaEquiv_symm_comp, he]
-  have _ : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) := hclosed
   have _ : Mono snd := (BigFppfOver.toScheme B S hS).mono_of_mono_map inferInstance
   have _ : IsSplitEpi snd := by
     refine IsSplitEpi.mk' ⟨(ULiftYoneda.fullyFaithful _).preimage (sq.lift _ (𝟙 _) hw₁), ?_⟩
@@ -428,7 +430,7 @@ private theorem existsUnique_comp_eq_of_hasEtaleLocalProperty
     (hm : Space.IsRepresentableThickeningULift.{u + 1} B S hS i.hom)
     (U : FppfSheaf B S hS)
     (hUred : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS U.obj
-      (fun T : Scheme.{u} ↦ IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T))
     (f : U ⟶ X) : ∃! g : U ⟶ Xred, g ≫ i = f := by
   classical
   obtain ⟨W, p, hpsurj, hpetale, hWred⟩ := hUred
@@ -484,7 +486,7 @@ and the unique factorization of a morphism from a reduced algebraic space follow
 theorem isReduction_of_isRepresentableThickening {C R : FppfSheaf B S hS} (r : R ⟶ C)
     (hRalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS R.obj)
     (hRred : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS R.obj
-      (fun T : Scheme.{u} ↦ IsReduced T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T))
     (hr : Space.IsRepresentableThickeningULift.{u + 1} B S hS r.hom) :
     IsReduction B S hS C R r where
   algebraic := hRalg
@@ -649,3 +651,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

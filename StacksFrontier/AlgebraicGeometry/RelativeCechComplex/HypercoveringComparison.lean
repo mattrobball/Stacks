@@ -55,7 +55,7 @@ affineness of the members of `K` enters; `α` is recorded here exactly as far as
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial TopologicalSpace
 open AlgebraicGeometry AlgebraicGeometry.Scheme.Modules
-open StacksDraft.DerivedSectionsComparison
+open _root_.Stacks.StacksDraft.DerivedSectionsComparison
 
 universe u
 

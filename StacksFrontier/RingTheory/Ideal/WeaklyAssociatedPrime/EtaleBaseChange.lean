@@ -60,10 +60,10 @@ namespace AlgebraicGeometry
 
 /-- On an affine scheme, weak association of a point to a quasi-coherent module is weak
 association of the corresponding prime to the module of global sections. -/
-private theorem isWeaklyAssociatedPoint_spec_iff {A : CommRingCat.{u}} (F : (Spec A).Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.isWeaklyAssociatedPoint_spec_iff {A : CommRingCat.{u}} (F : (Spec A).Modules)
     [F.IsQuasicoherent] (x : PrimeSpectrum A) :
     Stacks.Divisors.IsWeaklyAssociatedPoint F x ↔
-      IsWeaklyAssociatedPrime A ((moduleSpecΓFunctor (R := A)).obj F) x.asIdeal := by
+      Stacks.IsWeaklyAssociatedPrime A ((moduleSpecΓFunctor (R := A)).obj F) x.asIdeal := by
   let : Module A Γ(F, ⊤) := ((moduleSpecΓFunctor (R := A)).obj F).isModule
   let ρ : A ≃+* Γ(Spec A, ⊤) := (Scheme.ΓSpecIso A).symm.commRingCatIsoToRingEquiv
   let hU := isAffineOpen_top (Spec A)
@@ -72,18 +72,18 @@ private theorem isWeaklyAssociatedPoint_spec_iff {A : CommRingCat.{u}} (F : (Spe
     change ((Spec A).isoSpec.hom x).asIdeal = x.asIdeal.map ρ.toRingHom
     rw [Scheme.isoSpec_Spec_hom]
     exact Ideal.comap_symm (f := ρ)
-  rw [← isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint F ⊤ hU x (Set.mem_univ _), hp]
-  exact (isWeaklyAssociatedPrime_iff_of_semilinearEquiv
+  rw [← Stacks.AlgebraicGeometry.isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint F ⊤ hU x (Set.mem_univ _), hp]
+  exact (Stacks.AlgebraicGeometry.isWeaklyAssociatedPrime_iff_of_semilinearEquiv
     ρ (AddEquiv.refl _) (fun _ _ => rfl) x.asIdeal).symm
 
 /-- On `Spec R`, weak association of a point to the quasi-coherent module of an `R`-module `M`
 is weak association of the corresponding prime to `M`. -/
-public theorem isWeaklyAssociatedPoint_tilde_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
+public theorem _root_.Stacks.AlgebraicGeometry.isWeaklyAssociatedPoint_tilde_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
     (x : PrimeSpectrum R) :
     Stacks.Divisors.IsWeaklyAssociatedPoint (tilde M) x ↔
-      IsWeaklyAssociatedPrime R M x.asIdeal := by
-  rw [isWeaklyAssociatedPoint_spec_iff]
-  exact (LinearEquiv.isWeaklyAssociatedPrime_iff
+      Stacks.IsWeaklyAssociatedPrime R M x.asIdeal := by
+  rw [Stacks.AlgebraicGeometry.isWeaklyAssociatedPoint_spec_iff]
+  exact (Stacks.LinearEquiv.isWeaklyAssociatedPrime_iff
     ((tilde.toTildeΓNatIso (R := R)).app M).toLinearEquiv x.asIdeal).symm
 
 end AlgebraicGeometry
@@ -110,17 +110,17 @@ public theorem isWeaklyAssociatedPrime_tensorProduct_iff_of_etale
     have h : ((tilde.functor (CommRingCat.of B)).obj
         ((ModuleCat.extendScalars f.hom).obj M)).IsQuasicoherent := inferInstance
     exact (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of B)).ringCatSheaf).prop_of_iso
-      ((pullbackTildeIso (CommRingCat.of A) (CommRingCat.of B) f).app M).symm h
+      ((AlgebraicGeometry.pullbackTildeIso (CommRingCat.of A) (CommRingCat.of B) f).app M).symm h
   let qp : PrimeSpectrum B := ⟨q, inferInstance⟩
   calc IsWeaklyAssociatedPrime B (B ⊗[A] X) q
       ↔ IsWeaklyAssociatedPrime B ((moduleSpecΓFunctor (R := CommRingCat.of B)).obj G) q :=
-        (LinearEquiv.isWeaklyAssociatedPrime_iff (pullbackTildeΓTensorEquiv (S := B) M) q).symm
+        (LinearEquiv.isWeaklyAssociatedPrime_iff (AlgebraicGeometry.pullbackTildeΓTensorEquiv (S := B) M) q).symm
     _ ↔ Stacks.Divisors.IsWeaklyAssociatedPoint G qp :=
-        (isWeaklyAssociatedPoint_spec_iff G qp).symm
+        (AlgebraicGeometry.isWeaklyAssociatedPoint_spec_iff G qp).symm
     _ ↔ Stacks.Divisors.IsWeaklyAssociatedPoint (tilde M) ((Spec.map f).base qp) :=
-        isWeaklyAssociatedPoint_pullback_iff_of_etale (Spec.map f) (tilde M) qp
+        AlgebraicGeometry.isWeaklyAssociatedPoint_pullback_iff_of_etale (Spec.map f) (tilde M) qp
     _ ↔ IsWeaklyAssociatedPrime A X (q.comap (algebraMap A B)) :=
-        isWeaklyAssociatedPoint_tilde_iff M ((Spec.map f).base qp)
+        AlgebraicGeometry.isWeaklyAssociatedPoint_tilde_iff M ((Spec.map f).base qp)
 
 end Stacks.WeaklyAssociatedPrimes
 

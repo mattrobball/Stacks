@@ -41,15 +41,17 @@ attribute.
 * [Stacks Project, Tag 03MD](https://stacks.math.columbia.edu/tag/03MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism of presheaves on the big fppf site of `S` which is an open immersion and whose
@@ -64,3 +66,4 @@ theorem isIso_of_isOpenImmersion_of_surjective_pointsMap (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

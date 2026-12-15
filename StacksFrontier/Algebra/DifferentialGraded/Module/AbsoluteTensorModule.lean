@@ -51,10 +51,11 @@ following the encoding of Tag 09JJ used throughout this chapter.
   module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct DirectSum
+open _root_.CategoryTheory
+open scoped TensorProduct _root_.DirectSum
 
 universe u
 
@@ -372,3 +373,4 @@ def absoluteTensorModule : DifferentialGradedModule.{u, u, u} B where
 end DifferentialGradedModule
 
 end
+end Stacks

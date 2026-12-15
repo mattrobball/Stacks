@@ -17,6 +17,7 @@ with the shift, `StacksDraft.CompactDevissage.mapTriangleHom τ T` is the morphi
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 namespace StacksDraft.CompactDevissage
@@ -49,3 +50,4 @@ def mapTriangleHom (T : Triangle D) : F.mapTriangle.obj T ⟶ G.mapTriangle.obj 
 end Shift
 
 end StacksDraft.CompactDevissage
+end Stacks

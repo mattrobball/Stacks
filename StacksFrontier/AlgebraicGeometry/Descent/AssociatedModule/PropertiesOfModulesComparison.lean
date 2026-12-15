@@ -118,18 +118,20 @@ for quasi-coherent modules; the site-by-site statements are cited in the proofs.
 * [Stacks Project, Tag 03ER](https://stacks.math.columbia.edu/tag/03ER)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {S : Scheme.{u}} (Bf : BigFppfSite.{u}) (hf : Bf.Contains S) (Be : BigEtaleSite.{u})
+variable {S : AlgebraicGeometry.Scheme.{u}} (Bf : BigFppfSite.{u}) (hf : Bf.Contains S) (Be : BigEtaleSite.{u})
   (he : Be.Contains S) (Bz : BigZariskiSite.{u}) (hz : Bz.Contains S)
 
 /-- **Descent, Lemma 05VG, for the property "free" (Modules on Sites, Definition 03DE (1)).**
@@ -455,18 +457,18 @@ on the small site `S_τ` for every `τ ∈ {smooth, syntomic, fppf}`. -/
 S_τ for τ ∈ {smooth, syntomic, fppf}"]
 theorem isFlat_iff_associatedModule (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent] :
     (∀ τ : SiteKind,
-      Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+      Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (zariskiRingedSite S).O) 𝓕 ↔
         Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
           (O := (BigFppfOver.baseRingedSite Bf S hf τ).O)
           ((BigFppfOver.baseAssociatedModule Bf S hf τ).obj 𝓕)) ∧
-      (Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+      (Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (zariskiRingedSite S).O) 𝓕 ↔
         Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (smallZariskiRingedSite Bz S hz).O)
           ((SmallZariski.associatedModule Bz S hz).obj 𝓕)) ∧
-      (Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+      (Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (zariskiRingedSite S).O) 𝓕 ↔
         Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (smallEtaleRingedSite Be S he).O)
           ((SmallEtale.associatedModule Be S he).obj 𝓕)) ∧
       ∀ κ : FlatSiteKind,
-        Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕 ↔
+        Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (zariskiRingedSite S).O) 𝓕 ↔
           Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u}
             (O := (SmallFlatSite.ringedSite Bf S hf κ).O)
             ((SmallFlatSite.associatedModule Bf S hf κ).obj 𝓕) :=
@@ -481,11 +483,11 @@ only if `𝓕^a` is coherent as an `𝒪`-module, at the comparison functors `�
 Proposition 03DX for the small sites `S_Zar` and `S_étale`. These are the sites, and locally
 Noetherian is the hypothesis, under which the source asserts the coherent case. -/
 @[stacks 05VG "coherent, S locally Noetherian: 𝓕 has 𝒫 ⇔ 𝓕ᵃ has 𝒫 on S_Zar and on S_étale"]
-theorem isCoherent_iff_associatedModule [IsLocallyNoetherian S] (𝓕 : S.Modules)
+theorem isCoherent_iff_associatedModule [AlgebraicGeometry.IsLocallyNoetherian S] (𝓕 : S.Modules)
     [𝓕.IsQuasicoherent] :
-    (𝓕.IsCoherent ↔
+    ((Root.SheafOfModules.IsCoherent 𝓕) ↔
         SheafOfModules.IsCoherentOnSite ((SmallZariski.associatedModule Bz S hz).obj 𝓕)) ∧
-      (𝓕.IsCoherent ↔
+      ((Root.SheafOfModules.IsCoherent 𝓕) ↔
         SheafOfModules.IsCoherentOnSite ((SmallEtale.associatedModule Be S he).obj 𝓕)) :=
   ⟨SmallZariski.isCoherentOnSite_associatedModule_iff Bz S hz 𝓕,
     SmallEtale.isCoherentOnSite_associatedModule_iff Be S he 𝓕⟩
@@ -493,3 +495,4 @@ theorem isCoherent_iff_associatedModule [IsLocallyNoetherian S] (𝓕 : S.Module
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

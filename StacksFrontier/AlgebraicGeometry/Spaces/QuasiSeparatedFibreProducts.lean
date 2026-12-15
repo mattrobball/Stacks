@@ -57,23 +57,25 @@ a morphism of schemes is tested on affine opens of the target.
 * [Stacks Project, Tag 0AHR](https://stacks.math.columbia.edu/tag/0AHR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Spaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Pullbacks of presheaves on a big fppf site over a scheme (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_quasiSeparatedFibreProducts
-    {T : Scheme.{u}} {hT : B.Contains T}
+    {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {X Y Z : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -81,7 +83,7 @@ local instance (priority := high) hasPullback_presheaf_quasiSeparatedFibreProduc
 /-- Binary products of presheaves on a big fppf site over a scheme (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasBinaryProduct_presheaf_quasiSeparatedFibreProducts
-    {T : Scheme.{u}} {hT : B.Contains T} (X Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
+    {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T} (X Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) :
     HasLimit (pair X Y) :=
   HasLimitsOfShape.has_limit _
 
@@ -99,30 +101,30 @@ fibre product one started with. -/
 private theorem exists_compactSpace_isoPullback_viewOverIntegers
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hqc : ∀ (U V : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X) (g : yoneda.obj V ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∃ W : BigFppfOver B S hS,
         CompactSpace ((BigFppfOver.toScheme B S hS).obj W) ∧
-        Nonempty (yoneda.obj W ≅ pullback f g))
-    (T₁ T₂ : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    (hT₁ : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T₁))
-    (hT₂ : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj T₂))
+        Nonempty (yoneda.obj W ≅ Limits.pullback f g))
+    (T₁ T₂ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hT₁ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T₁))
+    (hT₂ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj T₂))
     (a : yoneda.obj T₁ ⟶ viewOverIntegers B S hS hZ X)
     (b : yoneda.obj T₂ ⟶ viewOverIntegers B S hS hZ X) :
-    ∃ W : BigFppfOver B (⊤_ Scheme.{u}) hZ,
-      CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj W) ∧
-      Nonempty (yoneda.obj W ≅ pullback a b) := by
+    ∃ W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ,
+      CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj W) ∧
+      Nonempty (yoneda.obj W ≅ Limits.pullback a b) := by
   let base : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  let R := OverShriek.relocalizePresheafFunctor base
-  obtain ⟨ψ₁, hψ₁, σ₁, ha⟩ := OverShriek.exists_eq_relocalizeYonedaFactorIso_comp base a
-  obtain ⟨ψ₂, hψ₂, σ₂, hb⟩ := OverShriek.exists_eq_relocalizeYonedaFactorIso_comp base b
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor base
+  obtain ⟨ψ₁, hψ₁, σ₁, ha⟩ := CategoryTheory.OverShriek.exists_eq_relocalizeYonedaFactorIso_comp base a
+  obtain ⟨ψ₂, hψ₂, σ₂, hb⟩ := CategoryTheory.OverShriek.exists_eq_relocalizeYonedaFactorIso_comp base b
   obtain ⟨W, hW, ⟨eW⟩⟩ := hqc (Over.mk ψ₁) (Over.mk ψ₂) σ₁ σ₂ hT₁ hT₂
-  let eChange : pullback a b ≅ pullback (R.map σ₁) (R.map σ₂) := by
+  let eChange : Limits.pullback a b ≅ Limits.pullback (R.map σ₁) (R.map σ₂) := by
     rw [ha, hb]
-    exact HasLimit.isoOfNatIso (cospanExt (OverShriek.relocalizeYonedaFactorIso base hψ₁)
-      (OverShriek.relocalizeYonedaFactorIso base hψ₂) (Iso.refl _) (by simp [R]) (by simp [R]))
+    exact HasLimit.isoOfNatIso (cospanExt (CategoryTheory.OverShriek.relocalizeYonedaFactorIso base hψ₁)
+      (CategoryTheory.OverShriek.relocalizeYonedaFactorIso base hψ₂) (Iso.refl _) (by simp [R]) (by simp [R]))
   exact ⟨(Over.map base).obj W, hW,
-    ⟨((OverShriek.relocalizeYonedaIso base).app W).symm ≪≫ R.mapIso eW ≪≫
+    ⟨((CategoryTheory.OverShriek.relocalizeYonedaIso base).app W).symm ≪≫ R.mapIso eW ≪≫
       PreservesPullback.iso R σ₁ σ₂ ≪≫ eChange.symm⟩⟩
 
 /-- **Stacks 0AHR, (3) implies (1).** An algebraic space over `S` whose fibre products of pairs
@@ -137,35 +139,35 @@ representing the fibre product, hence quasi-compact. -/
 private theorem isAbsolutelyQuasiSeparated_of_affine_pullbacks
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : ∀ (U V : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X) (g : yoneda.obj V ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∃ W : BigFppfOver B S hS,
         CompactSpace ((BigFppfOver.toScheme B S hS).obj W) ∧
-        Nonempty (yoneda.obj W ≅ pullback f g)) :
+        Nonempty (yoneda.obj W ≅ Limits.pullback f g)) :
     IsAbsolutelyQuasiSeparated B S hS hZ X := by
   let base : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   let XR := viewOverIntegers B S hS hZ X
-  let Q := BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
-  have : MorphismProperty.RespectsIso (@QuasiCompact.{u}) :=
+  let Q := BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.QuasiCompact.{u}) :=
     (inferInstance : MorphismProperty.IsStableUnderBaseChange
-      (@QuasiCompact.{u} : MorphismProperty Scheme.{u})).respectsIso
-  let P := MorphismProperty.inverseImage (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) Q
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})).respectsIso
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q
   have : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage
-    (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) Q
+    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q
   change P.presheaf (diag XR)
-  have hXR : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ XR :=
-    isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ base X hX
+  have hXR : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ XR :=
+    isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ base X hX
   let hdiag := hXR.diagonal_representable
-  have : HasBinaryProducts (BigFppfOver B (⊤_ Scheme.{u}) hZ) :=
+  have : HasBinaryProducts (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have : HasEqualizers (BigFppfOver B (⊤_ Scheme.{u}) hZ) :=
+  have : HasEqualizers (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
     hasEqualizers_of_hasPullbacks_and_binary_products
   have : PreservesLimitsOfShape WalkingCospan Q := by
     apply comp_preservesLimitsOfShape
-  have : PreservesLimit (Functor.empty.{0} (BigFppfOver B (⊤_ Scheme.{u}) hZ)) Q := by
+  have : PreservesLimit (Functor.empty.{0} (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) Q := by
     apply preservesTerminal_of_iso Q
     refine Q.mapIso ((terminalIsTerminal :
-      IsTerminal (⊤_ BigFppfOver B (⊤_ Scheme.{u}) hZ)).uniqueUpToIso
+      IsTerminal (⊤_ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).uniqueUpToIso
         (Over.mkIdTerminal (X := B.obj hZ))) ≪≫ ?_
     exact Iso.refl (B.inclusion.obj (B.obj hZ))
   have : PreservesLimitsOfShape (Discrete PEmpty.{1}) Q :=
@@ -175,13 +177,13 @@ private theorem isAbsolutelyQuasiSeparated_of_affine_pullbacks
   apply MorphismProperty.relative.of_exists
   intro T g
   have hP : P (hdiag.snd g) := by
-    change QuasiCompact (Q.map (hdiag.snd g))
-    rw [quasiCompact_iff_forall_isAffineOpen]
+    change AlgebraicGeometry.QuasiCompact (Q.map (hdiag.snd g))
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     intro V hV
-    let T₀ := openSiteObject B (⊤_ Scheme.{u}) hZ T V
-    let i := openSiteObjectHom B (⊤_ Scheme.{u}) hZ T V
-    have hT₀aff : IsAffine (Q.obj T₀) := hV
-    have hmap : Q.map i = V.ι := map_openSiteObjectHom B (⊤_ Scheme.{u}) hZ T V
+    let T₀ := openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ T V
+    let i := openSiteObjectHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ T V
+    have hT₀aff : AlgebraicGeometry.IsAffine (Q.obj T₀) := hV
+    have hmap : Q.map i = V.ι := map_openSiteObjectHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ T V
     let g₀ := yoneda.map i ≫ g
     let a₀ := g₀ ≫ prod.fst
     let b₀ := g₀ ≫ prod.snd
@@ -217,7 +219,7 @@ private theorem isAbsolutelyQuasiSeparated_of_affine_pullbacks
     have hdiagClosed : AlgebraicGeometry.IsClosedImmersion (Q.map dSite) := by
       have hdiag' : AlgebraicGeometry.IsClosedImmersion
           (prod.lift (𝟙 (Q.obj T₀)) (𝟙 (Q.obj T₀))) := by
-        have : IsAffine (Q.obj T₀) := hT₀aff
+        have : AlgebraicGeometry.IsAffine (Q.obj T₀) := hT₀aff
         infer_instance
       let eArrow : Arrow.mk (Q.map dSite) ≅
           Arrow.mk (prod.lift (𝟙 (Q.obj T₀)) (𝟙 (Q.obj T₀))) :=
@@ -229,8 +231,8 @@ private theorem isAbsolutelyQuasiSeparated_of_affine_pullbacks
         (Functor.map_isPullback Q (Limits.isPullback_equalizer_prod w₁ w₂)).flip hdiagClosed
     have hEcompact : CompactSpace (Q.obj (equalizer w₁ w₂)) := by
       have : CompactSpace (Q.obj W) := hWcompact
-      exact QuasiCompact.compactSpace_of_compactSpace (Q.map (equalizer.ι w₁ w₂))
-    have hVpbcompact : CompactSpace (Q.obj (pullback (hdiag.snd g) i)) :=
+      exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (Q.map (equalizer.ι w₁ w₂))
+    have hVpbcompact : CompactSpace (Q.obj (Limits.pullback (hdiag.snd g) i)) :=
       compactSpace_of_iso (Q.mapIso (yoneda.preimageIso (hPastedPair.isoIsPullback _ _ hE ≪≫
         (PreservesEqualizer.iso yoneda w₁ w₂).symm)).symm) hEcompact
     have hschemeRep : IsPullback (Q.map (pullback.fst (hdiag.snd g) i))
@@ -238,7 +240,7 @@ private theorem isAbsolutelyQuasiSeparated_of_affine_pullbacks
       simpa only [hmap] using
         Functor.map_isPullback Q (IsPullback.of_hasPullback (hdiag.snd g) i)
     exact isCompact_iff_compactSpace.2
-      (compactSpace_of_iso (pullbackRestrictIsoRestrict (Q.map (hdiag.snd g)) V)
+      (compactSpace_of_iso (AlgebraicGeometry.pullbackRestrictIsoRestrict (Q.map (hdiag.snd g)) V)
         (compactSpace_of_iso hschemeRep.isoPullback hVpbcompact))
   exact ⟨hdiag.pullback g, hdiag.fst g, hdiag.snd g, hdiag.isPullback g, hP⟩
 
@@ -255,14 +257,14 @@ theorem isAbsolutelyQuasiSeparated_iff_compactSpace_pullback
         CompactSpace ((BigFppfOver.toScheme B S hS).obj V) →
         ∃ W : BigFppfOver B S hS,
           CompactSpace ((BigFppfOver.toScheme B S hS).obj W) ∧
-          Nonempty (yoneda.obj W ≅ pullback f g) := by
+          Nonempty (yoneda.obj W ≅ Limits.pullback f g) := by
   refine ⟨fun h U V f g hU hV => ?_, fun h => ?_⟩
   · have hrep := hX.diagonal_representable.of_diag f
     have hpb := hrep.isPullback' g
     exact ⟨hrep.pullback g,
       compactSpace_of_isAbsolutelyQuasiSeparated B S hS hZ h hpb hU hV, ⟨hpb.isoPullback⟩⟩
   · exact isAbsolutelyQuasiSeparated_of_affine_pullbacks B S hS hZ hX fun U V f g _ _ =>
-      h U V f g (Scheme.compactSpace_of_isAffine _) (Scheme.compactSpace_of_isAffine _)
+      h U V f g (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _)
 
 /-- **Stacks 0AHR, equivalence of (1) and (3).** It is enough to test quasi-compactness of the
 fibre products of Stacks 0AHR on pairs of *affine* schemes over the algebraic space. -/
@@ -272,16 +274,17 @@ theorem isAbsolutelyQuasiSeparated_iff_compactSpace_pullback_affine
     IsAbsolutelyQuasiSeparated B S hS hZ X ↔
       ∀ (U V : BigFppfOver B S hS)
         (f : yoneda.obj U ⟶ X) (g : yoneda.obj V ⟶ X),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
         ∃ W : BigFppfOver B S hS,
           CompactSpace ((BigFppfOver.toScheme B S hS).obj W) ∧
-          Nonempty (yoneda.obj W ≅ pullback f g) := by
+          Nonempty (yoneda.obj W ≅ Limits.pullback f g) := by
   refine ⟨fun h U V f g hU hV => ?_,
     isAbsolutelyQuasiSeparated_of_affine_pullbacks B S hS hZ hX⟩
   exact (isAbsolutelyQuasiSeparated_iff_compactSpace_pullback B S hS hZ X hX).mp h U V f g
-    (Scheme.compactSpace_of_isAffine _) (Scheme.compactSpace_of_isAffine _)
+    (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _) (AlgebraicGeometry.Scheme.compactSpace_of_isAffine _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

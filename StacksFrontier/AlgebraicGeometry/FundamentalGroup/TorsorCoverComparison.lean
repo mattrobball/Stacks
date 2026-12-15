@@ -40,23 +40,23 @@ namespace AlgebraicGeometry
 
 open Stacks.Kummer
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X) {n : ℕ}
+variable {X : Scheme.{u}} [ConnectedSpace X] (x : Stacks.AlgebraicGeometry.GeometricPoint X) {n : ℕ}
 
 omit [ConnectedSpace X] in
 /-- The underlying morphism of schemes of a morphism of finite étale covers is finite étale. -/
-theorem finiteEtale_left_of_hom {Y T : FiniteEtaleOver X} (q : T ⟶ Y) : finiteEtale q.left :=
-  MorphismProperty.of_postcomp finiteEtale (W' := finiteEtale) q.left Y.hom Y.prop
+theorem _root_.Stacks.AlgebraicGeometry.finiteEtale_left_of_hom {Y T : Stacks.AlgebraicGeometry.FiniteEtaleOver X} (q : T ⟶ Y) : Stacks.AlgebraicGeometry.finiteEtale q.left :=
+  MorphismProperty.of_postcomp Stacks.AlgebraicGeometry.finiteEtale (W' := Stacks.AlgebraicGeometry.finiteEtale) q.left Y.hom Y.prop
     (by rw [MorphismProperty.Over.w q]; exact T.prop)
 
 omit [ConnectedSpace X] in
 /-- If each `τ a` commutes with `q` over `Y`, then so do the underlying morphisms of schemes. -/
-theorem translation_left_comp {Y T : FiniteEtaleOver X} (q : T ⟶ Y) (τ : ZMod n → (T ⟶ T))
+theorem _root_.Stacks.AlgebraicGeometry.translation_left_comp {Y T : Stacks.AlgebraicGeometry.FiniteEtaleOver X} (q : T ⟶ Y) (τ : ZMod n → (T ⟶ T))
     (hτq : ∀ a, τ a ≫ q = q) (a : ZMod n) : (τ a).left ≫ q.left = q.left := by
   rw [← MorphismProperty.Comma.comp_left, hτq]
 
 omit [ConnectedSpace X] in
 /-- A lift of a geometric point to a coproduct lies in one component. -/
-theorem exists_eq_comp_sigmaι {ι : Type} [Finite ι] (Z : ι → Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.exists_eq_comp_sigmaι {ι : Type} [Finite ι] (Z : ι → Scheme.{u})
     (f : x.source ⟶ ∐ Z) : ∃ (a : ι) (t : x.source ⟶ Z a), t ≫ Sigma.ι Z a = f := by
   obtain ⟨a, y, hy⟩ := (sigmaOpenCover Z).exists_eq (f (default : x.source))
   have H : Set.range f ⊆ Set.range (Sigma.ι Z a) := by
@@ -70,16 +70,16 @@ variable [NeZero n]
 omit [ConnectedSpace X] in
 /-- On lifts of a geometric point, the torsor comparison is injective when the translations act
 freely on the fibre. -/
-theorem eq_of_comp_torsorComparison_eq {Y T : FiniteEtaleOver X} (q : T ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.eq_of_comp_torsorComparison_eq {Y T : Stacks.AlgebraicGeometry.FiniteEtaleOver X} (q : T ⟶ Y)
     (τ : ZMod n → (T ⟶ T)) (hτq : ∀ a, τ a ≫ q = q)
-    (hfree : ∀ (t : (finiteEtaleFiberFunctor x).obj T) (a b : ZMod n),
-      (finiteEtaleFiberFunctor x).map (τ a) t = (finiteEtaleFiberFunctor x).map (τ b) t → a = b)
+    (hfree : ∀ (t : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T) (a b : ZMod n),
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (τ a) t = (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (τ b) t → a = b)
     {g g' : x.source ⟶ ∐ fun _ : ZMod n => T.left}
-    (hg : g ≫ Sigma.desc (fun _ : ZMod n => T.hom) = x.hom)
-    (h : g ≫ torsorComparison (fun a => (τ a).left) (translation_left_comp q τ hτq) =
-      g' ≫ torsorComparison (fun a => (τ a).left) (translation_left_comp q τ hτq)) : g = g' := by
-  obtain ⟨a, t₀, rfl⟩ := exists_eq_comp_sigmaι x (fun _ : ZMod n => T.left) g
-  obtain ⟨b, t₀', rfl⟩ := exists_eq_comp_sigmaι x (fun _ : ZMod n => T.left) g'
+    (hg : g ≫ Limits.Sigma.desc (fun _ : ZMod n => T.hom) = x.hom)
+    (h : g ≫ torsorComparison (fun a => (τ a).left) (Stacks.AlgebraicGeometry.translation_left_comp q τ hτq) =
+      g' ≫ torsorComparison (fun a => (τ a).left) (Stacks.AlgebraicGeometry.translation_left_comp q τ hτq)) : g = g' := by
+  obtain ⟨a, t₀, rfl⟩ := Stacks.AlgebraicGeometry.exists_eq_comp_sigmaι x (fun _ : ZMod n => T.left) g
+  obtain ⟨b, t₀', rfl⟩ := Stacks.AlgebraicGeometry.exists_eq_comp_sigmaι x (fun _ : ZMod n => T.left) g'
   simp only [Category.assoc, ι_torsorComparison] at h
   have e₁ := congrArg (· ≫ pullback.fst q.left q.left) h
   have e := congrArg (· ≫ pullback.snd q.left q.left) h
@@ -92,15 +92,15 @@ theorem eq_of_comp_torsorComparison_eq {Y T : FiniteEtaleOver X} (q : T ⟶ Y)
 omit [ConnectedSpace X] [NeZero n] in
 /-- When the translations act transitively on the fibres of `q`, every lift of a geometric point
 to `T ×_Y T` is the image under the torsor comparison of a lift to `∐_a T`. -/
-theorem exists_comp_torsorComparison_eq {Y T : FiniteEtaleOver X} (q : T ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.exists_comp_torsorComparison_eq {Y T : Stacks.AlgebraicGeometry.FiniteEtaleOver X} (q : T ⟶ Y)
     (τ : ZMod n → (T ⟶ T)) (hτq : ∀ a, τ a ≫ q = q)
-    (htrans : ∀ t t' : (finiteEtaleFiberFunctor x).obj T,
-      (finiteEtaleFiberFunctor x).map q t = (finiteEtaleFiberFunctor x).map q t' →
-        ∃ a, (finiteEtaleFiberFunctor x).map (τ a) t = t')
+    (htrans : ∀ t t' : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T,
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map q t = (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map q t' →
+        ∃ a, (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (τ a) t = t')
     (g : x.source ⟶ pullback q.left q.left) (hg : g ≫ pullback.fst q.left q.left ≫ T.hom = x.hom) :
     ∃ r : x.source ⟶ ∐ fun _ : ZMod n => T.left,
-      r ≫ Sigma.desc (fun _ : ZMod n => T.hom) = x.hom ∧
-        r ≫ torsorComparison (fun a => (τ a).left) (translation_left_comp q τ hτq) = g := by
+      r ≫ Limits.Sigma.desc (fun _ : ZMod n => T.hom) = x.hom ∧
+        r ≫ torsorComparison (fun a => (τ a).left) (Stacks.AlgebraicGeometry.translation_left_comp q τ hτq) = g := by
   have h₂ : (g ≫ pullback.snd q.left q.left) ≫ T.hom = x.hom := by
     rw [Category.assoc, ← MorphismProperty.Over.w q, ← Category.assoc
       (pullback.snd _ _), ← pullback.condition, Category.assoc, MorphismProperty.Over.w q]
@@ -119,35 +119,35 @@ theorem exists_comp_torsorComparison_eq {Y T : FiniteEtaleOver X} (q : T ⟶ Y)
       exact congrArg Subtype.val ha
 
 /-- **A torsor of finite étale covers is a torsor scheme.** -/
-theorem isIso_torsorComparison_of_fiber {Y T : FiniteEtaleOver X} (q : T ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.isIso_torsorComparison_of_fiber {Y T : Stacks.AlgebraicGeometry.FiniteEtaleOver X} (q : T ⟶ Y)
     (τ : ZMod n → (T ⟶ T)) (hτq : ∀ a, τ a ≫ q = q)
-    (hfree : ∀ (t : (finiteEtaleFiberFunctor x).obj T) (a b : ZMod n),
-      (finiteEtaleFiberFunctor x).map (τ a) t = (finiteEtaleFiberFunctor x).map (τ b) t → a = b)
-    (htrans : ∀ t t' : (finiteEtaleFiberFunctor x).obj T,
-      (finiteEtaleFiberFunctor x).map q t = (finiteEtaleFiberFunctor x).map q t' →
-        ∃ a, (finiteEtaleFiberFunctor x).map (τ a) t = t') :
-    IsIso (torsorComparison (fun a => (τ a).left) (translation_left_comp q τ hτq)) := by
-  set Ψ := torsorComparison (fun a => (τ a).left) (translation_left_comp q τ hτq)
-  have hq := finiteEtale_left_of_hom q
-  let A : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ (Sigma.desc fun _ : ZMod n => T.hom)
+    (hfree : ∀ (t : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T) (a b : ZMod n),
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (τ a) t = (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (τ b) t → a = b)
+    (htrans : ∀ t t' : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T,
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map q t = (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map q t' →
+        ∃ a, (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (τ a) t = t') :
+    IsIso (torsorComparison (fun a => (τ a).left) (Stacks.AlgebraicGeometry.translation_left_comp q τ hτq)) := by
+  set Ψ := torsorComparison (fun a => (τ a).left) (Stacks.AlgebraicGeometry.translation_left_comp q τ hτq)
+  have hq := Stacks.AlgebraicGeometry.finiteEtale_left_of_hom q
+  let A : Stacks.AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ (Limits.Sigma.desc fun _ : ZMod n => T.hom)
     (Stacks.FundamentalGroup.finiteEtale_sigmaDesc fun _ => T.prop)
-  let B : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ (pullback.fst q.left q.left ≫ T.hom)
+  let B : Stacks.AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ (pullback.fst q.left q.left ≫ T.hom)
     (MorphismProperty.comp_mem _ _ _ (MorphismProperty.pullback_fst _ _ hq) T.prop)
   have hw : Ψ ≫ B.hom = A.hom := by
     refine Sigma.hom_ext _ _ fun a => ?_
     change Sigma.ι (fun _ : ZMod n => T.left) a ≫ Ψ ≫ pullback.fst q.left q.left ≫ T.hom =
-      Sigma.ι (fun _ : ZMod n => T.left) a ≫ Sigma.desc _
+      Sigma.ι (fun _ : ZMod n => T.left) a ≫ Limits.Sigma.desc _
     rw [Sigma.ι_comp_desc, ← Category.assoc, ι_torsorComparison, pullback.lift_fst_assoc,
       Category.id_comp]
   let Φ : A ⟶ B := MorphismProperty.Over.homMk Ψ hw
   have : IsIso Φ := by
-    have := reflectsIsomorphisms_finiteEtaleFiberFunctor x
-    suffices hb : Function.Bijective ((finiteEtaleFiberFunctor x).map Φ) by
-      have : IsIso ((finiteEtaleFiberFunctor x).map Φ) := (isIso_iff_bijective _).2 hb
-      exact isIso_of_reflects_iso Φ (finiteEtaleFiberFunctor x)
-    refine ⟨fun f f' h => Subtype.ext (eq_of_comp_torsorComparison_eq x q τ hτq hfree
+    have := Stacks.AlgebraicGeometry.reflectsIsomorphisms_finiteEtaleFiberFunctor x
+    suffices hb : Function.Bijective ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map Φ) by
+      have : IsIso ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map Φ) := (isIso_iff_bijective _).2 hb
+      exact isIso_of_reflects_iso Φ (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)
+    refine ⟨fun f f' h => Subtype.ext (Stacks.AlgebraicGeometry.eq_of_comp_torsorComparison_eq x q τ hτq hfree
       (g := f.val) (g' := f'.val) f.property (congrArg Subtype.val h)), fun f => ?_⟩
-    obtain ⟨r, hr, e⟩ := exists_comp_torsorComparison_eq x q τ hτq htrans f.val f.property
+    obtain ⟨r, hr, e⟩ := Stacks.AlgebraicGeometry.exists_comp_torsorComparison_eq x q τ hτq htrans f.val f.property
     exact ⟨⟨r, hr⟩, Subtype.ext e⟩
   refine ⟨(inv Φ).left, ?_, ?_⟩
   · change Φ.left ≫ (inv Φ).left = 𝟙 A.left
@@ -161,26 +161,26 @@ section CharacterTorsor
 
 open Stacks.LAdic
 
-variable {V : Subgroup (EtaleFundamentalGroup X x)}
-  (hV : IsOpen (V : Set (EtaleFundamentalGroup X x)))
+variable {V : Subgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)}
+  (hV : IsOpen (V : Set (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x)))
   (χ : V → ZMod n) (hadd : ∀ a b, χ (a * b) = χ a + χ b) (hχc : IsLocallyConstant χ)
 
 /-- **The torsor cover of a character of an open subgroup**, over a fixed cover `Y` with fibre
 `π₁ ⧸ V`: the cover `T` with fibre the induced torsor, the projection `q : T ⟶ Y` and the
 translations `τ_a`, compatibly with the identifications of the fibres at `x`. -/
-structure CharacterTorsorData (Y : FiniteEtaleOver X)
-    (eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V) where
+structure _root_.Stacks.AlgebraicGeometry.CharacterTorsorData (Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X)
+    (eY : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y ≃ Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V) where
   /-- The cover with fibre the induced torsor. -/
-  T : FiniteEtaleOver X
+  T : Stacks.AlgebraicGeometry.FiniteEtaleOver X
   /-- The fibre of `T`. -/
-  eT : (finiteEtaleFiberFunctor x).obj T ≃ InducedTorsor V χ hadd
-  eT_smul : ∀ (σ : EtaleFundamentalGroup X x) t, eT (σ • t) = σ • eT t
+  eT : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj T ≃ InducedTorsor V χ hadd
+  eT_smul : ∀ (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) t, eT (σ • t) = σ • eT t
   /-- The projection. -/
   q : T ⟶ Y
   /-- The translations. -/
   τ : ZMod n → (T ⟶ T)
-  q_apply : ∀ t, eY ((finiteEtaleFiberFunctor x).map q t) = InducedTorsor.proj (eT t)
-  τ_apply : ∀ a t, eT ((finiteEtaleFiberFunctor x).map (τ a) t) = InducedTorsor.translate a (eT t)
+  q_apply : ∀ t, eY ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map q t) = InducedTorsor.proj (eT t)
+  τ_apply : ∀ a t, eT ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (τ a) t) = InducedTorsor.translate a (eT t)
 
 variable {x χ hadd}
 
@@ -188,26 +188,26 @@ include hV in
 omit [NeZero n] in
 /-- For an open subgroup `V`, there is a finite étale cover of `X` whose fibre at `x` is
 `π₁ ⧸ V`, equivariantly. -/
-theorem exists_quotientCover :
-    ∃ (Y : FiniteEtaleOver X)
-      (e : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V),
-      ∀ (σ : EtaleFundamentalGroup X x) y, e (σ • y) = σ • e y := by
-  have : Finite (EtaleFundamentalGroup X x ⧸ V) := Subgroup.quotient_finite_of_isOpen V hV
-  exact exists_finiteEtaleOver_fiber_equiv x _ (isOpen_stabilizer_quotient x V hV)
+theorem _root_.Stacks.AlgebraicGeometry.exists_quotientCover :
+    ∃ (Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X)
+      (e : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y ≃ Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V),
+      ∀ (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) y, e (σ • y) = σ • e y := by
+  have : Finite (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V) := Subgroup.quotient_finite_of_isOpen V hV
+  exact Stacks.AlgebraicGeometry.exists_finiteEtaleOver_fiber_equiv x _ (Stacks.AlgebraicGeometry.isOpen_stabilizer_quotient x V hV)
 
 include hV hχc in
 /-- A locally constant character `χ` of an open subgroup `V` has a torsor cover over every cover
 whose fibre at `x` is equivariantly `π₁ ⧸ V`. -/
-theorem nonempty_characterTorsorData (Y : FiniteEtaleOver X)
-    (eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V)
-    (heY : ∀ (σ : EtaleFundamentalGroup X x) y, eY (σ • y) = σ • eY y) :
-    Nonempty (CharacterTorsorData x χ hadd Y eY) := by
-  obtain ⟨T, eT, heT⟩ := exists_inducedCharacterCover x χ hadd hV hχc
-  obtain ⟨q, hq⟩ := exists_hom_of_equivariant x (fun t => eY.symm (InducedTorsor.proj (eT t)))
+theorem _root_.Stacks.AlgebraicGeometry.nonempty_characterTorsorData (Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X)
+    (eY : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y ≃ Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V)
+    (heY : ∀ (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) y, eY (σ • y) = σ • eY y) :
+    Nonempty (Stacks.AlgebraicGeometry.CharacterTorsorData x χ hadd Y eY) := by
+  obtain ⟨T, eT, heT⟩ := Stacks.AlgebraicGeometry.exists_inducedCharacterCover x χ hadd hV hχc
+  obtain ⟨q, hq⟩ := Stacks.AlgebraicGeometry.exists_hom_of_equivariant x (fun t => eY.symm (InducedTorsor.proj (eT t)))
     (fun σ t => by
       apply eY.injective
       rw [Equiv.apply_symm_apply, heY, Equiv.apply_symm_apply, heT, InducedTorsor.proj_smul])
-  choose τ hτ using fun a : ZMod n => exists_hom_of_equivariant x
+  choose τ hτ using fun a : ZMod n => Stacks.AlgebraicGeometry.exists_hom_of_equivariant x
     (fun t => eT.symm (InducedTorsor.translate a (eT t))) (fun σ t => by
       apply eT.injective
       rw [Equiv.apply_symm_apply, heT, heT, Equiv.apply_symm_apply, InducedTorsor.translate_smul])
@@ -216,39 +216,39 @@ theorem nonempty_characterTorsorData (Y : FiniteEtaleOver X)
 
 namespace CharacterTorsorData
 
-variable {Y : FiniteEtaleOver X}
-  {eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V}
-  (D : CharacterTorsorData x χ hadd Y eY)
+variable {Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X}
+  {eY : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y ≃ Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V}
+  (D : Stacks.AlgebraicGeometry.CharacterTorsorData x χ hadd Y eY)
 
 omit [NeZero n] in
 /-- The translation by `0` is the identity. -/
-theorem τ_zero : D.τ 0 = 𝟙 D.T := by
-  refine finiteEtaleFiberFunctor_map_injective x fun t => D.eT.injective ?_
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.τ_zero : D.τ 0 = 𝟙 D.T := by
+  refine Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_injective x fun t => D.eT.injective ?_
   rw [D.τ_apply, InducedTorsor.translate_zero, CategoryTheory.Functor.map_id]
   rfl
 
 omit [NeZero n] in
 /-- The translation by `a + b` is the translation by `a` followed by the translation by `b`. -/
-theorem τ_add (a b : ZMod n) : D.τ (a + b) = D.τ a ≫ D.τ b := by
-  refine finiteEtaleFiberFunctor_map_injective x fun t => D.eT.injective ?_
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.τ_add (a b : ZMod n) : D.τ (a + b) = D.τ a ≫ D.τ b := by
+  refine Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_injective x fun t => D.eT.injective ?_
   rw [D.τ_apply, InducedTorsor.translate_add, CategoryTheory.Functor.map_comp]
-  change _ = D.eT ((finiteEtaleFiberFunctor x).map (D.τ b)
-    ((finiteEtaleFiberFunctor x).map (D.τ a) t))
+  change _ = D.eT ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (D.τ b)
+    ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (D.τ a) t))
   rw [D.τ_apply, D.τ_apply]
 
 omit [NeZero n] in
 /-- The translations are morphisms over `Y`. -/
-theorem τ_q (a : ZMod n) : D.τ a ≫ D.q = D.q := by
-  refine finiteEtaleFiberFunctor_map_injective x fun t => eY.injective ?_
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.τ_q (a : ZMod n) : D.τ a ≫ D.q = D.q := by
+  refine Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor_map_injective x fun t => eY.injective ?_
   rw [CategoryTheory.Functor.map_comp]
-  change eY ((finiteEtaleFiberFunctor x).map D.q ((finiteEtaleFiberFunctor x).map (D.τ a) t)) = _
+  change eY ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map D.q ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).map (D.τ a) t)) = _
   rw [D.q_apply, D.q_apply, D.τ_apply, InducedTorsor.proj_translate]
 
 /-- The torsor cover `T` of a character is a `ℤ/n`-torsor scheme over `Y`: the map
 `∐_a T ⟶ T ×_Y T`, `(t, a) ↦ (t, τ_a t)`, is an isomorphism. -/
-theorem isIso_torsorComparison :
-    IsIso (torsorComparison (fun a => (D.τ a).left) (translation_left_comp D.q D.τ D.τ_q)) :=
-  isIso_torsorComparison_of_fiber x D.q D.τ D.τ_q
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.isIso_torsorComparison :
+    IsIso (torsorComparison (fun a => (D.τ a).left) (Stacks.AlgebraicGeometry.translation_left_comp D.q D.τ D.τ_q)) :=
+  Stacks.AlgebraicGeometry.isIso_torsorComparison_of_fiber x D.q D.τ D.τ_q
     (fun t a b h => InducedTorsor.eq_of_translate_eq a b (D.eT t) (by
       rw [← D.τ_apply, ← D.τ_apply, h]))
     (fun t t' h => by
@@ -258,21 +258,21 @@ theorem isIso_torsorComparison :
 
 omit [NeZero n] in
 /-- Over a connected `Y`, the projection `q : T ⟶ Y` is surjective. -/
-theorem surjective_q [ConnectedSpace Y.left] : Function.Surjective D.q.left := by
-  let W : FiniteEtaleOver Y.left :=
-    MorphismProperty.Over.mk ⊤ D.q.left (finiteEtale_left_of_hom D.q)
+theorem _root_.Stacks.AlgebraicGeometry.CharacterTorsorData.surjective_q [ConnectedSpace Y.left] : Function.Surjective D.q.left := by
+  let W : Stacks.AlgebraicGeometry.FiniteEtaleOver Y.left :=
+    MorphismProperty.Over.mk ⊤ D.q.left (Stacks.AlgebraicGeometry.finiteEtale_left_of_hom D.q)
   have : Nonempty W.left := ⟨(D.eT.symm (InducedTorsor.mk 1 0)).val default⟩
-  exact surjective_of_finiteEtale W
+  exact Stacks.AlgebraicGeometry.surjective_of_finiteEtale W
 
 end CharacterTorsorData
 
 omit [NeZero n] in
 /-- The cover with fibre `π₁ ⧸ V` is connected. -/
-theorem connectedSpace_of_quotient_equiv (Y : FiniteEtaleOver X)
-    (eY : (finiteEtaleFiberFunctor x).obj Y ≃ EtaleFundamentalGroup X x ⧸ V)
-    (heY : ∀ (σ : EtaleFundamentalGroup X x) y, eY (σ • y) = σ • eY y) :
+theorem _root_.Stacks.AlgebraicGeometry.connectedSpace_of_quotient_equiv (Y : Stacks.AlgebraicGeometry.FiniteEtaleOver X)
+    (eY : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x).obj Y ≃ Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x ⧸ V)
+    (heY : ∀ (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) y, eY (σ • y) = σ • eY y) :
     ConnectedSpace Y.left :=
-  connectedSpace_left_of_isPretransitive x Y (eY.symm (QuotientGroup.mk 1)) fun y => by
+  Stacks.AlgebraicGeometry.connectedSpace_left_of_isPretransitive x Y (eY.symm (QuotientGroup.mk 1)) fun y => by
     obtain ⟨g, hg⟩ := QuotientGroup.mk_surjective (eY y)
     refine ⟨g, eY.injective ?_⟩
     rw [heY, Equiv.apply_symm_apply, ← hg]

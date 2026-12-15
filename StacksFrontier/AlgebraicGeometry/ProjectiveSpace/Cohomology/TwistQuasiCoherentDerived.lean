@@ -95,8 +95,8 @@ and the comparison itself is a change of spelling, not a lemma of the Stacks pro
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -122,7 +122,7 @@ def twistQcoh : Stacks.Duality.quasiCoherentDerivedCategory
     (AlgebraicGeometry.Proj (polyGrading R n)) :=
   ⟨(DerivedCategory.singleFunctor
       (AlgebraicGeometry.Proj (polyGrading R n)).Modules 0).obj
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d),
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d),
    Stacks.Duality.DerivedPushforward.derivedCategoryB_singleFunctor_obj _
      (isQuasicoherent_twistingSheaf R n d)⟩
 
@@ -132,7 +132,7 @@ theorem twistQcoh_obj :
     (twistQcoh R n d).obj =
       (DerivedCategory.singleFunctor
         (AlgebraicGeometry.Proj (polyGrading R n)).Modules 0).obj
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) :=
   rfl
 
 /-! ### Serre's computation against derived global sections -/

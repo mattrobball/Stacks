@@ -55,6 +55,7 @@ subcategory.
 * [Stacks Project, Tag 09RP](https://stacks.math.columbia.edu/tag/09RP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -64,15 +65,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Quasi-coherent cohomology descends along a first-order thickening.** Let `Z ⊂ Y` be a
 first-order thickening of algebraic spaces with inclusion `i`, and let `K ∈ D(𝒪_Y)`. If `Li^*K`
@@ -107,9 +109,9 @@ theorem qcohDerived_of_qcohDerived_smallEtaleDerivedModulePullback_of_isFirstOrd
   let eK : DerivedCategory.Q.obj P ≅ K :=
     ((DerivedCategory.quotientCompQhIso _).app P).symm ≪≫ asIso (DerivedCategory.Qh.map s) ≪≫
       (DerivedCategory.quotientCompQhIso _).app _ ≪≫ DerivedCategory.Q.objObjPreimageIso K
-  have hpb : ∀ n : ℤ, ((((smallEtaleRingedToposHom B S hS
+  have hpb : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((((smallEtaleRingedToposHom B S hS
       (subspaceInclusion B S hS Y Z)).toModulesHom.pullbackModules.mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj P).homology n).IsQuasicoherentOnSite := fun n =>
+        (ComplexShape.up ℤ)).obj P).homology n)) := fun n =>
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((DerivedCategory.homologyFunctor _ n).mapIso
           ((smallEtaleDerivedModulePullback B S hS (subspaceInclusion B S hS Y Z)).mapIso eK.symm ≪≫
@@ -117,7 +119,7 @@ theorem qcohDerived_of_qcohDerived_smallEtaleDerivedModulePullback_of_isFirstOrd
         (DerivedCategory.homologyFunctorFactors _ n).app _) (hK n)
   have hpk := (smallEtaleModuleKFlat_pullbackMapHomotopy B S hS
     (subspaceInclusion B S hS Y Z) _ hPK).1
-  have key : ∀ (G : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1), G.IsQuasicoherentOnSite →
+  have key : ∀ (G : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1), (SheafOfModules.IsQuasicoherentOnSite G) →
       ∀ (M : Modules.{u, u} B S hS Y.obj Y.property),
         (M ≅ (modulePushforward B S hS (subspaceInclusion B S hS Y Z)).obj G) →
         QcohDerived B S hS Y (DerivedCategory.Q.obj
@@ -182,7 +184,7 @@ theorem qcohDerived_of_qcohDerived_smallEtaleDerivedModulePullback_of_isFirstOrd
     (key _ (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
         (subspaceInclusion B S hS Y Z) _ (isQuasicoherentOnSite_definingIdealSheaf B S hS Y Z))
       _ (firstOrderConormalModuleIso B S hS Z hZ))
-    (key _ (SheafOfModules.isQuasicoherentOnSite_unit _) _ (Iso.refl _))
+    (key _ (Root.SheafOfModules.isQuasicoherentOnSite_unit _) _ (Iso.refl _))
   have h₂' := (qcohDerived_Q_obj_iff B S hS _).1 h₂
   intro n
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -196,3 +198,5 @@ theorem qcohDerived_of_qcohDerived_smallEtaleDerivedModulePullback_of_isFirstOrd
       (DerivedCategory.homologyFunctor _ n).mapIso eK) (h₂' n)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

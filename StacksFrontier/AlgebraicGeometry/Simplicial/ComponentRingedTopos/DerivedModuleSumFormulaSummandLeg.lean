@@ -75,9 +75,10 @@ why the summand equation is not stated at the sheaf spelling first and transport
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -244,3 +245,4 @@ theorem derivedModuleSumFormulaSummand_of_moduleSumFormulaLegEq
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

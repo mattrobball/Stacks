@@ -79,9 +79,10 @@ localization map are each a computation on those values.
 * [Stacks Project, Tag 0BZM](https://stacks.math.columbia.edu/tag/0BZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -628,7 +629,7 @@ end Theta
 
 section Model
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- A universe lift of modules that does not change the universe induces the identity on the
 derived category: on cochain complexes it is degreewise `ULift.moduleEquiv`, and
@@ -730,7 +731,7 @@ end Model
 
 section Main
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 variable {A B : Type u} [CommRing A] [CommRing B] [IsNoetherianRing A] [IsNoetherianRing B]
 
@@ -828,3 +829,4 @@ end Main
 end Dualizing
 
 end
+end Stacks

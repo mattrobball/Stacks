@@ -81,9 +81,10 @@ in the other direction, gives the steps as the source states them.
 * [Stacks 06NZ](https://stacks.math.columbia.edu/tag/06NZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe x w v₁ u₁ v₂ u₂
 
@@ -113,7 +114,7 @@ of hypothesis (1), carrying an object of 𝒮 over each of its members"]
 theorem exists_covering_fiber_nonempty_of_cofinal_h1_isZero
     (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞)
     [HasSheafify J AddCommGrpCat.{v₁}] [HasExt.{x} (Sheaf J AddCommGrpCat.{v₁})]
-    (hne : p.LocallyNonempty J) (𝒢 : Sheaf J AddCommGrpCat.{v₁}) (U : 𝒞)
+    (hne : (Functor.LocallyNonempty p J)) (𝒢 : Sheaf J AddCommGrpCat.{v₁}) (U : 𝒞)
     (hcof : ∀ R ∈ J U, ∃ (I : Type w) (V : I → 𝒞) (f : ∀ i, V i ⟶ U),
       Sieve.ofArrows V f ∈ J U ∧ Sieve.ofArrows V f ≤ R ∧
       (∀ i, IsZero (Sheaf.H' 𝒢 1 (V i))) ∧
@@ -149,7 +150,7 @@ asserted object, and it reads off clause (3) of Stacks 02ZI
 (`CategoryTheory.Functor.IsStackInGroupoids.effective_descent`); the corrected gluing data that
 the source feeds to it is not constructed here. -/
 theorem nonempty_fiber_of_descentDatum {p : 𝒮 ⥤ 𝒞} {J : GrothendieckTopology 𝒞}
-    (hst : IsStackInGroupoids.{w} p J) {U : 𝒞} {I : Type w}
+    (hst : Functor.IsStackInGroupoids.{w} p J) {U : 𝒞} {I : Type w}
     (V : I → 𝒞) (f : ∀ i, V i ⟶ U) (hcov : Sieve.ofArrows V f ∈ J U)
     (Vij : I → I → 𝒞) (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
@@ -161,7 +162,7 @@ theorem nonempty_fiber_of_descentDatum {p : 𝒮 ⥤ 𝒞} {J : GrothendieckTopo
     (hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j)
     (hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j)
     (hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k)
-    (D : DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃) :
+    (D : Functor.DescentDatum p V f Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃) :
     Nonempty (p.Fiber U) := by
   obtain ⟨y, hy, -⟩ := hst.effective_descent V f hcov Vij pr₁ pr₂ hVij Vijk s₁₂ s₂₃ hVijk
     q₁ q₂ q₃ hq₁ hq₂ hq₃ D
@@ -170,3 +171,4 @@ theorem nonempty_fiber_of_descentDatum {p : 𝒮 ⥤ 𝒞} {J : GrothendieckTopo
 end CategoryTheory.Gerbe
 
 end
+end Stacks

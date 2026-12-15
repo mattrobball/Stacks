@@ -54,11 +54,13 @@ left, for a module which is moreover an `R`-algebra, is
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 open CategoryTheory TensorProduct
 
 namespace CharacterModule
+open scoped _root_.CharacterModule
 
 variable {R : Type u} [CommRing R]
 
@@ -72,8 +74,8 @@ variable {M₁ M₁' M₂ M₂' : Type v}
 both variables: conjugating `C(f ⊗ g)` by it gives `φ ↦ C(g) ∘ φ ∘ f`. -/
 @[stacks 08WS "naturality of the adjunction isomorphism"]
 theorem dual_map_conj_homEquiv (f : M₁ →ₗ[R] M₁') (g : M₂ →ₗ[R] M₂') :
-    homEquiv.symm.toLinearMap ∘ₗ dual (TensorProduct.map f g) ∘ₗ homEquiv.toLinearMap =
-      LinearMap.compRight R (dual g) ∘ₗ LinearMap.lcomp R (CharacterModule M₂') f :=
+    _root_.CharacterModule.homEquiv.symm.toLinearMap ∘ₗ _root_.CharacterModule.dual (TensorProduct.map f g) ∘ₗ _root_.CharacterModule.homEquiv.toLinearMap =
+      LinearMap.compRight R (_root_.CharacterModule.dual g) ∘ₗ LinearMap.lcomp R (CharacterModule M₂') f :=
   rfl
 
 end Naturality
@@ -86,7 +88,7 @@ variable (M Q : Type v) [AddCommGroup M] [Module R M] [AddCommGroup Q] [Module R
 remark read with the tensor factor on the right. -/
 noncomputable def tensorRightHomEquiv :
     CharacterModule (M ⊗[R] Q) ≃ₗ[R] (Q →ₗ[R] CharacterModule M) :=
-  (CharacterModule.congr (TensorProduct.comm R M Q)).trans homEquiv.symm
+  (CharacterModule.congr (TensorProduct.comm R M Q)).trans _root_.CharacterModule.homEquiv.symm
 
 variable {M Q}
 
@@ -147,7 +149,7 @@ private theorem tensorRightMap_ext
 
 /-- Tensoring with `Q` inside `C` takes the dual of `u` to the dual of `u ⊗ 1_Q`. -/
 theorem tensorRightMap_dual (u : N →ₗ[R] M) :
-    tensorRightMap (dual u) Q = dual (u.rTensor Q) := by
+    tensorRightMap (_root_.CharacterModule.dual u) Q = _root_.CharacterModule.dual (u.rTensor Q) := by
   refine tensorRightMap_ext Q fun χ n q => ?_
   rw [tensorRightMap_apply_tmul]
   change tensorRightHomEquiv M Q χ q (u n) = χ (u.rTensor Q (n ⊗ₜ[R] q))
@@ -175,10 +177,10 @@ character-module duals of `u`, `v : N → M` and `w : P → N`, then so is
 `C(M ⊗_R Q) ⇉ C(N ⊗_R Q) → C(P ⊗_R Q)`, for any `R`-module `Q`. -/
 @[stacks 08WS "split coequalizers of character modules are preserved by tensoring inside C"]
 noncomputable def isSplitCoequalizer_dual_rTensor (u v : N →ₗ[R] M) (w : P →ₗ[R] N)
-    (q : IsSplitCoequalizer (ModuleCat.ofHom (dual u)) (ModuleCat.ofHom (dual v))
-      (ModuleCat.ofHom (dual w))) :
-    IsSplitCoequalizer (ModuleCat.ofHom (dual (u.rTensor Q)))
-      (ModuleCat.ofHom (dual (v.rTensor Q))) (ModuleCat.ofHom (dual (w.rTensor Q))) := by
+    (q : IsSplitCoequalizer (ModuleCat.ofHom (_root_.CharacterModule.dual u)) (ModuleCat.ofHom (_root_.CharacterModule.dual v))
+      (ModuleCat.ofHom (_root_.CharacterModule.dual w))) :
+    IsSplitCoequalizer (ModuleCat.ofHom (_root_.CharacterModule.dual (u.rTensor Q)))
+      (ModuleCat.ofHom (_root_.CharacterModule.dual (v.rTensor Q))) (ModuleCat.ofHom (_root_.CharacterModule.dual (w.rTensor Q))) := by
   refine {
     rightSection := ModuleCat.ofHom (tensorRightMap q.rightSection.hom Q)
     leftSection := ModuleCat.ofHom (tensorRightMap q.leftSection.hom Q)
@@ -189,25 +191,25 @@ noncomputable def isSplitCoequalizer_dual_rTensor (u v : N →ₗ[R] M) (w : P �
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom]
     have h := congrArg ModuleCat.Hom.hom q.condition
-    change (dual w).comp (dual u) = (dual w).comp (dual v) at h
+    change (_root_.CharacterModule.dual w).comp (_root_.CharacterModule.dual u) = (_root_.CharacterModule.dual w).comp (_root_.CharacterModule.dual v) at h
     simpa only [tensorRightMap_comp, tensorRightMap_dual] using
       congrArg (fun k => tensorRightMap k Q) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
     have h := congrArg ModuleCat.Hom.hom q.rightSection_π
-    change (dual w).comp q.rightSection.hom = LinearMap.id at h
+    change (_root_.CharacterModule.dual w).comp q.rightSection.hom = LinearMap.id at h
     simpa only [tensorRightMap_comp, tensorRightMap_dual, tensorRightMap_id] using
       congrArg (fun k => tensorRightMap k Q) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, ModuleCat.hom_id]
     have h := congrArg ModuleCat.Hom.hom q.leftSection_bottom
-    change (dual v).comp q.leftSection.hom = LinearMap.id at h
+    change (_root_.CharacterModule.dual v).comp q.leftSection.hom = LinearMap.id at h
     simpa only [tensorRightMap_comp, tensorRightMap_dual, tensorRightMap_id] using
       congrArg (fun k => tensorRightMap k Q) h
   · apply ModuleCat.hom_ext
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom]
     have h := congrArg ModuleCat.Hom.hom q.leftSection_top
-    change (dual u).comp q.leftSection.hom = q.rightSection.hom.comp (dual w) at h
+    change (_root_.CharacterModule.dual u).comp q.leftSection.hom = q.rightSection.hom.comp (_root_.CharacterModule.dual w) at h
     simpa only [tensorRightMap_comp, tensorRightMap_dual] using
       congrArg (fun k => tensorRightMap k Q) h
 
@@ -225,3 +227,4 @@ add_to_stacks 08WS "the displayed formula for the isomorphism"
   CharacterModule.homEquiv_symm_apply_apply_apply
 
 end Registrations
+end Stacks

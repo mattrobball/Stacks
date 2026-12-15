@@ -52,7 +52,7 @@ variable {X Y : Scheme.{u}} (g : X ⟶ Y) (M : Y.Modules) [IsInvertibleModule Y 
 open.** This is `Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections`
 read as an equality of opens. -/
 theorem nvOpen_pullbackGlobalSections (s : Γ(M, ⊤)) :
-    nvOpen ((Scheme.Modules.pullback g).obj M) (pullbackGlobalSections g M s) =
+    nvOpen ((Scheme.Modules.pullback g).obj M) (AlgebraicGeometry.pullbackGlobalSections g M s) =
       g ⁻¹ᵁ nvOpen M s :=
   TopologicalSpace.Opens.ext
     (Stacks.NonvanishingPullback.preimage_nonvanishingLocus_pullbackGlobalSections g M s).symm
@@ -67,11 +67,11 @@ along the unit of the pullback–pushforward adjunction, which is semilinear
 (`Stacks.TwistPullbackPinned.pullbackGlobalSections_res`). -/
 theorem div_pullbackGlobalSections (t a : Γ(M, ⊤)) {V : Y.Opens} (hV : V ≤ nvOpen M t)
     {W : X.Opens}
-    (hW : W ≤ nvOpen ((Scheme.Modules.pullback g).obj M) (pullbackGlobalSections g M t))
+    (hW : W ≤ nvOpen ((Scheme.Modules.pullback g).obj M) (AlgebraicGeometry.pullbackGlobalSections g M t))
     (hWV : W ≤ g ⁻¹ᵁ V) :
-    div (pullbackGlobalSections g M t) hW (resT W (pullbackGlobalSections g M a)) =
+    div (AlgebraicGeometry.pullbackGlobalSections g M t) hW (resT W (AlgebraicGeometry.pullbackGlobalSections g M a)) =
       g.appLE V W hWV (div t hV (resT V a)) := by
-  refine (eq_div (pullbackGlobalSections g M t) hW ?_).symm
+  refine (eq_div (AlgebraicGeometry.pullbackGlobalSections g M t) hW ?_).symm
   have h0 : div t hV (resT V a) • resT V t = resT V a := div_smul t hV _
   have h1 := congrArg (Stacks.TwistPullbackPinned.pullbackSectionOn g M V) h0
   rw [Stacks.TwistPullbackPinned.pullbackSectionOn_smul,
@@ -80,7 +80,7 @@ theorem div_pullbackGlobalSections (t a : Γ(M, ⊤)) {V : Y.Opens} (hV : V ≤ 
   have h2 := congrArg (resM (L := (Scheme.Modules.pullback g).obj M) hWV) h1
   rw [resM_smul, resM_resT, resM_resT] at h2
   refine Eq.trans ?_ h2
-  refine congrArg (fun z => z • resT W (pullbackGlobalSections g M t)) ?_
+  refine congrArg (fun z => z • resT W (AlgebraicGeometry.pullbackGlobalSections g M t)) ?_
   have happ : ∀ d : Γ(Y, V), resO hWV (g.app V d) = g.appLE V W hWV d := by
     intro d
     rw [Scheme.Hom.app_eq_appLE]
@@ -92,9 +92,9 @@ theorem div_pullbackGlobalSections (t a : Γ(M, ⊤)) {V : Y.Opens} (hV : V ≤ 
 ratios.** -/
 theorem resO_ratio_pullbackGlobalSections {ι : Type*} (s : ι → Γ(M, ⊤)) (i k : ι)
     {W : X.Opens}
-    (hW : W ≤ nvCover (fun l => pullbackGlobalSections g M (s l)) i)
+    (hW : W ≤ nvCover (fun l => AlgebraicGeometry.pullbackGlobalSections g M (s l)) i)
     (hWV : W ≤ g ⁻¹ᵁ nvCover s i) :
-    resO hW (ratio (fun l => pullbackGlobalSections g M (s l)) i k) =
+    resO hW (ratio (fun l => AlgebraicGeometry.pullbackGlobalSections g M (s l)) i k) =
       g.appLE (nvCover s i) W hWV (ratio s i k) := by
   rw [ratio, Stacks.TwistPullbackPinned.resO_div, resM_resT,
     div_pullbackGlobalSections g M (s i) (s k) le_rfl hW hWV, ratio]

@@ -285,7 +285,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (A : SheafOfModules.GradedAlgebra.{w, w} (toRingCat J Osharp)) (d : ℤ)
+  (A : SheafOfModules.GradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (d : ℤ)
 
 /-- **The multiplication of the `d`-th Veronese regrading, as a morphism out of the tensor product
 sheaf, is the multiplication of `A` in the degrees `(nd, md)` followed by the transport of degrees

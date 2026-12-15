@@ -81,10 +81,10 @@ theorem subsingleton_hom_of_isZero_homology_derivedTensorDual
       (RΓ.obj (((derTensor X.toRingedSpace).tensor.obj
         (Stacks.SheafOfModules.derivedDual X.sheaf K)).obj M)))) :
     Subsingleton (K ⟶ M) :=
-  RingedSite.subsingleton_hom_of_isZero_homology_derivedTensorDual
+  AlgebraicGeometry.RingedSite.subsingleton_hom_of_isZero_homology_derivedTensorDual
     (Stacks.SheafOfModules.ringedSite X.sheaf) K M
     ((Stacks.Cohomology.PerfectComplexes.isPerfect_iff_ringedSite X.toRingedSpace K).1 hK)
-    ((isZero_homology_derivedModuleGlobalSections_iff X RΓ α _ 0).mpr h)
+    ((AlgebraicGeometry.isZero_homology_derivedModuleGlobalSections_iff X RΓ α _ 0).mpr h)
 
 end Stacks.DerivedQCoh
 

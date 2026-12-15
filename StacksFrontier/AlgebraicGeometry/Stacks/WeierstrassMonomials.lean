@@ -18,9 +18,10 @@ expansion of `y²` in them is the Weierstrass equation.
 * `AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.ySq`: the square of `y`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios (mulSections secOf)
 open Stacks.GradedSections (powSections sectionRing)
@@ -198,3 +199,4 @@ end SectionRing
 end AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
 end
+end Stacks

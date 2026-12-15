@@ -45,6 +45,7 @@ statement of the source.
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,9 +53,10 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The global evaluation maps at equal points agree through the transport isomorphism. -/
-private theorem Γevaluation_eqToHom {Z : Scheme.{u}} {a b : Z} (hab : a = b) :
+private theorem Γevaluation_eqToHom {Z : AlgebraicGeometry.Scheme.{u}} {a b : Z} (hab : a = b) :
     Z.Γevaluation a ≫ eqToHom (congrArg (fun z => Z.residueField z) hab) =
       Z.Γevaluation b := by
   cases hab
@@ -74,27 +76,27 @@ sections.** Let `sX : X ⟶ Spec R` and `sY : Y ⟶ Spec R` with `R` a domain, l
 points with the same image, that image being the generic point of `Spec R`, and let `g` be a
 morphism of the residue fields at `x` and `y`. If the two composites out of the global sections
 of `Spec R` agree, then `g` commutes with the residue field maps of `sX` and `sY`. -/
-theorem residueFieldMap_comp_eq_of_appTop {R : CommRingCat.{u}} [IsDomain R] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec R) (sY : Y ⟶ Spec R) {x : X} {y : Y}
-    (h : sX x = sY y) (hy : sY y = genericPoint (Spec R))
+theorem residueFieldMap_comp_eq_of_appTop {R : CommRingCat.{u}} [IsDomain R] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec R) (sY : Y ⟶ AlgebraicGeometry.Spec R) {x : X} {y : Y}
+    (h : sX x = sY y) (hy : sY y = genericPoint (AlgebraicGeometry.Spec R))
     (g : X.residueField x ⟶ Y.residueField y)
     (hglobal : sX.appTop ≫ X.Γevaluation x ≫ g = sY.appTop ≫ Y.Γevaluation y) :
     h ▸ (sX.residueFieldMap x ≫ g) = sY.residueFieldMap y := by
   rw [cast_residueField_hom h]
   let _ := specResidueFieldAlgebra R (sY y)
-  have _ : IsLocalization (nonZeroDivisors R) ((Spec R).residueField (sY y)) :=
+  have _ : IsLocalization (nonZeroDivisors R) ((AlgebraicGeometry.Spec R).residueField (sY y)) :=
     isFractionRing_specResidueField R (sY y) hy
-  have hR : (Spec R).Γevaluation (sY y) ≫ sY.residueFieldMap y =
-      sY.appTop ≫ Y.Γevaluation y := Scheme.Γevaluation_naturality sY y
-  have hL : (Spec R).Γevaluation (sY y) ≫
-      (eqToHom (congrArg (fun z => (Spec R).residueField z) h.symm) ≫
+  have hR : (AlgebraicGeometry.Spec R).Γevaluation (sY y) ≫ sY.residueFieldMap y =
+      sY.appTop ≫ Y.Γevaluation y := AlgebraicGeometry.Scheme.Γevaluation_naturality sY y
+  have hL : (AlgebraicGeometry.Spec R).Γevaluation (sY y) ≫
+      (eqToHom (congrArg (fun z => (AlgebraicGeometry.Spec R).residueField z) h.symm) ≫
         sX.residueFieldMap x ≫ g) = sX.appTop ≫ X.Γevaluation x ≫ g := by
     rw [← Category.assoc, Γevaluation_eqToHom h.symm, ← Category.assoc,
-      Scheme.Γevaluation_naturality, Category.assoc]
+      AlgebraicGeometry.Scheme.Γevaluation_naturality, Category.assoc]
   have key := hL.trans (hglobal.trans hR.symm)
   refine hom_ext_of_isLocalization (nonZeroDivisors R) ?_
-  have halg : CommRingCat.ofHom (algebraMap R ((Spec R).residueField (sY y))) =
-      (Scheme.ΓSpecIso R).inv ≫ (Spec R).Γevaluation (sY y) := rfl
+  have halg : CommRingCat.ofHom (algebraMap R ((AlgebraicGeometry.Spec R).residueField (sY y))) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ (AlgebraicGeometry.Spec R).Γevaluation (sY y) := rfl
   rw [halg]
   simp only [Category.assoc]
   rw [key]
@@ -105,10 +107,10 @@ the spectrum of a domain, whose generic points both lie over the generic point o
 whose residue fields there are isomorphic compatibly with the global sections, have isomorphic
 nonempty open subschemes over the base. -/
 theorem exists_nonempty_open_iso_of_residueFieldIso_of_appTop {R : CommRingCat.{u}} [IsDomain R]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec R) (sY : Y ⟶ Spec R) [IsIntegral X] [IsIntegral Y]
-    [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
-    (hX : sX (genericPoint X) = genericPoint (Spec R))
-    (hY : sY (genericPoint Y) = genericPoint (Spec R))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec R) (sY : Y ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+    [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType sY]
+    (hX : sX (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R))
+    (hY : sY (genericPoint Y) = genericPoint (AlgebraicGeometry.Spec R))
     (e : X.residueField (genericPoint X) ≅ Y.residueField (genericPoint Y))
     (hglobal : sX.appTop ≫ X.Γevaluation (genericPoint X) ≫ e.hom =
       sY.appTop ≫ Y.Γevaluation (genericPoint Y)) :
@@ -120,3 +122,4 @@ theorem exists_nonempty_open_iso_of_residueFieldIso_of_appTop {R : CommRingCat.{
 end AlgebraicGeometry
 
 end
+end Stacks

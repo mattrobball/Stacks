@@ -122,14 +122,14 @@ exact sequence `S`, if `R^{d+1} F(X₁)` vanishes then the image of `S` under `R
 `R^d F(X₂) ⟶ R^d F(X₃)` is an epimorphism. -/
 theorem exact_and_epi_map_rightDerived_of_isZero (F : C ⥤ D) [F.Additive]
     {S : ShortComplex C} (hS : S.ShortExact) (d : ℕ)
-    (h₁ : IsZero ((F.rightDerivedPlus ((d : ℤ) + 1)).obj S.X₁)) :
+    (h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus F ((d : ℤ) + 1))).obj S.X₁)) :
     (S.map (F.rightDerived d)).Exact ∧ Epi ((F.rightDerived d).map S.g) := by
   obtain ⟨hex, hepi⟩ :=
     exact_and_epi_map_rightDerivedPlus_of_isZero F hS (d : ℤ) ((d : ℤ) + 1) rfl h₁
   set e := Stacks.DerivedIndexing.rightDerivedIso F d
   have iso : (S.map (F.rightDerived d)) ≅
-      ShortComplex.mk ((F.rightDerivedPlus (d : ℤ)).map S.f)
-        ((F.rightDerivedPlus (d : ℤ)).map S.g)
+      ShortComplex.mk (((CategoryTheory.Functor.rightDerivedPlus F (d : ℤ))).map S.f)
+        (((CategoryTheory.Functor.rightDerivedPlus F (d : ℤ))).map S.g)
         (rightDerivedPlus_map_f_comp_map_g F hS (d : ℤ)) :=
     ShortComplex.isoMk (e.app S.X₁) (e.app S.X₂) (e.app S.X₃)
       (e.hom.naturality S.f).symm (e.hom.naturality S.g).symm
@@ -164,13 +164,13 @@ theorem interCompactOpenIsCompact_scheme (X : Scheme.{u}) [QuasiSeparatedSpace (
 sums**, as a functor valued in `Γ(X, ⊤)`-modules. -/
 theorem preservesColimitsOfShape_discrete_rightDerived_moduleGlobalSections (X : Scheme.{u})
     [CompactSpace (X : Type u)] [QuasiSeparatedSpace (X : Type u)] (q : ℕ) (J : Type u) :
-    PreservesColimitsOfShape (Discrete J) ((moduleGlobalSections X).rightDerived q) := by
+    PreservesColimitsOfShape (Discrete J) ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q) := by
   have h1 : PreservesColimitsOfShape (Discrete J) (Hfunctor X.ringCatSheaf ⊤ q) :=
     Stacks.Cohomology.DirectSum.preservesColimitsOfShape_discrete_Hfunctor X.ringCatSheaf
       (hasBasisOfCompactOpens_scheme X) (interCompactOpenIsCompact_scheme X) ⊤
       (by simpa using CompactSpace.isCompact_univ) q J
   have h2 : PreservesColimitsOfShape (Discrete J)
-      ((moduleGlobalSections X).rightDerived q ⋙
+      ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived q ⋙
         forget₂ (ModuleCat.{u} Γ(X, ⊤)) AddCommGrpCat.{u}) :=
     @preservesColimitsOfShape_of_natIso _ _ _ _ _ _ _ _
       (Stacks.Cohomology.ModuleComparison.rightDerivedEvaluationForgetIso
@@ -185,22 +185,22 @@ from the quasi-coherent modules on `X` to `Γ(X, ⊤)`-modules. -/
 noncomputable def qcohCohomology (X : Scheme.{u}) (d : ℕ) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤ ModuleCat.{u} Γ(X, ⊤) :=
   ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) ⋙
-    (moduleGlobalSections X).rightDerived d
+    (Cohomology.AffineBase.moduleGlobalSections X).rightDerived d
 
 /-- `qcohCohomology` is additive: both factors are. -/
 instance additive_qcohCohomology (X : Scheme.{u}) (d : ℕ) : (qcohCohomology X d).Additive where
-  map_add := ((moduleGlobalSections X).rightDerived d).map_add
+  map_add := ((Cohomology.AffineBase.moduleGlobalSections X).rightDerived d).map_add
 
 /-- **In the top degree, cohomology is right exact on quasi-coherent modules**: if
 `H^{d+1}(X, F) = 0` for every quasi-coherent `F`, then `qcohCohomology X d` preserves finite
 colimits. -/
 theorem preservesFiniteColimits_qcohCohomology (X : Scheme.{u}) (d : ℕ)
     (hvan : ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((moduleGlobalSections X).rightDerivedPlus ((d : ℤ) + 1)).obj F)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) ((d : ℤ) + 1))).obj F)) :
     PreservesFiniteColimits (qcohCohomology X d) := by
   rw [Functor.preservesFiniteColimits_iff_forall_exact_map_and_epi]
   intro S hS
-  exact exact_and_epi_map_rightDerived_of_isZero (moduleGlobalSections X)
+  exact exact_and_epi_map_rightDerived_of_isZero (Cohomology.AffineBase.moduleGlobalSections X)
     (shortExact_map_ι_isQuasicoherent X hS) d (hvan _ S.X₁.property)
 
 /-- **On a quasi-compact quasi-separated scheme, cohomology restricted to quasi-coherent modules
@@ -216,7 +216,7 @@ theorem preservesColimitsOfShape_discrete_qcohCohomology (X : Scheme.{u})
     Limits.hasColimitsOfShape_of_closedUnderColimits (J := Discrete J) (P := P)
   let _ : CreatesColimitsOfShape (Discrete J) (ObjectProperty.ι P) := inferInstance
   let iotaP : P.FullSubcategory ⥤ X.Modules := ObjectProperty.ι P
-  let H : X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) := (moduleGlobalSections X).rightDerived d
+  let H : X.Modules ⥤ ModuleCat.{u} Γ(X, ⊤) := (Cohomology.AffineBase.moduleGlobalSections X).rightDerived d
   let hι : PreservesColimitsOfShape (Discrete J) iotaP :=
     inferInstanceAs (PreservesColimitsOfShape (Discrete J) (ObjectProperty.ι P))
   let hH : PreservesColimitsOfShape (Discrete J) H :=

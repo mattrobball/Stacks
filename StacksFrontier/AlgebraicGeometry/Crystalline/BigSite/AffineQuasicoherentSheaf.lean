@@ -46,7 +46,8 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.BigAff
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open scoped TensorProduct
 
 universe w u
@@ -325,3 +326,4 @@ theorem sheafOfBijectiveBaseChange_val
 end Crystalline.GlobalCrystallineSituation.BigAffine
 
 end
+end Stacks

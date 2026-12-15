@@ -88,13 +88,15 @@ without them the step law verifies only at 4,000,000 heartbeats.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_smallBaseChange
   isContinuous_smallBaseChange_comp
@@ -109,7 +111,7 @@ attribute [local instance] isContinuous_smallBaseChange
   isContinuous_representedEquiv_comp_representedSchemeBaseChangeComp
   isContinuous_representedEquivSchemeBaseChangeComp_comp_smallEtaleBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T'' T' T : BigFppfOver B S hS}
 
 /-! ### The direct images along base change of schemes, composed -/
@@ -127,7 +129,7 @@ noncomputable def representedSchemeModulePushforwardFactoredCompIso (h : T'' ⟶
         SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g) :=
   SheafOfModules.pushforwardCongr₂.{u} _
       (representedSchemeBaseChange_factoredCompIso B S hS h g hgc w)
-      (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
+      (SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
         (associatedBigEtaleSite B) h.left g.left hgc.left
         (congrArg (fun m : T'' ⟶ T => m.left) w)) ≪≫
     (SheafOfModules.pushforwardComp.{u} (representedSchemeStructureMapRing B S hS g)
@@ -158,7 +160,7 @@ theorem representedSchemeModulePushforwardFactoredCompIso_eq (h : T'' ⟶ T') (g
     representedSchemeModulePushforwardFactoredCompIso B S hS h g hgc w =
       SheafOfModules.pushforwardCongr₂.{u} (representedSchemeStructureMapRing B S hS hgc)
           (representedSchemeBaseChange_factoredCompIso B S hS h g hgc w)
-          (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
+          (SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
             (associatedBigEtaleSite B) h.left g.left hgc.left
             (congrArg (fun m : T'' ⟶ T => m.left) w)) ≪≫
         (SheafOfModules.pushforwardComp.{u} (representedSchemeStructureMapRing B S hS g)
@@ -324,7 +326,7 @@ theorem representedSquareThreeFactorIso_comp :
     (smallBaseChange_factoredComp B S hS (representedSpaceMap B S hS h)
       (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
       (representedSpaceMap_comp_eq B S hS h g hgc w))
-    (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
+    (SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
       (associatedBigEtaleSite B) h.left g.left hgc.left
       (congrArg (fun m : T'' ⟶ T => m.left) w))
     (representedStructureMapRing_square B S hS g hg)
@@ -445,3 +447,4 @@ end Law
 end AlgebraicGeometry.Space
 
 end
+end Stacks

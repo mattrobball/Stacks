@@ -34,28 +34,30 @@ has `t ↦ P(t + d)`: this is Stacks 0DP7 read on `ℙⁿ_T`.
 * [Stacks Project, Tag 0DP7](https://stacks.math.columbia.edu/tag/0DP7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot
 
 universe u
 
-variable {n : ℕ} {T : Scheme.{u}}
+variable {n : ℕ} {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The subobjects of `𝒢` and of `𝒢(d)` correspond**, through the autoequivalence `ℱ ↦ ℱ(d)`. -/
 def twistSubobjectEquiv (d : ℤ) (G : (projectiveSpaceOver n T).Modules) :
     Subobject G ≃ Subobject (twist d G) :=
-  Subobject.transportEquiv (twistFunctor n T d).asEquivalence (Iso.refl _)
+  CategoryTheory.Subobject.transportEquiv (twistFunctor n T d).asEquivalence (Iso.refl _)
 
 /-- The quotient by the corresponding subobject is the twist of the quotient. -/
 def twistSubobjectCokernelIso (d : ℤ) (G : (projectiveSpaceOver n T).Modules)
     (K : Subobject G) :
     cokernel (twistSubobjectEquiv d G K).arrow ≅ twist d (cokernel K.arrow) :=
-  Subobject.cokernelTransportEquivIso (twistFunctor n T d).asEquivalence (Iso.refl _) K
+  CategoryTheory.Subobject.cokernelTransportEquivIso (twistFunctor n T d).asEquivalence (Iso.refl _) K
 
 /-- Flatness over `T` is invariant under isomorphism of modules on `ℙⁿ_T`. -/
 theorem isFlatOver_of_iso {F G : (projectiveSpaceOver n T).Modules} (e : F ≅ G)
@@ -110,3 +112,4 @@ theorem hasFibreHilbertPolynomial_twist_iff (P : Polynomial ℚ) (d : ℤ)
 end AlgebraicGeometry.ProjectiveQuotOverSpace
 
 end
+end Stacks

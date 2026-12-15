@@ -45,30 +45,32 @@ in sight. These algebraic steps are the private part of this file.
 * [Stacks Project, Tag 0BLH](https://stacks.math.columbia.edu/tag/0BLH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem finiteMapAlgebraOverSpec_isFinite
-    {R : Type u} [CommRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of R)) [IsFinite f] :
+    {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) [AlgebraicGeometry.IsFinite f] :
     let g : R →+* Γ(X, ⊤) :=
-      f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
+      f.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
     letI : Algebra R Γ(X, ⊤) := g.toAlgebra
     Module.Finite R Γ(X, ⊤) := by
   intro g
   let : Algebra R Γ(X, ⊤) := g.toAlgebra
   exact RingHom.finite_algebraMap.mp (f.finite_appTop.comp
-    (RingEquiv.finite (Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv))
+    (RingEquiv.finite (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).symm.commRingCatIsoToRingEquiv))
 
 section PatchingAlgebra
 
-open FormalGlueing TensorProduct
+open FormalGlueing _root_.TensorProduct
 
 attribute [local instance] moduleGlueingCategory
 
@@ -254,32 +256,32 @@ end PatchingAlgebra
 section GlobalSections
 
 private noncomputable abbrev globalSectionsAlgebraMap
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (p : X ⟶ Spec (.of R)) :
+    {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of R)) :
     R →+* Γ(X, ⊤) :=
-  p.appTop.hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom
+  p.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom
 
 private theorem isPushout_globalSectionsAlgebraMap
     {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S)
-    {X Y : Scheme.{u}} {p : X ⟶ Spec (.of R)} {q : Y ⟶ Spec (.of S)}
-    {a : Y ⟶ X} (H : IsPullback a q p (Spec.map (CommRingCat.ofHom φ)))
-    [Flat (Spec.map (CommRingCat.ofHom φ))]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ AlgebraicGeometry.Spec (.of R)} {q : Y ⟶ AlgebraicGeometry.Spec (.of S)}
+    {a : Y ⟶ X} (H : IsPullback a q p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
+    [AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))]
     [CompactSpace X] [QuasiSeparatedSpace X] :
     IsPushout (CommRingCat.ofHom (globalSectionsAlgebraMap p)) (CommRingCat.ofHom φ)
       a.appTop (CommRingCat.ofHom (globalSectionsAlgebraMap q)) := by
-  apply (isPushout_appTop_of_flat H).of_iso (Scheme.ΓSpecIso (.of R))
-    (Iso.refl _) (Scheme.ΓSpecIso (.of S)) (Iso.refl _) <;> simp [globalSectionsAlgebraMap]
+  apply (isPushout_appTop_of_flat H).of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (.of R))
+    (Iso.refl _) (AlgebraicGeometry.Scheme.ΓSpecIso (.of S)) (Iso.refl _) <;> simp [globalSectionsAlgebraMap]
 
 private theorem basicOpen_globalSectionsAlgebraMap_algebraMap
-    {A S : Type u} [CommRing A] [CommRing S] [Algebra A S] {Y : Scheme.{u}}
-    (f : Y ⟶ Spec (.of S)) (r : A) :
+    {A S : Type u} [CommRing A] [CommRing S] [Algebra A S] {Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of S)) (r : A) :
     Y.basicOpen (globalSectionsAlgebraMap f (algebraMap A S r)) =
-      f ⁻¹ᵁ (Spec.map (CommRingCat.ofHom (algebraMap A S)) ⁻¹ᵁ PrimeSpectrum.basicOpen r) := by
-  have hc : Spec.map (CommRingCat.ofHom (algebraMap A S)) ⁻¹ᵁ PrimeSpectrum.basicOpen r =
+      f ⁻¹ᵁ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)) ⁻¹ᵁ PrimeSpectrum.basicOpen r) := by
+  have hc : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)) ⁻¹ᵁ PrimeSpectrum.basicOpen r =
       PrimeSpectrum.basicOpen (algebraMap A S r) := by
     ext x
     rfl
-  rw [hc, ← basicOpen_eq_of_affine (R := CommRingCat.of S) (algebraMap A S r),
-    Scheme.preimage_basicOpen_top]
+  rw [hc, ← AlgebraicGeometry.basicOpen_eq_of_affine (R := CommRingCat.of S) (algebraMap A S r),
+    AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   rfl
 
 end GlobalSections
@@ -320,7 +322,7 @@ private theorem localizedMap_bijective_of_linearEquiv_comp
       LocalizedModule.map_surjective T _ e.surjective⟩).comp hl
 
 private theorem localized_appTop_bijective
-    {X Y : Scheme.{u}} (h : X ⟶ Y) [IsOpenImmersion h]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion h]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (r : Γ(Y, ⊤)) (hr : Y.basicOpen r ≤ h.opensRange) :
     letI : Algebra Γ(Y, ⊤) Γ(X, ⊤) := h.appTop.hom.toAlgebra
@@ -328,18 +330,18 @@ private theorem localized_appTop_bijective
   let : Algebra Γ(Y, ⊤) Γ(X, ⊤) := h.appTop.hom.toAlgebra
   let V := Y.basicOpen r
   let W := X.basicOpen (h.appTop r)
-  have he : h ⁻¹ᵁ V = W := Scheme.preimage_basicOpen_top h r
+  have he : h ⁻¹ᵁ V = W := AlgebraicGeometry.Scheme.preimage_basicOpen_top h r
   let q : Γ(X, ⊤) →+* Γ(X, W) := (X.presheaf.map (homOfLE le_top).op).hom
   let : Algebra Γ(Y, ⊤) Γ(X, W) := (q.comp h.appTop.hom).toAlgebra
   have : IsScalarTower Γ(Y, ⊤) Γ(X, ⊤) Γ(X, W) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let ql := (Algebra.linearMap Γ(X, ⊤) Γ(X, W)).restrictScalars Γ(Y, ⊤)
   have : IsLocalization.Away (h.appTop r) Γ(X, W) :=
-    isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ _
+    AlgebraicGeometry.isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ _
   have : IsLocalizedModule (.powers r) ql :=
     IsLocalizedModule.restrictScalars_powers r (Algebra.linearMap Γ(X, ⊤) Γ(X, W))
   let a := h.appLE V W he.ge
   have : IsIso a := by
-    dsimp [a, Scheme.Hom.appLE]
+    dsimp [a, AlgebraicGeometry.Scheme.Hom.appLE]
     have := h.isIso_app V hr
     have : IsIso (homOfLE he.ge) := by
       rw [show homOfLE he.ge = eqToHom he.symm from Subsingleton.elim _ _]
@@ -351,10 +353,10 @@ private theorem localized_appTop_bijective
       CommRingCat.Hom.hom (h.appTop ≫ X.presheaf.map (homOfLE le_top).op)
     congr 1
     dsimp [a]
-    rw [Scheme.Hom.map_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.map_appLE]
     rfl
   have : IsLocalization.Away r Γ(Y, V) :=
-    isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ _
+    AlgebraicGeometry.isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ _
   have : IsLocalization.Away r Γ(X, W) :=
     IsLocalization.isLocalization_of_algEquiv (.powers r)
       (AlgEquiv.ofCommutes (asIso a).commRingCatIsoToRingEquiv
@@ -389,7 +391,7 @@ private theorem localizedMap_restrictScalars_bijective
   rwa [he]
 
 private theorem localized_appTop_bijective_over
-    {R : Type u} [CommRing R] {X Y : Scheme.{u}} (h : X ⟶ Y) [IsOpenImmersion h]
+    {R : Type u} [CommRing R] {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion h]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     [Algebra R Γ(Y, ⊤)] [Algebra R Γ(X, ⊤)]
     (φ : Γ(Y, ⊤) →ₐ[R] Γ(X, ⊤)) (hφ : φ.toRingHom = h.appTop.hom)
@@ -410,41 +412,41 @@ private theorem localized_appTop_bijective_over
     (Algebra.linearMap Γ(Y, ⊤) Γ(X, ⊤)) (localized_appTop_bijective h _ hr)
 
 private theorem isPullback_of_fpqc_open
-    {U V X Y Y' V' : Scheme.{u}} {i : U ⟶ X} [IsOpenImmersion i]
+    {U V X Y Y' V' : AlgebraicGeometry.Scheme.{u}} {i : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion i]
     {p : V ⟶ U} {g : V ⟶ Y} {f : Y ⟶ X} (w : g ≫ f = p ≫ i)
-    {h : Y' ⟶ Y} [Surjective h] [Flat h] [QuasiCompact h]
+    {h : Y' ⟶ Y} [AlgebraicGeometry.Surjective h] [AlgebraicGeometry.Flat h] [AlgebraicGeometry.QuasiCompact h]
     {a : V' ⟶ V} {g' : V' ⟶ Y'} (H : IsPullback g' a h g)
     (H' : IsPullback (a ≫ p) g' i (h ≫ f)) :
     IsPullback p g i f := by
-  have : IsOpenImmersion g' := MorphismProperty.of_isPullback H' inferInstance
-  have : IsOpenImmersion g := MorphismProperty.of_isPullback_of_descendsAlong
-    (P := @IsOpenImmersion) (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
+  have : AlgebraicGeometry.IsOpenImmersion g' := MorphismProperty.of_isPullback H' inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion g := MorphismProperty.of_isPullback_of_descendsAlong
+    (P := @AlgebraicGeometry.IsOpenImmersion) (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)
     H ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩ inferInstance
-  apply IsOpenImmersion.isPullback p g i f w
+  apply AlgebraicGeometry.IsOpenImmersion.isPullback p g i f w
   have he : h ⁻¹ᵁ g.opensRange = (h ≫ f) ⁻¹ᵁ i.opensRange := by
-    simpa only [Scheme.Hom.preimage_top, Scheme.Hom.image_top_eq_opensRange] using
-      (IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H.flip ⊤).symm.trans
-        (IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H' ⊤)
+    simpa only [AlgebraicGeometry.Scheme.Hom.preimage_top, AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange] using
+      (AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H.flip ⊤).symm.trans
+        (AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H' ⊤)
   ext y
   obtain ⟨y', rfl⟩ := h.surjective y
   exact (SetLike.ext_iff.mp he y').symm
 
 private theorem toSpecΓ_map_globalSections
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (p : X ⟶ Spec (.of R)) :
-    X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
-      (p.appTop.hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom)) = p := by
+    {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of R)) :
+    X.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+      (p.appTop.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom)) = p := by
   calc
-    _ = X.toSpecΓ ≫ Spec.map p.appTop ≫ Spec.map (Scheme.ΓSpecIso (.of R)).inv := by
+    _ = X.toSpecΓ ≫ AlgebraicGeometry.Spec.map p.appTop ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv := by
       congr 1
-      rw [← Spec.map_comp]
+      rw [← AlgebraicGeometry.Spec.map_comp]
       rfl
-    _ = p ≫ (Spec (.of R)).toSpecΓ ≫ Spec.map (Scheme.ΓSpecIso (.of R)).inv := by
-      rw [Scheme.toSpecΓ_naturality_assoc]
+    _ = p ≫ (AlgebraicGeometry.Spec (.of R)).toSpecΓ ≫ AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv := by
+      rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc]
     _ = p := by simp
 
 end GeometricGlueing
 
-open TensorProduct
+open _root_.TensorProduct
 
 private theorem quotientMap_bijective_of_span_eq
     {A : Type u} [CommRing A] {I : Ideal A} (hI : I.FG) {n : ℕ} {r : Fin n → A}
@@ -457,13 +459,13 @@ private theorem quotientMap_bijective_of_span_eq
 
 private theorem exists_patching_of_isPullback
     {A S : Type u} [CommRing A] [CommRing S] [Algebra A S] [Module.FaithfullyFlat A S]
-    [Flat (Spec.map (CommRingCat.ofHom (algebraMap A S)))]
-    {V Vhat Yhat : Scheme.{u}} [CompactSpace V] [QuasiSeparatedSpace V]
+    [AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)))]
+    {V Vhat Yhat : AlgebraicGeometry.Scheme.{u}} [CompactSpace V] [QuasiSeparatedSpace V]
     [CompactSpace Vhat] [QuasiSeparatedSpace Vhat]
-    {v : V ⟶ Spec (.of A)} {a : Vhat ⟶ V} {q : Vhat ⟶ Spec (.of S)}
-    {fhat : Yhat ⟶ Spec (.of S)} [IsFinite fhat] {ghat : Vhat ⟶ Yhat} [IsOpenImmersion ghat]
+    {v : V ⟶ AlgebraicGeometry.Spec (.of A)} {a : Vhat ⟶ V} {q : Vhat ⟶ AlgebraicGeometry.Spec (.of S)}
+    {fhat : Yhat ⟶ AlgebraicGeometry.Spec (.of S)} [AlgebraicGeometry.IsFinite fhat] {ghat : Vhat ⟶ Yhat} [AlgebraicGeometry.IsOpenImmersion ghat]
     (hqf : q = ghat ≫ fhat)
-    (HVX : IsPullback a q v (Spec.map (CommRingCat.ofHom (algebraMap A S))))
+    (HVX : IsPullback a q v (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))))
     {n : ℕ} (r : Fin n → A)
     (hq : Function.Bijective (Ideal.quotientMap
       ((Ideal.span (Set.range r)).map (algebraMap A S)) (algebraMap A S) Ideal.le_comap_map))
@@ -475,7 +477,7 @@ private theorem exists_patching_of_isPullback
       IsPushout (CommRingCat.ofHom (algebraMap A S)) (CommRingCat.ofHom (algebraMap A B))
         (CommRingCat.ofHom (globalSectionsAlgebraMap fhat)) (CommRingCat.ofHom kD) ∧
       ∀ b, a.appTop.hom (kC b) = ghat.appTop.hom (kD b) := by
-  have : IsAffine Yhat := isAffine_of_isAffineHom fhat
+  have : AlgebraicGeometry.IsAffine Yhat := AlgebraicGeometry.isAffine_of_isAffineHom fhat
   let C := Γ(V, ⊤)
   let D := Γ(Yhat, ⊤)
   let E := Γ(Vhat, ⊤)
@@ -497,7 +499,7 @@ private theorem exists_patching_of_isPullback
       commutes' := fun s => by
         change ghat.appTop.hom (globalSectionsAlgebraMap fhat s) = globalSectionsAlgebraMap q s
         rw [hqf]
-        simp only [globalSectionsAlgebraMap, Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
+        simp only [globalSectionsAlgebraMap, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp,
           RingHom.comp_apply] }
   let θ : D →ₐ[S] S ⊗[A] C := e.symm.toAlgHom.comp φ
   have hθ (i : Fin n) : Function.Bijective
@@ -515,44 +517,44 @@ private theorem exists_patching_of_isPullback
 
 private theorem exists_extension_of_isPushout
     {A S B : Type u} [CommRing A] [CommRing S] [CommRing B] [Algebra A S] [Algebra A B]
-    [Module.Finite A B] [Flat (Spec.map (CommRingCat.ofHom (algebraMap A S)))]
-    [Surjective (Spec.map (CommRingCat.ofHom (algebraMap A S)))]
-    {U V Uhat Vhat Yhat : Scheme.{u}} {i : U ⟶ Spec (.of A)} [IsOpenImmersion i]
-    {pi : V ⟶ U} {u : Uhat ⟶ U} {t : Uhat ⟶ Spec (.of S)} {a : Vhat ⟶ V} {p : Vhat ⟶ Uhat}
-    {fhat : Yhat ⟶ Spec (.of S)} [IsFinite fhat] {ghat : Vhat ⟶ Yhat}
-    (HU : IsPullback u t i (Spec.map (CommRingCat.ofHom (algebraMap A S))))
+    [Module.Finite A B] [AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)))]
+    [AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)))]
+    {U V Uhat Vhat Yhat : AlgebraicGeometry.Scheme.{u}} {i : U ⟶ AlgebraicGeometry.Spec (.of A)} [AlgebraicGeometry.IsOpenImmersion i]
+    {pi : V ⟶ U} {u : Uhat ⟶ U} {t : Uhat ⟶ AlgebraicGeometry.Spec (.of S)} {a : Vhat ⟶ V} {p : Vhat ⟶ Uhat}
+    {fhat : Yhat ⟶ AlgebraicGeometry.Spec (.of S)} [AlgebraicGeometry.IsFinite fhat] {ghat : Vhat ⟶ Yhat}
+    (HU : IsPullback u t i (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))))
     (HV : IsPullback a p pi u) (H' : IsPullback p ghat t fhat)
     (kC : B →+* Γ(V, ⊤)) (kD : B →+* Γ(Yhat, ⊤))
     (hC : kC.comp (algebraMap A B) = globalSectionsAlgebraMap (pi ≫ i))
     (hD : IsPushout (CommRingCat.ofHom (algebraMap A S)) (CommRingCat.ofHom (algebraMap A B))
       (CommRingCat.ofHom (globalSectionsAlgebraMap fhat)) (CommRingCat.ofHom kD))
     (hk : ∀ b, a.appTop.hom (kC b) = ghat.appTop.hom (kD b)) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)) (g : V ⟶ Y) (h : Yhat ⟶ Y),
-      IsFinite f ∧ IsPullback pi g i f ∧
-        IsPullback fhat h (Spec.map (CommRingCat.ofHom (algebraMap A S))) f ∧
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : V ⟶ Y) (h : Yhat ⟶ Y),
+      AlgebraicGeometry.IsFinite f ∧ IsPullback pi g i f ∧
+        IsPullback fhat h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))) f ∧
           a ≫ g = ghat ≫ h := by
-  have : IsAffine Yhat := isAffine_of_isAffineHom fhat
-  let f : Spec (.of B) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A B))
-  let g : V ⟶ Spec (.of B) := V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom kC)
-  let h : Yhat ⟶ Spec (.of B) := Yhat.toSpecΓ ≫ Spec.map (CommRingCat.ofHom kD)
-  have : IsFinite f := (IsFinite.SpecMap_iff _).mpr
+  have : AlgebraicGeometry.IsAffine Yhat := AlgebraicGeometry.isAffine_of_isAffineHom fhat
+  let f : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))
+  let g : V ⟶ AlgebraicGeometry.Spec (.of B) := V.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom kC)
+  let h : Yhat ⟶ AlgebraicGeometry.Spec (.of B) := Yhat.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom kD)
+  have : AlgebraicGeometry.IsFinite f := (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr
     (RingHom.finite_algebraMap.mpr inferInstance)
-  have Hh : IsPullback fhat h (Spec.map (CommRingCat.ofHom (algebraMap A S))) f := by
-    apply (hD.op.map Scheme.Spec).flip.of_iso
+  have Hh : IsPullback fhat h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))) f := by
+    apply (hD.op.map AlgebraicGeometry.Scheme.Spec).flip.of_iso
       Yhat.isoSpec.symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
-    · change Spec.map (CommRingCat.ofHom (globalSectionsAlgebraMap fhat)) ≫ 𝟙 _ =
+    · change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (globalSectionsAlgebraMap fhat)) ≫ 𝟙 _ =
         Yhat.isoSpec.inv ≫ fhat
       rw [Category.comp_id]
       exact Yhat.isoSpec.eq_inv_comp.mpr (toSpecΓ_map_globalSections fhat)
-    · simp [h, Scheme.isoSpec]
+    · simp [h, AlgebraicGeometry.Scheme.isoSpec]
     · simp
     · simp [f]
   have Hcompat : a ≫ g = ghat ≫ h := by
     dsimp only [g, h]
-    rw [← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc, ← Spec.map_comp,
-      ← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc, ← Spec.map_comp]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
+      ← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
-    apply congrArg Spec.map
+    apply congrArg AlgebraicGeometry.Spec.map
     ext b
     exact hk b
   have Hg : g ≫ f = pi ≫ i := by
@@ -561,16 +563,16 @@ private theorem exists_extension_of_isPushout
       ext x
       exact RingHom.congr_fun hC x
     dsimp only [g, f]
-    rw [Category.assoc, ← Spec.map_comp, he]
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, he]
     exact toSpecΓ_map_globalSections (pi ≫ i)
   have Hvg : IsPullback ghat a h g := by
     apply IsPullback.of_right (s := ?_) Hcompat.symm Hh
     simpa only [← H'.w, Hg] using (HV.paste_vert HU).flip
   have Hopen : IsPullback (a ≫ pi) ghat i (h ≫ f) := by
     simpa only [Hh.w, ← HV.w] using H'.paste_horiz HU
-  have : Flat h := MorphismProperty.of_isPullback Hh inferInstance
-  have : Surjective h := MorphismProperty.of_isPullback Hh inferInstance
-  have : QuasiCompact h := MorphismProperty.of_isPullback Hh inferInstance
+  have : AlgebraicGeometry.Flat h := MorphismProperty.of_isPullback Hh inferInstance
+  have : AlgebraicGeometry.Surjective h := MorphismProperty.of_isPullback Hh inferInstance
+  have : AlgebraicGeometry.QuasiCompact h := MorphismProperty.of_isPullback Hh inferInstance
   exact ⟨_, f, g, h, inferInstance, isPullback_of_fpqc_open Hg Hvg Hopen, Hh, Hcompat⟩
 
 /-- A finite cover of the punctured spectrum which extends over the completed
@@ -579,22 +581,22 @@ covers. -/
 @[stacks 0BLH]
 lemma exists_finite_extension_of_completion
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (V : Scheme.{u}) (pi : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
-    [IsFinite pi] :
+    (V : AlgebraicGeometry.Scheme.{u}) (pi : V ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme)
+    [AlgebraicGeometry.IsFinite pi] :
     let Ahat := AdicCompletion (maximalIdeal A) A
-    let Xhat := Spec (.of Ahat)
-    let completionMap : Xhat ⟶ Spec (.of A) :=
-      Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
+    let Xhat := AlgebraicGeometry.Spec (.of Ahat)
+    let completionMap : Xhat ⟶ AlgebraicGeometry.Spec (.of A) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ahat))
     let Uhat := pullback (Stacks.Divisors.puncturedSpectrum A).ι completionMap
     let UhatToU : Uhat ⟶ (Stacks.Divisors.puncturedSpectrum A).toScheme := pullback.fst _ _
     let Vhat := pullback pi UhatToU
     let pihat : Vhat ⟶ Uhat := pullback.snd _ _
-    ∀ (Yhat : Scheme.{u}) (fhat : Yhat ⟶ Xhat) [IsFinite fhat]
+    ∀ (Yhat : AlgebraicGeometry.Scheme.{u}) (fhat : Yhat ⟶ Xhat) [AlgebraicGeometry.IsFinite fhat]
       (ghat : Vhat ⟶ Yhat),
       IsPullback pihat ghat
           (pullback.snd (Stacks.Divisors.puncturedSpectrum A).ι completionMap) fhat →
-        (∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)) (g : V ⟶ Y) (h : Yhat ⟶ Y),
-          IsFinite f ∧
+        (∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (g : V ⟶ Y) (h : Yhat ⟶ Y),
+          AlgebraicGeometry.IsFinite f ∧
             IsPullback pi g (Stacks.Divisors.puncturedSpectrum A).ι f ∧
             IsPullback fhat h completionMap f ∧
             (pullback.fst pi UhatToU ≫ g = ghat ≫ h)) := by
@@ -603,7 +605,7 @@ lemma exists_finite_extension_of_completion
   intro Yhat fhat _ ghat H
   let S := AdicCompletion (maximalIdeal A) A
   let U := Stacks.Divisors.puncturedSpectrum A
-  let c : Spec (.of S) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom (algebraMap A S))
+  let c : AlgebraicGeometry.Spec (.of S) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S))
   let u := pullback.fst U.ι c
   let t := pullback.snd U.ι c
   let a := pullback.fst pi u
@@ -616,24 +618,24 @@ lemma exists_finite_extension_of_completion
     AdicCompletion.faithfullyFlat_of_le_ringJacobson (maximalIdeal A)
       (by simpa only [Ideal.jacobson_bot] using
         (IsLocalRing.maximalIdeal_le_jacobson (R := A) ⊥))
-  have : Flat c := (HasRingHomProperty.Spec_iff (P := @Flat)).mpr
+  have : AlgebraicGeometry.Flat c := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).mpr
     (RingHom.flat_algebraMap_iff.mpr inferInstance)
-  have : Surjective c := (flat_and_surjective_SpecMap_iff _).mpr
+  have : AlgebraicGeometry.Surjective c := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mpr
     (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance) |>.2
   have : TopologicalSpace.NoetherianSpace U.toScheme :=
     U.ι.isOpenEmbedding.isInducing.noetherianSpace
-  have : U.toScheme.IsQuasiAffine := Scheme.IsQuasiAffine.of_isImmersion U.ι
-  have : V.IsQuasiAffine := Scheme.IsQuasiAffine.of_isAffineHom pi
-  have : IsAffineHom a := MorphismProperty.of_isPullback HVX.flip inferInstance
-  have : (pullback pi u).IsQuasiAffine := Scheme.IsQuasiAffine.of_isAffineHom a
-  have : IsOpenImmersion ghat := MorphismProperty.of_isPullback H' inferInstance
+  have : U.toScheme.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion U.ι
+  have : V.IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isAffineHom pi
+  have : AlgebraicGeometry.IsAffineHom a := MorphismProperty.of_isPullback HVX.flip inferInstance
+  have : (pullback pi u).IsQuasiAffine := AlgebraicGeometry.Scheme.IsQuasiAffine.of_isAffineHom a
+  have : AlgebraicGeometry.IsOpenImmersion ghat := MorphismProperty.of_isPullback H' inferInstance
   obtain ⟨n, r, hr⟩ := Submodule.fg_iff_exists_fin_generating_family.mp
     (maximalIdeal A).fg_of_isNoetherianRing
   change Ideal.span (Set.range r) = maximalIdeal A at hr
   have Hrange : ghat.opensRange = fhat ⁻¹ᵁ (c ⁻¹ᵁ U) := by
-    simpa only [t, Scheme.Hom.preimage_top, Scheme.Hom.image_top_eq_opensRange,
-      Scheme.Hom.opensRange_pullbackSnd, Scheme.Opens.opensRange_ι] using
-      IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H' ⊤
+    simpa only [t, AlgebraicGeometry.Scheme.Hom.preimage_top, AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange,
+      AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd, AlgebraicGeometry.Scheme.Opens.opensRange_ι] using
+      AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback H' ⊤
   obtain ⟨B, _, _, _, kC, kD, hC, hD, hk⟩ := exists_patching_of_isPullback H'.w HVX r
     (quotientMap_bijective_of_span_eq (maximalIdeal A).fg_of_isNoetherianRing hr) fun i => by
       rw [Hrange]
@@ -645,3 +647,4 @@ lemma exists_finite_extension_of_completion
 end AlgebraicGeometry
 
 end
+end Stacks

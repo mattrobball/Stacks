@@ -31,13 +31,13 @@ case of a single sheaf in the proof of [Stacks, Tag 03TV].
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Abelian HomologicalComplex
-open StacksDraft.Perfect StacksDraft.Perfect.TorTotal
+open _root_.Stacks.StacksDraft.Perfect _root_.Stacks.StacksDraft.Perfect.TorTotal
 
 universe u r
 
@@ -45,7 +45,7 @@ namespace Stacks.SheafTwist
 
 variable {Λ : Type r} [Ring Λ] [Finite Λ]
   {k : Type u} [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (hcurve : IsCurve k g)
+  (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (hcurve : AlgebraicGeometry.IsCurve k g)
 
 /-- The underlying abelian sheaf of a sheaf of modules over a finite ring is torsion: it is
 killed by `|Λ|`. -/
@@ -75,10 +75,10 @@ include hcurve in
 lemma subsingleton_ext_sheafForget
     (G : Stacks.EtaleCohomology.EtaleModules.{u, r} Λ
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar)) (q : ℕ) (hq : 2 < q) :
-    Subsingleton (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
+    Subsingleton (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
       ((Stacks.EtaleResolution.sheafForget Λ _).obj G) q) := by
-  have h : Subsingleton (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
+  have h : Subsingleton (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
       ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r})).obj G)
         q) :=
@@ -88,7 +88,7 @@ lemma subsingleton_ext_sheafForget
 
 include hcurve in
 /-- **The cohomology of a constructible sheaf of modules on `X_{k̄}` is finite** (Tag 0A57). -/
-lemma finite_ext_sheafForget (hproj : IsProjective g) (B : BigEtaleSite.{u})
+lemma finite_ext_sheafForget (hproj : AlgebraicGeometry.IsProjective g) (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hY : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
     (G : Stacks.EtaleCohomology.EtaleModules.{u, r} Λ
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
@@ -96,10 +96,10 @@ lemma finite_ext_sheafForget (hproj : IsProjective g) (B : BigEtaleSite.{u})
       ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r} Λ)
         AddCommGrpCat.{max (u + 1) r})).obj G))
     (q : ℕ) :
-    Finite (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
+    Finite (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
       ((Stacks.EtaleResolution.sheafForget Λ _).obj G) q) := by
-  have h : Finite (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
+  have h : Finite (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r}
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
       ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r})).obj G)
         q) :=
@@ -186,7 +186,7 @@ omit [Finite Λ] in
 /-- The sections over `Y` of a sheaf of modules are finite when its underlying abelian sheaf has
 finite `H⁰`. -/
 lemma finite_moduleSections_of_finite_ext
-    (h : Finite (Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
+    (h : Finite (Abelian.Ext.{max (u + 1) r} (Stacks.EtaleSections.zSheaf.{r} Y)
       ((Stacks.EtaleResolution.sheafForget Λ Y).obj G) 0)) :
     Finite ((moduleSections Y).obj G) := by
   have : Finite (Stacks.EtaleSections.zSheaf.{r} Y ⟶
@@ -207,8 +207,8 @@ include hcurve in
 /-- **`RΓ(X_{k̄}, G)` is perfect** for a sheaf `G` of modules over the finite ring `Λ` on the
 base change `X_{k̄}` of a projective curve to an algebraically closed field, when the stalks of `G`
 are finite projective and its underlying abelian sheaf is constructible. -/
-theorem isPerfect_etaleModuleDerivedGlobalSections_single (hproj : IsProjective g)
-    (B : BigEtaleSite.{u}) (hY : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
+theorem isPerfect_etaleModuleDerivedGlobalSections_single (hproj : AlgebraicGeometry.IsProjective g)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hY : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
     (G : Stacks.EtaleCohomology.EtaleModules.{u, r} Λ
       (Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar))
     (hG : ∀ y : Stacks.Frobenius.fieldBaseChange (Over.mk g) kbar,
@@ -262,7 +262,7 @@ theorem isPerfect_etaleModuleDerivedGlobalSections_single (hproj : IsProjective 
       · have := (hpos i hi).1
         exact Module.Finite.of_finite
   refine StacksDraft.Perfect.isPerfect_of_iso
-    (Functor.rightDerivedFunctorPlusInjectiveResolutionIso
+    (CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso
       (Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, r} Λ Y) G Ires ≪≫
       DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
         (Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology _

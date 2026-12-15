@@ -42,9 +42,10 @@ rather than through the weak Serre subcategory of derived complete modules.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -271,3 +272,4 @@ end Nakayama
 end
 
 end
+end Stacks

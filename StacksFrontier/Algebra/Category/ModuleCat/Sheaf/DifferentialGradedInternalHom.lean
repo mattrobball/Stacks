@@ -98,6 +98,7 @@ modules.
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -105,6 +106,7 @@ open CategoryTheory
 universe t a w z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A : DifferentialGradedAlgebra.{t, a} R}
@@ -362,3 +364,4 @@ structure InternalHomFunctorData (A : DifferentialGradedAlgebra.{t, a} R) where
 end SheafOfModules
 
 end
+end Stacks

@@ -34,13 +34,13 @@ namespace Stacks.TateMap
 
 /-- The coefficient of `x^E` in the universal polynomial `f_i` is the universal coefficient
 `a_{i, E}`. -/
-theorem coeff_univPoly {n d : ℕ} (i : Fin n) (E : MultiIndex n d) :
-    (univPoly.{u} n d i).coeff (multiIndexExponent n d E) = X (i, E) := by
+theorem coeff_univPoly {n d : ℕ} (i : Fin n) (E : AlgebraicGeometry.MultiIndex n d) :
+    (univPoly.{u} n d i).coeff (AlgebraicGeometry.multiIndexExponent n d E) = _root_.MvPolynomial.X (i, E) := by
   classical
-  rw [univPoly, coeff_map, universalPolynomial, coeff_sum, Finset.sum_eq_single E]
-  · simp [universalCoefficient, univBaseMap]
+  rw [univPoly, coeff_map, AlgebraicGeometry.universalPolynomial, coeff_sum, Finset.sum_eq_single E]
+  · simp [AlgebraicGeometry.universalCoefficient, univBaseMap]
   · intro F _ hFE
-    rw [coeff_monomial, ite_eq_right fun he ↦ hFE (multiIndexExponent_injective n d he)]
+    rw [coeff_monomial, ite_eq_right fun he ↦ hFE (AlgebraicGeometry.multiIndexExponent_injective n d he)]
   · exact fun h ↦ absurd (Finset.mem_univ _) h
 
 /-- A ring map out of the universal coefficient ring is determined by the images of the universal
@@ -53,7 +53,7 @@ theorem univBase_ringHom_ext {n d : ℕ} {T : Type*} [CommRing T] {φ φ' : univ
       ((φ.comp MvPolynomial.C).comp ULift.ringEquiv.symm.toRingHom)
       ((φ'.comp MvPolynomial.C).comp ULift.ringEquiv.symm.toRingHom)) r.down
   · obtain ⟨i, E⟩ := j
-    have := congrArg (fun p ↦ p.coeff (multiIndexExponent n d E)) (H i)
+    have := congrArg (fun p ↦ p.coeff (AlgebraicGeometry.multiIndexExponent n d E)) (H i)
     rwa [coeff_map, coeff_map, coeff_univPoly] at this
 
 /-- A ring map out of a localized complete intersection is determined by its restriction to the
@@ -62,7 +62,7 @@ theorem lci_ringHom_ext {S : Type u} [CommRing S] {n : ℕ} {h : MvPolynomial (F
     {f : Fin n → MvPolynomial (Fin n) S} {T : Type*} [CommRing T]
     {ψ ψ' : localizedCompleteIntersection S n h f →+* T}
     (hS : ∀ s, ψ (algebraMap S _ s) = ψ' (algebraMap S _ s))
-    (hX : ∀ i, ψ (lciMk h f (X i)) = ψ' (lciMk h f (X i))) : ψ = ψ' := by
+    (hX : ∀ i, ψ (lciMk h f (_root_.MvPolynomial.X i)) = ψ' (lciMk h f (_root_.MvPolynomial.X i))) : ψ = ψ' := by
   let : Algebra S T := (ψ.comp (algebraMap S _)).toAlgebra
   let α : localizedCompleteIntersection S n h f →ₐ[S] T :=
     { ψ with commutes' := fun _ ↦ rfl }
@@ -117,38 +117,38 @@ section Degree
 /-- The coefficient of `x^m` in the universal polynomial `f_i` of degree bound `d`. -/
 theorem coeff_univPoly_eq {n d : ℕ} (i : Fin n) (m : Fin n →₀ ℕ) :
     (univPoly.{u} n d i).coeff m =
-      if hm : ∑ j, m j ≤ d then X (i, MultiIndex.ofFinsupp m hm) else 0 := by
+      if hm : ∑ j, m j ≤ d then _root_.MvPolynomial.X (i, AlgebraicGeometry.MultiIndex.ofFinsupp m hm) else 0 := by
   classical
   split_ifs with hm
-  · have := coeff_univPoly.{u} (d := d) i (MultiIndex.ofFinsupp m hm)
-    rwa [multiIndexExponent_ofFinsupp] at this
-  · rw [univPoly, coeff_map, universalPolynomial, coeff_sum, map_sum]
+  · have := coeff_univPoly.{u} (d := d) i (AlgebraicGeometry.MultiIndex.ofFinsupp m hm)
+    rwa [AlgebraicGeometry.multiIndexExponent_ofFinsupp] at this
+  · rw [univPoly, coeff_map, AlgebraicGeometry.universalPolynomial, coeff_sum, map_sum]
     refine Finset.sum_eq_zero fun E _ ↦ ?_
     rw [coeff_monomial, ite_eq_right, map_zero]
     rintro rfl
-    exact hm (by simpa [multiIndexExponent] using E.property)
+    exact hm (by simpa [AlgebraicGeometry.multiIndexExponent] using E.property)
 
 /-- The truncation `univBase n D → univBase n d`, `d ≤ D`, killing the universal coefficients of
 the monomials of degree above `d`. -/
 noncomputable def univTrunc (n : ℕ) {d D : ℕ} : univBase.{u} n D →+* univBase.{u} n d :=
-  (aeval fun iE : Fin n × MultiIndex n D ↦
-    if hm : ∑ j, multiIndexExponent n D iE.2 j ≤ d then
-      (X (iE.1, MultiIndex.ofFinsupp _ hm) : univBase.{u} n d) else 0).toRingHom
+  (aeval fun iE : Fin n × AlgebraicGeometry.MultiIndex n D ↦
+    if hm : ∑ j, AlgebraicGeometry.multiIndexExponent n D iE.2 j ≤ d then
+      (_root_.MvPolynomial.X (iE.1, AlgebraicGeometry.MultiIndex.ofFinsupp _ hm) : univBase.{u} n d) else 0).toRingHom
 
 /-- The inclusion `univBase n d → univBase n D`, `d ≤ D`. -/
 noncomputable def univIncl (n : ℕ) {d D : ℕ} (hdD : d ≤ D) :
     univBase.{u} n d →+* univBase.{u} n D :=
-  (rename fun iE : Fin n × MultiIndex n d ↦
-    (iE.1, MultiIndex.ofFinsupp (multiIndexExponent n d iE.2)
-      ((by simpa [multiIndexExponent] using iE.2.property : ∑ j,
-             multiIndexExponent n d iE.2 j ≤ d).trans
+  (rename fun iE : Fin n × AlgebraicGeometry.MultiIndex n d ↦
+    (iE.1, AlgebraicGeometry.MultiIndex.ofFinsupp (AlgebraicGeometry.multiIndexExponent n d iE.2)
+      ((by simpa [AlgebraicGeometry.multiIndexExponent] using iE.2.property : ∑ j,
+             AlgebraicGeometry.multiIndexExponent n d iE.2 j ≤ d).trans
         hdD))).toRingHom
 
 /-- The bounded multi-index read off from the exponent of a bounded multi-index `E` is `E`. -/
-theorem ofFinsupp_multiIndexExponent {n d : ℕ} (E : MultiIndex n d)
-    (h : ∑ j, multiIndexExponent n d E j ≤ d) :
-    MultiIndex.ofFinsupp (multiIndexExponent n d E) h = E :=
-  multiIndexExponent_injective n d (multiIndexExponent_ofFinsupp _ _)
+theorem ofFinsupp_multiIndexExponent {n d : ℕ} (E : AlgebraicGeometry.MultiIndex n d)
+    (h : ∑ j, AlgebraicGeometry.multiIndexExponent n d E j ≤ d) :
+    AlgebraicGeometry.MultiIndex.ofFinsupp (AlgebraicGeometry.multiIndexExponent n d E) h = E :=
+  AlgebraicGeometry.multiIndexExponent_injective n d (AlgebraicGeometry.multiIndexExponent_ofFinsupp _ _)
 
 /-- Truncation carries the universal polynomials of degree bound `D` to those of degree bound
 `d`. -/
@@ -166,10 +166,10 @@ theorem univTrunc_comp_univIncl (n : ℕ) {d D : ℕ} (hdD : d ≤ D) :
   refine MvPolynomial.ringHom_ext (fun r ↦ ?_) (fun iE ↦ ?_)
   · simp [univTrunc, univIncl]
   · obtain ⟨i, E⟩ := iE
-    have hE : ∑ j, multiIndexExponent n d E j ≤ d := by
-      simpa [multiIndexExponent] using E.property
+    have hE : ∑ j, AlgebraicGeometry.multiIndexExponent n d E j ≤ d := by
+      simpa [AlgebraicGeometry.multiIndexExponent] using E.property
     simp only [univTrunc, univIncl, AlgHom.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe,
-      Function.comp_apply, rename_X, aeval_X, multiIndexExponent_ofFinsupp, dite_eq_left hE,
+      Function.comp_apply, rename_X, aeval_X, AlgebraicGeometry.multiIndexExponent_ofFinsupp, dite_eq_left hE,
       ofFinsupp_multiIndexExponent, RingHom.id_apply]
 
 end Degree
@@ -263,8 +263,8 @@ theorem classificationAlgebra_algebraMap_base (hk : IsUnit (algebraMap
 theorem classificationAlgebra_lciMk_X (hk : IsUnit (algebraMap
       (localizedCompleteIntersection A n h f) B'
       (algebraMap (MvPolynomial (Fin n) A) _ (MvPolynomial.map φ k)))) (i : Fin n) :
-    @algebraMap _ _ _ _ (classificationAlgebra k φ h f hf B' hk) (lciMk k F (X i)) =
-      algebraMap (localizedCompleteIntersection A n h f) B' (lciMk h f (X i)) := by
+    @algebraMap _ _ _ _ (classificationAlgebra k φ h f hf B' hk) (lciMk k F (_root_.MvPolynomial.X i)) =
+      algebraMap (localizedCompleteIntersection A n h f) B' (lciMk h f (_root_.MvPolynomial.X i)) := by
   rw [lciMk_apply, classificationAlgebra_algebraMap, MvPolynomial.map_X]
   rfl
 
@@ -275,8 +275,8 @@ theorem eq_classificationAlgebra (hk : IsUnit (algebraMap
       (algebraMap (MvPolynomial (Fin n) A) _ (MvPolynomial.map φ k))))
     (ψ : localizedCompleteIntersection P n k F →+* B')
     (hψ : ∀ c, ψ (algebraMap P _ c) = algebraMap A B' (φ c))
-    (hX : ∀ i, ψ (lciMk k F (X i)) =
-      algebraMap (localizedCompleteIntersection A n h f) B' (lciMk h f (X i))) :
+    (hX : ∀ i, ψ (lciMk k F (_root_.MvPolynomial.X i)) =
+      algebraMap (localizedCompleteIntersection A n h f) B' (lciMk h f (_root_.MvPolynomial.X i))) :
     ∀ x, ψ x = @algebraMap _ _ _ _ (classificationAlgebra k φ h f hf B' hk) x := by
   exact RingHom.congr_fun (lci_ringHom_ext (ψ := ψ)
     (ψ' := @algebraMap _ _ _ _ (classificationAlgebra k φ h f hf B' hk))

@@ -49,6 +49,7 @@ biproduct, which are what such a stalk computation uses.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
@@ -214,3 +215,4 @@ end GlueCandidate
 end Glue
 
 end CategoryTheory
+end Stacks

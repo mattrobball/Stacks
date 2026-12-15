@@ -62,7 +62,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Topological
 open scoped AlgebraicGeometry
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
-  PresheafOfModules.presheaf structureSheafRing Scheme.Modules
+  PresheafOfModules.presheaf Stacks.structureSheafRing Scheme.Modules
 
 universe u
 

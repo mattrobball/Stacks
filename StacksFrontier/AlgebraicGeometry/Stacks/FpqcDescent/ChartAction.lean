@@ -25,16 +25,18 @@ associative, and that it is natural in `Z`.
   and `AlgebraicGeometry.Stack.ChartAction.comp_act`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.Functor CategoryTheory.TwoFibreProductOver.DiagonalFibre
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Functor CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
 
@@ -63,56 +65,56 @@ private theorem iso_inv_comp_inv_eq {𝒞 : Type*} [Category 𝒞] {X Y Z : 𝒞
 namespace ChartAction
 
 variable {𝒮 : Type*} [Category 𝒮] {𝒳₀ : Type*} [Category 𝒳₀] {p : 𝒳₀ ⥤ 𝒮} [p.IsFibered]
-  {U W : 𝒮} {R : Sieve U} (D : SieveDescentDatum p R) {f : W ⟶ U} (hf : R.arrows f)
+  {U W : 𝒮} {R : Sieve U} (D : CategoryTheory.Functor.SieveDescentDatum p R) {f : W ⟶ U} (hf : R.arrows f)
 
 /-- **The gluing isomorphisms of a descent datum are natural.** -/
 lemma iso_inv_pullbackFiberMap {Z Z' : 𝒮} {a b : Z ⟶ W} (heq : a ≫ f = b ≫ f) (k : Z' ⟶ Z)
     {a' b' : Z' ⟶ W} (ha : k ≫ a = a') (hb : k ≫ b = b') :
     Fiber.fiberInclusion.map (D.iso hf hf a' b'
         (by rw [← ha, ← hb, Category.assoc, Category.assoc, heq])).inv ≫
-      pullbackFiberMap p (D.obj f hf) (Over.homMk k ha : Over.mk a' ⟶ Over.mk a) =
-    pullbackFiberMap p (D.obj f hf) (Over.homMk k hb : Over.mk b' ⟶ Over.mk b) ≫
+      CategoryTheory.Functor.pullbackFiberMap p (D.obj f hf) (Over.homMk k ha : Over.mk a' ⟶ Over.mk a) =
+    CategoryTheory.Functor.pullbackFiberMap p (D.obj f hf) (Over.homMk k hb : Over.mk b' ⟶ Over.mk b) ≫
       Fiber.fiberInclusion.map (D.iso hf hf a b heq).inv := by
   subst ha hb
-  have hmap : ∀ c : Z ⟶ W, pullbackFiberMap p (D.obj f hf)
+  have hmap : ∀ c : Z ⟶ W, CategoryTheory.Functor.pullbackFiberMap p (D.obj f hf)
       (Over.homMk k rfl : Over.mk (k ≫ c) ⟶ Over.mk c) =
-      Fiber.fiberInclusion.map (pullbackFiberCompIso (D.obj f hf) c k).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber p (D.obj f hf) c).property k := by
+      Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso (D.obj f hf) c k).inv ≫
+        IsPreFibered.pullbackMap (CategoryTheory.Functor.pullbackFiber p (D.obj f hf) c).property k := by
     intro c
-    have : p.IsHomLift k (pullbackFiberMap p (D.obj f hf)
+    have : p.IsHomLift k (CategoryTheory.Functor.pullbackFiberMap p (D.obj f hf)
         (Over.homMk k rfl : Over.mk (k ≫ c) ⟶ Over.mk c)) :=
-      pullbackFiberMap_isHomLift p (D.obj f hf)
+      CategoryTheory.Functor.pullbackFiberMap_isHomLift p (D.obj f hf)
         (Over.homMk k rfl : Over.mk (k ≫ c) ⟶ Over.mk c)
     refine IsStronglyCartesian.ext p c (IsPreFibered.pullbackMap (D.obj f hf).property c) k ?_
-    refine (pullbackFiberMap_fac p (D.obj f hf)
+    refine (CategoryTheory.Functor.pullbackFiberMap_fac p (D.obj f hf)
       (Over.homMk k rfl : Over.mk (k ≫ c) ⟶ Over.mk c)).trans ?_
-    rw [Category.assoc, pullbackFiberCompIso, pullbackFiberCompIso'_inv_fac]
+    rw [Category.assoc, CategoryTheory.Functor.pullbackFiberCompIso, CategoryTheory.Functor.pullbackFiberCompIso'_inv_fac]
     rfl
   have hinv := iso_inv_comp_inv_eq
-    (α := (pullbackFiberCompIso (D.obj f hf) a k).symm)
-    (β := pullbackFiberIso (D.iso hf hf a b heq) k ≪≫ pullbackFiberCompIso (D.obj f hf) b k)
+    (α := (CategoryTheory.Functor.pullbackFiberCompIso (D.obj f hf) a k).symm)
+    (β := CategoryTheory.Functor.pullbackFiberIso (D.iso hf hf a b heq) k ≪≫ CategoryTheory.Functor.pullbackFiberCompIso (D.obj f hf) b k)
     (D.iso_pullback hf hf a b heq k)
   simp only [Iso.trans_inv, Iso.symm_inv, Category.assoc] at hinv
   rw [hmap, hmap, ← hinv]
-  simp only [Functor.map_comp, Category.assoc, pullbackFiberIso_inv]
-  rw [← Category.assoc (Fiber.fiberInclusion.map (pullbackFiberCompIso (D.obj f hf) a k).hom),
+  simp only [Functor.map_comp, Category.assoc, CategoryTheory.Functor.pullbackFiberIso_inv]
+  rw [← Category.assoc (Fiber.fiberInclusion.map (CategoryTheory.Functor.pullbackFiberCompIso (D.obj f hf) a k).hom),
     ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id, Category.id_comp,
-    pullbackFiberHom_fac]
+    CategoryTheory.Functor.pullbackFiberHom_fac]
 
 section Action
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   [𝒳.val.p.IsFibered] {U W P T : BigFppfOver B S hS} {R : Sieve U}
-  (D : SieveDescentDatum 𝒳.val.p R) {f : W ⟶ U} (hf : R.arrows f)
+  (D : CategoryTheory.Functor.SieveDescentDatum 𝒳.val.p R) {f : W ⟶ U} (hf : R.arrows f)
   {g : Over P ⥤ 𝒳.val.obj} (hg : g ⋙ 𝒳.val.p = Over.forget P) (pr₁ : T ⟶ W) (pr₂ : T ⟶ P)
 
 /-- The slice point of the object of `D` at `f`, read on `𝒮/T` through `pr₁`. -/
 noncomputable abbrev chartFst : Over T ⥤ 𝒳.val.obj :=
-  Over.map pr₁ ⋙ pullbackSliceFunctor 𝒳.val.p (D.obj f hf)
+  Over.map pr₁ ⋙ CategoryTheory.Functor.pullbackSliceFunctor 𝒳.val.p (D.obj f hf)
 
 /-- The presheaf the chart represents: pairs `(ψ : Z ⟶ T, m : D f|_{ψ ≫ pr₁} ⟶ g (ψ ≫ pr₂))`. -/
 noncomputable abbrev chartPresheaf : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  slicePairIsom 𝒳 T (overMap_comp_eq_forget 𝒳 (pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
+  slicePairIsom 𝒳 T (overMap_comp_eq_forget 𝒳 (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
     (overMap_comp_eq_forget 𝒳 hg pr₂)
 
 /-- The vertical morphisms at `ψ` of the presheaf of the chart. -/
@@ -178,13 +180,13 @@ lemma restrict_twist {Z Z' : BigFppfOver B S hS} (k : Z' ⟶ Z) {ψ t : Z ⟶ T}
     (h₁ : ψ ≫ pr₁ ≫ f = t ≫ pr₁ ≫ f) (h₂ : ψ ≫ pr₂ = t ≫ pr₂)
     (m : ChartVert 𝒳 D hf (g := g) pr₁ pr₂ ψ) :
     VertHom.restrict 𝒳.isFiberedInGroupoids
-        (overMap_comp_eq_forget 𝒳 (pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
+        (overMap_comp_eq_forget 𝒳 (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
         (overMap_comp_eq_forget 𝒳 hg pr₂)
         (Over.homMk k rfl : Over.mk (k ≫ t) ⟶ Over.mk t) (twist 𝒳 D hf hg pr₁ pr₂ h₁ h₂ m) =
       twist 𝒳 D hf hg pr₁ pr₂ (ψ := k ≫ ψ) (t := k ≫ t)
         (by simp only [Category.assoc, h₁]) (by simp only [Category.assoc, h₂])
         (VertHom.restrict 𝒳.isFiberedInGroupoids
-          (overMap_comp_eq_forget 𝒳 (pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
+          (overMap_comp_eq_forget 𝒳 (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
           (overMap_comp_eq_forget 𝒳 hg pr₂)
           (Over.homMk k rfl : Over.mk (k ≫ ψ) ⟶ Over.mk ψ) m) := by
   refine (VertHom.restrict_uniq _ _ _ _ _ _ ?_).symm
@@ -200,7 +202,7 @@ lemma restrict_twist {Z Z' : BigFppfOver B S hS} (k : Z' ⟶ Z) {ψ t : Z ⟶ T}
     refine Over.OverMorphism.ext ?_
     simp
   have hfac := VertHom.restrict_fac 𝒳.isFiberedInGroupoids
-    (overMap_comp_eq_forget 𝒳 (pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
+    (overMap_comp_eq_forget 𝒳 (CategoryTheory.Functor.pullbackSliceFunctor_comp 𝒳.val.p (D.obj f hf)) pr₁)
     (overMap_comp_eq_forget 𝒳 hg pr₂) (Over.homMk k rfl : Over.mk (k ≫ ψ) ⟶ Over.mk ψ) m
   have hnat := iso_inv_pullbackFiberMap D hf (a := ψ ≫ pr₁) (b := t ≫ pr₁)
     (by simpa only [Category.assoc] using h₁) k (a' := (k ≫ ψ) ≫ pr₁) (b' := (k ≫ t) ≫ pr₁)
@@ -237,8 +239,8 @@ lemma map_moveSection {Z Z' : BigFppfOver B S hS} (k : Z' ⟶ Z)
     (h₁ : s.1 ≫ pr₁ ≫ f = t ≫ pr₁ ≫ f) (h₂ : s.1 ≫ pr₂ = t ≫ pr₂) :
     (chartPresheaf 𝒳 D hf hg pr₁ pr₂).map k.op (moveSection 𝒳 D hf hg pr₁ pr₂ s t h₁ h₂) =
       moveSection 𝒳 D hf hg pr₁ pr₂ ((chartPresheaf 𝒳 D hf hg pr₁ pr₂).map k.op s) (k ≫ t)
-        (by simp only [OverShriek.presheaf_map_apply_fst, Quiver.Hom.unop_op, Category.assoc, h₁])
-        (by simp only [OverShriek.presheaf_map_apply_fst, Quiver.Hom.unop_op, Category.assoc,
+        (by simp only [CategoryTheory.OverShriek.presheaf_map_apply_fst, Quiver.Hom.unop_op, Category.assoc, h₁])
+        (by simp only [CategoryTheory.OverShriek.presheaf_map_apply_fst, Quiver.Hom.unop_op, Category.assoc,
           h₂]) := by
   obtain ⟨ψ, m⟩ := s
   exact Sigma.ext rfl (heq_of_eq (restrict_twist 𝒳 D hf hg pr₁ pr₂ k h₁ h₂ m))
@@ -265,7 +267,7 @@ section Chart
 
 variable {Q : BigFppfOver B S hS} {π : Q ⟶ T}
   (e : yoneda.obj Q ≅ chartPresheaf 𝒳 D hf hg pr₁ pr₂)
-  (he : e.hom ≫ OverShriek.presheafToYoneda _ = yoneda.map π)
+  (he : e.hom ≫ CategoryTheory.OverShriek.presheafToYoneda _ = yoneda.map π)
 
 include he in
 /-- The section of the chart presheaf corresponding to `q : Z ⟶ Q` has first component
@@ -355,3 +357,4 @@ end ChartAction
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

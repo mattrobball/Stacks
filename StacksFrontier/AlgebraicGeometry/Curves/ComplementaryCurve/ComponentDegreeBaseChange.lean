@@ -62,14 +62,16 @@ No properness and no finiteness: if the degree is infinite both sides are `0` by
 * [Stacks Project, Tag 0E38](https://stacks.math.columbia.edu/tag/0E38)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open AlgebraicGeometry.Scheme.IdealSheafData
+open _root_.CategoryTheory _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The degree of the intersection of a reduced closed subset with the scheme-theoretic closure
 of its complement is unchanged by extension of the ground field.**  Let `g : V ⟶ Spec E` be a
@@ -86,14 +88,14 @@ what lets the local analysis of a rational bridge be carried out over an algebra
 field. -/
 theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap
     (E Ω : Type u) [Field E] [Field Ω] [Algebra E Ω]
-    {V W : Scheme.{u}} (g : V ⟶ Spec (.of E)) (b : W ⟶ V) (q : W ⟶ Spec (.of Ω))
-    (hpb : IsPullback b q g (Spec.map (CommRingCat.ofHom (algebraMap E Ω))))
+    {V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ AlgebraicGeometry.Spec (.of E)) (b : W ⟶ V) (q : W ⟶ AlgebraicGeometry.Spec (.of Ω))
+    (hpb : IsPullback b q g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E Ω))))
     (T : Set V) (hT : IsClosed T)
-    (hred : IsReduced ((vanishingIdeal (Closeds.closure T)).comap b).subscheme)
-    [QuasiCompact (Scheme.Opens.ι (vanishingIdeal (Closeds.closure T)).support.compl)]
-    [QuasiCompact ((vanishingIdeal (Closeds.closure T) ⊔
+    (hred : AlgebraicGeometry.IsReduced ((vanishingIdeal (Closeds.closure T)).comap b).subscheme)
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι (vanishingIdeal (Closeds.closure T)).support.compl)]
+    [AlgebraicGeometry.QuasiCompact ((vanishingIdeal (Closeds.closure T) ⊔
       complementaryCurveIdeal (vanishingIdeal (Closeds.closure T))).subschemeι ≫ g)]
-    [QuasiSeparated ((vanishingIdeal (Closeds.closure T) ⊔
+    [AlgebraicGeometry.QuasiSeparated ((vanishingIdeal (Closeds.closure T) ⊔
       complementaryCurveIdeal (vanishingIdeal (Closeds.closure T))).subschemeι ≫ g)] :
     Module.finrank Ω (structureSheafCohomology
         ((vanishingIdeal (Closeds.closure (b.base ⁻¹' T)) ⊔
@@ -107,7 +109,7 @@ theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap
   have hsupp : ((vanishingIdeal (Closeds.closure T)).comap b).support
       = Closeds.closure (b.base ⁻¹' T) := by
     apply Closeds.ext
-    rw [Scheme.IdealSheafData.support_comap, Closeds.coe_preimage, coe_support_vanishingIdeal,
+    rw [support_comap, Closeds.coe_preimage, coe_support_vanishingIdeal,
       Closeds.coe_closure, Closeds.coe_closure, hT.closure_eq,
       (hT.preimage b.continuous).closure_eq]
   -- Hence it *is* the reduced structure on `b ⁻¹' T`.
@@ -115,9 +117,9 @@ theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap
       = (vanishingIdeal (Closeds.closure T)).comap b :=
     (Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ hsupp).symm
   -- The projection of the base change of a field extension is flat.
-  have : Flat b :=
+  have : AlgebraicGeometry.Flat b :=
     MorphismProperty.of_isPullback hpb.flip
-      (Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance))
+      (AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance))
   -- The intersection with the complementary curve commutes with that flat pullback.
   have hinter : vanishingIdeal (Closeds.closure (b.base ⁻¹' T)) ⊔
       complementaryCurveIdeal (vanishingIdeal (Closeds.closure (b.base ⁻¹' T)))
@@ -131,3 +133,4 @@ theorem finrank_structureSheafCohomology_zero_sup_complementaryCurveIdeal_comap
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,13 +45,15 @@ target.
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : Type u} [CommRing B] [IsDomain B] (L : Type u) [Field L] [Algebra B L]
   [IsFractionRing B L]
@@ -60,8 +62,8 @@ omit [IsDomain B] in
 /-- The morphism from the spectrum of the fraction field of a domain is flat, the fraction field
 being a localization. -/
 theorem flat_specMap_algebraMap_fractionRing :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap B L))) := by
-  rw [Flat.SpecMap_iff]
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) := by
+  rw [AlgebraicGeometry.Flat.SpecMap_iff]
   change (algebraMap B L).Flat
   rw [RingHom.flat_algebraMap_iff]
   exact IsLocalization.flat L (nonZeroDivisors B)
@@ -70,31 +72,31 @@ omit [IsDomain B] in
 /-- The morphism from the spectrum of the fraction field of a domain is a preimmersion, the
 fraction field being a localization. -/
 theorem isPreimmersion_specMap_algebraMap_fractionRing :
-    IsPreimmersion (Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
-  IsPreimmersion.of_isLocalization (nonZeroDivisors B)
+    AlgebraicGeometry.IsPreimmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
+  AlgebraicGeometry.IsPreimmersion.of_isLocalization (nonZeroDivisors B)
 
 private instance instFlatSpecMapAlgebraMapFractionRing
     {B : Type u} [CommRing B] (L : Type u) [Field L] [Algebra B L] [IsFractionRing B L] :
-    Flat (Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
   flat_specMap_algebraMap_fractionRing L
 
 private instance instIsPreimmersionSpecMapAlgebraMapFractionRing
     {B : Type u} [CommRing B] (L : Type u) [Field L] [Algebra B L] [IsFractionRing B L] :
-    IsPreimmersion (Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
+    AlgebraicGeometry.IsPreimmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
   isPreimmersion_specMap_algebraMap_fractionRing L
 
-variable {W : Scheme.{u}} (q : W ⟶ Spec (.of B))
+variable {W : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ AlgebraicGeometry.Spec (.of B))
 
 omit [IsDomain B] in
 /-- Finiteness of the irreducible components of quasi-compact opens passes to the base change to
 the fraction field of the base. -/
 theorem finite_irreducibleComponents_pullbackFst_fractionRing
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) :
-    ∀ U : (pullback q (Spec.map (CommRingCat.ofHom (algebraMap B L)))).Opens,
-      IsCompact (U : Set ↥(pullback q (Spec.map (CommRingCat.ofHom (algebraMap B L))))) →
+    ∀ U : (Limits.pullback q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L)))).Opens,
+      IsCompact (U : Set ↥(Limits.pullback q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))) →
         (irreducibleComponents U).Finite :=
   finite_irreducibleComponents_of_flat_preimmersion
-    (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap B L)))) hW
+    (pullback.fst q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L)))) hW
 
 omit [IsDomain B] in
 /-- The base change of the normalization morphism of `W` along `W ×_{Spec B} Spec L ⟶ W` has
@@ -102,15 +104,15 @@ normal source: after the comparison isomorphism it is the base change of `Spec L
 `W^ν ⟶ Spec B`, which is a flat preimmersion with normal target. -/
 theorem isNormal_pullback_normalization_pullbackFst_fractionRing
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) :
-    IsNormal (pullback (W.normalization hW)
-      (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap B L))))) := by
-  have _ : IsNormal (W.normalizationScheme hW) := Scheme.isNormal_normalizationScheme W hW
-  have _ : IsNormal (pullback (W.normalization hW ≫ q)
-      (Spec.map (CommRingCat.ofHom (algebraMap B L)))) :=
-    isNormal_of_flat_preimmersion (pullback.fst (W.normalization hW ≫ q)
-      (Spec.map (CommRingCat.ofHom (algebraMap B L))))
+    IsNormal (Limits.pullback ((AlgebraicGeometry.Scheme.normalization W hW))
+      (pullback.fst q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))) := by
+  have _ : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme W hW)) := Scheme.isNormal_normalizationScheme W hW
+  have _ : IsNormal (Limits.pullback ((AlgebraicGeometry.Scheme.normalization W hW) ≫ q)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L)))) :=
+    isNormal_of_flat_preimmersion (pullback.fst ((AlgebraicGeometry.Scheme.normalization W hW) ≫ q)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
   exact isNormal_of_iso (pullbackRightPullbackFstIso q
-    (Spec.map (CommRingCat.ofHom (algebraMap B L))) (W.normalization hW))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) ((AlgebraicGeometry.Scheme.normalization W hW)))
 
 omit [IsDomain B] in
 /-- **Normalization commutes with base change to the fraction field of the base.** For a domain
@@ -125,15 +127,16 @@ theorem isPullback_normalizationSchemeMap_specMap_fractionRing
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite) :
     letI := flat_specMap_algebraMap_fractionRing (B := B) L
     IsPullback
-      (normalizationSchemeMap (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap B L))))
+      (normalizationSchemeMap (pullback.fst q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
         (finite_irreducibleComponents_pullbackFst_fractionRing L q hW) hW)
-      ((pullback q (Spec.map (CommRingCat.ofHom (algebraMap B L)))).normalization
-        (finite_irreducibleComponents_pullbackFst_fractionRing L q hW))
-      (W.normalization hW) (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap B L)))) :=
+      ((AlgebraicGeometry.Scheme.normalization (Limits.pullback q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
+        (finite_irreducibleComponents_pullbackFst_fractionRing L q hW)))
+      ((AlgebraicGeometry.Scheme.normalization W hW)) (pullback.fst q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L)))) :=
   isPullback_normalizationSchemeMap_of_flat_preimmersion
-    (pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap B L)))) hW
+    (pullback.fst q (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L)))) hW
     (isNormal_pullback_normalization_pullbackFst_fractionRing L q hW)
 
 end AlgebraicGeometry
 
 end
+end Stacks

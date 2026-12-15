@@ -37,15 +37,17 @@ equivalence of affine étale sites, which is an isomorphism of sites.
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ G)
 
@@ -68,14 +70,14 @@ sites: it does not change the étale chart underlying an affine chart. -/
 theorem congr_functor_comp_inclusion :
     (congr B S hS e).functor ⋙ inclusion B S hS G =
       inclusion B S hS F ⋙ (SmallEtale.congr B S hS e).functor :=
-  Equivalence.congrFullSubcategory_functor_comp_ι _ _
+  CategoryTheory.Equivalence.congrFullSubcategory_functor_comp_ι _ _
 
 /-- The inverse equivalence of affine étale sites is the restriction of the inverse equivalence of
 small étale sites. -/
 theorem congr_inverse_comp_inclusion :
     (congr B S hS e).inverse ⋙ inclusion B S hS F =
       inclusion B S hS G ⋙ (SmallEtale.congr B S hS e).inverse :=
-  Equivalence.congrFullSubcategory_inverse_comp_ι _ _
+  CategoryTheory.Equivalence.congrFullSubcategory_inverse_comp_ι _ _
 
 /-- The equivalence of affine étale sites does not change the scheme underlying a chart. -/
 theorem congr_functor_comp_toScheme :
@@ -90,8 +92,8 @@ theorem congr_inverse_comp_toScheme :
 /-- The equivalence of affine étale sites induced by `e : F ≅ G` is an isomorphism of sites: each
 of its halves carries a covering family of affine charts to a covering family of affine charts. -/
 theorem congr_isIsoOfSites :
-    (congr B S hS e).IsIsoOfSites (topology B S hS F) (topology B S hS G) :=
-  Equivalence.isIsoOfSites_of_isCovering _ (precoverage B S hS F) (precoverage B S hS G)
+    (CategoryTheory.Equivalence.IsIsoOfSites (congr B S hS e) (topology B S hS F) (topology B S hS G)) :=
+  CategoryTheory.Equivalence.isIsoOfSites_of_isCovering _ (precoverage B S hS F) (precoverage B S hS G)
     (IsCovering B S hS F) (IsCovering B S hS G) (fun _ _ => mem_precoverage_iff B S hS F)
     (fun _ _ => mem_precoverage_iff B S hS G) (fun _ _ h => h) (fun _ _ h => h)
 
@@ -100,3 +102,4 @@ end AffineEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

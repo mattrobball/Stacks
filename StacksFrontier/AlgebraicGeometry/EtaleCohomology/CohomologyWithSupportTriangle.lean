@@ -89,16 +89,18 @@ is stated is `Stacks.DerivedIndexing.rightDerivedIso`.
 * [Stacks Project, Tag 0A45](https://stacks.math.columbia.edu/tag/0A45)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- `i_*ℋ^n_Z`, the `n`-th cohomology sheaf with support in the closed subscheme, pushed
 forward to the ambient small étale site. -/
@@ -228,7 +230,7 @@ public theorem exists_fourTerm_exact_supportedSections :
 
 section Triangle
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable [HasDerivedCategory.{u + 1} (SmallEtaleAbelianSheaf B X)]
 
@@ -289,7 +291,7 @@ open complement `j : U ⟶ X`, on abelian sheaves of the small étale sites:
    `0 ⟶ i_*ℋ_Z(F) ⟶ F ⟶ j_*(F|_U) ⟶ i_*ℋ¹_Z(F) ⟶ 0`;
 3. the isomorphisms `R^p j_*(F|_U) ≅ i_*ℋ^{p+1}_Z(F)` for `p ≥ 1`. -/
 public structure CohomologyWithSupportSequences (B : BigEtaleSite.{u}) {Z X : B.Scheme}
-    (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     [HasDerivedCategory.{u + 1} (SmallEtaleAbelianSheaf B X)] : Type (u + 2) where
   /-- **The distinguished triangle.**  For arbitrary right derived functors `RH` of
   `F ↦ i_*ℋ_Z(F)`, `RI` of the identity and `RJ` of `F ↦ j_*(F|_U)` on the unbounded derived
@@ -378,3 +380,4 @@ end Triangle
 end AlgebraicGeometry
 
 end
+end Stacks

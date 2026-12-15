@@ -57,11 +57,13 @@ quasi-separatedness binders are kept, none of them being implied.
 * [Stacks Project, Tag 0EX4](https://stacks.math.columbia.edu/tag/0EX4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -75,19 +77,20 @@ This is `exists_isProper_baseChange_of_isLimit_of_hasChowModification` with its 
 supplied by `AlgebraicGeometry.hasChowModification`, [Stacks, Tag 0200]. -/
 theorem exists_isProper_baseChange_of_isLimit_of_isNoetherian
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left]
-    [IsProper ((Over.pullback (c.π.app i₀)).map f₀).left]
-    [IsNoetherian Y₀.left] [IsSeparated f₀.left] :
-    ∃ (i : I) (hi : i ⟶ i₀), IsProper ((Over.pullback (D.map hi)).map f₀).left :=
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left]
+    [AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).map f₀).left]
+    [AlgebraicGeometry.IsNoetherian Y₀.left] [AlgebraicGeometry.IsSeparated f₀.left] :
+    ∃ (i : I) (hi : i ⟶ i₀), AlgebraicGeometry.IsProper ((Over.pullback (D.map hi)).map f₀).left :=
   exists_isProper_baseChange_of_isLimit_of_hasChowModification D c hc i₀ X₀ Y₀ f₀
     (hasChowModification.{u} f₀.left)
 
 end AlgebraicGeometry
 
 end
+end Stacks

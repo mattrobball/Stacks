@@ -43,11 +43,12 @@ construction applies to modules on schemes that are merely isomorphic to opens o
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace Limits
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace Limits
 open Stacks.SheafOfModules
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -57,11 +58,11 @@ namespace AlgebraicGeometry
 
 section RestrictLocal
 
-variable {X : Scheme.{u}} {A B C : X.Modules} {V W : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {A B C : X.Modules} {V W : X.Opens}
 
 /-- **Restriction to a smaller open is functorial.** -/
-theorem restrictLocal_comp (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι)
-    (ψ : Scheme.Modules.restrict B W.ι ⟶ Scheme.Modules.restrict C W.ι) (hV : V ≤ W) :
+theorem restrictLocal_comp (φ : AlgebraicGeometry.Scheme.Modules.restrict A W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W.ι)
+    (ψ : AlgebraicGeometry.Scheme.Modules.restrict B W.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict C W.ι) (hV : V ≤ W) :
     restrictLocal (φ ≫ ψ) hV = restrictLocal φ hV ≫ restrictLocal ψ hV := by
   simp only [restrictLocal, Functor.map_comp, Category.assoc]
   congr 1
@@ -71,7 +72,7 @@ theorem restrictLocal_comp (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modul
 
 /-- **Restriction to a smaller open is unital.** -/
 theorem restrictLocal_id (hV : V ≤ W) :
-    restrictLocal (𝟙 (Scheme.Modules.restrict A W.ι)) hV = 𝟙 _ := by
+    restrictLocal (𝟙 (AlgebraicGeometry.Scheme.Modules.restrict A W.ι)) hV = 𝟙 _ := by
   simp [restrictLocal]
 
 end RestrictLocal
@@ -83,15 +84,15 @@ open immersions `f i : Z i ⟶ S` from arbitrary schemes; the `i`-th carries a s
 `mod i`, and over every open `V` of `S` inside the ranges of the `i`-th and the `j`-th chart the
 direct images of `mod i` and `mod j` are identified after restriction to `V`, compatibly with
 shrinking `V` and satisfying the cocycle condition. -/
-structure RestrictIsoGlueData (S : Scheme.{u}) {ι : Type u} {Z : ι → Scheme.{u}}
-    (f : ∀ i, Z i ⟶ S) [∀ i, IsOpenImmersion (f i)] where
+structure RestrictIsoGlueData (S : AlgebraicGeometry.Scheme.{u}) {ι : Type u} {Z : ι → AlgebraicGeometry.Scheme.{u}}
+    (f : ∀ i, Z i ⟶ S) [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] where
   /-- The sheaf of modules carried by the `i`-th chart. -/
   mod : ∀ i, (Z i).Modules
   /-- The comparison isomorphism over an open `V` of `S` inside two chart ranges, as an
   isomorphism of the restrictions to `V` of the two direct images. -/
   iso : ∀ (i j : ι) {V : S.Opens}, V ≤ (f i).opensRange → V ≤ (f j).opensRange →
-    (Scheme.Modules.restrict ((Scheme.Modules.pushforward (f i)).obj (mod i)) V.ι ≅
-      Scheme.Modules.restrict ((Scheme.Modules.pushforward (f j)).obj (mod j)) V.ι)
+    (AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (f i)).obj (mod i)) V.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (f j)).obj (mod j)) V.ι)
   /-- The comparison isomorphisms are compatible with shrinking the open. -/
   iso_restrict : ∀ (i j : ι) {V V' : S.Opens} (hi : V ≤ (f i).opensRange)
       (hj : V ≤ (f j).opensRange) (hV' : V' ≤ V),
@@ -103,8 +104,8 @@ structure RestrictIsoGlueData (S : Scheme.{u}) {ι : Type u} {Z : ι → Scheme.
 
 namespace RestrictIsoGlueData
 
-variable {S : Scheme.{u}} {ι : Type u} {Z : ι → Scheme.{u}} {f : ∀ i, Z i ⟶ S}
-  [∀ i, IsOpenImmersion (f i)] (D : RestrictIsoGlueData S f)
+variable {S : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {Z : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, Z i ⟶ S}
+  [∀ i, AlgebraicGeometry.IsOpenImmersion (f i)] (D : RestrictIsoGlueData S f)
 
 /-- The transition of the comparison data, read on sections over `V` as a linear equivalence. -/
 noncomputable def trans (i j : ι) {V : S.Opens} (hi : V ≤ (f i).opensRange)
@@ -134,8 +135,8 @@ theorem trans_map (i j : ι) {V W : S.Opens} (hi : V ≤ (f i).opensRange)
     (hj : V ≤ (f j).opensRange) (hWV : W ≤ V)
     (s : ToType (openSections (f i) (D.mod i) V)) :
     D.trans i j (hWV.trans hi) (hWV.trans hj)
-        (((Scheme.Modules.pushforward (f i)).obj (D.mod i)).val.map (homOfLE hWV).op s)
-      = ((Scheme.Modules.pushforward (f j)).obj (D.mod j)).val.map (homOfLE hWV).op
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (f i)).obj (D.mod i)).val.map (homOfLE hWV).op s)
+      = ((AlgebraicGeometry.Scheme.Modules.pushforward (f j)).obj (D.mod j)).val.map (homOfLE hWV).op
           (D.trans i j hi hj s) :=
   (D.trans_eq_localAppFun_le i j hi hj hWV _).trans
     (localAppFun_naturality (D.iso i j hi hj).hom le_rfl hWV (homOfLE hWV) s).symm
@@ -163,7 +164,7 @@ noncomputable def toModulesGlueData : ModulesGlueData S f where
 noncomputable abbrev glued : S.Modules := D.toModulesGlueData.glued
 
 /-- **The glued module restricts along each chart to the module that chart carried.** -/
-noncomputable def chartIso (i : ι) : Scheme.Modules.restrict D.glued (f i) ≅ D.mod i :=
+noncomputable def chartIso (i : ι) : AlgebraicGeometry.Scheme.Modules.restrict D.glued (f i) ≅ D.mod i :=
   D.toModulesGlueData.chartIso i
 
 /-- **The glued module is quasi-coherent** as soon as the chart ranges cover `S` and each module
@@ -171,15 +172,15 @@ on a chart is quasi-coherent. -/
 theorem isQuasicoherent_glued (hf : ⨆ i, (f i).opensRange = ⊤)
     (hmod : ∀ i, (D.mod i).IsQuasicoherent) : D.glued.IsQuasicoherent := by
   refine isQuasicoherent_of_restrict_openCover D.glued (fun i ↦ (f i).opensRange) hf fun i ↦ ?_
-  have h1 : ((Scheme.Modules.pullback (f i)).obj D.glued).IsQuasicoherent :=
+  have h1 : ((AlgebraicGeometry.Scheme.Modules.pullback (f i)).obj D.glued).IsQuasicoherent :=
     Stacks.Descent.isQuasicoherent_of_iso
       ((D.chartIso i).symm ≪≫
-        (Scheme.Modules.restrictFunctorIsoPullback (f i)).app D.glued) (hmod i)
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (f i)).app D.glued) (hmod i)
   refine Stacks.Descent.isQuasicoherent_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback ((f i).opensRange).ι).app D.glued).symm ?_
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback ((f i).opensRange).ι).app D.glued).symm ?_
   refine Stacks.Descent.isQuasicoherent_of_iso
-    ((Scheme.Modules.pullbackComp (f i).isoOpensRange.inv (f i)).app D.glued ≪≫
-      (Scheme.Modules.pullbackCongr (Scheme.Hom.isoOpensRange_inv_comp (f i))).app D.glued) ?_
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (f i).isoOpensRange.inv (f i)).app D.glued ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp (f i))).app D.glued) ?_
   exact Stacks.Modules.isQuasicoherent_pullback (f i).isoOpensRange.inv _ h1
 
 end RestrictIsoGlueData
@@ -187,3 +188,4 @@ end RestrictIsoGlueData
 end AlgebraicGeometry
 
 end
+end Stacks

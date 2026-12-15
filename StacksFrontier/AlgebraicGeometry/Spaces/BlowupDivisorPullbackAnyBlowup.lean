@@ -26,13 +26,15 @@ of Stacks 085U, `AlgebraicGeometry.Space.IsBlowupAlong`, existentially quantifie
 * [Stacks Project, Tag 0263](https://stacks.math.columbia.edu/tag/0263)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 085X.**  Let `S` be a scheme, let `X` be an algebraic space over `S` and let
 `b : X' ⟶ X` be a blowup of `X` in a closed subspace.  Then for every effective Cartier divisor
@@ -56,3 +58,4 @@ theorem isPullbackDefined_of_exists_isBlowupAlong {X X' : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

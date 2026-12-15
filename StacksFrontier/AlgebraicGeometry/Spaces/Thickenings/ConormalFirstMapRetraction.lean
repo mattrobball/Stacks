@@ -75,16 +75,18 @@ differentials (Stacks 04CU) is not needed.
 * [Stacks Project, Tag 06BJ](https://stacks.math.columbia.edu/tag/06BJ), which this serves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-- Evaluating a composite of morphisms of sheaves of modules on a section, in the form in which
@@ -312,7 +314,7 @@ theorem eq_zero_of_structureSharp_chartHom_app_eq_zero (A : SmallEtale B S hS W.
       (chartHomDiagram B S hS A)).hom y = y := fun y => by
     simp only [chartDiagramPullback, chartHomDiagram, CategoryTheory.Functor.map_id, op_id]
     exact congrArg (fun φ => RingCat.Hom.hom φ y)
-      (((forget₂ CommRingCat RingCat).congr_map (Scheme.Γ.map_id _)).trans
+      (((forget₂ CommRingCat RingCat).congr_map (AlgebraicGeometry.Scheme.Γ.map_id _)).trans
         ((forget₂ CommRingCat RingCat).map_id _))
   have := h1.symm.trans ((congrArg _ hsh).trans h0)
   exact (hpb b).symm.trans (this.trans (hpb 0))
@@ -505,7 +507,7 @@ zero: the affine charts cover, and the structure sheaf is separated. -/
 theorem eq_zero_of_forall_affineChart_map_eq_zero (U : SmallEtale B S hS X.obj)
     (s : (structureRingSheaf B S hS X).obj.obj (op U))
     (h : ∀ (K : SmallEtale B S hS X.obj) (f : K ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj K.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj K.obj.left) →
         (structureRingSheaf B S hS X).obj.map f.op s = 0) : s = 0 := by
   have hsep : Presheaf.IsSeparated (SmallEtale.topology B S hS X.obj)
       ((structureRingSheaf B S hS X).obj ⋙ CategoryTheory.forget RingCat.{u}) :=
@@ -523,7 +525,7 @@ include hZ in
 /-- **The adjoint form of the first arrow of Stacks 05ZA is injective on sections** as soon as
 the thickening has a retraction over `Y` on every affine étale chart of `X`. -/
 theorem conormalSequenceIdealDifferential_injective
-    (hloc : ∀ A : SmallEtale B S hS X.obj, IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) →
+    (hloc : ∀ A : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) →
       ∃ r : yonedaSpace B S hS A.obj.left ⟶
           (⟨(preimageSubspace B S hS (etaleChartHom B S hS A) Z).val.toFunctor,
             (preimageSubspace B S hS (etaleChartHom B S hS A)
@@ -558,7 +560,7 @@ Its transpose `𝓘 ⟶ i_*i^*Ω_{X/Y}` is injective on sections by
 the unit `𝓘 ⟶ i_*i^*𝓘`, an isomorphism for a first order thickening, followed by the direct image
 of the first arrow; and the direct image along a closed immersion is faithful. -/
 theorem mono_conormalSequenceIdealPullbackMap_of_retractions
-    (hloc : ∀ A : SmallEtale B S hS X.obj, IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) →
+    (hloc : ∀ A : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) →
       ∃ r : yonedaSpace B S hS A.obj.left ⟶
           (⟨(preimageSubspace B S hS (etaleChartHom B S hS A) Z).val.toFunctor,
             (preimageSubspace B S hS (etaleChartHom B S hS A)
@@ -611,3 +613,4 @@ end Mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

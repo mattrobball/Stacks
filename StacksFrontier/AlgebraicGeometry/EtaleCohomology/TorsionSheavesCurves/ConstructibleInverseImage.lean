@@ -27,8 +27,8 @@ quasi-compact monomorphism such as a closed immersion.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -41,36 +41,36 @@ namespace Stacks.EtaleCohomology
 variable {X Y : Scheme.{u}}
 
 /-- Tag 095G on Mathlib's small étale site, for a morphism of a big étale site. -/
-theorem isConstructibleAbelianSheaf_toBoundedSite_inverseImage (B : BigEtaleSite.{u})
+theorem isConstructibleAbelianSheaf_toBoundedSite_inverseImage (B : AlgebraicGeometry.BigEtaleSite.{u})
     {S T : B.Scheme} (f : T ⟶ S) (F : Sheaf S.obj.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF :
       haveI :=
         AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
-      IsConstructibleAbelianSheaf B S ((toBoundedSiteAb B S.property).obj F)) :
+      AlgebraicGeometry.IsConstructibleAbelianSheaf B S ((toBoundedSiteAb B S.property).obj F)) :
     haveI :=
       AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
-    IsConstructibleAbelianSheaf B T ((toBoundedSiteAb B T.property).obj
+    AlgebraicGeometry.IsConstructibleAbelianSheaf B T ((toBoundedSiteAb B T.property).obj
       ((etaleAbelianInverseImage.{u, u + 1} (B.inclusion.map f)).obj F)) := by
   have := AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
-  have e := SmallEtale.sheafEquivPullbackBaseChangeIso B f AddCommGrpCat.{u + 1}
+  have e := AlgebraicGeometry.SmallEtale.sheafEquivPullbackBaseChangeIso B f AddCommGrpCat.{u + 1}
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
       (Stacks.EtaleCohomology.smallEtaleBaseChange (B.inclusion.map f)) AddCommGrpCat.{u + 1}
       S.obj.smallEtaleTopology T.obj.smallEtaleTopology)
     (Functor.sheafAdjunctionContinuous (AlgebraicGeometry.smallEtaleBaseChange B f)
-      AddCommGrpCat.{u + 1} (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property))
-  have hG := isConstructibleFiniteSheaf_pullback B f ((toBoundedSiteAb B S.property).obj F) hF
-  refine isConstructibleAbelianSheaf_congr B T ?_ hG
-  exact (SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{u + 1}).unitIso.app _ ≪≫
+      AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property))
+  have hG := AlgebraicGeometry.isConstructibleFiniteSheaf_pullback B f ((toBoundedSiteAb B S.property).obj F) hF
+  refine AlgebraicGeometry.isConstructibleAbelianSheaf_congr B T ?_ hG
+  exact (AlgebraicGeometry.SmallEtale.sheafEquiv B T.obj T.property AddCommGrpCat.{u + 1}).unitIso.app _ ≪≫
     (toBoundedSiteAb B T.property).mapIso (e.app _).symm ≪≫
     (toBoundedSiteAb B T.property).mapIso
       ((etaleAbelianInverseImage.{u, u + 1} (B.inclusion.map f)).mapIso
-        ((SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{u + 1}).counitIso.app F))
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B S.obj S.property AddCommGrpCat.{u + 1}).counitIso.app F))
 
 /-- **Stacks Tag 095G, for a fixed big étale site.** If `B` contains `X` and `Y`, the inverse image
 along `g : Y ⟶ X` of an abelian sheaf constructible with respect to `B` is constructible with
 respect to `B`. -/
-theorem IsConstructibleEtaleSheafIn.inverseImage (B : BigEtaleSite.{u}) (hX : B.Contains X)
+theorem IsConstructibleEtaleSheafIn.inverseImage (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X)
     (hY : B.Contains Y) (g : Y ⟶ X) {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (hF : IsConstructibleEtaleSheafIn B hX F) :
     IsConstructibleEtaleSheafIn B hY ((etaleAbelianInverseImage.{u, u + 1} g).obj F) :=
@@ -80,7 +80,7 @@ theorem IsConstructibleEtaleSheafIn.inverseImage (B : BigEtaleSite.{u}) (hX : B.
 /-- **Stacks Tag 095G, when the source is no larger than the target.** The inverse image of a
 constructible abelian sheaf along `g : Y ⟶ X` is constructible, provided the size of `Y` is at
 most that of `X`. -/
-theorem IsConstructibleSmallEtaleSheaf.inverseImage_of_size_le (g : Y ⟶ X) (hsize : Y.size ≤ X.size)
+theorem IsConstructibleSmallEtaleSheaf.inverseImage_of_size_le (g : Y ⟶ X) (hsize : (AlgebraicGeometry.Scheme.size Y) ≤ (AlgebraicGeometry.Scheme.size X))
     {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (hF : IsConstructibleSmallEtaleSheaf F) :
     IsConstructibleSmallEtaleSheaf ((etaleAbelianInverseImage.{u, u + 1} g).obj F) := by
   obtain ⟨B, hX, hB⟩ := hF
@@ -91,7 +91,7 @@ quasi-compact open immersion. -/
 theorem IsConstructibleSmallEtaleSheaf.inverseImage_of_mono (g : Y ⟶ X) [Mono g] [QuasiCompact g]
     {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}} (hF : IsConstructibleSmallEtaleSheaf F) :
     IsConstructibleSmallEtaleSheaf ((etaleAbelianInverseImage.{u, u + 1} g).obj F) :=
-  inverseImage_of_size_le g (Scheme.size_le_of_mono_quasiCompact g) hF
+  inverseImage_of_size_le g (AlgebraicGeometry.Scheme.size_le_of_mono_quasiCompact g) hF
 
 end Stacks.EtaleCohomology
 

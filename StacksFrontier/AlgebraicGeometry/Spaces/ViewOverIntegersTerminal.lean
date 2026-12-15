@@ -89,34 +89,37 @@ structure morphism of a presheaf of finite type over `ℤ` is locally of finite 
   type over `ℤ`, read on the view, gives local finite type of `F` itself.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The view over `Spec ℤ` of a presheaf already over `Spec ℤ` is that presheaf.** -/
 noncomputable def viewOverIntegersIsoOfTerminal
-    (F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :
-    viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ F ≅ F :=
-  eqToIso (congrArg (fun m => (OverShriek.relocalizePresheafFunctor m).obj F)
-      (by ext; exact terminal.hom_ext _ _ : integersMap B (⊤_ Scheme.{u}) hZ hZ = 𝟙 _)) ≪≫
+    (F : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :
+    viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F ≅ F :=
+  eqToIso (congrArg (fun m => (CategoryTheory.OverShriek.relocalizePresheafFunctor m).obj F)
+      (by ext; exact terminal.hom_ext _ _ : integersMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ = 𝟙 _)) ≪≫
     (relocalizePresheafFunctorIdIso (B.obj hZ)).app F
 
-variable {B hZ} {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+variable {B hZ} {F : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
 
 /-- The structure morphism of a presheaf over `Spec ℤ` of finite type over `Spec ℤ` is locally
 of finite type, read on the presheaf itself rather than on its view over `Spec ℤ`. -/
 theorem isLocallyOfFiniteType_terminal_of_isFiniteTypeOverIntegers
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ F))) :
-    IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from F) :=
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F))) :
+    IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from F) :=
   (isLocallyOfFiniteType_terminal_iff_of_iso B _ hZ (viewOverIntegersIsoOfTerminal B hZ F)).mp h.1
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

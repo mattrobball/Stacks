@@ -68,13 +68,15 @@ universe parameters are then left undetermined, so they are passed explicitly.
 * [Stacks Project, Tag 0A46](https://stacks.math.columbia.edu/tag/0A46)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
@@ -137,7 +139,7 @@ open Stacks.Cohomology.SectionsWithSupport (openComplement)
 open Stacks.SheafOfModules.SupportedSections
 
 variable (B : BigEtaleSite.{u}) {Z' X : B.Scheme} (i : Z' ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)] (Z : Set X.obj) (hZ : IsClosed Z)
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] (Z : Set X.obj) (hZ : IsClosed Z)
 
 /-- **`(i_*ℋ^q_Z(F))ᵃ ≅ i_*ℋ^q_{Z'}(Fᵃ)` for every `q`**, granted that `F ↦ Fᵃ` carries the
 restriction map `F ⟶ j_*(F|_U)` to the restriction map `Fᵃ ⟶ j_*(Fᵃ|_U)` up to an isomorphism
@@ -169,7 +171,7 @@ public def supportedCohomologyAssociatedSheafULiftIso
         ((SmallEtale.associatedSheafULift B X).obj F) :=
   haveI : (SmallEtale.associatedSheafULift B X).PreservesZeroMorphisms :=
     inferInstanceAs (SmallEtale.associatedSheafULiftAux B X).PreservesZeroMorphisms
-  mapRightDerivedIsoOfShortExactOnInjectives _ _ _
+  CategoryTheory.mapRightDerivedIsoOfShortExactOnInjectives _ _ _
     (supportedSectionsShortComplex_shortExact_on_injectives X.obj.toRingedSpace Z hZ)
     (supportedSectionsPushforwardInclusion B i) (complementRestriction B i)
     (supportedSectionsPushforwardInclusion_comp_complementRestriction B i)
@@ -179,3 +181,4 @@ public def supportedCohomologyAssociatedSheafULiftIso
 end AlgebraicGeometry
 
 end
+end Stacks

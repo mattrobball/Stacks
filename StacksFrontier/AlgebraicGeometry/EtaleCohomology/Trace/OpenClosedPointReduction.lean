@@ -41,7 +41,7 @@ while the rational points of `Y` are those of `U` together with those of `Z`, so
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u r
 
@@ -50,7 +50,7 @@ namespace AlgebraicGeometry
 /-- **Points over a field lift through a preimmersion.** For a preimmersion `i : Z ⟶ Y` and a
 morphism `g : Spec K ⟶ Y` from the spectrum of a field whose point is the image of a point of
 `Z`, `g` factors through `i`. -/
-theorem exists_lift_of_isPreimmersion {K : Type u} [Field K] {Z Y : Scheme.{u}} (i : Z ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.exists_lift_of_isPreimmersion {K : Type u} [Field K] {Z Y : Scheme.{u}} (i : Z ⟶ Y)
     [IsPreimmersion i] (g : Spec (.of K) ⟶ Y) (z : Z) (hz : i z = g default) :
     ∃ g' : Spec (.of K) ⟶ Z, g' ≫ i = g := by
   have hsurj : Function.Surjective (i.residueFieldMap z) := by
@@ -127,11 +127,11 @@ end Stalk
 stalk of `g^{-1} C`. -/
 theorem isPerfect_stalk_inverseImage (Λ : Type r) [Ring Λ] {X X' : Scheme.{u}} (g : X' ⟶ X)
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ X))
-    (hC : ∀ s : GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hC : ∀ s : AlgebraicGeometry.GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           C.obj)))
-    (s : GeometricPoint X') : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (s : AlgebraicGeometry.GeometricPoint X') : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           ((etaleModuleInverseImage.{u, r} Λ g).mapCochainComplexPlus.obj C).obj)) := by
@@ -178,11 +178,11 @@ def rationalPointsEquivSum {fU : U ⟶ Spec (.of k)} {fZ : Z ⟶ Spec (.of k)} (
       · exact congrArg Sum.inr (Subtype.ext ((cancel_mono i).1 (congrArg Subtype.val h)))
     · by_cases hx : x.val default ∈ Set.range j.base
       · obtain ⟨t, ht⟩ := hx
-        obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion j x.val t ht
+        obtain ⟨g, hg⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion j x.val t ht
         exact ⟨Sum.inl ⟨g, by rw [hU, ← Category.assoc, hg]; exact x.property⟩, Subtype.ext hg⟩
       · rw [hij, Set.notMem_compl_iff] at hx
         obtain ⟨t, ht⟩ := hx
-        obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion i x.val t ht
+        obtain ⟨g, hg⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion i x.val t ht
         exact ⟨Sum.inr ⟨g, by rw [hZ, ← Category.assoc, hg]; exact x.property⟩, Subtype.ext hg⟩)
 
 include hij in
@@ -215,7 +215,7 @@ private theorem perfectDerivedTrace_rationalPointStalkFrobenius_extensionByZero_
   refine Functor.map_isZero DerivedCategory.Q
     (isZero_rationalPointStalkComplex_extensionByZero Λ j kbar y ?_ F)
   rintro ⟨t, ht⟩
-  obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion j y t ht
+  obtain ⟨g, hg⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion j y t ht
   exact hy g hg
 
 section Reduction
@@ -245,7 +245,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_eq_add_sum [Etale
       ((etaleModuleDerivedGlobalSections.{u, r} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, r} Λ Y kbar C)))))
-    (hstalk : ∀ s : GeometricPoint Z.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hstalk : ∀ s : AlgebraicGeometry.GeometricPoint Z.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           ((etaleModuleInverseImage.{u, r} Λ i.left).mapCochainComplexPlus.obj C).obj))) :
@@ -322,11 +322,11 @@ open scoped Classical in
 theorem sum_perfectDerivedTrace_rationalPointStalkFrobenius_eq_add
     [Fintype (rationalPoints Y.hom)] [Finite (rationalPoints (j ≫ Y.hom))]
     [Fintype (rationalPoints Z.hom)] (C : CochainComplex.Plus (EtaleModules.{u, r} Λ Y.left))
-    (hC : ∀ s : GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hC : ∀ s : AlgebraicGeometry.GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           C.obj)))
-    (hC' : ∀ s : GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hC' : ∀ s : AlgebraicGeometry.GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           ((etaleModuleExtensionByZero.{u, r} Λ j).mapCochainComplexPlus.obj
@@ -396,11 +396,11 @@ theorem perfectDerivedTrace_eq_sum_of_extensionByZero [Etale Z.hom] [IsFinite Z.
       ((etaleModuleDerivedGlobalSections.{u, r} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, r} Λ Y kbar C)))))
-    (hC : ∀ s : GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hC : ∀ s : AlgebraicGeometry.GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           C.obj)))
-    (hC' : ∀ s : GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hC' : ∀ s : AlgebraicGeometry.GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           ((etaleModuleExtensionByZero.{u, r} Λ j).mapCochainComplexPlus.obj
@@ -429,7 +429,7 @@ open scoped Classical in
 theorem sum_perfectDerivedTrace_rationalPointStalkFrobenius_extensionByZero_eq_zero
     [IsEmpty (rationalPoints (j ≫ Y.hom))] [Fintype (rationalPoints Y.hom)]
     (F : CochainComplex.Plus (EtaleModules.{u, r} Λ U))
-    (hF : ∀ s : GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hF : ∀ s : AlgebraicGeometry.GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           ((etaleModuleExtensionByZero.{u, r} Λ j).mapCochainComplexPlus.obj F).obj))) :
@@ -457,11 +457,11 @@ open scoped Classical in
 theorem sum_perfectDerivedTrace_rationalPointStalkFrobenius_extensionByZero
     [Fintype (rationalPoints Y.hom)] [Fintype (rationalPoints f)]
     (K : CochainComplex.Plus (EtaleModules.{u, r} Λ X))
-    (hK : ∀ s : GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hK : ∀ s : AlgebraicGeometry.GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           K.obj)))
-    (hK' : ∀ s : GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hK' : ∀ s : AlgebraicGeometry.GeometricPoint Y.left, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       (((Scheme.pointSmallEtale s.hom).sheafFiber
         (A := ModuleCat.{max (u + 1) r} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj
           ((etaleModuleExtensionByZero.{u, r} Λ j).mapCochainComplexPlus.obj K).obj))) :

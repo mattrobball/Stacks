@@ -121,13 +121,13 @@ theorem functionField_of_trdeg_eq_one (hfg : (⊤ : IntermediateField k K).FG)
 
 section Scheme
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 section IsIntegral
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 include f in
 /-- A scheme over a field is surjective onto the point `Spec k`. -/
@@ -163,13 +163,13 @@ theorem exists_algebra_functionField_fg_trdeg [LocallyOfFiniteType f] [Universal
   have : IsScalarTower k A₀ B := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : IsScalarTower k B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : IsFractionRing B K := functionField_isFractionRing_of_isAffineOpen X V hV
-  have hinj := ((tfae_isDominant_of_isIntegral f).out 1 4).mp (inferInstance : IsDominant f)
+  have hinj := ((AlgebraicGeometry.tfae_isDominant_of_isIntegral f).out 1 4).mp (inferInstance : IsDominant f)
   have : FaithfulSMul A₀ B := (faithfulSMul_iff_algebraMap_injective _ _).mpr
     (hinj ⟨V, hV⟩ ⟨⊤, isAffineOpen_top _⟩ inferInstance inferInstance le_top)
-  have hF : let := f.functionFieldMap.hom.toAlgebra
+  have hF : let := (AlgebraicGeometry.Scheme.Hom.functionFieldMap f).hom.toAlgebra
       Algebra.trdeg (Spec (.of k)).functionField X.functionField = 1 := by
-    let := f.functionFieldMap.hom.toAlgebra
-    have h := topologicalKrullDim_eq_add_trdeg_of_isClosedMap f f.isClosedMap
+    let := (AlgebraicGeometry.Scheme.Hom.functionFieldMap f).hom.toAlgebra
+    have h := AlgebraicGeometry.topologicalKrullDim_eq_add_trdeg_of_isClosedMap f f.isClosedMap
     have h0 : topologicalKrullDim (Spec (.of k)) = 0 := by
       change topologicalKrullDim (PrimeSpectrum k) = _
       rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_eq_zero_of_field]
@@ -178,7 +178,7 @@ theorem exists_algebra_functionField_fg_trdeg [LocallyOfFiniteType f] [Universal
       exact_mod_cast h.symm
     exact Cardinal.toENat_eq_one.1 h1
   have hAB : Algebra.trdeg A₀ B = 1 := by
-    rw [← trdeg_functionField_eq_trdeg_appLE f (isAffineOpen_top _) hV le_top]
+    rw [← AlgebraicGeometry.trdeg_functionField_eq_trdeg_appLE f (isAffineOpen_top _) hV le_top]
     exact hF
   have hkA : Algebra.trdeg k A₀ = 0 := by
     rw [trdeg_eq_zero_iff]
@@ -217,11 +217,11 @@ end IsIntegral
 
 /-- **The function field of a proper curve over `k` is a function field over `k`**: it carries a
 `k`-algebra and a `k(X)`-algebra structure for which it is a finite extension of `k(X)`. -/
-theorem exists_functionField_of_isCurve [IsCurve k f] [IsProper f] :
+theorem exists_functionField_of_isCurve [AlgebraicGeometry.IsCurve k f] [IsProper f] :
     ∃ (_ : Algebra k X.functionField) (_ : Algebra (RatFunc k) X.functionField)
       (_ : IsScalarTower k (RatFunc k) X.functionField), FunctionField k X.functionField := by
   obtain ⟨_, hfg, htr⟩ := exists_algebra_functionField_fg_trdeg f
-    (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
   obtain ⟨t, ht⟩ := exists_transcendental_of_trdeg_ne_zero (k := k) (K := X.functionField)
     (by rw [htr]; exact one_ne_zero)
   exact ⟨_, ratFuncAlgebra ht, isScalarTower_ratFuncAlgebra ht,

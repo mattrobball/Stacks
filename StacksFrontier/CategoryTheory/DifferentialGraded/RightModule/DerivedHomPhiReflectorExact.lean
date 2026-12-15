@@ -66,9 +66,10 @@ here. That is a statement about `U`, not about `R̃`, and it is not part of step
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DGCategory
 
@@ -117,3 +118,4 @@ theorem phiReflector_map_distinguished
 end DGCategory
 
 end
+end Stacks

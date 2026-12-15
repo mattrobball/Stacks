@@ -69,13 +69,15 @@ statement, which is about descent of fppf torsors.
 * [Stacks Project, Tag 000Q](https://stacks.math.columbia.edu/tag/000Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Coproducts of bounded families in the site, with their universal property -/
 
@@ -91,8 +93,8 @@ commutes with the structure morphisms as soon as its restrictions do.
 the disjoint union is bounded through `AlgebraicGeometry.schemeSize_coproduct_le` by uniform
 bounds on the index type and on the members. -/
 theorem BigFppfOver.exists_isColimit_cofan_of_size_sigma_lt (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {K : Type u} (R : K → BigFppfOver B S hS)
-    (hZsize : (∐ fun k => (BigFppfOver.toScheme B S hS).obj (R k)).size < B.cutoff) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {K : Type u} (R : K → BigFppfOver B S hS)
+    (hZsize : (AlgebraicGeometry.Scheme.size (∐ fun k => (BigFppfOver.toScheme B S hS).obj (R k))) < B.cutoff) :
     ∃ (Z : BigFppfOver B S hS) (c : ∀ k, R k ⟶ Z), Nonempty (IsColimit (Cofan.mk Z c)) := by
   classical
   set Z : BigFppfOver B S hS := Over.mk (B.inclusion.preimage (X := B.obj hZsize)
@@ -148,7 +150,7 @@ Stacks 02WQ concludes, the cofan presenting `G` being reindexed along the biject
 The conclusion is in the shape that the hypothesis `hG` of
 `AlgebraicGeometry.isAlgebraicSpace_of_isCovering` — Stacks 04SK — consumes. -/
 theorem isAlgebraicSpace_coproduct_of_size_le
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v}
     (F : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : ∀ i, IsAlgebraicSpace B S hS (F i))
@@ -159,14 +161,14 @@ theorem isAlgebraicSpace_coproduct_of_size_le
     (U : I → BigFppfOver B S hS)
     (f : ∀ i, yoneda.obj (U i) ⟶ F i)
     (hsurj : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i))
     (hetale : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i))
     {K : Type u} (eK : K ≃ I) {μ : Cardinal.{u}}
     (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hK : #K ≤ μ)
-    (hsize : ∀ i, ((BigFppfOver.toScheme B S hS).obj (U i)).size ≤ μ) :
+    (hsize : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (U i))) ≤ μ) :
     IsAlgebraicSpace B S hS G.obj := by
   obtain ⟨V, j, ⟨hV⟩⟩ := BigFppfOver.exists_isColimit_cofan_of_size_sigma_lt B S hS
     (fun k => U (eK k)) ((schemeSize_coproduct_le _ μ hℵ hK fun k => hsize (eK k)).trans_lt hμ)
@@ -178,3 +180,4 @@ theorem isAlgebraicSpace_coproduct_of_size_le
 end AlgebraicGeometry
 
 end
+end Stacks

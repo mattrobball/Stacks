@@ -96,17 +96,19 @@ both in order to say that the step leaves the other neighborhoods untouched.
 * [Stacks Project, Tag 04CD](https://stacks.math.columbia.edu/tag/04CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The reduced closed subspace on a closed set `T` of `Y` lies in the inverse image of a closed
 subspace `A` of `X` along `f : Y ⟶ X` as soon as `f` carries its points into the points of `A`. -/
@@ -121,9 +123,9 @@ theorem reducedClosedSubspace_le_preimage_of_range_subset
     (isAlgebraicSpace_reducedClosedSubspace B S hS Y hY T hT) A hA
     (hasEtaleLocalProperty_isReduced_reducedClosedSubspace B S hS Y hY T hT) _).2 h
   have h' := Subfunctor.range_comp_le
-    ((Subfunctor.isPullback_preimage f A).lift m (reducedClosedSubspace B S hS Y hY T hT).ι hm)
+    ((CategoryTheory.Subfunctor.isPullback_preimage f A).lift m (reducedClosedSubspace B S hS Y hY T hT).ι hm)
     (A.preimage f).ι
-  rwa [(Subfunctor.isPullback_preimage f A).lift_snd m _ hm, Subfunctor.range_ι,
+  rwa [(CategoryTheory.Subfunctor.isPullback_preimage f A).lift_snd m _ hm, Subfunctor.range_ι,
     Subfunctor.range_ι] at h'
 
 /-- A closed point `z` lies in the subspace `A` as soon as the reduced closed subspace on `{z}`
@@ -187,7 +189,7 @@ theorem isClosed_singleton_pointsMap_of_isPullback {Z P : AlgebraicSpaces B S hS
       (((D.pointSubspace i).preimage g.hom).preimage p.hom) :=
     isClosedSubspace_preimage B S hS p.hom _ Z.property P.property hAcl
   have hIso : IsIso (((D.pointSubspace i).preimage g.hom).fromPreimage p.hom) :=
-    Subfunctor.isIso_fromPreimage_of_le_preimage (AlgebraicSpaces.isPullback_hom B S hS sq)
+    CategoryTheory.Subfunctor.isIso_fromPreimage_of_le_preimage (AlgebraicSpaces.isPullback_hom B S hS sq)
       (D.pointSubspace i) (D.isIso_fromPreimage_pointSubspace i) _ le_rfl
   have hle : Subfunctor.range (reducedClosedSubspace B S hS P.obj P.property {z} hz).ι ≤
       ((D.pointSubspace i).preimage g.hom).preimage p.hom := by
@@ -365,3 +367,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

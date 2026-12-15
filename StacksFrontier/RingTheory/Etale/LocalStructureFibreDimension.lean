@@ -38,6 +38,7 @@ it.
 * [Stacks Project, Tag 03QE](https://stacks.math.columbia.edu/tag/03QE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -45,6 +46,7 @@ universe u v
 open TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- An element of `WithBot ℕ∞` other than `⊥` which is not at least `1` is zero. -/
 private lemma eq_zero_of_not_one_le_withBotENat (d : WithBot ℕ∞) (hd : d ≠ ⊥)
@@ -210,3 +212,4 @@ theorem exists_etale_finite_factors_positiveDim_remainder
 end Algebra
 
 end
+end Stacks

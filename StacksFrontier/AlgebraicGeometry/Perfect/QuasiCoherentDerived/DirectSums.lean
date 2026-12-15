@@ -48,26 +48,28 @@ commutes with colimits of any shape whose colimits are exact
 * [Stacks Project, Tag 08DT](https://stacks.math.columbia.edu/tag/08DT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The full subcategory of the derived category of `𝒪_X`-modules consisting of objects whose
 cohomology sheaves are quasi-coherent in every degree. -/
 @[sga "4 XVII 5.5.32" "partial"]
-abbrev QuasicoherentDerivedCategory (X : Scheme.{u}) : Type (u + 1) :=
+abbrev QuasicoherentDerivedCategory (X : AlgebraicGeometry.Scheme.{u}) : Type (u + 1) :=
   (DerivedCategoryB.derivedCategoryB
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory
 
 /-- The derived category of `𝒪_X`-modules with quasi-coherent cohomology has direct sums. -/
 @[stacks 08DT]
-instance hasCoproducts_quasicoherentDerivedCategory (X : Scheme.{u}) :
+instance hasCoproducts_quasicoherentDerivedCategory (X : AlgebraicGeometry.Scheme.{u}) :
     HasCoproducts.{u} (QuasicoherentDerivedCategory X) := by
   let P := SheafOfModules.isQuasicoherent X.ringCatSheaf
   have (I : Type u) : P.IsClosedUnderColimitsOfShape (Discrete I) :=
@@ -100,3 +102,4 @@ instance hasCoproducts_quasicoherentDerivedCategory (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

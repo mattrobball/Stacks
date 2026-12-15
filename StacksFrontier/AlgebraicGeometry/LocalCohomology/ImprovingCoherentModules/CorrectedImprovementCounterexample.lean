@@ -69,10 +69,10 @@ from outside for `F|_{D(w)}` would be reached from an associated point of `F` ly
 from the generic point — `(u, w)` contains `w` — and the specialization of the generic point to a
 prime containing `(u, v)` factors through `(u)`, so is not immediate. -/
 theorem not_generalizesReached_cexOpenPt :
-    ¬ GeneralizesReached ((cexOpen k).ι.base ⁻¹' cexZ k)
+    ¬ AlgebraicGeometry.GeneralizesReached ((cexOpen k).ι.base ⁻¹' cexZ k)
       ((Scheme.Modules.pullback (cexOpen k).ι).obj (cexSheaf k)) (cexOpenPt k) := by
   rintro ⟨z, -, ⟨x', -, hx'A, himm⟩, hpz⟩
-  rw [associatedPoints_pullback_opensι] at hx'A
+  rw [AlgebraicGeometry.associatedPoints_pullback_opensι] at hx'A
   have himm' := himm.map_of_isOpenEmbedding (cexOpen k).ι.isOpenEmbedding
   have hle : (varPrime k {0, 1}).asIdeal ≤ ((cexOpen k).ι z : PrimeSpectrum _).asIdeal :=
     (PrimeSpectrum.le_iff_specializes _ _).mpr (hpz.map (cexOpen k).ι.base.hom.continuous)
@@ -108,9 +108,9 @@ theorem depth_stalk_pullback_opensι {X : Scheme.{u}} (U : X.Opens) (G : X.Modul
           ((Scheme.Modules.pullback U.ι).obj G).val.presheaf y) =
       Module.depth (X.presheaf.stalk (U.ι y)) (maximalIdeal (X.presheaf.stalk (U.ι y)))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (U.ι y)) := by
-  exact (Scheme.Modules.depth_stalk_congr
+  exact (AlgebraicGeometry.Scheme.Modules.depth_stalk_congr
     ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app G) y).symm.trans
-    (Scheme.Modules.depth_stalk_restrict U.ι G y)
+    (AlgebraicGeometry.Scheme.Modules.depth_stalk_restrict U.ι G y)
 
 /-- **The corrected conditions do not restrict to `D(w)`.**  For every map `φ` out of
 `F = (u, v)~ ⊕ (k[u, v, w]/(u, w))~` satisfying the corrected conditions along `Z = V(u, v)`, the
@@ -119,11 +119,11 @@ for depth two at `(u, v)`, where the target of `φ` has depth below two by
 `Stacks.ImprovementCounterexample.not_two_le_depth_stalk_of_linearEquiv_maximalIdeal`, `φ` being
 surjective at the reached point `(u, v, w)`. -/
 theorem not_isCorrectedImprovement_pullback_cexOpen {G : (cexScheme k).Modules}
-    (φ : cexSheaf k ⟶ G) (hφ : IsCorrectedImprovement (cexZ k) φ) :
-    ¬ IsCorrectedImprovement ((cexOpen k).ι.base ⁻¹' cexZ k)
+    (φ : cexSheaf k ⟶ G) (hφ : AlgebraicGeometry.IsCorrectedImprovement (cexZ k) φ) :
+    ¬ AlgebraicGeometry.IsCorrectedImprovement ((cexOpen k).ι.base ⁻¹' cexZ k)
       ((Scheme.Modules.pullback (cexOpen k).ι).map φ) := by
   intro h
-  have : G.IsCoherent := hφ.1
+  have : (Root.SheafOfModules.IsCoherent G) := hφ.1
   have hpZ : cexOpenPt k ∈ (cexOpen k).ι.base ⁻¹' cexZ k := cexPt_mem_cexZ k (le_refl _)
   have hup := h.2.2.2.2 (cexOpenPt k) hpZ (not_generalizesReached_cexOpenPt k)
   have hdown := depth_stalk_pullback_opensι (cexOpen k) G (cexOpenPt k)
@@ -147,20 +147,20 @@ with Noetherian source; and the pullback of any such map along it fails the corr
 along the inverse image of `Z`.  This is why `AlgebraicGeometry.correctedImprovement_pullback`
 asks for depth two on the inverse image of the points far from the reached points of `X`. -/
 theorem correctedImprovement_pullback_not_intrinsic :
-    (∃ (G : (cexScheme k).Modules) (φ : cexSheaf k ⟶ G), IsCorrectedImprovement (cexZ k) φ) ∧
-      IsNoetherian (cexOpen k).toScheme ∧
+    (∃ (G : (cexScheme k).Modules) (φ : cexSheaf k ⟶ G), AlgebraicGeometry.IsCorrectedImprovement (cexZ k) φ) ∧
+      AlgebraicGeometry.IsNoetherian (cexOpen k).toScheme ∧
       (∃ hfib : ∀ x : cexScheme k, IsLocallyNoetherian ((cexOpen k).ι.fiber x),
-        (cexOpen k).ι.IsCohenMacaulay hfib) ∧
-      ∀ (G : (cexScheme k).Modules) (φ : cexSheaf k ⟶ G), IsCorrectedImprovement (cexZ k) φ →
-        ¬ IsCorrectedImprovement ((cexOpen k).ι.base ⁻¹' cexZ k)
+        (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay (cexOpen k).ι hfib)) ∧
+      ∀ (G : (cexScheme k).Modules) (φ : cexSheaf k ⟶ G), AlgebraicGeometry.IsCorrectedImprovement (cexZ k) φ →
+        ¬ AlgebraicGeometry.IsCorrectedImprovement ((cexOpen k).ι.base ⁻¹' cexZ k)
           ((Scheme.Modules.pullback (cexOpen k).ι).map φ) := by
-  obtain ⟨G, φ, hφ, -⟩ := existsUnique_isCorrectedImprovement (cexScheme k) (cexZ k)
+  obtain ⟨G, φ, hφ, -⟩ := AlgebraicGeometry.existsUnique_isCorrectedImprovement (cexScheme k) (cexZ k)
     (isClosed_cexZ k) (cexSheaf k) (isUniversallyCatenary_cexScheme k)
     (hasSerreCondition_one_formalFibres_cexScheme k)
   have hfib : ∀ x : cexScheme k, IsLocallyNoetherian ((cexOpen k).ι.fiber x) :=
-    fun x => isLocallyNoetherian_fiber_of_locallyOfFinitePresentation _ x
-  exact ⟨⟨G, φ, hφ⟩, isNoetherian_opens_toScheme (cexOpen k),
-    ⟨hfib, Scheme.Hom.isCohenMacaulay_of_isOpenImmersion _ hfib⟩,
+    fun x => AlgebraicGeometry.isLocallyNoetherian_fiber_of_locallyOfFinitePresentation _ x
+  exact ⟨⟨G, φ, hφ⟩, AlgebraicGeometry.isNoetherian_opens_toScheme (cexOpen k),
+    ⟨hfib, AlgebraicGeometry.Scheme.Hom.isCohenMacaulay_of_isOpenImmersion _ hfib⟩,
     fun G φ hφ => not_isCorrectedImprovement_pullback_cexOpen k φ hφ⟩
 
 end Cex

@@ -17,7 +17,8 @@ triangle of such a sequence to the triangle for `K'`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.StupidTruncation
 
@@ -287,3 +288,4 @@ end Single
 end
 
 end StacksDraft.StupidTruncation
+end Stacks

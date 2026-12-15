@@ -84,15 +84,15 @@ variable {f : X ⟶ S}
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` with the transport along the equality
 `p₁ ≫ f = p₂ ≫ f`. -/
 lemma descentSquare_eq (sq : ChosenPullback f f) :
-    Pseudofunctor.descentSquare (F := modulePullbackPseudofunctor) sq =
+    CategoryTheory.Pseudofunctor.descentSquare (F := modulePullbackPseudofunctor) sq =
       (Scheme.Modules.pullbackComp sq.p₁ f).hom ≫
         eqToHom (by rw [sq.hp₁, sq.hp₂]) ≫ (Scheme.Modules.pullbackComp sq.p₂ f).inv := by
   obtain ⟨P, p₁, p₂, cond, isLim, p, hp₁⟩ := sq
   subst hp₁
-  simp only [Pseudofunctor.descentSquare, op_comp, Quiver.Hom.comp_toLoc,
-    Cat.Hom.comp_toFunctor, Pseudofunctor.descentPullbackIso₁, Pseudofunctor.mapComp',
+  simp only [CategoryTheory.Pseudofunctor.descentSquare, op_comp, Quiver.Hom.comp_toLoc,
+    Cat.Hom.comp_toFunctor, CategoryTheory.Pseudofunctor.descentPullbackIso₁, Pseudofunctor.mapComp',
     Cat.Hom.toNatIso_inv, Iso.trans_inv, Functor.mapIso_inv, Discrete.functor_map_id,
-    Pseudofunctor.descentPullbackIso₂, Cat.Hom.toNatIso_hom, Iso.trans_hom,
+    CategoryTheory.Pseudofunctor.descentPullbackIso₂, Cat.Hom.toNatIso_hom, Iso.trans_hom,
     Functor.mapIso_hom, PrelaxFunctor.mapFunctor_map, Cat.Hom.toNatTrans_comp,
     mapComp_hom_toNatTrans]
   exact congrArg (fun z => (Scheme.Modules.pullbackComp p₁ f).hom ≫ z ≫
@@ -122,7 +122,7 @@ lemma conjugateEquiv_descentSquare (sq : ChosenPullback f f) :
           (Scheme.Modules.pullbackPushforwardAdjunction sq.p₂))
         ((Scheme.Modules.pullbackPushforwardAdjunction f).comp
           (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁))
-        (Pseudofunctor.descentSquare (F := modulePullbackPseudofunctor) sq) =
+        (CategoryTheory.Pseudofunctor.descentSquare (F := modulePullbackPseudofunctor) sq) =
       (AffinePushforward.pushforwardSquareIso (g' := sq.p₂) (f := f) (f' := sq.p₁) (g := f)
         (sq.hp₂.trans sq.hp₁.symm)).hom := by
   refine Eq.trans (congrArg (fun z => conjugateEquiv _ _ z) (descentSquare_eq sq)) ?_
@@ -139,7 +139,7 @@ images, which is the base-change morphism attached to the descent datum of a one
 is the backward mate of the comparison of direct images, which is the base-change morphism of the
 commutative square. -/
 theorem descentBaseChange_eq_baseChangeNatTrans (sq : ChosenPullback f f) :
-    Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor) sq
+    CategoryTheory.Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor) sq
         (Scheme.Modules.pullbackPushforwardAdjunction f)
         (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁) =
       AffinePushforward.baseChangeNatTrans (g' := sq.p₂) (f := f) (f' := sq.p₁) (g := f)
@@ -150,7 +150,7 @@ theorem descentBaseChange_eq_baseChangeNatTrans (sq : ChosenPullback f f) :
       (Scheme.Modules.pullbackPushforwardAdjunction sq.p₁)
       (Scheme.Modules.pullbackPushforwardAdjunction f)
       (Scheme.Modules.pullbackPushforwardAdjunction sq.p₂)
-      (Pseudofunctor.descentSquare (F := modulePullbackPseudofunctor) sq)]
+      (CategoryTheory.Pseudofunctor.descentSquare (F := modulePullbackPseudofunctor) sq)]
   exact (Equiv.symm_apply_apply _ _).symm
 
 section Affine
@@ -174,7 +174,7 @@ theorem isIso_descentBaseChange_specMap (hpc : IsPushout φ φ ψ₁ ψ₂)
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     (M : (Spec B).Modules) [M.IsQuasicoherent] :
-    IsIso ((Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor)
+    IsIso ((CategoryTheory.Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor)
       (specChosenPullback hpc)
       (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ))
       (Scheme.Modules.pullbackPushforwardAdjunction (specChosenPullback hpc).p₁)).app M) := by
@@ -188,7 +188,7 @@ theorem mono_descentBaseChange_specMap (hpc : IsPushout φ φ ψ₁ ψ₂)
     (hp : MilnorPatching.IsPushoutSquare φ.hom φ.hom ψ₂.hom ψ₁.hom
       (by rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, hpc.w]))
     (N : (Spec A).Modules) [N.IsQuasicoherent] :
-    Mono ((Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor)
+    Mono ((CategoryTheory.Pseudofunctor.descentBaseChange (F := modulePullbackPseudofunctor)
       (specChosenPullback hpc)
       (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ))
       (Scheme.Modules.pullbackPushforwardAdjunction (specChosenPullback hpc).p₁)).app

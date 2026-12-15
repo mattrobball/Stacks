@@ -106,9 +106,10 @@ supplies from essential smallness.
 * [Stacks Project, Tag 07UD](https://stacks.math.columbia.edu/tag/07UD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t
 
@@ -207,3 +208,4 @@ theorem coherentOnSiteModules_isSerreClass_of_isFiniteType
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

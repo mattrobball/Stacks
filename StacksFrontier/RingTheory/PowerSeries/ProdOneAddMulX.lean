@@ -43,25 +43,27 @@ those of `∏ (1 + x_i X)` and `∏ (1 + y_j X)`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 /-- The coefficient of `X^k` in `∏_{r ∈ s} (1 + r X)` is the `k`-th elementary symmetric function
 of `s`. -/
 theorem coeff_prod_one_add_C_mul_X {R : Type*} [CommSemiring R] (s : Multiset R) (k : ℕ) :
-    coeff k (s.map fun r => 1 + C r * X).prod = s.esymm k := by
+    PowerSeries.coeff k (s.map fun r => 1 + PowerSeries.C r * PowerSeries.X).prod = s.esymm k := by
   induction s using Multiset.induction generalizing k with
   | empty =>
     cases k with
     | zero => simp
-    | succ k => simp [coeff_one]
+    | succ k => simp [PowerSeries.coeff_one]
   | cons a s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, add_mul, one_mul, mul_assoc, map_add]
     cases k with
     | zero => simp [ih]
     | succ k =>
-      rw [coeff_C_mul, coeff_succ_X_mul, ih, ih, Multiset.esymm_cons_succ, add_comm]
+      rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_succ_X_mul, ih, ih, Multiset.esymm_cons_succ, add_comm]
 
 section Noncomm
 
@@ -71,21 +73,21 @@ variable {R : Type*} [Ring R] {A : Type*} [CommRing A] (ι : A →+* R)
 a list of elements `a` of a commutative ring mapping to `R` is the image of their `k`-th
 elementary symmetric function. -/
 theorem coeff_list_prod_one_add_C_mul_X (xs : List A) (k : ℕ) :
-    coeff k ((xs.map fun x => 1 + C (ι x) * X).prod) = ι ((xs : Multiset A).esymm k) := by
-  have h : (xs.map fun x => 1 + C (ι x) * X) =
-      (xs.map fun x => 1 + C x * X).map (PowerSeries.map ι) := by
+    PowerSeries.coeff k ((xs.map fun x => 1 + PowerSeries.C (ι x) * PowerSeries.X).prod) = ι ((xs : Multiset A).esymm k) := by
+  have h : (xs.map fun x => 1 + PowerSeries.C (ι x) * PowerSeries.X) =
+      (xs.map fun x => 1 + PowerSeries.C x * PowerSeries.X).map (PowerSeries.map ι) := by
     simp [List.map_map, Function.comp_def]
-  rw [h, ← map_list_prod, coeff_map, ← Multiset.prod_coe, ← Multiset.map_coe,
+  rw [h, ← map_list_prod, PowerSeries.coeff_map, ← Multiset.prod_coe, ← Multiset.map_coe,
     coeff_prod_one_add_C_mul_X]
 
 /-- The coefficient of `X^k` in `∏_{(a, b)} (1 + (ι(a) + ι(b)) X)`, over the pairs of two lists in
 lexicographic order, is the image of the `k`-th elementary symmetric function of the pairwise
 sums. -/
 theorem coeff_list_prod_one_add_C_add_mul_X (xs ys : List A) (k : ℕ) :
-    coeff k ((xs.flatMap fun x => ys.map fun y => 1 + C (ι x + ι y) * X).prod) =
+    PowerSeries.coeff k ((xs.flatMap fun x => ys.map fun y => 1 + PowerSeries.C (ι x + ι y) * PowerSeries.X).prod) =
       ι ((((xs : Multiset A) ×ˢ (ys : Multiset A)).map fun p => p.1 + p.2).esymm k) := by
-  have h : (xs.flatMap fun x => ys.map fun y => 1 + C (ι x + ι y) * X) =
-      ((xs ×ˢ ys).map fun p => p.1 + p.2).map fun z => 1 + C (ι z) * X := by
+  have h : (xs.flatMap fun x => ys.map fun y => 1 + PowerSeries.C (ι x + ι y) * PowerSeries.X) =
+      ((xs ×ˢ ys).map fun p => p.1 + p.2).map fun z => 1 + PowerSeries.C (ι z) * PowerSeries.X := by
     induction xs with
     | nil => simp
     | cons a xs ih =>
@@ -100,9 +102,9 @@ first identity of Stacks 0ESE: for lists `x_1, …, x_r` and `y_1, …, y_s` of 
 commutative ring mapping to `R`, the coefficient of `X` in `∏_{i,j} (1 + (x_i + y_j) X)` is
 `s` times that of `∏_i (1 + x_i X)` plus `r` times that of `∏_j (1 + y_j X)`. -/
 theorem coeff_one_list_prod_one_add_C_add_mul_X (xs ys : List A) :
-    coeff 1 ((xs.flatMap fun x => ys.map fun y => 1 + C (ι x + ι y) * X).prod) =
-      (ys.length : ℤ) • coeff 1 ((xs.map fun x => 1 + C (ι x) * X).prod) +
-        (xs.length : ℤ) • coeff 1 ((ys.map fun y => 1 + C (ι y) * X).prod) := by
+    PowerSeries.coeff 1 ((xs.flatMap fun x => ys.map fun y => 1 + PowerSeries.C (ι x + ι y) * PowerSeries.X).prod) =
+      (ys.length : ℤ) • PowerSeries.coeff 1 ((xs.map fun x => 1 + PowerSeries.C (ι x) * PowerSeries.X).prod) +
+        (xs.length : ℤ) • PowerSeries.coeff 1 ((ys.map fun y => 1 + PowerSeries.C (ι y) * PowerSeries.X).prod) := by
   rw [coeff_list_prod_one_add_C_add_mul_X, coeff_list_prod_one_add_C_mul_X,
     coeff_list_prod_one_add_C_mul_X, Multiset.esymm_one_map_add_product]
   simp
@@ -113,14 +115,14 @@ second identity of Stacks 0ESE: with `c_k(x)` the coefficient of `X^k` in `∏_i
 `X^2` in `∏_{i,j} (1 + (x_i + y_j) X)` is
 `r c_2(y) + s c_2(x) + C(r,2) c_1(y)² + (r s - 1) c_1(y) c_1(x) + C(s,2) c_1(x)²`. -/
 theorem coeff_two_list_prod_one_add_C_add_mul_X (xs ys : List A) :
-    coeff 2 ((xs.flatMap fun x => ys.map fun y => 1 + C (ι x + ι y) * X).prod) =
-      (xs.length : ℤ) • coeff 2 ((ys.map fun y => 1 + C (ι y) * X).prod) +
-        (ys.length : ℤ) • coeff 2 ((xs.map fun x => 1 + C (ι x) * X).prod) +
-        (xs.length.choose 2 : ℤ) • coeff 1 ((ys.map fun y => 1 + C (ι y) * X).prod) ^ 2 +
+    PowerSeries.coeff 2 ((xs.flatMap fun x => ys.map fun y => 1 + PowerSeries.C (ι x + ι y) * PowerSeries.X).prod) =
+      (xs.length : ℤ) • PowerSeries.coeff 2 ((ys.map fun y => 1 + PowerSeries.C (ι y) * PowerSeries.X).prod) +
+        (ys.length : ℤ) • PowerSeries.coeff 2 ((xs.map fun x => 1 + PowerSeries.C (ι x) * PowerSeries.X).prod) +
+        (xs.length.choose 2 : ℤ) • PowerSeries.coeff 1 ((ys.map fun y => 1 + PowerSeries.C (ι y) * PowerSeries.X).prod) ^ 2 +
         ((xs.length : ℤ) * ys.length - 1) •
-          (coeff 1 ((ys.map fun y => 1 + C (ι y) * X).prod) *
-            coeff 1 ((xs.map fun x => 1 + C (ι x) * X).prod)) +
-        (ys.length.choose 2 : ℤ) • coeff 1 ((xs.map fun x => 1 + C (ι x) * X).prod) ^ 2 := by
+          (PowerSeries.coeff 1 ((ys.map fun y => 1 + PowerSeries.C (ι y) * PowerSeries.X).prod) *
+            PowerSeries.coeff 1 ((xs.map fun x => 1 + PowerSeries.C (ι x) * PowerSeries.X).prod)) +
+        (ys.length.choose 2 : ℤ) • PowerSeries.coeff 1 ((xs.map fun x => 1 + PowerSeries.C (ι x) * PowerSeries.X).prod) ^ 2 := by
   rw [coeff_list_prod_one_add_C_add_mul_X, coeff_list_prod_one_add_C_mul_X,
     coeff_list_prod_one_add_C_mul_X, coeff_list_prod_one_add_C_mul_X,
     coeff_list_prod_one_add_C_mul_X, Multiset.esymm_two_map_add_product]
@@ -164,9 +166,9 @@ ring: the coefficient of `X` in `∏_{i,j} (1 + (x_i + y_j) X)` is
 `s c₁(x) + r c₁(y)` for `r` elements `x_i` and `s` elements `y_j`. -/
 theorem coeff_one_list_prod_one_add_C_add_mul_X_of_commute (xs ys : List R)
     (hc : ∀ a ∈ xs ++ ys, ∀ b ∈ xs ++ ys, Commute a b) :
-    coeff 1 ((xs.flatMap fun x => ys.map fun y => 1 + C (x + y) * X).prod) =
-      (ys.length : ℤ) • coeff 1 ((xs.map fun x => 1 + C x * X).prod) +
-        (xs.length : ℤ) • coeff 1 ((ys.map fun y => 1 + C y * X).prod) := by
+    PowerSeries.coeff 1 ((xs.flatMap fun x => ys.map fun y => 1 + PowerSeries.C (x + y) * PowerSeries.X).prod) =
+      (ys.length : ℤ) • PowerSeries.coeff 1 ((xs.map fun x => 1 + PowerSeries.C x * PowerSeries.X).prod) +
+        (xs.length : ℤ) • PowerSeries.coeff 1 ((ys.map fun y => 1 + PowerSeries.C y * PowerSeries.X).prod) := by
   obtain ⟨A, _, ι, xs', ys', rfl, rfl⟩ := exists_commRing_lift_of_commute xs ys hc
   simp only [List.flatMap_map, List.map_map, List.length_map, Function.comp_def]
   exact coeff_one_list_prod_one_add_C_add_mul_X ι xs' ys'
@@ -177,14 +179,14 @@ coefficient of `X²` in `∏_{i,j} (1 + (x_i + y_j) X)` is
 `r c₂(y) + s c₂(x) + C(r,2) c₁(y)² + (r s - 1) c₁(y) c₁(x) + C(s,2) c₁(x)²`. -/
 theorem coeff_two_list_prod_one_add_C_add_mul_X_of_commute (xs ys : List R)
     (hc : ∀ a ∈ xs ++ ys, ∀ b ∈ xs ++ ys, Commute a b) :
-    coeff 2 ((xs.flatMap fun x => ys.map fun y => 1 + C (x + y) * X).prod) =
-      (xs.length : ℤ) • coeff 2 ((ys.map fun y => 1 + C y * X).prod) +
-        (ys.length : ℤ) • coeff 2 ((xs.map fun x => 1 + C x * X).prod) +
-        (xs.length.choose 2 : ℤ) • coeff 1 ((ys.map fun y => 1 + C y * X).prod) ^ 2 +
+    PowerSeries.coeff 2 ((xs.flatMap fun x => ys.map fun y => 1 + PowerSeries.C (x + y) * PowerSeries.X).prod) =
+      (xs.length : ℤ) • PowerSeries.coeff 2 ((ys.map fun y => 1 + PowerSeries.C y * PowerSeries.X).prod) +
+        (ys.length : ℤ) • PowerSeries.coeff 2 ((xs.map fun x => 1 + PowerSeries.C x * PowerSeries.X).prod) +
+        (xs.length.choose 2 : ℤ) • PowerSeries.coeff 1 ((ys.map fun y => 1 + PowerSeries.C y * PowerSeries.X).prod) ^ 2 +
         ((xs.length : ℤ) * ys.length - 1) •
-          (coeff 1 ((ys.map fun y => 1 + C y * X).prod) *
-            coeff 1 ((xs.map fun x => 1 + C x * X).prod)) +
-        (ys.length.choose 2 : ℤ) • coeff 1 ((xs.map fun x => 1 + C x * X).prod) ^ 2 := by
+          (PowerSeries.coeff 1 ((ys.map fun y => 1 + PowerSeries.C y * PowerSeries.X).prod) *
+            PowerSeries.coeff 1 ((xs.map fun x => 1 + PowerSeries.C x * PowerSeries.X).prod)) +
+        (ys.length.choose 2 : ℤ) • PowerSeries.coeff 1 ((xs.map fun x => 1 + PowerSeries.C x * PowerSeries.X).prod) ^ 2 := by
   obtain ⟨A, _, ι, xs', ys', rfl, rfl⟩ := exists_commRing_lift_of_commute xs ys hc
   simp only [List.flatMap_map, List.map_map, List.length_map, Function.comp_def]
   exact coeff_two_list_prod_one_add_C_add_mul_X ι xs' ys'
@@ -192,3 +194,4 @@ theorem coeff_two_list_prod_one_add_C_add_mul_X_of_commute (xs ys : List R)
 end Commuting
 
 end PowerSeries
+end Stacks

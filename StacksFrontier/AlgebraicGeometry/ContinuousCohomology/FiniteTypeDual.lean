@@ -46,7 +46,7 @@ module is a right module, which is why the dual lands in `Rᵐᵒᵖ`-modules.
 
 open CategoryTheory CategoryTheory.Limits
 
-open scoped Stacks.DiscreteModuleTopology CharacterModule.MulOppositeAction
+open scoped Stacks.DiscreteModuleTopology _root_.Stacks.CharacterModule.MulOppositeAction
 
 universe u v w
 

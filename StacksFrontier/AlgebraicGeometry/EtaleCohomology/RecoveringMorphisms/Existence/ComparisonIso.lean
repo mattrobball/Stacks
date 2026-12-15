@@ -27,26 +27,28 @@ local homomorphism of strictly henselian local rings because `g` is locally ring
 * [Stacks Project, Tag 04GX](https://stacks.math.columbia.edu/tag/04GX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.wEqualsLocallyBijective_smallEtale_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Values of germs -/
 
 section StalkValue
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (p : (SmallEtale.topology B S hS).Point.{u})
 
 /-- The stalk of the structure sheaf of sets at `p`, read in the stalk ring. -/
 def stalkValue :
-    (p.sheafFiber (A := Type u)).obj (Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) →
+    (p.sheafFiber (A := Type u)).obj (CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) →
       ↥(smallEtaleStalkRing B S hS p) := fun x =>
   (Stacks.commRingPresheafFiberIso p
     (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)).O.obj).hom.hom
@@ -58,7 +60,7 @@ under `smallEtaleGermHom`. -/
 theorem stalkValue_germ (U : SmallEtale B S hS) (x : p.fiber.obj U)
     (s : ↥Γ((SmallEtale.toScheme B S hS).obj U, ⊤)) :
     stalkValue B S hS p
-        (p.toPresheafFiber U x (Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)).obj s) =
+        (p.toPresheafFiber U x (CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)).obj s) =
       smallEtaleGermHom B S hS p U x s :=
   (congrArg (Stacks.commRingPresheafFiberIso p
     (RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)).O.obj).hom.hom
@@ -69,7 +71,7 @@ theorem stalkValue_germ (U : SmallEtale B S hS) (x : p.fiber.obj U)
 
 /-- The value at a germ of the stalk of a generalized element. -/
 theorem stalkValue_map_germ {Z : Sheaf (SmallEtale.topology B S hS) (Type u)}
-    (a : Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (U : SmallEtale B S hS)
+    (a : Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS)) (U : SmallEtale B S hS)
     (x : p.fiber.obj U) (z : Z.obj.obj (op U)) :
     stalkValue B S hS p ((p.sheafFiber (A := Type u)).map a (p.toPresheafFiber U x Z.obj z)) =
       smallEtaleGermHom B S hS p U x (a.hom.app (op U) z) :=
@@ -114,7 +116,7 @@ theorem bijective_solutions_comp {R A A' : Type u} [CommRing R] [CommRing A] [Co
 
 /-- The `i`-th coordinate of the stalk solution of `ζ` is the stalk value of the image of `ζ` under
 the `i`-th coordinate map `pres.coord i`. -/
-theorem RelSolutionPresentation.stalkSolution_coe {B : BigEtaleSite.{u}} {S : Scheme.{u}}
+theorem RelSolutionPresentation.stalkSolution_coe {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {T : S.Opens} {R : Type u} [CommRing R]
     {ψ : R →+* ↥Γ((SmallEtale.toScheme B S hS).obj (openObj B S hS T), ⊤)} {n : ℕ}
     {P : Fin n → MvPolynomial (Fin n) R} (pres : RelSolutionPresentation B S hS T ψ P)
@@ -122,7 +124,7 @@ theorem RelSolutionPresentation.stalkSolution_coe {B : BigEtaleSite.{u}} {S : Sc
     (k₀ : U₀ ⟶ openObj B S hS T) (ζ : (p.sheafFiber (A := Type u)).obj pres.sheaf) (i : Fin n) :
     (pres.stalkSolution p x₀ k₀ ζ).val i = stalkValue B S hS p
       ((p.sheafFiber (A := Type u)).map
-        (show pres.sheaf ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS) from
+        (show pres.sheaf ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B S hS) from
           pres.coord i) ζ) := by
   obtain ⟨U, x, f, rfl⟩ := p.toPresheafFiber_jointly_surjective (P := pres.sheaf.obj) ζ
   rw [pres.stalkSolution_toPresheafFiber_coe p x₀ k₀ U x f i]
@@ -140,7 +142,7 @@ variable {B : BigEtaleSite.{u}} {X Y : B.Scheme}
 by the stalk homomorphism of `g`.** -/
 theorem stalkValue_transport (p : (SmallEtale.topology B X.obj X.property).Point.{u})
     {Z : Sheaf (SmallEtale.topology B Y.obj Y.property) (Type u)}
-    (a : Z ⟶ Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property))
+    (a : Z ⟶ CategoryTheory.Sheaf.ringSheaf (smallEtaleSchemeRingSheaf B Y.obj Y.property))
     (τ : ((g.targetSitePoint p).sheafFiber (A := Type u)).obj Z) :
     stalkValue B X.obj X.property p ((p.sheafFiber (A := Type u)).map
         (transportRingHom g (𝟙 _) a) ((g.targetSitePointIso p).hom.app Z τ)) =
@@ -175,7 +177,7 @@ variable {B : BigEtaleSite.{u}} {X Y : B.Scheme}
   (g : RingedToposHom (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property))
       (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)))
   (hg : g.IsLocallyRinged) (V : Y.obj.affineOpens)
-  {V' : SmallEtale B Y.obj Y.property} [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
+  {V' : SmallEtale B Y.obj Y.property} [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V')]
   (k : V' ⟶ openObj B Y.obj Y.property V) {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n)
     Γ((SmallEtale.toScheme B Y.obj Y.property).obj (openObj B Y.obj Y.property V), ⊤))
@@ -354,3 +356,4 @@ end Iso
 end AlgebraicGeometry
 
 end
+end Stacks

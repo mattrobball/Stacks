@@ -45,6 +45,7 @@ multiplication is `fun r x ↦ C r * x` rather than the pointwise one, and
   the coefficient of a variable in `d f`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -52,6 +53,7 @@ open TensorProduct
 universe v u
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 section Basis
 
@@ -96,3 +98,4 @@ end MvPolynomial
 end KaehlerDifferential
 
 end
+end Stacks

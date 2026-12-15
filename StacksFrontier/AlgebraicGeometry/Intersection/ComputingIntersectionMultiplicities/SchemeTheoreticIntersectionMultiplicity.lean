@@ -121,7 +121,7 @@ theorem localIntersectionMultiplicity_eq_length_quotient_sup_of_isDomain {A : Ty
     (hI : I = Ideal.span (Set.range f))
     (h0 : ringKrullDim (A ⧸ (I ⊔ J)) = 0)
     (hJ : ringKrullDim (A ⧸ J) = 1) :
-    I.localIntersectionMultiplicity (A ⧸ J) =
+    (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) =
       ((Module.length A (A ⧸ (I ⊔ J))).toNat : ℚ) := by
   rw [length_quotient_sup_eq_length_quotient_smul_top]
   exact localIntersectionMultiplicity_eq_length_quotient_smul_of_isDomain f I J hf hI h0

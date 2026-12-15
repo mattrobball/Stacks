@@ -57,15 +57,17 @@ site is the only `eqToHom` in the construction.
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 
 open scoped Simplicial
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale.OpenCoverShriek
+open scoped _root_.AlgebraicGeometry
 
 /-- The category in which the Čech complex of an open covering lives: functors from abelian
 sheaves on the small étale site of `X` to abelian sheaves on the small étale site of `Y`. -/
@@ -74,7 +76,7 @@ public abbrev ShriekCat (B : BigEtaleSite.{u}) (X Y : B.Scheme) :=
     Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v}
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 section OpenSubscheme
 
@@ -89,8 +91,8 @@ public def openSchemeι (V : (B.inclusion.obj X).Opens) : openScheme B V ⟶ X :
 
 /-- The inclusion of an open subscheme is an open immersion. -/
 public instance (V : (B.inclusion.obj X).Opens) :
-    IsOpenImmersion (B.inclusion.map (openSchemeι B V)) :=
-  inferInstanceAs (IsOpenImmersion V.ι)
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (openSchemeι B V)) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion V.ι)
 
 /-- The inclusion of one open subscheme of `X` into a larger one, as a morphism of the site. -/
 public def openSchemeLE {V W : (B.inclusion.obj X).Opens} (h : V ≤ W) :
@@ -99,8 +101,8 @@ public def openSchemeLE {V W : (B.inclusion.obj X).Opens} (h : V ≤ W) :
 
 /-- The inclusion of one open subscheme into a larger one is an open immersion. -/
 public instance {V W : (B.inclusion.obj X).Opens} (h : V ≤ W) :
-    IsOpenImmersion (B.inclusion.map (openSchemeLE B h)) :=
-  inferInstanceAs (IsOpenImmersion ((B.inclusion.obj X).homOfLE h))
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (openSchemeLE B h)) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion ((B.inclusion.obj X).homOfLE h))
 
 /-- The inclusion of a smaller open subscheme factors the inclusion of a larger one. -/
 public theorem openSchemeLE_ι {V W : (B.inclusion.obj X).Opens} (h : V ≤ W) :
@@ -114,7 +116,7 @@ section FaceMap
 /-- Equal open immersions of the source have equal direct images with compact support of the
 restricted sheaf. -/
 public theorem openShriekPushforward_congr {X' : B.Scheme} (g g' : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map g)] [IsOpenImmersion (B.inclusion.map g')]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g')]
     (hg : g = g') :
     openShriekPushforward.{u, v} B g f = openShriekPushforward.{u, v} B g' f := by
   cases hg
@@ -123,7 +125,7 @@ public theorem openShriekPushforward_congr {X' : B.Scheme} (g g' : X' ⟶ X)
 /-- The covariance maps of two equal open immersions of the source agree, after the transport
 identifying their direct images with compact support. -/
 public theorem eqToHom_comp_openCovarianceShriekMap {X' : B.Scheme} (g g' : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map g)] [IsOpenImmersion (B.inclusion.map g')]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g')]
     (hg : g = g') :
     eqToHom (openShriekPushforward_congr.{u, v} B f g g' hg) ≫
         openCovarianceShriekMap.{u, v} B g' f =
@@ -157,7 +159,7 @@ public theorem shriekLE_comp_openCovarianceShriekMap {V W : (B.inclusion.obj X).
 /-- **Stacks 0F6S, part (4).** The covariance map of an open immersion of the source is a
 monomorphism of functors, since it is one on every abelian sheaf. -/
 public instance mono_openCovarianceShriekMap_functor {X' : B.Scheme} (g : X' ⟶ X)
-    [IsOpenImmersion (B.inclusion.map g)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map g)] :
     Mono (openCovarianceShriekMap.{u, v} B g f) := by
   have : ∀ F, Mono ((openCovarianceShriekMap.{u, v} B g f).app F) := fun F =>
     mono_openCovarianceShriekMap_app_general.{u, v} B g f F
@@ -217,7 +219,7 @@ public abbrev cechFamily (n : ℕ) : (Fin n → I) → ShriekCat.{u, v} B X Y :=
 the face map of the inclusion `X_t ⊆ X_{t ∘ g}` into the summand of `t ∘ g`. -/
 public def cechMap {m n : ℕ} (g : Fin n → Fin m) :
     (∐ cechFamily.{u, v} B f U m) ⟶ ∐ cechFamily.{u, v} B f U n :=
-  Sigma.desc fun t => shriekLE.{u, v} B f (coverOpen_le_comp B U t g) ≫
+  Limits.Sigma.desc fun t => shriekLE.{u, v} B f (coverOpen_le_comp B U t g) ≫
     Sigma.ι (cechFamily.{u, v} B f U n) (t ∘ g)
 
 /-- The reindexing map of Čech terms on the summand of a tuple. -/
@@ -260,7 +262,7 @@ public theorem cechSimplicial_δ {n : ℕ} (i : Fin (n + 2)) :
 /-- The augmentation of the Čech complex: the sum of the covariance maps
 `f_{i₀…i_p,!}((-)|_{X_{i₀…i_p}}) ⟶ f_!(-)` of Stacks 0F6S over the tuples of indices. -/
 public def cechAugMap (n : ℕ) : (∐ cechFamily.{u, v} B f U n) ⟶ fShriekFunctor.{u, v} B f :=
-  Sigma.desc fun t => openCovarianceShriekMap.{u, v} B (openSchemeι B (coverOpen B U t)) f
+  Limits.Sigma.desc fun t => openCovarianceShriekMap.{u, v} B (openSchemeι B (coverOpen B U t)) f
 
 /-- The augmentation on the summand of a tuple is the covariance map of that intersection. -/
 public theorem ι_comp_cechAugMap {n : ℕ} (t : Fin n → I) :
@@ -297,7 +299,7 @@ of functors on abelian sheaves on the small étale site of `X`, hence functorial
 public def cechComplex : ChainComplex (ShriekCat.{u, v} B X Y) ℕ :=
   (AlternatingFaceMapComplex.obj (cechAugmented.{u, v} B f U).left).augment
     ((cechAugmented.{u, v} B f U).hom.app (op ⦋0⦌))
-    (SimplexCoproductAcyclicity.d_one_zero_comp_hom_app (cechAugmented.{u, v} B f U))
+    (AlgebraicTopology.SimplexCoproductAcyclicity.d_one_zero_comp_hom_app (cechAugmented.{u, v} B f U))
 
 /-- The complex ends in `f_!` in degree zero. -/
 public theorem cechComplex_X_zero :
@@ -357,3 +359,4 @@ end Complex
 end AlgebraicGeometry.SmallEtale.OpenCoverShriek
 
 end
+end Stacks

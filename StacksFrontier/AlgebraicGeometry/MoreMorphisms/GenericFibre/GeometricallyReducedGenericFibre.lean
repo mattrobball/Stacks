@@ -56,11 +56,13 @@ ring; tag 0BRA makes the corresponding map of spectra a universal homeomorphism.
 * [Stacks Project, Tag 0550](https://stacks.math.columbia.edu/tag/0550)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -119,22 +121,22 @@ private theorem injective_algebraMap_subalgebra_of_isFractionRing
   apply FaithfulSMul.algebraMap_injective K L
   simpa [IsScalarTower.algebraMap_eq R K L] using congrArg (fun q : S => (q : L)) hxy
 
-private theorem preimage_image_opens_eq_of_isHomeomorph {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem preimage_image_opens_eq_of_isHomeomorph {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : IsHomeomorph f) (U : X.Opens) :
     f ⁻¹ᵁ ⟨f '' (U : Set X), hf.isOpenMap _ U.is_open'⟩ = U := by
   apply SetLike.coe_injective
   change f ⁻¹' (f '' (U : Set X)) = U
   exact Set.preimage_image_eq _ hf.injective
 
-private theorem isHomeomorph_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem isHomeomorph_of_universalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [UniversalHomeomorphism f] : IsHomeomorph f :=
   UniversalHomeomorphism.universally_isHomeomorph (f := f) _ _ _ IsPullback.of_id_snd
 
-private theorem universalHomeomorphism_of_isPullback {P X Y Z : Scheme.{u}}
+private theorem universalHomeomorphism_of_isPullback {P X Y Z : AlgebraicGeometry.Scheme.{u}}
     {f' : P ⟶ Y} {g' : P ⟶ X} {g : Y ⟶ Z} {f : X ⟶ Z} (h : IsPullback f' g' g f)
     (hg : UniversalHomeomorphism g) : UniversalHomeomorphism g' :=
   ⟨(MorphismProperty.universally_isStableUnderBaseChange
-    (topologically @IsHomeomorph)).of_isPullback h hg.universally_isHomeomorph⟩
+    (AlgebraicGeometry.topologically @IsHomeomorph)).of_isPullback h hg.universally_isHomeomorph⟩
 
 private theorem algebraMap_eq_div_of_div_eq
     {R K L : Type*} [CommRing R] [Field K] [Field L]
@@ -146,8 +148,8 @@ private theorem algebraMap_eq_div_of_div_eq
 
 private theorem isFinite_specMap_algebraMap (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] [Module.Finite R S] :
-    IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
-  rw [IsFinite.SpecMap_iff]
+    AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
+  rw [AlgebraicGeometry.IsFinite.SpecMap_iff]
   exact RingHom.finite_algebraMap.mpr inferInstance
 
 private theorem mul_pow_eq_algebraMap_of_div_eq
@@ -308,20 +310,20 @@ private theorem isFractionRing_subalgebra_of_generators
     (faithfulSMul_iff_algebraMap_injective S L).mpr fun _ _ => Subtype.ext
   exact IsFractionRing.of_field S L hsurj
 
-private theorem nilradical_comap_of_isOpenImmersion {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsOpenImmersion f] :
+private theorem nilradical_comap_of_isOpenImmersion {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] :
     Y.nilradical.comap f = X.nilradical := by
-  let Q := pullback f Y.nilradical.subschemeι
+  let Q := Limits.pullback f Y.nilradical.subschemeι
   let i : Q ⟶ X := pullback.fst f Y.nilradical.subschemeι
   let j : Q ⟶ Y.nilradical.subscheme := pullback.snd f Y.nilradical.subschemeι
   have hpb : IsPullback i j f Y.nilradical.subschemeι := IsPullback.of_hasPullback f _
-  have : IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
-  have : IsOpenImmersion j := MorphismProperty.of_isPullback hpb (inferInstance : IsOpenImmersion f)
-  have : IsReduced Q := isReduced_of_isOpenImmersion j
+  have : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
+  have : AlgebraicGeometry.IsOpenImmersion j := MorphismProperty.of_isPullback hpb (inferInstance : AlgebraicGeometry.IsOpenImmersion f)
+  have : AlgebraicGeometry.IsReduced Q := AlgebraicGeometry.isReduced_of_isOpenImmersion j
   have hsupp : i.ker.support = ⊤ := by
     apply SetLike.coe_injective
-    rw [Scheme.Hom.support_ker, Scheme.Pullback.range_fst, Scheme.IdealSheafData.range_subschemeι,
-      Scheme.support_nilradical]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker, AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.support_nilradical]
     simp
   change i.ker = X.nilradical
   exact ker_eq_nilradical_of_support_eq_top i hsupp
@@ -331,53 +333,53 @@ private theorem isPurelyInseparable_residueFieldMap_specMap
     (h : ∀ (𝔭 : Ideal R) [𝔭.IsPrime] (𝔮 : Ideal S) [𝔮.IsPrime]
       (h : 𝔭 = 𝔮.comap (algebraMap R S)),
         (Ideal.ResidueField.map 𝔭 𝔮 (algebraMap R S) h).IsPurelyInseparable)
-    (z : Spec (CommRingCat.of S)) :
+    (z : AlgebraicGeometry.Spec (CommRingCat.of S)) :
     RingHom.IsPurelyInseparable
-      ((Spec.map (CommRingCat.ofHom (algebraMap R S))).residueFieldMap z).hom := by
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).residueFieldMap z).hom := by
   set f := CommRingCat.ofHom (algebraMap R S)
-  let pSpec := Spec.map f z
+  let pSpec := AlgebraicGeometry.Spec.map f z
   let p₀ := pSpec.asIdeal
   let q₀ : Ideal S := (show PrimeSpectrum S from z).asIdeal
   have : p₀.IsPrime := pSpec.isPrime
   have : q₀.IsPrime := z.isPrime
   have hpq : p₀ = q₀.comap f.hom := by
-    simpa [p₀, q₀, pSpec, Spec.map_apply] using
+    simpa [p₀, q₀, pSpec, AlgebraicGeometry.Spec.map_apply] using
       (PrimeSpectrum.comap_asIdeal f.hom z)
   let idealMap := Ideal.ResidueField.map p₀ q₀ f.hom hpq
   have hIdealPure : idealMap.IsPurelyInseparable :=
     h p₀ q₀ (show p₀ = q₀.comap (algebraMap R S) by simpa [f] using hpq)
-  let ePiso := Scheme.Spec.residueFieldIso (CommRingCat.of R) pSpec
-  let eQiso := Scheme.Spec.residueFieldIso (CommRingCat.of S) z
+  let ePiso := AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R) pSpec
+  let eQiso := AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of S) z
   let eP := ePiso.commRingCatIsoToRingEquiv
   let eQ := eQiso.commRingCatIsoToRingEquiv
   have hP : eP.symm.toRingHom = ePiso.inv.hom := rfl
   have hQ : eQ.toRingHom = eQiso.hom.hom := rfl
   have hbridge := specResidueFieldMap_bridge f z
   have hbridge' : eQ.toRingHom.comp
-      (((Spec.map f).residueFieldMap z).hom.comp eP.symm.toRingHom) = idealMap := by
+      (((AlgebraicGeometry.Spec.map f).residueFieldMap z).hom.comp eP.symm.toRingHom) = idealMap := by
     rw [← RingHom.comp_assoc, hQ, hP]
     have hcompOuter := CommRingCat.hom_comp
-      (Scheme.Spec.residueFieldIso (CommRingCat.of R)
-        (Spec.map f z)).inv
-      ((Spec.map f).residueFieldMap z ≫
-        (Scheme.Spec.residueFieldIso (CommRingCat.of S) z).hom)
-    have hcompQ := CommRingCat.hom_comp ((Spec.map f).residueFieldMap z)
-      (Scheme.Spec.residueFieldIso (CommRingCat.of S) z).hom
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of R)
+        (AlgebraicGeometry.Spec.map f z)).inv
+      ((AlgebraicGeometry.Spec.map f).residueFieldMap z ≫
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of S) z).hom)
+    have hcompQ := CommRingCat.hom_comp ((AlgebraicGeometry.Spec.map f).residueFieldMap z)
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (CommRingCat.of S) z).hom
     rw [hcompOuter, hcompQ] at hbridge
-    simpa [ePiso, eQiso, eP, eQ, pSpec, p₀, q₀, idealMap, Spec.map_apply,
+    simpa [ePiso, eQiso, eP, eQ, pSpec, p₀, q₀, idealMap, AlgebraicGeometry.Spec.map_apply,
       CommRingCat.hom_ofHom] using hbridge
   have htransport :
       (eQ.symm.toRingHom.comp (idealMap.comp eP.toRingHom)).IsPurelyInseparable := by
     simpa [p₀] using RingHom.isPurelyInseparable_congr eP eQ idealMap hIdealPure
-  have hmap : ((Spec.map f).residueFieldMap z).hom =
+  have hmap : ((AlgebraicGeometry.Spec.map f).residueFieldMap z).hom =
       eQ.symm.toRingHom.comp (idealMap.comp eP.toRingHom) := by
     ext a
     apply eQ.injective
     have heval := congrArg (fun g => g (eP a)) hbridge'
-    have heval' : eQ.toRingHom (((Spec.map f).residueFieldMap z).hom a) = idealMap (eP a) := by
+    have heval' : eQ.toRingHom (((AlgebraicGeometry.Spec.map f).residueFieldMap z).hom a) = idealMap (eP a) := by
       simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
         RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] using heval
-    change eQ.toRingHom (((Spec.map f).residueFieldMap z).hom a) =
+    change eQ.toRingHom (((AlgebraicGeometry.Spec.map f).residueFieldMap z).hom a) =
       eQ.toRingHom (eQ.symm.toRingHom (idealMap (eP.toRingHom a)))
     exact heval'.trans (eQ.apply_symm_apply (idealMap (eP a))).symm
   rwa [hmap]
@@ -390,28 +392,28 @@ private theorem finite_universalHomeomorphism_specMap_of_adjoin_powNsmul
     (hker : RingHom.ker (algebraMap R S) ≤ nilradical R)
     (hgen : Algebra.adjoin R {x : S | ∃ n > 0,
       x ^ p ^ n ∈ (algebraMap R S).range ∧ p ^ n • x ∈ (algebraMap R S).range} = ⊤) :
-    IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
-      UniversalHomeomorphism (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
+    AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
+      UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
   classical
   let f := CommRingCat.ofHom (algebraMap R S)
   have hdata :=
-    @isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u, u, u, u}
+    @PrimeSpectrum.isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u, u, u, u}
       R S _ _ _ p hp hker hgen
-  have hfint : IsIntegralHom (Spec.map f) :=
-    IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance)
-  have hfinj : Function.Injective (Spec.map f) := by
+  have hfint : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map f) :=
+    AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr (algebraMap_isIntegral_iff.mpr inferInstance)
+  have hfinj : Function.Injective (AlgebraicGeometry.Spec.map f) := by
     intro z w hzw
     change PrimeSpectrum.comap (algebraMap R S) z =
       PrimeSpectrum.comap (algebraMap R S) w at hzw
     exact hdata.1.bijective.injective hzw
-  have hfui : UniversallyInjective (Spec.map f) := by
-    apply ((tfae_universallyInjective (Spec.map f)).out 1 3).mpr
+  have hfui : AlgebraicGeometry.UniversallyInjective (AlgebraicGeometry.Spec.map f) := by
+    apply ((AlgebraicGeometry.tfae_universallyInjective (AlgebraicGeometry.Spec.map f)).out 1 3).mpr
     exact ⟨hfinj, isPurelyInseparable_residueFieldMap_specMap fun 𝔭 _ 𝔮 _ h =>
       (hdata.2.1 𝔭 𝔮 h).elim (RingHom.isPurelyInseparable_of_surjective _) And.right⟩
-  have hfsurj : Surjective (Spec.map f) := ⟨hdata.1.bijective.2⟩
+  have hfsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map f) := ⟨hdata.1.bijective.2⟩
   exact ⟨isFinite_specMap_algebraMap R S,
     (universalHomeomorphism_iff_integral_universallyInjective_surjective
-      (Spec.map f)).mpr ⟨hfint, hfui, hfsurj⟩⟩
+      (AlgebraicGeometry.Spec.map f)).mpr ⟨hfint, hfui, hfsurj⟩⟩
 
 private theorem exists_finite_universalHomeomorphic_spec_extension
     {R K L : Type u} [CommRing R] [IsDomain R] [Field K] [Field L]
@@ -421,7 +423,7 @@ private theorem exists_finite_universalHomeomorphic_spec_extension
     ∃ (S : Subalgebra R L) (n : ℕ) (z : Fin n → L),
       Module.Finite R S ∧
       UniversalHomeomorphism
-        (Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
       S = Algebra.adjoin R (Set.range z) ∧ Algebra.adjoin K (Set.range z) = ⊤ := by
   classical
   by_cases hchar : ringChar K = 0
@@ -442,9 +444,9 @@ private theorem exists_finite_universalHomeomorphic_spec_extension
     have : IsIso (CommRingCat.ofHom (algebraMap R S)) :=
       (ConcreteCategory.isIso_iff_bijective _).2
         ⟨injective_algebraMap_subalgebra_of_isFractionRing K S, hsurj⟩
-    let f := Spec.map (CommRingCat.ofHom (algebraMap R S))
+    let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))
     have : IsIso f :=
-      (Scheme.Spec.mapIso (asIso (CommRingCat.ofHom (algebraMap R S))).op).isIso_hom
+      (AlgebraicGeometry.Scheme.Spec.mapIso (asIso (CommRingCat.ofHom (algebraMap R S))).op).isIso_hom
     have hgenK : Algebra.adjoin K (Set.range z) = ⊤ := by
       refine eq_top_iff.mpr fun x _ => ?_
       obtain ⟨k, rfl⟩ := hsurjKL x
@@ -470,21 +472,21 @@ private theorem exists_finite_universalHomeomorphic_spec_extension
 
 private theorem exists_finite_affine_extension_geometricallyReduced
     {R K : Type u} [CommRing R] [IsDomain R] [Field K] [Algebra R K]
-    [IsFractionRing R K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
-    [LocallyOfFiniteType f] (hX : (irreducibleComponents X).Finite) :
+    [IsFractionRing R K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hX : (irreducibleComponents X).Finite) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : Module.Finite K L)
       (_ : IsPurelyInseparable K L) (_ : Algebra R L)
       (_ : IsScalarTower R K L) (S : Subalgebra R L),
       Module.Finite R S ∧ IsFractionRing S L ∧
-      IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
+      AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
       UniversalHomeomorphism
-        (Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
-      let g : Spec (.of L) ⟶ Spec (.of K) :=
-        Spec.map (CommRingCat.ofHom (algebraMap K L))
-      let p : pullback f g ⟶ Spec (.of L) := pullback.snd f g
-      let I := Scheme.IdealSheafData.vanishingIdeal
-        (X := (pullback f g : Scheme.{u})) (⊤ : Closeds (pullback f g : Scheme.{u}))
-      GeometricallyReduced (I.subschemeι ≫ p) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) ∧
+      let g : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of K) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))
+      let p : Limits.pullback f g ⟶ AlgebraicGeometry.Spec (.of L) := pullback.snd f g
+      let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+        (X := (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) (⊤ : Closeds (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}))
+      AlgebraicGeometry.GeometricallyReduced (I.subschemeι ≫ p) := by
   obtain ⟨L, hL, hKL, hfinKL, hpi, hgeo⟩ :=
     exists_finite_purelyInseparable_extension_geometricallyReduced_reduction K f hX
   let : Field L := hL
@@ -500,27 +502,27 @@ private theorem exists_finite_affine_extension_geometricallyReduced
     S, hfinite, isFractionRing_subalgebra_of_generators z S hz hgenK,
     isFinite_specMap_algebraMap R S, hUH, hgeo⟩
 
-private theorem geometricallyReduced_of_arrowIso {X Y : Scheme.{u}}
-    (f : X ⟶ Y) {X' Y' : Scheme.{u}} (f' : X' ⟶ Y')
-    (e : Arrow.mk f ≅ Arrow.mk f') (hf : GeometricallyReduced f) :
-    GeometricallyReduced f' := by
-  have : MorphismProperty.RespectsIso (@GeometricallyReduced : MorphismProperty Scheme.{u}) := by
-    rw [GeometricallyReduced.eq_geometrically]
+private theorem geometricallyReduced_of_arrowIso {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) {X' Y' : AlgebraicGeometry.Scheme.{u}} (f' : X' ⟶ Y')
+    (e : Arrow.mk f ≅ Arrow.mk f') (hf : AlgebraicGeometry.GeometricallyReduced f) :
+    AlgebraicGeometry.GeometricallyReduced f' := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyReduced : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
+    rw [AlgebraicGeometry.GeometricallyReduced.eq_geometrically]
     infer_instance
   exact (MorphismProperty.arrow_mk_iso_iff
-    (P := @GeometricallyReduced) e).mp hf
+    (P := @AlgebraicGeometry.GeometricallyReduced) e).mp hf
 
-private theorem subschemeι_eqToIso {X : Scheme.{u}} (I J : X.IdealSheafData) (h : I = J) :
-    (eqToIso (congrArg Scheme.IdealSheafData.subscheme h)).hom ≫ J.subschemeι =
+private theorem subschemeι_eqToIso {X : AlgebraicGeometry.Scheme.{u}} (I J : X.IdealSheafData) (h : I = J) :
+    (eqToIso (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme h)).hom ≫ J.subschemeι =
       I.subschemeι := by
   subst J
   simp
 
 private theorem geometricallyReduced_reduction_of_iso
-    {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y')
+    {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (f' : X' ⟶ Y')
     (e : X ≅ X') (eY : Y ≅ Y') (he : e.hom ≫ f' = f ≫ eY.hom)
-    (hf : GeometricallyReduced (X.nilradical.subschemeι ≫ f)) :
-    GeometricallyReduced (X'.nilradical.subschemeι ≫ f') := by
+    (hf : AlgebraicGeometry.GeometricallyReduced (X.nilradical.subschemeι ≫ f)) :
+    AlgebraicGeometry.GeometricallyReduced (X'.nilradical.subschemeι ≫ f') := by
   have h : (reductionIso e).hom ≫ (X'.nilradical.subschemeι ≫ f') =
       (X.nilradical.subschemeι ≫ f) ≫ eY.hom := by
     rw [← Category.assoc, reductionIso_hom_comp_subschemeι]
@@ -528,32 +530,32 @@ private theorem geometricallyReduced_reduction_of_iso
   exact geometricallyReduced_of_arrowIso _ _ (Arrow.isoMk (reductionIso e) eY h) hf
 
 /-- The reduction of `X` is the pullback of the reduction of `Y` along an open immersion. -/
-private noncomputable def nilradicalSubschemeIsoPullback {X Y : Scheme.{u}} (h : X ⟶ Y)
+private noncomputable def nilradicalSubschemeIsoPullback {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y)
     (hnil : Y.nilradical.comap h = X.nilradical) :
-    X.nilradical.subscheme ≅ pullback h Y.nilradical.subschemeι :=
-  (eqToIso (congrArg Scheme.IdealSheafData.subscheme hnil)).symm ≪≫ Y.nilradical.comapIso h
+    X.nilradical.subscheme ≅ Limits.pullback h Y.nilradical.subschemeι :=
+  (eqToIso (congrArg AlgebraicGeometry.Scheme.IdealSheafData.subscheme hnil)).symm ≪≫ Y.nilradical.comapIso h
 
-private theorem nilradicalSubschemeIsoPullback_hom_fst {X Y : Scheme.{u}} (h : X ⟶ Y)
+private theorem nilradicalSubschemeIsoPullback_hom_fst {X Y : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ Y)
     (hnil : Y.nilradical.comap h = X.nilradical) :
     (nilradicalSubschemeIsoPullback h hnil).hom ≫ pullback.fst h Y.nilradical.subschemeι =
       X.nilradical.subschemeι := by
   simpa [nilradicalSubschemeIsoPullback] using subschemeι_eqToIso _ _ hnil.symm
 
 private theorem geometricallyReduced_reduction_baseChange
-    {X Y T : Scheme.{u}} (f : X ⟶ Y) (q : T ⟶ Y)
-    (hnil : X.nilradical.comap (pullback.fst f q) = (pullback f q).nilradical)
-    (hf : GeometricallyReduced ((pullback f q).nilradical.subschemeι ≫
+    {X Y T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : T ⟶ Y)
+    (hnil : X.nilradical.comap (pullback.fst f q) = (Limits.pullback f q).nilradical)
+    (hf : AlgebraicGeometry.GeometricallyReduced ((Limits.pullback f q).nilradical.subschemeι ≫
       pullback.snd f q)) :
-    GeometricallyReduced (pullback.snd (X.nilradical.subschemeι ≫ f) q) := by
+    AlgebraicGeometry.GeometricallyReduced (pullback.snd (X.nilradical.subschemeι ≫ f) q) := by
   let r := X.nilradical.subschemeι
-  let eRed : (pullback f q).nilradical.subscheme ≅ pullback (pullback.fst f q) r :=
+  let eRed : (Limits.pullback f q).nilradical.subscheme ≅ Limits.pullback (pullback.fst f q) r :=
     nilradicalSubschemeIsoPullback _ hnil
   have hred : eRed.hom ≫ pullback.fst (pullback.fst f q) r =
-      (pullback f q).nilradical.subschemeι :=
+      (Limits.pullback f q).nilradical.subschemeι :=
     nilradicalSubschemeIsoPullback_hom_fst _ hnil
   let e := eRed ≪≫ pullbackSymmetry _ _ ≪≫ pullbackRightPullbackFstIso f q r
   have he : e.hom ≫ pullback.snd (r ≫ f) q =
-      (pullback f q).nilradical.subschemeι ≫ pullback.snd f q := by
+      (Limits.pullback f q).nilradical.subschemeι ≫ pullback.snd f q := by
     simp only [e, Iso.trans_hom, Category.assoc, pullbackRightPullbackFstIso_hom_snd,
       pullbackSymmetry_hom_comp_snd_assoc]
     rw [← Category.assoc, hred]
@@ -563,44 +565,44 @@ private theorem geometricallyReduced_reduction_baseChange
 private theorem exists_spec_fractionRing_iso
     (R L : Type u) [CommRing R] [IsDomain R] [Field L]
     [Algebra R L] [IsFractionRing R L] :
-    ∃ e : Spec ((Spec (.of R)).residueField (genericPoint (Spec (.of R)))) ≅ Spec (.of L),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R L)) =
-        (Spec (.of R)).fromSpecResidueField (genericPoint (Spec (.of R))) := by
-  let η : Spec (.of R) := (⊥ : PrimeSpectrum R)
+    ∃ e : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of R)).residueField (genericPoint (AlgebraicGeometry.Spec (.of R)))) ≅ AlgebraicGeometry.Spec (.of L),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) =
+        (AlgebraicGeometry.Spec (.of R)).fromSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of R))) := by
+  let η : AlgebraicGeometry.Spec (.of R) := (⊥ : PrimeSpectrum R)
   have : IsFractionRing R η.asIdeal.ResidueField := by
     simpa [η] using (inferInstance : IsFractionRing R (⊥ : Ideal R).ResidueField)
   let a : L ≃+* η.asIdeal.ResidueField :=
     IsFractionRing.ringEquivOfRingEquiv (RingEquiv.refl R)
-  let e := Scheme.Spec.mapIso
-    (a.toCommRingCatIso ≪≫ (Scheme.Spec.residueFieldIso (.of R) η).symm).op
-  have he : e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R L)) =
-      (Spec (.of R)).fromSpecResidueField η := by
-    change Spec.map (CommRingCat.ofHom a.toRingHom ≫
-      (Scheme.Spec.residueFieldIso (.of R) η).inv) ≫ _ = _
-    rw [Spec.map_comp, Category.assoc, ← Spec.map_comp]
+  let e := AlgebraicGeometry.Scheme.Spec.mapIso
+    (a.toCommRingCatIso ≪≫ (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) η).symm).op
+  have he : e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) =
+      (AlgebraicGeometry.Spec (.of R)).fromSpecResidueField η := by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom a.toRingHom ≫
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of R) η).inv) ≫ _ = _
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     have ha : CommRingCat.ofHom (algebraMap R L) ≫ CommRingCat.ofHom a.toRingHom =
         CommRingCat.ofHom (algebraMap R η.asIdeal.ResidueField) := by
       ext x
       exact IsFractionRing.ringEquivOfRingEquiv_algebraMap (RingEquiv.refl R) x
-    rw [ha, Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
-  rw [genericPoint_eq_bot_of_affine]
+    rw [ha, AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   exact ⟨e, he⟩
 
 private theorem geometricallyReduced_genericFiber_of_fractionRing
-    {X : Scheme.{u}} (R L : Type u) [CommRing R] [IsDomain R] [Field L]
-    [Algebra R L] [IsFractionRing R L] (f : X ⟶ Spec (.of R))
-    (hf : GeometricallyReduced
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap R L)))).nilradical.subschemeι ≫
-        pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R L))))) :
+    {X : AlgebraicGeometry.Scheme.{u}} (R L : Type u) [CommRing R] [IsDomain R] [Field L]
+    [Algebra R L] [IsFractionRing R L] (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    (hf : AlgebraicGeometry.GeometricallyReduced
+      ((Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)))).nilradical.subschemeι ≫
+        pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L))))) :
     ∀ η, IsGenericPoint η Set.univ →
-      GeometricallyReduced ((X.nilradical.subschemeι ≫ f).fiberToSpecResidueField η) := by
+      AlgebraicGeometry.GeometricallyReduced ((X.nilradical.subschemeι ≫ f).fiberToSpecResidueField η) := by
   intro η hη
-  have hηeq : η = genericPoint (Spec (.of R)) := hη.eq (genericPoint_spec _)
+  have hηeq : η = genericPoint (AlgebraicGeometry.Spec (.of R)) := hη.eq (genericPoint_spec _)
   subst η
   obtain ⟨e, he⟩ := exists_spec_fractionRing_iso R L
-  let q := Spec.map (CommRingCat.ofHom (algebraMap R L))
-  let η := genericPoint (Spec (.of R))
-  let t := (Spec (.of R)).fromSpecResidueField η
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L))
+  let η := genericPoint (AlgebraicGeometry.Spec (.of R))
+  let t := (AlgebraicGeometry.Spec (.of R)).fromSpecResidueField η
   let m := pullback.map f t f q (𝟙 X) e.hom (𝟙 _) (by simp) (by simpa using he.symm)
   have : IsIso m := by
     dsimp [m]
@@ -621,9 +623,9 @@ private theorem geometricallyReduced_genericFiber_of_fractionRing
       rw [show closure {η} = Set.univ from genericPoint_spec _]
       exact ⟨IrreducibleSpace.isIrreducible_univ _, fun _ _ _ => Set.subset_univ _⟩)
 
-private theorem exists_opens_universalHomeomorphism_restrict {Y₀ Y : Scheme.{u}} (r : Y₀ ⟶ Y)
-    [UniversalHomeomorphism r] [IsFinite r] (U : Y₀.Opens) [Nonempty U] :
-    ∃ (V : Y.Opens) (t : U.toScheme ⟶ V.toScheme), (V : Set Y).Nonempty ∧ IsFinite t ∧
+private theorem exists_opens_universalHomeomorphism_restrict {Y₀ Y : AlgebraicGeometry.Scheme.{u}} (r : Y₀ ⟶ Y)
+    [UniversalHomeomorphism r] [AlgebraicGeometry.IsFinite r] (U : Y₀.Opens) [Nonempty U] :
+    ∃ (V : Y.Opens) (t : U.toScheme ⟶ V.toScheme), (V : Set Y).Nonempty ∧ AlgebraicGeometry.IsFinite t ∧
       UniversalHomeomorphism t ∧ t ≫ V.ι = U.ι ≫ r := by
   have hr := isHomeomorph_of_universalHomeomorphism r
   let V : Y.Opens := ⟨r '' (U : Set Y₀), hr.isOpenMap _ U.is_open'⟩
@@ -631,46 +633,46 @@ private theorem exists_opens_universalHomeomorphism_restrict {Y₀ Y : Scheme.{u
   obtain ⟨x, hx⟩ := ‹Nonempty U›
   refine ⟨V, (Y₀.isoOfEq hpre).inv ≫ r ∣_ V, ⟨r x, x, hx, rfl⟩, inferInstance,
     universalHomeomorphism_comp _ _ (universalHomeomorphism_of_isIso _)
-      (universalHomeomorphism_of_isPullback (isPullback_morphismRestrict r V).flip inferInstance),
+      (universalHomeomorphism_of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict r V).flip inferInstance),
     ?_⟩
-  rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, Y₀.isoOfEq_inv_ι hpre]
+  rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, Y₀.isoOfEq_inv_ι hpre]
 
 private theorem geometricallyReduced_genericFiber_of_isPullback_spec
-    {X Y XA : Scheme.{u}} {A K L : Type u} [CommRing A] [Field K] [Field L]
+    {X Y XA : AlgebraicGeometry.Scheme.{u}} {A K L : Type u} [CommRing A] [Field K] [Field L]
     [Algebra A K] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
     (S : Subalgebra A L) [IsFractionRing S L]
-    {f : X ⟶ Y} {k : Spec (.of A) ⟶ Y} {fA : XA ⟶ Spec (.of A)} {xU : XA ⟶ X}
-    (hA : IsPullback fA xU k f) {G : Spec (.of S) ⟶ Y}
-    (hG : G = Spec.map (CommRingCat.ofHom (algebraMap A S)) ≫ k)
-    (hgeo : GeometricallyReduced
-      ((pullback (pullback.snd fA (Spec.map (CommRingCat.ofHom (algebraMap A K))))
-        (Spec.map (CommRingCat.ofHom (algebraMap K L)))).nilradical.subschemeι ≫
-        pullback.snd (pullback.snd fA (Spec.map (CommRingCat.ofHom (algebraMap A K))))
-          (Spec.map (CommRingCat.ofHom (algebraMap K L))))) :
-    ∀ η : Spec (.of S), IsGenericPoint η Set.univ →
-      GeometricallyReduced
-        (((pullback G f).nilradical.subschemeι ≫ pullback.fst G f).fiberToSpecResidueField η) := by
-  let q := Spec.map (CommRingCat.ofHom (algebraMap A K))
-  let q' := Spec.map (CommRingCat.ofHom (algebraMap K L))
+    {f : X ⟶ Y} {k : AlgebraicGeometry.Spec (.of A) ⟶ Y} {fA : XA ⟶ AlgebraicGeometry.Spec (.of A)} {xU : XA ⟶ X}
+    (hA : IsPullback fA xU k f) {G : AlgebraicGeometry.Spec (.of S) ⟶ Y}
+    (hG : G = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)) ≫ k)
+    (hgeo : AlgebraicGeometry.GeometricallyReduced
+      ((Limits.pullback (pullback.snd fA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))).nilradical.subschemeι ≫
+        pullback.snd (pullback.snd fA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))))) :
+    ∀ η : AlgebraicGeometry.Spec (.of S), IsGenericPoint η Set.univ →
+      AlgebraicGeometry.GeometricallyReduced
+        (((Limits.pullback G f).nilradical.subschemeι ≫ pullback.fst G f).fiberToSpecResidueField η) := by
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
+  let q' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))
   let p := pullback.snd fA q
-  let p' : pullback p q' ⟶ Spec (.of L) := pullback.snd p q'
+  let p' : Limits.pullback p q' ⟶ AlgebraicGeometry.Spec (.of L) := pullback.snd p q'
   have hK : IsPullback p (pullback.fst fA q ≫ xU) (q ≫ k) f :=
     (IsPullback.of_hasPullback fA q).flip.paste_vert hA
   have hLpb : IsPullback p' (pullback.fst p q' ≫ pullback.fst fA q ≫ xU)
       (q' ≫ q ≫ k) f := by
     simpa only [Category.assoc] using
       (IsPullback.of_hasPullback p q').flip.paste_vert hK
-  let v := Spec.map (CommRingCat.ofHom (algebraMap S L))
+  let v := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S L))
   have hv : v ≫ G = q' ≫ q ≫ k := by
     rw [hG]
     dsimp [v, q', q]
-    simp only [← Category.assoc, ← Spec.map_comp]
+    simp only [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     congr 1
     ext a
     exact (IsScalarTower.algebraMap_apply A S L a).symm.trans
       (IsScalarTower.algebraMap_apply A K L a)
-  let fP : pullback G f ⟶ Spec (.of S) := pullback.fst G f
+  let fP : Limits.pullback G f ⟶ AlgebraicGeometry.Spec (.of S) := pullback.fst G f
   have hQ : IsPullback (pullback.snd fP v)
       (pullback.fst fP v ≫ pullback.snd G f) (q' ≫ q ≫ k) f := by
     rw [← hv]
@@ -684,67 +686,67 @@ private theorem geometricallyReduced_genericFiber_of_isPullback_spec
       (by simpa using he) hgeo)
 
 private theorem exists_finite_universalHomeomorphism_from_affine_field_extension
-    {X Y₀ Y : Scheme.{u}} (r : Y₀ ⟶ Y)
-    [UniversalHomeomorphism r] [IsFinite r] [IsIntegral Y₀]
-    (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
-    (U : Y₀.Opens) (hU : IsAffineOpen U) [Nonempty U] :
+    {X Y₀ Y : AlgebraicGeometry.Scheme.{u}} (r : Y₀ ⟶ Y)
+    [UniversalHomeomorphism r] [AlgebraicGeometry.IsFinite r] [AlgebraicGeometry.IsIntegral Y₀]
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (U : Y₀.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U] :
     ∃ (V : Y.Opens) (_ : (V : Set Y).Nonempty)
-      (Y' : Scheme.{u}) (g : Y' ⟶ V.toScheme)
-      (_ : IsFinite g) (_ : UniversalHomeomorphism g)
-      (_ : IsIntegral Y') (_ : IsAffine Y'),
-      let P := pullback (g ≫ V.ι) f
+      (Y' : AlgebraicGeometry.Scheme.{u}) (g : Y' ⟶ V.toScheme)
+      (_ : AlgebraicGeometry.IsFinite g) (_ : UniversalHomeomorphism g)
+      (_ : AlgebraicGeometry.IsIntegral Y') (_ : AlgebraicGeometry.IsAffine Y'),
+      let P := Limits.pullback (g ≫ V.ι) f
       let f' := P.nilradical.subschemeι ≫ pullback.fst (g ≫ V.ι) f
       ∀ η : Y', IsGenericPoint η Set.univ →
-        GeometricallyReduced (f'.fiberToSpecResidueField η) := by
+        AlgebraicGeometry.GeometricallyReduced (f'.fiberToSpecResidueField η) := by
   classical
   let A := Γ(Y₀, U)
   let K := Y₀.functionField
-  have : IsFractionRing A K := functionField_isFractionRing_of_isAffineOpen Y₀ U hU
+  have : IsFractionRing A K := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y₀ U hU
   let f₀ := pullback.fst r f
   let fU := f₀ ∣_ U
-  let fA : (f₀ ⁻¹ᵁ U).toScheme ⟶ Spec (.of A) := fU ≫ hU.isoSpec.hom
-  let q : Spec (.of K) ⟶ Spec (.of A) :=
-    Spec.map (CommRingCat.ofHom (algebraMap A K))
-  let XK : Scheme.{u} := Limits.pullback fA q
-  let p : XK ⟶ Spec (.of K) := Limits.pullback.snd fA q
-  have : IsLocallyNoetherian XK := LocallyOfFiniteType.isLocallyNoetherian p
-  have : IsNoetherian XK := AlgebraicGeometry.IsNoetherian.mk
+  let fA : (f₀ ⁻¹ᵁ U).toScheme ⟶ AlgebraicGeometry.Spec (.of A) := fU ≫ hU.isoSpec.hom
+  let q : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
+  let XK : AlgebraicGeometry.Scheme.{u} := Limits.pullback fA q
+  let p : XK ⟶ AlgebraicGeometry.Spec (.of K) := Limits.pullback.snd fA q
+  have : AlgebraicGeometry.IsLocallyNoetherian XK := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsNoetherian XK := AlgebraicGeometry.IsNoetherian.mk
   obtain ⟨L, hL, hKL, hfinKL, hpi, hRL, hRKL,
       S, hfinite, hfrac, hSpecFinite, hSpecUH, hgeo⟩ :=
     exists_finite_affine_extension_geometricallyReduced (R := A) (K := K) p
-      finite_irreducibleComponents_of_isNoetherian
+      AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   let : Field L := hL
   let : Algebra K L := hKL
   let : Algebra A L := hRL
   have : IsScalarTower A K L := hRKL
   have : IsFractionRing S L := hfrac
   obtain ⟨V, t, hVne, htfin, htUH, ht⟩ := exists_opens_universalHomeomorphism_restrict r U
-  let g : Spec (.of S) ⟶ V.toScheme :=
-    Spec.map (CommRingCat.ofHom (algebraMap A S)) ≫ hU.isoSpec.inv ≫ t
-  refine ⟨V, hVne, Spec (.of S), g, inferInstance,
+  let g : AlgebraicGeometry.Spec (.of S) ⟶ V.toScheme :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)) ≫ hU.isoSpec.inv ≫ t
+  refine ⟨V, hVne, AlgebraicGeometry.Spec (.of S), g, inferInstance,
     universalHomeomorphism_comp _ _ hSpecUH
       (universalHomeomorphism_comp _ _ (universalHomeomorphism_of_isIso _) htUH),
     inferInstance, inferInstance, ?_⟩
-  let k : Spec (.of A) ⟶ Y := hU.isoSpec.inv ≫ U.ι ≫ r
+  let k : AlgebraicGeometry.Spec (.of A) ⟶ Y := hU.isoSpec.inv ≫ U.ι ≫ r
   let xU : (f₀ ⁻¹ᵁ U).toScheme ⟶ X := (f₀ ⁻¹ᵁ U).ι ≫ pullback.snd r f
   have hA : IsPullback fA xU k f :=
-    ((isPullback_morphismRestrict f₀ U).paste_vert (IsPullback.of_hasPullback r f)).of_iso
+    ((AlgebraicGeometry.isPullback_morphismRestrict f₀ U).paste_vert (IsPullback.of_hasPullback r f)).of_iso
       (Iso.refl _) hU.isoSpec (Iso.refl _) (Iso.refl _)
       (by simp [fA, fU]) (by simp [xU]) (by simp [k]) (by simp)
-  have hg : g ≫ V.ι = Spec.map (CommRingCat.ofHom (algebraMap A S)) ≫ k := by
+  have hg : g ≫ V.ι = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A S)) ≫ k := by
     simp only [g, k, Category.assoc, ht]
-  change GeometricallyReduced ((Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds
-    (pullback p (Spec.map (CommRingCat.ofHom (algebraMap K L))) : Scheme))).subschemeι ≫
-      pullback.snd p (Spec.map (CommRingCat.ofHom (algebraMap K L)))) at hgeo
-  rw [Scheme.IdealSheafData.vanishingIdeal_top] at hgeo
+  change AlgebraicGeometry.GeometricallyReduced ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds
+    (Limits.pullback p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) : AlgebraicGeometry.Scheme))).subschemeι ≫
+      pullback.snd p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)))) at hgeo
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] at hgeo
   exact geometricallyReduced_genericFiber_of_isPullback_spec S hA hg hgeo
 
 private theorem exists_dense_open_flat_finitePresentation_of_reduced
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsReduced Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsReduced Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     ∃ U : Y.Opens,
       Dense (U : Set Y) ∧
-      Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
+      AlgebraicGeometry.Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
       AlgebraicGeometry.FinitePresentation (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
   let F : X.Modules := SheafOfModules.unit X.ringCatSheaf
   have : F.IsQuasicoherent := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X
@@ -754,9 +756,9 @@ private theorem exists_dense_open_flat_finitePresentation_of_reduced
   exact ⟨U, hU, hflat, hfp⟩
 
 private theorem exists_affine_basic_open_le_dense
-    {Y : Scheme.{u}} [IsAffine Y] [IrreducibleSpace Y]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [IrreducibleSpace Y]
     (W : Y.Opens) (hW : Dense (W : Set Y)) :
-    ∃ U : Y.Opens, IsAffineOpen U ∧ (U : Set Y).Nonempty ∧ U ≤ W := by
+    ∃ U : Y.Opens, AlgebraicGeometry.IsAffineOpen U ∧ (U : Set Y).Nonempty ∧ U ≤ W := by
   let η : Y := genericPoint Y
   have hη : IsGenericPoint η Set.univ := genericPoint_spec Y
   have hηW : η ∈ W := by
@@ -764,26 +766,26 @@ private theorem exists_affine_basic_open_le_dense
     obtain ⟨y, hy⟩ := hW.nonempty
     exact ⟨y, Set.mem_univ y, hy⟩
   obtain ⟨s, hsW, hηs⟩ :=
-    (isAffineOpen_top Y).exists_basicOpen_le (V := W) ⟨η, hηW⟩ (by trivial)
-  exact ⟨Y.basicOpen s, (isAffineOpen_top Y).basicOpen s, ⟨η, hηs⟩, hsW⟩
+    (AlgebraicGeometry.isAffineOpen_top Y).exists_basicOpen_le (V := W) ⟨η, hηW⟩ (by trivial)
+  exact ⟨Y.basicOpen s, (AlgebraicGeometry.isAffineOpen_top Y).basicOpen s, ⟨η, hηs⟩, hsW⟩
 
 private noncomputable def reduced_openPullback_arrowIso
-    {X Y Z U : Scheme.{u}} (f : X ⟶ Z) (q : Y ⟶ Z) (j : U ⟶ Y)
-    (q₂ : U ⟶ Z) (hq : q₂ = j ≫ q) [IsOpenImmersion j] :
-    let P₀ := pullback q f
+    {X Y Z U : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (q : Y ⟶ Z) (j : U ⟶ Y)
+    (q₂ : U ⟶ Z) (hq : q₂ = j ≫ q) [AlgebraicGeometry.IsOpenImmersion j] :
+    let P₀ := Limits.pullback q f
     let p₀ : P₀ ⟶ Y := pullback.fst q f
     let red₀ : P₀.nilradical.subscheme ⟶ P₀ := P₀.nilradical.subschemeι
     let f₀' := red₀ ≫ p₀
-    let P₂ := pullback q₂ f
+    let P₂ := Limits.pullback q₂ f
     let r₂ : P₂.nilradical.subscheme ⟶ P₂ := P₂.nilradical.subschemeι
     let f₂' := r₂ ≫ pullback.fst q₂ f
     Arrow.mk f₂' ≅ Arrow.mk (pullback.fst j f₀') := by
   classical
   intro P₀ p₀ red₀ f₀' P₂ r₂ f₂'
-  let ePull : pullback j p₀ ≅ P₂ :=
+  let ePull : Limits.pullback j p₀ ≅ P₂ :=
     pullbackRightPullbackFstIso q f j ≪≫ pullback.congrHom hq.symm rfl
   let h : P₂ ⟶ P₀ := ePull.inv ≫ pullback.snd j p₀
-  have : IsOpenImmersion h := by
+  have : AlgebraicGeometry.IsOpenImmersion h := by
     dsimp [h]
     infer_instance
   have hnil : P₀.nilradical.comap h = P₂.nilradical :=
@@ -825,48 +827,48 @@ private noncomputable def reduced_openPullback_arrowIso
   exact Arrow.isoMk eTotal (Iso.refl _) heTotalBase
 
 private theorem exists_finite_universalHomeomorphism_geometricallyReduced_of_irreducible
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     ∃ (V : Y.Opens) (_ : (V : Set Y).Nonempty)
-      (Y' : Scheme.{u}) (g : Y' ⟶ V.toScheme)
-      (_ : IsFinite g) (_ : UniversalHomeomorphism g)
-      (_ : IsIntegral Y') (_ : IsAffine Y'),
-      let P := pullback (g ≫ V.ι) f
+      (Y' : AlgebraicGeometry.Scheme.{u}) (g : Y' ⟶ V.toScheme)
+      (_ : AlgebraicGeometry.IsFinite g) (_ : UniversalHomeomorphism g)
+      (_ : AlgebraicGeometry.IsIntegral Y') (_ : AlgebraicGeometry.IsAffine Y'),
+      let P := Limits.pullback (g ≫ V.ι) f
       let f' := P.nilradical.subschemeι ≫ pullback.fst (g ≫ V.ι) f
       ∀ η : Y', IsGenericPoint η Set.univ →
-        GeometricallyReduced (f'.fiberToSpecResidueField η) := by
+        AlgebraicGeometry.GeometricallyReduced (f'.fiberToSpecResidueField η) := by
   let Y₀ := Y.nilradical.subscheme
   let rY : Y₀ ⟶ Y := Y.nilradical.subschemeι
   have : UniversalHomeomorphism rY :=
     universalHomeomorphism_nilradical_subschemeι Y
-  have : IsFinite rY := inferInstance
-  have : IsReduced Y₀ := isReduced_nilradical_subscheme Y
+  have : AlgebraicGeometry.IsFinite rY := inferInstance
+  have : AlgebraicGeometry.IsReduced Y₀ := isReduced_nilradical_subscheme Y
   let eY : Y₀ ≃ₜ Y := (isHomeomorph_of_universalHomeomorphism rY).homeomorph
   have : IrreducibleSpace Y₀ := eY.irreducibleSpace_iff.mpr inferInstance
-  have : IsIntegral Y₀ := isIntegral_of_irreducibleSpace_of_isReduced Y₀
+  have : AlgebraicGeometry.IsIntegral Y₀ := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Y₀
   let η₀ : Y₀ := genericPoint Y₀
   let U : Y₀.Opens := (Y₀.affineCover.f (Y₀.affineCover.idx η₀)).opensRange
-  have hU : IsAffineOpen U := isAffineOpen_opensRange _
-  have : IsAffine U := hU
+  have hU : AlgebraicGeometry.IsAffineOpen U := AlgebraicGeometry.isAffineOpen_opensRange _
+  have : AlgebraicGeometry.IsAffine U := hU
   have hηU : η₀ ∈ U := Y₀.affineCover.covers η₀
   have : Nonempty U := ⟨η₀, hηU⟩
   exact exists_finite_universalHomeomorphism_from_affine_field_extension rY f U hU
 
 private theorem isFinite_universalHomeomorphism_reduced_pullback_lift
-    {X Y V Y'' : Scheme.{u}} (i : V ⟶ Y) (f : X ⟶ Y) (g : Y'' ⟶ V)
-    [IsFinite g] [UniversalHomeomorphism g] :
-    let P := pullback (g ≫ i) f
+    {X Y V Y'' : AlgebraicGeometry.Scheme.{u}} (i : V ⟶ Y) (f : X ⟶ Y) (g : Y'' ⟶ V)
+    [AlgebraicGeometry.IsFinite g] [UniversalHomeomorphism g] :
+    let P := Limits.pullback (g ≫ i) f
     let r : P.nilradical.subscheme ⟶ P := P.nilradical.subschemeι
     let f' := r ≫ pullback.fst (g ≫ i) f
-    let g' : P.nilradical.subscheme ⟶ pullback i f :=
+    let g' : P.nilradical.subscheme ⟶ Limits.pullback i f :=
       pullback.lift (f' ≫ g) (r ≫ pullback.snd (g ≫ i) f) (by
         dsimp [f']
         rw [Category.assoc, Category.assoc, pullback.condition]
         rfl)
-    IsFinite g' ∧ UniversalHomeomorphism g' := by
+    AlgebraicGeometry.IsFinite g' ∧ UniversalHomeomorphism g' := by
   intro P r f' g'
   let eAssoc := pullbackRightPullbackFstIso i f g
-  let π : P ⟶ pullback i f := eAssoc.inv ≫ pullback.snd g (pullback.fst i f)
+  let π : P ⟶ Limits.pullback i f := eAssoc.inv ≫ pullback.snd g (pullback.fst i f)
   have hUHπ : UniversalHomeomorphism π :=
     universalHomeomorphism_comp _ _ (universalHomeomorphism_of_isIso eAssoc.inv)
       (universalHomeomorphism_of_isPullback (IsPullback.of_hasPullback g (pullback.fst i f)) ‹_›)
@@ -885,9 +887,9 @@ private theorem isFinite_universalHomeomorphism_reduced_pullback_lift
   rw [hg']
   exact ⟨inferInstance, universalHomeomorphism_comp _ _ inferInstance hUHπ⟩
 
-private theorem flat_finitePresentation_resLE {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
-    (hflat : Flat f) (hfp : AlgebraicGeometry.FinitePresentation f) :
-    Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
+private theorem flat_finitePresentation_resLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
+    (hflat : AlgebraicGeometry.Flat f) (hfp : AlgebraicGeometry.FinitePresentation f) :
+    AlgebraicGeometry.Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) ∧
       AlgebraicGeometry.FinitePresentation (f.resLE U (f ⁻¹ᵁ U) le_rfl) := by
   have := hflat
   obtain ⟨_, _, _⟩ := hfp
@@ -895,46 +897,46 @@ private theorem flat_finitePresentation_resLE {X Y : Scheme.{u}} (f : X ⟶ Y) (
   constructor
   · infer_instance
   · constructor
-    · rw [Scheme.Hom.resLE_eq_morphismRestrict]
+    · rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
       infer_instance
     · infer_instance
 
 private theorem geometricallyReduced_genericFiber_of_isPullback_openImmersion
-    {Z X₀ U Y' : Scheme.{u}} [IsIntegral Y'] [IsIntegral U] {a : Z ⟶ X₀} {f₂' : Z ⟶ U}
-    {f₀' : X₀ ⟶ Y'} {j : U ⟶ Y'} [IsOpenImmersion j] (hpb : IsPullback a f₂' f₀' j)
+    {Z X₀ U Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y'] [AlgebraicGeometry.IsIntegral U] {a : Z ⟶ X₀} {f₂' : Z ⟶ U}
+    {f₀' : X₀ ⟶ Y'} {j : U ⟶ Y'} [AlgebraicGeometry.IsOpenImmersion j] (hpb : IsPullback a f₂' f₀' j)
     (hgeo : ∀ η : Y', IsGenericPoint η Set.univ →
-      GeometricallyReduced (f₀'.fiberToSpecResidueField η)) :
+      AlgebraicGeometry.GeometricallyReduced (f₀'.fiberToSpecResidueField η)) :
     ∀ η : U, IsGenericPoint η Set.univ →
-      GeometricallyReduced (f₂'.fiberToSpecResidueField η) := by
+      AlgebraicGeometry.GeometricallyReduced (f₂'.fiberToSpecResidueField η) := by
   intro η hη
   have hjη : IsGenericPoint (j η) Set.univ := by
     have : η = genericPoint U := hη.eq (genericPoint_spec _)
-    rw [this, genericPoint_eq_of_isOpenImmersion j]
+    rw [this, AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion j]
     exact genericPoint_spec _
   exact MorphismProperty.of_isPullback
-    (isPullback_fiberToSpecResidueField_of_isPullback hpb η) (hgeo (j η) hjη)
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback hpb η) (hgeo (j η) hjη)
 
 private theorem flat_finitePresentation_geometricallyReduced_of_arrowIso
-    {X₀ Y' Z : Scheme.{u}} [IsIntegral Y'] (f₀' : X₀ ⟶ Y') (W : Y'.Opens)
-    (U_W : W.toScheme.Opens) [IsIntegral U_W.toScheme] (f₂' : Z ⟶ U_W.toScheme)
+    {X₀ Y' Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y'] (f₀' : X₀ ⟶ Y') (W : Y'.Opens)
+    (U_W : W.toScheme.Opens) [AlgebraicGeometry.IsIntegral U_W.toScheme] (f₂' : Z ⟶ U_W.toScheme)
     (e : Arrow.mk f₂' ≅ Arrow.mk (pullback.fst (U_W.ι ≫ W.ι) f₀')) (he : e.hom.right = 𝟙 _)
-    (hflat : Flat (f₀'.resLE W (f₀' ⁻¹ᵁ W) le_rfl))
+    (hflat : AlgebraicGeometry.Flat (f₀'.resLE W (f₀' ⁻¹ᵁ W) le_rfl))
     (hfp : AlgebraicGeometry.FinitePresentation (f₀'.resLE W (f₀' ⁻¹ᵁ W) le_rfl))
     (hgeo : ∀ η : Y', IsGenericPoint η Set.univ →
-      GeometricallyReduced (f₀'.fiberToSpecResidueField η)) :
-    Flat f₂' ∧ AlgebraicGeometry.FinitePresentation f₂' ∧
+      AlgebraicGeometry.GeometricallyReduced (f₀'.fiberToSpecResidueField η)) :
+    AlgebraicGeometry.Flat f₂' ∧ AlgebraicGeometry.FinitePresentation f₂' ∧
       ∀ η : U_W.toScheme, IsGenericPoint η Set.univ →
-        GeometricallyReduced (f₂'.fiberToSpecResidueField η) := by
+        AlgebraicGeometry.GeometricallyReduced (f₂'.fiberToSpecResidueField η) := by
   let j : U_W.toScheme ⟶ Y' := U_W.ι ≫ W.ι
   let fW := f₀'.resLE W (f₀' ⁻¹ᵁ W) le_rfl
   let fNested := fW.resLE U_W (fW ⁻¹ᵁ U_W) le_rfl
   obtain ⟨_, _, _, _⟩ := flat_finitePresentation_resLE fW U_W hflat hfp
   have hPullW : IsPullback fW (f₀' ⁻¹ᵁ W).ι W.ι f₀' := by
-    simpa [fW, Scheme.Hom.resLE_eq_morphismRestrict] using
-      (isPullback_morphismRestrict f₀' W)
+    simpa [fW, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using
+      (AlgebraicGeometry.isPullback_morphismRestrict f₀' W)
   have hPullU : IsPullback fNested (fW ⁻¹ᵁ U_W).ι U_W.ι fW := by
-    simpa [fNested, Scheme.Hom.resLE_eq_morphismRestrict] using
-      (isPullback_morphismRestrict fW U_W)
+    simpa [fNested, AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict] using
+      (AlgebraicGeometry.isPullback_morphismRestrict fW U_W)
   have hPullNested : IsPullback fNested
       ((fW ⁻¹ᵁ U_W).ι ≫ (f₀' ⁻¹ᵁ W).ι) j f₀' := by
     simpa [j, Category.assoc] using hPullU.paste_vert hPullW
@@ -976,14 +978,14 @@ reduced pullback is flat and finitely presented with geometrically reduced
 generic fibre. -/
 @[stacks 0550]
 public theorem exists_finiteUniversalHomeomorphism_geometricallyReduced_genericFiber
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
-    [LocallyOfFiniteType f] [QuasiCompact f] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     ∃ (V : Y.Opens) (_ : V.carrier.Nonempty)
-      (Y' : Scheme.{u}) (g : Y' ⟶ V.toScheme)
-      (_ : IsFinite g) (_ : UniversalHomeomorphism g)
-      (_ : IsIntegral Y') (_ : IsAffine Y'),
-      let X_V := pullback V.ι f
-      let P := pullback (g ≫ V.ι) f
+      (Y' : AlgebraicGeometry.Scheme.{u}) (g : Y' ⟶ V.toScheme)
+      (_ : AlgebraicGeometry.IsFinite g) (_ : UniversalHomeomorphism g)
+      (_ : AlgebraicGeometry.IsIntegral Y') (_ : AlgebraicGeometry.IsAffine Y'),
+      let X_V := Limits.pullback V.ι f
+      let P := Limits.pullback (g ≫ V.ι) f
       let X' := P.nilradical.subscheme
       let r : X' ⟶ P := P.nilradical.subschemeι
       let f' : X' ⟶ Y' := r ≫ pullback.fst (g ≫ V.ι) f
@@ -992,15 +994,15 @@ public theorem exists_finiteUniversalHomeomorphism_geometricallyReduced_genericF
           dsimp [f']
           rw [Category.assoc, Category.assoc, pullback.condition]
           rfl)
-      IsFinite g' ∧ UniversalHomeomorphism g' ∧ Flat f' ∧
+      AlgebraicGeometry.IsFinite g' ∧ UniversalHomeomorphism g' ∧ AlgebraicGeometry.Flat f' ∧
         AlgebraicGeometry.FinitePresentation f' ∧
         ∀ η : Y', IsGenericPoint η Set.univ →
-          GeometricallyReduced (f'.fiberToSpecResidueField η) := by
+          AlgebraicGeometry.GeometricallyReduced (f'.fiberToSpecResidueField η) := by
   classical
   obtain ⟨V, -, Y', g, _, _, _, _, hgeo⟩ :=
     exists_finite_universalHomeomorphism_geometricallyReduced_of_irreducible f
   let q := g ≫ V.ι
-  let P₀ := pullback q f
+  let P₀ := Limits.pullback q f
   let p₀ : P₀ ⟶ Y' := pullback.fst q f
   let red₀ : P₀.nilradical.subscheme ⟶ P₀ := P₀.nilradical.subschemeι
   let f₀' := red₀ ≫ p₀
@@ -1011,28 +1013,28 @@ public theorem exists_finiteUniversalHomeomorphism_geometricallyReduced_genericF
   obtain ⟨W', t, ⟨y, hy⟩, htfin, htUH, ht⟩ := exists_opens_universalHomeomorphism_restrict g U'
   let iV := W'.ι ≫ V.ι
   let V₂ : Y.Opens := iV.opensRange
-  let eV := IsOpenImmersion.isoOfRangeEq iV V₂.ι (by simp [V₂])
+  let eV := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq iV V₂.ι (by simp [V₂])
   let U_W : W.toScheme.Opens := W.ι ⁻¹ᵁ U'
-  let eUW := Scheme.Opens.isoOfLE hU'W
-  have : IsAffine U'.toScheme := hU'aff
-  have : IsIntegral U'.toScheme := isIntegral_of_isOpenImmersion U'.ι
-  have : IsAffine U_W.toScheme := IsAffine.of_isIso eUW.hom
-  have : IsIntegral U_W.toScheme := IsIntegral.of_isIso eUW.inv
+  let eUW := AlgebraicGeometry.Scheme.Opens.isoOfLE hU'W
+  have : AlgebraicGeometry.IsAffine U'.toScheme := hU'aff
+  have : AlgebraicGeometry.IsIntegral U'.toScheme := AlgebraicGeometry.isIntegral_of_isOpenImmersion U'.ι
+  have : AlgebraicGeometry.IsAffine U_W.toScheme := AlgebraicGeometry.IsAffine.of_isIso eUW.hom
+  have : AlgebraicGeometry.IsIntegral U_W.toScheme := AlgebraicGeometry.IsIntegral.of_isIso eUW.inv
   let gFinal := eUW.hom ≫ t ≫ eV.hom
   have hUH : UniversalHomeomorphism gFinal :=
     universalHomeomorphism_comp _ _ (universalHomeomorphism_of_isIso eUW.hom)
       (universalHomeomorphism_comp _ _ htUH (universalHomeomorphism_of_isIso eV.hom))
   let q₂ := gFinal ≫ V₂.ι
-  let P₂ := pullback q₂ f
+  let P₂ := Limits.pullback q₂ f
   let r₂ : P₂.nilradical.subscheme ⟶ P₂ := P₂.nilradical.subschemeι
   let f₂' := r₂ ≫ pullback.fst q₂ f
   refine ⟨V₂, ⟨iV ⟨y, hy⟩, ⟨y, hy⟩, rfl⟩, U_W.toScheme, gFinal, inferInstance, hUH,
     inferInstance, inferInstance, ?_⟩
   have hlift := isFinite_universalHomeomorphism_reduced_pullback_lift V₂.ι f gFinal
   let j : U_W.toScheme ⟶ Y' := U_W.ι ≫ W.ι
-  have hj : eUW.hom ≫ U'.ι = j := Scheme.Opens.isoOfLE_hom_ι hU'W
+  have hj : eUW.hom ≫ U'.ι = j := AlgebraicGeometry.Scheme.Opens.isoOfLE_hom_ι hU'W
   have hq₂ : q₂ = j ≫ q := by
-    simp only [q₂, gFinal, eV, iV, q, Category.assoc, IsOpenImmersion.isoOfRangeEq_hom_fac]
+    simp only [q₂, gFinal, eV, iV, q, Category.assoc, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac]
     rw [reassoc_of% ht, reassoc_of% hj]
   exact ⟨hlift.1, hlift.2,
     flat_finitePresentation_geometricallyReduced_of_arrowIso f₀' W U_W f₂'
@@ -1041,3 +1043,4 @@ public theorem exists_finiteUniversalHomeomorphism_geometricallyReduced_genericF
 end AlgebraicGeometry
 
 end
+end Stacks

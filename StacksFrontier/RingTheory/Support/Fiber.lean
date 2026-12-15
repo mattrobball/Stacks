@@ -71,9 +71,10 @@ inverse image of the fibre downstairs.
 * [Stacks Project, Tag 0BUR](https://stacks.math.columbia.edu/tag/0BUR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct TopologicalSpace
+open TensorProduct _root_.TopologicalSpace
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -110,10 +111,11 @@ public theorem Module.support_tensorProduct_eq_preimage_comap {R S M : Type*} [C
     [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M] [Module.Finite R M] :
     Module.support S (TensorProduct R S M) =
       PrimeSpectrum.comap (algebraMap R S) ⁻¹' Module.support R M :=
-  (IsBaseChange.of_equiv (LinearEquiv.refl S (TensorProduct R S M))
-    (f := TensorProduct.mk R S M 1) (fun _ => rfl)).support_eq_preimage_comap
+  (IsBaseChange.support_eq_preimage_comap (IsBaseChange.of_equiv (LinearEquiv.refl S (TensorProduct R S M))
+    (f := TensorProduct.mk R S M 1) (fun _ => rfl)))
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 section Fiber
 
@@ -180,6 +182,7 @@ end Tower
 end PrimeSpectrum
 
 namespace Module
+open scoped _root_.Module
 
 section Fiber
 
@@ -386,3 +389,4 @@ end Tower
 end Module
 
 end
+end Stacks

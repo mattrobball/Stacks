@@ -39,16 +39,18 @@ anti-equivalence of this kind and its compatibility with base change.
 * [Stacks Project, Tag 07U8](https://stacks.math.columbia.edu/tag/07U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two categories -/
 
@@ -242,3 +244,4 @@ structure BaseChangeCompatibility (E : AffineAlgebraAntiEquivalence B S hS) wher
 end AlgebraicGeometry.Space
 
 end
+end Stacks

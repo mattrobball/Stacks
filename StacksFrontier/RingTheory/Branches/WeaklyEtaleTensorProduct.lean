@@ -38,10 +38,11 @@ classification of minimal primes of [Stacks Project, Tag 06DU] applies to `C`.
 * [Stacks Project, Tag 092Z](https://stacks.math.columbia.edu/tag/092Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -182,8 +183,8 @@ theorem minimalPrimes_bijOn_of_weaklyEtale_tensorProduct
   have hDR : Algebra.WeaklyEtale D R :=
     (weaklyEtale_of_isLocalization_etale_filteredColimit.{u, u, u} D).1 R M
   have : Algebra.WeaklyEtale R C := weaklyEtale_of_comp D R C hDR hφ
-  have : IsHenselization R (SeparableClosure (ResidueField R)) C :=
-    IsHenselization.of_weaklyEtale
+  have : Stacks.IsLocalRing.IsHenselization R (SeparableClosure (ResidueField R)) C :=
+    Stacks.IsLocalRing.IsHenselization.of_weaklyEtale
   have hcomp : ∀ {X : Type u} [CommRing X] (f : X →+* D),
       (algebraMap R C).comp ((algebraMap D R).comp f) = φ.comp f :=
     fun f ↦ by rw [← RingHom.comp_assoc]; exact congrArg (fun g ↦ g.comp f) hψφ
@@ -197,3 +198,4 @@ theorem minimalPrimes_bijOn_of_weaklyEtale_tensorProduct
   exact hsup.le.trans (sup_le hQA hQB)
 
 end
+end Stacks

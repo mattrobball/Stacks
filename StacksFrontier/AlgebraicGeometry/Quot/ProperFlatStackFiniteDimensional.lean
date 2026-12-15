@@ -42,11 +42,13 @@ Let `k` be a field and let `x = (X → Spec k)` be an object of
 * [Stacks Project, Tag 0E42](https://stacks.math.columbia.edu/tag/0E42)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Artin
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,18 +72,18 @@ theorem finiteDimensional_predeformationCategory {k : Type u} [Field k]
     [Algebra (ULift.{u} ℤ) k] [Algebra.FiniteType (ULift.{u} ℤ) k]
     (x : CartesianProperFlatSpaces B integerBase hZ)
     (hx : (cartesianProperFlatProjection B integerBase hZ ⋙ Over.post B.inclusion).obj x =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase)) :
     ∃ hD : IsDeformationCategory.{u, u, u} (predeformationCategory (𝟙 integerBase)
         (cartesianProperFlatProjection B integerBase hZ ⋙ Over.post B.inclusion) x hx).projection,
       (letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor (predeformationCategory
           (𝟙 integerBase) (cartesianProperFlatProjection B integerBase hZ ⋙ Over.post B.inclusion)
             x hx).projection).p) := ⟨hD.predeformation⟩;
         letI : Fact (SchlessingerConditionS2 (Functor.Elements.π
-          (isomorphismClasses (BasedCategory.ofFunctor (predeformationCategory (𝟙 integerBase)
+          (Deformation.isomorphismClasses (BasedCategory.ofFunctor (predeformationCategory (𝟙 integerBase)
             (cartesianProperFlatProjection B integerBase hZ ⋙ Over.post B.inclusion) x
               hx).projection) hD.predeformation.cofibered))) := ⟨tangentConditionS2.{u, u, u} hD⟩;
         FiniteDimensional k (artinianTangentSpace (ULift.{u} ℤ) k
-          (isomorphismClasses (BasedCategory.ofFunctor (predeformationCategory (𝟙 integerBase)
+          (Deformation.isomorphismClasses (BasedCategory.ofFunctor (predeformationCategory (𝟙 integerBase)
             (cartesianProperFlatProjection B integerBase hZ ⋙ Over.post B.inclusion) x
               hx).projection) hD.predeformation.cofibered))) ∧
       ∀ y, (predeformationCategory (𝟙 integerBase)
@@ -112,7 +114,7 @@ and Inf_x of Stacks 07Y9 exist (the stack satisfies RS* by 0D1J) and T_x(k) and 
 finite dimensional; both finiteness statements hold for every k-linear functor carrying the \
 identifications of 07Y9"]
 theorem finiteDimensional_tangentFunctor_infinitesimalAutomorphismFunctor {k : Type u} [Field k]
-    (toS : Spec (.of k) ⟶ integerBase) (hk : B.Contains (Spec (.of k)))
+    (toS : AlgebraicGeometry.Spec (.of k) ⟶ integerBase) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (x : CartesianProperFlatSpaces B integerBase hZ)
     (hx : (cartesianProperFlatProjection B integerBase hZ).obj x =
       algebraOver k B integerBase hZ toS hk) :
@@ -138,3 +140,4 @@ theorem finiteDimensional_tangentFunctor_infinitesimalAutomorphismFunctor {k : T
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

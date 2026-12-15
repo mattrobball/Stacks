@@ -205,7 +205,7 @@ flatness, `R = k[x]/(x²)`, `S = R/(x) = k`, `R' = S' = k` satisfies every other
 `ker (S → S') = (ker (R → R')) S`, and assume `I = ker (R → R')` is nilpotent. If `R' → S'` is
 formally smooth, then `R → S` is formally smooth (Stacks 031L, for `I² = 0` and the quotients
 `R' = R/I`, `S' = S/IS`). -/
-public theorem Algebra.FormallySmooth.of_surjective_of_ker_eq_map_of_isNilpotent_of_flat
+public theorem _root_.Stacks.Algebra.FormallySmooth.of_surjective_of_ker_eq_map_of_isNilpotent_of_flat
     {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S'] [Algebra R S]
     [Algebra R R'] [Algebra R' S'] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
     [IsScalarTower R R' S'] [Module.Flat R S] (surj : Function.Surjective (algebraMap R R'))

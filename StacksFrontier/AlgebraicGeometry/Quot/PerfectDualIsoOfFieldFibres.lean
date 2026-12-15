@@ -52,6 +52,7 @@ Nothing is registered: the hypothesis is internal to the proof of Stacks 0DKY an
 * [Stacks Project, Tag 08G9](https://stacks.math.columbia.edu/tag/08G9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
@@ -64,13 +65,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 /-! ### A consequence of the long exact cohomology sequence -/
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 
@@ -78,13 +80,13 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 isomorphism on cohomology in degrees `> t`.** -/
 theorem isIso_homologyMap_mor₂_of_isLE_obj₁ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang _) (t : ℤ) (hT₁ : T.obj₁.IsLE t) (i : ℤ) (hi : t < i) :
-    IsIso ((homologyFunctor C i).map T.mor₂) := by
-  have hm : Mono ((homologyFunctor C i).map T.mor₂) :=
-    (HomologySequence.mono_homologyMap_mor₂_iff T hT i).2
-      ((isZero_of_isLE T.obj₁ t i hi).eq_of_src _ _)
-  have he : Epi ((homologyFunctor C i).map T.mor₂) :=
-    (HomologySequence.epi_homologyMap_mor₂_iff T hT i (i + 1)).2
-      ((isZero_of_isLE T.obj₁ t (i + 1) (by omega)).eq_of_tgt _ _)
+    IsIso ((DerivedCategory.homologyFunctor C i).map T.mor₂) := by
+  have hm : Mono ((DerivedCategory.homologyFunctor C i).map T.mor₂) :=
+    (DerivedCategory.HomologySequence.mono_homologyMap_mor₂_iff T hT i).2
+      ((DerivedCategory.isZero_of_isLE T.obj₁ t i hi).eq_of_src _ _)
+  have he : Epi ((DerivedCategory.homologyFunctor C i).map T.mor₂) :=
+    (DerivedCategory.HomologySequence.epi_homologyMap_mor₂_iff T hT i (i + 1)).2
+      ((DerivedCategory.isZero_of_isLE T.obj₁ t (i + 1) (by omega)).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
 end DerivedCategory
@@ -109,8 +111,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The derived category of `𝒪_X`-modules at the spelling `SheafOfModules (𝒪 of the small étale
 ringed topos)` in which `AlgebraicGeometry.Space.smallEtaleDerivedDual` and the derived
@@ -271,3 +274,4 @@ theorem perfectDualIsoOfFieldFibres_of_pullSheafHomPerfectSystemIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,9 +55,10 @@ clause (2) ⇒ (1).
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w d
 
@@ -144,3 +145,4 @@ public theorem isPseudoCoherentFrom_singleFunctor_obj_free (n m : ℤ) (ι : Typ
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

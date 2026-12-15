@@ -54,15 +54,17 @@ members and `u`-smallness of the index type.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 02WO in an arbitrary value universe -/
 
@@ -89,7 +91,7 @@ theorem Sheaf.exists_clopen_decomposition_of_isColimit_cofan_ulift {I : Type v} 
     {P : Sheaf (BigFppfOver.topology B S hS) (Type (max w u))} (ι : ∀ i, F i ⟶ P)
     (hP : IsColimit (Cofan.mk P ι)) (W : BigFppfOver B S hS) (x : P.obj.obj (op W)) :
     ∃ (W' : I → BigFppfOver B S hS) (p : ∀ i, W' i ⟶ W),
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p i))) ∧
       (∀ i, ∃ z : (F i).obj.obj (op (W' i)),
         (ι i).hom.app (op (W' i)) z = P.obj.map (p i).op x) ∧
       (∀ i i', i ≠ i' → ∀ (y : (BigFppfOver.toScheme B S hS).obj (W' i))
@@ -212,3 +214,4 @@ theorem Sheaf.isEmpty_toScheme_of_eq_of_ne_ulift {I : Type v} [Small.{u} I]
 end AlgebraicGeometry
 
 end
+end Stacks

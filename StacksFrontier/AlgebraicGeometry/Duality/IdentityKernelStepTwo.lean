@@ -77,7 +77,7 @@ discharged here holds at *every* coherent module; the restriction is simply not 
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -92,7 +92,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 placed in degree zero, while `AlgebraicGeometry.fourierMukai` tensors it with the derived
 pullback of `𝓕[0]`; for a flat `pr_1` the two agree, by
 `AlgebraicGeometry.derivedPullbackSingleIsoOfFlat`. -/
-def fibreTransformIsoFourierMukai {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+def _root_.Stacks.AlgebraicGeometry.fibreTransformIsoFourierMukai {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     [Flat (Limits.pullback.fst f g)] (K : DerivedCategory (Limits.pullback f g).Modules)
     (F : X.Modules) :
     fibreTransform f g K F ≅
@@ -120,10 +120,10 @@ theorem isZero_homology_of_ne_zero_of_representsIdentityOnPerfect
     (hK : perfectDerivedObjects (Limits.pullback f f) K)
     (hΦ : RepresentsIdentityOnPerfect f K) (i : ℤ) (hi : i ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor (Limits.pullback f f).Modules i).obj K) := by
-  have hreg : IsRegular X := isRegular_of_smooth_over_field f
-  have : IsNoetherian (Spec (CommRingCat.of k)) :=
+  have hreg : AlgebraicGeometry.IsRegular X := isRegular_of_smooth_over_field f
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of k)) :=
     isNoetherian_Spec.mpr (inferInstanceAs (IsNoetherianRing k))
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have := isNoetherian_pullback_self f
   obtain ⟨b, hb⟩ :=
     (Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect

@@ -87,7 +87,7 @@ theorem EtaleSheafSystem.isPullbackColimitPresentation_ofCocone [IsDirected I (�
       (EtaleSheafSystem.ofCocone ι hι G) (EtaleSheafSystem.ofCoconeLeg ι hι c g hg G) :=
   have : ∀ i, IsIso (EtaleSheafSystem.ofCoconeLeg ι hι c g hg G i) := fun i =>
     ((smallEtalePullbackAbComp' (c.π.app i) (ι i) g (hg i).symm).app G).isIso_hom
-  IsSystemColimit.of_isIso fun a => (Category.assoc _ _ _).trans
+  CategoryTheory.Limits.IsSystemColimit.of_isIso fun a => (Category.assoc _ _ _).trans
     (EtaleSheafSystem.isPullbackCocone_ofCocone ι hι c g hg G a)
 
 /-! ### The inverse image of a colimit presentation along a morphism of systems -/

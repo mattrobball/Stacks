@@ -142,20 +142,20 @@ namespace Stacks.Examples.ProjectivityNotLocalOnBase
 /-- **Projectivity as a morphism property.** The first condition of [Stacks, Tag 01W8]: a closed
 immersion over the base into the projective bundle of a quasi-coherent module of finite type.
 This is the `𝒫` of the first clause of [Stacks, Tag 08J1]. -/
-def projectiveProperty : MorphismProperty Scheme.{u} := fun _ _ f ↦ IsProjective f
+def projectiveProperty : MorphismProperty Scheme.{u} := fun _ _ f ↦ AlgebraicGeometry.IsProjective f
 
 /-- **Quasi-projectivity as a morphism property.** [Stacks, Tag 01VW]: of finite type, with an
 invertible module on the source ample relative to the morphism. This is the `𝒫` of the second
 clause of [Stacks, Tag 08J1]. -/
-def quasiProjectiveProperty : MorphismProperty Scheme.{u} := fun _ _ f ↦ IsQuasiProjective f
+def quasiProjectiveProperty : MorphismProperty Scheme.{u} := fun _ _ f ↦ AlgebraicGeometry.IsQuasiProjective f
 
 @[simp]
 theorem projectiveProperty_iff {X S : Scheme.{u}} (f : X ⟶ S) :
-    projectiveProperty f ↔ IsProjective f := Iff.rfl
+    projectiveProperty f ↔ AlgebraicGeometry.IsProjective f := Iff.rfl
 
 @[simp]
 theorem quasiProjectiveProperty_iff {X S : Scheme.{u}} (f : X ⟶ S) :
-    quasiProjectiveProperty f ↔ IsQuasiProjective f := Iff.rfl
+    quasiProjectiveProperty f ↔ AlgebraicGeometry.IsQuasiProjective f := Iff.rfl
 
 /-! ### Zariski-locality collapses the first condition of Tag 01W8 onto the third -/
 
@@ -164,7 +164,7 @@ projective.** The covering witnessing local projectivity is fed straight to
 `AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top`. -/
 theorem isProjective_of_isLocallyProjective
     (hloc : IsZariskiLocalAtTarget projectiveProperty.{u})
-    {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsLocallyProjective f) : IsProjective f := by
+    {X S : Scheme.{u}} {f : X ⟶ S} (hf : AlgebraicGeometry.IsLocallyProjective f) : AlgebraicGeometry.IsProjective f := by
   have := hloc
   obtain ⟨ι, U, hU, hUf⟩ := hf
   exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := projectiveProperty.{u}) U hU hUf
@@ -179,7 +179,7 @@ base change `𝐏(ℰ) ×_S U ≅ 𝐏(ℰ|_U)` of Tag 01O3 along the inclusion 
 available. -/
 theorem isLocallyProjective_of_isProjective
     (hloc : IsZariskiLocalAtTarget projectiveProperty.{u})
-    {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsProjective f) : IsLocallyProjective f := by
+    {X S : Scheme.{u}} {f : X ⟶ S} (hf : AlgebraicGeometry.IsProjective f) : AlgebraicGeometry.IsLocallyProjective f := by
   have := hloc
   exact ⟨PUnit.{u + 1}, fun _ ↦ ⊤, iSup_const,
     fun _ ↦ IsZariskiLocalAtTarget.restrict (P := projectiveProperty.{u}) hf ⊤⟩
@@ -189,7 +189,7 @@ theorem isLocallyProjective_of_isProjective
 the example produces a morphism satisfying the third condition and not the first. -/
 theorem isLocallyProjective_iff_isProjective
     (hloc : IsZariskiLocalAtTarget projectiveProperty.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) : IsLocallyProjective f ↔ IsProjective f :=
+    {X S : Scheme.{u}} (f : X ⟶ S) : AlgebraicGeometry.IsLocallyProjective f ↔ AlgebraicGeometry.IsProjective f :=
   ⟨isProjective_of_isLocallyProjective hloc, isLocallyProjective_of_isProjective hloc⟩
 
 /-- **If quasi-projectivity were Zariski local at the target, a morphism quasi-projective over
@@ -197,7 +197,7 @@ the members of an open covering of the base would be quasi-projective.** -/
 theorem isQuasiProjective_of_iSup_eq_top
     (hloc : IsZariskiLocalAtTarget quasiProjectiveProperty.{u})
     {X S : Scheme.{u}} {f : X ⟶ S} {ι : Type u} (U : ι → S.Opens) (hU : (⨆ i, U i) = ⊤)
-    (hUf : ∀ i, IsQuasiProjective (f ∣_ U i)) : IsQuasiProjective f := by
+    (hUf : ∀ i, AlgebraicGeometry.IsQuasiProjective (f ∣_ U i)) : AlgebraicGeometry.IsQuasiProjective f := by
   have := hloc
   exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := quasiProjectiveProperty.{u}) U hU hUf
 
@@ -216,7 +216,7 @@ Properness is carried because the quasi-projective half of [Stacks, Tag 08J1] co
 source deduces that the morphism is not quasi-projective from the fact that it is proper and not
 projective. -/
 def ProperLocallyProjectiveNotProjective : Prop :=
-  ∃ (V Y : Scheme.{u}) (f : V ⟶ Y), IsProper f ∧ IsLocallyProjective f ∧ ¬ IsProjective f
+  ∃ (V Y : Scheme.{u}) (f : V ⟶ Y), IsProper f ∧ AlgebraicGeometry.IsLocallyProjective f ∧ ¬ AlgebraicGeometry.IsProjective f
 
 /-- **[Stacks, Tag 07RL] for the projectivity of [Stacks, Tag 01W8], as a named hypothesis.** A
 projective morphism is quasi-projective.
@@ -227,7 +227,7 @@ The statement is a theorem for `AlgebraicGeometry.IsProjective`, over an arbitra
 hypothesis here only so that the reduction below names each of the source's inputs separately;
 nothing stands between it and a proof. -/
 def ProjectiveIsQuasiProjective : Prop :=
-  ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsProjective f → IsQuasiProjective f
+  ∀ (X S : Scheme.{u}) (f : X ⟶ S), AlgebraicGeometry.IsProjective f → AlgebraicGeometry.IsQuasiProjective f
 
 /-- **One direction of clause (1) of [Stacks, Tag 0BCL] for the projectivity of
 [Stacks, Tag 01W8], as a named hypothesis.** A proper quasi-projective morphism is projective.
@@ -239,7 +239,7 @@ base, which that theorem does not cover. Clause (2) of the same tag — the H-pr
 is proved unconditionally, as
 `AlgebraicGeometry.isProjectiveMorphism_iff_isHQuasiProjective_and_isProper`. -/
 def ProperQuasiProjectiveIsProjective : Prop :=
-  ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsProper f → IsQuasiProjective f → IsProjective f
+  ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsProper f → AlgebraicGeometry.IsQuasiProjective f → AlgebraicGeometry.IsProjective f
 
 /-! ### The two clauses of Tag 08J1, granted the witness -/
 

@@ -182,7 +182,7 @@ theorem cap_flatPullback_eq_of_divisor (T : PG.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible PG.sheaf.obj PG.ringCatSheaf.property T]
     (M : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
-    (eT : Scheme.Modules.tensorObj ((Scheme.Modules.pullback πG).obj M) L ≅ T) (k : ℤ)
+    (eT : AlgebraicGeometry.Scheme.Modules.tensorObj ((Scheme.Modules.pullback πG).obj M) L ≅ T) (k : ℤ)
     (α : chowGroup C sX k) (d : ℤ) (hd : d + 1 = k + ((q + 1 + 1 - 1 : ℕ) : ℤ))
     (y : chowGroup C sPG (d + 1))
     (hy : y ≍ projectiveBundlePullback C sX sPG πG hsPG (q + 1 + 1) hπG hfacG k α)
@@ -242,7 +242,7 @@ def SubbundleHolds : Prop :=
               bundle S.X₃,
             e.hom ≫ bundleEmbedding S.g =
                 (Stacks.Divisors.zeroScheme (bundle S.X₂) L (s.eval (.op ⊤))).subschemeι ∧
-              Nonempty (Scheme.Modules.tensorObj
+              Nonempty (AlgebraicGeometry.Scheme.Modules.tensorObj
                 ((Scheme.Modules.pullback (bundleProj S.X₂)).obj S.X₁) L ≅ bundleTwist S.X₂)
 
 variable (C : ChowSituation.{u})

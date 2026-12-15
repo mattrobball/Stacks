@@ -59,7 +59,7 @@ theorem isEffectiveCartierDivisor_ker_firstLine :
   let Z1 : irreducibleComponents S.specialFiber :=
     ⟨_, mem_irreducibleComponents_of_union hAc hBc hA hB hcov hAB⟩
   have : IsClosedImmersion (firstLineFibre (mem_maximalIdeal_of_irreducible hπ) ≫
-      pullback.fst (conicToSpec π) (residueSpecMap R)) := by
+      pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) := by
     rw [pullback.lift_fst]
     infer_instance
   have := S.isEffectiveCartierDivisor_specialFiberComponent Z1
@@ -73,7 +73,7 @@ theorem isEffectiveCartierDivisor_ker_secondLine :
   let Z2 : irreducibleComponents S.specialFiber :=
     ⟨_, mem_irreducibleComponents_of_union hBc hAc hB hA ((Set.union_comm _ _).trans hcov) hBA⟩
   have : IsClosedImmersion (secondLineFibre (mem_maximalIdeal_of_irreducible hπ) ≫
-      pullback.fst (conicToSpec π) (residueSpecMap R)) := by
+      pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R)) := by
     rw [pullback.lift_fst]
     infer_instance
   have := S.isEffectiveCartierDivisor_specialFiberComponent Z2
@@ -101,7 +101,7 @@ end Classes
 
 section Charts
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {A B σ τ : Type u} [CommRing A] [CommRing B] [SetLike σ A] [AddSubgroupClass σ A]
   [SetLike τ B] [AddSubgroupClass τ B] {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ]
@@ -112,8 +112,8 @@ variable {A B σ τ : Type u} [CommRing A] [CommRing B] [SetLike σ A] [AddSubgr
 theorem appLE_map_chartFraction {s : A} {i : ℕ} (hs : s ∈ 𝒜 i) (n : ℕ) (b : 𝒜 (n • i))
     (hle : Proj.basicOpen ℬ (f s) ≤ Proj.map f hf ⁻¹ᵁ Proj.basicOpen 𝒜 s) :
     ((Proj.map f hf).appLE (Proj.basicOpen 𝒜 s) (Proj.basicOpen ℬ (f s)) hle).hom
-        (chartFraction 𝒜 hs n b) =
-      chartFraction ℬ (f.map_mem hs) n ⟨f b, f.map_mem b.property⟩ := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction 𝒜 hs n b) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction ℬ (f.map_mem hs) n ⟨f b, f.map_mem b.property⟩ := by
   have h := congrArg (fun φ => φ.hom (Away.mk 𝒜 hs n (b : A) b.property))
     (Proj.awayToSection_comp_appLE f hf hs)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom,
@@ -125,9 +125,9 @@ closed immersion `Proj.map f` over `D₊(s)`. -/
 theorem chartFraction_mem_ker_map [IsClosedImmersion (Proj.map f hf)] {s : A} {i : ℕ}
     (hs : s ∈ 𝒜 i) (hi : 0 < i) (n : ℕ)
     (b : 𝒜 (n • i)) (hb : f b = 0) :
-    chartFraction 𝒜 hs n b ∈ (Proj.map f hf).ker.ideal
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction 𝒜 hs n b ∈ (Proj.map f hf).ker.ideal
       ⟨Proj.basicOpen 𝒜 s, Proj.isAffineOpen_basicOpen 𝒜 s hs hi⟩ := by
-  refine (congrArg (fun I => chartFraction 𝒜 hs n b ∈ I)
+  refine (congrArg (fun I => AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction 𝒜 hs n b ∈ I)
     (AlgebraicGeometry.Scheme.Hom.ker_apply (Proj.map f hf)
       ⟨Proj.basicOpen 𝒜 s, Proj.isAffineOpen_basicOpen 𝒜 s hs hi⟩)).mpr ?_
   refine (Stacks.ProjQuotientChartIdeal.awayToSection_mem_ker_app_projMap_iff f hf hs hi _).mpr ?_
@@ -142,7 +142,7 @@ end Charts
 
 section LinePoint
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 /-- `k[S₀, S₁]` is generated in degree one. -/
 theorem adjoin_lineGrading (k : Type u) [Field k] :
@@ -153,28 +153,28 @@ theorem adjoin_lineGrading (k : Type u) [Field k] :
 instance isInvertible_twistingSheafModule_lineGrading (k : Type u) [Field k] (n : ℕ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj (lineGrading k)).sheaf.obj
       (AlgebraicGeometry.Proj (lineGrading k)).ringCatSheaf.property
-      (twistingSheafModule (lineGrading k) (n : ℤ)) :=
-  algebraicGeometry_isInvertible_twistingSheaf _ (adjoin_lineGrading k) _
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (lineGrading k) (n : ℤ)) :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf _ (adjoin_lineGrading k) _
 
 /-- **The point `V(Sⱼ)` of `ℙ¹_k`**: the zero scheme of the section `Sⱼ` of `𝒪(1)`. -/
 abbrev linePoint (k : Type u) [Field k] (j : Fin (1 + 1)) :
     (AlgebraicGeometry.Proj (lineGrading k)).IdealSheafData :=
   Stacks.Divisors.zeroScheme (AlgebraicGeometry.Proj (lineGrading k))
-    (twistingSheafModule (lineGrading k) ((1 : ℕ) : ℤ))
-    (degreeSection (lineGrading k) 1 ⟨X j, X_mem k j⟩)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (lineGrading k) ((1 : ℕ) : ℤ))
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (lineGrading k) 1 ⟨_root_.MvPolynomial.X j, X_mem k j⟩)
 
 /-- On the chart `D₊(g)`, the point `V(Sⱼ)` is cut out by `Sⱼ / g`. -/
 theorem linePoint_ideal_basicOpen (k : Type u) [Field k] (j : Fin (1 + 1))
     {g : MvPolynomial (Fin (1 + 1)) k} (hg : g ∈ lineGrading k 1) :
     (linePoint k j).ideal ⟨Proj.basicOpen _ g, Proj.isAffineOpen_basicOpen _ g hg one_pos⟩ =
-      Ideal.span {chartFraction (lineGrading k) hg 1 ⟨X j, by simpa using X_mem k j⟩} :=
-  zeroScheme_degreeSection_ideal_basicOpen (lineGrading k) hg one_pos 1 ⟨X j, _⟩
+      Ideal.span {AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction (lineGrading k) hg 1 ⟨_root_.MvPolynomial.X j, by simpa using X_mem k j⟩} :=
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.zeroScheme_degreeSection_ideal_basicOpen (lineGrading k) hg one_pos 1 ⟨_root_.MvPolynomial.X j, _⟩
 
 /-- The point `V(Sⱼ)` is an effective Cartier divisor on `ℙ¹_k`. -/
 instance isEffectiveCartierDivisor_linePoint (k : Type u) [Field k] (j : Fin (1 + 1)) :
     IsEffectiveCartierDivisor (linePoint k j) :=
   Stacks.Chow.GenuineChern.isEffectiveCartierDivisor_zeroScheme_degreeSection (lineGrading k)
-    (adjoin_lineGrading k) ⟨X j, X_mem k j⟩
+    (adjoin_lineGrading k) ⟨_root_.MvPolynomial.X j, X_mem k j⟩
     (isRegular_iff_mem_nonZeroDivisors.mpr (mem_nonZeroDivisors_of_ne_zero (X_ne_zero j)))
 
 end LinePoint
@@ -183,7 +183,7 @@ end LinePoint
 
 section Meet
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {π : R} (hπ : π ∈ IsLocalRing.maximalIdeal R)
 
@@ -198,11 +198,11 @@ private theorem linePoint_ideal_le_comap_ker_map {φ ψ : conicGrading π →+*�
       (HomogeneousIdeal.irrelevant (conicGrading π)).map ψ) (hψs : Function.Surjective ψ)
     {s : MvPolynomial (Fin 3) R ⧸ conicIdeal π} (hs : s ∈ conicGrading π 1)
     {g : MvPolynomial (Fin (1 + 1)) κ} (hg : g ∈ lineGrading κ 1) (hsg : φ s = g)
-    (j : Fin (1 + 1)) (c : Fin 3) (hφc : φ (conicCoord π c) = X j) (hψc : ψ (conicCoord π c) = 0) :
+    (j : Fin (1 + 1)) (c : Fin 3) (hφc : φ (conicCoord π c) = _root_.MvPolynomial.X j) (hψc : ψ (conicCoord π c) = 0) :
     (linePoint κ j).ideal ⟨Proj.basicOpen _ g, Proj.isAffineOpen_basicOpen _ g hg one_pos⟩ ≤
       ((Proj.map ψ hψ).ker.comap (Proj.map φ hφ)).ideal
         ⟨Proj.basicOpen _ g, Proj.isAffineOpen_basicOpen _ g hg one_pos⟩ := by
-  have := Proj.isClosedImmersion_map_of_surjective' ψ hψs
+  have := AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective' ψ hψs
   subst hsg
   rw [linePoint_ideal_basicOpen κ j hg, Ideal.span_le, Set.singleton_subset_iff]
   have hE := Stacks.IdealSheaf.ideal_comap_appLE (Proj.map ψ hψ).ker (Proj.map φ hφ)
@@ -215,8 +215,8 @@ private theorem linePoint_ideal_le_comap_ker_map {φ ψ : conicGrading π →+*�
   have himg := Ideal.mem_map_of_mem ((Proj.map φ hφ).appLE (Proj.basicOpen _ s)
     (Proj.basicOpen _ _) le_rfl).hom hmem
   have hval := appLE_map_chartFraction φ hφ hs 1 ⟨_, h2⟩ le_rfl
-  have heq : chartFraction (lineGrading κ) hg 1 ⟨X j, by simpa using X_mem κ j⟩ =
-      chartFraction (lineGrading κ) hg 1 ⟨φ (conicCoord π c), φ.map_mem h2⟩ := by
+  have heq : AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction (lineGrading κ) hg 1 ⟨_root_.MvPolynomial.X j, by simpa using X_mem κ j⟩ =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction (lineGrading κ) hg 1 ⟨φ (conicCoord π c), φ.map_mem h2⟩ := by
     congr 2
     exact hφc.symm
   rwa [heq.trans hval.symm]
@@ -248,13 +248,13 @@ end Meet
 
 section PointQuotient
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable (k : Type u) [Field k] (j : Fin (1 + 1))
 
 /-- The homogeneous ideal `(Sⱼ)` of `k[S₀, S₁]`. -/
 def pointIdeal : HomogeneousIdeal (lineGrading k) where
-  toSubmodule := Ideal.span {X j}
+  toSubmodule := Ideal.span {_root_.MvPolynomial.X j}
   is_homogeneous' := Ideal.homogeneous_span _ _ <| by
     rintro x hx
     rw [Set.mem_singleton_iff] at hx
@@ -267,14 +267,14 @@ abbrev pointQuotient := Stacks.HomogeneousIdeal.quotientMk (pointIdeal k j)
 theorem irrelevant_le_pointQuotient :
     HomogeneousIdeal.irrelevant (Stacks.HomogeneousIdeal.quotientGrading (pointIdeal k j)) ≤
       (HomogeneousIdeal.irrelevant (lineGrading k)).map (pointQuotient k j) :=
-  Proj.irrelevant_le_map_of_surjective _ (Stacks.HomogeneousIdeal.surjective_quotientMk _)
+  AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ (Stacks.HomogeneousIdeal.surjective_quotientMk _)
 
 /-- **The point `V(Sⱼ)` is the closed subscheme `Proj k[S₀, S₁]/(Sⱼ)` of `ℙ¹_k`.** -/
 theorem linePoint_eq_ker :
     linePoint k j = (Proj.map (pointQuotient k j) (irrelevant_le_pointQuotient k j)).ker :=
   Stacks.Chow.GenuineChern.zeroScheme_degreeSection_eq_ker_projMap (lineGrading k) _
     (adjoin_lineGrading k) (pointQuotient k j) (irrelevant_le_pointQuotient k j)
-    (Stacks.HomogeneousIdeal.surjective_quotientMk _) ⟨X j, X_mem k j⟩
+    (Stacks.HomogeneousIdeal.surjective_quotientMk _) ⟨_root_.MvPolynomial.X j, X_mem k j⟩
     (Ideal.mk_ker (I := (pointIdeal k j).toIdeal))
 
 end PointQuotient
@@ -310,7 +310,7 @@ end MapComp
 
 section MeetEq
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {π : R} (hπ : π ∈ IsLocalRing.maximalIdeal R)
 
@@ -332,7 +332,7 @@ private theorem comap_ker_map_le_linePoint {φ ψ : conicGrading π →+*ᵍ lin
     refine ⟨ψ x, ?_⟩
     rwa [← GradedRingHom.comp_apply, ← hcomp, GradedRingHom.comp_apply]
   have hsq := map_comp_map_eq φ (pointQuotient κ j) ψ ((pointQuotient κ j).comp σ) hφ
-    (irrelevant_le_pointQuotient κ j) hψ (Proj.irrelevant_le_map_of_surjective _ hsurj) hcomp
+    (irrelevant_le_pointQuotient κ j) hψ (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ hsurj) hcomp
   rw [linePoint_eq_ker, ← Scheme.IdealSheafData.le_map_iff_comap_le,
     Scheme.IdealSheafData.map_ker, hsq]
   exact Scheme.Hom.le_ker_comp _ _
@@ -341,7 +341,7 @@ private theorem comap_ker_map_le_linePoint {φ ψ : conicGrading π →+*ᵍ lin
 theorem linePoint_le_comap_secondLine_firstLine :
     linePoint κ 0 ≤ (secondLine hπ).ker.comap (firstLine hπ) := by
   refine Scheme.IdealSheafData.le_of_iSup_eq_top (fun i : Fin (1 + 1) =>
-    ⟨Proj.basicOpen _ (X i), Proj.isAffineOpen_basicOpen _ _ (X_mem κ i) one_pos⟩)
+    ⟨Proj.basicOpen _ (_root_.MvPolynomial.X i), Proj.isAffineOpen_basicOpen _ _ (X_mem κ i) one_pos⟩)
     (Stacks.ProjectiveChart.iSup_basicOpen_X_eq_top κ 1) fun i => ?_
   fin_cases i
   · exact linePoint_ideal_le_comap_secondLine_firstLine hπ (conicCoord_mem π 2) (X_mem κ 0)
@@ -353,14 +353,14 @@ theorem linePoint_le_comap_secondLine_firstLine :
 through `C₂`. -/
 theorem comap_secondLine_firstLine_le :
     (secondLine hπ).ker.comap (firstLine hπ) ≤ linePoint κ 0 := by
-  let σ0 := matrixSubstGradedHom κ 1 !![0, 0; 1, 0]
+  let σ0 := AlgebraicGeometry.matrixSubstGradedHom κ 1 !![0, 0; 1, 0]
   refine comap_ker_map_le_linePoint _ _ (surjective_lineHom π _ _ _ 2 0 rfl rfl) 0 σ0 ?_
   apply GradedRingHom.toRingHom_injective
   refine Ideal.Quotient.ringHom_ext (MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_))
-  · simp [σ0, matrixSubstGradedHom_C]
-  · have h0 : Ideal.Quotient.mk (pointIdeal κ 0).toIdeal (X 0) = 0 :=
+  · simp [σ0, AlgebraicGeometry.matrixSubstGradedHom_C]
+  · have h0 : Ideal.Quotient.mk (pointIdeal κ 0).toIdeal (_root_.MvPolynomial.X 0) = 0 :=
       Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span rfl)
-    fin_cases i <;> simp [σ0, matrixSubstGradedHom_X, Fin.sum_univ_two, h0]
+    fin_cases i <;> simp [σ0, AlgebraicGeometry.matrixSubstGradedHom_X, Fin.sum_univ_two, h0]
 
 /-- **`C₂ ∩ C₁`, read on `C₁ = ℙ¹_k`, is the reduced point `V(S₀)`**: the two lines meet
 transversally. -/
@@ -372,7 +372,7 @@ theorem comap_ker_secondLine_firstLine :
 theorem linePoint_le_comap_firstLine_secondLine :
     linePoint κ 1 ≤ (firstLine hπ).ker.comap (secondLine hπ) := by
   refine Scheme.IdealSheafData.le_of_iSup_eq_top (fun i : Fin (1 + 1) =>
-    ⟨Proj.basicOpen _ (X i), Proj.isAffineOpen_basicOpen _ _ (X_mem κ i) one_pos⟩)
+    ⟨Proj.basicOpen _ (_root_.MvPolynomial.X i), Proj.isAffineOpen_basicOpen _ _ (X_mem κ i) one_pos⟩)
     (Stacks.ProjectiveChart.iSup_basicOpen_X_eq_top κ 1) fun i => ?_
   fin_cases i
   · exact linePoint_ideal_le_comap_firstLine_secondLine hπ (conicCoord_mem π 0) (X_mem κ 0)
@@ -383,14 +383,14 @@ theorem linePoint_le_comap_firstLine_secondLine :
 /-- `C₁ ∩ C₂` contains the point `V(S₁)` of `C₂`. -/
 theorem comap_firstLine_secondLine_le :
     (firstLine hπ).ker.comap (secondLine hπ) ≤ linePoint κ 1 := by
-  let σ1 := matrixSubstGradedHom κ 1 !![0, 1; 0, 0]
+  let σ1 := AlgebraicGeometry.matrixSubstGradedHom κ 1 !![0, 1; 0, 0]
   refine comap_ker_map_le_linePoint _ _ (surjective_lineHom π _ _ _ 0 1 rfl rfl) 1 σ1 ?_
   apply GradedRingHom.toRingHom_injective
   refine Ideal.Quotient.ringHom_ext (MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_))
-  · simp [σ1, matrixSubstGradedHom_C]
-  · have h1 : Ideal.Quotient.mk (pointIdeal κ 1).toIdeal (X 1) = 0 :=
+  · simp [σ1, AlgebraicGeometry.matrixSubstGradedHom_C]
+  · have h1 : Ideal.Quotient.mk (pointIdeal κ 1).toIdeal (_root_.MvPolynomial.X 1) = 0 :=
       Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span rfl)
-    fin_cases i <;> simp [σ1, matrixSubstGradedHom_X, Fin.sum_univ_two, h1]
+    fin_cases i <;> simp [σ1, AlgebraicGeometry.matrixSubstGradedHom_X, Fin.sum_univ_two, h1]
 
 /-- **`C₁ ∩ C₂`, read on `C₂ = ℙ¹_k`, is the reduced point `V(S₁)`.** -/
 theorem comap_ker_firstLine_secondLine :
@@ -426,8 +426,8 @@ local notation "κ" => IsLocalRing.ResidueField R
 
 /-- The point `V(Sⱼ)` of `ℙ¹_k` has the class of `𝒪(1)`. -/
 theorem picardClass_linePoint (j : Fin (1 + 1)) :
-    picardClass (linePoint κ j) = twistingSheafPicardClass κ 1 :=
-  AlgebraicGeometry.picardClass_zeroScheme _ (isInvertible_twistingSheaf_projectiveLineProj κ 1) _
+    picardClass (linePoint κ j) = AlgebraicGeometry.twistingSheafPicardClass κ 1 :=
+  AlgebraicGeometry.picardClass_zeroScheme _ (AlgebraicGeometry.isInvertible_twistingSheaf_projectiveLineProj κ 1) _
 
 /-- If `D + D'` is principal and `f : ℙ¹_k ⟶ X` pulls `D'` back to the point `V(Sⱼ)`, then `𝒪(D)`
 pulls back to `𝒪(-1)` along `f`. -/
@@ -436,7 +436,7 @@ private theorem schemePullbackClass_picardClass_eq_neg_one {X : Scheme.{u}}
     [IsEffectiveCartierDivisor D] [IsEffectiveCartierDivisor D']
     (hsum : picardClass D + picardClass D' = 0) (j : Fin (1 + 1))
     (hf : D'.comap f = linePoint κ j) :
-    schemePullbackClass f (picardClass D) = twistingSheafPicardClass κ (-1) := by
+    schemePullbackClass f (picardClass D) = AlgebraicGeometry.twistingSheafPicardClass κ (-1) := by
   have : Stacks.Divisors.IsPullbackDefined f D' := by
     change IsEffectiveCartierDivisor (D'.comap f)
     rw [hf]
@@ -446,15 +446,15 @@ private theorem schemePullbackClass_picardClass_eq_neg_one {X : Scheme.{u}}
   rw [eq_neg_of_add_eq_zero_left hsum,
     show schemePullbackClass f (-picardClass D') = -schemePullbackClass f (picardClass D') from
       map_neg (schemePullbackClassHom f) _,
-    h2, twistingSheafPicardClass_eq_zsmul κ (-1), neg_one_zsmul]
+    h2, AlgebraicGeometry.twistingSheafPicardClass_eq_zsmul κ (-1), neg_one_zsmul]
 
 /-- The identification of `ℙ¹_k` with the line `C₁ ⊆ X`. -/
-abbrev firstLineIso : projectiveLineProj κ ≅
+abbrev firstLineIso : AlgebraicGeometry.projectiveLineProj κ ≅
     (firstLine (mem_maximalIdeal_of_irreducible hπ)).ker.subscheme :=
   asIso (firstLine (mem_maximalIdeal_of_irreducible hπ)).toImage
 
 /-- The identification of `ℙ¹_k` with the line `C₂ ⊆ X`. -/
-abbrev secondLineIso : projectiveLineProj κ ≅
+abbrev secondLineIso : AlgebraicGeometry.projectiveLineProj κ ≅
     (secondLine (mem_maximalIdeal_of_irreducible hπ)).ker.subscheme :=
   asIso (secondLine (mem_maximalIdeal_of_irreducible hπ)).toImage
 
@@ -462,11 +462,11 @@ abbrev secondLineIso : projectiveLineProj κ ≅
 `ℙ¹_k`, an effective Cartier divisor, and `𝒪_X(C₁)|_{C₁} = 𝒪_X(-C₂)|_{C₁} = 𝒪(-1)`, since
 `C₁ + C₂ = X_k` is principal and `C₂` meets `C₁` transversally in one rational point. -/
 theorem isExceptionalCurveOfFirstKind_firstLine :
-    (firstLine (mem_maximalIdeal_of_irreducible hπ)).ker.IsExceptionalCurveOfFirstKind κ
-      (firstLineIso hπ) := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (firstLine (mem_maximalIdeal_of_irreducible hπ)).ker κ
+      (firstLineIso hπ)) := by
   have := isEffectiveCartierDivisor_ker_firstLine hπ
   have := isEffectiveCartierDivisor_ker_secondLine hπ
-  rw [Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_pullbackPicardClass]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_pullbackPicardClass]
   change schemePullbackClass (firstLineIso hπ).hom
     (schemePullbackClass (firstLine _).ker.subschemeι (picardClass _)) = _
   rw [Stacks.Picard.schemePullbackClass_comp, asIso_hom, Scheme.Hom.toImage_imageι]
@@ -476,11 +476,11 @@ theorem isExceptionalCurveOfFirstKind_firstLine :
 /-- **The line `C₂ = V(π, T₂)` is an exceptional curve of the first kind on `X`**: it is a copy of
 `ℙ¹_k`, an effective Cartier divisor, and `𝒪_X(C₂)|_{C₂} = 𝒪_X(-C₁)|_{C₂} = 𝒪(-1)`. -/
 theorem isExceptionalCurveOfFirstKind_secondLine :
-    (secondLine (mem_maximalIdeal_of_irreducible hπ)).ker.IsExceptionalCurveOfFirstKind κ
-      (secondLineIso hπ) := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (secondLine (mem_maximalIdeal_of_irreducible hπ)).ker κ
+      (secondLineIso hπ)) := by
   have := isEffectiveCartierDivisor_ker_secondLine hπ
   have := isEffectiveCartierDivisor_ker_firstLine hπ
-  rw [Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_pullbackPicardClass]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_pullbackPicardClass]
   change schemePullbackClass (secondLineIso hπ).hom
     (schemePullbackClass (secondLine _).ker.subschemeι (picardClass _)) = _
   rw [Stacks.Picard.schemePullbackClass_comp, asIso_hom, Scheme.Hom.toImage_imageι]

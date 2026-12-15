@@ -53,7 +53,7 @@ variable {X Y : Scheme.{u}} {p : X ⟶ Y}
 /-- The comparison map `T ×_Y U ⟶ T ×_Y X` between the base changes of `j ≫ p` and of `p` along
 a test scheme `g : T ⟶ Y`, induced by `j : U ⟶ X`. -/
 def sourceRestrictionMap {U T : Scheme.{u}} (j : U ⟶ X) (g : T ⟶ Y) :
-    pullback (j ≫ p) g ⟶ pullback p g :=
+    Limits.pullback (j ≫ p) g ⟶ Limits.pullback p g :=
   pullback.map (j ≫ p) g p g j (𝟙 T) (𝟙 Y) (by simp) (by simp)
 
 /-- The comparison map lies over `j : U ⟶ X`. -/
@@ -132,7 +132,7 @@ def restrictSourceCap {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (e 
 /-- The coefficients of the restricted operation are those of the operation of the rule at the
 image points. -/
 theorem restrictSourceCap_apply {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (e : ℤ)
-    (β : CycleGroup C (g ≫ sY) e) (z : ↥(pullback (j ≫ p) g)) :
+    (β : CycleGroup C (g ≫ sY) e) (z : ↥(Limits.pullback (j ≫ p) g)) :
     (c.restrictSourceCap j g e β).val z = (c.cap g e β).val ((sourceRestrictionMap j g).base z) :=
   rfl
 
@@ -223,7 +223,7 @@ theorem CycleCapRule.restrictSource_cap (c : CycleCapRule C sY p r) {U : Scheme.
 `g : T ⟶ Y` are those of the rule at `g`, at the image points of `T ×_Y U ⟶ T ×_Y X`. -/
 theorem CycleCapRule.restrictSource_cap_apply (c : CycleCapRule C sY p r) {U : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g]
-    (e : ℤ) (β : CycleGroup C (g ≫ sY) e) (z : ↥(pullback (j ≫ p) g)) :
+    (e : ℤ) (β : CycleGroup C (g ≫ sY) e) (z : ↥(Limits.pullback (j ≫ p) g)) :
     ((c.restrictSource j).cap g e β).val z = (c.cap g e
         β).val ((sourceRestrictionMap j g).base z) :=
   rfl
@@ -256,11 +256,11 @@ theorem CompatibleCycleCapRule.restrictSourceCap_gysinCycleMapPushforward
     (bivariantPullbackSection p g L s) htriv'
   have htrivU' := Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections
     (pullback.snd (j ≫ p) g) L s htriv
-  have hZ : Stacks.Divisors.zeroScheme (pullback (j ≫ p) g)
+  have hZ : Stacks.Divisors.zeroScheme (Limits.pullback (j ≫ p) g)
         ((Scheme.Modules.pullback (sourceRestrictionMap j g)).obj (bivariantPullbackModule p g L))
-        (pullbackGlobalSections (sourceRestrictionMap j g) _
+        (AlgebraicGeometry.pullbackGlobalSections (sourceRestrictionMap j g) _
           (bivariantPullbackSection p g L s)) =
-      Stacks.Divisors.zeroScheme (pullback (j ≫ p) g) (bivariantPullbackModule (j ≫ p) g L)
+      Stacks.Divisors.zeroScheme (Limits.pullback (j ≫ p) g) (bivariantPullbackModule (j ≫ p) g L)
         (bivariantPullbackSection (j ≫ p) g L s) := by
     rw [Stacks.Divisors.zeroScheme_pullback (sourceRestrictionMap j g),
       Stacks.Divisors.zeroScheme_pullback, Stacks.Divisors.zeroScheme_pullback,

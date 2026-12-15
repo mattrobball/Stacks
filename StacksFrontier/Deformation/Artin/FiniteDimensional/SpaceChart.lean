@@ -25,13 +25,15 @@ composite `W ⟶ V` being smooth.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A scheme chart of an algebraic space smooth over a scheme locally of finite type.**  If `𝒴`
 is representable by an algebraic space and has a smooth 1-morphism to `(Sch/V)` with `V` locally of
@@ -39,11 +41,11 @@ finite type over `S`, then there is a scheme `W` locally of finite type over `S`
 `(Sch/W) ⟶ 𝒴`, representable by algebraic spaces, whose base changes are surjective and
 smooth. -/
 theorem exists_smoothChart_of_isRepresentableByAlgebraicSpace
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒴 : IsRepresentableByAlgebraicSpace B S hS 𝒴)
-    (V : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map V.hom)]
     (π : 𝒴 ⟶ schemeFibredCategory B S hS V) (hπ : IsRelativelySmooth B S hS π) :
-    ∃ (W : BigFppfOver B S hS) (_ : LocallyOfFiniteType (B.inclusion.map W.hom))
+    ∃ (W : BigFppfOver B S hS) (_ : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map W.hom))
       (k : schemeFibredCategory B S hS W ⟶ 𝒴)
       (hk : IsRepresentableByAlgebraicSpaces B S hS k.hom),
       HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.surjectiveMorphismProperty B S hS) k hk ∧
@@ -79,7 +81,7 @@ theorem exists_smoothChart_of_isRepresentableByAlgebraicSpace
   set g := representingMap B S hS (schemeFibredCategory B S hS W)
     (schemeFibredCategory B S hS V) (yoneda.obj W) (yoneda.obj V) eW eV (k ≫ π) with hg
   rw [← yoneda.map_preimage g] at hrep
-  have hsmooth : Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage g)) :=
+  have hsmooth : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map (yoneda.preimage g)) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS Smooth.isEtaleLocalOnSourceAndTarget
       (yoneda.preimage g)).1 hrep
   have hw : B.inclusion.map W.hom =
@@ -91,3 +93,4 @@ theorem exists_smoothChart_of_isRepresentableByAlgebraicSpace
   infer_instance
 
 end AlgebraicGeometry.Stack
+end Stacks

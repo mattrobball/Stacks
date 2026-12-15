@@ -75,9 +75,10 @@ because the categories are small. The two instances are supplied locally, as in 
 * [Stacks Project, Definition 18.2.2 (Tag 04IC)](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -285,3 +286,4 @@ end Modules
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

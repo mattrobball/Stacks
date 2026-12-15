@@ -90,11 +90,13 @@ there and is what the existing
 * [Stacks Project, Tag 0G3D](https://stacks.math.columbia.edu/tag/0G3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,7 +110,7 @@ section Shift
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- The morphism of complexes whose class is the comparison of the shifted dual Koszul tower with
@@ -134,7 +136,7 @@ against the one inside the shift isomorphism of the single functors of the deriv
 theorem koszulShiftedDualToTopSingle_app (n : ℕ) :
     (koszulShiftedDualToTopSingle X f ℱ).app (op n) =
       DerivedCategory.Q.map (koszulShiftedToTopSingleComplexMap X f ℱ n) :=
-  SingleFunctors.postcomp_shiftIso_hom_app_comp
+  CategoryTheory.SingleFunctors.postcomp_shiftIso_hom_app_comp
     (CochainComplex.singleFunctors
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) DerivedCategory.Q
     (r : ℤ) 0 (r : ℤ) (by ring) ((koszulTopHomologySystem X f ℱ).obj (op n))
@@ -195,7 +197,7 @@ end Dual
 section Comparison
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- The top degree of the Koszul complex, in the two spellings `r - 1 + 1` and `r`. -/
 theorem koszulTopDeg_eq : koszulTopDeg r = (r : ℤ) := by ring
@@ -322,7 +324,7 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The site-level pigeonhole comparison of the coefficient-free dual Koszul tower with the
 tower `n ↦ 𝒪/ℐⁿ⁺¹` in degree zero, named.** This is the transformation
@@ -426,3 +428,4 @@ end Named
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

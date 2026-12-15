@@ -55,15 +55,17 @@ statement in those spellings.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The chart restriction of an `𝒪_Y`-module to the chart space of the chart of the target of a
@@ -92,11 +94,11 @@ Both hypotheses are in the chart-space spelling of
 `AlgebraicGeometry.Space.val_app_eq_zero_iff_lTensor_chartSpace`; see the implementation notes of
 this file. -/
 theorem modulePullback_map_val_app_eq_zero_of_forall_mem_smul_top (f : X ⟶ Y)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (u : M ⟶ N)
+    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (u : M ⟶ N)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (J : Ideal Γ(S, ⊤)) :
     letI := chartBaseAlgebra B S hS (chartSpace B S hS Y d.V)
       (chartSpaceIdChartDiagram B S hS f d).V
@@ -148,11 +150,11 @@ This is the form in which a consumer has the two hypotheses:
 `AlgebraicGeometry.Space.val_app_mem_smul_top_of_forall_mem_smul_top` supplies the first and
 `AlgebraicGeometry.Space.smul_chartRing_baseChangeSpace_eq_zero` the second. -/
 theorem modulePullback_map_val_app_eq_zero_of_forall_mem_smul_top_chart (f : X ⟶ Y)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (u : M ⟶ N)
+    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (u : M ⟶ N)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (J : Ideal Γ(S, ⊤)) :
     letI : Module Γ(S, ⊤) (N.val.obj (op d.V) : Type u) :=
       Module.compHom _ (chartToBaseRingHom B S hS Y d.V)
@@ -167,3 +169,4 @@ theorem modulePullback_map_val_app_eq_zero_of_forall_mem_smul_top_chart (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

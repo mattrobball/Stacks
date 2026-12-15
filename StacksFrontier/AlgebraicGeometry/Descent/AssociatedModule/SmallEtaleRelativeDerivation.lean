@@ -93,22 +93,24 @@ adjunction `f_small^{-1} ⊣ f_{small,*}` for sheaves of sets turns the vanishin
   as the sheafification of the sections over the image opens.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
 
 /-- The structure map `f♯ : f⁻¹𝒪_Y ⟶ 𝒪_X` of a morphism of schemes, with its type recorded as a
 morphism of sheaves of commutative rings for `Opens.grothendieckTopology ↥X`.  This is the
 spelling `ε⁻¹` consumes, and the one
 `AlgebraicGeometry.SmallEtale.relativeStructureMap` is built from. -/
 public noncomputable def zariskiStructureMap :
-    Scheme.Hom.inverseImageCommRingSheaf f ⟶ X.zariskiCommRingSheaf :=
+    Scheme.Hom.inverseImageCommRingSheaf f ⟶ (AlgebraicGeometry.Scheme.zariskiCommRingSheaf X) :=
   AlgebraicGeometry.inverseImageStructureMap f
 
 /-- The relative structure map is `ε⁻¹f♯` followed by the structure map of `ε`. -/
@@ -245,7 +247,7 @@ public theorem relativeStructureMap_app_unit (U : (X.Opens)ᵒᵖ)
             (Scheme.Hom.inverseImageCommRingSheaf f)).hom.app U).hom s)
       = ((commRingStructureMap B X hX).hom.app U).hom
           (((zariskiStructureMap f).hom.app U).hom s) := by
-  have hism : (inverseImageCommRingAdjunction B X hX).homEquiv X.zariskiCommRingSheaf
+  have hism : (inverseImageCommRingAdjunction B X hX).homEquiv (AlgebraicGeometry.Scheme.zariskiCommRingSheaf X)
         (commRingStructureSheaf B X hX) (inverseImageStructureMap B X hX)
       = commRingStructureMap B X hX :=
     Equiv.apply_symm_apply _ _
@@ -352,3 +354,4 @@ end Universal
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

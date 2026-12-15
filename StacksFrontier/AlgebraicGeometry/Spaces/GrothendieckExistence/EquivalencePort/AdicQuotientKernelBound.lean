@@ -3,13 +3,16 @@ module
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.AdicQuotientCommute
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.HomBijection.CompletionFullyFaithfulProperSupport
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace Submodule.C1573
+open scoped _root_.Submodule
 end Submodule.C1573
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -28,13 +31,14 @@ some `w ∈ J M`, whence `r r' m ∈ J M`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace Submodule
+open scoped _root_.Submodule
 
-open _root_.Submodule.C1573
+open _root_.Stacks.Submodule.C1573
 variable {R : Type*} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N]
 
@@ -65,9 +69,10 @@ theorem C1573.smul_mem_of_map_mem_smul_top (φ : M →ₗ[R] N) (K J : Ideal R)
 end Submodule
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓚 𝓛 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -122,3 +127,4 @@ theorem C1573.isPowAnnihilated_kernel_mapOfHom (t b : ℕ) {M N : Modules.{u, u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

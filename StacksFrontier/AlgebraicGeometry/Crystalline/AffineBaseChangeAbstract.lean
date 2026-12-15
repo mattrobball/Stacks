@@ -59,10 +59,11 @@ the pair of objects, both being built from `g`.
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe u
 
@@ -130,7 +131,7 @@ variable [IsAffine A.thickening.target.scheme] [IsAffine A'.thickening.target.sc
 /-- The affine base-change comparison of [Stacks, Tag 01I9] at the whole of the two ambient
 schemes, which are affine. -/
 abbrev affineBaseChangeTopIsoAbstract :=
-  affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
     (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g)
 
 /-- The base-change comparison at `⊤, ⊤`, as an additive map. -/
@@ -185,14 +186,14 @@ theorem ambientComparisonAbstractTop_smul_ambientPullbackSectionTopModuleAbstrac
 `ModuleCat` object whose carrier it is. -/
 theorem affineBaseChangeTopAbstract_one_tmul
     (a : Γ(ambientSchemeOf A NA, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
         (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g)).hom
         ((1 : Γ(A'.thickening.target.scheme,
           (⊤ : A'.thickening.target.scheme.Opens))) ⊗ₜ[
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         (g.targetHom.hom.appLE ⊤ ⊤ (top_le_preimage_ambient g)).hom] a) =
       ambientPullbackSectionTopModuleAbstract g NA a :=
-  affinePullbackSectionsBaseChangeIso_one_tmul g.targetHom.hom (ambientSchemeOf A NA)
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul g.targetHom.hom (ambientSchemeOf A NA)
     (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g) a
 
 /-- The base-change comparison at `⊤, ⊤` carries `t ⊗ a` to `t` times the pullback of `a`.  It is
@@ -200,12 +201,12 @@ a declaration of its own so that the two elaborations are paid for out of two bu
 theorem affineBaseChangeTopAbstract_tmul
     (r : Γ(A'.thickening.target.scheme, (⊤ : A'.thickening.target.scheme.Opens)))
     (a : Γ(ambientSchemeOf A NA, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
         (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g)).hom (r ⊗ₜ[
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         (g.targetHom.hom.appLE ⊤ ⊤ (top_le_preimage_ambient g)).hom] a) =
       r • ambientPullbackSectionTopModuleAbstract g NA a :=
-  (affinePullbackSectionsBaseChangeIso_tmul g.targetHom.hom (ambientSchemeOf A NA)
+  (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_tmul g.targetHom.hom (ambientSchemeOf A NA)
     (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g) r a).trans
       (congrArg (fun z ↦ r • z) (affineBaseChangeTopAbstract_one_tmul g NA a))
 
@@ -213,7 +214,7 @@ theorem affineBaseChangeTopAbstract_tmul
 and stated because it is the one step that has to be taken as a *rewrite*. -/
 theorem affineBaseChangeTopIsoAbstract_eq :
     affineBaseChangeTopIsoAbstract g NA =
-      affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
+      AlgebraicGeometry.affinePullbackSectionsBaseChangeIso g.targetHom.hom (ambientSchemeOf A NA)
         (isAffineOpen_top _) (isAffineOpen_top _) (top_le_preimage_ambient g) := rfl
 
 /-- `Crystalline.GlobalCrystallineSituation.affineBaseChangeTopAbstract_tmul`, read through the
@@ -355,3 +356,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

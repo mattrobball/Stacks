@@ -96,13 +96,15 @@ a pseudo-coherent object has it by Stacks 08E5 and a bounded coherent one by Sta
 * [Stacks Project, Lemma 17.12.2 (Tag 01BW)](https://stacks.math.columbia.edu/tag/01BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Exact functors and cohomological boundedness -/
 
@@ -143,7 +145,7 @@ end Exact
 
 /-- Restriction of scalars along `f⁻¹𝒪_S ⟶ 𝒪_X` reflects zero objects: it does not change the
 underlying sheaf of abelian groups. -/
-private theorem isZero_of_isZero_scalarRestriction {X S : Scheme.{u}} (f : X ⟶ S)
+private theorem isZero_of_isZero_scalarRestriction {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (M : OXMod.{u, u} X.toRingedSpace)
     (hM : IsZero ((Scheme.Hom.scalarRestriction f).obj M)) : IsZero M := by
   refine isZero_of_faithful (SheafOfModules.toSheaf (structureSheafOfRings X.toRingedSpace)) ?_
@@ -158,7 +160,7 @@ private theorem exists_mem_of_iSup_eq_top {Z : Type*} [TopologicalSpace Z] {ι :
 /-- A module on a ringed space whose restrictions to the members of an open covering all vanish
 is zero: a sheaf vanishes exactly when all of its stalks do, and every point lies in a member of
 the covering. -/
-private theorem isZero_of_isZero_restrictModules (Z : RingedSpace.{u, u}) {ι : Type u}
+private theorem isZero_of_isZero_restrictModules (Z : AlgebraicGeometry.RingedSpace.{u, u}) {ι : Type u}
     (U : ι → Opens Z.carrier) (hU : iSup U = ⊤) (M : OXMod.{u, u} Z)
     (hM : ∀ j : ι, IsZero ((RingedSpace.restrictModules Z (U j)).obj M)) : IsZero M := by
   refine isZero_of_faithful (SheafOfModules.toSheaf (structureSheafOfRings Z)) ?_
@@ -186,7 +188,7 @@ private theorem module_flat_of_isField {R : Type*} [CommRing R] (hR : IsField R)
 
 /-- Every module on a ringed space whose structure-sheaf stalks are fields is flat: flatness is
 a stalkwise condition, and every module over a field is free. -/
-private theorem isFlat_of_isField_stalks (Z : RingedSpace.{u, u})
+private theorem isFlat_of_isField_stalks (Z : AlgebraicGeometry.RingedSpace.{u, u})
     (hZ : ∀ x : Z.carrier, IsField (Z.presheaf.stalk x)) (M : OXMod.{u, u} Z) :
     SheafOfModules.IsFlat.{u, u, u, u} (O := Z.sheaf) M := by
   refine (AlgebraicGeometry.SheafOfModules.isFlat_iff_stalk_flat Z.sheaf M).2 fun x => ?_
@@ -194,7 +196,7 @@ private theorem isFlat_of_isField_stalks (Z : RingedSpace.{u, u})
 
 /-- The structure sheaf of an open subspace has field stalks as soon as the structure sheaf of
 the ambient space does: a stalk of a restricted sheaf is a stalk of the sheaf. -/
-private theorem isField_stalk_restrict (Z : RingedSpace.{u, u})
+private theorem isField_stalk_restrict (Z : AlgebraicGeometry.RingedSpace.{u, u})
     (hZ : ∀ x : Z.carrier, IsField (Z.presheaf.stalk x)) (U : Opens Z.carrier) (x : U) :
     IsField ((Z.restrict U.isOpenEmbedding).presheaf.stalk x) :=
   (TopCat.Presheaf.stalkRestrictIso U Z.presheaf x).commRingCatIsoToRingEquiv.isField
@@ -221,17 +223,17 @@ private def stalkPullbackSheafIso {Z W : TopCat.{u}} (g : Z ⟶ W)
 /-- The structure sheaf of the inverse-image ringed space `(X, f⁻¹𝒪_{Spec k})` of a scheme over
 a field has field stalks: the spectrum of a field is a single point whose local ring is the field
 itself, and taking inverse images does not change stalks. -/
-private theorem isField_stalk_inverseImage (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+private theorem isField_stalk_inverseImage (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     IsField
-      ((RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base).presheaf.stalk x) := by
-  let _ : Subsingleton (Spec (.of k)) := inferInstance
+      ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base).presheaf.stalk x) := by
+  let _ : Subsingleton (AlgebraicGeometry.Spec (.of k)) := inferInstance
   have hp : f.base x = IsLocalRing.closedPoint k := Subsingleton.elim _ _
-  have hfield : IsField ((Spec (.of k)).presheaf.stalk (f.base x)) := by
+  have hfield : IsField ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)) := by
     rw [hp]
-    exact (stalkClosedPointIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
+    exact (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv.isField
       (Field.toIsField k)
-  exact (stalkPullbackSheafIso f.base (Spec (.of k)).toRingedSpace.sheaf
+  exact (stalkPullbackSheafIso f.base (AlgebraicGeometry.Spec (.of k)).toRingedSpace.sheaf
     x).commRingCatIsoToRingEquiv.isField hfield
 
 end FieldStalks
@@ -247,7 +249,7 @@ If every functor `- ⊗_{𝒪_Z} ℱ` is exact then it is its own total left der
 derived tensor product is computed degreewise and the vanishing degrees of `E ⊗^{L} ℱ` are those
 of `E`, uniformly in `ℱ`. Tensoring with the unit is the identity functor, which gives the
 converse. -/
-private theorem hasTorAmplitudeIn_iff_isZero_homology (Z : RingedSpace.{u, u})
+private theorem hasTorAmplitudeIn_iff_isZero_homology (Z : AlgebraicGeometry.RingedSpace.{u, u})
     [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
     (D : RingedSpace.CertifiedDerivedSheafTensoring.{d, u} Z)
     (hex : ∀ F : OXMod.{u, u} Z, PreservesFiniteLimits (D.tensor.flip.obj F) ∧
@@ -290,7 +292,7 @@ Every module is flat, so `- ⊗_{𝒪_Z} ℱ` is exact for every `ℱ`, and the 
 unit of the tensor product. The certificate is pinned by its underived tensor product; by
 `AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.hasFiniteTorDimension_congr` that is
 all the pinning finite Tor dimension admits. -/
-private theorem hasFiniteTorDimension_iff_isBounded (Z : RingedSpace.{u, u})
+private theorem hasFiniteTorDimension_iff_isBounded (Z : AlgebraicGeometry.RingedSpace.{u, u})
     [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
     (hZ : ∀ x : Z.carrier, IsField (Z.presheaf.stalk x))
     (D : RingedSpace.CertifiedDerivedSheafTensoring.{d, u} Z)
@@ -328,7 +330,7 @@ restriction, by `AlgebraicGeometry.hasFiniteTorDimension_iff_isBounded`. Quasi-c
 extracts a finite subcovering, over which the finitely many pairs of bounds have a minimum and a
 maximum, and a module whose restrictions to a covering vanish is zero. Conversely the covering by
 all the opens works, since restriction to an open subspace is exact. -/
-private theorem locallyHasFiniteTorDimension_iff_isBounded (Z : RingedSpace.{u, u})
+private theorem locallyHasFiniteTorDimension_iff_isBounded (Z : AlgebraicGeometry.RingedSpace.{u, u})
     [CompactSpace Z.carrier] [HasDerivedCategory.{d} (OXMod.{u, u} Z)]
     [∀ U : Opens Z.carrier, HasDerivedCategory.{d'} (OXMod.{u, u} (Z.restrict U.isOpenEmbedding))]
     (hZ : ∀ x : Z.carrier, IsField (Z.presheaf.stalk x))
@@ -386,13 +388,13 @@ end TorAmplitude
 Noetherian scheme, hence locally Noetherian, and quasi-compact over a quasi-compact base, hence
 quasi-compact. -/
 public theorem isNoetherian_of_finitePresentation_over_field (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFinitePresentation f] [QuasiCompact f] :
-    IsNoetherian X := by
-  let _ : LocallyOfFiniteType f := inferInstance
-  let _ : IsLocallyNoetherian (Spec (.of k)) := inferInstance
-  let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let _ : CompactSpace (Spec (.of k)) := inferInstance
-  let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.IsNoetherian X := by
+  let _ : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k)) := inferInstance
+  let _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let _ : CompactSpace (AlgebraicGeometry.Spec (.of k)) := inferInstance
+  let _ : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exact {}
 
 section Objective
@@ -417,25 +419,25 @@ By `AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_congr` the underi
 product determines the predicate. At the derived tensor product of Stacks 06YU this is
 `AlgebraicGeometry.isPerfectRelativeTo_canonical_iff_isBounded_and_isPseudoCoherent`. -/
 public theorem isPerfectRelativeTo_iff_isBounded_and_isPseudoCoherent (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFinitePresentation f] [QuasiCompact f]
-    (D : ∀ U : Opens (RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base).carrier,
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f]
+    (D : ∀ U : Opens (RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base).restrict
           U.isOpenEmbedding))
-    (hD : ∀ U : Opens (RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base).carrier,
+    (hD : ∀ U : Opens (RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base).carrier,
       (D U).tensor = Stacks.SheafOfModules.Tensor.sheafTensor
-        ((RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base).restrict
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base).restrict
           U.isOpenEmbedding).sheaf)
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsPerfectRelativeTo D E ↔
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E) ↔
       (DerivedCategoryB.IsBounded E ∧ RingedSpace.IsPseudoCoherent E) := by
-  let _ : CompactSpace (Spec (.of k)) := inferInstance
-  let _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  let _ : CompactSpace (AlgebraicGeometry.Spec (.of k)) := inferInstance
+  let _ : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   let _ : CompactSpace
-      (RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base).carrier :=
+      (RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base).carrier :=
     inferInstanceAs (CompactSpace X)
   have key : RingedSpace.LocallyHasFiniteTorDimension
-      (RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base) D
+      (RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base) D
       ((Scheme.Hom.derivedScalarRestriction f).obj E) ↔ DerivedCategoryB.IsBounded E :=
     (locallyHasFiniteTorDimension_iff_isBounded _ (isField_stalk_inverseImage k f) D hD _).trans
       (isBounded_mapDerivedCategory_iff (Scheme.Hom.scalarRestriction f)
@@ -458,16 +460,16 @@ object,
 `AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent`, and on the right it is Stacks
 01BW, `isQuasicoherent_of_isCoherent`, applied degreewise. -/
 @[stacks 0DI1 "bounded pseudo-coherent objects are the bounded coherent ones"]
-public theorem isBounded_and_isPseudoCoherent_iff_boundedCoherent (X : Scheme.{u})
-    [IsNoetherian X] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+public theorem isBounded_and_isPseudoCoherent_iff_boundedCoherent (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
     (DerivedCategoryB.IsBounded E ∧ RingedSpace.IsPseudoCoherent E) ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent) E := by
+        (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) E := by
   have main : ∀ hqc : ∀ i : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent,
       (DerivedCategoryB.IsBounded E ∧ RingedSpace.IsPseudoCoherent E) ↔
         DerivedCategoryB.derivedCategoryBBounded
-          (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent) E := by
+          (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) E := by
     intro hqc
     let E' : (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory := ⟨E, hqc⟩
@@ -482,7 +484,7 @@ public theorem isBounded_and_isPseudoCoherent_iff_boundedCoherent (X : Scheme.{u
     exact (main (isQuasicoherentDerived_of_isPseudoCoherent X E hpc)).1 ⟨hb, hpc⟩
   · rintro ⟨hb, hcoh⟩
     refine (main fun i => ?_).2 ⟨hb, hcoh⟩
-    have hci : SheafOfModules.IsCoherent
+    have hci : Root.SheafOfModules.IsCoherent
         ((DerivedCategory.homologyFunctor X.Modules i).obj E) := hcoh i
     exact isQuasicoherent_of_isCoherent _
 
@@ -501,11 +503,11 @@ canonical family, whose underived operation *is* `- ⊗_{f⁻¹𝒪_{Spec k}} -`
   "first equivalence: at the 06YU derived tensor product, relative perfectness over a field is
   boundedness and pseudo-coherence"]
 public theorem isPerfectRelativeTo_canonical_iff_isBounded_and_isPseudoCoherent (k : Type u)
-    [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFinitePresentation f]
-    [QuasiCompact f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsPerfectRelativeTo
+    [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.QuasiCompact f] (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base)) E ↔
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base)) E) ↔
       (DerivedCategoryB.IsBounded E ∧ RingedSpace.IsPseudoCoherent E) :=
   isPerfectRelativeTo_iff_isBounded_and_isPseudoCoherent k f _ (fun _ => rfl) E
 
@@ -521,14 +523,14 @@ composite of
 Noetherian by `AlgebraicGeometry.isNoetherian_of_finitePresentation_over_field`. -/
 @[stacks 0DI1 "the `Spec k`-perfect objects are exactly `D^b_Coh(𝒪_X)`"]
 public theorem isPerfectRelativeTo_canonical_iff_boundedCoherent (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFinitePresentation f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (.of k)).toRingedSpace f.base)) E ↔
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (.of k)).toRingedSpace f.base)) E) ↔
       DerivedCategoryB.derivedCategoryBBounded
-        (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent) E :=
-  have : IsNoetherian X := isNoetherian_of_finitePresentation_over_field k f
+        (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) E :=
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_finitePresentation_over_field k f
   (isPerfectRelativeTo_canonical_iff_isBounded_and_isPseudoCoherent k f E).trans
     (isBounded_and_isPseudoCoherent_iff_boundedCoherent X E)
 
@@ -549,7 +551,7 @@ private theorem projectiveDimension_ne_top_of_isPerfectModule {R : Type u} [Comm
   obtain ⟨d, F, hF, hzero⟩ :=
     (StacksDraft.Perfect.isPerfectModule_iff_exists_finite_projective_resolution M).mp hM
   rw [projectiveDimension_ne_top_iff]
-  let G : ObjectProperty.LeftResolution
+  let G : CategoryTheory.ObjectProperty.LeftResolution
       (fun N : ModuleCat.{u} R => Projective N ∧ Module.Finite R N)
       (ModuleCat.of R M) :=
     { complex := F.complex
@@ -600,3 +602,4 @@ end Singular
 end AlgebraicGeometry
 
 end
+end Stacks

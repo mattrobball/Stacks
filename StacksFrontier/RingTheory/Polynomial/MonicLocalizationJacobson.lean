@@ -41,9 +41,11 @@ ideal theorem gives a prime `q < Q' ≤ M` with `y a ∉ Q'`. Such a `Q'` misses
 
 @[expose] public noncomputable section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {C : Type*} [CommRing C] [IsNoetherianRing C]
 
@@ -52,27 +54,27 @@ variable {C : Type*} [CommRing C] [IsNoetherianRing C]
 one by Krull's principal ideal theorem. -/
 @[ega "0 16.3.2" "special case"]
 theorem not_lt_lt_of_mem_minimalPrimes_sup_span_singleton {q J P : Ideal C} [q.IsPrime]
-    [J.IsPrime] {x : C} (hP : P ∈ (q ⊔ span {x}).minimalPrimes) (hqJ : q < J) (hJP : J < P) :
+    [J.IsPrime] {x : C} (hP : P ∈ (q ⊔ _root_.Ideal.span {x}).minimalPrimes) (hqJ : q < J) (hJP : J < P) :
     False := by
   have : P.IsPrime := hP.1.1
-  let π := Quotient.mk q
-  have hker : RingHom.ker π = q := mk_ker
+  let π := _root_.Ideal.Quotient.mk q
+  have hker : RingHom.ker π = q := _root_.Ideal.mk_ker
   have hprime : ∀ I : Ideal C, I.IsPrime → q ≤ I → (I.map π).IsPrime := fun I hI hqI =>
-    map_isPrime_of_surjective Quotient.mk_surjective (hker.le.trans hqI)
+    _root_.Ideal.map_isPrime_of_surjective _root_.Ideal.Quotient.mk_surjective (hker.le.trans hqI)
   have hstrict : ∀ I I' : Ideal C, q ≤ I → I < I' → I.map π < I'.map π := fun I I' hqI hII' =>
-    (map_mono hII'.le).lt_of_ne fun h => hII'.ne <| by
-      rw [← comap_map_mk hqI, h, comap_map_mk (hqI.trans hII'.le)]
+    (_root_.Ideal.map_mono hII'.le).lt_of_ne fun h => hII'.ne <| by
+      rw [← _root_.Ideal.comap_map_mk hqI, h, _root_.Ideal.comap_map_mk (hqI.trans hII'.le)]
   have := hprime q inferInstance le_rfl
   have := hprime J inferInstance hqJ.le
   have := hprime P inferInstance (hqJ.le.trans hJP.le)
-  have h1 := height_add_one_le_of_lt_of_isPrime (hstrict q J le_rfl hqJ)
-  have h2 := height_add_one_le_of_lt_of_isPrime (hstrict J P hqJ.le hJP)
+  have h1 := _root_.Ideal.height_add_one_le_of_lt_of_isPrime (hstrict q J le_rfl hqJ)
+  have h2 := _root_.Ideal.height_add_one_le_of_lt_of_isPrime (hstrict J P hqJ.le hJP)
   have h4 : (2 : ℕ∞) ≤ (P.map π).height := by
     calc (2 : ℕ∞) = 0 + 1 + 1 := by norm_num
       _ ≤ (q.map π).height + 1 + 1 := by gcongr; exact zero_le
       _ ≤ (J.map π).height + 1 := by gcongr
       _ ≤ _ := h2
-  exact absurd (h4.trans (map_height_le_one_of_mem_minimalPrimes hP)) (by norm_num)
+  exact absurd (h4.trans (_root_.Ideal.map_height_le_one_of_mem_minimalPrimes hP)) (by norm_num)
 
 /-- In a Noetherian ring, given primes `q < m < M` and `z ∉ q`, there is a prime `Q` with
 `q < Q ≤ M` and `z ∉ Q`. If not, every minimal prime of `q + (z)` would lie in no chain of
@@ -83,14 +85,14 @@ theorem exists_isPrime_lt_le_notMem_of_lt_lt {q m M : Ideal C} [q.IsPrime] [m.Is
     ∃ Q : Ideal C, Q.IsPrime ∧ q < Q ∧ Q ≤ M ∧ z ∉ Q := by
   by_contra! H
   have hzm : z ∈ m := H m inferInstance hqm hmM.le
-  set F := (q ⊔ span {z}).minimalPrimes
-  have hFfin : F.Finite := finite_minimalPrimes_of_isNoetherianRing C _
-  have hsup : ∀ {J : Ideal C} {x : C}, q ≤ J → x ∈ J → q ⊔ span {x} ≤ J := fun hq hx =>
-    sup_le hq (span_le.mpr (by simpa using hx))
+  set F := (q ⊔ _root_.Ideal.span {z}).minimalPrimes
+  have hFfin : F.Finite := _root_.Ideal.finite_minimalPrimes_of_isNoetherianRing C _
+  have hsup : ∀ {J : Ideal C} {x : C}, q ≤ J → x ∈ J → q ⊔ _root_.Ideal.span {x} ≤ J := fun hq hx =>
+    sup_le hq (_root_.Ideal.span_le.mpr (by simpa using hx))
   -- a minimal prime of `q + (x)` contains `x`, and lies strictly above `q` if `x ∉ q`
-  have hmin : ∀ {x : C} {P : Ideal C}, x ∉ q → P ∈ (q ⊔ span {x}).minimalPrimes →
+  have hmin : ∀ {x : C} {P : Ideal C}, x ∉ q → P ∈ (q ⊔ _root_.Ideal.span {x}).minimalPrimes →
       x ∈ P ∧ q < P := fun hx hP => by
-    have hxP := hP.1.2 (mem_sup_right (mem_span_singleton_self _))
+    have hxP := hP.1.2 (_root_.Ideal.mem_sup_right (_root_.Ideal.mem_span_singleton_self _))
     exact ⟨hxP, (le_sup_left.trans hP.1.2).lt_of_ne fun h => hx (h ▸ hxP)⟩
   -- `M` is not contained in any minimal prime of `q + (z)`.
   have hMF : ¬ ∃ P ∈ hFfin.toFinset, M ≤ P := by
@@ -101,17 +103,17 @@ theorem exists_isPrime_lt_le_notMem_of_lt_lt {q m M : Ideal C} [q.IsPrime] [m.Is
   obtain ⟨w, hwM, hwF⟩ : ∃ w ∈ M, ∀ P ∈ F, w ∉ P := by
     have key : ((M : Set C) ⊆ ⋃ i ∈ (↑hFfin.toFinset : Set (Ideal C)), id i) ↔
         ∃ i ∈ hFfin.toFinset, M ≤ id i :=
-      subset_union_prime ⊤ ⊤ fun P hP _ _ => by
+      _root_.Ideal.subset_union_prime ⊤ ⊤ fun P hP _ _ => by
         rw [Set.Finite.mem_toFinset] at hP
         exact hP.1.1
     obtain ⟨w, hwM, hw⟩ := Set.not_subset.mp (mt key.mp hMF)
     exact ⟨w, hwM, fun P hP hwP => hw (Set.mem_biUnion (x := P) (by simpa using hP) hwP)⟩
-  obtain ⟨P₀, hP₀, -⟩ := exists_minimalPrimes_le (hsup hqm.le hzm)
-  have hwq : w ∉ q := fun h => hwF P₀ hP₀ (hP₀.1.2 (le_sup_left (b := span {z}) h))
-  obtain ⟨Q, hQ, hQM⟩ := exists_minimalPrimes_le (hsup (hqm.le.trans hmM.le) hwM)
+  obtain ⟨P₀, hP₀, -⟩ := _root_.Ideal.exists_minimalPrimes_le (hsup hqm.le hzm)
+  have hwq : w ∉ q := fun h => hwF P₀ hP₀ (hP₀.1.2 (le_sup_left (b := _root_.Ideal.span {z}) h))
+  obtain ⟨Q, hQ, hQM⟩ := _root_.Ideal.exists_minimalPrimes_le (hsup (hqm.le.trans hmM.le) hwM)
   obtain ⟨hwQ, hqQ⟩ := hmin hwq hQ
   have : Q.IsPrime := hQ.1.1
-  obtain ⟨P, hPF, hPQ⟩ := exists_minimalPrimes_le (J := Q) (hsup hqQ.le (H Q inferInstance hqQ hQM))
+  obtain ⟨P, hPF, hPQ⟩ := _root_.Ideal.exists_minimalPrimes_le (J := Q) (hsup hqQ.le (H Q inferInstance hqQ hQM))
   have : P.IsPrime := hPF.1.1
   rcases hPQ.lt_or_eq with hlt | heq
   · exact not_lt_lt_of_mem_minimalPrimes_sup_span_singleton hQ (hmin hz hPF).2 hlt
@@ -121,7 +123,7 @@ end Ideal
 
 section Localization
 
-open Ideal
+open Ideal _root_.Ideal
 
 variable {C : Type*} [CommRing C] [IsNoetherianRing C] {A : Type*} [CommRing A] [Algebra C A]
 
@@ -299,3 +301,4 @@ instance isJacobsonRing_monicLocalization (R : Type*) [CommRing R] [IsNoetherian
   isJacobsonRing_of_isLocalization_monicSubmonoid R _
 
 end Polynomial
+end Stacks

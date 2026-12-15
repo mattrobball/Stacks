@@ -40,13 +40,15 @@ proved is accessible. The declarations below are the base-category-free form of
 * [Stacks Project, Tag 09D2](https://stacks.math.columbia.edu/tag/09D2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u u₀
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₀} [SmallCategory C] {R : Cᵒᵖ ⥤ RingCat.{max u₀ u}}
 
@@ -55,7 +57,7 @@ either zero or isomorphic to the standard cover `PresheafOfModules.stdCover'` of
 modules. The zero object is included so that the property contains zero, which is what
 [Stacks, Tag 05T7] asks for. -/
 def IsStdCover : ObjectProperty (PresheafOfModules.{max u₀ u} R) :=
-  fun N => IsZero N ∨ ∃ N' : PresheafOfModules.{max u₀ u} R, Nonempty (N ≅ N'.stdCover')
+  fun N => IsZero N ∨ ∃ N' : PresheafOfModules.{max u₀ u} R, Nonempty (N ≅ (stdCover' N'))
 
 /-- The object property `PresheafOfModules.IsStdCover` contains a zero object. -/
 instance : (IsStdCover (R := R)).ContainsZero := by
@@ -66,7 +68,7 @@ instance : (IsStdCover (R := R)).ContainsZero := by
 `PresheafOfModules.IsStdCover`, namely of its own standard cover. -/
 theorem exists_isStdCover_epi (N : PresheafOfModules.{max u₀ u} R) :
     ∃ (N' : PresheafOfModules.{max u₀ u} R) (_ : IsStdCover N') (p : N' ⟶ N), Epi p :=
-  ⟨N.stdCover', Or.inr ⟨N, ⟨Iso.refl _⟩⟩, N.fromStdCover', inferInstance⟩
+  ⟨(stdCover' N), Or.inr ⟨N, ⟨Iso.refl _⟩⟩, (fromStdCover' N), inferInstance⟩
 
 /-- **A resolution of a presheaf of modules by standard covers**, [Stacks, Tag 05T7] for the
 object property `PresheafOfModules.IsStdCover`: every presheaf of modules `M` receives a
@@ -99,3 +101,4 @@ theorem exists_isStdCover_resolution_of_isLE (a : ℤ)
 end PresheafOfModules
 
 end
+end Stacks

@@ -54,15 +54,17 @@ cutdown of Stacks 03ZZ, whose inclusion is an equivalence by
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 04WN.**  In Situation 0D25, the functor `p : Picardstack_{X/B} ⟶ (Sch/S)_fppf` of
 Section 0372, sending `(U, b, L)` to `U`, is a stack in groupoids over the big fppf site of `S`:
@@ -80,11 +82,12 @@ unregistered step of this proof, entering through
 built from the coherence data of 03LU, is a stack in groupoids: all three conditions of Stacks \
 02ZI, for p itself (stronger than the cutdown of 03ZZ, which follows)"]
 theorem picardBasedCategory_isStackInGroupoids (s : PicardSituation B S hS) :
-    Functor.IsStackInGroupoids.{w} (picardBasedCategory (modulePushforwardCoherence B S hS) s).p
+    CategoryTheory.Functor.IsStackInGroupoids.{w} (picardBasedCategory (modulePushforwardCoherence B S hS) s).p
       (BigFppfOver.topology B S hS) :=
-  Functor.IsStack.isStackInGroupoids (picardBasedCategory_isStack s)
+  CategoryTheory.Functor.IsStack.isStackInGroupoids (picardBasedCategory_isStack s)
     (picardBasedCategory_isFiberedInGroupoids (modulePushforwardCoherence B S hS) s)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

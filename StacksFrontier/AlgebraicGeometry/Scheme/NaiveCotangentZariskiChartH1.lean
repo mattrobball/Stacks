@@ -72,7 +72,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {W : Y.Opens} {Z : X.Opens} (hZW : Z �
 
 /-- `f⁻¹𝒪_Y`, restricted to the Zariski site of `X` localized at `Z`. -/
 abbrev baseRestrict : (Over Z)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (Over.forget Z).op ⋙ (Scheme.Hom.zariskiInverseImageStructureSheaf f).obj
+  (Over.forget Z).op ⋙ (AlgebraicGeometry.Scheme.Hom.zariskiInverseImageStructureSheaf f).obj
 
 /-- `𝒪_X`, restricted to the Zariski site of `X` localized at `Z`. -/
 abbrev structureRestrict : (Over Z)ᵒᵖ ⥤ CommRingCat.{u} :=
@@ -81,15 +81,15 @@ abbrev structureRestrict : (Over Z)ᵒᵖ ⥤ CommRingCat.{u} :=
 /-- The structure map `f^♯ : f⁻¹𝒪_Y ⟶ 𝒪_X`, restricted to the localized site. -/
 abbrev sharpRestrict : baseRestrict f (Z := Z) ⟶ structureRestrict (Z := Z) :=
   Functor.whiskerLeft (Over.forget Z).op
-    (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom).hom
+    (AlgebraicGeometry.RingedToposHom.fSharpInverseImage (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f)).hom
 
 /-- `A = Γ(X, Z)` as an algebra over `R = Γ(Y, W)` through `f`. -/
 abbrev chartAlgebra : Algebra Γ(Y, W) Γ(X, Z) := (f.appLE W Z hZW).hom.toAlgebra
 
 /-- The ring maps `R ⟶ (f⁻¹𝒪_Y)(U)` for `U ⊆ Z`. -/
 abbrev baseMap (U : Over Z) : Γ(Y, W) →+* ToType ((baseRestrict f).obj (op U)) :=
-  ((Scheme.Hom.zariskiInverseImageStructureSheaf f).obj.map U.hom.op).hom.comp
-    (Scheme.Hom.inverseImageSections f hZW).hom
+  ((AlgebraicGeometry.Scheme.Hom.zariskiInverseImageStructureSheaf f).obj.map U.hom.op).hom.comp
+    (AlgebraicGeometry.Scheme.Hom.inverseImageSections f hZW).hom
 
 /-- The restriction maps `A ⟶ 𝒪_X(U)` for `U ⊆ Z`. -/
 abbrev structureMap (U : Over Z) : Γ(X, Z) →+* ToType ((structureRestrict (Z := Z)).obj (op U)) :=
@@ -105,7 +105,7 @@ private theorem map_map_over_hom {F : (Opens X)ᵒᵖ ⥤ CommRingCat.{u}} {U V 
 /-- The maps `baseMap` are compatible with the restriction maps of `f⁻¹𝒪_Y` along `V ⟶ U`. -/
 theorem baseMap_restrict {U V : Over Z} (g : V ⟶ U) (r : Γ(Y, W)) :
     (baseRestrict f).map g.op (baseMap f hZW U r) = baseMap f hZW V r :=
-  map_map_over_hom (F := (Scheme.Hom.zariskiInverseImageStructureSheaf f).obj) g _
+  map_map_over_hom (F := (AlgebraicGeometry.Scheme.Hom.zariskiInverseImageStructureSheaf f).obj) g _
 
 /-- The maps `structureMap` are compatible with the restriction maps of `𝒪_X` along `V ⟶ U`. -/
 theorem structureMap_restrict {U V : Over Z} (g : V ⟶ U) (a : Γ(X, Z)) :
@@ -118,9 +118,9 @@ theorem chartSquare (U : Over Z) (r : Γ(Y, W)) :
     structureMap U (@algebraMap _ _ _ _ (chartAlgebra f hZW) r) =
       (sharpRestrict f).app (op U) (baseMap f hZW U r) := by
   refine (congrArg (fun t => X.sheaf.obj.map U.hom.op t)
-    (ConcreteCategory.congr_hom (Scheme.Hom.inverseImageSections_comp f hZW) r).symm).trans ?_
+    (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Hom.inverseImageSections_comp f hZW) r).symm).trans ?_
   exact (NatTrans.naturality_apply
-    (RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom).hom U.hom.op _).symm
+    (AlgebraicGeometry.RingedToposHom.fSharpInverseImage (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f)).hom U.hom.op _).symm
 
 
 /-! ### The canonical sections of the two inverse images -/
@@ -129,29 +129,29 @@ theorem chartSquare (U : Over Z) (r : Γ(Y, W)) :
 topoi of `f` is the unit of the inverse image of sheaves on spaces**, under the identification
 `AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso` of the two inverse images of `𝒪_Y`. -/
 theorem inverseImageUnit_comp_inverseImageSheafIso :
-    Scheme.Hom.inverseImageUnit f ≫
-        (Scheme.Hom.zariskiRestriction f).map (Scheme.Hom.inverseImageSheafIso f).hom =
+    AlgebraicGeometry.Scheme.Hom.inverseImageUnit f ≫
+        (AlgebraicGeometry.Scheme.Hom.zariskiRestriction f).map (AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f).hom =
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base).unit.app Y.sheaf := by
   have h1 := Adjunction.unit_leftAdjointUniq_hom_app
-    (commRingImageAdjunction f.zariskiRingedToposHom.toToposHom)
-    (Scheme.Hom.inverseImageSheafAdjunction f) Y.sheaf
-  have h2 : (Scheme.Hom.inverseImageSheafAdjunction f).unit.app Y.sheaf =
+    (commRingImageAdjunction (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom)
+    (AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction f) Y.sheaf
+  have h2 : (AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction f).unit.app Y.sheaf =
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base).unit.app Y.sheaf ≫
-        (Scheme.Hom.zariskiPushforwardCommRingIso f).inv.app _ := by
+        (AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso f).inv.app _ := by
     have e := Adjunction.homEquiv_ofNatIsoRight_apply
       (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base)
-      (Scheme.Hom.zariskiPushforwardCommRingIso f).symm
+      (AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso f).symm
       (𝟙 ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj Y.sheaf))
-    exact ((Scheme.Hom.inverseImageSheafAdjunction f).homEquiv_id Y.sheaf).symm.trans
-      (e.trans (congrArg (· ≫ (Scheme.Hom.zariskiPushforwardCommRingIso f).inv.app _)
+    exact ((AlgebraicGeometry.Scheme.Hom.inverseImageSheafAdjunction f).homEquiv_id Y.sheaf).symm.trans
+      (e.trans (congrArg (· ≫ (AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso f).inv.app _)
         ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base).homEquiv_id
           Y.sheaf)))
   have h3 := restrictionCommRingIso_naturality (Opens.grothendieckTopology ↥Y)
-    (Opens.grothendieckTopology ↥X) (Opens.map f.base) (Scheme.Hom.inverseImageSheafIso f).hom
+    (Opens.grothendieckTopology ↥X) (Opens.map f.base) (AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f).hom
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun k =>
-    (commRingImageAdjunction f.zariskiRingedToposHom.toToposHom).unit.app
-      Y.zariskiRingedTopos.O ≫ k) h3.symm).trans ?_
+    (commRingImageAdjunction (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom f).toToposHom).unit.app
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos Y).O ≫ k) h3.symm).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (fun k => k ≫ (restrictionCommRingIso (Opens.grothendieckTopology ↥Y)
     (Opens.grothendieckTopology ↥X) (Opens.map f.base)
@@ -163,7 +163,7 @@ theorem inverseImageUnit_comp_inverseImageSheafIso :
     h2).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   exact (congrArg (fun k => _ ≫ k)
-    ((Scheme.Hom.zariskiPushforwardCommRingIso f).app _).inv_hom_id).trans (Category.comp_id _)
+    ((AlgebraicGeometry.Scheme.Hom.zariskiPushforwardCommRingIso f).app _).inv_hom_id).trans (Category.comp_id _)
 
 
 /-- **On sections, the identification of the two inverse images carries the canonical section
@@ -171,18 +171,18 @@ of `f⁻¹𝒪_Y` attached to `r ∈ Γ(Y, W)` to the canonical section of the i
 spaces**, `Stacks.NaiveCotangentAffineComparison.baseSectionHom`. -/
 theorem inverseImageSheafIso_inverseImageSections {U : X.Opens} (e : U ≤ f ⁻¹ᵁ W)
     (r : Γ(Y, W)) :
-    (Scheme.Hom.inverseImageSheafIso f).hom.hom.app (op U)
-        ((Scheme.Hom.inverseImageSections f e) r) =
+    (AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f).hom.hom.app (op U)
+        ((AlgebraicGeometry.Scheme.Hom.inverseImageSections f e) r) =
       NaiveCotangentAffineComparison.baseSectionHom f e r := by
   have key := congrArg (fun k => (k.hom.app (op W)).hom r)
     (inverseImageUnit_comp_inverseImageSheafIso f)
-  change (Scheme.Hom.inverseImageSheafIso f).hom.hom.app (op U)
-      ((Scheme.Hom.zariskiInverseImageStructureSheaf f).obj.map (homOfLE e).op
-        ((Scheme.Hom.inverseImageUnit f).hom.app (op W) r)) =
+  change (AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f).hom.hom.app (op U)
+      ((AlgebraicGeometry.Scheme.Hom.zariskiInverseImageStructureSheaf f).obj.map (homOfLE e).op
+        ((AlgebraicGeometry.Scheme.Hom.inverseImageUnit f).hom.app (op W) r)) =
     ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj Y.sheaf).obj.map (homOfLE e).op
       (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} f.base).unit.app
         Y.sheaf).hom.app (op W) r)
-  refine (NatTrans.naturality_apply (Scheme.Hom.inverseImageSheafIso f).hom.hom
+  refine (NatTrans.naturality_apply (AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f).hom.hom
     (homOfLE e).op _).trans ?_
   exact congrArg (fun t => ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj Y.sheaf).obj.map
     (homOfLE e).op t) key
@@ -238,7 +238,7 @@ theorem structureGerm_eq (U : Over Z) (y : (point hx).fiber.obj U) (a : Γ(X, Z)
 def structureStalkIso :
     ((point hx).presheafFiber (A := CommRingCat.{u})).obj (structureRestrict (Z := Z)) ≅
       X.presheaf.stalk x :=
-  (Point.presheafFiberOverIso (Opens.pointGrothendieckTopology x) ⟨⟨hx⟩⟩ CommRingCat.{u}).app
+  (CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso (Opens.pointGrothendieckTopology x) ⟨⟨hx⟩⟩ CommRingCat.{u}).app
       X.sheaf.obj ≪≫ Opens.pointFiberStalkIso x X.presheaf
 
 /-- The comparison of the fibre at `point hx` with the stalk at `x` carries the canonical map out
@@ -246,11 +246,11 @@ of the sections over `Z` to the germ map. -/
 private theorem pointFiberStalkIso_presheafFiberOverIso_toPresheafFiber
     (F : TopCat.Presheaf CommRingCat.{u} X) (s : F.obj (op Z)) :
     (Opens.pointFiberStalkIso x F).hom
-      ((Point.presheafFiberOverIso (Opens.pointGrothendieckTopology x) ⟨⟨hx⟩⟩
+      ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso (Opens.pointGrothendieckTopology x) ⟨⟨hx⟩⟩
         CommRingCat.{u}).hom.app F
         ((point hx).toPresheafFiber (Over.mk (𝟙 Z)) (pointTop hx) ((Over.forget Z).op ⋙ F)
           (F.map (𝟙 Z).op s))) = F.germ Z x hx s := by
-  have h1 := ConcreteCategory.congr_hom (Point.toPresheafFiber_presheafFiberOverIso_hom
+  have h1 := ConcreteCategory.congr_hom (CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_presheafFiberOverIso_hom
     (Opens.pointGrothendieckTopology x) ⟨⟨hx⟩⟩ CommRingCat.{u} F (Over.mk (𝟙 Z))
     (pointTop hx)) (F.map (𝟙 Z).op s)
   have h2 := ConcreteCategory.congr_hom (Opens.toPresheafFiber_pointFiberStalkHom x F Z
@@ -283,11 +283,11 @@ inverse image on spaces. -/
 def baseStalkIso :
     ((point hx).presheafFiber (A := CommRingCat.{u})).obj (baseRestrict f) ≅
       ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj Y.sheaf).presheaf.stalk x :=
-  (Point.presheafFiberOverIso (Opens.pointGrothendieckTopology x) ⟨⟨hx⟩⟩ CommRingCat.{u}).app
-      (Scheme.Hom.zariskiInverseImageStructureSheaf f).obj ≪≫
-    Opens.pointFiberStalkIso x (Scheme.Hom.zariskiInverseImageStructureSheaf f).obj ≪≫
+  (CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso (Opens.pointGrothendieckTopology x) ⟨⟨hx⟩⟩ CommRingCat.{u}).app
+      (AlgebraicGeometry.Scheme.Hom.zariskiInverseImageStructureSheaf f).obj ≪≫
+    Opens.pointFiberStalkIso x (AlgebraicGeometry.Scheme.Hom.zariskiInverseImageStructureSheaf f).obj ≪≫
     (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).mapIso
-      ((sheafToPresheaf _ _).mapIso (Scheme.Hom.inverseImageSheafIso f))
+      ((sheafToPresheaf _ _).mapIso (AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f))
 
 /-- `baseStalkIso f hx` carries `baseGerm f hZW hx r` to the image of the germ of `r` at `f x`
 under the inverse of `SheafifyStalk.stalkInverseImageStructureSheafIso f x`. -/
@@ -296,10 +296,10 @@ theorem baseStalkIso_baseGerm (r : Γ(Y, W)) :
       (SheafifyStalk.stalkInverseImageStructureSheafIso f x).inv
         (Y.presheaf.germ W (f x) (hZW hx) r) := by
   refine (congrArg ((TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).mapIso
-    ((sheafToPresheaf _ _).mapIso (Scheme.Hom.inverseImageSheafIso f))).hom
+    ((sheafToPresheaf _ _).mapIso (AlgebraicGeometry.Scheme.Hom.inverseImageSheafIso f))).hom
     (pointFiberStalkIso_presheafFiberOverIso_toPresheafFiber hx
-      (Scheme.Hom.zariskiInverseImageStructureSheaf f).obj
-      (Scheme.Hom.inverseImageSections f hZW r))).trans ?_
+      (AlgebraicGeometry.Scheme.Hom.zariskiInverseImageStructureSheaf f).obj
+      (AlgebraicGeometry.Scheme.Hom.inverseImageSections f hZW r))).trans ?_
   refine (TopCat.Presheaf.stalkFunctor_map_germ_apply Z x hx _ _).trans ?_
   refine Eq.trans ?_ (NaiveCotangentAffineIso.germ_baseSectionHom f hZW hx (hZW hx) r)
   exact congrArg _ (inverseImageSheafIso_inverseImageSections f hZW r)

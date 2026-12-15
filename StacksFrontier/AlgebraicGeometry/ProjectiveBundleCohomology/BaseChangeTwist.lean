@@ -109,7 +109,7 @@ end BaseChange
 
 section Congr
 
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 variable {R R' : Type u} {σ τ : Type u} [CommRing R] [CommRing R'] [SetLike σ R]
   [AddSubgroupClass σ R] [SetLike τ R'] [AddSubgroupClass τ R'] {𝒜 : ℕ → σ} {ℬ : ℕ → τ}
@@ -120,7 +120,7 @@ public theorem fibreMap_congr_hom {ψ ψ' : 𝒜 →+*ᵍ ℬ} (hψ : Homogeneou
       (HomogeneousIdeal.irrelevant 𝒜).map ψ)
     (hψ' : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map ψ')
     (e : ψ = ψ') {n : ℤ} (Y : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (s : (twistingSheaf 𝒜 n).val.obj (op Y)) (y : ProjectiveSpectrum ℬ)
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op Y)) (y : ProjectiveSpectrum ℬ)
     (hy : ProjectiveSpectrum.comapFun ψ hψ y ∈ Y) (hy' : ProjectiveSpectrum.comapFun ψ' hψ' y ∈ Y) :
     Stacks.ProjTwistComparison.fibreMap ψ hψ y (s.val ⟨_, hy⟩) =
       Stacks.ProjTwistComparison.fibreMap ψ' hψ' y (s.val ⟨_, hy'⟩) := by
@@ -133,7 +133,7 @@ section Theta
 
 
 open Stacks.AlgebraicGeometry.RelativeProj Stacks.AlgebraicGeometry.RelativeProjTwists
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.TwistExistence
 
 variable {X X' : Scheme.{u}} (g : X' ⟶ X) (E : X.Modules) [E.IsQuasicoherent]
@@ -155,9 +155,9 @@ public abbrev chartBC (U : X.Opens) (hU : IsAffineOpen U) (W : X'.Opens) (hW : I
 fractions. -/
 public abbrev twistBC (U : X.Opens) (hU : IsAffineOpen U) (W : X'.Opens) (hW : IsAffineOpen W)
     (h : W ≤ g ⁻¹ᵁ U) (n : ℤ) :
-    twistingSheaf ((schemeSheafGradedAlgebra E hqc).grading U) n ⟶
+    ProjectiveSpectrum.Proj.twistingSheaf ((schemeSheafGradedAlgebra E hqc).grading U) n ⟶
       (Scheme.Modules.pushforward (chartBC g E hqc E' hqc' hE U hU W hW h)).obj
-        (twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n) :=
   Stacks.ProjTwistComparison.pushforwardTwistMap (bundleChartRingHom g E hqc E' hqc' hE U W hW h)
     (irrelevant_le_bundleChartRingHom g E hqc E' hqc' hE U hU W hW h) n
 
@@ -169,7 +169,7 @@ public def thetaChart (U : X.Opens) (hU : IsAffineOpen U) (W : X'.Opens) (hW : I
     D.algebra.piece n ⟶ (Scheme.Modules.pushforward (bundleBaseChange g E hqc E' hqc' hE)).obj
       ((Scheme.Modules.pushforward
         ((relativeProj (schemeSheafGradedAlgebra E' hqc')).chart W hW)).obj
-        (twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n)) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n)) :=
   chartPush D U hU n ≫
     (Scheme.Modules.pushforward ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)).map
       (twistBC g E hqc E' hqc' hE U hU W hW h n) ≫
@@ -191,7 +191,7 @@ public def thetaLoc (U : X.Opens) (hU : IsAffineOpen U) (W : X'.Opens) (hW : IsA
   ((chartLoc D' W hW n).app _ inf_le_right).symm
     ((ChartTransNonNested.pushforwardVal
         ((relativeProj (schemeSheafGradedAlgebra E' hqc')).chart W hW)
-        (twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n)).map
+        (ProjectiveSpectrum.Proj.twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n)).map
       (homOfLE inf_le_left).op ((thetaChart g E hqc E' hqc' hE D U hU W hW h n).val.app (op V) x))
 
 /-- The local value is characterized by its image under the chart identification of `D'`. -/
@@ -202,7 +202,7 @@ public theorem chartPush_thetaLoc (U : X.Opens) (hU : IsAffineOpen U) (W : X'.Op
     (chartPush D' W hW n).val.app (op _) (thetaLoc g E hqc E' hqc' hE D D' U hU W hW h n V x) =
       (ChartTransNonNested.pushforwardVal
         ((relativeProj (schemeSheafGradedAlgebra E' hqc')).chart W hW)
-        (twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n)).map
+        (ProjectiveSpectrum.Proj.twistingSheaf ((schemeSheafGradedAlgebra E' hqc').grading W) n)).map
       (homOfLE inf_le_left).op ((thetaChart g E hqc E' hqc' hE D U hU W hW h n).val.app (op V) x) :=
   (chartLoc_app D' W hW n _ inf_le_right _).symm.trans
     (LinearEquiv.apply_symm_apply ((chartLoc D' W hW n).app _ inf_le_right) _)
@@ -312,9 +312,9 @@ public abbrev thetaLocFam (i : OverIdx g U) :
 
 /-- The local values over the affine opens lying over `U` agree on overlaps. -/
 public theorem thetaLocFam_compat (k l : OverIdx g U) :
-    (D'.algebra.piece n).val.resLE inf_le_left (thetaLocFam g E hqc E' hqc' hE D D' U hU n V x k) =
-      (D'.algebra.piece n).val.resLE inf_le_right
-        (thetaLocFam g E hqc E' hqc' hE D D' U hU n V x l) := by
+    (PresheafOfModules.resLE (D'.algebra.piece n).val inf_le_left (thetaLocFam g E hqc E' hqc' hE D D' U hU n V x k)) =
+      (PresheafOfModules.resLE (D'.algebra.piece n).val inf_le_right
+        (thetaLocFam g E hqc E' hqc' hE D D' U hU n V x l)) := by
   let O := (bundleBaseChange g E hqc E' hqc' hE ⁻¹ᵁ V ⊓
       (relativeProj (schemeSheafGradedAlgebra E' hqc')).toBase ⁻¹ᵁ k.val.val) ⊓
       (bundleBaseChange g E hqc E' hqc' hE ⁻¹ᵁ V ⊓
@@ -336,17 +336,17 @@ public theorem thetaLocFam_compat (k l : OverIdx g U) :
         (relativeProj (schemeSheafGradedAlgebra E' hqc')).toBase ⁻¹ᵁ m.val.val.val ≤
         bundleBaseChange g E hqc E' hqc' hE ⁻¹ᵁ V ⊓
           (relativeProj (schemeSheafGradedAlgebra E' hqc')).toBase ⁻¹ᵁ j.val.val),
-        (D'.algebra.piece n).val.resLE hj (thetaLocFam g E hqc E' hqc' hE D D' U hU n V x j) =
-          (D'.algebra.piece n).val.resLE
+        (PresheafOfModules.resLE (D'.algebra.piece n).val hj (thetaLocFam g E hqc E' hqc' hE D D' U hU n V x j)) =
+          (PresheafOfModules.resLE (D'.algebra.piece n).val
             (inf_le_inf_right _ (inf_le_left.trans inf_le_left))
             (thetaLoc g E hqc E' hqc' hE D D' U hU m.val.val.val m.val.val.property m.val.property n
-                V x) := fun j hmj hj =>
-      ((D'.algebra.piece n).val.resLE_resLE (inf_le_inf_left _ fun _ hz => hmj hz) _ _).symm.trans
+                V x)) := fun j hmj hj =>
+      ((PresheafOfModules.resLE_resLE (D'.algebra.piece n).val (inf_le_inf_left _ fun _ hz => hmj hz) _ _)).symm.trans
         (congrArg _
             (thetaLoc_res g E hqc E' hqc' hE D D' hU hU le_rfl j.val.property m.val.val.property hmj
             j.property
           m.val.property n V x))
-    rw [(D'.algebra.piece n).val.resLE_resLE, (D'.algebra.piece n).val.resLE_resLE]
+    rw [(PresheafOfModules.resLE_resLE (D'.algebra.piece n).val), (PresheafOfModules.resLE_resLE (D'.algebra.piece n).val)]
     exact (key k (m.property.trans inf_le_left) _).trans (key l
         (m.property.trans inf_le_right) _).symm
 
@@ -372,7 +372,7 @@ public def thetaGlue :
 
 /-- The glued comparison restricts to the local values. -/
 public theorem resLE_thetaGlue (i : OverIdx g U) :
-    (D'.algebra.piece n).val.resLE inf_le_left (thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x) =
+    (PresheafOfModules.resLE (D'.algebra.piece n).val inf_le_left (thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x)) =
       thetaLocFam g E hqc E' hqc' hE D D' U hU n V x i :=
   (TopCat.Sheaf.existsUnique_gluing_of_isSheafPresheaf (D'.algebra.piece n).isSheaf _
     (fun _ => inf_le_left) (le_iSup_overIdx g E hqc E' hqc' hE U V hV)
@@ -382,7 +382,7 @@ public theorem resLE_thetaGlue (i : OverIdx g U) :
 /-- The glued comparison is determined by its restrictions. -/
 public theorem eq_thetaGlue
     (y : (D'.algebra.piece n).val.obj (op (bundleBaseChange g E hqc E' hqc' hE ⁻¹ᵁ V)))
-    (hy : ∀ i : OverIdx g U, (D'.algebra.piece n).val.resLE inf_le_left y =
+    (hy : ∀ i : OverIdx g U, (PresheafOfModules.resLE (D'.algebra.piece n).val inf_le_left y) =
       thetaLocFam g E hqc E' hqc' hE D D' U hU n V x i) :
     y = thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x :=
   TopCat.Sheaf.eq_of_locally_eq_of_isSheafPresheaf (D'.algebra.piece n).isSheaf _
@@ -394,12 +394,12 @@ omit hV in
 public theorem thetaLoc_resLE (W : X'.Opens) (hW : IsAffineOpen W) (h : W ≤ g ⁻¹ᵁ U)
     {V₁ : (relativeProj (schemeSheafGradedAlgebra E hqc)).scheme.Opens} (hV₁ : V₁ ≤ V)
     (x : (D.algebra.piece n).val.obj (op V)) :
-    thetaLoc g E hqc E' hqc' hE D D' U hU W hW h n V₁ ((D.algebra.piece n).val.resLE hV₁ x) =
-      (D'.algebra.piece n).val.resLE (inf_le_inf_right _ (fun _ hz => hV₁ hz))
-        (thetaLoc g E hqc E' hqc' hE D D' U hU W hW h n V x) := by
+    thetaLoc g E hqc E' hqc' hE D D' U hU W hW h n V₁ ((PresheafOfModules.resLE (D.algebra.piece n).val hV₁ x)) =
+      (PresheafOfModules.resLE (D'.algebra.piece n).val (inf_le_inf_right _ (fun _ hz => hV₁ hz))
+        (thetaLoc g E hqc E' hqc' hE D D' U hU W hW h n V x)) := by
   refine (bijective_chartPush D' W hW n _ inf_le_right).1 ?_
   have e1 := chartPush_thetaLoc g E hqc E' hqc' hE D D' U hU W hW h n V₁
-    ((D.algebra.piece n).val.resLE hV₁ x)
+    ((PresheafOfModules.resLE (D.algebra.piece n).val hV₁ x))
   have e2 := chartPush_thetaLoc g E hqc E' hqc' hE D D' U hU W hW h n V x
   have e3 := PresheafOfModules.naturality_apply (chartPush D' W hW n).val
     (homOfLE (inf_le_inf_right _ (fun _ hz => hV₁ hz) :

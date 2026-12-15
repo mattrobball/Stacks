@@ -41,15 +41,17 @@ square (RS) quantifies over is one Stacks 0D56 applies to.
 * [Stacks Project, Tag 07WP](https://stacks.math.columbia.edu/tag/07WP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] AlgebraicGeometry.curvesProjectionOver
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -59,21 +61,21 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 /-- An object of the slice of the site over `Spec(ℤ)` is determined by its underlying scheme. -/
 theorem bigFppfOver_integerBase_ext {U V : BigFppfOver B integerBase hZ}
     (h : U.left = V.left) : U = V :=
-  CostructuredArrow.obj_ext _ _ h (B.inclusion.map_injective (specULiftZIsTerminal.hom_ext _ _))
+  CostructuredArrow.obj_ext _ _ h (B.inclusion.map_injective (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
 
 /-- A morphism of families of curves lies over a morphism of the slice over `Spec(ℤ)` exactly when
 it lies over the underlying morphism of schemes. -/
 theorem curvesProjection_isHomLift_iff {U V : BigFppfOver B integerBase hZ} (a : U ⟶ V)
     {x y : CurveFamily B hZ} (φ : x ⟶ y) :
     (curvesProjection B hZ).IsHomLift a.left φ ↔ (curvesProjectionOver B hZ).IsHomLift a φ := by
-  refine ⟨fun h => ?_, Functor.isHomLift_comp_functor (Over.forget _) a φ⟩
+  refine ⟨fun h => ?_, CategoryTheory.Functor.isHomLift_comp_functor (Over.forget _) a φ⟩
   obtain rfl : x.base = U := bigFppfOver_integerBase_ext B hZ
     (IsHomLift.domain_eq (curvesProjection B hZ) a.left φ)
   obtain rfl : y.base = V := bigFppfOver_integerBase_ext B hZ
     (IsHomLift.codomain_eq (curvesProjection B hZ) a.left φ)
   obtain rfl : a = (curvesProjectionOver B hZ).map φ :=
     Over.OverMorphism.ext (@IsHomLift.eq_of_isHomLift _ _ _ _ (curvesProjection B hZ) _ _ _ _ h)
-  exact IsHomLift.map φ
+  exact Functor.IsHomLift.map φ
 
 /-- The fibre of `AlgebraicGeometry.curvesProjectionOver` over `U` as the fibre of
 `AlgebraicGeometry.curvesProjection` over the underlying scheme: the identity on families. -/
@@ -165,18 +167,18 @@ equivalence onto the compatible pairs (the conclusion of Stacks 0D56), then the 
 satisfies condition (RS) of Stacks 07WP. -/
 public theorem satisfiesRS_curves_of_curvePushoutEquivalence
     (h0D56 : ∀ {T T' S S' : B.Schemes} (i : T ⟶ T') (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S'),
-      Stacks.Thickenings.IsThickening (B.inclusion.map i) → IsAffineHom (B.inclusion.map f) →
+      Stacks.Thickenings.IsThickening (B.inclusion.map i) → AlgebraicGeometry.IsAffineHom (B.inclusion.map f) →
       IsPushout (B.inclusion.map i) (B.inclusion.map f) (B.inclusion.map g)
         (B.inclusion.map h) →
       Nonempty (CurvePushoutEquivalenceData B hZ i f g h)) :
     SatisfiesRS B integerBase hZ (curvesFiberedCategory B hZ).val.p
       (curvesFiberedCategory B hZ).property := by
   intro X X' Y Y' i j i' j' w hX hX' hY hY' _ _ _ _ hci hpo
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X) := hX.1
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X') := hX'.1
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y) := hY.1
-  have : IsAffine (B.inclusion.obj X.left) := hX.1
-  have : IsAffine (B.inclusion.obj Y.left) := hY.1
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X) := hX.1
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X') := hX'.1
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y) := hY.1
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj X.left) := hX.1
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj Y.left) := hY.1
   have : IsLocalRing Γ((BigFppfOver.toScheme B integerBase hZ).obj X, ⊤) := hX.2.1
   have : IsLocalRing Γ((BigFppfOver.toScheme B integerBase hZ).obj X', ⊤) := hX'.2.1
   have : IsArtinianRing Γ((BigFppfOver.toScheme B integerBase hZ).obj X', ⊤) := hX'.2.2
@@ -221,3 +223,4 @@ public theorem satisfiesRS_curves_of_hasEtaleChartLifts
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -107,7 +107,7 @@ theorem mem_punctured_iff_of_chart {U Z U₀ V' : Scheme.{u}} (i : Z ⟶ U) (j :
 positive integer invertible on `Y`. -/
 private theorem exists_isUnit_nsmul_eq_zero_stalk {N : ℕ} (hN : IsUnit (N : k))
     {X Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) {G : Sheaf (smallEtaleTopology X) Ab.{u + 1}}
-    (hG : N • 𝟙 G = 0) (t : GeometricPoint X) (a : (smallEtaleStalkAb t.hom).obj G) :
+    (hG : N • 𝟙 G = 0) (t : AlgebraicGeometry.GeometricPoint X) (a : (smallEtaleStalkAb t.hom).obj G) :
     ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(Y, ⊤)) ∧ n • a = 0 :=
   ⟨N, Nat.pos_of_ne_zero (by rintro rfl; simp at hN),
     by exact_mod_cast isUnit_natCast_globalSections_of_over (ℓ := N) f hN,
@@ -177,7 +177,7 @@ theorem exists_isIso_smallEtalePullbackAb_higherBaseChangeMapAb_one (p : U') (z 
   let sK : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
   let T : T₁.Opens := e₁ ⁻¹ᵁ V
   let pT : T.toScheme ⟶ Spec (.of k) := (e₁ ∣_ V) ≫ φV ≫ (affineLine k ↘ Spec (.of k))
-  let Ut := pullback pT sK
+  let Ut := Limits.pullback pT sK
   let s : Ut ⟶ V.toScheme := pullback.fst pT sK ≫ (e₁ ∣_ V)
   let e : Ut ⟶ U := s ≫ V.ι
   have : Etale (e₁ ∣_ V) := MorphismProperty.of_isPullback (P := @Etale)
@@ -214,15 +214,15 @@ theorem exists_isIso_smallEtalePullbackAb_higherBaseChangeMapAb_one (p : U') (z 
     refine ⟨y, ?_⟩
     rwa [he₁e, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hy, hz]
   -- the cube
-  let Ut₀ := pullback j e
+  let Ut₀ := Limits.pullback j e
   let jt : Ut₀ ⟶ Ut := pullback.snd j e
   let e₀ : Ut₀ ⟶ U₀ := pullback.fst j e
   have sqB : IsPullback jt e₀ e j := (IsPullback.of_hasPullback j e).flip
-  let Ut' := pullback e u'
+  let Ut' := Limits.pullback e u'
   let ut : Ut' ⟶ Ut := pullback.fst e u'
   let e' : Ut' ⟶ U' := pullback.snd e u'
   have hu : e' ≫ u' = ut ≫ e := pullback.condition.symm
-  let Ut₀' := pullback j' e'
+  let Ut₀' := Limits.pullback j' e'
   let jt' : Ut₀' ⟶ Ut' := pullback.snd j' e'
   let e₀' : Ut₀' ⟶ U₀' := pullback.fst j' e'
   have sqA : IsPullback jt' e₀' e' j' := (IsPullback.of_hasPullback j' e').flip

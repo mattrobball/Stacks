@@ -53,26 +53,26 @@ universe u
 pullback of `𝒪(1)` along `σ` is isomorphic to the external tensor product of the hyperplane
 sheaves of the two factors. -/
 def SegreTwist (n m : ℕ) (S : Scheme.{u}) : Prop :=
-  ∃ σ : pullback ((projectiveSpaceOver n S) ↘ S) ((projectiveSpaceOver m S) ↘ S) ⟶
-      projectiveSpaceOver (n * m + n + m) S,
+  ∃ σ : pullback ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S) ⟶
+      AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S,
     IsClosedImmersion σ ∧
-      σ ≫ ((projectiveSpaceOver (n * m + n + m) S) ↘ S) =
-        pullback.fst ((projectiveSpaceOver n S) ↘ S) ((projectiveSpaceOver m S) ↘ S) ≫
-          ((projectiveSpaceOver n S) ↘ S) ∧
+      σ ≫ ((AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S) ↘ S) =
+        pullback.fst ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S) ≫
+          ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) ∧
       Nonempty ((Scheme.Modules.pullback σ).obj
           (projectiveSpaceTwistingSheaf (n * m + n + m) S) ≅
-        externalTensorProduct ((projectiveSpaceOver n S) ↘ S) ((projectiveSpaceOver m S) ↘ S)
+        AlgebraicGeometry.externalTensorProduct ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S)
           (projectiveSpaceTwistingSheaf n S) (projectiveSpaceTwistingSheaf m S))
 
 /-- If `SegreTwist n m S` holds, then there is a closed immersion
 `ℙⁿ_S ×_S ℙᵐ_S ⟶ ℙ^{nm+n+m}_S` over `S`. -/
 theorem exists_segreEmbedding_of_segreTwist {n m : ℕ} {S : Scheme.{u}} (h : SegreTwist n m S) :
-    ∃ σ : pullback ((projectiveSpaceOver n S) ↘ S) ((projectiveSpaceOver m S) ↘ S) ⟶
-        projectiveSpaceOver (n * m + n + m) S,
+    ∃ σ : pullback ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S) ⟶
+        AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S,
       IsClosedImmersion σ ∧
-        σ ≫ ((projectiveSpaceOver (n * m + n + m) S) ↘ S) =
-          pullback.fst ((projectiveSpaceOver n S) ↘ S) ((projectiveSpaceOver m S) ↘ S) ≫
-            ((projectiveSpaceOver n S) ↘ S) :=
+        σ ≫ ((AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S) ↘ S) =
+          pullback.fst ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S) ≫
+            ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) :=
   h.imp fun _ h => ⟨h.1, h.2.1⟩
 
 /-! ### Immersions through the Segre embedding -/
@@ -80,11 +80,11 @@ theorem exists_segreEmbedding_of_segreTwist {n m : ℕ} {S : Scheme.{u}} (h : Se
 /-- Given an immersion `j : X ⟶ ℙⁿ_S` over `S` and any morphism `j' : X ⟶ ℙᵐ_S` over `S`, there
 is an immersion `X ⟶ ℙ^{nm+n+m}_S` over `S`. -/
 theorem exists_isImmersion_over_of_isImmersion_pair {X S : Scheme.{u}} {f : X ⟶ S} {n m : ℕ}
-    (j : X ⟶ projectiveSpaceOver n S) (hj : j ≫ ((projectiveSpaceOver n S) ↘ S) = f)
-    [IsImmersion j] (j' : X ⟶ projectiveSpaceOver m S)
-    (hj' : j' ≫ ((projectiveSpaceOver m S) ↘ S) = f) :
-    ∃ k : X ⟶ projectiveSpaceOver (n * m + n + m) S,
-      IsImmersion k ∧ k ≫ ((projectiveSpaceOver (n * m + n + m) S) ↘ S) = f := by
+    (j : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (hj : j ≫ ((AlgebraicGeometry.projectiveSpaceOver n S) ↘ S) = f)
+    [IsImmersion j] (j' : X ⟶ AlgebraicGeometry.projectiveSpaceOver m S)
+    (hj' : j' ≫ ((AlgebraicGeometry.projectiveSpaceOver m S) ↘ S) = f) :
+    ∃ k : X ⟶ AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S,
+      IsImmersion k ∧ k ≫ ((AlgebraicGeometry.projectiveSpaceOver (n * m + n + m) S) ↘ S) = f := by
   obtain ⟨σ, hcl, hover⟩ := Stacks.AlgebraicGeometry.SegreProdIso.exists_segreEmbedding n m S
   have := isImmersion_lift j j' (hj.trans hj'.symm)
   refine ⟨pullback.lift j j' (hj.trans hj'.symm) ≫ σ, inferInstance, ?_⟩

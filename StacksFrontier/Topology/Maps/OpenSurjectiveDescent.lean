@@ -64,6 +64,7 @@ and carry no algebraic geometry.
 * [Stacks Project, Tag 04XL](https://stacks.math.columbia.edu/tag/04XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Function Set
@@ -84,7 +85,7 @@ theorem IsOpenMap.isClosed_of_isClosed_preimage [TopologicalSpace B] [Topologica
     {b : B → D} (hb : IsOpenMap b) (hbsurj : Surjective b) {E : Set D}
     (hE : IsClosed (b ⁻¹' E)) : IsClosed E := by
   rw [← isOpen_compl_iff]
-  refine hb.isOpen_of_isOpen_preimage hbsurj ?_
+  refine (isOpen_of_isOpen_preimage hb hbsurj) ?_
   rw [preimage_compl, isOpen_compl_iff]
   exact hE
 
@@ -129,7 +130,7 @@ theorem isClosedMap_of_isClosedMap_comm_of_isOpenMap_surjective
     (hsurj : ∀ (y : B) (c : C), b y = q c → ∃ x, p x = y ∧ a x = c)
     (hp : IsClosedMap p) : IsClosedMap q := by
   intro T hT
-  refine hb.isClosed_of_isClosed_preimage hbsurj ?_
+  refine (Stacks.IsOpenMap.isClosed_of_isClosed_preimage hb hbsurj) ?_
   rw [preimage_image_eq_image_preimage_of_comm_of_surjective hcomm hsurj]
   exact hp _ (hT.preimage ha)
 
@@ -144,7 +145,7 @@ theorem isOpenMap_of_isOpenMap_comm_of_isOpenMap_surjective
     (hsurj : ∀ (y : B) (c : C), b y = q c → ∃ x, p x = y ∧ a x = c)
     (hp : IsOpenMap p) : IsOpenMap q := by
   intro T hT
-  refine hb.isOpen_of_isOpen_preimage hbsurj ?_
+  refine (Stacks.IsOpenMap.isOpen_of_isOpen_preimage hb hbsurj) ?_
   rw [preimage_image_eq_image_preimage_of_comm_of_surjective hcomm hsurj]
   exact hp _ (hT.preimage ha)
 
@@ -171,3 +172,4 @@ theorem isOpenMap_of_isOpenMap_fibreProduct [TopologicalSpace B] [TopologicalSpa
     (fun y c h ↦ ⟨⟨(y, c), h⟩, rfl, rfl⟩) hp
 
 end
+end Stacks

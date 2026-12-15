@@ -40,23 +40,25 @@ The steps are:
 * [Stacks Project, Tag 0D0Y](https://stacks.math.columbia.edu/tag/0D0Y)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.ToposThickening.RingedToposExtensionProblem
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
   (g : X ⟶ Y)
 
 /-- **`H⁰(L_{X/Y})` is `Ω_{X/Y}` on the model**: the degree `0` cohomology sheaf of the cotangent
@@ -65,7 +67,7 @@ of `g` carried to the model by the Comparison Lemma. -/
 def modelCotangentHomologyZeroIso :
     (modelRingedToposHom g).cotangentComplex.homology 0 ≅
       (smallEtaleModelModulesEquiv B S hS X).functor.obj (sheafOfDifferentials B S hS g) :=
-  Sheaf.cotangentComplex_homologyZeroIso (modelTopos X).J
+  CategoryTheory.Sheaf.cotangentComplex_homologyZeroIso (modelTopos X).J
       (modelRingedToposHom g).fSharpInverseImage ≪≫
     (SheafOfModules.moduleOfDifferentialsOfSiteIsoOfEqComp.{u, u, u, u} _ _
       (sheafPushforwardContinuous_map_fSharpInverseImage (X := smallEtaleRingedTopos B S hS X)
@@ -80,3 +82,4 @@ def modelCotangentHomologyZeroIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

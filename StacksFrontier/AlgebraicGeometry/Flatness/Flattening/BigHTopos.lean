@@ -31,4 +31,4 @@ comparison `CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso` that both
 
 @[expose] public section
 
-add_to_stacks 0EU6 "same_topos" StacksRelocalization.sheafPushforwardOverMapIso
+add_to_stacks 0EU6 "same_topos" Stacks.StacksRelocalization.sheafPushforwardOverMapIso

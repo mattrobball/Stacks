@@ -65,7 +65,7 @@ big étale site, where this is `Stacks.EtaleCohomology.isIso_etaleAbelianBaseCha
 public theorem isIso_etaleAbelianBaseChange_of_isPullback_of_isFinite
     (sq : IsPullback g' f' f g) [IsFinite f] :
     IsIso (etaleAbelianBaseChange.{u, 0} f g g' f' sq.w) := by
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small ({X, X', Y, Y'} : Set Scheme.{u})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small ({X, X', Y, Y'} : Set Scheme.{u})
   have hX : B.Contains X := hB X (by simp)
   have hX' : B.Contains X' := hB X' (by simp)
   have hY : B.Contains Y := hB Y (by simp)

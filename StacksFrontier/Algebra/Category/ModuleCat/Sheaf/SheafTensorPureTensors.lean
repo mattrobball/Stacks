@@ -265,15 +265,15 @@ pure tensor**: `x ⊗ y ↦ y ⊗ x`. -/
 theorem braiding_hom_app_sheafifyUnit_tmul
     (F G : _root_.SheafOfModules.{max u v} (ringSheaf R)) (U : Cᵒᵖ) (x : F.val.obj U)
     (y : G.val.obj U) :
-    (@BraidedCategory.braiding _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor R)
-        (_root_.SheafOfModules.symmetricCategorySheafTensor R).toBraidedCategory F G).hom.val.app U
+    (@BraidedCategory.braiding _ _ (monoidalCategorySheafTensor R)
+        (symmetricCategorySheafTensor R).toBraidedCategory F G).hom.val.app U
         (((sheafificationAdjunction R).unit.app
           (PresheafOfModules.tensorObj (O := R.obj) F.val G.val)).app U
             (x ⊗ₜ[R.obj.obj U] y)) =
       ((sheafificationAdjunction R).unit.app
           (PresheafOfModules.tensorObj (O := R.obj) G.val F.val)).app U
             (y ⊗ₜ[R.obj.obj U] x) := by
-  rw [_root_.SheafOfModules.braiding_eq_sheafTensorBraiding]
+  rw [braiding_eq_sheafTensorBraiding]
   exact sheafTensorBraiding_hom_app_sheafifyUnit_tmul R F G U x y
 
 variable [J.HasSheafCompose (forget₂ CommRingCat.{max u v} RingCat.{max u v})]
@@ -284,7 +284,7 @@ theorem associator_hom_app_sheafifyUnit_tmul
     (F G H : _root_.SheafOfModules.{max u v} (ringSheaf R)) (U : Cᵒᵖ) (x : F.val.obj U)
     (y : G.val.obj U) (z : H.val.obj U) :
     (@MonoidalCategoryStruct.associator _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct
+        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct
         F G H).hom.val.app U
         (((sheafificationAdjunction R).unit.app
           (PresheafOfModules.tensorObj (O := R.obj)
@@ -299,7 +299,7 @@ theorem associator_hom_app_sheafifyUnit_tmul
             ((sheafificationAdjunction R).unit.app
               (PresheafOfModules.tensorObj (O := R.obj) G.val H.val)).app U
                 (y ⊗ₜ[R.obj.obj U] z)) := by
-  rw [_root_.SheafOfModules.associator_eq_strict]
+  rw [associator_eq_strict]
   exact Stacks.SheafOfModules.associator_hom_val_app_tmul R.obj
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf R) F G H U x y z
 

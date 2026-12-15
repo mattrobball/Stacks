@@ -109,13 +109,15 @@ and so the first vertex of `CommAlgCat.HasFundamentalTriangleAt` — is built.
 * [Stacks Project, Tag 08RA](https://stacks.math.columbia.edu/tag/08RA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -280,3 +282,4 @@ end Retraction
 end CommAlgCat
 
 end
+end Stacks

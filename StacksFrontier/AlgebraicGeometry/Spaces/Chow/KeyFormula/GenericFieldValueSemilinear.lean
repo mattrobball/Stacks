@@ -55,15 +55,17 @@ point (Stacks 0END).
 * [Stacks Project, Tag 0END](https://stacks.math.columbia.edu/tag/0END)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
@@ -72,7 +74,7 @@ attribute [local instance] meromorphicSectionModuleRingedSiteModule
 /-- **A global meromorphic function, in the spelling that acts on meromorphic sections**: the
 same compatible family of values, read in `RingCat.sectionsSubring` of the ring sheaf of the
 meromorphic ringed site. -/
-def meromorphicFunctionToSectionsSubring (B : BigFppfSite.{u}) (S : Scheme.{u})
+def meromorphicFunctionToSectionsSubring (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F) :
     MeromorphicFunction B S hS F hF →+* ↥(RingCat.sectionsSubring
       ((Stacks.SheafOfModules.Tensor.ringSheaf (meromorphicRingedSite B S hS F hF).O).obj)) where
@@ -83,16 +85,16 @@ def meromorphicFunctionToSectionsSubring (B : BigFppfSite.{u}) (S : Scheme.{u})
   map_add' _ _ := rfl
 
 /-- The value over a chart of a meromorphic function read in the acting spelling. -/
-theorem meromorphicFunctionToSectionsSubring_val (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem meromorphicFunctionToSectionsSubring_val (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (m : MeromorphicFunction B S hS F hF) (V : (SmallEtale B S hS F)ᵒᵖ) :
     (meromorphicFunctionToSectionsSubring B S hS hF m).val V = m.val V :=
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
 
 /-! ### The hypotheses of Stacks 0ENA on a prime divisor -/
@@ -101,7 +103,7 @@ include hX hN in
 /-- A prime divisor of a locally Noetherian algebraic space is locally Noetherian. -/
 theorem PrimeDivisor.hasEtaleLocalProperty_isLocallyNoetherian_subspace :
     HasEtaleLocalProperty B S hS Z.subspace.toFunctor
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) :=
   hasEtaleLocalProperty_isLocallyNoetherian_closedSubfunctor B S hS ⟨X, hX⟩ hN Z.closed
 
 /-- **Hypothesis (a) of Stacks 0ENA on a prime divisor**: its weakly associated points have
@@ -185,7 +187,7 @@ theorem PrimeDivisor.genericFieldValue_smul_of_chartDiagram
     (g : Z.genericFieldSpec B S hS hX hdec ⟶ V.obj.left)
     (hg : yoneda.map g ≫ V.obj.hom =
       fieldMorphism B S hS Z.subspace.toFunctor (Z.genericFieldPoint B S hS hX hdec))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
     (a : ↥(RingCat.sectionsSubring ((Stacks.SheafOfModules.Tensor.ringSheaf
       (meromorphicRingedSite B S hS Z.subspace.toFunctor Z.closed.1).O).obj)))
     (σ : MeromorphicSection.{u, u} B S hS Z.subspace.toFunctor Z.closed.1
@@ -251,7 +253,7 @@ theorem PrimeDivisor.genericFieldMeromorphicEquiv_symm_chartPullback_functionFie
   refine congrArg (chartToMeromorphic (X := Z.genericFieldSpace B S hS hX hdec)
     (Z.genericFieldChart B S hS hX hdec)) ?_
   refine Eq.trans ?_ (Iso.hom_inv_id_apply
-    (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))) _).symm
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))) _).symm
   rw [chartCoord, yonedaEquiv_comp]
   rfl
 
@@ -279,3 +281,4 @@ theorem PrimeDivisor.genericFieldValue_functionField_smul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

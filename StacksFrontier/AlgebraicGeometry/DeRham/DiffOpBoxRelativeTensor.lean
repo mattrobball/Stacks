@@ -105,20 +105,22 @@ binders for no gain.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DeRhamDirectImage
 
 universe u
 
 namespace AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 section Factors
 
-variable {W X' S' : Scheme.{u}} (p : W ⟶ X') (c : X' ⟶ S') (g : W ⟶ S') (hg : p ≫ c = g)
+variable {W X' S' : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ X') (c : X' ⟶ S') (g : W ⟶ S') (hg : p ≫ c = g)
 
 /-- The canonical morphism of ringed spaces `(W, g^{-1}𝒪_{S'}) ⟶ (X', c^{-1}𝒪_{S'})` over `p`,
 for a morphism `g` presented as a factorization `p ∘ c` rather than literally equal to it. -/
@@ -134,10 +136,10 @@ theorem relativeInverseImageProjectionOfFactors_rfl :
 /-- **The comparison `p^{-1}𝓕 ⟶ p^*𝓕`** of `g^{-1}𝒪_{S'}`-modules, for a morphism `g` presented
 as a factorization `p ∘ c`. -/
 def relativeInverseImageToPullbackOfFactors (F : Modules X'.toRingedSpace) :
-    (_root_.pullback (relativeInverseImageProjectionOfFactors p c g hg)).obj
+    (pullback (relativeInverseImageProjectionOfFactors p c g hg)).obj
         ((pushforward (toInverseImageBase c)).obj F) ⟶
       (pushforward (toInverseImageBase g)).obj
-        ((_root_.pullback p.toLRSHom.toShHom).obj F) := by
+        ((pullback p.toLRSHom.toShHom).obj F) := by
   subst hg
   exact relativeInverseImageToPullback p c F
 
@@ -160,10 +162,10 @@ def sndRelativeInverseImageProjection :
 /-- **The comparison `q^{-1}𝓖 ⟶ q^*𝓖`** of `f^{-1}𝒪_S`-modules on `X ×_S Y`, with `f = p ∘ a`:
 the comparison for the second projection, read over the ringed space attached to the first. -/
 def sndRelativeInverseImageToPullback (G : Modules Y.toRingedSpace) :
-    (_root_.pullback (sndRelativeInverseImageProjection a b)).obj
+    (pullback (sndRelativeInverseImageProjection a b)).obj
         ((pushforward (toInverseImageBase b)).obj G) ⟶
       (pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G) :=
+        ((pullback (pullback.snd a b).toLRSHom.toShHom).obj G) :=
   relativeInverseImageToPullbackOfFactors (pullback.snd a b) b (pullback.fst a b ≫ a)
     pullback.condition.symm G
 
@@ -179,7 +181,7 @@ differential operators on `Y/S` to the `f^{-1}𝒪_S`-modules on `X ×_S Y`. -/
 abbrev rightRelativeInverseImage :
     FiniteOrderDifferentialOperatorCategory b ⥤
       Modules (inverseImageBase (pullback.fst a b ≫ a)) :=
-  toInverseImageModules b ⋙ _root_.pullback (sndRelativeInverseImageProjection a b)
+  toInverseImageModules b ⋙ pullback (sndRelativeInverseImageProjection a b)
 
 /-- **The bifunctor `(𝓕, 𝓖) ↦ p^{-1}𝓕 ⊗_{f^{-1}𝒪_S} q^{-1}𝓖`** of `f^{-1}𝒪_S`-modules on
 `X ×_S Y`, the source of the comparison with the external tensor product. -/
@@ -208,9 +210,9 @@ abbrev relativeBoxMid (F : FiniteOrderDifferentialOperatorCategory a)
       ⟨(inverseImageBase (pullback.fst a b ≫ a)).presheaf,
         (inverseImageBase (pullback.fst a b ≫ a)).IsSheaf⟩).obj
     ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-      ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module))).obj
+      ((pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module))).obj
     ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-      ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module))
+      ((pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module))
 
 /-- **The first leg of the comparison**: the tensor product of `p^{-1}𝓕 ⟶ p^*𝓕` with
 `q^{-1}𝓖 ⟶ q^*𝓖`, landing in the tensor product over `f^{-1}𝒪_S` of the two restrictions of
@@ -223,12 +225,12 @@ def relativeBoxComparisonLeg₁ (F : FiniteOrderDifferentialOperatorCategory a)
         (inverseImageBase (pullback.fst a b ≫ a)).IsSheaf⟩)).map
     (X := ((relativeInverseImage (pullback.fst a b) a).obj
         ((pushforward (toInverseImageBase a)).obj F.module),
-      (_root_.pullback (sndRelativeInverseImageProjection a b)).obj
+      (pullback (sndRelativeInverseImageProjection a b)).obj
         ((pushforward (toInverseImageBase b)).obj G.module)))
     (Y := ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module),
+        ((pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module),
       (pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)))
+        ((pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)))
     (relativeInverseImageToPullback (pullback.fst a b) a F.module,
       sndRelativeInverseImageToPullback a b G.module) :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
@@ -236,7 +238,7 @@ def relativeBoxComparisonLeg₁ (F : FiniteOrderDifferentialOperatorCategory a)
         (inverseImageBase (pullback.fst a b ≫ a)).IsSheaf⟩)).obj
       ((relativeInverseImage (pullback.fst a b) a).obj
           ((pushforward (toInverseImageBase a)).obj F.module),
-        (_root_.pullback (sndRelativeInverseImageProjection a b)).obj
+        (pullback (sndRelativeInverseImageProjection a b)).obj
           ((pushforward (toInverseImageBase b)).obj G.module)) ⟶ relativeBoxMid a b F G)
 
 /-- **The second leg of the comparison**: the lax comparison of the tensor product with
@@ -245,8 +247,8 @@ def relativeBoxComparisonLeg₂ (F : FiniteOrderDifferentialOperatorCategory a)
     (G : FiniteOrderDifferentialOperatorCategory b) :
     relativeBoxMid a b F G ⟶ (boxProductRelative a b).obj (F, G) :=
   inverseImageTensorLax (pullback.fst a b ≫ a)
-    ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module)
-    ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)
+    ((pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module)
+    ((pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)
 
 /-- **The comparison `p^{-1}𝓕 ⊗_{f^{-1}𝒪_S} q^{-1}𝓖 ⟶ 𝓕 ⊠ 𝓖`** of `f^{-1}𝒪_S`-modules on
 `X ×_S Y`: the two comparisons `p^{-1}𝓕 ⟶ p^*𝓕` and `q^{-1}𝓖 ⟶ q^*𝓖` tensored together,
@@ -269,3 +271,4 @@ theorem relativeBoxComparison_eq (F : FiniteOrderDifferentialOperatorCategory a)
 end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 end
+end Stacks

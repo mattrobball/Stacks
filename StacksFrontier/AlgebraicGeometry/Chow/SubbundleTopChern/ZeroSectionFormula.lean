@@ -49,23 +49,23 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFin
 def dualVectorBundleZeroSection (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     X ⟶ dualVectorBundle E :=
-  (vectorBundleOverZeroSection (dualSheaf E)).left
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection (dualSheaf E)).left
 
 /-- The zero section `o` is a section of the projection `p : 𝐕(ℰ^∨) ⟶ X`: `o ≫ p = 𝟙 X`. -/
 @[reassoc]
 theorem dualVectorBundleZeroSection_comp (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     dualVectorBundleZeroSection E ≫ dualVectorBundleToBase E = 𝟙 X :=
-  vectorBundleOverZeroSection_left_comp _
+  AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_left_comp _
 
 /-- The zero section `o : X ⟶ 𝐕(ℰ^∨)` is a closed immersion. -/
 instance isClosedImmersion_dualVectorBundleZeroSection (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     IsClosedImmersion (dualVectorBundleZeroSection E) := by
-  have := isAffineHom_vectorBundleToBase X (dualSheaf E)
-  have : IsSeparated (vectorBundleToBase X (dualSheaf E)) := IsSeparated.of_isAffineHom _
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleToBase X (dualSheaf E)
+  have : IsSeparated (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (dualSheaf E)) := IsSeparated.of_isAffineHom _
   exact Stacks.AlgebraicGeometry.RelativeProjSeparated.isClosedImmersion_of_section
-    (vectorBundleToBase X (dualSheaf E)) _ (vectorBundleOverZeroSection_left_comp _)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (dualSheaf E)) _ (AlgebraicGeometry.Scheme.Modules.vectorBundleOverZeroSection_left_comp _)
 
 omit [LocallyOfFiniteType sX] in
 /-- The zero section `o` commutes with the structure morphisms to `S`: `o ≫ p ≫ s_X = s_X`. -/
@@ -103,12 +103,12 @@ variable (K N E : X.Modules) (m e : ℕ)
 
 /-- **The morphism `q : N ⟶ E = 𝐕(ℰ^∨)`** of vector bundles induced by `ℰ^∨ ⟶ 𝒩^∨`. -/
 def dualQuotientMap : dualVectorBundle N ⟶ dualVectorBundle E :=
-  (vectorBundleMap X (dualMap pr)).left
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap pr)).left
 
 /-- The morphism `q : N ⟶ E` lies over `X`: `q ≫ p_E = p_N`. -/
 theorem dualQuotientMap_comp : dualQuotientMap N E pr ≫ dualVectorBundleToBase E =
     dualVectorBundleToBase N :=
-  vectorBundleMap_left_comp X (dualMap pr)
+  AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp X (dualMap pr)
 
 include hseq hKm in
 /-- The morphism `q : N ⟶ E` is locally of finite type. -/

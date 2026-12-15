@@ -30,16 +30,18 @@ along an equality of morphisms, `AlgebraicGeometry.frobeniusStageFunctorPullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
-variable {X X' Z E : Scheme.{u}}
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
@@ -49,7 +51,7 @@ For a commutative square `q ≫ b = e ≫ z` of schemes in characteristic `p` an
 free `𝒪_X`-module `N`, the square comparison of the transition functors at the stage image of
 `N`, followed by the bridges along `b` and then `q`, is the bridges along `z` and then `e`
 followed by the stage functor applied to the square comparison of the restrictions. -/
-theorem frobeniusStageFunctorPullbackIso_square (hw : q ≫ b = e ≫ z) (n : ℕ) (N : X.Vect) :
+theorem frobeniusStageFunctorPullbackIso_square (hw : q ≫ b = e ≫ z) (n : ℕ) (N : (Scheme.Vect X)) :
     (frobeniusColimitVectorBundlesSquareIso p b z q e hX hX' hZ hE hw).hom.app
           ((frobeniusStageFunctor X p hX n).obj N) ≫
         (frobeniusColimitVectorBundlesPullback p q hE hX').map
@@ -92,3 +94,4 @@ theorem frobeniusStageFunctorPullbackIso_square (hw : q ≫ b = e ≫ z) (n : �
     Category.assoc, hqb', reassoc_of% hc, ← reassoc_of% hez]
 
 end AlgebraicGeometry
+end Stacks

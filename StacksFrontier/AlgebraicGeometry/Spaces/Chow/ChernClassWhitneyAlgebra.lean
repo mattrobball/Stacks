@@ -42,6 +42,7 @@ operations on `CH_*(X')` (`AlgebraicGeometry.Space.totalChernCap_shortExact`).
 * [Stacks Project, Tag 0ERK](https://stacks.math.columbia.edu/tag/0ERK)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -50,11 +51,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChowCohomologyAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}} {X : D.Ambient} {sX : X ⟶ D.space}
   {hX : D.IsGood sX}
@@ -121,3 +123,4 @@ theorem totalChernClass_eq_toChowCohomologyCanonical_mul_of_shortExact
 end AlgebraicGeometry.Space.ChowCohomologyAlgebra
 
 end
+end Stacks

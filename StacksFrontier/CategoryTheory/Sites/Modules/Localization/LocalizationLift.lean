@@ -32,9 +32,10 @@ localization morphism together with a section of the pulled back sheaf.
   Stacks 04J8 pulls the tautological section of `G` back to `s`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom.TwoIso
@@ -398,7 +399,7 @@ theorem relocalizationMorphismOfTopoi_map_tautologicalSection (X : RingedSite.{u
 `s`.** Its inverse image sends the tautological section of the localization at `G` to the
 tautological section of the localization at `F` followed by `j_F⁻¹(s)` and the comparison
 `j_F⁻¹ f⁻¹ ≅ f_s⁻¹ j_G⁻¹` of the localization square. -/
-theorem _root_.AlgebraicGeometry.RingedToposHom.relocalized_map_tautologicalSection
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.relocalized_map_tautologicalSection
     {X Y : RingedSite.{u, v, v}} [EssentiallySmall.{v} X.C] [EssentiallySmall.{v} Y.C]
     (f : RingedToposHom X Y) {G : Y.Topos} {F : X.Topos}
     (s : F ⟶ f.toToposHom.inverseImage.obj G) :
@@ -514,3 +515,4 @@ noncomputable def sheafLocalizationTwoIso (hε : CarriesTautologicalSection a b 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

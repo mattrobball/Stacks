@@ -20,11 +20,13 @@ being a plain definition.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The stalk at `x` of the underlying presheaf of abelian groups of an `𝒪_X`-module `F` is a
 module over the local ring `𝒪_{X, x}`. -/
@@ -41,3 +43,4 @@ noncomputable instance moduleStalkPresheaf {X : Scheme.{u}} (F : X.Modules) (x :
   Scheme.Modules.moduleStalk F x
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

@@ -116,10 +116,11 @@ of `T → T''` has vanishing cube but not vanishing square, as
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -140,10 +141,10 @@ private theorem dpDerivationHom_dpow_succ (W : (Opens ↑T.scheme)ᵒᵖ) (k : �
 private theorem sqZeroExtSnd_dpow_succ (W : (Opens ↑T.scheme)ᵒᵖ) (k : ℕ)
     {x : ↑((firstOrderThickeningPresheaf T Y f).obj W)}
     (hx : x ∈ firstOrderThickeningIdeal T Y f W) :
-    sqZeroExtSnd ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 1) x) =
-      (T.dividedPowers.dividedPowers W).dpow k (sqZeroExtFst x) • sqZeroExtSnd x :=
-  (congrArg sqZeroExtSnd (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans
-    (sqZeroExtSnd_mk _ _)
+    PresheafOfModules.sqZeroExtSnd ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 1) x) =
+      (T.dividedPowers.dividedPowers W).dpow k (PresheafOfModules.sqZeroExtFst x) • PresheafOfModules.sqZeroExtSnd x :=
+  (congrArg PresheafOfModules.sqZeroExtSnd (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans
+    (PresheafOfModules.sqZeroExtSnd_mk _ _)
 
 /-- **The sections of the sheaf of jets.**  A jet over an open is a divided power differential
 together with a divided power two-form; the two coordinates are kept in a structure so that the
@@ -574,8 +575,8 @@ public theorem dpDeRham_dpow_smul (W : (Opens ↑T.scheme)ᵒᵖ) (k : ℕ)
 public def firstOrderFstDerivationHom (W : (Opens ↑T.scheme)ᵒᵖ) :
     ↑((firstOrderThickeningPresheaf T Y f).obj W) →+
       ↑((dpDifferentialsModules T Y f).obj W) :=
-  AddMonoidHom.mk' (fun x => dpDerivationHom T Y f W (sqZeroExtFst x))
-    (fun x y => (congrArg (dpDerivationHom T Y f W) (sqZeroExtFst_add x y)).trans
+  AddMonoidHom.mk' (fun x => dpDerivationHom T Y f W (PresheafOfModules.sqZeroExtFst x))
+    (fun x y => (congrArg (dpDerivationHom T Y f W) (PresheafOfModules.sqZeroExtFst_add x y)).trans
       (map_add (dpDerivationHom T Y f W) _ _))
 
 /-- The de Rham differential of the differential coordinate of a section of `𝒪_{T'}`, as an
@@ -583,8 +584,8 @@ additive map. -/
 public def firstOrderSndDeRhamHom (W : (Opens ↑T.scheme)ᵒᵖ) :
     ↑((firstOrderThickeningPresheaf T Y f).obj W) →+
       ↑((dpSecondExteriorModules T Y f).obj W) :=
-  AddMonoidHom.mk' (fun x => dpDeRham T Y f W (sqZeroExtSnd x))
-    (fun x y => (congrArg (dpDeRham T Y f W) (sqZeroExtSnd_add x y)).trans
+  AddMonoidHom.mk' (fun x => dpDeRham T Y f W (PresheafOfModules.sqZeroExtSnd x))
+    (fun x y => (congrArg (dpDeRham T Y f W) (PresheafOfModules.sqZeroExtSnd_add x y)).trans
       (dpDeRham_add T Y f W _ _))
 
 /-- **The map `q₁₂ : 𝒪_{T'} → 𝒪_{T''}`**, `(f, ω) ↦ (f, d f, ω, d ω)`.  It is multiplicative
@@ -597,49 +598,49 @@ public def secondOrderThickeningQ₁₂ :
   secondOrderExtLiftTopPresheafHom (dpWedge T Y f) (firstOrderThickeningProj T Y f)
     (firstOrderFstDerivationHom T Y f) (firstOrderSndHom T Y f)
     (firstOrderSndDeRhamHom T Y f)
-    (fun W x y => (congrArg (dpDerivationHom T Y f W) (sqZeroExtFst_mul x y)).trans
-      (dpDerivationHom_mul T Y f W (sqZeroExtFst x) (sqZeroExtFst y)))
-    (fun _ x y => sqZeroExtSnd_mul x y)
+    (fun W x y => (congrArg (dpDerivationHom T Y f W) (PresheafOfModules.sqZeroExtFst_mul x y)).trans
+      (dpDerivationHom_mul T Y f W (PresheafOfModules.sqZeroExtFst x) (PresheafOfModules.sqZeroExtFst y)))
+    (fun _ x y => PresheafOfModules.sqZeroExtSnd_mul x y)
     (fun W x y => by
-      change dpDeRham T Y f W (sqZeroExtSnd (x * y)) =
-        sqZeroExtFst x • dpDeRham T Y f W (sqZeroExtSnd y) +
-          sqZeroExtFst y • dpDeRham T Y f W (sqZeroExtSnd x) +
-          bilinearApp (dpWedge T Y f) W (dpDerivationHom T Y f W (sqZeroExtFst x))
-            (sqZeroExtSnd y) +
-          bilinearApp (dpWedge T Y f) W (dpDerivationHom T Y f W (sqZeroExtFst y))
-            (sqZeroExtSnd x)
-      rw [show sqZeroExtSnd (x * y) =
-            sqZeroExtFst x • sqZeroExtSnd y + sqZeroExtFst y • sqZeroExtSnd x from
-          sqZeroExtSnd_mul x y, dpDeRham_add, dpDeRham_smul, dpDeRham_smul]
+      change dpDeRham T Y f W (PresheafOfModules.sqZeroExtSnd (x * y)) =
+        PresheafOfModules.sqZeroExtFst x • dpDeRham T Y f W (PresheafOfModules.sqZeroExtSnd y) +
+          PresheafOfModules.sqZeroExtFst y • dpDeRham T Y f W (PresheafOfModules.sqZeroExtSnd x) +
+          bilinearApp (dpWedge T Y f) W (dpDerivationHom T Y f W (PresheafOfModules.sqZeroExtFst x))
+            (PresheafOfModules.sqZeroExtSnd y) +
+          bilinearApp (dpWedge T Y f) W (dpDerivationHom T Y f W (PresheafOfModules.sqZeroExtFst y))
+            (PresheafOfModules.sqZeroExtSnd x)
+      rw [show PresheafOfModules.sqZeroExtSnd (x * y) =
+            PresheafOfModules.sqZeroExtFst x • PresheafOfModules.sqZeroExtSnd y + PresheafOfModules.sqZeroExtFst y • PresheafOfModules.sqZeroExtSnd x from
+          PresheafOfModules.sqZeroExtSnd_mul x y, dpDeRham_add, dpDeRham_smul, dpDeRham_smul]
       abel)
-    (fun i x => (dpDerivationHom_naturality T Y f i (sqZeroExtFst x)).trans
-      (congrArg (dpDerivationHom T Y f _) (sqZeroExtFst_map i x).symm))
-    (fun i x => (sqZeroExtSnd_map i x).symm)
-    (fun i x => (dpDeRham_naturality T Y f i (sqZeroExtSnd x)).trans
-      (congrArg (dpDeRham T Y f _) (sqZeroExtSnd_map i x).symm))
+    (fun i x => (dpDerivationHom_naturality T Y f i (PresheafOfModules.sqZeroExtFst x)).trans
+      (congrArg (dpDerivationHom T Y f _) (PresheafOfModules.sqZeroExtFst_map i x).symm))
+    (fun i x => (PresheafOfModules.sqZeroExtSnd_map i x).symm)
+    (fun i x => (dpDeRham_naturality T Y f i (PresheafOfModules.sqZeroExtSnd x)).trans
+      (congrArg (dpDeRham T Y f _) (PresheafOfModules.sqZeroExtSnd_map i x).symm))
 
 /-- The underlying coordinate of `q₁₂ x` is the underlying coordinate of `x`. -/
 @[simp] public theorem secondOrderThickeningQ₁₂_fst (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    secondOrderExtFst (((secondOrderThickeningQ₁₂ T Y f).app W).hom x) = sqZeroExtFst x := rfl
+    secondOrderExtFst (((secondOrderThickeningQ₁₂ T Y f).app W).hom x) = PresheafOfModules.sqZeroExtFst x := rfl
 
 /-- The left coordinate of `q₁₂ x` is the differential of the underlying coordinate of `x`. -/
 @[simp] public theorem secondOrderThickeningQ₁₂_left (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
     secondOrderExtLeft (((secondOrderThickeningQ₁₂ T Y f).app W).hom x) =
-      dpDerivationHom T Y f W (sqZeroExtFst x) := rfl
+      dpDerivationHom T Y f W (PresheafOfModules.sqZeroExtFst x) := rfl
 
 /-- The right coordinate of `q₁₂ x` is the square-zero coordinate of `x`. -/
 @[simp] public theorem secondOrderThickeningQ₁₂_right (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
-    secondOrderExtRight (((secondOrderThickeningQ₁₂ T Y f).app W).hom x) = sqZeroExtSnd x := rfl
+    secondOrderExtRight (((secondOrderThickeningQ₁₂ T Y f).app W).hom x) = PresheafOfModules.sqZeroExtSnd x := rfl
 
 /-- The top coordinate of `q₁₂ x` is the de Rham differential of the square-zero coordinate of
 `x`. -/
 @[simp] public theorem secondOrderThickeningQ₁₂_top (W : (Opens ↑T.scheme)ᵒᵖ)
     (x : ↑((firstOrderThickeningPresheaf T Y f).obj W)) :
     secondOrderExtTop (((secondOrderThickeningQ₁₂ T Y f).app W).hom x) =
-      dpDeRham T Y f W (sqZeroExtSnd x) := rfl
+      dpDeRham T Y f W (PresheafOfModules.sqZeroExtSnd x) := rfl
 
 /-- **`q₁₂` is compatible with the divided power structures on `J'` and `J''`**, because the
 universal divided power derivation obeys the divided power chain rule and the de Rham
@@ -654,21 +655,21 @@ public theorem secondOrderThickeningQ₁₂_isDPMorphism (W : (Opens ↑T.scheme
     (T.dividedPowers.dividedPowers W) (firstOrderThickeningDividedPowers T Y f W) _
     (firstOrderThickeningProj_isDPMorphism T Y f W) ?_ ?_ ?_
   · intro k x hx
-    have h : sqZeroExtFst ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 1) x) =
-        (T.dividedPowers.dividedPowers W).dpow (k + 1) (sqZeroExtFst x) :=
-      (congrArg sqZeroExtFst
-        (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (sqZeroExtFst_mk _ _)
+    have h : PresheafOfModules.sqZeroExtFst ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 1) x) =
+        (T.dividedPowers.dividedPowers W).dpow (k + 1) (PresheafOfModules.sqZeroExtFst x) :=
+      (congrArg PresheafOfModules.sqZeroExtFst
+        (firstOrderThickeningDividedPowers_dpow_succ T Y f W k hx)).trans (PresheafOfModules.sqZeroExtFst_mk _ _)
     change dpDerivationHom T Y f W
-      (sqZeroExtFst ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 1) x)) = _
+      (PresheafOfModules.sqZeroExtFst ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 1) x)) = _
     rw [h]
     exact dpDerivationHom_dpow_succ T Y f W k hx
   · intro k x hx
     exact sqZeroExtSnd_dpow_succ T Y f W k hx
   · intro k x hx
     change dpDeRham T Y f W
-      (sqZeroExtSnd ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 2) x)) = _
+      (PresheafOfModules.sqZeroExtSnd ((firstOrderThickeningDividedPowers T Y f W).dpow (k + 2) x)) = _
     rw [sqZeroExtSnd_dpow_succ T Y f W (k + 1) hx]
-    exact dpDeRham_dpow_smul T Y f W k hx (sqZeroExtSnd x)
+    exact dpDeRham_dpow_smul T Y f W k hx (PresheafOfModules.sqZeroExtSnd x)
 
 /-- **`q₁ = q₁₂ ∘ p₀`**, the two-form coordinate because the de Rham differential of the zero
 differential vanishes. -/
@@ -691,3 +692,4 @@ public theorem secondOrderThickeningQ₂_eq_Q₁₂_comp_P₁ :
 end Crystalline
 
 end
+end Stacks

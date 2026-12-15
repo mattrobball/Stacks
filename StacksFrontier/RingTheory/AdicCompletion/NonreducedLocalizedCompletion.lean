@@ -59,12 +59,13 @@ congruent to an element of `D` modulo `𝔪_D · R`.
   discrete valuation ring
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 open scoped LaurentSeries
-open PowerSeries
+open _root_.PowerSeries
 
 /-- A congruence modulo a power of a principal ideal is divisibility by the power of its
 generator. -/
@@ -333,7 +334,8 @@ theorem not_isReduced_adicCompletion_localization_away_X {D R : Type*} [CommRing
   have hbSx : IsRegular (algebraMap (PowerSeries R) Sx b) :=
     IsRegular.of_ne_zero (by simpa using hlocalinj.ne hb0)
   exact ⟨fun _ => hz (IsNilpotent.eq_zero ⟨2, hzsq⟩),
-    not_isReduced_localization_away_of_isRegular hz hzsq (hbSx.algebraMap_of_flat (S := Cx))⟩
+    not_isReduced_localization_away_of_isRegular hz hzsq
+      (Stacks.IsRegular.algebraMap_of_flat (A := Sx) (S := Cx) hbSx)⟩
 
 end PowerSeries
 
@@ -395,3 +397,4 @@ theorem exists_nonreduced_adicCompletion_localization_away :
     ((map_ne_zero_iff _ hDR).mpr hπirr.ne_zero)
 
 end
+end Stacks

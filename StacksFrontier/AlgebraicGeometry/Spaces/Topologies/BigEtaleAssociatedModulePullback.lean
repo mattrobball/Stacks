@@ -44,6 +44,7 @@ groups out of which the comparison of presheaves is assembled.
 * [Stacks Project, Tag 0DG7](https://stacks.math.columbia.edu/tag/0DG7)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,17 +54,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- Generic: a morphism out of the composite left adjoint is determined by transposes. -/
 theorem leftAdjointCompIso_hom_app_comp_eq {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁]
     [Category* C₂] {L₁ : C₀ ⥤ C₁} {R₁ : C₁ ⥤ C₀} (adj₁ : L₁ ⊣ R₁) {L₂ : C₁ ⥤ C₂}
     {R₂ : C₂ ⥤ C₁} (adj₂ : L₂ ⊣ R₂) {L : C₀ ⥤ C₂} {R : C₂ ⥤ C₀} (adj : L ⊣ R)
-    (e : R₂ ⋙ R₁ ≅ R) (c : L₁ ⋙ L₂ ≅ L) (hc : c = leftAdjointCompIso adj₁ adj₂ adj e)
+    (e : R₂ ⋙ R₁ ≅ R) (c : L₁ ⋙ L₂ ≅ L) (hc : c = Adjunction.leftAdjointCompIso adj₁ adj₂ adj e)
     {X : C₀} {Y₁ : C₁} {Y₂ : C₂} (ψ₁ : L₁.obj X ⟶ Y₁) (D : L₂.obj Y₁ ⟶ Y₂) (ψ : L.obj X ⟶ Y₂)
     (h : adj₁.homEquiv _ _ ψ₁ ≫ R₁.map (adj₂.homEquiv _ _ D) ≫ e.hom.app Y₂ =
       adj.homEquiv _ _ ψ) :
@@ -78,6 +80,7 @@ end CategoryTheory.Adjunction
 
 
 namespace CategoryTheory.Functor.FullyFaithful
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.FullyFaithful
 
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D] {L : C ⥤ D}
   [L.Additive]
@@ -142,7 +145,7 @@ theorem conj_square_AB
 theorem Functor.FullyFaithful.conjAddEquiv_apply {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Preadditive D] {L : C ⥤ D} [L.Additive] (hL : L.FullyFaithful) {A B : C}
     {A' B' : D} (a : A' ≅ L.obj A) (b : B' ≅ L.obj B) (α : A ⟶ B) :
-    hL.conjAddEquiv a b α = a.hom ≫ L.map α ≫ b.inv := rfl
+    (FullyFaithful.conjAddEquiv hL a b α) = a.hom ≫ L.map α ≫ b.inv := rfl
 
 /-- `homCongr` as an additive equivalence is conjugation. -/
 theorem Linear.homCongr_toAddEquiv_apply (k : Type*) {C : Type*} [Category* C] [Semiring k]
@@ -196,8 +199,9 @@ end CategoryTheory
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `ι` is additive. -/
 theorem additive_toSpacesEtaleModules (X : AlgebraicSpaces B S hS) :
@@ -214,15 +218,16 @@ end AlgebraicGeometry.Space
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S)
 
 section
 variable {X Y : E.Spaces} (g : Y ⟶ X)
 
 /-- Transpose of `ψ_g`. -/
 theorem homEquiv_pullbackTopos_iso_restriction_pullbackTopos_hom
-    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [F.IsQuasicoherentOnSite] :
+    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     (smallEtaleRingedSiteHom E g).pullbackPushforwardAdjunctionTopos.homEquiv F
         ((SheafOfModules.pushforward.{u + 1} (inclusionFunctorSharp E g)).obj
         ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj F))
@@ -253,7 +258,7 @@ theorem homEquiv_pullbackTopos_iso_restriction_pullbackTopos_hom
             := by
   dsimp only [pullbackTopos_iso_restriction_pullbackTopos, Iso.trans_hom, Iso.symm_hom,
     Iso.app_hom, Functor.mapIso_hom, asIso_hom]
-  refine (Adjunction.homEquiv_leftAdjointUniq_inv_app_comp _ _ F _).trans ?_
+  refine (CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp _ _ F _).trans ?_
   refine (Adjunction.homEquiv_ofNatIsoRight_apply _ _ _).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine eq_whisker ?_ _
@@ -389,7 +394,7 @@ theorem homEquiv_inclusionPullbackTransition_app
           (ringCompatible_inclusionFunctorTransition E h f)).app M)
         ((Space.spacesEtaleRingedSiteHom E.fppfSite S E.fppf_mem h).pushforwardToposIso.hom.app _))
             := by
-  refine (Adjunction.homEquiv_leftAdjointUniq_inv_app_comp _ _ _ _).trans ?_
+  refine (CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_inv_app_comp _ _ _ _).trans ?_
   refine (Adjunction.homEquiv_ofNatIsoRight_apply _ _ _).trans ?_
   refine eq_whisker ?_ _
   have e := (Space.spacesEtaleRingedSiteHom E.fppfSite S E.fppf_mem h).siteTransitionPullback_app
@@ -400,7 +405,7 @@ theorem homEquiv_inclusionPullbackTransition_app
 /-- `ψ_{h ≫ f}` after the composition comparison of pullbacks is `h_{small}^*ψ_f` followed by
 `D_{h,f}`. -/
 theorem pullbackCompIso_hom_app_comp_pullbackTopos_iso_restriction
-    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [F.IsQuasicoherentOnSite] :
+    (F : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] :
     (smallEtaleRingedSiteHomPullbackCompIso E h f).hom.app F ≫
         (pullbackTopos_iso_restriction_pullbackTopos E (h ≫ f) F).hom =
       (smallEtaleRingedSiteHom E h).pullbackTopos.map
@@ -414,7 +419,7 @@ theorem pullbackCompIso_hom_app_comp_pullbackTopos_iso_restriction
   have h3 := homEquiv_pullbackTopos_iso_restriction_pullbackTopos_hom E (h ≫ f) F
   have h4 := siteTransition_comp_inclusionFunctorTransition E h f
       ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj F)
-  refine Adjunction.leftAdjointCompIso_hom_app_comp_eq
+  refine CategoryTheory.Adjunction.leftAdjointCompIso_hom_app_comp_eq
     (smallEtaleRingedSiteHom E f).pullbackPushforwardAdjunctionTopos
     (smallEtaleRingedSiteHom E h).pullbackPushforwardAdjunctionTopos
     (smallEtaleRingedSiteHom E (h ≫ f)).pullbackPushforwardAdjunctionTopos
@@ -551,8 +556,8 @@ def toSpacesEtaleModulesPullbackIso {Y : E.Spaces} (f : Y ⟶ X)
 
 /-- The structure sheaf of `X_{spaces,étale}` is a quasi-coherent module. -/
 theorem isQuasicoherentOnSite_unit_modules (X : E.Spaces) :
-    (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj
-        X.property).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj
+        X.property)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentation.{u + 1, u, u}
     Stacks.SheafOfModules.presentationUnit.{u, u, u + 1}
 
@@ -577,7 +582,7 @@ end Components
 section Components2
 
 variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property)
-  [hF : F.IsQuasicoherentOnSite]
+  [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)]
 
 /-- The additive equivalence `Hom(f^*𝒪_X, f^*F) ≃+ Hom(f_{small}^*(ι𝒪_X), f_{small}^*(ιF))`
 induced by the fully faithful functor `ι` and the isomorphisms `θ_f`. -/
@@ -589,8 +594,8 @@ def associatedSectionsEquivSpacesEtale {Y : E.Spaces} (f : Y ⟶ X) :
           ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj (SheafOfModules.unit _))) ⟶
           ((smallEtaleRingedSiteHom E f).pullbackTopos.obj
           ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj F))) :=
-  (Space.fullyFaithfulToSpacesEtaleModules E.fppfSite S E.fppf_mem Y).conjAddEquiv
-    (toSpacesEtaleModulesPullbackIso E f _) (toSpacesEtaleModulesPullbackIso E f F)
+  (CategoryTheory.Functor.FullyFaithful.conjAddEquiv (Space.fullyFaithfulToSpacesEtaleModules E.fppfSite S E.fppf_mem Y)
+    (toSpacesEtaleModulesPullbackIso E f _) (toSpacesEtaleModulesPullbackIso E f F))
 
 /-- Step B. -/
 def spacesEtaleEquivRestriction {Y : E.Spaces} (f : Y ⟶ X) :
@@ -643,7 +648,7 @@ end Components2
 
 /-- `D_{h,f}` is invertible on `π_X^*𝓖` for `𝓖` quasi-coherent. -/
 theorem isIso_inclusionPullbackTransition_pullback {X Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
-    (G : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [G.IsQuasicoherentOnSite] :
+    (G : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)] :
     IsIso (inclusionPullbackTransition E h f
       ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj G)) := by
   have := isIso_inclusionFunctorTransitionPullback_app_pullback E h f G
@@ -659,7 +664,7 @@ attribute [local instance] isQuasicoherentOnSite_unit_modules
   Space.isQuasicoherentOnSite_toSpacesEtaleModules
 
 variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property)
-  [hF : F.IsQuasicoherentOnSite] {Z : E.Spaces}
+  [hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)] {Z : E.Spaces}
 
 omit hF in
 /-- The value of `associatedSectionsEquivSpacesEtale` on a morphism. -/
@@ -684,10 +689,10 @@ theorem associatedSectionsEquivSpacesEtale_apply {Y : E.Spaces} (f : Y ⟶ X)
             (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem Y).O)) _ _ _
             (toSpacesEtaleModulesPullbackIso E f F))) :=
   (DFunLike.congr_fun (show associatedSectionsEquivSpacesEtale E F
-      f = (Space.fullyFaithfulToSpacesEtaleModules E.fppfSite S E.fppf_mem
-        Y).conjAddEquiv (toSpacesEtaleModulesPullbackIso E f _)
-        (toSpacesEtaleModulesPullbackIso E f F) from rfl) α).trans
-    (Functor.FullyFaithful.conjAddEquiv_apply
+      f = (CategoryTheory.Functor.FullyFaithful.conjAddEquiv (Space.fullyFaithfulToSpacesEtaleModules E.fppfSite S E.fppf_mem
+        Y) (toSpacesEtaleModulesPullbackIso E f _)
+        (toSpacesEtaleModulesPullbackIso E f F)) from rfl) α).trans
+    (CategoryTheory.Functor.FullyFaithful.conjAddEquiv_apply
       (Space.fullyFaithfulToSpacesEtaleModules E.fppfSite S E.fppf_mem Y)
       (toSpacesEtaleModulesPullbackIso E f _)
       (toSpacesEtaleModulesPullbackIso E f F) α)
@@ -705,7 +710,7 @@ theorem spacesEtaleEquivRestriction_apply {Y : E.Spaces} (f : Y ⟶ X)
       f = (Linear.homCongr ℤ
         (pullbackTopos_iso_restriction_pullbackTopos E f _)
         (pullbackTopos_iso_restriction_pullbackTopos E f _)).toAddEquiv from rfl) β).trans
-    (Linear.homCongr_toAddEquiv_apply ℤ
+    (CategoryTheory.Linear.homCongr_toAddEquiv_apply ℤ
         (pullbackTopos_iso_restriction_pullbackTopos E f _)
         (pullbackTopos_iso_restriction_pullbackTopos E f _) β)
 
@@ -716,7 +721,7 @@ theorem spacesEtaleEquivRestriction_conjHom {Y : E.Spaces} (f : Y ⟶ X) (h : Z 
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) :
     spacesEtaleEquivRestriction E F (h ≫ f)
         (associatedSectionsEquivSpacesEtale E F (h ≫ f)
-          (Functor.conjHom (Space.modulePullbackCompIso E.fppfSite S E.fppf_mem h f).symm α)) =
+          (CategoryTheory.Functor.conjHom (Space.modulePullbackCompIso E.fppfSite S E.fppf_mem h f).symm α)) =
       @CategoryStruct.comp (SheafOfModules.{u + 1} (spacesEtaleRingSheaf E Z)) _ _ _ _
         (inv (inclusionPullbackTransition E h f
           ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
@@ -727,7 +732,7 @@ theorem spacesEtaleEquivRestriction_conjHom {Y : E.Spaces} (f : Y ⟶ X) (h : Z 
         inclusionPullbackTransition E h f
           ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
             ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj F))) := by
-  have key := conj_square_AB
+  have key := CategoryTheory.conj_square_AB
     (𝒞Y := SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedTopos E.fppfSite S E.fppf_mem Y).O))
@@ -800,7 +805,7 @@ theorem restrictionUnitIso_hom_comp_val_app {Y : E.Spaces} (f : Y ⟶ X)
           (Space.SpacesEtale.final E.fppfSite S E.fppf_mem Y)) from
         (1 : (bigEtaleRingSheaf E X).obj.obj (Opposite.op ((inclusionFunctor E f).obj
             (Space.SpacesEtale.final E.fppfSite S E.fppf_mem Y))))) :=
-  SheafOfModules.comp_val_app_eq_of_heq rfl _ _ (by heq_congr) γ _ _ _ (by heq_congr)
+  CategoryTheory.SheafOfModules.comp_val_app_eq_of_heq rfl _ _ (by heq_congr) γ _ _ _ (by heq_congr)
 
 omit hF in
 /-- The unit comparison commutes with `D_{h,f}`. -/
@@ -830,7 +835,7 @@ theorem restrictionUnit_comp_transition {Y : E.Spaces} (f : Y ⟶ X) (h : Z ⟶ 
         inclusionPullbackTransition E h f
           ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
             ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj F))) := by
-  have e1 := comp_inv_comp_map_comp_eq (smallEtaleRingedSiteHom E h).pullbackTopos
+  have e1 := CategoryTheory.comp_inv_comp_map_comp_eq (smallEtaleRingedSiteHom E h).pullbackTopos
     (inclusionPullbackTransition E h f (SheafOfModules.unit (bigEtaleRingSheaf E X)))
     (inclusionPullbackTransition E h f
           ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
@@ -905,7 +910,7 @@ theorem restrictionEquivSections_transition {Y : E.Spaces} (f : Y ⟶ X) (h : Z 
         inclusionPullbackTransition E h f
           ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
             ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj F))))
-  have k2 := SheafOfModules.val_app_congr (restrictionUnit_comp_transition E F f h γ)
+  have k2 := CategoryTheory.SheafOfModules.val_app_congr (restrictionUnit_comp_transition E F f h γ)
     (Opposite.op (Space.SpacesEtale.final E.fppfSite S E.fppf_mem Z))
         (show ((SheafOfModules.pushforward.{u + 1} (inclusionFunctorSharp E (h ≫ f))).obj
           (SheafOfModules.unit (bigEtaleRingSheaf E X))).val.obj (Opposite.op
@@ -980,7 +985,7 @@ theorem associatedSectionsEquivRestriction_conjHom {Y : E.Spaces} (f : Y ⟶ X) 
         (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) :
     associatedSectionsEquivRestriction E F g
-        (Functor.conjHom (Space.modulePullbackTriangle E.fppfSite S E.fppf_mem hg) α) =
+        (CategoryTheory.Functor.conjHom (Space.modulePullbackTriangle E.fppfSite S E.fppf_mem hg) α) =
       ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
         ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj F)).val.presheaf.map v.op
           (associatedSectionsEquivRestriction E F f α) := by
@@ -1013,7 +1018,7 @@ theorem associatedSectionsAddEquiv_naturality {Y Y' : Over X} (m : Y' ⟶ Y)
         (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem Y.hom).obj F) :
     associatedSectionsAddEquiv E F Y'
-        (Functor.conjHom (Space.modulePullbackTriangle E.fppfSite S E.fppf_mem (Over.w m)) α) =
+        (CategoryTheory.Functor.conjHom (Space.modulePullbackTriangle E.fppfSite S E.fppf_mem (Over.w m)) α) =
       ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
         ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj F)).val.presheaf.map m.op
           (associatedSectionsAddEquiv E F Y α) := by
@@ -1029,10 +1034,11 @@ theorem associatedSectionsAddEquiv_naturality {Y Y' : Over X} (m : Y' ⟶ Y)
     (associatedSectionsEquivRestriction_conjHom E F Y.hom m.left (Over.w m)
       ((overFinalIso E Y').inv ≫ m ≫ (overFinalIso E Y).hom)
       ((Category.id_comp _).trans (Category.comp_id _)) α)).trans ?_
-  exact Functor.map_op_map_op_apply_eq _ _ _ _ _ (Iso.hom_inv_id_assoc _ _) _
+  exact CategoryTheory.Functor.map_op_map_op_apply_eq _ _ _ _ _ (Iso.hom_inv_id_assoc _ _) _
 
 end AB
 
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

@@ -59,7 +59,7 @@ universe u
 
 namespace Stacks.Divisors
 
-variable {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
 
 /-- **The generic value of a meromorphic section.** On an integral scheme the meromorphic sections
 of a quasi-coherent module `F` are the elements of its generic stalk `F_η`; this is the element of

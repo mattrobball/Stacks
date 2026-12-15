@@ -44,8 +44,8 @@ exact direct image along `i` over the base rings.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -60,16 +60,16 @@ section Registration
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
-  [hI : Stacks.Divisors.IsEffectiveCartierDivisor I] (hlog : f.HasLogPolesDeRhamComplex I)
+  [hI : Stacks.Divisors.IsEffectiveCartierDivisor I] (hlog : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I))
 
 /-- **`ξ'`**: the map `Ω^•_{X/S} ⟶ Ω^•_{X/S}[2]` of Stacks Tag 0FU7 in `D(X, f^{-1}𝒪_S)` for the
 de Rham first Chern class `ξ = c₁^{dR}(𝒪_X(-Y))` of the ideal sheaf of the divisor. -/
 abbrev idealChernMorphism :=
-  AlgebraicGeometry.SheafOfModules.deRhamClassMorphism (Scheme.Hom.deRhamAlgebras f)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f)) 2
+  AlgebraicGeometry.SheafOfModules.deRhamClassMorphism (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)) 2
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass (X := X.toRingedSpace)
-      (Scheme.Hom.deRhamAlgebras f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
       (idealSituation f I).L
       (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ (idealSituation f I).L
         (idealSituation f I).invertible))
@@ -79,14 +79,14 @@ the de Rham first Chern class `ζ = c₁^{dR}(𝒪_X(-Y)|_Y)` of the restriction
 sheaf of the divisor. -/
 abbrev divisorChernMorphism :=
   AlgebraicGeometry.SheafOfModules.deRhamClassMorphism
-    (Scheme.Hom.deRhamAlgebras (divisorSituation f I).f)
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (divisorSituation f I).f)
     (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-      (Scheme.Hom.deRhamAlgebras (divisorSituation f I).f)) 2
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (divisorSituation f I).f)) 2
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyFirstChernClass
       (X := (divisorSituation f I).X.toRingedSpace)
-      (Scheme.Hom.deRhamAlgebras (divisorSituation f I).f)
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (divisorSituation f I).f)
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras (divisorSituation f I).f))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (divisorSituation f I).f))
       (divisorSituation f I).L
       (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ (divisorSituation f I).L
         (divisorSituation f I).invertible))
@@ -97,8 +97,8 @@ forms followed by the boundary map of the shifted log poles sequence. -/
 delta of the shifted sequence of 0FMW composed with the restriction of forms"]
 theorem idealChernMorphism_eq_comp_boundary :
     idealChernMorphism f I =
-      DerivedCategory.Q.map (Scheme.Hom.divisorRestrictionInt f I) ≫
-        (Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary :=
+      DerivedCategory.Q.map (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I) ≫
+        (AlgebraicGeometry.Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary :=
   (idealSituation f I).residueShiftedSequence_boundary_eq_deRhamClassMorphism.symm.trans
     (residueShiftedSequence_boundary_eq f I hlog)
 
@@ -109,9 +109,9 @@ image along `i : Y ⟶ X` and `Ω^•_{Y/S}` identified with its direct image by
 forms in degree two is the map of 0FU7 on Y for c_1^dR(O_X(-Y)|_Y), read on X through the exact
 direct image along the closed immersion"]
 theorem logPolesBoundary_comp_restriction_eq :
-    (Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary ≫
+    (AlgebraicGeometry.Scheme.Hom.logPolesShiftedSequence f hI hlog).boundary ≫
         (DerivedCategory.Q.map
-          (Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I))⟦(2 : ℤ)⟧' =
+          (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I))⟦(2 : ℤ)⟧' =
       DerivedCategory.Q.map (divisorDeRhamIntHom f I) ≫
         divisorPushforwardDerivedMap f I (divisorChernMorphism f I) := by
   refine (logPolesShiftedSequence_boundary_comp_restriction f I hlog).trans ?_
@@ -128,8 +128,8 @@ direct image along the closed immersion"]
 theorem idealChernMorphism_comp_restriction :
     idealChernMorphism f I ≫
         (DerivedCategory.Q.map
-          (Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I))⟦(2 : ℤ)⟧' =
-      DerivedCategory.Q.map (Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I) ≫
+          (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I))⟦(2 : ℤ)⟧' =
+      DerivedCategory.Q.map (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I) ≫
         divisorPushforwardDerivedMap f I (divisorChernMorphism f I) := by
   refine (congrArg (· ≫ _) (idealChernMorphism_eq_comp_boundary f I hlog)).trans ?_
   refine (Category.assoc _ _ _).trans ?_

@@ -15,6 +15,7 @@ Tags covered: 04B5.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
@@ -28,3 +29,4 @@ represented by `U` is an isomorphism of sheaves. -/
 def SheafTheoreticallyEmpty [HasWeakSheafify J (Type v)] (U : C) : Prop :=
   IsIso ((presheafToSheaf J (Type v)).map
     (initial.to ((yoneda (C := C)).obj U)))
+end Stacks

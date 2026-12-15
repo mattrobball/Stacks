@@ -86,7 +86,7 @@ by `letI` in the statements that need them rather than assumed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Homology
 
@@ -218,7 +218,7 @@ The two composition comparisons are computed by
 `Stacks.Homology.mapDerivedCategoryCompIso_refl_eq` has identified them with the ones
 `CategoryTheory.TwoSquare.mapDerivedCategory` is built from, and the middle factor by
 `CategoryTheory.NatTrans.mapDerivedCategory_factorsh_hom`. -/
-theorem _root_.CategoryTheory.TwoSquare.mapDerivedCategory_app_Qh
+theorem _root_.Stacks.CategoryTheory.TwoSquare.mapDerivedCategory_app_Qh
     (T : A ⥤ B) (L : A ⥤ C) (R : B ⥤ E) (Bo : C ⥤ E)
     [T.Additive] [L.Additive] [R.Additive] [Bo.Additive]
     [PreservesFiniteLimits T] [PreservesFiniteColimits T]
@@ -227,7 +227,7 @@ theorem _root_.CategoryTheory.TwoSquare.mapDerivedCategory_app_Qh
     [PreservesFiniteLimits Bo] [PreservesFiniteColimits Bo]
     (α : CategoryTheory.TwoSquare T L R Bo)
     (M : HomotopyCategory A (ComplexShape.up ℤ)) :
-    α.mapDerivedCategory.app (DerivedCategory.Qh.obj M) =
+    (CategoryTheory.TwoSquare.mapDerivedCategory α).app (DerivedCategory.Qh.obj M) =
       R.mapDerivedCategory.map (T.mapDerivedCategoryFactorsh.hom.app M) ≫
         R.mapDerivedCategoryFactorsh.hom.app
             ((T.mapHomotopyCategory (ComplexShape.up ℤ)).obj M) ≫
@@ -244,7 +244,7 @@ theorem _root_.CategoryTheory.TwoSquare.mapDerivedCategory_app_Qh
       (NatTrans.mapDerivedCategory α).app _ ≫
       (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso L Bo).hom.app _ = _
   exact qh_chase _ _ _ _ _ _ _ _ _ _ _ _ _ (compIso_inv_app_comp_factorsh T R M)
-    (NatTrans.mapDerivedCategory_factorsh_hom α M) (compIso_inv_app_comp_factorsh L Bo M)
+    (CategoryTheory.NatTrans.mapDerivedCategory_factorsh_hom α M) (compIso_inv_app_comp_factorsh L Bo M)
     ((Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso L Bo).hom_inv_id_app _)
     (Bo.mapDerivedCategoryFactorsh.hom_inv_id_app _) hb1
 
@@ -273,7 +273,7 @@ This is the three statements of
 intermediate 2-cells — the vertically transported square and the vertically transported mate —
 written out as composites of whiskerings, which is what makes their componentwise descriptions
 hold by `rfl`. -/
-theorem mateEquiv_transport_app (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
+theorem _root_.Stacks.CategoryTheory.mateEquiv_transport_app (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (e₁ : L₁ ≅ L₁') (e₂ : L₂ ≅ L₂') (d₁ : R₁ ≅ R₁') (d₂ : R₂ ≅ R₂')
     (eG : G ≅ G') (eH : H ≅ H') (α : TwoSquare G L₁ L₂ H) (α₂ : TwoSquare G' L₁' L₂' H')
     (hα₂ : ∀ a : A, α₂.app a = e₂.inv.app (G'.obj a) ≫ L₂.map (eG.inv.app a) ≫ α.app a ≫
@@ -286,15 +286,15 @@ theorem mateEquiv_transport_app (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂
   have hleft : mateEquiv (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂) α₂ =
       mateEquiv adj₁ adj₂ (TwoSquare.mk _ _ _ _
         (Functor.whiskerRight eG.inv L₂ ≫ α ≫ Functor.whiskerLeft L₁ eH.hom)) :=
-    mateEquiv_ofNatIsoLeft adj₁ adj₂ e₁ e₂ _ α₂ fun a => by
+    Stacks.CategoryTheory.mateEquiv_ofNatIsoLeft adj₁ adj₂ e₁ e₂ _ α₂ fun a => by
       rw [hα₂]; simp only [TwoSquare.mk, NatTrans.comp_app, Functor.whiskerRight_app,
         Functor.whiskerLeft_app, Category.assoc]
   have hcv : TwoSquare.mk _ _ _ _ (Functor.whiskerLeft R₁ eG.inv ≫
         (mateEquiv adj₁ adj₂ α) ≫ Functor.whiskerRight eH.hom R₂) =
       mateEquiv adj₁ adj₂ (TwoSquare.mk _ _ _ _
         (Functor.whiskerRight eG.inv L₂ ≫ α ≫ Functor.whiskerLeft L₁ eH.hom)) :=
-    mateEquiv_conj_vertical adj₁ adj₂ eG eH α _ (fun _ => rfl) _ fun _ => rfl
-  have hright := mateEquiv_ofNatIsoRight (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂) d₁ d₂ α₂
+    Stacks.CategoryTheory.mateEquiv_conj_vertical adj₁ adj₂ eG eH α _ (fun _ => rfl) _ fun _ => rfl
+  have hright := Stacks.CategoryTheory.mateEquiv_ofNatIsoRight (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂) d₁ d₂ α₂
     (TwoSquare.mk _ _ _ _ (Functor.whiskerRight d₁.inv G' ≫
       (mateEquiv (adj₁.ofNatIsoLeft e₁) (adj₂.ofNatIsoLeft e₂) α₂) ≫
         Functor.whiskerLeft H' d₂.hom)) fun _ => rfl

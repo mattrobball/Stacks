@@ -88,16 +88,18 @@ arrangement of `Stacks.Sites.coeffFunctor` and `Stacks.Sites.coeffRestrict`.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe m u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (W : SmallEtale B S hS F) (G : Modules.{u, max u m} B S hS F hF)
 
@@ -128,7 +130,7 @@ scheme, in the `AlgebraicGeometry.Scheme.Γ` spelling that
 `AlgebraicGeometry.Space.chartRing_eq_gammaTop`. -/
 @[instance_reducible]
 def instModuleChartGammaSections :
-    Module (Scheme.Γ.obj (op (chartScheme W)) : Type u)
+    Module (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)
       ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m)) :=
   inferInstanceAs (Module (chartRing B S hS F hF W)
     ((chartAbelianPresheaf B S hS F hF G).obj (op W)))
@@ -140,7 +142,7 @@ attribute [local instance] AlgebraicGeometry.Space.SmallEtale.instModuleChartGam
 `AlgebraicGeometry.Space.SmallEtale.sliceToOver`, which is the algebra the coefficient presheaf
 tensors with. -/
 abbrev sliceGammaAlg :
-    (Over W)ᵒᵖ ⥤ CommAlgCat.{u} (ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u)) :=
+    (Over W)ᵒᵖ ⥤ CommAlgCat.{u} (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)) :=
   (sliceToOver B S hS F W).op ⋙ overGammaAlg (chartScheme W)
 
 /-- The sections of `G` over an object of the slice are a module over its coordinate algebra:
@@ -175,10 +177,10 @@ abbrev chartCoeffRestrict (Z : (Over W)ᵒᵖ) :
 /-- Restriction is semilinear over the lifted base ring, which acts on the sections at `Z`
 through the coordinate algebra of `Z`. -/
 theorem chartCoeffRestrict_smul (Z : (Over W)ᵒᵖ)
-    (c : ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u))
+    (c : ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u))
     (x : ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m))) :
     chartCoeffRestrict B S hS F hF W G Z (c • x) =
-      algebraMap (ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u))
+      algebraMap (ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u))
           (((sliceGammaAlg B S hS F W).obj Z : CommAlgCat.{u} _) : Type u) c •
         chartCoeffRestrict B S hS F hF W G Z x :=
   chartAbelianPresheaf_map_smul B S hS F hF G Z.unop.hom c.down x
@@ -217,7 +219,7 @@ theorem chartTensorBilin_apply (Z : (Over W)ᵒᵖ)
 /-- The bilinear data is balanced over the lifted base ring, so it descends to the tensor
 product. -/
 theorem chartTensorBilin_balanced (Z : (Over W)ᵒᵖ)
-    (c : ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u))
+    (c : ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u))
     (a : (((sliceGammaAlg B S hS F W).obj Z : CommAlgCat.{u} _) : Type u))
     (x : ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m))) :
     chartTensorBilin B S hS F hF W G Z (c • a) x =
@@ -239,7 +241,7 @@ theorem tensorToChartSectionsApp_tmul (Z : (Over W)ᵒᵖ)
     (a : (((sliceGammaAlg B S hS F W).obj Z : CommAlgCat.{u} _) : Type u))
     (x : ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m))) :
     tensorToChartSectionsApp B S hS F hF W G Z
-        (a ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u)] x) =
+        (a ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)] x) =
       a • chartCoeffRestrict B S hS F hF W G Z x :=
   (TensorProduct.liftAddHom_tmul (chartTensorBilin B S hS F hF W G Z)
     (chartTensorBilin_balanced B S hS F hF W G Z) a x).trans
@@ -252,9 +254,9 @@ theorem overTensorPresheaf_slice_map_tmul {Z Z' : (Over W)ᵒᵖ} (g : Z ⟶ Z')
     ((sliceToOver B S hS F W).op ⋙
           overTensorPresheaf (chartScheme W)
             ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m))).map g
-        (a ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u)] x) =
+        (a ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)] x) =
       (sliceGammaAlg B S hS F W).map g a
-        ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u)] x :=
+        ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)] x :=
   rfl
 
 /-- **Naturality of the comparison, on generators.**  Stated with the tensor product spelled
@@ -265,10 +267,10 @@ theorem tensorToChartSectionsApp_naturality {Z Z' : (Over W)ᵒᵖ} (g : Z ⟶ Z
     (x : ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m))) :
     tensorToChartSectionsApp B S hS F hF W G Z'
         ((sliceGammaAlg B S hS F W).map g a
-          ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u)] x) =
+          ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)] x) =
       (chartAbelianPresheaf B S hS F hF G).map g.unop.left.op
         (tensorToChartSectionsApp B S hS F hF W G Z
-          (a ⊗ₜ[ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u)] x)) := by
+          (a ⊗ₜ[ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)] x)) := by
   rw [tensorToChartSectionsApp_tmul, tensorToChartSectionsApp_tmul, chartCoeffMap_smul]
   congr 1
   simp only [chartCoeffRestrict, ← ConcreteCategory.comp_apply,
@@ -302,7 +304,7 @@ def tensorToChartSections :
   naturality Z Z' g := by
     apply AddCommGrpCat.hom_ext
     refine addHom_ext_tmul_chart
-      (Rr := ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u))
+      (Rr := ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u))
       (Aa := (((sliceGammaAlg B S hS F W).obj Z : CommAlgCat.{u} _) : Type u))
       (Nn := ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m)))
       (Pp := ((chartAbelianPresheaf B S hS F hF G).obj (op Z'.unop.left) : Type (max u m)))
@@ -324,18 +326,18 @@ Both sides are additive maps out of `Γ(Z, 𝒪) ⊗_{ULift R} G(W)` and agree o
 `Stacks.Sites.uliftBaseTensorAddEquiv`.  Bijectivity of the latter is exactly
 `AlgebraicGeometry.Space.IsCartesianOnAffineCharts` at the structure morphism of `Z`. -/
 theorem isIso_tensorToChartSectionsApp (hG : IsCartesianOnAffineCharts G)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (Z : (Over W)ᵒᵖ)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
       Z.unop.left)) :
     IsIso (tensorToChartSectionsApp B S hS F hF W G Z) := by
   classical
   let := chartAlgebra (hF := hF) Z.unop.hom
   let := chartSectionsModule G Z.unop.hom
-  let iA : Module (Scheme.Γ.obj (op (chartScheme W)) : Type u)
+  let iA : Module (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u)
       (chartRing B S hS F hF Z.unop.left) := (chartAlgebra (hF := hF) Z.unop.hom).toModule
   let e := Stacks.Sites.uliftBaseTensorAddEquiv
-    (Scheme.Γ.obj (op (chartScheme W)) : Type u) (chartRing B S hS F hF Z.unop.left)
+    (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u) (chartRing B S hS F hF Z.unop.left)
     ((chartAbelianPresheaf B S hS F hF G).obj (op W)) iA
     (instModuleChartGammaSections B S hS F hF W G)
   obtain ⟨Ψ, hbij, hΨ⟩ : ∃ Ψ : _ →+ _, Function.Bijective Ψ ∧
@@ -346,7 +348,7 @@ theorem isIso_tensorToChartSectionsApp (hG : IsCartesianOnAffineCharts G)
         e.bijective
     · apply AddCommGrpCat.hom_ext
       refine addHom_ext_tmul_chart
-        (Rr := ULift.{u} (Scheme.Γ.obj (op (chartScheme W)) : Type u))
+        (Rr := ULift.{u} (AlgebraicGeometry.Scheme.Γ.obj (op (chartScheme W)) : Type u))
         (Aa := (((sliceGammaAlg B S hS F W).obj Z : CommAlgCat.{u} _) : Type u))
         (Nn := ((chartAbelianPresheaf B S hS F hF G).obj (op W) : Type (max u m)))
         (Pp := ((chartAbelianPresheaf B S hS F hF G).obj (op Z.unop.left) : Type (max u m)))
@@ -359,3 +361,4 @@ theorem isIso_tensorToChartSectionsApp (hG : IsCartesianOnAffineCharts G)
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

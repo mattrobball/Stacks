@@ -88,22 +88,22 @@ Equivalently, `j_{U!}` and `j_{U*}` are fully faithful. -/
 @[stacks 00Y2 "if every object of `C` has at most one morphism to `U`, the canonical maps \
   `F ⟶ j_U^{-1}j_{U!}F` and `j_U^{-1}j_{U*}F ⟶ F` are isomorphisms, for coefficients in an \
   arbitrary category `A`", sga "4 VIII 5.7" "open immersion case", sga "4 I 5.6" "special case"]
-public theorem isIso_unit_and_sheafAdjunctionCocontinuous_counit_of_isSubterminal {C : Type u}
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isIso_unit_and_sheafAdjunctionCocontinuous_counit_of_isSubterminal {C : Type u}
     [Category.{v} C] (J : GrothendieckTopology C) (U : C) (hU : IsSubterminal U) (A : Type w)
     [Category.{w'} A] [∀ (F : (Over U)ᵒᵖ ⥤ A), (Over.forget U).op.HasPointwiseRightKanExtension F]
     {L : Sheaf (J.over U) A ⥤ Sheaf J A} (adj : L ⊣ J.overPullback A U) :
     IsIso adj.unit ∧
       IsIso ((Over.forget U).sheafAdjunctionCocontinuous A (J.over U) J).counit := by
-  have : (Over.forget U).Full := (full_overForget_iff_isSubterminal U).2 hU
+  have : (Over.forget U).Full := (Stacks.full_overForget_iff_isSubterminal U).2 hU
   exact
-    ⟨Functor.isIso_unit_of_sheafPushforwardContinuous (Over.forget U) A (J.over U) J adj,
+    ⟨Stacks.CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous (Over.forget U) A (J.over U) J adj,
       inferInstance⟩
 
 /-- Let `C` be a site and `U` an object of `C` such that every object of `C` has at most one
 morphism to `U`. For an abelian sheaf `F` on `C/U` the canonical maps
 `F ⟶ j_U^{-1}j_{U!}F` and `j_U^{-1}j_{U*}F ⟶ F` are isomorphisms. -/
 @[stacks 0F6Z]
-public theorem isIso_unit_and_counit_of_isSubterminal_addCommGrpCat {C : Type u}
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isIso_unit_and_counit_of_isSubterminal_addCommGrpCat {C : Type u}
     [Category.{v} C] (J : GrothendieckTopology C) (U : C) (hU : IsSubterminal U)
     [∀ (F : (Over U)ᵒᵖ ⥤ AddCommGrpCat.{w}),
       (Over.forget U).op.HasPointwiseRightKanExtension F]
@@ -112,7 +112,7 @@ public theorem isIso_unit_and_counit_of_isSubterminal_addCommGrpCat {C : Type u}
     IsIso adj.unit ∧
       IsIso ((Over.forget U).sheafAdjunctionCocontinuous AddCommGrpCat.{w}
         (J.over U) J).counit :=
-  isIso_unit_and_sheafAdjunctionCocontinuous_counit_of_isSubterminal J U hU _ adj
+  Stacks.CategoryTheory.GrothendieckTopology.isIso_unit_and_sheafAdjunctionCocontinuous_counit_of_isSubterminal J U hU _ adj
 
 end
 
@@ -145,7 +145,7 @@ Stacks 00WQ — then no sheafification is needed: the coproduct presheaf is alre
 section
 
 universe v u
-open CategoryTheory Opposite OverShriek
+open CategoryTheory Opposite _root_.Stacks.CategoryTheory.OverShriek
 
 namespace Stacks.Sites.LowerShriekCoproduct
 
@@ -202,14 +202,14 @@ i.e. let `L` be `j_{U!}`. Then the canonical map from the coproduct presheaf
 `(φ, s)` to the section `s` of `j_{U!}G`, is an isomorphism:
 `j_{U!}G(V) = ∐_{φ ∈ Hom_C(V, U)} G(V →φ U)`. -/
 @[stacks 03HT "j_{U!}G(V) = ∐_{φ : V ⟶ U} G(V →φ U) for a subcanonical topology."]
-public theorem isIso_ofRestricted_unit {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+public theorem _root_.Stacks.CategoryTheory.OverShriek.isIso_ofRestricted_unit {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     (U : C) (hU : Presieve.IsSheaf J (yoneda.obj U))
     {L : Sheaf (J.over U) (Type v) ⥤ Sheaf J (Type v)} (adj : L ⊣ J.overPullback (Type v) U)
     (G : Sheaf (J.over U) (Type v)) :
     IsIso (ofRestricted G.obj (F := (L.obj G).obj) (adj.unit.app G).hom) :=
   isIso_ofRestricted_unit_of_isSheaf J adj G <|
     (isSheaf_iff_isSheaf_of_type J _).2 <|
-    CategoryTheory.OverShriek.isSheaf_presheaf J G.obj hU
+    isSheaf_presheaf J G.obj hU
       ((isSheaf_iff_isSheaf_of_type (J.over U) _).1 G.property)
 
 end
@@ -329,7 +329,7 @@ images. -/
   stacks 0EYV "The relocalization morphisms of a commutative square form a commutative
   square of topoi: the two composites `j_{V'/V}^{-1} ⋙ j_{U'/V'}^{-1}` and
   `j_{U/V}^{-1} ⋙ j_{U'/U}^{-1}` of inverse images are canonically isomorphic."]
-public def overMapPullbackSquare (sq : CommSq a b c d) :
+public def _root_.Stacks.CategoryTheory.GrothendieckTopology.overMapPullbackSquare (sq : CommSq a b c d) :
     J.overMapPullback A d ⋙ J.overMapPullback A b ≅
       J.overMapPullback A c ⋙ J.overMapPullback A a :=
   J.overMapPullbackComp A b d ≪≫
@@ -346,7 +346,7 @@ attached to a commutative square
 
 of `C`: the mate of the commutation isomorphism `overMapPullbackSquare` of the square of inverse
 images, through the adjunctions `j^{-1} ⊣ j_*`. -/
-public noncomputable def overMapPushforwardBaseChange (sq : CommSq a b c d)
+public noncomputable def _root_.Stacks.CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange (sq : CommSq a b c d)
     [∀ (F : (Over U)ᵒᵖ ⥤ A), (Over.map c).op.HasPointwiseRightKanExtension F]
     [∀ (F : (Over U')ᵒᵖ ⥤ A), (Over.map b).op.HasPointwiseRightKanExtension F] :
     TwoSquare ((Over.map c).sheafPushforwardCocontinuous A (J.over U) (J.over V))
@@ -354,7 +354,7 @@ public noncomputable def overMapPushforwardBaseChange (sq : CommSq a b c d)
       ((Over.map b).sheafPushforwardCocontinuous A (J.over U') (J.over V')) :=
   mateEquiv ((Over.map c).sheafAdjunctionCocontinuous A (J.over U) (J.over V))
     ((Over.map b).sheafAdjunctionCocontinuous A (J.over U') (J.over V'))
-    (TwoSquare.mk _ _ _ _ (J.overMapPullbackSquare A sq).hom)
+    (TwoSquare.mk _ _ _ _ ((Stacks.CategoryTheory.GrothendieckTopology.overMapPullbackSquare J A sq)).hom)
 
 section
 
@@ -367,9 +367,9 @@ omit [∀ (F : (Over U')ᵒᵖ ⥤ A), (Over.map b).op.HasPointwiseRightKanExten
 /-- The presheaf map whose transpose is the base change transformation is the right extension
 obtained from the counit of `j_{U/V, *}` by composing with the 2-square of relocalization
 functors. -/
-private lemma overMapPullbackSquare_comp_counit_hom (sq : CommSq a b c d)
+private lemma _root_.Stacks.CategoryTheory.GrothendieckTopology.overMapPullbackSquare_comp_counit_hom (sq : CommSq a b c d)
     (F : Sheaf (J.over U) A) :
-    ((J.overMapPullbackSquare A sq).hom.app
+    (((Stacks.CategoryTheory.GrothendieckTopology.overMapPullbackSquare J A sq)).hom.app
             (((Over.map c).sheafPushforwardCocontinuous A (J.over U) (J.over V)).obj F) ≫
           (J.overMapPullback A a).map
             (((Over.map c).sheafAdjunctionCocontinuous A (J.over U) (J.over V)).counit.app
@@ -377,7 +377,7 @@ private lemma overMapPullbackSquare_comp_counit_hom (sq : CommSq a b c d)
       ((Functor.RightExtension.mk _ ((Over.map c).op.ranCounit.app F.obj)).compTwoSquare
           (overMapSquare sq).op).hom := by
   ext X
-  dsimp [overMapPullbackSquare]
+  dsimp [Stacks.CategoryTheory.GrothendieckTopology.overMapPullbackSquare]
   rw [overMapSquare_natTrans_app]
   simp only [Functor.sheafAdjunctionCocontinuous_counit_app_hom,
     Functor.ranAdjunction_counit,
@@ -397,20 +397,20 @@ private lemma overMapPullbackSquare_comp_counit_hom (sq : CommSq a b c d)
 
 /-- The base change transformation, at a sheaf, has as underlying presheaf map the transpose of
 the presheaf map of `overMapPullbackSquare_comp_counit_hom`. -/
-private lemma overMapPushforwardBaseChange_natTrans_app_hom (sq : CommSq a b c d)
+private lemma _root_.Stacks.CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange_natTrans_app_hom (sq : CommSq a b c d)
     (F : Sheaf (J.over U) A) :
-    ((J.overMapPushforwardBaseChange A sq).app F).hom =
+    (((Stacks.CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange J A sq)).app F).hom =
       ((Over.map b).op.ranAdjunction A).homEquiv _ _
         ((Functor.RightExtension.mk _ ((Over.map c).op.ranCounit.app F.obj)).compTwoSquare
             (overMapSquare sq).op).hom := by
   change
     ((mateEquiv ((Over.map c).sheafAdjunctionCocontinuous A (J.over U) (J.over V))
               ((Over.map b).sheafAdjunctionCocontinuous A (J.over U') (J.over V'))
-              (TwoSquare.mk _ _ _ _ (J.overMapPullbackSquare A sq).hom)).app
+              (TwoSquare.mk _ _ _ _ ((Stacks.CategoryTheory.GrothendieckTopology.overMapPullbackSquare J A sq)).hom)).app
           F).hom =
       _
   rw [mateEquiv_app, Functor.sheafAdjunctionCocontinuous_homEquiv_apply_hom,
-    overMapPullbackSquare_comp_counit_hom]
+    Stacks.CategoryTheory.GrothendieckTopology.overMapPullbackSquare_comp_counit_hom]
   rfl
 
 end
@@ -429,14 +429,14 @@ of `C` is cartesian, then the relocalization morphisms satisfy base change,
 @[stacks 0EYV "For a cartesian square, the base change transformation
   `j_{V'/V}^{-1} ∘ j_{U/V,*} ⟶ j_{U'/V',*} ∘ j_{U'/U}^{-1}` of the relocalization morphisms is an
   isomorphism."]
-public theorem isIso_overMapPushforwardBaseChange (hsq : IsPullback a b c d)
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isIso_overMapPushforwardBaseChange (hsq : IsPullback a b c d)
     [∀ (F : (Over U)ᵒᵖ ⥤ A), (Over.map c).op.HasPointwiseRightKanExtension F]
     [∀ (F : (Over U')ᵒᵖ ⥤ A), (Over.map b).op.HasPointwiseRightKanExtension F] :
-    IsIso (J.overMapPushforwardBaseChange A hsq.toCommSq) := by
+    IsIso ((Stacks.CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange J A hsq.toCommSq)) := by
   have := guitartExact_overMapSquare hsq
   rw [NatTrans.isIso_iff_isIso_app]
   intro F
-  rw [← ObjectProperty.isIso_hom_iff, overMapPushforwardBaseChange_natTrans_app_hom]
+  rw [← ObjectProperty.isIso_hom_iff, Stacks.CategoryTheory.GrothendieckTopology.overMapPushforwardBaseChange_natTrans_app_hom]
   exact
     (Functor.isIso_ranAdjunction_homEquiv_iff _ _).2
       ((Functor.isPointwiseRightKanExtensionOfIsRightKanExtension ((Over.map c).op.ran.obj F.obj)

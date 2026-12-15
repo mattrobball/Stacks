@@ -38,23 +38,25 @@ the reduced closed complement of `U`. Such a square is cocartesian: `W` is the p
 * [Stacks Project, Tag 0DFC](https://stacks.math.columbia.edu/tag/0DFC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Presheaves of types on the big fppf site have pullbacks (supplied once, since instance search
 for them through the functor category times out). -/
 local instance (priority := high) hasPullbacks_presheaf_elementaryDistinguishedSquarePushout
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
 local instance (priority := high) hasPullback_presheaf_elementaryDistinguishedSquarePushout
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -86,7 +88,7 @@ private theorem pullback_overlap_condition {C : Type*} [Category C] [HasPullback
 /-- A point of the ambient space lying on a subspace over which a morphism restricts to an
 isomorphism is in the image of that morphism on points. -/
 private theorem exists_point_of_isIso_fromPreimage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (D : Subfunctor W) (f : V ⟶ W) (x : points B S hS W)
     (hx : x ∈ Set.range (pointsMap B S hS D.toFunctor D.ι))
@@ -101,7 +103,7 @@ private theorem exists_point_of_isIso_fromPreimage
 /-- Every point of the target of an elementary distinguished square lies either on the open
 subspace or in the image of the étale morphism. -/
 private theorem points_covered_by_open_or_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f)
@@ -120,7 +122,7 @@ private theorem points_covered_by_open_or_etale
 /-- The open subspace and the étale morphism of an elementary distinguished square form an
 étale covering of the target. -/
 private theorem isEtaleCovering_elementaryDistinguishedSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
@@ -146,7 +148,7 @@ private theorem isEtaleCovering_elementaryDistinguishedSquare
 /-- The open subspace and the étale morphism of an elementary distinguished square form an
 fppf covering of the target. -/
 private theorem isFppfCovering_elementaryDistinguishedSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
@@ -159,17 +161,17 @@ private theorem isFppfCovering_elementaryDistinguishedSquare
 /-- Every point of `V ×_W V` lies either on the relative diagonal of `f` or on the part of
 `V ×_W V` lying over the open subspace `U`. -/
 private theorem overlap_points_covered_by_diagonal_or_open
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f)
-    (x : points B S hS (pullback f f)) :
+    (x : points B S hS (Limits.pullback f f)) :
     x ∈ Set.range (pointsMap B S hS V (pullback.diagonal f)) ∨
-      x ∈ Set.range (pointsMap B S hS (pullback U.ι (pullback.fst f f ≫ f))
+      x ∈ Set.range (pointsMap B S hS (Limits.pullback U.ι (pullback.fst f f ≫ f))
         (pullback.snd U.ι (pullback.fst f f ≫ f))) := by
   classical
-  set q : pullback f f ⟶ W := pullback.fst f f ≫ f with hq
-  by_cases hy : pointsMap B S hS (pullback f f) q x ∈
+  set q : Limits.pullback f f ⟶ W := pullback.fst f f ≫ f with hq
+  by_cases hy : pointsMap B S hS (Limits.pullback f f) q x ∈
       Set.range (pointsMap B S hS U.toFunctor U.ι)
   · obtain ⟨z, hz⟩ := hy
     obtain ⟨t, -, ht⟩ :=
@@ -181,19 +183,19 @@ private theorem overlap_points_covered_by_diagonal_or_open
             (Set.range (pointsMap B S hS U.toFunctor U.ι))ᶜ :=
       ⟨_, h.isIsoOverComplement,
         range_pointsMap_ι_reducedClosedSubspace B S hS W hW _ h.isClosedComplement⟩
-    have hyD : pointsMap B S hS (pullback f f) q x ∈
+    have hyD : pointsMap B S hS (Limits.pullback f f) q x ∈
         Set.range (pointsMap B S hS D.toFunctor D.ι) := by
       rwa [hrange]
     obtain ⟨d, hd⟩ := hyD
     obtain ⟨t, -, ht⟩ :=
       exists_points_of_isPullback B S hS (IsPullback.of_hasPullback D.ι q) d x hd
-    set sD : pullback D.ι q ⟶ D.toFunctor := pullback.fst D.ι q with hsD
-    set sR : pullback D.ι q ⟶ pullback f f := pullback.snd D.ι q with hsR
-    set a₁ : pullback D.ι q ⟶ V := sR ≫ pullback.fst f f with ha₁
-    set a₂ : pullback D.ι q ⟶ V := sR ≫ pullback.snd f f with ha₂
+    set sD : Limits.pullback D.ι q ⟶ D.toFunctor := pullback.fst D.ι q with hsD
+    set sR : Limits.pullback D.ι q ⟶ Limits.pullback f f := pullback.snd D.ι q with hsR
+    set a₁ : Limits.pullback D.ι q ⟶ V := sR ≫ pullback.fst f f with ha₁
+    set a₂ : Limits.pullback D.ι q ⟶ V := sR ≫ pullback.snd f f with ha₂
     obtain ⟨h₁, h₂⟩ := pullback_overlap_condition D.ι f
     have hE : IsPullback (D.fromPreimage f) (D.preimage f).ι D.ι f :=
-      Subfunctor.isPullback_preimage f D
+      CategoryTheory.Subfunctor.isPullback_preimage f D
     have : IsIso (D.fromPreimage f) := hD
     have hl : hE.lift sD a₁ h₁ = hE.lift sD a₂ h₂ := by
       refine (cancel_mono (D.fromPreimage f)).1 ?_
@@ -205,19 +207,19 @@ private theorem overlap_points_covered_by_diagonal_or_open
       refine pullback.hom_ext ?_ ?_
       · rw [Category.assoc, pullback.diagonal_fst, Category.comp_id, ha₁]
       · rw [Category.assoc, pullback.diagonal_snd, Category.comp_id, ha, ha₂]
-    refine Or.inl ⟨pointsMap B S hS (pullback D.ι q) a₁ t, ?_⟩
+    refine Or.inl ⟨pointsMap B S hS (Limits.pullback D.ι q) a₁ t, ?_⟩
     rw [← pointsMap_comp_apply, ← hdiag]
     exact ht
 
 /-- The relative diagonal of `f` and the part of `V ×_W V` lying over the open subspace form
 an étale covering of `V ×_W V`. -/
 private theorem isEtaleCovering_overlap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
     IsEtaleCovering B S hS
-      (fun | false => V | true => pullback U.ι (pullback.fst f f ≫ f))
+      (fun | false => V | true => Limits.pullback U.ι (pullback.fst f f ≫ f))
       (fun | false => pullback.diagonal f
            | true => pullback.snd U.ι (pullback.fst f f ≫ f)) := by
   classical
@@ -255,12 +257,12 @@ private theorem isEtaleCovering_overlap
 /-- The relative diagonal of `f` and the part of `V ×_W V` lying over the open subspace form
 an fppf covering of `V ×_W V`. -/
 private theorem isFppfCovering_overlap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
     IsFppfCovering B S hS
-      (fun | false => V | true => pullback U.ι (pullback.fst f f ≫ f))
+      (fun | false => V | true => Limits.pullback U.ι (pullback.fst f f ≫ f))
       (fun | false => pullback.diagonal f
            | true => pullback.snd U.ι (pullback.fst f f ≫ f)) :=
   isFppfCovering_of_isEtaleCovering B S hS (isEtaleCovering_overlap B S hS hW U f h)
@@ -268,7 +270,7 @@ private theorem isFppfCovering_overlap
 /-- The fppf covering condition transports along an equality of the families of sources and
 a heterogeneous equality of the families of morphisms. -/
 private theorem isFppfCovering_of_heq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {X Y : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : ∀ i, X i ⟶ Z) (r : ∀ i, Y i ⟶ Z) (hr : IsFppfCovering B S hS Y r)
@@ -280,7 +282,7 @@ private theorem isFppfCovering_of_heq
 /-- Two morphisms out of `V` which agree on `U ×_W V` have equal composites with the two
 projections of `V ×_W V`. -/
 private theorem maps_equal_on_overlap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (hZ : IsAlgebraicSpace B S hS Z)
     (U : Subfunctor W) (f : V ⟶ W)
@@ -292,10 +294,10 @@ private theorem maps_equal_on_overlap
   let Z' : AlgebraicSpaces B S hS := ⟨Z, hZ⟩
   let V' : AlgebraicSpaces B S hS := ⟨V, h.isAlgebraicSpace⟩
   let R' : AlgebraicSpaces B S hS :=
-    ⟨pullback f f, isAlgebraicSpace_pullback B S hS f f h.isAlgebraicSpace
+    ⟨Limits.pullback f f, isAlgebraicSpace_pullback B S hS f f h.isAlgebraicSpace
       h.isAlgebraicSpace hW⟩
   let T' : AlgebraicSpaces B S hS :=
-    ⟨pullback U.ι (pullback.fst f f ≫ f),
+    ⟨Limits.pullback U.ι (pullback.fst f f ≫ f),
       isAlgebraicSpace_pullback B S hS U.ι (pullback.fst f f ≫ f) h.isOpenSubspace.1
         (isAlgebraicSpace_pullback B S hS f f h.isAlgebraicSpace h.isAlgebraicSpace hW) hW⟩
   let K : Bool → AlgebraicSpaces B S hS := fun | false => V' | true => T'
@@ -306,8 +308,8 @@ private theorem maps_equal_on_overlap
   let b : R' ⟶ Z' := ObjectProperty.homMk (pullback.snd f f ≫ gV)
   have hcov : IsFppfCovering B S hS (fun i => (K i).obj) (fun i => (k i).hom) := by
     refine isFppfCovering_of_heq B S hS (X := fun i => (K i).obj)
-      (Y := fun | false => V | true => pullback U.ι (pullback.fst f f ≫ f))
-      (Z := pullback f f) (fun i => (k i).hom)
+      (Y := fun | false => V | true => Limits.pullback U.ι (pullback.fst f f ≫ f))
+      (Z := Limits.pullback f f) (fun i => (k i).hom)
       (fun | false => pullback.diagonal f
            | true => pullback.snd U.ι (pullback.fst f f ≫ f))
       (isFppfCovering_overlap B S hS hW U f h) ?_ ?_
@@ -320,9 +322,9 @@ private theorem maps_equal_on_overlap
     · change pullback.diagonal f ≫ pullback.fst f f ≫ gV =
         pullback.diagonal f ≫ pullback.snd f f ≫ gV
       rw [← Category.assoc, ← Category.assoc, pullback.diagonal_fst, pullback.diagonal_snd]
-    · set sU : pullback U.ι (pullback.fst f f ≫ f) ⟶ U.toFunctor :=
+    · set sU : Limits.pullback U.ι (pullback.fst f f ≫ f) ⟶ U.toFunctor :=
         pullback.fst U.ι (pullback.fst f f ≫ f) with hsU
-      set sR : pullback U.ι (pullback.fst f f ≫ f) ⟶ pullback f f :=
+      set sR : Limits.pullback U.ι (pullback.fst f f ≫ f) ⟶ Limits.pullback f f :=
         pullback.snd U.ι (pullback.fst f f ≫ f) with hsR
       obtain ⟨h₁, h₂⟩ := pullback_overlap_condition U.ι f
       change sR ≫ pullback.fst f f ≫ gV = sR ≫ pullback.snd f f ≫ gV
@@ -337,7 +339,7 @@ of algebraic spaces over the base scheme: the target is glued from the open subs
 étale morphism along their fibre product. -/
 @[stacks 0DVI]
 theorem isPushout_elementaryDistinguishedSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
@@ -417,7 +419,7 @@ theorem isPushout_elementaryDistinguishedSquare
 /-- The open subspace and the étale morphism of an elementary distinguished square form an
 étale covering of the target. -/
 theorem isEtaleCovering_of_isElementaryDistinguishedSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
@@ -429,12 +431,12 @@ theorem isEtaleCovering_of_isElementaryDistinguishedSquare
 /-- The relative diagonal of the étale morphism of an elementary distinguished square and the
 part of `V ×_W V` lying over the open subspace form an étale covering of `V ×_W V`. -/
 theorem isEtaleCovering_overlap_of_isElementaryDistinguishedSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hW : IsAlgebraicSpace B S hS W) (U : Subfunctor W) (f : V ⟶ W)
     (h : IsElementaryDistinguishedSquare B S hS hW U f) :
     IsEtaleCovering B S hS
-      (fun | false => V | true => pullback U.ι (pullback.fst f f ≫ f))
+      (fun | false => V | true => Limits.pullback U.ι (pullback.fst f f ≫ f))
       (fun | false => pullback.diagonal f
            | true => pullback.snd U.ι (pullback.fst f f ≫ f)) :=
   isEtaleCovering_overlap B S hS hW U f h
@@ -442,3 +444,4 @@ theorem isEtaleCovering_overlap_of_isElementaryDistinguishedSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

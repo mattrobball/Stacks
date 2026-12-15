@@ -35,6 +35,7 @@ localization away from `f`, realized as `Localization.Away f`.
 
 @[expose] public section
 
+namespace Stacks
 /-- Let `k` be a field and `S` a finite-type `k`-algebra. `S` is a *global complete
 intersection over `k`* if there are `n c : ℕ`, a surjective `k`-algebra homomorphism
 `π : k[x_1, …, x_n] ↠ S`, and elements `f_1, …, f_c ∈ k[x_1, …, x_n]` with
@@ -398,3 +399,4 @@ theorem isSyntomic_of_isSyntomic_localization_away
     intro p _
     exact isLocalCompleteIntersection_fiber_of_localization_away
       R S m g hg p (fun i => (h i).right.right p)
+end Stacks

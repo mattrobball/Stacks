@@ -14,11 +14,13 @@ descent development need it and neither imports the other: each reaches this mod
 carrying its own copy of the instance.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -30,3 +32,4 @@ public instance essentiallySmallSchemes (B : BigFppfSite.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

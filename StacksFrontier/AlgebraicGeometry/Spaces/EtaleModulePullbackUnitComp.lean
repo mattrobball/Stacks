@@ -60,18 +60,20 @@ obstruction to computing the direct image directly.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_isContinuous_smallEtalePostcomp
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Postcomposition of étale charts along an identity is the identity functor**, on the nose:
 a chart of `X` and its postcomposite with `𝟙 X` have the same underlying object of the big fppf
@@ -109,3 +111,4 @@ noncomputable def etaleModulePullbackCompIso {X Y Z : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

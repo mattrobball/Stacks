@@ -68,7 +68,8 @@ derived extension of scalars along the lifted map is not assumed but constructed
 * [Stacks Project, Tag 0H75](https://stacks.math.columbia.edu/tag/0H75)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 namespace StacksDraft.TorAmplitude
 
@@ -474,3 +475,4 @@ end Endpoint
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

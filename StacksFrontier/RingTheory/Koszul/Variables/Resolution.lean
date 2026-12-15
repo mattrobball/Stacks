@@ -27,6 +27,7 @@ the Koszul complex tensored with a power `I ^ n` of the ideal of variables.
 * [Stacks Project, Tag 08RE](https://stacks.math.columbia.edu/tag/08RE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -35,6 +36,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- Each term of the Koszul complex of the variables is a projective `A[E]`-module. -/
 lemma variableKoszul_term_projective
@@ -733,3 +735,4 @@ end Contract
 end MvPolynomial
 
 end
+end Stacks

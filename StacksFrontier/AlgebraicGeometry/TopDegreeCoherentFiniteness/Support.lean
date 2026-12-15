@@ -38,21 +38,23 @@ dimension at most `d` is. The second statement is the form in which the inductio
 * [Stacks Project, Tag 0A3M](https://stacks.math.columbia.edu/tag/0A3M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The scheme-theoretic support of a coherent module has the dimension of its support. -/
-theorem topologicalKrullDim_subscheme_annihilatorIdeal [IsLocallyNoetherian X] (F : X.Modules)
-    [F.IsCoherent] :
+theorem topologicalKrullDim_subscheme_annihilatorIdeal [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] :
     topologicalKrullDim (annihilatorIdeal F).subscheme =
-      topologicalKrullDim (_root_.SheafOfModules.supp F) := by
+      topologicalKrullDim (SheafOfModules.supp F) := by
   rw [supp_eq_support_annihilatorIdeal, topologicalKrullDim_support_eq]
 
 /-- **The cohomology of a coherent module vanishes above the dimension of its support.** For
@@ -62,14 +64,14 @@ theorem topologicalKrullDim_subscheme_annihilatorIdeal [IsLocallyNoetherian X] (
 The module is the direct image of a coherent module on its scheme-theoretic support
 ([Stacks, Tag 02OM]), whose dimension is that of `Supp ℱ`; there the cohomology vanishes above
 `d` by [Stacks, Tag 02UZ], and a closed immersion does not change cohomology. -/
-theorem isZero_cohomologyOverField_of_topologicalKrullDim_supp_le [QuasiCompact f]
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] {d i : ℕ}
-    (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ (d : WithBot ℕ∞)) (hi : d < i) :
+theorem isZero_cohomologyOverField_of_topologicalKrullDim_supp_le [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {d i : ℕ}
+    (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ (d : WithBot ℕ∞)) (hi : d < i) :
     IsZero (cohomologyOverField k f F i) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨G, hG, ⟨e⟩⟩ := exists_isCoherent_pushforward_iso_subschemeι_annihilatorIdeal F
   have hvan : IsZero (cohomologyOverField k ((annihilatorIdeal F).subschemeι ≫ f) G i) :=
-    _root_.AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le' k _ G
+    isZero_cohomologyOverField_of_topologicalKrullDim_le' k _ G
       ((topologicalKrullDim_subscheme_annihilatorIdeal F).trans_le hF) hi
   exact hvan.of_iso
     ((cohomologyOverFieldPushforwardIsoOfIsClosedImmersion k _ f G i).trans
@@ -83,14 +85,14 @@ coherent `𝒢` is finite-dimensional. Then `H^d(X, ℱ)` is finite-dimensional 
 
 Apply the hypothesis on the scheme-theoretic support of `ℱ` ([Stacks, Tag 02OM]), a closed
 subscheme, hence separated and of finite type over `k`, of the dimension of `Supp ℱ`. -/
-theorem finiteDimensional_cohomologyOverField_of_topologicalKrullDim_supp_le [QuasiCompact f]
-    [LocallyOfFiniteType f] [IsSeparated f] (F : X.Modules) [F.IsCoherent] (d : ℕ)
-    (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ (d : WithBot ℕ∞))
-    (h : ∀ {W : Scheme.{u}} (g : W ⟶ Spec (.of k)), QuasiCompact g → LocallyOfFiniteType g →
-      IsSeparated g → topologicalKrullDim W ≤ (d : WithBot ℕ∞) →
-      ∀ G : W.Modules, G.IsCoherent → FiniteDimensional k (cohomologyOverField k g G d)) :
+theorem finiteDimensional_cohomologyOverField_of_topologicalKrullDim_supp_le [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (d : ℕ)
+    (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ (d : WithBot ℕ∞))
+    (h : ∀ {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ AlgebraicGeometry.Spec (.of k)), AlgebraicGeometry.QuasiCompact g → AlgebraicGeometry.LocallyOfFiniteType g →
+      AlgebraicGeometry.IsSeparated g → topologicalKrullDim W ≤ (d : WithBot ℕ∞) →
+      ∀ G : W.Modules, (Root.SheafOfModules.IsCoherent G) → FiniteDimensional k (cohomologyOverField k g G d)) :
     FiniteDimensional k (cohomologyOverField k f F d) := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   obtain ⟨G, hG, ⟨e⟩⟩ := exists_isCoherent_pushforward_iso_subschemeι_annihilatorIdeal F
   have hfin := h ((annihilatorIdeal F).subschemeι ≫ f) inferInstance inferInstance inferInstance
     ((topologicalKrullDim_subscheme_annihilatorIdeal F).trans_le hF) G hG
@@ -101,3 +103,4 @@ theorem finiteDimensional_cohomologyOverField_of_topologicalKrullDim_supp_le [Qu
 end AlgebraicGeometry
 
 end
+end Stacks

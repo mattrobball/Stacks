@@ -60,8 +60,8 @@ variable (k : Type u) [Field k]
 /-- `X × Y` has dimension `d + e` for `X` of dimension `d` and `Y` of dimension `e`. -/
 theorem relativeDimension_prodBase_add {X Y : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S)
     (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sX] [LocallyOfFiniteType sY]
-    [Smooth sX] [Smooth sY] {d e : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) : RelativeDimension (prodBase sX sY) (d + e) :=
+    [Smooth sX] [Smooth sY] {d e : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) : AlgebraicGeometry.RelativeDimension (prodBase sX sY) (d + e) :=
   add_comm e d ▸ relativeDimension_prodBase k sX sY hX hY
 
 /-- The product of two isomorphisms over the base is an isomorphism. -/
@@ -118,9 +118,9 @@ constraints: for isomorphisms `φA : (A₁ × A₂) × A₃ ⟶ A₁ × (A₂ ×
 `(e₁ + e₂) + e₃ - ((r₁ + r₂) + r₃)` and `e₁ + (e₂ + e₃) - (r₁ + (r₂ + r₃))` agree, whence the
 heterogeneous equality). -/
 def TensorIntAssoc : Prop :=
-  ∀ {d₁ d₂ d₃ e₁ e₂ e₃ : ℕ} (hA₁ : RelativeDimension sA₁ d₁) (hA₂ : RelativeDimension sA₂ d₂)
-    (hA₃ : RelativeDimension sA₃ d₃) (hB₁ : RelativeDimension sB₁ e₁)
-    (hB₂ : RelativeDimension sB₂ e₂) (hB₃ : RelativeDimension sB₃ e₃)
+  ∀ {d₁ d₂ d₃ e₁ e₂ e₃ : ℕ} (hA₁ : AlgebraicGeometry.RelativeDimension sA₁ d₁) (hA₂ : AlgebraicGeometry.RelativeDimension sA₂ d₂)
+    (hA₃ : AlgebraicGeometry.RelativeDimension sA₃ d₃) (hB₁ : AlgebraicGeometry.RelativeDimension sB₁ e₁)
+    (hB₂ : AlgebraicGeometry.RelativeDimension sB₂ e₂) (hB₃ : AlgebraicGeometry.RelativeDimension sB₃ e₃)
     (φA : Limits.pullback (prodBase sA₁ sA₂) sA₃ ⟶ Limits.pullback sA₁ (prodBase sA₂ sA₃))
     [IsIso φA]
     (hφA₁ : φA ≫ Limits.pullback.fst _ _ = Limits.pullback.fst _ _ ≫ Limits.pullback.fst _ _),
@@ -159,8 +159,8 @@ def TensorIntAssoc : Prop :=
 constraints: the transport of `x ⊗ x'` along the factor switches `A × A' ≅ A' × A` and
 `B × B' ≅ B' × B` is `x' ⊗ x`. -/
 def TensorIntSymm : Prop :=
-  ∀ {d d' e e' : ℕ} (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d')
-    (hB : RelativeDimension sB e) (hB' : RelativeDimension sB' e') (r r' : ℤ)
+  ∀ {d d' e e' : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d')
+    (hB : AlgebraicGeometry.RelativeDimension sB e) (hB' : AlgebraicGeometry.RelativeDimension sB' e') (r r' : ℤ)
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r))
     (x' : chowGroup (fieldChowSituation k) (prodBase sA' sB') ((e' : ℤ) - r')),
     chowPushforwardOfIso (fieldChowSituation k) (tensorBase sA sA' sB sB')
@@ -175,8 +175,8 @@ def TensorIntSymm : Prop :=
 /-- **`[Δ_P]` is a right unit for the tensor product of correspondences**, for `P ≅ Spec k`:
 the transport of `x ⊗ [Δ_P]` along the projections `(A × P) × (B × P) ≅ A × B` is `x`. -/
 def TensorIntRightUnit : Prop :=
-  ∀ [IsIso sP] {d e : ℕ} (hA : RelativeDimension sA d) (hB : RelativeDimension sB e)
-    (hP : RelativeDimension sP 0) (r : ℤ)
+  ∀ [IsIso sP] {d e : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hP : AlgebraicGeometry.RelativeDimension sP 0) (r : ℤ)
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r)),
     chowPushforwardOfIso (fieldChowSituation k) (tensorBase sA sP sB sP) (prodBase sA sB)
         (prodHom sA sB (prodBase sA sP) (prodBase sB sP) (Limits.pullback.fst sA sP)
@@ -188,8 +188,8 @@ def TensorIntRightUnit : Prop :=
 /-- **`[Δ_P]` is a left unit for the tensor product of correspondences**, for `P ≅ Spec k`:
 the transport of `[Δ_P] ⊗ x` along the projections `(P × A) × (P × B) ≅ A × B` is `x`. -/
 def TensorIntLeftUnit : Prop :=
-  ∀ [IsIso sP] {d e : ℕ} (hA : RelativeDimension sA d) (hB : RelativeDimension sB e)
-    (hP : RelativeDimension sP 0) (r : ℤ)
+  ∀ [IsIso sP] {d e : ℕ} (hA : AlgebraicGeometry.RelativeDimension sA d) (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hP : AlgebraicGeometry.RelativeDimension sP 0) (r : ℤ)
     (x : chowGroup (fieldChowSituation k) (prodBase sA sB) ((e : ℤ) - r)),
     chowPushforwardOfIso (fieldChowSituation k) (tensorBase sP sA sP sB) (prodBase sA sB)
         (prodHom sA sB (prodBase sP sA) (prodBase sP sB) (Limits.pullback.snd sP sA)
@@ -222,7 +222,7 @@ theorem chowPushforwardOfIso_flatPullbackChow {W W' V : Scheme.{u}}
     (sV : V ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sV]
     (Ψ : W ⟶ W') [IsIso Ψ] (hΨ : Ψ ≫ sW' = sW) (p : W ⟶ V) [LocallyOfFiniteType p] [Flat p]
     (q : W' ⟶ V) [LocallyOfFiniteType q] [Flat q] (hp : p ≫ sV = sW) (hq : q ≫ sV = sW')
-    (hc : Ψ ≫ q = p) {n : ℕ} (hpd : RelativeDimension p n) (hqd : RelativeDimension q n)
+    (hc : Ψ ≫ q = p) {n : ℕ} (hpd : AlgebraicGeometry.RelativeDimension p n) (hqd : AlgebraicGeometry.RelativeDimension q n)
     (i : ℤ) (a : chowGroup (fieldChowSituation k) sV i) :
     chowPushforwardOfIso (fieldChowSituation k) sW sW' Ψ hΨ (i + n)
         (pb[sW, sV, p, hp, n, hpd, i] a) =
@@ -239,8 +239,8 @@ diagonal classes. -/
 private theorem chowPushforwardOfIso_selfIntersectionProduct {W W' : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
     (sW' : W' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW'] [Smooth sW']
-    (Ψ : W ⟶ W') [IsIso Ψ] (hΨ : Ψ ≫ sW' = sW) {N : ℕ} (hN : RelativeDimension sW N)
-    (hN' : RelativeDimension sW' N) (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW a)
+    (Ψ : W ⟶ W') [IsIso Ψ] (hΨ : Ψ ≫ sW' = sW) {N : ℕ} (hN : AlgebraicGeometry.RelativeDimension sW N)
+    (hN' : AlgebraicGeometry.RelativeDimension sW' N) (a b : ℤ) (x : chowGroup (fieldChowSituation k) sW a)
     (y : chowGroup (fieldChowSituation k) sW b) :
     chowPushforwardOfIso (fieldChowSituation k) sW sW' Ψ hΨ (a + b - N)
         (μ sW N (canonicalDiagonalClassFamily k sW N hN) a b x y) =
@@ -267,9 +267,9 @@ theorem chowPushforwardOfIso_selfIntersectionProduct_heq {W W' V₁ V₂ : Schem
     [Flat p₂] (q₁ : W' ⟶ V₁) [LocallyOfFiniteType q₁] [Flat q₁] (q₂ : W' ⟶ V₂)
     [LocallyOfFiniteType q₂] [Flat q₂] (hp₁ : p₁ ≫ sV₁ = sW) (hp₂ : p₂ ≫ sV₂ = sW)
     (hq₁ : q₁ ≫ sV₁ = sW') (hq₂ : q₂ ≫ sV₂ = sW') (hc₁ : Ψ ≫ q₁ = p₁) (hc₂ : Ψ ≫ q₂ = p₂)
-    {n₁ n₂ N N' : ℕ} (hp₁d : RelativeDimension p₁ n₁) (hp₂d : RelativeDimension p₂ n₂)
-    (hq₁d : RelativeDimension q₁ n₁) (hq₂d : RelativeDimension q₂ n₂)
-    (hN : RelativeDimension sW N) (hN' : RelativeDimension sW' N') (hNN : N = N') (i j : ℤ)
+    {n₁ n₂ N N' : ℕ} (hp₁d : AlgebraicGeometry.RelativeDimension p₁ n₁) (hp₂d : AlgebraicGeometry.RelativeDimension p₂ n₂)
+    (hq₁d : AlgebraicGeometry.RelativeDimension q₁ n₁) (hq₂d : AlgebraicGeometry.RelativeDimension q₂ n₂)
+    (hN : AlgebraicGeometry.RelativeDimension sW N) (hN' : AlgebraicGeometry.RelativeDimension sW' N') (hNN : N = N') (i j : ℤ)
     (a : chowGroup (fieldChowSituation k) sV₁ i) (b : chowGroup (fieldChowSituation k) sV₂ j) :
     chowPushforwardOfIso (fieldChowSituation k) sW sW' Ψ hΨ ((i + n₁) + (j + n₂) - N)
         (μ sW N (canonicalDiagonalClassFamily k sW N hN) (i + n₁) (j + n₂)
@@ -375,7 +375,7 @@ theorem fundamentalChowClass_heq_of_degree_eq {X : Scheme.{u}}
 
 /-- Flat pullback along the identity, of relative dimension `0`, is the identity. -/
 theorem flatPullbackChow_id_heq {X : Scheme.{u}} (q : X ⟶ (fieldChowSituation k).S)
-    [LocallyOfFiniteType q] {n : ℕ} (h0 : n = 0) (hn : RelativeDimension (𝟙 X) n) (i : ℤ)
+    [LocallyOfFiniteType q] {n : ℕ} (h0 : n = 0) (hn : AlgebraicGeometry.RelativeDimension (𝟙 X) n) (i : ℤ)
     (x : chowGroup (fieldChowSituation k) q i) :
     pb[q, q, 𝟙 X, Category.id_comp q, n, hn, i] x ≍ x := by
   subst h0
@@ -400,7 +400,7 @@ fundamental class of `W`. -/
 theorem flatPullbackChow_diagonalChowClass [IsIso sP] [Smooth sP] {W : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] (f : W ⟶ Limits.pullback sP sP)
     [LocallyOfFiniteType f] [Flat f] (hf : f ≫ prodBase sP sP = sW) {n : ℕ}
-    (hfn : RelativeDimension f n) (hP : RelativeDimension sP 0) :
+    (hfn : AlgebraicGeometry.RelativeDimension f n) (hP : AlgebraicGeometry.RelativeDimension sP 0) :
     pb[sW, prodBase sP sP, f, hf, n, hfn, ((0 : ℕ) : ℤ) - 0] (diagonalChowClass k sP _) =
       fundamentalChowClass (fieldChowSituation k) sW (((0 : ℕ) : ℤ) - 0 + (n : ℤ)) := by
   rw [diagonalChowClass_eq_fundamentalChowClass]
@@ -414,7 +414,7 @@ private theorem chowPushforwardOfIso_flatPullbackChow_self_heq {W V : Scheme.{u}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW]
     (sV : V ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sV]
     (Ψ : W ⟶ V) [IsIso Ψ] (hΨ : Ψ ≫ sV = sW) (p : W ⟶ V) [LocallyOfFiniteType p] [Flat p]
-    (hp : p ≫ sV = sW) (hc : Ψ = p) {n : ℕ} (h0 : n = 0) (hpd : RelativeDimension p n) (i : ℤ)
+    (hp : p ≫ sV = sW) (hc : Ψ = p) {n : ℕ} (h0 : n = 0) (hpd : AlgebraicGeometry.RelativeDimension p n) (i : ℤ)
     (x : chowGroup (fieldChowSituation k) sV i) :
     chowPushforwardOfIso (fieldChowSituation k) sW sV Ψ hΨ (i + n)
         (pb[sW, sV, p, hp, n, hpd, i] x) ≍ x := by
@@ -517,8 +517,8 @@ theorem chowPushforwardOfIso_flatPullbackChow_heq {W W' V : Scheme.{u}}
     (sV : V ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sV]
     (Ψ : W ⟶ W') [IsIso Ψ] (hΨ : Ψ ≫ sW' = sW) (p : W ⟶ V) [LocallyOfFiniteType p] [Flat p]
     (q : W' ⟶ V) [LocallyOfFiniteType q] [Flat q] (hp : p ≫ sV = sW) (hq : q ≫ sV = sW')
-    (hc : Ψ ≫ q = p) {n n' : ℕ} (hnn : n = n') (hpd : RelativeDimension p n)
-    (hqd : RelativeDimension q n') (i : ℤ) (a : chowGroup (fieldChowSituation k) sV i) :
+    (hc : Ψ ≫ q = p) {n n' : ℕ} (hnn : n = n') (hpd : AlgebraicGeometry.RelativeDimension p n)
+    (hqd : AlgebraicGeometry.RelativeDimension q n') (i : ℤ) (a : chowGroup (fieldChowSituation k) sV i) :
     chowPushforwardOfIso (fieldChowSituation k) sW sW' Ψ hΨ (i + n)
         (pb[sW, sV, p, hp, n, hpd, i] a) ≍
       pb[sW', sV, q, hq, n', hqd, i] a := by
@@ -530,8 +530,8 @@ canonical diagonal classes. -/
 theorem chowPushforwardOfIso_selfIntersectionProduct_heq' {W W' : Scheme.{u}}
     (sW : W ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW] [Smooth sW]
     (sW' : W' ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sW'] [Smooth sW']
-    (Ψ : W ⟶ W') [IsIso Ψ] (hΨ : Ψ ≫ sW' = sW) {N N' : ℕ} (hN : RelativeDimension sW N)
-    (hN' : RelativeDimension sW' N') (hNN : N = N') (a b : ℤ)
+    (Ψ : W ⟶ W') [IsIso Ψ] (hΨ : Ψ ≫ sW' = sW) {N N' : ℕ} (hN : AlgebraicGeometry.RelativeDimension sW N)
+    (hN' : AlgebraicGeometry.RelativeDimension sW' N') (hNN : N = N') (a b : ℤ)
     (x : chowGroup (fieldChowSituation k) sW a) (y : chowGroup (fieldChowSituation k) sW b) :
     chowPushforwardOfIso (fieldChowSituation k) sW sW' Ψ hΨ (a + b - N)
         (μ sW N (canonicalDiagonalClassFamily k sW N hN) a b x y) ≍
@@ -551,9 +551,9 @@ theorem flatPullbackChow_selfIntersectionProduct_comp_heq {V W V₁ V₂ : Schem
     (h : W ⟶ V) [LocallyOfFiniteType h] [Flat h] (q₁ : V ⟶ V₁) [LocallyOfFiniteType q₁]
     [Flat q₁] (q₂ : V ⟶ V₂) [LocallyOfFiniteType q₂] [Flat q₂] (hh : h ≫ sV = sW)
     (hq₁ : q₁ ≫ sV₁ = sV) (hq₂ : q₂ ≫ sV₂ = sV) {t n₁ n₂ N M : ℕ}
-    (ht : RelativeDimension h t) (hq₁d : RelativeDimension q₁ n₁)
-    (hq₂d : RelativeDimension q₂ n₂) (hN : RelativeDimension sV N)
-    (hM : RelativeDimension sW M) (eM : M = t + N) (i j : ℤ)
+    (ht : AlgebraicGeometry.RelativeDimension h t) (hq₁d : AlgebraicGeometry.RelativeDimension q₁ n₁)
+    (hq₂d : AlgebraicGeometry.RelativeDimension q₂ n₂) (hN : AlgebraicGeometry.RelativeDimension sV N)
+    (hM : AlgebraicGeometry.RelativeDimension sW M) (eM : M = t + N) (i j : ℤ)
     (a : chowGroup (fieldChowSituation k) sV₁ i) (b : chowGroup (fieldChowSituation k) sV₂ j) :
     pb[sW, sV, h, hh, t, ht, (i + n₁) + (j + n₂) - N]
         (μ sV N (canonicalDiagonalClassFamily k sV N hN) (i + n₁) (j + n₂)
@@ -561,9 +561,9 @@ theorem flatPullbackChow_selfIntersectionProduct_comp_heq {V W V₁ V₂ : Schem
       μ sW M (canonicalDiagonalClassFamily k sW M hM) (i + ((t + n₁ : ℕ) : ℤ))
         (j + ((t + n₂ : ℕ) : ℤ))
         (pb[sW, sV₁, h ≫ q₁, (by rw [Category.assoc, hq₁, hh]), t + n₁,
-          RelativeDimension.comp_of_flat h q₁ ht hq₁d, i] a)
+          AlgebraicGeometry.RelativeDimension.comp_of_flat h q₁ ht hq₁d, i] a)
         (pb[sW, sV₂, h ≫ q₂, (by rw [Category.assoc, hq₂, hh]), t + n₂,
-          RelativeDimension.comp_of_flat h q₂ ht hq₂d, j] b) := by
+          AlgebraicGeometry.RelativeDimension.comp_of_flat h q₂ ht hq₂d, j] b) := by
   refine (DiagonalClassFamily.FlatPullbackMul.heq (canonicalDiagonalClassFamily_flatPullbackMul k)
     sV sW h hh eM ht hN hM _ _ _ _).trans ?_
   exact selfIntersectionProduct_heq _ _ _ _ rfl HEq.rfl (by push_cast; ring) (by push_cast; ring)
@@ -696,10 +696,10 @@ theorem assoc_hq₃ : (tensorPr₂₄ sA₁ (prodBase sA₂ sA₃) sB₁ (prodBa
     tensorBase sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) := by
   rw [Category.assoc, tensorPr₂₄_comp_prodBase, tensorPr₂₄_comp_prodBase]
 
-variable {d₁ d₂ d₃ e₁ e₂ e₃ : ℕ} (hA₁ : RelativeDimension sA₁ d₁)
-  (hA₂ : RelativeDimension sA₂ d₂) (hA₃ : RelativeDimension sA₃ d₃)
-  (hB₁ : RelativeDimension sB₁ e₁) (hB₂ : RelativeDimension sB₂ e₂)
-  (hB₃ : RelativeDimension sB₃ e₃)
+variable {d₁ d₂ d₃ e₁ e₂ e₃ : ℕ} (hA₁ : AlgebraicGeometry.RelativeDimension sA₁ d₁)
+  (hA₂ : AlgebraicGeometry.RelativeDimension sA₂ d₂) (hA₃ : AlgebraicGeometry.RelativeDimension sA₃ d₃)
+  (hB₁ : AlgebraicGeometry.RelativeDimension sB₁ e₁) (hB₂ : AlgebraicGeometry.RelativeDimension sB₂ e₂)
+  (hB₃ : AlgebraicGeometry.RelativeDimension sB₃ e₃)
 
 /-- The left side of associativity, unfolded:
 `(x₁ ⊗ x₂) ⊗ x₃ = (π₁^* x₁ · π₂^* x₂) · π₃^* x₃` on `((A₁ × A₂) × A₃) × ((B₁ × B₂) × B₃)`. -/
@@ -720,10 +720,10 @@ theorem tensorInt_tensorInt_left_heq (r₁ r₂ r₃ : ℤ)
             (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃
             (relativeDimension_prodBase_add k sA₁ sA₂ hA₁ hA₂) hA₃
             (relativeDimension_prodBase_add k sB₁ sB₂ hB₁ hB₂) hB₃)) _ _
-          (pb[_, _, _, assoc_hp₁ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+          (pb[_, _, _, assoc_hp₁ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
             (relativeDimension_tensorPr₁₃ k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃ hA₃ hB₃)
             (relativeDimension_tensorPr₁₃ k sA₁ sA₂ sB₁ sB₂ hA₂ hB₂), (e₁ : ℤ) - r₁] x₁)
-          (pb[_, _, _, assoc_hp₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+          (pb[_, _, _, assoc_hp₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
             (relativeDimension_tensorPr₁₃ k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃ hA₃ hB₃)
             (relativeDimension_tensorPr₂₄ k sA₁ sA₂ sB₁ sB₂ hA₁ hB₁), (e₂ : ℤ) - r₂] x₂))
         (pb[_, _, tensorPr₂₄ (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃,
@@ -782,10 +782,10 @@ theorem tensorInt_tensorInt_right_heq (r₁ r₂ r₃ : ℤ)
             sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) hA₁
             (relativeDimension_prodBase_add k sA₂ sA₃ hA₂ hA₃) hB₁
             (relativeDimension_prodBase_add k sB₂ sB₃ hB₂ hB₃))) _ _
-          (pb[_, _, _, assoc_hq₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+          (pb[_, _, _, assoc_hq₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
             (relativeDimension_tensorPr₂₄ k sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) hA₁ hB₁)
             (relativeDimension_tensorPr₁₃ k sA₂ sA₃ sB₂ sB₃ hA₃ hB₃), (e₂ : ℤ) - r₂] x₂)
-          (pb[_, _, _, assoc_hq₃ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+          (pb[_, _, _, assoc_hq₃ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
             (relativeDimension_tensorPr₂₄ k sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) hA₁ hB₁)
             (relativeDimension_tensorPr₂₄ k sA₂ sA₃ sB₂ sB₃ hA₂ hB₂), (e₃ : ℤ) - r₃] x₃)) := by
   have hA₂₃ := relativeDimension_prodBase_add k sA₂ sA₃ hA₂ hA₃
@@ -846,10 +846,10 @@ theorem chowPushforwardOfIso_tensorAssocHom_heq (r₁ r₂ r₃ : ℤ)
             (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃
             (relativeDimension_prodBase_add k sA₁ sA₂ hA₁ hA₂) hA₃
             (relativeDimension_prodBase_add k sB₁ sB₂ hB₁ hB₂) hB₃)) _ _
-          (pb[_, _, _, assoc_hp₁ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+          (pb[_, _, _, assoc_hp₁ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
             (relativeDimension_tensorPr₁₃ k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃ hA₃ hB₃)
             (relativeDimension_tensorPr₁₃ k sA₁ sA₂ sB₁ sB₂ hA₂ hB₂), (e₁ : ℤ) - r₁] x₁)
-          (pb[_, _, _, assoc_hp₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+          (pb[_, _, _, assoc_hp₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
             (relativeDimension_tensorPr₁₃ k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃ hA₃ hB₃)
             (relativeDimension_tensorPr₂₄ k sA₁ sA₂ sB₁ sB₂ hA₁ hB₁), (e₂ : ℤ) - r₂] x₂))
         (pb[_, _, tensorPr₂₄ (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃,
@@ -869,10 +869,10 @@ theorem chowPushforwardOfIso_tensorAssocHom_heq (r₁ r₂ r₃ : ℤ)
               (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃)
               (relativeDimension_prodBase_add k sA₂ sA₃ hA₂ hA₃)
               (relativeDimension_prodBase_add k sB₂ sB₃ hB₂ hB₃), (e₁ : ℤ) - r₁] x₁)
-          (pb[_, _, _, assoc_hq₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+          (pb[_, _, _, assoc_hq₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
             (relativeDimension_tensorPr₂₄ k sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) hA₁ hB₁)
             (relativeDimension_tensorPr₁₃ k sA₂ sA₃ sB₂ sB₃ hA₃ hB₃), (e₂ : ℤ) - r₂] x₂))
-        (pb[_, _, _, assoc_hq₃ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, RelativeDimension.comp_of_flat _ _
+        (pb[_, _, _, assoc_hq₃ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃, _, AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
           (relativeDimension_tensorPr₂₄ k sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) hA₁ hB₁)
           (relativeDimension_tensorPr₂₄ k sA₂ sA₃ sB₂ sB₃ hA₂ hB₂), (e₃ : ℤ) - r₃] x₃) := by
   have hNW := relativeDimension_tensorBase k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃
@@ -890,7 +890,7 @@ theorem chowPushforwardOfIso_tensorAssocHom_heq (r₁ r₂ r₃ : ℤ)
     (tensorPr₁₃ sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃)) (assoc_hp₁ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃)
     (tensorPr₁₃_comp_prodBase _ _ _ _)
     (tensorAssocHom_pr₁ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃ φA φB hφA₁ hφB₁)
-    (by omega) (RelativeDimension.comp_of_flat _ _
+    (by omega) (AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
       (relativeDimension_tensorPr₁₃ k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃ hA₃ hB₃)
       (relativeDimension_tensorPr₁₃ k sA₁ sA₂ sB₁ sB₂ hA₂ hB₂))
     (relativeDimension_tensorPr₁₃ k sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃)
@@ -900,10 +900,10 @@ theorem chowPushforwardOfIso_tensorAssocHom_heq (r₁ r₂ r₃ : ℤ)
     (tensorAssocHom k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃ φA φB hφA₁ hφB₁) hΨ _ _
     (assoc_hp₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃) (assoc_hq₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃)
     (tensorAssocHom_pr₂ k sA₁ sA₂ sA₃ sB₁ sB₂ sB₃ φA φB hφA₁ hφA₂ hφB₁ hφB₂)
-    (by omega) (RelativeDimension.comp_of_flat _ _
+    (by omega) (AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
       (relativeDimension_tensorPr₁₃ k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃ hA₃ hB₃)
       (relativeDimension_tensorPr₂₄ k sA₁ sA₂ sB₁ sB₂ hA₁ hB₁))
-    (RelativeDimension.comp_of_flat _ _
+    (AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
       (relativeDimension_tensorPr₂₄ k sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) hA₁ hB₁)
       (relativeDimension_tensorPr₁₃ k sA₂ sA₃ sB₂ sB₃ hA₃ hB₃)) ((e₂ : ℤ) - r₂) x₂
   have hQ₃ := chowPushforwardOfIso_flatPullbackChow_heq k _ _ _
@@ -913,7 +913,7 @@ theorem chowPushforwardOfIso_tensorAssocHom_heq (r₁ r₂ r₃ : ℤ)
     (by omega) (relativeDimension_tensorPr₂₄ k (prodBase sA₁ sA₂) sA₃ (prodBase sB₁ sB₂) sB₃
       (relativeDimension_prodBase_add k sA₁ sA₂ hA₁ hA₂)
       (relativeDimension_prodBase_add k sB₁ sB₂ hB₁ hB₂))
-    (RelativeDimension.comp_of_flat _ _
+    (AlgebraicGeometry.RelativeDimension.comp_of_flat _ _
       (relativeDimension_tensorPr₂₄ k sA₁ (prodBase sA₂ sA₃) sB₁ (prodBase sB₂ sB₃) hA₁ hB₁)
       (relativeDimension_tensorPr₂₄ k sA₂ sA₃ sB₂ sB₃ hA₂ hB₂)) ((e₃ : ℤ) - r₃) x₃
   have hM := (chowPushforwardOfIso_selfIntersectionProduct_heq' k _ _

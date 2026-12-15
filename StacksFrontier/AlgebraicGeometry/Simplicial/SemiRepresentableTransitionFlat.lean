@@ -34,14 +34,15 @@ are related by isomorphisms: the structure map `f_φ⁻¹O_m ⟶ O_n` of `f_φ` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SemiRepresentable
 
 universe u
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- The transitions of the underlying sheaf of sets of `a⁻¹O_C` are invertible: `a⁻¹O_C` is the
@@ -71,7 +72,7 @@ theorem isIso_fiberTransitionCommRing {m n : SimplexCategory} (φ : m ⟶ n) :
 isomorphisms. -/
 theorem transitionRingedToposHom_isFlat {m n : SimplexCategory} (φ : m ⟶ n) :
     ((situation X.J K).transitionRingedToposHom (structureSheaf X K) φ).IsFlat := by
-  refine SheafOfModules.isFlatMapULift_of_isIso _ ?_
+  refine AlgebraicGeometry.SheafOfModules.isFlatMapULift_of_isIso _ ?_
   rw [SimplicialSiteSituation.transitionRingedToposHom_fSharpInverseImage]
   exact isIso_fiberTransitionCommRing X K φ
 
@@ -99,3 +100,4 @@ theorem hasLeftDerivedFunctor_transition (m n : SimplexCategory) (φ : m ⟶ n) 
   have := Functor.hasPointwiseLeftDerivedFunctor_of_inverts _ hinv
   exact Functor.hasLeftDerivedFunctor_of_hasPointwiseLeftDerivedFunctor _ _
 end CategoryTheory.SimplicialSemiRepresentable
+end Stacks

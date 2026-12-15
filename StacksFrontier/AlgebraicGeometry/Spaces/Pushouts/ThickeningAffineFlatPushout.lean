@@ -138,7 +138,7 @@ theorem isPushout_of_flat_of_isPullback {X X' Y : Scheme.{u}} (i : X ⟶ X') (f 
         ((gluingAdjunction i f hi).counit.app W₀)),
         ((gluingAdjunction i f hi).counit.app W₀).w⟩
     obtain ⟨hdY, hdX'⟩ := gluing_components_isPullback i f hi T
-    refine ⟨pullback T.obj.right.hom i, gluingSourceMap i f T,
+    refine ⟨Limits.pullback T.obj.right.hom i, gluingSourceMap i f T,
       pullback.fst T.obj.right.hom i, pullback.snd T.obj.right.hom i,
       pushout.inr (pullback.fst T.obj.right.hom i) (gluingSourceMap i f T) ≫ ec.hom,
       pushout.inl (pullback.fst T.obj.right.hom i) (gluingSourceMap i f T) ≫ ec.hom,
@@ -204,9 +204,9 @@ end Stacks.Pushout
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
+attribute [local instance] Stacks.AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
 /-- **The prescribed chart of step (ii), with the intermediate algebraic space exposed.**  Let
 `qm : yoneda.obj P₀ ⟶ E` be a surjective étale scheme chart of an algebraic space `E` over `S`
@@ -221,51 +221,51 @@ data here — the fibre product `Q` and the chart `cQ` of it, rather than only t
 `χ = cQ ≫ qQ` and `W₁ ⟶ W'` — is what the *relation* half needs: flatness of the induced
 morphism from the kernel pair of `W₁ ⟶ W'` to the relation of the atlas is proved by exhibiting
 that morphism as a base change of `cQ`, and no composite of `χ` and `W₁ ⟶ W'` sees `cQ`. -/
-theorem exists_flat_chart_pullback_of_isFlat
-    {P₀ : BigFppfOver B S hS} {E : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_flat_chart_pullback_of_isFlat
+    {P₀ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {E : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (qm : yoneda.obj P₀ ⟶ E.obj)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
-    {W' : AlgebraicSpaces B S hS} (w : W' ⟶ E) (hw : IsFlat B S hS w.hom) :
-    ∃ (Qpsh : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (qQ : Qpsh ⟶ yoneda.obj P₀)
-      (pQ : Qpsh ⟶ W'.obj) (W₁ : BigFppfOver B S hS) (cQ : yoneda.obj W₁ ⟶ Qpsh)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
+    {W' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (w : W' ⟶ E) (hw : Stacks.AlgebraicGeometry.Space.IsFlat B S hS w.hom) :
+    ∃ (Qpsh : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (qQ : Qpsh ⟶ yoneda.obj P₀)
+      (pQ : Qpsh ⟶ W'.obj) (W₁ : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (cQ : yoneda.obj W₁ ⟶ Qpsh)
       (χ : W₁ ⟶ P₀),
       IsPullback qQ pQ qm w.hom ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) pQ ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pQ ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) pQ ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pQ ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) cQ ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) cQ ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) cQ ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) cQ ∧
       cQ ≫ qQ = yoneda.map χ ∧
-      _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map χ) := by
-  let Pspace : AlgebraicSpaces B S hS :=
-    ⟨yoneda.obj P₀, isAlgebraicSpace_yoneda B S hS P₀⟩
+      _root_.AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map χ) := by
+  let Pspace : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS :=
+    ⟨yoneda.obj P₀, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P₀⟩
   let qmSp : Pspace ⟶ E := ObjectProperty.homMk qm
   have hQ : IsPullback (Limits.pullback.fst qmSp w) (Limits.pullback.snd qmSp w) qmSp w :=
     IsPullback.of_hasPullback qmSp w
   have hQh : IsPullback (Limits.pullback.fst qmSp w).hom
       (Limits.pullback.snd qmSp w).hom qm w.hom :=
-    AlgebraicSpaces.isPullback_hom B S hS hQ
-  have hflatQ : IsFlat B S hS (Limits.pullback.fst qmSp w).hom :=
-    (isFlat_isStableUnderBaseChange B S hS).of_isPullback hQ.flip hw
+    Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS hQ
+  have hflatQ : Stacks.AlgebraicGeometry.Space.IsFlat B S hS (Limits.pullback.fst qmSp w).hom :=
+    (Stacks.AlgebraicGeometry.Space.isFlat_isStableUnderBaseChange B S hS).of_isPullback hQ.flip hw
   have hbcS : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hbcE : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   obtain ⟨W₁, cQ, hcS, hcE⟩ := (Limits.pullback qmSp w).property.exists_atlas
   obtain ⟨χ, hχ⟩ : ∃ χ : W₁ ⟶ P₀,
@@ -276,10 +276,10 @@ theorem exists_flat_chart_pullback_of_isFlat
     (Limits.pullback.snd qmSp w).hom, W₁, cQ, χ, hQh,
     hbcS.of_isPullback hQh hqmS, hbcE.of_isPullback hQh hqmE, hcS, hcE, hχ.symm, ?_⟩
   refine hflatQ W₁ P₀ cQ (𝟙 (yoneda.obj P₀)) χ hcE ?_ ?_
-  · apply AlgebraicGeometry.presheaf_id_of_iso B S hS
+  · apply Stacks.AlgebraicGeometry.presheaf_id_of_iso B S hS
     intro Z Z' h hh
     let _ := hh
-    change _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h)
+    change _root_.AlgebraicGeometry.Etale ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h)
     infer_instance
   rw [hχ, Category.comp_id]
 
@@ -292,8 +292,8 @@ morphisms to `W'` exhibit `Za` as the base change `Fa ×_{Fb} Zb`.
 This is the step that turns the three chart squares of the atlas of a triple into its fields
 `isPullback_affine` and `isPullback_thickening`: those two squares are not chart squares but
 comparisons between chart squares. -/
-theorem isPullback_of_chart_squares
-    {W₁ Za Zb : BigFppfOver B S hS} {W'psh Fa Fb : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_of_chart_squares
+    {W₁ Za Zb : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {W'psh Fa Fb : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {pW : yoneda.obj W₁ ⟶ W'psh}
     {ma : yoneda.obj Za ⟶ Fa} {ua : Za ⟶ W₁} {ca : Fa ⟶ W'psh}
     {mb : yoneda.obj Zb ⟶ Fb} {ub : Zb ⟶ W₁} {cb : Fb ⟶ W'psh}
@@ -316,8 +316,8 @@ of `m`.
 This is the step that gives the atlas of a triple its two kernel-pair fields `kernelPair_X'`
 and `kernelPair_Y`; `hK` comes from
 `AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback` applied at the relation span. -/
-theorem isPullback_kernelPair_of_chart_square
-    {W₁ Z K Rel : BigFppfOver B S hS} {W'psh F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_kernelPair_of_chart_square
+    {W₁ Z K Rel : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {W'psh F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {pW : yoneda.obj W₁ ⟶ W'psh} {m : yoneda.obj Z ⟶ F} {u : Z ⟶ W₁} {c : F ⟶ W'psh}
     {σ τ : Rel ⟶ W₁} {κ : K ⟶ Rel} {σK τK : K ⟶ Z}
     (hchart : IsPullback m (yoneda.map u) c pW)
@@ -353,35 +353,35 @@ which is the field `isPushout_chart` of the atlas being built.
 (`AlgebraicGeometry.Space.isAlgebraicSpace_pullback`), so it has a scheme chart at all; nothing
 has to be known about the size of the scheme pushout `A.P`, which is already an object of the
 site by construction of the atlas. -/
-theorem exists_flat_chart_of_thickeningAffineAtlas
-    {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
-    (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_flat_chart_of_thickeningAffineAtlas
+    {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
+    (A : Stacks.AlgebraicGeometry.Space.ThickeningAffineAtlas B S hS i f) {E : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (qm : yoneda.obj A.P ⟶ E.obj)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
-    {W' : AlgebraicSpaces B S hS} (w : W' ⟶ E) (hw : IsFlat B S hS w.hom) :
-    ∃ (W₁ : BigFppfOver B S hS) (χ : W₁ ⟶ A.P) (pW : yoneda.obj W₁ ⟶ W'.obj),
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
+    {W' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (w : W' ⟶ E) (hw : Stacks.AlgebraicGeometry.Space.IsFlat B S hS w.hom) :
+    ∃ (W₁ : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (χ : W₁ ⟶ A.P) (pW : yoneda.obj W₁ ⟶ W'.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) pW ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pW ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) pW ∧
-      _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map χ) ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pW ∧
+      _root_.AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map χ) ∧
       yoneda.map χ ≫ qm = pW ≫ w.hom := by
   obtain ⟨Qpsh, qQ, pQ, W₁, cQ, χ, hQ, hpQS, hpQE, hcS, hcE, hcq, hflat⟩ :=
-    exists_flat_chart_pullback_of_isFlat B S hS (P₀ := A.P) qm hqmS hqmE w hw
+    Stacks.AlgebraicGeometry.Space.exists_flat_chart_pullback_of_isFlat B S hS (P₀ := A.P) qm hqmS hqmE w hw
   have hcompS : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   have hcompE : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   refine ⟨W₁, χ, cQ ≫ pQ, MorphismProperty.comp_mem _ _ _ hcS hpQS,
     MorphismProperty.comp_mem _ _ _ hcE hpQE, hflat, ?_⟩
@@ -404,9 +404,9 @@ pairs produces the identifications of `A.R'` and `A.T` with base changes of `A.R
 `yoneda` preserves the fibre products of the site, so the square of representables over
 `W₁ ×_{P₀} Z` is cartesian; the conclusion is that square pasted with the square of `z` and
 then cancelled against the square of `DW`. -/
-theorem exists_chart_pullback_of_isPullback
-    {P₀ W₁ Z : BigFppfOver B S hS} (χ : W₁ ⟶ P₀) (z : Z ⟶ P₀)
-    {Epsh Dpsh W'psh DWpsh : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback
+    {P₀ W₁ Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (χ : W₁ ⟶ P₀) (z : Z ⟶ P₀)
+    {Epsh Dpsh W'psh DWpsh : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {qm : yoneda.obj P₀ ⟶ Epsh} {c : Dpsh ⟶ Epsh} {wh : W'psh ⟶ Epsh}
     {pZ : yoneda.obj Z ⟶ Dpsh} {pW : yoneda.obj W₁ ⟶ W'psh}
     {cD : DWpsh ⟶ W'psh} {pD : DWpsh ⟶ Dpsh}
@@ -438,9 +438,9 @@ Together with `AlgebraicGeometry.Space.isPullback_T_of_thickeningAffineAtlas` th
 of identifications that the field `isPushout_relation` of the atlas of a triple needs: it is
 what lets `AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback` be applied at the
 relation span `(A.kR, A.gR)`, whose pushout is `A.Rel`. -/
-theorem isPullback_R'_of_thickeningAffineAtlas
-    {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
-    (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_R'_of_thickeningAffineAtlas
+    {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
+    (A : Stacks.AlgebraicGeometry.Space.ThickeningAffineAtlas B S hS i f) {E : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     {aY : X' ⟶ E} {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (haX' : IsPullback (yoneda.map A.a) A.p' qm aY.hom) :
@@ -460,9 +460,9 @@ theorem isPullback_R'_of_thickeningAffineAtlas
 counterpart of `AlgebraicGeometry.Space.isPullback_R'_of_thickeningAffineAtlas`: the kernel pair
 `A.T` of the chart `A.q` of `Y` is the base change `A.Rel ×_E Y`, with `A.bR` as the projection
 to `A.Rel`. -/
-theorem isPullback_T_of_thickeningAffineAtlas
-    {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
-    (A : ThickeningAffineAtlas B S hS i f) {E : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPullback_T_of_thickeningAffineAtlas
+    {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
+    (A : Stacks.AlgebraicGeometry.Space.ThickeningAffineAtlas B S hS i f) {E : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     {bY : Y ⟶ E} {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (hbY : IsPullback (yoneda.map A.b) A.q qm bY.hom) :
@@ -483,28 +483,28 @@ theorem isPullback_T_of_thickeningAffineAtlas
 
 /-- Base changing a thickening-and-affine pushout of charts along a flat `χ` gives again a pushout,
 with thickening and affine legs; the base changes are given by the pullbacks `ha`, `hb`, `hout`. -/
-private theorem isPushout_thickening_affine_of_flat
-    {P U U' V W₁ U₂ U'₂ V₂ : BigFppfOver B S hS} {k : U ⟶ U'} {g : U ⟶ V} {a : U' ⟶ P}
-    {b : V ⟶ P} (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
-    (hg : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map g))
-    (hP : IsPushout ((BigFppfOver.toScheme B S hS).map k) ((BigFppfOver.toScheme B S hS).map g)
-      ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b))
-    (χ : W₁ ⟶ P) (hχ : _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map χ))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isPushout_thickening_affine_of_flat
+    {P U U' V W₁ U₂ U'₂ V₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {k : U ⟶ U'} {g : U ⟶ V} {a : U' ⟶ P}
+    {b : V ⟶ P} (hk : Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k))
+    (hg : _root_.AlgebraicGeometry.IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g))
+    (hP : IsPushout ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b))
+    (χ : W₁ ⟶ P) (hχ : _root_.AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map χ))
     {a₂ : U'₂ ⟶ W₁} {za : U'₂ ⟶ U'} {b₂ : V₂ ⟶ W₁} {zb : V₂ ⟶ V} {aU : U₂ ⟶ W₁}
     {pU : U₂ ⟶ U} {k₂ : U₂ ⟶ U'₂} {g₂ : U₂ ⟶ V₂}
     (ha : IsPullback a₂ za χ a) (hb : IsPullback b₂ zb χ b) (hout : IsPullback aU pU χ (k ≫ a))
     (hk₂a : k₂ ≫ a₂ = aU) (hk₂z : k₂ ≫ za = pU ≫ k) (hg₂b : g₂ ≫ b₂ = aU)
     (hg₂z : g₂ ≫ zb = pU ≫ g) (hab : k ≫ a = g ≫ b) :
-    IsPushout ((BigFppfOver.toScheme B S hS).map k₂) ((BigFppfOver.toScheme B S hS).map g₂)
-      ((BigFppfOver.toScheme B S hS).map a₂) ((BigFppfOver.toScheme B S hS).map b₂) ∧
-    Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k₂) ∧
-    _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map g₂) := by
+    IsPushout ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k₂) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g₂)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a₂) ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b₂) ∧
+    Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k₂) ∧
+    _root_.AlgebraicGeometry.IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g₂) := by
   have hk₂bc : IsPullback k₂ pU za k := IsPullback.of_right (by rwa [hk₂a]) hk₂z ha
   have hg₂bc : IsPullback g₂ pU zb g :=
     IsPullback.of_right (by rwa [hg₂b, ← hab]) hg₂z hb
   have := hg
   exact ⟨(Stacks.Pushout.isPushout_of_flat_of_isPullback_of_isPushout hk hP
-      ((BigFppfOver.toScheme B S hS).map χ) hχ (IsPullback.map _ hb) (IsPullback.map _ ha)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map χ) hχ (IsPullback.map _ hb) (IsPullback.map _ ha)
       (IsPullback.map _ hg₂bc) (by rw [← Functor.map_comp, ← Functor.map_comp, hk₂z])
       (by rw [← Functor.map_comp, ← Functor.map_comp, hg₂b, hk₂a])).flip,
     Stacks.Thickenings.isThickening_of_isPullback (IsPullback.map _ hk₂bc) hk,
@@ -549,22 +549,22 @@ The construction is the four steps (a)–(d) of the route recorded in
 * (d) `etaleRelation` from `AlgebraicGeometry.Space.isEtaleEquivalenceRelation_etaleImage`,
   applied with the two projections **transposed**, since
   `AlgebraicGeometry.Space.relation B S hS s t` is `prod.lift (map t) (map s)`. -/
-theorem exists_thickeningAffineAtlas_of_isFlat
-    {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
-    (A : ThickeningAffineAtlas B S hS i f)
-    {E : AlgebraicSpaces B S hS} {aY : X' ⟶ E} {bY : Y ⟶ E}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_thickeningAffineAtlas_of_isFlat
+    {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
+    (A : Stacks.AlgebraicGeometry.Space.ThickeningAffineAtlas B S hS i f)
+    {E : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {aY : X' ⟶ E} {bY : Y ⟶ E}
     {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
     (haX' : IsPullback (yoneda.map A.a) A.p' qm aY.hom)
     (hbYc : IsPullback (yoneda.map A.b) A.q qm bY.hom)
     (hback : i.hom ≫ aY.hom = f.hom ≫ bY.hom)
-    {W' WX WX' WY : AlgebraicSpaces B S hS} {w : W' ⟶ E} (hw : IsFlat B S hS w.hom)
+    {W' WX WX' WY : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {w : W' ⟶ E} (hw : Stacks.AlgebraicGeometry.Space.IsFlat B S hS w.hom)
     {cX' : WX' ⟶ W'} {pX' : WX' ⟶ X'} {cY : WY ⟶ W'} {pY : WY ⟶ Y}
     {jX' : WX ⟶ WX'} {jY : WX ⟶ WY} {pX : WX ⟶ X}
     (hX'sq : IsPullback cX'.hom pX'.hom w.hom aY.hom)
@@ -572,58 +572,58 @@ theorem exists_thickeningAffineAtlas_of_isFlat
     (hjYsq : IsPullback jY.hom pX.hom pY.hom f.hom)
     (hjX'w : jX'.hom ≫ pX'.hom = pX.hom ≫ i.hom)
     (hsides : jY.hom ≫ cY.hom = jX'.hom ≫ cX'.hom) :
-    ∃ (A₂ : ThickeningAffineAtlas B S hS jX' jY) (pW : yoneda.obj A₂.P ⟶ W'.obj),
+    ∃ (A₂ : Stacks.AlgebraicGeometry.Space.ThickeningAffineAtlas B S hS jX' jY) (pW : yoneda.obj A₂.P ⟶ W'.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) pW ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pW ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) pW ∧
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pW ∧
       IsPullback (yoneda.map A₂.s) (yoneda.map A₂.t) pW pW ∧
       A₂.p' ≫ cX'.hom = yoneda.map A₂.a ≫ pW ∧
       A₂.q ≫ cY.hom = yoneda.map A₂.b ≫ pW := by
   have hbcS : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hbcE : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hcompS : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   have hcompE : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   obtain ⟨Qpsh, qQ, pQ, W₁, cQ, χ, hQ, hpQS, hpQE, hcQS, hcQE, hcq, hflatχ⟩ :=
-    exists_flat_chart_pullback_of_isFlat B S hS (P₀ := A.P) qm hqmS hqmE w hw
+    Stacks.AlgebraicGeometry.Space.exists_flat_chart_pullback_of_isFlat B S hS (P₀ := A.P) qm hqmS hqmE w hw
   obtain ⟨pW, hpWS, hpWE, hχqm, hcqp⟩ :
       ∃ pW : yoneda.obj W₁ ⟶ W'.obj,
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) pW ∧
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pW ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS))) pW ∧
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) pW ∧
         yoneda.map χ ≫ qm = pW ≫ w.hom ∧ cQ ≫ pQ = pW := by
     refine ⟨cQ ≫ pQ, MorphismProperty.comp_mem _ _ _ hcQS hpQS,
       MorphismProperty.comp_mem _ _ _ hcQE hpQE, ?_, rfl⟩
     rw [← hcq, Category.assoc, Category.assoc, hQ.w]
   -- the two legs of each of the atlas's pushouts agree on the apex, as morphisms of the site
   have hab : A.k ≫ A.a = A.g ≫ A.b :=
-    (BigFppfOver.toScheme B S hS).map_injective
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
       (by simpa only [Functor.map_comp] using A.isPushout_chart.w)
   have habR : A.kR ≫ A.aR = A.gR ≫ A.bR :=
-    (BigFppfOver.toScheme B S hS).map_injective
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
       (by simpa only [Functor.map_comp] using A.isPushout_relation.w)
   -- (a) the three chart objects of the triple, and their chart squares
   obtain ⟨p'₂, hp'₂sq, hp'₂c⟩ :=
-    exists_chart_pullback_of_isPullback B S hS χ A.a haX' hX'sq hχqm
+    Stacks.AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback B S hS χ A.a haX' hX'sq hχqm
   obtain ⟨q₂, hq₂sq, hq₂c⟩ :=
-    exists_chart_pullback_of_isPullback B S hS χ A.b hbYc hYsq hχqm
+    Stacks.AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback B S hS χ A.b hbYc hYsq hχqm
   have hZU : IsPullback (yoneda.map (A.k ≫ A.a)) A.p qm (i.hom ≫ aY.hom) := by
     rw [Functor.map_comp]
     exact A.isPullback_thickening.paste_horiz haX'
@@ -631,14 +631,14 @@ theorem exists_thickeningAffineAtlas_of_isFlat
     rw [hback]
     exact hjYsq.paste_horiz hYsq
   obtain ⟨p₂, hp₂sq, hp₂c⟩ :=
-    exists_chart_pullback_of_isPullback B S hS χ (A.k ≫ A.a) hZU hWXsq hχqm
-  let U'₂ : BigFppfOver B S hS := Limits.pullback χ A.a
+    Stacks.AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback B S hS χ (A.k ≫ A.a) hZU hWXsq hχqm
+  let U'₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Limits.pullback χ A.a
   let a₂ : U'₂ ⟶ W₁ := Limits.pullback.fst χ A.a
   let za' : U'₂ ⟶ A.U' := Limits.pullback.snd χ A.a
-  let V₂ : BigFppfOver B S hS := Limits.pullback χ A.b
+  let V₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Limits.pullback χ A.b
   let b₂ : V₂ ⟶ W₁ := Limits.pullback.fst χ A.b
   let zb : V₂ ⟶ A.V := Limits.pullback.snd χ A.b
-  let U₂ : BigFppfOver B S hS := Limits.pullback χ (A.k ≫ A.a)
+  let U₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Limits.pullback χ (A.k ≫ A.a)
   let aU : U₂ ⟶ W₁ := Limits.pullback.fst χ (A.k ≫ A.a)
   let pU : U₂ ⟶ A.U := Limits.pullback.snd χ (A.k ≫ A.a)
   have hk₂cond : aU ≫ χ = (pU ≫ A.k) ≫ A.a := by
@@ -658,7 +658,7 @@ theorem exists_thickeningAffineAtlas_of_isFlat
   have hq₂S := hbcS.of_isPullback hq₂sq.flip hpWS
   have hq₂E := hbcE.of_isPullback hq₂sq.flip hpWE
   have haff : IsPullback p₂ (yoneda.map g₂) jY.hom q₂ := by
-    refine isPullback_of_chart_squares B S hS hp₂sq hq₂sq hg₂b rfl ?_
+    refine Stacks.AlgebraicGeometry.Space.isPullback_of_chart_squares B S hS hp₂sq hq₂sq hg₂b rfl ?_
     refine hYsq.hom_ext ?_ ?_
     · calc (p₂ ≫ jY.hom) ≫ cY.hom = p₂ ≫ jY.hom ≫ cY.hom := Category.assoc _ _ _
         _ = yoneda.map aU ≫ pW := hp₂sq.w
@@ -680,7 +680,7 @@ theorem exists_thickeningAffineAtlas_of_isFlat
         _ = yoneda.map g₂ ≫ q₂ ≫ pY.hom := by rw [hq₂c]
         _ = (yoneda.map g₂ ≫ q₂) ≫ pY.hom := (Category.assoc _ _ _).symm
   have hthick : IsPullback (yoneda.map k₂) p₂ p'₂ jX'.hom := by
-    refine (isPullback_of_chart_squares B S hS hp₂sq hp'₂sq hk₂a hsides.symm ?_).flip
+    refine (Stacks.AlgebraicGeometry.Space.isPullback_of_chart_squares B S hS hp₂sq hp'₂sq hk₂a hsides.symm ?_).flip
     refine hX'sq.hom_ext ?_ ?_
     · calc (p₂ ≫ jX'.hom) ≫ cX'.hom = p₂ ≫ jX'.hom ≫ cX'.hom := Category.assoc _ _ _
         _ = p₂ ≫ jY.hom ≫ cY.hom := by rw [hsides]
@@ -705,12 +705,12 @@ theorem exists_thickeningAffineAtlas_of_isFlat
         _ = (yoneda.map k₂ ≫ p'₂) ≫ pX'.hom := (Category.assoc _ _ _).symm
   -- (b) the field `isPushout_chart`
   obtain ⟨hpushchart, hthickk₂, haffg₂⟩ :=
-    isPushout_thickening_affine_of_flat B S hS A.isThickening_k A.isAffineHom_g
+    Stacks.AlgebraicGeometry.Space.isPushout_thickening_affine_of_flat B S hS A.isThickening_k A.isAffineHom_g
       A.isPushout_chart χ hflatχ (IsPullback.of_hasPullback χ A.a)
       (IsPullback.of_hasPullback χ A.b) (IsPullback.of_hasPullback χ (A.k ≫ A.a))
       hk₂a hk₂z hg₂b hg₂z hab
   -- (c) the relation half
-  obtain ⟨Rel, σ, τ, hkp⟩ := exists_kernelPair_of_etale_atlas B S hS pW hpWE
+  obtain ⟨Rel, σ, τ, hkp⟩ := Stacks.AlgebraicGeometry.Space.exists_kernelPair_of_etale_atlas B S hS pW hpWE
   obtain ⟨ρ, hρs, hρt⟩ : ∃ ρ : Rel ⟶ A.Rel, ρ ≫ A.s = σ ≫ χ ∧ ρ ≫ A.t = τ ≫ χ := by
     have hcond : yoneda.map (σ ≫ χ) ≫ qm = yoneda.map (τ ≫ χ) ≫ qm := by
       calc yoneda.map (σ ≫ χ) ≫ qm = yoneda.map σ ≫ yoneda.map χ ≫ qm := by
@@ -727,8 +727,8 @@ theorem exists_thickeningAffineAtlas_of_isFlat
     · refine yoneda.map_injective ?_
       rw [Functor.map_comp, yoneda.map_preimage]
       exact hqm.lift_snd _ _ _
-  have hflatρ : _root_.AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ρ) := by
-    let Zσ : BigFppfOver B S hS := Limits.pullback χ A.s
+  have hflatρ : _root_.AlgebraicGeometry.Flat ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ρ) := by
+    let Zσ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Limits.pullback χ A.s
     let fstZ : Zσ ⟶ W₁ := Limits.pullback.fst χ A.s
     let sndZ : Zσ ⟶ A.Rel := Limits.pullback.snd χ A.s
     let μ : Rel ⟶ Zσ := Limits.pullback.lift σ ρ hρs.symm
@@ -774,12 +774,12 @@ theorem exists_thickeningAffineAtlas_of_isFlat
             _ = yoneda.map μ ≫ gQ ≫ pQ := by rw [hgQp]
             _ = (yoneda.map μ ≫ gQ) ≫ pQ := (Category.assoc _ _ _).symm
     have hetaleμ : _root_.AlgebraicGeometry.Etale
-        ((BigFppfOver.toScheme B S hS).map μ) := hcQE.property gQ (yoneda.map τ) μ hμsq
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map μ) := hcQE.property gQ (yoneda.map τ) μ hμsq
     have hflatsndZ : _root_.AlgebraicGeometry.Flat
-        ((BigFppfOver.toScheme B S hS).map sndZ) :=
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map sndZ) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (P := @_root_.AlgebraicGeometry.Flat.{u})
-        (IsPullback.map (BigFppfOver.toScheme B S hS)
+        (IsPullback.map (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
           (IsPullback.of_hasPullback χ A.s)) hflatχ
     have := hetaleμ
     have := hflatsndZ
@@ -792,18 +792,18 @@ theorem exists_thickeningAffineAtlas_of_isFlat
       _ = yoneda.map σ ≫ yoneda.map χ ≫ qm := by rw [Functor.map_comp, Category.assoc]
       _ = (yoneda.map σ ≫ pW) ≫ w.hom := by rw [hχqm, Category.assoc]
   obtain ⟨mR', hmR'sq, hmR'c⟩ :=
-    exists_chart_pullback_of_isPullback B S hS ρ A.aR
-      (isPullback_R'_of_thickeningAffineAtlas B S hS A hqm haX') hX'sq hρqm
+    Stacks.AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback B S hS ρ A.aR
+      (Stacks.AlgebraicGeometry.Space.isPullback_R'_of_thickeningAffineAtlas B S hS A hqm haX') hX'sq hρqm
   obtain ⟨mT, hmTsq, hmTc⟩ :=
-    exists_chart_pullback_of_isPullback B S hS ρ A.bR
-      (isPullback_T_of_thickeningAffineAtlas B S hS A hqm hbYc) hYsq hρqm
-  let R'₂ : BigFppfOver B S hS := Limits.pullback ρ A.aR
+    Stacks.AlgebraicGeometry.Space.exists_chart_pullback_of_isPullback B S hS ρ A.bR
+      (Stacks.AlgebraicGeometry.Space.isPullback_T_of_thickeningAffineAtlas B S hS A hqm hbYc) hYsq hρqm
+  let R'₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Limits.pullback ρ A.aR
   let aR₂ : R'₂ ⟶ Rel := Limits.pullback.fst ρ A.aR
   let yR' : R'₂ ⟶ A.R' := Limits.pullback.snd ρ A.aR
-  let T₂ : BigFppfOver B S hS := Limits.pullback ρ A.bR
+  let T₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Limits.pullback ρ A.bR
   let bR₂ : T₂ ⟶ Rel := Limits.pullback.fst ρ A.bR
   let yT : T₂ ⟶ A.T := Limits.pullback.snd ρ A.bR
-  let R₀₂ : BigFppfOver B S hS := Limits.pullback ρ (A.kR ≫ A.aR)
+  let R₀₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Limits.pullback ρ (A.kR ≫ A.aR)
   let aR₀ : R₀₂ ⟶ Rel := Limits.pullback.fst ρ (A.kR ≫ A.aR)
   let pUR : R₀₂ ⟶ A.R₀ := Limits.pullback.snd ρ (A.kR ≫ A.aR)
   have hs'cond : (aR₂ ≫ σ) ≫ χ = (yR' ≫ A.s') ≫ A.a := by
@@ -897,20 +897,20 @@ theorem exists_thickeningAffineAtlas_of_isFlat
   have htYp : yoneda.map tY₂ ≫ q₂ = mT :=
     keyY tY₂ τ A.tY htYb htYz hkp.w.symm A.kernelPair_Y.w.symm
   have hkpX' : IsPullback (yoneda.map s'₂) (yoneda.map t'₂) p'₂ p'₂ := by
-    refine isPullback_kernelPair_of_chart_square B S hS hp'₂sq hkp ?_ hs'a ht'a ?_
+    refine Stacks.AlgebraicGeometry.Space.isPullback_kernelPair_of_chart_square B S hS hp'₂sq hkp ?_ hs'a ht'a ?_
     · rw [hs'p]; exact hmR'sq
     · rw [hs'p, ht'p]
   have hkpY : IsPullback (yoneda.map sY₂) (yoneda.map tY₂) q₂ q₂ := by
-    refine isPullback_kernelPair_of_chart_square B S hS hq₂sq hkp ?_ hsYb htYb ?_
+    refine Stacks.AlgebraicGeometry.Space.isPullback_kernelPair_of_chart_square B S hS hq₂sq hkp ?_ hsYb htYb ?_
     · rw [hsYp]; exact hmTsq
     · rw [hsYp, htYp]
   obtain ⟨hpushrel, hthickkR₂, haffgR₂⟩ :=
-    isPushout_thickening_affine_of_flat B S hS A.isThickening_kR A.isAffineHom_gR
+    Stacks.AlgebraicGeometry.Space.isPushout_thickening_affine_of_flat B S hS A.isThickening_kR A.isAffineHom_gR
       A.isPushout_relation ρ hflatρ (IsPullback.of_hasPullback ρ A.aR)
       (IsPullback.of_hasPullback ρ A.bR) (IsPullback.of_hasPullback ρ (A.kR ≫ A.aR))
       hkR₂a hkR₂y hgR₂b hgR₂y habR
   -- (d) the étale equivalence relation, and the atlas itself
-  let A₂ : ThickeningAffineAtlas B S hS jX' jY :=
+  let A₂ : Stacks.AlgebraicGeometry.Space.ThickeningAffineAtlas B S hS jX' jY :=
     { U := U₂
       U' := U'₂
       V := V₂
@@ -957,7 +957,7 @@ theorem exists_thickeningAffineAtlas_of_isFlat
       bR_s := hsYb.symm
       bR_t := htYb.symm
       etaleRelation :=
-        isEtaleEquivalenceRelation_etaleImage B S hS W₁ pW hpWE τ σ hkp.flip }
+        Stacks.AlgebraicGeometry.Space.isEtaleEquivalenceRelation_etaleImage B S hS W₁ pW hpWE τ σ hkp.flip }
   exact ⟨A₂, pW, hpWS, hpWE, hkp, hp'₂sq.w, hq₂sq.w⟩
 
 
@@ -982,22 +982,22 @@ the two legs of `E₂` to `cX'` and `cY`, because it does so after composition w
 No step here needs Tag 03FS or Tag 05W5, which the recorded route priced for it: the comparison
 is an isomorphism because both objects are quotients of one relation, so neither étaleness of
 the comparison nor its universal injectivity has to be proved. -/
-theorem isPushout_of_isFlat_of_thickeningAffineAtlas
-    {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
-    (A : ThickeningAffineAtlas B S hS i f)
-    {E : AlgebraicSpaces B S hS} {aY : X' ⟶ E} {bY : Y ⟶ E}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPushout_of_isFlat_of_thickeningAffineAtlas
+    {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
+    (A : Stacks.AlgebraicGeometry.Space.ThickeningAffineAtlas B S hS i f)
+    {E : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {aY : X' ⟶ E} {bY : Y ⟶ E}
     {qm : yoneda.obj A.P ⟶ E.obj}
     (hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm)
     (hqmS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
     (hqmE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) qm)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) qm)
     (haX' : IsPullback (yoneda.map A.a) A.p' qm aY.hom)
     (hbYc : IsPullback (yoneda.map A.b) A.q qm bY.hom)
     (hback : i.hom ≫ aY.hom = f.hom ≫ bY.hom)
-    {W' WX WX' WY : AlgebraicSpaces B S hS} {w : W' ⟶ E} (hw : IsFlat B S hS w.hom)
+    {W' WX WX' WY : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {w : W' ⟶ E} (hw : Stacks.AlgebraicGeometry.Space.IsFlat B S hS w.hom)
     {cX' : WX' ⟶ W'} {pX' : WX' ⟶ X'} {cY : WY ⟶ W'} {pY : WY ⟶ Y}
     {jX' : WX ⟶ WX'} {jY : WX ⟶ WY} {pX : WX ⟶ X}
     (hX'sq : IsPullback cX'.hom pX'.hom w.hom aY.hom)
@@ -1007,19 +1007,19 @@ theorem isPushout_of_isFlat_of_thickeningAffineAtlas
     (hsides : jY.hom ≫ cY.hom = jX'.hom ≫ cX'.hom) :
     IsPushout jX' jY cX' cY := by
   obtain ⟨A₂, pW, hpWS, hpWE, hkp, hcX'c, hcYc⟩ :=
-    exists_thickeningAffineAtlas_of_isFlat B S hS A hqm hqmS hqmE haX' hbYc hback hw
+    Stacks.AlgebraicGeometry.Space.exists_thickeningAffineAtlas_of_isFlat B S hS A hqm hqmS hqmE haX' hbYc hback hw
       hX'sq hYsq hjYsq hjX'w hsides
   obtain ⟨E₂, a₂, b₂, hpush₂, qm₂, hqm₂, hqm₂S, hqm₂E, ha₂, hb₂⟩ :=
-    isPushout_quotient_of_thickeningAffineAtlas B S hS A₂
-  obtain ⟨ε, hε, -⟩ := existsUnique_desc_of_surjective_etale_atlas B S hS
+    Stacks.AlgebraicGeometry.Space.isPushout_quotient_of_thickeningAffineAtlas B S hS A₂
+  obtain ⟨ε, hε, -⟩ := Stacks.AlgebraicGeometry.existsUnique_desc_of_surjective_etale_atlas B S hS
     E₂.property.isSheaf qm₂ hqm₂ hqm₂S hqm₂E W'.property.isSheaf pW hkp.w
-  obtain ⟨δ, hδ, -⟩ := existsUnique_desc_of_surjective_etale_atlas B S hS
+  obtain ⟨δ, hδ, -⟩ := Stacks.AlgebraicGeometry.existsUnique_desc_of_surjective_etale_atlas B S hS
     W'.property.isSheaf pW hkp hpWS hpWE E₂.property.isSheaf qm₂ hqm₂.w
   have hεδ : ε ≫ δ = 𝟙 E₂.obj :=
-    hom_ext_of_etale_atlas B S hS E₂.property.isSheaf E₂.property.isSheaf qm₂ hqm₂S hqm₂E
+    Stacks.AlgebraicGeometry.Space.hom_ext_of_etale_atlas B S hS E₂.property.isSheaf E₂.property.isSheaf qm₂ hqm₂S hqm₂E
       (by rw [← Category.assoc, hε, hδ, Category.comp_id])
   have hδε : δ ≫ ε = 𝟙 W'.obj :=
-    hom_ext_of_etale_atlas B S hS W'.property.isSheaf W'.property.isSheaf pW hpWS hpWE
+    Stacks.AlgebraicGeometry.Space.hom_ext_of_etale_atlas B S hS W'.property.isSheaf W'.property.isSheaf pW hpWS hpWE
       (by rw [← Category.assoc, hδ, hε, Category.comp_id])
   let εsp : E₂ ⟶ W' := ObjectProperty.homMk ε
   let δsp : W' ⟶ E₂ := ObjectProperty.homMk δ
@@ -1031,13 +1031,13 @@ theorem isPushout_of_isFlat_of_thickeningAffineAtlas
     exact hδε
   have ha₂' : a₂ ≫ εsp = cX' := by
     apply ObjectProperty.hom_ext
-    refine hom_ext_of_etale_atlas B S hS WX'.property.isSheaf W'.property.isSheaf A₂.p'
+    refine Stacks.AlgebraicGeometry.Space.hom_ext_of_etale_atlas B S hS WX'.property.isSheaf W'.property.isSheaf A₂.p'
       A₂.surjective_p' A₂.etale_p' ?_
     change A₂.p' ≫ a₂.hom ≫ ε = A₂.p' ≫ cX'.hom
     rw [← Category.assoc, ha₂, Category.assoc, hε, hcX'c]
   have hb₂' : b₂ ≫ εsp = cY := by
     apply ObjectProperty.hom_ext
-    refine hom_ext_of_etale_atlas B S hS WY.property.isSheaf W'.property.isSheaf A₂.q
+    refine Stacks.AlgebraicGeometry.Space.hom_ext_of_etale_atlas B S hS WY.property.isSheaf W'.property.isSheaf A₂.q
       A₂.surjective_q A₂.etale_q ?_
     change A₂.q ≫ b₂.hom ≫ ε = A₂.q ≫ cY.hom
     rw [← Category.assoc, hb₂, Category.assoc, hε, hcYc]
@@ -1064,18 +1064,18 @@ the canonical base changes of `W'` and the common restriction
 `CategoryTheory.PushoutGluing.sourceMap_isPullback`, and the compatibility of the two sides of
 the span over `W'` is
 `CategoryTheory.PushoutGluing.baseChangeComparison_fst`. -/
-theorem isIso_pushoutGluingAdjunction_counit_of_isFlat
-    (hatlas : HasThickeningAffineAtlases B S hS)
-    {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y)
-    (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom) :
-    letI := hasPushout_of_isThickening_of_isAffineHom B S hS hatlas i f hi hf
-    ∀ Z : Over (Limits.pushout i f), IsFlat B S hS Z.hom.hom →
-      IsIso ((pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z) := by
-  let := hasPushout_of_isThickening_of_isAffineHom B S hS hatlas i f hi hf
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_pushoutGluingAdjunction_counit_of_isFlat
+    (hatlas : Stacks.AlgebraicGeometry.Space.HasThickeningAffineAtlases B S hS)
+    {X X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y)
+    (hi : Stacks.AlgebraicGeometry.Space.IsThickeningHom B S hS i) (hf : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom) :
+    letI := Stacks.AlgebraicGeometry.Space.hasPushout_of_isThickening_of_isAffineHom B S hS hatlas i f hi hf
+    ∀ Z : Over (Limits.pushout i f), Stacks.AlgebraicGeometry.Space.IsFlat B S hS Z.hom.hom →
+      IsIso ((Stacks.AlgebraicGeometry.Space.pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z) := by
+  let := Stacks.AlgebraicGeometry.Space.hasPushout_of_isThickening_of_isAffineHom B S hS hatlas i f hi hf
   intro Z hflatZ
   obtain ⟨A⟩ := hatlas i f hi hf
   obtain ⟨Epo, aY, bY, qm, hpush, hqm, hqmS, hqmE, haX', hbYc⟩ :=
-    exists_pushout_chart_of_thickeningAffineAtlas B S hS A hi
+    Stacks.AlgebraicGeometry.Space.exists_pushout_chart_of_thickeningAffineAtlas B S hS A hi
   -- transport the chart of the pushout to the canonical pushout `Limits.pushout i f`
   let eP : Epo.obj ≅ (Limits.pushout i f).obj :=
     { hom := hpush.isoPushout.hom.hom
@@ -1091,11 +1091,11 @@ theorem isIso_pushoutGluingAdjunction_counit_of_isFlat
       (by simp)
   have hqmS' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) (qm ≫ eP.hom) :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (qm ≫ eP.hom) :=
     MorphismProperty.RespectsIso.postcomp _ eP.hom qm hqmS
   have hqmE' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) (qm ≫ eP.hom) :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) (qm ≫ eP.hom) :=
     MorphismProperty.RespectsIso.postcomp _ eP.hom qm hqmE
   have haX'' : IsPullback (yoneda.map A.a) A.p' (qm ≫ eP.hom)
       (Limits.pushout.inl i f).hom :=
@@ -1111,25 +1111,25 @@ theorem isIso_pushoutGluingAdjunction_counit_of_isFlat
       congrArg (fun φ => φ.hom) (Limits.pushout.condition (f := i) (g := f))
   -- the span of the triple `F(Z)`
   have pc : i ≫ Limits.pushout.inl i f = f ≫ Limits.pushout.inr i f := Limits.pushout.condition
-  let T := (pushoutBaseChangeFunctor B S hS hatlas i f hi hf).obj Z
+  let T := (Stacks.AlgebraicGeometry.Space.pushoutBaseChangeFunctor B S hS hatlas i f hi hf).obj Z
   have hX'sq : IsPullback (Limits.pullback.fst Z.hom (Limits.pushout.inl i f)).hom
       T.obj.right.hom.hom Z.hom.hom (Limits.pushout.inl i f).hom :=
-    AlgebraicSpaces.isPullback_hom B S hS
+    Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS
       (IsPullback.of_hasPullback Z.hom (Limits.pushout.inl i f))
   have hYsq : IsPullback (Limits.pullback.fst Z.hom (Limits.pushout.inr i f)).hom
       T.obj.left.hom.hom Z.hom.hom (Limits.pushout.inr i f).hom :=
-    AlgebraicSpaces.isPullback_hom B S hS
+    Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS
       (IsPullback.of_hasPullback Z.hom (Limits.pushout.inr i f))
-  have hjYsq : IsPullback (CategoryTheory.PushoutGluing.sourceMap i f T).hom
+  have hjYsq : IsPullback (Stacks.CategoryTheory.PushoutGluing.sourceMap i f T).hom
       (Limits.pullback.snd T.obj.right.hom i).hom T.obj.left.hom.hom f.hom :=
-    AlgebraicSpaces.isPullback_hom B S hS
-      (CategoryTheory.PushoutGluing.sourceMap_isPullback i f T)
+    Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS
+      (Stacks.CategoryTheory.PushoutGluing.sourceMap_isPullback i f T)
   have hjX'w : (Limits.pullback.fst T.obj.right.hom i).hom ≫ T.obj.right.hom.hom =
       (Limits.pullback.snd T.obj.right.hom i).hom ≫ i.hom := by
     simpa only [ObjectProperty.FullSubcategory.comp_hom] using
       congrArg (fun φ => φ.hom)
         (Limits.pullback.condition (f := T.obj.right.hom) (g := i))
-  have hsidesSp : CategoryTheory.PushoutGluing.sourceMap i f T ≫
+  have hsidesSp : Stacks.CategoryTheory.PushoutGluing.sourceMap i f T ≫
       Limits.pullback.fst Z.hom (Limits.pushout.inr i f) =
       Limits.pullback.fst T.obj.right.hom i ≫
         Limits.pullback.fst Z.hom (Limits.pushout.inl i f) := by
@@ -1140,8 +1140,8 @@ theorem isIso_pushoutGluingAdjunction_counit_of_isFlat
         Limits.pullback.fst Z.hom (Limits.pushout.inl i f) =
         Limits.pullback.fst T.obj.left.hom f ≫
           Limits.pullback.fst Z.hom (Limits.pushout.inr i f) :=
-      CategoryTheory.PushoutGluing.baseChangeComparison_fst i f pc Z
-    calc CategoryTheory.PushoutGluing.sourceMap i f T ≫
+      Stacks.CategoryTheory.PushoutGluing.baseChangeComparison_fst i f pc Z
+    calc Stacks.CategoryTheory.PushoutGluing.sourceMap i f T ≫
           Limits.pullback.fst Z.hom (Limits.pushout.inr i f)
         = ((inv T.obj.hom).left ≫ Limits.pullback.fst T.obj.left.hom f) ≫
             Limits.pullback.fst Z.hom (Limits.pushout.inr i f) := by rfl
@@ -1157,30 +1157,30 @@ theorem isIso_pushoutGluingAdjunction_counit_of_isFlat
       _ = Limits.pullback.fst T.obj.right.hom i ≫
             Limits.pullback.fst Z.hom (Limits.pushout.inl i f) := by
             rw [hid, Category.id_comp]
-  have hsides' : (CategoryTheory.PushoutGluing.sourceMap i f T).hom ≫
+  have hsides' : (Stacks.CategoryTheory.PushoutGluing.sourceMap i f T).hom ≫
       (Limits.pullback.fst Z.hom (Limits.pushout.inr i f)).hom =
       (Limits.pullback.fst T.obj.right.hom i).hom ≫
         (Limits.pullback.fst Z.hom (Limits.pushout.inl i f)).hom :=
     congrArg (fun φ => φ.hom) hsidesSp
   have hW'push : IsPushout (Limits.pullback.fst T.obj.right.hom i)
-      (CategoryTheory.PushoutGluing.sourceMap i f T)
+      (Stacks.CategoryTheory.PushoutGluing.sourceMap i f T)
       (Limits.pullback.fst Z.hom (Limits.pushout.inl i f))
       (Limits.pullback.fst Z.hom (Limits.pushout.inr i f)) :=
-    isPushout_of_isFlat_of_thickeningAffineAtlas B S hS A hqm' hqmS' hqmE' haX'' hbY''
+    Stacks.AlgebraicGeometry.Space.isPushout_of_isFlat_of_thickeningAffineAtlas B S hS A hqm' hqmS' hqmE' haX'' hbY''
       hback' hflatZ hX'sq hYsq hjYsq hjX'w hsides'
   -- the counit is the comparison between two pushouts of that span
-  let := pushoutGluingHasPushout B S hS hatlas i f hi hf T
+  let := Stacks.AlgebraicGeometry.Space.pushoutGluingHasPushout B S hS hatlas i f hi hf T
   have hGpush : IsPushout (Limits.pullback.fst T.obj.right.hom i)
-      (CategoryTheory.PushoutGluing.sourceMap i f T)
+      (Stacks.CategoryTheory.PushoutGluing.sourceMap i f T)
       (Limits.pushout.inl (Limits.pullback.fst T.obj.right.hom i)
-        (CategoryTheory.PushoutGluing.sourceMap i f T))
+        (Stacks.CategoryTheory.PushoutGluing.sourceMap i f T))
       (Limits.pushout.inr (Limits.pullback.fst T.obj.right.hom i)
-        (CategoryTheory.PushoutGluing.sourceMap i f T)) := IsPushout.of_hasPushout _ _
-  have hinlc := CategoryTheory.PushoutGluing.inl_comp_gluingFromPair i f pc
-    (pushoutGluingHasPushout B S hS hatlas i f hi hf) (𝟙 T)
-  have hinrc := CategoryTheory.PushoutGluing.inr_comp_gluingFromPair i f pc
-    (pushoutGluingHasPushout B S hS hatlas i f hi hf) (𝟙 T)
-  have hεleft : ((pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z).left =
+        (Stacks.CategoryTheory.PushoutGluing.sourceMap i f T)) := IsPushout.of_hasPushout _ _
+  have hinlc := Stacks.CategoryTheory.PushoutGluing.inl_comp_gluingFromPair i f pc
+    (Stacks.AlgebraicGeometry.Space.pushoutGluingHasPushout B S hS hatlas i f hi hf) (𝟙 T)
+  have hinrc := Stacks.CategoryTheory.PushoutGluing.inr_comp_gluingFromPair i f pc
+    (Stacks.AlgebraicGeometry.Space.pushoutGluingHasPushout B S hS hatlas i f hi hf) (𝟙 T)
+  have hεleft : ((Stacks.AlgebraicGeometry.Space.pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z).left =
       (hGpush.isoIsPushout _ _ hW'push).hom := by
     refine hGpush.hom_ext ?_ ?_
     · rw [hGpush.inl_isoIsPushout_hom _ _ hW'push]
@@ -1188,8 +1188,8 @@ theorem isIso_pushoutGluingAdjunction_counit_of_isFlat
     · rw [hGpush.inr_isoIsPushout_hom _ _ hW'push]
       exact hinrc.trans (Category.id_comp _)
   have : IsIso ((Over.forget (Limits.pushout i f)).map
-      ((pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z)) := by
-    change IsIso ((pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z).left
+      ((Stacks.AlgebraicGeometry.Space.pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z)) := by
+    change IsIso ((Stacks.AlgebraicGeometry.Space.pushoutGluingAdjunction B S hS hatlas i f hi hf).counit.app Z).left
     rw [hεleft]
     exact ⟨⟨(hGpush.isoIsPushout _ _ hW'push).inv,
       (hGpush.isoIsPushout _ _ hW'push).hom_inv_id,

@@ -69,14 +69,16 @@ compatibility of the two ideal sheaves are those of
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -159,3 +161,4 @@ theorem isDerivedComplete_derivedSheafHom_derivedPushforward
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

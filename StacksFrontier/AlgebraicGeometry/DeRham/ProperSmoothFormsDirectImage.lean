@@ -25,7 +25,8 @@ Noetherian approximation over affine opens and locality of perfectness.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Modules (toShHom_comm)
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
@@ -157,7 +158,7 @@ theorem isPerfect_formsObj (f : X ⟶ S) [Smooth f] (p : ℕ) :
 
 /-- **Perfectness of `Rf_*Ω^p_{X/S}` over a Noetherian base**: this is Stacks 0B6G, a smooth
 morphism being flat and locally of finite presentation, hence perfect. -/
-theorem isPerfect_derivedPushforward_forms_of_isNoetherian (f : X ⟶ S) [IsNoetherian S]
+theorem isPerfect_derivedPushforward_forms_of_isNoetherian (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S]
     [IsProper f] [Smooth f] (p : ℕ) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj (formsObj f p)) :=
@@ -212,3 +213,4 @@ theorem isPerfect_derivedPushforward_forms (f : X ⟶ S) [IsProper f] [Smooth f]
 end
 
 end AlgebraicGeometry.ProperSmoothDeRham
+end Stacks

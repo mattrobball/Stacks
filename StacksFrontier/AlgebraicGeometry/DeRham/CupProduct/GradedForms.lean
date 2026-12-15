@@ -82,17 +82,19 @@ synthesized once `GradedMonoid.GOne` and `GradedMonoid.GMul` are available.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open scoped DirectSum
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### Induction on local sections of `⋀ᵖ Ω` -/
@@ -558,3 +560,4 @@ theorem localLeibniz_smul_exactWedge (p q : ℕ) (U : (Opens X.carrier)ᵒᵖ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

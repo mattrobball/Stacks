@@ -93,7 +93,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Y' : Scheme.{u}}
   (hgys : G.IsNaturalUnderBaseChangeIso)
   (hres : envelopeDescentRes₁ C G sX sY f hf g p hgys c' =
     envelopeDescentRes₂ C G sX sY f hf g p hgys c')
-  (hgE : IsEnvelope g)
+  (hgE : AlgebraicGeometry.IsEnvelope g)
 
 /-- **The descended class of Stacks 0GUC.** The bivariant class `c ∈ A^p(X ⟶ Y)` whose cap
 operation on a test scheme `T ⟶ Y` is `c ∩ β = h_*(c' ∩ β')` for any lift `β'` of `β` along the
@@ -169,7 +169,7 @@ module. -/
 theorem existsUnique_bivariantRestriction_eq_of_isEnvelope (C : ChowSituation.{u})
     {X Y Y' : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S)
     [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] (comm : f ≫ sY = sX)
-    (g : Y' ⟶ Y) (envelope : IsEnvelope g) (p : ℤ) :
+    (g : Y' ⟶ Y) (envelope : AlgebraicGeometry.IsEnvelope g) (p : ℤ) :
     letI : IsProper g := envelope.isProper
     ∀ c' : BivariantClass C (gysinSystemOfInvertible C) (pullback.fst f g ≫ sX) (g ≫ sY)
         (pullback.snd f g) (pullbackSnd_comp_structureMorphism_eq C sX sY f comm g) p,

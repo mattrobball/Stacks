@@ -26,6 +26,7 @@ bijective.
 * [Stacks Project, Tag 0AYI](https://stacks.math.columbia.edu/tag/0AYI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -120,3 +121,4 @@ theorem RingHom.bijective_of_isIntegral_of_injective_comp_eq {A A' K R : Type*} 
     exact ⟨y, hρ (by rw [h', hk])⟩
 
 end
+end Stacks

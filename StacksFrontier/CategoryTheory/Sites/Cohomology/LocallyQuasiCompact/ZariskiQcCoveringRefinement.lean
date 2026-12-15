@@ -124,7 +124,7 @@ theorem singleton_mem_qcPretopology_of_properMap_surjective {V W : S.category} (
     Presieve.singleton f ∈ S.qcSite.pretopology V := by
   let E : PreZeroHypercover V := { I₀ := Unit, X := fun _ => W, f := fun _ => f }
   have hE : S.qcSite.IsQcCovering E := by
-    change _root_.IsQcCovering (fun _ : Unit => (f : W.obj → V.obj))
+    change IsQcCovering (fun _ : Unit => (f : W.obj → V.obj))
     intro y
     obtain ⟨K, hc, hn⟩ := exists_compact_mem_nhds y
     refine ⟨{()}, fun _ => f ⁻¹' K, fun _ _ => hp.isCompact_preimage hc, ?_⟩

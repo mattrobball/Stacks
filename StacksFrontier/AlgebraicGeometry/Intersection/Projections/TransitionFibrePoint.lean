@@ -67,9 +67,10 @@ fibre, both sets being closed in a Jacobson space.
 * [Stacks Project, Tag 0B2W](https://stacks.math.columbia.edu/tag/0B2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -296,3 +297,4 @@ public theorem mem_image_fibre_transitionVarietyToPar
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

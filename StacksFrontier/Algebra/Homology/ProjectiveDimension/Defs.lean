@@ -36,6 +36,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 
@@ -144,3 +145,4 @@ public noncomputable abbrev Module.projectiveDimension (R : Type u) [Ring R] (M 
   CategoryTheory.projectiveDimension (ModuleCat.of R M)
 
 end
+end Stacks

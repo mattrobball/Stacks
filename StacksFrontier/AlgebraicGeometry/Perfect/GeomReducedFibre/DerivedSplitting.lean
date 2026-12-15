@@ -30,13 +30,14 @@ the model of the inputs.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
 
 universe u
@@ -51,25 +52,25 @@ theorem nonempty_derivedPushforward_iso_tilde {A : Type u} [CommRing A] {X : Sch
     letI := HasDerivedCategory.standard X.Modules
     letI := HasDerivedCategory.standard (Spec (.of A)).Modules
     letI := HasDerivedCategory.standard (ModuleCat.{u} A)
-    Nonempty ((derivedPushforwardModules f).obj
+    Nonempty ((AlgebraicGeometry.derivedPushforwardModules f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj G) ≅
       (tilde.functor (.of A)).mapDerivedCategory.obj (derivedGlobalSectionsOverBase f G)) := by
   let := HasDerivedCategory.standard X.Modules
   let := HasDerivedCategory.standard (Spec (.of A)).Modules
   let := HasDerivedCategory.standard (ModuleCat.{u} A)
-  let E := (derivedPushforwardModules f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj G)
-  obtain ⟨M, ⟨e⟩⟩ := StandardModel.exists_iso_mapDerivedCategory (.of A) E
-    (isQuasicoherent_homology_derivedPushforward_single_zero f G ‹_›)
-  have := StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_unit (.of A)
-  let eu : M ≅ (derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).obj
-      ((derivedTilde (.of A) ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec (.of A)).Modules)
+  let E := (AlgebraicGeometry.derivedPushforwardModules f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj G)
+  obtain ⟨M, ⟨e⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory (.of A) E
+    (AlgebraicGeometry.isQuasicoherent_homology_derivedPushforward_single_zero f G ‹_›)
+  have := AlgebraicGeometry.StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_unit (.of A)
+  let eu : M ≅ (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).obj
+      ((AlgebraicGeometry.derivedTilde (.of A) ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec (.of A)).Modules)
         (SheafOfModules.isQuasicoherent (Spec (.of A)).ringCatSheaf)).ι).obj M) :=
-    asIso ((derivedTildeGlobalSectionsAdjunction (.of A)).val.unit.app M)
-  obtain ⟨eB⟩ := nonempty_derivedGlobalSectionsOver_iso_derivedGlobalSectionsOverBase f G
+    asIso ((AlgebraicGeometry.derivedTildeGlobalSectionsAdjunction (.of A)).val.unit.app M)
+  obtain ⟨eB⟩ := AlgebraicGeometry.nonempty_derivedGlobalSectionsOver_iso_derivedGlobalSectionsOverBase f G
   let e'' : M ≅ derivedGlobalSectionsOverBase f G :=
-    eu ≪≫ (derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).mapIso
-      ((derivedTildeCompι (.of A)).app M ≪≫ e) ≪≫
-      ((derivedGlobalSectionsOverPushforwardIso f).app _).symm ≪≫ eB
+    eu ≪≫ (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).mapIso
+      ((AlgebraicGeometry.derivedTildeCompι (.of A)).app M ≪≫ e) ≪≫
+      ((AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso f).app _).symm ≪≫ eB
   exact ⟨e.symm ≪≫ (tilde.functor (.of A)).mapDerivedCategory.mapIso e''⟩
 
 /-- `D(R)` at the standard model has `Q (single M) ≅ single M`; a flat module placed in degree `0`
@@ -140,10 +141,10 @@ theorem exists_derivedPushforward_splitting_of_away (a : R)
     letI := HasDerivedCategory.standard (ModuleCat.{u} (Localization.Away a))
     let H0g := (ModuleCat.extendScalars.{u, u, u} (algebraMap R (Localization.Away a))).obj
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) 0).obj
-        (DerivedCategory.Q.obj (baseAlternatingCechComplex g U hU (Scheme.unitModule Y))))
+        (DerivedCategory.Q.obj (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y))))
     Module.Free (Localization.Away a) H0g →
     Nonempty ((PseudoCoherence.localizationAwayFunctorAux.{u, u} a).obj
-        (DerivedCategory.Q.obj (baseAlternatingCechComplex g U hU (Scheme.unitModule Y))) ≅
+        (DerivedCategory.Q.obj (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y))) ≅
       (DerivedCategory.singleFunctor _ 0).obj H0g ⊞ DerivedCategory.Q.obj P) →
     ∀ {Y' : Scheme.{u}} {g' : Y' ⟶ Spec (.of (Localization.Away a))} {q : Y' ⟶ Y}
       (_ : IsPullback q g' g
@@ -151,8 +152,8 @@ theorem exists_derivedPushforward_splitting_of_away (a : R)
       letI := HasDerivedCategory.standard Y'.Modules
       letI := HasDerivedCategory.standard (Spec (.of (Localization.Away a))).Modules
       ∃ X₁ P' : DerivedCategory (Spec (.of (Localization.Away a))).Modules,
-        Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g'
-          (Scheme.unitModule Y') ≅ X₁ ⊞ P') ∧
+        Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g'
+          (AlgebraicGeometry.Scheme.unitModule Y') ≅ X₁ ⊞ P') ∧
         HasTorAmplitudeStd (Spec (.of (Localization.Away a))) X₁ 0 0 ∧
         Stacks.Duality.CompactBoundedness.IsPerfectStd P' ∧
         HasTorAmplitudeStd (Spec (.of (Localization.Away a))) P' 1 b := by
@@ -162,39 +163,39 @@ theorem exists_derivedPushforward_splitting_of_away (a : R)
   let := HasDerivedCategory.standard Y'.Modules
   let := HasDerivedCategory.standard (Spec (.of (Localization.Away a))).Modules
   let Ra := Localization.Away a
-  let D := baseAlternatingCechComplex g U hU (Scheme.unitModule Y)
+  let D := baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)
   let T := (tilde.functor (.of Ra)).mapDerivedCategory
   have : QuasiCompact g' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
   have : QuasiSeparated g' :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
   have : IsSeparated g' := isSeparated_of_isPullback (algebraMap R Ra) hsq
-  obtain ⟨e₁⟩ := nonempty_derivedPushforward_iso_tilde g' (Scheme.unitModule Y')
+  obtain ⟨e₁⟩ := nonempty_derivedPushforward_iso_tilde g' (AlgebraicGeometry.Scheme.unitModule Y')
   let U' : I → Y'.Opens := fun i => q ⁻¹ᵁ U i
   have hU' : (⊤ : Y'.Opens) = ⨆ i, U' i := top_eq_iSup_preimage q U hU
   have haff' : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U' (s k)) :=
     iInf_preimage_isAffineOpen (algebraMap R Ra) hsq U hUaff
-  let e₂ := alternatingCechIsoDerivedGlobalSectionsOverBase g' U' hU' (Scheme.unitModule Y') haff'
+  let e₂ := alternatingCechIsoDerivedGlobalSectionsOverBase g' U' hU' (AlgebraicGeometry.Scheme.unitModule Y') haff'
   let e₃ : extendScalarsCx (algebraMap R Ra) D ≅
-      baseAlternatingCechComplex g' U' hU' (Scheme.unitModule Y') :=
+      baseAlternatingCechComplex g' U' hU' (AlgebraicGeometry.Scheme.unitModule Y') :=
     baseAlternatingCechComplexBaseChangeIso (algebraMap R Ra) hsq
-        (Scheme.unitModule Y) U hU hUaff ≪≫
-      baseAlternatingCechComplexMapIso g' U' hU' (Scheme.Modules.pullbackUnitIso q)
+        (AlgebraicGeometry.Scheme.unitModule Y) U hU hUaff ≪≫
+      baseAlternatingCechComplexMapIso g' U' hU' (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso q)
   obtain ⟨t₅⟩ := nonempty_Q_extendScalarsCx_iso_localizationAwayFunctorAux a D
   have : PreservesBinaryBiproducts T := preservesBinaryBiproducts_of_preservesBiproducts _
-  let eE : ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g'
-        (Scheme.unitModule Y') ≅
+  let eE : AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g'
+        (AlgebraicGeometry.Scheme.unitModule Y') ≅
       T.obj ((DerivedCategory.singleFunctor _ 0).obj H0g) ⊞ T.obj (DerivedCategory.Q.obj P) :=
     e₁ ≪≫ T.mapIso (e₂.symm ≪≫ DerivedCategory.Q.mapIso e₃.symm ≪≫ t₅ ≪≫ e) ≪≫ T.mapBiprod _ _
   refine ⟨_, _, ⟨eE⟩, ?_, ?_, ?_⟩
-  · refine (hasTorAmplitude_tilde_iff _ 0 0).2 ?_
+  · refine (AlgebraicGeometry.hasTorAmplitude_tilde_iff _ 0 0).2 ?_
     refine (StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative _ _ 0 0).2
       ?_
     have := hfree
     exact hasFlatRepresentative_single_of_flat H0g
-  · exact (isPerfect_tilde_iff _).2 ⟨P, 1, b, inferInstance, inferInstance, hPfin, hPproj,
+  · exact (AlgebraicGeometry.isPerfect_tilde_iff _).2 ⟨P, 1, b, inferInstance, inferInstance, hPfin, hPproj,
       ⟨Iso.refl _⟩⟩
-  · refine (hasTorAmplitude_tilde_iff _ 1 b).2 ?_
+  · refine (AlgebraicGeometry.hasTorAmplitude_tilde_iff _ 1 b).2 ?_
     refine (StacksDraft.TorAmplitude.hasTorAmplitudeCanonical_iff_hasFlatRepresentative _ _ 1 b).2
       ⟨P, fun j => ?_, inferInstance, inferInstance, ⟨Iso.refl _⟩⟩
     have := hPproj j
@@ -205,3 +206,4 @@ end Splitting
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

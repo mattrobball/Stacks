@@ -22,6 +22,7 @@ Stacks 0CTN to `E ⊗^𝐋 Lq^*𝒪(d)`.
 * `AlgebraicGeometry.Space.isPseudoCoherent_derivedModulePushforward_tensor_single_of_isInvertible`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -33,17 +34,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   isGrothendieckAbelian_ringedToposStructureRingSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T X P : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T X P : AlgebraicSpaces B S hS}
 
 /-- The pullback of an invertible module along a morphism of algebraic spaces is invertible
 (Stacks 0B8P). -/
@@ -112,3 +114,4 @@ theorem isPseudoCoherent_derivedModulePushforward_tensor_single_of_isInvertible
 end AlgebraicGeometry.Space
 
 end
+end Stacks

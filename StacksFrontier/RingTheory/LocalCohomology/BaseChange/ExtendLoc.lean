@@ -25,7 +25,7 @@ Let `f : A →+* B` be a homomorphism of commutative rings, let `a ∈ A` and pu
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedTensor
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CochainComplex.DerivedTensor
 
 universe uA uB v
 

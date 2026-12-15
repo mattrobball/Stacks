@@ -53,9 +53,10 @@ direct images along cocontinuous functors, separated by the transport along the 
 functors; no further coherence is needed, because that equality holds on the nose.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -260,3 +261,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

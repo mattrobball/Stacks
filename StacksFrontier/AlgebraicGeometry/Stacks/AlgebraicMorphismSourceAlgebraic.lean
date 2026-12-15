@@ -73,11 +73,13 @@ from the sieve-indexed one to the family-indexed one is available in this librar
 * [Stacks Project, Tag 0D3R](https://stacks.math.columbia.edu/tag/0D3R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -86,23 +88,23 @@ is an algebraic stack and `F` is algebraic in the sense of Stacks 06CF, then `�
 stack. -/
 @[stacks 05XY]
 theorem isAlgebraicStack_of_isAlgebraicMorphism
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1}
       (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
     (f : 𝒳 ⟶ 𝒴)
-    (h𝒳 : 𝒳.toBasedCategory.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.toBasedCategory.p (BigFppfOver.topology B S hS)))
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.toBasedCategory)
     (hf : IsAlgebraicMorphism.{u, w, w, w} B S hS (𝒳 := 𝒳) (𝒴 := 𝒴) f.hom) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.toBasedCategory := by
   obtain ⟨hYfib, hYstack, hYdiag, T, ξ, hξrep, hξprop⟩ := h𝒴
-  let X : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids
-  let Y : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids
+  let X : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids
+  let Y : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids
   let F : X ⟶ Y := Bicategory.InducedBicategory.mkHom f.hom
-  let A : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk (BasedCategory.ofFunctor.{u, u + 1, u, u + 1} (Over.map T.hom))
-      (Functor.IsFiberedInGroupoids.over_map T.hom)
+  let A : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor.{u, u + 1, u, u + 1} (Over.map T.hom))
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map T.hom)
   let back : A.val ⥤ᵇ (schemeFibredCategory B S hS T).val :=
     ⟨Over.iteratedSliceBackward T, rfl⟩
   have : Functor.IsEquivalence back.toFunctor :=
@@ -116,11 +118,11 @@ theorem isAlgebraicStack_of_isAlgebraicMorphism
       (𝒳' := A) (𝒳 := schemeFibredCategory B S hS T) (𝒴 := Y) back ξ V y hy
   have hyarep : IsRepresentableByAlgebraicSpaces B S hS ya.hom :=
     isRepresentableByAlgebraicSpaces_of_forall_nonempty_equivalenceOver_fst he hξrep
-  let Sq : Bicategory.TwoCommSq F ya :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} ya F).swap
-  have hSq : Bicategory.IsTwoFibreProduct Sq :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} ya F)
+  let Sq : CategoryTheory.Bicategory.TwoCommSq F ya :=
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} ya F).swap
+  have hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} ya F)
   have hπrep : IsRepresentableByAlgebraicSpaces B S hS Sq.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS A Y X ya F Sq hSq hyarep
   obtain ⟨hUfib, hUstack, hUdiag, V, b, hbrep, hbprop⟩ := hf T ya.hom.toFunctor ya.hom.w
@@ -149,3 +151,4 @@ theorem isAlgebraicStack_of_isAlgebraicMorphism
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

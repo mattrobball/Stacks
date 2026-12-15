@@ -49,16 +49,18 @@ applies. Stacks 0A0T is taken in the form of the source, with no bound on the si
 * [Stacks Project, Tag 086X](https://stacks.math.columbia.edu/tag/086X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- For a closed immersion `j : X ⟶ Z` and `g : Z ⟶ Y`, the comparison map
 `X ×_Y X ⟶ Z ×_Y Z` is a closed immersion and `j ≫ Δ_g = Δ_{f'} ≫ (j ×_Y j)`. -/
@@ -84,10 +86,10 @@ theorem exists_isSeparated_isFinitePresentation_closedImmersion_of_steps
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hf : IsFiniteType B S hS f) (hsep : IsSeparated B S hS f)
     (hYqc : IsQuasiCompactSpace B S hS Y) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     (h0A0T : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
       {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -130,9 +132,9 @@ theorem exists_isSeparated_isFinitePresentation_closedImmersion_of_steps
   let := A.indexPreorder
   let := A.indexDirected
   have : Nonempty A.index := ⟨A.point⟩
-  let δ : Z ⟶ pullback g g := pullback.diagonal g
+  let δ : Z ⟶ Limits.pullback g g := pullback.diagonal g
   let D := closedSubspaceDiagram B S hS (fun a => (A.stage a).val) A.stage_antitone
-  let t : D ⟶ (Functor.const A.indexᵒᵖ).obj (pullback g g) :=
+  let t : D ⟶ (Functor.const A.indexᵒᵖ).obj (Limits.pullback g g) :=
     { app := fun a => (A.stage a.unop).val.ι ≫ δ
       naturality := fun a b φ => by
         simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id, D,
@@ -143,11 +145,11 @@ theorem exists_isSeparated_isFinitePresentation_closedImmersion_of_steps
     ext a : 2
     simp only [NatTrans.comp_app, Functor.const_map_app, t, c, closedSubspaceCone]
     rw [← Category.assoc, Subfunctor.homOfLe_ι]
-  have hP : IsAlgebraicSpace B S hS (pullback g g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g g) :=
     isAlgebraicSpace_pullback B S hS g g hZalg hZalg hY
-  have hPqc : IsQuasiCompactSpace B S hS (pullback g g) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback g g) :=
     isQuasiCompactSpace_pullback B S hS hZ g g hZalg hY hZqc hZqc hYqs
-  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (pullback g g) :=
+  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ (Limits.pullback g g) :=
     isAbsolutelyQuasiSeparated_pullback B S hS hZ g g hZalg hZalg hY hZqs hZqs
   have hstageqs : ∀ a, IsAbsolutelyQuasiSeparated B S hS hZ (A.stage a).val.toFunctor := fun a =>
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ (A.stage a).property.1 hZqs
@@ -188,3 +190,4 @@ theorem exists_isSeparated_isFinitePresentation_closedImmersion_of_steps
 end AlgebraicGeometry.Space
 
 end
+end Stacks

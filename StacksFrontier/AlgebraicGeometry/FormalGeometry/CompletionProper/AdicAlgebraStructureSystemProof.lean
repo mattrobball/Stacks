@@ -231,7 +231,7 @@ by `rw` at `AlgebraicGeometry.Scheme.Modules`, whose category instance is a stru
 `def`, and writing out the tensor square of the identification a second time — inside a
 `congrArg` motive — exhausts the deterministic budget on its own. Here the tensor squares enter
 only as the abstract morphisms `tfwd` and `tbwd`, so nothing is elaborated twice. -/
-private theorem tensorInvChain {D : Type*} [Category D] {TA TB PA PB : D}
+private theorem _root_.Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.tensorInvChain {D : Type*} [Category D] {TA TB PA PB : D}
     {mul : TA ⟶ PA} {fwd : PA ⟶ PB} {bwd : PB ⟶ PA}
     {tfwd : TA ⟶ TB} {tbwd : TB ⟶ TA} {cpm : TB ⟶ PB}
     (h : mul ≫ fwd = tfwd ≫ cpm)
@@ -248,7 +248,7 @@ private theorem tensorInvChain {D : Type*} [Category D] {TA TB PA PB : D}
 /-- Composing a multiplicativity square with a second one along a factored transition, as pure
 category algebra; the companion of `AlgebraicGeometry.AlgebraPullbackModuleIso.tensorInvChain`
 for the second factor of the transition. Abstract for the same reason. -/
-private theorem transitionChain {D : Type*} [Category D] {TA TB TC PA PB PF K : D}
+private theorem _root_.Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.transitionChain {D : Type*} [Category D] {TA TB TC PA PB PF K : D}
     {ttau : TA ⟶ TC} {tbwd : TA ⟶ TB} {tpsi : TB ⟶ TC}
     {mul : TB ⟶ PB} {mulF : TC ⟶ PF} {u : PB ⟶ PF}
     {ci : TA ⟶ K} {pm : K ⟶ PA} {bwd : PA ⟶ PB}
@@ -271,7 +271,7 @@ a `congrArg` motive at `AlgebraicGeometry.Scheme.Modules`, whose morphisms are a
 those of `CategoryTheory.SheafOfModules` and whose coefficient ring sheaf is reached through
 `Stacks.SheafOfModules.Tensor.ringSheaf`, also a `def`; the symptom is a `whnf`
 timeout. Here the pair is elaborated once, against a known expected type. -/
-private theorem uncurry_map_comp_id {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D]
+private theorem _root_.Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.uncurry_map_comp_id {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D]
     (F : C₁ ⥤ C₂ ⥤ D) {A A' : C₁} {B B' : C₂}
     {aFwd : A ⟶ A'} {aBwd : A' ⟶ A} {bFwd : B ⟶ B'} {bBwd : B' ⟶ B}
     (ha : aBwd ≫ aFwd = 𝟙 A') (hb : bBwd ≫ bFwd = 𝟙 B') :
@@ -301,8 +301,8 @@ modules between the module underlying an algebra pullback and the module pullbac
 multiplication of a pullback to nothing at all, so with the old binder the left-hand side was
 unconstrained. The repair is therefore in the hypothesis, where the intended carrier — induced by
 a map of sheaves of rings — already satisfies it. -/
-public theorem multiplication_comp_transition {T S : Scheme.{u}} {g : T ⟶ S}
-    {E : AlgebraSheaf S} (θ : AlgebraPullbackModuleIso g E) {F : AlgebraSheaf T}
+public theorem _root_.Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.multiplication_comp_transition {T S : Scheme.{u}} {g : T ⟶ S}
+    {E : AlgebraSheaf S} (θ : Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso g E) {F : AlgebraSheaf T}
     (ψ : (algebraPullback g).obj E ≅ F) :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨T.presheaf, T.IsSheaf⟩)).map
@@ -312,12 +312,12 @@ public theorem multiplication_comp_transition {T S : Scheme.{u}} {g : T ⟶ S}
           (AlgebraSheaf.underlyingModule E) (AlgebraSheaf.underlyingModule E)).inv ≫
         (Scheme.Modules.pullback g).map (multiplication E) ≫
           θ.iso.inv ≫ underlyingModuleMap ψ.hom :=
-  transitionChain
+  Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.transitionChain
     (Stacks.AlgebraicGeometry.TwistMultTransport.tensorSheafMap_comp T.toRingedSpace
       θ.iso.inv (underlyingModuleMap ψ.hom) θ.iso.inv (underlyingModuleMap ψ.hom))
     (Stacks.RelativeSpec.AlgebraSheaf.multiplication_comp_underlyingModuleMap ψ.hom)
-    (tensorInvChain θ.multiplication_comp_iso_hom
-      (uncurry_map_comp_id
+    (Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.tensorInvChain θ.multiplication_comp_iso_hom
+      (Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.uncurry_map_comp_id
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ⟨T.presheaf, T.IsSheaf⟩)
         θ.iso.inv_hom_id θ.iso.inv_hom_id)
       θ.iso.hom_inv_id)
@@ -333,8 +333,8 @@ The second factor of the transition contributes by
 `unitModuleMap_comp_iso_hom`. Together with the multiplication statement this is the whole of
 "the transitions of the system are morphisms of algebra sheaves": what the descent of an algebra
 structure has to know about them. -/
-public theorem unitModuleMap_comp_transition {T S : Scheme.{u}} {g : T ⟶ S}
-    {E : AlgebraSheaf S} (θ : AlgebraPullbackModuleIso g E) {F : AlgebraSheaf T}
+public theorem _root_.Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.unitModuleMap_comp_transition {T S : Scheme.{u}} {g : T ⟶ S}
+    {E : AlgebraSheaf S} (θ : Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso g E) {F : AlgebraSheaf T}
     (ψ : (algebraPullback g).obj E ≅ F) :
     (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso g).inv ≫
           (Scheme.Modules.pullback g).map (unitModuleMap E) ≫
@@ -369,63 +369,63 @@ system `(B n)` of quasi-coherent algebra sheaves carries the pullback of the mul
 This is the compatibility that a transport of the multiplications of the `B n` to a
 multiplication on the algebraization has to check against the transitions, and it was not
 derivable before `hpullback` was required to be multiplicative. -/
-public theorem multiplication_comp_adicAlgebraModuleSystem_transitionIso
+public theorem _root_.Stacks.AlgebraicGeometry.multiplication_comp_adicAlgebraModuleSystem_transitionIso
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
     (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
-      AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
-    (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
+      AlgebraSheaf.IsQuasicoherent E → Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso g E)
+    (B : ∀ n : ℕ, AlgebraSheaf (Stacks.AlgebraicGeometry.adicBaseChange A I f n))
     (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
     (hBtrans : ∀ n, Nonempty
-      ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-    (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
-    (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
+      ((algebraPullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
+    (hMcoh : ∀ n, Stacks.Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+    (hM0 : HasProperSupport (pullback.snd f (Stacks.AlgebraicGeometry.adicThickeningι A I 0))
       (AlgebraSheaf.underlyingModule (B 0)))
     (n : ℕ) :
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            ⟨(adicBaseChange A I f n).toRingedSpace.presheaf,
-              (adicBaseChange A I f n).toRingedSpace.IsSheaf⟩)).map
-          ((((adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
+            ⟨(Stacks.AlgebraicGeometry.adicBaseChange A I f n).toRingedSpace.presheaf,
+              (Stacks.AlgebraicGeometry.adicBaseChange A I f n).toRingedSpace.IsSheaf⟩)).map
+          ((((Stacks.AlgebraicGeometry.adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
                 hM0).transitionIso n).hom,
-              ((adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
+              ((Stacks.AlgebraicGeometry.adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
                 hM0).transitionIso n).hom) : (_, _) ⟶ (_, _))) ≫
         multiplication (B n) =
-      (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso (adicBaseChangeSucc A I f n)
+      (Stacks.Tag01VSPullbackTensor.schemePullbackTensorIso (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)
           (AlgebraSheaf.underlyingModule (B (n + 1)))
           (AlgebraSheaf.underlyingModule (B (n + 1)))).inv ≫
-        (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
+        (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)).map
             (multiplication (B (n + 1))) ≫
-          ((adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
+          ((Stacks.AlgebraicGeometry.adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
             hM0).transitionIso n).hom :=
-  AlgebraPullbackModuleIso.multiplication_comp_transition
-    (hpullback (adicBaseChangeSucc A I f n) (B (n + 1)) (hqc (n + 1))) (hBtrans n).some
+  Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.multiplication_comp_transition
+    (hpullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n) (B (n + 1)) (hqc (n + 1))) (hBtrans n).some
 
 /-- **The transitions of `AlgebraicGeometry.adicAlgebraModuleSystem` intertwine the structure
 morphisms.** `AlgebraicGeometry.AlgebraPullbackModuleIso.unitModuleMap_comp_transition` read at
 the system itself: the pullback of the structure morphism of `B (n + 1)`, read through
 `Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso`, followed by the transition of the
 system, is the structure morphism of `B n`. -/
-public theorem unitModuleMap_comp_adicAlgebraModuleSystem_transitionIso
+public theorem _root_.Stacks.AlgebraicGeometry.unitModuleMap_comp_adicAlgebraModuleSystem_transitionIso
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
     (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
-      AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
-    (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
+      AlgebraSheaf.IsQuasicoherent E → Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso g E)
+    (B : ∀ n : ℕ, AlgebraSheaf (Stacks.AlgebraicGeometry.adicBaseChange A I f n))
     (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
     (hBtrans : ∀ n, Nonempty
-      ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-    (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
-    (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
+      ((algebraPullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
+    (hMcoh : ∀ n, Stacks.Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+    (hM0 : HasProperSupport (pullback.snd f (Stacks.AlgebraicGeometry.adicThickeningι A I 0))
       (AlgebraSheaf.underlyingModule (B 0)))
     (n : ℕ) :
     (Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso
-            (adicBaseChangeSucc A I f n)).inv ≫
-          (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
+            (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)).inv ≫
+          (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)).map
             (unitModuleMap (B (n + 1))) ≫
-        ((adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh hM0).transitionIso n).hom =
+        ((Stacks.AlgebraicGeometry.adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh hM0).transitionIso n).hom =
       unitModuleMap (B n) :=
-  AlgebraPullbackModuleIso.unitModuleMap_comp_transition
-    (hpullback (adicBaseChangeSucc A I f n) (B (n + 1)) (hqc (n + 1))) (hBtrans n).some
+  Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso.unitModuleMap_comp_transition
+    (hpullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n) (B (n + 1)) (hqc (n + 1))) (hBtrans n).some
 
 /-! ### The Stacks 088F equivalence as a descent statement -/
 
@@ -446,30 +446,30 @@ morphism to hand over.
 Both of the objects the descent of an algebra structure is applied to are in the category this is
 stated for: the tensor square and the tensor cube of a coherent module with proper support, by
 `AlgebraicGeometry.tensorSquareProperOver` and `AlgebraicGeometry.tensorCubeProperOver`. -/
-public theorem existsUnique_hom_of_adicThickeningCompletion
+public theorem _root_.Stacks.AlgebraicGeometry.existsUnique_hom_of_adicThickeningCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-    (h088F : (adicThickeningCompletionFunctor A I f).IsEquivalence)
+    (h088F : (Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f).IsEquivalence)
     (P Q : Stacks.Algebraization.CoherentModulesProperOver f)
-    (m : ∀ n : ℕ, adicThickeningCompletion A I f P.obj.obj n ⟶
-      adicThickeningCompletion A I f Q.obj.obj n)
+    (m : ∀ n : ℕ, Stacks.AlgebraicGeometry.adicThickeningCompletion A I f P.obj.obj n ⟶
+      Stacks.AlgebraicGeometry.adicThickeningCompletion A I f Q.obj.obj n)
     (hm : ∀ n : ℕ,
-      (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
-          (adicThickeningCompletionTransition A I f Q.obj.obj n).hom =
-        (adicThickeningCompletionTransition A I f P.obj.obj n).hom ≫ m n) :
+      (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
+          (Stacks.AlgebraicGeometry.adicThickeningCompletionTransition A I f Q.obj.obj n).hom =
+        (Stacks.AlgebraicGeometry.adicThickeningCompletionTransition A I f P.obj.obj n).hom ≫ m n) :
     ∃! μ : P.obj.obj ⟶ Q.obj.obj,
       ∀ n : ℕ,
-        (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ = m n := by
+        (Scheme.Modules.pullback (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).map μ = m n := by
   have := h088F
-  let α : (adicThickeningCompletionFunctor A I f).obj P ⟶
-      (adicThickeningCompletionFunctor A I f).obj Q := { app := m, comm := hm }
-  obtain ⟨φ, hφ⟩ := Functor.map_surjective (adicThickeningCompletionFunctor A I f) α
+  let α : (Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f).obj P ⟶
+      (Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f).obj Q := { app := m, comm := hm }
+  obtain ⟨φ, hφ⟩ := Functor.map_surjective (Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f) α
   refine ⟨φ.hom.hom, fun n => congrArg (fun t => t.app n) hφ, fun μ hμ => ?_⟩
-  have hmap : (adicThickeningCompletionFunctor A I f).map
-      (⟨⟨μ⟩⟩ : P ⟶ Q) = (adicThickeningCompletionFunctor A I f).map φ :=
-    (AdicCoherentModuleSystem.Hom.ext (funext hμ)).trans hφ.symm
+  have hmap : (Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f).map
+      (⟨⟨μ⟩⟩ : P ⟶ Q) = (Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f).map φ :=
+    (Stacks.AlgebraicGeometry.AdicCoherentModuleSystem.Hom.ext (funext hμ)).trans hφ.symm
   exact congrArg (fun t : P ⟶ Q => t.hom.hom)
-    (Functor.map_injective (adicThickeningCompletionFunctor A I f) hmap)
+    (Functor.map_injective (Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f) hmap)
 
 /-! ### The assembly of the algebra sheaf -/
 
@@ -498,25 +498,25 @@ the `Stacks.Algebraization.CoherentModulesProperOver f` that `hdata` and the tra
 over, and the counterexamples in the module docstring of
 `StacksFrontier/AlgebraicGeometry/FormalGeometry/FiniteAlgebraAlgebraization.lean` show the
 statement is false without them. -/
-public theorem adicAlgebraStructureSystemTransport_of_moduleAlgebraData
+public theorem _root_.Stacks.AlgebraicGeometry.adicAlgebraStructureSystemTransport_of_moduleAlgebraData
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
     (hdata : ∀ (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
-        AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
-      (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
+        AlgebraSheaf.IsQuasicoherent E → Stacks.AlgebraicGeometry.AlgebraPullbackModuleIso g E)
+      (B : ∀ n : ℕ, AlgebraSheaf (Stacks.AlgebraicGeometry.adicBaseChange A I f n))
       (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
       (hBtrans : ∀ n, Nonempty
-        ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-      (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
-      (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
+        ((algebraPullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
+      (hMcoh : ∀ n, Stacks.Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+      (hM0 : HasProperSupport (pullback.snd f (Stacks.AlgebraicGeometry.adicThickeningι A I 0))
         (AlgebraSheaf.underlyingModule (B 0)))
       (P : Stacks.Algebraization.CoherentModulesProperOver f),
-      ((adicThickeningCompletionFunctor A I f).obj P ≅
-          adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh hM0) →
+      ((Stacks.AlgebraicGeometry.adicThickeningCompletionFunctor A I f).obj P ≅
+          Stacks.AlgebraicGeometry.adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh hM0) →
         ∃ d : Stacks.FundamentalGroup.ModuleAlgebraData P.obj.obj, ∀ n, Nonempty
-          ((algebraPullback (pullback.fst f (adicThickeningι A I n))).obj
+          ((algebraPullback (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).obj
             (Stacks.FundamentalGroup.algebraSheafOfModule P.obj.obj d) ≅ B n)) :
-    AdicAlgebraStructureSystemTransport A I f := by
+    Stacks.AlgebraicGeometry.AdicAlgebraStructureSystemTransport A I f := by
   intro _h088F hpullback B hqc hBtrans hMcoh hM0 P e
   obtain ⟨d, hd⟩ := hdata hpullback B hqc hBtrans hMcoh hM0 P e
   exact ⟨Stacks.FundamentalGroup.algebraSheafOfModule P.obj.obj d,

@@ -53,10 +53,12 @@ the hypotheses.
 
 @[expose] public section
 
-open CategoryTheory Filter Polynomial
+namespace Stacks
+open _root_.CategoryTheory Filter _root_.Polynomial
 open scoped TensorProduct
 
 namespace Ideal
+open scoped _root_.Ideal
 
 universe u
 
@@ -65,7 +67,7 @@ of degree `d` of any polynomial computing the generalized Hilbert function. -/
 private theorem generalizedMultiplicity_eq_factorial_mul_coeff
     {R : Type*} [CommRing R] (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M]
     {P : ℚ[X]} (hP : ComputesGeneralizedHilbertPoly I M P) (d : ℕ) :
-    I.generalizedHilbertSamuelMultiplicity M d = (d.factorial : ℚ) * P.coeff d := by
+    (generalizedHilbertSamuelMultiplicity I M d) = (d.factorial : ℚ) * P.coeff d := by
   classical
   have hex : ∃ Q : ℚ[X], ComputesGeneralizedHilbertPoly I M Q := ⟨P, hP⟩
   rw [Ideal.generalizedHilbertSamuelMultiplicity, dite_eq_left hex]
@@ -81,8 +83,8 @@ private theorem generalizedMultiplicity_eq_of_quotientLengths
       Module.length R (M ⧸ (I ^ n • (⊤ : Submodule R M))) =
         Module.length S (M ⧸ (J ^ n • (⊤ : Submodule S M))))
     (hS : ∃ P : ℚ[X], ComputesGeneralizedHilbertPoly J M P) :
-    I.generalizedHilbertSamuelMultiplicity M d =
-      J.generalizedHilbertSamuelMultiplicity M d := by
+    (generalizedHilbertSamuelMultiplicity I M d) =
+      (generalizedHilbertSamuelMultiplicity J M d) := by
   obtain ⟨P, hP⟩ := hS
   rw [generalizedMultiplicity_eq_factorial_mul_coeff I M
       (hP.mono fun n ⟨p, hp, he⟩ => ⟨p, (hlen n).trans hp, he⟩) d,
@@ -130,8 +132,8 @@ polynomials differ by a unit shift, which does not change that coefficient. -/
 private theorem generalizedMultiplicity_eq_hilbertSamuelMultiplicity_of_degree_le
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    (d : ℕ) (hI : IsIdealOfDefinition I) (hd : I.hilbertSamuelDegree M ≤ d) :
-    I.generalizedHilbertSamuelMultiplicity M d = I.hilbertSamuelMultiplicity M d := by
+    (d : ℕ) (hI : IsIdealOfDefinition I) (hd : (hilbertSamuelDegree I M) ≤ d) :
+    (generalizedHilbertSamuelMultiplicity I M d) = (hilbertSamuelMultiplicity I M d) := by
   obtain ⟨Q, hQ⟩ := exists_computesHilbertSamuelPoly I hI M
   have hDegreeQ : Q.degree ≤ (d : WithBot ℕ) :=
     (hilbertSamuelDegree_eq_degree_of_computes hQ) ▸ hd
@@ -294,7 +296,7 @@ theorem generalizedHilbertSamuelMultiplicity_eq_alternatingSum_tor_length
     (hf : RingTheory.Sequence.IsRegular A (List.ofFn f))
     (hI : I = Ideal.span (Set.range f))
     (hM : Module.supportDim A (M ⧸ I • (⊤ : Submodule A M)) = 0) :
-    I.generalizedHilbertSamuelMultiplicity M r =
+    (generalizedHilbertSamuelMultiplicity I M r) =
       ∑ i : Fin (r + 1), (-1 : ℚ) ^ (i : ℕ) *
         ((Module.length A
           (((Tor (ModuleCat.{u} A) (i : ℕ)).obj (ModuleCat.of A (A ⧸ I))).obj
@@ -324,7 +326,7 @@ theorem generalizedHilbertSamuelMultiplicity_eq_alternatingSum_tor_length
       (length_restrictScalars_eq_of_surjective A B (Ideal.Quotient.mk K)
         Ideal.Quotient.mk_surjective (M ⧸ (J ^ n • (⊤ : Submodule B M))))
   obtain ⟨QJ, hQJ⟩ := exists_computesHilbertSamuelPoly J hJ M
-  have hdeg : J.hilbertSamuelDegree M ≤ r := by
+  have hdeg : (hilbertSamuelDegree J M) ≤ r := by
     have hrad : J.radical = IsLocalRing.maximalIdeal B := hJ
     have hm := (IsLocalRing.maximalIdeal.isMaximal B).isPrime.radical
     obtain ⟨Qm, hQm⟩ := exists_computesHilbertSamuelPoly (IsLocalRing.maximalIdeal B) hm M
@@ -347,13 +349,13 @@ theorem generalizedHilbertSamuelMultiplicity_eq_alternatingSum_tor_length
         _ ≤ (r : WithBot ℕ∞) := by
           exact_mod_cast
             (Ideal.height_le_spanFinrank J hne).trans (ENat.natCast_le_natCast.mpr hspanFin)
-    have hmapped : (J.hilbertSamuelDegree M).map (Nat.cast : ℕ → ℕ∞) ≤ (r : WithBot ℕ∞) := by
+    have hmapped : ((hilbertSamuelDegree J M)).map (Nat.cast : ℕ → ℕ∞) ≤ (r : WithBot ℕ∞) := by
       calc
-        (J.hilbertSamuelDegree M).map (Nat.cast : ℕ → ℕ∞) =
+        ((hilbertSamuelDegree J M)).map (Nat.cast : ℕ → ℕ∞) =
             (Module.hilbertSamuelDegree B M).map (Nat.cast : ℕ → ℕ∞) := by
           rw [hilbertSamuelDegree_eq_degree_of_computes hQJ,
             show Module.hilbertSamuelDegree B M =
-              (IsLocalRing.maximalIdeal B).hilbertSamuelDegree M from rfl,
+              (hilbertSamuelDegree (IsLocalRing.maximalIdeal B) M) from rfl,
             hilbertSamuelDegree_eq_degree_of_computes hQm]
           obtain ⟨_, _, hdegree⟩ :=
             Ideal.exists_degree_eq_of_eventually_eval_eq_length_quotient_smul_pow (R := B) M
@@ -375,3 +377,4 @@ theorem generalizedHilbertSamuelMultiplicity_eq_alternatingSum_tor_length
   simp_rw [hterm]
 
 end Ideal
+end Stacks

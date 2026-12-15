@@ -155,24 +155,24 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : 
 /-- The projection of `X_L` onto `X_E` for a finite subextension `E` of `L/k`, followed by
 `X_E ⟶ Spec E`, is `X_L ⟶ Spec L ⟶ Spec E`. -/
 theorem fextPullbackCone_π_app_fst {L : Type u} [Field L] [Algebra k L] [Algebra.IsAlgebraic k L]
-    (E : FExt k L) :
-    (fextPullbackCone (k := k) (K := L) X f).π.app (op E) ≫ pullback.fst (spectrumMap k E.val) f =
-      pullback.fst (spectrumMap k L) f ≫ spectrumMap E.val L :=
+    (E : AlgebraicGeometry.FExt k L) :
+    (AlgebraicGeometry.fextPullbackCone (k := k) (K := L) X f).π.app (op E) ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E.val) f =
+      pullback.fst (AlgebraicGeometry.spectrumMap k L) f ≫ AlgebraicGeometry.spectrumMap E.val L :=
   pullback.lift_fst _ _ _
 
 /-- The projection of `X_L` onto `X_E` for a finite subextension `E` of `L/k`, followed by
 `X_E ⟶ X`, is the projection `X_L ⟶ X`. -/
 theorem fextPullbackCone_π_app_snd {L : Type u} [Field L] [Algebra k L] [Algebra.IsAlgebraic k L]
-    (E : FExt k L) :
-    (fextPullbackCone (k := k) (K := L) X f).π.app (op E) ≫ pullback.snd (spectrumMap k E.val) f =
-      pullback.snd (spectrumMap k L) f :=
+    (E : AlgebraicGeometry.FExt k L) :
+    (AlgebraicGeometry.fextPullbackCone (k := k) (K := L) X f).π.app (op E) ≫ pullback.snd (AlgebraicGeometry.spectrumMap k E.val) f =
+      pullback.snd (AlgebraicGeometry.spectrumMap k L) f :=
   pullback.lift_snd _ _ _
 
 /-- The second component of `coverBaseChangeMap` is `Z_{K'} ⟶ Z ⟶ X_{k'} ⟶ X`. -/
 theorem coverBaseChangeMap_snd (k' K' : Type u) [Field k'] [Field K'] [Algebra k k']
     [Algebra K K'] [Algebra k' K'] [Algebra k K'] [IsScalarTower k k' K'] [IsScalarTower k K K']
-    {Z : Scheme.{u}} (p : Z ⟶ pullback (spectrumMap k k') f) :
-    coverBaseChangeMap f K k' K' p ≫ pullback.snd (spectrumMap k K) f =
+    {Z : Scheme.{u}} (p : Z ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k k') f) :
+    coverBaseChangeMap f K k' K' p ≫ pullback.snd (AlgebraicGeometry.spectrumMap k K) f =
       pullback.snd _ _ ≫ p ≫ pullback.snd _ _ :=
   pullback.lift_snd _ _ _
 
@@ -180,14 +180,14 @@ theorem coverBaseChangeMap_snd (k' K' : Type u) [Field k'] [Field K'] [Algebra k
 identification of the two inverse images of `F`. -/
 theorem coverBaseChangeClass_apply (k' K' : Type u) [Field k'] [Field K'] [Algebra k k']
     [Algebra K K'] [Algebra k' K'] [Algebra k K'] [IsScalarTower k k' K'] [IsScalarTower k K K']
-    {Z : Scheme.{u}} (p : Z ⟶ pullback (spectrumMap k k') f)
+    {Z : Scheme.{u}} (p : Z ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k k') f)
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     (ξ : Sheaf.H.{u + 1, u + 1}
-      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) q) :
+      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) q) :
     coverBaseChangeClass f K k' K' p F q ξ =
       etaleCohomologyMapTo (coverBaseChangeMap f K k' K' p)
         ((etaleAbelianInverseImageCompIso'.{u, u + 1} (coverBaseChangeMap f K k' K' p)
-          (pullback.fst (spectrumMap k K) f) _ (coverBaseChangeMap_fst f K k' K' p).symm).inv.app F)
+          (pullback.fst (AlgebraicGeometry.spectrumMap k K) f) _ (coverBaseChangeMap_fst f K k' K' p).symm).inv.app F)
         q ξ :=
   rfl
 
@@ -200,27 +200,27 @@ theorem exists_galoisCover_of_restriction_algebraicClosure_eq_zero [IsAffine X]
     (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (k' : Type u) [Field k'] [Algebra k k']
     [FiniteDimensional k k'] (L₀ : IntermediateField K (Ωbar K)) [FiniteDimensional K L₀]
     [Algebra k' L₀] [IsScalarTower k k' L₀] {Z : Scheme.{u}} [IsAffine Z]
-    (p : Z ⟶ pullback (spectrumMap k k') f)
+    (p : Z ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k k') f)
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) {n q : ℕ}
     (ξ : Sheaf.H.{u + 1, u + 1}
-      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) q)
+      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) q)
     (hgal : IsGaloisCover p) (hcard : ∃ m : ℕ, Nat.card (Aut (Over.mk p)) ∣ n ^ m)
     (hsplit : IsSplitOver p (basePoint f k' x hx))
     (hξ : etaleCohomologyRestrictionMap.{u, u + 1, u + 1}
-      (pullback.snd (spectrumMap L₀ (Ωbar K))
-        (pullback.fst (spectrumMap k' L₀) (p ≫ pullback.fst (spectrumMap k k') f))) _ q
+      (pullback.snd (AlgebraicGeometry.spectrumMap L₀ (Ωbar K))
+        (pullback.fst (AlgebraicGeometry.spectrumMap k' L₀) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k k') f))) _ q
         (etaleCohomologyMapTo (coverBaseChangeMap f K k' L₀ p)
           ((etaleAbelianInverseImageCompIso'.{u, u + 1} (coverBaseChangeMap f K k' L₀ p)
-            (pullback.fst (spectrumMap k K) f) _
+            (pullback.fst (AlgebraicGeometry.spectrumMap k K) f) _
               (coverBaseChangeMap_fst f K k' L₀ p).symm).inv.app F) q ξ) = 0) :
     ∃ (k' K' : Type u) (_ : Field k') (_ : Field K') (_ : Algebra k k') (_ : Algebra K K')
       (_ : Algebra k' K') (_ : Algebra k K') (_ : IsScalarTower k k' K')
       (_ : IsScalarTower k K K') (_ : FiniteDimensional k k') (_ : FiniteDimensional K K')
-      (Z : Scheme.{u}) (p : Z ⟶ pullback (spectrumMap k k') f),
+      (Z : Scheme.{u}) (p : Z ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k k') f),
       IsGaloisCover p ∧ (∃ m : ℕ, Nat.card (Aut (Over.mk p)) ∣ n ^ m) ∧
         IsSplitOver p (basePoint f k' x hx) ∧ coverBaseChangeClass f K k' K' p F q ξ = 0 := by
-  let fY := pullback.fst (spectrumMap k' L₀) (p ≫ pullback.fst (spectrumMap k k') f)
-  let gY := pullback.snd (spectrumMap k' L₀) (p ≫ pullback.fst (spectrumMap k k') f)
+  let fY := pullback.fst (AlgebraicGeometry.spectrumMap k' L₀) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k k') f)
+  let gY := pullback.snd (AlgebraicGeometry.spectrumMap k' L₀) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k k') f)
   have : Algebra.IsAlgebraic L₀ (Ωbar K) := Algebra.IsAlgebraic.tower_top (K := K) L₀
   obtain ⟨E₂, hE₂⟩ := exists_finiteDimensional_restriction_eq_zero_of_isAlgebraic
     (L := L₀) (Ω := Ωbar K) fY _ q _ hξ
@@ -238,14 +238,14 @@ theorem exists_galoisCover_of_restriction_algebraicClosure_eq_zero [IsAffine X]
   refine ⟨k', E₂, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, Z, p, hgal, hcard,
     hsplit, ?_⟩
-  let u : pullback (spectrumMap k' E₂) (p ≫ pullback.fst (spectrumMap k k') f) ⟶
-      pullback (spectrumMap L₀ E₂) fY :=
+  let u : Limits.pullback (AlgebraicGeometry.spectrumMap k' E₂) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k k') f) ⟶
+      Limits.pullback (AlgebraicGeometry.spectrumMap L₀ E₂) fY :=
     pullback.lift (pullback.fst _ _)
-      (pullback.lift (pullback.fst _ _ ≫ spectrumMap L₀ E₂) (pullback.snd _ _) (by
+      (pullback.lift (pullback.fst _ _ ≫ AlgebraicGeometry.spectrumMap L₀ E₂) (pullback.snd _ _) (by
         rw [Category.assoc, spectrumMap_comp_spectrumMap k' L₀ E₂]
         exact pullback.condition))
       (pullback.lift_fst _ _ _).symm
-  have hufst : u ≫ pullback.fst (spectrumMap L₀ E₂) fY = pullback.fst _ _ :=
+  have hufst : u ≫ pullback.fst (AlgebraicGeometry.spectrumMap L₀ E₂) fY = pullback.fst _ _ :=
     pullback.lift_fst _ _ _
   have hu₁ : u ≫ pullback.snd _ _ ≫ gY = pullback.snd _ _ := by
     rw [← Category.assoc, pullback.lift_snd, pullback.lift_snd]
@@ -263,45 +263,45 @@ theorem exists_galoisCover_of_restriction_algebraicClosure_eq_zero [IsAffine X]
 `k ⊆ E ⊆ E' ⊆ \bar k` and a finite extension `L₀ ⊆ Ω` of `K` containing `E'`, with `Y = Z_{L₀}`,
 the map `Y_Ω ⟶ Y ⟶ X_K` factors through `X_Ω` by a map `v` such that
 `Y_Ω ⟶ X_Ω ⟶ X_{\bar k} ⟶ X_E` factors through `Z ⟶ X_{E'} ⟶ X_E`. -/
-private theorem exists_XOmega_lift_coverBaseChangeMap (E : FExt k (kbar k K)) {E' : Type u}
+private theorem exists_XOmega_lift_coverBaseChangeMap (E : AlgebraicGeometry.FExt k (kbar k K)) {E' : Type u}
     [Field E'] [Algebra E.val E'] [Algebra k E'] [IsScalarTower k E.val E'] (ιE' : E' →ₐ[E.val]
         kbar k K)
     (L₀ : IntermediateField K (Ωbar K)) [Algebra E' L₀] [IsScalarTower k E' L₀]
     (hL : ∀ e : E', ((algebraMap E' L₀ e : L₀) : Ωbar K) = algebraMap (kbar k K) (Ωbar K) (ιE' e))
-    {Z : Scheme.{u}} (p : Z ⟶ pullback (spectrumMap k E') f) :
-    ∃ v : pullback (spectrumMap L₀ (Ωbar K))
-        (pullback.fst (spectrumMap E' L₀) (p ≫ pullback.fst (spectrumMap k E') f)) ⟶
+    {Z : Scheme.{u}} (p : Z ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k E') f) :
+    ∃ v : Limits.pullback (AlgebraicGeometry.spectrumMap L₀ (Ωbar K))
+        (pullback.fst (AlgebraicGeometry.spectrumMap E' L₀) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E') f)) ⟶
         XOmega (K := K) f,
       v ≫ XOmegaSnd f = pullback.snd _ _ ≫ coverBaseChangeMap f K E' L₀ p ∧
-      v ≫ XOmegaToXkbar f ≫ (fextPullbackCone (k := k) (K := kbar k K) X f).π.app (op E) =
-        (pullback.snd _ _ ≫ pullback.snd (spectrumMap E' L₀)
-          (p ≫ pullback.fst (spectrumMap k E') f)) ≫ p ≫ pullbackSpectrumMap f E.val E' := by
-  let fY := pullback.fst (spectrumMap E' L₀) (p ≫ pullback.fst (spectrumMap k E') f)
-  let gY := pullback.snd (spectrumMap E' L₀) (p ≫ pullback.fst (spectrumMap k E') f)
-  let πE := (fextPullbackCone (k := k) (K := kbar k K) X f).π.app (op E)
-  have hYΩ : pullback.snd (spectrumMap L₀ (Ωbar K)) fY ≫ fY =
-      pullback.fst _ _ ≫ spectrumMap L₀ (Ωbar K) := pullback.condition.symm
-  have hvc : pullback.fst (spectrumMap L₀ (Ωbar K)) fY ≫ spectrumMap K (Ωbar K) =
-      (pullback.snd (spectrumMap L₀ (Ωbar K)) fY ≫ coverBaseChangeMap f K E' L₀ p) ≫
-        pullback.fst (spectrumMap k K) f := by
+      v ≫ XOmegaToXkbar f ≫ (AlgebraicGeometry.fextPullbackCone (k := k) (K := kbar k K) X f).π.app (op E) =
+        (pullback.snd _ _ ≫ pullback.snd (AlgebraicGeometry.spectrumMap E' L₀)
+          (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E') f)) ≫ p ≫ pullbackSpectrumMap f E.val E' := by
+  let fY := pullback.fst (AlgebraicGeometry.spectrumMap E' L₀) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E') f)
+  let gY := pullback.snd (AlgebraicGeometry.spectrumMap E' L₀) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E') f)
+  let πE := (AlgebraicGeometry.fextPullbackCone (k := k) (K := kbar k K) X f).π.app (op E)
+  have hYΩ : pullback.snd (AlgebraicGeometry.spectrumMap L₀ (Ωbar K)) fY ≫ fY =
+      pullback.fst _ _ ≫ AlgebraicGeometry.spectrumMap L₀ (Ωbar K) := pullback.condition.symm
+  have hvc : pullback.fst (AlgebraicGeometry.spectrumMap L₀ (Ωbar K)) fY ≫ AlgebraicGeometry.spectrumMap K (Ωbar K) =
+      (pullback.snd (AlgebraicGeometry.spectrumMap L₀ (Ωbar K)) fY ≫ coverBaseChangeMap f K E' L₀ p) ≫
+        pullback.fst (AlgebraicGeometry.spectrumMap k K) f := by
     rw [Category.assoc, coverBaseChangeMap_fst, reassoc_of% hYΩ,
       spectrumMap_comp_spectrumMap K L₀ (Ωbar K)]
-  let v : pullback (spectrumMap L₀ (Ωbar K)) fY ⟶ XOmega (K := K) f :=
+  let v : Limits.pullback (AlgebraicGeometry.spectrumMap L₀ (Ωbar K)) fY ⟶ XOmega (K := K) f :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ coverBaseChangeMap f K E' L₀ p) hvc
   have hv₁ : v ≫ XOmegaSnd f = pullback.snd _ _ ≫ coverBaseChangeMap f K E' L₀ p :=
     pullback.lift_snd _ _ _
   have hvfst : v ≫ XOmegaFst f = pullback.fst _ _ := pullback.lift_fst _ _ _
-  have hY : gY ≫ p ≫ pullback.fst (spectrumMap k E') f = fY ≫ spectrumMap E' L₀ :=
+  have hY : gY ≫ p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E') f = fY ≫ AlgebraicGeometry.spectrumMap E' L₀ :=
     pullback.condition.symm
-  have hring : spectrumMap (kbar k K) (Ωbar K) ≫ spectrumMap E.val (kbar k K) =
-      spectrumMap L₀ (Ωbar K) ≫ spectrumMap E' L₀ ≫ spectrumMap E.val E' := by
-    simp only [spectrumMap, ← Spec.map_comp]
+  have hring : AlgebraicGeometry.spectrumMap (kbar k K) (Ωbar K) ≫ AlgebraicGeometry.spectrumMap E.val (kbar k K) =
+      AlgebraicGeometry.spectrumMap L₀ (Ωbar K) ≫ AlgebraicGeometry.spectrumMap E' L₀ ≫ AlgebraicGeometry.spectrumMap E.val E' := by
+    simp only [AlgebraicGeometry.spectrumMap, ← Spec.map_comp]
     congr 1
     ext e
     exact (congrArg (algebraMap (kbar k K) (Ωbar K)) (ιE'.commutes e).symm).trans (hL _).symm
   have hv₂ : v ≫ XOmegaToXkbar f ≫ πE =
       (pullback.snd _ _ ≫ gY) ≫ p ≫ pullbackSpectrumMap f E.val E' := by
-    refine pullback.hom_ext (f := spectrumMap k E.val) (g := f) ?_ ?_
+    refine pullback.hom_ext (f := AlgebraicGeometry.spectrumMap k E.val) (g := f) ?_ ?_
     · erw [Category.assoc, Category.assoc, fextPullbackCone_π_app_fst f E]
       simp only [Category.assoc, pullbackSpectrumMap_fst, reassoc_of% XOmegaToXkbar_fst,
         reassoc_of% hvfst, reassoc_of% hY, reassoc_of% hYΩ, hring]
@@ -312,20 +312,20 @@ private theorem exists_XOmega_lift_coverBaseChangeMap (E : FExt k (kbar k K)) {E
   exact ⟨v, hv₁, hv₂⟩
 
 /-- **[Stacks, Tag 0EYT], the case `q = 1`.** -/
-theorem exists_galoisCover_of_eq_one [IsCurve k f] [IsAffine X] (x : Spec (.of k) ⟶ X)
+theorem exists_galoisCover_of_eq_one [AlgebraicGeometry.IsCurve k f] [IsAffine X] (x : Spec (.of k) ⟶ X)
     (hx : x ≫ f = 𝟙 _) (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1})
     {n : ℕ} (hn0 : 0 < n) (hn : IsUnit (n : k)) (hF : n • 𝟙 F = 0)
     (ξ : Sheaf.H.{u + 1, u + 1}
-      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) 1) :
+      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) 1) :
     ∃ (k' K' : Type u) (_ : Field k') (_ : Field K') (_ : Algebra k k') (_ : Algebra K K')
       (_ : Algebra k' K') (_ : Algebra k K') (_ : IsScalarTower k k' K')
       (_ : IsScalarTower k K K') (_ : FiniteDimensional k k') (_ : FiniteDimensional K K')
-      (Z : Scheme.{u}) (p : Z ⟶ pullback (spectrumMap k k') f),
+      (Z : Scheme.{u}) (p : Z ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k k') f),
       IsGaloisCover p ∧ (∃ m : ℕ, Nat.card (Aut (Over.mk p)) ∣ n ^ m) ∧
         IsSplitOver p (basePoint f k' x hx) ∧ coverBaseChangeClass f K k' K' p F 1 ξ = 0 := by
   have : ConnectedSpace X :=
     connectedSpace_iff_univ.2 (IrreducibleSpace.isIrreducible_univ X).isConnected
-  have : GeometricallyConnected f := geometricallyConnected_of_connectedSpace_of_section f x hx
+  have : GeometricallyConnected f := AlgebraicGeometry.geometricallyConnected_of_connectedSpace_of_section f x hx
   obtain ⟨S, hSfin, hSn, ζ, ψ, hψ⟩ := exists_kbar_class f F hn0 hn hF ξ
   obtain ⟨E, ζE, w, hw⟩ := exists_finite_stage_class f (kbar k K) S ζ
   have hS : ∀ s : S, n • s = 0 := fun s => by simpa using ConcreteCategory.congr_hom hSn s
@@ -342,19 +342,19 @@ theorem exists_galoisCover_of_eq_one [IsCurve k f] [IsAffine X] (x : Spec (.of k
     ({ ιE with commutes' := hιE } : E' →ₐ[k] Ωbar K)
   let : Algebra E' L₀ := (ιE.codRestrict L₀ hmem).toAlgebra
   have : IsScalarTower k E' L₀ := IsScalarTower.of_algebraMap_eq fun c => Subtype.ext (hιE c).symm
-  let fY := pullback.fst (spectrumMap E' L₀) (p ≫ pullback.fst (spectrumMap k E') f)
+  let fY := pullback.fst (AlgebraicGeometry.spectrumMap E' L₀) (p ≫ pullback.fst (AlgebraicGeometry.spectrumMap k E') f)
   have : IsFinite p := hgal.1
   have : IsAffine Z := isAffine_of_isAffineHom p
   have : Algebra.IsAlgebraic L₀ (Ωbar K) := Algebra.IsAlgebraic.tower_top (K := K) L₀
   obtain ⟨v, hv₁, hv₂⟩ := exists_XOmega_lift_coverBaseChangeMap f E ιE' L₀ (fun _ => rfl) p
   exact exists_galoisCover_of_restriction_algebraicClosure_eq_zero f x hx E' L₀ p F ξ hgal hcard
     hsplit (restriction_etaleCohomologyMapTo_eq_zero_of_factor
-      (pullback.snd (spectrumMap L₀ (Ωbar K)) fY) (coverBaseChangeMap f K E' L₀ p) v
+      (pullback.snd (AlgebraicGeometry.spectrumMap L₀ (Ωbar K)) fY) (coverBaseChangeMap f K E' L₀ p) v
       (XOmegaSnd f) hv₁ (XOmegaToXkbar f)
-      ((fextPullbackCone (k := k) (K := kbar k K) X f).π.app (op E)) _
+      ((AlgebraicGeometry.fextPullbackCone (k := k) (K := kbar k K) X f).π.app (op E)) _
       (p ≫ pullbackSpectrumMap f E.val E') hv₂
       ((etaleAbelianInverseImageCompIso'.{u, u + 1} (coverBaseChangeMap f K E' L₀ p)
-        (pullback.fst (spectrumMap k K) f) _ (coverBaseChangeMap_fst f K E' L₀ p).symm).inv.app F)
+        (pullback.fst (AlgebraicGeometry.spectrumMap k K) f) _ (coverBaseChangeMap_fst f K E' L₀ p).symm).inv.app F)
       ψ w 1 ξ ζ ζE hψ hw hdie)
 
 /-- **Stacks Project, Tag 0EYT.** Let `K/k` be a field extension, `X` a smooth affine curve over
@@ -364,16 +364,16 @@ theorem exists_galoisCover_of_eq_one [IsCurve k f] [IsAffine X] (x : Spec (.of k
 dividing a power of `n` and which is split over `x_{k'}`, such that `ξ` dies in
 `H^q(Z_{K'}, F)`. -/
 @[stacks 0EYT]
-theorem exists_galoisCover_killing_class [IsCurve k f] [Smooth f] [IsAffine X]
+theorem exists_galoisCover_killing_class [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsAffine X]
     (x : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _)
     (F : Sheaf (Spec (.of K)).smallEtaleTopology AddCommGrpCat.{u + 1}) {n : ℕ}
     (hn : IsUnit (n : k)) (hF : n • 𝟙 F = 0) {q : ℕ} (hq : 0 < q)
     (ξ : Sheaf.H.{u + 1, u + 1}
-      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (spectrumMap k K) f)).obj F) q) :
+      ((etaleAbelianInverseImage.{u, u + 1} (pullback.fst (AlgebraicGeometry.spectrumMap k K) f)).obj F) q) :
     ∃ (k' K' : Type u) (_ : Field k') (_ : Field K') (_ : Algebra k k') (_ : Algebra K K')
       (_ : Algebra k' K') (_ : Algebra k K') (_ : IsScalarTower k k' K')
       (_ : IsScalarTower k K K') (_ : FiniteDimensional k k') (_ : FiniteDimensional K K')
-      (Z : Scheme.{u}) (p : Z ⟶ pullback (spectrumMap k k') f),
+      (Z : Scheme.{u}) (p : Z ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k k') f),
       IsGaloisCover p ∧ (∃ m : ℕ, Nat.card (Aut (Over.mk p)) ∣ n ^ m) ∧
         IsSplitOver p (basePoint f k' x hx) ∧ coverBaseChangeClass f K k' K' p F q ξ = 0 := by
   have hn0 : 0 < n := Nat.pos_of_ne_zero fun h => by simp [h] at hn

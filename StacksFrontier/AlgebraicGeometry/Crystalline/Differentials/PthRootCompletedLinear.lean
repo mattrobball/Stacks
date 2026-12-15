@@ -66,9 +66,10 @@ completed connection and the completed forms of the completed ring `D'` — is
 * [Stacks Project, Lemma 60.20.1, Tag 07KK](https://stacks.math.columbia.edu/tag/07KK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -91,9 +92,9 @@ Mathlib's `AdicCompletion.map`, named here because it is the linear refinement o
 produces a merely additive one, whereas on a linear map the completion is linear over
 `AdicCompletion (p) R`. -/
 abbrev completedLinear (f : X →ₗ[R] Y) :
-    AdicCompletion (pAdicIdeal (A := R) p) X →ₗ[AdicCompletion (pAdicIdeal (A := R) p) R]
-      AdicCompletion (pAdicIdeal (A := R) p) Y :=
-  AdicCompletion.map (pAdicIdeal (A := R) p) f
+    AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →ₗ[AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y :=
+  AdicCompletion.map (DividedPowers.pAdicIdeal (A := R) p) f
 
 /-- **The underlying additive map of the linear completion is the additive completion.**  So
 every identity proved for `Crystalline.PAdicCompletion.mapAddHom` of a linear map is an identity
@@ -106,11 +107,11 @@ theorem completedLinear_toAddMonoidHom (f : X →ₗ[R] Y) :
 ring.**  This is `Crystalline.PAdicCompletion.completedLinear_toAddMonoidHom` read as the scalar
 law, which is what bundles the additive completion back up as a linear map. -/
 theorem mapAddHom_smul_of_linear (f : X →ₗ[R] Y)
-    (r : AdicCompletion (pAdicIdeal (A := R) p) R)
-    (x : AdicCompletion (pAdicIdeal (A := R) p) X) :
+    (r : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R)
+    (x : AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X) :
     mapAddHom p R R f.toAddMonoidHom (r • x) = r • mapAddHom p R R f.toAddMonoidHom x := by
   rw [mapAddHom_eq_adicCompletionMap]
-  exact (AdicCompletion.map (pAdicIdeal (A := R) p) f).map_smul r x
+  exact (AdicCompletion.map (DividedPowers.pAdicIdeal (A := R) p) f).map_smul r x
 
 end LinearCompletion
 
@@ -139,8 +140,8 @@ theorem linearOfAddHom_toAddMonoidHom (f : X →+ Y)
 map over the completed ring. -/
 private def completedLinearOfAddHom (p : ℕ) (f : X →+ Y)
     (hf : ∀ (r : R) (x : X), f (r • x) = r • f x) :
-    AdicCompletion (pAdicIdeal (A := R) p) X →ₗ[AdicCompletion (pAdicIdeal (A := R) p) R]
-      AdicCompletion (pAdicIdeal (A := R) p) Y :=
+    AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) X →ₗ[AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R]
+      AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) Y :=
   linearOfAddHom (PAdicCompletion.mapAddHom p R R f)
     (PAdicCompletion.mapAddHom_smul_of_linear p R (linearOfAddHom f hf))
 
@@ -161,7 +162,7 @@ extension**, the completion of `M' ⊗_{B'} Ω^q_{B'/A,γ'}` along `(p) ⊆ B`. 
 of `B` and `B'` the ideal `(p)` is read in, so this is the `p`-adic completion of the term; the
 reading over `B` is the one that makes it a module over `D`. -/
 abbrev completedPrimeTerm (q : ℕ) : Type (max u w) :=
-  AdicCompletion (pAdicIdeal (A := (B : Type u)) p) (primeDeRhamTerm A B p lam hp M q)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := (B : Type u)) p) (primeDeRhamTerm A B p lam hp M q)
 
 /-- **The differential of the completed de Rham complex of the extension**, the `p`-adic
 completion of `Crystalline.PthRootExtension.primeDeRhamDifferential`.  It is additive and not
@@ -204,7 +205,7 @@ theorem exists_homotopyInverse_pthRootExtension_dividedPowerDifferentials_baseLi
     (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u)) (hp : p ≠ 0)
     [Algebra A (B : Type u)]
     [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
     [AddCommGroup M] [Module (B : Type u) M]
     (S : SourceDeRham A (B : Type u))
     (S' : SourceDeRham A (primeRing B p lam))
@@ -412,7 +413,7 @@ theorem exists_completedLinearHomotopyInverse_pthRootExtension_dividedPowerDiffe
     (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u)) (hp : p ≠ 0)
     [Algebra A (B : Type u)]
     [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
     [AddCommGroup M] [Module (B : Type u) M]
     (S : SourceDeRham A (B : Type u))
     (S' : SourceDeRham A (primeRing B p lam))
@@ -540,3 +541,4 @@ theorem exists_completedLinearHomotopyInverse_pthRootExtension_dividedPowerDiffe
 end Crystalline
 
 end
+end Stacks

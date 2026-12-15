@@ -44,19 +44,21 @@ closed fields and the second Stacks 0BTW (here `L` is the perfection of `κ`).
 * [Stacks Project, Tag 0BUP](https://stacks.math.columbia.edu/tag/0BUP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Base change along `X ×_S W ⟶ X`, for `W ⟶ Z ⟶ S`, is an equivalence on finite étale covers
 as soon as base change along `X ×_S Z ⟶ X` and along `(X ×_S Z) ×_Z W ⟶ X ×_S Z` are: up to the
 isomorphism `pullbackLeftPullbackSndIso`, the first projection is the composite of the other
 two. -/
-theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_comp {X S Z W : Scheme.{u}}
+theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_comp {X S Z W : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (b : Z ⟶ S) (a : W ⟶ Z)
     (hb : (finiteEtaleBaseChange (pullback.fst f b)).IsEquivalence)
     (ha : (finiteEtaleBaseChange (pullback.fst (pullback.snd f b) a)).IsEquivalence) :
@@ -78,21 +80,21 @@ Stacks 0A49 for the algebraically closed fields `L ⊆ K`, the second Stacks 0BT
 inseparable extension `L / κ`. -/
 theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_isSepClosed
     {κ K : Type u} [Field κ] [Field K] [Algebra κ K] [IsSepClosed κ] [IsAlgClosed K]
-    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of κ)) [IsProper g] :
+    {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of κ)) [AlgebraicGeometry.IsProper g] :
     (finiteEtaleBaseChange (pullback.fst g
-      (Spec.map (CommRingCat.ofHom (algebraMap κ K))))).IsEquivalence := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ K))))).IsEquivalence := by
   let L := algebraicClosure κ K
   have : IsAlgClosed L := IsAlgClosure.isAlgClosed κ
-  have hfac : Spec.map (CommRingCat.ofHom (algebraMap κ K))
-      = Spec.map (CommRingCat.ofHom (algebraMap L K)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap κ L)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
+  have hfac : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ K))
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L K)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ L)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
   have : IsPurelyInseparable κ L := Algebra.IsAlgebraic.isPurelyInseparable_of_isSepClosed
   rw [hfac]
   exact isEquivalence_finiteEtaleBaseChange_pullback_fst_comp g _ _
     (finiteEtaleBaseChange_pullbackFst_specMap_algebraMap_isEquivalence κ L g)
     (isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_isAlgClosed (k := L) (k' := K)
-      (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap κ L)))))
+      (pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ L)))))
 
 /-- **The closed geometric fibre over a strictly henselian local ring.** Let `C` be a henselian
 local ring with separably closed residue field, `h : X ⟶ Spec C` proper, and
@@ -108,28 +110,28 @@ and from the closed fibre to `X_K` it is
   sga "7 IX 2.2.4" "special case"]
 theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_of_henselianLocalRing
     (C : Type u) [CommRing C] [HenselianLocalRing C] [IsSepClosed (ResidueField C)]
-    {X : Scheme.{u}} (h : X ⟶ Spec (.of C)) [IsProper h] {K : Type u} [Field K] [IsAlgClosed K]
-    (p : Spec (.of K) ⟶ Spec (.of C)) (hp : p (closedPoint K) = closedPoint C) :
+    {X : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ AlgebraicGeometry.Spec (.of C)) [AlgebraicGeometry.IsProper h] {K : Type u} [Field K] [IsAlgClosed K]
+    (p : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of C)) (hp : p (closedPoint K) = closedPoint C) :
     (finiteEtaleBaseChange (pullback.fst h p)).IsEquivalence := by
-  let φ : C →+* K := (Spec.preimage p).hom
+  let φ : C →+* K := (AlgebraicGeometry.Spec.preimage p).hom
   have hker : maximalIdeal C ≤ RingHom.ker φ := by
     intro x hx
     have h' : (maximalIdeal K).comap φ = maximalIdeal C := by
-      rw [← Spec.map_preimage p] at hp
+      rw [← AlgebraicGeometry.Spec.map_preimage p] at hp
       exact congrArg PrimeSpectrum.asIdeal hp
     rw [← h'] at hx
     simpa [RingHom.mem_ker] using hx
   let _ : Algebra (ResidueField C) K := (Ideal.Quotient.lift _ φ hker).toAlgebra
-  have hpfac : p = Spec.map (CommRingCat.ofHom (algebraMap (ResidueField C) K)) ≫
-      Spec.map (CommRingCat.ofHom (residue C)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    conv_lhs => rw [← Spec.map_preimage p]
+  have hpfac : p = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ResidueField C) K)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residue C)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
+    conv_lhs => rw [← AlgebraicGeometry.Spec.map_preimage p]
     rfl
   rw [hpfac]
   exact isEquivalence_finiteEtaleBaseChange_pullback_fst_comp h _ _
     (isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing C h)
     (isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_isSepClosed
-      (pullback.snd h (Spec.map (CommRingCat.ofHom (residue C)))))
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residue C)))))
 
 /-- **The closed geometric fibre of a proper morphism over a strictly henselian local ring.**
 Let `f : X ⟶ S` be proper, `s̄` a geometric point of `S`, `C` a henselian local ring with
@@ -138,9 +140,9 @@ through the closed point of `Spec C`. Then base change along `X_{s̄} ⟶ X ×_S
 equivalence on finite étale covers. -/
 @[sga "4 XII 5.9bis" "special case", sga "4 XIII 1.1" "partial"]
 theorem isEquivalence_finiteEtaleBaseChange_fiberOverGeometricPointMap
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] (s : GeometricPoint S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] (s : GeometricPoint S)
     (C : Type u) [CommRing C] [HenselianLocalRing C] [IsSepClosed (ResidueField C)]
-    (r : Spec (.of C) ⟶ S) (p : s.source ⟶ Spec (.of C)) (hp : p ≫ r = s.hom)
+    (r : AlgebraicGeometry.Spec (.of C) ⟶ S) (p : s.source ⟶ AlgebraicGeometry.Spec (.of C)) (hp : p ≫ r = s.hom)
     (hpclosed : p (closedPoint s.residueField) = closedPoint C) :
     (finiteEtaleBaseChange (fiberOverGeometricPointMap f s r p hp)).IsEquivalence := by
   have he : fiberOverGeometricPointMap f s r p hp
@@ -162,3 +164,4 @@ theorem isEquivalence_finiteEtaleBaseChange_fiberOverGeometricPointMap
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,18 +34,20 @@ step of the proof, not the assertion.
 * [Stacks Project, Tag 0BCP](https://stacks.math.columbia.edu/tag/0BCP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.SheafOfModules Scheme.Modules
+open Stacks.SheafOfModules _root_.AlgebraicGeometry.Scheme.Modules
 open Stacks.AlgebraicGeometry.ReflexiveModules (reflexiveHull)
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsNoetherian X] (L L' : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] (L L' : X.Modules)
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L']
 
@@ -54,7 +56,7 @@ effective Cartier divisor `D` exhibits the target as the twist of the source by 
 divisor of the morphism is effective Cartier, so Tag 0BCP for the covering family `{D}` writes
 it as `D ^ k`. -/
 theorem exists_pow_tensorIso_of_ne_zero_of_supportSet_subset
-    (D : X.IdealSheafData) (hDint : IsIntegral D.subscheme)
+    (D : X.IdealSheafData) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) {σ : L ⟶ L'} (hσ : σ ≠ 0)
     (hsub : (morphismZeroScheme L L' σ).supportSet ⊆ D.supportSet) :
     ∃ k : ℕ, Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.sheaf.obj,
@@ -69,20 +71,21 @@ theorem exists_pow_tensorIso_of_ne_zero_of_supportSet_subset
 integral effective Cartier divisor `D` twists by `D ^ k`.** -/
 theorem exists_pow_tensorIso_detMap_of_supportSet_subset {F F' : X.Modules} (r : ℤ) (f : F ⟶ F')
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (reflexiveHull (exteriorPower F r))]
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F r))]
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (reflexiveHull (exteriorPower F' r))]
-    (D : X.IdealSheafData) (hDint : IsIntegral D.subscheme)
-    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hf : detMap f r ≠ 0)
-    (hsub : (morphismZeroScheme (reflexiveHull (exteriorPower F r))
-      (reflexiveHull (exteriorPower F' r)) (detMap f r)).supportSet ⊆ D.supportSet) :
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' r))]
+    (D : X.IdealSheafData) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
+    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hf : AlgebraicGeometry.Scheme.Modules.detMap f r ≠ 0)
+    (hsub : (morphismZeroScheme (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F r))
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' r)) (AlgebraicGeometry.Scheme.Modules.detMap f r)).supportSet ⊆ D.supportSet) :
     ∃ k : ℕ, Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.sheaf.obj,
       Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj ((Stacks.Divisors.invertibleSheaf' (D ^ k)))).obj
-          ((reflexiveHull (exteriorPower F r)))) ≅
-        reflexiveHull (exteriorPower F' r)) :=
+          ((reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F r)))) ≅
+        reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' r)) :=
   exists_pow_tensorIso_of_ne_zero_of_supportSet_subset _ _ D hDint hD hf hsub
 
 end AlgebraicGeometry
 
 end
+end Stacks

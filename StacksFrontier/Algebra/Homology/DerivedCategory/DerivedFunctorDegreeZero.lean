@@ -237,7 +237,7 @@ lemma isIso_unit_app_single_of_injective
     (J : A) (hJ : Injective J) :
     IsIso (α.app ((HomotopyCategory.singleFunctor A 0).obj J)) := by
   have := injective_singleFunctor_obj_X 0 J
-  exact (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (w.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ Qh) hres).2 Qh Rw α _
     (CochainComplex.isKInjective_of_injective _ 0)
 

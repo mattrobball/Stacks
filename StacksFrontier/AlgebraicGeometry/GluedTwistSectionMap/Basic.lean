@@ -183,7 +183,7 @@ place of the piece of a graded algebra and `gluedChartIso` in place of a chart d
 `chartIso`. -/
 public def gluedMapSection (n : ℤ) (hcoc : IsNestedCocycle A n) (U : S.Opens)
     (hU : IsAffineOpen U) (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     (gluedTwist A n hcoc).val.obj (op ((relativeProj A).chart U hU ''ᵁ V)) :=
   (Scheme.Modules.restrictAppIso ((relativeProj A).chart U hU) (gluedTwist A n hcoc) V).hom
     ((Tag01VMVeryAmple.gluedChartIso A n hcoc U hU).inv.val.app (op V) a)
@@ -212,7 +212,7 @@ public structure PsiGluedChart (hcoc : ∀ n : ℤ, IsNestedCocycle A n)
   local section `a` to `ψ(a)`, transported along `chart ''ᵁ ⊤ = toBase ⁻¹ᵁ U`. -/
   gluedMapSection_eq (U : S.Opens) (hU : IsAffineOpen U) (n : ℕ) (a : A.sectionPieces U n) :
     gluedMapSection (n : ℤ) (hcoc (n : ℤ)) U hU ⊤
-        (degreeSection (A.grading U) n
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩) =
       (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).symm ▸
         ((psi n).val.app (op U) a)
@@ -239,7 +239,7 @@ public theorem chartData_mapSection (hcoc : ∀ n : ℤ, IsNestedCocycle A n)
     (B : SchemeGradedAlgebra (relativeProj A).scheme)
     (e : ∀ n : ℤ, B.piece n ≅ gluedTwist A n (hcoc n)) (U : S.Opens) (hU : IsAffineOpen U)
     (n : ℤ) (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     (GluedTwistChartData.chartData hcoc B e).mapSection U hU n V a =
       (e n).inv.val.app (op ((relativeProj A).chart U hU ''ᵁ V))
         (gluedMapSection n (hcoc n) U hU V a) :=
@@ -357,12 +357,12 @@ public theorem chart_appTop (U : S.Opens) (hU : IsAffineOpen U)
 evaluated at any degree-zero element of the shifted graded ring that has the same underlying
 element. -/
 private theorem degreeSection_eq_degreeZero (U : S.Opens) (n : ℕ) (a : A.sectionPieces U n)
-    (s : twistGrading (A.grading U) (n : ℤ) 0)
+    (s : ProjectiveSpectrum.Proj.twistGrading (A.grading U) (n : ℤ) 0)
     (h : (s : A.sectionRing U) = DirectSum.of (A.sectionPieces U) n a) :
-    degreeSection (A.grading U) n
+    ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
         ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩ =
-      degreeZeroToGlobalSections (A.grading U) (twistGrading (A.grading U) (n : ℤ)) s :=
-  congrArg (degreeZeroToGlobalSections (A.grading U) (twistGrading (A.grading U) (n : ℤ)))
+      degreeZeroToGlobalSections (A.grading U) (ProjectiveSpectrum.Proj.twistGrading (A.grading U) (n : ℤ)) s :=
+  congrArg (degreeZeroToGlobalSections (A.grading U) (ProjectiveSpectrum.Proj.twistGrading (A.grading U) (n : ℤ)))
     (Subtype.ext h.symm)
 
 /-- **The degree-`n` homogeneous section map is linear for the scalars of the base.** Scaling a
@@ -377,13 +377,13 @@ action of a degree-zero element on the degree-zero part of the `n`-th shift of t
 application of `LinearMap.map_smul`. -/
 public theorem degreeSection_smul (U : S.Opens) (n : ℕ) (r : Γ(S, U))
     (y : A.sectionPieces U n) :
-    degreeSection (A.grading U) n
+    ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
         ⟨DirectSum.of (A.sectionPieces U) n (r • y), A.of_mem_grading U (r • y)⟩ =
       degreeZeroRingToGlobalSections (A.grading U) ⟨A.strHom U r, A.strHom_mem U r⟩ •
-        degreeSection (A.grading U) n
+        ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n y, A.of_mem_grading U y⟩ := by
   let _ : Module ((A.grading U) 0)
-      ((twistingSheaf (A.grading U) (n : ℤ)).val.obj (op ⊤)) :=
+      ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (n : ℤ)).val.obj (op ⊤)) :=
     Module.compHom _ (degreeZeroRingToGlobalSections (A.grading U))
   exact (degreeSection_eq_degreeZero A U n (r • y)
       ((⟨A.strHom U r, A.strHom_mem U r⟩ : A.grading U 0) •
@@ -453,11 +453,11 @@ public theorem chart_comp_preimage (U : S.Opens) (hU : IsAffineOpen U) :
 
 /-- The degree-`n` homogeneous section map is additive. -/
 public theorem degreeSection_of_add (U : S.Opens) (n : ℕ) (a b : A.sectionPieces U n) :
-    degreeSection (A.grading U) n
+    ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
         ⟨DirectSum.of (A.sectionPieces U) n (a + b), A.of_mem_grading U (a + b)⟩ =
-      degreeSection (A.grading U) n
+      ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩ +
-        degreeSection (A.grading U) n
+        ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n b, A.of_mem_grading U b⟩ := by
   exact (degreeSection_eq_degreeZero A U n (a + b)
     (⟨DirectSum.of (A.sectionPieces U) n a,
@@ -469,7 +469,7 @@ public theorem degreeSection_of_add (U : S.Opens) (n : ℕ) (a b : A.sectionPiec
 /-- The chart comparison of the glued twist is additive on sections. -/
 public theorem gluedMapSection_add (n : ℤ) (hcoc : IsNestedCocycle A n) (U : S.Opens)
     (hU : IsAffineOpen U) (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (x y : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (x y : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     gluedMapSection n hcoc U hU V (x + y) =
       gluedMapSection n hcoc U hU V x + gluedMapSection n hcoc U hU V y :=
   (congrArg (fun z => (Scheme.Modules.restrictAppIso ((relativeProj A).chart U hU)
@@ -521,7 +521,7 @@ the absolute twist over the whole chart over an affine open `U` of the base**: t
 comparison of `a`, read as a section of the direct image over `U` along
 `chart ''ᵁ ⊤ = toBase ⁻¹ᵁ U`. -/
 public def gluedChartSection (hcoc : ∀ n : ℤ, IsNestedCocycle A n) (m : ℤ) (U : S.Opens)
-    (hU : IsAffineOpen U) (a : (twistingSheaf (A.grading U) m).val.obj (op ⊤)) :
+    (hU : IsAffineOpen U) (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) m).val.obj (op ⊤)) :
     Γ((Scheme.Modules.pushforward (relativeProj A).toBase).obj (gluedTwist A m (hcoc m)), U) :=
   pushTransport (gluedTwist A m (hcoc m)) U
     (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU)
@@ -536,14 +536,14 @@ public def gluedDegreeSection (hcoc : ∀ n : ℤ, IsNestedCocycle A n) (n : ℕ
     Γ((Scheme.Modules.pushforward (relativeProj A).toBase).obj
       (gluedTwist A (n : ℤ) (hcoc (n : ℤ))), U) :=
   gluedChartSection A hcoc n U hU
-    (degreeSection (A.grading U) n ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩)
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩)
 
 /-- **The chart description of `gluedDegreeSection`**, in the shape `PsiGluedChart` asks for: it
 is the transport back of the chart comparison of the homogeneous section. -/
 public theorem gluedMapSection_degreeSection (hcoc : ∀ n : ℤ, IsNestedCocycle A n) (n : ℕ)
     (U : S.Opens) (hU : IsAffineOpen U) (a : A.sectionPieces U n) :
     gluedMapSection (n : ℤ) (hcoc (n : ℤ)) U hU ⊤
-        (degreeSection (A.grading U) n
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩) =
       (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).symm ▸
         gluedDegreeSection A hcoc n U hU a :=
@@ -569,13 +569,13 @@ into the `LinearMap` structure the composite proof term exceeds the kernel's ste
 public theorem gluedMapSection_degreeSection_smul (hcoc : ∀ n : ℤ, IsNestedCocycle A n) (n : ℕ)
     (U : S.Opens) (hU : IsAffineOpen U) (r : Γ(S, U)) (a : A.sectionPieces U n) :
     gluedMapSection (n : ℤ) (hcoc (n : ℤ)) U hU ⊤
-        (degreeSection (A.grading U) n
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
           ⟨DirectSum.of (A.sectionPieces U) n (r • a), A.of_mem_grading U (r • a)⟩) =
       ((gluedTwist A (n : ℤ) (hcoc (n : ℤ))).smul
           (((relativeProj A).toBase.appLE U ((relativeProj A).chart U hU ''ᵁ ⊤)
             (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).le).hom r)).asHom.hom
         (gluedMapSection (n : ℤ) (hcoc (n : ℤ)) U hU ⊤
-          (degreeSection (A.grading U) n
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
             ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩)) :=
   ((congrArg (gluedMapSection (n : ℤ) (hcoc (n : ℤ)) U hU ⊤)
       (degreeSection_smul A U n r a)).trans
@@ -586,7 +586,7 @@ public theorem gluedMapSection_degreeSection_smul (hcoc : ∀ n : ℤ, IsNestedC
       (Scheme.Modules.smul_restrictAppIso_hom_apply _ _ _ _ _))).trans
     (congrArg (fun s => ((gluedTwist A (n : ℤ) (hcoc (n : ℤ))).smul s).asHom.hom
         (gluedMapSection (n : ℤ) (hcoc (n : ℤ)) U hU ⊤
-          (degreeSection (A.grading U) n
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
             ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩)))
       (chart_appIso_inv_appTop A U hU
         (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).le r))

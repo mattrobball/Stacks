@@ -55,6 +55,7 @@ is what makes `C(-, X)` a module by `DGCategory.assoc` and `DGCategory.leibniz` 
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
@@ -225,3 +226,4 @@ lemma act_objCast_left {x y : C.Obj} {m m' n k : ℤ} (hm : m = m') (h : m + n =
 end RightModule
 
 end DGCategory
+end Stacks

@@ -44,9 +44,10 @@ Acyclicity of the restriction of `W` is `HomologicalComplex.Acyclic.map`, restri
 component being exact by Stacks 09WG (7).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -91,3 +92,4 @@ theorem acyclic_homComplex_resolution
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

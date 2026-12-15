@@ -23,10 +23,11 @@ thickenings of `Spec A` over the base, their kernels, the morphisms between them
 base ring map of a thickening, as used in the proof of 07YY.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Pretriangulated NaiveCotangent
-open ComplexShape (upIntRelNegOneZero)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated NaiveCotangent
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -36,38 +37,38 @@ universe u v w
 
 section Thickenings
 
-open TensorProduct
+open _root_.TensorProduct
 
 variable {Λ A : Type u} [CommRing Λ] [CommRing A] [Algebra Λ A]
 
 /-- A subring of a ring whose spectrum occurs in a big fppf site has its spectrum there too. -/
-public theorem contains_Spec_subring (B : BigFppfSite.{u}) {R : Type u} [CommRing R]
+public theorem contains_Spec_subring (B : AlgebraicGeometry.BigFppfSite.{u}) {R : Type u} [CommRing R]
     (R' : Subring R) (hR : B.Contains (Spec (.of R))) : B.Contains (Spec (.of R')) :=
-  Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R' hR
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R' hR
 
 /-- The source of an open immersion into a scheme of a big fppf site occurs in that site; in
 particular so does the affine open through which a structure morphism factors. -/
-public theorem contains_of_isOpenImmersion (B : BigFppfSite.{u}) {U S : Scheme.{u}}
+public theorem contains_of_isOpenImmersion (B : AlgebraicGeometry.BigFppfSite.{u}) {U S : Scheme.{u}}
     (f : U ⟶ S) (hf : IsOpenImmersion f) (hS : B.Contains S) : B.Contains U :=
   have := hf
-  Scheme.size_lt_of_isOpenImmersion f hS
+  AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion f hS
 
 /-- The pushout algebra of an extension with finite cotangent space occurs in any big fppf site
 containing `Spec A`. -/
 private theorem cotangentPushout_mem_site_of_finite_cotangentSpace
-    (E : Algebra.Extension.{u} Λ A) [Module.Finite A E.CotangentSpace] (B : BigFppfSite.{u})
+    (E : Algebra.Extension.{u} Λ A) [Module.Finite A E.CotangentSpace] (B : AlgebraicGeometry.BigFppfSite.{u})
     (hA : B.Contains (Spec (.of A))) : B.Contains (Spec (.of (cotangentPushout E))) := by
   have : Module.Finite A (cotangentPushout E) := by
     change Module.Finite A (A × E.CotangentSpace)
     infer_instance
   have : Algebra.FiniteType A (cotangentPushout E) := Module.Finite.finiteType _
-  exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A
+  exact AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit A
     (cotangentPushout E) hA
 
 /-- The pushout algebra of a finite presentation occurs in any big fppf site containing
 `Spec A`, the cotangent space of such a presentation being a finite free `A`-module. -/
 public theorem cotangentPushout_mem_site {n : ℕ} (P : Algebra.Generators Λ A (Fin n))
-    (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A))) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hA : B.Contains (Spec (.of A))) :
     B.Contains (Spec (.of (cotangentPushout P.toExtension))) :=
   haveI := Module.Finite.of_basis P.cotangentSpaceBasis
   cotangentPushout_mem_site_of_finite_cotangentSpace P.toExtension B hA
@@ -75,24 +76,24 @@ public theorem cotangentPushout_mem_site {n : ℕ} (P : Algebra.Generators Λ A 
 /-- The image `C'` of `P/J²` in the pushout algebra occurs in any big fppf site that the
 pushout algebra occurs in, being a subring of it. -/
 public theorem cotangentPushoutImage_mem_site (E : Algebra.Extension.{u} Λ A)
-    (B : BigFppfSite.{u}) (hC : B.Contains (Spec (.of (cotangentPushout E)))) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hC : B.Contains (Spec (.of (cotangentPushout E)))) :
     B.Contains (Spec (.of (cotangentPushoutImage E))) :=
   contains_Spec_subring B (cotangentPushoutImage E) hC
 
 /-- The polynomial ring of a finite presentation of `A` over `Λ` occurs in any big fppf site
 containing `Spec Λ`, being of finite type over `Λ`. -/
 public theorem presentation_mem_site {n : ℕ} (P : Algebra.Generators Λ A (Fin n))
-    (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ))) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ))) :
     B.Contains (Spec (.of P.Ring)) :=
-  Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ P.Ring hΛ
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ P.Ring hΛ
 
 /-- The infinitesimal extension `P/J²` of an extension of `A` over `Λ` is a quotient of the
 extension ring, so its spectrum occurs in any big fppf site containing that of the extension
 ring. -/
-public theorem infinitesimal_mem_site (E : Algebra.Extension.{u} Λ A) (B : BigFppfSite.{u})
+public theorem infinitesimal_mem_site (E : Algebra.Extension.{u} Λ A) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hE : B.Contains (Spec (.of E.Ring))) :
     B.Contains (Spec (.of E.infinitesimal.Ring)) := by
-  refine Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hE ?_
+  refine AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hE ?_
   refine le_trans (Cardinal.mk_le_of_surjective
     (f := fun x : E.Ring => Ideal.Quotient.mk (E.ker ^ 2) x) ?_) (le_max_right _ _)
   exact Ideal.Quotient.mk_surjective
@@ -107,7 +108,7 @@ public theorem exists_finite_generators (hft : Algebra.FiniteType Λ A) :
 /-- The pushout algebra of a presentation with finitely many generators occurs in any big fppf
 site containing `Spec A`, the cotangent space of such a presentation being finite free. -/
 public theorem cotangentPushout_mem_site_of_finite {ι : Type u} [Finite ι]
-    (P : Algebra.Generators Λ A ι) (B : BigFppfSite.{u})
+    (P : Algebra.Generators Λ A ι) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hA : B.Contains (Spec (.of A))) :
     B.Contains (Spec (.of (cotangentPushout P.toExtension))) :=
   haveI := Module.Finite.of_basis P.cotangentSpaceBasis
@@ -116,10 +117,10 @@ public theorem cotangentPushout_mem_site_of_finite {ι : Type u} [Finite ι]
 /-- The polynomial ring of a presentation with finitely many generators occurs in any big fppf
 site containing `Spec Λ`, being of finite type over `Λ`. -/
 public theorem presentation_mem_site_of_finite {ι : Type u} [Finite ι]
-    (P : Algebra.Generators Λ A ι) (B : BigFppfSite.{u})
+    (P : Algebra.Generators Λ A ι) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hΛ : B.Contains (Spec (.of Λ))) :
     B.Contains (Spec (.of P.Ring)) :=
-  Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ P.Ring hΛ
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit Λ P.Ring hΛ
 
 /-- The image under a ring map over `A` of an element of the kernel of a square-zero
 surjection lies in the kernel of the target surjection. -/
@@ -296,7 +297,7 @@ public theorem squareZeroExtKernelEquiv_kerRestrict_infinitesimal
   rw [hlhs, cotangentPushoutFun_snd, hsub, infinitesimalKernelEquiv_mk,
     Algebra.Extension.cotangentComplex_mk]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- A trivial square-zero extension `A[M]` whose spectrum occurs in the site is a square-zero
@@ -630,7 +631,7 @@ public def thickeningOverBaseRetraction (A' : Type u) [CommRing A'] (q : A' →+
     (hfact : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ affineOpen = toS)
     (s : A →+* A') (hsg : s.comp (algebraMap Λ A) = g) :
     (Over.mk (thickeningOverBase B S hS toS hA A' q hq hA' g hg affineOpen hfact).toS' :
-        BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA := by
+        AlgebraicGeometry.BigFppfOver B S hS) ⟶ algebraOver A B S hS toS hA := by
   refine Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom s)) :
     B.obj hA' ⟶ B.obj hA) ?_
   apply ObjectProperty.hom_ext
@@ -757,3 +758,4 @@ end Thickenings
 end Deformation.Artin
 
 end
+end Stacks

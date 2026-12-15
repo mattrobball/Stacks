@@ -17,7 +17,7 @@ invertibility to an affine base, where it is [Stacks, Tag 0AA8]: [Stacks, Tag 0A
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -167,7 +167,7 @@ variable {U' V' X' Y' X Y : Scheme.{u}} [CompactSpace U'] [QuasiSeparatedSpace U
 /-- The mate of the comparison of composite derived pullbacks around a Tor independent cartesian
 square is invertible on `D_QCoh`. -/
 private theorem isIso_twoSquare_natTrans_of_torIndependent {g' : X' ⟶ X} {f' : X' ⟶ Y'}
-    {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) (h : TorIndependent f g) :
+    {f : X ⟶ Y} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) (h : AlgebraicGeometry.TorIndependent f g) :
     IsIso (Stacks.CategoryTheory.BaseChange.twoSquare
       (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
@@ -191,7 +191,7 @@ theorem isIso_rightAdjointBaseChange_app_iff_of_paste_of_torIndependent {g' : X'
     {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y} {j' : U' ⟶ X'} {f'' : U' ⟶ V'} {j : V' ⟶ Y'}
     {p : U' ⟶ X} {q : V' ⟶ Y} (sq₁ : IsPullback g' f' f g) (sq₂ : IsPullback j' f'' f' j)
     (sqO : IsPullback p f'' f q) (hp : j' ≫ g' = p) (hq : j ≫ g = q)
-    (h₁ : TorIndependent f g) (h₂ : TorIndependent f' j) (hO : TorIndependent f q)
+    (h₁ : AlgebraicGeometry.TorIndependent f g) (h₂ : AlgebraicGeometry.TorIndependent f' j) (hO : AlgebraicGeometry.TorIndependent f q)
     (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_rightAdjointSquare_of_torIndependent sq₁ h₁
     haveI := isIso_rightAdjointSquare_of_torIndependent sq₂ h₂
@@ -285,9 +285,9 @@ theorem isIso_rightAdjointBaseChange_app_iff_of_paste {g' : X' ⟶ X} {f' : X' �
     (sqO : IsPullback p f'' f q) (hp : j' ≫ g' = p) (hq : j ≫ g = q)
     (K : quasiCoherentDerivedCategory Y) :
     haveI : Flat f' := MorphismProperty.of_isPullback sq₁ inferInstance
-    haveI := isIso_rightAdjointSquare_of_torIndependent sq₁ (torIndependent_of_flat_left f g)
-    haveI := isIso_rightAdjointSquare_of_torIndependent sq₂ (torIndependent_of_flat_left f' j)
-    haveI := isIso_rightAdjointSquare_of_torIndependent sqO (torIndependent_of_flat_left f q)
+    haveI := isIso_rightAdjointSquare_of_torIndependent sq₁ (AlgebraicGeometry.torIndependent_of_flat_left f g)
+    haveI := isIso_rightAdjointSquare_of_torIndependent sq₂ (AlgebraicGeometry.torIndependent_of_flat_left f' j)
+    haveI := isIso_rightAdjointSquare_of_torIndependent sqO (AlgebraicGeometry.torIndependent_of_flat_left f q)
     IsIso ((Stacks.CategoryTheory.BaseChange.rightAdjointBaseChange
         (quasiCoherentDerivedAdjunction f' (isQuasicoherent_homology_derivedPullback' f')
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))
@@ -334,8 +334,8 @@ theorem isIso_rightAdjointBaseChange_app_iff_of_paste {g' : X' ⟶ X} {f' : X' �
           (isQuasicoherent_homology_derivedPushforward_of_qcqs f'))).app K))) := by
   have : Flat f' := MorphismProperty.of_isPullback sq₁ inferInstance
   exact isIso_rightAdjointBaseChange_app_iff_of_paste_of_torIndependent sq₁ sq₂ sqO hp hq
-    (torIndependent_of_flat_left f g) (torIndependent_of_flat_left f' j)
-    (torIndependent_of_flat_left f q) K
+    (AlgebraicGeometry.torIndependent_of_flat_left f g) (AlgebraicGeometry.torIndependent_of_flat_left f' j)
+    (AlgebraicGeometry.torIndependent_of_flat_left f q) K
 
 end Paste
 
@@ -352,7 +352,7 @@ is invertible over an affine chart**: over affine opens `V' ⊆ g⁻¹V`, the re
 theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen (sq : IsPullback g' f' f g)
     (V : Y.Opens) (hV : IsAffineOpen V) (V' : Y'.Opens) (hV' : IsAffineOpen V')
     (hVV' : V' ≤ g ⁻¹ᵁ V) (K : quasiCoherentDerivedCategory Y) :
-    haveI := isIso_rightAdjointSquare_of_torIndependent sq (torIndependent_of_flat_left f g)
+    haveI := isIso_rightAdjointSquare_of_torIndependent sq (AlgebraicGeometry.torIndependent_of_flat_left f g)
     IsIso ((quasiCoherentDerivedPullback' (f' ⁻¹ᵁ V').ι).map
         ((Stacks.CategoryTheory.BaseChange.rightAdjointBaseChange
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
@@ -402,12 +402,12 @@ theorem isIso_map_rightAdjointBaseChange_app_of_isAffineOpen (sq : IsPullback g'
       morphismRestrict_ι]
   -- the outer square is invertible through the second factorization
   have hD := isIso_twistedInverseImageBaseChangeMap_app_of_flat sqD
-    (torIndependent_of_flat_left (f ∣_ V) (g.resLE V V' hVV'))
+    (AlgebraicGeometry.torIndependent_of_flat_left (f ∣_ V) (g.resLE V V' hVV'))
     ((quasiCoherentDerivedPullback' V.ι).obj K)
   have := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sqD
-    (torIndependent_of_flat_left (f ∣_ V) (g.resLE V V' hVV'))
+    (AlgebraicGeometry.torIndependent_of_flat_left (f ∣_ V) (g.resLE V V' hVV'))
   have := isIso_rightAdjointSquare_of_torIndependent sqD
-    (torIndependent_of_flat_left (f ∣_ V) (g.resLE V V' hVV'))
+    (AlgebraicGeometry.torIndependent_of_flat_left (f ∣_ V) (g.resLE V V' hVV'))
   rw [twistedInverseImageBaseChangeMap_eq_rightAdjointBaseChange] at hD
   have hC := isIso_rightAdjointBaseChange_app_of_isOpenImmersion_of_flat _ _ _ _ sqC K
   have hO := (isIso_rightAdjointBaseChange_app_iff_of_paste sqC sqD sqO hp hq K hD).2
@@ -434,7 +434,7 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat {X' X Y' 
     haveI : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
     haveI : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-      (torIndependent_of_flat_left f g)
+      (AlgebraicGeometry.torIndependent_of_flat_left f g)
     IsIso ((twistedInverseImageBaseChangeMap g' f' f g
       (isQuasicoherent_homology_derivedPushforward_of_qcqs g')
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -448,8 +448,8 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat {X' X Y' 
   have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
   have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
   have := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-    (torIndependent_of_flat_left f g)
-  have := isIso_rightAdjointSquare_of_torIndependent sq (torIndependent_of_flat_left f g)
+    (AlgebraicGeometry.torIndependent_of_flat_left f g)
+  have := isIso_rightAdjointSquare_of_torIndependent sq (AlgebraicGeometry.torIndependent_of_flat_left f g)
   rw [twistedInverseImageBaseChangeMap_eq_rightAdjointBaseChange sq]
   let I := {VV : Y.affineOpens × Y'.affineOpens // (VV.2 : Y'.Opens) ≤ g ⁻¹ᵁ (VV.1 : Y.Opens)}
   have hU : TopologicalSpace.IsOpenCover (fun i : I => f' ⁻¹ᵁ (i.val.2 : Y'.Opens)) := by

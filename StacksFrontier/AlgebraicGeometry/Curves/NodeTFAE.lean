@@ -120,7 +120,7 @@ theorem isNode_iff_forall_isOrdinaryDoublePoint
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
@@ -160,14 +160,14 @@ theorem isNode_tfae_of_isNode_iff_isNodalAlgebra_stalk
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
        ∀ xbar : Y, p.base xbar = x → IsOrdinaryDoublePoint K Y xbar)
     let c₆ : Prop :=
       Algebra.IsTranscendentalSeparable k (X.residueField x) ∧
-        IsReduced (X.presheaf.stalk x) ∧
+        _root_.IsReduced (X.presheaf.stalk x) ∧
           Ring.deltaInvariant (X.presheaf.stalk x) = 1 ∧
             AlgebraicGeometry.numberOfGeometricBranches X x = 2
     (c₁ ↔ c₂) → List.TFAE [c₁, c₂, c₃, c₆] := by
@@ -204,13 +204,13 @@ theorem isNode_tfae_of_isAlgClosed
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
        ∀ xbar : Y, p.base xbar = x → IsOrdinaryDoublePoint K Y xbar),
       Algebra.IsTranscendentalSeparable k (X.residueField x) ∧
-        IsReduced (X.presheaf.stalk x) ∧
+        _root_.IsReduced (X.presheaf.stalk x) ∧
           Ring.deltaInvariant (X.presheaf.stalk x) = 1 ∧
             AlgebraicGeometry.numberOfGeometricBranches X x = 2] :=
   isNode_tfae_of_isNode_iff_isNodalAlgebra_stalk k X hX x hx
@@ -246,7 +246,7 @@ theorem isNode_tfae_of_residual_equivalences
     letI : Algebra k (X.presheaf.stalk x) := kToStalk.toAlgebra
     letI : Algebra k (X.residueField x) :=
       ((X.residue x).hom.comp kToStalk).toAlgebra
-    let omega := f.relativeDifferentials
+    let omega := (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)
     let fittingCondition : Prop :=
       AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.fittingIdeal omega 1) x =
         maximalIdeal (X.presheaf.stalk x)
@@ -256,14 +256,14 @@ theorem isNode_tfae_of_residual_equivalences
       (let K := AlgebraicClosure k
        let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-       let Y := (pullback f g : Scheme.{u})
+       let Y := (Limits.pullback f g : Scheme.{u})
        let p : Y ⟶ X := pullback.fst f g
        let q : Y ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
        letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨q⟩
        ∀ xbar : Y, p.base xbar = x → IsOrdinaryDoublePoint K Y xbar)
     let c₄ : Prop :=
       Algebra.IsTranscendentalSeparable k (X.residueField x) ∧
-        IsReduced (X.presheaf.stalk x) ∧ fittingCondition
+        _root_.IsReduced (X.presheaf.stalk x) ∧ fittingCondition
     let c₅ : Prop :=
       Algebra.IsTranscendentalSeparable k (X.residueField x) ∧
         Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
@@ -271,7 +271,7 @@ theorem isNode_tfae_of_residual_equivalences
           fittingCondition
     let c₆ : Prop :=
       Algebra.IsTranscendentalSeparable k (X.residueField x) ∧
-        IsReduced (X.presheaf.stalk x) ∧
+        _root_.IsReduced (X.presheaf.stalk x) ∧
           Ring.deltaInvariant (X.presheaf.stalk x) = 1 ∧
             AlgebraicGeometry.numberOfGeometricBranches X x = 2
     (c₁ ↔ c₂) → (c₁ ↔ c₄) → (c₄ ↔ c₅) → List.TFAE [c₁, c₂, c₃, c₄, c₅, c₆] := by

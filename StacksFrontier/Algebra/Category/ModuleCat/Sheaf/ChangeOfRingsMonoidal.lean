@@ -207,9 +207,9 @@ section RingedSite
 
 universe w' v' u'
 
-open CategoryTheory.Sheaf AlgebraicGeometry Stacks.Sheaves.ToposPushforward
+open _root_.CategoryTheory.Sheaf _root_.AlgebraicGeometry Stacks.Sheaves.ToposPushforward
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]

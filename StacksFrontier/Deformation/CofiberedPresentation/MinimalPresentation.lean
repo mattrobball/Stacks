@@ -60,9 +60,10 @@ The infinitesimal-automorphism hypothesis is read at the objects of the special 
 * [Stacks Project, Tag 06L2](https://stacks.math.columbia.edu/tag/06L2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -71,7 +72,7 @@ attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 /-! ### Auxiliary constructions -/
 
 section Auxiliary
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -117,7 +118,7 @@ private theorem essSurj_of_isSmooth_of_fiber_essSurj'
       (residueFieldObject.{u, v, w} Λ k) i.inv.val)
   have hx : 𝓕.p.obj x = A := IsHomLift.domain_eq (p := 𝓕.p) q h
   let : IsGroupoid (Functor.Fiber 𝓖.p.op (Opposite.op A)) :=
-    Functor.IsFiberedInGroupoids.fiber_isGroupoid h𝓖 (Opposite.op A)
+    CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid h𝓖 (Opposite.op A)
   let yAop : Functor.Fiber 𝓖.p.op (Opposite.op A) := ⟨Opposite.op y, rfl⟩
   let φxAop : Functor.Fiber 𝓖.p.op (Opposite.op A) :=
     ⟨Opposite.op (φ.obj x), congrArg Opposite.op (by rw [φ.w_obj, hx])⟩
@@ -152,13 +153,13 @@ private theorem map_eqToHom_comm {C : Type u₁} [Category.{v₁} C] {D : Type u
       transition := fun n => φ.map (ξ.transition n)
       transition_lift := fun n => by
         let := ξ.transition_lift n
-        exact Functor.isHomLift_map_of_comp_eq hφ _ _ }
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hφ _ _ }
   map f :=
     { base := f.base
       app := fun n => φ.map (f.app n)
       app_lift := fun n => by
         let := f.app_lift n
-        exact Functor.isHomLift_map_of_comp_eq hφ _ _
+        exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hφ _ _
       naturality := fun n => by
         simpa only [Functor.map_comp] using congrArg φ.map (f.naturality n) }
   map_id ξ := FormalObject.Hom.ext rfl (fun n => φ.map_id (ξ.level n))
@@ -226,7 +227,7 @@ end Auxiliary
 /-! ### Minimal smooth prorepresentable presentations -/
 
 section Presentation
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₃ v₃ u₄ v₄
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -343,7 +344,7 @@ private theorem surjective_base_of_hom_to_descendedObject
         let : q.IsHomLift (𝟙 (AdicTruncation.obj ξ.base n))
           (E.levelIso α n).inv := by infer_instance
         let : p.IsHomLift (𝟙 (AdicTruncation.obj ξ.base n))
-          (g.map (E.levelIso α n).inv) := Functor.isHomLift_map_of_comp_eq hg _ _
+          (g.map (E.levelIso α n).inv) := CategoryTheory.Functor.isHomLift_map_of_comp_eq hg _ _
         have hs : p.obj (g.obj (α.toFunctor.obj (d n))) =
             AdicTruncation.obj ξ.base n := by
           calc
@@ -507,7 +508,7 @@ private theorem isMinimal_presentationGroupoid
       change (Functor.Elements.π G.objects).IsHomLift (𝟙 X.obj) (𝟙 X)
       exact IsHomLift.id rfl
     let _ : q.IsHomLift (𝟙 X.obj) ((quotientMorphism G).map (e.counitIso.inv.app X)) :=
-      Functor.isHomLift_map_of_comp_eq (quotientMorphism_over G) _ _
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq (quotientMorphism_over G) _ _
     let _ : q.IsHomLift (𝟙 X.obj) (βU.hom.app (e.inverse.obj X)) := β.hom.isHomLift rfl
     let _ : q.IsHomLift (𝟙 X.obj) (𝟙 ((quotientMorphism G).obj X)) := IsHomLift.id rfl
     have hδ : δ.hom.app X = 𝟙 ((quotientMorphism G).obj X) ≫
@@ -608,3 +609,4 @@ end Presentation
 end Deformation
 
 end
+end Stacks

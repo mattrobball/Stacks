@@ -149,7 +149,7 @@ variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   [∀ U : C, (J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{u}]
-  {F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The degree-`n` symmetric power of a sheaf of modules, restricted to an object `U` over which
 the module becomes free on an index type `γ`, is free on the degree-`n` multidegrees in `γ`.
@@ -160,14 +160,14 @@ symmetric power computed on `(C, J)` to the one computed on the slice site over 
 of a free module. The symmetric algebra on the slice site is taken to be the chosen one,
 `SheafOfModules.algebras`, so no second package has to be supplied by the caller. -/
 noncomputable def symmetricPowerOverFreeIsoOfIsoFree
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (U : C) (n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (U : C) (n : ℕ)
     (γ : Type u) [DecidableEq γ]
-    (e : F.over U ≅ _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over U) γ) :
+    (e : F.over U ≅ _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over U) γ) :
     (A.symmetricPower n).over U ≅
-      _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over U)
+      _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over U)
         {d : γ →₀ ℕ | d.degree = n} :=
-  let B := _root_.SheafOfModules.algebras (Osharp := Osharp.over U) (J.over U)
-    (show _root_.SheafOfModules.{u} (Sheaf.toRingCat (J.over U) (Osharp.over U)) from F.over U)
+  let B := algebras (Osharp := Osharp.over U) (J.over U)
+    (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)) from F.over U)
   (symmetricPowerOverIso F U n A.symmetric A.symmetricGenerator A.symmetric_isSymmetricAlgebra
       B.symmetric B.symmetricGenerator B.symmetric_isSymmetricAlgebra).trans
     (symmetricPowerFreeIsoOfIsoAnyIndex (J.over U) γ n B e)
@@ -177,7 +177,7 @@ noncomputable def symmetricPowerOverFreeIsoOfIsoFree
 `γ i` trivialises `Symⁿ F` with index types the degree-`n` multidegrees in `γ i`. -/
 @[stacks 01CK "symmetric powers of a locally free module"]
 theorem isLocallyFree_symmetricPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (n : ℕ)
     [hF : F.IsLocallyFree] : (A.symmetricPower n).IsLocallyFree := by
   classical
   refine isLocallyFree_of_forall_iso_free_of_isLocallyFree (F := F) fun U γ e => ?_
@@ -188,7 +188,7 @@ theorem isLocallyFree_symmetricPower
 `γ i` trivialises `⋀ⁿ F` with index types the `n`-element subsets of `γ i`. -/
 @[stacks 01CK "exterior powers of a locally free module", sga "6 X 6.1" "special case"]
 theorem isLocallyFree_exteriorPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (n : ℕ)
     [hF : F.IsLocallyFree] : (A.exteriorPower n).IsLocallyFree := by
   classical
   refine isLocallyFree_of_forall_iso_free_of_isLocallyFree (F := F) fun U γ e => ?_
@@ -207,15 +207,15 @@ of products at each step. The inductive step is
 `Stacks.SheafOfModules.tensorIsoFree`, i.e. Tag 00DN for a tensor product of two free sheaves of
 modules, so no presentation of a tensor power is needed. -/
 theorem exists_nonempty_iso_free_tensorPower
-    {M : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)} (γ : Type u)
-    (e : M ≅ _root_.SheafOfModules.free (R := Sheaf.toRingCat J Osharp) γ) (n : ℕ) :
-    ∃ K : Type u, Nonempty (_root_.SheafOfModules.tensorPower J M n ≅
-      _root_.SheafOfModules.free (R := Sheaf.toRingCat J Osharp) K) := by
+    {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)} (γ : Type u)
+    (e : M ≅ _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) γ) (n : ℕ) :
+    ∃ K : Type u, Nonempty (tensorPower J M n ≅
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K) := by
   induction n with
   | zero =>
     refine ⟨PUnit.{u + 1}, ⟨?_⟩⟩
     exact (Limits.coproductUniqueIso
-      (fun _ : PUnit.{u + 1} => _root_.SheafOfModules.unit (Sheaf.toRingCat J Osharp))).symm
+      (fun _ : PUnit.{u + 1} => _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))).symm
   | succ m ih =>
     match m, ih with
     | 0, _ => exact ⟨γ, ⟨e⟩⟩
@@ -230,18 +230,18 @@ pieces restrict on the nose, and the step is
 `PresheafOfModules.tensorSheafBifunctorOverIso`, the statement that a tensor product of sheaves of
 modules commutes with restriction. -/
 noncomputable def tensorPowerOverIso
-    (F : _root_.SheafOfModules.{u} (Sheaf.toRingCat J Osharp)) (U : C) : ∀ n : ℕ,
-    _root_.SheafOfModules.tensorPower (J.over U)
-        (show _root_.SheafOfModules.{u} (Sheaf.toRingCat (J.over U) (Osharp.over U)) from
+    (F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)) (U : C) : ∀ n : ℕ,
+    tensorPower (J.over U)
+        (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)) from
           F.over U) n ≅
-      (_root_.SheafOfModules.tensorPower J F n).over U
+      (tensorPower J F n).over U
   | 0 => Iso.refl _
   | 1 => Iso.refl _
   | (n + 2) =>
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{max u₁ v, v, u, u, u} (Osharp.over U)).obj
         (F.over U)).mapIso (tensorPowerOverIso F U (n + 1)) ≪≫
         (PresheafOfModules.tensorSheafBifunctorOverIso.{v, u₁, u, u, u}
-          (Osharp := Osharp) U F (_root_.SheafOfModules.tensorPower J F (n + 1))).symm
+          (Osharp := Osharp) U F (tensorPower J F (n + 1))).symm
 
 /-- The degree-`n` tensor power of a sheaf of modules, restricted to an object `U` over which the
 module becomes free, is free. This is the tensor analogue of
@@ -250,15 +250,15 @@ quantified for the reason recorded at
 `Stacks.SheafOfModules.exists_nonempty_iso_free_tensorPower`, but it depends only on `U` and the
 given trivialisation, so **one object of the site trivialises every degree**. -/
 theorem exists_nonempty_iso_free_tensorPowerOver
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (U : C) (n : ℕ) (γ : Type u)
-    (e : (show _root_.SheafOfModules.{u} (Sheaf.toRingCat (J.over U) (Osharp.over U)) from
+    (A : TensorExteriorSymmetricAlgebras J F) (U : C) (n : ℕ) (γ : Type u)
+    (e : (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)) from
           F.over U) ≅
-      _root_.SheafOfModules.free (R := Sheaf.toRingCat (J.over U) (Osharp.over U)) γ) :
+      _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat (J.over U) (Osharp.over U)) γ) :
     ∃ K : Type u, Nonempty ((A.tensor.piece (n : ℤ)).over U ≅
-      _root_.SheafOfModules.free (R := (Sheaf.toRingCat J Osharp).over U) K) := by
+      _root_.SheafOfModules.free (R := (CategoryTheory.Sheaf.toRingCat J Osharp).over U) K) := by
   obtain ⟨K, ⟨eK⟩⟩ := exists_nonempty_iso_free_tensorPower (J := J.over U)
     (Osharp := Osharp.over U) γ e n
-  exact ⟨K, ⟨(_root_.SheafOfModules.overFunctor (Sheaf.toRingCat J Osharp) U).mapIso
+  exact ⟨K, ⟨(_root_.SheafOfModules.overFunctor (CategoryTheory.Sheaf.toRingCat J Osharp) U).mapIso
     (A.tensorPieceIso n) ≪≫ (tensorPowerOverIso F U n).symm ≪≫ eK⟩⟩
 
 /-- **Each tensor power of a locally free sheaf of modules is locally free.** This is clause (6)
@@ -266,7 +266,7 @@ of [Stacks, Tag 01CK] for the tensor powers: a covering trivialising `F` with in
 trivialises `Tⁿ F` with index types the `n`-fold products of the `γ i`. -/
 @[stacks 01CK "tensor powers of a locally free module"]
 theorem isLocallyFree_tensorPower
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) (n : ℕ)
+    (A : TensorExteriorSymmetricAlgebras J F) (n : ℕ)
     [hF : F.IsLocallyFree] : (A.tensor.piece (n : ℤ)).IsLocallyFree := by
   exact isLocallyFree_of_forall_iso_free_of_isLocallyFree (F := F) fun U γ e =>
     exists_nonempty_iso_free_tensorPowerOver A U n γ e

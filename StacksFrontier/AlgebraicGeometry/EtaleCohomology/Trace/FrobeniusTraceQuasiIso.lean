@@ -26,7 +26,7 @@ isomorphisms of complexes to quasi-isomorphisms.
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 universe u
 

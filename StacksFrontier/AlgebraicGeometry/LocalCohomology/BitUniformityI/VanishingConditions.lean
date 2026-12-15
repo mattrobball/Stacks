@@ -41,7 +41,8 @@ which derives the first argument of the tensor product.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
@@ -83,13 +84,13 @@ def HasLiftVanishingAtSucc {M M' : ModuleCat.{u} R}
 def ExtMapVanishesAbove {M M' : ModuleCat.{u} R}
     (alpha : M ⟶ M') (e : ℕ) : Prop :=
   ∀ (N : ModuleCat.{u} R) (i : ℕ), e < i →
-    ∀ x : Abelian.zExt M' N (i : ℤ),
+    ∀ x : CategoryTheory.Abelian.zExt M' N (i : ℤ),
       (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).map alpha ≫ x = 0
 
 /-- Condition (4): the map on Ext in degree `e + 1` induced by `alpha` vanishes. -/
 def ExtMapVanishesAtSucc {M M' : ModuleCat.{u} R}
     (alpha : M ⟶ M') (e : ℕ) : Prop :=
-  ∀ (N : ModuleCat.{u} R) (x : Abelian.zExt M' N ((e + 1 : ℕ) : ℤ)),
+  ∀ (N : ModuleCat.{u} R) (x : CategoryTheory.Abelian.zExt M' N ((e + 1 : ℕ) : ℤ)),
     (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).map alpha ≫ x = 0
 
 /-- Condition (5): the pullback of the canonical Ext class defined by the image of
@@ -119,3 +120,4 @@ def TorMapVanishesAtSucc {M M' : ModuleCat.{u} R}
   ∀ N : ModuleCat.{u} R, ((Tor' (ModuleCat.{u} R) (e + 1)).map alpha).app N = 0
 
 end
+end Stacks

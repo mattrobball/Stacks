@@ -39,16 +39,18 @@ isomorphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **Stacks 0DJ9.** For a cartesian square of schemes with `f` quasi-compact and
 quasi-separated, an object `K` of `D_QCoh(𝒪_X)` and a morphism `φ : L(g')^*K ⟶ K'` to an object
@@ -56,7 +58,7 @@ of `D_QCoh(𝒪_{X'})` whose pointwise maps of Stacks 0DJ7 are invertible at eve
 in every degree, the composition `Lg^*Rf_*K ⟶ Rf'_*L(g')^*K ⟶ Rf'_*K'` is an isomorphism. -/
 @[stacks 0DJ9]
 theorem isIso_derivedBaseChangeComp_of_pointwiseBaseChange (sq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f] (K : DerivedCategory X.Modules)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules) (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K')
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent)
     (hK' : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X'.Modules n).obj K').IsQuasicoherent)
@@ -83,3 +85,4 @@ theorem pointwiseBaseChangeGlobalizes : PointwiseBaseChangeGlobalizes.{u} :=
     isIso_derivedBaseChangeComp_of_pointwiseBaseChange sq K K' φ hK hK' hp
 
 end AlgebraicGeometry
+end Stacks

@@ -46,7 +46,7 @@ is Gorenstein, the dualizing sheaf `ω_X = H^{-1}(ω_X^•)` of [Stacks, Tag 0BS
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -69,7 +69,7 @@ theorem isNormalizedDualizingComplex_derivedStalk_dualizingComplexOverField {k :
     letI := HasDerivedCategory.standard X.Modules
     letI := HasDerivedCategory.standard (ModuleCat.{u} (X.presheaf.stalk x))
     Dualizing.IsNormalizedDualizingComplex.{u, 0}
-      ((derivedStalkFunctor x).obj (dualizingComplexOverField f).obj) := by
+      ((AlgebraicGeometry.derivedStalkFunctor x).obj (dualizingComplexOverField f).obj) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
@@ -90,7 +90,7 @@ namespace AlgebraicGeometry
 
 /-- In a connected Noetherian sober space, a closed point which is the generic point of an
 irreducible component is the whole space. -/
-theorem eq_univ_of_isClosed_of_mem_genericPoints {Z : Type*} [TopologicalSpace Z]
+theorem _root_.Stacks.AlgebraicGeometry.eq_univ_of_isClosed_of_mem_genericPoints {Z : Type*} [TopologicalSpace Z]
     [NoetherianSpace Z] [QuasiSober Z] [T0Space Z] [ConnectedSpace Z] {x : Z}
     (hx : IsClosed ({x} : Set Z)) (hg : x ∈ genericPoints Z) : ({x} : Set Z) = Set.univ := by
   have hcomp : ({x} : Set Z) ∈ irreducibleComponents Z := by
@@ -114,7 +114,7 @@ theorem eq_univ_of_isClosed_of_mem_genericPoints {Z : Type*} [TopologicalSpace Z
 
 /-- **On a connected proper scheme of dimension one over a field, the local ring at every closed
 point has dimension one.** -/
-theorem ringKrullDim_stalk_eq_one_of_isClosed (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isClosed (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] [ConnectedSpace X] (hdim : topologicalKrullDim X = 1)
     (x : X) (hx : IsClosed ({x} : Set X)) : ringKrullDim (X.presheaf.stalk x) = 1 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -122,7 +122,7 @@ theorem ringKrullDim_stalk_eq_one_of_isClosed (k : Type u) [Field k] {X : Scheme
   have : IsNoetherian X := { }
   refine Stacks.CurveProjectiveCompletion.ringKrullDim_stalk_eq_one_of_notMem_genericPoints k f
     hdim.le (U := genericPoints X) le_rfl fun hg => ?_
-  have huniv := eq_univ_of_isClosed_of_mem_genericPoints hx hg
+  have huniv := Stacks.AlgebraicGeometry.eq_univ_of_isClosed_of_mem_genericPoints hx hg
   have : Subsingleton X := Set.subsingleton_univ_iff.mp (huniv ▸ Set.subsingleton_singleton)
   have h0 := topologicalKrullDim_zero_of_discreteTopology (X := X)
   rw [hdim] at h0
@@ -131,36 +131,36 @@ theorem ringKrullDim_stalk_eq_one_of_isClosed (k : Type u) [Field k] {X : Scheme
 /-- **On a Gorenstein proper scheme of dimension at most one over a field whose closed points have
 one-dimensional local rings, `H^{-1}` of a dualizing complex normalized at the closed points is
 invertible.** -/
-theorem isInvertible_homology_neg_one_of_isGorenstein (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsGorenstein X]
+theorem _root_.Stacks.AlgebraicGeometry.isInvertible_homology_neg_one_of_isGorenstein (k : Type u) [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [IsProper f] [Stacks.AlgebraicGeometry.IsGorenstein X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hstalk : ∀ x : X, IsClosed ({x} : Set X) → ringKrullDim (X.presheaf.stalk x) = 1)
     (ω : DerivedCategory X.Modules)
-    (hω : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hω : letI : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
       Stacks.Duality.IsDualizingComplex ω)
-    (hnorm : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hnorm : letI : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
       ∀ x : X, IsClosed ({x} : Set X) →
-        Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj ω)) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+        Stacks.Dualizing.IsNormalizedDualizingComplex.{u, 0} ((Stacks.AlgebraicGeometry.derivedStalkFunctor x).obj ω)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       ((DerivedCategory.homologyFunctor X.Modules (-1)).obj ω) := by
-  let : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  let : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
   set M := (DerivedCategory.homologyFunctor X.Modules (-1)).obj ω with hM
-  have hcoh : _root_.SheafOfModules.IsCoherent M :=
+  have hcoh : Stacks.Root.SheafOfModules.IsCoherent M :=
     Stacks.Duality.isCoherent_homology_neg_one f ω hω
-  have hfp : M.IsFinitePresentation := isFinitePresentation_of_isCoherent M
+  have hfp : M.IsFinitePresentation := Stacks.isFinitePresentation_of_isCoherent M
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have hlf : SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) M 1 := by
-    refine AffineOfModuleCategory.isFiniteLocallyFreeOfRank_of_closedPoint_stalks M hfp 1
+  have hlf : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := X.ringCatSheaf) M 1 := by
+    refine Stacks.AlgebraicGeometry.AffineOfModuleCategory.isFiniteLocallyFreeOfRank_of_closedPoint_stalks M hfp 1
       fun x hx => ?_
-    have hA : Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) :=
-      IsGorenstein.isGorensteinLocalRing x
+    have hA : Stacks.Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) :=
+      Stacks.AlgebraicGeometry.IsGorenstein.isGorensteinLocalRing x
     have hinv := (Stacks.Duality.isGorensteinLocalRing_stalk_iff_isInvertible_derivedStalk
       ω hω x).mp hA
-    obtain ⟨n, -, ⟨e⟩⟩ := (Dualizing.isInvertible_iff_homology_concentrated_free _).mp hinv
-    have hCM : IsCohenMacaulayLocalRing (X.presheaf.stalk x) :=
-      Dualizing.IsGorensteinLocalRing.isCohenMacaulayLocalRing _ hA
+    obtain ⟨n, -, ⟨e⟩⟩ := (Stacks.Dualizing.isInvertible_iff_homology_concentrated_free _).mp hinv
+    have hCM : Stacks.IsCohenMacaulayLocalRing (X.presheaf.stalk x) :=
+      Stacks.Dualizing.IsGorensteinLocalRing.isCohenMacaulayLocalRing _ hA
     have hnt : Nontrivial ((DerivedCategory.homologyFunctor
-        (ModuleCat.{u} (X.presheaf.stalk x)) n).obj ((derivedStalkFunctor x).obj ω)) :=
+        (ModuleCat.{u} (X.presheaf.stalk x)) n).obj ((Stacks.AlgebraicGeometry.derivedStalkFunctor x).obj ω)) :=
       e.toLinearEquiv.toEquiv.nontrivial
     have hn : n = -1 := by
       by_contra hne
@@ -175,84 +175,84 @@ theorem isInvertible_homology_neg_one_of_isGorenstein (k : Type u) [Field k] {X 
           hne h0
         exact (not_subsingleton _) (ModuleCat.subsingleton_of_isZero hz)
     subst hn
-    let e₂ := ((((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).mapDerivedCategoryHomologyIso
-      (-1)).app ω).symm ≪≫ e).toLinearEquiv
-    exact ⟨AffineOfModuleCategory.stalkLinearEquivOverRingCatStalk M x
+    let e₂ := ((((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.ModuleSkyscraper.modulesStalkFunctor X x)
+      (-1))).app ω).symm ≪≫ e).toLinearEquiv
+    exact ⟨Stacks.AlgebraicGeometry.AffineOfModuleCategory.stalkLinearEquivOverRingCatStalk M x
       (e₂.trans (Finsupp.uniqueLinearEquiv _ _ (default : ULift.{u} (Fin 1))).symm)⟩
   exact Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one X M hlf
 
 /-- **An invertible module with `h⁰ = g` and `h¹ = 1` has degree `2g - 2`**, on a proper scheme of
 dimension at most one over `k` with `H⁰(X, 𝒪_X) = k`. -/
-theorem invertibleCurveDegree_eq_two_mul_genus_sub_two (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_two_mul_genus_sub_two (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
-    (h0 : Module.finrank k (cohomologyOverField k f L 0) = genus f)
-    (h1 : Module.finrank k (cohomologyOverField k f L 1) = 1) :
-    invertibleCurveDegree k f hdim L = 2 * (genus f : ℤ) - 2 := by
-  have h := finrank_sub_finrank_eq_invertibleCurveDegree_add_genus k f hdim L
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
+    (h0 : Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f L 0) = Stacks.AlgebraicGeometry.genus f)
+    (h1 : Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f L 1) = 1) :
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim L = 2 * (Stacks.AlgebraicGeometry.genus f : ℤ) - 2 := by
+  have h := Stacks.AlgebraicGeometry.finrank_sub_finrank_eq_invertibleCurveDegree_add_genus k f hdim L
   rw [h0, h1] at h
   push_cast at h
   linarith
 
 /-- **On a connected Gorenstein proper scheme of dimension one over a field, `H^{-1}` of a
 dualizing complex normalized at the closed points is invertible.** -/
-theorem isInvertible_homology_neg_one_of_isGorenstein_of_connectedSpace (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsGorenstein X] [ConnectedSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.isInvertible_homology_neg_one_of_isGorenstein_of_connectedSpace (k : Type u) [Field k]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Stacks.AlgebraicGeometry.IsGorenstein X] [ConnectedSpace X]
     (hdim : topologicalKrullDim X = 1) (ω : DerivedCategory X.Modules)
-    (hω : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hω : letI : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
       Stacks.Duality.IsDualizingComplex ω)
-    (hnorm : letI : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+    (hnorm : letI : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
       ∀ x : X, IsClosed ({x} : Set X) →
-        Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj ω)) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+        Stacks.Dualizing.IsNormalizedDualizingComplex.{u, 0} ((Stacks.AlgebraicGeometry.derivedStalkFunctor x).obj ω)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       ((DerivedCategory.homologyFunctor X.Modules (-1)).obj ω) :=
-  isInvertible_homology_neg_one_of_isGorenstein k f hdim.le
-    (fun x hx => ringKrullDim_stalk_eq_one_of_isClosed k f hdim x hx) ω hω hnorm
+  Stacks.AlgebraicGeometry.isInvertible_homology_neg_one_of_isGorenstein k f hdim.le
+    (fun x hx => Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isClosed k f hdim x hx) ω hω hnorm
 
 /-- **`dim_k H¹(X, ω_X) = 1` when `ω_X` is invertible**, on a proper scheme of dimension at most
 one over `k` with `H⁰(X, 𝒪_X) = k`. -/
-theorem finrank_cohomologyOverField_one_dualizingSheafOverField_of_isInvertible (k : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.finrank_cohomologyOverField_one_dualizingSheafOverField_of_isInvertible (k : Type u)
     [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f)] :
-    Module.finrank k (cohomologyOverField k f (Stacks.Duality.dualizingSheafOverField f) 1) =
+    Module.finrank k (Stacks.AlgebraicGeometry.cohomologyOverField k f (Stacks.Duality.dualizingSheafOverField f) 1) =
       1 := by
-  let := modulesLinearOverField k f
+  let := Stacks.AlgebraicGeometry.modulesLinearOverField k f
   have := Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank k f
     (Stacks.Duality.dualizingSheafOverField f) 1
-  have := finiteDimensional_cohomologyOverField_of_isProper k f
+  have := Stacks.AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isProper k f
     (Stacks.Duality.dualizingSheafOverField f) 1
   rw [← Subspace.dual_finrank_eq, ← (Stacks.Duality.homDualizingSheafLinearEquiv f hdim
-      (Stacks.Duality.dualizingSheafOverField f) (isQuasicoherent_of_isCoherent _)).finrank_eq]
-  exact finrank_end_eq_one_of_isInvertible k f _
+      (Stacks.Duality.dualizingSheafOverField f) (Stacks.isQuasicoherent_of_isCoherent _)).finrank_eq]
+  exact Stacks.AlgebraicGeometry.finrank_end_eq_one_of_isInvertible k f _
 
 /-- **`deg(ω_X) = 2g - 2` when `ω_X` is invertible**, on a proper scheme of dimension at most one
 over `k` with `H⁰(X, 𝒪_X) = k`. -/
-theorem invertibleCurveDegree_dualizingSheafOverField_of_isInvertible (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_dualizingSheafOverField_of_isInvertible (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f)] :
-    invertibleCurveDegree k f hdim (Stacks.Duality.dualizingSheafOverField f) =
-      2 * (genus f : ℤ) - 2 :=
-  invertibleCurveDegree_eq_two_mul_genus_sub_two k f hdim _
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim (Stacks.Duality.dualizingSheafOverField f) =
+      2 * (Stacks.AlgebraicGeometry.genus f : ℤ) - 2 :=
+  Stacks.AlgebraicGeometry.invertibleCurveDegree_eq_two_mul_genus_sub_two k f hdim _
     (Stacks.Duality.finrank_cohomologyOverField_zero_dualizingSheafOverField f hdim)
-    (finrank_cohomologyOverField_one_dualizingSheafOverField_of_isInvertible k f hdim)
+    (Stacks.AlgebraicGeometry.finrank_cohomologyOverField_one_dualizingSheafOverField_of_isInvertible k f hdim)
 
 /-- **On a Gorenstein proper scheme of dimension at most one over a field whose closed points have
 one-dimensional local rings, the dualizing sheaf `ω_X` is invertible.** -/
-theorem isInvertible_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsGorenstein X]
+theorem _root_.Stacks.AlgebraicGeometry.isInvertible_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [IsProper f] [Stacks.AlgebraicGeometry.IsGorenstein X]
     (hdim : topologicalKrullDim X ≤ 1)
     (hstalk : ∀ x : X, IsClosed ({x} : Set X) → ringKrullDim (X.presheaf.stalk x) = 1) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f) := by
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   exact Stacks.UFDExtensionGlobal.isInvertible_of_iso
     (Stacks.Duality.homologyModelIso (Stacks.Duality.dualizingComplexOverField f).obj (-1))
-    (isInvertible_homology_neg_one_of_isGorenstein k f hdim hstalk _
+    (Stacks.AlgebraicGeometry.isInvertible_homology_neg_one_of_isGorenstein k f hdim hstalk _
       ((Stacks.Duality.isDualizingComplex_standard_iff _).2
         (Stacks.Duality.isDualizingComplex_dualizingComplexOverField f))
       fun x hx =>
@@ -260,28 +260,28 @@ theorem isInvertible_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.
 
 /-- **On a connected Gorenstein proper scheme of dimension one over a field, the dualizing sheaf
 `ω_X` is invertible.** -/
-theorem isInvertible_dualizingSheafOverField_of_connectedSpace (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsGorenstein X] [ConnectedSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_connectedSpace (k : Type u) [Field k]
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Stacks.AlgebraicGeometry.IsGorenstein X] [ConnectedSpace X]
     (hdim : topologicalKrullDim X = 1) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f) :=
-  isInvertible_dualizingSheafOverField k f hdim.le
-    fun x hx => ringKrullDim_stalk_eq_one_of_isClosed k f hdim x hx
+  Stacks.AlgebraicGeometry.isInvertible_dualizingSheafOverField k f hdim.le
+    fun x hx => Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isClosed k f hdim x hx
 
 /-- Let `X` be a proper scheme over a field `k` of dimension one with `H⁰(X, 𝒪_X) = k`. If `X` is
 Gorenstein, then `deg(ω_X) = 2g - 2`, where `g` is the genus of `X` and `ω_X` is the dualizing
 sheaf of [Stacks, Tag 0BS2]. -/
 @[stacks 0C19]
-theorem invertibleCurveDegree_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegree_dualizingSheafOverField (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
-    [IsGorenstein X] (hdim : topologicalKrullDim X = 1) :
-    letI := connectedSpace_of_isIso_globalSections k f
-    letI := isInvertible_dualizingSheafOverField_of_connectedSpace k f hdim
-    invertibleCurveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) =
-      2 * (genus f : ℤ) - 2 :=
-  let := connectedSpace_of_isIso_globalSections k f
-  let := isInvertible_dualizingSheafOverField_of_connectedSpace k f hdim
-  invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k f hdim.le
+    [Stacks.AlgebraicGeometry.IsGorenstein X] (hdim : topologicalKrullDim X = 1) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isIso_globalSections k f
+    letI := Stacks.AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_connectedSpace k f hdim
+    Stacks.AlgebraicGeometry.invertibleCurveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) =
+      2 * (Stacks.AlgebraicGeometry.genus f : ℤ) - 2 :=
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isIso_globalSections k f
+  let := Stacks.AlgebraicGeometry.isInvertible_dualizingSheafOverField_of_connectedSpace k f hdim
+  Stacks.AlgebraicGeometry.invertibleCurveDegree_dualizingSheafOverField_of_isInvertible k f hdim.le
 
 end AlgebraicGeometry
 

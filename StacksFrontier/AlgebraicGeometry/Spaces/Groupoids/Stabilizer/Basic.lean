@@ -61,13 +61,15 @@ projection is the target and the second is the source.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The square of the object space of a groupoid in algebraic spaces over the base. -/
@@ -215,3 +217,4 @@ theorem stabilizer_hom_ext (G : GroupoidInAlgebraicSpaces C S hS B)
   Over.OverMorphism.ext (pullback.hom_ext h (f.w.trans g.w.symm))
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
+end Stacks

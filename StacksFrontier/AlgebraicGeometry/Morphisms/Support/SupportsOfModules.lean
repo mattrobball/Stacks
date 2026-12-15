@@ -26,22 +26,24 @@ sections there.
 * [Stacks Project, Tag 056H](https://stacks.math.columbia.edu/tag/056H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The sheaf-theoretic and module-theoretic supports agree.** The inverse image of the
 support of a quasi-coherent module `F` under the inclusion `Spec Γ(X, U) → X` of an affine open
 `U` is the support of the `Γ(X, U)`-module `Γ(F, U)`. -/
 @[stacks 056H "the sheaf-theoretic and module-theoretic supports agree"]
-public theorem fromSpec_preimage_supp {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+public theorem fromSpec_preimage_supp {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     (U : X.affineOpens) :
     ⇑U.property.fromSpec ⁻¹' SheafOfModules.supp F = Module.support Γ(X, U.val) Γ(F, U.val) := by
-  have hopen : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  have hopen : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   ext p
   have hmem : U.property.fromSpec p ∈ U.val :=
     U.property.range_fromSpec.subset (Set.mem_range_self p)
@@ -105,3 +107,4 @@ add_to_stacks 056H "Lemma 29.5.4 part (4): the descended module has support ever
   AlgebraicGeometry.Scheme.Modules.module_on_schemeTheoreticSupport_support
 
 end
+end Stacks

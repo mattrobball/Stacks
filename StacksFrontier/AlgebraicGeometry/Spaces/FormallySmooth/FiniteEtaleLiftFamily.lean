@@ -57,15 +57,17 @@ finiteness of the family nor affineness of `T'` is needed for it.
 * [Stacks Project, Tag 04CY](https://stacks.math.columbia.edu/tag/04CY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étale descent of points -/
 
@@ -76,7 +78,7 @@ unique section of `X` over `T'` restricting to each `z k`. -/
 theorem existsUnique_map_eq_of_etale_of_jointlySurjective
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {T' : BigFppfOver B S hS} {ι : Type u} (U : ι → BigFppfOver B S hS) (j : ∀ k, U k ⟶ T')
-    (hjet : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (j k)))
+    (hjet : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j k)))
     (hjsurj : ∀ t' : (BigFppfOver.toScheme B S hS).obj T',
       ∃ (k : ι) (u : (BigFppfOver.toScheme B S hS).obj (U k)),
         ((BigFppfOver.toScheme B S hS).map (j k)).base u = t')
@@ -108,20 +110,20 @@ and `j`. -/
 theorem exists_chartLift_of_formallySmoothEtaleLocally
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} (hf : FormallySmoothEtaleLocally B S hS f)
-    {T T' : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T T' : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i) (x : X.obj (op T))
     (y : Y.obj (op T')) (hxy : f.app (op T) x = Y.map i.op y)
     (t' : (BigFppfOver.toScheme B S hS).obj T') :
     ∃ (U : BigFppfOver B S hS) (j : U ⟶ T') (W V : BigFppfOver B S hS)
       (w : yoneda.obj W ⟶ X) (v : yoneda.obj V ⟶ Y) (κ : W ⟶ V) (ℓ : U ⟶ W),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map j) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) ∧
       t' ∈ Set.range ((BigFppfOver.toScheme B S hS).map j).base ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf w ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf v ∧
       yoneda.map κ ≫ v = w ≫ f ∧
       v.app (op U) (ℓ ≫ κ) = Y.map j.op y ∧
@@ -130,8 +132,8 @@ theorem exists_chartLift_of_formallySmoothEtaleLocally
   classical
   have hiClosed : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map i) := hi.1
-  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i)
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i)
   obtain ⟨t, rfl⟩ := (Stacks.Thickenings.IsFirstOrderThickening.isThickening
     (i := (BigFppfOver.toScheme B S hS).map i) hi).2 t'
   obtain ⟨U₀, j₀, z, hU₀, hj₀, ⟨u, hu⟩, hzy, hagree⟩ := hf T T' hT hT' i hi x y hxy t
@@ -146,7 +148,7 @@ theorem exists_chartLift_of_formallySmoothEtaleLocally
   obtain ⟨V₁, g, ⟨_, h, _, ⟨k⟩, rfl⟩, ⟨p, hp⟩⟩ :=
     (SmallEtale.mem_topology_iff_exists_mem_range B S hS _ _).1 hcov u
   let rk : (SmallEtale.toOver B S hS _).obj (Z k) ⟶ U₀ := (SmallEtale.toOver B S hS _).map (r k)
-  have hrk : Etale ((BigFppfOver.toScheme B S hS).map rk) :=
+  have hrk : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map rk) :=
     etale_of_etale_charts B S hS (Z k).obj.hom U₀c.obj.hom (Z k).property U₀c.property rk
       (CostructuredArrow.w (r k).hom)
   -- the restriction of `z` to the member is the chart of `X` applied to `c k`
@@ -185,22 +187,22 @@ scheme `T'` is quasi-compact. -/
 theorem exists_finite_chartLift_of_formallySmoothEtaleLocally
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} (hf : FormallySmoothEtaleLocally B S hS f)
-    {T T' : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T T' : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i) (x : X.obj (op T))
     (y : Y.obj (op T')) (hxy : f.app (op T) x = Y.map i.op y) :
     ∃ (ι : Type u) (_ : Finite ι) (U : ι → BigFppfOver B S hS) (j : ∀ k, U k ⟶ T')
       (W V : ι → BigFppfOver B S hS) (w : ∀ k, yoneda.obj (W k) ⟶ X)
       (v : ∀ k, yoneda.obj (V k) ⟶ Y) (κ : ∀ k, W k ⟶ V k) (ℓ : ∀ k, U k ⟶ W k),
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (U k))) ∧
-      (∀ k, Etale ((BigFppfOver.toScheme B S hS).map (j k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U k))) ∧
+      (∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j k))) ∧
       (∀ t' : (BigFppfOver.toScheme B S hS).obj T',
         ∃ (k : ι) (u : (BigFppfOver.toScheme B S hS).obj (U k)),
           ((BigFppfOver.toScheme B S hS).map (j k)).base u = t') ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (W k))) ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) ∧
-      (∀ k, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) ∧
+      (∀ k, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (w k)) ∧
-      (∀ k, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ k, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (v k)) ∧
       (∀ k, yoneda.map (κ k) ≫ v k = w k ≫ f) ∧
       (∀ k, (v k).app (op (U k)) (ℓ k ≫ κ k) = Y.map (j k).op y) ∧
@@ -230,22 +232,22 @@ smooth morphism of algebraic spaces, which is étale-locally formally smooth by
 theorem exists_finite_chartLift_of_isSmooth
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} (hf : IsSmooth B S hS f)
-    {T T' : BigFppfOver B S hS} (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    {T T' : BigFppfOver B S hS} (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i) (x : X.obj (op T))
     (y : Y.obj (op T')) (hxy : f.app (op T) x = Y.map i.op y) :
     ∃ (ι : Type u) (_ : Finite ι) (U : ι → BigFppfOver B S hS) (j : ∀ k, U k ⟶ T')
       (W V : ι → BigFppfOver B S hS) (w : ∀ k, yoneda.obj (W k) ⟶ X)
       (v : ∀ k, yoneda.obj (V k) ⟶ Y) (κ : ∀ k, W k ⟶ V k) (ℓ : ∀ k, U k ⟶ W k),
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (U k))) ∧
-      (∀ k, Etale ((BigFppfOver.toScheme B S hS).map (j k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U k))) ∧
+      (∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j k))) ∧
       (∀ t' : (BigFppfOver.toScheme B S hS).obj T',
         ∃ (k : ι) (u : (BigFppfOver.toScheme B S hS).obj (U k)),
           ((BigFppfOver.toScheme B S hS).map (j k)).base u = t') ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (W k))) ∧
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) ∧
-      (∀ k, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) ∧
+      (∀ k, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (w k)) ∧
-      (∀ k, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (∀ k, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (v k)) ∧
       (∀ k, yoneda.map (κ k) ≫ v k = w k ≫ f) ∧
       (∀ k, (v k).app (op (U k)) (ℓ k ≫ κ k) = Y.map (j k).op y) ∧
@@ -257,3 +259,4 @@ theorem exists_finite_chartLift_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

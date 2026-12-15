@@ -78,8 +78,8 @@ match because the units of the constructed system commute with restriction.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.RingedSpace (ringedSite)
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.RingedSpace (ringedSite)
 
 universe u
 
@@ -172,12 +172,12 @@ form a pushout square: this is `TopologicalSpace.Opens.mayerVietorisSquare'`, tr
 the Yoneda embedding to its universe-raising form. -/
 private lemma isPushout_coverSquare (U V : Opens T) {W : Opens T} (hUV : U ⊔ V = W) :
     ((coverSquare U V hUV).map
-      (Sheaf.sheafifiedYoneda (Opens.grothendieckTopology T))).IsPushout := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (Opens.grothendieckTopology T))).IsPushout := by
   have hmv : ((coverSquare U V hUV).map
       (yoneda ⋙ presheafToSheaf (Opens.grothendieckTopology T) (Type u))).IsPushout :=
     (Opens.mayerVietorisSquare' (coverSquare U V hUV)
       (hUV.symm.trans (sup_comm U V)) (inf_comm U V)).isPushout
-  let e : Sheaf.sheafifiedYoneda (Opens.grothendieckTopology T) ≅
+  let e : CategoryTheory.Sheaf.sheafifiedYoneda (Opens.grothendieckTopology T) ≅
       yoneda ⋙ presheafToSheaf (Opens.grothendieckTopology T) (Type u) :=
     Functor.isoWhiskerRight uliftYonedaIsoYoneda.{u, u, u}
       (presheafToSheaf (Opens.grothendieckTopology T) (Type u))
@@ -199,7 +199,7 @@ private lemma isIso_derivedCSquare_coverSquare (X : RingedSpace.{u, u})
   · exact isPushout_coverSquare U V hUV
   · have : ∀ {Z W' : Opens X.carrier} (g : Z ⟶ W'), Mono g := fun _ =>
       ⟨fun a b _ => Subsingleton.elim a b⟩
-    apply Sheaf.mono_sheafifiedYoneda_map
+    apply CategoryTheory.Sheaf.mono_sheafifiedYoneda_map
 
 /-- Two right derived functors of the same functor along the same localizer are compared by a
 unique isomorphism, and that isomorphism carries the right-derived transformation induced by a

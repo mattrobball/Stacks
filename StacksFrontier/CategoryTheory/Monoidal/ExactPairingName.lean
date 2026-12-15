@@ -19,22 +19,25 @@ together with the naturality of the constraints.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
-variable {C : Type*} [Category C] [MonoidalCategory C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C]
 
 /-- **A morphism out of a dual is the contraction of its name with the counit.** -/
-theorem ExactPairing.eq_contract_name {A B Y : C} [ExactPairing A B] (c : B ⟶ Y) :
+theorem ExactPairing.eq_contract_name {A B Y : C} [CategoryTheory.ExactPairing A B] (c : B ⟶ Y) :
     c = (ρ_ B).inv ≫ B ◁ (η_ A B ≫ A ◁ c) ≫ (α_ B A Y).inv ≫ ε_ A B ▷ Y ≫ (λ_ Y).hom := by
   have h : B ◁ A ◁ c ≫ (α_ B A Y).inv ≫ ε_ A B ▷ Y ≫ (λ_ Y).hom =
       (α_ B A B).inv ≫ ε_ A B ▷ B ≫ (λ_ B).hom ≫ c := by
     rw [associator_inv_naturality_right_assoc, whisker_exchange_assoc, id_whiskerLeft]
     simp
-  have h' := coevaluation_evaluation A B
-  rw [MonoidalCategory.whiskerLeft_comp, Category.assoc, h, ← Category.assoc (B ◁ η_ A B),
-    ← Category.assoc (B ◁ η_ A B ≫ (α_ B A B).inv), Category.assoc (B ◁ η_ A B), h']
+  have h' := CategoryTheory.ExactPairing.coevaluation_evaluation A B
+  rw [whiskerLeft_comp, CategoryTheory.Category.assoc, h, ← CategoryTheory.Category.assoc (B ◁ η_ A B),
+    ← CategoryTheory.Category.assoc (B ◁ η_ A B ≫ (α_ B A B).inv), CategoryTheory.Category.assoc (B ◁ η_ A B), h']
   simp
 
 end CategoryTheory
+end Stacks

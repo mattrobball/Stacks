@@ -36,7 +36,7 @@ there the comparison map is assembled from those of `Pⁿ_V ⟶ V` and of the cl
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -97,7 +97,7 @@ private theorem isEquivalence_quasiCoherentDerivedPushforward_of_isIso {A B : Sc
 
 section IsoLocus
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [IsNoetherian X] [IsNoetherian Y]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
 
 /-- **Equation 48.8.0.1 through the comparison map of the monoidal adjunction**: a functor
 inverts the map `Lf^*K ⊗ a(𝒪_Y) ⟶ a(K)` of [Stacks, Tag 0A9S] exactly when it inverts the
@@ -108,9 +108,9 @@ theorem isIso_map_twistedInverseImageCompareWithPullback_iff {E : Type*} [Catego
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
         (quasiCoherentDerivedPullbackTensorIso f).hom
         (quasiCoherentDerivedTensorRightUnitor Y) K)) ↔
-      IsIso (H.map ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
-          (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
+      IsIso (H.map ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
+          (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)))
           K (DerivedPushforward.derivedStructureSheaf Y))) := by
   have e := compareWithPullbackTensor_eq_comparisonMap f
     (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -144,7 +144,7 @@ theorem isIso_map_twistedInverseImageCompareWithPullback_of_isIso_morphismRestri
   simp only [Functor.id_map] at h
   refine h.2 ?_
   have := isEquivalence_quasiCoherentDerivedPushforward_of_isIso (f ∣_ V)
-  exact Adjunction.isIso_comparisonMap_of_isEquivalence _ _ _ _
+  exact CategoryTheory.Adjunction.isIso_comparisonMap_of_isEquivalence _ _ _ _
 
 end IsoLocus
 
@@ -152,8 +152,8 @@ end IsoLocus
 
 section CompactificationData
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S]
-  {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S]
+  {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- **Invertibility of the comparison map on `X` does not depend on the compactification**
 (the independence part of the proof of [Stacks, Tag 0B6T], for invertibility): for any two
@@ -161,21 +161,21 @@ compactifications of `X` over `Y`, the restriction to `X` of the comparison map 
 invertible for the first exactly when it is for the second, for `L` and `K ⊗ L` bounded below.
 Both are compared with the dominating compactification. -/
 theorem isIso_map_comparisonMap_iff_of_compactification
-    (c₁ c₂ : CompactificationOf (Over.mk f.left))
+    (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (K L : quasiCoherentDerivedCategory Y.left) (hL : DerivedCategoryB.IsBoundedBelow L.obj)
     (hKL : DerivedCategoryB.IsBoundedBelow (K ⊗ L).obj) :
     IsIso ((quasiCoherentDerivedPullback' c₁.immersion).map
-        ((quasiCoherentDerivedAdjunction c₁.toBase
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction c₁.toBase
           (isQuasicoherent_homology_derivedPullback' c₁.toBase)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase)).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase))
           (twistedInverseImageAdjunction c₁.toBase
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase)) K L)) ↔
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase)) K L))) ↔
       IsIso ((quasiCoherentDerivedPullback' c₂.immersion).map
-        ((quasiCoherentDerivedAdjunction c₂.toBase
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction c₂.toBase
           (isQuasicoherent_homology_derivedPullback' c₂.toBase)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase)).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase))
           (twistedInverseImageAdjunction c₂.toBase
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase)) K L)) := by
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs c₂.toBase)) K L))) := by
   let Z := DominatingCompactification.compactification f c₁ c₂
   let p₁ : Z.space ⟶ c₁.space := DominatingCompactification.fst f c₁ c₂
   let p₂ : Z.space ⟶ c₂.space := DominatingCompactification.snd f c₁ c₂
@@ -197,12 +197,12 @@ end CompactificationData
 
 section RestrictOpen
 
-open CompactificationOf
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S]
-  {U X V Y : FTS S} (f : X ⟶ Y) (g : U ⟶ V) (jU : U ⟶ X) (i : V ⟶ Y)
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S]
+  {U X V Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (g : U ⟶ V) (jU : U ⟶ X) (i : V ⟶ Y)
   [IsOpenImmersion jU.left] [IsOpenImmersion i.left] (w : jU ≫ f = g ≫ i)
-  (c : CompactificationOf (Over.mk f.left))
+  (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 omit [IsOpenImmersion jU.left] in
 /-- **The comparison map on an open of `X` is that of the restricted compactification**: for open
@@ -215,21 +215,21 @@ theorem isIso_map_comparisonMap_restrictOpen_iff (K L : quasiCoherentDerivedCate
     (hKL : DerivedCategoryB.IsBoundedBelow (K ⊗ L).obj) :
     IsIso ((quasiCoherentDerivedPullback' jU.left).map
         ((quasiCoherentDerivedPullback' c.immersion).map
-          ((quasiCoherentDerivedAdjunction c.toBase
+          ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction c.toBase
             (isQuasicoherent_homology_derivedPullback' c.toBase)
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs c.toBase)).comparisonMap
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs c.toBase))
             (twistedInverseImageAdjunction c.toBase
-              (isQuasicoherent_homology_derivedPushforward_of_qcqs c.toBase)) K L))) ↔
+              (isQuasicoherent_homology_derivedPushforward_of_qcqs c.toBase)) K L)))) ↔
       IsIso ((quasiCoherentDerivedPullback' (restrictOpenImmersion f g jU i w c)).map
-        ((quasiCoherentDerivedAdjunction (pullback.snd c.toBase i.left)
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction (pullback.snd c.toBase i.left)
           (isQuasicoherent_homology_derivedPullback' (pullback.snd c.toBase i.left))
           (isQuasicoherent_homology_derivedPushforward_of_qcqs
-            (pullback.snd c.toBase i.left))).comparisonMap
+            (pullback.snd c.toBase i.left)))
           (twistedInverseImageAdjunction (pullback.snd c.toBase i.left)
             (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.snd c.toBase i.left)))
           ((quasiCoherentDerivedPullback' i.left).obj K)
-          ((quasiCoherentDerivedPullback' i.left).obj L))) := by
-  have : IsNoetherian Y.left := ⟨⟩
+          ((quasiCoherentDerivedPullback' i.left).obj L)))) := by
+  have : AlgebraicGeometry.IsNoetherian Y.left := ⟨⟩
   have hw : restrictOpenImmersion f g jU i w c ≫ pullback.fst c.toBase i.left =
       jU.left ≫ c.immersion := pullback.lift_fst _ _ _
   rw [← isIso_map_comparisonMap_baseChange_iff (pullback.fst c.toBase i.left)
@@ -253,22 +253,22 @@ theorem isIso_comparisonMap_comp_iso_iff {A B C : Scheme.{u}} [CompactSpace A]
     [QuasiSeparatedSpace A] [CompactSpace B] [QuasiSeparatedSpace B] [CompactSpace C]
     [QuasiSeparatedSpace C] (g : A ⟶ B) (e : B ⟶ C) [IsIso e]
     (K L : quasiCoherentDerivedCategory C) :
-    IsIso ((quasiCoherentDerivedAdjunction (g ≫ e)
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction (g ≫ e)
         (isQuasicoherent_homology_derivedPullback' (g ≫ e))
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ e))).comparisonMap
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ e)))
         (twistedInverseImageAdjunction (g ≫ e)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ e))) K L) ↔
-      IsIso ((quasiCoherentDerivedAdjunction g (isQuasicoherent_homology_derivedPullback' g)
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs (g ≫ e))) K L)) ↔
+      IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction g (isQuasicoherent_homology_derivedPullback' g)
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs g))
         (twistedInverseImageAdjunction g (isQuasicoherent_homology_derivedPushforward_of_qcqs g))
         ((quasiCoherentDerivedPullback' e).obj K)
         ((twistedInverseImage e
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs e)).obj L)) := by
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs e)).obj L))) := by
   have h := isIso_map_comparisonMap_comp_iff g e (𝟭 _) K L
   simp only [Functor.id_map] at h
-  rw [h, Adjunction.comparisonMap_comp]
+  rw [h, CategoryTheory.Adjunction.comparisonMap_comp]
   have := isEquivalence_quasiCoherentDerivedPushforward_of_isIso e
-  have := Adjunction.isIso_comparisonMap_of_isEquivalence
+  have := CategoryTheory.Adjunction.isIso_comparisonMap_of_isEquivalence
     (quasiCoherentDerivedAdjunction e (isQuasicoherent_homology_derivedPullback' e)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs e))
     (twistedInverseImageAdjunction e (isQuasicoherent_homology_derivedPushforward_of_qcqs e)) K L
@@ -277,48 +277,48 @@ theorem isIso_comparisonMap_comp_iso_iff {A B C : Scheme.{u}} [CompactSpace A]
 /-- **[Stacks, Tag 0A9U] over an affine target, in two variables**: for `q : A ⟶ B` perfect and
 proper with `B` affine and Noetherian, the comparison map `Lq^*K ⊗ a(L) ⟶ a(K ⊗ L)` is
 invertible, by `Stacks.Duality.isIso_comparisonMap_of_specTarget` along `B ≅ Spec Γ(B)`. -/
-theorem isIso_comparisonMap_of_isAffine {A B : Scheme.{u}} (q : A ⟶ B) [IsProper q] [Perfect q]
-    [IsNoetherian B] [IsAffine B] [CompactSpace A] [QuasiSeparatedSpace A]
+theorem isIso_comparisonMap_of_isAffine {A B : Scheme.{u}} (q : A ⟶ B) [IsProper q] [AlgebraicGeometry.Perfect q]
+    [AlgebraicGeometry.IsNoetherian B] [IsAffine B] [CompactSpace A] [QuasiSeparatedSpace A]
     (K L : quasiCoherentDerivedCategory B) :
-    IsIso ((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs q)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
       (twistedInverseImageAdjunction q (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
-        K L) := by
+        K L)) := by
   let e := B.isoSpec
   let q' := q ≫ e.hom
   have hq : q = q' ≫ e.inv := by simp [q']
   have h := isIso_map_comparisonMap_congr hq (𝟭 _) K L
   simp only [Functor.id_map] at h
   rw [h, isIso_comparisonMap_comp_iso_iff q' e.inv]
-  have : IsNoetherian A := isNoetherian_of_isProper q
-  have : IsNoetherian (Spec Γ(B, ⊤)) := isNoetherian_of_isOpenImmersion e.inv
-  have : Perfect e.hom := perfect_of_flat_of_locallyOfFinitePresentation _
-  have : Perfect q' := perfect_comp q e.hom
+  have : AlgebraicGeometry.IsNoetherian A := isNoetherian_of_isProper q
+  have : AlgebraicGeometry.IsNoetherian (Spec Γ(B, ⊤)) := isNoetherian_of_isOpenImmersion e.inv
+  have : AlgebraicGeometry.Perfect e.hom := AlgebraicGeometry.perfect_of_flat_of_locallyOfFinitePresentation _
+  have : AlgebraicGeometry.Perfect q' := AlgebraicGeometry.perfect_comp q e.hom
   exact isIso_comparisonMap_of_specTarget q' _ _
 
 /-- **[Stacks, Tag 0A9U] over an affine target**: for `q : A ⟶ B` perfect and proper with `B`
 affine and Noetherian, the comparison map `Lq^*K ⊗ a(𝒪_B) ⟶ a(K ⊗ 𝒪_B)` is invertible, by
 `Stacks.Duality.isIso_comparisonMap_structureSheaf_of_specTarget` along `B ≅ Spec Γ(B)`. -/
 theorem isIso_comparisonMap_structureSheaf_of_isAffine {A B : Scheme.{u}} (q : A ⟶ B)
-    [IsProper q] [Perfect q] [IsNoetherian B] [IsAffine B] [CompactSpace A]
+    [IsProper q] [AlgebraicGeometry.Perfect q] [AlgebraicGeometry.IsNoetherian B] [IsAffine B] [CompactSpace A]
     [QuasiSeparatedSpace A] (K : quasiCoherentDerivedCategory B) :
-    IsIso ((quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs q)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction q (isQuasicoherent_homology_derivedPullback' q)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
       (twistedInverseImageAdjunction q (isQuasicoherent_homology_derivedPushforward_of_qcqs q))
-        K (DerivedPushforward.derivedStructureSheaf B)) := by
+        K (DerivedPushforward.derivedStructureSheaf B))) := by
   let e := B.isoSpec
   let q' := q ≫ e.hom
   have hq : q = q' ≫ e.inv := by simp [q']
   have h := isIso_map_comparisonMap_congr hq (𝟭 _) K (DerivedPushforward.derivedStructureSheaf B)
   simp only [Functor.id_map] at h
   rw [h, isIso_comparisonMap_comp_iso_iff q' e.inv]
-  refine (Adjunction.isIso_map_comparisonMap_iff_of_iso_right _ _ (𝟭 _) _
+  refine (CategoryTheory.Adjunction.isIso_map_comparisonMap_iff_of_iso_right _ _ (𝟭 _) _
       ((twistedInverseImageIsoRestrictOfIsIso e.inv).app _ ≪≫
         ChartCompactification.restrictDerivedStructureSheafIso e.inv)).2 ?_
-  have : IsNoetherian A := isNoetherian_of_isProper q
-  have : IsNoetherian (Spec Γ(B, ⊤)) := isNoetherian_of_isOpenImmersion e.inv
-  have : Perfect e.hom := perfect_of_flat_of_locallyOfFinitePresentation _
-  have : Perfect q' := perfect_comp q e.hom
+  have : AlgebraicGeometry.IsNoetherian A := isNoetherian_of_isProper q
+  have : AlgebraicGeometry.IsNoetherian (Spec Γ(B, ⊤)) := isNoetherian_of_isOpenImmersion e.inv
+  have : AlgebraicGeometry.Perfect e.hom := AlgebraicGeometry.perfect_of_flat_of_locallyOfFinitePresentation _
+  have : AlgebraicGeometry.Perfect q' := AlgebraicGeometry.perfect_comp q e.hom
   exact isIso_comparisonMap_structureSheaf_of_specTarget q' _
 
 end AffineTarget
@@ -327,12 +327,12 @@ end AffineTarget
 
 section Chart
 
-open CompactificationOf ChartCompactification _root_.Stacks.Duality.ProjectiveSpace
-  _root_.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
+open _root_.Stacks.AlgebraicGeometry.CompactificationOf ChartCompactification _root_.Stacks.Duality.ProjectiveSpace
+  _root_.Stacks.AlgebraicGeometry.ProjectiveSpace Stacks.AlgebraicGeometry.ProjPolyChart
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- The projection `Pⁿ_V ⟶ V` of a chart compactification is smooth. -/
 private theorem ChartCompactification.smooth_π {U : X.left.Opens} {V : Y.left.Opens}
@@ -343,20 +343,20 @@ private theorem ChartCompactification.smooth_π {U : X.left.Opens} {V : Y.left.O
   exact smooth_comp (projToSpecCoeff Γ(Y.left, V) p.variableCount) hV.isoSpec.inv
 
 /-- For `f` perfect, the closed immersion `U ⟶ 𝔸ⁿ_V` of a chart compactification is perfect. -/
-private theorem ChartCompactification.perfect_ι [Perfect f.left] {U : X.left.Opens}
+private theorem ChartCompactification.perfect_ι [AlgebraicGeometry.Perfect f.left] {U : X.left.Opens}
     (hU : IsAffineOpen U) {V : Y.left.Opens} (hV : IsAffineOpen V) (hUV : U ≤ f.left ⁻¹ᵁ V)
     (p : Dualizing.PolynomialPresentation (f.left.appLE V U hUV).hom) :
-    Perfect (ι f hU hUV p) := by
+    AlgebraicGeometry.Perfect (ι f hU hUV p) := by
   have := smooth_π f hV hUV p
-  let iU := FTS.ofAffineOpenι X U hU
-  let iV := FTS.ofAffineOpenι Y V hV
-  have : Perfect iU.left := perfect_of_flat_of_locallyOfFinitePresentation _
-  have : Perfect (iU.left ≫ f.left) := perfect_comp iU.left f.left
+  let iU := AlgebraicGeometry.FTS.ofAffineOpenι X U hU
+  let iV := AlgebraicGeometry.FTS.ofAffineOpenι Y V hV
+  have : AlgebraicGeometry.Perfect iU.left := AlgebraicGeometry.perfect_of_flat_of_locallyOfFinitePresentation _
+  have : AlgebraicGeometry.Perfect (iU.left ≫ f.left) := AlgebraicGeometry.perfect_comp iU.left f.left
   have : Smooth (π f hV hUV p ≫ iV.left) :=
     MorphismProperty.comp_mem @Smooth _ _ inferInstance inferInstance
   have : Smooth (chartι Γ(Y.left, V) p.variableCount ≫ π f hV hUV p ≫ iV.left) :=
     MorphismProperty.comp_mem @Smooth _ _ inferInstance inferInstance
-  refine perfect_of_comp_eq_of_smooth (ι f hU hUV p)
+  refine AlgebraicGeometry.perfect_of_comp_eq_of_smooth (ι f hU hUV p)
     (chartι Γ(Y.left, V) p.variableCount ≫ π f hV hUV p ≫ iV.left) (p := iU.left ≫ f.left) ?_
   have h' : (ι f hU hUV p ≫ chartι Γ(Y.left, V) p.variableCount ≫ π f hV hUV p) ≫ iV.left =
       iU.left ≫ f.left := by
@@ -370,29 +370,29 @@ of `Γ(Y, V) ⟶ Γ(X, U)`, and `K` bounded below, the restriction to `U` of the
 `Lf̄^*K ⊗ ā(𝒪_Y) ⟶ ā(K)` is invertible: restrict `j` to the chart, pass to the compactification
 of `U` by its closure in `Pⁿ_V`, and assemble from `Pⁿ_V ⟶ V` and the closed immersion
 `U ⟶ 𝔸ⁿ_V`, both perfect, where [Stacks, Tag 0A9U] applies. -/
-theorem isIso_map_comparisonMap_of_chart [Perfect f.left]
-    (j : CompactificationOf (Over.mk f.left)) {U : X.left.Opens} (hU : IsAffineOpen U)
+theorem isIso_map_comparisonMap_of_chart [AlgebraicGeometry.Perfect f.left]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) {U : X.left.Opens} (hU : IsAffineOpen U)
     {V : Y.left.Opens} (hV : IsAffineOpen V) (hUV : U ≤ f.left ⁻¹ᵁ V)
     (p : Dualizing.PolynomialPresentation (f.left.appLE V U hUV).hom)
     (K : quasiCoherentDerivedCategory Y.left) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso ((quasiCoherentDerivedPullback' U.ι).map
       ((quasiCoherentDerivedPullback' j.immersion).map
-        ((quasiCoherentDerivedAdjunction j.toBase
+        ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction j.toBase
           (isQuasicoherent_homology_derivedPullback' j.toBase)
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)).comparisonMap
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase))
           (twistedInverseImageAdjunction j.toBase
-            (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase))
+            (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)))
           K (DerivedPushforward.derivedStructureSheaf Y.left)))) := by
   have : IsAffine V.toScheme := hV
   have : IsAffine U.toScheme := hU
-  have : IsNoetherian Y.left := ⟨⟩
-  have : IsNoetherian V.toScheme := isNoetherian_of_isOpenImmersion V.ι
-  have : IsNoetherian (FTS.ofAffineOpen Y V hV).left :=
-    inferInstanceAs (IsNoetherian V.toScheme)
-  have : IsAffine (FTS.ofAffineOpen Y V hV).left := inferInstanceAs (IsAffine V.toScheme)
-  let g := FTS.homOfAffineOpens f hU hV hUV
-  let w := FTS.ofAffineOpenι_comp f hU hV hUV
-  let iV := FTS.ofAffineOpenι Y V hV
+  have : AlgebraicGeometry.IsNoetherian Y.left := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := isNoetherian_of_isOpenImmersion V.ι
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.FTS.ofAffineOpen Y V hV).left :=
+    inferInstanceAs (AlgebraicGeometry.IsNoetherian V.toScheme)
+  have : IsAffine (AlgebraicGeometry.FTS.ofAffineOpen Y V hV).left := inferInstanceAs (IsAffine V.toScheme)
+  let g := AlgebraicGeometry.FTS.homOfAffineOpens f hU hV hUV
+  let w := AlgebraicGeometry.FTS.ofAffineOpenι_comp f hU hV hUV
+  let iV := AlgebraicGeometry.FTS.ofAffineOpenι Y V hV
   let c₁ := j.restrictOpenPullback f g _ _ w
   let c₀ := compactification f hU hV hUV p
   let R := Γ(Y.left, V)
@@ -400,7 +400,7 @@ theorem isIso_map_comparisonMap_of_chart [Perfect f.left]
   have hO := Stacks.Duality.KoszulRegular.isBoundedBelow_singleFunctor_obj
     (SheafOfModules.unit Y.left.ringCatSheaf)
   let K' := (quasiCoherentDerivedPullback' iV.left).obj K
-  let O' := DerivedPushforward.derivedStructureSheaf (FTS.ofAffineOpen Y V hV).left
+  let O' := DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.FTS.ofAffineOpen Y V hV).left
   have hK' : DerivedCategoryB.IsBoundedBelow K'.obj :=
     isBoundedBelow_quasiCoherentDerivedPullback_obj iV.left K hK
   have hO' : DerivedCategoryB.IsBoundedBelow O'.obj :=
@@ -409,16 +409,16 @@ theorem isIso_map_comparisonMap_of_chart [Perfect f.left]
   let eO : (quasiCoherentDerivedPullback' iV.left).obj
       (DerivedPushforward.derivedStructureSheaf Y.left) ≅ O' :=
     ObjectProperty.isoMk _ (derivedPullbackStructureSheafIso iV.left)
-  refine (isIso_map_comparisonMap_restrictOpen_iff f g (FTS.ofAffineOpenι X U hU) iV w j K _ hO
+  refine (isIso_map_comparisonMap_restrictOpen_iff f g (AlgebraicGeometry.FTS.ofAffineOpenι X U hU) iV w j K _ hO
     (isBoundedBelow_tensor_derivedStructureSheaf K hK)).2 ?_
-  refine (Adjunction.isIso_map_comparisonMap_iff_of_iso_right _ _ _ _ eO).2 ?_
+  refine (CategoryTheory.Adjunction.isIso_map_comparisonMap_iff_of_iso_right _ _ _ _ eO).2 ?_
   refine (isIso_map_comparisonMap_iff_of_compactification g c₁ c₀ K' O' hO' hKO').2 ?_
-  have : IsNoetherian (AlgebraicGeometry.Proj (polyGrading R n)) :=
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Proj (polyGrading R n)) :=
     isNoetherian_of_isProper (π f hV hUV p)
   have := smooth_π f hV hUV p
-  have : Perfect (π f hV hUV p) := perfect_of_flat_of_locallyOfFinitePresentation _
+  have : AlgebraicGeometry.Perfect (π f hV hUV p) := AlgebraicGeometry.perfect_of_flat_of_locallyOfFinitePresentation _
   have := perfect_ι f hU hV hUV p
-  have : IsNoetherian (chartOpen R n).toScheme := isNoetherian_of_isOpenImmersion (chartι R n)
+  have : AlgebraicGeometry.IsNoetherian (chartOpen R n).toScheme := isNoetherian_of_isOpenImmersion (chartι R n)
   exact isIso_map_comparisonMap_of_closedInOpen (π f hV hUV p) (chartι R n) (ι f hU hUV p)
     K' O' hO' hKO' (isIso_comparisonMap_structureSheaf_of_isAffine _ K')
     (isIso_comparisonMap_of_isAffine (ι f hU hUV p))
@@ -429,15 +429,15 @@ a perfect morphism `f` of `FTS S`, `S` Noetherian, any compactification `j` and 
 below, `Lj^*` of the comparison map `Lf̄^*K ⊗ ā(𝒪_Y) ⟶ ā(K)` is invertible. Invertibility is
 local, and `X` is covered by affine charts, where `Stacks.Duality.isIso_map_comparisonMap_of_chart`
 applies. -/
-theorem isIso_map_comparisonMap_of_perfect [Perfect f.left]
-    (j : CompactificationOf (Over.mk f.left)) (K : quasiCoherentDerivedCategory Y.left)
+theorem isIso_map_comparisonMap_of_perfect [AlgebraicGeometry.Perfect f.left]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (K : quasiCoherentDerivedCategory Y.left)
     (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     IsIso ((quasiCoherentDerivedPullback' j.immersion).map
-      ((quasiCoherentDerivedAdjunction j.toBase
+      ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction j.toBase
         (isQuasicoherent_homology_derivedPullback' j.toBase)
-        (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)).comparisonMap
+        (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase))
         (twistedInverseImageAdjunction j.toBase
-          (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase))
+          (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)))
         K (DerivedPushforward.derivedStructureSheaf Y.left))) := by
   choose U hU V hV hUV hxU _ p using fun x : X.left => exists_chart_presentation f x ⊤ trivial
   exact isIso_of_forall_isIso_quasiCoherentDerivedPullback U

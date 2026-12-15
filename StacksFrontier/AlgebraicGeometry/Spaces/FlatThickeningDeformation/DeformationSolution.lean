@@ -27,15 +27,17 @@ Let `Y ⊂ Y'` be a first order thickening of algebraic spaces over `S`, `f : X 
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation.Deformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   {X : AlgebraicSpaces B S hS} {f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)}
   (D : Deformation f)
@@ -113,3 +115,4 @@ def solution (hZ : IsFirstOrderThickening B S hS Y' Z.val) :
 end AlgebraicGeometry.Space.FlatThickeningDeformation.Deformation
 
 end
+end Stacks

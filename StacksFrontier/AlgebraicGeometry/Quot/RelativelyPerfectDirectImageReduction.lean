@@ -21,6 +21,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SmallerBaseRelativeDirectI
 Test file.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -32,11 +33,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -57,7 +59,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section EtaleLocal
 
@@ -77,7 +79,7 @@ again proper, flat and finitely presented, and the pullback of `E` is `W`-perfec
 `AlgebraicGeometry.Space.isPerfectRelativeToCanonical_pull_of_isPullback`), the projection
 `X ×_Y W ⟶ X` being representable. -/
 theorem isPerfect_spaceDerivedPushforward_of_affineCharts
-    (H : ∀ (W : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+    (H : ∀ (W : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
       ∀ {X' : AlgebraicSpaces B S hS}
         (f' : X' ⟶ (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS)),
         IsProper B S hS f'.hom → ∀ (hflat : IsFlat B S hS f'.hom)
@@ -130,28 +132,28 @@ variable {B}
 
 /-- The stages `Spec Λ_t` of the system of the finitely generated subrings of a ring are
 Noetherian algebraic spaces over the final scheme, `Λ_t` being of finite type over `ℤ`. -/
-theorem isNoetherian_yoneda_adjoinSiteDiagram (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u)
-    [CommRing A] (hA : B.Contains (Spec (.of A))) (t : (Finset A)ᵒᵖ) :
-    IsNoetherian B (⊤_ Scheme.{u}) hZ hZ (yoneda.obj ((adjoinSiteDiagram B hZ A hA).obj t)) :=
+theorem isNoetherian_yoneda_adjoinSiteDiagram (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (A : Type u)
+    [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (t : (Finset A)ᵒᵖ) :
+    IsNoetherian B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (yoneda.obj ((adjoinSiteDiagram B hZ A hA).obj t)) :=
   have : IsNoetherianRing (adjoinRing A t.unop) := Algebra.FiniteType.isNoetherianRing ℤ _
   ⟨isQuasiCompactSpace_yoneda_of_isAffine B _ hZ _
-      (inferInstanceAs (IsAffine (Spec (.of (adjoinRing A t.unop))))),
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (adjoinRing A t.unop))))),
     isAbsolutelyQuasiSeparated_yoneda_obj B _ hZ hZ _
-      (inferInstanceAs (QuasiSeparatedSpace (Spec (.of (adjoinRing A t.unop))))),
+      (inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of (adjoinRing A t.unop))))),
     hasEtaleLocalProperty_of_representable B _ hZ _
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) ((adjoinSiteDiagram B hZ A hA).obj t)
-      (Iso.refl _) (inferInstanceAs (IsLocallyNoetherian (Spec (.of (adjoinRing A t.unop)))))⟩
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) ((adjoinSiteDiagram B hZ A hA).obj t)
+      (Iso.refl _) (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (adjoinRing A t.unop)))))⟩
 
 /-- The spectrum of the global sections of an affine object of the site lies in the site. -/
-theorem contains_spec_globalSections_of_isAffine {T : Scheme.{u}} {hT : B.Contains T}
-    (W : BigFppfOver B T hT) [IsAffine ((BigFppfOver.toScheme B T hT).obj W)] :
-    B.Contains (Spec (.of Γ((BigFppfOver.toScheme B T hT).obj W, ⊤))) :=
+theorem contains_spec_globalSections_of_isAffine {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
+    (W : BigFppfOver B T hT) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B T hT).obj W)] :
+    B.Contains (AlgebraicGeometry.Spec (.of Γ((BigFppfOver.toScheme B T hT).obj W, ⊤))) :=
   (Scheme.size_congr ((BigFppfOver.toScheme B T hT).obj W).isoSpec).symm.trans_lt W.left.property
 
 /-- An affine object `W` of the big fppf site of the final scheme is the spectrum of its global
 sections, as an object of that site. -/
-def isoOverMkToTerminalSite (hZ : B.Contains (⊤_ Scheme.{u})) (W : BigFppfOver B _ hZ)
-    [IsAffine ((BigFppfOver.toScheme B _ hZ).obj W)] :
+def isoOverMkToTerminalSite (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (W : BigFppfOver B _ hZ)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj W)] :
     W ≅ Over.mk (toTerminalSite B hZ (contains_spec_globalSections_of_isAffine W)) :=
   Over.isoMk (ObjectProperty.isoMk _ ((BigFppfOver.toScheme B _ hZ).obj W).isoSpec)
     (B.inclusion.map_injective (terminal.hom_ext _ _))
@@ -166,8 +168,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 variable {B}
 
 /-- The underlying schemes of the cone of the `Spec Λ_s` with vertex `Spec A` form a limit. -/
-def isLimitToSchemeAdjoinSiteCone (hZ : B.Contains (⊤_ Scheme.{u})) (A : Type u) [CommRing A]
-    (hA : B.Contains (Spec (.of A))) :
+def isLimitToSchemeAdjoinSiteCone (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (A : Type u) [CommRing A]
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) :
     IsLimit ((BigFppfOver.toScheme B _ hZ).mapCone (adjoinSiteCone B hZ A hA)) :=
   AdjoinFinset.isLimitSpecCone (ULift.{u} ℤ) A
 
@@ -205,13 +207,13 @@ schemes, whose stages are Noetherian and whose base changes are proper.
   the limit is proper and `f₀` is locally of finite type, its base change to some stage is
   proper. -/
 theorem isPerfect_spaceDerivedPushforward_of_isAffine_terminal
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
       ∃ (i : I) (hi : D.initial ≤ i), IsProper B S hS (D.mapAt i hi))
     (H : ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-        (D : RelativeDescentSituation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal I),
+        (D : RelativeDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal I),
         D.IsSchemeLimit →
         (∀ i : D.LaterIndex,
           IsNoetherian B _ B.contains_terminal B.contains_terminal (D.stageTarget i).obj) →
@@ -220,8 +222,8 @@ theorem isPerfect_spaceDerivedPushforward_of_isAffine_terminal
           (smallEtaleRingedSite B _ B.contains_terminal D.limitTarget.obj
             D.limitTarget.property).IsPerfect
             ((derivedModulePushforward B _ B.contains_terminal D.limitStructure).obj E'))
-    (W : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)
-    (hW : IsAffine ((BigFppfOver.toScheme B _ B.contains_terminal).obj W))
+    (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ B.contains_terminal).obj W))
     {X : AlgebraicSpaces B _ B.contains_terminal}
     (f : X ⟶ (⟨yoneda.obj W, isAlgebraicSpace_yoneda B _ B.contains_terminal W⟩ :
       AlgebraicSpaces B _ B.contains_terminal))
@@ -236,7 +238,7 @@ theorem isPerfect_spaceDerivedPushforward_of_isAffine_terminal
   classical
   let hZ := B.contains_terminal
   let A : Type u := Γ((BigFppfOver.toScheme B _ hZ).obj W, ⊤)
-  have hA : B.Contains (Spec (.of A)) := contains_spec_globalSections_of_isAffine W
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of A)) := contains_spec_globalSections_of_isAffine W
   let e : W ≅ Over.mk (toTerminalSite B hZ hA) := isoOverMkToTerminalSite hZ W
   let p : X.obj ⟶ yoneda.obj (Over.mk (toTerminalSite B hZ hA)) := f.hom ≫ yoneda.map e.hom
   have hp : IsProper B _ hZ p ∧ IsFlat B _ hZ p ∧ IsFinitePresentation B _ hZ p :=
@@ -256,8 +258,8 @@ theorem isPerfect_spaceDerivedPushforward_of_isAffine_terminal
     isLimitMapConeExtendOfIsIso (BigFppfOver.toScheme B _ hZ) (adjoinSiteCone B hZ A hA) e
       (isLimitToSchemeAdjoinSiteCone hZ A hA)
   have hT :
-      ∀ t, IsAffine ((BigFppfOver.toScheme B _ hZ).obj ((adjoinSiteDiagram B hZ A hA).obj t)) :=
-    fun t => inferInstanceAs (IsAffine (Spec (.of (adjoinRing A t.unop))))
+      ∀ t, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj ((adjoinSiteDiagram B hZ A hA).obj t)) :=
+    fun t => inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (adjoinRing A t.unop))))
   have hpb : IsPullback f.hom π (yoneda.map (d.π.app (op s))) f₁ := by
     have := isPullback_comp_iso_left (yoneda.mapIso e) hπ.flip
     have e₂ : yoneda.map (d.π.app (op s)) =
@@ -283,12 +285,12 @@ subrings (`AlgebraicGeometry.Space.isPerfect_spaceDerivedPushforward_of_isAffine
 * `h08K1`: Stacks 08K1, not yet proved here
   `MorphismDescentSituation.exists_isProper_mapAt_of_siteContainsBaseChangeLimits`. -/
 theorem perfectnessReducesToNoetherianDescent_terminal
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
       ∃ (i : I) (hi : D.initial ≤ i), IsProper B S hS (D.mapAt i hi)) :
-    PerfectnessReducesToNoetherianDescent B (⊤_ Scheme.{u}) B.contains_terminal := by
+    PerfectnessReducesToNoetherianDescent B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal := by
   intro X Y f hproper hflat hfp E hE H
   refine RingedSite.isPerfect_of_iso _ ?_
     ((derivedModulePushforwardIsoSpaceDerivedPushforward B _ _ f).app E).symm
@@ -305,7 +307,7 @@ section ChangeOfBase
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {W T : Scheme.{u}} {hW : B.Contains W} {hT : B.Contains T} (h : B.obj hW ⟶ B.obj hT)
+variable {W T : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hT : B.Contains T} (h : B.obj hW ⟶ B.obj hT)
 
 /-- **Relative perfectness over the smaller base** (internal, pending; Stacks 0DKN read through
 Stacks 04SG), as a proposition: for flat, locally finitely presented morphisms `f : Z₁ ⟶ Z₂` over
@@ -320,10 +322,10 @@ and then the canonical derived tensor products on the slices (Stacks 06YU) and T
 along that equivalence of ringed sites. -/
 def SmallerBaseRelativelyPerfectComparison : Prop :=
   ∀ {Z₁ Z₂ : AlgebraicSpaces B W hW} {Y₁ Y₂ : AlgebraicSpaces B T hT}
-    (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-    (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+    (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+    (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
     {f : Z₁ ⟶ Z₂} {g : Y₁ ⟶ Y₂},
-    ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom →
+    ε₁.hom ≫ g.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom →
     ∀ (hgfl : IsFlat B T hT g.hom) (hglfp : IsLocallyOfFinitePresentation B T hT g.hom)
       (hffl : IsFlat B W hW f.hom) (hflfp : IsLocallyOfFinitePresentation B W hW f.hom)
       (K : DerivedCategory (Modules.{u, u} B T hT Y₁.obj Y₁.property)),
@@ -349,7 +351,7 @@ theorem perfectnessReducesToNoetherianDescent_of_terminal
     (hpush : SmallerBaseDerivedPushforwardComparison B (toTerminalSite B B.contains_terminal hS))
     (hperf : SmallerBasePerfectComparison B (toTerminalSite B B.contains_terminal hS))
     (hrel : SmallerBaseRelativelyPerfectComparison B (toTerminalSite B B.contains_terminal hS))
-    (htop : PerfectnessReducesToNoetherianDescent B (⊤_ Scheme.{u}) B.contains_terminal) :
+    (htop : PerfectnessReducesToNoetherianDescent B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal) :
     PerfectnessReducesToNoetherianDescent B S hS := by
   intro X Y f hproper hflat hfp E hE H
   have hproper' := (isProper_relocalizeSpaceMap_iff
@@ -359,16 +361,16 @@ theorem perfectnessReducesToNoetherianDescent_of_terminal
   have hfp' := (isFinitePresentation_relocalizeSpaceMap_iff
     (h := toTerminalSite B B.contains_terminal hS) f).2 hfp
   have := isClosedUnderIsomorphisms_isPerfectRelativeToCanonical B S hS f hflat hfp.1
-  have hfg : (Iso.refl ((OverShriek.relocalizePresheafFunctor
+  have hfg : (Iso.refl ((CategoryTheory.OverShriek.relocalizePresheafFunctor
         (toTerminalSite B B.contains_terminal hS)).obj X.obj)).hom ≫
       (relocalizeSpaceMap (toTerminalSite B B.contains_terminal hS) f).hom =
-        (OverShriek.relocalizePresheafFunctor (toTerminalSite B B.contains_terminal hS)).map f.hom ≫
-          (Iso.refl ((OverShriek.relocalizePresheafFunctor
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor (toTerminalSite B B.contains_terminal hS)).map f.hom ≫
+          (Iso.refl ((CategoryTheory.OverShriek.relocalizePresheafFunctor
             (toTerminalSite B B.contains_terminal hS)).obj Y.obj)).hom :=
     (Category.id_comp _).trans (Category.comp_id _).symm
   have t2 : IsPerfectRelativeToCanonical B S hS f hflat hfp.1
       ((smallerBaseDerivedEquivalence B (toTerminalSite B B.contains_terminal hS)
-        (Iso.refl ((OverShriek.relocalizePresheafFunctor
+        (Iso.refl ((CategoryTheory.OverShriek.relocalizePresheafFunctor
           (toTerminalSite B B.contains_terminal hS)).obj X.obj))).functor.obj
         ((relocalizeSpaceDerivedEquivalence B (toTerminalSite B B.contains_terminal hS)
           X).inverse.obj E)) :=
@@ -403,7 +405,7 @@ the case of the final scheme
   reflects perfectness (`AlgebraicGeometry.Space.SmallerBasePerfectComparison`) and relative
   perfectness (`AlgebraicGeometry.Space.SmallerBaseRelativelyPerfectComparison`). -/
 theorem perfectnessReducesToNoetherianDescent_of_changeOfBase
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -431,10 +433,10 @@ commutes with arbitrary base change.
 * `hpush`, `hperf`, `hrel`: internal, pending (the change of base `S ⟶ Spec ℤ`, see
   `AlgebraicGeometry.Space.perfectnessReducesToNoetherianDescent_of_changeOfBase`). -/
 theorem isPerfect_and_isIso_baseChange_of_isPerfectRelativeTo_of_changeOfBase
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -460,10 +462,10 @@ stages proved (`AlgebraicGeometry.Space.perfectnessReducesToNoetherianDescent_of
 Pending: `h0A1K`, `h08IS`, `h0DKW`, `h08K1` (not yet proved here) and `hpush`, `hperf`, `hrel`
 (internal). -/
 theorem relativelyPerfectPushforwardBaseChange_of_changeOfBase
-    (h0A1K : ∀ {T : Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
-    (h08IS : ∀ {T : Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
-    (h0DKW : ∀ {T : Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
-    (h08K1 : ∀ {S : Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (h0A1K : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), FlatDerivedBaseChange B T hT)
+    (h08IS : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), ProperSupportPerfectDirectImage B T hT)
+    (h0DKW : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T), RelativelyPerfectColimitHolds B T hT)
+    (h08K1 : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : MorphismDescentSituation B S hS hZ I),
       SiteContainsBaseChangeLimits B S hS D.base → IsProper B S hS D.mapLimit →
       IsLocallyOfFiniteType B S hS D.map₀ →
@@ -480,3 +482,4 @@ end Discharged
 end AlgebraicGeometry.Space
 
 end
+end Stacks

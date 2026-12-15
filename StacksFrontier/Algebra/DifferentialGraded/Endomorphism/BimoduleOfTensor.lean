@@ -44,6 +44,7 @@ two actions commute up to the Koszul sign, so `N` becomes a differential graded 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CochainComplex.HomComplex
 open scoped TensorProduct
 
@@ -255,3 +256,4 @@ noncomputable abbrev ofTensorModule (N : DifferentialGradedModule (tensorAlgebra
         (congrArg (fun f : M.M →ₗ[R] M.M => f x) (leftActionTotal_apply A B M K n a).symm)
 
 end DifferentialGraded.Bimodule
+end Stacks

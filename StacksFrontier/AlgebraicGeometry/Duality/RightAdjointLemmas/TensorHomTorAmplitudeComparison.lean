@@ -104,7 +104,7 @@ comparison exhausts the 200 000-heartbeat budget in `whnf`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedTensor.RingedSite
 
 attribute [local instance 2000] HasDerivedCategory.standard
@@ -115,41 +115,41 @@ namespace AlgebraicGeometry.RingedSite
 
 section InterchangeUnit
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms Stacks.AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- **The interchange morphism of [Stacks, Tag 0BYR] out of `O[0]`, followed by evaluation at the
 unit section, is `A` tensored with evaluation at the unit section.** Both sides send the pure
 tensor of a section `a` of `A` and a section `φ` of `SheafHom(O[0], I)` to `a ⊗ φ(1)`. -/
-theorem tensorHomInterchange_comp_structureSheafHomEvaluation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorHomInterchange_comp_structureSheafHomEvaluation
     (A I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    tensorHomInterchange X A I (structureSheafComplex X) ≫
-        structureSheafHomEvaluation X (tensorTotal X A I) =
-      tensorTotalMap X (𝟙 A) (structureSheafHomEvaluation X I) := by
-  refine tensorTotal_hom_ext X fun U t r a φ => ?_
-  rw [HomologicalComplex.comp_f, comp_val_app_apply', structureSheafHomEvaluation_apply,
-    tensorHomInterchange_applyHomSection X A I (structureSheafComplex X) U t r 0 r (t + r)
-      (zero_add r) (by omega) a φ, tensorTotalMap_tensorTotalSection,
-    ← structureSheafHomEvaluation_apply]
+    Stacks.AlgebraicGeometry.RingedSite.tensorHomInterchange X A I (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) ≫
+        Stacks.AlgebraicGeometry.RingedSite.structureSheafHomEvaluation X (Stacks.AlgebraicGeometry.RingedSite.tensorTotal X A I) =
+      Stacks.AlgebraicGeometry.RingedSite.tensorTotalMap X (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomEvaluation X I) := by
+  refine Stacks.AlgebraicGeometry.RingedSite.tensorTotal_hom_ext X fun U t r a φ => ?_
+  rw [HomologicalComplex.comp_f, Stacks.AlgebraicGeometry.RingedSite.comp_val_app_apply', Stacks.AlgebraicGeometry.RingedSite.structureSheafHomEvaluation_apply,
+    Stacks.AlgebraicGeometry.RingedSite.tensorHomInterchange_applyHomSection X A I (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) U t r 0 r (t + r)
+      (zero_add r) (by omega) a φ, Stacks.AlgebraicGeometry.RingedSite.tensorTotalMap_tensorTotalSection,
+    ← Stacks.AlgebraicGeometry.RingedSite.structureSheafHomEvaluation_apply]
   rfl
 
 /-- **The model map of [Stacks, Tag 0BYR] followed by evaluation along a unit.** For a morphism of
 complexes `cu : O[0] ⟶ E`, the complex-level morphism `Tot(A ⊗ SheafHom(E, I)) ⟶ SheafHom(E, J)`
 followed by restriction along `cu` and evaluation at the unit section is `A` tensored with the
 same evaluation on `SheafHom(E, I)`, followed by `q`. -/
-theorem derivedTensorHomMapOfModels_comp_homMap_comp_structureSheafHomEvaluation
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedTensorHomMapOfModels_comp_homMap_comp_structureSheafHomEvaluation
     {A I E J : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
-    (cu : structureSheafComplex X ⟶ E) (q : tensorTotal X A I ⟶ J) :
-    derivedTensorHomMapOfModels X (N := E) q ≫ homMap X cu (𝟙 J) ≫
-        structureSheafHomEvaluation X J =
-      tensorTotalMap X (𝟙 A) (homMap X cu (𝟙 I) ≫ structureSheafHomEvaluation X I) ≫ q := by
-  rw [← Category.assoc, derivedTensorHomMapOfModels_naturality_source X cu q, Category.assoc,
-    derivedTensorHomMapOfModels, Category.assoc, structureSheafHomEvaluation_naturality,
-    ← Category.assoc (tensorHomInterchange X A I (structureSheafComplex X)),
-    tensorHomInterchange_comp_structureSheafHomEvaluation, ← Category.assoc,
-    tensorTotalMap_comp, Category.comp_id]
+    (cu : Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X ⟶ E) (q : Stacks.AlgebraicGeometry.RingedSite.tensorTotal X A I ⟶ J) :
+    Stacks.AlgebraicGeometry.RingedSite.derivedTensorHomMapOfModels X (N := E) q ≫ Stacks.AlgebraicGeometry.RingedSite.homMap X cu (𝟙 J) ≫
+        Stacks.AlgebraicGeometry.RingedSite.structureSheafHomEvaluation X J =
+      Stacks.AlgebraicGeometry.RingedSite.tensorTotalMap X (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.homMap X cu (𝟙 I) ≫ Stacks.AlgebraicGeometry.RingedSite.structureSheafHomEvaluation X I) ≫ q := by
+  rw [← Category.assoc, Stacks.AlgebraicGeometry.RingedSite.derivedTensorHomMapOfModels_naturality_source X cu q, Category.assoc,
+    Stacks.AlgebraicGeometry.RingedSite.derivedTensorHomMapOfModels, Category.assoc, Stacks.AlgebraicGeometry.RingedSite.structureSheafHomEvaluation_naturality,
+    ← Category.assoc (Stacks.AlgebraicGeometry.RingedSite.tensorHomInterchange X A I (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)),
+    Stacks.AlgebraicGeometry.RingedSite.tensorHomInterchange_comp_structureSheafHomEvaluation, ← Category.assoc,
+    Stacks.AlgebraicGeometry.RingedSite.tensorTotalMap_comp, Category.comp_id]
 
 end InterchangeUnit
 
@@ -157,7 +157,7 @@ end AlgebraicGeometry.RingedSite
 
 /-- A rearrangement of composites in a bare category, used to assemble the complex-level
 identity `pushedMap_comp_modelTrace` without rewriting under mixed spellings. -/
-private theorem chain₇ {C : Type*} [Category C]
+private theorem _root_.Stacks.chain₇ {C : Type*} [Category C]
     {P₀ P₁ P₂ P₂' P₃ P₃' P₄ P₄' P₅ P₆ J : C}
     {pm : P₀ ⟶ P₆} {cpf : P₀ ⟶ P₁} {tph : P₁ ⟶ P₂} {fl : P₂ ⟶ P₃} {tt : P₃ ⟶ P₄}
     {om : P₄ ⟶ P₅} {ph : P₅ ⟶ P₆} {mt : P₆ ⟶ J} {ev : P₅ ⟶ J} {ttm : P₄ ⟶ P₄'} {q : P₄' ⟶ J}
@@ -170,33 +170,33 @@ private theorem chain₇ {C : Type*} [Category C]
   simp only [Category.assoc, h2, h3, reassoc_of% h4, reassoc_of% h5]
 
 /-- If `a ≫ x = y` and `a` has a left inverse `b`, then `x = b ≫ y`. -/
-private theorem eq_comp_of_comp_eq_of_inv_comp {C : Type*} [Category C] {P Q R : C}
+private theorem _root_.Stacks.eq_comp_of_comp_eq_of_inv_comp {C : Type*} [Category C] {P Q R : C}
     {a : P ⟶ Q} {b : Q ⟶ P} {x : Q ⟶ R} {y : P ⟶ R} (hb : b ≫ a = 𝟙 _) (h : a ≫ x = y) :
     x = b ≫ y := by
   rw [← h, ← Category.assoc, hb, Category.id_comp]
 
 /-- Transport of a commuting square `f ≫ p = q ≫ g` to the square `g ≫ j = i ≫ f`, where `i` and
 `j` are sections of `q` and `p`. -/
-private theorem comp_eq_of_square_of_sections {C : Type*} [Category C] {A B A' B' : C}
+private theorem _root_.Stacks.comp_eq_of_square_of_sections {C : Type*} [Category C] {A B A' B' : C}
     {f : A ⟶ B} {p : B ⟶ B'} {q : A ⟶ A'} {g : A' ⟶ B'} {i : A' ⟶ A} {j : B' ⟶ B}
     (h : f ≫ p = q ≫ g) (hq : i ≫ q = 𝟙 _) (hp : p ≫ j = 𝟙 _) : g ≫ j = i ≫ f := by
   rw [← Category.id_comp (g ≫ j), ← hq, Category.assoc, ← reassoc_of% h, hp,
     Category.comp_id]
 
 /-- A rearrangement in a bare category, used for `derivedPushforwardComparison_hom_app_Q`. -/
-private theorem chainL5 {C : Type*} [Category C] {GQ GQh RQ RQh QF W : C}
+private theorem _root_.Stacks.chainL5 {C : Type*} [Category C] {GQ GQh RQ RQh QF W : C}
     {cmpQ : GQ ⟶ RQ} {cmpQh : GQh ⟶ RQh} {gq : GQh ⟶ GQ} {gqi : GQ ⟶ GQh} {rq : RQh ⟶ RQ}
     {fac : GQ ⟶ QF} {qX : W ⟶ QF} {qXi : QF ⟶ W} {fh : GQh ⟶ W} {fi : W ⟶ GQh}
     {un : W ⟶ RQh}
     (hfac : fi ≫ cmpQh = un) (hnat : gq ≫ cmpQ = cmpQh ≫ rq) (hh : fh ≫ qX = gq ≫ fac)
     (hf : fh ≫ fi = 𝟙 _) (hq : qX ≫ qXi = 𝟙 _) (hg' : gqi ≫ gq = 𝟙 _) :
     cmpQ = fac ≫ qXi ≫ un ≫ rq := by
-  rw [eq_comp_of_comp_eq_of_inv_comp hg' hh.symm, ← hfac]
+  rw [Stacks.eq_comp_of_comp_eq_of_inv_comp hg' hh.symm, ← hfac]
   simp only [Category.assoc, reassoc_of% hq, reassoc_of% hf]
   rw [← hnat, reassoc_of% hg']
 
 /-- A rearrangement in a bare category, used for `pushforwardComparisonQ_comp_counit_injModel`. -/
-private theorem chainD1 {C : Type*} [Category C] {PQ QI RQ RG PG Kc PQI QIc : C}
+private theorem _root_.Stacks.chainD1 {C : Type*} [Category C] {PQ QI RQ RG PG Kc PQI QIc : C}
     {fac : PQ ⟶ QI} {facI : QI ⟶ PQ} {pfc : QI ⟶ RQ} {cmpH : PQ ⟶ RQ} {cq : RQ ⟶ PQ}
     {Rm : RQ ⟶ RG} {cg : RG ⟶ PG} {Pm : PQ ⟶ PG} {eps : PG ⟶ Kc} {m1 : PQ ⟶ PQI}
     {m2 : PQI ⟶ PG} {eQ : PQI ⟶ QIc} {inj : QIc ⟶ Kc} {qmt : QI ⟶ QIc}
@@ -204,11 +204,11 @@ private theorem chainD1 {C : Type*} [Category C] {PQ QI RQ RG PG Kc PQI QIc : C}
     (hn : Rm ≫ cg = cq ≫ Pm) (hPm : Pm = m1 ≫ m2) (hc : m2 ≫ eps = eQ ≫ inj)
     (h1 : m1 ≫ eQ = fac ≫ qmt) :
     pfc ≫ Rm ≫ cg ≫ eps = qmt ≫ inj := by
-  rw [eq_comp_of_comp_eq_of_inv_comp hfac h5.symm, Category.assoc, reassoc_of% hn,
+  rw [Stacks.eq_comp_of_comp_eq_of_inv_comp hfac h5.symm, Category.assoc, reassoc_of% hn,
     reassoc_of% hci, hPm, Category.assoc, hc, reassoc_of% h1, reassoc_of% hfac]
 
 /-- A rearrangement in a bare category, used for `Q_map_comp_tensorModelIso_inv`. -/
-private theorem chainG7 {C : Type*} [Category C] {A B₀ B₁ B₂ B₃ : C} {T : A ≅ B₃}
+private theorem _root_.Stacks.chainG7 {C : Type*} [Category C] {A B₀ B₁ B₂ B₃ : C} {T : A ≅ B₃}
     {a₁ : A ⟶ B₀} {a₁' : B₀ ⟶ A} {a₂ : B₀ ⟶ B₁} {a₂' : B₁ ⟶ B₀} {c : B₁ ⟶ B₂} {c' : B₂ ⟶ B₁}
     {x : B₂ ⟶ B₃}
     (hT : T.hom = a₁ ≫ a₂ ≫ c ≫ x) (h₁ : a₁' ≫ a₁ = 𝟙 _) (h₂ : a₂' ≫ a₂ = 𝟙 _)
@@ -218,7 +218,7 @@ private theorem chainG7 {C : Type*} [Category C] {A B₀ B₁ B₂ B₃ : C} {T 
     reassoc_of% h₃]
 
 /-- A rearrangement across a functor, used for `srcCmp_comp_inv_projectionFormulaMap`. -/
-private theorem chainD2 {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
+private theorem _root_.Stacks.chainD2 {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
     {c₀ c₁ c₂ c₃ c₂' : C} {sIinv : c₀ ⟶ c₃} {tmh : c₀ ⟶ c₁} {lfl : c₁ ⟶ c₂} {ze' : c₂ ⟶ c₃}
     {ze : c₁ ⟶ c₂'} {lfl' : c₂' ⟶ c₃}
     {d₁ d₂ d₃ d₄ d₅ e₀ : D}
@@ -241,7 +241,7 @@ private theorem chainD2 {C D : Type*} [Category C] [Category D] {F : C ⥤ D}
   simp only [Category.assoc]
 
 /-- The rearrangement assembling the adjunction equation of the model map. -/
-private theorem chainMate {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
+private theorem _root_.Stacks.chainMate {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
     {z₀ z₁ z₂ z₃ z₄ : C} {sIh : z₀ ⟶ z₁} {sIi : z₁ ⟶ z₀} {zq : z₁ ⟶ z₂} {mJi : z₂ ⟶ z₃}
     {Rti : z₃ ⟶ z₄} {mm : z₀ ⟶ z₄}
     {KM QJ P PJ QS QT1 QT2 QT3 Y1 Y2 Y3 Y4 RS RT X0 X1 X2 X3 X4 : D}
@@ -269,8 +269,8 @@ private theorem chainMate {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
     G.map mm ≫ εKM = mate := by
   have hcR : QTmt ≫ cRIi = cRHi ≫ tmt := by
     rw [hidp, Category.id_comp] at hcRraw
-    exact comp_eq_of_square_of_sections hcRraw hcRH hcRI
-  rw [hθ, eR, eq_comp_of_comp_eq_of_inv_comp hPs hcmp, hL5]
+    exact Stacks.comp_eq_of_square_of_sections hcRraw hcRH hcRI
+  rw [hθ, eR, Stacks.eq_comp_of_comp_eq_of_inv_comp hPs hcmp, hL5]
   simp only [Functor.map_comp, Category.assoc]
   rw [hcn, reassoc_of% hL1J, reassoc_of% hfn, reassoc_of% hpz, hG7, reassoc_of% hcR, hn3]
   have hD2' := hD2
@@ -278,13 +278,13 @@ private theorem chainMate {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
   rw [reassoc_of% hD2', reassoc_of% hn1, hn2, reassoc_of% hD1]
 
 /-- A functor applied to a fivefold composite. -/
-private theorem functor_map_comp₅ {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+private theorem _root_.Stacks.functor_map_comp₅ {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
     {a b c d e f : C} (u : a ⟶ b) (v : b ⟶ c) (w : c ⟶ d) (x : d ⟶ e) (y : e ⟶ f) :
     F.map (u ≫ v ≫ w ≫ x ≫ y) = F.map u ≫ F.map v ≫ F.map w ≫ F.map x ≫ F.map y := by
   simp only [Functor.map_comp]
 
 /-- A functor into a functor category applied to a fourfold composite, then evaluated. -/
-private theorem functor_map_app_comp₄ {C D E : Type*} [Category C] [Category D] [Category E]
+private theorem _root_.Stacks.functor_map_app_comp₄ {C D E : Type*} [Category C] [Category D] [Category E]
     (F : C ⥤ D ⥤ E) {a b c d e : C} (u : a ⟶ b) (v : b ⟶ c) (w : c ⟶ d) (x : d ⟶ e) (y : D) :
     (F.map (u ≫ v ≫ w ≫ x)).app y =
       (F.map u).app y ≫ (F.map v).app y ≫ (F.map w).app y ≫ (F.map x).app y := by
@@ -292,7 +292,7 @@ private theorem functor_map_app_comp₄ {C D E : Type*} [Category C] [Category D
 
 /-- A rearrangement across a functor, used for
 `derivedPullbackTensorSheafHomMap_eq_tensorDerivedSheafHomMap`. -/
-private theorem chainB {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
+private theorem _root_.Stacks.chainB {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
     {c₀ c₁ c₂ c₃ : C} {d₀ d₁ d₂ d₃ d₄ : D} {b : c₀ ⟶ c₁} {θ : c₁ ⟶ c₂} {gl : c₂ ⟶ c₃}
     {mm : c₀ ⟶ c₃} {e : G.obj c₃ ⟶ d₄} {e' : G.obj c₂ ⟶ d₃} {l : d₃ ⟶ d₄}
     {c : G.obj c₁ ⟶ d₀} {i : d₀ ⟶ d₁} {t₁ : d₁ ⟶ d₂} {t₂ : d₂ ⟶ d₃} {τm : G.obj c₀ ⟶ d₄}
@@ -302,7 +302,7 @@ private theorem chainB {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
   rw [hm, hτ, G.map_comp, G.map_comp, Category.assoc, Category.assoc, hc, reassoc_of% hθ]
 
 /-- A rearrangement across a functor, used for `derivedPullbackTensorSheafHomMateMap_natural`. -/
-private theorem chainN {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
+private theorem _root_.Stacks.chainN {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
     {a₀ a₁ b₀ b₁ : C} {d₀ d₁ e₀ e₁ f₀ f₁ g₀ g₁ K L : D}
     {x : a₀ ⟶ b₀} {bK : a₀ ⟶ a₁} {bL : b₀ ⟶ b₁} {y : a₁ ⟶ b₁}
     {cK : G.obj a₁ ⟶ d₀} {cL : G.obj b₁ ⟶ d₁} {ry : d₀ ⟶ d₁}
@@ -318,7 +318,7 @@ private theorem chainN {C D : Type*} [Category C] [Category D] {G : C ⥤ D}
     (hpK : ipK ≫ pK = 𝟙 _) (hpL : pL ≫ ipL = 𝟙 _)
     (h1 : tk₀ ≫ uL = uK ≫ tk₁) (h2 : tk₁ ≫ vL = vK ≫ tk₂) (hl : tk₂ ≫ lL = lK ≫ k) :
     G.map x ≫ θL = θK ≫ k := by
-  have hip := comp_eq_of_square_of_sections hr hpK hpL
+  have hip := Stacks.comp_eq_of_square_of_sections hr hpK hpL
   rw [hi₁, hi₂, Category.id_comp, Category.id_comp] at hb
   rw [hK, hL, ← G.map_comp_assoc, hb, G.map_comp, Category.assoc, reassoc_of% hc,
     reassoc_of% hip, reassoc_of% h1, reassoc_of% h2, hl]
@@ -334,9 +334,9 @@ underived trace `i_* ℰom(𝒪_Z, F) ⟶ F` of [Stacks, Tag 0A75]. -/
 def modelTrace (F : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) :
     ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).obj (homZ S F) ⟶ F :=
   ((modulePushforward S.i).mapHomologicalComplex (ComplexShape.up ℤ)).map
-      (RingedSite.structureSheafHomEvaluation (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
+      (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
         ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj F)) ≫
-    (Adjunction.mapHomologicalComplexAdjunction
+    (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app F
 
 /-- The model comparison of `R ℰom(𝒪_Z, Q F)` with the class of `homZ F`, read backwards and
@@ -346,10 +346,10 @@ theorem modelIso_inv_comp_kInjectiveIso_hom
     (F : CochainComplex (SheafOfModules.{u} (structureSheafRing S.X)) ℤ) [F.IsKInjective] :
     (derivedSheafHomExactSupportModelIso S F).inv ≫
         (S.derivedSheafHomExactSupportKInjectiveIso F).hom =
-      (@RingedSite.derivedSheafHomComparison (Stacks.SheafOfModules.ringedSite S.Z.sheaf) _
+      (@AlgebraicGeometry.RingedSite.derivedSheafHomComparison (Stacks.SheafOfModules.ringedSite S.Z.sheaf) _
         (structureComplexZ S) ((S.sheafHomExactSupport.mapHomologicalComplex
           (ComplexShape.up ℤ)).obj F) (S.isKInjective_sheafHomExactSupport F)).inv ≫
-        (RingedSite.derivedStructureSheafHomNatIso
+        (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso
           (Stacks.SheafOfModules.ringedSite S.Z.sheaf)).hom.app
           (DerivedCategory.Q.obj ((S.sheafHomExactSupport.mapHomologicalComplex
             (ComplexShape.up ℤ)).obj F)) := by
@@ -366,7 +366,7 @@ theorem modelIso_inv_comp_kInjectiveIso_hom_eq_Q_map
     (derivedSheafHomExactSupportModelIso S F).inv ≫
         (S.derivedSheafHomExactSupportKInjectiveIso F).hom =
       DerivedCategory.Q.map
-        (RingedSite.structureSheafHomEvaluation (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
+        (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
           ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj F)) := by
   have := S.isKInjective_sheafHomExactSupport F
   refine (modelIso_inv_comp_kInjectiveIso_hom S F).trans ?_
@@ -391,17 +391,17 @@ theorem map_modelIso_inv_comp_counit
     ← Functor.map_comp_assoc, modelIso_inv_comp_kInjectiveIso_hom_eq_Q_map S F, modelTrace,
     Functor.map_comp]
   have hnat := (modulePushforward S.i).mapDerivedCategoryFactors_hom_naturality
-    (RingedSite.structureSheafHomEvaluation (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
+    (AlgebraicGeometry.RingedSite.structureSheafHomEvaluation (Stacks.SheafOfModules.ringedSite S.Z.sheaf)
       ((S.sheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj F))
   exact (Category.assoc _ _ _).symm.trans ((congrArg (fun t => t ≫ DerivedCategory.Q.map
-    ((Adjunction.mapHomologicalComplexAdjunction
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       S.modulePushforwardSheafHomExactSupportAdjunction (ComplexShape.up ℤ)).counit.app F))
     hnat).trans (Category.assoc _ _ _))
 
 /-- The unit `𝒪_X[0] ⟶ i_*(𝒪_Z[0])`, as a morphism of complexes: the unit `𝒪_X ⟶ i_* 𝒪_Z` in
 degree zero, read through the comparison of pushforward with the single functor. -/
 def unitCochain :
-    RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite S.X.sheaf) ⟶
+    AlgebraicGeometry.RingedSite.structureSheafComplex (Stacks.SheafOfModules.ringedSite S.X.sheaf) ⟶
       pushforwardStructureComplexX S :=
   (CochainComplex.singleFunctor (SheafOfModules.{u} (structureSheafRing S.X)) 0).map
       (structureSheafModuleHom S.i) ≫
@@ -460,7 +460,7 @@ theorem omega_comp_evalAtUnit :
     omega S K M ≫ evalAtUnit S (tensorInjModel S K M) =
       (ambientRingedSite S).tensorTotalMap (𝟙 (flatModel S M)) (evalAtUnit S (injModel S K)) ≫
         tensorInjAug S K M :=
-  RingedSite.derivedTensorHomMapOfModels_comp_homMap_comp_structureSheafHomEvaluation
+  AlgebraicGeometry.RingedSite.derivedTensorHomMapOfModels_comp_homMap_comp_structureSheafHomEvaluation
     (ambientRingedSite S) (unitCochain S) (tensorInjAug S K M)
 
 /-- **The pushforward of the model map, followed by the model trace**, at the level of
@@ -783,8 +783,8 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u})
 between the commutativity constraint on `D(𝒪_Z)` and the left unit constraint on `D(𝒪_X)`: both
 are characterised by their adjunction equations, and the composite of [Stacks, Tag 0B4C] is that of
 [Stacks, Tag 0E2N] at `𝒪_X` between the two constraints. -/
-theorem derivedPullbackTensorSheafHomMap_eq_tensorDerivedSheafHomMap
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomMap_eq_tensorDerivedSheafHomMap
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     S.derivedPullbackTensorSheafHomMap K =
       (((canonicalDerivedTensorProduct S.Z.sheaf).braidingIso S.closedSite
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback S.i).obj K)
@@ -793,15 +793,15 @@ theorem derivedPullbackTensorSheafHomMap_eq_tensorDerivedSheafHomMap
           S.ambientStructureSheafObject K ≫
         S.derivedSheafHomExactSupport.map
           ((canonicalDerivedTensorProduct S.X.sheaf).leftUnitIso S.ambientSite K).hom :) :=
-  (S.derivedPullbackTensorSheafHomMap_unique K _ (chainB rfl
+  (S.derivedPullbackTensorSheafHomMap_unique K _ (Stacks.chainB rfl
     (S.derivedSheafHomAdjunction.counit.naturality
       ((canonicalDerivedTensorProduct S.X.sheaf).leftUnitIso S.ambientSite K).hom)
     (Stacks.Duality.TensorHomTorAmplitude.tensorDerivedSheafHomMap_mate S
       S.ambientStructureSheafObject K) rfl)).symm
 
 /-- **[Stacks, Tag 0B4C], the adjunction-equation composite is natural in the complex.** -/
-theorem derivedPullbackTensorSheafHomMateMap_natural
-    {K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))} (k : K ⟶ L) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomMateMap_natural
+    {K L : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))} (k : K ⟶ L) :
     (modulePushforward S.i).mapDerivedCategory.map (S.derivedPullbackTensorSheafHom.map k) ≫
         S.derivedPullbackTensorSheafHomMateMap L =
       S.derivedPullbackTensorSheafHomMateMap K ≫ k := by
@@ -818,7 +818,7 @@ theorem derivedPullbackTensorSheafHomMateMap_natural
   have h2 := ((derivedTensorProductFunctor S.X.sheaf).map
     (S.derivedSheafHomAdjunction.counit.app S.ambientStructureSheafObject)).naturality k
   have hl := (canonicalDerivedTensorProduct S.X.sheaf).leftUnitIso_naturality S.ambientSite k
-  exact chainN rfl rfl hb (CategoryTheory.Functor.map_id _ _)
+  exact Stacks.chainN rfl rfl hb (CategoryTheory.Functor.map_id _ _)
     ((NatTrans.congr_app (CategoryTheory.Functor.map_id _ _) _).trans (NatTrans.id_app _ _)) hc hr
     (@IsIso.inv_hom_id _ _ _ _ _ (S.isIso_projectionFormulaMap_derivedSheafHomStructureSheaf K))
     (@IsIso.hom_inv_id _ _ _ _ _ (S.isIso_projectionFormulaMap_derivedSheafHomStructureSheaf L))
@@ -826,24 +826,24 @@ theorem derivedPullbackTensorSheafHomMateMap_natural
 
 /-- **[Stacks, Tag 0B4C], functoriality in the complex.** The canonical map
 `Li^*K ⊗^L R ℰom(𝒪_Z, 𝒪_X) ⟶ R ℰom(𝒪_Z, K)` is natural in `K`. -/
-theorem derivedPullbackTensorSheafHomMap_natural
-    {K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))} (k : K ⟶ L) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomMap_natural
+    {K L : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))} (k : K ⟶ L) :
     S.derivedPullbackTensorSheafHom.map k ≫ S.derivedPullbackTensorSheafHomMap L =
       S.derivedPullbackTensorSheafHomMap K ≫ S.derivedSheafHomExactSupport.map k := by
   apply (S.derivedSheafHomAdjunction.homEquiv _ _).symm.injective
   rw [Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_right_symm]
-  simp only [derivedPullbackTensorSheafHomMap, Equiv.symm_apply_apply]
+  simp only [ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomMap, Equiv.symm_apply_apply]
   exact S.derivedPullbackTensorSheafHomMateMap_natural k
 
 /-- **The map of [Stacks, Tag 0B4C] is an isomorphism when `Ri_* 𝒪_Z` is perfect**, for every
 complex `K`: it is the map of [Stacks, Tag 0E2N] at the structure sheaf between two
 isomorphisms, and that map is invertible at a perfect `Ri_* 𝒪_Z`. -/
-theorem isIso_derivedPullbackTensorSheafHomMap_of_isPerfect
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.isIso_derivedPullbackTensorSheafHomMap_of_isPerfect
     (hG : (Stacks.Duality.TensorHomTorAmplitude.ambientRingedSite S).IsPerfect
       (Stacks.Duality.TensorHomTorAmplitude.pushforwardDerivedStructureSheaf S))
-    (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X))) :
+    (K : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing S.X))) :
     IsIso (S.derivedPullbackTensorSheafHomMap K) := by
-  rw [derivedPullbackTensorSheafHomMap_eq_tensorDerivedSheafHomMap]
+  rw [ClosedQuotientMorphismOfRingedSpaces.derivedPullbackTensorSheafHomMap_eq_tensorDerivedSheafHomMap]
   have := Stacks.Duality.TensorHomTorAmplitude.isIso_tensorDerivedSheafHomMap_of_isPerfect S
     S.ambientStructureSheafObject K hG
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ (Iso.isIso_hom _)

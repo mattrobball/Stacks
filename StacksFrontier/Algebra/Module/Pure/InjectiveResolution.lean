@@ -21,9 +21,11 @@ homotopy.
 * [Stacks Project, Tag 0704](https://stacks.math.columbia.edu/tag/0704)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module.PureInjectiveResolution
+open scoped _root_.Module
 
 section
 
@@ -356,7 +358,7 @@ section
 
 universe u v
 
-open Module
+open Module _root_.Module
 
 
 open CategoryTheory
@@ -565,3 +567,4 @@ end
 end Module.PureInjectiveResolution
 
 end
+end Stacks

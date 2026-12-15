@@ -90,15 +90,17 @@ Three inputs are explicit hypotheses because the library does not carry them.
 * [Stacks Project, Tag 0GCG](https://stacks.math.columbia.edu/tag/0GCG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Flatness of a morphism of presheaves with values in a universe `max w u` independent of
 the universe `u` of the schemes: every commuting square of étale scheme charts induces a flat
@@ -106,7 +108,7 @@ morphism of schemes. This is `AlgebraicGeometry.Space.IsLocallyOfFiniteTypeULift
 flatness in place of being locally of finite type. -/
 abbrev IsFlatULift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G) : Prop :=
   HoldsOnEveryEtaleChartULift.{w} B S hS
-    (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- Flatness, as a property of morphisms in the category of algebraic spaces over `S` with
 values in `Type (max w u)`. This is the property with which the Bootstrap condition of Stacks
@@ -140,10 +142,11 @@ abbrev IsFlatOfFlatModuloEveryWeakIdeal : Prop :=
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inputs this library does not carry -/
 
@@ -248,7 +251,7 @@ theorem flat_quotientMap_of_flatULift_formalSpectrumMap
     (f.stageMap ⟨I, hI⟩ ⟨Ideal.closure (I.map f.toRingHom), hKw⟩ hIK) with hk
   have hright := hsq.map G
   have hleft : IsPullback (sheafifiedYonedaObjIso B S hS _).hom ((uliftYoneda.{u + 1}).map k)
-      (G.map ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
+      (G.map ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k))
       (sheafifiedYonedaObjIso B S hS _).hom :=
     IsPullback.of_horiz_isIso ⟨(sheafifiedYonedaObjIso_naturality B S hS k).symm⟩
   have hpaste := hleft.paste_horiz hright
@@ -266,9 +269,10 @@ theorem flat_quotientMap_of_flatULift_formalSpectrumMap
   have hk' := prop_of_holdsOnEveryEtaleChartULift B S hS k hchart'
   rw [hk] at hk'
   exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp
-    (show AlgebraicGeometry.Flat (Spec.map (CommRingCat.ofHom
+    (show AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.closure (I.map f.toRingHom)) f.toRingHom hIK))) from hk')
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -66,15 +66,17 @@ the underlying object of the big site into a covering sieve of the small site.
 * [Stacks Project, Tag 0990](https://stacks.math.columbia.edu/tag/0990)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigProetaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigProetaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Essential smallness of the chosen big site and of its slices -/
 
@@ -117,7 +119,7 @@ weakly contractible in the slice by
 theorem exists_weaklyContractible_singleton_covering_over (U : BigProetaleOver B S hS) :
     ∃ (V : BigProetaleOver B S hS) (p : V ⟶ U),
       BigProetaleOver.IsCovering B S hS ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        (BigProetaleOver.topology B S hS).IsWeaklyContractible V := by
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (BigProetaleOver.topology B S hS) V) := by
   obtain ⟨V₀, p₀, hcov, hwc⟩ := exists_weaklyContractible_singleton_covering B U.left
   refine ⟨Over.mk (p₀ ≫ U.hom), Over.homMk p₀, ?_, ?_⟩
   · exact hcov
@@ -133,8 +135,8 @@ theorem exists_affine_weaklyContractible_singleton_covering_over
     (U : BigProetaleOver B S hS) [CompactSpace ((BigProetaleOver.toScheme B S hS).obj U)] :
     ∃ (V : BigProetaleOver B S hS) (p : V ⟶ U),
       BigProetaleOver.IsCovering B S hS ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        IsAffine ((BigProetaleOver.toScheme B S hS).obj V) ∧
-        (BigProetaleOver.topology B S hS).IsWeaklyContractible V := by
+        AlgebraicGeometry.IsAffine ((BigProetaleOver.toScheme B S hS).obj V) ∧
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (BigProetaleOver.topology B S hS) V) := by
   have _ : CompactSpace U.left.obj :=
     inferInstanceAs (CompactSpace ((BigProetaleOver.toScheme B S hS).obj U))
   obtain ⟨V₀, p₀, hcov, haff, hwc⟩ :=
@@ -190,7 +192,7 @@ theorem bot_mem_smallProetale_topology (X : SmallProetale B S hS)
     rw [← Sieve.generate_bot]
     apply Precoverage.generate_mem_toGrothendieck
     rw [B.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_bot]
-    exact Scheme.bot_mem_propQCPrecoverage (P := @WeaklyEtale) _
+    exact AlgebraicGeometry.Scheme.bot_mem_propQCPrecoverage (P := @AlgebraicGeometry.WeaklyEtale) _
   have hpull : (⊥ : Sieve ((SmallProetale.toBigScheme B S hS).obj X)).functorPullback
       (SmallProetale.toBigScheme B S hS) = (⊥ : Sieve X) := by
     ext Y q
@@ -219,8 +221,8 @@ theorem ofArrows_mem_smallProetale_topology {I : Type*} {X : SmallProetale B S h
 /-- The image in the schemes of a composite of two weakly étale morphisms of the chosen big site
 is weakly étale. -/
 private theorem weaklyEtale_inclusion_map_comp {X Y Z : B.Scheme} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (hf : WeaklyEtale (B.inclusion.map f)) (hg : WeaklyEtale (B.inclusion.map g)) :
-    WeaklyEtale (B.inclusion.map (f ≫ g)) := by
+    (hf : AlgebraicGeometry.WeaklyEtale (B.inclusion.map f)) (hg : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g)) :
+    AlgebraicGeometry.WeaklyEtale (B.inclusion.map (f ≫ g)) := by
   have _ := hf
   have _ := hg
   rw [B.inclusion.map_comp]
@@ -237,42 +239,42 @@ w-contractible (Stacks 098H and Stacks 0990), and they form a disjoint covering 
 so `CategoryTheory.GrothendieckTopology.isWeaklyContractible_of_disjointCover` applies. -/
 theorem isWeaklyContractible_small_of_coproduct (X : SmallProetale B S hS)
     {I : Type u} (Y : I → B.Scheme)
-    (hY : ∀ i, IsAffine (Y i).obj ∧ B.topology.IsWeaklyContractible (Y i))
+    (hY : ∀ i, AlgebraicGeometry.IsAffine (Y i).obj ∧ (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology (Y i)))
     (e : X.obj.left.obj ≅ ∐ fun i ↦ (Y i).obj) :
-    (SmallProetale.topology B S hS).IsWeaklyContractible X := by
+    (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B S hS) X) := by
   classical
-  let Z : I → Scheme.{u} := fun i ↦ (Y i).obj
+  let Z : I → AlgebraicGeometry.Scheme.{u} := fun i ↦ (Y i).obj
   let g : ∀ i, Y i ⟶ X.obj.left := fun i ↦ B.inclusion.preimage (Sigma.ι Z i ≫ e.inv)
   have hg (i : I) : B.inclusion.map (g i) = Sigma.ι Z i ≫ e.inv := B.inclusion.map_preimage _
-  have hopen (i : I) : IsOpenImmersion (B.inclusion.map (g i)) := by
+  have hopen (i : I) : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g i)) := by
     rw [hg]
     infer_instance
-  have _ : WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
+  have _ : AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
   let V : I → SmallProetale B S hS := fun i ↦
     ⟨Over.mk (g i ≫ X.obj.hom), by
-      have _ : IsOpenImmersion (B.inclusion.map (g i)) := hopen i
-      change WeaklyEtale (B.inclusion.map (g i ≫ X.obj.hom))
+      have _ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (g i)) := hopen i
+      change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (g i ≫ X.obj.hom))
       rw [B.inclusion.map_comp]
       infer_instance⟩
   let f : ∀ i, V i ⟶ X := fun i ↦ ObjectProperty.homMk (Over.homMk (g i))
   have hf (i : I) : (SmallProetale.toBigScheme B S hS).map (f i) = g i := rfl
-  refine (SmallProetale.topology B S hS).isWeaklyContractible_of_disjointCover V f ?_ ?_ ?_ ?_
+  refine (CategoryTheory.GrothendieckTopology.isWeaklyContractible_of_disjointCover (SmallProetale.topology B S hS) V f) ?_ ?_ ?_ ?_
   -- the summands cover `X`, being a Zariski cover of its underlying scheme
   · refine ofArrows_mem_smallProetale_topology B S hS V f ?_
     apply Precoverage.generate_mem_toGrothendieck
     rw [B.precoverage_eq_comap, Precoverage.mem_comap_iff, Presieve.map_ofArrows]
     change Presieve.ofArrows Z (fun i ↦ B.inclusion.map (g i)) ∈ _
     simp only [hg]
-    have _ : MorphismProperty.ContainsIdentities (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+    have _ : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toContainsIdentities
-    refine Scheme.zariskiPrecoverage_le_propQCPrecoverage _ ?_
-    rw [Scheme.zariskiPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+    refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_propQCPrecoverage _ ?_
+    rw [AlgebraicGeometry.Scheme.zariskiPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun i ↦ inferInstance⟩
-    obtain ⟨⟨i, y⟩, hy⟩ := (sigmaMk Z).surjective (e.hom.base x)
+    obtain ⟨⟨i, y⟩, hy⟩ := (AlgebraicGeometry.sigmaMk Z).surjective (e.hom.base x)
     refine ⟨i, y, ?_⟩
     change e.inv.base ((Sigma.ι Z i).base y) = x
-    rw [← sigmaMk_mk, hy]
-    exact congrArg (fun k : Scheme.Hom _ _ ↦ k.base x) e.hom_inv_id
+    rw [← AlgebraicGeometry.sigmaMk_mk, hy]
+    exact congrArg (fun k : AlgebraicGeometry.Scheme.Hom _ _ ↦ k.base x) e.hom_inv_id
   -- each summand is an open subscheme of `X`
   · intro i
     refine (SmallProetale.toBigScheme B S hS ⋙ B.inclusion).mono_of_mono_map ?_
@@ -284,19 +286,19 @@ theorem isWeaklyContractible_small_of_coproduct (X : SmallProetale B S hS)
     refine bot_mem_smallProetale_topology B S hS Z' ⟨fun z ↦ ?_⟩
     have heq := congrArg
       (fun k ↦ ((SmallProetale.toBigScheme B S hS ⋙ B.inclusion).map k).base z) hab
-    simp only [Functor.map_comp, Scheme.Hom.comp_apply] at heq
+    simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at heq
     change (B.inclusion.map ((SmallProetale.toBigScheme B S hS).map (f i))).base _ =
       (B.inclusion.map ((SmallProetale.toBigScheme B S hS).map (f j))).base _ at heq
     rw [hf i, hf j, hg i, hg j] at heq
     have heq' : (Sigma.ι Z i).base _ = (Sigma.ι Z j).base _ :=
-      (Scheme.Hom.homeomorph e.inv).injective heq
+      (AlgebraicGeometry.Scheme.Hom.homeomorph e.inv).injective heq
     have hpair : (⟨i, _⟩ : Σ k : I, Z k) = ⟨j, _⟩ :=
-      (sigmaMk Z).injective (by simpa only [sigmaMk_mk] using heq')
+      (AlgebraicGeometry.sigmaMk Z).injective (by simpa only [AlgebraicGeometry.sigmaMk_mk] using heq')
     exact hij (congrArg Sigma.fst hpair)
   -- an affine object with w-contractible ring of global sections is weakly contractible
   · intro i
-    have _ : IsAffine (V i).obj.left.obj := (hY i).1
-    have _ : IsAffine (Y i).obj := (hY i).1
+    have _ : AlgebraicGeometry.IsAffine (V i).obj.left.obj := (hY i).1
+    have _ : AlgebraicGeometry.IsAffine (Y i).obj := (hY i).1
     exact SmallProetale.surjective_sections_of_isWContractible B S hS (V i)
       (B.isWContractible_of_isWeaklyContractible (Y i) (hY i).2)
 
@@ -314,7 +316,7 @@ w-contractible rings of global sections, hence weakly contractible in the small 
 theorem exists_weaklyContractible_singleton_covering_small (U : SmallProetale B S hS) :
     ∃ (V : SmallProetale B S hS) (p : V ⟶ U),
       SmallProetale.IsCovering B S hS ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        (SmallProetale.topology B S hS).IsWeaklyContractible V := by
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B S hS) V) := by
   obtain ⟨I, Y, V₀, p₀, e, hcov, hwc, hpwe, hY⟩ :=
     exists_weaklyContractible_coproduct_singleton_covering B U.obj.left
   let V : SmallProetale B S hS :=
@@ -336,21 +338,22 @@ theorem exists_affine_weaklyContractible_singleton_covering_small
     (U : SmallProetale B S hS) [CompactSpace ((SmallProetale.toScheme B S hS).obj U)] :
     ∃ (V : SmallProetale B S hS) (p : V ⟶ U),
       SmallProetale.IsCovering B S hS ⟨U, PreZeroHypercover.singleton p⟩ ∧
-        IsAffine ((SmallProetale.toScheme B S hS).obj V) ∧
-        (SmallProetale.topology B S hS).IsWeaklyContractible V := by
+        AlgebraicGeometry.IsAffine ((SmallProetale.toScheme B S hS).obj V) ∧
+        (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (SmallProetale.topology B S hS) V) := by
   have _ : CompactSpace U.obj.left.obj :=
     inferInstanceAs (CompactSpace ((SmallProetale.toScheme B S hS).obj U))
   obtain ⟨V₀, p₀, hcov, haff, hwc, hpwe⟩ :=
     exists_affine_weaklyContractible_weaklyEtale_singleton_covering B U.obj.left
   let V : SmallProetale B S hS :=
     ⟨Over.mk (p₀ ≫ U.obj.hom), weaklyEtale_inclusion_map_comp B hpwe U.property⟩
-  have _ : IsAffine V.obj.left.obj := haff
+  have _ : AlgebraicGeometry.IsAffine V.obj.left.obj := haff
   refine ⟨V, ObjectProperty.homMk (Over.homMk p₀), ?_, haff, ?_⟩
   · exact hcov
-  · have _ : IsAffine V₀.obj := haff
+  · have _ : AlgebraicGeometry.IsAffine V₀.obj := haff
     exact SmallProetale.surjective_sections_of_isWContractible B S hS V
       (B.isWContractible_of_isWeaklyContractible V₀ hwc)
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

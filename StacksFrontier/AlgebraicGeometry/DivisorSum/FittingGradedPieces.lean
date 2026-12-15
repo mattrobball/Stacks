@@ -35,9 +35,10 @@ about.
 * [Stacks Project, Tag 0ESU](https://stacks.math.columbia.edu/tag/0ESU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Divisors
 
 universe u
@@ -79,3 +80,4 @@ theorem sectionsSubmodule_fittingDecr [F.IsQuasicoherent] {D : ℕ → X.IdealSh
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,6 +39,7 @@ is built here directly, from the same retraction.
 * [Stacks Project, Tag 09JT](https://stacks.math.columbia.edu/tag/09JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -91,3 +92,4 @@ theorem isAdmissibleShortExact_of_ker_eq_range (f : Hom K L) (g : Hom L N)
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -74,15 +74,17 @@ condition (2) implies condition (3) of Stacks 03JV is not carried out here.
 * [Stacks Project, Tag 040U](https://stacks.math.columbia.edu/tag/040U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Condition (3) implies condition (1) -/
 
@@ -129,3 +131,4 @@ theorem HasMonomorphicFieldRepresentativeWithFiniteCharts.hasFiniteFibresOnSomeE
 end AlgebraicGeometry.Space
 
 end
+end Stacks

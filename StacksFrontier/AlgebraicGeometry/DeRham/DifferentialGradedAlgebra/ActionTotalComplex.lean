@@ -7,7 +7,8 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedForgetColimi
 @[expose] public section
 
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
@@ -15,10 +16,11 @@ open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
-  {𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf A)}
-  (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
+  {𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf A)}
+  (M : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
 
 /-- The right action `M^n ⊗ 𝒜^i ⟶ M^{n+i}` on the presheaf tensor product. -/
 noncomputable def dgActionPresheafMap (n i : ℤ) :
@@ -72,7 +74,7 @@ transport of `SheafOfModules.gradedCast`. -/
 theorem XIsoOfEq_hom_val_app (K : CochainComplex (_root_.SheafOfModules.{u} (ringSheaf A)) ℤ)
     {p q : ℤ} (h : p = q) (U : (Opens X.carrier)ᵒᵖ) (x : (K.X p).val.obj U) :
     (K.XIsoOfEq h).hom.val.app U x =
-      _root_.SheafOfModules.gradedCast (fun r ↦ (K.X r).val.obj U) h x := by
+      SheafOfModules.gradedCast (fun r ↦ (K.X r).val.obj U) h x := by
   subst h
   rfl
 
@@ -175,7 +177,7 @@ theorem dgAction_f (k : ℤ) : (dgAction M).f k = dgActionDesc M k := rfl
 
 /-- A morphism of right differential graded modules commutes with the components of the action. -/
 theorem dgActionComponent_naturality
-    {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
+    {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
     (f : M ⟶ N) (n i : ℤ) :
     ((sheafTensor A).map (f.toHomologicalComplex.f n)).app (𝒜.complex.X i) ≫
         dgActionComponent N n i =
@@ -190,7 +192,7 @@ theorem dgActionComponent_naturality
 
 /-- **A morphism of right differential graded modules commutes with the action**:
 `Tot(f ⊗ 1) ≫ act_N = act_M ≫ f`. -/
-theorem dgAction_naturality {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
+theorem dgAction_naturality {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
     (f : M ⟶ N) :
     HomologicalComplex.mapBifunctorMap f.toHomologicalComplex (𝟙 𝒜.complex) (sheafTensor A)
         (ComplexShape.up ℤ) ≫ dgAction N =
@@ -209,7 +211,7 @@ degree (as for the translate `M[n]` of Differential Graded Sheaves, Section 0FRY
 action of `N` is the shift of the action of `M`, through the identification
 `Tot(M[n] ⊗ 𝒜) ≅ Tot(M ⊗ 𝒜)[n]` of `CochainComplex.mapBifunctorShift₁Iso`, which carries no
 sign. -/
-theorem dgAction_shift (n : ℤ) (N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
+theorem dgAction_shift (n : ℤ) (N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
     (hN : N.complex = M.complex⟦n⟧)
     (hmul : ∀ (p q : ℤ) (U : (Opens X.carrier)ᵒᵖ) (x : (N.complex.X p).val.obj U)
       (x' : (M.complex.X (p + n)).val.obj U) (y : (𝒜.complex.X q).val.obj U), HEq x x' →
@@ -225,7 +227,7 @@ theorem dgAction_shift (n : ℤ) (N : _root_.SheafOfModules.DifferentialGradedMo
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   refine HomologicalComplex.hom_ext _ _ fun k => ?_
   refine HomologicalComplex.mapBifunctor.hom_ext fun p q hpq => ?_
-  set N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜 :=
+  set N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜 :=
     ⟨M.complex⟦n⟧, Nmul, h₁, h₂, h₃⟩
   have hpq' : p + q = k := hpq
   have eR := CochainComplex.ι_mapBifunctorShift₁Iso_hom_f M.complex 𝒜.complex (sheafTensor A) n
@@ -247,8 +249,9 @@ theorem dgAction_shift (n : ℤ) (N : _root_.SheafOfModules.DifferentialGradedMo
   refine (XIsoOfEq_hom_val_app (M.complex⟦n⟧) hpq U ((Nmul p q).app U x y)).trans ?_
   refine Eq.trans ?_
     ((congrArg (fun z => (M.complex.XIsoOfEq hk).hom.val.app U z) e2).trans l2).symm
-  exact eq_of_heq ((_root_.SheafOfModules.gradedCast_heq _ _ _).trans
+  exact eq_of_heq ((SheafOfModules.gradedCast_heq _ _ _).trans
     ((hmul p q U x x y HEq.rfl).trans
-      (_root_.SheafOfModules.gradedCast_heq (fun r ↦ (M.complex.X r).val.obj U) hk _).symm))
+      (SheafOfModules.gradedCast_heq (fun r ↦ (M.complex.X r).val.obj U) hk _).symm))
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

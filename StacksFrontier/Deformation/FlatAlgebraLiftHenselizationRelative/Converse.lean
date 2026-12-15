@@ -36,9 +36,10 @@ uses Stacks 0DZB. Stacks 0DZB itself says `nilpotent kernel`; that case is
 * [Stacks Project, Tag 0DYE](https://stacks.math.columbia.edu/tag/0DYE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -570,3 +571,4 @@ theorem hasFlatAlgebraLift_of_hasFlatAlgebraLift_henselization_of_sqZero
 end Deformation
 
 end
+end Stacks

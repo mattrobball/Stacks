@@ -27,16 +27,18 @@ containing `X` is identified with the stalk of `F` at `t` on the small étale si
 * `AlgebraicGeometry.etaleStalkIsoSmallEtaleStalkAb`: the identification of the two stalks.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Torsion Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
 
 /-- **The two stalks of an abelian étale sheaf agree.** For an abelian sheaf `F` on the small étale
 site of `X` and a geometric point `t`, the stalk at `t` (Tag 040R) of the restriction of `F` to the
@@ -55,8 +57,9 @@ def etaleStalkIsoSmallEtaleStalkAb (t : GeometricPoint X)
         AddCommGrpCat.{u + 1} (SmallEtale.topology B X hX) X.smallEtaleTopology).obj F).obj ≅
       (smallEtaleStalkAb t.hom).obj F :=
   Functor.Final.colimitIso (neighborhoodInclusionPublic B X hX t).op
-    ((Functor.Elements.π (Scheme.pointSmallEtale t.hom).fiber).op ⋙ F.obj)
+    ((Functor.Elements.π (AlgebraicGeometry.Scheme.pointSmallEtale t.hom).fiber).op ⋙ F.obj)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,27 +50,29 @@ subsingleton module is a zero object, and restriction of scalars preserves zero 
 * [Stacks Project, Tag 08AA](https://stacks.math.columbia.edu/tag/08AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Vanishing of cohomology in high degrees on a proper scheme over a field.** The cohomology
 of a quasi-coherent module on a scheme proper over a field vanishes in every degree at least
 the affine covering number `t(X)` of the scheme. The bound does not depend on the module. -/
-public theorem isZero_cohomologyOverField_of_affineCoverNum_le [IsProper f] (F : X.Modules)
-    [F.IsQuasicoherent] (n : ℕ) (hn : X.affineCoverNum ⊤ ≤ n) :
+public theorem isZero_cohomologyOverField_of_affineCoverNum_le [AlgebraicGeometry.IsProper f] (F : X.Modules)
+    [F.IsQuasicoherent] (n : ℕ) (hn : (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤ ≤ n) :
     IsZero (cohomologyOverField k f F n) := by
-  have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsSeparated (terminal.from X) := by
-    have : IsSeparated (f ≫ terminal.from (Spec (.of k))) := inferInstance
+  have : CompactSpace X := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : AlgebraicGeometry.IsSeparated (terminal.from X) := by
+    have : AlgebraicGeometry.IsSeparated (f ≫ terminal.from (AlgebraicGeometry.Spec (.of k))) := inferInstance
     simpa using this
-  have : IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
+  have : AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X)) := inferInstance
   have hforget : IsZero
       (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n ⋙
         forget₂ (ModuleCat.{u} (X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))))
@@ -83,8 +85,8 @@ public theorem isZero_cohomologyOverField_of_affineCoverNum_le [IsProper f] (F :
 
 /-- The dimension over the ground field of the cohomology of a quasi-coherent module on a
 proper scheme is zero in every degree at least the affine covering number. -/
-public theorem finrank_cohomologyOverField_eq_zero_of_affineCoverNum_le [IsProper f]
-    (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) (hn : X.affineCoverNum ⊤ ≤ n) :
+public theorem finrank_cohomologyOverField_eq_zero_of_affineCoverNum_le [AlgebraicGeometry.IsProper f]
+    (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) (hn : (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤ ≤ n) :
     Module.finrank k (cohomologyOverField k f F n) = 0 :=
   have := ModuleCat.subsingleton_of_isZero
     (isZero_cohomologyOverField_of_affineCoverNum_le k f F n hn)
@@ -94,11 +96,11 @@ public theorem finrank_cohomologyOverField_eq_zero_of_affineCoverNum_le [IsPrope
 sequence `0 ⟶ ℱ₁ ⟶ ℱ₂ ⟶ ℱ₃ ⟶ 0` of coherent modules on a scheme proper over a field,
 `χ(X, ℱ₂) = χ(X, ℱ₁) + χ(X, ℱ₃)` as soon as the cohomology of `ℱ₁` and of `ℱ₃` is
 finite-dimensional in the degrees below the affine covering number. -/
-public theorem eulerCharacteristic_add_of_shortExact_of_finiteDimensional' [IsProper f]
+public theorem eulerCharacteristic_add_of_shortExact_of_finiteDimensional' [AlgebraicGeometry.IsProper f]
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
-    (hfin₁ : ∀ n < X.affineCoverNum ⊤, FiniteDimensional k (cohomologyOverField k f S.X₁ n))
-    (hfin₃ : ∀ n < X.affineCoverNum ⊤, FiniteDimensional k (cohomologyOverField k f S.X₃ n)) :
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
+    (hfin₁ : ∀ n < (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤, FiniteDimensional k (cohomologyOverField k f S.X₁ n))
+    (hfin₃ : ∀ n < (AlgebraicGeometry.Scheme.affineCoverNum X) ⊤, FiniteDimensional k (cohomologyOverField k f S.X₃ n)) :
     eulerCharacteristic k f S.X₂ =
       eulerCharacteristic k f S.X₁ + eulerCharacteristic k f S.X₃ :=
   have : S.X₁.IsQuasicoherent := isQuasicoherent_of_isCoherent S.X₁
@@ -110,3 +112,4 @@ public theorem eulerCharacteristic_add_of_shortExact_of_finiteDimensional' [IsPr
 end AlgebraicGeometry
 
 end
+end Stacks

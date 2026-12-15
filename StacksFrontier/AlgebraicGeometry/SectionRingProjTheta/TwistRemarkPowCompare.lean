@@ -45,7 +45,7 @@ identification `M(n) = Γ_*(X, 𝓛, 𝓕 ⊗ 𝓛^{⊗ n})` of Stacks Tag 01QK 
 open CategoryTheory MonoidalCategory Opposite AlgebraicGeometry
 open Stacks.SheafOfModules.TensorSheafification (structureSheaf structureRingPresheaf)
 open Stacks.TensorPowers (natTensorPow)
-open AlgebraicGeometry.SheafOfModules (IsInvertible unitIso)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible unitIso)
 open Stacks.GradedSections (powSections powAdd)
 
 universe v u w
@@ -67,18 +67,18 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- **The two localized monoidal structures have the same right unitor up to the comparison of
 their units**, on an arbitrary site. -/
 theorem rightUnitor_sheafOfModulesMonoidal_hom'
-    (M : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :
+    (M : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (@MonoidalCategoryStruct.rightUnitor _ _
       (Stacks.SheafOfModules.monoidalCategory 𝒪 h𝒪).toMonoidalCategoryStruct M).hom
       = M ◁ (unitIso 𝒪 h𝒪).inv ≫ (ρ_ M).hom := by
-  have key : ∀ {A B D : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} (a : A ⟶ B)
+  have key : ∀ {A B D : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)} (a : A ⟶ B)
       (i : B ⟶ B) (_ : i = 𝟙 B) (r : B ⟶ D), a ≫ r = a ≫ i ≫ r := by
     intro A B D a i hi r
     rw [hi, Category.id_comp]
   refine key (M ◁ (unitIso 𝒪 h𝒪).inv) (M ◁ 𝟙 _) ?_ _
   exact MonoidalCategory.whiskerLeft_id M _
 
-variable (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (L : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- **The comparison of the two localized monoidal structures carries the multiplication of the
@@ -212,7 +212,7 @@ theorem powMulIso_assoc (a b c : ℤ) :
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [IsInvertible 𝒪 h𝒪 L] in
 private theorem whiskerRight_tensorHom_whiskerRight
-    {A B D E X Y : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
+    {A B D E X Y : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)}
     (f : A ⟶ B) (g : B ⟶ D) (h : X ⟶ Y) (k : D ⟶ E) :
     f ▷ X ≫ (g ⊗ₘ h) ≫ k ▷ Y = (f ≫ g ≫ k) ⊗ₘ h := by
   rw [tensorHom_def, tensorHom_def, MonoidalCategory.comp_whiskerRight,
@@ -222,14 +222,14 @@ private theorem whiskerRight_tensorHom_whiskerRight
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [IsInvertible 𝒪 h𝒪 L] in
 private theorem whiskerRight_comp_tensorHom'
-    {A B D X Y : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
+    {A B D X Y : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)}
     (f : A ⟶ B) (g : B ⟶ D) (h : X ⟶ Y) :
     f ▷ X ≫ (g ⊗ₘ h) = (f ≫ g) ⊗ₘ h := by
   rw [tensorHom_def, tensorHom_def, MonoidalCategory.comp_whiskerRight, Category.assoc]
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [IsInvertible 𝒪 h𝒪 L] in
 private theorem tensorHom_comp_whiskerRight'
-    {A B D X Y : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
+    {A B D X Y : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)}
     (f : A ⟶ B) (g : B ⟶ D) (h : X ⟶ Y) :
     (f ≫ g) ⊗ₘ h = (f ⊗ₘ h) ≫ g ▷ Y := by
   rw [tensorHom_def', tensorHom_def', MonoidalCategory.comp_whiskerRight, Category.assoc]
@@ -364,7 +364,7 @@ multiplication by it on the left**: for `σ` a global section of `𝓛^{⊗ m}`,
 of `𝓛^{⊗ n}` by `σ` in `𝓛^{⊗ n} ⊙ m` and comparing is multiplying by the comparison of `σ` in
 Tag 01CU's powers. -/
 theorem smulRight_twistPowCompare (n : ℤ) (m : ℕ)
-    (σ : 𝟙_ (_root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) ⟶ natTensorPow L m) :
+    (σ : 𝟙_ (_root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪)) ⟶ natTensorPow L m) :
     (ρ_ (tensorPower 𝒪 h𝒪 L n)).inv ≫ tensorPower 𝒪 h𝒪 L n ◁ σ ≫
         (twistPowTensorIso (tensorPower 𝒪 h𝒪 L n) L m).inv ≫ twistPowCompare 𝒪 h𝒪 L n m =
       (λ_ (tensorPower 𝒪 h𝒪 L n)).inv ≫

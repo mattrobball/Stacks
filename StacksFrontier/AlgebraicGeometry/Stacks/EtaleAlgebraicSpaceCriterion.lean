@@ -71,15 +71,17 @@ product, and all of them are equivalent.
 * [Stacks Project, Tag 0CIQ](https://stacks.math.columbia.edu/tag/0CIQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The condition that a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S` is Deligne–Mumford
 and that, for every 2-commutative square of algebraic spaces over `f` whose every comparison
@@ -96,9 +98,9 @@ abbrev EtaleOnEveryAlgebraicSpaceDiagram
       (b : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴)
       (h : U ⟶ V)
       (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom),
-      (∀ (Q : Bicategory.TwoCommSq b.hom f.hom)
-        (_hQ : Bicategory.IsTwoFibreProduct Q)
-        (k : Bicategory.TwoCommSq.PreHom
+      (∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom)
+        (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+        (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
           (diagramCone B S hS f.hom a.hom b.hom h η) Q),
           IsRelativelyEtale B S hS k.hom) →
       Space.IsEtale B S hS
@@ -142,7 +144,7 @@ Deligne–Mumford. -/
 @[stacks 0CIQ "the Deligne-Mumford half of the implication (3) => (1), for a site
 containing the terminal scheme"]
 theorem isDM_of_hasEtaleAlgebraicSpaceCoverAfterFppfBaseChange
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴}
     (hf : HasEtaleAlgebraicSpaceCoverAfterFppfBaseChange B S hS f) : IsDM B S hS f := by
   obtain ⟨W, hW, g, T, hT, e, h, hgSurj, hgFlat, hgLfp, heSurj, ⟨-, hetale⟩, -, -⟩ := hf
@@ -190,3 +192,4 @@ theorem isDM_of_hasEtaleAlgebraicSpaceCoverAfterFppfBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

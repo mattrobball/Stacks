@@ -44,18 +44,20 @@ out of an extension of scalars, which are the shapes in which the algebra of
 * [Stacks Project, Tag 07RW](https://stacks.math.columbia.edu/tag/07RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Linear
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The pullback of functions along the cartesian chart diagram of a chart `V`, as a ring map into
@@ -156,7 +158,7 @@ end Linear
 
 namespace PushoutModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {U V U' V' : AlgebraicSpaces B S hS} (t : U ⟶ V) (v : V ⟶ V') (a : U ⟶ U') (u' : U' ⟶ V')
     (h : a ≫ u' = t ≫ v)
     (ht : yoneda.relativelyRepresentable t.hom) (hv : yoneda.relativelyRepresentable v.hom)
@@ -179,36 +181,36 @@ variable (T : SquareTriple t a) (W : SmallEtale B S hS V'.obj)
 
 /-- The first coordinate of a section of the glued module over a chart: its first component,
 read on `W_V`. -/
-abbrev gluePr₁ (p : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+abbrev gluePr₁ (p : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :
     T.target.val.obj (op ((smallBaseChange B S hS v hv).obj W)) :=
-  chartModProj B S hS v hv T.target W ((TripleGluing.glueFst (qV := modulePushforward B S hS v)
+  chartModProj B S hS v hv T.target W ((CategoryTheory.TripleGluing.glueFst (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h) T).val.app _ p)
 
 /-- The second coordinate of a section of the glued module over a chart: its second component,
 read on `W_{U'}`. -/
-abbrev gluePr₂ (p : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+abbrev gluePr₂ (p : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :
     T.ambient.val.obj (op ((smallBaseChange B S hS u' hu').obj W)) :=
-  chartModProj B S hS u' hu' T.ambient W ((TripleGluing.glueSnd (qV := modulePushforward B S hS v)
+  chartModProj B S hS u' hu' T.ambient W ((CategoryTheory.TripleGluing.glueSnd (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h) T).val.app _ p)
 
 /-- **The two coordinates determine a section of the glued module over a chart.** -/
-theorem glue_sections_ext (p q : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+theorem glue_sections_ext (p q : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W))
     (h₁ : gluePr₁ t v a u' h hv T W p = gluePr₁ t v a u' h hv T W q)
     (h₂ : gluePr₂ t v a u' h hu' T W p = gluePr₂ t v a u' h hu' T W q) : p = q :=
-  (sections_of_isPullback (TripleGluing.isPullback_glue (qV := modulePushforward B S hS v)
+  (sections_of_isPullback (CategoryTheory.TripleGluing.isPullback_glue (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h) T) W).1 p q
@@ -218,7 +220,7 @@ theorem glue_sections_ext (p q : ((TripleGluing.glueFunctor (qV := modulePushfor
 
 /-- **The two coordinates of a section of the glued module over a chart are compatible**: `φ`
 carries the chart section of the first over `W_U` to the chart section of the second. -/
-theorem glue_sections_compat (p : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+theorem glue_sections_compat (p : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W)) :
@@ -227,7 +229,7 @@ theorem glue_sections_compat (p : ((TripleGluing.glueFunctor (qV := modulePushfo
           (targetDiagram t v ht hv htv W) (gluePr₁ t v a u' h hv T W p)) =
       modulePullbackChartSection B S hS a T.ambient
         (ambientDiagram t v a u' h ha hu' htv hau W) (gluePr₂ t v a u' h hu' T W p) := by
-  have hc0 := sheafOfModules_comp_eq_apply (TripleGluing.isPullback_glue
+  have hc0 := sheafOfModules_comp_eq_apply (CategoryTheory.TripleGluing.isPullback_glue
     (qV := modulePushforward B S hS v) (qA := modulePushforward B S hS u')
     (modulePullbackAdjunction B S hS t) (modulePullbackAdjunction B S hS a)
     (modulePushforwardCompIso B S hS t v) (compTransport a u' (t ≫ v) h) T).w _ p
@@ -244,7 +246,7 @@ theorem glue_sections_exists (x : T.target.val.obj (op ((smallBaseChange B S hS 
         (modulePullbackChartSection B S hS t T.target (targetDiagram t v ht hv htv W) x) =
       modulePullbackChartSection B S hS a T.ambient
         (ambientDiagram t v a u' h ha hu' htv hau W) y) :
-    ∃ p : ((TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
+    ∃ p : ((CategoryTheory.TripleGluing.glueFunctor (qV := modulePushforward B S hS v)
     (qA := modulePushforward B S hS u') (modulePullbackAdjunction B S hS t)
     (modulePullbackAdjunction B S hS a) (modulePushforwardCompIso B S hS t v)
     (compTransport a u' (t ≫ v) h)).obj T).val.obj (op W),
@@ -255,7 +257,7 @@ theorem glue_sections_exists (x : T.target.val.obj (op ((smallBaseChange B S hS 
   have h2 := chartModProj_ambientMap_of_comp t a u' ha hu' hau h htv T W y'
   rw [hx'] at h1
   rw [hy'] at h2
-  have hpb := (sections_of_isPullback (TripleGluing.isPullback_glue
+  have hpb := (sections_of_isPullback (CategoryTheory.TripleGluing.isPullback_glue
     (qV := modulePushforward B S hS v) (qA := modulePushforward B S hS u')
     (modulePullbackAdjunction B S hS t) (modulePullbackAdjunction B S hS a)
     (modulePushforwardCompIso B S hS t v) (compTransport a u' (t ≫ v) h) T) W).2 x' y'
@@ -271,3 +273,4 @@ end PushoutModules
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,13 +31,15 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -265,3 +267,4 @@ theorem exists_firstChernCapCycleMap_closedSubspaceCyclePushforward_sub_eq_cycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

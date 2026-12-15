@@ -116,14 +116,14 @@ complex `Stacks.SimplicialModules.mooreAbSheafCochain` of the abelian-coefficien
 degree. -/
 def fibrewiseMooreAbSheafIso :
     fibrewise J AddCommGrpCat.{w} ⋙
-        alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{w}) ≅
+        AlgebraicTopology.alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{w}) ≅
       sheafToPresheaf (projectionTopology C J) AddCommGrpCat.{w} ⋙ mooreAbSheafCochain J :=
   Functor.isoWhiskerRight (fibrewiseIsoCurry C J)
-      (alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{w})) ≪≫
+      (AlgebraicTopology.alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{w})) ≪≫
     Functor.isoWhiskerLeft
       (sheafToPresheaf (projectionTopology C J) AddCommGrpCat.{w} ⋙
         simplicialCurry (C := C) AddCommGrpCat.{w})
-      (alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+      (AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
         (presheafToSheaf J AddCommGrpCat.{w})).symm
 
 end Abelian
@@ -148,11 +148,11 @@ def mooreModToSheafIso :
         (𝟭 SimplexCategory) (SheafOfModules.{w} O) ⋙
         (SheafOfModules.toSheaf.{w} O).mapHomologicalComplex (ComplexShape.up ℤ) ≅
       SheafOfModules.toSheaf.{w} (projectionRing C J O) ⋙ fibrewise J AddCommGrpCat.{w} ⋙
-        alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{w}) :=
+        AlgebraicTopology.alternatingFaceMapCochainComplex (Sheaf J AddCommGrpCat.{w}) :=
   Functor.isoWhiskerLeft (fibrewiseMod C J O)
-      (alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+      (AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
         (SheafOfModules.toSheaf.{w} O)) ≪≫
-    eqToIso (congrArg (fun F => F ⋙ alternatingFaceMapCochainComplex
+    eqToIso (congrArg (fun F => F ⋙ AlgebraicTopology.alternatingFaceMapCochainComplex
       (Sheaf J AddCommGrpCat.{w})) (fibrewiseMod_comp_toSheaf C J O))
 
 /-- **The splice.** The module-coefficient Moore complex of a sheaf of `π^{-1}O`-modules, read on

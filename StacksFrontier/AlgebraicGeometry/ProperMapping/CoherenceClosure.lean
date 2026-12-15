@@ -85,21 +85,21 @@ variable {X : Type u} [TopologicalSpace X]
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/Coherent.lean`: the two classes have the same two
 fields. -/
 theorem stacksIsCoherent {M : SheafOfModules.{u} R}
-    (h : _root_.SheafOfModules.IsCoherent M) : Stacks.SheafOfModules.IsCoherent M :=
+    (h : Root.SheafOfModules.IsCoherent M) : Stacks.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- The coherence predicate of
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/Coherent.lean` implies the one of
 Stacks Tag 01BW: the two classes have the same two fields. -/
 theorem isCoherent_of_stacks {M : SheafOfModules.{u} R}
-    (h : Stacks.SheafOfModules.IsCoherent M) : _root_.SheafOfModules.IsCoherent M :=
+    (h : Stacks.SheafOfModules.IsCoherent M) : Root.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- **The two coherence predicates on this branch are the same condition.** Both say that the
 module is of finite type and that over every open the kernel of every map from a finite free
 module into its restriction is of finite type. -/
 theorem isCoherent_iff (M : SheafOfModules.{u} R) :
-    _root_.SheafOfModules.IsCoherent M ↔ Stacks.SheafOfModules.IsCoherent M :=
+    Root.SheafOfModules.IsCoherent M ↔ Stacks.SheafOfModules.IsCoherent M :=
   ⟨stacksIsCoherent, isCoherent_of_stacks⟩
 
 /-! ### Kernels, images, cokernels and extensions -/
@@ -107,15 +107,15 @@ theorem isCoherent_iff (M : SheafOfModules.{u} R) :
 /-- **Stacks Project, Tag 01BY (2).** The kernel of a morphism from a module of finite type to a
 coherent module is of finite type. -/
 theorem isFiniteType_kernel_of_isCoherent {M N : SheafOfModules.{u} R} [M.IsFiniteType]
-    (hN : _root_.SheafOfModules.IsCoherent N) (φ : M ⟶ N) : (kernel φ).IsFiniteType :=
+    (hN : Root.SheafOfModules.IsCoherent N) (φ : M ⟶ N) : (kernel φ).IsFiniteType :=
   have := stacksIsCoherent hN
   Stacks.SheafOfModules.isFiniteType_kernel_of_isCoherent φ
 
 /-- **Stacks Project, Tag 01BY (3), kernels.** The kernel of a morphism of coherent modules is
 coherent. -/
 theorem isCoherent_kernel {M N : SheafOfModules.{u} R}
-    (hM : _root_.SheafOfModules.IsCoherent M) (hN : _root_.SheafOfModules.IsCoherent N)
-    (φ : M ⟶ N) : _root_.SheafOfModules.IsCoherent (kernel φ) :=
+    (hM : Root.SheafOfModules.IsCoherent M) (hN : Root.SheafOfModules.IsCoherent N)
+    (φ : M ⟶ N) : Root.SheafOfModules.IsCoherent (kernel φ) :=
   have := stacksIsCoherent hM
   have := stacksIsCoherent hN
   isCoherent_of_stacks (Stacks.SheafOfModules.isCoherent_kernel φ)
@@ -123,24 +123,24 @@ theorem isCoherent_kernel {M N : SheafOfModules.{u} R}
 /-- **Stacks Project, Tag 01BY (4).** The middle term of a short exact sequence of modules whose
 outer terms are coherent is coherent. -/
 theorem isCoherent_X₂_of_shortExact {S : ShortComplex (SheafOfModules.{u} R)} (hS : S.ShortExact)
-    (h₁ : _root_.SheafOfModules.IsCoherent S.X₁) (h₃ : _root_.SheafOfModules.IsCoherent S.X₃) :
-    _root_.SheafOfModules.IsCoherent S.X₂ :=
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁) (h₃ : Root.SheafOfModules.IsCoherent S.X₃) :
+    Root.SheafOfModules.IsCoherent S.X₂ :=
   isCoherent_of_stacks (Stacks.SheafOfModules.isCoherent_X₂_of_shortExact hS
     (stacksIsCoherent h₁) (stacksIsCoherent h₃))
 
 /-- **Stacks Project, Tag 01BY (3), cokernels.** The third term of a short exact sequence of
 modules whose first two terms are coherent is coherent. -/
 theorem isCoherent_X₃_of_shortExact {S : ShortComplex (SheafOfModules.{u} R)} (hS : S.ShortExact)
-    (h₁ : _root_.SheafOfModules.IsCoherent S.X₁) (h₂ : _root_.SheafOfModules.IsCoherent S.X₂) :
-    _root_.SheafOfModules.IsCoherent S.X₃ :=
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁) (h₂ : Root.SheafOfModules.IsCoherent S.X₂) :
+    Root.SheafOfModules.IsCoherent S.X₃ :=
   isCoherent_of_stacks (Stacks.SheafOfModules.isCoherent_X₃_of_shortExact hS
     (stacksIsCoherent h₁) (stacksIsCoherent h₂))
 
 /-- **The image of a morphism of coherent modules is coherent.** It is a quotient of the source,
 hence of finite type, and a submodule of the target, so [Stacks, Tag 01BY] (1) applies. -/
 theorem isCoherent_image {M N : SheafOfModules.{u} R}
-    (hM : _root_.SheafOfModules.IsCoherent M) (hN : _root_.SheafOfModules.IsCoherent N)
-    (φ : M ⟶ N) : _root_.SheafOfModules.IsCoherent (Abelian.image φ) :=
+    (hM : Root.SheafOfModules.IsCoherent M) (hN : Root.SheafOfModules.IsCoherent N)
+    (φ : M ⟶ N) : Root.SheafOfModules.IsCoherent (Abelian.image φ) :=
   have := stacksIsCoherent hM
   have := stacksIsCoherent hN
   have : (Abelian.image φ).IsFiniteType :=
@@ -151,8 +151,8 @@ theorem isCoherent_image {M N : SheafOfModules.{u} R}
 is coherent: the image is coherent, and the cokernel is the third term of the short exact
 sequence exhibiting the image as the kernel of the cokernel projection. -/
 theorem isCoherent_cokernel {M N : SheafOfModules.{u} R}
-    (hM : _root_.SheafOfModules.IsCoherent M) (hN : _root_.SheafOfModules.IsCoherent N)
-    (φ : M ⟶ N) : _root_.SheafOfModules.IsCoherent (cokernel φ) :=
+    (hM : Root.SheafOfModules.IsCoherent M) (hN : Root.SheafOfModules.IsCoherent N)
+    (φ : M ⟶ N) : Root.SheafOfModules.IsCoherent (cokernel φ) :=
   have hse : (ShortComplex.kernelSequence (cokernel.π φ)).ShortExact :=
     { exact := ShortComplex.kernelSequence_exact _
       mono_f := inferInstance
@@ -163,8 +163,8 @@ theorem isCoherent_cokernel {M N : SheafOfModules.{u} R}
 
 /-- **A finite direct sum of coherent modules is coherent.** -/
 theorem isCoherent_sigma {J : Type*} [Finite J] (M : J → SheafOfModules.{u} R)
-    [HasCoproduct M] (hM : ∀ j, _root_.SheafOfModules.IsCoherent (M j)) :
-    _root_.SheafOfModules.IsCoherent (∐ M) :=
+    [HasCoproduct M] (hM : ∀ j, Root.SheafOfModules.IsCoherent (M j)) :
+    Root.SheafOfModules.IsCoherent (∐ M) :=
   isCoherent_of_stacks
     (Stacks.SheafOfModules.isCoherent_sigma M fun j => stacksIsCoherent (hM j))
 
@@ -173,7 +173,7 @@ theorem isCoherent_sigma {J : Type*} [Finite J] (M : J → SheafOfModules.{u} R)
 /-- Coherence of a module gives the local condition
 `Stacks.SheafOfModules.IsCoherentOn` on every open. -/
 theorem isCoherentOn_of_isCoherent (M : SheafOfModules.{u} R)
-    (hM : _root_.SheafOfModules.IsCoherent M) (W : Opens X) :
+    (hM : Root.SheafOfModules.IsCoherent M) (W : Opens X) :
     Stacks.SheafOfModules.IsCoherentOn M W :=
   have := stacksIsCoherent hM
   Stacks.SheafOfModules.isCoherentOn_of_isCoherent M W
@@ -184,14 +184,14 @@ the proof of [Stacks, Tag 02O5]. -/
 theorem isCoherent_of_coversTop (M : SheafOfModules.{u} R) {I : Type u} (V : I → Opens X)
     (hV : (Opens.grothendieckTopology X).CoversTop V)
     (hM : ∀ i, Stacks.SheafOfModules.IsCoherentOn M (V i)) :
-    _root_.SheafOfModules.IsCoherent M :=
+    Root.SheafOfModules.IsCoherent M :=
   isCoherent_of_stacks (Stacks.SheafOfModules.isCoherent_of_coversTop M V hV hM)
 
 /-- Coherence is equivalent to coherence on each member of a covering family of opens: the local
 form loses nothing. -/
 theorem isCoherent_iff_isCoherentOn_of_coversTop (M : SheafOfModules.{u} R) {I : Type u}
     (V : I → Opens X) (hV : (Opens.grothendieckTopology X).CoversTop V) :
-    _root_.SheafOfModules.IsCoherent M ↔ ∀ i, Stacks.SheafOfModules.IsCoherentOn M (V i) :=
+    Root.SheafOfModules.IsCoherent M ↔ ∀ i, Stacks.SheafOfModules.IsCoherentOn M (V i) :=
   ⟨fun h i => isCoherentOn_of_isCoherent M h (V i), isCoherent_of_coversTop M V hV⟩
 
 end Stacks.AlgebraicGeometry.ProperMapping

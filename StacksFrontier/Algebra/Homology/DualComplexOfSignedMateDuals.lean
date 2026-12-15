@@ -45,15 +45,17 @@ This is the verification [Stacks, Tag 0FP9] omits, at the level of complexes.
 * [Stacks Project, Tag 0FFV](https://stacks.math.columbia.edu/tag/0FFV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Category Limits MonoidalCategory GradedObject
-open CategoryTheory.GradedObject.Monoidal
+open _root_.CategoryTheory CategoryTheory.Category Limits MonoidalCategory GradedObject
+open _root_.CategoryTheory.GradedObject.Monoidal
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v u
 
 namespace CategoryTheory.ExactPairing
+open scoped _root_.CategoryTheory.ExactPairing
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
@@ -103,6 +105,7 @@ lemma isZero_tensor_of_isZero_left [Preadditive C] [MonoidalPreadditive C] (X Y 
 end CategoryTheory.ExactPairing
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C] [HasZeroObject C]
@@ -119,7 +122,7 @@ variable (K L : CochainComplex C ℤ) (p : ∀ n : ℤ, ExactPairing (K.X n) (L.
 differential of `SheafHom^•(ℱ^•, 𝒪)` of [Stacks, Tag 0FP9] has this form. -/
 def IsSignedMateDual : Prop :=
   ∀ n : ℤ, L.d (-(n + 1)) (-n) =
-    (n.negOnePow : ℤˣ) • ExactPairing.mate (p n) (p (n + 1)) (K.d n (n + 1))
+    (n.negOnePow : ℤˣ) • CategoryTheory.ExactPairing.mate (p n) (p (n + 1)) (K.d n (n + 1))
 
 /-- The `(n+1, -n)` component of `ηₙ` followed by the differential of `K ⊗ L`. -/
 noncomputable def coevD (n : ℤ) : 𝟙_ C ⟶ (K ⊗ L).X 1 :=
@@ -129,7 +132,7 @@ noncomputable def coevD (n : ℤ) : 𝟙_ C ⟶ (K ⊗ L).X 1 :=
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), X₁.HasTensor₄ObjExt X₂ X₃ X₄] in
 /-- In a degree where `K` vanishes, `ηₙ` vanishes, hence so does the component. -/
 lemma coevD_eq_zero_of_isZero (n : ℤ) (h : IsZero (K.X n)) : coevD K L p n = 0 := by
-  rw [coevD, (ExactPairing.isZero_tensor_of_isZero_left (K.X n) (L.X (-n)) h).eq_of_tgt
+  rw [coevD, (CategoryTheory.ExactPairing.isZero_tensor_of_isZero_left (K.X n) (L.X (-n)) h).eq_of_tgt
     (p n).coevaluation' 0, zero_comp]
 
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), X₁.HasTensor₄ObjExt X₂ X₃ X₄] in
@@ -150,7 +153,7 @@ lemma coevD_shift (hd : IsSignedMateDual K L p) (n m b : ℤ)
   subst hnm
   rw [hd m]
   simp only [units_smul_whiskerLeft, Linear.units_smul_comp, Linear.comp_units_smul, smul_smul]
-  rw [← assoc, ExactPairing.coevaluation_comp_mate (p m) (p (m + 1)) (K.d m (m + 1)), coevD,
+  rw [← assoc, CategoryTheory.ExactPairing.coevaluation_comp_mate (p m) (p (m + 1)) (K.d m (m + 1)), coevD,
     Int.negOnePow_succ]
   simp
 
@@ -216,8 +219,8 @@ omit [HasZeroObject C]
 /-- The evaluation in degree zero reads off the degreewise evaluation on the summand `(-b, b)`. -/
 lemma ι_comp_totalEval (b : ℤ) (h : -b + b = 0) :
     HomologicalComplex.ιTensorObj L K (-b) b 0 h ≫
-        GradedObject.Monoidal.totalEval K.X L.X p = (p b).evaluation' := by
-  rw [GradedObject.Monoidal.totalEval]
+        CategoryTheory.GradedObject.Monoidal.totalEval K.X L.X p = (p b).evaluation' := by
+  rw [CategoryTheory.GradedObject.Monoidal.totalEval]
   refine Eq.trans (GradedObject.Monoidal.ι_tensorObjDesc
     (X₁ := L.X) (X₂ := K.X) _ (-b) b h) ?_
   simp
@@ -229,7 +232,7 @@ omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), X₁.HasTensor₄ObjExt X�
 /-- The same, with a differential `L^A ⟶ L^c` of `L` prefixed, for any `c = -b`. -/
 lemma d_ι_comp_totalEval (b c A : ℤ) (hc : c = -b) (h : c + b = 0) :
     (L.d A c ▷ K.X b) ≫ HomologicalComplex.ιTensorObj L K c b 0 h ≫
-        GradedObject.Monoidal.totalEval K.X L.X p =
+        CategoryTheory.GradedObject.Monoidal.totalEval K.X L.X p =
       (L.d A (-b) ▷ K.X b) ≫ (p b).evaluation' := by
   subst hc
   rw [ι_comp_totalEval K L p b h]
@@ -261,7 +264,7 @@ lemma evalSummand (hd : IsSignedMateDual K L p) (n a : ℤ)
     d_ι_comp_evalZero K L p n (-(n + 1) + 1) (-(n + 1)) (by omega) (by omega),
     ι_comp_evalZero K L p (n + 1) (by omega)]
   rw [hd n, units_smul_whiskerRight, Linear.units_smul_comp,
-    ExactPairing.mate_comp_evaluation (p n) (p (n + 1)) (K.d n (n + 1)),
+    CategoryTheory.ExactPairing.mate_comp_evaluation (p n) (p (n + 1)) (K.d n (n + 1)),
     show (-(n + 1) : ℤ).negOnePow = -(n.negOnePow) from by
       rw [Int.negOnePow_neg, Int.negOnePow_succ]]
   simp
@@ -279,17 +282,17 @@ omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), X₁.HasTensor₄ObjExt X�
 zero vanishes. -/
 lemma totalCoev_comp_d_of_isSignedMateDual (s : Finset ℤ) (hbd : ∀ m : ℤ, m ∉ s → IsZero (K.X m))
     (hd : IsSignedMateDual K L p) :
-    GradedObject.Monoidal.totalCoev K.X L.X s p ≫ (K ⊗ L).d 0 1 = 0 :=
+    CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X s p ≫ (K ⊗ L).d 0 1 = 0 :=
   coevSum_comp_d K L p s hbd hd
 
 /-- The degree-zero component of the graded coevaluation followed by the differential of `K ⊗ L`
 out of degree zero vanishes. -/
 lemma gradedCoev_comp_d (s : Finset ℤ) (hbd : ∀ m : ℤ, m ∉ s → IsZero (K.X m))
     (hd : IsSignedMateDual K L p) :
-    GradedObject.Monoidal.gradedCoev K.X L.X s p 0 ≫ (K ⊗ L).d 0 1 = 0 :=
+    CategoryTheory.GradedObject.Monoidal.gradedCoev K.X L.X s p 0 ≫ (K ⊗ L).d 0 1 = 0 :=
   Eq.trans
     (congrArg (fun φ => φ ≫ (K ⊗ L).d 0 1)
-      (GradedObject.Monoidal.gradedCoev_zero K.X L.X s p))
+      (CategoryTheory.GradedObject.Monoidal.gradedCoev_zero K.X L.X s p))
     (Eq.trans (assoc _ _ _)
       (Eq.trans (congrArg (fun φ => GradedObject.Monoidal.tensorUnit₀.hom ≫ φ)
         (totalCoev_comp_d_of_isSignedMateDual K L p s hbd hd)) comp_zero))
@@ -297,10 +300,10 @@ lemma gradedCoev_comp_d (s : Finset ℤ) (hbd : ∀ m : ℤ, m ∉ s → IsZero 
 /-- The differential of `L ⊗ K` into degree zero followed by the degree-zero component of the
 graded evaluation vanishes. -/
 lemma d_comp_gradedEval (hd : IsSignedMateDual K L p) :
-    (L ⊗ K).d (-1) 0 ≫ GradedObject.Monoidal.gradedEval K.X L.X p 0 = 0 :=
+    (L ⊗ K).d (-1) 0 ≫ CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p 0 = 0 :=
   Eq.trans
     (congrArg (fun φ => (L ⊗ K).d (-1) 0 ≫ φ)
-      (GradedObject.Monoidal.gradedEval_zero K.X L.X p))
+      (CategoryTheory.GradedObject.Monoidal.gradedEval_zero K.X L.X p))
     (Eq.trans (assoc _ _ _).symm
       (Eq.trans (congrArg (fun φ => φ ≫ GradedObject.Monoidal.tensorUnit₀.inv)
         (d_comp_evalZero_of_isSignedMateDual K L p hd)) zero_comp))
@@ -309,11 +312,11 @@ lemma d_comp_gradedEval (hd : IsSignedMateDual K L p) :
 noncomputable def dualCoevX (s : Finset ℤ) (i : ℤ) :
     (𝟙_ (CochainComplex C ℤ)).X i ⟶ (K ⊗ L).X i :=
   (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i ≫
-    GradedObject.Monoidal.gradedCoev K.X L.X s p i
+    CategoryTheory.GradedObject.Monoidal.gradedCoev K.X L.X s p i
 
 /-- The degree-`i` component of the candidate evaluation of complexes. -/
 noncomputable def dualEvalX (i : ℤ) : (L ⊗ K).X i ⟶ (𝟙_ (CochainComplex C ℤ)).X i :=
-  GradedObject.Monoidal.gradedEval K.X L.X p i ≫
+  CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p i ≫
     (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).hom i
 
 /-- The degree-zero component of the candidate coevaluation of complexes followed by the
@@ -378,16 +381,16 @@ noncomputable def exactPairingOfSignedMateDual (s : Finset ℤ)
     (by
       funext i
       change (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i ≫
-          GradedObject.Monoidal.gradedCoev K.X L.X s p i =
+          CategoryTheory.GradedObject.Monoidal.gradedCoev K.X L.X s p i =
         (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i ≫
-          (GradedObject.Monoidal.gradedCoev K.X L.X s p i ≫ 𝟙 _)
+          (CategoryTheory.GradedObject.Monoidal.gradedCoev K.X L.X s p i ≫ 𝟙 _)
       exact (whisker_eq ((HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i)
-        (Category.comp_id (GradedObject.Monoidal.gradedCoev K.X L.X s p i))).symm)
+        (Category.comp_id (CategoryTheory.GradedObject.Monoidal.gradedCoev K.X L.X s p i))).symm)
     (by
       funext i
-      change GradedObject.Monoidal.gradedEval K.X L.X p i ≫
+      change CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p i ≫
           (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).hom i =
-        𝟙 _ ≫ (GradedObject.Monoidal.gradedEval K.X L.X p i ≫
+        𝟙 _ ≫ (CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p i ≫
           (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).hom i)
       exact (Category.id_comp _).symm)
 
@@ -438,7 +441,7 @@ lemma map_coevSum_comp_d (i : ι) (s : Finset ℤ) (hbd : ∀ m : ℤ, m ∉ s �
         MonoidalPreadditive.zero_whiskerRight]
       simp
     · rw [coevD, Functor.map_comp,
-        (GradedObject.Monoidal.isZero_map_tensor_of_isZero_map_left F i (K.X n) (L.X (-n))
+        (CategoryTheory.GradedObject.Monoidal.isZero_map_tensor_of_isZero_map_left F i (K.X n) (L.X (-n))
           (hbd n h)).eq_of_tgt ((F i).map (p n).coevaluation') 0, zero_comp]
   have e1 : ∑ n ∈ s.filter (fun m => m + 1 ∈ s), (F i).map (coevD K L p n) =
       ∑ n ∈ s, (F i).map (coevD K L p n) :=
@@ -458,7 +461,7 @@ lemma map_coevSum_comp_d (i : ι) (s : Finset ℤ) (hbd : ∀ m : ℤ, m ∉ s �
 variable (hF : JointlyFaithful F) (t : ι → Finset ℤ)
   (ht : ∀ i, ∀ n, n ∉ t i → IsZero ((F i).obj (K.X n)))
   (θ : 𝟙_ C ⟶ (K ⊗ L).X 0)
-  (hθ : ∀ i, (F i).map θ = (F i).map (GradedObject.Monoidal.totalCoev K.X L.X (t i) p))
+  (hθ : ∀ i, (F i).map θ = (F i).map (CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X (t i) p))
 
 include hF ht hθ in
 omit [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), X₁.HasTensor₄ObjExt X₂ X₃ X₄] in
@@ -467,9 +470,9 @@ lemma comp_d_of_locallyFinite (hd : IsSignedMateDual K L p) : θ ≫ (K ⊗ L).d
   hF.map_injective fun i =>
     calc (F i).map (θ ≫ (K ⊗ L).d 0 1) = (F i).map θ ≫ (F i).map ((K ⊗ L).d 0 1) :=
           (F i).map_comp _ _
-      _ = (F i).map (GradedObject.Monoidal.totalCoev K.X L.X (t i) p) ≫
+      _ = (F i).map (CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X (t i) p) ≫
             (F i).map ((K ⊗ L).d 0 1) := congrArg (· ≫ (F i).map ((K ⊗ L).d 0 1)) (hθ i)
-      _ = (F i).map (GradedObject.Monoidal.totalCoev K.X L.X (t i) p ≫ (K ⊗ L).d 0 1) :=
+      _ = (F i).map (CategoryTheory.GradedObject.Monoidal.totalCoev K.X L.X (t i) p ≫ (K ⊗ L).d 0 1) :=
           ((F i).map_comp _ _).symm
       _ = 0 := map_coevSum_comp_d K L p F i (t i) (ht i) hd
       _ = (F i).map 0 := ((F i).map_zero _ _).symm
@@ -477,16 +480,16 @@ lemma comp_d_of_locallyFinite (hd : IsSignedMateDual K L p) : θ ≫ (K ⊗ L).d
 /-- `gradedCoevOf θ` followed by the differential out of degree zero vanishes when `θ` followed by
 it does. -/
 lemma gradedCoevOf_comp_d (hθd : θ ≫ (K ⊗ L).d 0 1 = 0) :
-    GradedObject.Monoidal.gradedCoevOf K.X L.X θ 0 ≫ (K ⊗ L).d 0 1 = 0 :=
+    CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X θ 0 ≫ (K ⊗ L).d 0 1 = 0 :=
   Eq.trans
-    (congrArg (fun φ => φ ≫ (K ⊗ L).d 0 1) (GradedObject.Monoidal.gradedCoevOf_zero K.X L.X θ))
+    (congrArg (fun φ => φ ≫ (K ⊗ L).d 0 1) (CategoryTheory.GradedObject.Monoidal.gradedCoevOf_zero K.X L.X θ))
     (Eq.trans (assoc _ _ _)
       (Eq.trans (congrArg (fun φ => GradedObject.Monoidal.tensorUnit₀.hom ≫ φ) hθd) comp_zero))
 
 /-- The coevaluation of complexes whose degree-zero component is `θ`. -/
 noncomputable def dualCoevalOf (hθd : θ ≫ (K ⊗ L).d 0 1 = 0) : 𝟙_ (CochainComplex C ℤ) ⟶ K ⊗ L where
   f i := (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i ≫
-    GradedObject.Monoidal.gradedCoevOf K.X L.X θ i
+    CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X θ i
   comm' i j hij := by
     rw [show (𝟙_ (CochainComplex C ℤ)).d i j = 0 from HomologicalComplex.single_obj_d .., zero_comp]
     by_cases hi : i = 0
@@ -511,25 +514,25 @@ noncomputable def exactPairingOfSignedMateDualOfLocallyFinite (hd : IsSignedMate
     ExactPairing K L :=
   letI := forgetMonoidal (C := C)
   letI : ExactPairing ((forgetGraded (C := C)).obj K) ((forgetGraded (C := C)).obj L) :=
-    GradedObject.Monoidal.exactPairingOfLocallyFinite (toGradedObject K) (toGradedObject L) p
+    CategoryTheory.GradedObject.Monoidal.exactPairingOfLocallyFinite (toGradedObject K) (toGradedObject L) p
       F hF t ht θ hθ
   ExactPairing.ofFaithful (forgetGraded (C := C)) (dualEval K L p hd)
     (dualCoevalOf K L θ (comp_d_of_locallyFinite K L p F hF t ht θ hθ hd))
     (by
       funext i
-      change GradedObject.Monoidal.gradedEval K.X L.X p i ≫
+      change CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p i ≫
           (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).hom i =
-        𝟙 _ ≫ (GradedObject.Monoidal.gradedEval K.X L.X p i ≫
+        𝟙 _ ≫ (CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p i ≫
           (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).hom i)
       exact (Category.id_comp _).symm)
     (by
       funext i
       change (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i ≫
-          GradedObject.Monoidal.gradedCoevOf K.X L.X θ i =
+          CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X θ i =
         (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i ≫
-          (GradedObject.Monoidal.gradedCoevOf K.X L.X θ i ≫ 𝟙 _)
+          (CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X θ i ≫ 𝟙 _)
       exact (whisker_eq ((HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv i)
-        (Category.comp_id (GradedObject.Monoidal.gradedCoevOf K.X L.X θ i))).symm)
+        (Category.comp_id (CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X θ i))).symm)
 
 /-- The coevaluation of `exactPairingOfSignedMateDualOfLocallyFinite` is `θ` in degree zero. -/
 lemma coevaluation_exactPairingOfSignedMateDualOfLocallyFinite (hd : IsSignedMateDual K L p) :
@@ -537,8 +540,8 @@ lemma coevaluation_exactPairingOfSignedMateDualOfLocallyFinite (hd : IsSignedMat
     (η_ K L).f 0 = (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv 0 ≫
       GradedObject.Monoidal.tensorUnit₀.hom ≫ θ := by
   change (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv 0 ≫
-      GradedObject.Monoidal.gradedCoevOf K.X L.X θ 0 = _
-  exact whisker_eq _ (GradedObject.Monoidal.gradedCoevOf_zero K.X L.X θ)
+      CategoryTheory.GradedObject.Monoidal.gradedCoevOf K.X L.X θ 0 = _
+  exact whisker_eq _ (CategoryTheory.GradedObject.Monoidal.gradedCoevOf_zero K.X L.X θ)
 
 /-- The evaluation of `exactPairingOfSignedMateDualOfLocallyFinite` is `ε = ∑ εₙ`. -/
 lemma evaluation_exactPairingOfSignedMateDualOfLocallyFinite (hd : IsSignedMateDual K L p) :
@@ -552,12 +555,12 @@ degree-zero component on the summand `(n, -n)` of `(K ⊗ L)^0` is `ηₙ`. -/
 lemma coevaluation_comp_πTensorObj_exactPairingOfSignedMateDualOfLocallyFinite
     (hd : IsSignedMateDual K L p) (n : ℤ) :
     letI := exactPairingOfSignedMateDualOfLocallyFinite K L p F hF t ht θ hθ hd
-    (η_ K L).f 0 ≫ GradedObject.Monoidal.πTensorObj K.X L.X n (-n) 0 (add_neg_cancel n) =
+    (η_ K L).f 0 ≫ CategoryTheory.GradedObject.Monoidal.πTensorObj K.X L.X n (-n) 0 (add_neg_cancel n) =
       ((HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).inv 0 ≫
         GradedObject.Monoidal.tensorUnit₀.hom) ≫ (p n).coevaluation' := by
   rw [coevaluation_exactPairingOfSignedMateDualOfLocallyFinite]
   exact (Category.assoc _ _ _).trans ((whisker_eq _ ((Category.assoc _ _ _).trans
-    (whisker_eq _ (GradedObject.Monoidal.comp_πTensorObj_of_locallyFinite K.X L.X p F hF t ht θ
+    (whisker_eq _ (CategoryTheory.GradedObject.Monoidal.comp_πTensorObj_of_locallyFinite K.X L.X p F hF t ht θ
       hθ n)))).trans (Category.assoc _ _ _).symm)
 
 /-- **The evaluation of `exactPairingOfSignedMateDualOfLocallyFinite` is `∑ εₙ`**: its
@@ -569,9 +572,9 @@ lemma ιTensorObj_comp_evaluation_exactPairingOfSignedMateDualOfLocallyFinite
       (p n).evaluation' ≫ GradedObject.Monoidal.tensorUnit₀.inv ≫
         (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).hom 0 := by
   change HomologicalComplex.ιTensorObj L K (-n) n 0 (neg_add_cancel n) ≫
-      (GradedObject.Monoidal.gradedEval K.X L.X p 0 ≫
+      (CategoryTheory.GradedObject.Monoidal.gradedEval K.X L.X p 0 ≫
         (HomologicalComplex.tensorUnitIso C (ComplexShape.up ℤ)).hom 0) = _
-  rw [GradedObject.Monoidal.gradedEval_zero]
+  rw [CategoryTheory.GradedObject.Monoidal.gradedEval_zero]
   exact (whisker_eq _ (Category.assoc _ _ _)).trans ((Category.assoc _ _ _).symm.trans
     (eq_whisker (ι_comp_totalEval K L p n (neg_add_cancel n)) _))
 
@@ -580,3 +583,4 @@ end LocallyFinite
 end CochainComplex
 
 end
+end Stacks

@@ -64,6 +64,7 @@ transported.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -73,7 +74,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -146,3 +147,4 @@ lemma componentDerivedTensorIso_hom_app_model
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

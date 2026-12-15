@@ -55,14 +55,16 @@ functors `π⁻¹`, `ε⁻¹` with their actions on `D⁺`.
 * [Stacks Project, Tag 0EZA](https://stacks.math.columbia.edu/tag/0EZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ComparingTopologies
 open Stacks.Cohomology.Localization
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -76,7 +78,7 @@ variable (E : BigEtaleSite.{u}) (K : Precoverage E.Scheme)
   (hrefine : ∀ (U : E.Scheme) (R : Presieve U), R ∈ K U →
     ∃ S : Presieve U, S ∈ E.precoverage U ∧
       ∀ ⦃V : E.Scheme⦄ (v : V ⟶ U), S v →
-        ∃ (W : E.Scheme) (f : W ⟶ V), IsProper (E.inclusion.map f) ∧
+        ∃ (W : E.Scheme) (f : W ⟶ V), AlgebraicGeometry.IsProper (E.inclusion.map f) ∧
           Presieve.singleton f ∈ K V ∧
           ∃ T : Presieve W, T ∈ E.precoverage W ∧ T.FactorsThruAlong R (f ≫ v))
 
@@ -90,15 +92,15 @@ public def smallEtaleInclusionHomologyIso (X : E.Scheme)
     (L : DerivedCategory.Plus (Sheaf (SmallEtale.topology E X.obj X.property) Ab.{u + 1}))
     (i : ℤ) :
     (DerivedCategory.Plus.homologyFunctor (Sheaf (E.topology.over X) Ab.{u + 1}) i).obj
-        (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
           (SmallEtale.topology E X.obj X.property)
-          (E.topology.over X)).mapDerivedCategoryPlus.obj L) ≅
+          (E.topology.over X))).obj L) ≅
       ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
           (SmallEtale.topology E X.obj X.property) (E.topology.over X)).obj
         ((DerivedCategory.Plus.homologyFunctor _ i).obj L) :=
-  (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
     (SmallEtale.topology E X.obj X.property)
-    (E.topology.over X)).mapDerivedCategoryHomologyIso i).app L.obj
+    (E.topology.over X)) i)).app L.obj
 
 /-- The cohomology sheaves of `π_X⁻¹L` lie in `𝒜'_X` when those of `L` are torsion. -/
 private theorem weakSerre_homology_pullback (X : E.Scheme)
@@ -108,9 +110,9 @@ private theorem weakSerre_homology_pullback (X : E.Scheme)
       ((DerivedCategory.Plus.homologyFunctor _ i).obj L)) (i : ℤ) :
     smallEtaleTorsionPullbackClass E X (E.topology.over X)
       ((DerivedCategory.Plus.homologyFunctor _ i).obj
-        (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
           (SmallEtale.topology E X.obj X.property)
-          (E.topology.over X)).mapDerivedCategoryPlus.obj L)) :=
+          (E.topology.over X))).obj L)) :=
   ⟨_, hL i, ⟨(smallEtaleInclusionHomologyIso E X L i).symm⟩⟩
 
 include hle hsheaf hR hrefine
@@ -151,8 +153,8 @@ public theorem isIso_derivedComparisonUnit_app_smallEtaleInclusion (X : E.Scheme
       (SmallEtale.topology E X.obj X.property)
       ((DerivedCategory.Plus.homologyFunctor _ i).obj L)) :
     IsIso ((derivedComparisonUnit (properEtaleCohomologyComparison E K hle hsheaf hR hrefine) X).app
-      (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
-        (SmallEtale.topology E X.obj X.property) (E.topology.over X)).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+        (SmallEtale.topology E X.obj X.property) (E.topology.over X))).obj
           L)) :=
   isIso_derivedComparisonUnit_app _ X _ (weakSerre_homology_pullback E X L hL)
 
@@ -168,21 +170,21 @@ is pasted from: `ε_Y⁻¹` applied to the base change map
 public def derivedSmallEtaleFineBaseChange {X Y : E.Scheme} (f : X ⟶ Y)
     (L : DerivedCategory.Plus (Sheaf (SmallEtale.topology E X.obj X.property) Ab.{u + 1})) :
     (abelianComparisonPullback K E.precoverage Y).rightDerivedFunctorPlus.obj
-        (((SmallEtale.inclusion E Y.obj Y.property).sheafPullback Ab.{u + 1}
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E Y.obj Y.property).sheafPullback Ab.{u + 1}
           (SmallEtale.topology E Y.obj Y.property)
-          (E.topology.over Y)).mapDerivedCategoryPlus.obj
+          (E.topology.over Y))).obj
           ((E.smallPushforward f Ab.{u + 1}).rightDerivedFunctorPlus.obj L)) ⟶
       (overPushforward K.toGrothendieck f).rightDerivedFunctorPlus.obj
         ((abelianComparisonPullback K E.precoverage X).rightDerivedFunctorPlus.obj
-          (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
             (SmallEtale.topology E X.obj X.property)
-            (E.topology.over X)).mapDerivedCategoryPlus.obj L)) :=
+            (E.topology.over X))).obj L)) :=
   (abelianComparisonPullback K E.precoverage Y).rightDerivedFunctorPlus.map
       (bigSmallEtaleDerivedPlusBaseChange E f (bigEtaleOver_topology_eq_of_obj E X)
         (bigEtaleOver_topology_eq_of_obj E Y) L) ≫
     (derivedComparisonBaseChange (properEtaleCohomologyComparison E K hle hsheaf hR hrefine)
-      f).app (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
-        (SmallEtale.topology E X.obj X.property) (E.topology.over X)).mapDerivedCategoryPlus.obj L)
+      f).app ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+        (SmallEtale.topology E X.obj X.property) (E.topology.over X))).obj L)
 
 /-- **Part (4) of Stacks 0DE4**, for a finer precoverage `K`, granted Stacks 095T: for a proper
 morphism `f : X ⟶ Y` and `L` in `D⁺(X_étale)` with torsion cohomology sheaves, the base change map
@@ -192,9 +194,9 @@ an isomorphism. Its first factor is invertible by Stacks 0DDJ (2) from Stacks 09
 and its second by Stacks 0EZF (2) at `π_X⁻¹L`, whose cohomology sheaves `π_X⁻¹H^i(L)` lie in
 `𝒜'_X`. -/
 public theorem isIso_derivedSmallEtaleFineBaseChange
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
-    {X Y : E.Scheme} (f : X ⟶ Y) (hf : IsProper (E.inclusion.map f))
+    {X Y : E.Scheme} (f : X ⟶ Y) (hf : AlgebraicGeometry.IsProper (E.inclusion.map f))
     (L : DerivedCategory.Plus (Sheaf (SmallEtale.topology E X.obj X.property) Ab.{u + 1}))
     (hL : ∀ i : ℤ, Stacks.Torsion.torsionSheafProperty.{u + 1}
       (SmallEtale.topology E X.obj X.property)
@@ -204,8 +206,8 @@ public theorem isIso_derivedSmallEtaleFineBaseChange
     (bigEtaleOver_topology_eq_of_obj E X) (bigEtaleOver_topology_eq_of_obj E Y) h095T hf L hL
   exact IsIso.comp_isIso' inferInstance <| isIso_derivedComparisonBaseChange_app
     (properEtaleCohomologyComparison E K hle hsheaf hR hrefine) f
-    (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
-      (SmallEtale.topology E X.obj X.property) (E.topology.over X)).mapDerivedCategoryPlus.obj L)
+    ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+      (SmallEtale.topology E X.obj X.property) (E.topology.over X))).obj L)
     (weakSerre_homology_pullback E X L hL)
 
 /-- **The base change map of part (2) of Stacks 0DE4**, for a finer precoverage `K`: for a
@@ -241,10 +243,10 @@ public def higherSmallEtaleFineBaseChange {X Y : E.Scheme} (f : X ⟶ Y)
   let H := DerivedCategory.Plus.homologyFunctor (Sheaf (K.toGrothendieck.over Y) Ab.{u + 1})
     (i : ℤ)
   (εY.mapIso (πY.mapIso ((Stacks.DerivedIndexing.rightDerivedIso wS i).app F)) ≪≫
-      εY.mapIso ((πY.mapDerivedCategoryHomologyIso (i : ℤ)).app
+      εY.mapIso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso πY (i : ℤ))).app
         (DerivedCategory.Plus.ι.obj (wS.rightDerivedFunctorPlus.obj M))).symm ≪≫
       ((Stacks.DerivedFunctor.exactRightDerivedPlusHomologyIso εY (i : ℤ)).app
-        (πY.mapDerivedCategoryPlus.obj (wS.rightDerivedFunctorPlus.obj M))).symm).hom ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus πY).obj (wS.rightDerivedFunctorPlus.obj M))).symm).hom ≫
     H.map (derivedSmallEtaleFineBaseChange E K hle hsheaf hR hrefine f M) ≫
     (H.mapIso (Ff.rightDerivedFunctorPlus.mapIso
       (εX.rightDerivedFunctorPlus.mapIso
@@ -260,9 +262,9 @@ morphism `f : X ⟶ Y` and a torsion abelian sheaf `F` on `X_étale`, the base c
 cohomology of the derived base change map of part (4) at `F` placed in degree zero, read through
 isomorphisms. -/
 public theorem isIso_higherSmallEtaleFineBaseChange
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
-    {X Y : E.Scheme} (f : X ⟶ Y) (hf : IsProper (E.inclusion.map f))
+    {X Y : E.Scheme} (f : X ⟶ Y) (hf : AlgebraicGeometry.IsProper (E.inclusion.map f))
     (F : Sheaf (SmallEtale.topology E X.obj X.property) Ab.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty.{u + 1} (SmallEtale.topology E X.obj X.property) F)
     (i : ℕ) :
@@ -287,12 +289,12 @@ public def derivedSmallEtaleFineUnit (X : E.Scheme)
     L ⟶ (abelianComparisonPushforward K E.precoverage hle X ⋙
         (SmallEtale.inclusion E X.obj X.property).sheafPushforwardContinuous Ab.{u + 1}
           (SmallEtale.topology E X.obj X.property) (E.topology.over X)).rightDerivedFunctorPlus.obj
-      ((abelianComparisonPullback
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback
           (properEtaleCohomologyComparison E K hle hsheaf hR hrefine).fineCoverage
           (properEtaleCohomologyComparison E K hle hsheaf hR hrefine).coarseCoverage
-          X).mapDerivedCategoryPlus.obj
-        (((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
-          (SmallEtale.topology E X.obj X.property) (E.topology.over X)).mapDerivedCategoryPlus.obj
+          X)).obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
+          (SmallEtale.topology E X.obj X.property) (E.topology.over X))).obj
             L)) :=
   let π := (SmallEtale.inclusion E X.obj X.property).sheafPullback Ab.{u + 1}
     (SmallEtale.topology E X.obj X.property) (E.topology.over X)
@@ -312,13 +314,13 @@ public def derivedSmallEtaleFineUnit (X : E.Scheme)
   haveI : PreservesFiniteColimits π :=
     smallEtaleInclusion_sheafPullback_over_preservesFiniteColimits E X
   haveI : π.Additive := smallEtaleInclusion_sheafPullback_over_additive E X
-  ((Functor.rightDerivedFunctorPlusIdIsoOf (π ⋙ πs) (asIso η).symm).app L).inv ≫
-    ((Functor.rightDerivedFunctorPlusCompIsoOfExact π πs _ (Iso.refl _)).app L).inv ≫
+  ((CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf (π ⋙ πs) (asIso η).symm).app L).inv ≫
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact π πs _ (Iso.refl _)).app L).inv ≫
     πs.rightDerivedFunctorPlus.map
-      ((Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus π).hom.app L ≫
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus π).hom.app L ≫
         (derivedComparisonUnit (properEtaleCohomologyComparison E K hle hsheaf hR hrefine) X).app
-          (π.mapDerivedCategoryPlus.obj L)) ≫
-    ((Functor.rightDerivedFunctorPlusCompIsoOfExact
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus π).obj L)) ≫
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
       (abelianComparisonPushforward K E.precoverage hle X) πs _ (Iso.refl _)).app _).hom
 
 /-- **Stacks 0DE5**, for a finer precoverage `K`: for `L` in `D⁺(X_étale)` with torsion cohomology
@@ -342,3 +344,4 @@ public theorem isIso_derivedSmallEtaleFineUnit (X : E.Scheme)
 end AlgebraicGeometry
 
 end
+end Stacks

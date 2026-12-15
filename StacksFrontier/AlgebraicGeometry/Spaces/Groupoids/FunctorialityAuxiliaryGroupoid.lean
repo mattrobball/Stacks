@@ -90,13 +90,15 @@ instances for the two spaces at hand.
 * [Stacks Project, Tag 04Y4](https://stacks.math.columbia.edu/tag/04Y4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ u₂ v₁ v₂ u₃ v₃ w₃
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The comma-style groupoid in which the pointwise laws are visible -/
 
@@ -186,7 +188,7 @@ end Inverse
 
 namespace GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G G' : GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### The target map `t''` -/
@@ -801,3 +803,4 @@ end GroupoidInAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

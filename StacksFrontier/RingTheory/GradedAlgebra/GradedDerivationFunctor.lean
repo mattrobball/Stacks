@@ -71,11 +71,13 @@ is not a global instance in Mathlib; it is taken as an instance argument, togeth
 * [Stacks Project, Tag 06IH](https://stacks.math.columbia.edu/tag/06IH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TensorProduct
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 universe w
 
@@ -431,3 +433,4 @@ end DerivationOfAlgHom
 end GradedAlgebra
 
 end
+end Stacks

@@ -36,8 +36,8 @@ to the full monoidal subcategory `D_QCoh(𝒪_X)`, the dual having quasi-coheren
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -61,7 +61,7 @@ def exactPairingDerivedDualStandard
     (K : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard _))
     (hK : @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace
       (HasDerivedCategory.standard _) K) :
-    letI := Scheme.Modules.standardDerivedMonoidal X
+    letI := AlgebraicGeometry.Scheme.Modules.standardDerivedMonoidal X
     ExactPairing K (Stacks.SheafOfModules.derivedDual X.sheaf K) :=
   Stacks.SheafOfModules.exactPairingDerivedDual X.sheaf K
     (Stacks.Cohomology.PerfectComplexes.isPerfect_ringedSite_of_isPerfect X.toRingedSpace K hK)
@@ -103,9 +103,9 @@ along the fully faithful monoidal inclusion `D_QCoh(𝒪_X) ⥤ D(𝒪_X)`. -/
 def exactPairingPerfectDual (K : quasiCoherentDerivedCategory X)
     (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K.obj) :
     ExactPairing K (perfectDual K hK) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   letI : ExactPairing ((ObjectProperty.ι _).obj K) ((ObjectProperty.ι _).obj (perfectDual K hK)) :=
-    Scheme.Modules.exactPairingOfStandard X K.obj _
+    AlgebraicGeometry.Scheme.Modules.exactPairingOfStandard X K.obj _
       (exactPairingDerivedDualStandard K.obj
         ((AlgebraicGeometry.PerfectApproximation.isPerfect_standard_iff K.obj).2 hK))
   ExactPairing.ofFullyFaithful (ObjectProperty.ι _) K (perfectDual K hK)
@@ -120,7 +120,7 @@ theorem nonempty_hasRightDual_of_isPerfect (K : quasiCoherentDerivedCategory X)
 structure `Stacks.Duality.monoidalCategory_quasiCoherentDerivedCategory`, for `X` quasi-compact and
 quasi-separated: it is perfect. -/
 theorem nonempty_hasRightDual_subcategory_of_isCompactObject [CompactSpace X]
-    [QuasiSeparatedSpace X] (K : quasiCoherentDerivedCategory X) (hK : IsCompactObject.{u} K) :
+    [QuasiSeparatedSpace X] (K : quasiCoherentDerivedCategory X) (hK : CategoryTheory.IsCompactObject.{u} K) :
     Nonempty (HasRightDual K) :=
   nonempty_hasRightDual_of_isPerfect K (isPerfect_of_isCompactObject K hK)
 

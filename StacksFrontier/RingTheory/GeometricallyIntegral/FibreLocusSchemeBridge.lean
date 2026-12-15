@@ -120,10 +120,11 @@ condition and another, in the same family, none of whose fibres do.
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -140,7 +141,7 @@ This is the companion of `Algebra.geometricallyIntegral_iff_forall_isDomain_tens
 the same proof. -/
 theorem geometricallyReduced_algebraMap_iff (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] :
-    GeometricallyReduced (Spec.map (ofHom (algebraMap R S))) ↔
+    AlgebraicGeometry.GeometricallyReduced (Spec.map (ofHom (algebraMap R S))) ↔
       ∀ (K : Type u) [Field K] [Algebra R K], _root_.IsReduced (S ⊗[R] K) := by
   rw [geometricallyReduced_iff, geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   refine forall_congr' fun K => ?_
@@ -166,7 +167,7 @@ lemma. -/
 @[ega "IV 6.7.6"]
 theorem geometricallyReduced_algebraMap_iff_isGeometricallyReduced (k S : Type u) [Field k]
     [CommRing S] [Algebra k S] :
-    GeometricallyReduced (Spec.map (ofHom (algebraMap k S))) ↔
+    AlgebraicGeometry.GeometricallyReduced (Spec.map (ofHom (algebraMap k S))) ↔
       Algebra.IsGeometricallyReduced k S :=
   (geometricallyReduced_algebraMap_iff k S).trans
     (Algebra.isGeometricallyReduced_iff_forall_isReduced_tensorProduct k S).symm
@@ -189,7 +190,7 @@ private theorem fiberToSpecResidueField_iff_of_isStableUnderBaseChange
 /-- The scheme-theoretic fibre of `Spec C ⟶ Spec A` at `p` is geometrically irreducible over
 `Spec κ(p)` exactly when the ring `p.Fiber C` is geometrically irreducible over `κ(p)`. -/
 theorem geometricallyIrreducible_fiberToSpecResidueField_iff :
-    GeometricallyIrreducible
+    AlgebraicGeometry.GeometricallyIrreducible
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p) ↔
       Algebra.IsGeometricallyIrreducible p.asIdeal.ResidueField (p.asIdeal.Fiber C) :=
   fiberToSpecResidueField_iff_of_isStableUnderBaseChange A C p _
@@ -198,7 +199,7 @@ theorem geometricallyIrreducible_fiberToSpecResidueField_iff :
 `Spec κ(p)` exactly when the ring `p.Fiber C` is geometrically reduced over `κ(p)` in Mathlib's
 sense. -/
 theorem geometricallyReduced_fiberToSpecResidueField_iff :
-    GeometricallyReduced
+    AlgebraicGeometry.GeometricallyReduced
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p) ↔
       Algebra.IsGeometricallyReduced p.asIdeal.ResidueField (p.asIdeal.Fiber C) :=
   (fiberToSpecResidueField_iff_of_isStableUnderBaseChange A C p _).trans
@@ -207,7 +208,7 @@ theorem geometricallyReduced_fiberToSpecResidueField_iff :
 /-- The scheme-theoretic fibre of `Spec C ⟶ Spec A` at `p` is geometrically integral over
 `Spec κ(p)` exactly when the ring `p.Fiber C` is geometrically integral over `κ(p)`. -/
 theorem geometricallyIntegral_fiberToSpecResidueField_iff :
-    GeometricallyIntegral
+    AlgebraicGeometry.GeometricallyIntegral
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p) ↔
       Algebra.IsGeometricallyIntegral p.asIdeal.ResidueField (p.asIdeal.Fiber C) :=
   fiberToSpecResidueField_iff_of_isStableUnderBaseChange A C p _
@@ -219,6 +220,7 @@ end AlgebraicGeometry
 /-! ## The per-fibre bridge for the three loci -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (A C : Type u) [CommRing A] [CommRing C] [Algebra A C] (p : PrimeSpectrum A)
 
@@ -233,11 +235,11 @@ tests only the residue field and its extensions. The collapse of the quantifier 
 `AlgebraicGeometry.geometricallyIrreducible_fiberToSpecResidueField_iff`. -/
 theorem mem_geometricallyIrreducibleFibreLocus_iff_fiberToSpecResidueField :
     p ∈ geometricallyIrreducibleFibreLocus A C ↔
-      GeometricallyIrreducible
+      AlgebraicGeometry.GeometricallyIrreducible
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p) :=
   have := p.isPrime
   (mem_geometricallyIrreducibleFibreLocus_iff p).trans
-    (geometricallyIrreducible_fiberToSpecResidueField_iff A C p).symm
+    (AlgebraicGeometry.geometricallyIrreducible_fiberToSpecResidueField_iff A C p).symm
 
 /-- **The per-fibre bridge for the geometrically reduced fibre locus.** A prime `p` of `A` lies in
 `Algebra.geometricallyReducedFibreLocus A C` exactly when the scheme-theoretic fibre of
@@ -249,11 +251,11 @@ all-extensions form of geometric reducedness is reconciled with Mathlib's algebr
 form. -/
 theorem mem_geometricallyReducedFibreLocus_iff_fiberToSpecResidueField :
     p ∈ geometricallyReducedFibreLocus A C ↔
-      GeometricallyReduced
+      AlgebraicGeometry.GeometricallyReduced
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p) :=
   have := p.isPrime
   (mem_geometricallyReducedFibreLocus_iff p).trans
-    (geometricallyReduced_fiberToSpecResidueField_iff A C p).symm
+    (AlgebraicGeometry.geometricallyReduced_fiberToSpecResidueField_iff A C p).symm
 
 /-- **The per-fibre bridge for the geometrically integral fibre locus.** A prime `p` of `A` lies in
 `Algebra.geometricallyIntegralFibreLocus A C` exactly when the scheme-theoretic fibre of
@@ -267,11 +269,11 @@ is taken directly from `Algebra.mem_fibreLocus_iff_forall_residueFieldExtension`
 scheme-level counterpart of `Algebra.geometricallyIntegralFibreLocus_eq_inter`. -/
 theorem mem_geometricallyIntegralFibreLocus_iff_fiberToSpecResidueField :
     p ∈ geometricallyIntegralFibreLocus A C ↔
-      GeometricallyIntegral
+      AlgebraicGeometry.GeometricallyIntegral
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p) := by
   have := p.isPrime
   rw [geometricallyIntegralFibreLocus_eq_fibreLocus,
-    geometricallyIntegral_fiberToSpecResidueField_iff, Algebra.IsGeometricallyIntegral,
+    AlgebraicGeometry.geometricallyIntegral_fiberToSpecResidueField_iff, Algebra.IsGeometricallyIntegral,
     Algebra.geometricallyIntegral_iff_forall_isDomain_tensorProduct]
   exact mem_fibreLocus_iff_forall_residueFieldExtension (fun _ _ _ _ e => isDomain_congr e) p
 
@@ -281,7 +283,7 @@ fibre is geometrically irreducible. This is the set-level form of
 which the scheme-level statements of Stacks 0550 and 054X carry their loci. -/
 theorem geometricallyIrreducibleFibreLocus_eq_setOf_fiberToSpecResidueField :
     geometricallyIrreducibleFibreLocus A C =
-      {p : PrimeSpectrum A | GeometricallyIrreducible
+      {p : PrimeSpectrum A | AlgebraicGeometry.GeometricallyIrreducible
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p)} :=
   Set.ext fun p => mem_geometricallyIrreducibleFibreLocus_iff_fiberToSpecResidueField A C p
 
@@ -290,7 +292,7 @@ is geometrically reduced. This is the shape in which Stacks 0576 carries the loc
 `AlgebraicGeometry.geometricallyReduced_fiber_set_eq_preimage_of_isPullback`. -/
 theorem geometricallyReducedFibreLocus_eq_setOf_fiberToSpecResidueField :
     geometricallyReducedFibreLocus A C =
-      {p : PrimeSpectrum A | GeometricallyReduced
+      {p : PrimeSpectrum A | AlgebraicGeometry.GeometricallyReduced
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p)} :=
   Set.ext fun p => mem_geometricallyReducedFibreLocus_iff_fiberToSpecResidueField A C p
 
@@ -298,7 +300,7 @@ theorem geometricallyReducedFibreLocus_eq_setOf_fiberToSpecResidueField :
 fibre is geometrically integral. -/
 theorem geometricallyIntegralFibreLocus_eq_setOf_fiberToSpecResidueField :
     geometricallyIntegralFibreLocus A C =
-      {p : PrimeSpectrum A | GeometricallyIntegral
+      {p : PrimeSpectrum A | AlgebraicGeometry.GeometricallyIntegral
         ((Spec.map (ofHom (algebraMap A C))).fiberToSpecResidueField p)} :=
   Set.ext fun p => mem_geometricallyIntegralFibreLocus_iff_fiberToSpecResidueField A C p
 
@@ -307,6 +309,7 @@ end Algebra
 /-! ## The open-set bridge over a domain -/
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {D : Type u} [CommRing D] [IsDomain D]
 
@@ -318,22 +321,22 @@ One direction uses that the generic point `(0)` lies in `D(f)` as soon as `f ≠
 the basic opens form a topological basis, and that a basic open containing any point at all is
 attached to a nonzero element. -/
 theorem exists_ne_zero_basicOpen_subset_iff_isOpen (S : Set (PrimeSpectrum D)) :
-    (∃ f : D, f ≠ 0 ∧ (basicOpen f : Set (PrimeSpectrum D)) ⊆ S) ↔
+    (∃ f : D, f ≠ 0 ∧ (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D)) ⊆ S) ↔
       ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ U ⊆ S := by
   constructor
   · rintro ⟨f, hf0, hf⟩
-    exact ⟨basicOpen f, (basicOpen f).isOpen, ⟨⟨⊥, Ideal.isPrime_bot⟩,
-      (mem_basicOpen f _).mpr (by simpa using hf0)⟩, hf⟩
+    exact ⟨_root_.PrimeSpectrum.basicOpen f, (_root_.PrimeSpectrum.basicOpen f).isOpen, ⟨⟨⊥, Ideal.isPrime_bot⟩,
+      (_root_.PrimeSpectrum.mem_basicOpen f _).mpr (by simpa using hf0)⟩, hf⟩
   · rintro ⟨U, hU, ⟨x, hx⟩, hUS⟩
     obtain ⟨_, ⟨f, rfl⟩, hxV, hVU⟩ :=
-      isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx hU
-    exact ⟨f, fun hf0 => (mem_basicOpen f x).mp hxV (hf0 ▸ x.asIdeal.zero_mem), hVU.trans hUS⟩
+      _root_.PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx hU
+    exact ⟨f, fun hf0 => (_root_.PrimeSpectrum.mem_basicOpen f x).mp hxV (hf0 ▸ x.asIdeal.zero_mem), hVU.trans hUS⟩
 
 /-- **The disjoint form of the open-set bridge.** For any subset `S` of `Spec D` with `D` a domain,
 there is a nonzero `f : D` with `D(f)` disjoint from `S` if and only if some nonempty open subset
 is disjoint from `S`. -/
 theorem exists_ne_zero_basicOpen_disjoint_iff_isOpen (S : Set (PrimeSpectrum D)) :
-    (∃ f : D, f ≠ 0 ∧ Disjoint (basicOpen f : Set (PrimeSpectrum D)) S) ↔
+    (∃ f : D, f ≠ 0 ∧ Disjoint (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D)) S) ↔
       ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ Disjoint U S := by
   simp only [← Set.subset_compl_iff_disjoint_right]
   exact exists_ne_zero_basicOpen_subset_iff_isOpen Sᶜ
@@ -342,8 +345,8 @@ theorem exists_ne_zero_basicOpen_disjoint_iff_isOpen (S : Set (PrimeSpectrum D))
 Stacks 0579 and 055B take: a nonzero `f : D` whose basic open either lies in or misses `S` exists
 exactly when some nonempty open either lies in or misses `S`. -/
 theorem exists_ne_zero_basicOpen_dichotomy_iff_isOpen (S : Set (PrimeSpectrum D)) :
-    (∃ f : D, f ≠ 0 ∧ ((basicOpen f : Set (PrimeSpectrum D)) ⊆ S ∨
-        Disjoint (basicOpen f : Set (PrimeSpectrum D)) S)) ↔
+    (∃ f : D, f ≠ 0 ∧ ((_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D)) ⊆ S ∨
+        Disjoint (_root_.PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D)) S)) ↔
       (∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ U ⊆ S) ∨
         ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ Disjoint U S := by
   rw [← exists_ne_zero_basicOpen_subset_iff_isOpen, ← exists_ne_zero_basicOpen_disjoint_iff_isOpen]
@@ -359,6 +362,7 @@ it, and the composites below say the two are the same statement.
 -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (D T : Type u) [CommRing D] [IsDomain D] [CommRing T] [Algebra D T]
 
@@ -374,7 +378,7 @@ the shape in which Stacks 0550, 0552 and 054X deliver their open sets. -/
 theorem exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_iff_isOpen :
     (∃ f : D, f ≠ 0 ∧ (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D)) ⊆
         geometricallyIrreducibleFibreLocus D T) ↔
-      ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, GeometricallyIrreducible
+      ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, AlgebraicGeometry.GeometricallyIrreducible
         ((Spec.map (ofHom (algebraMap D T))).fiberToSpecResidueField p) := by
   rw [PrimeSpectrum.exists_ne_zero_basicOpen_subset_iff_isOpen,
     geometricallyIrreducibleFibreLocus_eq_setOf_fiberToSpecResidueField]
@@ -386,7 +390,7 @@ reduced half of the dichotomy, i.e. for Stacks 0577 and 0578. -/
 theorem exists_ne_zero_basicOpen_subset_geometricallyReducedFibreLocus_iff_isOpen :
     (∃ f : D, f ≠ 0 ∧ (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D)) ⊆
         geometricallyReducedFibreLocus D T) ↔
-      ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, GeometricallyReduced
+      ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, AlgebraicGeometry.GeometricallyReduced
         ((Spec.map (ofHom (algebraMap D T))).fiberToSpecResidueField p) := by
   rw [PrimeSpectrum.exists_ne_zero_basicOpen_subset_iff_isOpen,
     geometricallyReducedFibreLocus_eq_setOf_fiberToSpecResidueField]
@@ -397,7 +401,7 @@ generic-fibre dichotomy of EGA IV 9.7.7 feeding Stacks 05FT takes. -/
 theorem exists_ne_zero_basicOpen_subset_geometricallyIntegralFibreLocus_iff_isOpen :
     (∃ f : D, f ≠ 0 ∧ (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D)) ⊆
         geometricallyIntegralFibreLocus D T) ↔
-      ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, GeometricallyIntegral
+      ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, AlgebraicGeometry.GeometricallyIntegral
         ((Spec.map (ofHom (algebraMap D T))).fiberToSpecResidueField p) := by
   rw [PrimeSpectrum.exists_ne_zero_basicOpen_subset_iff_isOpen,
     geometricallyIntegralFibreLocus_eq_setOf_fiberToSpecResidueField]
@@ -417,9 +421,9 @@ theorem exists_ne_zero_basicOpen_dichotomy_geometricallyIrreducibleFibreLocus_if
           geometricallyIrreducibleFibreLocus D T ∨
         Disjoint (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum D))
           (geometricallyIrreducibleFibreLocus D T))) ↔
-      (∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, GeometricallyIrreducible
+      (∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, AlgebraicGeometry.GeometricallyIrreducible
           ((Spec.map (ofHom (algebraMap D T))).fiberToSpecResidueField p)) ∨
-        ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, ¬ GeometricallyIrreducible
+        ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, ¬ AlgebraicGeometry.GeometricallyIrreducible
           ((Spec.map (ofHom (algebraMap D T))).fiberToSpecResidueField p) := by
   rw [PrimeSpectrum.exists_ne_zero_basicOpen_dichotomy_iff_isOpen,
     geometricallyIrreducibleFibreLocus_eq_setOf_fiberToSpecResidueField]
@@ -437,6 +441,7 @@ that always hold or always fail.
 -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The hypersurface step of the First proof of Stacks 0559, on the scheme side.** Let `D` be a
 domain with fraction field `K` and `Kbar` an algebraically closed extension of `K`, and let
@@ -456,7 +461,7 @@ theorem exists_isOpen_geometricallyIrreducible_fiberToSpecResidueField_of_irredu
     (Kbar : Type u) [Field Kbar] [Algebra K Kbar] [IsAlgClosed Kbar]
     (hP : Irreducible (P.map ((algebraMap K Kbar).comp (algebraMap D K)))) :
     ∃ U : Set (PrimeSpectrum D), IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U,
-      GeometricallyIrreducible ((Spec.map (ofHom (algebraMap D
+      AlgebraicGeometry.GeometricallyIrreducible ((Spec.map (ofHom (algebraMap D
         (MvPolynomial ι D ⧸ Ideal.span {P})))).fiberToSpecResidueField p) :=
   (exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_iff_isOpen D _).mp
     (exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_of_irreducible
@@ -468,7 +473,7 @@ out by the zero polynomial, whose fibres are polynomial rings over fields. This 
 bridge. -/
 theorem geometricallyIrreducible_fiberToSpecResidueField_quotient_span_zero (D : Type u)
     [CommRing D] (ι : Type u) (p : PrimeSpectrum D) :
-    GeometricallyIrreducible ((Spec.map (ofHom (algebraMap D
+    AlgebraicGeometry.GeometricallyIrreducible ((Spec.map (ofHom (algebraMap D
       (MvPolynomial ι D ⧸ Ideal.span {(0 : MvPolynomial ι D)})))).fiberToSpecResidueField p) :=
   (mem_geometricallyIrreducibleFibreLocus_iff_fiberToSpecResidueField D _ p).mp
     (geometricallyIrreducibleFibreLocus_quotient_span_zero D ι ▸ Set.mem_univ p)
@@ -487,7 +492,7 @@ being geometrically irreducible (`Algebra.isGeometricallyIrreducible_quotient_sp
 witness has to be reducible, not merely non-reduced. -/
 theorem not_geometricallyIrreducible_fiberToSpecResidueField_quotient_span_X_mul_X (D : Type u)
     [CommRing D] (p : PrimeSpectrum D) :
-    ¬ GeometricallyIrreducible (Scheme.Hom.fiberToSpecResidueField
+    ¬ AlgebraicGeometry.GeometricallyIrreducible (Scheme.Hom.fiberToSpecResidueField
       (Spec.map (ofHom (algebraMap D (MvPolynomial (Fin 2) D ⧸ Ideal.span
         {(MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) D)})))) p) := by
   intro h
@@ -497,3 +502,4 @@ theorem not_geometricallyIrreducible_fiberToSpecResidueField_quotient_span_X_mul
 end Algebra
 
 end
+end Stacks

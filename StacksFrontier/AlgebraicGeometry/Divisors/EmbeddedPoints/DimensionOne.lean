@@ -46,9 +46,10 @@ stalk with the local ring against the second, so the two are compared here.
 * [Stacks Project, Tag 0346](https://stacks.math.columbia.edu/tag/0346)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -94,7 +95,7 @@ theorem isCohenMacaulay_iff_hasNoEmbeddedPoints_of_topologicalKrullDim_le_one
     IsCohenMacaulay X ↔ HasNoEmbeddedPoints X := by
   rw [isCohenMacaulay_iff_forall_hasPropertySk, all_propertySk_iff_propertySk_one hX]
   let F := SheafOfModules.unit X.ringCatSheaf
-  have : F.IsCoherent := by
+  have : (Root.SheafOfModules.IsCoherent F) := by
     dsimp [F]
     infer_instance
   rw [← AlgebraicGeometry.structureSheaf_sheafHasPropertySk_one_iff X]
@@ -104,3 +105,4 @@ theorem isCohenMacaulay_iff_hasNoEmbeddedPoints_of_topologicalKrullDim_le_one
 end AlgebraicGeometry
 
 end
+end Stacks

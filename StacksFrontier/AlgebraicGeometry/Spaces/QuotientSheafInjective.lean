@@ -288,17 +288,17 @@ variable (G : GroupoidScheme S) {U₀ : Over S} (g : U₀ ⟶ G.objects)
 
 /-- Transporting along the identification of the arrow scheme of a restriction turns its
 target map into the projection `AlgebraicGeometry.restrictionTarget`. -/
-theorem restriction_transport_target {T : Over S} (pt : T ⟶ restrictionArrows G g) :
+theorem restriction_transport_target {T : Over S} (pt : T ⟶ AlgebraicGeometry.restrictionArrows G g) :
     (pt ≫ eqToHom H.arrows_eq.symm) ≫ H.groupoid.target =
-      pt ≫ restrictionTarget G g ≫ eqToHom H.objects_eq.symm := by
+      pt ≫ AlgebraicGeometry.restrictionTarget G g ≫ eqToHom H.objects_eq.symm := by
   rw [H.target_eq, Category.assoc, ← Category.assoc (eqToHom H.arrows_eq.symm),
     eqToHom_trans, eqToHom_refl, Category.id_comp]
 
 /-- Transporting along the identification of the arrow scheme of a restriction turns its
 source map into the projection `AlgebraicGeometry.restrictionSource`. -/
-theorem restriction_transport_source {T : Over S} (pt : T ⟶ restrictionArrows G g) :
+theorem restriction_transport_source {T : Over S} (pt : T ⟶ AlgebraicGeometry.restrictionArrows G g) :
     (pt ≫ eqToHom H.arrows_eq.symm) ≫ H.groupoid.source =
-      pt ≫ restrictionSource G g ≫ eqToHom H.objects_eq.symm := by
+      pt ≫ AlgebraicGeometry.restrictionSource G g ≫ eqToHom H.objects_eq.symm := by
   rw [H.source_eq, Category.assoc, ← Category.assoc (eqToHom H.arrows_eq.symm),
     eqToHom_trans, eqToHom_refl, Category.id_comp]
 
@@ -306,8 +306,8 @@ theorem restriction_transport_source {T : Over S} (pt : T ⟶ restrictionArrows 
 arrow of `G`, and a lift of the source. -/
 theorem exists_restrictionArrows_point {T : Over S} (a b : T ⟶ U₀) (q : T ⟶ G.arrows)
     (hqt : a ≫ g = q ≫ G.target) (hqs : q ≫ G.source = b ≫ g) :
-    ∃ pt : T ⟶ restrictionArrows G g,
-      pt ≫ restrictionTarget G g = a ∧ pt ≫ restrictionSource G g = b := by
+    ∃ pt : T ⟶ AlgebraicGeometry.restrictionArrows G g,
+      pt ≫ AlgebraicGeometry.restrictionTarget G g = a ∧ pt ≫ AlgebraicGeometry.restrictionSource G g = b := by
   change ∃ pt : T ⟶ pullback (pullback.snd g G.target) (pullback.fst G.source g),
       pt ≫ (pullback.fst (pullback.snd g G.target) (pullback.fst G.source g) ≫
         pullback.fst g G.target) = a ∧
@@ -322,24 +322,24 @@ theorem exists_restrictionArrows_point {T : Over S} (a b : T ⟶ U₀) (q : T �
 restriction: the arrow of `G` realising the relation is itself an arrow of the restriction,
 because both of its ends lift along `g`. -/
 theorem rel_restriction_of_rel_mapObjects {T : Over S} {a b : T ⟶ H.groupoid.objects}
-    (h : (groupoidPreRelation G).Rel (a ≫ H.hom.mapObjects) (b ≫ H.hom.mapObjects)) :
-    (groupoidPreRelation H.groupoid).Rel a b := by
+    (h : (AlgebraicGeometry.groupoidPreRelation G).Rel (a ≫ H.hom.mapObjects) (b ≫ H.hom.mapObjects)) :
+    (AlgebraicGeometry.groupoidPreRelation H.groupoid).Rel a b := by
   obtain ⟨q, hqt, hqs⟩ := h
-  simp only [groupoidPreRelation, PreRelation.target, PreRelation.source,
+  simp only [AlgebraicGeometry.groupoidPreRelation, PreRelation.target, PreRelation.source,
     prod.lift_fst, prod.lift_snd, H.mapObjects_eq] at hqt hqs
   obtain ⟨pt, hT, hS⟩ := exists_restrictionArrows_point G g
     (a ≫ eqToHom H.objects_eq) (b ≫ eqToHom H.objects_eq) q
     (by rw [Category.assoc]; exact hqt.symm) (by rw [Category.assoc]; exact hqs)
-  have aux : ∀ (p : H.groupoid.arrows ⟶ H.groupoid.objects) (p' : restrictionArrows G g ⟶ U₀)
+  have aux : ∀ (p : H.groupoid.arrows ⟶ H.groupoid.objects) (p' : AlgebraicGeometry.restrictionArrows G g ⟶ U₀)
       (c : T ⟶ H.groupoid.objects),
       (pt ≫ eqToHom H.arrows_eq.symm) ≫ p = pt ≫ p' ≫ eqToHom H.objects_eq.symm →
       pt ≫ p' = c ≫ eqToHom H.objects_eq → (pt ≫ eqToHom H.arrows_eq.symm) ≫ p = c := by
     intro p p' c h₁ h₂
     rw [h₁, ← Category.assoc, h₂, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
   exact ⟨pt ≫ eqToHom H.arrows_eq.symm,
-    aux _ _ _ (by simpa [groupoidPreRelation, PreRelation.target] using
+    aux _ _ _ (by simpa [AlgebraicGeometry.groupoidPreRelation, PreRelation.target] using
       restriction_transport_target G g H pt) hT,
-    aux _ _ _ (by simpa [groupoidPreRelation, PreRelation.source] using
+    aux _ _ _ (by simpa [AlgebraicGeometry.groupoidPreRelation, PreRelation.source] using
       restriction_transport_source G g H pt) hS⟩
 
 /-- The restricting map factors through the reach map, by way of the neutral element: so a

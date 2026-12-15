@@ -314,7 +314,7 @@ end Sheafification
 
 section RingedSpaceStalks
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 variable (X : RingedSpace.{u, u}) (L : SheafOfModules.{u} (structureSheafRing X))
   [IsInvertible X.presheaf (structureSheafRing X).property L]

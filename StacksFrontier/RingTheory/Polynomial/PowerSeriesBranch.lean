@@ -27,6 +27,7 @@ orders of `g(a + s, β(s))` are at most the `X`-degree of `Res_Y(Ψ, g)`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 
@@ -198,3 +199,4 @@ theorem sum_order_le_natDegree_resultant {Ψ g : K[X][X]} (hΨ : Ψ.Monic)
         exact_mod_cast sum_rootMultiplicity_le_natDegree A
 
 end Polynomial
+end Stacks

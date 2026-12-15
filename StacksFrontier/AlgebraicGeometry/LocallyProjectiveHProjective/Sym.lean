@@ -126,7 +126,7 @@ variable {R : Type u} [CommRing R] (M : Type u) [AddCommGroup M] [Module R M]
 
 /-- **The degree-zero piece of a symmetric algebra is the multiples of the unit.** -/
 theorem exists_smul_oneG (t : gradedPiece (R := R) M 0) : ∃ r : R, r • oneG M = t := by
-  have h0 : (t : SymmetricAlgebra R M) ∈ (1 : Submodule R (SymmetricAlgebra R M)) := by
+  have h0 : (t : SymmetricAlgebra R M) ∈ (1 : _root_.Submodule R (SymmetricAlgebra R M)) := by
     rw [← gradedPiece_zero (R := R) (M := M)]
     exact t.property
   obtain ⟨r, hr⟩ := Submodule.mem_one.mp h0
@@ -176,7 +176,7 @@ theorem exists_fin_span_piece_one [E.IsFiniteType] :
   obtain ⟨k, g, hg⟩ := Module.Finite.exists_fin (R := ↥Γ(X, V)) (M := ↥Γ(E, V))
   let F : gradedPiece (R := ↥Γ(X, V)) ↥Γ(E, V) 1 →ₗ[↥Γ(X, V)]
       (schemeSheafGradedAlgebra E hqc).sectionPieces V 1 :=
-    (Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+    (Hom.app (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
       (siteGradedPiece E.val 1)) (op V)).hom
   refine ⟨k, fun j => F (ιG (R := ↥Γ(X, V)) ↥Γ(E, V) (g j)), fun w => ?_⟩
   obtain ⟨t, ht⟩ := (bijective_sheafifyUnit_app_of_isAffineOpen E hV 1).2 w
@@ -234,8 +234,8 @@ section Conclusion
 variable {Y Z : Scheme.{u}} {f : Y ⟶ Z}
 
 /-- **A projective morphism is H-projective over every affine open of its base.** -/
-theorem isProjectiveMorphism_pullback_snd_of_isProjective (hf : IsProjective f) {V : Z.Opens}
-    (hV : IsAffineOpen V) : IsProjectiveMorphism (pullback.snd f V.ι) := by
+theorem isProjectiveMorphism_pullback_snd_of_isProjective (hf : AlgebraicGeometry.IsProjective f) {V : Z.Opens}
+    (hV : IsAffineOpen V) : AlgebraicGeometry.IsProjectiveMorphism (pullback.snd f V.ι) := by
   obtain ⟨E, hq, hft, hqc, i, hi, hif⟩ := hf
   have := hq
   have := hft
@@ -248,7 +248,7 @@ theorem isProjectiveMorphism_pullback_snd_of_isProjective (hf : IsProjective f) 
 
 /-- H-projectivity of the base change along an open immersion is that of the restriction. -/
 private theorem isProjectiveMorphism_pullback_snd_iff (f : Y ⟶ Z) (V : Z.Opens) :
-    IsProjectiveMorphism (pullback.snd f V.ι) ↔ IsProjectiveMorphism (f ∣_ V) := by
+    AlgebraicGeometry.IsProjectiveMorphism (pullback.snd f V.ι) ↔ AlgebraicGeometry.IsProjectiveMorphism (f ∣_ V) := by
   have e := pullbackRestrictIsoRestrict_hom_morphismRestrict f V
   refine ⟨fun h => ?_, fun h => ?_⟩
   · rw [← e] at h
@@ -259,8 +259,8 @@ private theorem isProjectiveMorphism_pullback_snd_iff (f : Y ⟶ Z) (V : Z.Opens
     exact Stacks.ProperRelativeAmpleProjective.isProjectiveMorphism_iso_hom_comp _ h
 
 /-- **A projective morphism restricted to an affine open of its base is H-projective.** -/
-theorem isProjectiveMorphism_morphismRestrict_of_isProjective (hf : IsProjective f) {V : Z.Opens}
-    (hV : IsAffineOpen V) : IsProjectiveMorphism (f ∣_ V) :=
+theorem isProjectiveMorphism_morphismRestrict_of_isProjective (hf : AlgebraicGeometry.IsProjective f) {V : Z.Opens}
+    (hV : IsAffineOpen V) : AlgebraicGeometry.IsProjectiveMorphism (f ∣_ V) :=
   (isProjectiveMorphism_pullback_snd_iff f V).mp
     (isProjectiveMorphism_pullback_snd_of_isProjective hf hV)
 
@@ -271,8 +271,8 @@ Over each member `U` of the covering witnessing local projectivity the morphism 
 so over each affine open `V` of `U` it is H-projective; and the images of those affine opens,
 over all members of the covering, cover the base. -/
 @[stacks 01WB "(1) ⟹ (2): locally projective implies locally H-projective"]
-theorem isLocallyProjectiveMorphism_of_isLocallyProjective (hf : IsLocallyProjective f) :
-    IsLocallyProjectiveMorphism f := by
+theorem isLocallyProjectiveMorphism_of_isLocallyProjective (hf : AlgebraicGeometry.IsLocallyProjective f) :
+    AlgebraicGeometry.IsLocallyProjectiveMorphism f := by
   obtain ⟨ι, U, hU, hP⟩ := hf
   refine ⟨Scheme.Cover.mkOfCovers (Σ i : ι, (U i).toScheme.affineOpens)
     (fun p => ((U p.1).ι ''ᵁ (p.2.val : (U p.1).toScheme.Opens)).toScheme)
@@ -285,10 +285,10 @@ theorem isLocallyProjectiveMorphism_of_isLocallyProjective (hf : IsLocallyProjec
     obtain ⟨V, hxV⟩ := TopologicalSpace.Opens.mem_iSup.mp hytop
     exact ⟨⟨i, V⟩, ⟨x, ⟨⟨x, hx⟩, hxV, rfl⟩⟩, rfl⟩
   · obtain ⟨i, V⟩ := p
-    have h1 : IsProjectiveMorphism ((f ∣_ U i) ∣_ (V.val : (U i).toScheme.Opens)) :=
+    have h1 : AlgebraicGeometry.IsProjectiveMorphism ((f ∣_ U i) ∣_ (V.val : (U i).toScheme.Opens)) :=
       isProjectiveMorphism_morphismRestrict_of_isProjective (hP i) V.property
     have e := morphismRestrictRestrict f (U i) (V.val : (U i).toScheme.Opens)
-    have h2 : IsProjectiveMorphism (f ∣_ (U i).ι ''ᵁ (V.val : (U i).toScheme.Opens)) :=
+    have h2 : AlgebraicGeometry.IsProjectiveMorphism (f ∣_ (U i).ι ''ᵁ (V.val : (U i).toScheme.Opens)) :=
       h1.of_iso (Arrow.leftFunc.mapIso e) (Arrow.rightFunc.mapIso e) (Arrow.w e.hom)
     exact (isProjectiveMorphism_pullback_snd_iff f _).mpr h2
 
@@ -296,9 +296,9 @@ theorem isLocallyProjectiveMorphism_of_isLocallyProjective (hf : IsLocallyProjec
 base is covered by opens over which it is H-projective. -/
 @[stacks 01WB]
 theorem isLocallyProjective_iff_isLocallyProjectiveMorphism :
-    IsLocallyProjective f ↔ IsLocallyProjectiveMorphism f :=
+    AlgebraicGeometry.IsLocallyProjective f ↔ AlgebraicGeometry.IsLocallyProjectiveMorphism f :=
   ⟨isLocallyProjectiveMorphism_of_isLocallyProjective,
-    isLocallyProjective_of_isLocallyProjectiveMorphism⟩
+    AlgebraicGeometry.isLocallyProjective_of_isLocallyProjectiveMorphism⟩
 
 end Conclusion
 

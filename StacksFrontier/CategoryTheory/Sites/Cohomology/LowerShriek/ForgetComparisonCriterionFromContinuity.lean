@@ -92,7 +92,7 @@ variable {A : Type*} [Category A] [Abelian A]
 /-- A morphism of cochain complexes which is a quasi-isomorphism in degree `i`, between two
 complexes whose differentials into and out of degree `i` vanish, is an isomorphism in degree
 `i`: there both the cycles and the homology are the term itself. -/
-lemma isIso_f_of_quasiIsoAt {K L : CochainComplex A ℤ} (φ : K ⟶ L) (i : ℤ) [QuasiIsoAt φ i]
+lemma _root_.Stacks.HomologicalComplex.isIso_f_of_quasiIsoAt {K L : CochainComplex A ℤ} (φ : K ⟶ L) (i : ℤ) [QuasiIsoAt φ i]
     (hK₁ : K.d (i - 1) i = 0) (hK₂ : K.d i (i + 1) = 0)
     (hL₁ : L.d (i - 1) i = 0) (hL₂ : L.d i (i + 1) = 0) :
     IsIso (φ.f i) := by
@@ -232,36 +232,36 @@ theorem hasCoproduct_sheafAb {ι : Type u} (X : ι → Sheaf J AddCommGrpCat.{u}
 omit [f.IsCocontinuous J K] [Stacks.Sites.PreservesCoveringPullbacks J f] in
 /-- The `Ext`-acyclic abelian sheaves for `g_!^{Ab} ⊣ g^{-1}` contain a zero object. -/
 instance containsZero_extAcyclic :
-    (abelianAdjunction.{u} J K f).extAcyclic.ContainsZero :=
-  ⟨⟨0, isZero_zero _, (abelianAdjunction.{u} J K f).extAcyclic_of_isZero (isZero_zero _)⟩⟩
+    (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)).ContainsZero :=
+  ⟨⟨0, isZero_zero _, (CategoryTheory.Adjunction.extAcyclic_of_isZero (abelianAdjunction.{u} J K f) (isZero_zero _))⟩⟩
 
 omit [f.IsCocontinuous J K] [Stacks.Sites.PreservesCoveringPullbacks J f] in
 /-- The `Ext`-acyclic abelian sheaves for `g_!^{Ab} ⊣ g^{-1}` are closed under binary sums. -/
 lemma extAcyclic_biprod {M N : Sheaf J AddCommGrpCat.{u}}
-    (hM : (abelianAdjunction.{u} J K f).extAcyclic M)
-    (hN : (abelianAdjunction.{u} J K f).extAcyclic N) :
-    (abelianAdjunction.{u} J K f).extAcyclic (M ⊞ N) := by
+    (hM : (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f) M))
+    (hN : (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f) N)) :
+    (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f) (M ⊞ N)) := by
   let X : WalkingPair → Sheaf J AddCommGrpCat.{u} := fun j => WalkingPair.casesOn j M N
   have : HasCoproduct X := (inferInstance : HasBinaryCoproduct M N)
-  exact (abelianAdjunction.{u} J K f).extAcyclic_of_iso (biprod.isoCoprod M N).symm
-    ((abelianAdjunction.{u} J K f).extAcyclic_coproduct X fun j => by cases j <;> assumption)
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (abelianAdjunction.{u} J K f) (biprod.isoCoprod M N).symm
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (abelianAdjunction.{u} J K f) X) fun j => by cases j <;> assumption))
 
 omit [f.IsCocontinuous J K] in
 /-- Direct sums of the `j_{U!}ℤ_U` are `Ext`-acyclic for `g_!^{Ab} ⊣ g^{-1}`: this is Stacks
 0D6X for injective abelian sheaves. -/
 lemma extAcyclic_of_isSumOfExtensionByZeroUnitsAb {M : Sheaf J AddCommGrpCat.{u}}
     (hM : IsSumOfExtensionByZeroUnitsAb.{u} J M) :
-    (abelianAdjunction.{u} J K f).extAcyclic M := by
+    (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f) M) := by
   obtain ⟨ι, V, ⟨e⟩⟩ := hM
   have := hasCoproduct_sheafAb J (fun i => extensionByZeroUnitAb.{u} J (V i))
-  exact (abelianAdjunction.{u} J K f).extAcyclic_of_iso e
-    ((abelianAdjunction.{u} J K f).extAcyclic_coproduct _ fun i I _ n hn =>
-      Stacks.CechSite.injective_sheaf_subsingleton_ext_of_continuous J K f (V i) I n hn)
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (abelianAdjunction.{u} J K f) e
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (abelianAdjunction.{u} J K f) _) fun i I _ n hn =>
+      Stacks.CechSite.injective_sheaf_subsingleton_ext_of_continuous J K f (V i) I n hn))
 
 omit [f.IsCocontinuous J K] in
 /-- Every abelian sheaf on `C` is a quotient of an `Ext`-acyclic one. -/
 lemma exists_epi_extAcyclic (M : Sheaf J AddCommGrpCat.{u}) :
-    ∃ (N : Sheaf J AddCommGrpCat.{u}) (_ : (abelianAdjunction.{u} J K f).extAcyclic N)
+    ∃ (N : Sheaf J AddCommGrpCat.{u}) (_ : (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f) N))
       (p : N ⟶ M), Epi p := by
   obtain ⟨N, hN, p, hp⟩ := exists_epi_isSumOfExtensionByZeroUnitsAb.{u} J M
   exact ⟨N, extAcyclic_of_isSumOfExtensionByZeroUnitsAb J K f hN, p, hp⟩
@@ -270,30 +270,30 @@ omit [f.IsCocontinuous J K] [Sites.PreservesCoveringPullbacks J f] in
 /-- If the underlying abelian sheaves of the `j_{U!}O_U` are `Ext`-acyclic, so are those of their
 direct sums, forgetting the module structure commuting with direct sums. -/
 lemma extAcyclic_forget_of_isSumOfExtensionByZeroUnits
-    (hU : ∀ U : C, (abelianAdjunction.{u} J K f).extAcyclic
+    (hU : ∀ U : C, (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)
       ((forgetSourceModules J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O)).obj
       (extensionByZeroUnit (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
-        (targetRingedSite K O).O)) U)))
+        (targetRingedSite K O).O)) U))))
     {M : SheafOfModules.{u} (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O))}
     (hM : IsSumOfExtensionByZeroUnits (inverseImageRing J K f
       (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)) M) :
-    (abelianAdjunction.{u} J K f).extAcyclic ((forgetSourceModules J K f
-      (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)).obj M) := by
+    (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f) ((forgetSourceModules J K f
+      (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)).obj M)) := by
   obtain ⟨ι, V, ⟨e⟩⟩ := hM
   have := hasCoproduct_sheafAb J (fun i => (forgetSourceModules J K f
     (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)).obj
     (extensionByZeroUnit (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O)) (V i)))
-  exact (abelianAdjunction.{u} J K f).extAcyclic_of_iso
+  exact (CategoryTheory.Adjunction.extAcyclic_of_iso (abelianAdjunction.{u} J K f)
     ((PreservesCoproduct.iso (forgetSourceModules J K f
       (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O))
       (fun i => extensionByZeroUnit (inverseImageRing J K f
         (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)) (V i))).symm ≪≫
         (forgetSourceModules J K f (Stacks.SheafOfModules.Tensor.ringSheaf
           (targetRingedSite K O).O)).mapIso e)
-    ((abelianAdjunction.{u} J K f).extAcyclic_coproduct _ fun i => hU (V i))
+    ((CategoryTheory.Adjunction.extAcyclic_coproduct (abelianAdjunction.{u} J K f) _) fun i => hU (V i)))
 
 /-- A natural transformation invertible at an object is invertible at every isomorphic one. -/
 lemma isIso_app_of_iso' {X Y : Type*} [Category X] [Category Y] {F G : X ⥤ Y}
@@ -326,16 +326,16 @@ that class contains zero, is closed under binary sums, generates, and is carried
 to acyclic complexes in the bounded above case, which is all the criterion of Stacks 0794 asks. -/
 lemma isIso_derivedLowerShriekAbelianComparison_app_of_isPCellular
     {S : CochainComplex (Sheaf J AddCommGrpCat.{u}) ℤ}
-    (hS : IsPCellular (abelianAdjunction.{u} J K f).extAcyclic S) :
+    (hS : IsPCellular (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)) S) :
     IsIso ((derivedLowerShriekAbelianComparison J K f).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj S)) := by
   have := hasExactColimitsOfShape_nat_sheafAb.{u} J
   have := hasExactColimitsOfShape_nat_sheafAb.{u} K
   exact Stacks.ChaoticSite.isIso_app_of_cellular (F := abelianLowerShriek.{u} J K f)
-    (abelianAdjunction.{u} J K f).extAcyclic (fun _ _ => extAcyclic_biprod J K f)
+    (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)) (fun _ _ => extAcyclic_biprod J K f)
     (exists_epi_extAcyclic J K f) (fun a L hLE hLP hLac => by
       have := hLE
-      exact (abelianAdjunction.{u} J K f).map_acyclic_of_extAcyclic L a hLac hLP)
+      exact (CategoryTheory.Adjunction.map_acyclic_of_extAcyclic (abelianAdjunction.{u} J K f) L a hLac hLP))
     _ (derivedLowerShriekAbelianComparison J K f) _ ⟨S, hS, ⟨Iso.refl _⟩⟩
 
 omit [f.IsCocontinuous J K] [Stacks.Sites.PreservesCoveringPullbacks J f] in
@@ -353,16 +353,16 @@ omit [f.IsCocontinuous J K] [Sites.PreservesCoveringPullbacks J f] in
 `j_{U!}O_U` is cellular for the `Ext`-acyclic class, once the underlying abelian sheaves of the
 `j_{U!}O_U` are `Ext`-acyclic. -/
 lemma isPCellular_forget
-    (hU : ∀ U : C, (abelianAdjunction.{u} J K f).extAcyclic
+    (hU : ∀ U : C, (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)
       ((forgetSourceModules J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O)).obj
       (extensionByZeroUnit (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
-        (targetRingedSite K O).O)) U)))
+        (targetRingedSite K O).O)) U))))
     {S : CochainComplex (SheafOfModules.{u} (inverseImageRing J K f
       (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O))) ℤ}
     (hS : IsPCellular (IsSumOfExtensionByZeroUnits (inverseImageRing J K f
       (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O))) S) :
-    IsPCellular (abelianAdjunction.{u} J K f).extAcyclic
+    IsPCellular (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f))
       (((forgetSourceModules J K f (Stacks.SheafOfModules.Tensor.ringSheaf
         (targetRingedSite K O).O)).mapHomologicalComplex (ComplexShape.up ℤ)).obj S) := by
   have := preservesColimitsOfShape_nat_forgetSource J K f O
@@ -510,9 +510,9 @@ lemma isIso_forgetComparison_app_of_isColimit {I : Type*} [Category* I]
       (targetRingedSite K O).O)).app c.pt) :=
   Stacks.SheafOfModules.isIso_lowerShriekForgetComparison_app_of_isColimit f
     (idRingMap J K f (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)) Z c hc
-      (_root_.SheafOfModules.preservesColimitsOfShape_toSheaf
+      (SheafOfModules.preservesColimitsOfShape_toSheaf
         (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)))
-    (_root_.SheafOfModules.preservesColimitsOfShape_toSheaf
+    (SheafOfModules.preservesColimitsOfShape_toSheaf
       (Stacks.SheafOfModules.Tensor.ringSheaf (targetRingedSite K O).O)) h
 
 /-- **The comparison of Stacks 0798 is invertible at `j_{U!}O_U` once the canonical map of the
@@ -521,11 +521,11 @@ criterion of Stacks 07AE is.** At the complex `j_{U!}O_U[0]` the counit of `Lg_!
 `Ext`-acyclic class; the compatibility of the comparison with the two counits then makes the
 degreewise comparison a quasi-isomorphism between complexes concentrated in degree zero. -/
 lemma isIso_forgetComparison_app_extensionByZeroUnit
-    (hU : ∀ U : C, (abelianAdjunction.{u} J K f).extAcyclic
+    (hU : ∀ U : C, (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)
       ((forgetSourceModules J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O)).obj
       (extensionByZeroUnit (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
-        (targetRingedSite K O).O)) U)))
+        (targetRingedSite K O).O)) U))))
     (U : C)
     (hα : IsIso ((derivedForgetComparison J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O)).app
@@ -624,11 +624,11 @@ private lemma isIso_forgetComparison_app_X_of_isPCellular
 direct sums of the `j_{U!}O_U`, once the underlying abelian sheaves of the `j_{U!}O_U` are
 `Ext`-acyclic and the comparison of Stacks 0798 is invertible at each `j_{U!}O_U`. -/
 private lemma isIso_derivedForgetComparison_app_of_isPCellular
-    (hU : ∀ U : C, (abelianAdjunction.{u} J K f).extAcyclic
+    (hU : ∀ U : C, (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)
       ((forgetSourceModules J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O)).obj
       (extensionByZeroUnit (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
-        (targetRingedSite K O).O)) U)))
+        (targetRingedSite K O).O)) U))))
     (hτU : ∀ U : C, IsIso ((forgetComparison J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O)).app
       (extensionByZeroUnit (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -686,11 +686,11 @@ theorem isIso_derivedForgetComparison_of_isIso_generator
     (isIso_derivedForgetComparisonGenerator_iff J K f (Stacks.SheafOfModules.Tensor.ringSheaf
       (targetRingedSite K O).O) U
       (isIso_derivedLowerShriekSingleComparison_of_continuous J K f O U)).1 (h U)
-  have hU : ∀ U : C, (abelianAdjunction.{u} J K f).extAcyclic
+  have hU : ∀ U : C, (CategoryTheory.Adjunction.extAcyclic (abelianAdjunction.{u} J K f)
     ((forgetSourceModules J K f (Stacks.SheafOfModules.Tensor.ringSheaf
     (targetRingedSite K O).O)).obj
       (extensionByZeroUnit (inverseImageRing J K f (Stacks.SheafOfModules.Tensor.ringSheaf
-        (targetRingedSite K O).O)) U)) := fun U I _ n hn =>
+        (targetRingedSite K O).O)) U))) := fun U I _ n hn =>
     extAcyclic_forget_extensionByZeroUnit J K f O U (hα U) I n hn
   rw [NatTrans.isIso_iff_isIso_app]
   intro Y

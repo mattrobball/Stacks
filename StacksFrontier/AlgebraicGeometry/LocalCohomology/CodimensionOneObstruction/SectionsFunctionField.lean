@@ -57,7 +57,7 @@ theorem algebraMap_resAlgebra {X : Scheme.{u}} {U W : X.Opens} (h : W ≤ U) (s 
 theorem isCompact_of_le_isAffineOpen {X : Scheme.{u}} [IsLocallyNoetherian X] {V₀ : X.Opens}
     (hV₀ : IsAffineOpen V₀) {S : X.Opens} (hSV : S ≤ V₀) : IsCompact (S : Set X) := by
   have : IsAffine V₀.toScheme := hV₀
-  have : IsNoetherian V₀.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V₀.toScheme := ⟨⟩
   have h1 : IsCompact ((V₀.ι ⁻¹ᵁ S : V₀.toScheme.Opens) : Set V₀.toScheme) :=
     TopologicalSpace.NoetherianSpace.isCompact _
   have h2 := h1.image V₀.ι.base.hom.continuous
@@ -68,12 +68,12 @@ theorem isCompact_of_le_isAffineOpen {X : Scheme.{u}} [IsLocallyNoetherian X] {V
   · simpa [Scheme.Opens.range_ι] using hSV
 
 /-- The generic point lies in every open subset with nonempty underlying scheme. -/
-private theorem genericPoint_mem_of_nonempty {X : Scheme.{u}} [IsIntegral X] (U : X.Opens)
+private theorem genericPoint_mem_of_nonempty {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens)
     [Nonempty U.toScheme] : genericPoint X ∈ U :=
   ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U.toScheme›)
 
 /-- Restricting a section to a smaller open does not change its germ at the function field. -/
-private theorem germToFunctionField_res {X : Scheme.{u}} [IsIntegral X] {U W : X.Opens}
+private theorem germToFunctionField_res {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U W : X.Opens}
     [Nonempty U.toScheme] [Nonempty W.toScheme] (h : W ≤ U) (g : Γ(X, U)) :
     X.germToFunctionField W (X.presheaf.map (homOfLE h).op g) = X.germToFunctionField U g :=
   TopCat.Presheaf.germ_res_apply _ _ _ _ _
@@ -82,7 +82,7 @@ private theorem germToFunctionField_res {X : Scheme.{u}} [IsIntegral X] {U W : X
 
 /-- **Every element of the function field is a section over `S` up to a function nonvanishing at
 `z`.** -/
-theorem exists_mem_primeCompl_mul_eq_germ {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem exists_mem_primeCompl_mul_eq_germ {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) [Nonempty V₀.toScheme] {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) (k : X.functionField) :
@@ -127,7 +127,7 @@ theorem exists_mem_primeCompl_mul_eq_germ {X : Scheme.{u}} [IsIntegral X] [IsLoc
 /-- **The function field is the localization of `Γ(X, S)` at `q`.** Here `q` is the prime of
 `Γ(X, V₀)` attached to a point `z` of the affine open `V₀` outside `S` whose local ring has
 dimension at most one. -/
-theorem isLocalization_functionField_sections {X : Scheme.{u}} [IsIntegral X]
+theorem isLocalization_functionField_sections {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) [Nonempty V₀.toScheme] {z : X}
     (hz : z ∈ V₀) (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens}
     [Nonempty S.toScheme] (hSV : S ≤ V₀) (hzS : z ∉ S) :
@@ -166,7 +166,7 @@ theorem isLocalization_functionField_sections {X : Scheme.{u}} [IsIntegral X]
 
 /-- If the sections over `S` are a finite `Γ(X, V₀)`-module then the function field is a finite
 module over the local ring at `z`. -/
-theorem moduleFinite_functionField_of_sections {X : Scheme.{u}} [IsIntegral X]
+theorem moduleFinite_functionField_of_sections {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) [Nonempty V₀.toScheme] {z : X}
     (hz : z ∈ V₀) (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens}
     [Nonempty S.toScheme] (hSV : S ≤ V₀) (hzS : z ∉ S)
@@ -188,7 +188,7 @@ theorem moduleFinite_functionField_of_sections {X : Scheme.{u}} [IsIntegral X]
     (hV₀.primeIdealOf ⟨z, hz⟩).asIdeal.primeCompl
 
 /-- **The sections over `S` are never a finite module over the sections over `V₀`.** -/
-theorem not_moduleFinite_sections {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem not_moduleFinite_sections {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) [Nonempty V₀.toScheme] {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S : X.Opens} [Nonempty S.toScheme]
     (hSV : S ≤ V₀) (hzS : z ∉ S) :

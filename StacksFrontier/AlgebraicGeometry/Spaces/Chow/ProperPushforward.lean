@@ -46,13 +46,15 @@ statement is the one of Stacks 0ENZ.
 * [Stacks Project, Tag 0BDS](https://stacks.math.columbia.edu/tag/0BDS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -81,3 +83,4 @@ theorem locallyFinite_closure_image_pointsMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

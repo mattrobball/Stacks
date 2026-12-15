@@ -51,9 +51,10 @@ quotient morphism, whose fields carry the hypotheses.
 * [Stacks Project, Tag 0B4B](https://stacks.math.columbia.edu/tag/0B4B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -79,8 +80,9 @@ reflects isomorphisms: invertibility in the derived category is tested on cohomo
 and an exact functor commutes with those. -/
 instance reflectsIsomorphisms_mapDerivedCategory_modulePushforward :
     (modulePushforward S.i).mapDerivedCategory.ReflectsIsomorphisms :=
-  Functor.reflectsIsomorphisms_mapDerivedCategory _
+  CategoryTheory.Functor.reflectsIsomorphisms_mapDerivedCategory _
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

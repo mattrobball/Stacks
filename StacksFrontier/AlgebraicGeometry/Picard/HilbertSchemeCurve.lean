@@ -59,15 +59,15 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **Finite sets of points of a proper curve lie in affine opens**: a proper curve over a field
 carries an ample invertible module (Tag 09ND). -/
-theorem hasAffineFinitePointsInFibres_of_isCurve [IsProper f] [IsCurve k f] :
-    HasAffineFinitePointsInFibres f := by
+theorem _root_.Stacks.AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isCurve [IsProper f] [Stacks.AlgebraicGeometry.IsCurve k f] :
+    Stacks.AlgebraicGeometry.HasAffineFinitePointsInFibres f := by
   have : IsNoetherian X :=
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field f
   have : X.IsSeparated :=
     Stacks.HQuasiProjectiveDimensionOne.isSeparated_of_isSeparated_over_field f
   obtain ⟨A, hA, hample⟩ :=
-    AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
-      (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
+    Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
+      (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f))
   have : Stacks.Ample.IsInvertibleModule X A :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hA
   exact Stacks.HilbertFibreAffineOpen.hasAffineFinitePointsInFibres_of_modulesIsAmple f A hample
@@ -79,11 +79,11 @@ namespace Stacks.Hilbert
 /-- **The Hilbert functors of a proper curve are representable** (Stacks 0B9I, the
 representability in (1)). -/
 theorem nonempty_representsHilbertFunctorOfRank_of_isCurve (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f] (d : ℕ) :
+    (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.IsCurve k f] (d : ℕ) :
     Nonempty (Σ H : Over (Spec (.of k)), RepresentsHilbertFunctorOfRank (Over.mk f) H d) :=
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   exists_representsHilbertFunctorOfRank_of_affineFibres (Over.mk f) d fun s x hx ↦ by
-    obtain ⟨U, hU, hsub⟩ := hasAffineFinitePointsInFibres_of_isCurve k f s (Set.range x)
+    obtain ⟨U, hU, hsub⟩ := AlgebraicGeometry.hasAffineFinitePointsInFibres_of_isCurve k f s (Set.range x)
       (Set.finite_range x) (Set.forall_mem_range.2 hx)
     exact ⟨U, hU, fun i ↦ hsub ⟨i, rfl⟩⟩
 
@@ -131,11 +131,11 @@ surjective, so that `H^{d+1}` is universally closed over `k` (Tag 03GN), and sep
 @[stacks 0B9I "(1), ingredient: every representing scheme is smooth of relative dimension d and \
 proper. The whole of (1), with representability, is \
 Stacks.Hilbert.exists_representsHilbertFunctorOfRank_isVariety_of_isCurve"]
-theorem smoothOfRelativeDimension_and_isProper_of_isCurve [IsProper f] [IsCurve k f] [Smooth f]
+theorem smoothOfRelativeDimension_and_isProper_of_isCurve [IsProper f] [AlgebraicGeometry.IsCurve k f] [Smooth f]
     (d : ℕ) (H : Over (Spec (.of k))) (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
     SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve k f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   have : IsProper (Over.mk f).hom := inferInstanceAs (IsProper f)
   let Hc : ℕ → Over (Spec (.of k)) := fun d ↦
@@ -186,14 +186,14 @@ connected over a field it is integral, and its dimension is its relative dimensi
 @[stacks 0B9I "(1), ingredient: every representing scheme is a variety of dimension d. The whole \
 of (1), with representability, is \
 Stacks.Hilbert.exists_representsHilbertFunctorOfRank_isVariety_of_isCurve"]
-theorem isVariety_and_topologicalKrullDim_of_isCurve [IsProper f] [IsCurve k f] [Smooth f]
-    [GeometricallyIrreducible f] (d : ℕ) (H : Over (Spec (.of k)))
+theorem isVariety_and_topologicalKrullDim_of_isCurve [IsProper f] [AlgebraicGeometry.IsCurve k f] [Smooth f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] (d : ℕ) (H : Over (Spec (.of k)))
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
-    IsVariety k H.hom ∧ topologicalKrullDim H.left = d := by
+    AlgebraicGeometry.IsVariety k H.hom ∧ topologicalKrullDim H.left = d := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve k f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
-  have : GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (GeometricallyIrreducible f)
+  have : AlgebraicGeometry.GeometricallyIrreducible (Over.mk f).hom := inferInstanceAs (AlgebraicGeometry.GeometricallyIrreducible f)
   have : Smooth (Over.mk f).hom := inferInstanceAs (Smooth f)
   let Hc : ℕ → Over (Spec (.of k)) := fun d ↦
     (nonempty_representsHilbertFunctorOfRank_of_isCurve k f d).some.1
@@ -213,8 +213,8 @@ theorem isVariety_and_topologicalKrullDim_of_isCurve [IsProper f] [IsCurve k f] 
     @irreducibleSpace_of_iso _ _ ((Over.forget _).mapIso (hH.isoOver (hHc d))).symm (hirr d)
   obtain ⟨_, _⟩ := smoothOfRelativeDimension_and_isProper_of_isCurve k f d H hH
   have : Smooth H.hom := SmoothOfRelativeDimension.smooth d _
-  have : IsIntegral H.left := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth H.hom
-  exact ⟨{ }, topologicalKrullDim_eq_of_smoothOfRelativeDimension H.hom d⟩
+  have : AlgebraicGeometry.IsIntegral H.left := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth H.hom
+  exact ⟨{ }, AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension H.hom d⟩
 
 /-- The base change `X_{k'}` of `X` to a field extension `k'`, as a scheme over `k`. -/
 abbrev fieldExtOver (k' : Type u) [Field k'] [Algebra k k'] : Over (Spec (.of k)) :=
@@ -229,7 +229,7 @@ locally free of rank `d` over `k'`.
 The correspondence is representability; every degree-`d` family over `k'` is an effective
 Cartier divisor by Tag 0B9D. -/
 @[stacks 0B9I "(2)"]
-def rationalPointsEquivEffectiveCartierDivisors [IsProper f] [IsCurve k f] [Smooth f] (d : ℕ)
+def rationalPointsEquivEffectiveCartierDivisors [IsProper f] [AlgebraicGeometry.IsCurve k f] [Smooth f] (d : ℕ)
     (H : Over (Spec (.of k))) (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (k' : Type u) [Field k'] [Algebra k k'] :
     (fieldExtOver k k' ⟶ H) ≃
@@ -238,7 +238,7 @@ def rationalPointsEquivEffectiveCartierDivisors [IsProper f] [IsCurve k f] [Smoo
           Stacks.Morphisms.IsFiniteLocallyFreeOfRank
             (I.subschemeι ≫ ((Over.pullback (fieldExtOver k k').hom).obj (Over.mk f)).hom) d} :=
   haveI : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve k f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   hH.family.trans
     { toFun := fun Z ↦ ⟨Z.ideal, Z.isEffectiveCartierDivisor_ideal, Z.isFiniteLocallyFreeOfRank⟩
       invFun := fun I ↦ ⟨I.val, I.property.2⟩
@@ -247,7 +247,7 @@ def rationalPointsEquivEffectiveCartierDivisors [IsProper f] [IsCurve k f] [Smoo
 
 /-- The divisor of a rational point of the Hilbert scheme is the ideal of the family it
 classifies. -/
-theorem rationalPointsEquivEffectiveCartierDivisors_apply [IsProper f] [IsCurve k f] [Smooth f]
+theorem rationalPointsEquivEffectiveCartierDivisors_apply [IsProper f] [AlgebraicGeometry.IsCurve k f] [Smooth f]
     (d : ℕ) (H : Over (Spec (.of k))) (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (k' : Type u) [Field k'] [Algebra k k'] (x : fieldExtOver k k' ⟶ H) :
     (rationalPointsEquivEffectiveCartierDivisors k f d H hH k' x).val = (hH.family x).ideal :=
@@ -259,18 +259,18 @@ subscheme `D_univ ⊆ H ×_k X` is a relative effective Cartier divisor over `H`
 every rational point `[D]` of `H` the restriction of the invertible sheaf `𝒪(D_univ)` to the fibre
 `[D] × X = X` is `𝒪_X(D)` (Tag 0C4U). This is part of Stacks Tag 0B9J; the whole remark is
 `Stacks.Hilbert.isRelativeEffectiveCartierDivisor_univ_iso_prod_and_restrict_picardClass`. -/
-theorem isRelativeEffectiveCartierDivisor_univ_and_restrict_picardClass [IsProper f] [IsCurve k f]
+theorem isRelativeEffectiveCartierDivisor_univ_and_restrict_picardClass [IsProper f] [AlgebraicGeometry.IsCurve k f]
     [Smooth f] (d : ℕ) (H : Over (Spec (.of k)))
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
     haveI : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-      smoothOfRelativeDimension_one_of_isCurve k f
+      AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor ((Over.pullback H.hom).obj (Over.mk f)).hom
         (hH.family (𝟙 H)).ideal ∧
       ∀ x : Over.mk (𝟙 (Spec (.of k))) ⟶ H,
         Stacks.Picard.schemePullbackClass (familyBaseChangeMap (Over.mk f) x)
           (hH.family (𝟙 H)).picardClass = (hH.family x).picardClass := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve k f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   refine ⟨?_, fun x ↦ (hH.family (𝟙 H)).schemePullbackClass_picardClass _ _
     (by simpa only [Category.comp_id] using hH.naturality x (𝟙 H))⟩
   have : SmoothOfRelativeDimension 1 ((Over.pullback H.hom).obj (Over.mk f)).hom :=
@@ -301,11 +301,11 @@ The source assumes `X` geometrically irreducible, as in Tag 0B9I; that hypothesi
 is dropped. -/
 @[stacks 0B9J]
 theorem isRelativeEffectiveCartierDivisor_univ_iso_prod_and_restrict_picardClass [IsProper f]
-    [IsCurve k f] [Smooth f] (d : ℕ) (H H' : Over (Spec (.of k)))
+    [AlgebraicGeometry.IsCurve k f] [Smooth f] (d : ℕ) (H H' : Over (Spec (.of k)))
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d)
     (hH' : RepresentsHilbertFunctorOfRank (Over.mk f) H' (d + 1)) :
     haveI : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-      smoothOfRelativeDimension_one_of_isCurve k f
+      AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
     haveI : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor ((Over.pullback H'.hom).obj (Over.mk f)).hom
         (hH'.family (𝟙 H')).ideal ∧
@@ -316,14 +316,14 @@ theorem isRelativeEffectiveCartierDivisor_univ_iso_prod_and_restrict_picardClass
             (addPoint hH hH').left) ∧
       Stacks.Divisors.IsEffectiveCartierDivisor (hH'.family (𝟙 H')).ideal ∧
       AlgebraicGeometry.SheafOfModules.IsInvertible _
-        (_root_.structureSheafRing
+        (structureSheafRing
           ((Over.pullback H'.hom).obj (Over.mk f)).left.toRingedSpace).property
         (Stacks.Divisors.invertibleSheaf' (hH'.family (𝟙 H')).ideal) ∧
       ∀ x : Over.mk (𝟙 (Spec (.of k))) ⟶ H',
         Stacks.Picard.schemePullbackClass (familyBaseChangeMap (Over.mk f) x)
           (hH'.family (𝟙 H')).picardClass = (hH'.family x).picardClass := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve k f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   obtain ⟨hrel, hres⟩ := isRelativeEffectiveCartierDivisor_univ_and_restrict_picardClass k f
     (d + 1) H' hH'

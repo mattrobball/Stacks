@@ -45,21 +45,23 @@ is only ever a local instance, so it is re-declared here.
 * [The Stacks Project, Lemma 15.83.4 (067J)](https://stacks.math.columbia.edu/tag/067J)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory StacksDraft.TorAmplitude
+open _root_.CategoryTheory StacksDraft.TorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A perfect morphism of schemes is pseudo-coherent: pseudo-coherence of the map on sections is
 the first conjunct of perfectness of that map, by Stacks 067H. -/
-public instance pseudoCoherent_of_perfect {X S : Scheme.{u}} (f : X ⟶ S) [Perfect f] :
+public instance pseudoCoherent_of_perfect {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [Perfect f] :
     PseudoCoherent f := by
-  rw [HasRingHomProperty.iff_appLE (P := @PseudoCoherent)]
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @PseudoCoherent)]
   intro V U e
   exact (Perfect.perfect_appLE f U.val U.property V.val V.property e
     (canonicalCertifiedDerivedTensoring Γ(S, V.val))).1
@@ -70,16 +72,16 @@ pseudo-coherent, and a pseudo-coherent morphism is locally of finite presentatio
 @[stacks 0685 "the section's unnumbered assertion that a perfect morphism is pseudo-coherent, \
 hence locally of finite presentation; the fifteen numbered items of the section carry their \
 own tags"]
-public theorem locallyOfFinitePresentation_of_perfect {X S : Scheme.{u}} (f : X ⟶ S)
-    [Perfect f] : LocallyOfFinitePresentation f :=
+public theorem locallyOfFinitePresentation_of_perfect {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [Perfect f] : AlgebraicGeometry.LocallyOfFinitePresentation f :=
   locallyOfFinitePresentation_of_pseudoCoherent f
 
 /-- A flat morphism of schemes which is locally of finite presentation is perfect, because a flat
 ring map of finite presentation is perfect by Stacks 067J.
 
 This is the implication (2) `⇒` (1) of Stacks 068A. -/
-public instance perfect_of_flat_of_locallyOfFinitePresentation {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] : Perfect f where
+public instance perfect_of_flat_of_locallyOfFinitePresentation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] : Perfect f where
   perfect_appLE U hU V hV hUV := by
     let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
     let : Module.Flat Γ(S, V) Γ(X, U) := f.flat_appLE hV hU hUV
@@ -96,8 +98,8 @@ locally of finite presentation, through `AlgebraicGeometry.pseudoCoherent_of_per
 0682, and a flat morphism locally of finite presentation is always perfect, through
 `AlgebraicGeometry.perfect_of_flat_of_locallyOfFinitePresentation`. -/
 @[stacks 068A]
-public theorem flat_and_perfect_iff_flat_and_locallyOfFinitePresentation {X S : Scheme.{u}}
-    (f : X ⟶ S) : (Flat f ∧ Perfect f) ↔ (Flat f ∧ LocallyOfFinitePresentation f) :=
+public theorem flat_and_perfect_iff_flat_and_locallyOfFinitePresentation {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) : (AlgebraicGeometry.Flat f ∧ Perfect f) ↔ (AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) :=
   ⟨fun ⟨hflat, hperf⟩ =>
       ⟨hflat, @locallyOfFinitePresentation_of_pseudoCoherent _ _ f
         (@pseudoCoherent_of_perfect _ _ f hperf)⟩,
@@ -106,3 +108,4 @@ public theorem flat_and_perfect_iff_flat_and_locallyOfFinitePresentation {X S : 
 end AlgebraicGeometry
 
 end
+end Stacks

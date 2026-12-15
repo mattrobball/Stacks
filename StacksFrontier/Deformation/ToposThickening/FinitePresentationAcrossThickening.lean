@@ -72,10 +72,11 @@ registered there.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe v u v' u' w
@@ -154,3 +155,4 @@ theorem epi_of_epi_map_pullbackModules (hi : FirstOrderThickening i)
 end Deformation.ToposThickening
 
 end
+end Stacks

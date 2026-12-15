@@ -63,7 +63,7 @@ structure ExteriorPowerResolution {Y : Scheme.{u}} (F : DerivedCategory Y.Module
   /-- The resolving complex. -/
   complex : CochainComplex Y.Modules ℤ
   /-- Its term in degree `-n` is the `n`-th exterior power of `ℰ`. -/
-  termIso : ∀ n : ℕ, complex.X (-(n : ℤ)) ≅ Scheme.Modules.exteriorPower ℰ (n : ℤ)
+  termIso : ∀ n : ℕ, complex.X (-(n : ℤ)) ≅ AlgebraicGeometry.Scheme.Modules.exteriorPower ℰ (n : ℤ)
   /-- It vanishes in positive degrees. -/
   isZero_of_pos : ∀ m : ℤ, 0 < m → IsZero (complex.X m)
   /-- It represents `F`. -/
@@ -108,7 +108,7 @@ theorem isFiniteLocallyFreeOfRank_X (m : ℤ) :
   by_cases hm : m ≤ 0
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, m = -(n : ℤ) := ⟨(-m).toNat, by omega⟩
     rw [exteriorPowerRanks_neg]
-    have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower ℰ r n
+    have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower ℰ r n
     exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (R.termIso n).symm inferInstance
   · rw [exteriorPowerRanks_apply, ite_eq_right hm]
@@ -135,7 +135,7 @@ include r R in
 /-- **The Chern classes of an object resolved by exterior powers are defined** (Stacks 0GUE
 (2)). -/
 theorem hasDefinedChernClasses : HasDefinedChernClasses F :=
-  hasDefinedChernClasses_of_envelope (𝟙 Y) ⟨inferInstance, isCompletelyDecomposed_id Y⟩ F
+  hasDefinedChernClasses_of_envelope (𝟙 Y) ⟨inferInstance, AlgebraicGeometry.isCompletelyDecomposed_id Y⟩ F
     R.complex (R.isLocallyBoundedFiniteLocallyFree r)
     ⟨(Cohomology.DerivedPullbackAlongIso.derivedPullbackIdIso Y.toRingedSpace).app F ≪≫
       R.iso.some.symm⟩
@@ -147,9 +147,9 @@ variable (C : ChowSituation.{u}) (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
 theorem complexChernFactor_neg (n : ℕ) :
     complexChernFactor C sY R.complex (exteriorPowerRanks r) (R.isFiniteLocallyFreeOfRank_X r)
         (-(n : ℤ)) =
-      @totalChernUnit C Y sY _ (Scheme.Modules.exteriorPower ℰ (n : ℤ)) (r.choose n)
-        (Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower ℰ r n) ^ ((-1 : ℤ) ^ n) := by
-  have := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower ℰ r n
+      @totalChernUnit C Y sY _ (AlgebraicGeometry.Scheme.Modules.exteriorPower ℰ (n : ℤ)) (r.choose n)
+        (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower ℰ r n) ^ ((-1 : ℤ) ^ n) := by
+  have := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower ℰ r n
   have := R.isFiniteLocallyFreeOfRank_X r (-(n : ℤ))
   rw [complexChernFactor, Int.negOnePow_neg, Int.coe_negOnePow_natCast]
   congr 1

@@ -47,20 +47,22 @@ hypothesis is about need not be beyond the stabilisation point, so the compariso
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
 /-- A weak Serre class containing one page of a spectral sequence contains every later page: the
 pages that follow are iterated homology of it. -/
 public lemma prop_page_of_le {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
-    (E : SpectralSequence C c r₀) (P : ObjectProperty C) [P.IsWeakSerreClass] {r : ℤ}
+    (E : SpectralSequence C c r₀) (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {r : ℤ}
     (hr : r₀ ≤ r) (hpage : ∀ pq : ι, P ((E.page r hr).X pq)) :
     ∀ r' : ℤ, r ≤ r' → ∀ (hr' : r₀ ≤ r') (pq : ι), P ((E.page r' hr').X pq) := by
   intro r' hle
@@ -78,15 +80,15 @@ public lemma prop_page_of_le {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : 
 At a position where the spectral sequence stabilises, the infinity page is a term of every
 sufficiently late page, and the later pages are iterated homology of the given one. -/
 theorem prop_pageInfinity_of_prop_page {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
-    (E : SpectralSequence C c r₀) (P : ObjectProperty C) [P.IsWeakSerreClass] {r : ℤ}
+    (E : SpectralSequence C c r₀) (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {r : ℤ}
     (hr : r₀ ≤ r) (hpage : ∀ pq : ι, P ((E.page r hr).X pq)) (pq : ι)
-    [E.HasPageInfinityAt pq] : P (E.pageInfinity pq) := by
-  have h₁ : E.HasEdgeMonoAtFrom pq (max r (E.rMin pq)) :=
-    E.hasEdgeMonoAtFrom_of_GE pq (E.rMin pq) _ (le_max_right _ _)
-  have h₂ : E.HasEdgeEpiAtFrom pq (max r (E.rMin pq)) :=
-    E.hasEdgeEpiAtFrom_of_GE pq (E.rMin pq) _ (le_max_right _ _)
-  exact P.prop_of_iso (E.pageInfinityIso pq (max r (E.rMin pq))).symm
-    (prop_page_of_le E P hr hpage (max r (E.rMin pq)) (le_max_left _ _) _ pq)
+    [(HasPageInfinityAt E pq)] : P ((pageInfinity E pq)) := by
+  have h₁ : (HasEdgeMonoAtFrom E pq (max r ((rMin E pq)))) :=
+    (hasEdgeMonoAtFrom_of_GE E pq ((rMin E pq)) _ (le_max_right _ _))
+  have h₂ : (HasEdgeEpiAtFrom E pq (max r ((rMin E pq)))) :=
+    (hasEdgeEpiAtFrom_of_GE E pq ((rMin E pq)) _ (le_max_right _ _))
+  exact P.prop_of_iso ((pageInfinityIso E pq (max r ((rMin E pq))))).symm
+    (prop_page_of_le E P hr hpage (max r ((rMin E pq))) (le_max_left _ _) _ pq)
 
 /-- **A weak Serre class containing one page of a spectral sequence contains its abutment.** If
 the cohomological spectral sequence `E` abuts to `H` in the sense of
@@ -97,15 +99,16 @@ This is part (4) of [Stacks, Tag 0132], stated at the abutment: the filtration o
 abutment provides is finite and its graded pieces are the terms of the infinity page, which lie
 in `P` by `CategoryTheory.SpectralSequence.prop_pageInfinity_of_prop_page`. -/
 theorem AbutsTo.prop_of_prop_page {r₀ : ℤ} {E : CohomologicalSpectralSequence C r₀} {H : ℤ → C}
-    (hE : AbutsTo E H) (P : ObjectProperty C) [P.IsWeakSerreClass] {r : ℤ} (hr : r₀ ≤ r)
+    (hE : AbutsTo E H) (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {r : ℤ} (hr : r₀ ≤ r)
     (hpage : ∀ pq : ℤ × ℤ, P ((E.page r hr).X pq)) (n : ℤ) : P (H n) := by
   obtain ⟨hinf, F, hF, hbounds, hgr⟩ := hE
   obtain ⟨a, b, hab, htop, hbot⟩ := hbounds n
   refine prop_of_filtration P (F n) (fun p => hF n (by omega)) a b hab htop hbot fun p => ?_
   obtain ⟨q, rfl⟩ : ∃ q, n = p + q := ⟨n - p, by omega⟩
-  have : E.HasPageInfinityAt (p, q) := hinf p q
+  have : (HasPageInfinityAt E (p, q)) := hinf p q
   exact P.prop_of_iso (hgr p q).some (prop_pageInfinity_of_prop_page E P hr hpage (p, q))
 
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

@@ -55,15 +55,17 @@ morphism `X' ⟶ X`.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Restriction of scheme-theoretic density to an open of the site -/
 
@@ -117,7 +119,7 @@ theorem schemeTheoreticImageSubfunctor_yoneda_eq_top_of_comp {V O D : BigFppfOve
 /-! ### Lifting a morphism into an open of the site -/
 
 /-- The range of a composite of morphisms of schemes lies in the range of its second factor. -/
-theorem range_base_comp_subset {A D C : Scheme.{u}} (f : A ⟶ D) (h : D ⟶ C) :
+theorem range_base_comp_subset {A D C : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ D) (h : D ⟶ C) :
     Set.range ⇑(f ≫ h) ⊆ Set.range ⇑h := by
   rintro x ⟨y, rfl⟩
   exact ⟨f.base y, by simp⟩
@@ -130,13 +132,13 @@ def openSubObjLift (T : BigFppfOver B S hS) (U : T.left.obj.Opens) {A : BigFppfO
   Over.homMk
     (ObjectProperty.homMk
       (Y := B.obj (BigFppfOver.contains_opens B T.left.property U))
-      (IsOpenImmersion.lift U.ι ((BigFppfOver.toScheme B S hS).map a) (by rwa [U.range_ι])))
+      (AlgebraicGeometry.IsOpenImmersion.lift U.ι ((BigFppfOver.toScheme B S hS).map a) (by rwa [U.range_ι])))
     (by
       apply ObjectProperty.hom_ext
       rw [ObjectProperty.FullSubcategory.comp_hom]
-      change IsOpenImmersion.lift U.ι ((BigFppfOver.toScheme B S hS).map a) _ ≫ U.ι ≫ T.hom.hom
+      change AlgebraicGeometry.IsOpenImmersion.lift U.ι ((BigFppfOver.toScheme B S hS).map a) _ ≫ U.ι ≫ T.hom.hom
         = _
-      rw [← Category.assoc, IsOpenImmersion.lift_fac,
+      rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac,
         show (BigFppfOver.toScheme B S hS).map a = B.inclusion.map a.left from rfl,
         show (Over.hom T).hom = B.inclusion.map T.hom from rfl,
         show (Over.hom A).hom = B.inclusion.map A.hom from rfl, ← Functor.map_comp, Over.w])
@@ -148,7 +150,7 @@ theorem openSubObjLift_toScheme_comp (T : BigFppfOver B S hS) (U : T.left.obj.Op
     (ha : Set.range ⇑((BigFppfOver.toScheme B S hS).map a) ⊆ (U : Set T.left.obj)) :
     (BigFppfOver.toScheme B S hS).map (openSubObjLift B S hS T U a ha) ≫ U.ι =
       (BigFppfOver.toScheme B S hS).map a :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The scheme morphism underlying the inclusion of an open `U` of the site is the inclusion
 `U.ι` of the open subscheme. -/
@@ -176,7 +178,7 @@ theorem openSubObjLift_comp_openSubHom (T : BigFppfOver B S hS) (U : T.left.obj.
 
 section UnionPreimage
 
-variable (Z : BigFppfOver B S hS) {Y : Scheme.{u}} {n : ℕ}
+variable (Z : BigFppfOver B S hS) {Y : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     (g : Fin n → (Z.left.obj ⟶ Y)) (W : Y.Opens)
 
 /-- The inclusion of the `i`-th member `gᵢ⁻¹(W)` of the covering into `Z`. -/
@@ -215,7 +217,7 @@ theorem unionPreimageIncl_comp_unionPreimageObjι (i : Fin n) :
       (BigFppfOver.toScheme B S hS).map (preimageObjι B S hS Z g W i) by
       rw [Functor.map_comp, unionPreimageIncl_toScheme, unionPreimageObjι_toScheme,
         preimageObjι_toScheme]
-      exact Scheme.homOfLE_ι _ _)
+      exact AlgebraicGeometry.Scheme.homOfLE_ι _ _)
 
 /-- **The overlap `gᵢ⁻¹(W) ⊓ gᵢ'⁻¹(W)` of two members of the covering of `X'`**, as an object of
 the big fppf category over `S`. -/
@@ -237,13 +239,13 @@ theorem overlapObjι_toScheme (i i' : Fin n) :
 def overlapInclLeft (i i' : Fin n) :
     overlapObj B S hS Z g W i i' ⟶ preimageObj B S hS Z g W i :=
   openSubObjLift B S hS Z (g i ⁻¹ᵁ W) (overlapObjι B S hS Z g W i i')
-    (by rw [overlapObjι_toScheme, Scheme.Opens.range_ι]; exact fun _ hx => hx.1)
+    (by rw [overlapObjι_toScheme, AlgebraicGeometry.Scheme.Opens.range_ι]; exact fun _ hx => hx.1)
 
 /-- The inclusion of the overlap into the `i'`-th member of the covering. -/
 def overlapInclRight (i i' : Fin n) :
     overlapObj B S hS Z g W i i' ⟶ preimageObj B S hS Z g W i' :=
   openSubObjLift B S hS Z (g i' ⁻¹ᵁ W) (overlapObjι B S hS Z g W i i')
-    (by rw [overlapObjι_toScheme, Scheme.Opens.range_ι]; exact fun _ hx => hx.2)
+    (by rw [overlapObjι_toScheme, AlgebraicGeometry.Scheme.Opens.range_ι]; exact fun _ hx => hx.2)
 
 /-- The inclusion of the overlap into the `i`-th member of the covering, followed by the inclusion
 of that member into `Z`, is the inclusion of the overlap into `Z`. -/
@@ -272,9 +274,9 @@ theorem exists_factor_overlapObj {T : BigFppfOver B S hS} (i i' : Fin n)
       ((g i ⁻¹ᵁ W ⊓ g i' ⁻¹ᵁ W : Z.left.obj.Opens) : Set Z.left.obj) := by
     refine Set.subset_inter ?_ ?_
     · rw [Functor.map_comp, preimageObjι_toScheme]
-      exact (range_base_comp_subset _ _).trans (Scheme.Opens.range_ι _).subset
+      exact (range_base_comp_subset _ _).trans (AlgebraicGeometry.Scheme.Opens.range_ι _).subset
     · rw [h, Functor.map_comp, preimageObjι_toScheme]
-      exact (range_base_comp_subset _ _).trans (Scheme.Opens.range_ι _).subset
+      exact (range_base_comp_subset _ _).trans (AlgebraicGeometry.Scheme.Opens.range_ι _).subset
   have hb : openSubObjLift B S hS Z (g i ⁻¹ᵁ W ⊓ g i' ⁻¹ᵁ W)
       (a ≫ preimageObjι B S hS Z g W i) hr ≫ overlapObjι B S hS Z g W i i' =
       a ≫ preimageObjι B S hS Z g W i :=
@@ -325,7 +327,7 @@ theorem eq_comp_overlapIncl_of_eq_on_dense (hX : IsAlgebraicSpace B S hS X)
     have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map vo ≫
         (BigFppfOver.toScheme B S hS).map (overlapObjι B S hS Z g W i i')) := by
       rw [← Functor.map_comp, hvoZ]; exact hvo
-    exact IsOpenImmersion.of_comp _
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _
       ((BigFppfOver.toScheme B S hS).map (overlapObjι B S hS Z g W i i'))
   refine eq_of_eq_on_of_schemeTheoreticImageSubfunctor_eq_top B S hS
     (isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS))))
@@ -405,7 +407,7 @@ theorem existsUnique_glueHom_unionPreimageObj_of_eq_on_dominant (hX : IsAlgebrai
     {V : BigFppfOver B S hS} (v : V ⟶ Z)
     (hvo : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map v))
     (hvq : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map v))
-    (hvdom : IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map v))
+    (hvdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map v))
     (vp : ∀ i, V ⟶ preimageObj B S hS Z g W i)
     (hvp : ∀ i, vp i ≫ preimageObjι B S hS Z g W i = v)
     (φ : ∀ i, (yoneda.obj (preimageObj B S hS Z g W i) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) ⟶ X)
@@ -422,3 +424,4 @@ end UnionPreimage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

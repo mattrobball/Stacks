@@ -116,7 +116,7 @@ theorem of_retract {ℓ : ℕ} (hℓ : ℓ.Prime)
           hip, CategoryTheory.Functor.map_id, Ext.comp_mk₀_id] }, hfin₁, hfin₂⟩
 
 /-- **Stacks Tag 0A5C for the strong assertions.** -/
-theorem of_shortExact [IsNoetherian X]
+theorem of_shortExact [AlgebraicGeometry.IsNoetherian X]
     {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})} (hS : S.ShortExact)
     (h₁ : StrongTorsionCurveAssertions f S.X₁) (h₃ : StrongTorsionCurveAssertions f S.X₃) :
     StrongTorsionCurveAssertions f S.X₂ where
@@ -133,7 +133,7 @@ theorem of_shortExact [IsNoetherian X]
     exact finite_sheafCohomology_X₂_of_shortExact hS q
 
 /-- The strong assertions are invariant under isomorphism. -/
-theorem of_iso [IsNoetherian X] {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
+theorem of_iso [AlgebraicGeometry.IsNoetherian X] {F G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (e : F ≅ G) (h : StrongTorsionCurveAssertions f F) : StrongTorsionCurveAssertions f G := by
   have hS : (ShortComplex.mk e.hom (0 : G ⟶ 0) (by simp)).ShortExact :=
     ShortComplex.Splitting.shortExact

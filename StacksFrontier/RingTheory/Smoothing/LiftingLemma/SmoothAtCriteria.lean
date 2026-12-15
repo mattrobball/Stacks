@@ -32,7 +32,7 @@ open scoped Pointwise
 
 universe u v w
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 private lemma pderiv_rename_inr {R σ τ : Type*} [CommRing R]
     (p : MvPolynomial σ R) (j : τ) :
     pderiv (Sum.inr j) (rename (Sum.inl : σ → σ ⊕ τ) p) = 0 := by
@@ -42,7 +42,7 @@ private lemma pderiv_rename_inr {R σ τ : Type*} [CommRing R]
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp => simp [hp]
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 lemma chart_jacobian_notMem
     {R A σ τ δ κ : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [Fintype δ] [Finite κ] [DecidableEq δ]

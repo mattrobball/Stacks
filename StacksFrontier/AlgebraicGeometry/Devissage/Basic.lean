@@ -188,18 +188,18 @@ theorem isZero_hgroup_pushforward_of_isAffine {Y : Scheme.{u}} (f : Y ⟶ X) [Is
 /-- **`H¹(X, ℱ) = 0` for every coherent `ℱ`, from the dévissage and clause (3) alone.**
 Conditions (1) and (2) of [Stacks, Tag 01YM] are discharged here: (1) is the long exact
 cohomology sequence and (2) is additivity of `H¹`. -/
-theorem forall_isZero_hgroup_one_of_hgeneric [IsNoetherian X]
+theorem forall_isZero_hgroup_one_of_hgeneric [AlgebraicGeometry.IsNoetherian X]
     (h01YE : Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X)
     (h01YL : Tag01YMHigherRank.HasIrreducibleHigherRankCriterion X)
-    (hgeneric : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
-      ∃ G : X.Modules, G.IsCoherent ∧
+    (hgeneric : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         (∀ x : X, x ∈ I.support ↔ Nontrivial (G.presheaf.stalk x)) ∧
         Tag01YEStalkBridge.IsMaximalIdealAnnihilated G
           (I.subschemeι (genericPoint I.subscheme)) ∧
         (∀ J : X.IdealSheafData,
           I.subschemeι (genericPoint I.subscheme) ∉ J.support →
           ∃ G' : G.Submodule,
-            G'.toSheafOfModules.IsCoherent ∧
+            (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
             (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
               (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
                 J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
@@ -208,7 +208,7 @@ theorem forall_isZero_hgroup_one_of_hgeneric [IsNoetherian X]
                 (I.subschemeι (genericPoint I.subscheme))).map
                   (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
             IsZero (Hgroup X.ringCatSheaf ⊤ 1 G'.toSheafOfModules))) :
-    ∀ F : X.Modules, F.IsCoherent → IsZero (Hgroup X.ringCatSheaf ⊤ 1 F) :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsZero (Hgroup X.ringCatSheaf ⊤ 1 F) :=
   Tag01YMHigherRank.property_higher_rank_of_criteria X h01YE h01YL
     (fun F ↦ IsZero (Hgroup X.ringCatSheaf ⊤ 1 F))
     (isZero_hgroup_terminal X 1)
@@ -219,8 +219,8 @@ theorem forall_isZero_hgroup_one_of_hgeneric [IsNoetherian X]
 
 /-- **`H¹` vanishes on every quasi-coherent subobject of `𝒪_X`.** On a Noetherian scheme such a
 subobject is coherent by [Stacks, Tag 01Y1], so the dévissage applies to it. -/
-theorem isZero_hgroup_one_subobject_unit [IsNoetherian X]
-    (h : ∀ F : X.Modules, F.IsCoherent → IsZero (Hgroup X.ringCatSheaf ⊤ 1 F))
+theorem isZero_hgroup_one_subobject_unit [AlgebraicGeometry.IsNoetherian X]
+    (h : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsZero (Hgroup X.ringCatSheaf ⊤ 1 F))
     (I : Subobject (SheafOfModules.unit X.ringCatSheaf))
     (hI : (Subobject.underlying.obj I).IsQuasicoherent) :
     IsZero (Hgroup X.ringCatSheaf ⊤ 1 (Subobject.underlying.obj I)) :=
@@ -236,18 +236,18 @@ Everything else in the source's proof of 01YQ is discharged: Serre's criterion
 [Stacks, Tag 01XF] is proved, the dévissage reduction [Stacks, Tag 01YM] is proved on its two
 named hypotheses, and clauses (1) and (2) are proved above. -/
 theorem isAffine_of_isFinite_surjective_of_hgeneric {Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X]
+    [IsFinite f] [Surjective f] [IsAffine Y] [AlgebraicGeometry.IsNoetherian X]
     (h01YE : Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X)
     (h01YL : Tag01YMHigherRank.HasIrreducibleHigherRankCriterion X)
-    (hgeneric : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
-      ∃ G : X.Modules, G.IsCoherent ∧
+    (hgeneric : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         (∀ x : X, x ∈ I.support ↔ Nontrivial (G.presheaf.stalk x)) ∧
         Tag01YEStalkBridge.IsMaximalIdealAnnihilated G
           (I.subschemeι (genericPoint I.subscheme)) ∧
         (∀ J : X.IdealSheafData,
           I.subschemeι (genericPoint I.subscheme) ∉ J.support →
           ∃ G' : G.Submodule,
-            G'.toSheafOfModules.IsCoherent ∧
+            (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
             (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
               (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
                 J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧

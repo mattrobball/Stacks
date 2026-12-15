@@ -357,15 +357,15 @@ private instance : IsLocallyNoetherian (chartSituation I U V hU).X :=
 /-- **Coherence of the higher direct images on the chart.** If `R^p j_* M` is coherent on `X`,
 then so is `R^p` of the chart restriction of `M` along `U' ⟶ Spec Γ(X, V)`. -/
 theorem isCoherent_rightDerived_chart (M : U.toScheme.Modules) (q : ℕ)
-    (h : (((Scheme.Modules.pushforward U.ι).rightDerived q).obj M).IsCoherent) :
-    (((Scheme.Modules.pushforward (chartSituation I U V hU).U.ι).rightDerived q).obj
-      ((Scheme.Modules.restrictFunctor (chartMap I U V hU)).obj M)).IsCoherent := by
+    (h : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward U.ι).rightDerived q).obj M))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (chartSituation I U V hU).U.ι).rightDerived q).obj
+      ((Scheme.Modules.restrictFunctor (chartMap I U V hU)).obj M))) := by
   have : IsLocallyNoetherian (V : X.Opens).toScheme :=
     isLocallyNoetherian_of_isOpenImmersion (V : X.Opens).ι
   refine Stacks.AlgebraicGeometry.DerivedPushforward.isCoherent_rightDerived_of_transport
     (chartSituation I U V hU).U.ι (U.ι ∣_ (V : X.Opens)) (chartIso I U V hU) V.property.isoSpec.symm
     (chartIso_hom_restrict I U V hU) q _ ?_
-  have h2 : (((Scheme.Modules.pushforward U.ι).rightDerivedPlus (q : ℤ)).obj M).IsCoherent :=
+  have h2 : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward U.ι) (q : ℤ))).obj M)) :=
     Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
       ((Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward U.ι) q).app M).symm
   have h3 := Stacks.AlgebraicGeometry.ReflexiveModules.isCoherent_restrict_of_isOpenImmersion
@@ -384,8 +384,8 @@ theorem isCoherent_rightDerived_chart (M : U.toScheme.Modules) (q : ℕ)
 `R¹ j_* F_1`. -/
 theorem hasFiniteLowDegreeCohomology_chartSystem
     (F : Stacks.Coherent.CoherentAdicSystems (I.comap U.ι))
-    (h0 : ((Scheme.Modules.pushforward U.ι).obj (F.obj.obj (op 0))).IsCoherent)
-    (h1 : (((Scheme.Modules.pushforward U.ι).rightDerived 1).obj (F.obj.obj (op 0))).IsCoherent) :
+    (h0 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (F.obj.obj (op 0)))))
+    (h1 : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward U.ι).rightDerived 1).obj (F.obj.obj (op 0))))) :
     HasFiniteLowDegreeCohomology (chartSituation I U V hU) (chartSystem I U V hU F) := by
   have : (F.obj.obj (op 0)).IsQuasicoherent := F.property.isQuasicoherent 0
   constructor
@@ -498,7 +498,7 @@ theorem flatCompletedStalks_chartSystem [IsNoetherianRing R]
   intro y _
   have : IsLocallyNoetherian (chartSituation (baseIdealSheaf R J p) U V hU).U.toScheme :=
     isLocallyNoetherian_of_isOpenImmersion (chartSituation (baseIdealSheaf R J p) U V hU).U.ι
-  have hK : IdealSheafData.stalk (idealOnOpen (chartSituation (baseIdealSheaf R J p) U V hU)) y =
+  have hK : AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen (chartSituation (baseIdealSheaf R J p) U V hU)) y =
       J.map ((((chartSituation (baseIdealSheaf R J p) U V hU).U.toScheme.presheaf.germ ⊤ y
         trivial).hom.comp (scalarMap (chartSituation (baseIdealSheaf R J p) U V hU))).comp
         (chartBaseMap R p V)) := by
@@ -516,8 +516,8 @@ theorem isStableAdicSystem_sections_of_flat [IsNoetherianRing R] [IsLocalRing R]
     (hU : ((U : Set X))ᶜ ⊆ (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).support)
     (hflat : ∀ n : ℕ, StalksFlatOverQuotient R (baseToStalk R (U.ι ≫ p))
       (IsLocalRing.maximalIdeal R ^ (n + 1)) (F.obj.obj (op n)))
-    (h0 : ((Scheme.Modules.pushforward U.ι).obj (F.obj.obj (op 0))).IsCoherent)
-    (h1 : (((Scheme.Modules.pushforward U.ι).rightDerived 1).obj (F.obj.obj (op 0))).IsCoherent) :
+    (h0 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj (F.obj.obj (op 0)))))
+    (h1 : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward U.ι).rightDerived 1).obj (F.obj.obj (op 0))))) :
     Stacks.Coherent.IsStableAdicSystem ((F.obj ⋙ Scheme.Modules.pushforward U.ι) ⋙
       affineSectionFunctor V) ((baseIdealSheaf R (IsLocalRing.maximalIdeal R) p).ideal V) := by
   let B : FlatLocalBase (chartSituation (baseIdealSheaf R (IsLocalRing.maximalIdeal R) p) U V hU)

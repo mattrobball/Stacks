@@ -61,17 +61,19 @@ cohomology above degree one is Grothendieck's theorem [Stacks, Tag 02UZ].
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.CurveEulerBridge
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **`dim_k H¹(X, 𝒪_X)` is the genus**, the genus of [Stacks, Tag 0BY7] being defined through the
 derived global sections after pushforward to `Spec k`. -/
@@ -82,8 +84,8 @@ theorem finrank_cohomologyOverField_one_unit_eq_genus :
 
 /-- **`χ(X, 𝒪_X) = 1 - g`** for a proper scheme `X` of dimension at most one over a field `k`
 with `H⁰(X, 𝒪_X) = k`, where `g` is the genus of [Stacks, Tag 0BY7]. -/
-theorem eulerCharacteristic_unit_eq_one_sub_genus [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1) :
+theorem eulerCharacteristic_unit_eq_one_sub_genus [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1) :
     letI := isCoherent_unit k f
     eulerCharacteristic k f (SheafOfModules.unit X.ringCatSheaf) = 1 - (genus f : ℤ) := by
   refine (finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f _
@@ -94,8 +96,8 @@ theorem eulerCharacteristic_unit_eq_one_sub_genus [IsProper f]
 /-- **Riemann-Roch on a proper curve with `H⁰(X, 𝒪_X) = k`, for a finite locally free module.**
 For `ℰ` finite locally free of constant rank `r`, `χ(X, ℰ) = deg(ℰ) + r(1 - g)`, with `deg` the
 degree of [Stacks, Tag 0AYR] and `g` the genus of [Stacks, Tag 0BY7]. -/
-theorem eulerCharacteristic_eq_curveDegree_add_genus [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem eulerCharacteristic_eq_curveDegree_add_genus [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
     letI := isCoherent_of_isFiniteLocallyFreeOfRank k f E r
     eulerCharacteristic k f E = curveDegree k f hdim E r + r * (1 - (genus f : ℤ)) := by
@@ -108,8 +110,8 @@ theorem eulerCharacteristic_eq_curveDegree_add_genus [IsProper f]
 /-- **Riemann-Roch on a proper curve with `H⁰(X, 𝒪_X) = k`, for an invertible module.**
 `χ(X, ℒ) = deg(ℒ) + 1 - g`, with `deg` the degree of [Stacks, Tag 0AYR] and `g` the genus of
 [Stacks, Tag 0BY7]. -/
-theorem eulerCharacteristic_eq_invertibleCurveDegree_add_genus [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem eulerCharacteristic_eq_invertibleCurveDegree_add_genus [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     letI := isCoherent_of_isFiniteLocallyFreeOfRank k f L 1
     eulerCharacteristic k f L = invertibleCurveDegree k f hdim L + 1 - (genus f : ℤ) := by
@@ -120,8 +122,8 @@ theorem eulerCharacteristic_eq_invertibleCurveDegree_add_genus [IsProper f]
 
 /-- **Riemann-Roch on a proper curve with `H⁰(X, 𝒪_X) = k`, in terms of `h⁰` and `h¹`.** For an
 invertible module `ℒ`, `dim_k H⁰(X, ℒ) - dim_k H¹(X, ℒ) = deg(ℒ) + 1 - g`. -/
-theorem finrank_sub_finrank_eq_invertibleCurveDegree_add_genus [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
+theorem finrank_sub_finrank_eq_invertibleCurveDegree_add_genus [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     (Module.finrank k (cohomologyOverField k f L 0) : ℤ) -
         (Module.finrank k (cohomologyOverField k f L 1) : ℤ) =
@@ -134,3 +136,4 @@ theorem finrank_sub_finrank_eq_invertibleCurveDegree_add_genus [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

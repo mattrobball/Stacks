@@ -84,7 +84,7 @@ variable {X Y : Scheme.{u}}
 scheme-theoretically dense. -/
 public theorem isSchemeTheoreticallyDense_of_dominant (U : X.Opens)
     [IsSchemeTheoreticallyDominant U.ι] [QuasiCompact U.ι] :
-    Scheme.Opens.IsSchemeTheoreticallyDense U := by
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U := by
   have h := (AlgebraicGeometry.isSchemeTheoreticallyDense_opensRange_iff_mono U.ι).2
     (Stacks.Divisors.mono_c_of_forall_app_injective _ fun V ↦ U.ι.app_injective V)
   rwa [Scheme.Opens.opensRange_ι] at h
@@ -92,9 +92,9 @@ public theorem isSchemeTheoreticallyDense_of_dominant (U : X.Opens)
 /-- The inclusion of a scheme-theoretically dense open subscheme is scheme-theoretically
 dominant. -/
 public theorem isSchemeTheoreticallyDominant_of_dense (U : X.Opens)
-    (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) : IsSchemeTheoreticallyDominant U.ι := by
+    (hU : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U) : IsSchemeTheoreticallyDominant U.ι := by
   have hm : Mono U.ι.c :=
-    (isSchemeTheoreticallyDense_opensRange_iff_mono U.ι).mp
+    (AlgebraicGeometry.isSchemeTheoreticallyDense_opensRange_iff_mono U.ι).mp
       (by simpa only [Scheme.Opens.opensRange_ι] using hU)
   refine ⟨le_bot_iff.mp fun V ↦ ?_⟩
   refine (U.ι.ideal_ker_le V).trans ?_
@@ -152,7 +152,7 @@ public theorem isIso_toPreimage (V : X.Opens) : IsIso (toPreimage V) := by
 scheme-theoretically dominant. -/
 public theorem isSchemeTheoreticallyDominant_preimage_imageι (V : X.Opens) [QuasiCompact V.ι] :
     IsSchemeTheoreticallyDominant (V.ι.imageι ⁻¹ᵁ V : (V.ι.image).Opens).ι := by
-  have : IsSchemeTheoreticallyDominant V.ι.toImage := isSchemeTheoreticallyDominant_toImage V.ι
+  have : IsSchemeTheoreticallyDominant V.ι.toImage := AlgebraicGeometry.isSchemeTheoreticallyDominant_toImage V.ι
   refine ⟨le_bot_iff.mp ?_⟩
   rw [← V.ι.toImage.ker_eq_bot, ← toPreimage_ι V]
   exact Scheme.Hom.le_ker_comp _ _
@@ -169,7 +169,7 @@ public theorem quasiCompact_preimage_imageι (V : X.Opens) [QuasiCompact V.ι] :
 /-- **An open subscheme with quasi-compact inclusion is scheme-theoretically dense in its
 scheme-theoretic closure.** -/
 public theorem isSchemeTheoreticallyDense_preimage_imageι (V : X.Opens) [QuasiCompact V.ι] :
-    Scheme.Opens.IsSchemeTheoreticallyDense (V.ι.imageι ⁻¹ᵁ V : (V.ι.image).Opens) :=
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (V.ι.imageι ⁻¹ᵁ V : (V.ι.image).Opens) :=
   have := isSchemeTheoreticallyDominant_preimage_imageι V
   have := quasiCompact_preimage_imageι V
   isSchemeTheoreticallyDense_of_dominant _
@@ -178,7 +178,7 @@ public theorem isSchemeTheoreticallyDense_preimage_imageι (V : X.Opens) [QuasiC
 presented as the kernel of the inclusion of an open subscheme. -/
 public theorem isSchemeTheoreticallyDense_preimage_subschemeι (I : X.IdealSheafData)
     (V : X.Opens) (hI : I = V.ι.ker) [QuasiCompact V.ι] :
-    Scheme.Opens.IsSchemeTheoreticallyDense (I.subschemeι ⁻¹ᵁ V : (I.subscheme).Opens) := by
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (I.subschemeι ⁻¹ᵁ V : (I.subscheme).Opens) := by
   subst hI
   exact isSchemeTheoreticallyDense_preimage_imageι V
 
@@ -204,7 +204,7 @@ public theorem isSchemeTheoreticallyDominant_toSubscheme (I : X.IdealSheafData) 
   have h : toSubscheme (V.ι.ker) V rfl = V.ι.toImage := by
     rw [← cancel_mono V.ι.imageι, toSubscheme_subschemeι, V.ι.toImage_imageι]
   rw [h]
-  exact isSchemeTheoreticallyDominant_toImage V.ι
+  exact AlgebraicGeometry.isSchemeTheoreticallyDominant_toImage V.ι
 
 /-- **Two closed immersions sharing a scheme-theoretically dense open are isomorphic over it.**
 

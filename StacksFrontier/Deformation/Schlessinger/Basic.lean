@@ -84,12 +84,13 @@ choosing representatives of isomorphism classes separately at each object.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Schlessinger's conditions (S1) and (S2) -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 
@@ -178,7 +179,7 @@ end
 /-! ### Lifting a section from the dual-number corner -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v w u₁ v₁
 
 
@@ -252,7 +253,7 @@ end
 /-! ### Schlessinger conditions for objects over a fixed object -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁
 
 private def pullbackCompletionOver
@@ -341,8 +342,8 @@ end
 /-! ### Schlessinger's condition (S1) for the associated functor -/
 
 section
-open CategoryTheory
-open CategoryTheory.Functor
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂
 
 
@@ -430,7 +431,7 @@ end
 /-! ### Cocartesian lifts in a category cofibered in groupoids -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v uF vF
 
 /-- In a category cofibered in groupoids every morphism lying over `f` is strongly cocartesian
@@ -462,8 +463,8 @@ end
 /-! ### Pushforward, strictification, and (S1) from a versal formal object -/
 
 section
-open CategoryTheory
-open IsLocalRing
+open _root_.CategoryTheory
+open _root_.IsLocalRing
 universe u v w uF vF
 
 /-- A composite of surjective maps of Artinian local algebras is surjective. -/
@@ -533,7 +534,7 @@ public noncomputable def formal_pushforward
         have hXt := X.transition_lift n
         have h0 := happUnop n
         have h1 := happUnop (n + 1)
-        have := isHomLift_op p
+        have := CategoryTheory.isHomLift_op p
           ((AdicTruncation.transitionNat n).app X.base)
           (X.transition n)
         have : p.op.IsHomLift
@@ -556,7 +557,7 @@ public noncomputable def formal_pushforward
         have : p.op.IsHomLift (d n) (transition n) := by
           rw [← (htransition n).1]
           infer_instance
-        have := isHomLift_unop p (d n) (transition n)
+        have := CategoryTheory.isHomLift_unop p (d n) (transition n)
         refine IsHomLift.of_fac' p
           ((AdicTruncation.transitionNat n).app S)
           (transition n).unop ?_ ?_ ?_
@@ -855,3 +856,4 @@ public theorem schlessingerConditionS1_of_versal
 end
 
 end Deformation
+end Stacks

@@ -57,7 +57,7 @@ public def smallEtaleRelativeLerayIsoOfIntegral {T' T S : Scheme.{u}} (π : T' �
     ((exactFunctor_iff _).mp (smallEtalePushforwardAb_exact_of_isIntegralHom π)).2
   (Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
       (smallEtalePushforwardAb π) (smallEtalePushforwardAb g) q).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso π g) q
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso π g) q
 
 end Stacks.EtaleCohomology
 

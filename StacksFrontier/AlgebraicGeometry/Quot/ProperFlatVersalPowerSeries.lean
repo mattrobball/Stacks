@@ -35,21 +35,23 @@ of a K3 surface over `𝐂[[x_1, …, x_{20}]]`.
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CartesianProperFlatSpaces B S hS)
   (hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-  (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-    QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+    AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The predeformation category `𝓕_{𝒳,k,x₀}` of a point of `Spaces'_{fp, flat, proper}`. -/
 abbrev predeformationCat : PredeformationConstruction iΛ
@@ -60,7 +62,7 @@ attribute [local instance] PredeformationConstruction.category
 
 /-- A field is the classical case of `𝒞_k` over itself: it is a Noetherian complete local ring
 (its maximal ideal is zero) whose residue field is itself. -/
-theorem _root_.Deformation.isClassical_self (K : Type u) [Field K] : IsClassical K K :=
+theorem _root_.Stacks.Deformation.isClassical_self (K : Type u) [Field K] : IsClassical K K :=
   ⟨⟨inferInstance, inferInstance, by
       simpa only [IsLocalRing.maximalIdeal_eq_bot] using IsAdicComplete.bot K⟩,
     ⟨(AlgEquiv.ofBijective (Algebra.ofId K (IsLocalRing.ResidueField K))
@@ -88,10 +90,10 @@ theorem exists_minimalVersal_powerSeries_of_isSmooth
       ∀ hD : IsDeformationCategory (predeformationCat B S hS iΛ x₀ hx₀).projection,
         letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor
             (predeformationCat B S hS iΛ x₀ hx₀).projection).p) := ⟨hD.predeformation⟩
-        letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
+        letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (Deformation.isomorphismClasses
             (BasedCategory.ofFunctor (predeformationCat B S hS iΛ x₀ hx₀).projection)
             hD.predeformation.cofibered))) := ⟨tangentConditionS2 hD⟩
-        FiniteDimensional k (tangentSpaceArtinian Λ k (isomorphismClasses
+        FiniteDimensional k (tangentSpaceArtinian Λ k (Deformation.isomorphismClasses
           (BasedCategory.ofFunctor (predeformationCat B S hS iΛ x₀ hx₀).projection)
           hD.predeformation.cofibered)))
     (hsmooth : IsSmooth (baseProjection (predeformationCat B S hS iΛ x₀ hx₀).projection)) :
@@ -115,3 +117,4 @@ theorem exists_minimalVersal_powerSeries_of_isSmooth
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

@@ -29,9 +29,11 @@ complexes to acyclic complexes and quasi-isomorphisms to quasi-isomorphisms.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-open CategoryTheory Limits Preadditive
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Preadditive
 
 variable {C : Type*} [Category* C] [Abelian C] (p : ℕ)
 
@@ -101,3 +103,4 @@ theorem quasiIso_map_powReductionFunctor {a : ℕ} (ha : a ≤ m) {K L : Cochain
       (CochainComplex.mappingCone.mapHomologicalComplexIso φ (powReductionFunctor p a))).symm)
 
 end CategoryTheory.Abelian
+end Stacks

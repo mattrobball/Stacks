@@ -25,11 +25,13 @@ for `i > 0`, and `f_*π_X⁻¹F = π_Y⁻¹f_{small,*}F` in degree zero.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -49,3 +51,4 @@ theorem fppfEtaleWeakSerre_rightDerived_of_finite ⦃X Y : B.Schemes⦄ (f : X �
     (fppfEtaleWeakSerre_overMapPushforward_of_finite f hf) F hF i
 
 end AlgebraicGeometry
+end Stacks

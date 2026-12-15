@@ -88,38 +88,40 @@ Stacks 05UL; the clause itself is not proved here, since it needs Bootstrap 04S6
 * [Stacks Project, Tag 045C](https://stacks.math.columbia.edu/tag/045C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The canonical 2-fibre product square of Stacks 003Q, at the universes of
 `AlgebraicGeometry.Stack.schemeFibredCategory`. -/
 noncomputable abbrev twoFibreSquare
-    {𝒜 𝒞 𝒟 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (f : 𝒜 ⟶ 𝒟) (g : 𝒞 ⟶ 𝒟) : TwoCommSq f g :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g
+    {𝒜 𝒞 𝒟 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (f : 𝒜 ⟶ 𝒟) (g : 𝒞 ⟶ 𝒟) : CategoryTheory.Bicategory.TwoCommSq f g :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g
 
 /-- `AlgebraicGeometry.Stack.twoFibreSquare` is a 2-fibre product. -/
 noncomputable abbrev isTwoFibreSquare
-    {𝒜 𝒞 𝒟 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (f : 𝒜 ⟶ 𝒟) (g : 𝒞 ⟶ 𝒟) : IsTwoFibreProduct (twoFibreSquare f g) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g
+    {𝒜 𝒞 𝒟 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (f : 𝒜 ⟶ 𝒟) (g : 𝒞 ⟶ 𝒟) : CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreSquare f g) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g
 
 variable (B S hS)
-variable {𝒳 𝒰 𝒯₁ 𝒯₂ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒰 𝒯₁ 𝒯₂ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **The 2-fibre product of two points of `𝒳`, base changed along a 1-morphism `u : 𝒰 ⟶ 𝒳`.**
 The square over the cospan `(𝒯₁ ×_𝒳 𝒯₂ ⟶ 𝒳, u)` obtained by pasting the base change of `u`
 along `x` onto the first projection of `𝒯₁ ×_𝒳 𝒯₂`. Its first leg goes to `𝒯₁ ×_𝒳 𝒯₂` and its
 second to `𝒰`. -/
 noncomputable def schemePointProductBaseChangeSquare (u : 𝒰 ⟶ 𝒳) (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳) :
-    TwoCommSq ((twoFibreSquare x y).fst ≫ x) u :=
+    CategoryTheory.Bicategory.TwoCommSq ((twoFibreSquare x y).fst ≫ x) u :=
   (twoFibreSquare x u).pasteFst
     (twoFibreSquare (twoFibreSquare x u).fst (twoFibreSquare x y).fst).swap
 
@@ -127,10 +129,10 @@ noncomputable def schemePointProductBaseChangeSquare (u : 𝒰 ⟶ 𝒳) (x : �
 product, by pasting two canonical ones. -/
 noncomputable def isTwoFibreProduct_schemePointProductBaseChangeSquare
     (u : 𝒰 ⟶ 𝒳) (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳) :
-    IsTwoFibreProduct (schemePointProductBaseChangeSquare B S hS u x y) :=
-  isTwoFibreProduct_pasteFst (twoFibreSquare x u) (isTwoFibreSquare x u)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (schemePointProductBaseChangeSquare B S hS u x y) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst (twoFibreSquare x u) (isTwoFibreSquare x u)
     (twoFibreSquare (twoFibreSquare x u).fst (twoFibreSquare x y).fst).swap
-    (isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreSquare (twoFibreSquare x u).fst (twoFibreSquare x y).fst))
 
 /-- **The apex is the triple 2-fibre product `(𝒯₁ ×_𝒳 𝒰) ×_{𝒯₁} (𝒯₁ ×_𝒳 𝒯₂)`**, syntactically.
@@ -139,7 +141,7 @@ object is a 2-fibre product of `𝒯₁ ×_𝒳 𝒰` and `𝒯₂ ×_𝒳 𝒰`
 the proof of Stacks 05UL makes by hand. -/
 theorem schemePointProductBaseChangeSquare_pt (u : 𝒰 ⟶ 𝒳) (x : 𝒯₁ ⟶ 𝒳) (y : 𝒯₂ ⟶ 𝒳) :
     (schemePointProductBaseChangeSquare B S hS u x y).pt
-      = (CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} x u y).pt :=
+      = (CategoryTheory.CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} x u y).pt :=
   rfl
 
 /-- The first leg of `AlgebraicGeometry.Stack.schemePointProductBaseChangeSquare` lands on the
@@ -209,11 +211,11 @@ theorem isRepresentableByAlgebraicSpace_schemePointProductBaseChangeSquare_pt
     IsRepresentableByAlgebraicSpace B S hS
       (schemePointProductBaseChangeSquare B S hS u x y).pt :=
   AlgebraicGeometry.isRepresentableByAlgebraicSpace_of_representable B S hS _ _
-    (CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} x u y).fst
+    (CategoryTheory.CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} x u y).fst
     (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _
       (twoFibreSquare y u).snd (twoFibreSquare x u).snd
-      (CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} x u y)
-      (CatFiberedInGroupoids.isTwoFibreProduct_tripleProductSquare.{u, u, u + 1, u + 1} x u y)
+      (CategoryTheory.CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} x u y)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_tripleProductSquare.{u, u, u + 1, u + 1} x u y)
       (isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS
         (twoFibreSquare y u).snd
         (isRepresentableByAlgebraicSpace_twoFibreProductSquare_pt B S hS u y hu h𝒯₂) h𝒰))
@@ -222,3 +224,4 @@ theorem isRepresentableByAlgebraicSpace_schemePointProductBaseChangeSquare_pt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

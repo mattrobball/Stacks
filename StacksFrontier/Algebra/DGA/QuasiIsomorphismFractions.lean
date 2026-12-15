@@ -45,9 +45,10 @@ results restate parts of that same content in the forms the Tag 06XN interface d
 * [Stacks Project, Tag 06XN](https://stacks.math.columbia.edu/tag/06XN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -70,9 +71,10 @@ and `g ≫ h` are quasi-isomorphisms, so is `g`. This is the weakening of
 `DifferentialGradedModule.quasiIsomorphisms_isSaturated` that both halves of Tag 06XN take as a
 hypothesis. -/
 theorem quasiIsomorphisms_isSaturatedMultiplicative :
-    (quasiIsomorphisms.{u, v, w} A).IsSaturatedMultiplicative :=
+    (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative (quasiIsomorphisms.{u, v, w} A)) :=
   (quasiIsomorphisms_isSaturated.{u, v, w} A).isSaturatedMultiplicative
 
 end DifferentialGradedModule
 
 end
+end Stacks

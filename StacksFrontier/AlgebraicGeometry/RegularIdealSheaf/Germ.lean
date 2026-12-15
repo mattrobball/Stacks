@@ -335,11 +335,11 @@ theorem exists_isRegular_generating_stalkIdeal_of_generators
     (hgen : IsGeneratedByOn X.toRingedSpace J U f) (y : X) (hy : y ∈ U)
     (hne : Stacks.RingedSpace.stalkIdeal J y ≠ ⊤) :
     ∃ rs : List (X.presheaf.stalk y),
-      IsRegular (X.presheaf.stalk y) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk y) rs ∧
         Ideal.ofList rs = Stacks.RingedSpace.stalkIdeal J y := by
   obtain ⟨rs, hw, hspan⟩ :=
     exists_isWeaklyRegular_generating_stalkIdeal_of_generators J U f hreg hgen y hy
-  refine ⟨rs, (isRegular_iff _ _).mpr ⟨hw, ?_⟩, hspan⟩
+  refine ⟨rs, (RingTheory.Sequence.isRegular_iff _ _).mpr ⟨hw, ?_⟩, hspan⟩
   intro htop
   rw [show Ideal.ofList rs • (⊤ : Submodule (X.presheaf.stalk y) (X.presheaf.stalk y)) =
     Ideal.ofList rs by simp] at htop
@@ -365,7 +365,7 @@ theorem exists_isRegular_generating_stalkIdeal
     (hx : x ∈ idealQuotientSupport X.toRingedSpace J)
     (hne : Stacks.RingedSpace.stalkIdeal J x ≠ ⊤) :
     ∃ rs : List (X.presheaf.stalk x),
-      IsRegular (X.presheaf.stalk x) rs ∧
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk x) rs ∧
         Ideal.ofList rs = Stacks.RingedSpace.stalkIdeal J x := by
   obtain ⟨V, hxV, s, g, hreg, hgen⟩ := h x hx
   exact exists_isRegular_generating_stalkIdeal_of_generators J V g hreg hgen x hxV hne

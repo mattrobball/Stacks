@@ -96,22 +96,25 @@ morphism universe is independent. No `UnivLE` hypothesis occurs.
 * [Stacks 04WQ](https://stacks.math.columbia.edu/tag/04WQ).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 namespace Stackification
 
 universe vb v u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒜 : Type u₂} [Category.{v} 𝒜]
-  {ℬ : Type u₃} [Category.{v} ℬ] {𝒳 : Type u₄} [Category.{v} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb} 𝒞] {𝒜 : Type u₂} [CategoryTheory.Category.{v} 𝒜]
+  {ℬ : Type u₃} [CategoryTheory.Category.{v} ℬ] {𝒳 : Type u₄} [CategoryTheory.Category.{v} 𝒳]
   {p : 𝒜 ⥤ 𝒞} {p' : ℬ ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} [p.IsFibered] [p'.IsFibered] [q.IsFibered]
   {G : 𝒜 ⥤ ℬ} {H : ℬ ⥤ 𝒳}
-  (hG : p.IsFibredOneMorphism p' G) (hH : p'.IsFibredOneMorphism q H)
-  (J : GrothendieckTopology 𝒞)
+  (hG : (IsFibredOneMorphism p p' G)) (hH : (IsFibredOneMorphism p' q H))
+  (J : CategoryTheory.GrothendieckTopology 𝒞)
 
 /-! ### A 1-morphism out of a stackification whose composite satisfies the two clauses -/
 
@@ -119,18 +122,18 @@ section Composite
 
 variable
   (hGmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
   (hGobj : ∀ (U : 𝒞) (x : p'.Fiber U), ∃ R ∈ J U,
     ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber p' x f))
   (hFmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) ((hG.comp hH).morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) ((hG.comp hH).morPresheafMap a b))
   (hFobj : ∀ (U : 𝒞) (x : q.Fiber U), ∃ R ∈ J U,
     ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq (hG.comp hH).comp_eq V).essImage (pullbackFiber q x f))
-  (hp' : p'.IsStack J) (hq : q.IsStack J)
+  (hp' : (IsStack p' J)) (hq : (IsStack q J))
 
 include hGmor hGobj hFmor hFobj hp' hq
 
@@ -175,17 +178,17 @@ end Composite
 
 section NatIso
 
-variable {F : 𝒜 ⥤ 𝒳} (hF : p.IsFibredOneMorphism q F) (α : G ⋙ H ≅ F)
+variable {F : 𝒜 ⥤ 𝒳} (hF : (IsFibredOneMorphism p q F)) (α : G ⋙ H ≅ F)
   (hα : ∀ a : 𝒜, q.IsHomLift (𝟙 (p.obj a)) (α.hom.app a))
   (hGmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
   (hGobj : ∀ (U : 𝒞) (x : p'.Fiber U), ∃ R ∈ J U,
     ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber p' x f))
   (hFmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
   (hFobj : ∀ (U : 𝒞) (x : q.Fiber U), ∃ R ∈ J U,
     ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hF.comp_eq V).essImage (pullbackFiber q x f))
@@ -214,7 +217,7 @@ with a 2-isomorphism `G ⋙ H ≅ F`, not an equality. Both clauses transport,
 clause (1) by `CategoryTheory.Functor.Stackification.isLocallyBijective_morPresheafMap_of_natIso`
 and clause (2) by
 `CategoryTheory.Functor.Stackification.locally_essImage_comp_of_natIso`. -/
-theorem nonempty_isEquivalenceOver_of_natIso (hp' : p'.IsStack J) (hq : q.IsStack J) :
+theorem nonempty_isEquivalenceOver_of_natIso (hp' : (IsStack p' J)) (hq : (IsStack q J)) :
     Nonempty (IsEquivalenceOver p' q H) :=
   nonempty_isEquivalenceOver_of_locally_fullyFaithful hG hH J hGmor hGobj
     (isLocallyBijective_morPresheafMap_of_natIso hG hH J hF α hα hFmor)
@@ -226,20 +229,20 @@ end NatIso
 
 section Extend
 
-variable {F : 𝒜 ⥤ 𝒳} (hF : p.IsFibredOneMorphism q F)
+variable {F : 𝒜 ⥤ 𝒳} (hF : (IsFibredOneMorphism p q F))
   (hGmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap a b))
   (hGobj : ∀ (U : 𝒞) (x : p'.Fiber U), ∃ R ∈ J U,
     ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber p' x f))
   (hFmor : ∀ (U : 𝒞) (a b : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap a b))
   (hFobj : ∀ (U : 𝒞) (x : q.Fiber U), ∃ R ∈ J U,
     ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hF.comp_eq V).essImage (pullbackFiber q x f))
-  (hp' : p'.IsStack J) (hq : q.IsStack J)
+  (hp' : (IsStack p' J)) (hq : (IsStack q J))
 
 include hGmor hGobj hFmor hFobj hp' hq
 
@@ -280,3 +283,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

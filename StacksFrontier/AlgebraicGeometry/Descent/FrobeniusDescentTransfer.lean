@@ -42,72 +42,75 @@ and a finite locally free `𝒪_X`-module `ℰ`:
 * [Stacks Project, Tag 0EXH](https://stacks.math.columbia.edu/tag/0EXH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {p : ℕ} [Fact p.Prime]
 
 /-- The `n`-fold Frobenius pullback commutes with pullback of vector bundles:
 `g^* F^{n,*} ℰ ≅ F^{n,*} g^* ℰ`. -/
-def frobeniusPullbackIterPullbackIso {X Y : Scheme.{u}} (g : X ⟶ Y) (p : ℕ) [Fact p.Prime]
-    (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ) (E : Y.Vect) :
+def frobeniusPullbackIterPullbackIso {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (p : ℕ) [Fact p.Prime]
+    (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (n : ℕ) (E : (AlgebraicGeometry.Scheme.Vect Y)) :
     (Scheme.Vect.pullback g).obj ((frobeniusPullbackIter Y p hY n).obj E) ≅
       (frobeniusPullbackIter X p hX n).obj ((Scheme.Vect.pullback g).obj E) :=
-  endoIterCommIso (Scheme.Vect.pullback g) (frobeniusVectPullbackIso g p hX hY) n E
+  CategoryTheory.endoIterCommIso (Scheme.Vect.pullback g) (frobeniusVectPullbackIso g p hX hY) n E
 
 /-- **A reduced fibre of the top row of a commutative square maps to the reduced fibre of the
 bottom row below it**, over the map of total spaces. -/
-theorem exists_reductionι_fiberι_comp {X X' Y Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'}
+theorem exists_reductionι_fiberι_comp {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'}
     {g : Y' ⟶ Y} {g' : X' ⟶ X} (w : g' ≫ f = f' ≫ g) (y' : Y') :
-    ∃ φ : (f'.fiber y').reduction ⟶ (f.fiber (g y')).reduction,
-      φ ≫ (f.fiber (g y')).reductionι ≫ f.fiberι (g y') =
-        (f'.fiber y').reductionι ≫ f'.fiberι y' ≫ g' := by
+    ∃ φ : (AlgebraicGeometry.Scheme.reduction (f'.fiber y')) ⟶ (AlgebraicGeometry.Scheme.reduction (f.fiber (g y'))),
+      φ ≫ (AlgebraicGeometry.Scheme.reductionι (f.fiber (g y'))) ≫ f.fiberι (g y') =
+        (AlgebraicGeometry.Scheme.reductionι (f'.fiber y')) ≫ f'.fiberι y' ≫ g' := by
   let φ₀ : f'.fiber y' ⟶ f.fiber (g y') :=
     pullback.lift (f'.fiberι y' ≫ g')
-      (f'.fiberToSpecResidueField y' ≫ Spec.map (g.residueFieldMap y'))
+      (f'.fiberToSpecResidueField y' ≫ AlgebraicGeometry.Spec.map (g.residueFieldMap y'))
       (by
-        simp only [Category.assoc, w, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
-        rw [← Category.assoc, Scheme.Hom.fiber_fac, Category.assoc])
+        simp only [Category.assoc, w, AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+        rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.fiber_fac, Category.assoc])
   obtain ⟨φ, hφ, -⟩ := Scheme.existsUnique_lift_nilradical_subschemeι
-    ((f'.fiber y').reductionι ≫ φ₀)
-  refine ⟨(φ : (f'.fiber y').reduction ⟶ (f.fiber (g y')).reduction), ?_⟩
+    ((AlgebraicGeometry.Scheme.reductionι (f'.fiber y')) ≫ φ₀)
+  refine ⟨(φ : (AlgebraicGeometry.Scheme.reduction (f'.fiber y')) ⟶ (AlgebraicGeometry.Scheme.reduction (f.fiber (g y')))), ?_⟩
   change φ ≫ (f.fiber (g y')).nilradical.subschemeι ≫ f.fiberι (g y') = _
   have hφ₀ : φ₀ ≫ f.fiberι (g y') = f'.fiberι y' ≫ g' := pullback.lift_fst _ _ _
   rw [← Category.assoc, hφ, Category.assoc, hφ₀]
 
 namespace Scheme.Vect
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X X' Y Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
 
 /-- **`IsFreeOnReducedFibresAfterFrobenius` passes along a commutative square**: if some Frobenius
 power pullback of `ℰ` is free on every reduced fibre of `f`, then the same holds for `g'^*ℰ` and
 `f'`. -/
 theorem IsFreeOnReducedFibresAfterFrobenius.pullback (w : g' ≫ f = f' ≫ g)
-    (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p) {E : X.Vect}
+    (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p) {E : (Vect X)}
     (h : IsFreeOnReducedFibresAfterFrobenius f p hX E) :
     IsFreeOnReducedFibresAfterFrobenius f' p hX' ((Scheme.Vect.pullback g').obj E) := by
   intro y'
   obtain ⟨n, r, ⟨e⟩⟩ := h (g y')
   obtain ⟨φ, hφ⟩ := exists_reductionι_fiberι_comp w y'
   refine ⟨n, r, ⟨?_⟩⟩
-  let a' := (f'.fiber y').reductionι ≫ f'.fiberι y'
-  let a := (f.fiber (g y')).reductionι ≫ f.fiberι (g y')
+  let a' := (reductionι (f'.fiber y')) ≫ f'.fiberι y'
+  let a := (reductionι (f.fiber (g y'))) ≫ f.fiberι (g y')
   have ha : a' ≫ g' = φ ≫ a := by simp only [a', a, Category.assoc, hφ]
-  exact (Scheme.Modules.pullback a').mapIso ((ObjectProperty.ι _).mapIso
+  exact (AlgebraicGeometry.Scheme.Modules.pullback a').mapIso ((ObjectProperty.ι _).mapIso
       (frobeniusPullbackIterPullbackIso g' p hX' hX n E).symm) ≪≫
-    (Scheme.Modules.pullbackComp a' g').app _ ≪≫
-    (Scheme.Modules.pullbackCongr ha).app _ ≪≫
-    ((Scheme.Modules.pullbackComp φ a).app _).symm ≪≫
-    (Scheme.Modules.pullback φ).mapIso e ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp a' g').app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr ha).app _ ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ a).app _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback φ).mapIso e ≪≫
     Scheme.Modules.pullbackFreeIso φ _
 
 /-- **`DescendsAfterFrobenius` is invariant under isomorphism of the module.** -/
-theorem DescendsAfterFrobenius.of_iso (hX : IsInCharacteristic X p) {E E' : X.Vect} (e : E ≅ E')
+theorem DescendsAfterFrobenius.of_iso (hX : IsInCharacteristic X p) {E E' : (Vect X)} (e : E ≅ E')
     (h : DescendsAfterFrobenius f p hX E) : DescendsAfterFrobenius f p hX E' := by
   obtain ⟨n, G, ⟨e'⟩⟩ := h
   exact ⟨n, G, ⟨(frobeniusPullbackIter X p hX n).mapIso e.symm ≪≫ e'⟩⟩
@@ -115,7 +118,7 @@ theorem DescendsAfterFrobenius.of_iso (hX : IsInCharacteristic X p) {E E' : X.Ve
 /-- **`DescendsAfterFrobenius` passes along a commutative square**: if some `F^{n,*}ℰ` is a
 pullback along `f`, then some `F^{n,*} g'^*ℰ` is a pullback along `f'`. -/
 theorem DescendsAfterFrobenius.pullback (w : g' ≫ f = f' ≫ g)
-    (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p) {E : X.Vect}
+    (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p) {E : (Vect X)}
     (h : DescendsAfterFrobenius f p hX E) :
     DescendsAfterFrobenius f' p hX' ((Scheme.Vect.pullback g').obj E) := by
   obtain ⟨n, G, ⟨e⟩⟩ := h
@@ -131,7 +134,7 @@ pullback is fully faithful on `colim_F Vect`: if some `F^{n,*} g'^*ℰ` is a pul
 theorem DescendsAfterFrobenius.of_comp (f : X ⟶ Y) (g' : X' ⟶ X)
     (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p) (hY : IsInCharacteristic Y p)
     (hff : (frobeniusColimitVectModelPullback g' p hX' hX).Full ∧
-      (frobeniusColimitVectModelPullback g' p hX' hX).Faithful) {E : X.Vect}
+      (frobeniusColimitVectModelPullback g' p hX' hX).Faithful) {E : (Vect X)}
     (h : DescendsAfterFrobenius (g' ≫ f) p hX' ((Scheme.Vect.pullback g').obj E)) :
     DescendsAfterFrobenius f p hX E := by
   obtain ⟨hfull, hfaith⟩ := hff
@@ -148,7 +151,7 @@ theorem DescendsAfterFrobenius.of_comp (f : X ⟶ Y) (g' : X' ⟶ X)
   have hmem : (frobeniusColimitVectModelPullback f p hX hY).essImage
       (⟨E, 0⟩ : frobeniusColimitVectModel X p hX) :=
     ⟨⟨G, 0 + n⟩, ⟨(Functor.preimageIso _ ε).symm ≪≫
-      EndoColim.objShiftIso (frobeniusPullback X p hX) 0 n E⟩⟩
+      CategoryTheory.EndoColim.objShiftIso (frobeniusPullback X p hX) 0 n E⟩⟩
   exact (mem_essImage_frobeniusColimitVectModelPullback_iff f p hX hY _).mp hmem
 
 end Scheme.Vect
@@ -156,3 +159,4 @@ end Scheme.Vect
 end AlgebraicGeometry
 
 end
+end Stacks

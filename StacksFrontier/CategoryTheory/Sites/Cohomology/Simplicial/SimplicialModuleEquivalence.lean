@@ -104,10 +104,10 @@ presheaf is the underlying abelian presheaf of the sheaf of modules `G_n`. -/
 theorem isSheaf_uncurryModPresheaf
     (G : CategoryTheory.SimplicialObject (SheafOfModules.{w} O)) :
     Presheaf.IsSheaf (projectionTopology C J) (uncurryModPresheaf C J O G).presheaf := by
-  refine Presheaf.isSheaf_inheritedTopology_prodSnd J _ fun n => ?_
+  refine CategoryTheory.Presheaf.isSheaf_inheritedTopology_prodSnd J _ fun n => ?_
   refine (Presheaf.isSheaf_of_iso_iff
     (NatIso.ofComponents (fun _ => Iso.refl _) (fun {X Y} f => ?_) :
-      (Functor.prodSectionSnd n).op ⋙ (uncurryModPresheaf C J O G).presheaf ≅
+      (CategoryTheory.Functor.prodSectionSnd n).op ⋙ (uncurryModPresheaf C J O G).presheaf ≅
         (G.obj (op n)).val.presheaf)).2 (G.obj (op n)).isSheaf
   ext x
   change (G.obj (op n)).val.map f ((G.map (𝟙 (op n))).val.app (op X.unop) x) =
@@ -158,7 +158,7 @@ def fibrewiseModUncurryIso :
               (CategoryTheory.Prod.mkHom (𝟙 Y.unop.1) f.unop.2).op
               (M.val.presheaf.map
                 (CategoryTheory.Prod.mkHom f.unop.1 (𝟙 X.unop.2)).op x)
-        rw [Functor.map_op_prod_fst_comp_snd M.val.presheaf f.unop.1 f.unop.2]
+        rw [CategoryTheory.Functor.map_op_prod_fst_comp_snd M.val.presheaf f.unop.1 f.unop.2]
         rfl)))
     (fun {M N} φ => by
       refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext (fun X => ?_))

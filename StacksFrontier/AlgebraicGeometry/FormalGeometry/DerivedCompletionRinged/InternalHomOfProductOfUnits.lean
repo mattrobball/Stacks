@@ -89,9 +89,10 @@ of `CategoryTheory.Limits.Bicone.ι_π` leaking into the inclusions.
 * [Stacks Project, Tag 03EN](https://stacks.math.columbia.edu/tag/03EN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-- An element of a semiring is itself times the unit, read as a scalar action. Stated separately
 from `smul_eq_mul` so that it applies, up to definitional unfolding, to the module structure that
@@ -145,7 +146,7 @@ lemma piConstι_comp_π_of_ne {j j' : J} (h : j ≠ j') :
 
 /-- A product of copies of `A`, with the projections and the inclusions `piConstι`, as a
 bicone on the constant family. -/
-def biconeConst : Bicone fun _ : J => A where
+def biconeConst : Limits.Bicone fun _ : J => A where
   pt := ∏ᶜ fun _ : J => A
   π := Pi.π _
   ι := piConstι A
@@ -211,7 +212,7 @@ lemma piConstTranspose_comp_π (g : (∏ᶜ fun _ : J => A) ⟶ ∏ᶜ fun _ : K
 `CategoryTheory.Limits.Pi.map e` is `e j` for `k = j` and zero otherwise, a matrix symmetric in
 its two indices. This is what makes the transition map of the Koszul tower its own transpose. -/
 lemma piConstTranspose_piMap [Fintype J] (e : J → (A ⟶ A)) :
-    piConstTranspose (K := J) A (Pi.map fun j => e j) = Pi.map fun j => e j := by
+    piConstTranspose (K := J) A (Limits.Pi.map fun j => e j) = Limits.Pi.map fun j => e j := by
   refine Pi.hom_ext _ _ fun j => ?_
   simp [piConstTranspose_comp_π, piConstι_comp_π_assoc, ite_comp, comp_ite]
 
@@ -220,6 +221,7 @@ end Transpose
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -237,14 +239,14 @@ def isLimitFanInternalHomPiUnit :
       (internalHomSheaf X
         (∏ᶜ fun _ : ι => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) G)
       fun i : ι => internalHomPre X (C := G)
-        (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i)) :=
+        (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i)) :=
   isLimitFanOfIsColimitCofanOp _
     ((Cofan.isColimitMapCoconeEquiv
         (Stacks.SheafOfModules.InternalHom.internalHomFirstFunctor X G) _
-        (Cofan.mk _ (piConstι (J := ι)
+        (Cofan.mk _ (CategoryTheory.Limits.piConstι (J := ι)
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
       (isColimitOfPreserves (Stacks.SheafOfModules.InternalHom.internalHomFirstFunctor X G)
-        (isColimitCofanPiConst (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
+        (CategoryTheory.Limits.isColimitCofanPiConst (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))))
 
 /-- The same fan with the trivialisation `𝓗om(𝒪, G) ≅ G` applied to each projection: a limit fan
 on the constant family at `G`. -/
@@ -253,7 +255,7 @@ def isLimitFanInternalHomPiUnitTriv :
       (internalHomSheaf X
         (∏ᶜ fun _ : ι => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) G)
       fun i : ι => internalHomPre X (C := G)
-          (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i) ≫
+          (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i) ≫
         (Stacks.SheafOfModules.InternalHom.unitSheafInternalHomIso X G).hom) :=
   isLimitFanCompIso (isLimitFanInternalHomPiUnit X G ι)
     fun _ => Stacks.SheafOfModules.InternalHom.unitSheafInternalHomIso X G
@@ -274,7 +276,7 @@ precomposition with the `i`-th inclusion of `𝒪` into the product, followed by
 theorem internalHomPiUnitIso_hom_comp_π (i : ι) :
     (internalHomPiUnitIso X G ι).hom ≫ Pi.π (fun _ : ι => G) i =
       internalHomPre X (C := G)
-          (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i) ≫
+          (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i) ≫
         (Stacks.SheafOfModules.InternalHom.unitSheafInternalHomIso X G).hom :=
   IsLimit.conePointUniqueUpToIso_hom_comp (isLimitFanInternalHomPiUnitTriv X G ι)
     (productIsProduct fun _ : ι => G) ⟨i⟩
@@ -376,12 +378,12 @@ private lemma piConstTranspose_aux
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ι).hom ≫
         Pi.π (fun _ : ι => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i =
       internalHomPre X (C := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-        (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i) ≫ w)
+        (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i) ≫ w)
     (hκ : ∀ k : κ, (internalHomPiUnitIso X
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) κ).hom ≫
         Pi.π (fun _ : κ => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k =
       internalHomPre X (C := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-        (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k) ≫ w)
+        (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k) ≫ w)
     (g : (∏ᶜ fun _ : ι => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
       ∏ᶜ fun _ : κ => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     internalHomPre X (C := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) g ≫
@@ -389,29 +391,29 @@ private lemma piConstTranspose_aux
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ι).hom =
       (internalHomPiUnitIso X
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) κ).hom ≫
-        piConstTranspose (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) g := by
+        CategoryTheory.Limits.piConstTranspose (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) g := by
   refine Pi.hom_ext _ _ fun i => ?_
   have htotal :
-      (∑ k : κ, (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫
+      (∑ k : κ, (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫
         g ≫
         Pi.π (fun _ : κ => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k) ≫
-          piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k) =
-      piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫ g := by
-    calc (∑ k : κ, (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫
+          CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k) =
+      CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫ g := by
+    calc (∑ k : κ, (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫
             g ≫
             Pi.π (fun _ : κ => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
               k) ≫
-              piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k)
-        = (piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫ g) ≫
+              CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k)
+        = (CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫ g) ≫
             ∑ k : κ,
               Pi.π (fun _ : κ => SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
                 k ≫
-                piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k := by
+                CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) k := by
           rw [Preadditive.comp_sum]
           exact Finset.sum_congr rfl fun k _ => by simp only [Category.assoc]
-      _ = piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫ g := by
-          rw [sum_π_comp_piConstι, Category.comp_id]
-  rw [Category.assoc, hι, Category.assoc, piConstTranspose_comp_π, Preadditive.comp_sum,
+      _ = CategoryTheory.Limits.piConstι (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i ≫ g := by
+          rw [CategoryTheory.Limits.sum_π_comp_piConstι, Category.comp_id]
+  rw [Category.assoc, hι, Category.assoc, CategoryTheory.Limits.piConstTranspose_comp_π, Preadditive.comp_sum,
     ← Category.assoc, internalHomPre_comp, ← htotal, internalHomPre_sum, Preadditive.sum_comp]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [← internalHomPre_comp, Category.assoc, hw, ← Category.assoc, ← hκ]
@@ -436,7 +438,7 @@ theorem internalHomPre_comp_internalHomPiUnitIso_hom
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ι).hom =
       (internalHomPiUnitIso X
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) κ).hom ≫
-        piConstTranspose (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) g :=
+        CategoryTheory.Limits.piConstTranspose (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) g :=
   piConstTranspose_aux X ι κ
     (Stacks.SheafOfModules.InternalHom.unitSheafInternalHomIso X
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).hom
@@ -451,3 +453,4 @@ end Transpose
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

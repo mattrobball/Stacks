@@ -47,6 +47,7 @@ contribution.
 * [Stacks Project, Tag 0GKG](https://stacks.math.columbia.edu/tag/0GKG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -54,6 +55,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally finite sum over a type is the locally finite sum read along an injection, provided
 the summand is supported on the range of that injection. -/
@@ -66,7 +68,7 @@ private lemma finsum_eq_finsum_comp_of_support_subset_range
 /-- The summands of a weighted fibre sum are supported on the locus where the weight is
 nonzero. -/
 private lemma support_separableDegreeWeightedFiberTerm_subset
-    {U V : Scheme.{u}} (π : U ⟶ V) (ω : U → ℤ) (v : V) :
+    {U V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) (ω : U → ℤ) (v : V) :
     Function.support (separableDegreeWeightedFiberTerm π ω v) ⊆ Function.support ω := by
   intro x hx
   have hterm : separableDegreeWeightedFiberTerm π ω v x ≠ 0 := hx
@@ -84,7 +86,7 @@ No finiteness hypothesis is needed: the points of `U` outside the range of `j` c
 hence contribute nothing, and at a point of `U'` the summand is unchanged because an open
 immersion induces an isomorphism on residue fields. -/
 public theorem separableDegreeWeightedFiberSum_comp_isOpenImmersion_of_support_subset
-    {U' U V : Scheme.{u}} (j : U' ⟶ U) [IsOpenImmersion j] (π : U ⟶ V) (ω : U → ℤ)
+    {U' U V : AlgebraicGeometry.Scheme.{u}} (j : U' ⟶ U) [AlgebraicGeometry.IsOpenImmersion j] (π : U ⟶ V) (ω : U → ℤ)
     (hsupp : ∀ x : U, ω x ≠ 0 → x ∈ Set.range j.base) :
     separableDegreeWeightedFiberSum (j ≫ π) (ω ∘ ⇑j) = separableDegreeWeightedFiberSum π ω := by
   funext v
@@ -102,14 +104,15 @@ public theorem separableDegreeWeightedFiberSum_comp_isOpenImmersion_of_support_s
 weight.** The `AlgebraicGeometry.Scheme.Opens` phrasing of
 `AlgebraicGeometry.separableDegreeWeightedFiberSum_comp_isOpenImmersion_of_support_subset`. -/
 public theorem separableDegreeWeightedFiberSum_opens_ι_of_support_subset
-    {U V : Scheme.{u}} (W : U.Opens) (π : U ⟶ V) (ω : U → ℤ)
+    {U V : AlgebraicGeometry.Scheme.{u}} (W : U.Opens) (π : U ⟶ V) (ω : U → ℤ)
     (hsupp : ∀ x : U, ω x ≠ 0 → x ∈ (W : Set U)) :
     separableDegreeWeightedFiberSum (W.ι ≫ π) (ω ∘ ⇑W.ι) =
       separableDegreeWeightedFiberSum π ω :=
   separableDegreeWeightedFiberSum_comp_isOpenImmersion_of_support_subset W.ι π ω fun x hx ↦ by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hsupp x hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

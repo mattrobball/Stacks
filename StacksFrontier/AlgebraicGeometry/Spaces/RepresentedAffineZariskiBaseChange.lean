@@ -27,6 +27,7 @@ the affine comparison square of Stacks 08DW. This file computes both paths on co
   `Φ` in the same form.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_representedZariskiPullbackOnHomotopy
 
@@ -39,20 +40,21 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- The square `X'_0 ⟶ X_0 ⟶ Spec Γ(U) = X'_0 ⟶ Spec Γ(U') ⟶ Spec Γ(U)` of the canonical maps to
@@ -60,8 +62,8 @@ the spectra of the rings of global functions. -/
 theorem isoSpec_hom_square :
     (B.inclusion.map g.left) ≫ ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom =
       ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom ≫
-        Spec.map (representedAffineCommRingCatHom B S hS g) :=
-  (Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map g)).symm
+        AlgebraicGeometry.Spec.map (representedAffineCommRingCatHom B S hS g) :=
+  (AlgebraicGeometry.Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map g)).symm
 
 section
 
@@ -170,7 +172,7 @@ def representedAffineZariskiPullbackTilde
       (HasDerivedCategory.standard _)) :
     DerivedCategory ((BigFppfOver.toScheme B S hS).obj U).Modules :=
   (Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).obj
-    ((tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).mapDerivedCategory.obj
+    ((AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).mapDerivedCategory.obj
       ((Stacks.Injectives.grothendieckModelEquiv.{u}
         (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))).functor.obj N))
 
@@ -181,11 +183,11 @@ def representedAffineZariskiPathDerived
       (HasDerivedCategory.standard _)) :
     (Stacks.Duality.derivedPullback (B.inclusion.map g.left)).obj
         ((Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).obj
-          ((tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).mapDerivedCategory.obj
+          ((AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).mapDerivedCategory.obj
             ((Stacks.Injectives.grothendieckModelEquiv.{u}
               (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))).functor.obj N))) ⟶
       (Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom).obj
-        ((tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor Γ((BigFppfOver.toScheme B S hS).obj U', ⊤)).mapDerivedCategory.obj
           ((Stacks.Injectives.grothendieckModelEquiv.{u}
             (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U', ⊤))).functor.obj
             ((@CochainComplex.DerivedExtensionScalars.TotalDerivedExtensionScalars.functor.{u, u, u}
@@ -197,15 +199,15 @@ def representedAffineZariskiPathDerived
   (Stacks.Duality.derivedPullbackCompIso (B.inclusion.map g.left)
       ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).hom.app _ ≫
     eqToHom (congrArg (fun t => (Stacks.Duality.derivedPullback t).obj
-      ((tilde.functor _).mapDerivedCategory.obj
+      ((AlgebraicGeometry.tilde.functor _).mapDerivedCategory.obj
         ((Stacks.Injectives.grothendieckModelEquiv.{u} (ModuleCat.{u} _)).functor.obj N)))
       (isoSpec_hom_square g)) ≫
     (Stacks.Duality.derivedPullbackCompIso
       ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom
-      (Spec.map (representedAffineCommRingCatHom B S hS g))).inv.app _ ≫
+      (AlgebraicGeometry.Spec.map (representedAffineCommRingCatHom B S hS g))).inv.app _ ≫
     (Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom).map
       ((affinePullbackComparison _ _ (representedAffineCommRingCatHom B S hS g)).hom.app _ ≫
-        (tilde.functor _).mapDerivedCategory.map
+        (AlgebraicGeometry.tilde.functor _).mapDerivedCategory.map
           ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsModelIso
             (representedAffineCommRingCatHom B S hS g).hom).inv.app N))
 
@@ -217,22 +219,22 @@ attribute [local instance 10000] HasDerivedCategory.standard
 localization of the morphism. -/
 theorem representedZariskiDerivedPullbackComparison_naturality (W : BigFppfOver B S hS)
     {K₁ K₂ : HomotopyCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (J := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos.J)
-      (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos.O)))
+      (J := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)).J)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)).O)))
       (ComplexShape.up ℤ)} (x : K₁ ⟶ K₂) :
     (representedZariskiDerivedPullback B S hS W).map (DerivedCategory.Qh.map x) ≫
         (derivedPullbackComparison (X := smallEtaleRingedTopos B S hS (representedSpace W))
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos)
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)))
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS W)).app K₂ =
       (derivedPullbackComparison (X := smallEtaleRingedTopos B S hS (representedSpace W))
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos)
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)))
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS W)).app K₁ ≫
         DerivedCategory.Qh.map ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
           (X := smallEtaleRingedTopos B S hS (representedSpace W))
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos)
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)))
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS W)).map x) :=
   (derivedPullbackComparison (X := smallEtaleRingedTopos B S hS (representedSpace W))
-    (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos)
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)))
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS W)).naturality x
 
 attribute [local instance 10000] AlgebraicGeometry.Space.hasSheafCompose_smallEtale_forget₂_ringCat
@@ -263,41 +265,41 @@ theorem representedAffineZariskiAssociated_pathZ
             (StacksDraft.DerivedModel.schemeModulesComparison
               (representedSchemeRepresentedZariskiRingedToposHom B S hS U)).unitIso.inv.app _) ≫
         (derivedPullbackComparison (X := smallEtaleRingedTopos B S hS (representedSpace U))
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U)).app
-          (((Scheme.Modules.pullback
+          (((AlgebraicGeometry.Scheme.Modules.pullback
             ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-            (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
+            (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
       (smallEtaleDerivedModulePullbackComparison B S hS (representedSpaceMap B S hS g)).app
         ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
           (X := smallEtaleRingedTopos B S hS (representedSpace U))
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U)).obj
-          (((Scheme.Modules.pullback
+          (((AlgebraicGeometry.Scheme.Modules.pullback
             ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-            (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
+            (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
       DerivedCategory.Qh.map ((pullbackMapHomotopySquareIso
         (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g))
         (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U)
         (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U')
-        (B.inclusion.map g.left).zariskiRingedToposHom
+        (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map g.left))
         (representedZariskiPullbackModulesCompIso B S hS g)).hom.app
-          (((Scheme.Modules.pullback
+          (((AlgebraicGeometry.Scheme.Modules.pullback
             ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-            (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
+            (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
       DerivedCategory.Qh.map ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
         (X := smallEtaleRingedTopos B S hS (representedSpace U'))
-        (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U').zariskiRingedTopos)
+        (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U')))
         (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U')).map
           ((@Stacks.Homology.mapHomotopyCategoryIso _ _ _ _ _ _ _ _
             (RingedToposHom.pullbackModules_additive
-              (B.inclusion.map g.left).zariskiRingedToposHom)
+              (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map g.left)))
             (RingedSpaceModuleAdjunction.modulePullback_additive
               (B.inclusion.map g.left).toLRSHom.toShHom)
-            (B.inclusion.map g.left).zariskiPullbackModulesIsoModulePullback
+            (AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoModulePullback (B.inclusion.map g.left))
               (ComplexShape.up ℤ)).hom.app _ ≫
           affineZariskiPathHomotopy (B.inclusion.map g.left)
             ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom
@@ -312,22 +314,22 @@ theorem representedAffineZariskiAssociated_pathZ
     (representedAffineZariskiPullbackTildeIso U P).hom).symm
   have h5 := representedDerivedPullbackSquareIso_hom_app_functor_obj g
       ((DerivedCategory.Qh (C := SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (J := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos.J)
-        (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos.O)))).obj
-          (((Scheme.Modules.pullback
+        (J := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)).J)
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)).O)))).obj
+          (((AlgebraicGeometry.Scheme.Modules.pullback
             ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-            (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))))
+            (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))))
   have h6 := representedZariskiToposDerivedPullbackCompIso_hom_app_comparison g
-      (((Scheme.Modules.pullback
+      (((AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-            (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
+            (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
   have h7 := Scheme.Hom.zariskiDerivedPullbackModelIso_hom_app_comparison (B.inclusion.map g.left)
-      (((Scheme.Modules.pullback
+      (((AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-            (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
+            (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
   have h3 := affineZariskiPath_comparison (B.inclusion.map g.left)
       ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom
       ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom
@@ -352,7 +354,7 @@ theorem representedAffineZariskiAssociated_pathZ
     (F := Stacks.Duality.derivedPullback ((BigFppfOver.toScheme B S hS).obj U').isoSpec.hom)
     (hsh := (StacksDraft.DerivedModel.shrinkComparisonQhIso
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U).Modules).hom_inv_id_app _)
-    (hgM := (B.inclusion.map g.left).zariskiDerivedPullbackModelIso.inv_hom_id_app _)
+    (hgM := (AlgebraicGeometry.Scheme.Hom.zariskiDerivedPullbackModelIso (B.inclusion.map g.left)).inv_hom_id_app _)
     (hsha := (StacksDraft.DerivedModel.shrinkComparisonQhIso
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U').Modules).inv_hom_id_app _)
     (hn := ((representedAffineZariskiAssociatedIso U').hom.naturality _).symm)
@@ -377,16 +379,16 @@ theorem representedAffineZariskiAssociated_pathZ
     (hqv := (DerivedCategory.Qh.map_comp _ _).symm)
     (h9 := ?h9)
     (ℓez := (derivedPullbackComparison (X := smallEtaleRingedTopos B S hS (representedSpace U'))
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U').zariskiRingedTopos)
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U')))
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U')).app
           ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
-            (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS U').zariskiRingedTopos)
-            (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
-            (B.inclusion.map g.left).zariskiRingedToposHom).obj
-          (((Scheme.Modules.pullback
+            (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U')))
+            (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
+            (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map g.left))).obj
+          (((AlgebraicGeometry.Scheme.Modules.pullback
             ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
           (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-            (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))))
+            (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))))
     (h4 := h4)
     (h5 := h5)
     (h6 := ?h6)
@@ -395,10 +397,10 @@ theorem representedAffineZariskiAssociated_pathZ
   case h9 =>
     have n := representedZariskiDerivedPullbackComparison_naturality U'
       ((@Stacks.Homology.mapHomotopyCategoryIso _ _ _ _ _ _ _ _
-          (RingedToposHom.pullbackModules_additive (B.inclusion.map g.left).zariskiRingedToposHom)
+          (RingedToposHom.pullbackModules_additive (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map g.left)))
           (RingedSpaceModuleAdjunction.modulePullback_additive
             (B.inclusion.map g.left).toLRSHom.toShHom)
-          (B.inclusion.map g.left).zariskiPullbackModulesIsoModulePullback
+          (AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoModulePullback (B.inclusion.map g.left))
             (ComplexShape.up ℤ)).hom.app _ ≫
         affineZariskiPathHomotopy (B.inclusion.map g.left)
           ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom
@@ -452,12 +454,12 @@ theorem representedAffineZariskiAssociated_pathβ_comparison
       (smallEtaleDerivedModulePullbackComparison B S hS (representedSpaceMap B S hS g)).app
         ((Stacks.Cohomology.DerivedPushforward.pullbackMapHomotopy
           (X := smallEtaleRingedTopos B S hS (representedSpace U))
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
           (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U)).obj
-            (((Scheme.Modules.pullback
+            (((AlgebraicGeometry.Scheme.Modules.pullback
                 ((BigFppfOver.toScheme B S hS).obj U).isoSpec.hom).mapHomotopyCategory
               (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj
-                (((tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
+                (((AlgebraicGeometry.tilde.functor _).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))) ≫
       (smallEtaleModulePullbackOnHomotopy B S hS (representedSpaceMap B S hS g)).map
         ((representedAffineZariskiAssociatedHomotopyIsoh U).hom.app P) ≫
       DerivedCategory.Qh.map
@@ -474,3 +476,5 @@ theorem representedAffineZariskiAssociated_pathβ_comparison
 end
 
 end AlgebraicGeometry.Space
+end
+end Stacks

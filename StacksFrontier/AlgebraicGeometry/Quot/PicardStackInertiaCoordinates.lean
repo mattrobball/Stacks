@@ -59,15 +59,17 @@ restriction of points of `𝐆_{m, S}`.
 * [Stacks Project, Tag 022U](https://stacks.math.columbia.edu/tag/022U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
 
 /-! ### The vertical automorphisms of the Picard stack in coordinates -/
 
@@ -109,7 +111,7 @@ theorem Functor.fibreComp_comp_right {C₀ : Type*} {C₁ : Type*} {C₂ : Type*
     [Category* C₁] [Category* C₂] {La : C₁ ⥤ C₀} {Lb : C₂ ⥤ C₁} {Lab : C₂ ⥤ C₀}
     (τ : Lab ≅ Lb ⋙ La) {M : C₀} {M' : C₁} {M'' : C₂} (a : La.obj M' ⟶ M)
     (b : Lb.obj M'' ⟶ M') (c : M' ⟶ M') :
-    Functor.fibreComp τ a (b ≫ c) = Functor.fibreComp τ (La.map c ≫ a) b :=
+    CategoryTheory.Functor.fibreComp τ a (b ≫ c) = CategoryTheory.Functor.fibreComp τ (La.map c ≫ a) b :=
   Functor.fibreComp_comp_map τ a b c
 
 /-- The comparison of modules of a morphism followed by a vertical endomorphism of its target is
@@ -135,7 +137,7 @@ comparisons of modules. -/
 theorem Functor.fibreComp_natTrans_comp {C₀ : Type*} {C₂ : Type*} [Category* C₀] [Category* C₂]
     {La : C₀ ⥤ C₀} {Lb : C₂ ⥤ C₀} {Lab : C₂ ⥤ C₀} (τ : Lab ≅ Lb ⋙ La) (η : La ⟶ 𝟭 C₀)
     {M : C₀} {M'' : C₂} (c : M ⟶ M) (b : Lb.obj M'' ⟶ M) :
-    Functor.fibreComp τ (η.app M ≫ c) b = Functor.fibreComp τ (η.app M) (b ≫ c) :=
+    CategoryTheory.Functor.fibreComp τ (η.app M ≫ c) b = CategoryTheory.Functor.fibreComp τ (η.app M) (b ≫ c) :=
   Functor.fibreComp_natTrans_app_comp τ η c b
 
 /-- The comparison of modules of a vertical endomorphism of its source followed by a morphism is
@@ -196,7 +198,7 @@ theorem PicardHom.comp_verticalOfAut_eq_iff {A C : PicardObject s} (m : PicardHo
 /-- The global functions of `X_T` attached to an invertible regular function on `T` and to its
 inverse multiply to `1`. -/
 theorem baseChangeGlobalFunctions_val_mul {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (T : SchemesOver Y) (a b : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T.left)))
+    (T : SchemesOver Y) (a b : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T.left)))
     (U : (SmallEtale B S hS (baseChangeSpace f T).obj)ᵒᵖ) :
     (baseChangeGlobalFunctions f T (a * b)).val U =
       (baseChangeGlobalFunctions f T a).val U * (baseChangeGlobalFunctions f T b).val U := by
@@ -260,7 +262,7 @@ theorem nonempty_vertical_equiv_multiplicativeGroupPoints_of_iso
 /-- Multiplication by an invertible regular function on the test scheme, as an automorphism of
 the invertible module of an object of `Picardstack_{X/B}`. -/
 def PicardObject.unitsSMulAut (A : PicardObject s)
-    (u : (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left)))ˣ) :
+    (u : (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left)))ˣ) :
     A.lineBundle ≅ A.lineBundle where
   hom := (globalFunctionSMul B S hS (s.baseChange A.T)
     (baseChangeGlobalFunctions s.f A.T u)).asHom.app A.lineBundle
@@ -280,7 +282,7 @@ def PicardObject.unitsSMulAut (A : PicardObject s)
 /-- Under the hypothesis of Stacks 0375, two regular functions on `T` which act in the same way on
 an invertible module of `X_T` are equal. -/
 private theorem eq_of_globalFunctionSMul_app_eq (h : s.StructureSheafMapIso) (A : PicardObject s)
-    {a b : Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left))}
+    {a b : AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left))}
     (hab : (globalFunctionSMul B S hS (s.baseChange A.T)
         (baseChangeGlobalFunctions s.f A.T a)).asHom.app A.lineBundle =
       (globalFunctionSMul B S hS (s.baseChange A.T)
@@ -327,11 +329,11 @@ def PicardObject.autEquivMultiplicativeGroupPoints (h : s.StructureSheafMapIso)
 /-- Restriction of points of `𝐆_{m, S}` along a morphism of test schemes is pullback of
 invertible regular functions. -/
 theorem multiplicativeGroupPresheaf_map_symm {T T' : BigFppfOver B S hS} (g : T ⟶ T')
-    (u : (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T')))ˣ) :
+    (u : (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj T')))ˣ) :
     (multiplicativeGroupPresheaf B S hS).map g.op
         ((multiplicativeGroupPointsAtMulEquivUnits B S hS T').symm u) =
       (multiplicativeGroupPointsAtMulEquivUnits B S hS T).symm
-        (Units.map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom.toMonoidHom u) := by
+        (Units.map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom.toMonoidHom u) := by
   refine (multiplicativeGroupPointsAtMulEquivUnits B S hS T).injective ?_
   rw [MulEquiv.apply_symm_apply]
   have hn := ConcreteCategory.congr_hom ((baseChangePointsIsoGlobalUnits S).hom.naturality
@@ -349,11 +351,11 @@ theorem multiplicativeGroupPresheaf_map_symm {T T' : BigFppfOver B S hS} (g : T 
 functions exactly when it pulls the one back to the other.** -/
 theorem PicardHom.comp_unitsSMulAut_iff (h : s.StructureSheafMapIso) {A C : PicardObject s}
     (m : PicardHom A C)
-    (u : (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left)))ˣ)
-    (w : (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj C.T.left)))ˣ) :
+    (u : (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left)))ˣ)
+    (w : (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj C.T.left)))ˣ) :
     PicardHom.comp m (C.verticalOfAut (C.unitsSMulAut w)) =
         PicardHom.comp (A.verticalOfAut (A.unitsSMulAut u)) m ↔
-      Units.map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.base.left).op).hom.toMonoidHom
+      Units.map (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.base.left).op).hom.toMonoidHom
         w = u := by
   rw [PicardHom.comp_verticalOfAut_eq_iff]
   have hpull := modulePullback_map_globalFunctionSMul (baseChangeMap s.f m.base)
@@ -361,12 +363,12 @@ theorem PicardHom.comp_unitsSMulAut_iff (h : s.StructureSheafMapIso) {A C : Pica
     (globalFunctionsCompatible_baseChangeGlobalFunctions s.f m.base (w : _)) C.lineBundle
   have hnat := (globalFunctionSMul B S hS (baseChangeSpace s.f A.T)
     (baseChangeGlobalFunctions s.f A.T
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.base.left).op).hom w))).asHom.naturality
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.base.left).op).hom w))).asHom.naturality
       m.fibre
   have e : (modulePullback B S hS (baseChangeMap s.f m.base)).map (C.unitsSMulAut w).hom ≫
       m.fibre = m.fibre ≫ (globalFunctionSMul B S hS (baseChangeSpace s.f A.T)
         (baseChangeGlobalFunctions s.f A.T
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.base.left).op).hom w))).asHom.app
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.base.left).op).hom w))).asHom.app
             A.lineBundle :=
     (congrArg (fun k ↦ k ≫ m.fibre) hpull).trans hnat.symm
   rw [e]
@@ -382,7 +384,7 @@ theorem PicardHom.comp_unitsSMulAut_iff (h : s.StructureSheafMapIso) {A C : Pica
 point of `𝐆_{m, S}`. -/
 theorem PicardObject.autEquivMultiplicativeGroupPoints_unitsSMulAut (h : s.StructureSheafMapIso)
     (A : PicardObject s)
-    (u : (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left)))ˣ) :
+    (u : (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj A.T.left)))ˣ) :
     A.autEquivMultiplicativeGroupPoints h (A.unitsSMulAut u) =
       (multiplicativeGroupPointsAtMulEquivUnits B S hS A.T.left).symm u := by
   simp only [PicardObject.autEquivMultiplicativeGroupPoints, Equiv.trans_apply,
@@ -431,8 +433,8 @@ def multiplicativeGroupCoordinates (h : s.StructureSheafMapIso) :
       (verticalEquivAut (modulePushforwardCoherence B S hS) C
         ((picardCategoryData (modulePushforwardCoherence B S hS) s).verticalAutEquivVertical C w))
     have e : ∀ {D : PicardObject s}
-        (x : (picardCategoryData (modulePushforwardCoherence B S hS) s).siteProjection.VerticalAut
-          D),
+        (x : (CategoryTheory.Functor.VerticalAut (picardCategoryData (modulePushforwardCoherence B S hS) s).siteProjection
+          D)),
         (picardCategoryData (modulePushforwardCoherence B S hS) s).verticalAutEquivAut D x =
           Aut.of (verticalEquivAut (modulePushforwardCoherence B S hS) D
             ((picardCategoryData (modulePushforwardCoherence B S hS) s).verticalAutEquivVertical
@@ -473,10 +475,10 @@ theorem nonempty_equivalenceOver_picardInertia_multiplicativeGroupProduct_of_iso
     letI : Category.{u + 1} (PicardObject s) :=
       (picardCategoryData (modulePushforwardCoherence B S hS) s).category
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (relativeInertiaStruct
+      (CategoryTheory.relativeInertiaStruct
         (picardCategoryData (modulePushforwardCoherence B S hS) s).siteProjection
         (picardCategoryData (modulePushforwardCoherence B S hS) s).siteProjection)
-      (inertiaPresheafProductStruct
+      (CategoryTheory.inertiaPresheafProductStruct
         (picardCategoryData (modulePushforwardCoherence B S hS) s).siteProjection
         (multiplicativeGroupPresheaf B S hS))) :=
   ⟨picardInertiaEquivalenceOverMultiplicativeGroupProduct s h⟩
@@ -484,3 +486,4 @@ theorem nonempty_equivalenceOver_picardInertia_multiplicativeGroupProduct_of_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

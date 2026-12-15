@@ -75,10 +75,11 @@ so no `@[stacks ...]` attribute appears below.
   module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -215,7 +216,7 @@ private def isColimitCofanDerived :
 /-- Every morphism of `D(A, d)` from the regular module into the image of `⨁ᵢ Nᵢ` is the image of
 a finite sum of morphisms into the images of the summands. -/
 private theorem surjective_cofanMap_directSumInj :
-    Function.Surjective (cofanMap ((toDerived A).obj (regularModule A))
+    Function.Surjective (CategoryTheory.cofanMap ((toDerived A).obj (regularModule A))
       fun i => (toDerived A).map (directSumInj N i)) := by
   classical
   intro Ψ
@@ -228,15 +229,15 @@ private theorem surjective_cofanMap_directSumInj :
   obtain ⟨s, h, hsum⟩ := exists_eq_sum_comp_directSumInj N g
   refine ⟨∑ i ∈ s, DirectSum.of _ i ((toDerived A).map (h i)), ?_⟩
   rw [map_sum]
-  simp only [cofanMap_of, ← Functor.map_comp]
+  simp only [CategoryTheory.cofanMap_of, ← Functor.map_comp]
   rw [← Functor.map_sum, ← hsum]
   exact hψ
 
 /-- The canonical map `⨁ᵢ Hom(A, Q(Nᵢ)) → Hom(A, Q(⨁ᵢ Nᵢ))` is bijective. -/
 private theorem bijective_cofanMap_directSumInj :
-    Function.Bijective (cofanMap ((toDerived A).obj (regularModule A))
+    Function.Bijective (CategoryTheory.cofanMap ((toDerived A).obj (regularModule A))
       fun i => (toDerived A).map (directSumInj N i)) :=
-  ⟨injective_cofanMap _ _ (isColimitCofanDerived A N),
+  ⟨CategoryTheory.injective_cofanMap _ _ (isColimitCofanDerived A N),
     surjective_cofanMap_directSumInj A N⟩
 
 /-- The canonical map `⨁ᵢ Hom(A, Fᵢ) → Hom(A, ∐ᵢ Fᵢ)` is bijective for a family of objects of
@@ -244,8 +245,8 @@ private theorem bijective_cofanMap_directSumInj :
 private theorem bijective_cofanMap_sigmaι_of_iso (F : ι → derivedCategory' A) [HasCoproduct F]
     (e : ∀ i, (toDerived A).obj (N i) ≅ F i) :
     Function.Bijective
-      (cofanMap ((toDerived A).obj (regularModule A)) (Limits.Sigma.ι F)) :=
-  bijective_cofanMap_of_iso _ (fun i => (toDerived A).map (directSumInj N i))
+      (CategoryTheory.cofanMap ((toDerived A).obj (regularModule A)) (Limits.Sigma.ι F)) :=
+  CategoryTheory.bijective_cofanMap_of_iso _ (fun i => (toDerived A).map (directSumInj N i))
     (Limits.Sigma.ι F) e
     ((isColimitCofanDerived A N).coconePointsIsoOfNatIso (coproductIsCoproduct F)
       (Discrete.natIso fun i => e i.as))
@@ -258,7 +259,7 @@ differential graded algebra over a commutative ring `R`. The image of the regula
 `D(A, d)` is a compact object: for every family `Fᵢ` of objects of `D(A, d)` indexed by a type of
 the ambient universe the canonical map `⨁ᵢ Hom(A, Fᵢ) → Hom(A, ∐ᵢ Fᵢ)` is bijective. -/
 instance isCompactObject_q_regularModule :
-    IsCompactObject.{u}
+    CategoryTheory.IsCompactObject.{u}
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A)) where
   bijective_toAddMonoid_rightComp_sigmaι F :=
     bijective_cofanMap_sigmaι_of_iso A
@@ -270,3 +271,4 @@ end Compact
 end DifferentialGradedModule
 
 end
+end Stacks

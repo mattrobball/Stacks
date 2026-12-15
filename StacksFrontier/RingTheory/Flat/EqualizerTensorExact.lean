@@ -34,9 +34,11 @@ whose first map is induced by the structure map `A → C` and whose second map i
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace AlgHom
+open scoped _root_.AlgHom
 
 variable {A C D : Type*} [CommRing A] [CommRing C] [CommRing D] [Algebra A C] [Algebra A D]
   (p₁ p₂ : C →ₐ[A] D)
@@ -237,3 +239,4 @@ theorem EqualizerTensorExact.of_exact {f : V →ₗ[A] L} {g : L →ₗ[A] L''}
 end Extension
 
 end AlgHom
+end Stacks

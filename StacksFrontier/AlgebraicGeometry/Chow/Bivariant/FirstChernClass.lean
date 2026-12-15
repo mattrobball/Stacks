@@ -110,7 +110,7 @@ in degrees `(k + r) - p` and `(k - p) + r`, which are the same integer and not t
 def IdentityCapRule.TransportFlatNaturality (op : IdentityCapRule C sX p) : Prop :=
   ∀ {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (h : T' ⟶ T)
       [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-      (h' : pullback (𝟙 X) (h ≫ g) ⟶ pullback (𝟙 X) g)
+      (h' : Limits.pullback (𝟙 X) (h ≫ g) ⟶ Limits.pullback (𝟙 X) g)
       (sq : IsPullback (pullback.snd (𝟙 X) (h ≫ g)) h' h (pullback.snd (𝟙 X) g))
       (hfst : h' ≫ pullback.fst (𝟙 X) g = pullback.fst (𝟙 X) (h ≫ g)) (k : ℤ),
       letI : LocallyOfFiniteType h' :=
@@ -142,15 +142,15 @@ def IdentityCapRule.TransportGysinNaturality (op : IdentityCapRule C sX p) (G : 
     Prop :=
   ∀ {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (N : T.Modules)
       [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property N]
-      [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback (𝟙 X) g).sheaf.obj
-        (pullback (𝟙 X) g).ringCatSheaf.property
+      [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback (𝟙 X) g).sheaf.obj
+        (Limits.pullback (𝟙 X) g).ringCatSheaf.property
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X) g)).obj N)]
       (s : Γ(N, ⊤)) (k : ℤ),
       let D := Stacks.Divisors.zeroScheme T N s
       let N' := (Scheme.Modules.pullback (pullback.snd (𝟙 X) g)).obj N
       let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X) g) N s
-      let E := Stacks.Divisors.zeroScheme (pullback (𝟙 X) g) N' s'
-      ∀ (e : pullback (𝟙 X) (D.subschemeι ≫ g) ≅ E.subscheme)
+      let E := Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X) g) N' s'
+      ∀ (e : Limits.pullback (𝟙 X) (D.subschemeι ≫ g) ≅ E.subscheme)
         (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap (𝟙 X) g D.subschemeι)
         (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst (𝟙 X) g ≫ sX) =
           pullback.fst (𝟙 X) (D.subschemeι ≫ g) ≫ sX)
@@ -250,7 +250,7 @@ satisfies the proper-pushforward axiom of a bivariant class. -/
 theorem firstChernClassBivariantCap_proper_naturality
     (hproper : IdentityCapRule.ProperNaturality C sX 1 (firstChernIdentityCapRule C sX fcap L))
     {T T' : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback (𝟙 X) (h ≫ g) ⟶ pullback (𝟙 X) g)
+    (h' : Limits.pullback (𝟙 X) (h ≫ g) ⟶ Limits.pullback (𝟙 X) g)
     (sq : IsPullback (pullback.snd (𝟙 X) (h ≫ g)) h' h (pullback.snd (𝟙 X) g))
     (hfst : h' ≫ pullback.fst (𝟙 X) g = pullback.fst (𝟙 X) (h ≫ g)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance

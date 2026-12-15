@@ -34,9 +34,10 @@ compatibility is the functoriality of `F` together with the uniqueness of morphi
 terminal object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -85,3 +86,4 @@ def globalSectionsAtTerminalIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

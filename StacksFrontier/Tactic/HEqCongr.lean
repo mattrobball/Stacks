@@ -160,52 +160,73 @@ def heqGoalArgs (g : MVarId) : MetaM (List Level × Array Expr) := do
 
 end Stacks.HEqCongr
 
+namespace Stacks
+syntax (name := tacticHeq_congr) "heq_congr" : tactic
+end Stacks
+
 open Stacks.HEqCongr in
 /-- Close a goal `HEq a b` in which `a` and `b` are the same morphism up to proofs and up to the
 spelling of the objects and categories they mention.  See `Stacks.HEqCongr.heqByCongr`. -/
-elab "heq_congr" : tactic => withMainContext do
-  let g ← getMainGoal
-  let (_, args) ← heqGoalArgs g
-  g.assign (← heqByCongr args[1]! args[3]!)
-  replaceMainGoal []
+@[tactic Stacks.tacticHeq_congr]
+public meta def _root_.Stacks._aux_StacksFrontier_Tactic_HEqCongr___elabRules_tacticHeq_congr_1 : Lean.Elab.Tactic.Tactic := fun
+  | `(tactic| heq_congr) => withMainContext do
+    let g ← getMainGoal
+    let (_, args) ← heqGoalArgs g
+    g.assign (← heqByCongr args[1]! args[3]!)
+    replaceMainGoal []
+  | _ => Lean.Elab.throwUnsupportedSyntax
+
+namespace Stacks
+syntax (name := tacticHeq_congr_full) "heq_congr_full" : tactic
+end Stacks
 
 open Stacks.HEqCongr in
 /-- Close a goal `HEq a b` in which `a` and `b` are the same term up to proofs and up to the
 spelling of the objects, categories and instances they mention, by congruence through every
 common head.  See `Stacks.HEqCongr.heqFullAux`. -/
-elab "heq_congr_full" : tactic => withMainContext do
-  let g ← getMainGoal
-  let (_, args) ← heqGoalArgs g
-  let cache ← IO.mkRef {}
-  let ccache ← IO.mkRef {}
-  g.assign (← heqFullAux cache ccache 512 args[1]! args[3]!).1
-  replaceMainGoal []
+@[tactic Stacks.tacticHeq_congr_full]
+public meta def _root_.Stacks._aux_StacksFrontier_Tactic_HEqCongr___elabRules_tacticHeq_congr_full_1 : Lean.Elab.Tactic.Tactic := fun
+  | `(tactic| heq_congr_full) => withMainContext do
+    let g ← getMainGoal
+    let (_, args) ← heqGoalArgs g
+    let cache ← IO.mkRef {}
+    let ccache ← IO.mkRef {}
+    g.assign (← heqFullAux cache ccache 512 args[1]! args[3]!).1
+    replaceMainGoal []
+  | _ => Lean.Elab.throwUnsupportedSyntax
+
+namespace Stacks
+syntax (name := tacticHeq_split_map_comp) "heq_split_map_comp" : tactic
+end Stacks
 
 open Stacks.HEqCongr in
 /-- Turn a goal `HEq (G.map (f ≫ g)) b` into `HEq (G.map f ≫ G.map g) b`, by
 `CategoryTheory.Functor.map_comp` with the arguments read off the goal. -/
-elab "heq_split_map_comp" : tactic => withMainContext do
-  let g ← getMainGoal
-  let (lvl, args) ← heqGoalArgs g
-  let lhs := args[1]!
-  unless lhs.isAppOfArity `CategoryTheory.Functor.map 8 do
-    throwError "heq_split_map_comp: the left-hand side is not the image of a morphism"
-  let la := lhs.getAppArgs
-  let k := la[7]!
-  unless k.isAppOfArity `CategoryTheory.CategoryStruct.comp 7 do
-    throwError "heq_split_map_comp: the left-hand side is not the image of a composite"
-  let ka := k.getAppArgs
-  let mapComp := mkAppN (mkConst `CategoryTheory.Functor.map_comp lhs.getAppFn.constLevels!)
-    #[la[0]!, la[1]!, la[2]!, la[3]!, la[4]!, ka[2]!, ka[3]!, ka[4]!, ka[5]!, ka[6]!]
-  let eqArgs := (← inferType mapComp).getAppArgs
-  let lhsMC := eqArgs[1]!
-  let rhs' := eqArgs[2]!
-  let ty' ← inferType rhs'
-  let g' ← mkFreshExprSyntheticOpaqueMVar (mkApp4 (mkConst ``HEq lvl) ty' rhs' args[2]! args[3]!)
-  let h1 := mkAppN (mkConst ``HEq.trans lvl) #[args[0]!, args[0]!, ty', lhs, lhsMC, rhs',
-    ← heqByCongr lhs lhsMC, mkApp4 (mkConst ``heq_of_eq lvl) args[0]! lhsMC rhs' mapComp]
-  g.assign (mkAppN (mkConst ``HEq.trans lvl)
-    #[args[0]!, ty', args[2]!, lhs, rhs', args[3]!, h1, g'])
-  replaceMainGoal [g'.mvarId!]
+@[tactic Stacks.tacticHeq_split_map_comp]
+public meta def _root_.Stacks._aux_StacksFrontier_Tactic_HEqCongr___elabRules_tacticHeq_split_map_comp_1 : Lean.Elab.Tactic.Tactic := fun
+  | `(tactic| heq_split_map_comp) => withMainContext do
+    let g ← getMainGoal
+    let (lvl, args) ← heqGoalArgs g
+    let lhs := args[1]!
+    unless lhs.isAppOfArity `CategoryTheory.Functor.map 8 do
+      throwError "heq_split_map_comp: the left-hand side is not the image of a morphism"
+    let la := lhs.getAppArgs
+    let k := la[7]!
+    unless k.isAppOfArity `CategoryTheory.CategoryStruct.comp 7 do
+      throwError "heq_split_map_comp: the left-hand side is not the image of a composite"
+    let ka := k.getAppArgs
+    let mapComp := mkAppN (mkConst `CategoryTheory.Functor.map_comp lhs.getAppFn.constLevels!)
+      #[la[0]!, la[1]!, la[2]!, la[3]!, la[4]!, ka[2]!, ka[3]!, ka[4]!, ka[5]!, ka[6]!]
+    let eqArgs := (← inferType mapComp).getAppArgs
+    let lhsMC := eqArgs[1]!
+    let rhs' := eqArgs[2]!
+    let ty' ← inferType rhs'
+    let g' ← mkFreshExprSyntheticOpaqueMVar (mkApp4 (mkConst ``HEq lvl) ty' rhs' args[2]! args[3]!)
+    let h1 := mkAppN (mkConst ``HEq.trans lvl) #[args[0]!, args[0]!, ty', lhs, lhsMC, rhs',
+      ← heqByCongr lhs lhsMC, mkApp4 (mkConst ``heq_of_eq lvl) args[0]! lhsMC rhs' mapComp]
+    g.assign (mkAppN (mkConst ``HEq.trans lvl)
+      #[args[0]!, ty', args[2]!, lhs, rhs', args[3]!, h1, g'])
+    replaceMainGoal [g'.mvarId!]
+  | _ => Lean.Elab.throwUnsupportedSyntax
 
 end

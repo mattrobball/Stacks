@@ -61,7 +61,7 @@ bound the open-subspace statement consumes.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.RestrictOpenDerivedTensor
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (KFlat)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (KFlat)
 
 universe u
 
@@ -77,7 +77,7 @@ This is the one crossing between the two spellings of restriction used below: th
 where the tensor product's compatibility with restriction lives, the second is where the
 locality of vanishing lives. -/
 theorem isZero_restrict_iff (U : Opens W.carrier)
-    (M : RingedSpace.KFlatDerivedPullback.Modules W) :
+    (M : AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules W) :
     IsZero ((restrictFunctor W U).obj M) ↔ IsZero (M.over U) :=
   (Iso.isZero_iff
       ((Stacks.Cohomology.RelativeMayerVietoris.modulePullbackOpenInclusionIso W U).app M)).trans
@@ -85,7 +85,7 @@ theorem isZero_restrict_iff (U : Opens W.carrier)
 
 /-- A restricted complex is exact at `n` iff the restriction of its `n`-th cohomology vanishes. -/
 private theorem exactAt_restrict_iff (U : Opens W.carrier)
-    (K : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules W) ℤ) (n : ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules W) ℤ) (n : ℤ) :
     (((restrictFunctor W U).mapHomologicalComplex (ComplexShape.up ℤ)).obj K).ExactAt n ↔
       IsZero ((restrictFunctor W U).obj (K.homology n)) :=
   (HomologicalComplex.exactAt_iff_isZero_homology _ n).trans
@@ -101,7 +101,7 @@ therefore says that each cohomology sheaf of `K^•` restricts to zero on every 
 cover, and vanishing of a sheaf of modules is local on the site
 (`Stacks.SheafOfModules.isZero_of_coversTop`). -/
 theorem acyclic_of_acyclic_restrict {ι : Type*} (V : ι → Opens W.carrier) (hV : iSup V = ⊤)
-    (K : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules W) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules W) ℤ)
     (h : ∀ i : ι, (((restrictFunctor W (V i)).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K).Acyclic) :
     K.Acyclic := by
@@ -121,7 +121,7 @@ theorem acyclic_of_acyclic_restrict {ι : Type*} (V : ι → Opens W.carrier) (h
 comparison of [Stacks, Tag 01CU] with its two naturality squares, and the preservation by
 restriction of the antidiagonal coproducts the total complex is built from. -/
 def restrictTotalTensorIso (U : Opens W.carrier)
-    (K L : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules W) ℤ) :
+    (K L : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules W) ℤ) :
     ((restrictFunctor W U).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (CochainComplex.KFlatBifunctor.totalComplex
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} W.sheaf) K L) ≅
@@ -130,7 +130,7 @@ def restrictTotalTensorIso (U : Opens W.carrier)
         (((restrictFunctor W U).mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
         (((restrictFunctor W U).mapHomologicalComplex (ComplexShape.up ℤ)).obj L) :=
   letI := fun n : ℤ => restrictFunctor_preservesAntidiagonalCoproducts W U n
-  Functor.mapBifunctorTotalIso
+  CategoryTheory.Functor.mapBifunctorTotalIso
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} W.sheaf)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} (restrictToOpen W U).sheaf)
     (restrictFunctor W U) (restrictFunctor W U) (restrictFunctor W U)
@@ -154,7 +154,7 @@ is merely LOCALLY bounded — bounded on each member of some open cover of W, wh
 with no global bound above can be — is K-flat. The source states it for a complex bounded \
 above, which is this statement at the one-member cover W = W"]
 theorem kFlat_of_isLocallyBounded_of_flat
-    (F : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules W) ℤ)
+    (F : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules W) ℤ)
     (hF : Stacks.SheafOfModules.OnSpace.IsLocallyBounded W F)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := W.sheaf) (F.X i)) :

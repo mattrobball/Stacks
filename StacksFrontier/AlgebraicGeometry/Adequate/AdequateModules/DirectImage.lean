@@ -74,7 +74,7 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S T : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S T : Scheme.{u}}
 
 /-! ### Base change between two chosen big sites -/
 

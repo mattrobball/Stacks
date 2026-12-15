@@ -25,6 +25,7 @@ classes.
 * [Stacks Project, Tag 0ANB](https://stacks.math.columbia.edu/tag/0ANB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -537,7 +538,7 @@ end
 
 section
 
-open TopologicalRing RingHom
+open TopologicalRing _root_.RingHom
 open Filter
 
 /-- Completion over a weakly admissible ring with a countable fundamental system of open
@@ -549,7 +550,7 @@ public lemma completionOver_isCountablyGenerated_nhds_zero
     (hB : TopologicalRing.IsWeaklyAdmissible B)
     (hBcount : (nhds (0 : B)).IsCountablyGenerated) :
     (nhds (0 : CompletionOver f)).IsCountablyGenerated :=
-  isCountablyGenerated_nhds_zero_of_isTaut (CompletionOver.canonicalMap f)
+  RingHom.isCountablyGenerated_nhds_zero_of_isTaut (CompletionOver.canonicalMap f)
     (isTaut_canonicalMap f hB.1) hBcount
 
 end
@@ -557,7 +558,7 @@ end
 section
 
 open TopologicalRing
-  TopologicalRing RingHom Filter
+  TopologicalRing _root_.RingHom Filter
 
 /-- Membership in the full subcategory `WAdm^cic` of weakly admissible rings. -/
 public abbrev IsCountablyAdmissible (R : Type*) [CommRing R] [TopologicalSpace R]
@@ -574,7 +575,7 @@ public theorem completionOver_isCountablyAdmissible
     IsCountablyAdmissible (CompletionOver f) := by
   rcases hB with ⟨hBweak, hBadm, hBcount⟩
   exact ⟨completionOver_isWeaklyAdmissible f hBweak,
-    ⟨isPreAdmissible_of_isTaut (CompletionOver.canonicalMap f)
+    ⟨RingHom.isPreAdmissible_of_isTaut (CompletionOver.canonicalMap f)
       (isTaut_canonicalMap f hBweak.1) hBadm.1,
       ⟨inferInstance, inferInstance⟩⟩,
     completionOver_isCountablyGenerated_nhds_zero f hBweak hBcount⟩
@@ -622,3 +623,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

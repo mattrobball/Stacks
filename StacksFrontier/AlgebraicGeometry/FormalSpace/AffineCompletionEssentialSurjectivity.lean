@@ -61,13 +61,15 @@ are algebraic spaces once their summands have atlases bounded by one cardinal be
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe w' v' u'
 
@@ -97,8 +99,9 @@ noncomputable def isInitialOfBotMem {F : Sheaf J (Type w')}
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -125,12 +128,12 @@ surjection
 `h_V ⟶ (h_Y)_{/T}`: writing `Y = Spec A`, the quotient stages `Spec (A ⧸ J)` cutting out `T`
 glue to `V` (`AlgebraicGeometry.FormalSpace.exists_epi_uliftYoneda_zeroLocusCompletion`). -/
 theorem exists_epi_uliftYoneda_completionSheaf_of_isAffine (Y : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] (T : Set (Space.points B S hS (yoneda.obj Y)))
-    (hT : IsClosed T) {σ : Cardinal.{u}} (hσ : ((BigFppfOver.toScheme B S hS).obj Y).size ≤ σ) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y)] (T : Set (Space.points B S hS (yoneda.obj Y)))
+    (hT : IsClosed T) {σ : Cardinal.{u}} (hσ : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y)) ≤ σ) :
     ∃ (V : BigFppfOver B S hS)
       (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V ⟶
         Space.completionSheaf B S hS (yoneda.obj Y) T),
-      Epi q ∧ ((BigFppfOver.toScheme B S hS).obj V).size ≤ (2 : Cardinal.{u}) ^ σ ∧
+      Epi q ∧ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ (2 : Cardinal.{u}) ^ σ ∧
         #((BigFppfOver.toScheme B S hS).obj V) ≤ (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ σ := by
   have hA := contains_spec_globalSections B S hS Y
   let ι : affineOver B S hS hA (((BigFppfOver.toScheme B S hS).obj Y).isoSpec.inv ≫ Y.hom.hom) ⟶
@@ -152,8 +155,8 @@ theorem exists_epi_uliftYoneda_completionSheaf_of_isAffine (Y : BigFppfOver B S 
   refine ⟨V, q ≫ eqToHom (congrArg (Space.completionSheaf B S hS _) hP.symm) ≫
     Space.completionSheafMap B S hS (yoneda.map ι) T, inferInstance, ?_⟩
   have hAc : #Γ((BigFppfOver.toScheme B S hS).obj Y, ⊤) ≤ σ :=
-    (Scheme.mk_sections_le_size _ ⟨⊤, isAffineOpen_top _⟩).trans hσ
-  have hV : ((BigFppfOver.toScheme B S hS).obj V).size ≤ 2 ^ σ :=
+    (Scheme.mk_sections_le_size _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).trans hσ
+  have hV : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ 2 ^ σ :=
     hVsize.trans (max_le (((Scheme.aleph0_le_size _).trans hσ).trans (cantor σ).le)
       (two_pow_le_two_pow hAc))
   exact ⟨hV, (Scheme.mk_le_two_pow_size _).trans (two_pow_le_two_pow hV)⟩
@@ -187,14 +190,14 @@ quotients. -/
 theorem exists_finiteTypeModification_completion_iso_of_nonempty_cover
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     {W : FppfSheaf B S hS} (g : W ⟶ Space.completionSheaf B S hS X T)
     {K : Type u} [Nonempty K] {Wk : K → FppfSheaf B S hS} (w : ∀ k, Wk k ⟶ W)
     (hw : ∀ k, IsRepresentableEtale B S hS (w k))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down))
     (M : K → Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS X Tᶜ))
     (γ : ∀ k, (Space.completionOverFunctor B S hS T).obj (M k).obj ≅ Over.mk (w k ≫ g))
     (N : K × K → Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS X Tᶜ))
@@ -203,16 +206,16 @@ theorem exists_finiteTypeModification_completion_iso_of_nonempty_cover
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hK : #K ≤ μ)
     (hMat : ∀ k, ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ (M k).obj.left),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ)
     (hNat : ∀ p, ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ (N p).obj.left),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ) :
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ) :
     ∃ M' : Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS X Tᶜ),
       Nonempty ((Space.completionOverFunctor B S hS T).obj M'.obj ≅ Over.mk g) := by
   classical
@@ -220,15 +223,15 @@ theorem exists_finiteTypeModification_completion_iso_of_nonempty_cover
   have hMsp : ∀ k, IsAlgebraicSpace B S hS (M k).obj.left := fun k ↦ (M k).property.1.1
   have hNsp : ∀ p, IsAlgebraicSpace B S hS (N p).obj.left := fun p ↦ (N p).property.1.1
   have hMnoeth : ∀ k, Space.HasEtaleLocalProperty B S hS (M k).obj.left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := fun k ↦
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := fun k ↦
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (hMsp k) hX (M k).obj.hom
       (M k).property.2 hXnoeth
   have hNnoeth : ∀ p, Space.HasEtaleLocalProperty B S hS (N p).obj.left
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := fun p ↦
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) := fun p ↦
     Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (hNsp p) hX (N p).obj.hom
       (N p).property.2 hXnoeth
   -- the lifts `t₍ₖ,ₗ₎` and `s₍ₖ,ₗ₎`, from Stacks 0GDR
-  have hlift : ∀ (p : K × K) (k : K) (pr : pullback (w p.1) (w p.2) ⟶ Wk k)
+  have hlift : ∀ (p : K × K) (k : K) (pr : Limits.pullback (w p.1) (w p.2) ⟶ Wk k)
       (hpr : pr ≫ w k = pullback.fst (w p.1) (w p.2) ≫ w p.1),
       ∃ a : (N p).obj ⟶ (M k).obj, (Space.completionOverFunctor B S hS T).map a =
         (δ p).hom ≫ Over.homMk (U := Over.mk (pullback.fst (w p.1) (w p.2) ≫ w p.1 ≫ g))
@@ -307,7 +310,7 @@ theorem exists_finiteTypeModification_completion_iso_of_nonempty_cover
       (β p.1) (β p.2) := fun p ↦ by
     rw [← completionOverMap_eq_completionSheafRestrict T (tt p),
       ← completionOverMap_eq_completionSheafRestrict T (ss p), hct, hcs]
-    have aux : ∀ {P' X' Y' : FppfSheaf B S hS} (eP : P' ≅ pullback (w p.1) (w p.2))
+    have aux : ∀ {P' X' Y' : FppfSheaf B S hS} (eP : P' ≅ Limits.pullback (w p.1) (w p.2))
         (eX : X' ≅ Wk p.1) (eY : Y' ≅ Wk p.2),
         IsPullback (eP.hom ≫ pullback.fst _ _ ≫ eX.inv) (eP.hom ≫ pullback.snd _ _ ≫ eY.inv)
           (eX.hom ≫ w p.1) (eY.hom ≫ w p.2) := fun eP eX eY ↦
@@ -330,9 +333,9 @@ theorem exists_finiteTypeModification_completion_iso_of_nonempty_cover
       have : IsIso (γ k).hom.left := inferInstanceAs (IsIso ((Over.forget _).map (γ k).hom))
       exact (cancel_epi _).1 h'
     let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    have : Epi (Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down) :=
+    have : Epi (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp hcov
-    rw [← cancel_epi (Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down)]
+    rw [← cancel_epi (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down)]
     exact Sigma.hom_ext _ _ fun i ↦ by simp [hk i.down]⟩
   -- the relation `(t, s)` is an étale equivalence relation (Stacks 0AR8)
   have hrelc := (IsKernelPair.equivalenceRelation φ _ _ (pullback.isLimit _ _)
@@ -356,7 +359,7 @@ theorem exists_finiteTypeModification_completion_iso_of_nonempty_cover
   have hιet : ∀ k, Space.IsEtale B S hS (ιV k).hom :=
     (isEtaleCovering_of_isColimit_cofan (A := A) (X := V) (fun k ↦ hMsp k) hVsp ιV hV).etale
   have hliftet : ∀ (p : K × K) (k : K) (a : (N p).obj ⟶ (M k).obj)
-      (pr : pullback (w p.1) (w p.2) ⟶ Wk k),
+      (pr : Limits.pullback (w p.1) (w p.2) ⟶ Wk k),
       IsRepresentableEtale B S hS pr →
       Space.completionOverMap B S hS T a = (δ p).hom.left ≫ pr ≫ (γ k).inv.left →
       Space.IsEtale B S hS a.left := by
@@ -437,7 +440,7 @@ theorem exists_finiteTypeModification_completion_iso_of_isEmpty
     {K : Type u} [IsEmpty K] {Wk : K → FppfSheaf B S hS} (w : ∀ k, Wk k ⟶ W)
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down)) :
     ∃ M' : Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS X Tᶜ),
       Nonempty ((Space.completionOverFunctor B S hS T).obj M'.obj ≅ Over.mk g) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -460,7 +463,7 @@ theorem exists_finiteTypeModification_completion_iso_of_isEmpty
     rw [Space.range_pointsMap_ι_openSubspaceOfPoints] at hr
     exact hr hp
   have hC : IsInitial ((Space.completionOverFunctor B S hS T).obj M'.obj).left := by
-    refine Sheaf.isInitialOfBotMem fun V y ↦ ?_
+    refine CategoryTheory.Sheaf.isInitialOfBotMem fun V y ↦ ?_
     have hsieve := Presheaf.imageSieve_mem J (J.toSheafify (Space.completionSubfunctor B S hS
       (Space.openSubspaceOfPoints B S hS X Tᶜ).toFunctor
       (Space.pointsMap B S hS _ (Space.openSubspaceOfPoints B S hS X Tᶜ).ι ⁻¹' T)).toFunctor)
@@ -472,8 +475,8 @@ theorem exists_finiteTypeModification_completion_iso_of_isEmpty
       ((Space.mem_openSubspaceOfPoints_iff B S hS _ _).2
         ((Space.hasImageIn_iff_range_subset B S hS _ V' t.val.down).1 t.property))
   have hWi : IsInitial W := by
-    refine Sheaf.isInitialOfBotMem fun V x ↦ ?_
-    obtain ⟨T', hT', hT'm⟩ := Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc
+    refine CategoryTheory.Sheaf.isInitialOfBotMem fun V x ↦ ?_
+    obtain ⟨T', hT', hT'm⟩ := CategoryTheory.Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc
       (fun i : ULift.{u + 1} K ↦ w i.down) hcov x
     refine J.superset_covering (fun V' f hf ↦ ?_) hT'
     obtain ⟨i, -⟩ := hT'm f hf
@@ -487,14 +490,14 @@ covering forces `W` to be empty
 theorem exists_finiteTypeModification_completion_iso_of_cover
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     {W : FppfSheaf B S hS} (g : W ⟶ Space.completionSheaf B S hS X T)
     {K : Type u} {Wk : K → FppfSheaf B S hS} (w : ∀ k, Wk k ⟶ W)
     (hw : ∀ k, IsRepresentableEtale B S hS (w k))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i : ULift.{u + 1} K ↦ w i.down))
     (M : K → Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS X Tᶜ))
     (γ : ∀ k, (Space.completionOverFunctor B S hS T).obj (M k).obj ≅ Over.mk (w k ≫ g))
     (N : K × K → Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS X Tᶜ))
@@ -503,16 +506,16 @@ theorem exists_finiteTypeModification_completion_iso_of_cover
     {μ : Cardinal.{u}} (hℵ : ℵ₀ ≤ μ) (hμ : μ < B.cutoff) (hK : #K ≤ μ)
     (hMat : ∀ k, ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ (M k).obj.left),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ)
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ)
     (hNat : ∀ p, ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ (N p).obj.left),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-      ((BigFppfOver.toScheme B S hS).obj V).size ≤ μ) :
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μ) :
     ∃ M' : Space.FiniteTypeModification B S hS (Space.openSubspaceOfPoints B S hS X Tᶜ),
       Nonempty ((Space.completionOverFunctor B S hS T).obj M'.obj ≅ Over.mk g) := by
   rcases isEmpty_or_nonempty K with hKe | hKn
@@ -536,8 +539,8 @@ cardinality at most `2 ^ 2 ^ size (Spec R)` covering that completion
 `AlgebraicGeometry.Space.exists_atlas_size_le_of_epi_completionSheaf` turns this into the atlas
 bound. -/
 theorem exists_finiteTypeModification_completion_iso_atlas_size_le
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T)
     {W : FppfSheaf B S hS} (hWaff : IsAffineFormalAlgebraicSpace B S hS W)
     (hWnoeth : IsNoetherian B S hS W)
@@ -548,15 +551,15 @@ theorem exists_finiteTypeModification_completion_iso_atlas_size_le
       Nonempty ((Space.completionOverFunctor B S hS T).obj M.obj ≅ Over.mk g) ∧
       (∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ M.obj.left),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-        ((BigFppfOver.toScheme B S hS).obj V).size ≤
-          (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (Spec (.of R)).size) ∧
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+          (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R)))) ∧
       ∃ (P : BigFppfOver B S hS)
         (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj P ⟶ W),
-        Epi q ∧ ((BigFppfOver.toScheme B S hS).obj P).size ≤
-          (2 : Cardinal.{u}) ^ (Spec (.of R)).size := by
+        Epi q ∧ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj P)) ≤
+          (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) := by
   obtain ⟨X', hX'aff, f, e, hlft, hqc, het, he, -⟩ :=
     exists_affine_algebraization_of_isRigEtale B S hS hR s T hT hWaff hWnoeth g hg
   have hXsp := isAlgebraicSpace_yoneda B S hS (affineOver B S hS hR s)
@@ -567,8 +570,8 @@ theorem exists_finiteTypeModification_completion_iso_atlas_size_le
       ((Space.isLocallyOfFiniteType_yoneda_map_iff B S hS f).mpr hlft)
       (by rw [openSubspacesOrderIso_symm_compl B S hS hXsp T hT]; exact hfU)
   rw [openSubspacesOrderIso_symm_compl B S hS hXsp T hT] at hpU
-  set σ := (Spec (.of R)).size with hσ
-  have hX'size : ((BigFppfOver.toScheme B S hS).obj X').size ≤ σ :=
+  set σ := (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) with hσ
+  have hX'size : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj X')) ≤ σ :=
     @Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact _ _
       ((BigFppfOver.toScheme B S hS).map f) hlft hqc
   have := hX'aff
@@ -607,13 +610,13 @@ theorem exists_finiteTypeModification_completion_iso_atlas_size_le
 /-- The presheaf represented by `Spec R`, for a Noetherian ring `R`, has the étale local property
 of being locally Noetherian. -/
 private theorem hasEtaleLocalProperty_isLocallyNoetherian_affineOver (hS : B.Contains S)
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S) :
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S) :
     Space.HasEtaleLocalProperty B S hS (yoneda.obj (affineOver B S hS hR s))
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
   (Space.exists_atlas_iff_of_representable B S hS _
-    (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) _ (Iso.refl _)).2
-    (show _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)) from inferInstance)
+    (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) _ (Iso.refl _)).2
+    (show _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R)) from inferInstance)
 
 /-- **Step 2 of the proof of Stacks 0ARA.** Let `X = Spec R` be a Noetherian affine scheme of the
 site, `T ⊆ |X|` closed, and `g : W ⟶ X_{/T}` a rig-étale morphism from a locally Noetherian
@@ -626,8 +629,8 @@ because `W` is separated; Step 1 algebraizes all of them with atlases bounded by
 `2 ^ 2 ^ size (Spec R)`, and the gluing step
 `exists_finiteTypeModification_completion_iso_of_cover` glues the algebraizations. -/
 theorem exists_finiteTypeModification_completion_iso_of_isSeparated
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T)
     {W : FppfSheaf B S hS} (hW : IsLocallyNoetherian B S hS W) (hWsep : IsSeparated B S hS W)
     (g : W ⟶ Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s)) T)
@@ -652,11 +655,11 @@ theorem exists_finiteTypeModification_completion_iso_of_isSeparated
         Over.mk (pullback.fst (f ⟨p.1⟩) (f ⟨p.2⟩) ≫ f ⟨p.1⟩ ≫ g)) ∧
       ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ N.obj.left),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-        ((BigFppfOver.toScheme B S hS).obj V).size ≤
-          (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (Spec (.of R)).size := fun p ↦ by
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+          (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) := fun p ↦ by
     obtain ⟨haffp, hnoethp, hrepp⟩ := isNoetherian_pullback_of_isSeparated hW hWsep (f ⟨p.1⟩)
       (f ⟨p.2⟩) (haff _) (haff _) (hrep' _) (hrep' _)
     have hrig := isRigEtale_comp_of_isRepresentableEtale _ hrepp g hg
@@ -665,8 +668,8 @@ theorem exists_finiteTypeModification_completion_iso_of_isSeparated
       exists_finiteTypeModification_completion_iso_atlas_size_le hR s T hT haffp hnoethp _ hrig
     exact ⟨N, h1, h2⟩
   choose N hN VN aN hsurjN hetN hsizeN using hpair
-  set μ := max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (Spec (.of R)).size) #K with hμ
-  have hRc : (Spec (.of R)).size < B.cutoff := hR
+  set μ := max ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R)))) #K with hμ
+  have hRc : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) < B.cutoff := hR
   exact exists_finiteTypeModification_completion_iso_of_cover hXsp hXnoeth T hT g
     (fun k : K ↦ f ⟨k⟩) (fun k ↦ hrep' ⟨k⟩) hcov M (fun k ↦ (hM k).some) N (fun p ↦ (hN p).some)
     (μ := μ) (le_max_of_le_left (((Scheme.aleph0_le_size _).trans (cantor _).le).trans
@@ -687,22 +690,22 @@ theorem isSeparated_of_mono {Y P : FppfSheaf B S hS} (m : Y ⟶ P) [Mono m]
 /-- An affine formal algebraic space with a morphism to the completion of a Noetherian affine
 object of the site along a closed set is separated, as it maps to the affine scheme. -/
 private theorem isSeparated_of_hom_completionSheaf_affineOver
-    {R : Type u} [CommRing R] (hR : B.Contains (Spec (.of R))) (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))} {P : FppfSheaf B S hS}
     (h : P ⟶ Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s)) T)
     (hP : IsAffineFormalAlgebraicSpace B S hS P) : IsSeparated B S hS P :=
   isSeparated_of_isAffineFormalAlgebraicSpace B S hS (Z := affineOver B S hS hR s)
-    (show IsAffine (Spec (.of R)) from inferInstance)
+    (show AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R)) from inferInstance)
     (h ≫ Space.completionSheafRestrict B S hS (𝟙 _) T Set.univ (fun _ _ ↦ Set.mem_univ _) ≫
       (Space.uliftYonedaIsoCompletionSheaf (affineOver B S hS hR s) rfl).inv ≫
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).inv.app _) hP
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).inv.app _) hP
 
 /-- The completion of a Noetherian affine object of the site along a closed set is separated
 (clause (2) of Stacks 0AJ7): it is an affine formal algebraic space (Stacks 0AIY) mapping to the
 affine scheme. -/
 @[ega "I 10.15.7" "special case"]
 theorem isSeparated_completionSheaf_affineOver
-    {R : Type u} [CommRing R] (hR : B.Contains (Spec (.of R))) (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T) :
     IsSeparated B S hS (Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s)) T) := by
   have haff : IsAffineFormalAlgebraicSpace B S hS
@@ -723,21 +726,21 @@ theorem exists_epi_uliftYoneda_pullback_of_isFormalAlgebraicSpace {W Wk Wl : Fpp
     {Pk Pl : BigFppfOver B S hS}
     (qk : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj Pk ⟶ Wk)
     (ql : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj Pl ⟶ Wl) [Epi qk] [Epi ql]
-    {ν : Cardinal.{u}} (hk : ((BigFppfOver.toScheme B S hS).obj Pk).size ≤ ν)
-    (hl : ((BigFppfOver.toScheme B S hS).obj Pl).size ≤ ν) :
+    {ν : Cardinal.{u}} (hk : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Pk)) ≤ ν)
+    (hl : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Pl)) ≤ ν) :
     ∃ (Q : BigFppfOver B S hS)
-      (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj Q ⟶ pullback wk wl),
-      Epi q ∧ ((BigFppfOver.toScheme B S hS).obj Q).size ≤
+      (q : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj Q ⟶ Limits.pullback wk wl),
+      Epi q ∧ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Q)) ≤
         (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ ν := by
   classical
   let J := BigFppfOver.topology B S hS
   let : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let sY := Sheaf.sheafifiedYoneda J
-  let : sY.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let : sY.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
-  let e := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda J
+  let : sY.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let : sY.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let e := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   let ak : sY.obj Pk ⟶ Wk := e.hom.app Pk ≫ qk
   let al : sY.obj Pl ⟶ Wl := e.hom.app Pl ≫ ql
   have hrepk := hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hW (ak ≫ wk)
@@ -756,18 +759,18 @@ theorem exists_epi_uliftYoneda_pullback_of_isFormalAlgebraicSpace {W Wk Wl : Fpp
   have : Mono ((BigFppfOver.toScheme B S hS).map m) :=
     CategoryTheory.preserves_mono_of_preservesLimit (BigFppfOver.toScheme B S hS) m
   have hQ₁ := Scheme.size_le_of_mono ((BigFppfOver.toScheme B S hS).map m)
-  have hprod : ((BigFppfOver.toScheme B S hS).obj (Pk ⨯ Pl)).size ≤ ν := by
+  have hprod : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Pk ⨯ Pl))) ≤ ν := by
     rw [Scheme.size_congr ((BigFppfOver.toScheme B S hS).mapIso (prodIsoPullback Pk Pl))]
     exact (Space.size_pullback_le B S hS _ _).trans (max_le hk hl)
   -- the surjection, through two base changes of surjections
-  let L2 : pullback wk (al ≫ wl) ⟶ pullback wk wl :=
+  let L2 : Limits.pullback wk (al ≫ wl) ⟶ Limits.pullback wk wl :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ al) (by simp [pullback.condition])
   have hL2 : IsPullback L2 (pullback.snd wk (al ≫ wl)) (pullback.snd wk wl) al :=
     IsPullback.of_right (by
         rw [show L2 ≫ pullback.fst wk wl = pullback.fst wk (al ≫ wl) from pullback.lift_fst _ _ _]
         exact IsPullback.of_hasPullback wk (al ≫ wl))
       (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback wk wl)
-  let L1 : sY.obj Q ⟶ pullback wk (al ≫ wl) :=
+  let L1 : sY.obj Q ⟶ Limits.pullback wk (al ≫ wl) :=
     pullback.lift (sY.map fst' ≫ ak) (sY.map snd) (by simpa using hpb.w)
   have hL1 : IsPullback L1 (sY.map fst') (pullback.fst wk (al ≫ wl)) ak :=
     IsPullback.of_right (by
@@ -780,7 +783,7 @@ theorem exists_epi_uliftYoneda_pullback_of_isFormalAlgebraicSpace {W Wk Wl : Fpp
       (Sheaf.isLocallySurjective_iff_epi f').2 hf
     have : Presheaf.IsLocallySurjective J ((sheafToPresheaf J _).map f') := this
     have hp : Presheaf.IsLocallySurjective J p.hom :=
-      Presheaf.isLocallySurjective_of_isPullback J (h.map (sheafToPresheaf J _))
+      CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J (h.map (sheafToPresheaf J _))
     exact (Sheaf.isLocallySurjective_iff_epi p).1 hp
   exact ⟨Q, e.inv.app Q ≫ L1 ≫ L2, epi_comp' inferInstance
     (epi_comp' (hepi hL1 (epi_comp' inferInstance inferInstance))
@@ -801,8 +804,8 @@ is separated, because it maps monomorphically to the affine formal algebraic spa
 independently of `k, l`, since `Wₖ ×_W Wₗ` is covered by a representable sheaf of bounded size
 (`exists_epi_uliftYoneda_pullback_of_isFormalAlgebraicSpace`). The gluing step then applies. -/
 theorem exists_finiteTypeModification_completion_iso_of_isRigEtale
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T)
     {W : FppfSheaf B S hS} (hW : IsLocallyNoetherian B S hS W)
     (g : W ⟶ Space.completionSheaf B S hS (yoneda.obj (affineOver B S hS hR s)) T)
@@ -812,7 +815,7 @@ theorem exists_finiteTypeModification_completion_iso_of_isRigEtale
       Nonempty ((Space.completionOverFunctor B S hS T).obj M.obj ≅ Over.mk g) := by
   have hXsp := isAlgebraicSpace_yoneda B S hS (affineOver B S hS hR s)
   have hXnoeth := hasEtaleLocalProperty_isLocallyNoetherian_affineOver hS hR s
-  set σ := (Spec (.of R)).size with hσ
+  set σ := (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of R))) with hσ
   have hRc : σ < B.cutoff := hR
   obtain ⟨K, Xi, f, hK, haff, hrep, hcov⟩ := exists_isFormalAtlas_of_mk_lt_cutoff B S hS W hW.1
   have hrep' : ∀ i, IsRepresentableEtale B S hS (f i) := hrep
@@ -835,31 +838,31 @@ theorem exists_finiteTypeModification_completion_iso_of_isRigEtale
         Over.mk (pullback.fst (f ⟨p.1⟩) (f ⟨p.2⟩) ≫ f ⟨p.1⟩ ≫ g)) ∧
       ∃ (V : BigFppfOver B S hS) (a : yoneda.obj V ⟶ N.obj.left),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
-        ((BigFppfOver.toScheme B S hS).obj V).size ≤ μN := fun p ↦ by
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤ μN := fun p ↦ by
     let wk := f ⟨p.1⟩
     let wl := f ⟨p.2⟩
-    have hYf : IsFormalAlgebraicSpace B S hS (pullback wk wl) :=
+    have hYf : IsFormalAlgebraicSpace B S hS (Limits.pullback wk wl) :=
       isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS wk wl hW.1
         (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (haff _))
         (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (haff _))
     have hYrep : IsRepresentableEtale B S hS (pullback.fst wk wl ≫ wk) :=
       (isRepresentableEtale_pullback_fst B S hS _ _ (hrep' _)).comp B S hS (hrep' _)
-    have hYn : IsLocallyNoetherian B S hS (pullback wk wl) := by
+    have hYn : IsLocallyNoetherian B S hS (Limits.pullback wk wl) := by
       obtain ⟨-, I, Zi, z, hzaff, hzet, hzsurj⟩ := id hYf
       exact ⟨hYf, I, Zi, z, hzaff, hzet, hzsurj, fun i =>
         isNoetherian_of_isLocallyNoetherian_of_isRepresentableEtale B S hS hW _
           (hzaff i) (IsRepresentableEtale.comp B S hS (hzet i) hYrep)⟩
-    have hPaff : IsAffineFormalAlgebraicSpace B S hS (pullback (wk ≫ g) (wl ≫ g)) :=
+    have hPaff : IsAffineFormalAlgebraicSpace B S hS (Limits.pullback (wk ≫ g) (wl ≫ g)) :=
       isAffineFormalAlgebraicSpace_pullback B S hS _ _
         (hasRepresentableRelativeProducts_of_isFormalAlgebraicSpace B S hS hXT) hXTsep
         (haff _) (haff _)
-    have hPsep : IsSeparated B S hS (pullback (wk ≫ g) (wl ≫ g)) :=
+    have hPsep : IsSeparated B S hS (Limits.pullback (wk ≫ g) (wl ≫ g)) :=
       isSeparated_of_hom_completionSheaf_affineOver hR s (pullback.fst _ _ ≫ wk ≫ g) hPaff
-    have : Mono (pullback.mapDesc wk wl g) := pullback.mono_mapDesc wk wl g
-    have hYsep : IsSeparated B S hS (pullback wk wl) :=
+    have : Mono (pullback.mapDesc wk wl g) := CategoryTheory.Limits.pullback.mono_mapDesc wk wl g
+    have hYsep : IsSeparated B S hS (Limits.pullback wk wl) :=
       isSeparated_of_mono (pullback.mapDesc wk wl g) hPsep
     have hrig := isRigEtale_comp_of_isRepresentableEtale _ hYrep g hg
     rw [Category.assoc] at hrig
@@ -903,12 +906,12 @@ theorem exists_finiteTypeModification_completion_iso_of_isRigEtale
 
 /-- The presheaf represented by `Spec R`, for a Noetherian ring `R`, is a locally Noetherian
 algebraic space: every scheme étale over `Spec R` is locally Noetherian. -/
-theorem _root_.AlgebraicGeometry.Space.isLocallyNoetherian_yoneda_affineOver
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_yoneda_affineOver
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S) :
     Space.IsLocallyNoetherian B S hS (yoneda.obj (affineOver B S hS hR s)) := fun W q hq ↦
   (Space.exists_atlas_iff_forall_etale B S hS _
-    (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)
+    (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V)
     (isAlgebraicSpace_yoneda B S hS (affineOver B S hS hR s))).mp
     (hasEtaleLocalProperty_isLocallyNoetherian_affineOver hS hR s) W q
     ((Space.isEtale_iff_presheaf_of_yoneda B S hS q).1 hq)
@@ -929,8 +932,8 @@ to the algebraizations of an affine étale covering) and Step 3 (a general `W`, 
 `Wᵢ ×_W Wⱼ` are separated). -/
 @[stacks 0ARA]
 theorem isEquivalence_completionModificationFunctor_affineOver
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-    (s : Spec (.of R) ⟶ S)
+    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (T : Set (Space.points B S hS (yoneda.obj (affineOver B S hS hR s)))) (hT : IsClosed T) :
     (completionModificationFunctor T hT (isAlgebraicSpace_yoneda B S hS (affineOver B S hS hR s))
       (Space.isLocallyNoetherian_yoneda_affineOver hR s)).IsEquivalence := by
@@ -950,3 +953,4 @@ theorem isEquivalence_completionModificationFunctor_affineOver
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

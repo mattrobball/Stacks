@@ -48,6 +48,7 @@ arbitrary integer degrees.
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedAlgebra
 
 universe u v w
@@ -232,3 +233,4 @@ public noncomputable def opposite : Opposite R A := by
   exact Classical.choice (show Nonempty (Opposite R A) from by exact opposite_exists R A)
 
 end DifferentialGradedAlgebra
+end Stacks

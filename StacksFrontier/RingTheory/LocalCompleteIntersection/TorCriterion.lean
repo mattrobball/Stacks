@@ -46,11 +46,12 @@ specialized to the maximal ideals.
 * [Stacks Project, Tag 09QB](https://stacks.math.columbia.edu/tag/09QB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LocalCompleteIntersection
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory _root_.IsLocalRing
 
 universe u
 
@@ -448,3 +449,4 @@ public theorem isCompleteIntersectionRing_and_eventually_tor_isZero_iff
 end LocalCompleteIntersection
 
 end
+end Stacks

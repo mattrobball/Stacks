@@ -68,7 +68,7 @@ open CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.StalkInverseImage
 
-attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
+attribute [local instance] Stacks.MorphismOfTopoi.preservesFiniteLimits
 
 noncomputable section
 
@@ -82,7 +82,7 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{u})]
-  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : f.u.IsMorphismOfSites.{u} Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hu : (CategoryTheory.Functor.IsMorphismOfSites.{u} f.u Y.J X.J))
   (Φ : X.J.Point.{u})
 
 /-- **The isomorphism `O'_Ψ ≅ (f⁻¹O')_Φ` of stalk rings** at the point `Ψ` of the target site

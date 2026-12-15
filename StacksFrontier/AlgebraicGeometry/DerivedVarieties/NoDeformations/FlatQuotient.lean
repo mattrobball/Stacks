@@ -29,4 +29,4 @@ flatness asserted here. The Koszul complex and its deformation do not enter the 
 -/
 
 add_to_stacks 0G0N "flat_quotient"
-  Module.Flat.isRegular_and_flat_quotient_ofList_smul_of_isRegular_maximalIdeal
+  Stacks.Module.Flat.isRegular_and_flat_quotient_ofList_smul_of_isRegular_maximalIdeal

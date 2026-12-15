@@ -58,7 +58,8 @@ shift by `k` would need a transport along `n + 1 + k = n + k + 1`, and nothing h
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -173,3 +174,4 @@ theorem homologyMap_connectingHom (hS : S.ShortExact)
   exact CochainComplex.homologyMap_homOfDegreewiseSplit _ _ _ n m hnm hm
 
 end DifferentialGradedModule
+end Stacks

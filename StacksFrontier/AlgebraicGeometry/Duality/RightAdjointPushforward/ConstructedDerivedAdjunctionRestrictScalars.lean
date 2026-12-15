@@ -29,8 +29,9 @@ adjunction is induced by evaluation at `1`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
-open CategoryTheory.Functor
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -114,8 +115,8 @@ public theorem derivedRestrictScalarsHomAdjunction_counit_fac
           (((RingedSpaceModuleAdjunction.homSheaf f.toRingCatSheafHom).mapHomotopyCategory
             (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ _).obj M)) ≫
         DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-          (((RingedSpaceModuleAdjunction.restrictScalarsHomAdjunction
-            f.toRingCatSheafHom).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app M)) :=
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (RingedSpaceModuleAdjunction.restrictScalarsHomAdjunction
+            f.toRingCatSheafHom) (ComplexShape.up ℤ))).counit.app M)) :=
   let := restrictScalars_additive f
   let := homSheaf_additive f
   let := restrictionPreservesFiniteLimits f.toRingCatSheafHom
@@ -129,3 +130,4 @@ public theorem derivedRestrictScalarsHomAdjunction_counit_fac
     (SheafOfModules.restrictScalars f.toRingCatSheafHom).mapDerivedCategoryFactorsh.hom M
 
 end AlgebraicGeometry
+end Stacks

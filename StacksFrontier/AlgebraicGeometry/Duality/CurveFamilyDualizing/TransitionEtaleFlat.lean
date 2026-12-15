@@ -41,9 +41,10 @@ invertible adjunct, hence satisfies the diagonal condition. A different identifi
 transported map by an automorphism of `Δ'_*𝒪_{X'}`, which the diagonal condition does not see.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
@@ -86,10 +87,11 @@ theorem CategoryTheory.Iso.transport_iso_comp_chase {𝒞 𝒞' : Type*} [Catego
   simp
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImmersion
 
-variable {Y T X' T' : Scheme.{u}} {f : Y ⟶ T} {f' : X' ⟶ T'} (D : DiagonalOpen f)
+variable {Y T X' T' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ T} {f' : X' ⟶ T'} (D : DiagonalOpen f)
   (D' : DiagonalOpen f') {e : X' ⟶ Y} {w : D'.W ⟶ D.W} (sq : IsPullback D'.diag e w D.diag)
   (htor : TorIndependent D.diag w)
 
@@ -105,7 +107,7 @@ local macro "stdOpens[" T:term "]" : term =>
 the Tor-independent base change isomorphism `Ri'_* ∘ Le^* ≅ Lw^* ∘ Ri_*` of Stacks 0E23 at
 `𝒪_Y[0]` that the map of Stacks 0E2K is built from, followed by `Le^*𝒪_Y ≅ 𝒪_{X'}`. -/
 def flatDiagIso : (pull w).obj D.diagonalObject ≅ D'.diagonalObject :=
-  letI (Z : RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
+  letI (Z : AlgebraicGeometry.RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
     @HasDerivedCategory.standard (SheafOfModules (structureSheafRing Z)) _ A
   (pull w).mapIso D.diagonalObjectIso ≪≫
     ((Stacks.Duality.ExactSupportBaseChange.pushforwardBaseChangeIso sq htor).app
@@ -130,9 +132,9 @@ theorem diagonalAdjunct_xiTransport_flatDiagIso (hw : w ≫ D.proj = D'.proj ≫
           (D.derivedPullbackProj K) ≫
         (Stacks.Duality.ExactSupportBaseChange.closedQuotientOfBaseChange
           sq).derivedSheafHomExactSupport.map (D.projPullIso D' e w hw K).hom :=
-  letI (Z : RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
+  letI (Z : AlgebraicGeometry.RingedSpace.{u, u}) (A : Abelian (SheafOfModules (structureSheafRing Z))) :=
     @HasDerivedCategory.standard (SheafOfModules (structureSheafRing Z)) _ A
-  Adjunction.homEquiv_transport_chase
+  CategoryTheory.Adjunction.homEquiv_transport_chase
     D.diagQuotient.derivedModulePushforwardSheafHomExactSupportAdjunction
     (Stacks.Duality.ExactSupportBaseChange.closedQuotientOfBaseChange
       sq).derivedModulePushforwardSheafHomExactSupportAdjunction
@@ -146,8 +148,8 @@ along a flat cartesian diagonal square is a relative dualizing complex.** If `(K
 dualizing complex for `f` on `W`, the square `(Δ', e, w, Δ)` is cartesian with `w` flat, and
 `Le^*K` is `T'`-perfect, then `(Le^*K, ξ')` is a relative dualizing complex for `f'` on `W'`, for
 `ξ'` the transport of `ξ` through any identification `Lw^*Δ_*𝒪_Y ≅ Δ'_*𝒪_{X'}`. -/
-theorem isRelativeDualizingComplex_xiTransport_of_flat [Flat f] [LocallyOfFinitePresentation f]
-    [Flat f'] [LocallyOfFinitePresentation f'] [Flat w] (hw : w ≫ D.proj = D'.proj ≫ e)
+theorem isRelativeDualizingComplex_xiTransport_of_flat [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.Flat f'] [AlgebraicGeometry.LocallyOfFinitePresentation f'] [AlgebraicGeometry.Flat w] (hw : w ≫ D.proj = D'.proj ≫ e)
     {K : Std Y} {ξ : (D.diagonalObject : Std D.W) ⟶ (pull D.proj).obj K}
     (hK : letI := stdᴰ[RingedSpace.inverseImage T.toRingedSpace f.base]
       letI := stdOpens[RingedSpace.inverseImage T.toRingedSpace f.base]
@@ -197,7 +199,7 @@ theorem isRelativeDualizingComplex_xiTransport_of_flat [Flat f] [LocallyOfFinite
         D.xiTransport D' e w hw (D.flatDiagIso D' sq htor) K (D.diagonalGenerator K e₀) := by
     unfold xiTransport
     rw [hξ]
-    exact Iso.transport_iso_comp_chase _ _ _ _ _ _
+    exact CategoryTheory.Iso.transport_iso_comp_chase _ _ _ _ _ _
   constructor
   · exact hperf
   · rw [heq]
@@ -206,3 +208,4 @@ theorem isRelativeDualizingComplex_xiTransport_of_flat [Flat f] [LocallyOfFinite
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

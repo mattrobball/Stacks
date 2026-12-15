@@ -52,7 +52,8 @@ the first isomorphism is the composition isomorphism of derived pullbacks along 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces RingedSpaceModuleAdjunction
 
 universe u
@@ -60,10 +61,11 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 section Compatibility
 
-variable {X Y Z : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (hfg : f ≫ g = h)
+variable {X Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (hfg : f ≫ g = h)
 
 /-- The map `Rg_* M ⟶ Rh_* L` determined by a map `φ : Lf^* M ⟶ L`, where `h = f ≫ g`: the
 image under `Rg_*` of the adjoint `M ⟶ Rf_* L` of `φ`, followed by the composition isomorphism
@@ -125,7 +127,7 @@ abbrev levelTransition (n : ℕ) :
 changes lies over `X`. -/
 theorem levelTransition_comp_levelInclusion (n : ℕ) :
     S.levelTransition n ≫ S.levelInclusion (n + 1) = S.levelInclusion n := by
-  simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
     congrArg (fun t : schemeAt S.system S.X n ⟶ S.X.left => t.toLRSHom.toShHom)
       (S.transition_fst n)
 
@@ -166,3 +168,4 @@ theorem exists_derivedPullback_iso_of_isIso
 end DerivedExistenceSituation
 
 end AlgebraicGeometry.GrothendieckExistence
+end Stacks

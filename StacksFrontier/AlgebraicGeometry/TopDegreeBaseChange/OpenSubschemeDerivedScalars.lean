@@ -42,7 +42,7 @@ identification. Nothing is assumed of `f`, `V`, `U` or the module.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (exists_quasiIso_isKInjective)
 open Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
   (exactPostcomposeUnit isRightDerivedFunctor_exactPostcomposeUnit)
@@ -204,7 +204,7 @@ def derivedScalarsReconciliation :
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
       (ComplexShape.up ℤ))
     (Functor.isoWhiskerRight
-      (Functor.mapHomotopyCategoryNatIso
+      (CategoryTheory.Functor.mapHomotopyCategoryNatIso
         (Functor.isoWhiskerLeft (sectionsOverOpen X.toRingedSpace (U.ι ''ᵁ ⊤))
           (scalarsReconciliation f V e)) (ComplexShape.up ℤ))
       DerivedCategory.Qh)
@@ -218,7 +218,7 @@ theorem derivedScalarsReconciliation_hom_app_unit
     (scalarsUnitA f V e).app L ≫
         (derivedScalarsReconciliation f V e).hom.app (DerivedCategory.Qh.obj L) =
       DerivedCategory.Qh.map
-          ((Functor.mapHomotopyCategoryNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryNatIso
             (Functor.isoWhiskerLeft (sectionsOverOpen X.toRingedSpace (U.ι ''ᵁ ⊤))
               (scalarsReconciliation f V e)) (ComplexShape.up ℤ)).hom.app L) ≫
         (scalarsUnitB f V e).app L :=

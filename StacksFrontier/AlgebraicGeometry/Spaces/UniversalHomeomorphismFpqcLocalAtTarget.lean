@@ -88,19 +88,21 @@ and Stacks 041P.
 * [Stacks Project, Tag 0DFQ](https://stacks.math.columbia.edu/tag/0DFQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SeparationLocal
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -219,7 +221,7 @@ private theorem isLocalAtTarget_fpqc_universallyInjective :
     have hsurj : Q (pullback.diagonal (pullback.snd f.hom (gi i).hom)) :=
       (AlgebraicSpaces.hom_pullback_snd_iff B S hS Q.diagonal f (gi i)).mp
         ((universallyInjective_iff_isSurjective_diagonal B S hS
-          (pullback f (gi i)).property (pullback.snd f (gi i)).hom).mp (hlocal (gi i) (.mk i)))
+          (Limits.pullback f (gi i)).property (pullback.snd f (gi i)).hom).mp (hlocal (gi i) (.mk i)))
     -- The diagonal object of that base change is `Y i ×_Y (X ×_Y X)`.
     have hbc := IsPullback.of_hasPullback (gi i).hom q.hom
     let e := (isPullback_diagonalObjMap f.hom (gi i).hom).isoIsPullback _ _ hbc
@@ -289,3 +291,4 @@ instance universalHomeomorphism_isLocalAtTarget_fppf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

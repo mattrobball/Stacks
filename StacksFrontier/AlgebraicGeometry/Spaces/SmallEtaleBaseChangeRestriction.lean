@@ -117,17 +117,19 @@ of the first comparison.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe m u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure sheaf of rings over the small étale topology -/
 
@@ -219,7 +221,7 @@ theorem isContinuous_overPost_smallBaseChange (f : X ⟶ Y)
       ((SmallEtale.topology B S hS Y.obj).over V)
       ((SmallEtale.topology B S hS X.obj).over ((smallBaseChange B S hS f hf).obj V)) :=
   have := preservesPullbacks_smallBaseChange B S hS f hf
-  Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
+  CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
 
 /-! ### The structure map of small-chart base change -/
 
@@ -248,7 +250,7 @@ noncomputable def smallBaseChangeSharpCommRingCat (f : X ⟶ Y)
         (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)).obj
         (structureSheaf B S hS X.obj X.property) where
   hom := Functor.whiskerRight (NatTrans.op (smallBaseChangeProjection B S hS f hf))
-    ((BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ)
+    ((BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ)
 
 /-- The structure map `f♯ : 𝒪_Y ⟶ f_*𝒪_X` of small-chart base change as a morphism of sheaves
 of (not necessarily commutative) rings, the form in which sheaves of modules consume it. -/
@@ -333,3 +335,4 @@ theorem overFunctor_comp_smallBaseChangeModulePushforward (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteLocallyFreeOfRank
 public import StacksFrontier.AlgebraicGeometry.Different.FiniteSyntomicMorphisms.AlgebraAxioms
 public import Mathlib.CategoryTheory.ExtremalEpi
 
+namespace Stacks
 open AlgebraicGeometry.FiniteFreeAlgebra
 
 /-!
@@ -46,7 +47,7 @@ rather than as instances.
 
 universe u
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry
 
@@ -207,3 +208,5 @@ theorem universalFamily_isFinite_flat_locallyOfFinitePresentation (d : ℕ) [NeZ
 
 
 end AlgebraicGeometry
+end
+end Stacks

@@ -100,10 +100,11 @@ defining ideals of that row live, and on `(Sh(C), O)`, where `ℱ` is formed.
 * [Stacks Project, Tag 08VX](https://stacks.math.columbia.edu/tag/08VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v₁ u₁ w₁ v₂ u₂ w₂ v₃ u₃ w₃
 universe vS uS wS vS₁ uS₁ wS₁ vS₂ uS₂ wS₂ vS₃ uS₃ wS₃
@@ -270,3 +271,4 @@ end Situation
 end Deformation.ToposThickening
 
 end
+end Stacks

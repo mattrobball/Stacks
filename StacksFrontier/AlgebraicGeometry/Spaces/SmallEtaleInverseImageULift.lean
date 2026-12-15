@@ -37,22 +37,24 @@ naturally in the sheaf of sets `F` on `Y_étale` valued in `Type u`.
 
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Raising the universe preserves sheafification on the small étale site of an algebraic space:
 on that site the local isomorphisms of presheaves of sets are the locally bijective morphisms in
 both universes. -/
 instance SmallEtale.preservesSheafification_uliftFunctor (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     (SmallEtale.topology B S hS F).PreservesSheafification uliftFunctor.{u + 1, u} :=
-  GrothendieckTopology.preservesSheafification_uliftFunctor_of_wEqualsLocallyBijective.{u, u + 1}
+  CategoryTheory.GrothendieckTopology.preservesSheafification_uliftFunctor_of_wEqualsLocallyBijective.{u, u + 1}
     _
 
 /-- Raising the universe preserves sheafification on the spaces-étale site of an algebraic
@@ -140,7 +142,7 @@ noncomputable def smallToposMorphismInverseImageULiftIso :
     Functor.isoWhiskerLeft _ (comparisonRestrictionULiftIso X) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
-      (Functor.sheafPullbackULiftIso.{u, u + 1} (spacesEtaleChartBaseChange B S hS f)
+      (CategoryTheory.Functor.sheafPullbackULiftIso.{u, u + 1} (spacesEtaleChartBaseChange B S hS f)
         (SmallEtale.topology B S hS Y.obj) (SpacesEtale.topology B S hS X)) _ ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (smallToposMorphism_inverseImageChartIso f).symm
@@ -206,3 +208,4 @@ noncomputable def smallEtaleInverseImageRingULiftIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

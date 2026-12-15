@@ -92,12 +92,13 @@ by the associativity coherence of the inverse images of Stacks 03LU.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 -- The quotients of Stacks 082M are cokernels in the abelian structure; the separately
 -- constructed cokernels of `𝒪`-modules are equal to them only through an expensive unfolding.
@@ -135,17 +136,18 @@ theorem CategoryTheory.Iso.trans_isoWhiskerLeft_eq_trans_associator_trans_isoWhi
   simp
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The standing data of Stacks 0DP3.**  An open immersion `j : X ⟶ Y` of algebraic spaces
 which are separated and of finite presentation over an algebraic space `B`, together with a
 quasi-coherent `𝒪_Y`-module `G`. -/
-structure QuotOpenSubspaceSituation (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure QuotOpenSubspaceSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) where
   /-- The base algebraic space. -/
   base : AlgebraicSpaces B S hS
@@ -164,7 +166,7 @@ structure QuotOpenSubspaceSituation (B : BigFppfSite.{u}) (S : Scheme.{u})
   /-- The module on the ambient space. -/
   G : Modules.{u, u} B S hS Y.obj Y.property
   /-- It is quasi-coherent. -/
-  quasicoherent : G.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite G)
   /-- The morphism is an open immersion. -/
   openImmersion : IsOpenImmersion B S hS j.hom
   /-- The open subspace is separated over the base. -/
@@ -287,14 +289,14 @@ by its kernel. -/
 def restrictQuotient (T : SchemesOver D.base)
     (K : Subobject (D.targetSituation.baseChangeModule T)) :
     Subobject (D.sourceSituation.baseChangeModule T) :=
-  Functor.conjSubobject (D.restrictionComparison T) K
+  CategoryTheory.Functor.conjSubobject (D.restrictionComparison T) K
 
 /-- The quotient of `F_T` by the restriction of a quotient is the restriction of the quotient. -/
 def restrictQuotientCokernelIso (T : SchemesOver D.base)
     (K : Subobject (D.targetSituation.baseChangeModule T)) :
     D.sourceSituation.quotientModule T (D.restrictQuotient T K) ≅
       (modulePullback B S hS (D.baseChangeOfMap T)).obj (D.targetSituation.quotientModule T K) :=
-  Functor.conjSubobjectCokernelIso (D.restrictionComparison T) K
+  CategoryTheory.Functor.conjSubobjectCokernelIso (D.restrictionComparison T) K
 
 /-- The projection onto the quotient by the restriction of a quotient is the restriction of the
 projection, read through `restrictQuotientCokernelIso`. -/
@@ -302,8 +304,8 @@ theorem quotientProjection_comp_restrictQuotientCokernelIso_hom (T : SchemesOver
     (K : Subobject (D.targetSituation.baseChangeModule T)) :
     D.sourceSituation.quotientProjection T (D.restrictQuotient T K) ≫
         (D.restrictQuotientCokernelIso T K).hom =
-      Functor.conjQuotientProjection (D.restrictionComparison T) K :=
-  Functor.cokernel_π_comp_conjSubobjectCokernelIso_hom (D.restrictionComparison T) K
+      CategoryTheory.Functor.conjQuotientProjection (D.restrictionComparison T) K :=
+  CategoryTheory.Functor.cokernel_π_comp_conjSubobjectCokernelIso_hom (D.restrictionComparison T) K
 
 /-- **Stacks 0DP3, the direct image of a quotient**: the kernel of the morphism
 `G_T ⟶ j_{T,*}(F_T/K)` adjoint to `j_T^*G_T ≅ F_T ⟶ F_T/K`. -/
@@ -339,7 +341,7 @@ theorem restrictQuotient_extendQuotient (T : SchemesOver D.base)
     D.restrictQuotient T (D.extendQuotient T K) = K :=
   (conjSubobject_extendSubobject B S hS (D.baseChangeOfMap T)
     (D.isOpenImmersion_baseChangeOfMap (T := T)) (D.restrictionComparison T)
-    (D.sourceSituation.quotientProjection T K) hcl).trans (kernelSubobject_cokernel_π K)
+    (D.sourceSituation.quotientProjection T K) hcl).trans (CategoryTheory.Limits.kernelSubobject_cokernel_π K)
 
 /-- **The direct image of the restriction of a quotient is that quotient**, when the support of
 the quotient is closed and lies in `X_T`. -/
@@ -405,8 +407,8 @@ theorem isQuotModule_modulePushforward (T : SchemesOver D.base)
   have hcl := D.isClosed_image_support_of_mem T hK
   have hfp := isFinitePresentationOnSite_modulePushforward_of_isOpenImmersion B S hS _ hj _
     hK.1.2 hcl
-  have hqc : ((modulePushforward B S hS (D.baseChangeOfMap T)).obj
-      (D.sourceSituation.quotientModule T K)).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (D.baseChangeOfMap T)).obj
+      (D.sourceSituation.quotientModule T K))) :=
     @SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite _ _ _ _ _ hfp
   refine ⟨hqc, ?_, hfp, ?_⟩
   · refine isFlatOver_modulePushforward_of_isOpenImmersion B S hS _ hj
@@ -509,15 +511,15 @@ theorem restrictQuotient_quotientPullback {T' T : SchemesOver D.base} (h : T' �
     (L : Subobject (D.targetSituation.baseChangeModule T)) :
     D.restrictQuotient T' (D.targetSituation.quotientPullback h L) =
       D.sourceSituation.quotientPullback h (D.restrictQuotient T L) := by
-  have hL := Functor.conjSubobject_comp (D.targetSituation.baseChangeComparison h)
+  have hL := CategoryTheory.Functor.conjSubobject_comp (D.targetSituation.baseChangeComparison h)
     (D.restrictionComparison T') _ (Iso.refl _)
-    (Iso.trans_eq_trans_associator_trans_isoWhiskerLeft_refl_symm _ _) L
-  have hR := Functor.conjSubobject_comp (D.restrictionComparison T)
+    (CategoryTheory.Iso.trans_eq_trans_associator_trans_isoWhiskerLeft_refl_symm _ _) L
+  have hR := CategoryTheory.Functor.conjSubobject_comp (D.restrictionComparison T)
     (Functor.isoWhiskerLeft (modulePullback B S hS D.j) (D.sourceSituation.baseChangeComparison h))
     _ (D.relativeMapSquare h).symm
-    (Iso.trans_isoWhiskerLeft_eq_trans_associator_trans_isoWhiskerLeft_symm_symm _ _ _) L
+    (CategoryTheory.Iso.trans_isoWhiskerLeft_eq_trans_associator_trans_isoWhiskerLeft_symm_symm _ _ _) L
   unfold restrictQuotient QuotientSituation.quotientPullback
-  rw [← hL, ← Functor.conjSubobject_isoWhiskerLeft, ← hR]
+  rw [← hL, ← CategoryTheory.Functor.conjSubobject_isoWhiskerLeft, ← hR]
   congr 1
   exact (D.restrictionComparison_trans_baseChangeComparison h).trans (Iso.trans_assoc _ _ _).symm
 
@@ -856,7 +858,7 @@ separated and of finite presentation, an open immersion `j : X ⟶ Y` over `B`, 
 `𝒪_Y`-module `G`. -/
 def ofOpenImmersion (base X Y : AlgebraicSpaces B S hS) (j : X ⟶ Y)
     (structureX : X ⟶ base) (structureY : Y ⟶ base) (comp : j ≫ structureY = structureX)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (quasicoherent : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (quasicoherent : (SheafOfModules.IsQuasicoherentOnSite G))
     (openImmersion : IsOpenImmersion B S hS j.hom)
     (separatedX : IsSeparated B S hS structureX.hom)
     (separatedY : IsSeparated B S hS structureY.hom)
@@ -898,7 +900,7 @@ conjunct says it is a morphism over `B`. -/
 theorem isOpenImmersion_quotSitePresheafModelMap_ofOpenImmersion
     (base X Y : AlgebraicSpaces B S hS) (j : X ⟶ Y)
     (structureX : X ⟶ base) (structureY : Y ⟶ base) (comp : j ≫ structureY = structureX)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) (quasicoherent : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS Y.obj Y.property) (quasicoherent : (SheafOfModules.IsQuasicoherentOnSite G))
     (openImmersion : IsOpenImmersion B S hS j.hom)
     (separatedX : IsSeparated B S hS structureX.hom)
     (separatedY : IsSeparated B S hS structureY.hom)
@@ -919,3 +921,4 @@ end QuotOpenSubspaceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

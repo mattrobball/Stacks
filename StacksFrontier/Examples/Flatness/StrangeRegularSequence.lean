@@ -69,12 +69,12 @@ private def opXBasis : ExIx → ExIx
 | .q n j => .q (n + 1) j
 
 private def opYBasis : ExIx → Option ExIx
-| .p i j => if h : (j.val + 1) ≤ 0 then some (.p i ⟨j.val + 1, h⟩) else none
-| .q n j => some (.q n (j + 1))
+| .p i j => if h : (j.val + 1) ≤ 0 then _root_.Option.some (.p i ⟨j.val + 1, h⟩) else none
+| .q n j => _root_.Option.some (.q n (j + 1))
 
 private def opZBasis : ExIx → Option ExIx
 | .p _ _ => none
-| .q n j => if h : j ≤ 0 then some (.p (n + 1) ⟨j, h⟩) else none
+| .q n j => if h : j ≤ 0 then _root_.Option.some (.p (n + 1) ⟨j, h⟩) else none
 
 private def mapOpt (f : ExIx → Option ExIx) (i : ExIx) : Ex :=
   (f i).elim 0 (fun j => Finsupp.single j 1)

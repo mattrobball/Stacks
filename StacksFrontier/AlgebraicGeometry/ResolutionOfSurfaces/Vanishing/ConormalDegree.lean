@@ -122,20 +122,22 @@ before pulling it back along `RingedSpaceModuleAdjunction`'s
 * [Stacks Project, Tag 0B3M](https://stacks.math.columbia.edu/tag/0B3M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.VanishingSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (V : VanishingSituation.{u})
 
 /-- The ideal sheaf cutting out the `i`-th component of the special fibre, with its reduced
 induced structure, inside the source of the modification. -/
 abbrev componentIdeal (i : Fin V.numberOfComponents) : V.X.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (componentClosed V i)
 
 /-- The closed immersion of the `i`-th component of the special fibre into the source. -/
 abbrev componentι (i : Fin V.numberOfComponents) : componentScheme V i ⟶ V.X :=
@@ -144,7 +146,7 @@ abbrev componentι (i : Fin V.numberOfComponents) : componentScheme V i ⟶ V.X 
 /-- The inclusion of the special fibre is a closed immersion, the closed point of the base
 being a closed point. -/
 instance isClosedImmersion_fiberι_closedPoint :
-    IsClosedImmersion (V.f.fiberι V.closedPoint) :=
+    AlgebraicGeometry.IsClosedImmersion (V.f.fiberι V.closedPoint) :=
   Stacks.AlgebraicGeometry.Fibres.isClosedImmersion_fiberι V.f
     (IsLocalRing.isClosed_singleton_closedPoint V.A)
 
@@ -163,14 +165,14 @@ theorem coe_componentClosed (i : Fin V.numberOfComponents) :
 theorem supportSet_componentIdeal (i : Fin V.numberOfComponents) :
     (componentIdeal V i).supportSet = componentInSource V i := by
   change ((componentIdeal V i).support : Set V.X) = _
-  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal, coe_componentClosed]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, coe_componentClosed]
 
 /-- An ideal sheaf whose support contains a component is contained in that component's ideal
 sheaf. -/
 private theorem le_componentIdeal_of_subset_support (I : V.X.IdealSheafData)
     (i : Fin V.numberOfComponents) (hCi : componentInSource V i ⊆ (I.support : Set V.X)) :
     I ≤ componentIdeal V i := by
-  apply Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp
+  apply AlgebraicGeometry.Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp
   change (componentClosed V i : Set V.X) ⊆ _
   rwa [coe_componentClosed]
 
@@ -179,28 +181,28 @@ components. -/
 theorem ker_fiberι_le_componentIdeal (i : Fin V.numberOfComponents) :
     (V.f.fiberι V.closedPoint).ker ≤ componentIdeal V i := by
   apply le_componentIdeal_of_subset_support
-  rw [Scheme.Hom.support_ker]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker]
   exact Set.image_subset_iff.mpr fun x _ => subset_closure ⟨x, rfl⟩
 
 /-- The structure morphism of the `i`-th component of the special fibre over the residue field
 of the closed point of the base. -/
 def componentToSpecResidueField (i : Fin V.numberOfComponents) :
-    componentScheme V i ⟶ Spec (.of (V.base.residueField V.closedPoint)) :=
-  Scheme.IdealSheafData.inclusion (ker_fiberι_le_componentIdeal V i) ≫
+    componentScheme V i ⟶ AlgebraicGeometry.Spec (.of (V.base.residueField V.closedPoint)) :=
+  AlgebraicGeometry.Scheme.IdealSheafData.inclusion (ker_fiberι_le_componentIdeal V i) ≫
     (asIso (V.f.fiberι V.closedPoint).toImage).inv ≫
       V.f.fiberToSpecResidueField V.closedPoint
 
 /-- The special fibre is proper over the residue field of the closed point. -/
 instance isProper_fiberToSpecResidueField_closedPoint :
-    IsProper (V.f.fiberToSpecResidueField V.closedPoint) :=
+    AlgebraicGeometry.IsProper (V.f.fiberToSpecResidueField V.closedPoint) :=
   Stacks.AlgebraicGeometry.TopDegreeBaseChange.isProper_fiberToSpecResidueField V.f
     V.closedPoint
 
 /-- Each component of the special fibre is proper over the residue field of the closed
 point. -/
 instance isProper_componentToSpecResidueField (i : Fin V.numberOfComponents) :
-    IsProper (componentToSpecResidueField V i) :=
-  inferInstanceAs (IsProper (Scheme.IdealSheafData.inclusion (ker_fiberι_le_componentIdeal V i) ≫
+    AlgebraicGeometry.IsProper (componentToSpecResidueField V i) :=
+  inferInstanceAs (AlgebraicGeometry.IsProper (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (ker_fiberι_le_componentIdeal V i) ≫
     (asIso (V.f.fiberι V.closedPoint).toImage).inv ≫
       V.f.fiberToSpecResidueField V.closedPoint))
 
@@ -215,7 +217,7 @@ def componentSchemeHomeo (i : Fin V.numberOfComponents) :
     componentScheme V i ≃ₜ V.component i :=
   let I := componentIdeal V i
   let e₁ : I.subscheme ≃ₜ I.support :=
-    (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso I.subschemeIso)).trans I.gluedHomeo
+    (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso I.subschemeIso)).trans I.gluedHomeo
   let e₂ : I.support ≃ₜ componentInSource V i :=
     Homeomorph.setCongr (coe_support_componentIdeal V i)
   let e₃ : V.component i ≃ₜ componentInSource V i :=
@@ -230,10 +232,10 @@ instance irreducibleSpace_componentScheme (i : Fin V.numberOfComponents) :
 
 /-- The `i`-th component of the special fibre, as a scheme, is integral. -/
 instance isIntegral_componentScheme (i : Fin V.numberOfComponents) :
-    IsIntegral (componentScheme V i) :=
-  haveI : IsReduced (componentScheme V i) :=
+    AlgebraicGeometry.IsIntegral (componentScheme V i) :=
+  haveI : AlgebraicGeometry.IsReduced (componentScheme V i) :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (componentClosed V i)
-  isIntegral_of_irreducibleSpace_of_isReduced _
+  AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-- Under the standing observation following Situation 0AX8 that every component of the special
 fibre has dimension one, each component is a curve. -/
@@ -278,14 +280,14 @@ theorem le_componentIdeal_of_subset (I : V.X.IdealSheafData) (i : Fin V.numberOf
 containing it set theoretically. -/
 def componentToDivisor (I : V.X.IdealSheafData) (i : Fin V.numberOfComponents)
     (hCi : componentInSource V i ⊆ I.supportSet) : componentScheme V i ⟶ I.subscheme :=
-  Scheme.IdealSheafData.inclusion (le_componentIdeal_of_subset V I i hCi)
+  AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_componentIdeal_of_subset V I i hCi)
 
 /-- The closed immersion of a component into `Z`, followed by that of `Z` into `X`, is the
 closed immersion of the component into `X`. -/
 theorem componentToDivisor_comp_subschemeι (I : V.X.IdealSheafData)
     (i : Fin V.numberOfComponents) (hCi : componentInSource V i ⊆ I.supportSet) :
     componentToDivisor V I i hCi ≫ I.subschemeι = componentι V i :=
-  Scheme.IdealSheafData.inclusion_subschemeι _
+  AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι _
 
 /-- **The restriction to a component is the restricted conormal sheaf.** The pullback along
 `C_i ⟶ Z` of the conormal sheaf of `Z` in `X` is the pullback of `ℐ_Z` along `C_i ⟶ X`: the
@@ -406,3 +408,4 @@ theorem not_isTrivial_conormalSheaf [IsNormal V.X]
 end AlgebraicGeometry.VanishingSituation
 
 end
+end Stacks

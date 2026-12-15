@@ -66,16 +66,18 @@ of this file are private auxiliaries for
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance (priority := high) hasPullback_presheaf_affinePullbackSystem
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -87,15 +89,15 @@ private instance (priority := high) hasLimitsOfShape_discrete_presheaf_affinePul
   functorCategoryHasLimitsOfShape
 
 lemma exists_over_limit_of_affine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {J : Type u} [Category.{u} J] [IsConnected J]
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {J : Type u} [Category.{u} J] [CategoryTheory.IsConnected J]
     (A : J ⥤ BigFppfOver B S hS)
     (sc : Cone (A ⋙ BigFppfOver.toScheme B S hS))
     (hsc : IsLimit sc)
-    (hA : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (A.obj j)))
+    (hA : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (A.obj j)))
     (pc : Cone (A ⋙ yoneda)) (hpc : IsLimit pc) :
     ∃ lc : Cone (A ⋙ Over.post B.inclusion),
-      Nonempty (IsLimit lc) ∧ IsAffine lc.pt.left ∧
+      Nonempty (IsLimit lc) ∧ AlgebraicGeometry.IsAffine lc.pt.left ∧
       ∃ e : (restrictedPoints (Over.post B.inclusion)).obj lc.pt ≅ pc.pt,
         ∀ j, e.hom ≫ pc.π.app j =
           (restrictedPoints (Over.post B.inclusion)).map (lc.π.app j) ≫
@@ -106,9 +108,9 @@ lemma exists_over_limit_of_affine
   let : HasLimit (A ⋙ F) := hasLimit_of_created (A ⋙ F) (Over.forget S)
   let lc := limit.cone (A ⋙ F)
   have hlc := limit.isLimit (A ⋙ F)
-  have : ∀ j, IsAffine (((A ⋙ F) ⋙ Over.forget S).obj j) := hA
-  have ha : IsAffine lc.pt.left :=
-    Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hlc)
+  have : ∀ j, AlgebraicGeometry.IsAffine (((A ⋙ F) ⋙ Over.forget S).obj j) := hA
+  have ha : AlgebraicGeometry.IsAffine lc.pt.left :=
+    AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (Over.forget S) hlc)
   let eA : (A ⋙ F) ⋙ R ≅ A ⋙ yoneda := NatIso.ofComponents
     (fun j => restrictedPointsIso F (A.obj j))
     (fun f => restrictedPointsIso_naturality F (A.map f))
@@ -127,14 +129,14 @@ private lemma map_homOfLE_op_comp {I : Type u} [Preorder I] {C : Type*} [Categor
   congr 1
 
 private lemma exists_affine_pullback_stage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ i : I) (h : i₀ ≤ i)
     (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     ∃ (W : BigAffineFppf B S hS)
       (p : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W) ⟶
@@ -145,7 +147,7 @@ private lemma exists_affine_pullback_stage
   exact hAffine h U₀' p₀
 
 private structure AffinePullbackStage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -156,7 +158,7 @@ private structure AffinePullbackStage
   isPullback : IsPullback p (yoneda.map q) (D.map (homOfLE h).op) p₀
 
 private noncomputable def affinePullbackStageIso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -164,11 +166,11 @@ private noncomputable def affinePullbackStageIso
     {i : I} (h : i₀ ≤ i)
     (P : AffinePullbackStage B S hS D i₀ U₀ p₀ i h) :
     yoneda.obj ((BigAffineFppf.inclusion B S hS).obj P.W) ≅
-      pullback (D.map (homOfLE h).op) p₀ :=
+      Limits.pullback (D.map (homOfLE h).op) p₀ :=
   P.isPullback.isoPullback
 
 private lemma affinePullbackStageIso_hom_fst
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -180,7 +182,7 @@ private lemma affinePullbackStageIso_hom_fst
   P.isPullback.isoPullback_hom_fst
 
 private lemma affinePullbackStageIso_hom_snd
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -192,14 +194,14 @@ private lemma affinePullbackStageIso_hom_snd
   P.isPullback.isoPullback_hom_snd
 
 private noncomputable def chooseAffinePullbackStage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ i : I) (h : i₀ ≤ i)
     (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     AffinePullbackStage B S hS D i₀ U₀ p₀ i h := by
   apply Classical.choice
@@ -208,7 +210,7 @@ private noncomputable def chooseAffinePullbackStage
   exact ⟨⟨W, p, q, hp⟩⟩
 
 private lemma affinePullbackStage_transition
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -250,19 +252,19 @@ private lemma affinePullbackTail_isDirected
 attribute [local instance] affinePullbackTail_nonempty affinePullbackTail_isDirected
 
 private noncomputable def affinePullbackStage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) (i : AffinePullbackTail I i₀) :
     AffinePullbackStage B S hS D i₀ U₀ p₀ i.val i.property :=
   chooseAffinePullbackStage B S hS D hAffine i₀ i.val i.property U₀ hU₀ p₀
 
 private noncomputable def affinePullbackStageMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -277,7 +279,7 @@ private noncomputable def affinePullbackStageMap
     j.property i.property hij Pi Pj)
 
 private lemma affinePullbackStageMap_fst
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -291,7 +293,7 @@ private lemma affinePullbackStageMap_fst
     j.property i.property (leOfHom g.unop) Pi Pj)).1
 
 private lemma affinePullbackStageMap_snd
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -305,7 +307,7 @@ private lemma affinePullbackStageMap_snd
     j.property i.property (leOfHom g.unop) Pi Pj)).2
 
 private lemma affinePullbackStageMap_compatibility
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -319,7 +321,7 @@ private lemma affinePullbackStageMap_compatibility
     pullback.condition
 
 private lemma affinePullbackStageIso_naturality
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -384,7 +386,7 @@ private noncomputable def affinePullbackTailOverEquivalence
     apply CommaMorphism.ext <;> apply Subsingleton.elim
 
 private noncomputable def affinePullbackCanonicalDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -394,7 +396,7 @@ private noncomputable def affinePullbackCanonicalDiagram
     (Over.post (X := op i₀) D) ⋙ Over.pullback p₀ ⋙ Over.forget (yoneda.obj U₀)
 
 private noncomputable def affinePullbackCanonicalLimitCone
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -405,7 +407,7 @@ private noncomputable def affinePullbackCanonicalLimitCone
       ((Over.pullback p₀).mapCone ((limit.cone D).overPost (op i₀))))
 
 private noncomputable def affinePullbackCanonicalLimitCone_isLimit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
@@ -415,13 +417,13 @@ private noncomputable def affinePullbackCanonicalLimitCone_isLimit
     (affinePullbackTailOverEquivalence i₀)
 
 private noncomputable def affinePullbackSiteDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     (AffinePullbackTail I i₀)ᵒᵖ ⥤ BigFppfOver B S hS where
   obj i := (BigAffineFppf.inclusion B S hS).obj
@@ -467,25 +469,25 @@ private noncomputable def affinePullbackSiteDiagram
     exact hcomp
 
 private noncomputable def affinePullbackChosenPresheafDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     (AffinePullbackTail I i₀)ᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
   affinePullbackSiteDiagram B S hS D hAffine i₀ U₀ hU₀ p₀ ⋙ yoneda
 
 private noncomputable def affinePullbackChosenPresheafDiagramIsoCanonical
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     affinePullbackChosenPresheafDiagram B S hS D hAffine i₀ U₀ hU₀ p₀ ≅
       affinePullbackCanonicalDiagram B S hS D i₀ U₀ p₀ := by
@@ -498,43 +500,43 @@ private noncomputable def affinePullbackChosenPresheafDiagramIsoCanonical
       (affinePullbackStage B S hS D hAffine i₀ U₀ hU₀ p₀ i.unop)
 
 private noncomputable def affinePullbackSchemeDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
-    (AffinePullbackTail I i₀)ᵒᵖ ⥤ Scheme :=
+    (AffinePullbackTail I i₀)ᵒᵖ ⥤ AlgebraicGeometry.Scheme :=
   affinePullbackSiteDiagram B S hS D hAffine i₀ U₀ hU₀ p₀ ⋙
     BigFppfOver.toScheme B S hS
 
 private lemma affinePullbackSchemeDiagram_obj_isAffine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀))
     (i : (AffinePullbackTail I i₀)ᵒᵖ) :
-    IsAffine ((affinePullbackSchemeDiagram B S hS D hAffine i₀ U₀ hU₀ p₀).obj i) := by
-  change IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((affinePullbackSchemeDiagram B S hS D hAffine i₀ U₀ hU₀ p₀).obj i) := by
+  change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj
       (affinePullbackStage B S hS D hAffine i₀ U₀ hU₀ p₀ i.unop).W))
   exact BigAffineFppf.isAffine_toScheme_obj B S hS
     (affinePullbackStage B S hS D hAffine i₀ U₀ hU₀ p₀ i.unop).W
 
 private noncomputable def affinePullbackAffineDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     (AffinePullbackTail I i₀)ᵒᵖ ⥤ AlgebraicGeometry.AffineScheme where
   obj i := AlgebraicGeometry.AffineScheme.mk
@@ -555,26 +557,26 @@ private noncomputable def affinePullbackAffineDiagram
     exact (affinePullbackSchemeDiagram B S hS D hAffine i₀ U₀ hU₀ p₀).map_comp f g
 
 private noncomputable def affinePullbackSchemeLimitCone
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     Cone (affinePullbackSchemeDiagram B S hS D hAffine i₀ U₀ hU₀ p₀) :=
   (AlgebraicGeometry.AffineScheme.forgetToScheme).mapCone
     (limit.cone (affinePullbackAffineDiagram B S hS D hAffine i₀ U₀ hU₀ p₀))
 
 private noncomputable def affinePullbackSchemeLimitCone_isLimit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} [Preorder I]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hAffine : ∀ ⦃i j : I⦄ (h : i ≤ j),
       Space.IsAffineHom B S hS (D.map (homOfLE h).op))
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀)) :
     IsLimit (affinePullbackSchemeLimitCone B S hS D hAffine i₀ U₀ hU₀ p₀) := by
   let A := affinePullbackAffineDiagram B S hS D hAffine i₀ U₀ hU₀ p₀
@@ -585,9 +587,9 @@ private noncomputable def affinePullbackSchemeLimitCone_isLimit
   exact hlim
 
 private lemma eventually_isClosedImmersion_of_affine_atlas
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hD : ∀ i, IsAlgebraicSpace B S hS (D.obj (op i)))
@@ -597,11 +599,11 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
     (hY : IsAlgebraicSpace B S hS Y) (f : Y ⟶ limit D)
     (hClosed : Space.IsClosedImmersion B S hS f)
     (i₀ : I) (U₀ : BigFppfOver B S hS)
-    (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
     (p₀ : yoneda.obj U₀ ⟶ D.obj (op i₀))
-    (hpS : (MorphismProperty.inverseImage (@Surjective.{u})
+    (hpS : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p₀)
-    (hpE : (MorphismProperty.inverseImage (@Etale.{u})
+    (hpE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p₀)
     (hFinite : Space.IsLocallyOfFiniteType B S hS (f ≫ limit.π D (op i₀))) :
     ∀ᶠ i in atTop, Space.IsClosedImmersion B S hS (f ≫ limit.π D (op i)) := by
@@ -609,28 +611,28 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
   let F := Over.post (X := B.obj hS) B.inclusion
   let T := BigFppfOver.toScheme B S hS
   let R := restrictedPoints F
-  let E := (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf
+  let E := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf
   let C := (MorphismProperty.inverseImage
     (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) T).presheaf
   let J := AffinePullbackTail I i₀
-  let : IsConnected Jᵒᵖ := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected Jᵒᵖ := IsCofiltered.isConnected _
   let A := affinePullbackSiteDiagram B S hS D hAffine i₀ U₀ hU₀ p₀
   let P := affinePullbackStage B S hS D hAffine i₀ U₀ hU₀ p₀
   let eA := affinePullbackChosenPresheafDiagramIsoCanonical
     B S hS D hAffine i₀ U₀ hU₀ p₀
   let cc := affinePullbackCanonicalLimitCone B S hS D i₀ U₀ p₀
   let pc : Cone (A ⋙ yoneda) :=
-    { pt := pullback (limit.π D (op i₀)) p₀
+    { pt := Limits.pullback (limit.π D (op i₀)) p₀
       π := ((Cone.postcompose eA.inv).obj cc).π }
   have hpc : IsLimit pc := (IsLimit.postcomposeHomEquiv eA.symm cc).symm
     (affinePullbackCanonicalLimitCone_isLimit B S hS D i₀ U₀ p₀)
-  have hAs (j) : IsAffine (T.obj (A.obj j)) :=
+  have hAs (j) : AlgebraicGeometry.IsAffine (T.obj (A.obj j)) :=
     affinePullbackSchemeDiagram_obj_isAffine B S hS D hAffine i₀ U₀ hU₀ p₀ j
   obtain ⟨lc, ⟨hlc⟩, hla, e, he⟩ := exists_over_limit_of_affine B S hS A
     (affinePullbackSchemeLimitCone B S hS D hAffine i₀ U₀ hU₀ p₀)
     (affinePullbackSchemeLimitCone_isLimit B S hS D hAffine i₀ U₀ hU₀ p₀)
     hAs pc hpc
-  have : IsAffine lc.pt.left := hla
+  have : AlgebraicGeometry.IsAffine lc.pt.left := hla
   let shA : Jᵒᵖ ⥤ Sheaf (BigFppfOver.topology B S hS) (Type u) := {
     obj j := ⟨yoneda.obj (A.obj j),
       (isAlgebraicSpace_yoneda B S hS (A.obj j)).isSheaf⟩
@@ -642,16 +644,16 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
   have hps : Presheaf.IsSheaf _ pc.pt := Sheaf.isSheaf_of_isLimit shA pc hpc
   have hls : Presheaf.IsSheaf _ (R.obj lc.pt) :=
     (Presheaf.isSheaf_of_iso_iff e).mpr hps
-  let G := pullback (f ≫ limit.π D (op i₀)) p₀
+  let G := Limits.pullback (f ≫ limit.π D (op i₀)) p₀
   let a : G ⟶ Y := pullback.fst _ _
   let b : G ⟶ yoneda.obj U₀ := pullback.snd _ _
-  have hG := _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS
+  have hG := isAlgebraicSpace_pullback B S hS
     (f ≫ limit.π D (op i₀)) p₀ hY
     (isAlgebraicSpace_yoneda B S hS U₀) (hD i₀)
   have hcond : (a ≫ f) ≫ limit.π D (op i₀) = b ≫ p₀ := by
     simpa only [Category.assoc, a, b] using
       pullback.condition (f := f ≫ limit.π D (op i₀)) (g := p₀)
-  let d : G ⟶ pullback (limit.π D (op i₀)) p₀ := pullback.lift (a ≫ f) b hcond
+  let d : G ⟶ Limits.pullback (limit.π D (op i₀)) p₀ := pullback.lift (a ≫ f) b hcond
   have hdfst : d ≫ pullback.fst (limit.π D (op i₀)) p₀ = a ≫ f := pullback.lift_fst _ _ _
   have hdsnd : d ≫ pullback.snd (limit.π D (op i₀)) p₀ = b := pullback.lift_snd _ _ _
   have hd : IsPullback d a (pullback.fst (limit.π D (op i₀)) p₀) f := by
@@ -669,7 +671,7 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
       (_root_.AlgebraicGeometry.IsClosedImmersion (q ≫ m)))
     lc.pt hG hls (d ≫ e.inv) hde
   have hvci : _root_.AlgebraicGeometry.IsClosedImmersion v.left := hv
-  have : IsAffine (T.obj V) :=
+  have : AlgebraicGeometry.IsAffine (T.obj V) :=
     (_root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine v.left).1
   let k (j : Jᵒᵖ) : V ⟶ A.obj j := F.preimage (v ≫ lc.π.app j)
   have hk (j : Jᵒᵖ) : yoneda.map (k j) = eV.hom ≫ d ≫ pc.π.app j := by
@@ -719,7 +721,7 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
   have hPE (j : Jᵒᵖ) : E (P j.unop).p :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (P j.unop).isPullback.flip hpE
-  have hft : LocallyOfFiniteType (T.map (k (op j₀))) :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType (T.map (k (op j₀))) :=
     hFinite V (A.obj (op j₀)) (eV.hom ≫ a) (P j₀).p (k (op j₀))
       hVE (hPE (op j₀)) (by simpa only [Category.assoc] using hkP (op j₀))
   let sc := (Over.forget S).mapCone lc
@@ -738,21 +740,21 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
     congrArg (fun z => z.left) (F.map_preimage (v ≫ lc.π.app j))
   let vl : T.obj V ⟶ sc.pt := v.left
   let s₀ : sc.pt ⟶ T.obj (A.obj (op j₀)) := sc.π.app (op j₀)
-  have hlft : LocallyOfFiniteType (vl ≫ s₀) := by
-    have h : LocallyOfFiniteType (T.map (k (op j₀))) := hft
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType (vl ≫ s₀) := by
+    have h : AlgebraicGeometry.LocallyOfFiniteType (T.map (k (op j₀))) := hft
     rw [hks (op j₀)] at h
     exact h
   have := hlft
   have hvcl : _root_.AlgebraicGeometry.IsClosedImmersion vl := hvci
-  let (j : Jᵒᵖ) : IsAffine ((A ⋙ T).obj j) := hAs j
+  let (j : Jᵒᵖ) : AlgebraicGeometry.IsAffine ((A ⋙ T).obj j) := hAs j
   have (j : J) : CompactSpace ((A ⋙ T).obj (op j)) := by
-    rw [compactSpace_iff_quasiCompact]
+    rw [AlgebraicGeometry.compactSpace_iff_quasiCompact]
     infer_instance
   have {j l : J} (h : j ≤ l) :
       _root_.AlgebraicGeometry.IsAffineHom ((A ⋙ T).map (homOfLE h).op) :=
-    isAffineHom_of_isAffine _
+    AlgebraicGeometry.isAffineHom_of_isAffine _
   have hEventually :=
-    _root_.AlgebraicGeometry.EventualLimit.eventually_isClosedImmersion_comp_π_app
+    EventualLimit.eventually_isClosedImmersion_comp_π_app
       (A ⋙ T) τ sc hsc s₀ vl hτ
   obtain ⟨j, hj⟩ := eventually_atTop.1 hEventually
   refine eventually_atTop.2 ⟨j.val, fun i hi => ?_⟩
@@ -782,7 +784,7 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
     simpa only [Category.assoc, limit.w] using hOuter
   have hSquare := hOuter'.of_right (hkP (op l)) (P l).isPullback.flip
   have hpS' := (MorphismProperty.relative_isStableUnderBaseChange
-      (MorphismProperty.inverseImage (@Surjective.{u}) T)).of_isPullback
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) T)).of_isPullback
         (P l).isPullback.flip hpS
   apply ((presheaf_tfae B S hS _
     _root_.AlgebraicGeometry.IsClosedImmersion.isZariskiLocalAtTarget hdesc hY (hD i)
@@ -796,3 +798,4 @@ private lemma eventually_isClosedImmersion_of_affine_atlas
     (yoneda.map (k (op l))) hKC
 
 end AlgebraicGeometry.Space
+end Stacks

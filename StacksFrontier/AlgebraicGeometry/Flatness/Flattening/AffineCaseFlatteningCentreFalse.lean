@@ -69,9 +69,10 @@ prime in the zero locus other than `m`.
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -191,7 +192,7 @@ theorem eq_top_of_isCompact_of_compl_singleton_le {A : CommRingCat.{u}}
 
 namespace AffineCase0815
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- The coefficient field. -/
 abbrev K : Type u := ULift.{u} ℚ
@@ -248,9 +249,9 @@ theorem eq_top_of_fg_of_zeroLocus_subset (J : Ideal P.{u}) (hJ : J.FG)
   have hmem : (⟨RingHom.ker φ, hker⟩ : PrimeSpectrum P.{u}) ∈
       PrimeSpectrum.zeroLocus (J : Set P.{u}) := hJker
   have hkeraug : RingHom.ker φ = augIdeal.{u} := congrArg PrimeSpectrum.asIdeal (h hmem)
-  have h1 : (X N : P.{u}) ∈ augIdeal.{u} := by simp [augIdeal, RingHom.mem_ker]
-  have hXN : φ (X N) = Polynomial.X := by simp [hφ]
-  have h2 : (X N : P.{u}) ∉ RingHom.ker φ := by
+  have h1 : (MvPolynomial.X N : P.{u}) ∈ augIdeal.{u} := by simp [augIdeal, RingHom.mem_ker]
+  have hXN : φ (MvPolynomial.X N) = Polynomial.X := by simp [hφ]
+  have h2 : (MvPolynomial.X N : P.{u}) ∉ RingHom.ker φ := by
     rw [RingHom.mem_ker, hXN]
     exact Polynomial.X_ne_zero
   exact h2 (hkeraug ▸ h1)
@@ -261,15 +262,15 @@ theorem not_flat_quotient : ¬ Module.Flat P.{u} (P.{u} ⧸ augIdeal.{u}) := by
   intro hflat
   have : Nontrivial (P.{u} ⧸ augIdeal.{u}) :=
     Ideal.Quotient.nontrivial_iff.mpr (augIdeal_isMaximal.{u}).ne_top
-  have hmem : (X 0 : P.{u}) ∈ augIdeal.{u} := by simp [augIdeal, RingHom.mem_ker]
-  have hX0 : (X 0 : P.{u}) ∈ nonZeroDivisors P.{u} :=
+  have hmem : (MvPolynomial.X 0 : P.{u}) ∈ augIdeal.{u} := by simp [augIdeal, RingHom.mem_ker]
+  have hX0 : (MvPolynomial.X 0 : P.{u}) ∈ nonZeroDivisors P.{u} :=
     mem_nonZeroDivisors_of_ne_zero (X_ne_zero 0)
-  have hreg : IsSMulRegular (P.{u} ⧸ augIdeal.{u}) (X 0 : P.{u}) :=
+  have hreg : IsSMulRegular (P.{u} ⧸ augIdeal.{u}) (MvPolynomial.X 0 : P.{u}) :=
     Module.Flat.isSMulRegular_of_nonZeroDivisors hX0
   have hsmul : ∀ r y : P.{u}, r • (Ideal.Quotient.mk augIdeal.{u} y) =
       Ideal.Quotient.mk augIdeal.{u} (r * y) := fun _ _ ↦ rfl
   have hone : (1 : P.{u} ⧸ augIdeal.{u}) = Ideal.Quotient.mk augIdeal.{u} 1 := rfl
-  have h1 : (X 0 : P.{u}) • (1 : P.{u} ⧸ augIdeal.{u}) = 0 := by
+  have h1 : (MvPolynomial.X 0 : P.{u}) • (1 : P.{u} ⧸ augIdeal.{u}) = 0 := by
     rw [hone, hsmul, mul_one, Ideal.Quotient.eq_zero_iff_mem]
     exact hmem
   exact one_ne_zero (hreg (h1.trans (smul_zero _).symm))
@@ -301,18 +302,18 @@ def punctured : (Spec baseRing.{u}).Opens :=
 
 /-- The structure sheaf of the augmentation point, pushed forward to `Spec P`. -/
 def modu : (Spec baseRing.{u}).Modules :=
-  (Scheme.Modules.pushforward clo.{u}).obj (Spec quotRing.{u}).unitModule
+  (Scheme.Modules.pushforward clo.{u}).obj (AlgebraicGeometry.Scheme.unitModule (Spec quotRing.{u}))
 
 /-- `modu` is quasi-coherent. -/
 instance modu_isQuasicoherent : modu.{u}.IsQuasicoherent :=
   inferInstanceAs
-    (((Scheme.Modules.pushforward clo.{u}).obj (Spec quotRing.{u}).unitModule)).IsQuasicoherent
+    (((Scheme.Modules.pushforward clo.{u}).obj (AlgebraicGeometry.Scheme.unitModule (Spec quotRing.{u})))).IsQuasicoherent
 
 /-- `modu` is of finite type. -/
 instance modu_isFiniteType : modu.{u}.IsFiniteType :=
-  have : (Spec quotRing.{u}).unitModule.IsFiniteType :=
+  have : (AlgebraicGeometry.Scheme.unitModule (Spec quotRing.{u})).IsFiniteType :=
     inferInstanceAs (SheafOfModules.unit (Spec quotRing.{u}).ringCatSheaf).IsFiniteType
-  isFiniteType_pushforward_of_isFinite' clo.{u} (Spec quotRing.{u}).unitModule
+  isFiniteType_pushforward_of_isFinite' clo.{u} (AlgebraicGeometry.Scheme.unitModule (Spec quotRing.{u}))
 
 /-- The closed immersion hits only the augmentation point. -/
 theorem clo_base_eq (z : Spec quotRing.{u}) : clo.{u}.base z = augPt.{u} := by
@@ -336,7 +337,7 @@ theorem isEmpty_clo_preimage (V : (Spec baseRing.{u}).Opens) (hV : V ≤ punctur
 theorem isZero_modu_restrict (V : (Spec baseRing.{u}).Opens) (hV : V ≤ punctured.{u}) :
     IsZero (modu.{u}.restrict V.ι) := by
   have := isEmpty_clo_preimage V hV
-  have hz : IsZero ((Spec quotRing.{u}).unitModule.restrict (clo.{u} ⁻¹ᵁ V).ι) :=
+  have hz : IsZero ((AlgebraicGeometry.Scheme.unitModule (Spec quotRing.{u})).restrict (clo.{u} ⁻¹ᵁ V).ι) :=
     isZero_of_forall_isZero_stalk _ fun x ↦
       ((isEmpty_clo_preimage V hV).false x).elim
   have : (Scheme.Modules.pushforward (clo.{u} ∣_ V)).Additive := ⟨rfl⟩
@@ -360,8 +361,8 @@ theorem not_isFlatOver_modu :
         (Spec baseRing.{u})).toLRSHom.toShHom modu.{u} := by
   intro hflat
   have h1 : IsFlatOver (clo.{u} ≫ (𝟙 (Spec baseRing.{u}) : Scheme.Hom (Spec baseRing.{u})
-      (Spec baseRing.{u}))).toLRSHom.toShHom (Spec quotRing.{u}).unitModule :=
-    (isFlatOver_pushforward_iff clo.{u} (𝟙 _) (Spec quotRing.{u}).unitModule).mpr hflat
+      (Spec baseRing.{u}))).toLRSHom.toShHom (AlgebraicGeometry.Scheme.unitModule (Spec quotRing.{u})) :=
+    (isFlatOver_pushforward_iff clo.{u} (𝟙 _) (AlgebraicGeometry.Scheme.unitModule (Spec quotRing.{u}))).mpr hflat
   rw [Category.comp_id] at h1
   have h2 : Flat clo.{u} :=
     Flat.of_stalkMap clo.{u} fun z ↦ (isFlatOverAt_unit_iff_isFlatAt clo.{u} z).mp (h1 z)
@@ -427,3 +428,4 @@ theorem AffineCase0815.not_isCompact_punctured :
 end AlgebraicGeometry
 
 end
+end Stacks

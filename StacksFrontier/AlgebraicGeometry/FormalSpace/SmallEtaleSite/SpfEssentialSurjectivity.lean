@@ -88,9 +88,10 @@ morphisms agree because both squares project to the same two legs
 * [Stacks Project, Tag 0DEE](https://stacks.math.columbia.edu/tag/0DEE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -159,7 +160,7 @@ theorem hom_isoFormalSpectrumOfStageNatIso_comp
     (hc : c.toRingHom = TopologicalRing.CompletionOver.canonicalMap f)
     (α : stageBaseChangeDiagram D v ≅ kerProjectionDiagram f ⋙ formalSpectrumDiagram E)
     (hα : ∀ J : WeakIdeals R, α.hom.app J ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (c.stageMap (OrderDual.ofDual J)
             (kerProjectionIdeal f (OrderDual.ofDual J))
             (le_comap_kerProjectionIdeal f c hc (OrderDual.ofDual J)))) =
@@ -444,7 +445,7 @@ theorem stageBaseChangeDiagram_map_comp_fst {J K : WeakIdeals R} (g : J ⟶ K) :
     (stageBaseChangeDiagram D Y.obj.hom).map g ≫
         pullback.fst (formalSpectrumInclusion D K) Y.obj.hom =
       pullback.fst (formalSpectrumInclusion D J) Y.obj.hom ≫ (formalSpectrumDiagram D).map g :=
-  baseChangeDiagram_map_fst _ _ g
+  Stacks.CategoryTheory.Limits.baseChangeDiagram_map_fst _ _ g
 
 omit [IsTopologicalRing R] [IsLinearTopology R R] in
 /-- The transition maps of the stage base-change diagram commute with the second projections
@@ -453,13 +454,13 @@ theorem stageBaseChangeDiagram_map_comp_snd {J K : WeakIdeals R} (g : J ⟶ K) :
     (stageBaseChangeDiagram D Y.obj.hom).map g ≫
         pullback.snd (formalSpectrumInclusion D K) Y.obj.hom =
       pullback.snd (formalSpectrumInclusion D J) Y.obj.hom :=
-  baseChangeDiagram_map_snd _ _ g
+  Stacks.CategoryTheory.Limits.baseChangeDiagram_map_snd _ _ g
 
 /-- The chosen model of the stage base change at `J` represents that base change: both are
 fibre products of the chart with the stage inclusion. -/
 def stageBaseChangeIso (J : WeakIdeals R) :
     (stageBaseChangeDiagram D Y.obj.hom).obj J ≅
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (obj D hX Y J) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (obj D hX Y J) :=
   (isPullback D hX Y J).flip.isoPullback.symm
 
 omit [IsTopologicalRing R] [IsLinearTopology R R] in
@@ -467,7 +468,7 @@ omit [IsTopologicalRing R] [IsLinearTopology R R] in
 projection. -/
 theorem stageBaseChangeIso_hom_comp_proj (J : WeakIdeals R) :
     (stageBaseChangeIso D hX Y J).hom ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y J) =
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (proj D hX Y J) =
       pullback.fst (formalSpectrumInclusion D J) Y.obj.hom :=
   (isPullback D hX Y J).flip.isoPullback_inv_fst
 
@@ -484,12 +485,12 @@ diagrams. -/
 theorem stageBaseChangeIso_naturality {J K : WeakIdeals R} (g : J ⟶ K) :
     (stageBaseChangeDiagram D Y.obj.hom).map g ≫ (stageBaseChangeIso D hX Y K).hom =
       (stageBaseChangeIso D hX Y J).hom ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g) := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (trans D hX Y g) := by
   refine (isPullback D hX Y K).flip.hom_ext ?_ ?_
   · rw [Category.assoc, stageBaseChangeIso_hom_comp_proj,
       stageBaseChangeDiagram_map_comp_fst, Category.assoc,
-      ← (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, trans_proj,
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp,
+      ← (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp, trans_proj,
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_comp,
       ← Category.assoc, stageBaseChangeIso_hom_comp_proj]
     rfl
   · rw [Category.assoc, stageBaseChangeIso_hom_comp_fst,
@@ -500,7 +501,7 @@ theorem stageBaseChangeIso_naturality {J K : WeakIdeals R} (g : J ⟶ K) :
 models.** -/
 def stageBaseChangeNatIso :
     stageBaseChangeDiagram D Y.obj.hom ≅
-      diagram D hX Y ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
+      diagram D hX Y ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
   NatIso.ofComponents (stageBaseChangeIso D hX Y) (stageBaseChangeIso_naturality D hX Y)
 
 /-! ### The isomorphism of diagrams the colimit assembly consumes -/
@@ -525,7 +526,7 @@ def assemblyNatIso
       kerProjectionDiagram (algebraMap R A) ⋙ formalSpectrumDiagram E :=
   stageBaseChangeNatIso D hX Y ≪≫
     Functor.isoWhiskerRight (stageNatIso D hX Y θ c hc hθ1 hθ2)
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
 /-- The isomorphism of diagrams commutes with the projections to the quotient stages of
 `Spf R`, which is the hypothesis of
@@ -545,7 +546,7 @@ theorem assemblyNatIso_hom_app_comp
           (Ideal.Quotient.factor (Ideal.map_mono ((weakIdealsBasis R).antitone h))))
     (J : WeakIdeals R) :
     (assemblyNatIso D hX Y θ c hc hθ1 hθ2).hom.app J ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (c.stageMap (OrderDual.ofDual J)
             (kerProjectionIdeal (algebraMap R A) (OrderDual.ofDual J))
             (le_comap_kerProjectionIdeal (algebraMap R A) c hc (OrderDual.ofDual J)))) =
@@ -611,3 +612,4 @@ end Main
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

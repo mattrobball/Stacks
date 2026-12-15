@@ -38,25 +38,27 @@ this change: `γ(S.mapTarget k) = γ(S) ≫ k[1]`. Consequently the class of a s
 * [Stacks Project, Tag 07YY](https://stacks.math.columbia.edu/tag/07YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u v' u' w'
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- **The map on `H^{-1}` is natural in the target.** -/
 public theorem negOneHomologyMap_comp_single_map (M : CochainComplex C ℤ) {G G' : C} (k : G ⟶ G')
-    (e : Q.obj M ⟶ ((singleFunctor C 0).obj G)⟦(1 : ℤ)⟧) :
-    negOneHomologyMap M G' (e ≫ ((singleFunctor C 0).map k)⟦(1 : ℤ)⟧') =
+    (e : DerivedCategory.Q.obj M ⟶ ((DerivedCategory.singleFunctor C 0).obj G)⟦(1 : ℤ)⟧) :
+    negOneHomologyMap M G' (e ≫ ((DerivedCategory.singleFunctor C 0).map k)⟦(1 : ℤ)⟧') =
       negOneHomologyMap M G e ≫ k := by
-  have h2 : ((homologyFunctor C 0).shift (0 : ℤ)).map ((singleFunctor C 0).map k) ≫
-      ((singleFunctorCompHomologyFunctorIso C 0).app G').hom =
-        ((singleFunctorCompHomologyFunctorIso C 0).app G).hom ≫ k :=
-    (singleFunctorCompHomologyFunctorIso C 0).hom.naturality k
+  have h2 : ((DerivedCategory.homologyFunctor C 0).shift (0 : ℤ)).map ((DerivedCategory.singleFunctor C 0).map k) ≫
+      ((DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app G').hom =
+        ((DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app G).hom ≫ k :=
+    (DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).hom.naturality k
   simp only [negOneHomologyMap, Functor.shiftMap_comp]
   exact (congrArg (_ ≫ ·) ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) h2))).trans
     ((congrArg (_ ≫ ·) (Category.assoc _ _ _).symm).trans (Category.assoc _ _ _).symm)
@@ -64,12 +66,12 @@ public theorem negOneHomologyMap_comp_single_map (M : CochainComplex C ℤ) {G G
 /-- **The automorphism `negOneHomologySingleIso` is natural in `G`**, for identifications
 `G[-1] ≅ G[0][1]` that are natural in `G`. -/
 public theorem negOneHomologySingleIso_hom_naturality {G G' : C} (k : G ⟶ G')
-    (e₀ : Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj G) ⟶
-      ((singleFunctor C 0).obj G)⟦(1 : ℤ)⟧) [IsIso e₀]
-    (e₀' : Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj G') ⟶
-      ((singleFunctor C 0).obj G')⟦(1 : ℤ)⟧) [IsIso e₀']
-    (hnat : Q.map ((HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).map k) ≫ e₀' =
-      e₀ ≫ ((singleFunctor C 0).map k)⟦(1 : ℤ)⟧') :
+    (e₀ : DerivedCategory.Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj G) ⟶
+      ((DerivedCategory.singleFunctor C 0).obj G)⟦(1 : ℤ)⟧) [IsIso e₀]
+    (e₀' : DerivedCategory.Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj G') ⟶
+      ((DerivedCategory.singleFunctor C 0).obj G')⟦(1 : ℤ)⟧) [IsIso e₀']
+    (hnat : DerivedCategory.Q.map ((HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).map k) ≫ e₀' =
+      e₀ ≫ ((DerivedCategory.singleFunctor C 0).map k)⟦(1 : ℤ)⟧') :
     (negOneHomologySingleIso G e₀).hom ≫ k = k ≫ (negOneHomologySingleIso G' e₀').hom := by
   simp only [negOneHomologySingleIso, Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc]
   rw [← negOneHomologyMap_comp_single_map, ← hnat, negOneHomologyMap_Q_map_comp,
@@ -81,48 +83,48 @@ namespace Deformation.ToposThickening
 
 namespace CotangentObstruction
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective CommRingCat.{u}]
   {A' A O : Sheaf J CommRingCat.{u}} (g : A' ⟶ A) (h : A ⟶ O)
   [Presheaf.IsLocallySurjective J g.hom]
-  [HasDerivedCategory.{t} (targetModules.{u, u, u} J O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} J O)]
 
 /-- **`baseExtEquiv` is natural in the target.** -/
-public theorem baseExtEquiv_comp_single_map {G G' : targetModules.{u, u, u} J O} (k : G ⟶ G')
+public theorem baseExtEquiv_comp_single_map {G G' : CategoryTheory.Sheaf.targetModules.{u, u, u} J O} (k : G ⟶ G')
     (x : DerivedCategory.Q.obj (baseChangedComplex.{u, u, u} J g h) ⟶
       ((DerivedCategory.singleFunctor _ 0).obj G)⟦(1 : ℤ)⟧) :
     baseExtEquiv.{u, u, u} J g h G' (x ≫ ((DerivedCategory.singleFunctor _ 0).map k)⟦(1 : ℤ)⟧') =
-      baseExtEquiv.{u, u, u} J g h G x ≫ (squareRestrict.{u, u, u} J h).map k := by
-  change (cotangentComplexHomologyNegOneIsoConormal.{u, u, u} J g).inv ≫
-      (towerExtendRestrictAdjunction.{u, u, u} J h).homEquiv _ _
-        ((extendScalarsCotangentHomologyNegOneIso.{u, u, u} J g h).inv ≫
+      baseExtEquiv.{u, u, u} J g h G x ≫ (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).map k := by
+  change (CategoryTheory.Sheaf.cotangentComplexHomologyNegOneIsoConormal.{u, u, u} J g).inv ≫
+      (CategoryTheory.Sheaf.towerExtendRestrictAdjunction.{u, u, u} J h).homEquiv _ _
+        ((CategoryTheory.Sheaf.extendScalarsCotangentHomologyNegOneIso.{u, u, u} J g h).inv ≫
           DerivedCategory.negOneHomologyMap _ G'
             (x ≫ ((DerivedCategory.singleFunctor _ 0).map k)⟦(1 : ℤ)⟧') ≫ 𝟙 _) ≫ 𝟙 _ =
-    ((cotangentComplexHomologyNegOneIsoConormal.{u, u, u} J g).inv ≫
-      (towerExtendRestrictAdjunction.{u, u, u} J h).homEquiv _ _
-        ((extendScalarsCotangentHomologyNegOneIso.{u, u, u} J g h).inv ≫
+    ((CategoryTheory.Sheaf.cotangentComplexHomologyNegOneIsoConormal.{u, u, u} J g).inv ≫
+      (CategoryTheory.Sheaf.towerExtendRestrictAdjunction.{u, u, u} J h).homEquiv _ _
+        ((CategoryTheory.Sheaf.extendScalarsCotangentHomologyNegOneIso.{u, u, u} J g h).inv ≫
           DerivedCategory.negOneHomologyMap _ G x ≫ 𝟙 _) ≫ 𝟙 _) ≫
-      (squareRestrict.{u, u, u} J h).map k
+      (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).map k
   simp only [DerivedCategory.negOneHomologyMap_comp_single_map, Category.comp_id,
     Category.assoc, ← Adjunction.homEquiv_naturality_right]
 
 /-- The inverse of `baseExtEquiv` is natural in the target. -/
-public theorem baseExtEquiv_symm_comp {G G' : targetModules.{u, u, u} J O} (k : G ⟶ G')
+public theorem baseExtEquiv_symm_comp {G G' : CategoryTheory.Sheaf.targetModules.{u, u, u} J O} (k : G ⟶ G')
     (y : Stacks.Sites.Conormal.conormalSheaf.{u, u, max u u u, u} J A' A g ⟶
-      (squareRestrict.{u, u, u} J h).obj G) :
-    (baseExtEquiv.{u, u, u} J g h G').symm (y ≫ (squareRestrict.{u, u, u} J h).map k) =
+      (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).obj G) :
+    (baseExtEquiv.{u, u, u} J g h G').symm (y ≫ (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).map k) =
       (baseExtEquiv.{u, u, u} J g h G).symm y ≫
         ((DerivedCategory.singleFunctor _ 0).map k)⟦(1 : ℤ)⟧' := by
   rw [Equiv.symm_apply_eq, baseExtEquiv_comp_single_map, Equiv.apply_symm_apply]
 
 /-- `towerBaseClass` is natural in the target. -/
-public theorem towerBaseClass_comp {G G' : targetModules.{u, u, u} J O} (k : G ⟶ G')
+public theorem towerBaseClass_comp {G G' : CategoryTheory.Sheaf.targetModules.{u, u, u} J O} (k : G ⟶ G')
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (y : Stacks.Sites.Conormal.conormalSheaf.{u, u, max u u u, u} J A' A g ⟶
-      (squareRestrict.{u, u, u} J h).obj G) :
-    towerBaseClass G' g h (y ≫ (squareRestrict.{u, u, u} J h).map k) =
+      (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).obj G) :
+    towerBaseClass G' g h (y ≫ (CategoryTheory.Sheaf.squareRestrict.{u, u, u} J h).map k) =
       towerBaseClass G g h y ≫ ((DerivedCategory.singleFunctor _ 0).map k)⟦(1 : ℤ)⟧' := by
   rw [towerBaseClass, towerBaseClass, baseExtEquiv_symm_comp, Category.assoc]
 
@@ -130,7 +132,7 @@ end CotangentObstruction
 
 namespace RingedToposExtensionProblem
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sites.Conormal
 
 variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
@@ -162,14 +164,14 @@ public theorem baseIdealRestriction_mapTarget_app (U : X.Cᵒᵖ)
 
 variable [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}] in
 /-- The automorphism of the single-shift identification commutes with `k`. -/
 public theorem singleShiftAutomorphism_mapTarget :
     (singleShiftAutomorphism S).hom ≫ k = k ≫ (singleShiftAutomorphism (S.mapTarget k)).hom := by
   let k' : targetG.{u, u, u} S ⟶ targetG.{u, u, u} (S.mapTarget k) := k
-  have hnat := ((DerivedCategory.singleFunctors (Sheaf.targetModules.{u, u, u} X.J X.O)).shiftIso
+  have hnat := ((DerivedCategory.singleFunctors (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)).shiftIso
     (1 : ℤ) (-1) 0 (by decide)).inv.naturality k'
   exact DerivedCategory.negOneHomologySingleIso_hom_naturality k' _ _ hnat
 
@@ -178,7 +180,7 @@ omit [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRing
 `baseConormalMap (S.mapTarget k) = baseConormalMap S ≫ k`. -/
 public theorem baseConormalMap_mapTarget :
     (S.mapTarget k).baseConormalMap =
-      S.baseConormalMap ≫ (Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).map k := by
+      S.baseConormalMap ≫ (CategoryTheory.Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).map k := by
   refine conormal_hom_ext S.baseReductionInverseImage _ fun U x => ?_
   have h₁ := conormalDesc_toAssociatedModule S.baseReductionInverseImage _
     (S.mapTarget k).baseIdealRestriction U x
@@ -186,10 +188,10 @@ public theorem baseConormalMap_mapTarget :
     S.baseIdealRestriction U x
   have h₃ := congrArg (fun m => m.val.app U (S.baseIdealRestriction.app U x))
     (singleShiftAutomorphism_mapTarget S k)
-  refine (congrArg (((Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).map
+  refine (congrArg (((CategoryTheory.Sheaf.squareRestrict.{u, u, u} X.J S.f.fSharpInverseImage).map
       (singleShiftAutomorphism (S.mapTarget k)).hom).val.app U) h₁).trans ?_
-  refine Eq.trans ?_ (congrArg (fun t => ((Sheaf.squareRestrict.{u, u, u} X.J
-    S.f.fSharpInverseImage).map k).val.app U (((Sheaf.squareRestrict.{u, u, u} X.J
+  refine Eq.trans ?_ (congrArg (fun t => ((CategoryTheory.Sheaf.squareRestrict.{u, u, u} X.J
+    S.f.fSharpInverseImage).map k).val.app U (((CategoryTheory.Sheaf.squareRestrict.{u, u, u} X.J
       S.f.fSharpInverseImage).map (singleShiftAutomorphism S).hom).val.app U t)) h₂).symm
   exact h₃.symm
 
@@ -207,7 +209,7 @@ public theorem towerCotangentBaseChange_comp_solutionCotangentClass_mapTarget
     [X.J.HasSheafCompose (forget CommRingCat.{u})]
     [(forget CommRingCat.{u}).ReflectsIsomorphisms]
     (P : (S.mapTarget k).CompatibleFirstOrderThickening) :
-    DerivedCategory.Q.map (Sheaf.towerCotangentBaseChange.{u, u, u} X.J
+    DerivedCategory.Q.map (CategoryTheory.Sheaf.towerCotangentBaseChange.{u, u, u} X.J
         S.baseReductionInverseImage S.f.fSharpInverseImage) ≫
           (S.mapTarget k).solutionCotangentClass P =
       S.obstructionBaseClass ≫ ((DerivedCategory.singleFunctor _ 0).map k)⟦(1 : ℤ)⟧' :=
@@ -219,3 +221,4 @@ end RingedToposExtensionProblem
 end Deformation.ToposThickening
 
 end
+end Stacks

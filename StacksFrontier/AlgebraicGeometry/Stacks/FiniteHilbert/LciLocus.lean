@@ -61,16 +61,18 @@ and the comparison isomorphism over `Z` — is packaged as
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
 namespace FiniteHilbert
@@ -130,9 +132,9 @@ structure RelativeMapData (P : Object B S hS 𝒳 𝒴 F d) where
   /-- The equivalence over the big fppf site of `U` exhibiting `X_y` as representing the 2-fibre
   product. -/
   e : StacksRepresentableCFG.EquivalenceOver
-    (TwoFibreProductOver.fst (Over.map P.U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+    (CategoryTheory.TwoFibreProductOver.fst (Over.map P.U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
       F.toFunctor)
-    (presheafOfCategories (Xy ⋙ typeToCat)).p
+    (CategoryTheory.presheafOfCategories (Xy ⋙ typeToCat)).p
   /-- The comparison isomorphism of the restriction of the point to `Z` with `F x`. -/
   α : y.obj P.coverOver ≅ F.toFunctor.obj P.x
   /-- The comparison isomorphism is vertical over `Z`. -/
@@ -203,3 +205,4 @@ noncomputable def lciFiniteHilbertToTarget :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

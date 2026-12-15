@@ -70,13 +70,15 @@ Tag 05WS.
 * [Stacks Project, Tag 0BJL](https://stacks.math.columbia.edu/tag/0BJL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Gorensteinness across a ring isomorphism and a strict henselization -/
 
@@ -112,13 +114,13 @@ private theorem exists_isGorensteinLocalRing_iff_of_isHenselization
     {R Rsh : Type u} [CommRing R] [IsLocalRing R] [CommRing Rsh] [IsLocalRing Rsh]
     [Algebra R Rsh] (Rh : Type u) [CommRing Rh] [IsLocalRing Rh] [Algebra R Rh]
     (κ : Type v) [Field κ] [Algebra (ResidueField R) κ] [IsSepClosure (ResidueField R) κ]
-    [IsHenselization R (ResidueField R) Rh] [IsHenselization R κ Rsh] :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh] [Stacks.IsLocalRing.IsHenselization R κ Rsh] :
     (∃ (hN : IsNoetherianRing R) (hL : IsLocalRing R),
       @Dualizing.IsGorensteinLocalRing R _ hN hL) ↔
       (∃ (hN : IsNoetherianRing Rsh) (hL : IsLocalRing Rsh),
         @Dualizing.IsGorensteinLocalRing Rsh _ hN hL) := by
-  have : IsLocalHom (algebraMap R Rsh) := IsHenselization.isLocalHom (L := κ)
-  have : Module.Flat R Rsh := IsHenselization.flat (R := R) (L := κ) (Rh := Rsh)
+  have : IsLocalHom (algebraMap R Rsh) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := κ)
+  have : Module.Flat R Rsh := Stacks.IsLocalRing.IsHenselization.flat (R := R) (L := κ) (Rh := Rsh)
   have hnoeth := (isNoetherianRing_iff_henselizations R Rh Rsh κ).2
   have key : ∀ (hNR : IsNoetherianRing R) (_ : IsNoetherianRing Rsh),
       @Dualizing.IsGorensteinLocalRing R _ hNR _ ↔ Dualizing.IsGorensteinLocalRing Rsh := by
@@ -126,7 +128,7 @@ private theorem exists_isGorensteinLocalRing_iff_of_isHenselization
     have := hNR
     have := hNS
     have hI : (maximalIdeal R).map (algebraMap R Rsh) = maximalIdeal Rsh :=
-      IsHenselization.map_maximalIdeal (R := R) (L := κ) (Rh := Rsh)
+      Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := κ) (Rh := Rsh)
     set I : Ideal Rsh := (maximalIdeal R).map (algebraMap R Rsh)
     have hNq : IsNoetherianRing (Rsh ⧸ I) := inferInstance
     have hLq : IsLocalRing (Rsh ⧸ I) :=
@@ -149,7 +151,7 @@ quotient of the strict henselization is a strict henselization of the quotient. 
 private theorem exists_isGorensteinLocalRing_quotient_strictHenselization_iff
     {R : Type u} [CommRing R] [IsLocalRing R] (L : Type u) [Field L]
     [Algebra (ResidueField R) L] [IsSepClosure (ResidueField R) L]
-    (T : HenselizationTower R L) (I : Ideal R) (hI : I ≤ maximalIdeal R) :
+    (T : Stacks.IsLocalRing.HenselizationTower R L) (I : Ideal R) (hI : I ≤ maximalIdeal R) :
     (∃ (hN : IsNoetherianRing (R ⧸ I)) (hL : IsLocalRing (R ⧸ I)),
       @Dualizing.IsGorensteinLocalRing (R ⧸ I) _ hN hL) ↔
     (∃ (hN : IsNoetherianRing
@@ -157,10 +159,10 @@ private theorem exists_isGorensteinLocalRing_quotient_strictHenselization_iff
         (hL : IsLocalRing (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization))),
       @Dualizing.IsGorensteinLocalRing
         (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)) _ hN hL) := by
-  have : IsLocalHom (algebraMap R T.strictHenselization) := IsHenselization.isLocalHom (L := L)
-  have : HenselianLocalRing T.strictHenselization := IsHenselization.henselian (R := R) (L := L)
+  have : IsLocalHom (algebraMap R T.strictHenselization) := Stacks.IsLocalRing.IsHenselization.isLocalHom (L := L)
+  have : HenselianLocalRing T.strictHenselization := Stacks.IsLocalRing.IsHenselization.henselian (R := R) (L := L)
   obtain ⟨a, _, hsep, hres⟩ :=
-    IsHenselization.exists_residueFieldAlgebra (R := R) (L := L) (Rh := T.strictHenselization)
+    Stacks.IsLocalRing.IsHenselization.exists_residueFieldAlgebra (R := R) (L := L) (Rh := T.strictHenselization)
   have halg : a = ResidueField.instAlgebra (R := R) (S := T.strictHenselization) :=
     Algebra.algebra_ext _ _ fun z => by
       obtain ⟨r, rfl⟩ := residue_surjective z
@@ -169,21 +171,21 @@ private theorem exists_isGorensteinLocalRing_quotient_strictHenselization_iff
   have : IsSepClosure (ResidueField R) (ResidueField T.strictHenselization) := hsep inferInstance
   obtain ⟨hQ, hAQ, _, hhens, hind, _, hsepQ⟩ :=
     IsLocalRing.strictHenselization_quotient (R := R) (Rsh := T.strictHenselization)
-      (IsHenselization.ind_etale_of_universe_le.{u, u, u} L)
-      (IsHenselization.map_maximalIdeal (R := R) (L := L) (Rh := T.strictHenselization)) I hI
+      (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, u, u} L)
+      (Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := L) (Rh := T.strictHenselization)) I hI
   have := hQ
   have := hAQ
   have := hhens
   have := hsepQ
-  have hH : IsHenselization (R ⧸ I)
+  have hH : Stacks.IsLocalRing.IsHenselization (R ⧸ I)
       (ResidueField (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)))
       (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)) :=
-    IsHenselization.of_ind_etale hhens hind
+    Stacks.IsLocalRing.IsHenselization.of_ind_etale hhens hind
       ⟨RingEquiv.refl _, fun z => ResidueField.algebraMap_residue z⟩
   exact exists_isGorensteinLocalRing_iff_of_isHenselization
     (R := R ⧸ I)
     (Rsh := T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization))
-    (henselizationTower (R ⧸ I)
+    (Stacks.IsLocalRing.henselizationTower (R ⧸ I)
       (ResidueField (T.strictHenselization ⧸
         I.map (algebraMap R T.strictHenselization)))).henselization
     (ResidueField (T.strictHenselization ⧸ I.map (algebraMap R T.strictHenselization)))
@@ -192,20 +194,20 @@ private theorem exists_isGorensteinLocalRing_quotient_strictHenselization_iff
 point of its source, read through chosen strict henselizations of the two local rings and
 chosen identifications of those: it is Gorensteinness of the quotient of the right-hand
 identification of the source by the extended maximal ideal of the target. -/
-private theorem exists_isGorensteinLocalRing_fiberStalk_iff {Z W : Scheme.{u}} [IsAffine W]
+private theorem exists_isGorensteinLocalRing_fiberStalk_iff {Z W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine W]
     (q : Z ⟶ W) (z : Z) (w : W) (hzw : q z = w) {K L : Type u} [Field K]
     [Algebra (ResidueField (W.presheaf.stalk w)) K]
     [IsSepClosure (ResidueField (W.presheaf.stalk w)) K] [Field L]
     [Algebra (ResidueField (Z.presheaf.stalk z)) L]
     [IsSepClosure (ResidueField (Z.presheaf.stalk z)) L]
-    (T : HenselizationTower (W.presheaf.stalk w) K)
-    (U : HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [IsLocalRing C]
+    (T : Stacks.IsLocalRing.HenselizationTower (W.presheaf.stalk w) K)
+    (U : Stacks.IsLocalRing.HenselizationTower (Z.presheaf.stalk z) L) {C D : Type*} [CommRing C] [IsLocalRing C]
     [CommRing D] (eW : T.strictHenselization ≃+* C) (eZ : U.strictHenselization ≃+* D)
     (φ : C →+* D)
     (hc : ∀ a : Γ(W, ⊤),
       φ (eW (algebraMap _ T.strictHenselization (W.presheaf.germ ⊤ w trivial a))) =
         eZ (algebraMap _ U.strictHenselization
-          (Z.presheaf.germ ⊤ z trivial ((Scheme.Γ.map q.op).hom a)))) :
+          (Z.presheaf.germ ⊤ z trivial ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)))) :
     (∃ hN : IsNoetherianRing ((q.fiber (q z)).presheaf.stalk (q.asFiber z)),
       @Dualizing.IsGorensteinLocalRing
         ((q.fiber (q z)).presheaf.stalk (q.asFiber z)) _ hN _) ↔
@@ -228,7 +230,7 @@ private theorem exists_isGorensteinLocalRing_fiberStalk_iff {Z W : Scheme.{u}} [
 
 /-! ### The criterion on étale local rings -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0E15.** A morphism of algebraic spaces over `S` is Gorenstein at the image of a
@@ -248,7 +250,7 @@ theorem isGorensteinAt_iff_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
   refine and_congr (isFlatAt_iff_etaleLocalRingMap_flat hX hY f x) ?_
   obtain ⟨U, V, g, hcomm, hpoint, hVaffine⟩ :=
     exists_compatible_affine_chart_square B S hS hX hY f x
-  have : IsAffine (chartScheme V.chart) := hVaffine
+  have : AlgebraicGeometry.IsAffine (chartScheme V.chart) := hVaffine
   set q : chartScheme U.chart ⟶ chartScheme V.chart := (BigFppfOver.toScheme B S hS).map g
   set u := (chartGeometricPoint U).hom (IsLocalRing.closedPoint
     (chartGeometricPoint U).residueField)
@@ -279,21 +281,21 @@ theorem isGorensteinAt_iff_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
       point := IsLocalRing.closedPoint p.carrier
       maps_to := congrArg (FieldValuedPoint.class B S hS X) hmap }
   have hchart : HoldsOnEveryEtaleChartAtPoint B S hS
-      (@_root_.AlgebraicGeometry.HasGorensteinFiberLocalRing.{u}) f x.image ↔
-      _root_.AlgebraicGeometry.HasGorensteinFiberLocalRing
+      (@HasGorensteinFiberLocalRing.{u}) f x.image ↔
+      HasGorensteinFiberLocalRing
         (MorphismOfGerms.ofSchemeHom q u) :=
     ⟨fun h => h c, fun h => (holdsOnEveryEtaleChartAtPoint_iff_some B S hS
-      (@_root_.AlgebraicGeometry.HasGorensteinFiberLocalRing.{u})
-      _root_.AlgebraicGeometry.hasGorensteinFiberLocalRing_isEtaleLocalOnSourceAndTarget
+      (@HasGorensteinFiberLocalRing.{u})
+      hasGorensteinFiberLocalRing_isEtaleLocalOnSourceAndTarget
       hX hY f x.image).mpr ⟨c, h⟩⟩
-  rw [hchart, _root_.AlgebraicGeometry.hasGorensteinFiberLocalRing_ofSchemeHom_iff]
+  rw [hchart, hasGorensteinFiberLocalRing_ofSchemeHom_iff]
   have : IsLocalRing (etaleLocalRing B S hS Y (geometricPointMap f x)) :=
     isLocalRing_etaleLocalRing B S hS Y hY (geometricPointMap f x)
   set E := bigEtaleSiteOfFppfSite B
-  set TU := henselizationTower ((chartScheme U.chart).presheaf.stalk u)
+  set TU := Stacks.IsLocalRing.henselizationTower ((chartScheme U.chart).presheaf.stalk u)
     (separableClosure (ResidueField ((chartScheme U.chart).presheaf.stalk u))
       (chartGeometricPoint U).residueField)
-  set TV := henselizationTower ((chartScheme V.chart).presheaf.stalk v)
+  set TV := Stacks.IsLocalRing.henselizationTower ((chartScheme V.chart).presheaf.stalk v)
     (separableClosure (ResidueField ((chartScheme V.chart).presheaf.stalk v))
       (chartGeometricPoint V).residueField)
   refine exists_isGorensteinLocalRing_fiberStalk_iff q u v huv TV TU
@@ -305,12 +307,13 @@ theorem isGorensteinAt_iff_etaleLocalRingMap (hX : IsAlgebraicSpace B S hS X)
         (etaleLocalRingGerm B S hS Y (geometricPointMap f x) (Opposite.op V) a) :=
       congrArg _ (strictHenselizationEquivEtaleLocalRing_germ hY V E
         V.chart.obj.left.left.property TV a)
-    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((Scheme.Γ.map q.op).hom a) :=
+    _ = etaleLocalRingGerm B S hS X x (Opposite.op U) ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a) :=
       (congrArg (fun k => k a)
         (etaleLocalRingMap_isEtaleLocalRingMap hX f x U V g hcomm hpoint)).symm
     _ = _ := (strictHenselizationEquivEtaleLocalRing_germ hX U E
-      U.chart.obj.left.left.property TU ((Scheme.Γ.map q.op).hom a)).symm
+      U.chart.obj.left.left.property TU ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

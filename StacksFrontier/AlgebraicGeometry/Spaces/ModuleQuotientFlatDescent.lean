@@ -38,17 +38,19 @@ the vanishing statement is the one of that file.  The statements of the factoriz
 isomorphism mention neither kernels nor zero morphisms, so they are independent of that choice.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] smallEtaleModulesAbelian
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z : AlgebraicSpaces B S hS} {I : Type*} {Z' : I → AlgebraicSpaces B S hS}
     {M F₁ F₂ : Modules.{u, u} B S hS Z.obj Z.property}
 
@@ -181,3 +183,4 @@ end Single
 end AlgebraicGeometry.Space
 
 end
+end Stacks

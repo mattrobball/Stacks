@@ -97,15 +97,17 @@ The `S`-algebra structure on the fibre ring `κ(r) ⊗_R S` is
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A point of the fibre of `Spec S → Spec R` over a prime `r` lies in the support of the fibre
 of `Ñ` exactly when its image in `Spec S` lies in `Supp_S(N)`.** The support of a pullback is the
@@ -113,14 +115,14 @@ inverse image of the support (Stacks 056J), and the support of `Ñ` is the suppo
 public theorem mem_supp_pullback_fiberι_tilde_iff {R S N : Type u} [CommRing R]
     [CommRing S] [Algebra R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
     (r : Ideal R) [r.IsPrime]
-    (w : (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
-      (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R))) :
-    w ∈ SheafOfModules.supp ((Scheme.Modules.pullback
-        ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-          (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N)))
-      ↔ ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-          (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)) w) ∈ Module.support S N := by
+    (w : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
+      (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R))) :
+    w ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+          (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N)))
+      ↔ ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+          (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)) w) ∈ Module.support S N := by
   rw [Stacks.Modules.supp_pullback, Set.mem_preimage, supp_tilde]
   exact Iff.rfl
 
@@ -130,12 +132,12 @@ module `κ(r) ⊗_R N`, the support of a base change being the inverse image of 
 public theorem mem_supp_pullback_fiberι_tilde_iff_fiberSpecHomeo {R S N : Type u} [CommRing R]
     [CommRing S] [Algebra R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
     (r : Ideal R) [r.IsPrime]
-    (w : (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
-      (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R))) :
-    w ∈ SheafOfModules.supp ((Scheme.Modules.pullback
-        ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-          (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N)))
+    (w : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
+      (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R))) :
+    w ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+          (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N)))
       ↔ fiberSpecHomeo R S (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum R) w ∈
           Module.support (r.Fiber S) (TensorProduct S (r.Fiber S) N) := by
   refine (mem_supp_pullback_fiberι_tilde_iff r w).trans ?_
@@ -149,10 +151,10 @@ is the support of the fibre module; and that support contracts homeomorphically 
 `Module.fiberSupport R S N r`. -/
 public def suppPullbackFiberιTildeHomeomorph (R S N : Type u) [CommRing R] [CommRing S]
     [Algebra R S] [AddCommGroup N] [Module S N] [Module.Finite S N] (r : Ideal R) [r.IsPrime] :
-    ↥(SheafOfModules.supp ((Scheme.Modules.pullback
-          ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-            (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N)))) ≃ₜ ↥(Module.fiberSupport R S N r) :=
+    ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+            (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N)))) ≃ₜ ↥(Module.fiberSupport R S N r) :=
   (Homeomorph.subtype (fiberSpecHomeo R S (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum R))
       (mem_supp_pullback_fiberι_tilde_iff_fiberSpecHomeo r)).trans
     (Module.fiberSupportHomeomorph R S N r)
@@ -161,13 +163,13 @@ public def suppPullbackFiberιTildeHomeomorph (R S N : Type u) [CommRing R] [Com
 the fibre to its image in `Spec S`. -/
 public theorem coe_suppPullbackFiberιTildeHomeomorph (R S N : Type u) [CommRing R] [CommRing S]
     [Algebra R S] [AddCommGroup N] [Module S N] [Module.Finite S N] (r : Ideal R) [r.IsPrime]
-    (w : ↥(SheafOfModules.supp ((Scheme.Modules.pullback
-          ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-            (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N))))) :
+    (w : ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+            (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N))))) :
     (suppPullbackFiberιTildeHomeomorph R S N r w : PrimeSpectrum S) =
-      (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-        (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)) w.val :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+        (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)) w.val :=
   (fiberι_eq_comap_fiberSpecHomeo R S (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum R) w.val).symm
 
 /-- **The dimension of the support of the fibre of `Ñ` over a prime `r` of `R` is the dimension
@@ -175,10 +177,10 @@ of the part of `Supp_S(N)` lying over `r`.** -/
 public theorem topologicalKrullDim_supp_pullback_fiberι_tilde {R S N : Type u} [CommRing R]
     [CommRing S] [Algebra R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
     (r : Ideal R) [r.IsPrime] :
-    topologicalKrullDim ↥(SheafOfModules.supp ((Scheme.Modules.pullback
-          ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-            (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N)))) =
+    topologicalKrullDim ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+            (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N)))) =
       topologicalKrullDim ↥(Module.fiberSupport R S N r) :=
   IsHomeomorph.topologicalKrullDim_eq _
     (suppPullbackFiberιTildeHomeomorph R S N r).isHomeomorph
@@ -188,16 +190,16 @@ public theorem topologicalKrullDim_supp_pullback_fiberι_tilde {R S N : Type u} 
 `AlgebraicGeometry.fiberSpecHomeo`. -/
 public def specFiberPoint (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] (r : Ideal R)
     [r.IsPrime] (q : Ideal S) [q.IsPrime] (hr : q.under R = r) :
-    (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
-      (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)) :=
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiber
+      (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)) :=
   (fiberSpecHomeo R S (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum R)).symm
     (PrimeSpectrum.primesOverOrderIsoFiber R S r ⟨q, ‹q.IsPrime›, ⟨hr.symm⟩⟩)
 
 /-- The image in `Spec S` of the point of the fibre named by a prime `q` over `r` is `q`. -/
 public theorem fiberι_specFiberPoint (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     (r : Ideal R) [r.IsPrime] (q : Ideal S) [q.IsPrime] (hr : q.under R = r) :
-    (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-        (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)) (specFiberPoint R S r q hr) =
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+        (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)) (specFiberPoint R S r q hr) =
       (⟨q, ‹q.IsPrime›⟩ : PrimeSpectrum S) :=
   (fiberι_fiberSpecHomeo_symm R S (⟨r, ‹r.IsPrime›⟩ : PrimeSpectrum R) _).trans
     (PrimeSpectrum.comap_primesOverOrderIsoFiber R S r q ⟨hr.symm⟩)
@@ -208,10 +210,10 @@ public theorem specFiberPoint_mem_supp_pullback_fiberι_tilde {R S N : Type u} [
     [CommRing S] [Algebra R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
     (r : Ideal R) [r.IsPrime] (q : Ideal S) [q.IsPrime] (hr : q.under R = r)
     (hmem : (⟨q, ‹q.IsPrime›⟩ : PrimeSpectrum S) ∈ Module.fiberSupport R S N r) :
-    specFiberPoint R S r q hr ∈ SheafOfModules.supp ((Scheme.Modules.pullback
-          ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-            (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N))) :=
+    specFiberPoint R S r q hr ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+            (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N))) :=
   (mem_supp_pullback_fiberι_tilde_iff r (specFiberPoint R S r q hr)).2
     ((fiberι_specFiberPoint R S r q hr) ▸ hmem.1)
 
@@ -221,14 +223,14 @@ public theorem topologicalKrullDimAt_supp_pullback_fiberι_tilde {R S N : Type u
     [CommRing S] [Algebra R S] [AddCommGroup N] [Module S N] [Module.Finite S N]
     (r : Ideal R) [r.IsPrime] (q : Ideal S) [q.IsPrime] (hr : q.under R = r)
     (hmem : (⟨q, ‹q.IsPrime›⟩ : PrimeSpectrum S) ∈ Module.fiberSupport R S N r)
-    (hw : specFiberPoint R S r q hr ∈ SheafOfModules.supp ((Scheme.Modules.pullback
-          ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-            (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N)))) :
-    topologicalKrullDimAt ↥(SheafOfModules.supp ((Scheme.Modules.pullback
-          ((Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
-            (⟨r, ‹r.IsPrime›⟩ : Spec (CommRingCat.of R)))).obj
-        (tilde (ModuleCat.of (CommRingCat.of S) N)))) ⟨specFiberPoint R S r q hr, hw⟩ =
+    (hw : specFiberPoint R S r q hr ∈ SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+            (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N)))) :
+    topologicalKrullDimAt ↥(SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback
+          ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι
+            (⟨r, ‹r.IsPrime›⟩ : AlgebraicGeometry.Spec (CommRingCat.of R)))).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of (CommRingCat.of S) N)))) ⟨specFiberPoint R S r q hr, hw⟩ =
       topologicalKrullDimAt ↥(Module.fiberSupport R S N r) ⟨⟨q, ‹q.IsPrime›⟩, hmem⟩ := by
   refine (topologicalKrullDimAt_eq_of_homeomorph (suppPullbackFiberιTildeHomeomorph R S N r)
     ⟨specFiberPoint R S r q hr, hw⟩).trans (congrArg _ (Subtype.ext ?_))
@@ -238,6 +240,7 @@ public theorem topologicalKrullDimAt_supp_pullback_fiberι_tilde {R S N : Type u
 end AlgebraicGeometry
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Along a surjection of algebras, the fibre support upstairs contracts onto the fibre support
 downstairs.** One inclusion is that contraction carries the fibre support of `M` over `A` into
@@ -396,3 +399,4 @@ public theorem topologicalKrullDimAt_fiberSupport_eq_of_stage {R S A B N M : Typ
 end Module
 
 end
+end Stacks

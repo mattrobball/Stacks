@@ -93,9 +93,10 @@ is pinned by an explicit universe argument, and this one is pinned by name for t
 * [Stacks Project, Tag 0E9L](https://stacks.math.columbia.edu/tag/0E9L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -218,3 +219,4 @@ end
 end Dualizing
 
 end
+end Stacks

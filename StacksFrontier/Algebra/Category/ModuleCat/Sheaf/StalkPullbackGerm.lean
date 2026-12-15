@@ -54,7 +54,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.StalkInverseImage Stacks.Sheaves.StalkTransport
 
-attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
+attribute [local instance] Stacks.MorphismOfTopoi.preservesFiniteLimits
 
 noncomputable section
 
@@ -104,13 +104,13 @@ theorem commRingStalkEquiv_toPresheafFiber (V : Y.C) (v : Ψ.fiber.obj V)
     commRingStalkEquiv f Φ Ψ e (Ψ.toPresheafFiber V v Y.O.obj s) =
       (Stacks.commRingPresheafFiberIso Φ (inverseImageStructure f)).hom.hom
         (ringStalkComparison Φ (inverseImageStructureRing f)
-          (e.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
+          (e.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
             (Ψ.toPresheafFiber V v
-              (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj s))) := by
+              (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj s))) := by
   have hA : (Stacks.commRingPresheafFiberIso Ψ Y.O.obj).ringCatIsoToRingEquiv
         (ringStalkComparison Ψ (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           (Ψ.toPresheafFiber V v
-            (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj s)) =
+            (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj s)) =
       Ψ.toPresheafFiber V v Y.O.obj s := by
     refine Eq.trans (congrArg
       (fun z => (Stacks.commRingPresheafFiberIso Ψ Y.O.obj).ringCatIsoToRingEquiv z)
@@ -137,9 +137,9 @@ theorem stalkRingMap_toPresheafFiber (V : Y.C) (v : Ψ.fiber.obj V) (s : Y.O.obj
         (ringStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
           ((Φ.sheafFiber (A := Type w)).map
               ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage)
-            (e.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
+            (e.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
               (Ψ.toPresheafFiber V v
-                (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj s)))) := by
+                (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj s)))) := by
   refine Eq.trans (congrArg (fSharpStalk f Φ)
     (commRingStalkEquiv_toPresheafFiber f Φ Ψ e V v s)) ?_
   exact fSharpStalk_commRingPresheafFiberIso_ringStalkComparison f Φ _

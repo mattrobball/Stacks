@@ -77,7 +77,7 @@ no-component case, with no appeal to which of them obtains.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Set TopologicalSpace Topology
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

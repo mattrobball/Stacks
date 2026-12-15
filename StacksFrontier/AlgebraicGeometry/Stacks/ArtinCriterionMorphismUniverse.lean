@@ -31,9 +31,10 @@ condition. It is the instance `v := u + 1`, `w := u` of
 * [Stacks Project, Tag 07XY](https://stacks.math.columbia.edu/tag/07XY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -51,7 +52,7 @@ This is `AlgebraicGeometry.Stack.hasSmoothFiniteTypeNeighborhoods_of_artinAxioms
 morphism universe of `𝒳` raised from `u` to `u + 1`; the proof is the same appeal to
 `Deformation.Artin.exists_smooth_finiteType_neighborhood`, now at `v := u + 1`. -/
 public theorem hasSmoothFiniteTypeNeighborhoods_of_artinAxioms_succ [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS 𝒳)
@@ -90,11 +91,11 @@ universe `u + 1`, which is the shape of the stack of coherent sheaves of Stacks 
 
 This is Stacks 07Y4; its `@[stacks]` registration lives elsewhere. -/
 public theorem isAlgebraicStack_of_artinAxioms_succ [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (hsize : IsSizeBounded B S hS 𝒳)
-    (hfppf : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (hfppf : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hlimit : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u + 1} B S hS 𝒳)
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.property)
     (htangent : HasFiniteDimensionalTangentSpaces B S hS 𝒳)
@@ -116,3 +117,4 @@ public theorem isAlgebraicStack_of_artinAxioms_succ [IsLocallyNoetherian S]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

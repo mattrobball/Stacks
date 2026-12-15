@@ -514,14 +514,14 @@ theorem eq_zero_of_aeval_eq_zero (D : Data 𝒜 3) {x y : A} (hx : x ∈ 𝒜 1)
 /-- Seen as a polynomial in the first variable over the other two, the negative of the
 homogeneous Weierstrass polynomial is monic of degree three. -/
 theorem monic_finSuccEquiv_neg_polynomial (C : WeierstrassCurve k) :
-    (finSuccEquiv k 2 (-C.toProjective.polynomial)).Monic ∧
-      (finSuccEquiv k 2 (-C.toProjective.polynomial)).natDegree = 3 := by
+    (MvPolynomial.finSuccEquiv k 2 (-C.toProjective.polynomial)).Monic ∧
+      (MvPolynomial.finSuccEquiv k 2 (-C.toProjective.polynomial)).natDegree = 3 := by
   simp only [WeierstrassCurve.Projective.polynomial, map_neg, map_sub, map_add, map_mul, map_pow,
     finSuccEquiv_X_zero]
-  have h1 : finSuccEquiv k 2 (X 1) = Polynomial.C (X 0) := finSuccEquiv_X_succ (j := 0)
-  have h2 : finSuccEquiv k 2 (X 2) = Polynomial.C (X 1) := finSuccEquiv_X_succ (j := 1)
-  have hC : ∀ a : k, finSuccEquiv k 2 (MvPolynomial.C a) = Polynomial.C (MvPolynomial.C a) :=
-    fun a ↦ (finSuccEquiv k 2).commutes a
+  have h1 : MvPolynomial.finSuccEquiv k 2 (X 1) = Polynomial.C (X 0) := finSuccEquiv_X_succ (j := 0)
+  have h2 : MvPolynomial.finSuccEquiv k 2 (X 2) = Polynomial.C (X 1) := finSuccEquiv_X_succ (j := 1)
+  have hC : ∀ a : k, MvPolynomial.finSuccEquiv k 2 (MvPolynomial.C a) = Polynomial.C (MvPolynomial.C a) :=
+    fun a ↦ (MvPolynomial.finSuccEquiv k 2).commutes a
   simp only [h1, h2, hC]
   have : ∀ (q : Polynomial (MvPolynomial (Fin 2) k)), q = Polynomial.X ^ 3 +
       (Polynomial.C (MvPolynomial.C C.a₂ * X 1) * Polynomial.X ^ 2 +
@@ -543,7 +543,7 @@ theorem mem_span_of_aeval_eq_zero (D : Data 𝒜 3) {x y : A} (hx : x ∈ 𝒜 1
     (hC : aeval ![x, y, D.Z] C.toProjective.polynomial = 0) {p : MvPolynomial (Fin 3) k}
     (hp : aeval ![x, y, D.Z] p = 0) : p ∈ Ideal.span {C.toProjective.polynomial} := by
   set F := C.toProjective.polynomial
-  set Φ := finSuccEquiv k 2
+  set Φ := MvPolynomial.finSuccEquiv k 2
   obtain ⟨hmon, hdeg⟩ := monic_finSuccEquiv_neg_polynomial C
   set r := Φ.symm (Φ p %ₘ Φ (-F))
   have hpr : p = r + (-F) * Φ.symm (Φ p /ₘ Φ (-F)) := by

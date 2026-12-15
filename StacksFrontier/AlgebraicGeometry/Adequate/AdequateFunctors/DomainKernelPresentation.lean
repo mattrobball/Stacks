@@ -53,9 +53,10 @@ No `@[stacks]` attribute is placed here: this is a reduction of 06V3 on a restri
 * [Stacks Project, Tag 06V3](https://stacks.math.columbia.edu/tag/06V3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u u₁ v₁
 
@@ -116,3 +117,4 @@ public lemma isAdequate_kernel_of_moduleExtensionLift
 end AdequateFunctor
 
 end
+end Stacks

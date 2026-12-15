@@ -22,13 +22,15 @@ laws of the derived pullbacks of the small étale topoi and of the Zariski topoi
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 
@@ -41,7 +43,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W' W T' T : BigFppfOver B S hS} (p : W' ⟶ W) (q : W ⟶ T) (r : W' ⟶ T') (s : T' ⟶ T)
   (hw : representedSpaceMap B S hS p ≫ representedSpaceMap B S hS q =
     representedSpaceMap B S hS r ≫ representedSpaceMap B S hS s)
@@ -54,13 +56,13 @@ agree, read through the composition laws of the small étale and of the Zariski 
 pullbacks. -/
 theorem representedZariskiToposDerivedPullbackCompIso_cube
     (Y : DerivedCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (J := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.J)
-      (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos.O)))) :
+      (J := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).J)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)).O)))) :
     (representedZariskiToposDerivedPullbackCompIso B S hS p).inv.app
         ((derivedPullback
-          (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos)
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos)
-          (B.inclusion.map q.left).zariskiRingedToposHom).obj Y) ≫
+          (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)))
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)))
+          (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map q.left))).obj Y) ≫
       (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS p)).map
         ((representedZariskiToposDerivedPullbackCompIso B S hS q).inv.app Y) ≫
       ((smallEtaleDerivedModulePullbackCompIso B S hS (representedSpaceMap B S hS p)
@@ -79,9 +81,9 @@ theorem representedZariskiToposDerivedPullbackCompIso_cube
           (B.inclusion.map s.left) w₀).hom.app Y) ≫
       (representedZariskiToposDerivedPullbackCompIso B S hS r).inv.app
         ((derivedPullback
-          (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS T').zariskiRingedTopos)
-          (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos)
-          (B.inclusion.map s.left).zariskiRingedToposHom).obj Y) ≫
+          (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T')))
+          (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)))
+          (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map s.left))).obj Y) ≫
       (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS r)).map
         ((representedZariskiToposDerivedPullbackCompIso B S hS s).inv.app Y) := by
   have w : p ≫ q = r ≫ s := yoneda.map_injective (by
@@ -91,12 +93,12 @@ theorem representedZariskiToposDerivedPullbackCompIso_cube
         (representedSpace W)))
     (ET' := (smallEtaleRingedTopos B S hS (representedSpace T'))) (EW' :=
       (smallEtaleRingedTopos B S hS (representedSpace W')))
-    (ZT := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos) (ZW :=
-      (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos) (ZT' :=
-        (representedSchemeRepresentedZariskiRingedToposHom B S hS T').zariskiRingedTopos) (ZW' :=
-          (representedSchemeRepresentedZariskiRingedToposHom B S hS W').zariskiRingedTopos)
-    (B.inclusion.map q.left).zariskiRingedToposHom (B.inclusion.map p.left).zariskiRingedToposHom
-      (B.inclusion.map s.left).zariskiRingedToposHom (B.inclusion.map r.left).zariskiRingedToposHom
+    (ZT := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T))) (ZW :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W))) (ZT' :=
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T'))) (ZW' :=
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W')))
+    (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map q.left)) (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map p.left))
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map s.left)) (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map r.left))
     (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS q))
       (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS p))
         (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS s))
@@ -118,21 +120,21 @@ theorem representedZariskiToposDerivedPullbackCompIso_cube
     (Scheme.zariskiSquarePullbackModulesIso (B.inclusion.map p.left) (B.inclusion.map q.left)
       (B.inclusion.map r.left) (B.inclusion.map s.left) w₀)
     (derivedPullback
-      (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos)
-      (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos)
-      (B.inclusion.map q.left).zariskiRingedToposHom) HEq.rfl
+      (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)))
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map q.left))) HEq.rfl
     (derivedPullback
-      (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS W').zariskiRingedTopos)
-      (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS W).zariskiRingedTopos)
-      (B.inclusion.map p.left).zariskiRingedToposHom) HEq.rfl
+      (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W')))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W)))
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map p.left))) HEq.rfl
     (derivedPullback
-      (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS T').zariskiRingedTopos)
-      (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS T).zariskiRingedTopos)
-      (B.inclusion.map s.left).zariskiRingedToposHom) HEq.rfl
+      (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T')))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T)))
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map s.left))) HEq.rfl
     (derivedPullback
-      (X := (representedSchemeRepresentedZariskiRingedToposHom B S hS W').zariskiRingedTopos)
-      (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS T').zariskiRingedTopos)
-      (B.inclusion.map r.left).zariskiRingedToposHom) HEq.rfl
+      (X := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS W')))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS T')))
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposHom (B.inclusion.map r.left))) HEq.rfl
     (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS q)) HEq.rfl
       (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS p)) HEq.rfl
         (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS s)) HEq.rfl
@@ -170,17 +172,17 @@ theorem representedZariskiToposDerivedPullbackCompIso_cube
         (fun M => by delta representedZariskiPullbackModulesSquareApp; heq_congr_full)
       (representedZariskiPullbackModulesSquareApp B S hS r)
         (fun M => by delta representedZariskiPullbackModulesSquareApp; heq_congr_full)
-      (fun M => (B.inclusion.map p.left).zariskiPullbackModulesIsoSchemeModules.hom.app _ ≫
-          (Scheme.Modules.pullback (B.inclusion.map p.left)).map
-            ((B.inclusion.map q.left).zariskiPullbackModulesIsoSchemeModules.hom.app M) ≫
-          (Scheme.Modules.pullbackComp (B.inclusion.map p.left)
+      (fun M => (AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoSchemeModules (B.inclusion.map p.left)).hom.app _ ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map p.left)).map
+            ((AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoSchemeModules (B.inclusion.map q.left)).hom.app M) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map p.left)
             (B.inclusion.map q.left)).hom.app M ≫
-          (Scheme.Modules.pullbackCongr w₀).hom.app M ≫
-          (Scheme.Modules.pullbackComp (B.inclusion.map r.left)
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr w₀).hom.app M ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (B.inclusion.map r.left)
             (B.inclusion.map s.left)).inv.app M ≫
-          (Scheme.Modules.pullback (B.inclusion.map r.left)).map
-            ((B.inclusion.map s.left).zariskiPullbackModulesIsoSchemeModules.inv.app M) ≫
-          (B.inclusion.map r.left).zariskiPullbackModulesIsoSchemeModules.inv.app _)
+          (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map r.left)).map
+            ((AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoSchemeModules (B.inclusion.map s.left)).inv.app M) ≫
+          (AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIsoSchemeModules (B.inclusion.map r.left)).inv.app _)
       (fun M => by heq_congr_full)
       (fun M => (RingedToposHom.pullbackModulesCompIso
         (X := smallEtaleRingedTopos B S hS (representedSpace W'))
@@ -213,3 +215,4 @@ theorem representedZariskiToposDerivedPullbackCompIso_cube
           (by heq_congr)))) Y
   exact eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq H) (by heq_congr)))
 end AlgebraicGeometry.Space
+end Stacks

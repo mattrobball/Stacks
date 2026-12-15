@@ -114,8 +114,8 @@ theorem isClosedImmersion_sigmaMap {I : Type v} [Finite I] {X Y : I → Scheme.{
     fun i ↦ ?_
   change IsClosedImmersion (pullback.snd (Limits.Sigma.map f) (Sigma.ι Y i))
   rw [← MorphismProperty.cancel_left_of_respectsIso @IsClosedImmersion
-      (isPullback_sigmaMap f i).isoPullback.hom,
-    (isPullback_sigmaMap f i).isoPullback_hom_snd]
+      (AlgebraicGeometry.isPullback_sigmaMap f i).isoPullback.hom,
+    (AlgebraicGeometry.isPullback_sigmaMap f i).isoPullback_hom_snd]
   exact hf i
 
 /-- **A coproduct of finitely many H-projective morphisms is H-projective.** The closed immersions
@@ -123,27 +123,27 @@ into the relative projective spaces of the members are pushed into a common `ℙ
 together, which is a closed immersion into `ℙᴺ` over the coproduct because coproducts of schemes
 are universal colimits. -/
 theorem isProjectiveMorphism_sigmaMap {I : Type v} [Finite I] {X Y : I → Scheme.{u}}
-    (f : ∀ i, X i ⟶ Y i) (hf : ∀ i, IsProjectiveMorphism (f i)) :
-    IsProjectiveMorphism (Limits.Sigma.map f) := by
+    (f : ∀ i, X i ⟶ Y i) (hf : ∀ i, AlgebraicGeometry.IsProjectiveMorphism (f i)) :
+    AlgebraicGeometry.IsProjectiveMorphism (Limits.Sigma.map f) := by
   classical
   let : Fintype I := Fintype.ofFinite I
   choose n a ha haf using hf
   let N := Finset.univ.sup n
   have hn (i : I) : n i ≤ N := Finset.le_sup (Finset.mem_univ i)
-  choose b hb hbf using fun i ↦ exists_isClosedImmersion_projectiveSpaceOver (Y i) (hn i)
+  choose b hb hbf using fun i ↦ AlgebraicGeometry.exists_isClosedImmersion_projectiveSpaceOver (Y i) (hn i)
   let c (i : I) := a i ≫ b i
   have hc (i : I) : IsClosedImmersion (c i) := by
     have := ha i
     have := hb i
     exact IsClosedImmersion.comp _ _
-  have hcf (i : I) : c i ≫ (projectiveSpaceOver N (Y i) ↘ Y i) = f i := by
+  have hcf (i : I) : c i ≫ (AlgebraicGeometry.projectiveSpaceOver N (Y i) ↘ Y i) = f i := by
     simp only [c, Category.assoc, hbf, haf]
-  let P := projectiveSpaceAtUniverse.{u} N
+  let P := AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N
   have hpb : IsPullback
       (Limits.Sigma.map (fun i ↦ pullback.fst (terminal.from (Y i)) (terminal.from P)))
-      (Sigma.desc (fun i ↦ pullback.snd (terminal.from (Y i)) (terminal.from P)))
+      (Limits.Sigma.desc (fun i ↦ pullback.snd (terminal.from (Y i)) (terminal.from P)))
       (terminal.from (∐ Y)) (terminal.from P) :=
-    (isUniversalColimit_sigmaCofan Y).isPullback_of_isColimit_right
+    (AlgebraicGeometry.isUniversalColimit_sigmaCofan Y).isPullback_of_isColimit_right
       (fun i ↦ terminal.from (Y i)) (terminal.from (∐ Y)) (terminal.from P)
       (fun i ↦ pullback.fst (terminal.from (Y i)) (terminal.from P))
       (fun i ↦ pullback.snd (terminal.from (Y i)) (terminal.from P))
@@ -170,7 +170,7 @@ theorem singleton_mem_etalePrecoverage_sigmaDesc {S : Scheme.{u}} {I : Type v} [
     HasRingHomProperty.instIsZariskiLocalAtSource
   obtain ⟨hcover, hprop⟩ := (Scheme.ofArrows_mem_precoverage_iff _).mp hf
   refine (Scheme.singleton_mem_precoverage_iff
-    (@Etale : MorphismProperty Scheme.{u}) (Sigma.desc f)).mpr
+    (@Etale : MorphismProperty Scheme.{u}) (Limits.Sigma.desc f)).mpr
       ⟨fun s ↦ ?_, IsZariskiLocalAtSource.sigmaDesc hprop⟩
   obtain ⟨i, y, rfl⟩ := hcover s
   exact ⟨Sigma.ι X i y, by simp [← Scheme.Hom.comp_apply]⟩
@@ -185,9 +185,9 @@ This is the input of `exists_nonEffectiveDescentData_projective`, not a statemen
 [Stacks, Tag 08KF] is proved by a different construction, see the module docstring. -/
 def EtaleProjectiveNonEffectiveFamily : Prop :=
   ∃ (S : Scheme.{u}) (I : Type u) (_ : Finite I) (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-      (D : DescentData f),
+      (D : AlgebraicGeometry.DescentData f),
     Presieve.ofArrows X f ∈ Scheme.etalePrecoverage S ∧
-      (∀ i, IsProjectiveMorphism (D.obj i).hom) ∧ ¬ D.IsFamilyEffective
+      (∀ i, AlgebraicGeometry.IsProjectiveMorphism (D.obj i).hom) ∧ ¬ D.IsFamilyEffective
 
 /-! ### From a family to a single morphism -/
 
@@ -195,25 +195,25 @@ def EtaleProjectiveNonEffectiveFamily : Prop :=
 relative to a family is not effective, then neither is the corresponding descent datum relative to
 the morphism out of the coproduct of the family. -/
 theorem not_isEffective_familyCoproduct {S : Scheme.{u}} {I : Type v} [Small.{u} I]
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S} {D : DescentData f}
+    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S} {D : AlgebraicGeometry.DescentData f}
     (hD : ¬ D.IsFamilyEffective) :
-    ¬ ((DescentData.familyCoproductEquivalence f).equivalence.functor.obj D).IsEffective :=
-  fun h ↦ hD (DescentData.isFamilyEffective_of_coproduct f
-    (DescentData.isFamilyEffective_of_isEffective h))
+    ¬ ((AlgebraicGeometry.DescentData.familyCoproductEquivalence f).equivalence.functor.obj D).IsEffective :=
+  fun h ↦ hD (AlgebraicGeometry.DescentData.isFamilyEffective_of_coproduct f
+    (AlgebraicGeometry.DescentData.isFamilyEffective_of_isEffective h))
 
 /-- **The member over the coproduct is projective when the members of the family are.** The member
 of the corresponding descent datum over the coproduct is the coproduct of the members of the
 original datum, so H-projectivity of the members gives projectivity of that member. -/
 theorem isProjective_familyCoproduct {S : Scheme.{u}} {I : Type v} [Finite I] [Small.{u} I]
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S} (D : DescentData f)
-    (hD : ∀ i, IsProjectiveMorphism (D.obj i).hom) :
-    IsProjective
-      ((((DescentData.familyCoproductEquivalence f).equivalence.functor.obj D).obj ()).hom) := by
-  let o := (DescentData.familyCoproductEquivalence f).objIso D
+    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S} (D : AlgebraicGeometry.DescentData f)
+    (hD : ∀ i, AlgebraicGeometry.IsProjectiveMorphism (D.obj i).hom) :
+    AlgebraicGeometry.IsProjective
+      ((((AlgebraicGeometry.DescentData.familyCoproductEquivalence f).equivalence.functor.obj D).obj ()).hom) := by
+  let o := (AlgebraicGeometry.DescentData.familyCoproductEquivalence f).objIso D
   have : IsIso o.inv.left :=
     inferInstanceAs (IsIso ((Over.forget (∐ X)).mapIso o.symm).hom)
-  refine IsProjectiveMorphism.isProjective ?_
-  refine IsProjectiveMorphism.of_iso (asIso o.inv.left) (Iso.refl (∐ X)) ?_
+  refine AlgebraicGeometry.IsProjectiveMorphism.isProjective ?_
+  refine AlgebraicGeometry.IsProjectiveMorphism.of_iso (asIso o.inv.left) (Iso.refl (∐ X)) ?_
     (isProjectiveMorphism_sigmaMap (fun i ↦ (D.obj i).hom) hD)
   simp
 
@@ -227,13 +227,13 @@ hypothesis by
 theorem exists_nonEffectiveDescentData_projective
     (hW : EtaleProjectiveNonEffectiveFamily.{u}) :
     ∃ (S X : Scheme.{u}) (f : X ⟶ S)
-      (D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ f)),
+      (D : AlgebraicGeometry.DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ f)),
       Presieve.singleton f ∈ Scheme.etalePrecoverage S ∧
-        IsProjective (D.obj ()).hom ∧ ¬ D.IsEffective := by
+        AlgebraicGeometry.IsProjective (D.obj ()).hom ∧ ¬ D.IsEffective := by
   obtain ⟨S, I, hI, X, f, D, hcover, hprojective, heffective⟩ := hW
   have : Finite I := hI
-  exact ⟨S, ∐ X, Sigma.desc f,
-    (DescentData.familyCoproductEquivalence f).equivalence.functor.obj D,
+  exact ⟨S, ∐ X, Limits.Sigma.desc f,
+    (AlgebraicGeometry.DescentData.familyCoproductEquivalence f).equivalence.functor.obj D,
     singleton_mem_etalePrecoverage_sigmaDesc f hcover,
     isProjective_familyCoproduct D hprojective,
     not_isEffective_familyCoproduct heffective⟩

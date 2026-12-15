@@ -60,10 +60,11 @@ solution `𝒪'_ξ` in `StacksFrontier/Deformation/ToposThickening/SolutionPusho
 * [Stacks Project, Tag 08UJ](https://stacks.math.columbia.edu/tag/08UJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe t u v' u' w'
@@ -75,7 +76,7 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 open CompatibleFirstOrderThickening in
 /-- **Stacks Project, Tag 08UK.** For the square-zero extension problem of [Stacks 08UF] — a
@@ -119,3 +120,4 @@ theorem exists_addTorsor_isomorphismClasses (S : RingedToposExtensionProblem X B
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

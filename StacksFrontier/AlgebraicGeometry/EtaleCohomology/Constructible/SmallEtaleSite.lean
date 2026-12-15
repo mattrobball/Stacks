@@ -40,19 +40,21 @@ cut out of a chosen big étale site.
 * [Stacks Project, Tag 05BE](https://stacks.math.columbia.edu/tag/05BE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- A sheaf of `Λ`-modules on the small étale site of `X`, with `Λ` Noetherian, is
 *constructible* if every affine open `U` of `X` has a finite partition into constructible locally
 closed subschemes on each of which the inverse image of the sheaf is locally constant of finite
 type. -/
-abbrev IsConstructibleEtaleModuleSheaf (X : Scheme.{u}) (Λ : Type v) [CommRing Λ]
+abbrev IsConstructibleEtaleModuleSheaf (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [CommRing Λ]
     [IsNoetherianRing Λ] (F : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v w} Λ)) :
     Prop :=
   ∀ U : X.affineOpens, ∃ s : ConstructibleStratification X U.val, ∀ i,
@@ -63,7 +65,7 @@ abbrev IsConstructibleEtaleModuleSheaf (X : Scheme.{u}) (Λ : Type v) [CommRing 
         (ModuleCat.{max (u + 1) v w} Λ) X.smallEtaleTopology (s.piece i).smallEtaleTopology).obj F)
 
 /-- Constructibility of an étale sheaf of modules is invariant under isomorphism. -/
-instance isClosedUnderIsomorphisms_isConstructibleEtaleModuleSheaf (X : Scheme.{u})
+instance isClosedUnderIsomorphisms_isConstructibleEtaleModuleSheaf (X : AlgebraicGeometry.Scheme.{u})
     (Λ : Type v) [CommRing Λ] [IsNoetherianRing Λ] :
     ObjectProperty.IsClosedUnderIsomorphisms (IsConstructibleEtaleModuleSheaf.{u, v, w} X Λ) where
   of_iso e hF U := by
@@ -73,3 +75,4 @@ instance isClosedUnderIsomorphisms_isConstructibleEtaleModuleSheaf (X : Scheme.{
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

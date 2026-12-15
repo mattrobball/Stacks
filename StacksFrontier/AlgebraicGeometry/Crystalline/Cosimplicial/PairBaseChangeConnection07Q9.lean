@@ -52,6 +52,7 @@ This is the morphism of cosimplicial pairs along `g` that the proof of
 * [Stacks Project, Remark 60.17.6, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -63,12 +64,12 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Simplicial
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 /-- **A linear equivalence induces a linear equivalence of adic completions**, linear over the
 uncompleted ring (Mathlib's `AdicCompletion.congr` is linear over the completed ring). -/
@@ -169,7 +170,7 @@ variable (V : CosimplicialCompletedModule.{u, u, u} E p) (g : E.Hom E')
       (V.carrier 0) ≃ₗ[E.completedRing p b] V.carrier b)
   (hbeta : ∀ (b : ℕ) (x : E.completedRing p b) (m : V.carrier 0),
     letI := E.coprojectionAlgebra p b
-    beta b (AdicCompletion.of (pAdicIdeal (A := E.completedRing p b) p)
+    beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
         (E.completedRing p b ⊗[E.completedRing p 0] V.carrier 0) (x ⊗ₜ[E.completedRing p 0] m)) =
       x • V.map (CosimplicialDPAlgebra.coprojection b) m)
 
@@ -256,7 +257,7 @@ def pullbackBeta07Q9 (b : ℕ) :
       (E'.completedRing p b) (V.carrier 0)).trans
     ((CompletedConnection.baseChangeCompositeEquiv p (E.completedRing p 0) (E.completedRing p b)
         (E'.completedRing p b) (V.carrier 0)).symm.trans
-      (adicCompletionCongr07Q9 (pAdicIdeal (A := E'.completedRing p b) p)
+      (adicCompletionCongr07Q9 (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p)
         (LinearEquiv.baseChange (E.completedRing p b) (E'.completedRing p b) _ _ (beta b))))
 
 include hbeta in
@@ -297,7 +298,7 @@ theorem pullbackBeta07Q9_inclusion_inclusion (b : ℕ) (m : V.carrier 0) :
       (E.completedRing p b) (V.carrier 0) m) =
       V.map (CosimplicialDPAlgebra.coprojection b) m := by
     rw [CompletedConnection.baseChangeInclusion_apply, hbeta, one_smul]
-  change adicCompletionCongr07Q9 (pAdicIdeal (A := E'.completedRing p b) p)
+  change adicCompletionCongr07Q9 (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p)
       (LinearEquiv.baseChange (E.completedRing p b) (E'.completedRing p b) _ _ (beta b))
       ((CompletedConnection.baseChangeCompositeEquiv p (E.completedRing p 0)
         (E.completedRing p b) (E'.completedRing p b) (V.carrier 0)).symm
@@ -317,7 +318,7 @@ include hbeta in
 theorem pullbackBeta07Q9_tmul (b : ℕ) (x : E'.completedRing p b)
     (m : (V.pullback07Q9 g).carrier 0) :
     letI := E'.coprojectionAlgebra p b
-    V.pullbackBeta07Q9 g beta b (AdicCompletion.of (pAdicIdeal (A := E'.completedRing p b) p)
+    V.pullbackBeta07Q9 g beta b (AdicCompletion.of (DividedPowers.pAdicIdeal (A := E'.completedRing p b) p)
         (E'.completedRing p b ⊗[E'.completedRing p 0] (V.pullback07Q9 g).carrier 0)
         (x ⊗ₜ[E'.completedRing p 0] m)) =
       x • (V.pullback07Q9 g).map (CosimplicialDPAlgebra.coprojection b) m := by
@@ -556,3 +557,4 @@ end CosimplicialCompletedModule
 end Crystalline
 
 end
+end Stacks

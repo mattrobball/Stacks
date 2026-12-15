@@ -39,9 +39,10 @@ structures are carried as variables and the body of
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Deformation.ToposThickening
 
@@ -52,15 +53,16 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {x : CoherentObject D}
   (hx : (coherentCFG D).val.p.obj x = Deformation.Artin.algebraOver A B S hS toS hA)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)] (hflat : IsFlat B S hS D.f.hom)
 
 section Generic
 
@@ -95,9 +97,9 @@ of `Spec A ⊂ Spec A[M]` and `Spec A ⊂ Spec A[N]` are compatible with `Spec A
 `Y`. -/
 theorem thickeningLiftDifference_pullback_thickeningTestSchemeMap
     (hgen : ∀ {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
       (r : T' ⟶ ξ.T) (hr : h ≫ r = 𝟙 ξ.T)
       (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
       (hfl : IsFlat B S hS (D.projection T').hom)
@@ -177,9 +179,9 @@ naturality along morphisms of split first order thickenings compatible with the 
 theorem tangentLiftDifferencePullback_of_pullback {M N : Deformation.Artin.SiteModule A B}
     (f : M ⟶ N)
     (hgen : ∀ {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
       (r : T' ⟶ ξ.T) (hr : h ≫ r = 𝟙 ξ.T)
       (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
       (hfl : IsFlat B S hS (D.projection T').hom)
@@ -221,9 +223,9 @@ thickenings compatible with the retractions (`hgen`, the shape of
 `AlgebraicGeometry.Space.CoherentSituation.thickeningLiftDifference_pullback`). -/
 theorem chartTangentEquiv_map {M N : Deformation.Artin.SiteModule A B} (f : M ⟶ N)
     (hgen : ∀ {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y} {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ξ.T.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'.left)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'₂.left)]
       (r : T' ⟶ ξ.T) (hr : h ≫ r = 𝟙 ξ.T)
       (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
       (hfl : IsFlat B S hS (D.projection T').hom)
@@ -261,3 +263,4 @@ theorem chartTangentEquiv_map {M N : Deformation.Artin.SiteModule A B} (f : M �
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

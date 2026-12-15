@@ -24,9 +24,11 @@ the residue field extensions is algebraic.
 * [Stacks Project, Tag 0GTE](https://stacks.math.columbia.edu/tag/0GTE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- An ideal avoiding finitely many incomparable prime ideals contains an element whose image is
 transcendental over each of the prescribed subfields of the residue fields. -/
@@ -98,3 +100,4 @@ theorem exists_mem_ideal_transcendental_residue
 end Ideal
 
 end
+end Stacks

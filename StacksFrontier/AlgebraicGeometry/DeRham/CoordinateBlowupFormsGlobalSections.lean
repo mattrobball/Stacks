@@ -67,7 +67,7 @@ variable (R : Type u) [CommRing R] (m n : ℕ)
 
 /-- The ideal sheaf of the centre of the standard coordinate blowup is of finite type. -/
 theorem isFiniteType_coordinateIdeal :
-    (Stacks.MoreMorphisms.coordinateIdeal R m n).IsFiniteType := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (Stacks.MoreMorphisms.coordinateIdeal R m n)) := by
   intro U
   have hle : U ≤ Stacks.MoreMorphisms.topAffineOpen R m n :=
     (le_top : (U : (coordinateAmbient R m n).Opens) ≤ ⊤)
@@ -96,21 +96,21 @@ instance quasiSeparated_coordinateBlowupToAmbient :
 /-- The sheaf `Ω^a_{X/S}` of relative differential `a`-forms of the coordinate ambient space is
 quasi-coherent. -/
 theorem isQuasicoherent_coordinateAmbientForms (a : ℕ) :
-    (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n)
       (a : ℤ)).IsQuasicoherent :=
-  Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
+  AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
 
 /-- The direct image `b_*Ω^a_{L/S}` of the sheaf of relative differential `a`-forms of the
 coordinate blowup is quasi-coherent. -/
 theorem isQuasicoherent_pushforward_coordinateBlowupForms (a : ℕ) :
     ((Scheme.Modules.pushforward (coordinateBlowupToAmbient R m n)).obj
-      (Scheme.Hom.relativeDifferentialForms
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
         (coordinateBlowupToAmbient R m n ≫ coordinateAmbientToBase R m n)
         (a : ℤ))).IsQuasicoherent :=
-  have : (Scheme.Hom.relativeDifferentialForms
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
       (coordinateBlowupToAmbient R m n ≫ coordinateAmbientToBase R m n)
       (a : ℤ)).IsQuasicoherent :=
-    Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ a
   inferInstance
 
 /-! ### The reduction of clause (1) to global sections -/
@@ -136,7 +136,7 @@ theorem isIso_coordinateBlowupFormsDirectImage_of_isIso_appTop (a : ℕ)
 theorem coordinateBlowupFormsDirectImage_eq (a : ℕ) :
     coordinateBlowupFormsDirectImage R m n a =
       (Scheme.Modules.pullbackPushforwardAdjunction (coordinateBlowupToAmbient R m n)).unit.app
-          (Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coordinateAmbientToBase R m n) (a : ℤ)) ≫
         (Scheme.Modules.pushforward (coordinateBlowupToAmbient R m n)).map
           (blowupFormsPullbackMap R m n a) :=
   rfl

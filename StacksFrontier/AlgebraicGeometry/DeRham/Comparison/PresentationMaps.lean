@@ -46,7 +46,7 @@ universe u
 namespace Stacks.DeRham
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {n : ℕ}
-  (P : Algebra.Presentation A B (Fin n) (Fin n)) [P.IsRelativeGlobalCompleteIntersection]
+  (P : Algebra.Presentation A B (Fin n) (Fin n)) [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
 
 /-- The conormal module of a square relative global complete intersection presentation is
 free. -/
@@ -54,7 +54,7 @@ theorem nonempty_basis_cotangent :
     Nonempty (Module.Basis (Fin n) B P.toExtension.Cotangent) :=
   ⟨(Algebra.Presentation.exists_basis_cotangent_relation P).choose⟩
 
-omit [P.IsRelativeGlobalCompleteIntersection] in
+omit [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] in
 /-- The cotangent space of a presentation by `n` variables is free of rank `n`. -/
 theorem nonempty_basis_cotangentSpace :
     Nonempty (Module.Basis (Fin n) B P.toExtension.CotangentSpace) :=

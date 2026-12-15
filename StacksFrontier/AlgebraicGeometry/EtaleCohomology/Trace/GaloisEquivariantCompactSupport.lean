@@ -45,7 +45,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   Stacks.GroupCohomology.preservesFiniteColimits_continuousModuleToModuleCat
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 /-- **Forgetting the Galois action on `RΓ^Gal_c(X_k̄, -)` gives `RΓ_c(X_k̄, -)`**, naturally in the
@@ -55,8 +55,8 @@ bounded below complex: the composite of `K ↦ RΓ^Gal(X̄_k̄, j_! K)` with the
 def galoisCompactSupportForgetNatIso :
     (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus ⋙
         DerivedCategory.Plus.Q ⋙ galoisDerivedGlobalSections Λ (Over.mk j.toBase) kbar ⋙
-          (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
-            (kbar ≃ₐ[k] kbar)).mapDerivedCategoryPlus ≅
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ
+            (kbar ≃ₐ[k] kbar))) ≅
       (etaleModuleExtensionByZero.{u, 0} Λ j.immersion).mapCochainComplexPlus ⋙
         (etaleModuleInverseImage.{u, 0} Λ
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus ⋙
@@ -65,14 +65,14 @@ def galoisCompactSupportForgetNatIso :
   Functor.isoWhiskerLeft _
     (Functor.isoWhiskerLeft _ (galoisDerivedGlobalSectionsForgetIso Λ (Over.mk j.toBase) kbar) ≪≫
       (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (Functor.mapDerivedCategoryPlusQIso
+      Functor.isoWhiskerRight (CategoryTheory.Functor.mapDerivedCategoryPlusQIso
         (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj (Over.mk j.toBase) kbar))) _ ≪≫
       Functor.associator _ _ _)
 
 /-- **`RΓ^Gal_c(X_k̄, K)`, forgetting the action, is `RΓ_c(X_k̄, K)`** of Remark 03UI (2). -/
 def galoisCompactSupportForgetIso (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :
-    (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k]
-        kbar)).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λ (kbar ≃ₐ[k]
+        kbar))).obj
         (galoisDerivedCompactSupport Λ f j kbar K) ≅
       galoisCompactSupportCohomology.{u, 0} Λ f j kbar K :=
   (galoisCompactSupportForgetNatIso Λ f j kbar).app K

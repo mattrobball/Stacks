@@ -68,15 +68,17 @@ extension of the two identity arrows.
 * [Stacks Project, Tag 04RK](https://stacks.math.columbia.edu/tag/04RK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- An open subspace of the arrow space of a groupoid in algebraic spaces which is itself a
@@ -211,3 +213,4 @@ abbrev IsQuasiSplitAt (G : GroupoidInAlgebraicSpaces C S hS B)
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

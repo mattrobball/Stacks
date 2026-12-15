@@ -31,15 +31,17 @@ is the private `restrictScalars_commStalk_smul` of the forward file, reached by 
 * [Stacks Project, Tag 05NE](https://stacks.math.columbia.edu/tag/05NE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 omit f in
 /-- Flatness over `A` transports to flatness over `B`, acting through `φ : B →+* C`, along a
@@ -83,3 +85,4 @@ theorem isFlatOver_of_isFlat_scalarRestriction (F : OXMod.{u, u} X.toRingedSpace
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

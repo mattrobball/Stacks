@@ -131,10 +131,11 @@ by the Hausdorff property (`IsHausdorff.haus'`).  Hence `K = (f₁, …, f_r)`
 (`fg_of_approx_generators`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 
-open AdicCompletion
+open _root_.AdicCompletion
 
 /-- The degree-`n` leading-form space `J^n / J^{n+1}`, realized as the quotient of
 the `S`-submodule `J^n ⊆ S` by (the restriction of) `J^{n+1}`. -/
@@ -561,3 +562,4 @@ lemma star_pow_eq_span_monomials
         rw [← hmon, ← hνeq]
 
 end
+end Stacks

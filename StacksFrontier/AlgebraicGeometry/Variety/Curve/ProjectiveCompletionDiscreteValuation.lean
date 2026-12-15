@@ -123,7 +123,7 @@ theorem ringKrullDim_stalk_eq_one_of_notMem_genericPoints (k : Type u) [Field k]
     ringKrullDim (Z.presheaf.stalk z) = 1 := by
   obtain ⟨η, hηz, hηU⟩ := exists_specializes_mem_of_genericPoints_subset hgeneric z
   have hne : η ≠ z := fun h => hz (h ▸ hηU)
-  have hlt := krullDimOfRing_stalk_lt_of_specialization k Z g hηz hne
+  have hlt := AlgebraicGeometry.krullDimOfRing_stalk_lt_of_specialization k Z g hηz hne
   have hle : ringKrullDim (Z.presheaf.stalk z) ≤ 1 :=
     (Stacks.AlgebraicGeometry.NormalizationQuotient.ringKrullDim_stalk_le_topologicalKrullDim
       Z z).trans hdim
@@ -176,8 +176,8 @@ theorem exists_projective_completion_discreteValuation_of_isHQuasiProjective
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
       letI : IsOpenImmersion j := hj
-      j ≫ q = p ∧ IsProjectiveMorphism q ∧ IsDominant j ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
+      j ≫ q = p ∧ AlgebraicGeometry.IsProjectiveMorphism q ∧ IsDominant j ∧
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base →
           IsClosed ({y} : Set Y) ∧
@@ -188,7 +188,7 @@ theorem exists_projective_completion_discreteValuation_of_isHQuasiProjective
     exists_projective_completion_aux_of_isHQuasiProjective k p hqp hdim
   have : IsOpenImmersion j := hj
   have : LocallyOfFiniteType q := hqft
-  have : IsProper q := isProper_of_isProjectiveMorphism q hproj
+  have : IsProper q := AlgebraicGeometry.isProper_of_isProjectiveMorphism q hproj
   have hjqc : QuasiCompact j := by
     have : QuasiCompact (j ≫ q) := by rw [hjq]; infer_instance
     exact QuasiCompact.of_comp j q
@@ -196,7 +196,7 @@ theorem exists_projective_completion_discreteValuation_of_isHQuasiProjective
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
   -- Step 2: the normalization of the completion in `X`, finite by Tag 0BXS.
   have hfin : IsFinite j.fromNormalization :=
-    isFinite_fromNormalization_of_locallyOfFiniteType_over_field k q p j hjq
+    AlgebraicGeometry.isFinite_fromNormalization_of_locallyOfFiniteType_over_field k q p j hjq
   have : IsFinite j.fromNormalization := hfin
   have : LocallyOfFiniteType j := inferInstance
   have : IsSeparated j := inferInstance
@@ -220,9 +220,9 @@ theorem exists_projective_completion_discreteValuation_of_isHQuasiProjective
         (Spec (CommRingCat.of k))), inferInstance, ?_⟩
     exact Stacks.AmplePullback.isAmple_modulePullback_of_isAffineHom _ _
       (Stacks.ProjectiveSpace.isAmple_projectiveSpaceTwistingSheaf n (Spec (CommRingCat.of k)))
-  have hNproj : IsProjectiveMorphism (j.fromNormalization ≫ q) :=
-    isProjectiveMorphism_iff_isHQuasiProjective_and_isProper.mpr
-      ⟨isHQuasiProjective_of_exists_isAmple _ hNft hNqc hampleN, hNproper⟩
+  have hNproj : AlgebraicGeometry.IsProjectiveMorphism (j.fromNormalization ≫ q) :=
+    AlgebraicGeometry.isProjectiveMorphism_iff_isHQuasiProjective_and_isProper.mpr
+      ⟨AlgebraicGeometry.isHQuasiProjective_of_exists_isAmple _ hNft hNqc hampleN, hNproper⟩
   -- Step 4: the normalization is Noetherian and again of dimension at most one.
   have : IsLocallyNoetherian j.normalization :=
     LocallyOfFiniteType.isLocallyNoetherian (j.fromNormalization ≫ q)
@@ -236,13 +236,13 @@ theorem exists_projective_completion_discreteValuation_of_isHQuasiProjective
       (j.fromNormalization ≫ q) hcomp hNdense).trans hdim
   -- Step 5: clause (3), the boundary is a finite set of closed points.
   have hNgen : genericPoints j.normalization ⊆ Set.range j.toNormalization.base :=
-    (isDominant_iff_genericPoints_subset_range j.toNormalization).mp inferInstance
+    (AlgebraicGeometry.isDominant_iff_genericPoints_subset_range j.toNormalization).mp inferInstance
   obtain ⟨hfinite, hclosed⟩ :=
     finite_compl_of_genericPoints_subset j.toNormalization.isOpenEmbedding.isOpen_range
       hNdim hNgen
   -- Step 6: clause (2), scheme-theoretic density, from reducedness of the normalization.
   have hNstd :
-      Scheme.Opens.IsSchemeTheoreticallyDense j.toNormalization.opensRange := by
+      AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.toNormalization.opensRange := by
     intro V
     have hU : Dense (j.toNormalization.opensRange : Set j.normalization) := by
       simpa only [Scheme.Hom.coe_opensRange] using hNdense
@@ -251,7 +251,7 @@ theorem exists_projective_completion_discreteValuation_of_isHQuasiProjective
     have : AlgebraicGeometry.IsReduced V.toScheme := inferInstance
     exact IsSchemeTheoreticallyDominant.of_isDominant _
   -- Step 7: clause (4), the boundary local rings are discrete valuation rings.
-  have hNagata : IsNagataScheme Y := isNagataScheme_of_locallyOfFiniteType_over_field k q
+  have hNagata : IsNagataScheme Y := AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType_over_field k q
   refine ⟨j.normalization, j.fromNormalization ≫ q, j.toNormalization, inferInstance, hcomp,
     hNproj, inferInstance, hNstd, hfinite, fun y hy => ⟨hclosed y hy, ?_⟩⟩
   have hdim1 : ringKrullDim (j.normalization.presheaf.stalk y) = 1 :=
@@ -263,7 +263,7 @@ theorem exists_projective_completion_discreteValuation_of_isHQuasiProjective
     change j.toNormalization.base ((j.toNormalization.fiberHomeo y z).val) = y at hp
     rw [Scheme.Hom.fiberHomeo_apply] at hp
     exact hp
-  exact isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber j hNagata y hdim1 hempty
+  exact AlgebraicGeometry.isDiscreteValuationRing_stalk_normalization_of_isEmpty_fiber j hNagata y hdim1 hempty
 
 /-- The projective completion with discrete valuation boundary, with a superfluous hypothesis.
 
@@ -281,8 +281,8 @@ theorem exists_projective_completion_discreteValuation
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
       letI : IsOpenImmersion j := hj
-      j ≫ q = p ∧ IsProjectiveMorphism q ∧ IsDominant j ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
+      j ≫ q = p ∧ AlgebraicGeometry.IsProjectiveMorphism q ∧ IsDominant j ∧
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base →
           IsClosed ({y} : Set Y) ∧
@@ -307,8 +307,8 @@ theorem exists_projective_completion_discreteValuation_of_isReduced
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (CommRingCat.of k)) (j : X ⟶ Y) (hj : IsOpenImmersion j),
       letI : IsOpenImmersion j := hj
-      j ≫ q = p ∧ IsProjectiveMorphism q ∧ IsDominant j ∧
-        Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
+      j ≫ q = p ∧ AlgebraicGeometry.IsProjectiveMorphism q ∧ IsDominant j ∧
+        AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense j.opensRange ∧
         ((Set.range j.base)ᶜ).Finite ∧
         ∀ y : Y, y ∉ Set.range j.base →
           IsClosed ({y} : Set Y) ∧

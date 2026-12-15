@@ -95,7 +95,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe w v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -105,13 +105,13 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
 its structure map as soon as that isomorphism has one.** The inverse-image form of the structure
 map of `AlgebraicGeometry.RingedToposHom.ofInverseImageIso f e` *is* `e`, so there is nothing to
 compute. -/
-theorem isTransport_fSharpInverseImageForget_ofInverseImageIso
-    (f : MorphismOfTopoi X.Topos Y.Topos)
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.isTransport_fSharpInverseImageForget_ofInverseImageIso
+    (f : Stacks.MorphismOfTopoi X.Topos Y.Topos)
     (e : (inverseImageCommRingFunctor f).obj Y.O ≅ X.O)
     (he : Stacks.IsTransport (X.forgetRing.map e.hom)) :
-    Stacks.IsTransport (ofInverseImageIso f e).fSharpInverseImageForget := by
-  rw [← forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget,
-    ofInverseImageIso_fSharpInverseImage]
+    Stacks.IsTransport (Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso f e).fSharpInverseImageForget := by
+  rw [← Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget,
+    Stacks.AlgebraicGeometry.RingedToposHom.ofInverseImageIso_fSharpInverseImage]
   exact he
 
 /-- **Two morphisms of ringed topoi with equal inverse images and transport structure maps are
@@ -122,14 +122,14 @@ because both sides of it are then transports between the same two objects.
 This is the form in which a square of restriction-presented morphisms of ringed topoi is shown to
 2-commute: the two ways around it restrict along the same functor of sites, and every structure
 map in sight is a transport. -/
-noncomputable def TwoIso.ofInverseImageEqOfIsTransport {p q : RingedToposHom X Y}
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofInverseImageEqOfIsTransport {p q : Stacks.AlgebraicGeometry.RingedToposHom X Y}
     (h : q.toToposHom.inverseImage = p.toToposHom.inverseImage)
     (hp : Stacks.IsTransport p.fSharpInverseImageForget)
     (hq : Stacks.IsTransport q.fSharpInverseImageForget) :
-    TwoIso p q :=
-  TwoIso.ofInverseImageIso (eqToIso h) <| by
-    rw [forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget,
-      forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget]
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso p q :=
+  Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.ofInverseImageIso (eqToIso h) <| by
+    rw [Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget,
+      Stacks.AlgebraicGeometry.RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget]
     exact Stacks.IsTransport.eq (((Stacks.IsTransport.eqToHom h).app _).comp hp) hq
 
 end AlgebraicGeometry.RingedToposHom

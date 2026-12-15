@@ -29,6 +29,7 @@ is affine or an open immersion, and are stable under composition.
 * [Stacks Project, Tag 0E4R](https://stacks.math.columbia.edu/tag/0E4R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedPushforward
@@ -38,15 +39,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- An object of `D_QCoh(𝒪_X)` is zero if and only if its underlying object of `D(𝒪_X)` is. -/
@@ -72,7 +74,7 @@ theorem tfae_reflectsIsomorphisms_quasicoherentDerivedPushforward (f : X ⟶ Y)
       (quasicoherentDerivedPushforward B S hS f hfqc hfqs).ReflectsIsomorphisms,
       ∀ K : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property,
         IsZero K ↔ ∀ n : ℤ, Subsingleton (((quasicoherentDerivedModulePullback f).obj E)⟦n⟧ ⟶ K)] :=
-  Pretriangulated.tfae_reflectsIsomorphisms_of_adjunction
+  CategoryTheory.Pretriangulated.tfae_reflectsIsomorphisms_of_adjunction
     (quasicoherentDerivedModuleAdjunction B S hS f hfqc hfqs) E hE
 
 /-- **Stacks 0E4R, the case of an affine morphism.** For `f` affine, `Rf_*K = 0` if and only if
@@ -123,3 +125,4 @@ theorem isZero_quasicoherentDerivedPushforward_obj_iff_comp (f : X ⟶ Y) (g : Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -14,11 +14,13 @@ quasi-isomorphism. Then the degree-zero component `X ⟶ K⁰` of `ι` is a kern
 factors uniquely through `X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type*} [Category* C] [Abelian C]
 
@@ -57,3 +59,4 @@ def isLimitKernelForkOfSingleQuasiIso (K : CochainComplex C ℤ) [K.IsStrictlyGE
 end CochainComplex
 
 end
+end Stacks

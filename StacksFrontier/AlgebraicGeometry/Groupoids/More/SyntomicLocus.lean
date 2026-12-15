@@ -57,27 +57,29 @@ commutes with any base change, and is the syntomic locus where the morphism is f
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Syntomicity is local on the source for the Zariski topology. -/
 private instance syntomic_isZariskiLocalAtSource :
-    IsZariskiLocalAtSource (@Syntomic.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Syntomic.{u})
+    AlgebraicGeometry.IsZariskiLocalAtSource (@Syntomic.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Syntomic.{u})
 
 /-- Syntomicity is stable under postcomposition with an open immersion, an open immersion being
 syntomic. -/
 private instance syntomic_respectsRight_isOpenImmersion :
-    MorphismProperty.RespectsRight (@Syntomic.{u}) @IsOpenImmersion where
+    MorphismProperty.RespectsRight (@Syntomic.{u}) @AlgebraicGeometry.IsOpenImmersion where
   postcomp i hi f hf :=
     have := hi; MorphismProperty.comp_mem _ f i hf (syntomic_of_isOpenImmersion i)
 
 /-- A morphism of schemes is syntomic at a point exactly when it is syntomic on some open
 neighbourhood of that point. -/
-private theorem exists_mem_syntomic_comp_ι_iff {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+private theorem exists_mem_syntomic_comp_ι_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     (∃ U : X.Opens, x ∈ U ∧ Syntomic (U.ι ≫ f)) ↔ SyntomicAt f x := by
   constructor
   · rintro ⟨C, hx, hC⟩
@@ -90,7 +92,7 @@ stalk map there together with the closed fibre being a complete intersection ove
 field of the image point. -/
 @[ega "IV 19.3.6" "more general"]
 private theorem syntomicAt_iff_isFlatAt_and_isCompleteIntersectionFibreAt
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
     SyntomicAt f x ↔
       (IsFlatAt f.toLRSHom.toShHom x ∧ IsCompleteIntersectionFibreAt f x) := by
   obtain ⟨-, ⟨V, hV, rfl⟩, hfxV, -⟩ :=
@@ -111,16 +113,16 @@ public theorem exists_open_with_preimage_maximal_syntomicLocus
     ∃ W : D.U'.Opens,
       IsGreatest {V : D.fiberProduct.Opens | Syntomic (V.ι ≫ D.h)}
         ((pullback.fst D.g D.groupoid.target.left) ⁻¹ᵁ W) := by
-  let R : MorphismProperty Scheme.{u} := fun _ _ f => Flat f ∧ LocallyOfFinitePresentation f
+  let R : MorphismProperty AlgebraicGeometry.Scheme.{u} := fun _ _ f => AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f
   exact exists_open_with_preimage_maximal_locus_of_pointwise
-    (@Syntomic.{u}) (@LocallyOfFinitePresentation.{u}) R (fun _ _ _ hf => hf.2)
+    (@Syntomic.{u}) (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) R (fun _ _ _ hf => hf.2)
     (fun _ _ f x => SyntomicAt f x)
     (fun _ _ f _ => isOpen_setOf_syntomicAt f)
     (fun _ _ f _ x => exists_mem_syntomic_comp_ι_iff f x)
     (fun {_ _ _ _ f f' p q} hf hq hp x' => by
-      have : LocallyOfFinitePresentation f := hf
-      have : Flat q := hq.1
-      have : LocallyOfFinitePresentation f' :=
+      have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf
+      have : AlgebraicGeometry.Flat q := hq.1
+      have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
         MorphismProperty.IsStableUnderBaseChange.of_isPullback hp hf
       rw [syntomicAt_iff_isFlatAt_and_isCompleteIntersectionFibreAt f' x',
         syntomicAt_iff_isFlatAt_and_isCompleteIntersectionFibreAt f (p x')]
@@ -129,6 +131,7 @@ public theorem exists_open_with_preimage_maximal_syntomicLocus
     D.groupoid D.g
     (show R D.groupoid.source.left from ⟨inferInstance, inferInstance⟩)
     (show R D.groupoid.target.left from ⟨inferInstance, inferInstance⟩)
-    (show LocallyOfFinitePresentation D.g from inferInstance)
+    (show AlgebraicGeometry.LocallyOfFinitePresentation D.g from inferInstance)
 
 end AlgebraicGeometry
+end Stacks

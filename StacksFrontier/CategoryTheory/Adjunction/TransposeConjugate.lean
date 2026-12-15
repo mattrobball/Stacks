@@ -43,13 +43,15 @@ nose by its compatibility with the units.
 * [Stacks Project, Tag 01MY](https://stacks.math.columbia.edu/tag/01MY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
   {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C}
 
 /-- **The inverse adjoint transposes along two adjunctions whose left adjoints are comparable
@@ -60,7 +62,7 @@ This is `CategoryTheory.homEquiv_comp_conjugateEquiv` with both sides read throu
 the hom-equivalence. -/
 public theorem homEquiv_symm_conjugateEquiv (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁)
     {X : C} {Y : D} (g : X ⟶ R₁.obj Y) :
-    (adj₂.homEquiv X Y).symm (g ≫ (conjugateEquiv adj₁ adj₂ α).app Y) =
+    (adj₂.homEquiv X Y).symm (g ≫ (CategoryTheory.conjugateEquiv adj₁ adj₂ α).app Y) =
       α.app X ≫ (adj₁.homEquiv X Y).symm g := by
   have h := homEquiv_comp_conjugateEquiv adj₁ adj₂ α X Y ((adj₁.homEquiv X Y).symm g)
   rw [Equiv.apply_symm_apply] at h
@@ -71,13 +73,14 @@ with isomorphic left adjoints it is taken along.** The two transposes differ by 
 the comparison isomorphism, by `CategoryTheory.homEquiv_symm_conjugateEquiv`. -/
 public theorem isIso_homEquiv_symm_conjugateEquiv_iff (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
     (α : L₂ ≅ L₁) {X : C} {Y : D} (g : X ⟶ R₁.obj Y) :
-    IsIso ((adj₂.homEquiv X Y).symm (g ≫ (conjugateEquiv adj₁ adj₂ α.hom).app Y)) ↔
-      IsIso ((adj₁.homEquiv X Y).symm g) := by
+    CategoryTheory.IsIso ((adj₂.homEquiv X Y).symm (g ≫ (CategoryTheory.conjugateEquiv adj₁ adj₂ α.hom).app Y)) ↔
+      CategoryTheory.IsIso ((adj₁.homEquiv X Y).symm g) := by
   rw [homEquiv_symm_conjugateEquiv adj₁ adj₂ α.hom g]
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · exact let := h; IsIso.of_isIso_comp_left (α.hom.app X) _
+  · exact let := h; CategoryTheory.IsIso.of_isIso_comp_left (α.hom.app X) _
   · exact let := h; inferInstance
 
 end CategoryTheory
 
 end
+end Stacks

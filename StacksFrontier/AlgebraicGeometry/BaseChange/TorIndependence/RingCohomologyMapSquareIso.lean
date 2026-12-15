@@ -16,14 +16,16 @@ the induced morphism is.  This is Stacks 0DJ8 for the one-member family of the s
 * `RingTheory.TorIndependence.isIso_ringBaseChangeCohomologyMap_iff_of_bijective`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -105,3 +107,4 @@ end SquareIso
 end RingTheory.TorIndependence
 
 end
+end Stacks

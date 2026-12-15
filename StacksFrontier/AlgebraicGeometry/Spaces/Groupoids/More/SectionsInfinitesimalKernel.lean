@@ -73,18 +73,20 @@ hypothesis of `AlgebraicGeometry.Space.liftDifferenceDataOfHom`.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u uu vv
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Bas : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Bas)
   (U₀ : ClosedSubspaces C S hS G.objects.obj)
 
@@ -298,8 +300,8 @@ family.** -/
 theorem chartDiagramPullback_mem_infinitesimalSectionAgreement
     (δ₁ δ₂ : InfinitesimalSections G U₀)
     (d : ChartDiagram C S hS G.arrows.obj G.objects.obj G.source.hom)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)]
     {b : ToType ((structureRingSheaf C S hS G.objects).obj.obj (op d.V))}
     (hb : b ∈ definingIdealAt C S hS G.objects U₀ (op d.V)) :
     (chartDiagramPullback C S hS G.source d).hom b ∈
@@ -357,8 +359,8 @@ generating family. -/
 theorem chartDiagramPullback_mem_span_infinitesimalSectionAgreement
     (δ₁ δ₂ : InfinitesimalSections G U₀)
     (d : ChartDiagram C S hS G.arrows.obj G.objects.obj G.source.hom)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)]
     (b : ToType ((structureRingSheaf C S hS G.objects).obj.obj (op d.V)))
     (hb : b ∈ definingIdealAt C S hS G.objects U₀ (op d.V)) :
     (chartDiagramPullback C S hS G.source d).hom b ∈
@@ -373,8 +375,8 @@ pullbacks is in the family. -/
 theorem definingIdealAt_preimage_le_span_infinitesimalSectionAgreement
     (δ₁ δ₂ : InfinitesimalSections G U₀)
     (d : ChartDiagram C S hS G.arrows.obj G.objects.obj G.source.hom)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)] :
     definingIdealAt C S hS G.arrows (preimageSubspace C S hS G.source U₀) (op d.U) ≤
       Ideal.span (infinitesimalSectionAgreement G U₀ δ₁ δ₂ d.U) :=
   (definingIdealAt_preimage_eq_map_chartDiagram C S hS G.source U₀ d).le.trans
@@ -399,12 +401,12 @@ theorem affineChartDiagram_U {W : Space.SmallEtale C S hS G.arrows.obj}
 /-- The chart of `R` of the affine chart diagram is affine. -/
 instance isAffine_affineChartDiagram_U {W : Space.SmallEtale C S hS G.arrows.obj}
     (hW : HasAffineChartDiagram C S hS G.source W) :
-    IsAffine ((BigFppfOver.toScheme C S hS).obj (affineChartDiagram G hW).U.obj.left) := hW.1
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj (affineChartDiagram G hW).U.obj.left) := hW.1
 
 /-- The chart of `U` of the affine chart diagram is affine. -/
 instance isAffine_affineChartDiagram_V {W : Space.SmallEtale C S hS G.arrows.obj}
     (hW : HasAffineChartDiagram C S hS G.source W) :
-    IsAffine ((BigFppfOver.toScheme C S hS).obj (affineChartDiagram G hW).V.obj.left) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj (affineChartDiagram G hW).V.obj.left) :=
   hW.2.choose_spec.choose_spec.2
 
 /-- **Over the chart of an affine chart diagram over `s`, a section vanishing on `R₀` lies in
@@ -416,8 +418,8 @@ theorem mem_span_infinitesimalSectionAgreement_of_chartDiagram
     (hx : (structureSharp C S hS (subspaceInclusion C S hS G.arrows
       (preimageSubspace C S hS G.source U₀))).hom.app (op Y) x = 0)
     (d : ChartDiagram C S hS G.arrows.obj G.objects.obj G.source.hom)
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
-    [IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.V.obj.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj d.U.obj.left)]
     (a : d.U ⟶ Y) :
     (structureRingSheaf C S hS G.arrows).obj.map a.op x ∈
       Ideal.span (infinitesimalSectionAgreement G U₀ δ₁ δ₂ d.U) :=
@@ -682,3 +684,4 @@ noncomputable def infinitesimalSectionLiftDifferenceData
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

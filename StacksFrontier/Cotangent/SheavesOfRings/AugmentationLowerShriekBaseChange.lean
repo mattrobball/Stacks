@@ -356,23 +356,23 @@ abbrev augMooreTgtC :
 
 /-- The presheaf-level change-of-rings adjunction on complexes. -/
 abbrev augChangeOfRingsAdjC : augChangeOfRingsC J ε ⊣ augRestrictScalarsC J ε :=
-  Adjunction.mapHomologicalComplexAdjunction (augChangeOfRingsAdjunction J ε)
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (augChangeOfRingsAdjunction J ε)
     (ComplexShape.up ℤ)
 
 /-- The sheafification adjunction for presheaves of `A_•`-modules, on complexes. -/
 abbrev augSrcSheafifyAdjC : augSrcSheafifyC J (A := A) ⊣ augSrcForgetC J (A := A) :=
-  Adjunction.mapHomologicalComplexAdjunction (augSrcSheafifyAdjunction J (A := A))
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (augSrcSheafifyAdjunction J (A := A))
     (ComplexShape.up ℤ)
 
 /-- The sheafification adjunction for presheaves of `π^{-1}O`-modules, on complexes. -/
 abbrev augTgtSheafifyAdjC : augTgtSheafifyC J (O := O) ⊣ augTgtForgetC J (O := O) :=
-  Adjunction.mapHomologicalComplexAdjunction (augTgtSheafifyAdjunction J (O := O))
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (augTgtSheafifyAdjunction J (O := O))
     (ComplexShape.up ℤ)
 
 /-- The adjunction between extension and restriction of scalars along the augmentation, of
 [Stacks, Tag 03CZ], on complexes. -/
 abbrev augExtendRestrictAdjC : augExtendScalarsC J ε ⊣ augPushforwardC J ε :=
-  Adjunction.mapHomologicalComplexAdjunction (augExtendRestrictAdjunction J ε)
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (augExtendRestrictAdjunction J ε)
     (ComplexShape.up ℤ)
 
 /-! ### The sheafification square -/
@@ -385,7 +385,7 @@ abbrev presheafChangeThenSheafifyAdjunction :
       (((SheafOfModules.forget (augTgtRing J (O := O)) ⋙
         PresheafOfModules.restrictScalars (augTgtRingUnit J (O := O))) ⋙
         augRestrictScalars J ε).mapHomologicalComplex (ComplexShape.up ℤ)) :=
-  Adjunction.mapHomologicalComplexAdjunction
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     ((augChangeOfRingsAdjunction J ε).comp (augTgtSheafifyAdjunction J (O := O)))
     (ComplexShape.up ℤ)
 
@@ -398,7 +398,7 @@ abbrev sheafifyThenExtendScalarsAdjunction :
         (SheafOfModules.forget (augSrcRing J (A := A)) ⋙
           PresheafOfModules.restrictScalars
             (𝟙 (augSrcRing J (A := A)).obj))).mapHomologicalComplex (ComplexShape.up ℤ)) :=
-  Adjunction.mapHomologicalComplexAdjunction
+  CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
     ((augSrcSheafifyAdjunction J (A := A)).comp (augExtendRestrictAdjunction J ε))
     (ComplexShape.up ℤ)
 

@@ -58,13 +58,15 @@ degreewise; the target is the complex of the given presentation, unchanged.
 * [Stacks Project, Tag 09CD](https://stacks.math.columbia.edu/tag/09CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -173,7 +175,7 @@ public theorem isIso_descTruncGE_cotangentToLichtenbaumSchlessingerOfComparison
   rw [DerivedCategory.isIso_iff]
   intro i
   rcases le_or_gt (-2 : ℤ) i with hi | hi
-  · have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-2) i hi
+  · have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-2) i hi
       (DerivedCategory.Q.obj (uliftCotangentComplex.{u, v, w} A B))
     have := isIso_homologyFunctor_map_cotangentToLichtenbaumSchlessingerOfComparison c i hi
     exact IsIso.of_isIso_fac_left (f := (DerivedCategory.homologyFunctor
@@ -207,3 +209,4 @@ public theorem truncGECotangentIsoLichtenbaumSchlessingerOfComparison_fac
 end Algebra.Presentation
 
 end
+end Stacks

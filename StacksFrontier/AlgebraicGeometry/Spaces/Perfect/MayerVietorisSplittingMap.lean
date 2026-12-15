@@ -28,13 +28,15 @@ where the geometry of the square lives.
   images of the two degeneracy hypotheses.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v v' u u'
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
   {M N V A : C} (a : M ⟶ N) (b : M ⟶ V) (g : N ⟶ A) (d : V ⟶ A)
@@ -55,7 +57,7 @@ def mapMayerVietorisIso (h : biprod.lift a (-b) ≫ biprod.desc g d = 0) :
     (mayerVietoris a b g d h).map Φ ≅
       mayerVietoris (Φ.map a) (Φ.map b) (Φ.map g) (Φ.map d)
         (zero_map_mayerVietoris a b g d Φ h) :=
-  ShortComplex.isoMk (Iso.refl _) (Φ.biprodIsoOfAdditive N V) (Iso.refl _)
+  ShortComplex.isoMk (Iso.refl _) ((Functor.biprodIsoOfAdditive Φ N V)) (Iso.refl _)
     (by
       dsimp [mayerVietoris]
       rw [Category.id_comp, Functor.biprodIsoOfAdditive_hom_map_lift, Φ.map_neg])
@@ -90,3 +92,4 @@ theorem shortExact_map_of_isZero (h : biprod.lift a (-b) ≫ biprod.desc g d = 0
 end CategoryTheory.ShortComplex
 
 end
+end Stacks

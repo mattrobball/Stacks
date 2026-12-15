@@ -84,35 +84,37 @@ situation of the source.
 * [Stacks Project, Tag 0G0Y](https://stacks.math.columbia.edu/tag/0G0Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {K : Type u} [Field K]
 
 /-- Isomorphism classes of schemes over `Spec K`, i.e. of objects of `Over (Spec K)`. -/
 abbrev IsomorphismClassOver (K : Type u) [Field K] : Type (u + 1) :=
-  Quotient (isIsomorphicSetoid (Over (Spec (CommRingCat.of K))))
+  _root_.Quotient (isIsomorphicSetoid (Over (AlgebraicGeometry.Spec (CommRingCat.of K))))
 
 /-- The isomorphism class over `K` of a scheme over `Spec K`. -/
-abbrev isomorphismClassOver (Z : Over (Spec (CommRingCat.of K))) : IsomorphismClassOver K :=
+abbrev isomorphismClassOver (Z : Over (AlgebraicGeometry.Spec (CommRingCat.of K))) : IsomorphismClassOver K :=
   Quotient.mk _ Z
 
 /-- The fibre of a family `Y` over `S` at a morphism `t : Spec K ⟶ S`, as a scheme over
 `Spec K`. -/
-abbrev fibreOver {S : Scheme.{u}} (Y : Over S) (t : Spec (CommRingCat.of K) ⟶ S) :
-    Over (Spec (CommRingCat.of K)) :=
+abbrev fibreOver {S : AlgebraicGeometry.Scheme.{u}} (Y : Over S) (t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S) :
+    Over (AlgebraicGeometry.Spec (CommRingCat.of K)) :=
   (Over.pullback t).obj Y
 
 /-- The set of isomorphism classes over `K` of the fibres of `Y : Over S` at the `K`-points of
 `S` relative to `q : S ⟶ Spec K` at which the condition `P` holds. -/
-def fibreClassSet {S : Scheme.{u}} (q : S ⟶ Spec (CommRingCat.of K)) (Y : Over S)
-    (P : (Spec (CommRingCat.of K) ⟶ S) → Prop) : Set (IsomorphismClassOver K) :=
-  {c | ∃ t : Spec (CommRingCat.of K) ⟶ S,
+def fibreClassSet {S : AlgebraicGeometry.Scheme.{u}} (q : S ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (Y : Over S)
+    (P : (AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S) → Prop) : Set (IsomorphismClassOver K) :=
+  {c | ∃ t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S,
     t ≫ q = 𝟙 _ ∧ P t ∧ c = isomorphismClassOver (fibreOver Y t)}
 
 /-- **The conclusion of [Stacks, Tag 0G0S].** The family `Y ⟶ S` over `q : S ⟶ Spec K` is
@@ -121,30 +123,30 @@ def fibreClassSet {S : Scheme.{u}} (q : S ⟶ Spec (CommRingCat.of K)) (Y : Over
 
 The source also records that `Y₀` is smooth and proper over `K`; that is not needed for the
 counting below and so is not part of the predicate. -/
-def IsLocallyConstantFamily {S : Scheme.{u}} (q : S ⟶ Spec (CommRingCat.of K))
+def IsLocallyConstantFamily {S : AlgebraicGeometry.Scheme.{u}} (q : S ⟶ AlgebraicGeometry.Spec (CommRingCat.of K))
     (Y : Over S) : Prop :=
-  ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ ∃ Y₀ : Over (Spec (CommRingCat.of K)),
+  ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ ∃ Y₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of K)),
     Nonempty ((Over.pullback U.ι).obj Y ≅ (Over.pullback (U.ι ≫ q)).obj Y₀)
 
 section Fibres
 
 /-- Taking the fibre of a base change `Y ×_S T` at `t : Spec K ⟶ T` is taking the fibre of `Y`
 at the composite `t ≫ a : Spec K ⟶ S`. -/
-noncomputable def fibreOverPullbackIso {S T : Scheme.{u}} (a : T ⟶ S) (Y : Over S)
-    (t : Spec (CommRingCat.of K) ⟶ T) :
+noncomputable def fibreOverPullbackIso {S T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ S) (Y : Over S)
+    (t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T) :
     fibreOver ((Over.pullback a).obj Y) t ≅ fibreOver Y (t ≫ a) :=
   ((Over.pullbackComp t a).app Y).symm
 
 /-- The fibre of a constant family `Y₀ ×_K S` at a `K`-point of `S` is `Y₀`. -/
-noncomputable def fibreOverConstantIso {S : Scheme.{u}} {q : S ⟶ Spec (CommRingCat.of K)}
-    (Y₀ : Over (Spec (CommRingCat.of K))) {t : Spec (CommRingCat.of K) ⟶ S}
+noncomputable def fibreOverConstantIso {S : AlgebraicGeometry.Scheme.{u}} {q : S ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)}
+    (Y₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of K))) {t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S}
     (ht : t ≫ q = 𝟙 _) : fibreOver ((Over.pullback q).obj Y₀) t ≅ Y₀ :=
   fibreOverPullbackIso q Y₀ t ≪≫
     eqToIso (congrArg (fun h => (Over.pullback h).obj Y₀) ht) ≪≫ Over.pullbackId.app Y₀
 
 /-- The fibre of a base change `Y ×_S T` at `t'` is the fibre of `Y` at `t` when `t' ≫ a = t`. -/
-private theorem nonempty_fibreOver_pullback_iso {S T : Scheme.{u}} (a : T ⟶ S) (Y : Over S)
-    {t' : Spec (CommRingCat.of K) ⟶ T} {t : Spec (CommRingCat.of K) ⟶ S} (h : t' ≫ a = t) :
+private theorem nonempty_fibreOver_pullback_iso {S T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ S) (Y : Over S)
+    {t' : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T} {t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S} (h : t' ≫ a = t) :
     Nonempty (fibreOver ((Over.pullback a).obj Y) t' ≅ fibreOver Y t) := by
   subst h
   exact ⟨fibreOverPullbackIso a Y t'⟩
@@ -158,12 +160,12 @@ point in the closure of its singleton; over an algebraically closed field a clos
 image of a `K`-point ([Mathlib's `AlgebraicGeometry.pointOfClosedPoint`]), hence lies in one of
 the given opens, and an open neighbourhood of a point of `closure {x}` contains `x`. -/
 @[sga "3 VIB 1.3.0" "special case", sga "3 XXV 4.4" "more general"]
-theorem exists_mem_opens_of_rationalPoints [IsAlgClosed K] {S : Scheme.{u}}
-    (q : S ⟶ Spec (CommRingCat.of K)) [LocallyOfFiniteType q] (P : S.Opens → Prop)
-    (h : ∀ t : Spec (CommRingCat.of K) ⟶ S, t ≫ q = 𝟙 _ →
+theorem exists_mem_opens_of_rationalPoints [IsAlgClosed K] {S : AlgebraicGeometry.Scheme.{u}}
+    (q : S ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.LocallyOfFiniteType q] (P : S.Opens → Prop)
+    (h : ∀ t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S, t ≫ q = 𝟙 _ →
       ∃ U : S.Opens, Set.range t.base ⊆ (U : Set S) ∧ P U) :
     ∀ x : S, ∃ U : S.Opens, x ∈ U ∧ P U := by
-  have : JacobsonSpace S := LocallyOfFiniteType.jacobsonSpace q
+  have : JacobsonSpace S := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace q
   -- the union of the opens with property `P`
   set W : Set S := {z | ∃ U : S.Opens, P U ∧ z ∈ U} with hW
   have hWopen : IsOpen W := by
@@ -173,8 +175,8 @@ theorem exists_mem_opens_of_rationalPoints [IsAlgClosed K] {S : Scheme.{u}}
   -- every closed point of `S` lies in `W`, because it is the image of a `K`-point
   have hWclosed : ∀ y : S, IsClosed {y} → y ∈ W := by
     intro y hy
-    obtain ⟨U, hrange, hU⟩ := h (pointOfClosedPoint q y hy) (pointOfClosedPoint_comp q y hy)
-    exact ⟨U, hU, hrange ⟨IsLocalRing.closedPoint K, pointOfClosedPoint_apply q y hy _⟩⟩
+    obtain ⟨U, hrange, hU⟩ := h (AlgebraicGeometry.pointOfClosedPoint q y hy) (AlgebraicGeometry.pointOfClosedPoint_comp q y hy)
+    exact ⟨U, hU, hrange ⟨IsLocalRing.closedPoint K, AlgebraicGeometry.pointOfClosedPoint_apply q y hy _⟩⟩
   intro x
   have hxW : x ∈ W := by
     obtain ⟨y, hyx, hy⟩ :=
@@ -195,11 +197,11 @@ image of every `K`-point of `S`, then the family is locally constant: those open
 This is provided because [Stacks, Tag 0G0R], the input to [Stacks, Tag 0G0S], produces its open
 one `K`-rational point at a time; the source's [Stacks, Tag 0G0S] states the cover of all of
 `S`, and this lemma is the passage between the two. -/
-theorem isLocallyConstantFamily_of_rationalPoints [IsAlgClosed K] {S : Scheme.{u}}
-    (q : S ⟶ Spec (CommRingCat.of K)) [LocallyOfFiniteType q] (Y : Over S)
-    (h : ∀ t : Spec (CommRingCat.of K) ⟶ S, t ≫ q = 𝟙 _ →
+theorem isLocallyConstantFamily_of_rationalPoints [IsAlgClosed K] {S : AlgebraicGeometry.Scheme.{u}}
+    (q : S ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.LocallyOfFiniteType q] (Y : Over S)
+    (h : ∀ t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S, t ≫ q = 𝟙 _ →
       ∃ U : S.Opens, Set.range t.base ⊆ (U : Set S) ∧
-        ∃ Y₀ : Over (Spec (CommRingCat.of K)),
+        ∃ Y₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of K)),
           Nonempty ((Over.pullback U.ι).obj Y ≅ (Over.pullback (U.ι ≫ q)).obj Y₀)) :
     IsLocallyConstantFamily q Y :=
   exists_mem_opens_of_rationalPoints q _ h
@@ -215,9 +217,9 @@ of `S` fall into finitely many isomorphism classes over `K`.
 This is the step "In fact, this number is finite by Lemma 0G0S" of the proof of
 [Stacks, Tag 0G11]: a finite subcover exists by quasi-compactness, each `K`-point of `S` lies in
 one of its members, and over that member the fibre is the corresponding `Y₀`. -/
-theorem finite_fibreClassSet_of_isLocallyConstantFamily {S : Scheme.{u}} [CompactSpace S]
-    (q : S ⟶ Spec (CommRingCat.of K)) (Y : Over S)
-    (P : (Spec (CommRingCat.of K) ⟶ S) → Prop) (hY : IsLocallyConstantFamily q Y) :
+theorem finite_fibreClassSet_of_isLocallyConstantFamily {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S]
+    (q : S ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (Y : Over S)
+    (P : (AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S) → Prop) (hY : IsLocallyConstantFamily q Y) :
     (fibreClassSet q Y P).Finite := by
   choose U hxU Y₀ hiso using hY
   obtain ⟨F, hF⟩ := IsCompact.elim_finite_subcover (isCompact_univ (X := S))
@@ -227,19 +229,19 @@ theorem finite_fibreClassSet_of_isLocallyConstantFamily {S : Scheme.{u}} [Compac
     F.finite_toSet) ?_
   rintro c ⟨t, ht, -, rfl⟩
   -- the unique point of `Spec K` and its image in `S`
-  obtain ⟨p⟩ : Nonempty (Spec (CommRingCat.of K)) := inferInstance
+  obtain ⟨p⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of K)) := inferInstance
   obtain ⟨x, hxF, hxmem⟩ : ∃ x ∈ F, t.base p ∈ (U x : Set S) := by
     have := hF (Set.mem_univ (t.base p))
     simpa only [Set.mem_iUnion, exists_prop] using this
   -- `t` factors through the open `U x`
   have hrange : Set.range t.base ⊆ Set.range (U x).ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro y ⟨z, rfl⟩
     rwa [Subsingleton.elim z p]
   refine ⟨x, hxF, ?_⟩
-  let t' : Spec (CommRingCat.of K) ⟶ (U x : Scheme.{u}) :=
-    IsOpenImmersion.lift (U x).ι t hrange
-  have ht' : t' ≫ (U x).ι = t := IsOpenImmersion.lift_fac _ _ hrange
+  let t' : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ (U x : AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.IsOpenImmersion.lift (U x).ι t hrange
+  have ht' : t' ≫ (U x).ι = t := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange
   have ht'q : t' ≫ (U x).ι ≫ q = 𝟙 _ := by rw [← Category.assoc, ht', ht]
   have key : Y₀ x ≅ fibreOver Y t :=
     calc Y₀ x
@@ -262,12 +264,12 @@ of fibres at `K`-points. Then `Y` has countably many isomorphism classes of fibr
 
 This is the step "Since `I` is countable, by property (3) it suffices to prove ..." of the proof
 of [Stacks, Tag 0G11]. -/
-theorem countable_fibreClassSet_of_countable_family {S : Scheme.{u}}
-    (q : S ⟶ Spec (CommRingCat.of K)) (Y : Over S)
-    (P : (Spec (CommRingCat.of K) ⟶ S) → Prop)
+theorem countable_fibreClassSet_of_countable_family {S : AlgebraicGeometry.Scheme.{u}}
+    (q : S ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (Y : Over S)
+    (P : (AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S) → Prop)
     {I : Type*} [Countable I] (T : I → Over S)
-    (hfac : ∀ t : Spec (CommRingCat.of K) ⟶ S, t ≫ q = 𝟙 _ → P t →
-      ∃ i, ∃ u : Spec (CommRingCat.of K) ⟶ (T i).left, u ≫ (T i).hom = t)
+    (hfac : ∀ t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S, t ≫ q = 𝟙 _ → P t →
+      ∃ i, ∃ u : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ (T i).left, u ≫ (T i).hom = t)
     (hc : ∀ i, (fibreClassSet ((T i).hom ≫ q) ((Over.pullback (T i).hom).obj Y)
       (fun _ => True)).Countable) :
     (fibreClassSet q Y P).Countable := by
@@ -302,28 +304,28 @@ In the source the hypothesis is supplied by [Stacks, Tag 0G0K] (the pullback of 
 kernel along `T ⟶ S` is again the kernel of a relative equivalence) followed by
 [Stacks, Tag 0G0S]. -/
 theorem countable_fibreClassSet_of_locallyConstant_baseChanges
-    (S : Over (Spec (CommRingCat.of K))) [LocallyOfFiniteType S.hom] [QuasiCompact S.hom]
-    (X Y : Over S.left) [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-    (X₀ : Over (Spec (CommRingCat.of K)))
-    [LocallyOfFiniteType X₀.hom] [QuasiCompact X₀.hom]
-    (hLC : ∀ T : Over S.left, LocallyOfFiniteType T.hom → QuasiCompact T.hom →
+    (S : Over (AlgebraicGeometry.Spec (CommRingCat.of K))) [AlgebraicGeometry.LocallyOfFiniteType S.hom] [AlgebraicGeometry.QuasiCompact S.hom]
+    (X Y : Over S.left) [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+    (X₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
+    [AlgebraicGeometry.LocallyOfFiniteType X₀.hom] [AlgebraicGeometry.QuasiCompact X₀.hom]
+    (hLC : ∀ T : Over S.left, AlgebraicGeometry.LocallyOfFiniteType T.hom → AlgebraicGeometry.QuasiCompact T.hom →
       Nonempty ((Over.pullback T.hom).obj ((Over.pullback S.hom).obj X₀) ≅
         (Over.pullback T.hom).obj X) →
       IsLocallyConstantFamily (T.hom ≫ S.hom) ((Over.pullback T.hom).obj Y)) :
     (fibreClassSet S.hom Y (fun t => Nonempty (fibreOver X t ≅ X₀))).Countable := by
   -- the constant family `X₀ ×_K S`, of finite type over `S`
   set C : Over S.left := (Over.pullback S.hom).obj X₀ with hC
-  have hCft : LocallyOfFiniteType C.hom :=
-    locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
+  have hCft : AlgebraicGeometry.LocallyOfFiniteType C.hom :=
+    AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback X₀.hom S.hom) inferInstance
-  have hCqc : QuasiCompact C.hom :=
-    quasiCompact_isStableUnderBaseChange.of_isPullback
+  have hCqc : AlgebraicGeometry.QuasiCompact C.hom :=
+    AlgebraicGeometry.quasiCompact_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback X₀.hom S.hom) inferInstance
   obtain ⟨I, hI, T, hTft, hTiso, hTsurj⟩ :=
     exists_countable_finiteType_isomorphism_families_of_isAlgClosed S C X
   -- `S` and each `T i` are quasi-compact schemes
   have hScompact : CompactSpace S.left :=
-    QuasiCompact.compactSpace_of_compactSpace S.hom
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.hom
   refine countable_fibreClassSet_of_countable_family S.hom Y _ T ?_ ?_
   · -- every `K`-point with `X_t ≅ X₀` factors through one of the `T i`
     intro t ht hPt
@@ -332,8 +334,8 @@ theorem countable_fibreClassSet_of_locallyConstant_baseChanges
     exact hTsurj (Over.homMk t ht) hfib
   · -- each base change has finitely many fibre classes, by the hypothesis and quasi-compactness
     intro i
-    have : QuasiCompact (T i).hom := (hTft i).2
-    have : CompactSpace (T i).left := QuasiCompact.compactSpace_of_compactSpace (T i).hom
+    have : AlgebraicGeometry.QuasiCompact (T i).hom := (hTft i).2
+    have : CompactSpace (T i).left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (T i).hom
     exact (finite_fibreClassSet_of_isLocallyConstantFamily _ _ _
       (hLC (T i) (hTft i).1 (hTft i).2 ⟨hTiso i⟩)).countable
 
@@ -353,11 +355,11 @@ This is "Clearly it suffices to show that the set of isomorphism classes of fibr
 countable family of systems supplied by [Stacks, Tag 0G0Y] and property (4) of that lemma
 supplying `haccount`. -/
 theorem countable_isomorphismClasses_of_countable_systems
-    {D : Over (Spec (CommRingCat.of K)) → Prop} (X₀ : Over (Spec (CommRingCat.of K)))
-    {I : Type*} [Countable I] (S : I → Over (Spec (CommRingCat.of K)))
+    {D : Over (AlgebraicGeometry.Spec (CommRingCat.of K)) → Prop} (X₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
+    {I : Type*} [Countable I] (S : I → Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
     (X Y : ∀ i, Over (S i).left)
-    (haccount : ∀ Z : Over (Spec (CommRingCat.of K)), D Z →
-      ∃ i, ∃ t : Spec (CommRingCat.of K) ⟶ (S i).left, t ≫ (S i).hom = 𝟙 _ ∧
+    (haccount : ∀ Z : Over (AlgebraicGeometry.Spec (CommRingCat.of K)), D Z →
+      ∃ i, ∃ t : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ (S i).left, t ≫ (S i).hom = 𝟙 _ ∧
         Nonempty (fibreOver (X i) t ≅ X₀) ∧ Nonempty (fibreOver (Y i) t ≅ Z))
     (hsystem : ∀ i, (fibreClassSet (S i).hom (Y i)
       (fun t => Nonempty (fibreOver (X i) t ≅ X₀))).Countable) :
@@ -372,3 +374,4 @@ end Outer
 end AlgebraicGeometry
 
 end
+end Stacks

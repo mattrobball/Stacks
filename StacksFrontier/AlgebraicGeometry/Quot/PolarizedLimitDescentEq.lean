@@ -58,13 +58,15 @@ comparisons; that is where the bookkeeping is confined.
 * [Stacks Project, Tag 01ZR](https://stacks.math.columbia.edu/tag/01ZR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two morphisms of polarized families with the same underlying maps -/
 
@@ -75,16 +77,16 @@ variable {B : BigFppfSite.{u}}
 /-- The comparison of polarizations of a composite, written out. -/
 private theorem comp_lineBundleIso {x y z : PolarizedFamily B} (η : z ⟶ x) (A : x ⟶ y) :
     (η ≫ A).lineBundleIso =
-      (Scheme.Modules.pullbackComp η.totalMap A.totalMap).symm.app y.lineBundle ≪≫
-        (Scheme.Modules.pullback η.totalMap).mapIso A.lineBundleIso ≪≫ η.lineBundleIso := rfl
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp η.totalMap A.totalMap).symm.app y.lineBundle ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback η.totalMap).mapIso A.lineBundleIso ≪≫ η.lineBundleIso := rfl
 
 /-- Two parallel morphisms of polarized families with the same base map and the same map of
 total spaces become equal after precomposition with `η` as soon as their comparisons of
 polarizations do so after pullback along the map of total spaces of `η`. -/
 theorem Hom.comp_eq_of_pullback_lineBundleIso_heq {x y z : PolarizedFamily B}
     {A A' : x ⟶ y} (η : z ⟶ x) (hb : A.baseMap = A'.baseMap) (ht : A.totalMap = A'.totalMap)
-    (h : (Scheme.Modules.pullback η.totalMap).map A.lineBundleIso.hom ≍
-      (Scheme.Modules.pullback η.totalMap).map A'.lineBundleIso.hom) :
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback η.totalMap).map A.lineBundleIso.hom ≍
+      (AlgebraicGeometry.Scheme.Modules.pullback η.totalMap).map A'.lineBundleIso.hom) :
     η ≫ A = η ≫ A' := by
   obtain ⟨b, t, cc, j⟩ := A
   obtain ⟨b', t', cc', j'⟩ := A'
@@ -102,8 +104,8 @@ polarizations agree after pullback along the map of total spaces of `η`. -/
 theorem Hom.pullback_lineBundleIso_heq_of_comp_eq {x y z : PolarizedFamily B}
     {A A' : x ⟶ y} (η : z ⟶ x) (hb : A.baseMap = A'.baseMap) (ht : A.totalMap = A'.totalMap)
     (h : η ≫ A = η ≫ A') :
-    (Scheme.Modules.pullback η.totalMap).map A.lineBundleIso.hom ≍
-      (Scheme.Modules.pullback η.totalMap).map A'.lineBundleIso.hom := by
+    (AlgebraicGeometry.Scheme.Modules.pullback η.totalMap).map A.lineBundleIso.hom ≍
+      (AlgebraicGeometry.Scheme.Modules.pullback η.totalMap).map A'.lineBundleIso.hom := by
   obtain ⟨b, t, cc, j⟩ := A
   obtain ⟨b', t', cc', j'⟩ := A'
   obtain rfl : b = b' := hb
@@ -127,37 +129,37 @@ theorem heq_iff_eq_eqToHom_comp {C : Type*} [Category C] {a a' b : C} (h : a = a
   subst h; simp
 
 /-- Pulling back morphisms of modules along an isomorphism is injective. -/
-theorem pullback_map_injective_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+theorem pullback_map_injective_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     {F G : Y.Modules} {α β : F ⟶ G}
-    (h : (Scheme.Modules.pullback f).map α = (Scheme.Modules.pullback f).map β) : α = β := by
-  have h2 := congrArg (Scheme.Modules.pullback (inv f)).map h
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback f).map α = (AlgebraicGeometry.Scheme.Modules.pullback f).map β) : α = β := by
+  have h2 := congrArg (AlgebraicGeometry.Scheme.Modules.pullback (inv f)).map h
   rw [Stacks.AlgebraicGeometry.ModuleLimits.pullback_map_comp_eq_iff (inv f) f (𝟙 Y)
     (by simp)] at h2
   exact Stacks.AlgebraicGeometry.ModuleLimits.map_eq_of_natIso
-    (Scheme.Modules.pullbackId Y) h2
+    (AlgebraicGeometry.Scheme.Modules.pullbackId Y) h2
 
 /-- A morphism lying over a morphism of base objects lies over the corresponding morphism of the
 slice of the base category at a terminal object. -/
 theorem isHomLift_sliceAtTerminal {𝒮 : Type*} [Category 𝒮] {C : Type*} [Category C]
     {T : C} {p : 𝒮 ⥤ C} (hT : IsTerminal T) {V W : Over T} {z w : 𝒮} (f : V ⟶ W) (φ : z ⟶ w)
-    (h : p.IsHomLift f.left φ) : (p.sliceAtTerminal hT).IsHomLift f φ := by
+    (h : p.IsHomLift f.left φ) : ((CategoryTheory.Functor.sliceAtTerminal p hT)).IsHomLift f φ := by
   have := h
   refine IsHomLift.of_fac' _ f φ
-    (p.sliceAtTerminal_obj_eq hT (IsHomLift.domain_eq p f.left φ))
-    (p.sliceAtTerminal_obj_eq hT (IsHomLift.codomain_eq p f.left φ)) ?_
+    ((CategoryTheory.Functor.sliceAtTerminal_obj_eq p hT (IsHomLift.domain_eq p f.left φ)))
+    ((CategoryTheory.Functor.sliceAtTerminal_obj_eq p hT (IsHomLift.codomain_eq p f.left φ))) ?_
   apply Over.OverMorphism.ext
   rw [Over.comp_left, Over.comp_left, Over.eqToHom_left, Over.eqToHom_left,
-    Functor.sliceAtTerminal_map_left]
+    CategoryTheory.Functor.sliceAtTerminal_map_left]
   exact IsHomLift.fac' p f.left φ
 
 /-! ### Two geometric descent steps, at the level of schemes and modules -/
 
 /-- Pulling back morphisms of modules along a morphism is injective on equalities as soon as the
 morphism becomes an isomorphism after one further precomposition. -/
-theorem pullback_map_eq_of_comp_isIso {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶ X)
+theorem pullback_map_eq_of_comp_isIso {W Z X : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶ X)
     (pi : W ⟶ X) (hpi : q ≫ g = pi) [IsIso q] {F G : X.Modules} (α β : F ⟶ G)
-    (h : (Scheme.Modules.pullback pi).map α = (Scheme.Modules.pullback pi).map β) :
-    (Scheme.Modules.pullback g).map α = (Scheme.Modules.pullback g).map β :=
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback pi).map α = (AlgebraicGeometry.Scheme.Modules.pullback pi).map β) :
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map α = (AlgebraicGeometry.Scheme.Modules.pullback g).map β :=
   pullback_map_injective_of_isIso q
     ((Stacks.AlgebraicGeometry.ModuleLimits.pullback_map_comp_eq_iff q g pi hpi α β).2 h)
 
@@ -165,15 +167,15 @@ theorem pullback_map_eq_of_comp_isIso {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z 
 Two morphisms of finitely presented schemes over a stage which agree after base change to the
 limit agree after base change to some later stage. -/
 theorem exists_stage_snd_comp_eq {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (DS : I ⥤ Scheme.{u}) [∀ j : I, IsAffine (DS.obj j)] (cS : Cone DS) (hcS : IsLimit cS)
-    (i : I) {Xi Yi T : Scheme.{u}} (fi : Xi ⟶ DS.obj i) (gi : Yi ⟶ DS.obj i)
+    (DS : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ j : I, AlgebraicGeometry.IsAffine (DS.obj j)] (cS : Cone DS) (hcS : IsLimit cS)
+    (i : I) {Xi Yi T : AlgebraicGeometry.Scheme.{u}} (fi : Xi ⟶ DS.obj i) (gi : Yi ⟶ DS.obj i)
     (hfi : FinitePresentation fi) (hgi : FinitePresentation gi)
     (a a' : Xi ⟶ Yi) (ha : a ≫ gi = fi) (ha' : a' ≫ gi = fi)
     {q : T ⟶ Xi} {t : T ⟶ cS.pt} (hq : IsPullback q t fi (cS.π.app i))
     (hqa : q ≫ a = q ≫ a') :
     ∃ (k : I) (e : k ⟶ i),
       pullback.snd (DS.map e) fi ≫ a = pullback.snd (DS.map e) fi ≫ a' := by
-  have hAff : ∀ {j k : I} (e : j ⟶ k), IsAffineHom (DS.map e) := fun _ => inferInstance
+  have hAff : ∀ {j k : I} (e : j ⟶ k), AlgebraicGeometry.IsAffineHom (DS.map e) := fun _ => inferInstance
   have hCpt : ∀ j : I, CompactSpace (DS.obj j) := fun _ => inferInstance
   have hQS : ∀ j : I, QuasiSeparatedSpace (DS.obj j) := fun _ => inferInstance
   have hpre : (Over.pullback (cS.π.app i)).map
@@ -210,26 +212,26 @@ theorem exists_stage_snd_comp_eq {I : Type u} [Category.{u} I] [IsCofiltered I]
 morphisms of finitely presented modules on the base change of `fi` to a stage whose pullbacks to
 the base change to the limit agree already agree after one further transition morphism. -/
 theorem exists_stage_pullbackDiagram_map_eq {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (DS : I ⥤ Scheme.{u}) [∀ j : I, IsAffine (DS.obj j)] (cS : Cone DS)
-    (hcS : IsLimit cS) (i k₁ : I) (e₁ : k₁ ⟶ i) {Xi : Scheme.{u}} (fi : Xi ⟶ DS.obj i)
+    [IsCofiltered I] (DS : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ j : I, AlgebraicGeometry.IsAffine (DS.obj j)] (cS : Cone DS)
+    (hcS : IsLimit cS) (i k₁ : I) (e₁ : k₁ ⟶ i) {Xi : AlgebraicGeometry.Scheme.{u}} (fi : Xi ⟶ DS.obj i)
     (hXi : CompactSpace Xi)
     (F G : ((pullbackDiagram DS i fi).obj (Over.mk e₁)).Modules)
     (hF : F.IsFinitePresentation) (hG : G.IsFinitePresentation)
     (α β : F ⟶ G)
-    (h : (Scheme.Modules.pullback ((pullbackCone DS cS i fi).π.app (Over.mk e₁))).map α =
-      (Scheme.Modules.pullback ((pullbackCone DS cS i fi).π.app (Over.mk e₁))).map β) :
+    (h : (AlgebraicGeometry.Scheme.Modules.pullback ((pullbackCone DS cS i fi).π.app (Over.mk e₁))).map α =
+      (AlgebraicGeometry.Scheme.Modules.pullback ((pullbackCone DS cS i fi).π.app (Over.mk e₁))).map β) :
     ∃ (j₂ : Over i) (ee : j₂ ⟶ Over.mk e₁),
-      (Scheme.Modules.pullback ((pullbackDiagram DS i fi).map ee)).map α =
-        (Scheme.Modules.pullback ((pullbackDiagram DS i fi).map ee)).map β := by
-  have hAff : ∀ {j k : I} (e : j ⟶ k), IsAffineHom (DS.map e) := fun _ => inferInstance
-  have hEaff : ∀ {j k : Over i} (gg : j ⟶ k), IsAffineHom ((pullbackDiagram DS i fi).map gg) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback ((pullbackDiagram DS i fi).map ee)).map α =
+        (AlgebraicGeometry.Scheme.Modules.pullback ((pullbackDiagram DS i fi).map ee)).map β := by
+  have hAff : ∀ {j k : I} (e : j ⟶ k), AlgebraicGeometry.IsAffineHom (DS.map e) := fun _ => inferInstance
+  have hEaff : ∀ {j k : Over i} (gg : j ⟶ k), AlgebraicGeometry.IsAffineHom ((pullbackDiagram DS i fi).map gg) :=
     fun gg => isAffineHom_pullbackDiagram_map _ i fi gg (hAff gg.left)
   have hXi' := hXi
-  have h0 : QuasiCompact (pullback.snd (DS.map (Over.mk e₁).hom) fi) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @QuasiCompact)
+  have h0 : AlgebraicGeometry.QuasiCompact (pullback.snd (DS.map (Over.mk e₁).hom) fi) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
       (IsPullback.of_hasPullback (DS.map (Over.mk e₁).hom) fi) inferInstance
   have hEc : CompactSpace ((pullbackDiagram DS i fi).obj (Over.mk e₁)) :=
-    @QuasiCompact.compactSpace_of_compactSpace _ _
+    @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _
       (pullback.snd (DS.map (Over.mk e₁).hom) fi) h0 hXi
   have hF' := hF
   have hG' := hG
@@ -241,7 +243,7 @@ theorem exists_stage_pullbackDiagram_map_eq {I : Type u} [Category.{u} I]
 
 /-- The base map of a morphism of polarized families lying over `g` is the underlying map of `g`
 up to the identifications of the bases. -/
-private theorem baseMap_eq_eqToHom_comp_left_of_isHomLift {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem baseMap_eq_eqToHom_comp_left_of_isHomLift {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (hT : IsTerminal (B.obj hS)) {V W : BigFppfOver B S hS}
     {x y : PolarizedFamily B} (g : V ⟶ W) (φ : x ⟶ y)
     (h : (polarizedSliceProjection B hS hT).IsHomLift g φ) (hx : x.base = V.left)
@@ -254,7 +256,7 @@ private theorem baseMap_eq_eqToHom_comp_left_of_isHomLift {B : BigFppfSite.{u}} 
 inverse system of affine schemes over the terminal base, two vertical morphisms of polarized
 families at a stage which agree after base change to the limit agree after base change to a later
 stage. -/
-theorem descentEq_polarizedSliceProjection (B : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem descentEq_polarizedSliceProjection (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) (hT : IsTerminal (B.obj hS)) {I : Type u} [Category.{u} I]
     [IsCofiltered I] (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
@@ -292,10 +294,10 @@ theorem descentEq_polarizedSliceProjection (B : BigFppfSite.{u}) {S : Scheme.{u}
     { base := ((BigAffineFppf.inclusion B S hS).mapCone c).pt.left, total := xt, toBase := xtb,
       proper := xpr, flat := xfl, finitePresentation := xfp, lineBundle := xL,
       invertible := xLi, relativelyAmple := xLa }
-  have hAffD : ∀ j : I, IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj j) :=
+  have hAffD : ∀ j : I, AlgebraicGeometry.IsAffine ((D ⋙ BigAffineFppf.toScheme B S hS).obj j) :=
     fun j => BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj j)
   have hAff : ∀ {j k : I} (e : j ⟶ k),
-      IsAffineHom ((D ⋙ BigAffineFppf.toScheme B S hS).map e) := fun _ => inferInstance
+      AlgebraicGeometry.IsAffineHom ((D ⋙ BigAffineFppf.toScheme B S hS).map e) := fun _ => inferInstance
   have hCpt : ∀ j : I, CompactSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj j) :=
     fun _ => inferInstance
   have hQS : ∀ j : I, QuasiSeparatedSpace ((D ⋙ BigAffineFppf.toScheme B S hS).obj j) :=
@@ -344,11 +346,11 @@ theorem descentEq_polarizedSliceProjection (B : BigFppfSite.{u}) {S : Scheme.{u}
   have hδk₁A : δk₁ ≫ (dx₁ ≫ ψ) = δk₁ ≫ (dx₁ ≫ ψ') := by
     rw [← Category.assoc, ← Category.assoc, hδk₁fac, hδψ]
   have hheq := PolarizedFamily.Hom.pullback_lineBundleIso_heq_of_comp_eq δk₁ hAb hAt hδk₁A
-  have hobj : (Scheme.Modules.pullback (dx₁ ≫ ψ).totalMap).obj yiF.lineBundle =
-      (Scheme.Modules.pullback (dx₁ ≫ ψ').totalMap).obj yiF.lineBundle :=
-    congrArg (fun m => (Scheme.Modules.pullback m).obj yiF.lineBundle) hAt
-  have hαβ : (Scheme.Modules.pullback δk₁.totalMap).map (dx₁ ≫ ψ).lineBundleIso.hom =
-      (Scheme.Modules.pullback δk₁.totalMap).map
+  have hobj : (AlgebraicGeometry.Scheme.Modules.pullback (dx₁ ≫ ψ).totalMap).obj yiF.lineBundle =
+      (AlgebraicGeometry.Scheme.Modules.pullback (dx₁ ≫ ψ').totalMap).obj yiF.lineBundle :=
+    congrArg (fun m => (AlgebraicGeometry.Scheme.Modules.pullback m).obj yiF.lineBundle) hAt
+  have hαβ : (AlgebraicGeometry.Scheme.Modules.pullback δk₁.totalMap).map (dx₁ ≫ ψ).lineBundleIso.hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback δk₁.totalMap).map
         (eqToHom hobj ≫ (dx₁ ≫ ψ').lineBundleIso.hom) := by
     rw [Functor.map_comp, eqToHom_map]
     exact (heq_iff_eq_eqToHom_comp _).1 hheq
@@ -382,19 +384,19 @@ theorem descentEq_polarizedSliceProjection (B : BigFppfSite.{u}) {S : Scheme.{u}
       refine (Category.assoc _ _ _).trans ?_
       refine (congrArg (fun t => δcartf.isoPullback.hom ≫ t) hπ2).trans ?_
       exact δcartf.isoPullback_hom_snd
-  have hκ : (Scheme.Modules.pullback
+  have hκ : (AlgebraicGeometry.Scheme.Modules.pullback
         ((pullbackCone (D ⋙ BigAffineFppf.toScheme B S hS)
           ((BigAffineFppf.toScheme B S hS).mapCone c) i xitb).π.app (Over.mk e₁))).map
         (dx₁ ≫ ψ).lineBundleIso.hom =
-      (Scheme.Modules.pullback
+      (AlgebraicGeometry.Scheme.Modules.pullback
         ((pullbackCone (D ⋙ BigAffineFppf.toScheme B S hS)
           ((BigAffineFppf.toScheme B S hS).mapCone c) i xitb).π.app (Over.mk e₁))).map
         (eqToHom hobj ≫ (dx₁ ≫ ψ').lineBundleIso.hom) :=
     pullback_map_eq_of_comp_isIso δcartf.isoPullback.hom _ δk₁.totalMap hδk₁tm.symm _ _ hαβ
-  have hxitQC : QuasiCompact xitb := xifp.2.1
+  have hxitQC : AlgebraicGeometry.QuasiCompact xitb := xifp.2.1
   have hbaseC : CompactSpace
       (B.inclusion.obj ((D ⋙ BigAffineFppf.inclusion B S hS).obj i).left) := hCpt i
-  have hxitC : CompactSpace xit := QuasiCompact.compactSpace_of_compactSpace xitb
+  have hxitC : CompactSpace xit := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace xitb
   have hxiLfp : xiL.IsFinitePresentation :=
     @AlgebraicGeometry.SheafOfModules.isFinitePresentation_of_isInvertible xit xiL xiLi
   have hyiLfp : yiL.IsFinitePresentation :=
@@ -441,7 +443,7 @@ theorem descentEq_polarizedSliceProjection (B : BigFppfSite.{u}) {S : Scheme.{u}
       (f := (D ⋙ BigAffineFppf.toScheme B S hS).map (Over.mk e₁).hom) (g := xitb) ?_ ?_
     · exact hdxebas.trans (Eq.symm hEm1)
     · exact hdxetot.trans (Eq.symm hEm2)
-  refine ⟨j₂.left, j₂.hom, ⟨xkF, (polarizedProjection B).sliceAtTerminal_obj_eq hT rfl⟩, dx,
+  refine ⟨j₂.left, j₂.hom, ⟨xkF, (CategoryTheory.Functor.sliceAtTerminal_obj_eq (polarizedProjection B) hT rfl)⟩, dx,
     ?_, ?_⟩
   · exact isHomLift_sliceAtTerminal hT ((D ⋙ BigAffineFppf.inclusion B S hS).map j₂.hom) dx
       (Functor.IsHomLift.map (p := polarizedProjection B) dx)
@@ -449,17 +451,17 @@ theorem descentEq_polarizedSliceProjection (B : BigFppfSite.{u}) {S : Scheme.{u}
     refine PolarizedFamily.Hom.comp_eq_of_pullback_lineBundleIso_heq dxe hAb hAt ?_
     rw [hdxetm]
     refine (heq_iff_eq_eqToHom_comp
-      (congrArg (Scheme.Modules.pullback
+      (congrArg (AlgebraicGeometry.Scheme.Modules.pullback
         ((pullbackDiagram (D ⋙ BigAffineFppf.toScheme B S hS) i xitb).map ee)).obj hobj)).2
       (hmod.trans ?_)
-    exact (Functor.map_comp _ _ _).trans (congrArg (fun t => t ≫ (Scheme.Modules.pullback
+    exact (Functor.map_comp _ _ _).trans (congrArg (fun t => t ≫ (AlgebraicGeometry.Scheme.Modules.pullback
       ((pullbackDiagram (D ⋙ BigAffineFppf.toScheme B S hS) i xitb).map ee)).map
         (dx₁ ≫ ψ').lineBundleIso.hom) (eqToHom_map _ hobj))
 
 /-- **Faithfulness of the comparison functor of Stacks 07XL for `𝒫olarized`.** For every
 cofiltered inverse system of affine schemes over the terminal base with limit `T`, the canonical
 functor `colim 𝒫olarized_{Tᵢ} ⥤ 𝒫olarized_T` is faithful. -/
-theorem faithful_colimitComparison_polarized (B : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem faithful_colimitComparison_polarized (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) (hT : IsTerminal (B.obj hS)) {I : Type u} [Category.{u} I]
     [IsCofiltered I] (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
@@ -477,3 +479,4 @@ theorem faithful_colimitComparison_polarized (B : BigFppfSite.{u}) {S : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

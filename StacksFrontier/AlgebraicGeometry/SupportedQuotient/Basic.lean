@@ -157,27 +157,27 @@ variable {X : Scheme.{u}}
 /-- The sections of `F` supported in `Z`, as a sheaf of modules on `X`. This is
 `AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule` with its type recorded as
 `X.Modules`; see the implementation notes of this file for why that matters. -/
-public abbrev supportedSectionsObj (Z : Set X) (F : X.Modules) : X.Modules :=
-  (supportedSectionsSubmodule Z F).toSheafOfModules
+public abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsObj (Z : Set X) (F : X.Modules) : X.Modules :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSheafOfModules
 
 /-- The inclusion of the sections of `F` supported in `Z`, as a morphism of sheaves of modules
 on `X`. -/
-public abbrev supportedSectionsι (Z : Set X) (F : X.Modules) : supportedSectionsObj Z F ⟶ F :=
-  (supportedSectionsSubmodule Z F).ι
+public abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (Z : Set X) (F : X.Modules) : Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsObj Z F ⟶ F :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).ι
 
 /-- The inclusion of the sections of `F` supported in `Z` is a monomorphism. -/
-public instance mono_supportedSectionsι (Z : Set X) (F : X.Modules) :
-    Mono (supportedSectionsι Z F) :=
+public instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mono_supportedSectionsι (Z : Set X) (F : X.Modules) :
+    Mono (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι Z F) :=
   (SheafOfModules.forget X.ringCatSheaf).mono_of_mono_map
     (PresheafOfModules.mono_of_injective fun _ ↦ Subtype.val_injective)
 
 /-- A section of `F` over `U` is supported in the complement of an open `V` exactly when it
 restricts to zero on `U ⊓ V`. -/
-public lemma mem_supportedSectionsSubmodule_compl_iff_restrict_eq_zero
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_restrict_eq_zero
     (V : X.Opens) (F : X.Modules) (U : X.Opens) (s : Γ(F, U)) :
-    s ∈ (supportedSectionsSubmodule (V : Set X)ᶜ F).toSubmodule.obj (op U) ↔
+    s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (V : Set X)ᶜ F).toSubmodule.obj (op U) ↔
       F.presheaf.map (homOfLE (show U ⊓ V ≤ U from inf_le_left)).op s = 0 := by
-  rw [mem_supportedSectionsSubmodule_iff]
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff]
   constructor
   · intro hs
     apply TopCat.Presheaf.IsSheaf.section_ext F.isSheaf
@@ -197,11 +197,11 @@ public lemma mem_supportedSectionsSubmodule_compl_iff_restrict_eq_zero
 
 /-- A section of `F` over `U` is supported in the complement of an open `V` exactly when the
 unit of the restriction adjunction along `V` kills it. -/
-public lemma mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero
     (V : X.Opens) (F : X.Modules) (U : X.Opens) (s : Γ(F, U)) :
-    s ∈ (supportedSectionsSubmodule (V : Set X)ᶜ F).toSubmodule.obj (op U) ↔
+    s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (V : Set X)ᶜ F).toSubmodule.obj (op U) ↔
       ((restrictAdjunction V.ι).unit.app F).app U s = 0 := by
-  rw [mem_supportedSectionsSubmodule_compl_iff_restrict_eq_zero]
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_restrict_eq_zero]
   change _ ↔ F.presheaf.map (homOfLE (V.ι.image_preimage_le U)).op s = 0
   have h : V.ι ''ᵁ (V.ι ⁻¹ᵁ U) = U ⊓ V := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_comm]
@@ -214,22 +214,22 @@ public lemma mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero
 
 /-- The inclusion of the sections supported in the complement of `V` is killed by the unit of
 the restriction adjunction along `V`. -/
-public lemma supportedSectionsι_compl_comp_unit (V : X.Opens) (F : X.Modules) :
-    supportedSectionsι (V : Set X)ᶜ F ≫ (restrictAdjunction V.ι).unit.app F = 0 :=
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι_compl_comp_unit (V : X.Opens) (F : X.Modules) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F ≫ (restrictAdjunction V.ι).unit.app F = 0 :=
   Scheme.Modules.hom_ext _ _ fun U ↦ by
     ext s
-    exact (mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U s.val).mp s.property
+    exact (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U s.val).mp s.property
 
 /-- The sections supported in the complement of `V` are precisely the kernel of the unit of the
 restriction adjunction along `V`. -/
-public def isLimit_kernelFork_supportedSectionsι_compl (V : X.Opens) (F : X.Modules) :
-    IsLimit (KernelFork.ofι (supportedSectionsι (V : Set X)ᶜ F)
-      (supportedSectionsι_compl_comp_unit V F)) := by
+public def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isLimit_kernelFork_supportedSectionsι_compl (V : X.Opens) (F : X.Modules) :
+    IsLimit (KernelFork.ofι (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι_compl_comp_unit V F)) := by
   apply KernelFork.IsLimit.ofι'
   intro A k hk
   refine ⟨⟨{ app := fun U ↦ ModuleCat.ofHom ((k.val.app U).hom.codRestrict _ fun s ↦ ?_)
              naturality := ?_ }⟩, ?_⟩
-  · refine (mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U.unop _).mpr ?_
+  · refine (Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U.unop _).mpr ?_
     exact congrArg (fun t : A ⟶ (pushforward V.ι).obj (F.restrict V.ι) ↦ t.val.app U s) hk
   · intro U W i
     ext s
@@ -238,68 +238,68 @@ public def isLimit_kernelFork_supportedSectionsι_compl (V : X.Opens) (F : X.Mod
 
 /-- The map from the quotient of `F` by the sections supported in the complement of `V` into
 the pushforward of the restriction of `F` to `V`. -/
-public def supportedQuotientToRestriction (V : X.Opens) (F : X.Modules) :
-    cokernel (supportedSectionsι (V : Set X)ᶜ F) ⟶ (pushforward V.ι).obj (F.restrict V.ι) :=
-  cokernel.desc _ ((restrictAdjunction V.ι).unit.app F) (supportedSectionsι_compl_comp_unit V F)
+public def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction (V : X.Opens) (F : X.Modules) :
+    cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F) ⟶ (pushforward V.ι).obj (F.restrict V.ι) :=
+  cokernel.desc _ ((restrictAdjunction V.ι).unit.app F) (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι_compl_comp_unit V F)
 
 /-- The quotient map by the sections supported in the complement of `V`, followed by
 `supportedQuotientToRestriction`, is the unit of the restriction adjunction along `V`. -/
 @[simp]
-public lemma cokernel_π_comp_supportedQuotientToRestriction (V : X.Opens) (F : X.Modules) :
-    cokernel.π (supportedSectionsι (V : Set X)ᶜ F) ≫ supportedQuotientToRestriction V F =
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.cokernel_π_comp_supportedQuotientToRestriction (V : X.Opens) (F : X.Modules) :
+    cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F) ≫ Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction V F =
       (restrictAdjunction V.ι).unit.app F :=
   cokernel.π_desc _ _ _
 
 /-- The quotient of `F` by the sections supported in the complement of `V` injects into the
 pushforward of the restriction of `F` to `V`. -/
-public lemma mono_supportedQuotientToRestriction (V : X.Opens) (F : X.Modules) :
-    Mono (supportedQuotientToRestriction V F) :=
-  ((ShortComplex.mk _ _ (supportedSectionsι_compl_comp_unit V F)).exact_of_f_is_kernel
-    (isLimit_kernelFork_supportedSectionsι_compl V F)).mono_cokernelDesc
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mono_supportedQuotientToRestriction (V : X.Opens) (F : X.Modules) :
+    Mono (Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction V F) :=
+  ((ShortComplex.mk _ _ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι_compl_comp_unit V F)).exact_of_f_is_kernel
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isLimit_kernelFork_supportedSectionsι_compl V F)).mono_cokernelDesc
 
 /-- The unit of the restriction adjunction along `V` is a monomorphism on the quotient of `F`
 by the sections supported in the complement of `V`. -/
-public lemma mono_unit_app_cokernel_supportedSectionsι_compl (V : X.Opens) (F : X.Modules) :
-    Mono ((restrictAdjunction V.ι).unit.app (cokernel (supportedSectionsι (V : Set X)ᶜ F))) := by
-  have : Mono (supportedQuotientToRestriction V F) := mono_supportedQuotientToRestriction V F
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mono_unit_app_cokernel_supportedSectionsι_compl (V : X.Opens) (F : X.Modules) :
+    Mono ((restrictAdjunction V.ι).unit.app (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F))) := by
+  have : Mono (Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction V F) := Stacks.AlgebraicGeometry.Scheme.Modules.mono_supportedQuotientToRestriction V F
   have : IsIso ((restrictAdjunction V.ι).unit.app
     ((pushforward V.ι).obj (F.restrict V.ι))) := inferInstance
-  have hnat : (restrictAdjunction V.ι).unit.app (cokernel (supportedSectionsι (V : Set X)ᶜ F)) ≫
-      (restrictFunctor V.ι ⋙ pushforward V.ι).map (supportedQuotientToRestriction V F) =
-      supportedQuotientToRestriction V F ≫
+  have hnat : (restrictAdjunction V.ι).unit.app (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F)) ≫
+      (restrictFunctor V.ι ⋙ pushforward V.ι).map (Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction V F) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction V F ≫
         (restrictAdjunction V.ι).unit.app ((pushforward V.ι).obj (F.restrict V.ι)) :=
-    ((restrictAdjunction V.ι).unit.naturality (supportedQuotientToRestriction V F)).symm
+    ((restrictAdjunction V.ι).unit.naturality (Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction V F)).symm
   exact mono_of_mono_fac hnat
 
 /-- The quotient of `F` by the sections supported in the complement of `V` has no nonzero local
 sections supported in the complement of `V`. -/
-public lemma supportedSections_compl_cokernel_eq_zero (V : X.Opens) (F : X.Modules)
-    (U : X.Opens) (s : Γ(cokernel (supportedSectionsι (V : Set X)ᶜ F), U))
-    (hs : s ∈ (supportedSectionsSubmodule (V : Set X)ᶜ
-      (cokernel (supportedSectionsι (V : Set X)ᶜ F))).toSubmodule.obj (op U)) :
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_compl_cokernel_eq_zero (V : X.Opens) (F : X.Modules)
+    (U : X.Opens) (s : Γ(cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F), U))
+    (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (V : Set X)ᶜ
+      (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F))).toSubmodule.obj (op U)) :
     s = 0 := by
-  have := mono_unit_app_cokernel_supportedSectionsι_compl V F
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.mono_unit_app_cokernel_supportedSectionsι_compl V F
   refine Stacks.AlgebraicGeometry.CardinalGeneration.injective_app_of_mono
-    ((restrictAdjunction V.ι).unit.app (cokernel (supportedSectionsι (V : Set X)ᶜ F))) U ?_
-  exact ((mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V _ U s).mp hs).trans
+    ((restrictAdjunction V.ι).unit.app (cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F))) U ?_
+  exact ((Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V _ U s).mp hs).trans
     (map_zero _).symm
 
 /-- The quotient map by the sections supported in the complement of `V` becomes an isomorphism
 after restriction to `V`. -/
-public lemma isIso_restrictFunctor_map_cokernel_π (V : X.Opens) (F : X.Modules) :
-    IsIso ((restrictFunctor V.ι).map (cokernel.π (supportedSectionsι (V : Set X)ᶜ F))) := by
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_cokernel_π (V : X.Opens) (F : X.Modules) :
+    IsIso ((restrictFunctor V.ι).map (cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F))) := by
   have : IsIso ((restrictFunctor V.ι).map ((restrictAdjunction V.ι).unit.app F)) := inferInstance
-  have hfac : (restrictFunctor V.ι).map (cokernel.π (supportedSectionsι (V : Set X)ᶜ F)) ≫
-      (restrictFunctor V.ι).map (supportedQuotientToRestriction V F) =
+  have hfac : (restrictFunctor V.ι).map (cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F)) ≫
+      (restrictFunctor V.ι).map (Stacks.AlgebraicGeometry.Scheme.Modules.supportedQuotientToRestriction V F) =
       (restrictFunctor V.ι).map ((restrictAdjunction V.ι).unit.app F) := by
-    rw [← Functor.map_comp, cokernel_π_comp_supportedQuotientToRestriction]
-  have : Mono ((restrictFunctor V.ι).map (cokernel.π (supportedSectionsι (V : Set X)ᶜ F))) :=
+    rw [← Functor.map_comp, Stacks.AlgebraicGeometry.Scheme.Modules.cokernel_π_comp_supportedQuotientToRestriction]
+  have : Mono ((restrictFunctor V.ι).map (cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F))) :=
     mono_of_mono_fac hfac
   exact isIso_of_mono_of_epi _
 
 /-- Composing with a morphism that restricts to a monomorphism on `V`, and whose target has
 monomorphic unit, detects vanishing on `V`. -/
-public lemma comp_eq_zero_iff_restrictFunctor_map_eq_zero (V : X.Opens) {A B D : X.Modules}
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.comp_eq_zero_iff_restrictFunctor_map_eq_zero (V : X.Opens) {A B D : X.Modules}
     (q : A ⟶ B) [Mono ((restrictAdjunction V.ι).unit.app B)]
     [Mono ((restrictFunctor V.ι).map q)] (f : D ⟶ A) :
     f ≫ q = 0 ↔ (restrictFunctor V.ι).map f = 0 := by
@@ -320,34 +320,34 @@ public lemma comp_eq_zero_iff_restrictFunctor_map_eq_zero (V : X.Opens) {A B D :
 /-- **The universal property of the quotient by the sections supported in `Vᶜ`.** An
 epimorphism out of `F` which becomes an isomorphism on `V` and whose target has monomorphic
 unit is the quotient map, compatibly. -/
-public lemma exists_cokernelSupportedSectionsIso (V : X.Opens) {F Q : X.Modules} (q : F ⟶ Q)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_cokernelSupportedSectionsIso (V : X.Opens) {F Q : X.Modules} (q : F ⟶ Q)
     [Epi q] [Mono ((restrictAdjunction V.ι).unit.app Q)]
     [Mono ((restrictFunctor V.ι).map q)] :
-    ∃ e : cokernel (supportedSectionsι (V : Set X)ᶜ F) ≅ Q,
-      cokernel.π (supportedSectionsι (V : Set X)ᶜ F) ≫ e.hom = q := by
-  have := mono_unit_app_cokernel_supportedSectionsι_compl V F
-  have := isIso_restrictFunctor_map_cokernel_π V F
+    ∃ e : cokernel (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F) ≅ Q,
+      cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F) ≫ e.hom = q := by
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.mono_unit_app_cokernel_supportedSectionsι_compl V F
+  have := Stacks.AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_cokernel_π V F
   have h {W : X.Modules} (f : W ⟶ F) :
-      f ≫ cokernel.π (supportedSectionsι (V : Set X)ᶜ F) = 0 ↔ f ≫ q = 0 :=
-    (comp_eq_zero_iff_restrictFunctor_map_eq_zero V _ f).trans
-      (comp_eq_zero_iff_restrictFunctor_map_eq_zero V q f).symm
+      f ≫ cokernel.π (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsι (V : Set X)ᶜ F) = 0 ↔ f ≫ q = 0 :=
+    (Stacks.AlgebraicGeometry.Scheme.Modules.comp_eq_zero_iff_restrictFunctor_map_eq_zero V _ f).trans
+      (Stacks.AlgebraicGeometry.Scheme.Modules.comp_eq_zero_iff_restrictFunctor_map_eq_zero V q f).symm
   exact ⟨Stacks.Abelian.isoOfEpiSameKernel _ q h, Stacks.Abelian.isoOfEpiSameKernel_fac _ q h⟩
 
 /-- A sheaf of modules with no nonzero local sections supported in the complement of `V` has
 monomorphic unit for the restriction adjunction along `V`. -/
-public lemma mono_unit_app_of_supportedSections_eq_zero (V : X.Opens) (F : X.Modules)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mono_unit_app_of_supportedSections_eq_zero (V : X.Opens) (F : X.Modules)
     (h : ∀ (U : X.Opens) (s : Γ(F, U)),
-      s ∈ (supportedSectionsSubmodule (V : Set X)ᶜ F).toSubmodule.obj (op U) → s = 0) :
+      s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (V : Set X)ᶜ F).toSubmodule.obj (op U) → s = 0) :
     Mono ((restrictAdjunction V.ι).unit.app F) := by
   apply (SheafOfModules.forget X.ringCatSheaf).mono_of_mono_map
   apply PresheafOfModules.mono_of_injective
   intro U
   refine (injective_iff_map_eq_zero _).mpr fun s hs ↦ ?_
   exact h U.unop s
-    ((mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U.unop s).mpr hs)
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U.unop s).mpr hs)
 
 /-- Having monomorphic unit transfers along an isomorphism. -/
-public lemma mono_unit_app_of_iso (V : X.Opens) {F G : X.Modules} (e : F ≅ G)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mono_unit_app_of_iso (V : X.Opens) {F G : X.Modules} (e : F ≅ G)
     [Mono ((restrictAdjunction V.ι).unit.app F)] :
     Mono ((restrictAdjunction V.ι).unit.app G) := by
   have hmono : Mono ((𝟭 X.Modules).map e.inv ≫ (restrictAdjunction V.ι).unit.app F) :=
@@ -356,11 +356,11 @@ public lemma mono_unit_app_of_iso (V : X.Opens) {F G : X.Modules} (e : F ≅ G)
 
 /-- A morphism of sheaves of modules carries sections supported in a subset to sections
 supported in that subset. -/
-public lemma map_mem_supportedSectionsSubmodule {F G : X.Modules} (Z : Set X) (φ : F ⟶ G)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.map_mem_supportedSectionsSubmodule {F G : X.Modules} (Z : Set X) (φ : F ⟶ G)
     (U : X.Opens) (s : Γ(F, U))
-    (hs : s ∈ (supportedSectionsSubmodule Z F).toSubmodule.obj (op U)) :
-    φ.app U s ∈ (supportedSectionsSubmodule Z G).toSubmodule.obj (op U) := by
-  rw [mem_supportedSectionsSubmodule_iff] at hs ⊢
+    (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U)) :
+    φ.app U s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z G).toSubmodule.obj (op U) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff] at hs ⊢
   intro x hx hxZ
   have hz := hs x hx hxZ
   change F.presheaf.germ U x hx s = 0 at hz
@@ -370,29 +370,29 @@ public lemma map_mem_supportedSectionsSubmodule {F G : X.Modules} (Z : Set X) (�
   exact map_zero _
 
 /-- Having no nonzero sections supported in a subset passes to submodules. -/
-public lemma supportedSections_eq_zero_of_mono {F G : X.Modules} (Z : Set X) (φ : F ⟶ G)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_mono {F G : X.Modules} (Z : Set X) (φ : F ⟶ G)
     (hφ : Mono φ)
     (hG : ∀ (U : X.Opens) (s : Γ(G, U)),
-      s ∈ (supportedSectionsSubmodule Z G).toSubmodule.obj (op U) → s = 0)
+      s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z G).toSubmodule.obj (op U) → s = 0)
     (U : X.Opens) (s : Γ(F, U))
-    (hs : s ∈ (supportedSectionsSubmodule Z F).toSubmodule.obj (op U)) : s = 0 := by
+    (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U)) : s = 0 := by
   have := hφ
   refine Stacks.AlgebraicGeometry.CardinalGeneration.injective_app_of_mono φ U ?_
-  exact (hG U (φ.app U s) (map_mem_supportedSectionsSubmodule Z φ U s hs)).trans (map_zero _).symm
+  exact (hG U (φ.app U s) (Stacks.AlgebraicGeometry.Scheme.Modules.map_mem_supportedSectionsSubmodule Z φ U s hs)).trans (map_zero _).symm
 
 /-- Having no nonzero sections supported in a subset is inherited by the restriction along an
 open immersion, for the preimage of that subset. -/
-public lemma supportedSections_eq_zero_of_restrict {X Y : Scheme.{u}} (f : X ⟶ Y)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_restrict {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] (Z : Set Y) (F : Y.Modules)
     (hF : ∀ (U : Y.Opens) (s : Γ(F, U)),
-      s ∈ (supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
+      s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
     (U : X.Opens) (s : Γ(F.restrict f, U))
-    (hs : s ∈ (supportedSectionsSubmodule (f.base ⁻¹' Z)
+    (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (f.base ⁻¹' Z)
       (F.restrict f)).toSubmodule.obj (op U)) : s = 0 := by
   refine (AddCommGrpCat.mono_iff_injective (restrictAppIso f F U).hom).mp inferInstance ?_
   rw [map_zero]
   refine hF _ _ ?_
-  rw [mem_supportedSectionsSubmodule_iff] at hs ⊢
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.mem_supportedSectionsSubmodule_iff] at hs ⊢
   intro y hy hyZ
   obtain ⟨x, hx, rfl⟩ := hy
   have hz := hs x hx hyZ
@@ -407,19 +407,19 @@ public lemma supportedSections_eq_zero_of_restrict {X Y : Scheme.{u}} (f : X ⟶
 
 /-- Having no nonzero sections supported in a subset is inherited by the pullback along an open
 immersion, for the preimage of that subset. -/
-public lemma supportedSections_eq_zero_of_pullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_pullback {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] (Z : Set Y) (F : Y.Modules)
     (hF : ∀ (U : Y.Opens) (s : Γ(F, U)),
-      s ∈ (supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
+      s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule Z F).toSubmodule.obj (op U) → s = 0)
     (U : X.Opens) (s : Γ((Scheme.Modules.pullback f).obj F, U))
-    (hs : s ∈ (supportedSectionsSubmodule (f.base ⁻¹' Z)
+    (hs : s ∈ (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSectionsSubmodule (f.base ⁻¹' Z)
       ((Scheme.Modules.pullback f).obj F)).toSubmodule.obj (op U)) : s = 0 :=
-  supportedSections_eq_zero_of_mono _ ((restrictFunctorIsoPullback f).app F).inv
-    inferInstance (supportedSections_eq_zero_of_restrict f Z F hF) U s hs
+  Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_mono _ ((restrictFunctorIsoPullback f).app F).inv
+    inferInstance (Stacks.AlgebraicGeometry.Scheme.Modules.supportedSections_eq_zero_of_restrict f Z F hF) U s hs
 
 /-- Restricting to an open and then pulling back along an open immersion: if a morphism becomes
 an isomorphism over `V`, its pullback becomes an isomorphism over the preimage of `V`. -/
-public lemma isIso_restrictFunctor_map_pullback_map {X Y : Scheme.{u}} (f : X ⟶ Y)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_pullback_map {X Y : Scheme.{u}} (f : X ⟶ Y)
     (V : Y.Opens) {F G : Y.Modules} (q : F ⟶ G)
     [IsIso ((restrictFunctor V.ι).map q)] :
     IsIso ((restrictFunctor (f ⁻¹ᵁ V).ι).map ((Scheme.Modules.pullback f).map q)) := by
@@ -436,7 +436,7 @@ public lemma isIso_restrictFunctor_map_pullback_map {X Y : Scheme.{u}} (f : X �
     ((Scheme.Modules.pullback f).map q)).mpr inferInstance
 
 /-- Becoming an isomorphism over an open is inherited by smaller opens. -/
-public lemma isIso_restrictFunctor_map_of_le {X : Scheme.{u}} {U V : X.Opens} (h : U ≤ V)
+public lemma _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_restrictFunctor_map_of_le {X : Scheme.{u}} {U V : X.Opens} (h : U ≤ V)
     {F G : X.Modules} (q : F ⟶ G) [IsIso ((restrictFunctor V.ι).map q)] :
     IsIso ((restrictFunctor U.ι).map q) := by
   have e : restrictFunctor U.ι ≅ restrictFunctor V.ι ⋙ restrictFunctor (X.homOfLE h) :=

@@ -80,14 +80,16 @@ subcategory is determined by the morphism of sheaves of modules underlying it.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -95,7 +97,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 section Triangle
 
-variable {Q R S T : Scheme.{u}}
+variable {Q R S T : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The comparison of the two extensions of scalars attached to a commuting triangle of
 schemes**, on all sheaves of modules over the Frobenius colimits of the structure sheaves. Given
@@ -184,7 +186,7 @@ section Paste
 
 /-- The comparison of `AlgebraicGeometry.frobeniusColimitPullbackSquareIso` written through the
 comparison for the commuting triangle on its first two edges. -/
-lemma frobeniusColimitPullbackSquareIso_hom_app {X X' Z E : Scheme.{u}} (b : X' ⟶ X)
+lemma frobeniusColimitPullbackSquareIso_hom_app {X X' Z E : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X)
     (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z) (hX : IsInCharacteristic X p)
     (hX' : IsInCharacteristic X' p) (hZ : IsInCharacteristic Z p)
     (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
@@ -195,7 +197,7 @@ lemma frobeniusColimitPullbackSquareIso_hom_app {X X' Z E : Scheme.{u}} (b : X' 
   simp only [frobeniusColimitPullbackSquareIso, frobeniusColimitPullbackTriangleIso,
     Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app, Category.assoc]
 
-variable {X Y Z X' Y' Z' : Scheme.{u}}
+variable {X Y Z X' Y' Z' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The comparison attached to a horizontal pasting of two commutative squares of schemes is the
 pasting of the two comparisons, on all sheaves of modules over the Frobenius colimits**, stated on
@@ -296,7 +298,7 @@ theorem frobeniusColimitPullbackSquareIso_paste (g : X ⟶ Y) (h : Y ⟶ Z) (k :
 
 section Cube
 
-variable {R S₁ S₂ T : Scheme.{u}}
+variable {R S₁ S₂ T : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Two factorisations of one morphism differ by the square comparison of the square they
 span.** For `f₁ ≫ g₁ = f₂ ≫ g₂ = fg`, the comparison for the triangle filled by the second
@@ -323,7 +325,7 @@ end Cube
 
 section CubeFaces
 
-variable {X X' Z E V V' W D : Scheme.{u}}
+variable {X X' Z E V V' W D : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The cube coherence of the square comparisons.** Given two commutative squares of schemes in
 characteristic `p` — a "bottom" one `q ≫ b = e ≫ z` with corners `X`, `X'`, `Z`, `E`, and a "top"
@@ -405,7 +407,7 @@ end CubeFaces
 
 /-- The underlying sheaf of modules of a transition of a finite locally free module. -/
 @[simp]
-lemma frobeniusColimitVectorBundlesPullback_obj_obj {V W : Scheme.{u}} (f : V ⟶ W)
+lemma frobeniusColimitVectorBundlesPullback_obj_obj {V W : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ W)
     (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p)
     (M : frobeniusColimitVectorBundles W p hW) :
     ((frobeniusColimitVectorBundlesPullback p f hV hW).obj M).obj =
@@ -416,7 +418,7 @@ lemma frobeniusColimitVectorBundlesPullback_obj_obj {V W : Scheme.{u}} (f : V �
 /-- The underlying morphism of sheaves of modules of a transition of a morphism of finite locally
 free modules. -/
 @[simp]
-lemma frobeniusColimitVectorBundlesPullback_map_hom {V W : Scheme.{u}} (f : V ⟶ W)
+lemma frobeniusColimitVectorBundlesPullback_map_hom {V W : AlgebraicGeometry.Scheme.{u}} (f : V ⟶ W)
     (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p)
     {M N : frobeniusColimitVectorBundles W p hW} (φ : M ⟶ N) :
     ((frobeniusColimitVectorBundlesPullback p f hV hW).map φ).hom =
@@ -463,3 +465,4 @@ end Paste
 end AlgebraicGeometry
 
 end
+end Stacks

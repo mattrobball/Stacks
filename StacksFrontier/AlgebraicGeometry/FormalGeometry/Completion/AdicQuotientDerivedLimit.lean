@@ -222,7 +222,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -281,7 +281,7 @@ private theorem isDerivedLimit_single_limit_of_isQuasicoherent (X : Scheme.{u})
     (hsurj : ∀ n : ℕ, Epi (F.map (homOfLE (Nat.le_succ n)).op)) :
     ∃ h : HasProduct (fun n : ℕ =>
         (F ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory X.Modules) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory X.Modules) _ _ _ _ _ _
         (F ⋙ DerivedCategory.singleFunctor X.Modules 0) h
         ((DerivedCategory.singleFunctor X.Modules 0).obj (limit F)) :=
   Stacks.Cohomology.SpaceInverseLimits.isDerivedLimit_single_limit_of_isBasis
@@ -390,12 +390,12 @@ those are the two hypotheses [Stacks, Tag 0BKS] consumes. Existence of the produ
 limit is written with is part of the conclusion rather than a hypothesis"]
 public theorem isDerivedLimit_single_limit_powerQuotients
     {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent] :
+    (I : X.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     let S := (powerQuotientSystem I F
       (isQuasicoherent_of_isCoherent F)).system
     ∃ h : HasProduct (fun n : ℕ =>
         (S ⋙ DerivedCategory.singleFunctor X.Modules 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory X.Modules) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory X.Modules) _ _ _ _ _ _
         (S ⋙ DerivedCategory.singleFunctor X.Modules 0) h
         ((DerivedCategory.singleFunctor X.Modules 0).obj (limit S)) := by
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -431,7 +431,7 @@ hence acyclic on the affine opens, and its transitions are surjective on affine 
 Mittag-Leffler, and those are the two hypotheses [Stacks, Tag 0BKS] consumes"]
 public theorem isZero_cohomology_limit_powerQuotients_of_isAffineOpen
     {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent]
+    (I : X.IdealSheafData) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (U : X.affineOpens) (p : ℕ) (hp : 0 < p) :
     IsZero (Hgroup X.ringCatSheaf U.val p
       (show X.Modules from limit (adicQuotientSystem I F))) := by

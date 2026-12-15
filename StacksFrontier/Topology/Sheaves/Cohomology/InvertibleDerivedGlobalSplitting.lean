@@ -26,7 +26,7 @@ finitely many orthogonal idempotents `f_n` of `Γ(Y, 𝒪_Y)` summing to `1` suc
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
 open Opposite TopologicalSpace Stacks.SheafOfModules.DerivedMonoidal Stacks.AssociatedSheaf
-open StrictlyPerfect DerivedCategory.Invertible
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.DerivedCategory.Invertible
 
 universe u
 
@@ -83,7 +83,7 @@ public def ringToGamma :
 variable {Y}
 
 /-- Multiplication by a global section which is `1` or `0`, on sections. -/
-public theorem smul_of_smulHom_eq {G : Mod Y.sheaf} {s : GlobalRing Y} {p : Prop} [Decidable p]
+public theorem smul_of_smulHom_eq {G : SheafOfModules.DerivedMonoidal.Mod Y.sheaf} {s : GlobalRing Y} {p : Prop} [Decidable p]
     (h : smulHom s G = if p then 𝟙 _ else 0) {W : Opens Y.carrier} (hW : W ≤ ⊤)
     (m : G.val.obj (op W)) :
     ringSec (U := op W) (resLE hW s) • m = if p then m else 0 := by
@@ -162,7 +162,7 @@ public def homologyIsoOfZeroDiff (E : CochainComplex (OXMod.{u, u} Y) ℤ)
     homologyIsoXOfDEqZero _ (fun _ _ => (assocF Y).map_zero _ _) k
 
 /-- Multiplication by a global section on a module isomorphic to an associated sheaf. -/
-public theorem smulHom_eq_of_iso {G : Mod Y.sheaf} {N : ModuleCat.{u} (GlobalRing Y)}
+public theorem smulHom_eq_of_iso {G : SheafOfModules.DerivedMonoidal.Mod Y.sheaf} {N : ModuleCat.{u} (GlobalRing Y)}
     (Θ : G ≅ (assocR Y).obj N) {r : GlobalRing Y} {p : Prop} [Decidable p]
     (h : (scalarNatTrans r).app N = if p then 𝟙 _ else 0) :
     smulHom r G = if p then 𝟙 _ else 0 := by
@@ -239,7 +239,7 @@ public theorem exists_sheaf_splitting
         (∀ k (m : (E.homology k).val.obj (op W)), ringSec (U := op W) t • m = 0) → t = 0) ∧
       ∀ n, Nonempty (((Stacks.SheafOfModules.Tensor.sheafTensor Y.sheaf).obj (E.homology n)).obj
         (F.homology (-n)) ≅
-          splitObj (C := Mod Y.sheaf) (smulHom (f n) (SheafOfModules.unit _))) := by
+          splitObj (C := SheafOfModules.DerivedMonoidal.Mod Y.sheaf) (smulHom (f n) (SheafOfModules.unit _))) := by
   obtain ⟨S, f, fidem, fortho, fzero, fsum, fact, gact, ⟨eZ⟩, ⟨eZ'⟩, pair⟩ :=
     exists_ring_splitting Y E F hE hF a b a' b' hEz hFz h
   let Θ := homologyIsoOfZeroDiff Y E hE _ eZ

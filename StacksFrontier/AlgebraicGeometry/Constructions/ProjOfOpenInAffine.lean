@@ -71,7 +71,8 @@ type to supply that structure, and every proof begins by introducing the same in
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 namespace AlgebraicGeometry
 
@@ -1052,3 +1053,4 @@ public theorem projOpenIso_hom_comp (U : (Spec (.of A)).Opens) :
     rw [openProjStructureMap_range, Scheme.Opens.range_ι])).symm
 
 end AlgebraicGeometry
+end Stacks

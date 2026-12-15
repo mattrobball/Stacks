@@ -160,10 +160,10 @@ public theorem supp_subset_compl_of_isZero_restrict {X : Scheme.{u}}
 
 /-- **The global sections of a coherent module on an affine scheme are a finite module.** -/
 public theorem finite_globalSections_of_isCoherent {R : CommRingCat.{u}}
-    (M : (Spec R).Modules) (hM : _root_.SheafOfModules.IsCoherent M) :
+    (M : (Spec R).Modules) (hM : Root.SheafOfModules.IsCoherent M) :
     Module.Finite R (moduleSpecΓFunctor.obj M) := by
   have : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
-  have : M.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have : M.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hfinite : (tilde (moduleSpecΓFunctor.obj M)).IsFiniteType :=
     Stacks.Coherent.isFiniteType_of_iso_local (asIso M.fromTildeΓ).symm inferInstance
   exact (AlgebraicGeometry.tilde_isFiniteType_iff _).mp hfinite
@@ -209,7 +209,7 @@ public theorem puncturedSpectrumIdeal_top (A : Type u) [CommRing A] [IsLocalRing
 ideal on global sections.** -/
 public theorem maximalIdealPower_smul_eq_bot_of_isZero_restrict
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (F : (baseScheme A).Modules) (hcoh : _root_.SheafOfModules.IsCoherent F)
+    (F : (baseScheme A).Modules) (hcoh : Root.SheafOfModules.IsCoherent F)
     (hF : IsZero ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).obj F)) :
     ∃ n : ℕ, ∀ a ∈ IsLocalRing.maximalIdeal A ^ n, ∀ v : ↑Γ(F, ⊤),
@@ -241,7 +241,7 @@ public theorem maximalIdealPower_smul_eq_bot_of_isZero_restrict
 length.** -/
 public theorem finiteLength_globalSections_of_isZero_restrict
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (F : (baseScheme A).Modules) (hcoh : _root_.SheafOfModules.IsCoherent F)
+    (F : (baseScheme A).Modules) (hcoh : Root.SheafOfModules.IsCoherent F)
     (hF : IsZero ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum A).ι).obj F)) :
     IsFiniteLength A ((moduleSpecΓFunctor (R := .of A)).obj F) := by
@@ -342,7 +342,7 @@ public structure PreparedExtension (A : Type u) [CommRing A] [IsLocalRing A]
   /-- The coherent module on `Spec A`. -/
   F' : (baseScheme A).Modules
   /-- `F'` is coherent. -/
-  coherent : _root_.SheafOfModules.IsCoherent F'
+  coherent : Root.SheafOfModules.IsCoherent F'
   /-- Multiplication by `f` is injective on the sections of `F'` over every open. -/
   regular : ∀ V : (baseScheme A).Opens,
     IsSMulRegular Γ(F', V)
@@ -429,11 +429,11 @@ private theorem kernel_cokernel_finiteLength_of_mem_maximalIdeal
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective z
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective b
     exact ⟨IsLocalRing.residue A a, rfl⟩
-  have : _root_.SheafOfModules.IsCoherent P.F' := P.coherent
+  have : Root.SheafOfModules.IsCoherent P.F' := P.coherent
   let G := (Scheme.Modules.pullback (closedImmersion A f)).obj P.F'
-  have : _root_.SheafOfModules.IsCoherent G :=
+  have : Root.SheafOfModules.IsCoherent G :=
     AlgebraicGeometry.isCoherent_pullback (closedImmersion A f) P.F'
-  have : _root_.SheafOfModules.IsCoherent T.F₀ := T.coherent_F₀
+  have : Root.SheafOfModules.IsCoherent T.F₀ := T.coherent_F₀
   let g : G ⟶ T.F₀ := P.alpha₀'
   have hIso : IsIso ((Scheme.Modules.restrictFunctor
       (Stacks.Divisors.puncturedSpectrum B).ι).map g) := by

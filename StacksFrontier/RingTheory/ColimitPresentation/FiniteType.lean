@@ -403,7 +403,7 @@ type. -/
 bundled `Limits.ColimitPresentation Λ X` (diagram, cocone, colimiting), colimits in an arrow
 category being computed entrywise. The index is the source's nonempty directed poset; Mathlib's
 `ObjectProperty.ind` form follows from this one. See the module docstring."]
-public theorem exists_colimitPresentation_arrow_finiteType (X : Arrow CommRingCat.{u}) :
+public theorem _root_.Stacks.CommRingCat.exists_colimitPresentation_arrow_finiteType (X : Arrow CommRingCat.{u}) :
     ∃ (Λ : Type u) (_ : PartialOrder Λ) (_ : IsDirected Λ (· ≤ ·)) (_ : Nonempty Λ)
       (pres : ColimitPresentation Λ X), ∀ i : Λ,
         Algebra.FiniteType ℤ (pres.diag.obj i).left ∧ (pres.diag.obj i).hom.hom.FiniteType :=

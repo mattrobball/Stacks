@@ -24,21 +24,23 @@ not change the underlying maps of sections.
 * [Stacks Project, Tag 08AI](https://stacks.math.columbia.edu/tag/08AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Direct image along an affine morphism reflects isomorphisms of quasi-coherent modules**
 (the conservativity of the equivalence of Stacks 08AI). -/
 theorem isIso_of_isIso_modulePushforward_map_of_isAffineHom {X Y : AlgebraicSpaces B S hS}
     (f : Y ⟶ X) (hf : IsAffineHom B S hS f.hom) {M N : Modules.{u, u} B S hS Y.obj Y.property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (g : M ⟶ N)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (g : M ⟶ N)
     (hg : IsIso ((modulePushforward B S hS f).map g)) : IsIso g := by
   have h1 : IsIso ((moduleDirectImage B S hS f).map g) :=
     Stacks.SheafOfModules.isIso_of_bijective_val_app _
@@ -55,3 +57,4 @@ theorem isIso_of_isIso_modulePushforward_map_of_isAffineHom {X Y : AlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

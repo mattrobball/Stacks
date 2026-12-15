@@ -38,22 +38,24 @@ The locality of finite presentation is assembled from Mathlib's lemmas
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory TopologicalSpace
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Being of finite presentation is a local property of ring maps. -/
 theorem FinitePresentation.stacksPropertyIsLocal :
     StacksPropertyIsLocal RingHom.FinitePresentation where
-  localizationAwayPreserves := finitePresentation_localizationPreserves.away
+  localizationAwayPreserves := RingHom.finitePresentation_localizationPreserves.away
   compPrincipalLocalizations {_ _ Rf Aa} _ _ _ _ f a _ _ _ _ _ hg :=
-    (finitePresentation_holdsForLocalizationAway Aa a).comp
-      (hg.comp (finitePresentation_holdsForLocalizationAway Rf f))
+    (RingHom.finitePresentation_holdsForLocalizationAway Aa a).comp
+      (hg.comp (RingHom.finitePresentation_holdsForLocalizationAway Rf f))
   ofLocalizationFiniteSpanTarget :=
     (RingHom.ofLocalizationSpanTarget_iff_finite @RingHom.FinitePresentation).mp
-      finitePresentation_ofLocalizationSpanTarget
+      RingHom.finitePresentation_ofLocalizationSpanTarget
 
 end RingHom
 
@@ -113,3 +115,4 @@ theorem locallyOfFinitePresentation_tfae_and_resLE (f : X ⟶ S) :
   ⟨locallyOfFinitePresentation_tfae f, fun hf U V e ↦ locallyOfFinitePresentation_resLE hf V U e⟩
 
 end AlgebraicGeometry
+end Stacks

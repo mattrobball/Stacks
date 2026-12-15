@@ -80,26 +80,28 @@ presheaf of modules over the same presheaf of rings as an étale one.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w dA dA'
 
 /-- The `p`-th cohomology of an object isomorphic to `Q K` lies in a weak Serre class containing
 the terms of `K`. -/
 private theorem prop_homology_of_iso_Q {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
-    (P : ObjectProperty C) [P.IsWeakSerreClass] (K : CochainComplex C ℤ)
+    (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (K : CochainComplex C ℤ)
     (hK : ∀ m, P (K.X m)) {X : DerivedCategory C} (e : X ≅ DerivedCategory.Q.obj K) (p : ℤ) :
     P ((DerivedCategory.homologyFunctor C p).obj X) :=
   P.prop_of_iso (((DerivedCategory.homologyFunctor C p).mapIso e ≪≫
     (DerivedCategory.homologyFunctorFactors C p).app K).symm)
-    (ObjectProperty.prop_homology P K p hK)
+    (CategoryTheory.ObjectProperty.prop_homology P K p hK)
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-! ### The lisse-étale site -/
 
@@ -124,13 +126,13 @@ represented by a complex `K` with quasi-coherent terms, the presheaf-level class
 `locallyQuasicoherentFlatBaseChangeRule` is weak Serre (`hserre`) and contains every
 quasi-coherent module (`hqc`), then every cohomology sheaf of `Lg H` lies in that class. -/
 theorem locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek
-    (_hH : H.IsQuasicoherentOnSite)
+    (_hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (hserre : StackEtaleModuleRule.IsWeakSerre.{u, w} B S hS
       (locallyQuasicoherentFlatBaseChangeRule B E h S hS))
     (hqc : ∀ F : _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
-      F.IsQuasicoherentOnSite → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
+      (SheafOfModules.IsQuasicoherentOnSite F) → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val)
-    (hK : ∀ m : ℤ, (K.X m).IsQuasicoherentOnSite)
+    (hK : ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite (K.X m)))
     (e : Lg.obj ((DerivedCategory.singleFunctor _ 0).obj H) ≅ DerivedCategory.Q.obj K)
     (p : ℤ) :
     locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -144,13 +146,13 @@ theorem locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek
 /-- The local quasi-coherence half of
 `LisseEtale.locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek`. -/
 theorem isLocallyQuasicoherent_homology_derivedModuleLowerShriek
-    (hH : H.IsQuasicoherentOnSite)
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (hserre : StackEtaleModuleRule.IsWeakSerre.{u, w} B S hS
       (locallyQuasicoherentFlatBaseChangeRule B E h S hS))
     (hqc : ∀ F : _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
-      F.IsQuasicoherentOnSite → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
+      (SheafOfModules.IsQuasicoherentOnSite F) → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val)
-    (hK : ∀ m : ℤ, (K.X m).IsQuasicoherentOnSite)
+    (hK : ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite (K.X m)))
     (e : Lg.obj ((DerivedCategory.singleFunctor _ 0).obj H) ≅ DerivedCategory.Q.obj K)
     (p : ℤ) :
     IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -162,13 +164,13 @@ theorem isLocallyQuasicoherent_homology_derivedModuleLowerShriek
 /-- The presheaf-level flat base change half of
 `LisseEtale.locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek`. -/
 theorem hasFlatBaseChange_homology_derivedModuleLowerShriek
-    (hH : H.IsQuasicoherentOnSite)
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (hserre : StackEtaleModuleRule.IsWeakSerre.{u, w} B S hS
       (locallyQuasicoherentFlatBaseChangeRule B E h S hS))
     (hqc : ∀ F : _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
-      F.IsQuasicoherentOnSite → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
+      (SheafOfModules.IsQuasicoherentOnSite F) → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val)
-    (hK : ∀ m : ℤ, (K.X m).IsQuasicoherentOnSite)
+    (hK : ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite (K.X m)))
     (e : Lg.obj ((DerivedCategory.singleFunctor _ 0).obj H) ≅ DerivedCategory.Q.obj K)
     (p : ℤ) :
     HasFlatBaseChangePropertyUnivLE B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -184,8 +186,8 @@ end LisseEtale
 
 namespace FlatFppf
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
 
 variable
   [HasDerivedCategory.{dA} (_root_.SheafOfModules.{u + 1}
@@ -203,15 +205,15 @@ represented by a complex `K` with quasi-coherent terms, the presheaf-level class
 `locallyQuasicoherentFlatBaseChangeRule` is weak Serre in `Mod(𝒪_𝒳)` (`hserre`) and contains
 every quasi-coherent module (`hqc`), then every cohomology sheaf of `Lg H` lies in that class. -/
 theorem locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek
-    (_hH : H.IsQuasicoherentOnSite)
-    (hserre : ObjectProperty.IsWeakSerreClass
+    (_hH : (SheafOfModules.IsQuasicoherentOnSite H))
+    (hserre : CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
       (fun F => locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val))
     (hqc : ∀ F : _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
-      F.IsQuasicoherentOnSite → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
+      (SheafOfModules.IsQuasicoherentOnSite F) → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val)
-    (hK : ∀ m : ℤ, (K.X m).IsQuasicoherentOnSite)
+    (hK : ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite (K.X m)))
     (e : Lg.obj ((DerivedCategory.singleFunctor _ 0).obj H) ≅ DerivedCategory.Q.obj K)
     (p : ℤ) :
     locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -225,15 +227,15 @@ theorem locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek
 /-- The local quasi-coherence half of
 `FlatFppf.locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek`. -/
 theorem isLocallyQuasicoherent_homology_derivedModuleLowerShriek
-    (hH : H.IsQuasicoherentOnSite)
-    (hserre : ObjectProperty.IsWeakSerreClass
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H))
+    (hserre : CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
       (fun F => locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val))
     (hqc : ∀ F : _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
-      F.IsQuasicoherentOnSite → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
+      (SheafOfModules.IsQuasicoherentOnSite F) → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val)
-    (hK : ∀ m : ℤ, (K.X m).IsQuasicoherentOnSite)
+    (hK : ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite (K.X m)))
     (e : Lg.obj ((DerivedCategory.singleFunctor _ 0).obj H) ≅ DerivedCategory.Q.obj K)
     (p : ℤ) :
     IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -245,15 +247,15 @@ theorem isLocallyQuasicoherent_homology_derivedModuleLowerShriek
 /-- The presheaf-level flat base change half of
 `FlatFppf.locallyQuasicoherentFlatBaseChange_homology_derivedModuleLowerShriek`. -/
 theorem hasFlatBaseChange_homology_derivedModuleLowerShriek
-    (hH : H.IsQuasicoherentOnSite)
-    (hserre : ObjectProperty.IsWeakSerreClass
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H))
+    (hserre : CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
       (fun F => locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val))
     (hqc : ∀ F : _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
-      F.IsQuasicoherentOnSite → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
+      (SheafOfModules.IsQuasicoherentOnSite F) → locallyQuasicoherentFlatBaseChangeRule B E h S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids F.val)
-    (hK : ∀ m : ℤ, (K.X m).IsQuasicoherentOnSite)
+    (hK : ∀ m : ℤ, (SheafOfModules.IsQuasicoherentOnSite (K.X m)))
     (e : Lg.obj ((DerivedCategory.singleFunctor _ 0).obj H) ≅ DerivedCategory.Q.obj K)
     (p : ℤ) :
     HasFlatBaseChangePropertyUnivLE B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -268,3 +270,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

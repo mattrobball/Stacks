@@ -34,7 +34,8 @@ flat case of [Stacks, Tag 0BZM].
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -317,3 +318,4 @@ theorem isIso_derivedHomBaseChange_app_of_flat_flatModels
 end
 
 end Dualizing
+end Stacks

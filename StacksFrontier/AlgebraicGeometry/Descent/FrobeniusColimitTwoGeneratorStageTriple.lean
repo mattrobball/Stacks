@@ -28,14 +28,16 @@ contrast with the reduction of [Stacks, Tag 0B8W].
 * [Stacks Project, Tag 0B8W](https://stacks.math.columbia.edu/tag/0B8W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -59,8 +61,8 @@ theorem exists_twoGeneratorFrobeniusColimitStageTriple_iso
           (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
           (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA))) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    ∃ (n j : ℕ) (Ec : (Spec (.of (centerRing A f₁ f₂))).Vect)
-      (Em : (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)).Vect)
+    ∃ (n j : ℕ) (Ec : (Scheme.Vect (AlgebraicGeometry.Spec (.of (centerRing A f₁ f₂)))))
+      (Em : (Scheme.Vect (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂))))
       (psi : (frobeniusPullbackIter (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂)) p
             (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA) j).obj
             ((Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂)).obj Ec) ≅
@@ -86,3 +88,4 @@ theorem exists_twoGeneratorFrobeniusColimitStageTriple_iso
 end AlgebraicGeometry
 
 end
+end Stacks

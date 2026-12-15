@@ -252,8 +252,8 @@ theorem isZero_cohomology_two_of_fibreDimension_le_one (f : X ⟶ Y) [IsProper f
     (hdim : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
     (U : Y.Opens) (hU : IsAffineOpen U) (G : (f ⁻¹ᵁ U).toScheme.Modules)
     (hG : G.IsQuasicoherent) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-      (f ⁻¹ᵁ U).toScheme).rightDerivedPlus 2).obj G) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+      (f ⁻¹ᵁ U).toScheme) 2)).obj G) := by
   have _ : IsAffine U.toScheme := hU
   have _ : G.IsQuasicoherent := hG
   exact isZero_cohomology_of_affine_base (d := 1) (f ∣_ U)
@@ -341,7 +341,7 @@ is the base change of `f` along `g` and `k : B' ⟶ B`, then the base change of 
 is the base change of `v` along `k`. -/
 theorem exists_isPullback_pullback_snd_comp {A B B' : Scheme.{u}} {c : A ⟶ X} {v : A ⟶ B}
     {g : B ⟶ Y} (H : IsPullback c v f g) (k : B' ⟶ B) :
-    ∃ k' : pullback f (k ≫ g) ⟶ A, IsPullback k' (pullback.snd f (k ≫ g)) v k :=
+    ∃ k' : Limits.pullback f (k ≫ g) ⟶ A, IsPullback k' (pullback.snd f (k ≫ g)) v k :=
   ⟨_, IsPullback.of_right' (IsPullback.of_hasPullback f (k ≫ g)) H⟩
 
 end BaseChange
@@ -374,12 +374,12 @@ the base change of `f` along `Y ×_S P ⟶ Y` along a flat morphism `V ×_{S₁}
 theorem exists_isPullback_fibre_morphismRestrict (f : X ⟶ Y) (q : Y ⟶ S) (V : Y.Opens)
     (S₁ : S.Opens) (qV : V.toScheme ⟶ S₁.toScheme) (hqV : qV ≫ S₁.ι = V.ι ≫ q)
     (t₁ : P ⟶ S₁.toScheme) :
-    ∃ (k : pullback qV t₁ ⟶ pullback q (t₁ ≫ S₁.ι))
-      (k' : pullback (f ∣_ V) (pullback.fst qV t₁) ⟶ pullback f (pullback.fst q (t₁ ≫ S₁.ι))),
+    ∃ (k : Limits.pullback qV t₁ ⟶ Limits.pullback q (t₁ ≫ S₁.ι))
+      (k' : Limits.pullback (f ∣_ V) (pullback.fst qV t₁) ⟶ Limits.pullback f (pullback.fst q (t₁ ≫ S₁.ι))),
       Flat k ∧ IsPullback k' (pullback.snd (f ∣_ V) (pullback.fst qV t₁))
         (pullback.snd f (pullback.fst q (t₁ ≫ S₁.ι))) k := by
   set t := t₁ ≫ S₁.ι
-  let k : pullback qV t₁ ⟶ pullback q t :=
+  let k : Limits.pullback qV t₁ ⟶ Limits.pullback q t :=
     pullback.map qV t₁ q t V.ι (𝟙 P) S₁.ι hqV (by simp [t])
   have hk : k ≫ pullback.fst q t = pullback.fst qV t₁ ≫ V.ι := pullback.lift_fst _ _ _
   have hksnd : k ≫ pullback.snd q t = pullback.snd qV t₁ :=
@@ -396,11 +396,11 @@ open `V ⊆ Y` and `t : P ⟶ S`, the base change of `f ∣_ V` along `V ×_S P 
 of the base change of `f` along `Y ×_S P ⟶ Y` along the open immersion `V ×_S P ⟶ Y ×_S P`. -/
 theorem exists_isPullback_fibre_morphismRestrict' (f : X ⟶ Y) (q : Y ⟶ S) (t : P ⟶ S)
     (V : Y.Opens) :
-    ∃ (k : pullback (V.ι ≫ q) t ⟶ pullback q t)
-      (k' : pullback (f ∣_ V) (pullback.fst (V.ι ≫ q) t) ⟶ pullback f (pullback.fst q t)),
+    ∃ (k : Limits.pullback (V.ι ≫ q) t ⟶ Limits.pullback q t)
+      (k' : Limits.pullback (f ∣_ V) (pullback.fst (V.ι ≫ q) t) ⟶ Limits.pullback f (pullback.fst q t)),
       Flat k ∧ IsPullback k' (pullback.snd (f ∣_ V) (pullback.fst (V.ι ≫ q) t))
         (pullback.snd f (pullback.fst q t)) k := by
-  let k : pullback (V.ι ≫ q) t ⟶ pullback q t :=
+  let k : Limits.pullback (V.ι ≫ q) t ⟶ Limits.pullback q t :=
     pullback.map (V.ι ≫ q) t q t V.ι (𝟙 P) (𝟙 S) (by simp) (by simp)
   have hk : k ≫ pullback.fst q t = pullback.fst (V.ι ≫ q) t ≫ V.ι := pullback.lift_fst _ _ _
   have hksnd : k ≫ pullback.snd q t = pullback.snd (V.ι ≫ q) t :=
@@ -420,8 +420,8 @@ theorem exists_isPullback_fibre_of_model {X₀ Y₀ S₀ P₀ : Scheme.{u}} {q :
     {f : X ⟶ Y} {f₀ : X₀ ⟶ Y₀} {π : S ⟶ S₀} {πY : Y ⟶ Y₀} {πX : X ⟶ X₀}
     (hY : IsPullback πY q q₀ π) (hX : IsPullback πX f f₀ πY) (t : P ⟶ S) (t₀ : P₀ ⟶ S₀)
     (e : P ⟶ P₀) (he : t ≫ π = e ≫ t₀) :
-    ∃ (a : pullback q t ⟶ pullback q₀ t₀)
-      (b : pullback f (pullback.fst q t) ⟶ pullback f₀ (pullback.fst q₀ t₀)),
+    ∃ (a : Limits.pullback q t ⟶ Limits.pullback q₀ t₀)
+      (b : Limits.pullback f (pullback.fst q t) ⟶ Limits.pullback f₀ (pullback.fst q₀ t₀)),
       IsPullback a (pullback.snd q t) (pullback.snd q₀ t₀) e ∧
       IsPullback b (pullback.snd f (pullback.fst q t))
         (pullback.snd f₀ (pullback.fst q₀ t₀)) a := by

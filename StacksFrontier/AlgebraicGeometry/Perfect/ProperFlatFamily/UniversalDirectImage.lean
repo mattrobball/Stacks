@@ -98,7 +98,7 @@ end Sites
 
 section Schemes
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {X Y : Scheme.{u}}
 
@@ -182,7 +182,7 @@ end Schemes
 
 section Fiber
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
@@ -220,7 +220,7 @@ end Fiber
 
 section BaseChange
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 

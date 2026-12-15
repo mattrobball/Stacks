@@ -42,7 +42,7 @@ Tag 0EZV, from the cofiltered limit of finite disjoint unions to the cohomology 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite OrderDual
-open AlgebraicGeometry AlgebraicGeometry.Scheme StacksDraft.IdempotentGluing
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.StacksDraft.IdempotentGluing
 
 universe u
 

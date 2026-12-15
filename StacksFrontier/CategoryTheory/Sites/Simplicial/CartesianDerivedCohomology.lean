@@ -48,9 +48,10 @@ morphisms, is `isCartesianDerivedModule_iff_forall_isCartesianModule_homology` i
 * [Stacks Project, Tag 07TF](https://stacks.math.columbia.edu/tag/07TF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 
 universe u
 
@@ -106,3 +107,4 @@ theorem isCartesianDerived_iff_forall_isCartesianAbSheaf_homology
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

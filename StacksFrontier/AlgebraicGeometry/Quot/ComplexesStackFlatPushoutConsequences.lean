@@ -27,19 +27,21 @@ they are `ComplexesSituation.isEquivalence_complexesFiberSquareComparison_proved
 * [Stacks Project, Tag 0DLK](https://stacks.math.columbia.edu/tag/0DLK)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
 
 universe u
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 section Pushouts
 
-open AlgebraicGeometry CategoryTheory.Functor
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory.Functor
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
@@ -79,7 +81,7 @@ theorem isEquivalence_complexesFiberSquareComparison_of_derivedGluing
       ((BigFppfOver.toScheme B S hS).map b)) :
     letI : (complexesFunctor D).IsFibered := (complexesFunctor_isFiberedInGroupoids D).isFibered
     (Deformation.Artin.fiberSquareComparison (complexesFunctor D)
-      (Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
+      (CategoryTheory.Functor.chosenPullbacks (complexesFunctor D)) f i b a w.symm).IsEquivalence :=
   isEquivalence_complexesFiberSquareComparison_of_pushouts D
     (isPushout_of_isFlat_of_isPushout_schemeSpace B S hS)
     h0DL7 i f a b w hi hpush
@@ -117,3 +119,4 @@ end Pushouts
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

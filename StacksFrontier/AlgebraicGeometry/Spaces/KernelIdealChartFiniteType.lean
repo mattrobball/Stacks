@@ -45,15 +45,17 @@ sheaf of the inclusion is the defining ideal sheaf of the subspace by
 * [Stacks Project, Tag 084Q](https://stacks.math.columbia.edu/tag/084Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **The hypothesis `hchart` of Stacks 084Q, proved for the inclusion of a closed subspace.**
@@ -67,10 +69,10 @@ at the chart `⟨CostructuredArrow.mk b, hbEtale⟩`, with surjectivity on point
 theorem isFiniteTypeOnSite_kernelIdealSheaf_iff_fg_ideal_ker_rep_snd
     (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ X.obj)
     (hbEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hbSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     SheafOfModules.IsFiniteTypeOnSite
         (kernelIdealSheaf B S hS (subspaceInclusion B S hS X Z)).toSheafOfModules ↔
@@ -84,3 +86,4 @@ theorem isFiniteTypeOnSite_kernelIdealSheaf_iff_fg_ideal_ker_rep_snd
 end AlgebraicGeometry.Space
 
 end
+end Stacks

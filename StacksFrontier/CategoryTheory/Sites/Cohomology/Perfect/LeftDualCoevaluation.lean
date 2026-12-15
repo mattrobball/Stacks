@@ -81,13 +81,15 @@ representatives.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
@@ -189,3 +191,4 @@ theorem unitIso_hom_comp_coevaluationUnitHom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

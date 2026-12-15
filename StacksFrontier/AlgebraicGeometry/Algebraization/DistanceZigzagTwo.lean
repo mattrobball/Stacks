@@ -40,7 +40,7 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- A specialization `a ⤳ b` gives an inclusion of closures `{b}‾ ⊆ {a}‾`. -/
 private theorem closureSingleton_le_of_specializes {a b : X} (h : a ⤳ b) :
-    IrreducibleCloseds.closureSingleton b ≤ IrreducibleCloseds.closureSingleton a := by
+    TopologicalSpace.IrreducibleCloseds.closureSingleton b ≤ TopologicalSpace.IrreducibleCloseds.closureSingleton a := by
   change closure ({b} : Set X) ⊆ closure {a}
   exact closure_minimal (Set.singleton_subset_iff.mpr (specializes_iff_mem_closure.mp h))
     isClosed_closure
@@ -48,7 +48,7 @@ private theorem closureSingleton_le_of_specializes {a b : X} (h : a ⤳ b) :
 /-- A strict specialization in a `T0` space strictly shrinks closures. -/
 private theorem closureSingleton_lt_of_specializes [T0Space X] {a b : X} (h : a ⤳ b)
     (hne : a ≠ b) :
-    IrreducibleCloseds.closureSingleton b < IrreducibleCloseds.closureSingleton a := by
+    TopologicalSpace.IrreducibleCloseds.closureSingleton b < TopologicalSpace.IrreducibleCloseds.closureSingleton a := by
   refine lt_of_le_of_ne (closureSingleton_le_of_specializes h) fun heq => hne ?_
   have hcl : closure ({b} : Set X) = closure {a} :=
     congrArg (fun C : IrreducibleCloseds X => (C : Set X)) heq
@@ -61,8 +61,8 @@ private theorem closureSingleton_lt_of_specializes [T0Space X] {a b : X} (h : a 
 codimension at most one in the closure of `a`. -/
 public theorem topCodim_closureSingleton_le_one_of_forall [QuasiSober X] [T0Space X] {a b : X}
     (hcov : ∀ x, a ⤳ x → x ⤳ b → x = a ∨ x = b) :
-    IrreducibleClosedsCodim.topCodim (IrreducibleCloseds.closureSingleton b)
-      (IrreducibleCloseds.closureSingleton a) ≤ 1 := by
+    IrreducibleClosedsCodim.topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton b)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton a) ≤ 1 := by
   rw [IrreducibleClosedsCodim.topCodim_le_iff]
   intro p hh hl
   by_contra hcon
@@ -75,7 +75,7 @@ public theorem topCodim_closureSingleton_le_one_of_forall [QuasiSober X] [T0Spac
   rw [hh] at h₁
   rw [hl] at h₂
   obtain ⟨g, hg⟩ := QuasiSober.sober C.isIrreducible C.isClosed
-  have hgen : IrreducibleCloseds.closureSingleton g = C :=
+  have hgen : TopologicalSpace.IrreducibleCloseds.closureSingleton g = C :=
     IrreducibleCloseds.ext hg.def
   have hag : a ⤳ g := by
     rw [specializes_iff_mem_closure]
@@ -93,13 +93,13 @@ public theorem topCodim_closureSingleton_le_one_of_forall [QuasiSober X] [T0Spac
 closure of `a`. -/
 public theorem two_le_topCodim_closureSingleton_of_specializes [T0Space X] {a c b : X}
     (hac : a ⤳ c) (hcb : c ⤳ b) (hac' : a ≠ c) (hcb' : c ≠ b) :
-    (2 : ℕ∞) ≤ IrreducibleClosedsCodim.topCodim (IrreducibleCloseds.closureSingleton b)
-      (IrreducibleCloseds.closureSingleton a) := by
+    (2 : ℕ∞) ≤ IrreducibleClosedsCodim.topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton b)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton a) := by
   have h₁ := closureSingleton_lt_of_specializes hcb hcb'
   have h₂ := closureSingleton_lt_of_specializes hac hac'
   let p : LTSeries (IrreducibleCloseds X) :=
-    ⟨2, ![IrreducibleCloseds.closureSingleton b, IrreducibleCloseds.closureSingleton c,
-      IrreducibleCloseds.closureSingleton a], fun i => by
+    ⟨2, ![TopologicalSpace.IrreducibleCloseds.closureSingleton b, TopologicalSpace.IrreducibleCloseds.closureSingleton c,
+      TopologicalSpace.IrreducibleCloseds.closureSingleton a], fun i => by
         fin_cases i
         · exact h₁
         · exact h₂⟩
@@ -109,17 +109,17 @@ public theorem two_le_topCodim_closureSingleton_of_specializes [T0Space X] {a c 
 immediate specialization of `w`, and `w ⤳ c ⤳ y` is a strict chain of length two, then the
 distance `δ^Y_Z(y)` of Stacks 0EIX is at most two. This is a consequence of the definition, not
 a statement of the source. -/
-public theorem distanceFunction_le_two_of_zigzag (Y : Scheme.{u}) [IsNoetherian Y]
+public theorem distanceFunction_le_two_of_zigzag (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     (Z : Closeds Y) {z v w c y : Y} (hz : z ∈ (Z : Set Y))
     (hvz : v ⤳ z) (hcovvz : ∀ x, v ⤳ x → x ⤳ z → x = v ∨ x = z)
     (hwv : w ⤳ v) (hcovwv : ∀ x, w ⤳ x → x ⤳ v → x = w ∨ x = v)
     (hwc : w ⤳ c) (hcy : c ⤳ y) (hwc' : w ≠ c) (hcy' : c ≠ y) :
     distanceFunction Y Z y ≤ 2 := by
   classical
-  let cz := IrreducibleCloseds.closureSingleton z
-  let cv := IrreducibleCloseds.closureSingleton v
-  let cw := IrreducibleCloseds.closureSingleton w
-  let cy := IrreducibleCloseds.closureSingleton y
+  let cz := TopologicalSpace.IrreducibleCloseds.closureSingleton z
+  let cv := TopologicalSpace.IrreducibleCloseds.closureSingleton v
+  let cw := TopologicalSpace.IrreducibleCloseds.closureSingleton w
+  let cy := TopologicalSpace.IrreducibleCloseds.closureSingleton y
   have hzv : cz ≤ cv := closureSingleton_le_of_specializes hvz
   have hvw : cv ≤ cw := closureSingleton_le_of_specializes hwv
   have hyw : cy ≤ cw := closureSingleton_le_of_specializes (hwc.trans hcy)

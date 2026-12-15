@@ -87,69 +87,69 @@ namespace AlgebraicGeometry.Stack.LisseEtale
 
 universe u w
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
-  GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
-  isContinuous_inclusion_topology' isCocontinuous_inclusion_topology'
-  AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionRingCat
-  AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionAddCommGrpCat
+attribute [local instance] Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+  Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_inclusion_topology' Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_inclusion_topology'
+  Stacks.AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionRingCat
+  Stacks.AlgebraicGeometry.Stack.instHasPointwiseRightKanExtensionAddCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-  (hf : AlgebraicStacks.IsSmooth B S hS f)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+  (hf : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS f)
 
 /-- The restriction `f'` of `f` commutes, on the nose, with the two inclusions of the lisse-étale
 sites. -/
-theorem primedSiteFunctor_comp_ι :
-    primedSiteFunctor B S hS f hf ⋙ (smoothObject.{u, w} B S hS 𝒴).ι =
-      (smoothObject.{u, w} B S hS 𝒳).ι ⋙ f.hom.hom.toFunctor := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι :
+    Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf ⋙ (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒴).ι =
+      (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι ⋙ f.hom.hom.toFunctor := rfl
 
 /-- The direct image `f'_*` of sheaves of modules along the restriction `f'` of a smooth
 1-morphism to the lisse-étale sites, for the structure map forced by the square of
 **Stacks 07AT** (1). -/
-abbrev moduleSubsitePushforward :
-    _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳) ⥤
-      _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒴) :=
-  haveI := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  pushforwardCocontinuous.{u + 1} (primedSiteFunctor B S hS f hf)
-    (restrictedStructureMap B S hS (etaleTopology B) (etaleTopology_le_topology B) f
-      (smoothObject.{u, w} B S hS 𝒳) (smoothObject.{u, w} B S hS 𝒴)
-      (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴) (primedSiteFunctor B S hS f hf)
-      (primedSiteFunctor_comp_ι B S hS f hf))
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsitePushforward :
+    _root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳) ⥤
+      _root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴) :=
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  pushforwardCocontinuous.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+    (Stacks.AlgebraicGeometry.Stack.restrictedStructureMap B S hS (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f
+      (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒴)
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf))
 
 /-- **Stacks 07AT** (1) on sheaves of modules: the canonical comparison
 `f_* ∘ g^* ⟶ (g')^* ∘ f'_*` of `Stacks.SheafOfModules.squareComparison` is invertible. Its
 underlying map of abelian presheaves at a sheaf of modules is the base change of right Kan
 extensions, invertible by `AlgebraicGeometry.Stack.LisseEtale.isIso_ranBaseChange_app_of_isSheaf`,
 and the forgetful functors to abelian sheaves and to abelian presheaves reflect isomorphisms. -/
-theorem isIso_moduleSquareComparison :
-    haveI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-      (etaleTopology B)).2
-    haveI := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-    IsIso (squareComparison (J' := topology.{u, w} B S hS 𝒳) (K' := topology.{u, w} B S hS 𝒴)
-      (structureMapHomFunctor B S hS (etaleTopology B) (etaleTopology_le_topology B) f)
-      (primedSiteFunctor_comp_ι B S hS f hf)) := by
-  have := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-    (etaleTopology B)).2
-  have := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  have h : ∀ N : _root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳),
-      IsIso ((squareComparison (J' := topology.{u, w} B S hS 𝒳) (K' := topology.{u, w} B S hS 𝒴)
-        (structureMapHomFunctor B S hS (etaleTopology B) (etaleTopology_le_topology B) f)
-        (primedSiteFunctor_comp_ι B S hS f hf)).app N) := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.isIso_moduleSquareComparison :
+    haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+      (Stacks.AlgebraicGeometry.etaleTopology B)).2
+    haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+    IsIso (squareComparison (J' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (K' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴)
+      (Stacks.AlgebraicGeometry.Stack.structureMapHomFunctor B S hS (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f)
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf)) := by
+  have := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+    (Stacks.AlgebraicGeometry.etaleTopology B)).2
+  have := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  have h : ∀ N : _root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒳),
+      IsIso ((squareComparison (J' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (K' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴)
+        (Stacks.AlgebraicGeometry.Stack.structureMapHomFunctor B S hS (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f)
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf)).app N) := by
     intro N
     have hsq : (Stacks.Sites.CocontinuousExchange.twoSquare
-        (primedSiteFunctor_comp_ι B S hS f hf)).op =
-        SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (smoothObject.{u, w} B S hS 𝒳)
-          (smoothObject_map.{u, w} B S hS f hf) := by
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf)).op =
+        Stacks.CategoryTheory.SubsitePushforward.subsiteRanSquare f.hom.hom.toFunctor (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳)
+          (Stacks.AlgebraicGeometry.Stack.LisseEtale.smoothObject_map.{u, w} B S hS f hf) := by
       ext X
-      simp [Stacks.Sites.CocontinuousExchange.twoSquare, SubsitePushforward.subsiteRanSquare]
+      simp [Stacks.Sites.CocontinuousExchange.twoSquare, Stacks.CategoryTheory.SubsitePushforward.subsiteRanSquare]
       rfl
     have h1 : IsIso (((Stacks.Sites.CocontinuousExchange.twoSquare
-        (primedSiteFunctor_comp_ι B S hS f hf)).op.ranBaseChange
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf)).op.ranBaseChange
             (D := AddCommGrpCat.{u + 1})).app N.val.presheaf) := by
       rw [hsq]
-      exact isIso_ranBaseChange_app_of_isSheaf B S hS f hf N.val.presheaf N.isSheaf
+      exact Stacks.AlgebraicGeometry.Stack.LisseEtale.isIso_ranBaseChange_app_of_isSheaf B S hS f hf N.val.presheaf N.isSheaf
     exact @isIso_of_reflects_iso _ _ _ _ _ _ _ (_root_.SheafOfModules.toSheaf.{u + 1}
-      (subsiteRingStructureSheaf B S hS 𝒴) ⋙ sheafToPresheaf (topology.{u, w} B S hS 𝒴)
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴) ⋙ sheafToPresheaf (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴)
         AddCommGrpCat.{u + 1}) h1 inferInstance
   exact NatIso.isIso_of_isIso_app _
 
@@ -274,7 +274,7 @@ theorem _root_.Stacks.SheafOfModules.isIso_derivedPushforwardUnit_inverseImage
     have hP : ∀ V, Module.IsTorsionFree ℤ
         ((Stacks.Cohomology.CocontinuousPushforwardCorep.pushforwardCorep.{u}
           J' u' t.unop).obj.obj V) :=
-      fun V => ModuleSheafCohomology.isTorsionFree_sheafify _ _ (fun W => key _) V
+      fun V => Stacks.ModuleSheafCohomology.isTorsionFree_sheafify _ _ (fun W => key _) V
     refine Stacks.Cohomology.DerivedLowerShriek.bijective_postcomp_of_qh_bijective _ ?_
       (Stacks.Cohomology.ForgetModuleUnivLE.qh_map_bijective_single_of_isKInjective.{u, u, u, u + 1}
         J' (inverseImageRing J' J P.ι R) _ hP Jc n)
@@ -291,7 +291,7 @@ theorem _root_.Stacks.SheafOfModules.isIso_derivedPushforwardUnit_inverseImage
       (((pushforwardCocontinuous.{u + 1} u' φ).mapHomotopyCategory
         (ComplexShape.up ℤ)).map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map q)))
     rw [Functor.mapHomotopyCategory_map]
-    exact _root_.isIso_Qh_map_quotient_map_of_quasiIso _
+    exact Stacks.isIso_Qh_map_quotient_map_of_quasiIso _
   have hJ : IsIso (αf'.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Jc)) :=
     Stacks.Cohomology.DerivedLowerShriek.alongFunctor_rightDerivedUnit_isIso_at_kInjective _ Rf'
       αf' Jc
@@ -327,74 +327,74 @@ of the two direct images, the canonical ones included, with nothing assumed: \
 the degree-zero square of Stacks 07AT (1) on modules \
 and the fact that restricted K-injective complexes of modules compute Rf'_* (Stacks 0D6J with \
 Stacks 07AK at the 2-fibre products V ×_y 𝒳) are proved, not assumed"]
-def moduleDerivedRestrictionBaseChangeIso
-    (Rf : DerivedCategory (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) ⥤
-      DerivedCategory (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒴)))
-    (Rf' : DerivedCategory (_root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) ⥤
-      DerivedCategory (_root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒴)))
-    (αf : (modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+def _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleDerivedRestrictionBaseChangeIso
+    (Rf : DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒳)) ⥤
+      DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒴)))
+    (Rf' : DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳)) ⥤
+      DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴)))
+    (αf : (Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf)
-    (αf' : (moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (αf' : (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ Rf')
     [hRf : Rf.IsRightDerivedFunctor αf (HomotopyCategory.quasiIso
-      (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) (ComplexShape.up ℤ))]
+      (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒳)) (ComplexShape.up ℤ))]
     [hRf' : Rf'.IsRightDerivedFunctor αf' (HomotopyCategory.quasiIso
-      (_root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) (ComplexShape.up ℤ))] :
-    (moduleInverseImage B S hS 𝒳).mapDerivedCategory ⋙ Rf' ≅
-      Rf ⋙ (moduleInverseImage B S hS 𝒴).mapDerivedCategory :=
+      (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳)) (ComplexShape.up ℤ))] :
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleInverseImage B S hS 𝒳).mapDerivedCategory ⋙ Rf' ≅
+      Rf ⋙ (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleInverseImage B S hS 𝒴).mapDerivedCategory :=
   haveI : IsGrothendieckAbelian.{u + 1}
-      (_root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) :=
+      (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳)) :=
     Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck.{u + 1, u, u, u} _
   haveI : IsGrothendieckAbelian.{u + 1}
-      (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) :=
+      (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒳)) :=
     Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck.{u + 1, u, u, u} _
-  haveI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-    (etaleTopology B)).2
-  haveI := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  haveI := isIso_moduleSquareComparison B S hS f hf
+  haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+    (Stacks.AlgebraicGeometry.etaleTopology B)).2
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isIso_moduleSquareComparison B S hS f hf
   Stacks.Cohomology.UnboundedComplexes.derivedBaseChangeIsoOfUnit
-    (moduleInverseImage B S hS 𝒳) (moduleInverseImage B S hS 𝒴)
-    (modulePushforward B S hS f) (moduleSubsitePushforward B S hS f hf) Rf Rf' αf αf'
-    (asIso (squareComparison (J' := topology.{u, w} B S hS 𝒳) (K' := topology.{u, w} B S hS 𝒴)
-      (structureMapHomFunctor B S hS (etaleTopology B) (etaleTopology_le_topology B) f)
-      (primedSiteFunctor_comp_ι B S hS f hf))).symm
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleInverseImage B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleInverseImage B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePushforward B S hS f) (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsitePushforward B S hS f hf) Rf Rf' αf αf'
+    (asIso (squareComparison (J' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (K' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴)
+      (Stacks.AlgebraicGeometry.Stack.structureMapHomFunctor B S hS (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f)
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf))).symm
     (fun I hI => haveI := hI
-      isIso_derivedPushforwardUnit_inverseImage (ambientRingStructureSheaf B S hS 𝒳)
-        (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴)
-        (subsiteRingStructureSheaf B S hS 𝒴) (primedSiteFunctor B S hS f hf)
-        (restrictedStructureMap B S hS (etaleTopology B) (etaleTopology_le_topology B) f
-          (smoothObject.{u, w} B S hS 𝒳) (smoothObject.{u, w} B S hS 𝒴)
-          (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴) (primedSiteFunctor B S hS f hf)
-          (primedSiteFunctor_comp_ι B S hS f hf)) Rf' αf'
-        (fun y Z hZ n => qh_map_bijective_directImageCorep_restriction B S hS f hf
-          (topology.{u, w} B S hS 𝒳)
-          (inclusionTopology_eq_topology.{u, w} B S hS 𝒳
-            (closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)) y Z hZ n) I)
+      isIso_derivedPushforwardUnit_inverseImage (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒳)
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴)
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+        (Stacks.AlgebraicGeometry.Stack.restrictedStructureMap B S hS (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f
+          (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒴)
+          (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+          (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf)) Rf' αf'
+        (fun y Z hZ n => Stacks.AlgebraicGeometry.Stack.LisseEtale.qh_map_bijective_directImageCorep_restriction B S hS f hf
+          (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳)
+          (Stacks.AlgebraicGeometry.Stack.LisseEtale.inclusionTopology_eq_topology.{u, w} B S hS 𝒳
+            (Stacks.AlgebraicGeometry.Stack.LisseEtale.closedUnderSmoothMorphisms.{u, w} B S hS 𝒳)) y Z hZ n) I)
 
 /-- **Stacks 06TW on the lisse-étale sites.** The restriction along the restriction `f'` of a
 smooth 1-morphism of the structure sheaf of the lisse-étale site of `𝒴` is the structure sheaf of
 the lisse-étale site of `𝒳`: both are restrictions of the structure sheaf of `𝒴`, along
 `f' ⋙ g = g' ⋙ f`, and the restriction of that of `𝒴` along `f` is that of `𝒳`. -/
-theorem subsiteRingStructureSheaf_inverseImageRing :
-    haveI := isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-    inverseImageRing (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴)
-        (primedSiteFunctor B S hS f hf) (subsiteRingStructureSheaf B S hS 𝒴) =
-      subsiteRingStructureSheaf B S hS 𝒳 :=
-  congrArg (inverseImageRing (topology.{u, w} B S hS 𝒳) (ambientTopology B S hS 𝒳)
-      (smoothObject.{u, w} B S hS 𝒳).ι)
-    (sheafPushforwardContinuous_ringStructureSheafCore B S hS (etaleTopology B)
-      (etaleTopology_le_topology B) f)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing :
+    haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+    inverseImageRing (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴)
+        (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf) (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴) =
+      Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳 :=
+  congrArg (inverseImageRing (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientTopology B S hS 𝒳)
+      (Stacks.AlgebraicGeometry.Stack.smoothObject.{u, w} B S hS 𝒳).ι)
+    (Stacks.AlgebraicGeometry.Stack.sheafPushforwardContinuous_ringStructureSheafCore B S hS (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f)
 
 /-- The inverse image `(f')^{-1}` of sheaves of modules along the restriction `f'` of a smooth
 1-morphism to the lisse-étale sites: restriction along `f'`, read over the structure sheaf of the
 lisse-étale site of `𝒳` through
 `AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing`. -/
-abbrev moduleSubsiteInverseImage :
-    _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒴) ⥤
-      _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳) :=
-  haveI := isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  _root_.SheafOfModules.pushforward.{u + 1} (F := primedSiteFunctor B S hS f hf)
-    (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImage :
+    _root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴) ⥤
+      _root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳) :=
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  _root_.SheafOfModules.pushforward.{u + 1} (F := Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+    (eqToHom (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)
 
 /-- **The inverse image `f^{-1}` of sheaves of modules of Stacks 06WE is left adjoint to the
 direct image `f_*` of the morphism of étale topoi.** The direct image is
@@ -403,20 +403,20 @@ direct image `f_*` of the morphism of étale topoi.** The direct image is
 `Stacks.SheafOfModules.RestrictRan.restrictionAdjunctionOfEq`, the inverse image of 06WE being
 restriction along `f` read through the same identification. -/
 @[sga "4 Vbis 1.3.6" "special case"]
-def modulePullbackPushforwardAdjunction :
-    AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS 𝒳.val.val.p
+def _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePullbackPushforwardAdjunction :
+    Stacks.AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS 𝒳.val.val.p
       𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.toFunctor f.hom.hom.w
-        (etaleTopology B) (etaleTopology_le_topology B) ⊣
-      modulePushforward B S hS f :=
-  haveI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-    (etaleTopology B)).1
-  haveI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-    (etaleTopology B)).2
-  (RestrictRan.restrictionAdjunctionOfEq.{u + 1} f.hom.hom.toFunctor (ambientTopology B S hS 𝒳)
-    (ambientTopology B S hS 𝒴) (ambientRingStructureSheaf B S hS 𝒴)
-    (sheafPushforwardContinuous_ringStructureSheafCore B S hS (etaleTopology B)
-      (etaleTopology_le_topology B) f)).ofNatIsoLeft
+        (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) ⊣
+      Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePushforward B S hS f :=
+  haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+    (Stacks.AlgebraicGeometry.etaleTopology B)).1
+  haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+    (Stacks.AlgebraicGeometry.etaleTopology B)).2
+  (RestrictRan.restrictionAdjunctionOfEq.{u + 1} f.hom.hom.toFunctor (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientTopology B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientTopology B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.sheafPushforwardContinuous_ringStructureSheafCore B S hS (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f)).ofNatIsoLeft
     (_root_.SheafOfModules.pushforwardCongr (ObjectProperty.hom_ext _
       (eqToHom_map (sheafToPresheaf _ RingCat.{u}) _)))
 
@@ -425,69 +425,69 @@ adjoint to the direct image `f'_*`.** The structure map of `f'_*` is the restric
 `f_*` (`Stacks.SheafOfModules.structureMapSquare`), which is again the transpose of an equality of
 restricted structure sheaves (`Stacks.SheafOfModules.structureMapSquare_homEquiv_eqToHom`), so
 `Stacks.SheafOfModules.RestrictRan.restrictionAdjunctionOfEq` applies. -/
-def moduleSubsiteInverseImageAdjunction :
-    moduleSubsiteInverseImage B S hS f hf ⊣ moduleSubsitePushforward B S hS f hf := by
-  haveI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-    (etaleTopology B)).1
-  haveI := (isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
-    (etaleTopology B)).2
-  haveI := isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  haveI := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  have e := structureMapSquare_homEquiv_eqToHom (J' := topology.{u, w} B S hS 𝒳)
-    (K' := topology.{u, w} B S hS 𝒴) (J := ambientTopology B S hS 𝒳)
-    (K := ambientTopology B S hS 𝒴) (primedSiteFunctor_comp_ι B S hS f hf)
-    (sheafPushforwardContinuous_ringStructureSheafCore B S hS (etaleTopology B)
-      (etaleTopology_le_topology B) f)
-    (subsiteRingStructureSheaf_inverseImageRing B S hS f hf)
-  change _ ⊣ pushforwardCocontinuous.{u + 1} (primedSiteFunctor B S hS f hf)
-    (structureMapSquare (J' := topology.{u, w} B S hS 𝒳) (K' := topology.{u, w} B S hS 𝒴)
-      (structureMapHomFunctor B S hS (etaleTopology B) (etaleTopology_le_topology B) f)
-      (primedSiteFunctor_comp_ι B S hS f hf))
-  rw [structureMapHomFunctor, e]
-  exact RestrictRan.restrictionAdjunctionOfEq.{u + 1} (primedSiteFunctor B S hS f hf)
-    (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴) (subsiteRingStructureSheaf B S hS 𝒴)
-    (subsiteRingStructureSheaf_inverseImageRing B S hS f hf)
+def _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImageAdjunction :
+    Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImage B S hS f hf ⊣ Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsitePushforward B S hS f hf := by
+  haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+    (Stacks.AlgebraicGeometry.etaleTopology B)).1
+  haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_homFunctor_associatedTopology B S hS f
+    (Stacks.AlgebraicGeometry.etaleTopology B)).2
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  have e := structureMapSquare_homEquiv_eqToHom (J' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳)
+    (K' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴) (J := Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientTopology B S hS 𝒳)
+    (K := Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientTopology B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf)
+    (Stacks.AlgebraicGeometry.Stack.sheafPushforwardContinuous_ringStructureSheafCore B S hS (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f)
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing B S hS f hf)
+  change _ ⊣ pushforwardCocontinuous.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+    (structureMapSquare (J' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (K' := Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴)
+      (Stacks.AlgebraicGeometry.Stack.structureMapHomFunctor B S hS (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) f)
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor_comp_ι B S hS f hf))
+  rw [Stacks.AlgebraicGeometry.Stack.structureMapHomFunctor, e]
+  exact RestrictRan.restrictionAdjunctionOfEq.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒳) (Stacks.AlgebraicGeometry.Stack.LisseEtale.topology.{u, w} B S hS 𝒴) (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴)
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing B S hS f hf)
 
 
 /-- The inverse image `f^{-1}` of sheaves of modules of **Stacks 06WE** along a 1-morphism of
 algebraic stacks, for the étale sites, on the unbounded derived categories. It is exact
 (`AlgebraicGeometry.Stack.preservesFiniteLimits_modulePullback` and
 `AlgebraicGeometry.Stack.preservesFiniteColimits_modulePullback`), so it needs no deriving. -/
-abbrev derivedModulePullback :
-    DerivedCategory (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒴)) ⥤
-      DerivedCategory (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) :=
-  haveI := preservesFiniteLimits_modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModulePullback :
+    DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒴)) ⥤
+      DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒳)) :=
+  haveI := Stacks.AlgebraicGeometry.Stack.preservesFiniteLimits_modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    f.hom.hom.toFunctor f.hom.hom.w (etaleTopology B) (etaleTopology_le_topology B)
-  haveI := preservesFiniteColimits_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS
+    f.hom.hom.toFunctor f.hom.hom.w (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
+  haveI := Stacks.AlgebraicGeometry.Stack.preservesFiniteColimits_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    f.hom.hom.toFunctor f.hom.hom.w (etaleTopology B) (etaleTopology_le_topology B)
-  haveI : (AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
+    f.hom.hom.toFunctor f.hom.hom.w (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
+  haveI : (Stacks.AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
       𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      f.hom.hom.toFunctor f.hom.hom.w (etaleTopology B)
-      (etaleTopology_le_topology B)).Additive :=
+      f.hom.hom.toFunctor f.hom.hom.w (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
-  (AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS 𝒳.val.val.p
+  (Stacks.AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS 𝒳.val.val.p
     𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids f.hom.hom.toFunctor
-    f.hom.hom.w (etaleTopology B) (etaleTopology_le_topology B)).mapDerivedCategory
+    f.hom.hom.w (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).mapDerivedCategory
 
 /-- The inverse image `(f')^{-1}` of sheaves of modules along the restriction `f'` of a smooth
 1-morphism to the lisse-étale sites, on the unbounded derived categories. It is exact, `f'` being
 continuous and cocontinuous (`SheafOfModules.exactFunctor_pushforward_of_isCocontinuous`). -/
-abbrev derivedModuleSubsiteInverseImage :
-    DerivedCategory (_root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒴)) ⥤
-      DerivedCategory (_root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) :=
-  haveI := isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  haveI := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  haveI : PreservesFiniteLimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
-      (primedSiteFunctor B S hS f hf)
-      (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).1
-  haveI : PreservesFiniteColimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
-      (primedSiteFunctor B S hS f hf)
-      (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).2
-  (moduleSubsiteInverseImage B S hS f hf).mapDerivedCategory
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleSubsiteInverseImage :
+    DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒴)) ⥤
+      DerivedCategory (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳)) :=
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  haveI : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImage B S hS f hf) :=
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+      (eqToHom (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).1
+  haveI : PreservesFiniteColimits (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImage B S hS f hf) :=
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+      (eqToHom (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).2
+  (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImage B S hS f hf).mapDerivedCategory
 
 /-- **Stacks 07AV, the module case for the lisse-étale sites, second identity.** Let
 `f : 𝒳 ⟶ 𝒴` be a smooth 1-morphism of algebraic stacks, `f'` its restriction to the lisse-étale
@@ -509,61 +509,61 @@ L(g')_! ∘ (f')⁻¹ = f⁻¹ ∘ Lg_! on the unbounded derived categories of s
 isomorphism Lg_! ⋙ f⁻¹ ≅ (f')⁻¹ ⋙ L(g')_! for the actual derived lower shrieks and the exact \
 inverse images, with nothing assumed: the adjunctions Lg_! ⊣ g⁻¹, f⁻¹ ⊣ Rf_* and their primed \
 versions are constructed, and the first identity is proved"]
-def moduleDerivedLowerShriekBaseChangeIso :
-    derivedModuleLowerShriekSucc B S hS 𝒴 ⋙ derivedModulePullback B S hS f ≅
-      derivedModuleSubsiteInverseImage B S hS f hf ⋙ derivedModuleLowerShriekSucc B S hS 𝒳 :=
+def _root_.Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleDerivedLowerShriekBaseChangeIso :
+    Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleLowerShriekSucc B S hS 𝒴 ⋙ Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModulePullback B S hS f ≅
+      Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleSubsiteInverseImage B S hS f hf ⋙ Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleLowerShriekSucc B S hS 𝒳 :=
   haveI : IsGrothendieckAbelian.{u + 1}
-      (_root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) :=
+      (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf B S hS 𝒳)) :=
     Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck.{u + 1, u, u, u} _
   haveI : IsGrothendieckAbelian.{u + 1}
-      (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)) :=
+      (_root_.SheafOfModules.{u + 1} (Stacks.AlgebraicGeometry.Stack.LisseEtale.ambientRingStructureSheaf B S hS 𝒳)) :=
     Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck.{u + 1, u, u, u} _
-  haveI := preservesFiniteLimits_modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
+  haveI := Stacks.AlgebraicGeometry.Stack.preservesFiniteLimits_modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    f.hom.hom.toFunctor f.hom.hom.w (etaleTopology B) (etaleTopology_le_topology B)
-  haveI := preservesFiniteColimits_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS
+    f.hom.hom.toFunctor f.hom.hom.w (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
+  haveI := Stacks.AlgebraicGeometry.Stack.preservesFiniteColimits_modulePullback.{u, u + 1, u, u, u + 1, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    f.hom.hom.toFunctor f.hom.hom.w (etaleTopology B) (etaleTopology_le_topology B)
-  haveI : (AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
+    f.hom.hom.toFunctor f.hom.hom.w (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)
+  haveI : (Stacks.AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
       𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      f.hom.hom.toFunctor f.hom.hom.w (etaleTopology B)
-      (etaleTopology_le_topology B)).Additive :=
+      f.hom.hom.toFunctor f.hom.hom.w (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
-  haveI := isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  haveI := isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
-  haveI : PreservesFiniteLimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
-      (primedSiteFunctor B S hS f hf)
-      (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).1
-  haveI : PreservesFiniteColimits (moduleSubsiteInverseImage B S hS f hf) :=
-    (_root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
-      (primedSiteFunctor B S hS f hf)
-      (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).2
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isContinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  haveI := Stacks.AlgebraicGeometry.Stack.LisseEtale.isCocontinuous_subsiteFunctor_topology.{u, w} B S hS f hf
+  haveI : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImage B S hS f hf) :=
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+      (eqToHom (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).1
+  haveI : PreservesFiniteColimits (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImage B S hS f hf) :=
+    (exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1, u, u, u + 1}
+      (Stacks.AlgebraicGeometry.Stack.LisseEtale.primedSiteFunctor B S hS f hf)
+      (eqToHom (Stacks.AlgebraicGeometry.Stack.LisseEtale.subsiteRingStructureSheaf_inverseImageRing B S hS f hf).symm)).2
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
-    ((modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
+    ((Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
   haveI := alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
-    ((moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    ((Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh)
-  let Rf := ((modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let Rf := ((Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerived DerivedCategory.Qh
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
-  let αf := ((modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let αf := ((Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePushforward B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
-  let Rf' := ((moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let Rf' := ((Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerived DerivedCategory.Qh
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
-  let αf' := ((moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let αf' := ((Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsitePushforward B S hS f hf).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
-  let adjf := derivedAdjunctionOfExactLeftAdjoint (modulePullbackPushforwardAdjunction B S hS f)
+  let adjf := derivedAdjunctionOfExactLeftAdjoint (Stacks.AlgebraicGeometry.Stack.LisseEtale.modulePullbackPushforwardAdjunction B S hS f)
     Rf αf exists_quasiIso_isKInjective_of_isGrothendieckAbelian
   let adjf' := derivedAdjunctionOfExactLeftAdjoint
-    (moduleSubsiteInverseImageAdjunction B S hS f hf) Rf' αf'
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleSubsiteInverseImageAdjunction B S hS f hf) Rf' αf'
     exists_quasiIso_isKInjective_of_isGrothendieckAbelian
-  (conjugateIsoEquiv (adjf'.comp (derivedModuleLowerShriekSuccAdjunction B S hS 𝒳))
-    ((derivedModuleLowerShriekSuccAdjunction B S hS 𝒴).comp adjf)).symm
-    (moduleDerivedRestrictionBaseChangeIso B S hS f hf Rf Rf' αf αf')
+  (conjugateIsoEquiv (adjf'.comp (Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleLowerShriekSuccAdjunction B S hS 𝒳))
+    ((Stacks.AlgebraicGeometry.Stack.LisseEtale.derivedModuleLowerShriekSuccAdjunction B S hS 𝒴).comp adjf)).symm
+    (Stacks.AlgebraicGeometry.Stack.LisseEtale.moduleDerivedRestrictionBaseChangeIso B S hS f hf Rf Rf' αf αf')
 
 
 end Derived

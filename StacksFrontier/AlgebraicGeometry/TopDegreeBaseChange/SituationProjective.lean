@@ -153,7 +153,7 @@ Both are isomorphisms, so
 no hypothesis on `X` or on `ℱ` appears. -/
 theorem isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup
     (X : Scheme.{u}) (F : X.Modules) (q : ℕ) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus (q : ℤ)).obj F) ↔
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) (q : ℤ))).obj F) ↔
       IsZero (Hgroup X.ringCatSheaf ⊤ q F) :=
   (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff (moduleGlobalSections X) q F).symm.trans
     (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
@@ -170,8 +170,8 @@ variable (n : ℕ) (R : CommRingCat.{u})
 /-- The intersection of two standard charts of projective `n`-space over a ring is compact,
 being an affine open. -/
 theorem isCompact_chart_inf (i j : Fin (n + 1)) :
-    IsCompact ((chart n R i ⊓ chart n R j : (projectiveSpaceOverRing n R).Opens) :
-      Set (projectiveSpaceOverRing n R)) := by
+    IsCompact ((chart n R i ⊓ chart n R j : (AlgebraicGeometry.projectiveSpaceOverRing n R).Opens) :
+      Set (AlgebraicGeometry.projectiveSpaceOverRing n R)) := by
   have h : (⨅ k, chart n R (![i, j] k)) = chart n R i ⊓ chart n R j :=
     le_antisymm (le_inf (iInf_le _ 0) (iInf_le _ 1))
       (le_iInf fun k => by fin_cases k <;> simp)
@@ -181,10 +181,10 @@ theorem isCompact_chart_inf (i j : Fin (n + 1)) :
 
 /-- **Projective `n`-space over a ring is quasi-compact**: it is the union of its `n + 1`
 standard charts, each of which is an affine open and so compact. -/
-instance compactSpace_projectiveSpaceOverRing : CompactSpace (projectiveSpaceOverRing n R) := by
+instance compactSpace_projectiveSpaceOverRing : CompactSpace (AlgebraicGeometry.projectiveSpaceOverRing n R) := by
   rw [← isCompact_univ_iff]
-  have h : (Set.univ : Set (projectiveSpaceOverRing n R)) =
-      ⋃ i, (chart n R i : Set (projectiveSpaceOverRing n R)) := by
+  have h : (Set.univ : Set (AlgebraicGeometry.projectiveSpaceOverRing n R)) =
+      ⋃ i, (chart n R i : Set (AlgebraicGeometry.projectiveSpaceOverRing n R)) := by
     have hcov := iSup_chart_eq_top n R
     rw [← SetLike.coe_set_eq] at hcov
     simpa using hcov.symm
@@ -194,7 +194,7 @@ instance compactSpace_projectiveSpaceOverRing : CompactSpace (projectiveSpaceOve
 /-- **Projective `n`-space over a ring is quasi-separated**: the standard charts are affine
 opens covering it and their pairwise intersections are compact. -/
 instance quasiSeparatedSpace_projectiveSpaceOverRing :
-    QuasiSeparatedSpace (projectiveSpaceOverRing n R) :=
+    QuasiSeparatedSpace (AlgebraicGeometry.projectiveSpaceOverRing n R) :=
   AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isOpenCover (chart n R)
     (iSup_chart_eq_top n R) (isAffineOpen_chart n R)
     fun i j => by simpa using isCompact_chart_inf n R i j
@@ -210,10 +210,10 @@ This is the vanishing hypothesis of [Stacks, Tag 0EX3] for the pair `(ℙⁿ_R �
 nothing in it bounds the degree-`n` object: clause (2) is a statement about degrees `q > n`
 only. -/
 theorem isZero_rightDerivedPlus_pushforward_of_lt
-    (i : ℤ) (hi : (n : ℤ) < i) (F : (projectiveSpaceOverRing n R).Modules)
+    (i : ℤ) (hi : (n : ℤ) < i) (F : (AlgebraicGeometry.projectiveSpaceOverRing n R).Modules)
     [F.IsQuasicoherent] :
-    IsZero (((Scheme.Modules.pushforward
-      ((projectiveSpaceOverRing n R) ↘ (Spec R))).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+      ((AlgebraicGeometry.projectiveSpaceOverRing n R) ↘ (Spec R))) i)).obj F) := by
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, (q : ℤ) = i :=
     ⟨i.toNat, Int.toNat_of_nonneg (le_trans (Int.natCast_nonneg n) hi.le)⟩
   exact isZero_rightDerivedPlus_pushforward_of_isZero_cohomology _ (q : ℤ) F
@@ -226,10 +226,10 @@ image of a quasi-coherent module along `ℙⁿ_R ⟶ Spec R` vanishes, so does i
 cohomology. This is the reflecting half of [Stacks, Tag 01XK], and it is what turns a
 nonvanishing cohomology group into a nonvanishing higher direct image. -/
 theorem isZero_Hgroup_of_isZero_rightDerivedPlus_pushforward
-    (q : ℕ) (F : (projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent]
-    (h : IsZero (((Scheme.Modules.pushforward
-      ((projectiveSpaceOverRing n R) ↘ (Spec R))).rightDerivedPlus (q : ℤ)).obj F)) :
-    IsZero (Hgroup (projectiveSpaceOverRing n R).ringCatSheaf ⊤ q F) :=
+    (q : ℕ) (F : (AlgebraicGeometry.projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent]
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+      ((AlgebraicGeometry.projectiveSpaceOverRing n R) ↘ (Spec R))) (q : ℤ))).obj F)) :
+    IsZero (Hgroup (AlgebraicGeometry.projectiveSpaceOverRing n R).ringCatSheaf ⊤ q F) :=
   (isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup _ F q).mp
     (isZero_cohomology_of_isZero_rightDerivedPlus_pushforward _ (q : ℤ) F h)
 
@@ -240,12 +240,12 @@ hypothesis — that every finite intersection of members of the covering is an a
 stated as an `Iff` because the direction that matters here is the one carrying *nonvanishing*
 into the explicit complex. -/
 theorem isZero_Hgroup_iff_isZero_cechHomology_chart
-    (F : (projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent] (q : ℕ) :
-    IsZero (Hgroup (projectiveSpaceOverRing n R).ringCatSheaf ⊤ q F) ↔
-      IsZero ((cechComplex.{u, u, u, u} (⊤ : (projectiveSpaceOverRing n R).Opens)
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent] (q : ℕ) :
+    IsZero (Hgroup (AlgebraicGeometry.projectiveSpaceOverRing n R).ringCatSheaf ⊤ q F) ↔
+      IsZero ((cechComplex.{u, u, u, u} (⊤ : (AlgebraicGeometry.projectiveSpaceOverRing n R).Opens)
         (chartAtUniverse n R) (iSup_chartAtUniverse_eq_top n R).symm F).homology q) :=
   Stacks.Cohomology.CechVanishing.isZero_Hgroup_iff_isZero_cechHomology
-    (projectiveSpaceOverRing n R) ⊤ (chartAtUniverse n R)
+    (AlgebraicGeometry.projectiveSpaceOverRing n R) ⊤ (chartAtUniverse n R)
     (iSup_chartAtUniverse_eq_top n R).symm
     (fun _ s => isAffineOpen_iInf_chartAtUniverse n R s) F q
 
@@ -258,10 +258,10 @@ separation in exactly the same place as the tightness statements: a single nonva
 `Rᵍ f_* ℱ` with `q > 0` both shows that this situation is not degenerate and shows that it is
 not an instance of the affine one. -/
 theorem isZero_rightDerivedPlus_pushforward_of_isAffineHom_structure
-    [IsAffineHom ((projectiveSpaceOverRing n R) ↘ (Spec R))]
-    (F : (projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent] (q : ℕ) (hq : 0 < q) :
-    IsZero (((Scheme.Modules.pushforward
-      ((projectiveSpaceOverRing n R) ↘ (Spec R))).rightDerivedPlus (q : ℤ)).obj F) :=
+    [IsAffineHom ((AlgebraicGeometry.projectiveSpaceOverRing n R) ↘ (Spec R))]
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent] (q : ℕ) (hq : 0 < q) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+      ((AlgebraicGeometry.projectiveSpaceOverRing n R) ↘ (Spec R))) (q : ℤ))).obj F) :=
   Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom _ F (q : ℤ)
     (by exact_mod_cast hq)
 
@@ -362,8 +362,8 @@ This is the positive-degree counterpart of
 theorem not_isZero_topDirectImage_of_not_isZero_Hgroup (n : ℕ) (R : CommRingCat.{u})
     (F : (projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent]
     (h : ¬ IsZero (Hgroup (projectiveSpaceOverRing n R).ringCatSheaf ⊤ n F)) :
-    ¬ IsZero (((Scheme.Modules.pushforward (ofProjectiveSpaceSelf n R).f').rightDerivedPlus
-      (((ofProjectiveSpaceSelf n R).d : ℕ) : ℤ)).obj F) :=
+    ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (ofProjectiveSpaceSelf n R).f')
+      (((ofProjectiveSpaceSelf n R).d : ℕ) : ℤ))).obj F) :=
   fun hz => h (isZero_Hgroup_of_isZero_rightDerivedPlus_pushforward n R n F hz)
 
 /-- **Non-degeneracy of the projective situation, reduced to an explicit complex.** The
@@ -379,8 +379,8 @@ theorem not_isZero_topDirectImage_of_not_isZero_cechHomology (n : ℕ) (R : Comm
     (F : (projectiveSpaceOverRing n R).Modules) [F.IsQuasicoherent]
     (h : ¬ IsZero ((cechComplex.{u, u, u, u} (⊤ : (projectiveSpaceOverRing n R).Opens)
       (chartAtUniverse n R) (iSup_chartAtUniverse_eq_top n R).symm F).homology n)) :
-    ¬ IsZero (((Scheme.Modules.pushforward (ofProjectiveSpaceSelf n R).f').rightDerivedPlus
-      (((ofProjectiveSpaceSelf n R).d : ℕ) : ℤ)).obj F) :=
+    ¬ IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (ofProjectiveSpaceSelf n R).f')
+      (((ofProjectiveSpaceSelf n R).d : ℕ) : ℤ))).obj F) :=
   not_isZero_topDirectImage_of_not_isZero_Hgroup n R F
     fun hH => h ((isZero_Hgroup_iff_isZero_cechHomology_chart n R F n).mp hH)
 
@@ -408,7 +408,7 @@ theorem isZero_rightDerivedPlus_pushforward_baseChange_projectiveSpace
     (g' : X' ⟶ projectiveSpaceOverRing n R) (f' : X' ⟶ Y') (g : Y' ⟶ Spec R)
     (sq : IsPullback g' f' ((projectiveSpaceOverRing n R) ↘ (Spec R)) g)
     (i : ℤ) (hi : (n : ℤ) < i) (F' : X'.Modules) [F'.IsQuasicoherent] :
-    IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj F') := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') i)).obj F') := by
   have : (show (ofProjectiveSpace n R g' f' g sq).X'.Modules from F').IsQuasicoherent :=
     inferInstanceAs F'.IsQuasicoherent
   exact TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_baseChange
@@ -426,7 +426,7 @@ theorem isZero_cohomology_baseChange_projectiveSpace
     (g' : X' ⟶ projectiveSpaceOverRing n R) (f' : X' ⟶ Y') (g : Y' ⟶ Spec R)
     (sq : IsPullback g' f' ((projectiveSpaceOverRing n R) ↘ (Spec R)) g) [IsAffine Y']
     (i : ℤ) (hi : (n : ℤ) < i) (F' : X'.Modules) [F'.IsQuasicoherent] :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X').rightDerivedPlus i).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X') i)).obj
       F') := by
   have h1 : IsAffine (ofProjectiveSpace n R g' f' g sq).Y' := ‹IsAffine Y'›
   have h2 : (show (ofProjectiveSpace n R g' f' g sq).X'.Modules from F').IsQuasicoherent :=

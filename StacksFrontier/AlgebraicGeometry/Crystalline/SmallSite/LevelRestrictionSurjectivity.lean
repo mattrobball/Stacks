@@ -164,6 +164,7 @@ of `𝒞` over an affine `X` has affine ambient scheme.
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -173,8 +174,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -416,7 +417,7 @@ the equivalence of the transport of `φ` is `φ` conjugated by two components of
 (`CategoryTheory.Equivalence.fun_inv_map`), and an isomorphism of the little affine crystalline
 category is bijective on rings (`Crystalline.surjective_hom_hom_of_isIso`). -/
 theorem surjective_appTop_targetHom_inverse_map
-    {Y₁ Y₂ : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
+    {Y₁ Y₂ : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
     (φ : Y₁ ⟶ Y₂) (hφ : Function.Surjective (ConcreteCategory.hom φ.hom.hom)) :
     Function.Surjective (((wholeι S).map
       ((wholeSiteEquivLittleAffine hp).inverse.map φ).unop).hom.targetHom.hom.appTop) := by
@@ -424,10 +425,10 @@ theorem surjective_appTop_targetHom_inverse_map
       ((wholeSiteEquivLittleAffine hp).functor.map
         ((wholeSiteEquivLittleAffine hp).inverse.map φ)).hom.hom) := by
     rw [Equivalence.fun_inv_map]
-    exact _root_.Crystalline.surjective_hom_hom_comp _ _
-      (_root_.Crystalline.surjective_hom_hom_of_isIso _)
-      (_root_.Crystalline.surjective_hom_hom_comp _ _ hφ
-        (_root_.Crystalline.surjective_hom_hom_of_isIso _))
+    exact Crystalline.surjective_hom_hom_comp _ _
+      (Crystalline.surjective_hom_hom_of_isIso _)
+      (Crystalline.surjective_hom_hom_comp _ _ hφ
+        (Crystalline.surjective_hom_hom_of_isIso _))
   exact h
 
 omit [WholeSpacePresentation S hp] in
@@ -443,7 +444,7 @@ This is the scheme-theoretic half of item 2 of the gap list in the module docume
 `StacksFrontier/AlgebraicGeometry/Crystalline/SmallSite/FiniteLevelMatch.lean`, which records it as
 not being in the library. -/
 theorem isClosedImmersion_targetHom_inverse_map
-    {Y₁ Y₂ : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
+    {Y₁ Y₂ : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
     (φ : Y₁ ⟶ Y₂) (hφ : Function.Surjective (ConcreteCategory.hom φ.hom.hom)) :
     IsClosedImmersion (((wholeι S).map
       ((wholeSiteEquivLittleAffine hp).inverse.map φ).unop).hom.targetHom.hom) :=
@@ -465,7 +466,7 @@ the little affine crystalline category that is surjective on rings. -/
 private theorem surjective_affineSections_map_of_surjective_hom_hom
     {hp : IsNilpotent (S.p : Γ(S.X, ⊤))} (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
     (hG : HasSurjectiveWholeSpaceTransitions G)
-    {Y₁ Y₂ : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
+    {Y₁ Y₂ : Crystalline.CrystallineThickening.{u, u, u} (affineSituation S hp)}
     (φ : Y₁ ⟶ Y₂) (hφ : Function.Surjective (ConcreteCategory.hom φ.hom.hom)) :
     Function.Surjective (ConcreteCategory.hom ((affineSections S hp G.obj).map φ)) :=
   hG _ _ _ (isClosedImmersion_targetHom_inverse_map hp φ hφ)
@@ -491,13 +492,13 @@ theorem surjective_affineSections_level_map
     (hM : CohomologyRestriction.IsSurjectiveComparison F.val) (n e : ℕ) :
     Function.Surjective (ConcreteCategory.hom
       ((affineSections S hp (abelianSheaf F).obj).map
-        (((_root_.Crystalline.affineLevelSystem (affineSituation S hp)
+        (((affineLevelSystem (affineSituation S hp)
               (wholeSpacePresentation S hp)
               (wholeSpacePresentation_surjective S hp)).obj ⦋n⦌).map
           ((homOfLE (Nat.le_succ e)).op : (op (e + 1) : ℕᵒᵖ) ⟶ op e)))) :=
   surjective_affineSections_map_of_surjective_hom_hom _
     (hasSurjectiveWholeSpaceTransitions_abelianSheaf F hF hM) _
-    (_root_.Crystalline.surjective_hom_hom_affineLevelSystem_map _ _ n (Nat.le_succ e))
+    (Crystalline.surjective_hom_hom_affineLevelSystem_map _ _ n (Nat.le_succ e))
 
 /-- **The level restrictions of the system `(X, T(n)_e, δ(n))` of [Stacks, Tag 07JN] are
 surjective**, in the global spelling: the restriction map
@@ -544,8 +545,8 @@ beyond the hypothesis is used.  The module-valued statement is
 theorem surjective_affineSections_finiteLevelSystem_transition_of_abelian
     (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
     (hG : HasSurjectiveWholeSpaceTransitions G)
-    {X : _root_.Crystalline.CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
-    (T : _root_.Crystalline.FiniteLevelSystem X) {e e' : ℕ} (h : e ≤ e') :
+    {X : CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
+    (T : FiniteLevelSystem X) {e e' : ℕ} (h : e ≤ e') :
     Function.Surjective (ConcreteCategory.hom
       ((affineSections S hp G.obj).map (T.transition h))) := by
   refine surjective_affineSections_map_of_surjective_hom_hom G hG _ fun y => ?_
@@ -572,8 +573,8 @@ unchanged, and the two module hypotheses enter through that one lemma and nowher
 theorem surjective_affineSections_finiteLevelSystem_transition
     (F : SheafOfModules.{u} (structureSheaf S)) (hF : IsLocallyQuasiCoherent F)
     (hM : CohomologyRestriction.IsSurjectiveComparison F.val)
-    {X : _root_.Crystalline.CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
-    (T : _root_.Crystalline.FiniteLevelSystem X) {e e' : ℕ} (h : e ≤ e') :
+    {X : CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
+    (T : FiniteLevelSystem X) {e e' : ℕ} (h : e ≤ e') :
     Function.Surjective (ConcreteCategory.hom
       ((affineSections S hp (abelianSheaf F).obj).map (T.transition h))) :=
   surjective_affineSections_finiteLevelSystem_transition_of_abelian hp (abelianSheaf F)
@@ -586,3 +587,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -64,13 +64,15 @@ affine, and being contained in `f ⁻¹ᵁ V` it is an affine open of that open 
 * [Stacks Project, Tag 00DS](https://stacks.math.columbia.edu/tag/00DS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibrewise affineness condition passes to an open of the base.** If every finite set of
 points of `X` lying in a single fibre of `f : X ⟶ S` is contained in an affine open of `X`, then
@@ -81,7 +83,7 @@ That affine open need not sit inside `f ⁻¹ᵁ V`, so it is shrunk by prime av
 `AlgebraicGeometry.IsAffineOpen.exists_basicOpen_subset_of_finite`, to a basic open which does;
 a basic open of an affine open is affine, and an affine open of `X` contained in `f ⁻¹ᵁ V` is an
 affine open of `f ⁻¹ᵁ V`. -/
-theorem HasAffineFinitePointsInFibres.morphismRestrict {X S : Scheme.{u}} {f : X ⟶ S}
+theorem HasAffineFinitePointsInFibres.morphismRestrict {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : HasAffineFinitePointsInFibres f) (V : S.Opens) :
     HasAffineFinitePointsInFibres (f ∣_ V) := by
   intro s E hE hEs
@@ -89,17 +91,17 @@ theorem HasAffineFinitePointsInFibres.morphismRestrict {X S : Scheme.{u}} {f : X
   have hE'fin : (Subtype.val '' E : Set X).Finite := hE.image _
   have hE'fib : ∀ x ∈ (Subtype.val '' E : Set X), f.base x = s.val := by
     rintro _ ⟨y, hy, rfl⟩
-    rw [← morphismRestrict_base_coe f V y, hEs y hy]
+    rw [← AlgebraicGeometry.morphismRestrict_base_coe f V y, hEs y hy]
   obtain ⟨U, hU, hEU⟩ := hf s.val _ hE'fin hE'fib
   -- `E` lies in `f ⁻¹ᵁ V` as well, so prime avoidance shrinks `U` into `f ⁻¹ᵁ V`.
   have hEV : (Subtype.val '' E : Set X) ⊆ ((f ⁻¹ᵁ V : X.Opens) : Set X) := by
     rintro _ ⟨y, _, rfl⟩
     exact y.property
-  obtain ⟨r, hrE, hrV⟩ := hU.exists_basicOpen_subset_of_finite hE'fin hEU (f ⁻¹ᵁ V) hEV
+  obtain ⟨r, hrE, hrV⟩ := (IsAffineOpen.exists_basicOpen_subset_of_finite hU hE'fin hEU (f ⁻¹ᵁ V) hEV)
   -- The basic open is affine and contained in `f ⁻¹ᵁ V`, hence an affine open of `f ⁻¹ᵁ V`.
   refine ⟨(f ⁻¹ᵁ V).ι ⁻¹ᵁ X.basicOpen r,
     (hU.basicOpen r).preimage_of_isOpenImmersion (f ⁻¹ᵁ V).ι ?_, fun y hy => ?_⟩
-  · rw [Scheme.Opens.opensRange_ι]
+  · rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact hrV
   · exact hrE ⟨y, hy, rfl⟩
 
@@ -111,13 +113,14 @@ in an affine open of `f ⁻¹ᵁ V`.
 
 This is the shape in which the proof of Tag 0B9A consumes its hypothesis after reducing to an
 affine base. -/
-theorem exists_isAffineOpen_forall_mem_morphismRestrict {X S : Scheme.{u}} {f : X ⟶ S}
+theorem exists_isAffineOpen_forall_mem_morphismRestrict {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : HasAffineFinitePointsInFibres f) (V : S.Opens) (d : ℕ) (s : V.toScheme)
     (x : Fin d → (f ⁻¹ᵁ V).toScheme) (hx : ∀ i, (f ∣_ V).base (x i) = s) :
-    ∃ U : (f ⁻¹ᵁ V).toScheme.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U :=
+    ∃ U : (f ⁻¹ᵁ V).toScheme.Opens, AlgebraicGeometry.IsAffineOpen U ∧ ∀ i, x i ∈ U :=
   Stacks.HilbertFibreAffineOpen.exists_isAffineOpen_forall_mem_of_hasAffineFinitePointsInFibres
     (hf.morphismRestrict V) d s x hx
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,16 +22,18 @@ along a morphism `T' ⟶ T` of the site is a group homomorphism.
   morphism of the site, as a group homomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupAlgebraicSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   (G : GroupAlgebraicSpace 𝒞 S hS (terminalSpace 𝒞 S hS).obj (terminalSpace 𝒞 S hS).property)
 
 /-- The structure morphism of the presheaf represented by an object `T` of the site to the final
@@ -85,3 +87,4 @@ theorem SitePoint.pullback_comp {T T' T'' : BigFppfOver 𝒞 S hS} (m : T' ⟶ T
 end AlgebraicGeometry.Space.GroupAlgebraicSpace
 
 end
+end Stacks

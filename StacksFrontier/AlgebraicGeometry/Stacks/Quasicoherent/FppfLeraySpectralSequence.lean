@@ -50,9 +50,11 @@ readings.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t d₁ d₂ d₃
 
@@ -60,7 +62,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   Stacks.hasSheafCompose_forget₂_commRingCat
   FlatFppf.hasSheafify_fppf_addCommGrpCat FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- **The inverse image of the structure sheaf is the structure sheaf**: `f^* 𝒪_𝒴 ≅ 𝒪_𝒳` for a
@@ -73,7 +75,7 @@ def fppfModulesPullbackUnitIso :
     (@PresheafOfModules.pushforwardUnitIso _ _ _ _ _ _ _ _
       (inferInstanceAs (IsIso (eqToHom (ringStructureSheafCore_obj_eq B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         B.topology le_rfl)))))
 
 /-- The inverse image of modules along a 1-morphism of algebraic stacks preserves monomorphisms,
@@ -97,8 +99,8 @@ do**: `Ext^i(𝒪_𝒳, F) = 0` if and only if `R^i Hom(𝒪_𝒳, -)(F) = 0`, a
 theorem isZero_fppfModuleCohomology_iff [HasExt.{t} (fppfModules B S hS 𝒳)]
     (F : fppfModules B S hS 𝒳) (i : ℕ) :
     IsZero ((FlatFppf.fppfModuleCohomology.{u, w, t} B S hS 𝒳 i).obj F) ↔
-      IsZero (((preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))).rightDerivedPlus
-        (i : ℤ)).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _)))
+        (i : ℤ))).obj F) := by
   let : HasExt.{u + 1} (fppfModules B S hS 𝒳) := HasExt.standard _
   let G := preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit
     (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf)))
@@ -120,14 +122,14 @@ theorem exists_fppfLeraySpectralSequence {P : fppfModules B S hS 𝒳 ⥤ fppfMo
     (K : DerivedCategory.Plus (fppfModules B S hS 𝒳)) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))) p)).obj
           ((DerivedCategory.Plus.homologyFunctor (fppfModules B S hS 𝒴) q).obj
             (P.rightDerivedFunctorPlus.obj K)))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} n).obj
           ((preadditiveCoyoneda.obj
             (Opposite.op (SheafOfModules.unit _))).rightDerivedFunctorPlus.obj K)) :=
-  adj.exists_leraySpectralSequence (fppfModulesPullbackUnitIso B S hS f) K
+  (CategoryTheory.Adjunction.exists_leraySpectralSequence adj (fppfModulesPullbackUnitIso B S hS f) K)
 
 /-- **The Leray spectral sequence of a 1-morphism of algebraic stacks, with its second page read
 through a coreflection with parasitic defect.**  Let `f_*` be a right adjoint of `f^*`, let
@@ -159,14 +161,15 @@ theorem exists_fppfLeraySpectralSequence_of_isParasitic
       (cokernel (adjQ.counit.app ((P.rightDerived q).obj M))).val) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 0,
       (∀ p q : ℕ, Nonempty ((E.page 2 zero_le_two).X ((p : ℤ), (q : ℤ)) ≅
-        ((preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))).rightDerivedPlus
-          (p : ℤ)).obj (incl.obj (Q.obj ((P.rightDerived q).obj M))))) ∧
+        ((CategoryTheory.Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _)))
+          (p : ℤ))).obj (incl.obj (Q.obj ((P.rightDerived q).obj M))))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 zero_le_two).X (p, q))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
-        ((preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))).rightDerivedPlus n).obj
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
+        ((CategoryTheory.Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))) n)).obj
           M) :=
   have key := fun N hN i => (isZero_fppfModuleCohomology_iff ..).1 (hvanish N hN i)
-  adj.exists_leraySpectralSequence_of_coreflection (fppfModulesPullbackUnitIso B S hS f) adjQ M
+  (CategoryTheory.Adjunction.exists_leraySpectralSequence_of_coreflection adj) (fppfModulesPullbackUnitIso B S hS f) adjQ M
     (fun q => key _ (hker q)) (fun q => key _ (hcoker q))
 
 end AlgebraicGeometry.Stack
+end Stacks

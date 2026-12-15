@@ -33,7 +33,7 @@ graded pieces, as they enter the spectral sequence of [Stacks, Tag 0FMM].
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -47,7 +47,7 @@ attribute [local instance] Stacks.SheafOfModules.abelianOfSmallSite
 complex `K`. -/
 theorem gradedPiece_eq (Z : RingedSpace.{u, u}) (p : ℤ)
     (K : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing Z))) :
-    gradedPiece Z p K = (FilteredObject.gr p).obj K :=
+    gradedPiece Z p K = (CategoryTheory.FilteredObject.gr p).obj K :=
   rfl
 
 variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
@@ -95,7 +95,7 @@ theorem isZero_relativeDifferentialForms_of_neg (p : ℤ) (hp : p < 0) :
 /-- **The graded pieces below the cut vanish**: `gr^pΩ^•_{X/S} = 0` for `p < 0`. -/
 theorem isZero_gradedPiece_of_neg (p : ℤ) (hp : p < 0) :
     IsZero (gradedPiece (inverseImageBase (f ≫ g)) p (deRhamSmoothFiltration f g)) :=
-  FilteredObject.isZero_gr_obj_of_isIso_ι_app (deRhamSmoothFiltration f g) (by omega)
+  CategoryTheory.FilteredObject.isZero_gr_obj_of_isIso_ι_app (deRhamSmoothFiltration f g) (by omega)
     ((deRhamSmoothFiltration_spec f g).2.2.2 0 le_rfl)
 
 /-- **The higher direct images of the graded pieces below the cut vanish**: for `p < 0` one has

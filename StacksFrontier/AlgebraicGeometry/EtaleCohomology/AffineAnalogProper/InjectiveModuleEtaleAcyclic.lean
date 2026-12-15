@@ -59,7 +59,7 @@ variable {X W : Scheme.{u}} (j : W ⟶ X) [Etale j]
 
 /-- The object `W ⟶ X` of the small étale site of `X`, as the image of the final object of the
 small étale site of `W` under composition with `j`. -/
-abbrev etaleObjectOf : X.Etale := (Scheme.Etale.smallEtaleCompose j).obj (finalObj W)
+abbrev etaleObjectOf : X.Etale := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (finalObj W)
 
 /-- **`j_! ℤ_W` is the free abelian sheaf on the object `W ⟶ X`.** Both corepresent the
 sections over `W ⟶ X`: the first through the adjunction `j_! ⊣ j^{-1}` and the corepresentation

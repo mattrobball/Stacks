@@ -98,11 +98,11 @@ In the namespace `Crystalline.GlobalCrystallineSituation.SmallSite`:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
 @[expose] public section
 
@@ -145,7 +145,7 @@ clause (2) of [Stacks, Tag 05PU], the witnessing cone being the zero cone: every
 group is the zero map, so the retraction and cofinality clauses are automatic. -/
 theorem isEssentiallyConstantPro_of_isZero (M : ℕᵒᵖ ⥤ AddCommGrpCat.{v})
     (h : ∀ i, IsZero (M.obj i)) :
-    EssentiallyConstantPro.IsEssentiallyConstantPro M := by
+    CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro M := by
   refine ⟨⟨0, { app := fun _ => 0, naturality := by intros; simp }⟩, op 0, 0, ?_, ?_⟩
   · exact (isZero_zero AddCommGrpCat.{v}).eq_of_tgt _ _
   · intro j
@@ -405,7 +405,7 @@ end Stacks.TowerAcyclicity
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-variable {S : GlobalCrystallineSituation.{u}}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}}
 
 /-- **The level transitions of the system `(X, T(n)_e, δ(n))` of [Stacks, Tag 07JN] are surjective
 for an abelian coefficient sheaf satisfying the abelian form of hypothesis (2).**  The restriction
@@ -427,17 +427,17 @@ schemes by `...SmallSite.isClosedImmersion_targetHom_inverse_map` applied to the
 `Crystalline.surjective_hom_hom_affineLevelSystem_map`, and the objects of the system lie in `𝒞`
 by `...SmallSite.isWholeSpaceSystem_wholeSpaceSystem`.  **No tag attribute is placed**: this is a
 step inside the proof of [Stacks, Tag 07LF], not a clause of a tag. -/
-theorem surjective_wholeSpaceSystem_level_map_of_abelian [IsAffine S.X] [IsAffine S.S.scheme]
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.surjective_wholeSpaceSystem_level_map_of_abelian [IsAffine S.X] [IsAffine S.S.scheme]
     (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
-    (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
-    (hG : HasSurjectiveWholeSpaceTransitions G) (n e : ℕ) :
+    (G : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})
+    (hG : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.HasSurjectiveWholeSpaceTransitions G) (n e : ℕ) :
     Function.Surjective (ConcreteCategory.hom (G.obj.map
-      (((wholeSpaceSystem S hp).obj (op ⦋n⦌)).map (homOfLE (Nat.le_succ e))).op)) :=
+      (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S hp).obj (op ⦋n⦌)).map (homOfLE (Nat.le_succ e))).op)) :=
   hG _ _ _
-    (isClosedImmersion_targetHom_inverse_map hp _
-      (_root_.Crystalline.surjective_hom_hom_affineLevelSystem_map _ _ n (Nat.le_succ e)))
-    (isWholeSpaceSystem_wholeSpaceSystem S hp n e)
-    (isWholeSpaceSystem_wholeSpaceSystem S hp n (e + 1))
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isClosedImmersion_targetHom_inverse_map hp _
+      (Stacks.Crystalline.surjective_hom_hom_affineLevelSystem_map _ _ n (Nat.le_succ e)))
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isWholeSpaceSystem_wholeSpaceSystem S hp n e)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isWholeSpaceSystem_wholeSpaceSystem S hp n (e + 1))
 
 /-- **The limit half of the source's proof of [Stacks, Tag 07LF]**: if the Moore complex
 
@@ -456,16 +456,16 @@ cosimplicial object of towers whose degreewise limit is `...SmallSite.cosimplici
 whose degreewise value at `e` is `...SmallSite.levelCosimplicialSections`, both identifications
 being definitional.  The system `T` is arbitrary and no property of it is used; its level
 transitions enter only through `hsurj`.  **No tag attribute is placed.** -/
-theorem isZero_homology_sectionsComplex_of_isZero_homology_level
-    (T : SimplicialObject (ℕ ⥤ CrystallineThickening S))
-    (G : (CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isZero_homology_sectionsComplex_of_isZero_homology_level
+    (T : SimplicialObject (ℕ ⥤ Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S))
+    (G : (Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
     (hsurj : ∀ n e : ℕ, Function.Surjective (ConcreteCategory.hom
       (G.map (((T.obj (op ⦋n⦌)).map (homOfLE (Nat.le_succ e))).op))))
     (hz : ∀ e j : ℕ, IsZero (((alternatingCofaceMapComplex AddCommGrpCat.{u + 1}).obj
-      (levelCosimplicialSections T G e)).homology j))
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelCosimplicialSections T G e)).homology j))
     (j : ℕ) :
-    IsZero ((sectionsComplex T G).homology j) :=
-  Stacks.TowerAcyclicity.isZero_homology_lim (sectionSystem T G) hsurj
+    IsZero ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsComplex T G).homology j) :=
+  Stacks.TowerAcyclicity.isZero_homology_lim (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionSystem T G) hsurj
     (fun e k => hz e.unop k) j
 
 section Affine
@@ -509,32 +509,32 @@ nilpotence of `p` on `Γ(X, ⊤)` is not a hypothesis but is discharged from `Is
 is that exactly one input is left, and that it is the one the source's proof actually uses.  That
 input is supplied by `...SmallSite.levelCosimplicialSectionsFormsIso` of
 `SmallSite/LevelFormsCosimplicialIso.lean`, where [Stacks, Tag 07LF] is proved and tagged. -/
-theorem vanishing07LF_of_levelCosimplicialSectionsIso
-    (hiso : ∀ F : SheafOfModules.{u} (structureSheaf S), IsLocallyQuasiCoherent F →
-      CohomologyRestriction.IsSurjectiveComparison F.val → ∀ i : ℕ, 0 < i → ∀ e : ℕ,
-        ∃ L : _root_.Crystalline.CosimplicialModule
-            (wholeSpaceEnvelopeRing (isNilpotent_prime_sections_of_isAffine S)),
-          Nonempty (levelCosimplicialSections
-              (wholeSpaceSystem S (isNilpotent_prime_sections_of_isAffine S))
-              (tensorDifferentialFormsSheaf F i).obj e ≅
-            (_root_.Crystalline.cosimplicialModuleForget
-                  (wholeSpaceEnvelopeRing (isNilpotent_prime_sections_of_isAffine S))).obj
-                (L ⊗ (_root_.Crystalline.exteriorPowerFunctor
-                      (wholeSpaceEnvelopeRing (isNilpotent_prime_sections_of_isAffine S))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07LF_of_levelCosimplicialSectionsIso
+    (hiso : ∀ F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S), Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F →
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CohomologyRestriction.IsSurjectiveComparison F.val → ∀ i : ℕ, 0 < i → ∀ e : ℕ,
+        ∃ L : Stacks.Crystalline.CosimplicialModule
+            (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceEnvelopeRing (Stacks.Crystalline.GlobalCrystallineSituation.isNilpotent_prime_sections_of_isAffine S)),
+          Nonempty (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.levelCosimplicialSections
+              (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceSystem S (Stacks.Crystalline.GlobalCrystallineSituation.isNilpotent_prime_sections_of_isAffine S))
+              (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.tensorDifferentialFormsSheaf F i).obj e ≅
+            (Stacks.Crystalline.cosimplicialModuleForget
+                  (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceEnvelopeRing (Stacks.Crystalline.GlobalCrystallineSituation.isNilpotent_prime_sections_of_isAffine S))).obj
+                (L ⊗ (Stacks.Crystalline.exteriorPowerFunctor
+                      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceEnvelopeRing (Stacks.Crystalline.GlobalCrystallineSituation.isNilpotent_prime_sections_of_isAffine S))
                       i).functor.obj
-                  (wholeSpaceEnvelopeDifferentials
-                    (isNilpotent_prime_sections_of_isAffine S))) ⋙
+                  (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.wholeSpaceEnvelopeDifferentials
+                    (Stacks.Crystalline.GlobalCrystallineSituation.isNilpotent_prime_sections_of_isAffine S))) ⋙
               AddCommGrpCat.uliftFunctor.{u + 1, u})) :
-    Vanishing07LF S := by
-  refine vanishing07LF_of_isZero_homology_sectionsComplex' fun F hF hM i hi j ↦ ?_
-  refine isZero_homology_sectionsComplex_of_isZero_homology_level _ _
-    (fun n e => surjective_wholeSpaceSystem_level_map_of_abelian _
-      (tensorDifferentialFormsSheaf F i)
-      (hasSurjectiveWholeSpaceTransitions_tensorDifferentialFormsSheaf F i hF hM) n e)
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Vanishing07LF S := by
+  refine Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.vanishing07LF_of_isZero_homology_sectionsComplex' fun F hF hM i hi j ↦ ?_
+  refine Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isZero_homology_sectionsComplex_of_isZero_homology_level _ _
+    (fun n e => Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.surjective_wholeSpaceSystem_level_map_of_abelian _
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.tensorDifferentialFormsSheaf F i)
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.hasSurjectiveWholeSpaceTransitions_tensorDifferentialFormsSheaf F i hF hM) n e)
     (fun e k => ?_) j
   obtain ⟨L, ⟨ε⟩⟩ := hiso F hF hM i hi e
-  exact isZero_homology_levelCosimplicialSections_of_iso
-    (isNilpotent_prime_sections_of_isAffine S) _ _ e L hi ε k
+  exact Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isZero_homology_levelCosimplicialSections_of_iso
+    (Stacks.Crystalline.GlobalCrystallineSituation.isNilpotent_prime_sections_of_isAffine S) _ _ e L hi ε k
 
 end Affine
 

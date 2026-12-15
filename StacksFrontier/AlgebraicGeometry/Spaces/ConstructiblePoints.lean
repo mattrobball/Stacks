@@ -48,18 +48,20 @@ two comparisons are stated with it on the left-hand side.
 * [Stacks Project, Tag 0ECU](https://stacks.math.columbia.edu/tag/0ECU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Naturality of the identification of the points of a represented presheaf with the points
 of the representing scheme, read through the inverse homeomorphism. -/
@@ -102,17 +104,17 @@ affine étale charts, where it becomes constructibility. -/
 @[stacks 0ECT "conditions (1) and (2)"]
 theorem forall_etale_iff_forall_affine_etale :
     IsEtaleLocallyConstructible B S hS X E ↔
-      ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         ∀ (f : yoneda.obj U ⟶ X), IsEtale B S hS f →
           IsConstructible (pointsMap B S hS (yoneda.obj U) f ⁻¹' E) := by
   constructor
   · intro h U hU f hf
-    refine ((schemePointsHomeomorph B S hS U).symm.isConstructible_preimage_iff _).mp ?_
-    exact (((schemePointsHomeomorph B S hS U).symm.isLocallyConstructible_preimage_iff
-      _).mpr (h U f hf)).isConstructible
+    refine ((Homeomorph.isConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm _)).mp ?_
+    exact (((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm
+      _)).mpr (h U f hf)).isConstructible
   · intro h U f hf
-    refine ((schemePointsHomeomorph B S hS U).symm.isLocallyConstructible_preimage_iff
-      _).mp ?_
+    refine ((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm
+      _)).mp ?_
     refine (isLocallyConstructible_iff_forall_affineOpens _).2 fun V ↦ ?_
     -- An affine open of the chart is itself an affine étale chart.
     let W := openSiteObject B S hS U V.val
@@ -132,7 +134,7 @@ theorem forall_etale_iff_forall_affine_etale :
       rw [← preimage_toScheme_map_preimage_symm B S hS X E i f, hiMap]
       rfl
     rw [← hsets]
-    exact ((schemePointsHomeomorph B S hS W).symm.isConstructible_preimage_iff _).mpr hCW
+    exact ((Homeomorph.isConstructible_preimage_iff (schemePointsHomeomorph B S hS W).symm _)).mpr hCW
 
 /-- **Stacks 0ECT, conditions (1) and (3).** Étale-local constructibility holds as soon as it
 holds on a single surjective étale chart. -/
@@ -201,15 +203,16 @@ theorem forall_etale_iff_exists_surjective_etale (hX : IsAlgebraicSpace B S hS X
             ((schemePointsHomeomorph B S hS U₀).symm ⁻¹'
               (pointsMap B S hS (yoneda.obj U₀) f₀ ⁻¹' E)) := by
       rw [preimage_toScheme_map_preimage_symm, preimage_toScheme_map_preimage_symm, hcomm]
-    refine ((schemePointsHomeomorph B S hS U).symm.isLocallyConstructible_preimage_iff
-      _).mp ?_
+    refine ((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS U).symm
+      _)).mp ?_
     refine isLocallyConstructible_of_etale_surjective
       ((BigFppfOver.toScheme B S hS).map q₁) hq₁e hq₁surj ?_
     rw [hsets]
     exact isLocallyConstructible_preimage _
-      (((schemePointsHomeomorph B S hS U₀).symm.isLocallyConstructible_preimage_iff _).mpr
+      (((Homeomorph.isLocallyConstructible_preimage_iff (schemePointsHomeomorph B S hS U₀).symm _)).mpr
         hf₀lc)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

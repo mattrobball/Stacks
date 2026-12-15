@@ -108,16 +108,16 @@ object map along the target of `G`.
 
 Every transfer of a morphism property from `G` to `K` below is read off this square. -/
 theorem isPullback_sourceFactor_of_isPullback_arrows (F : Hom G K)
-    (hp : IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K)
+    (hp : IsPullback F.mapArrows (AlgebraicGeometry.groupoidPreRelation G) (AlgebraicGeometry.groupoidPreRelation K)
       (prod.map F.mapObjects F.mapObjects)) :
     IsPullback G.target
       (pullback.lift (f := K.source) (g := F.mapObjects) F.mapArrows G.source F.map_source)
       F.mapObjects (pullback.fst K.source F.mapObjects ≫ K.target) := by
   have hq := hp.flip
-  have hjGfst : groupoidPreRelation G ≫ prod.fst = G.target := prod.lift_fst _ _
-  have hjGsnd : groupoidPreRelation G ≫ prod.snd = G.source := prod.lift_snd _ _
-  have hjKfst : groupoidPreRelation K ≫ prod.fst = K.target := prod.lift_fst _ _
-  have hjKsnd : groupoidPreRelation K ≫ prod.snd = K.source := prod.lift_snd _ _
+  have hjGfst : AlgebraicGeometry.groupoidPreRelation G ≫ prod.fst = G.target := prod.lift_fst _ _
+  have hjGsnd : AlgebraicGeometry.groupoidPreRelation G ≫ prod.snd = G.source := prod.lift_snd _ _
+  have hjKfst : AlgebraicGeometry.groupoidPreRelation K ≫ prod.fst = K.target := prod.lift_fst _ _
+  have hjKsnd : AlgebraicGeometry.groupoidPreRelation K ≫ prod.snd = K.source := prod.lift_snd _ _
   have hfst : (pullback.lift (f := K.source) (g := F.mapObjects) F.mapArrows G.source
       F.map_source) ≫ pullback.fst K.source F.mapObjects = F.mapArrows :=
     pullback.lift_fst _ _ _
@@ -137,7 +137,7 @@ theorem isPullback_sourceFactor_of_isPullback_arrows (F : Hom G K)
   · intro T t v htv
     have hw : prod.lift t (v ≫ pullback.snd K.source F.mapObjects) ≫
         prod.map F.mapObjects F.mapObjects =
-        (v ≫ pullback.fst K.source F.mapObjects) ≫ groupoidPreRelation K := by
+        (v ≫ pullback.fst K.source F.mapObjects) ≫ AlgebraicGeometry.groupoidPreRelation K := by
       refine prod.hom_ext ?_ ?_
       · simpa only [Category.assoc, prod.map_fst, prod.lift_fst_assoc, hjKfst] using htv
       · simp only [Category.assoc, prod.map_snd, prod.lift_snd_assoc, hjKsnd,
@@ -163,7 +163,7 @@ inherits from the map of object schemes every property stable under base change 
 composition. -/
 theorem property_mapArrows_of_isPullback_arrows (P : MorphismProperty Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition] (F : Hom G K)
-    (hp : IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K)
+    (hp : IsPullback F.mapArrows (AlgebraicGeometry.groupoidPreRelation G) (AlgebraicGeometry.groupoidPreRelation K)
       (prod.map F.mapObjects F.mapObjects))
     (h : P F.mapObjects.left) : P F.mapArrows.left := by
   have ha : P (pullback.lift (f := K.source) (g := F.mapObjects) F.mapArrows G.source
@@ -189,7 +189,7 @@ target to `q` itself. -/
 theorem property_source_of_isPullback_arrows (P : MorphismProperty Scheme.{u})
     [P.IsLocalAtSource Scheme.fppfPrecoverage] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
     (F : Hom G K)
-    (hp : IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K)
+    (hp : IsPullback F.mapArrows (AlgebraicGeometry.groupoidPreRelation G) (AlgebraicGeometry.groupoidPreRelation K)
       (prod.map F.mapObjects F.mapObjects))
     [Surjective F.mapObjects.left] [Flat F.mapObjects.left]
     [LocallyOfFinitePresentation F.mapObjects.left]
@@ -223,7 +223,7 @@ A pair of generalized arrows of `K` agreeing after the target and after the sour
 back twice along the object map, where the cartesian square turns it into a pair of generalized
 arrows of `G`; the two pullbacks compose to a flat surjection, hence to an epimorphism. -/
 theorem jointlyMono₂_of_isPullback_arrows [JointlyMono₂ G.target G.source] (F : Hom G K)
-    (hp : IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K)
+    (hp : IsPullback F.mapArrows (AlgebraicGeometry.groupoidPreRelation G) (AlgebraicGeometry.groupoidPreRelation K)
       (prod.map F.mapObjects F.mapObjects))
     [Surjective F.mapObjects.left] [Flat F.mapObjects.left] :
     JointlyMono₂ K.target K.source := by
@@ -282,7 +282,7 @@ The hypothesis is that `q : P ⟶ R` has target `t` and source `s` whose square 
 map is cartesian: `P = U ×_{Ū} U`.  Then `P ⟶ R ⟶ R̄` is the base change of `ē : Ū ⟶ R̄` along
 `U ⟶ Ū`. -/
 theorem isPullback_identity_of_isPullback_arrows [JointlyMono₂ G.target G.source] (F : Hom G K)
-    (hp : IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K)
+    (hp : IsPullback F.mapArrows (AlgebraicGeometry.groupoidPreRelation G) (AlgebraicGeometry.groupoidPreRelation K)
       (prod.map F.mapObjects F.mapObjects))
     {P : Over S} (q : P ⟶ G.arrows) (t s : P ⟶ G.objects)
     (hqt : q ≫ G.target = t) (hqs : q ≫ G.source = s)
@@ -337,7 +337,7 @@ and the step of [Stacks, Tag 04S6] which turns the division of [Stacks, Tag 04S4
 étaleness of the descended source and target. -/
 theorem isOpenImmersion_identity_of_isPullback_arrows [JointlyMono₂ G.target G.source]
     (F : Hom G K)
-    (hp : IsPullback F.mapArrows (groupoidPreRelation G) (groupoidPreRelation K)
+    (hp : IsPullback F.mapArrows (AlgebraicGeometry.groupoidPreRelation G) (AlgebraicGeometry.groupoidPreRelation K)
       (prod.map F.mapObjects F.mapObjects))
     [Surjective F.mapObjects.left] [Flat F.mapObjects.left] [QuasiCompact F.mapObjects.left]
     {P : Over S} (q : P ⟶ G.arrows) (t s : P ⟶ G.objects)
@@ -366,9 +366,9 @@ theorem jointlyMono₂_of_isEquivalenceRelation (G : GroupoidScheme S)
 /-- A groupoid scheme whose target and source are jointly monic has monomorphic pre-relation:
 the two projections of the pre-relation are the target and the source. -/
 theorem mono_groupoidPreRelation_of_jointlyMono₂ (G : GroupoidScheme S)
-    [JointlyMono₂ G.target G.source] : Mono (groupoidPreRelation G) := by
-  have hfst : groupoidPreRelation G ≫ prod.fst = G.target := prod.lift_fst _ _
-  have hsnd : groupoidPreRelation G ≫ prod.snd = G.source := prod.lift_snd _ _
+    [JointlyMono₂ G.target G.source] : Mono (AlgebraicGeometry.groupoidPreRelation G) := by
+  have hfst : AlgebraicGeometry.groupoidPreRelation G ≫ prod.fst = G.target := prod.lift_fst _ _
+  have hsnd : AlgebraicGeometry.groupoidPreRelation G ≫ prod.snd = G.source := prod.lift_snd _ _
   constructor
   intro T a b hab
   refine JointlyMono₂.right_cancellation (p₁ := G.target) (p₂ := G.source) a b ?_ ?_
@@ -383,11 +383,11 @@ theorem isEquivalenceRelation_of_jointlyMono₂ (G : GroupoidScheme S)
     [JointlyMono₂ G.target G.source] :
     CategoryTheory.IsEquivalenceRelation G.target G.source := by
   have h := (isEquivalenceRelation_iff_mono_and_isPreEquivalenceRelation
-    (groupoidPreRelation G)).2
+    (AlgebraicGeometry.groupoidPreRelation G)).2
     ⟨mono_groupoidPreRelation_of_jointlyMono₂ G,
       AlgebraicGeometry.groupoidPreRelation_isPreEquivalenceRelation G⟩
-  rwa [show (groupoidPreRelation G).target = G.target from prod.lift_fst _ _,
-    show (groupoidPreRelation G).source = G.source from prod.lift_snd _ _] at h
+  rwa [show (AlgebraicGeometry.groupoidPreRelation G).target = G.target from prod.lift_fst _ _,
+    show (AlgebraicGeometry.groupoidPreRelation G).source = G.source from prod.lift_snd _ _] at h
 
 end Stacks.Groupoids.GroupoidScheme
 

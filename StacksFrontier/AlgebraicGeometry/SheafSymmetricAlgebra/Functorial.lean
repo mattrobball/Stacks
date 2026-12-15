@@ -86,28 +86,28 @@ variable {E₁ E₂ E₃ : X.Modules}
 /-- **The unital homomorphism `Sym(E₁) ⟶ Sym(E₂)` induced by `u : E₁ ⟶ E₂`**: the unique one
 extending `u` followed by the degree-one generator of `Sym(E₂)`. -/
 public def symUnitalHom (u : E₁ ⟶ E₂) :
-    SheafOfModules.GradedAlgebra.UnitalHom (Scheme.Modules.symmetricAlgebra X E₁)
-      (Scheme.Modules.symmetricAlgebra X E₂) :=
-  Scheme.Modules.symmetricAlgebraUnitalHom X u
+    SheafOfModules.GradedAlgebra.UnitalHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E₁)
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E₂) :=
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom X u
 
 /-- The induced homomorphism extends `u`: in degree one it carries the generator of `Sym(E₁)` to
 the image under `u` of the generator of `Sym(E₂)`. This characterizes it, by
 `AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra`. -/
 public theorem gen_comp_symUnitalHom_app_one (u : E₁ ⟶ E₂) :
-    Scheme.Modules.symmetricAlgebraGen X E₁ ≫ (symUnitalHom u).app 1 =
-      u ≫ Scheme.Modules.symmetricAlgebraGen X E₂ :=
-  Scheme.Modules.symmetricAlgebraGen_comp_symmetricAlgebraUnitalHom X u
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₁ ≫ (symUnitalHom u).app 1 =
+      u ≫ AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E₂ :=
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen_comp_symmetricAlgebraUnitalHom X u
 
 /-- **`Sym` is functorial**: the identity induces the identity. -/
 public theorem symUnitalHom_id :
     symUnitalHom (𝟙 E₁) =
-      SheafOfModules.GradedAlgebra.UnitalHom.id (Scheme.Modules.symmetricAlgebra X E₁) :=
-  Scheme.Modules.symmetricAlgebraUnitalHom_id X
+      SheafOfModules.GradedAlgebra.UnitalHom.id (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E₁) :=
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom_id X
 
 /-- **`Sym` is functorial**: a composite induces the composite. -/
 public theorem symUnitalHom_comp (u : E₁ ⟶ E₂) (v : E₂ ⟶ E₃) :
     symUnitalHom (u ≫ v) = (symUnitalHom u).comp (symUnitalHom v) :=
-  Scheme.Modules.symmetricAlgebraUnitalHom_comp X u v
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraUnitalHom_comp X u v
 
 /-! ### The homomorphism of relative-Proj inputs -/
 

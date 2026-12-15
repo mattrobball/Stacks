@@ -43,13 +43,15 @@ Artin--Rees and so must have a coherent source and a coherent kernel.
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜] [HasExt.{w} 𝒜]
 
@@ -63,7 +65,7 @@ short exact sequence; the cut extension has the *same* surjection `Z_0 ↠ B`, s
 hypothesis applies to the left factor. -/
 public lemma mk₀_comp_extClassMap_eq_zero {B : 𝒜} :
     ∀ (n : ℕ) {A : 𝒜} (E : YonedaExtension B A n),
-      (Ext.mk₀ E.g).comp (extClassMap.{w} n E) (zero_add (n + 1)) = 0 := by
+      (Abelian.Ext.mk₀ E.g).comp (extClassMap.{w} n E) (zero_add (n + 1)) = 0 := by
   intro n
   induction n with
   | zero =>
@@ -71,12 +73,12 @@ public lemma mk₀_comp_extClassMap_eq_zero {B : 𝒜} :
     exact (shortExact_zero E).comp_extClass
   | succ n ih =>
     intro A E
-    have key : (Ext.mk₀ E.g).comp (extClassMap.{w} (n + 1) E) (zero_add (n + 1 + 1)) =
-        ((Ext.mk₀ (cut E).g).comp (extClassMap.{w} n (cut E)) (zero_add (n + 1))).comp
+    have key : (Abelian.Ext.mk₀ E.g).comp (extClassMap.{w} (n + 1) E) (zero_add (n + 1 + 1)) =
+        ((Abelian.Ext.mk₀ (cut E).g).comp (extClassMap.{w} n (cut E)) (zero_add (n + 1))).comp
           (shortExact_cut E).extClass rfl := by
       rw [extClassMap_succ]
-      exact (Ext.comp_assoc _ _ _ (zero_add (n + 1)) rfl (by lia)).symm
-    rw [key, ih (cut E), Ext.zero_comp]
+      exact (Abelian.Ext.comp_assoc _ _ _ (zero_add (n + 1)) rfl (by lia)).symm
+    rw [key, ih (cut E), Abelian.Ext.zero_comp]
     rfl
 
 /-- **Every `Ext`-class of positive degree is effaced by an epimorphism of its source.** For
@@ -88,11 +90,12 @@ Nothing is assumed about `𝒜` beyond abelianness: the epimorphism comes from t
 extension representing `ξ` (`CategoryTheory.Abelian.surjective_extClassMap`), which exists in
 any abelian category, and `CategoryTheory.Abelian.mk₀_comp_extClassMap_eq_zero` says it kills
 the class. -/
-public lemma exists_epi_mk₀_comp_eq_zero {B A : 𝒜} (n : ℕ) (ξ : Ext.{w} B A (n + 1)) :
-    ∃ (Z : 𝒜) (p : Z ⟶ B), Epi p ∧ (Ext.mk₀ p).comp ξ (zero_add (n + 1)) = 0 := by
+public lemma exists_epi_mk₀_comp_eq_zero {B A : 𝒜} (n : ℕ) (ξ : Abelian.Ext.{w} B A (n + 1)) :
+    ∃ (Z : 𝒜) (p : Z ⟶ B), Epi p ∧ (Abelian.Ext.mk₀ p).comp ξ (zero_add (n + 1)) = 0 := by
   obtain ⟨E, hE⟩ := surjective_extClassMap.{w} B A n ξ
   exact ⟨E.Z.right, E.g, E.epi_g, hE ▸ mk₀_comp_extClassMap_eq_zero.{w} n E⟩
 
 end CategoryTheory.Abelian
 
 end
+end Stacks

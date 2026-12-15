@@ -46,15 +46,17 @@ isomorphisms, that is all the comparison needs.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structural morphism of Stacks 04SG is the structural morphism of the lower-shriek
 extension.** An algebraic space `F` over a scheme `U` over `S`, read as an algebraic space over
@@ -67,8 +69,8 @@ theorem prop_algebraicSpaceMap_iff
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F) :
     P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)) ↔
-      P (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom F) :
-        (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj F,
+      P (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :
+        (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F,
             isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF⟩ :
           AlgebraicSpaces B S hS) ⟶
         (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) := by
@@ -76,7 +78,7 @@ theorem prop_algebraicSpaceMap_iff
       U.hom).app ⟨F, hF⟩
   refine P.arrow_mk_iso_iff (Arrow.isoMk (ObjectProperty.isoMk _ i) (Iso.refl _) ?_)
   apply ObjectProperty.hom_ext
-  change i.hom ≫ OverShriek.relocalizeToYoneda U.hom F = _ ≫ 𝟙 _
+  change i.hom ≫ CategoryTheory.OverShriek.relocalizeToYoneda U.hom F = _ ≫ 𝟙 _
   rw [Category.comp_id]
   apply (cancel_epi i.inv).mp
   simp only [Iso.inv_hom_id_assoc]
@@ -92,7 +94,7 @@ extension of that presheaf has `P` as a morphism of algebraic spaces over `S`. -
 theorem hasRelativeProperty_iff_relocalize
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, v} B S hS)]
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS)} (f : 𝒳 ⟶ 𝒴)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom) :
     HasRelativeProperty B S hS P f hf ↔
       ∀ (U : BigFppfOver B S hS)
@@ -101,11 +103,11 @@ theorem hasRelativeProperty_iff_relocalize
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
-        P (ObjectProperty.homMk (OverShriek.relocalizeToYoneda U.hom F) :
-          (⟨(OverShriek.relocalizePresheafFunctor U.hom).obj F,
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
+        P (ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F) :
+          (⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj F,
               isAlgebraicSpace_viewOver B U.left.obj S U.left.property hS U.hom F hF⟩ :
             AlgebraicSpaces B S hS) ⟶
           (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS)) := by
@@ -116,3 +118,4 @@ theorem hasRelativeProperty_iff_relocalize
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

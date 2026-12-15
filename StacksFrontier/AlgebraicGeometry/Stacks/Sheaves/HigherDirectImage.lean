@@ -57,15 +57,17 @@ identity comparison, and the transport of a derived functor along a natural isom
 * [Stacks Project, Tag 075G](https://stacks.math.columbia.edu/tag/075G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ w₁ w₂ a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w₁} 𝒳] {𝒴 : Type v₂} [Category.{w₂} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
   (τ : GrothendieckTopology B.Schemes)
@@ -85,7 +87,7 @@ noncomputable abbrev derivedPresheafDirectImage
 /-- Direct image of abelian sheaves along a 1-morphism of fibred categories is additive: on
 underlying presheaves it is the right Kan extension along `F.op`, which is a right adjoint. -/
 theorem additive_sheafPushforwardCocontinuous
-    [p.IsFibered] [q.IsFibered] (hF : p.IsFibredOneMorphism q F)
+    [p.IsFibered] [q.IsFibered] (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{a}, F.op.HasPointwiseRightKanExtension G]
     [HasSheafify (associatedTopology B S hS p τ) AddCommGrpCat.{a}]
     [HasSheafify (associatedTopology B S hS q τ) AddCommGrpCat.{a}] :
@@ -103,7 +105,7 @@ theorem additive_sheafPushforwardCocontinuous
 derived presheaf direct image. -/
 @[stacks 075G "abelian sheafification formula"]
 noncomputable def derivedDirectImageIsoSheafifyDerivedPresheafDirectImage
-    [p.IsFibered] [q.IsFibered] (hF : p.IsFibredOneMorphism q F) (n : ℕ)
+    [p.IsFibered] [q.IsFibered] (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) (n : ℕ)
     [∀ G : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{a}, F.op.HasPointwiseRightKanExtension G]
     [HasSheafify (associatedTopology B S hS p τ) AddCommGrpCat.{a}]
     [HasSheafify (associatedTopology B S hS q τ) AddCommGrpCat.{a}]
@@ -138,3 +140,4 @@ noncomputable def derivedDirectImageIsoSheafifyDerivedPresheafDirectImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

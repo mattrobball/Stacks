@@ -26,6 +26,7 @@ boundary maps to boundary maps.
 * `AlgebraicGeometry.Space.exists_extPerfectCohomologyIso`: Stacks 08JN.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -41,16 +42,17 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- The terms of a complex as in Stacks 08JN are flat over `Y` at every geometric point of `X`. -/
 theorem FlatProperSupportComplex.isFlatOverAtGeometricPoint {f : X ⟶ Y}
@@ -93,7 +95,7 @@ tensor product of the small étale site, Stacks 08J8); it is perfect by
 `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_derivedSheafHom`.  `H^i(Y, -)` is the
 `i`-th cohomology of derived global sections, and `Ext^i(E, -) = Hom(E, -[i])` in `D(𝒪_X)`. -/
 @[stacks 08JN]
-theorem exists_extPerfectCohomologyIso (hTop : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y)
+theorem exists_extPerfectCohomologyIso (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hY : IsNoetherian B S hS hTop Y.obj)
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
@@ -101,10 +103,10 @@ theorem exists_extPerfectCohomologyIso (hTop : B.Contains (⊤_ Scheme.{u})) (f 
     (G : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ)
     (hG : FlatProperSupportComplex B S hS f hf G) :
     ∃ c : ∀ (F : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)),
-        F.IsQuasicoherentOnSite → ∀ i : ℤ,
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite F) → ∀ i : ℤ,
         extPerfectBaseCohomology B S hS f E G F i ≅ extPerfectExtGroup B S hS f E G F i,
       (∀ (F F' : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-          (hF : F.IsQuasicoherentOnSite) (hF' : F'.IsQuasicoherentOnSite) (q : F ⟶ F') (i : ℤ),
+          (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F')) (q : F ⟶ F') (i : ℤ),
           (forget₂ (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS Y.obj Y.property))
               AddCommGrpCat.{u + 1}).map (((DerivedCategory.homologyFunctor
                 (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS Y.obj Y.property))
@@ -116,7 +118,7 @@ theorem exists_extPerfectCohomologyIso (hTop : B.Contains (⊤_ Scheme.{u})) (f 
           (c F hF i).hom ≫
             (preadditiveCoyoneda.obj (op E)).map ((extPerfectCoefficientMap B S hS f G q)⟦i⟧')) ∧
       (∀ (T : ShortComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
-          (hT : T.ShortExact) (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite)
+          (hT : T.ShortExact) (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃))
           (i j : ℤ) (h : i + 1 = j),
           extPerfectBaseDelta B S hS f E G T hT i j h ≫ (c T.X₁ h₁ j).hom =
           (c T.X₃ h₃ i).hom ≫ (preadditiveCoyoneda.obj (op E)).map
@@ -135,3 +137,4 @@ theorem exists_extPerfectCohomologyIso (hTop : B.Contains (⊤_ Scheme.{u})) (f 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

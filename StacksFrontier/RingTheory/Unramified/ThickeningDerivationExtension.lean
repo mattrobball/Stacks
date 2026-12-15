@@ -46,11 +46,13 @@ smaller ring is only available through the ring map.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 section Unique
 
@@ -61,7 +63,7 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 Two additive maps `B → N` satisfying the Leibniz rule, `B` being formally unramified over `A`,
 which agree on the image of `A` are equal: their difference is an `A`-derivation, and the
 `A`-derivations of `B` are the linear maps out of `Ω_{B/A} = 0`. -/
-theorem FormallyUnramified.eq_of_leibniz [FormallyUnramified A B] (d₁ d₂ : B →+ N)
+theorem FormallyUnramified.eq_of_leibniz [_root_.Algebra.FormallyUnramified A B] (d₁ d₂ : B →+ N)
     (h₁ : ∀ x y, d₁ (x * y) = x • d₁ y + y • d₁ x)
     (h₂ : ∀ x y, d₂ (x * y) = x • d₂ y + y • d₂ x)
     (h : ∀ a : A, d₁ (algebraMap A B a) = d₂ (algebraMap A B a)) : d₁ = d₂ := by
@@ -91,7 +93,7 @@ theorem FormallyUnramified.eq_of_leibniz [FormallyUnramified A B] (d₁ d₂ : B
   exact sub_eq_zero.mp (DFunLike.congr_fun hD x)
 
 /-- Uniqueness from existence of a Leibniz extension along a formally unramified algebra. -/
-private theorem existsUnique_leibniz_of_exists [FormallyUnramified A B] {δ : A →+ N}
+private theorem existsUnique_leibniz_of_exists [_root_.Algebra.FormallyUnramified A B] {δ : A →+ N}
     (h : ∃ d : B →+ N, (∀ x y, d (x * y) = x • d y + y • d x) ∧
       ∀ a, d (algebraMap A B a) = δ a) :
     ∃! d : B →+ N, (∀ x y, d (x * y) = x • d y + y • d x) ∧
@@ -135,7 +137,7 @@ satisfying the Leibniz rule.
 Existence is the isomorphism `B ⊗_A Ω_A ≅ Ω_B` of
 `KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`; uniqueness is
 `Algebra.FormallyUnramified.eq_of_leibniz`. -/
-theorem FormallyEtale.existsUnique_leibniz [FormallyEtale A B] (δ : A →+ N)
+theorem FormallyEtale.existsUnique_leibniz [_root_.Algebra.FormallyEtale A B] (δ : A →+ N)
     (hδ : ∀ a b, δ (a * b) = algebraMap A B a • δ b + algebraMap A B b • δ a) :
     ∃! d : B →+ N, (∀ x y, d (x * y) = x • d y + y • d x) ∧
       ∀ a, d (algebraMap A B a) = δ a := by
@@ -154,6 +156,7 @@ end Etale
 
 
 namespace Extension.IsUniversalFirstOrderThickening
+open scoped _root_.Algebra.Extension
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -167,7 +170,7 @@ Existence is the bijectivity of `Ω_{A} ⊗_A B → Ω_{P.Ring} ⊗_{P.Ring} B`,
 `B`-module; uniqueness is the formal unramifiedness of `P.Ring` over `A`, through
 `Algebra.FormallyUnramified.eq_of_leibniz`. -/
 theorem existsUnique_leibniz_of_base (R : Type*) [CommRing R] [Algebra R A] [Algebra R B]
-    [IsScalarTower R A B] {P : Extension.{u} A B} (hP : P.IsUniversalFirstOrderThickening)
+    [IsScalarTower R A B] {P : _root_.Algebra.Extension.{u} A B} (hP : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening P))
     {N : Type*} [AddCommGroup N] [Module P.Ring N]
     (hN : ∀ x : P.Ring, algebraMap P.Ring B x = 0 → ∀ n : N, x • n = 0)
     (δ : A →+ N)
@@ -176,7 +179,7 @@ theorem existsUnique_leibniz_of_base (R : Type*) [CommRing R] [Algebra R A] [Alg
     ∃! d : P.Ring →+ N, (∀ x y, d (x * y) = x • d y + y • d x) ∧
       ∀ a, d (algebraMap A P.Ring a) = δ a := by
   obtain ⟨hfu, hbij⟩ := formallyUnramified_ring_and_bijective_map R hP
-  have : FormallyUnramified A P.Ring := hfu
+  have : _root_.Algebra.FormallyUnramified A P.Ring := hfu
   refine existsUnique_leibniz_of_exists ?_
   have hq : Function.Surjective (algebraMap P.Ring B) := P.algebraMap_surjective
   -- The `B`-module structure on `N`.
@@ -226,6 +229,7 @@ end Extension.IsUniversalFirstOrderThickening
 end Algebra
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A B : Type u} [CommRing A] [CommRing B]
 
@@ -234,15 +238,15 @@ thickening** when `B → B ⧸ I` is the universal first order thickening of the
 `B ⧸ I`, the `A`-algebra structures being those of `φ`. -/
 def IsUniversalFirstOrderThickening (φ : A →+* B) (I : Ideal B) : Prop :=
   letI := φ.toAlgebra
-  (Algebra.Extension.ofSurjective (Ideal.Quotient.mkₐ A I)
-    Ideal.Quotient.mk_surjective).IsUniversalFirstOrderThickening
+  (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening (Algebra.Extension.ofSurjective (Ideal.Quotient.mkₐ A I)
+    Ideal.Quotient.mk_surjective))
 
 namespace IsUniversalFirstOrderThickening
 
 variable {φ : A →+* B} {I : Ideal B}
 
 /-- **A derivation of the thickening is determined by its values on the base.** -/
-theorem leibniz_ext (h : φ.IsUniversalFirstOrderThickening I) {N : Type*} [AddCommGroup N]
+theorem leibniz_ext (h : (RingHom.IsUniversalFirstOrderThickening φ I)) {N : Type*} [AddCommGroup N]
     [Module B N] (d₁ d₂ : B →+ N)
     (h₁ : ∀ x y, d₁ (x * y) = x • d₁ y + y • d₁ x)
     (h₂ : ∀ x y, d₂ (x * y) = x • d₂ y + y • d₂ x)
@@ -255,7 +259,7 @@ theorem leibniz_ext (h : φ.IsUniversalFirstOrderThickening I) {N : Type*} [AddC
 
 /-- **A derivation of the base extends uniquely to the thickening**, with values in a module on
 which `I` acts by zero. -/
-theorem existsUnique_leibniz (h : φ.IsUniversalFirstOrderThickening I) {N : Type*}
+theorem existsUnique_leibniz (h : (RingHom.IsUniversalFirstOrderThickening φ I)) {N : Type*}
     [AddCommGroup N] [Module B N] (hN : ∀ x ∈ I, ∀ n : N, x • n = 0) (δ : A →+ N)
     (hδ : ∀ a b, δ (a * b) = φ a • δ b + φ b • δ a) :
     ∃! d : B →+ N, (∀ x y, d (x * y) = x • d y + y • d x) ∧ ∀ a, d (φ a) = δ a := by
@@ -274,8 +278,8 @@ theorem existsUnique_leibniz (h : φ.IsUniversalFirstOrderThickening I) {N : Typ
 `I`, rather than on the quotient map by `I`. -/
 theorem of_ofSurjective [Algebra A B] (hφ : algebraMap A B = φ) {C : Type u} [CommRing C]
     [Algebra A C] (q : B →ₐ[A] C) (hq : Function.Surjective q) (hker : RingHom.ker q = I)
-    (h : (Algebra.Extension.ofSurjective q hq).IsUniversalFirstOrderThickening) :
-    φ.IsUniversalFirstOrderThickening I := by
+    (h : (Stacks.Algebra.Extension.IsUniversalFirstOrderThickening (Algebra.Extension.ofSurjective q hq))) :
+    (RingHom.IsUniversalFirstOrderThickening φ I) := by
   subst hφ hker
   have halg : (algebraMap A B).toAlgebra = ‹Algebra A B› :=
     Algebra.algebra_ext _ _ fun _ => rfl
@@ -300,3 +304,4 @@ theorem of_ofSurjective [Algebra A B] (hφ : algebraMap A B = φ) {C : Type u} [
 end IsUniversalFirstOrderThickening
 
 end RingHom
+end Stacks

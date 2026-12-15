@@ -32,13 +32,15 @@ This proves the input `AlgebraicGeometry.Scheme.ZariskiRiemann.ExistsValuationCe
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 namespace ProperModel
 
@@ -48,39 +50,39 @@ variable {B : Type u} [CommRing B] [IsDomain B] (M : ProperModel B)
 `B ⟶ 𝒪_{Y,y} ⟶ 𝒪_{Y,j(η)} ⟶ K` is the inclusion `B ⊆ K`. -/
 theorem stalkSpecializes_comp_stalkBaseMap {y : ↥M.Y}
     (hsp : M.j (closedPoint (FractionRing B)) ⤳ y) :
-    (M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j).hom.comp
+    (M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j).hom.comp
         (M.stalkBaseMap y) = algebraMap B (FractionRing B) := by
-  have h2 : ∀ h : Spec (CommRingCat.of (FractionRing B)) ⟶ Spec (CommRingCat.of B),
-      h = Spec.map (CommRingCat.ofHom (algebraMap B (FractionRing B))) →
-      (Spec (CommRingCat.of B)).presheaf.germ ⊤ (h (closedPoint (FractionRing B))) trivial ≫
-        stalkClosedPointTo h =
-        (ΓSpecIso (CommRingCat.of B)).hom ≫ CommRingCat.ofHom (algebraMap B (FractionRing B)) := by
+  have h2 : ∀ h : AlgebraicGeometry.Spec (CommRingCat.of (FractionRing B)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of B),
+      h = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (FractionRing B))) →
+      (AlgebraicGeometry.Spec (CommRingCat.of B)).presheaf.germ ⊤ (h (closedPoint (FractionRing B))) trivial ≫
+        AlgebraicGeometry.Scheme.stalkClosedPointTo h =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).hom ≫ CommRingCat.ofHom (algebraMap B (FractionRing B)) := by
     rintro h rfl
-    exact germ_stalkClosedPointTo_Spec _
+    exact AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec _
   have h3 := h2 _ M.fac
-  rw [stalkClosedPointTo_comp] at h3
-  have h4 := Hom.germ_stalkMap M.f ⊤ (M.j (closedPoint (FractionRing B))) trivial
+  rw [AlgebraicGeometry.Scheme.stalkClosedPointTo_comp] at h3
+  have h4 := AlgebraicGeometry.Scheme.Hom.germ_stalkMap M.f ⊤ (M.j (closedPoint (FractionRing B))) trivial
   have h5 : M.Y.presheaf.Γgerm y ≫ M.Y.presheaf.stalkSpecializes hsp =
       M.Y.presheaf.Γgerm (M.j (closedPoint (FractionRing B))) :=
     M.Y.presheaf.germ_stalkSpecializes (U := ⊤) (y := y) trivial hsp
-  have key : (ΓSpecIso (CommRingCat.of B)).inv ≫ M.f.appTop ≫ M.Y.presheaf.Γgerm y ≫
-      M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j =
+  have key : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ M.f.appTop ≫ M.Y.presheaf.Γgerm y ≫
+      M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j =
       CommRingCat.ofHom (algebraMap B (FractionRing B)) := by
-    calc (ΓSpecIso (CommRingCat.of B)).inv ≫ M.f.appTop ≫ M.Y.presheaf.Γgerm y ≫
-          M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j
-        = (ΓSpecIso (CommRingCat.of B)).inv ≫ M.f.appTop ≫
+    calc (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ M.f.appTop ≫ M.Y.presheaf.Γgerm y ≫
+          M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j
+        = (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ M.f.appTop ≫
           M.Y.presheaf.Γgerm (M.j (closedPoint (FractionRing B))) ≫
-            Scheme.stalkClosedPointTo M.j := by
+            AlgebraicGeometry.Scheme.stalkClosedPointTo M.j := by
           rw [reassoc_of% h5]
-      _ = (ΓSpecIso (CommRingCat.of B)).inv ≫
-          ((Spec (CommRingCat.of B)).presheaf.germ ⊤ (M.f (M.j (closedPoint (FractionRing B))))
+      _ = (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫
+          ((AlgebraicGeometry.Spec (CommRingCat.of B)).presheaf.germ ⊤ (M.f (M.j (closedPoint (FractionRing B))))
             trivial ≫ M.f.stalkMap (M.j (closedPoint (FractionRing B)))) ≫
-            Scheme.stalkClosedPointTo M.j := by
+            AlgebraicGeometry.Scheme.stalkClosedPointTo M.j := by
           rw [h4]
           rfl
-      _ = (ΓSpecIso (CommRingCat.of B)).inv ≫ (ΓSpecIso (CommRingCat.of B)).hom ≫
+      _ = (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).hom ≫
           CommRingCat.ofHom (algebraMap B (FractionRing B)) :=
-          congrArg ((ΓSpecIso (CommRingCat.of B)).inv ≫ ·) ((Category.assoc _ _ _).trans h3)
+          congrArg ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ ·) ((Category.assoc _ _ _).trans h3)
       _ = _ := Iso.inv_hom_id_assoc _ _
   exact congrArg CommRingCat.Hom.hom key
 
@@ -91,7 +93,7 @@ end ProperModel
 image of `𝒪_{Y,y}` in `Frac B` (Stacks 00IA) is centered at `y` and dominates `B`. -/
 theorem existsValuationCenter : ExistsValuationCenter.{u} := by
   intro B _ _ _ M y hy hf
-  have : Subsingleton ↥(Spec (CommRingCat.of (FractionRing B))) :=
+  have : Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of (FractionRing B))) :=
     inferInstanceAs (Subsingleton (PrimeSpectrum (FractionRing B)))
   have hsp : M.j (closedPoint (FractionRing B)) ⤳ y := by
     have hr : Set.range M.j = {M.j (closedPoint (FractionRing B))} := by
@@ -104,7 +106,7 @@ theorem existsValuationCenter : ExistsValuationCenter.{u} := by
         exact ⟨_, rfl⟩
     rw [hr] at hy
     exact specializes_iff_mem_closure.2 hy
-  set σ := M.Y.presheaf.stalkSpecializes hsp ≫ Scheme.stalkClosedPointTo M.j
+  set σ := M.Y.presheaf.stalkSpecializes hsp ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo M.j
   obtain ⟨V, hle, hloc⟩ := (LocalSubring.range σ.hom).exists_le_valuationSubring
   have hR : ∀ a, σ.hom a ∈ V := fun a ↦ hle (show σ.hom a ∈ σ.hom.range from ⟨a, rfl⟩)
   have hV : ∀ b : B, algebraMap B (FractionRing B) b ∈ V := fun b ↦ by
@@ -133,10 +135,10 @@ theorem existsValuationCenter : ExistsValuationCenter.{u} := by
   have hc : M.centerPoint V hV = y := M.centerPoint_eq_of_stalk_mem V hV hsp hR hP
   have hl : IsLocalHom (valuationSubringBaseMap V hV) := by
     rw [isLocalHom_iff_comap_closedPoint]
-    have h := congrArg (fun g : Spec (CommRingCat.of V) ⟶ Spec (CommRingCat.of B) ↦
+    have h := congrArg (fun g : AlgebraicGeometry.Spec (CommRingCat.of V) ⟶ AlgebraicGeometry.Spec (CommRingCat.of B) ↦
       g (closedPoint V)) (M.center_comp_f V hV)
     dsimp only at h
-    change Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV)) (closedPoint V) = _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (valuationSubringBaseMap V hV)) (closedPoint V) = _
     rw [← h]
     change M.f (M.centerPoint V hV) = _
     rw [hc, hf]
@@ -161,3 +163,4 @@ theorem centeredGermDeath_of_valuationGermDeath_of_etaleInputs {n : ℕ}
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

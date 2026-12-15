@@ -50,8 +50,8 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **`Rt_*` of a finite morphism of finite presentation keeps constructible cohomology.** For
 `t : X ⟶ Y` finite and of finite presentation in `B` and `K` in `D⁺(X_étale, Λ)` with constructible
@@ -59,7 +59,7 @@ cohomology sheaves, every cohomology sheaf of `Rt_* K` is constructible: `R^p t_
 `p > 0` (Stacks 095U) and `t_*` keeps constructibility (Stacks 095R), and the 015J dévissage passes
 to complexes. -/
 @[sga "4½ Th_finitude 1.3" "(X), special case"]
-theorem isConstructibleEtaleModule_homology_derivedDirectImage_of_isFinite (B : BigEtaleSite.{u})
+theorem isConstructibleEtaleModule_homology_derivedDirectImage_of_isFinite (B : AlgebraicGeometry.BigEtaleSite.{u})
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] {X Y : B.Scheme} (t : X ⟶ Y)
     [IsFinite (B.inclusion.map t)] [LocallyOfFinitePresentation (B.inclusion.map t)]
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj))
@@ -70,10 +70,10 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_of_isFinite (B : 
   have hP : (IsBigSiteConstructibleEtaleModule B X Λ).IsClosedUnderIsomorphisms :=
     ⟨fun e h => IsBigSiteConstructibleEtaleModule.of_iso B Λ e h⟩
   have hQ := isWeakSerreClass_isBigSiteConstructibleEtaleModule B Y Λ
-  refine ((etaleModuleDirectImage.{u, 0} Λ
-    (B.inclusion.map t)).derivedCategoryBPlus_rightDerivedFunctorPlus_obj
+  refine ((CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, 0} Λ
+    (B.inclusion.map t))
     (IsBigSiteConstructibleEtaleModule B X Λ) (IsBigSiteConstructibleEtaleModule B Y Λ)
-    (fun M hM p => ?_) K hK).2 n
+    (fun M hM p => ?_) K hK)).2 n
   rcases p with _ | p
   · exact IsBigSiteConstructibleEtaleModule.of_iso B Λ
       ((etaleModuleDirectImage.{u, 0} Λ (B.inclusion.map t)).rightDerivedZeroIsoSelf.app M).symm
@@ -82,7 +82,7 @@ theorem isConstructibleEtaleModule_homology_derivedDirectImage_of_isFinite (B : 
       (isZero_rightDerived_etaleModuleDirectImage_of_isIntegralHom Λ (B.inclusion.map t) _
         (p + 1) (by omega))
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X.obj ⟶ Y.obj) [IsSeparated f]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X.obj ⟶ Y.obj) [IsSeparated f]
   [LocallyQuasiFinite f] [QuasiCompact f] [LocallyOfFinitePresentation f]
   [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
 
@@ -92,7 +92,7 @@ scheme has a compactification `j` whose proper part is finite (Stacks 0F2N), and
 `Rf_!` takes complexes with constructible torsion cohomology sheaves to complexes with
 constructible cohomology sheaves. -/
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_isFinite_factorization :
-    ∃ j : CompactificationOf (Over.mk f), IsFinite j.toBase ∧
+    ∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), IsFinite j.toBase ∧
       ∀ (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj)),
         (∀ q : ℤ, IsBigSiteConstructibleEtaleModule B X Λ
             ((DerivedCategory.Plus.homologyFunctor _ q).obj K) ∧
@@ -102,16 +102,16 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_isFinite_facto
             ((derivedLowerShriek.{u, 0} f j Λ).obj K)) := by
   obtain ⟨T, j', π, hj', hj'qc, hπ, hπfp, hfac⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_finitePresentation_factorization f
-  have hT : B.Contains T := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact π Y.property
+  have hT : B.Contains T := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact π Y.property
   let T' : B.Scheme := B.obj T hT
   have : IsProper π := inferInstance
-  let jc : CompactificationOf (Over.mk f) :=
+  let jc : AlgebraicGeometry.CompactificationOf (Over.mk f) :=
     ⟨StructuredArrow.mk (Y := Over.mk π) (Over.homMk (U := Over.mk f) j' hfac.symm),
       ⟨hj', inferInstanceAs (IsProper π)⟩⟩
   refine ⟨jc, hπ, fun K hK n => ?_⟩
   let Z := closedComplement j'
   have hZ : B.Contains Z :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (closedComplementι j') hT
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (closedComplementι j') hT
   let jB : X ⟶ T' := ObjectProperty.homMk j'
   let iB : B.obj Z hZ ⟶ T' := ObjectProperty.homMk (closedComplementι j')
   let πB : T' ⟶ Y := ObjectProperty.homMk π
@@ -141,7 +141,7 @@ constructible torsion cohomology sheaves, so does `Rf_! K = R f̄_*(j_! K)` have
 cohomology sheaves. The compactification is moved to the finite one of Zariski's main theorem by
 Stacks 0F7I, `Stacks.EtaleCohomology.derivedLowerShriekCompactificationIso`. -/
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_quasiFinite
-    (j : CompactificationOf (Over.mk f))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : ∀ q : ℤ, IsBigSiteConstructibleEtaleModule B X Λ
         ((DerivedCategory.Plus.homologyFunctor _ q).obj K) ∧

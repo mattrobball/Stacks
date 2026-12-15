@@ -52,6 +52,7 @@ particular for every colimit cocone of finitely generated modules in `ModuleCat 
 * [Stacks Project, Section 07E7](https://stacks.math.columbia.edu/tag/07E7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Topology
@@ -60,6 +61,7 @@ universe w w' u
 
 
 namespace Module.Dual
+open scoped _root_.Module _root_.Module.Dual
 
 section Semiring
 
@@ -179,6 +181,7 @@ end Field
 end Module.Dual
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R : Type u) [CommRing R]
 
@@ -198,14 +201,14 @@ variable {R} {J : Type w} [Category.{w'} J] {G : J ⥤ ModuleCat.{u} R}
 
 /-- The maps of a colimit cocone of modules jointly span its point. -/
 theorem iSup_range_ι_eq_top {d : Cocone G} (hd : IsColimit d) :
-    ⨆ j, LinearMap.range (Hom.hom (A := G.obj j) (B := d.pt) (d.ι.app j)) = ⊤ := by
-  set N := ⨆ j, LinearMap.range (Hom.hom (A := G.obj j) (B := d.pt) (d.ι.app j))
+    ⨆ j, LinearMap.range (_root_.ModuleCat.Hom.hom (A := G.obj j) (B := d.pt) (d.ι.app j)) = ⊤ := by
+  set N := ⨆ j, LinearMap.range (_root_.ModuleCat.Hom.hom (A := G.obj j) (B := d.pt) (d.ι.app j))
   have h : ModuleCat.ofHom N.mkQ = 0 := hd.hom_ext fun j => by
     refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-    simp only [hom_comp, hom_ofHom, LinearMap.coe_comp, Function.comp_apply, Limits.comp_zero,
-      hom_zero, LinearMap.zero_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+    simp only [_root_.ModuleCat.hom_comp, _root_.ModuleCat.hom_ofHom, LinearMap.coe_comp, Function.comp_apply, Limits.comp_zero,
+      _root_.ModuleCat.hom_zero, LinearMap.zero_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     exact Submodule.mem_iSup_of_mem j ⟨x, rfl⟩
-  rw [← Submodule.ker_mkQ N, ← ModuleCat.hom_ofHom N.mkQ, h, hom_zero, LinearMap.ker_zero]
+  rw [← Submodule.ker_mkQ N, ← ModuleCat.hom_ofHom N.mkQ, h, _root_.ModuleCat.hom_zero, LinearMap.ker_zero]
 
 /-- The component at `j` of a cone over the duals `Hom_R(G j, R)`, as a linear map into
 `Module.Dual R (G.obj j)`. -/
@@ -238,7 +241,7 @@ def descDual {d : Cocone G} (hd : IsColimit d) (s : Cone (G.op ⋙ dual R)) :
 theorem descDual_ι {d : Cocone G} (hd : IsColimit d) (s : Cone (G.op ⋙ dual R)) (j : J)
     (w : G.obj j) (x : s.pt) :
     descDual hd s ((d.ι.app j).hom w) x = coneDualHom s j x w :=
-  LinearMap.congr_fun (LinearMap.congr_fun (congrArg Hom.hom (hd.fac (coconeOfDualCone s) j)) w) x
+  LinearMap.congr_fun (LinearMap.congr_fun (congrArg _root_.ModuleCat.Hom.hom (hd.fac (coconeOfDualCone s) j)) w) x
 
 /-- **The dual of a colimit is the limit of the duals**: for a colimit cocone `V_j → V` of
 `R`-modules, the restrictions `Hom_R(V, R) → Hom_R(V_j, R)` form a limit cone. -/
@@ -250,14 +253,14 @@ def isLimitMapConeDual {d : Cocone G} (hd : IsColimit d) : IsLimit ((dual R).map
     have h : ModuleCat.ofHom (LinearMap.flip (M := s.pt) (N := d.pt) (P := R) m.hom) =
         hd.desc (coconeOfDualCone s) := hd.hom_ext fun j =>
       ModuleCat.hom_ext (LinearMap.ext fun w => LinearMap.ext fun y =>
-        (LinearMap.congr_fun (LinearMap.congr_fun (congrArg Hom.hom (hm (op j))) y) w).trans
+        (LinearMap.congr_fun (LinearMap.congr_fun (congrArg _root_.ModuleCat.Hom.hom (hm (op j))) y) w).trans
           (descDual_ι hd s j w y).symm)
     exact ModuleCat.hom_ext (LinearMap.ext fun x => LinearMap.ext fun v =>
-      LinearMap.congr_fun (LinearMap.congr_fun (congrArg Hom.hom h) v) x)
+      LinearMap.congr_fun (LinearMap.congr_fun (congrArg _root_.ModuleCat.Hom.hom h) v) x)
 
 /-- The maps of a colimit cocone jointly span its point, indexed by `Jᵒᵖ`. -/
 theorem iSup_range_ι_unop_eq_top {d : Cocone G} (hd : IsColimit d) :
-    ⨆ j : Jᵒᵖ, LinearMap.range (Hom.hom (A := G.obj j.unop) (B := d.pt) (d.ι.app j.unop)) = ⊤ :=
+    ⨆ j : Jᵒᵖ, LinearMap.range (_root_.ModuleCat.Hom.hom (A := G.obj j.unop) (B := d.pt) (d.ι.app j.unop)) = ⊤ :=
   eq_top_iff.2 ((iSup_range_ι_eq_top hd).ge.trans (iSup_le fun j => le_iSup_of_le (op j) le_rfl))
 
 /-- **`Hom_R(colim V_j, R) ≅ lim W_j` is a homeomorphism** ([Stacks, Section 0G59]). Let
@@ -278,7 +281,7 @@ theorem isHomeomorph_conePointsIsoOfNatIso_dual {d : Cocone G} (hd : IsColimit d
   let φ : ∀ j : Jᵒᵖ, Module.Dual R (G.obj j.unop) ≃ₗ[R] W.obj j := fun j =>
     (α.app j).toLinearEquiv
   have he : ∀ f j, (c.π.app j).hom (e f) = φ j (f ∘ₗ ι' j) := fun f j =>
-    LinearMap.congr_fun (congrArg Hom.hom
+    LinearMap.congr_fun (congrArg _root_.ModuleCat.Hom.hom
       (IsLimit.conePointsIsoOfNatIso_hom_comp (isLimitMapConeDual hd) hc α j)) f
   exact Module.Dual.isHomeomorph_of_iSup_range_eq_top ι' (iSup_range_ι_unop_eq_top hd)
     (fun j (x : c.pt) => (c.π.app j).hom x) (fun j => φ j) (fun j => (φ j).injective)
@@ -303,3 +306,4 @@ theorem isHomeomorph_conePointUniqueUpToIso_dual {d : Cocone G} (hd : IsColimit 
 end ModuleCat
 
 end
+end Stacks

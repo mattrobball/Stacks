@@ -93,13 +93,13 @@ variable (X : RingedSpace.{u, u})
 /-- On a ringed space the derived tensor product `Stacks.SheafOfModules.derivedTensor` takes a
 pair of perfect objects of `D(O_X)` to a perfect object. -/
 @[stacks 09J5 "at the derived tensor product of the internal Hom development"]
-theorem isPerfect_derivedTensor
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.isPerfect_derivedTensor
     (K L : DerivedCategory (StructureSheafModules X.sheaf))
-    (hK : IsPerfect (X := X) K)
-    (hL : IsPerfect (X := X) L) :
-    IsPerfect (X := X)
+    (hK : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X) K)
+    (hL : Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X) L) :
+    Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X)
       (((derivedTensor X.sheaf).obj K).obj L) :=
-  isPerfect_derivedTensorProduct X
+  Stacks.AlgebraicGeometry.RingedSpace.isPerfect_derivedTensorProduct X
     (Stacks.SheafOfModules.DerivedTensorProduct.toRingedSiteDatum (ringedSite X.sheaf)
       (canonicalDerivedTensorProduct (ringedSite X.sheaf))) K L hK hL
 

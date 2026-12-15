@@ -62,7 +62,7 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J Rin
 
 /-- **The preimage of a submodule sheaf under a morphism of sheaves of modules.** -/
 @[sga "6 0 2.11" "more general"]
-def comap {M N : _root_.SheafOfModules.{u} R} (φ : M ⟶ N) (G : N.Submodule) : M.Submodule where
+def _root_.Stacks.SheafOfModules.Submodule.comap {M N : _root_.SheafOfModules.{u} R} (φ : M ⟶ N) (G : N.Submodule) : M.Submodule where
   obj X := (G.obj X).comap (φ.val.app X).hom
   map {X Y} f x hx := by
     change φ.val.app Y (M.val.map f x) ∈ G.obj Y
@@ -75,8 +75,8 @@ def comap {M N : _root_.SheafOfModules.{u} R} (φ : M ⟶ N) (G : N.Submodule) :
     exact hg
 
 /-- A section lies in the preimage `comap φ G` iff its image under `φ` lies in `G`. -/
-theorem mem_comap {M N : _root_.SheafOfModules.{u} R} (φ : M ⟶ N) (G : N.Submodule) {X : Cᵒᵖ}
-    (s : M.val.obj X) : s ∈ (comap φ G).obj X ↔ φ.val.app X s ∈ G.obj X :=
+theorem _root_.Stacks.SheafOfModules.Submodule.mem_comap {M N : _root_.SheafOfModules.{u} R} (φ : M ⟶ N) (G : N.Submodule) {X : Cᵒᵖ}
+    (s : M.val.obj X) : s ∈ (Stacks.SheafOfModules.Submodule.comap φ G).obj X ↔ φ.val.app X s ∈ G.obj X :=
   Iff.rfl
 
 end SheafOfModules.Submodule
@@ -98,7 +98,7 @@ forms of the square of the inclusion `L^⋆ ⟶ 𝕃` over `S`. -/
 def Situation.formsRestrict (p : ℕ) :
     D.totalFormsPushforward p ⟶ D.gradedAmbient p :=
   (Scheme.Modules.pushforward D.totalSpaceToBase).map
-      ((Scheme.Hom.deRhamFormsPushforwardHom D.laurentToTotalSpace D.totalToBase D.laurentToBase
+      ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom D.laurentToTotalSpace D.totalToBase D.laurentToBase
         (𝟙 D.S) D.laurentToTotalSpace_comp_totalToBase).app (p : ℤ)) ≫
     (Scheme.Modules.pushforwardComp D.laurentToTotalSpace D.totalSpaceToBase).hom.app _ ≫
     (Scheme.Modules.pushforwardCongr D.laurentToTotalSpace_comp_totalSpaceToBase).hom.app _
@@ -119,7 +119,7 @@ theorem Situation.restrictForms_add (p : ℕ) (W : D.X.Opens)
 `L^⋆`. -/
 def Situation.restrictFormsS (p : ℕ) (W : D.X.Opens)
     (ω : Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ W)) :
-    Γ(Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (D.laurentSpectrumToBase ≫ D.f) (p : ℤ),
       D.laurentSpectrumToBase ⁻¹ᵁ W) :=
   D.secG p W (D.restrictForms p W ω)
 
@@ -174,19 +174,19 @@ theorem Situation.formsRestrict_smul_homogeneousProdLeft (p : ℕ) (W : D.X.Open
     (a : Fin (p + 1) → Γ(D.totalSpace, D.totalSpaceToBase ⁻¹ᵁ W)) :
     id (α := Γ(D.laurentForms (p : ℤ), D.laurentSpectrumToBase ⁻¹ᵁ W))
       ((D.formsRestrict p).app W (a 0 • id (α := Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ W))
-        ((Scheme.Hom.deRhamAlgebras D.totalToBase).exterior.toPresheafGradedAlgebra
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase).exterior.toPresheafGradedAlgebra
           |>.homogeneousProdLeft
           (op (D.totalSpaceToBase ⁻¹ᵁ W)) p fun i =>
-            SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ)))) =
+            AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ)))) =
       (D.jSharp W).hom (a 0) • id (α := Γ(D.laurentForms (p : ℤ), D.laurentSpectrumToBase ⁻¹ᵁ W))
-        ((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
           |>.homogeneousProdLeft
           (op (D.laurentSpectrumToBase ⁻¹ᵁ W)) p fun i =>
-            SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.laurentToBase) _
+            AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) _
               ((D.jSharp W).hom (a i.succ))) := by
   let g : op (D.laurentToTotalSpace ⁻¹ᵁ (D.totalSpaceToBase ⁻¹ᵁ W)) ⟶
       op (D.laurentSpectrumToBase ⁻¹ᵁ W) := (homOfLE (D.laurentToTotalSpace_preimage W).ge).op
-  let Φ := (Scheme.Hom.deRhamFormsPushforwardHom D.laurentToTotalSpace D.totalToBase
+  let Φ := (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom D.laurentToTotalSpace D.totalToBase
       D.laurentToBase (𝟙 D.S) D.laurentToTotalSpace_comp_totalToBase).app (p : ℤ)
   have e0 : ∀ ω, (D.formsRestrict p).app W ω =
       ((Scheme.Modules.pushforwardCongr D.laurentToTotalSpace_comp_totalSpaceToBase).hom.app
@@ -199,14 +199,14 @@ theorem Situation.formsRestrict_smul_homogeneousProdLeft (p : ℕ) (W : D.X.Open
       rw [e0, Scheme.Modules.pushforwardCongr_hom_app_app]
       exact congrArg (fun k => ((D.laurentForms (p : ℤ)).val.map k).hom
         (Φ.val.app (op (D.totalSpaceToBase ⁻¹ᵁ W)) ω)) (Subsingleton.elim _ _)
-  have hsmul := Scheme.Hom.deRhamFormsPushforwardHom_smul D.laurentToTotalSpace D.totalToBase
+  have hsmul := AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_smul D.laurentToTotalSpace D.totalToBase
       D.laurentToBase (𝟙 D.S) D.laurentToTotalSpace_comp_totalToBase (p : ℤ)
       (op (D.totalSpaceToBase ⁻¹ᵁ W)) (a 0)
-      ((Scheme.Hom.deRhamAlgebras D.totalToBase).exterior.toPresheafGradedAlgebra
+      ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase).exterior.toPresheafGradedAlgebra
         |>.homogeneousProdLeft
           (op (D.totalSpaceToBase ⁻¹ᵁ W)) p fun i =>
-            SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ))
-  have hprod := Scheme.Hom.deRhamFormsPushforwardHom_homogeneousProdLeft D.laurentToTotalSpace
+            AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ))
+  have hprod := AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_homogeneousProdLeft D.laurentToTotalSpace
       D.totalToBase D.laurentToBase (𝟙 D.S) D.laurentToTotalSpace_comp_totalToBase
       (op (D.totalSpaceToBase ⁻¹ᵁ W)) p fun i => a i.succ
   have hres : ∀ b : Γ(D.totalSpace, D.totalSpaceToBase ⁻¹ᵁ W),
@@ -219,12 +219,12 @@ theorem Situation.formsRestrict_smul_homogeneousProdLeft (p : ℕ) (W : D.X.Open
   refine (PresheafOfModules.map_smul (D.laurentForms (p : ℤ)).val g _ _).trans ?_
   refine congrArg₂ (· • ·) (hres (a 0)) ?_
   refine (congrArg _ hprod).trans ?_
-  refine ((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
+  refine ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
     |>.homogeneousProdLeft_naturality g p _).trans ?_
   exact congrArg (fun z =>
-    (Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
       |>.homogeneousProdLeft _ p z)
-    (funext fun i => (AlgebraicGeometry.SheafOfModules.exactOne_map _ g _).trans
+    (_root_.funext fun i => (AlgebraicGeometry.SheafOfModules.exactOne_map _ g _).trans
       (congrArg _ (hres (a i.succ))))
 
 /-! ### Explicit homogeneous forms of `L^⋆` -/
@@ -234,10 +234,10 @@ the sum of their degrees. -/
 theorem Situation.isHomogeneousLaurentForm_homogeneousProd (U : D.X.affineOpens) :
     ∀ (p : ℕ) (deg : Fin p → ℤ) (x : ∀ i, Γ(D.tensorPower (deg i), U.val)),
       D.IsHomogeneousLaurentForm U p (∑ i, deg i)
-        ((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
           |>.homogeneousProd
           (op (D.laurentSpectrumToBase ⁻¹ᵁ U.val)) p fun i =>
-            SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.laurentToBase) _
+            AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) _
               (D.laurentFunction (deg i) U (x i)))
   | 0, deg, x => by
       rw [Finset.univ_eq_empty, Finset.sum_empty]
@@ -256,10 +256,10 @@ theorem Situation.isHomogeneousLaurentForm_smul_homogeneousProdLeft (U : D.X.aff
       (id (α := Γ(D.laurentSpectrum, D.laurentSpectrumToBase ⁻¹ᵁ U.val))
         (D.laurentFunction (deg 0) U (x 0)) • id (α := Γ(D.laurentForms (p : ℤ),
         D.laurentSpectrumToBase ⁻¹ᵁ U.val))
-        ((Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase).exterior.toPresheafGradedAlgebra
           |>.homogeneousProdLeft
           (op (D.laurentSpectrumToBase ⁻¹ᵁ U.val)) p fun i =>
-            SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.laurentToBase) _
+            AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) _
               (D.laurentFunction (deg i.succ) U (x i.succ)))) := by
   rw [Stacks.GradedAlgebra.homogeneousProdLeft_eq_homogeneousProd, Fin.sum_univ_succ]
   exact D.isHomogeneousLaurentForm_gradedSmul p (deg 0) _ _ rfl U (x 0)
@@ -276,7 +276,7 @@ theorem Situation.formsRestrict_mem_of_isHomogeneousTotalForm (U : D.X.affineOpe
     (D.formsRestrict p).app U.val ω ∈ (D.gradedLaurentForms p (n : ℤ)).obj (op U.val) := by
   obtain ⟨deg, a, ha, hn, rfl⟩ := hω
   choose x hx using ha
-  obtain rfl : a = fun i => D.totalFunction (deg i) U.val (x i) := funext fun i => (hx i).symm
+  obtain rfl : a = fun i => D.totalFunction (deg i) U.val (x i) := _root_.funext fun i => (hx i).symm
   have h := D.formsRestrict_smul_homogeneousProdLeft p U.val fun i =>
     D.totalFunction (deg i) U.val (x i)
   simp only [D.jSharp_totalFunction] at h
@@ -291,7 +291,7 @@ theorem Situation.formsRestrict_mem_of_isHomogeneousTotalForm (U : D.X.affineOpe
     (D.mem_gradedLaurentForms U hhom)
 
 /-- **Membership in a submodule sheaf of a module on a scheme may be tested on affine opens.** -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.mem_of_forall_affineOpen {Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_of_forall_affineOpen {Y : Scheme.{u}}
     {M : Y.Modules} (N : M.Submodule) {W : Y.Opens} (s : Γ(M, W))
     (h : ∀ (U : Y.Opens) (hUW : U ≤ W), IsAffineOpen U →
       M.val.map (homOfLE hUW).op s ∈ N.obj (op U)) :
@@ -306,7 +306,7 @@ theorem Situation.gradedTotalForms_le_comap (p n : ℕ) :
       SheafOfModules.Submodule.comap (D.formsRestrict p) (D.gradedLaurentForms p (n : ℤ)) := by
   refine (D.gradedTotalForms_le_iff _).2 fun W ω hω => ?_
   refine (SheafOfModules.Submodule.mem_comap _ _ _).2 ?_
-  refine Scheme.Modules.mem_of_forall_affineOpen _ _ fun U hUW hU => ?_
+  refine AlgebraicGeometry.Scheme.Modules.mem_of_forall_affineOpen _ _ fun U hUW hU => ?_
   have h := PresheafOfModules.naturality_apply (D.formsRestrict p).val (homOfLE hUW).op ω
   refine (congrArg (· ∈ (D.gradedLaurentForms p (n : ℤ)).obj (op U)) h).mp ?_
   exact D.formsRestrict_mem_of_isHomogeneousTotalForm ⟨U, hU⟩
@@ -444,7 +444,7 @@ theorem jSharp_equiv (q : c.A[X]) :
 
 /-- The forms of `L^⋆` over the chart as Kähler forms, at the open `U` of the chart of `𝕃`. -/
 abbrev formsLs (p : ℕ) :
-    ModuleCat.of c.baseChart.B Γ(Scheme.Hom.relativeDifferentialForms
+    ModuleCat.of c.baseChart.B Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
         (D.laurentSpectrumToBase ≫ D.f) (p : ℤ), D.laurentSpectrumToBase ⁻¹ᵁ c.U.val) ≅
       ModuleCat.of c.baseChart.B (⋀[c.baseChart.B]^p c.baseChart.ΩB) :=
   Stacks.AlgebraicGeometry.AffineOpenDeRham.formsSectionsIso (D.laurentSpectrumToBase ≫ D.f)
@@ -468,10 +468,10 @@ theorem formsLs_restrictForms_gen (p : ℕ) (a : Fin (p + 1) → c.B) :
   have h1' : (c.formsL p).inv (a 0 • exteriorPower.ιMulti c.B p fun i =>
       CommRingCat.KaehlerDifferential.d (a i.succ)) =
       a 0 • id (α := Γ(D.totalForms p, D.totalSpaceToBase ⁻¹ᵁ c.U.val))
-        ((Scheme.Hom.deRhamAlgebras D.totalToBase).exterior.toPresheafGradedAlgebra
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase).exterior.toPresheafGradedAlgebra
           |>.homogeneousProdLeft
           (op (D.totalSpaceToBase ⁻¹ᵁ c.U.val)) p fun i =>
-            SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ)) := by
+            AlgebraicGeometry.SheafOfModules.exactOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.totalToBase) _ (a i.succ)) := by
     rw [← h1]
     exact Iso.hom_inv_id_apply _ _
   rw [h1', Situation.restrictFormsS, Situation.restrictForms]
@@ -579,19 +579,19 @@ end Situation.TotalChart
 theorem Situation.eq_zero_of_formsRestrict_eq_zero {p n : ℕ} (hn : 0 < n) {W : D.X.Opens}
     {x : (D.totalFormsPushforward p).val.obj (op W)} (hx : x ∈ (D.gradedTotalForms p n).obj (op W))
     (h : (D.formsRestrict p).val.app (op W) x = 0) : x = 0 := by
-  have hmem : x ∈ (_root_.SheafOfModules.Submodule.ker (𝟙 (D.totalFormsPushforward p))).obj
+  have hmem : x ∈ (SheafOfModules.Submodule.ker (𝟙 (D.totalFormsPushforward p))).obj
       (op W) := by
-    refine (_root_.SheafOfModules.Submodule.ker _).isSheaf x fun y hy => ?_
+    refine (SheafOfModules.Submodule.ker _).isSheaf x fun y hy => ?_
     obtain ⟨U, V, hUW, hyU, hU, hV, e, ⟨t⟩, hspan⟩ := D.exists_chart_mem_homogeneousSpan hx hy
     let c : D.TotalChart := ⟨⟨⟨U, hU⟩, ⟨V, hV⟩, e⟩, t⟩
     refine ⟨U, homOfLE hUW, ?_, hyU⟩
-    refine (_root_.SheafOfModules.Submodule.mem_ker _ _ _).2 ?_
+    refine (SheafOfModules.Submodule.mem_ker _ _ _).2 ?_
     have hφ := PresheafOfModules.naturality_apply (D.formsRestrict p).val (homOfLE hUW).op x
     have h0 : (D.formsRestrict p).val.app (op c.U.val)
         ((D.totalFormsPushforward p).val.map (homOfLE hUW).op x) = 0 :=
       hφ.trans ((congrArg _ h).trans (map_zero _))
     exact c.eq_zero_of_formsRestrict_eq_zero hn hspan h0
-  exact (_root_.SheafOfModules.Submodule.mem_ker _ _ _).1 hmem
+  exact (SheafOfModules.Submodule.mem_ker _ _ _).1 hmem
 
 /-- **The restriction of forms on the weight-`n` part**,
 `Ω^p_{𝕃/S, n} ⟶ (L^⋆ → X)_* Ω^p_{L^⋆/S}`. -/

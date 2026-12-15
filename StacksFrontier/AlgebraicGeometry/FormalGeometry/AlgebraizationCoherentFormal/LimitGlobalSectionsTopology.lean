@@ -251,17 +251,17 @@ theorem limitGlobalSections_topology_eq_adicModuleTopology
     have : IsLocallyNoetherian S.U.toScheme := isLocallyNoetherian_of_isOpenImmersion S.U.ι
     have : CompactSpace S.U :=
       isCompact_iff_compactSpace.mp (TopologicalSpace.NoetherianSpace.isCompact (S.U : Set S.X))
-    exact (isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
+    exact (AlgebraicGeometry.isNoetherian_iff S.U.toScheme).2 ⟨inferInstance, inferInstance⟩
   let T := adicInverseSystemOnOpen S F
   have : AlgebraicGeometry.IsNoetherian T.X := ‹AlgebraicGeometry.IsNoetherian S.U.toScheme›
   have h0 := AdicInverseSystem.limitIntCohomologyTopology_eq_adicModuleTopology S.A S.I T
     S.U.ι (Stacks.PuncturedSpectrumPicard.baseIdealSheaf_eq_comap S.A S.I S.U.ι).symm
     (fun n => F.property.1 n) hcd 0
-  let D : ℕᵒᵖ ⥤ ModuleCat.{u} Γ(S.U.toScheme, ⊤) := F.obj ⋙ moduleGlobalSections S.U.toScheme
+  let D : ℕᵒᵖ ⥤ ModuleCat.{u} Γ(S.U.toScheme, ⊤) := F.obj ⋙ AlgebraicGeometry.moduleGlobalSections S.U.toScheme
   let E : AdicInverseSystem.cohomologySystem T
       (AdicInverseSystem.moduleCohomologyFunctorInt S.U.toScheme 0) ≅ D :=
     Functor.isoWhiskerLeft F.obj
-      (Stacks.RightDerivedPlus.rightDerivedPlusZeroIso (moduleGlobalSections S.U.toScheme))
+      (Stacks.RightDerivedPlus.rightDerivedPlusZeroIso (AlgebraicGeometry.moduleGlobalSections S.U.toScheme))
   let eL : AdicInverseSystem.cohomologyLimit T
       (AdicInverseSystem.moduleCohomologyFunctorInt S.U.toScheme 0) ≅ limit D :=
     lim.mapIso E

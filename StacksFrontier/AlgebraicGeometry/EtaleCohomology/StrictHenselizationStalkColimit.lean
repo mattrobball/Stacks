@@ -27,23 +27,25 @@ exhibit their target as that colimit, which is degree zero of [Stacks, Tag 03Q6]
   colimit property of that cocone.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
+open _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The directed system of affine étale neighbourhoods of `s` over `U`, as étale neighbourhoods
 of `s` in the small étale site of `S`. -/
 abbrev etaleNeighborhoodDirectedNeighborhoods :
     (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ ⥤
-      (Scheme.pointSmallEtale s.hom).fiber.Elements :=
+      (pointSmallEtale s.hom).fiber.Elements :=
   etaleNeighborhoodDirectedFunctor B S hS s U hU ⋙ etaleNeighborhoodOpenInclusion B S hS s U ⋙
     etaleNeighborhoodForgetCutoff B S hS s
 
@@ -66,9 +68,9 @@ abbrev strictHenselizationSectionsMap :
 directed system of neighbourhoods. -/
 abbrev strictHenselizationSectionsCocone (F : Sheaf (smallEtaleTopology X) Ab.{u + 1}) :
     Cocone ((etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).op ⋙
-      (Functor.Elements.π (Scheme.pointSmallEtale s.hom).fiber).op ⋙
+      (Functor.Elements.π (pointSmallEtale s.hom).fiber).op ⋙
         ((smallEtalePushforwardAb f).obj F).obj) :=
-  (((Scheme.pointSmallEtale s.hom).presheafFiberCocone
+  (((pointSmallEtale s.hom).presheafFiberCocone
       ((smallEtalePushforwardAb f).obj F).obj).whisker
     (etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).op).extend
       ((strictHenselizationSectionsMap B S hS s f).app F)
@@ -91,9 +93,9 @@ theorem isIso_pushforwardStalkToSectionsAb_of_isColimit
   have : ∀ F, IsIso ((strictHenselizationSectionsMap B S hS s f).app F) := fun F => by
     have hc := (Functor.Final.isColimitWhiskerEquiv
       (etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).op _).symm
-        ((Scheme.pointSmallEtale s.hom).isColimitPresheafFiberCocone
+        ((pointSmallEtale s.hom).isColimitPresheafFiberCocone
           ((smallEtalePushforwardAb f).obj F).obj)
-    let e := Cocone.extendHom ((((Scheme.pointSmallEtale s.hom).presheafFiberCocone
+    let e := Cocone.extendHom ((((pointSmallEtale s.hom).presheafFiberCocone
       ((smallEtalePushforwardAb f).obj F).obj).whisker
         (etaleNeighborhoodDirectedNeighborhoods B S hS s U hU).op))
           ((strictHenselizationSectionsMap B S hS s f).app F)
@@ -104,3 +106,4 @@ theorem isIso_pushforwardStalkToSectionsAb_of_isColimit
 end AlgebraicGeometry
 
 end
+end Stacks

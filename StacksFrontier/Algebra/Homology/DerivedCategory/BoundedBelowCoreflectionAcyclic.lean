@@ -68,7 +68,8 @@ induces from those of the left adjoint, `CategoryTheory.Adjunction.rightAdjointC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits DerivedCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 universe v u
 
@@ -88,25 +89,25 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory A] [Enoug
 `D⁺(ℬ) ⥤ D⁺(𝒜)` is left adjoint to the total right derived functor of the coreflection
 `R : 𝒜 ⥤ ℬ`. -/
 def coreflectionDerivedAdjunction :
-    P.ι.mapDerivedCategoryPlus ⊣ R.rightDerivedFunctorPlus :=
+    (CategoryTheory.Functor.mapDerivedCategoryPlus P.ι) ⊣ R.rightDerivedFunctorPlus :=
   haveI : EnoughInjectives P.FullSubcategory := EnoughInjectives.of_adjunction adj
   haveI : P.ι.PreservesHomology := Functor.preservesHomologyOfExact _
-  adj.rightDerivedFunctorPlus.ofNatIsoLeft P.ι.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+  (CategoryTheory.Adjunction.rightDerivedFunctorPlus adj).ofNatIsoLeft (CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus P.ι)
 
 /-- **The unit of the derived adjunction at an `R`-acyclic object** of `ℬ` placed in degree zero
 is invertible. -/
 theorem isIso_coreflectionDerivedAdjunction_unit_app_single (X : P.FullSubcategory)
-    (hX : R.rightAcyclic (P.ι.obj X)) :
+    (hX : (CategoryTheory.Functor.rightAcyclic R (P.ι.obj X))) :
     IsIso ((coreflectionDerivedAdjunction P adj).unit.app
       ((Plus.singleFunctor P.FullSubcategory 0).obj X)) := by
   have : EnoughInjectives P.FullSubcategory := EnoughInjectives.of_adjunction adj
   have : P.ι.PreservesHomology := Functor.preservesHomologyOfExact _
   rw [NatTrans.isIso_app_iff_of_iso _
-    ((Functor.singleFunctorPlusIsoCompQh (A := P.FullSubcategory) 0).app X)]
+    ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := P.FullSubcategory) 0).app X)]
   simp only [coreflectionDerivedAdjunction, Adjunction.ofNatIsoLeft_unit, NatTrans.comp_app,
     Functor.whiskerRight_app]
   rw [isIso_comp_right_iff]
-  have := P.ι.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+  have := (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology P.ι)
   have hαR : (P.ι.rightDerivedFunctorPlus ⋙ R.rightDerivedFunctorPlus).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (asIso P.ι.rightDerivedFunctorPlusUnith).inv R.rightDerivedFunctorPlus)
@@ -115,11 +116,11 @@ theorem isIso_coreflectionDerivedAdjunction_unit_app_single (X : P.FullSubcatego
       ((Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (asIso P.ι.rightDerivedFunctorPlusUnith).symm _)
   let K := (HomotopyCategory.Plus.singleFunctor P.FullSubcategory 0).obj X
-  have h₁ : IsIso (adj.mapHomotopyCategoryPlus.unit.app K) :=
-    adj.isIso_mapHomotopyCategoryPlus_unit_app K
+  have h₁ : IsIso ((CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj).unit.app K) :=
+    (CategoryTheory.Adjunction.isIso_mapHomotopyCategoryPlus_unit_app adj K)
   have h₂ : IsIso (R.rightDerivedFunctorPlusUnith.app (P.ι.mapHomotopyCategoryPlus.obj K)) := by
     refine (NatTrans.isIso_app_iff_of_iso R.rightDerivedFunctorPlusUnith
-      (P.ι.mapHomotopyCategoryPlusObjSingleIso 0 X)).2 ?_
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusObjSingleIso P.ι 0 X))).2 ?_
     -- `rightDerivedFunctorPlusUnith` is not exposed: compare it with `totalRightDerivedUnit`.
     have := (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc R.rightDerivedFunctorPlus
       R.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso A) _
@@ -131,11 +132,11 @@ theorem isIso_coreflectionDerivedAdjunction_unit_app_single (X : P.FullSubcatego
     rw [← Functor.rightDerived_fac_app R.rightDerivedFunctorPlus R.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso A) _ _] at hX'
     exact (isIso_comp_right_iff _ _).1 hX'
-  have h₃ : IsIso ((Adjunction.derivedη adj.mapHomotopyCategoryPlus
+  have h₃ : IsIso ((Adjunction.derivedη (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj)
       (HomotopyCategory.Plus.quasiIso _) (asIso P.ι.rightDerivedFunctorPlusUnith).inv
       R.rightDerivedFunctorPlusUnith).app (Plus.Qh.obj K) ≫
       R.rightDerivedFunctorPlus.map ((asIso P.ι.rightDerivedFunctorPlusUnith).inv.app K)) := by
-    rw [Adjunction.derivedη_fac_app (adj := adj.mapHomotopyCategoryPlus)
+    rw [Adjunction.derivedη_fac_app (adj := (CategoryTheory.Adjunction.mapHomotopyCategoryPlus adj))
       (W₁ := HomotopyCategory.Plus.quasiIso _) (α := (asIso P.ι.rightDerivedFunctorPlusUnith).inv)
       (β := R.rightDerivedFunctorPlusUnith) K]
     exact IsIso.comp_isIso' (Functor.map_isIso _ _) h₂
@@ -144,23 +145,23 @@ theorem isIso_coreflectionDerivedAdjunction_unit_app_single (X : P.FullSubcatego
 /-- **The counit of the derived adjunction at an `R`-acyclic object** of `ℬ` placed in degree zero
 in `D⁺(𝒜)` is invertible: by a triangle identity it is inverse to the image of the unit. -/
 theorem isIso_coreflectionDerivedAdjunction_counit_app_single (X : P.FullSubcategory)
-    (hX : R.rightAcyclic (P.ι.obj X)) :
+    (hX : (CategoryTheory.Functor.rightAcyclic R (P.ι.obj X))) :
     IsIso ((coreflectionDerivedAdjunction P adj).counit.app
       ((Plus.singleFunctor A 0).obj (P.ι.obj X))) := by
   have := isIso_coreflectionDerivedAdjunction_unit_app_single P adj X hX
-  have h' : IsIso (P.ι.mapDerivedCategoryPlus.map ((coreflectionDerivedAdjunction P adj).unit.app
+  have h' : IsIso ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι).map ((coreflectionDerivedAdjunction P adj).unit.app
       ((Plus.singleFunctor P.FullSubcategory 0).obj X)) ≫
-      (coreflectionDerivedAdjunction P adj).counit.app (P.ι.mapDerivedCategoryPlus.obj
+      (coreflectionDerivedAdjunction P adj).counit.app ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι).obj
         ((Plus.singleFunctor P.FullSubcategory 0).obj X))) := by
     rw [(coreflectionDerivedAdjunction P adj).left_triangle_components
       ((Plus.singleFunctor P.FullSubcategory 0).obj X)]
     exact Iso.isIso_hom (Iso.refl _)
   exact (NatTrans.isIso_app_iff_of_iso _
     ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle P.ι 0).app X)).1
-    (IsIso.of_isIso_comp_left (P.ι.mapDerivedCategoryPlus.map
+    (IsIso.of_isIso_comp_left ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι).map
       ((coreflectionDerivedAdjunction P adj).unit.app
         ((Plus.singleFunctor P.FullSubcategory 0).obj X)))
-      ((coreflectionDerivedAdjunction P adj).counit.app (P.ι.mapDerivedCategoryPlus.obj
+      ((coreflectionDerivedAdjunction P adj).counit.app ((CategoryTheory.Functor.mapDerivedCategoryPlus P.ι).obj
         ((Plus.singleFunctor P.FullSubcategory 0).obj X))))
 
 variable [P.IsClosedUnderIsomorphisms]
@@ -175,15 +176,16 @@ is the total right derived functor of `R`.
 
 This is the argument of [Stacks, Tag 06ZV]. -/
 theorem isEquivalence_boundedBelowComparison_of_rightAcyclic
-    (hR : ∀ X : P.FullSubcategory, R.rightAcyclic (P.ι.obj X)) :
+    (hR : ∀ X : P.FullSubcategory, (CategoryTheory.Functor.rightAcyclic R (P.ι.obj X))) :
     (boundedBelowComparison P).IsEquivalence := by
   let adj' := coreflectionDerivedAdjunction P adj
   let : R.rightDerivedFunctorPlus.CommShift ℤ := adj'.rightAdjointCommShift ℤ
   have : adj'.CommShift ℤ := adj'.commShift_of_leftAdjoint ℤ
   have : R.rightDerivedFunctorPlus.IsTriangulated := adj'.isTriangulated_rightAdjoint
   exact isEquivalence_boundedBelowComparison P R.rightDerivedFunctorPlus adj'
-    (fun K m _ ↦ R.isGE_rightDerivedFunctorPlus_obj K m)
+    (fun K m _ ↦ (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj R K m))
     (fun X ↦ isIso_coreflectionDerivedAdjunction_unit_app_single P adj X (hR X))
     (fun M hM ↦ isIso_coreflectionDerivedAdjunction_counit_app_single P adj ⟨M, hM⟩ (hR _))
 
 end DerivedCategoryB
+end Stacks

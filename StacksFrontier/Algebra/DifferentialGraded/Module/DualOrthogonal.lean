@@ -59,9 +59,10 @@ the modules all live in a single universe `u`, following the Stacks Tag 09JJ for
   [Tag 09KS](https://stacks.math.columbia.edu/tag/09KS).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MulOpposite DifferentialGraded
+open _root_.CategoryTheory MulOpposite DifferentialGraded
 
 universe u
 
@@ -428,3 +429,4 @@ end Dual
 end DifferentialGradedModule
 
 end
+end Stacks

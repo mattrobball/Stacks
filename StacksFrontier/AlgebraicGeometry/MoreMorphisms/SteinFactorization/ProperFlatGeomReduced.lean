@@ -89,7 +89,7 @@ public theorem etale_fromNormalization_of_exists_etale_app
   choose U hmem hetale using h
   have hcov : ⨆ s : S, (U s).val = ⊤ :=
     top_unique fun s _ ↦ Opens.mem_iSup.mpr ⟨s, hmem s⟩
-  rw [← normalizationIsoPushforwardSpectrum_hom_comp_toBase f]
+  rw [← AlgebraicGeometry.normalizationIsoPushforwardSpectrum_hom_comp_toBase f]
   have := etale_toBase_pushforwardSpectrum_of_cover f U hcov hetale
   infer_instance
 
@@ -111,13 +111,13 @@ end Cover
 
 section ProperFlat
 
-variable [IsProper f] [Flat f] [GeometricallyReduced f]
+variable [IsProper f] [Flat f] [AlgebraicGeometry.GeometricallyReduced f]
 
 open StacksDraft.Perfect.GeomReducedFibre in
 /-- For a proper, flat morphism of finite presentation with geometrically reduced fibres, every
 point of `S` has an affine open neighbourhood `U` over which the structure map
 `Γ(S, U) ⟶ Γ(X, f⁻¹U)` of `f_* 𝒪_X` is étale. -/
-public theorem exists_affineOpen_etale_app_of_properFlat (hfp : FinitePresentation f) (s : S) :
+public theorem exists_affineOpen_etale_app_of_properFlat (hfp : AlgebraicGeometry.FinitePresentation f) (s : S) :
     ∃ U : S.affineOpens, s ∈ U.val ∧
       ((pushforwardSituation f).algebra.hom.hom.app (op U.val)).hom.Etale := by
   obtain ⟨W, hsW, -, hfe, -⟩ :=
@@ -131,7 +131,7 @@ public theorem exists_affineOpen_etale_app_of_properFlat (hfp : FinitePresentati
 of finite presentation and has geometrically reduced fibres, and let `X ⟶ S' ⟶ S` be its Stein
 factorization. Then the second factor `S' ⟶ S` is étale. -/
 @[stacks 0BUN "étaleness of the second factor", sga "1 X 1.2" "Y′ → Y is étale"]
-public theorem etale_fromNormalization_of_properFlat (hfp : FinitePresentation f) :
+public theorem etale_fromNormalization_of_properFlat (hfp : AlgebraicGeometry.FinitePresentation f) :
     Etale f.fromNormalization :=
   etale_fromNormalization_of_exists_etale_app f
     (exists_affineOpen_etale_app_of_properFlat f hfp)
@@ -140,14 +140,14 @@ public theorem etale_fromNormalization_of_properFlat (hfp : FinitePresentation f
 of finite presentation and has geometrically reduced fibres, and let `X ⟶ S' ⟶ S` be its Stein
 factorization. Then the second factor `S' ⟶ S` is finite. -/
 @[stacks 0BUN "finiteness of the second factor", ega "III 7.8.10" "partial"]
-public theorem isFinite_fromNormalization_of_properFlat (hfp : FinitePresentation f) :
+public theorem isFinite_fromNormalization_of_properFlat (hfp : AlgebraicGeometry.FinitePresentation f) :
     IsFinite f.fromNormalization :=
   isFinite_fromNormalization_of_exists_etale_app f
     (exists_affineOpen_etale_app_of_properFlat f hfp)
 
 /-- **Stacks Project, Tag 0BUN.** The second factor of the Stein factorization of a proper, flat
 morphism of finite presentation with geometrically reduced fibres is finite étale. -/
-public theorem isFinite_and_etale_fromNormalization_of_properFlat (hfp : FinitePresentation f) :
+public theorem isFinite_and_etale_fromNormalization_of_properFlat (hfp : AlgebraicGeometry.FinitePresentation f) :
     IsFinite f.fromNormalization ∧ Etale f.fromNormalization :=
   ⟨isFinite_fromNormalization_of_properFlat f hfp, etale_fromNormalization_of_properFlat f hfp⟩
 

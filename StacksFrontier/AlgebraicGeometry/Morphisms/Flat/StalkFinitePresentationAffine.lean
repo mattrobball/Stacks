@@ -89,7 +89,7 @@ Both stalks are localizations — `AlgebraicGeometry.StructureSheaf.IsLocalizati
 ring and `AlgebraicGeometry.tilde.isLocalizedModule_toStalk` for the module — so this is
 `Module.FinitePresentation.of_isLocalizedModule_of_isLocalization`. It is the converse of the
 computation performed inside `Stacks.StalkFiniteType.finitePresentation_stalk`. -/
-public theorem finitePresentation_localizedModule_of_finitePresentation_stalk_tilde
+public theorem _root_.Stacks.AlgebraicGeometry.finitePresentation_localizedModule_of_finitePresentation_stalk_tilde
     {R : CommRingCat.{u}} (N : ModuleCat.{u} R) (x : PrimeSpectrum (R : Type u))
     (h : letI : Module (ToType ((Spec R).presheaf.stalk x))
           (ToType ((tilde N).presheaf.stalk x)) :=
@@ -114,7 +114,7 @@ public theorem finitePresentation_localizedModule_of_finitePresentation_stalk_ti
   have : IsScalarTower (R : Type u) (ToType ((Spec R).presheaf.stalk x))
       (ToType ((tilde N).presheaf.stalk x)) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  exact Module.FinitePresentation.of_isLocalizedModule_of_isLocalization
+  exact Stacks.Module.FinitePresentation.of_isLocalizedModule_of_isLocalization
     (A₁ := ToType ((Spec R).presheaf.stalk x)) x.asIdeal.primeCompl (tilde.toStalk N x).hom
     (LocalizedModule.mkLinearMap x.asIdeal.primeCompl (N : Type u))
 
@@ -147,10 +147,10 @@ public theorem finitePresentation_localizedModule_atPrime_of_flat
     refine (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mpr ?_
     rw [hφ]
     exact RingHom.finitePresentation_algebraMap.mpr ‹_›
-  have : (tilde Mc).IsFiniteType := (tilde_isFiniteType_iff Mc).2 inferInstance
-  exact finitePresentation_localizedModule_of_finitePresentation_stalk_tilde Mc q
+  have : (tilde Mc).IsFiniteType := (AlgebraicGeometry.tilde_isFiniteType_iff Mc).2 inferInstance
+  exact AlgebraicGeometry.finitePresentation_localizedModule_of_finitePresentation_stalk_tilde Mc q
     (finitePresentation_stalk_of_isFlatOverAt (Spec.map φ) (tilde Mc) q
-      ((isFlatOverAt_spec_tilde_iff_flat_localizedModule φ Mc hφ q).mpr hq))
+      ((AlgebraicGeometry.isFlatOverAt_spec_tilde_iff_flat_localizedModule φ Mc hφ q).mpr hq))
 
 /-- **The algebra form of Stacks Project, Tag 05I7 at an arbitrary model of the localization.**
 With `R`, `S` and `M` in one universe, let `A` be any localization of `S` at `q` and let

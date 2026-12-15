@@ -263,7 +263,7 @@ private theorem exists_pow_le_annihilator_of_finite_associatedPrimes_localizatio
       (isIPowerTorsion_localized p.val.primeCompl I hT)
   obtain ⟨e, he⟩ := Finite.exists_le ep
   have hkill (a : A) (ha : a ∈ I ^ e) (x : M) : a • x = 0 := by
-    apply _root_.zero_at_ass_zero A M
+    apply zero_at_ass_zero A M
     ext p
     let : p.val.IsPrime := p.property.isPrime
     change LocalizedModule.mkLinearMap p.val.primeCompl M (a • x) =

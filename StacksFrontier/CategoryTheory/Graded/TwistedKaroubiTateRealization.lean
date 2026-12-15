@@ -55,7 +55,8 @@ type; heterogeneous equalities only appear when comparing such targets (`tateMul
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Limits GradedObject GradedObject.Monoidal
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Category Limits GradedObject GradedObject.Monoidal
 open scoped TensorProduct
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
@@ -77,7 +78,7 @@ tensorator of `G` followed by `G` of `T(n) ⊗ T(m) ≅ T(p)`. -/
 noncomputable def tateMul (n m p : ℤ) (hp : n + m = p) (i j k : ℤ) (hk : i + j = k) :
     G.obj (tateTriple R C n) i →ₗ[F] G.obj (tateTriple R C m) j →ₗ[F]
       G.obj (tateTriple R C p) k :=
-  (G.gradedMul (tateTriple R C n) (tateTriple R C m) i j k hk).compr₂
+  ((Functor.gradedMul G (tateTriple R C n) (tateTriple R C m) i j k hk)).compr₂
     (G.map (unitTwistTensorIsoOfEq n m p hp).hom k).hom
 
 /-- `tateMul` sends `x ⊗ y` through the tensorator of `G` and then through `G` of
@@ -86,7 +87,7 @@ lemma tateMul_apply (n m p : ℤ) (hp : n + m = p) (i j k : ℤ) (hk : i + j = k
     (x : G.obj (tateTriple R C n) i) (y : G.obj (tateTriple R C m) j) :
     tateMul G n m p hp i j k hk x y =
       G.map (unitTwistTensorIsoOfEq n m p hp).hom k
-        (G.gradedMul (tateTriple R C n) (tateTriple R C m) i j k hk x y) :=
+        ((Functor.gradedMul G (tateTriple R C n) (tateTriple R C m) i j k hk x y)) :=
   rfl
 
 /-- The product does not depend on how the twists and degrees are written. -/
@@ -120,7 +121,7 @@ lemma tateMul_assoc (n m l p : ℤ) (hp : n + m + l = p) (i j l' k : ℤ) (hk : 
 
 /-- The unit `1 ∈ G(T(0))⁰` of `G`, through `T(0) = 𝟙`. -/
 noncomputable def tateOne : G.obj (tateTriple R C 0) 0 :=
-  G.gradedOne
+  (Functor.gradedOne G)
 
 /-- **Left unitality of the product.** -/
 lemma tateMul_one_left (n i : ℤ) (x : G.obj (tateTriple R C n) i) :
@@ -147,7 +148,7 @@ invertible. -/
 lemma exists_finrank_tateTriple_eq_one (n : ℤ) :
     ∃ a : ℤ, Module.finrank F (G.obj (tateTriple R C n) a) = 1 ∧
       ∀ i, i ≠ a → IsZero (G.obj (tateTriple R C n) i) :=
-  exists_finrank_eq_one_of_tensorObj_iso_tensorUnit _ (G.obj (tateTriple R C (-n)))
+  CategoryTheory.GradedObject.Monoidal.exists_finrank_eq_one_of_tensorObj_iso_tensorUnit _ (G.obj (tateTriple R C (-n)))
     (Functor.Monoidal.μIso G _ _ ≪≫
       G.mapIso (unitTwistHasInverse n (-n) (add_neg_cancel n)).isoLeft ≪≫
         (Functor.Monoidal.εIso G).symm)
@@ -175,7 +176,7 @@ private lemma not_isZero_tensorObj (V W : GradedObject ℤ (ModuleCat.{uF} F)) {
   have h₁ : Module.finrank F (V a ⊗[F] W b) = 1 := by
     rw [Module.finrank_tensorProduct, ha, hb]
   have : Nontrivial (V a ⊗[F] W b) := Module.nontrivial_of_finrank_eq_succ h₁
-  have := (ιTensorObj_injective V W a b (a + b) rfl).nontrivial
+  have := (CategoryTheory.GradedObject.Monoidal.ιTensorObj_injective V W a b (a + b) rfl).nontrivial
   rwa [ModuleCat.isZero_iff_subsingleton, ← not_nontrivial_iff_subsingleton, not_not]
 
 /-- Degrees add: if `G(T(n))` lives in degree `a` and `G(T(m))` in degree `b`, then `G(T(n + m))`
@@ -341,7 +342,7 @@ private lemma tmul_eq_zero_of_tateMul_eq_zero {n m p : ℤ} (hp : n + m = p) {i 
     (h.trans (map_zero _).symm)
   rw [ConcreteCategory.comp_apply] at h₁
   have h₂ := iso_apply_injective (Functor.Monoidal.μIso G _ _) k (h₁.trans (map_zero _).symm)
-  exact ιTensorObj_injective _ _ i j k hk (h₂.trans (map_zero _).symm)
+  exact CategoryTheory.GradedObject.Monoidal.ιTensorObj_injective _ _ i j k hk (h₂.trans (map_zero _).symm)
 
 /-- Multiplication by a nonzero element is injective. -/
 lemma tateMul_injective {n m p : ℤ} (hp : n + m = p) {i j k : ℤ} (hk : i + j = k)
@@ -495,3 +496,4 @@ theorem tateGen_ne_zero (n : ℤ) : tateGen hG he₁ n ≠ 0 := by
 end Generators
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

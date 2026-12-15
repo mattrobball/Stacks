@@ -104,9 +104,10 @@ implementation notes of
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -266,3 +267,4 @@ theorem derivedCurryHomEquiv_globalSections_homologyMap
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

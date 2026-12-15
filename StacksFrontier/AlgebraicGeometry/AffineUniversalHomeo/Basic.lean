@@ -84,15 +84,17 @@ the normalization of a scheme of finite type over a field, none of which is avai
 * [Stacks Project, Tag 06DF](https://stacks.math.columbia.edu/tag/06DF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If every element of `S` has a `p ^ n`-th power in the image of `f`, for `p` an exponential
 characteristic, then every element of `S` has a positive power in the image of `f`. -/
@@ -118,20 +120,20 @@ public theorem universalHomeomorphism_specMap_of_pow_mem_range
     (f : R →+* S) (p : ℕ) [ExpChar k p]
     (hker : RingHom.ker f ≤ nilradical R)
     (hpow : ∀ s : S, ∃ n : ℕ, s ^ p ^ n ∈ f.range) :
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom f)) := by
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) := by
   apply (universalHomeomorphism_iff_integral_universallyInjective_surjective _).2
   have hpos := exists_pos_pow_mem_range_of_expChar (k := k) f p hpow
   have hint : f.IsIntegral :=
     let : Algebra R S := f.toAlgebra
     fun s => (isIntegral_of_pos_pow_mem_range (R := R) hpos).isIntegral s
-  refine ⟨IsIntegralHom.SpecMap_iff.mpr hint, ?_, ?_⟩
-  · apply ((tfae_universallyInjective _).out 2 1).mp
+  refine ⟨AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mpr hint, ?_, ?_⟩
+  · apply ((AlgebraicGeometry.tfae_universallyInjective _).out 2 1).mp
     intro F _ a b hab
-    obtain ⟨a, rfl⟩ := Spec.map_surjective a
-    obtain ⟨b, rfl⟩ := Spec.map_surjective b
+    obtain ⟨a, rfl⟩ := AlgebraicGeometry.Spec.map_surjective a
+    obtain ⟨b, rfl⟩ := AlgebraicGeometry.Spec.map_surjective b
     have hab' : a.hom.comp f = b.hom.comp f :=
-      congrArg CommRingCat.Hom.hom (Spec.map_injective (by simpa only [← Spec.map_comp] using hab))
-    apply congrArg Spec.map
+      congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective (by simpa only [← AlgebraicGeometry.Spec.map_comp] using hab))
+    apply congrArg AlgebraicGeometry.Spec.map
     apply CommRingCat.hom_ext
     ext s
     have : ExpChar F p :=
@@ -237,7 +239,7 @@ public theorem universalHomeomorphism_normalization_of_pow_mem_range
     (i : A →+* T) (hi : Function.Injective i) (p : ℕ) [ExpChar k p]
     (hp : ∀ t : T, ∃ n : ℕ, t ^ p ^ n ∈ i.range) :
     let S := T ⧸ nilradical T
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((algebraMap S (integralClosure S (FractionRing S))).comp
         (Ideal.Quotient.mk (nilradical T))))) := by
   intro S
@@ -258,7 +260,7 @@ public theorem universalHomeomorphism_normalization_of_pow_mem_range
     nonZeroDivisors_le_comap_of_pow_mem_range (algebraMap A S) hj hpos
   let B := integralClosure S (FractionRing S)
   let f : T →+* B := (algebraMap S B).comp (Ideal.Quotient.mk (nilradical T))
-  change UniversalHomeomorphism (Spec.map (CommRingCat.ofHom f))
+  change UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f))
   have hinj : Function.Injective (algebraMap S B) := fun _ _ hab =>
     IsFractionRing.injective S (FractionRing S) (congrArg Subtype.val hab)
   apply universalHomeomorphism_specMap_of_pow_mem_range (k := k) f p
@@ -321,7 +323,7 @@ public theorem exists_separable_purelyInseparable_factorization
   exact ⟨F, inferInstance, inferInstance, inferInstance, inferInstance,
     isTranscendentalSeparable_of_isSeparablyGenerated k F, inferInstance⟩
 
-open scoped TensorProduct in
+open scoped _root_.TensorProduct in
 /-- **The normalization comparison after a field extension is a universal homeomorphism.** Let
 `R` be a normal `k`-algebra and `K/k` an arbitrary extension of fields. Write `T = R ⊗[k] K` and
 `S = T ⧸ nilradical T`. Then the map to `Spec T` from the spectrum of the integral closure of
@@ -331,7 +333,7 @@ public theorem universalHomeomorphism_normalization_tensorProduct_of_normal
     [Algebra k K] [Algebra k R] (hR : IsNormalRing R) :
     let T := R ⊗[k] K
     let S := T ⧸ nilradical T
-    UniversalHomeomorphism (Spec.map (CommRingCat.ofHom
+    UniversalHomeomorphism (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       ((algebraMap S (integralClosure S (FractionRing S))).comp
         (Ideal.Quotient.mk (nilradical T))))) := by
   obtain ⟨F, _, _, _, _, _, _⟩ := exists_separable_purelyInseparable_factorization k K
@@ -363,3 +365,4 @@ public theorem universalHomeomorphism_normalization_tensorProduct_of_normal
 end AlgebraicGeometry
 
 end
+end Stacks

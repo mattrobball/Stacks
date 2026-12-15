@@ -50,18 +50,20 @@ Membership is read on the object of `Coh_{X/B}` a quotient gives, through
 * [Stacks Project, Tag 027X](https://stacks.math.columbia.edu/tag/027X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
 
 /-- **`Coh^{P, L}_{X/B} = Coh^{P', L^{⊗ n}}_{X/B}` with `P'(t) = P(n t)`.**  Let `L` be an
 invertible `𝒪_X`-module, `P : ℤ → ℤ` a numerical polynomial and `n ≠ 0`.  An object
@@ -86,7 +88,7 @@ end CoherentObject
 
 namespace QuotSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotSituation B S hS) (L : Modules.{u, u} B S hS D.X.obj D.X.property)
   [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -129,3 +131,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

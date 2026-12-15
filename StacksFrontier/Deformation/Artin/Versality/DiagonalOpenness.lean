@@ -43,9 +43,10 @@ restrictions.
 * [Stacks Project, Tag 07XQ](https://stacks.math.columbia.edu/tag/07XQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.TwoFibreProductOver CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace Deformation.Artin
@@ -81,44 +82,44 @@ finite type point of an open neighbourhood of `u₀`. -/
 theorem isOpenVersality_diagonal_of_isFullyFaithfulOnSquareZeroTowers
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (h1 : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS
       (AlgebraicGeometry.Stack.relativeDiagonalBasedFunctor B S hS 𝒳
-        (CatFiberedInGroupoids.product 𝒳 𝒳)
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳)))
     (h2 : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (h3 : IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (h4 : IsFullyFaithfulOnSquareZeroTowers B S hS 𝒳.val.p) :
     ∀ (V : AlgebraicGeometry.BigFppfOver B S hS), LocallyOfFiniteType (B.inclusion.map V.hom) →
       ∀ (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤
-          (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj),
-        y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom →
-        let q := TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-          (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+          (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj),
+        y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom →
+        let q := fst (Over.map V.hom) 𝒳.val.p
+          (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
           (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor ⋙
             Over.post B.inclusion
         ∀ (U : Over V.left.obj), LocallyOfFiniteType U.hom →
-          ∀ (x : TwoFibreProductOver (Over.map V.hom) 𝒳.val.p
-              (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+          ∀ (x : CategoryTheory.TwoFibreProductOver (Over.map V.hom) 𝒳.val.p
+              (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
               (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
             (hx : q.obj x = U) (u₀ : U.left),
-            IsFiniteTypePoint u₀ →
+            AlgebraicGeometry.IsFiniteTypePoint u₀ →
             IsVersalAt U q u₀ x hx →
             ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-              ∀ u ∈ W.carrier, IsFiniteTypePoint u → IsVersalAt U q u x hx := by
+              ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u → IsVersalAt U q u x hx := by
   intro V hV y hy
   have : IsLocallyNoetherian (B.inclusion.obj (B.obj hS)) := ‹IsLocallyNoetherian S›
   have : LocallyOfFiniteType (B.inclusion.map V.hom) := hV
   have : IsLocallyNoetherian V.left.obj :=
     LocallyOfFiniteType.isLocallyNoetherian (B.inclusion.map V.hom)
-  let p := TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+  let p := fst (Over.map V.hom) 𝒳.val.p
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
     (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-  have hp : p.IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) :=
     AlgebraicGeometry.Stack.fst_isFiberedInGroupoids_overMap V.hom 𝒳.val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
       (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-      𝒳.isFiberedInGroupoids (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+      𝒳.isFiberedInGroupoids (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
       (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w
   have : p.Faithful := faithful_fst
   exact isOpenVersality_of_faithful B V.left.obj V.left.property p hp
@@ -131,3 +132,4 @@ theorem isOpenVersality_diagonal_of_isFullyFaithfulOnSquareZeroTowers
 end Deformation.Artin
 
 end
+end Stacks

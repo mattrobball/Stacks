@@ -52,18 +52,20 @@ adapted to the module — such as the one cut out by its annihilator — is need
 * [Stacks Project, Tag 05K3](https://stacks.math.columbia.edu/tag/05K3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The relative assassin of a finite type module is contained in its support: an associated
 point of the restriction to a fibre lies in the support of that restriction, which is the inverse
 image of the support. -/
-theorem relativeAssassin_subset_supp {X S : Scheme.{u}} (g : X ⟶ S) (M : X.Modules)
+theorem relativeAssassin_subset_supp {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (M : X.Modules)
     [M.IsFiniteType] :
     Stacks.Divisors.relativeAssassin g M ⊆ SheafOfModules.supp M := by
   intro x hx
@@ -88,21 +90,21 @@ private lemma not_isImpurity_of_isClosed_image_closure (P : PrePureSituation.{u}
   rwa [hDisjoint] at hmeet
 
 /-- Universal purity along a fibre is unchanged by replacing the module by an isomorphic one. -/
-theorem isUniversallyPureAlong_of_moduleIso {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F G : X.Modules) [F.IsFiniteType]
+theorem isUniversallyPureAlong_of_moduleIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F G : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent] [G.IsFiniteType] [G.IsQuasicoherent] (e : F ≅ G) (s : S) :
     IsUniversallyPureAlong ({ S := S, X := X, f := f, F := F, s := s } : PrePureSituation.{u}) →
       IsUniversallyPureAlong
         ({ S := S, X := X, f := f, F := G, s := s } : PrePureSituation.{u}) := by
   intro h D hD
   refine h { D with } ⟨?_, hD.2⟩
-  change D.xi ∈ Stacks.Divisors.relativeAssassin D.toT ((Scheme.Modules.pullback D.toX).obj F)
-  rw [relativeAssassin_eq_of_moduleIso D.toT ((Scheme.Modules.pullback D.toX).mapIso e)]
+  change D.xi ∈ Stacks.Divisors.relativeAssassin D.toT ((AlgebraicGeometry.Scheme.Modules.pullback D.toX).obj F)
+  rw [relativeAssassin_eq_of_moduleIso D.toT ((AlgebraicGeometry.Scheme.Modules.pullback D.toX).mapIso e)]
   exact hD.1
 
 /-- Universal purity along a fibre only depends on the isomorphism class of the module. -/
-theorem isUniversallyPureAlong_iff_of_moduleIso {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F G : X.Modules) [F.IsFiniteType]
+theorem isUniversallyPureAlong_iff_of_moduleIso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F G : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent] [G.IsFiniteType] [G.IsQuasicoherent] (e : F ≅ G) (s : S) :
     IsUniversallyPureAlong ({ S := S, X := X, f := f, F := F, s := s } : PrePureSituation.{u}) ↔
       IsUniversallyPureAlong
@@ -113,22 +115,22 @@ theorem isUniversallyPureAlong_iff_of_moduleIso {X S : Scheme.{u}} (f : X ⟶ S)
 /-- **Stacks Project, Tag 05K3, part (1).** A finite type quasi-coherent module whose support is
 proper over the base is universally pure relative to that base. -/
 @[stacks 05K3 "part (1)"]
-theorem isUniversallyPureRelative_of_support_isProperOver {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules) [F.IsFiniteType]
+theorem isUniversallyPureRelative_of_support_isProperOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent]
     (hF : IsProperOver f (⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩ : Closeds X)) :
     IsUniversallyPureRelative f F := by
   intro s D hImp
   have hFT : (D.pulledBack _).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType D.toX.toLRSHom.toShHom F
-  let J := Scheme.IdealSheafData.vanishingIdeal
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩ : Closeds X)
-  have hProper : IsProper (J.subschemeι ≫ f) := hF
-  let w : pullback J.subschemeι D.toX ⟶ D.X_T := pullback.snd J.subschemeι D.toX
+  have hProper : AlgebraicGeometry.IsProper (J.subschemeι ≫ f) := hF
+  let w : Limits.pullback J.subschemeι D.toX ⟶ D.X_T := pullback.snd J.subschemeι D.toX
   have hrange : Set.range w = D.toX ⁻¹' SheafOfModules.supp F := by
-    rw [Scheme.Pullback.range_snd, J.range_subschemeι]
-    exact congrArg _ (Scheme.IdealSheafData.coe_support_vanishingIdeal _)
-  have : UniversallyClosed (w ≫ D.toT) :=
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd, J.range_subschemeι]
+    exact congrArg _ (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _)
+  have : AlgebraicGeometry.UniversallyClosed (w ≫ D.toT) :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback J.subschemeι D.toX).paste_vert D.isPullback) inferInstance
   have hsub : closure ({D.xi} : Set D.X_T) ⊆ Set.range w := by
@@ -151,17 +153,17 @@ theorem isUniversallyPureRelative_of_support_isProperOver {X S : Scheme.{u}} (f 
 /-- **Stacks Project, Tag 05K3, part (2).** A finite type quasi-coherent module on a scheme which
 is proper over the base is universally pure relative to that base. -/
 @[stacks 05K3 "part (2)"]
-theorem isUniversallyPureRelative_of_isProper {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
+theorem isUniversallyPureRelative_of_isProper {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent] :
     IsUniversallyPureRelative f F := by
   intro s D
   refine not_isImpurity_of_isClosed_image_closure _ D ?_
-  have : UniversallyClosed D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
+  have : AlgebraicGeometry.UniversallyClosed D.toT := MorphismProperty.of_isPullback D.isPullback inferInstance
   exact D.toT.isClosedMap _ isClosed_closure
 
 /-- **Stacks Project, Tag 05K3, part (3).** A proper scheme is universally pure over its base. -/
 @[stacks 05K3 "part (3)"]
-theorem isSchemeUniversallyPureRelative_of_isProper {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] :
+theorem isSchemeUniversallyPureRelative_of_isProper {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] :
     @IsUniversallyPureRelative.{u} X S f _ _ (SheafOfModules.unit.{u} X.ringCatSheaf)
       (structureSheaf_isFiniteType X)
       (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X) :=
@@ -171,3 +173,4 @@ theorem isSchemeUniversallyPureRelative_of_isProper {X S : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

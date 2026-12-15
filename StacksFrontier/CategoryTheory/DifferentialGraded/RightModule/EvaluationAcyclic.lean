@@ -34,6 +34,7 @@ acyclicity of `ev_K M` is exactly acyclicity of the single complex `M(K)`.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
@@ -72,3 +73,4 @@ theorem isAcyclic_evaluation_iff (M : RightModule.{w} C) :
   ⟨fun h => h PUnit.unit, fun h _ => h⟩
 
 end DGCategory
+end Stacks

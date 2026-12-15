@@ -65,10 +65,11 @@ then reads off the completed tensor product, and the identification of that coli
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -215,3 +216,4 @@ end Colimit
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

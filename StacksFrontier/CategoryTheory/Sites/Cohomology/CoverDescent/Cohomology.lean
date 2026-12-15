@@ -120,30 +120,30 @@ variable {D : Type u₂} [Category.{v} D] (J : GrothendieckTopology C) (K : Grot
 /-- The restriction along `u` of the unit `M ⟶ ℤ_M` of the free-abelian-sheaf adjunction, read
 as a morphism into the underlying presheaf of sets of `g⁻¹ ℤ_M`. -/
 def unitRestrict (M : Cᵒᵖ ⥤ Type (max v w)) :
-    u.op ⋙ M ⟶ (sheafToPresheaf K AddCommGrpCat.{max v w} ⋙ Presheaf.forgetAbelian).obj
+    u.op ⋙ M ⟶ (sheafToPresheaf K AddCommGrpCat.{max v w} ⋙ CategoryTheory.Presheaf.forgetAbelian).obj
       ((u.sheafPushforwardContinuous AddCommGrpCat.{max v w} K J).obj
-        ((Presheaf.freeAbelianSheaf.{max v w} J).obj M)) :=
-  Functor.whiskerLeft u.op ((Presheaf.freeAbelianSheafAdj.{max v w} J).unit.app M)
+        ((CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} J).obj M)) :=
+  Functor.whiskerLeft u.op ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} J).unit.app M)
 
 /-- **The comparison `g_!(ℤ_{u^p M}) ⟶ ℤ_M`.** It is adjoint, under `g_! ⊣ g⁻¹` and the
 free-abelian-sheaf adjunction on `D`, to the restriction along `u` of the unit
 `M ⟶ ℤ_M` of the free-abelian-sheaf adjunction on `C`. -/
 def freeComparison (M : Cᵒᵖ ⥤ Type (max v w)) :
     (u.sheafPullback AddCommGrpCat.{max v w} K J).obj
-        ((Presheaf.freeAbelianSheaf.{max v w} K).obj (u.op ⋙ M)) ⟶
-      (Presheaf.freeAbelianSheaf.{max v w} J).obj M :=
+        ((CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K).obj (u.op ⋙ M)) ⟶
+      (CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} J).obj M :=
   ((u.sheafAdjunctionContinuous AddCommGrpCat.{max v w} K J).homEquiv _ _).symm
-    (((Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).symm (unitRestrict J K u M))
+    (((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).symm (unitRestrict J K u M))
 
 /-- **Morphisms out of `ℤ_M`, precomposed with the comparison, are the restrictions of the
 corresponding morphisms of presheaves of sets.** Under the two adjunctions, precomposing a
 morphism `ℤ_M ⟶ F` with `freeComparison` is restricting the morphism `M ⟶ F` it is adjoint to. -/
 lemma homEquiv_homEquiv_freeComparison_comp (M : Cᵒᵖ ⥤ Type (max v w))
-    (F : Sheaf J AddCommGrpCat.{max v w}) (x : (Presheaf.freeAbelianSheaf.{max v w} J).obj M ⟶ F) :
-    (Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _
+    (F : Sheaf J AddCommGrpCat.{max v w}) (x : (CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} J).obj M ⟶ F) :
+    (CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _
         ((u.sheafAdjunctionContinuous AddCommGrpCat.{max v w} K J).homEquiv _ _
           (freeComparison J K u M ≫ x)) =
-      restrictHom u M _ ((Presheaf.freeAbelianSheafAdj.{max v w} J).homEquiv _ _ x) := by
+      restrictHom u M _ ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} J).homEquiv _ _ x) := by
   rw [Adjunction.homEquiv_naturality_right, freeComparison, Equiv.apply_symm_apply,
     Adjunction.homEquiv_naturality_right, Equiv.apply_symm_apply,
     Adjunction.homEquiv_unit]
@@ -152,23 +152,23 @@ lemma homEquiv_homEquiv_freeComparison_comp (M : Cᵒᵖ ⥤ Type (max v w))
 /-- **The comparison is natural in the presheaf.** -/
 lemma freeComparison_naturality {M M' : Cᵒᵖ ⥤ Type (max v w)} (m : M ⟶ M') :
     (u.sheafPullback AddCommGrpCat.{max v w} K J).map
-        ((Presheaf.freeAbelianSheaf.{max v w} K).map (Functor.whiskerLeft u.op m)) ≫
+        ((CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K).map (Functor.whiskerLeft u.op m)) ≫
       freeComparison J K u M' =
-      freeComparison J K u M ≫ (Presheaf.freeAbelianSheaf.{max v w} J).map m := by
+      freeComparison J K u M ≫ (CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} J).map m := by
   apply ((u.sheafAdjunctionContinuous AddCommGrpCat.{max v w} K J).homEquiv _ _).injective
-  apply ((Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).injective
+  apply ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).injective
   rw [homEquiv_homEquiv_freeComparison_comp, Adjunction.homEquiv_naturality_left,
     Adjunction.homEquiv_naturality_left, freeComparison, Equiv.apply_symm_apply,
     Equiv.apply_symm_apply, Adjunction.homEquiv_unit]
   exact congrArg (Functor.whiskerLeft u.op)
-    ((Presheaf.freeAbelianSheafAdj.{max v w} J).unit.naturality m)
+    ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} J).unit.naturality m)
 
 /-- The comparison, as a natural transformation of functors of the presheaf. -/
 @[simps]
 def freeComparisonNatTrans :
     (Functor.whiskeringLeft _ _ (Type (max v w))).obj u.op ⋙
-        Presheaf.freeAbelianSheaf.{max v w} K ⋙ u.sheafPullback AddCommGrpCat.{max v w} K J ⟶
-      Presheaf.freeAbelianSheaf.{max v w} J where
+        CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K ⋙ u.sheafPullback AddCommGrpCat.{max v w} K J ⟶
+      CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} J where
   app M := freeComparison J K u M
   naturality _ _ m := freeComparison_naturality J K u m
 
@@ -183,30 +183,30 @@ lemma isIso_freeComparison (M : Cᵒᵖ ⥤ Type (max v w))
     IsIso (freeComparison J K u M) := by
   refine isIso_of_coyoneda_map_bijective _ fun T => ?_
   have hT : Presieve.IsSheaf J
-      ((sheafToPresheaf J AddCommGrpCat.{max v w} ⋙ Presheaf.forgetAbelian).obj T) := by
+      ((sheafToPresheaf J AddCommGrpCat.{max v w} ⋙ CategoryTheory.Presheaf.forgetAbelian).obj T) := by
     rw [← isSheaf_iff_isSheaf_of_type]
     exact ((sheafCompose J (forget AddCommGrpCat.{max v w})).obj T).property
-  have key : (fun x : (Presheaf.freeAbelianSheaf.{max v w} J).obj M ⟶ T =>
+  have key : (fun x : (CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} J).obj M ⟶ T =>
         freeComparison J K u M ≫ x) =
       ((u.sheafAdjunctionContinuous AddCommGrpCat.{max v w} K J).homEquiv _ _).symm ∘
-        ((Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).symm ∘
-          restrictHom u M _ ∘ (Presheaf.freeAbelianSheafAdj.{max v w} J).homEquiv _ _ := by
+        ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).symm ∘
+          restrictHom u M _ ∘ (CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} J).homEquiv _ _ := by
     funext x
     simp only [Function.comp_apply]
     rw [Equiv.eq_symm_apply, Equiv.eq_symm_apply, homEquiv_homEquiv_freeComparison_comp]
     rfl
   rw [key]
   exact ((u.sheafAdjunctionContinuous AddCommGrpCat.{max v w} K J).homEquiv _ _).symm.bijective.comp
-    (((Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).symm.bijective.comp
-      ((h _ hT).comp ((Presheaf.freeAbelianSheafAdj.{max v w} J).homEquiv _ _).bijective))
+    (((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} K).homEquiv _ _).symm.bijective.comp
+      ((h _ hT).comp ((CategoryTheory.Presheaf.freeAbelianSheafAdj.{max v w} J).homEquiv _ _).bijective))
 
 /-- The comparison `g_!(ℤ_{u^p M}) ⟶ ℤ_M` at the terms of the Čech nerve of `t`, as an
 isomorphism of simplicial abelian sheaves, when it is an isomorphism termwise. -/
 def freeComparisonCechNerveIso {A P : Cᵒᵖ ⥤ Type (max v w)} (t : A ⟶ P)
     [∀ n : SimplexCategoryᵒᵖ, IsIso (freeComparison J K u ((Arrow.mk t).cechNerve.obj n))] :
     (Arrow.mk t).cechNerve ⋙ ((Functor.whiskeringLeft _ _ (Type (max v w))).obj u.op ⋙
-        Presheaf.freeAbelianSheaf.{max v w} K ⋙ u.sheafPullback AddCommGrpCat.{max v w} K J) ≅
-      (Arrow.mk t).cechNerve ⋙ Presheaf.freeAbelianSheaf.{max v w} J :=
+        CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K ⋙ u.sheafPullback AddCommGrpCat.{max v w} K J) ≅
+      (Arrow.mk t).cechNerve ⋙ CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} J :=
   NatIso.ofComponents (fun n => asIso (freeComparison J K u ((Arrow.mk t).cechNerve.obj n)))
     (fun g => freeComparison_naturality J K u ((Arrow.mk t).cechNerve.map g))
 
@@ -217,20 +217,20 @@ of `t`. -/
 def freeCechComparisonIso {A P : Cᵒᵖ ⥤ Type (max v w)} (t : A ⟶ P)
     [∀ n : SimplexCategoryᵒᵖ, IsIso (freeComparison J K u ((Arrow.mk t).cechNerve.obj n))] :
     ((u.sheafPullback AddCommGrpCat.{max v w} K J).mapHomologicalComplex _).obj
-        ((SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} K).obj
+        ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} K).obj
           (Arrow.mk (Functor.whiskerLeft u.op t)).cechNerve) ≅
-      (SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} J).obj (Arrow.mk t).cechNerve :=
+      (CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} J).obj (Arrow.mk t).cechNerve :=
   have : (u.sheafPullback AddCommGrpCat.{max v w} K J).Additive :=
     (u.sheafAdjunctionContinuous AddCommGrpCat.{max v w} K J).left_adjoint_additive
   (alternatingFaceMapComplexCompMapHomologicalComplexIso
       (u.sheafPullback AddCommGrpCat.{max v w} K J)).app
       ((Arrow.mk (Functor.whiskerLeft u.op t)).cechNerve ⋙
-        Presheaf.freeAbelianSheaf.{max v w} K) ≪≫
+        CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K) ≪≫
     (alternatingFaceMapComplex (Sheaf J AddCommGrpCat.{max v w})).mapIso
       (Functor.isoWhiskerRight (Functor.isoWhiskerRight
-          (Arrow.cechNerveComp ((Functor.whiskeringLeft _ _ (Type (max v w))).obj u.op)
+          (CategoryTheory.Arrow.cechNerveComp ((Functor.whiskeringLeft _ _ (Type (max v w))).obj u.op)
             (Arrow.mk t)).symm
-          (Presheaf.freeAbelianSheaf.{max v w} K)) (u.sheafPullback AddCommGrpCat.{max v w} K J) ≪≫
+          (CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K)) (u.sheafPullback AddCommGrpCat.{max v w} K J) ≪≫
         Functor.associator _ _ _ ≪≫ Functor.associator _ _ _ ≪≫
         freeComparisonCechNerveIso J K u t)
 
@@ -247,32 +247,32 @@ variable (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{w}] {A P : C
 sets, the degree-zero augmentation of the free abelian sheaf complex of its Čech nerve descends to
 an isomorphism from the degree-zero opcycles onto the free abelian sheaf on the target. -/
 lemma isIso_descOpcycles_freeAbelianSheafAugZero (ht : Presheaf.IsLocallySurjective J t) :
-    IsIso (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    IsIso (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
         (Arrow.mk t).augmentedCechNerve.left).descOpcycles
-      (SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk t).augmentedCechNerve)
-      1 (by simp) (SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
+      (CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafAugZero J (Arrow.mk t).augmentedCechNerve)
+      1 (by simp) (CategoryTheory.SimplicialObject.Augmented.d_comp_freeAbelianSheafAugZero J
         (Arrow.mk t).augmentedCechNerve 1)) := by
-  have hk := Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom J t
-  have := Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J t ht hk 1
-    (by simp) (Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J t hk 1)
+  have hk := CategoryTheory.Presheaf.cechNerveSheafAugmentation_f_zero_comp_singleObjXSelf_hom J t
+  have := CategoryTheory.Presheaf.isIso_homologyι_descOpcycles_cechNerve_of_isLocallySurjective J t ht hk 1
+    (by simp) (CategoryTheory.Presheaf.d_comp_cechNerveSheafAugmentation_f_zero J t hk 1)
   exact @IsIso.of_isIso_comp_left _ _ _ _ _
-    (((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    (((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk t).augmentedCechNerve.left).homologyι 0) _ inferInstance this
 
 /-- The degree-zero opcycles of the free abelian sheaf complex of the Čech nerve of a locally
 surjective map are the free abelian sheaf on its target. -/
 def cechOpcyclesZeroIso (ht : Presheaf.IsLocallySurjective J t) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk t).cechNerve).opcycles 0 ≅
-      (Presheaf.freeAbelianSheaf J).obj P :=
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk t).cechNerve).opcycles 0 ≅
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj P :=
   @asIso _ _ _ _ _ (isIso_descOpcycles_freeAbelianSheafAugZero J t ht)
 
 /-- **Stacks 01GC in positive degrees**, read as exactness. -/
 lemma exactAt_freeAbelianSheafComplex_cechNerve (ht : Presheaf.IsLocallySurjective J t)
     (i : ℕ) :
-    ((SimplicialObject.freeAbelianSheafComplexFunctor J).obj
+    ((CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj
       (Arrow.mk t).cechNerve).ExactAt (i + 1) := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
-  exact Presheaf.isZero_sheafHomology_cechNerve_of_isLocallySurjective J t ht (i + 1) (by omega)
+  exact CategoryTheory.Presheaf.isZero_sheafHomology_cechNerve_of_isLocallySurjective J t ht (i + 1) (by omega)
 
 end DegreeZero
 
@@ -382,16 +382,16 @@ theorem ext_restriction_eq_zero_step (h𝔎 : IsClosedUnderRepresentableCovers J
         ((u.sheafPushforwardContinuous AddCommGrpCat.{max v w} K J).obj I) (n + 1)), a = 0)
     (n : ℕ)
     (ih : ∀ (Q : Cᵒᵖ ⥤ Type (max v w)), 𝔎 Q → ∀ (I : Sheaf J AddCommGrpCat.{max v w}),
-      Injective I → ∀ m < n, ∀ a : Abelian.Ext.{w'} ((Presheaf.freeAbelianSheaf K).obj (u.op ⋙ Q))
+      Injective I → ∀ m < n, ∀ a : Abelian.Ext.{w'} ((CategoryTheory.Presheaf.freeAbelianSheaf K).obj (u.op ⋙ Q))
         ((u.sheafPushforwardContinuous AddCommGrpCat.{max v w} K J).obj I) (m + 1), a = 0)
     {P : Cᵒᵖ ⥤ Type (max v w)} (hP : 𝔎 P) (I : Sheaf J AddCommGrpCat.{max v w}) [Injective I]
-    (a : Abelian.Ext.{w'} ((Presheaf.freeAbelianSheaf K).obj (u.op ⋙ P))
+    (a : Abelian.Ext.{w'} ((CategoryTheory.Presheaf.freeAbelianSheaf K).obj (u.op ⋙ P))
       ((u.sheafPushforwardContinuous AddCommGrpCat.{max v w} K J).obj I) (n + 1)) : a = 0 := by
   obtain ⟨d, t, ht, ht', htup⟩ := h𝔎 P hP
   have := ht
   have := ht'
   let G := (u.sheafPushforwardContinuous AddCommGrpCat.{max v w} K J).obj I
-  let s := (SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} K).obj
+  let s := (CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} K).obj
     (Arrow.mk (Functor.whiskerLeft u.op t)).cechNerve
   have hst : ∀ i : ℕ, (ShortComplex.mk (s.fromOpcycles (i + 1) i) (s.pOpcycles i)
       (fromOpcycles_comp_pOpcycles s i)).ShortExact := fun i =>
@@ -400,7 +400,7 @@ theorem ext_restriction_eq_zero_step (h𝔎 : IsClosedUnderRepresentableCovers J
   let E := cechOpcyclesZeroIso K (Functor.whiskerLeft u.op t) ht'
   -- the degree-zero term is the free abelian sheaf on a representable presheaf of `D`
   have h0 : ∀ b : Abelian.Ext.{w'} (s.X 0) G (n + 1), b = 0 := fun b =>
-    ext_eq_zero_of_iso_first ((Presheaf.freeAbelianSheaf.{max v w} K).mapIso
+    ext_eq_zero_of_iso_first ((CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K).mapIso
       (cechNerveObjIsoTuple (Functor.whiskerLeft u.op t) 0 ≪≫
         tuplePresheafZeroIso (Functor.whiskerLeft u.op t) ≪≫ uliftYonedaRestrictIso d))
       (n + 1) (hobj I d n) b
@@ -411,7 +411,7 @@ theorem ext_restriction_eq_zero_step (h𝔎 : IsClosedUnderRepresentableCovers J
     obtain ⟨i', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
     obtain ⟨q', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
     obtain ⟨Q, hQ, ⟨e⟩⟩ := htup i'
-    exact ext_eq_zero_of_iso_first ((Presheaf.freeAbelianSheaf.{max v w} K).mapIso
+    exact ext_eq_zero_of_iso_first ((CategoryTheory.Presheaf.freeAbelianSheaf.{max v w} K).mapIso
       (cechNerveObjIsoTuple (Functor.whiskerLeft u.op t) (i' + 1) ≪≫
         Functor.isoWhiskerLeft u.op e)) (q' + 1) (ih Q hQ I inferInstance q' (by omega)) b
   -- the extension condition, from the injectivity of `I` over `C`
@@ -420,7 +420,7 @@ theorem ext_restriction_eq_zero_step (h𝔎 : IsClosedUnderRepresentableCovers J
     isIso_freeComparison J K u _ fun F hF => restrictHom_bijective_cechNerve K h𝔎 t htup m F hF
   have hext : ∀ c : s.opcycles (n + 1) ⟶ G, ∃ b : s.X n ⟶ G,
       s.fromOpcycles (n + 1) n ≫ b = c := by
-    let sC := (SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} J).obj
+    let sC := (CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor.{max v w} J).obj
       (Arrow.mk t).cechNerve
     have hmono : Mono (sC.fromOpcycles (n + 1) n) :=
       (shortExact_opcycles_of_exactAt sC n
@@ -456,7 +456,7 @@ theorem ext_restriction_eq_zero_of_mem (h𝔎 : IsClosedUnderRepresentableCovers
       (a : Abelian.Ext.{w'} (Stacks.Cohomology.DerivedLowerShriek.extensionByZeroUnitAb.{w} K d)
         ((u.sheafPushforwardContinuous AddCommGrpCat.{max v w} K J).obj I) (n + 1)), a = 0)
     {P : Cᵒᵖ ⥤ Type (max v w)} (hP : 𝔎 P) (I : Sheaf J AddCommGrpCat.{max v w}) [Injective I]
-    (n : ℕ) (a : Abelian.Ext.{w'} ((Presheaf.freeAbelianSheaf K).obj (u.op ⋙ P))
+    (n : ℕ) (a : Abelian.Ext.{w'} ((CategoryTheory.Presheaf.freeAbelianSheaf K).obj (u.op ⋙ P))
       ((u.sheafPushforwardContinuous AddCommGrpCat.{max v w} K J).obj I) (n + 1)) : a = 0 := by
   induction n using Nat.strong_induction_on generalizing P I with
   | _ n ih =>
@@ -474,7 +474,7 @@ variable (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{w}]
 /-- **The free abelian sheaf on a presheaf of sets all of whose values are one-point sets is the
 constant sheaf `ℤ`**: sectionwise, the free abelian group on a point is `ℤ`. -/
 def freeAbelianSheafIsoConstantSheafOfUnique (Q : Cᵒᵖ ⥤ Type w) (hQ : ∀ y, Unique (Q.obj y)) :
-    (Presheaf.freeAbelianSheaf J).obj Q ≅
+    (CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q ≅
       (constantSheaf J AddCommGrpCat.{w}).obj (AddCommGrpCat.of (ULift.{w} ℤ)) :=
   (presheafToSheaf J AddCommGrpCat.{w}).mapIso (NatIso.ofComponents
     (fun y => letI := hQ y

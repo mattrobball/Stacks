@@ -49,29 +49,29 @@ universe u
 
 namespace Stacks.Examples.UnboundedDerivedPushforward
 
-variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
   (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- The trivial action groupoid of `(ℤ/pℤ)_S` on `S`, whose quotient stack is `[S/(ℤ/pℤ)]`. -/
 abbrev cyclicActionGroupoid :=
-  Stack.trivialActionGroupoid (cyclicGroupSpace p 𝒞 hS)
+  AlgebraicGeometry.Stack.trivialActionGroupoid (cyclicGroupSpace p 𝒞 hS)
 
 /-- **The pointwise quotient `[S/_p(ℤ/pℤ)]`**: the category fibred in groupoids attached to the
 presheaf of groupoids `T ↦ (S(T), G(T) ×_{S(T)} S(T))` of the trivial action groupoid. -/
-abbrev cyclicPointwise : BasedCategory (BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :=
-  presheafOfGroupoids
-    (Stack.evaluationGroupoidFunctor (cyclicActionGroupoid p 𝒞 hS).toGroupoidInFunctors)
+abbrev cyclicPointwise : BasedCategory (AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :=
+  CategoryTheory.presheafOfGroupoids
+    (AlgebraicGeometry.Stack.evaluationGroupoidFunctor (cyclicActionGroupoid p 𝒞 hS).toGroupoidInFunctors)
 
 /-- The pointwise quotient is fibred in groupoids. -/
 theorem isFiberedInGroupoids_cyclicPointwise :
-    (cyclicPointwise p 𝒞 hS).p.IsFiberedInGroupoids :=
-  isFiberedInGroupoids_presheafOfGroupoids _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (cyclicPointwise p 𝒞 hS).p) :=
+  CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _
 
 /-- The category over the site underlying `[S/(ℤ/pℤ)]`: the hom-shrunk model of the quotient
 stack of the trivial action groupoid. It is the underlying based category of
 `Stacks.Examples.UnboundedDerivedPushforward.cyclicClassifyingStack`, by definition. -/
-abbrev cyclicStackModel : BasedCategory (BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :=
-  Stack.quotientStackSmall (cyclicActionGroupoid p 𝒞 hS)
+abbrev cyclicStackModel : BasedCategory (AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS) :=
+  AlgebraicGeometry.Stack.quotientStackSmall (cyclicActionGroupoid p 𝒞 hS)
 
 /-- The underlying based category of `[S/(ℤ/pℤ)]` is `cyclicStackModel`. -/
 theorem cyclicClassifyingStack_val_val.{w} :
@@ -80,20 +80,20 @@ theorem cyclicClassifyingStack_val_val.{w} :
 
 /-- `[S/(ℤ/pℤ)]` is fibred in groupoids. -/
 theorem isFiberedInGroupoids_cyclicStackModel :
-    (cyclicStackModel p 𝒞 hS).p.IsFiberedInGroupoids :=
-  Stack.isFiberedInGroupoids_quotientStackSmall _
+    (CategoryTheory.Functor.IsFiberedInGroupoids (cyclicStackModel p 𝒞 hS).p) :=
+  AlgebraicGeometry.Stack.isFiberedInGroupoids_quotientStackSmall _
 
 /-- **The inclusion `[S/_p(ℤ/pℤ)] ⥤ [S/(ℤ/pℤ)]`**: the canonical map to the quotient stack,
 followed by the hom-shrinking equivalence. -/
 def cyclicPointwiseInclusion : (cyclicPointwise p 𝒞 hS).obj ⥤ (cyclicStackModel p 𝒞 hS).obj :=
-  letI := Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
-  Stack.pointwiseToQuotientStack _ ⋙ ShrinkHoms.functor _
+  letI := AlgebraicGeometry.Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
+  AlgebraicGeometry.Stack.pointwiseToQuotientStack _ ⋙ ShrinkHoms.functor _
 
 /-- The inclusion of the pointwise quotient is fully faithful. -/
 def cyclicPointwiseInclusionFullyFaithful :
     (cyclicPointwiseInclusion p 𝒞 hS).FullyFaithful :=
-  letI := Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
-  (Stack.fullyFaithfulPointwiseToQuotientStack _).comp
+  letI := AlgebraicGeometry.Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
+  (AlgebraicGeometry.Stack.fullyFaithfulPointwiseToQuotientStack _).comp
     (ShrinkHoms.equivalence _).fullyFaithfulFunctor
 
 /-- The inclusion of the pointwise quotient is full. -/
@@ -107,23 +107,23 @@ instance : (cyclicPointwiseInclusion p 𝒞 hS).Faithful :=
 /-- The inclusion of the pointwise quotient lies over the site. -/
 theorem cyclicPointwiseInclusion_comp_p :
     cyclicPointwiseInclusion p 𝒞 hS ⋙ (cyclicStackModel p 𝒞 hS).p = (cyclicPointwise p 𝒞 hS).p := by
-  have := Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
-  have h : ShrinkHoms.functor (Stack.quotientStack (cyclicActionGroupoid p 𝒞 hS)).obj ⋙
+  have := AlgebraicGeometry.Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
+  have h : ShrinkHoms.functor (AlgebraicGeometry.Stack.quotientStack (cyclicActionGroupoid p 𝒞 hS)).obj ⋙
       ShrinkHoms.inverse _ = 𝟭 _ :=
     CategoryTheory.Functor.ext (fun _ => rfl) (fun _ _ f => by
       change (equivShrink _).symm (equivShrink _ f) = 𝟙 _ ≫ f ≫ 𝟙 _
       simp)
-  change Stack.pointwiseToQuotientStack _ ⋙ (ShrinkHoms.functor _ ⋙ ShrinkHoms.inverse _) ⋙
-    (Stack.quotientStack _).p = _
+  change AlgebraicGeometry.Stack.pointwiseToQuotientStack _ ⋙ (ShrinkHoms.functor _ ⋙ ShrinkHoms.inverse _) ⋙
+    (AlgebraicGeometry.Stack.quotientStack _).p = _
   rw [h, Functor.id_comp]
-  exact (Stack.isFibredOneMorphism_pointwiseToQuotientStack _).comp_eq
+  exact (AlgebraicGeometry.Stack.isFibredOneMorphism_pointwiseToQuotientStack _).comp_eq
 
 /-- The inclusion of the pointwise quotient lies over the site, on morphisms. -/
 theorem cyclicStackModel_p_map_cyclicPointwiseInclusion_map
     {x y : (cyclicPointwise p 𝒞 hS).obj} (f : x ⟶ y) :
     (cyclicStackModel p 𝒞 hS).p.map ((cyclicPointwiseInclusion p 𝒞 hS).map f) =
       (cyclicPointwise p 𝒞 hS).p.map f := by
-  have key : ∀ {a b : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS} (h₁ : a = a) (h₂ : b = b)
+  have key : ∀ {a b : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS} (h₁ : a = a) (h₂ : b = b)
       (g : a ⟶ b), eqToHom h₁ ≫ g ≫ eqToHom h₂ = g := by
     intros
     simp
@@ -131,7 +131,7 @@ theorem cyclicStackModel_p_map_cyclicPointwiseInclusion_map
 
 /-- `[S/(ℤ/pℤ)]` is essentially small at the universe of the schemes. -/
 instance essentiallySmall_cyclicStackModel : EssentiallySmall.{u} (cyclicStackModel p 𝒞 hS).obj :=
-  Stack.essentiallySmall_obj_algebraicStack 𝒞 _ hS (cyclicClassifyingStack.{u, u} p 𝒞 hS)
+  AlgebraicGeometry.Stack.essentiallySmall_obj_algebraicStack 𝒞 _ hS (cyclicClassifyingStack.{u, u} p 𝒞 hS)
 
 /-- The pointwise quotient is essentially small at the universe of the schemes: it embeds fully
 faithfully into `[S/(ℤ/pℤ)]`. -/
@@ -140,25 +140,25 @@ instance essentiallySmall_cyclicPointwise : EssentiallySmall.{u} (cyclicPointwis
 
 /-- The fppf topology on the pointwise quotient. -/
 abbrev cyclicPointwiseTopology : GrothendieckTopology (cyclicPointwise p 𝒞 hS).obj :=
-  BigFppfOver.associatedTopology 𝒞 _ hS (cyclicPointwise p 𝒞 hS).p .fppf
+  AlgebraicGeometry.BigFppfOver.associatedTopology 𝒞 _ hS (cyclicPointwise p 𝒞 hS).p .fppf
 
 /-- The fppf topology on `[S/(ℤ/pℤ)]`. -/
 abbrev cyclicStackTopology : GrothendieckTopology (cyclicStackModel p 𝒞 hS).obj :=
-  BigFppfOver.associatedTopology 𝒞 _ hS (cyclicStackModel p 𝒞 hS).p .fppf
+  AlgebraicGeometry.BigFppfOver.associatedTopology 𝒞 _ hS (cyclicStackModel p 𝒞 hS).p .fppf
 
 /-- **The pointwise quotient is cover-dense in `[S/(ℤ/pℤ)]`**: so it is in the quotient stack
 (`AlgebraicGeometry.Stack.isCoverDense_pointwiseToQuotientStack`), and the hom-shrinking
 equivalence does not change the images of the sieves in the site. -/
 theorem isCoverDense_cyclicPointwiseInclusion :
     (cyclicPointwiseInclusion p 𝒞 hS).IsCoverDense (cyclicStackTopology p 𝒞 hS) := by
-  have := Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
-  have hQ := Stack.isCoverDense_pointwiseToQuotientStack (cyclicActionGroupoid p 𝒞 hS)
+  have := AlgebraicGeometry.Stack.locallySmall_quotientStack (cyclicActionGroupoid p 𝒞 hS)
+  have hQ := AlgebraicGeometry.Stack.isCoverDense_pointwiseToQuotientStack (cyclicActionGroupoid p 𝒞 hS)
   constructor
   intro y
   have hy := hQ.is_cover (ShrinkHoms.fromShrinkHoms y)
-  rw [Functor.mem_inheritedTopology_iff_functorPushforward _ _
-    (Stack.isFiberedInGroupoids_quotientStack _)] at hy
-  rw [Functor.mem_inheritedTopology_iff_functorPushforward _ _
+  rw [CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward _ _
+    (AlgebraicGeometry.Stack.isFiberedInGroupoids_quotientStack _)] at hy
+  rw [CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward _ _
     (isFiberedInGroupoids_cyclicStackModel p 𝒞 hS)]
   refine GrothendieckTopology.superset_covering _ ?_ hy
   rintro W g ⟨Z, a, h, ⟨d⟩, rfl⟩
@@ -169,7 +169,7 @@ theorem isCoverDense_cyclicPointwiseInclusion :
         fac := ?_ }⟩, ?_⟩
   · change (ShrinkHoms.functor _).map d.lift ≫ (ShrinkHoms.functor _).map d.map = _
     exact ((ShrinkHoms.functor _).map_comp _ _).symm.trans (congrArg _ d.fac)
-  · change h ≫ _ = h ≫ (Stack.quotientStack _).p.map ((equivShrink _).symm (equivShrink _ a))
+  · change h ≫ _ = h ≫ (AlgebraicGeometry.Stack.quotientStack _).p.map ((equivShrink _).symm (equivShrink _ a))
     rw [Equiv.symm_apply_apply]
 
 /-- Pushing a sieve forward along two equal functors gives the same covering condition. -/
@@ -184,9 +184,9 @@ topologies. -/
 instance isDenseSubsite_cyclicPointwiseInclusion :
     (cyclicPointwiseInclusion p 𝒞 hS).IsDenseSubsite (cyclicPointwiseTopology p 𝒞 hS)
       (cyclicStackTopology p 𝒞 hS) :=
-  Functor.isDenseSubsite_inheritedTopology (cyclicPointwise p 𝒞 hS).p (𝟭 _)
+  CategoryTheory.Functor.isDenseSubsite_inheritedTopology (cyclicPointwise p 𝒞 hS).p (𝟭 _)
     (cyclicPointwiseInclusion p 𝒞 hS) (cyclicStackModel p 𝒞 hS).p
-    (BigFppfOver.baseOverTopology 𝒞 _ hS .fppf) (BigFppfOver.baseOverTopology 𝒞 _ hS .fppf)
+    (AlgebraicGeometry.BigFppfOver.baseOverTopology 𝒞 _ hS .fppf) (AlgebraicGeometry.BigFppfOver.baseOverTopology 𝒞 _ hS .fppf)
     (isFiberedInGroupoids_cyclicPointwise p 𝒞 hS) (isFiberedInGroupoids_cyclicStackModel p 𝒞 hS)
     { functorPushforward_mem_iff := fun {_ R} => by
         rw [Sieve.functorPushforward_id]; exact Iff.rfl }
@@ -198,7 +198,7 @@ instance isDenseSubsite_cyclicPointwiseInclusion :
 /-- The structure sheaf of rings of `[S/(ℤ/pℤ)]` on its fppf site: the ring sheaf of the modules
 `Mod(𝒪_𝒳)` of `AlgebraicGeometry.Stack.fppfModules`. -/
 abbrev cyclicStackRing : Sheaf (cyclicStackTopology p 𝒞 hS) RingCat.{u} :=
-  FibredSite.ringStructureSheafCore 𝒞 _ hS (cyclicStackModel p 𝒞 hS).p
+  AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS (cyclicStackModel p 𝒞 hS).p
     (isFiberedInGroupoids_cyclicStackModel p 𝒞 hS) .fppf
 
 /-- The structure sheaf of rings of the pointwise quotient: the restriction of that of
@@ -217,29 +217,29 @@ abbrev cyclicPointwiseRestriction :
 Comparison Lemma for the dense subsite `[S/_p(ℤ/pℤ)] ⥤ [S/(ℤ/pℤ)]`. -/
 instance isEquivalence_cyclicPointwiseRestriction :
     (cyclicPointwiseRestriction p 𝒞 hS).IsEquivalence :=
-  Stack.FibredDenseSubsite.isEquivalence_moduleRestriction (cyclicStackModel p 𝒞 hS).p
+  AlgebraicGeometry.Stack.FibredDenseSubsite.isEquivalence_moduleRestriction (cyclicStackModel p 𝒞 hS).p
     (isFiberedInGroupoids_cyclicStackModel p 𝒞 hS) (cyclicPointwiseInclusion p 𝒞 hS) _ _ _
 
 /-- The ring of sections at an object of the pointwise quotient is the ring of functions of the
 scheme it lies over. -/
 theorem cyclicPointwiseRing_obj_obj (x : (cyclicPointwise p 𝒞 hS).obj) :
     (cyclicPointwiseRing p 𝒞 hS).obj.obj (op x) =
-      (BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj (op ((cyclicPointwise p 𝒞 hS).p.obj x)) :=
+      (AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.obj (op ((cyclicPointwise p 𝒞 hS).p.obj x)) :=
   rfl
 
 /-- The restriction maps of the structure sheaf of the pointwise quotient are those of the
 functions on the schemes the objects lie over. -/
 theorem cyclicPointwiseRing_obj_map {x y : (cyclicPointwise p 𝒞 hS).obj} (f : x ⟶ y) :
     (cyclicPointwiseRing p 𝒞 hS).obj.map f.op =
-      (BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((cyclicPointwise p 𝒞 hS).p.map f).op := by
-  change (BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
+      (AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((cyclicPointwise p 𝒞 hS).p.map f).op := by
+  change (AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
     ((cyclicStackModel p 𝒞 hS).p.map ((cyclicPointwiseInclusion p 𝒞 hS).map f)).op = _
   rw [cyclicStackModel_p_map_cyclicPointwiseInclusion_map]
   rfl
 
 /-- The final object `S` of the big fppf site over `S`. -/
-abbrev cyclicBaseObject : BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS :=
-  Space.baseTerminal 𝒞 _ hS
+abbrev cyclicBaseObject : AlgebraicGeometry.BigFppfOver 𝒞 (Spec (.of (Polynomial k))) hS :=
+  AlgebraicGeometry.Space.baseTerminal 𝒞 _ hS
 
 /-- `S` is the final object of the big fppf site over `S`. -/
 def isTerminalCyclicBaseObject : IsTerminal (cyclicBaseObject 𝒞 hS) :=
@@ -255,7 +255,7 @@ def cyclicPointwiseUnitObject : (cyclicPointwise p 𝒞 hS).obj where
 /-- The ring `Γ(S, 𝒪_S) = k[x]`, the sections of the structure sheaf of the site at its final
 object, read as a commutative ring. -/
 abbrev cyclicBaseRing : Type u :=
-  ↥((BigFppfOver.structureSheaf 𝒞 (Spec (.of (Polynomial k))) hS).obj.obj
+  ↥((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 (Spec (.of (Polynomial k))) hS).obj.obj
     (op (cyclicBaseObject 𝒞 hS)))
 
 /-- `Γ(S, 𝒪_S)` is commutative. -/
@@ -266,7 +266,7 @@ instance : CommRing (cyclicBaseRing 𝒞 hS) :=
 morphism to the final object. -/
 abbrev cyclicBaseRingToSections (x : (cyclicPointwise p 𝒞 hS).obj) :
     cyclicBaseRing 𝒞 hS →+* (cyclicPointwiseRing p 𝒞 hS).obj.obj (op x) :=
-  ((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
+  ((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
     ((isTerminalCyclicBaseObject 𝒞 hS).from
       ((cyclicStackModel p 𝒞 hS).p.obj ((cyclicPointwiseInclusion p 𝒞 hS).obj x))).op).hom
 
@@ -284,9 +284,9 @@ def cyclicPointwiseBaseRingHom :
           ((cyclicStackModel p 𝒞 hS).p.obj ((cyclicPointwiseInclusion p 𝒞 hS).obj y.unop))).op := by
       rw [← op_comp]
       exact congrArg Quiver.Hom.op ((isTerminalCyclicBaseObject 𝒞 hS).hom_ext _ _)
-    change ((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
+    change ((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
       ((cyclicStackModel p 𝒞 hS).p.map ((cyclicPointwiseInclusion p 𝒞 hS).map f.unop)).op).hom
-        (((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((isTerminalCyclicBaseObject 𝒞 hS).from
+        (((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((isTerminalCyclicBaseObject 𝒞 hS).from
           ((cyclicStackModel p 𝒞 hS).p.obj ((cyclicPointwiseInclusion p 𝒞 hS).obj x.unop))).op).hom
             a) = _
     rw [← RingCat.comp_apply, ← Functor.map_comp, hf]
@@ -307,7 +307,7 @@ theorem cyclicPointwiseBaseRingHom_apply (a : cyclicBaseRing 𝒞 hS)
 to the final object. -/
 abbrev cyclicBaseRingToStackSections (x : (cyclicStackModel p 𝒞 hS).obj) :
     cyclicBaseRing 𝒞 hS →+* (cyclicStackRing p 𝒞 hS).obj.obj (op x) :=
-  ((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
+  ((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
     ((isTerminalCyclicBaseObject 𝒞 hS).from ((cyclicStackModel p 𝒞 hS).p.obj x)).op).hom
 
 /-- **The ring map `Γ(S, 𝒪_S) ⟶ Γ(𝒳, 𝒪_𝒳)`**: a function on `S` restricts to every object of
@@ -320,9 +320,9 @@ def cyclicStackBaseRingHom :
         ((isTerminalCyclicBaseObject 𝒞 hS).from ((cyclicStackModel p 𝒞 hS).p.obj y.unop)).op := by
       rw [← op_comp]
       exact congrArg Quiver.Hom.op ((isTerminalCyclicBaseObject 𝒞 hS).hom_ext _ _)
-    change ((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
+    change ((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map
       ((cyclicStackModel p 𝒞 hS).p.map f.unop).op).hom
-        (((BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((isTerminalCyclicBaseObject 𝒞 hS).from
+        (((AlgebraicGeometry.BigFppfOver.structureSheaf 𝒞 _ hS).obj.map ((isTerminalCyclicBaseObject 𝒞 hS).from
           ((cyclicStackModel p 𝒞 hS).p.obj x.unop)).op).hom a) = _
     rw [← RingCat.comp_apply, ← Functor.map_comp, hf]
     rfl⟩
@@ -347,11 +347,11 @@ abbrev cyclicBaseStackTerminal : Over (cyclicBaseObject 𝒞 hS) :=
 direct image of modules at the universe of the schemes, evaluated at the final object of the
 total category of `S`, as modules over `Γ(S, 𝒪_S)`. -/
 abbrev cyclicPushforwardSections.{w} :
-    Stack.fppfModules 𝒞 _ hS (cyclicClassifyingStack.{u, w} p 𝒞 hS) ⥤
-      ModuleCat.{u} ((FibredSite.ringStructureSheafCore 𝒞 _ hS (baseStack.{u, w} 𝒞 hS).val.val.p
+    AlgebraicGeometry.Stack.fppfModules 𝒞 _ hS (cyclicClassifyingStack.{u, w} p 𝒞 hS) ⥤
+      ModuleCat.{u} ((AlgebraicGeometry.FibredSite.ringStructureSheafCore 𝒞 _ hS (baseStack.{u, w} 𝒞 hS).val.val.p
         (baseStack.{u, w} 𝒞 hS).val.isFiberedInGroupoids .fppf).obj.obj
           (op (cyclicBaseStackTerminal 𝒞 hS : (baseStack.{u, w} 𝒞 hS).val.val.obj))) :=
-  Stack.fppfModulesPushforward 𝒞 _ hS (cyclicStructureMorphism.{u, w} p 𝒞 hS) ⋙
+  AlgebraicGeometry.Stack.fppfModulesPushforward 𝒞 _ hS (cyclicStructureMorphism.{u, w} p 𝒞 hS) ⋙
     SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _
       (op (cyclicBaseStackTerminal 𝒞 hS : (baseStack.{u, w} 𝒞 hS).val.val.obj))
 
@@ -359,19 +359,19 @@ end Stacks.Examples.UnboundedDerivedPushforward
 
 namespace AlgebraicGeometry.Stack
 
-attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] Stacks.AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
-attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology
-  enoughInjectives_fppfSiteModules_of_essentiallySmall
-  SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
+attribute [local instance] Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology
+  Stacks.AlgebraicGeometry.Stack.enoughInjectives_fppfSiteModules_of_essentiallySmall
+  Stacks.SheafOfModules.isGrothendieckAbelian_of_essentiallySmall
 
 /-- The sections at an object of the direct image of modules along a `1`-morphism of algebraic
 stacks depend additively on the module. -/
-theorem fppfModulesPushforward_comp_evaluation_additive.{w} {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.fppfModulesPushforward_comp_evaluation_additive.{w} {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
+    {S : Scheme.{u}} {hS : B.Contains S} {𝒳 𝒴 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (y : 𝒴.val.val.obj) :
-    (fppfModulesPushforward B S hS f ⋙ SheafOfModules.forget _ ⋙
+    (Stacks.AlgebraicGeometry.Stack.fppfModulesPushforward B S hS f ⋙ SheafOfModules.forget _ ⋙
       PresheafOfModules.evaluation _ (op y)).Additive :=
   inferInstance
 
@@ -379,12 +379,12 @@ end AlgebraicGeometry.Stack
 
 namespace Stacks.Examples.UnboundedDerivedPushforward
 
-variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : BigFppfSite.{u})
+variable (p : ℕ) [NeZero p] {k : Type u} [Field k] (𝒞 : AlgebraicGeometry.BigFppfSite.{u})
   (hS : 𝒞.Contains (Spec (.of (Polynomial k))))
 
 /-- `Γ(S, f_* -)` is additive. -/
 instance cyclicPushforwardSections_additive.{w} :
     (cyclicPushforwardSections.{u, w} p 𝒞 hS).Additive :=
-  Stack.fppfModulesPushforward_comp_evaluation_additive _ _
+  AlgebraicGeometry.Stack.fppfModulesPushforward_comp_evaluation_additive _ _
 
 end Stacks.Examples.UnboundedDerivedPushforward

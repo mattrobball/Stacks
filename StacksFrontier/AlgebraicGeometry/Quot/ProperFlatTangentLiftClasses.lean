@@ -27,16 +27,18 @@ the first step of the identification `T_x(M) = Ext¹(L_{X/A}, 𝒪_X ⊗_A M)` o
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 variable (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
@@ -55,3 +57,4 @@ def properFlatLiftClassesEquivDeformationClasses (M : SiteModule A B) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,17 +35,19 @@ affine, the relative Mayer–Vietoris sequence of Stacks 08JK
   direct images, and faithfulness of restriction to a surjective chart.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasInjectiveResolutions_modules
 
@@ -53,7 +55,7 @@ attribute [local instance 5000] modulePushforward_additive
 
 attribute [local instance] etaleModulePullback_additive
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -68,7 +70,7 @@ local instance (priority := high) hasPullback_presheaf_HigherDirectImageBound
 /-- A uniform vanishing bound for the higher direct images of quasi-coherent modules along a
 morphism of algebraic spaces. -/
 abbrev HasBoundedHigherDirectImages {Y T : AlgebraicSpaces B S hS} (h : Y ⟶ T) : Prop :=
-  ∃ N : ℕ, ∀ G : Modules.{u, u} B S hS Y.obj Y.property, G.IsQuasicoherentOnSite → ∀ p : ℕ, N ≤ p →
+  ∃ N : ℕ, ∀ G : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite G) → ∀ p : ℕ, N ≤ p →
     IsZero (((modulePushforward B S hS h).rightDerived p).obj G)
 
 /-- The property propagated by the induction: a uniform vanishing bound for the higher direct
@@ -81,11 +83,11 @@ abbrev HigherDirectImageBounded {X T : AlgebraicSpaces B S hS} (h : X ⟶ T)
 /-- **The higher direct images of quasi-coherent modules along a morphism from a
 quasi-compact quasi-separated algebraic space to an affine one vanish above a fixed degree.** -/
 theorem exists_isZero_rightDerived_modulePushforward_of_isAffineSpace
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X T : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X T : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hT : IsAffineSpace B S hS T.obj) (h : X ⟶ T) :
     ∃ N : ℕ,
-      ∀ G : Modules.{u, u} B S hS X.obj X.property, G.IsQuasicoherentOnSite → ∀ p : ℕ, N ≤ p →
+      ∀ G : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite G) → ∀ p : ℕ, N ≤ p →
       IsZero (((modulePushforward B S hS h).rightDerived p).obj G) := by
   have key := qcqs_induction_on_self B S hS hZ X hXqc hXqs (HigherDirectImageBounded B S hS h)
     (fun V hV hY => show HasBoundedHigherDirectImages B S hS _ from ⟨1, fun G hG p hp =>
@@ -132,7 +134,7 @@ theorem exists_isZero_rightDerived_modulePushforward_of_isAffineSpace
   rwa [e] at this
 
 /-- A faithful additive functor reflects zero objects. -/
-theorem _root_.CategoryTheory.Functor.isZero_of_isZero_obj_of_faithful {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.isZero_of_isZero_obj_of_faithful {C D : Type*} [Category* C]
     [Category* D] [Preadditive C] [Preadditive D] (F : C ⥤ D) [F.Faithful] [F.Additive] {M : C}
     (h : IsZero (F.obj M)) : IsZero M :=
   (IsZero.iff_id_eq_zero M).2 <| F.map_injective <| by
@@ -145,11 +147,11 @@ along the base change `V ×_Y X ⟶ V` of the restriction of `𝓕` (Stacks 03LX
 the bound of `exists_isZero_rightDerived_modulePushforward_of_isAffineSpace`, and restriction to a
 surjective étale chart is faithful. -/
 theorem exists_isZero_rightDerived_modulePushforward_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) :
     ∃ N : ℕ,
-      ∀ G : Modules.{u, u} B S hS X.obj X.property, G.IsQuasicoherentOnSite → ∀ p : ℕ, N ≤ p →
+      ∀ G : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite G) → ∀ p : ℕ, N ≤ p →
       IsZero (((modulePushforward B S hS f).rightDerived p).obj G) := by
   obtain ⟨U, g₀, hU, hsurj, het⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y.obj Y.property).1 hYqc
@@ -169,7 +171,7 @@ theorem exists_isZero_rightDerived_modulePushforward_of_qcqs
   refine ⟨N, fun G hG p hp => ?_⟩
   have := faithful_etaleModulePullback.{u, u} B S hS U g het hsurj
   have := etaleModulePullback_additive.{u, u} B S hS g het
-  refine (etaleModulePullback.{u, u} B S hS g het).isZero_of_isZero_obj_of_faithful ?_
+  refine (CategoryTheory.Functor.isZero_of_isZero_obj_of_faithful (etaleModulePullback.{u, u} B S hS g het)) ?_
   refine IsZero.of_iso ?_
     ((moduleHigherPushforwardEtaleBaseChangeIso B S hS _ _ f g sq het p).app G).symm
   exact hN _ (isQuasicoherentOnSite_etaleModulePullback B S hS _ _ G hG) p hp
@@ -177,3 +179,4 @@ theorem exists_isZero_rightDerived_modulePushforward_of_qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

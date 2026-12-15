@@ -51,39 +51,41 @@ Quasi-coherence of the structure sheaf is
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The structure sheaf, as a module over itself, is a free sheaf on one generator. -/
-noncomputable abbrev structureSheafFreeIso (X : Scheme.{u}) :
+noncomputable abbrev structureSheafFreeIso (X : AlgebraicGeometry.Scheme.{u}) :
     SheafOfModules.free (R := X.ringCatSheaf) PUnit.{u + 1} ≅
       SheafOfModules.unit.{u} X.ringCatSheaf :=
   Limits.coproductUniqueIso (fun _ : PUnit.{u + 1} ↦ SheafOfModules.unit.{u} X.ringCatSheaf)
 
 /-- The forward morphism of `structureSheafFreeIso X` is an isomorphism. -/
-instance (X : Scheme.{u}) : IsIso (structureSheafFreeIso X).hom :=
+instance (X : AlgebraicGeometry.Scheme.{u}) : IsIso (structureSheafFreeIso X).hom :=
   (structureSheafFreeIso X).isIso_hom
 
 /-- The forward morphism of `structureSheafFreeIso X` is an epimorphism. -/
-instance (X : Scheme.{u}) : Epi (structureSheafFreeIso X).hom := by infer_instance
+instance (X : AlgebraicGeometry.Scheme.{u}) : Epi (structureSheafFreeIso X).hom := by infer_instance
 
 /-- The canonical single generating section of the structure sheaf as a module. -/
-noncomputable abbrev structureSheafGenerators (X : Scheme.{u}) :
+noncomputable abbrev structureSheafGenerators (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.unit.{u} X.ringCatSheaf).GeneratingSections :=
   (SheafOfModules.free.generatingSections (R := X.ringCatSheaf) PUnit.{u + 1}).ofEpi
     (structureSheafFreeIso X).hom
 
 /-- The canonical generating sections of the structure sheaf are of finite type. -/
-instance (X : Scheme.{u}) : (structureSheafGenerators X).IsFiniteType where
+instance (X : AlgebraicGeometry.Scheme.{u}) : (structureSheafGenerators X).IsFiniteType where
   finite := by
     change Finite PUnit.{u + 1}
     infer_instance
 
 /-- The structure sheaf of a scheme is of finite type as a module over itself. -/
-theorem structureSheaf_isFiniteType (X : Scheme.{u}) :
+theorem structureSheaf_isFiniteType (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.unit.{u} X.ringCatSheaf).IsFiniteType := by
   let G := structureSheafGenerators X
   have _ : G.IsFiniteType := inferInstance
@@ -109,7 +111,7 @@ abbrev PrePureSituation.atPoint (P : PrePureSituation.{u}) (s : P.S) :
 impurity occurs over an elementary étale neighbourhood of that point. -/
 @[stacks 05J4 "part (1)"]
 abbrev IsPureAlong (P : PrePureSituation.{u}) : Prop :=
-  ∀ (D : ImpurityDiagram P) (h : Etale D.g),
+  ∀ (D : ImpurityDiagram P) (h : AlgebraicGeometry.Etale D.g),
     EtaleNeighborhood.IsElementary
         ({ scheme := D.T
            point := D.t
@@ -126,8 +128,8 @@ abbrev IsUniversallyPureAlong (P : PrePureSituation.{u}) : Prop :=
 
 /-- The scheme `X` is pure along the fibre over `s` when its structure sheaf is pure there. -/
 @[stacks 05J4 "part (3)"]
-abbrev IsSchemePureAlong {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (s : S) : Prop :=
+abbrev IsSchemePureAlong {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (s : S) : Prop :=
   IsPureAlong
     ({ S := S
        X := X
@@ -140,8 +142,8 @@ abbrev IsSchemePureAlong {X S : Scheme.{u}} (f : X ⟶ S)
 /-- A finite type quasi-coherent module is universally pure relative to the base if it is
 universally pure along every fibre. -/
 @[stacks 05J4 "part (4)"]
-abbrev IsUniversallyPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules)
+abbrev IsUniversallyPureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] : Prop :=
   ∀ s : S, IsUniversallyPureAlong
     ({ S := S
@@ -153,8 +155,8 @@ abbrev IsUniversallyPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
 /-- A finite type quasi-coherent module is pure relative to the base if it is pure along every
 fibre. -/
 @[stacks 05J4 "part (5)"]
-abbrev IsPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] (F : X.Modules)
+abbrev IsPureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] (F : X.Modules)
     [F.IsFiniteType] [F.IsQuasicoherent] : Prop :=
   ∀ s : S, IsPureAlong
     ({ S := S
@@ -166,8 +168,9 @@ abbrev IsPureRelative {X S : Scheme.{u}} (f : X ⟶ S)
 /-- The scheme `X` is pure relative to `S` when its structure sheaf is pure relative to the
 base. -/
 @[stacks 05J4 "part (6)"]
-abbrev IsSchemePureRelative {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] : Prop :=
+abbrev IsSchemePureRelative {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] : Prop :=
   ∀ s : S, IsSchemePureAlong f s
 
 end AlgebraicGeometry
+end Stacks

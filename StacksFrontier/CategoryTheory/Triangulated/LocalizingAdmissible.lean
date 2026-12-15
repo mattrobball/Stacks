@@ -78,41 +78,43 @@ triangulated category with a compactly generated localizing subcategory.
 * `CategoryTheory.ObjectProperty.isEquivalence_rightOrthogonal_localizingClosure_ι_comp`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Opposite Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pretriangulated
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- An object which satisfies a property and is right orthogonal to it is a zero object: its
 identity is a morphism from an object of the property, hence vanishes. -/
-lemma isZero_of_prop_of_rightOrthogonal (P : ObjectProperty C) {X : C} (hX : P X)
+lemma isZero_of_prop_of_rightOrthogonal (P : CategoryTheory.ObjectProperty C) {X : C} (hX : P X)
     (hX' : P.rightOrthogonal X) : IsZero X :=
   (IsZero.iff_id_eq_zero X).2 (hX' (𝟙 X) hX)
 
-omit [HasZeroObject C] [HasShift C ℤ] [∀ (n : ℤ), (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- An object of a full subcategory is a zero object as soon as the object of the ambient
 category underlying it is. -/
-lemma isZero_fullSubcategory_of_isZero_obj {P : ObjectProperty C}
+lemma isZero_fullSubcategory_of_isZero_obj {P : CategoryTheory.ObjectProperty C}
     {Y : P.FullSubcategory} (hY : IsZero Y.obj) : IsZero Y := by
   rw [IsZero.iff_id_eq_zero]
-  exact ObjectProperty.hom_ext _ (hY.eq_of_src _ _)
+  exact CategoryTheory.ObjectProperty.hom_ext _ (hY.eq_of_src _ _)
 
-variable [IsTriangulated C] [HasCoproducts.{v} C] {ι : Type v} (G : ι → C)
+variable [CategoryTheory.IsTriangulated C] [HasCoproducts.{v} C] {ι : Type v} (G : ι → C)
 
 /-- A generator, read as an object of the localizing subcategory it helps generate. -/
-def localizingClosureGen (i : ι) : (ofObj G).localizingClosure.{v}.FullSubcategory :=
-  ⟨G i, le_localizingClosure _ _ (ofObj_apply G i)⟩
+def localizingClosureGen (i : ι) : (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).FullSubcategory :=
+  ⟨G i, le_localizingClosure _ _ (CategoryTheory.ObjectProperty.ofObj_apply G i)⟩
 
-omit [IsTriangulated C] [HasCoproducts C] in
+omit [CategoryTheory.IsTriangulated C] [HasCoproducts C] in
 /-- The object of `C` underlying `localizingClosureGen G i` is `G i`. -/
 @[simp]
 lemma localizingClosureGen_obj (i : ι) : (localizingClosureGen G i).obj = G i := rfl
@@ -120,30 +122,30 @@ lemma localizingClosureGen_obj (i : ι) : (localizingClosureGen G i).obj = G i :
 section
 
 variable [∀ (i : ι) (α : Type v),
-  PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op (G i)))]
+  PreservesColimitsOfShape (CategoryTheory.Discrete α) (CategoryTheory.preadditiveCoyoneda.obj (op (G i)))]
 
-omit [IsTriangulated C] [HasCoproducts C]
+omit [CategoryTheory.IsTriangulated C] [HasCoproducts C]
   [∀ (i : ι) (α : Type v),
-    PreservesColimitsOfShape (Discrete α) (preadditiveCoyoneda.obj (op (G i)))] in
+    PreservesColimitsOfShape (CategoryTheory.Discrete α) (CategoryTheory.preadditiveCoyoneda.obj (op (G i)))] in
 /-- Inside the localizing subcategory it generates, the family `G` is a generating family: an
 object `Y` of `N` receiving only zero morphisms from the shifts of the `G i` lies in `N^⊥` by
 `ObjectProperty.rightOrthogonal_localizingClosure_iff`, and an object of `N ⊓ N^⊥` is zero. -/
 lemma isZero_of_rightOrthogonal_shiftClosure_localizingClosureGen
-    (Y : (ofObj G).localizingClosure.{v}.FullSubcategory)
-    (hY : ((ofObj (localizingClosureGen G)).shiftClosure ℤ).rightOrthogonal Y) :
+    (Y : (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).FullSubcategory)
+    (hY : ((CategoryTheory.ObjectProperty.ofObj (localizingClosureGen G)).shiftClosure ℤ).rightOrthogonal Y) :
     IsZero Y := by
-  rw [rightOrthogonal_shiftClosure_ofObj_iff] at hY
+  rw [Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff] at hY
   refine isZero_fullSubcategory_of_isZero_obj
     (isZero_of_prop_of_rightOrthogonal _ Y.property ?_)
   rw [rightOrthogonal_localizingClosure_iff]
   rintro _ ⟨i⟩ n f
-  have e := ((ofObj G).localizingClosure.{v}.ι.commShiftIso (A := ℤ) n).app
+  have e := ((CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι.commShiftIso (A := ℤ) n).app
     (localizingClosureGen G i)
   have h0 : e.hom ≫ f = 0 := by
-    have h := hY i n ((ofObj G).localizingClosure.{v}.fullyFaithfulι.preimage (e.hom ≫ f))
-    rw [← (ofObj G).localizingClosure.{v}.fullyFaithfulι.map_preimage (e.hom ≫ f), h]
-    exact (ofObj G).localizingClosure.{v}.ι.map_zero _ _
-  refine (cancel_epi e.hom).1 ?_
+    have h := hY i n ((CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).fullyFaithfulι.preimage (e.hom ≫ f))
+    rw [← (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).fullyFaithfulι.map_preimage (e.hom ≫ f), h]
+    exact (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι.map_zero _ _
+  refine (CategoryTheory.cancel_epi e.hom).1 ?_
   simpa using h0
 
 /-- **A localizing subcategory generated by a set of compact objects is right admissible.**
@@ -151,56 +153,56 @@ Brown representability [Stacks, Tag 0A8G] applied to the inclusion
 `N.ι : N.FullSubcategory ⥤ C`, which is exact and preserves coproducts, and whose source is
 triangulated, has coproducts, and is compactly generated by the family `G` read inside `N`. -/
 theorem isRightAdmissible_localizingClosure :
-    (ofObj G).localizingClosure.{v}.IsRightAdmissible := by
-  have hcop : HasCoproducts.{v} (ofObj G).localizingClosure.{v}.FullSubcategory :=
+    (IsRightAdmissible (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G))) := by
+  have hcop : HasCoproducts.{v} (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).FullSubcategory :=
     ⟨fun α ↦ inferInstance⟩
   have hpres : ∀ α : Type v,
-      PreservesColimitsOfShape (Discrete α) (ofObj G).localizingClosure.{v}.ι :=
+      PreservesColimitsOfShape (CategoryTheory.Discrete α) (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι :=
     fun α ↦ inferInstance
-  have hcompact : ∀ (i : ι) (α : Type v), PreservesColimitsOfShape (Discrete α)
-      (preadditiveCoyoneda.obj (op (localizingClosureGen G i))) := by
+  have hcompact : ∀ (i : ι) (α : Type v), PreservesColimitsOfShape (CategoryTheory.Discrete α)
+      (CategoryTheory.preadditiveCoyoneda.obj (op (localizingClosureGen G i))) := by
     intro i α
-    have : PreservesColimitsOfShape (Discrete α)
-        (preadditiveCoyoneda.obj (op (localizingClosureGen G i).obj)) :=
-      inferInstanceAs (PreservesColimitsOfShape (Discrete α)
-        (preadditiveCoyoneda.obj (op (G i))))
+    have : PreservesColimitsOfShape (CategoryTheory.Discrete α)
+        (CategoryTheory.preadditiveCoyoneda.obj (op (localizingClosureGen G i).obj)) :=
+      inferInstanceAs (PreservesColimitsOfShape (CategoryTheory.Discrete α)
+        (CategoryTheory.preadditiveCoyoneda.obj (op (G i))))
     exact preservesColimitsOfShape_discrete_preadditiveCoyoneda_op _ _ α
   obtain ⟨R, adj, _, _⟩ :=
     Pretriangulated.exists_isTriangulated_rightAdjoint_of_compactlyGenerated
-      (ofObj G).localizingClosure.{v}.ι
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι
       (localizingClosureGen G) (isZero_of_rightOrthogonal_shiftClosure_localizingClosureGen G)
-  have : (ofObj G).localizingClosure.{v}.ι.IsLeftAdjoint := ⟨R, ⟨adj⟩⟩
+  have : (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).ι.IsLeftAdjoint := ⟨R, ⟨adj⟩⟩
   exact ⟨⟩
 
 /-- The [Stacks, Tag 0H0P] package for the pair `(N, N^⊥)`, with the first of its equivalent
 conditions discharged by `ObjectProperty.isRightAdmissible_localizingClosure`. -/
 private lemma tfae_localizingClosure_rightOrthogonal :
-    ((ofObj G).localizingClosure.{v}.rightOrthogonal.IsLeftAdmissible ∧
-        (ofObj G).localizingClosure.{v} =
-          (ofObj G).localizingClosure.{v}.rightOrthogonal.leftOrthogonal) ∧
-      (ofObj G).localizingClosure.{v} ≤
-          (ofObj G).localizingClosure.{v}.rightOrthogonal.leftOrthogonal ∧
-        (ofObj G).localizingClosure.{v}.extensionProduct
-          (ofObj G).localizingClosure.{v}.rightOrthogonal = ⊤ := by
+    ((IsLeftAdmissible (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal) ∧
+        (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)) =
+          (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal.leftOrthogonal) ∧
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)) ≤
+          (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal.leftOrthogonal ∧
+        (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).extensionProduct
+          (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal = ⊤ := by
   have h := (tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp.{0,
-    0, v, u} (ofObj G).localizingClosure.{v}
-    (ofObj G).localizingClosure.{v}.rightOrthogonal).1
-  have h1 : (ofObj G).localizingClosure.{v}.IsRightAdmissible ∧
-      (ofObj G).localizingClosure.{v}.rightOrthogonal =
-        (ofObj G).localizingClosure.{v}.rightOrthogonal :=
+    0, v, u} (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G))
+    (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal).1
+  have h1 : (IsRightAdmissible (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G))) ∧
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal =
+        (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal :=
     ⟨isRightAdmissible_localizingClosure G, rfl⟩
   exact ⟨(h.out 1 2).1 h1, (h.out 1 3).1 h1⟩
 
 /-- **The local objects form a left admissible subcategory**, so the inclusion
 `N^⊥.ι` has a left adjoint: the reflector of [Stacks, Tag 09LK], step 1. -/
 theorem isLeftAdmissible_rightOrthogonal_localizingClosure :
-    (ofObj G).localizingClosure.{v}.rightOrthogonal.IsLeftAdmissible :=
+    (IsLeftAdmissible (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal) :=
   (tfae_localizingClosure_rightOrthogonal G).1.1
 
 /-- The localizing subcategory is recovered as the left orthogonal of its right orthogonal. -/
 theorem localizingClosure_eq_leftOrthogonal_rightOrthogonal :
-    (ofObj G).localizingClosure.{v} =
-      (ofObj G).localizingClosure.{v}.rightOrthogonal.leftOrthogonal :=
+    (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)) =
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal.leftOrthogonal :=
   (tfae_localizingClosure_rightOrthogonal G).1.2
 
 /-- **Every object is an extension of a local object by an object of `N`**: this is the
@@ -208,22 +210,22 @@ hypothesis `N ⋆ N^⊥ = ⊤` that the existence of the reflector is equivalent
 says that every `X` fits in a distinguished triangle `X' ⟶ X ⟶ Y ⟶ X'⟦1⟧` with `X'` in `N`
 and `Y` in `N^⊥`. -/
 theorem extensionProduct_localizingClosure_rightOrthogonal_eq_top :
-    (ofObj G).localizingClosure.{v}.extensionProduct
-      (ofObj G).localizingClosure.{v}.rightOrthogonal = ⊤ :=
+    (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).extensionProduct
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal = ⊤ :=
   (tfae_localizingClosure_rightOrthogonal G).2.2
 
 /-- **The local objects are the Verdier quotient `C/N`.** For any localization `L` of `C` at
 the class of morphisms whose cone lies in `N`, the composite `N^⊥.ι ⋙ L` is an equivalence,
 and a left adjoint of `N^⊥.ι` is obtained by factoring through `L`. -/
 theorem isEquivalence_rightOrthogonal_localizingClosure_ι_comp
-    {Q : Type w} [Category.{w'} Q] (L : C ⥤ Q)
-    [L.IsLocalization (ofObj G).localizingClosure.{v}.trW] :
-    ((ofObj G).localizingClosure.{v}.rightOrthogonal.ι ⋙ L).IsEquivalence ∧
-      ∃ F : Q ⥤ (ofObj G).localizingClosure.{v}.rightOrthogonal.FullSubcategory,
-        Nonempty (L ⋙ F ⊣ (ofObj G).localizingClosure.{v}.rightOrthogonal.ι) :=
+    {Q : Type w} [CategoryTheory.Category.{w'} Q] (L : C ⥤ Q)
+    [L.IsLocalization (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).trW] :
+    ((CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal.ι ⋙ L).IsEquivalence ∧
+      ∃ F : Q ⥤ (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal.FullSubcategory,
+        Nonempty (L ⋙ F ⊣ (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal.ι) :=
   ((tfae_isRightAdmissible_isLeftAdmissible_extensionProduct_and_isEquivalence_ι_comp.{w', w, v, u}
-      (ofObj G).localizingClosure.{v}
-      (ofObj G).localizingClosure.{v}.rightOrthogonal).2
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G))
+      (CategoryTheory.ObjectProperty.localizingClosure.{v} (CategoryTheory.ObjectProperty.ofObj G)).rightOrthogonal).2
     (tfae_localizingClosure_rightOrthogonal G).2.1
     (extensionProduct_localizingClosure_rightOrthogonal_eq_top G)).2 L
 
@@ -232,3 +234,4 @@ end
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

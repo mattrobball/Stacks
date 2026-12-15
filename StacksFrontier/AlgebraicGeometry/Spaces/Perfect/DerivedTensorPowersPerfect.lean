@@ -44,15 +44,15 @@ being stable under the derived tensor product.
 * [Stacks Project, Tag 09JB](https://stacks.math.columbia.edu/tag/09JB)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
 attribute [local instance]
-  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+  Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -64,45 +64,45 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-- **The dual of a perfect object of `D(𝒪_X)` is perfect** (Stacks 08JJ). -/
-theorem isPerfect_derivedDual (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPerfect E) :
-    (smallEtaleRingedSite B S hS F hF).IsPerfect (derivedDual B S hS F hF E) :=
-  RingedSite.isPerfect_essentiallySmallDerivedDual _ E hE
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPerfect_derivedDual (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF))
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect E) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect (Stacks.AlgebraicGeometry.Space.derivedDual B S hS F hF E) :=
+  Stacks.AlgebraicGeometry.RingedSite.isPerfect_essentiallySmallDerivedDual _ E hE
 
 /-- **The derived tensor product of two perfect objects of `D(𝒪_X)` is perfect**
 (Stacks 09JB). -/
-theorem isPerfect_derivedTensorProductFunctor_obj_obj
-    (E E' : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPerfect E)
-    (hE' : (smallEtaleRingedSite B S hS F hF).IsPerfect E') :
-    (smallEtaleRingedSite B S hS F hF).IsPerfect
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPerfect_derivedTensorProductFunctor_obj_obj
+    (E E' : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF))
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect E)
+    (hE' : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect E') :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect
       (((Stacks.SheafOfModules.derivedTensorProductFunctor
-        (smallEtaleRingedSite B S hS F hF)).obj E).obj E') :=
-  RingedSite.isPerfect_derivedTensorProduct_of_essentiallySmall _ _ E E' hE hE'
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF)).obj E).obj E') :=
+  Stacks.AlgebraicGeometry.RingedSite.isPerfect_derivedTensorProduct_of_essentiallySmall _ _ E E' hE hE'
 
 /-- **An integer tensor power of a perfect object of `D(𝒪_X)` is perfect.** -/
-theorem isPerfect_derivedTensorPower (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : (smallEtaleRingedSite B S hS F hF).IsPerfect E) (n : ℤ) :
-    (smallEtaleRingedSite B S hS F hF).IsPerfect (derivedTensorPower B S hS F hF E n) := by
-  simpa [derivedTensorPowerProduct_eq] using
-    derivedTensorPowerProduct_mem (r := 1) (E := fun _ => E)
-      (smallEtaleRingedSite B S hS F hF).IsPerfect (isPerfect_derivedStructureSheaf B S hS F hF)
-      isPerfect_derivedTensorProductFunctor_obj_obj (fun _ => hE)
-      (fun _ => isPerfect_derivedDual E hE) (fun _ => n)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPerfect_derivedTensorPower (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF))
+    (hE : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect E) (n : ℤ) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect (Stacks.AlgebraicGeometry.Space.derivedTensorPower B S hS F hF E n) := by
+  simpa [Stacks.AlgebraicGeometry.Space.derivedTensorPowerProduct_eq] using
+    Stacks.AlgebraicGeometry.Space.derivedTensorPowerProduct_mem (r := 1) (E := fun _ => E)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect (Stacks.AlgebraicGeometry.Space.isPerfect_derivedStructureSheaf B S hS F hF)
+      Stacks.AlgebraicGeometry.Space.isPerfect_derivedTensorProductFunctor_obj_obj (fun _ => hE)
+      (fun _ => Stacks.AlgebraicGeometry.Space.isPerfect_derivedDual E hE) (fun _ => n)
 
 /-- **The objects `E_1^{⊗ n_1} ⊗ ⋯ ⊗ E_r^{⊗ n_r}` of `D(𝒪_X)` are perfect** when
 `E_1, …, E_r` are perfect: perfectness holds for `𝒪_X`, for each `E_j` and for each dual
 `E_j^∨`, and it is stable under the derived tensor product. -/
-theorem isPerfect_derivedTensorPowerProduct {r : ℕ}
-    (E : Fin r → DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : ∀ j, (smallEtaleRingedSite B S hS F hF).IsPerfect (E j)) (n : Fin r → ℤ) :
-    (smallEtaleRingedSite B S hS F hF).IsPerfect (derivedTensorPowerProduct B S hS F hF E n) :=
-  derivedTensorPowerProduct_mem _ (isPerfect_derivedStructureSheaf B S hS F hF)
-    isPerfect_derivedTensorProductFunctor_obj_obj hE (fun j => isPerfect_derivedDual _ (hE j)) n
+theorem _root_.Stacks.AlgebraicGeometry.Space.isPerfect_derivedTensorPowerProduct {r : ℕ}
+    (E : Fin r → DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF))
+    (hE : ∀ j, (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect (E j)) (n : Fin r → ℤ) :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).IsPerfect (Stacks.AlgebraicGeometry.Space.derivedTensorPowerProduct B S hS F hF E n) :=
+  Stacks.AlgebraicGeometry.Space.derivedTensorPowerProduct_mem _ (Stacks.AlgebraicGeometry.Space.isPerfect_derivedStructureSheaf B S hS F hF)
+    Stacks.AlgebraicGeometry.Space.isPerfect_derivedTensorProductFunctor_obj_obj hE (fun j => Stacks.AlgebraicGeometry.Space.isPerfect_derivedDual _ (hE j)) n
 
 end AlgebraicGeometry.Space
 

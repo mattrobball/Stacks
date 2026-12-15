@@ -32,6 +32,7 @@ of perfect objects. Its derived pullback to `X` is `Rf_*𝒪_U` by Tor independe
 * [Stacks Project, Tag 0CRW](https://stacks.math.columbia.edu/tag/0CRW)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -42,11 +43,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
@@ -69,29 +71,29 @@ variable {B : BigFppfSite.{u}}
 countable sections over the affine étale charts**: such a chart is the spectrum of an algebra of
 finite type over the ring. -/
 theorem countable_ringSheaf_obj_of_countable {A₀ : Type u} [CommRing A₀] [Countable A₀]
-    {hA₀ : B.Contains (Spec (.of A₀))} (Y : AlgebraicSpaces B (Spec (.of A₀)) hA₀)
+    {hA₀ : B.Contains (AlgebraicGeometry.Spec (.of A₀))} (Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A₀)) hA₀)
     (p : Y.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA₀))))
-    (hp : IsLocallyOfFinitePresentation B (Spec (.of A₀)) hA₀ p)
-    (V : SmallEtale B (Spec (.of A₀)) hA₀ Y.obj) (hV : IsAffineChart B (Spec (.of A₀)) hA₀
+    (hp : IsLocallyOfFinitePresentation B (AlgebraicGeometry.Spec (.of A₀)) hA₀ p)
+    (V : SmallEtale B (AlgebraicGeometry.Spec (.of A₀)) hA₀ Y.obj) (hV : IsAffineChart B (AlgebraicGeometry.Spec (.of A₀)) hA₀
         Y.obj V) :
     Countable (((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B (Spec (.of A₀)) hA₀ Y.obj Y.property).O)).obj.obj
+      (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A₀)) hA₀ Y.obj Y.property).O)).obj.obj
       (op V)) := by
-  let W := (SmallEtale.toOver B (Spec (.of A₀)) hA₀ Y.obj).obj V
-  have hlfp : LocallyOfFinitePresentation (B.inclusion.map W.hom) :=
+  let W := (SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A₀)) hA₀ Y.obj).obj V
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map W.hom) :=
     holdsOnEveryEtaleChart_structure_chart B _ p hp _
-      (presheaf_etale_of_isEtale B (Spec (.of A₀)) hA₀
-        (isEtale_chartToSpace B (Spec (.of A₀)) hA₀ Y V))
-  have : IsAffine (B.inclusion.obj W.left) := hV
-  have : IsAffine (B.inclusion.obj (B.obj hA₀)) := inferInstanceAs (IsAffine (Spec (.of A₀)))
+      (presheaf_etale_of_isEtale B (AlgebraicGeometry.Spec (.of A₀)) hA₀
+        (isEtale_chartToSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ Y V))
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj W.left) := hV
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (B.obj hA₀)) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A₀)))
   have : Countable Γ(B.inclusion.obj (B.obj hA₀), ⊤) :=
-    (Scheme.ΓSpecIso (CommRingCat.of A₀)).commRingCatIsoToRingEquiv.toEquiv.injective.countable
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A₀)).commRingCatIsoToRingEquiv.toEquiv.injective.countable
   let := (B.inclusion.map W.hom).appTop.hom.toAlgebra
   have : Algebra.FiniteType Γ(B.inclusion.obj (B.obj hA₀), ⊤) Γ(B.inclusion.obj W.left, ⊤) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).1 inferInstance
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType)).1 inferInstance
   exact countable_of_finiteType Γ(B.inclusion.obj (B.obj hA₀), ⊤) Γ(B.inclusion.obj W.left, ⊤)
 
-variable {S : Scheme.{u}} {hS : B.Contains S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The cohomology sheaves of `𝒪_X[0]` have countable sections over the affine étale charts**
 when `𝒪_X` does. -/
@@ -158,7 +160,7 @@ theorem exists_isHomotopyColimit_isPerfect_derivedPushforward_of_countable
         (smallEtaleRingedSite B S hS U.obj U.property).O)).obj.obj (op V))) :
     ∃ F : ℕ ⥤ DerivedCategory (Modules.{u, u} B S hS X.obj X.property),
       (∀ n, (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect (F.obj n)) ∧
-        IsHomotopyColimit F ((derivedModulePushforward B S hS f).obj (structureDerived U)) :=
+        CategoryTheory.Pretriangulated.IsHomotopyColimit F ((derivedModulePushforward B S hS f).obj (structureDerived U)) :=
   exists_isHomotopyColimit_isPerfect_of_countable_hom X hXqc hXqs hOX
     ⟨_, qcohDerived_derivedModulePushforward_obj B S hS f hfqc hfqs _
       (qcohDerived_singleFunctor_structureModule (X := U.obj) (hX := U.property))⟩
@@ -168,7 +170,7 @@ theorem exists_isHomotopyColimit_isPerfect_derivedPushforward_of_countable
 
 section Transport
 
-variable {T : Scheme.{u}} {hT : B.Contains T} (g : B.obj hT ⟶ B.obj hS)
+variable {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T} (g : B.obj hT ⟶ B.obj hS)
 
 open DerivedChow
 
@@ -188,14 +190,14 @@ theorem exists_isHomotopyColimit_isPerfect_derivedPushforward_of_restrict
     (hθ : θU ≫ restrictHom g f₀ = f ≫ θX)
     (F₀ : ℕ ⥤ DerivedCategory (Modules.{u, u} B S hS X₀.obj X₀.property))
     (hF₀ : ∀ n, (smallEtaleRingedSite B S hS X₀.obj X₀.property).IsPerfect (F₀.obj n))
-    (h : IsHomotopyColimit F₀ ((derivedModulePushforward B S hS f₀).obj (structureDerived U₀))) :
+    (h : CategoryTheory.Pretriangulated.IsHomotopyColimit F₀ ((derivedModulePushforward B S hS f₀).obj (structureDerived U₀))) :
     ∃ F : ℕ ⥤ DerivedCategory (Modules.{u, u} B T hT X.obj X.property),
       (∀ n, (smallEtaleRingedSite B T hT X.obj X.property).IsPerfect (F.obj n)) ∧
-        IsHomotopyColimit F ((derivedModulePushforward B T hT f).obj (structureDerived U)) := by
+        CategoryTheory.Pretriangulated.IsHomotopyColimit F ((derivedModulePushforward B T hT f).obj (structureDerived U)) := by
   let κX : relocalizeSpace B hT hS g (relocalizeRestrictSpace g X₀) ⟶ X₀ :=
-    ObjectProperty.homMk (OverShriek.relocalizeRestrictCounit g _)
+    ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictCounit g _)
   let κU : relocalizeSpace B hT hS g (relocalizeRestrictSpace g U₀) ⟶ U₀ :=
-    ObjectProperty.homMk (OverShriek.relocalizeRestrictCounit g _)
+    ObjectProperty.homMk (CategoryTheory.OverShriek.relocalizeRestrictCounit g _)
   let Φ₁ : DerivedCategory (Modules.{u, u} B S hS X₀.obj X₀.property) ⥤
       DerivedCategory (Modules.{u, u} B S hS
         (relocalizeSpace B hT hS g (relocalizeRestrictSpace g X₀)).obj
@@ -276,41 +278,41 @@ algebraic spaces of finite presentation over a ring `A₀ ⊆ A` of finite type 
 (Stacks 07SK, 08K0); `Rf₀_*𝒪_{U₀}` is a homotopy colimit of perfect objects as `A₀` is
 countable (Stacks 0CRV, 0CRU), and its derived pullback to `X` is `Rf_*𝒪_U` (Stacks 08IR). -/
 theorem exists_isHomotopyColimit_isPerfect_derivedPushforward_of_isFlat
-    (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A)))
-    {U X : AlgebraicSpaces B (Spec (.of A)) hA} (f : U ⟶ X)
-    (hX : IsFinitePresentation B (Spec (.of A)) hA (toBase B (Spec (.of A)) hA X).hom)
-    (hU : IsFinitePresentation B (Spec (.of A)) hA (toBase B (Spec (.of A)) hA U).hom)
-    (hf : IsFlat B (Spec (.of A)) hA f.hom) :
-    ∃ E : ℕ ⥤ DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X.obj X.property),
-      (∀ n, (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).IsPerfect (E.obj n)) ∧
-        IsHomotopyColimit E
-          ((derivedModulePushforward B (Spec (.of A)) hA f).obj (structureDerived U)) := by
+    (B : BigFppfSite.{u}) {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    {U X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA} (f : U ⟶ X)
+    (hX : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA (toBase B (AlgebraicGeometry.Spec (.of A)) hA X).hom)
+    (hU : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA (toBase B (AlgebraicGeometry.Spec (.of A)) hA U).hom)
+    (hf : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
+    ∃ E : ℕ ⥤ DerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property),
+      (∀ n, (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).IsPerfect (E.obj n)) ∧
+        CategoryTheory.Pretriangulated.IsHomotopyColimit E
+          ((derivedModulePushforward B (AlgebraicGeometry.Spec (.of A)) hA f).obj (structureDerived U)) := by
   obtain ⟨A₀, _, _, _, hA₀, X₀', U₀', hX₀, hU₀, pX₀, pU₀, f₀', hpX₀, hpU₀, hfl, hiso⟩ :=
-    exists_finiteType_model_hom B X.property U.property (toBase B (Spec (.of A)) hA X).hom
-      (toBase B (Spec (.of A)) hA U).hom hX hU f.hom
+    exists_finiteType_model_hom B X.property U.property (toBase B (AlgebraicGeometry.Spec (.of A)) hA X).hom
+      (toBase B (AlgebraicGeometry.Spec (.of A)) hA U).hom hX hU f.hom
   have : Countable A₀ := countable_of_finiteType ℤ A₀
   let g : B.obj hA ⟶ B.obj hA₀ :=
-    B.inclusion.preimage (Spec.map (CommRingCat.ofHom (algebraMap A₀ A)))
+    B.inclusion.preimage (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ A)))
   obtain ⟨eU, eX, he⟩ := hiso g (B.inclusion.map_preimage _)
-  let X₀ : AlgebraicSpaces B (Spec (.of A₀)) hA₀ := ⟨X₀', hX₀⟩
-  let U₀ : AlgebraicSpaces B (Spec (.of A₀)) hA₀ := ⟨U₀', hU₀⟩
+  let X₀ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A₀)) hA₀ := ⟨X₀', hX₀⟩
+  let U₀ : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A₀)) hA₀ := ⟨U₀', hU₀⟩
   let f₀ : U₀ ⟶ X₀ := ObjectProperty.homMk f₀'
   have hZ := BigFppfSite.contains_terminal B
-  have hT : IsAbsolutelyQuasiSeparated B (Spec (.of A₀)) hA₀ hZ
+  have hT : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A₀)) hA₀ hZ
       (yoneda.obj (Over.mk (𝟙 (B.obj hA₀)))) :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (Spec (.of A₀)) hA₀ _ hZ
-      ⟨_, inferInstanceAs (QuasiSeparatedSpace (Spec (.of A₀))),
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B (AlgebraicGeometry.Spec (.of A₀)) hA₀ _ hZ
+      ⟨_, inferInstanceAs (QuasiSeparatedSpace (AlgebraicGeometry.Spec (.of A₀))),
         ⟨Functor.RepresentableBy.yoneda _⟩⟩
-  have hX₀qc := isQuasiCompactSpace_of_isQuasiCompact_toBase B (Spec (.of A₀)) hA₀ pX₀ hpX₀.2.1
-  have hU₀qc := isQuasiCompactSpace_of_isQuasiCompact_toBase B (Spec (.of A₀)) hA₀ pU₀ hpU₀.2.1
-  have hX₀qs := isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (Spec (.of A₀)) hA₀ hZ hX₀ hT
+  have hX₀qc := isQuasiCompactSpace_of_isQuasiCompact_toBase B (AlgebraicGeometry.Spec (.of A₀)) hA₀ pX₀ hpX₀.2.1
+  have hU₀qc := isQuasiCompactSpace_of_isQuasiCompact_toBase B (AlgebraicGeometry.Spec (.of A₀)) hA₀ pU₀ hpU₀.2.1
+  have hX₀qs := isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (AlgebraicGeometry.Spec (.of A₀)) hA₀ hZ hX₀ hT
     hpX₀.2.2
-  have hU₀qs := isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (Spec (.of A₀)) hA₀ hZ hU₀ hT
+  have hU₀qs := isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (AlgebraicGeometry.Spec (.of A₀)) hA₀ hZ hU₀ hT
     hpU₀.2.2
-  have hqc : IsQuasiCompact B (Spec (.of A₀)) hA₀ f₀.hom :=
-    isQuasiCompact_of_isQuasiCompactSpace B (Spec (.of A₀)) hA₀ hZ hX₀ hX₀qs hU₀qc f₀'
-  have hqs : IsQuasiSeparated B (Spec (.of A₀)) hA₀ f₀.hom :=
-    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (Spec (.of A₀)) hA₀ hZ hU₀ hU₀qs f₀'
+  have hqc : IsQuasiCompact B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀.hom :=
+    isQuasiCompact_of_isQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A₀)) hA₀ hZ hX₀ hX₀qs hU₀qc f₀'
+  have hqs : IsQuasiSeparated B (AlgebraicGeometry.Spec (.of A₀)) hA₀ f₀.hom :=
+    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (AlgebraicGeometry.Spec (.of A₀)) hA₀ hZ hU₀ hU₀qs f₀'
   obtain ⟨F₀, hF₀, hh⟩ := exists_isHomotopyColimit_isPerfect_derivedPushforward_of_countable f₀
     hqc hqs hX₀qc hX₀qs hU₀qc hU₀qs (countable_ringSheaf_obj_of_countable X₀ pX₀ hpX₀.1)
     (countable_ringSheaf_obj_of_countable U₀ pU₀ hpU₀.1)
@@ -320,3 +322,5 @@ theorem exists_isHomotopyColimit_isPerfect_derivedPushforward_of_isFlat
     θX θU (ObjectProperty.hom_ext _ he) F₀ hF₀ hh
 
 end AlgebraicGeometry.Space
+end
+end Stacks

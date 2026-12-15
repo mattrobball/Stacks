@@ -34,9 +34,10 @@ identifying them too.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 open Stacks.AlgebraicGeometry.ModuleLimits (canHom isFinitePresentation_pullback
   hom_ext_of_app_top exists_hom_app_top_eq)
@@ -179,3 +180,4 @@ theorem exists_stage_sections_linearEquiv_of_isLimit {J : Type u} [Category.{u} 
 end AlgebraicGeometry
 
 end
+end Stacks

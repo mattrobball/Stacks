@@ -45,20 +45,22 @@ holds at a stage. A monomorphism locally of finite type is locally quasi-finite 
 * [Stacks Project, Tag 03XX](https://stacks.math.columbia.edu/tag/03XX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.fst
   CategoryTheory.TwoFibreProductOver.snd CategoryTheory.TwoFibreProductOver.diagonal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- A filtered colimit of subsingletons is a subsingleton. -/
 theorem subsingleton_colimit_of_subsingleton {J : Type u} [Category.{u} J] [IsFiltered J]
@@ -75,7 +77,7 @@ theorem subsingleton_colimit_of_subsingleton {J : Type u} [Category.{u} J] [IsFi
 /-- A vertical endomorphism `θ` of `x` restricts along every arrow `φ : z ⟶ x`, and the
 restriction is trivial exactly when `φ ≫ θ = φ`. -/
 theorem eq_id_iff_of_comp_eq {C : Type*} [Category C] {X : Type*} [Category X] (p : X ⥤ C)
-    (hp : p.IsFiberedInGroupoids) {R T : C} (f : R ⟶ T) {z x : X} (φ : z ⟶ x)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R T : C} (f : R ⟶ T) {z x : X} (φ : z ⟶ x)
     (hφ : p.IsHomLift f φ) (θ : x ⟶ x) (θ' : z ⟶ z)
     (hθ' : p.IsHomLift (𝟙 R) θ') (h : φ ≫ θ = θ' ≫ φ) : θ' = 𝟙 z ↔ φ ≫ θ = φ := by
   have : p.IsStronglyCartesian f φ := hp.isStronglyCartesian_homLift f φ
@@ -94,7 +96,7 @@ theorem comp_eq_self_iff_of_isIso {C : Type*} [Category C] {w z x : C} (v : w �
 
 /-- A morphism of a category fibred in groupoids lying over an isomorphism is invertible. -/
 private theorem isIso_of_isHomLift_of_isIso {C : Type*} [Category C] {X : Type*} [Category X]
-    (p : X ⥤ C) (hp : p.IsFiberedInGroupoids) {R T : C} (f : R ⟶ T) [IsIso f] {z x : X}
+    (p : X ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {R T : C} (f : R ⟶ T) [IsIso f] {z x : X}
     (φ : z ⟶ x) [p.IsHomLift f φ] : IsIso φ := by
   have := hp.isStronglyCartesian_homLift f φ
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p f φ
@@ -106,37 +108,37 @@ locally of finite type, `U` the scheme under `x`, such that an arrow `c : a ⟶ 
 morphism factoring through `ι` exactly when `c ≫ θ = c`. -/
 theorem exists_mono_locallyOfFiniteType_trivialLocus
     (h1 : IsRepresentableByAlgebraicSpaces B S hS
-      (relativeDiagonalBasedFunctor B S hS 𝒳 (CatFiberedInGroupoids.product 𝒳 𝒳)
+      (relativeDiagonalBasedFunctor B S hS 𝒳 (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳)
         (diagonalBasedFunctor B S hS 𝒳)))
     (h3 : Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (x : 𝒳.val.obj) (θ : x ⟶ x) (hθ : 𝒳.val.p.map θ = 𝟙 _) :
-    ∃ (Z : Scheme.{u}) (ι : Z ⟶ (BigFppfOver.toScheme B S hS).obj (𝒳.val.p.obj x)),
-      Mono ι ∧ LocallyOfFiniteType ι ∧ B.Contains Z ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (ι : Z ⟶ (BigFppfOver.toScheme B S hS).obj (𝒳.val.p.obj x)),
+      Mono ι ∧ AlgebraicGeometry.LocallyOfFiniteType ι ∧ B.Contains Z ∧
       ∀ (a : 𝒳.val.obj) (c : a ⟶ x),
         (∃ g : (BigFppfOver.toScheme B S hS).obj (𝒳.val.p.obj a) ⟶ Z,
           g ≫ ι = (BigFppfOver.toScheme B S hS).map (𝒳.val.p.map c)) ↔ c ≫ θ = c := by
   classical
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.isFiberedInGroupoids
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.isFiberedInGroupoids
   let : 𝒳.val.p.IsFibered := hp.isFibered
   let P := 𝒳.val.p.obj x
   let Vs := BigFppfOver.toScheme B S hS
   have hG : 𝒳.val.p ⋙ 𝟭 _ = 𝒳.val.p := Functor.comp_id _
   have : 𝒳.val.p.IsHomLift (𝟙 P) θ := IsHomLift.of_fac' 𝒳.val.p _ θ rfl rfl (by simpa using hθ)
   have : IsIso θ := isIso_of_isHomLift_of_isIso 𝒳.val.p hp (𝟙 P) θ
-  let A : RelativeInertia 𝒳.val.p := ⟨x, Aut.of (asIso θ), hθ⟩
+  let A : CategoryTheory.RelativeInertia 𝒳.val.p := ⟨x, Aut.of (asIso θ), hθ⟩
   let pt : DiagonalFibreProduct hG := (ofRelativeInertia hG).obj A
-  let pZ := RelativeDiagonalFibre.RelProdP 𝒳.val.p (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+  let pZ := RelativeDiagonalFibre.RelProdP 𝒳.val.p (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
     (diagonalBasedFunctor B S hS 𝒳).toFunctor
-  have hpZ : pZ.IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids 𝒳.val.p 𝒳.val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+  have hpZ : (CategoryTheory.Functor.IsFiberedInGroupoids pZ) :=
+    isFiberedInGroupoids 𝒳.val.p 𝒳.val.p
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
       (diagonalBasedFunctor B S hS 𝒳).toFunctor (diagonalBasedFunctor B S hS 𝒳).toFunctor hp hp
-      (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids
       (diagonalBasedFunctor B S hS 𝒳).w (diagonalBasedFunctor B S hS 𝒳).w
   let : pZ.IsFibered := hpZ.isFibered
   let pt' : pZ.Fiber P := ⟨pt, rfl⟩
-  let Y := Over.iteratedSliceBackward P ⋙ Functor.pullbackSliceFunctor pZ pt'
-  have hY : Y ⋙ pZ = Over.map P.hom := Functor.backward_pullbackSliceFunctor_comp pZ P pt'
+  let Y := Over.iteratedSliceBackward P ⋙ CategoryTheory.Functor.pullbackSliceFunctor pZ pt'
+  have hY : Y ⋙ pZ = Over.map P.hom := CategoryTheory.Functor.backward_pullbackSliceFunctor_comp pZ P pt'
   -- `Y` sends a morphism of the site to an arrow of `𝒳` lying over its image
   have hYa : ∀ {T T' : BigFppfOver B P.left.obj P.left.property} (f : T ⟶ T'),
       𝒳.val.p.IsHomLift ((Over.map P.hom).map f) (Y.map f).a := by
@@ -289,7 +291,7 @@ theorem exists_mono_locallyOfFiniteType_trivialLocus
         have := (hFsub (op T)).elim (e.hom.app (op T) m) (e.hom.app (op T) m')
         have h := congrArg (e.inv.app (op T)) this
         simpa using h⟩
-    have hPc : B.Contains (pullback ι ι) :=
+    have hPc : B.Contains (Limits.pullback ι ι) :=
       Scheme.size_pullback_lt ι ι Zo.left.property Zo.left.property
     let T₀ : BigFppfOver B P.left.obj P.left.property :=
       Over.mk (ObjectProperty.homMk (X := B.obj hPc) (Y := B.obj P.left.property)
@@ -352,3 +354,4 @@ theorem exists_mono_locallyOfFiniteType_trivialLocus
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

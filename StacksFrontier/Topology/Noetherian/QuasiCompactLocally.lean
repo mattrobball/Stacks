@@ -13,12 +13,13 @@ public import StacksFrontier.Topology.Dimension.DimensionFunctionCatenary
 
 @[expose] public section
 
-open TopologicalSpace Set
+namespace Stacks
+open _root_.TopologicalSpace Set
 
 /-- A quasi-compact locally Noetherian topological space is Noetherian. -/
 @[stacks 04ZB]
 theorem noetherianSpace_of_isLocallyNoetherianSpace (X : Type*) [TopologicalSpace X]
-    [CompactSpace X] (hX : IsLocallyNoetherianSpace X) : NoetherianSpace X := by
+    [CompactSpace X] (hX : TopologicalSpace.IsLocallyNoetherianSpace X) : NoetherianSpace X := by
   choose U hUopen hxU hUnoeth using hX
   obtain ⟨t, ht⟩ : ∃ t : Finset X, (univ : Set X) ⊆ ⋃ x ∈ t, U x :=
     isCompact_univ.elim_finite_subcover U hUopen fun x _ => mem_iUnion.mpr ⟨x, hxU x⟩
@@ -30,3 +31,4 @@ theorem noetherianSpace_of_isLocallyNoetherianSpace (X : Type*) [TopologicalSpac
   have := hUnoeth x
   rw [inter_comm, ← Subtype.image_preimage_coe (U x) V]
   exact (NoetherianSpace.isCompact _).image continuous_subtypeVal
+end Stacks

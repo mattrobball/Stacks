@@ -558,7 +558,7 @@ over `p'`. -/
 `e : Fin (n + 1) → R' ⊗[R] S`, the factors being `(R' ⊗[R] S)[1/e i]`, and the primes of a factor
 are named by the primes of `R' ⊗[R] S` avoiding the corresponding idempotent. See the module
 docstring."]
-public theorem Algebra.exists_etale_completeOrthogonalIdempotents_finite_not_quasiFiniteAt
+public theorem _root_.Stacks.Algebra.exists_etale_completeOrthogonalIdempotents_finite_not_quasiFiniteAt
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
     (p : Ideal R) [p.IsPrime] :
     ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R') (_ : Algebra.Etale R R') (p' : Ideal R')
@@ -1112,7 +1112,7 @@ at no prime lying over `p'`. -/
 are named by the primes of `R' ⊗[R] S` avoiding the corresponding idempotent. Unlike Tag 00UK
 this does not assert `κ(p) = κ(p')`, which the source's proof gives up in order to control the
 residue fields. See the module docstring."]
-public theorem Algebra.exists_etale_completeOrthogonalIdempotents_finite_isPurelyInseparable
+public theorem _root_.Stacks.Algebra.exists_etale_completeOrthogonalIdempotents_finite_isPurelyInseparable
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
     (p : Ideal R) [p.IsPrime] :
     ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R') (_ : Algebra.Etale R R') (p' : Ideal R')

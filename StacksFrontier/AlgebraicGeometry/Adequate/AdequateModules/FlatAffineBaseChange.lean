@@ -83,7 +83,7 @@ end Stacks.PresheafOfModules
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- The presheaf of commutative rings of global functions on the underlying schemes of a chosen
 big site. Forgetting commutativity gives the structure sheaf of the site on the nose. -/
@@ -105,20 +105,20 @@ public theorem BigSite.bijective_restrictionBaseChange_of_flat (B : BigSite τ S
   let R : CommRingCat.{u} := B.commStructurePresheaf.obj (op T)
   let φ : R' ⟶ R := B.commStructurePresheaf.map g.op
   let instA : Algebra R' R := φ.hom.toAlgebra
-  have hszT' : schemeSizeBelow B.cutoff (Spec R') :=
-    lt_of_eq_of_lt (Scheme.size_congr T'.left.obj.isoSpec).symm T'.left.property
-  have hszT : schemeSizeBelow B.cutoff (Spec R) :=
-    lt_of_eq_of_lt (Scheme.size_congr T.left.obj.isoSpec).symm T.left.property
+  have hszT' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec R') :=
+    lt_of_eq_of_lt (AlgebraicGeometry.Scheme.size_congr T'.left.obj.isoSpec).symm T'.left.property
+  have hszT : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec R) :=
+    lt_of_eq_of_lt (AlgebraicGeometry.Scheme.size_congr T.left.obj.isoSpec).symm T.left.property
   let f' : Spec R' ⟶ S := T'.left.obj.isoSpec.inv ≫ T'.hom.hom
-  let XA : AdequateFunctor.AlgebrasInSite R' (schemeSizeBelow B.cutoff) :=
+  let XA : AdequateFunctor.AlgebrasInSite R' (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
     ⟨CommAlgCat.of R' R', hszT'⟩
-  let YA : AdequateFunctor.AlgebrasInSite R' (schemeSizeBelow B.cutoff) :=
+  let YA : AdequateFunctor.AlgebrasInSite R' (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
     ⟨CommAlgCat.of R' R, hszT⟩
   let gA : XA ⟶ YA := ObjectProperty.homMk (CommAlgCat.ofHom (Algebra.ofId R' R))
   let aV : B.category := (affineSpecOver B R' f').obj (op XA)
   let aU : B.category := (affineSpecOver B R' f').obj (op YA)
   have hgw : g.left.hom ≫ T'.hom.hom = T.hom.hom :=
-    congrArg (fun k : T.left ⟶ (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff) => k.hom) (Over.w g)
+    congrArg (fun k : T.left ⟶ (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) => k.hom) (Over.w g)
   let isoV : T' ≅ aV := Over.isoMk (ObjectProperty.isoMk _ T'.left.obj.isoSpec) (by
     apply ObjectProperty.hom_ext
     change T'.left.obj.isoSpec.hom ≫ Spec.map (𝟙 Γ(T'.left.obj, ⊤)) ≫
@@ -150,7 +150,7 @@ public theorem BigSite.bijective_restrictionBaseChange_of_flat (B : BigSite τ S
   let eN : M.obj (op T) ≃ₗ[R] (affineSectionFunctor B F R' f').obj (op (op YA)) :=
     BigSite.sectionsCongr B F isoU.symm _ _ hU
   have hflat : RingHom.Flat ((AdequateFunctor.siteAlgebraInclusion R'
-      (schemeSizeBelow B.cutoff)).map gA).hom.toRingHom :=
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map gA).hom.toRingHom :=
     (HasRingHomProperty.iff_of_isAffine (P := @Flat) (f := g.left.hom)).mp hg
   have hbij := bijective_affineSectionBaseChangeMap B F hF R' f' hszT' gA hflat
   let eBC : TensorProduct R' R

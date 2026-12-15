@@ -35,7 +35,7 @@ of `𝓔₁^•` is acyclic.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 
 universe u
 
@@ -55,7 +55,7 @@ theorem IsLocallyBoundedFiniteLocallyFree.of_iso_X {P P' : CochainComplex Y.Modu
     exact AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (e n)
   · obtain ⟨U, hxU, lo, hi, hU⟩ := hP.2 x
     exact ⟨U, hxU, lo, hi, fun n hn ↦
-      (hU n hn).of_iso ((RingedSpace.restrictModules Y.toRingedSpace U).mapIso (e n)).symm⟩
+      (hU n hn).of_iso ((AlgebraicGeometry.RingedSpace.restrictModules Y.toRingedSpace U).mapIso (e n)).symm⟩
 
 /-- **The shift of a locally bounded complex of finite locally free modules is one again**: its
 `n`-th term is the `(n + m)`-th term of the complex. -/

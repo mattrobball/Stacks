@@ -46,15 +46,17 @@ chart of the fibre.
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The germ of a global regular function is independent of the neighbourhood -/
 
@@ -135,12 +137,12 @@ fibre.  If the global regular functions `a₁, …, a_r` of `X` map to a regular
 theorem isRegular_ofFn_etaleLocalRingMap_eval_pullback_fst (X : AlgebraicSpaces B S hS) {r : ℕ}
     (a : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F) (p : F ⟶ X.obj)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (π : F ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))
     {T' : BigFppfOver B S hS}
     (c : T' ⟶ (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS) : BigFppfOver B S hS))
-    (hF' : IsAlgebraicSpace B S hS (pullback π (yoneda.map c)))
-    (w : GeometricPoint B S hS (pullback π (yoneda.map c)))
+    (hF' : IsAlgebraicSpace B S hS (Limits.pullback π (yoneda.map c)))
+    (w : GeometricPoint B S hS (Limits.pullback π (yoneda.map c)))
     (hreg : ∀ N : SmallEtaleNeighborhood
         (geometricPointMap p (geometricPointMap (pullback.fst π (yoneda.map c)) w)),
       RingTheory.Sequence.IsRegular
@@ -152,7 +154,7 @@ theorem isRegular_ofFn_etaleLocalRingMap_eval_pullback_fst (X : AlgebraicSpaces 
               ((a i).eval (op N.chart))))) :
     ∀ M : SmallEtaleNeighborhood
         (geometricPointMap (pullback.fst π (yoneda.map c) ≫ p) w),
-      RingTheory.Sequence.IsRegular (etaleLocalRing B S hS (pullback π (yoneda.map c)) w)
+      RingTheory.Sequence.IsRegular (etaleLocalRing B S hS (Limits.pullback π (yoneda.map c)) w)
         (List.ofFn fun i : Fin r =>
           etaleLocalRingMap hF' (pullback.fst π (yoneda.map c) ≫ p) w
             (etaleLocalRingGerm B S hS X.obj
@@ -192,31 +194,31 @@ theorem isRegular_ofFn_etaleLocalRingMap_etaleLocalRingGerm_iff_fiber
     (xbar : GeometricPoint B S hS Xs.obj) (N : SmallEtaleNeighborhood xbar)
     (Wc : SmallEtale B S hS Ys.obj) (cU : N.chart.obj.left ⟶ Wc.obj.left)
     (hcomm : N.chart.obj.hom ≫ f.hom = yoneda.map cU ≫ Wc.obj.hom)
-    {V : Scheme.{u}} (g : chartScheme Wc ⟶ V) (v : V) {K : Type u} [Field K]
+    {V : AlgebraicGeometry.Scheme.{u}} (g : chartScheme Wc ⟶ V) (v : V) {K : Type u} [Field K]
     (φ : V.residueField v ⟶ CommRingCat.of K)
-    (j : chartScheme N.chart ⟶ pullback (g.fiberToSpecResidueField v) (Spec.map φ))
-    [Flat j]
+    (j : chartScheme N.chart ⟶ Limits.pullback (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
+    [AlgebraicGeometry.Flat j]
     (hm : (BigFppfOver.toScheme B S hS).map cU =
-      j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ) ≫ g.fiberι v)
+      j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ) ≫ g.fiberι v)
     {r : ℕ} (a : Fin r → Γ(chartScheme Wc, ⊤)) :
     RingTheory.Sequence.IsRegular (etaleLocalRing B S hS Xs.obj xbar)
         (List.ofFn fun i : Fin r => etaleLocalRingMap Xs.property f.hom xbar
           (etaleLocalRingGerm B S hS Ys.obj (geometricPointMap f.hom xbar)
             (op (targetNeighborhood B S hS N Wc cU hcomm)) (a i))) ↔
       RingTheory.Sequence.IsRegular ((g.fiber v).presheaf.stalk
-          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))
+          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
             (chartPoint B S hS Xs.obj N)))
         (List.ofFn fun i : Fin r => (g.fiber v).presheaf.germ ⊤
-          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))
+          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
             (chartPoint B S hS Xs.obj N)) trivial ((g.fiberι v).appTop (a i))) := by
   have hstep : ∀ i : Fin r, etaleLocalRingMap Xs.property f.hom xbar
         (etaleLocalRingGerm B S hS Ys.obj (geometricPointMap f.hom xbar)
           (op (targetNeighborhood B S hS N Wc cU hcomm)) (a i)) =
       (chartLocalRingToEtaleLocalRing B S hS Xs.obj Xs.property N).comp
-          (((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ)).stalkMap
+          (((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)).stalkMap
             (chartPoint B S hS Xs.obj N)).hom)
         ((g.fiber v).presheaf.germ ⊤
-          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))
+          ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
             (chartPoint B S hS Xs.obj N)) trivial ((g.fiberι v).appTop (a i))) := by
     intro i
     have hgerm := ConcreteCategory.congr_hom
@@ -224,12 +226,12 @@ theorem isRegular_ofFn_etaleLocalRingMap_etaleLocalRingGerm_iff_fiber
         ((BigFppfOver.toScheme B S hS).map cU) (chartPoint B S hS Xs.obj N)) (a i)
     have hfib := ConcreteCategory.congr_hom
       (Stacks.AlgebraicGeometry.appTop_comp_germ_top
-        (j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))
+        (j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
         (chartPoint B S hS Xs.obj N)) ((g.fiberι v).appTop (a i))
     have happ : ((BigFppfOver.toScheme B S hS).map cU).appTop (a i) =
-        (j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ)).appTop
+        (j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ)).appTop
           ((g.fiberι v).appTop (a i)) := by
-      rw [hm, ← Category.assoc, Scheme.Hom.comp_appTop]
+      rw [hm, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.comp_appTop]
       rfl
     refine Eq.trans (etaleLocalRingMap_etaleLocalRingGerm_eq B S hS f xbar N Wc cU hcomm
       (a i)) ?_
@@ -238,7 +240,7 @@ theorem isRegular_ofFn_etaleLocalRingMap_etaleLocalRingGerm_iff_fiber
       ((chartScheme N.chart).presheaf.germ ⊤ (chartPoint B S hS Xs.obj N) trivial) happ) hfib)
   refine Iff.trans ?_ (isRegular_map_etaleLocalRing_iff_fiber_extendResidueField B S hS Xs.obj
     Xs.property N g v φ j (List.ofFn fun i : Fin r => (g.fiber v).presheaf.germ ⊤
-      ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (Spec.map φ))
+      ((j ≫ pullback.fst (g.fiberToSpecResidueField v) (AlgebraicGeometry.Spec.map φ))
         (chartPoint B S hS Xs.obj N)) trivial ((g.fiberι v).appTop (a i))))
   rw [List.map_ofFn]
   exact isRegular_ofFn_congr hstep
@@ -246,3 +248,4 @@ theorem isRegular_ofFn_etaleLocalRingMap_etaleLocalRingGerm_iff_fiber
 end AlgebraicGeometry.Space
 
 end
+end Stacks

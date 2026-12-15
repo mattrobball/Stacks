@@ -63,20 +63,22 @@ sections at flat objects only).
 * [Stacks Project, Tag 0GQA](https://stacks.math.columbia.edu/tag/0GQA)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- A sheaf of modules all of whose modules of sections vanish is a zero object. -/
-theorem _root_.SheafOfModules.isZero_of_subsingleton {C : Type*} [Category C]
+theorem _root_.Stacks.SheafOfModules.isZero_of_subsingleton {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} (M : SheafOfModules.{u} R)
     (h : ∀ X, Subsingleton (M.val.obj X)) : IsZero M where
   unique_to N := ⟨⟨⟨0⟩, fun φ => SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun X =>
@@ -92,7 +94,7 @@ variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J Ring
 
 /-- The kernel of a map of sheaves of modules is computed sectionwise: on every object, its
 sections map injectively onto the kernel of the map on sections. -/
-theorem _root_.SheafOfModules.kernel_ι_app_injective_and_range (g : M ⟶ N) (X : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.kernel_ι_app_injective_and_range (g : M ⟶ N) (X : Cᵒᵖ) :
     Function.Injective ((kernel.ι g).val.app X).hom ∧
       LinearMap.range ((kernel.ι g).val.app X).hom = LinearMap.ker (g.val.app X).hom := by
   let G := SheafOfModules.forget R ⋙ PresheafOfModules.evaluation _ X
@@ -106,7 +108,7 @@ theorem _root_.SheafOfModules.kernel_ι_app_injective_and_range (g : M ⟶ N) (X
 /-- **A kernel fork of sheaves of modules which is a kernel on sections is a kernel.** If on every
 object the sections of the fork map injectively onto the kernel of the map on sections, the fork
 is a limit: its comparison map to the kernel is bijective on every module of sections. -/
-theorem _root_.SheafOfModules.nonempty_isLimit_of_app {g : M ⟶ N} (c : KernelFork g)
+theorem _root_.Stacks.SheafOfModules.nonempty_isLimit_of_app {g : M ⟶ N} (c : KernelFork g)
     (h : ∀ X, Function.Injective (c.ι.val.app X) ∧
       ∀ s : M.val.obj X, g.val.app X s = 0 → ∃ k : c.pt.val.obj X, c.ι.val.app X k = s) :
     Nonempty (IsLimit c) := by
@@ -133,7 +135,7 @@ theorem _root_.SheafOfModules.nonempty_isLimit_of_app {g : M ⟶ N} (c : KernelF
 
 end KernelSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
@@ -143,7 +145,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 theorem lqcohFbcSpaceRestriction_obj_val_obj (F : lqcohFbcModules B S hS 𝒳)
     (V : Space.SmallEtale B S hS U) :
     (((lqcohFbcSpaceRestriction B S hS 𝒳 U hU f).obj F).obj.val.obj (op V) : Type u) =
-      F.obj.val.obj (op ((CatFiberedInGroupoids.homFunctor f.hom).obj
+      F.obj.val.obj (op ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
         (FlatFppf.chartObject.{u, w} B S hS U hU V))) :=
   rfl
 
@@ -184,7 +186,7 @@ theorem preservesFiniteLimits_qcohSpaceRestriction_of_isFlat
       PreservesLimit (parallelPair φ 0) d := fun φ => by
     obtain ⟨c, ⟨hc⟩, hcf⟩ := quasicoherentKernelsOnFlatObjects B S hS 𝒳 φ
     obtain ⟨hι⟩ := SheafOfModules.nonempty_isLimit_of_app ((c.map d).map (ObjectProperty.ι _))
-      fun V => hcf ((CatFiberedInGroupoids.homFunctor f.hom).obj
+      fun V => hcf ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
         (FlatFppf.chartObject.{u, w} B S hS U hU V.unop))
         (FlatFppf.flatObject_map_chartObject B S hS 𝒳 U hU f hf V.unop)
     have hd : IsLimit (c.map d) :=
@@ -244,7 +246,7 @@ theorem isIso_lqcohSpaceRestriction_map_lqcohFbcCoheratorCounit_app
   have h : ∀ V : (Space.SmallEtale B S hS U)ᵒᵖ, IsIso (m.val.app V) := fun V =>
     (ConcreteCategory.isIso_iff_bijective _).2
       (isIso_app_of_isParasitic_kernel_cokernel B S hS _ hpar.1 hpar.2
-        ((CatFiberedInGroupoids.homFunctor f.hom).obj
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
           (FlatFppf.chartObject.{u, w} B S hS U hU V.unop))
         (FlatFppf.flatObject_map_chartObject B S hS 𝒳 U hU f hf V.unop))
   have : IsIso ((SheafOfModules.forget _).map m) := PresheafOfModules.isIso_of_isIso_app _ h
@@ -277,3 +279,4 @@ end Coherator
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

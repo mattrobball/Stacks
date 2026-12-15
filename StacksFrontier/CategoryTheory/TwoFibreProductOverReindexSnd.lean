@@ -46,14 +46,16 @@ strictly with the first projection, so both are 1-morphisms of categories over `
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
   {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒮} {G G' : 𝒴 ⥤ 𝒮}
 
 /-- A 2-isomorphism `β : G ≅ G'` of 1-morphisms over `𝒞` reindexes the 2-fibre product taken
@@ -74,7 +76,7 @@ def reindexSnd (β : G ≅ G') (hβ : ∀ y : 𝒴, p𝒮.IsHomLift (𝟙 (p𝒴
           have h0 : p𝒮.IsHomLift (𝟙 (p𝒴.obj P.y)) (β.hom.app P.y) := hβ P.y
           rwa [P.hy] at h0
         have := P.vertical
-        exact IsHomLift.comp_lift_id_right p𝒮 (𝟙 P.base) P.iso.hom (β.hom.app P.y) }
+        exact CategoryTheory.IsHomLift.comp_lift_id_right p𝒮 (𝟙 P.base) P.iso.hom (β.hom.app P.y) }
   map {P Q} u :=
     { hbase := u.hbase
       a := u.a
@@ -83,8 +85,8 @@ def reindexSnd (β : G ≅ G') (hβ : ∀ y : 𝒴, p𝒮.IsHomLift (𝟙 (p𝒴
       hb := u.hb
       w := by
         have hnat := β.hom.naturality u.b
-        dsimp only [Iso.trans_hom, Iso.app_hom]
-        rw [← Category.assoc, u.w, Category.assoc, hnat, Category.assoc] }
+        dsimp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.app_hom]
+        rw [← CategoryTheory.Category.assoc, u.w, CategoryTheory.Category.assoc, hnat, CategoryTheory.Category.assoc] }
   map_id P := by apply Hom.ext <;> rfl
   map_comp u v := by apply Hom.ext <;> rfl
 
@@ -113,7 +115,7 @@ lemma isHomLift_inv_app_snd (β : G ≅ G')
     (hβ : ∀ y : 𝒴, p𝒮.IsHomLift (𝟙 (p𝒴.obj y)) (β.hom.app y)) (y : 𝒴) :
     p𝒮.IsHomLift (𝟙 (p𝒴.obj y)) (β.symm.hom.app y) :=
   have : p𝒮.IsHomLift (𝟙 (p𝒴.obj y)) (β.app y).hom := hβ y
-  IsHomLift.lift_id_inv p𝒮 _ (β.app y)
+  CategoryTheory.IsHomLift.lift_id_inv p𝒮 _ (β.app y)
 
 /-- Reindexing the second leg along the inverse of `β`. -/
 def reindexSndSymm (β : G ≅ G')
@@ -147,9 +149,9 @@ noncomputable def reindexSndUnit (β : G ≅ G')
     (hβ : ∀ y : 𝒴, p𝒮.IsHomLift (𝟙 (p𝒴.obj y)) (β.hom.app y)) :
     𝟭 (TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G) ≅
       reindexSnd (F := F) β hβ ⋙ reindexSndSymm (F := F) β hβ := by
-  refine NatIso.ofComponents (fun P => ?_) (fun {P Q} φ => ?_)
-  · refine isoMkVertical (U := P.base) (Iso.refl P.x) (Iso.refl P.y)
-      (IsHomLift.id P.hx) (IsHomLift.id P.hy) ?_
+  refine CategoryTheory.NatIso.ofComponents (fun P => ?_) (fun {P Q} φ => ?_)
+  · refine isoMkVertical (U := P.base) (CategoryTheory.Iso.refl P.x) (CategoryTheory.Iso.refl P.y)
+      (CategoryTheory.IsHomLift.id P.hx) (CategoryTheory.IsHomLift.id P.hy) ?_
     change F.map (𝟙 P.x) ≫ (P.iso.hom ≫ β.hom.app P.y) ≫ β.inv.app P.y =
       P.iso.hom ≫ G.map (𝟙 P.y)
     simp
@@ -164,9 +166,9 @@ noncomputable def reindexSndCounit (β : G ≅ G')
     (hβ : ∀ y : 𝒴, p𝒮.IsHomLift (𝟙 (p𝒴.obj y)) (β.hom.app y)) :
     reindexSndSymm (F := F) β hβ ⋙ reindexSnd (F := F) β hβ ≅
       𝟭 (TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G') := by
-  refine NatIso.ofComponents (fun P => ?_) (fun {P Q} φ => ?_)
-  · refine isoMkVertical (U := P.base) (Iso.refl P.x) (Iso.refl P.y)
-      (IsHomLift.id P.hx) (IsHomLift.id P.hy) ?_
+  refine CategoryTheory.NatIso.ofComponents (fun P => ?_) (fun {P Q} φ => ?_)
+  · refine isoMkVertical (U := P.base) (CategoryTheory.Iso.refl P.x) (CategoryTheory.Iso.refl P.y)
+      (CategoryTheory.IsHomLift.id P.hx) (CategoryTheory.IsHomLift.id P.hy) ?_
     change F.map (𝟙 P.x) ≫ P.iso.hom =
       ((P.iso.hom ≫ β.inv.app P.y) ≫ β.hom.app P.y) ≫ G'.map (𝟙 P.y)
     simp
@@ -189,13 +191,13 @@ noncomputable def reindexSndEquivalenceOver (β : G ≅ G')
   counitIso := reindexSndCounit (F := F) β hβ
   unit_over := by
     refine StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ (fun R => ?_)
-    refine IsHomLift.of_fac' _ _ _ rfl rfl ?_
-    change 𝟙 R.x = eqToHom rfl ≫ 𝟙 R.x ≫ eqToHom rfl
+    refine CategoryTheory.IsHomLift.of_fac' _ _ _ rfl rfl ?_
+    change 𝟙 R.x = CategoryTheory.eqToHom rfl ≫ 𝟙 R.x ≫ CategoryTheory.eqToHom rfl
     simp
   counit_over := by
     refine StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ (fun R => ?_)
-    refine IsHomLift.of_fac' _ _ _ rfl rfl ?_
-    change 𝟙 R.x = eqToHom rfl ≫ 𝟙 R.x ≫ eqToHom rfl
+    refine CategoryTheory.IsHomLift.of_fac' _ _ _ rfl rfl ?_
+    change 𝟙 R.x = CategoryTheory.eqToHom rfl ≫ 𝟙 R.x ≫ CategoryTheory.eqToHom rfl
     simp
 
 end EquivalenceOver
@@ -203,3 +205,4 @@ end EquivalenceOver
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

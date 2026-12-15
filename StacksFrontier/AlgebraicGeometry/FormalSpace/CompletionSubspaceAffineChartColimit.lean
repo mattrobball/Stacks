@@ -83,18 +83,20 @@ images, so the two sheafification functors are matched up by
 * [Stacks Project, Tag 03E7](https://stacks.math.columbia.edu/tag/03E7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {A : Type u} [CommRing A] (str : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {A : Type u} [CommRing A] (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
 
 /-! ### The legs of a cocone do not see the chosen factorization -/
 
@@ -243,7 +245,7 @@ private theorem etaleOnSite_presheaf_fromPreimage {F G : (BigFppfOver B S hS)ᵒ
     (Z : Subfunctor F) (b : G ⟶ F) (hb : (etaleOnSite B S hS).presheaf b) :
     (etaleOnSite B S hS).presheaf (Z.fromPreimage b) :=
   (MorphismProperty.relative_isStableUnderBaseChange (etaleOnSite B S hS)).of_isPullback
-    (Subfunctor.isPullback_preimage b Z).flip hb
+    (CategoryTheory.Subfunctor.isPullback_preimage b Z).flip hb
 
 /-- **A property holding on every étale chart of a subspace holds on every étale chart of its
 inverse image** along an étale morphism of presheaves: an étale chart square of the inverse
@@ -251,7 +253,7 @@ image becomes one of the subspace itself, after composing the chart of the ambie
 with the morphism and the chart of the inverse image with the base-change map
 `CategoryTheory.Subfunctor.fromPreimage`, which is étale because Stacks 083Q exhibits it as a
 base change of the morphism. -/
-theorem holdsOnEveryEtaleChart_preimage_ι (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_preimage_ι (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (Z : Subfunctor F) (b : G ⟶ F)
     (hb : (etaleOnSite B S hS).presheaf b)
     (h : HoldsOnEveryEtaleChart B S hS P Z.ι) :
@@ -274,7 +276,7 @@ the chart being affine the top one is among them. -/
 theorem fg_closedChartIdeal_of_isLocallyOfFinitePresentation
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (Z : Subfunctor F)
     (hfp : IsLocallyOfFinitePresentation B S hS Z.ι) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (b : yoneda.obj V ⟶ F)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (b : yoneda.obj V ⟶ F)
     (hb : (etaleOnSite B S hS).presheaf b)
     (hG : IsClosedSubspace B S hS (Z.preimage b)) :
     (closedChartIdeal B S hS (Z.preimage b) hG).FG := by
@@ -296,13 +298,13 @@ theorem fg_closedChartIdeal_of_isLocallyOfFinitePresentation
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (closedChartHom B S hS (Z.preimage b) hG)) :=
     isClosedImmersion_closedChartHom B S hS (Z.preimage b) hG
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (closedChartObj B S hS (Z.preimage b) hG)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (closedChartObj B S hS (Z.preimage b) hG)) :=
     (_root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       ((BigFppfOver.toScheme B S hS).map (closedChartHom B S hS (Z.preimage b) hG))).1
-  have hfg := (_root_.AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker _).1 hP
-    ⟨⊤, isAffineOpen_top _⟩
-  rw [Scheme.ker_of_isAffine] at hfg
-  simpa [Scheme.IdealSheafData.ofIdealTop_ideal, closedChartIdeal] using hfg
+  have hfg := (locallyOfFinitePresentation_iff_fg_ker _).1 hP
+    ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
+  rw [AlgebraicGeometry.Scheme.ker_of_isAffine] at hfg
+  simpa [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, closedChartIdeal] using hfg
 
 end FinitePresentation
 
@@ -320,25 +322,25 @@ invariant. The ring is the ring of regular functions of the chart, so it is Noet
 as the chart is locally Noetherian; that is recorded here rather than in a second lemma
 because it is a property of the particular ring produced. -/
 theorem exists_iso_affineOver (W : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] :
-    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (Spec (.of A)))
-      (str : Spec (.of A) ⟶ S),
-      (∀ _ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W),
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] :
+    ∃ (A : Type u) (_ : CommRing A) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+      (str : AlgebraicGeometry.Spec (.of A) ⟶ S),
+      (∀ _ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W),
         IsNoetherianRing A) ∧
       Nonempty (affineOver B S hS hA str ≅ W) := by
-  let X : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj W
-  have hXaff : IsAffine X := inferInstanceAs
-    (IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+  let X : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj W
+  have hXaff : AlgebraicGeometry.IsAffine X := inferInstanceAs
+    (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
   let A : Type u := Γ(X, ⊤)
-  let e : X ≅ Spec (CommRingCat.of A) := X.isoSpec
-  have hA : B.Contains (Spec (CommRingCat.of A)) := by
-    change (Spec (CommRingCat.of A)).size < B.cutoff
+  let e : X ≅ AlgebraicGeometry.Spec (CommRingCat.of A) := X.isoSpec
+  have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of A))) < B.cutoff
     rw [← Scheme.size_congr e]
     exact W.left.property
-  let str : Spec (CommRingCat.of A) ⟶ S := e.inv ≫ B.inclusion.map W.hom
+  let str : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S := e.inv ≫ B.inclusion.map W.hom
   let eSite : (B.obj hA : B.Schemes) ≅ W.left :=
-    { hom := ObjectProperty.homMk (show Spec (CommRingCat.of A) ⟶ X from e.inv)
-      inv := ObjectProperty.homMk (show X ⟶ Spec (CommRingCat.of A) from e.hom)
+    { hom := ObjectProperty.homMk (show AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ X from e.inv)
+      inv := ObjectProperty.homMk (show X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A) from e.hom)
       hom_inv_id := by
         apply ObjectProperty.hom_ext
         exact e.inv_hom_id
@@ -348,7 +350,7 @@ theorem exists_iso_affineOver (W : BigFppfOver B S hS)
   have htri : eSite.hom ≫ W.hom = (affineOver B S hS hA str).hom := by
     apply ObjectProperty.hom_ext
     rfl
-  exact ⟨A, inferInstance, hA, str, fun hN ↦ hN.component_noetherian ⟨⊤, isAffineOpen_top X⟩,
+  exact ⟨A, inferInstance, hA, str, fun hN ↦ hN.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩,
     ⟨Over.isoMk eSite htri⟩⟩
 
 /-- **The morphism of completions induced by an isomorphism of the ambient algebraic space is
@@ -376,11 +378,11 @@ Noetherian as soon as the chart is locally Noetherian, and the ideal is finitely
 soon as the closed subspace is locally of finite presentation over the chart, by
 `AlgebraicGeometry.Space.fg_closedChartIdeal_of_isLocallyOfFinitePresentation`. -/
 theorem nonempty_completionSubspaceIsoCompletionAlongIdeal (W : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (G : Subfunctor (yoneda.obj W)) (hG : IsClosedSubspace B S hS G) :
-    ∃ (A : Type u) (_ : CommRing A) (str : Spec (.of A) ⟶ S)
-      (hA : B.Contains (Spec (.of A))) (K : Ideal A),
-      (∀ _ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W),
+    ∃ (A : Type u) (_ : CommRing A) (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+      (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (K : Ideal A),
+      (∀ _ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W),
         IsNoetherianRing A) ∧
       (∀ _ : IsLocallyOfFinitePresentation B S hS G.ι, K.FG) ∧
       Nonempty (completionSubspace B S hS ((schemeSpaceFunctor B S hS).obj W) G ≅
@@ -411,3 +413,4 @@ end AnyAffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

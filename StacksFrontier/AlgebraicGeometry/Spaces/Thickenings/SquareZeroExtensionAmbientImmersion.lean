@@ -31,19 +31,21 @@ thickening.
 * `isFirstOrderThickening_range_ambientMap`: The morphism `X ⟶ X'` is a first-order thickening.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SquareZeroExtension
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
   (C : ChartedPresentation B S hS f)
   (hcU : B.Contains (chartThickening B S hS E (presentationChart C.P)))
@@ -144,10 +146,10 @@ theorem isThickeningHom_ambientMap : IsThickeningHom B S hS i := by
   have hbCI : IsClosedImmersion B S hS (yoneda.map (incU E C hcU)) :=
     MorphismProperty.relative_map hbT.1
   have hbS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map (incU E C hcU)) :=
     MorphismProperty.relative_map (show (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (incU E C hcU) from ⟨hbT.2⟩)
   have hqmS := quotientMap_surjective_unconditional B S hS
     (ambSource E C hcU hcR) (ambTarget E C hcU hcR)
@@ -158,7 +160,7 @@ theorem isThickeningHom_ambientMap : IsThickeningHom B S hS i := by
         pullback.snd i.hom (ambQuot E C hcU hcR) by simp]
     exact MorphismProperty.RespectsIso.precomp
       ((MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) hbase.flip.isoPullback.inv _ hbCI
   have hclosed : IsClosedImmersion B S hS i.hom := by
     refine ((isClosedImmersion_tfae B S hS X.property (ambient E C hcU hcR).property
@@ -210,14 +212,14 @@ theorem isFirstOrderThickening_range_ambientMap :
   let g := U.obj.hom
   let a := hqmE.rep.snd g
   have hpb := hqmE.rep.isPullback g
-  have ha_et : Etale ((BigFppfOver.toScheme B S hS).map a) := hqmE.property g _ _ hpb
-  have ha_su : Surjective ((BigFppfOver.toScheme B S hS).map a) :=
+  have ha_et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) := hqmE.property g _ _ hpb
+  have ha_su : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map a) :=
     (quotientMap_surjective_unconditional B S hS _ _).property g _ _ hpb
   let b' := yoneda.preimage (hqmE.rep.fst g)
   have hpb' : IsPullback (yoneda.map a) (yoneda.map b') g (ambQuot E C hcU hcR) := by
     rw [Functor.map_preimage]
     exact hpb.flip
-  have hb'et : Etale ((BigFppfOver.toScheme B S hS).map b') := U.property.property _ _ _ hpb'
+  have hb'et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b') := U.property.property _ _ _ hpb'
   let V' : SmallEtale B S hS ((schemeSpaceFunctor B S hS).obj (ambU E C hcU)).obj :=
     ⟨CostructuredArrow.mk (yoneda.map b'),
       (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ b').2 hb'et⟩
@@ -228,7 +230,7 @@ theorem isFirstOrderThickening_range_ambientMap :
   let k : W ⟶ U := ObjectProperty.homMk (CostructuredArrow.homMk a hpb'.w)
   have hcov : Sieve.ofArrows (fun _ : PUnit.{u + 1} => W) (fun _ => k) ∈
       SmallEtale.topology B S hS (ambient E C hcU hcR).obj U :=
-    SmallEtale.ofArrows_mem_topology B S hS _ _ _ ((Scheme.ofArrows_mem_precoverage_iff @Etale).2
+    SmallEtale.ofArrows_mem_topology B S hS _ _ _ ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff @AlgebraicGeometry.Etale).2
       ⟨fun x => ⟨⟨⟩, ha_su.surj x⟩, fun _ => ha_et⟩)
   refine definingIdealAt_pow_eq_bot_of_ofArrows B S hS (ambient E C hcU hcR) _ 1 U
     (fun _ : PUnit.{u + 1} => W) (fun _ => k) hcov fun _ => ?_
@@ -249,3 +251,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

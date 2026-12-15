@@ -34,13 +34,15 @@ because the kernel of `Â → A ⧸ I` lies in the Jacobson radical.
   when `A ⧸ I` has none.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 section General
 
@@ -49,7 +51,7 @@ variable {A : Type u} [CommRing A] (I : Ideal A)
 /-- An idempotent of the completion whose image in `A ⧸ I` is zero is zero: it lies in the
 Jacobson radical, so `1 - e` is a unit, and `e (1 - e) = 0`. -/
 theorem eq_zero_of_isIdempotentElem_of_evalOneₐ_eq_zero {e : AdicCompletion I A}
-    (he : IsIdempotentElem e) (h0 : evalOneₐ I e = 0) : e = 0 := by
+    (he : IsIdempotentElem e) (h0 : _root_.AdicCompletion.evalOneₐ I e = 0) : e = 0 := by
   have hjac : e ∈ (⊥ : Ideal (AdicCompletion I A)).jacobson :=
     (isUnit_of_isUnit_evalOneₐ_and_isUnit_one_add_and_le_jacobson_bot I).2.2.2.2 h0
   have hu : IsUnit (1 - e) := by
@@ -62,7 +64,7 @@ theorem eq_zero_of_isIdempotentElem_of_evalOneₐ_eq_zero {e : AdicCompletion I 
 theorem eq_zero_or_eq_one_of_isIdempotentElem
     (h : ∀ e : A ⧸ I, IsIdempotentElem e → e = 0 ∨ e = 1) (e : AdicCompletion I A)
     (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
-  rcases h _ (he.map (evalOneₐ I)) with h0 | h1
+  rcases h _ (he.map (_root_.AdicCompletion.evalOneₐ I)) with h0 | h1
   · exact Or.inl (eq_zero_of_isIdempotentElem_of_evalOneₐ_eq_zero I he h0)
   · refine Or.inr (sub_eq_zero.1 ?_).symm
     exact eq_zero_of_isIdempotentElem_of_evalOneₐ_eq_zero I he.one_sub
@@ -70,7 +72,7 @@ theorem eq_zero_or_eq_one_of_isIdempotentElem
 
 /-- The map `Â → A ⧸ 𝔪` for an ideal `𝔪 ⊇ I`, through `Â → A ⧸ I`. -/
 noncomputable def toQuotient {m : Ideal A} (hIm : I ≤ m) : AdicCompletion I A →+* A ⧸ m :=
-  (Ideal.Quotient.factor hIm).comp (evalOneₐ I).toRingHom
+  (Ideal.Quotient.factor hIm).comp (_root_.AdicCompletion.evalOneₐ I).toRingHom
 
 theorem toQuotient_algebraMap {m : Ideal A} (hIm : I ≤ m) (a : A) :
     toQuotient I hIm (algebraMap A (AdicCompletion I A) a) = Ideal.Quotient.mk m a := by
@@ -180,7 +182,7 @@ theorem nonempty_ringEquiv_adicCompletion_localization (m : Ideal A) [m.IsMaxima
       AdicCompletion (maximalIdeal (Localization.AtPrime
           (m.map (algebraMap A (AdicCompletion I A)))))
         (Localization.AtPrime (m.map (algebraMap A (AdicCompletion I A))))) := by
-  have : Module.Flat A (AdicCompletion I A) := flat_of_isNoetherian I
+  have : Module.Flat A (AdicCompletion I A) := _root_.AdicCompletion.flat_of_isNoetherian I
   obtain ⟨E1, -⟩ := exists_adicCompletionAlgEquiv_of_flat m
     (bijective_quotientMap_of_le I m hIm)
   obtain ⟨E2, -⟩ := Stacks.MaximalLocalization.exists_adicCompletionAlgEquiv_localizationAtPrime m
@@ -251,3 +253,4 @@ theorem ringKrullDim_eq_of_ringKrullDim_localization (hI : I ≠ ⊤) (d : ℕ�
 end AdicCompletion
 
 end
+end Stacks

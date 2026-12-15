@@ -72,14 +72,16 @@ is kept because it is independent of relative ampleness.
 * [Stacks Project, Tag 01SB](https://stacks.math.columbia.edu/tag/01SB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ModuleLimits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The affine case of [Stacks, Tag 0F88].** The source of an affine morphism onto a
 quasi-compact, quasi-separated scheme with the resolution property has the resolution property.
@@ -88,10 +90,10 @@ The quasi-affine case is
 `AlgebraicGeometry.hasResolutionProperty_of_isQuasiAffineHom`, by way of [Stacks, Tag 0FDD] — so
 the tag below carries the clause string naming the case that is. -/
 @[stacks 0F88 "the affine case"]
-theorem hasResolutionProperty_of_isAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f]
+theorem hasResolutionProperty_of_isAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
     [CompactSpace Y] [QuasiSeparatedSpace Y] [HasResolutionProperty Y] :
     HasResolutionProperty X := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   constructor
   intro F _ _
   obtain ⟨G, hGfp, p, hp⟩ :=
@@ -103,13 +105,14 @@ theorem hasResolutionProperty_of_isAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y) [I
   have := hGft
   obtain ⟨E, hE, u, hu⟩ := HasResolutionProperty.exists_finiteLocallyFree_quotient G
   have : Epi u := hu
-  have : Epi ((Scheme.Modules.pullback f).map u) :=
-    preserves_epi_of_preservesColimit (Scheme.Modules.pullback f) u
+  have : Epi ((AlgebraicGeometry.Scheme.Modules.pullback f).map u) :=
+    preserves_epi_of_preservesColimit (AlgebraicGeometry.Scheme.Modules.pullback f) u
   have : Epi p := hp
-  exact ⟨(Scheme.Modules.pullback f).obj E,
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullback f).obj E,
     SheafOfModules.IsFiniteLocallyFree.pullback_scheme f E hE,
-    (Scheme.Modules.pullback f).map u ≫ p, inferInstance⟩
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map u ≫ p, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

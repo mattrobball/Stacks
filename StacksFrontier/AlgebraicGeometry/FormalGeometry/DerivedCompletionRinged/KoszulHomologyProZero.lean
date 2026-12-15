@@ -128,8 +128,8 @@ additive, hence preserves finite products, so it commutes with the alternating �
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CategoryTheory.AlternatingCech
-open AlgebraicGeometry.RingedSite
+open _root_.Stacks.CategoryTheory.AlternatingCech
+open _root_.Stacks.AlgebraicGeometry.RingedSite
 open scoped TensorProduct
 
 universe u v
@@ -300,14 +300,14 @@ theorem cocyclesIntoCoboundaries_of_flat_model
   refine cocyclesIntoCoboundaries_of_iso _ _
     (mapIso (coeffSystemIso a ε σ hσ0 hσadd hσ m)).symm
     (mapIso (coeffSystemIso a ε σ hσ0 hσadd hσ n)).symm ?_ p h2
-  change map (coeffSystemIso a ε σ hσ0 hσadd hσ m).inv ≫
-      map (constDownNat σ hσ0 hσadd hnm) =
-    map (constDownNat (smulFam a ((rTensorFunctor S).obj M))
+  change CategoryTheory.AlternatingCech.map (coeffSystemIso a ε σ hσ0 hσadd hσ m).inv ≫
+      CategoryTheory.AlternatingCech.map (constDownNat σ hσ0 hσadd hnm) =
+    CategoryTheory.AlternatingCech.map (constDownNat (smulFam a ((rTensorFunctor S).obj M))
         (smulFam_zero a ((rTensorFunctor S).obj M))
         (smulFam_add a ((rTensorFunctor S).obj M)) hnm) ≫
-      map (coeffSystemIso a ε σ hσ0 hσadd hσ n).inv
+      CategoryTheory.AlternatingCech.map (coeffSystemIso a ε σ hσ0 hσadd hσ n).inv
   rw [← map_comp, ← map_comp]
-  refine congrArg map (NatTrans.ext (funext fun V => ?_))
+  refine congrArg CategoryTheory.AlternatingCech.map (NatTrans.ext (funext fun V => ?_))
   change ε.inv ≫ σ (downExp m n V) =
     smulFam a ((rTensorFunctor S).obj M) (downExp m n V) ≫ ε.inv
   rw [hσ]
@@ -389,52 +389,52 @@ namespace AlgebraicGeometry.RingedSite
 
 section Down
 
-variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {r : ℕ}
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The map of systems from the `(m+1)`-st down to the `(n+1)`-st Koszul powers**, with
 coefficients in `M`: at the subset `S` it is multiplication by `f_{Sᶜ}^{m-n}`. It is the
 transition map of the inverse system of Koszul complexes, the one appearing in the Koszul formula
 for the derived completion; `AlgebraicGeometry.RingedSite.koszulPowerTransOn` is the map in the
 other direction. -/
-def koszulPowerTransDownOn
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulPowerTransDownOn
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {m n : ℕ} (hnm : n ≤ m) :
     koszulPowerFunctorOn X f M m ⟶ koszulPowerFunctorOn X f M n :=
-  AlternatingCech.constDownNat (fun e => koszulScalarOn X f e M) (koszulScalarOn_zero X f M)
+  constDownNat (fun e => koszulScalarOn X f e M) (koszulScalarOn_zero X f M)
     (fun e e' => koszulScalarOn_comp X f e e' M) hnm
 
 /-- At the subset `S`, the downward map of systems is multiplication by the monomial with exponent
 `AlternatingCech.downExp m n S`. -/
 @[simp]
-theorem koszulPowerTransDownOn_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulPowerTransDownOn_app
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) {m n : ℕ}
     (hnm : n ≤ m) (S : Finset (Fin r)) :
     (koszulPowerTransDownOn X f M hnm).app S =
-      koszulScalarOn X f (AlternatingCech.downExp m n S) M :=
+      koszulScalarOn X f (downExp m n S) M :=
   rfl
 
 /-- **The map `K(𝒪, f^{m+1}) ⊗ M ⟶ K(𝒪, f^{n+1}) ⊗ M` of Koszul complexes with coefficients**,
 from the higher to the lower power. -/
-def koszulPowerComplexOnDown
+def _root_.Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {m n : ℕ} (hnm : n ≤ m) :
     koszulPowerComplexOn X f M m ⟶ koszulPowerComplexOn X f M n :=
-  AlternatingCech.map (koszulPowerTransDownOn X f M hnm)
+  Stacks.CategoryTheory.AlternatingCech.map (koszulPowerTransDownOn X f M hnm)
 
 /-- The downward transition from a level to itself is the identity. -/
-theorem koszulPowerComplexOnDown_self
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown_self
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) (n : ℕ) :
     koszulPowerComplexOnDown X f M (le_refl n) = 𝟙 (koszulPowerComplexOn X f M n) :=
-  AlternatingCech.constDownMap_self _ _ _ n
+  constDownMap_self _ _ _ n
 
 /-- **The downward transitions compose**, so they form an inverse system. -/
-theorem koszulPowerComplexOnDown_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOnDown_comp
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) {m₁ m₂ n : ℕ}
     (h₁ : m₁ ≤ m₂) (h₂ : n ≤ m₁) :
     koszulPowerComplexOnDown X f M h₁ ≫ koszulPowerComplexOnDown X f M h₂ =
       koszulPowerComplexOnDown X f M (h₂.trans h₁) :=
-  AlternatingCech.constDownMap_comp _ _ _ h₁ h₂
+  constDownMap_comp _ _ _ h₁ h₂
 
 end Down
 
@@ -449,7 +449,7 @@ section Main
 open Stacks.KoszulCoefficientProIso (rTensorFunctor)
 
 variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 /-- **The sections of a sheaf of `𝒪`-modules over an object `V`, read as modules over a model
@@ -518,12 +518,12 @@ theorem cocyclesIntoCoboundaries_modelSectionsFunctor {A : Type u} [CommRing A]
     (modelSectionsFunctor_map_koszulScalarOn X f ℱ a V ρ hρ) hnm p h
   have hbase := mapComplexIso_hom_map (modelSectionsFunctor X V ρ)
     (koszulPowerTransDownOn X f ℱ hnm)
-  have hwhisk : map (Functor.whiskerRight (koszulPowerTransDownOn X f ℱ hnm)
+  have hwhisk : CategoryTheory.AlternatingCech.map (Functor.whiskerRight (koszulPowerTransDownOn X f ℱ hnm)
         (modelSectionsFunctor X V ρ)) =
       constDownMap (fun e => (modelSectionsFunctor X V ρ).map (koszulScalarOn X f e ℱ))
         (modelSectionsFunctor_map_koszulScalarOn_zero X f ℱ a V ρ hρ)
         (modelSectionsFunctor_map_koszulScalarOn_comp X f ℱ V ρ) hnm :=
-    congrArg map (NatTrans.ext (funext fun _ => rfl))
+    congrArg CategoryTheory.AlternatingCech.map (NatTrans.ext (funext fun _ => rfl))
   rw [hwhisk] at hbase
   exact cocyclesIntoCoboundaries_of_iso' _ _
     (mapComplexIso (modelSectionsFunctor X V ρ) (koszulPowerFunctorOn X f ℱ m))

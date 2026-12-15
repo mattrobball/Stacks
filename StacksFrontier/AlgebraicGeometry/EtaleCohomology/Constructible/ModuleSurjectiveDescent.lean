@@ -94,13 +94,15 @@ cocone under inverse image.
 * [Stacks Project, Tag 09Z4](https://stacks.math.columbia.edu/tag/09Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
@@ -117,7 +119,7 @@ private abbrev constructibleModuleSheavesOn (Z : B.Scheme) :
 /-- The constructible sheaves of `Λ`-modules form a weak Serre subcategory; this is Stacks 03RZ (3)
 with its coefficient universe pinned to the one of this file. -/
 private instance isWeakSerreClass_constructibleModuleSheavesOn (Z : B.Scheme) :
-    (constructibleModuleSheavesOn B Λ Z).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (constructibleModuleSheavesOn B Λ Z)) :=
   SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B Z Λ
 
 omit [IsNoetherianRing Λ] in
@@ -279,3 +281,4 @@ end QuasiCompact
 end AlgebraicGeometry
 
 end
+end Stacks

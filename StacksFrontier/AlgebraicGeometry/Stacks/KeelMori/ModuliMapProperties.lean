@@ -39,11 +39,13 @@ lemmas of the library are stated along a single cover; here they are run along t
   quasi-compact.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.KeelMoriCover
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -51,7 +53,7 @@ universe u w
 
 section DiagonalLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Two morphisms of the category attached to a presheaf of sets lying over the same arrow are
 equal. -/
@@ -95,7 +97,7 @@ theorem liftsLocally_diagonalMapDiag
               (twoFibreProductSquareAlgebraicStacks B S hS f (pieceMap hE v j)).snd.hom.hom
               (twoFibreProductSquareAlgebraicStacks B S hS f
                 (pieceMap hE v j)).snd.hom.hom).val.obj)
-            (φ : (CatFiberedInGroupoids.homFunctor
+            (φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
               (diagonalMapDiag B S hS f (pieceMap hE v j))).obj z ⟶ y.val),
             (twoFibreProduct B S hS (algebraicSpaceStack.{u, w} B S hS E hE).val 𝒳.val 𝒳.val
               f.hom.hom f.hom.hom).val.p.IsHomLift k φ := by
@@ -107,7 +109,7 @@ theorem liftsLocally_diagonalMapDiag
   have hb₂ : (F.obj y.y).base = y.base := (Functor.congr_obj F.w y.y).trans y.hy
   have h₁₂ : F.obj y.x = F.obj y.y :=
     fibredCategory_obj_eq_of_isHomLift_id B S hS hb₁ hb₂ y.iso.hom y.vertical
-  obtain ⟨R, hR, hRl⟩ := hv y.base (PresheafOfCategories.elementOf E hb₁)
+  obtain ⟨R, hR, hRl⟩ := hv y.base (CategoryTheory.PresheafOfCategories.elementOf E hb₁)
   refine ⟨R, hR, fun V k hk => ?_⟩
   obtain ⟨j, n, hn⟩ := hRl hk
   let nV : (fibredCategory B S hS (yoneda.obj (Mj j))).val.obj := ⟨V, Discrete.mk n⟩
@@ -116,7 +118,7 @@ theorem liftsLocally_diagonalMapDiag
   -- restrict a component naming the same element of `E` as `y.x` along `k`
   have restrict : ∀ (x₀ : 𝒳.val.val.obj) (hx₀ : p𝒳.obj x₀ = y.base)
       (hb : (F.obj x₀).base = y.base),
-      PresheafOfCategories.elementOf E hb = PresheafOfCategories.elementOf E hb₁ →
+      CategoryTheory.PresheafOfCategories.elementOf E hb = CategoryTheory.PresheafOfCategories.elementOf E hb₁ →
       ∃ (x : 𝒳.val.val.obj) (a : x ⟶ x₀), p𝒳.IsHomLift k a ∧ ∃ hx : p𝒳.obj x = V,
         F.obj x = (pieceMap.{u, w} hE v j).hom.hom.obj nV := by
     intro x₀ hx₀ hb hel
@@ -126,9 +128,9 @@ theorem liftsLocally_diagonalMapDiag
     have hFx : (F.obj x).base = V := (Functor.congr_obj F.w x).trans hx
     refine ⟨x, a, ha', hx, ?_⟩
     rw [hvn]
-    refine PresheafOfCategories.obj_eq_of_elementOf_eq (P := E) hFx rfl ?_
+    refine CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (P := E) hFx rfl ?_
     rw [ChartBaseChange.fibredCategory_elementOf_eq_map hFx hb k (F.map a)
-      (Functor.isHomLift_map_of_comp_eq F.w k a), hel, hn]
+      (CategoryTheory.Functor.isHomLift_map_of_comp_eq F.w k a), hel, hn]
     rfl
   obtain ⟨x₁, a₁, ha₁', hx₁, e₁⟩ := restrict y.x y.hx hb₁ rfl
   obtain ⟨x₂, a₂, ha₂', hx₂, e₂⟩ := restrict y.y y.hy hb₂ (elementOf_congr h₁₂ hb₁ hb₂).symm
@@ -148,31 +150,31 @@ theorem liftsLocally_diagonalMapDiag
   refine ⟨j, z, ⟨k, a₁, a₂, ha₁', ha₂', ?_⟩, ?_⟩
   · have hv₁ : pE.IsHomLift (𝟙 y.base) y.iso.hom := y.vertical
     have hv₂ : pE.IsHomLift (𝟙 V)
-        ((CatFiberedInGroupoids.homFunctor
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor
           (diagonalMapDiag B S hS f (pieceMap hE v j))).obj z).iso.hom :=
-      ((CatFiberedInGroupoids.homFunctor
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor
           (diagonalMapDiag B S hS f (pieceMap hE v j))).obj z).vertical
     exact fibredCategory_hom_eq_of_isHomLift k _ _
       (@IsHomLift.comp_lift_id_right _ _ _ _ pE _ _ _ _ _ k _
-        (Functor.isHomLift_map_of_comp_eq F.w k a₁) _ hv₁)
+        (CategoryTheory.Functor.isHomLift_map_of_comp_eq F.w k a₁) _ hv₁)
       (@IsHomLift.comp_lift_id_left _ _ _ _ pE _ _ _ _ _ k _
-        (Functor.isHomLift_map_of_comp_eq F.w k a₂) _ hv₂)
-  · exact TwoFibreProductOver.structureFunctor_isHomLift _ k ha₁'
+        (CategoryTheory.Functor.isHomLift_map_of_comp_eq F.w k a₂) _ hv₂)
+  · exact CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ k ha₁'
 
 /-- **Separatedness of the second leg does not depend on the chosen 2-fibre product square.** -/
-theorem _root_.AlgebraicGeometry.Stack.AlgebraicStacks.isSeparated_snd_of_isTwoFibreProduct
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.isSeparated_snd_of_isTwoFibreProduct
     {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴}
-    {R R' : Bicategory.TwoCommSq f g} (hR : Bicategory.IsTwoFibreProduct R)
-    (hR' : Bicategory.IsTwoFibreProduct R')
+    {R R' : CategoryTheory.Bicategory.TwoCommSq f g} (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
+    (hR' : CategoryTheory.Bicategory.IsTwoFibreProduct R')
     (h : AlgebraicStacks.IsSeparated B S hS R.snd) : AlgebraicStacks.IsSeparated B S hS R'.snd := by
-  let d : Bicategory.TwoCommSq.PreHom R' R := _root_.Quotient.out (hR.from R')
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom R' R := _root_.Quotient.out (hR.from R')
   exact AlgebraicStacks.isSeparated_of_equivalence B S hS R.snd R'.snd d.hom.hom.hom
     (algStackHomHomIso B S hS d.isoSnd.symm)
     (isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hR' hR d) h
 
 end DiagonalLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {C : KeelMoriCover B S hS 𝒳} (hC : C.IsSmall)
 
 attribute [local instance] hasSheafify_bigFppfOver
@@ -185,10 +187,10 @@ theorem exists_cover_lift_point {T : BigFppfOver B S hS} (m : (Mq hC).obj (op T)
   classical
   set m' : yoneda.obj T ⟶ Mq hC := yonedaEquiv.symm m
   have hbce : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-      Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
+      AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hbcs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u})
+      MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   set hp := MorphismProperty.relative.rep (π_etale hC)
@@ -197,15 +199,15 @@ theorem exists_cover_lift_point {T : BigFppfOver B S hS} (m : (Mq hC).obj (op T)
   have hs : IsPullback (yoneda.map r) (yoneda.map p) (π hC) m' := by
     rw [hrdef, yoneda.map_preimage]
     exact hp.isPullback m'
-  have hpe : Etale ((BigFppfOver.toScheme B S hS).map p) :=
+  have hpe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ p).1
       (hbce.of_isPullback hs (π_etale hC))
-  have hps : Surjective ((BigFppfOver.toScheme B S hS).map p) :=
+  have hps : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ p).1
       (hbcs.of_isPullback hs (π_surjective hC))
-  let W : C.ι → BigFppfOver B S hS := fun i => pullback r (ιU hC i)
+  let W : C.ι → BigFppfOver B S hS := fun i => Limits.pullback r (ιU hC i)
   let w : ∀ i, W i ⟶ T := fun i => pullback.fst r (ιU hC i) ≫ p
-  have hwe : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (w i)) := fun i => by
+  have hwe : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (w i)) := fun i => by
     have := isOpenImmersion_toScheme_pullback_fst r (ιU hC i)
     simp only [w, Functor.map_comp]
     infer_instance
@@ -216,7 +218,7 @@ theorem exists_cover_lift_point {T : BigFppfOver B S hS} (m : (Mq hC).obj (op T)
     obtain ⟨i, y, hy⟩ := cover_ιU hC ((BigFppfOver.toScheme B S hS).map r z)
     obtain ⟨z', hz', -⟩ := exists_preimage_pullback_site r (ιU hC i) z y hy.symm
     exact ⟨i, z', by
-      simp only [w, Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app]
+      simp only [w, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app]
       rw [hz', hz]⟩
   · rintro V k ⟨Y, l, g', ⟨i⟩, rfl⟩
     refine ⟨i, l ≫ pullback.snd r (ιU hC i), ?_⟩
@@ -239,15 +241,15 @@ noncomputable abbrev uStack (i : C.ι) :
   pieceMap (isAlgebraicSpace_Mq hC) (u hC) i
 
 /-- The square (0DUU) `𝒳 i ⟶ 𝒳` over `M i ⟶ M`, in the 2-category of algebraic stacks. -/
-noncomputable abbrev pieceSq (i : C.ι) : Bicategory.TwoCommSq (uStack hC i) (moduliMap hC) :=
+noncomputable abbrev pieceSq (i : C.ι) : CategoryTheory.Bicategory.TwoCommSq (uStack hC i) (moduliMap hC) :=
   ⟨C.obj i, C.f i, C.map i, eqToIso (Bicategory.InducedBicategory.hom_ext
     (map_comp_moduliMap hC i).symm)⟩
 
 /-- **The square (0DUU) is a 2-fibre product in the 2-category of algebraic stacks.** -/
 theorem nonempty_isTwoFibreProduct_pieceSq (i : C.ι) :
-    Nonempty (Bicategory.IsTwoFibreProduct (pieceSq hC i)) := by
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (pieceSq hC i)) := by
   obtain ⟨h⟩ := nonempty_isTwoFibreProduct_square hC i
-  exact ⟨Bicategory.isTwoFibreProduct_of_underlying
+  exact ⟨CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
     (isTwoFibreProduct_of_eq_of_discrete B S hS _ h _)⟩
 
 /-- **The moduli map is separated** (Stacks 0DUT): its base change along each `M i ⟶ M` is the
@@ -264,7 +266,7 @@ theorem isSeparated_moduliMap : AlgebraicStacks.IsSeparated B S hS (moduliMap hC
   have hsep : ∀ i, AlgebraicStacks.IsSeparated B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS (moduliMap hC) (uStack hC i)).snd := fun i =>
     AlgebraicStacks.isSeparated_snd_of_isTwoFibreProduct (R := (pieceSq hC i).swap)
-      (Bicategory.isTwoFibreProduct_swap (nonempty_isTwoFibreProduct_pieceSq hC i).some)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (nonempty_isTwoFibreProduct_pieceSq hC i).some)
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _)
       ((C.chart i).isSeparated_moduliMap (C.wellNighAffine i))
   exact hasRelativeProperty_of_baseChange_family.{u, u, u, u} B S hS 𝒳.val
@@ -346,3 +348,4 @@ theorem isQuasiCompactMorphism_moduliMap :
 end AlgebraicGeometry.Stack.KeelMoriCover
 
 end
+end Stacks

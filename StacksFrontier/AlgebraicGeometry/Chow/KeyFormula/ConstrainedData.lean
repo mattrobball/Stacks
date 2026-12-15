@@ -94,14 +94,14 @@ rational function on `Z_ξ`.** This is `Stacks.Chow.tameSymbolAt` applied to
 `Stacks.Chow.tameSymbolAtCoheightOne`, the symbol Stacks 0EAH attaches to the one-dimensional
 Noetherian local ring `𝒪_{X, ξ}`, and it is exactly the shape the field
 `Stacks.Chow.KeyFormulaData.tameSymbol` takes. -/
-def canonicalTameSymbolAt {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {ξ : X}
+def canonicalTameSymbolAt {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {ξ : X}
     (hξ : Order.coheight ξ = 1) (f g : (rationalFunctions X)ˣ) :
     (rationalFunctions (integralComponentAt ξ).subscheme)ˣ :=
   tameSymbolAt ξ (tameSymbolAtCoheightOne hξ) f g
 
 /-- The order of vanishing at `ξ` of a nonzero rational function on an integral scheme, read
 through the identification of `Stacks.Chow.rationalFunctions` with the function field. -/
-def ordAtOfRationalFunction (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+def ordAtOfRationalFunction (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (f : (rationalFunctions X)ˣ) (ξ : X) : ℤ :=
   X.ord ((rationalFunctionsEquivFunctionField X).val (f : rationalFunctions X)) ξ
 
@@ -123,7 +123,7 @@ level of cycles, and so does the condition of Stacks 0AYB that `s` and `t` gener
 prime divisor outside the family, because that condition mentions the invertible modules and
 their sections. Both are needed for the key formula; see
 `Stacks.Chow.principalDivisorPushforward_canonicalTameSymbol_eq_zero_of_forall_keyFormula`. -/
-structure KeyFormulaLocalData (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] extends
+structure KeyFormulaLocalData (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] extends
     KeyFormulaData X where
   /-- The rational function `f_i` of the equation `s = f_i s_i`. -/
   ratioL : Index → (rationalFunctions X)ˣ
@@ -139,7 +139,7 @@ structure KeyFormulaLocalData (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetheri
 
 namespace KeyFormulaLocalData
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **One prime divisor with a prescribed pair of rational functions.** The orders of vanishing
 are the ones the pair determines, the restricted divisors vanish and the tame symbol is the
@@ -216,7 +216,7 @@ invertible modules `L` and `N` and their meromorphic sections, and the data of t
 mention neither. So Stacks 0AYC needs a structure holding the sheaf-level situation of
 Stacks 0AYB. -/
 theorem principalDivisorPushforward_canonicalTameSymbol_eq_zero_of_forall_keyFormula
-    (C : ChowSituation.{u}) {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+    (C : ChowSituation.{u}) {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (p : X ⟶ C.S) [LocallyOfFiniteType p]
     (h : ∀ D : KeyFormulaLocalData X, D.KeyFormula C p) {x : X} (hx : Order.coheight x = 1)
     (f g : (rationalFunctions X)ˣ) :

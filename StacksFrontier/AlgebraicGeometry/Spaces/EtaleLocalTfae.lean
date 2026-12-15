@@ -79,15 +79,17 @@ the generic criteria do.
 * [Stacks Project, Tag 04RH](https://stacks.math.columbia.edu/tag/04RH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -110,7 +112,7 @@ private theorem isEtale_pullback_snd_iff_chart
     (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y) :
     IsEtale B S hS (pullback.snd f g) ↔
       HoldsOnEveryEtaleChart B S hS
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (pullback.snd f g) :=
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (pullback.snd f g) :=
   isEtale_iff_holdsOnEveryEtaleChart B S hS
     (isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS Z) hY)
     (isAlgebraicSpace_yoneda B S hS Z) _
@@ -132,7 +134,7 @@ theorem isEtale_local_tfae
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
         IsEtale B S hS (pullback.snd f g),
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsEtale B S hS (pullback.snd f g),
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧ IsEtale B S hS (pullback.snd f g),
@@ -146,22 +148,22 @@ theorem isEtale_local_tfae
           p ≫ f = yoneda.map a ≫ q ∧
             AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a),
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsEtale B S hS ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι)
     ] := by
   have hPcomp : MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
   have : MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      Scheme.zariskiPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.zariskiPrecoverage_le_fpqcPrecoverage
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.zariskiPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage
   have H8 := holdsOnEveryEtaleChart_tfae_of_isLocalAtTarget B S hS
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     AlgebraicGeometry.etale_isEtaleLocalOnSourceAndTarget hX hY f
   have H9 := holdsOnEveryEtaleChart_tfae B S hS
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     AlgebraicGeometry.etale_isEtaleLocalOnSourceAndTarget hPcomp
     AlgebraicGeometry.Etale.etale_isStableUnderBaseChange (fun _ hg => hg) hX hY f
   have e1 := isEtale_iff_holdsOnEveryEtaleChart B S hS hX hY f
@@ -217,7 +219,7 @@ theorem isEtale_iff_forall_affine_baseChange
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsEtale B S hS f ↔
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsEtale B S hS (pullback.snd f g) :=
   (isEtale_local_tfae B S hS hX hY f).out 1 4
 
@@ -229,7 +231,7 @@ theorem isEtale_iff_exists_zariski_coverings
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     IsEtale B S hS f ↔
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsEtale B S hS ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι) :=
   (isEtale_local_tfae B S hS hX hY f).out 1 9
@@ -237,3 +239,4 @@ theorem isEtale_iff_exists_zariski_coverings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

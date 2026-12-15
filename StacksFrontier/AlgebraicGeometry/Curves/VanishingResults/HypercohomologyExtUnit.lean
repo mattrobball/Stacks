@@ -81,9 +81,9 @@ discharges both with `AlgebraicGeometry.Scheme.Modules.linearOverBase` and
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -94,22 +94,22 @@ universe u
 namespace AlgebraicGeometry
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-  [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
+  [Linear k X.Modules] [Functor.Linear k (Stacks.AlgebraicGeometry.globalSectionsOver f)]
 
 /-- **`Hom_{𝒪_X}(𝒪_X, ℳ) ≃ₗ[k] Γ(X, ℳ)` is natural in `ℳ`**: it turns postcomposition with
 `g : ℳ ⟶ 𝒩` into `Γ(X, g)`. Both sides evaluate a morphism out of `𝒪_X` on the section `1` over
 the whole space, so the two agree by definition. -/
-public theorem unitHomLinearEquivGlobalSections_naturality {M N : X.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.unitHomLinearEquivGlobalSections_naturality {M N : X.Modules}
     (a : Stacks.Ample.unitModule X ⟶ M) (g : M ⟶ N) :
-    unitHomLinearEquivGlobalSections f N (a ≫ g) =
-      (globalSectionsOver f).map g (unitHomLinearEquivGlobalSections f M a) := rfl
+    Stacks.AlgebraicGeometry.unitHomLinearEquivGlobalSections f N (a ≫ g) =
+      (Stacks.AlgebraicGeometry.globalSectionsOver f).map g (Stacks.AlgebraicGeometry.unitHomLinearEquivGlobalSections f M a) := rfl
 
 end AlgebraicGeometry
 
 namespace Stacks.Duality
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-  [Linear k X.Modules] [Functor.Linear k (globalSectionsOver f)]
+  [Linear k X.Modules] [Functor.Linear k (AlgebraicGeometry.globalSectionsOver f)]
 
 /-- **`H^i(X, K) ≃ₗ[k] Ext^i_{D(𝒪_X)}(𝒪_X[0], K)`**: derived global sections of a scheme over a
 field are corepresented by the structure sheaf, as an isomorphism of `k`-vector spaces.
@@ -120,25 +120,25 @@ consequence that does not. -/
 public theorem nonempty_derivedCohomologyOverFieldLinearEquivExtUnit
     (K : DerivedCategory X.Modules) (i : ℤ) :
     Nonempty (derivedCohomologyOverField f K i ≃ₗ[k]
-      DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj
+      CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj
         (Stacks.Ample.unitModule X)) K i) := by
-  obtain ⟨I, hI, ⟨eI⟩⟩ := exists_isKInjective_representative_atModel
-    (Scheme.Modules.exists_quasiIso_isKInjective X) K
+  obtain ⟨I, hI, ⟨eI⟩⟩ := CategoryTheory.exists_isKInjective_representative_atModel
+    (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) K
   have := hI
-  let eG := rightDerivedObjIsoAtModel (Scheme.Modules.exists_quasiIso_isKInjective X)
-    (globalSectionsOver f) inferInstance (derivedGlobalSectionsOver f)
-    (derivedGlobalSectionsOverUnit f) inferInstance I hI
+  let eG := CategoryTheory.rightDerivedObjIsoAtModel (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X)
+    (AlgebraicGeometry.globalSectionsOver f) inferInstance (AlgebraicGeometry.derivedGlobalSectionsOver f)
+    (AlgebraicGeometry.derivedGlobalSectionsOverUnit f) inferInstance I hI
   let e1 : derivedCohomologyOverField f K i ≅
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).obj
-        (DerivedCategory.Q.obj (((globalSectionsOver f).mapHomologicalComplex (.up ℤ)).obj I)) :=
+        (DerivedCategory.Q.obj (((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (.up ℤ)).obj I)) :=
     (DerivedCategory.homologyFunctor (ModuleCat.{u} k) i).mapIso
-      ((derivedGlobalSectionsOver f).mapIso eI.symm ≪≫ eG.symm)
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).mapIso eI.symm ≪≫ eG.symm)
   let e2 := (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} k) i).app
-    (((globalSectionsOver f).mapHomologicalComplex (.up ℤ)).obj I)
+    (((AlgebraicGeometry.globalSectionsOver f).mapHomologicalComplex (.up ℤ)).obj I)
   exact ⟨e1.toLinearEquiv.trans (e2.toLinearEquiv.trans
     ((StacksDraft.DerivedCoyoneda.homologyLinearEquivDerivedHom (Stacks.Ample.unitModule X)
-        (globalSectionsOver f) (unitHomLinearEquivGlobalSections f)
-        (fun a g => unitHomLinearEquivGlobalSections_naturality f a g) I i).trans
+        (AlgebraicGeometry.globalSectionsOver f) (AlgebraicGeometry.unitHomLinearEquivGlobalSections f)
+        (fun a g => AlgebraicGeometry.unitHomLinearEquivGlobalSections_naturality f a g) I i).trans
       (CategoryTheory.Linear.homCongr k
         ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app
           (Stacks.Ample.unitModule X)).symm
@@ -149,7 +149,7 @@ public theorem nonempty_derivedCohomologyOverFieldLinearEquivExtUnit
 public theorem finrank_derivedCohomologyOverField_eq_finrank_extUnit
     (K : DerivedCategory X.Modules) (i : ℤ) :
     Module.finrank k (derivedCohomologyOverField f K i) =
-      Module.finrank k (DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj
+      Module.finrank k (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor X.Modules 0).obj
         (Stacks.Ample.unitModule X)) K i) :=
   (nonempty_derivedCohomologyOverFieldLinearEquivExtUnit f K i).some.finrank_eq
 

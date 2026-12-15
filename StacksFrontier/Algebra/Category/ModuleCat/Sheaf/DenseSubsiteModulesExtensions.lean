@@ -248,12 +248,12 @@ lemma fromN_toN' (X : Cᵒᵖ) (x : ↑(G.obj.obj (v.op.obj X))) :
 /-- `toN'` is additive. -/
 lemma toN_add' (X : Cᵒᵖ) (x y : ↑(G.obj.obj (v.op.obj X))) :
     toN' N G ι X (x + y) = toN' N G ι X x + toN' N G ι X y :=
-  map_add (AddCommGrpCat.Hom.hom (ι.hom.hom.app X)) x y
+  _root_.map_add (AddCommGrpCat.Hom.hom (ι.hom.hom.app X)) x y
 
 /-- `fromN'` is additive. -/
 lemma fromN_add' (X : Cᵒᵖ) (y z : ↑(N.val.obj X)) :
     fromN' N G ι X (y + z) = fromN' N G ι X y + fromN' N G ι X z :=
-  map_add (AddCommGrpCat.Hom.hom (ι.inv.hom.app X)) y z
+  _root_.map_add (AddCommGrpCat.Hom.hom (ι.inv.hom.app X)) y z
 
 /-- `imageSmul'` commutes with restriction along morphisms of the subsite. -/
 lemma imageSmul_resG' {X Y : Cᵒᵖ} (f : X ⟶ Y) (a : ↑(R.obj.obj (v.op.obj X)))

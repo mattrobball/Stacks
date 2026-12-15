@@ -54,15 +54,17 @@ Stacks 03DL, an input to the tags that consume it, and not an assertion of a tag
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The sections of the sheaf of modules of a sheaf of ideals over a chart form a finite module
@@ -90,7 +92,7 @@ theorem isFiniteTypeOnSite_of_coversTop_fg_chartIdeal
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
     {I : Type (u + 1)} {Y : I → SmallEtale B S hS X.obj}
     (hcov : (SmallEtale.topology B S hS X.obj).CoversTop Y)
-    (hYaff : ∀ j, IsAffine
+    (hYaff : ∀ j, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj (Y j)))
     (hfg : ∀ j, (chartIdeal B S hS X N (Y j)).FG) :
     SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules :=
@@ -105,7 +107,7 @@ theorem isFiniteTypeOnSite_iff_forall_fg_chartIdeal
     (hN : IsCartesianOnAffineCharts N.toSheafOfModules) :
     SheafOfModules.IsFiniteTypeOnSite N.toSheafOfModules ↔
       ∀ A : SmallEtale B S hS X.obj,
-        IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A) →
           (chartIdeal B S hS X N A).FG := by
   refine Iff.trans (isFiniteTypeOnSite_iff_module_finite_sections N.toSheafOfModules hN) ?_
   exact forall_congr' fun A => forall_congr' fun _ =>
@@ -114,3 +116,4 @@ theorem isFiniteTypeOnSite_iff_forall_fg_chartIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

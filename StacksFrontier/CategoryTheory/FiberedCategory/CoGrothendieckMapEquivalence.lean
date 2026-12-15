@@ -60,9 +60,10 @@ of `hasVerticalPreimages_map` equalities rather than isomorphisms.
 * [Stacks Project, Tag 042V](https://stacks.math.columbia.edu/tag/042V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Pseudofunctor
+open _root_.CategoryTheory Opposite Pseudofunctor
 open scoped Pseudofunctor.CoGrothendieck Pseudofunctor.StrongTrans
 
 universe v₁ v₂ u₁ u₂
@@ -85,8 +86,8 @@ theorem hom_ext_heq {a b : ∫ᶜ F} {f g : a ⟶ b} (hb : f.base = g.base)
 
 /-- The fibres of the images of two equal morphisms of `∫ᶜ F` are heterogeneously equal. -/
 theorem map_fiber_heq (α : F ⟶ G) {a b : ∫ᶜ F} {f g : a ⟶ b}
-    (hfg : (map α).map f = (map α).map g) :
-    HEq ((map α).map f).fiber ((map α).map g).fiber := by
+    (hfg : (CoGrothendieck.map α).map f = (CoGrothendieck.map α).map g) :
+    HEq ((CoGrothendieck.map α).map f).fiber ((CoGrothendieck.map α).map g).fiber := by
   rw [hfg]
 
 /-- Cancelling a component of a `2`-isomorphism of `Cat` against its inverse. -/
@@ -101,7 +102,7 @@ theorem comp_inv_hom_app {X Y : Cat.{v₂, u₂}} {P Q : X ⟶ Y} (i : P ≅ Q) 
 a strict two-sided inverse. -/
 noncomputable def catEquivOfStrictInverse {X Y : Cat.{v₂, u₂}} (P : X ⟶ Y) (Q : Y ⟶ X)
     (h₁ : P ≫ Q = 𝟙 X) (h₂ : Q ≫ P = 𝟙 Y) : ↥X ≌ ↥Y :=
-  Equivalence.mk P.toFunctor Q.toFunctor
+  CategoryTheory.Equivalence.mk P.toFunctor Q.toFunctor
     (eqToIso (show P.toFunctor ⋙ Q.toFunctor = 𝟭 ↥X by
       rw [← Cat.Hom.comp_toFunctor, h₁, Cat.Hom.id_toFunctor])).symm
     (eqToIso (show Q.toFunctor ⋙ P.toFunctor = 𝟭 ↥Y by
@@ -135,16 +136,16 @@ theorem obj_inv_obj {X Y : Cat.{v₂, u₂}} (P : X ⟶ Y) [IsIso P] (y : ↥Y) 
 component of the strong transformation is: the bases of two morphisms with the same image agree,
 and after cancelling the comparison isomorphism so do the images of the fibres. -/
 theorem faithful_map (α : F ⟶ G) (hfaith : ∀ a, (α.app a).toFunctor.Faithful) :
-    (map α).Faithful where
+    (CoGrothendieck.map α).Faithful where
   map_injective {a b} f g hfg := by
     have hb : f.base = g.base := by
-      rw [← map_map_base α f, ← map_map_base α g, hfg]
+      rw [← CoGrothendieck.map_map_base α f, ← CoGrothendieck.map_map_base α g, hfg]
     obtain ⟨fb, ff⟩ := f
     obtain ⟨gb, gf⟩ := g
     obtain rfl : fb = gb := hb
-    have hfib : ((map α).map (Hom.mk fb ff)).fiber =
-        ((map α).map (Hom.mk fb gf)).fiber := eq_of_heq (map_fiber_heq α hfg)
-    rw [map_map_fiber, map_map_fiber] at hfib
+    have hfib : ((CoGrothendieck.map α).map (CoGrothendieck.Hom.mk fb ff)).fiber =
+        ((CoGrothendieck.map α).map (CoGrothendieck.Hom.mk fb gf)).fiber := eq_of_heq (map_fiber_heq α hfg)
+    rw [CoGrothendieck.map_map_fiber, CoGrothendieck.map_map_fiber] at hfib
     refine hom_ext_heq rfl (heq_of_eq ?_)
     have := hfaith { as := op a.base }
     exact (α.app { as := op a.base }).toFunctor.map_injective ((cancel_mono _).mp hfib)
@@ -154,15 +155,15 @@ of the strong transformation is fully faithful: a morphism of the target is the 
 whose base it already is and whose fibre is the preimage of its fibre, conjugated by the comparison
 isomorphism. -/
 theorem full_map (α : F ⟶ G) (hfull : ∀ a, (α.app a).toFunctor.Full)
-    (hfaith : ∀ a, (α.app a).toFunctor.Faithful) : (map α).Full where
+    (hfaith : ∀ a, (α.app a).toFunctor.Faithful) : (CoGrothendieck.map α).Full where
   map_surjective {a b} ψ := by
     have := hfull { as := op a.base }
     have := hfaith { as := op a.base }
-    refine ⟨Hom.mk ψ.base
+    refine ⟨CoGrothendieck.Hom.mk ψ.base
       ((Functor.FullyFaithful.ofFullyFaithful (α.app { as := op a.base }).toFunctor).preimage
         (ψ.fiber ≫ (α.naturality ψ.base.op.toLoc).inv.toNatTrans.app b.fiber)),
       hom_ext_heq rfl (heq_of_eq ?_)⟩
-    rw [map_map_fiber, Functor.FullyFaithful.map_preimage]
+    rw [CoGrothendieck.map_map_fiber, Functor.FullyFaithful.map_preimage]
     exact comp_inv_hom_app (α.naturality ψ.base.op.toLoc) b.fiber ψ.fiber
 
 /-! ### Vertical preimages -/
@@ -173,10 +174,10 @@ categories: the preimage of the fibre under the inverse component has the given 
 image, so the comparison is an equality and the isomorphism an `eqToIso`, which lies over an
 identity. -/
 theorem hasVerticalPreimages_map (α : F ⟶ G) (hiso : ∀ a, IsIso (α.app a)) :
-    Functor.HasVerticalPreimages (forget F) (forget G) (map α) := by
+    Functor.HasVerticalPreimages (CoGrothendieck.forget F) (CoGrothendieck.forget G) (CoGrothendieck.map α) := by
   intro y
   have := hiso { as := op y.base }
-  have he : y = (map α).obj
+  have he : y = (CoGrothendieck.map α).obj
       ⟨y.base, (inv (α.app { as := op y.base })).toFunctor.obj y.fiber⟩ :=
     CoGrothendieck.ext rfl (heq_of_eq (obj_inv_obj (α.app { as := op y.base }) y.fiber).symm)
   exact ⟨_, rfl, eqToIso he, IsHomLift.eqToHom_domain_lift_id he rfl⟩
@@ -188,16 +189,17 @@ components are isomorphisms of categories is an equivalence over `𝒮`.** It is
 has vertical preimages, and it commutes strictly with the two projections, so
 `CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso` applies. -/
 noncomputable def isEquivalenceOver_map (α : F ⟶ G) (hiso : ∀ a, IsIso (α.app a)) :
-    Functor.IsEquivalenceOver (forget F) (forget G) (map α) :=
+    Functor.IsEquivalenceOver (CoGrothendieck.forget F) (CoGrothendieck.forget G) (CoGrothendieck.map α) :=
   haveI hfull : ∀ a, (α.app a).toFunctor.Full :=
     fun a => haveI := hiso a; full_of_isIso (α.app a)
   haveI hfaith : ∀ a, (α.app a).toFunctor.Faithful :=
     fun a => haveI := hiso a; faithful_of_isIso (α.app a)
   haveI := full_map α hfull hfaith
   haveI := faithful_map α hfaith
-  Functor.isEquivalenceOver_of_exists_vertical_iso (map_comp_forget α)
+  Functor.isEquivalenceOver_of_exists_vertical_iso (CoGrothendieck.map_comp_forget α)
     (hasVerticalPreimages_map α hiso)
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

@@ -105,8 +105,8 @@ theorem normalConeEmbedding_comp_eq (𝒩 : VirtualNormalBundle i) :
 /-- **The open immersion `j : C_ZX ⟶ W_∞` on a test scheme** `h : T ⟶ X`: the base change
 `C_ZX ×_X T ⟶ W_∞ ×_X T`, with `C_ZX ⟶ X` written as `C_ZX ⟶ N ⟶ Z ⟶ X`. -/
 abbrev normalConeTestMap (𝒩 : VirtualNormalBundle i) {T : Scheme.{u}} (h : T ⟶ X) :
-    pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) h ⟶
-      pullback (modificationProjectionAtInfinity sX
+    Limits.pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) h ⟶
+      Limits.pullback (modificationProjectionAtInfinity sX
         (blowupAtInfinityToProjectiveLineProduct i.ker sX)) h :=
   pullback.map _ h _ h (normalConeToFibreAtInfinity i sX) (𝟙 T) (𝟙 X)
     (normalConeEmbedding_comp_eq sX i 𝒩) (by simp)
@@ -265,15 +265,15 @@ variable {Z X : Scheme.{u}} {i : Z ⟶ X} [IsClosedImmersion i] (𝒩 𝒩' : Vi
 /-- **The isomorphism `𝐕(𝒩^∨) ≅ 𝐕(𝒩'^∨)` of vector bundles over `Z`** induced by an isomorphism
 `ψ : 𝒩'^∨ ≅ 𝒩^∨`. -/
 def VirtualNormalBundle.totalSpaceIsoOfDualIso : 𝒩.totalSpace ≅ 𝒩'.totalSpace :=
-  @asIso _ _ _ _ (Scheme.Modules.vectorBundleMap Z ψ.hom).left
-    (@Scheme.Modules.isIso_vectorBundleMap_left _ _ _ inferInstance inferInstance ψ.hom
+  @asIso _ _ _ _ (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z ψ.hom).left
+    (@AlgebraicGeometry.Scheme.Modules.isIso_vectorBundleMap_left _ _ _ inferInstance inferInstance ψ.hom
       ψ.isIso_hom)
 
 /-- The isomorphism `𝐕(𝒩^∨) ≅ 𝐕(𝒩'^∨)` is one over `Z`. -/
 @[reassoc (attr := simp)]
 theorem VirtualNormalBundle.totalSpaceIsoOfDualIso_hom_projection :
     (𝒩.totalSpaceIsoOfDualIso 𝒩' ψ).hom ≫ 𝒩'.projection = 𝒩.projection :=
-  Scheme.Modules.vectorBundleMap_left_comp Z ψ.hom
+  AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp Z ψ.hom
 
 /-- The inverse of the isomorphism `𝐕(𝒩^∨) ≅ 𝐕(𝒩'^∨)` is one over `Z`. -/
 @[reassoc (attr := simp)]
@@ -291,11 +291,11 @@ theorem VirtualNormalBundle.normalConeEmbedding_totalSpaceIsoOfDualIso
       (congrArg (· ≫ (Stacks.Conormal.conormalDegreeOneIso i).hom) hψ)
   have key : ∀ {F G H : SheafOfModules.{u} Z.ringCatSheaf} [F.IsQuasicoherent]
       [G.IsQuasicoherent] [H.IsQuasicoherent] (a : F ⟶ G) (b : G ⟶ H) (c : F ⟶ H),
-      a ≫ b = c → (Scheme.Modules.vectorBundleMap Z b).left ≫
-        (Scheme.Modules.vectorBundleMap Z a).left = (Scheme.Modules.vectorBundleMap Z c).left := by
+      a ≫ b = c → (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z b).left ≫
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z a).left = (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z c).left := by
     intro F G H _ _ _ a b c hc
     subst hc
-    rw [Scheme.Modules.vectorBundleMap_comp]
+    rw [AlgebraicGeometry.Scheme.Modules.vectorBundleMap_comp]
     rfl
   exact (Category.assoc _ _ _).trans (congrArg (Stacks.Conormal.normalConeToNormalBundle i ≫ ·)
     (key ψ.hom 𝒩.conormalDegreeOneSurjection 𝒩'.conormalDegreeOneSurjection h))
@@ -303,7 +303,7 @@ theorem VirtualNormalBundle.normalConeEmbedding_totalSpaceIsoOfDualIso
 /-- The inverse of `𝐕(𝒩^∨) ≅ 𝐕(𝒩'^∨)` on a test scheme `g : T ⟶ X`, as the map
 `𝐕(𝒩'^∨) ×_X T ⟶ 𝐕(𝒩^∨) ×_X T`. -/
 abbrev bundleTestMapOfDualIso {T : Scheme.{u}} (g : T ⟶ X) :
-    pullback (𝒩'.projection ≫ i) g ⟶ pullback (𝒩.projection ≫ i) g :=
+    Limits.pullback (𝒩'.projection ≫ i) g ⟶ Limits.pullback (𝒩.projection ≫ i) g :=
   pullback.map _ g _ g (𝒩.totalSpaceIsoOfDualIso 𝒩' ψ).inv (𝟙 T) (𝟙 X)
     (by rw [VirtualNormalBundle.totalSpaceIsoOfDualIso_inv_projection_assoc, Category.comp_id])
     (by simp)
@@ -318,8 +318,8 @@ theorem bundleTestBaseChange_eq_bundleTestMapOfDualIso_comp {T : Scheme.{u}} (g 
 /-- The comparison `C_ZX ×_X T ⟶ C_ZX ×_X T` of the two ways of writing `C_ZX ⟶ X` through the
 two vector bundles, on a test scheme `g : T ⟶ X`. -/
 abbrev normalConeTestMapOfDualIso {T : Scheme.{u}} (g : T ⟶ X) :
-    pullback (𝒩'.normalConeEmbedding ≫ 𝒩'.projection ≫ i) g ⟶
-      pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) g :=
+    Limits.pullback (𝒩'.normalConeEmbedding ≫ 𝒩'.projection ≫ i) g ⟶
+      Limits.pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) g :=
   pullback.map _ g _ g (𝟙 _) (𝟙 T) (𝟙 X)
     (by rw [Category.id_comp, Category.comp_id, 𝒩.normalConeEmbedding_projection_assoc,
       𝒩'.normalConeEmbedding_projection_assoc])
@@ -380,8 +380,8 @@ variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sZ : Z ⟶ C.S) [LocallyOfF
   (ψ : Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf 𝒩'.bundle ≅
     Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf 𝒩.bundle)
   (hψ : ψ.hom ≫ 𝒩.surjection = 𝒩'.surjection) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle r]
 
 include hψ in
 /-- **The class `c(Z ⟶ X, 𝒩)` satisfies the relation of Stacks 0FBK for `𝒩'`** when `𝒩'^∨ ≅ 𝒩^∨`
@@ -487,9 +487,9 @@ abbrev blowupAtInfinityTestComap {T : Scheme.{u}} (t : T ⟶ X') :
 /-- The comparison `W'_∞ ×_{X'} T ⟶ W_∞ ×_X T` of the base changes of the two fibres at infinity
 to a test scheme `t : T ⟶ X'`. -/
 abbrev blowupAtInfinityFibreTestComap {T : Scheme.{u}} (t : T ⟶ X') :
-    pullback (modificationProjectionAtInfinity (f ≫ sX)
+    Limits.pullback (modificationProjectionAtInfinity (f ≫ sX)
         (blowupAtInfinityToProjectiveLineProduct ℐ' (f ≫ sX))) t ⟶
-      pullback (modificationProjectionAtInfinity sX
+      Limits.pullback (modificationProjectionAtInfinity sX
         (blowupAtInfinityToProjectiveLineProduct ℐ sX)) (t ≫ f) :=
   pullback.map _ t _ (t ≫ f) (blowupAtInfinityFibreComap f sX ℐ ℐ' h) (𝟙 T) f
     (blowupAtInfinityFibreComap_projection f sX ℐ ℐ' h).symm (by simp)
@@ -605,9 +605,9 @@ theorem normalConeEmbedding_baseChange_comp_eq :
 /-- **The comparison `C_{Z'}X' ×_{X'} T ⟶ C_ZX ×_X T` of the normal cones on a test scheme**
 `t : T ⟶ X'`. -/
 abbrev normalConeTestBaseChange {T : Scheme.{u}} (t : T ⟶ X') :
-    pullback ((𝒩.baseChange i i' g f sq).normalConeEmbedding ≫
+    Limits.pullback ((𝒩.baseChange i i' g f sq).normalConeEmbedding ≫
         (𝒩.baseChange i i' g f sq).projection ≫ i') t ⟶
-      pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) (t ≫ f) :=
+      Limits.pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) (t ≫ f) :=
   pullback.map _ t _ (t ≫ f) (normalConeBaseChangeMap f sX i i' (ker_eq_comap_of_isPullback f sq))
     (𝟙 T) f (normalConeEmbedding_baseChange_comp_eq sX i i' g f sq 𝒩) (by simp)
 
@@ -656,8 +656,8 @@ theorem isPullback_bundleTestBaseChange_comp {T : Scheme.{u}} (t : T ⟶ X') :
 
 /-- **The identification `V(𝒩) ×_X T ≅ V(g^*𝒩) ×_{X'} T`** on a test scheme `t : T ⟶ X'`. -/
 def bundleTestBaseChangeIso {T : Scheme.{u}} (t : T ⟶ X') :
-    pullback (𝒩.projection ≫ i) (t ≫ f) ≅
-      pullback ((𝒩.baseChange i i' g f sq).projection ≫ i') t :=
+    Limits.pullback (𝒩.projection ≫ i) (t ≫ f) ≅
+      Limits.pullback ((𝒩.baseChange i i' g f sq).projection ≫ i') t :=
   (isPullback_bundleTestBaseChange_comp i i' g f sq 𝒩 t).isoPullback.symm
 
 /-- The identification `V(𝒩) ×_X T ≅ V(g^*𝒩) ×_{X'} T` followed by the projection to `V(g^*𝒩)`
@@ -694,7 +694,7 @@ theorem isPullback_subschemeTestBaseChange {T : Scheme.{u}} (t : T ⟶ X') :
 
 /-- **The identification `Z ×_X T ≅ Z' ×_{X'} T`** on a test scheme `t : T ⟶ X'`. -/
 def subschemeTestBaseChangeIso {T : Scheme.{u}} (t : T ⟶ X') :
-    pullback i (t ≫ f) ≅ pullback i' t :=
+    Limits.pullback i (t ≫ f) ≅ Limits.pullback i' t :=
   (isPullback_subschemeTestBaseChange i i' g f sq t).isoPullback.symm
 
 include sq in
@@ -794,7 +794,7 @@ variable (C : ChowSituation.{u}) {Z X Z' X' : Scheme.{u}} (sZ : Z ⟶ C.S) [Loca
   (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (i : Z ⟶ X) [IsClosedImmersion i]
   (hi : i ≫ sX = sZ) (i' : Z' ⟶ X') [IsClosedImmersion i'] (g : Z' ⟶ Z)
   (f : X' ⟶ X) [LocallyOfFiniteType f] (sq : IsPullback i' g f i) (𝒩 : VirtualNormalBundle i)
-  (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
+  (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩.bundle r]
 
 /-- **The base-change clause of Stacks 0FBK on cap operations.** For a cartesian square
 `Z' = Z ×_X X'` and a test scheme `t : T ⟶ X'`, the class `c(Z' ⟶ X', g^*𝒩)` caps as
@@ -803,7 +803,7 @@ theorem virtualNormalGysinClass_cap_baseChange
     (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ'] (hi' : i' ≫ (f ≫ sX) = sZ')
     {T : Scheme.{u}} (t : T ⟶ X') [LocallyOfFiniteType t] (k : ℤ)
     (α : chowGroup C (t ≫ (f ≫ sX)) k) :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (𝒩.baseChange i i' g f sq).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback g 𝒩.bundle r inferInstance
     (virtualNormalBundleClass C sZ' (f ≫ sX) i' hi' (𝒩.baseChange i i' g f sq) r).cap t k α =
@@ -814,7 +814,7 @@ theorem virtualNormalGysinClass_cap_baseChange
         ((virtualNormalBundleClass C sZ sX i hi 𝒩 r).cap (t ≫ f) k
           (chowGroupCongr C (Category.assoc t f sX).symm k α)) := by
   subst hi'
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback g 𝒩.bundle r inferInstance
   set 𝒩' := 𝒩.baseChange i i' g f sq
   refine (bijective_bundleFlatPullbackChow C (i' ≫ (f ≫ sX)) i' 𝒩' r t (k - r)).1 (eq_of_heq ?_)
@@ -907,7 +907,7 @@ sheaf of Stacks 0FBJ. The clause at arbitrary rank, in the completed group, is
 `Stacks.Chow.completedBivariantRestriction_completedVirtualNormalGysinClass`. -/
 theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClass
     (sZ' : Z' ⟶ C.S) [LocallyOfFiniteType sZ'] (hi' : i' ≫ (f ≫ sX) = sZ') :
-    haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         (𝒩.baseChange i i' g f sq).bundle r :=
       isFiniteLocallyFreeOfRank_modulePullback g 𝒩.bundle r inferInstance
     bivariantTransport C (gysinSystemOfInvertible C) (pullback.fst i f ≫ sZ) sZ' (f ≫ sX)
@@ -918,7 +918,7 @@ theorem bivariantTransport_bivariantRestriction_virtualNormalGysinClass
           (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C)
           (virtualNormalBundleClass C sZ sX i hi 𝒩 r)) =
       virtualNormalBundleClass C sZ' (f ≫ sX) i' hi' (𝒩.baseChange i i' g f sq) r := by
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.baseChange i i' g f sq).bundle r :=
     isFiniteLocallyFreeOfRank_modulePullback g 𝒩.bundle r inferInstance
   refine eq_of_isBivariantTransport C _ _ _ _ _ _ _ _ _ _ _
     (isBivariantTransport_bivariantTransport C _ _ _ _ _ _ _ _ _ _ _ _ _) ?_

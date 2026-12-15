@@ -49,7 +49,8 @@ throughout.
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u
 
@@ -280,3 +281,4 @@ theorem toAlgHom_toLeftAction (φ : A.Hom E.algebra) :
   | add x y hx hy => simp [hx, hy]
 
 end CochainComplex.EndomorphismDGA
+end Stacks

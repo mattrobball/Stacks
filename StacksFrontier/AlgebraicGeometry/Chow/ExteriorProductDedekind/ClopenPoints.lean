@@ -90,7 +90,7 @@ theorem IsDedekindChowBase.exists_isIrreducible_nhds (s : C.S) :
   refine ⟨U, hsU, ?_⟩
   have : Nonempty U.toScheme := ⟨⟨s, hsU⟩⟩
   have : IsDomain Γ(C.S, U) := hD.toIsDomain
-  have : IsIntegral U.toScheme := isIntegral_of_isOpenImmersion hU.isoSpec.hom
+  have : AlgebraicGeometry.IsIntegral U.toScheme := isIntegral_of_isOpenImmersion hU.isoSpec.hom
   have h := (IrreducibleSpace.isIrreducible_univ U.toScheme).image U.ι.base
     U.ι.base.hom.continuous.continuousOn
   rwa [Set.image_univ, Scheme.Opens.range_ι] at h

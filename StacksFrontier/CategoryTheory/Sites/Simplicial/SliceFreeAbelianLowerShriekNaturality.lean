@@ -71,9 +71,10 @@ goal keeps it folded.
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
   Opposite
 
 universe t u
@@ -608,3 +609,4 @@ theorem shriekRestrictionTransition_comp_freeYonedaSheafPushforwardPullbackIso (
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

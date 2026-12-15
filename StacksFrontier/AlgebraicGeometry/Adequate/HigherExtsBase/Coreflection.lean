@@ -75,9 +75,10 @@ condition appears in the source, where the algebras of `Alg_A` form a set.
 * [Stacks Project, Tag 015Z](https://stacks.math.columbia.edu/tag/015Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -125,7 +126,7 @@ kernels and cokernels, which are four of the five closure conditions of
 `CategoryTheory.ObjectProperty.IsWeakSerreClass`, and the fifth is [Stacks, Tag 06V8]. -/
 public lemma adequate_isWeakSerreClass_of_isClosedUnderExtensions
     [(adequate.{u, v, max u v w} A).IsClosedUnderExtensions] :
-    (adequate.{u, v, max u v w} A).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (adequate.{u, v, max u v w} A)) where
 
 /-! ## Cocompleteness and a small separating family -/
 
@@ -312,3 +313,4 @@ public lemma preservesInjectiveObjects_adequateCoreflection :
 end AdequateFunctor
 
 end
+end Stacks

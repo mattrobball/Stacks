@@ -86,43 +86,45 @@ structure sheaf of a ringed site at a global section, and the source states none
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 
 /-- The global section `h₁` read on the ringed site obtained by inverting `h₂`: its image
 under the canonical map `𝒪 ⟶ 𝒪_{h₂}`. -/
-def awayGlobalSection (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    Presheaf.globalSections ((awayRingedSite X h₂).O.obj ⋙ forget CommRingCat.{u}) :=
+def awayGlobalSection (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    CategoryTheory.Presheaf.globalSections ((awayRingedSite X h₂).O.obj ⋙ forget CommRingCat.{u}) :=
   h₁ ≫ Functor.whiskerRight (toAwaySheaf h₂).hom (forget CommRingCat.{u})
 
 /-- `(𝒪_{h₂})_{h₁}`: the sheaf of rings obtained by inverting `h₂` and then inverting the
 image of `h₁`. -/
-abbrev awayAwaySheaf (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+abbrev awayAwaySheaf (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     Sheaf X.J CommRingCat.{u} :=
   awaySheaf (X := awayRingedSite X h₂) (awayGlobalSection X h₁ h₂)
 
 /-- The canonical map `𝒪_{h₂} ⟶ (𝒪_{h₂})_{h₁}`. -/
-abbrev toAwayAwaySheaf (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+abbrev toAwayAwaySheaf (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     awaySheaf h₂ ⟶ awayAwaySheaf X h₁ h₂ :=
   toAwaySheaf (X := awayRingedSite X h₂) (awayGlobalSection X h₁ h₂)
 
 /-- On sections over `U`, the value of `awayGlobalSection X h₁ h₂` is the image of the value of
 `h₁` under `𝒪(U) ⟶ 𝒪_{h₂}(U)`. -/
 theorem globalSectionVal_awayGlobalSection
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) :
     globalSectionVal (awayGlobalSection X h₁ h₂) U =
       ((toAwaySheaf h₂).hom.app U).hom (globalSectionVal h₁ U) := rfl
 
 /-- The images in `𝒪_{h₁ h₂}` of a power of `h₁` and the same power of `h₂` multiply to a unit. -/
 private theorem isUnit_toAwaySheaf_mul_pow_mul
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf (mulGlobalSection X h₁ h₂)).hom.app U).hom (globalSectionVal h₁ U ^ n) *
       ((toAwaySheaf (mulGlobalSection X h₁ h₂)).hom.app U).hom (globalSectionVal h₂ U ^ n)) := by
   rw [← map_mul, ← mul_pow, ← globalSectionVal_mulGlobalSection]
@@ -131,21 +133,21 @@ private theorem isUnit_toAwaySheaf_mul_pow_mul
 /-- Every power of `h₁` becomes invertible in `𝒪_{h₁ h₂}`: its image times the image of the
 corresponding power of `h₂` is a unit. -/
 theorem isUnit_toAwaySheaf_mul_left
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf (mulGlobalSection X h₁ h₂)).hom.app U).hom
       (globalSectionVal h₁ U ^ n)) :=
   isUnit_of_mul_isUnit_left (isUnit_toAwaySheaf_mul_pow_mul X h₁ h₂ U n)
 
 /-- Every power of `h₂` becomes invertible in `𝒪_{h₁ h₂}`. -/
 theorem isUnit_toAwaySheaf_mul_right
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf (mulGlobalSection X h₁ h₂)).hom.app U).hom
       (globalSectionVal h₂ U ^ n)) :=
   isUnit_of_mul_isUnit_right (isUnit_toAwaySheaf_mul_pow_mul X h₁ h₂ U n)
 
 /-- Reading the composite `𝒪 ⟶ 𝒪_{h₂} ⟶ (𝒪_{h₂})_{h₁}` on sections. -/
 theorem comp_toAwaySheaf_apply
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ)
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ)
     (x : X.O.obj.obj U) :
     (((toAwaySheaf h₂ ≫ toAwayAwaySheaf X h₁ h₂).hom.app U).hom) x =
       ((toAwayAwaySheaf X h₁ h₂).hom.app U).hom
@@ -154,7 +156,7 @@ theorem comp_toAwaySheaf_apply
 /-- Every power of `h₂` becomes invertible in `(𝒪_{h₂})_{h₁}`: it is already invertible in
 `𝒪_{h₂}`, and a ring homomorphism carries a unit to a unit. -/
 theorem isUnit_comp_toAwaySheaf_right
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf h₂ ≫ toAwayAwaySheaf X h₁ h₂).hom.app U).hom
       (globalSectionVal h₂ U ^ n)) := by
   rw [comp_toAwaySheaf_apply]
@@ -162,7 +164,7 @@ theorem isUnit_comp_toAwaySheaf_right
 
 /-- Every power of `h₁` becomes invertible in `(𝒪_{h₂})_{h₁}`. -/
 theorem isUnit_comp_toAwaySheaf_left
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf h₂ ≫ toAwayAwaySheaf X h₁ h₂).hom.app U).hom
       (globalSectionVal h₁ U ^ n)) := by
   rw [comp_toAwaySheaf_apply, map_pow, ← globalSectionVal_awayGlobalSection]
@@ -170,7 +172,7 @@ theorem isUnit_comp_toAwaySheaf_left
 
 /-- Every power of `h₁ h₂` becomes invertible in `(𝒪_{h₂})_{h₁}`. -/
 theorem isUnit_comp_toAwaySheaf_mul
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((toAwaySheaf h₂ ≫ toAwayAwaySheaf X h₁ h₂).hom.app U).hom
       (globalSectionVal (mulGlobalSection X h₁ h₂) U ^ n)) := by
   rw [globalSectionVal_mulGlobalSection, mul_pow, map_mul]
@@ -179,7 +181,7 @@ theorem isUnit_comp_toAwaySheaf_mul
 
 /-- **The comparison `𝒪_{h₁ h₂} ⟶ (𝒪_{h₂})_{h₁}`**: the unique map of sheaves of rings through
 which `𝒪 ⟶ (𝒪_{h₂})_{h₁}` factors. -/
-def awayMulToAwayAway (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+def awayMulToAwayAway (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     awaySheaf (mulGlobalSection X h₁ h₂) ⟶ awayAwaySheaf X h₁ h₂ :=
   (existsUnique_lift_toAwaySheaf (mulGlobalSection X h₁ h₂) (awayAwaySheaf X h₁ h₂)
     (toAwaySheaf h₂ ≫ toAwayAwaySheaf X h₁ h₂)
@@ -188,7 +190,7 @@ def awayMulToAwayAway (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget C
 /-- The composite `𝒪 ⟶ 𝒪_{h₁ h₂} ⟶ (𝒪_{h₂})_{h₁}` is the composite
 `𝒪 ⟶ 𝒪_{h₂} ⟶ (𝒪_{h₂})_{h₁}`. -/
 theorem toAwaySheaf_comp_awayMulToAwayAway
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     toAwaySheaf (mulGlobalSection X h₁ h₂) ≫ awayMulToAwayAway X h₁ h₂ =
       toAwaySheaf h₂ ≫ toAwayAwaySheaf X h₁ h₂ :=
   (existsUnique_lift_toAwaySheaf (mulGlobalSection X h₁ h₂) (awayAwaySheaf X h₁ h₂)
@@ -196,14 +198,14 @@ theorem toAwaySheaf_comp_awayMulToAwayAway
     (isUnit_comp_toAwaySheaf_mul X h₁ h₂)).choose_spec.1
 
 /-- The map `𝒪_{h₂} ⟶ 𝒪_{h₁ h₂}` of the localization system. -/
-def awayToAwayMul (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+def awayToAwayMul (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     awaySheaf h₂ ⟶ awaySheaf (mulGlobalSection X h₁ h₂) :=
   (existsUnique_lift_toAwaySheaf h₂ (awaySheaf (mulGlobalSection X h₁ h₂))
     (toAwaySheaf (mulGlobalSection X h₁ h₂)) (isUnit_toAwaySheaf_mul_right X h₁ h₂)).choose
 
 /-- The composite `𝒪 ⟶ 𝒪_{h₂} ⟶ 𝒪_{h₁ h₂}` is the canonical map `𝒪 ⟶ 𝒪_{h₁ h₂}`. -/
 theorem toAwaySheaf_comp_awayToAwayMul
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     toAwaySheaf h₂ ≫ awayToAwayMul X h₁ h₂ = toAwaySheaf (mulGlobalSection X h₁ h₂) :=
   (existsUnique_lift_toAwaySheaf h₂ (awaySheaf (mulGlobalSection X h₁ h₂))
     (toAwaySheaf (mulGlobalSection X h₁ h₂))
@@ -212,7 +214,7 @@ theorem toAwaySheaf_comp_awayToAwayMul
 /-- Every power of `h₁`, read on the localized ringed site, becomes invertible in
 `𝒪_{h₁ h₂}`. -/
 theorem isUnit_awayToAwayMul
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (U : X.Cᵒᵖ) (n : ℕ) :
     IsUnit (((awayToAwayMul X h₁ h₂).hom.app U).hom
       (globalSectionVal (awayGlobalSection X h₁ h₂) U ^ n)) := by
   rw [globalSectionVal_awayGlobalSection, ← map_pow]
@@ -224,7 +226,7 @@ theorem isUnit_awayToAwayMul
   exact isUnit_toAwaySheaf_mul_left X h₁ h₂ U n
 
 /-- **The comparison `(𝒪_{h₂})_{h₁} ⟶ 𝒪_{h₁ h₂}`**. -/
-def awayAwayToAwayMul (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+def awayAwayToAwayMul (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     awayAwaySheaf X h₁ h₂ ⟶ awaySheaf (X := X) (mulGlobalSection X h₁ h₂) :=
   (existsUnique_lift_toAwaySheaf (X := awayRingedSite X h₂) (awayGlobalSection X h₁ h₂)
     (awaySheaf (X := X) (mulGlobalSection X h₁ h₂)) (awayToAwayMul X h₁ h₂)
@@ -232,7 +234,7 @@ def awayAwayToAwayMul (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget C
 
 /-- The composite `𝒪_{h₂} ⟶ (𝒪_{h₂})_{h₁} ⟶ 𝒪_{h₁ h₂}` is `awayToAwayMul X h₁ h₂`. -/
 theorem toAwaySheaf_comp_awayAwayToAwayMul
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     toAwayAwaySheaf X h₁ h₂ ≫ awayAwayToAwayMul X h₁ h₂ = awayToAwayMul X h₁ h₂ :=
   (existsUnique_lift_toAwaySheaf (X := awayRingedSite X h₂) (awayGlobalSection X h₁ h₂)
     (awaySheaf (X := X) (mulGlobalSection X h₁ h₂)) (awayToAwayMul X h₁ h₂)
@@ -241,7 +243,7 @@ theorem toAwaySheaf_comp_awayAwayToAwayMul
 /-- The composite `𝒪_{h₂} ⟶ 𝒪_{h₁ h₂} ⟶ (𝒪_{h₂})_{h₁}` is the canonical map: both lift
 `𝒪 ⟶ (𝒪_{h₂})_{h₁}` through `𝒪 ⟶ 𝒪_{h₂}`. -/
 theorem awayToAwayMul_comp_awayMulToAwayAway
-    (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     awayToAwayMul X h₁ h₂ ≫ awayMulToAwayAway X h₁ h₂ = toAwayAwaySheaf X h₁ h₂ := by
   obtain ⟨φ₀, -, huniq⟩ := existsUnique_lift_toAwaySheaf h₂ (awayAwaySheaf X h₁ h₂)
     (toAwaySheaf h₂ ≫ toAwayAwaySheaf X h₁ h₂) (isUnit_comp_toAwaySheaf_right X h₁ h₂)
@@ -253,7 +255,7 @@ theorem awayToAwayMul_comp_awayMulToAwayAway
 
 /-- **Inverting `h₁ h₂` is inverting `h₂` and then inverting `h₁`.** This is the base change of
 the localization system: `𝒪_{h₁ h₂} ≅ (𝒪_{h₂})_{h₁}`. -/
-def awaySheafMulIso (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+def awaySheafMulIso (h₁ h₂ : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     awaySheaf (mulGlobalSection X h₁ h₂) ≅ awayAwaySheaf X h₁ h₂ where
   hom := awayMulToAwayAway X h₁ h₂
   inv := awayAwayToAwayMul X h₁ h₂
@@ -279,3 +281,4 @@ def awaySheafMulIso (h₁ h₂ : Presheaf.globalSections (X.O.obj ⋙ forget Com
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

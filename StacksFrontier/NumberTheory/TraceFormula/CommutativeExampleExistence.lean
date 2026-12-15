@@ -39,7 +39,7 @@ computation `Tr(γ | LH₀(G, M)) = Tr(γ | M) - Σ_{j < v} Tr(σ^{-j} γ | M)` 
 @[expose] public noncomputable section
 
 open CategoryTheory Stacks.GroupHomology Stacks.GroupHomology.Procyclic
-  CategoryTheory.FilteredDerived
+  _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 

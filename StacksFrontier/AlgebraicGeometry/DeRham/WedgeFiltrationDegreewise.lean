@@ -48,18 +48,20 @@ complex.
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Tensor (sheafTensor ringSheaf)
 
 universe v u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -306,3 +308,4 @@ theorem imageSubobject_wedgeAlongBrutal_eq_of_le_summand
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

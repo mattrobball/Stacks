@@ -74,15 +74,17 @@ at variables (`AlgebraicGeometry.Space.restrictForm_eq_comp`).
 statement.  Its defining property is `chartModuleRestriction_map_modulePullbackGlueIso_hom`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Slice readings of chart restrictions -/
 
@@ -134,8 +136,8 @@ abbrev quasicoherentPullbackIso {V U : BigFppfOver B S hS} (g : V ⟶ U)
     {M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory} (e : M ≅ N) :
     quasicoherentPullbackObj B S hS g M ≅ quasicoherentPullbackObj B S hS g N :=
-  ObjectProperty.isoMk _ ((Scheme.Modules.pullback
-    (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
+  ObjectProperty.isoMk _ ((AlgebraicGeometry.Scheme.Modules.pullback
+    (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
       ((ObjectProperty.ι (SheafOfModules.isQuasicoherent _)).mapIso e))
 
 /-- The restricted reading of Stacks 04W3, written out as a composite. -/
@@ -187,7 +189,7 @@ end ChartSquare
 `AlgebraicGeometry.Space.coversTop_affineChartDiagramCharts`. -/
 theorem coversTop_chartSquare {X' : AlgebraicSpaces B S hS} (a : X' ⟶ X) :
     (SmallEtale.topology B S hS X'.obj).CoversTop (fun q : ChartSquare a ↦ q.W) :=
-  (coversTop_affineChartDiagramCharts B S hS a).of_exists_hom fun W ↦ by
+  (CategoryTheory.GrothendieckTopology.CoversTop.of_exists_hom (coversTop_affineChartDiagramCharts B S hS a)) fun W ↦ by
     obtain ⟨-, V, g, hg, -⟩ := W.property
     exact ⟨⟨W.val, V, g, hg⟩, ⟨𝟙 W.val⟩⟩
 
@@ -604,7 +606,7 @@ private theorem precompE_core' {X X' : AlgebraicSpaces B S hS} (a : X' ⟶ X)
 
 variable (𝓜' : ChartSchemeModuleSystem B S hS X')
   (c : ∀ q : ChartSquare a,
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅ 𝓜'.M q.W)
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅ 𝓜'.M q.W)
 
 /-- **The restrictions of `a^*(glue 𝓜)` and of `glue 𝓜'` to the chart of a chart square `q`,
 identified through the comparison `c q : g^*(M V) ≅ M' W`**:
@@ -642,9 +644,9 @@ theorem chartSquareIso_postcomp (hc₁ : 𝓜.ComparisonCompatTarget 𝓜' c) (q
           quasicoherentPullbackObj B S hS q.g (𝓜.qcohObj q.V) ≅ 𝓜'.qcohObj q.W) := by
     refine Iso.ext (ObjectProperty.hom_ext _ ?_)
     change (c (q.postcomp k)).hom =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map q.g)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map q.g)
           (chartSchemeMap k)).inv.app (𝓜.M V₀) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).map (𝓜.τ k).hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).map (𝓜.τ k).hom ≫
           (c q).hom
     exact hc₁ q k
   have hc := congrArg (fun e ↦ (ObjectProperty.ι _).mapIso
@@ -676,9 +678,9 @@ theorem chartSquareIso_precomp (hc₂ : 𝓜.ComparisonCompatSource 𝓜' c) (q 
           quasicoherentPullbackObj B S hS q.g (𝓜.qcohObj q.V) ≅ 𝓜'.qcohObj q.W) ≪≫
         𝓜'.qcohTransition l := by
     refine Iso.ext (ObjectProperty.hom_ext _ ?_)
-    change (Scheme.Modules.pullbackComp (chartSchemeMap l)
+    change (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartSchemeMap l)
           ((BigFppfOver.toScheme B S hS).map q.g)).hom.app (𝓜.M q.V) ≫ (c (q.precomp l)).hom =
-      (Scheme.Modules.pullback (chartSchemeMap l)).map (c q).hom ≫ (𝓜'.τ l).hom
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap l)).map (c q).hom ≫ (𝓜'.τ l).hom
     rw [hc₂ q l]
     exact Iso.hom_inv_id_app_assoc _ _ _
   exact precompE_core' a ((SmallEtale.toOver B S hS X'.obj).map l) q.g
@@ -777,7 +779,7 @@ theorem exists_modulePullbackGlueIso (hc₁ : 𝓜.ComparisonCompatTarget 𝓜' 
     exact (internalHomForget_map_apply _ _ _ f _).trans
       ((𝓜.chartSquareSliceIso_compatible a 𝓜' c hc₁ hc₂ q₁ q₂ f g).trans
         (internalHomForget_map_apply _ _ _ g _).symm)
-  obtain ⟨φ, hφ⟩ := _root_.exists_iso_of_isCompatible
+  obtain ⟨φ, hφ⟩ := exists_iso_of_isCompatible
     (smallEtaleStructurePresheaf B S hS X'.obj X'.property) ((modulePullback B S hS a).obj
         𝓜.glue).val
     𝓜'.glue.val (coversTop_chartSquare a) ((modulePullback B S hS a).obj 𝓜.glue).isSheaf
@@ -827,7 +829,7 @@ def baseChangeModuleGlueIsoOfComparisons (T : BigFppfOver B S hS) (p : yoneda.ob
     (c : ∀ q : ChartSquare (X' := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
         (ObjectProperty.homMk p : (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ :
           AlgebraicSpaces B S hS) ⟶ X),
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
         𝓜'.M q.W)
     (hc₁ : 𝓜.ComparisonCompatTarget 𝓜' c) (hc₂ : 𝓜.ComparisonCompatSource 𝓜' c) :
     baseChangeModule B S hS 𝓜.glue T p ≅ 𝓜'.M (idEtaleChart B S hS T) :=
@@ -840,3 +842,4 @@ end ChartSchemeModuleSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

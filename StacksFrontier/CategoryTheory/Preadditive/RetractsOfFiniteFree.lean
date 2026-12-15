@@ -41,6 +41,7 @@ change along an additive functor `F` with `F O ≅ O'`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v w u u'
@@ -195,7 +196,7 @@ lemma bijective_homModule_map_of_retract {A M N : C} (i : M ⟶ A) (p : A ⟶ M)
     simpa [← Category.assoc, hip] using congrArg (i ≫ ·) this
   · obtain ⟨h, hh⟩ := hA.2 ((homModule O ρ).map p ≫ φ)
     refine ⟨i ≫ h, ?_⟩
-    rw [Functor.map_comp, hh, ← Category.assoc, ← Functor.map_comp, hip, Functor.map_id,
+    rw [Functor.map_comp, hh, ← Category.assoc, ← Functor.map_comp, hip, CategoryTheory.Functor.map_id,
       Category.id_comp]
 
 variable (hρ : Function.Bijective ρ)
@@ -257,7 +258,7 @@ lemma bijective_homModule_map_biproduct [HasFiniteBiproducts C] (n : ℕ) (N : C
           rw [Functor.map_sum, Preadditive.sum_comp]
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [Functor.map_comp, Category.assoc]
-      _ = φ := by rw [← htot, Functor.map_id, Category.id_comp]
+      _ = φ := by rw [← htot, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- **`Hom(O, -)` is fully faithful on morphisms out of a retract of a finite free object.** -/
 lemma bijective_homModule_map [HasFiniteBiproducts C] {M : C} (hM : IsRetractOfFiniteFree O M)
@@ -324,7 +325,7 @@ lemma homModule_finite_projective {M : C} (hM : IsRetractOfFiniteFree O M) :
     ext x
     change ((homModule O ρ).map p).hom (e.symm (e (((homModule O ρ).map i).hom x))) = x
     rw [LinearEquiv.symm_apply_apply, ← ModuleCat.comp_apply, ← Functor.map_comp, hip,
-      Functor.map_id, ModuleCat.id_apply]
+      CategoryTheory.Functor.map_id, ModuleCat.id_apply]
   exact ⟨Module.Finite.of_surjective t fun x => ⟨s x, congrArg (fun φ : _ →ₗ[R] _ => φ x) hst⟩,
     Module.Projective.of_split s t hst⟩
 
@@ -404,7 +405,7 @@ lemma nonempty_homotopyEquiv_of_homModule {K L : HomologicalComplex C c}
 end Lift
 
 /-- Extension of scalars is additive. -/
-instance _root_.ModuleCat.extendScalars_additive {R : Type u} {S : Type w} [CommRing R] [CommRing S]
+instance _root_.Stacks.ModuleCat.extendScalars_additive {R : Type u} {S : Type w} [CommRing R] [CommRing S]
     (f : R →+* S) : (ModuleCat.extendScalars.{u, w, max w v} f).Additive := by
   have := preservesBinaryBiproducts_of_preservesBinaryCoproducts
     (ModuleCat.extendScalars.{u, w, max w v} f)
@@ -652,3 +653,4 @@ def homModuleBaseChangeComplexIso (hρ : Function.Bijective ρ) {ι : Type*} {c 
 end BaseChangeIso
 
 end CategoryTheory
+end Stacks

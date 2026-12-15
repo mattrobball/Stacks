@@ -85,7 +85,7 @@ noncomputable def invariantsForkIso
     (h : Algebra.UniversallyInjective R A) (D : ModuleCat.DescentData.{u, u, w} R A) :
     ModuleCat.of A (A ⊗[R] ModuleCat.invariantSubmodule R A D) ≅
       ModuleCat.of A (ULift.{u} D.module) :=
-  (tensorPushforward_isEqualizer R A h D).conePointUniqueUpToIso
+  (ModuleCat.tensorPushforward_isEqualizer R A h D).conePointUniqueUpToIso
     (Classical.choice
       (ModuleCat.DescentData.isSplitEqualizer_descentComparison R A D)).isEqualizer
 
@@ -106,10 +106,10 @@ private theorem invariantsForkIso_spec
     (x : A ⊗[R] ModuleCat.invariantSubmodule R A D) :
     ModuleCat.DescentData.descentComparisonHom R A D
         ((invariantsForkIso R A h D).hom.hom x) =
-      tensorPushforwardComparison R A D x := by
+      ModuleCat.tensorPushforwardComparison R A D x := by
   have he : (invariantsForkIso R A h D).hom ≫
       ModuleCat.ofHom (ModuleCat.DescentData.descentComparisonHom R A D) =
-      ModuleCat.ofHom (tensorPushforwardComparison R A D) :=
+      ModuleCat.ofHom (ModuleCat.tensorPushforwardComparison R A D) :=
     ModuleCat.hom_ext (congrArg ModuleCat.Hom.hom
       (Limits.IsLimit.conePointUniqueUpToIso_hom_comp _ _ Limits.WalkingParallelPair.zero))
   simpa using congrArg (fun f : ModuleCat.of A (A ⊗[R] ModuleCat.invariantSubmodule R A D) ⟶
@@ -123,12 +123,12 @@ theorem invariantsTensorEquiv_tmul
   have hcmp₁ : ModuleCat.DescentData.descentComparisonHom R A D
       (ULift.up (invariantsTensorEquiv R A h D (a ⊗ₜ[R] m))) =
       a ⊗ₜ[R] (m.val : ModuleCat.restrictModule R A D.module) := by
-    simpa [invariantsTensorEquiv, tensorPushforwardComparison, LinearMap.lTensor_tmul] using
+    simpa [invariantsTensorEquiv, ModuleCat.tensorPushforwardComparison, LinearMap.lTensor_tmul] using
       invariantsForkIso_spec R A h D (a ⊗ₜ[R] m)
   have hmul : D.transitionRestrictScalars R A
       (((a • (m.val : D.module) : D.module) : ModuleCat.restrictModule R A D.module) ⊗ₜ[R]
         (1 : A)) = a ⊗ₜ[R] (m.val : ModuleCat.restrictModule R A D.module) := by
-    have hcmp := (tensorPushforwardComparison_tmul R A D a m).symm
+    have hcmp := (ModuleCat.tensorPushforwardComparison_tmul R A D a m).symm
     change D.transitionRestrictScalars R A
       ((a • (m.val : ModuleCat.restrictModule R A D.module)) ⊗ₜ[R] (1 : A)) =
         a ⊗ₜ[R] (m.val : ModuleCat.restrictModule R A D.module) at hcmp

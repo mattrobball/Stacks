@@ -75,13 +75,15 @@ what the consumer here has anyway, since Tag 04G8 is a statement about algebraic
 * [Stacks Project, Tag 04G8](https://stacks.math.columbia.edu/tag/04G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The site-level condition and the condition on schemes -/
 
@@ -94,7 +96,7 @@ composites with the morphism agree and whose restrictions along the thickening a
 `AlgebraicGeometry.FormallyUnramified.hom_ext` identifies their underlying morphisms of
 schemes, and `AlgebraicGeometry.BigFppfOver.toScheme` is faithful. -/
 theorem formallyUnramified_yoneda_map_of_formallyUnramified_map (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
     (hψ : _root_.AlgebraicGeometry.FormallyUnramified
       ((BigFppfOver.toScheme B S hS).map ψ)) :
     FormallyUnramified (yoneda.map ψ) := by
@@ -118,7 +120,7 @@ The forward implication is
 `AlgebraicGeometry.Space.formallyUnramified_map_of_formallyUnramified` and the backward one
 is `AlgebraicGeometry.Space.formallyUnramified_yoneda_map_of_formallyUnramified_map`. -/
 theorem formallyUnramified_yoneda_map_iff_formallyUnramified_map (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q) :
     FormallyUnramified (yoneda.map ψ) ↔
       _root_.AlgebraicGeometry.FormallyUnramified
         ((BigFppfOver.toScheme B S hS).map ψ) :=
@@ -138,10 +140,10 @@ is formally unramified by
 `AlgebraicGeometry.Space.formallyUnramified_yoneda_map_of_formallyUnramified_map`, and
 `a ≫ f` is their composite by the commuting square, so [Stacks Project, Tag 049T] applies.
 Neither an algebraicity hypothesis nor surjectivity of either chart is used. -/
-theorem formallyUnramified_chart_comp (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallyUnramified_chart_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hdiag : yoneda.map h ≫ b = a ≫ f)
     (hh : _root_.AlgebraicGeometry.FormallyUnramified
@@ -165,24 +167,24 @@ development, so `h04CY` is carried as an explicit hypothesis and this theorem ca
 `@[stacks 04G8]` attribute. Everything else is
 `AlgebraicGeometry.Space.formallyUnramified_chart_comp`. -/
 theorem formallyUnramified_of_exists_surjectiveEtaleChart (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y)
     (h04CY : ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (q : G ⟶ H),
       IsAlgebraicSpace B S hS G →
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p →
       FormallyUnramified (p ≫ q) → FormallyUnramified q)
     (hex : ∃ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y)
       (h : U ⟶ V),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b ∧
       yoneda.map h ≫ b = a ≫ f ∧
       _root_.AlgebraicGeometry.FormallyUnramified
@@ -206,18 +208,18 @@ three conditions of the tag are equivalent as soon as `h04CY` is available, and 
 hypothesis is all that the tag still owes here; the statement therefore carries no
 `@[stacks 04G8]` attribute. -/
 theorem formallyUnramified_iff_holdsOnEveryEtaleChart (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (h04CY : ∀ {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : F ⟶ G) (q : G ⟶ H),
       IsAlgebraicSpace B S hS G →
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p →
       FormallyUnramified (p ≫ q) → FormallyUnramified q) :
     FormallyUnramified f ↔
       HoldsOnEveryEtaleChart B S hS
-        (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty Scheme.{u}) f :=
+        (@_root_.AlgebraicGeometry.FormallyUnramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
   ⟨holdsOnEveryEtaleChart_of_formallyUnramified B S hS f,
     fun hall => formallyUnramified_of_exists_surjectiveEtaleChart B S hS hX f h04CY
       (exists_surjectiveEtaleChart_of_holdsOnEveryEtaleChart B S hS hX hY f hall)⟩
@@ -225,3 +227,4 @@ theorem formallyUnramified_iff_holdsOnEveryEtaleChart (B : BigFppfSite.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

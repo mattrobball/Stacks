@@ -557,14 +557,14 @@ private def genericStalkValuesRingHom (X : Scheme.{u}) [Finite (irreducibleCompo
   map_mul' := genericStalkValues_mul X
 
 private theorem isField_genericComponentStalk (X : Scheme.{u})
-    [Finite (irreducibleComponents X)] [IsReduced X] (Z : irreducibleComponents X) :
+    [Finite (irreducibleComponents X)] [AlgebraicGeometry.IsReduced X] (Z : irreducibleComponents X) :
     IsField (X.presheaf.stalk Z.property.1.genericPoint) := by
   apply isField_stalk_of_closure_mem_irreducibleComponents X Z.property.1.genericPoint
   rw [(isGenericPoint_component X Z).def]
   exact Z.property
 
 private def genericStalkResidueEquiv (X : Scheme.{u}) [Finite (irreducibleComponents X)]
-    [IsReduced X] (Z : irreducibleComponents X) :
+    [AlgebraicGeometry.IsReduced X] (Z : irreducibleComponents X) :
     X.presheaf.stalk Z.property.1.genericPoint ≃+* X.residueField Z.property.1.genericPoint := by
   let R := X.presheaf.stalk Z.property.1.genericPoint
   let _ : Field R := (isField_genericComponentStalk X Z).toField
@@ -575,7 +575,7 @@ private def genericStalkResidueEquiv (X : Scheme.{u}) [Finite (irreducibleCompon
     ⟨(RingHom.injective_iff_ker_eq_bot _).mpr hker, X.residue_surjective Z.property.1.genericPoint⟩
 
 private theorem genericStalkResidueEquiv_apply (X : Scheme.{u})
-    [Finite (irreducibleComponents X)] [IsReduced X] (Z : irreducibleComponents X)
+    [Finite (irreducibleComponents X)] [AlgebraicGeometry.IsReduced X] (Z : irreducibleComponents X)
     (a : X.presheaf.stalk Z.property.1.genericPoint) :
     genericStalkResidueEquiv X Z a = X.residue Z.property.1.genericPoint a := rfl
 
@@ -607,7 +607,7 @@ generic points, so the rational functions are their product. -/
   sga "1 I 10.3" "special case",
   sga "4 IX 4.0" "special case"]
 def rationalFunctionsEquivResidueFields (X : Scheme.{u}) [Finite (irreducibleComponents X)]
-    [IsReduced X] :
+    [AlgebraicGeometry.IsReduced X] :
     { e : rationalFunctions X ≃+*
         (∀ Z : irreducibleComponents X, X.residueField Z.property.1.genericPoint) //
       ∀ (U : DenseOpen X) (s : Γ(X, U.val)) (Z : irreducibleComponents X)
@@ -623,7 +623,7 @@ def rationalFunctionsEquivResidueFields (X : Scheme.{u}) [Finite (irreducibleCom
 /-- **Stacks 01RV.** On an integral scheme the rational functions are the function field, that
 is, the stalk at the generic point. -/
 @[stacks 01RV "integral function field", ega "I 7.1.5" "integral case"]
-def rationalFunctionsEquivFunctionField (X : Scheme.{u}) [IsIntegral X] :
+def rationalFunctionsEquivFunctionField (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     { e : rationalFunctions X ≃+* X.functionField //
       ∀ (U : DenseOpen X) (s : Γ(X, U.val)) (h : genericPoint X ∈ U.val),
         e (ofSection X U s) = X.presheaf.germ U.val (genericPoint X) h s } := by
@@ -665,7 +665,7 @@ def rationalFunctionsEquivFunctionField (X : Scheme.{u}) [IsIntegral X] :
 /-- **Stacks 01RV.** On an integral scheme the rational functions are the residue field of the
 generic point. -/
 @[stacks 01RV "integral residue field", ega "I 7.1.5" "κ(η) when integral"]
-def rationalFunctionsEquivResidueField (X : Scheme.{u}) [IsIntegral X] :
+def rationalFunctionsEquivResidueField (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     { e : rationalFunctions X ≃+* X.residueField (genericPoint X) //
       ∀ (U : DenseOpen X) (s : Γ(X, U.val)) (h : genericPoint X ∈ U.val),
         e (ofSection X U s) = X.evaluation U.val (genericPoint X) h s } := by
@@ -681,13 +681,13 @@ def rationalFunctionsEquivResidueField (X : Scheme.{u}) [IsIntegral X] :
 
 /-- **Stacks 01RV.** The ring of rational functions of an integral scheme is a field. -/
 @[stacks 01RV "field property", ega "I 7.1.5" "field when integral", ega "I 7.1.8" "special case"]
-theorem isField_rationalFunctions (X : Scheme.{u}) [IsIntegral X] :
+theorem isField_rationalFunctions (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     IsField (rationalFunctions X) :=
   ((rationalFunctionsEquivFunctionField X).val.toMulEquiv).isField
     (Field.toIsField X.functionField)
 
 /-- The field structure on the rational functions of an integral scheme. -/
-instance (X : Scheme.{u}) [IsIntegral X] : Field (rationalFunctions X) :=
+instance (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] : Field (rationalFunctions X) :=
   (isField_rationalFunctions X).toField
 
 end Stacks.Chow

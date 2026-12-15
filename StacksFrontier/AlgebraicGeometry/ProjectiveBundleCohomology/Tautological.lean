@@ -33,7 +33,7 @@ section of `Sym(E)` which does not vanish there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf twistGrading degreeSection)
 open Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj

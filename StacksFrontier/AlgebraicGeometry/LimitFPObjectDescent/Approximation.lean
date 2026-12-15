@@ -67,34 +67,36 @@ category.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.LimitFPObjectDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- For a quasi-compact and quasi-separated scheme `X`, the finite type approximation of `X`
 relative to the constant system on the empty open subscheme of `X`, indexed by `PUnit`. -/
-noncomputable def finiteTypeApproximationOfScheme {X : Scheme.{u}}
+noncomputable def finiteTypeApproximationOfScheme {X : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] :
     Scheme.FiniteTypeApproximation
-      ((Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : Scheme.{u}))
+      ((Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}))
       X (⊥ : X.Opens) (𝟙 _) := by
-  let D : PUnit.{u + 1}ᵒᵈ ⥤ Scheme.{u} :=
-    (Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : Scheme.{u})
-  let c : Cone D := Cone.mk ((⊥ : X.Opens) : Scheme.{u}) (𝟙 _)
-  letI : IsEmpty ((⊥ : X.Opens) : Scheme.{u}) := ⟨fun x => x.property⟩
+  let D : PUnit.{u + 1}ᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u} :=
+    (Functor.const PUnit.{u + 1}ᵒᵈ).obj ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u})
+  let c : Cone D := Cone.mk ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}) (𝟙 _)
+  letI : IsEmpty ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}) := ⟨fun x => x.property⟩
   have : IsEmpty (D.obj PUnit.unit) := by
-    change IsEmpty ((⊥ : X.Opens) : Scheme.{u})
+    change IsEmpty ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u})
     infer_instance
   letI : ∀ i : PUnit.{u + 1}ᵒᵈ,
-      LocallyOfFiniteType (terminal.from (D.obj i)) := by
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i)) := by
     intro i
     cases i
-    change LocallyOfFiniteType (terminal.from ((⊥ : X.Opens) : Scheme.{u}))
+    change AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((⊥ : X.Opens) : AlgebraicGeometry.Scheme.{u}))
     infer_instance
   letI : ∀ i : PUnit.{u + 1}ᵒᵈ,
-      QuasiCompact (terminal.from (D.obj i)) := by
+      AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i)) := by
     intro i
     cases i
     exact ⟨fun _ _ _ => Set.subsingleton_of_subsingleton.isCompact⟩
@@ -107,7 +109,7 @@ noncomputable def finiteTypeApproximationOfScheme {X : Scheme.{u}}
     uniq := by
       intro s m hm
       have : IsEmpty s.pt := ⟨fun x => isEmptyElim ((s.π.app PUnit.unit).base x)⟩
-      exact (isInitialOfIsEmpty : IsInitial s.pt).hom_ext m (s.π.app PUnit.unit) }
+      exact (AlgebraicGeometry.isInitialOfIsEmpty : IsInitial s.pt).hom_ext m (s.π.app PUnit.unit) }
   exact finiteTypeApproximationOfIsLimit D X (⊥ : X.Opens) (𝟙 _) hc
 
 /-- A scheme of finite type over the integers is quasi-compact and quasi-separated.
@@ -117,34 +119,34 @@ alias finiteTypeStage_compact_qs :=
 
 /-- A scheme locally of finite type over the integers is locally of finite presentation over
 the integers. -/
-lemma finiteTypeStage_locallyFinitePresentation (T : Scheme.{u})
-    [LocallyOfFiniteType (terminal.from T)] :
-    LocallyOfFinitePresentation (terminal.from T) := by
-  let e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal |>.symm
+lemma finiteTypeStage_locallyFinitePresentation (T : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from T)] :
+    AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from T) := by
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal |>.symm
   have : IsNoetherianRing (ULift.{u} ℤ) :=
     isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  have : IsLocallyNoetherian (⊤_ Scheme.{u}) :=
-    LocallyOfFiniteType.isLocallyNoetherian e.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
   infer_instance
 
 /-- Let `c` be a limit cone over a cofiltered diagram of quasi-compact and quasi-separated
 schemes with affine transition morphisms. Every morphism from `c.pt` to a scheme locally of finite
 presentation over the integers factors through the projection to some stage. -/
 lemma exists_factor_from_limit {I : Type u} [Category.{u} I] [IsCofiltered I]
-    {D : I ⥤ Scheme.{u}}
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    {D : I ⥤ AlgebraicGeometry.Scheme.{u}}
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    {T : Scheme.{u}} (c : Cone D) (hc : IsLimit c) (g : c.pt ⟶ T)
-    [LocallyOfFinitePresentation (terminal.from T)] :
+    {T : AlgebraicGeometry.Scheme.{u}} (c : Cone D) (hc : IsLimit c) (g : c.pt ⟶ T)
+    [AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from T)] :
     ∃ (i : I) (h : D.obj i ⟶ T), c.π.app i ≫ h = g := by
-  let t : D ⟶ (Functor.const I).obj (⊤_ Scheme.{u}) := {
+  let t : D ⟶ (Functor.const I).obj (⊤_ AlgebraicGeometry.Scheme.{u}) := {
     app i := terminal.from (D.obj i)
     naturality _ _ _ := terminalIsTerminal.hom_ext _ _ }
   have ha : c.π ≫ t = (Functor.const I).map (g ≫ terminal.from T) := by
     ext
     exact terminalIsTerminal.hom_ext _ _
-  obtain ⟨i, h, hi, -⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
+  obtain ⟨i, h, hi, -⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     (D := D) (t := t) (f := terminal.from T) (c := c) (hc := hc) g ha
   exact ⟨i, h, hi⟩
 
@@ -153,40 +155,40 @@ transition morphisms, and let `T` be locally of finite type over the integers. T
 a stage to `T` that agree after composing with the projection from `c.pt` agree after composing
 with some transition morphism. -/
 lemma exists_stage_equal_of_equal_on_limit {I : Type u} [Category.{u} I]
-    [IsCofiltered I] {D : I ⥤ Scheme.{u}}
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
-    [∀ i, CompactSpace (D.obj i)] {T : Scheme.{u}}
-    [LocallyOfFiniteType (terminal.from T)] (c : Cone D) (hc : IsLimit c)
+    [IsCofiltered I] {D : I ⥤ AlgebraicGeometry.Scheme.{u}}
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+    [∀ i, CompactSpace (D.obj i)] {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from T)] (c : Cone D) (hc : IsLimit c)
     {i : I} (g₁ g₂ : D.obj i ⟶ T)
     (h : c.π.app i ≫ g₁ = c.π.app i ≫ g₂) :
     ∃ (k : I) (hki : k ⟶ i), D.map hki ≫ g₁ = D.map hki ≫ g₂ := by
-  let t : D ⟶ (Functor.const I).obj (⊤_ Scheme.{u}) := {
+  let t : D ⟶ (Functor.const I).obj (⊤_ AlgebraicGeometry.Scheme.{u}) := {
     app j := terminal.from (D.obj j)
     naturality _ _ _ := terminalIsTerminal.hom_ext _ _ }
-  exact Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
+  exact AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
     (D := D) (t := t) (f := terminal.from T) (c := c) (hc := hc)
     g₁ g₂ (terminalIsTerminal.hom_ext _ _) (terminalIsTerminal.hom_ext _ _) h
 
 /-- A presentation of a scheme `X` as the limit of a directed inverse system of schemes of
 finite type over the integers with affine transition morphisms. -/
-structure FiniteTypeSchemeApproximation (X : Scheme.{u}) where
+structure FiniteTypeSchemeApproximation (X : AlgebraicGeometry.Scheme.{u}) where
   /-- The directed index set of the system. -/
   indexType : Type u
   [indexPreorder : Preorder indexType]
   [indexNonempty : Nonempty indexType]
   [indexDirected : IsDirected indexType (· ≤ ·)]
   /-- The inverse system of schemes. -/
-  stages : indexTypeᵒᵖ ⥤ Scheme.{u}
+  stages : indexTypeᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}
   /-- The projections from `X` to the stages. -/
   projection : (Functor.const indexTypeᵒᵖ).obj X ⟶ stages
   /-- `X`, with the projections, is a limit of the system. -/
   limit : IsLimit (Cone.mk X projection)
   /-- The transition morphisms are affine. -/
-  transition_affine : ∀ {i j : indexTypeᵒᵖ} (f : i ⟶ j), IsAffineHom (stages.map f)
+  transition_affine : ∀ {i j : indexTypeᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (stages.map f)
   /-- Each stage is locally of finite type over the integers. -/
-  stage_locallyOfFiniteType : ∀ i, LocallyOfFiniteType (terminal.from (stages.obj i))
+  stage_locallyOfFiniteType : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (stages.obj i))
   /-- Each stage is quasi-compact over the integers. -/
-  stage_quasiCompact : ∀ i, QuasiCompact (terminal.from (stages.obj i))
+  stage_quasiCompact : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (stages.obj i))
 
 attribute [instance] FiniteTypeSchemeApproximation.indexPreorder
   FiniteTypeSchemeApproximation.indexNonempty FiniteTypeSchemeApproximation.indexDirected
@@ -194,14 +196,14 @@ attribute [instance] FiniteTypeSchemeApproximation.indexPreorder
 /-- Absolute Noetherian approximation: a quasi-compact and quasi-separated scheme is the limit
 of a directed inverse system of schemes of finite type over the integers with affine transition
 morphisms. -/
-noncomputable def finiteTypeSchemeApproximation (X : Scheme.{u})
+noncomputable def finiteTypeSchemeApproximation (X : AlgebraicGeometry.Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] : FiniteTypeSchemeApproximation X := by
   let Q := finiteTypeApproximationOfScheme (X := X)
   letI : Preorder Q.indexType := Q.indexPreorder
   letI : Nonempty Q.indexType := Q.indexNonempty
   letI : IsDirected Q.indexType (· ≤ ·) := Q.indexDirected
   let e := CategoryTheory.orderDualEquivalence Q.indexType
-  let D : Q.indexTypeᵒᵖ ⥤ Scheme.{u} := e.inverse ⋙ Q.ambient
+  let D : Q.indexTypeᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := e.inverse ⋙ Q.ambient
   let c₀ : Cone Q.ambient := Cone.mk X Q.ambientCone
   let c : Cone D := c₀.whisker e.inverse
   exact {
@@ -215,7 +217,7 @@ noncomputable def finiteTypeSchemeApproximation (X : Scheme.{u})
 
 /-- The projections of an approximation are compatible with its transition morphisms. -/
 @[reassoc]
-lemma FiniteTypeSchemeApproximation.projection_app_comp_map {X : Scheme.{u}}
+lemma FiniteTypeSchemeApproximation.projection_app_comp_map {X : AlgebraicGeometry.Scheme.{u}}
     (A : FiniteTypeSchemeApproximation X) {i i' : A.indexTypeᵒᵖ} (φ : i ⟶ i') :
     A.projection.app i ≫ A.stages.map φ = A.projection.app i' :=
   (Cone.mk X A.projection).w φ
@@ -224,7 +226,7 @@ lemma FiniteTypeSchemeApproximation.projection_app_comp_map {X : Scheme.{u}}
 stage of `A` to a stage of `B` whose composite with the projection from `X` equals `f` followed
 by the projection to that stage of `B`. -/
 structure CompatibleStageMap
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) where
   /-- The index of the source stage. -/
   source : A.indexTypeᵒᵖ
@@ -238,7 +240,7 @@ structure CompatibleStageMap
 /-- `a.refines b` holds when there are transition maps from the stages of `b` to those of `a`
 forming a commutative square with `a.hom` and `b.hom`. -/
 def CompatibleStageMap.refines
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S}
     (a b : CompatibleStageMap f A B) : Prop :=
   ∃ (hi : b.source ⟶ a.source) (hj : b.target ⟶ a.target),
@@ -247,25 +249,25 @@ def CompatibleStageMap.refines
 /-- For every stage of `B` there is a stage of `A` and a morphism between them compatible with
 `f` and the projections. -/
 lemma compatibleStageMap_exists
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (A : FiniteTypeSchemeApproximation X)
     (B : FiniteTypeSchemeApproximation S) :
     ∀ j : B.indexTypeᵒᵖ, ∃ (i : A.indexTypeᵒᵖ)
       (g : A.stages.obj i ⟶ B.stages.obj j),
       A.projection.app i ≫ g = f ≫ B.projection.app j := by
   intro j
-  have : ∀ {i i'} (g : i ⟶ i'), IsAffineHom (A.stages.map g) :=
+  have : ∀ {i i'} (g : i ⟶ i'), AlgebraicGeometry.IsAffineHom (A.stages.map g) :=
     A.transition_affine
-  have : ∀ i, LocallyOfFiniteType (terminal.from (A.stages.obj i)) :=
+  have : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (A.stages.obj i)) :=
     A.stage_locallyOfFiniteType
-  have : ∀ i, QuasiCompact (terminal.from (A.stages.obj i)) :=
+  have : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (A.stages.obj i)) :=
     A.stage_quasiCompact
   have : ∀ i, CompactSpace (A.stages.obj i) := fun i =>
     (finiteTypeStage_compact_qs (A.stages.obj i)).1
   have : ∀ i, QuasiSeparatedSpace (A.stages.obj i) := fun i =>
     (finiteTypeStage_compact_qs (A.stages.obj i)).2
-  have : LocallyOfFiniteType (terminal.from (B.stages.obj j)) := B.stage_locallyOfFiniteType j
-  have : LocallyOfFinitePresentation (terminal.from (B.stages.obj j)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (B.stages.obj j)) := B.stage_locallyOfFiniteType j
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from (B.stages.obj j)) :=
     finiteTypeStage_locallyFinitePresentation (B.stages.obj j)
   exact exists_factor_from_limit (Cone.mk X A.projection) A.limit (f ≫ B.projection.app j)
 
@@ -273,7 +275,7 @@ lemma compatibleStageMap_exists
 compatible with `f`. After passing to a further stage, `g₀` followed by a transition map agrees
 with `a.hom` preceded by a transition map. -/
 lemma CompatibleStageMap.exists_map_comp_eq
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S}
     (a : CompatibleStageMap f A B) {i i₀ : A.indexTypeᵒᵖ} {j : B.indexTypeᵒᵖ}
     (g₀ : A.stages.obj i₀ ⟶ B.stages.obj j)
@@ -281,7 +283,7 @@ lemma CompatibleStageMap.exists_map_comp_eq
     (ii₀ : i ⟶ i₀) (iia : i ⟶ a.source) (ja : j ⟶ a.target) :
     ∃ (k : A.indexTypeᵒᵖ) (hk : k ⟶ i),
       A.stages.map (hk ≫ ii₀) ≫ g₀ ≫ B.stages.map ja = A.stages.map (hk ≫ iia) ≫ a.hom := by
-  have : ∀ {k l} (q : k ⟶ l), IsAffineHom (A.stages.map q) :=
+  have : ∀ {k l} (q : k ⟶ l), AlgebraicGeometry.IsAffineHom (A.stages.map q) :=
     A.transition_affine
   have := A.stage_locallyOfFiniteType
   have := A.stage_quasiCompact
@@ -298,7 +300,7 @@ lemma CompatibleStageMap.exists_map_comp_eq
 
 /-- Any two compatible stage maps are both refined by a third. -/
 lemma compatibleStageMap_commonRefinement
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (A : FiniteTypeSchemeApproximation X)
     (B : FiniteTypeSchemeApproximation S)
     (a b : CompatibleStageMap f A B) :
@@ -324,20 +326,20 @@ lemma compatibleStageMap_commonRefinement
 
 /-- The type of compatible stage maps, lifted to the universe of schemes. -/
 abbrev CompatibleStageIndex
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) :=
   ULift.{u} (CompatibleStageMap f A B)
 
 /-- The order on compatible stage maps given by refinement. -/
 instance compatibleStageIndexLE
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S} :
     LE (CompatibleStageIndex f A B) :=
   ⟨fun a b => a.down.refines b.down⟩
 
 /-- Refinement is a preorder on compatible stage maps. -/
 instance compatibleStageIndexPreorder
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S} :
     Preorder (CompatibleStageIndex f A B) where
   le_refl a := ⟨𝟙 _, 𝟙 _, by simp⟩
@@ -348,7 +350,7 @@ instance compatibleStageIndexPreorder
 
 /-- Compatible stage maps are directed under refinement. -/
 instance compatibleStageIndexDirected
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S} :
     IsDirected (CompatibleStageIndex f A B) (· ≤ ·) where
   directed a b := by
@@ -357,7 +359,7 @@ instance compatibleStageIndexDirected
 
 /-- For `j ≤ i`, a chosen transition map between the source stages of `i` and `j`. -/
 noncomputable def compatibleStageSourceMap
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S}
     {i j : CompatibleStageIndex f A B}
     (h : j ⟶ i) : i.down.source ⟶ j.down.source :=
@@ -365,7 +367,7 @@ noncomputable def compatibleStageSourceMap
 
 /-- For `j ≤ i`, a chosen transition map between the target stages of `i` and `j`. -/
 noncomputable def compatibleStageTargetMap
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S}
     {i j : CompatibleStageIndex f A B}
     (h : j ⟶ i) : i.down.target ⟶ j.down.target :=
@@ -374,7 +376,7 @@ noncomputable def compatibleStageTargetMap
 /-- The chosen source and target transition maps form a commutative square with the stage maps
 of `i` and `j`. -/
 lemma compatibleStageMap_square
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {A : FiniteTypeSchemeApproximation X} {B : FiniteTypeSchemeApproximation S}
     {i j : CompatibleStageIndex f A B}
     (h : j ⟶ i) :
@@ -385,9 +387,9 @@ lemma compatibleStageMap_square
 /-- The inverse system of arrows of schemes indexed by compatible stage maps, sending each to its
 underlying morphism between stages. -/
 noncomputable def compatibleStageDiagram
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) :
-    (CompatibleStageIndex f A B)ᵒᵖ ⥤ Arrow Scheme.{u} where
+    (CompatibleStageIndex f A B)ᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u} where
   obj i := Arrow.mk i.unop.down.hom
   map h := Arrow.homMk' (A.stages.map (compatibleStageSourceMap h.unop))
     (B.stages.map (compatibleStageTargetMap h.unop)) (compatibleStageMap_square h.unop)
@@ -400,7 +402,7 @@ noncomputable def compatibleStageDiagram
 
 /-- The functor sending a compatible stage map to the index of its source stage. -/
 noncomputable def compatibleSourceProjection
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) :
     (CompatibleStageIndex f A B)ᵒᵖ ⥤ A.indexTypeᵒᵖ where
   obj i := i.unop.down.source
@@ -410,7 +412,7 @@ noncomputable def compatibleSourceProjection
 
 /-- The functor sending a compatible stage map to the index of its target stage. -/
 noncomputable def compatibleTargetProjection
-    {X S : Scheme.{u}} {f : X ⟶ S}
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) :
     (CompatibleStageIndex f A B)ᵒᵖ ⥤ B.indexTypeᵒᵖ where
   obj i := i.unop.down.target
@@ -420,7 +422,7 @@ noncomputable def compatibleTargetProjection
 
 /-- There is a compatible stage map. -/
 theorem compatibleStageIndex_nonempty
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) :
     Nonempty (CompatibleStageIndex f A B) := by
   let j : B.indexTypeᵒᵖ := Opposite.op (Classical.choice B.indexNonempty)
@@ -429,7 +431,7 @@ theorem compatibleStageIndex_nonempty
 
 /-- The projection from compatible stage maps to the source index category is initial. -/
 lemma compatibleSourceProjection_initial
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) :
     (compatibleSourceProjection (f := f) A B).Initial := by
   have := compatibleStageIndex_nonempty f A B
@@ -443,7 +445,7 @@ lemma compatibleSourceProjection_initial
 
 /-- The projection from compatible stage maps to the target index category is initial. -/
 lemma compatibleTargetProjection_initial
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (A : FiniteTypeSchemeApproximation X) (B : FiniteTypeSchemeApproximation S) :
     (compatibleTargetProjection (f := f) A B).Initial := by
   have := compatibleStageIndex_nonempty f A B
@@ -457,19 +459,19 @@ lemma compatibleTargetProjection_initial
 schemes of finite type over `ℤ`, with affine transition morphisms on sources and targets. -/
 @[stacks 0GS1]
 theorem exists_isLimit_finiteType_arrow
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     [CompactSpace X] [QuasiSeparatedSpace X]
     [CompactSpace S] [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirectedOrder I)
-      (D : Iᵒᵖ ⥤ Arrow Scheme.{u}) (c : Cone D),
+      (D : Iᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}) (c : Cone D),
       (∀ i,
-        LocallyOfFiniteType (terminal.from (D.obj i).left) ∧
-          QuasiCompact (terminal.from (D.obj i).left)) ∧
+        AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i).left) ∧
+          AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i).left)) ∧
       (∀ i,
-        LocallyOfFiniteType (terminal.from (D.obj i).right) ∧
-          QuasiCompact (terminal.from (D.obj i).right)) ∧
+        AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i).right) ∧
+          AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i).right)) ∧
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j),
-        IsAffineHom (D.map g).left ∧ IsAffineHom (D.map g).right) ∧
+        AlgebraicGeometry.IsAffineHom (D.map g).left ∧ AlgebraicGeometry.IsAffineHom (D.map g).right) ∧
       Nonempty (IsLimit c) ∧ Nonempty (c.pt ≅ Arrow.mk f) := by
   let A := finiteTypeSchemeApproximation X
   let B := finiteTypeSchemeApproximation S
@@ -495,3 +497,4 @@ theorem exists_isLimit_finiteType_arrow
     ⟨Iso.refl _⟩⟩
 
 end AlgebraicGeometry.LimitFPObjectDescent
+end Stacks

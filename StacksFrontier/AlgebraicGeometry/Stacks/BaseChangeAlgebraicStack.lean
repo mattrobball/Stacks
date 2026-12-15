@@ -74,11 +74,13 @@ natural isomorphism, the unit of `CategoryTheory.Over.iteratedSliceEquiv`.
 * [Stacks Project, Tag 04TF](https://stacks.math.columbia.edu/tag/04TF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The image of an `eqToHom` under a functor is vertical.** For any two functors `F` and `p`
 and any equality of objects of the source of `F`, the image of its `eqToHom` under `F` lies over
@@ -123,6 +125,7 @@ theorem eq_of_isHomLift_id {D : Type*} [Category D] {E : Type*} [Category E] (p 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- **A morphism of a twice-iterated slice whose underlying morphism of the ambient category is
 an `eqToHom` is vertical for the forgetful functor of the first slice.** Its source and target
@@ -149,10 +152,11 @@ theorem isHomLift_iteratedSliceEquiv_unitIso_inv_app {C : Type*} [Category C] {X
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The structural 1-morphism to the stack represented by the base.** Every category over the
@@ -175,27 +179,27 @@ relocalization functor of `g`, as a category over the big fppf site of `S`. An o
 structure functor is the first projection. -/
 @[stacks 04X7 "the construction"]
 def baseChange : BasedCategory.{u, u + 1} (BigFppfOver B S hS) :=
-  BasedCategory.ofFunctor (StrictPullback.structureFunctor (Over.map g) 𝒳'.p)
+  BasedCategory.ofFunctor (CategoryTheory.StrictPullback.structureFunctor (Over.map g) 𝒳'.p)
 
 /-- The first projection of the change of base: a 1-morphism to `𝒳'` over the big fppf site of
 `S'`, defined on the image of the change of base under Construction A. -/
 def baseChangeFst : changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳') ⥤ᵇ 𝒳' where
-  toFunctor := StrictPullback.pr (Over.map g) 𝒳'.p
-  w := StrictPullback.pr_comp_eq _ _
+  toFunctor := CategoryTheory.StrictPullback.pr (Over.map g) 𝒳'.p
+  w := CategoryTheory.StrictPullback.pr_comp_eq _ _
 
 /-- The second projection of the change of base: the 1-morphism to the stack represented by `S`
 over `S'` which the correspondence of Stacks 04X5 attaches to the change of base. It is the
 structure functor of the change of base, read through the iterated-slice identification. -/
 def baseChangeSnd : changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳') ⥤ᵇ
     (schemeFibredCategory B S' hS' (Over.mk g)).val where
-  toFunctor := StrictPullback.structureFunctor (Over.map g) 𝒳'.p ⋙
+  toFunctor := CategoryTheory.StrictPullback.structureFunctor (Over.map g) 𝒳'.p ⋙
     Over.iteratedSliceBackward (Over.mk g)
   w := rfl
 
 /-- The 2-fibre product `𝒳' ×_{S'} S` of `𝒳'` and the stack represented by `S` over the stack
 represented by `S'`, as a category over the big fppf site of `S'`. -/
 abbrev baseChangeProduct : BasedCategory.{u, u + 1} (BigFppfOver B S' hS') :=
-  BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor 𝒳'.p
+  BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳'.p
     (schemeFibredCategory B S' hS' (Over.mk g)).val.p
     (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p
     (toTerminalStack B S' hS' 𝒳').toFunctor
@@ -239,7 +243,7 @@ theorem baseChangeComparison_vertical
     (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p.IsHomLift
       (𝟙 ((changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳')).p.obj X))
       ((baseChangeComparison B S S' hS hS' g 𝒳').hom.app X) :=
-  Functor.isHomLift_map_eqToHom (Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS'))))
+  CategoryTheory.Functor.isHomLift_map_eqToHom (Over.iteratedSliceBackward (Over.mk (𝟙 (B.obj hS'))))
     (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p X.over
     ((Functor.congr_obj (Over.mapId_eq (B.obj hS')) (𝒳'.p.obj X.fib)).trans X.over)
 
@@ -247,13 +251,13 @@ theorem baseChangeComparison_vertical
 product `𝒳' ×_{S'} S`, given by the two projections and the comparison 2-cell. -/
 def toBaseChangeProduct : changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳') ⥤ᵇ
     baseChangeProduct B S S' hS hS' g 𝒳' where
-  toFunctor := TwoFibreProductOver.lift _ _ _ _ _
+  toFunctor := CategoryTheory.TwoFibreProductOver.lift _ _ _ _ _
     (changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳')).p
     (baseChangeFst B S S' hS hS' g 𝒳').toFunctor (baseChangeSnd B S S' hS hS' g 𝒳').toFunctor
     (baseChangeFst B S S' hS hS' g 𝒳').w (baseChangeSnd B S S' hS hS' g 𝒳').w
     (baseChangeComparison B S S' hS hS' g 𝒳')
     (baseChangeComparison_vertical B S S' hS hS' g 𝒳')
-  w := TwoFibreProductOver.lift_comp_structureFunctor ..
+  w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..
 
 /-- The 1-morphism from the 2-fibre product `𝒳' ×_{S'} S` back to the image of the change of base
 under Construction A: an object of the 2-fibre product has an object of `𝒳'` and an object of the
@@ -261,28 +265,28 @@ slice at `S/S'`, and the comparison 2-cell being vertical makes the pair a point
 pullback. -/
 def ofBaseChangeProduct : baseChangeProduct B S S' hS hS' g 𝒳' ⥤ᵇ
     changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳') where
-  toFunctor := StrictPullback.liftFib
-    (TwoFibreProductOver.snd 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
+  toFunctor := CategoryTheory.StrictPullback.liftFib
+    (CategoryTheory.TwoFibreProductOver.snd 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
         (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p _ _ ⋙
       Over.iteratedSliceForward (Over.mk g))
-    (TwoFibreProductOver.fst 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
+    (CategoryTheory.TwoFibreProductOver.fst 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
       (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p _ _)
-    ((TwoFibreProductOver.fst_comp_eq ..).trans
+    ((CategoryTheory.TwoFibreProductOver.fst_comp_eq ..).trans
       ((Functor.assoc _ _ _).trans
-        ((congrArg (fun F => TwoFibreProductOver.snd 𝒳'.p
+        ((congrArg (fun F => CategoryTheory.TwoFibreProductOver.snd 𝒳'.p
               (schemeFibredCategory B S' hS' (Over.mk g)).val.p
               (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p _ _ ⋙ F)
-            (Over.iteratedSliceForward_comp_map (Over.mk g))).trans
-          (TwoFibreProductOver.snd_comp_eq ..))).symm)
+            (CategoryTheory.Over.iteratedSliceForward_comp_map (Over.mk g))).trans
+          (CategoryTheory.TwoFibreProductOver.snd_comp_eq ..))).symm)
   w := (Functor.assoc _ _ _).symm.trans
     ((congrArg (fun F => F ⋙ Over.map g)
-        (StrictPullback.liftFib_comp_structureFunctor _ _ _)).trans
+        (CategoryTheory.StrictPullback.liftFib_comp_structureFunctor _ _ _)).trans
       ((Functor.assoc _ _ _).trans
-        ((congrArg (fun F => TwoFibreProductOver.snd 𝒳'.p
+        ((congrArg (fun F => CategoryTheory.TwoFibreProductOver.snd 𝒳'.p
               (schemeFibredCategory B S' hS' (Over.mk g)).val.p
               (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p _ _ ⋙ F)
-            (Over.iteratedSliceForward_comp_map (Over.mk g))).trans
-          (TwoFibreProductOver.snd_comp_eq ..))))
+            (CategoryTheory.Over.iteratedSliceForward_comp_map (Over.mk g))).trans
+          (CategoryTheory.TwoFibreProductOver.snd_comp_eq ..))))
 
 /-- Going to the 2-fibre product and back is the identity on the nose: both projections and the
 defining equation of the strict pullback are returned unchanged. -/
@@ -300,17 +304,17 @@ noncomputable def ofBaseChangeProductCompIso :
       BasedFunctor.id (baseChangeProduct B S S' hS hS' g 𝒳') := by
   have hfaith : (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p.Faithful :=
     inferInstanceAs (Over.forget (Over.mk (𝟙 (B.obj hS')))).Faithful
-  refine BasedNatIso.mkNatIso (TwoFibreProductOver.liftIso
+  refine BasedNatIso.mkNatIso (CategoryTheory.TwoFibreProductOver.liftIso
     (pW := (baseChangeProduct B S S' hS hS' g 𝒳').p)
-    (H := TwoFibreProductOver.fst 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
+    (H := CategoryTheory.TwoFibreProductOver.fst 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
       (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p
       (toTerminalStack B S' hS' 𝒳').toFunctor
       (toTerminalStack B S' hS' (schemeFibredCategory B S' hS' (Over.mk g)).val).toFunctor)
-    (K := TwoFibreProductOver.snd 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
+    (K := CategoryTheory.TwoFibreProductOver.snd 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
       (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p
       (toTerminalStack B S' hS' 𝒳').toFunctor
       (toTerminalStack B S' hS' (schemeFibredCategory B S' hS' (Over.mk g)).val).toFunctor)
-    (t := TwoFibreProductOver.psiIso 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
+    (t := CategoryTheory.TwoFibreProductOver.psiIso 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
       (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p
       (toTerminalStack B S' hS' 𝒳').toFunctor
       (toTerminalStack B S' hS' (schemeFibredCategory B S' hS' (Over.mk g)).val).toFunctor)
@@ -318,36 +322,36 @@ noncomputable def ofBaseChangeProductCompIso :
       (toBaseChangeProduct B S S' hS hS' g 𝒳').toFunctor)
     (Iso.refl _)
     (Functor.isoWhiskerLeft
-      (TwoFibreProductOver.snd 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
+      (CategoryTheory.TwoFibreProductOver.snd 𝒳'.p (schemeFibredCategory B S' hS' (Over.mk g)).val.p
         (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p
         (toTerminalStack B S' hS' 𝒳').toFunctor
         (toTerminalStack B S' hS' (schemeFibredCategory B S' hS' (Over.mk g)).val).toFunctor)
       (Over.iteratedSliceEquiv (Over.mk g)).unitIso.symm)
     (fun P => CategoryTheory.IsHomLift.id P.hx)
-    (fun P => Over.isHomLift_iteratedSliceEquiv_unitIso_inv_app (Over.mk g) P.y P.hy)
-    ?_ (TwoFibreProductOver.fst_comp_eq ..) (TwoFibreProductOver.snd_comp_eq ..)
-    (fun P => TwoFibreProductOver.psiIso_hom_vertical P)) ?_
+    (fun P => CategoryTheory.Over.isHomLift_iteratedSliceEquiv_unitIso_inv_app (Over.mk g) P.y P.hy)
+    ?_ (CategoryTheory.TwoFibreProductOver.fst_comp_eq ..) (CategoryTheory.TwoFibreProductOver.snd_comp_eq ..)
+    (fun P => CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical P)) ?_
   · ext P
     have hFid : (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p.IsHomLift
         (𝟙 P.base) ((toTerminalStack B S' hS' 𝒳').toFunctor.map (𝟙 P.x)) :=
-      Functor.isHomLift_map_eqToHom (toTerminalStack B S' hS' 𝒳').toFunctor
+      CategoryTheory.Functor.isHomLift_map_eqToHom (toTerminalStack B S' hS' 𝒳').toFunctor
         (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p (rfl : P.x = P.x)
         ((Functor.congr_obj (toTerminalStack B S' hS' 𝒳').w P.x).trans P.hx)
     have hunit : (schemeFibredCategory B S' hS' (Over.mk g)).val.p.IsHomLift (𝟙 P.base)
         ((Over.iteratedSliceEquiv (Over.mk g)).unitIso.inv.app P.y) :=
-      Over.isHomLift_iteratedSliceEquiv_unitIso_inv_app (Over.mk g) P.y P.hy
-    refine Functor.eq_of_isHomLift_id
+      CategoryTheory.Over.isHomLift_iteratedSliceEquiv_unitIso_inv_app (Over.mk g) P.y P.hy
+    refine CategoryTheory.Functor.eq_of_isHomLift_id
       (schemeFibredCategory B S' hS' (Over.mk (𝟙 (B.obj hS')))).val.p
-      (Functor.isHomLift_comp_id hFid P.vertical)
-      (Functor.isHomLift_comp_id
-        (TwoFibreProductOver.psiIso_hom_vertical
+      (CategoryTheory.Functor.isHomLift_comp_id hFid P.vertical)
+      (CategoryTheory.Functor.isHomLift_comp_id
+        (CategoryTheory.TwoFibreProductOver.psiIso_hom_vertical
           (((ofBaseChangeProduct B S S' hS hS' g 𝒳').toFunctor ⋙
             (toBaseChangeProduct B S S' hS hS' g 𝒳').toFunctor).obj P))
-        (Functor.isHomLift_map_of_comp_eq
+        (CategoryTheory.Functor.isHomLift_map_of_comp_eq
           (toTerminalStack B S' hS' (schemeFibredCategory B S' hS' (Over.mk g)).val).w
           (𝟙 P.base) ((Over.iteratedSliceEquiv (Over.mk g)).unitIso.inv.app P.y)))
   · intro P
-    exact TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 _)
+    exact CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift _ (𝟙 _)
       (CategoryTheory.IsHomLift.id P.hx)
 
 /-- **The image of the change of base under Construction A is the 2-fibre product
@@ -359,7 +363,7 @@ composite the object of the slice at `S/S'` is only recovered up to the unit of
 `CategoryTheory.Over.iteratedSliceEquiv`. -/
 @[stacks 04X7 "the change of base is the two-fibre product over the base"]
 noncomputable def baseChangeProductEquivalence :
-    BasedCategory.Equivalence (changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳'))
+    CategoryTheory.BasedCategory.Equivalence (changeBase B S S' hS hS' g (baseChange B S S' hS hS' g 𝒳'))
       (baseChangeProduct B S S' hS hS' g 𝒳') where
   functor := toBaseChangeProduct B S S' hS hS' g 𝒳'
   inverse := ofBaseChangeProduct B S S' hS hS' g 𝒳'
@@ -396,7 +400,7 @@ of Stacks 04X5 proved in
 theorem isAlgebraicStack_baseChange (h𝒳' : IsAlgebraicStack.{u, u + 1} B S' hS' 𝒳') :
     IsAlgebraicStack.{u, w} B S hS (baseChange B S S' hS hS' g 𝒳') := by
   have h2 := isAlgebraicStack_changeBase_baseChange.{u, u + 1} B S S' hS hS' g 𝒳' h𝒳'
-  have hfib : (baseChange B S S' hS hS' g 𝒳').p.IsFiberedInGroupoids :=
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (baseChange B S S' hS hS' g 𝒳').p) :=
     (isFiberedInGroupoids_changeBase_iff B S S' hS hS' g
       (baseChange B S S' hS hS' g 𝒳')).1 h2.choose
   exact isAlgebraicStack_of_changeBase B S S' hS hS' g
@@ -405,3 +409,4 @@ theorem isAlgebraicStack_baseChange (h𝒳' : IsAlgebraicStack.{u, u + 1} B S' h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

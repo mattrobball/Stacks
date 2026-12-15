@@ -91,8 +91,8 @@ closed subscheme `Z ⊆ X ×_S S'` such that
 * `b` is proper,
 * `b` is an isomorphism over `U`, and
 * `Z` is flat over `S'`. -/
-theorem exists_isProper_isIso_morphismRestrict_flat_of_hasFlatteningBlowup
-    {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) (h : HasFlatteningBlowup f U) :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isProper_isIso_morphismRestrict_flat_of_hasFlatteningBlowup
+    {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) (h : Stacks.AlgebraicGeometry.HasFlatteningBlowup f U) :
     ∃ (S' : Scheme.{u}) (b : S' ⟶ S) (Z : Scheme.{u}) (j : Z ⟶ pullback f b),
       IsProper b ∧ IsIso (b ∣_ U) ∧ IsClosedImmersion j ∧ Flat (j ≫ pullback.snd f b) := by
   obtain ⟨I, hfp, hdisj, hflat⟩ := h
@@ -140,18 +140,18 @@ of `X/S`. Granted
 there is a proper, completely decomposed `g : S' ⟶ S` with `g^*α` in the image of the cycle class
 map. -/
 theorem exists_isProper_isCompletelyDecomposed_pullbackInCycleClassImage {X S : Scheme.{u}}
-    [IsNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
+    [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
     (α : FamilyOfCycles f r)
     (hcoprod : ∀ {T₁ T₂ : Scheme.{u}} (g₁ : T₁ ⟶ S) (g₂ : T₂ ⟶ S),
       PullbackInCycleClassImage f r α g₁ → PullbackInCycleClassImage f r α g₂ →
       PullbackInCycleClassImage f r α (coprod.desc g₁ g₂))
-    (hintegral : ∀ I : S.IdealSheafData, IsIntegral I.subscheme →
+    (hintegral : ∀ I : S.IdealSheafData, AlgebraicGeometry.IsIntegral I.subscheme →
       ∃ (T : Scheme.{u}) (g : T ⟶ I.subscheme), IsProper g ∧
         PullbackInCycleClassImage f r α (g ≫ I.subschemeι) ∧
         ∃ U : I.subscheme.Opens, Dense (U : Set I.subscheme) ∧ IsIso (g ∣_ U)) :
     ∃ (S' : Scheme.{u}) (g : S' ⟶ S),
-      IsProper g ∧ PullbackInCycleClassImage f r α g ∧ IsCompletelyDecomposed g :=
-  exists_isProper_isCompletelyDecomposed_of_integral_case
+      IsProper g ∧ PullbackInCycleClassImage f r α g ∧ AlgebraicGeometry.IsCompletelyDecomposed g :=
+  AlgebraicGeometry.exists_isProper_isCompletelyDecomposed_of_integral_case
     (fun {_} g ↦ PullbackInCycleClassImage f r α g)
     (fun g hT ↦ pullbackInCycleClassImage_of_isEmpty f r α g hT) hcoprod hintegral
 

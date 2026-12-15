@@ -4,6 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ProperGlobalSections.BaseI
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentCompletionExact
 public import Mathlib.RingTheory.Filtration
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderCokernels
@@ -16,71 +17,72 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
-variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA)
+variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
   (𝓘 : (SheafOfModules.unit
-    (ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).O)).Submodule)
+    (ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property).O)).Submodule)
 
 /-- The kernel of `Γ(X, M) ⟶ Γ(X, M / 𝓘ⁿ M)`, as an `A`-submodule of `Γ(X, M)`. -/
-def sectionsKer (n : ℕ) (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) :
+def sectionsKer (n : ℕ) (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) :
     Submodule A ((sectionsOverBase A B hA X.obj X.property).obj M) :=
   LinearMap.ker ((sectionsOverBase A B hA X.obj X.property).map
-    (cokernel.π (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 n M).ι)).hom
+    (cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 n M).ι)).hom
 
 /-- A global section lies in `sectionsKer A X 𝓘 n M` if and only if its value on every object lies
 in `𝓘ⁿ M`. -/
-theorem mem_sectionsKer_iff {n : ℕ} {M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property}
+theorem mem_sectionsKer_iff {n : ℕ} {M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property}
     (s : (sectionsOverBase A B hA X.obj X.property).obj M) :
     s ∈ sectionsKer A X 𝓘 n M ↔
-      ∀ U, s.val U ∈ (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 n M).obj U := by
+      ∀ U, s.val U ∈ (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 n M).obj U := by
   refine ⟨fun h U => ?_, fun h => ?_⟩
   · have h' := congrArg (fun t : (sectionsOverBase A B hA X.obj X.property).obj
-      (idealPowerQuotient B (Spec (.of A)) hA X.obj X.property 𝓘 n M) => t.val U) h
-    exact (cokernel_π_app_eq_zero_iff B (Spec (.of A)) hA X.obj X.property _ U (s.val U)).1 h'
+      (idealPowerQuotient B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 n M) => t.val U) h
+    exact (cokernel_π_app_eq_zero_iff B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property _ U (s.val U)).1 h'
   · refine Subtype.ext (funext fun U => ?_)
-    exact (cokernel_π_app_eq_zero_iff B (Spec (.of A)) hA X.obj X.property _ U (s.val U)).2 (h U)
+    exact (cokernel_π_app_eq_zero_iff B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property _ U (s.val U)).2 (h U)
 
 /-- The kernels `sectionsKer A X 𝓘 n M` decrease as `n` increases. -/
 theorem sectionsKer_antitone {k n : ℕ} (h : k ≤ n)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) :
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) :
     sectionsKer A X 𝓘 n M ≤ sectionsKer A X 𝓘 k M := fun s hs =>
   (mem_sectionsKer_iff A X 𝓘 s).2 fun U =>
-    idealPowerMultiple_antitone B (Spec (.of A)) hA X.obj X.property 𝓘 h M U
+    idealPowerMultiple_antitone B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 h M U
       ((mem_sectionsKer_iff A X 𝓘 s).1 hs U)
 
 /-- A morphism `g : M ⟶ N` sends `sectionsKer A X 𝓘 n M` into `sectionsKer A X 𝓘 n N`. -/
-theorem map_mem_sectionsKer {n : ℕ} {M N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property}
+theorem map_mem_sectionsKer {n : ℕ} {M N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property}
     (g : M ⟶ N) {s : (sectionsOverBase A B hA X.obj X.property).obj M} (hs : s ∈
         sectionsKer A X 𝓘 n M) :
     (sectionsOverBase A B hA X.obj X.property).map g s ∈ sectionsKer A X 𝓘 n N := by
   change ((sectionsOverBase A B hA X.obj X.property).map g ≫
       (sectionsOverBase A B hA X.obj X.property).map
-    (cokernel.π (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 n N).ι)).hom s = 0
+    (cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 n N).ι)).hom s = 0
   rw [← Functor.map_comp, ← π_comp_idealPowerQuotientMapOfHom, Functor.map_comp]
   change ((sectionsOverBase A B hA X.obj X.property).map _).hom
     (((sectionsOverBase A B hA X.obj X.property).map _).hom s) = 0
   rw [show ((sectionsOverBase A B hA X.obj X.property).map
-    (cokernel.π (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 n M).ι)).hom s =
+    (cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 n M).ι)).hom s =
         0 from hs,
     map_zero]
 
 /-- The structure ring map of a chart, in the spelling `AlgebraicGeometry.Space.chartRing`. -/
-def chartRingBaseRingHom (U : SmallEtale B (Spec (.of A)) hA X.obj) :
-    A →+* chartRing B (Spec (.of A)) hA X.obj X.property U :=
+def chartRingBaseRingHom (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X.obj) :
+    A →+* chartRing B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property U :=
   chartBaseRingHom A X U
 
 /-- The image of `sectionsKer A X 𝓘 n M` under `Γ(X, g)` is contained in
 `sectionsKer A X 𝓘 n N`. -/
-theorem map_sectionsKer_le {n : ℕ} {M N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property}
+theorem map_sectionsKer_le {n : ℕ} {M N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property}
     (g : M ⟶ N) :
     (sectionsKer A X 𝓘 n M).map ((sectionsOverBase A B hA X.obj X.property).map g).hom ≤
       sectionsKer A X 𝓘 n N := by
@@ -89,18 +91,18 @@ theorem map_sectionsKer_le {n : ℕ} {M N : Modules.{u, u} B (Spec (.of A)) hA X
 
 /-- If `𝓘` contains the extension of `I`, then `Iⁿ Γ(X, M)` dies in `Γ(X, M / 𝓘ⁿ M)`. -/
 theorem pow_smul_top_le_sectionsKer {I : Ideal A}
-    (h𝓘 : ∀ (U : SmallEtale B (Spec (.of A)) hA X.obj) a, a ∈ I →
-      chartRingBaseRingHom A X U a ∈ chartIdeal B (Spec (.of A)) hA X 𝓘 U) (n : ℕ)
-    (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) :
+    (h𝓘 : ∀ (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X.obj) a, a ∈ I →
+      chartRingBaseRingHom A X U a ∈ chartIdeal B (AlgebraicGeometry.Spec (.of A)) hA X 𝓘 U) (n : ℕ)
+    (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) :
     I ^ n • (⊤ : Submodule A ((sectionsOverBase A B hA X.obj X.property).obj M)) ≤
       sectionsKer A X 𝓘 n M := by
   refine Submodule.smul_le.2 fun a ha s _ => (mem_sectionsKer_iff A X 𝓘 _).2 fun U => ?_
-  let V : SmallEtale B (Spec (.of A)) hA X.obj := U.unop
+  let V : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X.obj := U.unop
   have hmap : Ideal.map (chartRingBaseRingHom A X V) (I ^ n) ≤
-      chartIdeal B (Spec (.of A)) hA X 𝓘 V ^ n := by
+      chartIdeal B (AlgebraicGeometry.Spec (.of A)) hA X 𝓘 V ^ n := by
     rw [Ideal.map_pow]
     exact Ideal.pow_right_mono (Ideal.map_le_iff_le_comap.2 fun a ha => h𝓘 V a ha) n
-  exact le_idealPowerMultiple_obj B (Spec (.of A)) hA X.obj X.property 𝓘 n M V
+  exact le_idealPowerMultiple_obj B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 n M V
     (Submodule.smul_mem_smul (hmap (Ideal.mem_map_of_mem _ ha)) Submodule.mem_top)
 
 /-- Artin-Rees for a linear map `g` into a finite module over a Noetherian ring: an element of
@@ -156,7 +158,7 @@ theorem exists_le_pow_smul_of_exact {A : Type*} [CommRing A] [IsNoetherianRing A
 
 /-- **The Artin-Rees property of the global sections of a module**: the topology on `Γ(X, M)`
 defined by the kernels of `Γ(X, M) ⟶ Γ(X, M / 𝓘ⁿ M)` is no finer than the `I`-adic topology. -/
-def HasSectionsArtinRees (I : Ideal A) (M : Modules.{u, u} B (Spec (.of A)) hA X.obj
+def HasSectionsArtinRees (I : Ideal A) (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj
     X.property) : Prop :=
   ∀ m : ℕ, ∃ n : ℕ, sectionsKer A X 𝓘 n M ≤
     I ^ m • (⊤ : Submodule A ((sectionsOverBase A B hA X.obj X.property).obj M))
@@ -164,7 +166,7 @@ def HasSectionsArtinRees (I : Ideal A) (M : Modules.{u, u} B (Spec (.of A)) hA X
 /-- The Artin-Rees property passes to a submodule, when the sections of the ambient module are
 finite over a Noetherian `A`. -/
 theorem HasSectionsArtinRees.of_mono [IsNoetherianRing A] {I : Ideal A}
-    {M N : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property} (f : M ⟶ N) [Mono f]
+    {M N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property} (f : M ⟶ N) [Mono f]
     (hN : Module.Finite A ((sectionsOverBase A B hA X.obj X.property).obj N))
     (h : HasSectionsArtinRees A X 𝓘 I N) : HasSectionsArtinRees A X 𝓘 I M := by
   let Γf := ((sectionsOverBase A B hA X.obj X.property).map f).hom
@@ -178,29 +180,29 @@ theorem HasSectionsArtinRees.of_mono [IsNoetherianRing A] {I : Ideal A}
 /-- **Artin-Rees along a monomorphism of coherent modules, on global sections**
 (Stacks 07UL): a global section of `T` whose image in `Q` dies modulo `𝓘ⁿ⁺ᶜ⁺¹` already dies
 modulo `𝓘ⁿ⁺¹`. -/
-theorem exists_sectionsKer_of_mono (hN : IsNoetherian B (Spec (.of A)) hA B.contains_terminal X.obj)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
-    {T Q : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property}
-    (hT : IsCoherent B (Spec (.of A)) hA X.obj X.property T)
-    (hQ : IsCoherent B (Spec (.of A)) hA X.obj X.property Q) (f : T ⟶ Q) [Mono f] :
+theorem exists_sectionsKer_of_mono (hN : IsNoetherian B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X.obj)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
+    {T Q : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property}
+    (hT : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property T)
+    (hQ : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property Q) (f : T ⟶ Q) [Mono f] :
     ∃ c : ℕ, ∀ (n : ℕ) (t : (sectionsOverBase A B hA X.obj X.property).obj T),
       (sectionsOverBase A B hA X.obj X.property).map f t ∈ sectionsKer A X 𝓘 (n + c + 1) Q →
         t ∈ sectionsKer A X 𝓘 (n + 1) T := by
-  have : Fact (HasEtaleLocalProperty B (Spec (.of A)) hA X.obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨hN.2.2⟩
-  let T' : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property := ⟨T, hT⟩
-  let Q' : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property := ⟨Q, hQ⟩
+  have : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X.obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨hN.2.2⟩
+  let T' : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property := ⟨T, hT⟩
+  let Q' : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property := ⟨Q, hQ⟩
   let f' : T' ⟶ Q' := ObjectProperty.homMk f
   have : Mono f' := (ObjectProperty.ι _).mono_of_mono_map (by exact (inferInstance : Mono f))
-  obtain ⟨c, hc⟩ := exists_comp_completionTermProjection_eq_zero_of_mono B (Spec (.of A)) hA X.obj
+  obtain ⟨c, hc⟩ := exists_comp_completionTermProjection_eq_zero_of_mono B (AlgebraicGeometry.Spec (.of A)) hA X.obj
     X.property 𝓘 hI B.contains_terminal hN f'
   refine ⟨c, fun n t ht => ?_⟩
-  have h0 : ∀ {M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property},
+  have h0 : ∀ {M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property},
       M.unitHomEquiv (0 : SheafOfModules.unit _ ⟶ M) = 0 := fun {_} => rfl
   let t' : T.sections := t
   have h := hc n (T.unitHomEquiv.symm t') (by
     change T.unitHomEquiv.symm t' ≫ (f ≫ cokernel.π
-      (idealPowerMultiple B (Spec (.of A)) hA X.obj X.property 𝓘 (n + c + 1) Q).ι) = 0
+      (idealPowerMultiple B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property 𝓘 (n + c + 1) Q).ι) = 0
     rw [SheafOfModules.unitHomEquiv_symm_comp]
     refine (Equiv.symm_apply_eq _).2 (Eq.trans ?_ h0.symm)
     exact ht)
@@ -210,13 +212,13 @@ theorem exists_sectionsKer_of_mono (hN : IsNoetherian B (Spec (.of A)) hA B.cont
 
 /-- **The Artin-Rees property is closed under extensions of coherent modules.** -/
 theorem HasSectionsArtinRees.of_shortExact [IsNoetherianRing A]
-    (hN : IsNoetherian B (Spec (.of A)) hA B.contains_terminal X.obj)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) {I : Ideal A}
-    (h𝓘 : ∀ (U : SmallEtale B (Spec (.of A)) hA X.obj) a, a ∈ I →
-      chartRingBaseRingHom A X U a ∈ chartIdeal B (Spec (.of A)) hA X 𝓘 U)
-    (E : ShortComplex (Modules.{u, u} B (Spec (.of A)) hA X.obj X.property)) (hE : E.ShortExact)
-    (h₁ : IsCoherent B (Spec (.of A)) hA X.obj X.property E.X₁)
-    (h₂ : IsCoherent B (Spec (.of A)) hA X.obj X.property E.X₂)
+    (hN : IsNoetherian B (AlgebraicGeometry.Spec (.of A)) hA B.contains_terminal X.obj)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) {I : Ideal A}
+    (h𝓘 : ∀ (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X.obj) a, a ∈ I →
+      chartRingBaseRingHom A X U a ∈ chartIdeal B (AlgebraicGeometry.Spec (.of A)) hA X 𝓘 U)
+    (E : ShortComplex (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)) (hE : E.ShortExact)
+    (h₁ : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property E.X₁)
+    (h₂ : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property E.X₂)
     (hfin : Module.Finite A ((sectionsOverBase A B hA X.obj X.property).obj E.X₃))
     (R₁ : HasSectionsArtinRees A X 𝓘 I E.X₁) (R₃ : HasSectionsArtinRees A X 𝓘 I E.X₃) :
     HasSectionsArtinRees A X 𝓘 I E.X₂ := by
@@ -238,3 +240,5 @@ theorem HasSectionsArtinRees.of_shortExact [IsNoetherianRing A]
     hc₂ R₁ R₃
 
 end AlgebraicGeometry.Space
+end
+end Stacks

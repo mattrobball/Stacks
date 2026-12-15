@@ -39,6 +39,7 @@ This file collects four facts about base change of algebras.
 `IsScalarTower R S X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -46,6 +47,7 @@ open scoped TensorProduct
 open Polynomial
 
 namespace Algebra.TensorProduct
+open scoped _root_.Algebra _root_.Algebra.TensorProduct
 
 /-- For a tower `K → F → E` and a `K`-algebra `A`, the `E`-algebra equivalence
 `(A ⊗[K] F) ⊗[F] E ≃ₐ[E] A ⊗[K] E`, where `A ⊗[K] F` is an `F`-algebra and both sides are
@@ -68,6 +70,7 @@ noncomputable def cancelBaseChangeTower (K F E A : Type*) [CommRing K] [CommRing
 end Algebra.TensorProduct
 
 namespace AdjoinRoot
+open scoped _root_.AdjoinRoot
 
 /-- Mapping `p : R[X]` to `(T ⊗[R] R)[X]` along `Algebra.TensorProduct.includeRight` and then
 to `T[X]` along `Algebra.TensorProduct.rid R T T` gives `p.map (algebraMap R T)`. -/
@@ -153,3 +156,4 @@ theorem isLocalHom_algebraMap_of_isIntegral {A B : Type*} [CommRing A] [CommRing
   exact fun hmem => IsLocalRing.notMem_maximalIdeal.mpr ha (Ideal.mem_comap.mp hmem)
 
 end
+end Stacks

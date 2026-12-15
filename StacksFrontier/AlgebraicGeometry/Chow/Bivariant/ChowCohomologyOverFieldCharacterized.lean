@@ -148,7 +148,7 @@ characterized by the rule of Stacks 0B78 for its structure morphism, the canonic
 `Stacks.Chow.bivariantToBaseEval_injective` and surjectivity is
 `Stacks.Chow.bivariantToBaseEval_surjective_of_isBivariantFlatPullback`. -/
 theorem bivariantToBaseEval_bijective_of_isBivariantFlatPullback
-    [Subsingleton C.S] [IsIntegral C.S] (hS1 : FlatPullbackDescends C)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C)
     (hfund : IntegralFundamentalClassIsFlatPullback C hS1) (hpp : ProperPushforwardDescends C)
     (hFP : ∀ {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] [Flat sW] (r : ℕ)
       (hr : AlgebraicGeometry.RelativeDimension sW r),
@@ -164,7 +164,7 @@ theorem bivariantToBaseEval_bijective_of_isBivariantFlatPullback
 abelian groups, cap product with the fundamental class of the point, under the hypotheses of
 `Stacks.Chow.bivariantToBaseEval_bijective_of_isBivariantFlatPullback`. -/
 def bivariantToBaseEquivOfIsBivariantFlatPullback
-    [Subsingleton C.S] [IsIntegral C.S] (hS1 : FlatPullbackDescends C)
+    [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] (hS1 : FlatPullbackDescends C)
     (hfund : IntegralFundamentalClassIsFlatPullback C hS1) (hpp : ProperPushforwardDescends C)
     (hFP : ∀ {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] [Flat sW] (r : ℕ)
       (hr : AlgebraicGeometry.RelativeDimension sW r),

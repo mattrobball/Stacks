@@ -90,7 +90,7 @@ rather than as the composites `Rj_{W,*} ∘ j_W^*` across the open subschemes.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -241,10 +241,10 @@ lemma isIso_derivedPushforwardUnit (W : X.Opens) (J : CochainComplex W.toScheme.
     IsIso (((Stacks.Duality.homotopyPushforward W.ι).totalRightDerivedUnit DerivedCategory.Qh
       (HomotopyCategory.quasiIso W.toScheme.Modules (ComplexShape.up ℤ))).app
         ((HomotopyCategory.quotient W.toScheme.Modules (ComplexShape.up ℤ)).obj J)) :=
-  ((Stacks.Duality.homotopyPushforward
-      W.ι).hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  ((CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective (Stacks.Duality.homotopyPushforward
+      W.ι)
     (fun L => AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective
-      W.toScheme L)).2 DerivedCategory.Qh (Stacks.Duality.derivedPushforward W.ι) _ J hJ
+      W.toScheme L))).2 DerivedCategory.Qh (Stacks.Duality.derivedPushforward W.ι) _ J hJ
 
 /-- **`Rj_{W,*}(K|_W)` is the naive direct image of the restriction, for a K-injective `K`.** -/
 def pushRestrictDerivedIso (W : X.Opens) (I : CochainComplex X.Modules ℤ)
@@ -500,7 +500,7 @@ lemma isIso_restrictAdjunction_unit_app_of_eq_top {W : X.Opens} (hW : W = ⊤) (
 /-- The unit `I ⟶ j_{W,*}(I|_W)` of a complex of `𝒪_X`-modules, degreewise. -/
 abbrev pushRestrictUnitComplex (W : X.Opens) (I : CochainComplex X.Modules ℤ) :
     I ⟶ ((pushRestrictFunctor W).mapHomologicalComplex (ComplexShape.up ℤ)).obj I :=
-  ((Scheme.Modules.restrictAdjunction W.ι).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app I
+  ((CategoryTheory.Adjunction.mapHomologicalComplex (Scheme.Modules.restrictAdjunction W.ι) (ComplexShape.up ℤ))).unit.app I
 
 /-- The degreewise unit followed by the degreewise restriction to `W' ≤ W` is the unit for
 `W'`. -/

@@ -166,7 +166,7 @@ abbrev component (i : D.Index) : X.IdealSheafData :=
   integralComponentAt (D.componentPoint i)
 
 /-- The prime divisor `Z_i` is integral. -/
-theorem isIntegral_component (i : D.Index) : IsIntegral (D.component i).subscheme :=
+theorem isIntegral_component (i : D.Index) : AlgebraicGeometry.IsIntegral (D.component i).subscheme :=
   isIntegral_integralComponentAt _
 
 /-- The support of `Z_i` is the closure of `ξ_i`. -/
@@ -286,8 +286,8 @@ delta-dimension `n - 1`.
 The dimension function `d` on `X` whose underlying function is
 `Stacks.Chow.relativeDimension` is taken as a hypothesis, as everywhere else in this
 development: producing it is Stacks 02JW, which this repository does not have. -/
-theorem schemeDeltaDimension_component [IsIntegral X] {n : ℤ}
-    (hn : schemeDeltaDimension C p = (n : EInt)) {d : DimensionFunction X}
+theorem schemeDeltaDimension_component [AlgebraicGeometry.IsIntegral X] {n : ℤ}
+    (hn : schemeDeltaDimension C p = (n : EInt)) {d : TopologicalSpace.DimensionFunction X}
     (hd : ∀ y, d y = relativeDimension C.dimensionFunction p y) (i : D.Index) :
     schemeDeltaDimension C ((D.component i).subschemeι ≫ p) = ((n - 1 : ℤ) : EInt) :=
   schemeDeltaDimension_integralComponentAt_of_coheight_one C p hn hd
@@ -300,8 +300,8 @@ codimension one of some `Z_i`, and `Z_i` has delta-dimension `n - 1`.
 This is what makes the key formula a statement in `CH_{n-2}(X)`, and it is what lets a consumer
 build the element of `Stacks.Chow.CycleGroup C p (n - 2)` that
 `Stacks.Chow.isRationallyEquivalentToZero_leftCycle` asks for. -/
-theorem leftCycle_mem_cyclesOfDimension [IsIntegral X] {n : ℤ}
-    (hn : schemeDeltaDimension C p = (n : EInt)) {d : DimensionFunction X}
+theorem leftCycle_mem_cyclesOfDimension [AlgebraicGeometry.IsIntegral X] {n : ℤ}
+    (hn : schemeDeltaDimension C p = (n : EInt)) {d : TopologicalSpace.DimensionFunction X}
     (hd : ∀ y, d y = relativeDimension C.dimensionFunction p y) :
     D.leftCycle C p ∈ cyclesOfDimension C p (n - 2) := by
   rw [mem_cyclesOfDimension_iff_forall_point]
@@ -325,7 +325,7 @@ theorem leftCycle_mem_cyclesOfDimension [IsIntegral X] {n : ℤ}
   have hd' : ∀ y : (D.component i).subscheme,
       (d.compClosedEmbedding (D.component i).subschemeι.isClosedEmbedding) y =
         relativeDimension C.dimensionFunction ((D.component i).subschemeι ≫ p) y := fun y ↦ by
-    rw [DimensionFunction.compClosedEmbedding_apply, hd,
+    rw [TopologicalSpace.DimensionFunction.compClosedEmbedding_apply, hd,
       relativeDimension_comp_closedImmersion]
   have key := deltaDimension_closure_singleton_of_coheight_one C
     ((D.component i).subschemeι ≫ p) (D.schemeDeltaDimension_component C p hn hd i) hd' hcoh
@@ -363,9 +363,9 @@ The cycle `α` exists by `Stacks.Chow.KeyFormulaData.leftCycle_mem_cyclesOfDimen
 dimension function `d` is the hypothesis standing in for Stacks 02JW, as everywhere else in this
 development. -/
 theorem isRationallyEquivalentToZero_leftCycle (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] (D : KeyFormulaData X)
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] (D : KeyFormulaData X)
     (hKey : D.KeyFormula C p) {n : ℤ} (hn : schemeDeltaDimension C p = (n : EInt))
-    {d : DimensionFunction X} (hd : ∀ y, d y = relativeDimension C.dimensionFunction p y)
+    {d : TopologicalSpace.DimensionFunction X} (hd : ∀ y, d y = relativeDimension C.dimensionFunction p y)
     (α : CycleGroup C p (n - 2)) (hα : ∀ x : X, α.val x = D.leftCoeff C p x) :
     IsRationallyEquivalentToZero C p (n - 2) α :=
   isRationallyEquivalentToZero_of_keyFormula C p D hKey (n - 2)

@@ -66,7 +66,7 @@ boxes.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedCompTransport Stacks.Cohomology.ModuleComparison
 
 universe u

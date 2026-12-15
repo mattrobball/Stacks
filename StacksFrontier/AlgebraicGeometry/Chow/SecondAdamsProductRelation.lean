@@ -30,15 +30,17 @@ gives in `K₀(Vect(X))` the product relation
 * [Stacks Project, Tag 0FEJ](https://stacks.math.columbia.edu/tag/0FEJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FiniteLocallyFree TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FiniteLocallyFree _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The product relation for `Sym²`.** For finite locally free `ℰ`, `ℱ` on a scheme,
 `[Sym²(ℰ ⊗ ℱ)] = [⋀²ℰ ⊗ ⋀²ℱ] + [Sym²ℰ ⊗ Sym²ℱ]` in `K₀(Vect(X))`. -/
@@ -52,9 +54,9 @@ theorem classOf_sym_tensor_of_isFiniteLocallyFree (E F : X.Modules)
           (secondSymmetricPower X E) (secondSymmetricPower X F)) := by
   let J := Opens.grothendieckTopology (X : TopCat)
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := Sheaf.toRingCat J X.sheaf) E := isFiniteLocallyFree_toSheaf hE
+      (R := CategoryTheory.Sheaf.toRingCat J X.sheaf) E := isFiniteLocallyFree_toSheaf hE
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (R := Sheaf.toRingCat J X.sheaf) F := isFiniteLocallyFree_toSheaf hF
+      (R := CategoryTheory.Sheaf.toRingCat J X.sheaf) F := isFiniteLocallyFree_toSheaf hF
   let W := Scheme.Modules.tensorObjRingedSpace X E F
   let AE := SheafOfModules.algebras J E
   let AF := SheafOfModules.algebras J F
@@ -79,7 +81,7 @@ theorem classOf_sym_tensor_of_isFiniteLocallyFree (E F : X.Modules)
 
 /-- `SquarePowersData X` holds for every scheme `X`: finite local freeness of the two squares,
 the two filtration relations and the two product relations. -/
-theorem squarePowersData (X : Scheme.{u}) : SquarePowersData X :=
+theorem squarePowersData (X : AlgebraicGeometry.Scheme.{u}) : SquarePowersData X :=
   SquarePowersData.of_classOf_sym_tensor fun E F hE hF =>
     classOf_sym_tensor_of_isFiniteLocallyFree E F hE hF
 
@@ -88,7 +90,7 @@ theorem squarePowersData (X : Scheme.{u}) : SquarePowersData X :=
 locally free module `ℰ` it is `ψ²([ℰ]) = [Sym² ℰ] - [⋀² ℰ]`. The compatibility with pullbacks
 along `f : Y ⟶ X` is the commutation with any ring map of Grothendieck rings sending `[ℰ]` to
 `[f^*ℰ]` on finite locally free modules. -/
-theorem exists_secondAdamsOperator_of_scheme (X : Scheme.{u}) :
+theorem exists_secondAdamsOperator_of_scheme (X : AlgebraicGeometry.Scheme.{u}) :
     ∃ ψ : VectorBundleKZero X →+* VectorBundleKZero X,
       (∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
           ψ (classOf X E) =
@@ -96,12 +98,12 @@ theorem exists_secondAdamsOperator_of_scheme (X : Scheme.{u}) :
         (∀ L : X.Modules,
           ∀ _ : Stacks.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L,
             ψ (classOf X L) = classOf X (Scheme.Modules.tensorObjRingedSpace X L L)) ∧
-        (∀ (Y : Scheme.{u}) (f : Y ⟶ X) (p : VectorBundleKZero X →+* VectorBundleKZero Y),
+        (∀ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) (p : VectorBundleKZero X →+* VectorBundleKZero Y),
           (∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
-              p (classOf X E) = classOf Y ((Scheme.Modules.pullback f).obj E)) →
+              p (classOf X E) = classOf Y ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E)) →
             (∀ E : X.Modules, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E →
               IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf)
-                ((Scheme.Modules.pullback f).obj E)) →
+                ((AlgebraicGeometry.Scheme.Modules.pullback f).obj E)) →
               ∀ a : VectorBundleKZero X,
                 secondAdamsAddHom (squarePowersData Y) (p a) = p (ψ a)) := by
   obtain ⟨ψ, h₁, h₂, h₃⟩ := exists_secondAdamsOperator X (squarePowersData X)
@@ -110,3 +112,4 @@ theorem exists_secondAdamsOperator_of_scheme (X : Scheme.{u}) :
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

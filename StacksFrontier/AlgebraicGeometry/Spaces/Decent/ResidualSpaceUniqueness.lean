@@ -30,15 +30,17 @@ and `|Z|` the singleton `{x}`.
 * [Stacks Project, Tag 06R0](https://stacks.math.columbia.edu/tag/06R0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -69,7 +71,7 @@ theorem existsUnique_iso_of_isResidualSpaceAt (hX : IsAlgebraicSpace B S hS X)
   have hcover' : HasLocallyOfFinitePresentationFlatFieldCover B S hS Z' :=
     (isReduced_locallyNoetherian_singleton_iff_hasFinitePresentationCover B S hS Z' hZ').mp
       ⟨hred', hnoeth', hne', hsub'⟩
-  have hW : IsAlgebraicSpace B S hS (pullback f' f) :=
+  have hW : IsAlgebraicSpace B S hS (Limits.pullback f' f) :=
     isAlgebraicSpace_pullback B S hS f' f hZ' hZ hX
   have hsq : IsPullback (pullback.fst f' f) (pullback.snd f' f) f' f :=
     IsPullback.of_hasPullback f' f
@@ -112,3 +114,4 @@ theorem existsUnique_isResidualSpaceAt (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

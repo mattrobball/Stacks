@@ -49,9 +49,10 @@ transitions with a single one.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂
 
@@ -202,3 +203,4 @@ end LimitSystem
 end CategoryTheory.PullbackData
 
 end
+end Stacks

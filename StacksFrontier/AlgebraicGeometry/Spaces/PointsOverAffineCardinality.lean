@@ -27,21 +27,23 @@ the affine open of `U'` and a morphism of affine schemes into it.  Counting thes
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Morphisms into an affine scheme are bounded by the maps of global sections**: a morphism
 into an affine scheme is determined by its map on global sections. -/
-theorem Scheme.mk_hom_le_of_isAffine (X Y : Scheme.{u}) [IsAffine Y] :
+theorem Scheme.mk_hom_le_of_isAffine (X Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] :
     #(X ⟶ Y) ≤ #Γ(X, ⊤) ^ #Γ(Y, ⊤) := by
   rw [Cardinal.power_def]
   exact Cardinal.mk_le_of_injective (f := fun g : X ⟶ Y => (g.appTop.hom : Γ(Y, ⊤) → Γ(X, ⊤)))
-    fun g g' h => ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext (congrFun h)))
+    fun g g' h => AlgebraicGeometry.ext_of_isAffine (CommRingCat.hom_ext (RingHom.ext (congrFun h)))
 
 namespace Space
 
@@ -51,15 +53,15 @@ open Stacks.SheafOfModules.DenseSpan in
 underlying `U` is affine with exactly one point, then `#Y(U) ≤ 2 ^ max (size U) (size U')`. -/
 theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     {U' : BigFppfOver B S hS} (a : yoneda.obj U' ⟶ Y)
-    (ha_surj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (ha_surj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (ha_et : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha_et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     [Nonempty ((BigFppfOver.toScheme B S hS).obj U)]
     [Subsingleton ((BigFppfOver.toScheme B S hS).obj U)] :
-    #(Y.obj (op U)) ≤ 2 ^ max ((BigFppfOver.toScheme B S hS).obj U).size
-      ((BigFppfOver.toScheme B S hS).obj U').size := by
+    #(Y.obj (op U)) ≤ 2 ^ max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U')) := by
   set TU := (BigFppfOver.toScheme B S hS).obj U with hTU
   set TU' := (BigFppfOver.toScheme B S hS).obj U' with hTU'
   obtain ⟨I, V, hI, hV⟩ := exists_index_affineFiniteTypeOver TU
@@ -70,7 +72,7 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
     ∃ (hc : B.Contains (V d.1).obj) (πt : W d.1 hc ⟶ U) (mt : W d.1 hc ⟶ U'),
       (BigFppfOver.toScheme B S hS).map πt = (V d.1).hom ∧
       (BigFppfOver.toScheme B S hS).map mt = d.2.2 ≫ d.2.1.val.ι ∧
-      Etale (V d.1).hom ∧ Surjective (V d.1).hom ∧
+      AlgebraicGeometry.Etale (V d.1).hom ∧ AlgebraicGeometry.Surjective (V d.1).hom ∧
       Y.map πt.op y = a.app (op (W d.1 hc)) mt
   have key : ∀ y, ∃ d, Good y d := by
     intro y
@@ -82,17 +84,17 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
     have hw : yoneda.map p ≫ a = yoneda.map q ≫ yt := by
       rw [Functor.relativelyRepresentable.map_fst']
       exact hrep.w yt
-    have hqEt : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+    have hqEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
       ha_et.property yt (hrep.fst yt) (hrep.snd yt) (hrep.isPullback yt)
-    have hqSurj : Surjective ((BigFppfOver.toScheme B S hS).map q) :=
+    have hqSurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) :=
       ha_surj.property yt (hrep.fst yt) (hrep.snd yt) (hrep.isPullback yt)
     obtain ⟨u₀⟩ : Nonempty TU := inferInstance
     obtain ⟨x₀, -⟩ := hqSurj.surj u₀
-    obtain ⟨O, hO, hpO, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨O, hO, hpO, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (show (BigFppfOver.toScheme B S hS).map p x₀ ∈ (⊤ : TU'.Opens) from trivial)
-    obtain ⟨Q, hQ, hxQ, hQO⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨Q, hQ, hxQ, hQO⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (x := x₀) (U := (BigFppfOver.toScheme B S hS).map p ⁻¹ᵁ O) hpO
-    have : IsAffine Q.toScheme := hQ
+    have : AlgebraicGeometry.IsAffine Q.toScheme := hQ
     obtain ⟨x, e, he⟩ := hV ⟨Q.toScheme, Q.ι ≫ (BigFppfOver.toScheme B S hS).map q, hQ,
       inferInstance⟩
     have hcQ : B.Contains Q.toScheme := Scheme.size_lt_of_isOpenImmersion Q.ι P.left.property
@@ -100,12 +102,12 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
       lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.hom) hcQ
     have hrange : Set.range (e.hom ≫ Q.ι ≫ (BigFppfOver.toScheme B S hS).map p) ⊆
         Set.range O.ι := by
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       rintro _ ⟨z, rfl⟩
       exact hQO (e.hom z).property
-    let m : (V x).obj ⟶ O.toScheme := IsOpenImmersion.lift O.ι _ hrange
+    let m : (V x).obj ⟶ O.toScheme := AlgebraicGeometry.IsOpenImmersion.lift O.ι _ hrange
     have hmfac : m ≫ O.ι = e.hom ≫ Q.ι ≫ (BigFppfOver.toScheme B S hS).map p :=
-      IsOpenImmersion.lift_fac _ _ _
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     refine ⟨⟨x, ⟨O, (hO : O ∈ TU'.affineOpens)⟩, m⟩, hc, ?_⟩
     obtain ⟨πt, hπt⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS (X := W x hc) (Y := U)
       (V x).hom rfl
@@ -142,8 +144,8 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
     have hmm : mt = mt' := (BigFppfOver.toScheme B S hS).map_injective (hm.trans hm'.symm)
     have hsep : Y.map πt.op y = Y.map πt.op y' := by
       rw [hy, hmm, ← hy', ← hππ]
-    have hsurj' : Surjective ((BigFppfOver.toScheme B S hS).map πt) := hπ ▸ hsurj
-    have het' : Etale ((BigFppfOver.toScheme B S hS).map πt) := hπ ▸ het
+    have hsurj' : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map πt) := hπ ▸ hsurj
+    have het' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map πt) := hπ ▸ het
     have hcov := sieve_generate_singleton_mem_topology_over B S hS πt hsurj' het'
     have hsh : Presieve.IsSheaf (BigFppfOver.topology B S hS) Y :=
       (isSheaf_iff_isSheaf_of_type _ _).1 hY.isSheaf
@@ -152,26 +154,26 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
     cases hk
     simp only [op_comp, Functor.map_comp_apply, hsep]
   refine (Cardinal.mk_le_of_injective hinj).trans ?_
-  set m := max TU.size TU'.size
-  have hm : ℵ₀ ≤ m := TU.aleph0_le_size.trans (le_max_left _ _)
+  set m := max (AlgebraicGeometry.Scheme.size TU) (AlgebraicGeometry.Scheme.size TU')
+  have hm : ℵ₀ ≤ m := (AlgebraicGeometry.Scheme.aleph0_le_size TU).trans (le_max_left _ _)
   have h2m : ℵ₀ ≤ 2 ^ m := hm.trans (Cardinal.cantor m).le
   have hmle : m ≤ 2 ^ m := (Cardinal.cantor m).le
-  have hΓU : #Γ(TU, ⊤) ≤ TU.size := TU.mk_sections_le_size ⟨⊤, isAffineOpen_top TU⟩
+  have hΓU : #Γ(TU, ⊤) ≤ (AlgebraicGeometry.Scheme.size TU) := (AlgebraicGeometry.Scheme.mk_sections_le_size TU ⟨⊤, AlgebraicGeometry.isAffineOpen_top TU⟩)
   refine mk_sigma_le_of_le h2m ?_ (fun x => mk_sigma_le_of_le h2m ?_ (fun O => ?_))
   · refine hI.trans ?_
     have : (2 : Cardinal.{u}) ^ max ℵ₀ #Γ(TU, ⊤) ≤ 2 ^ m :=
       Cardinal.power_le_power_left two_ne_zero
-        ((max_le TU.aleph0_le_size hΓU).trans (le_max_left _ _))
+        ((max_le (AlgebraicGeometry.Scheme.aleph0_le_size TU) hΓU).trans (le_max_left _ _))
     exact (mul_le_mul' h2m this).trans (Cardinal.mul_eq_self h2m).le
-  · exact (TU'.mk_affineOpens_le_size.trans (le_max_right _ _)).trans hmle
-  · have : IsAffine O.val.toScheme := O.property
+  · exact ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size TU').trans (le_max_right _ _)).trans hmle
+  · have : AlgebraicGeometry.IsAffine O.val.toScheme := O.property
     refine (Scheme.mk_hom_le_of_isAffine _ _).trans ?_
     have h1 : #Γ((V x).obj, ⊤) ≤ 2 ^ m :=
-      (((V x).obj.mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans
+      (((AlgebraicGeometry.Scheme.mk_sections_le_size (V x).obj ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)).trans
         (Scheme.size_le_of_locallyOfFiniteType (V x).hom)).trans ((le_max_left _ _).trans hmle)
     have h2 : #Γ(O.val.toScheme, ⊤) ≤ m := by
       rw [Cardinal.mk_congr (O.val.topIso.commRingCatIsoToRingEquiv.toEquiv)]
-      exact (TU'.mk_sections_le_size O).trans (le_max_right _ _)
+      exact ((AlgebraicGeometry.Scheme.mk_sections_le_size TU' O)).trans (le_max_right _ _)
     calc #Γ((V x).obj, ⊤) ^ #Γ(O.val.toScheme, ⊤) ≤ (2 ^ m) ^ #Γ(O.val.toScheme, ⊤) :=
           Cardinal.power_le_power_right h1
       _ ≤ (2 ^ m) ^ m := Cardinal.power_le_power_left (Cardinal.power_ne_zero _ two_ne_zero) h2
@@ -180,3 +182,4 @@ theorem mk_obj_le_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsA
 end Space
 
 end AlgebraicGeometry
+end Stacks

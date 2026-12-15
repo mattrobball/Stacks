@@ -5,7 +5,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.Equi
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentChartSectionsFinite
 public import StacksFrontier.AlgebraicGeometry.FormalGeometry.CoherentAdicSystem.Equivalence
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -21,23 +23,23 @@ scheme of `V` form a coherent `𝒥(V)~`-adic system there
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
-open _root_.CategoryTheory.C1573
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
-  (V : SmallEtale B S hS Y.obj) [IsAffine (chartScheme V)] [IsNoetherianRing Γ(chartScheme V, ⊤)]
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
+  (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme V)] [IsNoetherianRing Γ(chartScheme V, ⊤)]
   (J : (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
 
-omit [IsAffine (chartScheme V)] [IsNoetherianRing Γ(chartScheme V, ⊤)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] [IsNoetherianRing Γ(chartScheme V, ⊤)] in
 /-- Membership in `I ^ k • ⊤` is the same over the functions on a chart and over the global
 functions of its scheme. -/
 theorem C1573.mem_chartTopIdeal_pow_smul_top_iff (M : Modules.{u, u} B S hS Y.obj
@@ -62,7 +64,7 @@ theorem C1573.mem_chartTopIdeal_pow_smul_top_iff (M : Modules.{u, u} B S hS Y.ob
       (fun _ _ => rfl) (chartTopIdeal B S hS V J) k ?_
     rwa [e]
 
-variable (hJ : J.toSheafOfModules.IsQuasicoherentOnSite)
+variable (hJ : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
   (G : CoherentAdicSystems B S hS Y.obj Y.property J)
 
 include hJ in
@@ -75,7 +77,7 @@ theorem C1573.surjective_and_ker_chartSectionsTop_transition (n : ℕ) :
       LinearMap.ker ((chartSectionsTop B S hS V).map (G.obj.map (homOfLE (Nat.le_succ n)).op)).hom =
         chartTopIdeal B S hS V J ^ (n + 1) • ⊤ := by
   obtain ⟨h1, h2⟩ := surjective_and_ker_transition_of_isCoherentAdicSystem hJ G.property
-    (V := V) ‹IsAffine (chartScheme V)› n
+    (V := V) ‹AlgebraicGeometry.IsAffine (chartScheme V)› n
   refine ⟨h1, ?_⟩
   ext x
   exact (SetLike.ext_iff.mp h2 x).trans
@@ -85,11 +87,11 @@ theorem C1573.surjective_and_ker_chartSectionsTop_transition (n : ℕ) :
 coherent `𝒥`-adic system over `V`.** -/
 def C1573.chartTildeSystem :
     Stacks.Coherent.CoherentAdicSystems
-      (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J)) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J)) :=
   ⟨G.obj ⋙ chartSectionsTop B S hS V ⋙ Stacks.Coherent.affineTilde (chartScheme V), by
     refine ⟨fun n => ?_, fun n => ?_, fun n => ?_⟩
     · have := moduleFinite_sections_of_isCoherent B S hS Y.obj Y.property _ (G.property.1 n)
-        (V := V) ‹IsAffine (chartScheme V)›
+        (V := V) ‹AlgebraicGeometry.IsAffine (chartScheme V)›
       have : Module.Finite Γ(chartScheme V, ⊤)
           ((chartSectionsTop B S hS V).obj (G.obj.obj (op n))) :=
         this
@@ -111,3 +113,4 @@ def C1573.chartTildeSystem :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,10 +61,11 @@ every stage is a polynomial algebra on an arbitrary index type.
 * [Stacks Project, Tag 09D4](https://stacks.math.columbia.edu/tag/09D4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra MvPolynomial CategoryTheory Opposite
-open CommAlgCat (CellVariable CellBoundary cellValue cellMap cellMap_C cellMap_X cellMap_value
+open _root_.Algebra MvPolynomial _root_.CategoryTheory Opposite
+open _root_.Stacks.CommAlgCat (CellVariable CellBoundary cellValue cellMap cellMap_C cellMap_X cellMap_value
   cellMap_id cellMap_comp attachCells attachCellsι attachCellsι_app isEmpty_cellVariable
   isIso_attachCellsι_app cellDescApp cellDescApp_C cellDescApp_X cellDescApp_value cellDesc
   attachCellsι_cellDesc exists_cellBoundary_of_bijective over_bijective_of_isIso)
@@ -644,7 +645,7 @@ private lemma exists_next_stage {B : Type (max u v)} [CommRing B] [Algebra A B]
   let R := (SimplicialObject.cosk (C := overCommAlg.{u, v} A B) n).obj X
   have hR : R.IsCoskeletal n := cosk_isCoskeletal X n
   have hRn : IsIso ((SimplicialObject.coskAdj (C := overCommAlg.{u, v} A B) (n + 1)).unit.app R) :=
-    (SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
+    (CategoryTheory.SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
       (C := Over (CommAlgCat.of A B)) (Nat.le_succ n)).2.2 R inferInstance
   have hRn' : R.IsCoskeletal (n + 1) :=
     (SimplicialObject.isCoskeletal_iff_isIso _ _).mpr hRn
@@ -802,7 +803,7 @@ private abbrev commRingOfCoskeletal {A : Type u} [CommRing A]
 private lemma coskOne : (DegreeOne.degreeOneCoskeleton p).simplicial.IsCoskeletal 1 := by
   rw [(DegreeOne.degreeOneCoskeleton p).isCoskeleton]
   exact (SimplicialObject.isCoskeletal_iff_isIso _ 1).mpr
-    ((SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
+    ((CategoryTheory.SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
       (C := AlgCat.{max u v w x} p.A) (Nat.le_refl 1)).2.1 _)
 
 private noncomputable abbrev commRingD (Δ : SimplexCategoryᵒᵖ) :
@@ -1343,7 +1344,7 @@ private lemma polynomialOver_cosk_kan :
   have hD1 : (commDOver p).IsCoskeletal 1 := commDOver_isCoskeletal p
   have hD2 : (commDOver p).IsCoskeletal 2 :=
     (SimplicialObject.isCoskeletal_iff_isIso _ 2).mpr
-      ((SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
+      ((CategoryTheory.SimplicialObject.nonempty_truncCoskAdj_and_isIso_coskAdj_unit_app
         (C := Over (commAlgB p)) (by decide : 1 ≤ 2)).2.2 (commDOver p)
         ((SimplicialObject.isCoskeletal_iff_isIso _ 1).mp hD1))
   refine @kan_cosk_of_map.{u, max v w x} p.A _
@@ -1616,3 +1617,4 @@ noncomputable def explicitResolution : ExplicitResolution p := Classical.choice 
 end Algebra.PolynomialPresentationWithKernelGenerators.Degeneracies
 
 end
+end Stacks

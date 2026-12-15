@@ -54,12 +54,12 @@ theorem BivariantClass.capFundamentalFormula_iff_of_heq (C : ChowSituation.{u})
     (G : GysinSystem C) {W Y : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW]
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [LocallyConnectedSpace Y]
     {j₁ j₂ : _root_.ConnectedComponents Y} (hj : j₁ = j₂)
-    {u₁ : W ⟶ (Y.connectedComponentOpens j₁ : Scheme.{u})} [LocallyOfFiniteType u₁]
-    {u₂ : W ⟶ (Y.connectedComponentOpens j₂ : Scheme.{u})} [LocallyOfFiniteType u₂]
-    (hu : u₁ ≍ u₂) {h₁ : u₁ ≫ ((Y.connectedComponentOpens j₁).ι ≫ sY) = sW}
-    {h₂ : u₂ ≫ ((Y.connectedComponentOpens j₂).ι ≫ sY) = sW} {p : ℤ}
-    {x₁ : BivariantClass C G sW ((Y.connectedComponentOpens j₁).ι ≫ sY) u₁ h₁ p}
-    {x₂ : BivariantClass C G sW ((Y.connectedComponentOpens j₂).ι ≫ sY) u₂ h₂ p}
+    {u₁ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁) : Scheme.{u})} [LocallyOfFiniteType u₁]
+    {u₂ : W ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂) : Scheme.{u})} [LocallyOfFiniteType u₂]
+    (hu : u₁ ≍ u₂) {h₁ : u₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁)).ι ≫ sY) = sW}
+    {h₂ : u₂ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂)).ι ≫ sY) = sW} {p : ℤ}
+    {x₁ : BivariantClass C G sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₁)).ι ≫ sY) u₁ h₁ p}
+    {x₂ : BivariantClass C G sW (((AlgebraicGeometry.Scheme.connectedComponentOpens Y j₂)).ι ≫ sY) u₂ h₂ p}
     (hx : x₁ ≍ x₂) (n : ℤ) :
     x₁.CapFundamentalFormula C G sW _ u₁ h₁ n ↔ x₂.CapFundamentalFormula C G sW _ u₂ h₂ n := by
   subst hj
@@ -87,10 +87,10 @@ theorem hasCapFundamentalFormula_completedIdentityClass [IsLocallyNoetherian X] 
     completedBivariantGroup.HasCapFundamentalFormula C (completedIdentityClass C sX) fun _ ↦ 0 :=
   fun a ↦ ⟨by rw [completedIdentityClass_apply, DirectSum.of_eq_same], fun n ↦
     (BivariantClass.capFundamentalFormula_iff_of_heq C _ _ sX
-      (congrFun (Scheme.Hom.connectedComponentsMap_id X) a)
-      (Scheme.Hom.heq_of_comp_connectedComponentOpens_ι
-        (congrFun (Scheme.Hom.connectedComponentsMap_id X) a) _ (𝟙 _)
-        (by rw [Scheme.Hom.resConnectedComponent_comp_ι, Category.comp_id, Category.id_comp]; rfl))
+      (congrFun (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_id X) a)
+      (AlgebraicGeometry.Scheme.Hom.heq_of_comp_connectedComponentOpens_ι
+        (congrFun (AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_id X) a) _ (𝟙 _)
+        (by rw [AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι, Category.comp_id, Category.id_comp]; rfl))
       (completedIdentityClass_apply_heq C sX a) n).2
       (bivariantIdentityClassOfInvertible_capFundamentalFormula C _ n)⟩
 
@@ -136,7 +136,7 @@ theorem completedBivariantCompositeOfInvertible_completedFlatPullbackOfSmooth_of
   have hreg := Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_section p s hs
   have hsP := comp_structureMorphism_of_comp_eq_id hp hs
   have hrel : ∀ a : _root_.ConnectedComponents X,
-      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (Scheme.Hom.resConnectedComponent (𝟙 X) a) r :=
+      ∃ r : ℕ, AlgebraicGeometry.RelativeDimension (AlgebraicGeometry.Scheme.Hom.resConnectedComponent (𝟙 X) a) r :=
     fun a ↦ ⟨0, relativeDimension_of_isOpenImmersion _⟩
   have h0 : ∀ a, flatComponentRelativeDimension (𝟙 X) hrel a = 0 := fun a ↦
     flatComponentRelativeDimension_eq _ hrel a (relativeDimension_of_isOpenImmersion _)
@@ -153,9 +153,9 @@ theorem completedBivariantCompositeOfInvertible_completedFlatPullbackOfSmooth_of
     (relativeDimension_smoothComponentRelativeDimension p _)
   have hrank : (componentRank ((VirtualNormalBundle.ofIsRegularImmersion s hreg).toOpenFactor
       s.liftCoborder_ι).bundle (_root_.ConnectedComponents.mk ξ) : ℤ) =
-        Scheme.Modules.fiberRank (conormalModule s) ξ := by
+        AlgebraicGeometry.Scheme.Modules.fiberRank (conormalModule s) ξ := by
     rw [← fiberRank_eq_componentRank _ _ ξ (mem_connectedComponentOpens_mk ξ)]
-    exact congrArg _ (Scheme.Modules.fiberRank_dualSheaf (conormalModule s)
+    exact congrArg _ (AlgebraicGeometry.Scheme.Modules.fiberRank_dualSheaf (conormalModule s)
       (isFiniteLocallyFree_conormalModule s hreg) ξ)
   dsimp only
   rw [hrank, h0]

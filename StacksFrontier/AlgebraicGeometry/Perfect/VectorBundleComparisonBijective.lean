@@ -140,7 +140,7 @@ theorem boundedFiniteLocallyFreeComplex_single (M : X.Modules)
 /-- The Euler characteristic of a module in degree zero is the class of that module. -/
 theorem eulerCharComplex_single (M : X.Modules) :
     eulerCharComplex X ((CochainComplex.singleFunctor X.Modules 0).obj M) =
-      VectorBundleKZero.classOf X M := by
+      AlgebraicGeometry.VectorBundleKZero.classOf X M := by
   obtain ⟨hge, hle⟩ := isStrictlyGE_and_isStrictlyLE_single X M
   rw [eulerCharComplex_eq_sum X _ 0 0 hge hle]
   simp only [Finset.Icc_self, Finset.sum_singleton, Int.negOnePow_zero, Units.val_one, one_smul]
@@ -189,7 +189,7 @@ variable
 
 /-- The **Euler characteristic of a perfect object** of `D(𝒪_X)`: the Euler characteristic of a
 bounded complex of finite locally free modules representing it. -/
-def eulerCharPerfect (K : PerfectDerivedCategory X) : VectorBundleKZero X :=
+def eulerCharPerfect (K : PerfectDerivedCategory X) : AlgebraicGeometry.VectorBundleKZero X :=
   eulerCharComplex X (hrep K.obj K.property).choose
 
 include hroof hcyc in
@@ -245,7 +245,7 @@ include hrep hroof hcyc in
 /-- **The inverse of the comparison homomorphism.**  The Euler characteristic of a perfect
 object is additive on distinguished triangles, so it descends to a homomorphism
 `K₀(D_perf(𝒪_X)) ⟶ K₀(Vect(X))`. -/
-def inverseAddHom : K0 (PerfectDerivedCategory X) →+ VectorBundleKZero X :=
+def inverseAddHom : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) →+ AlgebraicGeometry.VectorBundleKZero X :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift (eulerCharPerfect X hrep)) (by
     refine (AddSubgroup.closure_le
       (K := (FreeAddCommGroup.lift (eulerCharPerfect X hrep)).ker)).2 ?_
@@ -258,7 +258,7 @@ def inverseAddHom : K0 (PerfectDerivedCategory X) →+ VectorBundleKZero X :=
 include hrep hroof hcyc in
 /-- The inverse homomorphism sends the class of a perfect object to its Euler characteristic. -/
 theorem inverseAddHom_cls (K : PerfectDerivedCategory X) :
-    inverseAddHom X hrep hroof hcyc (K0.cls K) = eulerCharPerfect X hrep K :=
+    inverseAddHom X hrep hroof hcyc (CategoryTheory.Pretriangulated.K0.cls K) = eulerCharPerfect X hrep K :=
   FreeAddCommGroup.lift_apply_of _ _
 
 include hrep hroof hcyc in
@@ -267,36 +267,36 @@ homomorphism: the module in degree zero is its own bounded finite locally free r
 and its Euler characteristic is the class of the module. -/
 theorem inverseAddHom_comparisonAddHom_classOf (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    inverseAddHom X hrep hroof hcyc (comparisonAddHom X (VectorBundleKZero.classOf X M)) =
-      VectorBundleKZero.classOf X M := by
-  have hP := isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM
+    inverseAddHom X hrep hroof hcyc (AlgebraicGeometry.comparisonAddHom X (AlgebraicGeometry.VectorBundleKZero.classOf X M)) =
+      AlgebraicGeometry.VectorBundleKZero.classOf X M := by
+  have hP := AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM
   let K : PerfectDerivedCategory X := ⟨(DerivedCategory.singleFunctor X.Modules 0).obj M, hP⟩
-  calc inverseAddHom X hrep hroof hcyc (comparisonAddHom X (VectorBundleKZero.classOf X M))
-      = inverseAddHom X hrep hroof hcyc (K0.cls K) :=
-        congrArg _ (comparisonAddHom_classOf X M hM hP)
+  calc inverseAddHom X hrep hroof hcyc (AlgebraicGeometry.comparisonAddHom X (AlgebraicGeometry.VectorBundleKZero.classOf X M))
+      = inverseAddHom X hrep hroof hcyc (CategoryTheory.Pretriangulated.K0.cls K) :=
+        congrArg _ (AlgebraicGeometry.comparisonAddHom_classOf X M hM hP)
     _ = eulerCharPerfect X hrep K := inverseAddHom_cls X hrep hroof hcyc K
     _ = eulerCharComplex X ((CochainComplex.singleFunctor X.Modules 0).obj M) :=
         eulerCharPerfect_eq X hrep hroof hcyc K _
           (boundedFiniteLocallyFreeComplex_single X M hM)
           ((DerivedCategory.singleFunctorIsoCompQ X.Modules 0).app M).symm
-    _ = VectorBundleKZero.classOf X M := eulerCharComplex_single X M
+    _ = AlgebraicGeometry.VectorBundleKZero.classOf X M := eulerCharComplex_single X M
 
 include hrep hroof hcyc in
 /-- **The inverse homomorphism is a left inverse of the comparison homomorphism.** -/
 theorem inverseAddHom_comp_comparisonAddHom :
-    (inverseAddHom X hrep hroof hcyc).comp (comparisonAddHom X) = AddMonoidHom.id _ :=
-  VectorBundleKZero.addHom_ext fun M hM =>
+    (inverseAddHom X hrep hroof hcyc).comp (AlgebraicGeometry.comparisonAddHom X) = AddMonoidHom.id _ :=
+  AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM =>
     inverseAddHom_comparisonAddHom_classOf X hrep hroof hcyc M hM
 
 include hrep hroof hcyc in
 /-- The inverse homomorphism is a left inverse of the comparison homomorphism, pointwise. -/
-theorem inverseAddHom_comparisonAddHom (c : VectorBundleKZero X) :
-    inverseAddHom X hrep hroof hcyc (comparisonAddHom X c) = c :=
+theorem inverseAddHom_comparisonAddHom (c : AlgebraicGeometry.VectorBundleKZero X) :
+    inverseAddHom X hrep hroof hcyc (AlgebraicGeometry.comparisonAddHom X c) = c :=
   DFunLike.congr_fun (inverseAddHom_comp_comparisonAddHom X hrep hroof hcyc) c
 
 include hrep hroof hcyc in
 /-- **Injectivity of the comparison homomorphism `K₀(Vect(X)) ⟶ K₀(X)`.** -/
-theorem injective_comparisonAddHom : Function.Injective (comparisonAddHom X) :=
+theorem injective_comparisonAddHom : Function.Injective (AlgebraicGeometry.comparisonAddHom X) :=
   Function.LeftInverse.injective
     (g := inverseAddHom X hrep hroof hcyc) (inverseAddHom_comparisonAddHom X hrep hroof hcyc)
 
@@ -305,7 +305,7 @@ include hrep hroof hcyc in
 because the Euler characteristic of a bounded complex of finite locally free modules gives an
 inverse on the other side, and surjective by
 `Stacks.Perfect.BoundedLocallyFreeComplexes.surjective_comparisonAddHom`. -/
-theorem bijective_comparisonAddHom : Function.Bijective (comparisonAddHom X) :=
+theorem bijective_comparisonAddHom : Function.Bijective (AlgebraicGeometry.comparisonAddHom X) :=
   ⟨injective_comparisonAddHom X hrep hroof hcyc, surjective_comparisonAddHom X hrep⟩
 
 end Inverse

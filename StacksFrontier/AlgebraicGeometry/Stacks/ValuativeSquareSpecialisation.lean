@@ -32,11 +32,13 @@ section whose closed point maps to a point lying over the closed point of `Spec 
 * [Stacks Project, Tag 0513](https://stacks.math.columbia.edu/tag/0513)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -60,7 +62,7 @@ theorem PrimeSpectrum.dense_range_comap_algebraMap (R K : Type u) [CommRing R] [
 
 namespace Stack.ValuativeSquare
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴}
 
 /-- If `f` is universally closed then the closure of the image of the generic section of a
@@ -82,7 +84,7 @@ theorem exists_point_over_closedPoint (q : ValuativeSquare B S hS f)
   let instR := pointTopology B S hS
     (schemeFibredCategory B S hS (siteObject B S hS q.ring_mem q.base))
   let instK := pointTopology B S hS (schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-    (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)))
   set σ := pointsMap B S hS (genericStack.{u, w} B S hS q).val.val
       (genericStack.{u, w} B S hS q).val.property
       (baseChangeSquare.{u, w} B S hS q).pt.val.property
@@ -115,18 +117,18 @@ theorem exists_point_over_closedPoint (q : ValuativeSquare B S hS f)
         (leftMor.{u, w} B S hS q).hom.hom z)
       = PrimeSpectrum.comap (algebraMap q.R q.K)
           (pointsHomeomorphScheme B S hS (siteObject B S hS q.field_mem
-            (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) z) := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) z) := by
     intro z
     rw [hh, leftMor_eq.{u, w} B S hS q]
     refine Eq.trans (pointsHomeomorphScheme_naturality B S hS q.genericMap _) ?_
     rw [show (BigFppfOver.toScheme B S hS).map q.genericMap
-        = Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) from q.genericMap_left]
-    exact Spec.map_apply _ _
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) from q.genericMap_left]
+    exact AlgebraicGeometry.Spec.map_apply _ _
   have hdense : Dense (h '' (φ '' C)) := by
     refine Dense.mono ?_ (PrimeSpectrum.dense_range_comap_algebraMap.{u} q.R q.K)
     rintro _ ⟨p, rfl⟩
     obtain ⟨z, rfl⟩ := (pointsHomeomorphScheme B S hS (siteObject B S hS q.field_mem
-      (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))).surjective p
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base))).surjective p
     exact ⟨_, hsub ⟨z, rfl⟩, hnat z⟩
   have hall : h '' (φ '' C) = Set.univ := by
     have hclosedImage : IsClosed (h '' (φ '' C)) := h.isClosedMap _ himg
@@ -145,7 +147,7 @@ theorem exists_valuativeSquare_genericSection (q : ValuativeSquare B S hS f)
     (hclosed : AlgebraicStacks.UniversallyClosed B S hS f) :
     ∃ (q₂ : ValuativeSquare B S hS (genericSection.{u, w} B S hS q))
       (hz : B.Contains
-        (Spec (.of ((Spec (.of q₂.R)).residueField (IsLocalRing.closedPoint q₂.R))))),
+        (AlgebraicGeometry.Spec (.of ((AlgebraicGeometry.Spec (.of q₂.R)).residueField (IsLocalRing.closedPoint q₂.R))))),
       pointsHomeomorphScheme B S hS (siteObject B S hS q.ring_mem q.base)
           (pointsMap B S hS (baseChangeSquare.{u, w} B S hS q).pt.val.val
             (baseChangeSquare.{u, w} B S hS q).pt.val.property
@@ -171,3 +173,4 @@ end Stack.ValuativeSquare
 end AlgebraicGeometry
 
 end
+end Stacks

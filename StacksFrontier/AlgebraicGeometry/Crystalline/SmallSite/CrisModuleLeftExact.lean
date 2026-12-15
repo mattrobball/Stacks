@@ -31,6 +31,7 @@ exact, hence so is `f_{cris, *}`, and its zeroth right derived functor is `f_{cr
 * [Stacks Project, Tag 0FN3](https://stacks.math.columbia.edu/tag/0FN3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -43,7 +44,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 noncomputable section
 
@@ -107,3 +108,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

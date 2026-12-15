@@ -36,15 +36,17 @@ fibre product taken in the category `AlgebraicGeometry.AlgebraicSpaces` of algeb
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Representability of a presheaf transports along an isomorphism. -/
 theorem isRepresentable_of_iso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -61,14 +63,14 @@ representable. -/
 private theorem isRepresentable_pullback_of_isPullback {W : BigFppfOver B S hS}
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ X} {g : G ⟶ X}
     {fst : yoneda.obj W ⟶ F} {snd : yoneda.obj W ⟶ G} (h : IsPullback fst snd f g) :
-    (pullback f g).IsRepresentable :=
+    (Limits.pullback f g).IsRepresentable :=
   Functor.IsRepresentable.mk' ((IsPullback.of_hasPullback f g).isoIsPullback _ _ h).symm
 
 /-- The presheaf fibre product of two representables over an algebraic space over `S` is
 representable. -/
 theorem isRepresentable_pullback_yoneda (hX : IsAlgebraicSpace B S hS X)
     {U V : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ X) :
-    (pullback a b).IsRepresentable :=
+    (Limits.pullback a b).IsRepresentable :=
   isRepresentable_pullback_of_isPullback B S hS
     ((hX.diagonal_representable.of_diag a).isPullback' b)
 
@@ -76,7 +78,7 @@ theorem isRepresentable_pullback_yoneda (hX : IsAlgebraicSpace B S hS X)
 is representable. -/
 theorem isRepresentable_pullback (hX : IsAlgebraicSpace B S hS X)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : F.IsRepresentable) (hG : G.IsRepresentable)
-    (f : F ⟶ X) (g : G ⟶ X) : (pullback f g).IsRepresentable := by
+    (f : F ⟶ X) (g : G ⟶ X) : (Limits.pullback f g).IsRepresentable := by
   obtain ⟨U, ⟨rU⟩⟩ := hF.has_representation
   obtain ⟨V, ⟨rV⟩⟩ := hG.has_representation
   have ha : yoneda.relativelyRepresentable (rU.toIso.hom ≫ f) :=
@@ -93,7 +95,7 @@ end Presheaf
 factors is representable. -/
 theorem isRepresentable_pullback_algebraicSpaces {F G H : AlgebraicSpaces B S hS}
     (hF : F.obj.IsRepresentable) (hG : G.obj.IsRepresentable) (f : F ⟶ H) (g : G ⟶ H) :
-    (pullback f g).obj.IsRepresentable :=
+    (Limits.pullback f g).obj.IsRepresentable :=
   isRepresentable_of_iso B S hS
     (isRepresentable_pullback B S hS H.property hF hG f.hom g.hom)
     (pullbackFiberProductIso B S hS f g).symm
@@ -105,8 +107,8 @@ variable (X : AlgebraicSpaces B S hS)
 /-- The algebraic space underlying a fibre product in the spaces-étale site of `X` is the
 fibre product of the underlying algebraic spaces. -/
 noncomputable def underlyingPullbackIso {U V W : SpacesEtale B S hS X} (f : U ⟶ W) (g : V ⟶ W) :
-    underlying B S hS X (pullback f g) ≅
-      pullback ((toSpaces B S hS X).map f) ((toSpaces B S hS X).map g) :=
+    underlying B S hS X (Limits.pullback f g) ≅
+      Limits.pullback ((toSpaces B S hS X).map f) ((toSpaces B S hS X).map g) :=
   PreservesPullback.iso (toSpaces B S hS X) f g
 
 /-- A fibre product of site-representable objects of the spaces-étale site of `X` is
@@ -116,7 +118,7 @@ in the spaces-étale site of `X`. -/
 theorem isRepresentable_underlying_pullback {U V W : SpacesEtale B S hS X}
     (hU : (underlying B S hS X U).obj.IsRepresentable)
     (hV : (underlying B S hS X V).obj.IsRepresentable) (f : U ⟶ W) (g : V ⟶ W) :
-    (underlying B S hS X (pullback f g)).obj.IsRepresentable :=
+    (underlying B S hS X (Limits.pullback f g)).obj.IsRepresentable :=
   isRepresentable_of_iso B S hS
     (isRepresentable_pullback_algebraicSpaces B S hS hU hV
       ((toSpaces B S hS X).map f) ((toSpaces B S hS X).map g))
@@ -128,3 +130,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

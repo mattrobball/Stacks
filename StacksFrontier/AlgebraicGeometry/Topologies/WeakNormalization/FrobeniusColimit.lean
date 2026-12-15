@@ -41,13 +41,15 @@ absolute weak normalization of `A`.
 * [Stacks Project, Tag 0BRA](https://stacks.math.columbia.edu/tag/0BRA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ### The Frobenius sequence -/
 
@@ -221,7 +223,7 @@ private theorem frobeniusColimit_pow_bijective :
 
 /-! ### Identification with the absolute weak normalization -/
 
-open PrimeSpectrum in
+open _root_.PrimeSpectrum _root_.AlgebraicGeometry.PrimeSpectrum in
 /-- For `p` prime and `A` an algebra over `ZMod p`, the colimit of the Frobenius sequence of `A`
 is the absolute weak normalization of `A`, by a unique isomorphism compatible with the canonical
 maps out of `A`. -/
@@ -263,7 +265,7 @@ theorem existsUnique_frobeniusColimit_iso_absoluteWeakNormalization
     rw [show (p : C) = algebraMap A C (p : A) by simp, hpA, map_zero]
   have hgen : _root_.Algebra.adjoin A {x : C | ∃ n > 0, x ^ p ^ n ∈ (algebraMap A C).range ∧
       p ^ n • x ∈ (algebraMap A C).range} = ⊤ := by
-    refine eq_top_iff.mpr fun x _ => ?_
+    refine _root_.Algebra.eq_top_iff.mpr fun x _ => ?_
     obtain ⟨m, a, rfl⟩ := frobeniusColimit_exists_rep p A x
     have hxpow : (colimit.ι D m).hom a ^ p ^ m = algebraMap A C a :=
       frobeniusColimit_ι_pow_eq p A m a
@@ -277,7 +279,7 @@ theorem existsUnique_frobeniusColimit_iso_absoluteWeakNormalization
     exact ⟨m + 1, Nat.succ_pos m, ⟨a ^ p, hxpow'.symm⟩,
       ⟨0, by simpa [nsmul_eq_mul] using hsmul.symm⟩⟩
   have hspec :=
-    isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u, u, u, u}
+    PrimeSpectrum.isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u, u, u, u}
       (R := A) (S := C) p hp hker hgen
   have hawn : IsAbsolutelyWeaklyNormalRing C :=
     (isAbsolutelyWeaklyNormalRing_iff_perfectRing p hp C).2
@@ -300,7 +302,7 @@ theorem existsUnique_frobeniusColimit_iso_absoluteWeakNormalization
   have _ : _root_.Algebra.IsPushout A C U T := TensorProduct.isPushout'
   obtain ⟨hkerT, hgenT⟩ := hspec.2.2 U T
   have hspecT :=
-    isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u, u, u, u}
+    PrimeSpectrum.isHomeomorph_comap_and_isPurelyInseparable_and_baseChange_of_adjoin_pow_eq_top.{u, u, u, u}
       (R := U) (S := T) p hp hkerT hgenT
   let fU : Spec (CommRingCat.of U) ⟶ Spec (CommRingCat.of A) :=
     Spec.map (CommRingCat.ofHom (algebraMap A U))
@@ -385,8 +387,8 @@ theorem existsUnique_frobeniusColimit_iso_absoluteWeakNormalization
     rw [pullback.diagonal_fst]
     rfl
   have hsurj : Surjective f := ⟨hfhomeo.surjective⟩
-  have huniv : UniversalHomeomorphism f :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
+  have huniv : AlgebraicGeometry.UniversalHomeomorphism f :=
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
       ⟨hfIntegral, hUI, hsurj⟩
   let CObj : AbsoluteWeakNormalizationCategory A := ⟨CommAlgCat.of A C, huniv⟩
   let term := absoluteWeakNormalizationCandidate_isTerminal A
@@ -417,3 +419,4 @@ theorem existsUnique_frobeniusColimit_iso_absoluteWeakNormalization
 end Algebra
 
 end
+end Stacks

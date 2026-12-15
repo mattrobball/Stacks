@@ -30,17 +30,19 @@ because those maps are maps out of `(f ≫ i)^*𝓘`, which is quasi-coherent.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -51,21 +53,21 @@ local instance (priority := high) preservesFiniteProducts_inverseImage_thickened
     PreservesFiniteProducts g.inverseImage :=
   ⟨fun n ↦ g.preservesFiniteLimits.preservesFiniteLimits (Discrete (Fin n))⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X D D' : AlgebraicSpaces B S hS} (f : X ⟶ D) (i : D ⟶ D')
 
 /-- **The kernel ideal of a morphism is the kernel of its structure map**, as a pullback square of
 sheaves of sets: the ideal is the fibre of `i♯ : 𝒪_{D'} ⟶ i_*𝒪_D` over the zero section. -/
 theorem isPullback_kernelIdealSheaf :
-    IsPullback ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D')).map
+    IsPullback ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D')).map
         (kernelIdealSheaf B S hS i).ι) (terminal.from _)
       ((sheafCompose (SmallEtale.topology B S hS D'.obj) (forget RingCat.{u})).map
         (structureSharp B S hS i))
-      (Sheaf.ringZeroHom _) := by
+      (CategoryTheory.Sheaf.ringZeroHom _) := by
   refine Stacks.Sheaves.ToposPullback.isPullback_terminal_of_sections _ _ _ ?_
     (fun U b b' h => Subtype.ext h) fun U a ha => ⟨⟨a, ha⟩, rfl⟩
-  refine Sheaf.hom_ext_sections fun U b => ?_
-  rw [(Sheaf.sectionsFunctor _ U).map_comp_apply]
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U b => ?_
+  rw [(CategoryTheory.Sheaf.sectionsFunctor _ U).map_comp_apply]
   exact b.property
 
 /-- The counit of the inverse image and direct image of sheaves of commutative rings along a
@@ -125,7 +127,7 @@ theorem thickenedBaseIso_hom_comp_map {𝒜 : Sheaf (SmallEtale.topology B S hS 
 
 /-- `𝓘` is quasi-coherent for a closed immersion: [Stacks Project, Tag 03MB], part (1). -/
 theorem isQuasicoherentOnSite_kernelIdealModule (hi : IsClosedImmersion B S hS i.hom) :
-    (kernelIdealModule B S hS i).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (kernelIdealModule B S hS i)) := by
   have h := ((closedImmersion_quasicoherentIdeal_correspondence B S hS D').1 i hi).2.2.2
   rwa [ker_pushforwardStructureProjection] at h
 
@@ -156,9 +158,9 @@ sheaves of sets. -/
 theorem compInverseImageKernelIdealι_app (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (m : (compInverseImageKernelIdeal B S hS f i).val.obj U) :
     (compInverseImageKernelIdealι B S hS f i).val.app U m =
-      (Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         ((smallEtaleRingedToposModulesHom B S hS (f ≫ i)).toToposHom.inverseImage.map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D')).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D')).map
             (kernelIdealSheaf B S hS i).ι)) m :=
   rfl
 
@@ -172,17 +174,17 @@ theorem inverseImageStructureSharp_app (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (a : ((smallEtaleInverseImageRing B S hS (f ≫ i)).obj
       (smallEtaleRingedTopos B S hS D').O).obj.obj U) :
     (inverseImageStructureSharp B S hS f i).hom.app U a =
-      (Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) U).map
         ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
           (Stacks.Sheaves.ToposPullback.pullbackRingSheafMap (SmallEtale.topology B S hS X.obj)
             (smallEtaleRingedToposModulesHom B S hS (f ≫ i)).toToposHom.inverseImage
             (structureSharp B S hS i))) a := by
-  have e1 := congrArg (fun m => (Sheaf.sectionsFunctor _ U).map m a)
+  have e1 := congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor _ U).map m a)
     (Stacks.Sheaves.ToposPullback.underlyingRingSheaf_map_pullbackCommRingSheafMap
       (SmallEtale.topology B S hS X.obj)
       (smallEtaleRingedToposModulesHom B S hS (f ≫ i)).toToposHom.inverseImage
       (smallEtaleRingedToposHom B S hS i).fSharp)
-  have e2 := congrArg (fun m => (Sheaf.sectionsFunctor _ U).map m a)
+  have e2 := congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor _ U).map m a)
     (Stacks.Sheaves.ToposPullback.ringSheafMap_pullbackRingSheafMap
       (SmallEtale.topology B S hS X.obj)
       (smallEtaleRingedToposModulesHom B S hS (f ≫ i)).toToposHom.inverseImage
@@ -192,8 +194,8 @@ theorem inverseImageStructureSharp_app (U : (SmallEtale B S hS X.obj)ᵒᵖ)
       (sheafCompose (SmallEtale.topology B S hS D'.obj) (forget RingCat.{u})).map
         (structureSharp B S hS i) := by
     rw [← forgetCommRingSheaf_map_fSharp]
-    exact Sheaf.hom_ext_sections fun _ _ => rfl
-  have e3 := congrArg (fun m => (Sheaf.sectionsFunctor _ U).map
+    exact CategoryTheory.Sheaf.hom_ext_sections fun _ _ => rfl
+  have e3 := congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor _ U).map
     ((smallEtaleRingedToposModulesHom B S hS (f ≫ i)).toToposHom.inverseImage.map m) a) hX
   exact e1.trans (e3.trans e2.symm)
 
@@ -271,7 +273,7 @@ open Deformation.ToposThickening in
 over `f : X ⟶ D` whose thickened base is `i⁻¹𝒪_{D'}` along a closed immersion `i`, when `X` is
 qcqs and `DQ_X(ℱ) ⟶ DQ_X(𝒢)` is an isomorphism. The base ideal is covered by `(f ≫ i)⁻¹𝓘`, and
 maps out of it are maps out of the quasi-coherent `(f ≫ i)^*𝓘`. -/
-theorem baseIdeal_comp_injective_of_isIso_coherator_map (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem baseIdeal_comp_injective_of_isIso_coherator_map (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hi : IsClosedImmersion B S hS i.hom)
     (P : RingedToposExtensionProblem (smallEtaleRingedTopos B S hS X)
@@ -343,3 +345,4 @@ theorem baseIdeal_comp_injective_of_isIso_coherator_map (hZ : B.Contains (⊤_ S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

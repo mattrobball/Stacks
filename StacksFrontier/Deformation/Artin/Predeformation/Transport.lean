@@ -29,18 +29,19 @@ object vertically isomorphic to the image of `x₀`.
   induces an equivalence of predeformation categories.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u u₁ v₁ u₂ v₂
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
 variable {X : Type u₁} [Category.{v₁} X] {Y : Type u₂} [Category.{v₂} Y]
-variable (pX : X ⥤ BigFppfOver B S hS) (pY : Y ⥤ BigFppfOver B S hS) (Φ : X ⥤ Y)
+variable (pX : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (pY : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) (Φ : X ⥤ Y)
   (hΦ : Φ ⋙ pY = pX) (x₀ : X)
   (hx₀ : (pX ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) (y₀ : Y)
@@ -131,7 +132,7 @@ suppose
   over `A`.
 Then `(x₀ ⟶ x) ↦ (y₀ ⟶ Φ(x))` is an equivalence `𝓕_{𝒳,k,x₀} ≃ 𝓕_{𝒴,k,y₀}` over `𝒞_Λ`. -/
 noncomputable def transportPredeformationEquivalence
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
     (hφ : (pY ⋙ Over.post B.inclusion).map φ =
       eqToHom (hy₀.trans ((transport_obj_eq B hS pX pY Φ hΦ x₀).trans hx₀).symm))
     [IsIso φ] [Φ.Faithful]
@@ -209,7 +210,7 @@ noncomputable def transportPredeformationEquivalence
 groupoids and `x₀` lies over `Spec k`, then `(x₀ ⟶ x) ↦ (e(x₀) ⟶ e(x))` is an equivalence
 `𝓕_{𝒳,k,x₀} ≃ 𝓕_{𝒴,k,e(x₀)}` over `𝒞_Λ`. -/
 noncomputable def predeformationEquivalenceOfEquivalenceOver
-    (hpX : pX.IsFiberedInGroupoids) (hpY : pY.IsFiberedInGroupoids)
+    (hpX : (CategoryTheory.Functor.IsFiberedInGroupoids pX)) (hpY : (CategoryTheory.Functor.IsFiberedInGroupoids pY))
     (e : StacksRepresentableCFG.EquivalenceOver pX pY) :
     letI := (predeformationCategory iΛ (pX ⋙ Over.post B.inclusion) x₀ hx₀).category
     letI := (predeformationCategory iΛ (pY ⋙ Over.post B.inclusion) (e.hom.functor.obj x₀)
@@ -254,3 +255,4 @@ noncomputable def predeformationEquivalenceOfEquivalenceOver
 end Deformation.Artin
 
 end
+end Stacks

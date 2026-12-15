@@ -10,26 +10,28 @@ fibre for the base-changed tautological datum and by its section, and their comp
 (Tag 01O3).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
 variable {T : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj)
 variable {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) {T' : BigFppfOver B S hS}
 variable (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T) (hvh : v ≫ g.hom = yoneda.map h ≫ u)
-variable (hE : E.IsQuasicoherentOnSite)
+variable (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 variable (hb' : SymmetricAlgebraBounded X' ((modulePullback B S hS g).obj E))
 
 /-- The Zariski readings along `u`, `v` and their restrictions along `k : Z ⟶ T'` are
 quasi-coherent. -/
 private theorem isQuasicoherent_pointZariskiModule_fibre_comp {Z : BigFppfOver B S hS}
-    (k : Z ⟶ T') (hE : E.IsQuasicoherentOnSite) {P : Prop}
+    (k : Z ⟶ T') (hE : (SheafOfModules.IsQuasicoherentOnSite E)) {P : Prop}
     (H : (pointZariskiModule X E T u).IsQuasicoherent →
       (pointZariskiModule X' ((modulePullback B S hS g).obj E) T' v).IsQuasicoherent →
       (pointZariskiModule X E Z (yoneda.map (k ≫ h) ≫ u)).IsQuasicoherent →
@@ -455,3 +457,4 @@ theorem overQuotient_pointFibreProjectiveBundleIso_eq_pointBundleSection :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

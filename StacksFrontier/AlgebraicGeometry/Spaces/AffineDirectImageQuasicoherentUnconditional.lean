@@ -31,9 +31,11 @@ assertion holds with nothing carried.
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 07U8, the quasi-coherence of the direct image.**  Let `f : X ⟶ Y` be an affine
 morphism of algebraic spaces over `S` and let `F` be a quasi-coherent `𝒪_X`-module.  Then the
@@ -46,3 +48,4 @@ alias isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

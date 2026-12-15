@@ -74,16 +74,18 @@ proof of `AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyOfFiniteType_of_comp_
 * [Stacks Project, Tag 06U8](https://stacks.math.columbia.edu/tag/06U8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 open CategoryTheory.CatFiberedInGroupoids
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Fppf descent on the source across one morphism.** Let `P` be a property of morphisms of
 algebraic spaces over `S` which is local on the source for the fppf topology. If `p : X ⟶ Y` is
@@ -125,8 +127,9 @@ theorem isLocallyOfFiniteType_of_comp_of_fppf
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent of the universal smooth-diagram condition across the first factor of a
 composite.** Let `P` be a property of morphisms of presheaves on the big fppf site of `S`
@@ -146,15 +149,15 @@ theorem hasPropertyOnEverySmoothDiagram_of_comp_of_fppf
       ∀ (p : X ⟶ Y) (q : Y ⟶ Z),
         Space.IsSurjective B S hS p → Space.IsFlat B S hS p →
         Space.IsLocallyOfFinitePresentation B S hS p → P (p ≫ q) → P q)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
     (hfcov : ∀ (V' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hV' : IsAlgebraicSpace B S hS V')
       (k : fibredCategory B S hS V' ⟶ 𝒴)
-      (N : Bicategory.TwoCommSq k f) (_hN : Bicategory.IsTwoFibreProduct N)
+      (N : CategoryTheory.Bicategory.TwoCommSq k f) (_hN : CategoryTheory.Bicategory.IsTwoFibreProduct N)
       (U' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hU' : IsAlgebraicSpace B S hS U')
       (eU' : StacksRepresentableCFG.EquivalenceOver N.pt.val.p
-        (presheafOfCategories (U' ⋙ typeToCat)).p),
+        (CategoryTheory.presheafOfCategories (U' ⋙ typeToCat)).p),
       Space.IsSurjective B S hS (representingMap B S hS N.pt (fibredCategory B S hS V') U' V'
           eU' (StacksRepresentableCFG.EquivalenceOver.refl _) N.fst) ∧
       Space.IsFlat B S hS (representingMap B S hS N.pt (fibredCategory B S hS V') U' V'
@@ -166,43 +169,43 @@ theorem hasPropertyOnEverySmoothDiagram_of_comp_of_fppf
     HasPropertyOnEverySmoothDiagram B S hS P g := by
   intro V W hV hW b c h η hb hc hcomp
   -- `S₀` is the 2-fibre product `W ×_𝒵 𝒴`
-  have hS₀ : Bicategory.IsTwoFibreProduct
+  have hS₀ : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquare.{u, u, u + 1, u + 1} c g) :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} c g
   set S₀ := twoFibreProductSquare.{u, u, u + 1, u + 1} c g with hS₀def
   -- `T₀` is the 2-fibre product `(W ×_𝒵 𝒴) ×_𝒴 𝒳`
-  have hT₀ : Bicategory.IsTwoFibreProduct
+  have hT₀ : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquare.{u, u, u + 1, u + 1} S₀.snd f) :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} S₀.snd f
   set T₀ := twoFibreProductSquare.{u, u, u + 1, u + 1} S₀.snd f with hT₀def
   -- the pasted rectangle is a 2-fibre product of the cospan `(c, f ≫ g)`
-  have hOut : Bicategory.IsTwoFibreProduct (S₀.paste T₀) :=
-    Bicategory.isTwoFibreProduct_paste hS₀ hT₀
+  have hOut : CategoryTheory.Bicategory.IsTwoFibreProduct (S₀.paste T₀) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_paste hS₀ hT₀
   -- the comparison the diagram's own hypothesis makes smooth
-  have k₀ : Bicategory.TwoCommSq.PreHom (diagramCone B S hS g b c h η) S₀ :=
+  have k₀ : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS g b c h η) S₀ :=
     Quotient.out (hS₀.from (diagramCone B S hS g b c h η))
   have hk₀ : IsRelativelySmooth.{u, u, u + 1} B S hS k₀.hom := hcomp S₀ hS₀ k₀
   -- `M` is the 2-fibre product `V ×_{W ×_𝒵 𝒴} ((W ×_𝒵 𝒴) ×_𝒴 𝒳)`
-  have hM : Bicategory.IsTwoFibreProduct
+  have hM : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquare.{u, u, u + 1, u + 1} k₀.hom T₀.fst) :=
     isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} k₀.hom T₀.fst
   set M := twoFibreProductSquare.{u, u, u + 1, u + 1} k₀.hom T₀.fst with hMdef
   -- and is at the same time a base change of `f` along `k₀.hom ≫ S₀.snd`
-  have hN : Bicategory.IsTwoFibreProduct (T₀.pasteFst M) :=
-    Bicategory.isTwoFibreProduct_pasteFst T₀ hT₀ M hM
+  have hN : CategoryTheory.Bicategory.IsTwoFibreProduct (T₀.pasteFst M) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst T₀ hT₀ M hM
   have hT₀rep : IsRepresentableByAlgebraicSpaces B S hS T₀.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS 𝒳 𝒴 S₀.pt f S₀.snd T₀ hT₀ hf
   obtain ⟨Uu, hUu, ⟨eUu⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProduct B S hS
     S₀.pt (fibredCategory B S hS V) T₀.pt k₀.hom.hom T₀.fst.hom hT₀rep
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS V hV)
   have eU : StacksRepresentableCFG.EquivalenceOver M.pt.val.p
-      (presheafOfCategories (Uu ⋙ typeToCat)).p := eUu
+      (CategoryTheory.presheafOfCategories (Uu ⋙ typeToCat)).p := eUu
   obtain ⟨hrsurj, hrflat, hrlfp⟩ :=
     hfcov V hV (k₀.hom ≫ S₀.snd) (T₀.pasteFst M) hN Uu hUu eU
   -- the comparison of the new diagram with the pasted 2-fibre product is smooth
   have hMsnd : IsRelativelySmooth.{u, u, u + 1} B S hS M.snd :=
     isRelativelySmooth_baseChange.{u, u, u + 1} B S hS (fibredCategory B S hS V) S₀.pt T₀.pt
-      k₀.hom T₀.fst M.swap (Bicategory.isTwoFibreProduct_swap hM) hk₀
+      k₀.hom T₀.fst M.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hM) hk₀
   have hcc₀ : IsRelativelySmooth.{u, u, u + 1} B S hS
       (equivalenceOverInvMap B S hS (𝒳 := M.pt) Uu eU) :=
     isRelativelySmooth_equivalenceOverInvMap B S hS (𝒳 := M.pt) Uu hUu eU
@@ -307,3 +310,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

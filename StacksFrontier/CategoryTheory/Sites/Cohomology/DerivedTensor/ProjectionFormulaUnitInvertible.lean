@@ -63,7 +63,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Site
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -108,7 +108,7 @@ private theorem isEquivalence_curry_uncurry_flip_obj_of_iso_shift_unit {K : Deri
 
 end Site
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -123,11 +123,11 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
-  (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **The projection formula at a shift of the structure sheaf.** For a morphism of ringed topoi
 presented by a morphism of sites, every `E ∈ D(𝒪_C)` and every `K ∈ D(𝒪_D)` isomorphic to
@@ -143,7 +143,7 @@ theorem isIso_projectionFormulaMap_of_iso_shift_unit
       (shiftFunctor _ n).mapIso (Stacks.Sheaves.DerivedPullback.derivedPullbackUnitIso f hmos)
   have := isEquivalence_curry_uncurry_flip_obj_of_iso_shift_unit Y n e
   have := isEquivalence_curry_uncurry_flip_obj_of_iso_shift_unit X n e'
-  exact isIso_adjunctionTensorMap_of_isEquivalence
+  exact CategoryTheory.isIso_adjunctionTensorMap_of_isEquivalence
     (DerivedPullbackOnRingedTopoi.derivedAdjunction f hmos)
     (Functor.uncurry.obj (derivedTensorProductFunctor Y.O))
     (Functor.uncurry.obj (derivedTensorProductFunctor X.O))

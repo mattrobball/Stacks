@@ -95,9 +95,10 @@ on the definition of the diagonal kernel.
 * [Stacks Project, Tag 08DA](https://stacks.math.columbia.edu/tag/08DA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open ExtensionByZeroModules RingedSpaceModuleAdjunction ZeroObject
 open Stacks.Cohomology.ClosedSupportPerfect (pullbackOpenRestrictionIso
   derivedRestrictionAlongOpen_isRightDerived)
@@ -135,7 +136,7 @@ private def stalkDerivedRestrictIso {X : Scheme.{u}} (U : X.Opens) (n : ℤ)
         (((DerivedCategory.homologyFunctor X.Modules n).obj E).val.presheaf) y.val :=
   (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).mapIso
       ((toAb (resRing U X.ringCatSheaf)).mapIso
-        (((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso n).app E ≪≫
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor U.ι) n)).app E ≪≫
           (restrictFunctorIsoJStar U).app _)) ≪≫
     TopCat.Presheaf.stalkRestrictIso U
       (((DerivedCategory.homologyFunctor X.Modules n).obj E).val.presheaf) y
@@ -261,11 +262,11 @@ theorem cohomologySupportedOn_derivedPushforward_of_range_subset {V W : Scheme.{
       _ _ _ _ Df Dg Ri Rv αf αg αi αv hDf hDg hRi hRv
   have hzeroRi : IsZero (Ri.obj E) := by
     refine isZero_derived_of_homology_isZero _ fun n => ?_
-    refine IsZero.of_iso ?_ ((Fi.mapDerivedCategoryHomologyIso n).app E)
+    refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Fi n)).app E)
     refine IsZero.of_iso ?_ ((pullbackOpenRestrictionIso V.toRingedSpace P).app _)
     rw [← schemeRestrictFunctor_eq_moduleRestriction V P]
     refine IsZero.of_iso ?_
-      (((Scheme.Modules.restrictFunctor P.ι).mapDerivedCategoryHomologyIso n).app E).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor P.ι) n)).app E).symm
     exact Stacks.DerivedQCoh.isZero_homology_of_isZero
       (isZero_derivedRestrict_of_isEmpty P hPempty E) n
   have hzeroDg : IsZero ((Stacks.Duality.derivedPushforward (h ∣_ O)).obj (Ri.obj E)) :=
@@ -277,10 +278,10 @@ theorem cohomologySupportedOn_derivedPushforward_of_range_subset {V W : Scheme.{
       IsZero ((Scheme.Modules.restrictFunctor O.ι).mapDerivedCategory.obj (Rh.obj E)) := by
     refine isZero_derived_of_homology_isZero _ fun n => ?_
     refine IsZero.of_iso ?_
-      (((Scheme.Modules.restrictFunctor O.ι).mapDerivedCategoryHomologyIso n).app _)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Scheme.Modules.restrictFunctor O.ι) n)).app _)
     rw [schemeRestrictFunctor_eq_moduleRestriction W O]
     refine IsZero.of_iso ?_ ((pullbackOpenRestrictionIso W.toRingedSpace O).app _).symm
-    refine IsZero.of_iso ?_ ((Fj.mapDerivedCategoryHomologyIso n).app _).symm
+    refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Fj n)).app _).symm
     exact Stacks.DerivedQCoh.isZero_homology_of_isZero hzeroRh n
   exact fun n x hx =>
     cohomologySupportedOn_compl_of_isZero_derivedRestrict O (Rh.obj E) hzeroRes n x fun hc => hc hx
@@ -300,3 +301,4 @@ theorem cohomologySupportedOn_diagonalKernel {S X : Scheme.{u}} (f : X ⟶ S) [I
 end AlgebraicGeometry
 
 end
+end Stacks

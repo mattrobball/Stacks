@@ -121,14 +121,14 @@ theorem coordRatioStalk_self : coordRatioStalk A n x i hx i = 1 := by
 additive equivalence with the local ring, at the spelling of the stalk that the stalk functor on
 sheaves of modules produces. -/
 def twistStalkEquivX (d : ℤ) :
-    ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj (projRingSheaf (polyGrading A n)) x
-        (twistingSheaf (polyGrading A n) d)) ≃+ koszulStalkRing A n x :=
+    ↥(AlgebraicGeometry.SheafOfModules.stalkObj (projRingSheaf (polyGrading A n)) x
+        (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d)) ≃+ koszulStalkRing A n x :=
   (twistingSheafStalkEquiv (polyGrading A n) (X_mem_one A n i) hx d).toAddEquiv
 
 /-- `twistStalkEquivX` agrees with the stalk trivialization `twistingSheafStalkEquiv`. -/
 theorem twistStalkEquivX_apply (d : ℤ)
-    (y : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
-      (projRingSheaf (polyGrading A n)) x (twistingSheaf (polyGrading A n) d))) :
+    (y : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
+      (projRingSheaf (polyGrading A n)) x (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))) :
     twistStalkEquivX A n x i hx d y =
       twistingSheafStalkEquiv (polyGrading A n) (X_mem_one A n i) hx d y :=
   rfl
@@ -136,16 +136,16 @@ theorem twistStalkEquivX_apply (d : ℤ)
 /-- **The coordinate of an element of the stalk of the `j`-th term of the Koszul complex at the
 index `s`**, read in the local ring at `x` through the trivialization of `𝒪_X(a+j)` by `Xᵢ`. -/
 def koszulStalkCoord (j : ℤ) (s : koszulIndex (n + 1) j)
-    (z : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    (z : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
       (projRingSheaf (polyGrading A n)) x (koszulTerm A n a j))) :
     koszulStalkRing A n x :=
   twistStalkEquivX A n x i hx (a + j)
-    ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+    ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
       (biproduct.π (koszulFamily A n a j) s)).hom z)
 
 /-- The coordinates are additive. -/
 theorem koszulStalkCoord_add (j : ℤ) (s : koszulIndex (n + 1) j)
-    (z z' : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    (z z' : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
       (projRingSheaf (polyGrading A n)) x (koszulTerm A n a j))) :
     koszulStalkCoord A n a x i hx j s (z + z') =
       koszulStalkCoord A n a x i hx j s z + koszulStalkCoord A n a x i hx j s z' :=
@@ -153,18 +153,18 @@ theorem koszulStalkCoord_add (j : ℤ) (s : koszulIndex (n + 1) j)
 
 /-- **An element of the stalk of the `j`-th term is determined by its coordinates.** -/
 theorem koszulStalkCoord_injective (j : ℤ)
-    {z z' : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    {z z' : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
       (projRingSheaf (polyGrading A n)) x (koszulTerm A n a j))}
     (h : ∀ s, koszulStalkCoord A n a x i hx j s z = koszulStalkCoord A n a x i hx j s z') :
     z = z' := by
-  have hcomp : ∀ s, (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+  have hcomp : ∀ s, (AlgebraicGeometry.SheafOfModules.stalkMap
         (projRingSheaf (polyGrading A n)) x (biproduct.π (koszulFamily A n a j) s)).hom z =
-      (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+      (AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
         (biproduct.π (koszulFamily A n a j) s)).hom z' := fun s =>
     (twistStalkEquivX A n x i hx (a + j)).injective (h s)
-  have hz := _root_.AlgebraicGeometry.SheafOfModules.stalkBiproductLift_stalkMap_π
+  have hz := AlgebraicGeometry.SheafOfModules.stalkBiproductLift_stalkMap_π
     (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j) z
-  have hz' := _root_.AlgebraicGeometry.SheafOfModules.stalkBiproductLift_stalkMap_π
+  have hz' := AlgebraicGeometry.SheafOfModules.stalkBiproductLift_stalkMap_π
     (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j) z'
   rw [← hz, ← hz']
   exact congrArg _ (funext hcomp)
@@ -174,21 +174,21 @@ stalk of the `j`-th term.** -/
 theorem exists_koszulStalkCoord_eq (j : ℤ) (c : koszulIndex (n + 1) j → koszulStalkRing A n x) :
     ∃ z, ∀ s, koszulStalkCoord A n a x i hx j s z = c s := by
   classical
-  refine ⟨_root_.AlgebraicGeometry.SheafOfModules.stalkBiproductLift
+  refine ⟨AlgebraicGeometry.SheafOfModules.stalkBiproductLift
     (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j)
     fun s => (twistStalkEquivX A n x i hx (a + j)).symm (c s), fun s => ?_⟩
   refine Eq.trans (congrArg (twistStalkEquivX A n x i hx (a + j)) ?_)
     ((twistStalkEquivX A n x i hx (a + j)).apply_symm_apply (c s))
-  refine Eq.trans (map_sum (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+  refine Eq.trans (map_sum (AlgebraicGeometry.SheafOfModules.stalkMap
       (projRingSheaf (polyGrading A n)) x (biproduct.π (koszulFamily A n a j) s)).hom
-    (fun t => (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+    (fun t => (AlgebraicGeometry.SheafOfModules.stalkMap
         (projRingSheaf (polyGrading A n)) x (biproduct.ι (koszulFamily A n a j) t)).hom
       ((twistStalkEquivX A n x i hx (a + j)).symm (c t)))
     Finset.univ) ?_
   refine Eq.trans (Finset.sum_eq_single_of_mem s (Finset.mem_univ s) fun t _ hts =>
-    _root_.AlgebraicGeometry.SheafOfModules.stalkMap_π_stalkMap_ι_ne
+    AlgebraicGeometry.SheafOfModules.stalkMap_π_stalkMap_ι_ne
       (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j) hts _) ?_
-  exact _root_.AlgebraicGeometry.SheafOfModules.stalkMap_π_stalkMap_ι_self
+  exact AlgebraicGeometry.SheafOfModules.stalkMap_π_stalkMap_ι_self
     (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j) s _
 
 /-! ### The stalk of the differential -/
@@ -207,10 +207,10 @@ the stalks of the twisting sheaves are trivialized by `Xᵢ`. This is the compat
 with the target degree named rather than computed. -/
 theorem twistStalkEquivX_stalkMap_twistMulX (d e : ℤ) (he : (1 : ℤ) + d = e)
     (k : Fin (n + 1))
-    (y : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
-      (projRingSheaf (polyGrading A n)) x (twistingSheaf (polyGrading A n) d))) :
+    (y : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
+      (projRingSheaf (polyGrading A n)) x (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d))) :
     twistStalkEquivX A n x i hx e
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+        ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
           (twistMulX A n k d e he)).hom y) =
       coordRatioStalk A n x i hx k * twistStalkEquivX A n x i hx d y := by
   obtain rfl : e = ((1 : ℕ) : ℤ) + d := by rw [Nat.cast_one]; exact he.symm
@@ -221,10 +221,10 @@ theorem twistStalkEquivX_stalkMap_twistMulX (d e : ℤ) (he : (1 : ℤ) + d = e)
 corresponding entry of the Koszul matrix of the sequence `(X₀/Xᵢ, …, Xₙ/Xᵢ)`.** -/
 theorem twistStalkEquivX_stalkMap_koszulCoeff (j : ℤ) (s : koszulIndex (n + 1) j)
     (t : koszulIndex (n + 1) (j + 1))
-    (y : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
-      (projRingSheaf (polyGrading A n)) x (twistingSheaf (polyGrading A n) (a + j)))) :
+    (y : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
+      (projRingSheaf (polyGrading A n)) x (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + j)))) :
     twistStalkEquivX A n x i hx (a + (j + 1))
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+        ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
           (koszulCoeff A n a j s t)).hom y) =
       koszulRatioCoeff (coordRatioStalk A n x i hx) s t *
         twistStalkEquivX A n x i hx (a + j) y := by
@@ -232,21 +232,21 @@ theorem twistStalkEquivX_stalkMap_koszulCoeff (j : ℤ) (s : koszulIndex (n + 1)
   have hdeg : (1 : ℤ) + (a + j) = a + (j + 1) := by ring
   by_cases hex : ∃ k : Fin (n + 1), k ∉ s.val ∧ t.val = insert k s.val
   · obtain ⟨k, hk, ht⟩ := hex
-    have hsm : _root_.AlgebraicGeometry.SheafOfModules.stalkMap
+    have hsm : AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x
           (koszulSign k s.val • twistMulX A n k (a + j) (a + (j + 1)) hdeg) =
-        koszulSign k s.val • _root_.AlgebraicGeometry.SheafOfModules.stalkMap
+        koszulSign k s.val • AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x
           (twistMulX A n k (a + j) (a + (j + 1)) hdeg) :=
       _root_.CategoryTheory.Functor.map_zsmul
-        (_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor
+        (AlgebraicGeometry.SheafOfModules.stalkFunctor
           (projRingSheaf (polyGrading A n)) x)
     have hcoeff : koszulRatioCoeff (coordRatioStalk A n x i hx) s t =
         ((koszulSign k s.val : ℤ) : koszulStalkRing A n x) * coordRatioStalk A n x i hx k :=
       koszulRatioCoeff_eq _ s t hk ht
     refine Eq.trans (congrArg (fun Φ =>
       twistStalkEquivX A n x i hx (a + (j + 1)) (ModuleCat.Hom.hom Φ y))
-      ((congrArg (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+      ((congrArg (AlgebraicGeometry.SheafOfModules.stalkMap
         (projRingSheaf (polyGrading A n)) x)
         (koszulCoeff_eq A n a j s t hk ht)).trans hsm)) ?_
     refine Eq.trans ((congrArg (twistStalkEquivX A n x i hx (a + (j + 1)))
@@ -257,16 +257,16 @@ theorem twistStalkEquivX_stalkMap_koszulCoeff (j : ℤ) (s : koszulIndex (n + 1)
     rw [hcoeff, zsmul_eq_mul, mul_assoc]
   · have hzero : ∀ k : Fin (n + 1), k ∉ s.val → t.val ≠ insert k s.val :=
       fun k hk ht => hex ⟨k, hk, ht⟩
-    have hsm : _root_.AlgebraicGeometry.SheafOfModules.stalkMap
+    have hsm : AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x
-          (0 : twistingSheaf (polyGrading A n) (a + j) ⟶
-            twistingSheaf (polyGrading A n) (a + (j + 1))) = 0 :=
+          (0 : ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + j) ⟶
+            ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + (j + 1))) = 0 :=
       _root_.CategoryTheory.Functor.map_zero
-        (_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor
+        (AlgebraicGeometry.SheafOfModules.stalkFunctor
           (projRingSheaf (polyGrading A n)) x) _ _
     refine Eq.trans (congrArg (fun Φ =>
       twistStalkEquivX A n x i hx (a + (j + 1)) (ModuleCat.Hom.hom Φ y))
-      ((congrArg (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+      ((congrArg (AlgebraicGeometry.SheafOfModules.stalkMap
         (projRingSheaf (polyGrading A n)) x)
         (koszulCoeff_eq_zero A n a j s t hzero)).trans hsm)) ?_
     rw [koszulRatioCoeff_eq_zero _ s t hzero, zero_mul]
@@ -276,41 +276,41 @@ theorem twistStalkEquivX_stalkMap_koszulCoeff (j : ℤ) (s : koszulIndex (n + 1)
 /-- Applying two stalk maps in turn is applying the stalk map of the composite. -/
 private theorem stalkMap_comp_apply
     {M N P : SheafOfModules.{u} (projRingSheaf (polyGrading A n))} (φ : M ⟶ N) (ψ : N ⟶ P)
-    (w : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    (w : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
       (projRingSheaf (polyGrading A n)) x M)) :
-    (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x ψ).hom
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+    (AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x ψ).hom
+        ((AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x φ).hom w) =
-      (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+      (AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
         (φ ≫ ψ)).hom w :=
   congrArg (fun Φ => ModuleCat.Hom.hom Φ w)
-    (((_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor
+    (((AlgebraicGeometry.SheafOfModules.stalkFunctor
       (projRingSheaf (polyGrading A n)) x).map_comp φ ψ).symm)
 
 /-- The summand of the stalk at the index `s`, pushed through the differential and projected to
 the index `t`, is the stalk of the matrix entry at `(s, t)`. -/
 private theorem stalkMap_π_stalkMap_koszulDiff_stalkMap_ι (j : ℤ) (s : koszulIndex (n + 1) j)
     (t : koszulIndex (n + 1) (j + 1))
-    (w : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    (w : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
       (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j s))) :
-    (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+    (AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
           (biproduct.π (koszulFamily A n a (j + 1)) t)).hom
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+        ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
           (koszulDiff A n a j)).hom
-          ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+          ((AlgebraicGeometry.SheafOfModules.stalkMap
             (projRingSheaf (polyGrading A n)) x
             (biproduct.ι (koszulFamily A n a j) s)).hom w)) =
-      (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+      (AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
         (koszulCoeff A n a j s t)).hom w :=
-  ((congrArg (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+  ((congrArg (AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x
           (biproduct.π (koszulFamily A n a (j + 1)) t)).hom
         (stalkMap_comp_apply A n x (biproduct.ι (koszulFamily A n a j) s)
           (koszulDiff A n a j) w)).trans
       (stalkMap_comp_apply A n x (biproduct.ι (koszulFamily A n a j) s ≫ koszulDiff A n a j)
         (biproduct.π (koszulFamily A n a (j + 1)) t) w)).trans
-    (congrArg (fun Φ : koszulFamily A n a j s ⟶ twistingSheaf (polyGrading A n) (a + (j + 1)) =>
-        (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+    (congrArg (fun Φ : koszulFamily A n a j s ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + (j + 1)) =>
+        (AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x Φ).hom w)
       ((Category.assoc _ _ _).trans (biproduct_ι_comp_koszulDiff_comp_π A n a j s t)))
 
@@ -318,44 +318,44 @@ private theorem stalkMap_π_stalkMap_koszulDiff_stalkMap_ι (j : ℤ) (s : koszu
 `(X₀/Xᵢ, …, Xₙ/Xᵢ)` in the local ring at `x`**, in the coordinates given by the trivialization
 of the twists by `Xᵢ`. -/
 theorem koszulStalkCoord_stalkMap_koszulDiff (j : ℤ) (t : koszulIndex (n + 1) (j + 1))
-    (z : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    (z : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
       (projRingSheaf (polyGrading A n)) x (koszulTerm A n a j))) :
     koszulStalkCoord A n a x i hx (j + 1) t
-        ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+        ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
           (koszulDiff A n a j)).hom z) =
       ∑ s : koszulIndex (n + 1) j, koszulRatioCoeff (coordRatioStalk A n x i hx) s t *
         koszulStalkCoord A n a x i hx j s z := by
   classical
   have key : ∀ c : ∀ s : koszulIndex (n + 1) j,
-        ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+        ↥(AlgebraicGeometry.SheafOfModules.stalkObj
           (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j s)),
       koszulStalkCoord A n a x i hx (j + 1) t
-          ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+          ((AlgebraicGeometry.SheafOfModules.stalkMap
             (projRingSheaf (polyGrading A n)) x (koszulDiff A n a j)).hom
-            (_root_.AlgebraicGeometry.SheafOfModules.stalkBiproductLift
+            (AlgebraicGeometry.SheafOfModules.stalkBiproductLift
               (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j) c)) =
         ∑ s : koszulIndex (n + 1) j, koszulRatioCoeff (coordRatioStalk A n x i hx) s t *
           twistStalkEquivX A n x i hx (a + j) (c s) := by
     intro c
-    have h1 : (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+    have h1 : (AlgebraicGeometry.SheafOfModules.stalkMap
             (projRingSheaf (polyGrading A n)) x
             (biproduct.π (koszulFamily A n a (j + 1)) t)).hom
-          ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+          ((AlgebraicGeometry.SheafOfModules.stalkMap
             (projRingSheaf (polyGrading A n)) x (koszulDiff A n a j)).hom
-            (_root_.AlgebraicGeometry.SheafOfModules.stalkBiproductLift
+            (AlgebraicGeometry.SheafOfModules.stalkBiproductLift
               (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j) c)) =
-        ∑ s : koszulIndex (n + 1) j, (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+        ∑ s : koszulIndex (n + 1) j, (AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x (koszulCoeff A n a j s t)).hom (c s) := by
-      refine Eq.trans (congrArg (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+      refine Eq.trans (congrArg (AlgebraicGeometry.SheafOfModules.stalkMap
         (projRingSheaf (polyGrading A n)) x
         (biproduct.π (koszulFamily A n a (j + 1)) t)).hom
-        (map_sum (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+        (map_sum (AlgebraicGeometry.SheafOfModules.stalkMap
             (projRingSheaf (polyGrading A n)) x (koszulDiff A n a j)).hom
-          (fun s => (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+          (fun s => (AlgebraicGeometry.SheafOfModules.stalkMap
               (projRingSheaf (polyGrading A n)) x
               (biproduct.ι (koszulFamily A n a j) s)).hom (c s))
           Finset.univ)) ?_
-      refine Eq.trans (map_sum (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+      refine Eq.trans (map_sum (AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x
           (biproduct.π (koszulFamily A n a (j + 1)) t)).hom _ Finset.univ) ?_
       exact Finset.sum_congr rfl fun s _ =>
@@ -364,10 +364,10 @@ theorem koszulStalkCoord_stalkMap_koszulDiff (j : ℤ) (t : koszulIndex (n + 1) 
     refine Eq.trans (map_sum (twistStalkEquivX A n x i hx (a + (j + 1))) _ Finset.univ) ?_
     exact Finset.sum_congr rfl fun s _ =>
       twistStalkEquivX_stalkMap_koszulCoeff A n a x i hx j s t (c s)
-  have hz := _root_.AlgebraicGeometry.SheafOfModules.stalkBiproductLift_stalkMap_π
+  have hz := AlgebraicGeometry.SheafOfModules.stalkBiproductLift_stalkMap_π
     (projRingSheaf (polyGrading A n)) x (koszulFamily A n a j) z
   exact (congrArg (fun z' => koszulStalkCoord A n a x i hx (j + 1) t
-    ((_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+    ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
       (koszulDiff A n a j)).hom z')) hz.symm).trans (key _)
 
 /-! ### Exactness -/
@@ -380,27 +380,27 @@ theorem koszulStalkCoord_zero (j : ℤ) (s : koszulIndex (n + 1) j) :
 /-- The differential of the stalk complex in consecutive degrees is the stalk of the Koszul
 differential, read on an element. -/
 private theorem stalkComplex_d_apply (j : ℤ)
-    (z : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    (z : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
       (projRingSheaf (polyGrading A n)) x (koszulTerm A n a j))) :
-    ModuleCat.Hom.hom ((((_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor
+    ModuleCat.Hom.hom ((((AlgebraicGeometry.SheafOfModules.stalkFunctor
           (projRingSheaf (polyGrading A n)) x).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (koszulComplex A n a)).d j (j + 1)) z =
-      (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+      (AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
         (koszulDiff A n a j)).hom z :=
   congrArg (fun φ => ModuleCat.Hom.hom φ z)
-    (congrArg (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+    (congrArg (AlgebraicGeometry.SheafOfModules.stalkMap
       (projRingSheaf (polyGrading A n)) x) (koszulComplex_d A n a j))
 
 /-- Exactness of the stalk complex in degree `j + 1`, reduced to a statement about the stalks of
 the Koszul differentials. -/
 private theorem exactAt_stalk_of_exists (j : ℤ)
-    (h : ∀ z : ↥(_root_.AlgebraicGeometry.SheafOfModules.stalkObj
+    (h : ∀ z : ↥(AlgebraicGeometry.SheafOfModules.stalkObj
         (projRingSheaf (polyGrading A n)) x (koszulTerm A n a (j + 1))),
-      (_root_.AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
+      (AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading A n)) x
           (koszulDiff A n a (j + 1))).hom z = 0 →
-        ∃ w, (_root_.AlgebraicGeometry.SheafOfModules.stalkMap
+        ∃ w, (AlgebraicGeometry.SheafOfModules.stalkMap
           (projRingSheaf (polyGrading A n)) x (koszulDiff A n a j)).hom w = z) :
-    (((_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor
+    (((AlgebraicGeometry.SheafOfModules.stalkFunctor
         (projRingSheaf (polyGrading A n)) x).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (koszulComplex A n a)).ExactAt (j + 1) := by
   refine (HomologicalComplex.exactAt_iff' _ j (j + 1) (j + 1 + 1)
@@ -418,7 +418,7 @@ sequence `(X₀/Xᵢ, …, Xₙ/Xᵢ)`, whose `i`-th entry is `1`; contracting t
 coordinate functional produces a coordinate family whose image under the differential is the
 original one. -/
 theorem exactAt_stalk_koszulComplex_succ (j : ℤ) :
-    (((_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor
+    (((AlgebraicGeometry.SheafOfModules.stalkFunctor
         (projRingSheaf (polyGrading A n)) x).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (koszulComplex A n a)).ExactAt (j + 1) := by
   classical
@@ -440,7 +440,7 @@ end Point
 coordinate lies outside the homogeneous prime of the point, and the stalk complex is the Koszul
 complex of a sequence one of whose entries is `1`. -/
 theorem acyclic_stalk_koszulComplex (x : ProjectiveSpectrum.top (polyGrading A n)) :
-    (((_root_.AlgebraicGeometry.SheafOfModules.stalkFunctor
+    (((AlgebraicGeometry.SheafOfModules.stalkFunctor
         (projRingSheaf (polyGrading A n)) x).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj (koszulComplex A n a)).Acyclic := by
   intro j
@@ -456,7 +456,7 @@ Acyclicity is a stalkwise condition, and at each point the complex of stalks is 
 complex of the sequence `(X₀/Xᵢ, …, Xₙ/Xᵢ)` of the local ring for a coordinate `Xᵢ` outside the
 homogeneous prime of the point; its `i`-th entry is `1`, so it is contractible. -/
 theorem acyclic_koszulComplex : (koszulComplex A n a).Acyclic :=
-  (_root_.AlgebraicGeometry.SheafOfModules.acyclic_iff_forall_stalk_acyclic
+  (AlgebraicGeometry.SheafOfModules.acyclic_iff_forall_stalk_acyclic
     (projRingSheaf (polyGrading A n)) (koszulComplex A n a)).mpr
     (acyclic_stalk_koszulComplex A n a)
 

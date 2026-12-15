@@ -55,14 +55,16 @@ arrow spaces first, after which the two sides of each heterogeneous equality hav
 * [Stacks Project, Tag 06E0](https://stacks.math.columbia.edu/tag/06E0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Products over a terminal object -/
 
@@ -79,7 +81,7 @@ private noncomputable def tensorIsoOfIsTerminal {D : Type w} [Category.{v} D]
 /-- A fibre product over a terminal object is the product. -/
 private noncomputable def pullbackIsoTensorOfIsTerminal {D : Type w} [Category.{v} D]
     [CartesianMonoidalCategory D] {A A' T : D} (hT : IsTerminal T) (f : A ⟶ T) (g : A' ⟶ T)
-    [HasPullback f g] : pullback f g ≅ A ⊗ A' where
+    [HasPullback f g] : Limits.pullback f g ≅ A ⊗ A' where
   hom := lift (pullback.fst f g) (pullback.snd f g)
   inv := pullback.lift (fst A A') (snd A A') (hT.hom_ext _ _)
   hom_inv_id := by
@@ -93,7 +95,7 @@ private noncomputable def pullbackIsoTensorOfIsTerminal {D : Type w} [Category.{
 
 /-! ### Transport along an isomorphism of arrows -/
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -162,7 +164,7 @@ private theorem actionComposition_of_comp (P : MorphismProperty ((BigFppfOver C 
     (B : AlgebraicSpaces C S hS) (G X : Over B.obj)
     [GrpObj G] [ModObj G X] (hG : IsAlgebraicSpace C S hS G.left)
     (hX : IsAlgebraicSpace C S hS X.left) (R : GroupoidInAlgebraicSpaces C S hS B)
-    (iso : pullback (snd G X).left γ[G,X].left ≅ (pullback (snd G X) γ[G,X]).left)
+    (iso : Limits.pullback (snd G X).left γ[G,X].left ≅ (Limits.pullback (snd G X) γ[G,X]).left)
     (objects_eq : R.objects = ⟨X.left, hX⟩)
     (arrows_eq : R.arrows = AlgebraicSpaces.fiberProduct C S hS
       (ObjectProperty.homMk G.hom : (⟨G.left, hG⟩ : AlgebraicSpaces C S hS) ⟶ B)
@@ -212,8 +214,8 @@ object space is the spectrum of a field, is
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.isFlat_comp_of_objects_eq_spec_field`. -/
 @[stacks 06E0 "second assertion: the group law of a group space over a field",
   sga "3 XVIII 2.2" "special case"]
-theorem isFlat_mul {k : Type u} [Field k] (C : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : C.Contains S) (structureMap : Spec (.of k) ⟶ S) (hk : C.Contains (Spec (.of k)))
+theorem isFlat_mul {k : Type u} [Field k] (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : C.Contains S) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
     (G : GroupAlgebraicSpace C S hS
       (schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))).obj
       (schemeSpace (Over.mk (⟨structureMap⟩ : C.obj hk ⟶ C.obj hS))).property) :
@@ -231,3 +233,4 @@ theorem isFlat_mul {k : Type u} [Field k] (C : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

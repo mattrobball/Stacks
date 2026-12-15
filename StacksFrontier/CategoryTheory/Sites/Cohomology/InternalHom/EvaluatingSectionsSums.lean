@@ -34,9 +34,10 @@ induction on the index set from the binary additivity, with the zero case record
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -76,3 +77,4 @@ theorem applyHomSectionOver_sum_right {κ : Type*} (t : Finset κ) (U V : X.C) (
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

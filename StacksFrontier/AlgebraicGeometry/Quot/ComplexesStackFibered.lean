@@ -58,17 +58,19 @@ by its base map and its comparison of complexes, and `φ₂` is invertible.
 * [Stacks Project, Tag 003S](https://stacks.math.columbia.edu/tag/003S)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ComplexesSituation
 
@@ -154,7 +156,7 @@ private theorem comp_cancel_right {A A' A'' : ComplexesObject D} (Φ : Complexes
   subst hb
   dsimp only [ComplexesHom.comp] at e
   injection e with _ h
-  exact complexesHom_eq_of_heq rfl (heq_of_eq (Functor.fibreComp_left_injective
+  exact complexesHom_eq_of_heq rfl (heq_of_eq (CategoryTheory.Functor.fibreComp_left_injective
     (D.compComparison mb Φ.base) Φ.fibre h))
 
 variable {x y z : ComplexesObject D}
@@ -168,7 +170,7 @@ def fillIn (Φ : ComplexesHom y x) (β : z.T ⟶ y.T)
     (c : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (β ≫ Φ.base))).obj x.E ⟶
       z.E) [IsIso c] : ComplexesHom z y where
   base := β
-  fibre := Functor.fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c
+  fibre := CategoryTheory.Functor.fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c
   isIso_fibre := inferInstance
 
 /-- The base map of the fill-in `fillIn Φ β c` is `β`. -/
@@ -184,7 +186,7 @@ theorem fillIn_comp (Φ : ComplexesHom y x) (β : z.T ⟶ y.T)
       z.E) (hc : IsIso c) :
     (fillIn Φ β c).comp Φ = ⟨β ≫ Φ.base, c, hc⟩ := by
   exact complexesHom_eq_of_heq rfl (heq_of_eq
-    (Functor.fibreComp_fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c))
+    (CategoryTheory.Functor.fibreComp_fibreCompLeftInv (D.compComparison β Φ.base) Φ.fibre c))
 
 /-- **The fill-in is the only one.** -/
 theorem eq_fillIn (Φ : ComplexesHom y x) (β : z.T ⟶ y.T)
@@ -202,7 +204,7 @@ variable (D)
 /-- **The projection of `Complexes_{X/Y}` to the test schemes over `Y` is fibred in groupoids**,
 given that condition (1) of Stacks 0DLD survives pullback. -/
 theorem complexesProjection_isFiberedInGroupoids_of (hbc : D.RelativelyPerfectBaseChange) :
-    (complexesProjection D).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (complexesProjection D)) := by
   constructor
   · intro V U f x hx
     subst hx
@@ -224,14 +226,15 @@ theorem complexesProjection_isFiberedInGroupoids_of (hbc : D.RelativelyPerfectBa
 condition (1) of Stacks 0DLD survives pullback: the projection to the test schemes over `Y` is,
 and so is the projection of the test schemes over `Y` to the schemes of the site. -/
 theorem complexesFunctor_isFiberedInGroupoids_of (hbc : D.RelativelyPerfectBaseChange) :
-    (complexesFunctor D).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.comp (complexesProjection D)
+    (CategoryTheory.Functor.IsFiberedInGroupoids (complexesFunctor D)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp (complexesProjection D)
     (CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y)
     (complexesProjection_isFiberedInGroupoids_of D hbc)
-    (Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) D.Y)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) D.Y)
 
 end ComplexesSituation
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

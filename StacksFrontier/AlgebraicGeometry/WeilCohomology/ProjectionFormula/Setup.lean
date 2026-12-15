@@ -59,27 +59,27 @@ universe u v w
 
 /-- An externally graded algebra is *graded commutative* when homogeneous elements commute up to
 the Koszul sign: `a ∪ b = (-1)^{ij} b ∪ a` for `a` of degree `i` and `b` of degree `j`. -/
-structure ExternallyGradedAlgebra.IsGradedCommutative {R : Type v} [CommRing R]
-    (A : ExternallyGradedAlgebra.{v, w} R) : Prop where
+structure _root_.Stacks.ExternallyGradedAlgebra.IsGradedCommutative {R : Type v} [CommRing R]
+    (A : Stacks.ExternallyGradedAlgebra.{v, w} R) : Prop where
   /-- Homogeneous elements commute up to the Koszul sign. -/
   graded_comm : ∀ (i j : ℤ) (a : A.piece i) (b : A.piece j),
-    A.mul i j a b ≍ DifferentialGraded.gradedSign R (i * j) • A.mul j i b a
+    A.mul i j a b ≍ Stacks.DifferentialGraded.gradedSign R (i * j) • A.mul j i b a
 
 /-- The trace pairing `(a, b) ↦ ∫ a ∪ b` of an externally graded algebra in complementary
 degrees `i` and `2d - i`, for a chosen linear functional `∫` on the top piece. -/
-def ExternallyGradedAlgebra.tracePairing {F : Type v} [Field F]
-    (A : ExternallyGradedAlgebra.{v, w} F) (d : ℕ)
+def _root_.Stacks.ExternallyGradedAlgebra.tracePairing {F : Type v} [Field F]
+    (A : Stacks.ExternallyGradedAlgebra.{v, w} F) (d : ℕ)
     (integration : A.piece (2 * (d : ℤ)) →ₗ[F] F) (i : ℤ) :
     A.piece i →ₗ[F] A.piece (2 * (d : ℤ) - i) →ₗ[F] F :=
   (A.mul i (2 * (d : ℤ) - i)).compr₂
-    (integration.comp (ExternallyGraded.degreeCast (R := F) (X := A.piece) (by omega)))
+    (integration.comp (Stacks.ExternallyGraded.degreeCast (R := F) (X := A.piece) (by omega)))
 
 namespace Stacks.WeilCohomology
 
 /-- Smooth projective varieties over a field `k`, as an object property of the category of
 schemes over `k`: the structure morphism makes the scheme a smooth variety and is projective. -/
 def SmoothProjective (k : Type u) [Field k] : ObjectProperty (Over (Spec (.of k))) :=
-  fun X => IsSmoothVariety k X.hom ∧ IsProjectiveMorphism X.hom
+  fun X => AlgebraicGeometry.IsSmoothVariety k X.hom ∧ AlgebraicGeometry.IsProjectiveMorphism X.hom
 
 /-- The data `(D1)` and `(D3)` of a classical Weil cohomology theory over an algebraically closed
 field `k` with coefficients in a field `F` of characteristic zero, together with axiom `(A)`,

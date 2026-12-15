@@ -59,6 +59,7 @@ exactness properties of it are not part of the tag.
 * [Stacks Project, Tag 07I9](https://stacks.math.columbia.edu/tag/07I9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -68,7 +69,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,7 +87,7 @@ is `ι ⋙ changeBase`, which commutes with such limits by [Stacks, Tag 07IJ] an
 `Crystalline.GlobalCrystallineSituation.changeBase_preservesLimitsOfShape`; and the inclusion
 `Cris(X'/S') ⥤ CRIS(X'/S')` is fully faithful, so it reflects them. -/
 theorem smallChangeBase_preservesLimitsOfShape (J : Type) [SmallCategory J] [FinCategory J]
-    [IsConnected J] [HasLimitsOfShape J (Thickening S)] :
+    [CategoryTheory.IsConnected J] [HasLimitsOfShape J (Thickening S)] :
     PreservesLimitsOfShape J (smallChangeBase S S' f g h) := by
   have : PreservesLimitsOfShape J (CrystallineThickening.ι S) := inferInstance
   have : PreservesLimitsOfShape J (changeBase S S' f g h) :=
@@ -119,3 +120,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

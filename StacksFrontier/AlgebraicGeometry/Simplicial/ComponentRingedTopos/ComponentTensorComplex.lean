@@ -56,12 +56,13 @@ of `g_n^*` with restriction.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -225,3 +226,4 @@ theorem kFlat_componentModulesRestrictionComplex
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

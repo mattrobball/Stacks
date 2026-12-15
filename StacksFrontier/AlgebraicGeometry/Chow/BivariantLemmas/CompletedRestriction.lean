@@ -56,25 +56,25 @@ variable {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (h : Y' ⟶ Y)
 
 /-- A connected component `X'_k` of `X' = X ×_Y Y'` lies over a connected component of `X` and
 one of `Y'`, and both lie over the same connected component of `Y`. -/
-theorem connectedComponentsMap_pullbackSnd_eq (k : ConnectedComponents ↥(pullback f h)) :
+theorem connectedComponentsMap_pullbackSnd_eq (k : _root_.ConnectedComponents ↥(Limits.pullback f h)) :
     h.continuous.connectedComponentsMap
         ((pullback.snd f h).continuous.connectedComponentsMap k) =
       f.continuous.connectedComponentsMap
         ((pullback.fst f h).continuous.connectedComponentsMap k) := by
-  rw [← Scheme.Hom.connectedComponentsMap_comp, ← Scheme.Hom.connectedComponentsMap_comp,
+  rw [← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp, ← AlgebraicGeometry.Scheme.Hom.connectedComponentsMap_comp,
     pullback.condition]
 
 variable [LocallyConnectedSpace Y] [LocallyConnectedSpace Y']
 
 /-- `h` carries the connected component of `Y'` below `X'_k` into the connected component of `Y`
 below the image of `X'_k` in `X`. -/
-theorem connectedComponentOpens_le_preimage_pullbackSnd (k : ConnectedComponents ↥(pullback f h)) :
-    Y'.connectedComponentOpens ((pullback.snd f h).continuous.connectedComponentsMap k) ≤
-      h ⁻¹ᵁ Y.connectedComponentOpens
+theorem connectedComponentOpens_le_preimage_pullbackSnd (k : _root_.ConnectedComponents ↥(Limits.pullback f h)) :
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y' ((pullback.snd f h).continuous.connectedComponentsMap k)) ≤
+      h ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
         (f.continuous.connectedComponentsMap
           ((pullback.fst f h).continuous.connectedComponentsMap k)) := by
-  have := h.connectedComponentOpens_le_preimage
-    ((pullback.snd f h).continuous.connectedComponentsMap k)
+  have := (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage h
+    ((pullback.snd f h).continuous.connectedComponentsMap k))
   rwa [connectedComponentsMap_pullbackSnd_eq] at this
 
 end Components
@@ -88,7 +88,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Y' : Scheme.{u}}
   (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : f ≫ sY = sX)
   (h : Y' ⟶ Y) [LocallyOfFiniteType h] (p : ℤ)
   [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Y']
-  [IsLocallyNoetherian (pullback f h)]
+  [IsLocallyNoetherian (Limits.pullback f h)]
 
 /-- Pushforward along the inverse of an isomorphism is restriction along the isomorphism. -/
 theorem chowPushforwardOfIso_inv_eq_chowGroupRestrict {A B : Scheme.{u}} (sA : A ⟶ C.S)
@@ -107,7 +107,7 @@ the open immersion `X_i ×_{Y_a} T ⟶ X ×_Y T` along which the cap operation o
 restricted. -/
 theorem bivariantConnectedComponentRestriction_bivariantRestriction_eq_zero
     (hgysO : G.IsNaturalUnderOpenImmersion) (hgys : G.IsNaturalUnderBaseChangeIso)
-    (d : BivariantClass C G sX sY f hf p) (k : ConnectedComponents ↥(pullback f h))
+    (d : BivariantClass C G sX sY f hf p) (k : _root_.ConnectedComponents ↥(Limits.pullback f h))
     (hd : bivariantConnectedComponentRestriction C G sX sY f hf p hgysO d
       ((pullback.fst f h).continuous.connectedComponentsMap k) = 0) :
     bivariantConnectedComponentRestriction C G (pullback.fst f h ≫ sX) (h ≫ sY)
@@ -118,41 +118,41 @@ theorem bivariantConnectedComponentRestriction_bivariantRestriction_eq_zero
   rw [BivariantClass.zero_cap]
   -- the components involved
   have hle := connectedComponentOpens_le_preimage_pullbackSnd f h k
-  have hle' := (pullback.fst f h).connectedComponentOpens_le_preimage k
+  have hle' := (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.fst f h) k)
   -- the test morphism `T ⟶ Y_a`
-  obtain ⟨g₁, hm⟩ : ∃ g₁ : T ⟶ (Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-      ((pullback.fst f h).continuous.connectedComponentsMap k)) : Scheme.{u}),
-      g₁ ≫ (Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-        ((pullback.fst f h).continuous.connectedComponentsMap k))).ι =
-        (g ≫ (Y'.connectedComponentOpens
-          ((pullback.snd f h).continuous.connectedComponentsMap k)).ι) ≫ h :=
+  obtain ⟨g₁, hm⟩ : ∃ g₁ : T ⟶ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+      ((pullback.fst f h).continuous.connectedComponentsMap k))) : Scheme.{u}),
+      g₁ ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+        ((pullback.fst f h).continuous.connectedComponentsMap k)))).ι =
+        (g ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+          ((pullback.snd f h).continuous.connectedComponentsMap k))).ι) ≫ h :=
     ⟨g ≫ h.resLE _ _ hle, by rw [Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc]⟩
-  have : LocallyOfFiniteType (g₁ ≫ (Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-      ((pullback.fst f h).continuous.connectedComponentsMap k))).ι) := by
+  have : LocallyOfFiniteType (g₁ ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+      ((pullback.fst f h).continuous.connectedComponentsMap k)))).ι) := by
     rw [hm]; infer_instance
   have : LocallyOfFiniteType g₁ := locallyOfFiniteType_of_comp g₁
-    (Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-      ((pullback.fst f h).continuous.connectedComponentsMap k))).ι
-  have hmY : g₁ ≫ ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-      ((pullback.fst f h).continuous.connectedComponentsMap k))).ι ≫ sY) =
-      ((g ≫ (Y'.connectedComponentOpens
-        ((pullback.snd f h).continuous.connectedComponentsMap k)).ι) ≫ h) ≫ sY := by
+    ((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+      ((pullback.fst f h).continuous.connectedComponentsMap k)))).ι
+  have hmY : g₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+      ((pullback.fst f h).continuous.connectedComponentsMap k)))).ι ≫ sY) =
+      ((g ≫ ((AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+        ((pullback.snd f h).continuous.connectedComponentsMap k))).ι) ≫ h) ≫ sY := by
     rw [← Category.assoc, hm]
-  have hβ : g ≫ ((Y'.connectedComponentOpens
-        ((pullback.snd f h).continuous.connectedComponentsMap k)).ι ≫ (h ≫ sY)) =
-      g₁ ≫ ((Y.connectedComponentOpens (f.continuous.connectedComponentsMap
-        ((pullback.fst f h).continuous.connectedComponentsMap k))).ι ≫ sY) := by
+  have hβ : g ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y'
+        ((pullback.snd f h).continuous.connectedComponentsMap k))).ι ≫ (h ≫ sY)) =
+      g₁ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens Y (f.continuous.connectedComponentsMap
+        ((pullback.fst f h).continuous.connectedComponentsMap k)))).ι ≫ sY) := by
     rw [hmY]; simp only [Category.assoc]
   -- the hypothesis, read at the test morphism `g₁`
   have h0 := congrArg (fun e ↦ e.cap g₁ n (chowGroupCongr C hβ n β)) hd
   simp only [BivariantClass.zero_cap] at h0
-  change bivariantPieceRestrictionCap C G sX sY f hf p X.connectedComponentOpens
-    Y.connectedComponentOpens f.continuous.connectedComponentsMap
-    f.connectedComponentOpens_le_preimage ((pullback.fst f h).continuous.connectedComponentsMap k)
+  change bivariantPieceRestrictionCap C G sX sY f hf p (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y) f.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f) ((pullback.fst f h).continuous.connectedComponentsMap k)
     d g₁ n (chowGroupCongr C hβ n β) = 0 at h0
-  rw [bivariantPieceRestrictionCap_eq C G sX sY f hf p X.connectedComponentOpens
-    Y.connectedComponentOpens f.continuous.connectedComponentsMap
-    f.connectedComponentOpens_le_preimage ((pullback.fst f h).continuous.connectedComponentsMap k)
+  rw [bivariantPieceRestrictionCap_eq C G sX sY f hf p (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y) f.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f) ((pullback.fst f h).continuous.connectedComponentsMap k)
     d g₁ _ hm hmY _ (pieceComparisonCongr_fst _ _ _ _ _ _ _ _ _)
     (pieceComparisonCongr_snd _ _ _ _ _ _ _ _ _) n
     (pieceComparisonCongr_comp_structureMorphism _ _ _ _ _ _ _ _ hm sX),
@@ -160,43 +160,43 @@ theorem bivariantConnectedComponentRestriction_bivariantRestriction_eq_zero
   -- the goal, unfolded
   change bivariantPieceRestrictionCap C G (pullback.fst f h ≫ sX) (h ≫ sY) (pullback.snd f h)
     (pullbackSnd_comp_structureMorphism_eq C sX sY f hf h) p
-    (pullback f h).connectedComponentOpens Y'.connectedComponentOpens
+    (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f h)) (AlgebraicGeometry.Scheme.connectedComponentOpens Y')
     (pullback.snd f h).continuous.connectedComponentsMap
-    (pullback.snd f h).connectedComponentOpens_le_preimage k
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.snd f h)) k
     (bivariantRestriction C G sX sY f hf h p hgys d) g n β = 0
   rw [bivariantPieceRestrictionCap_apply, bivariantRestriction_cap, bivariantRestrictionCap_apply,
     chowGroupCongr_chowGroupCongr,
     chowPushforwardOfIso_inv_eq_chowGroupRestrict C _ _ (pullbackLeftPullbackSndIso f h _) _
       (by simp)]
   -- the inclusion `X'_k ×_{Y'_b} T ⟶ X_i ×_{Y_a} T`
-  have hpm' := pieceMap_comp_ι (pullback.snd f h) (pullback f h).connectedComponentOpens
-    Y'.connectedComponentOpens (pullback.snd f h).continuous.connectedComponentsMap
-    (pullback.snd f h).connectedComponentOpens_le_preimage k
-  have hpm := pieceMap_comp_ι f X.connectedComponentOpens Y.connectedComponentOpens
-    f.continuous.connectedComponentsMap f.connectedComponentOpens_le_preimage
+  have hpm' := pieceMap_comp_ι (pullback.snd f h) (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f h))
+    (AlgebraicGeometry.Scheme.connectedComponentOpens Y') (pullback.snd f h).continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.snd f h)) k
+  have hpm := pieceMap_comp_ι f (AlgebraicGeometry.Scheme.connectedComponentOpens X) (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
+    f.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f)
     ((pullback.fst f h).continuous.connectedComponentsMap k)
-  obtain ⟨r, hr₁, hr₂⟩ : ∃ r : pullback (pieceMap (pullback.snd f h)
-        (pullback f h).connectedComponentOpens Y'.connectedComponentOpens
+  obtain ⟨r, hr₁, hr₂⟩ : ∃ r : Limits.pullback (pieceMap (pullback.snd f h)
+        (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f h)) (AlgebraicGeometry.Scheme.connectedComponentOpens Y')
         (pullback.snd f h).continuous.connectedComponentsMap
-        (pullback.snd f h).connectedComponentOpens_le_preimage k) g ⟶
-      pullback (pieceMap f X.connectedComponentOpens Y.connectedComponentOpens
-        f.continuous.connectedComponentsMap f.connectedComponentOpens_le_preimage
+        (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.snd f h)) k) g ⟶
+      Limits.pullback (pieceMap f (AlgebraicGeometry.Scheme.connectedComponentOpens X) (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
+        f.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f)
         ((pullback.fst f h).continuous.connectedComponentsMap k)) g₁,
       r ≫ pullback.fst _ _ = pullback.fst _ _ ≫ (pullback.fst f h).resLE _ _ hle' ∧
       r ≫ pullback.snd _ _ = pullback.snd _ _ := by
     refine ⟨pullback.lift (pullback.fst _ _ ≫ (pullback.fst f h).resLE _ _ hle')
       (pullback.snd _ _) ?_, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
-    rw [← cancel_mono (Y.connectedComponentOpens _).ι]
+    rw [← cancel_mono ((AlgebraicGeometry.Scheme.connectedComponentOpens Y _)).ι]
     simp only [Category.assoc]
     rw [hm, hpm, Scheme.Hom.resLE_comp_ι_assoc, pullback.condition]
     simp only [Category.assoc]
     rw [← reassoc_of% hpm', pullback.condition_assoc]
-  have hr : r ≫ pieceComparisonCongr f X.connectedComponentOpens Y.connectedComponentOpens
-        f.continuous.connectedComponentsMap f.connectedComponentOpens_le_preimage
+  have hr : r ≫ pieceComparisonCongr f (AlgebraicGeometry.Scheme.connectedComponentOpens X) (AlgebraicGeometry.Scheme.connectedComponentOpens Y)
+        f.continuous.connectedComponentsMap (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f)
         ((pullback.fst f h).continuous.connectedComponentsMap k) g₁ _ hm =
-      pieceComparison (pullback.snd f h) (pullback f h).connectedComponentOpens
-        Y'.connectedComponentOpens (pullback.snd f h).continuous.connectedComponentsMap
-        (pullback.snd f h).connectedComponentOpens_le_preimage k g ≫
+      pieceComparison (pullback.snd f h) (AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f h))
+        (AlgebraicGeometry.Scheme.connectedComponentOpens Y') (pullback.snd f h).continuous.connectedComponentsMap
+        (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (pullback.snd f h)) k g ≫
         (pullbackLeftPullbackSndIso f h _).hom := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, pieceComparisonCongr_fst, reassoc_of% hr₁, Category.assoc,
@@ -204,18 +204,18 @@ theorem bivariantConnectedComponentRestriction_bivariantRestriction_eq_zero
         Scheme.Hom.resLE_comp_ι]
     · rw [Category.assoc, pieceComparisonCongr_snd, hr₂, Category.assoc,
         pullbackLeftPullbackSndIso_hom_snd, opensPullbackComparison_snd]
-  have : IsOpenImmersion (r ≫ pieceComparisonCongr f X.connectedComponentOpens
-      Y.connectedComponentOpens f.continuous.connectedComponentsMap
-      f.connectedComponentOpens_le_preimage
+  have : IsOpenImmersion (r ≫ pieceComparisonCongr f (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+      (AlgebraicGeometry.Scheme.connectedComponentOpens Y) f.continuous.connectedComponentsMap
+      (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f)
       ((pullback.fst f h).continuous.connectedComponentsMap k) g₁ _ hm) := by
     rw [hr]; infer_instance
   have : IsOpenImmersion r := IsOpenImmersion.of_comp r (pieceComparisonCongr f
-    X.connectedComponentOpens Y.connectedComponentOpens f.continuous.connectedComponentsMap
-    f.connectedComponentOpens_le_preimage
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X) (AlgebraicGeometry.Scheme.connectedComponentOpens Y) f.continuous.connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage f)
     ((pullback.fst f h).continuous.connectedComponentsMap k) g₁ _ hm)
-  have hrs : r ≫ (pullback.fst _ _ ≫ ((X.connectedComponentOpens
-      ((pullback.fst f h).continuous.connectedComponentsMap k)).ι ≫ sX)) =
-      pullback.fst _ _ ≫ (((pullback f h).connectedComponentOpens k).ι ≫
+  have hrs : r ≫ (pullback.fst _ _ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens X
+      ((pullback.fst f h).continuous.connectedComponentsMap k))).ι ≫ sX)) =
+      pullback.fst _ _ ≫ (((AlgebraicGeometry.Scheme.connectedComponentOpens (Limits.pullback f h) k)).ι ≫
         (pullback.fst f h ≫ sX)) := by
     rw [reassoc_of% hr₁, Scheme.Hom.resLE_comp_ι_assoc]
   rw [chowGroupRestrict_comp, chowGroupRestrict_congr C _ _ _ _ _ _ hr.symm (by
@@ -236,7 +236,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Y' : Scheme.{u}}
   (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : f ≫ sY = sX)
   (h : Y' ⟶ Y) [LocallyOfFiniteType h]
   [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Y']
-  [IsLocallyNoetherian (pullback f h)]
+  [IsLocallyNoetherian (Limits.pullback f h)]
   (hgysO : G.IsNaturalUnderOpenImmersion) (hgysR : G.IsNaturalUnderOpensRestriction)
   (hgysC : G.IsNaturalUnderPullbackComp) (hgys : G.IsNaturalUnderBaseChangeIso)
 
@@ -301,7 +301,7 @@ variable (C : ChowSituation.{u}) {X Y Y' : Scheme.{u}}
   (f : X ⟶ Y) [LocallyOfFiniteType f] (hf : f ≫ sY = sX)
   (h : Y' ⟶ Y) [LocallyOfFiniteType h]
   [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsLocallyNoetherian Y']
-  [IsLocallyNoetherian (pullback f h)]
+  [IsLocallyNoetherian (Limits.pullback f h)]
 
 /-- **The restriction `res : A^*(X ⟶ Y)^∧ ⟶ A^*(X' ⟶ Y')^∧` on the completed groups** of
 Stacks 0FE0, `(c_p)_p ↦ (res(c_p))_p` with `res` the restriction of Stacks 0F9Z, at the Gysin

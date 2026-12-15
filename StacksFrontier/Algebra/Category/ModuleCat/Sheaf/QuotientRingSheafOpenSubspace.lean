@@ -94,7 +94,7 @@ objectwise agreement of the two images, local closure crossing the site equivale
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -135,9 +135,9 @@ needs the comparison, the descent of a sheaf of graded algebras being taken over
 def openSubspaceRingQuotientIso (I' : Stacks.Sites.IdealSubsheaf.{u, u, u} (openSubspace U).sheaf)
     (hI' : ∀ V : (Opens ↥U)ᵒᵖ, sectionIdeal I' V =
       sectionIdeal I (op ((openSubspaceSiteFunctor U).obj V.unop))) :
-    toRingCat (Opens.grothendieckTopology ↥U) (quotientRingSheaf.{u, u, u} I') ≅
+    CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥U) (quotientRingSheaf.{u, u, u} I') ≅
       openSubspaceRingSheaf U
-        (R' := toRingCat ((Opens.grothendieckTopology X.carrier).over U)
+        (R' := CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology X.carrier).over U)
           (quotientRingSheaf.{u, u, u} I)) :=
   (sheafCompose (Opens.grothendieckTopology ↥U)
       (forget₂ CommRingCat.{u} RingCat.{u})).mapIso (openSubspaceQuotientRingIso U I I' hI')

@@ -43,9 +43,10 @@ the same-universe adjunction. The Tor-amplitude hypothesis of the last one holds
 * [Stacks Project, Tag 0A69](https://stacks.math.columbia.edu/tag/0A69)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
@@ -105,3 +106,4 @@ theorem isIso_bidualityMor_of_isDualizingComplex
 end Dualizing
 
 end
+end Stacks

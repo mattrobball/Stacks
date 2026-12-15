@@ -76,7 +76,7 @@ def relativeTopBaseChangeIso (hn0 : n ≠ 0) (hX : IsUnit ((n : ℕ) : Γ(X, ⊤
           (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} X n))⟦(2 : ℤ)⟧)) ≅
       (etaleAbelianDerivedDirectImage.{u, 0} (pullback.snd f f)).obj
         (((DerivedCategory.singleFunctor _ 0).obj
-          (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (pullback f f) n))⟦(2 : ℤ)⟧) :=
+          (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} (Limits.pullback f f) n))⟦(2 : ℤ)⟧) :=
   haveI := isIso_etaleAbelianDerivedBaseChange_of_isProper f (IsPullback.of_hasPullback f f)
     (((DerivedCategory.singleFunctor _ 0).obj
       (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} X n))⟦(2 : ℤ)⟧)
@@ -92,7 +92,7 @@ variable [SmoothOfRelativeDimension 1 f]
 /-- **The edge map of the Kummer class of the diagonal, as a morphism of sheaves**
 `σ : ℤ_X ⟶ f⁻¹(R² f_* μ_n)`. -/
 def relativeTopEdge (hn0 : n ≠ 0) (hX : IsUnit ((n : ℕ) : Γ(X, ⊤)))
-    (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤))) :
+    (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤))) :
     intSheaf X ⟶ (etaleAbelianInverseImage.{u, 0} f).obj (relativeTopSheaf f n) :=
   ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app (intSheaf X)).inv ≫
     (DerivedCategory.homologyFunctor _ 0).map
@@ -102,8 +102,8 @@ def relativeTopEdge (hn0 : n ≠ 0) (hX : IsUnit ((n : ℕ) : Γ(X, ⊤)))
 
 section Generator
 
-variable [GeometricallyIrreducible f] (hn0 : n ≠ 0) (hX : IsUnit ((n : ℕ) : Γ(X, ⊤)))
-  (hY : IsUnit ((n : ℕ) : Γ(pullback f f, ⊤)))
+variable [AlgebraicGeometry.GeometricallyIrreducible f] (hn0 : n ≠ 0) (hX : IsUnit ((n : ℕ) : Γ(X, ⊤)))
+  (hY : IsUnit ((n : ℕ) : Γ(Limits.pullback f f, ⊤)))
 
 include hn0 hX hY in
 /-- **`σ` generates at every geometric point.** For `x̄ : Spec Ω ⟶ X`, `Ω` algebraically closed,

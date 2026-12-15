@@ -75,7 +75,7 @@ and the degree-zero input is stated for a plain topological space.  A consumer h
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open CategoryTheory.Abelian
-open ModuleSheafCohomology
+open _root_.Stacks.ModuleSheafCohomology
 open Stacks.Cohomology.Sections
 
 universe u
@@ -152,7 +152,7 @@ transporting the `δ`-functor structure of `Ext` along the corepresentation
 
 This is the abelian analogue of `Stacks.Cohomology.ModuleDelta.cohomologyDeltaFunctor`. -/
 def cohomologyDeltaFunctor (U : Opens X) :
-    DeltaFunctor (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) AddCommGrpCat.{u} :=
+    CategoryTheory.DeltaFunctor (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) AddCommGrpCat.{u} :=
   selfDerivedDeltaFunctor (abSections U) _
     (evaluationRepresentation (Opens.grothendieckTopology X) U)
 
@@ -185,10 +185,10 @@ theorem isIso_colimit_post_rightDerived_of_isZero
       IsZero (((abSections U).rightDerived (n + 1)).obj (colimit E)))
     (F : I ⥤ Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (q : ℕ) :
     IsIso (colimit.post F ((abSections U).rightDerived q)) :=
-  DeltaFunctor.isIso_colimit_post_of_isIso_zero (cohomologyDeltaFunctor U)
+  CategoryTheory.DeltaFunctor.isIso_colimit_post_of_isIso_zero (cohomologyDeltaFunctor U)
     (fun G =>
       have : PreservesColimit G (abSections U) := PreservesColimitsOfShape.preservesColimit
-      isIso_colimit_post_of_natIso G (abSections U).rightDerivedZeroIsoSelf)
+      CategoryTheory.Limits.isIso_colimit_post_of_natIso G (abSections U).rightDerivedZeroIsoSelf)
     (fun Y hY n => have := hY; (abSections U).isZero_rightDerived_obj_injective_succ n Y)
     hvan q F
 
@@ -219,7 +219,7 @@ theorem isIso_colimit_post_H'functor_of_isCompact
       (((nonempty_H'functor_iso_rightDerived U (n + 1)).some.app (colimit E)).symm)
   have : IsIso (colimit.post F ((abSections U).rightDerived q)) :=
     isIso_colimit_post_rightDerived_of_isZero U hvan' F q
-  isIso_colimit_post_of_natIso F (nonempty_H'functor_iso_rightDerived U q).some
+  CategoryTheory.Limits.isIso_colimit_post_of_natIso F (nonempty_H'functor_iso_rightDerived U q).some
 
 end Stacks.Cohomology.AbelianColimit
 

@@ -67,7 +67,7 @@ open Stacks.PullbackTensorCoherence (tmul oneSec inv_val_app_apply tensorHom_tmu
   pullbackTensorComparison pullbackTensorComparison_pullbackUnit pullbackUnitComparison
   pullbackUnitComparison_oneSec)
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom isSheafStruct laurent Twisting)
-open RingedSpaceModuleAdjunction (opensMap)
+open _root_.Stacks.RingedSpaceModuleAdjunction (opensMap)
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
@@ -93,11 +93,11 @@ abbrev laurentSections (i : ℤ) : Type u :=
 global sections. -/
 def laurentMul (i j : ℤ) (x : laurentSections f L i) (y : laurentSections f L j) :
     laurentSections f L (i + j) :=
-  ((laurent L).mul i j).app ((opensMap (ringedSpaceHom f)).op.obj (op ⊤)) x y
+  ((laurent L).mul i j).app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤)) x y
 
 /-- The unit of the Laurent algebra of `L`, read on the global sections. -/
 def laurentOne : laurentSections f L 0 :=
-  (laurent L).one.eval ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+  (laurent L).one.eval ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
 
 /-- The multiplication of the `d`-th Veronese regrading of `𝒜` in the degrees `i` and `j`, read
 on the global sections: the multiplication of `𝒜` in the degrees `id` and `jd`, transported
@@ -116,7 +116,7 @@ def algebraOne : Γ(pieceMod A (0 * d), ⊤) :=
 factor. -/
 theorem laurentMul_zero_left (i j : ℤ) (y : laurentSections f L j) :
     laurentMul f L i j 0 y = 0 := by
-  change ((laurent L).mul i j).app ((opensMap (ringedSpaceHom f)).op.obj (op ⊤)) 0 y = 0
+  change ((laurent L).mul i j).app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤)) 0 y = 0
   rw [map_zero]
   rfl
 
@@ -124,7 +124,7 @@ theorem laurentMul_zero_left (i j : ℤ) (y : laurentSections f L j) :
 factor. -/
 theorem laurentMul_zero_right (i j : ℤ) (x : laurentSections f L i) :
     laurentMul f L i j x 0 = 0 := by
-  change ((laurent L).mul i j).app ((opensMap (ringedSpaceHom f)).op.obj (op ⊤)) x 0 = 0
+  change ((laurent L).mul i j).app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤)) x 0 = 0
   rw [map_zero]
 
 /-- The unit of the Laurent algebra, on global sections, is the function `1`. -/
@@ -160,7 +160,7 @@ def app [IsAffine S] (i : ℤ) :
 /-- The recovered morphism has the prescribed effect on the pullback-unit image of a global
 section. -/
 theorem app_pullbackUnit [IsAffine S] (i : ℤ) (x : Γ(pieceMod A (i * d), ⊤)) :
-    (app f A d L hqc φ i).val.app ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+    (app f A d L hqc φ i).val.app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
         (pullbackUnit (ringedSpaceHom f) (A.piece (i * d)) (op ⊤) x) =
       φ i x := by
   have := hqc (i * d)
@@ -183,20 +183,20 @@ theorem tensorHom_mulSheaf_pullbackTmul [IsAffine S] (i j : ℤ)
     (s : Γ(pieceMod A (i * d), ⊤)) (t : Γ(pieceMod A (j * d), ⊤)) :
     (MonoidalCategoryStruct.tensorHom (app f A d L hqc φ i) (app f A d L hqc φ j) ≫
           (laurent L).mulSheaf i j).val.app
-        ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
         (AffineTensorGeneral.pullbackTmul f (pieceMod A (i * d)) (pieceMod A (j * d)) s t) =
       laurentMul f L i j (φ i s) (φ j t) := by
   have h : (MonoidalCategoryStruct.tensorHom (app f A d L hqc φ i)
-          (app f A d L hqc φ j)).val.app ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+          (app f A d L hqc φ j)).val.app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
         (AffineTensorGeneral.pullbackTmul f (pieceMod A (i * d)) (pieceMod A (j * d)) s t) =
       tmul T.toRingedSpace ((laurent L).piece i) ((laurent L).piece j)
-        ((opensMap (ringedSpaceHom f)).op.obj (op ⊤)) (φ i s) (φ j t) := by
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤)) (φ i s) (φ j t) := by
     refine (tensorHom_tmul (app f A d L hqc φ i) (app f A d L hqc φ j)
-      ((opensMap (ringedSpaceHom f)).op.obj (op ⊤)) _ _).trans ?_
+      ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤)) _ _).trans ?_
     rw [app_pullbackUnit, app_pullbackUnit]
   refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
   rw [h]
-  exact mulHom_tmul (laurent L) i j ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+  exact mulHom_tmul (laurent L) i j ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
     (φ i s) (φ j t)
 
 /-- The value, on the same pure tensor, of the other side of the multiplicativity equation: the
@@ -208,11 +208,11 @@ theorem comparison_map_app_pullbackTmul [IsAffine S] (i j : ℤ)
               (A.mulSheaf (i * d) (j * d) ≫
                 eqToHom (congrArg A.piece (by ring : i * d + j * d = (i + j) * d))) ≫
               app f A d L hqc φ (i + j)).val.app
-        ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
         (AffineTensorGeneral.pullbackTmul f (pieceMod A (i * d)) (pieceMod A (j * d)) s t) =
       φ (i + j) (algebraMul A d i j s t) := by
   have hc : (inv (pullbackTensorComparison (ringedSpaceHom f) (A.piece (i * d))
-            (A.piece (j * d)))).val.app ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+            (A.piece (j * d)))).val.app ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
           (AffineTensorGeneral.pullbackTmul f (pieceMod A (i * d)) (pieceMod A (j * d)) s t) =
         pullbackUnit (ringedSpaceHom f) (A.piece (i * d) ⊗ A.piece (j * d)) (op ⊤)
           (tmul S.toRingedSpace (A.piece (i * d)) (A.piece (j * d)) (op ⊤) s t) :=
@@ -222,7 +222,7 @@ theorem comparison_map_app_pullbackTmul [IsAffine S] (i j : ℤ)
             (A.mulSheaf (i * d) (j * d) ≫
               eqToHom (congrArg A.piece
                 (by ring : i * d + j * d = (i + j) * d)))).val.app
-          ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+          ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
           (pullbackUnit (ringedSpaceHom f) (A.piece (i * d) ⊗ A.piece (j * d)) (op ⊤)
             (tmul S.toRingedSpace (A.piece (i * d)) (A.piece (j * d)) (op ⊤) s t)) =
         pullbackUnit (ringedSpaceHom f) (A.piece ((i + j) * d)) (op ⊤)
@@ -236,7 +236,7 @@ theorem comparison_map_app_pullbackTmul [IsAffine S] (i j : ℤ)
   refine (SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
   rw [hc, SheafOfModules.comp_val_app_apply]
   exact (congrArg ((app f A d L hqc φ (i + j)).val.app
-    ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))) hm).trans
+    ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))) hm).trans
       (app_pullbackUnit f A d L hqc φ (i + j) _)
 
 /-- If the linear maps on global sections are multiplicative across degrees, the assembled family
@@ -345,7 +345,7 @@ theorem ofSections_app_pullbackUnit [IsAffine S]
     (hone : φ 0 (algebraOne A d) = laurentOne f L) (i : ℤ)
     (x : Γ(pieceMod A (i * d), ⊤)) :
     ((ofSections f A d L hqc φ hmul hone).app i).val.app
-        ((opensMap (ringedSpaceHom f)).op.obj (op ⊤))
+        ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom f)).op.obj (op ⊤))
         (pullbackUnit (ringedSpaceHom f) (A.piece (i * d)) (op ⊤) x) =
       φ i x :=
   app_pullbackUnit f A d L hqc φ i x

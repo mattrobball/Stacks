@@ -45,7 +45,7 @@ variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- If every object is covered by objects of `P`, a morphism of sheaves of modules which is
 surjective on sections over every object of `P` is an epimorphism. -/
-theorem epi_of_surjective_of_hasEnoughObjects (P : ObjectProperty C) (hP : J.HasEnoughObjects P)
+theorem epi_of_surjective_of_hasEnoughObjects (P : ObjectProperty C) (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P))
     {M N : SheafOfModules.{t} R} (f : M ⟶ N)
     (hf : ∀ U : C, P U → Function.Surjective (f.val.app (op U))) : Epi f := by
   refine epi_of_isLocallySurjective _ ⟨fun {U} s => ?_⟩
@@ -79,7 +79,7 @@ theorem surjective_map_toCycles (T : ShortComplex (SheafOfModules.{t} R)) (U : C
 /-- If every object is covered by objects of `P`, a short complex of sheaves of modules which is
 exact with epimorphic second map on sections over every object of `P` is exact with epimorphic
 second map. -/
-theorem exact_and_epi_of_hasEnoughObjects (P : ObjectProperty C) (hP : J.HasEnoughObjects P)
+theorem exact_and_epi_of_hasEnoughObjects (P : ObjectProperty C) (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P))
     (T : ShortComplex (SheafOfModules.{t} R))
     (h : ∀ U : C, P U →
       (T.map (SheafOfModules.evaluation R (op U) ⋙ forget₂ _ AddCommGrpCat.{t})).Exact ∧

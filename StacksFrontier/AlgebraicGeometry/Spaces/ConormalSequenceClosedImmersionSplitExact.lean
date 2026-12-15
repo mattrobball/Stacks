@@ -59,18 +59,20 @@ the tag is registered.
   exact sequence from a section and a monomorphism.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Zs Bb : AlgebraicSpaces B S hS}
 
 /-- **Stacks 05ZB's exactness and splitness clauses, at an arbitrary closed immersion.**  Let
@@ -134,3 +136,4 @@ theorem nonempty_conormalSequenceKernel_splitting_iff_mono_of_isClosedImmersion 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

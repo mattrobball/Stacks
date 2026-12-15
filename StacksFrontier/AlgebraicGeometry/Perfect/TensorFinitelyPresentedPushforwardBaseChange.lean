@@ -48,9 +48,10 @@ that its formation commutes with arbitrary base change. This file records the hy
 * [Stacks Project, Tag 0CYS](https://stacks.math.columbia.edu/tag/0CYS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -58,6 +59,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -86,8 +88,8 @@ category of `𝒪_X`-modules spelled `AlgebraicGeometry.Scheme.Modules`, which i
 base-change map of [Stacks, Tag 08HY] is written at. Over a Noetherian scheme the two
 conditions on the terms agree ([Stacks, Tag 01XZ]); [Stacks, Tag 0A1H] asks for the weaker one
 over an arbitrary base. -/
-public structure FlatProperSupportFinitelyPresented {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (G : CochainComplex X.Modules ℤ) : Prop where
+public structure FlatProperSupportFinitelyPresented {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (G : CochainComplex X.Modules ℤ) : Prop where
   /-- `𝒢^•` is a bounded complex. -/
   bounded : ∃ a b : ℤ, G.IsStrictlyGE a ∧ G.IsStrictlyLE b
   /-- Every term of `𝒢^•` is a finitely presented `𝒪_X`-module. -/
@@ -100,7 +102,7 @@ public structure FlatProperSupportFinitelyPresented {X S : Scheme.{u}} (f : X �
 
 namespace FlatProperSupportFinitelyPresented
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.LocallyOfFinitePresentation f]
   {G : CochainComplex X.Modules ℤ}
 
 /-- **The terms of `𝒢^•` are quasi-coherent.** This is [Stacks, Tag 01BW]: a finitely presented
@@ -121,7 +123,7 @@ public theorem minus (hG : FlatProperSupportFinitelyPresented f G) :
 /-- **The terms of the ordinary pullback `(g')^*𝒢^•` are quasi-coherent.** The terms of `𝒢^•`
 are quasi-coherent by [Stacks, Tag 01BW] and pullback preserves quasi-coherence by
 [Stacks, Tag 01BG]. -/
-public theorem isQuasicoherent_pullbackComplex {X' : Scheme.{u}} (g' : X' ⟶ X)
+public theorem isQuasicoherent_pullbackComplex {X' : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X)
     (hG : FlatProperSupportFinitelyPresented f G) (i : ℤ) :
     (((pullbackComplex g'.toLRSHom.toShHom).obj G).X i).IsQuasicoherent :=
   have := hG.isQuasicoherent i
@@ -132,3 +134,4 @@ end FlatProperSupportFinitelyPresented
 end AlgebraicGeometry
 
 end
+end Stacks

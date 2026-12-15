@@ -84,7 +84,9 @@ the `open`.
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry hiding moduleGlobalSections
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding moduleGlobalSections
+open _root_.Stacks.Root.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -107,16 +109,16 @@ theorem isZero_rightDerivedPlus_moduleGlobalSections_of_noetherian_affine_base
     {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [IsProper g] [IsAffine Y₀] [IsLocallyNoetherian Y₀]
     {d : ℕ} (hfib : ∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞))
     (F : X₀.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F) := by
   have _ : IsLocallyNoetherian X₀ := LocallyOfFiniteType.isLocallyNoetherian g
   have _ : CompactSpace (X₀ : Type u) := QuasiCompact.compactSpace_of_compactSpace g
   have _ : QuasiSeparatedSpace (X₀ : Type u) := quasiSeparatedSpace_of_quasiSeparated g
   refine isZero_rightDerivedPlus_moduleGlobalSections_of_forall_isCoherent X₀ i (by omega) F
     fun G hG => ?_
-  have _ : G.IsCoherent := hG
+  have _ : (Root.SheafOfModules.IsCoherent G) := hG
   obtain ⟨n, hn⟩ : ∃ n : ℕ, i = (n : ℤ) :=
     ⟨i.toNat, (Int.toNat_of_nonneg (le_trans (Int.natCast_nonneg d) hi.le)).symm⟩
-  rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (moduleGlobalSections X₀) hn]
+  rw [Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (Cohomology.AffineBase.moduleGlobalSections X₀) hn]
   exact FibreDimension.isZero_rightDerived_moduleGlobalSections_of_affine_base
     g hfib G (by omega)
 
@@ -132,7 +134,7 @@ variable (S : RationalSingularitySituation.{u})
 
 /-- The affine base of the situation is locally Noetherian: `A` is Noetherian because it is
 Nagata. -/
-instance isLocallyNoetherian_base : IsLocallyNoetherian S.base :=
+instance _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation.isLocallyNoetherian_base : IsLocallyNoetherian S.base :=
   isLocallyNoetherian_Spec.mpr inferInstance
 
 end AlgebraicGeometry.RationalSingularitySituation
@@ -143,16 +145,16 @@ open Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (S : TwoModifications.{u})
+variable (S : SemistableReduction.TwoModifications.{u})
 
 /-- The affine base of the situation is locally Noetherian. -/
-instance isLocallyNoetherian_base : IsLocallyNoetherian S.base :=
+instance _root_.Stacks.AlgebraicGeometry.SemistableReduction.TwoModifications.isLocallyNoetherian_base : IsLocallyNoetherian S.base :=
   isLocallyNoetherian_Spec.mpr inferInstance
 
 /-- The situation of [Stacks, Tag 0AXF] with the identity in place of `g`, so that the second
 modification is `f` itself. This is how the bound on the fibres of `f` is read off the bound on
 the fibres of the second modification. -/
-abbrev toIdentity : TwoModifications.{u} where
+abbrev _root_.Stacks.AlgebraicGeometry.SemistableReduction.TwoModifications.toIdentity : SemistableReduction.TwoModifications.{u} where
   situation := S.situation
   X' := S.X
   g := 𝟙 S.X
@@ -166,8 +168,8 @@ abbrev toIdentity : TwoModifications.{u} where
 that tag, `Hᵖ(X', ℱ) = 0` for every quasi-coherent `𝒪_{X'}`-module `ℱ` and every `p > 1`: the
 morphism `f' = g ≫ f` is proper onto the affine Noetherian base `Spec(A)` and all of its fibres
 have dimension at most one. -/
-theorem isZero_cohomology_one_lt' (F : S.X'.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
-    IsZero (((moduleGlobalSections S.X').rightDerivedPlus p).obj F) :=
+theorem _root_.Stacks.AlgebraicGeometry.SemistableReduction.TwoModifications.isZero_cohomology_one_lt' (F : S.X'.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
+    IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus (Stacks.AlgebraicGeometry.moduleGlobalSections S.X') p)).obj F) :=
   isZero_rightDerivedPlus_moduleGlobalSections_of_noetherian_affine_base S.f'
     (d := 1) (fun y => by simpa using S.topologicalKrullDim_fiber_f'_le_one y) F p (by omega)
 
@@ -177,8 +179,8 @@ that tag, `Hᵖ(X, ℱ) = 0` for every quasi-coherent `𝒪_X`-module `ℱ` and 
 Applied to `ℱ = g_*𝒪_{X'} = 𝒪_X` in degree two this is the vanishing that makes the second Leray
 edge map of `g` surjective, which is the right-hand exactness of the short exact sequence of
 [Stacks, Tag 0AXF]. -/
-theorem isZero_cohomology_one_lt (F : S.X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus p).obj F) := by
+theorem _root_.Stacks.AlgebraicGeometry.SemistableReduction.TwoModifications.isZero_cohomology_one_lt (F : S.X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : 1 < p) :
+    IsZero (((Stacks.CategoryTheory.Functor.rightDerivedPlus (Stacks.AlgebraicGeometry.moduleGlobalSections S.X) p)).obj F) := by
   refine isZero_rightDerivedPlus_moduleGlobalSections_of_noetherian_affine_base S.f
     (d := 1) (fun y => ?_) F p (by omega)
   have h : topologicalKrullDim ((𝟙 S.X ≫ S.f).fiber y) ≤ 1 :=

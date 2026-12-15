@@ -57,9 +57,10 @@ A bound on the cardinality of `R` implies it,
 * [Stacks Project, Tag 0ANM](https://stacks.math.columbia.edu/tag/0ANM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
@@ -165,7 +166,7 @@ theorem exists_isPullback_formalSpectrumMap_of_ringEquiv (hR : IsWeaklyAdmissibl
     (he₀ : e₀.toRingHom.comp (Ideal.quotientMap (J₀.val.map f) f Ideal.le_comap_map) =
       ((BigFppfOver.toScheme B S hS).map q).appTop.hom.comp
         (Scheme.ΓSpecIso (.of (R ⧸ J₀.val))).inv.hom) :
-    ∃ p, IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+    ∃ p, IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
       (formalSpectrumMap hR g) (formalSpectrumInclusion D (OrderDual.toDual J₀)) := by
   have hJK := le_comap_kerProjectionIdeal f g hg J₀
   let u₀ : R ⧸ J₀.val →+* CompletionOver f ⧸ (kerProjectionIdeal f J₀).val :=
@@ -188,14 +189,14 @@ theorem exists_isPullback_formalSpectrumMap_of_ringEquiv (hR : IsWeaklyAdmissibl
   obtain ⟨eSite, heSite⟩ := exists_iso_comp_eq_of_toScheme_iso q
     ((BigAffineFppf.inclusion B S hS).map (g.stageMap J₀ (kerProjectionIdeal f J₀) hJK)) eSch heSch
   refine ⟨_, (isPullback_formalSpectrumMap_kerProjection f hR g hg J₀ hJK).flip.of_iso'
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).mapIso eSite)
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).mapIso eSite)
     (Iso.refl _) (Iso.refl _) (Iso.refl _) (Category.comp_id _).symm ?_
     ((Category.id_comp _).trans (Category.comp_id _).symm)
     ((Category.id_comp _).trans (Category.comp_id _).symm)⟩
-  change (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map eSite.hom ≫
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  change (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map eSite.hom ≫
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((BigAffineFppf.inclusion B S hS).map (g.stageMap J₀ (kerProjectionIdeal f J₀) hJK)) =
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q ≫ 𝟙 _
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q ≫ 𝟙 _
   rw [Category.comp_id, ← CategoryTheory.Functor.map_comp, heSite]
 
 /-- **The essential-surjectivity half of Stacks 0AN8.** Let `R` be a weakly admissible
@@ -225,7 +226,7 @@ theorem exists_etale_completion_formalSpectrum (hR : IsWeaklyAdmissible R)
   let q₀ : W₀ ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage J₀) :=
     hvAff.rep.snd (formalSpectrumInclusion D J₀)
   have hpb : IsPullback (hvAff.rep.fst (formalSpectrumInclusion D J₀))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q₀) v
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q₀) v
       (formalSpectrumInclusion D J₀) :=
     hvAff.rep.isPullback (formalSpectrumInclusion D J₀)
   have : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q₀) :=
@@ -261,3 +262,4 @@ end Main
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

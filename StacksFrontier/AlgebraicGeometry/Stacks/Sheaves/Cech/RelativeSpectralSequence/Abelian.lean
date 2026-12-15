@@ -39,20 +39,20 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 /-- The first page, first-quadrant vanishing and finite abutment of the relative Čech spectral
 sequence of a `1`-morphism `f` of categories fibred in groupoids and an abelian sheaf `𝓕`. -/
 public structure SpectralSequenceData
-    [HasSheafify (BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}]
-    [HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a})]
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}]
+    [HasExt.{b} (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a})]
     [∀ n : ℕ, HasSheafify
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
         AddCommGrpCat.{a}]
     [∀ n : ℕ, HasExt.{b} (Sheaf
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
       AddCommGrpCat.{a})]
-    (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}) where
+    (𝓕 : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}) where
   /-- Each projection from the Čech nerve induces restriction of sheaves. -/
   continuous (n : ℕ) :
     (Tuple.projection q f n).IsContinuous
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
-      (BigFppfOver.associatedTopology B S hS q τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
   /-- A spectral sequence starting at its first page. -/
   sequence : CohomologicalSpectralSequence AddCommGrpCat.{b} 1
   /-- The first page is cohomology on the terms of the Čech nerve. -/
@@ -60,45 +60,45 @@ public structure SpectralSequenceData
     letI := continuous i
     (sequence.page 1).X ((i : ℤ), (j : ℤ)) ≅
       (Sheaf.functorH
-        (BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ) j).obj
+        (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ) j).obj
         (((Tuple.projection q f i).sheafPushforwardContinuous AddCommGrpCat.{a}
-            (BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
-            (BigFppfOver.associatedTopology B S hS q τ)).obj 𝓕)
+            (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
+            (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)).obj 𝓕)
   /-- All terms outside the first quadrant vanish. -/
   firstQuadrant (i j : ℤ) (h : (i < 0) ∨ (j < 0)) :
     IsZero ((sequence.page 1).X (i, j))
   /-- The finite filtration abuts to target-site cohomology. -/
   abutment : Stacks.RelativeLeray.AbutsTo sequence (fun n : ℤ =>
     if n < 0 then (⊥_ AddCommGrpCat.{b}) else
-      (Sheaf.functorH (BigFppfOver.associatedTopology B S hS q τ) n.toNat).obj 𝓕)
+      (Sheaf.functorH (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) n.toNat).obj 𝓕)
 
 private theorem exists_spectralSequenceData_of_largeCoefficients
-    [HasSheafify (BigFppfOver.associatedTopology B S hS q τ)
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ a}]
-    [HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    [HasExt.{b} (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ a})]
     [∀ n : ℕ, HasSheafify
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
         AddCommGrpCat.{max vᵤ vₓ wₓ a}]
     [∀ n : ℕ, HasExt.{b} (Sheaf
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
         AddCommGrpCat.{max vᵤ vₓ wₓ a})]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hf : p.IsFibredOneMorphism q f) [f.Faithful] [HasEqualizers 𝒰]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) [f.Faithful] [HasEqualizers 𝒰]
     (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
-      Sieve.generate R ∈ BigFppfOver.associatedTopology B S hS q τ x ∧
+      Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
         ∀ ⦃y : 𝒳⦄ (g : y ⟶ x), R g → ∃ z : 𝒰, Nonempty (y ≅ f.obj z))
-    (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    (𝓕 : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ a}) :
     Nonempty (SpectralSequenceData (B := B) (S := S) (hS := hS)
       (q := q) (f := f) (τ := τ) 𝓕) := by
-  let : EnoughInjectives (Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+  let : EnoughInjectives (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ a}) :=
     enoughInjectives_of_site_size.{vₓ, wₓ, max vᵤ a}
-      (BigFppfOver.associatedTopology B S hS q τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
   let I := injectiveResolution 𝓕
   have hcontinuous := tuple_projection_continuous_cocontinuous q f
-    (hf.comp_eq.symm ▸ hp) hq (BigFppfOver.baseOverTopology B S hS τ)
+    (hf.comp_eq.symm ▸ hp) hq (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
   obtain ⟨E, hpage, hquad, habut⟩ :=
     exists_cechSpectralSequence.{u, wᵤ, wₓ, vᵤ, vₓ, a, b}
       B S hS p q f τ hp hq hf hcover 𝓕 I
@@ -118,22 +118,22 @@ site of `S`, with equalizers in `𝒰` and image covering `𝒳` locally, there 
 spectral sequence `E₁^{i,j} = Hʲ((𝒰ᵢ)_τ, fᵢ⁻¹𝓕) ⇒ Hⁱ⁺ʲ(𝒳_τ, 𝓕)`. -/
 @[stacks 06XF]
 public theorem exists_spectralSequenceData
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hf : p.IsFibredOneMorphism q f) [f.Faithful] [HasEqualizers 𝒰]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) [f.Faithful] [HasEqualizers 𝒰]
     (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
-      Sieve.generate R ∈ BigFppfOver.associatedTopology B S hS q τ x ∧
+      Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
         ∀ ⦃y : 𝒳⦄ (g : y ⟶ x), R g → ∃ z : 𝒰, Nonempty (y ≅ f.obj z))
-    [HasSheafify (BigFppfOver.associatedTopology B S hS q τ)
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ a}]
-    [HasExt.{b} (Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    [HasExt.{b} (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ a})]
     [∀ n : ℕ, HasSheafify
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
         AddCommGrpCat.{max vᵤ vₓ wₓ a}]
     [∀ n : ℕ, HasExt.{b} (Sheaf
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
         AddCommGrpCat.{max vᵤ vₓ wₓ a})]
-    (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    (𝓕 : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max vᵤ vₓ wₓ a}) :
     Nonempty (SpectralSequenceData (B := B) (S := S) (hS := hS)
       (q := q) (f := f) (τ := τ) 𝓕) :=
@@ -208,16 +208,16 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   (r : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (f : U ⥤ X) (g : X ⥤ Y)
   (τ : AlgebraicGeometry.SiteKind)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-  (hf : p.IsFibredOneMorphism q f) (hg : q.IsFibredOneMorphism r g)
-  [HasSheafify (BigFppfOver.associatedTopology B S hS q τ)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+  (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
+  [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
     AddCommGrpCat.{max uU uX vX w}]
-  [HasSheafify (BigFppfOver.associatedTopology B S hS r τ)
+  [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ)
     AddCommGrpCat.{max uU uX vX w}]
   [∀ P : Xᵒᵖ ⥤ AddCommGrpCat.{max uU uX vX w}, g.op.HasPointwiseRightKanExtension P]
   [∀ (n : ℕ) (P : (Tuple q f n)ᵒᵖ ⥤ AddCommGrpCat.{max uU uX vX w}),
     (Tuple.projection q f n ⋙ g).op.HasPointwiseRightKanExtension P]
-  (F : Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+  (F : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
     AddCommGrpCat.{max uU uX vX w})
 
 include hp hq hr hf hg in
@@ -227,30 +227,30 @@ inverse image of `𝓕` on the `n`-th term of the Čech nerve, so its `k`-th hom
 higher direct image of that inverse image. -/
 private def pushforwardColumnIso
     [f.Faithful] [HasEqualizers U]
-    [∀ n : ℕ, HasSheafify (BigFppfOver.associatedTopology B S hS
+    [∀ n : ℕ, HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS
       (Tuple.projection q f n ⋙ q) τ) AddCommGrpCat.{max uU uX vX w}]
-    [∀ n : ℕ, EnoughInjectives (Sheaf (BigFppfOver.associatedTopology B S hS
+    [∀ n : ℕ, EnoughInjectives (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS
       (Tuple.projection q f n ⋙ q) τ) AddCommGrpCat.{max uU uX vX w})]
     (I : InjectiveResolution F) (n k : ℕ) :
     letI := cechSheafComplexFunctor_additive.{u, vU, vX, uU, uX, w} B S hS q f τ
     let fn := Tuple.projection q f n
-    let JX := BigFppfOver.associatedTopology B S hS q τ
-    let JY := BigFppfOver.associatedTopology B S hS r τ
-    let Jn := BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
+    let JX := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ
+    let JY := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ
+    let Jn := AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (fn ⋙ q) τ
     letI : fn.IsContinuous Jn JX :=
       (tuple_projection_continuous_cocontinuous q f (hf.comp_eq.symm ▸ hp) hq
-        (BigFppfOver.baseOverTopology B S hS τ) n).1
+        (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) n).1
     letI : fn.IsCocontinuous Jn JX :=
       (tuple_projection_continuous_cocontinuous q f (hf.comp_eq.symm ▸ hp) hq
-        (BigFppfOver.baseOverTopology B S hS τ) n).2
+        (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) n).2
     letI : q.IsFibered := hq.isFibered
     letI : r.IsFibered := hr.isFibered
     letI : g.IsContinuous JX JY :=
       (hg.isContinuous_and_isCocontinuous_inheritedTopology
-        (BigFppfOver.baseOverTopology B S hS τ)).1
+        (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)).1
     letI : g.IsCocontinuous JX JY :=
       (hg.isContinuous_and_isCocontinuous_inheritedTopology
-        (BigFppfOver.baseOverTopology B S hS τ)).2
+        (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)).2
     letI : (fn ⋙ g).IsContinuous Jn JY := Functor.isContinuous_comp fn g Jn JX JY
     letI : (fn ⋙ g).IsCocontinuous Jn JY := isCocontinuous_comp fn g Jn JX
     letI : (g.sheafPushforwardCocontinuous AddCommGrpCat.{max uU uX vX w} JX JY).Additive :=
@@ -270,15 +270,15 @@ private def pushforwardColumnIso
         ((fn.sheafPushforwardContinuous AddCommGrpCat.{max uU uX vX w} Jn JX).obj F) := by
   letI := cechSheafComplexFunctor_additive.{u, vU, vX, uU, uX, w} B S hS q f τ
   intro fn JX JY Jn Γ G
-  have hp' : (f ⋙ q).IsFiberedInGroupoids := hf.comp_eq.symm ▸ hp
+  have hp' : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)) := hf.comp_eq.symm ▸ hp
   have htop := tuple_projection_continuous_cocontinuous q f hp' hq
-    (BigFppfOver.baseOverTopology B S hS τ) n
+    (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) n
   letI : fn.IsContinuous Jn JX := htop.1
   letI : fn.IsCocontinuous Jn JX := htop.2
   letI : q.IsFibered := hq.isFibered
   letI : r.IsFibered := hr.isFibered
   have hgtop := hg.isContinuous_and_isCocontinuous_inheritedTopology
-    (BigFppfOver.baseOverTopology B S hS τ)
+    (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
   letI : g.IsContinuous JX JY := hgtop.1
   letI : g.IsCocontinuous JX JY := hgtop.2
   letI : (fn ⋙ g).IsContinuous Jn JY := Functor.isContinuous_comp fn g Jn JX JY
@@ -302,7 +302,7 @@ private def pushforwardColumnIso
       B S hS (fn ⋙ q) q fn (B.baseTopology τ) hpn hq rfl (I.cocomplex.X j)
   letI : Q.PreservesHomology := by
     have := hfn.preservesFiniteLimits_inverseImage
-      (BigFppfOver.baseOverTopology B S hS τ) AddCommGrpCat.{max uU uX vX w}
+      (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) AddCommGrpCat.{max uU uX vX w}
     infer_instance
   let In := mapInjectiveResolution Q I hI
   let R := cechSheafComplexFunctor.{u, vU, vX, uU, uX, w} B S hS q f τ
@@ -346,41 +346,41 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 sequence of a `1`-morphism `f` of categories fibred in groupoids, an abelian sheaf `𝓕` on the
 target of `f`, and a further `1`-morphism `g` along which the direct images are taken. -/
 public structure PushforwardSpectralSequenceData
-    [HasSheafify (BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}]
-    [HasSheafify (BigFppfOver.associatedTopology B S hS r τ) AddCommGrpCat.{a}]
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}]
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) AddCommGrpCat.{a}]
     [∀ n : ℕ, HasSheafify
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
         AddCommGrpCat.{a}]
     [∀ P : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{a}, g.op.HasPointwiseRightKanExtension P]
     [∀ (n : ℕ) (P : (Tuple q f n)ᵒᵖ ⥤ AddCommGrpCat.{a}),
       (Tuple.projection q f n ⋙ g).op.HasPointwiseRightKanExtension P]
-    (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}) where
+    (𝓕 : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a}) where
   /-- Each projection from the Čech nerve induces restriction of sheaves. -/
   continuous (n : ℕ) :
     (Tuple.projection q f n).IsContinuous
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
-      (BigFppfOver.associatedTopology B S hS q τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
   /-- Each projection from the Čech nerve induces a direct image of sheaves. -/
   cocontinuous (n : ℕ) :
     (Tuple.projection q f n).IsCocontinuous
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
-      (BigFppfOver.associatedTopology B S hS q τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
   /-- The `1`-morphism `g` induces a direct image of sheaves. -/
   gCocontinuous :
-    g.IsCocontinuous (BigFppfOver.associatedTopology B S hS q τ)
-      (BigFppfOver.associatedTopology B S hS r τ)
+    g.IsCocontinuous (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ)
   /-- Abelian sheaves on each term of the Čech nerve have enough injectives, which is what
   makes the higher direct images along the terms of the nerve defined. -/
   enoughInjectives (n : ℕ) :
-    EnoughInjectives (Sheaf (BigFppfOver.associatedTopology B S hS
+    EnoughInjectives (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS
       (Tuple.projection q f n ⋙ q) τ) AddCommGrpCat.{a})
   /-- Abelian sheaves on the target of `f` have enough injectives, which is what makes the
   higher direct images along `g` defined. -/
   enoughInjectivesSource :
-    EnoughInjectives (Sheaf (BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a})
+    EnoughInjectives (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) AddCommGrpCat.{a})
   /-- A spectral sequence of abelian sheaves on the site of `𝒴`, starting at its first page. -/
   sequence : CohomologicalSpectralSequence
-    (Sheaf (BigFppfOver.associatedTopology B S hS r τ) AddCommGrpCat.{a}) 1
+    (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) AddCommGrpCat.{a}) 1
   /-- The first page is the higher direct image along `g ∘ fᵢ` of the inverse image of `𝓕` on
   the `i`-th term of the Čech nerve. -/
   pageOneIso (i j : ℕ) :
@@ -389,21 +389,21 @@ public structure PushforwardSpectralSequenceData
     letI := gCocontinuous
     letI := enoughInjectives i
     letI : (Tuple.projection q f i ⋙ g).IsCocontinuous
-        (BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
-        (BigFppfOver.associatedTopology B S hS r τ) :=
+        (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
+        (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) :=
       isCocontinuous_comp (Tuple.projection q f i) g
-        (BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
-        (BigFppfOver.associatedTopology B S hS q τ)
+        (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
+        (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
     letI := additive_pushforwardCocontinuous AddCommGrpCat.{a}
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
-      (BigFppfOver.associatedTopology B S hS r τ) (Tuple.projection q f i ⋙ g)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) (Tuple.projection q f i ⋙ g)
     (sequence.page 1).X ((i : ℤ), (j : ℤ)) ≅
       (((Tuple.projection q f i ⋙ g).sheafPushforwardCocontinuous AddCommGrpCat.{a}
-          (BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
-          (BigFppfOver.associatedTopology B S hS r τ)).rightDerived j).obj
+          (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
+          (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ)).rightDerived j).obj
         (((Tuple.projection q f i).sheafPushforwardContinuous AddCommGrpCat.{a}
-            (BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
-            (BigFppfOver.associatedTopology B S hS q τ)).obj 𝓕)
+            (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f i ⋙ q) τ)
+            (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)).obj 𝓕)
   /-- All terms outside the first quadrant vanish. -/
   firstQuadrant (i j : ℤ) (h : (i < 0) ∨ (j < 0)) :
     IsZero ((sequence.page 1).X (i, j))
@@ -412,13 +412,13 @@ public structure PushforwardSpectralSequenceData
     letI := gCocontinuous
     letI := enoughInjectivesSource
     letI := additive_pushforwardCocontinuous AddCommGrpCat.{a}
-      (BigFppfOver.associatedTopology B S hS q τ)
-      (BigFppfOver.associatedTopology B S hS r τ) g
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) g
     Stacks.RelativeLeray.AbutsTo sequence (fun n : ℤ =>
       if n < 0 then 0 else
         ((g.sheafPushforwardCocontinuous AddCommGrpCat.{a}
-          (BigFppfOver.associatedTopology B S hS q τ)
-          (BigFppfOver.associatedTopology B S hS r τ)).rightDerived n.toNat).obj 𝓕)
+          (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+          (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ)).rightDerived n.toNat).obj 𝓕)
 
 /-- Let `f : 𝒰 ⥤ 𝒳` and `g : 𝒳 ⥤ 𝒴` be `1`-morphisms of categories fibred in groupoids over the
 big fppf site of `S`, with `f` faithful, with equalizers in `𝒰` and with the image of `f` covering
@@ -427,53 +427,53 @@ spectral sequence of abelian sheaves on `𝒴_τ` with first page `E₁^{i,j} = 
 abutting to `Rⁱ⁺ʲ g_* 𝓕`. -/
 @[stacks 072D]
 public theorem exists_pushforwardSpectralSequenceData
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-    (hf : p.IsFibredOneMorphism q f) (hg : q.IsFibredOneMorphism r g)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (hg : (CategoryTheory.Functor.IsFibredOneMorphism q r g))
     [f.Faithful] [HasEqualizers 𝒰]
     (hcover : ∀ x : 𝒳, ∃ R : Presieve x,
-      Sieve.generate R ∈ BigFppfOver.associatedTopology B S hS q τ x ∧
+      Sieve.generate R ∈ AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ x ∧
         ∀ ⦃y : 𝒳⦄ (k : y ⟶ x), R k → ∃ z : 𝒰, Nonempty (y ≅ f.obj z))
-    [HasSheafify (BigFppfOver.associatedTopology B S hS q τ)
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}]
-    [HasSheafify (BigFppfOver.associatedTopology B S hS r τ)
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ)
       AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}]
     [∀ n : ℕ, HasSheafify
-      (BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS (Tuple.projection q f n ⋙ q) τ)
         AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}]
     [∀ P : 𝒳ᵒᵖ ⥤ AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a},
       g.op.HasPointwiseRightKanExtension P]
     [∀ (n : ℕ) (P : (Tuple q f n)ᵒᵖ ⥤ AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}),
       (Tuple.projection q f n ⋙ g).op.HasPointwiseRightKanExtension P]
-    (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    (𝓕 : Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}) :
     Nonempty (PushforwardSpectralSequenceData (B := B) (S := S) (hS := hS)
       (q := q) (r := r) (f := f) (g := g) (τ := τ) 𝓕) := by
-  have hp' : (f ⋙ q).IsFiberedInGroupoids := hf.comp_eq.symm ▸ hp
+  have hp' : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)) := hf.comp_eq.symm ▸ hp
   have hcont := tuple_projection_continuous_cocontinuous q f hp' hq
-    (BigFppfOver.baseOverTopology B S hS τ)
+    (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
   let : q.IsFibered := hq.isFibered
   let : r.IsFibered := hr.isFibered
   have hgtop := hg.isContinuous_and_isCocontinuous_inheritedTopology
-    (BigFppfOver.baseOverTopology B S hS τ)
-  let : g.IsContinuous (BigFppfOver.associatedTopology B S hS q τ)
-    (BigFppfOver.associatedTopology B S hS r τ) := hgtop.1
-  let : g.IsCocontinuous (BigFppfOver.associatedTopology B S hS q τ)
-    (BigFppfOver.associatedTopology B S hS r τ) := hgtop.2
-  let : EnoughInjectives (Sheaf (BigFppfOver.associatedTopology B S hS q τ)
+    (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
+  let : g.IsContinuous (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+    (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) := hgtop.1
+  let : g.IsCocontinuous (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+    (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) := hgtop.2
+  let : EnoughInjectives (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
       AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}) :=
     enoughInjectives_of_site_size.{v₂, w₂, max v₁ w₁ v₃ w₃ a}
-      (BigFppfOver.associatedTopology B S hS q τ)
-  have hEI : ∀ n : ℕ, EnoughInjectives (Sheaf (BigFppfOver.associatedTopology B S hS
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+  have hEI : ∀ n : ℕ, EnoughInjectives (Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS
       (Tuple.projection q f n ⋙ q) τ) AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}) := fun n =>
     enoughInjectives_of_site_size.{max v₁ v₂ w₂, max w₁ w₂, max v₃ w₃ a} _
   let := cechSheafComplexFunctor_additive.{u, w₁, w₂, v₁, v₂, max w₁ v₃ w₃ a} B S hS q f τ
   let Γ := g.sheafPushforwardCocontinuous AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}
-    (BigFppfOver.associatedTopology B S hS q τ)
-    (BigFppfOver.associatedTopology B S hS r τ)
+    (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+    (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ)
   let : Γ.Additive :=
     additive_pushforwardCocontinuous AddCommGrpCat.{max v₁ w₁ v₂ w₂ v₃ w₃ a}
-      (BigFppfOver.associatedTopology B S hS q τ)
-      (BigFppfOver.associatedTopology B S hS r τ) g
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ)
+      (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS r τ) g
   let I := injectiveResolution 𝓕
   obtain ⟨E, hpage, hquad, habut⟩ :=
     exists_spectralSequence_of_natFunctorResolution Γ
@@ -521,7 +521,7 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 over the big fppf site of `S` and one of the five topologies `τ`: the underlying sheaf of rings
 of the structure sheaf of **Stacks 06TV**. -/
 public noncomputable abbrev moduleRingSheaf {𝒜 : Type v} [Category.{w} 𝒜]
-    (p : 𝒜 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒜 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : AlgebraicGeometry.SiteKind) :
     Sheaf (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ) RingCat.{u} :=
   AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (B.baseTopology τ)
@@ -537,7 +537,7 @@ variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   {𝒜 : Type v₁} [Category.{w₁} 𝒜] {ℬ : Type v₂} [Category.{w₂} ℬ]
   (p : 𝒜 ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (q : ℬ ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (F : 𝒜 ⥤ ℬ) (hF : F ⋙ q = p) (τ : AlgebraicGeometry.SiteKind)
 
 /-- The structure sheaf of rings of the source of a `1`-morphism of categories fibred in

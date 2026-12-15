@@ -45,7 +45,7 @@ at the canonical derived tensor product of [Stacks, Tag 06YU]).
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.ProperSupportPerfection (derivedPushforwardOX)
 open Stacks.Cohomology.PerfectPushforward (FlatProperSupportComplex)
 
@@ -70,7 +70,7 @@ constraint of [Stacks, Tag 0FPT], the comparison of the two canonical derived te
 and the canonical map of [Stacks, Tag 08I1], which is invertible for perfect `E`. -/
 def derivedSheafHomObjIsoDualTensor (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) :
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.toRingedSpace.sheaf).obj
         (Stacks.SheafOfModules.derivedDual X.toRingedSpace.sheaf E)).obj
         (DerivedCategory.Q.obj G) ≅ derivedSheafHomObj (X := X) E G :=
@@ -93,12 +93,12 @@ perfect object of `D(𝒪_S)`, with `Rf_*` the derived direct image
 The source's proof: `E^∨` is perfect and `RSheafHom(E, 𝒢) ≅ E^∨ ⊗^L 𝒢` by [Stacks, Tag 08DQ]
 (`derivedSheafHomObjIsoDualTensor`), and [Stacks, Tag 0DJQ] applies to `(E^∨, 𝒢)`. -/
 @[stacks 0DJR]
-theorem isPerfect_derivedPushforward_derivedSheafHom_of_flatProperSupport [IsNoetherian S]
+theorem isPerfect_derivedPushforward_derivedSheafHom_of_flatProperSupport [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (G : CochainComplex (OXMod.{u, u} X.toRingedSpace) ℤ)
-    (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (hG : FlatProperSupportComplex f G) :
-    RingedSpace.IsPerfect (X := S.toRingedSpace)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E) (hG : FlatProperSupportComplex f G) :
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforwardOX f).obj (derivedSheafHomObj (X := X) E G)) :=
   (Stacks.Cohomology.PerfectPushforward.isPerfect_derivedPushforward_derivedTensor_of_isPerfect f
       (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.toRingedSpace.sheaf)

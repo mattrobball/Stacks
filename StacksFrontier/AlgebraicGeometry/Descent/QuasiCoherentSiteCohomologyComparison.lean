@@ -81,12 +81,13 @@ already in the library.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Adequate
 open Stacks.Cohomology.TerminalCohomology
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -96,8 +97,8 @@ namespace AlgebraicGeometry
 
 section BigSite
 
-variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] (τ : CoveringTopology)
-  (B : BigSite.{u} τ) (hS : S.size < cutoff τ B)
+variable (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] (τ : CoveringTopology)
+  (B : BigSite.{u} τ) (hS : (AlgebraicGeometry.Scheme.size S) < cutoff τ B)
 
 attribute [local instance] Stacks.Topology.hasExt_sheafOpens
   Stacks.Topology.enoughInjectives_sheafOpens
@@ -143,7 +144,7 @@ end BigSite
 
 section SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
   [F.IsQuasicoherent]
 
 attribute [local instance] Stacks.Topology.hasExt_sheafOpens
@@ -187,7 +188,7 @@ end SmallZariski
 
 section SmallEtale
 
-variable (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
+variable (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent]
 
 attribute [local instance] Stacks.Topology.hasExt_sheafOpens
   Stacks.Topology.enoughInjectives_sheafOpens
@@ -219,7 +220,7 @@ public def smallEtaleQuasiCoherentSiteCohomologyAddEquiv (p : ℕ) :
   (h'AddEquivH (Opens.grothendieckTopology S)
         ((SheafOfModules.toSheaf S.ringCatSheaf).obj F) p ⊤ topIsTerminal).symm.trans
     (((smallEtaleQuasiCoherentGlobalCohomologyIso S F p).addCommGroupIsoToAddEquiv).trans
-      (h'AddEquivH (Scheme.smallEtaleTopology S) (smallEtaleAssociatedSheaf S F) p _
+      (h'AddEquivH (AlgebraicGeometry.Scheme.smallEtaleTopology S) (smallEtaleAssociatedSheaf S F) p _
         (isTerminal_opensToEtale_top S)))
 
 end SmallEtale
@@ -228,7 +229,7 @@ end SmallEtale
 
 section Chain
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (F : S.Modules)
   [F.IsQuasicoherent]
 
 attribute [local instance] Stacks.Topology.hasExt_sheafOpens
@@ -263,3 +264,4 @@ end Chain
 end AlgebraicGeometry
 
 end
+end Stacks

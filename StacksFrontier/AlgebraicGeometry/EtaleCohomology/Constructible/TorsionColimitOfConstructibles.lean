@@ -93,17 +93,19 @@ presentation `h093C`.
 * [Stacks Project, Tag 0F0M](https://stacks.math.columbia.edu/tag/0F0M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -212,3 +214,4 @@ public theorem exists_isFilteredColimit_isConstructibleAbelianSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

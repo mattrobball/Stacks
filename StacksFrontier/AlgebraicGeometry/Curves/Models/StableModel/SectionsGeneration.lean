@@ -131,14 +131,14 @@ theorem exists_projectiveSpace_pullback_iso
       (structureSheafRing S.X.toRingedSpace).property M]
     (L₀ : Y₀.Modules) [SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
       (structureSheafRing Y₀.toRingedSpace).property L₀]
-    (hL₀ : Scheme.Modules.IsAmple Y₀ L₀)
+    (hL₀ : AlgebraicGeometry.Scheme.Modules.IsAmple Y₀ L₀)
     (α : (Scheme.Modules.pullback c₀).obj L₀ ≅ (Scheme.Modules.pullback S.specialFiberι).obj M) :
     ∃ (L₀' : Y₀.Modules) (_ : SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
         (structureSheafRing Y₀.toRingedSpace).property L₀')
       (P : Scheme.{u}) (q : P ⟶ Spec (.of S.R)) (_ : IsProper q) (_ : IsLocallyNoetherian P)
       (φ : S.X ⟶ P) (A : P.Modules) (_ : SheafOfModules.IsInvertible P.toRingedSpace.presheaf
         (structureSheafRing P.toRingedSpace).property A),
-      Scheme.Modules.IsAmple Y₀ L₀' ∧ φ ≫ q = S.X_to_R ∧ Scheme.Modules.IsAmple P A ∧
+      AlgebraicGeometry.Scheme.Modules.IsAmple Y₀ L₀' ∧ φ ≫ q = S.X_to_R ∧ AlgebraicGeometry.Scheme.Modules.IsAmple P A ∧
         Nonempty ((Scheme.Modules.pullback c₀).obj L₀' ≅
           (Scheme.Modules.pullback S.specialFiberι).obj ((Scheme.Modules.pullback φ).obj A)) := by
   classical
@@ -168,16 +168,16 @@ theorem exists_projectiveSpace_pullback_iso
   -- `H¹` of the restriction of `F` to the special fibre vanishes
   have hdim : topologicalKrullDim S.specialFiber ≤ 1 :=
     (S.toRegularModelSituation.topologicalKrullDim_specialFiber S.nonempty_specialFiber).le
-  have hH1k : IsZero (((moduleGlobalSections S.specialFiber).rightDerived 1).obj
+  have hH1k : IsZero (((AlgebraicGeometry.moduleGlobalSections S.specialFiber).rightDerived 1).obj
       ((Scheme.Modules.pullback S.specialFiberι).obj F)) :=
     have : SheafOfModules.IsInvertible Y₀.toRingedSpace.presheaf
         (structureSheafRing Y₀.toRingedSpace).property L₀' := hL₀'inv
     IsZero.of_iso (hc₀.isZero_rightDerived_one_pullback hdim L₀' hH1)
-      (((moduleGlobalSections S.specialFiber).rightDerived 1).mapIso β.symm)
+      (((AlgebraicGeometry.moduleGlobalSections S.specialFiber).rightDerived 1).mapIso β.symm)
   -- sections of the restriction lift
   have hsurj := @surjective_pullbackGlobalSections_specialFiberι S F hFinv hH1k
   -- lifts of the pulled-back generators generate `F`
-  choose s hs using fun j ↦ hsurj (β.hom.app ⊤ (pullbackGlobalSections c₀ L₀' (t j)))
+  choose s hs using fun j ↦ hsurj (β.hom.app ⊤ (AlgebraicGeometry.pullbackGlobalSections c₀ L₀' (t j)))
   have hgen : Stacks.ProjectiveFromSections.GeneratesStalks s :=
     generatesStalks_of_forall_specialFiber S F s fun z ↦ by
       obtain ⟨j, hj⟩ :=
@@ -193,17 +193,17 @@ theorem exists_projectiveSpace_pullback_iso
     Stacks.TwistPullbackPinned.exists_hom_over_and_iso_pullback_twistingSheafAtUniverse s hgen
       S.X_to_R
   have := hα'
-  have : IsProper (projectiveSpaceOver m (Spec (.of S.R)) ↘ Spec (.of S.R)) :=
-    isProper_projectiveSpaceOver m _
-  have hAinv : Stacks.Ample.IsInvertibleModule (projectiveSpaceOver m (Spec (.of S.R)))
+  have : IsProper (AlgebraicGeometry.projectiveSpaceOver m (Spec (.of S.R)) ↘ Spec (.of S.R)) :=
+    AlgebraicGeometry.isProper_projectiveSpaceOver m _
+  have hAinv : Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.projectiveSpaceOver m (Spec (.of S.R)))
       (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf m (Spec (.of S.R))) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback
-      (projectiveSpaceOver.toIntegralAtUniverse m (Spec (.of S.R)))
+      (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m (Spec (.of S.R)))
       (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} m)
-  refine ⟨L₀', hL₀'inv, projectiveSpaceOver m (Spec (.of S.R)),
-    projectiveSpaceOver m (Spec (.of S.R)) ↘ Spec (.of S.R), inferInstance,
+  refine ⟨L₀', hL₀'inv, AlgebraicGeometry.projectiveSpaceOver m (Spec (.of S.R)),
+    AlgebraicGeometry.projectiveSpaceOver m (Spec (.of S.R)) ↘ Spec (.of S.R), inferInstance,
     LocallyOfFiniteType.isLocallyNoetherian
-      (projectiveSpaceOver m (Spec (.of S.R)) ↘ Spec (.of S.R)),
+      (AlgebraicGeometry.projectiveSpaceOver m (Spec (.of S.R)) ↘ Spec (.of S.R)),
     p, Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf m (Spec (.of S.R)), hAinv,
     (Stacks.AmpleBridge.isAmple_iff_isAmple Y₀ L₀').mp
       (Stacks.AmplePositivePower.isAmple_tensorPowModule_of_isAmple L₀ n (by omega) hL₀s),
@@ -212,7 +212,7 @@ theorem exists_projectiveSpace_pullback_iso
       (Stacks.ProjectiveSpace.isAmple_projectiveSpaceTwistingSheaf m (Spec (.of S.R))),
     ⟨β ≪≫ (Scheme.Modules.pullback S.specialFiberι).mapIso ((asIso α').symm ≪≫
       ((Scheme.Modules.pullbackComp p
-        (projectiveSpaceOver.toIntegralAtUniverse m (Spec (.of S.R)))).app
+        (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse m (Spec (.of S.R)))).app
           (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} m)).symm)⟩⟩
 
 end Stacks.Models.RegularProperModelSituation

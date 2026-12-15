@@ -12,6 +12,7 @@ We also define relations among finite families of module elements (Stacks tag 07
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 variable (R : Type u) [Ring R] [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M]
@@ -209,6 +210,7 @@ theorem Module.exists_linearEquiv_directLimit_finitePresentation_max
     ⟨(ULift.moduleEquiv.symm.trans e : M ≃ₗ[R] Module.DirectLimit G f)⟩⟩
 
 namespace Module
+open scoped _root_.Module
 
 /-- `IsRelation f x` says that the coefficients `f` give a relation among the elements
 `x` of an `R`-module, i.e. `∑ i, f i • x i = 0`. -/
@@ -223,3 +225,4 @@ theorem isRelation_iff {R : Type*} [Semiring R] {M : Type*} [AddCommMonoid M] [M
     IsRelation f x ↔ ∑ i, f i • x i = 0 := Iff.rfl
 
 end Module
+end Stacks

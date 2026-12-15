@@ -63,8 +63,8 @@ def restrictDerivedDualIntoIso (V : X.Opens)
     (ω L : @DerivedCategory X.Modules _ _ (HasDerivedCategory.standard X.Modules)) :
     (@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard X.Modules) _ _ _
         (HasDerivedCategory.standard V.toScheme.Modules) (Scheme.Modules.restrictFunctor V.ι) _ _
-        _).obj (RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) ω L) ≅
-      RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite V.toScheme.sheaf)
+        _).obj (AlgebraicGeometry.RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite X.sheaf) ω L) ≅
+      AlgebraicGeometry.RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite V.toScheme.sheaf)
         ((@Functor.mapDerivedCategory _ _ _ (HasDerivedCategory.standard X.Modules) _ _ _
           (HasDerivedCategory.standard V.toScheme.Modules) (Scheme.Modules.restrictFunctor V.ι) _
             _ _).obj ω)
@@ -87,63 +87,63 @@ then `R𝓗om(F, ω_U^•) = R𝓗om(G, ω_X^•)|_U` since `ω_U^• = ω_X^•
 restriction to opens ([Stacks, Tag 08DL]), and
 `Stacks.Duality.Lichtenbaum.subsingleton_degreeZeroCompactSupport_shift_boundedCoherentDuality`
 applies. -/
-theorem subsingleton_compactSupportCohomology_of_iso_derivedDualInto [IsIntegral X] (d : ℕ)
+theorem subsingleton_compactSupportCohomology_of_iso_derivedDualInto [AlgebraicGeometry.IsIntegral X] (d : ℕ)
     (hd : topologicalKrullDim X = d) (V : X.Opens) (hV : ((V : Set X)ᶜ).Nonempty)
-    (F : V.toScheme.Modules) (hF : F.IsCoherent) :
+    (F : V.toScheme.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     letI := LocallyOfFiniteType.isLocallyNoetherian q
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace q
-    letI : IsNoetherian X := ⟨⟩
-    ∀ (L : BoundedCoherentDerived V), Nonempty (L.obj ≅ RingedSite.derivedDualInto
+    letI : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+    ∀ (L : AlgebraicGeometry.BoundedCoherentDerived V), Nonempty (L.obj ≅ AlgebraicGeometry.RingedSite.derivedDualInto
         (Stacks.SheafOfModules.ringedSite V.toScheme.sheaf)
-        (standardUpperShriekDualizingComplex (V.ι ≫ q)
-          (_root_.AlgebraicGeometry.openCompactification q V))
+        (AlgebraicGeometry.standardUpperShriekDualizingComplex (V.ι ≫ q)
+          (AlgebraicGeometry.openCompactification q V))
         ((@DerivedCategory.singleFunctor V.toScheme.Modules _ _
           (HasDerivedCategory.standard V.toScheme.Modules) 0).obj F)) →
-      Subsingleton (compactSupportCohomology
-        (_root_.AlgebraicGeometry.openCompactification q V) L (-(d : ℤ))) := by
+      Subsingleton (AlgebraicGeometry.compactSupportCohomology
+        (AlgebraicGeometry.openCompactification q V) L (-(d : ℤ))) := by
   let := LocallyOfFiniteType.isLocallyNoetherian q
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace q
-  let : IsNoetherian X := ⟨⟩
+  let : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   intro L ⟨eL⟩
   have := hF
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : F.IsFiniteType := hF.isFiniteType
-  obtain ⟨G, hGq, hGf, ⟨eG⟩⟩ := exists_finiteTypeQuasicoherent_extension V
+  obtain ⟨G, hGq, hGf, ⟨eG⟩⟩ := AlgebraicGeometry.exists_finiteTypeQuasicoherent_extension V
     (NoetherianSpace.isCompact _) F
-  have hG : G.IsCoherent :=
+  have hG : (Root.SheafOfModules.IsCoherent G) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType G
   have hsub := subsingleton_degreeZeroCompactSupport_shift_boundedCoherentDuality q d hd G hG V hV
   let := HasDerivedCategory.standard X.Modules
   let := HasDerivedCategory.standard V.toScheme.Modules
-  let K : BoundedCoherentDerived X :=
-    (boundedCoherentDuality X (isDualizingComplex_standardRelativeDualizingComplex q)).obj
+  let K : AlgebraicGeometry.BoundedCoherentDerived X :=
+    (boundedCoherentDuality X (AlgebraicGeometry.isDualizingComplex_standardRelativeDualizingComplex q)).obj
       (op ⟨(DerivedCategory.singleFunctor X.Modules 0).obj G,
-        derivedCategoryBBounded_singleFunctor_obj X G hG⟩)
+        AlgebraicGeometry.derivedCategoryBBounded_singleFunctor_obj X G hG⟩)
   let R := (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory
   let eF0 : R.obj ((DerivedCategory.singleFunctor X.Modules 0).obj G) ≅
       (DerivedCategory.singleFunctor V.toScheme.Modules 0).obj F :=
     ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategorySingleFunctor 0).app G ≪≫
       (DerivedCategory.singleFunctor V.toScheme.Modules 0).mapIso eG
-  let e3 : RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite V.toScheme.sheaf)
-        (standardUpperShriekDualizingComplex (V.ι ≫ q)
-          (_root_.AlgebraicGeometry.openCompactification q V))
+  let e3 : AlgebraicGeometry.RingedSite.derivedDualInto (Stacks.SheafOfModules.ringedSite V.toScheme.sheaf)
+        (AlgebraicGeometry.standardUpperShriekDualizingComplex (V.ι ≫ q)
+          (AlgebraicGeometry.openCompactification q V))
         ((DerivedCategory.singleFunctor V.toScheme.Modules 0).obj F) ≅ R.obj K.obj :=
     ((Stacks.SheafOfModules.derivedSheafHom V.toScheme.sheaf).mapIso
         eF0.op).app _ ≪≫
       ((Stacks.SheafOfModules.derivedSheafHom V.toScheme.sheaf).obj
         (op (R.obj ((DerivedCategory.singleFunctor X.Modules 0).obj G)))).mapIso
-          (standardUpperShriekDualizingComplexIso (V.ι ≫ q)
-            (_root_.AlgebraicGeometry.openCompactification q V)) ≪≫
-      (restrictDerivedDualIntoIso V (standardRelativeDualizingComplex q)
+          (AlgebraicGeometry.standardUpperShriekDualizingComplexIso (V.ι ≫ q)
+            (AlgebraicGeometry.openCompactification q V)) ≪≫
+      (restrictDerivedDualIntoIso V (AlgebraicGeometry.standardRelativeDualizingComplex q)
         ((DerivedCategory.singleFunctor X.Modules 0).obj G)).symm
-  let E : L⟦-(d : ℤ)⟧ ≅ (restrictBoundedCoherentLift V.ι).obj (K⟦-(d : ℤ)⟧) :=
-    ObjectProperty.isoMk _ (((boundedCoherentDerived V).ι.commShiftIso (-(d : ℤ))).app L ≪≫
+  let E : L⟦-(d : ℤ)⟧ ≅ (AlgebraicGeometry.restrictBoundedCoherentLift V.ι).obj (K⟦-(d : ℤ)⟧) :=
+    ObjectProperty.isoMk _ (((AlgebraicGeometry.boundedCoherentDerived V).ι.commShiftIso (-(d : ℤ))).app L ≪≫
       (shiftFunctor _ (-(d : ℤ))).mapIso (eL ≪≫ e3) ≪≫
       ((R.commShiftIso (-(d : ℤ))).app K.obj).symm ≪≫
-      R.mapIso (((boundedCoherentDerived X).ι.commShiftIso (-(d : ℤ))).app K).symm)
-  rw [compactSupportCohomology_openCompactification]
+      R.mapIso (((AlgebraicGeometry.boundedCoherentDerived X).ι.commShiftIso (-(d : ℤ))).app K).symm)
+  rw [AlgebraicGeometry.compactSupportCohomology_openCompactification]
   exact (Iso.homCongr (Iso.refl _)
-    ((CompactificationData.ofOpenImmersion V.ι q).shriekImage.mapIso E)).subsingleton
+    ((CategoryTheory.CompactificationData.ofOpenImmersion V.ι q).shriekImage.mapIso E)).subsingleton
 
 end Stacks.Duality.Lichtenbaum
 

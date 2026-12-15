@@ -104,6 +104,7 @@ literal definitional equalities.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open Algebra TensorProduct
 
@@ -876,7 +877,7 @@ theorem bridge_surj_comm :
     change (algebraMap (alphaPrime (R := R) (S := S) R').toExtension.Ring (R' ⊗[R] S)) q = _
     exact Algebra.Generators.algebraMap_apply (alphaPrime (R := R) (S := S) R') q
   have hBc : ∀ p : MvPolynomial S R, (surjBc (R := R) (S := S) R') ((1:R') ⊗ₜ[R] p)
-      = algebraMap S (R' ⊗[R] S) (MvPolynomial.aeval id p) := fun p => by
+      = algebraMap S (R' ⊗[R] S) (MvPolynomial.aeval _root_.id p) := fun p => by
     change (algebraMap (FlatBC.pbc (R := R) (S := S) R').Ring (R' ⊗[R] S)) ((1:R') ⊗ₜ[R] p) = _
     have hb : ((1:R') ⊗ₜ[R] p : (FlatBC.pbc (R := R) (S := S) R').Ring)
         = ((Algebra.Generators.self R S).toExtension.toBaseChange R').toRingHom p := by
@@ -1514,3 +1515,5 @@ used to compare the naive cotangent complexes of `S/R` and `S'/R'`. The square i
 -/
 
 @[expose] public section
+end
+end Stacks

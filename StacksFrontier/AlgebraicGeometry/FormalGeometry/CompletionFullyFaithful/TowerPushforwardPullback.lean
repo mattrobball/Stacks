@@ -100,7 +100,7 @@ theorem pullbackHomEquivPushforward_comp_aux {S G G' : Scheme.{u}} (g : G ⟶ S)
   rw [Adjunction.homEquiv_unit]
   simp only [Functor.map_comp]
   rw [← Category.assoc ((Scheme.Modules.pullbackPushforwardAdjunction (h ≫ g)).unit.app P),
-    pullbackComp_unit h g P]
+    AlgebraicGeometry.pullbackComp_unit h g P]
   have n1 := (Scheme.Modules.pushforwardComp h g).hom.naturality
     ((Scheme.Modules.pullback h).map
       (((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv P M).symm β))

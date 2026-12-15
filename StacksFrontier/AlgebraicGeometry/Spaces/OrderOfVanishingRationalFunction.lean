@@ -60,18 +60,20 @@ Noetherian ring of dimension at most one, and `ENat.toNat` takes it to `ℕ` and
 * [Stacks Project, Tag 0ENL](https://stacks.math.columbia.edu/tag/0ENL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- **Stacks 0ENL.** The *order of vanishing of `f` along `Z`*, for `f` an invertible rational
 function on a locally Noetherian integral algebraic space `X` and `Z` a prime divisor of `X`:
@@ -178,3 +180,4 @@ theorem exists_ordRationalFunction_eq_length_sub_length (f : (rationalFunctions 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

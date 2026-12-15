@@ -128,7 +128,7 @@ This is a partial form of [Stacks, Tag 03RQ](https://stacks.math.columbia.edu/ta
 statement is `AlgebraicGeometry.etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus`. -/
 @[sga "4 IX 4.6" "special case"]
 theorem subsingleton_sheafH_rootsOfUnitySheaf_smoothCurve {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g]
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g]
     [Smooth g] {n : ℕ} (hn0 : n ≠ 0)
     (hn : IsUnit ((n : ℕ) : Γ(X, ⊤)))
     (q : ℕ) (hq : 3 ≤ q) :

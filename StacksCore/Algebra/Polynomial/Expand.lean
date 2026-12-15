@@ -7,6 +7,7 @@ import Mathlib.RingTheory.Polynomial.Nilpotent
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 namespace Polynomial
@@ -24,7 +25,7 @@ end Polynomial
 /-- Generalization of `Polynomial.of_irreducible_expand`. -/
 theorem Irreducible.of_polynomialExpand {R : Type*} [CommRing R] {p : ℕ} (hp : p ≠ 0)
     {f : R[X]} (hf : Irreducible (f.expand R p)) : Irreducible f :=
-  have := isLocalHom_expand' R hp
+  have := Polynomial.isLocalHom_expand' R hp
   .of_map hf
 
 /-- If `X ^ e - C z` is irreducible over a commutative ring and `d ∣ e` with `e ≠ 0`,
@@ -33,4 +34,5 @@ theorem Irreducible.X_pow_sub_C_of_dvd
     {R : Type*} [CommRing R] {e : ℕ} {z : R} (hez : Irreducible (X ^ e - C z))
     (he0 : e ≠ 0) {d : ℕ} (hde : d ∣ e) : Irreducible (X ^ d - C z) := by
   obtain ⟨f, rfl⟩ := hde
-  exact .of_polynomialExpand (by grind : f ≠ 0) (by simpa [← pow_mul, mul_comm])
+  exact Stacks.Irreducible.of_polynomialExpand (by grind : f ≠ 0) (by simpa [← pow_mul, mul_comm])
+end Stacks

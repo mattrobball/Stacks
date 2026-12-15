@@ -92,18 +92,20 @@ isomorphism over `X`.
 * [Stacks Project, Tag 0APF](https://stacks.math.columbia.edu/tag/0APF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 
 /-- `A ×_{X,t} (X ×_S X) ≅ A ×_S X`. -/
@@ -231,7 +233,8 @@ lemma pairSourcePullbackIso_inv_comp_fst {A : Over S} (g : A ⟶ Over.mk f) :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+open scoped _root_.AlgebraicGeometry
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The gluing isomorphism of a descent datum, as an isomorphism of schemes over `S`. -/
 abbrev DescentDatum.transitionIso (D : DescentDatum f) :
@@ -283,8 +286,9 @@ lemma descentDatumDescentIso_over (D : DescentDatum f) :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 namespace EquivariantScheme
-variable {S X : Scheme.{u}} {f : X ⟶ S} (W : EquivariantScheme (pairGroupoid f))
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (W : EquivariantScheme (pairGroupoid f))
 
 /-- The structure map, with the object scheme spelled `Over.mk f`. -/
 abbrev pairObjMap : W.obj.left ⟶ Over.mk f := W.obj.hom
@@ -370,7 +374,8 @@ end EquivariantScheme
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+open scoped _root_.AlgebraicGeometry
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The equivariant scheme for the pair groupoid of `f` attached to a descent datum. -/
 def descentDatumToEquivariant (D : DescentDatum f) : EquivariantScheme (pairGroupoid f) where
@@ -396,7 +401,8 @@ def descentDatumToEquivariant (D : DescentDatum f) : EquivariantScheme (pairGrou
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+open scoped _root_.AlgebraicGeometry
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The object scheme of the equivariant scheme attached to a descent datum is the base change of
 the underlying scheme. -/
@@ -444,7 +450,8 @@ def descentDatumToEquivariantMap {D E : DescentDatum f} (φ : D ⟶ E) :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+open scoped _root_.AlgebraicGeometry
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The functor from descent data relative to `f` to equivariant schemes for the pair
 groupoid of `f`. -/
@@ -476,7 +483,8 @@ instance : (descentDatumToEquivariantFunctor f).Faithful where
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+open scoped _root_.AlgebraicGeometry
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The comparison functor is full: a morphism over the object scheme which is equivariant
 comes from a morphism of descent data. -/
@@ -521,7 +529,8 @@ instance : (descentDatumToEquivariantFunctor f).Full where
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+open scoped _root_.AlgebraicGeometry
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The inverse comparison builds the arrow out of the point of `A` and the point of `X`. -/
 @[simp]
@@ -599,8 +608,9 @@ end EquivariantScheme
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 namespace EquivariantScheme
-variable {S X : Scheme.{u}} {f : X ⟶ S} (W : EquivariantScheme (pairGroupoid f))
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (W : EquivariantScheme (pairGroupoid f))
 
 /-- The scheme over `X` underlying an equivariant scheme for the pair groupoid of `f`. -/
 abbrev pairOver : Over X := Over.mk W.pairObjMap.left
@@ -668,8 +678,9 @@ end EquivariantScheme
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 namespace EquivariantScheme
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- An equivariant morphism out of a map of the underlying objects which is compatible with
 the two actions. -/
@@ -737,7 +748,8 @@ end EquivariantScheme
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+open scoped _root_.AlgebraicGeometry
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- The comparison functor is essentially surjective: every equivariant scheme for the pair
 groupoid is isomorphic to the one attached to a descent datum. -/
@@ -802,3 +814,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

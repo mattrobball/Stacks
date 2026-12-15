@@ -97,17 +97,19 @@ reduces it to an equality.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section IndexFunctorIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The two index functors of the chart restriction -/
@@ -271,7 +273,7 @@ end IndexFunctorIso
 
 section RestrictionEquality
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-! ### The Zariski opens of a chart, read through an arbitrary family of inclusions -/
@@ -280,7 +282,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 subscheme, whose size the size bound of the chart's scheme bounds in turn. -/
 abbrev chartOpenSchemes (U : SmallEtale B S hS X) (O : (etaleChartScheme B S hS U).Opens) :
     B.Schemes :=
-  ⟨(O : Scheme), lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) U.obj.left.left.property⟩
+  ⟨(O : AlgebraicGeometry.Scheme), lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) U.obj.left.left.property⟩
 
 /-- A Zariski open of an étale chart `U` of `X`, read as an object of the big fppf category over
 `S` through a family `ι` of inclusions of the opens as morphisms of `Sch_κ`: it is taken over
@@ -350,9 +352,9 @@ noncomputable def chartOpensOfIncl (U : SmallEtale B S hS X)
         yoneda.map (inclOpenOverι B S hS U ι O) ≫ U.obj.hom
       rw [← Category.assoc, ← yoneda.map_comp, inclOpenOverMap_comp_ι]))
   map_id _ := ObjectProperty.hom_ext _ (CostructuredArrow.hom_ext _ _
-    (Over.OverMorphism.ext (ObjectProperty.hom_ext _ (Scheme.homOfLE_rfl _ _))))
+    (Over.OverMorphism.ext (ObjectProperty.hom_ext _ (AlgebraicGeometry.Scheme.homOfLE_rfl _ _))))
   map_comp i j := ObjectProperty.hom_ext _ (CostructuredArrow.hom_ext _ _ (Over.OverMorphism.ext
-    (ObjectProperty.hom_ext _ (Scheme.homOfLE_homOfLE _ i.le j.le).symm)))
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.Scheme.homOfLE_homOfLE _ i.le j.le).symm)))
 
 /-- `AlgebraicGeometry.Space.chartOpensOfIncl` depends only on its family of inclusions: its two
 remaining arguments are propositions. -/
@@ -371,7 +373,7 @@ theorem chartOpens_eq_chartOpensOfIncl (U : SmallEtale B S hS X) :
       chartOpensOfIncl B S hS U (fun O ↦ ObjectProperty.homMk O.ι)
         (fun h ↦ by
           apply ObjectProperty.hom_ext
-          exact Scheme.homOfLE_ι _ h)
+          exact AlgebraicGeometry.Scheme.homOfLE_ι _ h)
         (chartOpen_isEtaleChart B S hS U) :=
   rfl
 
@@ -387,7 +389,7 @@ theorem openChartFunctor_eq_chartOpensOfIncl (U : SmallEtale B S hS X) :
         (fun h ↦ by
           apply B.inclusion.map_injective
           rw [B.inclusion.map_comp, Functor.map_preimage, Functor.map_preimage]
-          exact Scheme.homOfLE_ι _ h)
+          exact AlgebraicGeometry.Scheme.homOfLE_ι _ h)
         (fun O ↦ (openChart B S hS X U O).property) :=
   rfl
 
@@ -491,3 +493,4 @@ end RestrictionEquality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

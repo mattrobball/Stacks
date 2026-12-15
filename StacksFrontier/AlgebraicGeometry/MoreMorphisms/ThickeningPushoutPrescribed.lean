@@ -34,23 +34,25 @@ pushouts, induced by the two projections of the kernel pairs.
 * [Stacks Project, Tag 07VX](https://stacks.math.columbia.edu/tag/07VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ThickeningAffinePushoutSituation
 
-variable {X X' Y Q : Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y} {A : X' ⟶ Q} {B : Y ⟶ Q}
+variable {X X' Y Q : AlgebraicGeometry.Scheme.{u}} {i : X ⟶ X'} {f : X ⟶ Y} {A : X' ⟶ Q} {B : Y ⟶ Q}
 
-variable {Z Z' W Q' : Scheme.{u}} {k : Z ⟶ Z'} {g : Z ⟶ W} {A' : Z' ⟶ Q'} {B' : W ⟶ Q'}
+variable {Z Z' W Q' : AlgebraicGeometry.Scheme.{u}} {k : Z ⟶ Z'} {g : Z ⟶ W} {A' : Z' ⟶ Q'} {B' : W ⟶ Q'}
 
 section clauses
 
-variable (hpo : IsPushout i f A B) (hi : IsThickening i) [IsAffineHom f]
+variable (hpo : IsPushout i f A B) (hi : IsThickening i) [AlgebraicGeometry.IsAffineHom f]
   (hpo' : IsPushout k g A' B')
   {toX' : Z' ⟶ X'} {toY : W ⟶ Y} {toX : Z ⟶ X}
   (hpi : IsPullback k toX toX' i) (hpf : IsPullback g toX toY f) {w : Q' ⟶ Q}
@@ -114,3 +116,4 @@ end ThickeningAffinePushoutSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -23,13 +23,14 @@ images ([Stacks, Tag 079W]) and the composition isomorphism of restrictions of s
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPushforward derivedPushforwardUnit derivedPullback derivedAdjunction
@@ -38,14 +39,15 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 universe u
 
 namespace AlgebraicGeometry.LerayOver
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 section Unit
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-  (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+  (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
 
 /-- The underived part of the Leray unit at an object of the homotopy category: the
 identification of `Γ_B(X', K)` restricted to `A` with `Γ_A(X, g_* K)`. -/
@@ -110,9 +112,9 @@ end HomotopyHelpers
 
 /-- The forward map of `lerayUnitIso`: the factorization of derived restriction of scalars through
 the homotopy category, followed by the localization of the two degreewise identifications. -/
-theorem lerayUnitIso_hom {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-    (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+theorem lerayUnitIso_hom {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+    (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (K : HomotopyCategory (SheafOfModules.{u} (structureSheafRing X'.toRingedSpace))
       (ComplexShape.up ℤ)) :
     (lerayUnitIso φ f f' g w K).hom =
@@ -134,11 +136,11 @@ variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] (ψ : A →+* B
 isomorphism of restrictions of scalars. -/
 theorem derivedRestrictScalarsComp_eq :
     StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp.{u, u} ψ χ (χ.comp ψ) rfl =
-      Functor.mapDerivedCategoryCompIsoOfCompIso
+      CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
         (ModuleCat.restrictScalarsComp'.{u} ψ χ (χ.comp ψ) rfl).symm := by
   refine Iso.ext (Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso (ModuleCat.{u} C) (ComplexShape.up ℤ)) fun E => ?_)
-  rw [Functor.mapDerivedCategoryCompIso_hom_app_Q]
+  rw [CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Q]
   have h := StacksDraft.DerivedInverseLimit.derivedRestrictScalarsComp_factors.{u, u} ψ χ
     (χ.comp ψ) rfl E
   rw [← cancel_epi ((ModuleCat.restrictScalars ψ).mapDerivedCategoryFactors.inv.app
@@ -166,7 +168,7 @@ theorem derivedRestrictScalarsComp_inv_app_Qh
       DerivedCategory.Qh.map ((Functor.mapHomotopyCategoryCompIso
         (ModuleCat.restrictScalarsComp'.{u} ψ χ (χ.comp ψ) rfl).symm (ComplexShape.up ℤ)).inv.app
           J) := by
-  rw [derivedRestrictScalarsComp_eq, Functor.mapDerivedCategoryCompIso_inv_app_Qh]
+  rw [derivedRestrictScalarsComp_eq, CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh]
   simp only [Category.assoc]
   rw [← Functor.map_comp_assoc ((ModuleCat.restrictScalars ψ).mapDerivedCategory),
     Iso.inv_hom_id_app]
@@ -176,7 +178,7 @@ end Ring
 
 section RingedSpaceUnit
 
-variable {X Y Z : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+variable {X Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- **The unit of the derived adjunction along a composite of morphisms of ringed spaces**,
 followed by the inverse composition isomorphism of derived direct images, is the composite of the
@@ -205,15 +207,15 @@ end RingedSpaceUnit
 section Cocycle
 
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] (ψ : A →+* B) (χ : B →+* C)
-  {X X' X'' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B))
-  (f'' : X'' ⟶ Spec (CommRingCat.of C)) (i : X' ⟶ X) (j : X'' ⟶ X')
-  (wi : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom ψ))
-  (wj : j ≫ f' = f'' ≫ Spec.map (CommRingCat.ofHom χ))
+  {X X' X'' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B))
+  (f'' : X'' ⟶ AlgebraicGeometry.Spec (CommRingCat.of C)) (i : X' ⟶ X) (j : X'' ⟶ X')
+  (wi : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
+  (wj : j ≫ f' = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ))
 
 include wi wj in
 /-- The square of the composite. -/
-theorem comp_w : (j ≫ i) ≫ f = f'' ≫ Spec.map (CommRingCat.ofHom (χ.comp ψ)) := by
-  rw [Category.assoc, wi, ← Category.assoc, wj, Category.assoc, ← Spec.map_comp]
+theorem comp_w : (j ≫ i) ≫ f = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (χ.comp ψ)) := by
+  rw [Category.assoc, wi, ← Category.assoc, wj, Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- The degreewise comparison `(j ≫ i)_* ⟶ i_* ∘ j_*` on the homotopy categories, with its source
@@ -474,9 +476,9 @@ end Cocycle
 
 section Pullback
 
-variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B)) (g : X' ⟶ X)
-  (w : g ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {X X' : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B)) (g : X' ⟶ X)
+  (w : g ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
 
 /-- Naturality of the inverse Leray isomorphism. -/
 private theorem lerayIso_inv_naturality
@@ -505,10 +507,10 @@ end Pullback
 section PullbackCocycle
 
 variable {A B C : Type u} [CommRing A] [CommRing B] [CommRing C] (ψ : A →+* B) (χ : B →+* C)
-  {X X' X'' : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) (f' : X' ⟶ Spec (CommRingCat.of B))
-  (f'' : X'' ⟶ Spec (CommRingCat.of C)) (i : X' ⟶ X) (j : X'' ⟶ X')
-  (wi : i ≫ f = f' ≫ Spec.map (CommRingCat.ofHom ψ))
-  (wj : j ≫ f' = f'' ≫ Spec.map (CommRingCat.ofHom χ))
+  {X X' X'' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of B))
+  (f'' : X'' ⟶ AlgebraicGeometry.Spec (CommRingCat.of C)) (i : X' ⟶ X) (j : X'' ⟶ X')
+  (wi : i ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))
+  (wj : j ≫ f' = f'' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ))
 
 /-- **The cocycle condition for pulling derived global sections back.** Pulling back along
 `j ≫ i` is pulling back along `i` and then along `j`, read through the composition isomorphisms
@@ -539,3 +541,4 @@ end PullbackCocycle
 end AlgebraicGeometry.LerayOver
 
 end
+end Stacks

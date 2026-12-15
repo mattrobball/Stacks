@@ -86,7 +86,7 @@ universe u v w m n t
 
 namespace Stacks.Modules
 
-open PresheafOfModules (tensorObj)
+open _root_.Stacks.PresheafOfModules (tensorObj)
 
 variable {C : Type v} [Category.{w} C] {R : Cᵒᵖ ⥤ CommRingCat.{u}}
 
@@ -98,7 +98,7 @@ variable {F : PresheafOfModules.{m} (R ⋙ forget₂ CommRingCat RingCat)}
 
 /-- The bilinear map of presheaves of modules determined by a morphism out of the objectwise
 tensor product, with the sections of the two sources in independent universes. -/
-public noncomputable def BilinearMap.ofMixedTensorHom (f : tensorObj F G ⟶ H) :
+public noncomputable def BilinearMap.ofMixedTensorHom (f : Stacks.PresheafOfModules.tensorObj F G ⟶ H) :
     BilinearMap R F G H where
   app U := LinearMap.compr₂
     (TensorProduct.mk ((R ⋙ forget₂ CommRingCat RingCat).obj U) (F.obj U) (G.obj U))
@@ -107,14 +107,14 @@ public noncomputable def BilinearMap.ofMixedTensorHom (f : tensorObj F G ⟶ H) 
 
 /-- The bilinear map determined by a morphism `f` out of the objectwise tensor product sends
 sections `x` and `y` to the image of `x ⊗ₜ y` under `f`. -/
-@[simp] public theorem BilinearMap.ofMixedTensorHom_app (f : tensorObj F G ⟶ H) (U : Cᵒᵖ)
+@[simp] public theorem BilinearMap.ofMixedTensorHom_app (f : Stacks.PresheafOfModules.tensorObj F G ⟶ H) (U : Cᵒᵖ)
     (x : F.obj U) (y : G.obj U) :
     (BilinearMap.ofMixedTensorHom f).app U x y = (f.app U).hom (x ⊗ₜ y) := rfl
 
 /-- The morphism out of the objectwise tensor product determined by a bilinear map of
 presheaves of modules, with the sections of the two sources in independent universes. -/
 public noncomputable def BilinearMap.mixedTensorHom (b : BilinearMap R F G H) :
-    tensorObj F G ⟶ H where
+    Stacks.PresheafOfModules.tensorObj F G ⟶ H where
   app U := ModuleCat.MixedTensor.tensorLift (fun x y ↦ b.app U x y)
     (fun x x' y ↦ by rw [map_add]; rfl)
     (fun a x y ↦ by rw [map_smul]; rfl)
@@ -132,7 +132,7 @@ public noncomputable def BilinearMap.mixedTensorHom (b : BilinearMap R F G H) :
 modules are the bilinear maps out of the pair, with the sections of the two sources in
 independent universes. -/
 public noncomputable def BilinearMap.mixedHomEquiv :
-    (tensorObj F G ⟶ H) ≃ BilinearMap R F G H where
+    (Stacks.PresheafOfModules.tensorObj F G ⟶ H) ≃ BilinearMap R F G H where
   toFun := BilinearMap.ofMixedTensorHom
   invFun := BilinearMap.mixedTensorHom
   left_inv _ := PresheafOfModules.hom_ext fun _ ↦
@@ -156,7 +156,7 @@ variable {F : PresheafOfModules.{m} (R ⋙ forget₂ CommRingCat RingCat)}
 /-- The bilinear map of presheaves of modules determined by a morphism out of the objectwise
 tensor product with raised sections. -/
 public noncomputable def BilinearMap.ofUliftTensorHom
-    (f : (tensorObj F G).uliftSections.{u} ⟶ H) :
+    (f : (Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G)) ⟶ H) :
     BilinearMap R F G H where
   app U := ModuleCat.MixedTensor.uliftTensorBilinear (f.app U)
   naturality g x y := PresheafOfModules.naturality_apply f g (ULift.up (x ⊗ₜ y))
@@ -164,14 +164,14 @@ public noncomputable def BilinearMap.ofUliftTensorHom
 /-- The bilinear map determined by a morphism `f` out of the objectwise tensor product with
 raised sections sends sections `x` and `y` to the image of `ULift.up (x ⊗ₜ y)` under `f`. -/
 @[simp] public theorem BilinearMap.ofUliftTensorHom_app
-    (f : (tensorObj F G).uliftSections.{u} ⟶ H) (U : Cᵒᵖ)
+    (f : (Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G)) ⟶ H) (U : Cᵒᵖ)
     (x : F.obj U) (y : G.obj U) :
     (BilinearMap.ofUliftTensorHom f).app U x y = (f.app U).hom (ULift.up (x ⊗ₜ y)) := rfl
 
 /-- The morphism out of the objectwise tensor product with raised sections determined by a
 bilinear map of presheaves of modules. -/
 public noncomputable def BilinearMap.uliftTensorHom (b : BilinearMap R F G H) :
-    (tensorObj F G).uliftSections.{u} ⟶ H where
+    (Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G)) ⟶ H where
   app U := ModuleCat.MixedTensor.uliftTensorLift (fun x y ↦ b.app U x y)
     (fun x x' y ↦ by rw [map_add]; rfl)
     (fun a x y ↦ by rw [map_smul]; rfl)
@@ -190,7 +190,7 @@ two presheaves of modules are the bilinear maps out of the pair.  The sections o
 sources lie in independent universes `m` and `n`, and those of the target in `max u m n`, where
 `u` is the universe of the coefficient rings. -/
 public noncomputable def BilinearMap.uliftHomEquiv :
-    ((tensorObj F G).uliftSections.{u} ⟶ H) ≃ BilinearMap R F G H where
+    ((Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G)) ⟶ H) ≃ BilinearMap R F G H where
   toFun := BilinearMap.ofUliftTensorHom
   invFun := BilinearMap.uliftTensorHom
   left_inv _ := PresheafOfModules.hom_ext fun _ ↦
@@ -245,7 +245,7 @@ objectwise tensor product with raised sections of the two sources. -/
 public theorem exists_preimage_ulift (b₀ : BilinearMap R F G T) {U : Cᵒᵖ} {V : C}
     {g : V ⟶ U.unop} {s : T.obj U}
     (hg : (Presheaf.imageSieve (sectionTypesMap b₀.uliftTensorHom) s).arrows g) :
-    ∃ z : ((tensorObj F G).uliftSections.{u}).obj (Opposite.op V),
+    ∃ z : ((Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G))).obj (Opposite.op V),
       b₀.uliftTensorHom.app (Opposite.op V) z = T.map g.op s :=
   ⟨hg.choose, hg.choose_spec⟩
 
@@ -405,7 +405,7 @@ sections. -/
     (F : PresheafOfModules.{m} (R ⋙ forget₂ CommRingCat RingCat))
     (G : PresheafOfModules.{n} (R ⋙ forget₂ CommRingCat RingCat)) :
     ((tensorSheafBifunctorMixed α).obj F).obj G =
-      (PresheafOfModules.sheafification α).obj ((tensorObj F G).uliftSections.{u}) := rfl
+      (PresheafOfModules.sheafification α).obj ((Stacks.PresheafOfModules.uliftSections.{u} (Stacks.PresheafOfModules.tensorObj F G))) := rfl
 
 end Sheafification
 

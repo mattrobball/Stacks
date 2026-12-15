@@ -45,14 +45,16 @@ works at implicit transparency and would not see it.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 open Stacks.TensorPowers
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{v})
@@ -117,3 +119,4 @@ theorem tensorPow_subNatIso_succ (n : ℤ) (j : ℕ)
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

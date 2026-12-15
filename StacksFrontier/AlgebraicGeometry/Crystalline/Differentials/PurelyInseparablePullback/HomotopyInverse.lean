@@ -32,11 +32,12 @@ Lemma 07Q7), and assembles the conclusion of Tag 07N1 for the uncompleted extens
 * [Stacks Project, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -142,7 +143,7 @@ to turn `p z^{i + p - 1} ξ^[n]` into `p n z^{i - 1} ξ^[n]`. -/
 public theorem xiElt_one_mul_xiElt (n : ℕ) :
     xiElt B p lam 1 0 * xiElt B p lam n 0 =
       ((n + 1 : ℕ) : primeRing B p lam) * xiElt B p lam (n + 1) 0 := by
-  have hmem : xi B ∈ (xiRing B).ideal := variable_mem_polynomialIdeal B ()
+  have hmem : xi B ∈ (xiRing B).ideal := DividedPowers.variable_mem_polynomialIdeal B ()
   have h0 := (xiRing B).dividedPowers.mul_dpow (m := 1) (n := n) hmem
   rw [dpow_xi, dpow_xi, dpow_xi] at h0
   have hchoose : Nat.choose (1 + n) 1 = n + 1 := by
@@ -344,7 +345,7 @@ public theorem dOne_thetaBasis_zero_top (hv : DOneValues B p lam pi dec) (i : Fi
   rw [thetaBasis_zero_top B p lam i hi, zElt_pow_prime, dec.dOne_add, hv.xi 0 0,
     dec.dOne_smul hpsi, hv.pow 0, smul_zero, zero_add, xiElt_zero_zero, neg_add_cancel]
 
-variable [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)]
+variable [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
 
 omit [Nontrivial (XiAlg B)] in
 /-- The descended de Rham differential of `B` annihilates `p/k` for `k` prime to `p`: both `p`
@@ -452,7 +453,7 @@ public theorem epsilonPrimeMap_xiElt_of_ne (hv : DOneValues B p lam pi dec) (i :
   | succ m =>
     rw [map_theta_dOne_xiElt_succ B p lam pi dec hp hv, thetaBasisPred_succ]
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- **Step 3.**  For `i + 1 = p` the remainder `ε'` vanishes on `z^{p-1} ξ^[n]` for `n ≠ 1`
 and equals `-(1 ⊗ λ dλ)` for `n = 1`; in every case it lies in `1 ⊗ Ω`. -/
 public theorem epsilonPrimeMap_xiElt_mem_top (hv : DOneValues B p lam pi dec) (i : Fin p)
@@ -537,7 +538,7 @@ public theorem exists_homotopyInverse_pthRootExtension
     (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u))
     [Algebra A (B : Type u)]
     [Nontrivial (PthRootExtension.XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
     [AddCommGroup Omega] [Module (B : Type u) Omega]
     [AddCommGroup Omega'] [Module (PthRootExtension.primeRing B p lam) Omega']
     [AddCommGroup M] [Module (B : Type u) M]
@@ -672,3 +673,4 @@ end Crystalline
 end
 
 end
+end Stacks

@@ -91,15 +91,17 @@ quasi-coherent subcategories are already compared, so the two proofs share one c
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fppf sheaf condition for the quasi-coherent modules of `(Sch/S)_τ`**: every
 `𝒪`-module on the big `τ`-site of `S` which is quasi-coherent there, in the sense of
@@ -110,7 +112,7 @@ This is the instance at the big `τ`-site of `S` of
 `AlgebraicGeometry.FibredSite.IsSheafFppfOfQuasicoherentOnSite`. -/
 public abbrev IsSheafFppfOfIsQuasicoherentOnSite (τ : SiteKind) : Prop :=
   ∀ M : SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ),
-    M.IsQuasicoherentOnSite → Presheaf.IsSheaf (topology B S hS) M.val.presheaf
+    (SheafOfModules.IsQuasicoherentOnSite M) → Presheaf.IsSheaf (topology B S hS) M.val.presheaf
 
 /-- The condition holds at `τ = fppf`: there the localized `τ`-topology *is* the localized fppf
 topology, so the assertion is the sheaf condition the module carries. -/
@@ -130,8 +132,8 @@ public theorem baseQuasicoherentIsEssImageAssociatedModule_of_isSheafFppf (τ : 
     (h : IsSheafFppfOfIsQuasicoherentOnSite B S hS τ) :
     BaseQuasicoherentIsEssImageAssociatedModule B S hS τ := by
   intro G hG
-  have hG' : (⟨G.val, h G hG⟩ :
-      SheafOfModules.{u} (structureSheaf B S hS)).IsQuasicoherentOnSite :=
+  have hG' : (SheafOfModules.IsQuasicoherentOnSite (⟨G.val, h G hG⟩ :
+      SheafOfModules.{u} (structureSheaf B S hS))) :=
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_le
       (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS) _ hG
   obtain ⟨F, ⟨e⟩⟩ := quasicoherentIsEssImageAssociatedModule' B S hS _ hG'
@@ -186,3 +188,4 @@ public theorem isSheafFppfOfIsQuasicoherentOnSite_iff (τ : SiteKind) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

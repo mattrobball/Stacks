@@ -74,7 +74,7 @@ noncomputable def tensorSheafFreeIso (I K : Type w) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).obj
         (SheafOfModules.free I)).obj
       (SheafOfModules.free K) ≅
-      SheafOfModules.free (R := toRingCat J Osharp) (I × K) :=
+      SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) (I × K) :=
   Stacks.SheafOfModules.TensorProduct.freeTensorIso Osharp I K
 
 end Stacks.SymmetricFree
@@ -86,33 +86,33 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
-  (G : SheafOfModules.{w} (toRingCat J Osharp))
+  (G : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **A global presentation of `Sym^{1+k}(G)` out of a global presentation of `G`.** The generators
 are the degree-`(1 + k)` monomials in the generators of `G`, and the relations are indexed by the
 relations of `G` times the degree-`k` monomials in its generators. -/
-noncomputable def symmetricPiecePresentationSucc (P : G.Presentation) (k : ℕ) :
-    ((sheafifiedSymmetricAlgebra J G).piece (1 + (k : ℤ))).Presentation := by
+noncomputable def _root_.Stacks.SheafOfModules.symmetricPiecePresentationSucc (P : G.Presentation) (k : ℕ) :
+    ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J G).piece (1 + (k : ℤ))).Presentation := by
   letI : Epi P.generators.π := P.generators.epi
-  set M₁ : SheafOfModules.{w} (toRingCat J Osharp) := free P.generators.I with hM₁
+  set M₁ : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) := free P.generators.I with hM₁
   set p : M₁ ⟶ G := P.generators.π with hp
   set q : free P.relations.I ⟶ M₁ := P.relations.π ≫ kernel.ι p with hq
   have hqp : q ≫ p = 0 := by rw [hq, Category.assoc, kernel.condition, comp_zero]
   have hex : (ShortComplex.mk q p hqp).Exact := by
     apply ShortComplex.exact_of_g_is_cokernel
     convert P.isColimit using 1
-  have hS := exact_and_epi_symmetricPresentationShortComplex q p hqp hex (k : ℤ)
+  have hS := Stacks.SheafOfModules.exact_and_epi_symmetricPresentationShortComplex q p hqp hex (k : ℤ)
     (1 + (k : ℤ)) (by positivity) rfl
-  set S := GradedAlgebra.symmetricPresentationShortComplex
-      (isSymmetricAlgebra_sheafifiedSymmetricAlgebra J M₁)
-      (isSymmetricAlgebra_sheafifiedSymmetricAlgebra J G).isUniversal.1 q p hqp (k : ℤ)
+  set S := Stacks.SheafOfModules.GradedAlgebra.symmetricPresentationShortComplex
+      (Stacks.SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra J M₁)
+      (Stacks.SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra J G).isUniversal.1 q p hqp (k : ℤ)
       (1 + (k : ℤ)) rfl with hSdef
   have hdeg : (1 + (k : ℤ)) = ((k + 1 : ℕ) : ℤ) := by push_cast; ring
-  set e₂ : S.X₂ ≅ free (R := toRingCat J Osharp)
+  set e₂ : S.X₂ ≅ free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)
         {d : P.generators.I →₀ ℕ | Finsupp.degree d = k + 1} :=
-    eqToIso (congrArg (sheafifiedSymmetricAlgebra J M₁).piece hdeg) ≪≫
+    eqToIso (congrArg (Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J M₁).piece hdeg) ≪≫
       Stacks.SymmetricFree.sheafifiedSymmetricPieceFreeIso J P.generators.I (k + 1) with he₂
-  set e₁ : S.X₁ ≅ free (R := toRingCat J Osharp)
+  set e₁ : S.X₁ ≅ free (R := Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)
         (P.relations.I × {d : P.generators.I →₀ ℕ | Finsupp.degree d = k}) :=
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).obj
         (free P.relations.I)).mapIso
@@ -135,14 +135,14 @@ noncomputable def symmetricPiecePresentationSucc (P : G.Presentation) (k : ℕ) 
 nonnegative degree. In a positive degree it is `SheafOfModules.symmetricPiecePresentationSucc`; in
 degree zero, where the symmetric piece is the structure sheaf, it is
 `SheafOfModules.sheafifiedSymmetricPieceZeroPresentation`. -/
-noncomputable def symmetricPiecePresentation (P : G.Presentation) (n : ℕ) :
-    ((sheafifiedSymmetricAlgebra J G).piece (n : ℤ)).Presentation := by
+noncomputable def _root_.Stacks.SheafOfModules.symmetricPiecePresentation (P : G.Presentation) (n : ℕ) :
+    ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J G).piece (n : ℤ)).Presentation := by
   obtain _ | k := n
-  · exact sheafifiedSymmetricPieceZeroPresentation J G
+  · exact Stacks.SheafOfModules.sheafifiedSymmetricPieceZeroPresentation J G
   · exact Presentation.ofIsIso
-      (eqToHom (congrArg (sheafifiedSymmetricAlgebra J G).piece
+      (eqToHom (congrArg (Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J G).piece
         (by push_cast; ring : (1 + (k : ℤ)) = ((k + 1 : ℕ) : ℤ))))
-      (symmetricPiecePresentationSucc J G P k)
+      (Stacks.SheafOfModules.symmetricPiecePresentationSucc J G P k)
 
 end SheafOfModules
 
@@ -156,10 +156,10 @@ quasi-coherent. -/
 @[stacks 01CK "symmetric powers of a quasi-coherent module"]
 theorem SliceAlgebra.isQuasicoherent_sheafifiedSymmetricPiece (X : Scheme.{u})
     (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
-    ((sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) F).piece
+    ((SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) F).piece
       (n : ℤ)).IsQuasicoherent :=
   SliceAlgebra.isQuasicoherent_piece_of_symmetricPowerPresentations X F (n : ℤ)
-    fun _ _ P => symmetricPiecePresentation _ _ P n
+    fun _ _ P => SheafOfModules.symmetricPiecePresentation _ _ P n
 
 /-- **The projective bundle situation of a quasi-coherent sheaf of modules**: the relative `Proj`
 situation `Stacks.RelativeProj.symmetricSituation` of the symmetric algebra of `F`, with the

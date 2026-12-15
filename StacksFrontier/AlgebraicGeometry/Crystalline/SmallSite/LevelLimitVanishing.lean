@@ -37,6 +37,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07KW](https://stacks.math.columbia.edu/tag/07KW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -47,8 +48,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -118,11 +119,11 @@ immersion comparison maps. -/
 theorem isZero_firstDerivedLimit_finiteLevelSections_affineSections
     (hF : IsLocallyQuasiCoherent F)
     (hM : CohomologyRestriction.IsSurjectiveComparison F.val)
-    {X : _root_.Crystalline.CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
-    (T : _root_.Crystalline.FiniteLevelSystem X) :
+    {X : CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
+    (T : FiniteLevelSystem X) :
     IsZero (Rlim.firstDerivedLimit
-      (_root_.Crystalline.finiteLevelSections T (affineSections S hp (abelianSheaf F).obj))) :=
-  _root_.Crystalline.isZero_firstDerivedLimit_finiteLevelSections T _
+      (finiteLevelSections T (affineSections S hp (abelianSheaf F).obj))) :=
+  isZero_firstDerivedLimit_finiteLevelSections T _
     fun e ↦ surjective_affineSections_finiteLevelSystem_transition hp F hF hM T (Nat.le_succ e)
 
 /-- **`R^p lim_e Γ(T_e, F) = 0` for every `p ≥ 1` for the inverse system of
@@ -132,8 +133,8 @@ maps. -/
 theorem isZero_homology_rightDerivedLimit_finiteLevelSections_affineSections
     (hF : IsLocallyQuasiCoherent F)
     (hM : CohomologyRestriction.IsSurjectiveComparison F.val)
-    {X : _root_.Crystalline.CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
-    (T : _root_.Crystalline.FiniteLevelSystem X)
+    {X : CompletedCrystallineThickening.{u, u, u} (affineSituation S hp)}
+    (T : FiniteLevelSystem X)
     (RF : DerivedCategory Rlim.InvSystemAb.{u + 1} ⥤ DerivedCategory Ab.{u + 1})
     (α : (lim : Rlim.InvSystemAb.{u + 1} ⥤ Ab.{u + 1}).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF)
@@ -142,12 +143,13 @@ theorem isZero_homology_rightDerivedLimit_finiteLevelSections_affineSections
     (q : ℤ) (hq : 1 ≤ q) :
     IsZero ((DerivedCategory.homologyFunctor Ab.{u + 1} q).obj
       (RF.obj ((DerivedCategory.singleFunctor Rlim.InvSystemAb.{u + 1} 0).obj
-        (_root_.Crystalline.finiteLevelSections T
+        (finiteLevelSections T
           (affineSections S hp (abelianSheaf F).obj))))) :=
-  _root_.Crystalline.isZero_homology_rightDerivedLimit_finiteLevelSections T _
+  isZero_homology_rightDerivedLimit_finiteLevelSections T _
     (fun e ↦ surjective_affineSections_finiteLevelSystem_transition hp F hF hM T (Nat.le_succ e))
     RF α hRF q hq
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

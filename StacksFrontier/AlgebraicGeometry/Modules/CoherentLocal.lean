@@ -64,9 +64,10 @@ each is bound by a `have` and passed by name to
 * [Stacks Project, Tag 01BD](https://stacks.math.columbia.edu/tag/01BD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits SheafOfModules TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory Limits _root_.SheafOfModules TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.CoherentTFAE (generatingSectionsRestrict restrictIsoSelf
   isFiniteType_of_restrict_generatingSections)
 open AlgebraicGeometry.Scheme.Modules (restrictFunctor restrictFunctorComp restrictFunctorCongr
@@ -293,7 +294,7 @@ theorem kernelIsFiniteType_restrict {Z : Scheme.{u}} (M : X.Modules)
 exactly when it is of finite type and, over every open subscheme, the kernel of every morphism
 into its restriction from a finite free sheaf of modules is of finite type. -/
 theorem isCoherent_iff (M : X.Modules) :
-    M.IsCoherent ↔ M.IsFiniteType ∧
+    (Root.SheafOfModules.IsCoherent M) ↔ M.IsFiniteType ∧
       ∀ V : X.Opens, KernelIsFiniteType V.toScheme ((restrictFunctor V.ι).obj M) := by
   constructor
   · intro hM
@@ -318,8 +319,8 @@ theorem isCoherent_iff (M : X.Modules) :
           ((overFunctorEquiv V).app M) (hker V I hI)))
 
 /-- **Coherence passes to open subschemes.** -/
-theorem isCoherent_restrict (M : X.Modules) [hM : M.IsCoherent] (U : X.Opens) :
-    ((restrictFunctor U.ι).obj M).IsCoherent := by
+theorem isCoherent_restrict (M : X.Modules) [hM : (Root.SheafOfModules.IsCoherent M)] (U : X.Opens) :
+    (Root.SheafOfModules.IsCoherent ((restrictFunctor U.ι).obj M)) := by
   obtain ⟨hft, hker⟩ := (isCoherent_iff M).mp hM
   refine (isCoherent_iff _).mpr ⟨isFiniteType_restrict U.ι M hft, fun W => ?_⟩
   exact kernelIsFiniteType_of_iso ((restrictFunctorComp W.ι U.ι).app M)
@@ -328,7 +329,7 @@ theorem isCoherent_restrict (M : X.Modules) [hM : M.IsCoherent] (U : X.Opens) :
 /-- **Coherence is local on the base.** -/
 theorem isCoherent_of_restrict (M : X.Modules) {I : Type u} (U : I → X.Opens)
     (hU : iSup U = ⊤)
-    (h : ∀ i, ((restrictFunctor (U i).ι).obj M).IsCoherent) : M.IsCoherent := by
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent ((restrictFunctor (U i).ι).obj M))) : (Root.SheafOfModules.IsCoherent M) := by
   have hd (i : I) := (isCoherent_iff ((restrictFunctor (U i).ι).obj M)).mp (h i)
   refine (isCoherent_iff M).mpr
     ⟨isFiniteType_of_restrict M U (IsOpenCover.mk hU) (fun i => (hd i).1), fun V K hK φ => ?_⟩
@@ -355,7 +356,7 @@ end
 /-! ### Additional declarations -/
 
 @[expose] public section
-open CategoryTheory Limits SheafOfModules TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory Limits _root_.SheafOfModules TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.CoherentTFAE (generatingSectionsRestrict restrictIsoSelf
   isFiniteType_of_restrict_generatingSections)
 open AlgebraicGeometry.Scheme.Modules (restrictFunctor restrictFunctorComp restrictFunctorCongr
@@ -378,3 +379,4 @@ public theorem preservesZeroMorphisms_restrictFunctor {Y Z : Scheme.{u}} (f : Y 
 
 end AlgebraicGeometry.Modules
 end
+end Stacks

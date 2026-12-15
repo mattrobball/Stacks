@@ -38,12 +38,12 @@ isomorphism on perfect objects.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite Stacks.Cohomology.PerfectComplexes
 
 universe u
@@ -115,7 +115,7 @@ theorem isPerfect_modelEquivalence_inverse_obj_iff (K : DerivedCategory Y.Module
 `Stacks.AlgebraicGeometry.DerivedVarieties.DualOverField.dual` of the standard model, read through
 `modelEquivalence`. -/
 abbrev perfectDual : (DerivedCategory Y.Modules)ᵒᵖ ⥤ DerivedCategory Y.Modules :=
-  (modelEquivalence Y).transportDual (DualOverField.dual Y)
+  (CategoryTheory.Equivalence.transportDual (modelEquivalence Y) (DualOverField.dual Y))
 
 /-- **The dual of a perfect object is perfect** ([Stacks, Tag 08DQ]). -/
 theorem isPerfect_perfectDual_obj (K : DerivedCategory Y.Modules)
@@ -132,8 +132,8 @@ theorem exists_distinguished_perfectDual :
       ∃ δ : (perfectDual Y).obj (op T.obj₁) ⟶ ((perfectDual Y).obj (op T.obj₃))⟦(1 : ℤ)⟧,
         Triangle.mk ((perfectDual Y).map T.mor₂.op) ((perfectDual Y).map T.mor₁.op) δ ∈
           distTriang (DerivedCategory Y.Modules) :=
-  (modelEquivalence Y).exists_distinguished_transportDual (DualOverField.dual Y)
-    (fun T hT => Stacks.SheafOfModules.exists_distinguished_derivedSheafHom_first Y.sheaf _ T hT)
+  (CategoryTheory.Equivalence.exists_distinguished_transportDual (modelEquivalence Y) (DualOverField.dual Y)
+    (fun T hT => Stacks.SheafOfModules.exists_distinguished_derivedSheafHom_first Y.sheaf _ T hT))
 
 attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
@@ -141,15 +141,15 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 
 /-- **The biduality map `E ⟶ (E^∨)^∨`** at the locally small model, natural in `E`. -/
 def perfectBidual : 𝟭 (DerivedCategory Y.Modules) ⟶ (perfectDual Y).rightOp ⋙ perfectDual Y :=
-  (modelEquivalence Y).transportBidual (DualOverField.dual Y)
-    (Stacks.SheafOfModules.derivedBidualNatTrans Y.sheaf)
+  (CategoryTheory.Equivalence.transportBidual (modelEquivalence Y) (DualOverField.dual Y)
+    (Stacks.SheafOfModules.derivedBidualNatTrans Y.sheaf))
 
 /-- **The biduality map of a perfect object is an isomorphism** ([Stacks, Tag 08DQ]). -/
 theorem isIso_perfectBidual_app (K : DerivedCategory Y.Modules)
     (hK : IsPerfect.{u, u, u} (X := Y.toRingedSpace) K) : IsIso ((perfectBidual Y).app K) :=
-  (modelEquivalence Y).isIso_transportBidual_app _ _ K
+  (CategoryTheory.Equivalence.isIso_transportBidual_app (modelEquivalence Y) _ _ K
     (Stacks.SheafOfModules.isIso_derivedBidualMap_of_isPerfectSpace Y.toRingedSpace _
-      ((isPerfect_modelEquivalence_inverse_obj_iff Y K).2 hK))
+      ((isPerfect_modelEquivalence_inverse_obj_iff Y K).2 hK)))
 
 /-- The dual on the standard model of `D(𝒪_X)` is additive. -/
 instance dual_additive : (DualOverField.dual Y).Additive :=
@@ -157,7 +157,7 @@ instance dual_additive : (DualOverField.dual Y).Additive :=
 
 /-- The dual `perfectDual` on the locally small model of `D(𝒪_X)` is additive. -/
 instance perfectDual_additive : (perfectDual Y).Additive := by
-  dsimp only [perfectDual, Equivalence.transportDual]
+  dsimp only [perfectDual, CategoryTheory.Equivalence.transportDual]
   infer_instance
 
 /-- **The dual commutes with the shift up to the sign of the degree**:

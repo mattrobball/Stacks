@@ -39,24 +39,26 @@ the sheaf of ideals of `Z`.
 * [Stacks Project, Tag 083B](https://stacks.math.columbia.edu/tag/083B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map on sections induced by the inclusion of an open subscheme, from the sections over that
 open to the global functions on it, is the inverse of `AlgebraicGeometry.Scheme.Opens.topIso`. -/
-private theorem appLE_ι_top_eq_topIso_inv {X : Scheme.{u}} (V : X.Opens) :
+private theorem appLE_ι_top_eq_topIso_inv {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) :
     V.ι.appLE V ⊤ V.ι_preimage_self.ge = V.topIso.inv := by
-  rw [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_appLE, AlgebraicGeometry.Scheme.Opens.topIso_inv]
   exact congrArg X.presheaf.map (Subsingleton.elim _ _)
 
 /-- Transporting an ideal of the sections over an open subscheme to the global functions on it
 and back is the identity. -/
-private theorem map_topIso_hom_map_topIso_inv {X : Scheme.{u}} (V : X.Opens)
+private theorem map_topIso_hom_map_topIso_inv {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens)
     (I : Ideal Γ(X, V)) :
     Ideal.map (V.topIso.hom.hom) (Ideal.map (V.topIso.inv.hom) I) = I := by
   rw [Ideal.map_map,
@@ -66,7 +68,7 @@ private theorem map_topIso_hom_map_topIso_inv {X : Scheme.{u}} (V : X.Opens)
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The ideal sheaf of a closed subspace on an étale chart -/
 
@@ -81,14 +83,14 @@ theorem ker_rep_snd_eq_idealSheafDataOfChart (X : AlgebraicSpaces B S hS)
     ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd A.obj.hom)).ker =
       idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X Z)
         (definingIdealSheaf_isCartesianOnAffineCharts B S hS X Z) A := by
-  refine Scheme.IdealSheafData.ext (funext fun V ↦ ?_)
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun V ↦ ?_)
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (openChart B S hS X.obj A V.val).obj.left) := V.property
-  have hTop : IsAffineOpen (⊤ : ((BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS X.obj A V.val).obj.left).Opens) := isAffineOpen_top _
+  have hTop : AlgebraicGeometry.IsAffineOpen (⊤ : ((BigFppfOver.toScheme B S hS).obj
+      (openChart B S hS X.obj A V.val).obj.left).Opens) := AlgebraicGeometry.isAffineOpen_top _
   have haff : ((BigFppfOver.toScheme B S hS).map
         (Z.property.2.rep.snd (openChart B S hS X.obj A V.val).obj.hom)).ker =
-      Scheme.IdealSheafData.ofIdealTop
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         (definingIdealAt B S hS X Z (op (openChart B S hS X.obj A V.val))) :=
     ker_rep_snd_eq_ofIdealTop_definingIdealAt B S hS X Z (openChart B S hS X.obj A V.val)
   have hcomap : ((BigFppfOver.toScheme B S hS).map
@@ -100,7 +102,7 @@ theorem ker_rep_snd_eq_idealSheafDataOfChart (X : AlgebraicSpaces B S hS)
       Ideal.map (V.val.topIso.inv.hom)
         ((((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd A.obj.hom)).ker).ideal V) := by
     refine (Stacks.Divisors.ideal_ofIdealTop_top hTop _).symm.trans ?_
-    refine (congrArg (fun J ↦ Scheme.IdealSheafData.ideal J ⟨⊤, hTop⟩)
+    refine (congrArg (fun J ↦ AlgebraicGeometry.Scheme.IdealSheafData.ideal J ⟨⊤, hTop⟩)
       (haff.symm.trans hcomap)).trans ?_
     refine Eq.trans (Stacks.IdealSheaf.ideal_comap_appLE
       (((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd A.obj.hom)).ker) V.val.ι V
@@ -147,3 +149,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

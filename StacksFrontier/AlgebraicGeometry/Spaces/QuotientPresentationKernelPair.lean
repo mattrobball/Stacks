@@ -76,9 +76,10 @@ representability hypothesis that the source's own statement does not.
 * [Stacks Project, Tag 03KD](https://stacks.math.columbia.edu/tag/03KD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -183,3 +184,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,21 +35,23 @@ the order of vanishing read at the canonical ratio `s / s_ξ` of Stacks 0EPR and
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **The ratio of two regular meromorphic sections is an invertible rational function.** On a
@@ -131,3 +133,4 @@ theorem exists_units_orderOfVanishingSection_canonicalLocalRatio_eq_add_ord
 end AlgebraicGeometry.Space
 
 end
+end Stacks

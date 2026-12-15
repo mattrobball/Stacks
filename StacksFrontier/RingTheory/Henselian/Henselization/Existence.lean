@@ -706,13 +706,13 @@ residue field of `Rh` is `κ`. -/
 `Rh` is ind-étale over `R`; `𝔪 Rh` is `Ideal.map`; and `κ = Rh/𝔪 Rh` is bijectivity of the
 canonical `IsLocalRing.ResidueField.map`. See the module docstring.", sga "4 VIII 4.1"
   "henselization", ega "IV 18.6.6" "(i), part of (iii)"]
-public theorem IsLocalRing.exists_henselization (R : Type u) [CommRing R] [IsLocalRing R] :
+public theorem _root_.Stacks.IsLocalRing.exists_henselization (R : Type u) [CommRing R] [IsLocalRing R] :
     ∃ (Rh : Type u) (_ : CommRing Rh) (_ : Algebra R Rh) (_ : IsLocalRing Rh)
       (_ : IsLocalHom (algebraMap R Rh)),
       HenselianLocalRing Rh ∧
       (CommAlgCat.etale.{u} R).ind.{u} (CommAlgCat.of R Rh) ∧
-      (maximalIdeal R).map (algebraMap R Rh) = maximalIdeal Rh ∧
-      Function.Bijective (ResidueField.map (algebraMap R Rh)) :=
+      (_root_.IsLocalRing.maximalIdeal R).map (algebraMap R Rh) = _root_.IsLocalRing.maximalIdeal Rh ∧
+      Function.Bijective (_root_.IsLocalRing.ResidueField.map (algebraMap R Rh)) :=
   Stacks.Henselization.EtaleColimit.solution R
 
 end

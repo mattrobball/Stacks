@@ -109,7 +109,7 @@ that is unproved, and no declaration in this repository carries
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleLocallyClosed (pullbackModule)
 open Stacks.AmplePullbackPart1 (tensorPullbackPowModule EventualAffineDatum)

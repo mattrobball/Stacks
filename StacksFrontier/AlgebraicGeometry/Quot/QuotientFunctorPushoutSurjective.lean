@@ -20,19 +20,21 @@ image of `F_{Y'}` in the glued module of Stacks 08KV.
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -76,8 +78,8 @@ theorem quotientPullback_eq_of_comp_mono {T' T : SchemesOver D.Y} (k : T' ⟶ T)
     D.quotientPullback k K = K' := by
   rewrite [quotientPullback_eq_kernelSubobject, quotientPullbackProjection_eq,
     baseChangeComparison_eq]
-  exact (kernelSubobject_eq_of_comp_mono _ _ j (by rewrite [Category.assoc]; exact hj)).symm.trans
-    (kernelSubobject_cokernel_π K')
+  exact (CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _ j (by rewrite [Category.assoc]; exact hj)).symm.trans
+    (CategoryTheory.Limits.kernelSubobject_cokernel_π K')
 
 /-- **The chart rings of `X_T` over `T` are of finite presentation** when `X ⟶ B` is locally of
 finite presentation: `X_T ⟶ T` is a base change of it (Stacks 03XR), so on every diagram of
@@ -86,9 +88,9 @@ theorem finitePresentation_chartDiagramRestrict_projection
     (hlfp : IsLocallyOfFinitePresentation B S hS D.f.hom) (T : SchemesOver D.Y)
     (dT : ChartDiagram B S hS (D.space T).obj ((schemeSpaceFunctor B S hS).obj T.left).obj
       (D.projection T).hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS (D.space T).obj ⋙ BigFppfOver.toScheme B S hS).obj
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (D.space T).obj ⋙ BigFppfOver.toScheme B S hS).obj
       dT.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj T.left).obj ⋙
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj T.left).obj ⋙
       BigFppfOver.toScheme B S hS).obj dT.V)) :
     (chartDiagramRestrict B S hS (D.projection T) dT).FinitePresentation := by
   have hP : IsLocallyOfFinitePresentation B S hS (D.projection T).hom := by
@@ -99,12 +101,12 @@ theorem finitePresentation_chartDiagramRestrict_projection
       (AlgebraicSpaces.isPullback_fiberProduct B S hS D.f
         ((schemesOverToOver D.Y).obj T).hom) hlfp
   have hl := locallyOfFinitePresentation_chartDiagram B S hS hP dT
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS (D.space T).obj).obj dT.U)) := hU
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj T.left).obj).obj dT.V)) := hV
   rw [chartDiagramRestrict_eq_appTop]
-  exact HasRingHomProperty.appTop (P := @LocallyOfFinitePresentation) _ hl
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFinitePresentation) _ hl
 
 section Surjective
 
@@ -124,9 +126,9 @@ theorem exists_quotientPullback_eq (KY : Subobject (D.baseChangeModule Y₀))
     (hKZ : KZ ∈ D.quotients Z') (heq : D.quotientPullback f KY = D.quotientPullback i KZ) :
     ∃ K ∈ D.quotients Y', D.quotientPullback h K = KY ∧ D.quotientPullback g K = KZ ∧
       (IsLocallyOfFinitePresentation B S hS D.f.hom →
-        (D.quotientModule Y₀ KY).IsFinitePresentationOnSite →
-          (D.quotientModule Z' KZ).IsFinitePresentationOnSite →
-            (D.quotientModule Y' K).IsFinitePresentationOnSite) := by
+        (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule Y₀ KY)) →
+          (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule Z' KZ)) →
+            (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule Y' K))) := by
   have E := D.toThickeningPushoutSpaces i f g h hpo hi hf
   have q := congrArg (D.quotientModule Z) heq.symm
   have hcompat := D.pushoutGlue_compat i f KY KZ heq q
@@ -142,7 +144,7 @@ theorem exists_quotientPullback_eq (KY : Subobject (D.baseChangeModule Y₀))
     (baseChangeMap_comp_projection D.f i) D.F (D.quotientProjection Y₀ KY)
     (D.quotientProjection Z' KZ) θ hcompat
   obtain ⟨lam, hfst, hsnd⟩ := ThickeningPushoutSpaces.exists_lift_glue _ _ hc
-  have hM : (D.baseChangeModule Y').IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule Y')) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ D.F D.quasicoherent
   have hφ := fun dT x => E.counitApp_glueLeft dT (D.quotientModule Y₀ KY) x
   have hψ := fun dT y => E.counitApp_glueRight dT (D.quotientModule Y₀ KY)
@@ -180,3 +182,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

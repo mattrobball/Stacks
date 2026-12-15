@@ -44,23 +44,26 @@ map into, and the pushforward supplies the extension directly.
 * [Stacks Project, Tag 01LC](https://stacks.math.columbia.edu/tag/01LC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry.Scheme.Modules
+open _root_.CategoryTheory _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01PE.** A quasi-coherent module on a quasi-compact open subscheme
 extends to a quasi-coherent module on the ambient scheme: the pushforward along the open immersion
 is quasi-coherent, and its restriction is isomorphic to the given module. -/
 @[stacks 01PE "extend_quasicoherent", ega "I 1.4.2"]
-public lemma exists_quasicoherent_restrict_iso {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] [QuasiCompact j] (G : U.Modules) [G.IsQuasicoherent] :
+public lemma exists_quasicoherent_restrict_iso {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j] (G : U.Modules) [G.IsQuasicoherent] :
     ∃ (F : X.Modules) (_ : F.IsQuasicoherent), Nonempty (F.restrict j ≅ G) :=
   ⟨(pushforward j).obj G, inferInstance, ⟨(restrictFunctorAdjCounitIso j).app G⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

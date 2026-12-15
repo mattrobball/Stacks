@@ -32,7 +32,7 @@ open Stacks.AlgebraicGeometry.ProjChartGradedDivision (intValue)
 open Stacks.AlgebraicGeometry.ProjChartGradedTheta (twistM)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.TensorPowerTrivialize (resTop)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild

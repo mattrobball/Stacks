@@ -18,6 +18,7 @@ Tags covered: 0F4E.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -47,3 +48,4 @@ theorem preservesFiniteLimits_sheafFiber
     (Φ : J.Point) :
     Limits.PreservesFiniteLimits (Φ.sheafFiber (A := Type u)) :=
   inferInstance
+end Stacks

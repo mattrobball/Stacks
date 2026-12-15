@@ -18,8 +18,8 @@ universe uA uB uK uL v uK₁ uL₁ uA₁ uB₁
 
 namespace Stacks.EliminateRamification
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- A field extension of the fraction field `K` of `A` is faithful over `A`. -/
 private theorem faithfulSMul_of_isFractionRing_tower

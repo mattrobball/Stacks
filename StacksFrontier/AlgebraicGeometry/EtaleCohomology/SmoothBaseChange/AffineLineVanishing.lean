@@ -66,7 +66,7 @@ field, `K` algebraically closed, `Spec K ⟶ S'` dominant and `d` positive and i
 `S'`. This is the case `q = 1` of the second proof of Stacks 0EYU. -/
 def AffineLineFirstVanishing : Prop :=
   ∀ ⦃T S' X' Y : Scheme.{u}⦄ (s : S' ⟶ T) (p : X' ⟶ 𝔸(ULift.{u} (Fin 1); T)) (f' : X' ⟶ S')
-    (_ : IsPullback p f' (𝔸(ULift.{u} (Fin 1); T) ↘ T) s) [IsAffine S'] [IsIntegral S']
+    (_ : IsPullback p f' (𝔸(ULift.{u} (Fin 1); T) ↘ T) s) [IsAffine S'] [AlgebraicGeometry.IsIntegral S']
     (_ : IsNormalDomain Γ(S', ⊤)) [IsAlgClosed S'.functionField]
     (K : Type u) [Field K] [IsAlgClosed K] (g : Spec (.of K) ⟶ S') [IsDominant g],
     ∀ (h : Y ⟶ X') (e : Y ⟶ Spec (.of K)), IsPullback h e f' g →
@@ -145,7 +145,7 @@ theorem not_normalFailureDiagram_affineLine (h03SC2 : AffineCurveCohomologyVanis
   obtain rfl | hr2 : r = 1 ∨ 2 ≤ r := by omega
   · exact affineLineFirstVanishing h03SC6
       (fun _ _ f _ _ _ _ _ _ _ _ σ hσ G _ _ hG Z z hz =>
-        exists_finiteEtaleGaloisCover_extending_genericFiber h0EYD f σ hσ G hG Z z hz)
+        AlgebraicGeometry.exists_finiteEtaleGaloisCover_extending_genericFiber h0EYD f σ hσ G hG Z z hz)
       s p f' hp hnorm K g h e sq d hdpos hdunit
   · exact isZero_rightDerived_affineLine_of_two_le hp sq h03SC2 _
       (torsionSheafProperty_of_nsmul_eq_zero _ hdpos fun U x =>
@@ -166,7 +166,7 @@ theorem baseChangeAllDegrees_of_smooth' (h0EYS : FlatReducedFibresBaseChange.{u}
     {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] {n : ℤ}
     (hn : IsUnit (n : Γ(S, ⊤))) : BaseChangeAllDegrees f n := by
   refine baseChangeAllDegrees_of_smooth h0EZR h0EZS (fun T hT => ?_) f hn
-  have : Smooth (𝔸(ULift.{u} (Fin 1); T) ↘ T) := affineSpace_smooth_over
+  have : Smooth (𝔸(ULift.{u} (Fin 1); T) ↘ T) := AlgebraicGeometry.affineSpace_smooth_over
   exact baseChangeAllDegrees_of_not_normalFailureDiagram h0EYS h0F08 _ n
     (not_normalFailureDiagram_affineLine h03SC2 h03SC6 h0EYD hT)
 

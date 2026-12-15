@@ -35,13 +35,13 @@ and these are natural in `P` for the maps `K(p)` and `L(p)` of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open RingedSpaceModuleAdjunction TopologicalSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
@@ -93,7 +93,7 @@ theorem dualMate_comp {A B E : Stacks.SheafOfModules.DerivedMonoidal.DerivedModu
     (hE : (Stacks.SheafOfModules.ringedSite Rc).IsPerfect E) (a : A ⟶ B) (b : B ⟶ E) :
     dualMate Rc hA hE (a ≫ b) = dualMate Rc hB hE b ≫ dualMate Rc hA hB a := by
   let := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Rc
-  exact ExactPairing.mate_comp _ _ _ a b
+  exact CategoryTheory.ExactPairing.mate_comp _ _ _ a b
 
 /-- The dual of an identity is the identity. -/
 theorem dualMate_id {A : Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Rc}
@@ -101,7 +101,7 @@ theorem dualMate_id {A : Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Rc
     dualMate Rc hA hA (𝟙 A) = 𝟙 _ := by
   let := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Rc
   exact @rightAdjointMate_id _ _ _ A
-    (ExactPairing.hasRightDual (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc A hA))
+    (CategoryTheory.ExactPairing.hasRightDual (Stacks.SheafOfModules.exactPairingDerivedDualCanonical Rc A hA))
 
 /-- **The dual of an isomorphism of perfect objects**, `A ≅ B` giving `A^∨ ≅ B^∨` (with
 `hom` the dual of the inverse). -/
@@ -138,7 +138,7 @@ theorem derivedPullback_map_dualMate_comp
         (Stacks.SheafOfModules.derivedPullbackDerivedDualIso f K₁ hK₁ hfK₁).hom =
       (Stacks.SheafOfModules.derivedPullbackDerivedDualIso f K₂ hK₂ hfK₂).hom ≫
         dualMate X.sheaf hfK₁ hfK₂ ((derivedPullback f).map k) :=
-  @ExactPairing.map_mate_comp_rightDualIso _ _ _ _
+  @CategoryTheory.ExactPairing.map_mate_comp_rightDualIso _ _ _ _
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Y.sheaf)
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal X.sheaf) (derivedPullback f)
     (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackMonoidal f) _ _ _ _ _ _
@@ -314,7 +314,7 @@ theorem isPerfectStd_stageK_of_baseChange
       ((derivedPullback g).obj (stageK f (G := G) P))) :
     (Stacks.SheafOfModules.ringedSite S'.sheaf).IsPerfect
       (stageK f' (G := G') ((derivedPullback g').obj P)) :=
-  RingedSite.isPerfect_of_iso.{u, u, u, u, u + 1} _ hgK (stageKBaseChangeIso f g f' g' bc P hP hP')
+  AlgebraicGeometry.RingedSite.isPerfect_of_iso.{u, u, u, u, u + 1} _ hgK (stageKBaseChangeIso f g f' g' bc P hP hP')
 
 end BaseChange
 

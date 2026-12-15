@@ -82,87 +82,87 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.AlgebraicGeometry.SubmodulePrimitives Stacks.FiniteTypeSubmodule
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    (X : AlgebraicSpaces B S hS)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- The chart restriction of a submodule is the local image of the chart restriction of its
 inclusion. -/
-theorem restrictSubmoduleToChart_eq_ofHom (M : Modules.{u, u} B S hS X.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_eq_ofHom (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
     X.property) (K : M.Submodule)
-    (W : SmallEtale B S hS X.obj) :
-    restrictSubmoduleToChart M K W =
+    (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K W =
       ofHom (X :=
-          chartScheme W) ((restrictToChartSchemeFunctor B S hS X.obj X.property W).map K.ι) :=
+          Stacks.AlgebraicGeometry.Space.chartScheme W) ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS X.obj X.property W).map K.ι) :=
   rfl
 
 /-- **The chart restriction of a quasi-coherent submodule along a morphism of charts.**  For a
 quasi-coherent `𝒪_X`-module `M`, a quasi-coherent submodule `K ⊆ M` and a morphism `g : V ⟶ U` of
 étale charts, `K|_V` is the local image of the pullback along `chartSchemeMap g` of the inclusion
 `K|_U ⊆ M|_U`, followed by the comparison isomorphism `(chartSchemeMap g)^* M|_U ≅ M|_V`. -/
-theorem restrictSubmoduleToChart_eq_ofHom_pullback (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (K : M.Submodule)
-    (hK : K.toSheafOfModules.IsQuasicoherentOnSite) {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
-    restrictSubmoduleToChart M K V =
-      ofHom ((Scheme.Modules.pullback (chartSchemeMap g)).map
-          (inclusion (restrictSubmoduleToChart M K U)) ≫
-        (restrictToChartSchemePullbackComparisonIso X M hM g).hom) := by
-  have hiso := isIso_restrictToChartSchemePullbackComparison X K.toSheafOfModules hK g
-  have hfac : toImageModule ((restrictToChartSchemeFunctor B S hS X.obj X.property U).map K.ι) ≫
-      inclusion (restrictSubmoduleToChart M K U) =
-        (restrictToChartSchemeFunctor B S hS X.obj X.property U).map K.ι :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_eq_ofHom_pullback (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (K : M.Submodule)
+    (hK : (Stacks.SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules)) {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U) :
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K V =
+      ofHom ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).map
+          (Stacks.FiniteTypeSubmodule.inclusion (Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K U)) ≫
+        (Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparisonIso X M hM g).hom) := by
+  have hiso := Stacks.AlgebraicGeometry.Space.isIso_restrictToChartSchemePullbackComparison X K.toSheafOfModules hK g
+  have hfac : toImageModule ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS X.obj X.property U).map K.ι) ≫
+      Stacks.FiniteTypeSubmodule.inclusion (Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K U) =
+        (Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS X.obj X.property U).map K.ι :=
     toImageModule_imageModuleι _
-  have hnat := restrictToChartSchemePullbackComparison_naturality X K.ι g
-  have : (Scheme.Modules.pullback (chartSchemeMap g)).PreservesEpimorphisms :=
+  have hnat := Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison_naturality X K.ι g
+  have : (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_adjunction
-      (Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g))
-  have hepi := @Functor.map_epi _ _ _ _ (Scheme.Modules.pullback (chartSchemeMap g)) this _ _
-    (toImageModule ((restrictToChartSchemeFunctor B S hS X.obj X.property U).map K.ι))
+      (Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.Space.chartSchemeMap g))
+  have hepi := @Functor.map_epi _ _ _ _ (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)) this _ _
+    (toImageModule ((Stacks.AlgebraicGeometry.Space.restrictToChartSchemeFunctor B S hS X.obj X.property U).map K.ι))
     (epi_toImageModule _)
   refine (@ofHom_iso_comp _ _ _ _ _ hiso _).symm.trans ?_
   refine (congrArg ofHom hnat.symm).trans ?_
   refine Eq.trans ?_ (@ofHom_epi_comp _ _ _ _ _ hepi _)
   refine congrArg ofHom ?_
-  exact (congrArg (· ≫ restrictToChartSchemePullbackComparison B S hS X.obj X.property M g)
-    ((congrArg (Scheme.Modules.pullback (chartSchemeMap g)).map hfac.symm).trans
-      ((Scheme.Modules.pullback (chartSchemeMap g)).map_comp _ _))).trans (Category.assoc _ _ _)
+  exact (congrArg (· ≫ Stacks.AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison B S hS X.obj X.property M g)
+    ((congrArg (Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).map hfac.symm).trans
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).map_comp _ _))).trans (Category.assoc _ _ _)
 
 /-- **Inclusions of chart restrictions of quasi-coherent submodules descend along morphisms of
 charts.** -/
-theorem restrictSubmoduleToChart_le_of_le (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) {K₁ K₂ : M.Submodule}
-    (hK₁ : K₁.toSheafOfModules.IsQuasicoherentOnSite)
-    (hK₂ : K₂.toSheafOfModules.IsQuasicoherentOnSite) {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
-    (h : restrictSubmoduleToChart M K₁ U ≤ restrictSubmoduleToChart M K₂ U) :
-    restrictSubmoduleToChart M K₁ V ≤ restrictSubmoduleToChart M K₂ V := by
-  rw [restrictSubmoduleToChart_eq_ofHom_pullback X M hM K₁ hK₁ g,
-    restrictSubmoduleToChart_eq_ofHom_pullback X M hM K₂ hK₂ g, ← inclusionOfLE_inclusion h]
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_le_of_le (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {K₁ K₂ : M.Submodule}
+    (hK₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₁.toSheafOfModules))
+    (hK₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₂.toSheafOfModules)) {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U)
+    (h : Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₁ U ≤ Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₂ U) :
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₁ V ≤ Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₂ V := by
+  rw [Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_eq_ofHom_pullback X M hM K₁ hK₁ g,
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_eq_ofHom_pullback X M hM K₂ hK₂ g, ← inclusionOfLE_inclusion h]
   refine le_of_eq_of_le (congrArg ofHom ?_) (ofHom_comp_le
-    ((Scheme.Modules.pullback (chartSchemeMap g)).map (inclusionOfLE h)) _)
-  exact (congrArg (· ≫ _) ((Scheme.Modules.pullback (chartSchemeMap g)).map_comp _ _)).trans
+    ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).map (inclusionOfLE h)) _)
+  exact (congrArg (· ≫ _) ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap g)).map_comp _ _)).trans
     (Category.assoc _ _ _)
 
 /-- **Over a terminal chart, comparing two quasi-coherent submodules at that chart suffices.**  If
 `U` is a terminal étale chart of `X` (for instance the identity chart of a scheme,
 `AlgebraicGeometry.Space.isTerminalIdEtaleChart`) and `K₁|_U ≤ K₂|_U`, then `K₁ ≤ K₂`. -/
-theorem le_of_restrictSubmoduleToChart_le_of_isTerminal (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) {K₁ K₂ : M.Submodule}
-    (hK₁ : K₁.toSheafOfModules.IsQuasicoherentOnSite)
-    (hK₂ : K₂.toSheafOfModules.IsQuasicoherentOnSite) {U : SmallEtale B S hS X.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.le_of_restrictSubmoduleToChart_le_of_isTerminal (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {K₁ K₂ : M.Submodule}
+    (hK₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₁.toSheafOfModules))
+    (hK₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₂.toSheafOfModules)) {U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
     (hU : Limits.IsTerminal U)
-    (h : restrictSubmoduleToChart M K₁ U ≤ restrictSubmoduleToChart M K₂ U) : K₁ ≤ K₂ :=
-  le_of_forall_restrictSubmoduleToChart_le X M fun W =>
-    restrictSubmoduleToChart_le_of_le X M hM hK₁ hK₂ (hU.from W) h
+    (h : Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₁ U ≤ Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₂ U) : K₁ ≤ K₂ :=
+  Stacks.AlgebraicGeometry.Space.le_of_forall_restrictSubmoduleToChart_le X M fun W =>
+    Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart_le_of_le X M hM hK₁ hK₂ (hU.from W) h
 
 /-- Over a terminal chart, two quasi-coherent submodules with the same restriction to that chart
 are equal. -/
-theorem eq_of_restrictSubmoduleToChart_eq_of_isTerminal (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) {K₁ K₂ : M.Submodule}
-    (hK₁ : K₁.toSheafOfModules.IsQuasicoherentOnSite)
-    (hK₂ : K₂.toSheafOfModules.IsQuasicoherentOnSite) {U : SmallEtale B S hS X.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_of_restrictSubmoduleToChart_eq_of_isTerminal (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) {K₁ K₂ : M.Submodule}
+    (hK₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₁.toSheafOfModules))
+    (hK₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite K₂.toSheafOfModules)) {U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
     (hU : Limits.IsTerminal U)
-    (h : restrictSubmoduleToChart M K₁ U = restrictSubmoduleToChart M K₂ U) : K₁ = K₂ :=
-  le_antisymm (le_of_restrictSubmoduleToChart_le_of_isTerminal X M hM hK₁ hK₂ hU h.le)
-    (le_of_restrictSubmoduleToChart_le_of_isTerminal X M hM hK₂ hK₁ hU h.ge)
+    (h : Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₁ U = Stacks.AlgebraicGeometry.Space.restrictSubmoduleToChart M K₂ U) : K₁ = K₂ :=
+  le_antisymm (Stacks.AlgebraicGeometry.Space.le_of_restrictSubmoduleToChart_le_of_isTerminal X M hM hK₁ hK₂ hU h.le)
+    (Stacks.AlgebraicGeometry.Space.le_of_restrictSubmoduleToChart_le_of_isTerminal X M hM hK₂ hK₁ hU h.ge)
 
 end AlgebraicGeometry.Space
 

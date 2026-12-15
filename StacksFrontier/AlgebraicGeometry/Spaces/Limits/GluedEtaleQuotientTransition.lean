@@ -43,27 +43,29 @@ When moreover `V' ⟶ V` is affine, so is `V'/R' ⟶ V/R`.
 * [Stacks Project, Tag 07S3](https://stacks.math.columbia.edu/tag/07S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.GluedEtaleQuotient
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {U U' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-  {W V W' V' : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {U U' : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+  {W V W' V' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
   (w : yoneda.obj W ⟶ U)
-  (hw : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf w)
+  (hw : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf w)
   (ι : W ⟶ V) [AlgebraicGeometry.IsOpenImmersion
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι)]
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι)]
   (w' : yoneda.obj W' ⟶ U')
-  (hw' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf w')
+  (hw' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf w')
   (ι' : W' ⟶ V') [AlgebraicGeometry.IsOpenImmersion
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι')]
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι')]
   (u : U' ⟶ U) (ω : W' ⟶ W) (v : V' ⟶ V)
   (hwu : w' ≫ u = yoneda.map ω ≫ w) (hιv : ι' ≫ v = ω ≫ ι)
 
@@ -93,16 +95,16 @@ include hιv in
 /-- **The induced map of relations** `R' = V' ⊔_{W'} Q' ⟶ R = V ⊔_W Q`. -/
 noncomputable def relationMap : relationObj w' hw' ι' ⟶ relationObj w hw ι :=
   homOfScheme (pushout.desc
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map v ≫
-      pushout.inl ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι)
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (diag w hw)))
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (kernelMap w hw w' hw' u ω hwu) ≫
-      pushout.inr ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι)
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (diag w hw)))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map v ≫
+      pushout.inl ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι)
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (diag w hw)))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (kernelMap w hw w' hw' u ω hwu) ≫
+      pushout.inr ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι)
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (diag w hw)))
     (by
       rw [← Category.assoc, ← Category.assoc,
-        ← (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_comp,
-        ← (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_comp, hιv,
+        ← (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_comp,
+        ← (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_comp, hιv,
         diag_kernelMap, Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
         pushout.condition]))
 
@@ -110,7 +112,7 @@ noncomputable def relationMap : relationObj w' hw' ι' ⟶ relationObj w hw ι :
 @[reassoc (attr := simp)]
 theorem inlV_relationMap :
     inlV w' hw' ι' ≫ relationMap w hw ι w' hw' ι' u ω v hwu hιv = v ≫ inlV w hw ι := by
-  apply (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_injective
+  apply (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_injective
   rw [Functor.map_comp, Functor.map_comp]
   simp only [relationMap, toScheme_map_homOfScheme, pushout.inl_desc]
 
@@ -119,19 +121,19 @@ theorem inlV_relationMap :
 theorem inrQ_relationMap :
     inrQ w' hw' ι' ≫ relationMap w hw ι w' hw' ι' u ω v hwu hιv =
       kernelMap w hw w' hw' u ω hwu ≫ inrQ w hw ι := by
-  apply (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_injective
+  apply (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_injective
   rw [Functor.map_comp, Functor.map_comp]
   simp only [relationMap, toScheme_map_homOfScheme, pushout.inr_desc]
 
 /-- Two morphisms out of the relation object agree as soon as they agree on the two charts. -/
-theorem relation_hom_ext {Z : BigFppfOver B (⊤_ Scheme.{u}) hZ} {a b : relationObj w hw ι ⟶ Z}
+theorem relation_hom_ext {Z : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} {a b : relationObj w hw ι ⟶ Z}
     (hl : inlV w hw ι ≫ a = inlV w hw ι ≫ b) (hr : inrQ w hw ι ≫ a = inrQ w hw ι ≫ b) :
     a = b := by
-  apply (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_injective
+  apply (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_injective
   apply pushout.hom_ext
-  · have := congrArg (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map hl
+  · have := congrArg (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map hl
     rwa [Functor.map_comp, Functor.map_comp, toScheme_map_homOfScheme] at this
-  · have := congrArg (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map hr
+  · have := congrArg (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map hr
     rwa [Functor.map_comp, Functor.map_comp, toScheme_map_homOfScheme] at this
 
 /-- The induced map of relations commutes with the source maps `R' ⟶ V'` and `R ⟶ V`. -/
@@ -155,8 +157,8 @@ theorem relationMap_tgt :
 /-- The relation maps commute with the source maps, in the category of schemes over the base. -/
 theorem relationMap_source :
     (Over.post B.inclusion).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv) ≫
-        (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)).source =
-      (relation B (⊤_ Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι')).source ≫
+        (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)).source =
+      (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι')).source ≫
         (Over.post B.inclusion).map v := by
   simp only [Stacks.Groupoids.PreRelation.source, prod.lift_snd]
   rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, relationMap_src]
@@ -164,17 +166,17 @@ theorem relationMap_source :
 /-- The relation maps commute with the target maps, in the category of schemes over the base. -/
 theorem relationMap_target :
     (Over.post B.inclusion).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv) ≫
-        (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)).target =
-      (relation B (⊤_ Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι')).target ≫
+        (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)).target =
+      (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι')).target ≫
         (Over.post B.inclusion).map v := by
   simp only [Stacks.Groupoids.PreRelation.target, prod.lift_fst]
   rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, relationMap_tgt]
 
 /-- **The induced map of quotients** `V'/R' ⟶ V/R`, as a morphism of sheaves. -/
 noncomputable abbrev quotientSheafHom :=
-  Stacks.Groupoids.quotientSheafMap (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)
-    (Over.post B.inclusion) (relation B (⊤_ Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι'))
-    (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))
+  Stacks.Groupoids.quotientSheafMap (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (Over.post B.inclusion) (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι'))
+    (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))
     ((Over.post B.inclusion).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
     ((Over.post B.inclusion).map v) (relationMap_source w hw ι w' hw' ι' u ω v hwu hιv)
     (relationMap_target w hw ι w' hw' ι' u ω v hwu hιv)
@@ -184,19 +186,19 @@ noncomputable abbrev quotientHom : quotient w' hw' ι' ⟶ quotient w hw ι :=
   (quotientSheafHom w hw ι w' hw' ι' u ω v hwu hιv).hom
 
 /-- The quotient map evaluated at a point of the site is the class of that point. -/
-theorem qmap_app {T' : BigFppfOver B (⊤_ Scheme.{u}) hZ} (f : T' ⟶ V) :
+theorem qmap_app {T' : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (f : T' ⟶ V) :
     (qmap w hw ι).app (op T') f =
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)
-        (Over.post B.inclusion) (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))).app
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+        (Over.post B.inclusion) (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))).app
         (op T') ((Over.post B.inclusion).map f) := by
-  change (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)
-      (Over.post B.inclusion) (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))).obj.map
-        f.op ((Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)
-          (Over.post B.inclusion) (relation B (⊤_ Scheme.{u}) hZ (src w hw ι)
+  change (Stacks.Groupoids.quotientSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (Over.post B.inclusion) (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))).obj.map
+        f.op ((Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+          (Over.post B.inclusion) (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι)
             (tgt w hw ι))).app (op V) (𝟙 ((Over.post B.inclusion).obj V))) = _
   exact (NatTrans.naturality_apply (Stacks.Groupoids.toQuotientSheaf
-    (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Over.post B.inclusion)
-    (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))) (op f)
+    (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Over.post B.inclusion)
+    (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))) (op f)
     (𝟙 ((Over.post B.inclusion).obj V))).symm
 
 /-- **The induced map of quotients commutes with the quotient maps.** -/
@@ -211,9 +213,9 @@ theorem qmap_quotientHom :
   rw [qmap_app, qmap_app]
   have h := congrArg (fun m => m.app (op V') ((Over.post B.inclusion).map (𝟙 V')))
     (Stacks.Groupoids.toQuotientSheaf_comp_quotientSheafMap
-      (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Over.post B.inclusion)
-      (relation B (⊤_ Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι'))
-      (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))
+      (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Over.post B.inclusion)
+      (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι'))
+      (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))
       ((Over.post B.inclusion).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
       ((Over.post B.inclusion).map v) (relationMap_source w hw ι w' hw' ι' u ω v hwu hιv)
       (relationMap_target w hw ι w' hw' ι' u ω v hwu hιv))
@@ -226,7 +228,7 @@ theorem qmap_quotientHom :
 
 /-- The functor of points of an object of the site, read through the inclusion into schemes over
 the base, is its Yoneda presheaf. -/
-noncomputable def pointsIso (X : BigFppfOver B (⊤_ Scheme.{u}) hZ) :
+noncomputable def pointsIso (X : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :
     yoneda.obj X ≅
       Stacks.Groupoids.points (Over.post B.inclusion) ((Over.post B.inclusion).obj X) :=
   NatIso.ofComponents (fun T => Equiv.toIso
@@ -239,8 +241,8 @@ noncomputable def pointsIso (X : BigFppfOver B (⊤_ Scheme.{u}) hZ) :
 /-- The quotient map `V ⟶ V/R` is the canonical map to the quotient sheaf, precomposed with the
 identification of the Yoneda presheaf of `V` with its functor of points. -/
 theorem qmap_eq : qmap w hw ι = (pointsIso V).hom ≫
-    Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)
-      (Over.post B.inclusion) (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)) := by
+    Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (Over.post B.inclusion) (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)) := by
   ext T f
   exact qmap_app w hw ι f
 
@@ -249,25 +251,25 @@ include hιv in
 source maps is (Stacks 07S3). -/
 theorem isPullback_qmap_quotientHom
     (hcart : IsPullback
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (src w' hw' ι'))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (src w hw ι))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map v)) :
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (src w' hw' ι'))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (src w hw ι))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map v)) :
     IsPullback (qmap w' hw' ι') (yoneda.map v) (quotientHom w hw ι w' hw' ι' u ω v hwu hιv)
       (qmap w hw ι) := by
-  let J := BigFppfOver.topology B (⊤_ Scheme.{u}) hZ
+  let J := BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : J.Subcanonical := inferInstance
   have hcart' : IsPullback ((Over.post B.inclusion).map
         (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
-      (relation B (⊤_ Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι')).source
-      (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)).source
+      (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι')).source
+      (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι)).source
       ((Over.post B.inclusion).map v) := by
     simp only [Stacks.Groupoids.PreRelation.source, prod.lift_snd]
     exact IsPullback.of_map_of_faithful (Over.forget _) hcart
   have h := Stacks.Groupoids.isPullback_toQuotientSheaf_of_subcanonical J (Over.post B.inclusion)
-    (relation B (⊤_ Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι'))
-    (relation B (⊤_ Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))
+    (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w' hw' ι') (tgt w' hw' ι'))
+    (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (src w hw ι) (tgt w hw ι))
     ((Over.post B.inclusion).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
     ((Over.post B.inclusion).map v) (relationMap_source w hw ι w' hw' ι' u ω v hwu hιv)
     (relationMap_target w hw ι w' hw' ι' u ω v hwu hιv) hcart'
@@ -288,10 +290,10 @@ theorem isPullback_qmap_quotientHom
 /-- **The square of kernel pairs over the first projections is cartesian** as soon as
 `W' = W ×_U U'`, that is, `(W ×_U W) ×_W W' = W' ×_{U'} W'`. -/
 theorem isPullback_kernelMap (hWU : IsPullback (yoneda.map ω) w' w u) :
-    IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (kernelMap w hw w' hw' u ω hwu))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (kp₁ w' hw'))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (kp₁ w hw))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ω) := by
+    IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (kernelMap w hw w' hw' u ω hwu))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (kp₁ w' hw'))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (kp₁ w hw))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ω) := by
   have H' : IsPullback (yoneda.map (kernelMap w hw w' hw' u ω hwu) ≫ yoneda.map (kp₂ w hw))
       (yoneda.map (kp₁ w' hw')) w (yoneda.map ω ≫ w) := by
     rw [← CategoryTheory.Functor.map_comp, kernelMap_kp₂, CategoryTheory.Functor.map_comp, ← hwu]
@@ -308,22 +310,22 @@ include hιv in
 /-- **The square of relations over the source maps is cartesian** (Stacks 07SV), as soon as
 `W' = W ×_U U'` and `W' = W ×_V V'`. -/
 theorem isPullback_relationMap (hWU : IsPullback (yoneda.map ω) w' w u)
-    (hWV : IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ω)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι')
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map v)) :
+    (hWV : IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ω)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι')
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map v)) :
     IsPullback
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (src w' hw' ι'))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (src w hw ι))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map v) := by
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (relationMap w hw ι w' hw' ι' u ω v hwu hιv))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (src w' hw' ι'))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (src w hw ι))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map v) := by
   rw [toScheme_map_homOfScheme, toScheme_map_homOfScheme]
   refine isPullback_gluedRelationSource_of_isPullback hWV
     (isPullback_kernelMap w hw w' hw' u ω hwu hWU)
-    (by rw [← (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_comp, diag_kp₁,
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_id])
-    (by rw [← (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_comp,
-      ← (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map_comp, diag_kernelMap])
+    (by rw [← (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_comp, diag_kp₁,
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_id])
+    (by rw [← (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_comp,
+      ← (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map_comp, diag_kernelMap])
     (IsPushout.of_hasPushout _ _) (IsPushout.of_hasPushout _ _)
     (GluedRelation.inl_fst _ _ _ _) (GluedRelation.inr_fst _ _ _ _)
     (GluedRelation.inl_fst _ _ _ _) (GluedRelation.inr_fst _ _ _ _) ?_ ?_
@@ -333,46 +335,47 @@ theorem isPullback_relationMap (hWU : IsPullback (yoneda.map ω) w' w u)
 /-! ### Affineness of the transition morphisms -/
 
 /-- The quotient map `V ⟶ V/R` is étale. -/
-theorem isEtale_qmap : IsEtale B (⊤_ Scheme.{u}) hZ (qmap w hw ι) :=
-  (isEtale_iff_presheaf_of_yoneda B (⊤_ Scheme.{u}) hZ _).mpr (qmap_etale w hw ι)
+theorem isEtale_qmap : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (qmap w hw ι) :=
+  (isEtale_iff_presheaf_of_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _).mpr (qmap_etale w hw ι)
 
 /-- The quotient map `V ⟶ V/R` is surjective. -/
-theorem isSurjective_qmap : IsSurjective B (⊤_ Scheme.{u}) hZ (qmap w hw ι) :=
-  isSurjective_of_presheafSurjective B (⊤_ Scheme.{u}) hZ _ (qmap_surjective w hw ι)
+theorem isSurjective_qmap : IsSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (qmap w hw ι) :=
+  isSurjective_of_presheafSurjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ (qmap_surjective w hw ι)
 
 include hιv in
 /-- **The transition morphism of quotients is affine** when the transition morphism `V' ⟶ V` of
 charts is (Stacks 03WG: the base change along the surjective étale chart `V ⟶ V/R` is
 `V' ⟶ V`). -/
 theorem isAffineHom_quotientHom (hWU : IsPullback (yoneda.map ω) w' w u)
-    (hWV : IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ω)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι')
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ι)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map v))
-    [_root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map v)] :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ (quotientHom w hw ι w' hw' ι' u ω v hwu hιv) := by
+    (hWV : IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ω)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι')
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ι)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map v))
+    [_root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map v)] :
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (quotientHom w hw ι w' hw' ι' u ω v hwu hιv) := by
   have hsq := isPullback_qmap_quotientHom w hw ι w' hw' ι' u ω v hwu hιv
     (isPullback_relationMap w hw ι w' hw' ι' u ω v hwu hιv hWU hWV)
-  have hv : IsAffineHom B (⊤_ Scheme.{u}) hZ (yoneda.map v) := by
-    have := inverseImage_isStableUnderBaseChange B (⊤_ Scheme.{u}) hZ
+  have hv : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map v) := by
+    have := inverseImage_isStableUnderBaseChange B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (P := @_root_.AlgebraicGeometry.IsAffineHom.{u}) inferInstance
     apply isAffineHom_of_presheaf
     exact (MorphismProperty.relative_map_iff (F := yoneda)
       (P := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ))).mpr
-      (show _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map v)
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))).mpr
+      (show _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map v)
         from inferInstance)
   have hsnd : pullback.snd (quotientHom w hw ι w' hw' ι' u ω v hwu hιv) (qmap w hw ι) =
       hsq.isoPullback.inv ≫ yoneda.map v := by
     rw [IsPullback.isoPullback_inv_snd]
-  have key := (isAffineHom_tfae_of_isAlgebraicSpace B (⊤_ Scheme.{u}) hZ
+  have key := (isAffineHom_tfae_of_isAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     (quotientHom w hw ι w' hw' ι' u ω v hwu hιv) (isAlgebraicSpace_quotient w' hw' ι')
     (isAlgebraicSpace_quotient w hw ι)).out 4 2
   refine key.mp ⟨V, qmap w hw ι, isSurjective_qmap w hw ι, isEtale_qmap w hw ι, ?_⟩
   rw [hsnd]
-  exact isAffineHom_comp B (⊤_ Scheme.{u}) hZ _ _ (isAffineHom_of_isIso _) hv
+  exact isAffineHom_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ (isAffineHom_of_isIso _) hv
 
 end AlgebraicGeometry.Space.GluedEtaleQuotient
 
 end
+end Stacks

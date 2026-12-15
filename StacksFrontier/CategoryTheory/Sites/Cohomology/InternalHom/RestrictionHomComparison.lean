@@ -38,13 +38,15 @@ isomorphisms (`Transpose.isIso_projectionMap_of_isIso_unit`) and the comparison 
 * [Stacks Project, Tag 03DI](https://stacks.math.columbia.edu/tag/03DI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open scoped CategoryTheory.Prod
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +72,7 @@ theorem isIso_localization_unit_of_isIso (hu : IsIso adj.unit) :
     letI : CatCommSq (G.mapHomologicalComplex (ComplexShape.up ℤ))
         DerivedCategory.Q DerivedCategory.Q G.mapDerivedCategory :=
       ⟨G.mapDerivedCategoryFactors.symm⟩
-    IsIso ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).localization
+    IsIso (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).localization
       DerivedCategory.Q (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
       DerivedCategory.Q (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
       F.mapDerivedCategory G.mapDerivedCategory).unit := by
@@ -84,11 +86,11 @@ theorem isIso_localization_unit_of_isIso (hu : IsIso adj.unit) :
   intro K
   refine (NatTrans.isIso_app_iff_of_iso _ (DerivedCategory.Q.objObjPreimageIso K)).1 ?_
   rw [Adjunction.localization_unit_app]
-  have hc : IsIso ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+  have hc : IsIso (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app
       (DerivedCategory.Q.objPreimage K)) := by
-    have : ∀ n, IsIso (((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app
+    have : ∀ n, IsIso ((((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app
         (DerivedCategory.Q.objPreimage K)).f n) := fun n => by
-      simp only [Adjunction.mapHomologicalComplex, Adjunction.mkOfUnitCounit_unit,
+      simp only [CategoryTheory.Adjunction.mapHomologicalComplex, Adjunction.mkOfUnitCounit_unit,
         NatTrans.mapHomologicalComplex_app_f]
       infer_instance
     exact HomologicalComplex.Hom.isIso_of_components _
@@ -220,3 +222,4 @@ end Comparison
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

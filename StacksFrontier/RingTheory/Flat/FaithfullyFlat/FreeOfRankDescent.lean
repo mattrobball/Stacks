@@ -30,6 +30,7 @@ being free.
 * [Stacks Project, Tag 00NZ](https://stacks.math.columbia.edu/tag/00NZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -37,6 +38,7 @@ open scoped TensorProduct
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Freeness of a fixed finite rank descends along a faithfully flat extension of a local
 ring.** If `M` is a finite module over a local ring `R` and `S ⊗[R] M` is free of rank `p` over a
@@ -61,3 +63,4 @@ public theorem nonempty_linearEquiv_finsupp_of_faithfullyFlat
 end Module
 
 end
+end Stacks

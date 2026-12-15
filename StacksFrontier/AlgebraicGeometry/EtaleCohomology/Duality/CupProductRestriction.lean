@@ -45,9 +45,9 @@ abbrev constantInverseImageIso :
 /-- **Restriction of `Hⁱ(X, Λ) = Ext^i(Λ_X, Λ_X)` along `g : Y ⟶ X`**: apply the exact inverse
 image and conjugate by `Λ_Y ≅ g^{-1} Λ_X`. -/
 def constantExtRestriction (i : ℕ) :
-    Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology) i →+
-      Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+      Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology) i where
   toFun a := ((Ext.mk₀ (constantInverseImageIso Λ g).hom).comp
       (a.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ g)) (zero_add i)).comp
@@ -57,7 +57,7 @@ def constantExtRestriction (i : ℕ) :
 
 /-- `g^* a` is the composite `Λ_Y ≅ g^{-1} Λ_X`, then `g^{-1} a`, then `g^{-1} Λ_X ≅ Λ_Y`. -/
 theorem constantExtRestriction_apply {i : ℕ}
-    (a : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    (a : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology) i) :
     constantExtRestriction Λ g i a = ((Ext.mk₀ (constantInverseImageIso Λ g).hom).comp
       (a.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ g)) (zero_add i)).comp
@@ -67,7 +67,7 @@ theorem constantExtRestriction_apply {i : ℕ}
 /-- `g^*` is the restriction `etaleModuleExtRestriction` followed by the comparison
 `g^{-1} Λ_X ≅ Λ_Y`. -/
 theorem constantExtRestriction_eq {i : ℕ}
-    (a : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    (a : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology) i) :
     constantExtRestriction Λ g i a = (etaleModuleExtRestriction Λ g _ i a).comp
         (Ext.mk₀ (constantInverseImageIso Λ g).inv) (add_zero i) :=
@@ -76,9 +76,9 @@ theorem constantExtRestriction_eq {i : ℕ}
 /-- **Restriction is multiplicative**: `g^*(x ∘ y) = g^* x ∘ g^* y` for the Yoneda product on
 `Ext^*(Λ_X, Λ_X)`, which is the cup product. -/
 theorem constantExtRestriction_comp {a b c : ℕ}
-    (x : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    (x : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology) a)
-    (y : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
+    (y : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ X.smallEtaleTopology) b)
     (h : a + b = c) :
     constantExtRestriction Λ g c (x.comp y h) =

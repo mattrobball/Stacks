@@ -43,7 +43,7 @@ affine morphism), and the degreewise base change morphism is invertible (Stacks 
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedBaseChange
 
@@ -85,16 +85,16 @@ theorem isIso_derivedBaseChangeMap_Qh_of_isIso_comparison (sq : IsPullback g' f'
         (((modulePushforward f.toLRSHom.toShHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj C)))) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-      g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w)
+      g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w)
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C))) := by
   have hf' : IsAffineHom f' := MorphismProperty.IsStableUnderBaseChange.of_isPullback sq
     inferInstance
   have hG := derivedBaseChangeMap_Qh_comparison g'.toLRSHom.toShHom f'.toLRSHom.toShHom
-    f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w)
+    f.toLRSHom.toShHom g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w)
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)
   have h₁ : IsIso ((derivedPushforwardUnit f.toLRSHom.toShHom).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) :=
-    isIso_derivedPushforwardUnit_app_of_isAffineHom f C hC
+    AlgebraicGeometry.isIso_derivedPushforwardUnit_app_of_isAffineHom f C hC
   have h₂ : IsIso ((derivedPullbackComparison g'.toLRSHom.toShHom).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) :=
     Stacks.Cohomology.KFlatDerivedPullback.isIso_derivedPullbackComparison_app_of_kFlat
@@ -104,14 +104,14 @@ theorem isIso_derivedBaseChangeMap_Qh_of_isIso_comparison (sq : IsPullback g' f'
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((modulePullback g'.toLRSHom.toShHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj C))) :=
-    isIso_derivedPushforwardUnit_app_of_isAffineHom f' _ fun n =>
+    AlgebraicGeometry.isIso_derivedPushforwardUnit_app_of_isAffineHom f' _ fun n =>
       @Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _ g' (C.X n) (hC n)
   have hR : IsIso ((derivedPullbackComparison g.toLRSHom.toShHom).app
         (((modulePushforward f.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) ≫
       DerivedCategory.Qh.map ((underivedBaseChangeSquare g'.toLRSHom.toShHom
         f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom
-        (comp_toShHom_of_comm sq.w)).app
+        (AlgebraicGeometry.comp_toShHom_of_comm sq.w)).app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C)) ≫
       (derivedPushforwardUnit f'.toLRSHom.toShHom).app
         (((modulePullback g'.toLRSHom.toShHom).mapHomotopyCategory (ComplexShape.up ℤ)).obj
@@ -136,7 +136,7 @@ theorem isIso_derivedBaseChangeMap_Qh_of_isAffineHom (sq : IsPullback g' f' f g)
     (hK' : Stacks.Cohomology.KFlatDerivedPullback.KFlatComplex S.toRingedSpace
       (((modulePushforward f.toLRSHom.toShHom).mapHomologicalComplex (ComplexShape.up ℤ)).obj C)) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
-      g.toLRSHom.toShHom (comp_toShHom_of_comm sq.w)
+      g.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w)
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj C))) :=
   isIso_derivedBaseChangeMap_Qh_of_isIso_comparison sq C hC hK
     (Stacks.Cohomology.KFlatDerivedPullback.isIso_derivedPullbackComparison_app_of_kFlat
@@ -153,7 +153,7 @@ theorem kFlatComplex_pushforward_tilde {R F : CommRingCat.{u}} (φ : R ⟶ F) (h
   have h₁ := Stacks.TildeStalk.kFlatComplex_tilde R _
     (CochainComplex.KFlat.kFlat_restrictScalarsLarge_of_flat φ.hom hφ hQ)
   exact CochainComplex.KFlatBifunctor.KFlat.of_iso _ h₁
-    ((NatIso.mapHomologicalComplex (asIso (pushforwardTildeNatTrans R F φ))
+    ((NatIso.mapHomologicalComplex (asIso (AlgebraicGeometry.pushforwardTildeNatTrans R F φ))
       (ComplexShape.up ℤ)).app Q)
 
 /-- Invertibility of the derived base change map transports along an isomorphism of objects. -/
@@ -179,7 +179,7 @@ theorem isIso_derivedBaseChangeMap_of_flat {R F : CommRingCat.{u}} (φ : R ⟶ F
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing (Spec F).toRingedSpace)))
     (hE : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Spec F).Modules n).obj E).IsQuasicoherent) :
     IsIso (derivedBaseChangeMap gP.toLRSHom.toShHom p'.toLRSHom.toShHom
-      (Spec.map φ).toLRSHom.toShHom gT.toLRSHom.toShHom (comp_toShHom_of_comm sq.w) E) := by
+      (Spec.map φ).toLRSHom.toShHom gT.toLRSHom.toShHom (AlgebraicGeometry.comp_toShHom_of_comm sq.w) E) := by
   obtain ⟨M, ⟨e⟩⟩ := AlgebraicGeometry.StandardModel.exists_iso_mapDerivedCategory F E hE
   obtain ⟨Q, hQ, ⟨e'⟩⟩ := CochainComplex.KFlat.exists_kFlat_representative.{u, u} M
   let C := ((tilde.functor F).mapHomologicalComplex (ComplexShape.up ℤ)).obj Q

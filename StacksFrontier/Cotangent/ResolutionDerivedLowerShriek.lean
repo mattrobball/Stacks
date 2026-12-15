@@ -94,7 +94,7 @@ of `C` lifted along `uliftFunctor`, and lifting preserves homotopy equivalences 
 sets. -/
 theorem isPointResolution_comp_up {C : Type u₁} [Category.{v} C] (U : CosimplicialObject C)
     (h : ∀ W : C, ∃ f : U.op ⋙ yoneda.obj W ⟶ (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{v + 1},
-      SimplicialObject.homotopyEquivalences (Type v) f) :
+      CategoryTheory.SimplicialObject.homotopyEquivalences (Type v) f) :
     IsPointResolution (U ⋙ (AsSmall.up : C ⥤ AsSmall.{w} C)) := by
   intro W
   obtain ⟨f, hf⟩ := h (ULift.down W)
@@ -109,8 +109,8 @@ theorem isPointResolution_comp_up {C : Type u₁} [Category.{v} C] (U : Cosimpli
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }) (fun _ => rfl)
   exact ⟨α.hom ≫ ((SimplicialObject.whiskering _ _).obj uliftFunctor).map f ≫ β.hom,
-    SimplicialObject.homotopyEquivalences_iso_comp_iso α _ β
-      (SimplicialObject.homotopyEquivalences_whiskering_map _ hf)⟩
+    CategoryTheory.SimplicialObject.homotopyEquivalences_iso_comp_iso α _ β
+      (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskering_map _ hf)⟩
 
 end Stacks.ChaoticSite
 
@@ -128,48 +128,48 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
 section DerivedLowerShriek
 
-variable (D : Type*) [Category* D] [Abelian D] [HasColimitsOfShape (polynomialSite A B)ᵒᵖ D]
-  [EnoughProjectives ((polynomialSite A B)ᵒᵖ ⥤ D)] [HasColimitsOfShape ℕ D]
+variable (D : Type*) [Category* D] [Abelian D] [HasColimitsOfShape (Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ D]
+  [EnoughProjectives ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D)] [HasColimitsOfShape ℕ D]
   [HasExactColimitsOfShape ℕ D]
 
 /-- **The colimit over the index category of diagrams on `C_{B/A}` has a total left derived
 functor** on the unbounded derived category, defined at every object: Tag 0794 at the class of
 projective objects. -/
-theorem polynomialColim_hasPointwiseLeftDerivedFunctor :
-    ((colim : ((polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+theorem _root_.Stacks.CommAlgCat.polynomialColim_hasPointwiseLeftDerivedFunctor :
+    ((colim : ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasPointwiseLeftDerivedFunctor
-      (HomotopyCategory.quasiIso ((polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ)) :=
-  hasPointwiseLeftDerivedFunctor_of_enoughProjectives (colim : ((polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D)
+      (HomotopyCategory.quasiIso ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ)) :=
+  hasPointwiseLeftDerivedFunctor_of_enoughProjectives (colim : ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D)
 
 /-- **`Lπ_!` for the morphism `π` of Tag 08PR**: the total left derived functor of the colimit
 over the index category of diagrams on `C_{B/A}`, which is `π_!` followed by the sections at the
 point (Tag 08PF), every presheaf on `C_{B/A}` being a sheaf. -/
-def polynomialDerivedLowerShriek :
-    DerivedCategory ((polynomialSite A B)ᵒᵖ ⥤ D) ⥤ DerivedCategory D :=
-  have := polynomialColim_hasPointwiseLeftDerivedFunctor A B D
-  ((colim : ((polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+def _root_.Stacks.CommAlgCat.polynomialDerivedLowerShriek :
+    DerivedCategory ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ⥤ DerivedCategory D :=
+  have := Stacks.CommAlgCat.polynomialColim_hasPointwiseLeftDerivedFunctor A B D
+  ((colim : ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalLeftDerived DerivedCategory.Qh
-      (HomotopyCategory.quasiIso ((polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ))
+      (HomotopyCategory.quasiIso ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ))
 
 /-- The comparison transformation exhibiting `CommAlgCat.polynomialDerivedLowerShriek` as a left
 derived functor of the colimit. -/
-def polynomialDerivedLowerShriekCounit :
-    DerivedCategory.Qh ⋙ polynomialDerivedLowerShriek A B D ⟶
-      (colim : ((polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+def _root_.Stacks.CommAlgCat.polynomialDerivedLowerShriekCounit :
+    DerivedCategory.Qh ⋙ Stacks.CommAlgCat.polynomialDerivedLowerShriek A B D ⟶
+      (colim : ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh :=
-  have := polynomialColim_hasPointwiseLeftDerivedFunctor A B D
-  ((colim : ((polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  have := Stacks.CommAlgCat.polynomialColim_hasPointwiseLeftDerivedFunctor A B D
+  ((colim : ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh).totalLeftDerivedCounit DerivedCategory.Qh
-      (HomotopyCategory.quasiIso ((polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ))
+      (HomotopyCategory.quasiIso ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ))
 
 /-- `CommAlgCat.polynomialDerivedLowerShriek` is a left derived functor of the colimit, with
 comparison `CommAlgCat.polynomialDerivedLowerShriekCounit`. -/
-theorem polynomialDerivedLowerShriek_isLeftDerivedFunctor :
-    (polynomialDerivedLowerShriek A B D).IsLeftDerivedFunctor
-      (polynomialDerivedLowerShriekCounit A B D)
-      (HomotopyCategory.quasiIso ((polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ)) := by
-  have := polynomialColim_hasPointwiseLeftDerivedFunctor A B D
-  dsimp [polynomialDerivedLowerShriek, polynomialDerivedLowerShriekCounit]
+theorem _root_.Stacks.CommAlgCat.polynomialDerivedLowerShriek_isLeftDerivedFunctor :
+    (Stacks.CommAlgCat.polynomialDerivedLowerShriek A B D).IsLeftDerivedFunctor
+      (Stacks.CommAlgCat.polynomialDerivedLowerShriekCounit A B D)
+      (HomotopyCategory.quasiIso ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) (ComplexShape.up ℤ)) := by
+  have := Stacks.CommAlgCat.polynomialColim_hasPointwiseLeftDerivedFunctor A B D
+  dsimp [Stacks.CommAlgCat.polynomialDerivedLowerShriek, Stacks.CommAlgCat.polynomialDerivedLowerShriekCounit]
   infer_instance
 
 end DerivedLowerShriek
@@ -180,32 +180,32 @@ section SmallModel
 
 /-- The equivalence between diagrams on `C_{B/A}` and diagrams on its small model
 `CategoryTheory.AsSmall`, given by restriction along `AsSmall.down`. -/
-abbrev polynomialDiagramAsSmallEquivalence (D : Type*) [Category* D] :
-    ((polynomialSite A B)ᵒᵖ ⥤ D) ≌ ((AsSmall.{u} (polynomialSite A B))ᵒᵖ ⥤ D) :=
-  (AsSmall.equiv (C := polynomialSite A B)).op.congrLeft
+abbrev _root_.Stacks.CommAlgCat.polynomialDiagramAsSmallEquivalence (D : Type*) [Category* D] :
+    ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ≌ ((AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))ᵒᵖ ⥤ D) :=
+  (AsSmall.equiv (C := Stacks.CommAlgCat.polynomialSite A B)).op.congrLeft
 
 /-- Diagrams of abelian groups on `C_{B/A}` have enough projectives: they are equivalent to the
 diagrams on the small model, which do. -/
-instance polynomialAbelianDiagramsEnoughProjectives :
-    EnoughProjectives ((polynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
-  have : EnoughProjectives ((AsSmall.{u} (polynomialSite A B))ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
-    presheafEnoughProjectives.{u + 1, u + 1} (AsSmall.{u} (polynomialSite A B))
-  (Equivalence.enoughProjectives_iff (polynomialDiagramAsSmallEquivalence A B _)).mpr this
+instance _root_.Stacks.CommAlgCat.polynomialAbelianDiagramsEnoughProjectives :
+    EnoughProjectives ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
+  have : EnoughProjectives ((AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))ᵒᵖ ⥤ AddCommGrpCat.{u + 1}) :=
+    presheafEnoughProjectives.{u + 1, u + 1} (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
+  (Equivalence.enoughProjectives_iff (Stacks.CommAlgCat.polynomialDiagramAsSmallEquivalence A B _)).mpr this
 
 /-- Diagrams of `B`-modules on `C_{B/A}` have enough projectives: they are equivalent to the
 diagrams on the small model, which do. -/
-instance polynomialModuleDiagramsEnoughProjectives :
-    EnoughProjectives ((polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
+instance _root_.Stacks.CommAlgCat.polynomialModuleDiagramsEnoughProjectives :
+    EnoughProjectives ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
   have : EnoughProjectives
-      ((AsSmall.{u} (polynomialSite A B))ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
-    moduleDiagramsEnoughProjectives (AsSmall.{u} (polynomialSite A B))
+      ((AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
+    moduleDiagramsEnoughProjectives (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
       (ULift.{u + 1} (B : Type u))
-  (Equivalence.enoughProjectives_iff (polynomialDiagramAsSmallEquivalence A B _)).mpr this
+  (Equivalence.enoughProjectives_iff (Stacks.CommAlgCat.polynomialDiagramAsSmallEquivalence A B _)).mpr this
 
 /-- Countable filtered colimits of `B`-modules in `Type (u + 1)` are exact: the instance
 `Stacks.CategoryHomology.hasExactColimitsOfShapeNatModuleCat` with its universes fixed, which
 instance search cannot do on its own. -/
-instance hasExactColimitsOfShapeNat_moduleCatULift :
+instance _root_.Stacks.CommAlgCat.hasExactColimitsOfShapeNat_moduleCatULift :
     HasExactColimitsOfShape ℕ (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
   hasExactColimitsOfShapeNatModuleCat.{u + 1, u + 1} (ULift.{u + 1} (B : Type u))
 
@@ -218,25 +218,25 @@ section Resolution
 /-- **The complex `ℱ(U_•)`** for a cosimplicial object `U_•` of `C_{B/A}`: the Moore complex of
 the simplicial object obtained by evaluating a diagram `ℱ` on `U_•`, read as a cochain complex
 over `ℤ` with the simplicial degree `n` in cohomological degree `-n`, functorially in `ℱ`. -/
-abbrev polynomialMooreCochain (U : CosimplicialObject (polynomialSite A B)) (D : Type*)
-    [Category* D] [Abelian D] : ((polynomialSite A B)ᵒᵖ ⥤ D) ⥤ CochainComplex D ℤ :=
-  (Functor.whiskeringLeft SimplexCategoryᵒᵖ (polynomialSite A B)ᵒᵖ D).obj U.op ⋙
+abbrev _root_.Stacks.CommAlgCat.polynomialMooreCochain (U : CosimplicialObject (Stacks.CommAlgCat.polynomialSite A B)) (D : Type*)
+    [Category* D] [Abelian D] : ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ D) ⥤ CochainComplex D ℤ :=
+  (Functor.whiskeringLeft SimplexCategoryᵒᵖ (Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ D).obj U.op ⋙
     alternatingFaceMapComplex D ⋙ (ComplexShape.embeddingUpIntLE (0 : ℤ)).extendFunctor D
 
 variable {A B} {P : SimplicialObject (CommAlgCat.{u} A)}
   (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B)
-  (hP : ∀ n, IsPolynomialAlgebra A (P.obj n))
-  (hε : SSet.trivialKanFibrations (Functor.whiskerRight ε (forget (CommAlgCat.{u} A))))
+  (hP : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebra A (P.obj n))
+  (hε : Stacks.SSet.trivialKanFibrations (Functor.whiskerRight ε (forget (CommAlgCat.{u} A))))
 
 include hε in
 /-- The cosimplicial object of a resolution, read in the small model of `C_{B/A}`, is a point
 resolution: this is Tag 08PS's computation of `Mor_C((P_•, ε), W)` transported to the model. -/
-theorem isPointResolution_resolutionCosimplicialObject_comp_up :
+theorem _root_.Stacks.CommAlgCat.isPointResolution_resolutionCosimplicialObject_comp_up :
     Stacks.ChaoticSite.IsPointResolution
-      (resolutionCosimplicialObject ε hP ⋙
-        (AsSmall.up : polynomialSite A B ⥤ AsSmall.{u} (polynomialSite A B))) :=
+      (Stacks.CommAlgCat.resolutionCosimplicialObject ε hP ⋙
+        (AsSmall.up : Stacks.CommAlgCat.polynomialSite A B ⥤ AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))) :=
   Stacks.ChaoticSite.isPointResolution_comp_up _
-    (exists_homotopyEquivalences_resolutionMor ε hP hε)
+    (Stacks.CommAlgCat.exists_homotopyEquivalences_resolutionMor ε hP hε)
 
 /-- **`Lπ_!(ℱ) = ℱ(P_•, ε)` in `D(Ab)`, functorially in `ℱ` in `Ab(C)`, for a resolution.** Let
 `ε : P_• ⟶ B` be an augmentation of a simplicial `A`-algebra whose terms are polynomial algebras
@@ -244,35 +244,35 @@ over `A` and which is a trivial Kan fibration of underlying simplicial sets. The
 abelian sheaf `ℱ` on the site `C_{B/A}` of Tag 08PR — every abelian presheaf, the topology being
 chaotic — the extended Moore complex of `ℱ(P_•, ε)` is `Lπ_!(ℱ)` in the derived category of
 abelian groups, naturally in `ℱ`. -/
-def resolutionAbelianDerivedLowerShriekIso :
-    polynomialMooreCochain A B (resolutionCosimplicialObject ε hP) AddCommGrpCat.{u + 1} ⋙
+def _root_.Stacks.CommAlgCat.resolutionAbelianDerivedLowerShriekIso :
+    Stacks.CommAlgCat.polynomialMooreCochain A B (Stacks.CommAlgCat.resolutionCosimplicialObject ε hP) AddCommGrpCat.{u + 1} ⋙
         DerivedCategory.Q ≅
-      HomologicalComplex.single ((polynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
+      HomologicalComplex.single ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
           (ComplexShape.up ℤ) 0 ⋙ DerivedCategory.Q ⋙
-        polynomialDerivedLowerShriek A B AddCommGrpCat.{u + 1} :=
-  have := polynomialColim_hasPointwiseLeftDerivedFunctor A B AddCommGrpCat.{u + 1}
-  have := polynomialDerivedLowerShriek_isLeftDerivedFunctor A B AddCommGrpCat.{u + 1}
-  have := colim_hasPointwiseLeftDerivedFunctor (AsSmall.{u} (polynomialSite A B))
+        Stacks.CommAlgCat.polynomialDerivedLowerShriek A B AddCommGrpCat.{u + 1} :=
+  have := Stacks.CommAlgCat.polynomialColim_hasPointwiseLeftDerivedFunctor A B AddCommGrpCat.{u + 1}
+  have := Stacks.CommAlgCat.polynomialDerivedLowerShriek_isLeftDerivedFunctor A B AddCommGrpCat.{u + 1}
+  have := colim_hasPointwiseLeftDerivedFunctor (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
     AddCommGrpCat.{u + 1}
-  have := totalDerivedColimit_isLeftDerivedFunctor (AsSmall.{u} (polynomialSite A B))
+  have := totalDerivedColimit_isLeftDerivedFunctor (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
     AddCommGrpCat.{u + 1}
   have : ((Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).obj
-      (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op).IsEquivalence :=
-    (polynomialDiagramAsSmallEquivalence A B AddCommGrpCat.{u + 1}).isEquivalence_functor
-  have : (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op.IsEquivalence :=
-    (AsSmall.equiv (C := polynomialSite A B)).op.isEquivalence_inverse
+      (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op).IsEquivalence :=
+    (Stacks.CommAlgCat.polynomialDiagramAsSmallEquivalence A B AddCommGrpCat.{u + 1}).isEquivalence_functor
+  have : (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op.IsEquivalence :=
+    (AsSmall.equiv (C := Stacks.CommAlgCat.polynomialSite A B)).op.isEquivalence_inverse
   Functor.isoWhiskerLeft ((Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).obj
-      (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op)
+      (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op)
       (Stacks.ChaoticSite.AbelianValued.mooreCochainNatIsoDerivedColimit _
-        (isPointResolution_resolutionCosimplicialObject_comp_up ε hP hε)) ≪≫
+        (Stacks.CommAlgCat.isPointResolution_resolutionCosimplicialObject_comp_up ε hP hε)) ≪≫
     Stacks.Homology.singleLeftDerivedPrecompIso
       ((Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).obj
-        (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op)
-      (Functor.Final.colimIso (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op)
-      (polynomialDerivedLowerShriek A B AddCommGrpCat.{u + 1})
-      (polynomialDerivedLowerShriekCounit A B AddCommGrpCat.{u + 1})
-      (totalDerivedColimit (AsSmall.{u} (polynomialSite A B)) AddCommGrpCat.{u + 1})
-      (totalDerivedColimitCounit (AsSmall.{u} (polynomialSite A B)) AddCommGrpCat.{u + 1})
+        (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op)
+      (Functor.Final.colimIso (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op)
+      (Stacks.CommAlgCat.polynomialDerivedLowerShriek A B AddCommGrpCat.{u + 1})
+      (Stacks.CommAlgCat.polynomialDerivedLowerShriekCounit A B AddCommGrpCat.{u + 1})
+      (totalDerivedColimit (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B)) AddCommGrpCat.{u + 1})
+      (totalDerivedColimitCounit (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B)) AddCommGrpCat.{u + 1})
 
 /-- **`Lπ_!(ℱ) = ℱ(P_•, ε)` in `D(B)`, functorially in `ℱ` in `Mod(B̲)`, for a resolution.** Let
 `ε : P_• ⟶ B` be an augmentation of a simplicial `A`-algebra whose terms are polynomial algebras
@@ -280,42 +280,42 @@ over `A` and which is a trivial Kan fibration of underlying simplicial sets. The
 of `B̲`-modules `ℱ` on the site `C_{B/A}` of Tag 08PR — every diagram of `B`-modules, the topology
 being chaotic — the extended Moore complex of the simplicial `B`-module `ℱ(P_•, ε)` is `Lπ_!(ℱ)`
 in the derived category of `B`-modules, naturally in `ℱ`. -/
-def resolutionModuleDerivedLowerShriekIso :
-    polynomialMooreCochain A B (resolutionCosimplicialObject ε hP)
+def _root_.Stacks.CommAlgCat.resolutionModuleDerivedLowerShriekIso :
+    Stacks.CommAlgCat.polynomialMooreCochain A B (Stacks.CommAlgCat.resolutionCosimplicialObject ε hP)
         (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) ⋙ DerivedCategory.Q ≅
       HomologicalComplex.single
-          ((polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
+          ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
           (ComplexShape.up ℤ) 0 ⋙ DerivedCategory.Q ⋙
-        polynomialDerivedLowerShriek A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
-  have := polynomialColim_hasPointwiseLeftDerivedFunctor A B
+        Stacks.CommAlgCat.polynomialDerivedLowerShriek A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
+  have := Stacks.CommAlgCat.polynomialColim_hasPointwiseLeftDerivedFunctor A B
     (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
-  have := polynomialDerivedLowerShriek_isLeftDerivedFunctor A B
+  have := Stacks.CommAlgCat.polynomialDerivedLowerShriek_isLeftDerivedFunctor A B
     (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
-  have := colim_hasPointwiseLeftDerivedFunctor (AsSmall.{u} (polynomialSite A B))
+  have := colim_hasPointwiseLeftDerivedFunctor (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
     (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
-  have := totalDerivedColimit_isLeftDerivedFunctor (AsSmall.{u} (polynomialSite A B))
+  have := totalDerivedColimit_isLeftDerivedFunctor (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
     (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
   have : ((Functor.whiskeringLeft _ _ (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))).obj
-      (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op).IsEquivalence :=
-    (polynomialDiagramAsSmallEquivalence A B
+      (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op).IsEquivalence :=
+    (Stacks.CommAlgCat.polynomialDiagramAsSmallEquivalence A B
       (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))).isEquivalence_functor
-  have : (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op.IsEquivalence :=
-    (AsSmall.equiv (C := polynomialSite A B)).op.isEquivalence_inverse
+  have : (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op.IsEquivalence :=
+    (AsSmall.equiv (C := Stacks.CommAlgCat.polynomialSite A B)).op.isEquivalence_inverse
   Functor.isoWhiskerLeft
       ((Functor.whiskeringLeft _ _ (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))).obj
-        (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op)
+        (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op)
       (Stacks.ChaoticSite.ModuleValued.mooreCochainNatIsoDerivedColimit
         (B := ULift.{u + 1} (B : Type u)) _
-        (isPointResolution_resolutionCosimplicialObject_comp_up ε hP hε)) ≪≫
+        (Stacks.CommAlgCat.isPointResolution_resolutionCosimplicialObject_comp_up ε hP hε)) ≪≫
     Stacks.Homology.singleLeftDerivedPrecompIso
       ((Functor.whiskeringLeft _ _ (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))).obj
-        (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op)
-      (Functor.Final.colimIso (AsSmall.down : AsSmall.{u} (polynomialSite A B) ⥤ _).op)
-      (polynomialDerivedLowerShriek A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
-      (polynomialDerivedLowerShriekCounit A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
-      (totalDerivedColimit (AsSmall.{u} (polynomialSite A B))
+        (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op)
+      (Functor.Final.colimIso (AsSmall.down : AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B) ⥤ _).op)
+      (Stacks.CommAlgCat.polynomialDerivedLowerShriek A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
+      (Stacks.CommAlgCat.polynomialDerivedLowerShriekCounit A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
+      (totalDerivedColimit (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
         (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
-      (totalDerivedColimitCounit (AsSmall.{u} (polynomialSite A B))
+      (totalDerivedColimitCounit (AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B))
         (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
 
 end Resolution
@@ -340,16 +340,16 @@ underlying simplicial sets (Tag 08ND), hence a quasi-isomorphism of associated c
 (Tag 08P2), hence a trivial Kan fibration (Tag 08P1). -/
 @[stacks 08PT "`Lπ_!(ℱ) = ℱ(P_•, ε)` in `D(Ab)` functorially in `ℱ` in `Ab(C)`, on the site \
   `C_{B/A}` of 08PR, with coefficients in the universe above that of `A` and `B`"]
-def standardResolutionAbelianDerivedLowerShriekIso :
-    polynomialMooreCochain A B
-        (resolutionCosimplicialObject (standardResolution.{u, u} A B).hom
-          (standardResolution_isResolution.{u, u} A B).isPolynomialAlgebra)
+def _root_.Stacks.CommAlgCat.standardResolutionAbelianDerivedLowerShriekIso :
+    Stacks.CommAlgCat.polynomialMooreCochain A B
+        (Stacks.CommAlgCat.resolutionCosimplicialObject (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+          (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B).isPolynomialAlgebra)
         AddCommGrpCat.{u + 1} ⋙ DerivedCategory.Q ≅
-      HomologicalComplex.single ((polynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
+      HomologicalComplex.single ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ AddCommGrpCat.{u + 1})
           (ComplexShape.up ℤ) 0 ⋙ DerivedCategory.Q ⋙
-        polynomialDerivedLowerShriek A B AddCommGrpCat.{u + 1} :=
-  resolutionAbelianDerivedLowerShriekIso _ _
-    (standardResolution_isResolution.{u, u} A B).trivialKanFibration
+        Stacks.CommAlgCat.polynomialDerivedLowerShriek A B AddCommGrpCat.{u + 1} :=
+  Stacks.CommAlgCat.resolutionAbelianDerivedLowerShriekIso _ _
+    (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B).trivialKanFibration
 
 /-- **Stacks 08PT, in `D(B)`.** Let `A → B` be a ring map and let `ε : P_• → B` be the standard
 resolution of `B` over `A`. Let `π` be as in Tag 08PR. Then
@@ -366,17 +366,17 @@ the hypotheses of Tag 08PS by Tag 08QI, as recorded at
 `CommAlgCat.standardResolutionAbelianDerivedLowerShriekIso`. -/
 @[stacks 08PT "`Lπ_!(ℱ) = ℱ(P_•, ε)` in `D(B)` functorially in `ℱ` in `Mod(B̲)`, on the site \
   `C_{B/A}` of 08PR, with module sections in the universe above that of `A` and `B`"]
-def standardResolutionModuleDerivedLowerShriekIso :
-    polynomialMooreCochain A B
-        (resolutionCosimplicialObject (standardResolution.{u, u} A B).hom
-          (standardResolution_isResolution.{u, u} A B).isPolynomialAlgebra)
+def _root_.Stacks.CommAlgCat.standardResolutionModuleDerivedLowerShriekIso :
+    Stacks.CommAlgCat.polynomialMooreCochain A B
+        (Stacks.CommAlgCat.resolutionCosimplicialObject (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+          (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B).isPolynomialAlgebra)
         (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) ⋙ DerivedCategory.Q ≅
       HomologicalComplex.single
-          ((polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
+          ((Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
           (ComplexShape.up ℤ) 0 ⋙ DerivedCategory.Q ⋙
-        polynomialDerivedLowerShriek A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
-  resolutionModuleDerivedLowerShriekIso _ _
-    (standardResolution_isResolution.{u, u} A B).trivialKanFibration
+        Stacks.CommAlgCat.polynomialDerivedLowerShriek A B (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))) :=
+  Stacks.CommAlgCat.resolutionModuleDerivedLowerShriekIso _ _
+    (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B).trivialKanFibration
 
 end Standard
 

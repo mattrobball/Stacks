@@ -43,14 +43,16 @@ functions on `X`.
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The target of a nonconstant purely inseparable morphism from a smooth proper nonsingular
 curve over `k` to a proper nonsingular curve over `k` is the base change of the source along an
@@ -58,24 +60,24 @@ endomorphism of `k`, namely a power of the Frobenius.  This is the geometric con
 [Stacks, Tag 0CCZ] in the form in which Stacks 0CD0 uses it. -/
 private theorem exists_isPullback_specMap_of_isPurelyInseparable
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [IsProper pX] [IsProper pY] [Smooth pX]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.Smooth pX]
     (hXreg : IsRegular X) (hYreg : IsRegular Y)
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (hnonconstant : (Set.range f).Nontrivial)
     (hpure : (f.residueFieldMap (genericPoint X)).hom.IsPurelyInseparable) :
     ∃ (_ : Algebra k k) (g : Y ⟶ X),
-      IsPullback g pY pX (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
-  have hS : IsInCharacteristic (Spec (.of k)) p :=
+      IsPullback g pY pX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
+  have hS : IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
     isInCharacteristic_spec k p (CharP.cast_eq_zero k p)
   obtain ⟨n, ⟨e, -, -⟩, -⟩ := existsUnique_nat_existsUnique_iso_nFoldFrobeniusTwist p hS pX pY
     hXreg hYreg f hf hnonconstant hpure
-  let q := absoluteFrobeniusPow (Spec (.of k)) p hS n
-  let φ : CommRingCat.of k ⟶ CommRingCat.of k := (Spec.fullyFaithful.preimage q).unop
-  have hq : Spec.map φ = q := by simp [φ]
+  let q := absoluteFrobeniusPow (AlgebraicGeometry.Spec (.of k)) p hS n
+  let φ : CommRingCat.of k ⟶ CommRingCat.of k := (AlgebraicGeometry.Spec.fullyFaithful.preimage q).unop
+  have hq : AlgebraicGeometry.Spec.map φ = q := by simp [φ]
   have heiso : IsIso e.hom.left := by
-    simpa using Functor.map_isIso (Over.forget (Spec (.of k))) e.hom
-  let eX : (nFoldFrobeniusTwist (Spec (.of k)) p hS n (Over.mk pX)).left ≅ Y := asIso e.hom.left
-  have hpbY : IsPullback (eX.inv ≫ pullback.fst pX q) pY pX (Spec.map φ) := by
+    simpa using Functor.map_isIso (Over.forget (AlgebraicGeometry.Spec (.of k))) e.hom
+  let eX : (nFoldFrobeniusTwist (AlgebraicGeometry.Spec (.of k)) p hS n (Over.mk pX)).left ≅ Y := asIso e.hom.left
+  have hpbY : IsPullback (eX.inv ≫ pullback.fst pX q) pY pX (AlgebraicGeometry.Spec.map φ) := by
     rw [hq]
     apply (IsPullback.of_hasPullback pX q).of_iso eX (Iso.refl _) (Iso.refl _) (Iso.refl _)
     · simp
@@ -94,12 +96,12 @@ smoothness is stable under base change. -/
 @[stacks 0CD0 "the smoothness of the target"]
 theorem smooth_of_isPurelyInseparable_residueFieldMap
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [IsProper pX] [IsProper pY] [Smooth pX]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.Smooth pX]
     (hXreg : IsRegular X) (hYreg : IsRegular Y)
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (hnonconstant : (Set.range f).Nontrivial)
     (hpure : (f.residueFieldMap (genericPoint X)).hom.IsPurelyInseparable) :
-    Smooth pY := by
+    AlgebraicGeometry.Smooth pY := by
   obtain ⟨_, g, hpb⟩ := exists_isPullback_specMap_of_isPurelyInseparable p pX pY hXreg hYreg
     f hf hnonconstant hpure
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb inferInstance
@@ -112,13 +114,13 @@ constants. -/
 @[stacks 0CD0 "the global regular functions on the target"]
 theorem isIso_globalSections_of_isPurelyInseparable_residueFieldMap
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [IsProper pX] [IsProper pY] [Smooth pX]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.Smooth pX]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)]
     (hXreg : IsRegular X) (hYreg : IsRegular Y)
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (hnonconstant : (Set.range f).Nontrivial)
     (hpure : (f.residueFieldMap (genericPoint X)).hom.IsPurelyInseparable) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop) := by
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop) := by
   obtain ⟨_, g, hpb⟩ := exists_isPullback_specMap_of_isPurelyInseparable p pX pY hXreg hYreg
     f hf hnonconstant hpure
   exact isIso_globalSections_baseChange k k g pY pX hpb
@@ -131,8 +133,8 @@ under such a base change. -/
 @[stacks 0CD0 "the genus of the target"]
 theorem genus_eq_of_isPurelyInseparable_residueFieldMap
     {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p]
-    {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    [IsCurve k pX] [IsCurve k pY] [IsProper pX] [IsProper pY] [Smooth pX]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] [AlgebraicGeometry.Smooth pX]
     (hXreg : IsRegular X) (hYreg : IsRegular Y)
     (f : X ⟶ Y) (hf : f ≫ pY = pX) (hnonconstant : (Set.range f).Nontrivial)
     (hpure : (f.residueFieldMap (genericPoint X)).hom.IsPurelyInseparable) :
@@ -144,3 +146,4 @@ theorem genus_eq_of_isPurelyInseparable_residueFieldMap
 end AlgebraicGeometry
 
 end
+end Stacks

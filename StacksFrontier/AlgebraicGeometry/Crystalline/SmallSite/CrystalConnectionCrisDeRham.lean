@@ -42,6 +42,7 @@ extension.
 * [Stacks Project, Tag 07J2](https://stacks.math.columbia.edu/tag/07J2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -54,8 +55,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -404,7 +405,7 @@ section QC
 
 open AffineOverAffineCrystallineThickening
 
-variable (hF : F.IsQuasicoherentOnSite)
+variable (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The degree-zero differential over an affine-over-affine object is the ring-level
 connection**: `d(s ⊗ 1) = ∇(s) ∧ 1 + s ⊗ d 1 = ∇(s)`. -/
@@ -548,3 +549,5 @@ end QC
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

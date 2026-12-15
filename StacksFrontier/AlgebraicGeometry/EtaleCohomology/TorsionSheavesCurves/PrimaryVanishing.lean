@@ -323,7 +323,7 @@ end SmallEtaleSite
 section SmallEtaleSiteLargeCoefficients
 
 variable {X : Scheme.{u}}
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w'} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
   {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
 
@@ -342,18 +342,18 @@ neither is an instance, as Mathlib's plus construction does not reach this coeff
 The statement names the first, which `Sheaf.H` needs. -/
 theorem subsingleton_etaleCohomology_of_shortExact_of_isPrimePowerTorsion'
     (l : ℕ) (hS : S.ShortExact)
-    (hleft : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hleft : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Stacks.Torsion.IsPrimePowerTorsion X.smallEtaleTopology l S.X₁ →
         ∀ q : ℕ, 1 < q → Subsingleton (Sheaf.H.{w', max (u + 1) v} S.X₁ q))
-    (hright : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hright : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       Stacks.Torsion.IsPrimePowerTorsion X.smallEtaleTopology l S.X₃ →
         ∀ q : ℕ, 1 < q → Subsingleton (Sheaf.H.{w', max (u + 1) v} S.X₃ q))
     (h₂ : Stacks.Torsion.IsPrimePowerTorsion X.smallEtaleTopology l S.X₂) (q : ℕ) (hq : 1 < q) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     Subsingleton (Sheaf.H.{w', max (u + 1) v} S.X₂ q) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   let : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} :=
-    Scheme.wEqualsLocallyBijective_smallEtaleTopology X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology X
   subsingleton_sheafCohomology_of_shortExact_of_isPrimePowerTorsion_one_lt l hS
     hleft hright h₂ q hq
 

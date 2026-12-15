@@ -45,6 +45,7 @@ Mathlib has the single-variable lifting lemma for its own construction of the di
 `Ring.DirectLimit.Polynomial.exists_of`, and nothing for `MvPolynomial`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -52,6 +53,7 @@ universe u v w
 open MvPolynomial
 
 namespace Ring
+open scoped _root_.Ring
 
 variable {ι : Type u} [Preorder ι] {G : ι → Type v} [∀ i, CommRing (G i)]
   {f : ∀ i j, i ≤ j → G i →+* G j} {A : Type w} [CommRing A] {φ : ∀ i, G i →+* A}
@@ -306,3 +308,4 @@ theorem exists_ge_isUnit_quotientMk_of_directed [IsDirectedOrder ι]
 end MvPolynomial
 
 end
+end Stacks

@@ -58,18 +58,20 @@ composes the two right-hand edges into `p ≫ (T ⟶ S)` and the two left-hand e
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Fibre products distribute over a binary coproduct.** If `P₀` is the fibre product of
 `f₀` with `e` and `P₁` that of `f₁` with `e`, then `P₀ ⨿ P₁` is the fibre product of
 `f₀ ⨿ f₁` with `e`. -/
-theorem isPullback_coprodDesc_of_isPullback {T W X₀ X₁ P₀ P₁ : Scheme.{u}} (f₀ : X₀ ⟶ T)
+theorem isPullback_coprodDesc_of_isPullback {T W X₀ X₁ P₀ P₁ : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ T)
     (f₁ : X₁ ⟶ T) (e : W ⟶ T)
     {a₀ : P₀ ⟶ X₀} {b₀ : P₀ ⟶ W} {a₁ : P₁ ⟶ X₁} {b₁ : P₁ ⟶ W}
     (h₀ : IsPullback a₀ b₀ f₀ e) (h₁ : IsPullback a₁ b₁ f₁ e) :
@@ -90,7 +92,7 @@ theorem isPullback_coprodDesc_of_isPullback {T W X₀ X₁ P₀ P₁ : Scheme.{u
 identity on both summands and second projection `1 ⨿ s`.  Then for every `p : V ⟶ T` the
 disjoint union `V ⨿ V` is the fibre product `V ×_S T`, projecting to `V` by the identity on
 both summands and to `T` by `p` and by `s ∘ p`. -/
-theorem isPullback_baseChange_split_of_isPullback {S T V : Scheme.{u}} {g : T ⟶ S} {s : T ⟶ T}
+theorem isPullback_baseChange_split_of_isPullback {S T V : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S} {s : T ⟶ T}
     (hsplit : IsPullback (coprod.desc (𝟙 T) (𝟙 T)) (coprod.desc (𝟙 T) s) g g) (p : V ⟶ T) :
     IsPullback (coprod.desc (𝟙 V) (𝟙 V)) (coprod.desc p (p ≫ s)) (p ≫ g) g := by
   have hid : IsPullback p (𝟙 V) (𝟙 T) p :=
@@ -117,8 +119,8 @@ both summands and second projection the identity on the first and the Galois aut
 the second. -/
 theorem isPullback_specExtension_split (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K)
     (hσ : σ ≠ 1) :
-    IsPullback (coprod.desc (𝟙 (Spec (.of K))) (𝟙 (Spec (.of K))))
-      (coprod.desc (𝟙 (Spec (.of K))) (specGaloisAction k K σ))
+    IsPullback (coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (𝟙 (AlgebraicGeometry.Spec (.of K))))
+      (coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (specGaloisAction k K σ))
       (specExtension k K) (specExtension k K) :=
   IsPullback.of_iso_pullback
     ⟨by
@@ -134,7 +136,7 @@ theorem isPullback_specExtension_split (hdegree : Module.finrank k K = 2) (σ : 
 `Y ×_{Spec k} Spec k'`: it projects to `Y` by the identity on both summands, and to `Spec k'`
 by `p` on the first summand and by `σ ∘ p` on the second. -/
 theorem isPullback_specExtension_baseChange_split (hdegree : Module.finrank k K = 2)
-    (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) {Y : Scheme.{u}} (p : Y ⟶ Spec (.of K)) :
+    (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (.of K)) :
     IsPullback (coprod.desc (𝟙 Y) (𝟙 Y))
       (coprod.desc p (p ≫ specGaloisAction k K σ))
       (p ≫ specExtension k K) (specExtension k K) :=
@@ -146,3 +148,4 @@ end TwistedDoubledOrigin
 end AlgebraicGeometry
 
 end
+end Stacks

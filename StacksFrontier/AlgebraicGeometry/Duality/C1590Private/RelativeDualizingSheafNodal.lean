@@ -30,17 +30,19 @@ dualizing sheaf of the fibre (Stacks 0E6R, 0E6Q); this is the property
 * [Stacks Project, Tag 0C15](https://stacks.math.columbia.edu/tag/0C15)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-- If the fibres of `f` have dimension `d` at every point of `X`, then every fibre has dimension
 `d` at each of its points. -/
-theorem topologicalKrullDimAt_fiber_eq_of_forall {X S : Scheme.{u}} (f : X ⟶ S) {d : WithBot ℕ∞}
+theorem topologicalKrullDimAt_fiber_eq_of_forall {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {d : WithBot ℕ∞}
     (h : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = d) (s : S)
     (w : f.fiber s) : topologicalKrullDimAt (f.fiber s) w = d := by
   let z := f.fiberι s w
@@ -51,12 +53,12 @@ theorem topologicalKrullDimAt_fiber_eq_of_forall {X S : Scheme.{u}} (f : X ⟶ S
 
 /-- **The fibres of a syntomic morphism of relative dimension one are Gorenstein curves**: each
 fibre through a point is a Gorenstein scheme, equidimensional of dimension one. -/
-theorem hasGorensteinCurveFibres_of_syntomicOfRelativeDimension {X S : Scheme.{u}} {f : X ⟶ S}
+theorem hasGorensteinCurveFibres_of_syntomicOfRelativeDimension {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : SyntomicOfRelativeDimension 1 f) : HasGorensteinCurveFibres f := by
   intro x
-  have hloc : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-    change LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (f x)))
+  have hloc : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (f x)))
     infer_instance
   have hd := topologicalKrullDimAt_fiber_eq_of_forall f hf.2 (f x)
   refine ⟨isGorenstein_fiber_of_syntomic hf.1 (f x),
@@ -69,7 +71,7 @@ theorem hasGorensteinCurveFibres_of_syntomicOfRelativeDimension {X S : Scheme.{u
 
 /-- **The fibres of an at-worst-nodal morphism of relative dimension one are Gorenstein curves.**
 -/
-theorem hasGorensteinCurveFibres_of_isAtWorstNodal {X S : Scheme.{u}} {f : X ⟶ S}
+theorem hasGorensteinCurveFibres_of_isAtWorstNodal {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : IsAtWorstNodalOfRelativeDimensionOne f) : HasGorensteinCurveFibres f :=
   hasGorensteinCurveFibres_of_syntomicOfRelativeDimension hf.1
 
@@ -86,3 +88,4 @@ theorem hasNodalRelativeDualizingSheaf : HasNodalRelativeDualizingSheaf.{u} :=
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

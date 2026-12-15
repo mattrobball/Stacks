@@ -108,21 +108,23 @@ same map at one spelling throughout.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open ExtensionByZeroModules
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Taking the image in `X` of an open of the open subscheme `V` is continuous for the
 topologies of opens. This is `ExtensionByZeroModules.imF_isContinuous` at the spelling
 `V.toScheme` of the subspace, which instance resolution does not unfold to
 `Stacks.Topology.openSubspace V`. -/
-instance imF_isContinuous_toScheme (X : Scheme.{u}) (V : X.Opens) :
+instance imF_isContinuous_toScheme (X : AlgebraicGeometry.Scheme.{u}) (V : X.Opens) :
     (TopCat.Presheaf.imF (V : Opens (X : TopCat))).IsContinuous
       (Opens.grothendieckTopology (V.toScheme : TopCat))
       (Opens.grothendieckTopology (X : TopCat)) :=
@@ -130,13 +132,13 @@ instance imF_isContinuous_toScheme (X : Scheme.{u}) (V : X.Opens) :
 
 /-- Taking the image in `X` of an open of `V` and then its preimage in `U` is continuous for the
 topologies of opens. -/
-instance imF_comp_mapι_isContinuous (X : Scheme.{u}) (U V : X.Opens) :
+instance imF_comp_mapι_isContinuous (X : AlgebraicGeometry.Scheme.{u}) (U V : X.Opens) :
     (TopCat.Presheaf.imF (V : Opens (X : TopCat)) ⋙ Opens.map U.ι.base).IsContinuous
       (Opens.grothendieckTopology (V.toScheme : TopCat))
       (Opens.grothendieckTopology (U.toScheme : TopCat)) :=
   Functor.isContinuous_comp _ _ _ (Opens.grothendieckTopology (X : TopCat)) _
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
   {U V : X.Opens} (h : U ≤ V) (hU : IsInCharacteristic U.toScheme p)
   (hV : IsInCharacteristic V.toScheme p)
 
@@ -174,29 +176,29 @@ Both sides send a section of `𝒪_X` over the image of an open `A` of `V` to it
 the image of the preimage of `A` in `U`, so both are `X.presheaf.map` of a morphism of opens of
 `X`; the two morphisms of opens agree because a hom set of opens is a subsingleton. -/
 theorem homOfLE_ringSheafOnOpensHom_comp_natTrans :
-    (X.homOfLE h).ringSheafOnOpensHom ≫
+    (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (X.homOfLE h)) ≫
         (@Functor.sheafPushforwardContinuousNatTrans _ _ _ _ _ _ (nestedOpenSiteIso X h).inv
           RingCat.{u} _
           (Opens.grothendieckTopology (V.toScheme : TopCat))
           (Opens.grothendieckTopology (U.toScheme : TopCat))
           (imF_comp_mapι_isContinuous X U V) inferInstance).app
-            U.toScheme.ringSheafOnOpens =
+            (AlgebraicGeometry.Scheme.ringSheafOnOpens U.toScheme) =
       ((TopCat.Presheaf.imF (V : Opens (X : TopCat))).sheafPushforwardContinuous RingCat.{u}
           (Opens.grothendieckTopology (V.toScheme : TopCat))
-          (Opens.grothendieckTopology (X : TopCat))).map U.ι.ringSheafOnOpensHom := by
+          (Opens.grothendieckTopology (X : TopCat))).map (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom U.ι) := by
   apply Sheaf.hom_ext
   ext A : 2
   change (Scheme.Hom.ringSheafOnOpensHom (X.homOfLE h)).hom.app A ≫
-      U.toScheme.ringSheafOnOpens.obj.map ((nestedOpenSiteIso X h).inv.app A.unop).op =
+      (AlgebraicGeometry.Scheme.ringSheafOnOpens U.toScheme).obj.map ((nestedOpenSiteIso X h).inv.app A.unop).op =
     (Scheme.Hom.ringSheafOnOpensHom U.ι).hom.app
       (op ((TopCat.Presheaf.imF (V : Opens (X : TopCat))).obj A.unop))
   have hmath : (X.homOfLE h).app A.unop ≫
-        X.presheaf.map ((Scheme.Hom.opensFunctor U.ι).map
+        X.presheaf.map ((AlgebraicGeometry.Scheme.Hom.opensFunctor U.ι).map
           ((nestedOpenSiteIso X h).inv.app A.unop)).op =
       U.ι.app ((TopCat.Presheaf.imF (V : Opens (X : TopCat))).obj A.unop) :=
-    (congrArg (fun t => t ≫ X.presheaf.map ((Scheme.Hom.opensFunctor U.ι).map
+    (congrArg (fun t => t ≫ X.presheaf.map ((AlgebraicGeometry.Scheme.Hom.opensFunctor U.ι).map
           ((nestedOpenSiteIso X h).inv.app A.unop)).op)
-        (Scheme.homOfLE_app (X := X) h A.unop)).trans
+        (AlgebraicGeometry.Scheme.homOfLE_app (X := X) h A.unop)).trans
       (presheaf_map_op_comp_eq X.presheaf _ _ _)
   have e1 : (Scheme.Hom.ringSheafOnOpensHom (X.homOfLE h)).hom.app A =
       (forget₂ CommRingCat RingCat.{u}).map ((X.homOfLE h).app A.unop) := rfl
@@ -204,10 +206,10 @@ theorem homOfLE_ringSheafOnOpensHom_comp_natTrans :
         (op ((TopCat.Presheaf.imF (V : Opens (X : TopCat))).obj A.unop)) =
       (forget₂ CommRingCat RingCat.{u}).map
         (U.ι.app ((TopCat.Presheaf.imF (V : Opens (X : TopCat))).obj A.unop)) := rfl
-  have e3 : U.toScheme.ringSheafOnOpens.obj.map
+  have e3 : (AlgebraicGeometry.Scheme.ringSheafOnOpens U.toScheme).obj.map
         ((nestedOpenSiteIso X h).inv.app A.unop).op =
       (forget₂ CommRingCat RingCat.{u}).map
-        (X.presheaf.map ((Scheme.Hom.opensFunctor U.ι).map
+        (X.presheaf.map ((AlgebraicGeometry.Scheme.Hom.opensFunctor U.ι).map
           ((nestedOpenSiteIso X h).inv.app A.unop)).op) :=
     rfl
   exact e1 ▸ e2 ▸ e3 ▸
@@ -238,7 +240,7 @@ theorem nested_restrictIso_compat :
             (Opens.grothendieckTopology (V.toScheme : TopCat))
             (Opens.grothendieckTopology (X : TopCat))).map
           (frobeniusColimitStructureSheafHom p U.ι hU hX) := by
-  refine endoColimit_hom_ext (frobeniusRingSheafOnOpensHom V.toScheme p hV) fun n => ?_
+  refine CategoryTheory.Limits.endoColimit_hom_ext (frobeniusRingSheafOnOpensHom V.toScheme p hV) fun n => ?_
   have hr : frobeniusColimitι V.toScheme p hV n ≫
       (frobeniusColimitRingSheafRestrictIso X p hX V hV).inv =
       ((TopCat.Presheaf.imF (V : Opens (X : TopCat))).sheafPushforwardContinuous RingCat.{u}
@@ -274,17 +276,17 @@ theorem nested_restrictIso_compat :
 
 /-- Taking the image in `V` of an open of `U` is continuous for the topologies of opens. -/
 instance homOfLE_isOpenMap_functor_isContinuous :
-    (Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.IsContinuous
+    (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.IsContinuous
       (Opens.grothendieckTopology (U.toScheme : TopCat))
       (Opens.grothendieckTopology (V.toScheme : TopCat)) :=
-  (Scheme.Hom.isOpenEmbedding (X.homOfLE h)).functor_isContinuous
+  (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).functor_isContinuous
 
 /-- For `U ≤ V`, an open of `U` has the same image in `X` whether one takes it directly or
 through `V`. This is the companion on images of
 `AlgebraicGeometry.homOfLE_preimage_eq_imF_comp_mapι`, which is the statement on preimages. -/
 theorem imF_homOfLE_image_eq (A : Opens (U.toScheme : TopCat)) :
     (TopCat.Presheaf.imF (V : Opens (X : TopCat))).obj
-        ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.obj A) =
+        ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.obj A) =
       (TopCat.Presheaf.imF (U : Opens (X : TopCat))).obj A := by
   refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
   · obtain ⟨y, ⟨z, hz, hzy⟩, hyx⟩ := hx
@@ -316,7 +318,7 @@ noncomputable def nestedOpenRingPushMap
     ((TopCat.Presheaf.imF (U : Opens (X : TopCat))).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology (U.toScheme : TopCat))
         (Opens.grothendieckTopology (X : TopCat))).obj P ⟶
-      ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+      ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
           RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
           (Opens.grothendieckTopology (V.toScheme : TopCat))).obj
         (((TopCat.Presheaf.imF (V : Opens (X : TopCat))).sheafPushforwardContinuous RingCat.{u}
@@ -336,7 +338,7 @@ noncomputable def nestedOpenRingPushIso
     ((TopCat.Presheaf.imF (U : Opens (X : TopCat))).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology (U.toScheme : TopCat))
         (Opens.grothendieckTopology (X : TopCat))).obj P ≅
-      ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+      ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
           RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
           (Opens.grothendieckTopology (V.toScheme : TopCat))).obj
         (((TopCat.Presheaf.imF (V : Opens (X : TopCat))).sheafPushforwardContinuous RingCat.{u}
@@ -370,7 +372,7 @@ theorem nestedOpenRingPushMap_naturality
           (Opens.grothendieckTopology (U.toScheme : TopCat))
           (Opens.grothendieckTopology (X : TopCat))).map t ≫ nestedOpenRingPushMap X h Q =
       nestedOpenRingPushMap X h P ≫
-        ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+        ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
           RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
           (Opens.grothendieckTopology (V.toScheme : TopCat))).map
           (((TopCat.Presheaf.imF (V : Opens (X : TopCat))).sheafPushforwardContinuous RingCat.{u}
@@ -392,20 +394,20 @@ image of the preimage of `A` in `U`, so both are `X.presheaf.map` of a morphism 
 the two morphisms of opens agree because a hom set of opens is a subsingleton. -/
 theorem homOfLE_counit_whiskerRight_eq :
     Functor.whiskerRight (NatTrans.op
-        (Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.adjunction.counit)
-        V.toScheme.ringSheafOnOpens.obj =
-      (X.homOfLE h).ringSheafOnOpensHom.hom ≫
+        (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.adjunction.counit)
+        (AlgebraicGeometry.Scheme.ringSheafOnOpens V.toScheme).obj =
+      (AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (X.homOfLE h)).hom ≫
         (Opens.map (X.homOfLE h).base).op.whiskerLeft
-          (nestedOpenRingPushMap X h X.ringSheafOnOpens).hom := by
+          (nestedOpenRingPushMap X h (AlgebraicGeometry.Scheme.ringSheafOnOpens X)).hom := by
   refine NatTrans.ext (funext fun A => ?_)
   have hmath : (X.homOfLE h).app A.unop ≫
         X.presheaf.map (eqToHom (imF_homOfLE_image_eq X h
           ((Opens.map (X.homOfLE h).base).obj A.unop))).op =
       X.presheaf.map ((TopCat.Presheaf.imF (V : Opens (X : TopCat))).map
-        ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.adjunction.counit.app A.unop)).op :=
+        ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.adjunction.counit.app A.unop)).op :=
     (congrArg (fun t => t ≫ X.presheaf.map (eqToHom (imF_homOfLE_image_eq X h
           ((Opens.map (X.homOfLE h).base).obj A.unop))).op)
-        (Scheme.homOfLE_app (X := X) h A.unop)).trans
+        (AlgebraicGeometry.Scheme.homOfLE_app (X := X) h A.unop)).trans
       (presheaf_map_op_comp_eq X.presheaf _ _ _)
   exact (congrArg (forget₂ CommRingCat RingCat.{u}).map hmath).symm.trans
     ((forget₂ CommRingCat RingCat.{u}).map_comp _ _)
@@ -419,13 +421,13 @@ It is the restriction identification at `U` and at `V`, glued by
 `AlgebraicGeometry.nestedOpenRingPushIso`; no new Frobenius content enters. -/
 noncomputable def frobeniusColimitRingSheafNestedRestrictIso :
     frobeniusColimitRingSheaf U.toScheme p hU ≅
-      ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+      ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
         RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
         (Opens.grothendieckTopology (V.toScheme : TopCat))).obj
         (frobeniusColimitRingSheaf V.toScheme p hV) := by
   refine Iso.trans (frobeniusColimitRingSheafRestrictIso X p hX U hU).symm
     (Iso.trans (nestedOpenRingPushIso X h (frobeniusColimitRingSheaf X p hX)) ?_)
-  exact ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+  exact ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
     RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
     (Opens.grothendieckTopology (V.toScheme : TopCat))).mapIso
       (frobeniusColimitRingSheafRestrictIso X p hX V hV)
@@ -437,7 +439,7 @@ theorem frobeniusColimitRingSheafNestedRestrictIso_hom :
     (frobeniusColimitRingSheafNestedRestrictIso X p hX h hU hV).hom =
       (frobeniusColimitRingSheafRestrictIso X p hX U hU).inv ≫
         nestedOpenRingPushMap X h (frobeniusColimitRingSheaf X p hX) ≫
-          ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+          ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
             RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
             (Opens.grothendieckTopology (V.toScheme : TopCat))).map
             (frobeniusColimitRingSheafRestrictIso X p hX V hV).hom :=
@@ -461,18 +463,18 @@ spelling `Opens ↥U` that the image functor of `U.ι` carries; the two agree on
 transparency, so the goal is not type-correct at the transparency a rewrite motive is built at
 and `rw` fails on it. Composition of equalities is checked at default transparency. -/
 theorem nestedOpenRingPushMap_comp_frobeniusColimitι (n : ℕ) :
-    nestedOpenRingPushMap X h X.ringSheafOnOpens ≫
-        ((Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+    nestedOpenRingPushMap X h (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ≫
+        ((AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
           RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
           (Opens.grothendieckTopology (V.toScheme : TopCat))).map
           (frobeniusColimitι V.toScheme p hV n) =
       frobeniusColimitι U.toScheme p hU n ≫
         (frobeniusColimitRingSheafNestedRestrictIso X p hX h hU hV).hom := by
-  let G := (Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
+  let G := (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.functor.sheafPushforwardContinuous
     RingCat.{u} (Opens.grothendieckTopology (U.toScheme : TopCat))
     (Opens.grothendieckTopology (V.toScheme : TopCat))
   let α := (frobeniusColimitRingSheafRestrictIso X p hX V hV).hom
-  let s₀ := nestedOpenRingPushMap X h X.ringSheafOnOpens
+  let s₀ := nestedOpenRingPushMap X h (AlgebraicGeometry.Scheme.ringSheafOnOpens X)
   let s₁ := nestedOpenRingPushMap X h (frobeniusColimitRingSheaf X p hX)
   exact (congrArg (fun t => s₀ ≫ G.map t)
       (frobeniusColimitι_comp_frobeniusColimitRingSheafRestrictIso_hom X p hX V hV n).symm).trans
@@ -514,8 +516,8 @@ noncomputable def frobeniusColimitNestedSiteRestrictAdjunction :
       _root_.SheafOfModules.pushforward.{u}
         (frobeniusColimitStructureSheafHom p (X.homOfLE h) hU hV) :=
   frobeniusColimitSiteRestrictAdjunctionOfIso p (X.homOfLE h) hU hV
-    (Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.adjunction
-    (nestedOpenRingPushMap X h X.ringSheafOnOpens)
+    (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (X.homOfLE h)).isOpenMap.adjunction
+    (nestedOpenRingPushMap X h (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (frobeniusColimitRingSheafNestedRestrictIso X p hX h hU hV)
     (homOfLE_counit_whiskerRight_eq X h)
     (nestedOpenRingPushMap_comp_frobeniusColimitι X p hX h hU hV)
@@ -533,3 +535,4 @@ noncomputable def frobeniusColimitNestedSiteRestrictIsoPullback :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -39,13 +39,15 @@ that action to the corresponding action on their values:
 * [Stacks Project, Tag 08DK](https://stacks.math.columbia.edu/tag/08DK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -57,7 +59,7 @@ private theorem smul_eq_of_toCatCenter_eq_of_cat {R S : Type*} [Ring R] [Ring S]
     (h : Linear.toCatCenter R C a = Linear.toCatCenter S C b) {Y Z : C} (g : Y ⟶ Z) :
     a • g = b • g := by
   rw [← Category.id_comp g, ← Linear.smul_comp, ← Linear.smul_comp,
-    Linear.smul_id_eq_toCatCenter_app, Linear.smul_id_eq_toCatCenter_app, h]
+    CategoryTheory.Linear.smul_id_eq_toCatCenter_app, CategoryTheory.Linear.smul_id_eq_toCatCenter_app, h]
 
 /-- Two scalar actions whose central endomorphisms agree on an abelian category agree on its
 derived category. -/
@@ -83,7 +85,7 @@ theorem smul_eq_of_toCatCenter_eq {R S : Type*} [Ring R] [Ring S]
 
 /-! ### The base scalar as a global section of the structure sheaf -/
 
-variable {A : Type u} [CommRing A] (X : Over (Spec (CommRingCat.of A)))
+variable {A : Type u} [CommRing A] (X : Over (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- The image of a base scalar in the functions on every open, as a compatible family of sections
 of the structure sheaf. -/
@@ -94,7 +96,7 @@ def baseSectionFamily (a : A) : (X.left.ringCatSheaf.obj ⋙ forget RingCat).sec
         X.left.ringCatSheaf.obj.map i = X.left.ringCatSheaf.obj.map V.unop.leTop.op :=
       (X.left.ringCatSheaf.obj.map_comp _ _).symm
     exact congrArg (fun r ↦ (RingCat.Hom.hom r)
-      (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ X.hom.appTop).hom a)) h
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ X.hom.appTop).hom a)) h
 
 /-- The central endomorphism of the category of `𝒪_X`-modules given by a base scalar. -/
 abbrev baseCatCenter (a : A) : CatCenter X.left.Modules :=
@@ -189,3 +191,4 @@ theorem derivedGlobalSectionsOver_map_smul_id (a : A) (E : DerivedCategory X.lef
 end AlgebraicGeometry
 
 end
+end Stacks

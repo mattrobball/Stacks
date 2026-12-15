@@ -37,9 +37,10 @@ on ideals. Its class is the class of `𝒪_{X'}` pushed forward along `ν`.
 * [Stacks Project, Tag 0GPZ](https://stacks.math.columbia.edu/tag/0GPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Sites.SqZeroPushout
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq
   presentationScalar)
@@ -163,3 +164,4 @@ end AlgebraSquareZeroExtension
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

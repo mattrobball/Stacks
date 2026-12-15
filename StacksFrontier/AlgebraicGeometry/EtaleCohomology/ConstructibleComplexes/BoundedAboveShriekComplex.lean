@@ -205,7 +205,7 @@ universe u w v c r
 
 namespace Stacks.Homology
 
-open DerivedCategory CategoryTheory.Pretriangulated
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -241,13 +241,13 @@ public theorem isZero_homology_obj₃_of_distTriang (T : Triangle (DerivedCatego
 distinguished triangle contains those of the third: the degree-`n` cohomology of the third
 vertex is the middle term of the five term exact sequence
 `H^n(T₁) → H^n(T₂) → H^n(T₃) → H^{n+1}(T₁) → H^{n+1}(T₂)` of the triangle. -/
-public theorem prop_homology_obj₃_of_distTriang (P : ObjectProperty C) [P.IsWeakSerreClass]
+public theorem prop_homology_obj₃_of_distTriang (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (T : Triangle (DerivedCategory C)) (hT : T ∈ distTriang _)
     (h₁ : ∀ i : ℤ, P ((homologyFunctor C i).obj T.obj₁))
     (h₂ : ∀ i : ℤ, P ((homologyFunctor C i).obj T.obj₂)) (n : ℤ) :
     P ((homologyFunctor C n).obj T.obj₃) :=
-  ObjectProperty.prop_mid_of_exact₄
-    (fun S hS a b c d => P.prop_obj₂_of_exact S hS a b c d)
+  CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+    (fun S hS a b c d => (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P S hS a b c d))
     (f₀ := (homologyFunctor C n).map T.mor₁) (f₁ := (homologyFunctor C n).map T.mor₂)
     (f₂ := DerivedCategory.HomologySequence.δ T n (n + 1) rfl)
     (f₃ := (homologyFunctor C (n + 1)).map T.mor₁)
@@ -263,15 +263,15 @@ end Stacks.Homology
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [IsNoetherianRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+  [HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
 
 /-- **Stacks 03RZ (3) in the form the complexes of this chapter ask for.** For `Λ` a Noetherian
 ring, constructibility of a sheaf of `Λ`-modules on the small étale site of `X` — as a property
@@ -284,9 +284,9 @@ the definitional unfolding of `AlgebraicGeometry.isConstructibleModuleSheafPrope
 coefficient universe is `max (u + 1) w` there and `max (u + 1) r` here, the one the extension by
 zero of Tag 095Z forces; it is the instantiation `w := r` of that theorem. No hypothesis on `X`
 enters. -/
-public theorem isWeakSerreClass_isConstructibleModuleSheafProperty :
-    (isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ).IsWeakSerreClass :=
-  SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r, r} B X Λ
+public theorem _root_.Stacks.AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty :
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (Stacks.AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ)) :=
+  Stacks.AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r, r} B X Λ
 
 end AlgebraicGeometry
 
@@ -296,14 +296,14 @@ attribute [local instance] HasDerivedCategory.standard
 
 section General
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
 
 /-- **Condition (3) of Tag 0960.** An object of the unbounded derived category of small-étale
 sheaves of `Λ`-modules is represented by a bounded above complex of flat constructible sheaves
@@ -314,10 +314,10 @@ This is not the condition (2) of Tag 03TT,
 bounded on both sides. -/
 public def IsRepresentedByBoundedAboveConstructibleFlatComplex
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) : Prop :=
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))) : Prop :=
   ∃ L : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ,
-    CochainComplex.minus _ L ∧ (∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (L.X i)) ∧
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ,
+    CochainComplex.minus _ L ∧ (∀ i : ℤ, AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (L.X i)) ∧
       Nonempty (DerivedCategory.Q.obj L ≅ K)
 
 omit [IsNoetherianRing Λ] in
@@ -332,16 +332,16 @@ each term is constructible, and the hypothesis `hSerre` that the constructible s
 under kernels, cokernels, extensions and isomorphism — carries constructibility to the kernel
 and then to the cokernel. The complex is not assumed bounded in either direction. -/
 public theorem isConstructible_of_forall_isConstructibleModuleSheaf
-    (hSerre : (isConstructibleModuleSheafProperty.{u, w, r} B X Λ).IsWeakSerreClass)
+    (hSerre : (CategoryTheory.ObjectProperty.IsWeakSerreClass (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, w, r} B X Λ)))
     (L : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ)
-    (hL : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (L.X i))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ)
+    (hL : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (L.X i))
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
     (e : DerivedCategory.Q.obj L ≅ K) :
     IsConstructible B X Λ K := by
   have := hSerre
-  set P := isConstructibleModuleSheafProperty.{u, w, r} B X Λ
+  set P := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, w, r} B X Λ
   intro i
   have hcycles : P (L.cycles i) :=
     P.prop_of_isLimit_kernelFork (L.cyclesIsKernel i (i + 1) (by simp)) (hL i) (hL (i + 1))
@@ -350,9 +350,9 @@ public theorem isConstructible_of_forall_isConstructibleModuleSheaf
       (hL (i - 1)) hcycles
   exact P.prop_of_iso
     (((DerivedCategory.homologyFunctorFactors
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).app L).symm ≪≫
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).app L).symm ≪≫
       (DerivedCategory.homologyFunctor
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).mapIso e)
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) i).mapIso e)
     hhomology
 
 omit [IsNoetherianRing Λ] in
@@ -371,28 +371,28 @@ at `max (u + 1) r`. The bound is not needed for this implication and is not used
 @[stacks 0960 "the implication (3) => (1), from the weak Serre property `hSerre` of the \
 constructible sheaves of modules"]
 public theorem isConstructible_of_isRepresentedByBoundedAboveConstructibleFlatComplex
-    (hSerre : (isConstructibleModuleSheafProperty.{u, w, r} B X Λ).IsWeakSerreClass)
+    (hSerre : (CategoryTheory.ObjectProperty.IsWeakSerreClass (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, w, r} B X Λ)))
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
     (hK : IsRepresentedByBoundedAboveConstructibleFlatComplex.{u, w, r} B X Λ K) :
     IsConstructible B X Λ K := by
   obtain ⟨L, -, hterm, ⟨e⟩⟩ := hK
   exact isConstructible_of_forall_isConstructibleModuleSheaf B X Λ hSerre L
-    (fun i => isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hterm i)) K e
+    (fun i => AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hterm i)) K e
 
 end General
 
 section Shriek
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) r} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max (u + 1) r} Λ)]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)]
 
 /-- **Condition (2) of Tag 0960.** An object of the unbounded derived category of small-étale
 sheaves of `Λ`-modules is represented by a bounded above complex each of whose terms is a finite
@@ -401,14 +401,14 @@ direct sum of sheaves `j_{U!} Λ-underline` with `U` an affine object of the sma
 
 The coefficient universe is the one extension by zero forces, as in Tag 095Z. -/
 public def IsRepresentedByAffineShriekSumComplex
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) : Prop :=
-  ∃ L : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+  ∃ L : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)) ℤ,
     CochainComplex.minus _ L ∧
-      (∀ i : ℤ, ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
-        (∀ j, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j))) ∧
-          Nonempty (L.X i ≅ ∐ fun j ↦ moduleShriekConstant.{u, r, r} B X Λ (U j))) ∧
+      (∀ i : ℤ, ∃ (n : ℕ) (U : Fin n → AlgebraicGeometry.SmallEtale B X.obj X.property),
+        (∀ j, IsAffine ((AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U j))) ∧
+          Nonempty (L.X i ≅ ∐ fun j ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U j))) ∧
       Nonempty (DerivedCategory.Q.obj L ≅ K)
 
 omit [IsNoetherianRing Λ] in
@@ -429,15 +429,15 @@ module documentation for why it is the only hypothesis on `X` that enters. Quasi
 @[stacks 0960 "the implication (2) => (3)"]
 public theorem isRepresentedByBoundedAboveConstructibleFlatComplex_of_shriekSum
     [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByAffineShriekSumComplex.{u, r} B X Λ K) :
     IsRepresentedByBoundedAboveConstructibleFlatComplex.{u, max (u + 1) r, r} B X Λ K := by
   obtain ⟨L, hminus, hterm, ⟨e⟩⟩ := hK
   refine ⟨L, hminus, fun i => ?_, ⟨e⟩⟩
   obtain ⟨n, U, hU, ⟨eU⟩⟩ := hterm i
-  exact isConstructibleFlatModuleSheaf_congr B X Λ eU.symm
-    (isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X Λ U hU)
+  exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ eU.symm
+    (AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X Λ U hU)
 
 /-- **Tag 0960, the implication (2) ⟹ (1).** An object of `D(X_étale, Λ)` represented by a
 bounded above complex whose terms are finite direct sums of sheaves `j_{U!} Λ-underline` with
@@ -454,12 +454,12 @@ needed and is not assumed. -/
 @[stacks 0960 "the implication (2) => (1)"]
 public theorem isConstructible_of_isRepresentedByAffineShriekSumComplex
     [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ)))
     (hK : IsRepresentedByAffineShriekSumComplex.{u, r} B X Λ K) :
     IsConstructible B X Λ K :=
   isConstructible_of_isRepresentedByBoundedAboveConstructibleFlatComplex B X Λ
-    (isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K
+    (AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ) K
     (isRepresentedByBoundedAboveConstructibleFlatComplex_of_shriekSum B X Λ K hK)
 
 /-- **The inductive step of the implication (1) ⟹ (2) of Tag 0960.** Let `K` lie in
@@ -490,39 +490,39 @@ sheaves of modules on each summand, assembled by the same weak Serre property. N
 carried. -/
 public theorem exists_affineShriekSum_distTriang_of_isConstructible
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) (hK : IsConstructible B X Λ K) (b : ℤ)
     (hvan : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
-    ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
-      (∀ j, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U j))) ∧
-      ∃ (L : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)) i).obj K)) :
+    ∃ (n : ℕ) (U : Fin n → AlgebraicGeometry.SmallEtale B X.obj X.property),
+      (∀ j, IsAffine ((AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U j))) ∧
+      ∃ (L : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) r} Λ)))
-        (f : (DerivedCategory.singleFunctor (Sheaf (SmallEtale.topology B X.obj X.property)
+        (f : (DerivedCategory.singleFunctor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) r} Λ)) b).obj
-            (∐ fun j ↦ moduleShriekConstant.{u, r, r} B X Λ (U j)) ⟶ K) (g : K ⟶ L)
+            (∐ fun j ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U j)) ⟶ K) (g : K ⟶ L)
         (h : L ⟶ ((DerivedCategory.singleFunctor
-          (Sheaf (SmallEtale.topology B X.obj X.property)
+          (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
             (ModuleCat.{max (u + 1) r} Λ)) b).obj
-              (∐ fun j ↦ moduleShriekConstant.{u, r, r} B X Λ (U j)))⟦(1 : ℤ)⟧),
+              (∐ fun j ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U j)))⟦(1 : ℤ)⟧),
         Pretriangulated.Triangle.mk f g h ∈ distTriang _ ∧ IsConstructible B X Λ L ∧
           ∀ i : ℤ, b ≤ i → IsZero ((DerivedCategory.homologyFunctor
-            (Sheaf (SmallEtale.topology B X.obj X.property)
+            (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
               (ModuleCat.{max (u + 1) r} Λ)) i).obj L) := by
   obtain ⟨n, U, hU, f, hf⟩ :=
     exists_shriekConstant_cover_of_isConstructible_homology B Λ X K b (hK b)
   obtain ⟨L, g, h, hT⟩ := Pretriangulated.distinguished_cocone_triangle f
-  have := isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
-  set P := isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ with hP
+  have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B X Λ
+  set P := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) r, r} B X Λ with hP
   have hsingle : ∀ i : ℤ, P ((DerivedCategory.homologyFunctor _ i).obj
       ((DerivedCategory.singleFunctor _ b).obj
-        (∐ fun j ↦ moduleShriekConstant.{u, r, r} B X Λ (U j)))) := by
+        (∐ fun j ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U j)))) := by
     intro i
     by_cases hi : i = b
     · subst hi
       exact P.prop_of_iso
         ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ i).app _).symm
-        (isConstructibleModuleSheaf_sigma_moduleShriekConstant B X Λ U hU)
+        (AlgebraicGeometry.isConstructibleModuleSheaf_sigma_moduleShriekConstant B X Λ U hU)
     · exact P.prop_of_isZero
         (Stacks.Homology.isZero_homologyFunctor_obj_singleFunctor_obj _ b i hi)
   refine ⟨n, U, hU, L, f, g, h, hT, fun i => ?_, fun i hi => ?_⟩

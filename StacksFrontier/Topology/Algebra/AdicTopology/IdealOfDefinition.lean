@@ -37,6 +37,7 @@ and which compare them with the weak ideals of definition:
 * [Stacks Project, Tag 0AIW](https://stacks.math.columbia.edu/tag/0AIW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -120,3 +121,4 @@ public theorem isPreAdmissible_of_isWeaklyPreAdmissible [IsTopologicalRing R]
 end TopologicalRing
 
 end
+end Stacks

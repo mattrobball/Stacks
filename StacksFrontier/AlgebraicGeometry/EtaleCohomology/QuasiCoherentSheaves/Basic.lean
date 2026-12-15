@@ -50,7 +50,7 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u v r m
 
-add_to_stacks 03OH SheafOfModules.IsQuasicoherentOnSite
+add_to_stacks 03OH Stacks.SheafOfModules.IsQuasicoherentOnSite
 
 namespace Stacks.SheafOfModules
 
@@ -63,13 +63,13 @@ on each of its members. -/
 @[stacks 03OI "quasi_coherent"]
 theorem isQuasicoherentOnSite_iff_of_isTerminal (M : SheafOfModules.{m} R)
     {S : C} (hS : IsTerminal S) :
-    M.IsQuasicoherentOnSite ↔
+    (IsQuasicoherentOnSite M) ↔
       ∃ (I : Type (max u v)) (V : I → C) (f : ∀ i, V i ⟶ S),
-        Sieve.ofArrows V f ∈ J S ∧ ∀ i, (M.over (V i)).HasGlobalPresentation := by
+        Sieve.ofArrows V f ∈ J S ∧ ∀ i, (HasGlobalPresentation (M.over (V i))) := by
   refine ⟨fun hM ↦ hM.locally_hasGlobalPresentation S, ?_⟩
   rintro ⟨I, V, f, hV, hP⟩
   refine (isQuasicoherentOnSite_iff_coversTop_hasGlobalPresentation M).mpr
-    ⟨{W : C | (M.over W).HasGlobalPresentation}, fun i ↦ i.val, ?_, fun i ↦ i.property⟩
+    ⟨{W : C | (HasGlobalPresentation (M.over W))}, fun i ↦ i.val, ?_, fun i ↦ i.property⟩
   rw [J.coversTop_iff_of_isTerminal S hS]
   refine J.superset_covering ((Sieve.ofArrows_le_ofObjects V f).trans
     (Sieve.ofObjects_mono ?_)) hV

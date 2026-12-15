@@ -138,7 +138,7 @@ lemma freeCopowerIso_hom_toPresheaf_map_freeRestrictMap
     (Stacks.ChaoticSite.freeCopowerIso
         (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J A)).obj S).hom ≫
         (PresheafOfModules.toPresheaf _).map (freeRestrictMap J φ S) =
-      Functor.copowerMap (unitPresheafMap J φ) (𝟙 S) ≫
+      CategoryTheory.Functor.copowerMap (unitPresheafMap J φ) (𝟙 S) ≫
         (Stacks.ChaoticSite.freeCopowerIso
           (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J B)).obj S).hom := by
   apply NatTrans.ext
@@ -148,7 +148,7 @@ lemma freeCopowerIso_hom_toPresheaf_map_freeRestrictMap
   rw [NatTrans.comp_app]
   refine (Stacks.ChaoticSite.ι_freeCopowerIsoApp_hom_assoc
     (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J A)).obj S X s _).trans
-      (Eq.trans ?_ (Functor.ι_copowerMap_app_assoc (unitPresheafMap J φ) (𝟙 S) X s
+      (Eq.trans ?_ (CategoryTheory.Functor.ι_copowerMap_app_assoc (unitPresheafMap J φ) (𝟙 S) X s
         ((Stacks.ChaoticSite.freeCopowerIso
           (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J B)).obj S).hom.app X)).symm)
   refine Eq.trans ?_ (congrArg ((unitPresheafMap J φ).app X ≫ ·)
@@ -229,7 +229,7 @@ theorem baseChangeUnit_freeModule_arrowIso (S : (SimplexCategory × C)ᵒᵖ ⥤
     Nonempty (Arrow.mk ((toAbelian J A).map
         ((baseChangeAdjunction J φ).unit.app ((freeModule J A).obj S))) ≅
       Arrow.mk ((presheafToSheaf (simplicialProjectionTopology J) AddCommGrpCat.{u}).map
-        (Functor.copowerMap (unitPresheafMap J φ) (𝟙 S)))) := by
+        (CategoryTheory.Functor.copowerMap (unitPresheafMap J φ) (𝟙 S)))) := by
   refine ⟨Arrow.isoMk
     ((presheafToSheaf (simplicialProjectionTopology J) AddCommGrpCat.{u}).mapIso
       (Stacks.ChaoticSite.freeCopowerIso _ S).symm)
@@ -242,7 +242,7 @@ theorem baseChangeUnit_freeModule_arrowIso (S : (SimplexCategory × C)ᵒᵖ ⥤
       (Stacks.ChaoticSite.freeCopowerIso
         (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J A)).obj S).inv ≫
       (presheafToSheaf (simplicialProjectionTopology J) AddCommGrpCat.{u}).map
-        (Functor.copowerMap (unitPresheafMap J φ) (𝟙 S)) =
+        (CategoryTheory.Functor.copowerMap (unitPresheafMap J φ) (𝟙 S)) =
     ((toAbelian J A).map ((baseChangeAdjunction J φ).unit.app ((freeModule J A).obj S)) ≫
       (toAbelian J A).map ((restrictScalars J φ).map ((baseChangeFreeModuleIso J φ).hom.app S))) ≫
       (presheafToSheaf (simplicialProjectionTopology J) AddCommGrpCat.{u}).map
@@ -251,7 +251,7 @@ theorem baseChangeUnit_freeModule_arrowIso (S : (SimplexCategory × C)ᵒᵖ ⥤
   rw [key]
   have h3 : (Stacks.ChaoticSite.freeCopowerIso
         (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J A)).obj S).inv ≫
-      Functor.copowerMap (unitPresheafMap J φ) (𝟙 S) =
+      CategoryTheory.Functor.copowerMap (unitPresheafMap J φ) (𝟙 S) =
       (PresheafOfModules.toPresheaf _).map (freeRestrictMap J φ S) ≫
         (Stacks.ChaoticSite.freeCopowerIso
           (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J B)).obj S).inv :=

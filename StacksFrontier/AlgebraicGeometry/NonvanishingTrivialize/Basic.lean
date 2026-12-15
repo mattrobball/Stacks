@@ -229,7 +229,7 @@ introduced (`moduleSections`, `stalkModule`) are `scoped`.
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorSheafification
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 

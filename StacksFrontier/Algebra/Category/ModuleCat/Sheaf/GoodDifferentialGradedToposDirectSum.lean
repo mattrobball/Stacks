@@ -32,13 +32,15 @@ pullback exists, as an object corepresenting `Q ↦ Hom_A(P, f_{*,ψ}Q)`.
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedModule
 
@@ -47,7 +49,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
@@ -68,9 +70,9 @@ theorem isGoodToposBaseChange_of_isColimitCofan {ι : Type w}
     {P : ι → DifferentialGradedModule.{w, w, w} A} {c : Cofan P} (hc : IsColimit c)
     (hP : ∀ i, IsGoodToposBaseChange.{w, v₁, u₁} (P i)) :
     IsGoodToposBaseChange.{w, v₁, u₁} c.pt := by
-  have := ab4OfSize.{w, w} (toRingCat Y.J Y.O)
+  have := ab4OfSize.{w, w} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)
   exact isGoodToposBaseChange_of_isColimit
-    (fun X _ _ _ ↦ by have := ab4OfSize.{w, w} (toRingCat X.J X.O); infer_instance)
+    (fun X _ _ _ ↦ by have := ab4OfSize.{w, w} (CategoryTheory.Sheaf.toRingCat X.J X.O); infer_instance)
     hc fun i ↦ hP i.as
 
 /-- **A filtered colimit of good right differential graded modules is good**, goodness being
@@ -85,3 +87,4 @@ theorem isGoodToposBaseChange_of_isColimit_isFiltered {D : Type w} [SmallCategor
 end SheafOfModules
 
 end
+end Stacks

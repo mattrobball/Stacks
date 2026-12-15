@@ -36,6 +36,7 @@ the strict lower and upper bound classes `CochainComplex.IsStrictlyGE` and
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 open CategoryTheory
 
 universe u v w
@@ -65,3 +66,4 @@ def IsPerfectModule {R : Type u} [Ring R]
   IsPerfect ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj (ModuleCat.of R M))
 
 end StacksDraft.Perfect
+end Stacks

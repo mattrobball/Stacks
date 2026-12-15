@@ -30,15 +30,17 @@ and each of these pullbacks is the value of `c^*s` on that chart of `X`
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism of schemes from an étale chart of `X` above `X ×_Y V` to the étale chart `V` of
 `Y` lies over `c`. -/
@@ -91,3 +93,4 @@ theorem bijective_globalFunctionsMap_of_comp_of_isIso_structureSharp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

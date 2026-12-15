@@ -50,15 +50,17 @@ diagram of the scheme situation, and it is an impurity:
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -79,45 +81,45 @@ with the projections, and `ξ` is carried by `χ` to a relative weak assassin po
 read in schemes lies in the relative assassin of the pulled back module. -/
 private theorem pointsToScheme_mem_relativeAssassin_of_represented
     {P : PrePureSituation.{u, u} B S hS} {W V : BigFppfOver B S hS} (α : W ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
     (φ : yoneda.obj W ≅ P.X) (M : ((BigFppfOver.toScheme B S hS).obj W).Modules)
     (eM : M ≅ representedChartModule B S hS
       ((modulePullback B S hS (X := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
         (Y := ⟨P.X, P.hX⟩) (ObjectProperty.homMk φ.hom)).obj P.F))
-    (D : ImpurityDiagram P) (γ : D.T ⟶ V) (χ : yoneda.obj (pullback γ α) ≅ pullback D.g P.f)
+    (D : ImpurityDiagram P) (γ : D.T ⟶ V) (χ : yoneda.obj (Limits.pullback γ α) ≅ Limits.pullback D.g P.f)
     (hχfst : χ.hom ≫ pullback.fst D.g P.f = yoneda.map (pullback.fst γ α))
     (hχsnd : χ.hom ≫ pullback.snd D.g P.f = yoneda.map (pullback.snd γ α) ≫ φ.hom)
-    {ξW : points B S hS (yoneda.obj (pullback γ α))}
-    (hχξ : pointsMap B S hS (yoneda.obj (pullback γ α)) χ.hom ξW = D.xi)
+    {ξW : points B S hS (yoneda.obj (Limits.pullback γ α))}
+    (hχξ : pointsMap B S hS (yoneda.obj (Limits.pullback γ α)) χ.hom ξW = D.xi)
     (hD : D.IsRelativeWeakAssassinPoint D.xi) :
-    pointsToScheme B S hS (pullback γ α) ξW ∈ Stacks.Divisors.relativeAssassin
+    pointsToScheme B S hS (Limits.pullback γ α) ξW ∈ Stacks.Divisors.relativeAssassin
       ((BigFppfOver.toScheme B S hS).map (pullback.fst γ α))
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (pullback.snd γ α))).obj M) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (pullback.snd γ α))).obj M) := by
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  have hLFT : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (pullback.fst γ α)) :=
+  have hLFT : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (pullback.fst γ α)) :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback γ α).map (BigFppfOver.toScheme B S hS)).flip inferInstance
   rw [← relativeWeaklyAssociatedPoints_eq_relativeAssassin]
   let φS : (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨P.X, P.hX⟩ := ObjectProperty.homMk φ.hom
   let G' := (modulePullback B S hS φS).obj P.F
-  have hG'qc : G'.IsQuasicoherentOnSite :=
+  have hG'qc : (SheafOfModules.IsQuasicoherentOnSite G') :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φS P.F
       P.moduleQuasicoherent
   let G'' := (modulePullback B S hS (representedSpaceMap B S hS (pullback.snd γ α))).obj G'
-  have eMod : (Scheme.Modules.pullback
+  have eMod : (AlgebraicGeometry.Scheme.Modules.pullback
         ((BigFppfOver.toScheme B S hS).map (pullback.snd γ α))).obj M ≅
       representedChartModule B S hS G'' :=
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (pullback.snd γ α))).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map (pullback.snd γ α))).mapIso
         eM ≪≫
       (nonempty_restrictToChartScheme_baseChange_of_isQuasicoherent (pullback.snd γ α) G'
         hG'qc).some.symm
-  rw [_root_.AlgebraicGeometry.relativeWeaklyAssociatedPoints_congr _ eMod]
+  rw [AlgebraicGeometry.relativeWeaklyAssociatedPoints_congr _ eMod]
   refine (isRelativeWeaklyAssociatedPoint_iff_mem_relativeWeaklyAssociatedPoints B S hS
     (pullback.fst γ α) G''
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (representedSpaceMap B S hS (pullback.snd γ α)) G' hG'qc) ξW).1 ?_
-  let χS : (⟨yoneda.obj (pullback γ α), isAlgebraicSpace_yoneda B S hS _⟩ :
+  let χS : (⟨yoneda.obj (Limits.pullback γ α), isAlgebraicSpace_yoneda B S hS _⟩ :
       AlgebraicSpaces B S hS) ⟶ P.baseChangeSpace D.T D.g :=
     ObjectProperty.homMk χ.hom
   have h1 := (isRelativeWeaklyAssociatedPoint_modulePullback_iff B S hS χS
@@ -133,7 +135,7 @@ private theorem pointsToScheme_mem_relativeAssassin_of_represented
     ObjectProperty.hom_ext _ hχsnd
   have eG : (modulePullback B S hS χS).obj (P.baseChangeModule D.T D.g) ≅ G'' :=
     (modulePullbackCompIso B S hS χS (P.baseChangeToSource D.T D.g)).app P.F ≪≫
-      eqToIso (congrArg (fun m : (⟨yoneda.obj (pullback γ α),
+      eqToIso (congrArg (fun m : (⟨yoneda.obj (Limits.pullback γ α),
           isAlgebraicSpace_yoneda B S hS _⟩ : AlgebraicSpaces B S hS) ⟶ ⟨P.X, P.hX⟩ =>
         (modulePullback B S hS m).obj P.F) hmapX) ≪≫
         ((modulePullbackCompIso B S hS (representedSpaceMap B S hS (pullback.snd γ α))
@@ -147,25 +149,25 @@ none of whose specializations lies over `t`, then no specialization of `ξ` read
 in the fibre over `t`. -/
 private theorem closure_inter_range_fiberι_eq_empty_of_represented
     {P : PrePureSituation.{u, u} B S hS} {W V : BigFppfOver B S hS} (α : W ⟶ V)
-    (D : ImpurityDiagram P) (γ : D.T ⟶ V) (χ : yoneda.obj (pullback γ α) ⟶ pullback D.g P.f)
+    (D : ImpurityDiagram P) (γ : D.T ⟶ V) (χ : yoneda.obj (Limits.pullback γ α) ⟶ Limits.pullback D.g P.f)
     (hχfst : χ ≫ pullback.fst D.g P.f = yoneda.map (pullback.fst γ α))
-    {ξW : points B S hS (yoneda.obj (pullback γ α))}
-    (hχξ : pointsMap B S hS (yoneda.obj (pullback γ α)) χ ξW = D.xi)
+    {ξW : points B S hS (yoneda.obj (Limits.pullback γ α))}
+    (hχξ : pointsMap B S hS (yoneda.obj (Limits.pullback γ α)) χ ξW = D.xi)
     (hD : ∀ θ, D.xi ⤳ θ → pointsMap B S hS D.baseChange D.toT θ ≠ D.t) :
-    closure {pointsToScheme B S hS (pullback γ α) ξW} ∩
+    closure {pointsToScheme B S hS (Limits.pullback γ α) ξW} ∩
       Set.range (((BigFppfOver.toScheme B S hS).map (pullback.fst γ α)).fiberι
         (pointsToScheme B S hS D.T D.t)) = ∅ := by
   refine Set.eq_empty_of_forall_notMem fun z ⟨hzcl, hzfib⟩ => ?_
-  rw [Scheme.Hom.range_fiberι] at hzfib
-  let s := (schemePointsHomeomorph B S hS (pullback γ α)).symm z
-  have hsz : pointsToScheme B S hS (pullback γ α) s = z :=
-    (schemePointsHomeomorph B S hS (pullback γ α)).apply_symm_apply z
+  rw [AlgebraicGeometry.Scheme.Hom.range_fiberι] at hzfib
+  let s := (schemePointsHomeomorph B S hS (Limits.pullback γ α)).symm z
+  have hsz : pointsToScheme B S hS (Limits.pullback γ α) s = z :=
+    (schemePointsHomeomorph B S hS (Limits.pullback γ α)).apply_symm_apply z
   have hspec : ξW ⤳ s := by
     have h := (specializes_iff_mem_closure.2 hzcl).map
-      (schemePointsHomeomorph B S hS (pullback γ α)).symm.continuous
-    rwa [show (schemePointsHomeomorph B S hS (pullback γ α)).symm
-      (pointsToScheme B S hS (pullback γ α) ξW) = ξW from
-      (schemePointsHomeomorph B S hS (pullback γ α)).symm_apply_apply ξW] at h
+      (schemePointsHomeomorph B S hS (Limits.pullback γ α)).symm.continuous
+    rwa [show (schemePointsHomeomorph B S hS (Limits.pullback γ α)).symm
+      (pointsToScheme B S hS (Limits.pullback γ α) ξW) = ξW from
+      (schemePointsHomeomorph B S hS (Limits.pullback γ α)).symm_apply_apply ξW] at h
   refine hD (pointsMap B S hS _ χ s) ?_ ?_
   · rw [← hχξ]
     exact hspec.map (continuous_pointsMap B S hS χ)
@@ -183,8 +185,8 @@ chosen point of `P`, in the sense of Stacks 05J4, then `ℱ` is universally pure
 in the sense of Stacks 0CVD. -/
 theorem isUniversallyPureAbove_of_isUniversallyPureAlong_represented
     (P : PrePureSituation.{u, u} B S hS) {W V : BigFppfOver B S hS} (α : W ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map α)]
     (φ : yoneda.obj W ≅ P.X) (ψ : yoneda.obj V ≅ P.Y)
     (hcomm : φ.hom ≫ P.f = yoneda.map α ≫ ψ.hom)
     (M : ((BigFppfOver.toScheme B S hS).obj W).Modules) [M.IsFiniteType] [M.IsQuasicoherent]
@@ -197,7 +199,7 @@ theorem isUniversallyPureAbove_of_isUniversallyPureAlong_represented
          f := (BigFppfOver.toScheme B S hS).map α
          F := M
          s := pointsToScheme B S hS V (pointsMap B S hS P.Y ψ.inv P.y) } :
-        _root_.AlgebraicGeometry.PrePureSituation.{u})) :
+        AlgebraicGeometry.PrePureSituation.{u})) :
     IsUniversallyPureAbove P := by
   classical
   intro D hD
@@ -213,10 +215,10 @@ theorem isUniversallyPureAbove_of_isUniversallyPureAlong_represented
   let χ := sqY.isoPullback
   have hχfst : χ.hom ≫ pullback.fst D.g P.f = yoneda.map (pullback.fst γ α) :=
     sqY.isoPullback_hom_fst
-  let ξW := pointsMap B S hS (pullback D.g P.f) χ.inv D.xi
-  have hχξ : pointsMap B S hS (yoneda.obj (pullback γ α)) χ.hom ξW = D.xi := by
+  let ξW := pointsMap B S hS (Limits.pullback D.g P.f) χ.inv D.xi
+  have hχξ : pointsMap B S hS (yoneda.obj (Limits.pullback γ α)) χ.hom ξW = D.xi := by
     rw [← pointsMap_comp_apply, Iso.inv_hom_id, pointsMap_id, id_eq]
-  have hfstξ : pointsMap B S hS (yoneda.obj (pullback γ α)) (yoneda.map (pullback.fst γ α)) ξW =
+  have hfstξ : pointsMap B S hS (yoneda.obj (Limits.pullback γ α)) (yoneda.map (pullback.fst γ α)) ξW =
       D.t' := by
     rw [← hχfst, pointsMap_comp_apply, hχξ]
     exact D.xi_liesOver
@@ -231,11 +233,11 @@ theorem isUniversallyPureAbove_of_isUniversallyPureAlong_represented
         change (BigFppfOver.toScheme B S hS).map γ (pointsToScheme B S hS D.T D.t) = _
         rw [← pointsToScheme_pointsMap_yoneda, hγmap, pointsMap_comp_apply,
           D.mapsToChosenPoint]
-      X_T := (BigFppfOver.toScheme B S hS).obj (pullback γ α)
+      X_T := (BigFppfOver.toScheme B S hS).obj (Limits.pullback γ α)
       toX := (BigFppfOver.toScheme B S hS).map (pullback.snd γ α)
       toT := (BigFppfOver.toScheme B S hS).map (pullback.fst γ α)
       isPullback := ((IsPullback.of_hasPullback γ α).map (BigFppfOver.toScheme B S hS)).flip
-      xi := pointsToScheme B S hS (pullback γ α) ξW
+      xi := pointsToScheme B S hS (Limits.pullback γ α) ξW
       xi_liesOver := by
         rw [← pointsToScheme_pointsMap_yoneda, hfstξ] }
     ⟨pointsToScheme_mem_relativeAssassin_of_represented α φ M eM D γ χ hχfst
@@ -246,3 +248,4 @@ theorem isUniversallyPureAbove_of_isUniversallyPureAlong_represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

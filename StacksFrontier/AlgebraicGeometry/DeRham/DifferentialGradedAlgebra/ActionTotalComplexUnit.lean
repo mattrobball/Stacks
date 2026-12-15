@@ -10,25 +10,27 @@ public import StacksFrontier.Algebra.Homology.MapBifunctorNatIso
 @[expose] public section
 
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
-  (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf A))
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
+  (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf A))
 
 /-- The unit `A[0] ⟶ 𝒜` of a sheaf of differential graded algebras, `r ↦ r · 1` in degree
 zero, as a morphism of complexes out of the structure sheaf complex. -/
 noncomputable def dgUnitComplexHom :
     AlgebraicGeometry.RingedSite.structureSheafComplex (Stacks.SheafOfModules.opensRingedSite A) ⟶
       𝒜.complex :=
-  _root_.SheafOfModules.DifferentialGradedAlgebra.unitAlgebraComplexHom
-    (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+  SheafOfModules.DifferentialGradedAlgebra.unitAlgebraComplexHom
+    (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u}
       (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X.carrier) A))
 
 /-- **The unit acts trivially**: the action of `𝒜` on itself, precomposed with the unit
@@ -36,7 +38,7 @@ noncomputable def dgUnitComplexHom :
 theorem dgAction_regular_unit :
     HomologicalComplex.mapBifunctorMap (dgUnitComplexHom 𝒜) (𝟙 𝒜.complex) (sheafTensor A)
         (ComplexShape.up ℤ) ≫
-        dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) =
+        dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) =
       (AlgebraicGeometry.RingedSite.structureSheafComplexTensorLeftIso
         (Stacks.SheafOfModules.opensRingedSite A) 𝒜.complex).hom := by
   refine HomologicalComplex.hom_ext _ _ fun k => ?_
@@ -44,7 +46,7 @@ theorem dgAction_regular_unit :
   by_cases hp : p = 0
   · subst hp
     obtain rfl : q = k := by simpa using hpq
-    let R := _root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜
+    let R := SheafOfModules.DifferentialGradedModule.regularModule 𝒜
     have e1 := HomologicalComplex.ι_mapBifunctorMap (dgUnitComplexHom 𝒜) (𝟙 𝒜.complex)
       (sheafTensor A) (ComplexShape.up ℤ) 0 q q hpq
     have e2 := ι_dgActionDesc R 0 q q hpq
@@ -78,12 +80,12 @@ theorem dgAction_regular_unit :
     have hs : (R.mul 0 q).app U (r • 𝒜.one.eval U) y = r • (R.mul 0 q).app U (𝒜.one.eval U) y :=
       (R.mul 0 q).map_smul_left U r _ y
     rw [hs]
-    have h1 : _root_.SheafOfModules.gradedCast (fun r ↦ (𝒜.complex.X r).val.obj U) hpq
+    have h1 : SheafOfModules.gradedCast (fun r ↦ (𝒜.complex.X r).val.obj U) hpq
         ((R.mul 0 q).app U (𝒜.one.eval U) y) = y :=
-      eq_of_heq ((_root_.SheafOfModules.gradedCast_heq _ hpq _).trans (𝒜.one_mul q U y))
+      eq_of_heq ((SheafOfModules.gradedCast_heq _ hpq _).trans (𝒜.one_mul q U y))
     have hc : ∀ {a b : ℤ} (h : a = b) (z : (𝒜.complex.X a).val.obj U),
-        _root_.SheafOfModules.gradedCast (fun r ↦ (𝒜.complex.X r).val.obj U) h (r • z) =
-          r • _root_.SheafOfModules.gradedCast (fun r ↦ (𝒜.complex.X r).val.obj U) h z := by
+        SheafOfModules.gradedCast (fun r ↦ (𝒜.complex.X r).val.obj U) h (r • z) =
+          r • SheafOfModules.gradedCast (fun r ↦ (𝒜.complex.X r).val.obj U) h z := by
       intro a b h z
       subst h
       rfl
@@ -96,8 +98,8 @@ theorem dgAction_regular_unit :
 for a morphism `x : 𝒜 ⟶ N` of right differential graded `𝒜`-modules, the underlying morphism of
 complexes is `𝒜 ≅ Tot(A[0] ⊗_A 𝒜) ⟶ Tot(N ⊗_A 𝒜) ⟶ N`, the unit followed by `x` in the first
 factor, then the action of `𝒜` on `N`. -/
-theorem dgAction_regularHom_eq {N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
-    (x : _root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜 ⟶ N) :
+theorem dgAction_regularHom_eq {N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
+    (x : SheafOfModules.DifferentialGradedModule.regularModule 𝒜 ⟶ N) :
     x.toHomologicalComplex =
       (AlgebraicGeometry.RingedSite.structureSheafComplexTensorLeftIso
           (Stacks.SheafOfModules.opensRingedSite A) 𝒜.complex).inv ≫
@@ -124,3 +126,4 @@ theorem dgAction_regularHom_eq {N : _root_.SheafOfModules.DifferentialGradedModu
   exact (Iso.inv_hom_id_assoc _ _).symm
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

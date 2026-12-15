@@ -37,9 +37,10 @@ semilinear transition homomorphisms of the bimodules, into a tower of derived te
 * [Stacks Project, Tag 0GZI](https://stacks.math.columbia.edu/tag/0GZI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded.Bimodule
+open _root_.CategoryTheory DifferentialGraded.Bimodule
 
 universe u
 
@@ -79,3 +80,4 @@ theorem powStrictAlgebraSystem_toAlgebraSystem (f : Fin r → R) {b : ℕ} (hb :
 end Koszul
 
 end
+end Stacks

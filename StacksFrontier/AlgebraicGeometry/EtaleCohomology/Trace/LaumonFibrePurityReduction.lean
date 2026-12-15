@@ -42,7 +42,7 @@ Together they force `‖z‖ ^ 2 = q ^ (β + 1)`
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -73,21 +73,21 @@ public theorem norm_eq_rpow_of_forall_isRoot_div_conj {P : Polynomial ℂ} {q : 
 
 section Fibre
 
-open Polynomial
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [Fact ℓ.Prime] [ConnectedSpace U.obj]
   (k : Type u) [Field k] [Fintype k] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsIso e]
-  (x : GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
-  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+  (x : AlgebraicGeometry.GeometricPoint U.obj) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] {d : ℕ}
+  (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
   (ι' : E →+* ℂ) (β : ℤ) (ψ : AddChar k E) (n : ℕ)
 
 /-- **The fibres off `D = 0` have Frobenius roots of a single absolute value** along `ι'`
@@ -129,29 +129,29 @@ absolute value off a curve `D = 0`. For `a ≠ 0` the family in `c` is the Fouri
 `ℱ_σ ⊗ L_ψ(a xⁿ)`, absolutely irreducible on its lisse locus, and `ι'`-real together with
 the transform of the dual; Weil II 1.5.1 makes it pure of some weight there. -/
 public def LaumonFourierEquinormInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
       (∀ g, ∀ v ∈ W, (σ g).val.map (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →
@@ -175,29 +175,29 @@ permutes them: there are no local terms at `∞` (Artin–Schreier inertia), so 
 pairs the fibre perfectly with that of `σ^∨ ⊗ L_ψ(-(a xⁿ + c x))`, whose roots are `q ^ (-β) z̄`
 by the trace formula and the `ι'`-purity of `σ`. -/
 public def LaumonFibreReciprocityInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+    [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
     (k : Type u) [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    [IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
+    [AlgebraicGeometry.IsAffine U.obj] (e : U.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion e] [IsIso e]
     (_ : e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = f)
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_ : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
-    (x : GeometricPoint U.obj)
+    (x : AlgebraicGeometry.GeometricPoint U.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+    (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
     (hσ : Continuous (restrictScalarsRep b σ)) (K : Type) [Field K] [IsAlgClosed K] [Algebra E K],
     (∀ W : Submodule K (Fin m → K),
       (∀ g, ∀ v ∈ W, (σ g).val.map (algebraMap E K) *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →

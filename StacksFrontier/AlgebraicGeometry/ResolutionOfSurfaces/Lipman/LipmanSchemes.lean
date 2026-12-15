@@ -32,22 +32,24 @@ each with normal completed local ring, have resolutions of singularities by norm
 * [Stacks Project, Tag 0BGP](https://stacks.math.columbia.edu/tag/0BGP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A two-dimensional Noetherian complete local normal domain has a resolution of singularities by
 normalized blowups ([Stacks, Tags 0BGN and 0BGM]). -/
 theorem hasResolutionByNormalizedBlowUps_spec_of_isAdicComplete
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     [IsAdicComplete (maximalIdeal A) A] (hdim : ringKrullDim A = 2) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_spec_of_isAdicComplete_of_inputs
     definesRationalSingularity_of_isRegularLocalRing_of_ringKrullDim_eq_two
     exists_normalizedPointBlowupChain_isGorensteinLocalRing_stalk
@@ -60,7 +62,7 @@ singularities by normalized blowups. -/
 theorem hasResolutionByNormalizedBlowUps_spec_of_isNormalRing_adicCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hdim : ringKrullDim A = 2) (hnormal : IsNormalRing (AdicCompletion (maximalIdeal A) A)) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) :=
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) :=
   hasResolutionByNormalizedBlowUps_spec_of_isNormalRing_adicCompletion_of_inputs
     definesRationalSingularity_of_isRegularLocalRing_of_ringKrullDim_eq_two
     exists_normalizedPointBlowupChain_isGorensteinLocalRing_stalk
@@ -72,14 +74,14 @@ theorem hasResolutionByNormalizedBlowUps_spec_of_isNormalRing_adicCompletion
 many singular points, at each of which the completion of the local ring is normal, has a
 resolution of singularities by normalized blowups ([Stacks, Tag 0BGP], `(4) ⇒ (3)`). -/
 theorem hasResolutionByNormalizedBlowUps_of_finite_normalization
-    (Y : Scheme.{u}) [IsIntegral Y] [IsNoetherian Y]
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNoetherian Y]
     (hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite)
     (hdim : topologicalKrullDim Y = 2)
-    (hfin : IsFinite (Scheme.normalization Y hY))
-    (hsing : (singularLocus (Y.normalizationScheme hY)).Finite)
-    (hnormal : ∀ y ∈ singularLocus (Y.normalizationScheme hY),
-      IsNormalRing (AdicCompletion (maximalIdeal ((Y.normalizationScheme hY).presheaf.stalk y))
-        ((Y.normalizationScheme hY).presheaf.stalk y))) :
+    (hfin : AlgebraicGeometry.IsFinite (Scheme.normalization Y hY))
+    (hsing : (singularLocus ((Scheme.normalizationScheme Y hY))).Finite)
+    (hnormal : ∀ y ∈ singularLocus ((Scheme.normalizationScheme Y hY)),
+      IsNormalRing (AdicCompletion (maximalIdeal (((Scheme.normalizationScheme Y hY)).presheaf.stalk y))
+        (((Scheme.normalizationScheme Y hY)).presheaf.stalk y))) :
     HasResolutionByNormalizedBlowUps Y :=
   hasResolutionByNormalizedBlowUps_of_finite_normalization_of_inputs
     definesRationalSingularity_of_isRegularLocalRing_of_ringKrullDim_eq_two
@@ -91,3 +93,4 @@ theorem hasResolutionByNormalizedBlowUps_of_finite_normalization
 end AlgebraicGeometry
 
 end
+end Stacks

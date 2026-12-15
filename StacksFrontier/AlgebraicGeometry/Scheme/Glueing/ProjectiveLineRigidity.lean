@@ -37,9 +37,11 @@ Let `k` be a field. An automorphism of `ℙ¹_k` over `k` which fixes three dist
 
 noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -48,17 +50,17 @@ section Points
 variable {R : Type u} [CommRing R]
 
 /-- The `R`-point `x = a` of the projective line `ℙ¹_R`, in its first chart. -/
-def projectiveLineXChartPoint (a : R) : Spec (.of R) ⟶ projectiveLine R :=
-  Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a)) ≫ projectiveLineXChart R
+def projectiveLineXChartPoint (a : R) : AlgebraicGeometry.Spec (.of R) ⟶ projectiveLine R :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a)) ≫ projectiveLineXChart R
 
 /-- The point `x = a` is a section of the structure morphism. -/
 @[reassoc (attr := simp)]
 theorem projectiveLineXChartPoint_comp_structureMorphism (a : R) :
-    projectiveLineXChartPoint a ≫ (projectiveLine R ↘ Spec (.of R)) = 𝟙 _ := by
+    projectiveLineXChartPoint a ≫ (projectiveLine R ↘ AlgebraicGeometry.Spec (.of R)) = 𝟙 _ := by
   rw [projectiveLineXChartPoint, Category.assoc, projectiveLineXChart_comp_structureMorphism,
     projectiveLineAffineStructureMorphism, Spec_map_ofHom_comp_Spec_map_ofHom]
   have : (Polynomial.evalRingHom a).comp (C : R →+* R[X]) = RingHom.id R := by ext; simp
-  rw [this, CommRingCat.ofHom_id, Spec.map_id]
+  rw [this, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
 
 /-- A chartwise endomorphism moves the point `x = a` to `x = p(a)`. -/
 theorem projectiveLineXChartPoint_comp_projectiveLineHom (a : R) (p q : R[X])
@@ -126,7 +128,7 @@ theorem affineLineAwayOneEval_comp_affineLineSOnXChart (a : k) (ha : a ≠ 1) :
 third chart.** -/
 theorem projectiveLineXChartPoint_eq_comp_projectiveLineSChart (a : k) (ha : a ≠ 1) :
     projectiveLineXChartPoint a =
-      Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (a - 1)⁻¹)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (a - 1)⁻¹)) ≫
         projectiveLineSChart k := by
   rw [← affineLineAwayOneEval_comp_affineLineSOnXChart a ha,
     ← Spec_map_ofHom_comp_Spec_map_ofHom, Category.assoc,
@@ -147,14 +149,14 @@ theorem affineLineSOnXChart_injective : Function.Injective (affineLineSOnXChart 
 /-- The third chart lies over `Spec k` by the structure morphism of the affine line. -/
 @[reassoc (attr := simp)]
 theorem projectiveLineSChart_comp_structureMorphism :
-    projectiveLineSChart k ≫ (projectiveLine k ↘ Spec (.of k)) =
-      Spec.map (CommRingCat.ofHom (C : k →+* k[X])) := by
-  obtain ⟨φ, hφ⟩ : ∃ φ, Spec.map φ = projectiveLineSChart k ≫ (projectiveLine k ↘ Spec (.of k)) :=
-    ⟨_, Spec.map_preimage _⟩
+    projectiveLineSChart k ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : k →+* k[X])) := by
+  obtain ⟨φ, hφ⟩ : ∃ φ, AlgebraicGeometry.Spec.map φ = projectiveLineSChart k ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) :=
+    ⟨_, AlgebraicGeometry.Spec.map_preimage _⟩
   rw [← hφ]
   congr 1
-  have e : projectiveLineSXPiece k ≫ Spec.map φ =
-      projectiveLineSXPiece k ≫ Spec.map (CommRingCat.ofHom (C : k →+* k[X])) := by
+  have e : projectiveLineSXPiece k ≫ AlgebraicGeometry.Spec.map φ =
+      projectiveLineSXPiece k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : k →+* k[X])) := by
     rw [hφ, ← Category.assoc, projectiveLineSXPiece_comp_projectiveLineSChart, Category.assoc,
       projectiveLineXChart_comp_structureMorphism, projectiveLineAffineStructureMorphism,
       Spec_map_ofHom_comp_Spec_map_ofHom, projectiveLineSXPiece,
@@ -164,26 +166,26 @@ theorem projectiveLineSChart_comp_structureMorphism :
     simp [affineLineSOnXChart, IsScalarTower.algebraMap_apply k k[X] (affineLineAwayOne k)]
   have e2 : φ ≫ CommRingCat.ofHom (affineLineSOnXChart k) =
       CommRingCat.ofHom C ≫ CommRingCat.ofHom (affineLineSOnXChart k) :=
-    Spec.map_injective (by rw [Spec.map_comp, Spec.map_comp]; exact e)
+    AlgebraicGeometry.Spec.map_injective (by rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp]; exact e)
   refine CommRingCat.hom_ext (RingHom.ext fun r ↦ affineLineSOnXChart_injective ?_)
   simpa using congrArg (fun g ↦ g.hom r) e2
 
 /-- The point `x = 1` is the point `1` of the projective line. -/
-theorem projectiveLineXChartPoint_one_apply (z : Spec (.of k)) :
+theorem projectiveLineXChartPoint_one_apply (z : AlgebraicGeometry.Spec (.of k)) :
     (projectiveLineXChartPoint (1 : k)).base z = projectiveLineOne k := by
   change (projectiveLineXChart k).base
-    ((Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (1 : k)))).base z) = _
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (1 : k)))).base z) = _
   rw [projectiveLineOne]
   congr 1
   refine PrimeSpectrum.ext ?_
-  change Ideal.comap (Polynomial.evalRingHom (1 : k)) z.asIdeal = Ideal.span {X - 1}
+  change Ideal.comap (Polynomial.evalRingHom (1 : k)) z.asIdeal = Ideal.span {Polynomial.X - 1}
   have := z.isPrime
   rw [Ideal.eq_bot_of_prime z.asIdeal, ← RingHom.ker_eq_comap_bot, Polynomial.ker_evalRingHom,
     map_one]
 
 /-- A polynomial of degree one fixing two distinct points is the coordinate. -/
 theorem eq_X_of_natDegree_eq_one_of_eval_eq {f : k[X]} (hf : f.natDegree = 1) {s₁ s₂ : k}
-    (hs : s₁ ≠ s₂) (h₁ : f.eval s₁ = s₁) (h₂ : f.eval s₂ = s₂) : f = X := by
+    (hs : s₁ ≠ s₂) (h₁ : f.eval s₁ = s₁) (h₂ : f.eval s₂ = s₂) : f = Polynomial.X := by
   have e := Polynomial.eq_X_add_C_of_natDegree_le_one hf.le
   rw [e] at h₁ h₂ ⊢
   simp only [eval_add, eval_mul, eval_C, eval_X] at h₁ h₂
@@ -199,35 +201,35 @@ theorem eq_X_of_natDegree_eq_one_of_eval_eq {f : k[X]} (hf : f.natDegree = 1) {s
 
 /-- A ring endomorphism of `k[X]` fixing the constants is a substitution. -/
 theorem eq_eval₂RingHom_of_comp_C_eq {ψ : k[X] →+* k[X]} (hψ : ψ.comp C = C) :
-    ψ = eval₂RingHom C (ψ X) :=
+    ψ = eval₂RingHom C (ψ Polynomial.X) :=
   Polynomial.ringHom_ext (fun r ↦ by simpa using congrArg (· r) hψ) (by simp)
 
 /-- **An automorphism of `ℙ¹_k` over `k` fixing the point `1` and two further distinct points of
 the first chart is the identity.** -/
 theorem eq_id_of_fix_one {σ : projectiveLine k ⟶ projectiveLine k} [IsIso σ]
-    (hσ : σ ≫ (projectiveLine k ↘ Spec (.of k)) = projectiveLine k ↘ Spec (.of k))
+    (hσ : σ ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
     {a b : k} (ha : a ≠ 1) (hb : b ≠ 1) (hab : a ≠ b)
     (h1 : projectiveLineXChartPoint 1 ≫ σ = projectiveLineXChartPoint 1)
     (h₁ : projectiveLineXChartPoint a ≫ σ = projectiveLineXChartPoint a)
     (h₂ : projectiveLineXChartPoint b ≫ σ = projectiveLineXChartPoint b) : σ = 𝟙 _ := by
-  let z : Spec (.of k) := ⟨⊥, Ideal.isPrime_bot⟩
+  let z : AlgebraicGeometry.Spec (.of k) := ⟨⊥, Ideal.isPrime_bot⟩
   have hleft : ∀ g h : projectiveLine k ⟶ projectiveLine k, g ≫ h = 𝟙 _ →
       Function.LeftInverse h.base g.base := fun g h e x ↦ by
     change (g ≫ h).base x = x
     rw [e]
     rfl
   have hone : σ.base (projectiveLineOne k) = projectiveLineOne k := by
-    have := congrArg (fun φ : Spec (.of k) ⟶ projectiveLine k ↦ φ.base z) h1
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+    have := congrArg (fun φ : AlgebraicGeometry.Spec (.of k) ⟶ projectiveLine k ↦ φ.base z) h1
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at this
     rwa [projectiveLineXChartPoint_one_apply] at this
   have hlift : ∀ g : projectiveLine k ⟶ projectiveLine k, Function.Injective g.base →
       g.base (projectiveLineOne k) = projectiveLineOne k →
-      ∃ ψ, Spec.map ψ ≫ projectiveLineSChart k = projectiveLineSChart k ≫ g := by
+      ∃ ψ, AlgebraicGeometry.Spec.map ψ ≫ projectiveLineSChart k = projectiveLineSChart k ≫ g := by
     intro g hg hg1
-    refine ⟨Spec.preimage (IsOpenImmersion.lift (projectiveLineSChart k)
+    refine ⟨AlgebraicGeometry.Spec.preimage (AlgebraicGeometry.IsOpenImmersion.lift (projectiveLineSChart k)
       (projectiveLineSChart k ≫ g) ?_), by
-        rw [Spec.map_preimage]
-        exact IsOpenImmersion.lift_fac ..⟩
+        rw [AlgebraicGeometry.Spec.map_preimage]
+        exact AlgebraicGeometry.IsOpenImmersion.lift_fac ..⟩
     rintro _ ⟨w, rfl⟩
     rw [range_projectiveLineSChart]
     intro hw
@@ -238,22 +240,22 @@ theorem eq_id_of_fix_one {σ : projectiveLine k ⟶ projectiveLine k} [IsIso σ]
   obtain ⟨ψ, hσS⟩ := hlift σ (hleft σ (inv σ) (IsIso.hom_inv_id σ)).injective hone
   obtain ⟨ψ', hτS⟩ := hlift (inv σ) (hleft (inv σ) σ (IsIso.inv_hom_id σ)).injective
     (by simpa [hone] using hleft σ (inv σ) (IsIso.hom_inv_id σ) (projectiveLineOne k))
-  have hστ : Spec.map ψ ≫ Spec.map ψ' = 𝟙 _ := by
+  have hστ : AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Spec.map ψ' = 𝟙 _ := by
     rw [← cancel_mono (projectiveLineSChart k), Category.assoc, hτS, ← Category.assoc, hσS,
       Category.assoc, IsIso.hom_inv_id, Category.comp_id, Category.id_comp]
   have hlin : ψ.hom.comp C = C := by
-    have e : Spec.map ψ ≫ Spec.map (CommRingCat.ofHom (C : k →+* k[X])) =
-        Spec.map (CommRingCat.ofHom (C : k →+* k[X])) := by
+    have e : AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : k →+* k[X])) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (C : k →+* k[X])) := by
       rw [← projectiveLineSChart_comp_structureMorphism, ← Category.assoc, hσS,
         Category.assoc, hσ]
-    rw [← Spec.map_comp] at e
-    exact congrArg CommRingCat.Hom.hom (Spec.map_injective e)
-  have hdeg : (ψ.hom X).natDegree = 1 := by
+    rw [← AlgebraicGeometry.Spec.map_comp] at e
+    exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective e)
+  have hdeg : (ψ.hom Polynomial.X).natDegree = 1 := by
     have e : ψ' ≫ ψ = 𝟙 _ := by
-      apply Spec.map_injective
-      rw [Spec.map_comp, hστ, Spec.map_id]
-    have e' : (ψ'.hom X).comp (ψ.hom X) = X := by
-      have := congrArg (fun φ : CommRingCat.of k[X] ⟶ CommRingCat.of k[X] ↦ φ.hom X) e
+      apply AlgebraicGeometry.Spec.map_injective
+      rw [AlgebraicGeometry.Spec.map_comp, hστ, AlgebraicGeometry.Spec.map_id]
+    have e' : (ψ'.hom Polynomial.X).comp (ψ.hom Polynomial.X) = Polynomial.X := by
+      have := congrArg (fun φ : CommRingCat.of k[X] ⟶ CommRingCat.of k[X] ↦ φ.hom Polynomial.X) e
       simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id,
         RingHom.id_apply] at this
       rw [eq_eval₂RingHom_of_comp_C_eq hlin] at this
@@ -262,12 +264,12 @@ theorem eq_id_of_fix_one {σ : projectiveLine k ⟶ projectiveLine k} [IsIso σ]
     rw [natDegree_comp, natDegree_X] at this
     exact Nat.eq_one_of_mul_eq_one_left this
   have hfix : ∀ c : k, c ≠ 1 → projectiveLineXChartPoint c ≫ σ = projectiveLineXChartPoint c →
-      (ψ.hom X).eval (c - 1)⁻¹ = (c - 1)⁻¹ := by
+      (ψ.hom Polynomial.X).eval (c - 1)⁻¹ = (c - 1)⁻¹ := by
     intro c hc h
     rw [projectiveLineXChartPoint_eq_comp_projectiveLineSChart c hc, Category.assoc, ← hσS,
-      ← Category.assoc, cancel_mono, ← Spec.map_comp] at h
-    have := congrArg (fun φ : CommRingCat.of k[X] ⟶ CommRingCat.of k ↦ φ.hom X)
-      (Spec.map_injective h)
+      ← Category.assoc, cancel_mono, ← AlgebraicGeometry.Spec.map_comp] at h
+    have := congrArg (fun φ : CommRingCat.of k[X] ⟶ CommRingCat.of k ↦ φ.hom Polynomial.X)
+      (AlgebraicGeometry.Spec.map_injective h)
     simpa using this
   have hs : (a - 1)⁻¹ ≠ (b - 1)⁻¹ := by
     rw [Ne, inv_inj, sub_left_inj]
@@ -278,17 +280,17 @@ theorem eq_id_of_fix_one {σ : projectiveLine k ⟶ projectiveLine k} [IsIso σ]
     rw [eq_eval₂RingHom_of_comp_C_eq hlin, hX]
     exact Polynomial.ringHom_ext (fun r ↦ by simp) (by simp)
   have hS : projectiveLineSChart k ≫ σ = projectiveLineSChart k ≫ 𝟙 _ := by
-    rw [← hσS, hψid, Spec.map_id, Category.id_comp, Category.comp_id]
-  have : IsDominant (projectiveLineSChart k) :=
+    rw [← hσS, hψid, AlgebraicGeometry.Spec.map_id, Category.id_comp, Category.comp_id]
+  have : AlgebraicGeometry.IsDominant (projectiveLineSChart k) :=
     ⟨(projectiveLineSChart k).isOpenEmbedding.isOpen_range.dense
       ⟨_, ⟨⟨⊥, Ideal.isPrime_bot⟩, rfl⟩⟩⟩
-  exact ext_of_isDominant_of_isSeparated (projectiveLine k ↘ Spec (.of k))
+  exact AlgebraicGeometry.ext_of_isDominant_of_isSeparated (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
     (by rw [hσ, Category.id_comp]) (projectiveLineSChart k) hS
 
 /-- **An automorphism of `ℙ¹_k` over `k` fixing three distinct points of the first chart is the
 identity.** -/
 theorem eq_id_of_fix_three {σ : projectiveLine k ⟶ projectiveLine k} [IsIso σ]
-    (hσ : σ ≫ (projectiveLine k ↘ Spec (.of k)) = projectiveLine k ↘ Spec (.of k))
+    (hσ : σ ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
     {a b c : k} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (ha : projectiveLineXChartPoint a ≫ σ = projectiveLineXChartPoint a)
     (hb : projectiveLineXChartPoint b ≫ σ = projectiveLineXChartPoint b)
@@ -319,3 +321,4 @@ theorem eq_id_of_fix_three {σ : projectiveLine k ⟶ projectiveLine k} [IsIso �
 end Field
 
 end AlgebraicGeometry
+end Stacks

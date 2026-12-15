@@ -55,15 +55,15 @@ namespace Stacks.Groupoids.GroupoidScheme
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left) {X : Over S}
-  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicSpaces C S hS)
+  (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S}
+  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicGeometry.AlgebraicSpaces C S hS)
   (g : U' ⟶ (G.realization C hS hU hR hP).objects)
   (e : yoneda.obj (schemeSiteObject C hS hX) ≅ U'.obj)
   (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hX hU p))
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
 
 include he hA hB hRA in
@@ -73,8 +73,8 @@ identified with a represented one gives an open finite subgroupoid of any groupo
 realizing the restriction of the groupoid scheme along the corresponding morphism of schemes. -/
 theorem nonempty_openFiniteSubgroupoid_of_realization
     (R' : AlgebraicGeometry.GroupoidScheme.Restriction G p)
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
     Nonempty (OpenFiniteSubgroupoid R'.groupoid) :=
   nonempty_openFiniteSubgroupoid_of_isArrowSubgroupoid G C hS hU hR hP hX p U' g e he hA hB hRA
     R' P (isArrowSubgroupoid_subgroupoidOpens G C hS hU hR hP hX p U' g e he hA hB hRA R' P)

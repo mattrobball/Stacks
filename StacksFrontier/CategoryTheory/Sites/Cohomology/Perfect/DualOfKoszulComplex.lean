@@ -136,9 +136,10 @@ complexes of [Stacks, Tag 0FPR] are not assembled into a tower here.
 * [Stacks Project, Tag 0FPR](https://stacks.math.columbia.edu/tag/0FPR)
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 noncomputable section
 
@@ -148,12 +149,13 @@ universe v u
 private theorem mate_comp_mate_id_comm {C : Type u} [Category.{v} C] [MonoidalCategory C]
     {X X' Y Y' Z Z' : C} (a : ExactPairing X Y)
     (a' : ExactPairing X Y') (b : ExactPairing X' Z) (b' : ExactPairing X' Z') (f : X ⟶ X') :
-    ExactPairing.mate a b f ≫ ExactPairing.mate a' a (𝟙 X) =
-      ExactPairing.mate b' b (𝟙 X') ≫ ExactPairing.mate a' b' f := by
-  rw [← ExactPairing.comp_mate a' a b, ← ExactPairing.comp_mate a' b' b, Category.id_comp,
+    CategoryTheory.ExactPairing.mate a b f ≫ CategoryTheory.ExactPairing.mate a' a (𝟙 X) =
+      CategoryTheory.ExactPairing.mate b' b (𝟙 X') ≫ CategoryTheory.ExactPairing.mate a' b' f := by
+  rw [← CategoryTheory.ExactPairing.comp_mate a' a b, ← CategoryTheory.ExactPairing.comp_mate a' b' b, Category.id_comp,
     Category.comp_id]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C]
@@ -238,10 +240,10 @@ As with `CochainComplex.signedTransposeAt_comp_dualXIsoAt`, no mate is computed:
 are `CategoryTheory.ExactPairing.comp_mate` applied to a factorisation of `φ^n` through an
 identity, the uniqueness isomorphism of duals *being* the mate of an identity. -/
 theorem dualMate_comp_dualXIsoAt (n : ℤ) :
-    ExactPairing.mate (dualPairing K D q n) (dualPairing K' E r n) (φ.f n) ≫
+    CategoryTheory.ExactPairing.mate (dualPairing K D q n) (dualPairing K' E r n) (φ.f n) ≫
         (dualXIsoAt K D D' q q' n).hom =
       (dualXIsoAt K' E E' r r' n).hom ≫
-        ExactPairing.mate (dualPairing K D' q' n) (dualPairing K' E' r' n) (φ.f n) := by
+        CategoryTheory.ExactPairing.mate (dualPairing K D' q' n) (dualPairing K' E' r' n) (φ.f n) := by
   exact mate_comp_mate_id_comm (dualPairing K D q n) (dualPairing K D' q' n)
     (dualPairing K' E r n) (dualPairing K' E' r' n) (φ.f n)
 
@@ -277,11 +279,12 @@ end Naturality
 end CochainComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **A term of the Koszul complex is its own dual.** The degree-`p` term is a finite product of
 copies of `𝒪`; a finite product is a finite biproduct, the monoidal unit is `𝒪`, and the
@@ -299,16 +302,16 @@ def exactPairingKoszulPowerComplexX (n : ℕ) (p : ℤ) :
     Stacks.SheafOfModules.Strict.monoidalPreadditiveRingSheaf X.O
   letI : HasFiniteBiproducts (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     HasFiniteBiproducts.of_hasFiniteProducts
-  letI : ∀ S : AlternatingCech.Idx r p,
+  letI : ∀ S : CategoryTheory.AlternatingCech.Idx r p,
       ExactPairing ((koszulPowerFunctor X f n).obj S.val) ((koszulPowerFunctor X f n).obj S.val) :=
     fun _ => exactPairingUnit
-  letI : ExactPairing (⨁ fun S : AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.val)
-      (⨁ fun S : AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.val) :=
-    ExactPairing.biproduct
+  letI : ExactPairing (⨁ fun S : CategoryTheory.AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.val)
+      (⨁ fun S : CategoryTheory.AlternatingCech.Idx r p => (koszulPowerFunctor X f n).obj S.val) :=
+    CategoryTheory.ExactPairing.biproduct
   exactPairingCongr
-    (biproduct.isoProduct fun S : AlternatingCech.Idx r p =>
+    (biproduct.isoProduct fun S : CategoryTheory.AlternatingCech.Idx r p =>
       (koszulPowerFunctor X f n).obj S.val).symm
-    (biproduct.isoProduct fun S : AlternatingCech.Idx r p =>
+    (biproduct.isoProduct fun S : CategoryTheory.AlternatingCech.Idx r p =>
       (koszulPowerFunctor X f n).obj S.val).symm
 
 /-- The self-duality of the terms of the Koszul complex, indexed by a pair of degrees summing to
@@ -533,3 +536,4 @@ end AlgebraicGeometry.RingedSite
 end
 
 end
+end Stacks

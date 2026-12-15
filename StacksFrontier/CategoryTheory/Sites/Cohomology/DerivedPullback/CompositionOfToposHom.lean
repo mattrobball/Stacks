@@ -143,8 +143,8 @@ noncomputable section
 
 section Comparison
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -156,7 +156,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 /-- **The underived half of Stacks 0D6D**, read on the unbounded homotopy categories: the
 compositor `g^* ⋙ f^* ≅ (g ∘ f)^*` of degreewise pullbacks of complexes of sheaves of modules
@@ -168,7 +168,7 @@ Nothing happens on passage to complexes: it is
 def pullbackMapHomotopyCompIso :
     DerivedPushforward.pullbackMapHomotopy g ⋙ DerivedPushforward.pullbackMapHomotopy f ≅
       DerivedPushforward.pullbackMapHomotopy (g.comp f) :=
-  Functor.mapHomotopyCategoryCompIso (RingedToposHom.pullbackModulesCompIso f g).symm
+  Functor.mapHomotopyCategoryCompIso (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso f g).symm
     (ComplexShape.up ℤ)
 
 section Counit
@@ -255,8 +255,8 @@ end Comparison
 
 section Main
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [Z.J.HasSheafCompose (forget RingCat.{w''})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -269,7 +269,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [HasSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]
   [HasSheafify Z.J AddCommGrpCat.{w''}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w''}]
   [HasSheafify X.J (Type w)] [HasSheafify Y.J (Type w')] [HasSheafify Z.J (Type w'')]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
@@ -329,7 +329,7 @@ K-flat complexes with flat terms, resolving by Stacks 06YS and inverted by Stack
 theorem isLeftDerivedFunctor_derivedPullbackComp :
     (derivedPullback g ⋙ derivedPullback f).IsLeftDerivedFunctor
       (derivedPullbackCompCounit f g) (quasiIsoTarget (Y := Z)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (quasiIsoTarget (Y := Z)) (IsKFlat (Y := Z)) (hasResolutions_isKFlat' (Y := Z))
     (pullbackOnHomotopy (g.comp f)) (pullbackInvertsQuasiIso_isKFlat (g.comp f))
     DerivedCategory.Qh (derivedPullback g ⋙ derivedPullback f)

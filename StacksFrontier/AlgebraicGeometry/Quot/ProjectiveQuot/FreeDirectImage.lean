@@ -32,40 +32,42 @@ up the Grassmannian into which `Quot^P` embeds.
 * [Stacks Project, Tag 01XW](https://stacks.math.columbia.edu/tag/01XW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 variable (n r : ℕ)
 
 /-- **The twist `ℱ ↦ ℱ(d)` as a functor** of modules on `ℙⁿ_T`: tensoring on the right with
 `𝒪(d)`. Its value at `ℱ` is `AlgebraicGeometry.ProjectiveQuot.twist d ℱ` by definition. -/
-abbrev twistFunctor (T : Scheme.{u}) (d : ℤ) :
+abbrev twistFunctor (T : AlgebraicGeometry.Scheme.{u}) (d : ℤ) :
     (projectiveSpaceOver n T).Modules ⥤ (projectiveSpaceOver n T).Modules :=
   (Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨(projectiveSpaceOver n T).toSheafedSpace.presheaf,
       (projectiveSpaceOver n T).toSheafedSpace.IsSheaf⟩).flip.obj (twistingSheaf n T d)
 
 /-- The value of `twistFunctor n T d` at `F` is the twist `twist d F`. -/
-theorem twistFunctor_obj (T : Scheme.{u}) (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
+theorem twistFunctor_obj (T : AlgebraicGeometry.Scheme.{u}) (d : ℤ) (F : (projectiveSpaceOver n T).Modules) :
     (twistFunctor n T d).obj F = twist d F :=
   rfl
 
 /-- The twist preserves colimits ([Stacks, Tag 05NB]). -/
-instance (T : Scheme.{u}) (d : ℤ) : PreservesColimitsOfSize.{u, u} (twistFunctor n T d) :=
+instance (T : AlgebraicGeometry.Scheme.{u}) (d : ℤ) : PreservesColimitsOfSize.{u, u} (twistFunctor n T d) :=
   Stacks.SheafOfModules.preservesColimits_sheafTensorFlipObj _ _
 
 /-- **`𝒪^{⊕ r}(d) ≅ 𝒪(d)^{⊕ r}`.** -/
-def twistFreeModuleIso (T : Scheme.{u}) (d : ℤ) :
+def twistFreeModuleIso (T : AlgebraicGeometry.Scheme.{u}) (d : ℤ) :
     twist d (freeModule n r T) ≅ ∐ fun _ : Fin r => twistingSheaf n T d :=
   PreservesCoproduct.iso (twistFunctor n T d) _ ≪≫
     Sigma.mapIso fun _ => Scheme.Modules.tensorLeftUnitor _ (twistingSheaf n T d)
@@ -84,13 +86,13 @@ variable {n r} in
 /-- **`π_*(𝒪^{⊕ r}(m))` is free** of rank `freeRank n r m` over an arbitrary scheme `T`, for
 `m ≥ 0`: the twist commutes with the direct sum, the direct image is additive, and
 `π_* 𝒪(m) = (𝒪_T[T₀, …, Tₙ])_m` is free on the degree-`m` monomials. -/
-def pushforwardTwistFreeModuleIso (T : Scheme.{u}) (m : ℕ) :
-    (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
+def pushforwardTwistFreeModuleIso (T : AlgebraicGeometry.Scheme.{u}) (m : ℕ) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).obj
         (twist (m : ℤ) (freeModule n r T)) ≅
       SheafOfModules.free (R := T.ringCatSheaf) (ULift.{u} (Fin (freeRank.{u} n r m))) :=
-  (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).mapIso
       (twistFreeModuleIso n r T m) ≪≫
-    PreservesCoproduct.iso (Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)) _ ≪≫
+    PreservesCoproduct.iso (AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)) _ ≪≫
     Sigma.mapIso (fun _ => (baseDegreeSheafIsoPushforwardTwistOver n T
       (Or.inl (Int.natCast_nonneg m))).symm) ≪≫
     (sigmaSigmaIso (fun _ : Fin r => MonomialIndex.{u} n (m : ℤ))
@@ -102,3 +104,4 @@ def pushforwardTwistFreeModuleIso (T : Scheme.{u}) (m : ℕ) :
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

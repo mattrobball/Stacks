@@ -63,11 +63,13 @@ and `v'` (morphisms) are free and independent, as is `u`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   {R R' : Sheaf J RingCat.{u}} (α : R ⟶ R')
@@ -78,7 +80,7 @@ determined by a morphism `α : R ⟶ R'` of sheaves of rings: sectionwise it is 
 
 This is the restriction-of-scalars analogue of `SheafOfModules.unitToPushforwardObjUnit`. -/
 noncomputable def unitToRestrictScalarsObjUnit :
-    unit R ⟶ (restrictScalars.{u} α).obj (unit R') where
+    SheafOfModules.unit R ⟶ (SheafOfModules.restrictScalars.{u} α).obj (SheafOfModules.unit R') where
   val.app U := ModuleCat.homMk ((forget₂ RingCat AddCommGrpCat).map (α.hom.app U)) (fun r ↦ by
     ext a
     exact ((α.hom.app U).hom.map_mul r a).symm)
@@ -96,8 +98,8 @@ lemma unitToRestrictScalarsObjUnit_val_app_apply {U : Cᵒᵖ} (a : R.obj.obj U)
 
 For the structure map `i^# : O' ⟶ i_*O` of a closed immersion of ringed topoi this is the ideal
 `I ⊆ O'` of Stacks 08M3. -/
-noncomputable def kerIdeal : (unit R).Submodule :=
-  kerSubmodule (unitToRestrictScalarsObjUnit α)
+noncomputable def kerIdeal : (SheafOfModules.unit R).Submodule :=
+  Root.SheafOfModules.kerSubmodule (unitToRestrictScalarsObjUnit α)
 
 /-- A section of `R` over `U` lies in the kernel ideal exactly when `α` kills it. -/
 lemma mem_kerIdeal (U : Cᵒᵖ) (a : R.obj.obj U) :
@@ -111,3 +113,4 @@ lemma kerIdeal_obj (U : Cᵒᵖ) : (kerIdeal α).obj U = RingHom.ker (α.hom.app
   SetLike.ext (mem_kerIdeal α U)
 
 end SheafOfModules
+end Stacks

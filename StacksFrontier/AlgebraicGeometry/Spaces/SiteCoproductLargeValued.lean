@@ -67,18 +67,20 @@ disjointness makes the pairwise intersections initial, which is
 `AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne` read in the slice.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The topology of the big fppf site over `S` is subcanonical, being the slice of the
 subcanonical topology of the big fppf site. -/
 @[sga "3 IV 4.5.3" "special case"]
-instance bigFppfOver_topology_subcanonical (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance bigFppfOver_topology_subcanonical (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : (BigFppfOver.topology B S hS).Subcanonical := by
   let : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   change (B.topology.over (B.obj hS)).Subcanonical
@@ -92,14 +94,14 @@ cutoff: the uniform bound already dominates the supremum of the component sizes,
 `AlgebraicGeometry.schemeSize_coproduct_le` applies to the bound itself, enlarged to be
 infinite. -/
 theorem BigFppfSite.contains_sigma_of_size_le (B : BigFppfSite.{u}) {ι : Type u}
-    (Y : ι → Scheme.{u}) {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hY : ∀ i, (Y i).size ≤ μ) : B.Contains (∐ Y) :=
+    (Y : ι → AlgebraicGeometry.Scheme.{u}) {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
+    (hY : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) ≤ μ) : B.Contains (∐ Y) :=
   (schemeSize_coproduct_le Y (max μ ℵ₀) (le_max_right _ _) (hι.trans (le_max_left _ _))
     fun i => (hY i).trans (le_max_left _ _)).trans_lt (max_lt hμ B.aleph0_lt_cutoff)
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cofan
 
@@ -114,8 +116,8 @@ include hj
 coproduct are open immersions: each is the corresponding coproduct injection of schemes
 followed by the comparison isomorphism. -/
 theorem isOpenImmersion_toScheme_map_of_isColimit (i : ι) :
-    IsOpenImmersion ((toScheme B S hS).map (j i)) := by
-  set Y : ι → Scheme.{u} := fun k => (toScheme B S hS).obj (X k)
+    AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (j i)) := by
+  set Y : ι → AlgebraicGeometry.Scheme.{u} := fun k => (toScheme B S hS).obj (X k)
   have hfac : Sigma.ι Y i ≫ ((coproductIsCoproduct Y).coconePointUniqueUpToIso hj).hom =
       (toScheme B S hS).map (j i) :=
     IsColimit.comp_coconePointUniqueUpToIso_hom (coproductIsCoproduct Y) hj (Discrete.mk i)
@@ -126,12 +128,12 @@ theorem isOpenImmersion_toScheme_map_of_isColimit (i : ι) :
 coproduct cover the underlying scheme of its vertex. -/
 theorem exists_mem_range_toScheme_map_of_isColimit (x : (toScheme B S hS).obj V) :
     ∃ i, x ∈ Set.range ((toScheme B S hS).map (j i)) := by
-  set Y : ι → Scheme.{u} := fun k => (toScheme B S hS).obj (X k)
+  set Y : ι → AlgebraicGeometry.Scheme.{u} := fun k => (toScheme B S hS).obj (X k)
   set e : (∐ Y) ≅ (toScheme B S hS).obj V :=
     (coproductIsCoproduct Y).coconePointUniqueUpToIso hj
   have hfac : ∀ i, Sigma.ι Y i ≫ e.hom = (toScheme B S hS).map (j i) := fun i =>
     IsColimit.comp_coconePointUniqueUpToIso_hom (coproductIsCoproduct Y) hj (Discrete.mk i)
-  obtain ⟨i, y, hy⟩ := (sigmaOpenCover Y).exists_eq (e.inv.base x)
+  obtain ⟨i, y, hy⟩ := (AlgebraicGeometry.sigmaOpenCover Y).exists_eq (e.inv.base x)
   have hy' : (Sigma.ι Y (i : ι)) y = e.inv x := hy
   refine ⟨i, y, ?_⟩
   calc ((toScheme B S hS).map (j (i : ι))) y
@@ -151,7 +153,7 @@ the existence of `V`. -/
 def isColimitUliftYonedaCofan :
     IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V)
       fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i)) := by
-  set Y : ι → Scheme.{u} := fun k => (toScheme B S hS).obj (X k) with hYdef
+  set Y : ι → AlgebraicGeometry.Scheme.{u} := fun k => (toScheme B S hS).obj (X k) with hYdef
   set e : (∐ Y) ≅ (toScheme B S hS).obj V :=
     (coproductIsCoproduct Y).coconePointUniqueUpToIso hj with hedef
   have hfac : ∀ i, Sigma.ι Y i ≫ e.hom = (toScheme B S hS).map (j i) := fun i =>
@@ -164,11 +166,11 @@ def isColimitUliftYonedaCofan :
     rw [← hfac i]
     infer_instance
   let _ : ∀ i, Mono ((Cofan.mk V j).inj i) := hmono
-  refine (BigFppfOver.topology B S hS).isColimitCofanMkUliftYoneda (c := Cofan.mk V j) X
+  refine (CategoryTheory.GrothendieckTopology.isColimitCofanMkUliftYoneda (BigFppfOver.topology B S hS) (c := Cofan.mk V j) X
     (ofArrows_mem_topology_of_isOpenImmersion B S hS j
       (isOpenImmersion_toScheme_map_of_isColimit B S hS X j hj)
       (exists_mem_range_toScheme_map_of_isColimit B S hS X j hj))
-    (bot_mem_topology_of_isInitial B S hS) ?_
+    (bot_mem_topology_of_isInitial B S hS)) ?_
   intro i i' hii' Z a b hab
   have hab' : (toScheme B S hS).map a ≫ Sigma.ι Y i =
       (toScheme B S hS).map b ≫ Sigma.ι Y i' := by
@@ -178,9 +180,9 @@ def isColimitUliftYonedaCofan :
       exact congrArg (toScheme B S hS).map hab
     rw [← hfac i, ← hfac i', ← Category.assoc, ← Category.assoc] at h
     exact (cancel_mono e.hom).mp h
-  have hZ : IsEmpty ((toScheme B S hS).obj Z) := isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hii'
-  exact ⟨Over.isInitialOfIsInitialLeft (Y := Z)
-    (isInitial_schemeBelow B (isInitial_iff_isEmpty.mpr hZ).some)⟩
+  have hZ : IsEmpty ((toScheme B S hS).obj Z) := AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ hii'
+  exact ⟨CategoryTheory.Over.isInitialOfIsInitialLeft (Y := Z)
+    (isInitial_schemeBelow B (AlgebraicGeometry.isInitial_iff_isEmpty.mpr hZ).some)⟩
 
 /-- A cofan of the big fppf site of `S` whose underlying scheme cofan is a coproduct is a
 coproduct: the inclusion of the site into schemes is the composite of a slice forgetful functor,
@@ -210,16 +212,16 @@ has size at most `T.size` (`AlgebraicGeometry.Scheme.size_coe_opens_le`), so `μ
 and is below the cutoff because `T` is in the site. No cofinality bound is needed. -/
 theorem exists_isColimitUliftYoneda_of_size_le {ι : Type u} (X : ι → BigFppfOver B S hS)
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hX : ∀ i, ((toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj (X i))) ≤ μ) :
     ∃ (V : BigFppfOver B S hS) (j : ∀ i, X i ⟶ V),
-      (∀ i, IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
       (∀ x : (toScheme B S hS).obj V, ∃ i, x ∈ Set.range ((toScheme B S hS).map (j i))) ∧
       Nonempty (IsColimit (Cofan.mk ((toScheme B S hS).obj V)
         fun i => (toScheme B S hS).map (j i))) ∧
       Nonempty (IsColimit (Cofan.mk V j)) ∧
       Nonempty (IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V)
         fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i))) := by
-  set Y : ι → Scheme.{u} := fun i => (toScheme B S hS).obj (X i)
+  set Y : ι → AlgebraicGeometry.Scheme.{u} := fun i => (toScheme B S hS).obj (X i)
   have hcon : B.Contains (∐ Y) := B.contains_sigma_of_size_le Y hμ hι hX
   let V : BigFppfOver B S hS :=
     Over.mk (B.inclusion.preimage (X := B.obj hcon) (Y := B.obj hS)
@@ -260,16 +262,16 @@ family need not be open immersions; the injections of the coproduct are, which i
 étaleness of `q` local on its source. -/
 theorem exists_surjective_etale_sigma_of_etaleCover {ι : Type u} (X : ι → BigFppfOver B S hS)
     (T : BigFppfOver B S hS) (g : ∀ i, X i ⟶ T)
-    (hg : ∀ i, Etale ((toScheme B S hS).map (g i)))
+    (hg : ∀ i, AlgebraicGeometry.Etale ((toScheme B S hS).map (g i)))
     (hcov : ∀ x : (toScheme B S hS).obj T, ∃ i, x ∈ Set.range ((toScheme B S hS).map (g i)))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hX : ∀ i, ((toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj (X i))) ≤ μ) :
     ∃ (V : BigFppfOver B S hS) (j : ∀ i, X i ⟶ V) (q : V ⟶ T),
       (∀ i, j i ≫ q = g i) ∧
-      (∀ i, IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (j i))) ∧
       (∀ x : (toScheme B S hS).obj V, ∃ i, x ∈ Set.range ((toScheme B S hS).map (j i))) ∧
-      Surjective ((toScheme B S hS).map q) ∧
-      Etale ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((toScheme B S hS).map q) ∧
       Nonempty (IsColimit (Cofan.mk V j)) ∧
       Nonempty (IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V)
         fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i))) := by
@@ -281,7 +283,7 @@ theorem exists_surjective_etale_sigma_of_etaleCover {ι : Type u} (X : ι → Bi
     exact congrArg (toScheme B S hS).map (Cofan.IsColimit.fac hjsite g i)
   refine ⟨V, j, Cofan.IsColimit.desc hjsite g, fun i => Cofan.IsColimit.fac hjsite g i,
     hjopen, hjcov, ?_, ?_, ⟨hjsite⟩, hjsheaf⟩
-  · rw [surjective_iff]
+  · rw [AlgebraicGeometry.surjective_iff]
     intro t
     obtain ⟨i, y, hy⟩ := hcov t
     refine ⟨((toScheme B S hS).map (j i)) y, ?_⟩
@@ -295,12 +297,12 @@ theorem exists_surjective_etale_sigma_of_etaleCover {ι : Type u} (X : ι → Bi
         X := fun i => (toScheme B S hS).obj (X i)
         f := fun i => (toScheme B S hS).map (j i)
         mem₀ := by
-          rw [Scheme.presieve₀_mem_precoverage_iff]
+          rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
           exact ⟨hjcov, hjopen⟩ }
-    have : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale.{u}) (Q := RingHom.Etale)
-    refine IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
-    change Etale ((toScheme B S hS).map (j i) ≫ _)
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
+    refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover 𝒰 fun i => ?_
+    change AlgebraicGeometry.Etale ((toScheme B S hS).map (j i) ≫ _)
     rw [hfac i]
     exact hg i
 
@@ -310,14 +312,14 @@ surjective étale morphism out of one object of the site.** This is
 open immersions, which are in particular étale. -/
 theorem exists_surjective_etale_sigma_of_openCover {ι : Type u} (X : ι → BigFppfOver B S hS)
     (T : BigFppfOver B S hS) (g : ∀ i, X i ⟶ T)
-    (hg : ∀ i, IsOpenImmersion ((toScheme B S hS).map (g i)))
+    (hg : ∀ i, AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (g i)))
     (hcov : ∀ x : (toScheme B S hS).obj T, ∃ i, x ∈ Set.range ((toScheme B S hS).map (g i)))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hι : #ι ≤ μ)
-    (hX : ∀ i, ((toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hX : ∀ i, (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj (X i))) ≤ μ) :
     ∃ (V : BigFppfOver B S hS) (j : ∀ i, X i ⟶ V) (q : V ⟶ T),
       (∀ i, j i ≫ q = g i) ∧
-      Surjective ((toScheme B S hS).map q) ∧
-      Etale ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Surjective ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((toScheme B S hS).map q) ∧
       Nonempty (IsColimit (Cofan.mk V j)) ∧
       Nonempty (IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V)
         fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i))) := by
@@ -339,16 +341,16 @@ makes the statement available for an arbitrary `T`. -/
 theorem exists_affineOpens_surjective_etale_sigma (T : BigFppfOver B S hS) :
     ∃ (ι : Type u) (X : ι → BigFppfOver B S hS) (V : BigFppfOver B S hS) (j : ∀ i, X i ⟶ V)
       (q : V ⟶ T),
-      (∀ i, IsAffine ((toScheme B S hS).obj (X i))) ∧
-      #ι ≤ ((toScheme B S hS).obj T).size ∧
-      (∀ i, ((toScheme B S hS).obj (X i)).size ≤ ((toScheme B S hS).obj T).size) ∧
-      Surjective ((toScheme B S hS).map q) ∧
-      Etale ((toScheme B S hS).map q) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (X i))) ∧
+      #ι ≤ (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj T)) ∧
+      (∀ i, (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj (X i))) ≤ (AlgebraicGeometry.Scheme.size ((toScheme B S hS).obj T))) ∧
+      AlgebraicGeometry.Surjective ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Etale ((toScheme B S hS).map q) ∧
       Nonempty (IsColimit (Cofan.mk V j)) ∧
       Nonempty (IsColimit (Cofan.mk ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj V)
         fun i => (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map (j i))) := by
-  set W : Scheme.{u} := (toScheme B S hS).obj T
-  let hU (i : W.affineOpens) : B.Contains (i.val : Scheme.{u}) :=
+  set W : AlgebraicGeometry.Scheme.{u} := (toScheme B S hS).obj T
+  let hU (i : W.affineOpens) : B.Contains (i.val : AlgebraicGeometry.Scheme.{u}) :=
     Scheme.size_lt_of_isOpenImmersion i.val.ι T.left.property
   let f (i : W.affineOpens) : B.obj (hU i) ⟶ T.left :=
     B.inclusion.preimage
@@ -357,14 +359,14 @@ theorem exists_affineOpens_surjective_etale_sigma (T : BigFppfOver B S hS) :
   let g (i : W.affineOpens) : X i ⟶ T := Over.homMk (f i) (by simp [X])
   have hfmap (i : W.affineOpens) : (toScheme B S hS).map (g i) = i.val.ι :=
     B.inclusion.map_preimage _
-  have hgopen (i : W.affineOpens) : IsOpenImmersion ((toScheme B S hS).map (g i)) := by
+  have hgopen (i : W.affineOpens) : AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (g i)) := by
     rw [hfmap i]
     infer_instance
   have hgcov : ∀ x : (toScheme B S hS).obj T,
       ∃ i, x ∈ Set.range ((toScheme B S hS).map (g i)) := by
     intro x
     obtain ⟨i, hxi⟩ := TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
+      ((AlgebraicGeometry.iSup_affineOpens_eq_top W).ge (Set.mem_univ x))
     refine ⟨i, ⟨x, hxi⟩, ?_⟩
     rw [hfmap i]
     rfl
@@ -379,3 +381,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

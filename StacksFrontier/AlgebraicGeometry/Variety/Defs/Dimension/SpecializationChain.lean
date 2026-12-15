@@ -34,20 +34,22 @@ the formula is stated for their natural-number values.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The natural-number transcendence degree over `k` of the residue field at a point of a scheme
 over `k`. -/
-private noncomputable def natTrdeg (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) (a : X) : ℕ :=
+private noncomputable def natTrdeg (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (a : X) : ℕ :=
   letI : Algebra k (X.residueField a) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation a).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation a).hom.toAlgebra
   Cardinal.toNat (Algebra.trdeg k (X.residueField a))
 
 /-- A function which drops by one along every step of a chain of nontrivial specializations
@@ -90,7 +92,7 @@ private theorem isImmediateSpecialization_of_chain_step
     {X : Type*} [TopologicalSpace X]
     (c : RelSeries {p : X × X | p.1 ⤳ p.2 ∧ p.1 ≠ p.2})
     (hc : IsMaximalSpecializationChain c) (i : Fin c.length) :
-    IsImmediateSpecialization (c i.castSucc) (c i.succ) := by
+    TopologicalSpace.IsImmediateSpecialization (c i.castSucc) (c i.succ) := by
   rw [TopologicalSpace.isImmediateSpecialization_iff]
   exact ⟨(c.step i).1, (c.step i).2, fun z hz1 hz2 => hc i z hz1 hz2⟩
 
@@ -98,24 +100,24 @@ private theorem isImmediateSpecialization_of_chain_step
 type over a field is the drop in transcendence degree of the residue fields at its endpoints. -/
 @[stacks 0A21 "specialization_chain_length"]
 theorem length_eq_trdeg_sub_of_maximalSpecializationChain
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (x x' : X) (_hxx' : x ⤳ x') (_hne : x ≠ x')
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x x' : X) (_hxx' : x ⤳ x') (_hne : x ≠ x')
     (c : RelSeries {p : X × X | p.1 ⤳ p.2 ∧ p.1 ≠ p.2})
     (hc : IsMaximalSpecializationChain c) (hhead : c.head = x) (hlast : c.last = x') :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     letI : Algebra k (X.residueField x') :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x').hom.toAlgebra
     c.length = Cardinal.toNat (Algebra.trdeg k (X.residueField x)) -
       Cardinal.toNat (Algebra.trdeg k (X.residueField x')) := by
   have hstep : ∀ i : Fin c.length,
       natTrdeg k X f (c i.castSucc) = natTrdeg k X f (c i.succ) + 1 := by
     intro i
     let : Algebra k (X.residueField (c i.castSucc)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.Γevaluation (c i.castSucc)).hom.toAlgebra
     let : Algebra k (X.residueField (c i.succ)) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (c i.succ)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation (c i.succ)).hom.toAlgebra
     have h := trdeg_residueField_eq_add_one_of_isImmediateSpecialization k X f
       (x := c i.castSucc) (x' := c i.succ)
       (isImmediateSpecialization_of_chain_step c hc i)
@@ -137,3 +139,4 @@ theorem length_eq_trdeg_sub_of_maximalSpecializationChain
 end AlgebraicGeometry
 
 end
+end Stacks

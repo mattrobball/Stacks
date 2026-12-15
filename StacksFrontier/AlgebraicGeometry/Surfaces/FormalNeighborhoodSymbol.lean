@@ -59,11 +59,13 @@ the vanishing of `H¹(𝐏¹_k, 𝒪(n))`.  Nothing here carries a `@[stacks]` a
 
 @[expose] public noncomputable section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry.SemistableReduction
+open scoped _root_.AlgebraicGeometry
 
 /-- A *monomial symbol system* on a commutative ring `A`, with values in a commutative ring `k`:
 a filtration `I` by ideals together with symbol maps `σₙ : Iₙ ⟶ (k[T₀, T₁])ₙ` which are additive,
@@ -154,10 +156,10 @@ theorem mem_ideal_one_iff (a : A) : a ∈ S.ideal 1 ↔ S.symbol 0 a = 0 := by
 /-- The degree-zero symbol of any element is a constant. -/
 theorem exists_symbol_zero_eq_C (a : A) : ∃ c : k, S.symbol 0 a = MvPolynomial.C c := by
   obtain ⟨c, hc⟩ :=
-    exists_eq_sum_binaryMonomial 0 (S.symbol 0 a) (S.symbol_mem 0 (S.mem_ideal_zero a))
+    MvPolynomial.exists_eq_sum_binaryMonomial 0 (S.symbol 0 a) (S.symbol_mem 0 (S.mem_ideal_zero a))
   refine ⟨c 0, ?_⟩
   rw [hc]
-  simp [binaryMonomial, MvPolynomial.smul_eq_C_mul]
+  simp [MvPolynomial.binaryMonomial, MvPolynomial.smul_eq_C_mul]
 
 /-- The powers of `I₁` sit inside the filtration. -/
 theorem ideal_one_pow_le : ∀ n : ℕ, S.ideal 1 ^ n ≤ S.ideal n := by
@@ -196,7 +198,7 @@ include hx hy in
 /-- **The symbol of a degree-`n` monomial is the corresponding binary monomial.** -/
 theorem symbol_genMonomial (hsx : S.symbol 1 x = MvPolynomial.X 0)
     (hsy : S.symbol 1 y = MvPolynomial.X 1) {n j : ℕ} (hj : j ≤ n) :
-    S.symbol n (genMonomial x y n j) = binaryMonomial k n j := by
+    S.symbol n (genMonomial x y n j) = MvPolynomial.binaryMonomial k n j := by
   have h := S.symbol_mul (n - j) j (S.pow_mem_and_symbol_pow hx (n - j)).1
     (S.pow_mem_and_symbol_pow hy j).1
   rw [Nat.sub_add_cancel hj, (S.pow_mem_and_symbol_pow hx (n - j)).2,
@@ -207,7 +209,7 @@ include hx hy in
 /-- The symbol of a coefficient times a degree-`n` monomial. -/
 theorem symbol_mul_genMonomial (hsx : S.symbol 1 x = MvPolynomial.X 0)
     (hsy : S.symbol 1 y = MvPolynomial.X 1) {n j : ℕ} (hj : j ≤ n) (c : A) :
-    S.symbol n (c * genMonomial x y n j) = S.symbol 0 c * binaryMonomial k n j := by
+    S.symbol n (c * genMonomial x y n j) = S.symbol 0 c * MvPolynomial.binaryMonomial k n j := by
   have h := S.symbol_mul 0 n (S.mem_ideal_zero c) (S.genMonomial_mem_ideal hx hy hj)
   rw [zero_add, S.symbol_genMonomial hx hy hsx hsy hj] at h
   exact h
@@ -222,7 +224,7 @@ private theorem sum_mul_genMonomial_mem_and_symbol (hx : x ∈ S.ideal 1) (hy : 
     (hlam : ∀ i, S.symbol 0 (c i) = MvPolynomial.C (lam i)) :
     (∑ j ∈ Finset.range (d + 1), c j * genMonomial x y d j) ∈ S.ideal d ∧
       S.symbol d (∑ j ∈ Finset.range (d + 1), c j * genMonomial x y d j) =
-        ∑ j ∈ Finset.range (d + 1), lam j • binaryMonomial k d j := by
+        ∑ j ∈ Finset.range (d + 1), lam j • MvPolynomial.binaryMonomial k d j := by
   have hterm : ∀ j ∈ Finset.range (d + 1), c j * genMonomial x y d j ∈ S.ideal d := fun j hj =>
     Ideal.mul_mem_left _ _
       (S.genMonomial_mem_ideal hx hy (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)))
@@ -244,7 +246,7 @@ theorem ideal_le_span_pow_sup (hsx : S.symbol 1 x = MvPolynomial.X 0)
     S.ideal n ≤ Ideal.span {x, y} ^ n ⊔ S.ideal (n + 1) := by
   intro a ha
   obtain ⟨lam, hlam⟩ :=
-    exists_eq_sum_binaryMonomial n (S.symbol n a) (S.symbol_mem n ha)
+    MvPolynomial.exists_eq_sum_binaryMonomial n (S.symbol n a) (S.symbol_mem n ha)
   choose c hc using fun j : ℕ => S.surjective_symbol_zero (lam j)
   obtain ⟨hwmem, hsymw⟩ := S.sum_mul_genMonomial_mem_and_symbol hx hy hsx hsy n c lam hc
   set w : A := ∑ j ∈ Finset.range (n + 1), c j * genMonomial x y n j with hw
@@ -266,9 +268,9 @@ theorem coeff_mem_ideal_one (hsx : S.symbol 1 x = MvPolynomial.X 0)
     (j : ℕ) (hj : j ≤ d) : c j ∈ S.ideal 1 := by
   choose lam hlam using fun i : ℕ => S.exists_symbol_zero_eq_C (c i)
   obtain ⟨hmem, hsym⟩ := S.sum_mul_genMonomial_mem_and_symbol hx hy hsx hsy d c lam hlam
-  have hzero : ∑ i ∈ Finset.range (d + 1), lam i • binaryMonomial k d i = 0 := by
+  have hzero : ∑ i ∈ Finset.range (d + 1), lam i • MvPolynomial.binaryMonomial k d i = 0 := by
     rw [← hsym, (S.symbol_eq_zero_iff d hmem).2 h]
-  have hlamj : lam j = 0 := eq_zero_of_sum_binaryMonomial_eq_zero d lam hzero hj
+  have hlamj : lam j = 0 := MvPolynomial.eq_zero_of_sum_binaryMonomial_eq_zero d lam hzero hj
   rw [S.mem_ideal_one_iff, hlam j, hlamj, map_zero]
 
 /-! ### The two chosen generators -/
@@ -341,10 +343,11 @@ end MonomialSymbol
 end AlgebraicGeometry.SemistableReduction
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 open AlgebraicGeometry.SemistableReduction
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 section Symbol
 
@@ -398,3 +401,4 @@ theorem exists_gen_spanPow_indep_of_monomialSymbol (k : Type u) [CommRing k]
   exact S.exists_gen_spanPow_indep
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

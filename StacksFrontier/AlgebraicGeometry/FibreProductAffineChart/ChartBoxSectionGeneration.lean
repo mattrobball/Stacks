@@ -154,10 +154,10 @@ comparison of the restriction along the chart with the inverse image along it. -
 noncomputable def boxSectionOfTensor
     (z : Γ((Scheme.Modules.pullback c.fromSpecLeft).obj F, ⊤) ⊗[Γ(S, c.base)]
       Γ((Scheme.Modules.pullback c.fromSpecRight).obj G, ⊤)) :
-    Γ(externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) :=
+    Γ(AlgebraicGeometry.externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) :=
   Scheme.Modules.Hom.app
     ((Scheme.Modules.restrictFunctorIsoPullback
-      ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).inv ⊤
+      ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).inv ⊤
     ((c.boxSectionsEquiv hl hr F G).symm z)
 
 /-- `Stacks.FibreProductAffineChart.Chart.boxSectionOfTensor` carries `0` to `0`. -/
@@ -165,7 +165,7 @@ theorem boxSectionOfTensor_zero : c.boxSectionOfTensor hl hr F G 0 = 0 :=
   (congrArg
     (fun y ↦ Scheme.Modules.Hom.app
       ((Scheme.Modules.restrictFunctorIsoPullback
-        ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).inv ⊤ y)
+        ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).inv ⊤ y)
     (map_zero (c.boxSectionsEquiv hl hr F G).symm)).trans (map_zero _)
 
 /-- `Stacks.FibreProductAffineChart.Chart.boxSectionOfTensor` is additive. -/
@@ -177,7 +177,7 @@ theorem boxSectionOfTensor_add
   (congrArg
     (fun y ↦ Scheme.Modules.Hom.app
       ((Scheme.Modules.restrictFunctorIsoPullback
-        ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).inv ⊤ y)
+        ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).inv ⊤ y)
     (map_add (c.boxSectionsEquiv hl hr F G).symm z₁ z₂)).trans (map_add _ _ _)
 
 /-- `Stacks.FibreProductAffineChart.Chart.boxSectionOfTensor` carries the pure tensor of the
@@ -196,7 +196,7 @@ theorem boxSectionOfTensor_tmul
   (congrArg
     (fun y ↦ Scheme.Modules.Hom.app
       ((Scheme.Modules.restrictFunctorIsoPullback
-        ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).inv ⊤ y)
+        ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).inv ⊤ y)
     ((c.boxSectionsEquiv hl hr F G).symm_apply_eq.2
       (c.boxSectionsEquiv_boxSectionLocal hl hr F G c.left c.right
         c.preimage_fromSpecLeft_left c.preimage_fromSpecRight_right s t).symm)).trans
@@ -210,13 +210,13 @@ theorem boxSectionOfTensor_surjective :
   ⟨c.boxSectionsEquiv hl hr F G
       (Scheme.Modules.Hom.app
         ((Scheme.Modules.restrictFunctorIsoPullback
-          ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).hom ⊤ w),
+          ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).hom ⊤ w),
     (congrArg
       (fun y ↦ Scheme.Modules.Hom.app
         ((Scheme.Modules.restrictFunctorIsoPullback
-          ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).inv ⊤ y)
+          ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).inv ⊤ y)
       ((c.boxSectionsEquiv hl hr F G).symm_apply_apply _)).trans
-      (c.restrictFunctorIsoPullback_app_inv_hom hl hr (externalTensorProduct a b F G) w)⟩
+      (c.restrictFunctorIsoPullback_app_inv_hom hl hr (AlgebraicGeometry.externalTensorProduct a b F G) w)⟩
 
 section Ext
 
@@ -225,7 +225,7 @@ variable {A : Type*} [AddCommGroup A]
       Γ(Y, c.right)))).Opens) ≤ pullback.fst a b ⁻¹ᵁ c.left)
   (h₂ : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ (⊤ : (Spec (.of (Γ(X, c.left) ⊗[Γ(S, c.base)]
       Γ(Y, c.right)))).Opens) ≤ pullback.snd a b ⁻¹ᵁ c.right)
-  (φ ψ : Γ(externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) →+ A)
+  (φ ψ : Γ(AlgebraicGeometry.externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) →+ A)
   (h : ∀ (s : Γ(F, c.left)) (t : Γ(G, c.right)),
     φ (externalTensorSection a b F G s t (((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) h₁ h₂) =
       ψ (externalTensorSection a b F G s t (((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤) h₁ h₂))
@@ -266,7 +266,7 @@ include h in
 /-- **Two additive maps out of the sections of `F ⊠ G` over a chart which agree on the sections
 attached to a pair of sections of `F` and of `G` over the chart's two factors are equal.** -/
 theorem ext_of_externalTensorSection
-    (w : Γ(externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤)) :
+    (w : Γ(AlgebraicGeometry.externalTensorProduct a b F G, ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤)) :
     φ w = ψ w := by
   obtain ⟨z, rfl⟩ := c.boxSectionOfTensor_surjective hl hr F G w
   exact c.apply_boxSectionOfTensor_eq hl hr F G h₁ h₂ φ ψ h z

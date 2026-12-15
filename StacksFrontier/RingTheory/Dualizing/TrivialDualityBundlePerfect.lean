@@ -48,9 +48,10 @@ is the ring universe, the generality of the differential graded chapter (Tag 09J
 * [Stacks Project, Tag 0BYK](https://stacks.math.columbia.edu/tag/0BYK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 open DifferentialGraded DifferentialGradedModule
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -169,3 +170,4 @@ def canonicalDerivedHomTensorComplexClassIso (f : R →+* A)
 end Dualizing
 
 end
+end Stacks

@@ -37,6 +37,7 @@ open subgroup `N'` of `N` whose image `u(N')` is nowhere dense in `M`.
 * [Stacks Project, Tag 07E7](https://stacks.math.columbia.edu/tag/07E7)
 -/
 
+namespace Stacks
 open Topology Filter
 
 /-- A topological additive group `M` is *linearly topologized* if `0` has a fundamental system
@@ -299,3 +300,4 @@ theorem open_mapping_lemma
       fun N' hN' hnd => h2 ⟨N', hN', hnd⟩, h2⟩
 
 end
+end Stacks

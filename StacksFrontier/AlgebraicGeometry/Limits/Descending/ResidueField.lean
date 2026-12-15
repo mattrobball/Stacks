@@ -37,6 +37,7 @@ system are the colimit of the global sections.
 * [Stacks Project, Tag 0CUG](https://stacks.math.columbia.edu/tag/0CUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,13 +45,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every element of the residue field of a point of a cofiltered limit of schemes with affine
 transition morphisms comes from the residue field at one of its images. -/
 private lemma residueFieldMap_jointly_surjective
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     (c : Cone D) (hc : IsLimit c) (s : c.pt) :
     ∀ z : c.pt.residueField s,
       ∃ (i : I) (x : (D.obj i).residueField (c.π.app i s)),
@@ -59,13 +61,13 @@ private lemma residueFieldMap_jointly_surjective
   obtain ⟨a, rfl⟩ := c.pt.residue_surjective s z
   obtain ⟨U, hsU, ⟨i, V, hV, rfl⟩, t, ht⟩ :=
     TopCat.Presheaf.exists_mem_germ_eq_of_isBasis
-      (isBasis_preimage_isAffineOpen D c hc) c.pt.presheaf s a
-  let E := opensDiagram D i V
-  let ec := opensCone D c i V
-  have (j : Over i) : IsAffine (E.obj j) := hV.preimage _
-  have (j : (Over i)ᵒᵖ) : IsAffine (E.op.obj j).unop := hV.preimage _
-  have hcolim : IsColimit ((Scheme.Γ ⋙ forget _).mapCocone ec.op) :=
-    isColimitOfPreserves (Scheme.Γ ⋙ forget _) (isLimitOpensCone D c hc i V).op
+      (AlgebraicGeometry.isBasis_preimage_isAffineOpen D c hc) c.pt.presheaf s a
+  let E := AlgebraicGeometry.opensDiagram D i V
+  let ec := AlgebraicGeometry.opensCone D c i V
+  have (j : Over i) : AlgebraicGeometry.IsAffine (E.obj j) := hV.preimage _
+  have (j : (Over i)ᵒᵖ) : AlgebraicGeometry.IsAffine (E.op.obj j).unop := hV.preimage _
+  have hcolim : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget _).mapCocone ec.op) :=
+    isColimitOfPreserves (AlgebraicGeometry.Scheme.Γ ⋙ forget _) (AlgebraicGeometry.isLimitOpensCone D c hc i V).op
   let t' : Γ(ec.pt, ⊤) := (c.π.app i ⁻¹ᵁ V).topIso.inv t
   obtain ⟨j, q, hq⟩ := Types.jointly_surjective_of_isColimit hcolim t'
   obtain ⟨q', rfl⟩ :=
@@ -75,15 +77,15 @@ private lemma residueFieldMap_jointly_surjective
     rw [c.w]
     exact hsU
   have hUeq : c.π.app j.unop.left ⁻¹ᵁ (D.map j.unop.hom ⁻¹ᵁ V) = c.π.app i ⁻¹ᵁ V := by
-    rw [← Scheme.Hom.comp_preimage, c.w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
   refine ⟨j.unop.left, (D.obj j.unop.left).evaluation _ _ hsV q', ?_⟩
-  rw [Scheme.evaluation_naturality_apply, ← ht]
+  rw [AlgebraicGeometry.Scheme.evaluation_naturality_apply, ← ht]
   have hres : (D.map j.unop.hom ⁻¹ᵁ V).topIso.inv ≫
       ((c.π.app j.unop.left).resLE (D.map j.unop.hom ⁻¹ᵁ V)
         (c.π.app i ⁻¹ᵁ V) hUeq.symm.le).appTop ≫ (c.π.app i ⁻¹ᵁ V).topIso.hom =
       (c.π.app j.unop.left).appLE (D.map j.unop.hom ⁻¹ᵁ V)
         (c.π.app i ⁻¹ᵁ V) hUeq.symm.le := by
-    rw [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top]
+    rw [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top]
     simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
   have hsec' : t = ((c.π.app j.unop.left).appLE (D.map j.unop.hom ⁻¹ᵁ V)
       (c.π.app i ⁻¹ᵁ V) hUeq.symm.le) q' := by
@@ -91,7 +93,7 @@ private lemma residueFieldMap_jointly_surjective
     exact (c.π.app i ⁻¹ᵁ V).topIso.commRingCatIsoToRingEquiv.symm_apply_eq.mp hq.symm
   change c.pt.residue s (c.pt.presheaf.germ _ s _ ((c.π.app j.unop.left).app _ q')) =
     c.pt.residue s (c.pt.presheaf.germ _ s _ t)
-  rw [hsec', Scheme.Hom.appLE, ConcreteCategory.comp_apply]
+  rw [hsec', AlgebraicGeometry.Scheme.Hom.appLE, ConcreteCategory.comp_apply]
   exact congrArg _ (c.pt.presheaf.germ_res_apply (homOfLE hUeq.symm.le) s hsU _).symm
 
 /-- **Stacks Project, Tag 0CUG.** The residue field of a point in a cofiltered limit of schemes
@@ -99,8 +101,8 @@ with affine transition morphisms is the filtered colimit of the residue fields o
 @[stacks 0CUG "residue_fields"]
 theorem residueField_isColimit
     {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u})
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
     (c : Cone D) (hc : IsLimit c) (s : c.pt)
     (K : Iᵒᵖ ⥤ CommRingCat.{u})
     (e : ∀ i : I,
@@ -122,8 +124,8 @@ theorem residueField_isColimit
     fun i ↦ (e i).hom ≫ (c.π.app i).residueFieldMap s
   have hμ {i j : I} (f : i ⟶ j) : K.map f.op ≫ μ i = μ j := by
     simp only [μ, hK, Category.assoc, Iso.inv_hom_id_assoc]
-    rw [← Scheme.residueFieldMap_comp]
-    simpa using (Scheme.Hom.residueFieldMap_congr (c.w f).symm s).symm
+    rw [← AlgebraicGeometry.Scheme.residueFieldMap_comp]
+    simpa using (AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (c.w f).symm s).symm
   let d : Cocone K := Cocone.mk (c.pt.residueField s) ⟨fun j ↦ μ j.unop,
     fun {i j} f ↦ hμ f.unop⟩
   have hsurj (z : d.pt) : ∃ i x, z = d.ι.app i x := by
@@ -147,3 +149,4 @@ theorem residueField_isColimit
 end AlgebraicGeometry
 
 end
+end Stacks

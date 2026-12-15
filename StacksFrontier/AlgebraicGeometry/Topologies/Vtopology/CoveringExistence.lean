@@ -56,8 +56,9 @@ span at that stage.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 universe w v u
 
@@ -435,7 +436,7 @@ private lemma exists_affine_flat_finitePresentation_model
   let := hpush
   obtain ⟨i, hi⟩ := exists_flat_stage_self R₀ S₀ (B := B)
   let R := Base R₀ i
-  let S := Ring R₀ S₀ i
+  let S := Algebra.FiniteTypeSystem.Ring R₀ S₀ i
   let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   have hR : Algebra.FinitePresentation ℤ R :=
     Algebra.FinitePresentation.of_finiteType.mp inferInstance
@@ -485,19 +486,19 @@ private lemma exists_relativeGlobalCompleteIntersection_finiteType_model
   let := hZ
   let := hS₀
   let := hpush
-  have hfp i : Algebra.FinitePresentation (Base R₀ i) (Ring R₀ S₀ i) := by
+  have hfp i : Algebra.FinitePresentation (Base R₀ i) (Algebra.FiniteTypeSystem.Ring R₀ S₀ i) := by
     let : IsNoetherianRing (Base R₀ i) := Algebra.FiniteType.isNoetherianRing ℤ _
     exact Algebra.FinitePresentation.of_finiteType.mp inferInstance
   have hsys : ∀ i j (h : i ≤ j), IsPushout
       (CommRingCat.ofHom (baseMap R₀ h).toRingHom)
-      (CommRingCat.ofHom (algebraMap (Base R₀ i) (Ring R₀ S₀ i)))
-      (CommRingCat.ofHom (algebraMap (Base R₀ j) (Ring R₀ S₀ j)))
+      (CommRingCat.ofHom (algebraMap (Base R₀ i) (Algebra.FiniteTypeSystem.Ring R₀ S₀ i)))
+      (CommRingCat.ofHom (algebraMap (Base R₀ j) (Algebra.FiniteTypeSystem.Ring R₀ S₀ j)))
       (CommRingCat.ofHom (ringMap R₀ S₀ h).toRingHom) := by
     intro i j h
     let : Fact (i ≤ j) := ⟨h⟩
     exact CommRingCat.isPushout_iff_isPushout.mpr (ringMap_isPushout R₀ S₀)
   obtain ⟨i, hi⟩ := Algebra.IsRelativeGlobalCompleteIntersection.exists_stage_of_directed
-    (A := Base R₀) (B := Ring R₀ S₀)
+    (A := Base R₀) (B := Algebra.FiniteTypeSystem.Ring R₀ S₀)
     (fun _ _ h => (baseMap R₀ h).toRingHom)
     (fun _ _ h => (ringMap R₀ S₀ h).toRingHom)
     (fun i j h => by ext r; exact ringMap_algebraMap R₀ S₀ h r)
@@ -513,14 +514,14 @@ private lemma exists_relativeGlobalCompleteIntersection_finiteType_model
     (fun i x h => by
       obtain ⟨j, hj, he⟩ := (ring_colimit R₀ S₀ (S := B)).2 i x 0 (by simpa using h)
       exact ⟨j, hj, by simpa using he⟩) hsys hfp
-  refine ⟨CommRingCat.of (Base R₀ i), CommRingCat.of (Ring R₀ S₀ i),
+  refine ⟨CommRingCat.of (Base R₀ i), CommRingCat.of (Algebra.FiniteTypeSystem.Ring R₀ S₀ i),
     CommRingCat.ofHom (algebraMap (Base R₀ i) A),
-    CommRingCat.ofHom (algebraMap (Base R₀ i) (Ring R₀ S₀ i)),
-    CommRingCat.ofHom (algebraMap (Ring R₀ S₀ i) B),
+    CommRingCat.ofHom (algebraMap (Base R₀ i) (Algebra.FiniteTypeSystem.Ring R₀ S₀ i)),
+    CommRingCat.ofHom (algebraMap (Algebra.FiniteTypeSystem.Ring R₀ S₀ i) B),
     Algebra.FinitePresentation.of_finiteType.mp inferInstance, ?_,
     CommRingCat.isPushout_iff_isPushout.mpr (ringToRing_isPushout R₀ S₀ (S := B) i)⟩
-  change @Algebra.IsRelativeGlobalCompleteIntersection (Base R₀ i) _ (Ring R₀ S₀ i) _
-    (algebraMap (Base R₀ i) (Ring R₀ S₀ i)).toAlgebra
+  change @Algebra.IsRelativeGlobalCompleteIntersection (Base R₀ i) _ (Algebra.FiniteTypeSystem.Ring R₀ S₀ i) _
+    (algebraMap (Base R₀ i) (Algebra.FiniteTypeSystem.Ring R₀ S₀ i)).toAlgebra
   convert hi using 1
   exact toAlgebra_algebraMap
 
@@ -942,3 +943,4 @@ theorem exists_standardFppfCovering_of_isLimit
     fun j => ⟨(hP j).2, inferInstance, inferInstance⟩, hsurj⟩
 
 end AlgebraicGeometry
+end Stacks

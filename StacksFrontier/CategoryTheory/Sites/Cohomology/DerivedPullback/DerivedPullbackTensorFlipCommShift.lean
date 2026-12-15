@@ -54,7 +54,7 @@ local notation "exactTensorProduct" Z:max => derivedTensorProductOfExact Z
   (derivedTensorBifunctor_commShift₂Int Z) (derivedTensorBifunctor_isTriangulated_flipObj Z)
   (derivedTensorBifunctor_isTriangulated_obj Z)
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -63,7 +63,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The first half of Stacks 07A4 on models, as an isomorphism of functors of a K-flat
 complex `P` with flat terms: `Lf^*(Q P ⊗^L Q N) ≅ Q f^*Tot(P ⊗ N)`. -/
@@ -498,7 +498,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_model
     letI := (exactTensorProduct Y).commShift_left
     NatTrans.CommShift
       (Functor.whiskerLeft ((flatKFlatComplexes Y).ι ⋙ DerivedCategory.Q)
-        (Functor.flipObjIsoOfUncurryIso
+        (CategoryTheory.Functor.flipObjIsoOfUncurryIso
           (derivedPullbackTensorIso f (exactTensorProduct X)
               (exactTensorProduct Y)) (DerivedCategory.Q.obj N)).hom) ℤ := by
   let := (exactTensorProduct X).commShift_left
@@ -513,7 +513,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_model
     (derivedPullbackTensorModelRightFstNatIso f N hN ≪≫
       derivedPullbackTensorModelRightSndNatIso f N hN) ℤ _ _ _ _ _ hR
   have hθ := @NatTrans.CommShift.comp _ _ _ _ _ _ _ _ _ ℤ _ _ _ _ _ _ hL hRi
-  refine @NatTrans.commShift_of_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ hθ ?_
+  refine @CategoryTheory.NatTrans.commShift_of_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ hθ ?_
   ext P
   have eR' : derivedPullbackTensorModelRight f (exactTensorProduct X) P.obj N P.property.1
       hN.1 P.property.2 hN.2 =
@@ -532,7 +532,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_ofExact
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     letI := (exactTensorProduct X).commShift_left
     letI := (exactTensorProduct Y).commShift_left
-    NatTrans.CommShift (Functor.flipObjIsoOfUncurryIso
+    NatTrans.CommShift (CategoryTheory.Functor.flipObjIsoOfUncurryIso
       (derivedPullbackTensorIso f (exactTensorProduct X)
           (exactTensorProduct Y)) L).hom ℤ := by
   let := (exactTensorProduct X).commShift_left
@@ -541,7 +541,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_ofExact
   have hq : ((flatKFlatComplexes Y).ι ⋙ DerivedCategory.Q).EssSurj := ⟨fun L' => by
     obtain ⟨N', hN', ⟨e'⟩⟩ := exists_flatKFlatComplexes_iso L'
     exact ⟨⟨N', hN'⟩, ⟨e'⟩⟩⟩
-  have hN' := NatTrans.commShift_of_whiskerLeft _ _
+  have hN' := CategoryTheory.NatTrans.commShift_of_whiskerLeft _ _
     (derivedPullbackTensorFlipObjIso_commShift_model f N hN)
   have h1 : NatTrans.CommShift (Functor.whiskerRight
       ((exactTensorProduct Y).tensor.flip.map e.inv) (derivedPullback f)) ℤ :=
@@ -553,7 +553,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_ofExact
       ((exactTensorProduct X).commShift₂.commShift_flip_map _)
   have h23 := @NatTrans.CommShift.comp _ _ _ _ _ _ _ _ _ ℤ _ _ _ _ _ _ hN' h3
   have h123 := @NatTrans.CommShift.comp _ _ _ _ _ _ _ _ _ ℤ _ _ _ _ _ _ h1 h23
-  refine @NatTrans.commShift_of_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ h123 ?_
+  refine @CategoryTheory.NatTrans.commShift_of_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ h123 ?_
   ext K
   have key : (derivedPullbackTensorIso f (exactTensorProduct X)
       (exactTensorProduct Y)).hom.app (K, L) =
@@ -570,7 +570,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_ofExact
       ← Functor.map_comp]
     simp
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.flip_map_app, ← Iso.app_hom, Functor.flipObjIsoOfUncurryIso_app]
+    Functor.flip_map_app, ← Iso.app_hom, CategoryTheory.Functor.flipObjIsoOfUncurryIso_app]
   simp only [Iso.app_hom]
   rw [key]
   dsimp only [Functor.comp_map, Functor.uncurry_obj_map, Functor.prod_map, Functor.prod_obj,
@@ -586,7 +586,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     letI := (canonicalDerivedTensorProduct X).commShift_left
     letI := (canonicalDerivedTensorProduct Y).commShift_left
-    NatTrans.CommShift (Functor.flipObjIsoOfUncurryIso
+    NatTrans.CommShift (CategoryTheory.Functor.flipObjIsoOfUncurryIso
       (derivedPullbackTensorIso f (canonicalDerivedTensorProduct X)
         (canonicalDerivedTensorProduct Y)) L).hom ℤ := by
   have key : ∀ (TX : DerivedTensorProduct X)
@@ -594,7 +594,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift
       exactTensorProduct X = TX → exactTensorProduct Y = TY →
       let := TX.commShift_left
       let := TY.commShift_left
-      NatTrans.CommShift (Functor.flipObjIsoOfUncurryIso
+      NatTrans.CommShift (CategoryTheory.Functor.flipObjIsoOfUncurryIso
         (derivedPullbackTensorIso f TX TY) L).hom ℤ := by
     rintro _ _ rfl rfl
     exact derivedPullbackTensorFlipObjIso_commShift_ofExact f L
@@ -615,7 +615,7 @@ theorem derivedPullbackTensorFlipObjIso_commShift_of_eq
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
     letI := TX.commShift_left
     letI := TY.commShift_left
-    NatTrans.CommShift (Functor.flipObjIsoOfUncurryIso e L).hom ℤ := by
+    NatTrans.CommShift (CategoryTheory.Functor.flipObjIsoOfUncurryIso e L).hom ℤ := by
   subst hX hY he
   exact derivedPullbackTensorFlipObjIso_commShift f L
 

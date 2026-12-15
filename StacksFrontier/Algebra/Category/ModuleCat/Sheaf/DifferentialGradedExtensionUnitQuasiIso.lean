@@ -58,19 +58,21 @@ interchange, which is checked on local sections.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open CategoryTheory.Sheaf DifferentialGradedModule unitDGAlgebra
+open _root_.CategoryTheory.Sheaf DifferentialGradedModule unitDGAlgebra
 
 namespace LeftDifferentialGradedModule
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, t} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The left action of a left differential graded module, at a section transported along an
 equality of degrees. -/
@@ -151,7 +153,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasWeakSheafify J (Type u)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat.{u}]
   {Osharp : Sheaf J CommRingCat.{u}}
-  {A B : DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
+  {A B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [HasWeakSheafify J (Type u)] in
 /-- A K-flat right differential graded `A`-module `P`, read as a left `A.op`-module, has
@@ -184,7 +186,7 @@ omit [HasWeakSheafify J (Type u)] in
 second one is a quasi-isomorphism as soon as a morphism into the tensor product with the second
 one, agreeing with it on every local section, is. -/
 theorem quasiIso_of_heq_app {P : DifferentialGradedModule.{u, u, u} A}
-    {K : CochainComplex (SheafOfModules.{u} (toRingCat J Osharp)) ℤ}
+    {K : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)) ℤ}
     {N N' : LeftDifferentialGradedModule.{u, u, u} A} (h : N' = N)
     (k : K ⟶ RelativeTensor.dgTensor P N') (k' : K ⟶ RelativeTensor.dgTensor P N)
     (hk : ∀ (i : ℤ) (U : Cᵒᵖ) (x : (K.X i).val.obj U),
@@ -211,7 +213,7 @@ namespace RelativeTensor
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-  {Osharp : Sheaf J CommRingCat.{u}} {A : GradedAlgebra.{u, u} (toRingCat J Osharp)}
+  {Osharp : Sheaf J CommRingCat.{u}} {A : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- Local sections `x ⊗ y` of tensor products with two equal left graded modules, of equal
 total degrees with corresponding indices and heterogeneously equal arguments, are
@@ -235,7 +237,7 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] [HasWeakSheafify J (Type u)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify J AddCommGrpCat.{u}]
   {Osharp : Sheaf J CommRingCat.{u}}
-  {A B : DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
+  {A B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [HasWeakSheafify J (Type u)] in
 /-- **The unit of extension of scalars along a quasi-isomorphism is a quasi-isomorphism at a
@@ -285,3 +287,4 @@ end Unit
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

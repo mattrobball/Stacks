@@ -102,7 +102,7 @@ rather than by rewriting through the identification.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 open Stacks.Cohomology.DerivedForget
 
 universe u
@@ -158,7 +158,7 @@ private theorem rightDerivedCompIso_comp
   dsimp [Functor.rightDerived, Functor.rightDerivedToHomotopyCategory,
     HomotopyCategory.homologyFunctor]
   unfold HomotopyCategory.homologyFunctor
-  exact ShortComplex.mapHomologyIso_comp_inv _ G H
+  exact CategoryTheory.ShortComplex.mapHomologyIso_comp_inv _ G H
 
 /-- `rightDerivedCompIso` read on an arbitrary injective resolution `I`: the comparison is the
 one induced by applying `G` to the homology of `F` applied to `I`. -/

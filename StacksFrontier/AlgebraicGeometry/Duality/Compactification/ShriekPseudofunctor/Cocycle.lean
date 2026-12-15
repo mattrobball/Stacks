@@ -24,7 +24,7 @@ for composable `f`, `g`, `h` and any compactifications of `h ∘ g ∘ f`, `f`, 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -34,12 +34,12 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
 
 section Triple
 
-variable {X Y Z T : FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
-  (E : CompositionData g h) (t : CompactificationOf (Over.mk (f.left ≫ E.top.immersion)))
+variable {X Y Z T : AlgebraicGeometry.FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
+  (E : CompositionData g h) (t : AlgebraicGeometry.CompactificationOf (Over.mk (f.left ≫ E.top.immersion)))
 
 namespace CompositionData
 
@@ -50,21 +50,21 @@ omit [AlgebraicGeometry.IsNoetherian S] in
 theorem tripleSqE : IsPullback (tripleLeft E t).topImm (𝟙 X.left)
     (𝟙 t.space)
     (tripleLeft E t).topImm :=
-  (CompactificationOf.isPullback_of_preservesInterior _
-    (CompactificationOf.preservesInterior_id _)).flip
+  (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior _
+    (AlgebraicGeometry.CompactificationOf.preservesInterior_id _)).flip
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The square `D` for the identity of the compactification `Y ⟶ Ȳ ⟶ T`. -/
 theorem tripleSqD : IsPullback E.topImm (𝟙 Y.left)
     (𝟙 E.top.space) E.topImm :=
-  (CompactificationOf.isPullback_of_preservesInterior _
-    (CompactificationOf.preservesInterior_id _)).flip
+  (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior _
+    (AlgebraicGeometry.CompactificationOf.preservesInterior_id _)).flip
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The square `A` for the comparison `U' ⟶ U`. -/
 theorem tripleSqA : IsPullback (tripleInner E t).innerImmersion (𝟙 X.left)
     (tripleComparison E t) (tripleLeft E t).innerImmersion :=
-  (CompactificationOf.isPullback_of_preservesInterior _
+  (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior _
     (preservesInterior_tripleComparisonHom E t)).flip
 
 omit [AlgebraicGeometry.IsNoetherian S] in
@@ -288,16 +288,16 @@ theorem triplePsi :
 /-- `α_E` is the comparison of [Stacks, Tag 0AA0] for the identity of `X ⟶ X̄ ⟶ T`. -/
 theorem tripleAlphaE_hom :
     (refinementIso (f ≫ g ≫ h) (𝟙 (tripleLeft E t).outer)
-      (CompactificationOf.preservesInterior_id _)).hom =
+      (AlgebraicGeometry.CompactificationOf.preservesInterior_id _)).hom =
       whiskerLeft (ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel T.left))
         (tripleAlphaE E t) := by
   rw [refinementIso_eq_alphaShape, alphaShape_hom]
   rfl
 
 /-- The comparison of [Stacks, Tag 0AA0] for the identity of a compactification is the identity. -/
-private theorem refinementIso_id_hom {A B : FTS S} {a : A ⟶ B}
-    (k : CompactificationOf (Over.mk a.left)) :
-    (refinementIso a (𝟙 k) (CompactificationOf.preservesInterior_id _)).hom = 𝟙 _ := by
+private theorem refinementIso_id_hom {A B : AlgebraicGeometry.FTS S} {a : A ⟶ B}
+    (k : AlgebraicGeometry.CompactificationOf (Over.mk a.left)) :
+    (refinementIso a (𝟙 k) (AlgebraicGeometry.CompactificationOf.preservesInterior_id _)).hom = 𝟙 _ := by
   rw [← compactificationUpperShriekIso_eq_iso, compactificationUpperShriekIso_refl]
   rfl
 
@@ -310,7 +310,7 @@ theorem tripleAlphaE_one :
 
 /-- `α_D` is the comparison of [Stacks, Tag 0AA0] for the identity of `Y ⟶ Ȳ ⟶ T`. -/
 theorem tripleAlphaD_hom :
-    (refinementIso (g ≫ h) (𝟙 E.outer) (CompactificationOf.preservesInterior_id _)).hom =
+    (refinementIso (g ≫ h) (𝟙 E.outer) (AlgebraicGeometry.CompactificationOf.preservesInterior_id _)).hom =
       whiskerLeft (ObjectProperty.ι (isBoundedBelowQuasiCoherentAtModel T.left))
         (tripleAlphaD E) := by
   rw [refinementIso_eq_alphaShape, alphaShape_hom]
@@ -335,7 +335,7 @@ omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The compactification `X ⟶ V ⟶ Z` of `g ∘ f` of the choice for `g ∘ f` and `h` is the
 compactification `X ⟶ V ⟶ W ⟶ Z` of the choice for `f` and `g`. -/
 theorem tripleRight_inner_eq : (tripleRight E t).inner = (tripleInner E t).outer :=
-  @CompactificationOf.ofFactorization_congr _ _ _ (tripleRight E t).innerSpace
+  @AlgebraicGeometry.CompactificationOf.ofFactorization_congr _ _ _ (tripleRight E t).innerSpace
     (tripleRight E t).innerImmersion (tripleRight E t).innerSnd (tripleMap E t ≫ E.innerSnd)
     inferInstance inferInstance
     (by have := isProper_tripleMap E t; infer_instance)
@@ -412,8 +412,8 @@ theorem tripleCocycleIso :
 
 /-- Changing the first compactification in the choice for `D` composes with the comparison of
 [Stacks, Tag 0AA0]. -/
-private theorem upperShriekCompIsoAtModel_choice_trans {A B C : FTS S} {a : A ⟶ B} {b : B ⟶ C}
-    (D : CompositionData a b) (j' : CompactificationOf (Over.mk a.left)) :
+private theorem upperShriekCompIsoAtModel_choice_trans {A B C : AlgebraicGeometry.FTS S} {a : A ⟶ B} {b : B ⟶ C}
+    (D : CompositionData a b) (j' : AlgebraicGeometry.CompactificationOf (Over.mk a.left)) :
     upperShriekCompIsoAtModel D.outer j' D.base = D.compIsoAPI ≪≫
       isoWhiskerLeft (upperShriekPlusAtModel D.base)
         (compactificationUpperShriekIso a D.inner j') :=
@@ -452,9 +452,9 @@ end CompositionData
 end Triple
 
 /-- The isomorphism `(h ∘ g)^! ≅ g^! ∘ h^!` of [Stacks, Tag 0ATX] read in `D⁺_QCoh(𝒪_Y)`. -/
-abbrev upperShriekCompIsoAtModelPlus {Y Z T : FTS S} {g : Y ⟶ Z} {h : Z ⟶ T}
-    (k : CompactificationOf (Over.mk (g ≫ h).left)) (j : CompactificationOf (Over.mk g.left))
-    (i : CompactificationOf (Over.mk h.left)) :
+abbrev upperShriekCompIsoAtModelPlus {Y Z T : AlgebraicGeometry.FTS S} {g : Y ⟶ Z} {h : Z ⟶ T}
+    (k : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ h).left)) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+    (i : AlgebraicGeometry.CompactificationOf (Over.mk h.left)) :
     upperShriekPlusAtModel k ≅ upperShriekPlusAtModel i ⋙ upperShriekPlusAtModel j :=
   liftIsoOf (isBoundedBelowQuasiCoherentAtModel Y.left)
     (isBoundedBelow_compactificationUpperShriek_obj k)
@@ -462,9 +462,9 @@ abbrev upperShriekCompIsoAtModelPlus {Y Z T : FTS S} {g : Y ⟶ Z} {h : Z ⟶ T}
     (upperShriekCompIsoAtModel k j i)
 
 /-- `Stacks.Duality.upperShriekCompIsoAtModel_naturality` read in `D⁺_QCoh(𝒪_Y)`. -/
-theorem upperShriekCompIsoAtModelPlus_naturality {Y Z T : FTS S} {g : Y ⟶ Z} {h : Z ⟶ T}
-    (k k' : CompactificationOf (Over.mk (g ≫ h).left)) (j j' : CompactificationOf (Over.mk g.left))
-    (i i' : CompactificationOf (Over.mk h.left)) :
+theorem upperShriekCompIsoAtModelPlus_naturality {Y Z T : AlgebraicGeometry.FTS S} {g : Y ⟶ Z} {h : Z ⟶ T}
+    (k k' : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ h).left)) (j j' : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+    (i i' : AlgebraicGeometry.CompactificationOf (Over.mk h.left)) :
     basePlusIsoAPI k k' ≪≫ upperShriekCompIsoAtModelPlus k' j' i' =
       upperShriekCompIsoAtModelPlus k j i ≪≫ NatIso.hcomp (basePlusIsoAPI i i')
           (basePlusIsoAPI j j') := by
@@ -489,18 +489,18 @@ morphisms `f : X ⟶ Y`, `g : Y ⟶ Z`, `h : Z ⟶ T` of `FTS S` and compactific
 `Ȳ` of `Y` over `Z̄` and `X̄` of `X` over `Ȳ` (More on Flatness, Theorem 0F41 and Lemma 0A9Z),
 the chase `Stacks.Duality.CompositionData.tripleCocycleIso`, and the canonical comparisons of
 [Stacks, Tag 0AA0] to pass to arbitrary compactifications. -/
-theorem upperShriekCompIsoAtModel_cocycle {X Y Z T : FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
-    (kfgh : CompactificationOf (Over.mk (f ≫ g ≫ h).left))
-    (kf : CompactificationOf (Over.mk f.left)) (kgh : CompactificationOf (Over.mk (g ≫ h).left))
-    (kg : CompactificationOf (Over.mk g.left)) (kh : CompactificationOf (Over.mk h.left))
-    (kfg : CompactificationOf (Over.mk (f ≫ g).left)) :
+theorem upperShriekCompIsoAtModel_cocycle {X Y Z T : AlgebraicGeometry.FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {h : Z ⟶ T}
+    (kfgh : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g ≫ h).left))
+    (kf : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (kgh : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ h).left))
+    (kg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (kh : AlgebraicGeometry.CompactificationOf (Over.mk h.left))
+    (kfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)) :
     upperShriekCompIsoAtModel kfgh kf kgh ≪≫
         isoWhiskerRight (upperShriekCompIsoAtModelPlus kgh kg kh)
             (compactificationUpperShriek f kf) =
       upperShriekCompIsoAtModel (f := f ≫ g) (g := h) kfgh kfg kh ≪≫
         isoWhiskerLeft (upperShriekPlusAtModel kh) (upperShriekCompIsoAtModel kfg kf kg) := by
   let E : CompositionData g h := CompositionData.ofCompactifications kgh kh
-  let t : CompactificationOf (Over.mk (f.left ≫ E.top.immersion)) :=
+  let t : AlgebraicGeometry.CompactificationOf (Over.mk (f.left ≫ E.top.immersion)) :=
     Classical.choice (CompositionData.exists_top kfgh E.outer)
   exact cocycleTransport
     (compactificationUpperShriekIso (f ≫ g ≫ h) (E.tripleLeft t).outer kfgh)

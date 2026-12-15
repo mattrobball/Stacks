@@ -46,15 +46,17 @@ point being Stacks 0EE1, `AlgebraicGeometry.Space.geometricLength_eq_of_image_eq
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The length of the structure sheaf does not drop along a closed immersion.** For a closed
 immersion `f : X ⟶ Y` of algebraic spaces over `S` and a geometric point `x̄` of `X`, the length
@@ -113,3 +115,4 @@ theorem geometricLength_structureSheafModule_eq_of_iso {X Y : AlgebraicSpaces B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

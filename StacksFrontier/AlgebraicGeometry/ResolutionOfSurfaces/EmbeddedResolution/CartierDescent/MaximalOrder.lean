@@ -85,11 +85,11 @@ public theorem exists_maximal_order {X : Scheme.{u}} (D J : X.IdealSheafData)
       Stacks.Divisors.exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor D hD y
     have hna : ¬ IsUnit a := by
       intro hunit
-      have ht : IdealSheafData.stalk D y = ⊤ :=
+      have ht : AlgebraicGeometry.IdealSheafData.stalk D y = ⊤ :=
         hDa.trans (Ideal.span_singleton_eq_top.mpr hunit)
-      exact (IdealSheafData.stalk_eq_top_iff_not_mem_support D y).mp ht hy
-    have hne := IdealSheafData.stalk_mono (hn.trans he) y
-    rw [IdealSheafData.stalk_pow, IdealSheafData.stalk_pow, hDa,
+      exact (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support D y).mp ht hy
+    have hne := AlgebraicGeometry.IdealSheafData.stalk_mono (hn.trans he) y
+    rw [AlgebraicGeometry.IdealSheafData.stalk_pow, AlgebraicGeometry.IdealSheafData.stalk_pow, hDa,
       Ideal.span_singleton_pow, Ideal.span_singleton_pow] at hne
     exact pow_dvd_pow_le_of_isRegular_of_not_isUnit ha hna
       (Ideal.mem_span_singleton.mp (hne (Ideal.mem_span_singleton_self _)))

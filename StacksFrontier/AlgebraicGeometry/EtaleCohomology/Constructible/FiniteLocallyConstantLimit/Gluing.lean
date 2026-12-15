@@ -54,13 +54,15 @@ the comparison isomorphisms, so the statements are phrased with the named family
 * [Stacks Project, Tag 0GL2](https://stacks.math.columbia.edu/tag/0GL2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (A : Type t) [Category.{v} A]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -78,7 +80,7 @@ public abbrev memberHom (V : ι → SmallEtale B S.obj S.property) (k : ι) :
 
 /-- The structure morphism of an object of the small étale site is étale. -/
 public instance etale_memberHom (V : ι → SmallEtale B S.obj S.property) (k : ι) :
-    Etale (B.inclusion.map (memberHom B S V k)) :=
+    AlgebraicGeometry.Etale (B.inclusion.map (memberHom B S V k)) :=
   (V k).property
 
 /-- A covering of the final object of the small étale site of `S`, read through the structure
@@ -95,7 +97,7 @@ public theorem sieve_ofEtaleHom_memberHom (V : ι → SmallEtale B S.obj S.prope
 /-- The canonical functor to descent data along a family of étale morphisms is the one along the
 structure morphisms of the corresponding objects of the small étale site. -/
 public theorem toDescentData_etale_eq {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S)
-    [∀ k, Etale (B.inclusion.map (f k))] :
+    [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))] :
     (pseudofunctor B A).toDescentData (fun k => (SmallEtale.ofEtaleHom B (f k)).obj.hom) =
       (pseudofunctor B A).toDescentData f :=
   rfl
@@ -103,7 +105,7 @@ public theorem toDescentData_etale_eq {X : ι → B.Scheme} (f : ∀ k, X k ⟶ 
 /-- **Étale descent along a family of étale morphisms covering `S`**, in the pseudofunctor of
 small étale inverse images. -/
 public theorem isEquivalence_toDescentData_of_etale [HasLimitsOfSize.{u + 1, u + 1} A]
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from
         (SmallEtale.ofEtaleHom B (f k))) ∈
@@ -114,7 +116,7 @@ public theorem isEquivalence_toDescentData_of_etale [HasLimitsOfSize.{u + 1, u +
 /-- **Full faithfulness of étale descent along a family of étale morphisms covering `S`**, in
 the pseudofunctor of small étale inverse images, for any coefficient category. -/
 public theorem full_faithful_toDescentData_of_etale
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from
         (SmallEtale.ofEtaleHom B (f k))) ∈
@@ -132,7 +134,7 @@ open SmallEtaleGluing
 morphisms of sheaves on the small étale site of `S` which agree after inverse image along the
 members of a family of étale morphisms covering `S` are equal. -/
 public theorem smallEtaleSheafPullback_jointly_faithful
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from
         (SmallEtale.ofEtaleHom B (f k))) ∈
@@ -154,7 +156,7 @@ two inverse images to an overlap through the comparisons
 `AlgebraicGeometry.smallEtaleSheafPullbackCompIso'` — is the family of inverse images of a
 morphism of sheaves. No assumption is made on the coefficient category. -/
 public theorem smallEtaleSheafPullback_exists_map_eq_of_isPullback
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from
         (SmallEtale.ofEtaleHom B (f k))) ∈
@@ -174,7 +176,7 @@ public theorem smallEtaleSheafPullback_exists_map_eq_of_isPullback
         (smallEtaleSheafPullbackCompIso' B A (q k l) (f l) (r k l) (hr₂ k l)).hom.app G) :
     ∃ ψ : F ⟶ G, ∀ k, (smallEtaleSheafPullback B A (f k)).map ψ = φ k :=
   have := (full_faithful_toDescentData_of_etale B A S f hf).1
-  Pseudofunctor.exists_map_eq_of_full_toDescentData_of_isPullback (pseudofunctor B A)
+  CategoryTheory.Pseudofunctor.exists_map_eq_of_full_toDescentData_of_isPullback (pseudofunctor B A)
     f F G O p q r hO hr₁ hr₂ φ
     (fun k l => toDescentData_comm_of_comp B A f (p k l) (q k l) (r k l) (hr₁ k l) (hr₂ k l)
       (φ k) (φ l) (hφ k l))
@@ -191,7 +193,7 @@ images being identified through the comparisons
 étale site of `S` with isomorphisms `ε k` from its inverse images to the `G k` inducing the
 `θ k l`. -/
 public theorem smallEtaleSheaf_exists_glue_of_isPullback [HasLimitsOfSize.{u + 1, u + 1} A]
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from
         (SmallEtale.ofEtaleHom B (f k))) ∈
@@ -223,7 +225,7 @@ public theorem smallEtaleSheaf_exists_glue_of_isPullback [HasLimitsOfSize.{u + 1
           (smallEtaleSheafPullbackCompIso' B A (q k l) (f l) (r k l) (hr₂ k l)).symm.app F ≪≫
           (smallEtaleSheafPullback B A (q k l)).mapIso (ε l) = θ k l := by
   have := isEquivalence_toDescentData_of_etale B A S f hf
-  obtain ⟨M, ε, hε⟩ := Pseudofunctor.exists_iso_of_isEquivalence_toDescentData_of_isPullback
+  obtain ⟨M, ε, hε⟩ := CategoryTheory.Pseudofunctor.exists_iso_of_isEquivalence_toDescentData_of_isPullback
     (pseudofunctor B A) f O p q r hO hr₁ hr₂ T a₁₂ a₂₃ a₁₃ hT t₁ t₂ t₃ h₁₂₁ h₁₂₂ h₂₃₁ h₂₃₂
     h₁₃₁ h₁₃₂ G θ
     (fun k l m => pullHom_comp_of_cocycle B A (a₁₂ k l m) (a₂₃ k l m) (a₁₃ k l m) (t₁ k l m)
@@ -243,7 +245,7 @@ inducing the `τ k l`. -/
 public theorem smallEtaleSheaf_exists_glue_constant_of_isPullback
     [HasLimitsOfSize.{u + 1, u + 1} A]
     [∀ (S : B.Scheme), HasWeakSheafify (SmallEtale.topology B S.obj S.property) A]
-    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, Etale (B.inclusion.map (f k))]
+    {X : ι → B.Scheme} (f : ∀ k, X k ⟶ S) [∀ k, AlgebraicGeometry.Etale (B.inclusion.map (f k))]
     (hf : Sieve.ofArrows (fun k => SmallEtale.ofEtaleHom B (f k))
       (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from
         (SmallEtale.ofEtaleHom B (f k))) ∈
@@ -301,3 +303,4 @@ public theorem smallEtaleSheaf_exists_glue_constant_of_isPullback
 end AlgebraicGeometry
 
 end
+end Stacks

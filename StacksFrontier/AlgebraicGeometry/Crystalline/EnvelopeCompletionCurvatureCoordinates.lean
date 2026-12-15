@@ -46,6 +46,7 @@ pushed through `M ⊗ Ω² → M`, `x ⊗ ω ↦ φ(ω) x`, level by level, they
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,8 +56,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v uI
 
@@ -73,7 +74,7 @@ variable (p : ℕ) {D : Type u} [CommRing D] {Omega : Type v} [AddCommGroup Omeg
 provided `M` is `p`-adically separated: such a tensor lies in `p^n (M ⊗ Ω)` for every `n`, so its
 image lies in `p^n M` for every `n`. -/
 theorem dualTensorCoordinate_eq_zero_of_toCompletedTensor_eq_zero
-    (hM : IsHausdorff (pAdicIdeal (A := D) p) M) (c : Omega →ₗ[D] D) {y : M ⊗[D] Omega}
+    (hM : IsHausdorff (DividedPowers.pAdicIdeal (A := D) p) M) (c : Omega →ₗ[D] D) {y : M ⊗[D] Omega}
     (hy : toCompletedTensor p D Omega M y = 0) : dualTensorCoordinate M c y = 0 := by
   refine hM.haus _ fun n ↦ ?_
   have h : (toCompletedTensor p D Omega M y).val n = 0 := by
@@ -206,7 +207,7 @@ def envelopeCompletionOneFormCoord (a : ι) :
     Module.Dual (envelopeCompletion E p hp : Type u)
       (dividedPowerDifferentials (A := (A : Type u)) (envelopeCompletion E p hp).dividedPowers) :=
   (envelopeCompletionFormsBasis E p hp).coord a ∘ₗ
-    AdicCompletion.of (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p) _ ∘ₗ
+    AdicCompletion.of (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p) _ ∘ₗ
       (exteriorPower.oneEquiv _ _).symm.toLinearMap
 
 /-- The `a`-th coordinate of `d x_k` is `δ_{ka}`. -/
@@ -227,9 +228,9 @@ own completion. -/
 def envelopeCompletionTwoFormCoord (a c : ι) :
     envelopeCompletionForms E p hp 2 →ₗ[(envelopeCompletion E p hp : Type u)]
       (envelopeCompletion E p hp : Type u) :=
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
       (envelopeCompletion E p hp : Type u)).symm.toLinearMap ∘ₗ
-    (AdicCompletion.map (pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
+    (AdicCompletion.map (DividedPowers.pAdicIdeal (A := (envelopeCompletion E p hp : Type u)) p)
       (exteriorPower.pairingDual (envelopeCompletion E p hp : Type u) _ 2
         (exteriorPower.ιMulti _ 2 ![envelopeCompletionOneFormCoord E p hp a,
           envelopeCompletionOneFormCoord E p hp c]))).restrictScalars _
@@ -289,3 +290,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

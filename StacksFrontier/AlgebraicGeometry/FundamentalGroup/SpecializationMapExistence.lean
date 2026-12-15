@@ -70,13 +70,15 @@ function of the specialization.
 * [Stacks Project, Tag 0C0M](https://stacks.math.columbia.edu/tag/0C0M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Points of the strict henselization -/
 
@@ -154,18 +156,18 @@ private theorem exists_ringHom_isLocalHom_of_isStrictHenselization
   ext r
   exact (ν.commutes r).trans (RingHom.congr_fun halg r)
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Spec of a ring map `A → K` lying over `ψ : 𝒪_{S,z} → K` composes with `Spec A → S` to the
 map `Spec K → S` induced by `ψ`. -/
 private theorem spec_map_comp_fromSpecStalk_eq {z : S} {A K : Type u} [CommRing A] [CommRing K]
     [Algebra (S.presheaf.stalk z) A] (ψ : S.presheaf.stalk z ⟶ CommRingCat.of K) (u : A →+* K)
     (hu : u.comp (algebraMap (S.presheaf.stalk z) A) = ψ.hom) :
-    Spec.map (CommRingCat.ofHom u) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z =
-        Spec.map ψ ≫ S.fromSpecStalk z := by
-  rw [← Spec.map_comp_assoc]
-  exact congr_arg (Spec.map · ≫ S.fromSpecStalk z) (CommRingCat.hom_ext hu)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom u) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z =
+        AlgebraicGeometry.Spec.map ψ ≫ S.fromSpecStalk z := by
+  rw [← AlgebraicGeometry.Spec.map_comp_assoc]
+  exact congr_arg (AlgebraicGeometry.Spec.map · ≫ S.fromSpecStalk z) (CommRingCat.hom_ext hu)
 
 /-- The geometric point `s̄` factors through the closed point of `Spec A`, for `A` a strict
 henselization of the stalk of `S` at the image of `s̄`. The factorization is `Spec` of the local
@@ -176,8 +178,8 @@ private theorem exists_factorization_closedPoint (s : GeometricPoint S) (z : S)
     [IsLocalRing A] [Algebra (S.presheaf.stalk z) A]
     (hA : Stacks.StrictHenselization.IsStrictHenselization (S.presheaf.stalk z)
       (SeparableClosure (maximalIdeal (S.presheaf.stalk z)).ResidueField) A) :
-    ∃ (p : s.source ⟶ Spec (.of A)),
-      p ≫ Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫
+    ∃ (p : s.source ⟶ AlgebraicGeometry.Spec (.of A)),
+      p ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫
           S.fromSpecStalk z = s.hom ∧
         p (closedPoint s.residueField) = closedPoint A := by
   subst hz
@@ -188,12 +190,12 @@ private theorem exists_factorization_closedPoint (s : GeometricPoint S) (z : S)
           (Ideal.quotEquivOfEq maximalIdeal_eq_bot.symm))
     inferInstance
   obtain ⟨u, huloc, hucomp⟩ := exists_ringHom_isLocalHom_of_isStrictHenselization
-    (Scheme.stalkClosedPointTo s.hom).hom
-    (Scheme.isLocalHom_stalkClosedPointTo s.hom) hA
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo s.hom).hom
+    (AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo s.hom) hA
   let _ : IsLocalHom u := huloc
-  refine ⟨Spec.map (CommRingCat.ofHom u), ?_, ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom u), ?_, ?_⟩
   · rw [spec_map_comp_fromSpecStalk_eq _ u hucomp]
-    exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk s.hom
+    exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk s.hom
   · exact comap_closedPoint u
 
 /-- The geometric point `s̄'` factors through `Spec A`, for `A` a strict henselization of the
@@ -207,20 +209,20 @@ private theorem exists_factorization_of_specializes (s' : GeometricPoint S) (z :
     (A : Type u) [CommRing A] [IsLocalRing A] [Algebra (S.presheaf.stalk z) A]
     (hA : Stacks.StrictHenselization.IsStrictHenselization (S.presheaf.stalk z)
       (SeparableClosure (maximalIdeal (S.presheaf.stalk z)).ResidueField) A) :
-    ∃ p' : s'.source ⟶ Spec (.of A),
-      p' ≫ Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫
+    ∃ p' : s'.source ⟶ AlgebraicGeometry.Spec (.of A),
+      p' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫
           S.fromSpecStalk z = s'.hom := by
   let ψ : S.presheaf.stalk z ⟶ CommRingCat.of s'.residueField :=
-    S.presheaf.stalkSpecializes hspec ≫ Scheme.stalkClosedPointTo s'.hom
-  have hψ : Spec.map ψ ≫ S.fromSpecStalk z = s'.hom := by
-    rw [Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
-    exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk s'.hom
+    S.presheaf.stalkSpecializes hspec ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo s'.hom
+  have hψ : AlgebraicGeometry.Spec.map ψ ≫ S.fromSpecStalk z = s'.hom := by
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+    exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk s'.hom
   obtain ⟨V, hmem, hVloc, hVsh, -⟩ :=
     IsLocalRing.exists_factor_valuationRing_strictlyHenselian ψ.hom
   let _ : StrictlyHenselianLocalRing V := hVsh
   obtain ⟨u, -, hucomp⟩ := exists_ringHom_isLocalHom_of_isStrictHenselization
     (ψ.hom.codRestrict V.toSubring hmem) hVloc hA
-  refine ⟨Spec.map (CommRingCat.ofHom ((algebraMap V s'.residueField).comp u)), ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((algebraMap V s'.residueField).comp u)), ?_⟩
   rw [spec_map_comp_fromSpecStalk_eq ψ _ ?_]
   · exact hψ
   · ext x
@@ -239,14 +241,14 @@ equivalence on finite étale covers for every henselian local ring `C` with sepa
 residue field through whose closed point `s̄` factors. That argument always holds
 (`isEquivalence_finiteEtaleBaseChange_fiberOverGeometricPointMap`), and
 `exists_continuousMonoidHom_isSpecializationMap` is this theorem with it supplied. -/
-theorem exists_isSpecializationMap (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
+theorem exists_isSpecializationMap (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f]
     (s' s : GeometricPoint S)
     (hspec : s'.hom (closedPoint s'.residueField) ⤳ s.hom (closedPoint s.residueField))
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
     (hclosedFibre : ∀ (C : Type u) (_ : CommRing C) (_ : HenselianLocalRing C),
-      ∀ (_ : IsSepClosed (ResidueField C)) (r : Spec (.of C) ⟶ S)
-        (q : s.source ⟶ Spec (.of C)) (hq : q ≫ r = s.hom),
+      ∀ (_ : IsSepClosed (ResidueField C)) (r : AlgebraicGeometry.Spec (.of C) ⟶ S)
+        (q : s.source ⟶ AlgebraicGeometry.Spec (.of C)) (hq : q ≫ r = s.hom),
       q (closedPoint s.residueField) = closedPoint C →
       (finiteEtaleBaseChange (fiberOverGeometricPointMap f s r q hq)).IsEquivalence) :
     ∃ sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
@@ -264,17 +266,17 @@ theorem exists_isSpecializationMap (f : X ⟶ S) [IsProper f] [GeometricallyConn
   let _ : HenselianLocalRing A := hAsh.henselian
   let _ : IsSepClosed (maximalIdeal A).ResidueField := hAsh.sepClosed
   let _ : IsSepClosed (ResidueField A) := isSepClosed_residueField_of_maximalIdeal A
-  let g : Spec (.of A) ⟶ S :=
-    Spec.map (CommRingCat.ofHom (algebraMap
+  let g : AlgebraicGeometry.Spec (.of A) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
         (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A)) ≫
       S.fromSpecStalk (s.hom (closedPoint s.residueField))
   obtain ⟨p, hp, hpclosed⟩ := exists_factorization_closedPoint s _ rfl A hAsh
   obtain ⟨p', hp'⟩ := exists_factorization_of_specializes s' _ hspec A hAsh
   let i' : fiberOverGeometricPoint f s' ⟶ pullback f g := fiberOverGeometricPointMap f s' g p' hp'
   let i : fiberOverGeometricPoint f s ⟶ pullback f g := fiberOverGeometricPointMap f s g p hp
-  have hXAconn : ConnectedSpace (pullback f g : Scheme.{u}) :=
+  have hXAconn : ConnectedSpace (pullback f g : AlgebraicGeometry.Scheme.{u}) :=
       connectedSpace_pullback_spec_of_isProper f A g
-  let _ : ConnectedSpace (pullback f g : Scheme.{u}) := hXAconn
+  let _ : ConnectedSpace (pullback f g : AlgebraicGeometry.Scheme.{u}) := hXAconn
   have hi : (finiteEtaleBaseChange i).IsEquivalence :=
     hclosedFibre A hAring inferInstance inferInstance g p hp hpclosed
   let _ := hi
@@ -296,3 +298,4 @@ theorem exists_isSpecializationMap (f : X ⟶ S) [IsProper f] [GeometricallyConn
 end AlgebraicGeometry
 
 end
+end Stacks

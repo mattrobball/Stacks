@@ -21,7 +21,8 @@ on them.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅ w
 
@@ -67,24 +68,24 @@ the Kan extension comparison is an isomorphism: it is then one of the components
 pointwise right Kan extension at an initial object. -/
 public lemma sheafPushforwardRanComparison_isIso_general
     (hε : ∀ U : C, IsInitial (StructuredArrow.mk (T := i.op) ((ε.app U).op))) :
-    IsIso (_root_.CategoryTheory.sheafPushforwardRanComparisonValued (A := A) J K L a i j ε) := by
+    IsIso (sheafPushforwardRanComparisonValued (A := A) J K L a i j ε) := by
   have hG (G : Sheaf K A) :
-      IsIso ((_root_.CategoryTheory.sheafPushforwardRanComparisonValued (A := A)
+      IsIso ((sheafPushforwardRanComparisonValued (A := A)
         J K L a i j ε).app G) := by
     have hU (U : Cᵒᵖ) :
-        IsIso (((_root_.CategoryTheory.sheafPushforwardRanComparisonValued (A := A)
+        IsIso (((sheafPushforwardRanComparisonValued (A := A)
           J K L a i j ε).app G).hom.app U) :=
       (i.op.isPointwiseRightKanExtensionRanCounit G.obj
           (j.op.obj U)).isIso_π_app_of_isInitial
         (StructuredArrow.mk (T := i.op) ((ε.app U.unop).op)) (hε U.unop)
     have : IsIso ((sheafToPresheaf J A).map
-        ((_root_.CategoryTheory.sheafPushforwardRanComparisonValued (A := A)
+        ((sheafPushforwardRanComparisonValued (A := A)
           J K L a i j ε).app G)) :=
       NatIso.isIso_of_isIso_app
-        ((_root_.CategoryTheory.sheafPushforwardRanComparisonValued (A := A)
+        ((sheafPushforwardRanComparisonValued (A := A)
           J K L a i j ε).app G).hom
     exact isIso_of_reflects_iso
-      ((_root_.CategoryTheory.sheafPushforwardRanComparisonValued (A := A) J K L a i j ε).app G)
+      ((sheafPushforwardRanComparisonValued (A := A) J K L a i j ε).app G)
       (sheafToPresheaf J A)
   exact NatIso.isIso_of_isIso_app _
 
@@ -100,7 +101,7 @@ public def sheafPullbackIsoOfInitialUnconditional :
   let := sheafPushforwardRanComparison_isIso_general (A := A) J K L a i j ε hε
   exact Adjunction.leftAdjointUniq (a.sheafAdjunctionContinuous A J K)
     ((adjP.comp (i.sheafAdjunctionCocontinuous A K L)).ofNatIsoRight
-      (asIso (_root_.CategoryTheory.sheafPushforwardRanComparisonValued (A := A) J K L a i j ε)))
+      (asIso (sheafPushforwardRanComparisonValued (A := A) J K L a i j ε)))
 
 end Canonical
 
@@ -149,3 +150,4 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 end SectionsComparison
 
 end CategoryTheory
+end Stacks

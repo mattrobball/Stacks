@@ -58,8 +58,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Connecting
 
-variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+variable (Λ : Type) [_root_.Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [Fintype k] in
@@ -92,7 +92,7 @@ end Connecting
 
 section Detect
 
-variable (Λ : Type) [Ring Λ] (k : Type u) [Field k] [Fintype k] (Ω : Type u) [Field Ω]
+variable (Λ : Type) [_root_.Ring Λ] (k : Type u) [Field k] [Fintype k] (Ω : Type u) [Field Ω]
   [IsSepClosed Ω] [Algebra k Ω]
 
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
@@ -142,9 +142,9 @@ end Detect
 
 section Stalk
 
-variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
+variable (Λ : Type) [_root_.Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
@@ -178,20 +178,20 @@ variable (k : Type u) [Field k] [Fintype k]
 
 /-- **The constant sheaf functor on `𝔸¹_k`**, from `Λ`-modules to sheaves of `Λ`-modules on
 `(𝔸¹_k)_étale`. -/
-abbrev affineLineConstantSheaf (Λ : Type) [Ring Λ] :
+abbrev affineLineConstantSheaf (Λ : Type) [_root_.Ring Λ] :
     ModuleCat.{u + 1} Λ ⥤ EtaleModules.{u, 0} Λ (Spec (.of k[X])) :=
   constantSheaf (Spec (.of k[X])).smallEtaleTopology (ModuleCat.{u + 1} Λ)
 
 /-- The constant sheaf functor on `𝔸¹_k` preserves finite colimits. -/
 private theorem preservesFiniteColimits_affineLineConstantSheaf (k : Type u) [Field k]
-    (Λ : Type) [Ring Λ] :
+    (Λ : Type) [_root_.Ring Λ] :
     PreservesFiniteColimits (affineLineConstantSheaf k Λ) :=
   have := (constantSheafAdj (Spec (.of k[X])).smallEtaleTopology (ModuleCat.{u + 1} Λ)
     (isTerminalEtaleMkId (Spec (.of k[X])))).leftAdjoint_preservesColimits
   inferInstance
 
 /-- A constant sheaf placed in degree zero is a bounded below complex. -/
-private theorem plus_single_constantSheaf (k : Type u) [Field k] (Λ : Type) [Ring Λ]
+private theorem plus_single_constantSheaf (k : Type u) [Field k] (Λ : Type) [_root_.Ring Λ]
     (M : ModuleCat.{u + 1} Λ) :
     CochainComplex.plus _ ((HomologicalComplex.single
       (EtaleModules.{u, 0} Λ (Spec (.of k[X]))) (ComplexShape.up ℤ) 0).obj
@@ -200,7 +200,7 @@ private theorem plus_single_constantSheaf (k : Type u) [Field k] (Λ : Type) [Ri
 
 /-- `Hⁱ_c(𝔸¹_k̄, -)` of constant sheaves is exact in the middle on a short exact sequence. -/
 private theorem exact_compactSupportSheafCohomology_map_constantSheaf (k : Type u) [Field k]
-    [Finite k] (Λ : Type) [Ring Λ] (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    [Finite k] (Λ : Type) [_root_.Ring Λ] (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ) {T : ShortComplex (ModuleCat.{u + 1} Λ)}
     (hT : T.ShortExact) :
     Function.Exact
@@ -219,8 +219,8 @@ private theorem exact_compactSupportSheafCohomology_map_constantSheaf (k : Type 
 /-- **`Hⁱ_c` of constant sheaves vanishes in the middle** of a short exact sequence of modules
 whose outer terms have vanishing `Hⁱ_c`. -/
 private theorem subsingleton_compactSupportSheafCohomology_constantSheaf_of_shortExact
-    (k : Type u) [Field k] [Finite k] (Λ : Type) [Ring Λ]
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (kbar : Type u) [Field kbar]
+    (k : Type u) [Field k] [Finite k] (Λ : Type) [_root_.Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (kbar : Type u) [Field kbar]
     [Algebra k kbar] (i : ℤ) {T : ShortComplex (ModuleCat.{u + 1} Λ)} (hT : T.ShortExact)
     (h₁ : Subsingleton ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar i).obj
       ((affineLineConstantSheaf k Λ).obj T.X₁)))
@@ -237,7 +237,7 @@ omit [Fintype k] in
 /-- **A retract of coefficients is a retract on `Hⁱ_c`**: if `b ∘ a = id_M` then `Hⁱ_c(a)` is
 injective. -/
 theorem injective_compactSupportSheafCohomology_map_constantSheaf_of_retract (Λ : Type) [CommRing Λ]
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (kbar : Type u) [Field kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (kbar : Type u) [Field kbar]
     [Algebra k kbar] (i : ℤ) {M N : ModuleCat.{u + 1} Λ} (a : M ⟶ N) (b : N ⟶ M)
     (hab : a ≫ b = 𝟙 M) :
     Function.Injective ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar i).map
@@ -257,12 +257,12 @@ omit [Fintype k] in
 /-- **`Hⁱ_c(𝔸¹_k̄, M) = 0` for `i ≠ 2` and a finite `ℤ/ℓ`-module `M`**, by induction on `#M`: a
 nonzero `M` is an extension of a smaller module by a line. -/
 theorem subsingleton_compactSupportSheafCohomology_constantSheaf_affineLine_zmod [Finite k]
-    (hℓ : IsUnit (ℓ : kbar)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hℓ : IsUnit (ℓ : kbar)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (i : ℤ) (hi : i ≠ 2) (M : ModuleCat.{u + 1} (ZMod ℓ)) [Finite M] :
     Subsingleton ((compactSupportSheafCohomology (ZMod ℓ) (affineLineStructureMap k) j kbar i).obj
       ((affineLineConstantSheaf k (ZMod ℓ)).obj M)) := by
   cases nonempty_fintype k
-  have : LocallyOfFiniteType (affineLineStructureMap k) := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType (affineLineStructureMap k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   let H := compactSupportSheafCohomology (ZMod ℓ) (affineLineStructureMap k) j kbar i
   have hunit : Subsingleton (H.obj ((affineLineConstantSheaf k (ZMod ℓ)).obj
       (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ))))) :=
@@ -315,7 +315,7 @@ omit [Fintype k] in
 /-- **`H²_c(𝔸¹_k̄, M) ≠ 0` for a nonzero finite `ℤ/ℓ`-module `M`**: the line `ℤ/ℓ` is a retract
 of `M`, and `H²_c(𝔸¹_k̄, ℤ/ℓ)` has `ℓ` elements. -/
 theorem nontrivial_compactSupportSheafCohomology_two_constantSheaf_affineLine_zmod [Finite k]
-    (hℓ : IsUnit (ℓ : kbar)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hℓ : IsUnit (ℓ : kbar)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} (ZMod ℓ)) [Nontrivial M] :
     Nontrivial ((compactSupportSheafCohomology (ZMod ℓ) (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k (ZMod ℓ)).obj M)) := by
@@ -364,7 +364,7 @@ omit [Fintype k] in
 `ℤ/m → ℤ/ℓ` (`m = #Λ · ℓ`) identifies both with `Hⁱ_c` of `W` over `ℤ/m`, through the lisse
 sheaves of `W` with trivial action. -/
 theorem nonempty_equiv_compactSupportSheafCohomology_constantSheaf_zmod [Finite k] (ℓ : ℕ)
-    [Fact ℓ.Prime] (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℤ)
+    [Fact ℓ.Prime] (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℤ)
     (W : Type (u + 1)) [AddCommGroup W] [Module Λ W] [Module (ZMod ℓ) W] [Finite W] :
     Nonempty ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar i).obj
         ((affineLineConstantSheaf k Λ).obj (ModuleCat.of Λ W)) ≃
@@ -372,10 +372,10 @@ theorem nonempty_equiv_compactSupportSheafCohomology_constantSheaf_zmod [Finite 
         ((affineLineConstantSheaf k (ZMod ℓ)).obj (ModuleCat.of (ZMod ℓ) W))) := by
   cases nonempty_fintype k
   have := small_single.{u} (Spec (.of k[X]))
-  let B : BigEtaleSite.{u} := BigEtaleSite.ofSet {Spec (.of k[X])}
+  let B : AlgebraicGeometry.BigEtaleSite.{u} := AlgebraicGeometry.BigEtaleSite.ofSet {Spec (.of k[X])}
   let 𝕌 := specObject k[X] B (schemeSizeBelow_spec_polynomial k B)
   let x := affineLineOrigin k
-  let G := EtaleFundamentalGroup (Spec (.of k[X])) x
+  let G := AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of k[X])) x
   let : Fintype Λ := Fintype.ofFinite Λ
   let m := Fintype.card Λ * ℓ
   have : NeZero m := ⟨Nat.mul_ne_zero Fintype.card_ne_zero (Fact.out : ℓ.Prime).ne_zero⟩
@@ -436,7 +436,7 @@ omit [Fintype k] in
 invertible in `k̄`. -/
 theorem subsingleton_compactSupportSheafCohomology_constantSheaf_affineLine_of_prime (ℓ : ℕ)
     [Finite k] [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : kbar))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℤ) (hi : i ≠ 2)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k))) (i : ℤ) (hi : i ≠ 2)
     (M : ModuleCat.{u + 1} Λ) [Finite M] (hM : ∀ v : M, ℓ • v = 0) :
     Subsingleton ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar i).obj
       ((affineLineConstantSheaf k Λ).obj M)) := by
@@ -452,7 +452,7 @@ omit [Fintype k] in
 invertible in `k̄`. -/
 theorem nontrivial_compactSupportSheafCohomology_two_constantSheaf_affineLine_of_prime (ℓ : ℕ)
     [Finite k] [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : kbar))
-    (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} Λ) [Finite M] [Nontrivial M] (hM : ∀ v : M, ℓ • v = 0) :
     Nontrivial ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k Λ).obj M)) := by
@@ -539,7 +539,7 @@ include kbar in
 /-- **`Hⁱ_c(𝔸¹_k̄, M) = 0` for `i ≠ 2`** and every finite `Λ`-module `M`, `#k` invertible in `Λ`:
 by induction on `#M`, through `0 → pM → M → M/pM → 0` for a prime `p ∣ #M`. -/
 theorem subsingleton_compactSupportSheafCohomology_constantSheaf_affineLine
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (i : ℤ) (hi : i ≠ 2) (M : ModuleCat.{u + 1} Λ) [Finite M] :
     Subsingleton ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar i).obj
       ((affineLineConstantSheaf k Λ).obj M)) := by
@@ -580,7 +580,7 @@ include kbar in
 for a prime `p ∣ #M`, `M/pM ≠ 0` is killed by `p`, and `H²_c(M) ↠ H²_c(M/pM)` since
 `H³_c(pM) = 0`. -/
 theorem nontrivial_compactSupportSheafCohomology_two_constantSheaf_affineLine
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} Λ) [Finite M] [Nontrivial M] :
     Nontrivial ((compactSupportSheafCohomology Λ (affineLineStructureMap k) j kbar 2).obj
       ((affineLineConstantSheaf k Λ).obj M)) := by
@@ -619,12 +619,12 @@ variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ
 /-- **`Hⁱ(Rf_!(M_{𝔸¹})) = 0` for `i ≠ 2`**, `f : 𝔸¹_k ⟶ Spec k` with any compactification, `M` a
 finite module over a finite ring `Λ` in which `#k` is invertible. -/
 theorem isZero_homology_derivedLowerShriek_constantSheaf_affineLine
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} Λ) [Finite M] (i : ℤ) (hi : i ≠ 2) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ i).obj
       ((derivedLowerShriek.{u, 0} (affineLineStructureMap k) j Λ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj ((affineLineConstantSheaf k Λ).obj M)))) := by
-  have : LocallyOfFiniteType (affineLineStructureMap k) := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType (affineLineStructureMap k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   have := subsingleton_compactSupportSheafCohomology_constantSheaf_affineLine k Λ
     (AlgebraicClosure k) hq j i hi M
   exact (isZero_homology_iff_isZero_homology_derivedGlobalSections_inverseImage Λ k
@@ -634,13 +634,13 @@ theorem isZero_homology_derivedLowerShriek_constantSheaf_affineLine
 /-- **`H²(Rf_!(M_{𝔸¹})) = 0` only for `M = 0`**, `f : 𝔸¹_k ⟶ Spec k` with any compactification,
 `M` a finite module over a finite ring `Λ` in which `#k` is invertible. -/
 theorem subsingleton_of_isZero_homology_two_derivedLowerShriek_constantSheaf_affineLine
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk (affineLineStructureMap k)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (affineLineStructureMap k)))
     (M : ModuleCat.{u + 1} Λ) [Finite M]
     (h : IsZero ((DerivedCategory.Plus.homologyFunctor _ 2).obj
       ((derivedLowerShriek.{u, 0} (affineLineStructureMap k) j Λ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj ((affineLineConstantSheaf k Λ).obj M))))) :
     Subsingleton M := by
-  have : LocallyOfFiniteType (affineLineStructureMap k) := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType (affineLineStructureMap k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   by_contra hM
   rw [not_subsingleton_iff_nontrivial] at hM
   have hz := ((isZero_homology_iff_isZero_homology_derivedGlobalSections_inverseImage Λ k

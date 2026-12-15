@@ -68,15 +68,17 @@ neither.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
   {X' : AlgebraicSpaces C S hS} (Z : Subfunctor X'.obj)
 
 /-! ### The comparison of presheaves -/
@@ -172,3 +174,4 @@ def preimageChartOverIso (hG : IsThickening C S hS X' Z) (U' : SmallEtale C S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

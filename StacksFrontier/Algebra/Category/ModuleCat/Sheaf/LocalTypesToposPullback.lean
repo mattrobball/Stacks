@@ -121,12 +121,14 @@ of sites; that argument is
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe w
 
@@ -138,7 +140,7 @@ section Lift
 
 variable (a : X.C ⥤ Y.C) [a.IsDenseSubsite X.J Y.J]
   (φ : Y.O ⟶ (pushforwardCommRingFunctor
-    (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J a)).obj X.O)
+    (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J a)).obj X.O)
   [IsIso (ofDenseSubsite a φ).fSharpInverseImage]
   (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
@@ -194,8 +196,8 @@ variable [a.IsCocontinuous X.J Y.J]
 
 /-- **The lift of a locally free sheaf of modules is locally free.**  This is the clause
 03DL (1) travelling across the two restrictions of scalars and then across Stacks 03DM. -/
-theorem isLocallyFreeOnSite_denseSubsiteLift (hF : F.IsLocallyFreeOnSite) :
-    (denseSubsiteLift a φ F).IsLocallyFreeOnSite := by
+theorem isLocallyFreeOnSite_denseSubsiteLift (hF : (SheafOfModules.IsLocallyFreeOnSite F)) :
+    (SheafOfModules.IsLocallyFreeOnSite (denseSubsiteLift a φ F)) := by
   refine (Stacks.Sheaves.SpecialCocontinuous.isLocallyFreeOnSite_iff X.J Y.J a
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (denseSubsiteLift a φ F)).2 ?_
   exact Stacks.SheafOfModules.Intrinsic.isLocallyFreeOnSite_of_iso
@@ -210,8 +212,8 @@ theorem isLocallyFreeOnSite_denseSubsiteLift (hF : F.IsLocallyFreeOnSite) :
 /-- **The lift of a finite locally free sheaf of modules is finite locally free.**  This is the
 clause 03DL (2) travelling across the two restrictions of scalars and then across
 Stacks 03DM. -/
-theorem isFiniteLocallyFreeOnSite_denseSubsiteLift (hF : F.IsFiniteLocallyFreeOnSite) :
-    (denseSubsiteLift a φ F).IsFiniteLocallyFreeOnSite := by
+theorem isFiniteLocallyFreeOnSite_denseSubsiteLift (hF : (SheafOfModules.IsFiniteLocallyFreeOnSite F)) :
+    (SheafOfModules.IsFiniteLocallyFreeOnSite (denseSubsiteLift a φ F)) := by
   refine (Stacks.Sheaves.SpecialCocontinuous.isFiniteLocallyFreeOnSite_iff X.J Y.J a
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (denseSubsiteLift a φ F)).2 ?_
   exact Stacks.SheafOfModules.Intrinsic.isFiniteLocallyFreeOnSite_of_iso
@@ -227,8 +229,8 @@ theorem isFiniteLocallyFreeOnSite_denseSubsiteLift (hF : F.IsFiniteLocallyFreeOn
 sections.**  This is the clause 03DL (3) travelling across the two restrictions of scalars and
 then across Stacks 03DM. -/
 theorem isLocallyGeneratedBySectionsOnSite_denseSubsiteLift
-    (hF : F.IsLocallyGeneratedBySectionsOnSite) :
-    (denseSubsiteLift a φ F).IsLocallyGeneratedBySectionsOnSite := by
+    (hF : (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite.{w, w, w} F)) :
+    (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite.{w, w, w} (denseSubsiteLift a φ F)) := by
   refine (Stacks.Sheaves.SpecialCocontinuous.isLocallyGeneratedBySectionsOnSite_iff.{w, w, w}
     X.J Y.J a (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (denseSubsiteLift a φ F)).2
     (Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedBySectionsOnSite_of_iso.{w, w, w}
@@ -242,8 +244,8 @@ theorem isLocallyGeneratedBySectionsOnSite_denseSubsiteLift
 
 /-- **The lift of a quasi-coherent sheaf of modules is quasi-coherent.**  This is the clause
 03DL (6) travelling across the two restrictions of scalars and then across Stacks 03DM. -/
-theorem isQuasicoherentOnSite_denseSubsiteLift (hF : F.IsQuasicoherentOnSite) :
-    (denseSubsiteLift a φ F).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_denseSubsiteLift (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (denseSubsiteLift a φ F)) := by
   refine (Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff X.J Y.J a
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (denseSubsiteLift a φ F)).2 ?_
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -258,8 +260,8 @@ theorem isQuasicoherentOnSite_denseSubsiteLift (hF : F.IsQuasicoherentOnSite) :
 
 /-- **The lift of a coherent sheaf of modules is coherent.**  This is the clause 03DL (8)
 travelling across the two restrictions of scalars and then across Stacks 03DM. -/
-theorem isCoherentOnSite_denseSubsiteLift (hF : F.IsCoherentOnSite) :
-    (denseSubsiteLift a φ F).IsCoherentOnSite := by
+theorem isCoherentOnSite_denseSubsiteLift (hF : (SheafOfModules.IsCoherentOnSite F)) :
+    (SheafOfModules.IsCoherentOnSite (denseSubsiteLift a φ F)) := by
   refine (Stacks.Sheaves.SpecialCocontinuous.isCoherentOnSite_iff X.J Y.J a
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) (denseSubsiteLift a φ F)).2 ?_
   exact Stacks.SheafOfModules.isCoherentOnSite_of_iso
@@ -281,10 +283,10 @@ section Square
 private theorem isIso_fSharpInverseImage_ofDenseSubsite {X Y : RingedSite.{w, w, w}}
     (a : X.C ⥤ Y.C) [a.IsDenseSubsite X.J Y.J]
     (φ : Y.O ⟶ (pushforwardCommRingFunctor
-      (Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J a)).obj X.O) (hφ : IsIso φ) :
+      (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J Y.J a)).obj X.O) (hφ : IsIso φ) :
     IsIso (ofDenseSubsite (X := X) (Y := Y) a φ).fSharpInverseImage := by
   have : (ofDenseSubsite (X := X) (Y := Y) a φ).toToposHom.pushforward.IsEquivalence :=
-    Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J Y.J a
+    CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi_pushforward_isEquivalence X.J Y.J a
   have : IsIso (ofDenseSubsite (X := X) (Y := Y) a φ).fSharp := inferInstanceAs (IsIso φ)
   exact isIso_fSharpInverseImage (ofDenseSubsite (X := X) (Y := Y) a φ)
 
@@ -292,11 +294,11 @@ variable (f : RingedToposHom X Y) {X' Y' : RingedSite.{w, w, w}}
   {a : X.C ⥤ X'.C} [a.IsDenseSubsite X.J X'.J]
   {b : Y.C ⥤ Y'.C} [b.IsDenseSubsite Y.J Y'.J]
   (φ : X'.O ⟶ (pushforwardCommRingFunctor
-    (Functor.IsDenseSubsite.morphismOfTopoi X.J X'.J a)).obj X.O) (hφ : IsIso φ)
+    (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi X.J X'.J a)).obj X.O) (hφ : IsIso φ)
   (ψ : Y'.O ⟶ (pushforwardCommRingFunctor
-    (Functor.IsDenseSubsite.morphismOfTopoi Y.J Y'.J b)).obj Y.O) (hψ : IsIso ψ)
+    (CategoryTheory.Functor.IsDenseSubsite.morphismOfTopoi Y.J Y'.J b)).obj Y.O) (hψ : IsIso ψ)
   {c : Y'.C ⥤ X'.C} [HasFiniteLimits Y'.C] [PreservesFiniteLimits c]
-  (hc : c.IsMorphismOfSites Y'.J X'.J)
+  (hc : (CategoryTheory.Functor.IsMorphismOfSites c Y'.J X'.J))
   (h : RingedToposHom X' Y') (hh : h.toToposHom = hc.morphismOfTopoi)
   (t : (RingedToposHom.comp (X := X) (Y := X') (Z := Y') h
       (ofDenseSubsite (X := X) (Y := X') a φ)).TwoIso
@@ -323,8 +325,8 @@ noncomputable def twoSidedSquareIso
 
 include hφ hψ hh t in
 /-- **Local freeness travels around the square of Stacks 03CR.** -/
-theorem isLocallyFreeOnSite_pullbackModules_of_twoSided (hF : F.IsLocallyFreeOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsLocallyFreeOnSite := by
+theorem isLocallyFreeOnSite_pullbackModules_of_twoSided (hF : (SheafOfModules.IsLocallyFreeOnSite F)) :
+    (SheafOfModules.IsLocallyFreeOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   have := isIso_fSharpInverseImage_ofDenseSubsite a φ hφ
   have := isIso_fSharpInverseImage_ofDenseSubsite b ψ hψ
   exact Stacks.SheafOfModules.Intrinsic.isLocallyFreeOnSite_of_iso
@@ -336,8 +338,8 @@ theorem isLocallyFreeOnSite_pullbackModules_of_twoSided (hF : F.IsLocallyFreeOnS
 include hφ hψ hh t in
 /-- **Finite local freeness travels around the square of Stacks 03CR.** -/
 theorem isFiniteLocallyFreeOnSite_pullbackModules_of_twoSided
-    (hF : F.IsFiniteLocallyFreeOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsFiniteLocallyFreeOnSite := by
+    (hF : (SheafOfModules.IsFiniteLocallyFreeOnSite F)) :
+    (SheafOfModules.IsFiniteLocallyFreeOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   have := isIso_fSharpInverseImage_ofDenseSubsite a φ hφ
   have := isIso_fSharpInverseImage_ofDenseSubsite b ψ hψ
   exact Stacks.SheafOfModules.Intrinsic.isFiniteLocallyFreeOnSite_of_iso
@@ -349,8 +351,8 @@ theorem isFiniteLocallyFreeOnSite_pullbackModules_of_twoSided
 include hφ hψ hh t in
 /-- **Local generation by sections travels around the square of Stacks 03CR.** -/
 theorem isLocallyGeneratedBySectionsOnSite_pullbackModules_of_twoSided
-    (hF : F.IsLocallyGeneratedBySectionsOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsLocallyGeneratedBySectionsOnSite := by
+    (hF : (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite.{w, w, w} F)) :
+    (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite.{w, w, w} (f.toModulesHom.pullbackModules.obj F)) := by
   have := isIso_fSharpInverseImage_ofDenseSubsite a φ hφ
   have := isIso_fSharpInverseImage_ofDenseSubsite b ψ hψ
   exact Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedBySectionsOnSite_of_iso.{w, w, w}
@@ -361,8 +363,8 @@ theorem isLocallyGeneratedBySectionsOnSite_pullbackModules_of_twoSided
 
 include hφ hψ hh t in
 /-- **Quasi-coherence travels around the square of Stacks 03CR.** -/
-theorem isQuasicoherentOnSite_pullbackModules_of_twoSided (hF : F.IsQuasicoherentOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_pullbackModules_of_twoSided (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   have := isIso_fSharpInverseImage_ofDenseSubsite a φ hφ
   have := isIso_fSharpInverseImage_ofDenseSubsite b ψ hψ
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -389,8 +391,8 @@ a morphism presented by a left exact morphism of sites, and the clause travels a
 square by
 `AlgebraicGeometry.RingedToposHom.isLocallyFreeOnSite_pullbackModules_of_twoSided`. -/
 @[stacks 03DO "part (1), locally free: for an arbitrary morphism of ringed topoi"]
-theorem isLocallyFreeOnSite_pullbackModules (hF : F.IsLocallyFreeOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsLocallyFreeOnSite := by
+theorem isLocallyFreeOnSite_pullbackModules (hF : (SheafOfModules.IsLocallyFreeOnSite F)) :
+    (SheafOfModules.IsLocallyFreeOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   obtain ⟨C', instC', J', D', instD', K', a, b, c, insta, instb, hflC, hflD, hsubJ, hsubK,
       hcont, hpfl, hflat, hc, -, -, -, -, h, hh, ⟨t⟩⟩ :=
     exists_twoSided_isDenseSubsite_morphismOfSites X Y f
@@ -402,8 +404,8 @@ theorem isLocallyFreeOnSite_pullbackModules (hF : F.IsLocallyFreeOnSite) :
 free, then so is its pullback along an arbitrary morphism of ringed topoi; the rank on each
 member of the covering is unchanged. -/
 @[stacks 03DO "part (2), finite locally free: for an arbitrary morphism of ringed topoi"]
-theorem isFiniteLocallyFreeOnSite_pullbackModules (hF : F.IsFiniteLocallyFreeOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsFiniteLocallyFreeOnSite := by
+theorem isFiniteLocallyFreeOnSite_pullbackModules (hF : (SheafOfModules.IsFiniteLocallyFreeOnSite F)) :
+    (SheafOfModules.IsFiniteLocallyFreeOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   obtain ⟨C', instC', J', D', instD', K', a, b, c, insta, instb, hflC, hflD, hsubJ, hsubK,
       hcont, hpfl, hflat, hc, -, -, -, -, h, hh, ⟨t⟩⟩ :=
     exists_twoSided_isDenseSubsite_morphismOfSites X Y f
@@ -417,8 +419,8 @@ of the generating family is unchanged. -/
 @[stacks 03DO "part (3), locally generated by sections: for an arbitrary morphism of
   ringed topoi"]
 theorem isLocallyGeneratedBySectionsOnSite_pullbackModules
-    (hF : F.IsLocallyGeneratedBySectionsOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsLocallyGeneratedBySectionsOnSite := by
+    (hF : (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite.{w, w, w} F)) :
+    (Stacks.SheafOfModules.IsLocallyGeneratedBySectionsOnSite.{w, w, w} (f.toModulesHom.pullbackModules.obj F)) := by
   obtain ⟨C', instC', J', D', instD', K', a, b, c, insta, instb, hflC, hflD, hsubJ, hsubK,
       hcont, hpfl, hflat, hc, -, -, -, -, h, hh, ⟨t⟩⟩ :=
     exists_twoSided_isDenseSubsite_morphismOfSites X Y f
@@ -429,8 +431,8 @@ theorem isLocallyGeneratedBySectionsOnSite_pullbackModules
 /-- **Stacks 03DO for the clause 03DL (6).**  If a sheaf of `O_D`-modules is quasi-coherent,
 then so is its pullback along an arbitrary morphism of ringed topoi. -/
 @[stacks 03DO "part (6), quasi-coherent: for an arbitrary morphism of ringed topoi"]
-theorem isQuasicoherentOnSite_pullbackModules (hF : F.IsQuasicoherentOnSite) :
-    (f.toModulesHom.pullbackModules.obj F).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_pullbackModules (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (f.toModulesHom.pullbackModules.obj F)) := by
   obtain ⟨C', instC', J', D', instD', K', a, b, c, insta, instb, hflC, hflD, hsubJ, hsubK,
       hcont, hpfl, hflat, hc, -, -, -, -, h, hh, ⟨t⟩⟩ :=
     exists_twoSided_isDenseSubsite_morphismOfSites X Y f
@@ -443,3 +445,4 @@ end General
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

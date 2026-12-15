@@ -72,6 +72,7 @@ coherent, which is what the cocycle and unit laws of
 * [Stacks Project, Tag 08HB](https://stacks.math.columbia.edu/tag/08HB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -81,7 +82,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 universe u
 
@@ -167,8 +168,9 @@ end Shifts
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -378,7 +380,7 @@ def ExtendsSupportedPerfect (D : Subfunctor X.obj) : Prop :=
           (openSubspaceSpace B S hS W hW).property))
         (e : (etaleDerivedRestrict (openSubspaceInclusion hW hD hWD)
           (isEtale_openSubspaceInclusion hW hD hWD)).obj R ≅ P ⊞ C),
-        IsFiniteSumOfPositiveShifts P C ∧
+        CategoryTheory.IsFiniteSumOfPositiveShifts P C ∧
         (etaleDerivedRestrict (openSubspaceInclusion hW hD hWD)
             (isEtale_openSubspaceInclusion hW hD hWD)).map β ≫
           (derivedEtaleRestrictCompApp (openSubspaceInclusion hW hD hWD)
@@ -399,8 +401,8 @@ theorem extendsSupportedPerfect_self
   have hid : openSubspaceInclusion hW hD hWD = 𝟙 _ := ObjectProperty.hom_ext _ rfl
   let τ := derivedEtaleRestrictIdIso (openSubspaceInclusion hW hD hWD)
     (isEtale_openSubspaceInclusion hW hD hWD) hid
-  refine ⟨P, α, hP, hPT, 0, τ.app P ≪≫ (IsFiniteSumOfPositiveShifts.biprodIsoOfIsZeroRight P
-    (isZero_zero _)).symm, IsFiniteSumOfPositiveShifts.zero (isZero_zero _), ?_⟩
+  refine ⟨P, α, hP, hPT, 0, τ.app P ≪≫ (CategoryTheory.IsFiniteSumOfPositiveShifts.biprodIsoOfIsZeroRight P
+    (isZero_zero _)).symm, CategoryTheory.IsFiniteSumOfPositiveShifts.zero (isZero_zero _), ?_⟩
   change (etaleModulePullback.{u, u} B S hS (openSubspaceInclusion hW hD hWD)
       (isEtale_openSubspaceInclusion hW hD hWD)).mapDerivedCategory.map α ≫
     (derivedEtaleRestrictComp (openSubspaceInclusion hW hD hWD)
@@ -412,7 +414,7 @@ theorem extendsSupportedPerfect_self
   have hnat := τ.hom.naturality α
   dsimp only [Functor.id_obj, Functor.id_map] at hnat
   rw [hnat]
-  simp [IsFiniteSumOfPositiveShifts.biprodIsoOfIsZeroRight]
+  simp [CategoryTheory.IsFiniteSumOfPositiveShifts.biprodIsoOfIsZeroRight]
 
 /-- **The glueing step, for abstract data.** Let `(U ⊆ W', f : V ⟶ W')` be an elementary
 distinguished square, `ι₂ : W' ⟶ X` and `ι₁ : Y₁ ⟶ X` étale with `Y₁ ≅ U` over `X`, and `Z` an
@@ -514,7 +516,7 @@ theorem exists_glued_extension {X Y₁ Z W' : AlgebraicSpaces B S hS}
 quasi-compact open subspaces of `X` containing `W`, with `V` affine. If the statement holds on
 `W₁`, it holds on `W₂`: the perfect object `R₁` on `W₁` and `R₁|_{W₁ ×_{W₂} V}` lifted to `V`
 glue to `R₂` with `R₂|_{W₁} ≅ R₁ ⊕ R₁[1]`, and `R₂|_W ≅ P ⊕ (C ⊕ (P ⊕ C)[1])`. -/
-theorem extendsSupportedPerfect_step (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem extendsSupportedPerfect_step (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (hT : IsClosed T)
     (hTqc : IsQuasiCompact B S hS
       ((openSubspacesOrderIso B S hS X.obj X.property).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι)
@@ -587,7 +589,7 @@ isomorphism `R|_W ≅ P ⊕ C` with `C ≅ P^{⊕ n₁}[1] ⊕ ⋯ ⊕ P^{⊕ n�
 (`CategoryTheory.IsFiniteSumOfPositiveShifts`), under which `β|_W` is `α` on `P` and zero on
 `C`. This is the shape Stacks 09IW reads off the proof of Stacks 09IV. -/
 theorem exists_isPerfect_restrict_iso_biprod_isFiniteSumOfPositiveShifts
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (W : Subfunctor X.obj) (hW : IsOpenSubspace B S hS W)
     (hWqc : IsQuasiCompactSpace B S hS W.toFunctor) (T : Set (points B S hS X.obj))
@@ -610,7 +612,7 @@ theorem exists_isPerfect_restrict_iso_biprod_isFiniteSumOfPositiveShifts
           (openSubspaceSpace B S hS W hW).property))
         (e : (etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
           (isEtale_openSubspaceHom B S hS W hW)).mapDerivedCategory.obj R ≅ P ⊞ C),
-        IsFiniteSumOfPositiveShifts P C ∧
+        CategoryTheory.IsFiniteSumOfPositiveShifts P C ∧
         (etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS W hW)
           (isEtale_openSubspaceHom B S hS W hW)).mapDerivedCategory.map β =
           e.hom ≫ biprod.fst ≫ α := by
@@ -678,7 +680,7 @@ direct summand of `R|_W` in `D(𝒪_W)` compatibly with `α` and `β|_W`: there 
 `s : P ⟶ R|_W` and `r : R|_W ⟶ P` with `s ≫ r = 𝟙 P` and `s ≫ β|_W = α`. -/
 @[stacks 09IV]
 theorem exists_isPerfect_retract_restrict_of_supported
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (W : Subfunctor X.obj) (hW : IsOpenSubspace B S hS W)
     (hWqc : IsQuasiCompactSpace B S hS W.toFunctor) (T : Set (points B S hS X.obj))
@@ -712,3 +714,4 @@ theorem exists_isPerfect_retract_restrict_of_supported
 end AlgebraicGeometry.Space
 
 end
+end Stacks

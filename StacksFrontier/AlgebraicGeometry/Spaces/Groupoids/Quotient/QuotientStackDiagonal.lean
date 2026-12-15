@@ -95,36 +95,38 @@ final by `AlgebraicGeometry.Stack.isTerminal_of_equivalenceOver_terminalCFG`.
 * [Stacks Project, Tag 0DTY](https://stacks.math.columbia.edu/tag/0DTY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section RepresentingMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The induced morphism of representing presheaves only sees objects.** Two 1-morphisms of
 categories fibred in groupoids which agree on objects induce the same morphism of representing
 presheaves (Stacks 04SW): the latter is determined by the sections named by the images of
 objects. -/
 theorem representingMap_congr_obj
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     {a b : 𝒜 ⟶ 𝒞} (h : ∀ z, a.hom.obj z = b.hom.obj z) :
     representingMap B S hS 𝒜 𝒞 F H eF eH a = representingMap B S hS 𝒜 𝒞 F H eF eH b := by
   refine morphismSpaceEquiv_eq_of_sectionOfObj B S hS 𝒜 𝒞 F H eF eH _ _ (fun z W hz => ?_)
   rw [morphismSpaceEquiv_app_sectionOfObj]
   have key : ∀ (y y' : 𝒞.val.obj) (_ : y = y') (h₁ : 𝒞.val.p.obj y = W)
       (h₂ : 𝒞.val.p.obj y' = W),
-      PresheafOfCategories.sectionOfObj eH y h₁ = PresheafOfCategories.sectionOfObj eH y' h₂ := by
+      CategoryTheory.PresheafOfCategories.sectionOfObj eH y h₁ = CategoryTheory.PresheafOfCategories.sectionOfObj eH y' h₂ := by
     rintro y _ rfl _ _
     rfl
   exact key _ _ (h z).symm _ _
@@ -133,7 +135,7 @@ end RepresentingMap
 
 section Comparison
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (e : StacksRepresentableCFG.EquivalenceOver (quotientStack G).p 𝒳.val.val.p)
@@ -146,28 +148,28 @@ category of the arrow space over `T`, that is an arrow `r` of the groupoid over 
 isomorphism of Stacks 044S between the images of `s r` and `t r`, carried to `𝒳`. -/
 noncomputable def quotientStackModelArrowComparison :
     (fibredCategory B S hS G.arrows.obj).val.obj ⥤
-      TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p
+      CategoryTheory.TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p
         (fibredCategory B S hS G.objects.obj).val.p 𝒳.val.val.p
         (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom.hom.toFunctor
         (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom.hom.toFunctor :=
   (ULiftHom.up : _ ⥤ ULiftHom.{u + 1} _) ⋙ arrowToRelativeProduct G ⋙
-    TwoFibreProductOver.precomposeSnd (pT := (liftedFibredCategory G.objects).p)
+    CategoryTheory.TwoFibreProductOver.precomposeSnd (pT := (liftedFibredCategory G.objects).p)
       (p𝒜' := (liftedFibredCategory G.objects).p)
       (p𝒜 := (fibredCategory B S hS G.objects.obj).val.p) (pℬ := (quotientStack G).p)
       (liftedQuotientStackProjection G).toFunctor (quotientStackProjection G).toFunctor
       (liftedFibredCategoryDown G.objects).toFunctor rfl ⋙
-    TwoFibreProductOver.precomposeFst (liftedFibredCategory G.objects).p
+    CategoryTheory.TwoFibreProductOver.precomposeFst (liftedFibredCategory G.objects).p
       (fibredCategory B S hS G.objects.obj).val.p (fibredCategory B S hS G.objects.obj).val.p
       (quotientStack G).p (quotientStackProjection G).toFunctor
       (quotientStackProjection G).toFunctor (liftedFibredCategoryDown G.objects).toFunctor rfl ⋙
-    TwoFibreProductOver.mapBase (pT := (fibredCategory B S hS G.objects.obj).val.p)
+    CategoryTheory.TwoFibreProductOver.mapBase (pT := (fibredCategory B S hS G.objects.obj).val.p)
       (p𝒜 := (fibredCategory B S hS G.objects.obj).val.p)
       (quotientStackProjection G).toFunctor (quotientStackProjection G).toFunctor
       e.hom.functor e.hom.w
 
 /-- The comparison functor lies strictly over the site. -/
 theorem quotientStackModelArrowComparison_comp_structureFunctor :
-    quotientStackModelArrowComparison G 𝒳 e ⋙ TwoFibreProductOver.structureFunctor _ _ _ _ _ =
+    quotientStackModelArrowComparison G 𝒳 e ⋙ CategoryTheory.TwoFibreProductOver.structureFunctor _ _ _ _ _ =
       (fibredCategory B S hS G.arrows.obj).val.p :=
   rfl
 
@@ -175,25 +177,25 @@ theorem quotientStackModelArrowComparison_comp_structureFunctor :
 space to the 2-fibre product `U ×_𝒳 U` of the atlas with itself is an equivalence. -/
 instance isEquivalence_quotientStackModelArrowComparison :
     (quotientStackModelArrowComparison G 𝒳 e).IsEquivalence := by
-  have hlift : (liftedFibredCategory G.objects).p.IsFiberedInGroupoids :=
+  have hlift : (CategoryTheory.Functor.IsFiberedInGroupoids (liftedFibredCategory G.objects).p) :=
     isFiberedInGroupoids_uliftHom _ (fibredCategory B S hS G.objects.obj).property
-  have hfib : (fibredCategory B S hS G.objects.obj).val.p.IsFiberedInGroupoids :=
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids (fibredCategory B S hS G.objects.obj).val.p) :=
     (fibredCategory B S hS G.objects.obj).property
   have h1 : (ULiftHom.up : (fibredCategory B S hS G.arrows.obj).val.obj ⥤
       ULiftHom.{u + 1} _).IsEquivalence := ULiftHom.equiv.isEquivalence_functor
   have h2 := isEquivalence_arrowToRelativeProduct G
-  have h3 := TwoFibreProductOver.isEquivalence_precomposeSnd
+  have h3 := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeSnd
     (pT := (liftedFibredCategory G.objects).p) (pℬ := (quotientStack G).p)
     (G := (liftedQuotientStackProjection G).toFunctor) (F := (quotientStackProjection G).toFunctor)
     (a := (liftedFibredCategoryDown G.objects).toFunctor) hlift hlift hfib rfl
     (quotientStackProjection G).w
-  have h4 := TwoFibreProductOver.isEquivalence_precomposeFst (liftedFibredCategory G.objects).p
+  have h4 := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst (liftedFibredCategory G.objects).p
       (fibredCategory B S hS G.objects.obj).val.p (fibredCategory B S hS G.objects.obj).val.p
       (quotientStack G).p (quotientStackProjection G).toFunctor
       (quotientStackProjection G).toFunctor (liftedFibredCategoryDown G.objects).toFunctor rfl
       hfib hlift hfib inferInstance (quotientStackProjection G).w
   have : e.hom.functor.IsEquivalence := e.toEquivalence.isEquivalence_functor
-  have h5 := TwoFibreProductOver.isEquivalence_mapBase
+  have h5 := CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase
     (pT := (fibredCategory B S hS G.objects.obj).val.p)
     (p𝒜 := (fibredCategory B S hS G.objects.obj).val.p)
     (G := (quotientStackProjection G).toFunctor) (F := (quotientStackProjection G).toFunctor)
@@ -223,7 +225,7 @@ theorem localEssSurj_quotientStackModelProjection (U : BigFppfOver B S hS)
     ∃ R ∈ BigFppfOver.topology B S hS U,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
         ∃ z : (fibredCategory B S hS G.objects.obj).val.obj,
-          ∃ φ : (CatFiberedInGroupoids.homFunctor
+          ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor
               (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom).obj z ⟶ q.val,
             𝒳.val.val.p.IsHomLift k φ := by
   have hy : (quotientStack G).p.obj (e.inv.functor.obj q.val) = U :=
@@ -233,7 +235,7 @@ theorem localEssSurj_quotientStackModelProjection (U : BigFppfOver B S hS)
   obtain ⟨z, φ, hφ⟩ := h hk
   refine ⟨ULiftHom.objDown.{u + 1, u + 1} z, e.hom.functor.map φ ≫ e.counitIso.hom.app q.val, ?_⟩
   have h1 : 𝒳.val.val.p.IsHomLift k (e.hom.functor.map φ) :=
-    Functor.isHomLift_map_of_comp_eq e.hom.w k φ
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq e.hom.w k φ
   have h2 : 𝒳.val.val.p.IsHomLift (𝟙 (𝒳.val.val.p.obj q.val)) (e.counitIso.hom.app q.val) :=
     e.isHomLift_counitIso_hom_app q.val
   exact IsHomLift.comp_lift_id_right' 𝒳.val.val.p k (e.hom.functor.map φ) (𝒳.val.val.p.obj q.val)
@@ -241,13 +243,13 @@ theorem localEssSurj_quotientStackModelProjection (U : BigFppfOver B S hS)
 
 /-- The comparison functor is an equivalence over the site, in the sense of Stacks 003Z (2). -/
 theorem nonempty_isEquivalenceOver_quotientStackModelArrowComparison :
-    Nonempty (Functor.IsEquivalenceOver (fibredCategory B S hS G.arrows.obj).val.p
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (fibredCategory B S hS G.arrows.obj).val.p
       (twoFibreProduct B S hS 𝒳.val (fibredCategory B S hS G.objects.obj)
         (fibredCategory B S hS G.objects.obj)
         (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom.hom
         (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom.hom).val.p
       (quotientStackModelArrowComparison G 𝒳 e)) := by
-  obtain ⟨F, hF, eu, ec, hη, hε⟩ := Functor.IsFiberedInGroupoids.isEquivalence_over _ _
+  obtain ⟨F, hF, eu, ec, hη, hε⟩ := CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over _ _
     (fibredCategory B S hS G.arrows.obj).property
     (twoFibreProduct B S hS 𝒳.val (fibredCategory B S hS G.objects.obj)
         (fibredCategory B S hS G.objects.obj)
@@ -289,7 +291,7 @@ noncomputable def quotientStackModelArrowEquivalenceOver :
         (fibredCategory B S hS G.objects.obj)
         (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom.hom
         (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom.hom).val.p
-      (presheafOfCategories (G.arrows.obj ⋙ typeToCat)).p :=
+      (CategoryTheory.presheafOfCategories (G.arrows.obj ⋙ typeToCat)).p :=
   (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
     (quotientStackModelArrowComparison_comp_structureFunctor G 𝒳 e)
     (nonempty_isEquivalenceOver_quotientStackModelArrowComparison G 𝒳 e).some).symm
@@ -376,15 +378,15 @@ theorem hasRelativeProperty_quotientStackModelProjection
       (isRepresentableByAlgebraicSpaces_quotientStackModelProjection G 𝒳 e) := by
   refine hasRelativeProperty_of_prop_representingMap_of_localEssSurj B S hS P _ _ _ _ _ _
     (localEssSurj_quotientStackModelProjection G 𝒳 e)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom
       (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
     G.arrows.obj G.objects.obj G.arrows.property G.objects.property
     (quotientStackModelArrowEquivalenceOver G 𝒳 e)
     (StacksRepresentableCFG.EquivalenceOver.refl _) ?_
   have h := representingMap_eq_source_of_obj_eq G 𝒳 e
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom
       (quotientStackModelProjection.{u, w} B S hS A G 𝒳 e).hom).fst (fun _ => rfl)
   have hP' : P (ObjectProperty.homMk G.source.hom :
@@ -435,30 +437,30 @@ end Comparison
 
 section Terminal
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A presheaf representing the final object of the 2-category is a final presheaf.** Every
 section over `V` is named by the unique object of the fibre of the final object over `V`. -/
 noncomputable def isTerminal_of_equivalenceOver_terminalCFG
     (H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eH : StacksRepresentableCFG.EquivalenceOver (terminalCFG B S hS).val.p
-      (presheafOfCategories (H ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p) :
     IsTerminal H := by
   have key : ∀ (V : BigFppfOver B S hS) (z : BigFppfOver B S hS)
       (hz : (terminalCFG B S hS).val.p.obj z = V),
-      PresheafOfCategories.sectionOfObj eH z hz = PresheafOfCategories.sectionOfObj eH V rfl := by
+      CategoryTheory.PresheafOfCategories.sectionOfObj eH z hz = CategoryTheory.PresheafOfCategories.sectionOfObj eH V rfl := by
     rintro V z rfl
     rfl
   have hsub : ∀ (V : (BigFppfOver B S hS)ᵒᵖ) (a b : H.obj V), a = b := by
     intro V a b
-    have ha := PresheafOfCategories.sectionOfObj_inv_obj eH
-      (⟨V.unop, Discrete.mk a⟩ : (presheafOfCategories (H ⋙ typeToCat)).obj)
-    have hb := PresheafOfCategories.sectionOfObj_inv_obj eH
-      (⟨V.unop, Discrete.mk b⟩ : (presheafOfCategories (H ⋙ typeToCat)).obj)
+    have ha := CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eH
+      (⟨V.unop, Discrete.mk a⟩ : (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).obj)
+    have hb := CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eH
+      (⟨V.unop, Discrete.mk b⟩ : (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).obj)
     exact (((key V.unop _ _).symm.trans ha).symm.trans ((key V.unop _ _).symm.trans hb))
   refine IsTerminal.ofUniqueHom
     (fun X => (Space.baseTerminal_yonedaIsTerminal B S hS).from X ≫
-      yonedaEquiv.symm (PresheafOfCategories.sectionOfObj eH (Space.baseTerminal B S hS) rfl))
+      yonedaEquiv.symm (CategoryTheory.PresheafOfCategories.sectionOfObj eH (Space.baseTerminal B S hS) rfl))
     (fun X m => ?_)
   ext V x
   exact hsub _ _ _
@@ -467,7 +469,7 @@ end Terminal
 
 section Diagonal
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (G : GroupoidInAlgebraicSpaces B S hS (Space.terminalSpace B S hS))
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
@@ -508,28 +510,28 @@ theorem hasRelativeProperty_diagonal_iff_sourceTarget
   let π := (quotientStackModelProjection.{u, w} B S hS _ G 𝒳 e).hom
   let D := relativeDiagonalSquare.{u, u, u} B S hS 𝒰 𝒰 𝒳.val π π
   let t𝒰 : 𝒰 ⟶ terminalCFG B S hS := Bicategory.InducedBicategory.mkHom (toTerminalCFG B S hS 𝒰)
-  let Q₀ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} t𝒰 t𝒰
+  let Q₀ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} t𝒰 t𝒰
   have : (twoFibreProductStructureFunctor B S hS 𝒰 𝒰 (terminalCFG B S hS) t𝒰 t𝒰).IsFibered :=
     Q₀.pt.property.isFibered
   have hpb := isPullback_representingMap_twoFibreProductSquare B S hS 𝒰 𝒰 (terminalCFG B S hS)
     G.objects.obj G.objects.obj H (StacksRepresentableCFG.EquivalenceOver.refl _)
     (StacksRepresentableCFG.EquivalenceOver.refl _) eH t𝒰 t𝒰 W eW
   -- the two components of the representing morphism of `U ×_𝒳 U ⟶ U × U` are `s` and `t`
-  let pr₁ : CatFiberedInGroupoids.product 𝒰 𝒰 ⟶ 𝒰 := Q₀.fst
+  let pr₁ : CategoryTheory.CatFiberedInGroupoids.product 𝒰 𝒰 ⟶ 𝒰 := Q₀.fst
   have hs := representingMap_comp B S hS G.arrows.obj W G.objects.obj
     (quotientStackModelArrowEquivalenceOver G 𝒳 e) eW
     (StacksRepresentableCFG.EquivalenceOver.refl _) D.fst pr₁
   rw [representingMap_eq_source_of_obj_eq G 𝒳 e (D.fst ≫ pr₁) (fun _ => rfl)] at hs
-  let pr₂ : CatFiberedInGroupoids.product 𝒰 𝒰 ⟶ 𝒰 := Q₀.snd
+  let pr₂ : CategoryTheory.CatFiberedInGroupoids.product 𝒰 𝒰 ⟶ 𝒰 := Q₀.snd
   have ht := representingMap_comp B S hS G.arrows.obj W G.objects.obj
     (quotientStackModelArrowEquivalenceOver G 𝒳 e) eW
     (StacksRepresentableCFG.EquivalenceOver.refl _) D.fst pr₂
   rw [representingMap_eq_target_of_obj_eq G 𝒳 e (D.fst ≫ pr₂) (fun _ => rfl)] at ht
   -- `W` is the product `U ×_S U`, both being pullbacks over a final presheaf
   have hpb₂ : IsPullback
-      (representingMap B S hS (CatFiberedInGroupoids.product 𝒰 𝒰) 𝒰 W G.objects.obj eW
+      (representingMap B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒰 𝒰) 𝒰 W G.objects.obj eW
         (StacksRepresentableCFG.EquivalenceOver.refl _) pr₁)
-      (representingMap B S hS (CatFiberedInGroupoids.product 𝒰 𝒰) 𝒰 W G.objects.obj eW
+      (representingMap B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒰 𝒰) 𝒰 W G.objects.obj eW
         (StacksRepresentableCFG.EquivalenceOver.refl _) pr₂)
       G.objectsToBase.hom G.objectsToBase.hom := by
     have hT : IsTerminal H := isTerminal_of_equivalenceOver_terminalCFG H eH
@@ -564,7 +566,7 @@ theorem hasRelativeProperty_diagonal_iff_sourceTarget
       (isRepresentableByAlgebraicSpaces_diagonal_algebraicStack.{u, w} B S hS 𝒳))
     G.arrows.obj W G.arrows.property hW (quotientStackModelArrowEquivalenceOver G 𝒳 e) eW
   exact ⟨fun hΔ => key.mpr (hbridge.mp (hasRelativeProperty_baseChange.{u, u, u} B S hS P 𝒳.val
-      _ _ _ (CatFiberedInGroupoids.productMap π π) D
+      _ _ _ (CategoryTheory.CatFiberedInGroupoids.productMap π π) D
       (isTwoFibreProduct_relativeDiagonalSquare.{u, u, u} B S hS 𝒰 𝒰 𝒳.val π π) _ hΔ)),
     fun hP => hasRelativeProperty_diagonal_of_localEssSurj.{u, u} B S hS P 𝒰 𝒰 𝒳.val π π _
       (localEssSurj_quotientStackModelProjection G 𝒳 e)
@@ -575,3 +577,4 @@ end Diagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

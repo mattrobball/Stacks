@@ -32,15 +32,17 @@ the reductions.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y U : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
   (hZ : IsFirstOrderThickening B S hS X Z.val)
   (ρ : U ≅ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) (h : X ⟶ Y)
@@ -106,3 +108,4 @@ theorem restrictedFirstOrderExtensionIso_hom_comp_reduction :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

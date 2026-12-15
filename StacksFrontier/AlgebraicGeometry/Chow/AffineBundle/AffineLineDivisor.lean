@@ -97,7 +97,7 @@ theorem exists_pow_leadingCoeff_mul_eq_mul (I : Ideal A[X]) {f : A[X]} (hf : f �
   set s := f.leadingCoeff
   have hs0 : s ≠ 0 := leadingCoeff_ne_zero.mpr hf0
   set m := g.natDegree - f.natDegree
-  set q := C g.leadingCoeff * X ^ m * f with hq
+  set q := C g.leadingCoeff * _root_.Polynomial.X ^ m * f with hq
   set g' := C s * g - q with hg'
   have hg'I : g' ∈ I := I.sub_mem (I.mul_mem_left _ hg) (I.mul_mem_left _ hf)
   have hdegp : (C s * g).degree = g.natDegree := by
@@ -111,13 +111,13 @@ theorem exists_pow_leadingCoeff_mul_eq_mul (I : Ideal A[X]) {f : A[X]} (hf : f �
     simp only [hq, leadingCoeff_mul, leadingCoeff_C, leadingCoeff_X_pow, mul_one]
     ring
   by_cases hg'0 : g' = 0
-  · exact ⟨1, C g.leadingCoeff * X ^ m, by simpa using sub_eq_zero.mp hg'0⟩
+  · exact ⟨1, C g.leadingCoeff * _root_.Polynomial.X ^ m, by simpa using sub_eq_zero.mp hg'0⟩
   · have hlt : g'.degree < (C s * g).degree :=
       degree_sub_lt_left (by rw [hdegp, hdegq]) (mul_ne_zero (by simpa using hs0) hg0) hlc
     have hlt' : g'.natDegree < d := hd ▸ natDegree_lt_natDegree hg'0
       (by rwa [hdegp, ← degree_eq_natDegree hg0] at hlt)
     obtain ⟨N, h, hN⟩ := ih _ hlt' g' rfl hg'I
-    refine ⟨N + 1, h + C s ^ N * (C g.leadingCoeff * X ^ m), ?_⟩
+    refine ⟨N + 1, h + C s ^ N * (C g.leadingCoeff * _root_.Polynomial.X ^ m), ?_⟩
     rw [hg', hq] at hN
     linear_combination hN
 
@@ -276,7 +276,7 @@ theorem exists_principalCycle_polyBasicOpen_eq_single [IsNoetherianRing A]
     (q : Spec (CommRingCat.of (Polynomial A)))
     (hq : q.asIdeal.comap (C : A →+* Polynomial A) = ⊥) (hq0 : q.asIdeal ≠ ⊥) :
     ∃ s : A, s ≠ 0 ∧ ∃ hqs : q ∈ polyBasicOpen s,
-      ∀ [IsIntegral (polyBasicOpen s).toScheme] [IsLocallyNoetherian (polyBasicOpen s).toScheme],
+      ∀ [AlgebraicGeometry.IsIntegral (polyBasicOpen s).toScheme] [IsLocallyNoetherian (polyBasicOpen s).toScheme],
       ∃ g : (polyBasicOpen s).toScheme.functionField,
         g ≠ 0 ∧ principalCycle (polyBasicOpen s).toScheme g =
           @Function.locallyFinsuppWithin.single _ _ ℤ (Classical.decEq _) _

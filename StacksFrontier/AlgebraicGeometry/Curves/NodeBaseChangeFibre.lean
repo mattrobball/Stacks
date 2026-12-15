@@ -86,7 +86,7 @@ of a perfect field being separable in the sense of Tag 030O. -/
 theorem isNodalAlgebra_iff_isReduced_and_hasNodalQuadraticRelation
     (k : Type u) [Field k] [PerfectField k] (A : Type v) [CommRing A] [IsLocalRing A]
     [Algebra k A] :
-    IsNodalAlgebra k A ↔ IsReduced A ∧ HasNodalQuadraticRelation A :=
+    IsNodalAlgebra k A ↔ _root_.IsReduced A ∧ HasNodalQuadraticRelation A :=
   ⟨fun h => ⟨h.2.1, h.2.2⟩,
     fun h => ⟨Algebra.isTranscendentalSeparable_of_perfectField k (ResidueField A), h.1, h.2⟩⟩
 

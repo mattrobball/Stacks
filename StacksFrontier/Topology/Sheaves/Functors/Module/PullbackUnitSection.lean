@@ -46,6 +46,7 @@ two readings of the adjunction.
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
@@ -74,3 +75,4 @@ theorem pullbackObjUnitToUnit_val_app_unit (V : Opens Y.carrier)
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

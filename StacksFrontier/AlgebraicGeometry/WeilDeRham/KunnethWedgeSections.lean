@@ -44,7 +44,7 @@ pure tensors of pulled-back unit sections, which determine morphisms out of the 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.Cohomology.BoxKunneth
-open RingedSpaceModuleAdjunction AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open scoped TensorProduct Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
@@ -60,8 +60,8 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 morphism `h` of inverse-image ringed spaces equal to the one attached to the square. -/
 def pullbackFormsNatOfEq (h : inverseImageBase f' ⟶ inverseImageBase f)
     (e : inverseImageBaseMap g' f' f g w = h) :
-    ((_root_.pullback h).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Scheme.Hom.deRhamComplex f) ⟶ Scheme.Hom.deRhamComplex f' := by
+    ((pullback h).mapHomologicalComplex (ComplexShape.up ℕ)).obj
+        (AlgebraicGeometry.Scheme.Hom.deRhamComplex f) ⟶ AlgebraicGeometry.Scheme.Hom.deRhamComplex f' := by
   subst e
   exact deRhamPullbackChain g' f' f g w
 
@@ -69,11 +69,11 @@ def pullbackFormsNatOfEq (h : inverseImageBase f' ⟶ inverseImageBase f)
 up to the identification of the opens `h⁻¹U` and `g'⁻¹U`. -/
 theorem pullbackFormsNatOfEq_f_pullbackUnitSection (h : inverseImageBase f' ⟶ inverseImageBase f)
     (e : inverseImageBaseMap g' f' f g w = h) (p : ℕ) (U : (Opens X.carrier)ᵒᵖ)
-    (s : ((Scheme.Hom.deRhamComplex f).X p).val.obj U) :
-    HEq (((pullbackFormsNatOfEq g' f' f g w h e).f p).val.app ((opensMap h).op.obj U)
+    (s : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p).val.obj U) :
+    HEq (((pullbackFormsNatOfEq g' f' f g w h e).f p).val.app ((RingedSpaceModuleAdjunction.opensMap h).op.obj U)
         (Stacks.PullbackUnitGenerators.pullbackUnitSection h
-          ((Scheme.Hom.deRhamComplex f).X p) U s))
-      (Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop s) := by
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p) U s))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback g' f f' g w (p : ℤ) U.unop s) := by
   subst e
   exact heq_of_eq (SheafOfModules.GradedAlgebra.homEquiv_symm_val_app_unit
     (inverseImageBaseMap g' f' f g w) (formsPushforward g' f' f g w p) U s)
@@ -117,79 +117,79 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 unit section of a relative `p`-form `s` of `X / S` to its pullback
 `Scheme.Hom.deRhamBoxLeftPullback a b p U s`. -/
 theorem fstFormsNat_pullbackUnitSection (p : ℕ) (U : X.Opens)
-    (s : ((Scheme.Hom.deRhamComplex a).X p).val.obj (op U)) :
+    (s : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex a).X p).val.obj (op U)) :
     ((pullbackFormsNatOfEq (pullback.fst a b) (pullback.fst a b ≫ a) a (𝟙 S) (fst_comp_eq a b)
           (fstProjection a b)
           (inverseImageBaseMap_eq_fstProjection a b (fst_comp_eq a b))).f p).val.app
-        ((opensMap (fstProjection a b)).op.obj (op U))
+        ((RingedSpaceModuleAdjunction.opensMap (fstProjection a b)).op.obj (op U))
       (Stacks.PullbackUnitGenerators.pullbackUnitSection (fstProjection a b)
-        ((Scheme.Hom.deRhamComplex a).X p) (op U) s) =
-    Scheme.Hom.deRhamBoxLeftPullback a b (p : ℤ) U s :=
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex a).X p) (op U) s) =
+    AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback a b (p : ℤ) U s :=
   eq_of_heq (pullbackFormsNatOfEq_f_pullbackUnitSection _ _ _ _ _ _ _ p (op U) s)
 
 /-- The comparison map of `q`-forms along the second projection of `X ×_S Y` sends the pullback
 unit section of a relative `q`-form `t` of `Y / S` to its pullback
 `Scheme.Hom.deRhamBoxRightPullback a b q V t`, as a heterogeneous equality. -/
 theorem sndFormsNat_pullbackUnitSection (q : ℕ) (V : Y.Opens)
-    (t : ((Scheme.Hom.deRhamComplex b).X q).val.obj (op V)) :
+    (t : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex b).X q).val.obj (op V)) :
     HEq (((pullbackFormsNatOfEq (pullback.snd a b) (pullback.fst a b ≫ a) b (𝟙 S)
           (snd_comp_eq a b) (sndProjection a b)
           (inverseImageBaseMap_eq_sndProjection a b (snd_comp_eq a b))).f q).val.app
-        ((opensMap (sndProjection a b)).op.obj (op V))
+        ((RingedSpaceModuleAdjunction.opensMap (sndProjection a b)).op.obj (op V))
       (Stacks.PullbackUnitGenerators.pullbackUnitSection (sndProjection a b)
-        ((Scheme.Hom.deRhamComplex b).X q) (op V) t))
-    (Scheme.Hom.deRhamBoxRightPullback a b (q : ℤ) V t) :=
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex b).X q) (op V) t))
+    (AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback a b (q : ℤ) V t) :=
   pullbackFormsNatOfEq_f_pullbackUnitSection _ _ _ _ _ _ _ q (op V) t
 
 
 /-- **The wedge product of the pulled-back forms, on the pure tensor of the two pulled-back
 unit sections.** -/
-theorem formProduct_heq_tensorEvalMap_wedgeProduct (p q : ℕ) (W : (pullback a b).Opens)
-    (V : X.Opens) (V' : Y.Opens) (s : ((Scheme.Hom.deRhamComplex a).X p).val.obj (op V))
-    (t : ((Scheme.Hom.deRhamComplex b).X q).val.obj (op V'))
+theorem formProduct_heq_tensorEvalMap_wedgeProduct (p q : ℕ) (W : (Limits.pullback a b).Opens)
+    (V : X.Opens) (V' : Y.Opens) (s : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex a).X p).val.obj (op V))
+    (t : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex b).X q).val.obj (op V'))
     (h₁ : W ≤ pullback.fst a b ⁻¹ᵁ V) (h₂ : W ≤ pullback.snd a b ⁻¹ᵁ V')
-    (i' : (opensMap (sndProjection a b)).op.obj (op V') ⟶ op W) :
+    (i' : (RingedSpaceModuleAdjunction.opensMap (sndProjection a b)).op.obj (op V') ⟶ op W) :
     HEq (AlgebraicGeometry.SheafOfModules.formProduct
-        (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)) p q (op W)
-        (((Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (p : ℤ)).presheaf.map
-          (homOfLE h₁).op).hom (Scheme.Hom.deRhamBoxLeftPullback a b (p : ℤ) V s))
-        (((Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (q : ℤ)).presheaf.map
-          (homOfLE h₂).op).hom (Scheme.Hom.deRhamBoxRightPullback a b (q : ℤ) V' t)))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)) p q (op W)
+        (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (p : ℤ)).presheaf.map
+          (homOfLE h₁).op).hom (AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback a b (p : ℤ) V s))
+        (((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst a b ≫ a) (q : ℤ)).presheaf.map
+          (homOfLE h₂).op).hom (AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback a b (q : ℤ) V' t)))
       (Stacks.PullbackUnitGenerators.tensorEvalMap (Z := inverseImageBase (pullback.fst a b ≫ a))
-        (M := (Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p)
-        (N := (Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X q)
-        (C := (Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X (p + q))
+        (M := (AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p)
+        (N := (AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X q)
+        (C := (AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X (p + q))
         (HomologicalComplex.ιMapBifunctor
           (AlgebraicGeometry.SheafOfModules.deRhamComplex
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
           (AlgebraicGeometry.SheafOfModules.deRhamComplex
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} _) (ComplexShape.up ℕ)
           p q (p + q) rfl ≫
         (AlgebraicGeometry.SheafOfModules.wedgeProduct
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))).f (p + q)) (op W)
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))).f (p + q)) (op W)
         ((((pullbackFormsNatOfEq (pullback.fst a b) (pullback.fst a b ≫ a) a (𝟙 S)
             (fst_comp_eq a b) (fstProjection a b)
             (inverseImageBaseMap_eq_fstProjection a b (fst_comp_eq a b))).f p).val.app
             (op W)).hom
-          ((((modulePullback (fstProjection a b)).obj ((Scheme.Hom.deRhamComplex a).X p)).val.map
+          ((((modulePullback (fstProjection a b)).obj ((AlgebraicGeometry.Scheme.Hom.deRhamComplex a).X p)).val.map
             (homOfLE h₁).op).hom
             (Stacks.PullbackUnitGenerators.pullbackUnitSection (fstProjection a b)
-              ((Scheme.Hom.deRhamComplex a).X p) (op V) s)) ⊗ₜ
+              ((AlgebraicGeometry.Scheme.Hom.deRhamComplex a).X p) (op V) s)) ⊗ₜ
         (((pullbackFormsNatOfEq (pullback.snd a b) (pullback.fst a b ≫ a) b (𝟙 S)
             (snd_comp_eq a b) (sndProjection a b)
             (inverseImageBaseMap_eq_sndProjection a b (snd_comp_eq a b))).f q).val.app
             (op W)).hom
-          ((((modulePullback (sndProjection a b)).obj ((Scheme.Hom.deRhamComplex b).X q)).val.map
+          ((((modulePullback (sndProjection a b)).obj ((AlgebraicGeometry.Scheme.Hom.deRhamComplex b).X q)).val.map
             i').hom
             (Stacks.PullbackUnitGenerators.pullbackUnitSection (sndProjection a b)
-              ((Scheme.Hom.deRhamComplex b).X q) (op V') t)))) := by
+              ((AlgebraicGeometry.Scheme.Hom.deRhamComplex b).X q) (op V') t)))) := by
   have e₁ := app_map_apply_of_eq ((pullbackFormsNatOfEq (pullback.fst a b) (pullback.fst a b ≫ a) a
       (𝟙 S) (fst_comp_eq a b) (fstProjection a b)
       (inverseImageBaseMap_eq_fstProjection a b (fst_comp_eq a b))).f p) (homOfLE h₁).op
@@ -208,36 +208,36 @@ theorem formProduct_heq_tensorEvalMap_wedgeProduct (p q : ℕ) (W : (pullback a 
 equals the tensor product of the comparison maps of `p`-forms and `q`-forms along the two
 projections, followed by the wedge product into `m`-forms of `X ×_S Y` over `S`. -/
 theorem relativeBoxComparison_deRhamBoxWedgeHom (p q m : ℕ) (h : p + q = m) :
-    relativeBoxComparison a b ((Scheme.Hom.deRhamDiffOpComplex a).X p)
-        ((Scheme.Hom.deRhamDiffOpComplex b).X q) ≫
+    relativeBoxComparison a b ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).X p)
+        ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b).X q) ≫
       (toInverseImageModules (pullback.fst a b ≫ a)).map
-        (Scheme.Hom.deRhamBoxWedgeHom a b m p q h) =
+        (AlgebraicGeometry.Scheme.Hom.deRhamBoxWedgeHom a b m p q h) =
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).map
         ((pullbackFormsNatOfEq (pullback.fst a b) (pullback.fst a b ≫ a) a (𝟙 S) (fst_comp_eq a b)
           (fstProjection a b)
           (inverseImageBaseMap_eq_fstProjection a b (fst_comp_eq a b))).f p)).app
-        ((rightRelativeInverseImage a b).obj ((Scheme.Hom.deRhamDiffOpComplex b).X q)) ≫
+        ((rightRelativeInverseImage a b).obj ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b).X q)) ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
-          ((Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p)).map
+          ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (pullback.fst a b ≫ a)).X p)).map
         ((pullbackFormsNatOfEq (pullback.snd a b) (pullback.fst a b ≫ a) b (𝟙 S) (snd_comp_eq a b)
           (sndProjection a b) (inverseImageBaseMap_eq_sndProjection a b (snd_comp_eq a b))).f q)) ≫
       (HomologicalComplex.ιMapBifunctor
         (AlgebraicGeometry.SheafOfModules.deRhamComplex
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
         (AlgebraicGeometry.SheafOfModules.deRhamComplex
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))))
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} _) (ComplexShape.up ℕ)
         p q m h ≫
       (AlgebraicGeometry.SheafOfModules.wedgeProduct
-          (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))).f m) := by
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst a b ≫ a)))).f m) := by
   subst h
   refine relativeInverseImageTensor_hom_ext a b _ _ (fun U x y hx hy => ?_)
   obtain ⟨V, i, s, rfl⟩ := hx
@@ -251,13 +251,13 @@ theorem relativeBoxComparison_deRhamBoxWedgeHom (p q m : ℕ) (h : p + q = m) :
       (pullback.fst a b ≫ a) pullback.condition.symm V') ▸ i'.unop.le
   have hi : ((homOfLE h₁).op : op (pullback.fst a b ⁻¹ᵁ V) ⟶ op W) = i := Subsingleton.elim _ _
   subst hi
-  have hL₁ := relativeBoxComparison_tmul a b ((Scheme.Hom.deRhamDiffOpComplex a).X p)
-    ((Scheme.Hom.deRhamDiffOpComplex b).X q) V s V' t W h₁ h₂ i' _ _ rfl
+  have hL₁ := relativeBoxComparison_tmul a b ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).X p)
+    ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex b).X q) V s V' t W h₁ h₂ i' _ _ rfl
     rfl _ _ HEq.rfl HEq.rfl _ HEq.rfl
-  have hL₂ := Scheme.Hom.deRhamBoxWedgeHom_externalTensorSection a b (p + q) p q rfl s t W h₁ h₂
+  have hL₂ := AlgebraicGeometry.Scheme.Hom.deRhamBoxWedgeHom_externalTensorSection a b (p + q) p q rfl s t W h₁ h₂
   have hL := (Stacks.BoxKunnethSections.tensorEvalMap_comp_tmul _ _ W _ _).trans
     ((congrArg (fun z => (((toInverseImageModules (pullback.fst a b ≫ a)).map
-      (Scheme.Hom.deRhamBoxWedgeHom a b (p + q) p q rfl)).val.app (op W)).hom z) hL₁).trans hL₂)
+      (AlgebraicGeometry.Scheme.Hom.deRhamBoxWedgeHom a b (p + q) p q rfl)).val.app (op W)).hom z) hL₁).trans hL₂)
   refine hL.trans (Eq.trans ?_
     (Stacks.BoxKunnethSections.tensorEvalMap_tensorSheafMap_comp _ _ _ W _ _).symm)
   exact eq_of_heq ((Stacks.DeRhamSmooth.sheafOfModules_eqToHom_val_app_heq _ _ _).trans

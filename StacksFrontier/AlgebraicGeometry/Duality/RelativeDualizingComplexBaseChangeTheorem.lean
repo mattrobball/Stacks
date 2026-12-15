@@ -43,9 +43,10 @@ change is a generator (the affine case, Stacks 0E2F), and `R ℰom(𝒪_{U'}, L 
 * [Stacks Project, Tag 0E2Y](https://stacks.math.columbia.edu/tag/0E2Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect
 open Stacks.Duality.TwistedInverseImageDuality
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -57,9 +58,10 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-  (hpb : IsPullback g' f' f g) [Flat f] [LocallyOfFinitePresentation f]
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+  (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
   (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb)
 
@@ -75,8 +77,8 @@ theorem isIso_pull_diagonalAction_baseChange_chart (K : DerivedCategory X.Module
         (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
     (φ : D'.diagonalObject ≅ (pull w).obj D.diagonalObject)
     (ψ : (pull w).obj (D.derivedPullbackProj K) ≅ D'.derivedPullbackProj (baseChangeComplex g' K))
-    (V : S.Opens) (hV : IsAffineOpen V) (U : X.Opens) (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
-    (V' : S'.Opens) (hV' : IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V) :
+    (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
+    (V' : S'.Opens) (hV' : AlgebraicGeometry.IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V) :
     IsIso ((pull (D'.restrictInclusion
       (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι)).map
         (D'.diagonalAction (baseChangeComplex g' K) (φ.hom ≫ (pull w).map ξ ≫ ψ.hom))) := by
@@ -102,9 +104,10 @@ theorem isIso_pull_diagonalAction_baseChange_chart (K : DerivedCategory X.Module
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 namespace AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-  [Flat f] [LocallyOfFinitePresentation f]
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Base change of a relative dualizing complex, through any identifications.** For a
 relative dualizing complex `(K, ξ)` for `f` relative to `W`, a diagonal open `W'` of `f'` with
@@ -122,18 +125,18 @@ theorem baseChange_of_iso (hpb : IsPullback g' f' f g) {D : DiagonalOpen f}
     (φ : D'.diagonalObject ≅ (pull w).obj D.diagonalObject)
     (ψ : (pull w).obj (D.derivedPullbackProj K) ≅
       D'.derivedPullbackProj (DiagonalOpen.baseChangeComplex g' K)) :
-    haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb (inferInstance : Flat f)
-    haveI : LocallyOfFinitePresentation f' :=
-      MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb
-        (inferInstance : LocallyOfFinitePresentation f)
+    haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb (inferInstance : AlgebraicGeometry.Flat f)
+    haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb
+        (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation f)
     IsRelativeDualizingComplex f'
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S'.toRingedSpace f'.base)) D'
       (DiagonalOpen.baseChangeComplex g' K) (φ.hom ≫ (pull w).map ξ ≫ ψ.hom) := by
-  have : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb (inferInstance : Flat f)
-  have : LocallyOfFinitePresentation f' :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb
-      (inferInstance : LocallyOfFinitePresentation f)
+  have : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb (inferInstance : AlgebraicGeometry.Flat f)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb
+      (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation f)
   constructor
   · exact isPerfectRelativeTo_derivedPullback hpb K hK.isPerfectRelativeTo
   · exact DiagonalOpen.isIso_diagonalAction_of_charts hpb D' _ _
@@ -158,10 +161,10 @@ theorem baseChange (hpb : IsPullback g' f' f g) {D : DiagonalOpen f}
         (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
     (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
     (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb) :
-    haveI : Flat f' := MorphismProperty.of_isPullback (P := @Flat) hpb (inferInstance : Flat f)
-    haveI : LocallyOfFinitePresentation f' :=
-      MorphismProperty.of_isPullback (P := @LocallyOfFinitePresentation) hpb
-        (inferInstance : LocallyOfFinitePresentation f)
+    haveI : AlgebraicGeometry.Flat f' := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb (inferInstance : AlgebraicGeometry.Flat f)
+    haveI : AlgebraicGeometry.LocallyOfFinitePresentation f' :=
+      MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hpb
+        (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation f)
     IsRelativeDualizingComplex f'
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S'.toRingedSpace f'.base)) D'
@@ -175,3 +178,4 @@ theorem baseChange (hpb : IsPullback g' f' f g) {D : DiagonalOpen f}
 end AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
 
 end
+end Stacks

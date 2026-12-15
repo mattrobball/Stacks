@@ -91,8 +91,8 @@ variable {A B : Type u} {σ τ : Type u}
 /-- The comparison of module fibres: the localization of `φ` at a homogeneous prime of `ℬ` and
 its preimage. For the regular module this is `Localization.localRingHom`. -/
 def fibreMap (y : ProjectiveSpectrum ℬ)
-    (z : ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
-    ModuleFiber (M := B) ℬ y :=
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := B) ℬ y :=
   Localization.localRingHom
     (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal
     y.asHomogeneousIdeal.toIdeal φ.toRingHom rfl z
@@ -106,12 +106,12 @@ def fibreMap (y : ProjectiveSpectrum ℬ)
 
 omit [GradedRing 𝒜] [GradedRing ℬ] in
 /-- The image of an integer-graded piece under a homomorphism of graded rings. -/
-theorem map_mem_integerGrading {i : ℤ} {m : A} (hm : m ∈ integerGrading (S := A) 𝒜 i) :
-    φ m ∈ integerGrading (S := B) ℬ i := by
+theorem map_mem_integerGrading {i : ℤ} {m : A} (hm : m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 i) :
+    φ m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := B) ℬ i := by
   rcases le_or_gt 0 i with hi | hi
-  · simp only [integerGrading, hi, reduceIte, mem_homogeneousSubmodule] at hm ⊢
+  · simp only [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi, reduceIte, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hm ⊢
     exact φ.map_mem hm
-  · rw [integerGrading_neg _ _ hi, Submodule.mem_bot] at hm ⊢
+  · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg _ _ hi, Submodule.mem_bot] at hm ⊢
     rw [hm, map_zero]
 
 variable (n : ℤ)
@@ -121,16 +121,16 @@ degree-`n` fraction family on an open of `Proj 𝒜` is carried to one on any op
 mapping into it. -/
 def sectionFun (U : Opens (ProjectiveSpectrum.top 𝒜)) (V : Opens (ProjectiveSpectrum.top ℬ))
     (hUV : V.carrier ⊆ ProjectiveSpectrum.comap φ hφ ⁻¹' U.carrier)
-    (a : ∀ x : U, ModuleFiber (M := A) 𝒜 x.val) (y : V) : ModuleFiber (M := B) ℬ y.val :=
+    (a : ∀ x : U, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 x.val) (y : V) : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := B) ℬ y.val :=
   fibreMap φ hφ y.val (a ⟨ProjectiveSpectrum.comapFun φ hφ y.val, hUV y.property⟩)
 
 /-- The comparison carries degree-`n` fractions to degree-`n` fractions. -/
 theorem locallyModuleFraction_sectionFun (U : Opens (ProjectiveSpectrum.top 𝒜))
     (V : Opens (ProjectiveSpectrum.top ℬ))
     (hUV : V.carrier ⊆ ProjectiveSpectrum.comap φ hφ ⁻¹' U.carrier)
-    (a : ∀ x : U, ModuleFiber (M := A) 𝒜 x.val)
-    (ha : (locallyModuleFraction 𝒜 (twistGrading (S := A) 𝒜 n)).pred a) :
-    (locallyModuleFraction ℬ (twistGrading (S := B) ℬ n)).pred
+    (a : ∀ x : U, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 x.val)
+    (ha : (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n)).pred a) :
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction ℬ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n)).pred
       (sectionFun φ hφ U V hUV a) := by
   rintro ⟨p, hpV⟩
   obtain ⟨W, hmemW, iWU, k, m, s, hm, hs, hns, hfrac⟩ :=
@@ -143,15 +143,15 @@ theorem locallyModuleFraction_sectionFun (U : Opens (ProjectiveSpectrum.top 𝒜
 
 /-- The comparison on the sections of the twisting sheaves over an open and its preimage. -/
 def sectionsMap (U : Opens (ProjectiveSpectrum.top 𝒜)) :
-    moduleSections 𝒜 (twistGrading (S := A) 𝒜 n) U →
-      moduleSections ℬ (twistGrading (S := B) ℬ n)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) U →
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n)
         (U.comap (ProjectiveSpectrum.comap φ hφ)) :=
   fun a => ⟨sectionFun φ hφ U _ Set.Subset.rfl a.val,
     locallyModuleFraction_sectionFun φ hφ n U _ Set.Subset.rfl a.val a.property⟩
 
 /-- The value of the comparison of sections at a point. -/
 @[simp] theorem sectionsMap_apply (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : moduleSections 𝒜 (twistGrading (S := A) 𝒜 n) U)
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) U)
     (y : U.comap (ProjectiveSpectrum.comap φ hφ)) :
     (sectionsMap φ hφ n U a).val y = fibreMap φ hφ y.val (a.val ⟨_, y.property⟩) := rfl
 
@@ -159,7 +159,7 @@ def sectionsMap (U : Opens (ProjectiveSpectrum.top 𝒜)) :
 theorem fibreMap_smul (y : ProjectiveSpectrum ℬ)
     (u : Localization
       (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal.primeCompl)
-    (z : ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ y (u • z) =
       Localization.localRingHom
         (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal
@@ -172,7 +172,7 @@ scalar `c` acting over `U` acts, after comparison, as its image under the struct
 theorem fibreMap_val_smul (U : Opens (ProjectiveSpectrum.top 𝒜))
     (c : (ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj.obj (op U))
     (y : U.comap (ProjectiveSpectrum.comap φ hφ))
-    (z : ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y.val)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y.val)) :
     fibreMap φ hφ y.val (HomogeneousLocalization.val
         (c.val (⟨ProjectiveSpectrum.comapFun φ hφ y.val, y.property⟩ : U)) • z) =
       HomogeneousLocalization.val
@@ -187,19 +187,19 @@ theorem fibreMap_val_smul (U : Opens (ProjectiveSpectrum.top 𝒜))
 
 /-- The comparison morphism `𝒪_{Proj 𝒜}(n) ⟶ r_* 𝒪_{Proj ℬ}(n)`. -/
 def pushforwardTwistMap :
-    twistingSheaf 𝒜 n ⟶
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n ⟶
       (AlgebraicGeometry.Scheme.Modules.pushforward
-        (AlgebraicGeometry.Proj.map φ hφ)).obj (twistingSheaf ℬ n) := by
+        (AlgebraicGeometry.Proj.map φ hφ)).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n) := by
   letI : ∀ U, Module
       (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj U)
-      ((modulePresheaf 𝒜 (twistGrading (S := A) 𝒜 n)).obj U) :=
-    fun U => modulePresheafModule 𝒜 _ U
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheaf 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n)).obj U) :=
+    fun U => AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheafModule 𝒜 _ U
   letI : ∀ U, Module
       (((ProjectiveSpectrum.Proj.structureSheaf ℬ).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj U)
-      ((modulePresheaf ℬ (twistGrading (S := B) ℬ n)).obj U) :=
-    fun U => modulePresheafModule ℬ _ U
+      ((AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheaf ℬ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n)).obj U) :=
+    fun U => AlgebraicGeometry.ProjectiveSpectrum.Proj.modulePresheafModule ℬ _ U
   exact
     { val :=
         { app := fun U => ConcreteCategory.ofHom
@@ -217,7 +217,7 @@ def pushforwardTwistMap :
 whose adjoint transpose is the pointwise localization of `φ` on degree-`n` fractions. -/
 def twistMap :
     (AlgebraicGeometry.Scheme.Modules.pullback
-        (AlgebraicGeometry.Proj.map φ hφ)).obj (twistingSheaf 𝒜 n) ⟶ twistingSheaf ℬ n :=
+        (AlgebraicGeometry.Proj.map φ hφ)).obj (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n :=
   ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (AlgebraicGeometry.Proj.map φ hφ)).homEquiv _ _).symm (pushforwardTwistMap φ hφ n)
 

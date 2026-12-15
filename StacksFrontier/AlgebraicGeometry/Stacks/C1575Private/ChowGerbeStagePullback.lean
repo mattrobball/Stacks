@@ -31,17 +31,19 @@ does not shrink the image of `V'` in `Y` when `Y'' ⟶ Y'` is surjective.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeLocalIsos
+open scoped _root_.AlgebraicGeometry
 
 open ChowGerbeMerge ChowGerbeSectionCover
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hY : IsAlgebraicSpace B S hS Y}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY}
   {W V : Subfunctor Y} {n : ℕ}
@@ -167,3 +169,4 @@ theorem StageData.locIso_pullback (hVW : ∀ k, D.V'.val ≤ (D.Wi k).val) {k : 
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeLocalIsos
 
 end
+end Stacks

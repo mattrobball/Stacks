@@ -88,7 +88,7 @@ theorem isIso_of_hasEnoughObjects_bijective_val_app
     [(CategoryTheory.forget AddCommGrpCat.{m}).ReflectsIsomorphisms]
     [J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{m})]
     {M N : _root_.SheafOfModules.{m} R} (φ : M ⟶ N) {P : ObjectProperty C}
-    (hP : J.HasEnoughObjects P)
+    (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P))
     (hbij : ∀ ⦃U : C⦄, P U → Function.Bijective (φ.val.app (op U)).hom) :
     IsIso φ := by
   set ψ := (_root_.SheafOfModules.toSheaf R).map φ with hψ
@@ -97,10 +97,10 @@ theorem isIso_of_hasEnoughObjects_bijective_val_app
     intro U hU
     exact hbij hU
   have : Presheaf.IsLocallyInjective J ψ.hom :=
-    Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J ψ.hom hP
+    CategoryTheory.Presheaf.isLocallyInjective_of_hasEnoughObjects_injective J ψ.hom hP
       fun _ h => (happ h).injective
   have : Presheaf.IsLocallySurjective J ψ.hom :=
-    Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J ψ.hom hP
+    CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective J ψ.hom hP
       fun _ h => (happ h).surjective
   have hs : IsIso ψ := (Sheaf.isLocallyBijective_iff_isIso ψ).1 ⟨inferInstance, inferInstance⟩
   exact @isIso_of_reflects_iso _ _ _ _ _ _ φ (_root_.SheafOfModules.toSheaf R) hs inferInstance
@@ -109,7 +109,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **Sections over the affine étale charts detect isomorphisms of `𝒪_Y`-modules.**  A morphism
 of `𝒪_Y`-modules which is bijective on sections over every étale scheme chart with affine
@@ -118,13 +118,13 @@ underlying scheme is invertible.
 The affine charts have enough objects in the small étale topology
 (`AlgebraicGeometry.Space.hasEnoughObjects_isAffineChart`), so this is
 `Stacks.SheafOfModules.isIso_of_hasEnoughObjects_bijective_val_app` at that family. -/
-theorem isIso_of_forall_bijective_val_app_affine_chart (Y : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, m} B S hS Y.obj Y.property} (φ : M ⟶ N)
-    (hφ : ∀ V : SmallEtale B S hS Y.obj, IsAffineChart B S hS Y.obj V →
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_forall_bijective_val_app_affine_chart (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS Y.obj Y.property} (φ : M ⟶ N)
+    (hφ : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS Y.obj V →
       Function.Bijective (φ.val.app (op V)).hom) :
     IsIso φ :=
   Stacks.SheafOfModules.isIso_of_hasEnoughObjects_bijective_val_app φ
-    (hasEnoughObjects_isAffineChart B S hS Y.obj) fun _ h => hφ _ h
+    (Stacks.AlgebraicGeometry.Space.hasEnoughObjects_isAffineChart B S hS Y.obj) fun _ h => hφ _ h
 
 /-- **Affine étale charts detect isomorphisms of `𝒪_Y`-modules.**  A morphism of `𝒪_Y`-modules
 whose restriction along the structure morphism of every étale scheme chart of `Y` with affine
@@ -137,15 +137,15 @@ an affine base.  The restriction to `V` has, over the identity chart of the alge
 `V` represents, the sections over `V` on the nose
 (`AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_map_val_app_idEtaleChart`), so the
 hypothesis gives bijectivity on sections over each affine chart. -/
-theorem isIso_of_forall_isIso_etaleModulePullback_affine_chartToSpace
-    (Y : AlgebraicSpaces B S hS) {M N : Modules.{u, u} B S hS Y.obj Y.property} (φ : M ⟶ N)
-    (hφ : ∀ V : SmallEtale B S hS Y.obj, IsAffineChart B S hS Y.obj V →
-      IsIso ((etaleModulePullback B S hS (chartToSpace B S hS Y V)
-        (isEtale_chartToSpace B S hS Y V)).map φ)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_of_forall_isIso_etaleModulePullback_affine_chartToSpace
+    (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property} (φ : M ⟶ N)
+    (hφ : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS Y.obj V →
+      IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS (Stacks.AlgebraicGeometry.Space.chartToSpace B S hS Y V)
+        (Stacks.AlgebraicGeometry.Space.isEtale_chartToSpace B S hS Y V)).map φ)) :
     IsIso φ := by
-  refine isIso_of_forall_bijective_val_app_affine_chart B S hS Y φ fun V hV => ?_
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_forall_bijective_val_app_affine_chart B S hS Y φ fun V hV => ?_
   have hiso : IsIso (φ.val.app (op V)) := by
-    rw [← etaleModulePullback_chartToSpace_map_val_app_idEtaleChart B S hS φ V]
+    rw [← Stacks.AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_map_val_app_idEtaleChart B S hS φ V]
     have := hφ V hV
     exact Stacks.SheafOfModules.isIso_val_app_of_isIso_freeModuleUniverse _ _
   exact ConcreteCategory.bijective_of_isIso (φ.val.app (op V))

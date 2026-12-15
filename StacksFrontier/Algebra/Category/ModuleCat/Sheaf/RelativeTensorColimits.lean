@@ -66,14 +66,16 @@ module is definitionally the map of the presentation.
 * [Stacks Project, Tag 05NB](https://stacks.math.columbia.edu/tag/05NB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.CategoryTheory.PresentedFunctor
 
 universe s' s t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace RelativeTensor
 
@@ -84,30 +86,30 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- Sheafification of presheaves of `O`-modules. -/
 noncomputable abbrev moduleSheafify :
     PresheafOfModules.{m} (Osharp.obj ⋙ forget₂ CommRingCat RingCat) ⥤
-      SheafOfModules.{m} (toRingCat J Osharp) :=
-  PresheafOfModules.sheafification (R := toRingCat J Osharp) (𝟙 (toRingCat J Osharp).obj)
+      SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp) (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
 
 /-- Sheafification of presheaves of modules commutes with all colimits. -/
 instance moduleSheafify_preservesColimitsOfSize :
     PreservesColimitsOfSize.{s, s'} (moduleSheafify.{t, m} (Osharp := Osharp)) :=
   (PresheafOfModules.sheafificationAdjunction
-    (𝟙 (toRingCat J Osharp).obj)).leftAdjoint_preservesColimits
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).leftAdjoint_preservesColimits
 
 /-- The objectwise tensor product with a fixed presheaf of modules in the second variable. -/
 noncomputable def tensorRightPre
     (G : PresheafOfModules.{m} (Osharp.obj ⋙ forget₂ CommRingCat RingCat)) :
     PresheafOfModules.{m} (Osharp.obj ⋙ forget₂ CommRingCat RingCat) ⥤
       PresheafOfModules.{m} (Osharp.obj ⋙ forget₂ CommRingCat RingCat) :=
-  (_root_.PresheafOfModules.tensorBifunctor.{v, u, t, m, m} Osharp.obj).flip.obj G
+  (Stacks.PresheafOfModules.tensorBifunctor.{v, u, t, m, m} Osharp.obj).flip.obj G
 
 /-- The associated sheaf of the objectwise tensor product with a fixed presheaf of modules, as
 a functor of the sheaf of modules in the first variable. -/
 noncomputable def sheafTensorRightPre
     (G : PresheafOfModules.{m} (Osharp.obj ⋙ forget₂ CommRingCat RingCat)) :
-    SheafOfModules.{m} (toRingCat J Osharp) ⥤ SheafOfModules.{m} (toRingCat J Osharp) :=
+    SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   SheafOfModules.forget _ ⋙ tensorRightPre G ⋙ moduleSheafify
 
-variable {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+variable {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 section Functoriality
 
@@ -143,7 +145,7 @@ variable (N : LeftGradedModule.{t, m, m} A) (n : ℤ)
 /-- The direct sum `⨁_{p + q = n} P^p ⊗_O N^q` of the presentation, sheafified, as a functor of
 the right graded module `P`. -/
 noncomputable def tensorSumFunctor :
-    GradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (toRingCat J Osharp) where
+    GradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   obj P := moduleSheafify.obj (tensorSum P N n)
   map h := moduleSheafify.map (tensorSumMapRight h N n)
   map_id P := by rw [tensorSumMapRight_id]; exact moduleSheafify.map_id _
@@ -152,7 +154,7 @@ noncomputable def tensorSumFunctor :
 /-- The direct sum `⨁_{r + s + t = n} P^r ⊗_O A^s ⊗_O N^t` of relations, sheafified, as a
 functor of the right graded module `P`. -/
 noncomputable def relationSumFunctor :
-    GradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (toRingCat J Osharp) where
+    GradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   obj P := moduleSheafify.obj (relationSum P N n)
   map h := moduleSheafify.map (relationSumMapRight h N n)
   map_id P := by rw [relationSumMapRight_id]; exact moduleSheafify.map_id _
@@ -161,7 +163,7 @@ noncomputable def relationSumFunctor :
 /-- Degree `n` of the relative tensor product `- ⊗_A N`, as a functor of the right graded
 module. -/
 noncomputable abbrev gradedTensorDegree :
-    GradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (toRingCat J Osharp) :=
+    GradedModule.{t, m, m} A ⥤ SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   gradedTensorFunctor N ⋙ GradedObject.eval n
 
 /-- The inclusion of the summand `P^p ⊗_O N^q` into the sheafified direct sum of degree `n`, as
@@ -300,3 +302,4 @@ end RelativeTensor
 end SheafOfModules
 
 end
+end Stacks

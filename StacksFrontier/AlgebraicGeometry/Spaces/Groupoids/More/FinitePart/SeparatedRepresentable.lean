@@ -61,25 +61,27 @@ representable base is Stacks 03XX.
 * [Stacks Project, Tag 03XX](https://stacks.math.columbia.edu/tag/03XX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_SeparatedRepresentable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site, as a high-priority shortcut. -/
 local instance (priority := high) hasPullback_presheaf_SeparatedRepresentable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -87,12 +89,12 @@ local instance (priority := high) hasPullback_presheaf_SeparatedRepresentable
 /-- Discrete limits of presheaves on the big fppf site, as a shortcut (instance search times
 out without it). -/
 local instance hasLimitsOfShape_discrete_presheaf_SeparatedRepresentable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (J : Type) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- The maps on points of the two sides of a commutative square agree. -/
 private theorem pointsMap_comm_of_comp_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A C D E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : A ⟶ C) (i : C ⟶ E) (q : A ⟶ D) (g : D ⟶ E)
     (h : p ≫ i = q ≫ g) (w : points B S hS A) :
@@ -106,7 +108,7 @@ private theorem pointsMap_comm_of_comp_eq
 
 section Inf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The intersection of two open subspaces of an algebraic space over `S` is the subspace cut
@@ -178,7 +180,7 @@ end Inf
 
 section Points
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- In a cartesian square of algebraic spaces over `S`, the point set of one projection is the
 preimage of the point set of the opposite side. -/
@@ -233,7 +235,7 @@ private theorem mem_range_iff_mem_range_of_notMem_union
 
 section Agreement
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two open subspaces of a base change agree as soon as the subspaces they are pulled back
 from agree over the image of that base change. -/
@@ -272,14 +274,14 @@ end Agreement
 
 section BaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A fibre product over a presheaf is the base change along the base of a fibre product taken
 further down the base. -/
 private theorem exists_isPullback_of_comp
     {T' T Z W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (g : T' ⟶ T) (b : T ⟶ Z) (b' : T' ⟶ Z) (w : W ⟶ Z) (hbase : b' = g ≫ b) :
-    ∃ k : pullback b' w ⟶ pullback b w,
+    ∃ k : Limits.pullback b' w ⟶ Limits.pullback b w,
       IsPullback k (pullback.fst b' w) (pullback.fst b w) g ∧
         k ≫ pullback.snd b w = pullback.snd b' w := by
   have hcond : (pullback.fst b' w ≫ g) ≫ b = pullback.snd b' w ≫ w := by
@@ -302,8 +304,8 @@ back from a subspace further down is the base change of it. -/
 private theorem isPullback_ι_of_baseChange
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T T' : AlgebraicSpaces B S hS}
     (b : T ⟶ Y) (b' : T' ⟶ Y) (g : T'.obj ⟶ T.obj)
-    {Z : Subfunctor (pullback b.hom f.hom)} {Z' : Subfunctor (pullback b'.hom f.hom)}
-    (k : pullback b'.hom f.hom ⟶ pullback b.hom f.hom)
+    {Z : Subfunctor (Limits.pullback b.hom f.hom)} {Z' : Subfunctor (Limits.pullback b'.hom f.hom)}
+    (k : Limits.pullback b'.hom f.hom ⟶ Limits.pullback b.hom f.hom)
     (hk : IsPullback k (pullback.fst b'.hom f.hom) (pullback.fst b.hom f.hom) g)
     (hksnd : k ≫ pullback.snd b.hom f.hom = pullback.snd b'.hom f.hom)
     (j : Z'.toFunctor ⟶ Z.toFunctor)
@@ -324,9 +326,9 @@ subspace pulled back from a subspace further down is the preimage of the latter'
 private theorem range_pointsMap_ι_of_baseChange
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T T' : AlgebraicSpaces B S hS}
     (b : T ⟶ Y) (b' : T' ⟶ Y) (g : T'.obj ⟶ T.obj)
-    {Z : Subfunctor (pullback b.hom f.hom)} {Z' : Subfunctor (pullback b'.hom f.hom)}
+    {Z : Subfunctor (Limits.pullback b.hom f.hom)} {Z' : Subfunctor (Limits.pullback b'.hom f.hom)}
     (hZ : IsOpenSubspace B S hS Z) (hZ' : IsOpenSubspace B S hS Z')
-    (k : pullback b'.hom f.hom ⟶ pullback b.hom f.hom)
+    (k : Limits.pullback b'.hom f.hom ⟶ Limits.pullback b.hom f.hom)
     (hk : IsPullback k (pullback.fst b'.hom f.hom) (pullback.fst b.hom f.hom) g)
     (hksnd : k ≫ pullback.snd b.hom f.hom = pullback.snd b'.hom f.hom)
     (j : Z'.toFunctor ⟶ Z.toFunctor)
@@ -334,7 +336,7 @@ private theorem range_pointsMap_ι_of_baseChange
       (Z.ι ≫ pullback.fst b.hom f.hom))
     (hsnd : j ≫ Z.ι ≫ pullback.snd b.hom f.hom = Z'.ι ≫ pullback.snd b'.hom f.hom) :
     Set.range (pointsMap B S hS Z'.toFunctor Z'.ι) =
-      pointsMap B S hS (pullback b'.hom f.hom) k ⁻¹'
+      pointsMap B S hS (Limits.pullback b'.hom f.hom) k ⁻¹'
         Set.range (pointsMap B S hS Z.toFunctor Z.ι) :=
   range_pointsMap_eq_preimage_of_isPullback B S hS hZ.1
     (isAlgebraicSpace_pullback B S hS b.hom f.hom T.property X.property Y.property) hZ'.1
@@ -369,10 +371,10 @@ one and the same subspace of the base change. -/
 private theorem mem_range_iff_mem_range_of_baseChange
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : AlgebraicSpaces B S hS}
     {Usite : BigFppfOver B S hS} (g : yoneda.obj Usite ⟶ T.obj)
-    (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom))
+    (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsOpenSubspace B S hS Z₂)
     (rb : schemeSpace Usite ⟶ Y) (hrb : rb.hom = g ≫ b.hom)
-    (W : Subfunctor (pullback rb.hom f.hom)) (hW : IsOpenSubspace B S hS W)
+    (W : Subfunctor (Limits.pullback rb.hom f.hom)) (hW : IsOpenSubspace B S hS W)
     (j₁ : W.toFunctor ⟶ Z₁.toFunctor)
     (hj₁ : IsPullback (W.ι ≫ pullback.fst rb.hom f.hom) j₁ g
       (Z₁.ι ≫ pullback.fst b.hom f.hom))
@@ -381,17 +383,17 @@ private theorem mem_range_iff_mem_range_of_baseChange
     (hj₂ : IsPullback (W.ι ≫ pullback.fst rb.hom f.hom) j₂ g
       (Z₂.ι ≫ pullback.fst b.hom f.hom))
     (hsnd₂ : j₂ ≫ Z₂.ι ≫ pullback.snd b.hom f.hom = W.ι ≫ pullback.snd rb.hom f.hom)
-    (t : points B S hS (yoneda.obj Usite)) (a : points B S hS (pullback b.hom f.hom))
-    (ha : pointsMap B S hS (pullback b.hom f.hom) (pullback.fst b.hom f.hom) a =
+    (t : points B S hS (yoneda.obj Usite)) (a : points B S hS (Limits.pullback b.hom f.hom))
+    (ha : pointsMap B S hS (Limits.pullback b.hom f.hom) (pullback.fst b.hom f.hom) a =
       pointsMap B S hS (yoneda.obj Usite) g t) :
     a ∈ Set.range (pointsMap B S hS Z₁.toFunctor Z₁.ι) ↔
       a ∈ Set.range (pointsMap B S hS Z₂.toFunctor Z₂.ι) := by
   obtain ⟨k, hk, hksnd⟩ := exists_isPullback_of_comp B S hS g b.hom rb.hom f.hom hrb
   have h₁ := range_pointsMap_ι_of_baseChange B S hS f b rb g hZ₁ hW k hk hksnd j₁ hj₁ hsnd₁
   have h₂ := range_pointsMap_ι_of_baseChange B S hS f b rb g hZ₂ hW k hk hksnd j₂ hj₂ hsnd₂
-  let Aspace : AlgebraicSpaces B S hS := ⟨pullback b.hom f.hom,
+  let Aspace : AlgebraicSpaces B S hS := ⟨Limits.pullback b.hom f.hom,
     isAlgebraicSpace_pullback B S hS b.hom f.hom T.property X.property Y.property⟩
-  let Mspace : AlgebraicSpaces B S hS := ⟨pullback rb.hom f.hom,
+  let Mspace : AlgebraicSpaces B S hS := ⟨Limits.pullback rb.hom f.hom,
     isAlgebraicSpace_pullback B S hS rb.hom f.hom
       (schemeSpace Usite).property X.property Y.property⟩
   have hsq : IsPullback (ObjectProperty.homMk k : Mspace ⟶ Aspace)
@@ -403,7 +405,7 @@ private theorem mem_range_iff_mem_range_of_baseChange
       (F := ObjectProperty.ι (fun G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
         IsAlgebraicSpace B S hS G)) hk
   obtain ⟨z, hz, -⟩ := exists_point_of_isPullback B S hS hsq a t ha
-  have hz' : pointsMap B S hS (pullback rb.hom f.hom) k z = a := hz
+  have hz' : pointsMap B S hS (Limits.pullback rb.hom f.hom) k z = a := hz
   rw [← hz', ← Set.mem_preimage, ← Set.mem_preimage, ← h₁, ← h₂]
 
 end BaseChange
@@ -412,20 +414,20 @@ end BaseChange
 
 section Difference
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The image in the base of the part of an open subspace lying outside a closed subspace is
 open, provided the projection of the fibre product to the base is open. -/
 private theorem isOpen_range_pointsMap_comp_fst_inf_openComplement
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : AlgebraicSpaces B S hS} (a : T ⟶ Y)
     (hopen : UniversallyOpen B S hS f.hom)
-    (Z₁ Z₂ : Subfunctor (pullback a.hom f.hom))
+    (Z₁ Z₂ : Subfunctor (Limits.pullback a.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsClosedSubspace B S hS Z₂) :
     IsOpen (Set.range (pointsMap B S hS (Z₁ ⊓ openComplement B S hS Z₂).toFunctor
       ((Z₁ ⊓ openComplement B S hS Z₂).ι ≫ pullback.fst a.hom f.hom))) := by
-  have hA : IsAlgebraicSpace B S hS (pullback a.hom f.hom) :=
+  have hA : IsAlgebraicSpace B S hS (Limits.pullback a.hom f.hom) :=
     isAlgebraicSpace_pullback B S hS a.hom f.hom T.property X.property Y.property
-  have hπ : IsOpenMap (pointsMap B S hS (pullback a.hom f.hom) (pullback.fst a.hom f.hom)) :=
+  have hπ : IsOpenMap (pointsMap B S hS (Limits.pullback a.hom f.hom) (pullback.fst a.hom f.hom)) :=
     hopen T.obj T.property a.hom
   have hD : IsOpen (Set.range (pointsMap B S hS (Z₁ ⊓ openComplement B S hS Z₂).toFunctor
       (Z₁ ⊓ openComplement B S hS Z₂).ι)) :=
@@ -441,7 +443,7 @@ end Difference
 
 section SitePoints
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The tautological field-valued point of the presheaf represented by the site object of a
@@ -493,7 +495,7 @@ end SitePoints
 
 section FinitePart
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two sections of the finite part with the same image under the projection to `Y` name the
 same morphism to `Y`. -/
@@ -535,7 +537,7 @@ from the two difference images. -/
 private theorem sections_eq_of_pointsInAgreement
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : AlgebraicSpaces B S hS}
     {Usite : BigFppfOver B S hS} (g : yoneda.obj Usite ⟶ T.obj)
-    (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom))
+    (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsOpenSubspace B S hS Z₂)
     (R₁ R₂ : FiniteOpenSubspace B S hS f (schemeSpace Usite))
     (hRbase : R₂.toBase = R₁.toBase) (hrb : R₁.toBase.hom = g ≫ b.hom)
@@ -566,9 +568,9 @@ private theorem sections_eq_of_pointsInAgreement
   obtain ⟨k, hk, hksnd⟩ := exists_isPullback_of_comp B S hS g b.hom rb.hom f.hom hrb
   have h₁ := range_pointsMap_ι_of_baseChange B S hS f b rb g hZ₁ hW₁ k hk hksnd j₁ hj₁ hsnd₁
   have h₂ := range_pointsMap_ι_of_baseChange B S hS f b rb g hZ₂ hW₂ k hk hksnd j₂ hj₂ hsnd₂
-  have hpoints : ∀ z : points B S hS (pullback rb.hom f.hom),
-      pointsMap B S hS (pullback b.hom f.hom) (pullback.fst b.hom f.hom)
-        (pointsMap B S hS (pullback rb.hom f.hom) k z) ∈ O := by
+  have hpoints : ∀ z : points B S hS (Limits.pullback rb.hom f.hom),
+      pointsMap B S hS (Limits.pullback b.hom f.hom) (pullback.fst b.hom f.hom)
+        (pointsMap B S hS (Limits.pullback rb.hom f.hom) k z) ∈ O := by
     intro z
     have hfac := pointsMap_comm_of_comp_eq B S hS k (pullback.fst b.hom f.hom)
       (pullback.fst rb.hom f.hom) g hk.w z
@@ -585,7 +587,7 @@ end FinitePart
 
 /-- A morphism to `pullback h h` whose two projections agree factors through the diagonal. -/
 private lemma eq_comp_diagonal_of_comp_fst_eq_comp_snd {C : Type*} [Category C] {X Y Z : C}
-    {h : X ⟶ Y} [HasPullback h h] (g : Z ⟶ pullback h h)
+    {h : X ⟶ Y} [HasPullback h h] (g : Z ⟶ Limits.pullback h h)
     (hg : g ≫ pullback.fst h h = g ≫ pullback.snd h h) :
     g = (g ≫ pullback.fst h h) ≫ pullback.diagonal h :=
   pullback.hom_ext (by simp) (by simp [hg])
@@ -593,9 +595,9 @@ private lemma eq_comp_diagonal_of_comp_fst_eq_comp_snd {C : Type*} [Category C] 
 /-- The union of the images in `T` of `Z₁ ∖ Z₂` and `Z₂ ∖ Z₁`, for two subspaces `Z₁, Z₂` of
 `T ×_Y X`. -/
 private def differenceImage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    {T : AlgebraicSpaces B S hS} (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom)) :
+    {T : AlgebraicSpaces B S hS} (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom)) :
     Set (points B S hS T.obj) :=
   Set.range (pointsMap B S hS (Z₁ ⊓ openComplement B S hS Z₂).toFunctor
       ((Z₁ ⊓ openComplement B S hS Z₂).ι ≫ pullback.fst b.hom f.hom)) ∪
@@ -605,9 +607,9 @@ private def differenceImage
 /-- For open and closed `Z₁, Z₂`, the difference image is the union of the images of the
 set-theoretic differences of their point sets. -/
 private theorem differenceImage_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    {T : AlgebraicSpaces B S hS} (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom))
+    {T : AlgebraicSpaces B S hS} (b : T ⟶ Y) (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsOpenSubspace B S hS Z₂)
     (hZ₁c : IsClosedSubspace B S hS Z₁) (hZ₂c : IsClosedSubspace B S hS Z₂) :
     differenceImage B S hS f b Z₁ Z₂ =
@@ -626,10 +628,10 @@ private theorem differenceImage_eq
 /-- A point of `T` outside the difference image is the image of no point of `Z₁ ∖ Z₂` nor of
 `Z₂ ∖ Z₁`. -/
 private theorem notMem_image_of_notMem_differenceImage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) {T : AlgebraicSpaces B S hS} (b : T ⟶ Y)
-    (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom))
+    (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsOpenSubspace B S hS Z₂)
     (hZ₁c : IsClosedSubspace B S hS Z₁) (hZ₂c : IsClosedSubspace B S hS Z₂)
     (t : points B S hS T.obj) (ht : t ∈ (differenceImage B S hS f b Z₁ Z₂)ᶜ) :
@@ -649,14 +651,14 @@ private theorem notMem_image_of_notMem_differenceImage
 /-- A point of `T` over which `Z₁` and `Z₂` have the same points lies outside the difference
 image. -/
 private theorem notMem_differenceImage_of_forall_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) {T : AlgebraicSpaces B S hS} (b : T ⟶ Y)
-    (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom))
+    (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsOpenSubspace B S hS Z₂)
     (hZ₁c : IsClosedSubspace B S hS Z₁) (hZ₂c : IsClosedSubspace B S hS Z₂)
     (x : points B S hS T.obj)
-    (h : ∀ a, pointsMap B S hS (pullback b.hom f.hom) (pullback.fst b.hom f.hom) a = x →
+    (h : ∀ a, pointsMap B S hS (Limits.pullback b.hom f.hom) (pullback.fst b.hom f.hom) a = x →
       (a ∈ Set.range (pointsMap B S hS Z₁.toFunctor Z₁.ι) ↔
         a ∈ Set.range (pointsMap B S hS Z₂.toFunctor Z₂.ι))) :
     x ∉ differenceImage B S hS f b Z₁ Z₂ := by
@@ -668,9 +670,9 @@ private theorem notMem_differenceImage_of_forall_iff
 /-- A section of the finite part over a scheme of the site, pulled back from a section naming
 the finite open pair `(b, Z)`, lies over `b` and carries the base-change datum of `Z`. -/
 private theorem baseChange_datum_of_section
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : AlgebraicSpaces B S hS} (b : T ⟶ Y)
-    (Z : Subfunctor (pullback b.hom f.hom))
+    (Z : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ : IsOpenSubspace B S hS Z) (fin : IsFinite B S hS (Z.ι ≫ pullback.fst b.hom f.hom))
     (v : T.obj ⟶ (finiteOpenSubspacePresheaf B S hS f).toFunctor)
     (hv : (finiteOpenSubspaceEquiv B S hS f T).val v = ⟨b, Z, hZ, fin⟩)
@@ -692,10 +694,10 @@ private theorem baseChange_datum_of_section
 `(b, Z₂)` with the same base, take a field-valued point where they agree outside the difference
 image of `Z₁, Z₂`. -/
 private theorem notMem_differenceImage_of_app_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) {T : AlgebraicSpaces B S hS} (b : T ⟶ Y)
-    (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom))
+    (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsOpenSubspace B S hS Z₂)
     (hZ₁c : IsClosedSubspace B S hS Z₁) (hZ₂c : IsClosedSubspace B S hS Z₂)
     (fin₁ : IsFinite B S hS (Z₁.ι ≫ pullback.fst b.hom f.hom))
@@ -730,10 +732,10 @@ private theorem notMem_differenceImage_of_app_eq
 `(b, Z₂)` with the same base, agree at a field-valued point lying outside the difference image
 of `Z₁, Z₂`. -/
 private theorem app_eq_of_notMem_differenceImage
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) {T : AlgebraicSpaces B S hS} (b : T ⟶ Y)
-    (Z₁ Z₂ : Subfunctor (pullback b.hom f.hom))
+    (Z₁ Z₂ : Subfunctor (Limits.pullback b.hom f.hom))
     (hZ₁ : IsOpenSubspace B S hS Z₁) (hZ₂ : IsOpenSubspace B S hS Z₂)
     (hZ₁c : IsClosedSubspace B S hS Z₁) (hZ₂c : IsClosedSubspace B S hS Z₂)
     (fin₁ : IsFinite B S hS (Z₁.ι ≫ pullback.fst b.hom f.hom))
@@ -769,7 +771,7 @@ over `S` which is locally of finite presentation, the projection `(X/Y)_fin ⟶ 
 finite part of `f` is separated. -/
 @[stacks 04RI "part (1): separatedness"]
 theorem isSeparated_baseMap_finiteOpenSubspacePresheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hsep : IsSeparated B S hS f.hom)
     (hflat : IsFlat B S hS f.hom)
@@ -778,7 +780,7 @@ theorem isSeparated_baseMap_finiteOpenSubspacePresheaf
   let P := finiteOpenSubspacePresheaf B S hS f
   have hP : IsAlgebraicSpace B S hS P.toFunctor := isAlgebraicSpace_finiteOpenSubspacePresheaf
     B S hS f hsep (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp)
-  have hTarget : IsAlgebraicSpace B S hS (pullback P.baseMap P.baseMap) :=
+  have hTarget : IsAlgebraicSpace B S hS (Limits.pullback P.baseMap P.baseMap) :=
     isAlgebraicSpace_pullback B S hS P.baseMap P.baseMap hP hP Y.property
   let d := pullback.diagonal P.baseMap
   have hdImm : IsImmersion B S hS d :=
@@ -787,7 +789,7 @@ theorem isSeparated_baseMap_finiteOpenSubspacePresheaf
   have hopen : UniversallyOpen B S hS f.hom :=
     universallyOpen_of_isFlat_of_isLocallyOfFinitePresentation B S hS X.property Y.property
       f.hom hflat hfp
-  let Q : AlgebraicSpaces B S hS := ⟨pullback P.baseMap P.baseMap, hTarget⟩
+  let Q : AlgebraicSpaces B S hS := ⟨Limits.pullback P.baseMap P.baseMap, hTarget⟩
   let e := (finiteOpenSubspaceEquiv B S hS f Q).val
   have hqbase : (e (pullback.snd P.baseMap P.baseMap)).toBase.hom =
       (e (pullback.fst P.baseMap P.baseMap)).toBase.hom := (finiteOpenSubspaceEquiv_toBase_hom_eq
@@ -833,7 +835,7 @@ finite presentation, the projection `(X/Y)_fin ⟶ Y` from the finite part of `f
 a morphism is in particular locally of finite type. -/
 @[stacks 04RI "part (1): étaleness"]
 theorem isEtale_baseMap_finiteOpenSubspacePresheaf_of_isFlat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hsep : IsSeparated B S hS f.hom)
     (_hflat : IsFlat B S hS f.hom)
@@ -849,7 +851,7 @@ over `S` which is locally of finite presentation, the projection `(X/Y)_fin ⟶ 
 part of `f` is representable: it is étale, hence locally quasi-finite, and separated. -/
 @[stacks 04RI "part (1): representability"]
 theorem relativelyRepresentable_baseMap_finiteOpenSubspacePresheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hsep : IsSeparated B S hS f.hom)
     (hflat : IsFlat B S hS f.hom)
@@ -867,7 +869,7 @@ a separated, flat morphism locally of finite presentation is a scheme: it is sep
 locally quasi-finite over the representable `Y`, so Stacks 03XX applies. -/
 @[stacks 04RI "part (2): the finite part over a scheme is a scheme"]
 theorem isRepresentable_finiteOpenSubspacePresheaf_of_isRepresentable
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hsep : IsSeparated B S hS f.hom)
     (hflat : IsFlat B S hS f.hom)
@@ -885,3 +887,4 @@ theorem isRepresentable_finiteOpenSubspacePresheaf_of_isRepresentable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

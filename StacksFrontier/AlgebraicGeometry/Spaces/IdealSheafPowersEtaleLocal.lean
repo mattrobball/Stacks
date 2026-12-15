@@ -43,15 +43,17 @@ Then the same holds for all the powers:
 * [Stacks Project, Tag 04CO](https://stacks.math.columbia.edu/tag/04CO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U Y : AlgebraicSpaces B S hS} (φ : U ⟶ Y) (hφ : IsEtale B S hS φ.hom)
 
 /-- A section of the structure sheaf of `U` over an étale chart `V`, read as a section of the
@@ -200,3 +202,4 @@ end Restriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

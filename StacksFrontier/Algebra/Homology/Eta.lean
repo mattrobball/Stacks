@@ -35,6 +35,7 @@ the classical `η_f`; keeping `u`, `P` and `Q` arbitrary is what allows `η` to 
 * `Eta.locMap_etaTerm_mem`: the décalage of a composable pair of maps is a subcomplex.
 -/
 
+namespace Stacks
 namespace Eta
 
 variable {A : Type*} [CommRing A] (S : Submonoid A)
@@ -210,3 +211,4 @@ theorem locMap_etaTerm_mem (u : (Localization S)ˣ) (d : M →ₗ[A] N) (e : N �
   exact Submodule.zero_mem _
 
 end Eta
+end Stacks

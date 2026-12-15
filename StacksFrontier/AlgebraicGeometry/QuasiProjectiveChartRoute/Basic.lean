@@ -147,9 +147,9 @@ theorem chartImmersion_of_isImmersion {X S : Scheme.{u}} (f : X ⟶ S) [IsImmers
   obtain ⟨N, n, s, hN, hgen, -⟩ := exists_generating_family_of_isAmple L hL
   refine ⟨(N : ℤ), n, s, by exact_mod_cast hN, hgen, fun p hpf _ => ?_⟩
   have : IsImmersion (p ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))) := by rw [hpf]; infer_instance
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) := by rw [hpf]; infer_instance
   exact IsImmersion.of_comp p
-    (pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)))
+    (pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
 
 /-! ### H-quasi-projectivity from the single input -/
 
@@ -172,7 +172,7 @@ theorem isHQuasiProjective_of_chartImmersion {X S : Scheme.{u}} (f : X ⟶ S) (L
     Stacks.ProjGlobalSectionsAppTop.exists_hom_projectiveSpaceOver_of_generatesStalks s hgen f
   have hi : IsImmersion p := himm p hpf hchart
   rw [← Stacks.HProjective.over_projectiveSpaceOver] at hpf
-  have hic : QuasiCompact (p ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hpf]; exact hqc
+  have hic : QuasiCompact (p ≫ (AlgebraicGeometry.projectiveSpaceOver n S ↘ S)) := by rw [hpf]; exact hqc
   exact ⟨n, p, hi,
     Stacks.QuasiProjectiveCompactification.quasiCompact_of_comp_isSeparated p _ inferInstance hic,
       hpf⟩

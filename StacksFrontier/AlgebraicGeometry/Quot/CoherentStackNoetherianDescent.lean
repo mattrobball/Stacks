@@ -41,17 +41,19 @@ relative form of the descent of objects in the proof of Stacks 08KD,
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- **Objects of `Coh_{X/Y}` over a locally Noetherian base are étale locally pulled back from
 Noetherian test schemes.** If `Y` is locally Noetherian, then for every object `A` of
@@ -111,3 +113,4 @@ theorem exists_noetherianDescent_of_isLocallyNoetherian
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

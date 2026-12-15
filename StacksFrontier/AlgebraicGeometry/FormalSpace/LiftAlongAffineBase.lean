@@ -85,17 +85,19 @@ extends uniquely. A jointly surjective étale family generates a covering sieve,
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] sheaf_hasColimits
 
@@ -109,11 +111,11 @@ private theorem injective_app_of_isRepresentableThickeningULift' {X I : FppfShea
 /-- An object of the site thickened by an affine object is affine. -/
 private theorem isAffine_toScheme_obj_of_isThickening {T₀ T : BigFppfOver B S hS} (k : T₀ ⟶ T)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := by
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := by
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion
     ((BigFppfOver.toScheme B S hS).map k) := hk.1
-  exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map k)
 
 /-- **Stacks 0DEG.** The dependent product `U_{V, ψ}` along a representable thickening of an
 *affine* formal algebraic space is a formal algebraic space. -/
@@ -135,10 +137,10 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
   -- the stages of the presentation of `Y`, as objects of the site
   set Ys : Λ → BigFppfOver B S hS := fun ν ↦ (BigAffineFppf.inclusion B S hS).obj (D.obj ν)
     with hYsdef
-  have hYsaff : ∀ ν, IsAffine ((BigFppfOver.toScheme B S hS).obj (Ys ν)) := fun ν ↦
+  have hYsaff : ∀ ν, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ys ν)) := fun ν ↦
     BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj ν)
   have εs : ∀ ν : Λ, liftSheaf B S hS (schemeSpace (Ys ν))
-      ≅ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (Ys ν) := fun ν ↦
+      ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (Ys ν) := fun ν ↦
     liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS (Ys ν)
   set σ : ∀ ν, liftSheaf B S hS (schemeSpace (Ys ν)) ⟶ Y := fun ν ↦
     (εs ν).hom ≫ colimit.ι (presentationDiagram D) ν ≫ eY'.inv with hσdef
@@ -147,7 +149,7 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
   have hσthick : ∀ ν, Space.IsRepresentableThickeningULift.{u + 1} B S hS (σ ν).hom := by
     intro ν
     have _ : ((MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative
           (uliftYoneda.{u + 1} (C := BigFppfOver B S hS))).RespectsIso :=
       (MorphismProperty.relative_isStableUnderBaseChange _).respectsIso
@@ -161,7 +163,7 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
   -- the stage of `I'` over each stage of `Y`
   choose Ts kk jj hkkthick hTsq using
     fun ν ↦ exists_isPullback_point_of_isRepresentableThickening hi' (σ ν)
-  have hTsaff : ∀ ν, IsAffine ((BigFppfOver.toScheme B S hS).obj (Ts ν)) := fun ν ↦
+  have hTsaff : ∀ ν, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ts ν)) := fun ν ↦
     isAffine_toScheme_obj_of_isThickening (kk ν) (hkkthick ν) (hYsaff ν)
   have hjjthick : ∀ ν, Space.IsRepresentableThickeningULift.{u + 1} B S hS (jj ν).hom :=
     fun ν ↦ (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -232,16 +234,16 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
     subst hπ
     have hPaff := isAffine_toScheme_obj_of_isThickening κ hκ (hTsaff ν)
     have hsqA := (IsPullback.of_hasPullback (ac n.1 n.2) π).map (BigFppfOver.toScheme B S hS)
-    have hQaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have hQaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (Limits.pullback (ac n.1 n.2) π)) := by
       have _ := hAcaff n.1 n.2
       have _ := hPaff
       have _ := hTsaff n.1
-      have _ : IsAffine (Limits.pullback
+      have _ : AlgebraicGeometry.IsAffine (Limits.pullback
           ((BigFppfOver.toScheme B S hS).map (ac n.1 n.2))
           ((BigFppfOver.toScheme B S hS).map π)) := inferInstance
-      exact IsAffine.of_isIso hsqA.isoPullback.hom
-    have hQet : Etale ((BigFppfOver.toScheme B S hS).map
+      exact AlgebraicGeometry.IsAffine.of_isIso hsqA.isoPullback.hom
+    have hQet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
         (Limits.pullback.snd (ac n.1 n.2) π)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqA (hacet n.1 n.2)
     obtain ⟨ε₀, hε₀⟩ := exists_iso_pullback_liftSheafMap (ac n.1 n.2) π
@@ -262,7 +264,7 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
       rw [hσapp, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     exact ⟨V', hV'aff, ⟨e₂ ≪≫ hsw.isoIsPullback _ _ (IsPullback.of_hasPullback _ _)⟩⟩
   · -- joint surjectivity
-    refine (Sheaf.isLocallySurjective_sigmaDesc_iff _).2 ?_
+    refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff _).2 ?_
     intro Nobj s
     set R : Sieve Nobj :=
       { arrows := fun V g ↦ ∃ (n : Σ ν : Λ, Mc ν)
@@ -278,7 +280,7 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
     refine ⟨R, ?_, fun V g hg ↦ hg⟩
     obtain ⟨K₀, V₀, π₀, hV₀aff, hπ₀open, hπ₀sieve, -⟩ :=
       BigFppfOver.exists_affine_open_cover' B S hS Nobj
-    have key : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    have key : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
         ∀ g : V ⟶ Nobj, R.pullback g ∈ BigFppfOver.topology B S hS V := by
       intro V hVaff g
       have _ := hVaff
@@ -288,7 +290,7 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
       set â : liftSheaf B S hS (schemeSpace V) ⟶ Y := ŝ ≫ liftAlongBase B S hS i' p' with hâdef
       -- the point of `Y` factors through a stage, `V` being quasi-compact
       have εV : liftSheaf B S hS (schemeSpace V)
-          ≅ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V :=
+          ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V :=
         liftSheafYonedaSpaceIsoSheafifiedYoneda B S hS V
       obtain ⟨ν₀, gg₀, hgg₀⟩ := exists_factor_through_thickening' B S hS Λ D
         (fun _ _ g ↦ (hDthick g).1) Y eY'
@@ -296,8 +298,8 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
         (Space.isQuasiCompactSpace_yoneda_obj B S hS (U := V) inferInstance)
         (εV.inv ≫ â)
       obtain ⟨gg, hgg⟩ :
-          ∃ gg : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V
-            ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (Ys ν₀),
+          ∃ gg : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V
+            ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (Ys ν₀),
             gg ≫ colimit.ι (presentationDiagram D) ν₀ ≫ eY'.inv = εV.inv ≫ â :=
         ⟨gg₀, hgg₀⟩
       obtain ⟨v₀, hv₀⟩ := exists_liftSheafMap_schemeSpaceMap_eq
@@ -326,7 +328,7 @@ theorem isFormalAlgebraicSpace_liftAlong_of_isAffineFormalAlgebraicSpace
           liftSheafMap B S hS (schemeSpaceMap v₀)) γ hδw with hδdef
       have hδ₂ : δ ≫ jj ν₀ = γ := (hTsq ν₀).lift_snd _ _ _
       -- the point of the base change of `p'` to the stage
-      set zz : liftSheaf B S hS (schemeSpace V₁) ⟶ pullback p' (jj ν₀) :=
+      set zz : liftSheaf B S hS (schemeSpace V₁) ⟶ Limits.pullback p' (jj ν₀) :=
         pullback.lift b δ (by rw [hb₂, hδ₂]) with hzzdef
       have hz₁ : zz ≫ pullback.fst p' (jj ν₀) = b := pullback.lift_fst _ _ _
       -- the affine étale cover of `V ×_Y I'` refining the charts
@@ -447,3 +449,4 @@ theorem spacesEtaleComparison_isEquivalence' {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -26,13 +26,15 @@ module adjunction is the structure map of `φ` on sections.
   transpose of `φ^*𝒪 ≅ 𝒪` is the structure map, on sections.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- Transposes along two transports of an adjunction along isomorphisms of right adjoints
 differ by the two transports. -/
@@ -45,8 +47,9 @@ theorem ofNatIsoRight_homEquiv_eq {C D : Type*} [Category C] [Category D] {L : C
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Transposes along the étale module adjunction and along the module adjunction of Stacks 03D7
 agree on sections. -/
@@ -73,3 +76,4 @@ theorem etaleModuleAdjunction_homEquiv_modulePullbackUnitIso_val_app
 end AlgebraicGeometry.Space
 
 end
+end Stacks

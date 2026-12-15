@@ -108,13 +108,15 @@ property that membership in the site requires.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   {M : SheafOfModules.{u} R}
@@ -154,8 +156,9 @@ theorem unit_obj_eq_top_of_map (I : (SheafOfModules.unit R).Submodule) {X Y : C�
 end SheafOfModules.Submodule
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -231,7 +234,7 @@ theorem mem_idealUnitLocus_iff_exists_over (X : AlgebraicSpaces B S hS)
   constructor
   · rintro ⟨V', hV', y', hy'⟩
     have hrep : yoneda.relativelyRepresentable V'.obj.hom := V'.property.rep
-    have hqEtale : Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd V.obj.hom)) :=
+    have hqEtale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (hrep.snd V.obj.hom)) :=
       V'.property.property V.obj.hom (hrep.fst V.obj.hom) (hrep.snd V.obj.hom)
         (hrep.isPullback V.obj.hom)
     have hsq : IsPullback (yoneda.map (hrep.fst' V.obj.hom)) (yoneda.map (hrep.snd V.obj.hom))
@@ -338,7 +341,7 @@ ideals** when the associated `𝒪_X`-module is quasi-coherent and of finite typ
 Stacks 03DL(6) and 03DL(5). -/
 def IsFiniteTypeQuasicoherentIdeal (X : AlgebraicSpaces B S hS)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule) : Prop :=
-  I.toSheafOfModules.IsQuasicoherentOnSite ∧ I.toSheafOfModules.IsFiniteTypeOnSite
+  (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧ (Stacks.SheafOfModules.IsFiniteTypeOnSite I.toSheafOfModules)
 
 /-- **Condition (3) of Stacks 0855.** A subfunctor `U` of an algebraic space `X` has the property
 that the complement of its point set in `|X|` is the zero locus of a finite type quasi-coherent
@@ -355,3 +358,4 @@ def HasFiniteTypeQuasicoherentIdealZeroLocus (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

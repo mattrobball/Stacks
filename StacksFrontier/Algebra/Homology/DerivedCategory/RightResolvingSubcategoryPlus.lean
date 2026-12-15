@@ -31,6 +31,7 @@ The right resolutions of a bounded below complex come from
 terms are then lifted back along `F` term by term.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -41,6 +42,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃ w
 namespace CategoryTheory
 
 namespace LocalizerMorphism
+open scoped _root_.CategoryTheory.LocalizerMorphism
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   {W₁ : MorphismProperty C} {W₂ : MorphismProperty D}
@@ -158,6 +160,7 @@ end LocalizerMorphism
 end CategoryTheory
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [Preadditive C] [Preadditive D]
@@ -190,6 +193,7 @@ public theorem exists_iso_mapHomologicalComplex_of_forall_essImage
 end CochainComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [Abelian C] [Abelian D]
@@ -285,3 +289,4 @@ public theorem isLocalization_mapHomotopyCategoryPlus_comp_Qh [HasDerivedCategor
 end CategoryTheory.Functor
 
 end
+end Stacks

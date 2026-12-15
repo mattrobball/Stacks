@@ -15,9 +15,10 @@ total alternating Čech complex of the associated complex of sheaves, taken for 
 `U` by the basic opens, computes the hypercohomology of `M̃^•` over `U`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 
 universe u
@@ -195,7 +196,7 @@ theorem subspaceSections_hasRightDerivedFunctor (f : Fin r → A) :
     (homotopySectionsOnOpen (openSubscheme f).ringCatSheaf ⊤).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (openSubscheme f).ringCatSheaf) (ComplexShape.up ℤ)) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
     u + 1, u + 1, u + 1, u + 1, u + 1}
     (homotopySectionsOnOpen (openSubscheme f).ringCatSheaf ⊤)
     Stacks.Cohomology.Localization.enoughKInjectives).1
@@ -264,3 +265,4 @@ def cechCohomologyIso (f : Fin r → A) :
 end Koszul.DerivedSystem
 
 end
+end Stacks

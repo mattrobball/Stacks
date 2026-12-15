@@ -91,15 +91,15 @@ namespace AlgebraicGeometry.Scheme.Modules
 finite locally free of rank one, and the fibre rank of a finite locally free module of constant
 rank is that rank. -/
 @[sga "6 I 6.0" "Clause (iii) for schemes"]
-theorem fiberRank_unit_eq_one {X : Scheme.{u}} (x : X) :
-    fiberRank (_root_.SheafOfModules.unit X.ringCatSheaf) x = 1 :=
-  fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ 1 x
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_unit_eq_one {X : Scheme.{u}} (x : X) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank (_root_.SheafOfModules.unit X.ringCatSheaf) x = 1 :=
+  Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_rank_of_isFiniteLocallyFreeOfRank _ 1 x
 
 /-- **The fibre rank vanishes off the support.** Away from the support the stalk has no nonzero
 element, so the residue-field fibre is zero. -/
-theorem fiberRank_eq_zero_of_notMem_supp {X : Scheme.{u}} (F : X.Modules) (x : X)
-    (hx : x ∉ _root_.SheafOfModules.supp F) : fiberRank F x = 0 := by
-  refine fiberRank_eq_zero_of_subsingleton_stalk F x ⟨fun a b => ?_⟩
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_zero_of_notMem_supp {X : Scheme.{u}} (F : X.Modules) (x : X)
+    (hx : x ∉ Stacks.SheafOfModules.supp F) : Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank F x = 0 := by
+  refine Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_zero_of_subsingleton_stalk F x ⟨fun a b => ?_⟩
   have h (c : ToType (F.presheaf.stalk x)) : c = 0 := by_contra fun hc => hx ⟨c, hc⟩
   rw [h a, h b]
 
@@ -109,7 +109,7 @@ namespace AlgebraicGeometry
 
 /-- **The generic point of an irreducible sober space lies in no proper closed subset**: its
 closure is the whole space, so a closed set containing it is everything. -/
-theorem notMem_of_isClosed_of_ne_univ {X : Type*} [TopologicalSpace X] [IrreducibleSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.notMem_of_isClosed_of_ne_univ {X : Type*} [TopologicalSpace X] [IrreducibleSpace X]
     [QuasiSober X] (Z : Set X) (hZ : IsClosed Z) (hne : Z ≠ Set.univ) :
     genericPoint X ∉ Z := by
   intro hx
@@ -121,7 +121,7 @@ theorem notMem_of_isClosed_of_ne_univ {X : Type*} [TopologicalSpace X] [Irreduci
 most zero.** The inclusion of a closed subspace is strictly monotone on irreducible closed
 subsets and misses the top one, so a chain of length one inside `Z` would give a chain of
 length two in `X`. -/
-theorem topologicalKrullDim_le_zero_of_isClosed_of_ne_univ {X : Type*} [TopologicalSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_le_zero_of_isClosed_of_ne_univ {X : Type*} [TopologicalSpace X]
     [IrreducibleSpace X] (hdim : topologicalKrullDim X ≤ 1) (Z : Set X) (hZ : IsClosed Z)
     (hne : Z ≠ Set.univ) : topologicalKrullDim Z ≤ 0 := by
   let : OrderTop (IrreducibleCloseds X) :=
@@ -148,42 +148,42 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 curve**, given the finite dimensionality of [Stacks, Tag 02O6] for the cohomology of the tensor
 products: `χ(X, ℰ ⊗ 𝒢₂) = χ(X, ℰ ⊗ 𝒢₁) + χ(X, ℰ ⊗ 𝒢₃)` for a short exact sequence
 `0 → 𝒢₁ → 𝒢₂ → 𝒢₃ → 0` of coherent modules and `ℰ` finite locally free of rank `n`. -/
-theorem eulerCharacteristic_tensorSheaf_add_of_shortExact_of_finiteDimensional [IsCurve k f]
+theorem _root_.Stacks.AlgebraicGeometry.eulerCharacteristic_tensorSheaf_add_of_shortExact_of_finiteDimensional [Stacks.AlgebraicGeometry.IsCurve k f]
     [IsProper f] (E : X.Modules) (n : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
+    (h02O6 : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ m, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f G m))
     (S : ShortComplex X.Modules) (hS : S.ShortExact)
-    [h₁ : SheafOfModules.IsCoherent S.X₁] [h₂ : SheafOfModules.IsCoherent S.X₂]
-    [h₃ : SheafOfModules.IsCoherent S.X₃] :
-    @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    [h₁ : Stacks.Root.SheafOfModules.IsCoherent S.X₁] [h₂ : Stacks.Root.SheafOfModules.IsCoherent S.X₂]
+    [h₃ : Stacks.Root.SheafOfModules.IsCoherent S.X₃] :
+    @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (S.X₂)))
-        (isCoherent_tensorSheaf_of_isCurve k f E n S.X₂) =
-      @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        (Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_of_isCurve k f E n S.X₂) =
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (S.X₁)))
-          (isCoherent_tensorSheaf_of_isCurve k f E n S.X₁) +
-        @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+          (Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_of_isCurve k f E n S.X₁) +
+        @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (S.X₃)))
-          (isCoherent_tensorSheaf_of_isCurve k f E n S.X₃) := by
-  have hE : SheafOfModules.IsCoherent E :=
-    SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f E n
+          (Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_of_isCurve k f E n S.X₃) := by
+  have hE : Stacks.Root.SheafOfModules.IsCoherent E :=
+    Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f E n
   have hfl :=
     @Stacks.InvertibleLocallyFree.finiteLocallyFree_isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank
       _ _ _ X.presheaf X.ringCatSheaf.property _ _ E n (by assumption)
   have hflat : Stacks.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) E :=
-    @Scheme.Modules.isFlat_of_isFiniteLocallyFree X E hfl
+    @Stacks.AlgebraicGeometry.Scheme.Modules.isFlat_of_isFiniteLocallyFree X E hfl
   obtain ⟨h0, hse⟩ :=
     Stacks.SheafOfModules.sheafTensorRight_shortExact_of_flat_factor S E hS hflat
-  have c (G : X.Modules) [h : SheafOfModules.IsCoherent G] :
-      ((((Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj G).obj E)).IsCoherent :=
-    @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace G E h hE
-  have e (G : X.Modules) [h : SheafOfModules.IsCoherent G] :=
-    @eulerCharacteristic_tensorSheaf_comm k _ X f _ G E h hE
+  have c (G : X.Modules) [h : Stacks.Root.SheafOfModules.IsCoherent G] :
+      (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+        ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj G).obj E))) :=
+    @Stacks.AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace G E h hE
+  have e (G : X.Modules) [h : Stacks.Root.SheafOfModules.IsCoherent G] :=
+    @Stacks.AlgebraicGeometry.eulerCharacteristic_tensorSheaf_comm k _ X f _ G E h hE
   exact (e S.X₂).symm.trans
-    ((@eulerCharacteristic_add_of_shortExact_of_finiteDimensional k _ X f _ _ hse
+    ((@Stacks.AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_finiteDimensional k _ X f _ _ hse
       (c S.X₁) (c S.X₂) (c S.X₃) (h02O6 _ (c S.X₁)) (h02O6 _ (c S.X₃))).trans
       (congrArg₂ (· + ·) (e S.X₁) (e S.X₃)))
 
@@ -194,91 +194,91 @@ for a module with zero-dimensional support.
 For `ℰ` finite locally free of rank `n` and `ℱ` coherent on a proper curve over a field,
 `χ(X, ℰ ⊗ ℱ) = r · deg(ℰ) + n · χ(X, ℱ)`, where `r` is the fibre rank of `ℱ` at the generic
 point. -/
-theorem exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add [IsCurve k f]
+theorem _root_.Stacks.AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_fiberRank_mul_curveDegree_add [Stacks.AlgebraicGeometry.IsCurve k f]
     [IsProper f] (E : X.Modules) (n : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
-      ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
+    (h02O6 : ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G →
+      ∀ m, FiniteDimensional k (Stacks.AlgebraicGeometry.cohomologyOverField k f G m))
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Stacks.Root.SheafOfModules.IsCoherent T.X₁ →
+        Stacks.Root.SheafOfModules.IsCoherent T.X₂ → Stacks.Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        Stacks.SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
-    (h0AYT : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G),
-      topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0 →
-      ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor
+      ∀ G : X.Modules, Stacks.Root.SheafOfModules.IsCoherent G → P G)
+    (h0AYT : ∀ (G : X.Modules) (hG : Stacks.Root.SheafOfModules.IsCoherent G),
+      topologicalKrullDim (Stacks.SheafOfModules.supp G) ≤ 0 →
+      ∃ hT : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf,
-              ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))).IsCoherent,
-        @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+              ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G)))),
+        @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))) hT =
-          (n : ℤ) * @eulerCharacteristic k _ X f _ G hG)
-    (F : X.Modules) [SheafOfModules.IsCoherent F] :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor
+          (n : ℤ) * @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ G hG)
+    (F : X.Modules) [Stacks.Root.SheafOfModules.IsCoherent F] :
+    ∃ h : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf,
-            ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))).IsCoherent,
-      @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+            ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F)))),
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))) h =
-        (Scheme.Modules.fiberRank F (genericPoint X) : ℤ) *
-            curveDegree k f (le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))) E n +
-          (n : ℤ) * eulerCharacteristic k f F := by
+        (Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank F (genericPoint X) : ℤ) *
+            Stacks.AlgebraicGeometry.curveDegree k f (le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))) E n +
+          (n : ℤ) * Stacks.AlgebraicGeometry.eulerCharacteristic k f F := by
   have hdim : topologicalKrullDim X ≤ 1 :=
-    le_of_eq (IsCurve.topologicalKrullDim_eq_one (f := f))
-  have hE : SheafOfModules.IsCoherent E :=
-    SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f E n
-  have hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
-    SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f _ 1
-  let P : X.Modules → Prop := fun G => ∀ hG : SheafOfModules.IsCoherent G,
-    ∃ hT : ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    le_of_eq (Stacks.AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f))
+  have hE : Stacks.Root.SheafOfModules.IsCoherent E :=
+    Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f E n
+  have hO : Stacks.Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+    Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f _ 1
+  let P : X.Modules → Prop := fun G => ∀ hG : Stacks.Root.SheafOfModules.IsCoherent G,
+    ∃ hT : (Stacks.Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj
-          (G))).IsCoherent,
-      @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
+          (G)))),
+      @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))) hT =
-        (Scheme.Modules.fiberRank G (genericPoint X) : ℤ) * curveDegree k f hdim E n +
-          (n : ℤ) * @eulerCharacteristic k _ X f _ G hG
+        (Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank G (genericPoint X) : ℤ) * Stacks.AlgebraicGeometry.curveDegree k f hdim E n +
+          (n : ℤ) * @Stacks.AlgebraicGeometry.eulerCharacteristic k _ X f _ G hG
   have hPF : P F := by
     apply hdev P ?_ ?_ ?_ F inferInstance
     · intro T hT t₁ t₂ t₃
       have := t₁
       have := t₂
       have := t₃
-      have hχT := eulerCharacteristic_tensorSheaf_add_of_shortExact_of_finiteDimensional
+      have hχT := Stacks.AlgebraicGeometry.eulerCharacteristic_tensorSheaf_add_of_shortExact_of_finiteDimensional
         k f E n h02O6 T hT
-      have hχ := @eulerCharacteristic_add_of_shortExact_of_finiteDimensional k _ X f _ T hT
+      have hχ := @Stacks.AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_finiteDimensional k _ X f _ T hT
         t₁ t₂ t₃ (h02O6 T.X₁ t₁) (h02O6 T.X₃ t₃)
-      have hr : (Scheme.Modules.fiberRank T.X₂ (genericPoint X) : ℤ) =
-          (Scheme.Modules.fiberRank T.X₁ (genericPoint X) : ℤ) +
-            (Scheme.Modules.fiberRank T.X₃ (genericPoint X) : ℤ) := by
-        exact_mod_cast Scheme.Modules.fiberRank_genericPoint_add_of_shortExact T hT
-      have hrd := congrArg (fun r : ℤ => r * curveDegree k f hdim E n) hr
+      have hr : (Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank T.X₂ (genericPoint X) : ℤ) =
+          (Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank T.X₁ (genericPoint X) : ℤ) +
+            (Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank T.X₃ (genericPoint X) : ℤ) := by
+        exact_mod_cast Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_genericPoint_add_of_shortExact T hT
+      have hrd := congrArg (fun r : ℤ => r * Stacks.AlgebraicGeometry.curveDegree k f hdim E n) hr
       have hnχ := congrArg (fun b : ℤ => (n : ℤ) * b) hχ
       dsimp only [P] at hrd hnχ ⊢
       refine ⟨?_, ?_, ?_⟩ <;> rintro ⟨p, q⟩ _
       all_goals
         obtain ⟨_, e⟩ := p ‹_›
         obtain ⟨_, e'⟩ := q ‹_›
-        exact ⟨isCoherent_tensorSheaf_of_isCurve k f E n _, by linarith⟩
+        exact ⟨Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_of_isCurve k f E n _, by linarith⟩
     · intro G Z hZ hne hsub hG
       have := hG
       have hft : G.IsFiniteType := hG.isFiniteType
-      have hξ : genericPoint X ∉ _root_.SheafOfModules.supp G := fun h =>
-        notMem_of_isClosed_of_ne_univ Z hZ hne (hsub h)
-      have hr : Scheme.Modules.fiberRank G (genericPoint X) = 0 :=
-        Scheme.Modules.fiberRank_eq_zero_of_notMem_supp G _ hξ
-      have hne' : _root_.SheafOfModules.supp G ≠ Set.univ := fun he =>
+      have hξ : genericPoint X ∉ Stacks.SheafOfModules.supp G := fun h =>
+        Stacks.AlgebraicGeometry.notMem_of_isClosed_of_ne_univ Z hZ hne (hsub h)
+      have hr : Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank G (genericPoint X) = 0 :=
+        Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_zero_of_notMem_supp G _ hξ
+      have hne' : Stacks.SheafOfModules.supp G ≠ Set.univ := fun he =>
         hξ (he ▸ Set.mem_univ _)
-      have hdimG := topologicalKrullDim_le_zero_of_isClosed_of_ne_univ hdim
-        (_root_.SheafOfModules.supp G) (_root_.SheafOfModules.isClosed_supp G) hne'
+      have hdimG := Stacks.AlgebraicGeometry.topologicalKrullDim_le_zero_of_isClosed_of_ne_univ hdim
+        (Stacks.SheafOfModules.supp G) (Stacks.SheafOfModules.isClosed_supp G) hne'
       obtain ⟨hTG, hχG⟩ := h0AYT G hG hdimG
       exact ⟨hTG, by rw [hχG, hr]; push_cast; ring⟩
     · intro hO'
-      refine ⟨isCoherent_tensorSheaf_of_isCurve k f E n _, ?_⟩
-      rw [Scheme.Modules.fiberRank_unit_eq_one]
+      refine ⟨Stacks.AlgebraicGeometry.isCoherent_tensorSheaf_of_isCurve k f E n _, ?_⟩
+      rw [Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_unit_eq_one]
       push_cast
-      exact @eulerCharacteristic_tensor_unit_eq_curveDegree_add k _ X f _ hdim E n _ hE hO
+      exact @Stacks.AlgebraicGeometry.eulerCharacteristic_tensor_unit_eq_curveDegree_add k _ X f _ hdim E n _ hE hO
   exact hPF inferInstance
 
 end AlgebraicGeometry

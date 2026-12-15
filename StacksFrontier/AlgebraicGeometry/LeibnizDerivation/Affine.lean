@@ -167,7 +167,7 @@ passed by hand rather than as an instance.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -381,7 +381,7 @@ variable [IsIso (toConormal f)]
 canonical morphism is invertible. This is the tag's first labelled assertion with the single
 hypothesis `IsIso (toConormal f)` added, which is why no label is attached. -/
 noncomputable def diagonalConormalIso :
-    Scheme.Hom.relativeDifferentials f ≅
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ≅
       Stacks.Conormal.conormalSheaf (pullback.diagonal f) :=
   asIso (toConormal f)
 
@@ -408,7 +408,7 @@ theorem diagonalConormalIso_hom_d_eq_quotientMap
       ((pullback.snd f f).appLE _ _ h₂).hom b - ((pullback.fst f f).appLE _ _ h₁).hom b) :
     ((diagonalConormalIso f).hom.val.app
           (.op ((pullback.diagonal f).liftCoborder ⁻¹ᵁ V))).hom
-        ((Scheme.Hom.universalRelativeDerivation f).d b) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) =
       (Stacks.Conormal.conormalQuotientMap (pullback.diagonal f)
         (pullback.diagonal f).coborderRange (pullback.diagonal f).liftCoborder
         (pullback.diagonal f).liftCoborder_ι).val.app (.op V) x :=

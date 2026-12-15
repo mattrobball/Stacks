@@ -89,16 +89,18 @@ a separate assertion, so no clause is stated in this file. Clause (2) is registe
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`R-tilde` of `R` in degree zero is the structure sheaf of `Spec(R)` in degree zero.**
 Derived sheafification carries a module in degree zero to its sheafification in degree zero, by
@@ -108,12 +110,12 @@ normalization convention of [Stacks, Tag 0A7M] places the residue field in. -/
 def derivedTildeSingleUliftSelfIsoStructureSheaf (R : CommRingCat.{u}) :
     (derivedTilde R).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         ((ModuleCat.uliftFunctor.{0} R).obj (ModuleCat.of R R))) ≅
-      Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec R) :=
+      Stacks.Duality.DerivedPushforward.derivedStructureSheaf (AlgebraicGeometry.Spec R) :=
   (ObjectProperty.fullyFaithfulι _).preimageIso
     ((derivedTildeCompι R).app _ ≪≫
-      ((tilde.functor R).mapDerivedCategorySingleFunctor 0).app _ ≪≫
-      (DerivedCategory.singleFunctor (Spec R).Modules 0).mapIso
-        ((tilde.functor R).mapIso (ULift.moduleEquiv (R := R) (M := R)).toModuleIso))
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategorySingleFunctor 0).app _ ≪≫
+      (DerivedCategory.singleFunctor (AlgebraicGeometry.Spec R).Modules 0).mapIso
+        ((AlgebraicGeometry.tilde.functor R).mapIso (ULift.moduleEquiv (R := R) (M := R)).toModuleIso))
 
 namespace RationalSingularitySituation
 
@@ -138,7 +140,7 @@ theorem nonempty_twistedInverseImage_exceptional_iso_dualizingComplexOverField
     (hn : @Dualizing.IsDualizingComplex S.A _ _ (HasDerivedCategory.standard (ModuleCat.{u} S.A))
       ((@DerivedCategory.singleFunctor (ModuleCat.{u} S.A) _ _
         (HasDerivedCategory.standard (ModuleCat.{u} S.A)) n).obj ωA)) :
-    letI : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+    letI : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
       (cohenMacaulayCurveSituationExceptionalDivisor S).proper
     letI := BlowUpDualizing.compactSpace_blowUpScheme S
     letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
@@ -154,7 +156,7 @@ theorem nonempty_twistedInverseImage_exceptional_iso_dualizingComplexOverField
               (-(Dualizing.localRingDimension S.A : ℤ))).obj ωA))) ≅
       Stacks.Duality.dualizingComplexOverField
         (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))) := by
-  let : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+  let : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
     (cohenMacaulayCurveSituationExceptionalDivisor S).proper
   let := BlowUpDualizing.compactSpace_blowUpScheme S
   obtain ⟨d⟩ := S.nonempty_twistedInverseImage_residuePoint_iso_single ωA n hn
@@ -169,3 +171,4 @@ end RationalSingularitySituation
 end AlgebraicGeometry
 
 end
+end Stacks

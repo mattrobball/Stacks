@@ -44,38 +44,40 @@ so that those statements do not depend on each other.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical morphism from a rational tail to the residue field of its attaching point,
 using the isomorphism between that field and its global sections. -/
-abbrev canonicalMapToAttachingPoint {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
-    C.subscheme ⟶ Spec (C.subscheme.residueField hC.attachingPoint) :=
+abbrev canonicalMapToAttachingPoint {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [X.Over (AlgebraicGeometry.Spec (.of k))] {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
+    C.subscheme ⟶ AlgebraicGeometry.Spec (C.subscheme.residueField hC.attachingPoint) :=
   letI := hC.isIso_Γevaluation_attachingPoint
-  C.subscheme.toSpecΓ ≫ Spec.map (inv (C.subscheme.Γevaluation hC.attachingPoint))
+  C.subscheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map (inv (C.subscheme.Γevaluation hC.attachingPoint))
 
 /-- A morphism contracting a rational tail onto its complementary curve. -/
 @[stacks 0E3H "contraction_of_a_rational_tail"]
-def IsContractionOfRationalTail {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] {C : X.IdealSheafData} (hC : IsRationalTail k X C)
+def IsContractionOfRationalTail {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [X.Over (AlgebraicGeometry.Spec (.of k))] {C : X.IdealSheafData} (hC : IsRationalTail k X C)
     (c : X ⟶ complementaryCurve C) : Prop :=
   complementaryCurveι C ≫ c = 𝟙 (complementaryCurve C) ∧
-    ∃ p : Spec (C.subscheme.residueField hC.attachingPoint) ⟶ complementaryCurve C,
+    ∃ p : AlgebraicGeometry.Spec (C.subscheme.residueField hC.attachingPoint) ⟶ complementaryCurve C,
       p ≫ complementaryCurveι C =
           C.subscheme.fromSpecResidueField hC.attachingPoint ≫ C.subschemeι ∧
         C.subschemeι ≫ c = canonicalMapToAttachingPoint hC ≫ p
 
 /-- The two restrictions that characterize a contraction of a rational tail. -/
-@[simp] theorem isContractionOfRationalTail_iff {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] {C : X.IdealSheafData} (hC : IsRationalTail k X C)
+@[simp] theorem isContractionOfRationalTail_iff {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [X.Over (AlgebraicGeometry.Spec (.of k))] {C : X.IdealSheafData} (hC : IsRationalTail k X C)
     (c : X ⟶ complementaryCurve C) :
     IsContractionOfRationalTail hC c ↔
       complementaryCurveι C ≫ c = 𝟙 (complementaryCurve C) ∧
-        ∃ p : Spec (C.subscheme.residueField hC.attachingPoint) ⟶ complementaryCurve C,
+        ∃ p : AlgebraicGeometry.Spec (C.subscheme.residueField hC.attachingPoint) ⟶ complementaryCurve C,
           p ≫ complementaryCurveι C =
               C.subscheme.fromSpecResidueField hC.attachingPoint ≫ C.subschemeι ∧
             C.subschemeι ≫ c = canonicalMapToAttachingPoint hC ≫ p := Iff.rfl
@@ -84,19 +86,19 @@ def IsContractionOfRationalTail {k : Type u} [Field k] {X : Scheme.{u}}
 The zero-length chain is allowed. -/
 inductive IsIteratedContractionOfRationalTails
     (k : Type u) [Field k] :
-    {X Y : Scheme.{u}} → (fX : X ⟶ Spec (.of k)) →
-      (fY : Y ⟶ Spec (.of k)) → (c : X ⟶ Y) → Prop
-  | identity (X : Scheme.{u}) (fX : X ⟶ Spec (.of k)) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} → (fX : X ⟶ AlgebraicGeometry.Spec (.of k)) →
+      (fY : Y ⟶ AlgebraicGeometry.Spec (.of k)) → (c : X ⟶ Y) → Prop
+  | identity (X : AlgebraicGeometry.Scheme.{u}) (fX : X ⟶ AlgebraicGeometry.Spec (.of k)) :
       IsIteratedContractionOfRationalTails k fX fX (𝟙 X)
-  | step {X Y Z : Scheme.{u}}
-      {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
-      {fZ : Z ⟶ Spec (.of k)}
+  | step {X Y Z : AlgebraicGeometry.Scheme.{u}}
+      {fX : X ⟶ AlgebraicGeometry.Spec (.of k)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of k)}
+      {fZ : Z ⟶ AlgebraicGeometry.Spec (.of k)}
       {c : X ⟶ Y} {d : Y ⟶ Z}
       (C : X.IdealSheafData)
-      (hC : letI : X.Over (Spec (.of k)) := ⟨fX⟩
+      (hC : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fX⟩
         IsRationalTail k X C)
       (e : complementaryCurve C ≅ Y)
-      (hc : letI : X.Over (Spec (.of k)) := ⟨fX⟩
+      (hc : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fX⟩
         IsContractionOfRationalTail hC (c ≫ e.inv))
       (hbase : c ≫ fY = fX)
       (hd : IsIteratedContractionOfRationalTails k fY fZ d) :
@@ -108,27 +110,27 @@ variable {k : Type u} [Field k]
 
 /-- The composite of a chain of rational-tail contractions is a morphism over the base
 field. -/
-theorem comp_structureMap {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
+theorem comp_structureMap {X Y : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of k)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of k)}
     {c : X ⟶ Y} (hseq : IsIteratedContractionOfRationalTails k fX fY c) : c ≫ fY = fX := by
   induction hseq with
   | identity X fX => simp
   | step C hC e hc hbase hd ih => simpa only [Category.assoc, ih] using hbase
 
 /-- A single contraction of a rational tail is a chain of length one. -/
-theorem single {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)} {c : X ⟶ Y}
+theorem single {X Y : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of k)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of k)} {c : X ⟶ Y}
     (C : X.IdealSheafData)
-    (hC : letI : X.Over (Spec (.of k)) := ⟨fX⟩
+    (hC : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fX⟩
       IsRationalTail k X C)
     (e : complementaryCurve C ≅ Y)
-    (hc : letI : X.Over (Spec (.of k)) := ⟨fX⟩
+    (hc : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨fX⟩
       IsContractionOfRationalTail hC (c ≫ e.inv))
     (hbase : c ≫ fY = fX) :
     IsIteratedContractionOfRationalTails k fX fY c := by
   simpa using step C hC e hc hbase (identity Y fY)
 
 /-- Chains of rational-tail contractions compose. -/
-theorem trans {X Y Z : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
-    {fZ : Z ⟶ Spec (.of k)} {c : X ⟶ Y} {d : Y ⟶ Z}
+theorem trans {X Y Z : AlgebraicGeometry.Scheme.{u}} {fX : X ⟶ AlgebraicGeometry.Spec (.of k)} {fY : Y ⟶ AlgebraicGeometry.Spec (.of k)}
+    {fZ : Z ⟶ AlgebraicGeometry.Spec (.of k)} {c : X ⟶ Y} {d : Y ⟶ Z}
     (hc : IsIteratedContractionOfRationalTails k fX fY c)
     (hd : IsIteratedContractionOfRationalTails k fY fZ d) :
     IsIteratedContractionOfRationalTails k fX fZ (c ≫ d) := by
@@ -140,3 +142,4 @@ theorem trans {X Y Z : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.
 end IsIteratedContractionOfRationalTails
 
 end AlgebraicGeometry
+end Stacks

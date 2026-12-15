@@ -42,14 +42,16 @@ compared with `Hⁱ` of the total right derived functor applied to a complex in 
 * [Stacks Project, Tag 075N](https://stacks.math.columbia.edu/tag/075N)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_pushforwardModules_projectionRingedToposHom
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w' dU dV dF dG
 
@@ -63,7 +65,7 @@ morphism of algebraic spaces is additive. It is stated for algebraic spaces writ
 `⟨F, hF⟩`, the form in which they occur below; instance search does not find the same statement
 for a general `X : AlgebraicSpaces` at `⟨F, hF⟩`. -/
 theorem additive_pushforwardModules_smallEtaleToposHom (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hF : IsAlgebraicSpace B S hS F} {hG : IsAlgebraicSpace B S hS G}
     (f : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
     [(smallEtaleRingedTopos B S hS ⟨F, hF⟩).J.HasSheafCompose (forget AddCommGrpCat.{u})] :
@@ -72,17 +74,17 @@ theorem additive_pushforwardModules_smallEtaleToposHom (B : BigFppfSite.{u})
 
 attribute [local instance] AlgebraicGeometry.Space.additive_pushforwardModules_smallEtaleToposHom
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒰 : Type v} [Category.{w} 𝒰] {𝒱 : Type v'} [Category.{w'} 𝒱]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (q : 𝒱 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
-  (fChart : 𝒰 ⥤ 𝒱) (hfChart : p.IsFibredOneMorphism q fChart)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (fChart : 𝒰 ⥤ 𝒱) (hfChart : (CategoryTheory.Functor.IsFibredOneMorphism p q fChart))
   [∀ P : 𝒰ᵒᵖ ⥤ Type u, fChart.op.HasPointwiseRightKanExtension P]
   [(FibredSite.associatedRingedTopos B S hS p hp .etale).J.HasSheafCompose
     (forget AddCommGrpCat.{u})]
@@ -196,3 +198,5 @@ noncomputable def restrictedHigherDirectImageIsoOfGrothendieck (i : ℕ) :
     (Stacks.Cohomology.UnboundedComplexes.totalRightDerivedOfAdditiveUnit _) i
 
 end AlgebraicGeometry.Space
+end
+end Stacks

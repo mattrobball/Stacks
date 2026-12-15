@@ -20,7 +20,7 @@ isomorphism `U' ≅ φ(U')` followed by the inclusion of `φ(U')`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -32,9 +32,9 @@ its pullback along `a`. -/
 theorem isTrivial_of_iso_over {P Y Y' : Scheme.{u}}
     (N : SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
     (a : Y ⟶ P) (a' : Y' ⟶ P) (e : Y ≅ Y') (he : e.hom ≫ a' = a)
-    (h : Stacks.SheafOfModules.IsTrivial Y'.presheaf Y'.ringCatIsSheaf
+    (h : Stacks.SheafOfModules.IsTrivial Y'.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y')
       ((modulePullback a'.toLRSHom.toShHom).obj N)) :
-    Stacks.SheafOfModules.IsTrivial Y.presheaf Y.ringCatIsSheaf
+    Stacks.SheafOfModules.IsTrivial Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
       ((modulePullback a.toLRSHom.toShHom).obj N) := by
   obtain ⟨t⟩ := h
   subst he
@@ -72,11 +72,11 @@ theorem isTrivial_pullback_fst_image {P Z T : Scheme.{u}} (c : P ⟶ Z) (φ : T 
     [IsOpenImmersion φ] (N : SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
     (U' : T.Opens)
     (h : Stacks.SheafOfModules.IsTrivial (pullback (pullback.snd c φ) U'.ι).presheaf
-      (pullback (pullback.snd c φ) U'.ι).ringCatIsSheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (pullback (pullback.snd c φ) U'.ι))
       ((modulePullback (pullback.fst (pullback.snd c φ) U'.ι ≫
         pullback.fst c φ).toLRSHom.toShHom).obj N)) :
     Stacks.SheafOfModules.IsTrivial (pullback c (φ ''ᵁ U').ι).presheaf
-      (pullback c (φ ''ᵁ U').ι).ringCatIsSheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (pullback c (φ ''ᵁ U').ι))
       ((modulePullback (pullback.fst c (φ ''ᵁ U').ι).toLRSHom.toShHom).obj N) :=
   isTrivial_of_iso_over N _ _ (pullbackImageIso c φ U') (pullbackImageIso_hom_fst c φ U') h
 

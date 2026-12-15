@@ -27,6 +27,7 @@ reflects exactness. Mathlib records the statement for the additive Yoneda functo
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite Limits Pretriangulated Pretriangulated.Opposite
 
 universe w v u
@@ -51,3 +52,4 @@ instance linearCoyoneda_obj_isHomological (A : Cᵒᵖ) :
       ((preadditiveCoyoneda.obj A).map_distinguished_exact T hT)
 
 end CategoryTheory
+end Stacks

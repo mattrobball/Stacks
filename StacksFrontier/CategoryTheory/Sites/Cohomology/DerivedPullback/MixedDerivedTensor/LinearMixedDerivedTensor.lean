@@ -95,12 +95,12 @@ def prodIdIso (E : Type*) [Category E] {C' D' : Type*} [Category C'] [Category D
 
 section Underived
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- **The mixed tensor product over `f⁻¹O'`, as an endofunctor of sheaves of `O`-modules**:
 `F ↦ F ⊗_{f⁻¹O'} N`, with the `O`-action coming from `F`. -/
@@ -142,7 +142,7 @@ end Underived
 
 section Derived
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -153,7 +153,7 @@ variable {X Y : RingedSite.{u, u, u}}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- **The left-hand bifunctor of Stacks 08I6, `O`-linearly**: `(F, G) ↦ F ⊗^L_O Lf^*G`, read in
 `D(O)`. -/
@@ -195,7 +195,7 @@ in `D(O')`: the whiskering of Stacks 0G6R, `Lf^* ≅ Lg^* ⋙ Lh^*`, into the se
 right-hand side is not the derived mixed tensor product over `f⁻¹O'`; the isomorphism of
 Stacks 08I6 in `D(O)` with that derived mixed tensor product is `linearDerivedMixedTensorIso` in
 `MixedDerivedTensor.LinearDerivedMixedTensor`. -/
-def derivedLinearMixedTensorIso (hmos : f.u.IsMorphismOfSites Y.J X.J) :
+def derivedLinearMixedTensorIso (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     haveI := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
       (auxHomH f) (isMorphismOfSites_auxHomH f)
     haveI := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy

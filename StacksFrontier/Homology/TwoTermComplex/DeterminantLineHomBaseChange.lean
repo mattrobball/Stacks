@@ -39,9 +39,10 @@ presented.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace TwoTermComplex
 
@@ -81,3 +82,4 @@ theorem determinantLineBaseChange_one_tmul_delta {f : K₁ →ₗ[R] K₀} (hf :
 end TwoTermComplex
 
 end
+end Stacks

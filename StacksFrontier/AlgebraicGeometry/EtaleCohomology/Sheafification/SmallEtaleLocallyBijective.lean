@@ -34,13 +34,15 @@ assertion proved for `AddCommGrpCat.{u}` can be restated for `AddCommGrpCat.{max
 without carrying extra hypotheses.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **The local-bijectivity criterion holds for abelian sheaves on the small étale site of a
 scheme `X : Scheme.{u}` with coefficients in `AddCommGrpCat.{max (u + 1) v}`, for every `v`.**
@@ -51,7 +53,7 @@ small model there. Mathlib's instance for this site covers only `AddCommGrpCat.{
 Not an instance: its coefficient universe is not determined by the goal and includes the universe of
 the site, where instance search uses Mathlib's plus construction; use it explicitly, with its
 universes written, at a coefficient universe the plus construction does not reach. -/
-theorem wEqualsLocallyBijective_smallEtaleTopology (X : Scheme.{u}) :
+theorem wEqualsLocallyBijective_smallEtaleTopology (X : AlgebraicGeometry.Scheme.{u}) :
     X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} :=
   have : ∀ T : (X.Etale)ᵒᵖ, HasLimitsOfShape
       (StructuredArrow T (equivSmallModel.{max (u + 1) v} X.Etale).inverse.op)
@@ -63,3 +65,4 @@ theorem wEqualsLocallyBijective_smallEtaleTopology (X : Scheme.{u}) :
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -51,11 +51,13 @@ Nothing here carries a Stacks attribute: this is category-theoretic substrate, a
 states none of it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ v v' u u'
 
@@ -64,7 +66,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃ v v' u u'
 /-- A functor preserving the equalizer of a pair carries it to the equalizer of any compatible
 pair. -/
 noncomputable def equalizerIsoOfCompatibleSquare
-    {A : Type u₁} {Bb : Type u₂} [Category.{v₁} A] [Category.{v₂} Bb]
+    {A : Type u₁} {Bb : Type u₂} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Category.{v₂} Bb]
     [HasEqualizers A] [HasEqualizers Bb] (G : A ⥤ Bb)
     {M N : A} (a b : M ⟶ N) [PreservesLimit (parallelPair a b) G]
     {M' N' : Bb} (a' b' : M' ⟶ N')
@@ -78,7 +80,7 @@ noncomputable def equalizerIsoOfCompatibleSquare
 /-- The isomorphism of `CategoryTheory.equalizerIsoOfCompatibleSquare` is compatible with the
 two inclusions of the equalizers. -/
 theorem equalizerIsoOfCompatibleSquare_hom_ι
-    {A : Type u₁} {Bb : Type u₂} [Category.{v₁} A] [Category.{v₂} Bb]
+    {A : Type u₁} {Bb : Type u₂} [CategoryTheory.Category.{v₁} A] [CategoryTheory.Category.{v₂} Bb]
     [HasEqualizers A] [HasEqualizers Bb] (G : A ⥤ Bb)
     {M N : A} (a b : M ⟶ N) [PreservesLimit (parallelPair a b) G]
     {M' N' : Bb} (a' b' : M' ⟶ N')
@@ -91,6 +93,7 @@ theorem equalizerIsoOfCompatibleSquare_hom_ι
     parallelPairIso, parallelPairIsoMk]
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
 /-! ### Transposing the compatibility of a gluing morphism -/
 
@@ -99,7 +102,7 @@ isomorphisms of the left adjoints with a third functor, a morphism equalizing th
 transposes becomes, after transposition, a morphism commuting with the given isomorphism. -/
 theorem equalizer_reconstruction_comm
     {A : Type u₁} {Bb : Type u₂} {C : Type u₃}
-    [Category.{v₁} A] [Category.{v₂} Bb] [Category.{v₃} C]
+    [CategoryTheory.Category.{v₁} A] [CategoryTheory.Category.{v₂} Bb] [CategoryTheory.Category.{v₃} C]
     {L : A ⥤ Bb} {R : Bb ⥤ A} {P Q : Bb ⥤ C} {K : A ⥤ C} {T : C ⥤ A}
     (adj : L ⊣ R) (adjK : K ⊣ T)
     (eP : K ≅ L ⋙ P) (eQ : K ≅ L ⋙ Q) (M : Bb)
@@ -116,18 +119,18 @@ theorem equalizer_reconstruction_comm
   have h : K.map ι ≫ eP.hom.app _ ≫ P.map (adj.counit.app M) =
       K.map ι ≫ eQ.hom.app _ ≫ Q.map (adj.counit.app M) ≫ α.inv := by
     apply (adjK.homEquiv N (P.obj M)).injective
-    simpa only [adjK.homEquiv_naturality_left, Functor.id_obj] using hι
+    simpa only [adjK.homEquiv_naturality_left, CategoryTheory.Functor.id_obj] using hι
   rw [eP.hom.naturality_assoc, eQ.hom.naturality_assoc] at h
-  rw [← cancel_epi (eP.hom.app N), ← cancel_mono α.inv]
-  simpa only [Functor.map_comp, Category.assoc, Iso.hom_inv_id,
-    Category.comp_id, Iso.hom_inv_id_app_assoc, Functor.comp_map, Functor.id_obj] using h
+  rw [← CategoryTheory.cancel_epi (eP.hom.app N), ← CategoryTheory.cancel_mono α.inv]
+  simpa only [CategoryTheory.Functor.map_comp, assoc, CategoryTheory.Iso.hom_inv_id,
+    comp_id, CategoryTheory.Iso.hom_inv_id_app_assoc, CategoryTheory.Functor.comp_map, CategoryTheory.Functor.id_obj] using h
 
 /-! ### The reconstruction of an object from a descent datum -/
 
-open DescentData LocallyDiscreteOpToCat
+open _root_.CategoryTheory.Pseudofunctor.DescentData _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
-variable {C₀ : Type u} [Category.{v} C₀]
-  (F : Pseudofunctor (LocallyDiscrete C₀ᵒᵖ) Cat.{v', u'})
+variable {C₀ : Type u} [CategoryTheory.Category.{v} C₀]
+  (F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete C₀ᵒᵖ) CategoryTheory.Cat.{v', u'})
   {X Y : C₀} (f : X ⟶ Y) (sq : ChosenPullback f f)
   {R : F.obj (.mk (.op X)) ⥤ F.obj (.mk (.op Y))}
   (adj : (F.map f.op.toLoc).toFunctor ⊣ R)
@@ -140,7 +143,7 @@ noncomputable def reconstructionFirst (D : F.DescentData (fun _ : Unit ↦ f)) :
     R.obj (D.obj ()) ⟶ T.obj ((F.map sq.p₁.op.toLoc).toFunctor.obj (D.obj ())) :=
   adjK.homEquiv _ _
     ((F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-      rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])).hom.toNatTrans.app _ ≫
+      rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])).hom.toNatTrans.app _ ≫
         (F.map sq.p₁.op.toLoc).toFunctor.map (adj.counit.app (D.obj ())))
 
 /-- The second of the two morphisms whose equalizer reconstructs an object from a descent
@@ -150,7 +153,7 @@ noncomputable def reconstructionSecond (D : F.DescentData (fun _ : Unit ↦ f)) 
     R.obj (D.obj ()) ⟶ T.obj ((F.map sq.p₁.op.toLoc).toFunctor.obj (D.obj ())) :=
   adjK.homEquiv _ _
     ((F.mapComp' f.op.toLoc sq.p₂.op.toLoc sq.p.op.toLoc (by
-      rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₂])).hom.toNatTrans.app _ ≫
+      rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₂])).hom.toNatTrans.app _ ≫
         (F.map sq.p₂.op.toLoc).toFunctor.map (adj.counit.app (D.obj ())) ≫
           D.hom sq.p sq.p₂ sq.p₁ sq.hp₂ sq.hp₁)
 
@@ -169,14 +172,14 @@ noncomputable def reconstructionHom
     intro i j
     cases i
     cases j
-    dsimp only [toDescentData, ofObj]
-    simpa only [toDescentData_obj, ofObj_hom, DescentData.iso_hom,
-      Cat.Hom.toNatIso, Category.assoc] using
+    dsimp only [CategoryTheory.Pseudofunctor.toDescentData, ofObj]
+    simpa only [CategoryTheory.Pseudofunctor.toDescentData_obj, ofObj_hom, iso_hom,
+      CategoryTheory.Cat.Hom.toNatIso, assoc] using
       equalizer_reconstruction_comm adj adjK
-      (Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-        rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])))
-      (Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₂.op.toLoc sq.p.op.toLoc (by
-        rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₂])))
+      (CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
+        rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])))
+      (CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₂.op.toLoc sq.p.op.toLoc (by
+        rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₂])))
       (D.obj ()) (D.iso sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂)
       _ _ rfl rfl ι hι
 
@@ -187,10 +190,10 @@ theorem reconstruction_condition
     {N : F.obj (.mk (.op Y))} (φ : (F.toDescentData (fun _ : Unit ↦ f)).obj N ⟶ D) :
     adj.homEquiv _ _ (φ.hom ()) ≫ reconstructionFirst F f sq adj adjK D =
       adj.homEquiv _ _ (φ.hom ()) ≫ reconstructionSecond F f sq adj adjK D := by
-  let eP := Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
-    rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁]))
-  let eQ := Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₂.op.toLoc sq.p.op.toLoc (by
-    rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₂]))
+  let eP := CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc (by
+    rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁]))
+  let eQ := CategoryTheory.Cat.Hom.toNatIso (F.mapComp' f.op.toLoc sq.p₂.op.toLoc sq.p.op.toLoc (by
+    rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₂]))
   let c : (F.map f.op.toLoc).toFunctor.obj N ⟶ D.obj () := φ.hom ()
   change adj.homEquiv _ _ c ≫ adjK.homEquiv _ _
       (eP.hom.app _ ≫ (F.map sq.p₁.op.toLoc).toFunctor.map (adj.counit.app _)) =
@@ -200,25 +203,25 @@ theorem reconstruction_condition
   rw [← adjK.homEquiv_naturality_left, ← adjK.homEquiv_naturality_left]
   apply congrArg (adjK.homEquiv _ _)
   rw [eP.hom.naturality_assoc, eQ.hom.naturality_assoc]
-  simp only [Cat.Hom.comp_toFunctor, Functor.comp_map]
-  simp only [← Functor.map_comp, ← Functor.map_comp_assoc]
+  simp only [CategoryTheory.Cat.Hom.comp_toFunctor, CategoryTheory.Functor.comp_map]
+  simp only [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp_assoc]
   have hc := (adj.homEquiv N (D.obj ())).symm_apply_apply c
   rw [adj.homEquiv_counit] at hc
   rw [hc]
   have h := φ.comm sq.p (i₁ := ()) (i₂ := ()) sq.p₁ sq.p₂ sq.hp₁ sq.hp₂
-  dsimp only [toDescentData, ofObj] at h
-  rw [← cancel_epi (eP.inv.app N)]
-  simp only [Iso.inv_hom_id_app_assoc]
-  rw [← cancel_mono (D.hom sq.p (i₁ := ()) (i₂ := ()) sq.p₁ sq.p₂ sq.hp₁ sq.hp₂)]
-  simp only [Category.assoc]
+  dsimp only [CategoryTheory.Pseudofunctor.toDescentData, ofObj] at h
+  rw [← CategoryTheory.cancel_epi (eP.inv.app N)]
+  simp only [CategoryTheory.Iso.inv_hom_id_app_assoc]
+  rw [← CategoryTheory.cancel_mono (D.hom sq.p (i₁ := ()) (i₂ := ()) sq.p₁ sq.p₂ sq.hp₁ sq.hp₂)]
+  simp only [assoc]
   rw [D.hom_comp sq.p sq.p₂ sq.p₁ sq.p₂ sq.hp₂ sq.hp₁ sq.hp₂,
     D.hom_self sq.p sq.p₂ sq.hp₂]
   have h' : (F.map sq.p₁.op.toLoc).toFunctor.map c ≫
       D.hom sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ =
       eP.inv.app N ≫ eQ.hom.app N ≫ (F.map sq.p₂.op.toLoc).toFunctor.map c := by
-    simpa only [eP, eQ, c, Cat.Hom.toNatIso, Category.assoc] using h
+    simpa only [eP, eQ, c, CategoryTheory.Cat.Hom.toNatIso, assoc] using h
   exact h'.trans (congrArg (fun z ↦ eP.inv.app N ≫ eQ.hom.app N ≫ z)
-    (Category.comp_id ((F.map sq.p₂.op.toLoc).toFunctor.map c)).symm)
+    (comp_id ((F.map sq.p₂.op.toLoc).toFunctor.map c)).symm)
 
 /-- **Morphisms into the reconstruction are morphisms of descent data.** -/
 noncomputable def reconstructionHomEquiv
@@ -230,7 +233,7 @@ noncomputable def reconstructionHomEquiv
   toFun φ := equalizer.lift (adj.homEquiv _ _ (φ.hom ()))
     (reconstruction_condition F f sq adj adjK D φ)
   invFun u := reconstructionHom F f sq adj adjK D (u ≫ equalizer.ι _ _)
-    (by rw [Category.assoc, equalizer.condition, ← Category.assoc])
+    (by rw [assoc, equalizer.condition, ← assoc])
   left_inv φ := by
     ext i
     cases i
@@ -257,14 +260,14 @@ theorem reconstructionHomEquiv_naturality
         ((F.toDescentData (fun _ : Unit ↦ f)).map u ≫ φ) =
       u ≫ reconstructionHomEquiv F f sq adj adjK D N φ := by
   apply equalizer.hom_ext
-  simp only [reconstructionHomEquiv, Equiv.coe_fn_mk, equalizer.lift_ι, Category.assoc]
+  simp only [reconstructionHomEquiv, Equiv.coe_fn_mk, equalizer.lift_ι, assoc]
   exact adj.homEquiv_naturality_left u (φ.hom ())
 
 /-- **The right adjoint of the comparison functor for a singleton family.** -/
 noncomputable def singletonDescentRightAdjoint
     [HasEqualizers (F.obj (.mk (.op Y)))] :
     F.DescentData (fun _ : Unit ↦ f) ⥤ F.obj (.mk (.op Y)) :=
-  Adjunction.rightAdjointOfEquiv
+  CategoryTheory.Adjunction.rightAdjointOfEquiv
     (fun N D ↦ reconstructionHomEquiv F f sq adj adjK D N)
     (fun _ _ D u φ ↦ reconstructionHomEquiv_naturality F f sq adj adjK D u φ)
 
@@ -272,7 +275,7 @@ noncomputable def singletonDescentRightAdjoint
 noncomputable def singletonDescentAdjunction
     [HasEqualizers (F.obj (.mk (.op Y)))] :
     F.toDescentData (fun _ : Unit ↦ f) ⊣ singletonDescentRightAdjoint F f sq adj adjK :=
-  Adjunction.adjunctionOfEquivRight _ _
+  CategoryTheory.Adjunction.adjunctionOfEquivRight _ _
 
 /-- The component of the counit of
 `CategoryTheory.Pseudofunctor.singletonDescentAdjunction`. -/
@@ -286,10 +289,11 @@ theorem singletonDescentAdjunction_counit_hom
   change (F.map f.op.toLoc).toFunctor.map
     (𝟙 _ ≫ equalizer.ι (reconstructionFirst F f sq adj adjK D)
       (reconstructionSecond F f sq adj adjK D)) ≫ adj.counit.app (D.obj ()) = _
-  rw [Category.id_comp]
+  rw [id_comp]
 
 end Pseudofunctor
 
 end CategoryTheory
 
 end
+end Stacks

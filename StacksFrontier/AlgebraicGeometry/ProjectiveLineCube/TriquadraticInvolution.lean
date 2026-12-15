@@ -49,29 +49,31 @@ The involution is `Stacks.BinaryQuadric.quadricInvolution` for the decomposition
 * [Stacks Project, Tag 0DSR](https://stacks.math.columbia.edu/tag/0DSR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 open Stacks.ProjectiveSpaceModuli Stacks.InvertibleStalk Stacks.BinaryQuadric
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace projectiveLineCube
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-! ### Coordinates of biquadratic forms -/
 
 /-- A homogeneous coordinate of `ℙ¹_ℤ` not vanishing at the image of `x` under `h`. -/
-def lineFrameIndex {T : Scheme.{u}} (h : T ⟶ projectiveSpaceAtUniverse.{u} 1) (x : T) : Fin 2 :=
+def lineFrameIndex {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ projectiveSpaceAtUniverse.{u} 1) (x : T) : Fin 2 :=
   (exists_mem_nonvanishingLocus_coordGlobalSection (h x)).choose
 
 /-- The chosen homogeneous coordinate does not vanish at the image of `x`. -/
-theorem mem_nonvanishingLocus_lineFrameIndex {T : Scheme.{u}}
+theorem mem_nonvanishingLocus_lineFrameIndex {T : AlgebraicGeometry.Scheme.{u}}
     (h : T ⟶ projectiveSpaceAtUniverse.{u} 1) (x : T) :
     h x ∈ Stacks.Ample.nonvanishingLocus
       (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} 1)
@@ -80,7 +82,7 @@ theorem mem_nonvanishingLocus_lineFrameIndex {T : Scheme.{u}}
 
 /-- The coordinates at `x` of the pair attached to `h : T ⟶ ℙ¹_ℤ`, relative to the member
 `lineFrameIndex h x`. -/
-def lineCoord {T : Scheme.{u}} (h : T ⟶ projectiveSpaceAtUniverse.{u} 1) (x : T) :
+def lineCoord {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ projectiveSpaceAtUniverse.{u} 1) (x : T) :
     Fin 2 → T.presheaf.stalk x :=
   tupleCoord (tautological h)
     (mem_nonvanishingLocus_pullbackGlobalSections h (mem_nonvanishingLocus_lineFrameIndex h x))
@@ -119,7 +121,7 @@ theorem biquadraticMonomial_eval_top (i j : Fin 3) :
         ((quadraticMonomial S 0 i).eval (op ⊤)) ((quadraticMonomial S 1 j).eval (op ⊤)) :=
   rfl
 
-variable {S} {T : Scheme.{u}} (f : T ⟶ projectiveLineCube S) (x : T)
+variable {S} {T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ projectiveLineCube S) (x : T)
 
 /-- The member of the coordinates of the `K`-th pencil chosen not to vanish at `f x`. -/
 theorem mem_nonvanishingLocus_pencilFrame (K : Fin 3) :
@@ -139,7 +141,7 @@ theorem map_stalkCoord_pencil (K : Fin 3) (a : Fin 2) :
     (mem_nonvanishingLocus_lineFrameIndex (f ≫ cubeProduct.proj S _ K) x) a)).trans ?_
   refine Eq.trans ?_ (stalkCoord_tautological_coord (f ≫ cubeProduct.proj S _ K)
     (mem_nonvanishingLocus_lineFrameIndex (f ≫ cubeProduct.proj S _ K) x) a).symm
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   rfl
 
 /-- The frame of `𝓗ₖ ⊗ 𝓗ₖ` at `f x` built from the chosen coordinates. -/
@@ -341,9 +343,9 @@ theorem triquadraticSurfaceInvolution_ι_proj_two :
 /-- **The covering involution fixes the pencils of the first two factors**:
 `σ^*(𝓗ᵢ|_X) ≅ 𝓗ᵢ|_X` for `i = 0, 1`. -/
 def triquadraticSurfaceInvolutionLineBundleIso (i : Fin 3) (hi : i ≠ 2) :
-    (Scheme.Modules.pullback (triquadraticSurfaceInvolution S coef hgen)).obj
-        ((Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S i)) ≅
-      (Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S i) :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceInvolution S coef hgen)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S i)) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S i) :=
   quadricInvolutionPullbackIso _ _ _ _ _ (cubeProduct.proj S _ i)
     (cubeProduct.exists_forgetThird_comp_eq_proj S _ i hi) _
 
@@ -351,14 +353,14 @@ def triquadraticSurfaceInvolutionLineBundleIso (i : Fin 3) (hi : i ≠ 2) :
 `M = 𝓗₀² ⊗ 𝓗₁²` the module of the coefficients. -/
 def triquadraticSurfaceInvolutionTwistIso :
     Scheme.Modules.tensorObj
-        ((Scheme.Modules.pullback (triquadraticSurfaceInvolution S coef hgen)).obj
-          ((Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2)))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceInvolution S coef hgen)).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2)))
         (Scheme.Modules.tensorObj
-          ((Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2))
-          ((Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2))) ≅
+          ((AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2))) ≅
       Scheme.Modules.tensorObj
-        ((Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (biquadraticModule S))
-        ((Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (biquadraticModule S))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (triquadraticSurfaceι coef S)).obj (lineBundle S 2)) :=
   quadricInvolutionTwistIso _ _ _ _ _
 
 end projectiveLineCube
@@ -366,3 +368,4 @@ end projectiveLineCube
 end AlgebraicGeometry
 
 end
+end Stacks

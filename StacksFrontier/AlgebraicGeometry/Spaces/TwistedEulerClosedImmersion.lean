@@ -31,60 +31,62 @@ structure sheaf through `AlgebraicGeometry.Space.finrank_cohomologyOverBase_ulif
 * [Stacks Project, Tag 01E8](https://stacks.math.columbia.edu/tag/01E8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- **The twisted Euler characteristics of the direct image along a closed immersion are those of
 the module on the closed subspace, twisted by the inverse images.** -/
 theorem eulerCharacteristic_twistedModuleUlift_modulePushforward_of_isClosedImmersion
-    {X Z : AlgebraicSpaces B (Spec (.of k)) hk} {r : ℕ}
-    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (Spec (.of k)) hk f)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (G : Modules.{u, u} B (Spec (.of k)) hk Z.obj Z.property) (hG : IsCoherent B (Spec (.of k)) hk
+    {X Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk} {r : ℕ}
+    (f : X.obj ⟶ yoneda.obj (baseObject k B hk)) (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (G : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property) (hG : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         Z.obj Z.property G)
-    (L : Fin r → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (L : Fin r → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O)).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O)).property (L j)]
     (n : Fin r → ℤ) :
-    have hfZ : IsProper B (Spec (.of k)) hk (i.hom ≫ f) :=
-      isProper_comp B (Spec (.of k)) hk Z.property X.property
-        (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)) i.hom f
-        (isProper_of_isClosedImmersion B (Spec (.of k)) hk Z.property X.property i.hom hi) hf
-    haveI := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk i (L j)
+    have hfZ : IsProper B (AlgebraicGeometry.Spec (.of k)) hk (i.hom ≫ f) :=
+      isProper_comp B (AlgebraicGeometry.Spec (.of k)) hk Z.property X.property
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)) i.hom f
+        (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk Z.property X.property i.hom hi) hf
+    haveI := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk i (L j)
     @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-          ((modulePushforward B (Spec (.of k)) hk i).obj G) L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+          ((modulePushforward B (AlgebraicGeometry.Spec (.of k)) hk i).obj G) L n)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L _
-          (isCoherent_modulePushforward_of_isClosedImmersion B (Spec (.of k)) hk
+          (isCoherent_modulePushforward_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk
             (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property f hf)
                 i hi G hG)
           n) =
       @eulerCharacteristic.{u, w} k _ B hk Z.obj Z.property (i.hom ≫ f) hfZ
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk Z.obj Z.property G
-          (fun j => (modulePullback B (Spec (.of k)) hk i).obj (L j)) n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property G
+          (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L j)) n)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk Z (i.hom ≫ f) hfZ _ G hG n) := by
   intro hfZ
   rw [eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum]
   refine finsum_congr fun q => ?_
   congr 2
   let fX : X ⟶ (⟨yoneda.obj (baseObject k B hk),
-      isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)⟩ :
-        AlgebraicSpaces B (Spec (.of k)) hk) := ObjectProperty.homMk f
+      isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)⟩ :
+        AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) := ObjectProperty.homMk f
   have e := twistedCohomologyRestrictScalarsIsoOfAcyclic (baseObject k B hk) fX i L G
-    (fun p hp => isZero_rightDerived_modulePushforward_of_isQuasicoherentOnSite B (Spec (.of k)) hk
-      i (isAffineHom_of_isClosedImmersion B (Spec (.of k)) hk _ hi) G hG.toIsQuasicoherentOnSite
+    (fun p hp => isZero_rightDerived_modulePushforward_of_isQuasicoherentOnSite B (AlgebraicGeometry.Spec (.of k)) hk
+      i (isAffineHom_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk _ hi) G hG.toIsQuasicoherentOnSite
       p hp) n q
   exact ((finrank_cohomologyOverBase_uliftForPresentation.{u, w} B k hk X.obj X.property _ q).trans
     e.toLinearEquiv.finrank_eq).trans
@@ -93,3 +95,4 @@ theorem eulerCharacteristic_twistedModuleUlift_modulePushforward_of_isClosedImme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

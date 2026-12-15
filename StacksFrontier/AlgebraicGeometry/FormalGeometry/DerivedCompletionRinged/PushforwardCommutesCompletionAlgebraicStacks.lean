@@ -61,15 +61,17 @@ object and morphism universe of the total category, so that seating is an instan
   properness*, Theorem 6.5.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **[Stacks, Tag 099F] on the ringed topos of a category fibred in groupoids.** For a sheaf of
@@ -79,7 +81,7 @@ ideals `ℐ' ⊆ 𝒪_𝒳` of finite type the derived completion functor along 
 ringed topos of this shape. -/
 theorem isRightAdjoint_ι_isDerivedComplete_fullRingedTopos
     {𝒳 : Type (u + 1)} [Category.{u + 1} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (I' : SheafOfModules.Submodule (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (fullRingedTopos.{u, u + 1, u + 1} B S hS p τ
           (liftedStructureSheaf.{u, u + 1, u + 1} B S hS p τ hp hτ)).O)))
@@ -102,8 +104,8 @@ restated because instance search does not find it at ringed topoi of this shape.
 theorem isFiniteType_inverseImageIdealSheaf_fullRingedToposHom
     {𝒳 : Type (u + 1)} [Category.{u + 1} 𝒳] {𝒴 : Type (u + 1)} [Category.{u + 1} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (I : SheafOfModules.Submodule (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (fullRingedTopos.{u, u + 1, u + 1} B S hS q τ
         (liftedStructureSheaf.{u, u + 1, u + 1} B S hS q τ hq hτ)).O)))
@@ -131,8 +133,8 @@ namespace `AlgebraicGeometry.RingedToposHom`, at the morphism of ringed topoi of
 theorem isIso_derivedCompletionPushforwardComparison_fullRingedToposHom
     {𝒳 : Type (u + 1)} [Category.{u + 1} 𝒳] {𝒴 : Type (u + 1)} [Category.{u + 1} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (I : SheafOfModules.Submodule (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (fullRingedTopos.{u, u + 1, u + 1} B S hS q τ
         (liftedStructureSheaf.{u, u + 1, u + 1} B S hS q τ hq hτ)).O)))
@@ -224,3 +226,4 @@ theorem isIso_derivedCompletionPushforwardComparison_of_isAlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

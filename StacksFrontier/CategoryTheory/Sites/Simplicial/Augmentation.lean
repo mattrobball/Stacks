@@ -36,9 +36,10 @@ as `u_φ ∘ u_0` and `u_0 ∘ u_φ` appear in the reverse textual order below.
 * [Stacks Project, Tag 0D6Z](https://stacks.math.columbia.edu/tag/0D6Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -65,7 +66,7 @@ structure SimplicialSite.ContinuousAugmentation (C : SimplicialSite.{u}) (D : Ca
   functor : D ⥤ (C.underlying.obj (SimplexCategory.mk 0))
   /-- The functor represents a morphism of sites from the degree-zero site to `(D, K)`. -/
   isMorphismOfSites :
-    functor.IsMorphismOfSites K (C.coverage (SimplexCategory.mk 0)).toGrothendieck
+    (Functor.IsMorphismOfSites functor K (C.coverage (SimplexCategory.mk 0)).toGrothendieck)
   /-- Covering families of the target site map to covering families of the degree-zero site. -/
   coverPreserving : targetCoverage ≤ (C.coverage (SimplexCategory.mk 0)).comap functor
   /-- Pullbacks along arrows in target covering families are preserved. -/
@@ -135,3 +136,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

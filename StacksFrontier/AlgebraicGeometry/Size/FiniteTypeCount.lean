@@ -76,9 +76,10 @@ ring runs through `AlgebraicGeometry.Scheme.isoSpec` and its naturality
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory
+open _root_.Cardinal CategoryTheory
 
 universe u
 
@@ -138,18 +139,19 @@ lemma mk_fgAlgCatSkeleton_lt_of_isStrongPrelimit {κ : Cardinal.{u}} (hκ : ℵ�
 end Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An **affine `T`-scheme of finite type**: an affine scheme together with a morphism to
 `T` that is locally of finite type. -/
-structure AffineFiniteTypeOver (T : Scheme.{u}) : Type (u + 1) where
+structure AffineFiniteTypeOver (T : AlgebraicGeometry.Scheme.{u}) : Type (u + 1) where
   /-- The underlying scheme. -/
-  obj : Scheme.{u}
+  obj : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to `T`. -/
   hom : obj ⟶ T
   /-- The underlying scheme is affine. -/
-  isAffine : IsAffine obj
+  isAffine : AlgebraicGeometry.IsAffine obj
   /-- The structure morphism is locally of finite type. -/
-  locallyOfFiniteType : LocallyOfFiniteType hom
+  locallyOfFiniteType : AlgebraicGeometry.LocallyOfFiniteType hom
 
 namespace AffineFiniteTypeOver
 
@@ -158,7 +160,7 @@ attribute [instance] isAffine locallyOfFiniteType
 /-- Two affine `T`-schemes of finite type are equivalent when they are isomorphic over `T`:
 there is an isomorphism of the underlying schemes commuting with the structure
 morphisms. -/
-def isoSetoid (T : Scheme.{u}) : Setoid (AffineFiniteTypeOver T) where
+def isoSetoid (T : AlgebraicGeometry.Scheme.{u}) : Setoid (AffineFiniteTypeOver T) where
   r V W := ∃ e : V.obj ≅ W.obj, e.hom ≫ W.hom = V.hom
   iseqv :=
     { refl _ := ⟨Iso.refl _, by simp⟩
@@ -166,19 +168,19 @@ def isoSetoid (T : Scheme.{u}) : Setoid (AffineFiniteTypeOver T) where
       trans := fun ⟨e, he⟩ ⟨e', he'⟩ =>
         ⟨e.trans e', by rw [Iso.trans_hom, Category.assoc, he', he]⟩ }
 
-variable (T : Scheme.{u}) [IsAffine T]
+variable (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
 
 /-- The affine `T`-scheme of finite type attached to a finitely generated
 `Γ(T, ⊤)`-algebra `A`: the spectrum of `A`, with structure morphism `Spec` of the algebra
 map followed by the identification of `Spec Γ(T, ⊤)` with `T`. -/
 noncomputable def ofAlgebra (A : Type u) [CommRing A] [Algebra Γ(T, ⊤) A]
     [Algebra.FiniteType Γ(T, ⊤) A] : AffineFiniteTypeOver T where
-  obj := Spec (CommRingCat.of A)
-  hom := Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) A)) ≫ T.isoSpec.inv
+  obj := AlgebraicGeometry.Spec (CommRingCat.of A)
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) A)) ≫ T.isoSpec.inv
   isAffine := inferInstance
   locallyOfFiniteType :=
-    haveI : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) A))) :=
-      HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
+    haveI : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) A))) :=
+      AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.finiteType_algebraMap.mpr inferInstance)
     inferInstance
 
 /-- The affine `T`-scheme of finite type attached to a member of Mathlib's small skeleton of
@@ -211,10 +213,10 @@ theorem isoSetoid_ofAlgebra (V : AffineFiniteTypeOver T) (A : Type u) [CommRing 
     change e.symm (V.hom.appTop.hom x) = algebraMap Γ(T, ⊤) A x
     rw [← halg]
     exact e.symm.commutes x
-  refine ⟨(Scheme.Spec.mapIso ε.op).symm ≪≫ V.obj.isoSpec.symm, ?_⟩
-  change Spec.map ε.inv ≫ V.obj.isoSpec.inv ≫ V.hom
-      = Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) A)) ≫ T.isoSpec.inv
-  rw [← Scheme.isoSpec_inv_naturality, ← Spec.map_comp_assoc, hcomp]
+  refine ⟨(AlgebraicGeometry.Scheme.Spec.mapIso ε.op).symm ≪≫ V.obj.isoSpec.symm, ?_⟩
+  change AlgebraicGeometry.Spec.map ε.inv ≫ V.obj.isoSpec.inv ≫ V.hom
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(T, ⊤) A)) ≫ T.isoSpec.inv
+  rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← AlgebraicGeometry.Spec.map_comp_assoc, hcomp]
 
 /-- **Every affine `T`-scheme of finite type over an affine base is one of the models.**
 
@@ -227,7 +229,7 @@ theorem exists_ofSkeleton (V : AffineFiniteTypeOver T) :
     ∃ P : FGAlgCatSkeleton Γ(T, ⊤), isoSetoid T (ofSkeleton T P) V := by
   let : Algebra Γ(T, ⊤) Γ(V.obj, ⊤) := V.hom.appTop.hom.toAlgebra
   have hFT : Algebra.FiniteType Γ(T, ⊤) Γ(V.obj, ⊤) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType) (f := V.hom)).mp
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType) (f := V.hom)).mp
       V.locallyOfFiniteType
   obtain ⟨n, φ, hφ⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hFT
   exact ⟨⟨n, RingHom.ker φ⟩, isoSetoid_ofAlgebra T V _ rfl
@@ -242,7 +244,7 @@ cardinality at most `ℵ₀ * 2 ^ max ℵ₀ #Γ(T, ⊤)`, meeting every isomorp
 
 The index type is Mathlib's small skeleton `FGAlgCatSkeleton Γ(T, ⊤)` of the finitely
 generated `Γ(T, ⊤)`-algebras, counted by `Cardinal.mk_fgAlgCatSkeleton_le`. -/
-theorem exists_index_affineFiniteTypeOver (T : Scheme.{u}) [IsAffine T] :
+theorem exists_index_affineFiniteTypeOver (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] :
     ∃ (I : Type u) (V : I → AffineFiniteTypeOver T),
       #I ≤ ℵ₀ * 2 ^ max ℵ₀ #Γ(T, ⊤) ∧
       ∀ W : AffineFiniteTypeOver T, ∃ i, ∃ e : (V i).obj ≅ W.obj, e.hom ≫ W.hom = (V i).hom :=
@@ -258,8 +260,8 @@ The classes are covered by the models attached to the members of Mathlib's small
 `Cardinal.mk_fgAlgCatSkeleton_le`. The `Cardinal.lift` is bookkeeping: the affine
 `T`-schemes of finite type form a type of `Type (u + 1)`, while the bound is a cardinal of
 `Type u`. -/
-theorem mk_quotient_affineFiniteTypeOver_le (T : Scheme.{u}) [IsAffine T] :
-    #(Quotient (AffineFiniteTypeOver.isoSetoid T)) ≤
+theorem mk_quotient_affineFiniteTypeOver_le (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] :
+    #(_root_.Quotient (AffineFiniteTypeOver.isoSetoid T)) ≤
       Cardinal.lift.{u + 1} (ℵ₀ * 2 ^ max ℵ₀ #Γ(T, ⊤)) := by
   have hsurj : Function.Surjective
       fun P : ULift.{u + 1} (FGAlgCatSkeleton Γ(T, ⊤)) =>
@@ -270,7 +272,7 @@ theorem mk_quotient_affineFiniteTypeOver_le (T : Scheme.{u}) [IsAffine T] :
     | _ V =>
       obtain ⟨P, hP⟩ := AffineFiniteTypeOver.exists_ofSkeleton T V
       exact ⟨⟨P⟩, Quotient.sound hP⟩
-  calc #(Quotient (AffineFiniteTypeOver.isoSetoid T))
+  calc #(_root_.Quotient (AffineFiniteTypeOver.isoSetoid T))
       ≤ #(ULift.{u + 1} (FGAlgCatSkeleton Γ(T, ⊤))) := Cardinal.mk_le_of_surjective hsurj
     _ = Cardinal.lift.{u + 1} #(FGAlgCatSkeleton Γ(T, ⊤)) := Cardinal.mk_uLift _
     _ ≤ Cardinal.lift.{u + 1} (ℵ₀ * 2 ^ max ℵ₀ #Γ(T, ⊤)) :=
@@ -288,11 +290,12 @@ The hypotheses on `κ` are `ℵ₀ < κ` and `Cardinal.IsStrongPrelimit κ`, i.e
 `AlgebraicGeometry.BigFppfSite.cutoff_isStrongPrelimit` of a big fppf site. No regularity of
 `κ` and no hypothesis on `κ.ord.cof` is used. -/
 theorem mk_fgAlgCatSkeleton_sections_lt_of_isStrongPrelimit {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
-    (hstrong : κ.IsStrongPrelimit) (T : Scheme.{u}) [IsAffine T] (hT : T.size < κ) :
+    (hstrong : κ.IsStrongPrelimit) (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] (hT : (AlgebraicGeometry.Scheme.size T) < κ) :
     #(FGAlgCatSkeleton Γ(T, ⊤)) < κ :=
   Cardinal.mk_fgAlgCatSkeleton_lt_of_isStrongPrelimit hκ hstrong hT _
-    (T.mk_sections_le_size ⟨⊤, isAffineOpen_top T⟩)
+    ((AlgebraicGeometry.Scheme.mk_sections_le_size T ⟨⊤, AlgebraicGeometry.isAffineOpen_top T⟩))
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,9 +48,10 @@ inclusions agree. The compatibility of the two `L`-structures is
 * [StacksProject 08HS](https://stacks.math.columbia.edu/tag/08HS), cancellation for ind-étale maps
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open CategoryTheory _root_.IsLocalRing
 
 universe u v
 
@@ -119,3 +120,4 @@ theorem of_indEtale_tower [Algebra (ResidueField R) L]
 end IsLocalRing.IsHenselization
 
 end
+end Stacks

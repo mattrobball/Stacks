@@ -65,14 +65,16 @@ visible from the goal.
 * [The Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Localization CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -127,13 +129,13 @@ private theorem isInvertible_shift_iff_aux (M : DerivedCategory A) (n : ℤ) :
     letI := kFlatQ_isLocalization (curriedTensor A) hres
     letI := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
     letI := derivedMonoidal A hres
-    IsInvertible (M⟦n⟧) ↔ IsInvertible M := by
+    CategoryTheory.MonoidalCategory.IsInvertible (M⟦n⟧) ↔ CategoryTheory.MonoidalCategory.IsInvertible M := by
   let := kFlatQ_isLocalization (curriedTensor A) hres
   let := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
   let := derivedMonoidal A hres
   let := fun K : DerivedCategory A => derivedMonoidal_tensorLeft_commShift A hres K
   let := fun L : DerivedCategory A => derivedMonoidal_tensorRight_commShift A hres L
-  exact isInvertible_shift_iff M n
+  exact CategoryTheory.MonoidalCategory.isInvertible_shift_iff M n
 
 include hres in
 /-- **A shift of an invertible object of `D(A)` is invertible**, for the monoidal structure of
@@ -143,7 +145,7 @@ theorem isInvertible_shift_derivedMonoidal (M : DerivedCategory A) (n : ℤ) :
     letI := kFlatQ_isLocalization (curriedTensor A) hres
     letI := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
     letI := derivedMonoidal A hres
-    IsInvertible M → IsInvertible (M⟦n⟧) := by
+    CategoryTheory.MonoidalCategory.IsInvertible M → CategoryTheory.MonoidalCategory.IsInvertible (M⟦n⟧) := by
   exact (isInvertible_shift_iff_aux A hres M n).2
 
 include hres in
@@ -153,9 +155,10 @@ theorem isInvertible_shift_iff_derivedMonoidal (M : DerivedCategory A) (n : ℤ)
     letI := kFlatQ_isLocalization (curriedTensor A) hres
     letI := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
     letI := derivedMonoidal A hres
-    IsInvertible (M⟦n⟧) ↔ IsInvertible M := by
+    CategoryTheory.MonoidalCategory.IsInvertible (M⟦n⟧) ↔ CategoryTheory.MonoidalCategory.IsInvertible M := by
   exact isInvertible_shift_iff_aux A hres M n
 
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

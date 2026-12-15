@@ -159,6 +159,7 @@ presheaf-level comparison morphism is indeed locally surjective while failing to
 * [Stacks Project, Lemma 60.14.2, Tag 07IT](https://stacks.math.columbia.edu/tag/07IT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -168,7 +169,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -358,3 +359,4 @@ end Crystalline
 end
 
 end
+end Stacks

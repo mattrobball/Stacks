@@ -46,15 +46,17 @@ finiteness and no local freeness is used anywhere.
 * [EGA II, Definition 1.7.8]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable (S : Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf)
+variable (S : AlgebraicGeometry.Scheme.{u}) (E : SheafOfModules.{u} S.ringCatSheaf)
 
 /-- **The vector bundle `𝐕(ℰ) = Spec_S(Sym(ℰ))` associated to a quasi-coherent `𝒪_S`-module
 `ℰ`**: the relative spectrum of the symmetric algebra of `ℰ`.
@@ -69,7 +71,7 @@ Following EGA II, Definition 1.7.8, `ℰ` is not assumed finite locally free. -/
   sga "3 VIB 11.5",
   sga "4½ Sommes_trig 4.6" "partial",
   sga "6 VIII 5.2"]
-def vectorBundle [E.IsQuasicoherent] : Scheme.{u} :=
+def vectorBundle [E.IsQuasicoherent] : AlgebraicGeometry.Scheme.{u} :=
   Stacks.AffineAlgebraEquivalence.relativeSpec (symmetricAlgebraSheaf S E)
 
 /-- **The projection `𝐕(ℰ) ⟶ S`** of the vector bundle associated to `ℰ`. -/
@@ -78,13 +80,13 @@ def vectorBundleToBase [E.IsQuasicoherent] : vectorBundle S E ⟶ S :=
 
 /-- **The part of `𝐕(ℰ)` lying over an affine open of `S` is affine.** -/
 theorem isAffineOpen_preimage_vectorBundleToBase [E.IsQuasicoherent] (U : S.affineOpens) :
-    IsAffineOpen (vectorBundleToBase S E ⁻¹ᵁ (U : S.Opens)) :=
+    AlgebraicGeometry.IsAffineOpen (vectorBundleToBase S E ⁻¹ᵁ (U : S.Opens)) :=
   Stacks.AffineAlgebraEquivalence.isAffineOpen_preimage_relativeSpecToBase
     (symmetricAlgebraSheaf S E) U
 
 /-- **The projection of a vector bundle is an affine morphism.** -/
 instance isAffineHom_vectorBundleToBase [E.IsQuasicoherent] :
-    IsAffineHom (vectorBundleToBase S E) :=
+    AlgebraicGeometry.IsAffineHom (vectorBundleToBase S E) :=
   Stacks.AffineAlgebraEquivalence.isAffineHom_relativeSpecToBase (symmetricAlgebraSheaf S E)
 
 /-- The vector bundle associated to `ℰ`, as an object of the category of schemes affine over
@@ -95,3 +97,4 @@ def vectorBundleAffineOver [E.IsQuasicoherent] : AffineOver S :=
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -106,13 +106,15 @@ universe should use the site-level statement directly.
 * [Stacks Project, Tag 06WY](https://stacks.math.columbia.edu/tag/06WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w v₂ u₂ v u
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 section Glue
 
@@ -307,8 +309,9 @@ theorem not_isSheaf_of_isSheafFor_objects_eqFalse :
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
   {A : Type u₂} [Category.{v₂} A]
 
@@ -334,7 +337,7 @@ a free index universe, for a caller who needs one.
 
 The fibre products the gluing argument needs are those of a category fibred in groupoids over the
 big fppf category of schemes over `S`, Stacks 06WY. -/
-theorem isSheaf_over_of_isSheafFor_affine_of_exists_isSheafFor (hp : p.IsFiberedInGroupoids)
+theorem isSheaf_over_of_isSheafFor_affine_of_exists_isSheafFor (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (x : 𝒳) (F : (Over x)ᵒᵖ ⥤ A)
     (haff : ∀ W : Over x, IsAffineOver B S hS (p.obj W.left) → ∀ T : Sieve W,
       T ∈ ((BigFppfOver.associatedTopology B S hS p .fppf).over x) W →
@@ -347,7 +350,7 @@ theorem isSheaf_over_of_isSheafFor_affine_of_exists_isSheafFor (hp : p.IsFibered
     Presheaf.IsSheaf ((BigFppfOver.associatedTopology B S hS p .fppf).over x) F := by
   classical
   have := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp
-  refine Presheaf.isSheaf_of_isSheafFor_objects'.{u + 1} _
+  refine CategoryTheory.Presheaf.isSheaf_of_isSheafFor_objects'.{u + 1} _
     (fun W => IsAffineOver B S hS (p.obj W.left)) F haff fun W => ?_
   by_cases hW : IsAffineOver B S hS (p.obj W.left)
   · obtain ⟨I, Y, a, hYaff, hcovW⟩ := exists_affine_ofArrows_over B S hS p hp x W
@@ -358,3 +361,4 @@ theorem isSheaf_over_of_isSheafFor_affine_of_exists_isSheafFor (hp : p.IsFibered
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

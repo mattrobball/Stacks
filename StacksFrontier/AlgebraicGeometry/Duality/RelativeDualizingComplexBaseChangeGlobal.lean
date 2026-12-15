@@ -13,10 +13,11 @@ public import StacksFrontier.AlgebraicGeometry.Perfect.RelativelyPerfectBaseOpen
 Stacks 0E2Y.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -37,12 +38,13 @@ theorem map_comp_iso_iff (F : C ⥤ E) {X Y Y' : C} (x : X ⟶ Y) (b : Y ≅ Y')
 end Dualizing.IsPostcompGenerator
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- `R ℰom(𝒪_X, L pr₁^*K|_W)` only depends on the first projection of the diagonal open. -/
-def diagonalExactSupportReindexIso {V : Scheme.{u}} (D : DiagonalOpen f) (a : X ⟶ V)
-    (j : V ⟶ S) [IsOpenImmersion j] (e : f = a ≫ j) (K : DerivedCategory X.Modules) :
+def diagonalExactSupportReindexIso {V : AlgebraicGeometry.Scheme.{u}} (D : DiagonalOpen f) (a : X ⟶ V)
+    (j : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] (e : f = a ≫ j) (K : DerivedCategory X.Modules) :
     (D.reindex a j e).diagonalExactSupport K ≅ D.diagonalExactSupport K :=
   D.diagQuotient.derivedSheafHomExactSupport.mapIso
     (eqToIso (congrArg (fun p : D.W ⟶ X => (derivedPullback p.toLRSHom.toShHom).obj K)
@@ -50,8 +52,8 @@ def diagonalExactSupportReindexIso {V : Scheme.{u}} (D : DiagonalOpen f) (a : X 
 
 /-- The derived pullback `L pr₁^*K` of `K` to the diagonal open is unchanged by reindexing it
 along a factorisation `f = a ≫ j` through an open immersion `j`. -/
-theorem derivedPullbackProj_reindex_eq {V : Scheme.{u}} (D : DiagonalOpen f) (a : X ⟶ V)
-    (j : V ⟶ S) [IsOpenImmersion j] (e : f = a ≫ j) (K : DerivedCategory X.Modules) :
+theorem derivedPullbackProj_reindex_eq {V : AlgebraicGeometry.Scheme.{u}} (D : DiagonalOpen f) (a : X ⟶ V)
+    (j : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] (e : f = a ≫ j) (K : DerivedCategory X.Modules) :
     D.derivedPullbackProj K = (D.reindex a j e).derivedPullbackProj K :=
   congrArg (fun p : D.W ⟶ X => (derivedPullback p.toLRSHom.toShHom).obj K)
     (D.reindex_proj a j e).symm
@@ -59,8 +61,9 @@ theorem derivedPullbackProj_reindex_eq {V : Scheme.{u}} (D : DiagonalOpen f) (a 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 namespace AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S V : Scheme.{u}} {f : X ⟶ S} [Flat f] [LocallyOfFinitePresentation f]
+variable {X S V : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **A relative dualizing complex over an open of the base.** If `f = a ≫ j` with `j : V ⟶ S`
 an open immersion and `X` quasi-compact, a relative dualizing complex for `f` relative to `W`
@@ -70,15 +73,15 @@ theorem reindex [CompactSpace X] {D : DiagonalOpen f} {K : DerivedCategory X.Mod
     (hK : IsRelativeDualizingComplex f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage S.toRingedSpace f.base)) D K ξ)
-    (a : X ⟶ V) (j : V ⟶ S) [IsOpenImmersion j] (e : f = a ≫ j) [Flat a]
-    [LocallyOfFinitePresentation a] :
+    (a : X ⟶ V) (j : V ⟶ S) [AlgebraicGeometry.IsOpenImmersion j] (e : f = a ≫ j) [AlgebraicGeometry.Flat a]
+    [AlgebraicGeometry.LocallyOfFinitePresentation a] :
     IsRelativeDualizingComplex a
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
         (RingedSpace.inverseImage V.toRingedSpace a.base)) (D.reindex a j e) K
       (ξ ≫ eqToHom (D.derivedPullbackProj_reindex_eq a j e K)) := by
   have h₁ := hK.isPerfectRelativeTo
-  have h₂ : a.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage V.toRingedSpace a.base)) K :=
+  have h₂ : (IsPerfectRelativeTo a (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage V.toRingedSpace a.base)) K) :=
     (isPerfectRelativeTo_baseOpen_iff a j e.symm K).1 h₁
   have h₃ := (D.isIso_diagonalAction_iff_of_proj_eq K (D.reindex a j e).proj (D.reindex_proj a j e)
     (ξ ≫ eqToHom (D.derivedPullbackProj_reindex_eq a j e K)) ξ
@@ -91,15 +94,16 @@ theorem reindex [CompactSpace X] {D : DiagonalOpen f} {K : DerivedCategory X.Mod
 end AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-! ### The charts -/
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-  (hpb : IsPullback g' f' f g) [Flat f] [LocallyOfFinitePresentation f]
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+  (hpb : IsPullback g' f' f g) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
   (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb)
-  {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens} (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
-  {V' : S'.Opens} (hV' : IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
+  {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V)
+  {V' : S'.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V') (hV'V : V' ≤ g ⁻¹ᵁ V)
 
 /-- The chart `U' = g'⁻¹(U) ∩ f'⁻¹(V')` of `X'`, which is `U ×_V V'`. -/
 abbrev chartBaseChange : X'.Opens := g' ⁻¹ᵁ U ⊓ f' ⁻¹ᵁ V'
@@ -113,16 +117,16 @@ abbrev chartBaseChangeHom : (chartBaseChange (g' := g') (f' := f') (U := U) (V' 
 theorem chartBaseChangeHom_ι :
     chartBaseChangeHom (g' := g') (f' := f') (U := U) (V' := V') ≫ U.ι =
       (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι ≫ g' :=
-  Scheme.Hom.resLE_comp_ι g' _
+  AlgebraicGeometry.Scheme.Hom.resLE_comp_ι g' _
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 include hpb in
 /-- `U' = U ×_V V'`. -/
 theorem isPullback_chart :
     IsPullback (chartBaseChangeHom (g' := g') (f' := f') (U := U) (V' := V'))
       (f'.resLE V' (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')) inf_le_right)
       (f.resLE V U hUV) (g.resLE V V' hV'V) :=
-  Scheme.Hom.isPullback_resLE hpb hV'V hUV rfl
+  AlgebraicGeometry.Scheme.Hom.isPullback_resLE hpb hV'V hUV rfl
 
 /-- The restriction `w_U : W'_{U'} ⟶ W_U` of `w`. -/
 abbrev chartBaseChangeW :
@@ -132,27 +136,27 @@ abbrev chartBaseChangeW :
 
 /-- The diagonal open `W_U` of `f|_U : U ⟶ V`. -/
 abbrev chartDiagonalOpen : DiagonalOpen (f.resLE V U hUV) :=
-  (D.restrict U.ι).reindex (f.resLE V U hUV) V.ι (Scheme.Hom.resLE_comp_ι f hUV).symm
+  (D.restrict U.ι).reindex (f.resLE V U hUV) V.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV).symm
 
 /-- The diagonal open `W'_{U'}` of `f'|_{U'} : U' ⟶ V'`. -/
 abbrev chartDiagonalOpenBaseChange :
     DiagonalOpen (f'.resLE V' (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V'))
       inf_le_right) :=
   (D'.restrict (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι).reindex
-    (f'.resLE V' _ inf_le_right) V'.ι (Scheme.Hom.resLE_comp_ι f' _).symm
+    (f'.resLE V' _ inf_le_right) V'.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f' _).symm
 
 /-- The diagonal open `W_U` of `f|_U : U ⟶ V`. -/
 abbrev restrictChart : DiagonalOpen (f.resLE V U hUV) :=
-  (D.restrict U.ι).reindex (f.resLE V U hUV) V.ι (Scheme.Hom.resLE_comp_ι f hUV).symm
+  (D.restrict U.ι).reindex (f.resLE V U hUV) V.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV).symm
 
 /-- The diagonal open `W'_{U'}` of `f'|_{U'} : U' ⟶ V'`. -/
 abbrev restrictChartBaseChange :
     DiagonalOpen (f'.resLE V' (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V'))
       inf_le_right) :=
   (D'.restrict (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι).reindex
-    (f'.resLE V' _ inf_le_right) V'.ι (Scheme.Hom.resLE_comp_ι f' _).symm
+    (f'.resLE V' _ inf_le_right) V'.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f' _).symm
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 include hw in
 /-- `w_U` is the restriction of `g'|_{U'} × g'|_{U'}`. -/
 theorem chartBaseChangeW_ι :
@@ -183,15 +187,15 @@ theorem isPostcompGenerator_chart (KU : DerivedCategory U.toScheme.Modules)
     (hgen : Dualizing.IsPostcompGenerator ξU) :
     Dualizing.IsPostcompGenerator ((derivedPullback
       (chartBaseChangeW hpb D D' w hw (U := U) (V' := V')).toLRSHom.toShHom).map ξU) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
-  have : IsAffine V'.toScheme := hV'
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine V'.toScheme := hV'
   have hKA := (hKU.reindex (f.resLE V U hUV) V.ι
-    (Scheme.Hom.resLE_comp_ι f hUV).symm).isRelativeDualizingComplex_derivedSections
-    (isAffineOpen_top U.toScheme) (isAffineOpen_top V.toScheme) le_top
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV).symm).isRelativeDualizingComplex_derivedSections
+    (AlgebraicGeometry.isAffineOpen_top U.toScheme) (AlgebraicGeometry.isAffineOpen_top V.toScheme) le_top
   have hqc := isQuasicoherentDerived_of_isPseudoCoherent U.toScheme KU hKU.isPerfectRelativeTo.1
   let e := (D.restrict U.ι).derivedPullbackProj_reindex_eq (f.resLE V U hUV) V.ι
-    (Scheme.Hom.resLE_comp_ι f hUV).symm KU
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV).symm KU
   have hsq := isPullback_chart hpb (g' := g') (f' := f') hUV hV'V
   have hw' := chartBaseChangeW_ι hpb D D' w hw hUV hV'V
   let φ₀ := (baseChangeDiagonalIso hsq (restrictChart D hUV)
@@ -217,12 +221,12 @@ theorem nonempty_diagonalExactSupport_chart (KU : DerivedCategory U.toScheme.Mod
       (V' := V')).ι).diagonalExactSupport
       (baseChangeComplex (chartBaseChangeHom (g' := g') (f' := f') (U := U) (V' := V')) KU) ≅
         structureSingle (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).toScheme) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
-  have : IsAffine V'.toScheme := hV'
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine V'.toScheme := hV'
   have hKA := (hKU.reindex (f.resLE V U hUV) V.ι
-    (Scheme.Hom.resLE_comp_ι f hUV).symm).isRelativeDualizingComplex_derivedSections
-    (isAffineOpen_top U.toScheme) (isAffineOpen_top V.toScheme) le_top
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV).symm).isRelativeDualizingComplex_derivedSections
+    (AlgebraicGeometry.isAffineOpen_top U.toScheme) (AlgebraicGeometry.isAffineOpen_top V.toScheme) le_top
   have hqc := isQuasicoherentDerived_of_isPseudoCoherent U.toScheme KU hKU.isPerfectRelativeTo.1
   have hpc' : RingedSpace.IsPseudoCoherent
       (X := (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).toScheme.toRingedSpace)
@@ -235,11 +239,11 @@ theorem nonempty_diagonalExactSupport_chart (KU : DerivedCategory U.toScheme.Mod
     (restrictChartBaseChange D' (U := U) (V' := V')) KU hqc hqc' hKA
   exact ⟨(diagonalExactSupportReindexIso
     (D'.restrict (chartBaseChange (g' := g') (f' := f') (U := U) (V' := V')).ι)
-    (f'.resLE V' _ inf_le_right) V'.ι (Scheme.Hom.resLE_comp_ι f' _).symm
+    (f'.resLE V' _ inf_le_right) V'.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f' _).symm
     (baseChangeComplex (chartBaseChangeHom (g' := g') (f' := f') (U := U) (V' := V')) KU)).symm ≪≫
       e⟩
 
-omit [Flat f] [LocallyOfFinitePresentation f] in
+omit [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] in
 /-- `w_U ≫ (W_U ⊆ W) = (W'_{U'} ⊆ W') ≫ w`. -/
 theorem chartBaseChangeW_restrictInclusion :
     chartBaseChangeW hpb D D' w hw (U := U) (V' := V') ≫ D.restrictInclusion U.ι =
@@ -249,3 +253,4 @@ theorem chartBaseChangeW_restrictInclusion :
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

@@ -13,9 +13,10 @@ public import StacksFrontier.AlgebraicTopology.SimplicialTensorConnectivity
   module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialObject MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.SimplicialObject MonoidalCategory
 open Opposite AlgebraicTopology
 
 open scoped Simplicial TensorProduct
@@ -45,7 +46,7 @@ theorem shortExact_tensor_simpKer (M : SimplicialObject (ModuleCat.{max v w} B))
     (f : X ⟶ Y) (hf : ∀ n : SimplexCategoryᵒᵖ, Function.Surjective (f.app n).hom) :
     ((ShortComplex.mk (M ◁ simpKerι f) (M ◁ f) (by
       rw [← MonoidalCategory.whiskerLeft_comp, simpKerι_comp]
-      exact whiskerLeft_eq_zero M)).map
+      exact CategoryTheory.SimplicialObject.whiskerLeft_eq_zero M)).map
         (alternatingFaceMapComplex _)).ShortExact := by
   refine shortExact_map_alternatingFaceMapComplex_of_linear (fun n => ?_) (fun n => ?_)
     (fun n => ?_)
@@ -58,3 +59,4 @@ theorem shortExact_tensor_simpKer (M : SimplicialObject (ModuleCat.{max v w} B))
 end StacksDraft.SimplicialTensor
 
 end
+end Stacks

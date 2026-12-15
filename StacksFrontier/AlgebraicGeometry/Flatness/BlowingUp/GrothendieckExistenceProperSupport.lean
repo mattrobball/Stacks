@@ -51,52 +51,54 @@ source.
 * [Stacks Project, Tag 0CYL](https://stacks.math.columbia.edu/tag/0CYL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 section Generalities
 
 /-- A closed immersion is proper over a base exactly when its range is. -/
-theorem isProper_comp_iff_isProperOver_range {P Y S : Scheme.{u}} (c : P ⟶ Y) [IsClosedImmersion c]
-    (g : Y ⟶ S) [LocallyOfFiniteType g] :
-    IsProper (c ≫ g) ↔ IsProperOver g ⟨Set.range c, c.isClosedEmbedding.isClosed_range⟩ := by
+theorem isProper_comp_iff_isProperOver_range {P Y S : AlgebraicGeometry.Scheme.{u}} (c : P ⟶ Y) [AlgebraicGeometry.IsClosedImmersion c]
+    (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g] :
+    AlgebraicGeometry.IsProper (c ≫ g) ↔ IsProperOver g ⟨Set.range c, c.isClosedEmbedding.isClosed_range⟩ := by
   have hsupp : c.ker.support = ⟨Set.range c, c.isClosedEmbedding.isClosed_range⟩ :=
     Closeds.ext <| by
-      rw [Scheme.Hom.support_ker]
+      rw [AlgebraicGeometry.Scheme.Hom.support_ker]
       exact c.isClosedEmbedding.isClosed_range.closure_eq
-  have h1 : IsProper (c ≫ g) ↔ IsProper (c.ker.subschemeι ≫ g) := by
+  have h1 : AlgebraicGeometry.IsProper (c ≫ g) ↔ AlgebraicGeometry.IsProper (c.ker.subschemeι ≫ g) := by
     conv_lhs => rw [← show c.toImage ≫ c.ker.subschemeι = c from c.toImage_imageι,
       Category.assoc]
-    exact MorphismProperty.cancel_left_of_respectsIso @IsProper c.toImage _
+    exact MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsProper c.toImage _
   rw [h1, isProperOver_iff_exists_isProper]
   exact ⟨fun h => ⟨c.ker, hsupp, h⟩, fun h =>
     (exists_isProper_iff_forall_isProper g _).1 h c.ker hsupp⟩
 
 /-- A morphism factoring through an open computes its preimages inside that open. -/
-theorem preimage_range_comp_ι {X Y P : Scheme.{u}} (W : X.Opens) (z : P ⟶ W.toScheme)
+theorem preimage_range_comp_ι {X Y P : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) (z : P ⟶ W.toScheme)
     (j : Y ⟶ X) (l : Y ⟶ W.toScheme) (hl : l ≫ W.ι = j) :
     j ⁻¹' Set.range (z ≫ W.ι) = l ⁻¹' Set.range z := by
   subst hl
   ext x
-  simp only [Set.mem_preimage, Set.mem_range, Scheme.Hom.comp_apply]
+  simp only [Set.mem_preimage, Set.mem_range, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact ⟨fun ⟨y, hy⟩ => ⟨y, W.ι.isOpenEmbedding.injective hy⟩, fun ⟨y, hy⟩ => ⟨y, by rw [hy]⟩⟩
 
 /-- A morphism whose range lies in an open factors through that open. -/
-private theorem exists_comp_ι_eq {X Y : Scheme.{u}} (W : X.Opens) (f : Y ⟶ X)
+private theorem exists_comp_ι_eq {X Y : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) (f : Y ⟶ X)
     (h : Set.range f ⊆ W) : ∃ l : Y ⟶ W.toScheme, l ≫ W.ι = f :=
-  ⟨IsOpenImmersion.lift W.ι f (by rwa [Scheme.Opens.range_ι]), IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift W.ι f (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- Properness of a base change only depends on the image of the base morphism, in the form of an
 isomorphism factoring one base morphism through the other. -/
-theorem isProper_pullback_snd_of_isIso {P B T T' : Scheme.{u}} (f : P ⟶ B) (q : T ⟶ B)
+theorem isProper_pullback_snd_of_isIso {P B T T' : AlgebraicGeometry.Scheme.{u}} (f : P ⟶ B) (q : T ⟶ B)
     (q' : T' ⟶ B) (i : T' ⟶ T) [IsIso i] (hi : i ≫ q = q')
-    (h : IsProper (pullback.snd f q')) : IsProper (pullback.snd f q) := by
-  let g : pullback f q ⟶ pullback f q' :=
+    (h : AlgebraicGeometry.IsProper (pullback.snd f q')) : AlgebraicGeometry.IsProper (pullback.snd f q) := by
+  let g : Limits.pullback f q ⟶ Limits.pullback f q' :=
     pullback.map f q f q' (𝟙 _) (inv i) (𝟙 _) (by simp)
       (by rw [Category.comp_id, IsIso.eq_inv_comp, hi])
   have hg : pullback.snd f q = g ≫ pullback.snd f q' ≫ i := by
@@ -112,7 +114,7 @@ namespace ExistenceSituation
 variable (S : ExistenceSituation.{u})
 
 /-- The scheme of the situation is locally of finite presentation over the inverse-limit base. -/
-instance instLocallyOfFinitePresentationXHom : LocallyOfFinitePresentation S.X.hom :=
+instance instLocallyOfFinitePresentationXHom : AlgebraicGeometry.LocallyOfFinitePresentation S.X.hom :=
   S.finitePresentation.1
 
 /-- The consecutive transitions of the system of rings are surjective with kernels contained in
@@ -142,15 +144,15 @@ theorem range_baseProjection_eq (n : ℕ) :
         exact ⟨1, by lia, y, by simp⟩
     have hfac : baseTransition S.system n ≫ baseProjection S.system (n + 1) =
         baseProjection S.system n := by
-      simp only [baseTransition, baseProjection, ← Spec.map_comp]
-      exact congrArg Spec.map (limit.w S.system (homOfLE (Nat.le_succ n)).op)
+      simp only [baseTransition, baseProjection, ← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map (limit.w S.system (homOfLE (Nat.le_succ n)).op)
     rw [← ih, ← hfac]
     exact (hsurj.range_comp _).symm
 
 /-- The closed fibre `V(Ker(A → A₀))` of `Spec A` has the same image in `Spec A` as the affine
 base `Spec A₀`. -/
 theorem range_spec_map_quotientMk_eq :
-    Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
+    Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
         (RingHom.ker (limit.π S.system (op 0)).hom)))) =
       Set.range (baseProjection S.system 0) := by
   rw [range_spec_map_quotient_mk]
@@ -161,42 +163,42 @@ theorem range_spec_map_quotientMk_eq :
 over the closed subset `Spec(A₁) = Spec(A₂) = …` of `Spec A`. -/
 theorem range_closedImmersion_eq (n : ℕ) :
     Set.range (S.closedImmersion n) = Set.range (S.closedImmersion 0) := by
-  simp only [closedImmersion, schemeProjection, Scheme.Pullback.range_fst,
+  simp only [closedImmersion, schemeProjection, AlgebraicGeometry.Scheme.Pullback.range_fst,
     S.range_baseProjection_eq n]
 
 /-- The restriction of a module to a smaller open is the restriction of its restriction. -/
-def restrictRestrictIso {X : Scheme.{u}} (G : X.Modules) {W₂ W₁ : X.Opens} (h : W₂ ≤ W₁) :
+def restrictRestrictIso {X : AlgebraicGeometry.Scheme.{u}} (G : X.Modules) {W₂ W₁ : X.Opens} (h : W₂ ≤ W₁) :
     G.restrict W₂.ι ≅ (G.restrict W₁.ι).restrict (X.homOfLE h) :=
-  (Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h).symm).app G ≪≫
-    (Scheme.Modules.restrictFunctorComp (X.homOfLE h) W₁.ι).app G
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι h).symm).app G ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE h) W₁.ι).app G
 
 /-- Finite presentation of a restriction passes to a smaller open. -/
-theorem isFinitePresentation_restrict_of_le {X : Scheme.{u}} (G : X.Modules) {W₂ W₁ : X.Opens}
+theorem isFinitePresentation_restrict_of_le {X : AlgebraicGeometry.Scheme.{u}} (G : X.Modules) {W₂ W₁ : X.Opens}
     (h : W₂ ≤ W₁) [(G.restrict W₁.ι).IsFinitePresentation] :
     (G.restrict W₂.ι).IsFinitePresentation :=
   (SheafOfModules.isFinitePresentation.{u, u, u} _).prop_of_iso (restrictRestrictIso G h).symm
     (Stacks.AlgebraicGeometry.CoherentTFAE.isFinitePresentation_restrict _ _)
 
 /-- The support of a restriction to a smaller open is the preimage of the support. -/
-theorem supp_restrict_eq_preimage {X : Scheme.{u}} (G : X.Modules) {W₂ W₁ : X.Opens}
+theorem supp_restrict_eq_preimage {X : AlgebraicGeometry.Scheme.{u}} (G : X.Modules) {W₂ W₁ : X.Opens}
     (h : W₂ ≤ W₁) [(G.restrict W₁.ι).IsFiniteType] :
     SheafOfModules.supp (G.restrict W₂.ι) =
       X.homOfLE h ⁻¹' SheafOfModules.supp (G.restrict W₁.ι) := by
   rw [SheafOfModules.supp_eq_of_iso (restrictRestrictIso G h),
     SheafOfModules.supp_eq_of_iso
-      ((Scheme.Modules.restrictFunctorIsoPullback (X.homOfLE h)).app (G.restrict W₁.ι)),
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (X.homOfLE h)).app (G.restrict W₁.ι)),
     Stacks.Modules.supp_pullback]
 
 /-- The support of a module restricted to a closed fibre:  if `G` is of finite type on `W`, the
 support of its pullback along `Xₙ ⟶ W` is the preimage of its support. -/
-theorem supp_pullback_eq {X Y : Scheme.{u}} (W : X.Opens) (G : X.Modules)
+theorem supp_pullback_eq {X Y : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) (G : X.Modules)
     [(G.restrict W.ι).IsFiniteType] (j : Y ⟶ X) (l : Y ⟶ W.toScheme) (hl : l ≫ W.ι = j) :
-    SheafOfModules.supp ((Scheme.Modules.pullback j).obj G) =
+    SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback j).obj G) =
       l ⁻¹' SheafOfModules.supp (G.restrict W.ι) := by
-  have e : (Scheme.Modules.pullback j).obj G ≅ (Scheme.Modules.pullback l).obj (G.restrict W.ι) :=
-    (Scheme.Modules.pullbackCongr hl.symm).app G ≪≫
-      ((Scheme.Modules.pullbackComp l W.ι).app G).symm ≪≫
-      (Scheme.Modules.pullback l).mapIso ((Scheme.Modules.restrictFunctorIsoPullback W.ι).app
+  have e : (AlgebraicGeometry.Scheme.Modules.pullback j).obj G ≅ (AlgebraicGeometry.Scheme.Modules.pullback l).obj (G.restrict W.ι) :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hl.symm).app G ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp l W.ι).app G).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback l).mapIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.ι).app
           G).symm
   rw [SheafOfModules.supp_eq_of_iso e, Stacks.Modules.supp_pullback]
 
@@ -205,26 +207,26 @@ is proper: it is the support of `ℱ₀`, which has proper support by assumption
 theorem isProper_pullback_snd_baseProjection_zero (W₁ : S.X.left.Opens)
     (hW₁ : Set.range (S.closedImmersion 0) ⊆ W₁) (G : S.X.left.Modules)
     [(G.restrict W₁.ι).IsFiniteType]
-    (e : (Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) {P : Scheme.{u}}
-    (z : P ⟶ W₁.toScheme) [IsClosedImmersion z]
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) {P : AlgebraicGeometry.Scheme.{u}}
+    (z : P ⟶ W₁.toScheme) [AlgebraicGeometry.IsClosedImmersion z]
     (hz : Set.range z = SheafOfModules.supp (G.restrict W₁.ι)) :
-    IsProper (pullback.snd ((z ≫ W₁.ι) ≫ S.X.hom) (baseProjection S.system 0)) := by
+    AlgebraicGeometry.IsProper (pullback.snd ((z ≫ W₁.ι) ≫ S.X.hom) (baseProjection S.system 0)) := by
   have := S.compactSpace
   have := S.quasiSeparatedSpace
-  have : IsSeparated S.X.hom := S.separated
-  have : IsClosedImmersion (S.closedImmersion 0) := S.closedSchemeProjection 0
+  have : AlgebraicGeometry.IsSeparated S.X.hom := S.separated
+  have : AlgebraicGeometry.IsClosedImmersion (S.closedImmersion 0) := S.closedSchemeProjection 0
   let c := pullback.snd (z ≫ W₁.ι) (S.closedImmersion 0)
   have hsnd : pullback.snd ((z ≫ W₁.ι) ≫ S.X.hom) (baseProjection S.system 0) =
       (pullbackRightPullbackFstIso S.X.hom (baseProjection S.system 0) (z ≫ W₁.ι)).inv ≫
         c ≫ pullback.snd S.X.hom (baseProjection S.system 0) := by
     rw [Iso.eq_inv_comp, pullbackRightPullbackFstIso_hom_snd]
   rw [hsnd]
-  suffices IsProper (c ≫ pullback.snd S.X.hom (baseProjection S.system 0)) by infer_instance
+  suffices AlgebraicGeometry.IsProper (c ≫ pullback.snd S.X.hom (baseProjection S.system 0)) by infer_instance
   obtain ⟨l0, hl0⟩ := exists_comp_ι_eq W₁ (S.closedImmersion 0) hW₁
   have hrc : Set.range c = l0 ⁻¹' SheafOfModules.supp (G.restrict W₁.ι) := by
-    rw [Scheme.Pullback.range_snd, ← hz]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_snd, ← hz]
     exact preimage_range_comp_ι W₁ z (S.closedImmersion 0) l0 hl0
-  have : IsClosedImmersion c := IsClosedImmersion.of_isPreimmersion c
+  have : AlgebraicGeometry.IsClosedImmersion c := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion c
     (by rw [hrc]; exact (SheafOfModules.isClosed_supp _).preimage l0.continuous)
   rw [isProper_comp_iff_isProperOver_range c]
   obtain ⟨Z0, i0, hi0c, hi0r, hi0p⟩ := S.properSupport 0
@@ -238,21 +240,21 @@ of `G|_{W₁}` is proper, the form in which [Stacks, Tag 0CT9] asks for it. -/
 theorem isProper_pullback_snd_quotientMk (W₁ : S.X.left.Opens)
     (hW₁ : Set.range (S.closedImmersion 0) ⊆ W₁) (G : S.X.left.Modules)
     [(G.restrict W₁.ι).IsFiniteType]
-    (e : (Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) {P : Scheme.{u}}
-    (z : P ⟶ W₁.toScheme) [IsClosedImmersion z]
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) {P : AlgebraicGeometry.Scheme.{u}}
+    (z : P ⟶ W₁.toScheme) [AlgebraicGeometry.IsClosedImmersion z]
     (hz : Set.range z = SheafOfModules.supp (G.restrict W₁.ι)) :
-    IsProper (pullback.snd ((z ≫ W₁.ι) ≫ S.X.hom) (Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.IsProper (pullback.snd ((z ≫ W₁.ι) ≫ S.X.hom) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (RingHom.ker (limit.π S.system (op 0)).hom))))) := by
   set I := RingHom.ker (limit.π S.system (op 0)).hom
   let φ : ↑(limit S.system) ⧸ I ≃+* S.system.obj (op 0) :=
     RingHom.quotientKerEquivOfSurjective S.surjective_limit_π_zero
-  let eS : Spec (S.system.obj (op 0)) ⟶ Spec (.of (↑(limit S.system) ⧸ I)) :=
-    Spec.map (CommRingCat.ofHom φ.toRingHom)
+  let eS : AlgebraicGeometry.Spec (S.system.obj (op 0)) ⟶ AlgebraicGeometry.Spec (.of (↑(limit S.system) ⧸ I)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom)
   have : IsIso (CommRingCat.ofHom φ.toRingHom) := (RingEquiv.toCommRingCatIso φ).isIso_hom
   have : IsIso eS := inferInstance
-  have heS : eS ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
+  have heS : eS ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
       baseProjection S.system 0 := by
-    simp only [eS, baseProjection, ← Spec.map_comp]
+    simp only [eS, baseProjection, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
   exact isProper_pullback_snd_of_isIso _ _ _ eS heS
     (S.isProper_pullback_snd_baseProjection_zero W₁ hW₁ G e z hz)
@@ -260,9 +262,9 @@ theorem isProper_pullback_snd_quotientMk (W₁ : S.X.left.Opens)
 /-- Removing from `W₁` the image of the non-proper part `Z₂` of the support leaves an open which
 still contains every `Xₙ`, because every `Xₙ` lies over the closed fibre. -/
 theorem exists_le_forall_range_closedImmersion_subset (W₁ : S.X.left.Opens)
-    (hW₁ : ∀ n, Set.range (S.closedImmersion n) ⊆ W₁) {P : Scheme.{u}} (z : P ⟶ W₁.toScheme)
-    [IsClosedImmersion z] {Pc : Scheme.{u}} (w : Pc ⟶ P) [IsOpenImmersion w]
-    (hmemw : ∀ t : P, ((z ≫ W₁.ι) ≫ S.X.hom) t ∈ Set.range (Spec.map (CommRingCat.ofHom
+    (hW₁ : ∀ n, Set.range (S.closedImmersion n) ⊆ W₁) {P : AlgebraicGeometry.Scheme.{u}} (z : P ⟶ W₁.toScheme)
+    [AlgebraicGeometry.IsClosedImmersion z] {Pc : AlgebraicGeometry.Scheme.{u}} (w : Pc ⟶ P) [AlgebraicGeometry.IsOpenImmersion w]
+    (hmemw : ∀ t : P, ((z ≫ W₁.ι) ≫ S.X.hom) t ∈ Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.Quotient.mk (RingHom.ker (limit.π S.system (op 0)).hom)))) → t ∈ Set.range w) :
     ∃ W' : S.X.left.Opens, W' ≤ W₁ ∧ (∀ n, Set.range (S.closedImmersion n) ⊆ W') ∧
       ∀ y : W₁.toScheme, W₁.ι y ∈ W' ↔ y ∉ z '' (Set.range w)ᶜ := by
@@ -270,26 +272,26 @@ theorem exists_le_forall_range_closedImmersion_subset (W₁ : S.X.left.Opens)
     w.isOpenEmbedding.isOpen_range.isClosed_compl).isOpen_compl⟩
   let W' : S.X.left.Opens := W₁.ι ''ᵁ U'
   have hW'W₁ : W' ≤ W₁ := by
-    simpa [Scheme.Opens.opensRange_ι] using W₁.ι.image_le_opensRange U'
+    simpa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] using W₁.ι.image_le_opensRange U'
   have hmemW' : ∀ y : W₁.toScheme, W₁.ι y ∈ W' ↔ y ∉ z '' (Set.range w)ᶜ := fun y =>
     ⟨fun ⟨_, hy', hyy'⟩ => W₁.ι.isOpenEmbedding.injective hyy' ▸ hy', fun hy => ⟨y, hy, rfl⟩⟩
   refine ⟨W', hW'W₁, fun n => ?_, hmemW'⟩
   rintro _ ⟨p, rfl⟩
   obtain ⟨ln, hln⟩ := exists_comp_ι_eq W₁ (S.closedImmersion n) (hW₁ n)
-  rw [← hln, Scheme.Hom.comp_apply, SetLike.mem_coe, hmemW']
+  rw [← hln, AlgebraicGeometry.Scheme.Hom.comp_apply, SetLike.mem_coe, hmemW']
   rintro ⟨t, ht, hzt⟩
   refine ht (hmemw t ?_)
   rw [S.range_spec_map_quotientMk_eq, ← S.range_baseProjection_eq n]
   refine ⟨pullback.snd S.X.hom (baseProjection S.system n) p, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
   change S.X.hom (S.closedImmersion n p) = S.X.hom (W₁.ι (z t))
-  rw [hzt, ← hln, Scheme.Hom.comp_apply]
+  rw [hzt, ← hln, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- On the open `W'` left after removing the non-proper part of the support, the support of `G`
 is the image of the proper part `Z₁`. -/
 theorem exists_lift_range_eq_supp_restrict (W₁ : S.X.left.Opens) (G : S.X.left.Modules)
-    [(G.restrict W₁.ι).IsFiniteType] {P : Scheme.{u}} (z : P ⟶ W₁.toScheme) [IsClosedImmersion z]
-    (hz : Set.range z = SheafOfModules.supp (G.restrict W₁.ι)) {Pc : Scheme.{u}} (w : Pc ⟶ P)
+    [(G.restrict W₁.ι).IsFiniteType] {P : AlgebraicGeometry.Scheme.{u}} (z : P ⟶ W₁.toScheme) [AlgebraicGeometry.IsClosedImmersion z]
+    (hz : Set.range z = SheafOfModules.supp (G.restrict W₁.ι)) {Pc : AlgebraicGeometry.Scheme.{u}} (w : Pc ⟶ P)
     (W' : S.X.left.Opens) (hW' : W' ≤ W₁)
     (hmemW' : ∀ y : W₁.toScheme, W₁.ι y ∈ W' ↔ y ∉ z '' (Set.range w)ᶜ) :
     ∃ k : Pc ⟶ W'.toScheme, k ≫ W'.ι = w ≫ z ≫ W₁.ι ∧
@@ -298,7 +300,7 @@ theorem exists_lift_range_eq_supp_restrict (W₁ : S.X.left.Opens) (G : S.X.left
   have hj : j ≫ W₁.ι = W'.ι := S.X.left.homOfLE_ι hW'
   have hk : Set.range (w ≫ z ≫ W₁.ι) ⊆ W' := by
     rintro _ ⟨a, rfl⟩
-    rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, SetLike.mem_coe,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, SetLike.mem_coe,
       hmemW']
     rintro ⟨t, ht, hzt⟩
     exact ht ⟨a, z.isClosedEmbedding.injective hzt.symm⟩
@@ -310,16 +312,16 @@ theorem exists_lift_range_eq_supp_restrict (W₁ : S.X.left.Opens) (G : S.X.left
   · rintro ⟨a, rfl⟩
     rw [Set.mem_preimage, ← hz]
     refine ⟨w a, W₁.ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply j W₁.ι, hj, ← Scheme.Hom.comp_apply k W'.ι, hkf]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply j W₁.ι, hj, ← AlgebraicGeometry.Scheme.Hom.comp_apply k W'.ι, hkf]
     rfl
   · rw [Set.mem_preimage, ← hz]
     rintro ⟨t, ht⟩
     have hyW' : z t ∉ z '' (Set.range w)ᶜ := by
-      rw [ht, ← hmemW', ← Scheme.Hom.comp_apply, hj]
+      rw [ht, ← hmemW', ← AlgebraicGeometry.Scheme.Hom.comp_apply, hj]
       exact y.property
     obtain ⟨a, rfl⟩ : t ∈ Set.range w := not_not.1 fun htw => hyW' ⟨t, htw, rfl⟩
     refine ⟨a, W'.ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, hkf, ← hj, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, ht]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hkf, ← hj, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, ht]
     rfl
 
 /-- **The proper part of the support, by [Stacks, Tag 0CT9].** A closed subscheme `z` carrying
@@ -329,30 +331,30 @@ missing the closed fibre. -/
 theorem exists_isOpenImmersion_isProper_forall_mem_range (W₁ : S.X.left.Opens)
     [CompactSpace W₁.toScheme] (hW₁ : Set.range (S.closedImmersion 0) ⊆ W₁)
     (G : S.X.left.Modules) [(G.restrict W₁.ι).IsFiniteType]
-    (e : (Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) {P : Scheme.{u}}
-    (z : P ⟶ W₁.toScheme) [IsClosedImmersion z]
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) {P : AlgebraicGeometry.Scheme.{u}}
+    (z : P ⟶ W₁.toScheme) [AlgebraicGeometry.IsClosedImmersion z]
     (hz : Set.range z = SheafOfModules.supp (G.restrict W₁.ι)) :
-    ∃ (Pc : Scheme.{u}) (w : Pc ⟶ P), IsOpenImmersion w ∧
-      IsProper (w ≫ (z ≫ W₁.ι) ≫ S.X.hom) ∧
-      ∀ t : P, ((z ≫ W₁.ι) ≫ S.X.hom) t ∈ Set.range (Spec.map (CommRingCat.ofHom
+    ∃ (Pc : AlgebraicGeometry.Scheme.{u}) (w : Pc ⟶ P), AlgebraicGeometry.IsOpenImmersion w ∧
+      AlgebraicGeometry.IsProper (w ≫ (z ≫ W₁.ι) ≫ S.X.hom) ∧
+      ∀ t : P, ((z ≫ W₁.ι) ≫ S.X.hom) t ∈ Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (RingHom.ker (limit.π S.system (op 0)).hom)))) → t ∈ Set.range w := by
-  have : IsSeparated S.X.hom := S.separated
+  have : AlgebraicGeometry.IsSeparated S.X.hom := S.separated
   let A := ↑(limit S.system)
-  let f : P ⟶ Spec (.of A) := (z ≫ W₁.ι) ≫ S.X.hom
-  have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace z
-  have : QuasiCompact f := quasiCompact_of_compactSpace f
+  let f : P ⟶ AlgebraicGeometry.Spec (.of A) := (z ≫ W₁.ι) ≫ S.X.hom
+  have : CompactSpace P := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace z
+  have : AlgebraicGeometry.QuasiCompact f := AlgebraicGeometry.quasiCompact_of_compactSpace f
   let I := RingHom.ker (limit.π S.system (op 0)).hom
   have : HenselianRing A I :=
     henselianRing_ker_limit_π_of_surjective_of_ker_le_nilradical S.system (limit.cone S.system)
       (limit.isLimit S.system) S.transition_surjective_ker_le_nilradical 0
-  let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  have : IsProper (𝟙 (pullback f q) ≫ pullback.snd f q) := by
+  let q := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  have : AlgebraicGeometry.IsProper (𝟙 (Limits.pullback f q) ≫ pullback.snd f q) := by
     simpa using S.isProper_pullback_snd_quotientMk W₁ hW₁ G e z hz
   obtain ⟨Pc, w, hwo, -, hwp, hwr⟩ := exists_isClopen_isProper_range_eq_of_henselianPair A I
-    (henselianPair_of_henselianRing A I) f (𝟙 (pullback f q))
+    (henselianPair_of_henselianRing A I) f (𝟙 (Limits.pullback f q))
   refine ⟨Pc, w, hwo, hwp, fun t ht => ?_⟩
   obtain ⟨s, rfl⟩ : t ∈ Set.range (pullback.fst f q) := by
-    rwa [Scheme.Pullback.range_fst]
+    rwa [AlgebraicGeometry.Scheme.Pullback.range_fst]
   change s ∈ pullback.fst f q ⁻¹' Set.range w
   rw [hwr]
   exact ⟨s, rfl⟩
@@ -365,7 +367,7 @@ whose support is proper over `Spec A`. -/
 theorem exists_le_isProperOver_supp (W : S.X.left.Opens)
     (hW : ∀ n, Set.range (S.closedImmersion n) ⊆ W) (G : S.X.left.Modules)
     [hfp : (G.restrict W.ι).IsFinitePresentation]
-    (e : (Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) :
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion 0)).obj G ≅ S.F 0) :
     ∃ W' : S.X.left.Opens, W' ≤ W ∧ (∀ n, Set.range (S.closedImmersion n) ⊆ W') ∧
       (G.restrict W'.ι).IsFinitePresentation ∧
       ∃ Z : Closeds W'.toScheme, (Z : Set W'.toScheme) = SheafOfModules.supp (G.restrict W'.ι) ∧
@@ -373,8 +375,8 @@ theorem exists_le_isProperOver_supp (W : S.X.left.Opens)
   classical
   have := S.compactSpace
   have := S.quasiSeparatedSpace
-  have : IsSeparated S.X.hom := S.separated
-  have : IsClosedImmersion (S.closedImmersion 0) := S.closedSchemeProjection 0
+  have : AlgebraicGeometry.IsSeparated S.X.hom := S.separated
+  have : AlgebraicGeometry.IsClosedImmersion (S.closedImmersion 0) := S.closedSchemeProjection 0
   obtain ⟨V, hVc, hVo, hKV, hVW⟩ := PrespectralSpace.exists_isCompact_and_isOpen_between
     (S.closedImmersion 0).isClosedEmbedding.isClosed_range.isCompact W.is_open' (hW 0)
   let W₁ : S.X.left.Opens := ⟨V, hVo⟩
@@ -388,16 +390,16 @@ theorem exists_le_isProperOver_supp (W : S.X.left.Opens)
       G₁ (isFinitePresentation_restrict_of_le G hW₁W)).2
   -- the reduced closed subscheme on the support of `G₁`
   let Z : Closeds W₁.toScheme := ⟨SheafOfModules.supp G₁, SheafOfModules.isClosed_supp G₁⟩
-  let J := Scheme.IdealSheafData.vanishingIdeal Z
+  let J := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
   let z := J.subschemeι
   have hzr : Set.range z = SheafOfModules.supp G₁ := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
   -- the proper part of the support, and the points of the support lying in it
   obtain ⟨Pc, w, hwo, hwp, hmemw⟩ :=
     S.exists_isOpenImmersion_isProper_forall_mem_range W₁ (hW₁ 0) G e z hzr
-  have : IsOpenImmersion w := hwo
-  have : IsProper (w ≫ (z ≫ W₁.ι) ≫ S.X.hom) := hwp
+  have : AlgebraicGeometry.IsOpenImmersion w := hwo
+  have : AlgebraicGeometry.IsProper (w ≫ (z ≫ W₁.ι) ≫ S.X.hom) := hwp
   -- the complement of the proper part, and the open `W'` it leaves
   obtain ⟨W', hW'W₁, hW'n, hmemW'⟩ :=
     S.exists_le_forall_range_closedImmersion_subset W₁ hW₁ z w hmemw
@@ -421,3 +423,4 @@ end ExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

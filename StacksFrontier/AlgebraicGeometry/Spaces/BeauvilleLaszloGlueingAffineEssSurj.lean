@@ -61,11 +61,12 @@ identification, which `Algebra.algebra_ext` supplies.
 * [Stacks Project, Tag 0F9Q](https://stacks.math.columbia.edu/tag/0F9Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -81,8 +82,8 @@ same structure map is used.** The predicate
 `RingHom.toAlgebra`, which is only propositionally the ambient one. -/
 theorem isGlueableFor_toAlgebra {R S M : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] (f : R)
-    (h : _root_.BeauvilleLaszlo.IsGlueableFor (S := S) M f) :
-    @_root_.BeauvilleLaszlo.IsGlueableFor R S _ _ (algebraMap R S).toAlgebra M _ _ f := by
+    (h : IsGlueableFor (S := S) M f) :
+    @IsGlueableFor R S _ _ (algebraMap R S).toAlgebra M _ _ f := by
   have hinst : (algebraMap R S).toAlgebra = (inferInstance : Algebra R S) :=
     Algebra.algebra_ext _ _ fun _ ↦ rfl
   rwa [hinst]
@@ -91,9 +92,9 @@ theorem isGlueableFor_toAlgebra {R S M : Type u} [CommRing R] [CommRing S] [Alge
 `AlgebraicGeometry.Scheme.ΓSpecIso` identifies the global sections of `Spec A` with `A`
 compatibly with the two structure maps from `R`. -/
 theorem isGlueableGlobalSections_specSite {R R' A : Type u} [CommRing R] [CommRing R']
-    [Algebra R R'] [CommRing A] [Algebra R A] (f : R) (B : BigFppfSite.{u})
+    [Algebra R R'] [CommRing A] [Algebra R A] (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hX : B.Contains (Spec (.of R))) (hA : B.Contains (Spec (.of A)))
-    (h : _root_.BeauvilleLaszlo.IsGlueableFor (S := R') A f) :
+    (h : IsGlueableFor (S := R') A f) :
     AlgebraicGeometry.Space.IsGlueableGlobalSections (algebraMap R R') f B hX
       (AlgebraicGeometry.Space.specSite B hX hA) := by
   let algΓ : Algebra R Γ(Spec (CommRingCat.of A), ⊤) :=
@@ -103,14 +104,14 @@ theorem isGlueableGlobalSections_specSite {R R' A : Type u} [CommRing R] [CommRi
         (Spec.map (CommRingCat.ofHom (algebraMap R A))).appTop) ≫
       (Scheme.ΓSpecIso (CommRingCat.of A)).hom = CommRingCat.ofHom (algebraMap R A) := by
     rw [Category.assoc, Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
-  have hΓ : _root_.BeauvilleLaszlo.IsGlueableFor (S := R')
+  have hΓ : IsGlueableFor (S := R')
       Γ(Spec (CommRingCat.of A), ⊤) f := by
     refine isGlueableFor_of_ringEquiv_comm f
       (Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv.symm (fun r ↦ ?_) h
     have h3 := congrArg (fun z : CommRingCat.of R ⟶ CommRingCat.of A ↦ z.hom r) h2
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h3
     exact (RingEquiv.symm_apply_eq _).mpr h3.symm
-  change @_root_.BeauvilleLaszlo.IsGlueableFor R R' _ _ (algebraMap R R').toAlgebra
+  change @IsGlueableFor R R' _ _ (algebraMap R R').toAlgebra
     Γ(Spec (CommRingCat.of A), ⊤) _ _ f
   exact isGlueableFor_toAlgebra f hΓ
 
@@ -119,14 +120,14 @@ covered by `Spec A` itself, so Stacks 0F9P reduces glueability to that of the gl
 `Spec A`. -/
 theorem isGlueableAlgebraicSpace_specSpace {R R' A : Type u} [CommRing R] [CommRing R']
     [Algebra R R'] [CommRing A] [Algebra R A] (f : R)
-    (hpair : _root_.BeauvilleLaszlo.IsGlueingPair (algebraMap R R') f) (B : BigFppfSite.{u})
+    (hpair : IsGlueingPair (algebraMap R R') f) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hX : B.Contains (Spec (.of R))) (hA : B.Contains (Spec (.of A)))
-    (h : _root_.BeauvilleLaszlo.IsGlueableFor (S := R') A f) :
+    (h : IsGlueableFor (S := R') A f) :
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace (algebraMap R R') f B hX
       (specSpace B hX hA) :=
   isGlueableAlgebraicSpace_spaceOfSite (algebraMap R R') f hpair B hX
     (AlgebraicGeometry.Space.specSite B hX hA) inferInstance
-    (isGlueableGlobalSections_specSite f B hX hA h) (isAlgebraicSpace_yoneda _ _ _ _)
+    (isGlueableGlobalSections_specSite f B hX hA h) (AlgebraicGeometry.isAlgebraicSpace_yoneda _ _ _ _)
 
 /-! ### The glued algebra -/
 
@@ -137,7 +138,7 @@ exhibiting `A₁` and `A'` as base changes of the glued algebra `A` put in the f
 on `A₁` and `A'` — which the geometry does not provide — installed here. -/
 theorem exists_glued_of_pushoutSquares {R R' A₁ A' C₁ C₂ : Type u} [CommRing R] [CommRing R']
     [Algebra R R'] (f : R)
-    (hpair : _root_.BeauvilleLaszlo.IsGlueingPair (algebraMap R R') f)
+    (hpair : IsGlueingPair (algebraMap R R') f)
     [CommRing A₁] [Algebra (Localization.Away f) A₁]
     [CommRing A'] [Algebra R' A']
     [CommRing C₁] [Algebra (Localization.Away ((algebraMap R R') f)) C₁]
@@ -154,7 +155,7 @@ theorem exists_glued_of_pushoutSquares {R R' A₁ A' C₁ C₂ : Type u} [CommRi
     (h₂ : Algebra.IsPushout R' (Localization.Away ((algebraMap R R') f)) A' C₂)
     (ψ : C₂ ≃ₐ[Localization.Away ((algebraMap R R') f)] C₁) :
     ∃ (A : Type u) (_ : CommRing A) (_ : Algebra R A) (_ : Algebra A A₁) (_ : Algebra A A'),
-      _root_.BeauvilleLaszlo.IsGlueableFor (S := R') A f ∧
+      IsGlueableFor (S := R') A f ∧
       Cardinal.mk A ≤ max Cardinal.aleph0 (max (Cardinal.mk A') (Cardinal.mk A₁)) ∧
       IsPushout (CommRingCat.ofHom (algebraMap R A))
           (CommRingCat.ofHom (algebraMap R (Localization.Away f)))
@@ -172,7 +173,7 @@ theorem exists_glued_of_pushoutSquares {R R' A₁ A' C₁ C₂ : Type u} [CommRi
   have : IsScalarTower R R' A' :=
     IsScalarTower.of_algebraMap_eq' (RingHom.algebraMap_toAlgebra _)
   obtain ⟨A, _, _, _, _, _, _, hglue, hpA', hpA₁, hcard, he⟩ :=
-    _root_.BeauvilleLaszlo.exists_glued_of_cartesianDatum f hpair h₁ h₂ ψ
+    exists_glued_of_cartesianDatum f hpair h₁ h₂ ψ
   have := hpA₁.symm
   have := hpA'.symm
   exact ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, hglue, hcard,
@@ -191,8 +192,8 @@ datum, its cardinality bound puts `Spec A` in the site, and
 one. -/
 theorem exists_iso_of_affineComponents {R R' : Type u} [CommRing R] [CommRing R']
     [Algebra R R'] (f : R)
-    (hpair : _root_.BeauvilleLaszlo.IsGlueingPair (algebraMap R R') f)
-    (B : BigFppfSite.{u})
+    (hpair : IsGlueingPair (algebraMap R R') f)
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (hX : B.Contains (Spec (.of R)))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R')))
@@ -222,7 +223,7 @@ theorem exists_iso_of_affineComponents {R R' : Type u} [CommRing R] [CommRing R'
         (AlgebraicGeometry.Space.specSite B hU hU').hom
         (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj Z).obj) :
     ∃ (A : Type u) (_ : CommRing A) (_ : Algebra R A) (hA : B.Contains (Spec (.of A))),
-      _root_.BeauvilleLaszlo.IsGlueableFor (S := R') A f ∧
+      IsGlueableFor (S := R') A f ∧
       Nonempty (G.functor.obj (specSpace B hX hA) ≅ Z) := by
   obtain ⟨A₁, _, _, hA₁, ⟨e₁⟩⟩ :=
     AlgebraicGeometry.Space.exists_specSite_iso_of_isAffineSpace B hU _ hZU
@@ -245,15 +246,15 @@ theorem exists_iso_of_affineComponents {R R' : Type u} [CommRing R] [CommRing R'
         (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj Z ≅
       spaceOfSite B (Spec (.of (Localization.Away f))) hU
         (AlgebraicGeometry.Space.specSite B hU hA₁)
-        (isAlgebraicSpace_yoneda B (Spec (.of (Localization.Away f))) hU _) :=
-    ObjectProperty.isoMk _ (e₁ ≪≫ (schemeSpaceIso _).symm)
+        (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of (Localization.Away f))) hU _) :=
+    ObjectProperty.isoMk _ (e₁ ≪≫ (AlgebraicGeometry.schemeSpaceIso _).symm)
   have eW : (overX' B (Spec (.of (Localization.Away ((algebraMap R R') f))))
         (Spec (.of (Localization.Away f))) (Spec (.of R')) hU' hU hX'
         (AlgebraicGeometry.Space.specSite B hU hU').hom
         (AlgebraicGeometry.Space.specSite B hX' hU').hom).obj Z ≅
       spaceOfSite B (Spec (.of R')) hX' (AlgebraicGeometry.Space.specSite B hX' hA')
-        (isAlgebraicSpace_yoneda B (Spec (.of R')) hX' _) :=
-    ObjectProperty.isoMk _ (e₂ ≪≫ (schemeSpaceIso _).symm)
+        (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of R')) hX' _) :=
+    ObjectProperty.isoMk _ (e₂ ≪≫ (AlgebraicGeometry.schemeSpaceIso _).symm)
   obtain ⟨A, _, _, _, _, hglue, hcard, hp₁, hp₃, he⟩ :=
     exists_glued_of_pushoutSquares (A₁ := A₁) (A' := A')
       (C₁ := Localization.Away ((algebraMap R R') f) ⊗[Localization.Away f] A₁)
@@ -262,9 +263,9 @@ theorem exists_iso_of_affineComponents {R R' : Type u} [CommRing R] [CommRing R'
       (glueingPsi (B := B) (hU := hU) (hX' := hX') (hU' := hU') (hA₁ := hA₁) (hA' := hA')
         (hC₁ := hC₁) (hC₂ := hC₂) (hp₂ := hp₂) (hp₄ := hp₄) (Z := Z) (eV := eV) (eW := eW))
   have hA : B.Contains (Spec (.of A)) :=
-    BigFppfSite.contains_spec_of_mk_lt_cutoff B (hcard.trans_lt
-      (max_lt B.aleph0_lt_cutoff (max_lt (BigFppfSite.mk_lt_cutoff_of_contains_spec B hA')
-        (BigFppfSite.mk_lt_cutoff_of_contains_spec B hA₁))))
+    AlgebraicGeometry.BigFppfSite.contains_spec_of_mk_lt_cutoff B (hcard.trans_lt
+      (max_lt B.aleph0_lt_cutoff (max_lt (AlgebraicGeometry.BigFppfSite.mk_lt_cutoff_of_contains_spec B hA')
+        (AlgebraicGeometry.BigFppfSite.mk_lt_cutoff_of_contains_spec B hA₁))))
   exact ⟨A, inferInstance, inferInstance, hA, hglue,
     nonempty_glueingDataIso B hX hU hX' hU' hA hA₁ hA' hC₁ hC₂ hp₂ hp₄ Z eV eW hp₁ hp₃
       hcomm G he⟩
@@ -275,8 +276,8 @@ essentially surjective onto the cartesian glueing triples with affine components
 @[stacks 0F9Q "the restricted functor is essentially surjective"]
 theorem essSurj_affineGlueableRestriction {R R' : Type u} [CommRing R] [CommRing R']
     [Algebra R R'] (f : R)
-    (hpair : _root_.BeauvilleLaszlo.IsGlueingPair (algebraMap R R') f)
-    (B : BigFppfSite.{u})
+    (hpair : IsGlueingPair (algebraMap R R') f)
+    (B : AlgebraicGeometry.BigFppfSite.{u})
     (hX : B.Contains (Spec (.of R)))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R')))
@@ -296,7 +297,7 @@ theorem essSurj_affineGlueableRestriction {R R' : Type u} [CommRing R] [CommRing
   obtain ⟨A, _, _, hA, hglue, ⟨e⟩⟩ :=
     exists_iso_of_affineComponents f hpair B hX hU hX' hU' hcomm G Z.obj Z.property.1 Z.property.2.2
   exact ⟨⟨specSpace B hX hA,
-    schemeSpace_obj (AlgebraicGeometry.Space.specSite B hX hA) ▸
+    AlgebraicGeometry.schemeSpace_obj (AlgebraicGeometry.Space.specSite B hX hA) ▸
       AlgebraicGeometry.Space.isAffineSpace_yoneda B (Spec (.of R)) hX _ inferInstance,
     isGlueableAlgebraicSpace_specSpace f hpair B hX hA hglue⟩,
     ⟨ObjectProperty.isoMk _ e⟩⟩
@@ -304,3 +305,4 @@ theorem essSurj_affineGlueableRestriction {R R' : Type u} [CommRing R] [CommRing
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

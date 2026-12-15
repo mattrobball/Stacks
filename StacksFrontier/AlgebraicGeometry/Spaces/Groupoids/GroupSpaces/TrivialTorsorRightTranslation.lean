@@ -74,9 +74,10 @@ computation `(π * g⁻¹) · (g · x) = π · x`.
 * [Stacks Project, Situation 04WL](https://stacks.math.columbia.edu/tag/04WL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe v₁ u₁ u
@@ -128,8 +129,8 @@ local instance (priority := high) hasPullback_presheaf_TrivialTorsorRightTransla
 
 /-- The multiplication of `G_U`, read as a morphism of bare fibre products. -/
 private def rawMul (b : yoneda.obj U ⟶ B) :
-    pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
-      pullback G.obj.X.hom b :=
+    Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
+      Limits.pullback G.obj.X.hom b :=
   (μ[(pullbackGroup hB G U b).obj.X]).left
 
 private theorem rawMul_comp_fst (b : yoneda.obj U ⟶ B) :
@@ -151,7 +152,7 @@ private theorem rawMul_comp_snd (b : yoneda.obj U ⟶ B) :
 /-- The base change `G_U ⟶ G_{U'}`, read as a morphism of bare fibre products. -/
 private def rawBaseChange (b : yoneda.obj U ⟶ B) (b' : yoneda.obj U' ⟶ B) (f : U ⟶ U')
     (hf : yoneda.map f ≫ b' = b) :
-    pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b' :=
+    Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b' :=
   groupBaseChange (T := trivialTorsorObj hB G U b) (T' := trivialTorsorObj hB G U' b') f hf
 
 private theorem rawBaseChange_comp_fst (b : yoneda.obj U ⟶ B) (b' : yoneda.obj U' ⟶ B)
@@ -171,16 +172,16 @@ private theorem rawBaseChange_comp_snd (b : yoneda.obj U ⟶ B) (b' : yoneda.obj
 /-- The base change `G_U ×_U G_U ⟶ G_{U'} ×_{U'} G_{U'}` of the action of `G_U` on itself,
 read as a morphism of bare fibre products. -/
 private def rawActionBaseChange (b : yoneda.obj U ⟶ B) (b' : yoneda.obj U' ⟶ B) (f : U ⟶ U')
-    (hf : yoneda.map f ≫ b' = b) (t : pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b')
+    (hf : yoneda.map f ≫ b' = b) (t : Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b')
     (ht : pullback.snd G.obj.X.hom b ≫ yoneda.map f = t ≫ pullback.snd G.obj.X.hom b') :
-    pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
-      pullback (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b') :=
+    Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
+      Limits.pullback (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b') :=
   actionBaseChange (T := trivialTorsorObj hB G U b) (T' := trivialTorsorObj hB G U' b')
     f hf t ht
 
 private theorem rawActionBaseChange_comp_fst (b : yoneda.obj U ⟶ B) (b' : yoneda.obj U' ⟶ B)
     (f : U ⟶ U') (hf : yoneda.map f ≫ b' = b)
-    (t : pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b')
+    (t : Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b')
     (ht : pullback.snd G.obj.X.hom b ≫ yoneda.map f = t ≫ pullback.snd G.obj.X.hom b') :
     rawActionBaseChange hB G b b' f hf t ht ≫
         pullback.fst (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b') =
@@ -191,7 +192,7 @@ private theorem rawActionBaseChange_comp_fst (b : yoneda.obj U ⟶ B) (b' : yone
 
 private theorem rawActionBaseChange_comp_snd (b : yoneda.obj U ⟶ B) (b' : yoneda.obj U' ⟶ B)
     (f : U ⟶ U') (hf : yoneda.map f ≫ b' = b)
-    (t : pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b')
+    (t : Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b')
     (ht : pullback.snd G.obj.X.hom b ≫ yoneda.map f = t ≫ pullback.snd G.obj.X.hom b') :
     rawActionBaseChange hB G b b' f hf t ht ≫
         pullback.snd (pullback.snd G.obj.X.hom b') (pullback.snd G.obj.X.hom b') =
@@ -300,7 +301,7 @@ def trivialTorsorInvSection (b : yoneda.obj U ⟶ B) (g : yoneda.obj U ⟶ G.obj
 
 /-- The section `g⁻¹` of `G_U`, read as a morphism to a bare fibre product. -/
 private def rawInvSection (b : yoneda.obj U ⟶ B) (g : yoneda.obj U ⟶ G.obj.X.left)
-    (hg : g ≫ G.obj.X.hom = b) : yoneda.obj U ⟶ pullback G.obj.X.hom b :=
+    (hg : g ≫ G.obj.X.hom = b) : yoneda.obj U ⟶ Limits.pullback G.obj.X.hom b :=
   (trivialTorsorInvSection hB G b g hg).left
 
 private theorem rawInvSection_comp_fst (b : yoneda.obj U ⟶ B)
@@ -319,7 +320,7 @@ theorem trivialTorsorRightProduct_condition (b : yoneda.obj U ⟶ B)
 
 /-- The morphism `G_U ⟶ G`, `h ↦ h · g⁻¹`, attached to a section `g` of `G` over `b`. -/
 def trivialTorsorRightProduct (b : yoneda.obj U ⟶ B) (g : yoneda.obj U ⟶ G.obj.X.left)
-    (hg : g ≫ G.obj.X.hom = b) : pullback G.obj.X.hom b ⟶ G.obj.X.left :=
+    (hg : g ≫ G.obj.X.hom = b) : Limits.pullback G.obj.X.hom b ⟶ G.obj.X.left :=
   pullback.lift (pullback.fst G.obj.X.hom b)
       (pullback.snd G.obj.X.hom b ≫ g ≫ (ι[G.obj.X]).left)
       (trivialTorsorRightProduct_condition hB G b g hg) ≫
@@ -351,7 +352,7 @@ morphism `f : U ⟶ U'` over `B` and a section `g` of `G` over `b`. -/
 def trivialTorsorRightTranslation (b : yoneda.obj U ⟶ B) (b' : yoneda.obj U' ⟶ B)
     (f : U ⟶ U') (hb : b = yoneda.map f ≫ b') (g : yoneda.obj U ⟶ G.obj.X.left)
     (hg : g ≫ G.obj.X.hom = b) :
-    pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b' :=
+    Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b' :=
   pullback.lift (trivialTorsorRightProduct hB G b g hg)
     (pullback.snd G.obj.X.hom b ≫ yoneda.map f)
     (by rw [trivialTorsorRightProduct_comp_hom hB G b g hg, Category.assoc, ← hb])
@@ -382,15 +383,15 @@ private theorem trivialTorsorRightTranslation_comp_snd_comp (b : yoneda.obj U �
 /-- Right multiplication by the section `g⁻¹` of `G_U`, read as a morphism of bare fibre
 products. -/
 private def rawMulRight (b : yoneda.obj U ⟶ B) (g : yoneda.obj U ⟶ G.obj.X.left)
-    (hg : g ≫ G.obj.X.hom = b) : pullback G.obj.X.hom b ⟶ pullback G.obj.X.hom b :=
+    (hg : g ≫ G.obj.X.hom = b) : Limits.pullback G.obj.X.hom b ⟶ Limits.pullback G.obj.X.hom b :=
   (GrpObj.mulRight (trivialTorsorInvSection hB G b g hg)).hom.left
 
 /-- The pairing `(𝟙, g⁻¹)` whose composite with the multiplication is right multiplication by
 `g⁻¹`, read as a morphism of bare fibre products. -/
 private def rawMulRightLift (b : yoneda.obj U ⟶ B) (g : yoneda.obj U ⟶ G.obj.X.left)
     (hg : g ≫ G.obj.X.hom = b) :
-    pullback G.obj.X.hom b ⟶
-      pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) :=
+    Limits.pullback G.obj.X.hom b ⟶
+      Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) :=
   (CartesianMonoidalCategory.lift (𝟙 (pullbackGroup hB G U b).obj.X)
     (CartesianMonoidalCategory.toUnit (pullbackGroup hB G U b).obj.X ≫
       trivialTorsorInvSection hB G b g hg)).left
@@ -404,7 +405,7 @@ private theorem rawMulRightLift_comp_fst (b : yoneda.obj U ⟶ B)
     (g : yoneda.obj U ⟶ G.obj.X.left) (hg : g ≫ G.obj.X.hom = b) :
     rawMulRightLift hB G b g hg ≫
         pullback.fst (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) =
-      𝟙 (pullback G.obj.X.hom b) :=
+      𝟙 (Limits.pullback G.obj.X.hom b) :=
   congrArg Over.Hom.left
     (CartesianMonoidalCategory.lift_fst (𝟙 (pullbackGroup hB G U b).obj.X)
       (CartesianMonoidalCategory.toUnit (pullbackGroup hB G U b).obj.X ≫
@@ -491,8 +492,8 @@ theorem trivialTorsorRightTranslation_isPullback (b : yoneda.obj U ⟶ B)
 products. -/
 private def rawWhiskerMulRight (b : yoneda.obj U ⟶ B) (g : yoneda.obj U ⟶ G.obj.X.left)
     (hg : g ≫ G.obj.X.hom = b) :
-    pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
-      pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) :=
+    Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) ⟶
+      Limits.pullback (pullback.snd G.obj.X.hom b) (pullback.snd G.obj.X.hom b) :=
   ((pullbackGroup hB G U b).obj.X ◁
     (GrpObj.mulRight (trivialTorsorInvSection hB G b g hg)).hom).left
 
@@ -665,7 +666,7 @@ theorem trivialTorsorRightTranslation_id (b : yoneda.obj U ⟶ B)
     (g : yoneda.obj U ⟶ G.obj.X.left) (hg : g ≫ G.obj.X.hom = b)
     (hunit : g = b ≫ (η[G.obj.X]).left) :
     trivialTorsorRightTranslation hB G b b (𝟙 U) (by simp) g hg =
-      𝟙 (pullback G.obj.X.hom b) := by
+      𝟙 (Limits.pullback G.obj.X.hom b) := by
   let UB : Over B := Over.mk b
   let PB : Over B := Over.mk (pullback.snd G.obj.X.hom b ≫ b)
   let p : PB ⟶ UB := Over.homMk (pullback.snd G.obj.X.hom b) rfl
@@ -730,3 +731,4 @@ theorem trivialTorsorRightTranslation_comp (b : yoneda.obj U ⟶ B) (b' : yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

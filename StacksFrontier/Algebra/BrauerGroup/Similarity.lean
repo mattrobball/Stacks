@@ -27,11 +27,13 @@ Let `k` be a field. Two finite central simple `k`-algebras `A` and `B` are *simi
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 variable {k : Type u} [Field k]
 
 namespace IsBrauerEquivalent
+open scoped _root_.IsBrauerEquivalent
 
 /-- Isomorphic finite central simple algebras are similar. -/
 theorem of_algEquiv {A B : CSA.{u, v} k} (e : A ≃ₐ[k] B) : IsBrauerEquivalent A B :=
@@ -47,7 +49,7 @@ theorem equivalence_and_iff_of_algEquiv :
     Equivalence (IsBrauerEquivalent (K := k)) ∧
       ∀ {A A' B B' : CSA.{u, v} k}, Nonempty (A ≃ₐ[k] A') → Nonempty (B ≃ₐ[k] B') →
         (IsBrauerEquivalent A B ↔ IsBrauerEquivalent A' B') :=
-  ⟨is_eqv, fun ⟨eA⟩ ⟨eB⟩ =>
+  ⟨IsBrauerEquivalent.is_eqv, fun ⟨eA⟩ ⟨eB⟩ =>
     ⟨fun h => ((of_algEquiv eA).symm.trans h).trans (of_algEquiv eB),
       fun h => ((of_algEquiv eA).trans h).trans (of_algEquiv eB).symm⟩⟩
 
@@ -90,7 +92,7 @@ theorem exists_divisionRing_unique (A : CSA.{u, v} k) :
           [FiniteDimensional k D'], IsBrauerEquivalent A ⟨.of k D'⟩ → Nonempty (D ≃ₐ[k] D') := by
   have : IsArtinianRing A := .of_finite k A
   obtain ⟨n, hn, D, _, _, _, ⟨e⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k A
-  have : Algebra.IsCentral k D := .of_matrix (Fin n) (h := .of_algEquiv k _ _ e)
+  have : Algebra.IsCentral k D := Stacks.Algebra.IsCentral.of_matrix (Fin n) (h := .of_algEquiv k _ _ e)
   refine ⟨D, _, _, this, inferInstance, ?_, fun D' _ _ _ _ h => ?_⟩
   · exact (iff_nonempty_algEquiv_of_algEquiv_matrix (B := ⟨.of k D⟩) e
       (Matrix.uniqueAlgEquiv (m := Fin 1)).symm).2 ⟨AlgEquiv.refl⟩
@@ -98,3 +100,4 @@ theorem exists_divisionRing_unique (A : CSA.{u, v} k) :
       (Matrix.uniqueAlgEquiv (m := Fin 1)).symm).1 h
 
 end IsBrauerEquivalent
+end Stacks

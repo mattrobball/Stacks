@@ -104,7 +104,7 @@ attribute [local instance] Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal
 
 section Data
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -116,7 +116,7 @@ variable (X : RingedSite.{u, u, u})
 
 /-- The tensor product of the monoidal structure of Stacks 0FPT on `D(O)`, as a functor on
 pairs. -/
-abbrev monoidalTensorPair :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ×
         DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
@@ -126,22 +126,22 @@ abbrev monoidalTensorPair :
 `(A ⟶ RSheafHom(B, C)) ≃ (A ⊗ B ⟶ C)`. It is `derivedCurryHomEquiv`, whose right-hand side is the
 derived tensor product of Stacks 08J8, read across the identification
 `derivedMonoidalTensorComparison` of that product with the monoidal one. -/
-def monoidalCurryEquiv
+def _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv
     (A B C : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    (A ⟶ ((derivedSheafHomBifunctor X).obj (op B)).obj C) ≃
-      ((monoidalTensorPair X).obj (A, B) ⟶ C) :=
-  (derivedCurryHomEquiv X A B C).toEquiv.trans
-    ((((derivedMonoidalTensorComparison X).app A).app B).homCongr (Iso.refl C)).symm
+    (A ⟶ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj C) ≃
+      ((Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X).obj (A, B) ⟶ C) :=
+  (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X A B C).toEquiv.trans
+    ((((Stacks.AlgebraicGeometry.RingedSite.derivedMonoidalTensorComparison X).app A).app B).homCongr (Iso.refl C)).symm
 
 /-- `monoidalCurryEquiv` is `derivedCurryHomEquiv` precomposed with the comparison
 `derivedMonoidalTensorComparison` of the monoidal tensor product with the derived one. -/
-theorem monoidalCurryEquiv_apply
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_apply
     (A B C : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (f : A ⟶ ((derivedSheafHomBifunctor X).obj (op B)).obj C) :
-    monoidalCurryEquiv X A B C f =
-      ((derivedMonoidalTensorComparison X).hom.app A).app B ≫
-        (derivedCurryHomEquiv X A B C).toEquiv f := by
-  simp only [monoidalCurryEquiv, Equiv.trans_apply, Iso.homCongr_symm, Iso.homCongr_apply,
+    (f : A ⟶ ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op B)).obj C) :
+    Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv X A B C f =
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedMonoidalTensorComparison X).hom.app A).app B ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X A B C).toEquiv f := by
+  simp only [Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv, Equiv.trans_apply, Iso.homCongr_symm, Iso.homCongr_apply,
     Iso.symm_inv, Iso.refl_symm, Iso.refl_hom, Category.comp_id, Iso.app_hom]
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -151,54 +151,54 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)] in
 /-- `monoidalTensorPair` sends a pair of morphisms to their tensor product. -/
-theorem monoidalTensorPair_map_prod {A A' B B' :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair_map_prod {A A' B B' :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (f : A ⟶ A') (g : B ⟶ B') :
-    (monoidalTensorPair X).map (f ×ₘ g) = f ⊗ₘ g := by
-  simp [monoidalTensorPair, Functor.uncurry_obj_map, tensorHom_def]
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X).map (f ×ₘ g) = f ⊗ₘ g := by
+  simp [Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair, Functor.uncurry_obj_map, tensorHom_def]
 
 /-- **Stacks 08J8 in the source variable**, for the monoidal spelling of the bijection. -/
-theorem monoidalCurryEquiv_naturalLeft :
-    Transpose.TensorHomEquivNaturalLeft (derivedSheafHomBifunctor X) (monoidalTensorPair X)
-      (monoidalCurryEquiv X) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft :
+    Transpose.TensorHomEquivNaturalLeft (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X)
+      (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv X) := by
   intro A A' B C φ ψ
-  rw [monoidalCurryEquiv_apply, monoidalCurryEquiv_apply,
-    derivedCurryHomEquiv_toEquiv_naturality_source, ← Category.assoc, ← Category.assoc]
+  rw [Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_apply, Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_apply,
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_toEquiv_naturality_source, ← Category.assoc, ← Category.assoc]
   congr 1
-  have h := NatTrans.congr_app ((derivedMonoidalTensorComparison X).hom.naturality φ) B
+  have h := NatTrans.congr_app ((Stacks.AlgebraicGeometry.RingedSite.derivedMonoidalTensorComparison X).hom.naturality φ) B
   simp only [NatTrans.comp_app, curriedTensor_map_app] at h
-  simp only [derivedTensorPair, monoidalTensorPair, Functor.uncurry_obj_map,
+  simp only [Stacks.AlgebraicGeometry.RingedSite.derivedTensorPair, Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair, Functor.uncurry_obj_map,
     CategoryTheory.Functor.map_id, Category.comp_id, curriedTensor_map_app,
     curriedTensor_obj_map, MonoidalCategory.whiskerLeft_id]
   exact h.symm.trans (congrArg (· ≫ _) (Category.comp_id _).symm)
 
 /-- **Stacks 08J8 in the internal-Hom variable**, for the monoidal spelling of the bijection. -/
-theorem monoidalCurryEquiv_dinatural :
-    Transpose.TensorHomEquivDinatural (derivedSheafHomBifunctor X) (monoidalTensorPair X)
-      (monoidalCurryEquiv X) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_dinatural :
+    Transpose.TensorHomEquivDinatural (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X)
+      (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv X) := by
   intro A B B' C φ ψ
-  rw [monoidalCurryEquiv_apply, monoidalCurryEquiv_apply,
-    derivedCurryHomEquiv_toEquiv_dinaturality, ← Category.assoc, ← Category.assoc]
+  rw [Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_apply, Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_apply,
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_toEquiv_dinaturality, ← Category.assoc, ← Category.assoc]
   congr 1
-  have h := ((derivedMonoidalTensorComparison X).hom.app A).naturality φ
+  have h := ((Stacks.AlgebraicGeometry.RingedSite.derivedMonoidalTensorComparison X).hom.app A).naturality φ
   simp only [curriedTensor_obj_map] at h
-  simp only [derivedTensorPair, monoidalTensorPair, Functor.uncurry_obj_map,
+  simp only [Stacks.AlgebraicGeometry.RingedSite.derivedTensorPair, Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair, Functor.uncurry_obj_map,
     CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp, curriedTensor_obj_map]
   exact h.symm
 
 /-- **Stacks 08J8 in the target variable**, for the monoidal spelling of the bijection. -/
-theorem monoidalCurryEquiv_targetNatural :
-    EquivalenceTranspose.CurriedTargetNatural (derivedSheafHomBifunctor X)
-      (monoidalTensorPair X) (monoidalCurryEquiv X) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_targetNatural :
+    EquivalenceTranspose.CurriedTargetNatural (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X)
+      (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv X) := by
   intro A B C C' φ ψ
-  rw [monoidalCurryEquiv_apply, monoidalCurryEquiv_apply,
-    derivedCurryHomEquiv_toEquiv_naturality_target, Category.assoc]
+  rw [Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_apply, Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_apply,
+    Stacks.AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_toEquiv_naturality_target, Category.assoc]
 
 end Data
 
 section Functor
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -219,16 +219,16 @@ variable {X Y : RingedSite.{u, u, u}}
 /-- **The tensorator of a monoidal functor between derived categories**, in the form
 `T ⋙ P ≅ P.prod P ⋙ T` that the transpose framework consumes: at `(A, B)` it is
 `δ : P(A ⊗ B) ≅ P A ⊗ P B`, so its inverse is `μ`. -/
-def monoidalTensorIso
+def _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso
     (P : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     [P.Monoidal] :
-    monoidalTensorPair X ⋙ P ≅ P.prod P ⋙ monoidalTensorPair Y :=
+    Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X ⋙ P ≅ P.prod P ⋙ Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair Y :=
   NatIso.ofComponents (fun Z => (Functor.Monoidal.μIso P Z.1 Z.2).symm) (fun {Z Z'} f => by
     obtain ⟨f₁, f₂⟩ := f
     simp only [Functor.comp_obj, Functor.comp_map, Functor.prod_obj, Functor.prod_map,
       Iso.symm_hom, Functor.Monoidal.μIso_inv]
-    rw [monoidalTensorPair_map_prod, monoidalTensorPair_map_prod]
+    rw [Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair_map_prod, Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair_map_prod]
     exact (Functor.OplaxMonoidal.δ_natural P f₁ f₂).symm)
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -245,11 +245,11 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
       (ComplexShape.up ℤ)] in
 /-- The inverse of `monoidalTensorIso P` at `(A, B)` is `μ : P A ⊗ P B ⟶ P(A ⊗ B)`. -/
 @[simp]
-theorem monoidalTensorIso_inv_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso_inv_app
     (P : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     [P.Monoidal] (Z : _ × _) :
-    (monoidalTensorIso P).inv.app Z = Functor.LaxMonoidal.μ P Z.1 Z.2 := rfl
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso P).inv.app Z = Functor.LaxMonoidal.μ P Z.1 Z.2 := rfl
 
 omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
@@ -265,76 +265,76 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
       (ComplexShape.up ℤ)] in
 /-- The forward map of `monoidalTensorIso P` at `(A, B)` is `δ : P(A ⊗ B) ⟶ P A ⊗ P B`. -/
 @[simp]
-theorem monoidalTensorIso_hom_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso_hom_app
     (P : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     [P.Monoidal] (Z : _ × _) :
-    (monoidalTensorIso P).hom.app Z = Functor.OplaxMonoidal.δ P Z.1 Z.2 := rfl
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso P).hom.app Z = Functor.OplaxMonoidal.δ P Z.1 Z.2 := rfl
 
 /-- **The comparison of a monoidal functor with the derived internal Hom**:
 `P RSheafHom(A, B) ⟶ RSheafHom(P A, P B)`, the transpose under Stacks 08J8 of
 `μ ≫ P(ev) : P RSheafHom(A, B) ⊗ P A ⟶ P B`. -/
-def homComparisonMonoidal
+def _root_.Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal
     (P : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     [P.Monoidal]
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    P.obj (((derivedSheafHomBifunctor X).obj (op A)).obj B) ⟶
-      ((derivedSheafHomBifunctor Y).obj (op (P.obj A))).obj (P.obj B) :=
-  Transpose.homComparison P (derivedSheafHomBifunctor X) (derivedSheafHomBifunctor Y)
-    (monoidalTensorPair X) (monoidalTensorPair Y) (monoidalCurryEquiv X) (monoidalCurryEquiv Y)
-    (monoidalTensorIso P) A B
+    P.obj (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op A)).obj B) ⟶
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op (P.obj A))).obj (P.obj B) :=
+  Transpose.homComparison P (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X) (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y)
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair Y) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv X) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv Y)
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso P) A B
 
 /-- **The comparison is natural in its first argument.** -/
-theorem homComparisonMonoidal_naturality_source
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal_naturality_source
     (P : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     [P.Monoidal]
     {A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (φ : A ⟶ B)
     (F : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    P.map (((derivedSheafHomBifunctor X).map φ.op).app F) ≫ homComparisonMonoidal P A F =
-      homComparisonMonoidal P B F ≫
-        ((derivedSheafHomBifunctor Y).map (P.map φ).op).app (P.obj F) :=
+    P.map (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map φ.op).app F) ≫ Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P A F =
+      Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P B F ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).map (P.map φ).op).app (P.obj F) :=
   Transpose.homComparison_naturality_source P _ _ _ _ _ _ _
-    (monoidalCurryEquiv_naturalLeft X) (monoidalCurryEquiv_dinatural X)
-    (monoidalCurryEquiv_naturalLeft Y) (monoidalCurryEquiv_dinatural Y) φ F
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft X) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_dinatural X)
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft Y) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_dinatural Y) φ F
 
 /-- **Lemma A in transpose form: the comparison is an isomorphism out of a dualizable object.**
 If `K` has a right dual `K'`, the comparison `P RSheafHom(K, L) ⟶ RSheafHom(P K, P L)` is an
 isomorphism for every `L`: a monoidal functor carries the internal Hom `L ⊗ K'` out of `K` to an
 internal Hom out of `P K`, and the comparison is compatible with the two evaluations. -/
-theorem isIso_homComparisonMonoidal_of_exactPairing
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_homComparisonMonoidal_of_exactPairing
     (P : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     [P.Monoidal]
     (K K' L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [ExactPairing K K'] :
-    IsIso (homComparisonMonoidal P K L) := by
-  refine isIso_of_tensorHomBijective_map P K K'
-    (e := Transpose.evaluation (derivedSheafHomBifunctor X) (monoidalTensorPair X)
-      (monoidalCurryEquiv X) K L) ?_
-    (e' := Transpose.evaluation (derivedSheafHomBifunctor Y) (monoidalTensorPair Y)
-      (monoidalCurryEquiv Y) (P.obj K) (P.obj L)) ?_ (homComparisonMonoidal P K L) ?_
+    IsIso (Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P K L) := by
+  refine Stacks.CategoryTheory.MonoidalCategory.isIso_of_tensorHomBijective_map P K K'
+    (e := Transpose.evaluation (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X)
+      (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv X) K L) ?_
+    (e' := Transpose.evaluation (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair Y)
+      (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv Y) (P.obj K) (P.obj L)) ?_ (Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P K L) ?_
   · intro W
-    simpa only [monoidalTensorPair_map_prod, tensorHom_id] using
-      Transpose.bijective_map_comp_evaluation _ _ _ (monoidalCurryEquiv_naturalLeft X) K L W
+    simpa only [Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair_map_prod, tensorHom_id] using
+      Transpose.bijective_map_comp_evaluation _ _ _ (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft X) K L W
   · intro W
-    simpa only [monoidalTensorPair_map_prod, tensorHom_id] using
-      Transpose.bijective_map_comp_evaluation _ _ _ (monoidalCurryEquiv_naturalLeft Y)
+    simpa only [Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair_map_prod, tensorHom_id] using
+      Transpose.bijective_map_comp_evaluation _ _ _ (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft Y)
         (P.obj K) (P.obj L) W
-  · have h := Transpose.map_homComparison_comp_evaluation P (derivedSheafHomBifunctor X)
-      (derivedSheafHomBifunctor Y) (monoidalTensorPair X) (monoidalTensorPair Y)
-      (monoidalCurryEquiv X) (monoidalCurryEquiv Y) (monoidalTensorIso P)
-      (monoidalCurryEquiv_naturalLeft Y) K L
-    rw [monoidalTensorPair_map_prod, tensorHom_id, monoidalTensorIso_inv_app] at h
+  · have h := Transpose.map_homComparison_comp_evaluation P (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair Y)
+      (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv X) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv Y) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso P)
+      (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft Y) K L
+    rw [Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair_map_prod, tensorHom_id, Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso_inv_app] at h
     exact h
 
 end Functor
 
 section Composite
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -362,29 +362,29 @@ variable {X Y Z : RingedSite.{u, u, u}}
 
 /-- **The comparison of a composite of monoidal functors is the composite of the
 comparisons**: `P'(P RSheafHom(A, B)) ⟶ P' RSheafHom(P A, P B) ⟶ RSheafHom(P' P A, P' P B)`. -/
-theorem homComparisonMonoidal_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal_comp
     (P : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
     (P' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)))
     [P.Monoidal] [P'.Monoidal]
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    homComparisonMonoidal (P ⋙ P') A B =
-      P'.map (homComparisonMonoidal P A B) ≫ homComparisonMonoidal P' (P.obj A) (P.obj B) := by
-  have hm : monoidalTensorIso (P ⋙ P') =
-      Transpose.compTensorIso P P' (monoidalTensorPair X) (monoidalTensorPair Y)
-        (monoidalTensorPair Z) (monoidalTensorIso P) (monoidalTensorIso P') := by
+    Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal (P ⋙ P') A B =
+      P'.map (Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P A B) ≫ Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P' (P.obj A) (P.obj B) := by
+  have hm : Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso (P ⋙ P') =
+      Transpose.compTensorIso P P' (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair X) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair Y)
+        (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair Z) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso P) (Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso P') := by
     refine Iso.ext (NatTrans.ext (funext fun W => ?_))
     simp [Transpose.compTensorIso]
-  rw [homComparisonMonoidal, hm]
+  rw [Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal, hm]
   exact Transpose.homComparison_comp P P' _ _ _ _ _ _ _ _ _ _ _
-    (monoidalCurryEquiv_naturalLeft Y) (monoidalCurryEquiv_naturalLeft Z) A B
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft Y) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft Z) A B
 
 end Composite
 
 section Congr
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -404,18 +404,18 @@ variable {X Y : RingedSite.{u, u, u}}
 
 /-- **The comparison is invariant under a monoidal natural isomorphism**: if `c : P ≅ P'` is
 monoidal, the comparison of `P'` is that of `P` conjugated by `c`. -/
-theorem homComparisonMonoidal_congr
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal_congr
     {P P' : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))}
     [P.Monoidal] [P'.Monoidal] (c : P ≅ P') [NatTrans.IsMonoidal c.hom]
     (A B : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    homComparisonMonoidal P' A B =
-      c.inv.app _ ≫ homComparisonMonoidal P A B ≫
-        ((derivedSheafHomBifunctor Y).map (c.inv.app A).op).app (P.obj B) ≫
-          ((derivedSheafHomBifunctor Y).obj (op (P'.obj A))).map (c.hom.app B) := by
-  refine Transpose.homComparison_congr _ _ _ _ _ _ _ _ c (monoidalCurryEquiv_naturalLeft Y)
-    (monoidalCurryEquiv_dinatural Y) (monoidalCurryEquiv_targetNatural Y) (fun W => ?_) A B
-  rw [monoidalTensorIso_inv_app, monoidalTensorIso_inv_app, monoidalTensorPair_map_prod]
+    Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P' A B =
+      c.inv.app _ ≫ Stacks.AlgebraicGeometry.RingedSite.homComparisonMonoidal P A B ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).map (c.inv.app A).op).app (P.obj B) ≫
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj (op (P'.obj A))).map (c.hom.app B) := by
+  refine Transpose.homComparison_congr _ _ _ _ _ _ _ _ c (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_naturalLeft Y)
+    (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_dinatural Y) (Stacks.AlgebraicGeometry.RingedSite.monoidalCurryEquiv_targetNatural Y) (fun W => ?_) A B
+  rw [Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso_inv_app, Stacks.AlgebraicGeometry.RingedSite.monoidalTensorIso_inv_app, Stacks.AlgebraicGeometry.RingedSite.monoidalTensorPair_map_prod]
   have h := NatTrans.IsMonoidal.tensor (τ := c.hom) W.1 W.2
   rw [← cancel_epi (c.hom.app W.1 ⊗ₘ c.hom.app W.2), ← h]
   simp

@@ -47,17 +47,19 @@ subspace `U ⊆ U₀`, still with dense point set, whose inverse image along `f`
 * [Stacks Project, Tag 04Y9](https://stacks.math.columbia.edu/tag/04Y9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The point set of a dense open subspace contains every generic point**, provided the
 ambient point space has finitely many irreducible components. -/
@@ -179,3 +181,4 @@ theorem exists_isOpenSubspace_isQuasiCompactSpace_dense_le_preimage_le_of_isFini
 end AlgebraicGeometry.Space
 
 end
+end Stacks

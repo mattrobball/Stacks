@@ -47,7 +47,8 @@ lets the computation on a standard syntomic chart be read back on `X`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -94,13 +95,13 @@ intersection over the residue field. -/
 private lemma globalCompleteIntersection_fiber
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {ι σ : Type*} [Finite ι] [Finite σ] (P : Algebra.Presentation R S ι σ)
-    [P.IsRelativeGlobalCompleteIntersection] (p : Ideal R) [p.IsPrime] :
+    [(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] (p : Ideal R) [p.IsPrime] :
     IsGlobalCompleteIntersection p.ResidueField (p.Fiber S) := by
   classical
   rcases subsingleton_or_nontrivial (p.Fiber S) with h | h
   · exact Or.inl h
   have hdim :=
-    ‹P.IsRelativeGlobalCompleteIntersection›.ringKrullDim_fiber_add_card_eq_card p h
+    ‹(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)›.ringKrullDim_fiber_add_card_eq_card p h
   obtain ⟨hcn, hd⟩ := WithBot.le_and_eq_tsub_of_add_natCast_eq hdim
   let Q := (P.baseChange p.ResidueField).reindex
     (Finite.equivFin ι).symm (Finite.equivFin σ).symm
@@ -115,7 +116,7 @@ dimension at every point of the fibre of `Spec S → Spec R` is `n - c`. -/
 lemma fiberDimensionAt_eq_card_sub_card
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     {ι σ : Type*} [Finite ι] [Finite σ] (P : Algebra.Presentation R S ι σ)
-    [P.IsRelativeGlobalCompleteIntersection] (x : Spec (.of S)) :
+    [(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] (x : Spec (.of S)) :
     let f : Spec (.of S) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R S))
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) := by
@@ -128,7 +129,7 @@ lemma fiberDimensionAt_eq_card_sub_card
   have hdim := localDimension_eq_of_globalCompleteIntersection
     (globalCompleteIntersection_fiber P p.asIdeal) y
   have hring :=
-    ‹P.IsRelativeGlobalCompleteIntersection›.ringKrullDim_fiber_add_card_eq_card
+    ‹(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)›.ringKrullDim_fiber_add_card_eq_card
       p.asIdeal (PrimeSpectrum.nonempty_iff_nontrivial.mp ⟨y⟩)
   obtain ⟨_, hd⟩ := WithBot.le_and_eq_tsub_of_add_natCast_eq hring
   calc
@@ -147,7 +148,7 @@ private lemma fiberDimensionAt_affine_eq_card
     [Algebra Γ(S, ⊤) Γ(X, ⊤)]
     (hAlg : algebraMap Γ(S, ⊤) Γ(X, ⊤) = f.appTop.hom)
     {n c : ℕ} (P : Algebra.Presentation Γ(S, ⊤) Γ(X, ⊤) (Fin n) (Fin c))
-    [P.IsRelativeGlobalCompleteIntersection] (x : X) :
+    [(Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) =
       ((Nat.card (Fin n) - Nat.card (Fin c) : ℕ) : WithBot ℕ∞) := by
   let g : Spec Γ(X, ⊤) ⟶ Spec Γ(S, ⊤) := Spec.map f.appTop
@@ -190,7 +191,7 @@ lemma isLocallyConstant_fiberDimensionAt {X S : Scheme.{u}} (f : X ⟶ S) (hf : 
     RingHom.algebraMap_toAlgebra _
   have hRGC : Algebra.IsRelativeGlobalCompleteIntersection Γ(Vₐ.val, ⊤) Γ(U.val, ⊤) := hstd
   rcases hRGC.out with ⟨n, c, P, hP⟩
-  have : P.IsRelativeGlobalCompleteIntersection := hP
+  have : (Algebra.Presentation.IsRelativeGlobalCompleteIntersection P) := hP
   have key (z : U.val.toScheme) : topologicalKrullDimAt (f.fiber (f (U.val.ι z)))
       (f.asFiber (U.val.ι z)) = ((Nat.card (Fin n) - Nat.card (Fin c) : ℕ) : WithBot ℕ∞) :=
     (fiberDimensionAt_eq_of_open_square U.val.ι f g Vₐ.val.ι (f.resLE_comp_ι hUV).symm z).symm.trans
@@ -203,3 +204,4 @@ lemma isLocallyConstant_fiberDimensionAt {X S : Scheme.{u}} (f : X ⟶ S) (hf : 
   Syntomic f ∧ ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (d : WithBot ℕ∞)
 
 end AlgebraicGeometry
+end Stacks

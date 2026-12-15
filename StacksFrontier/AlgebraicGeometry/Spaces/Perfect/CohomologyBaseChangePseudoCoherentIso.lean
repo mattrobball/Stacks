@@ -20,6 +20,7 @@ formation commutes with arbitrary base change (Stacks 0CTN).
   finite presentation, `Rf_*E` is pseudo-coherent and commutes with base change (Stacks 0CTN).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -30,15 +31,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0CTL.** For `f : X ⟶ Y` of finite presentation, a pseudo-coherent `E` and a bounded
 above complex `𝒢^•` of `𝒪_X`-modules of finite presentation, flat over `Y`, with support proper
@@ -103,3 +105,4 @@ theorem isPseudoCoherent_derivedModulePushforward_and_isIso_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

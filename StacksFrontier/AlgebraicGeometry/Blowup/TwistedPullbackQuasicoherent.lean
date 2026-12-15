@@ -57,7 +57,7 @@ degree zero has quasi-coherent cohomology.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedPullbackOfATilde
 open AlgebraicGeometry
 

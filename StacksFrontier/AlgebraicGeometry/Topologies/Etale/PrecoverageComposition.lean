@@ -17,11 +17,13 @@ inclusion of the site, and the étale precoverage of schemes is stable under com
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The precoverage of a big étale site is stable under composition: it is the étale precoverage
 of schemes comapped along the inclusion of the site. -/
@@ -33,3 +35,4 @@ public instance bigEtalePrecoverage_isStableUnderComposition
   infer_instance
 
 end AlgebraicGeometry
+end Stacks

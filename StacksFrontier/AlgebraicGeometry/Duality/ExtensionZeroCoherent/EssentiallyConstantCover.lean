@@ -42,9 +42,10 @@ in `D^b_{Coh}(𝒪_Y)` because it is a retract of a term of the system.
 * [Stacks Project, Tag 08BU](https://stacks.math.columbia.edu/tag/08BU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -116,14 +117,15 @@ public theorem isEssentiallyConstantPro_of_split {G₁ H G₂ : J ⥤ 𝒟} (i :
 end CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.EssentiallyConstantPro Stacks.ExtensionByZero
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The restriction of an essentially constant system in `D^b_{Coh}(𝒪_Y)` to an open `W`, followed
 by extension by zero back to `Y`, is an essentially constant system of `D(𝒪_Y)`. -/
-public lemma isEssentiallyConstantPro_derivedExtensionRestriction [IsLocallyNoetherian Y]
+public lemma isEssentiallyConstantPro_derivedExtensionRestriction [AlgebraicGeometry.IsLocallyNoetherian Y]
     (W : Y.Opens) (G : ℕᵒᵖ ⥤ BoundedCoherentDerived Y)
     (hW : IsEssentiallyConstantPro (G ⋙ restrictBoundedCoherentLift W.ι)) :
     IsEssentiallyConstantPro
@@ -139,7 +141,7 @@ public lemma isEssentiallyConstantPro_derivedExtensionRestriction [IsLocallyNoet
 /-- The middle vertex system `(K_n|_A)_! ⊕ (K_n|_B)_!` of the Mayer--Vietoris triangles is
 essentially constant as soon as `(K_n|_A)` and `(K_n|_B)` are: Stacks 0G3A for split
 triangles. -/
-private lemma isEssentiallyConstantPro_derivedCoverMiddle [IsLocallyNoetherian Y]
+private lemma isEssentiallyConstantPro_derivedCoverMiddle [AlgebraicGeometry.IsLocallyNoetherian Y]
     (A B : Y.Opens) (G : ℕᵒᵖ ⥤ BoundedCoherentDerived Y)
     (hA : IsEssentiallyConstantPro (G ⋙ restrictBoundedCoherentLift A.ι))
     (hB : IsEssentiallyConstantPro (G ⋙ restrictBoundedCoherentLift B.ι)) :
@@ -163,7 +165,7 @@ private lemma isEssentiallyConstantPro_derivedCoverMiddle [IsLocallyNoetherian Y
         change biprod.map (DA.map (G'.map f)) (DB.map (G'.map f)) ≫ biprod.snd =
           biprod.snd ≫ DB.map (G'.map f)
         simp }
-  exact isEssentiallyConstantPro_of_split inl snd
+  exact CategoryTheory.Pretriangulated.isEssentiallyConstantPro_of_split inl snd
     (fun _ => binaryBiproductTriangle_distinguished _ _)
     (isEssentiallyConstantPro_derivedExtensionRestriction A G hA)
     (isEssentiallyConstantPro_derivedExtensionRestriction B G hB)
@@ -171,7 +173,7 @@ private lemma isEssentiallyConstantPro_derivedCoverMiddle [IsLocallyNoetherian Y
 /-- An inverse system in `D^b_{Coh}(𝒪_Y)` which is essentially constant in `D(𝒪_Y)` is
 essentially constant: its value is a retract of a term of the system, hence lies in
 `D^b_{Coh}(𝒪_Y)`. -/
-private lemma isEssentiallyConstantPro_of_comp_ι [IsLocallyNoetherian Y]
+private lemma isEssentiallyConstantPro_of_comp_ι [AlgebraicGeometry.IsLocallyNoetherian Y]
     (G : ℕᵒᵖ ⥤ BoundedCoherentDerived Y)
     (h : IsEssentiallyConstantPro (G ⋙ (boundedCoherentDerived Y).ι)) :
     IsEssentiallyConstantPro G := by
@@ -192,7 +194,7 @@ The natural Mayer--Vietoris triangles of Stacks 08BU and Stacks 0G3A give essent
 `D(𝒪_Y)`; the value is a retract of a term of the system, hence lies in `D^b_{Coh}(𝒪_Y)`. This is
 the step of the proof of [Stacks, Tag 0G4T] showing that the restriction to `U` is essentially
 constant. -/
-public theorem isEssentiallyConstantPro_of_cover [IsLocallyNoetherian Y]
+public theorem isEssentiallyConstantPro_of_cover [AlgebraicGeometry.IsLocallyNoetherian Y]
     (A B : Y.Opens) (hAB : A ⊔ B = ⊤) (G : ℕᵒᵖ ⥤ BoundedCoherentDerived Y)
     (hA : IsEssentiallyConstantPro (G ⋙ restrictBoundedCoherentLift A.ι))
     (hB : IsEssentiallyConstantPro (G ⋙ restrictBoundedCoherentLift B.ι))
@@ -216,9 +218,9 @@ public theorem isEssentiallyConstantPro_of_cover [IsLocallyNoetherian Y]
         change DAB.map f ≫ biprod.lift (iA.app E') (iB.app E') =
           biprod.lift (iA.app E) (iB.app E) ≫ biprod.map (DA.map f) (DB.map f)
         refine biprod.hom_ext _ _ ?_ ?_
-        · simp only [Category.assoc, biprod.lift_fst, biprod.lift_map]
+        · simp only [Category.assoc, biprod.lift_fst, CategoryTheory.Limits.biprod.lift_map]
           exact iA.naturality f
-        · simp only [Category.assoc, biprod.lift_snd, biprod.lift_map]
+        · simp only [Category.assoc, biprod.lift_snd, CategoryTheory.Limits.biprod.lift_map]
           exact iB.naturality f }
   let b : Q ⟶ 𝟭 _ :=
     { app E := biprod.desc (cA.app E) (cB.app E)
@@ -232,10 +234,11 @@ public theorem isEssentiallyConstantPro_of_cover [IsLocallyNoetherian Y]
           exact cB.naturality f }
   -- the Mayer--Vietoris triangles and Stacks 0G3A give essential constancy in `D(𝒪_Y)`
   exact isEssentiallyConstantPro_of_comp_ι G
-    (isEssentiallyConstantPro_of_natTriangle a b δ hT G'
+    (CategoryTheory.Pretriangulated.isEssentiallyConstantPro_of_natTriangle a b δ hT G'
       (isEssentiallyConstantPro_derivedExtensionRestriction (A ⊓ B) G hAB')
       (isEssentiallyConstantPro_derivedCoverMiddle A B G hA hB))
 
 end AlgebraicGeometry
 
 end
+end Stacks

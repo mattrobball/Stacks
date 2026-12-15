@@ -253,13 +253,13 @@ its `n`-th higher direct image back to a morphism over `V`. -/
 noncomputable def higherDirectImageTensorSection
     {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules)
     (n : ℕ) (V : Y.Opens) (s : Γ(G, V)) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F).restrict V.ι ⟶
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F).restrict V.ι ⟶
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj
             (((Scheme.Modules.pullback f).obj G))))).restrict V.ι :=
   (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f V n F).inv ≫
-    ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (n : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (n : ℤ))).map
       (tensorLocalSection X F ((Scheme.Modules.pullback f).obj G) (f ⁻¹ᵁ V)
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app V s)) ≫
     (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso f V n
@@ -275,14 +275,14 @@ def IsHigherDirectImageTensorMap
     {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) (n : ℕ)
     (c : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).obj
-        ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G)) ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+        ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G)) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj
             (((Scheme.Modules.pullback f).obj G))))) : Prop :=
   ∀ (V : Y.Opens) (s : Γ(G, V)),
     tensorLocalSection Y
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F) G V s ≫
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F) G V s ≫
       (Scheme.Modules.restrictFunctor V.ι).map c =
         higherDirectImageTensorSection f F G n V s
 
@@ -295,8 +295,8 @@ theorem eq_of_isHigherDirectImageTensorMap {X Y : Scheme.{u}} (f : X ⟶ Y)
     (F : X.Modules) (G : Y.Modules) (n : ℕ)
     {c₁ c₂ : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).obj
-        ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G)) ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+        ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G)) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj
             (((Scheme.Modules.pullback f).obj G))))}
@@ -319,19 +319,19 @@ noncomputable def topDirectImageTensorComparisonOfIsIso
     {X Y : Scheme.{u}} (f : X ⟶ Y) (F : X.Modules) (G : Y.Modules) (n : ℕ)
     (c : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).obj
-        ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G)) ⟶
-      ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+        ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G)) ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj
             (((Scheme.Modules.pullback f).obj G)))))
     (hc : IsHigherDirectImageTensorMap f F G n c) [IsIso c] :
-    { e : ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj
+    { e : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj
             (((Scheme.Modules.pullback f).obj G)))) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((Y.toRingedSpace)).presheaf, ((Y.toRingedSpace)).IsSheaf⟩).obj
-          ((((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj F))).obj (G)) //
+          ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj F))).obj (G)) //
       IsHigherDirectImageTensorMap f F G n e.inv } :=
   ⟨(asIso c).symm, hc⟩
 

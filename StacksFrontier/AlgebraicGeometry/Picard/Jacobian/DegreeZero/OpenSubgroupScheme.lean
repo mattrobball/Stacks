@@ -55,22 +55,22 @@ namespace Stacks.PicardFunctor
 
 attribute [local instance] bigFppfOverCartesianMonoidal
 
-variable (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (k : Type u) [Field k] [IsAlgClosed k] {hk : B.Contains (Spec (.of k))}
-  (g : B.obj hX ⟶ B.obj hk) [IsCurve k (B.inclusion.map g)]
-  [IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
-  {P : BigFppfOver B (Spec (.of k)) hk} (R : (picardFunctor B hX hk g).RepresentableBy P)
+  (g : B.obj hX ⟶ B.obj hk) [AlgebraicGeometry.IsCurve k (B.inclusion.map g)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)] [Smooth (B.inclusion.map g)]
+  {P : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (R : (picardFunctor B hX hk g).RepresentableBy P)
 
 /-- **The degree at a point of the representing scheme**: the degree of the restriction of the
 universal section to `Spec κ(p)`. -/
-def pointDegree (p : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj P) : ℤ :=
+def pointDegree (p : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj P) : ℤ :=
   residueDegree B hX k g P (R.homEquiv (𝟙 P)) p
 
 /-- The degree at `t` of the section attached to `a : T ⟶ P` is the degree at the point `a(t)`. -/
-theorem residueDegree_homEquiv {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P)
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
+theorem residueDegree_homEquiv {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P)
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
     residueDegree B hX k g T (R.homEquiv a) t =
-      pointDegree B hX k g R ((BigFppfOver.toScheme B (Spec (.of k)) hk).map a t) := by
+      pointDegree B hX k g R ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map a t) := by
   rw [← Category.comp_id a, R.homEquiv_comp, residueDegree_map, Category.comp_id]
   rfl
 
@@ -79,27 +79,27 @@ theorem isLocallyConstant_pointDegree : IsLocallyConstant (pointDegree B hX k g 
   isLocallyConstant_residueDegree B hX k g P _
 
 /-- **The open subset `P⁰` of the representing scheme** where the degree vanishes. -/
-def degreeZeroOpens : ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj P).Opens :=
+def degreeZeroOpens : ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj P).Opens :=
   ⟨pointDegree B hX k g R ⁻¹' {0}, (isLocallyConstant_pointDegree B hX k g R).isOpen_fiber 0⟩
 
 /-- A point lies in `P⁰` if and only if the degree at it vanishes. -/
-theorem mem_degreeZeroOpens_iff (p : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj P) :
+theorem mem_degreeZeroOpens_iff (p : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj P) :
     p ∈ degreeZeroOpens B hX k g R ↔ pointDegree B hX k g R p = 0 :=
   Iff.rfl
 
 /-- `P⁰` is also closed in `P`. -/
 theorem isClosed_degreeZeroOpens :
     IsClosed (degreeZeroOpens B hX k g R :
-      Set ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj P)) :=
+      Set ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj P)) :=
   (isLocallyConstant_pointDegree B hX k g R).isClosed_fiber 0
 
 /-- `P⁰` as an object of the site. -/
-abbrev degreeZeroObj : BigFppfOver B (Spec (.of k)) hk :=
-  Space.openSiteObject B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
+abbrev degreeZeroObj : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
+  AlgebraicGeometry.Space.openSiteObject B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
 
 /-- The inclusion `P⁰ ⟶ P`. -/
 abbrev degreeZeroHom : degreeZeroObj B hX k g R ⟶ P :=
-  Space.openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
+  AlgebraicGeometry.Space.openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
 
 /-- A morphism of schemes whose image lies in an open subset factors through the open subscheme. -/
 private theorem exists_comp_opens_ι_eq {Z Y : Scheme} (U : Y.Opens) (f : Z ⟶ Y)
@@ -111,17 +111,17 @@ private theorem exists_comp_opens_ι_eq {Z Y : Scheme} (U : Y.Opens) (f : Z ⟶ 
 
 /-- **A morphism to the representing scheme factors through `P⁰` exactly when the degree vanishes
 at every point of its image.** -/
-theorem exists_comp_degreeZeroHom_iff {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P) :
+theorem exists_comp_degreeZeroHom_iff {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P) :
     (∃ b, b ≫ degreeZeroHom B hX k g R = a) ↔
-      ∀ t, pointDegree B hX k g R ((BigFppfOver.toScheme B (Spec (.of k)) hk).map a t) = 0 := by
-  have hι := Space.map_openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
+      ∀ t, pointDegree B hX k g R ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map a t) = 0 := by
+  have hι := AlgebraicGeometry.Space.map_openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
   constructor
   · rintro ⟨b, rfl⟩ t
     rw [Functor.map_comp, Scheme.Hom.comp_apply, hι]
-    exact ((BigFppfOver.toScheme B (Spec (.of k)) hk).map b t).property
+    exact ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map b t).property
   · intro h
     obtain ⟨l, hl⟩ := exists_comp_opens_ι_eq (degreeZeroOpens B hX k g R)
-      ((BigFppfOver.toScheme B (Spec (.of k)) hk).map a) h
+      ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map a) h
     let lB : T.left ⟶ (degreeZeroObj B hX k g R).left :=
       B.inclusion.preimage (X := T.left) (Y := (degreeZeroObj B hX k g R).left) l
     have e1 : B.inclusion.map lB = l :=
@@ -142,7 +142,7 @@ theorem exists_comp_degreeZeroHom_iff {T : BigFppfOver B (Spec (.of k)) hk} (a :
 /-- **`P⁰` represents `Pic⁰_{X/k}`**: a morphism `a : T ⟶ P` factors through `P⁰` exactly when the
 corresponding section of `Pic_{X/k}` over `T` lies in the degree-zero subfunctor. -/
 theorem exists_comp_degreeZeroHom_iff_mem_degreeZeroSubfunctor
-    {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P) :
+    {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P) :
     (∃ b, b ≫ degreeZeroHom B hX k g R = a) ↔
       R.homEquiv a ∈ (degreeZeroSubfunctor B hX hk g
         (topologicalKrullDim_le_one_of_curve B hX k g)).obj (op T) := by
@@ -151,7 +151,7 @@ theorem exists_comp_degreeZeroHom_iff_mem_degreeZeroSubfunctor
 
 /-- A morphism to `P` factors through `P⁰` exactly when the corresponding section has degree zero
 at every point. -/
-theorem exists_comp_degreeZeroHom_iff_residueDegree {T : BigFppfOver B (Spec (.of k)) hk}
+theorem exists_comp_degreeZeroHom_iff_residueDegree {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk}
     (a : T ⟶ P) :
     (∃ b, b ≫ degreeZeroHom B hX k g R = a) ↔
       ∀ t, residueDegree B hX k g T (R.homEquiv a) t = 0 := by
@@ -162,10 +162,10 @@ section GroupLaw
 
 attribute [local instance] toOverMonoidal
 
-omit [IsAlgClosed k] [IsCurve k (B.inclusion.map g)] [IsProjectiveVariety k (B.inclusion.map g)]
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k (B.inclusion.map g)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)]
     [Smooth (B.inclusion.map g)] in
 /-- The representing bijection sends the unit of the group of `T`-points to `0`. -/
-theorem RepresentableBy.homEquiv_one {T : BigFppfOver B (Spec (.of k)) hk} :
+theorem RepresentableBy.homEquiv_one {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} :
     letI := grpObjOfRepresentableBy R
     R.homEquiv (1 : T ⟶ P) = 0 := by
   let := grpObjOfRepresentableBy R
@@ -173,10 +173,10 @@ theorem RepresentableBy.homEquiv_one {T : BigFppfOver B (Spec (.of k)) hk} :
   rw [mul_one] at h
   exact left_eq_add.mp h
 
-omit [IsAlgClosed k] [IsCurve k (B.inclusion.map g)] [IsProjectiveVariety k (B.inclusion.map g)]
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k (B.inclusion.map g)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map g)]
     [Smooth (B.inclusion.map g)] in
 /-- The representing bijection sends inverses to negatives. -/
-theorem RepresentableBy.homEquiv_inv {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P) :
+theorem RepresentableBy.homEquiv_inv {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ P) :
     letI := grpObjOfRepresentableBy R
     R.homEquiv a⁻¹ = -R.homEquiv a := by
   let := grpObjOfRepresentableBy R
@@ -186,15 +186,15 @@ theorem RepresentableBy.homEquiv_inv {T : BigFppfOver B (Spec (.of k)) hk} (a : 
 
 /-- The inclusion of `P⁰` into the Picard scheme, as a morphism of schemes over `Spec k`. -/
 abbrev degreeZeroOverHom :
-    (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⟶
-      (BigFppfOver.toOver B (Spec (.of k)) hk).obj P :=
-  (BigFppfOver.toOver B (Spec (.of k)) hk).map (degreeZeroHom B hX k g R)
+    (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⟶
+      (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P :=
+  (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).map (degreeZeroHom B hX k g R)
 
 /-- The inclusion of `P⁰` into the Picard scheme is an open immersion. -/
 instance isOpenImmersion_degreeZeroOverHom :
     IsOpenImmersion (degreeZeroOverHom B hX k g R).left := by
   have h : (degreeZeroOverHom B hX k g R).left = (degreeZeroOpens B hX k g R).ι :=
-    Space.map_openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
+    AlgebraicGeometry.Space.map_openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
   rw [h]
   exact Scheme.Opens.instIsOpenImmersionι _
 
@@ -239,22 +239,22 @@ theorem degreeZero_inv_factor :
 /-- The identity, multiplication and inverse of the Picard scheme factor through `P⁰`. -/
 theorem degreeZero_factors :
     letI := representingGrpObj R
-    (∃ e : 𝟙_ (Over (Spec (.of k))) ⟶ (BigFppfOver.toOver B (Spec (.of k)) hk).obj
+    (∃ e : 𝟙_ (Over (Spec (.of k))) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj
         (degreeZeroObj B hX k g R),
-        e ≫ degreeZeroOverHom B hX k g R = η[(BigFppfOver.toOver B (Spec (.of k)) hk).obj P]) ∧
-      (∃ m : (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⊗
-          (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⟶
-          (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R),
+        e ≫ degreeZeroOverHom B hX k g R = η[(AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P]) ∧
+      (∃ m : (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⊗
+          (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⟶
+          (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R),
         m ≫ degreeZeroOverHom B hX k g R =
           (degreeZeroOverHom B hX k g R ⊗ₘ degreeZeroOverHom B hX k g R) ≫
-            μ[(BigFppfOver.toOver B (Spec (.of k)) hk).obj P]) ∧
-      (∃ i : (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⟶
-          (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R),
+            μ[(AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P]) ∧
+      (∃ i : (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ⟶
+          (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R),
         i ≫ degreeZeroOverHom B hX k g R =
-          degreeZeroOverHom B hX k g R ≫ ι[(BigFppfOver.toOver B (Spec (.of k)) hk).obj P]) := by
+          degreeZeroOverHom B hX k g R ≫ ι[(AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P]) := by
   let := grpObjOfRepresentableBy R
   let := representingGrpObj R
-  set F := BigFppfOver.toOver B (Spec (.of k)) hk
+  set F := AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk
   refine ⟨?_, ?_, ?_⟩
   · obtain ⟨b, hb⟩ := degreeZero_one_factor B hX k g R
     refine ⟨Functor.LaxMonoidal.ε F ≫ F.map b, ?_⟩
@@ -274,11 +274,11 @@ theorem degreeZero_factors :
 criterion `AlgebraicGeometry.isOpenSubgroupScheme_iff_factor` ([Stacks, Tag 0G8L], part (2)). -/
 theorem exists_openSubgroupScheme_degreeZero :
     letI := representingGrpObj R
-    ∃ (K : OpenSubgroupScheme (Grp.mk ((BigFppfOver.toOver B (Spec (.of k)) hk).obj P)))
-      (e : (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ≅
+    ∃ (K : AlgebraicGeometry.OpenSubgroupScheme (Grp.mk ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P)))
+      (e : (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ≅
         K.carrier.X), degreeZeroOverHom B hX k g R = e.hom ≫ K.ι.hom.hom :=
   let := representingGrpObj R
-  (isOpenSubgroupScheme_iff_factor (Grp.mk ((BigFppfOver.toOver B (Spec (.of k)) hk).obj P))
+  (AlgebraicGeometry.isOpenSubgroupScheme_iff_factor (Grp.mk ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P))
     (degreeZeroOverHom B hX k g R)).2 (degreeZero_factors B hX k g R)
 
 /-- **`Pic⁰_{X/k}` as an open subgroup scheme of the Picard scheme**: the open and closed
@@ -286,14 +286,14 @@ subscheme `P⁰` where the degree vanishes, with the group law restricted from
 `Stacks.PicardFunctor.representingGrpObj`. -/
 def degreeZeroOpenSubgroupScheme :
     letI := representingGrpObj R
-    OpenSubgroupScheme (Grp.mk ((BigFppfOver.toOver B (Spec (.of k)) hk).obj P)) :=
+    AlgebraicGeometry.OpenSubgroupScheme (Grp.mk ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P)) :=
   (exists_openSubgroupScheme_degreeZero B hX k g R).choose
 
 /-- The underlying scheme of `Stacks.PicardFunctor.degreeZeroOpenSubgroupScheme` is `P⁰`,
 compatibly with the inclusions into the Picard scheme. -/
 theorem exists_iso_degreeZeroOpenSubgroupScheme :
     letI := representingGrpObj R
-    ∃ e : (BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ≅
+    ∃ e : (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R) ≅
         (degreeZeroOpenSubgroupScheme B hX k g R).carrier.X,
       degreeZeroOverHom B hX k g R = e.hom ≫ (degreeZeroOpenSubgroupScheme B hX k g R).ι.hom.hom :=
   (exists_openSubgroupScheme_degreeZero B hX k g R).choose_spec
@@ -301,11 +301,11 @@ theorem exists_iso_degreeZeroOpenSubgroupScheme :
 /-- A morphism over `Spec k` into the Picard scheme factors through `P⁰` exactly when its image
 lies in `P⁰`. -/
 private theorem exists_comp_degreeZeroOverHom_iff {Z : Over (Spec (.of k))}
-    (x : Z ⟶ (BigFppfOver.toOver B (Spec (.of k)) hk).obj P) :
+    (x : Z ⟶ (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P) :
     (∃ y, y ≫ degreeZeroOverHom B hX k g R = x) ↔
       ∀ p, x.left p ∈ degreeZeroOpens B hX k g R := by
   have hleft : (degreeZeroOverHom B hX k g R).left = (degreeZeroOpens B hX k g R).ι :=
-    Space.map_openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
+    AlgebraicGeometry.Space.map_openSiteObjectHom B (Spec (.of k)) hk P (degreeZeroOpens B hX k g R)
   constructor
   · rintro ⟨y, rfl⟩ p
     rw [Over.comp_left, Scheme.Hom.comp_apply, hleft]
@@ -313,20 +313,20 @@ private theorem exists_comp_degreeZeroOverHom_iff {Z : Over (Spec (.of k))}
   · intro h
     obtain ⟨l, hl'⟩ := exists_comp_opens_ι_eq (degreeZeroOpens B hX k g R) x.left h
     have hl : (l : Z.left ⟶
-        ((BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R)).left) ≫
+        ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj (degreeZeroObj B hX k g R)).left) ≫
           (degreeZeroOverHom B hX k g R).left = x.left := by
       rw [hleft]
       exact hl'
     refine ⟨Over.homMk l ?_, Over.OverMorphism.ext hl⟩
     rw [← Over.w (degreeZeroOverHom B hX k g R), ← Over.w x]
     exact (Category.assoc _ _ _).symm.trans
-      (congrArg (· ≫ ((BigFppfOver.toOver B (Spec (.of k)) hk).obj P).hom) hl)
+      (congrArg (· ≫ ((AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P).hom) hl)
 
 /-- The degree at any point of the image of a `k`-point of the Picard scheme is the degree of the
 corresponding class of `Pic(X)`. -/
 private theorem pointDegree_eq_ofSchemeDegree (hdim : topologicalKrullDim X ≤ 1) :
     letI := representingGrpObj R
-    ∀ (x : 𝟙_ (Over (Spec (.of k))) ⟶ (BigFppfOver.toOver B (Spec (.of k)) hk).obj P)
+    ∀ (x : 𝟙_ (Over (Spec (.of k))) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P)
       (p : (𝟙_ (Over (Spec (.of k)))).left),
       pointDegree B hX k g R (x.left p) =
         Stacks.Picard.ofSchemeDegree k (B.inclusion.map g) hdim
@@ -338,7 +338,7 @@ private theorem pointDegree_eq_ofSchemeDegree (hdim : topologicalKrullDim X ≤ 
       (ofSchemeAddEquivPicardFunctorOfCurve B hX k g).symm (R.homEquiv xB) := by
     rw [← hrep]
     rfl
-  have h1 : x.left p = (BigFppfOver.toScheme B (Spec (.of k)) hk).map xB p := by
+  have h1 : x.left p = (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).map xB p := by
     rw [hxB]
   rw [h1, ← residueDegree_homEquiv, hc, ← residueDegree_ofSchemeAddEquivPicardFunctorOfCurve
     B hX k g hdim _ p, AddEquiv.apply_symm_apply]
@@ -350,7 +350,7 @@ degree zero. This is the hypothesis `hH` of
 `Stacks.PicardFunctor.kerOfSchemeDegreeAddEquivPointsOfOpenSubgroupScheme`. -/
 theorem exists_comp_degreeZeroOpenSubgroupScheme_iff (hdim : topologicalKrullDim X ≤ 1) :
     letI := representingGrpObj R
-    ∀ x : 𝟙_ (Over (Spec (.of k))) ⟶ (BigFppfOver.toOver B (Spec (.of k)) hk).obj P,
+    ∀ x : 𝟙_ (Over (Spec (.of k))) ⟶ (AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj P,
       (∃ y, y ≫ (degreeZeroOpenSubgroupScheme B hX k g R).ι.hom.hom = x) ↔
         Stacks.Picard.ofSchemeDegree k (B.inclusion.map g) hdim
           ((ofSchemeAddEquivRepresentingPoints k g R).symm (Additive.ofMul x)) = 0 := by

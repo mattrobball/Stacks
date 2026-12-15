@@ -45,6 +45,7 @@ makes the homotopy category triangulated — are separate constructions; the fir
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe w v u r
@@ -110,3 +111,4 @@ of Tag 09L7, whose morphisms are the homotopy classes of closed degree-zero morp
 abbrev rightModuleHomotopyCategory : Type _ := (rightModuleCategory.{w} C).K
 
 end DGCategory
+end Stacks

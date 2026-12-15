@@ -135,15 +135,15 @@ hypercovering is `p ↦ T × F(K_p)`.** This is the degreewise shape the identif
 is an isomorphism of *simplicial* presheaves, so it is compatible with the Čech differentials. -/
 def prodConstLeftIsoYoneda :
     (SimplicialObject.Augmented.prodConst T (K.toAugmentedULift.{u, u, u, u} J G)).left ≅
-      K.toSimplicialObject ⋙ FormalCoproduct.yoneda (C := C) ⋙ prodConstFunctor T :=
+      K.toSimplicialObject ⋙ FormalCoproduct.yoneda (C := C) ⋙ Limits.prodConstFunctor T :=
   eqToIso (SimplicialObject.Augmented.prodConst_left T (K.toAugmentedULift.{u, u, u, u} J G)) ≪≫
-    Functor.isoWhiskerRight (toAugmentedULiftLeftIsoYoneda J G K) (prodConstFunctor T) ≪≫
+    Functor.isoWhiskerRight (toAugmentedULiftLeftIsoYoneda J G K) (Limits.prodConstFunctor T) ≪≫
     Functor.associator _ _ _
 
 /-- The degree-`p` term of the target of `prodConstLeftIsoYoneda` is `T ⨯ F(K_p)`, in that order,
 on the nose. -/
 theorem prodConstLeftIsoYoneda_target_obj (p : SimplexCategory) :
-    (K.toSimplicialObject ⋙ FormalCoproduct.yoneda (C := C) ⋙ prodConstFunctor T).obj (op p) =
+    (K.toSimplicialObject ⋙ FormalCoproduct.yoneda (C := C) ⋙ Limits.prodConstFunctor T).obj (op p) =
       (T ⨯ (FormalCoproduct.yoneda (C := C)).obj (K.toSimplicialObject.obj (op p))) :=
   rfl
 
@@ -155,7 +155,7 @@ def freeAbelianSheafComplexProdConstIsoYoneda :
         (SimplicialObject.Augmented.prodConst T
           (K.toAugmentedULift.{u, u, u, u} J G)).left ≅
       (SimplicialObject.freeAbelianSheafComplexFunctor J.toGrothendieck).obj
-        (K.toSimplicialObject ⋙ FormalCoproduct.yoneda (C := C) ⋙ prodConstFunctor T) :=
+        (K.toSimplicialObject ⋙ FormalCoproduct.yoneda (C := C) ⋙ Limits.prodConstFunctor T) :=
   (SimplicialObject.freeAbelianSheafComplexFunctor J.toGrothendieck).mapIso
     (prodConstLeftIsoYoneda J G K T)
 
@@ -170,7 +170,7 @@ is naturality in the simplex map. -/
 theorem freeAbelianSheafComplexProdConstIsoYoneda_target_X (n : ℕ) :
     ((SimplicialObject.freeAbelianSheafComplexFunctor J.toGrothendieck).obj
         (K.toSimplicialObject ⋙ FormalCoproduct.yoneda (C := C) ⋙
-          prodConstFunctor T)).X n =
+          Limits.prodConstFunctor T)).X n =
       (presheafToSheaf J.toGrothendieck AddCommGrpCat.{u}).obj
         ((T ⨯ (FormalCoproduct.yoneda (C := C)).obj
           (K.toSimplicialObject.obj (op (SimplexCategory.mk n)))) ⋙ AddCommGrpCat.free) :=

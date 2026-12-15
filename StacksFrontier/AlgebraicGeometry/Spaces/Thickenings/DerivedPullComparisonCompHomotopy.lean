@@ -26,6 +26,7 @@ spelling of `AlgebraicGeometry.Space.derivedModulePullbackLeftDerived`.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -34,12 +35,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedToposHom_pull
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology.DerivedPullbackOfToposHom
+open _root_.CategoryTheory Stacks.Cohomology.DerivedPullbackOfToposHom
   Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The abstract shape of the computation of the composition comparison of derived pullbacks
 on complexes: given the three commuting relations `n₁`, `h₁`, `h₃` and `b₃ ≫ b₄ = 𝟙 G₂`, the
@@ -60,7 +62,7 @@ section DerivedPull
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The comparison of the derived pullback with degreewise pullback, at a complex, written out. -/
@@ -98,3 +100,4 @@ end DerivedPull
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,40 +32,42 @@ scheme has exactly one lift in every affine square-zero infinitesimal lifting pr
 * [Stacks Project, Tag 04CY](https://stacks.math.columbia.edu/tag/04CY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale representable transformation on the big fppf site is formally étale. -/
 @[stacks 04AL "etale_implies_formally_etale", ega "IV 17.1.3" "(i) open immersion"]
 public theorem formallyEtale_of_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G)
     (ha : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     FormallyEtale a := by
   intro T T' hT hT' i hi x y hxy
   obtain ⟨P, p, q, hPB, t, htp, hqx, e, he⟩ :=
     exists_representing_scheme_lift_equiv B S hS a ha.1 T T' i x y hxy
-  have hpEt : Etale ((BigFppfOver.toScheme B S hS).map p) :=
+  have hpEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) :=
     ha.2 (g := yonedaEquiv.symm y) (fst := q) (snd := p) hPB
-  have hpFormal : _root_.AlgebraicGeometry.FormallyEtale
+  have hpFormal : AlgebraicGeometry.FormallyEtale
       ((BigFppfOver.toScheme B S hS).map p) :=
-    ((_root_.AlgebraicGeometry.etale_iff_locallyOfFinitePresentation_and_formallyEtale
+    ((etale_iff_locallyOfFinitePresentation_and_formallyEtale
       ((BigFppfOver.toScheme B S hS).map p)).mp hpEt).2
   set f : (BigFppfOver.toScheme B S hS).obj T ⟶ (BigFppfOver.toScheme B S hS).obj P :=
     (BigFppfOver.toScheme B S hS).map t with hf
   have hcomm : f ≫ (BigFppfOver.toScheme B S hS).map p =
       (BigFppfOver.toScheme B S hS).map i := by rw [hf, ← Functor.map_comp, htp]
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
   have hi' : Stacks.Thickenings.IsFirstOrderThickening
       ((BigFppfOver.toScheme B S hS).map i) := hi
   obtain ⟨h, hh, huniq⟩ := hpFormal ((BigFppfOver.toScheme B S hS).map i) hi'
@@ -106,11 +108,11 @@ public theorem formallyEtale_of_etale
 /-- An étale transformation followed by a formally étale transformation is formally étale. -/
 @[stacks 04CY "compose_formally_etale"]
 public theorem formallyEtale_comp_of_etale
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : F ⟶ G} {b : G ⟶ H}
     (ha : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : FormallyEtale b) :
     FormallyEtale (a ≫ b) :=
@@ -119,11 +121,11 @@ public theorem formallyEtale_comp_of_etale
 /-- An étale representable transformation on the big fppf site is formally smooth. -/
 @[stacks 04AL "etale_implies_formally_smooth", ega "IV 17.1.3" "(i) open immersion"]
 public theorem formallySmooth_of_etale
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G)
     (ha : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     FormallySmooth a := fun T T' hT hT' i hi x y hxy =>
   (formallyEtale_of_etale B S hS a ha T T' hT hT' i hi x y hxy).exists
@@ -131,11 +133,11 @@ public theorem formallySmooth_of_etale
 /-- An étale transformation followed by a formally smooth transformation is formally smooth. -/
 @[stacks 04CY "compose_formally_smooth"]
 public theorem formallySmooth_comp_of_etale
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : F ⟶ G} {b : G ⟶ H}
     (ha : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : FormallySmooth b) :
     FormallySmooth (a ≫ b) :=
@@ -144,3 +146,4 @@ public theorem formallySmooth_comp_of_etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

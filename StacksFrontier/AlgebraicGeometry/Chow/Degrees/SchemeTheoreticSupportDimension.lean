@@ -44,20 +44,20 @@ variable {X : Scheme.{u}}
 /-- The closed immersion of the scheme-theoretic support of a coherent module has the support of
 the module as its range: the annihilator ideal sheaf is carried by that support. -/
 @[ega "III 4.1.10" "partial"]
-theorem range_subschemeι_annihilatorIdeal (F : X.Modules) [F.IsCoherent] :
-    Set.range (annihilatorIdeal' F).subschemeι.base = SheafOfModules.supp F := by
+theorem range_subschemeι_annihilatorIdeal (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    Set.range (AlgebraicGeometry.annihilatorIdeal' F).subschemeι.base = SheafOfModules.supp F := by
   have hqc := Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F
   have : F.IsQuasicoherent := hqc.1
   have : F.IsFiniteType := hqc.2
-  rw [Scheme.IdealSheafData.range_subschemeι, ← supp_eq_annihilatorIdeal_support F]
+  rw [Scheme.IdealSheafData.range_subschemeι, ← AlgebraicGeometry.supp_eq_annihilatorIdeal_support F]
 
 /-- The reduced support and the scheme-theoretic support of a coherent module have the same
 delta-dimension: they are closed subschemes of `X` with the same underlying closed set. -/
 theorem schemeDeltaDimension_annihilatorIdeal_eq (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] :
-    schemeDeltaDimension C ((annihilatorIdeal' F).subschemeι ≫ f) =
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    schemeDeltaDimension C ((AlgebraicGeometry.annihilatorIdeal' F).subschemeι ≫ f) =
       schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) :=
-  schemeDeltaDimension_eq_of_equal_ranges C f (annihilatorIdeal' F).subschemeι
+  schemeDeltaDimension_eq_of_equal_ranges C f (AlgebraicGeometry.annihilatorIdeal' F).subschemeι
     (reducedSupport F).subschemeι
     (by
       rw [range_subschemeι_annihilatorIdeal F, Scheme.IdealSheafData.range_subschemeι,
@@ -66,9 +66,9 @@ theorem schemeDeltaDimension_annihilatorIdeal_eq (C : ChowSituation.{u}) (f : X 
 /-- A delta-dimension bound on the reduced support of a coherent module is a bound on its
 scheme-theoretic support. -/
 theorem schemeDeltaDimension_annihilatorIdeal_le (C : ChowSituation.{u}) (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent] {k : ℤ}
+    [LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hF : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ f) ≤ (k : EInt)) :
-    schemeDeltaDimension C ((annihilatorIdeal' F).subschemeι ≫ f) ≤ (k : EInt) := by
+    schemeDeltaDimension C ((AlgebraicGeometry.annihilatorIdeal' F).subschemeι ≫ f) ≤ (k : EInt) := by
   rw [schemeDeltaDimension_annihilatorIdeal_eq C f F]
   exact hF
 

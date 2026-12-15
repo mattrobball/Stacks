@@ -115,28 +115,29 @@ statement.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The opens of `S` as objects of the small Zariski site -/
 
 /-- An open `V` of `S` read as an object of the small Zariski site of `S`, namely the open
 immersion `V.ι : V ⟶ S`. -/
 public def opensToSmallZariskiObj (V : S.Opens) : SmallZariski B S hS := by
-  let V₀ : B.Schemes := ⟨(V : Scheme), (Scheme.size_coe_opens_le S V).trans_lt hS⟩
+  let V₀ : B.Schemes := ⟨(V : AlgebraicGeometry.Scheme), (Scheme.size_coe_opens_le S V).trans_lt hS⟩
   let S₀ : B.Schemes := ⟨S, hS⟩
   let i : V₀ ⟶ S₀ := ObjectProperty.homMk V.ι
   refine ⟨Over.mk i, ?_⟩
-  change IsOpenImmersion (B.inclusion.map i)
-  simpa [i] using (inferInstance : IsOpenImmersion V.ι)
+  change AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i)
+  simpa [i] using (inferInstance : AlgebraicGeometry.IsOpenImmersion V.ι)
 
 /-- The structure morphism of `AlgebraicGeometry.opensToSmallZariskiObj` is the inclusion of the
 open subscheme.  This is what makes the sections of `Fᵃ` over it be `Γ(V, V.ι^* F)` on the
@@ -155,7 +156,7 @@ public def opensToSmallZariski : S.Opens ⥤ SmallZariski B S hS where
     apply ObjectProperty.hom_ext
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    simp only [Scheme.homOfLE_rfl, ObjectProperty.homMk_hom, Over.homMk_left,
+    simp only [AlgebraicGeometry.Scheme.homOfLE_rfl, ObjectProperty.homMk_hom, Over.homMk_left,
       ObjectProperty.FullSubcategory.id_hom, Over.id_left]
     rfl
   map_comp {_ _ _} f g := by
@@ -167,7 +168,7 @@ public def opensToSmallZariski : S.Opens ⥤ SmallZariski B S hS where
 /-- The open image of `AlgebraicGeometry.opensToSmallZariski` at `V` is `V` again. -/
 public theorem smallZariskiToOpens_opensToSmallZariski (V : S.Opens) :
     (smallZariskiToOpens B S hS).obj ((opensToSmallZariski B S hS).obj V) = V :=
-  Scheme.Opens.opensRange_ι V
+  AlgebraicGeometry.Scheme.Opens.opensRange_ι V
 
 /-- `AlgebraicGeometry.opensToSmallZariski` is a section of the open-image functor. -/
 public def opensToSmallZariskiCompIso :
@@ -260,15 +261,15 @@ section before pulling it back changes nothing — and
 `AlgebraicGeometry.pullbackSectionsMap_pullbackSectionHom` — the presheaf of
 [Stacks, Tag 03DS] carries pullbacks of sections to pullbacks of sections. -/
 public def smallZariskiSectionsUnit :
-    Scheme.Modules.presheaf F ⟶
+    AlgebraicGeometry.Scheme.Modules.presheaf F ⟶
       (opensToSmallZariski B S hS).op ⋙ (smallZariskiToOver B S hS).op ⋙
         quasiCoherentPresheafFunctor S F where
-  app V := pullbackSectionHom (Scheme.Opens.ι V.unop) F V.unop ⊤
+  app V := pullbackSectionHom (AlgebraicGeometry.Scheme.Opens.ι V.unop) F V.unop ⊤
     (Scheme.Opens.top_le_ι_preimage le_rfl)
   naturality {U V} h := by
     ext a
     have hUV : V.unop ≤ U.unop := leOfHom h.unop
-    exact (pullbackSectionHom_map (Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
+    exact (pullbackSectionHom_map (AlgebraicGeometry.Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
       (Scheme.Opens.top_le_ι_preimage le_rfl) (Scheme.Opens.top_le_ι_preimage hUV) a).trans
       (pullbackSectionsMap_pullbackSectionHom F
       ((smallZariskiToOver B S hS).map ((opensToSmallZariski B S hS).map h.unop))
@@ -315,7 +316,7 @@ public theorem isZero_rightDerived_smallZariskiPushforward (p : ℕ) (hp : 0 < p
     IsZero (((smallZariskiPushforward B S hS).rightDerived p).obj
       (smallZariskiAssociatedSheaf B S hS F)) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne'
-  exact Functor.isZero_rightDerived_of_isEquivalence _ _ m
+  exact CategoryTheory.Functor.isZero_rightDerived_of_isEquivalence _ _ m
 
 /-- **The cohomology of `Fᵃ` over an open of `S` collapses onto Zariski cohomology of `ℱ`.**
 For a quasi-coherent module `F` on `S`, an open `V` of `S` and a degree `p`,
@@ -376,3 +377,4 @@ public def smallZariskiQuasiCoherentGlobalCohomologyIso (p : ℕ) :
 end AlgebraicGeometry
 
 end
+end Stacks

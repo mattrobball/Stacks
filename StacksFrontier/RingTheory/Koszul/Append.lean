@@ -17,6 +17,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory MonoidalCategory
 
@@ -608,3 +609,4 @@ theorem seqComplex_append_iso_totTensor {r s : ℕ} (f : Fin r → R) (g : Fin s
   ⟨seqComplexAppendIsoTotTensor f g⟩
 
 end Koszul
+end Stacks

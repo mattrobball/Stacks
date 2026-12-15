@@ -77,8 +77,8 @@ theory, as its hypotheses show.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.TwoFibreProductOver
-open CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
+open CategoryTheory _root_.Stacks.CategoryTheory.TwoFibreProductOver
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 namespace Stacks.RepresentableMorphism
 
@@ -93,8 +93,8 @@ representable 1-morphism in the sense of Stacks 02Y7 if and only if, for every o
 `𝒞` and every point `Y` of `X ×_𝒴 X` over the slice `𝒞/U`, the presheaf of vertical morphisms
 between the two components of `Y` lying over the comparison isomorphism of `Y` is representable
 by an object of `𝒞/U`. -/
-theorem isRepresentableMorphism_relativeDiagonal_iff (hq : q.IsFiberedInGroupoids)
-    (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p) :
+theorem isRepresentableMorphism_relativeDiagonal_iff (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p) :
     IsRepresentableMorphism p (RelProdP p q F) (RelDiag hF) ↔
       ∀ (U : 𝒞) (Y : Over U ⥤ RelProd p q F)
         (hY : Y ⋙ RelProdP p q F = Over.forget U),
@@ -102,31 +102,31 @@ theorem isRepresentableMorphism_relativeDiagonal_iff (hq : q.IsFiberedInGroupoid
           Nonempty (relVertHomPresheaf hq hp hY hF ⋙ uliftFunctor.{v₁, v₃} ≅
             yoneda.obj Z ⋙ uliftFunctor.{v₃, v₁}) := by
   have hdiag : RelDiag (p := p) (q := q) (F := F) hF ⋙ RelProdP p q F = p := rfl
-  have hrp : (RelProdP p q F).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids p p q F F hp hp hq hF hF
+  have hrp : (CategoryTheory.Functor.IsFiberedInGroupoids (RelProdP p q F)) :=
+    isFiberedInGroupoids p p q F F hp hp hq hF hF
   constructor
   · intro hrep U Y hY
     obtain ⟨Z, E, hE⟩ := hrep U Y hY
     obtain ⟨Ginv, hGinv, ⟨η, -⟩, ⟨ε, -⟩⟩ := hE.exists_inverse
     obtain ⟨k⟩ := StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence
-      (TwoFibreProductOver.fst_isFiberedInGroupoids U p (RelProdP p q F) (RelDiag hF) Y hp hrp
+      (fst_isFiberedInGroupoids U p (RelProdP p q F) (RelDiag hF) Y hp hrp
         hdiag hY)
       (StacksRepresentableCFG.over_isFiberedInSetoids Z).isFiberedInGroupoids E
       hE.isCartesianFunctor.comm
       (CategoryTheory.Equivalence.mk E Ginv ε.symm η).isEquivalence_functor
     exact ⟨Z, (nonempty_equivalenceOver_fst_iff hq hp hY hF (yoneda.obj Z)).1
-      ⟨k.trans (PresheafOfCategories.sliceElementsEquivalenceOver Z)⟩⟩
+      ⟨k.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)⟩⟩
   · intro h U Y hY
     obtain ⟨Z, hiso⟩ := h U Y hY
     obtain ⟨e⟩ := (nonempty_equivalenceOver_fst_iff hq hp hY hF (yoneda.obj Z)).2 hiso
     exact isRepresentableCFG_of_isRepresentable _
-      ⟨Z, ⟨e.trans (PresheafOfCategories.sliceElementsEquivalenceOver Z).symm⟩⟩
+      ⟨Z, ⟨e.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z).symm⟩⟩
 
 /-- **The relative diagonal criterion, in the direction a consumer uses.** If every Isom presheaf
 of the relative diagonal of `F` is representable by an object of the slice it lives on, then the
 relative diagonal is a representable 1-morphism in the sense of Stacks 02Y7. -/
 theorem isRepresentableMorphism_relativeDiagonal_of_forall_representable
-    (hq : q.IsFiberedInGroupoids) (hp : p.IsFiberedInGroupoids) (hF : F ⋙ q = p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hF : F ⋙ q = p)
     (h : ∀ (U : 𝒞) (Y : Over U ⥤ RelProd p q F)
       (hY : Y ⋙ RelProdP p q F = Over.forget U),
       ∃ Z : Over U,

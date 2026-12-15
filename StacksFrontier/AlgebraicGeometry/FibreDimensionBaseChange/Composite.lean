@@ -73,15 +73,17 @@ of the stalk map follows from flatness of `f` at `x` because `X_s ⟶ Y_s` is a 
 * [Stacks Project, Tag 0B2L](https://stacks.math.columbia.edu/tag/0B2L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The morphism of fibres induced by the first factor of a composition -/
 
@@ -122,19 +124,19 @@ through `x` to the canonical point of the fibre of `g` through `f x`. -/
 lemma fiberMapOfComp_asFiber (f : X ⟶ Y) (g : Y ⟶ S) (x : X) :
     fiberMapOfComp f g ((f ≫ g) x) ((f ≫ g).asFiber x) = g.asFiber (f x) := by
   apply (g.fiberι _).isEmbedding.injective
-  rw [← Scheme.Hom.comp_apply, fiberMapOfComp_fiberι]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, fiberMapOfComp_fiberι]
   change f ((f ≫ g).fiberι _ ((f ≫ g).asFiber x)) = g.fiberι _ (g.asFiber (f x))
-  rw [Scheme.Hom.fiberι_asFiber, Scheme.Hom.fiberι_asFiber]
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
 
 /-- If the first factor of a composition is locally of finite type, then so is the induced
 morphism of fibres. -/
-instance locallyOfFiniteType_fiberMapOfComp (f : X ⟶ Y) (g : Y ⟶ S) [LocallyOfFiniteType f]
-    (s : S) : LocallyOfFiniteType (fiberMapOfComp f g s) :=
+instance locallyOfFiniteType_fiberMapOfComp (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
+    (s : S) : AlgebraicGeometry.LocallyOfFiniteType (fiberMapOfComp f g s) :=
   MorphismProperty.of_isPullback (isPullback_fiberMapOfComp f g s).flip inferInstance
 
 /-- If the first factor of a composition is a preimmersion, then so is the induced morphism of
 fibres: it is topologically the restriction of the first factor. -/
-lemma isInducing_fiberMapOfComp {C : Scheme.{u}} (i : C ⟶ X) [IsPreimmersion i] (f : X ⟶ Y)
+lemma isInducing_fiberMapOfComp {C : AlgebraicGeometry.Scheme.{u}} (i : C ⟶ X) [AlgebraicGeometry.IsPreimmersion i] (f : X ⟶ Y)
     (y : Y) : Topology.IsInducing (fiberMapOfComp i f y) := by
   apply (f.fiberι y).isEmbedding.isInducing.of_comp_iff.mp
   have hcomp : Topology.IsInducing (fun z : (i ≫ f).fiber y => ((i ≫ f).fiberι y ≫ i) z) :=
@@ -151,7 +153,7 @@ composition is at most the sum of the dimensions, at the corresponding points, o
 successive fibres. -/
 @[stacks 02JS "the inequality"]
 theorem topologicalKrullDimAt_fiber_comp_le_add (f : X ⟶ Y) (g : Y ⟶ S)
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (x : X) :
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (x : X) :
     topologicalKrullDimAt ((f ≫ g).fiber ((f ≫ g) x)) ((f ≫ g).asFiber x) ≤
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) +
         topologicalKrullDimAt (g.fiber (g (f x))) (g.asFiber (f x)) := by
@@ -163,7 +165,7 @@ theorem topologicalKrullDimAt_fiber_comp_le_add (f : X ⟶ Y) (g : Y ⟶ S)
   have hfib :=
     topologicalKrullDimAt_fiber_eq_of_isPullback
       (isPullback_fiberMapOfComp f g ((f ≫ g) x)).flip ((f ≫ g).asFiber x)
-  rw [Scheme.Hom.fiberι_asFiber (f ≫ g) x] at hfib
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber (f ≫ g) x] at hfib
   rwa [hfib, fiberMapOfComp_asFiber f g x] at hdim
 
 /-! ### Additivity of the residue-field transcendence degrees -/
@@ -194,7 +196,7 @@ private lemma trdeg_residueField_comp_congr (f : X ⟶ Y) (g : Y ⟶ S) (x : X) 
       Algebra.trdeg (S.residueField (g (f x))) (X.residueField x) := by
   have hmap : ((f ≫ g).residueFieldMap x).hom =
       ((f.residueFieldMap x).hom).comp ((g.residueFieldMap (f x)).hom) :=
-    congrArg CommRingCat.Hom.hom (Scheme.residueFieldMap_comp f g x)
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residueFieldMap_comp f g x)
   rw [hmap]
   rfl
 
@@ -225,7 +227,7 @@ private lemma trdeg_residueField_comp_toENat (f : X ⟶ Y) (g : Y ⟶ S) (x : X)
 the stalk map of the induced morphism of fibres, because the latter is the local ring of a base
 change of `f` (part (2) of Stacks Tag 02FY). -/
 private lemma ringKrullDim_stalk_fiber_le_closedFibre (f : X ⟶ Y) (g : Y ⟶ S)
-    [LocallyOfFiniteType f] (x : X) :
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) ≤
       ringKrullDim (((fiberMapOfComp f g ((f ≫ g) x)).fiber
         (fiberMapOfComp f g ((f ≫ g) x) ((f ≫ g).asFiber x))).presheaf.stalk
@@ -235,7 +237,7 @@ private lemma ringKrullDim_stalk_fiber_le_closedFibre (f : X ⟶ Y) (g : Y ⟶ S
   have hbase : f x = (g.fiberι ((f ≫ g) x))
       (fiberMapOfComp f g ((f ≫ g) x) ((f ≫ g).asFiber x)) := by
     rw [fiberMapOfComp_asFiber f g x]
-    exact (Scheme.Hom.fiberι_asFiber g (f x)).symm
+    exact (AlgebraicGeometry.Scheme.Hom.fiberι_asFiber g (f x)).symm
   have hpoint :
       fiberMap (fiberMapOfComp f g ((f ≫ g) x)) ((f ≫ g).fiberι ((f ≫ g) x))
           (g.fiberι ((f ≫ g) x)) f hsq.w
@@ -244,9 +246,9 @@ private lemma ringKrullDim_stalk_fiber_le_closedFibre (f : X ⟶ Y) (g : Y ⟶ S
         (f.fiberHomeo ((g.fiberι ((f ≫ g) x))
           (fiberMapOfComp f g ((f ≫ g) x) ((f ≫ g).asFiber x)))).symm ⟨x, hbase⟩ := by
     apply (f.fiberι _).isEmbedding.injective
-    rw [← Scheme.Hom.comp_apply, fiberMap_fiberι]
-    simp only [Scheme.Hom.comp_apply, Scheme.Hom.fiberι_fiberHomeo_symm,
-      Scheme.Hom.fiberι_asFiber]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, fiberMap_fiberι]
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm,
+      AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
   have hle := ringKrullDim_stalk_fiber_le_of_baseChange hsq ((f ≫ g).asFiber x)
   rwa [hpoint, ringKrullDim_stalk_fiberHomeo_symm f x _ hbase] at hle
 
@@ -254,7 +256,7 @@ private lemma ringKrullDim_stalk_fiber_le_closedFibre (f : X ⟶ Y) (g : Y ⟶ S
 between the fibres is flat at the point. -/
 @[stacks 02JS "equality for a flat morphism of fibres"]
 theorem topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt_fiberMapOfComp (f : X ⟶ Y)
-    (g : Y ⟶ S) [LocallyOfFiniteType f] [LocallyOfFiniteType g] (x : X)
+    (g : Y ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (x : X)
     (hflat : IsFlatAt (fiberMapOfComp f g ((f ≫ g) x)).toLRSHom.toShHom
       ((f ≫ g).asFiber x)) :
     topologicalKrullDimAt ((f ≫ g).fiber ((f ≫ g) x)) ((f ≫ g).asFiber x) =
@@ -264,9 +266,9 @@ theorem topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt_fiberMapOfComp (f : 
   let := (g.residueFieldMap (f x)).hom.toAlgebra
   let := (f.residueFieldMap x).hom.toAlgebra
   let := ((f ≫ g).residueFieldMap x).hom.toAlgebra
-  have : IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((f ≫ g).fiber ((f ≫ g) x)) :=
     isLocallyNoetherian_fiber_of_locallyOfFiniteType (f ≫ g) ((f ≫ g) x)
-  have : IsLocallyNoetherian (g.fiber ((f ≫ g) x)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (g.fiber ((f ≫ g) x)) :=
     isLocallyNoetherian_fiber_of_locallyOfFiniteType g ((f ≫ g) x)
   let : Algebra ((g.fiber ((f ≫ g) x)).presheaf.stalk
         (fiberMapOfComp f g ((f ≫ g) x) ((f ≫ g).asFiber x)))
@@ -308,7 +310,7 @@ theorem topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt_fiberMapOfComp (f : 
 flat at the point. -/
 @[stacks 02JS "equality when the first morphism is flat"]
 theorem topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt (f : X ⟶ Y) (g : Y ⟶ S)
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (x : X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (x : X)
     (hflat : IsFlatAt f.toLRSHom.toShHom x) :
     topologicalKrullDimAt ((f ≫ g).fiber ((f ≫ g) x)) ((f ≫ g).asFiber x) =
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) +
@@ -316,9 +318,10 @@ theorem topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt (f : X ⟶ Y) (g : Y
   refine topologicalKrullDimAt_fiber_comp_eq_add_of_isFlatAt_fiberMapOfComp f g x ?_
   refine isFlatAt_of_isPullback (isPullback_fiberMapOfComp f g ((f ≫ g) x))
     ((f ≫ g).asFiber x) ?_
-  rw [Scheme.Hom.fiberι_asFiber (f ≫ g) x]
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber (f ≫ g) x]
   exact hflat
 
 end AlgebraicGeometry
 
 end
+end Stacks

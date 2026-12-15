@@ -72,17 +72,19 @@ one at which Stacks 05AF and Stacks 0CTW apply to it.
 * [Stacks Project, Tag 03E8](https://stacks.math.columbia.edu/tag/03E8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Stacks 0CUN.** Let `X` be a locally Noetherian algebraic space over a scheme `S` and let
 `F` be a coherent `𝒪_X`-module.  Then the weakly associated points of `F` — the associated
@@ -90,22 +92,22 @@ points, in the terminology of the source — meet every quasi-compact open subse
 finite set. -/
 @[stacks 0CUN]
 theorem weaklyAssociatedPoints_inter_finite
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (F : Modules.{u, u} B S hS X.obj X.property) [hF : IsCoherent B S hS X.obj X.property F]
     (W : Set (points B S hS X.obj)) (_hWopen : IsOpen W) (hWcompact : IsCompact W) :
     (weaklyAssociatedPoints B S hS X F ∩ W).Finite := by
-  have : F.IsQuasicoherentOnSite := hF.toIsQuasicoherentOnSite
+  have : (SheafOfModules.IsQuasicoherentOnSite F) := hF.toIsQuasicoherentOnSite
   -- An affine étale chart of `X` whose image on points covers `W`.
   obtain ⟨Z, c, hZaff, hc, hWsub⟩ :=
     exists_affine_etale_chart_of_isCompact B S hS X.obj X.property hWcompact
   let A : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk c, hc⟩
   -- Its scheme is affine and, by Stacks 03E8, locally Noetherian.
-  have haff : IsAffine (chartScheme A) := hZaff
-  have : IsLocallyNoetherian (chartScheme A) :=
+  have haff : AlgebraicGeometry.IsAffine (chartScheme A) := hZaff
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme A) :=
     (exists_atlas_iff_forall_etale B S hS X.obj
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y) X.property).mp hX Z c hc
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) X.property).mp hX Z c hc
   have hNA : IsNoetherianAffineChart B S hS X.obj A :=
-    ⟨hZaff, IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top (chartScheme A)⟩⟩
+    ⟨hZaff, AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme A)⟩⟩
   -- Every point of `W` comes from a point of the chart's scheme.
   have himg : ∀ x ∈ W, ∃ w : chartScheme A, chartSchemeToPoints B S hS X.obj A w = x := by
     intro x hx
@@ -129,7 +131,7 @@ theorem weaklyAssociatedPoints_inter_finite
     rw [hw]
     exact hxass
   -- On the chart the restriction is coherent, so Stacks 05AF applies.
-  have : SheafOfModules.IsCoherent
+  have : Root.SheafOfModules.IsCoherent
       (chartSchemeModule B S hS X F hF.toIsQuasicoherentOnSite A) :=
     isCoherent_chartSchemeModule B S hS X F hF A hNA
   have hfin : (Stacks.Divisors.weaklyAssociatedPoints
@@ -151,3 +153,4 @@ theorem weaklyAssociatedPoints_inter_finite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

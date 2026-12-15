@@ -31,15 +31,17 @@ are the three new ones.
 * [Stacks Project, Lemma 75.24.3 (Tag 09RJ)](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Maps out of the base changes of a square -/
 
@@ -237,11 +239,11 @@ section Systems
 variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
-  {J : Type w} [Preorder J] (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W J)
+  {J : Type w} [Preorder J] (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W J)
 
 /-- **The open subspaces `U ×_W W_j` of the base changes of an elementary distinguished square
 along a directed system over `W`**, as a directed system over `U`. -/
-abbrev edsOpenSystem : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (edsOpen B S hS hsq) J
+abbrev edsOpenSystem : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (edsOpen B S hS hsq) J
     where
   stage j := edsOpen B S hS (edsPreimage hsq (Sys.toBase j))
   toBase j := edsPreimageOpenToSquare hsq (Sys.toBase j)
@@ -260,7 +262,7 @@ abbrev edsOpenSystem : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (e
 /-- **The étale algebraic spaces `V ×_W W_j` of the base changes of an elementary distinguished
 square along a directed system over `W`**, as a directed system over `V`. -/
 abbrev edsEtaleSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (edsEtale B S hS hsq) J where
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (edsEtale B S hS hsq) J where
   stage j := edsEtale B S hS (edsPreimage hsq (Sys.toBase j))
   toBase j := edsPreimageEtaleToSquare hsq (Sys.toBase j)
   transition {i j} h := edsPreimageEtaleMap hsq (Sys.toBase i) (Sys.toBase j) (Sys.transition h)
@@ -278,7 +280,7 @@ abbrev edsEtaleSystem :
 /-- **The intersections `U_j ×_{W_j} V_j` of the base changes of an elementary distinguished
 square along a directed system over `W`**, as a directed system over `U ×_W V`. -/
 abbrev edsInterSystem :
-    PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (edsInter B S hS hsq) J where
+    CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) (edsInter B S hS hsq) J where
   stage j := edsInter B S hS (edsPreimage hsq (Sys.toBase j))
   toBase j := edsPreimageInterToSquare hsq (Sys.toBase j)
   transition {i j} h := edsPreimageInterMap hsq (Sys.toBase i) (Sys.toBase j) (Sys.transition h)
@@ -299,13 +301,13 @@ end Systems
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I}
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
   {y : W ⟶ D.stage D.base}
-  {Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
+  {Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
   (β : D.BaseChangeData y Sys)
 
 namespace BaseChangeData
@@ -315,10 +317,10 @@ def edsOpen {y' : edsOpen B S hS hsq ⟶ D.stage D.base} (hy : edsOpenHom B S hS
     D.BaseChangeData y' (edsOpenSystem hsq Sys) :=
   β.ofIsPullback (edsOpenHom B S hS hsq) hy
     (fun j => edsOpenHom B S hS (edsPreimage hsq (Sys.toBase j)))
-    (fun j => (Subfunctor.isPullback_preimage (Sys.toBase j).hom Uo).flip)
+    (fun j => (CategoryTheory.Subfunctor.isPullback_preimage (Sys.toBase j).hom Uo).flip)
     (fun h => (edsPreimageOpenMap_comp hsq _ _ _ (Sys.transition_toBase h)).symm)
     (edsOpenHom B S hS (edsPreimage hsq Sys.limitToBase))
-    (Subfunctor.isPullback_preimage Sys.limitToBase.hom Uo).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage Sys.limitToBase.hom Uo).flip
     (fun j => (edsPreimageOpenMap_comp hsq _ _ _ (Sys.proj_toBase j)).symm)
 
 /-- **The étale algebraic spaces of the base changes of the square form a presented system.** -/
@@ -351,3 +353,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

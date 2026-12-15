@@ -32,6 +32,7 @@ contravariant variable, natural in `K`, from that of the equi-universe model
 * [Stacks Project, Tag 08JA](https://stacks.math.columbia.edu/tag/08JA)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.commShift_smallEtaleModelDerivedEquivalence_functor
 attribute [local instance]
@@ -40,11 +41,12 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **The transported left unit constraint is natural.**  If `T(-, P) ≅ E ⋙ TM(-, E P) ⋙ E⁻¹`
 is natural in `P` and `λ : TM(OM, -) ≅ 𝟭` is natural, then the left unit constraint
@@ -128,6 +130,7 @@ theorem sourceShiftIsoConj_naturality {C M : Type*} [Category* C] [Category* M] 
 end Functor
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **Morphisms as sections of the internal Hom, naturally in the source.**  For dinatural
 tensor–Hom adjunctions and a natural left unit constraint `λ : T(O, -) ≅ 𝟭`, the bijection
@@ -152,6 +155,7 @@ theorem homEquiv_comp_naturality_of_dinat {C : Type*} [Category* C] (T : C ⥤ C
 end Adjunction
 
 namespace Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 /-- **Composition with a map which a cohomological reading turns into an isomorphism in low
 degrees.**  Let `S_A : Hom(A, E) ≃ Hom(O, R(H A))` be natural in `A` (`H` contravariant, `R`
@@ -186,10 +190,10 @@ theorem bijective_comp_of_isIso_homology_sections {C : Type*} [Category* C] [Has
     simp only [Iso.refl_inv, Category.id_comp, Category.assoc]
     rw [← R.map_comp_assoc, hι, R.map_comp_assoc, hn]
   refine ⟨((S A).comp_bijective _).mp ?_, ((S' A).comp_bijective _).mp ?_⟩
-  · convert (_root_.DerivedCategory.bijective_comp_of_isIso_homologyMap_le _ m hu O 0
+  · convert (Stacks.DerivedCategory.bijective_comp_of_isIso_homologyMap_le _ m hu O 0
       (by omega)).comp (S A').bijective using 1
     exact funext (hS u)
-  · convert (_root_.DerivedCategory.bijective_comp_shift_of_isIso_homologyMap_le _ m hu O 0
+  · convert (Stacks.DerivedCategory.bijective_comp_shift_of_isIso_homologyMap_le _ m hu O 0
       (by omega)).comp (S' A').bijective using 1
     exact funext hS'
 
@@ -200,8 +204,9 @@ end CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Model
 
@@ -218,12 +223,12 @@ theorem smallEtaleDerivedLeftUnitIso_naturality (X : AlgebraicSpaces B S hS)
         (smallEtaleDerivedLeftUnitIso B S hS P).hom =
       (smallEtaleDerivedLeftUnitIso B S hS P').hom ≫ u :=
   let := RingedSite.derivedTensorMonoidal (smallEtaleModelRingedSite B S hS X.obj X.property)
-  Functor.leftUnitIsoConj_naturality (smallEtaleModelDerivedEquivalence B S hS X)
+  CategoryTheory.Functor.leftUnitIsoConj_naturality (smallEtaleModelDerivedEquivalence B S hS X)
     (smallEtaleDerivedTensor B S hS X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor
         (smallEtaleModelRingedSite B S hS X.obj X.property))
     (smallEtaleDerivedTensorRightIso B S hS X)
-    (fun v X' => Functor.flipObjIsoOfUncurryIsoConj_naturality
+    (fun v X' => CategoryTheory.Functor.flipObjIsoOfUncurryIsoConj_naturality
       (smallEtaleModelDerivedEquivalence B S hS X) (smallEtaleModelDerivedTensorIso B S hS X) v X')
     (structureObject B S hS X)
     (RingedSite.derivedStructureSheaf (smallEtaleModelRingedSite B S hS X.obj X.property))
@@ -240,7 +245,7 @@ def smallEtaleDerivedSheafHomSourceShiftIso (X : AlgebraicSpaces B S hS)
     (A Z : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))) :
     ((smallEtaleDerivedSheafHom B S hS X).obj (op (A⟦(1 : ℤ)⟧))).obj Z ≅
       (((smallEtaleDerivedSheafHom B S hS X).obj (op A)).obj Z)⟦(-1 : ℤ)⟧ :=
-  Functor.sourceShiftIsoConj (smallEtaleModelDerivedEquivalence B S hS X)
+  CategoryTheory.Functor.sourceShiftIsoConj (smallEtaleModelDerivedEquivalence B S hS X)
     (RingedSite.derivedSheafHomBifunctor (smallEtaleModelRingedSite B S hS X.obj X.property))
     (fun a z => RingedSite.derivedSheafHomSourceShiftIso
       (smallEtaleModelRingedSite B S hS X.obj X.property) a z 1) A Z
@@ -255,7 +260,7 @@ theorem smallEtaleDerivedSheafHomSourceShiftIso_naturality (X : AlgebraicSpaces 
         (smallEtaleDerivedSheafHomSourceShiftIso X A Z).hom =
       (smallEtaleDerivedSheafHomSourceShiftIso X A' Z).hom ≫
         (((smallEtaleDerivedSheafHom B S hS X).map u.op).app Z)⟦(-1 : ℤ)⟧' :=
-  Functor.sourceShiftIsoConj_naturality (smallEtaleModelDerivedEquivalence B S hS X)
+  CategoryTheory.Functor.sourceShiftIsoConj_naturality (smallEtaleModelDerivedEquivalence B S hS X)
     (RingedSite.derivedSheafHomBifunctor (smallEtaleModelRingedSite B S hS X.obj X.property))
     (fun a z => RingedSite.derivedSheafHomSourceShiftIso
       (smallEtaleModelRingedSite B S hS X.obj X.property) a z 1)
@@ -273,3 +278,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

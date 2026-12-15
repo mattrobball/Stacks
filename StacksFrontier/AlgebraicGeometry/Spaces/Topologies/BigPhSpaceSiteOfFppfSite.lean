@@ -40,19 +40,21 @@ ph site of algebraic spaces, as the Stacks project does throughout Chapter 85.
 * [Stacks Project, Tag 0DFK](https://stacks.math.columbia.edu/tag/0DFK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 private instance (priority := high) hasPullback_presheaf_bigPhSpaceSiteOfFppfSite
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -65,7 +67,7 @@ theorem isSite_isPHCoveringFamily : IsSite (IsPHCoveringFamily B S hS) := by
   · have : IsIso f.hom := (ObjectProperty.ι _).map_isIso f
     exact IsPHCovering.punit B S hS (isPHCovering_of_isIso B S hS f.hom U.property)
   · exact isPHCovering_comp B S hS _ _ _ _ h𝒰
-      (fun i ↦ Covering.isCov_pushforward_eqToHom _ (𝒱 i).2 (h i) (h𝒱 i))
+      (fun i ↦ CategoryTheory.Covering.isCov_pushforward_eqToHom _ (𝒱 i).2 (h i) (h𝒱 i))
   · refine ⟨fun i ↦ AlgebraicSpaces.fiberProduct B S hS g (𝒰.2.f i),
       fun i ↦ ObjectProperty.homMk (pullback.snd g.hom (𝒰.2.f i).hom),
       fun i ↦ ObjectProperty.homMk (pullback.fst g.hom (𝒰.2.f i).hom),
@@ -75,8 +77,9 @@ theorem isSite_isPHCoveringFamily : IsSite (IsPHCoveringFamily B S hS) := by
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- **The ph covering families of the schemes of size below `κ` satisfy the site axioms**: an
 isomorphism is a ph covering, and ph coverings are stable under composition and base change
@@ -89,18 +92,18 @@ theorem isSite_isPHCoveringInCutoff (κ : Cardinal.{u}) :
     exact IsPHCovering.reindex (isPHCovering_of_isIso (F.map f)) Equiv.punitEquivPUnit
   · have hV : ∀ i, IsPHCovering ((((𝒱 i).2.pushforward (eqToHom (h i))).map F).X)
         ((((𝒱 i).2.pushforward (eqToHom (h i))).map F).f) := fun i ↦
-      Covering.isCov_pushforward_eqToHom (IsPHCoveringInCutoff (κ := κ)) (𝒱 i).2 (h i) (h𝒱 i)
+      CategoryTheory.Covering.isCov_pushforward_eqToHom (IsPHCoveringInCutoff (κ := κ)) (𝒱 i).2 (h i) (h𝒱 i)
     have hb := isPHCovering_bind (𝒰.2.map F) h𝒰 _ hV
     refine IsPHCovering.of_hom hb ⟨_root_.id, fun _ ↦ 𝟙 _, fun _ ↦ ?_⟩ fun ij ↦ ?_
     · simp [PreZeroHypercover.bind, PreZeroHypercover.map]
       rfl
     · exact hb.1 ij
-  · refine ⟨fun i ↦ pullback (𝒰.2.f i) g, fun i ↦ pullback.fst _ _, fun i ↦ pullback.snd _ _,
+  · refine ⟨fun i ↦ Limits.pullback (𝒰.2.f i) g, fun i ↦ pullback.fst _ _, fun i ↦ pullback.snd _ _,
       fun i ↦ IsPullback.of_hasPullback _ _, ?_⟩
     have hp := isPHCovering_pullback h𝒰 (F.map g)
     have sq : ∀ i, IsPullback (F.map (pullback.fst (𝒰.2.f i) g)) (F.map (pullback.snd (𝒰.2.f i) g))
         (F.map (𝒰.2.f i)) (F.map g) := fun i ↦ (IsPullback.of_hasPullback _ _).map F
-    refine IsPHCovering.of_hom (E := ⟨𝒰.2.I₀, fun i ↦ pullback (F.map (𝒰.2.f i)) (F.map g),
+    refine IsPHCovering.of_hom (E := ⟨𝒰.2.I₀, fun i ↦ Limits.pullback (F.map (𝒰.2.f i)) (F.map g),
       fun i ↦ pullback.snd _ _⟩) hp ⟨_root_.id, fun i ↦ (sq i).isoPullback.inv, fun i ↦ ?_⟩
       fun i ↦ ?_
     · exact (sq i).isoPullback_inv_snd
@@ -109,6 +112,7 @@ theorem isSite_isPHCoveringInCutoff (κ : Cardinal.{u}) :
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big ph site of schemes with the cutoff of `B`** (Stacks 0DBJ): no initial schemes or
 coverings, and the covering bound of Stacks 000X. -/
@@ -142,7 +146,7 @@ theorem bigPHSite_cutoff (B : BigFppfSite.{u}) : B.bigPHSite.cutoff = B.cutoff :
 (Stacks 0DFK): its big ph site of schemes is `B.bigPHSite`, and it has no initial coverings and
 the covering bound of Stacks 000X. The definition is reducible, so that its algebraic spaces are
 seen to be those built on `B`. -/
-abbrev bigPHSpaceSite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+abbrev bigPHSpaceSite (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     BigPHSpaceSite S :=
   let h := exists_covBounded_isSite_of_univ.{_, _, u + 2}
     (Space.IsPHCoveringFamily B S hS)
@@ -165,8 +169,9 @@ abbrev bigPHSpaceSite (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 end AlgebraicGeometry.BigFppfSite
 
 /-- The auxiliary big fppf site of schemes of `B.bigPHSpaceSite S hS` is `B`. -/
-theorem AlgebraicGeometry.BigFppfSite.bigPHSpaceSite_fppfSite (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem AlgebraicGeometry.BigFppfSite.bigPHSpaceSite_fppfSite (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : (B.bigPHSpaceSite S hS).fppfSite = B :=
   rfl
 
 end
+end Stacks

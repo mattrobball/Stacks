@@ -31,14 +31,16 @@ every level the inverse image of `I` is again injective, its restriction to the 
   `p⁻¹I`, from the vanishing statement of [Stacks, Tag 03Q6] for this system.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
-open AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -46,8 +48,8 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  (U : S.Opens) (hU : s.hom (closedPoint s.residueField) ∈ U) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The cone on the base changes `Z_a ×_U X_U` whose vertex is `X ×_S Spec(𝒪^{sh}_{S,s})`. -/
 abbrev strictHenselizationDirectedLimitCone :
@@ -91,19 +93,19 @@ theorem strictHenselizationDirectedLimitCone_π_snd
 /-- The structure morphism to `U` of a member of the directed system is étale. -/
 instance etale_etaleNeighborhoodDirectedSystem_hom
     (a : (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ) :
-    Etale ((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).hom := by
-  have : Etale (((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).hom ≫ U.ι) := by
-    change Etale (etaleNeighborhoodToOpen B S hS s U _ ≫ U.ι)
+    AlgebraicGeometry.Etale ((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).hom := by
+  have : AlgebraicGeometry.Etale (((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).hom ≫ U.ι) := by
+    change AlgebraicGeometry.Etale (etaleNeighborhoodToOpen B S hS s U _ ≫ U.ι)
     rw [etaleNeighborhoodToOpen_ι]
     exact ((etaleNeighborhoodOpenInclusion B S hS s U).obj
       ((etaleNeighborhoodDirectedFunctor B S hS s U hU).obj a)).obj.property
-  exact Etale.of_comp _ U.ι
+  exact AlgebraicGeometry.Etale.of_comp _ U.ι
 
 /-- The projection of a level `Z_a ×_U X_U` to `X_U` is étale, a base change of the étale
 structure morphism of `Z_a`. -/
 instance etale_etaleNeighborhoodDirectedBaseChange_snd
     (a : (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ) :
-    Etale (pullback.snd ((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).hom
+    AlgebraicGeometry.Etale (pullback.snd ((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).hom
       (sourceOverOpen S U f).hom) :=
   inferInstance
 
@@ -122,10 +124,10 @@ theorem rightAcyclic_strictHenselizationPullback_of_isZero
           Ab.{u + 1}).rightDerived p).obj
             ((smallEtalePullbackAb (strictHenselizationToSourceOverOpen B S hS s U hU f)).obj F)))
     (I : Sheaf (smallEtaleTopology X) Ab.{u + 1}) (hI : Injective I) :
-    (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
-      Ab.{u + 1}).rightAcyclic
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I) := by
-  rw [rightAcyclic_iff_isZero_rightDerived]
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hS f s))
+      Ab.{u + 1})
+        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj I)) := by
+  rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   rintro p hp
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne'
   have hF := (smallEtalePullbackAb (pullback.fst f U.ι)).injective_obj_of_injective hI
@@ -142,3 +144,4 @@ theorem rightAcyclic_strictHenselizationPullback_of_isZero
 end AlgebraicGeometry
 
 end
+end Stacks

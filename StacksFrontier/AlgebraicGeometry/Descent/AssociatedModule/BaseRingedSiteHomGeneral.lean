@@ -47,17 +47,19 @@ agree, and they do, both being `u`.
 * [Stacks Project, Tag 070U](https://stacks.math.columbia.edu/tag/070U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big `τ`-site of `S` together with its sheaf of global functions, as a ringed site in the
 sense of Stacks 03AD.  A reducible abbreviation for the reason recorded on
@@ -149,7 +151,7 @@ public instance opensToBig_isMorphismOfSites (τ : SiteKind) :
     IsMorphismOfSites.{u} (opensToBig B S hS)
       (Opens.grothendieckTopology ↥S) (baseOverTopology B S hS τ) :=
   have _hP₀ : PreservesFiniteLimits (baseSmallModelPullback B S hS τ) :=
-    Functor.preservesFiniteLimits_sheafPullback _ _ _
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPullback _ _ _
   have hL : PreservesFiniteLimits
       (baseSmallModelPullback B S hS τ ⋙ baseSmallModelRestrict B S hS τ) :=
     comp_preservesFiniteLimits _ _
@@ -181,7 +183,7 @@ what is added is the site condition, and with it the morphism of topoi. -/
 @[stacks 070U "the morphism of ringed sites of 070R, for each of the five topologies, at \
   independent object universes"]
 public def baseToZariskiRingedSiteHom (τ : SiteKind) :
-    RingedSite.HomGeneral (baseRingedSite B S hS τ) S.zariskiRingedSite where
+    RingedSite.HomGeneral (baseRingedSite B S hS τ) (AlgebraicGeometry.Scheme.zariskiRingedSite S) where
   u := opensToBig B S hS
   isMorphismOfSites := opensToBig_isMorphismOfSites B S hS τ
   fsharp := baseCommStructureMap B S hS τ
@@ -200,7 +202,7 @@ public theorem baseToZariskiRingedSiteHom_fsharp (τ : SiteKind) :
 `Sh((Sch/S)_τ) ⟶ Sh(S_Zar)` underlying it. -/
 public abbrev baseToZariskiToposHom (τ : SiteKind) :
     MorphismOfTopoi (Sheaf (baseRingedSite B S hS τ).J (Type u))
-      (Sheaf S.zariskiRingedSite.J (Type u)) :=
+      (Sheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).J (Type u)) :=
   (baseToZariskiRingedSiteHom B S hS τ).toposHom
 
 end BigFppfOver
@@ -208,3 +210,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

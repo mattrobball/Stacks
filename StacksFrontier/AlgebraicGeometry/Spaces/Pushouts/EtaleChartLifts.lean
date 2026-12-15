@@ -38,15 +38,17 @@ is a thickening of schemes because it is the base change of `i` along the chart 
 * [Stacks Project, Tag 05ZS](https://stacks.math.columbia.edu/tag/05ZS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme chart `p'` of `X'` is surjective if it receives, compatibly with a thickening
 `i : X ⟶ X'`, a map from a surjective scheme chart `p` of `X`. -/
@@ -55,11 +57,11 @@ private theorem surjective_of_comp_eq_of_isThickeningHom {X X' : AlgebraicSpaces
     {p : yoneda.obj U ⟶ X.obj}
     {p' : yoneda.obj U' ⟶ X'.obj} {k : U ⟶ U'} (w : yoneda.map k ≫ p' = p ≫ i.hom)
     (hp : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hp' : yoneda.relativelyRepresentable p') :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p' := by
   refine (surjective_iff_pointsMap_surjective B S hS (isAlgebraicSpace_yoneda B S hS _)
     X'.property p' hp').2 fun x' => ?_
@@ -107,7 +109,7 @@ theorem hasEtaleChartLifts : HasEtaleChartLifts B S hS := by
       (Iso.refl _) (Iso.refl _) (by simp [hk0, top]) (by simp) (by simp [p']) (by simp)
   -- étaleness of `p'`
   have hp'et : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p' :=
     V'.property _ eU.hom (presheaf_etale_of_iso B S hS eU)
   refine ⟨Functor.reprX V'.obj.left.obj, p', k,
@@ -123,10 +125,11 @@ theorem hasEtaleChartLifts : HasEtaleChartLifts B S hS := by
     rw [Functor.map_preimage]
     infer_instance
   have : IsIso (yoneda.preimage φ.hom) := Yoneda.fullyFaithful.isIso_of_isIso_map _
-  have : Surjective ((BigFppfOver.toScheme B S hS).map j) := ⟨hjsurj⟩
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map j) := ⟨hjsurj⟩
   rw [hk, Functor.map_comp]
-  exact ⟨inferInstance, (inferInstance : Surjective (_ ≫ _)).surj⟩
+  exact ⟨inferInstance, (inferInstance : AlgebraicGeometry.Surjective (_ ≫ _)).surj⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

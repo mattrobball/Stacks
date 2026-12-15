@@ -74,9 +74,10 @@ The `R`-module structures on the terms of a complex of `A`-modules are the restr
   algebras.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
@@ -956,3 +957,4 @@ end Derived
 end DifferentialGradedModule
 
 end
+end Stacks

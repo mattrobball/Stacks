@@ -36,7 +36,7 @@ universe u
 
 namespace Stacks.RingedSpace
 
-open RingedSpaceModuleAdjunction _root_.Stacks.PresheafOfModules CategoryTheory.Sheaf
+open RingedSpaceModuleAdjunction _root_.Stacks.PresheafOfModules _root_.CategoryTheory.Sheaf
 
 variable (X : RingedSpace.{u, u}) (A B : SheafOfModules.{u} (structureRingSheaf X))
 

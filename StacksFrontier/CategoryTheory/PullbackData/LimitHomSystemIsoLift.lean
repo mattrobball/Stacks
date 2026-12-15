@@ -26,9 +26,10 @@ beyond a given one.
   the stages beyond a given one gives it on all stages.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w v₁ u₁ v₂ u₂
 
@@ -135,3 +136,4 @@ end LimitSystem
 end CategoryTheory.PullbackData
 
 end
+end Stacks

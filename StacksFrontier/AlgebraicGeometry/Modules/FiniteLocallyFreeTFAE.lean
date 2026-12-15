@@ -52,7 +52,7 @@ integers. Local constancy is unchanged by the embedding into the integers.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open scoped TensorProduct
-open AlgebraicGeometry.Scheme.Modules (fiberRank)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (fiberRank)
 
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.presheaf
 attribute [local implicit_reducible] PresheafOfModules.presheaf
@@ -75,7 +75,7 @@ private theorem nonempty_restrict_iso_free {X : Scheme.{u}} (F : X.Modules) (U :
 
 private theorem localGeneratorsData_to_pointwiseLocallyFree
     {X : Scheme.{u}} (F : X.Modules) (q : F.LocalGeneratorsData.{u})
-    (hq : q.IsLocallyFreeData) : F.IsLocallyFree := by
+    (hq : q.IsLocallyFreeData) : (AlgebraicGeometry.Scheme.Modules.IsLocallyFree F) := by
   intro x
   obtain ⟨i, hxi⟩ := exists_mem_localGeneratorsData q x
   have : IsIso (q.generators i).π := hq.isIso i
@@ -267,7 +267,7 @@ public theorem localGeneratorsDataOfTrivializations_isLocallyFreeData
 
 private theorem isLocallyFree_iff_pointwiseLocallyFree
     {X : Scheme.{u}} (F : X.Modules) :
-    SheafOfModules.IsLocallyFree F ↔ Scheme.Modules.IsLocallyFree F := by
+    SheafOfModules.IsLocallyFree F ↔ AlgebraicGeometry.Scheme.Modules.IsLocallyFree F := by
   constructor
   · intro h
     obtain ⟨q : F.LocalGeneratorsData.{u}, hq⟩ := h.exists_isLocallyFreeData
@@ -376,7 +376,7 @@ private lemma finite_generators_of_locallyFree {X : Scheme.{u}} (F : X.Modules)
     (localGeneratorsTrivialization F q hq i) (localGeneratorsTrivialization_ι F q hq i)
 
 private theorem finiteLocallyFree_of_locallyFree_finiteType
-    {X : Scheme.{u}} (F : X.Modules) (hfree : F.IsLocallyFree)
+    {X : Scheme.{u}} (F : X.Modules) (hfree : (AlgebraicGeometry.Scheme.Modules.IsLocallyFree F))
     [F.IsFiniteType] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (C := TopologicalSpace.Opens X) (J := Opens.grothendieckTopology X)
@@ -810,7 +810,7 @@ private lemma locallyFree_of_free_stalks_of_locallyConstant_fiberRank
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.presheaf) F.val x
       Module.Free (X.presheaf.stalk x) (F.presheaf.stalk x))
-    (hrank : IsLocallyConstant (fiberRank F)) : F.IsLocallyFree := by
+    (hrank : IsLocallyConstant (fiberRank F)) : (AlgebraicGeometry.Scheme.Modules.IsLocallyFree F) := by
   classical
   intro x
   let A := ToType (X.presheaf.stalk x)

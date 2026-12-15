@@ -80,15 +80,17 @@ step of its proof.  Tag 05YT is already registered on
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étaleness of the structure sheaf on affine charts -/
 
@@ -103,8 +105,8 @@ This is the étale companion of `AlgebraicGeometry.Space.SmallEtale.flat_gamma_o
 proves the same thing for flatness, and it is stated the same way: the algebra structure is the
 consumer's own, identified with the induced map by `halg`. -/
 theorem SmallEtale.algebraEtale_gamma_of_isAffine {U W : SmallEtale B S hS F} (h : U ⟶ W)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W)))
     [Algebra Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W), ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U), ⊤)]
     (halg : algebraMap
@@ -117,11 +119,11 @@ theorem SmallEtale.algebraEtale_gamma_of_isAffine {U W : SmallEtale B S hS F} (h
       Γ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj U), ⊤) := by
   have _ := hU
   have _ := hW
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
     ((SmallEtale.toOver B S hS F).map h)) := SmallEtale.etale_map B S hS F h
   refine RingHom.etale_algebraMap.mp ?_
   rw [halg]
-  exact HasRingHomProperty.appTop (P := @Etale) _ inferInstance
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) _ inferInstance
 
 /-! ### Étaleness of the sections of the extension sheaf -/
 
@@ -147,8 +149,8 @@ related by base change by hypothesis. -/
 theorem SquareZeroExtension.algebraEtale_app_of_isBaseChange
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
     {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom)
     (g : RingHom.ker (E.π.hom.app (op V)).hom →ₗ[E.A.obj.obj (op V)]
@@ -187,7 +189,7 @@ theorem SquareZeroExtension.algebraEtale_app_of_isBaseChange
       ((smallEtaleRingedTopos B S hS X).O.obj.obj (op U)) :=
     @SmallEtale.algebraEtale_gamma_of_isAffine B S hS X.obj U V h hU hV
       ((smallEtaleRingedTopos B S hS X).O.obj.map h.op).hom.toAlgebra
-      (congrArg CommRingCat.Hom.hom (Scheme.Γ_map_op
+      (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Γ_map_op
         ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map h))))
   exact Algebra.Etale.of_ker_sq_eq_bot_of_isBaseChange
     (SquareZeroExtension.surjective_π_app_of_isAffine B S hS E V hV)
@@ -197,3 +199,4 @@ theorem SquareZeroExtension.algebraEtale_app_of_isBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,17 +44,19 @@ only computation involved is that the two scalar maps `R → Γ(Spec R, 𝒪)` a
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace TopCat Opposite Stacks.AssociatedSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical morphism `Spec R ⟶ ({*}, R)`, induced by the inverse of the canonical
 global-sections isomorphism. -/
 public noncomputable abbrev affinePointMorphism (R : CommRingCat.{u}) :
-    (Spec R).toLocallyRingedSpace.toRingedSpace ⟶ coefficientPoint (CommRingCat.of ↑R) :=
-  toCoefficientPoint' _ (Scheme.ΓSpecIso R).inv.hom
+    (AlgebraicGeometry.Spec R).toLocallyRingedSpace.toRingedSpace ⟶ coefficientPoint (CommRingCat.of ↑R) :=
+  toCoefficientPoint' _ (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom
 
 /-- The functor regarding an `R`-module as a module sheaf on `({*}, R)`: the associated-sheaf
 construction on the one-point space, for the canonical identification of `R` with the sections
@@ -86,7 +88,7 @@ restrictions along two ring maps `R → Γ(Spec R, 𝒪)` which agree by
 is the identity. -/
 private noncomputable def pushforwardPointSectionsIso (R : CommRingCat.{u}) :
     RingedSpaceModuleAdjunction.modulePushforward (affinePointMorphism R) ⋙
-      pointSections R ≅ moduleSpecΓFunctor := by
+      pointSections R ≅ AlgebraicGeometry.moduleSpecΓFunctor := by
   -- The two `Module` instances are passed explicitly. They are regular implicit arguments of
   -- `LinearEquiv.toModuleIso`, so leaving them to be synthesized asks instance search to
   -- identify `↑R` with the scalars of the point's constant ring presheaf at `⊤`, which is a
@@ -94,13 +96,13 @@ private noncomputable def pushforwardPointSectionsIso (R : CommRingCat.{u}) :
   refine NatIso.ofComponents (fun M ↦ LinearEquiv.toModuleIso (R := ↑R)
     (X₁ := ↑((RingedSpaceModuleAdjunction.modulePushforward (affinePointMorphism R) ⋙
       pointSections R).obj M))
-    (X₂ := ↑(moduleSpecΓFunctor.obj M))
+    (X₂ := ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj M))
     (m₁ := ModuleCat.isModule _) (m₂ := ModuleCat.isModule _)
     { __ := AddEquiv.refl _
       map_smul' := ?_ }) ?_
   · intro r m
     refine congrArg (fun s : ↑((structureSheafRing
-        (Spec R).toLocallyRingedSpace.toRingedSpace).obj.obj (op ⊤)) ↦
+        (AlgebraicGeometry.Spec R).toLocallyRingedSpace.toRingedSpace).obj.obj (op ⊤)) ↦
       s • (show M.val.obj (op ⊤) from m)) ?_
     -- `(whiskerRight θ F).app U = F.map (θ.app U)` holds by `rfl` but is not a `simp` lemma, so
     -- `globalSectionsMap_app_top_apply` cannot be rewritten with until the scalar map is spelled
@@ -111,8 +113,8 @@ private noncomputable def pushforwardPointSectionsIso (R : CommRingCat.{u}) :
             (CommRingCat.Hom.hom (coefficientPointSectionsIso (CommRingCat.of ↑R)).hom)).app
           (op ⊤)).hom r) = _
     rw [globalSectionsMap_app_top_apply]
-    refine (structureSheafHom_app_top_apply (Spec R).toLocallyRingedSpace.toRingedSpace
-      (Scheme.ΓSpecIso R).inv.hom r).trans ?_
+    refine (structureSheafHom_app_top_apply (AlgebraicGeometry.Spec R).toLocallyRingedSpace.toRingedSpace
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom r).trans ?_
     rfl
   · intro M N f
     ext m
@@ -125,19 +127,20 @@ isomorphism only up to the choice of adjoint. -/
 public lemma affinePointPullbackIsoTilde_nonempty (R : CommRingCat.{u}) :
     Nonempty (affinePointModuleFunctor R ⋙
       RingedSpaceModuleAdjunction.modulePullback (affinePointMorphism R) ≅
-        tilde.functor R) :=
+        AlgebraicGeometry.tilde.functor R) :=
   ⟨Adjunction.leftAdjointUniq
     (((pointModuleAdjunction R).comp
       (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
         (affinePointMorphism R))).ofNatIsoRight (pushforwardPointSectionsIso R))
-    tilde.adjunction⟩
+    AlgebraicGeometry.tilde.adjunction⟩
 
 /-- Pullback along the canonical morphism `Spec R ⟶ ({*}, R)` is naturally isomorphic to the
 associated module sheaf functor, so `tilde` is a pullback. -/
 public noncomputable def affinePointPullbackIsoTilde (R : CommRingCat.{u}) :
     affinePointModuleFunctor R ⋙
         RingedSpaceModuleAdjunction.modulePullback (affinePointMorphism R) ≅
-      tilde.functor R :=
+      AlgebraicGeometry.tilde.functor R :=
   Classical.choice (affinePointPullbackIsoTilde_nonempty R)
 
 end AlgebraicGeometry
+end Stacks

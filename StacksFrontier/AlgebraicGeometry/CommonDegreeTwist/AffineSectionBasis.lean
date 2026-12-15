@@ -86,7 +86,7 @@ problem that elaboration does not solve.
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.GradedLocalization
@@ -125,10 +125,10 @@ nonvanishing exactly on the standard open `D₊(f)`. -/
 theorem mem_nonvanishingLocus_degreeSection_iff' (d n : ℕ) (f : 𝒮 (n * d))
     {x : ProjectiveSpectrum.top 𝒮} (hx : x ∈ whereInvertible 𝒮 d) :
     x ∈ Stacks.Ample.nonvanishingLocus (X := AlgebraicGeometry.Proj 𝒮)
-        (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) (degreeSection 𝒮 (n * d) f) ↔
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f) ↔
       x ∈ AlgebraicGeometry.Proj.basicOpen 𝒮 (f : S) :=
   (mem_nonvanishingLocus_sectionsOfTop_iff' (X := AlgebraicGeometry.Proj 𝒮)
-      (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) (degreeSection 𝒮 (n * d) f) x).trans
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f) x).trans
     (mem_nonvanishingLocus_degreeSection_iff 𝒮 d n f hx)
 
 /-! ### The twists and their sections on an open subscheme -/
@@ -136,14 +136,14 @@ theorem mem_nonvanishingLocus_degreeSection_iff' (d n : ℕ) (f : 𝒮 (n * d))
 /-- The twist `𝒪(c)` of `Proj(S)`, pulled back to an open subscheme `Y`. -/
 noncomputable abbrev restrictedTwist (Y : (AlgebraicGeometry.Proj 𝒮).Opens) (c : ℤ) :
     Y.toScheme.Modules :=
-  (modulePullback Y.ι.toLRSHom.toShHom).obj (twistingSheaf 𝒮 c)
+  (modulePullback Y.ι.toLRSHom.toShHom).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c)
 
 /-- The global section of `𝒪_Y(k)` attached to a homogeneous element of degree `k`: the global
 section of `𝒪(k)` of Stacks Tag 01MP, pulled back along the open immersion. -/
 noncomputable def restrictedDegreeSection (Y : (AlgebraicGeometry.Proj 𝒮).Opens) (k : ℕ)
     (f : 𝒮 k) : Γ(restrictedTwist 𝒮 Y (k : ℤ), ⊤) :=
-  Stacks.NonvanishingPullback.pullbackGlobalSection Y.ι (twistingSheaf 𝒮 (k : ℤ))
-    (degreeSection 𝒮 k f)
+  Stacks.NonvanishingPullback.pullbackGlobalSection Y.ι (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (k : ℤ))
+    (ProjectiveSpectrum.Proj.degreeSection 𝒮 k f)
 
 /-- **Stacks Tag 01MW (5) on the open subscheme.** For `Y` covered by standard opens of one
 common degree `d` and `f` homogeneous of degree `nd`, the nonvanishing locus on `Y` of the
@@ -156,7 +156,7 @@ theorem nonvanishingLocus_restrictedDegreeSection
       ((Y.ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒮 (f : S) : Y.toScheme.Opens) :
         Set Y.toScheme) := by
   refine Eq.trans (Stacks.NonvanishingPullback.preimage_nonvanishingLocus Y.ι
-    (twistingSheaf 𝒮 ((n * C.degree : ℕ) : ℤ)) (degreeSection 𝒮 (n * C.degree) f)).symm ?_
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * C.degree : ℕ) : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * C.degree) f)).symm ?_
   refine Set.ext fun z => ?_
   exact mem_nonvanishingLocus_degreeSection_iff' 𝒮 C.degree n f
     (le_whereInvertible 𝒮 Y C z.property)
@@ -285,8 +285,8 @@ theorem exists_degree_forall (Y : (AlgebraicGeometry.Proj 𝒮).Opens)
     (hY : IsCompact (Y : Set (AlgebraicGeometry.Proj 𝒮))) :
     ∃ d : ℕ, 1 ≤ d ∧
       Y ≤ whereInvertible 𝒮 d ∧
-      (∀ n : ℤ, SheafOfModules.IsInvertible Y.toScheme.presheaf Y.toScheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback Y.ι).obj (twistingSheaf 𝒮 ((d : ℤ) * n)))) ∧
+      (∀ n : ℤ, Stacks.SheafOfModules.IsInvertible Y.toScheme.presheaf Y.toScheme.ringCatSheaf.property
+        ((Scheme.Modules.pullback Y.ι).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n)))) ∧
       (∀ n m : ℤ, IsIso ((Scheme.Modules.restrictFunctor Y.ι).map
         (twistMultiplicationMap 𝒮 ((d : ℤ) * n) m))) ∧
       (∀ (M : Type u) [AddCommGroup M] [Module S M] (τ : Type t) [SetLike τ M]

@@ -35,19 +35,21 @@ The assembly of [Stacks, Tag 0EYJ] from this induction is in
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) [IsIntegral S]
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral S]
 
 /-- The generic fibre `X_η` maps into `f⁻¹(U)` for every open `U ∋ η`. -/
 def genericFiberToPreimage (U : S.Opens) (hη : genericPoint S ∈ U) :
     f.fiber (genericPoint S) ⟶ (f ⁻¹ᵁ U).toScheme :=
-  IsOpenImmersion.lift (f ⁻¹ᵁ U).ι (f.fiberι (genericPoint S)) (by
-    rw [Scheme.Hom.range_fiberι, Scheme.Opens.range_ι]
+  AlgebraicGeometry.IsOpenImmersion.lift (f ⁻¹ᵁ U).ι (f.fiberι (genericPoint S)) (by
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι, AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro x hx
     change f x ∈ U
     rw [show f x = genericPoint S from hx]
@@ -58,7 +60,7 @@ generic fibre `X_η ⟶ X`. -/
 @[reassoc (attr := simp)]
 lemma genericFiberToPreimage_ι (U : S.Opens) (hη : genericPoint S ∈ U) :
     genericFiberToPreimage f U hη ≫ (f ⁻¹ᵁ U).ι = f.fiberι (genericPoint S) :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 variable {G : Type v} [Group G] [Finite G] (Z : FiniteEtaleGaloisCover (f.fiber (genericPoint S)) G)
 
@@ -93,13 +95,13 @@ theorem exists_of_galoisExtendsOver_top (h : GaloisExtendsOver f Z ⊤) :
   obtain ⟨hη, Y, e, he⟩ := h
   let θ : X ⟶ (f ⁻¹ᵁ ⊤).toScheme := X.topIso.inv
   have : IsIso θ := ⟨⟨X.topIso.hom, X.topIso.inv_hom_id, X.topIso.hom_inv_id⟩⟩
-  have : ConnectedSpace ((𝟭 Scheme).obj Y.obj.left) := Y.connected
+  have : ConnectedSpace ((𝟭 AlgebraicGeometry.Scheme).obj Y.obj.left) := Y.connected
   have hconn : ConnectedSpace ((finiteEtaleBaseChange θ).obj Y.obj).left :=
     (asIso (pullback.fst Y.obj.hom θ)).hom.homeomorph.symm.surjective.connectedSpace
       (asIso (pullback.fst Y.obj.hom θ)).hom.homeomorph.symm.continuous
   have hfac : genericFiberToPreimage f ⊤ hη = f.fiberι (genericPoint S) ≫ θ := by
     rw [← cancel_mono (f ⁻¹ᵁ ⊤).ι, genericFiberToPreimage_ι, Category.assoc]
-    exact (Category.comp_id _).symm.trans (congrArg _ (Scheme.toIso_inv_ι X).symm)
+    exact (Category.comp_id _).symm.trans (congrArg _ (AlgebraicGeometry.Scheme.toIso_inv_ι X).symm)
   let c := finiteEtaleBaseChangeComp (f.fiberι (genericPoint S)) θ _ hfac
   refine ⟨Y.baseChange θ hconn, (c.app Y.obj).symm ≪≫ e, fun g ↦ ?_⟩
   have hnat := c.inv.naturality (Y.action g).asIso.hom
@@ -111,3 +113,4 @@ theorem exists_of_galoisExtendsOver_top (h : GaloisExtendsOver f Z ⊤) :
 
 end AlgebraicGeometry.Abhyankar
 
+end Stacks

@@ -42,9 +42,10 @@ out of `R` kills the torsion.
 * [Stacks Project, Tag 0GD8](https://stacks.math.columbia.edu/tag/0GD8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -75,6 +76,7 @@ theorem isAdic_quotient [IsNoetherianRing R] (hR : IsAdic R) (K : Ideal R) :
 end TopologicalRing
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
   [IsLinearTopology R R]
@@ -107,12 +109,13 @@ theorem isTaut_quotient_mk (K : Ideal R) : IsTaut (Ideal.Quotient.mk K) := by
 end RingHom
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Quotient systems on quotient rings -/
 
 section Quotient
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsLinearTopology R R]
   (hR : TopologicalRing.IsWeaklyAdmissible R) (E : QuotientSystem B S hS R) (K : Ideal R)
 
@@ -125,12 +128,12 @@ noncomputable def QuotientSystem.quotient : QuotientSystem B S hS (R ⧸ K) wher
   inSite K' := by
     obtain ⟨J, hJ⟩ := exists_weakIdeal_le_comap hR (Ideal.Quotient.mk K)
       (QuotientRing.isOpenQuotientMap_mk K).continuous K'
-    let f := Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val (Ideal.Quotient.mk K) hJ))
+    let f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val (Ideal.Quotient.mk K) hJ))
     have : AlgebraicGeometry.IsClosedImmersion f :=
-      IsClosedImmersion.spec_of_surjective _ (Ideal.quotientMap_surjective
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (Ideal.quotientMap_surjective
         (H := hJ) Ideal.Quotient.mk_surjective)
     exact Scheme.size_lt_of_isClosedImmersion f (E.inSite J)
-  overS K' := Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val (Ideal.Quotient.mk K)
+  overS K' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val (Ideal.Quotient.mk K)
       (exists_weakIdeal_le_comap hR (Ideal.Quotient.mk K)
         (QuotientRing.isOpenQuotientMap_mk K).continuous K').choose_spec)) ≫
     E.overS (exists_weakIdeal_le_comap hR (Ideal.Quotient.mk K)
@@ -142,7 +145,7 @@ noncomputable def QuotientSystem.quotient : QuotientSystem B S hS (R ⧸ K) wher
       ((exists_weakIdeal_le_comap hR (Ideal.Quotient.mk K)
         (QuotientRing.isOpenQuotientMap_mk K).continuous K').choose_spec.trans
           (Ideal.comap_mono h)),
-      ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 3
     apply Ideal.Quotient.ringHom_ext
     ext a
@@ -155,7 +158,7 @@ theorem QuotientSystem.quotient_overS
     (J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I })
     (hJ : J.val ≤ Ideal.comap (Ideal.Quotient.mk K) K'.val) :
     (QuotientSystem.quotient hR E K).overS K' =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val (Ideal.Quotient.mk K) hJ)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val (Ideal.Quotient.mk K) hJ)) ≫
         E.overS J :=
   quotientMap_comp_overS_eq E (Ideal.Quotient.mk K) K' _ J _ hJ
 
@@ -183,7 +186,7 @@ noncomputable def ContinuousHom.quotientLift {C : Type u} [CommRing C] [Topologi
     have hJK : J.val ≤ Ideal.comap h.toRingHom K''.val := fun r hr ↦ by
       have := hJ' (hJ hr)
       simpa using this
-    rw [QuotientSystem.quotient_overS hR E K J' J hJ, ← Category.assoc, ← Spec.map_comp,
+    rw [QuotientSystem.quotient_overS hR E K J' J hJ, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
       ← CommRingCat.ofHom_comp, ← h.overS J K'' hJK]
     congr 3
     apply Ideal.Quotient.ringHom_ext
@@ -203,7 +206,7 @@ end Quotient
 
 /-! ### The affine flat part -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (D : QuotientSystem B S hS A)
 
@@ -284,3 +287,4 @@ theorem hasAffineFlatParts [IsDomain A] [IsDiscreteValuationRing A] [IsNoetheria
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

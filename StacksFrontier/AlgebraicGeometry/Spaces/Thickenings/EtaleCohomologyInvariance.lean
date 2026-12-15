@@ -34,17 +34,19 @@ The `Ext` universe is `u + 1`, the universe of the objects of the small étale s
 * [Stacks Project, Tag 0DNM](https://stacks.math.columbia.edu/tag/0DNM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} (hG : IsThickening B S hS X G)
 
 /-- An abelian sheaf on the small étale site of the closed member of a thickening is read on the
@@ -83,3 +85,4 @@ theorem thickeningCohomologyAddEquiv_map
 end AlgebraicGeometry.Space
 
 end
+end Stacks

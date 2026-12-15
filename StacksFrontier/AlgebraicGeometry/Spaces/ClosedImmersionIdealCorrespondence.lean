@@ -83,17 +83,19 @@ carries the category instance it needs.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Transpose
 
@@ -216,17 +218,17 @@ variable (X : AlgebraicSpaces B S hS)
 @[stacks 03MB]
 theorem closedImmersion_quasicoherentIdeal_correspondence :
     (∀ {Z : AlgebraicSpaces B S hS} (i : Z ⟶ X), IsClosedImmersion B S hS i.hom →
-      (structureSheafPushforward B S hS i).IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite (structureSheafPushforward B S hS i)) ∧
         Sheaf.IsLocallySurjective (structureSharp B S hS i) ∧
         Epi (pushforwardStructureProjection B S hS i) ∧
-        (SheafOfModules.Submodule.ker
-          (pushforwardStructureProjection B S hS i)).toSheafOfModules.IsQuasicoherentOnSite) ∧
+        (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.Submodule.ker
+          (pushforwardStructureProjection B S hS i)).toSheafOfModules)) ∧
     (∀ Z : ClosedSubspaces B S hS X.obj,
       definingIdealSheaf B S hS X Z = SheafOfModules.Submodule.ker
         (pushforwardStructureProjection B S hS (ObjectProperty.homMk Z.val.ι :
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶ X))) ∧
     Set.BijOn (definingIdealSheaf B S hS X) Set.univ
-      {I | I.toSheafOfModules.IsQuasicoherentOnSite} ∧
+      {I | (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)} ∧
     (∀ Z W : ClosedSubspaces B S hS X.obj,
       Z ≤ W ↔ definingIdealSheaf B S hS X W ≤ definingIdealSheaf B S hS X Z) ∧
     ∀ (Z : ClosedSubspaces B S hS X.obj) {Y : AlgebraicSpaces B S hS} (h : Y ⟶ X),
@@ -252,3 +254,5 @@ theorem closedImmersion_quasicoherentIdeal_correspondence :
 end Tag03MB
 
 end AlgebraicGeometry.Space
+end
+end Stacks

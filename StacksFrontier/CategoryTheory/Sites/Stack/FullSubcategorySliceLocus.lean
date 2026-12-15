@@ -44,20 +44,22 @@ isomorphic to `x` because both carry strongly cartesian morphisms to `y` over th
 * [Stacks Project, Tag 04TU](https://stacks.math.columbia.edu/tag/04TU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type u₁} [Category.{v₁} D] {X : D} {Z : Type u₂} [Category.{v₂} Z]
 
 /-- **The comparison of the value of a point at the terminal object with the object it was built
 from is an isomorphism**: it is vertical, and in a category fibred in groupoids a vertical
 morphism is invertible. -/
-theorem isIso_slicePointUnit (p : Z ⥤ Over X) (hp : p.IsFiberedInGroupoids) (U : Over X) (z : Z)
+theorem isIso_slicePointUnit (p : Z ⥤ Over X) (hp : (IsFiberedInGroupoids p)) (U : Over X) (z : Z)
     (hz : p.obj z = U) :
     haveI : p.IsFibered := hp.isFibered
     IsIso (slicePointUnit p U z hz) :=
@@ -65,13 +67,13 @@ theorem isIso_slicePointUnit (p : Z ⥤ Over X) (hp : p.IsFiberedInGroupoids) (U
   have := isHomLift_slicePointUnit p U z hz
   have : p.IsStronglyCartesian (𝟙 U) (slicePointUnit p U z hz) :=
     hp.isStronglyCartesian_homLift _ _
-  IsStronglyCartesian.isIso_of_base_isIso (p := p) (f := 𝟙 U) _
+  Functor.IsStronglyCartesian.isIso_of_base_isIso (p := p) (f := 𝟙 U) _
 
 /-- **Every lift of `f : V ⟶ U` at an object `z` over `U` is isomorphic to the value at
 `Over.mk f.left` of the point of `p` attached to `z`.** Both carry strongly cartesian morphisms
 to `z` over `f`, the one for the point being the image of the canonical arrow to the terminal
 object followed by the comparison at the terminal object. -/
-theorem nonempty_iso_slicePointObj (p : Z ⥤ Over X) (hp : p.IsFiberedInGroupoids) {U : Over X}
+theorem nonempty_iso_slicePointObj (p : Z ⥤ Over X) (hp : (IsFiberedInGroupoids p)) {U : Over X}
     {z : Z} (hz : p.obj z = U) {V : Over X} (f : V ⟶ U) {w : Z} (ψ : w ⟶ z)
     (hψ : p.IsHomLift f ψ) :
     haveI : p.IsFibered := hp.isFibered
@@ -93,14 +95,14 @@ theorem nonempty_iso_slicePointObj (p : Z ⥤ Over X) (hp : p.IsFiberedInGroupoi
   have := hp.isStronglyCartesian_homLift f σ
   have := hψ
   have := hp.isStronglyCartesian_homLift f ψ
-  exact ⟨(IsCartesian.domainUniqueUpToIso p f σ ψ).symm⟩
+  exact ⟨(Functor.IsCartesian.domainUniqueUpToIso p f σ ψ).symm⟩
 
 /-- **A property described slicewise by an object of the slice is inherited along morphisms.**
 For `φ : x ⟶ y` with `P y`, read `P` at the point of `p` attached to `y`: it holds at the
 terminal object of `𝒟/(p y).left`, hence that object maps to the representing object `V`, hence
 so does the object named by the base of `φ`, and the value of the point there is isomorphic to
 `x`. -/
-theorem prop_of_hom_of_sliceLocus (p : Z ⥤ Over X) (hp : p.IsFiberedInGroupoids)
+theorem prop_of_hom_of_sliceLocus (p : Z ⥤ Over X) (hp : (IsFiberedInGroupoids p))
     (P : ObjectProperty Z) [P.IsClosedUnderIsomorphisms]
     (hloc : ∀ (U : Over X) (W : Over U.left ⥤ Z), W ⋙ p = Over.map U.hom →
       ∃ V : Over U.left, ∀ T : Over U.left, Nonempty (T ⟶ V) ↔ P (W.obj T))
@@ -132,9 +134,9 @@ property inherited along morphisms is fibred in groupoids.** Existence of lifts 
 one, whose source has the property by hypothesis; the fill-in clause needs no condition on the
 property at all (`CategoryTheory.uniqueLift_restrict`). -/
 theorem isFiberedInGroupoids_restrict_of_hom {𝒮 : Type u₁} [Category.{v₁} 𝒮]
-    (p : Z ⥤ 𝒮) (hp : p.IsFiberedInGroupoids) (P : ObjectProperty Z)
+    (p : Z ⥤ 𝒮) (hp : (IsFiberedInGroupoids p)) (P : ObjectProperty Z)
     (hP : ∀ {a b : Z}, (a ⟶ b) → P b → P a) :
-    (Functor.restrict p P).IsFiberedInGroupoids where
+    (IsFiberedInGroupoids (Functor.restrict p P)) where
   exists_lift f A hA := by
     obtain ⟨z, θ, hθ⟩ := hp.exists_lift f A.obj hA
     exact ⟨⟨z, hP θ A.property⟩,
@@ -146,3 +148,4 @@ theorem isFiberedInGroupoids_restrict_of_hom {𝒮 : Type u₁} [Category.{v₁}
 end CategoryTheory.Functor
 
 end
+end Stacks

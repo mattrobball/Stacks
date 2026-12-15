@@ -66,7 +66,7 @@ functor sends the isomorphism to an isomorphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.ExtendedAlternatingCech (data restrictedModule restrictedModuleSection)
+open _root_.Stacks.AlgebraicGeometry.ExtendedAlternatingCech (data restrictedModule restrictedModuleSection)
 open Stacks.Perfect.ExtendedAlternatingCech (extendedAlternatingCech)
 open scoped AlgebraicGeometry
 

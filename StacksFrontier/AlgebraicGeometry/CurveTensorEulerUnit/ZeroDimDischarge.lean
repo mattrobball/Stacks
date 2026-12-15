@@ -35,15 +35,17 @@ the given proof into the instance slot, so that the two Euler characteristics ar
 * [Stacks Project, Tag 01YH](https://stacks.math.columbia.edu/tag/01YH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **[Stacks, Tag 0AYV] from Tag 02O6 and the Tag 01YH dévissage alone.** For `ℰ` finite
 locally free of rank `n` and `ℱ` coherent on a proper curve over a field,
@@ -54,22 +56,22 @@ This is
 its hypothesis `h0AYT` discharged by
 `AlgebraicGeometry.exists_eulerCharacteristic_tensorSheaf_eq_mul_of_isFiniteLocallyFreeOfRank`. -/
 theorem exists_eulerCharacteristic_tensorSheaf_curveDegree_of_h02O6_of_hdev
-    [IsCurve k f] [IsProper f] (E : X.Modules) (n : ℕ)
+    [IsCurve k f] [AlgebraicGeometry.IsProper f] (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (h02O6 : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (h02O6 : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m, FiniteDimensional k (cohomologyOverField k f G m))
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
-    (F : X.Modules) [SheafOfModules.IsCoherent F] :
-    ∃ h : ((((Stacks.SheafOfModules.Tensor.sheafTensor
-      ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))).IsCoherent,
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F] :
+    ∃ h : (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
+      ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F)))),
       @eulerCharacteristic k _ X f _ ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))) h =
         (Scheme.Modules.fiberRank F (genericPoint X) : ℤ) *
@@ -84,3 +86,4 @@ theorem exists_eulerCharacteristic_tensorSheaf_curveDegree_of_h02O6_of_hdev
 end AlgebraicGeometry
 
 end
+end Stacks

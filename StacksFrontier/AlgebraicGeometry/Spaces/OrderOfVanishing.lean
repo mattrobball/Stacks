@@ -75,9 +75,10 @@ vanishing is evaluated at a rational function.
 * [Stacks Project, Tag 0ENL](https://stacks.math.columbia.edu/tag/0ENL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped nonZeroDivisors
 
 universe u
@@ -85,6 +86,7 @@ universe u
 /-! ### The order of vanishing on a total ring of fractions -/
 
 namespace Ring
+open scoped _root_.Ring
 
 variable (R : Type*) [CommRing R] [IsNoetherianRing R] [Ring.KrullDimLE 1 R] [Nontrivial R]
 variable {K : Type*} [CommRing K] [Algebra R K] [IsFractionRing R K]
@@ -93,13 +95,13 @@ variable {K : Type*} [CommRing K] [Algebra R K] [IsFractionRing R K]
 dimension at most one: the extension of `Ring.ordMonoidWithZeroHom` along the localization map
 at the nonzerodivisors of `R`. -/
 noncomputable def ordTotalFrac : K →*₀ WithZero (Multiplicative ℤ) :=
-  (IsLocalization.toLocalizationMap (nonZeroDivisors R) K).lift₀ (ordMonoidWithZeroHom R)
-    (ordMonoidWithZeroHom_isUnit R)
+  (IsLocalization.toLocalizationMap (nonZeroDivisors R) K).lift₀ (Ring.ordMonoidWithZeroHom R)
+    (Ring.ordMonoidWithZeroHom_isUnit R)
 
 /-- On an element of `R` the order of vanishing of the total ring of fractions is the order of
 vanishing of `R`. -/
 theorem ordTotalFrac_algebraMap (x : R) :
-    ordTotalFrac R (algebraMap R K x) = ordMonoidWithZeroHom R x :=
+    ordTotalFrac R (algebraMap R K x) = Ring.ordMonoidWithZeroHom R x :=
   Submonoid.LocalizationMap.lift_eq ..
 
 /-- The integer-valued order of vanishing of a unit `x` of a total ring of fractions `K` of a
@@ -128,7 +130,7 @@ theorem ordTotalFracInt_algebraMap (r : R) (hr : r ∈ nonZeroDivisors R) :
       ((Ring.ord R r).toNat : ℤ) := by
   refine Multiplicative.ofAdd.injective (WithZero.coe_injective ?_)
   rw [coe_ofAdd_ordTotalFracInt, ordTotalFrac_algebraMap]
-  exact ordMonoidWithZeroHom_eq_coe R hr (ENat.natCast_toNat (ord_ne_top hr)).symm
+  exact Ring.ordMonoidWithZeroHom_eq_coe R hr (ENat.natCast_toNat (Ring.ord_ne_top hr)).symm
 
 /-- The order of vanishing of a unit does not depend on the proof that it is a unit, nor on the
 representative of the element. -/
@@ -158,8 +160,9 @@ end Ring
 /-! ### The order of vanishing along a prime divisor -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -231,3 +234,4 @@ theorem PrimeDivisor.ord_mk'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

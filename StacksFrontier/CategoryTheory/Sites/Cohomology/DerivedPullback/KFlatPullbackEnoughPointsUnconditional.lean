@@ -163,7 +163,7 @@ This declaration carries no tag: `PullbackStalkBaseChange` is a hypothesis Stack
 have and no declaration in this development inhabits, so it is a weakening.  See the
 implementation notes for what inhabiting it needs. -/
 theorem kFlat_pullbackComplex_of_enoughPoints (f : AlgebraicGeometry.RingedToposSiteHom X Y)
-    (hX : X.J.HasConservativeFamily.{u}) (h05V5 : PullbackStalkBaseChange f)
+    (hX : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} X.J)) (h05V5 : PullbackStalkBaseChange f)
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat Y.O K) :
     Stacks.SheafOfModules.IsKFlat X.O ((KFlatPullback.pullbackComplex f).obj K) :=

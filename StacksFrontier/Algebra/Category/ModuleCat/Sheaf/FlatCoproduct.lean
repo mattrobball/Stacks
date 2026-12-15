@@ -121,7 +121,7 @@ instance preservesColimitsOfShape_sheafTensor_flip (O : Sheaf J CommRingCat.{max
     (Tensor.sheafTensor.{u, v, max u v, max u v, max u v} O).flip
     K fun G ↦ by
     rw [flip_comp_evaluation]
-    exact ⟨fun {diagram} ↦ _root_.SheafOfModules.preservesColimitsOfSize_sheafTensor_obj
+    exact ⟨fun {diagram} ↦ preservesColimitsOfSize_sheafTensor_obj
       O G diagram⟩
 
 end Sheaf

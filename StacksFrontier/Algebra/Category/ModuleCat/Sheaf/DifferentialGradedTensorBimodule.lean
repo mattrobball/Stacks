@@ -47,13 +47,15 @@ left, commuting with the right action, gives the left action `a (x ⊗ y) = (a x
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a w w' w'' z s v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -597,3 +599,4 @@ end DifferentialGradedBimodule
 end SheafOfModules
 
 end
+end Stacks

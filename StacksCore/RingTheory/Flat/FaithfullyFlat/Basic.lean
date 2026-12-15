@@ -9,6 +9,7 @@ both `E` and `F` embed compatibly with the structure maps from `K`. The Lean
 statement is more general (it asks only for `[Nontrivial (E ⊗[K] F)]`), which is
 automatic in the field case via `Module.FaithfullyFlat.lTensor_nontrivial`. -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -30,3 +31,4 @@ theorem exists_common_extension (K : Type u) (E : Type v) (F : Type w) [CommSemi
   refine ⟨E ⊗[K] F ⧸ m, Ideal.Quotient.field m, ?_, ?_, ?_, ?_, ?_⟩ <;> infer_instance
 
 end
+end Stacks

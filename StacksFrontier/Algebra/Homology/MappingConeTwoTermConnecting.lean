@@ -68,9 +68,10 @@ nose.
   homotopy of a tower of rings, which is the morphism the zig-zag is written against.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Category
 open CategoryTheory.Preadditive
 
 universe w v u
@@ -78,6 +79,7 @@ universe w v u
 noncomputable section
 
 namespace CochainComplex.mappingCone
+open scoped _root_.CochainComplex _root_.CochainComplex.mappingCone
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] {L M : CochainComplex 𝒜 ℤ} (g : L ⟶ M)
 
@@ -89,16 +91,16 @@ theorem rel_shift : (-1 : ℤ) + 0 = -1 := by omega
 /-- The cycles of `M` in degree `-1`, included into `M^{-1}` and then into the cone, are a cycle
 of the cone in degree `-1`. -/
 theorem iCycles_comp_inr_comp_d :
-    (M.iCycles (-1) ≫ (inr g).f (-1)) ≫ (mappingCone g).d (-1) 0 = 0 := by
-  rw [Category.assoc, inr_f_d, ← Category.assoc, HomologicalComplex.iCycles_d, zero_comp]
+    (M.iCycles (-1) ≫ (_root_.CochainComplex.mappingCone.inr g).f (-1)) ≫ (_root_.CochainComplex.mappingCone g).d (-1) 0 = 0 := by
+  rw [Category.assoc, _root_.CochainComplex.mappingCone.inr_f_d, ← Category.assoc, HomologicalComplex.iCycles_d, zero_comp]
 
 /-- The map induced by the right inclusion of the cone on cycles in degree `-1` is the lift of
 the inclusion of the cycles of `M`. -/
 theorem cyclesMap_inr :
-    HomologicalComplex.cyclesMap (inr g) (-1) =
-      (mappingCone g).liftCycles (M.iCycles (-1) ≫ (inr g).f (-1)) 0
+    HomologicalComplex.cyclesMap (_root_.CochainComplex.mappingCone.inr g) (-1) =
+      (_root_.CochainComplex.mappingCone g).liftCycles (M.iCycles (-1) ≫ (_root_.CochainComplex.mappingCone.inr g).f (-1)) 0
         (by rw [CochainComplex.next]; omega) (iCycles_comp_inr_comp_d g) := by
-  rw [← cancel_mono ((mappingCone g).iCycles (-1)), HomologicalComplex.cyclesMap_i,
+  rw [← cancel_mono ((_root_.CochainComplex.mappingCone g).iCycles (-1)), HomologicalComplex.cyclesMap_i,
     HomologicalComplex.liftCycles_i]
 
 variable [IsIso (g.f 0)]
@@ -117,18 +119,18 @@ theorem homologyπ_comp_coneHomologyConnecting_comp_shiftedHomologyZeroIsoCokern
       M.iCycles (-1) ≫ cokernel.π (g.f (-1)) := by
   have h1 : CochainComplex.coneHomologyConnecting g (-1) 0 rel_shift ≫
       (shiftedHomologyZeroIsoCokernel g hL hM).hom =
-      HomologicalComplex.homologyMap (inr g) (-1) ≫
+      HomologicalComplex.homologyMap (_root_.CochainComplex.mappingCone.inr g) (-1) ≫
         (homologyNegOneIsoCokernel g hL hM).hom := by
     rw [CochainComplex.coneHomologyConnecting, shiftedHomologyZeroIsoCokernel, Iso.trans_hom,
       Category.assoc, Iso.inv_hom_id_assoc]
   rw [h1, HomologicalComplex.homologyπ_naturality_assoc, cyclesMap_inr,
     liftCycles_homologyπ_comp_homologyNegOneIsoCokernel g hL hM _
       (iCycles_comp_inr_comp_d g),
-    Category.assoc (HomologicalComplex.iCycles M (-1)) ((inr g).f (-1)), inr_f_snd_v,
+    Category.assoc (HomologicalComplex.iCycles M (-1)) ((_root_.CochainComplex.mappingCone.inr g).f (-1)), _root_.CochainComplex.mappingCone.inr_f_snd_v,
     Category.comp_id]
 
 variable {P : CochainComplex 𝒜 ℤ}
-  (c : P ⟶ (CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj (mappingCone g))
+  (c : P ⟶ (CategoryTheory.shiftFunctor (CochainComplex 𝒜 ℤ) (-1 : ℤ)).obj (_root_.CochainComplex.mappingCone g))
 
 /-- The morphism of cokernels `coker (d_P^{-1}) ⟶ coker (g^{-1})` induced by the degree `0`
 component of `c` read against the second projection of the cone.  For the canonical map of
@@ -143,7 +145,7 @@ abbrev cokernelDescShiftedSndZero (hM : IsZero (M.X (-2))) :
 private theorem cokernelDescShiftedSndZero_eq (hL : IsZero (L.X 1)) (hM : IsZero (M.X (-2)))
     (hP : IsZero (P.X 1)) :
     cokernelDescShiftedSndZero g c hM =
-      (P.homologyZeroIsoCokernel hP).inv ≫ HomologicalComplex.homologyMap c 0 ≫
+      ((homologyZeroIsoCokernel P hP)).inv ≫ HomologicalComplex.homologyMap c 0 ≫
         (shiftedHomologyZeroIsoCokernel g hL hM).hom :=
   (homologyMap_zero_eq_cokernelDesc g c hL hM hP).symm
 
@@ -167,10 +169,10 @@ theorem homologyπ_comp_connecting_comp_cokernelDesc (hL : IsZero (L.X 1))
     (hM : IsZero (M.X (-2))) (hP : IsZero (P.X 1))
     [IsIso (HomologicalComplex.homologyMap c 0)] :
     M.homologyπ (-1) ≫ CochainComplex.coneHomologyConnecting g (-1) 0 rel_shift ≫
-          inv (HomologicalComplex.homologyMap c 0) ≫ (P.homologyZeroIsoCokernel hP).hom ≫
+          inv (HomologicalComplex.homologyMap c 0) ≫ ((homologyZeroIsoCokernel P hP)).hom ≫
         cokernelDescShiftedSndZero g c hM =
       M.iCycles (-1) ≫ cokernel.π (g.f (-1)) := by
-  have h : inv (HomologicalComplex.homologyMap c 0) ≫ (P.homologyZeroIsoCokernel hP).hom ≫
+  have h : inv (HomologicalComplex.homologyMap c 0) ≫ ((homologyZeroIsoCokernel P hP)).hom ≫
       cokernelDescShiftedSndZero g c hM = (shiftedHomologyZeroIsoCokernel g hL hM).hom := by
     rw [cokernelDescShiftedSndZero_eq g c hL hM hP, Iso.hom_inv_id_assoc,
       IsIso.inv_hom_id_assoc]
@@ -194,23 +196,23 @@ theorem cycle_comp_connecting (hL : IsZero (L.X 1)) (hM : IsZero (M.X (-2)))
     (hrel : ξ ≫ M.iCycles (-1) = ω ≫ shiftedSndZero g c + ζ ≫ g.f (-1)) :
     ξ ≫ M.homologyπ (-1) ≫ CochainComplex.coneHomologyConnecting g (-1) 0 rel_shift ≫
         inv (HomologicalComplex.homologyMap c 0) =
-      ω ≫ P.toHomologyZero hP := by
+      ω ≫ (toHomologyZero P hP) := by
   have := isIso_cokernelDescShiftedSndZero g c hL hM hP
-  rw [← cancel_mono ((P.homologyZeroIsoCokernel hP).hom ≫ cokernelDescShiftedSndZero g c hM)]
+  rw [← cancel_mono (((homologyZeroIsoCokernel P hP)).hom ≫ cokernelDescShiftedSndZero g c hM)]
   calc (ξ ≫ M.homologyπ (-1) ≫ CochainComplex.coneHomologyConnecting g (-1) 0 rel_shift ≫
           inv (HomologicalComplex.homologyMap c 0)) ≫
-        (P.homologyZeroIsoCokernel hP).hom ≫ cokernelDescShiftedSndZero g c hM
+        ((homologyZeroIsoCokernel P hP)).hom ≫ cokernelDescShiftedSndZero g c hM
       = ξ ≫ (M.homologyπ (-1) ≫ CochainComplex.coneHomologyConnecting g (-1) 0 rel_shift ≫
             inv (HomologicalComplex.homologyMap c 0) ≫
-              (P.homologyZeroIsoCokernel hP).hom ≫ cokernelDescShiftedSndZero g c hM) := by
+              ((homologyZeroIsoCokernel P hP)).hom ≫ cokernelDescShiftedSndZero g c hM) := by
         simp only [Category.assoc]
     _ = (ξ ≫ M.iCycles (-1)) ≫ cokernel.π (g.f (-1)) := by
         rw [homologyπ_comp_connecting_comp_cokernelDesc g c hL hM hP, Category.assoc]
     _ = ω ≫ shiftedSndZero g c ≫ cokernel.π (g.f (-1)) := by
         rw [hrel, add_comp, Category.assoc, Category.assoc, cokernel.condition, comp_zero,
           add_zero]
-    _ = (ω ≫ P.toHomologyZero hP) ≫
-        (P.homologyZeroIsoCokernel hP).hom ≫ cokernelDescShiftedSndZero g c hM := by
+    _ = (ω ≫ (toHomologyZero P hP)) ≫
+        ((homologyZeroIsoCokernel P hP)).hom ≫ cokernelDescShiftedSndZero g c hM := by
         rw [Category.assoc, CochainComplex.toHomologyZero_comp_homologyZeroIsoCokernel_assoc,
           cokernel.π_desc]
 
@@ -234,24 +236,24 @@ theorem cycle_connecting_apply
       F.map (shiftedSndZero g c) ω + F.map (g.f (-1)) ζ) :
     F.map (M.homologyπ (-1) ≫ CochainComplex.coneHomologyConnecting g (-1) 0 rel_shift ≫
         inv (HomologicalComplex.homologyMap c 0)) ξ =
-      F.map (P.toHomologyZero hP) ω := by
+      F.map ((toHomologyZero P hP)) ω := by
   have := isIso_cokernelDescShiftedSndZero g c hL hM hP
   have hcomp : ∀ {U V W : 𝒜} (φ : U ⟶ V) (ψ : V ⟶ W) (u : F.obj U),
       F.map (φ ≫ ψ) u = F.map ψ (F.map φ u) := fun φ ψ u => by simp
   have hA : (M.homologyπ (-1) ≫ CochainComplex.coneHomologyConnecting g (-1) 0 rel_shift ≫
         inv (HomologicalComplex.homologyMap c 0)) ≫
-          (P.homologyZeroIsoCokernel hP).hom ≫ cokernelDescShiftedSndZero g c hM =
+          ((homologyZeroIsoCokernel P hP)).hom ≫ cokernelDescShiftedSndZero g c hM =
       M.iCycles (-1) ≫ cokernel.π (g.f (-1)) := by
     simpa only [Category.assoc] using homologyπ_comp_connecting_comp_cokernelDesc g c hL hM hP
-  have hB : P.toHomologyZero hP ≫
-        (P.homologyZeroIsoCokernel hP).hom ≫ cokernelDescShiftedSndZero g c hM =
+  have hB : (toHomologyZero P hP) ≫
+        ((homologyZeroIsoCokernel P hP)).hom ≫ cokernelDescShiftedSndZero g c hM =
       shiftedSndZero g c ≫ cokernel.π (g.f (-1)) := by
     rw [← Category.assoc, CochainComplex.toHomologyZero_comp_homologyZeroIsoCokernel,
       cokernel.π_desc]
   have hinj : Function.Injective
-      (F.map ((P.homologyZeroIsoCokernel hP).hom ≫ cokernelDescShiftedSndZero g c hM)) := by
+      (F.map (((homologyZeroIsoCokernel P hP)).hom ≫ cokernelDescShiftedSndZero g c hM)) := by
     refine Function.LeftInverse.injective
-      (g := F.map (inv ((P.homologyZeroIsoCokernel hP).hom ≫
+      (g := F.map (inv (((homologyZeroIsoCokernel P hP)).hom ≫
         cokernelDescShiftedSndZero g c hM))) fun u => ?_
     rw [← hcomp, IsIso.hom_inv_id, F.map_id]
     rfl
@@ -268,3 +270,4 @@ end CochainComplex.mappingCone
 end
 
 end
+end Stacks

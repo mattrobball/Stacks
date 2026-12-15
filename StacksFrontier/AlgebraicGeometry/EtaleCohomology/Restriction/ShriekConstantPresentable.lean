@@ -91,15 +91,17 @@ The two coproduct instances are given the priority they have in
 * [Stacks Project, Tag 09Z4](https://stacks.math.columbia.edu/tag/09Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t vA uA v u v' u' r s
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Maps out of the free rank-one module are its elements.** The isomorphism of functors sending
 a linear map to the image of the generator; its inverse sends an element to the linear map it
@@ -152,6 +154,7 @@ public def uliftFunctorSelfIso (R : Type r) [Ring R] :
 end ModuleCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /-- **Extension by zero of a constant sheaf preserves finite presentability.** Let `π` be a
 continuous functor from a site with a terminal object `T` to another site. The sheaf pullback along
@@ -204,6 +207,7 @@ public theorem exists_isFinitelyPresentable_sheafPullback_constantSheaf_bot {C :
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Composition with `U ⟶ X` carries the terminal object of the small étale site of `U` to
 `U`.** The terminal object is `U` with its identity structure morphism, and composing that identity
@@ -225,15 +229,15 @@ composite left adjoint producing `AlgebraicGeometry.moduleShriekConstant` is sec
 those commute with filtered colimits. -/
 public theorem isFinitelyPresentable_moduleShriekConstant (B : BigEtaleSite.{u}) (X : B.Scheme)
     (R : Type (u + 1)) [CommRing R] (U : SmallEtale B X.obj X.property)
-    (H : (SmallEtale.topology B X.obj X.property).HasFiniteQuasiCompactCoverings U) :
+    (H : (CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings (SmallEtale.topology B X.obj X.property) U)) :
     IsFinitelyPresentable.{u + 1} (moduleShriekConstant.{u, u + 1, u + 1} B X R U) := by
   let := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B X R
   let := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B U.obj.left R
   let := ModuleCat.isFinitelyPresentable_uliftSelf.{u + 1, u + 1} R
-  refine Sheaf.isFinitelyPresentable_sheafPullback_constantSheaf
+  refine CategoryTheory.Sheaf.isFinitelyPresentable_sheafPullback_constantSheaf
     (smallEtalePostcompose B X.obj X.property U) _ _ _
     (SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property) _ ?_
-  have h := Sheaf.preservesFilteredColimitsOfSize_sheafSections_moduleCat.{u + 1, u, u + 1}
+  have h := CategoryTheory.Sheaf.preservesFilteredColimitsOfSize_sheafSections_moduleCat.{u + 1, u, u + 1}
     (SmallEtale.topology B X.obj X.property) R H
   refine ⟨fun {I} _ _ => ?_⟩
   exact preservesColimitsOfShape_of_natIso
@@ -254,7 +258,7 @@ proved here. -/
 public theorem isFinitelyPresentable_of_hasFiniteShriekPresentation (B : BigEtaleSite.{u})
     (X : B.Scheme) (R : Type (u + 1)) [CommRing R]
     (P : SmallEtale B X.obj X.property → Prop)
-    (hP : ∀ W, P W → (SmallEtale.topology B X.obj X.property).HasFiniteQuasiCompactCoverings W)
+    (hP : ∀ W, P W → (CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings (SmallEtale.topology B X.obj X.property) W))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
     (h : HasFiniteShriekPresentation.{u, u + 1, u + 1} B X R P F) :
     IsFinitelyPresentable.{u + 1} F := by
@@ -268,7 +272,7 @@ public theorem isFinitelyPresentable_of_hasFiniteShriekPresentation (B : BigEtal
         ((Discrete.functor fun i => moduleShriekConstant.{u, u + 1, u + 1} B X R (W i)).obj j) := by
       rintro ⟨i⟩
       exact isFinitelyPresentable_moduleShriekConstant B X R (W i) (hP _ (hW i))
-    exact isFinitelyPresentable_of_isColimit_of_finCategory _ (colimit.isColimit _)
+    exact CategoryTheory.isFinitelyPresentable_of_isColimit_of_finCategory _ (colimit.isColimit _)
   have h0 := hsig V hV
   have h1 := hsig U hU
   have hcoker : IsFinitelyPresentable.{u + 1} (cokernel f) := by
@@ -276,7 +280,7 @@ public theorem isFinitelyPresentable_of_hasFiniteShriekPresentation (B : BigEtal
       rintro (_ | _)
       · exact h0
       · exact h1
-    exact isFinitelyPresentable_of_isColimit_of_finCategory _
+    exact CategoryTheory.isFinitelyPresentable_of_isColimit_of_finCategory _
       (colimit.isColimit (parallelPair f 0))
   let eF : cokernel f ≅ F :=
     (sheafToPresheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R)).preimageIso
@@ -316,3 +320,4 @@ public theorem exists_isFinitelyPresentable_moduleSheaf (B : BigEtaleSite.{u}) (
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,11 +33,13 @@ additivity of `AdicCompletion.map`.
   uncompleted modules, which together with `R^∧`-linearity pins it down on a dense subgroup.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {R : Type u} [CommRing R] (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M]
   (N : Type w) [AddCommGroup N] [Module R N]
@@ -45,13 +47,13 @@ variable {R : Type u} [CommRing R] (I : Ideal R) (M : Type v) [AddCommGroup M] [
 /-- The pair of the completed projections, `(M × N)^∧ → M^∧ × N^∧`. -/
 public def prodFst : AdicCompletion I (M × N) →ₗ[AdicCompletion I R]
     AdicCompletion I M × AdicCompletion I N :=
-  (map I (LinearMap.fst R M N)).prod (map I (LinearMap.snd R M N))
+  (_root_.AdicCompletion.map I (LinearMap.fst R M N)).prod (_root_.AdicCompletion.map I (LinearMap.snd R M N))
 
 /-- The sum of the completed inclusions, `M^∧ × N^∧ → (M × N)^∧`. -/
 public def prodInl : AdicCompletion I M × AdicCompletion I N →ₗ[AdicCompletion I R]
     AdicCompletion I (M × N) :=
-  (map I (LinearMap.inl R M N)).comp (LinearMap.fst _ _ _) +
-    (map I (LinearMap.inr R M N)).comp (LinearMap.snd _ _ _)
+  (_root_.AdicCompletion.map I (LinearMap.inl R M N)).comp (LinearMap.fst _ _ _) +
+    (_root_.AdicCompletion.map I (LinearMap.inr R M N)).comp (LinearMap.snd _ _ _)
 
 /-- **Adic completion commutes with a binary product.**  The two factors may live in different
 universes, which is why this is not an instance of `AdicCompletion.piEquivOfFintype`. -/
@@ -60,47 +62,48 @@ public def prodEquiv : AdicCompletion I (M × N) ≃ₗ[AdicCompletion I R]
   LinearEquiv.ofLinearMap (prodFst I M N) (prodInl I M N)
     (by
       refine LinearMap.ext fun x ↦ Prod.ext ?_ ?_
-      · change map I (LinearMap.fst R M N)
-            (map I (LinearMap.inl R M N) x.1 + map I (LinearMap.inr R M N) x.2) = x.1
-        rw [map_add, ← LinearMap.comp_apply, ← LinearMap.comp_apply, map_comp, map_comp,
+      · change _root_.AdicCompletion.map I (LinearMap.fst R M N)
+            (_root_.AdicCompletion.map I (LinearMap.inl R M N) x.1 + _root_.AdicCompletion.map I (LinearMap.inr R M N) x.2) = x.1
+        rw [map_add, ← LinearMap.comp_apply, ← LinearMap.comp_apply, _root_.AdicCompletion.map_comp, _root_.AdicCompletion.map_comp,
           show (LinearMap.fst R M N).comp (LinearMap.inl R M N) = LinearMap.id from rfl,
-          show (LinearMap.fst R M N).comp (LinearMap.inr R M N) = 0 from rfl, map_id, map_zero]
+          show (LinearMap.fst R M N).comp (LinearMap.inr R M N) = 0 from rfl, _root_.AdicCompletion.map_id, _root_.AdicCompletion.map_zero]
         simp
-      · change map I (LinearMap.snd R M N)
-            (map I (LinearMap.inl R M N) x.1 + map I (LinearMap.inr R M N) x.2) = x.2
-        rw [map_add, ← LinearMap.comp_apply, ← LinearMap.comp_apply, map_comp, map_comp,
+      · change _root_.AdicCompletion.map I (LinearMap.snd R M N)
+            (_root_.AdicCompletion.map I (LinearMap.inl R M N) x.1 + _root_.AdicCompletion.map I (LinearMap.inr R M N) x.2) = x.2
+        rw [map_add, ← LinearMap.comp_apply, ← LinearMap.comp_apply, _root_.AdicCompletion.map_comp, _root_.AdicCompletion.map_comp,
           show (LinearMap.snd R M N).comp (LinearMap.inl R M N) = 0 from rfl,
-          show (LinearMap.snd R M N).comp (LinearMap.inr R M N) = LinearMap.id from rfl, map_id,
-          map_zero]
+          show (LinearMap.snd R M N).comp (LinearMap.inr R M N) = LinearMap.id from rfl, _root_.AdicCompletion.map_id,
+          _root_.AdicCompletion.map_zero]
         simp)
     (by
       refine LinearMap.ext fun x ↦ ?_
-      change map I (LinearMap.inl R M N) (map I (LinearMap.fst R M N) x) +
-        map I (LinearMap.inr R M N) (map I (LinearMap.snd R M N) x) = x
-      rw [← LinearMap.comp_apply, ← LinearMap.comp_apply, map_comp, map_comp,
+      change _root_.AdicCompletion.map I (LinearMap.inl R M N) (_root_.AdicCompletion.map I (LinearMap.fst R M N) x) +
+        _root_.AdicCompletion.map I (LinearMap.inr R M N) (_root_.AdicCompletion.map I (LinearMap.snd R M N) x) = x
+      rw [← LinearMap.comp_apply, ← LinearMap.comp_apply, _root_.AdicCompletion.map_comp, _root_.AdicCompletion.map_comp,
         ← LinearMap.add_apply, ← map_add,
         show (LinearMap.inl R M N).comp (LinearMap.fst R M N) +
           (LinearMap.inr R M N).comp (LinearMap.snd R M N) = LinearMap.id from
           LinearMap.ext fun y ↦ Prod.ext (add_zero y.1) (zero_add y.2),
-        map_id]
+        _root_.AdicCompletion.map_id]
       rfl)
 
 /-- The splitting `prodEquiv` applies `AdicCompletion.map` of the two projections. -/
 @[simp] public theorem prodEquiv_apply (x : AdicCompletion I (M × N)) :
     prodEquiv I M N x =
-      (map I (LinearMap.fst R M N) x, map I (LinearMap.snd R M N) x) := rfl
+      (_root_.AdicCompletion.map I (LinearMap.fst R M N) x, _root_.AdicCompletion.map I (LinearMap.snd R M N) x) := rfl
 
 /-- The inverse of `prodEquiv` is the sum of `AdicCompletion.map` of the two inclusions. -/
 @[simp] public theorem prodEquiv_symm_apply
     (x : AdicCompletion I M × AdicCompletion I N) :
     (prodEquiv I M N).symm x =
-      map I (LinearMap.inl R M N) x.1 + map I (LinearMap.inr R M N) x.2 := rfl
+      _root_.AdicCompletion.map I (LinearMap.inl R M N) x.1 + _root_.AdicCompletion.map I (LinearMap.inr R M N) x.2 := rfl
 
 /-- The splitting is compatible with the canonical maps from the uncompleted modules. -/
 @[simp] public theorem prodEquiv_of (x : M × N) :
-    prodEquiv I M N (of I (M × N) x) = (of I M x.1, of I N x.2) :=
-  Prod.ext (map_of I _ x) (map_of I _ x)
+    prodEquiv I M N (_root_.AdicCompletion.of I (M × N) x) = (_root_.AdicCompletion.of I M x.1, _root_.AdicCompletion.of I N x.2) :=
+  Prod.ext (_root_.AdicCompletion.map_of I _ x) (_root_.AdicCompletion.map_of I _ x)
 
 end AdicCompletion
 
 end
+end Stacks

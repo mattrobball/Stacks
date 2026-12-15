@@ -45,9 +45,10 @@ tag there; this file carries it for the smoothness assertion.
 * [Stacks Project, Tag 06L1](https://stacks.math.columbia.edu/tag/06L1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -182,7 +183,7 @@ private theorem isSmooth_of_vertical_natIso
 private theorem isSmooth_comp_basedEquivalence
     {𝓧 𝓨 : BasedCategory.{vZ, uZ} (ArtinianLocalAlgCat.{u, v, w} Λ k)}
     {𝓩 : BasedCategory.{vW, uW} (ArtinianLocalAlgCat.{u, v, w} Λ k)}
-    (E : BasedCategory.Equivalence 𝓧 𝓨)
+    (E : CategoryTheory.BasedCategory.Equivalence 𝓧 𝓨)
     (g : BasedFunctor 𝓨 𝓩)
     (hg : IsSmooth g) :
     IsSmooth (BasedFunctor.comp E.functor g) := by
@@ -428,13 +429,13 @@ private def twoFibreProductSwapBased
     {C : Type u} [Category.{v} C]
     (pX : X ⥤ C) (pS : S ⥤ C)
     (F : X ⥤ S) :
-    BasedCategory.Equivalence
+    CategoryTheory.BasedCategory.Equivalence
       (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor pX pX pS F F))
+        (CategoryTheory.TwoFibreProductOver.structureFunctor pX pX pS F F))
       (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor pX pX pS F F)) := by
-  let swapObj : TwoFibreProductOver pX pX pS F F →
-      TwoFibreProductOver pX pX pS F F := fun P => {
+        (CategoryTheory.TwoFibreProductOver.structureFunctor pX pX pS F F)) := by
+  let swapObj : CategoryTheory.TwoFibreProductOver pX pX pS F F →
+      CategoryTheory.TwoFibreProductOver pX pX pS F F := fun P => {
     base := P.base
     x := P.y
     y := P.x
@@ -445,8 +446,8 @@ private def twoFibreProductSwapBased
       let : pS.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
       exact IsHomLift.lift_id_inv pS P.base P.iso
   }
-  let swap : TwoFibreProductOver pX pX pS F F ⥤
-      TwoFibreProductOver pX pX pS F F := {
+  let swap : CategoryTheory.TwoFibreProductOver pX pX pS F F ⥤
+      CategoryTheory.TwoFibreProductOver pX pX pS F F := {
     obj := swapObj
     map := fun {P Q} g => {
       hbase := g.hbase
@@ -467,13 +468,13 @@ private def twoFibreProductSwapBased
     }
     map_id := by
       intro P
-      apply TwoFibreProductOver.Hom.ext' <;> rfl
+      apply CategoryTheory.TwoFibreProductOver.Hom.ext' <;> rfl
     map_comp := by
       intro P Q R g h
-      apply TwoFibreProductOver.Hom.ext' <;> rfl
+      apply CategoryTheory.TwoFibreProductOver.Hom.ext' <;> rfl
   }
   let Q := BasedCategory.ofFunctor
-    (TwoFibreProductOver.structureFunctor pX pX pS F F)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor pX pX pS F F)
   let e : Q ⥤ᵇ Q := {
     toFunctor := swap
     w := rfl
@@ -551,9 +552,9 @@ theorem isSmooth_presentationGroupoid
   by
     classical
     let P := presentationGroupoid p U f.toFunctor f.w hp
-    let : Category (TwoFibreProductOver
+    let : Category (CategoryTheory.TwoFibreProductOver
         (Functor.Elements.π U) (Functor.Elements.π U) p f.toFunctor f.toFunctor) :=
-      TwoFibreProductOver.instCategory
+      CategoryTheory.TwoFibreProductOver.instCategory
     let Q := twoFibreProductBasedCategory f f
     let snd := twoFibreProductSnd f f
     let e : BasedFunctor (BasedCategory.ofFunctor (Functor.Elements.π P.arrows)) Q :=
@@ -577,9 +578,9 @@ theorem isSmooth_presentationGroupoid
     let eswap := twoFibreProductSwapBased (pX := Functor.Elements.π U)
       (pS := p) (F := f.toFunctor)
     let fst : BasedFunctor Q (BasedCategory.ofFunctor (Functor.Elements.π U)) :=
-      { toFunctor := TwoFibreProductOver.fst
+      { toFunctor := CategoryTheory.TwoFibreProductOver.fst
           (Functor.Elements.π U) (Functor.Elements.π U) p f.toFunctor f.toFunctor
-        w := TwoFibreProductOver.fst_comp_eq }
+        w := CategoryTheory.TwoFibreProductOver.fst_comp_eq }
     have hfst : IsSmooth fst := isSmooth_comp_basedEquivalence eswap snd hsnd
     let htar := isSmooth_comp_equivalence_elements (R := P.arrows) (𝓨 := Q)
       P.fibreProductEquivalence P.fibreProductOverBase fst hfst
@@ -599,3 +600,4 @@ theorem isSmooth_presentationGroupoid
 end Deformation
 
 end
+end Stacks

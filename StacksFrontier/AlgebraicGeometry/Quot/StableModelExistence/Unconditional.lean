@@ -14,6 +14,7 @@ the existence half of Stacks 0E97, proved with no further input: it is
 `Stacks.Models.StableModelExistence.input2`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -26,3 +27,4 @@ theorem AlgebraicGeometry.existsIsoOfStableModels (B : BigFppfSite.{u})
   existsIsoOfStableModels_of_input2 B hZ g Stacks.Models.StableModelExistence.input2
 
 end
+end Stacks

@@ -60,7 +60,7 @@ comparison between the two, not a third account of the tag.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d u
 

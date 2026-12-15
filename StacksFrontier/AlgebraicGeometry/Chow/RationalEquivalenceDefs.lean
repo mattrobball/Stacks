@@ -107,7 +107,7 @@ theorem closedSubschemeCycleCoeff_locallyFiniteSupport (C : ChowSituation.{u})
     LocallyFiniteSupport (closedSubschemeCycleCoeff C f i k) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   intro x
-  obtain ⟨U, hU, hfin⟩ := (locallyFinite_irreducibleComponents_image i).comp_injective
+  obtain ⟨U, hU, hfin⟩ := (AlgebraicGeometry.locallyFinite_irreducibleComponents_image i).comp_injective
     genericPoints.component_injective x
   refine ⟨U, hU, ?_⟩
   apply (hfin.image fun ξ : genericPoints Z => i ξ.val).subset
@@ -171,14 +171,14 @@ theorem cycleAssociatedToClosedSubscheme_apply_eq_zero (C : ChowSituation.{u})
 
 /-- The principal divisor of the inverse of a rational function is the negative of its principal
 divisor. -/
-theorem principalCycle_inv (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+theorem principalCycle_inv (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (f : X.functionField) : principalCycle X f⁻¹ = -principalCycle X f :=
   Function.locallyFinsuppWithin.ext fun z ↦ Scheme.ord_inv z f
 
 /-- The cycle on `X` obtained by pushing forward, along an integral closed subscheme `V ⊆ X`,
 the principal divisor of a nonzero rational function on `V`. -/
 def principalDivisorPushforward (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    [LocallyOfFiniteType p] (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g : (rationalFunctions V.subscheme)ˣ) : AlgebraicCycle X ℤ :=
   haveI : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ p)
@@ -202,7 +202,7 @@ theorem algebraicCycle_map_neg {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f]
 /-- The principal divisor of the inverse of a nonzero rational function on a closed subscheme
 pushes forward to the negative of the pushforward of its principal divisor. -/
 theorem principalDivisorPushforward_inv (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    [LocallyOfFiniteType p] (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g : (rationalFunctions V.subscheme)ˣ) :
     principalDivisorPushforward C p V hV g⁻¹ = -principalDivisorPushforward C p V hV g := by
   have : IsLocallyNoetherian V.subscheme :=
@@ -222,7 +222,7 @@ theorem principalDivisorPushforward_inv (C : ChowSituation.{u}) {X : Scheme.{u}}
 /-- The pushforward of the principal divisor of a rational function on a closed subscheme is
 supported on that closed subscheme. -/
 theorem support_principalDivisorPushforward_subset (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g : (rationalFunctions V.subscheme)ˣ) :
     Function.support (principalDivisorPushforward C p V hV g) ⊆ (V.support : Set X) := by
   have : IsLocallyNoetherian V.subscheme :=
@@ -260,7 +260,7 @@ theorem finsum_sum_elim {ι κ : Type*} {M : Type*} [AddCommMonoid M] (f : ι �
 functions on a family of integral closed subschemes. -/
 def principalDivisorFamilyCoefficient (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] {J : Type u} (W : J → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ) (x : X) : ℤ :=
   ∑ᶠ j : J, principalDivisorPushforward C p (W j) (hW j) (g j) x
 
@@ -269,7 +269,7 @@ the two coefficient functions. -/
 theorem principalDivisorFamilyCoefficient_sum (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] {J K : Type u}
     (W : J → X.IdealSheafData) (V : K → X.IdealSheafData)
-    (hW : ∀ j, IsIntegral (W j).subscheme) (hV : ∀ l, IsIntegral (V l).subscheme)
+    (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme) (hV : ∀ l, AlgebraicGeometry.IsIntegral (V l).subscheme)
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ)
     (h : ∀ l, (rationalFunctions (V l).subscheme)ˣ)
     (hLocalW : LocallyFinite fun j ↦ ((W j).support : Set X))
@@ -279,7 +279,7 @@ theorem principalDivisorFamilyCoefficient_sum (C : ChowSituation.{u}) {X : Schem
       (fun s ↦ match s with | .inl j => g j | .inr l => h l) x =
       principalDivisorFamilyCoefficient C p W hW g x +
         principalDivisorFamilyCoefficient C p V hV h x := by
-  have hfin : ∀ {ι : Type u} (W : ι → X.IdealSheafData) (hW : ∀ i, IsIntegral (W i).subscheme)
+  have hfin : ∀ {ι : Type u} (W : ι → X.IdealSheafData) (hW : ∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme)
       (g : ∀ i, (rationalFunctions (W i).subscheme)ˣ),
       LocallyFinite (fun i ↦ ((W i).support : Set X)) →
       (Function.support fun i ↦ principalDivisorPushforward C p (W i) (hW i) (g i) x).Finite :=
@@ -302,7 +302,7 @@ on a locally finite family of integral closed subschemes of delta-dimension `k +
 @[stacks 02RW "rationally equivalent to zero"]
 def IsRationallyEquivalentToZero (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (k : ℤ) (α : CycleGroup C p k) : Prop :=
-  ∃ (J : Type u) (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+  ∃ (J : Type u) (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (_ : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
     (LocallyFinite fun j ↦ ((W j).support : Set X)) ∧
       ∃ g : ∀ j, (rationalFunctions (W j).subscheme)ˣ,
@@ -313,7 +313,7 @@ pushforwards of principal divisors of rational functions on integral closed subs
 theorem isRationallyEquivalentToZero_iff (C : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ) (α : CycleGroup C p k) :
     IsRationallyEquivalentToZero C p k α ↔
-      ∃ (J : Type u) (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+      ∃ (J : Type u) (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
         (_ : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt)),
         (LocallyFinite fun j ↦ ((W j).support : Set X)) ∧
           ∃ g : ∀ j, (rationalFunctions (W j).subscheme)ˣ,

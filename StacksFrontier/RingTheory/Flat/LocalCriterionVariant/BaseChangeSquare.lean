@@ -664,7 +664,7 @@ of the canonical map `I ⊗_R M → I' ⊗_{R'} M'`. `M'` and `S'` are abstract 
 `S → S'` local are dropped; see the module docstring.",
   ega "IV 11.2.5" "case b), local rings",
   ega "IV 11.3.12" "partial"]
-public theorem of_flat_quotient_of_tor_one_map_eq_zero {R R' S S' M M' : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.Flat.of_flat_quotient_of_tor_one_map_eq_zero {R R' S S' M M' : Type*} [CommRing R]
     [CommRing R'] [CommRing S] [CommRing S'] [IsLocalRing R] [IsLocalRing R'] [IsNoetherianRing R']
     [IsLocalRing S'] [IsNoetherianRing S'] [Algebra R S] [Algebra R R'] [Algebra S S']
     [Algebra R' S'] [IsLocalHom (algebraMap R R')] [IsLocalHom (algebraMap R' S')]
@@ -689,7 +689,7 @@ public theorem of_flat_quotient_of_tor_one_map_eq_zero {R R' S S' M M' : Type*} 
     Module.Flat R' M' := by
   have hfin : Module.Finite S' M' := Module.Finite.equiv hf.equiv
   exact
-    Module.Flat.of_rTensor_subtype_injective_of_flat_quotient S' M' (I.map (algebraMap R R'))
+    Stacks.Module.Flat.of_rTensor_subtype_injective_of_flat_quotient S' M' (I.map (algebraMap R R'))
       (Stacks.Flat.LocalCriterion.map_ne_top_of_isLocalHom hI)
       (Stacks.Flat.LocalCriterion.rTensor_subtype_injective_of_mem hR' T I _
         (fun _ hx => Ideal.mem_map_of_mem _ hx) f hf hflat htor)
@@ -753,7 +753,7 @@ hypotheses are then automatic. As there, `Tor_1` is spelled through Remark 00M6:
 last hypothesis is `Ker(I ⊗_R M → R ⊗_R M)` and the hypothesis is that the canonical map
 `I ⊗_R M → J ⊗_{R'} M'`, the unique `R`-linear map with `a ⊗ x ↦ a ⊗ f x`, vanishes on it. -/
 @[ega "IV 11.3.12" "partial"]
-public theorem of_flat_quotient_of_tor_one_map_eq_zero_of_mem {R R' S S' M M' : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.Flat.of_flat_quotient_of_tor_one_map_eq_zero_of_mem {R R' S S' M M' : Type*} [CommRing R]
     [CommRing R'] [CommRing S] [CommRing S'] [IsLocalRing R'] [IsNoetherianRing R']
     [IsLocalRing S'] [IsNoetherianRing S'] [Algebra R S] [Algebra R R'] [Algebra S S']
     [Algebra R' S'] [IsLocalHom (algebraMap R' S')] [Algebra (S ⊗[R] R') S']
@@ -779,7 +779,7 @@ public theorem of_flat_quotient_of_tor_one_map_eq_zero_of_mem {R R' S S' M M' : 
     Module.Flat R' M' := by
   have hfin : Module.Finite S' M' := Module.Finite.equiv hf.equiv
   exact
-    Module.Flat.of_rTensor_subtype_injective_of_flat_quotient S' M' J hJtop
+    Stacks.Module.Flat.of_rTensor_subtype_injective_of_flat_quotient S' M' J hJtop
       (Stacks.Flat.LocalCriterion.rTensor_subtype_injective_of_mem hR' T I J hJ f hf hflat htor)
         hflatJ
 

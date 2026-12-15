@@ -58,8 +58,8 @@ theorem stalk_complementaryCurveIdeal_eq_stalk_vanishingIdeal
     (hDI : ¬ (D : Set X) ⊆ (I.support : Set X)) (_hxD : x ∈ (D : Set X))
     (huniq : ∀ E ∈ irreducibleComponents X, x ∈ E → ¬ E ⊆ (I.support : Set X) →
       E = (D : Set X)) :
-    IdealSheafData.stalk (complementaryCurveIdeal I) x =
-      IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x := by
+    AlgebraicGeometry.IdealSheafData.stalk (AlgebraicGeometry.complementaryCurveIdeal I) x =
+      AlgebraicGeometry.IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal D) x := by
   classical
   have hLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have hCS : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
@@ -69,14 +69,14 @@ theorem stalk_complementaryCurveIdeal_eq_stalk_vanishingIdeal
     with hZcompsDef
   set Zc : Closeds X := ⨆ E : Zcomps, Closeds.closure E.val with hZcDef
   have hcomponents : LocallyFinite (fun E : irreducibleComponents X => (E : Set X)) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
   have hUnionClosed : IsClosed (⋃ E : Zcomps, (E.val : Set X)) :=
-    (locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun E =>
+    (TopologicalSpace.locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun E =>
       isClosed_of_mem_irreducibleComponents E.val E.property.1
   have hZcCoe : (Zc : Set X) = ⋃ E : Zcomps, (E.val : Set X) :=
-    coe_iSup_closure_eq_iUnion_of_isClosed (fun E : Zcomps => E.val)
+    TopologicalSpace.coe_iSup_closure_eq_iUnion_of_isClosed (fun E : Zcomps => E.val)
       (fun E => isClosed_of_mem_irreducibleComponents E.val E.property.1) hUnionClosed
-  have hcompl : complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal Zc :=
+  have hcompl : AlgebraicGeometry.complementaryCurveIdeal I = Scheme.IdealSheafData.vanishingIdeal Zc :=
     complementaryCurveIdeal_eq_union_irreducibleComponents hnodal I
   -- the union of the other components of the closure is closed and misses `x`
   set Bad : Set X := ⋃₀ {E : Set X | E ∈ irreducibleComponents X ∧
@@ -111,8 +111,8 @@ theorem stalk_complementaryCurveIdeal_eq_stalk_vanishingIdeal
       (Scheme.IdealSheafData.vanishingIdeal D).ideal ⟨V, hV⟩ := by
     simp only [Scheme.IdealSheafData.vanishingIdeal_ideal]
     exact congrArg PrimeSpectrum.vanishingIdeal hpre
-  rw [hcompl, IdealSheafData.stalk_eq_map_germ _ x ⟨V, hV⟩ hxV,
-    IdealSheafData.stalk_eq_map_germ _ x ⟨V, hV⟩ hxV, hideal]
+  rw [hcompl, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x ⟨V, hV⟩ hxV,
+    AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ x ⟨V, hV⟩ hxV, hideal]
 
 end Stacks.Curves
 

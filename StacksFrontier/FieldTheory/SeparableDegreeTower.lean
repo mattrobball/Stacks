@@ -29,6 +29,7 @@ over `Kᵢ`, that number is strictly smaller than `[E : F]`.
 
 @[expose] public section
 
+namespace Stacks
 open Module IntermediateField
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
@@ -95,3 +96,4 @@ theorem Field.card_algHom_lt_finrank_of_not_isSeparable_adjoin_image_Iio (L : Ty
   have := (Field.finSepDegree_eq_finrank_iff F E).1 h
   obtain ⟨i, -, hi⟩ := hns
   exact hi ((Algebra.IsSeparable.isSeparable F (α i)).tower_top _)
+end Stacks

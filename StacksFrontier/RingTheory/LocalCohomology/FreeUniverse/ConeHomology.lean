@@ -169,7 +169,7 @@ element: it is `Cech.cechTermShrinkEquiv` on the underlying terms. -/
 @[simp] theorem kerCechDShrinkOneEquivKer_coe
     (x : LinearMap.ker (Cech.cechDShrink.{v} f (M : Type v) 1)) :
     ((kerCechDShrinkOneEquivKer.{v} f M x : LinearMap.ker (Cech.cechD f (M : Type v) 1)) :
-        Cech.cechTerm f (M : Type v) 1) =
+        Root.Cech.cechTerm f (M : Type v) 1) =
       Cech.cechTermShrinkEquiv.{v} f (M : Type v) 1
         (x : Cech.cechTermShrink.{v} f (M : Type v) 1) :=
   rfl

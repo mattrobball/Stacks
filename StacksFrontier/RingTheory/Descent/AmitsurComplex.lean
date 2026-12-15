@@ -62,9 +62,11 @@ notation.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
 variable (M : Type*) [AddCommGroup M] [Module R M]
@@ -247,3 +249,4 @@ theorem surjective_toCocycleOne [Module.FaithfullyFlat R S] :
   (exists_amitsurDiff₀_eq R S M x.property).imp fun _ hy => Subtype.ext hy
 
 end Module.Descent
+end Stacks

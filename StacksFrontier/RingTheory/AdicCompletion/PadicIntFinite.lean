@@ -26,11 +26,13 @@ separatedness for the `𝔪_R`-adic one because `p` lies in `𝔪_R`.
 * [Stacks Project, Tag 031D](https://stacks.math.columbia.edu/tag/031D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace PadicInt
+open scoped _root_.PadicInt
 
 /-- A local `ℤ_[p]`-algebra `R` which is complete for the topology defined by the powers of its
 maximal ideal, in which `p` is not invertible, and whose special fibre `R/pR` is finite, is a
@@ -68,3 +70,4 @@ public theorem finite_of_isAdicComplete_of_finite_quotient {p : ℕ} [Fact p.Pri
 end PadicInt
 
 end
+end Stacks

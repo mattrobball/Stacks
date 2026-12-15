@@ -69,7 +69,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -159,9 +159,9 @@ public theorem exists_pullback_map_eq_of_annihilated {M N : X.Modules}
 public abbrev pushforwardCoherentPullback [IsLocallyNoetherian X]
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   ⟨(Scheme.Modules.pushforward i).obj ((coherentPullback i).obj M).obj,
-    isCoherent_pushforward_of_isClosedImmersion i ((coherentPullback i).obj M).obj⟩
+    AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i ((coherentPullback i).obj M).obj⟩
 
 /-- The adjunction unit as an isomorphism of coherent modules, at a module annihilated by the
 ideal sheaf cutting out `Z`. -/
@@ -183,40 +183,40 @@ completion by `Stacks.Coherent.completionPushforwardIso`. -/
 public def completionAnnihilatedPushforwardIso [IsLocallyNoetherian X] (I : X.IdealSheafData)
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hM : idealPowerMultiple i.ker 1 M.obj = ⊥) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     ((completionFunctor X I).obj M).obj ≅
       ((completionFunctor Z (I.comap i)).obj ((coherentPullback i).obj M)).obj ⋙
         Scheme.Modules.pushforward i :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   (ObjectProperty.ι (IsCoherentAdicSystem I)).mapIso
       ((completionFunctor X I).mapIso (coherentUnitIso i M hM)) ≪≫
     completionPushforwardIso i I ((coherentPullback i).obj M)
-      (isCoherent_pushforward_of_isClosedImmersion i ((coherentPullback i).obj M).obj)
+      (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i ((coherentPullback i).obj M).obj)
 
 /-- **The square is normalized by the completion projections.** -/
 public theorem completionAnnihilatedPushforwardIso_completionProjection [IsLocallyNoetherian X]
     (I : X.IdealSheafData)
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hM : idealPowerMultiple i.ker 1 M.obj = ⊥) (n : ℕ) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     completionProjection X I M n ≫
         (completionAnnihilatedPushforwardIso i I M hM).hom.app (op n) =
       (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M.obj ≫
         (Scheme.Modules.pushforward i).map
           (completionProjection Z (I.comap i) ((coherentPullback i).obj M) n) := by
-  let : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  let : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   change completionProjection X I M n ≫
       ((completionFunctor X I).map (coherentUnitIso i M hM).hom).hom.app (op n) ≫
         (completionPushforwardIso i I ((coherentPullback i).obj M)
-          (isCoherent_pushforward_of_isClosedImmersion i
+          (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i
             ((coherentPullback i).obj M).obj)).hom.app (op n) = _
   have h1 := completionFunctor_map_quotient X I (coherentUnitIso i M hM).hom n
   have h2 := completionPushforwardIso_completionProjection i I ((coherentPullback i).obj M)
-    (isCoherent_pushforward_of_isClosedImmersion i ((coherentPullback i).obj M).obj) n
+    (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i ((coherentPullback i).obj M).obj) n
   refine Eq.trans (Category.assoc (obj := X.Modules) _ _ _).symm ?_
   refine Eq.trans (congrArg (fun z => z ≫
     (completionPushforwardIso i I ((coherentPullback i).obj M)
-      (isCoherent_pushforward_of_isClosedImmersion i
+      (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i
         ((coherentPullback i).obj M).obj)).hom.app (op n)) h1) ?_
   refine Eq.trans (Category.assoc (obj := X.Modules) _ _ _) ?_
   exact congrArg (fun z => (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M.obj ≫ z) h2
@@ -227,14 +227,14 @@ public theorem completionAnnihilatedPushforwardIso_naturality [IsLocallyNoetheri
     {M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}
     (hM : idealPowerMultiple i.ker 1 M.obj = ⊥) (hN : idealPowerMultiple i.ker 1 N.obj = ⊥)
     (f : M ⟶ N) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     ((completionFunctor X I).map f).hom ≫
         (completionAnnihilatedPushforwardIso i I N hN).hom =
       (completionAnnihilatedPushforwardIso i I M hM).hom ≫
         Functor.whiskerRight
           ((completionFunctor Z (I.comap i)).map ((coherentPullback i).map f)).hom
           (Scheme.Modules.pushforward i) := by
-  let : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  let : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   refine NatTrans.ext (funext fun n => ?_)
   refine (Stacks.Algebraization.epi_completionProjection X I M n.unop).left_cancellation
     _ _ ?_
@@ -310,13 +310,13 @@ completion along `ℐ 𝒪_Z`, which is an equivalence by hypothesis, and termwi
 fully faithful because `i_*` is. -/
 public theorem exists_unique_completion_preimage_of_annihilated [IsLocallyNoetherian X]
     (I : X.IdealSheafData)
-    (h : letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    (h : letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
       (completionFunctor Z (I.comap i)).IsEquivalence)
     (M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hM : idealPowerMultiple i.ker 1 M.obj = ⊥) (hN : idealPowerMultiple i.ker 1 N.obj = ⊥)
     (φ : (completionFunctor X I).obj M ⟶ (completionFunctor X I).obj N) :
     ∃! ψ : M ⟶ N, (completionFunctor X I).map ψ = φ := by
-  let : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  let : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   have := h
   have := Stacks.ClosedImmersion.faithful_pushforward i
   have := Stacks.ClosedImmersion.full_pushforward i
@@ -365,7 +365,7 @@ public theorem exists_unique_completion_preimage_of_annihilated [IsLocallyNoethe
 annihilated by the ideal sheaf cutting out `Z` with the same completion are equal. -/
 public theorem completion_map_injective_of_annihilated [IsLocallyNoetherian X]
     (I : X.IdealSheafData)
-    (h : letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    (h : letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
       (completionFunctor Z (I.comap i)).IsEquivalence)
     {M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}
     (hM : idealPowerMultiple i.ker 1 M.obj = ⊥) (hN : idealPowerMultiple i.ker 1 N.obj = ⊥)
@@ -381,7 +381,7 @@ identification `G_{e+1} / 𝒦 ᵉ⁺¹ G_{e+1} ≅ G_e` is produced by exhibiti
 completion is invertible. -/
 public theorem isIso_of_isIso_completion_map_of_annihilated [IsLocallyNoetherian X]
     (I : X.IdealSheafData)
-    (h : letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    (h : letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
       (completionFunctor Z (I.comap i)).IsEquivalence)
     {M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}
     (hM : idealPowerMultiple i.ker 1 M.obj = ⊥) (hN : idealPowerMultiple i.ker 1 N.obj = ⊥)
@@ -418,7 +418,7 @@ immersion `V(𝒦 ᵉ⁺¹) ⟶ X`, whose ideal sheaf is `𝒦 ᵉ⁺¹`. -/
 public theorem exists_unique_completion_preimage_of_power_annihilated [IsLocallyNoetherian X]
     (I K : X.IdealSheafData) (e : ℕ)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
         (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence)
     (M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
@@ -435,7 +435,7 @@ public theorem exists_unique_completion_preimage_of_power_annihilated [IsLocally
 public theorem completion_map_injective_of_power_annihilated [IsLocallyNoetherian X]
     (I K : X.IdealSheafData) (e : ℕ)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
         (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence)
     {M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}
@@ -453,7 +453,7 @@ of [Stacks, Tag 088A] out of isomorphisms of their completions. -/
 public theorem isIso_of_isIso_completion_map_of_power_annihilated [IsLocallyNoetherian X]
     (I K : X.IdealSheafData) (e : ℕ)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
         (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence)
     {M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}

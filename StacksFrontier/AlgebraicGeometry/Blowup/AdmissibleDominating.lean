@@ -265,7 +265,7 @@ theorem exists_hom_blowUp_of_ideal_eq_span_reesData (U : S.affineOpens) {W : Sch
       (w ≫ (Stacks.RelativeProj.isAffineOpen U).isoSpec.hom)) = Ideal.span {t}) :
     ∃ g : W ⟶ Stacks.Blowup.blowUp ℐ,
       g ≫ Stacks.Blowup.blowUpToBase ℐ = w ≫ (U : S.Opens).ι := by
-  obtain ⟨c, hc⟩ : ∃ c : W ⟶ Proj (reesGrading (ℐ.ideal U)),
+  obtain ⟨c, hc⟩ : ∃ c : W ⟶ AlgebraicGeometry.Proj (reesGrading (ℐ.ideal U)),
       c ≫ Stacks.RelativeProj.chartToOpen (fun V : S.affineOpens ↦ reesGrading (ℐ.ideal V)) U
         (reesBase ℐ U) = w := by
     obtain ⟨g₀, hg₀⟩ := exists_hom_toSpec (ℐ.ideal U)
@@ -296,13 +296,13 @@ theorem exists_hom_blowUp_of_isEffectiveCartierDivisor_reesData {Y : Scheme.{u}}
     ∃ g : Y ⟶ Stacks.Blowup.blowUp ℐ, g ≫ Stacks.Blowup.blowUpToBase ℐ = f := by
   classical
   have hdense : ∀ (Z : Scheme.{u}) (p : Z ⟶ Y), IsOpenImmersion p →
-      Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ ℐ.support.compl) := by
+      AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ ℐ.support.compl) := by
     intro Z p hp
     have hpre : (p ≫ f) ⁻¹ᵁ ℐ.support.compl = p ⁻¹ᵁ (ℐ.comap f).support.compl := by
       rw [preimage_compl_support ℐ (p ≫ f), Scheme.IdealSheafData.comap_comp,
         ← preimage_compl_support (ℐ.comap f) p]
     rw [hpre]
-    exact Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion _
+    exact AlgebraicGeometry.Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion _
       (Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor _
         hcartier) p
   choose U hU using fun y : Y ↦ Stacks.Divisors.exists_affineOpens_mem (f.base y)
@@ -391,8 +391,8 @@ theorem isAdmissibleBlowup_iff {X X' : Scheme.{u}} (U : X.Opens) (f : X' ⟶ X) 
 
 /-- A product of finitely many finite-type quasi-coherent ideal sheaves is of finite type. -/
 theorem isFiniteType_prod {X : Scheme.{u}} {ι : Type*} (s : Finset ι)
-    (I : ι → X.IdealSheafData) (hI : ∀ i, (I i).IsFiniteType) :
-    (s.prod I).IsFiniteType := by
+    (I : ι → X.IdealSheafData) (hI : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I i))) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (s.prod I)) := by
   classical
   induction s using Finset.induction_on with
   | empty =>
@@ -449,8 +449,8 @@ theorem exists_admissibleBlowup_dominating {X : Scheme.{u}} (U : X.Opens)
   choose I hIfp hIdisj e he using fun i ↦ (isAdmissibleBlowup_iff U (f i)).mp (hf i)
   have hprodfp : ∀ s : Finset ι,
       AlgebraicGeometry.FinitePresentation (∏ i ∈ s, I i).subschemeι := fun s ↦
-    (finitePresentation_subschemeι_iff_isFiniteType _).mpr (isFiniteType_prod s I fun i ↦
-      (finitePresentation_subschemeι_iff_isFiniteType (I i)).mp (hIfp i))
+    (AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType _).mpr (isFiniteType_prod s I fun i ↦
+      (AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType (I i)).mp (hIfp i))
   have hproddisj : ∀ s : Finset ι, Disjoint (U : Set X) ((∏ i ∈ s, I i).support : Set X) :=
     fun s ↦ disjoint_support_prod U s I fun j _ ↦ hIdisj j
   let K : X.IdealSheafData := Finset.univ.prod I
@@ -471,8 +471,8 @@ theorem exists_admissibleBlowup_dominating {X : Scheme.{u}} (U : X.Opens)
   let q : ∀ i, AlgebraicGeometry.blowUp K ≅ AlgebraicGeometry.blowUp (L i) := fun i ↦
     (Over.forget X).mapIso (eprod i).symm
   have hMfp : ∀ i, AlgebraicGeometry.FinitePresentation (M i).subschemeι := fun i ↦
-    finitePresentation_comap_subschemeι (L i) (e i).hom
-      (finitePresentation_comap_subschemeι (J i) (AlgebraicGeometry.blowUpToBase (I i))
+    AlgebraicGeometry.finitePresentation_comap_subschemeι (L i) (e i).hom
+      (AlgebraicGeometry.finitePresentation_comap_subschemeι (J i) (AlgebraicGeometry.blowUpToBase (I i))
         (hprodfp _))
   have H : ∀ i, ∃ h : AlgebraicGeometry.blowUp (M i) ⟶ AlgebraicGeometry.blowUp (L i),
       IsPullback (AlgebraicGeometry.blowUpToBase (M i)) h (e i).hom

@@ -37,6 +37,7 @@ summands at points in the image.
 * [Stacks Project, Tag 0F3B](https://stacks.math.columbia.edu/tag/0F3B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,11 +45,12 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The weighted fibre sum of the extension by zero of a weight along a preimmersion is the
 weighted fibre sum of the weight along the composite. -/
 theorem separableDegreeWeightedFiberSum_extend_of_isPreimmersion
-    {X Y Z : Scheme.{u}} (j : X ⟶ Z) [IsPreimmersion j] (f : Z ⟶ Y) (w : X → ℤ) :
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) [AlgebraicGeometry.IsPreimmersion j] (f : Z ⟶ Y) (w : X → ℤ) :
     separableDegreeWeightedFiberSum f (Function.extend j w (0 : Z → ℤ)) =
       separableDegreeWeightedFiberSum (j ≫ f) w := by
   classical
@@ -76,7 +78,7 @@ theorem separableDegreeWeightedFiberSum_extend_of_isPreimmersion
 target is the extension by zero of the restricted weight along the base change of the
 preimmersion. -/
 private lemma extend_comp_of_isPreimmersion
-    {X Z U : Scheme.{u}} (j : X ⟶ Z) [IsPreimmersion j] (h : U ⟶ Z) (w : X → ℤ) :
+    {X Z U : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) [AlgebraicGeometry.IsPreimmersion j] (h : U ⟶ Z) (w : X → ℤ) :
     Function.extend j w (0 : Z → ℤ) ∘ h =
       Function.extend (pullback.snd j h) (w ∘ pullback.fst j h) (0 : U → ℤ) := by
   classical
@@ -87,7 +89,7 @@ private lemma extend_comp_of_isPreimmersion
       congrArg (fun k : pullback j h ⟶ Z ↦ k x) pullback.condition.symm
     simp only [Function.comp_apply, heq, j.isEmbedding.injective.extend_apply,
       (pullback.snd j h).isEmbedding.injective.extend_apply]
-  · have hu' : h u ∉ Set.range j := by rwa [Scheme.Pullback.range_snd] at hu
+  · have hu' : h u ∉ Set.range j := by rwa [AlgebraicGeometry.Scheme.Pullback.range_snd] at hu
     rw [Function.comp_apply, Function.extend_apply' _ _ _ hu',
       Function.extend_apply' _ _ _ hu]
     rfl
@@ -95,7 +97,7 @@ private lemma extend_comp_of_isPreimmersion
 /-- The comparison morphism of a test diagram for `j ≫ f`, built from one for `f` by base
 change along `j`, is itself a base change of the comparison morphism of the original diagram. -/
 private lemma isPullback_lift_pullback_fst
-    {X Z Y U V : Scheme.{u}} (j : X ⟶ Z) (f : Z ⟶ Y)
+    {X Z Y U V : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) (f : Z ⟶ Y)
     (h : U ⟶ Z) (π : U ⟶ V) (g : V ⟶ Y) (comm : h ≫ f = π ≫ g)
     (comm' : pullback.fst j h ≫ (j ≫ f) = (pullback.snd j h ≫ π) ≫ g) :
     IsPullback (pullback.lift (pullback.fst j h) (pullback.snd j h ≫ π) comm')
@@ -120,18 +122,18 @@ private lemma isPullback_lift_pullback_fst
 
 /-- **The extension by zero of a weighting along a closed immersion is a weighting.** -/
 theorem IsWeighting.extend_of_isClosedImmersion
-    {X Z Y : Scheme.{u}} (j : X ⟶ Z) [IsClosedImmersion j] {f : Z ⟶ Y} {w : X → ℤ}
+    {X Z Y : AlgebraicGeometry.Scheme.{u}} (j : X ⟶ Z) [AlgebraicGeometry.IsClosedImmersion j] {f : Z ⟶ Y} {w : X → ℤ}
     (hw : IsWeighting (j ≫ f) w) :
     IsWeighting f (Function.extend j w (0 : Z → ℤ)) := by
   intro U V h π g comm hg hU hπ
   have comm' : pullback.fst j h ≫ (j ≫ f) = (pullback.snd j h ≫ π) ≫ g := by
     rw [← Category.assoc, pullback.condition, Category.assoc, comm, Category.assoc]
-  have hopen : IsOpenImmersion
+  have hopen : AlgebraicGeometry.IsOpenImmersion
       (pullback.lift (pullback.fst j h) (pullback.snd j h ≫ π) comm') :=
     MorphismProperty.of_isPullback
       (isPullback_lift_pullback_fst j f h π g comm comm').flip hU
   have := hπ
-  have hfinite : IsFinite (pullback.snd j h ≫ π) := inferInstance
+  have hfinite : AlgebraicGeometry.IsFinite (pullback.snd j h ≫ π) := inferInstance
   have hconst := hw.isLocallyConstant (pullback.fst j h) (pullback.snd j h ≫ π) g comm'
     hg hopen hfinite
   rwa [extend_comp_of_isPreimmersion, separableDegreeWeightedFiberSum_extend_of_isPreimmersion]
@@ -139,3 +141,4 @@ theorem IsWeighting.extend_of_isClosedImmersion
 end AlgebraicGeometry
 
 end
+end Stacks

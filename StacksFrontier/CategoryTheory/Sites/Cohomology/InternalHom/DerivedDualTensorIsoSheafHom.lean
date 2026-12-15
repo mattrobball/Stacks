@@ -32,13 +32,14 @@ states that vanishing of the zeroth homology of the global sections of `K^‚à® ‚ä
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 section OnARingedSite
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections (derivedModuleGlobalSections)
 open Stacks.SheafOfModules.Tensor
 
@@ -102,3 +103,4 @@ end AlgebraicGeometry.RingedSite
 end OnARingedSite
 
 end
+end Stacks

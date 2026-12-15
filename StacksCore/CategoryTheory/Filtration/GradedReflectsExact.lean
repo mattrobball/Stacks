@@ -49,38 +49,41 @@ of level-wise epimorphisms in `…Strict`, and the functor-image exactness lemma
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 variable {C : Type*} [Category* C]
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
-open Filtration
+open _root_.CategoryTheory.Filtration
 
 section ReflectsExact
 
-variable [Abelian C] (S : ShortComplex (FilteredObject C ℤᵒᵖ))
+variable [CategoryTheory.Abelian C] (S : CategoryTheory.ShortComplex (CategoryTheory.FilteredObject C ℤᵒᵖ))
 
 /-- `F^pA ⟶ F^p(Ker g)` is an epimorphism for every `p`, given a zero step of `B`. -/
 lemma epi_kernel_lift_natTrans_app (hS : ∀ p, (S.map (gr p)).Exact)
-    [HasBotStep S.X₂.filtration] (p : ℤᵒᵖ) :
-    Epi ((kernel.lift S.g S.f S.zero).natTrans.app p) :=
-  epi_natTrans_app_of_forall_epi_gr _ (fun p => (hS p).epi_map_kernel_lift) p
+    [Filtration.HasBotStep S.X₂.filtration] (p : ℤᵒᵖ) :
+    CategoryTheory.Epi ((kernel.lift S.g S.f S.zero).natTrans.app p) :=
+  epi_natTrans_app_of_forall_epi_gr _ (fun p => (ShortComplex.Exact.epi_map_kernel_lift (hS p))) p
 
 /-- `(Coker f)/F^p(Coker f) ⟶ C/F^pC` is a monomorphism for every `p`, given a top step of
 `B`. -/
 lemma mono_quot_map_cokernel_desc (hS : ∀ p, (S.map (gr p)).Exact)
-    [HasTopStep S.X₂.filtration] (p : ℤᵒᵖ) :
-    Mono ((quot p).map (cokernel.desc S.f S.g S.zero)) :=
-  mono_quot_map_of_forall_mono_gr _ (fun p => (hS p).mono_map_cokernel_desc) p
+    [Filtration.HasTopStep S.X₂.filtration] (p : ℤᵒᵖ) :
+    CategoryTheory.Mono ((quot p).map (cokernel.desc S.f S.g S.zero)) :=
+  mono_quot_map_of_forall_mono_gr _ (fun p => (ShortComplex.Exact.mono_map_cokernel_desc (hS p))) p
 
 /-- Stacks 05QH (2): if `gr(A) → gr(B) → gr(C)` is exact then `F^pA → F^pB → F^pC` is exact for
 every `p`; needs only a zero step of `B`. -/
 @[stacks 05QH "(2); needs only a zero step of `B`"]
 theorem exact_map_eval_of_exact_map_gr (hS : ∀ p, (S.map (gr p)).Exact)
-    [HasBotStep S.X₂.filtration] (p : ℤ) : (S.map (eval (op p))).Exact :=
+    [Filtration.HasBotStep S.X₂.filtration] (p : ℤ) : (S.map (eval (op p))).Exact :=
   (ShortComplex.exact_map_iff_epi_map_kernel_lift S (eval (op p))).mpr
     (epi_kernel_lift_natTrans_app S hS (op p))
 
@@ -88,7 +91,7 @@ theorem exact_map_eval_of_exact_map_gr (hS : ∀ p, (S.map (gr p)).Exact)
 exact for every `p`; needs only a top step of `B`. -/
 @[stacks 05QH "(3); needs only a top step of `B`"]
 theorem exact_map_quot_of_exact_map_gr (hS : ∀ p, (S.map (gr p)).Exact)
-    [HasTopStep S.X₂.filtration] (p : ℤ) : (S.map (quot (op p))).Exact :=
+    [Filtration.HasTopStep S.X₂.filtration] (p : ℤ) : (S.map (quot (op p))).Exact :=
   (ShortComplex.exact_map_iff_mono_map_cokernel_desc S (quot (op p))).mpr
     (mono_quot_map_cokernel_desc S hS (op p))
 
@@ -96,17 +99,17 @@ theorem exact_map_quot_of_exact_map_gr (hS : ∀ p, (S.map (gr p)).Exact)
 only a finite filtration on `B`. -/
 @[stacks 05QH "(5); needs only a finite filtration on `B`"]
 theorem exact_map_forget_of_exact_map_gr (hS : ∀ p, (S.map (gr p)).Exact)
-    [HasTopStep S.X₂.filtration] [HasBotStep S.X₂.filtration] : (S.map forget).Exact :=
-  (ShortComplex.exact_map_iff_epi_map_kernel_lift S forget).mpr
-    (epi_hom_of_forall_epi_gr _ fun p => (hS p).epi_map_kernel_lift)
+    [Filtration.HasTopStep S.X₂.filtration] [Filtration.HasBotStep S.X₂.filtration] : (S.map CategoryTheory.FilteredObject.forget).Exact :=
+  (ShortComplex.exact_map_iff_epi_map_kernel_lift S CategoryTheory.FilteredObject.forget).mpr
+    (epi_hom_of_forall_epi_gr _ fun p => (ShortComplex.Exact.epi_map_kernel_lift (hS p)))
 
 /-- `A → B` is strict as soon as `A → Ker g` is an epimorphism on every step: it is then the
 composite of the strict morphism `A → Ker g` with the strict monomorphism `Ker g → B`
 (Stacks 05SJ (2)). -/
 lemma isStrict_f_of_epi_kernel_lift
-    (hk : ∀ p, Epi ((kernel.lift S.g S.f S.zero).natTrans.app p)) : IsStrict S.f := by
+    (hk : ∀ p, CategoryTheory.Epi ((kernel.lift S.g S.f S.zero).natTrans.app p)) : IsStrict S.f := by
   have := isStrict_of_forall_epi_natTrans_app (kernel.lift S.g S.f S.zero) hk
-  have : Mono (kernel.ι S.g).hom := forget.map_mono _
+  have : CategoryTheory.Mono (kernel.ι S.g).hom := CategoryTheory.FilteredObject.forget.map_mono _
   rw [← kernel.lift_ι S.g S.f S.zero]
   infer_instance
 
@@ -114,16 +117,16 @@ lemma isStrict_f_of_epi_kernel_lift
 only a zero step of `B`. -/
 @[stacks 05QH "(4) for `A → B`; needs only a zero step of `B`"]
 theorem isStrict_f_of_exact_map_gr (hS : ∀ p, (S.map (gr p)).Exact)
-    [HasBotStep S.X₂.filtration] : IsStrict S.f :=
+    [Filtration.HasBotStep S.X₂.filtration] : IsStrict S.f :=
   isStrict_f_of_epi_kernel_lift S (epi_kernel_lift_natTrans_app S hS)
 
 /-- `B → C` is strict as soon as `Coker f → C` is a monomorphism on every quotient: it is then
 cartesian (`isStrictHom_of_forall_mono_quot_map`), hence strict, and `B → C` is the composite of
 the strict epimorphism `B → Coker f` with it (Stacks 05SJ (3)). -/
 lemma isStrict_g_of_mono_quot_map_cokernel_desc
-    (hc : ∀ p, Mono ((quot p).map (cokernel.desc S.f S.g S.zero))) : IsStrict S.g := by
+    (hc : ∀ p, CategoryTheory.Mono ((quot p).map (cokernel.desc S.f S.g S.zero))) : IsStrict S.g := by
   have := isStrictHom_of_forall_mono_quot_map (cokernel.desc S.f S.g S.zero) hc
-  have : Epi (cokernel.π S.f).hom := forget.map_epi _
+  have : CategoryTheory.Epi (cokernel.π S.f).hom := CategoryTheory.FilteredObject.forget.map_epi _
   rw [← cokernel.π_desc S.f S.g S.zero]
   infer_instance
 
@@ -131,7 +134,7 @@ lemma isStrict_g_of_mono_quot_map_cokernel_desc
 only a top step of `B`. -/
 @[stacks 05QH "(4) for `B → C`; needs only a top step of `B`"]
 theorem isStrict_g_of_exact_map_gr (hS : ∀ p, (S.map (gr p)).Exact)
-    [HasTopStep S.X₂.filtration] : IsStrict S.g :=
+    [Filtration.HasTopStep S.X₂.filtration] : IsStrict S.g :=
   isStrict_g_of_mono_quot_map_cokernel_desc S (mono_quot_map_cokernel_desc S hS)
 
 /-- Stacks 05QH: let `A → B → C` be a complex of filtered objects of an abelian category with
@@ -140,10 +143,10 @@ Then (1) `gr^p(A) → gr^p(B) → gr^p(C)` is exact for every `p`, (2) `F^pA →
 exact for every `p`, (3) `A/F^pA → B/F^pB → C/F^pC` is exact for every `p`, (4) `A → B` and
 `B → C` are strict, and (5) `A → B → C` is exact in `𝒜`. -/
 @[stacks 05QH "needs only a finite filtration on `B`; `A` and `C` are arbitrary"]
-theorem exact_of_exact_map_grGraded [IsFinite S.X₂.filtration] (hS : (S.map grGraded).Exact) :
+theorem exact_of_exact_map_grGraded [Filtration.IsFinite S.X₂.filtration] (hS : (S.map grGraded).Exact) :
     (∀ p, (S.map (gr p)).Exact) ∧ (∀ p, (S.map (eval (op p))).Exact) ∧
       (∀ p, (S.map (quot (op p))).Exact) ∧ (IsStrict S.f ∧ IsStrict S.g) ∧
-      (S.map forget).Exact :=
+      (S.map CategoryTheory.FilteredObject.forget).Exact :=
   have hS' := (exact_map_grGraded_iff S).mp hS
   ⟨hS', exact_map_eval_of_exact_map_gr S hS', exact_map_quot_of_exact_map_gr S hS',
     ⟨isStrict_f_of_exact_map_gr S hS', isStrict_g_of_exact_map_gr S hS'⟩,
@@ -154,3 +157,4 @@ end ReflectsExact
 end FilteredObject
 
 end CategoryTheory
+end Stacks

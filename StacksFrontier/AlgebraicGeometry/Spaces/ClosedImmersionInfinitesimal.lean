@@ -70,15 +70,17 @@ being affine and separated.
 * [Stacks Project, Tag 09YA](https://stacks.math.columbia.edu/tag/09YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without this
 shortcut). -/
@@ -159,7 +161,7 @@ private theorem isRepresentable_pullback_of_baseChange
       IsAlgebraicSpace B S hS Z → IsAlgebraicSpace B S hS Z' → IsFinite B S hS g →
       IsFinitePresentation B S hS g → IsSurjective B S hS g → IsAffineSpace B S hS Z →
       IsAffineSpace B S hS Z') :
-    (pullback f g).IsRepresentable := by
+    (Limits.pullback f g).IsRepresentable := by
   have sqV := hi.rep.isPullback g
   have sqc := IsPullback.of_right' (isPullback_baseChange_paste B S hS hi hbc g)
     (IsPullback.of_hasPullback f g)
@@ -171,10 +173,10 @@ private theorem isRepresentable_pullback_of_baseChange
     surjective_pointsMap_of_isPullback B S hS sqV hsurj
   have hcci := (MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback sqc.flip hpVci
   have hcsurj := surjective_pointsMap_of_isPullback B S hS sqc.flip hpVsurj
-  have hPalg : IsAlgebraicSpace B S hS (pullback f g) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_of_isPullback hX (isAlgebraicSpace_yoneda B S hS a)
       hY.isSheaf hY.diagonal_representable (IsPullback.of_hasPullback f g)
   exact isRepresentable_of_isClosedImmersion_of_surjective B S hS hPalg _ hcci hcsurj
@@ -216,12 +218,12 @@ theorem isClosedImmersion_of_infinitesimal_baseChange
     have hPrep := isRepresentable_pullback_of_baseChange B S hS hX hY hi hbij.2 hbc a g
       h09YA h07SQ hFinitePresentation
     have _ := hPrep
-    refine ⟨(pullback f g).reprX,
-      yoneda.preimage ((pullback f g).reprW.hom ≫ pullback.snd f g),
-      (pullback f g).reprW.hom ≫ pullback.fst f g, ?_⟩
+    refine ⟨(Limits.pullback f g).reprX,
+      yoneda.preimage ((Limits.pullback f g).reprW.hom ≫ pullback.snd f g),
+      (Limits.pullback f g).reprW.hom ≫ pullback.fst f g, ?_⟩
     rw [yoneda.map_preimage]
-    have hiso : IsPullback (pullback f g).reprW.hom
-        ((pullback f g).reprW.hom ≫ pullback.snd f g) (pullback.snd f g)
+    have hiso : IsPullback (Limits.pullback f g).reprW.hom
+        ((Limits.pullback f g).reprW.hom ≫ pullback.snd f g) (pullback.snd f g)
         (𝟙 (yoneda.obj a)) := IsPullback.of_horiz_isIso ⟨by simp⟩
     have h := IsPullback.paste_horiz hiso (IsPullback.of_hasPullback f g)
     simpa using h
@@ -233,13 +235,13 @@ theorem isClosedImmersion_of_infinitesimal_baseChange
           ((BigFppfOver.toScheme B S hS).map (hrep.snd g)) ∧
         _root_.AlgebraicGeometry.QuasiCompact
           ((BigFppfOver.toScheme B S hS).map (hrep.snd g))) ∨
-       _root_.AlgebraicGeometry.FinitePresentation
+       FinitePresentation
           ((BigFppfOver.toScheme B S hS).map (hi.rep.snd g))) := by
     rcases hfin with hft | hfp
     · intro a g
       have hft' := (holdsOnEveryEtaleChart_iff_relative B S hS
         (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u})
-        _root_.AlgebraicGeometry.LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
+        LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
         hX hY f hrep).mp hft.1
       have hqc' := presheaf_quasiCompact_of_isQuasiCompact B S hS hrep hft.2
       exact Or.inl ⟨hft'.property g _ _ (hrep.isPullback g),
@@ -247,21 +249,21 @@ theorem isClosedImmersion_of_infinitesimal_baseChange
     · intro a g
       have _ : MorphismProperty.IsLocalAtTarget
           (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
-            MorphismProperty Scheme.{u}) Scheme.fpqcPrecoverage :=
+            MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fpqcPrecoverage :=
         Stacks.Descent.locallyOfFinitePresentation_isLocalAtTarget_fpqc.{u}
       have _ : MorphismProperty.IsLocalAtTarget
           (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
-            MorphismProperty Scheme.{u}) Scheme.fppfPrecoverage :=
-        MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+            MorphismProperty AlgebraicGeometry.Scheme.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+        MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
       have hfp' := (holdsOnEveryEtaleChart_iff_relative B S hS
         (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u})
-        _root_.AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
+        LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
         hY'alg hY i hi.rep).mp hfp.1
       have _ : _root_.AlgebraicGeometry.IsClosedImmersion
         ((BigFppfOver.toScheme B S hS).map (hi.rep.snd g)) := hi.property_snd g
       exact Or.inr ⟨hfp'.property g _ _ (hi.rep.isPullback g), inferInstance, inferInstance⟩
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     (BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _).respectsIso
   refine MorphismProperty.relative_of_snd hrep ?_
@@ -305,7 +307,7 @@ theorem isClosedImmersion_of_infinitesimal_baseChange
       exact MorphismProperty.RespectsIso.precomp
         (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) _ _ hρ
     have _ := hpbci
-    exact _root_.AlgebraicGeometry.isClosedImmersion_of_infinitesimal_baseChange _ _ hbijSch
+    exact AlgebraicGeometry.isClosedImmersion_of_infinitesimal_baseChange _ _ hbijSch
       (hfinSch a g)
   exact key _ (hbc.rep.snd (hi.rep.fst g)) _ (hbc.property_snd (hi.rep.fst g))
     (IsPullback.of_right' (isPullback_baseChange_paste B S hS hi hbc g) (hrep.isPullback g))
@@ -313,3 +315,4 @@ theorem isClosedImmersion_of_infinitesimal_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

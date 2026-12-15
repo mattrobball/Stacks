@@ -35,15 +35,17 @@ sections that the proof of [Stacks, Tag 0CQ7] performs when it takes unions of s
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w t v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor.IsStackInGroupoids
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion Fiber.mk
+attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion Functor.Fiber.mk
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {p : D ⥤ C} {J : GrothendieckTopology C}
@@ -51,7 +53,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- **The fibre of a stack in groupoids over an object covered by the empty sieve is equivalent to
 the point**: any two objects are isomorphic, and there is at most one morphism between them.
 Both are the sheaf condition of the `Isom` presheaf for the empty covering family. -/
-theorem nonempty_iso_and_subsingleton_hom_of_bot_mem (hp : p.IsStackInGroupoids.{t} J) {U : C}
+theorem nonempty_iso_and_subsingleton_hom_of_bot_mem (hp : (IsStackInGroupoids.{t} p J)) {U : C}
     (hU : ⊥ ∈ J U) (x y : p.Fiber U) : Nonempty (x ≅ y) ∧ Subsingleton (x ⟶ y) := by
   have hg := hp.isFiberedInGroupoids.fiber_isGroupoid U
   have h := hp.isom_isSheaf x.val y.val x.property y.property
@@ -62,30 +64,31 @@ theorem nonempty_iso_and_subsingleton_hom_of_bot_mem (hp : p.IsStackInGroupoids.
     (fun e _ => e.elim) (fun e _ => e.elim)
   obtain ⟨f, hf, huniq⟩ := h (fun e => e.elim) (fun e => e.elim)
     (fun e => e.elim) (fun e _ => e.elim)
-  refine ⟨⟨fibreIsoMk hf.1 hf.2.1⟩, ⟨fun a b => Fiber.hom_ext ?_⟩⟩
+  refine ⟨⟨fibreIsoMk hf.1 hf.2.1⟩, ⟨fun a b => Functor.Fiber.hom_ext ?_⟩⟩
   have key (c : x ⟶ y) := huniq c.val ⟨fibreHom_of_fiberHom c,
-    inferInstanceAs (IsIso (Fiber.fiberInclusion.map c)), fun e => e.elim⟩
+    inferInstanceAs (IsIso (Functor.Fiber.fiberInclusion.map c)), fun e => e.elim⟩
   exact (key a).trans (key b).symm
 
 /-- **Two morphisms of a stack in groupoids over the same morphism of the base, out of an object
 lying over an object covered by the empty sieve, are equal.** The second is cartesian, so the
 first factors through it by a vertical endomorphism of its source, which is the identity because
 the fibre there has a single morphism between any two objects. -/
-theorem eq_of_isHomLift_of_bot_mem (hp : p.IsStackInGroupoids.{t} J) {T T' : C} (hT : ⊥ ∈ J T)
+theorem eq_of_isHomLift_of_bot_mem (hp : (IsStackInGroupoids.{t} p J)) {T T' : C} (hT : ⊥ ∈ J T)
     (m : T ⟶ T') {a b : D} (f g : a ⟶ b) [p.IsHomLift m f] [p.IsHomLift m g] : f = g := by
   have := hp.isFiberedInGroupoids.isStronglyCartesian_homLift m g
   have ha : p.obj a = T := IsHomLift.domain_eq p m f
-  have hsub := (nonempty_iso_and_subsingleton_hom_of_bot_mem hp hT (Fiber.mk ha)
-    (Fiber.mk ha)).2
-  have h1 : Fiber.homMk p T (IsCartesian.map p m g f) = 𝟙 (Fiber.mk ha) := Subsingleton.elim _ _
-  have h2 : IsCartesian.map p m g f = 𝟙 a := congrArg Fiber.fiberInclusion.map h1
-  rw [← IsCartesian.fac p m g f, h2, Category.id_comp]
+  have hsub := (nonempty_iso_and_subsingleton_hom_of_bot_mem hp hT (Functor.Fiber.mk ha)
+    (Functor.Fiber.mk ha)).2
+  have h1 : Functor.Fiber.homMk p T (Functor.IsCartesian.map p m g f) = 𝟙 (Functor.Fiber.mk ha) := Subsingleton.elim _ _
+  have h2 : Functor.IsCartesian.map p m g f = 𝟙 a := congrArg Functor.Fiber.fiberInclusion.map h1
+  rw [← Functor.IsCartesian.fac p m g f, h2, Category.id_comp]
 
 end CategoryTheory.Functor.IsStackInGroupoids
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An object of the site carrying a section of a presheaf without points is covered by the
 empty sieve**: the section maps the points of the object into those of the presheaf, so the
@@ -178,3 +181,4 @@ theorem HasSectionCoverOver.of_isEmpty_points_preimage {Y : (BigFppfOver B S hS)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

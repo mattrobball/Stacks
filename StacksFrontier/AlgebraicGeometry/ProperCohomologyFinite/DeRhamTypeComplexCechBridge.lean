@@ -22,13 +22,15 @@ morphism of presheaves of rings.
   Čech complexes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe w v v' u u'
 
 namespace AlgebraicGeometry.DeRhamTypeComplex
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Changing the coefficient category of Mathlib's Čech complex -/
 
@@ -149,3 +151,4 @@ end RestrictScalars
 end AlgebraicGeometry.DeRhamTypeComplex
 
 end
+end Stacks

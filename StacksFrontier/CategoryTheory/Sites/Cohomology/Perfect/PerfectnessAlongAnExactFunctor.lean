@@ -96,9 +96,10 @@ pinned to `SheafOfModules.{0}`.  The predicate here is therefore named
 * [Stacks Project, Tag 08H6](https://stacks.math.columbia.edu/tag/08H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uX vX uY vY w dX dY
 
@@ -342,3 +343,4 @@ end Applied
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

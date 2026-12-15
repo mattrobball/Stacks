@@ -28,9 +28,10 @@ supplied by hand, neither functor being syntactically a composite with `Q`.
   the comparison equivalences.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u₁ v₁ u₂ v₂ w z w' z'
 
@@ -85,3 +86,4 @@ def mapDerivedCategoryModelIso (F : C ⥤ D) [F.Additive]
 end StacksDraft.DerivedModel
 
 end
+end Stacks

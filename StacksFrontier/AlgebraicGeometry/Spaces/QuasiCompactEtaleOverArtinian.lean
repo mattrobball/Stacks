@@ -48,15 +48,17 @@ quotient with the same kernel pair, and the atlas exhibits `W` as that quotient
 * [Stacks Project, Tag 09TL](https://stacks.math.columbia.edu/tag/09TL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -70,20 +72,20 @@ source is locally Artinian: étale morphisms are locally quasi-finite, so this i
 `AlgebraicGeometry.IsFinite.of_locallyQuasiFinite`, with local quasi-finiteness supplied by
 `AlgebraicGeometry.locallyQuasiFinite_of_etale`. -/
 @[sga "3 VIB 1.4.1" "(i) ⇒ (v), special case"]
-theorem isFinite_isLocallyArtinian_of_etale_of_quasiCompact {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Etale f] [QuasiCompact f] [IsLocallyArtinian Y] :
-    _root_.AlgebraicGeometry.IsFinite f ∧ IsLocallyArtinian X :=
-  have := (_root_.AlgebraicGeometry.locallyQuasiFinite_of_etale f).2
+theorem isFinite_isLocallyArtinian_of_etale_of_quasiCompact {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Etale f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsLocallyArtinian Y] :
+    _root_.AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.IsLocallyArtinian X :=
+  have := (locallyQuasiFinite_of_etale f).2
   ⟨.of_locallyQuasiFinite f, .of_locallyQuasiFinite f⟩
 
 /-- An étale morphism from a quasi-compact scheme to an affine locally Artinian scheme is finite
 locally free, and its source is affine and locally Artinian. -/
-theorem isFiniteLocallyFree_isAffine_of_etale_of_compactSpace {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Etale f] [IsAffine Y] [IsLocallyArtinian Y] (hX : CompactSpace X) :
-    Stacks.Morphisms.IsFiniteLocallyFree f ∧ IsAffine X ∧ IsLocallyArtinian X := by
-  have : QuasiCompact f := quasiCompact_of_compactSpace_of_isAffine f inferInstance hX
+theorem isFiniteLocallyFree_isAffine_of_etale_of_compactSpace {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsLocallyArtinian Y] (hX : CompactSpace X) :
+    Stacks.Morphisms.IsFiniteLocallyFree f ∧ AlgebraicGeometry.IsAffine X ∧ AlgebraicGeometry.IsLocallyArtinian X := by
+  have : AlgebraicGeometry.QuasiCompact f := quasiCompact_of_compactSpace_of_isAffine f inferInstance hX
   obtain ⟨hfin, hart⟩ := isFinite_isLocallyArtinian_of_etale_of_quasiCompact f
-  refine ⟨?_, isAffine_of_isAffineHom f, hart⟩
+  refine ⟨?_, AlgebraicGeometry.isAffine_of_isAffineHom f, hart⟩
   rw [Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation]
   exact ⟨hfin, inferInstance, inferInstance⟩
 
@@ -95,17 +97,17 @@ Artinian, and let `p : W ⟶ h_V` be an étale morphism from a quasi-compact and
 algebraic space.  Then `W` is represented by an object of the site whose underlying scheme is
 affine.  This is the case of Stacks 06LZ, part (3), used in the proof of Stacks 09TL. -/
 theorem exists_iso_yoneda_isAffine_of_etale_over_isLocallyArtinian
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
-    {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj V)]
+    {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj V)]
     (p : W ⟶ yoneda.obj V) (hp : IsEtale B S hS p)
     (hqc : IsQuasiCompactSpace B S hS W) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ W) :
     ∃ (U : BigFppfOver B S hS) (_ : W ≅ yoneda.obj U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
   classical
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨A, a, hAcpt, hasurj, haet⟩ := hqc
   have haet' := presheaf_etale_of_isEtale B S hS haet
@@ -125,11 +127,11 @@ theorem exists_iso_yoneda_isAffine_of_etale_over_isLocallyArtinian
     compactSpace_of_isAbsolutelyQuasiSeparated B S hS hZ hqs hR hAcpt hAcpt
   have hfl : ∀ x y : R ⟶ A, IsPullback (yoneda.map x) (yoneda.map y) a a →
       Stacks.Morphisms.IsFiniteLocallyFree ((Over.post B.inclusion).map y).left ∧
-        IsAffine ((Over.post B.inclusion).obj R).left := fun x y h =>
-    have : Etale _ := haet'.property a (yoneda.map x) y h
+        AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj R).left := fun x y h =>
+    have : AlgebraicGeometry.Etale _ := haet'.property a (yoneda.map x) y h
     (isFiniteLocallyFree_isAffine_of_etale_of_compactSpace
       ((BigFppfOver.toScheme B S hS).map y) hRcpt).imp_right And.left
-  have _ : IsAffine ((Over.post B.inclusion).obj A).left := hAaff
+  have _ : AlgebraicGeometry.IsAffine ((Over.post B.inclusion).obj A).left := hAaff
   have _ := (hfl t s hR).2
   have _ := (hfl t s hR).1
   have _ := (hfl s t hR.flip).1
@@ -139,23 +141,23 @@ theorem exists_iso_yoneda_isAffine_of_etale_over_isLocallyArtinian
   obtain ⟨A₀, _, g, π, hsize, hflfπ, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hA₀ : B.Contains (Spec (CommRingCat.of A₀)) := lt_of_le_of_lt hsize A.left.property
+  have hA₀ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A₀)) := lt_of_le_of_lt hsize A.left.property
   have _ := hflfπ
   obtain ⟨-, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback B S hS hW a t s hR hasurj haet'
       (U' := (Over.mk (⟨g⟩ : B.obj hA₀ ⟶ B.obj hS) : BigFppfOver B S hS)) π
       (Stacks.Morphisms.IsFiniteLocallyFree.flat π.left)
       (Stacks.Morphisms.IsFiniteLocallyFree.locallyOfFinitePresentation π.left) hsurjπ hpb
-  exact ⟨_, e, inferInstanceAs (IsAffine (Spec (CommRingCat.of A₀)))⟩
+  exact ⟨_, e, inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A₀)))⟩
 
 /-- The local criterion behind `AlgebraicGeometry.Space.isAffineHom_of_isLocallyArtinian`: the
 base change of a morphism from an affine locally Artinian object to a quasi-separated algebraic
 space along an étale morphism from an affine object is represented by an affine object. -/
-theorem exists_isPullback_affine_of_isLocallyArtinian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isPullback_affine_of_isLocallyArtinian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F) (U : BigFppfOver B S hS)
-    [hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj U)]
+    [hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj U)]
     (f : yoneda.obj U ⟶ F) (V : AlgebraicGeometry.BigAffineFppf B S hS)
     (g : yoneda.obj ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj V) ⟶ F)
     (hg : AlgebraicGeometry.Space.IsEtale B S hS g) :
@@ -168,7 +170,7 @@ theorem exists_isPullback_affine_of_isLocallyArtinian (hZ : B.Contains (⊤_ Sch
   let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let V' : AlgebraicGeometry.BigFppfOver B S hS :=
     (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj V
-  have hVaff : IsAffine (T.obj V') :=
+  have hVaff : AlgebraicGeometry.IsAffine (T.obj V') :=
     AlgebraicGeometry.BigAffineFppf.isAffine_toScheme_obj B S hS V
   obtain ⟨W, hWcompact, ⟨e⟩⟩ :=
     ((AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_iff_compactSpace_pullback_affine
@@ -189,19 +191,19 @@ theorem exists_isPullback_affine_of_isLocallyArtinian (hZ : B.Contains (⊤_ Sch
     AlgebraicGeometry.Space.isEtale_of_isPullback B S hS toV toU gsp fsp hPsp.flip hg
   let q : W ⟶ U := yoneda.preimage (e.hom ≫ toU.hom)
   let r : W ⟶ V' := yoneda.preimage (e.hom ≫ toV.hom)
-  let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hIsoEtale : Q.presheaf e.hom := by
     refine ⟨yoneda.relativelyRepresentable.of_isIso e.hom, ?_⟩
     intro X Y k fst snd hsq
     have : IsIso (yoneda.map snd) := hsq.isIso_snd_of_isIso
     have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map snd
-    change Etale (T.map snd)
+    change AlgebraicGeometry.Etale (T.map snd)
     infer_instance
   have hq : yoneda.map q = e.hom ≫ toU.hom := by simp [q]
   have hMapEtale : Q.presheaf (yoneda.map q) := by
     rw [hq]
     exact hEtaleP W e.hom hIsoEtale
-  have : Etale (T.map q) :=
+  have : AlgebraicGeometry.Etale (T.map q) :=
     (hMapEtale.2 (g := 𝟙 (yoneda.obj U)) (fst := 𝟙 (yoneda.obj W)) q IsPullback.of_id_fst : Q q)
   obtain ⟨-, hWaff, -⟩ := isFiniteLocallyFree_isAffine_of_etale_of_compactSpace (T.map q) hWcompact
   have hr : yoneda.map r = e.hom ≫ toV.hom := by simp [r]
@@ -222,11 +224,11 @@ spectrum of an Artinian ring — to a quasi-separated algebraic space is affine.
 fibre product with the source is quasi-compact because `X` is quasi-separated, and étale over
 the source, so it is finite over it by
 `AlgebraicGeometry.Space.isFinite_isLocallyArtinian_of_etale_of_quasiCompact`, hence affine. -/
-theorem isAffineHom_of_isLocallyArtinian (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAffineHom_of_isLocallyArtinian (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ F) (U : BigFppfOver B S hS)
-    [hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj U)]
+    [hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj U)]
     (f : yoneda.obj U ⟶ F) : IsAffineHom B S hS f :=
   ((AlgebraicGeometry.Space.isAffineHom_tfae_of_isAlgebraicSpace B S hS f
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) hF).out 3 2).mp
@@ -235,3 +237,4 @@ theorem isAffineHom_of_isLocallyArtinian (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

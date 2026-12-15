@@ -64,10 +64,11 @@ priority.
 * [Stacks Project, Tag 02O4](https://stacks.math.columbia.edu/tag/02O4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -87,11 +88,11 @@ every higher direct image of `F₃`. -/
 theorem isCoherent_higherDirectImage_X₃_of_shortExact {X S : Scheme.{u}} (f : X ⟶ S)
     {T : ShortComplex X.Modules} (hT : T.ShortExact)
     (h₁ : ∀ p : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₁).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₁)))
     (h₂ : ∀ p : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₂).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₂)))
     (p : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₃).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₃)) :=
   isCoherent_of_exact₄
     (f₀ := ((higherDirectImageDeltaFunctor f).functor p).map T.f)
     (f₁ := ((higherDirectImageDeltaFunctor f).functor p).map T.g)
@@ -112,18 +113,18 @@ higher direct image of `F₁`. -/
 theorem isCoherent_higherDirectImage_X₁_of_shortExact {X S : Scheme.{u}} (f : X ⟶ S)
     {T : ShortComplex X.Modules} (hT : T.ShortExact)
     (h₂ : ∀ p : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₂).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₂)))
     (h₃ : ∀ p : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₃).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₃)))
     (p : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj T.X₁).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj T.X₁)) := by
   match p with
   | 0 =>
       have hZ : IsZero (⊤_ S.Modules) :=
         (isZero_zero S.Modules).of_iso (HasZeroObject.zeroIsoTerminal (C := S.Modules)).symm
-      have hzc : (⊤_ S.Modules).IsCoherent :=
+      have hzc : (Root.SheafOfModules.IsCoherent (⊤_ S.Modules)) :=
         ObjectProperty.prop_of_isZero
-          (P := fun M : SheafOfModules.{u} S.ringCatSheaf => M.IsCoherent) hZ
+          (P := fun M : SheafOfModules.{u} S.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)) hZ
       exact isCoherent_of_exact₄
         (f₀ := (0 : (⊤_ S.Modules) ⟶ (⊤_ S.Modules)))
         (f₁ := (0 : (⊤_ S.Modules) ⟶
@@ -155,22 +156,22 @@ exact sequence `0 ⟶ F₁ ⟶ F₂ ⟶ F₃ ⟶ 0` of `𝒪_X`-modules, if ever
 the three terms is coherent then the same holds for the third. -/
 theorem forall_isCoherent_higherDirectImage_twoOutOfThree {X S : Scheme.{u}} (f : X ⟶ S)
     (T : ShortComplex X.Modules) (hT : T.ShortExact) :
-    ((∀ q : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₁).IsCoherent) ∧
+    ((∀ q : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₁))) ∧
         (∀ q : ℕ,
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₂).IsCoherent) →
-        ∀ q : ℕ, (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₃).IsCoherent)
+          (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₂))) →
+        ∀ q : ℕ, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₃)))
       ∧ ((∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₁).IsCoherent) ∧
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₁))) ∧
           (∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₃).IsCoherent) →
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₃))) →
           ∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₂).IsCoherent)
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₂)))
       ∧ ((∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₂).IsCoherent) ∧
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₂))) ∧
           (∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₃).IsCoherent) →
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₃))) →
           ∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj T.X₁).IsCoherent) :=
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj T.X₁))) :=
   ⟨fun h q => isCoherent_higherDirectImage_X₃_of_shortExact f hT h.1 h.2 q,
     fun h q => isCoherent_higherDirectImage_X₂_of_shortExact f hT h.1 h.2 q,
     fun h q => isCoherent_higherDirectImage_X₁_of_shortExact f hT h.1 h.2 q⟩
@@ -185,9 +186,9 @@ the maximal ideal and has length one over the local ring at `ξ`, and all of who
 images along `f` are coherent. -/
 def HasGenericCoherentWitness : Prop :=
   ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsAffine S → IsLocallyNoetherian S → IsProper f →
-    ∀ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i → IsIntegral Z →
+    ∀ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i → AlgebraicGeometry.IsIntegral Z →
       ∀ ξ : X, IsGenericPoint ξ (Set.range i.base) →
-        ∃ G : X.Modules, SheafOfModules.IsCoherent G ∧
+        ∃ G : X.Modules, Root.SheafOfModules.IsCoherent G ∧
           SheafOfModules.supp G = Set.range i.base ∧
           Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G ξ ∧
           (letI : Module (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) :=
@@ -195,7 +196,7 @@ def HasGenericCoherentWitness : Prop :=
               (R := X.presheaf) G.val ξ
            Module.length (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) = 1) ∧
           ∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj G).IsCoherent
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj G))
 
 /-- **[Stacks, Tag 02O5]'s first assertion for one morphism, from the witness sheaves for that
 morphism.** For `f : X ⟶ S` proper onto an affine locally Noetherian base, every higher direct
@@ -203,9 +204,9 @@ image of every coherent module is coherent as soon as each integral closed subsc
 carries a witness sheaf. -/
 theorem isCoherent_higherDirectImage_of_genericWitness {X S : Scheme.{u}} (f : X ⟶ S)
     [IsAffine S] [IsLocallyNoetherian S] [IsProper f]
-    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i → IsIntegral Z →
+    (hgeneric : ∀ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i → AlgebraicGeometry.IsIntegral Z →
       ∀ ξ : X, IsGenericPoint ξ (Set.range i.base) →
-        ∃ G : X.Modules, SheafOfModules.IsCoherent G ∧
+        ∃ G : X.Modules, Root.SheafOfModules.IsCoherent G ∧
           SheafOfModules.supp G = Set.range i.base ∧
           Stacks.ClosedImmersion.StalkKilledByMaximalIdeal G ξ ∧
           (letI : Module (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) :=
@@ -213,13 +214,13 @@ theorem isCoherent_higherDirectImage_of_genericWitness {X S : Scheme.{u}} (f : X
               (R := X.presheaf) G.val ξ
            Module.length (X.presheaf.stalk ξ) (G.presheaf.stalk ξ) = 1) ∧
           ∀ q : ℕ,
-            (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj G).IsCoherent)
-    (F : X.Modules) (hF : F.IsCoherent) (p : ℕ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F).IsCoherent :=
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
+            (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj G)))
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) (p : ℕ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)) :=
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAffine f
   Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent_of_generic_stalk X
     (fun G => ∀ q : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (q : ℤ)).obj G).IsCoherent)
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (q : ℤ))).obj G)))
     (isCoherent_higherDirectImage_terminal f)
     (fun T hT _ _ _ => forall_isCoherent_higherDirectImage_twoOutOfThree f T hT)
     hgeneric F hF p
@@ -245,7 +246,7 @@ theorem higherDirectImageIsCoherent_of_genericWitness (hgen : HasGenericCoherent
 affine locally Noetherian base and `F` coherent, `Hⁱ(X, F)` is a finite `Γ(S, ⊤)`-module. -/
 theorem moduleFinite_cohomology_of_genericWitness (hgen : HasGenericCoherentWitness.{u})
     {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [IsAffine S] [IsLocallyNoetherian S]
-    (F : X.Modules) [F.IsCoherent] (i : ℕ) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (i : ℕ) :
     Module.Finite Γ(S, ⊤) ((ModuleCat.restrictScalars f.appTop.hom).obj
       (((moduleGlobalSections X).rightDerived i).obj F)) :=
   ProperCoherenceFrontier.moduleFinite_cohomology_of_integralIdeals
@@ -255,3 +256,4 @@ theorem moduleFinite_cohomology_of_genericWitness (hgen : HasGenericCoherentWitn
 end AlgebraicGeometry.ProperCoherenceWitness
 
 end
+end Stacks

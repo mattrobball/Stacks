@@ -50,13 +50,15 @@ instances: étale morphisms compose, and étaleness is stable under base change.
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 04R3, the étale case.** Being an étale morphism of schemes is étale local on the
 source and target.
@@ -67,28 +69,28 @@ locally-of-finite-presentation cases of [Stacks Project, Tag 04R3] together with
 case, from which formal unramifiedness is extracted by [Stacks Project, Tag 02HE]. -/
 @[stacks 04R3 "etale", ega "IV 17.3.2" "partial"]
 theorem etale_isEtaleLocalOnSourceAndTarget :
-    IsEtaleLocalOnSourceAndTarget (@Etale.{u} : MorphismProperty Scheme.{u}) where
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp :=
     { precomp := fun i hi f hf => by
-        have : Etale i := hi
-        have : Etale f := hf
+        have : AlgebraicGeometry.Etale i := hi
+        have : AlgebraicGeometry.Etale f := hf
         exact inferInstance }
   pullbackSnd_of_etale f hf g _ := by
-    have : MorphismProperty.IsStableUnderBaseChange (@Etale.{u} : MorphismProperty Scheme.{u}) :=
-      Etale.etale_isStableUnderBaseChange
+    have : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+      AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f g) hf
   iff_forall_exists_etale_neighborhood {X Y} f := by
     refine ⟨fun hf x => ⟨X, Y, 𝟙 X, 𝟙 Y, f, x, inferInstance, inferInstance, by simp, by simp,
       hf⟩, fun hloc => ?_⟩
     choose U V a b h u ha hb hu hsq hP using hloc
-    have key : ∀ {P : MorphismProperty Scheme.{u}}, IsEtaleLocalOnSourceAndTarget P →
+    have key : ∀ {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}, IsEtaleLocalOnSourceAndTarget P →
         (∀ x, P (h x)) → P f := fun hP' hPh =>
       (hP'.iff_forall_exists_etale_neighborhood f).mpr fun x =>
         ⟨U x, V x, a x, b x, h x, u x, ha x, hb x, hu x, hsq x, hPh x⟩
-    have hflat : Flat f :=
+    have hflat : AlgebraicGeometry.Flat f :=
       key Flat.isEtaleLocalOnSourceAndTarget fun x => by have := hP x; infer_instance
-    have hpres : LocallyOfFinitePresentation f :=
+    have hpres : AlgebraicGeometry.LocallyOfFinitePresentation f :=
       key LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget fun x => by
         have := hP x; infer_instance
     have hunr : Unramified f :=
@@ -96,8 +98,9 @@ theorem etale_isEtaleLocalOnSourceAndTarget :
     have := hflat
     have := hpres
     have := ((unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mp hunr).2
-    exact Etale.of_formallyUnramified_of_flat f
+    exact AlgebraicGeometry.Etale.of_formallyUnramified_of_flat f
 
 end AlgebraicGeometry
 
 end
+end Stacks

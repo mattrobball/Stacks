@@ -113,10 +113,10 @@ theorem surjective_reesGradedHom (h : Ideal.map φ I = J) (ψ : S →+* R) (h' :
 theorem isIso_map_reesGradedHom (h : Ideal.map φ I = J) (ψ : S →+* R) (h' : Ideal.map ψ J = I)
     (hψφ : ψ.comp φ = RingHom.id R) (hφψ : φ.comp ψ = RingHom.id S) :
     IsIso (Proj.map (reesGradedHom φ I J h)
-      (Proj.irrelevant_le_map_of_surjective _
+      (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
         (surjective_reesGradedHom φ I J h ψ h' hφψ))) :=
-  Proj.isIso_map _
-    (Proj.irrelevant_le_map_of_surjective _ (surjective_reesGradedHom ψ J I h' φ h hψφ))
+  AlgebraicGeometry.Proj.isIso_map _
+    (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ (surjective_reesGradedHom ψ J I h' φ h hψφ))
     (reesGradedHom_comp φ I J h ψ h' hψφ) (reesGradedHom_comp ψ J I h' φ h hφψ)
 
 /-- On the degree-zero parts the transport is the ring map itself. -/
@@ -140,7 +140,7 @@ theorem map_reesGradedHom_comp_toSpec (h : Ideal.map φ I = J)
     (Proj.toSpecZero (reesGrading J) ≫
       Spec.map (CommRingCat.ofHom (reesGradingZeroEquiv J).toRingHom)) ≫
       Spec.map (CommRingCat.ofHom φ)
-  rw [← Category.assoc, Proj.map_toSpecZero, Category.assoc, Category.assoc, ← Spec.map_comp,
+  rw [← Category.assoc, AlgebraicGeometry.Proj.map_toSpecZero, Category.assoc, Category.assoc, ← Spec.map_comp,
     ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
     gradedZeroRingHom_reesGradedHom]
 

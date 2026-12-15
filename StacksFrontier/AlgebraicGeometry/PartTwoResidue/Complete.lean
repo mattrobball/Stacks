@@ -163,7 +163,7 @@ subsumed by this. -/
 a directed inverse system of schemes finite and of finite presentation over that base"]
 theorem nonempty_integralLimitPresentation {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegralHom f]
     [CompactSpace S] [QuasiSeparatedSpace S] :
-    Nonempty (_root_.AlgebraicGeometry.IntegralLimitPresentation f) :=
+    Nonempty (IntegralLimitPresentation f) :=
   Stacks.IntegralLimit.nonempty_integralLimitPresentation_of_algebraColimit
     integralAlgebraHasFiniteFinitePresentationColimit f
 

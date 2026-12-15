@@ -25,15 +25,17 @@ triple `G = (G_U, G_Y, G_U|_V ≅ G_Y|_V)` for `D` base changes to the triple
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -71,13 +73,13 @@ noncomputable def CartesianMap.baseChangeAlong (D : FormalGlueingSituation B S h
     CartesianMap D (D.baseChangeAlong hX' g) where
   q := g
   gY := pullback.fst D.f g
-  gU := D.U.mapOfEqPreimage g (baseChangeAlong_U_eq D hX' g)
-  gV := D.V.mapOfEqPreimage (pullback.fst D.f g) (baseChangeAlong_V_eq D hX' g)
+  gU := (CategoryTheory.Subfunctor.mapOfEqPreimage D.U g (baseChangeAlong_U_eq D hX' g))
+  gV := (CategoryTheory.Subfunctor.mapOfEqPreimage D.V (pullback.fst D.f g) (baseChangeAlong_V_eq D hX' g))
   hYsq := IsPullback.of_hasPullback D.f g
-  hUsq := Subfunctor.isPullback_mapOfEqPreimage D.U g (baseChangeAlong_U_eq D hX' g)
-  hVsq := Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f g)
+  hUsq := CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.U g (baseChangeAlong_U_eq D hX' g)
+  hVsq := CategoryTheory.Subfunctor.isPullback_mapOfEqPreimage D.V (pullback.fst D.f g)
     (baseChangeAlong_V_eq D hX' g)
-  hW := Subfunctor.mapOfEqPreimage_comm D.U (IsPullback.of_hasPullback D.f g)
+  hW := CategoryTheory.Subfunctor.mapOfEqPreimage_comm D.U (IsPullback.of_hasPullback D.f g)
     (baseChangeAlong_U_eq D hX' g) (baseChangeAlong_V_eq D hX' g)
 
 variable {D D' : FormalGlueingSituation B S hS} (c : CartesianMap D D')
@@ -110,8 +112,8 @@ theorem CartesianMap.isPullback_left :
       (pullback.lift (pullback.fst _ _ ≫ pullback.fst _ _) (pullback.snd _ _ ≫ c.gV) (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
           Category.assoc, Category.assoc, c.hW]) :
-        pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ⟶
-          pullback G.obj.left.hom (D.U.fromPreimage D.f))
+        Limits.pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ⟶
+          Limits.pullback G.obj.left.hom (D.U.fromPreimage D.f))
       (pullback.snd _ _) (pullback.snd _ _) c.gV :=
   isPullback_lift_pullback_snd c.hW
 
@@ -122,8 +124,8 @@ theorem CartesianMap.isPullback_right :
       (pullback.lift (pullback.fst _ _ ≫ pullback.fst _ _) (pullback.snd _ _ ≫ c.gV) (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
           Category.assoc, Category.assoc, c.hVsq.w]) :
-        pullback (pullback.snd G.obj.right.hom c.gY) D'.V.ι ⟶
-          pullback G.obj.right.hom D.V.ι)
+        Limits.pullback (pullback.snd G.obj.right.hom c.gY) D'.V.ι ⟶
+          Limits.pullback G.obj.right.hom D.V.ι)
       (pullback.snd _ _) (pullback.snd _ _) c.gV :=
   isPullback_lift_pullback_snd c.hVsq.w.symm
 
@@ -134,8 +136,8 @@ theorem CartesianMap.isPullback_left_comp :
       (pullback.lift (pullback.fst _ _ ≫ pullback.fst _ _) (pullback.snd _ _ ≫ c.gV) (by
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
           Category.assoc, Category.assoc, c.hW]) ≫ G.obj.hom.left :
-        pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ⟶
-          pullback G.obj.right.hom D.V.ι)
+        Limits.pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ⟶
+          Limits.pullback G.obj.right.hom D.V.ι)
       (pullback.snd _ _) (pullback.snd _ _) c.gV := by
   have : IsIso G.obj.hom := G.property.1
   have : IsIso G.obj.hom.left := Functor.map_isIso (Over.forget _) G.obj.hom
@@ -148,8 +150,8 @@ theorem CartesianMap.isPullback_left_comp :
 /-- The identification of the overlaps of the base-changed triple: the base change along
 `V' ⟶ V` of the identification of `G`. -/
 noncomputable def CartesianMap.overlapIso :
-    pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ≅
-      pullback (pullback.snd G.obj.right.hom c.gY) D'.V.ι :=
+    Limits.pullback (pullback.snd G.obj.left.hom c.gU) (D'.U.fromPreimage D'.f) ≅
+      Limits.pullback (pullback.snd G.obj.right.hom c.gY) D'.V.ι :=
   IsPullback.isoIsPullback _ _ (c.isPullback_left_comp G) (c.isPullback_right G)
 
 /-- The identification `overlapIso` commutes with the projections to `V'`. -/
@@ -185,3 +187,4 @@ theorem affineLegs_glueingBaseChange (hG : affineLegs D G) :
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

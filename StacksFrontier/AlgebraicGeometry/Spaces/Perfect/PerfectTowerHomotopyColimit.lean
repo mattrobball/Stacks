@@ -40,6 +40,7 @@ The model of `D(𝒪_X)` is arbitrary, as in
 * [Stacks Project, Tag 090Z](https://stacks.math.columbia.edu/tag/090Z)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -50,13 +51,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -110,7 +112,7 @@ theorem exists_isHomotopyColimitWith_isIso_homology_of_tower
         (F.map (homOfLE (Nat.le_succ n))))) :
     haveI := hasColimitsOfShape_discrete_nat_derivedCategory_modules B S hS X hX
     ∃ (L : DerivedCategory (Modules.{u, u} B S hS X hX)) (c : ∀ n, F.obj n ⟶ L),
-      IsHomotopyColimitWith F L c ∧
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWith F L c ∧
         ∀ n : ℕ, ∀ j : ℤ, s n < j →
           IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) j).map (c n)) := by
   have := hasColimitsOfShape_discrete_nat_derivedCategory_modules B S hS X hX
@@ -128,7 +130,7 @@ theorem exists_isHomotopyColimitWith_isIso_homology_of_tower
     have := Stacks.Duality.preservesColimitsOfShape_derivedHomologyFunctor
       (Modules.{u, u} B S hS X hX) (J := ULift.{u} ℕ) j
     preservesColimitsOfShape_of_equiv (Discrete.equivalence Equiv.ulift) _
-  obtain ⟨e, he⟩ := exists_iso_colimit_of_isHomotopyColimit F H p q hT
+  obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F H p q hT
   have hev : (F ⋙ H).IsEventuallyConstantFrom n := fun m f =>
     isIso_homologyFunctor_map_of_tower B S hS X hX F s hs hF n j hj m f
   have : IsIso (colimit.ι (F ⋙ H) n) := hev.isIso_ι_of_isColimit (colimit.isColimit _)
@@ -163,3 +165,4 @@ theorem isPseudoCoherent_of_isIso_homology_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

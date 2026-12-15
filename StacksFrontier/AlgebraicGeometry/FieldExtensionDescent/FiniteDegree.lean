@@ -35,9 +35,10 @@ extension `K/k` this is the descent of ampleness ([Stacks, Tag 0BDC]) and of qua
 * [Stacks Project, Tag 00FV](https://stacks.math.columbia.edu/tag/00FV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -56,68 +57,69 @@ public theorem Module.IsFiniteLocallyFreeOfRank.of_basis' {R : Type u} [CommRing
     (LocalizedModule.mkLinearMap (Submonoid.powers (1 : R)) M)⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of a finite algebra over a field is finite locally free over the spectrum of the
 field, of rank its dimension. -/
 public theorem isFiniteLocallyFreeOfRank_SpecMap_algebraMap (k A : Type u) [Field k] [CommRing A]
     [Algebra k A] [Module.Finite k A] :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      (Spec.map (CommRingCat.ofHom (algebraMap k A))) (Module.finrank k A) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) (Module.finrank k A) := by
   classical
   set φ : CommRingCat.of k ⟶ CommRingCat.of A := CommRingCat.ofHom (algebraMap k A) with hφ
-  let alg : Algebra k ↑Γ(Spec (CommRingCat.of A), ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (Spec.map φ).appTop).hom.toAlgebra
-  have hcomm : ∀ r : k, (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (algebraMap k A r) =
-      algebraMap k ↑Γ(Spec (CommRingCat.of A), ⊤) r := fun r => by
-    have h := congrArg (fun g : CommRingCat.of k ⟶ Γ(Spec (CommRingCat.of A), ⊤) => g.hom r)
-      (Scheme.ΓSpecIso_inv_naturality φ)
+  let alg : Algebra k ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) :=
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (AlgebraicGeometry.Spec.map φ).appTop).hom.toAlgebra
+  have hcomm : ∀ r : k, (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (algebraMap k A r) =
+      algebraMap k ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) r := fun r => by
+    have h := congrArg (fun g : CommRingCat.of k ⟶ Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) => g.hom r)
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hφ,
       CommRingCat.hom_ofHom] at h
     exact h
-  let e : A ≃ₗ[k] ↑Γ(Spec (CommRingCat.of A), ⊤) :=
-    { ((Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv).symm.toAddEquiv with
+  let e : A ≃ₗ[k] ↑Γ(AlgebraicGeometry.Spec (CommRingCat.of A), ⊤) :=
+    { ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).commRingCatIsoToRingEquiv).symm.toAddEquiv with
       map_smul' := fun r x => by
-        change (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (r • x) =
-          r • (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom x
+        change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (r • x) =
+          r • (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom x
         rw [Algebra.smul_def, Algebra.smul_def, map_mul, hcomm] }
   exact (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff _ _).mpr ⟨inferInstance,
     (Stacks.Morphisms.sheafOfModules_isFiniteLocallyFreeOfRank_iff_module
-      (R := CommRingCat.of k) (Spec.map φ) (Module.finrank k A)).mpr
+      (R := CommRingCat.of k) (AlgebraicGeometry.Spec.map φ) (Module.finrank k A)).mpr
       (.of_basis' ((Module.finBasis k A).map e))⟩
 
 /-- If the base change of a scheme over a field `k` along the spectrum of a nonzero finite
 `k`-algebra `A` carries an ample invertible sheaf, then so does the scheme itself. -/
 public theorem exists_isAmple_of_finite_base_change (k A : Type u) [Field k] [CommRing A]
-    [Nontrivial A] [Algebra k A] [Module.Finite k A] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (h : ∃ L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).Modules,
+    [Nontrivial A] [Algebra k A] [Module.Finite k A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : ∃ L : (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f).Modules,
         ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
-          (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).toRingedSpace.presheaf
+          (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f).toRingedSpace.presheaf
           (structureSheafRing
-            (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f).toRingedSpace).property L,
+            (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f).toRingedSpace).property L,
           Scheme.Modules.IsAmple
-            (pullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f) L) :
+            (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f) L) :
     ∃ M : X.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property M,
       Scheme.Modules.IsAmple X M := by
   obtain ⟨L, hL, hamp⟩ := h
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      (Spec.map (CommRingCat.ofHom (algebraMap k A))) (Module.finrank k A) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) (Module.finrank k A) :=
     isFiniteLocallyFreeOfRank_SpecMap_algebraMap k A
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A))) f) (Module.finrank k A) :=
+      (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f) (Module.finrank k A) :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
-      (f := Spec.map (CommRingCat.ofHom (algebraMap k A))) (d := Module.finrank k A)
-      (IsPullback.of_hasPullback (Spec.map (CommRingCat.ofHom (algebraMap k A))) f)
+      (f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) (d := Module.finrank k A)
+      (IsPullback.of_hasPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f)
   exact Stacks.Divisors.exists_isAmple_of_isFiniteLocallyFreeOfRank
-    (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k A))) f) (Module.finrank k A)
+    (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))) f) (Module.finrank k A)
     Module.finrank_pos L hamp
 
 /-- If the base change of a scheme over a field `k` to a finite extension field `K` is
 quasi-projective over `K`, then the scheme is quasi-projective over `k`. -/
 @[ega "II 6.6.4" "special case", ega "II 6.6.5" "more general"]
 public theorem isQuasiProjective_of_finite_fieldExtension (k K : Type u) [Field k] [Field K]
-    [Algebra k K] [Module.Finite k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (h : IsQuasiProjective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    [Algebra k K] [Module.Finite k K] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : IsQuasiProjective (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     IsQuasiProjective f :=
   isQuasiProjective_of_fieldExtension_of_exists_isAmple_comm k K f
     (exists_isAmple_of_finite_base_change k K f) h
@@ -125,3 +127,4 @@ public theorem isQuasiProjective_of_finite_fieldExtension (k K : Type u) [Field 
 end AlgebraicGeometry
 
 end
+end Stacks

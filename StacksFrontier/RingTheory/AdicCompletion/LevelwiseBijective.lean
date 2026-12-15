@@ -35,6 +35,7 @@ degree-one identification of two `p`-adic systems to an identification of the te
   `⋀ⁱ g`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -199,3 +200,4 @@ end Exterior
 end Crystalline
 
 end
+end Stacks

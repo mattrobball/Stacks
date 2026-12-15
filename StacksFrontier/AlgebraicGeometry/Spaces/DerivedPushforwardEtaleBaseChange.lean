@@ -39,6 +39,7 @@ the left adjoint of `Rf_*` by `AlgebraicGeometry.Space.etaleDerivedModuleAdjunct
 registration of [Stacks, Tag 08GE] is made.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -47,18 +48,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
@@ -74,9 +76,9 @@ def derivedPushforwardEtaleBaseChangeIso (sq : IsPullback i f' f g) (hg : IsEtal
       (etaleModulePullback.{u, u} B S hS i
           (isEtale_of_isPullback B S hS f' i g f sq.flip hg)).mapDerivedCategory ⋙
         derivedModulePushforward B S hS f' :=
-  haveI := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  haveI := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (etaleModulePullback.{u, u} B S hS i (isEtale_of_isPullback B S hS f' i g f sq.flip hg))
-  haveI := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  haveI := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (etaleModulePullback.{u, u} B S hS g hg)
   derivedModulePushforwardEtaleRestrictIso B S hS sq hg
     (etaleModuleLowerShriekAdjunction B S hS i (isEtale_of_isPullback B S hS f' i g f sq.flip hg))
@@ -119,3 +121,4 @@ theorem isIso_etaleDerivedModuleAdjunction_counit_of_mono {U X : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

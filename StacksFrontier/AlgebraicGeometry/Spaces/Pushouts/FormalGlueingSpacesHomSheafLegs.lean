@@ -27,15 +27,17 @@ affine base, along the cartesian morphism of situations of
 * [Stacks Project, Tag 0AF4](https://stacks.math.columbia.edu/tag/0AF4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -171,7 +173,7 @@ is an isomorphism. -/
 theorem isIso_legEval_of_baseChange
     (hJs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) J)
     (hMs : Presheaf.IsSheaf (BigFppfOver.topology B S hS) M.left)
-    (H : ∀ (W : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+    (H : ∀ (W : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
       ∀ b : yoneda.obj W ⟶ J, ∃ (D' : FormalGlueingSituation B S hS) (c : CartesianMap D D')
         (J' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (j' : J' ⟶ D'.X) (gJ : J' ⟶ J)
         (hJ : gJ ≫ j = j' ≫ c.q)
@@ -192,8 +194,8 @@ theorem isIso_legEval_of_baseChange
           IsIso (legEval j' ((Over.pullback gJ).obj M) leg' hleg')) :
     IsIso (legEval j M leg hleg) := by
   have hPs : Presheaf.IsSheaf (BigFppfOver.topology B S hS)
-      (pullback (homPresheafProjection D G) j) :=
-    Presheaf.isSheaf_pullback _ _ _ (isSheaf_homPresheaf D G) hJs D.algebraicSpace_X.isSheaf
+      (Limits.pullback (homPresheafProjection D G) j) :=
+    CategoryTheory.Presheaf.isSheaf_pullback _ _ _ (isSheaf_homPresheaf D G) hJs D.algebraicSpace_X.isSheaf
   refine isIso_of_bijective_app_of_isAffine hPs hMs _ fun W hW => ⟨fun x₁ x₂ hx => ?_,
     fun m => ?_⟩
   · have hx' : yonedaEquiv.symm x₁ ≫ legEval j M leg hleg =
@@ -249,7 +251,7 @@ include hA in
 morphisms is the space realizing the triple, and the evaluation is the realization. -/
 theorem isIso_legEval_of_affine (D : FormalGlueingSituation B S hS)
     (hX : ∃ Z : BigFppfOver B S hS,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧ Nonempty (D.X ≅ yoneda.obj Z))
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧ Nonempty (D.X ≅ yoneda.obj Z))
     (G : glueingData D) (hG : affineLegs D G)
     {J : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (j : J ⟶ D.X) (M : Over J)
     (leg : ∀ A : Over D.X, ((restrictionDiagram D).obj A ⟶ G.obj) →
@@ -322,12 +324,12 @@ theorem legY_comp (D : FormalGlueingSituation B S hS) (G : glueingData D) {A A' 
 
 /-- The evaluation of the `U`-leg. -/
 noncomputable abbrev legEvalU (D : FormalGlueingSituation B S hS) (G : glueingData D) :
-    pullback (homPresheafProjection D G) D.U.ι ⟶ G.obj.left.left :=
+    Limits.pullback (homPresheafProjection D G) D.U.ι ⟶ G.obj.left.left :=
   legEval D.U.ι G.obj.left (legU D G) (legU_comp D G)
 
 /-- The evaluation of the `Y`-leg. -/
 noncomputable abbrev legEvalY (D : FormalGlueingSituation B S hS) (G : glueingData D) :
-    pullback (homPresheafProjection D G) D.f ⟶ G.obj.right.left :=
+    Limits.pullback (homPresheafProjection D G) D.f ⟶ G.obj.right.left :=
   legEval D.f G.obj.right (legY D G) (legY_comp D G)
 
 include hA in
@@ -375,3 +377,4 @@ end Realization
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

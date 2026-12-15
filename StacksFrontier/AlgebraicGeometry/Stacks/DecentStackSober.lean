@@ -53,19 +53,21 @@ global instance.
 * [Stacks Project, Tag 0GW8](https://stacks.math.columbia.edu/tag/0GW8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 attribute [local instance] pointTopology
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GW8.** The space of points of Stacks 04XL of a decent, locally Noetherian
 algebraic stack over `S` is a sober, locally Noetherian topological space.
@@ -78,10 +80,10 @@ theorem t0Space_and_quasiSober_and_isLocallyNoetherianSpace_points
     (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
     (hdecent : Stack.IsDecent B S hS 𝒳.val)
     (hN : Stack.HasPropertyOnSomeSchemeAtlas B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳) :
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳) :
     (T0Space (Stack.points B S hS 𝒳.val.val 𝒳.val.property) ∧
         QuasiSober (Stack.points B S hS 𝒳.val.val 𝒳.val.property)) ∧
-      IsLocallyNoetherianSpace (Stack.points B S hS 𝒳.val.val 𝒳.val.property) :=
+      TopologicalSpace.IsLocallyNoetherianSpace (Stack.points B S hS 𝒳.val.val 𝒳.val.property) :=
   ⟨⟨Stack.t0Space_points_of_isDecent.{u, w} B S hS 𝒳.val 𝒳.property hdecent,
       quasiSober_points_of_isLocallyNoetherian B S hS 𝒳 hN⟩,
     isLocallyNoetherianSpace_points_of_isLocallyNoetherian B S hS 𝒳 hN⟩
@@ -89,3 +91,4 @@ theorem t0Space_and_quasiSober_and_isLocallyNoetherianSpace_points
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

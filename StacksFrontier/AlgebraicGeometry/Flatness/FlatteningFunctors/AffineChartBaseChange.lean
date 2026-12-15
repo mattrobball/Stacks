@@ -66,7 +66,7 @@ namespace CategoryTheory
 
 /-- In a square whose two vertical maps are isomorphisms, one horizontal map is an isomorphism
 exactly when the other is. -/
-theorem isIso_iff_of_sq_of_isIso {C : Type*} [Category C] {P Q Y Z : C} {a : P ⟶ Q}
+theorem _root_.Stacks.CategoryTheory.isIso_iff_of_sq_of_isIso {C : Type*} [Category C] {P Q Y Z : C} {a : P ⟶ Q}
     {b : Y ⟶ Z} {x : P ⟶ Y} {y : Q ⟶ Z} (ha : IsIso a) (hb : IsIso b) (h : a ≫ y = x ≫ b) :
     IsIso x ↔ IsIso y := by
   have := ha
@@ -130,7 +130,7 @@ theorem pullback_chartHom_eq_zero_iff :
       ((congrArg P.map hnat₀).trans (P.map_comp _ _))
   have hstep₁ : P.map ((tilde.functor A).map (L.map v)) = 0 ↔ P.map v = 0 :=
     eq_zero_iff_of_sq_of_isIso hisoF hisoG hsq
-  have hnat := (pullbackTildeIso A R f).hom.naturality (L.map v)
+  have hnat := (AlgebraicGeometry.pullbackTildeIso A R f).hom.naturality (L.map v)
   have hstep₂ : P.map ((tilde.functor A).map (L.map v)) = 0 ↔
       (tilde.functor R).map ((ModuleCat.extendScalars f.hom).map (L.map v)) = 0 :=
     eq_zero_iff_of_sq_of_isIso inferInstance inferInstance hnat.symm
@@ -157,7 +157,7 @@ theorem pullback_eq_zero_iff_of_factorsThrough_chart {g : Spec R ⟶ D.X}
   calc _ ↔ (Scheme.Modules.pullback (Spec.map f)).map (D.chartHom W A eW) = 0 :=
         D.pullback_chartHom_eq_zero_iff W A R eW f
     _ ↔ (Scheme.Modules.pullback (Spec.map f ≫ D.chartInclusion W A eW)).map D.hom = 0 :=
-        (Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).symm
+        (AlgebraicGeometry.Scheme.Modules.pullback_comp_map_eq_zero_iff _ _ D.hom).symm
     _ ↔ (Scheme.Modules.pullback g).map D.hom = 0 := by rw [hg]
 
 /-- **The chart's module of global sections is finite.**  If the source module of the situation
@@ -170,7 +170,7 @@ theorem module_finite_moduleSpecΓ_chart [D.F.IsFiniteType] :
   have hFft : F.IsFiniteType :=
     AlgebraicGeometry.SheafOfModules.pullback_isFiniteType
       (D.chartInclusion W A eW).toLRSHom.toShHom D.F
-  exact (tilde_isFiniteType_iff _).mp
+  exact (AlgebraicGeometry.tilde_isFiniteType_iff _).mp
     (Stacks.SheafOfModules.isFiniteType_of_iso.{u} (asIso F.fromTildeΓ).symm)
 
 /-- **Invertibility of an inverse image of the chart homomorphism is bijectivity of an extension
@@ -196,11 +196,11 @@ theorem pullback_chartHom_isIso_iff :
     (P.map_comp F.fromTildeΓ v).symm.trans
       ((congrArg P.map hnat₀).trans (P.map_comp _ _))
   have hstep₁ : IsIso (P.map ((tilde.functor A).map (L.map v))) ↔ IsIso (P.map v) :=
-    isIso_iff_of_sq_of_isIso hisoF hisoG hsq
-  have hnat := (pullbackTildeIso A R f).hom.naturality (L.map v)
+    CategoryTheory.isIso_iff_of_sq_of_isIso hisoF hisoG hsq
+  have hnat := (AlgebraicGeometry.pullbackTildeIso A R f).hom.naturality (L.map v)
   have hstep₂ : IsIso (P.map ((tilde.functor A).map (L.map v))) ↔
       IsIso ((tilde.functor R).map ((ModuleCat.extendScalars f.hom).map (L.map v))) :=
-    isIso_iff_of_sq_of_isIso inferInstance inferInstance hnat.symm
+    CategoryTheory.isIso_iff_of_sq_of_isIso inferInstance inferInstance hnat.symm
   have hfull : (tilde.functor R).Full :=
     inferInstanceAs ((AlgebraicGeometry.tildeEquiv (R := R)).functor ⋙
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).ι).Full
@@ -226,7 +226,7 @@ theorem module_finitePresentation_moduleSpecΓ_chart [D.G.IsFinitePresentation] 
   have hGfp : G.IsFinitePresentation :=
     @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _
       (D.chartInclusion W A eW).toLRSHom.toShHom D.G ‹_›
-  exact (tilde_isFinitePresentation_iff _).mp
+  exact (AlgebraicGeometry.tilde_isFinitePresentation_iff _).mp
     ((SheafOfModules.isFinitePresentation.{u, u, u} _).prop_of_iso
       (asIso G.fromTildeΓ).symm hGfp)
 

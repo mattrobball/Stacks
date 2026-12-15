@@ -28,15 +28,17 @@ isomorphism as soon as it is one on the stalks at the geometric points whose spe
 * [Stacks Project, Tag 03PU](https://stacks.math.columbia.edu/tag/03PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X)
 include hX
 
 /-- A geometric point of a scheme contained in a big étale site factors through one whose
@@ -51,18 +53,18 @@ public theorem exists_bounded_geometricPoint_extension_bigEtale (s : GeometricPo
   let φ : K →ₐ[X.residueField x] s.residueField := IsAlgClosed.lift
   let t : GeometricPoint X :=
     { residueField := K
-      hom := Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
+      hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
         X.fromSpecResidueField x }
-  have hK : Cardinal.mk K ≤ X.size ^ ℵ₀ :=
+  have hK : Cardinal.mk K ≤ (AlgebraicGeometry.Scheme.size X) ^ ℵ₀ :=
     (Algebra.IsAlgebraic.cardinalMk_le_max (X.residueField x) K).trans <|
       (max_le (Space.residueField_size_le X x) (Scheme.aleph0_le_size X)).trans <|
         Cardinal.self_le_power _ Cardinal.one_le_aleph0
   refine ⟨t, Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
-    (.of K) hX hK, Spec.map (CommRingCat.ofHom φ.toRingHom), ?_⟩
-  change Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
-    (Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
+    (.of K) hX hK, AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom), ?_⟩
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom) ≫
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) K)) ≫
       X.fromSpecResidueField x) = s.hom
-  rw [← Category.assoc, ← Spec.map_comp]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   have hφ : CommRingCat.ofHom (algebraMap (X.residueField x) K) ≫
       CommRingCat.ofHom φ.toRingHom = a := by
     ext z
@@ -80,9 +82,10 @@ public theorem isIso_of_isIso_etaleStalkMap_bounded [UnivLE.{u, v}]
   refine isIso_of_isIso_etaleStalkMap B X hX α fun s => ?_
   obtain ⟨t, ht, e, he⟩ := exists_bounded_geometricPoint_extension_bigEtale B hX s
   exact (NatIso.isIso_map_iff
-    (elementColimitIso (geometricPointFiberIsoOfExtension B X hX s t e he) AddCommGrpCat.{v})
+    (CategoryTheory.elementColimitIso (geometricPointFiberIsoOfExtension B X hX s t e he) AddCommGrpCat.{v})
     α.hom).mp (h t ht)
 
 end AlgebraicGeometry
 
 end
+end Stacks

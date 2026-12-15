@@ -37,11 +37,13 @@ abstract mate lemmas used by `AlgebraicGeometry.Space.pointComparison_app_eq` an
 * [Stacks Project, Tag 084A](https://stacks.math.columbia.edu/tag/084A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section RightAdjointSquare
 
@@ -62,7 +64,7 @@ theorem homEquiv_symm_map_comp_app_eq (aφ : φs ⊣ φp) (aτ : τs ⊣ τp)
     exact (Equiv.apply_symm_apply (aφ.homEquiv N N') g).symm.trans (aφ.homEquiv_unit _ _ _)
   have hn : zR.map (φp.map m) ≫ zDI.app N' = zDI.app (φs.obj N) ≫ τp.map (zR'.map m) := by
     simpa only [Functor.comp_map] using zDI.naturality m
-  rw [← homEquiv_naturality_right_symm, hg', Functor.map_comp, Category.assoc, hn,
+  rw [← Adjunction.homEquiv_naturality_right_symm, hg', Functor.map_comp, Category.assoc, hn,
     Category.assoc]
   rfl
 
@@ -159,12 +161,13 @@ theorem CategoryTheory.FunctorToTypes.map_op_apply_eq_of_comp_eq {C : Type*} [Ca
   simp only [op_comp, Functor.map_comp_apply]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (τ : T' ⟶ T)
 
 /-- The tail `CategoryTheory.Adjunction.rightAdjointSquareTail` of
@@ -176,15 +179,15 @@ theorem zariskiReadingCompat_tail_section
     (g : N ⟶ _)
     (O : (TopologicalSpace.Opens ((BigFppfOver.toScheme B S hS).obj T))ᵒᵖ)
     (x : (((representedSmallEtaleModuleEquivalence B S hS T).symm.functor ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj N).val.obj O) :
-    @Eq _ (((@Adjunction.rightAdjointSquareTail
+    @Eq _ (((@CategoryTheory.Adjunction.rightAdjointSquareTail
       (SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
       (SheafOfModules.{u} (representedStructureRingSheaf B S hS T'))
       _ _ ((BigFppfOver.toScheme B S hS).obj T).Modules
       ((BigFppfOver.toScheme B S hS).obj T').Modules
-      _ _ _ _ (Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T))
-      (Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T'))
+      _ _ _ _ (AlgebraicGeometry.Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T))
+      (AlgebraicGeometry.Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T'))
       (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS τ))
       (@Stacks.RingedSpace.pushforwardFunctor
         (chartScheme (idEtaleChart B S hS T')).toSheafedSpace
@@ -200,30 +203,30 @@ theorem zariskiReadingCompat_tail_section
       ((representedSmallEtaleModuleEquivalence B S hS T).symm.toAdjunction :
         (representedSmallEtaleModuleEquivalence B S hS T).inverse ⊣
           (representedSmallEtaleModuleEquivalence B S hS T).functor)
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
       (zariskiReadingIso T')
-      (SheafOfModules.pushforwardSquareIso.{u}
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (Root.SheafOfModules.pushforwardSquareIso.{u}
+        (SmallEtale.schemeHom (associatedBigEtaleSite B)
           τ.left).toRingCatSheafHom
-        (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+        (SmallEtale.structureMap (associatedBigEtaleSite B) _
           T'.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+        (SmallEtale.structureMap (associatedBigEtaleSite B) _
           T.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
+        (SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
           τ.left)
-        (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) τ.left)
-        (_root_.AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso
+        (SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) τ.left)
+        (SmallEtale.structureMap_comp_baseChangeOpensIso
           (associatedBigEtaleSite B) τ.left)) N M₀ g).val.app O).hom x)
-    (((Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
+    (((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
       ((representedSmallEtaleEquivalence B S hS T').inverse.map
-        ((_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B)
+        ((SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B)
           τ.left).hom.app O.unop)).op
-      (((Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
+      (((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
         ((representedSmallEtaleEquivalence B S hS T').inverse.map
-          ((_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) τ.left).map
+          ((smallEtaleBaseChange (associatedBigEtaleSite B) τ.left).map
             ((representedSmallEtaleEquivalence B S hS T).counitIso.inv.app
-              (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+              (SmallEtale.opensObj (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property O.unop)))).op
         ((g.val.app (Opposite.op ((selfOpensFunctor B S hS T).obj O.unop))).hom x))) :=
   rfl
@@ -235,7 +238,7 @@ theorem zariskiReadingIso_hom_app_comp_zariskiDirectImageNatTrans_app_apply
     (M₀ : SheafOfModules.{u} (representedStructureRingSheaf B S hS T'))
     (O : (TopologicalSpace.Opens ((BigFppfOver.toScheme B S hS).obj T))ᵒᵖ)
     (x : (((representedSmallEtaleModuleEquivalence B S hS T).symm.functor ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
           ((smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS τ)).pushforwardModules.obj
             M₀)).val.obj O) :
@@ -270,10 +273,10 @@ theorem modulePushforwardChartIso_hom_app_comp_val_app_apply
           M₀).val.obj V : Type u)
             (((chartComparison B S hS (representedSpaceMap B S hS τ)
               (relativelyRepresentable_yoneda_map B S hS τ)).hom.app
-                (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS
+                (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS
                   ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩) M₀)).hom.app V x)) := by
   subst hg
-  exact congrArg (fun m => ((Sheaf.moduleSheafFunctor.{u, u, u + 1}
+  exact congrArg (fun m => ((CategoryTheory.Sheaf.moduleSheafFunctor.{u, u, u + 1}
       (structureRingSheaf B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)).map R).hom.app V
         (m.hom.app V x))
     (moduleSheafFunctor_map_modulePushforwardChartIso_hom_app B S hS (representedSpaceMap B S hS τ)
@@ -309,11 +312,11 @@ theorem sections_smallBaseChangeModulePushforward_map_unit_comp_inv_app
     (z : ((smallBaseChangeModulePushforward.{u, u} B S hS (representedSpaceMap B S hS τ)
       (relativelyRepresentable_yoneda_map B S hS τ)).obj M₀).val.obj V) :
     (R₀.val.app V).hom z =
-      ((Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
         ((representedSmallEtaleEquivalence B S hS T').inverse.map
           ((representedSmallEtaleBaseChangeIso B S hS τ
             (relativelyRepresentable_yoneda_map B S hS τ)).inv.app V.unop)).op
-        (((Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
+        (((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
           ((representedSmallEtaleEquivalence B S hS T').unitIso.inv.app
             ((smallBaseChange B S hS (representedSpaceMap B S hS τ)
               (relativelyRepresentable_yoneda_map B S hS τ)).obj V.unop)).op z) := by
@@ -360,11 +363,11 @@ theorem sections_modulePushforwardChartIso_comp_unit_inv_app
     (x : ((smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS τ)).pushforwardModules.obj
       M₀).val.obj V) :
     (g.val.app V).hom x =
-      ((Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
         ((representedSmallEtaleEquivalence B S hS T').inverse.map
           ((representedSmallEtaleBaseChangeIso B S hS τ
             (relativelyRepresentable_yoneda_map B S hS τ)).inv.app V.unop)).op
-        (((Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
+        (((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj.map
           ((representedSmallEtaleEquivalence B S hS T').unitIso.inv.app
             ((smallBaseChange B S hS (representedSpaceMap B S hS τ)
               (relativelyRepresentable_yoneda_map B S hS τ)).obj V.unop)).op
@@ -372,7 +375,7 @@ theorem sections_modulePushforwardChartIso_comp_unit_inv_app
             (relativelyRepresentable_yoneda_map B S hS τ)).obj M₀).val.obj V : Type u)
             (((chartComparison B S hS (representedSpaceMap B S hS τ)
               (relativelyRepresentable_yoneda_map B S hS τ)).hom.app
-                (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS
+                (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS
                   ⟨yoneda.obj T', isAlgebraicSpace_yoneda B S hS T'⟩) M₀)).hom.app V x))) :=
   (modulePushforwardChartIso_hom_app_comp_val_app_apply τ M₀ V R₀ g hg x).trans
     (sections_smallBaseChangeModulePushforward_map_unit_comp_inv_app τ M₀ R₀ hR₀ V _)
@@ -383,12 +386,12 @@ open. -/
 theorem baseChangeSelfOpensIso_inv_eq_comp
     (O : (TopologicalSpace.Opens ((BigFppfOver.toScheme B S hS).obj T))ᵒᵖ) :
     (representedSmallEtaleEquivalence B S hS T').inverse.map
-        ((_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B)
+        ((SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B)
           τ.left).hom.app O.unop) ≫
       (representedSmallEtaleEquivalence B S hS T').inverse.map
-        ((_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) τ.left).map
+        ((smallEtaleBaseChange (associatedBigEtaleSite B) τ.left).map
           ((representedSmallEtaleEquivalence B S hS T).counitIso.inv.app
-            (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+            (SmallEtale.opensObj (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T) T.left.property O.unop))) ≫
       (representedSmallEtaleEquivalence B S hS T').inverse.map
         ((representedSmallEtaleBaseChangeIso B S hS τ
@@ -439,18 +442,18 @@ theorem directImageSelfOpensModuleSection_eq_tail_section
         (relativelyRepresentable_yoneda_map B S hS τ)).hom.app M₀ ≫ R₀)
     (O : (TopologicalSpace.Opens ((BigFppfOver.toScheme B S hS).obj T))ᵒᵖ)
     (x : ((((representedSmallEtaleModuleEquivalence B S hS T).symm.functor ⋙
-      _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj
           ((smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS τ)).pushforwardModules.obj
             M₀)).val.obj O)) :
     directImageSelfOpensModuleSection τ O.unop M₀ x =
-      (((@Adjunction.rightAdjointSquareTail
+      (((@CategoryTheory.Adjunction.rightAdjointSquareTail
       (SheafOfModules.{u} (representedStructureRingSheaf B S hS T))
       (SheafOfModules.{u} (representedStructureRingSheaf B S hS T'))
       _ _ ((BigFppfOver.toScheme B S hS).obj T).Modules
       ((BigFppfOver.toScheme B S hS).obj T').Modules
-      _ _ _ _ (Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T))
-      (Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T'))
+      _ _ _ _ (AlgebraicGeometry.Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T))
+      (AlgebraicGeometry.Scheme.Modules.instCategory (X := (BigFppfOver.toScheme B S hS).obj T'))
       (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS τ))
       (@Stacks.RingedSpace.pushforwardFunctor
         (chartScheme (idEtaleChart B S hS T')).toSheafedSpace
@@ -466,20 +469,20 @@ theorem directImageSelfOpensModuleSection_eq_tail_section
       ((representedSmallEtaleModuleEquivalence B S hS T).symm.toAdjunction :
         (representedSmallEtaleModuleEquivalence B S hS T).inverse ⊣
           (representedSmallEtaleModuleEquivalence B S hS T).functor)
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
       (zariskiReadingIso T')
-      (SheafOfModules.pushforwardSquareIso.{u}
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (Root.SheafOfModules.pushforwardSquareIso.{u}
+        (SmallEtale.schemeHom (associatedBigEtaleSite B)
           τ.left).toRingCatSheafHom
-        (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+        (SmallEtale.structureMap (associatedBigEtaleSite B) _
           T'.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) _
+        (SmallEtale.structureMap (associatedBigEtaleSite B) _
           T.left.property)
-        (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
+        (SmallEtale.smallEtaleStructureMapRing (associatedBigEtaleSite B)
           τ.left)
-        (_root_.AlgebraicGeometry.SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) τ.left)
-        (_root_.AlgebraicGeometry.SmallEtale.structureMap_comp_baseChangeOpensIso
+        (SmallEtale.baseChangeOpensIso (associatedBigEtaleSite B) τ.left)
+        (SmallEtale.structureMap_comp_baseChangeOpensIso
           (associatedBigEtaleSite B) τ.left))
         (@CategoryTheory.Functor.obj
           (SheafOfModules.{u} (representedStructureRingSheaf B S hS T')) _
@@ -490,7 +493,7 @@ theorem directImageSelfOpensModuleSection_eq_tail_section
   simp only [sections_modulePushforwardChartIso_comp_unit_inv_app τ M₀ R₀ hR₀ g hg
     (Opposite.op ((selfOpensFunctor B S hS T).obj O.unop)) x]
   exact CategoryTheory.FunctorToTypes.map_op_apply_eq_of_comp_eq
-    ((Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj _ _ _ _
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (testRing T')).obj M₀).obj _ _ _ _
     (baseChangeSelfOpensIso_inv_eq_comp τ O) _
 
 /-- **The identification of the Zariski reading of a direct image is the composite of the two
@@ -500,7 +503,7 @@ Zariski open `O` of `T`: each is the restriction of the chart comparison of the 
 the identification `AlgebraicGeometry.Space.baseChangeSelfOpensIso` of the base change of the chart
 of `O` with the chart of `τ⁻¹(O)`. -/
 theorem zariskiReadingDirectImageCompat : ZariskiReadingDirectImageCompat τ := by
-  refine Adjunction.rightAdjointSquareCompat_of_tail_trans _ _ _
+  refine CategoryTheory.Adjunction.rightAdjointSquareCompat_of_tail_trans _ _ _
     (representedModulePushforwardSquareIso B S hS τ (relativelyRepresentable_yoneda_map B S hS τ))
     (modulePushforwardChartIso B S hS (representedSpaceMap B S hS τ)
       (relativelyRepresentable_yoneda_map B S hS τ))
@@ -515,3 +518,4 @@ theorem zariskiReadingDirectImageCompat : ZariskiReadingDirectImageCompat τ := 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

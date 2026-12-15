@@ -30,7 +30,8 @@ isomorphism in `D(R)` between two such complexes comes from an isomorphism of mo
 * [Stacks Project, Tag 066F](https://stacks.math.columbia.edu/tag/066F)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TorAmplitude
 
@@ -116,3 +117,4 @@ public theorem hasTorDimensionLE_iff_hasFlatRepresentative {R : Type u} [CommRin
 end
 
 end StacksDraft.TorAmplitude
+end Stacks

@@ -26,10 +26,11 @@ is injective on maps out of the base ideal — no pushout functor of solutions i
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -87,3 +88,4 @@ theorem exists_kernelChangeHom_of_isPushoutFunctor
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

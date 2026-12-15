@@ -146,7 +146,7 @@ morphism of algebra sheaves into the direct image of the tip, with the algebra s
 by the right-hand leg. -/
 public theorem hom_comp_coconeAdjunct (v : T.sheaf ⟶ B)
     (huv : (TopCat.Sheaf.pullback CommRingCat h.base).map (pushforwardAlgebra X.hom).hom ≫ u =
-      inverseImageStructureMap h ≫ v) :
+      AlgebraicGeometry.inverseImageStructureMap h ≫ v) :
     (pushforwardAlgebra X.hom).hom ≫ coconeAdjunct h X u =
       ((algebraPushforward h).obj (coconeAlgebra v)).hom := by
   refine Eq.trans (Adjunction.homEquiv_naturality_left
@@ -161,7 +161,7 @@ public theorem hom_comp_coconeAdjunct (v : T.sheaf ⟶ B)
 /-- The condition on global sections satisfied by the two legs of a cocone. -/
 public theorem appTop_comp_coconeAdjunct (v : T.sheaf ⟶ B)
     (huv : (TopCat.Sheaf.pullback CommRingCat h.base).map (pushforwardAlgebra X.hom).hom ≫ u =
-      inverseImageStructureMap h ≫ v) :
+      AlgebraicGeometry.inverseImageStructureMap h ≫ v) :
     X.hom.appTop ≫ (coconeAdjunct h X u).hom.app (op ⊤) =
       h.appTop ≫ (coconeAlgebra v).unitTop :=
   congrArg (fun k : S.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat h.base).obj B ↦
@@ -236,7 +236,7 @@ variable {B : TopCat.Sheaf CommRingCat.{u} T}
   (u : (TopCat.Sheaf.pullback CommRingCat h.base).obj (pushforwardAlgebra X.hom).right ⟶ B)
   (v : T.sheaf ⟶ B)
   (huv : (TopCat.Sheaf.pullback CommRingCat h.base).map (pushforwardAlgebra X.hom).hom ≫ u =
-    inverseImageStructureMap h ≫ v)
+    AlgebraicGeometry.inverseImageStructureMap h ≫ v)
 
 /-- The ring map on global sections out of `Γ(X ×_S T, ⊤)` determined by a cocone, through the
 pushout property of the global sections of a fibre product of affine schemes. -/
@@ -276,10 +276,10 @@ morphism `h : T ⟶ S` of affine schemes and `X` affine over `S`, the sheaf of r
 `h⁻¹𝒪_S`. -/
 public theorem isPushout_pushforwardBaseChangeMap :
     IsPushout ((TopCat.Sheaf.pullback CommRingCat h.base).map (pushforwardAlgebra X.hom).hom)
-      (inverseImageStructureMap h) (pushforwardBaseChangeMap h X)
+      (AlgebraicGeometry.inverseImageStructureMap h) (pushforwardBaseChangeMap h X)
       (pushforwardAlgebra ((Over.pullback h).obj X).hom).hom := by
   have hw : (TopCat.Sheaf.pullback CommRingCat h.base).map (pushforwardAlgebra X.hom).hom ≫
-      pushforwardBaseChangeMap h X = inverseImageStructureMap h ≫
+      pushforwardBaseChangeMap h X = AlgebraicGeometry.inverseImageStructureMap h ≫
         (pushforwardAlgebra ((Over.pullback h).obj X).hom).hom := by
     refine Eq.trans (congrArg (fun k ↦ (TopCat.Sheaf.pullback CommRingCat h.base).map
       (pushforwardAlgebra X.hom).hom ≫ k)
@@ -287,7 +287,7 @@ public theorem isPushout_pushforwardBaseChangeMap :
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (congrArg (fun k ↦ k ≫ (baseChangeAlgebraHom h X).right)
       (algebraPullback_isPushout h (pushforwardAlgebra X.hom)).w) ?_
-    exact Eq.trans (Category.assoc _ _ _) (congrArg (fun k ↦ inverseImageStructureMap h ≫ k)
+    exact Eq.trans (Category.assoc _ _ _) (congrArg (fun k ↦ AlgebraicGeometry.inverseImageStructureMap h ≫ k)
       (Under.w (baseChangeAlgebraHom h X)))
   refine IsPushout.of_isColimit' ⟨hw⟩ (PushoutCocone.IsColimit.mk hw
     (fun s ↦ (affineDescHom h X s.inl s.inr s.condition).right) (fun s ↦ ?_) (fun s ↦ ?_)

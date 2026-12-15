@@ -52,18 +52,20 @@ internal Hom complex by `AlgebraicGeometry.RingedSite.sheafHomComplexBifunctor`.
 * [Stacks Project, Tag 0996](https://stacks.math.columbia.edu/tag/0996)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open AlgebraicGeometry.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
-  (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **`SheafHom•_𝒪(𝒪_f, I)` is K-injective whenever `I` is.** This is the step the source's
 proof of [Stacks, Tag 0996(3)] cites and does not prove: it is what makes
@@ -118,3 +120,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -720,7 +720,7 @@ def derivedContragredientHomologyIso (m n : ℤ) (hmn : m + n = 0) :
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (DerivedCategory.derivedOpEquivalence
         (C := Stacks.Injectives.ContinuousModule.{u, v, w} R Q)).functor
-      ((contragredient.{u, v, w} R Q).mapDerivedCategoryHomologyFunctorIso m) ≪≫
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (contragredient.{u, v, w} R Q) m)) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (DerivedCategory.derivedHomologyOpNatIso' m n hmn)
       (contragredient.{u, v, w} R Q)

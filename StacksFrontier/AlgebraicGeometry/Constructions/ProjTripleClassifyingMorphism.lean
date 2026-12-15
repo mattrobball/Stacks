@@ -64,7 +64,7 @@ of a triple in the library have no multiplicative comparison with it.
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
 open Stacks.AlgebraicGeometry.ProjChartFromRatios

@@ -58,15 +58,17 @@ the inherited site of a general category fibred in groupoids, is
 * [Stacks Project, Tag 07BG](https://stacks.math.columbia.edu/tag/07BG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The étale site of the stack of a scheme is a localized big étale site.** The structure
 functor of the algebraic stack of `U : (Sch/S)_{fppf}` is `CategoryTheory.Over.forget U`, and the
@@ -74,7 +76,7 @@ topology a slice inherits along its forgetful functor is the localized topology.
 theorem associatedTopology_schemeStack (U : BigFppfOver B S hS) :
     associatedTopology B S hS (schemeStack.{u, w} B S hS U).val.val.p (etaleTopology B) =
       ((etaleTopology B).over (B.obj hS)).over U :=
-  Over.forget_inheritedTopology ((etaleTopology B).over (B.obj hS)) U
+  CategoryTheory.Over.forget_inheritedTopology ((etaleTopology B).over (B.obj hS)) U
 
 /-- **Base change on lisse-étale sites of schemes.** For `f : X ⟶ Y` in `(Sch/S)_{fppf}`, the
 functor sending a scheme `V` smooth over `Y` to `V ×_Y X`, which is smooth over `X` because
@@ -123,7 +125,7 @@ theorem isContinuous_pullback {X Y : BigFppfOver B S hS} (f : X ⟶ Y) :
     @Functor.isContinuous_comp _ _ _ _ _ _
       (inclusion.{u, w} B S hS (schemeStack.{u, w} B S hS Y)) (Over.pullback f) _
       (((etaleTopology B).over (B.obj hS)).over Y) _ (hcont Y) hcpb
-  exact @Functor.isContinuous_of_comp_of_fullyFaithful _ _ _ _ _ _
+  exact @CategoryTheory.Functor.isContinuous_of_comp_of_fullyFaithful _ _ _ _ _ _
     (pullback.{u, w} B S hS f)
     (inclusion.{u, w} B S hS (schemeStack.{u, w} B S hS X)) _ _
     (((etaleTopology B).over (B.obj hS)).over X) (hcont X) hcoX inferInstance inferInstance hcomp
@@ -131,3 +133,4 @@ theorem isContinuous_pullback {X Y : BigFppfOver B S hS} (f : X ⟶ Y) :
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

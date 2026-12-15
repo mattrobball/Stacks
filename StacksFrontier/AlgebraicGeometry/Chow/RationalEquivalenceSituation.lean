@@ -66,7 +66,7 @@ subscheme `V ⊆ X` is unchanged when the base situation is replaced by one whos
 functions on `X` and on `V` agree with the original ones. -/
 private theorem principalDivisorPushforward_congr (C D : ChowSituation.{u}) {X : Scheme.{u}}
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (q : X ⟶ D.S) [LocallyOfFiniteType q]
-    (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+    (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (g : (rationalFunctions V.subscheme)ˣ)
     (hbase : relativeDimension C.dimensionFunction p = relativeDimension D.dimensionFunction q)
     (hsub : relativeDimension C.dimensionFunction (V.subschemeι ≫ p) =

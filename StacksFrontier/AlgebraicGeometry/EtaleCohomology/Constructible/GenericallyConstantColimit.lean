@@ -29,13 +29,15 @@ the local constancy of a constructible sheaf near a generic point
 * [Stacks Project, Tag 03SC](https://stacks.math.columbia.edu/tag/03SC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -68,14 +70,14 @@ filtered diagram `D` of abelian sheaves annihilated by `n` such that for every t
 generic point `η` of `X` there is an étale morphism `h : V ⟶ X` from an affine scheme with `η` in
 its image along which `D i` becomes the constant sheaf on a finite abelian group annihilated by
 `n`. -/
-public theorem exists_isColimit_isConstant_near_genericPoints (X : Scheme.{u}) [IsReduced X]
+public theorem exists_isColimit_isConstant_near_genericPoints (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     [CompactSpace X] [QuasiSeparatedSpace X] (n : ℕ) [NeZero n]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (hF : (n : ℤ) • 𝟙 F = 0) :
     ∃ (I : Type (u + 1)) (_ : SmallCategory I) (_ : IsFiltered I)
       (D : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
       (ι : D ⟶ (Functor.const I).obj F), Nonempty (IsColimit (Cocone.mk F ι)) ∧
         ∀ i, (n : ℤ) • 𝟙 (D.obj i) = 0 ∧
-          ∀ η ∈ genericPoints X, ∃ (V : Scheme.{u}) (h : V ⟶ X), Etale h ∧ IsAffine V ∧
+          ∀ η ∈ genericPoints X, ∃ (V : AlgebraicGeometry.Scheme.{u}) (h : V ⟶ X), AlgebraicGeometry.Etale h ∧ AlgebraicGeometry.IsAffine V ∧
             η ∈ Set.range h.base ∧ ∃ M : AddCommGrpCat.{u + 1}, Finite M ∧ (n : ℤ) • 𝟙 M = 0 ∧
               Nonempty ((etaleAbelianInverseImage.{u, 0} h).obj (D.obj i) ≅
                 (constantSheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) := by
@@ -83,7 +85,7 @@ public theorem exists_isColimit_isConstant_near_genericPoints (X : Scheme.{u}) [
   let XB : B.Scheme := B.obj X (BigEtaleSite.contains_containing X)
   have : CompactSpace XB.obj := ‹CompactSpace X›
   have : QuasiSeparatedSpace XB.obj := ‹QuasiSeparatedSpace X›
-  have : IsReduced XB.obj := ‹IsReduced X›
+  have : AlgebraicGeometry.IsReduced XB.obj := ‹AlgebraicGeometry.IsReduced X›
   obtain ⟨I, hI, hfilt, D, ι, hc, hD⟩ :=
     SmallEtale.exists_isColimit_moduleSheafToEtale_isConstructible B XB n F hF
   refine ⟨I, hI, hfilt, D ⋙ SmallEtale.moduleSheafToEtale B XB _, ι, hc, fun i => ⟨?_, ?_⟩⟩
@@ -99,10 +101,10 @@ public theorem exists_isColimit_isConstant_near_genericPoints (X : Scheme.{u}) [
     obtain ⟨V, E, hVa, hxV, hE, ⟨c⟩⟩ :=
       exists_etale_affine_constant_of_isFiniteTypeLocallyConstant B _ O _ hlc x
     let v : V.obj.left ⟶ XB := V.obj.hom ≫ o
-    have : Etale (B.inclusion.map V.obj.hom) := V.property
-    have : IsOpenImmersion (B.inclusion.map o) := ho
+    have : AlgebraicGeometry.Etale (B.inclusion.map V.obj.hom) := V.property
+    have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map o) := ho
     refine ⟨V.obj.left.obj, B.inclusion.map v, ?_, hVa, ?_, ?_⟩
-    · change Etale (B.inclusion.map V.obj.hom ≫ B.inclusion.map o)
+    · change AlgebraicGeometry.Etale (B.inclusion.map V.obj.hom ≫ B.inclusion.map o)
       infer_instance
     · obtain ⟨y, hy⟩ := hxV
       refine ⟨y, ?_⟩
@@ -123,3 +125,4 @@ public theorem exists_isColimit_isConstant_near_genericPoints (X : Scheme.{u}) [
 end AlgebraicGeometry
 
 end
+end Stacks

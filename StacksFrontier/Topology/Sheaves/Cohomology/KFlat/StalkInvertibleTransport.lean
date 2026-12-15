@@ -65,7 +65,7 @@ moves it through the degree-zero inclusion into the derived categories. The stal
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace MonoidalCategory
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 

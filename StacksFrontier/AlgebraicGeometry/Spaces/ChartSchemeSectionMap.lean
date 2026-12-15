@@ -28,19 +28,21 @@ named by one member of the family is surjective.
   passes from an element of a span to a generator.**
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Represented
 
@@ -59,7 +61,7 @@ attribute [local instance]
 /-- `𝒪_{h_U}`, as a quasi-coherent module on the represented space. -/
 def chartUnitQcoh :
     QuasicoherentSheaves.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) :=
-  ⟨SheafOfModules.unit _, SheafOfModules.isQuasicoherentOnSite_unit _⟩
+  ⟨SheafOfModules.unit _, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
 
 variable {U}
 
@@ -165,14 +167,14 @@ theorem exists_notMem_supp_cokernel_of_mem_span (𝓖 : QuasicoherentSheaves.{u,
     (ht : t ∈ Submodule.span (RingCat.sectionsSubring
       (ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj U)
         (isAlgebraicSpace_yoneda B S hS U)).O).obj) (Set.range ps))
-    (hx : x ∉ _root_.SheafOfModules.supp (cokernel (chartSectionMap (𝓐 := chartUnitQcoh U)
+    (hx : x ∉ SheafOfModules.supp (cokernel (chartSectionMap (𝓐 := chartUnitQcoh U)
       (𝓖 := 𝓖) ((SheafOfModules.unitHomEquiv 𝓖.obj).symm t)))) :
-    ∃ i, x ∉ _root_.SheafOfModules.supp (cokernel (chartSectionMap (𝓐 := chartUnitQcoh U)
+    ∃ i, x ∉ SheafOfModules.supp (cokernel (chartSectionMap (𝓐 := chartUnitQcoh U)
       (𝓖 := 𝓖) ((SheafOfModules.unitHomEquiv 𝓖.obj).symm (ps i)))) := by
   have hcongr : ∀ {φ φ' : ((representedQuasicoherentSchemeEquivalence B S hS U).inverse.obj
       (chartUnitQcoh U)).obj ⟶ ((representedQuasicoherentSchemeEquivalence B S hS U).inverse.obj
-        𝓖).obj}, φ = φ' → x ∉ _root_.SheafOfModules.supp (cokernel φ) →
-          x ∉ _root_.SheafOfModules.supp (cokernel φ') := fun h hx => h ▸ hx
+        𝓖).obj}, φ = φ' → x ∉ SheafOfModules.supp (cokernel φ) →
+          x ∉ SheafOfModules.supp (cokernel φ') := fun h hx => h ▸ hx
   induction ht using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨i, rfl⟩ := hy
@@ -200,3 +202,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -14,9 +14,11 @@ derived category and the derived tensor bifunctor is `derivedTensorIso` followed
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 open CochainComplex.KFlatBifunctor
 
@@ -143,3 +145,4 @@ theorem derivedMonoidalTensorIso_hom_app_app_comp_comparisonRight {K L : Cochain
 end Monoidal
 
 end CochainComplex.KFlatMonoidal
+end Stacks

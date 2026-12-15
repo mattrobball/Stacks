@@ -61,19 +61,19 @@ namespace AlgebraicGeometry
 /-- A morphism of groupoid schemes which is an isomorphism on objects and on arrows induces an
 isomorphism of stabilizers: the map of stabilizers is the map of fibre products induced by three
 isomorphisms. -/
-theorem isIso_stabilizerMap {S : Scheme.{u}} {G G' : Stacks.Groupoids.GroupoidScheme S}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_stabilizerMap {S : Scheme.{u}} {G G' : Stacks.Groupoids.GroupoidScheme S}
     (F : Stacks.Groupoids.GroupoidScheme.Hom G' G) [IsIso F.mapArrows] [IsIso F.mapObjects] :
-    IsIso (stabilizerMap F) := by
-  have e₁ : sourceTarget G' ≫ (F.mapObjects ⊗ₘ F.mapObjects) = F.mapArrows ≫ sourceTarget G := by
+    IsIso (Stacks.AlgebraicGeometry.stabilizerMap F) := by
+  have e₁ : Stacks.AlgebraicGeometry.sourceTarget G' ≫ (F.mapObjects ⊗ₘ F.mapObjects) = F.mapArrows ≫ Stacks.AlgebraicGeometry.sourceTarget G := by
     apply CartesianMonoidalCategory.hom_ext <;>
-      simp [sourceTarget, F.map_target, F.map_source]
-  have e₂ : diagonal G' ≫ (F.mapObjects ⊗ₘ F.mapObjects) = F.mapObjects ≫ diagonal G := by
-    apply CartesianMonoidalCategory.hom_ext <;> simp [diagonal]
-  have h : stabilizerMap F = pullback.map (sourceTarget G') (diagonal G') (sourceTarget G)
-      (diagonal G) F.mapArrows F.mapObjects (F.mapObjects ⊗ₘ F.mapObjects) e₁ e₂ := by
+      simp [Stacks.AlgebraicGeometry.sourceTarget, F.map_target, F.map_source]
+  have e₂ : Stacks.AlgebraicGeometry.diagonal G' ≫ (F.mapObjects ⊗ₘ F.mapObjects) = F.mapObjects ≫ Stacks.AlgebraicGeometry.diagonal G := by
+    apply CartesianMonoidalCategory.hom_ext <;> simp [Stacks.AlgebraicGeometry.diagonal]
+  have h : Stacks.AlgebraicGeometry.stabilizerMap F = pullback.map (Stacks.AlgebraicGeometry.sourceTarget G') (Stacks.AlgebraicGeometry.diagonal G') (Stacks.AlgebraicGeometry.sourceTarget G)
+      (Stacks.AlgebraicGeometry.diagonal G) F.mapArrows F.mapObjects (F.mapObjects ⊗ₘ F.mapObjects) e₁ e₂ := by
     apply pullback.hom_ext
-    · rw [stabilizerMap_fst, pullback.lift_fst]
-    · rw [stabilizerMap_snd, pullback.lift_snd]
+    · rw [Stacks.AlgebraicGeometry.stabilizerMap_fst, pullback.lift_fst]
+    · rw [Stacks.AlgebraicGeometry.stabilizerMap_snd, pullback.lift_snd]
   rw [h]
   infer_instance
 
@@ -122,26 +122,26 @@ end Stacks.Groupoids.GroupoidScheme
 namespace AlgebraicGeometry.GroupoidScheme
 
 variable {S : Scheme.{u}} {H : Stacks.Groupoids.GroupoidScheme S} {U' U'' : Over S}
-  {g : U' ⟶ H.objects} (R' : Restriction H g) {j : U'' ⟶ R'.groupoid.objects}
-  (R'' : Restriction R'.groupoid j) (R''' : Restriction H (j ≫ R'.hom.mapObjects))
+  {g : U' ⟶ H.objects} (R' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction H g) {j : U'' ⟶ R'.groupoid.objects}
+  (R'' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction R'.groupoid j) (R''' : Stacks.AlgebraicGeometry.GroupoidScheme.Restriction H (j ≫ R'.hom.mapObjects))
 
 /-- A realization of `G|_{U''}` is split over a point of `U''` whenever a realization of
 `(G|_{U'})|_{U''}` is split over that same point. -/
-theorem isSplitAt_of_iteratedRestriction' (u'' : U''.left)
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.isSplitAt_of_iteratedRestriction' (u'' : U''.left)
     (h : Stacks.Groupoids.GroupoidScheme.IsSplitAt R''.groupoid
       ((eqToHom R''.objects_eq.symm).left.base u'')) :
     Stacks.Groupoids.GroupoidScheme.IsSplitAt R'''.groupoid
       ((eqToHom R'''.objects_eq.symm).left.base u'') := by
-  have key : (eqToHom (iteratedRestriction_objects_eq R' R'' R''')).left.base
+  have key : (eqToHom (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''')).left.base
       ((eqToHom R''.objects_eq.symm).left.base u'') =
       (eqToHom R'''.objects_eq.symm).left.base u'' := by
     simpa only [Over.comp_left, Scheme.Hom.comp_apply] using
       congrArg (fun k : U'' ⟶ R'''.groupoid.objects => k.left.base u'')
-        (eqToHom_trans R''.objects_eq.symm (iteratedRestriction_objects_eq R' R'' R'''))
+        (eqToHom_trans R''.objects_eq.symm (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R'''))
   rw [← key]
   exact h.elim fun P =>
-    ⟨P.transport (iteratedRestrictionHom R' R'' R''')
-      (iteratedRestriction_objects_eq R' R'' R''') rfl⟩
+    ⟨P.transport (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestrictionHom R' R'' R''')
+      (Stacks.AlgebraicGeometry.GroupoidScheme.iteratedRestriction_objects_eq R' R'' R''') rfl⟩
 
 end AlgebraicGeometry.GroupoidScheme
 
@@ -192,7 +192,7 @@ presentation. -/
 theorem exists_isAffine_isFinite_flat_splitting (G : GroupoidScheme S) (u : G.objects.left)
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
     (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-    (hP : C.Contains (pullback G.source G.target).left)
+    (hP : C.Contains (Limits.pullback G.source G.target).left)
     (hK : C.Contains (Spec (G.objects.left.residueField u)))
     [IsAffine G.objects.left]
     [AlgebraicGeometry.IsSeparated G.source.left] [AlgebraicGeometry.IsSeparated G.target.left]

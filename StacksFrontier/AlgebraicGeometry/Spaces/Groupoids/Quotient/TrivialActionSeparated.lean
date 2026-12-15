@@ -65,17 +65,19 @@ spaces over `S`, its square `U × U` being taken over `S`.
 * [Stacks Project, Tag 0DTY](https://stacks.math.columbia.edu/tag/0DTY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section TrivialAction
 
@@ -228,7 +230,7 @@ Stacks 050L part (7) at the structure 1-morphism. The hypothesis `hBase` on the 
 an algebraic stack separated over a base which is not itself separated need not be
 separated. -/
 theorem isAbsolutelySeparated_quotientStack_trivialAction
-    (hZ : C.Contains (⊤_ Scheme.{u}))
+    (hZ : C.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hBase : AlgebraicStacks.IsAbsolutelySeparated.{u, w} C S hS hZ
       (schemeStack.{u, w} C S hS (Over.mk (𝟙 (C.obj hS)))))
     (𝒵 : AlgebraicStacks.{u, w} C S hS)
@@ -247,3 +249,4 @@ end TrivialActionOverBase
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

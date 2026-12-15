@@ -38,6 +38,7 @@ the Comparison Lemma intertwines the two restrictions along postcomposition (Ste
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostcomp_ringedTopos_left
 attribute [local instance]
   AlgebraicGeometry.Space.isContinuous_smallModelPostcomp_ringedTopos_topology
@@ -46,13 +47,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.DenseSubsiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.DenseSubsiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (j : X ⟶ Y) (hj : IsEtale B S hS j.hom)
 
 /-- Postcomposition with an étale morphism, on the models of the small étale sites. -/
@@ -102,7 +104,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] {J : GrothendieckTopo
 /-- Restriction of scalars commutes with pushforward of sheaves of modules along compatible maps of
 sheaves of rings: if `α ≫ φ = ψ ≫ F_*β`, then `β^* ∘ ψ_* ≅ φ_* ∘ α^*`, both functors being the
 identity on sections. -/
-def _root_.SheafOfModules.pushforwardCompRestrictScalarsIso (α : R' ⟶ R) (β : T' ⟶ T)
+def _root_.Stacks.SheafOfModules.pushforwardCompRestrictScalarsIso (α : R' ⟶ R) (β : T' ⟶ T)
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj T)
     (ψ : R' ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj T')
     (h : α ≫ φ = ψ ≫ (F.sheafPushforwardContinuous RingCat.{u} J K).map β) :
@@ -413,7 +415,7 @@ theorem spacesEtaleModelRestrictedPostcompSharp_comp_ringRestrictionIso :
     ((spacesEtaleModelComparisonPostcompIso B S hS j hj).inv.app W.unop).op
     (((smallModelPostcompSharpComm B S hS j hj).app (op
         ((spacesEtaleModelComparison B S hS X).obj W.unop))).hom s)
-  have h3 := shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Y)
+  have h3 := CategoryTheory.shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Y)
     ((equivSmallModel.{u} (SpacesEtale B S hS Y)).unitIso.hom.app
         ((comparisonFunctor B S hS Y).obj ((smallEtaleModelEquiv B S hS Y).inverse.obj
             ((smallEtaleModelPostcomp B S hS j hj).obj W.unop)))).op
@@ -421,7 +423,7 @@ theorem spacesEtaleModelRestrictedPostcompSharp_comp_ringRestrictionIso :
       ((spacesEtaleModelComparisonPostcompIso B S hS j hj).inv.app W.unop).op).hom
       (((smallModelPostcompSharpComm B S hS j hj).app (op
           ((spacesEtaleModelComparison B S hS X).obj W.unop))).hom s))
-  have h4 := shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)
+  have h4 := CategoryTheory.shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)
     ((equivSmallModel.{u} (SpacesEtale B S hS X)).unitIso.hom.app
         ((comparisonFunctor B S hS X).obj
             ((smallEtaleModelEquiv B S hS X).inverse.obj W.unop))).op s
@@ -465,7 +467,7 @@ theorem spacesEtaleModelRestrictedPostcompSharp_comp_ringRestrictionIso :
       (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS Y).obj (op
           ((comparisonFunctor B S hS Y).obj ((smallEtaleModelEquiv B S hS Y).inverse.obj
               ((smallEtaleModelPostcomp B S hS j hj).obj W.unop)))))
-        ((shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Y)).map
+        ((CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Y)).map
           ((equivSmallModel.{u} (SpacesEtale B S hS Y)).unitIso.hom.app
               ((comparisonFunctor B S hS Y).obj ((smallEtaleModelEquiv B S hS Y).inverse.obj
                   ((smallEtaleModelPostcomp B S hS j hj).obj W.unop)))).op
@@ -481,7 +483,7 @@ theorem spacesEtaleModelRestrictedPostcompSharp_comp_ringRestrictionIso :
         (Shrink.ringEquiv ((SpacesEtale.structurePresheaf B S hS X).obj (op
             ((comparisonFunctor B S hS X).obj
                 ((smallEtaleModelEquiv B S hS X).inverse.obj W.unop))))
-          ((shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)).map
+          ((CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)).map
             ((equivSmallModel.{u} (SpacesEtale B S hS X)).unitIso.hom.app
                 ((comparisonFunctor B S hS X).obj
                     ((smallEtaleModelEquiv B S hS X).inverse.obj W.unop))).op s)))
@@ -588,3 +590,4 @@ def spacesEtaleModelModulesEquivPostcompIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

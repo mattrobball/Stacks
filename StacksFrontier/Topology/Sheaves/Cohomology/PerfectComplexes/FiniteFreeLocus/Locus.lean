@@ -65,8 +65,8 @@ universe lift of `P` are of finite presentation.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-  AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+  _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 namespace Stacks.Cohomology.PerfectComplexes
 

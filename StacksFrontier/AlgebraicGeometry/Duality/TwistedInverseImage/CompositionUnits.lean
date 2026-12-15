@@ -113,7 +113,7 @@ adjointness instances of the theorems below are all dischargeable there.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -136,7 +136,7 @@ adjoints of `L(𝟙 Y)^*` read through the former, so this is
 theorem leftAdjointIdIso_derivedPushforwardIdIso (Y : Scheme.{u}) :
     Adjunction.leftAdjointIdIso (derivedAdjunction (𝟙 Y)) (derivedPushforwardIdIso Y) =
       derivedPullbackIdIso Y :=
-  Adjunction.leftAdjointIdIso_rightAdjointUniq_ofNatIsoLeft (derivedAdjunction (𝟙 Y))
+  CategoryTheory.Adjunction.leftAdjointIdIso_rightAdjointUniq_ofNatIsoLeft (derivedAdjunction (𝟙 Y))
     (derivedPullbackIdIso Y)
 
 /-- **The left unit law for the composition isomorphism of derived direct image.** Identifying
@@ -151,8 +151,8 @@ theorem derivedPushforwardCompIso_id_comp (g : Y ⟶ Z) :
       isoWhiskerRight (derivedPushforwardIdIso Y) (derivedPushforward g) ≪≫
         leftUnitor (derivedPushforward g) := by
   refine Iso.ext ((Iso.inv_eq_inv _ _).1 ?_)
-  rw [derivedPushforwardCompIso, Adjunction.rightAdjointUniq_ofNatIsoLeft_comp_inv]
-  refine Adjunction.rightAdjointCompNatTrans_comp_id (derivedAdjunction g)
+  rw [derivedPushforwardCompIso, CategoryTheory.Adjunction.rightAdjointUniq_ofNatIsoLeft_comp_inv]
+  refine CategoryTheory.Adjunction.rightAdjointCompNatTrans_comp_id (derivedAdjunction g)
     (derivedAdjunction (𝟙 Y)) (derivedPushforwardIdIso Y) _ ?_
   exact congrArg Iso.hom
     ((derivedPullbackCompIso_id_comp Y g).trans
@@ -166,8 +166,8 @@ theorem derivedPushforwardCompIso_comp_id (f : X ⟶ Y) :
       isoWhiskerLeft (derivedPushforward f) (derivedPushforwardIdIso Y) ≪≫
         rightUnitor (derivedPushforward f) := by
   refine Iso.ext ((Iso.inv_eq_inv _ _).1 ?_)
-  rw [derivedPushforwardCompIso, Adjunction.rightAdjointUniq_ofNatIsoLeft_comp_inv]
-  refine Adjunction.rightAdjointCompNatTrans_id_comp (derivedAdjunction (𝟙 Y))
+  rw [derivedPushforwardCompIso, CategoryTheory.Adjunction.rightAdjointUniq_ofNatIsoLeft_comp_inv]
+  refine CategoryTheory.Adjunction.rightAdjointCompNatTrans_id_comp (derivedAdjunction (𝟙 Y))
     (derivedAdjunction f) (derivedPushforwardIdIso Y) _ ?_
   exact congrArg Iso.hom
     ((derivedPullbackCompIso_comp_id f).trans
@@ -232,7 +232,7 @@ theorem leftAdjointIdIso_twistedInverseImageIdIso (Y : Scheme.{u})
     Adjunction.leftAdjointIdIso (twistedInverseImageAdjunction (𝟙 Y) hpushid)
         (twistedInverseImageIdIso Y hpushid) =
       quasiCoherentDerivedPushforwardIdIso Y hpushid :=
-  Adjunction.leftAdjointIdIso_rightAdjointUniq_ofNatIsoLeft
+  CategoryTheory.Adjunction.leftAdjointIdIso_rightAdjointUniq_ofNatIsoLeft
     (twistedInverseImageAdjunction (𝟙 Y) hpushid) (quasiCoherentDerivedPushforwardIdIso Y hpushid)
 
 /-- **Condition (a) of [Stacks, Tag 0ATY]**: every datum of the assignment `f ↦ f^×` is
@@ -292,7 +292,7 @@ theorem twistedInverseImageCompIso_id_comp_eq_rightUnitor_symm (g : X ⟶ Z)
   refine Iso.ext ?_
   rw [@twistedInverseImageCompIso_hom_eq X X Z (𝟙 X) g hpushid hpushg hpushg
     (isLeftAdjoint_quasiCoherentDerivedPushforward_id X hpushid) instg instg]
-  refine Adjunction.rightAdjointCompNatTrans_id_comp
+  refine CategoryTheory.Adjunction.rightAdjointCompNatTrans_id_comp
     (twistedInverseImageAdjunction (𝟙 X) hpushid) (twistedInverseImageAdjunction g hpushg)
     (twistedInverseImageIdIso X hpushid) _ ?_
   exact congrArg Iso.hom
@@ -318,7 +318,7 @@ theorem twistedInverseImageCompIso_comp_id_eq_leftUnitor_symm (f : X ⟶ Y)
   refine Iso.ext ?_
   rw [@twistedInverseImageCompIso_hom_eq X Y Y f (𝟙 Y) hpushf hpushid hpushf instf
     (isLeftAdjoint_quasiCoherentDerivedPushforward_id Y hpushid) instf]
-  refine Adjunction.rightAdjointCompNatTrans_comp_id
+  refine CategoryTheory.Adjunction.rightAdjointCompNatTrans_comp_id
     (twistedInverseImageAdjunction f hpushf) (twistedInverseImageAdjunction (𝟙 Y) hpushid)
     (twistedInverseImageIdIso Y hpushid) _ ?_
   exact congrArg Iso.hom

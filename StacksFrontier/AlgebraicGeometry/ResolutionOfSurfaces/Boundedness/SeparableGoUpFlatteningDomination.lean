@@ -48,20 +48,22 @@ structure sheaf.
 * [Stacks Project, Tag 0AY8](https://stacks.math.columbia.edu/tag/0AY8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits IsLocalRing TopologicalSpace
+open _root_.CategoryTheory Limits _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 variable {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
 
 /-- The inverse image of the punctured spectrum along a local homomorphism lies in the punctured
 spectrum. -/
 theorem preimage_puncturedSpectrum_le (φ : A →+* B) [IsLocalHom φ] :
-    Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ Stacks.puncturedSpectrum A ≤
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ Stacks.puncturedSpectrum A ≤
       Stacks.puncturedSpectrum B := by
   intro q hq hqB
   apply hq
@@ -76,17 +78,17 @@ theorem isFiniteLocallyFree_morphismRestrict_puncturedSpectrum [IsNoetherianRing
     [IsNormalDomain A] [IsDomain B] (hdim : ringKrullDim A = 2) (φ : A →+* B) [IsLocalHom φ]
     (hφ : Function.Injective φ) (hfin : φ.Finite) :
     Stacks.Morphisms.IsFiniteLocallyFree
-      (Spec.map (CommRingCat.ofHom φ) ∣_ Stacks.puncturedSpectrum A) := by
-  have : IsFinite (Spec.map (CommRingCat.ofHom φ)) := (IsFinite.SpecMap_iff _).mpr hfin
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ∣_ Stacks.puncturedSpectrum A) := by
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr hfin
   have : IsNoetherianRing (CommRingCat.of A) := ‹IsNoetherianRing A›
-  have : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom φ)) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := inferInstance
   refine (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     _).mpr ⟨inferInstance, ?_, inferInstance⟩
-  rw [Flat.iff_flat_stalkMap]
+  rw [AlgebraicGeometry.Flat.iff_flat_stalkMap]
   intro x
   refine (RingHom.Flat.respectsIso.arrow_mk_iso_iff
-    ((morphismRestrictStalkMap _ _ x).trans
-      (Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom φ) x.val))).mpr ?_
+    ((AlgebraicGeometry.morphismRestrictStalkMap _ _ x).trans
+      (AlgebraicGeometry.Scheme.arrowStalkMapSpecIso (CommRingCat.ofHom φ) x.val))).mpr ?_
   have : x.val.asIdeal.IsPrime := x.val.isPrime
   have hx : x.val.asIdeal.comap φ ≠ maximalIdeal A := fun h =>
     x.property (PrimeSpectrum.ext h)
@@ -96,7 +98,7 @@ theorem isFiniteLocallyFree_morphismRestrict_puncturedSpectrum [IsNoetherianRing
 
 /-- A point of the source of a birational morphism of integral schemes mapping to the generic
 point of the target is the generic point. -/
-private theorem eq_genericPoint_of_isBirational {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+private theorem eq_genericPoint_of_isBirational {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ Y) (hf : IsBirational f) {z : X} (hz : f z = genericPoint Y) :
     z = genericPoint X := by
   have : Finite (irreducibleComponents X) := by
@@ -116,12 +118,12 @@ theorem exists_isFinite_dominating_of_isModification {A B : Type u} [CommRing A]
     [IsNormalDomain A] [IsNagataRing A] [CommRing B] [IsLocalRing B] [IsNormalDomain B]
     [Algebra A B] [Module.Finite A B] [IsLocalHom (algebraMap A B)]
     (hdimA : ringKrullDim A = 2) (hdimB : ringKrullDim B = 2)
-    (hinj : Function.Injective (algebraMap A B)) {Y : Scheme.{u}} [IsIntegral Y]
-    (g : Y ⟶ Spec (.of B)) (hg : IsModification g) :
-    ∃ (Y' X' : Scheme.{u}) (g' : Y' ⟶ Spec (.of B)) (f' : X' ⟶ Spec (.of A)) (π : Y' ⟶ X')
+    (hinj : Function.Injective (algebraMap A B)) {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of B)) (hg : IsModification g) :
+    ∃ (Y' X' : AlgebraicGeometry.Scheme.{u}) (g' : Y' ⟶ AlgebraicGeometry.Spec (.of B)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y' ⟶ X')
       (q : Y' ⟶ Y), IsNormal Y' ∧ IsNormal X' ∧ IsModification g' ∧ IsModification f' ∧
-        IsModification q ∧ IsFinite π ∧ Surjective π ∧
-          π ≫ f' = g' ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)) ∧ q ≫ g = g' := by
+        IsModification q ∧ AlgebraicGeometry.IsFinite π ∧ AlgebraicGeometry.Surjective π ∧
+          π ≫ f' = g' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ∧ q ≫ g = g' := by
   classical
   have : IsNoetherianRing B := IsNoetherianRing.of_finite A B
   have : IsNoetherianRing (CommRingCat.of A) := inferInstanceAs (IsNoetherianRing A)
@@ -129,16 +131,16 @@ theorem exists_isFinite_dominating_of_isModification {A B : Type u} [CommRing A]
   have : IsDomain (CommRingCat.of A) := inferInstanceAs (IsDomain A)
   have : IsDomain (CommRingCat.of B) := inferInstanceAs (IsDomain B)
   set φ := algebraMap A B
-  set sB : Spec (.of B) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom φ)
-  set h : Y ⟶ Spec (.of A) := g ≫ sB with hh
-  have : IsProper g := hg.isProper
+  set sB : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+  set h : Y ⟶ AlgebraicGeometry.Spec (.of A) := g ≫ sB with hh
+  have : AlgebraicGeometry.IsProper g := hg.isProper
   have hfin : φ.Finite := RingHom.finite_algebraMap.mpr inferInstance
-  have : IsFinite sB := (IsFinite.SpecMap_iff _).mpr hfin
-  have : IsProper h := inferInstance
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  have hsBdom : IsDominant sB := isDominant_Spec_map_of_injective (CommRingCat.ofHom φ) hinj
-  have hhgen : h (genericPoint Y) = genericPoint (Spec (.of A)) := by
-    rw [hh, Scheme.Hom.comp_apply, IsBirational.genericPoint_eq g hg.isBirational]
+  have : AlgebraicGeometry.IsFinite sB := (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr hfin
+  have : AlgebraicGeometry.IsProper h := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have hsBdom : AlgebraicGeometry.IsDominant sB := isDominant_Spec_map_of_injective (CommRingCat.ofHom φ) hinj
+  have hhgen : h (genericPoint Y) = genericPoint (AlgebraicGeometry.Spec (.of A)) := by
+    rw [hh, AlgebraicGeometry.Scheme.Hom.comp_apply, IsBirational.genericPoint_eq g hg.isBirational]
     exact genericPoint_eq_of_isDominant sB
   have hgU : IsIso (g ∣_ Stacks.puncturedSpectrum B) := by
     have := finite_irreducibleComponents_fiber_closedPoint B g
@@ -154,33 +156,33 @@ theorem exists_isFinite_dominating_of_isModification {A B : Type u} [CommRing A]
   obtain ⟨hsBUfin, hsBUflat, hsBUlfp⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation _).mp
       hsBU
-  have : IsFinite (g ∣_ (sB ⁻¹ᵁ Stacks.puncturedSpectrum A)) := inferInstance
-  have : Flat (g ∣_ (sB ⁻¹ᵁ Stacks.puncturedSpectrum A)) := inferInstance
-  have : LocallyOfFinitePresentation (g ∣_ (sB ⁻¹ᵁ Stacks.puncturedSpectrum A)) :=
+  have : AlgebraicGeometry.IsFinite (g ∣_ (sB ⁻¹ᵁ Stacks.puncturedSpectrum A)) := inferInstance
+  have : AlgebraicGeometry.Flat (g ∣_ (sB ⁻¹ᵁ Stacks.puncturedSpectrum A)) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (g ∣_ (sB ⁻¹ᵁ Stacks.puncturedSpectrum A)) :=
     inferInstance
   have hflf : Stacks.Morphisms.IsFiniteLocallyFree
       (pullback.snd h (Stacks.puncturedSpectrum A).ι) := by
     rw [Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation,
-      ← pullbackRestrictIsoRestrict_hom_morphismRestrict h, hh, morphismRestrict_comp]
-    set e := (pullbackRestrictIsoRestrict (g ≫ sB) (Stacks.puncturedSpectrum A)).hom
+      ← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict h, hh, AlgebraicGeometry.morphismRestrict_comp]
+    set e := (AlgebraicGeometry.pullbackRestrictIsoRestrict (g ≫ sB) (Stacks.puncturedSpectrum A)).hom
     set k := g ∣_ sB ⁻¹ᵁ Stacks.puncturedSpectrum A ≫ sB ∣_ Stacks.puncturedSpectrum A
-    have h₁ : IsFinite k := inferInstance
-    have h₂ : Flat k := inferInstance
-    have h₃ : LocallyOfFinitePresentation k := inferInstance
-    exact ⟨MorphismProperty.comp_mem (W := @IsFinite) e k inferInstance h₁,
-      MorphismProperty.comp_mem (W := @Flat) e k inferInstance h₂,
-      MorphismProperty.comp_mem (W := @LocallyOfFinitePresentation) e k inferInstance h₃⟩
-  have : NoetherianSpace (Spec (.of A)) := inferInstanceAs (NoetherianSpace (PrimeSpectrum A))
-  have hU : IsCompact (Stacks.puncturedSpectrum A : Set (Spec (.of A))) :=
+    have h₁ : AlgebraicGeometry.IsFinite k := inferInstance
+    have h₂ : AlgebraicGeometry.Flat k := inferInstance
+    have h₃ : AlgebraicGeometry.LocallyOfFinitePresentation k := inferInstance
+    exact ⟨MorphismProperty.comp_mem (W := @AlgebraicGeometry.IsFinite) e k inferInstance h₁,
+      MorphismProperty.comp_mem (W := @AlgebraicGeometry.Flat) e k inferInstance h₂,
+      MorphismProperty.comp_mem (W := @AlgebraicGeometry.LocallyOfFinitePresentation) e k inferInstance h₃⟩
+  have : NoetherianSpace (AlgebraicGeometry.Spec (.of A)) := inferInstanceAs (NoetherianSpace (PrimeSpectrum A))
+  have hU : IsCompact (Stacks.puncturedSpectrum A : Set (AlgebraicGeometry.Spec (.of A))) :=
     NoetherianSpace.isCompact _
   obtain ⟨I, hadm, hIflf⟩ :=
     exists_isAdmissibleBlowup_isFiniteLocallyFree_strictTransform_of_isLocallyNoetherian h
       (Stacks.puncturedSpectrum A) hU
-  have hUne : genericPoint (Spec (.of A)) ∈ Stacks.puncturedSpectrum A := by
+  have hUne : genericPoint (AlgebraicGeometry.Spec (.of A)) ∈ Stacks.puncturedSpectrum A := by
     intro hgen
     have hbot : (⊥ : Ideal A) = IsLocalRing.maximalIdeal A := by
       have := congrArg PrimeSpectrum.asIdeal hgen
-      rwa [genericPoint_eq_bot_of_affine] at this
+      rwa [AlgebraicGeometry.genericPoint_eq_bot_of_affine] at this
     have := ringKrullDim_eq_zero_of_isField
       ((IsLocalRing.isField_iff_maximalIdeal_eq).mpr hbot.symm)
     rw [hdimA] at this
@@ -188,33 +190,33 @@ theorem exists_isFinite_dominating_of_isModification {A B : Type u} [CommRing A]
   obtain ⟨J, -, hJdisj, e, -⟩ := (Stacks.Blowup.isAdmissibleBlowup_iff _ _).mp hadm
   have hJ0 : J ≠ ⊥ := by
     rintro rfl
-    have : genericPoint (Spec (.of A)) ∈ ((⊥ : (Spec (.of A)).IdealSheafData).support :
-        Set (Spec (.of A))) := by
-      rw [Scheme.IdealSheafData.support_bot]; trivial
+    have : genericPoint (AlgebraicGeometry.Spec (.of A)) ∈ ((⊥ : (AlgebraicGeometry.Spec (.of A)).IdealSheafData).support :
+        Set (AlgebraicGeometry.Spec (.of A))) := by
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_bot]; trivial
     exact Set.disjoint_left.mp hJdisj hUne this
   have hI0 : I ≠ ⊥ := by
     rintro rfl
     have := isIntegral_blowUp J hJ0
-    have := isEmpty_blowUp_bot (Spec (.of A))
+    have := isEmpty_blowUp_bot (AlgebraicGeometry.Spec (.of A))
     exact IsEmpty.false (e.inv (Nonempty.some inferInstance))
-  have : IsIntegral (blowUp I) := isIntegral_blowUp I hI0
+  have : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp I hI0
   have hmodX : IsModification (blowUpToBase I) :=
     ⟨isBirational_blowUpToBase I hI0, inferInstance, inferInstance⟩
   have hIY0 : I.comap h ≠ ⊥ := by
     intro hbot
     have hmem : genericPoint Y ∈ ((I.comap h).support : Set Y) := by
-      rw [hbot, Scheme.IdealSheafData.support_bot]; trivial
-    rw [Scheme.IdealSheafData.support_comap] at hmem
+      rw [hbot, AlgebraicGeometry.Scheme.IdealSheafData.support_bot]; trivial
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hmem
     exact genericPoint_notMem_supportSet I hI0 (hhgen ▸ hmem)
   set bY := blowUpToBase (I.comap h)
-  have : IsIntegral (blowUp (I.comap h)) := isIntegral_blowUp (I.comap h) hIY0
+  have : AlgebraicGeometry.IsIntegral (blowUp (I.comap h)) := isIntegral_blowUp (I.comap h) hIY0
   have hmodbY : IsModification bY :=
     ⟨isBirational_blowUpToBase (I.comap h) hIY0, inferInstance, inferInstance⟩
   set π₁ : blowUp (I.comap h) ⟶ blowUp I :=
     inv (pullback.snd (𝟙 Y) bY) ≫ strictTransformBlowUpι h I ≫
       pullback.snd h (blowUpToBase I) with hπ₁
-  have hπ₁fin : IsFinite π₁ := by
-    have : IsFinite (strictTransformToBlowUp h I) :=
+  have hπ₁fin : AlgebraicGeometry.IsFinite π₁ := by
+    have : AlgebraicGeometry.IsFinite (strictTransformToBlowUp h I) :=
       ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
         _).mp hIflf).1
     rw [hπ₁, strictTransformBlowUpι_comp_snd]
@@ -232,25 +234,25 @@ theorem exists_isFinite_dominating_of_isModification {A B : Type u} [CommRing A]
     isNagataScheme_of_isNagataRing (bY ≫ h) ‹_›
   have hY₁ := Stacks.AlgebraicGeometry.Normalization.finite_irreducibleComponents_of_isNagataScheme
     _ hY₁N
-  set νX := (blowUp I).normalization hX₁
-  set νY := (blowUp (I.comap h)).normalization hY₁
-  have : IsFinite νX := Scheme.isFinite_normalization hX₁N hX₁
-  have : IsNormal ((blowUp (I.comap h)).normalizationScheme hY₁) :=
+  set νX := (AlgebraicGeometry.Scheme.normalization (blowUp I) hX₁)
+  set νY := (AlgebraicGeometry.Scheme.normalization (blowUp (I.comap h)) hY₁)
+  have : AlgebraicGeometry.IsFinite νX := Scheme.isFinite_normalization hX₁N hX₁
+  have : IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme (blowUp (I.comap h)) hY₁)) :=
     Scheme.isNormal_normalizationScheme _ hY₁
   have hf' : IsModification (νX ≫ blowUpToBase I) :=
     isModification_normalization_comp_of_isNagataScheme _ hmodX hX₁N hX₁
   have hq : IsModification (νY ≫ bY) :=
     isModification_normalization_comp_of_isNagataScheme _ hmodbY hY₁N hY₁
-  have : IsProper (νY ≫ bY) := hq.isProper
+  have : AlgebraicGeometry.IsProper (νY ≫ bY) := hq.isProper
   have hg' : IsModification ((νY ≫ bY) ≫ g) :=
     ⟨IsBirational.comp hq.isBirational hg.isBirational, inferInstance, inferInstance⟩
-  have : IsFinite νY := Scheme.isFinite_normalization hY₁N hY₁
+  have : AlgebraicGeometry.IsFinite νY := Scheme.isFinite_normalization hY₁N hY₁
   have hgenY' : (νY ≫ π₁) (genericPoint _) = genericPoint (blowUp I) := by
     refine eq_genericPoint_of_isBirational (blowUpToBase I) hmodX.isBirational ?_
     have hk : (νY ≫ π₁) ≫ blowUpToBase I = (νY ≫ bY) ≫ h := by
       rw [Category.assoc, hπ₁comm, Category.assoc]
     have e1 : ∀ x, blowUpToBase I ((νY ≫ π₁) x) = h ((νY ≫ bY) x) := fun x => by
-      rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hk]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hk]
     rw [e1, IsBirational.genericPoint_eq _ hq.isBirational]
     exact hhgen
   obtain ⟨π, hπ, -⟩ := Scheme.existsUnique_lift_normalization hX₁ (νY ≫ π₁) fun η => by
@@ -259,16 +261,16 @@ theorem exists_isFinite_dominating_of_isModification {A B : Type u} [CommRing A]
     change (νY ≫ π₁) η ∈ _
     rw [hη', hgenY', genericPoints_eq_singleton]
     rfl
-  have hπfin : IsFinite π := by
-    have : IsFinite (π ≫ νX) := by rw [hπ]; infer_instance
-    exact IsFinite.of_comp π νX
-  have hπdom : IsDominant π := by
+  have hπfin : AlgebraicGeometry.IsFinite π := by
+    have : AlgebraicGeometry.IsFinite (π ≫ νX) := by rw [hπ]; infer_instance
+    exact AlgebraicGeometry.IsFinite.of_comp π νX
+  have hπdom : AlgebraicGeometry.IsDominant π := by
     refine ((tfae_isDominant_of_isIntegral π).out 1 2).mpr ?_
-    refine eq_genericPoint_of_isBirational νX ((blowUp I).isBirational_normalization hX₁) ?_
-    rw [← Scheme.Hom.comp_apply, hπ, hgenY']
+    refine eq_genericPoint_of_isBirational νX ((AlgebraicGeometry.Scheme.isBirational_normalization (blowUp I) hX₁)) ?_
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hπ, hgenY']
   refine ⟨_, _, (νY ≫ bY) ≫ g, νX ≫ blowUpToBase I, π, νY ≫ bY, inferInstance,
     Scheme.isNormal_normalizationScheme _ hX₁, hg', hf', hq, hπfin,
-    surjective_of_isDominant_of_isClosed_range π π.isClosedMap.isClosed_range, ?_, rfl⟩
+    AlgebraicGeometry.surjective_of_isDominant_of_isClosed_range π π.isClosedMap.isClosed_range, ?_, rfl⟩
   rw [← Category.assoc, hπ, Category.assoc, hπ₁comm]
   simp only [Category.assoc]
   rfl
@@ -276,15 +278,15 @@ theorem exists_isFinite_dominating_of_isModification {A B : Type u} [CommRing A]
 /-- **The structure sheaf pushes forward to the structure sheaf along a modification of a normal
 integral scheme**: for a modification `q : Y' ⟶ Y` with `Y` normal and integral, the map
 `𝒪_Y ⟶ q_* 𝒪_{Y'}` is an isomorphism. -/
-theorem isIso_c_of_isModification_of_isNormal {Y Y' : Scheme.{u}} [IsIntegral Y] [IsNormal Y]
+theorem isIso_c_of_isModification_of_isNormal {Y Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsNormal Y]
     (q : Y' ⟶ Y) (hq : IsModification q) : IsIso q.c := by
-  have : IsProper q := hq.isProper
-  have : IsIntegral Y' := hq.source_isIntegral
+  have : AlgebraicGeometry.IsProper q := hq.isProper
+  have : AlgebraicGeometry.IsIntegral Y' := hq.source_isIntegral
   have hfib : IsIso (q.fiberToSpecResidueField (genericPoint Y)) :=
     isIso_fiberToSpecResidueField_genericPoint_of_isBirational q hq.isBirational
   have : IsIso (q.fiberToSpecResidueField (genericPoint Y)).appTop := by
     have : IsIso (q.fiberToSpecResidueField (genericPoint Y)).c :=
-      PresheafedSpace.c_isIso_of_iso (q.fiberToSpecResidueField (genericPoint Y)).toPshHom
+      AlgebraicGeometry.PresheafedSpace.c_isIso_of_iso (q.fiberToSpecResidueField (genericPoint Y)).toPshHom
     exact NatIso.isIso_app_of_isIso _ (Opposite.op ⊤)
   refine Stacks.SteinFactorization.isIso_c_of_isNormal q (fun x hx => ?_) inferInstance
   have hmem := hq.isBirational.bijOn.mapsTo hx
@@ -293,3 +295,4 @@ theorem isIso_c_of_isModification_of_isNormal {Y Y' : Scheme.{u}} [IsIntegral Y]
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

@@ -35,7 +35,7 @@ lies in the quasi-compact preimage of that affine open.
 
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory Limits TopologicalSpace AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RelativeMayerVietoris
 
 universe u

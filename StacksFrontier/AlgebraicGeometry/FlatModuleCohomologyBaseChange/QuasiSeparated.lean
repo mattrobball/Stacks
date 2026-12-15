@@ -84,7 +84,7 @@ identity.
 universe u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
 

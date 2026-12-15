@@ -57,18 +57,20 @@ of `StacksFrontier.AlgebraicGeometry.Etale.FShriekModuleTensorSections`.
 * [Stacks Project, Tag 0GKF](https://stacks.math.columbia.edu/tag/0GKF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 section MapApp
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (hsmall : ∀ V : SmallEtale B Y.obj Y.property, Small.{v} (FiniteSupport B f V))
 
 /-- **The action of `f_{p!}` on a morphism of abelian sheaves over one test object.** It is the
@@ -123,9 +125,9 @@ public theorem tensorSupportedSectionsHom_comp_scalar
     (((tensorSectionHom B Λ F H W h
       (supportOpen B X.obj X.property W Z hZ)).hom.map_smul a s.val).symm)
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
-omit [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] in
 /-- **The projection-formula recipe commutes with multiplication by a scalar.** -/
 @[reassoc]
 public theorem finiteSupportTensorSectionsHom_scalar
@@ -224,3 +226,4 @@ end Tensor
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

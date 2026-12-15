@@ -116,7 +116,7 @@ extended alternating Čech complex is `J` times that term. -/
 theorem ker_cechTermMap_mkQ (M : ModuleCat.{max u v} R) (J : Ideal R) (p : ℕ) :
     LinearMap.ker (cechTermMap f
         (ModuleCat.ofHom (Submodule.mkQ (J • (⊤ : Submodule R M)))) p) =
-      J • (⊤ : Submodule R (Cech.cechTerm f (M : Type (max u v)) p)) := by
+      J • (⊤ : Submodule R (Root.Cech.cechTerm f (M : Type (max u v)) p)) := by
   ext x
   simp only [LinearMap.mem_ker, mem_smul_top_directSum, ← ker_cechModMap_mkQ f M J,
     DirectSum.ext_iff]

@@ -27,15 +27,17 @@ rings `𝒪^h_{F, x}` and `𝒪^h_{G, e(x)}` are both henselizations of the one 
 * [Stacks Project, Tag 0EMY](https://stacks.math.columbia.edu/tag/0EMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
 
@@ -81,26 +83,26 @@ def henselianLocalRingEquivOfIsIso (e : F ⟶ G) [IsIso e] (x : points B S hS F)
       Type (u + 1)) :=
     stalkAlgebra B S hS G hG (pointsMap B S hS F e x) hGdec E'
   haveI hhF := henselianLocalRing_isHenselization B S hS F hF x hFdec E
-  haveI hhG : IsHenselization A (ResidueField A)
+  haveI hhG : IsLocalRing.IsHenselization A (ResidueField A)
       (henselianLocalRing B S hS G hG (pointsMap B S hS F e x) hGdec : Type (u + 1)) :=
     henselianLocalRing_isHenselization B S hS G hG (pointsMap B S hS F e x) hGdec E'
   haveI : IsLocalHom (algebraMap A (henselianLocalRing B S hS F hF x hFdec : Type (u + 1))) :=
-    IsHenselization.isLocalHom (R := A) (L := ResidueField A)
+    IsLocalRing.IsHenselization.isLocalHom (R := A) (L := ResidueField A)
   haveI : IsLocalHom (algebraMap A (henselianLocalRing B S hS G hG (pointsMap B S hS F e x)
       hGdec : Type (u + 1))) :=
-    IsHenselization.isLocalHom (R := A) (L := ResidueField A)
+    IsLocalRing.IsHenselization.isLocalHom (R := A) (L := ResidueField A)
   haveI : HenselianLocalRing (henselianLocalRing B S hS F hF x hFdec : Type (u + 1)) :=
-    IsHenselization.henselian A (ResidueField A)
+    IsLocalRing.IsHenselization.henselian A (ResidueField A)
   haveI : HenselianLocalRing (henselianLocalRing B S hS G hG (pointsMap B S hS F e x) hGdec :
       Type (u + 1)) :=
-    IsHenselization.henselian A (ResidueField A)
-  have hiF := IsHenselization.ind_etale (R := A) (L := ResidueField A)
+    IsLocalRing.IsHenselization.henselian A (ResidueField A)
+  have hiF := IsLocalRing.IsHenselization.ind_etale (R := A) (L := ResidueField A)
     (Rh := (henselianLocalRing B S hS F hF x hFdec : Type (u + 1)))
-  have hiG := IsHenselization.ind_etale (R := A) (L := ResidueField A)
+  have hiG := IsLocalRing.IsHenselization.ind_etale (R := A) (L := ResidueField A)
     (Rh := (henselianLocalRing B S hS G hG (pointsMap B S hS F e x) hGdec : Type (u + 1)))
-  have hsF := (IsHenselization.residueField_map_bijective (R := A)
+  have hsF := (IsLocalRing.IsHenselization.residueField_map_bijective (R := A)
     (Rh := (henselianLocalRing B S hS F hF x hFdec : Type (u + 1)))).2
-  have hsG := (IsHenselization.residueField_map_bijective (R := A)
+  have hsG := (IsLocalRing.IsHenselization.residueField_map_bijective (R := A)
     (Rh := (henselianLocalRing B S hS G hG (pointsMap B S hS F e x) hGdec :
       Type (u + 1)))).2
   let φ := HenselianLocalRing.indEtaleAlgHom
@@ -126,3 +128,4 @@ def henselianLocalRingEquivOfIsIso (e : F ⟶ G) [IsIso e] (x : points B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

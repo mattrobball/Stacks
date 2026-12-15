@@ -65,9 +65,10 @@ are applied by `congrArg` and `DFunLike.congr_fun`; the applied forms time out.
 * [Stacks Project, Tag 07UM](https://stacks.math.columbia.edu/tag/07UM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,7 +76,7 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
 
 /-! ### The two sections identifications of a chart restriction -/
 
@@ -97,21 +98,21 @@ the fourfold pushforward. -/
 theorem eqToHom_chartPush_obj_eqToIso_hom_val_app_apply (A : SmallEtale B S hS X.obj)
     (V : (chartScheme A).Opens)
     {P : SheafOfModules.{u} (chartScheme A).ringCatSheaf}
-    (h : ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (h : ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
           (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
             (chartSchemeEtaleModule B S hS X M hM A) :
           SheafOfModules.{u} (chartScheme A).ringCatSheaf) = P)
     {W : ModuleCat.{u} ↑((chartScheme A).ringCatSheaf.obj.obj (op V))}
     (hP : P.val.obj (op V) = W)
-    (hL : ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (hL : ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
           (chartSchemeEtaleModule B S hS X M hM A)).val.obj (op V) = W)
-    (z : ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (z : ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
           (chartSchemeEtaleModule B S hS X M hM A)).val.obj (op V)) :
     (eqToHom hP).hom (((eqToIso h).hom.val.app (op V)).hom z) = (eqToHom hL).hom z := by
   subst h
-  exact congrArg (fun k : ((_root_.AlgebraicGeometry.SmallEtale.restrictModule
+  exact congrArg (fun k : ((AlgebraicGeometry.SmallEtale.restrictModule
       (associatedBigEtaleSite B) (chartScheme A)
         (chartFppfObject B S hS X A).left.property).obj
           (chartSchemeEtaleModule B S hS X M hM A)).val.obj (op V) = W =>
@@ -120,7 +121,7 @@ theorem eqToHom_chartPush_obj_eqToIso_hom_val_app_apply (A : SmallEtale B S hS X
 /-- **The chart sections identification is the sections identification of the direct-image
 spelling, read through the pinned equality of the two spellings of the chart restriction.** -/
 theorem chartPushEquiv_eqToIso_apply (A : SmallEtale B S hS X.obj) (V : (chartScheme A).Opens)
-    (z : ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (z : ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
           (chartSchemeEtaleModule B S hS X M hM A)).val.obj (op V)) :
     chartPushEquiv B S hS X M A V
@@ -143,7 +144,7 @@ section.  The second factor is a variable: with it written out, matching the com
 budget is gone. -/
 theorem chartSchemeModuleIsoRestrictModuleSheaf_hom_comp_val_app_apply
     (A : SmallEtale B S hS X.obj) (V : (chartScheme A).Opens)
-    (b : ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (b : ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
           (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
             (chartSchemeEtaleModule B S hS X M hM A) :
           SheafOfModules.{u} (chartScheme A).ringCatSheaf) ⟶ chartPush B S hS X M A)
@@ -236,3 +237,4 @@ theorem chartPushEquiv_chartSchemeModuleHomEquiv_symm_apply (A : SmallEtale B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

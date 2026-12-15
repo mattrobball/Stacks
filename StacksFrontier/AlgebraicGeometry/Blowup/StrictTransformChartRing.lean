@@ -73,7 +73,7 @@ def sectionsSheafEquivQuotientTorsionBaseChange (F : X.Modules) [F.IsQuasicohere
             (Submonoid.powers a))
         ≃ₗ[Γ(baseChange f b, V.val)] Γ(sheaf f b E F, V.val) :=
   Submodule.Quotient.equiv _ _
-      (affinePullbackSectionsBaseChangeIso (pullback.fst f b) F hU V.property hVU).toLinearEquiv
+      (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (pullback.fst f b) F hU V.property hVU).toLinearEquiv
       (Submodule.map_torsion'_powers a _) ≪≫ₗ
     sectionsSheafEquivQuotientTorsion f b E F V a ha
 

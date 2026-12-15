@@ -27,6 +27,7 @@ variety is locally of finite presentation.
 * [Stacks Project, Tag 0BXN](https://stacks.math.columbia.edu/tag/0BXN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -34,6 +35,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A generic-point datum whose point is the generic point of the target induces a `k`-algebra map
 from the function field of the target to that of the source. -/
@@ -54,43 +56,43 @@ private noncomputable def fieldHomOfGenericPointLocalMap {k : Type u} [Field k]
   have hmaps : mapsTo = hbase := Subsingleton.elim _ _
   rw [hmaps] at hcomm
   let c := eqToHom (congrArg (fun z : PrimeSpectrum k =>
-    (Spec (.of k)).presheaf.stalk z) hbase)
-  letI : Algebra k ((Spec (.of k)).presheaf.stalk
-      pY) := StructureSheaf.stalkAlgebra k pY
-  letI : Algebra k ((Spec (.of k)).presheaf.stalk
-      pX) := StructureSheaf.stalkAlgebra k pX
+    (AlgebraicGeometry.Spec (.of k)).presheaf.stalk z) hbase)
+  letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk
+      pY) := AlgebraicGeometry.StructureSheaf.stalkAlgebra k pY
+  letI : Algebra k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk
+      pX) := AlgebraicGeometry.StructureSheaf.stalkAlgebra k pX
   let φ := ψ.hom
   refine { φ with commutes' := fun a => ?_ }
   change φ ((Y.structureMap.stalkMap (genericPoint Y.toScheme)).hom
-      (algebraMap k ((Spec (.of k)).presheaf.stalk
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk
         pY) a)) =
     (X.structureMap.stalkMap (genericPoint X.toScheme)).hom
-      (algebraMap k ((Spec (.of k)).presheaf.stalk
+      (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk
         pX) a)
   have hα : c.hom.comp (algebraMap k
-      ((Spec (.of k)).presheaf.stalk pY)) = algebraMap k
-        ((Spec (.of k)).presheaf.stalk pX) := by
+      ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk pY)) = algebraMap k
+        ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk pX) := by
     change (eqToHom (congrArg (fun z : PrimeSpectrum k =>
-      (Spec (.of k)).presheaf.stalk z) hbase)).hom.comp
-        (StructureSheaf.toStalk k pY).hom = (StructureSheaf.toStalk k pX).hom
+      (AlgebraicGeometry.Spec (.of k)).presheaf.stalk z) hbase)).hom.comp
+        (AlgebraicGeometry.StructureSheaf.toStalk k pY).hom = (AlgebraicGeometry.StructureSheaf.toStalk k pX).hom
     exact primeSpectrum_toStalk_congr (k := k) hbase
   have hcomm'' : Y.structureMap.stalkMap (genericPoint Y.toScheme) ≫ ψ =
       c ≫ X.structureMap.stalkMap (genericPoint X.toScheme) := by
     simpa [c, varietyGenericPointMapContext] using hcomm
   have hcommApply := congrArg
-    (fun (g : (Spec (.of k)).presheaf.stalk pY →+* _) =>
-      g (algebraMap k ((Spec (.of k)).presheaf.stalk pY) a))
+    (fun (g : (AlgebraicGeometry.Spec (.of k)).presheaf.stalk pY →+* _) =>
+      g (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk pY) a))
     (congrArg CommRingCat.Hom.hom hcomm'')
   have hcommApply' := by simpa [RingHom.comp_apply] using hcommApply
   calc
     φ ((Y.structureMap.stalkMap (genericPoint Y.toScheme)).hom
-        (algebraMap k ((Spec (.of k)).presheaf.stalk pY) a)) =
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk pY) a)) =
         (X.structureMap.stalkMap (genericPoint X.toScheme)).hom
-          (c.hom (algebraMap k ((Spec (.of k)).presheaf.stalk pY) a)) := hcommApply'
+          (c.hom (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk pY) a)) := hcommApply'
     _ = (X.structureMap.stalkMap (genericPoint X.toScheme)).hom
-        (algebraMap k ((Spec (.of k)).presheaf.stalk pX) a) :=
+        (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk pX) a) :=
       congrArg (X.structureMap.stalkMap (genericPoint X.toScheme)).hom
-        (congrArg (fun g : k →+* (Spec (.of k)).presheaf.stalk pX => g a) hα)
+        (congrArg (fun g : k →+* (AlgebraicGeometry.Spec (.of k)).presheaf.stalk pX => g a) hα)
 
 /-- The `k`-algebra map `k(Y) → k(X)` induced by a dominant rational map of varieties `X ⤏ Y`. -/
 @[no_expose]
@@ -146,15 +148,15 @@ lemma fieldHomOfRationalMap_surjective {k : Type u} [Field k]
     subst j
     exact genericPointLocalMapOfFieldHom X Y φ
   let G := C.genericPointMapForRationalMaps
-  have : LocallyOfFinitePresentation C.toBaseTarget :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation C.toBaseTarget :=
     varietyStructureMap_locallyOfFinitePresentation Y
   obtain ⟨q, hq⟩ :=
     (GenericPointMapContext.bijective_genericPointMapForRationalMaps_of_locallyOfFinitePresentation
       C).2 d
-  have : q.val.IsOver C.toBaseSource C.toBaseTarget := Scheme.RationalMap.isOver_iff.2 q.property
+  have : q.val.IsOver C.toBaseSource C.toBaseTarget := AlgebraicGeometry.Scheme.RationalMap.isOver_iff.2 q.property
   obtain ⟨g, hg, hrepr⟩ := q.val.exists_partialMap_over C.toBaseSource C.toBaseTarget
   have hbase : g.hom ≫ Y.structureMap = g.domain.ι ≫ X.structureMap := hg.over
-  have : IsIntegral C.X := show IsIntegral X.toScheme from inferInstance
+  have : AlgebraicGeometry.IsIntegral C.X := show AlgebraicGeometry.IsIntegral X.toScheme from inferInstance
   have : IrreducibleSpace C.X := inferInstance
   have hmem : C.genericPoint i ∈ g.domain :=
     genericPoint_mem_of_dense g.domain g.dense_domain
@@ -167,12 +169,12 @@ lemma fieldHomOfRationalMap_surjective {k : Type u} [Field k]
     rw [hdi] at hpoint
     simpa [d, i, C, varietyGenericPointMapContext,
       genericPointLocalMapOfFieldHom] using hpoint.symm
-  have hgdom : IsDominant g.hom :=
+  have hgdom : AlgebraicGeometry.IsDominant g.hom :=
     ⟨(dense_iff_closure_eq.mpr (genericPoint_spec Y.toScheme)).mono
       (Set.singleton_subset_iff.mpr ⟨⟨C.genericPoint i, hmem⟩, hpoint'⟩)⟩
   have hdom : q.val.IsDominant := hrepr ▸ (g.toRationalMap.isDominant_iff).2 hgdom
   have hqover : (q.val : X.toScheme ⤏ Y.toScheme).IsOver X.structureMap Y.structureMap :=
-    Scheme.RationalMap.isOver_iff.2 q.property
+    AlgebraicGeometry.Scheme.RationalMap.isOver_iff.2 q.property
   refine ⟨@Variety.Hom.mk k ‹Field k› X Y q.val hdom hqover, ?_⟩
   have hi : G q i = genericPointLocalMapOfFieldHom X Y φ := by
     simpa [d] using congrFun hq i
@@ -212,7 +214,7 @@ lemma fieldHomOfRationalMap_stalkMap {k : Type u} [Field k]
 morphism attached to the rational map. -/
 lemma fieldHomOfRationalMap_specMap {k : Type u} [Field k]
     (X Y : Variety k) (f : X.Hom Y) :
-    Spec.map (CommRingCat.ofHom (fieldHomOfRationalMap X Y f).toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (fieldHomOfRationalMap X Y f).toRingHom) ≫
       Y.toScheme.fromSpecStalk (genericPoint Y.toScheme) =
         f.toRationalMap.fromFunctionField := by
   obtain ⟨g, hg, hrep⟩ := f.toRationalMap.exists_partialMap_over X.structureMap Y.structureMap
@@ -225,24 +227,24 @@ lemma fieldHomOfRationalMap_specMap {k : Type u} [Field k]
         (rationalMapOverData X Y f) g hrep hbase (fun _ ↦ hmem)
         ⟨0, by simp [varietyGenericPointMapContext]⟩)
   have hs := fieldHomOfRationalMap_stalkMap X Y f g hrep hbase hmem
-  rw [specMap_fromSpecStalk_eq_of_heq hpoint hs, Spec.map_comp, Category.assoc]
+  rw [specMap_fromSpecStalk_eq_of_heq hpoint hs, AlgebraicGeometry.Spec.map_comp, Category.assoc]
   calc
-    Spec.map (g.domain.stalkIso z).hom ≫
-        (Spec.map (g.hom.stalkMap z) ≫ Y.toScheme.fromSpecStalk (g.hom z)) =
-      Spec.map (g.domain.stalkIso z).hom ≫
+    AlgebraicGeometry.Spec.map (g.domain.stalkIso z).hom ≫
+        (AlgebraicGeometry.Spec.map (g.hom.stalkMap z) ≫ Y.toScheme.fromSpecStalk (g.hom z)) =
+      AlgebraicGeometry.Spec.map (g.domain.stalkIso z).hom ≫
         (g.domain.toScheme.fromSpecStalk z ≫ g.hom) :=
-          congrArg (fun t => Spec.map (g.domain.stalkIso z).hom ≫ t)
-            (Scheme.SpecMap_stalkMap_fromSpecStalk g.hom)
+          congrArg (fun t => AlgebraicGeometry.Spec.map (g.domain.stalkIso z).hom ≫ t)
+            (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk g.hom)
     _ = f.toRationalMap.fromFunctionField := by
-      rw [← hrep, Scheme.RationalMap.fromFunctionField_toRationalMap]
+      rw [← hrep, AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_toRationalMap]
       have : IsIso (g.domain.ι.stalkMap z) := by
-        rw [← Scheme.Opens.stalkIso_inv]
+        rw [← AlgebraicGeometry.Scheme.Opens.stalkIso_inv]
         exact (g.domain.stalkIso z).isIso_inv
-      change Spec.map (g.domain.stalkIso z).hom ≫
+      change AlgebraicGeometry.Spec.map (g.domain.stalkIso z).hom ≫
         (g.domain.toScheme.fromSpecStalk z ≫ g.hom) =
-          (Spec.map (inv (g.domain.ι.stalkMap z)) ≫
+          (AlgebraicGeometry.Spec.map (inv (g.domain.ι.stalkMap z)) ≫
             g.domain.toScheme.fromSpecStalk z) ≫ g.hom
-      simp [← Scheme.Opens.stalkIso_inv, Category.assoc]
+      simp [← AlgebraicGeometry.Scheme.Opens.stalkIso_inv, Category.assoc]
 
 /-- Taking function fields is contravariantly functorial on dominant rational maps of varieties. -/
 lemma fieldHomOfRationalMap_comp {k : Type u} [Field k]
@@ -253,20 +255,20 @@ lemma fieldHomOfRationalMap_comp {k : Type u} [Field k]
   suffices h : CommRingCat.ofHom (fieldHomOfRationalMap X Z (f ≫ g)).toRingHom =
       CommRingCat.ofHom ((fieldHomOfRationalMap X Y f).comp
         (fieldHomOfRationalMap Y Z g)).toRingHom from congrArg CommRingCat.Hom.hom h
-  apply Spec.map_injective
+  apply AlgebraicGeometry.Spec.map_injective
   apply (cancel_mono (Z.toScheme.fromSpecStalk (genericPoint Z.toScheme))).mp
   rw [fieldHomOfRationalMap_specMap]
   change (f.toRationalMap.comp g.toRationalMap).fromFunctionField = _
   have hp := fieldHomOfRationalMap_specMap X Y f
   rw [← g.toRationalMap.toRationalMap_representative,
-    Scheme.RationalMap.comp_def,
-    Scheme.RationalMap.fromFunctionField_toRationalMap]
+    AlgebraicGeometry.Scheme.RationalMap.comp_def,
+    AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_toRationalMap]
   rw [← f.toRationalMap.toRationalMap_representative,
-    Scheme.RationalMap.fromFunctionField_toRationalMap] at hp
+    AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_toRationalMap] at hp
   rw [partialMap_fromFunctionField_comp _ _ _ hp,
-    ← Scheme.RationalMap.fromFunctionField_toRationalMap,
+    ← AlgebraicGeometry.Scheme.RationalMap.fromFunctionField_toRationalMap,
     g.toRationalMap.toRationalMap_representative, ← fieldHomOfRationalMap_specMap Y Z g]
-  exact (Spec.map_comp_assoc _ _ _).symm
+  exact (AlgebraicGeometry.Spec.map_comp_assoc _ _ _).symm
 
 /-- A dominant rational map of varieties is determined by the induced map of function fields.
 This is the faithfulness half of full faithfulness. -/
@@ -274,9 +276,10 @@ lemma fieldHomOfRationalMap_injective {k : Type u} [Field k]
     (X Y : Variety k) : Function.Injective (fieldHomOfRationalMap X Y) := by
   intro f g h
   apply Variety.Hom.ext
-  apply Scheme.RationalMap.eq_of_fromFunctionField_eq
+  apply AlgebraicGeometry.Scheme.RationalMap.eq_of_fromFunctionField_eq
   rw [← fieldHomOfRationalMap_specMap X Y f, ← fieldHomOfRationalMap_specMap X Y g, h]
 
 end AlgebraicGeometry
 
 end
+end Stacks

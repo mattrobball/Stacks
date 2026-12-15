@@ -111,10 +111,11 @@ stage of this proof produces `φ^!(R₁)` itself, so no such identification is n
 * [Stacks Project, Tag 02JO](https://stacks.math.columbia.edu/tag/02JO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -272,3 +273,4 @@ theorem exists_isRelativeDualizingComplex (R A : Type u) [CommRing R] [CommRing 
 end Dualizing
 
 end
+end Stacks

@@ -79,7 +79,7 @@ universe u v w x y z t q s
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- If `S` is the localization of `R` away from `r` and `R → T` factors through `S`, then
 `S → T → S ⊗[R] T` is a scalar tower for the right algebra structure on `S ⊗[R] T`. -/

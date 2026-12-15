@@ -43,15 +43,17 @@ presheaf it restricts.  So the only thing to prove each time is that the two com
 conditions agree, and that is what the `Compatible` lemmas below do.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Presieve
 
-open Category Opposite
+open _root_.CategoryTheory.Category Opposite
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-! ### Along an equivalence of categories -/
 
@@ -71,7 +73,7 @@ surjectivity), the relation between them descends (faithfulness), and restrictio
 isomorphism is injective. -/
 theorem Arrows.compatible_map_iff {X : C} {I : Type*} {Y : I → C} (f : ∀ i, Y i ⟶ X)
     (x : ∀ i, P.obj (op (F.obj (Y i)))) :
-    Arrows.Compatible P (fun i ↦ F.map (f i)) x ↔ Arrows.Compatible (F.op ⋙ P) f x := by
+    CategoryTheory.Presieve.Arrows.Compatible P (fun i ↦ F.map (f i)) x ↔ CategoryTheory.Presieve.Arrows.Compatible (F.op ⋙ P) f x := by
   refine ⟨fun hx i j Z gi gj h ↦ hx i j (F.obj Z) (F.map gi) (F.map gj)
     (by simp only [← F.map_comp, h]), fun hx i j Z gi gj h ↦ ?_⟩
   set ι : F.obj (F.objPreimage Z) ≅ Z := F.objObjPreimageIso Z
@@ -83,10 +85,10 @@ theorem Arrows.compatible_map_iff {X : C} {I : Type*} {Y : I → C} (f : ∀ i, 
       P.map (F.map (F.preimage (ι.hom ≫ gj))).op (x j) :=
     hx i j _ (F.preimage (ι.hom ≫ gi)) (F.preimage (ι.hom ≫ gj)) key
   have hbij : Function.Bijective (P.map ι.hom.op) := by
-    rw [← isIso_iff_bijective]
+    rw [← CategoryTheory.isIso_iff_bijective]
     infer_instance
   refine hbij.1 ?_
-  simpa only [hgi, hgj, op_comp, P.map_comp, types_comp_apply] using e
+  simpa only [hgi, hgj, CategoryTheory.op_comp, P.map_comp, CategoryTheory.types_comp_apply] using e
 
 /-- **The sheaf condition for a family of arrows is transported along an equivalence of
 categories.**  For `F : C ⥤ D` an equivalence and `P` a presheaf on `D`, the sheaf condition for
@@ -94,19 +96,19 @@ categories.**  For `F : C ⥤ D` an equivalence and `P` a presheaf on `D`, the s
 `F.op ⋙ P` and the family `f i`. -/
 theorem isSheafFor_ofArrows_map_iff_of_isEquivalence {X : C} {I : Type*} {Y : I → C}
     (f : ∀ i, Y i ⟶ X) :
-    IsSheafFor P (ofArrows (fun i ↦ F.obj (Y i)) fun i ↦ F.map (f i)) ↔
-      IsSheafFor (F.op ⋙ P) (ofArrows Y f) := by
-  rw [isSheafFor_arrows_iff, isSheafFor_arrows_iff]
+    CategoryTheory.Presieve.IsSheafFor P (CategoryTheory.Presieve.ofArrows (fun i ↦ F.obj (Y i)) fun i ↦ F.map (f i)) ↔
+      CategoryTheory.Presieve.IsSheafFor (F.op ⋙ P) (CategoryTheory.Presieve.ofArrows Y f) := by
+  rw [CategoryTheory.Presieve.isSheafFor_arrows_iff, CategoryTheory.Presieve.isSheafFor_arrows_iff]
   exact ⟨fun h x hx ↦ h x ((Arrows.compatible_map_iff F P f x).2 hx),
     fun h x hx ↦ h x ((Arrows.compatible_map_iff F P f x).1 hx)⟩
 
 /-- **The sheaf condition for a presieve is transported along an equivalence of categories.**  For
 `F : C ⥤ D` an equivalence and `P` a presheaf on `D`, the sheaf condition for `P` and the image
 presieve `R.map F` is the sheaf condition for the restricted presheaf `F.op ⋙ P` and `R`. -/
-theorem isSheafFor_map_iff_of_isEquivalence {X : C} (R : Presieve X) :
-    IsSheafFor P (R.map F) ↔ IsSheafFor (F.op ⋙ P) R := by
+theorem isSheafFor_map_iff_of_isEquivalence {X : C} (R : CategoryTheory.Presieve X) :
+    CategoryTheory.Presieve.IsSheafFor P (R.map F) ↔ CategoryTheory.Presieve.IsSheafFor (F.op ⋙ P) R := by
   obtain ⟨I, Y, f, rfl⟩ := R.exists_eq_ofArrows
-  rw [map_ofArrows]
+  rw [CategoryTheory.Presieve.map_ofArrows]
   exact isSheafFor_ofArrows_map_iff_of_isEquivalence F P f
 
 end Equivalence
@@ -126,40 +128,40 @@ Both conditions quantify over the pairs of arrows that agree after composition i
 object of `Over X` carrying such a pair of arrows of `Over X` is determined by the composite,
 because `W` is an object over `X`, and conversely a pair of arrows of `C` has a unique such source
 over `X`. -/
-theorem Arrows.compatible_over_iff {W : Over X} {I : Type*} {Z : I → Over X} (g : ∀ i, Z i ⟶ W)
+theorem Arrows.compatible_over_iff {W : CategoryTheory.Over X} {I : Type*} {Z : I → CategoryTheory.Over X} (g : ∀ i, Z i ⟶ W)
     (x : ∀ i, P.obj (op (Z i).left)) :
-    Arrows.Compatible ((Over.forget X).op ⋙ P) g x ↔
-      Arrows.Compatible P (fun i ↦ (g i).left) x := by
+    CategoryTheory.Presieve.Arrows.Compatible ((CategoryTheory.Over.forget X).op ⋙ P) g x ↔
+      CategoryTheory.Presieve.Arrows.Compatible P (fun i ↦ (g i).left) x := by
   refine ⟨fun hx i j T ai aj h ↦ ?_, fun hx i j T ai aj h ↦
-    hx i j T.left ai.left aj.left (by simpa using congrArg CommaMorphism.left h)⟩
+    hx i j T.left ai.left aj.left (by simpa using congrArg CategoryTheory.CommaMorphism.left h)⟩
   have h' : ai ≫ (g i).left = aj ≫ (g j).left := h
-  have haj : aj ≫ (Z j).hom = (Over.mk (ai ≫ (Z i).hom)).hom := by
+  have haj : aj ≫ (Z j).hom = (CategoryTheory.Over.mk (ai ≫ (Z i).hom)).hom := by
     change aj ≫ (Z j).hom = ai ≫ (Z i).hom
-    rw [← Over.w (g i), ← Over.w (g j), ← assoc, ← assoc, h']
-  exact hx i j (Over.mk (ai ≫ (Z i).hom)) (Over.homMk ai rfl) (Over.homMk aj haj)
+    rw [← CategoryTheory.Over.w (g i), ← CategoryTheory.Over.w (g j), ← assoc, ← assoc, h']
+  exact hx i j (CategoryTheory.Over.mk (ai ≫ (Z i).hom)) (CategoryTheory.Over.homMk ai rfl) (CategoryTheory.Over.homMk aj haj)
     (by ext; simpa using h)
 
 /-- The arrows of `Over X` into `W` that lie over a family of arrows into `W.left` are exactly the
 arrows of `Over X` whose image under the forgetful functor is in the family. -/
-theorem functorPullback_overForget_ofArrows (W : Over X) {I : Type*} {Y : I → C}
+theorem functorPullback_overForget_ofArrows (W : CategoryTheory.Over X) {I : Type*} {Y : I → C}
     (f : ∀ i, Y i ⟶ W.left) :
-    functorPullback (X := W) (Over.forget X) (ofArrows Y f) =
-      ofArrows (fun i ↦ Over.mk (f i ≫ W.hom))
-        fun i ↦ (Over.homMk (f i) rfl : Over.mk (f i ≫ W.hom) ⟶ W) := by
-  refine (Presieve.overEquiv W).injective ?_
-  change map (Over.forget X) _ = map (Over.forget X) _
-  rw [map_functorPullback_overForget, map_ofArrows]
+    CategoryTheory.Presieve.functorPullback (X := W) (CategoryTheory.Over.forget X) (CategoryTheory.Presieve.ofArrows Y f) =
+      CategoryTheory.Presieve.ofArrows (fun i ↦ CategoryTheory.Over.mk (f i ≫ W.hom))
+        fun i ↦ (CategoryTheory.Over.homMk (f i) rfl : CategoryTheory.Over.mk (f i ≫ W.hom) ⟶ W) := by
+  refine (CategoryTheory.Presieve.overEquiv W).injective ?_
+  change CategoryTheory.Presieve.map (CategoryTheory.Over.forget X) _ = CategoryTheory.Presieve.map (CategoryTheory.Over.forget X) _
+  rw [CategoryTheory.Presieve.map_functorPullback_overForget, CategoryTheory.Presieve.map_ofArrows]
   rfl
 
 /-- **The sheaf condition for a family of arrows is transported between a category and a slice of
 it.**  For a family of arrows `g i : Z i ⟶ W` of `Over X`, the sheaf condition on `Over X` for the
 restriction of a presheaf `P` on `C` and that family is the sheaf condition for `P` and the family
 of underlying arrows of `C`. -/
-theorem isSheafFor_ofArrows_over_iff {W : Over X} {I : Type*} {Z : I → Over X}
+theorem isSheafFor_ofArrows_over_iff {W : CategoryTheory.Over X} {I : Type*} {Z : I → CategoryTheory.Over X}
     (g : ∀ i, Z i ⟶ W) :
-    IsSheafFor ((Over.forget X).op ⋙ P) (ofArrows Z g) ↔
-      IsSheafFor P (ofArrows (fun i ↦ (Z i).left) fun i ↦ (g i).left) := by
-  rw [isSheafFor_arrows_iff, isSheafFor_arrows_iff]
+    CategoryTheory.Presieve.IsSheafFor ((CategoryTheory.Over.forget X).op ⋙ P) (CategoryTheory.Presieve.ofArrows Z g) ↔
+      CategoryTheory.Presieve.IsSheafFor P (CategoryTheory.Presieve.ofArrows (fun i ↦ (Z i).left) fun i ↦ (g i).left) := by
+  rw [CategoryTheory.Presieve.isSheafFor_arrows_iff, CategoryTheory.Presieve.isSheafFor_arrows_iff]
   exact ⟨fun h x hx ↦ h x ((Arrows.compatible_over_iff P g x).2 hx),
     fun h x hx ↦ h x ((Arrows.compatible_over_iff P g x).1 hx)⟩
 
@@ -167,9 +169,9 @@ theorem isSheafFor_ofArrows_over_iff {W : Over X} {I : Type*} {Z : I → Over X}
 For `W` an object of `Over X` and `R` a presieve on `W.left`, the sheaf condition for a presheaf
 `P` on `C` and `R` is the sheaf condition, on `Over X`, for the restriction of `P` and the
 presieve of arrows into `W` lying over `R`. -/
-theorem isSheafFor_functorPullback_overForget_iff (W : Over X) (R : Presieve W.left) :
-    IsSheafFor ((Over.forget X).op ⋙ P) (functorPullback (X := W) (Over.forget X) R) ↔
-      IsSheafFor P R := by
+theorem isSheafFor_functorPullback_overForget_iff (W : CategoryTheory.Over X) (R : CategoryTheory.Presieve W.left) :
+    CategoryTheory.Presieve.IsSheafFor ((CategoryTheory.Over.forget X).op ⋙ P) (CategoryTheory.Presieve.functorPullback (X := W) (CategoryTheory.Over.forget X) R) ↔
+      CategoryTheory.Presieve.IsSheafFor P R := by
   obtain ⟨I, Y, f, rfl⟩ := R.exists_eq_ofArrows
   rw [functorPullback_overForget_ofArrows, isSheafFor_ofArrows_over_iff]
   rfl
@@ -186,13 +188,14 @@ This is the target-side counterpart of `CategoryTheory.Presieve.isSheafFor_ofArr
 which does the same for isomorphisms of the sources. -/
 theorem isSheafFor_ofArrows_comp_iso_iff (P : Cᵒᵖ ⥤ Type w) {X X' : C} (e : X ≅ X') {I : Type*}
     (Y : I → C) (f : ∀ i, Y i ⟶ X) :
-    IsSheafFor P (ofArrows Y fun i ↦ f i ≫ e.hom) ↔ IsSheafFor P (ofArrows Y f) := by
-  have h := isSheafFor_pullback_iff P (Sieve.ofArrows Y fun i ↦ f i ≫ e.hom) e.hom
-  rw [Sieve.pullback_ofArrows_of_iso] at h
-  simp only [assoc, Iso.hom_inv_id, comp_id] at h
-  rw [Sieve.ofArrows, Sieve.ofArrows, ← isSheafFor_iff_generate, ← isSheafFor_iff_generate] at h
+    CategoryTheory.Presieve.IsSheafFor P (CategoryTheory.Presieve.ofArrows Y fun i ↦ f i ≫ e.hom) ↔ CategoryTheory.Presieve.IsSheafFor P (CategoryTheory.Presieve.ofArrows Y f) := by
+  have h := CategoryTheory.Presieve.isSheafFor_pullback_iff P (CategoryTheory.Sieve.ofArrows Y fun i ↦ f i ≫ e.hom) e.hom
+  rw [CategoryTheory.Sieve.pullback_ofArrows_of_iso] at h
+  simp only [assoc, CategoryTheory.Iso.hom_inv_id, comp_id] at h
+  rw [CategoryTheory.Sieve.ofArrows, CategoryTheory.Sieve.ofArrows, ← CategoryTheory.Presieve.isSheafFor_iff_generate, ← CategoryTheory.Presieve.isSheafFor_iff_generate] at h
   exact h.symm
 
 end CategoryTheory.Presieve
 
 end
+end Stacks

@@ -253,8 +253,8 @@ effective Cartier divisor exactly when the section is a nonzerodivisor. -/
 public theorem isRegularSection_uniformizerSection
     (residueEquiv : IsLocalRing.ResidueField R ≃ₐ[R] k)
     (f : X ⟶ Spec (.of R)) [Flat f] {π : R} (hπ : Irreducible π) :
-    IsRegularSection X.sheaf.obj X.ringCatSheaf.property (uniformizerSection f π) := by
-  refine (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X
+    AlgebraicGeometry.IsRegularSection X.sheaf.obj X.ringCatSheaf.property (uniformizerSection f π) := by
+  refine (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X
     (SheafOfModules.unit X.ringCatSheaf) (uniformizerSection f π)).mp ?_
   rw [zeroScheme_uniformizerSection_eq_ker (k := k) residueEquiv f hπ]
   exact isEffectiveCartierDivisor_specialFiber residueEquiv f
@@ -270,7 +270,7 @@ public noncomputable def invertibleSheafIsoUnit_specialFiber
     (f : X ⟶ Spec (.of R)) [Flat f] {π : R} (hπ : Irreducible π) :
     invertibleSheaf' (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R k)))).ker ≅
       SheafOfModules.unit X.ringCatSheaf := by
-  have h := existsUnique_invertibleSheafIso_zeroScheme X (SheafOfModules.unit X.ringCatSheaf)
+  have h := AlgebraicGeometry.existsUnique_invertibleSheafIso_zeroScheme X (SheafOfModules.unit X.ringCatSheaf)
     (uniformizerSection f π) (isRegularSection_uniformizerSection (k := k) residueEquiv f hπ)
   rw [zeroScheme_uniformizerSection_eq_ker (k := k) residueEquiv f hπ] at h
   exact h.exists.choose

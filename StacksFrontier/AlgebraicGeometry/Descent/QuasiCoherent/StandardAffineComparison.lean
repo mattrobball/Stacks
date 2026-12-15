@@ -148,7 +148,7 @@ datum, up to the pullback along the identity; `Stacks.Descent.mapOpIdIso` remove
 def comparisonApp {N : F.obj (.mk (op Z))} {D : F.DescentData g}
     (eN : (F.toDescentData u).obj N ≅ (Pseudofunctor.DescentData.pullFunctor F restrictW).obj D)
     (k : K) : (F.map (u k).op.toLoc).toFunctor.obj N ≅ D.obj k :=
-  Pseudofunctor.DescentData.objIso eN k ≪≫ mapOpIdIso (D.obj k)
+  CategoryTheory.Pseudofunctor.DescentData.objIso eN k ≪≫ mapOpIdIso (D.obj k)
 
 /-- The forward component of `Stacks.Descent.comparisonApp`. -/
 theorem comparisonApp_hom {N : F.obj (.mk (op Z))} {D : F.DescentData g}

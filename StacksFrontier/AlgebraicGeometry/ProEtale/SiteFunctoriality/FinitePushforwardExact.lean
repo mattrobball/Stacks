@@ -43,13 +43,15 @@ abelian presheaves on it needs colimits of that larger size.
 * [Stacks Project, Tag 0986](https://stacks.math.columbia.edu/tag/0986)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) {Z X : B.Scheme} (f : Z ⟶ X)
 
@@ -59,36 +61,36 @@ sections to another: the base change is finite and locally of finite presentatio
 object, so its ring of global sections is a finite, finitely presented algebra over a
 w-contractible ring. -/
 theorem SmallProetale.isWContractibleObject_baseChange
-    [IsFinite (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)]
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f)]
     (U : SmallProetale B X.obj X.property)
     (hU : SmallProetale.IsWContractibleObject B X.obj X.property U) :
     SmallProetale.IsWContractibleObject B Z.obj Z.property
       ((smallProetaleBaseChange B Z X f).obj U) := by
   obtain ⟨haff, hwc⟩ := hU
-  have haffU : IsAffine (B.inclusion.obj U.obj.left) := haff
+  have haffU : AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.left) := haff
   have hpb : IsPullback (B.inclusion.map (pullback.fst U.obj.hom f))
       (B.inclusion.map (pullback.snd U.obj.hom f))
       (B.inclusion.map U.obj.hom) (B.inclusion.map f) :=
     (IsPullback.of_hasPullback U.obj.hom f).map B.inclusion
-  have hfin : IsFinite (B.inclusion.map (pullback.fst U.obj.hom f)) :=
+  have hfin : AlgebraicGeometry.IsFinite (B.inclusion.map (pullback.fst U.obj.hom f)) :=
     MorphismProperty.of_isPullback hpb.flip inferInstance
-  have hfp : LocallyOfFinitePresentation (B.inclusion.map (pullback.fst U.obj.hom f)) :=
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (pullback.fst U.obj.hom f)) :=
     MorphismProperty.of_isPullback hpb.flip inferInstance
-  have haff' : IsAffine (B.inclusion.obj (pullback U.obj.hom f)) :=
-    isAffine_of_isAffineHom (B.inclusion.map (pullback.fst U.obj.hom f))
+  have haff' : AlgebraicGeometry.IsAffine (B.inclusion.obj (pullback U.obj.hom f)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map (pullback.fst U.obj.hom f))
   refine ⟨haff', ?_⟩
   change IsWContractible.{u, u} Γ(B.inclusion.obj (pullback U.obj.hom f), ⊤)
   let p := B.inclusion.map (pullback.fst U.obj.hom f)
   exact @isWContractible_of_finite_of_finitePresentation
     Γ(B.inclusion.obj U.obj.left, ⊤) Γ(B.inclusion.obj (pullback U.obj.hom f), ⊤) _ _
-    p.appTop.hom.toAlgebra (IsFinite.finite_app p ⊤ (isAffineOpen_top _))
+    p.appTop.hom.toAlgebra (AlgebraicGeometry.IsFinite.finite_app p ⊤ (AlgebraicGeometry.isAffineOpen_top _))
     p.finitePresentation_appTop hwc
 
 /-- **Stacks 09A8.** For a finite morphism of schemes which is locally of finite presentation,
 direct image of abelian sheaves along the induced morphism of small pro-étale sites is exact. -/
 @[stacks 09A8]
 theorem exact_smallProetalePushforward
-    [IsFinite (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f)] :
     exactFunctor
       (Sheaf (SmallProetale.topology B Z.obj Z.property) AddCommGrpCat.{u + 1})
       (Sheaf (SmallProetale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
@@ -109,3 +111,4 @@ theorem exact_smallProetalePushforward
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

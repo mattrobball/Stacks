@@ -64,7 +64,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-- **[Stacks, Tag 06VK].** For an `𝒪`-module `𝓕` on the big `τ`-site over a scheme `S` the
 following five conditions are equivalent, in the source's order:

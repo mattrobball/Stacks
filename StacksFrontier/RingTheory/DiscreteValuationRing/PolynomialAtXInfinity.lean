@@ -31,9 +31,10 @@ that does not contain the image of `k'[x]` contains `1/x` in its maximal ideal.
 
 * [Stacks Project, Tag 03VH](https://stacks.math.columbia.edu/tag/03VH)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial
+open _root_.Polynomial
 
 namespace Polynomial
 
@@ -138,3 +139,4 @@ end Infinity
 end Polynomial
 
 end
+end Stacks

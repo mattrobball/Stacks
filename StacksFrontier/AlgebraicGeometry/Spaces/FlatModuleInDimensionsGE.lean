@@ -138,13 +138,15 @@ on points.  A square with both charts surjective exists by Tag 02X1.
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Comparing an extended natural number with a natural number is the same in `ℕ∞` and in
 `WithBot ℕ∞`. -/
@@ -152,7 +154,7 @@ private lemma coe_withBot_lt_natCast_iff {a : ℕ∞} {n : ℕ} :
     (a : WithBot ℕ∞) < (n : WithBot ℕ∞) ↔ a < (n : ℕ∞) := by
   exact_mod_cast Iff.rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The condition on one commuting square of charts -/
 
@@ -272,7 +274,7 @@ theorem exists_surjective_chartDiagram (f : Xs ⟶ Ys) :
 
 /-! ### The equivalence -/
 
-variable (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property) [F.IsQuasicoherentOnSite]
+variable (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property) [(SheafOfModules.IsQuasicoherentOnSite F)]
   (hf : IsLocallyOfFiniteType B S hS f.hom)
   (hqc : IsQuasicoherentOnCharts B S hS Xs.property F) (hft : IsFiniteTypeOnCharts B S hS
       Xs.property F)
@@ -397,7 +399,7 @@ theorem isFlatOverAtOnChartDiagram_iff_of_moduleIso (hX : IsAlgebraicSpace B S h
     {M N : Modules.{u, u} B S hS X hX} (e : M ≅ N) (d : ChartDiagram B S hS X Y φ)
     (u : chartScheme d.U) :
     IsFlatOverAtOnChartDiagram B S hS hX M d u ↔ IsFlatOverAtOnChartDiagram B S hS hX N d u :=
-  _root_.AlgebraicGeometry.isFlatOverAt_iff_of_moduleIso _ (restrictToChartIso B S hS hX e d.U) u
+  isFlatOverAt_iff_of_moduleIso _ (restrictToChartIso B S hS hX e d.U) u
 
 /-- The chartwise condition of Stacks 0CWG on one commuting square of étale scheme charts
 depends on the module only through its isomorphism class: isomorphic modules have the same
@@ -557,7 +559,7 @@ theorem isFlatOverInDimensionsGE_modulePullback_of_hasTrdegLt
   have hcat : IsPullback g' f' f g := IsPullback.of_map_of_faithful (F := ObjectProperty.ι _) sq
   have hf' : IsLocallyOfFiniteType B S hS f'.hom :=
     (isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback hcat hf
-  have hqcS' : ((modulePullback B S hS g').obj F).IsQuasicoherentOnSite :=
+  have hqcS' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g').obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F inferInstance
   have hftS' : SheafOfModules.IsFiniteTypeOnSite ((modulePullback B S hS g').obj F) :=
     isFiniteTypeOnSite_modulePullback B S hS g' F hftS
@@ -591,3 +593,4 @@ theorem isFlatOverInDimensionsGE_modulePullback_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

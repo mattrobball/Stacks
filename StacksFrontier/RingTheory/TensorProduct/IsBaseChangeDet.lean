@@ -24,9 +24,11 @@ inverting that determinant.
 
 @[expose] public section
 
+namespace Stacks
 open Module
 
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
 variable {R S M N ι : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
@@ -46,7 +48,7 @@ include hε in
 theorem isUnit_algebraMap_det_iff (v : ι → M) :
     (LinearIndependent S (ε ∘ v) ∧ Submodule.span S (Set.range (ε ∘ v)) = ⊤) ↔
       IsUnit (algebraMap R S (b.det v)) := by
-  rw [← hε.det_basis_comp b v]
+  rw [← (Stacks.IsBaseChange.det_basis_comp hε b v)]
   exact (hε.basis b).is_basis_iff_det
 
 /-- **Base change in two steps.** If `N` is the base change of `M` along `φ : A → B` and `O` is
@@ -81,6 +83,7 @@ theorem exists_lift_isBaseChange {A B T M N O : Type*} [CommRing A] [CommRing B]
 end IsBaseChange
 
 namespace AlternatingMap
+open scoped _root_.AlternatingMap
 
 /-- **Cramer's rule** for an alternating map: replacing one entry of a family by a linear
 combination of the family multiplies the value by the coefficient of that entry. -/
@@ -97,6 +100,7 @@ theorem map_update_sum_smul {R M N ι : Type*} [CommSemiring R] [AddCommMonoid M
 end AlternatingMap
 
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
 section Cramer
 
@@ -111,7 +115,7 @@ determinant by `c i₀`. -/
 theorem det_update_eq_mul_det (v : ι → M) (x : M) (i₀ : ι) (c : ι → S)
     (hc : ε x = ∑ i, c i • (ε ∘ v) i) :
     algebraMap R S (b.det (Function.update v i₀ x)) = c i₀ * algebraMap R S (b.det v) := by
-  rw [← hε.det_basis_comp b, ← hε.det_basis_comp b, Function.comp_update, hc,
+  rw [← (Stacks.IsBaseChange.det_basis_comp hε b), ← (Stacks.IsBaseChange.det_basis_comp hε b), Function.comp_update, hc,
     AlternatingMap.map_update_sum_smul, smul_eq_mul]
 
 include hε in
@@ -124,7 +128,7 @@ theorem exists_repr_det_update (v : ι → M) (hli : LinearIndependent S (ε ∘
       algebraMap R S (b.det (Function.update v i₀ x)) = c i₀ * algebraMap R S (b.det v) := by
   have h : ε x = ∑ i, (Basis.mk hli hsp.ge).repr (ε x) i • (ε ∘ v) i := by
     simpa using ((Basis.mk hli hsp.ge).sum_repr (ε x)).symm
-  exact ⟨_, h, hε.det_update_eq_mul_det b v x i₀ _ h⟩
+  exact ⟨_, h, (Stacks.IsBaseChange.det_update_eq_mul_det hε b v x i₀ _ h)⟩
 
 end Cramer
 
@@ -172,8 +176,8 @@ theorem exists_det_spread {A B₁ κ M N₁ O : Type*} [CommRing A] [CommRing B�
   set v : Fin n → N₁ := fun i => ρ₁ (w i)
   have hκw : τκ ∘ v = fun i => ρκ (w i) := funext fun i => hτκ _
   rw [← hκw] at hli hsp
-  have hd := (hbcτκ.isUnit_algebraMap_det_iff b₁ v).1 ⟨hli, hsp⟩
-  obtain ⟨c, hc, hdet⟩ := hbcτκ.exists_repr_det_update b₁ v hli hsp (ρ₁ z) i₀
+  have hd := ((Stacks.IsBaseChange.isUnit_algebraMap_det_iff hbcτκ b₁ v)).1 ⟨hli, hsp⟩
+  obtain ⟨c, hc, hdet⟩ := (Stacks.IsBaseChange.exists_repr_det_update hbcτκ b₁ v hli hsp (ρ₁ z) i₀)
   rw [hκw, hτκ] at hc
   refine ⟨b₁.det v, b₁.det (Function.update v i₀ (ρ₁ z)), hd.ne_zero, ?_, ?_⟩
   · change algebraMap B₁ κ _ ≠ 0
@@ -186,11 +190,12 @@ theorem exists_det_spread {A B₁ κ M N₁ O : Type*} [CommRing A] [CommRing B�
     let : IsScalarTower B₁ B NB := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
     obtain ⟨τB, hτB, hbcτB⟩ := exists_lift_isBaseChange (O := NB) φ₁ rfl ρ₁ hρ₁ ρB hρB
     have hBw : τB ∘ v = fun i => ρB (w i) := funext fun i => hτB _
-    obtain ⟨hliB, hspB⟩ := (hbcτB.isUnit_algebraMap_det_iff b₁ v).2 hψd
-    obtain ⟨c, hc, hdet⟩ := hbcτB.exists_repr_det_update b₁ v hliB hspB (ρ₁ z) i₀
+    obtain ⟨hliB, hspB⟩ := ((Stacks.IsBaseChange.isUnit_algebraMap_det_iff hbcτB b₁ v)).2 hψd
+    obtain ⟨c, hc, hdet⟩ := (Stacks.IsBaseChange.exists_repr_det_update hbcτB b₁ v hliB hspB (ρ₁ z) i₀)
     rw [hBw, hτB] at hc
     have he : ψ (b₁.det (Function.update v i₀ (ρ₁ z))) = c i₀ * ψ (b₁.det v) := hdet
     rw [he] at hψe
     exact ⟨c, isUnit_of_mul_isUnit_left hψe, hc⟩
 
 end IsBaseChange
+end Stacks

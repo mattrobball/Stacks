@@ -111,11 +111,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- Sheaves of modules on a site have finite biproducts: finite limits exist and are computed
 on sections, and the category is preadditive. -/
-noncomputable instance hasFiniteBiproducts : HasFiniteBiproducts (SheafOfModules.{m} R) :=
+noncomputable instance _root_.Stacks.SheafOfModules.hasFiniteBiproducts : HasFiniteBiproducts (SheafOfModules.{m} R) :=
   HasFiniteBiproducts.of_hasFiniteProducts
 
 /-- A finite sum of morphisms of sheaves of modules is computed on sections. -/
-theorem sum_val_app_apply {M N : SheafOfModules.{m} R} {ι : Type*} (s : Finset ι)
+theorem _root_.Stacks.SheafOfModules.sum_val_app_apply {M N : SheafOfModules.{m} R} {ι : Type*} (s : Finset ι)
     (f : ι → (M ⟶ N)) (X : Cᵒᵖ) (x : M.val.obj X) :
     (∑ i ∈ s, f i).val.app X x = ∑ i ∈ s, (f i).val.app X x := by
   classical
@@ -126,7 +126,7 @@ theorem sum_val_app_apply {M N : SheafOfModules.{m} R} {ι : Type*} (s : Finset 
     rfl
 
 /-- A locally surjective morphism of sheaves of modules is an epimorphism. -/
-theorem epi_of_isLocallySurjective [HasWeakSheafify J AddCommGrpCat.{m}]
+theorem _root_.Stacks.SheafOfModules.epi_of_isLocallySurjective [HasWeakSheafify J AddCommGrpCat.{m}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{m}] {M N : SheafOfModules.{m} R} (f : M ⟶ N)
     (hf : PresheafOfModules.IsLocallySurjective J f.val) : Epi f := by
   have : (SheafOfModules.toSheaf R).ReflectsEpimorphisms :=
@@ -137,7 +137,7 @@ theorem epi_of_isLocallySurjective [HasWeakSheafify J AddCommGrpCat.{m}]
 
 /-- Local surjectivity of a morphism of sheaves of modules, read on sections: every section of
 the target is, on a covering sieve, the image of a section of the source. -/
-theorem isLocallySurjective_of_sections {M N : SheafOfModules.{m} R} (f : M ⟶ N)
+theorem _root_.Stacks.SheafOfModules.isLocallySurjective_of_sections {M N : SheafOfModules.{m} R} (f : M ⟶ N)
     (h : ∀ (V : C) (y : N.val.obj (op V)), ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
         ∃ t : M.val.obj (op B), f.val.app (op B) t = N.val.map g.op y) :
@@ -148,21 +148,21 @@ theorem isLocallySurjective_of_sections {M N : SheafOfModules.{m} R} (f : M ⟶ 
 
 /-- A morphism of sheaves of modules which is locally surjective on sections is an
 epimorphism. -/
-theorem epi_of_sections [HasWeakSheafify J AddCommGrpCat.{m}]
+theorem _root_.Stacks.SheafOfModules.epi_of_sections [HasWeakSheafify J AddCommGrpCat.{m}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{m}] {M N : SheafOfModules.{m} R} (f : M ⟶ N)
     (h : ∀ (V : C) (y : N.val.obj (op V)), ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
         ∃ t : M.val.obj (op B), f.val.app (op B) t = N.val.map g.op y) :
     Epi f :=
-  epi_of_isLocallySurjective f (isLocallySurjective_of_sections f h)
+  Stacks.SheafOfModules.epi_of_isLocallySurjective f (Stacks.SheafOfModules.isLocallySurjective_of_sections f h)
 
 /-- Evaluating a sheaf of modules at an object preserves zero morphisms. -/
-instance evaluation_preservesZeroMorphisms (X : Cᵒᵖ) :
+instance _root_.Stacks.SheafOfModules.evaluation_preservesZeroMorphisms (X : Cᵒᵖ) :
     (SheafOfModules.evaluation R X).PreservesZeroMorphisms where
   map_zero _ _ := rfl
 
 /-- The inclusion of a kernel of sheaves of modules is injective on sections. -/
-theorem kernel_ι_val_app_injective {M N : SheafOfModules.{m} R} (b : M ⟶ N) (X : Cᵒᵖ) :
+theorem _root_.Stacks.SheafOfModules.kernel_ι_val_app_injective {M N : SheafOfModules.{m} R} (b : M ⟶ N) (X : Cᵒᵖ) :
     Function.Injective ((kernel.ι b).val.app X) := by
   have : Mono ((kernel.ι b).val) :=
     inferInstanceAs (Mono ((SheafOfModules.forget R).map (kernel.ι b)))
@@ -171,7 +171,7 @@ theorem kernel_ι_val_app_injective {M N : SheafOfModules.{m} R} (b : M ⟶ N) (
 /-- A section killed by a morphism of sheaves of modules comes from a section of its kernel:
 evaluation at an object preserves the kernel, so the inclusion of the kernel is sectionwise a
 kernel of the map on sections. -/
-theorem exists_kernel_val_app {M N : SheafOfModules.{max m w} R} (b : M ⟶ N) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.exists_kernel_val_app {M N : SheafOfModules.{max m w} R} (b : M ⟶ N) (X : Cᵒᵖ)
     (x : M.val.obj X) (hx : b.val.app X x = 0) :
     ∃ y : (kernel b).val.obj X, (kernel.ι b).val.app X y = x := by
   have hlim := KernelFork.mapIsLimit _ (kernelIsKernel b) (SheafOfModules.evaluation R X)
@@ -193,133 +193,133 @@ theorem exists_kernel_val_app {M N : SheafOfModules.{max m w} R} (b : M ⟶ N) (
   exact one_smul _ x
 
 /-- A section of the structure sheaf read as a ring element. -/
-abbrev unitVal {X : Cᵒᵖ} (r : (unit R).val.obj X) : R.obj.obj X := r
+abbrev _root_.Stacks.SheafOfModules.unitVal {X : Cᵒᵖ} (r : (unit R).val.obj X) : R.obj.obj X := r
 
 /-- A ring element read as a section of the structure sheaf. -/
-abbrev unitOf {X : Cᵒᵖ} (r : R.obj.obj X) : (unit R).val.obj X := r
+abbrev _root_.Stacks.SheafOfModules.unitOf {X : Cᵒᵖ} (r : R.obj.obj X) : (unit R).val.obj X := r
 
 /-- Acting by a ring element on a section of the structure sheaf is ring multiplication. -/
-theorem unit_smul {X : Cᵒᵖ} (r : R.obj.obj X) (s : (unit R).val.obj X) :
-    (r • s : (unit R).val.obj X) = unitOf (r * unitVal s) := rfl
+theorem _root_.Stacks.Root.SheafOfModules.unit_smul {X : Cᵒᵖ} (r : R.obj.obj X) (s : (unit R).val.obj X) :
+    (r • s : (unit R).val.obj X) = Stacks.SheafOfModules.unitOf (r * Stacks.SheafOfModules.unitVal s) := rfl
 
 /-- A morphism out of the structure sheaf is determined by the global section it sends `1` to:
 its value on a section `r` is `r` acting on that global section. -/
-theorem unitHom_app (M : SheafOfModules.{w} R) (f : unit R ⟶ M) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.unitHom_app (M : SheafOfModules.{w} R) (f : unit R ⟶ M) (X : Cᵒᵖ)
     (r : (unit R).val.obj X) :
-    f.val.app X r = unitVal r • (M.unitHomEquiv f).eval X := by
+    f.val.app X r = Stacks.SheafOfModules.unitVal r • (M.unitHomEquiv f).eval X := by
   calc f.val.app X r
-      = f.val.app X (unitVal r • unitOf (1 : R.obj.obj X)) := by
-        rw [show (unitVal r • unitOf (1 : R.obj.obj X) : (unit R).val.obj X) = r from
-          mul_one (unitVal r)]
-    _ = unitVal r • f.val.app X (unitOf (1 : R.obj.obj X)) := map_smul _ _ _
-    _ = unitVal r • (M.unitHomEquiv f).eval X := rfl
+      = f.val.app X (Stacks.SheafOfModules.unitVal r • Stacks.SheafOfModules.unitOf (1 : R.obj.obj X)) := by
+        rw [show (Stacks.SheafOfModules.unitVal r • Stacks.SheafOfModules.unitOf (1 : R.obj.obj X) : (unit R).val.obj X) = r from
+          mul_one (Stacks.SheafOfModules.unitVal r)]
+    _ = Stacks.SheafOfModules.unitVal r • f.val.app X (Stacks.SheafOfModules.unitOf (1 : R.obj.obj X)) := map_smul _ _ _
+    _ = Stacks.SheafOfModules.unitVal r • (M.unitHomEquiv f).eval X := rfl
 
 /-- The universe-lifted structure sheaf: the object of which a global presentation takes
 coproducts. -/
-noncomputable abbrev liftUnit (R : Sheaf J RingCat.{w}) : SheafOfModules.{max u v w} R :=
-  uliftForPresentation.{u, v, w, w, max u v w} (unit R)
+noncomputable abbrev _root_.Stacks.SheafOfModules.liftUnit (R : Sheaf J RingCat.{w}) : SheafOfModules.{max u v w} R :=
+  Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} (unit R)
 
 /-- The universe-lifted sheaf of modules: the target of a global presentation. -/
-noncomputable abbrev liftMod (N : SheafOfModules.{w} R) : SheafOfModules.{max u v w} R :=
-  uliftForPresentation.{u, v, w, w, max u v w} N
+noncomputable abbrev _root_.Stacks.SheafOfModules.liftMod (N : SheafOfModules.{w} R) : SheafOfModules.{max u v w} R :=
+  Stacks.SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} N
 
 /-- A ring element read as a section of the universe-lifted structure sheaf. -/
-noncomputable abbrev liftUnitOf {X : Cᵒᵖ} (r : R.obj.obj X) : (liftUnit R).val.obj X :=
-  ULift.up (unitOf r)
+noncomputable abbrev _root_.Stacks.SheafOfModules.liftUnitOf {X : Cᵒᵖ} (r : R.obj.obj X) : (Stacks.SheafOfModules.liftUnit R).val.obj X :=
+  ULift.up (Stacks.SheafOfModules.unitOf r)
 
 /-- A section of the universe-lifted structure sheaf read as a ring element. -/
-noncomputable abbrev liftUnitVal {X : Cᵒᵖ} (r : (liftUnit R).val.obj X) : R.obj.obj X :=
-  unitVal r.down
+noncomputable abbrev _root_.Stacks.SheafOfModules.liftUnitVal {X : Cᵒᵖ} (r : (Stacks.SheafOfModules.liftUnit R).val.obj X) : R.obj.obj X :=
+  Stacks.SheafOfModules.unitVal r.down
 
 /-- Raising the universe of the sections of a sheaf of modules is additive. -/
-theorem liftMod_up_sum (N : SheafOfModules.{w} R) (X : Cᵒᵖ) {ι : Type*} (s : Finset ι)
+theorem _root_.Stacks.SheafOfModules.liftMod_up_sum (N : SheafOfModules.{w} R) (X : Cᵒᵖ) {ι : Type*} (s : Finset ι)
     (y : ι → N.val.obj X) :
-    (ULift.up (∑ i ∈ s, y i) : (liftMod N).val.obj X) =
-      ∑ i ∈ s, (ULift.up (y i) : (liftMod N).val.obj X) :=
+    (ULift.up (∑ i ∈ s, y i) : (Stacks.SheafOfModules.liftMod N).val.obj X) =
+      ∑ i ∈ s, (ULift.up (y i) : (Stacks.SheafOfModules.liftMod N).val.obj X) :=
   map_sum (AddEquiv.ulift (α := N.val.obj X).symm) y s
 
 /-- The morphism from the universe-lifted structure sheaf to a universe-lifted sheaf of
 modules determined by a global section: it sends a section `r` to `r` acting on it. -/
-noncomputable def liftSectionHom {N : SheafOfModules.{w} R} (σ : N.sections) :
-    liftUnit R ⟶ liftMod N :=
-  uliftForPresentationMap.{u, v, w, w, max u v w} (N.unitHomEquiv.symm σ)
+noncomputable def _root_.Stacks.SheafOfModules.liftSectionHom {N : SheafOfModules.{w} R} (σ : N.sections) :
+    Stacks.SheafOfModules.liftUnit R ⟶ Stacks.SheafOfModules.liftMod N :=
+  Stacks.SheafOfModules.uliftForPresentationMap.{u, v, w, w, max u v w} (N.unitHomEquiv.symm σ)
 
 /-- The morphism `SheafOfModules.liftSectionHom σ` sends a section `r` to the lift of
 `r • σ`. -/
 @[simp]
-theorem liftSectionHom_val_app_apply {N : SheafOfModules.{w} R} (σ : N.sections) (X : Cᵒᵖ)
-    (r : (liftUnit R).val.obj X) :
-    (liftSectionHom σ).val.app X r =
-      (ULift.up (liftUnitVal r • σ.eval X) : (liftMod N).val.obj X) := by
-  rw [liftSectionHom, uliftForPresentationMap_val_app_apply.{u, v, w, w, max u v w}
+theorem _root_.Stacks.SheafOfModules.liftSectionHom_val_app_apply {N : SheafOfModules.{w} R} (σ : N.sections) (X : Cᵒᵖ)
+    (r : (Stacks.SheafOfModules.liftUnit R).val.obj X) :
+    (Stacks.SheafOfModules.liftSectionHom σ).val.app X r =
+      (ULift.up (Stacks.SheafOfModules.liftUnitVal r • σ.eval X) : (Stacks.SheafOfModules.liftMod N).val.obj X) := by
+  rw [Stacks.SheafOfModules.liftSectionHom, Stacks.SheafOfModules.uliftForPresentationMap_val_app_apply.{u, v, w, w, max u v w}
     (N.unitHomEquiv.symm σ) X r]
-  exact congrArg ULift.up (by rw [unitHom_app, Equiv.apply_symm_apply])
+  exact congrArg ULift.up (by rw [Stacks.SheafOfModules.unitHom_app, Equiv.apply_symm_apply])
 
 /-- The `n`-fold coproduct of copies of the universe-lifted structure sheaf. -/
-noncomputable abbrev liftPow (R : Sheaf J RingCat.{w}) (n : ℕ) : SheafOfModules.{max u v w} R :=
-  ⨁ (fun _ : Fin n => liftUnit R)
+noncomputable abbrev _root_.Stacks.SheafOfModules.liftPow (R : Sheaf J RingCat.{w}) (n : ℕ) : SheafOfModules.{max u v w} R :=
+  ⨁ (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R)
 
 /-- The section of `SheafOfModules.liftPow` with prescribed coefficients. -/
-noncomputable def powMk (R : Sheaf J RingCat.{w}) (n : ℕ) (X : Cᵒᵖ)
-    (c : Fin n → R.obj.obj X) : (liftPow R n).val.obj X :=
-  ∑ i, (biproduct.ι (fun _ : Fin n => liftUnit R) i).val.app X (liftUnitOf (c i))
+noncomputable def _root_.Stacks.SheafOfModules.powMk (R : Sheaf J RingCat.{w}) (n : ℕ) (X : Cᵒᵖ)
+    (c : Fin n → R.obj.obj X) : (Stacks.SheafOfModules.liftPow R n).val.obj X :=
+  ∑ i, (biproduct.ι (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i).val.app X (Stacks.SheafOfModules.liftUnitOf (c i))
 
 /-- The section `SheafOfModules.powMk R n X c` is the sum of the images of the coefficients
 `c i` under the inclusions into the coproduct. -/
-theorem powMk_def (n : ℕ) (X : Cᵒᵖ) (c : Fin n → R.obj.obj X) :
-    powMk R n X c =
-      ∑ i, (biproduct.ι (fun _ : Fin n => liftUnit R) i).val.app X (liftUnitOf (c i)) := rfl
+theorem _root_.Stacks.SheafOfModules.powMk_def (n : ℕ) (X : Cᵒᵖ) (c : Fin n → R.obj.obj X) :
+    Stacks.SheafOfModules.powMk R n X c =
+      ∑ i, (biproduct.ι (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i).val.app X (Stacks.SheafOfModules.liftUnitOf (c i)) := rfl
 
 /-- A morphism out of `SheafOfModules.liftPow` is computed coefficientwise. -/
-theorem desc_val_app_powMk {T : SheafOfModules.{max u v w} R} {n : ℕ}
-    (β : ∀ _ : Fin n, liftUnit R ⟶ T) (X : Cᵒᵖ) (c : Fin n → R.obj.obj X) :
-    (biproduct.desc β).val.app X (powMk R n X c) =
-      ∑ i, (β i).val.app X (liftUnitOf (c i)) := by
-  rw [powMk_def, map_sum]
+theorem _root_.Stacks.SheafOfModules.desc_val_app_powMk {T : SheafOfModules.{max u v w} R} {n : ℕ}
+    (β : ∀ _ : Fin n, Stacks.SheafOfModules.liftUnit R ⟶ T) (X : Cᵒᵖ) (c : Fin n → R.obj.obj X) :
+    (biproduct.desc β).val.app X (Stacks.SheafOfModules.powMk R n X c) =
+      ∑ i, (β i).val.app X (Stacks.SheafOfModules.liftUnitOf (c i)) := by
+  rw [Stacks.SheafOfModules.powMk_def, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  exact (comp_val_app_apply (biproduct.ι (fun _ : Fin n => liftUnit R) i)
-    (biproduct.desc β) X (liftUnitOf (c i))).symm.trans
-    (congrArg (fun g : liftUnit R ⟶ T => g.val.app X (liftUnitOf (c i)))
+  exact (Stacks.Root.SheafOfModules.comp_val_app_apply (biproduct.ι (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i)
+    (biproduct.desc β) X (Stacks.SheafOfModules.liftUnitOf (c i))).symm.trans
+    (congrArg (fun g : Stacks.SheafOfModules.liftUnit R ⟶ T => g.val.app X (Stacks.SheafOfModules.liftUnitOf (c i)))
       (biproduct.ι_desc β i))
 
 /-- The coefficients of a section of `SheafOfModules.liftPow` add up to it. -/
-theorem powMk_coord (n : ℕ) (X : Cᵒᵖ) (y : (liftPow R n).val.obj X) :
-    powMk R n X
-        (fun i => liftUnitVal ((biproduct.π (fun _ : Fin n => liftUnit R) i).val.app X y)) =
+theorem _root_.Stacks.SheafOfModules.powMk_coord (n : ℕ) (X : Cᵒᵖ) (y : (Stacks.SheafOfModules.liftPow R n).val.obj X) :
+    Stacks.SheafOfModules.powMk R n X
+        (fun i => Stacks.SheafOfModules.liftUnitVal ((biproduct.π (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i).val.app X y)) =
       y := by
-  have h := congrArg (fun f : liftPow R n ⟶ liftPow R n => f.val.app X y)
-    (biproduct.total (f := fun _ : Fin n => liftUnit R))
+  have h := congrArg (fun f : Stacks.SheafOfModules.liftPow R n ⟶ Stacks.SheafOfModules.liftPow R n => f.val.app X y)
+    (biproduct.total (f := fun _ : Fin n => Stacks.SheafOfModules.liftUnit R))
   simp only at h
-  rw [sum_val_app_apply] at h
+  rw [Stacks.SheafOfModules.sum_val_app_apply] at h
   exact (Finset.sum_congr rfl fun i _ =>
-    (comp_val_app_apply (biproduct.π (fun _ : Fin n => liftUnit R) i)
-      (biproduct.ι (fun _ : Fin n => liftUnit R) i) X y).symm).trans h
+    (Stacks.Root.SheafOfModules.comp_val_app_apply (biproduct.π (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i)
+      (biproduct.ι (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i) X y).symm).trans h
 
 /-- The sections of `SheafOfModules.liftPow` are additive in their coefficients. -/
-theorem powMk_sum {ι : Type*} (s : Finset ι) (n : ℕ) (X : Cᵒᵖ)
+theorem _root_.Stacks.SheafOfModules.powMk_sum {ι : Type*} (s : Finset ι) (n : ℕ) (X : Cᵒᵖ)
     (d : ι → Fin n → R.obj.obj X) :
-    powMk R n X (fun i => ∑ k ∈ s, d k i) = ∑ k ∈ s, powMk R n X (d k) := by
+    Stacks.SheafOfModules.powMk R n X (fun i => ∑ k ∈ s, d k i) = ∑ k ∈ s, Stacks.SheafOfModules.powMk R n X (d k) := by
   classical
   induction s using Finset.induction with
   | empty =>
-    rw [Finset.sum_empty, powMk_def]
+    rw [Finset.sum_empty, Stacks.SheafOfModules.powMk_def]
     refine Finset.sum_eq_zero fun i _ => ?_
-    rw [show liftUnitOf (∑ k ∈ (∅ : Finset ι), d k i) = (0 : (liftUnit R).val.obj X) from rfl,
+    rw [show Stacks.SheafOfModules.liftUnitOf (∑ k ∈ (∅ : Finset ι), d k i) = (0 : (Stacks.SheafOfModules.liftUnit R).val.obj X) from rfl,
       map_zero]
   | insert k s hk ih =>
-    rw [Finset.sum_insert hk, ← ih, powMk_def, powMk_def, powMk_def, ← Finset.sum_add_distrib]
+    rw [Finset.sum_insert hk, ← ih, Stacks.SheafOfModules.powMk_def, Stacks.SheafOfModules.powMk_def, Stacks.SheafOfModules.powMk_def, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_insert hk, show liftUnitOf (d k i + ∑ j ∈ s, d j i) =
-      liftUnitOf (d k i) + liftUnitOf (∑ j ∈ s, d j i) from rfl, map_add]
+    rw [Finset.sum_insert hk, show Stacks.SheafOfModules.liftUnitOf (d k i + ∑ j ∈ s, d j i) =
+      Stacks.SheafOfModules.liftUnitOf (d k i) + Stacks.SheafOfModules.liftUnitOf (∑ j ∈ s, d j i) from rfl, map_add]
 
 /-- Restriction of a section of `SheafOfModules.liftPow` restricts its coefficients. -/
-theorem powMk_restrict {n : ℕ} {X Y : Cᵒᵖ} (f : X ⟶ Y) (c : Fin n → R.obj.obj X) :
-    (liftPow R n).val.map f (powMk R n X c) =
-      powMk R n Y (fun i => R.obj.map f (c i)) := by
-  rw [powMk_def, map_sum, powMk_def]
+theorem _root_.Stacks.SheafOfModules.powMk_restrict {n : ℕ} {X Y : Cᵒᵖ} (f : X ⟶ Y) (c : Fin n → R.obj.obj X) :
+    (Stacks.SheafOfModules.liftPow R n).val.map f (Stacks.SheafOfModules.powMk R n X c) =
+      Stacks.SheafOfModules.powMk R n Y (fun i => R.obj.map f (c i)) := by
+  rw [Stacks.SheafOfModules.powMk_def, map_sum, Stacks.SheafOfModules.powMk_def]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← PresheafOfModules.naturality_apply
-    (biproduct.ι (fun _ : Fin n => liftUnit R) i).val f]
+    (biproduct.ι (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i).val f]
   rfl
 
 section Producer
@@ -329,52 +329,52 @@ variable (N : SheafOfModules.{w} R) {n p : ℕ}
 
 /-- The morphism from the `n`-fold coproduct of copies of the structure sheaf given by `n`
 global sections of a sheaf of modules. -/
-noncomputable def powDesc : liftPow R n ⟶ liftMod N :=
-  biproduct.desc (fun i => liftSectionHom (σ i))
+noncomputable def _root_.Stacks.SheafOfModules.powDesc : Stacks.SheafOfModules.liftPow R n ⟶ Stacks.SheafOfModules.liftMod N :=
+  biproduct.desc (fun i => Stacks.SheafOfModules.liftSectionHom (σ i))
 
 /-- The morphism between coproducts of copies of the structure sheaf given by `p` vectors of
 `n` global sections of the structure sheaf. -/
-noncomputable def powRel : liftPow R p ⟶ liftPow R n :=
-  biproduct.desc (fun k => ∑ i, liftSectionHom (ρ k i) ≫
-    biproduct.ι (fun _ : Fin n => liftUnit R) i)
+noncomputable def _root_.Stacks.SheafOfModules.powRel : Stacks.SheafOfModules.liftPow R p ⟶ Stacks.SheafOfModules.liftPow R n :=
+  biproduct.desc (fun k => ∑ i, Stacks.SheafOfModules.liftSectionHom (ρ k i) ≫
+    biproduct.ι (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i)
 
 /-- The morphism `SheafOfModules.powDesc N σ` sends the section with coefficients `c` to the
 lift of the section `∑ i, c i • σ i`. -/
-theorem powDesc_val_app_powMk (X : Cᵒᵖ) (c : Fin n → R.obj.obj X) :
-    (powDesc N σ).val.app X (powMk R n X c) = ULift.up (∑ i, c i • (σ i).eval X) := by
-  rw [powDesc, desc_val_app_powMk, liftMod_up_sum]
-  exact Finset.sum_congr rfl fun i _ => liftSectionHom_val_app_apply (σ i) X (liftUnitOf (c i))
+theorem _root_.Stacks.SheafOfModules.powDesc_val_app_powMk (X : Cᵒᵖ) (c : Fin n → R.obj.obj X) :
+    (Stacks.SheafOfModules.powDesc N σ).val.app X (Stacks.SheafOfModules.powMk R n X c) = ULift.up (∑ i, c i • (σ i).eval X) := by
+  rw [Stacks.SheafOfModules.powDesc, Stacks.SheafOfModules.desc_val_app_powMk, Stacks.SheafOfModules.liftMod_up_sum]
+  exact Finset.sum_congr rfl fun i _ => Stacks.SheafOfModules.liftSectionHom_val_app_apply (σ i) X (Stacks.SheafOfModules.liftUnitOf (c i))
 
 /-- The morphism `SheafOfModules.powRel ρ` sends the `k`-th inclusion of a section `z` to the
 section with coefficients `i ↦ z * ρ k i`. -/
-theorem powRel_val_app (X : Cᵒᵖ) (k : Fin p) (z : (liftUnit R).val.obj X) :
-    (powRel ρ).val.app X ((biproduct.ι (fun _ : Fin p => liftUnit R) k).val.app X z) =
-      powMk R n X (fun i => liftUnitVal z * unitVal ((ρ k i).eval X)) := by
-  rw [powRel, ← comp_val_app_apply, biproduct.ι_desc, sum_val_app_apply, powMk_def]
+theorem _root_.Stacks.SheafOfModules.powRel_val_app (X : Cᵒᵖ) (k : Fin p) (z : (Stacks.SheafOfModules.liftUnit R).val.obj X) :
+    (Stacks.SheafOfModules.powRel ρ).val.app X ((biproduct.ι (fun _ : Fin p => Stacks.SheafOfModules.liftUnit R) k).val.app X z) =
+      Stacks.SheafOfModules.powMk R n X (fun i => Stacks.SheafOfModules.liftUnitVal z * Stacks.SheafOfModules.unitVal ((ρ k i).eval X)) := by
+  rw [Stacks.SheafOfModules.powRel, ← Stacks.Root.SheafOfModules.comp_val_app_apply, biproduct.ι_desc, Stacks.SheafOfModules.sum_val_app_apply, Stacks.SheafOfModules.powMk_def]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [comp_val_app_apply, liftSectionHom_val_app_apply, unit_smul]
+  rw [Stacks.Root.SheafOfModules.comp_val_app_apply, Stacks.SheafOfModules.liftSectionHom_val_app_apply, Stacks.Root.SheafOfModules.unit_smul]
 
 /-- The morphism `SheafOfModules.powRel ρ` sends the section with coefficients `d` to the
 section with coefficients `i ↦ ∑ k, d k * ρ k i`. -/
-theorem powRel_val_app_powMk (X : Cᵒᵖ) (d : Fin p → R.obj.obj X) :
-    (powRel ρ).val.app X (powMk R p X d) =
-      powMk R n X (fun i => ∑ k, d k * unitVal ((ρ k i).eval X)) := by
-  rw [powMk_def, map_sum, powMk_sum]
-  exact Finset.sum_congr rfl fun k _ => powRel_val_app ρ X k (liftUnitOf (d k))
+theorem _root_.Stacks.SheafOfModules.powRel_val_app_powMk (X : Cᵒᵖ) (d : Fin p → R.obj.obj X) :
+    (Stacks.SheafOfModules.powRel ρ).val.app X (Stacks.SheafOfModules.powMk R p X d) =
+      Stacks.SheafOfModules.powMk R n X (fun i => ∑ k, d k * Stacks.SheafOfModules.unitVal ((ρ k i).eval X)) := by
+  rw [Stacks.SheafOfModules.powMk_def, map_sum, Stacks.SheafOfModules.powMk_sum]
+  exact Finset.sum_congr rfl fun k _ => Stacks.SheafOfModules.powRel_val_app ρ X k (Stacks.SheafOfModules.liftUnitOf (d k))
 
 /-- The two morphisms of the presentation compose to zero as soon as the chosen vectors of
 coefficients are relations among the chosen sections. -/
-theorem powRel_comp_powDesc_eq_zero
-    (hρ : ∀ (k : Fin p) (X : Cᵒᵖ), ∑ i, unitVal ((ρ k i).eval X) • (σ i).eval X = 0) :
-    powRel ρ ≫ powDesc N σ = 0 := by
+theorem _root_.Stacks.SheafOfModules.powRel_comp_powDesc_eq_zero
+    (hρ : ∀ (k : Fin p) (X : Cᵒᵖ), ∑ i, Stacks.SheafOfModules.unitVal ((ρ k i).eval X) • (σ i).eval X = 0) :
+    Stacks.SheafOfModules.powRel ρ ≫ Stacks.SheafOfModules.powDesc N σ = 0 := by
   refine biproduct.hom_ext' _ _ fun k => ?_
   rw [comp_zero]
   ext X z
-  rw [comp_val_app_apply, comp_val_app_apply, powRel_val_app ρ X k z,
-    powDesc_val_app_powMk]
+  rw [Stacks.Root.SheafOfModules.comp_val_app_apply, Stacks.Root.SheafOfModules.comp_val_app_apply, Stacks.SheafOfModules.powRel_val_app ρ X k z,
+    Stacks.SheafOfModules.powDesc_val_app_powMk]
   refine Eq.trans (congrArg ULift.up ?_) rfl
-  calc (∑ i, (liftUnitVal z * unitVal ((ρ k i).eval X)) • (σ i).eval X)
-      = liftUnitVal z • ∑ i, unitVal ((ρ k i).eval X) • (σ i).eval X := by
+  calc (∑ i, (Stacks.SheafOfModules.liftUnitVal z * Stacks.SheafOfModules.unitVal ((ρ k i).eval X)) • (σ i).eval X)
+      = Stacks.SheafOfModules.liftUnitVal z • ∑ i, Stacks.SheafOfModules.unitVal ((ρ k i).eval X) • (σ i).eval X := by
         rw [Finset.smul_sum]
         exact Finset.sum_congr rfl fun i _ => mul_smul _ _ _
     _ = 0 := by rw [hρ k X, smul_zero]
@@ -386,76 +386,76 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v w}]
 
 /-- The presenting morphism out of a finite coproduct of copies of the structure sheaf is an
 epimorphism as soon as the chosen sections generate locally. -/
-theorem epi_powDesc
+theorem _root_.Stacks.SheafOfModules.epi_powDesc
     (hgen : ∀ (V : C) (x : N.val.obj (op V)), ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g → ∃ c : Fin n → R.obj.obj (op B),
         ∑ i, c i • (σ i).eval (op B) = N.val.map g.op x) :
-    Epi (powDesc N σ) := by
-  refine epi_of_sections _ fun V x => ?_
+    Epi (Stacks.SheafOfModules.powDesc N σ) := by
+  refine Stacks.SheafOfModules.epi_of_sections _ fun V x => ?_
   obtain ⟨T, hT, hx⟩ := hgen V x.down
   refine ⟨T, hT, fun B g hg => ?_⟩
   obtain ⟨c, hc⟩ := hx g hg
-  refine ⟨powMk R n (op B) c, ?_⟩
-  rw [powDesc_val_app_powMk]
+  refine ⟨Stacks.SheafOfModules.powMk R n (op B) c, ?_⟩
+  rw [Stacks.SheafOfModules.powDesc_val_app_powMk]
   exact congrArg ULift.up hc
 
 /-- The lift to the kernel of the presenting morphism is an epimorphism as soon as the chosen
 relations generate all relations locally. -/
-theorem epi_kernel_lift
-    (hρ : ∀ (k : Fin p) (X : Cᵒᵖ), ∑ i, unitVal ((ρ k i).eval X) • (σ i).eval X = 0)
+theorem _root_.Stacks.SheafOfModules.epi_kernel_lift
+    (hρ : ∀ (k : Fin p) (X : Cᵒᵖ), ∑ i, Stacks.SheafOfModules.unitVal ((ρ k i).eval X) • (σ i).eval X = 0)
     (hrel : ∀ (V : C) (τ : Fin n → R.obj.obj (op V)),
       (∑ i, τ i • (σ i).eval (op V) = 0) → ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g → ∃ d : Fin p → R.obj.obj (op B), ∀ i,
-        ∑ k, d k * unitVal ((ρ k i).eval (op B)) = R.obj.map g.op (τ i)) :
-    Epi (kernel.lift (powDesc N σ) (powRel ρ)
-      (powRel_comp_powDesc_eq_zero N σ ρ hρ)) := by
-  refine epi_of_sections _ fun V y => ?_
-  let x : (liftPow R n).val.obj (op V) := (kernel.ι (powDesc N σ)).val.app (op V) y
+        ∑ k, d k * Stacks.SheafOfModules.unitVal ((ρ k i).eval (op B)) = R.obj.map g.op (τ i)) :
+    Epi (kernel.lift (Stacks.SheafOfModules.powDesc N σ) (Stacks.SheafOfModules.powRel ρ)
+      (Stacks.SheafOfModules.powRel_comp_powDesc_eq_zero N σ ρ hρ)) := by
+  refine Stacks.SheafOfModules.epi_of_sections _ fun V y => ?_
+  let x : (Stacks.SheafOfModules.liftPow R n).val.obj (op V) := (kernel.ι (Stacks.SheafOfModules.powDesc N σ)).val.app (op V) y
   let τ : Fin n → R.obj.obj (op V) := fun i =>
-    liftUnitVal ((biproduct.π (fun _ : Fin n => liftUnit R) i).val.app (op V) x)
-  have hzero : (powDesc N σ).val.app (op V) x = 0 :=
-    (comp_val_app_apply (kernel.ι (powDesc N σ)) (powDesc N σ) (op V) y).symm.trans
-      (congrArg (fun f : kernel (powDesc N σ) ⟶ liftMod N => f.val.app (op V) y)
-        (kernel.condition (powDesc N σ)))
-  have hxτ : powMk R n (op V) τ = x := powMk_coord n (op V) x
+    Stacks.SheafOfModules.liftUnitVal ((biproduct.π (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R) i).val.app (op V) x)
+  have hzero : (Stacks.SheafOfModules.powDesc N σ).val.app (op V) x = 0 :=
+    (Stacks.Root.SheafOfModules.comp_val_app_apply (kernel.ι (Stacks.SheafOfModules.powDesc N σ)) (Stacks.SheafOfModules.powDesc N σ) (op V) y).symm.trans
+      (congrArg (fun f : kernel (Stacks.SheafOfModules.powDesc N σ) ⟶ Stacks.SheafOfModules.liftMod N => f.val.app (op V) y)
+        (kernel.condition (Stacks.SheafOfModules.powDesc N σ)))
+  have hxτ : Stacks.SheafOfModules.powMk R n (op V) τ = x := Stacks.SheafOfModules.powMk_coord n (op V) x
   have hτzero : ∑ i, τ i • (σ i).eval (op V) = 0 :=
     congrArg ULift.down (show (ULift.up (∑ i, τ i • (σ i).eval (op V)) :
-      (liftMod N).val.obj (op V)) = 0 by rwa [← powDesc_val_app_powMk N σ (op V) τ, hxτ])
+      (Stacks.SheafOfModules.liftMod N).val.obj (op V)) = 0 by rwa [← Stacks.SheafOfModules.powDesc_val_app_powMk N σ (op V) τ, hxτ])
   obtain ⟨T, hT, hd⟩ := hrel V τ hτzero
   refine ⟨T, hT, fun B g hg => ?_⟩
   obtain ⟨d, hdg⟩ := hd g hg
-  refine ⟨powMk R p (op B) d, ?_⟩
-  refine kernel_ι_val_app_injective (powDesc N σ) (op B) ?_
-  rw [← comp_val_app_apply, kernel.lift_ι, powRel_val_app_powMk, funext hdg,
-    ← powMk_restrict, hxτ,
-    PresheafOfModules.naturality_apply (kernel.ι (powDesc N σ)).val g.op y]
+  refine ⟨Stacks.SheafOfModules.powMk R p (op B) d, ?_⟩
+  refine Stacks.SheafOfModules.kernel_ι_val_app_injective (Stacks.SheafOfModules.powDesc N σ) (op B) ?_
+  rw [← Stacks.Root.SheafOfModules.comp_val_app_apply, kernel.lift_ι, Stacks.SheafOfModules.powRel_val_app_powMk, funext hdg,
+    ← Stacks.SheafOfModules.powMk_restrict, hxτ,
+    PresheafOfModules.naturality_apply (kernel.ι (Stacks.SheafOfModules.powDesc N σ)).val g.op y]
 
 end Epi
 
 /-- **A finite global presentation from finitely many generating sections with finitely many
 generating relations.** -/
-theorem hasFiniteGlobalPresentation_of_sections
-    (hρ : ∀ (k : Fin p) (X : Cᵒᵖ), ∑ i, unitVal ((ρ k i).eval X) • (σ i).eval X = 0)
+theorem _root_.Stacks.SheafOfModules.hasFiniteGlobalPresentation_of_sections
+    (hρ : ∀ (k : Fin p) (X : Cᵒᵖ), ∑ i, Stacks.SheafOfModules.unitVal ((ρ k i).eval X) • (σ i).eval X = 0)
     (hgen : ∀ (V : C) (x : N.val.obj (op V)), ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g → ∃ c : Fin n → R.obj.obj (op B),
         ∑ i, c i • (σ i).eval (op B) = N.val.map g.op x)
     (hrel : ∀ (V : C) (τ : Fin n → R.obj.obj (op V)),
       (∑ i, τ i • (σ i).eval (op V) = 0) → ∃ T : Sieve V, T ∈ J V ∧
       ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g → ∃ d : Fin p → R.obj.obj (op B), ∀ i,
-        ∑ k, d k * unitVal ((ρ k i).eval (op B)) = R.obj.map g.op (τ i)) :
-    N.HasFiniteGlobalPresentation := by
+        ∑ k, d k * Stacks.SheafOfModules.unitVal ((ρ k i).eval (op B)) = R.obj.map g.op (τ i)) :
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation N) := by
   have h1 : HasSheafify J AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} J
   have h2 : J.WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} J
-  have hab := powRel_comp_powDesc_eq_zero N σ ρ hρ
-  have hb : Epi (powDesc N σ) := epi_powDesc N σ hgen
-  have hl : Epi (kernel.lift (powDesc N σ) (powRel ρ) hab) := epi_kernel_lift N σ ρ hρ hrel
-  exact ⟨n, p, liftPow R n, liftPow R p,
-    biproduct.ι (fun _ : Fin n => liftUnit R), biproduct.ι (fun _ : Fin p => liftUnit R),
-    ⟨biproduct.isColimit _⟩, ⟨biproduct.isColimit _⟩, powRel ρ, powDesc N σ, hab,
-    ⟨isCokernelEpiComp (Abelian.epiIsCokernelOfKernel _ (kernelIsKernel (powDesc N σ)))
-      (kernel.lift (powDesc N σ) (powRel ρ) hab) (kernel.lift_ι _ _ _).symm⟩⟩
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} J
+  have hab := Stacks.SheafOfModules.powRel_comp_powDesc_eq_zero N σ ρ hρ
+  have hb : Epi (Stacks.SheafOfModules.powDesc N σ) := Stacks.SheafOfModules.epi_powDesc N σ hgen
+  have hl : Epi (kernel.lift (Stacks.SheafOfModules.powDesc N σ) (Stacks.SheafOfModules.powRel ρ) hab) := Stacks.SheafOfModules.epi_kernel_lift N σ ρ hρ hrel
+  exact ⟨n, p, Stacks.SheafOfModules.liftPow R n, Stacks.SheafOfModules.liftPow R p,
+    biproduct.ι (fun _ : Fin n => Stacks.SheafOfModules.liftUnit R), biproduct.ι (fun _ : Fin p => Stacks.SheafOfModules.liftUnit R),
+    ⟨biproduct.isColimit _⟩, ⟨biproduct.isColimit _⟩, Stacks.SheafOfModules.powRel ρ, Stacks.SheafOfModules.powDesc N σ, hab,
+    ⟨isCokernelEpiComp (Abelian.epiIsCokernelOfKernel _ (kernelIsKernel (Stacks.SheafOfModules.powDesc N σ)))
+      (kernel.lift (Stacks.SheafOfModules.powDesc N σ) (Stacks.SheafOfModules.powRel ρ) hab) (kernel.lift_ι _ _ _).symm⟩⟩
 
 end Producer
 
@@ -466,16 +466,16 @@ namespace PresheafOfModules
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R' : Cᵒᵖ ⥤ RingCat.{w}}
 
 /-- Restricting along `f` and then along `g` is restricting along `g ≫ f`. -/
-theorem restrictₛₗ_op_restrictₛₗ_op (M : PresheafOfModules.{m} R') {X Y Z : C} (f : Y ⟶ X)
+theorem _root_.Stacks.PresheafOfModules.restrictₛₗ_op_restrictₛₗ_op (M : PresheafOfModules.{m} R') {X Y Z : C} (f : Y ⟶ X)
     (g : Z ⟶ Y) (x : M.obj (op X)) :
     M.restrictₛₗ g.op (M.restrictₛₗ f.op x) = M.restrictₛₗ (g ≫ f).op x :=
   (M.map_comp_apply f.op g.op x).symm
 
 /-- Generation by finitely many sections is stable under restriction along any morphism of the
 site: restrict the generators and reuse the covering sieve. -/
-theorem Generates.restrict {M : PresheafOfModules.{m} R'} {U Z : C} {n : ℕ}
-    {s : Fin n → M.obj (op U)} (hs : Generates J M s) (h : Z ⟶ U) :
-    Generates J M (fun i => M.restrictₛₗ h.op (s i)) := by
+theorem _root_.Stacks.PresheafOfModules.Generates.restrict {M : PresheafOfModules.{m} R'} {U Z : C} {n : ℕ}
+    {s : Fin n → M.obj (op U)} (hs : Stacks.PresheafOfModules.Generates J M s) (h : Z ⟶ U) :
+    Stacks.PresheafOfModules.Generates J M (fun i => M.restrictₛₗ h.op (s i)) := by
   intro V f t
   obtain ⟨S, hS, hgen⟩ := hs V (f ≫ h) t
   refine ⟨S, hS, fun W g hg => ?_⟩
@@ -483,7 +483,7 @@ theorem Generates.restrict {M : PresheafOfModules.{m} R'} {U Z : C} {n : ℕ}
   refine ⟨a, ?_⟩
   have hc (i : Fin n) : M.restrictₛₗ (g ≫ f).op (M.restrictₛₗ h.op (s i)) =
       M.restrictₛₗ (g ≫ f ≫ h).op (s i) := by
-    rw [restrictₛₗ_op_restrictₛₗ_op, Category.assoc]
+    rw [Stacks.PresheafOfModules.restrictₛₗ_op_restrictₛₗ_op, Category.assoc]
   simpa only [hc] using ha
 
 end PresheafOfModules
@@ -495,18 +495,18 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 /-- **A finite global presentation on a slice site from generators and relations read on the
 ambient site.**  The sections `s` are asked to generate `M`, and the vectors `r` of
 coefficients are asked to be relations among them which generate all relations locally. -/
-theorem hasFiniteGlobalPresentation_over_of_generates (M : SheafOfModules.{w} R) (Z : C)
+theorem _root_.Stacks.SheafOfModules.hasFiniteGlobalPresentation_over_of_generates (M : SheafOfModules.{w} R) (Z : C)
     {n p : ℕ} (s : Fin n → M.val.obj (op Z)) (r : Fin p → Fin n → R.obj.obj (op Z))
     (hr : ∀ k, ∑ i, r k i • s i = 0)
-    (hs : PresheafOfModules.Generates J M.val s)
+    (hs : Stacks.PresheafOfModules.Generates J M.val s)
     (hrel : ∀ (V : C) (hV : V ⟶ Z) (τ : Fin n → R.obj.obj (op V)),
       (∑ i, τ i • M.val.restrictₛₗ hV.op (s i) = 0) →
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
         ∃ d : Fin p → R.obj.obj (op B), ∀ i,
           ∑ k, d k * R.obj.map (g ≫ hV).op (r k i) = R.obj.map g.op (τ i)) :
-    (M.over Z).HasFiniteGlobalPresentation := by
-  refine hasFiniteGlobalPresentation_of_sections (M.over Z)
-    (fun i => M.sectionOver (s i)) (fun k i => (unit R).sectionOver (unitOf (r k i)))
+    (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over Z)) := by
+  refine Stacks.SheafOfModules.hasFiniteGlobalPresentation_of_sections (M.over Z)
+    (fun i => (Stacks.SheafOfModules.sectionOver M (s i))) (fun k i => (Stacks.SheafOfModules.sectionOver (unit R) (Stacks.SheafOfModules.unitOf (r k i))))
     (fun k X => ?_) (fun V x => ?_) (fun V τ hτ => ?_)
   · change ∑ i, R.obj.map X.unop.hom.op (r k i) • M.val.restrictₛₗ X.unop.hom.op (s i) = 0
     have h : M.val.restrictₛₗ X.unop.hom.op (∑ i, r k i • s i) = 0 := by
@@ -535,7 +535,7 @@ theorem hasFiniteGlobalPresentation_over_of_generates (M : SheafOfModules.{w} R)
     simpa only [hw] using hdg i
 
 /-- A finite linear combination inside the module of relations is taken componentwise. -/
-theorem relations_sum_val {A : Type w} [Ring A] {n : ℕ}
+theorem _root_.Stacks.SheafOfModules.relations_sum_val {A : Type w} [Ring A] {n : ℕ}
     {q : Submodule A (Fin n → A)} {ι : Type*} (t : Finset ι) (c : ι → A) (y : ι → q)
     (k : Fin n) : ((∑ m ∈ t, c m • y m : q)).val k = ∑ m ∈ t, c m * (y m).val k := by
   simp
@@ -546,21 +546,21 @@ gives, on a covering family of each of those, finitely many generating relations
 restricted sections.  The composite family covers the final object by transitivity, and on each
 of its members the module has a finite global presentation. -/
 @[ega "0 5.3.2" "more general"]
-theorem exists_coversTop_hasFiniteGlobalPresentation (M : SheafOfModules.{w} R)
-    [IsCoherentOnSite M] :
+theorem _root_.Stacks.SheafOfModules.exists_coversTop_hasFiniteGlobalPresentation (M : SheafOfModules.{w} R)
+    [Stacks.SheafOfModules.IsCoherentOnSite M] :
     ∃ (K : Type (max u v)) (Z : K → C), J.CoversTop Z ∧
-      ∀ k, (M.over (Z k)).HasFiniteGlobalPresentation := by
+      ∀ k, (Stacks.SheafOfModules.HasFiniteGlobalPresentation (M.over (Z k))) := by
   classical
   obtain ⟨I, A, hA, hgen⟩ :=
-    (IsCoherentOnSite.isFiniteType (R := R) (F := M)).exists_generators
+    (Stacks.SheafOfModules.IsCoherentOnSite.isFiniteType (R := R) (F := M)).exists_generators
   choose n s hs using hgen
   choose I' W hW hrels using fun i =>
-    (IsCoherentOnSite.kernel_isFiniteType (F := M) (A i) (n i) (s i)).exists_generators
+    (Stacks.SheafOfModules.IsCoherentOnSite.kernel_isFiniteType (F := M) (A i) (n i) (s i)).exists_generators
   choose p rels hrg using hrels
   refine ⟨Σ i : I, I' i, fun k => (W k.1 k.2).left,
     GrothendieckTopology.CoversTop.over hA hW, fun k => ?_⟩
   obtain ⟨i, j⟩ := k
-  refine hasFiniteGlobalPresentation_over_of_generates M (W i j).left
+  refine Stacks.SheafOfModules.hasFiniteGlobalPresentation_over_of_generates M (W i j).left
     (fun l => M.val.restrictₛₗ (W i j).hom.op (s i l))
     (fun m l => (rels i j m).val l) (fun m => ?_) ((hs i).restrict (W i j).hom)
     (fun V hV τ hτ => ?_)
@@ -570,7 +570,7 @@ theorem exists_coversTop_hasFiniteGlobalPresentation (M : SheafOfModules.{w} R)
         (fun l => M.val.restrictₛₗ (hV ≫ (W i j).hom).op (s i l))) := by
       rw [LinearMap.mem_ker]
       have h2 : ∑ l, τ l • M.val.restrictₛₗ (hV ≫ (W i j).hom).op (s i l) = 0 := by
-        simpa only [PresheafOfModules.restrictₛₗ_op_restrictₛₗ_op] using hτ
+        simpa only [Stacks.PresheafOfModules.restrictₛₗ_op_restrictₛₗ_op] using hτ
       simpa [Fintype.linearCombination] using h2
     obtain ⟨S, hS, hgenS⟩ :=
       hrg i j (Over.mk (hV ≫ (W i j).hom)) (Over.homMk hV) ⟨τ, hτ'⟩
@@ -578,19 +578,19 @@ theorem exists_coversTop_hasFiniteGlobalPresentation (M : SheafOfModules.{w} R)
       (J.mem_over_iff S).mp hS, fun B g hg => ?_⟩
     obtain ⟨a, ha⟩ := hgenS (Over.mk (g ≫ (hV ≫ (W i j).hom))) (Over.homMk g)
       ((Sieve.overEquiv_iff S g).mp hg)
-    exact ⟨a, fun l => (relations_sum_val Finset.univ a
-      (fun m => (PresheafOfModules.relations M.val (s i)).restrictₛₗ
+    exact ⟨a, fun l => (Stacks.SheafOfModules.relations_sum_val Finset.univ a
+      (fun m => (Stacks.PresheafOfModules.relations M.val (s i)).restrictₛₗ
         ((Over.homMk g : Over.mk (g ≫ (hV ≫ (W i j).hom)) ⟶
           Over.mk (hV ≫ (W i j).hom)) ≫ Over.homMk hV).op (rels i j m)) l).symm.trans
       (congrArg (fun y => y.val l) ha)⟩
 
 /-- **Stacks 03DL(8) implies Stacks 03DL(6): a coherent sheaf of modules on a site is
 quasi-coherent.** -/
-instance isQuasicoherentOnSite_of_isCoherentOnSite (M : SheafOfModules.{w} R)
-    [IsCoherentOnSite M] : M.IsQuasicoherentOnSite := by
-  obtain ⟨K, Z, hZ, hpres⟩ := exists_coversTop_hasFiniteGlobalPresentation M
+instance _root_.Stacks.SheafOfModules.isQuasicoherentOnSite_of_isCoherentOnSite (M : SheafOfModules.{w} R)
+    [Stacks.SheafOfModules.IsCoherentOnSite M] : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
+  obtain ⟨K, Z, hZ, hpres⟩ := Stacks.SheafOfModules.exists_coversTop_hasFiniteGlobalPresentation M
   rw [Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation]
-  refine ⟨{V : C // (M.over V).HasGlobalPresentation}, fun V => V.val, fun X => ?_,
+  refine ⟨{V : C // (Stacks.SheafOfModules.HasGlobalPresentation (M.over V))}, fun V => V.val, fun X => ?_,
       fun V => V.property⟩
   refine J.superset_covering (fun Y f hf => ?_) (hZ X)
   rw [Sieve.mem_ofObjects_iff] at hf ⊢

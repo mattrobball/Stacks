@@ -72,20 +72,22 @@ isomorphism carries.
   étale charts.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local projectivity of `Ω_{X/Y}` is read on an étale chart.** In a commuting square of
 étale scheme charts `a : U ⟶ X`, `b : V ⟶ Y` of a morphism `f : X ⟶ Y` of algebraic spaces, with
@@ -99,11 +101,11 @@ and local projectivity on the one surjective chart is local projectivity on ever
 theorem isLocallyProjective_sheafOfDifferentials_iff_chart {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj)
     (ψ : U ⟶ V)
-    (haEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hbEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hbEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
-    (haSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (haSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hdiag : yoneda.map ψ ≫ b = a ≫ f.hom) :
     IsLocallyProjective B S hS X.property
@@ -172,3 +174,4 @@ theorem formallySmooth_iff_isZero_homology_negOne_and_isLocallyProjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

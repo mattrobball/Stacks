@@ -19,6 +19,7 @@ ring equivalence and reads off the open kernels of its projections.
 
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -26,7 +27,7 @@ namespace TopologicalRing
 section
 
 open Filter Set
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 
 variable {B A C : Type*} [CommRing B] [CommRing A] [CommRing C]
@@ -606,3 +607,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

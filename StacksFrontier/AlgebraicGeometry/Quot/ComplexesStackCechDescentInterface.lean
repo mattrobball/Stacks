@@ -71,13 +71,14 @@ simplicial identity is part of a statement.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-! ### The 0DLA shape, for a pullback assignment with a composition comparison -/
 
@@ -164,24 +165,25 @@ end CategoryTheory
 /-! ### 0DLA on the small étale and on the spaces-étale sites -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open Stacks.Cohomology.DerivedPullbackOfToposHom Stacks.CategoryTheory.Hypercovering
-open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite (spacesEtaleRingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.Space.SimplicialSpacesEtaleSite (spacesEtaleRingedToposHom)
 
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory
   HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A complex on the small étale site of `X` (modules in `Type u`) has quasi-coherent cohomology
 sheaves. At `X = D.space T` this is
 `AlgebraicGeometry.Space.ComplexesSituation.HasQuasicoherentCohomology`. -/
 def IsSmallEtaleQuasicoherentComplex (X : AlgebraicSpaces B S hS) (E : derivedModules B S hS X) :
     Prop :=
-  ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-    E).IsQuasicoherentOnSite
+  ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
+    E))
 
 /-- The derived category of modules on the spaces-étale site of `X`, with sections in
 `Type (u + 1)`: the category Stacks 0DHF is proved on. -/
@@ -218,10 +220,10 @@ isomorphism `α : Lδ₁^*K₀ ⟶ Lδ₀^*K₀` satisfying the cocycle conditio
 an isomorphism `La₀^*K ⟶ K₀` compatible with `α`. Derived pullbacks are those of
 `AlgebraicGeometry.Space.smallEtaleDerivedPullbackData`, with modules in `Type u`. -/
 def SmallEtaleHypercoverDescent : Prop :=
-  @HypercoverDerivedDescent (AlgebraicSpaces B S hS) _ (derivedModules B S hS)
+  @CategoryTheory.HypercoverDerivedDescent (AlgebraicSpaces B S hS) _ (derivedModules B S hS)
     (fun _ => inferInstance) (fun _ => inferInstance)
     (smallEtaleDerivedPullbackData B S hS).pull (smallEtaleDerivedPullbackData B S hS).compIso
-    (fun U => (fppfCoveringMorphisms B S hS).IsHypercovering U)
+    (fun U => (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS) U))
     (IsSmallEtaleQuasicoherentComplex B S hS)
 
 /-- **Stacks 0DLA on the spaces-étale sites** (internal; the output of P-0DHF). As
@@ -230,7 +232,7 @@ modules in `Type (u + 1)`, for a hypercovering augmentation of the big fppf site
 spaces `AlgebraicGeometry.Space.bigFppfSpaceSiteOfSchemeSite`: the setting of the base's Stacks
 0DHF. -/
 def SpacesEtaleHypercoverDescent : Prop :=
-  @HypercoverDerivedDescent (AlgebraicSpaces B S hS) _ (spacesEtaleDerivedModules B S hS)
+  @CategoryTheory.HypercoverDerivedDescent (AlgebraicSpaces B S hS) _ (spacesEtaleDerivedModules B S hS)
     (fun _ => inferInstance) (fun _ => inferInstance)
     (fun f => spacesEtaleDerivedPull B S hS f) (fun f g => spacesEtaleDerivedPullComp B S hS f g)
     (fun U => IsHypercoveringAugmentation
@@ -322,16 +324,17 @@ theorem ComplexesSituation.cechDescent_of_pieces
 theorem ComplexesSituation.cechDescent_of_pieces_all
     (hcore : ∀ (C : CategoryTheory.SimplicialSiteSituation.{u + 1})
       (O : Sheaf C.totalTopology CommRingCat.{u + 1}), C.CartesianModuleSystemRealizes O)
-    (h0DHF : ∀ {S : Scheme.{u}} (hS : B.Contains S),
+    (h0DHF : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S),
       SpacesEtaleHypercoverDescentOfRealization B S hS)
-    (hcomp : ∀ {S : Scheme.{u}} (hS : B.Contains S), SmallEtaleSpacesEtaleDescentComparison B S hS)
-    (huniv : ∀ {S : Scheme.{u}} (hS : B.Contains S),
+    (hcomp : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S), SmallEtaleSpacesEtaleDescentComparison B S hS)
+    (huniv : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S),
       SmallEtaleHypercoverDescentOfSpacesEtale B S hS)
-    (hcech : ∀ {S : Scheme.{u}} (hS : B.Contains S),
+    (hcech : ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S),
       CechDescentOfSmallEtaleHypercoverDescent B S hS) :
-    ∀ {S : Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS), D.CechDescent :=
+    ∀ {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (D : ComplexesSituation B S hS), D.CechDescent :=
   fun hS D => cechDescent_of_pieces hcore (h0DHF hS) (hcomp hS) (huniv hS) (hcech hS) D
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

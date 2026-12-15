@@ -58,51 +58,53 @@ different objects.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The property of an arrow of schemes over `S` being a compactification: its target is
 proper over `S`, and its underlying arrow is a quasi-compact open immersion. -/
-def IsCompactification (S : Scheme.{u}) : ObjectProperty (Arrow (Over S)) :=
-  fun X => IsProper X.right.hom ∧ IsOpenImmersion X.hom.left ∧ QuasiCompact X.hom.left
+def IsCompactification (S : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Arrow (Over S)) :=
+  fun X => AlgebraicGeometry.IsProper X.right.hom ∧ AlgebraicGeometry.IsOpenImmersion X.hom.left ∧ AlgebraicGeometry.QuasiCompact X.hom.left
 
 /-- The category of compactifications over `S`. -/
-abbrev Compactification (S : Scheme.{u}) :=
+abbrev Compactification (S : AlgebraicGeometry.Scheme.{u}) :=
   (IsCompactification S).FullSubcategory
 
 /-- Morphisms of compactifications that induce an isomorphism on the open subschemes. -/
-def interiorIsomorphisms (S : Scheme.{u}) :
+def interiorIsomorphisms (S : AlgebraicGeometry.Scheme.{u}) :
     MorphismProperty (Compactification S) :=
   fun _ _ f => IsIso (Arrow.Hom.left f.hom).left
 
 /-- A morphism over `S` from a scheme proper over `S` to a scheme separated over `S` is
 proper. -/
-private lemma isProper_left_of_isProper {S : Scheme.{u}} {X Y : Over S}
-    [IsProper X.hom] [IsSeparated Y.hom] (f : X ⟶ Y) : IsProper f.left := by
-  have : IsProper (f.left ≫ Y.hom) := by
-    simpa only [Over.w] using (inferInstance : IsProper X.hom)
-  exact IsProper.of_comp f.left Y.hom
+private lemma isProper_left_of_isProper {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S}
+    [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.IsSeparated Y.hom] (f : X ⟶ Y) : AlgebraicGeometry.IsProper f.left := by
+  have : AlgebraicGeometry.IsProper (f.left ≫ Y.hom) := by
+    simpa only [Over.w] using (inferInstance : AlgebraicGeometry.IsProper X.hom)
+  exact AlgebraicGeometry.IsProper.of_comp f.left Y.hom
 
 /-- The open immersion of a compactification commutes with the morphism of ambient schemes
 underlying a morphism of compactifications. -/
-private lemma immersion_comp_right {S : Scheme.{u}} {X Z : Compactification S} (f : X ⟶ Z) :
+private lemma immersion_comp_right {S : AlgebraicGeometry.Scheme.{u}} {X Z : Compactification S} (f : X ⟶ Z) :
     (Arrow.Hom.left f.hom).left ≫ Z.obj.hom.left =
       X.obj.hom.left ≫ (Arrow.Hom.right f.hom).left := by
   simpa only [Over.comp_left] using congrArg Over.Hom.left (Arrow.w f.hom)
 
 /-- The two projections of a fibre product of morphisms over `S` agree after composing with
 the structure morphisms. -/
-private lemma pullback_snd_comp_hom {S : Scheme.{u}} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
+private lemma pullback_snd_comp_hom {S : AlgebraicGeometry.Scheme.{u}} {A B C : Over S} (f : A ⟶ C) (g : B ⟶ C) :
     pullback.snd f.left g.left ≫ B.hom = pullback.fst f.left g.left ≫ A.hom := by
   rw [← Over.w g, ← Over.w f, ← Category.assoc, ← Category.assoc, ← pullback.condition]
 
 section Pullback
 
-variable {S : Scheme.{u}} {X Y Z : Compactification S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {X Y Z : Compactification S}
 
 /-- The structure morphism of the base of the fibre product of two compactifications over a
 third: the first projection followed by the structure morphism of the first. -/
@@ -157,26 +159,26 @@ private noncomputable def pullbackArrowHom (f : X ⟶ Z) (g : Y ⟶ Z) :
 /-- The arrow underlying the fibre product of two compactifications is a compactification. -/
 private lemma pullbackArrowHom_isCompactification (f : X ⟶ Z) (g : Y ⟶ Z) :
     IsCompactification S (Arrow.mk (pullbackArrowHom f g)) := by
-  have hX : IsOpenImmersion X.obj.hom.left := X.property.2.1
-  have hY : IsOpenImmersion Y.obj.hom.left := Y.property.2.1
-  have hZ : IsOpenImmersion Z.obj.hom.left := Z.property.2.1
-  have hqX : QuasiCompact X.obj.hom.left := X.property.2.2
-  have hqY : QuasiCompact Y.obj.hom.left := Y.property.2.2
-  have hpX : IsProper X.obj.right.hom := X.property.1
-  have hpY : IsProper Y.obj.right.hom := Y.property.1
-  have hpZ : IsProper Z.obj.right.hom := Z.property.1
-  have hpg : IsProper (Arrow.Hom.right g.hom).left :=
+  have hX : AlgebraicGeometry.IsOpenImmersion X.obj.hom.left := X.property.2.1
+  have hY : AlgebraicGeometry.IsOpenImmersion Y.obj.hom.left := Y.property.2.1
+  have hZ : AlgebraicGeometry.IsOpenImmersion Z.obj.hom.left := Z.property.2.1
+  have hqX : AlgebraicGeometry.QuasiCompact X.obj.hom.left := X.property.2.2
+  have hqY : AlgebraicGeometry.QuasiCompact Y.obj.hom.left := Y.property.2.2
+  have hpX : AlgebraicGeometry.IsProper X.obj.right.hom := X.property.1
+  have hpY : AlgebraicGeometry.IsProper Y.obj.right.hom := Y.property.1
+  have hpZ : AlgebraicGeometry.IsProper Z.obj.right.hom := Z.property.1
+  have hpg : AlgebraicGeometry.IsProper (Arrow.Hom.right g.hom).left :=
     isProper_left_of_isProper (Arrow.Hom.right g.hom)
-  have him : IsOpenImmersion (pullbackImmersion f g) := by
-    change IsOpenImmersion (pullback.map _ _ _ _ X.obj.hom.left Y.obj.hom.left Z.obj.hom.left
+  have him : AlgebraicGeometry.IsOpenImmersion (pullbackImmersion f g) := by
+    change AlgebraicGeometry.IsOpenImmersion (pullback.map _ _ _ _ X.obj.hom.left Y.obj.hom.left Z.obj.hom.left
       (immersion_comp_right f) (immersion_comp_right g))
     infer_instance
-  have hqc : QuasiCompact (pullbackImmersion f g) := by
-    change QuasiCompact (pullback.map _ _ _ _ X.obj.hom.left Y.obj.hom.left Z.obj.hom.left
+  have hqc : AlgebraicGeometry.QuasiCompact (pullbackImmersion f g) := by
+    change AlgebraicGeometry.QuasiCompact (pullback.map _ _ _ _ X.obj.hom.left Y.obj.hom.left Z.obj.hom.left
       (immersion_comp_right f) (immersion_comp_right g))
     rw [pullback_map_eq_pullbackFstFstIso_inv]
     infer_instance
-  have hpr : IsProper (pullbackBaseHom f g) := by
+  have hpr : AlgebraicGeometry.IsProper (pullbackBaseHom f g) := by
     rw [pullbackBaseHom_eq]
     infer_instance
   exact ⟨hpr, him, hqc⟩
@@ -250,43 +252,43 @@ end Pullback
 
 /-- The equalizer of the ambient morphisms of two parallel morphisms of compactifications
 includes into the target by a closed immersion. -/
-private lemma isClosedImmersion_equalizer_ι_left_compactification {S : Scheme.{u}}
+private lemma isClosedImmersion_equalizer_ι_left_compactification {S : AlgebraicGeometry.Scheme.{u}}
     {X Y : Compactification S} (f g : X ⟶ Y) :
-    IsClosedImmersion (equalizer.ι (Arrow.Hom.right f.hom) (Arrow.Hom.right g.hom)).left := by
-  have : IsProper X.obj.right.hom := X.property.1
-  have : IsProper Y.obj.right.hom := Y.property.1
-  exact isClosedImmersion_equalizer_ι_left _ _
+    AlgebraicGeometry.IsClosedImmersion (equalizer.ι (Arrow.Hom.right f.hom) (Arrow.Hom.right g.hom)).left := by
+  have : AlgebraicGeometry.IsProper X.obj.right.hom := X.property.1
+  have : AlgebraicGeometry.IsProper Y.obj.right.hom := Y.property.1
+  exact AlgebraicGeometry.isClosedImmersion_equalizer_ι_left _ _
 
 /-- The fibre product of a compactification with the equalizer of the two ambient morphisms
 of a pair of parallel morphisms of compactifications agreeing on the interiors. -/
-private noncomputable def equalizerCompactification {S : Scheme.{u}}
+private noncomputable def equalizerCompactification {S : AlgebraicGeometry.Scheme.{u}}
     {X Y : Compactification S} (f g : X ⟶ Y)
     (_h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     Compactification S := by
   let fB := Arrow.Hom.right f.hom
   let gB := Arrow.Hom.right g.hom
   let e : equalizer fB gB ⟶ X.obj.right := equalizer.ι fB gB
-  have : IsProper X.obj.right.hom := X.property.1
-  have : IsClosedImmersion e.left := isClosedImmersion_equalizer_ι_left_compactification f g
+  have : AlgebraicGeometry.IsProper X.obj.right.hom := X.property.1
+  have : AlgebraicGeometry.IsClosedImmersion e.left := isClosedImmersion_equalizer_ι_left_compactification f g
   let b : (equalizer fB gB).left ⟶ S := (equalizer fB gB).hom
-  have : IsProper b := by
+  have : AlgebraicGeometry.IsProper b := by
     have hb : e.left ≫ X.obj.right.hom = b := Over.w e
     rw [← hb]
     infer_instance
   let j := X.obj.hom.left
   let q := pullback.snd j e.left
-  have : IsOpenImmersion j := X.property.2.1
-  have : QuasiCompact j := X.property.2.2
+  have : AlgebraicGeometry.IsOpenImmersion j := X.property.2.1
+  have : AlgebraicGeometry.QuasiCompact j := X.property.2.2
   let a : pullback j e.left ⟶ S := q ≫ b
   let A : Over S := Over.mk a
   let B : Over S := Over.mk b
   let i : A ⟶ B := Over.homMk q rfl
   exact ⟨Arrow.mk i, by
-    change IsProper b ∧ IsOpenImmersion q ∧ QuasiCompact q
+    change AlgebraicGeometry.IsProper b ∧ AlgebraicGeometry.IsOpenImmersion q ∧ AlgebraicGeometry.QuasiCompact q
     exact ⟨inferInstance, inferInstance, inferInstance⟩⟩
 
 /-- The projection from the equalizer compactification to the source compactification. -/
-private noncomputable def equalizerCompactificationToX {S : Scheme.{u}}
+private noncomputable def equalizerCompactificationToX {S : AlgebraicGeometry.Scheme.{u}}
     {X Y : Compactification S} (f g : X ⟶ Y)
     (h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     equalizerCompactification f g h ⟶ X := by
@@ -310,7 +312,7 @@ private noncomputable def equalizerCompactificationToX {S : Scheme.{u}}
 
 /-- The projection from the equalizer compactification induces an isomorphism on the open
 subschemes. -/
-private lemma equalizerCompactificationToX_mem {S : Scheme.{u}}
+private lemma equalizerCompactificationToX_mem {S : AlgebraicGeometry.Scheme.{u}}
     {X Y : Compactification S} (f g : X ⟶ Y)
     (h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     interiorIsomorphisms S (equalizerCompactificationToX f g h) := by
@@ -336,7 +338,7 @@ private lemma equalizerCompactificationToX_mem {S : Scheme.{u}}
   infer_instance
 
 /-- The projection from the equalizer compactification equalizes the two given morphisms. -/
-private lemma equalizerCompactificationToX_condition {S : Scheme.{u}}
+private lemma equalizerCompactificationToX_condition {S : AlgebraicGeometry.Scheme.{u}}
     {X Y : Compactification S} (f g : X ⟶ Y)
     (h : (Arrow.Hom.left f.hom).left = (Arrow.Hom.left g.hom).left) :
     equalizerCompactificationToX f g h ≫ f = equalizerCompactificationToX f g h ≫ g := by
@@ -362,7 +364,7 @@ private lemma equalizerCompactificationToX_condition {S : Scheme.{u}}
 /-- **Stacks Project, Tag 0ATV.** Morphisms of compactifications inducing an isomorphism on
 the open subschemes form a right multiplicative system. -/
 @[stacks 0ATV]
-instance interiorIsomorphisms_hasRightCalculusOfFractions (S : Scheme.{u}) :
+instance interiorIsomorphisms_hasRightCalculusOfFractions (S : AlgebraicGeometry.Scheme.{u}) :
     (interiorIsomorphisms S).HasRightCalculusOfFractions := by
   refine { toIsMultiplicative := ?_, exists_rightFraction := ?_, ext := ?_ }
   · refine { id_mem := ?_, comp_mem := ?_ }
@@ -397,3 +399,4 @@ instance interiorIsomorphisms_hasRightCalculusOfFractions (S : Scheme.{u}) :
       equalizerCompactificationToX_condition f g h⟩
 
 end AlgebraicGeometry
+end Stacks

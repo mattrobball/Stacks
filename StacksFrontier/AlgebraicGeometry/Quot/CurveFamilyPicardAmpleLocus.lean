@@ -60,17 +60,19 @@ No tag is registered in this file.
 * [Stacks Project, Tag 0DPJ](https://stacks.math.columbia.edu/tag/0DPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space.PicardObject
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
 
 /-- **The ample locus of the Picard stack.** An object `(T', b, ℒ)` of `Picardstack_{X/B}` is in
 the ample locus when `ℒ` is ample on `X_{T'}` relative to the projection `X_{T'} ⟶ T'`, in the
@@ -113,7 +115,7 @@ square of algebraic spaces that defines it. With the module of `A` this is the i
 theorem isSmoothLocallyPolarized_of_picard (X : CurveFamily B hZ)
     (hpic : ∀ t : (BigFppfOver.toScheme B integerBase hZ).obj X.base,
       ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base),
-        Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
         t ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map π) ∧
         ∃ A : Space.PicardObject X.picardSituation,
           A.T = X.picardTestScheme π ∧ A.IsInAmpleLocus) :
@@ -132,3 +134,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

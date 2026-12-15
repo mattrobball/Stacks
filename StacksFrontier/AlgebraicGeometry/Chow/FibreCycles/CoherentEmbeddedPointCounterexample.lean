@@ -150,19 +150,19 @@ instance isLocallyNoetherian_projectiveLineProduct_fieldChowSituation :
 
 /-- The sheaf of the counterexample is coherent: it is the direct image of a structure sheaf
 along a closed immersion into a locally Noetherian scheme. -/
-instance isCoherent_fieldZeroSectionSheaf : (fieldZeroSectionSheaf K).IsCoherent :=
+instance isCoherent_fieldZeroSectionSheaf : (Root.SheafOfModules.IsCoherent (fieldZeroSectionSheaf K)) :=
   isCoherent_pushforwardStructureSheaf _
 
 /-- The zero fibre of the sheaf of the counterexample is coherent, so its cycle is defined. -/
 instance isCoherent_zeroFibreModule_fieldZeroSectionSheaf :
-    (zeroFibreModule (𝟙 (fieldChowSituation K).S) (fieldZeroSectionSheaf K)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (zeroFibreModule (𝟙 (fieldChowSituation K).S) (fieldZeroSectionSheaf K))) :=
   isCoherent_zeroFibreModule (fieldChowSituation K) (𝟙 (fieldChowSituation K).S)
     (fieldZeroSectionSheaf K)
 
 /-- The infinity fibre of the sheaf of the counterexample is coherent, so its cycle is
 defined. -/
 instance isCoherent_infinityFibreModule_fieldZeroSectionSheaf :
-    (infinityFibreModule (𝟙 (fieldChowSituation K).S) (fieldZeroSectionSheaf K)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (infinityFibreModule (𝟙 (fieldChowSituation K).S) (fieldZeroSectionSheaf K))) :=
   isCoherent_infinityFibreModule (fieldChowSituation K) (𝟙 (fieldChowSituation K).S)
     (fieldZeroSectionSheaf K)
 
@@ -316,7 +316,7 @@ restricted to the embedded associated points; with (3) at every associated point
 instance fails (3). -/
 theorem not_forall_rationallyEquivalent_of_isEmbeddedAssociatedPoint :
     ¬ ∀ (C : ChowSituation.{u}) (X : Scheme.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] (k : ℤ)
-        (F : (projectiveLineProduct f).Modules) [F.IsCoherent],
+        (F : (projectiveLineProduct f).Modules) [(Root.SheafOfModules.IsCoherent F)],
       schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ productBase f) ≤
           ((k + 1 : ℤ) : EInt) →
       ∀ (h₀ : haveI := isCoherent_zeroFibreModule C f F

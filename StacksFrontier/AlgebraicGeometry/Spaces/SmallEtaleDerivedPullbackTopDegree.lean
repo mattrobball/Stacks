@@ -46,6 +46,7 @@ degreewise, and the right exact functor `f^*` commutes with the top cohomology o
 * [Stacks Project, Tag 0E1J](https://stacks.math.columbia.edu/tag/0E1J)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -53,15 +54,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **`H^d(Lf^*(M[-d])) ≅ f^*M`** for a morphism `f` of algebraic spaces and a module `M` on the
@@ -120,7 +122,7 @@ def smallEtaleDerivedToOrdinaryPullbackSingle (f : X ⟶ Y)
       ((DerivedCategory.singleFunctorIsoCompQh _ d).hom.app M) ≫
     (smallEtaleDerivedModulePullbackComparison B S hS f).app
       ((HomotopyCategory.singleFunctor _ d).obj M) ≫
-    DerivedCategory.Qh.map ((Functor.mapHomotopyCategorySingleFunctor
+    DerivedCategory.Qh.map ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
       (Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
         (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
         (smallEtaleRingedToposHom B S hS f).toModulesHom) d).hom.app M) ≫
@@ -217,7 +219,7 @@ theorem isIso_homologySmallEtaleDerivedModulePullbackSingleMap (f : X ⟶ Y)
   exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' hcomp
     ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) d).mapIso
-      (DerivedCategory.Qh.mapIso ((Functor.mapHomotopyCategorySingleFunctor
+      (DerivedCategory.Qh.mapIso ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor
         (Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
           (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
           (smallEtaleRingedToposHom B S hS f).toModulesHom) d).app M) ≪≫
@@ -310,3 +312,4 @@ theorem isIso_modulePullbackHomologyToHomologySmallEtaleDerivedModulePullback (f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

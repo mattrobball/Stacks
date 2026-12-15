@@ -25,6 +25,7 @@ after it). The counit is the one that makes the left unit law hold at `𝟙`; as
 * `CategoryTheory.OplaxOfAssoc.isIso_counit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory
@@ -257,3 +258,4 @@ end CategoryTheory.OplaxOfAssoc
 
 
 end
+end Stacks

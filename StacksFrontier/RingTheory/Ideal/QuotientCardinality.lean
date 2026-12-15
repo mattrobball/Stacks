@@ -30,6 +30,7 @@ only for surjections and is left in that form.
 
 @[expose] public section
 
+namespace Stacks
 open Cardinal
 
 universe u
@@ -62,3 +63,4 @@ public theorem mk_le_max_of_surjective_of_mk_ker_le_max {R S : Type u} [Ring R] 
       max_le (max_le (le_max_right _ _) hker) (le_max_left _ _)
 
 end Cardinal
+end Stacks

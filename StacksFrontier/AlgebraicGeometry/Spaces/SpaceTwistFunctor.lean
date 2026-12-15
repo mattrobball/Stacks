@@ -26,22 +26,24 @@ is `M ⊗ AlgebraicGeometry.Space.tensorPow ℒ d`, the twist of the statement o
   multiplication by global functions.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules (globalSmul)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **Twisting by `ℒ`**, `M ↦ M ⊗ ℒ`, in the spelling of the tensor bifunctor. -/
 def modulesTensorRightFunctor (L : Modules.{u, u} B S hS X.obj X.property) :
@@ -159,3 +161,4 @@ def twistPowFunctorObjIso (M : Modules.{u, u} B S hS X.obj X.property) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

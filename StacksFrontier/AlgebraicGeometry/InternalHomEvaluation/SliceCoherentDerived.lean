@@ -120,7 +120,7 @@ stated for the modules of a locally Noetherian scheme; `isCoherent_unit_over` be
 hypothesis on the unit over an open of such a scheme. -/
 theorem isCoherent_of_isDirectSummandOfFiniteFree
     (hR : IsCoherent.{u, u, u} (_root_.SheafOfModules.unit R)) (F : _root_.SheafOfModules.{u} R)
-    (hF : _root_.IsDirectSummandOfFiniteFree R F) : IsCoherent.{u, u, u} F := by
+    (hF : IsDirectSummandOfFiniteFree R F) : IsCoherent.{u, u, u} F := by
   obtain ⟨n, i, r, hir⟩ := (isDirectSummandOfFiniteFree_iff_free R F).mp hF
   have hfree := isCoherent_free_of_isCoherent_unit hR (ULift.{u} (Fin n))
   have hsm : IsSplitMono i := IsSplitMono.mk' ⟨r, hir⟩
@@ -138,9 +138,9 @@ cokernel of a map into a kernel of maps between its terms, both of which a weak 
 subcategory is closed under. -/
 theorem isCoherent_homology_of_isStrictlyPerfect
     (hR : IsCoherent.{u, u, u} (_root_.SheafOfModules.unit R))
-    (P : CochainComplex (_root_.SheafOfModules.{u} R) ℤ) (hP : _root_.IsStrictlyPerfect R P)
+    (P : CochainComplex (_root_.SheafOfModules.{u} R) ℤ) (hP : IsStrictlyPerfect R P)
     (n : ℤ) : IsCoherent.{u, u, u} (P.homology n) :=
-  ObjectProperty.prop_homology (coherentModules R) P n fun m =>
+  CategoryTheory.ObjectProperty.prop_homology (coherentModules R) P n fun m =>
     isCoherent_of_isDirectSummandOfFiniteFree hR (P.X m) (hP.termDirectSummand m)
 
 /-- **The five-term formulation of the weak Serre property for coherent modules on a site**: in
@@ -151,11 +151,11 @@ the shape the derived-category closure theory of
 theorem isWeakSerre_coherentModules :
     WeakSerre.IsWeakSerre (fun M : _root_.SheafOfModules.{u} R => IsCoherent.{u, u, u} M) := by
   refine ⟨inferInstance,
-    ObjectProperty.exists_prop_of_isWeakSerreClass
+    CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass
       (fun M : _root_.SheafOfModules.{u} R => IsCoherent.{u, u, u} M),
     fun E h₀ h₁ h₃ h₄ => ?_⟩
-  exact ObjectProperty.prop_mid_of_exact₄
-    (ObjectProperty.prop_obj₂_of_exact
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+    (CategoryTheory.ObjectProperty.prop_obj₂_of_exact
       (P := fun M : _root_.SheafOfModules.{u} R => IsCoherent.{u, u, u} M))
     E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄
 
@@ -228,7 +228,7 @@ theorem hasCoherentCohomology_obj₃_of_distinguished
 coherent: its cohomology in the derived category is the cohomology of the complex. -/
 theorem hasCoherentCohomology_Q_of_isStrictlyPerfect
     (hR : IsCoherent.{u, u, u} (_root_.SheafOfModules.unit R))
-    (P : CochainComplex (_root_.SheafOfModules.{u} R) ℤ) (hP : _root_.IsStrictlyPerfect R P) :
+    (P : CochainComplex (_root_.SheafOfModules.{u} R) ℤ) (hP : IsStrictlyPerfect R P) :
     HasCoherentCohomology (DerivedCategory.Q.obj P) := fun n =>
   (coherentModules R).prop_of_iso
     ((DerivedCategory.homologyFunctorFactors (_root_.SheafOfModules.{u} R) n).symm.app P)

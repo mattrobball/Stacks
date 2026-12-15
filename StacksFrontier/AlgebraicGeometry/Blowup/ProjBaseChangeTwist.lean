@@ -153,7 +153,7 @@ public theorem isIso_of_isIso_pullback_awayι_of_mapDomain_eq_top (ψ : 𝒜 →
     (fun i : Σ d : {d : ℕ // 0 < d}, {f : A // f ∈ 𝒜 d.val} =>
       (AlgebraicGeometry.Proj.awayι ℬ (ψ i.2.val) (ψ.map_mem i.2.property)
           i.1.property).opensRange) ?_ φ ?_
-  · refine eq_top_iff.mpr fun y _ => ?_
+  · refine _root_.eq_top_iff.mpr fun y _ => ?_
     have hy : y ∈ mapDomain 𝒜 ℬ ψ := hdom ▸ trivial
     obtain ⟨d, f, hd, hf, hfy⟩ := (mem_mapDomain_iff 𝒜 ℬ ψ y).mp hy
     refine TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨⟨d, hd⟩, ⟨f, hf⟩⟩, ?_⟩
@@ -204,35 +204,35 @@ chart inverse images, the chart identification
 public theorem isIso_transpose_chartAdjointTwistMap_of_isIso_extension
     (hext : IsIso (twistDegreeZeroExtension 𝒜 ℬ ψ (f := f) n)) :
     IsIso (transpose (CommRingCat.ofHom (Away.map ψ f))
-      ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (twistingSheaf 𝒜 n))
-      ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-        (twistingSheaf ℬ n))
+      ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
+      ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
       (chartAdjointTwistMap 𝒜 ℬ ψ hψ hd hf n)) := by
   have := isQuasicoherent_pullback_awayι_twistingSheaf 𝒜 hd hf n
   have := isQuasicoherent_pullback_awayι_twistingSheaf ℬ hd (ψ.map_mem hf) n
   have := hext
   refine isIso_transpose_of_isIso_extension _ _ _ _
     ((ModuleCat.extendScalars (Away.map ψ f)).map
-        (chartΓIso 𝒜 (twistGrading (S := A) 𝒜 n) hf hd).hom ≫
+        (chartΓIso 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf hd).hom ≫
       twistDegreeZeroExtension 𝒜 ℬ ψ n ≫
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv) ?_
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv) ?_
   intro m
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
     (twistDegreeZeroExtension_tmul 𝒜 ℬ ψ n _)) ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).inv)
     (chartΓIso_moduleSpecΓ_chartAdjointTwistMap 𝒜 ℬ ψ hψ hd hf n m).symm) ?_
-  exact (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom_inv_id_apply _
+  exact (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom_inv_id_apply _
 
 /-- **The chart inverse image of Tag 01MY's comparison map is invertible as soon as the
 coefficient extension of the algebraic chart comparison is**, at a homogeneous element of any
 positive degree. -/
 public theorem isIso_pullback_awayι_map_twistMap_of_isIso_extension
     (hext : IsIso (twistDegreeZeroExtension 𝒜 ℬ ψ (f := f) n)) :
-    IsIso ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).map
+    IsIso ((Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).map
       (Stacks.ProjTwistComparison.twistMap ψ hψ n)) :=
   (isIso_pullback_awayι_map_twistMap_iff 𝒜 ℬ ψ hψ hd hf n).mpr
     (isIso_transpose_chartAdjointTwistMap_of_isIso_extension 𝒜 ℬ ψ hψ hd hf n hext)
@@ -374,14 +374,14 @@ def chartTwistBaseChange (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ) :
 /-- **Tag 01MY's chart comparison on the degree-`n` twist for a graded base change**, with the
 chart element written as the pure tensor `1 ⊗ a`. -/
 def chartTwistMap (n : ℤ) :
-    GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a →+
+    GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a →+
       GradedModuleDegreeZeroLocalization (grading 𝒜 S)
-        (twistGrading (S := S ⊗[R] A) (grading 𝒜 S) n) ((1 : S) ⊗ₜ[R] a) :=
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S ⊗[R] A) (grading 𝒜 S) n) ((1 : S) ⊗ₜ[R] a) :=
   twistDegreeZeroMap 𝒜 (grading 𝒜 S) (includeRight 𝒜 S) a n
 
 /-- The chart comparison is semilinear over the chart-level base-change homomorphism. -/
 theorem chartTwistMap_smul (n : ℤ) (p : Away 𝒜 a)
-    (z : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a) :
+    (z : GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a) :
     chartTwistMap 𝒜 S n (p • z) = awayMap 𝒜 S a p • chartTwistMap 𝒜 S n z :=
   twistDegreeZeroMap_smul 𝒜 (grading 𝒜 S) (includeRight 𝒜 S) a n p z
 
@@ -398,9 +398,9 @@ theorem chartTwistBaseChange_one_tmul_smul (ha : a ∈ 𝒜 d) (hd : 0 < d) (n :
 /-- The chart comparison of Tag 01MY on a homogeneous fraction, read in the fraction model of the
 chart sections: it applies `a ↦ 1 ⊗ a` to the numerator and to the denominator. -/
 private theorem chartTwistMap_val_mk (ha : a ∈ 𝒜 d) (n : ℤ) (k : ℕ) (x : A)
-    (hxt : x ∈ twistGrading (S := A) 𝒜 n (k • (d : ℤ))) :
+    (hxt : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (k • (d : ℤ))) :
     ((twistAwayEquiv (grading 𝒜 S) (tmul_one_mem 𝒜 S ha) n
-          (chartTwistMap 𝒜 S n (degreeZeroFraction 𝒜 (twistGrading (S := A) 𝒜 n) ha k x hxt)) :
+          (chartTwistMap 𝒜 S n (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) ha k x hxt)) :
         twistAway (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) d n) :
         Localization (Submonoid.powers ((1 : S) ⊗ₜ[R] a))) =
       algebraMap S (Localization (Submonoid.powers ((1 : S) ⊗ₜ[R] a))) 1 *
@@ -427,14 +427,14 @@ private theorem chartTwistBaseChange_one_tmul_gen (ha : a ∈ 𝒜 d) (hd : 0 < 
         (chartTwistMap 𝒜 S n ((twistAwayEquiv 𝒜 ha n).symm
           ⟨Localization.mk x ⟨a ^ k, Submonoid.pow_mem _ (Submonoid.mem_powers a) k⟩,
             Submodule.subset_span ⟨k, e, x, he, hx, rfl⟩⟩)) := by
-  have hxt : x ∈ twistGrading (S := A) 𝒜 n (k • (d : ℤ)) := by
+  have hxt : x ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n (k • (d : ℤ)) := by
     have hdeg : k • (d : ℤ) + n = (e : ℤ) := by
       rw [he, nsmul_eq_mul]
       push_cast
       ring
-    rwa [twistGrading_apply, hdeg, integerGrading_natCast, mem_homogeneousSubmodule]
+    rwa [AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading_apply, hdeg, AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_natCast, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
   have hbeta : twistAwayEquiv 𝒜 ha n
-        (degreeZeroFraction 𝒜 (twistGrading (S := A) 𝒜 n) ha k x hxt) =
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) ha k x hxt) =
       (⟨Localization.mk x ⟨a ^ k, Submonoid.pow_mem _ (Submonoid.mem_powers a) k⟩,
         Submodule.subset_span ⟨k, e, x, he, hx, rfl⟩⟩ : twistAway 𝒜 a d n) :=
     Subtype.ext ((twistAwayEquiv_apply_val 𝒜 ha n _).trans
@@ -487,12 +487,12 @@ supplied by `Stacks.ProjStandardOpenBaseChange.standardOpenBaseChange`. No freen
 used: that is what makes the base-change case work in every degree. -/
 def chartTwistCompareEquiv (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ) :
     TensorProduct (Away 𝒜 a) (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a))
-        (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a) ≃ₗ[S]
+        (GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a) ≃ₗ[S]
       twistAway (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a) d n :=
   letI := isPushout_chart 𝒜 S ha
   Algebra.IsPushout.cancelBaseChange R S (Away 𝒜 a)
       (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a))
-      (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a) ≪≫ₗ
+      (GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a) ≪≫ₗ
     TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl S S)
       ((twistAwayEquiv 𝒜 ha n).restrictScalars R) ≪≫ₗ
     chartTwistBaseChange 𝒜 S ha hd n
@@ -500,14 +500,14 @@ def chartTwistCompareEquiv (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ) :
 /-- The chart comparison of a base change on a pure tensor with trivial scalar: it is Tag 01MY's
 chart comparison, read in the fraction model. -/
 theorem chartTwistCompareEquiv_one_tmul (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ)
-    (t : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a) :
+    (t : GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a) :
     chartTwistCompareEquiv 𝒜 S ha hd n
         ((1 : Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a)) ⊗ₜ t) =
       twistAwayEquiv (grading 𝒜 S) (tmul_one_mem 𝒜 S ha) n (chartTwistMap 𝒜 S n t) := by
   let := isPushout_chart 𝒜 S ha
   have h := Algebra.IsPushout.cancelBaseChange_tmul R S (Away 𝒜 a)
     (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a))
-    (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a) t
+    (GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a) t
   have h2 : chartTwistCompareEquiv 𝒜 S ha hd n
       ((1 : Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a)) ⊗ₜ t) =
       chartTwistBaseChange 𝒜 S ha hd n
@@ -517,7 +517,7 @@ theorem chartTwistCompareEquiv_one_tmul (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : �
           ((twistAwayEquiv 𝒜 ha n).restrictScalars R)
           (Algebra.IsPushout.cancelBaseChange R S (Away 𝒜 a)
             (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a))
-            (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a)
+            (GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a)
             ((1 : Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a)) ⊗ₜ t))) = _
     rw [h]
     rfl
@@ -528,7 +528,7 @@ tensors. The induction is over the presentation of that ring as `S ⊗_R 𝒜₍
 `Stacks.ProjBaseChange.isPushout_chart`. -/
 theorem chartTwistCompareEquiv_tmul (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ)
     (q : Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a))
-    (t : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a) :
+    (t : GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a) :
     chartTwistCompareEquiv 𝒜 S ha hd n (q ⊗ₜ t) =
       q • chartTwistCompareEquiv 𝒜 S ha hd n
         ((1 : Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a)) ⊗ₜ t) := by
@@ -551,7 +551,7 @@ theorem chartTwistCompareEquiv_tmul (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ)
 base change.** -/
 theorem twistAwayEquiv_twistDegreeZeroExtension (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ)
     (x : TensorProduct (Away 𝒜 a) (Away (grading 𝒜 S) ((1 : S) ⊗ₜ[R] a))
-      (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) a)) :
+      (GradedModuleDegreeZeroLocalization 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) a)) :
     twistAwayEquiv (grading 𝒜 S) (tmul_one_mem 𝒜 S ha) n
         (twistDegreeZeroExtension 𝒜 (grading 𝒜 S) (includeRight 𝒜 S) (f := a) n x) =
       chartTwistCompareEquiv 𝒜 S ha hd n x := by

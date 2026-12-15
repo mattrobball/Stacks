@@ -40,9 +40,10 @@ chart case of Stacks 0803 in the form the proof of Stacks 085N consumes it.
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
@@ -50,6 +51,7 @@ open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
 universe u
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u})
     {Z : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {i : Z ⟶ s.relativeProjFunctor}
@@ -119,10 +121,10 @@ theorem exists_chart_finiteType_cutsOut_supp
     (hT : _root_.AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T))
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
     (hsurj : Function.Surjective (pointsMap s.site s.base s.containsBase (yoneda.obj T) f))
-    [QuasiCompact (relativeProj (s.shrink.pointAlgebra T f)).toBase]
+    [AlgebraicGeometry.QuasiCompact (relativeProj (s.shrink.pointAlgebra T f)).toBase]
     (hfp : IsFinitePresentation s.site s.base s.containsBase i)
     {U : Set (points s.site s.base s.containsBase s.space.obj)}
     (hZU : Disjoint U (Set.range fun z ↦
@@ -172,3 +174,4 @@ theorem exists_chart_finiteType_cutsOut_supp
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

@@ -113,13 +113,15 @@ condition (3) an inequality here.
 * [Stacks Project, Tag 0ACA](https://stacks.math.columbia.edu/tag/0ACA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two reductions over a one-point base, at the level of schemes -/
 
@@ -136,7 +138,7 @@ source equals the local dimension of the source there.
 
 The preimage of the image point is everything, and
 `AlgebraicGeometry.Scheme.Hom.fiberHomeo` identifies the fibre with that preimage. -/
-theorem topologicalKrullDimAt_fiber_asFiber_eq_of_subsingleton {U V : Scheme.{u}} (h : U ⟶ V)
+theorem topologicalKrullDimAt_fiber_asFiber_eq_of_subsingleton {U V : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ V)
     [Subsingleton V] (u : U) :
     topologicalKrullDimAt (h.fiber (h u)) (h.asFiber u) = topologicalKrullDimAt U u := by
   rw [topologicalKrullDimAt_fiber_asFiber_eq_preimage]
@@ -153,10 +155,10 @@ dimension zero, hence a disjoint union of spectra of Artinian local rings, hence
 `AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton`: there is only one
 fibre, and it is the whole source. -/
 @[ega "II 6.1.7" "special case"]
-theorem locallyQuasiFinite_iff_discreteTopology_of_subsingleton {U V : Scheme.{u}} (h : U ⟶ V)
-    [Subsingleton V] [LocallyOfFiniteType h] :
-    LocallyQuasiFinite h ↔ DiscreteTopology U := by
-  rw [locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
+theorem locallyQuasiFinite_iff_discreteTopology_of_subsingleton {U V : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ V)
+    [Subsingleton V] [AlgebraicGeometry.LocallyOfFiniteType h] :
+    AlgebraicGeometry.LocallyQuasiFinite h ↔ DiscreteTopology U := by
+  rw [AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton]
   constructor
   · intro hd
     rcases isEmpty_or_nonempty U with hU | hU
@@ -175,14 +177,14 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {k : BigFppfOver B S hS}
 
 /-! ### The chart square over the identity of a representable base -/
 
 /-- The identity of a representable base is étale in the sense of the étale presheaf property. -/
 private theorem presheaf_etale_id_yoneda (k : BigFppfOver B S hS) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj k)) := by
   have := isMultiplicative_presheaf_etale B S hS
   exact MorphismProperty.id_mem _ _
@@ -320,3 +322,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

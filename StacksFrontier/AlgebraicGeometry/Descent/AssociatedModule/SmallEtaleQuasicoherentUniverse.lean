@@ -64,6 +64,7 @@ scalars and sections over `T`.
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 -- The ambient-universe instance `sheafOfModules_hasDerivedCategory` states its module universe as
@@ -71,12 +72,13 @@ scalars and sections over `T`.
 -- structures used are the ones from the explicit sheafification instances.
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.ModulesOnACategory.ChaoticComparison
 
 universe u m
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **The quotient case of the five lemma for short exact sequences of modules.**  A morphism of
 short exact sequences of modules which is an isomorphism on the first two terms is one on the
@@ -104,10 +106,11 @@ theorem isIso_τ₃_of_shortExact {R : Type*} [Ring R] {S₁ S₂ : ShortComplex
 end ModuleCat
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The restriction map of global functions along a morphism of objects of `S_étale` with affine
 underlying schemes is flat: the morphism is étale. -/
@@ -159,7 +162,7 @@ theorem isIso_restrictionBaseChange_kernel
     (@comp_preservesLimitsOfShape _ _ _ _ _ _ _ _ _ _ (h₂ (op T')) h₃)
   have hΨ := @comp_preservesLimitsOfShape _ _ _ _ _ _ _ _
     (SheafOfModules.forget.{max m u} (structureSheaf B S hS)) _ h₁ (h₂ (op T))
-  exact @NatTrans.isIso_app_limit _ _ _ _ _ _ _ _ η (parallelPair φ 0) _ hΦ hΨ
+  exact @CategoryTheory.NatTrans.isIso_app_limit _ _ _ _ _ _ _ _ η (parallelPair φ 0) _ hΦ hΨ
     (by rintro (_ | _) <;> assumption)
 
 /-- **The kernel of a morphism of quasi-coherent modules on `S_étale` is quasi-coherent**, with
@@ -169,8 +172,8 @@ Proposition 03DX (2), hence so is the kernel, by
 quasi-coherent, by the converse half of Descent, Proposition 03DX (2). -/
 theorem isQuasicoherentOnSite_kernel_succ
     {G G' : SheafOfModules.{u + 1} (structureSheaf B S hS)} (φ : G ⟶ G')
-    (hG : G.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) :
-    (kernel φ).IsQuasicoherentOnSite := by
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hG' : (Stacks.SheafOfModules.IsQuasicoherentOnSite G')) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel φ)) := by
   rw [isQuasicoherentOnSite_iff_bijective_restrictionBaseChange_succ] at hG hG' ⊢
   intro T T' g hT hT'
   exact (ConcreteCategory.isIso_iff_bijective _).1
@@ -272,10 +275,10 @@ theorem surjective_val_app_of_epi_of_cartesian_kernel
     {W : SmallEtale B S hS} (hW : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj W)) :
     Function.Surjective (q.val.app (op W)) := by
   let R' := Stacks.AffineSiteBaseChange.ringsSheaf (SmallAffineEtale.isFlatCofinal B S hS)
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
   let := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
     u} (topology B S hS)
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
     (SmallAffineEtale.topology B S hS)
   let := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
     u} (SmallAffineEtale.topology B S hS)
@@ -310,11 +313,11 @@ theorem surjective_val_app_of_epi_of_cartesian_kernel
   have h₁ := SmallAffineEtale.isZero_rightDerived_evaluation_of_isCartesian B S hS
     (res.obj (kernel q)) (isCartesianPresheaf_affineRestriction B S hS (kernel q) hK) W' 1 one_pos
   have := Stacks.SheafOfModulesEvaluation.evaluation_additive.{u + 1, u, u + 1, u} R' (op W')
-  have : PreservesFiniteLimits (SheafOfModules.evaluation.{u + 1} R' (op W')) :=
+  have : PreservesFiniteLimits (_root_.SheafOfModules.evaluation.{u + 1} R' (op W')) :=
     SheafOfModules.Finite.evaluationPreservesFiniteLimits.{u + 1} (R := R') (op W')
   exact (ModuleCat.epi_iff_surjective _).1
     (Stacks.Cohomology.SectionsEpi.epi_map_g_of_isZero_rightDerived_one
-      (SheafOfModules.evaluation R' (op W')) hT h₁)
+      (_root_.SheafOfModules.evaluation R' (op W')) hT h₁)
 
 /-- On the sections over an object with affine underlying scheme, a short exact sequence of
 sheaves of modules on `S_étale`, with sections in `Type (u + 1)`, whose first term is cartesian
@@ -327,8 +330,8 @@ theorem shortExact_map_evaluation_of_cartesian
         IsIso (restrictionBaseChange.{u + 1, u, u, u + 1} (R := commStructurePresheaf B S hS)
           Sc.X₁.val g.op))
     {W : SmallEtale B S hS} (hW : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj W)) :
-    (Sc.map (SheafOfModules.evaluation.{u + 1} (structureSheaf B S hS) (op W))).ShortExact := by
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+    (Sc.map (_root_.SheafOfModules.evaluation.{u + 1} (structureSheaf B S hS) (op W))).ShortExact := by
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
   let := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
     u} (topology B S hS)
   have := hSc.epi_g
@@ -420,7 +423,7 @@ theorem isIso_restrictionBaseChange_X₂_iff_X₃_of_shortExact
 /-- A sheaf of modules on `S_étale` with sections in `Type (u + 1)` which is quasi-coherent has
 invertible base-change comparisons between affine objects. -/
 theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite_succ
-    {G : SheafOfModules.{u + 1} (structureSheaf B S hS)} (hG : G.IsQuasicoherentOnSite)
+    {G : SheafOfModules.{u + 1} (structureSheaf B S hS)} (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     {T T' : SmallEtale B S hS} (g : T ⟶ T')
     (hT : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T))
     (hT' : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T')) :
@@ -438,7 +441,7 @@ theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange_succ
       AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T') →
         IsIso (restrictionBaseChange.{u + 1, u, u, u + 1} (R := commStructurePresheaf B S hS)
           G.val g.op)) :
-    G.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
   (isQuasicoherentOnSite_iff_bijective_restrictionBaseChange_succ B S hS G).2
     fun g hT hT' => (ConcreteCategory.isIso_iff_bijective _).1 (hG g hT hT')
 
@@ -446,7 +449,7 @@ theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange_succ
 quasi-coherent first term are invertible simultaneously. -/
 private theorem isIso_restrictionBaseChange_X₂_iff_X₃_of_isQuasicoherentOnSite
     {Sc : ShortComplex (SheafOfModules.{u + 1} (structureSheaf B S hS))} (hSc : Sc.ShortExact)
-    (h₁ : Sc.X₁.IsQuasicoherentOnSite) {T T' : SmallEtale B S hS} (g : T ⟶ T')
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Sc.X₁)) {T T' : SmallEtale B S hS} (g : T ⟶ T')
     (hT : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T))
     (hT' : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T')) :
     IsIso (restrictionBaseChange.{u + 1, u, u, u + 1} (R := commStructurePresheaf B S hS)
@@ -461,8 +464,8 @@ private theorem isIso_restrictionBaseChange_X₂_iff_X₃_of_isQuasicoherentOnSi
 quasi-coherent modules on `S_étale` is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_X₂_of_shortExact_succ
     {Sc : ShortComplex (SheafOfModules.{u + 1} (structureSheaf B S hS))} (hSc : Sc.ShortExact)
-    (h₁ : Sc.X₁.IsQuasicoherentOnSite) (h₃ : Sc.X₃.IsQuasicoherentOnSite) :
-    Sc.X₂.IsQuasicoherentOnSite :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Sc.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Sc.X₃)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite Sc.X₂) :=
   isQuasicoherentOnSite_of_isIso_restrictionBaseChange_succ B S hS fun g hT hT' =>
     (isIso_restrictionBaseChange_X₂_iff_X₃_of_isQuasicoherentOnSite B S hS hSc h₁ g hT hT').2
       (isIso_restrictionBaseChange_of_isQuasicoherentOnSite_succ B S hS h₃ g hT hT')
@@ -471,8 +474,8 @@ theorem isQuasicoherentOnSite_X₂_of_shortExact_succ
 quasi-coherent is quasi-coherent**, at section universe `u + 1`. -/
 theorem isQuasicoherentOnSite_X₃_of_shortExact_succ
     {Sc : ShortComplex (SheafOfModules.{u + 1} (structureSheaf B S hS))} (hSc : Sc.ShortExact)
-    (h₁ : Sc.X₁.IsQuasicoherentOnSite) (h₂ : Sc.X₂.IsQuasicoherentOnSite) :
-    Sc.X₃.IsQuasicoherentOnSite :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Sc.X₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Sc.X₂)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite Sc.X₃) :=
   isQuasicoherentOnSite_of_isIso_restrictionBaseChange_succ B S hS fun g hT hT' =>
     (isIso_restrictionBaseChange_X₂_iff_X₃_of_isQuasicoherentOnSite B S hS hSc h₁ g hT hT').1
       (isIso_restrictionBaseChange_of_isQuasicoherentOnSite_succ B S hS h₂ g hT hT')
@@ -483,27 +486,27 @@ which is quasi-coherent; the coimage is the image; and the cokernel is the quoti
 the image. -/
 theorem isQuasicoherentOnSite_cokernel_succ
     {G G' : SheafOfModules.{u + 1} (structureSheaf B S hS)} (f : G ⟶ G')
-    (hG : G.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) :
-    (cokernel f).IsQuasicoherentOnSite := by
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hG' : (Stacks.SheafOfModules.IsQuasicoherentOnSite G')) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel f)) := by
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
   let := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
     u} (topology B S hS)
-  have hcoim : (cokernel (kernel.ι f)).IsQuasicoherentOnSite :=
-    isQuasicoherentOnSite_X₃_of_shortExact_succ B S hS (Abelian.shortExact_coimage f)
+  have hcoim : (Stacks.SheafOfModules.IsQuasicoherentOnSite (cokernel (kernel.ι f))) :=
+    isQuasicoherentOnSite_X₃_of_shortExact_succ B S hS (CategoryTheory.Abelian.shortExact_coimage f)
       (isQuasicoherentOnSite_kernel_succ B S hS f hG hG') hG
-  have him : (kernel (cokernel.π f)).IsQuasicoherentOnSite :=
+  have him : (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel (cokernel.π f))) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso (Abelian.coimageIsoImage f) hcoim
-  exact isQuasicoherentOnSite_X₃_of_shortExact_succ B S hS (Abelian.shortExact_image f) him hG'
+  exact isQuasicoherentOnSite_X₃_of_shortExact_succ B S hS (CategoryTheory.Abelian.shortExact_image f) him hG'
 
 /-- **Quasi-coherence on `S_étale` is closed under cokernels**, with sections in
 `Type (u + 1)`. -/
 theorem isClosedUnderCokernels_isQuasicoherentOnSite_succ :
-    letI := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+    letI := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
     letI := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
       u} (topology B S hS)
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u + 1}
       (structureSheaf B S hS)).IsClosedUnderCokernels := by
-  let := GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
+  let := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} (topology B S hS)
   let := AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1,
     u} (topology B S hS)
   refine ⟨?_⟩
@@ -515,3 +518,4 @@ theorem isClosedUnderCokernels_isQuasicoherentOnSite_succ :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

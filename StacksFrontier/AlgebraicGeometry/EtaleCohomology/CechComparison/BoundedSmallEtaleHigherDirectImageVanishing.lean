@@ -74,15 +74,17 @@ which imports this file.
 * [Stacks Project, Tag 070S](https://stacks.math.columbia.edu/tag/070S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The inclusion of the opens of `S` into the size-bounded small étale site, followed by the
 embedding into Mathlib's small étale site, is the inclusion of the opens into Mathlib's small
@@ -96,10 +98,10 @@ public theorem opensToSmallEtale_comp_toEtaleSite :
 is an equivalence, the small étale site of [Stacks, Tag 021B] being a dense subsite of
 Mathlib's. -/
 public abbrev toEtaleSiteAbelianPushforward :
-    Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u} ⥤
+    Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u} ⥤
       Sheaf (topology B S hS) AddCommGrpCat.{u} :=
   (toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u}
-    (topology B S hS) (Scheme.smallEtaleTopology S)
+    (topology B S hS) (AlgebraicGeometry.Scheme.smallEtaleTopology S)
 
 /-- **Restriction of abelian sheaves along the embedding is an equivalence.**  This is
 `AlgebraicGeometry.SmallEtale.sheafEquiv` at `AddCommGrpCat.{u}`, declared as an instance: the
@@ -141,12 +143,12 @@ public abbrev boundedSmallEtaleAssociatedSheaf : Sheaf (topology B S hS) AddComm
 embedding into Mathlib's small étale site is an equivalence, hence exact and injective
 preserving, so it comes out of the right derived functor on the left. -/
 public def rightDerivedBoundedZariskiAbelianPushforwardIso
-    (𝓖 : Sheaf (Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) (p : ℕ) :
+    (𝓖 : Sheaf (AlgebraicGeometry.Scheme.smallEtaleTopology S) AddCommGrpCat.{u}) (p : ℕ) :
     ((smallEtaleZariskiPushforward S).rightDerived p).obj 𝓖 ≅
       ((boundedZariskiAbelianPushforward B S hS).rightDerived p).obj
         ((toEtaleSiteAbelianPushforward B S hS).obj 𝓖) :=
-  ((toEtaleSiteAbelianPushforward B S hS).compRightDerivedIso
-    (boundedZariskiAbelianPushforward B S hS) p).app 𝓖
+  ((CategoryTheory.Functor.compRightDerivedIso (toEtaleSiteAbelianPushforward B S hS)
+    (boundedZariskiAbelianPushforward B S hS) p)).app 𝓖
 
 /-- **The higher direct images of `Fᵃ` along `ε : S_étale ⟶ S_Zar` vanish on the size-bounded
 small étale site of [Stacks, Tag 021B].**  This is
@@ -161,3 +163,4 @@ public theorem isZero_rightDerived_pushforward_opensToSmallEtale (p : ℕ) (hp :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

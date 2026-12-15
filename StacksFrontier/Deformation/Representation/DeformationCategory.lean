@@ -41,9 +41,10 @@ field as an object of `𝒞_Λ`.
 * [Stacks Project, Tag 0D3J](https://stacks.math.columbia.edu/tag/0D3J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Deformation.Examples
+open _root_.CategoryTheory Deformation.Examples
 
 namespace Deformation
 
@@ -124,3 +125,4 @@ theorem isDeformationCategory_deformationCategoryProjection
 end Deformation
 
 end
+end Stacks

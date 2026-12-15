@@ -21,11 +21,13 @@ of the blowup as a hypothesis; that normality is [Stacks, Tag 0B4Z],
 * [Stacks Project, Tag 0B63](https://stacks.math.columbia.edu/tag/0B63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Blowup
 
@@ -39,7 +41,7 @@ most one is Cohen–Macaulayness. -/
 @[stacks 0B63 "clause (1)"]
 theorem isProper_and_topologicalKrullDim_eq_one_and_isCohenMacaulay_exceptionalDivisor
     (S : RationalSingularitySituation.{u}) :
-    IsProper (exceptionalDivisorToCentre (residuePoint S.A)) ∧
+    AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (residuePoint S.A)) ∧
       topologicalKrullDim (exceptionalDivisor (residuePoint S.A).ker) = 1 ∧
       IsCohenMacaulay (exceptionalDivisor (residuePoint S.A).ker) := by
   have hnorm : IsNormal (blowUp (residuePoint S.A).ker) := by
@@ -52,3 +54,4 @@ theorem isProper_and_topologicalKrullDim_eq_one_and_isCohenMacaulay_exceptionalD
 end AlgebraicGeometry
 
 end
+end Stacks

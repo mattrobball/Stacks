@@ -87,7 +87,7 @@ universe u
 /-- A closed subset is the union of the irreducible components of the ambient space that it
 contains, as soon as the generic point of each of its own irreducible components is the generic
 point of an irreducible component of the ambient space. -/
-public theorem Set.eq_sUnion_irreducibleComponents_of_genericPoints {Y : Type*}
+public theorem _root_.Stacks.Set.eq_sUnion_irreducibleComponents_of_genericPoints {Y : Type*}
     [TopologicalSpace Y] [QuasiSober Y] (W : Set Y) (hW : IsClosed W)
     (hgeneric : ∀ y : W, y ∈ genericPoints W → (y : Y) ∈ genericPoints Y) :
     W = ⋃₀ {Z : Set Y | Z ∈ irreducibleComponents Y ∧ Z ⊆ W} := by
@@ -108,7 +108,7 @@ public theorem Set.eq_sUnion_irreducibleComponents_of_genericPoints {Y : Type*}
 a map that lifts generalizations.** This is how the conclusion of Stacks 053R is transported from
 a descended situation back to the original one: the comparison map of fibres is flat, hence lifts
 generalizations, and the closed set upstairs is the preimage of the closed set downstairs. -/
-public theorem Set.eq_sUnion_irreducibleComponents_preimage_of_generalizingMap
+public theorem _root_.Stacks.Set.eq_sUnion_irreducibleComponents_preimage_of_generalizingMap
     {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] [T0Space α] [T0Space β]
     [QuasiSober α] [QuasiSober β] (f : α → β) (hcont : Continuous f)
     (hf : GeneralizingMap f) (W : Set β) (hW : IsClosed W)
@@ -117,8 +117,8 @@ public theorem Set.eq_sUnion_irreducibleComponents_preimage_of_generalizingMap
   have hpre := hW.preimage hcont
   have : QuasiSober W := hW.isClosedEmbedding_subtypeVal.quasiSober
   have : QuasiSober (f ⁻¹' W) := hpre.isClosedEmbedding_subtypeVal.quasiSober
-  refine Set.eq_sUnion_irreducibleComponents_of_genericPoints _ hpre fun x hx => ?_
-  have himage := AlgebraicGeometry.mem_genericPoints_of_generalizingMap
+  refine Stacks.Set.eq_sUnion_irreducibleComponents_of_genericPoints _ hpre fun x hx => ?_
+  have himage := Stacks.AlgebraicGeometry.mem_genericPoints_of_generalizingMap
     (f := W.restrictPreimage f) (hf.restrictPreimage W) hx
   have hambient : f (x : α) ∈ genericPoints β := by
     obtain ⟨Z, ⟨hZ, hZW⟩, hxZ⟩ := (Set.ext_iff.mp hcomponents (f (x : α))).mp x.property
@@ -126,17 +126,17 @@ public theorem Set.eq_sUnion_irreducibleComponents_preimage_of_generalizingMap
     have hηW : (η : β) ∈ W := hZW (genericPoints.isGenericPoint_ofComponent ⟨Z, hZ⟩).mem
     have hηeq : (η : β) = f (x : α) :=
       congrArg Subtype.val
-        (TopologicalSpace.forall_specializes_eq_of_mem_genericPoints himage
+        (Stacks.TopologicalSpace.forall_specializes_eq_of_mem_genericPoints himage
           (⟨(η : β), hηW⟩ : W) (hW.isClosedEmbedding_subtypeVal.isInducing.specializes_iff.mp
             ((genericPoints.isGenericPoint_ofComponent ⟨Z, hZ⟩).specializes hxZ)))
     exact hηeq ▸ η.property
-  refine TopologicalSpace.mem_genericPoints_of_forall_specializes_eq fun z hz => ?_
+  refine Stacks.TopologicalSpace.mem_genericPoints_of_forall_specializes_eq fun z hz => ?_
   have hfz : f z = f (x : α) :=
-    TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hambient _ (hz.map hcont)
+    Stacks.TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hambient _ (hz.map hcont)
   have hzmem : z ∈ f ⁻¹' W := by
     rw [Set.mem_preimage, hfz]
     exact x.property
-  exact congrArg Subtype.val (TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hx
+  exact congrArg Subtype.val (Stacks.TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hx
     (⟨z, hzmem⟩ : f ⁻¹' W)
     (hpre.isClosedEmbedding_subtypeVal.isInducing.specializes_iff.mp hz))
 
@@ -168,7 +168,7 @@ end Stacks.Divisors
 section Fibre
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
-attribute [local instance] Ideal.residueFieldAlgebra
+attribute [local instance] Stacks.Ideal.residueFieldAlgebra
 
 namespace Stacks.Divisors
 
@@ -352,11 +352,11 @@ public theorem fiber_zeroLocus_specMap_eq_sUnion_irreducibleComponents
     (f.fiberι p) ⁻¹' (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum B)) =
       ⋃₀ {Z : Set (f.fiber p) | Z ∈ irreducibleComponents (f.fiber p) ∧
         Z ⊆ (f.fiberι p) ⁻¹' (PrimeSpectrum.zeroLocus {g} : Set (PrimeSpectrum B))} :=
-  (fiberSpecHomeo A B p).symm.eq_sUnion_irreducibleComponents_of_image
+  (Homeomorph.eq_sUnion_irreducibleComponents_of_image (AlgebraicGeometry.fiberSpecHomeo A B p).symm
     (by
-      rw [← fiberSpecHomeo_image_preimage_zeroLocus A B p g, Set.image_image]
+      rw [← AlgebraicGeometry.fiberSpecHomeo_image_preimage_zeroLocus A B p g, Set.image_image]
       simp only [Homeomorph.symm_apply_apply, Set.image_id'])
-    (zeroLocus_fiber_eq_sUnion_irreducibleComponents g p h2 h3)
+    (zeroLocus_fiber_eq_sUnion_irreducibleComponents g p h2 h3))
 
 end Stacks.Divisors
 

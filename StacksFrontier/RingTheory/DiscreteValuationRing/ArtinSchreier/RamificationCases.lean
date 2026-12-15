@@ -32,7 +32,8 @@ separability of every induced residue-field extension.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -44,6 +45,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- If `B` is an `A`-algebra inside a field extension `L` of `Frac A`, then `B` is torsion free
 over `A`. -/
@@ -751,3 +753,4 @@ theorem isGalois_and_ramification_cases_of_adjoin_root_artinSchreier
       ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
 
 end IsDiscreteValuationRing
+end Stacks

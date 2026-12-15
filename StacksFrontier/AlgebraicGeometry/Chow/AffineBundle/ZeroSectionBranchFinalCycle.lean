@@ -124,7 +124,7 @@ theorem map_sup_branches_decompositionComap :
         (comap_branch₂_decompositionComap L₁ L₂ s R W)))
   refine ((congrArg (fun I : (W.comap R.normalize.p).subscheme.IdealSheafData =>
       I.map (W.comap R.normalize.p).subschemeι) hD).trans
-    (Scheme.IdealSheafData.map_comap_subschemeι (W.comap R.normalize.p)
+    (AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι (W.comap R.normalize.p)
       (R.normalize.D₁ ⊔ R.normalize.D₂))).trans ?_
   rw [sup_comm, sup_assoc]
 
@@ -154,7 +154,7 @@ theorem exists_iso_sup_branches_comap_branch₁ :
         (((R.normalize.D₂ ⊔ W.comap R.normalize.p).comap
             R.normalize.D₁.subschemeι).subschemeι ≫ R.normalize.D₁.subschemeι).ker :=
     (map_sup_branches_decompositionComap L₁ L₂ s R W).trans
-      (Scheme.IdealSheafData.map_comap_subschemeι R.normalize.D₁
+      (AlgebraicGeometry.Scheme.IdealSheafData.map_comap_subschemeι R.normalize.D₁
         (R.normalize.D₂ ⊔ W.comap R.normalize.p)).symm
   -- the two composite immersions into `L`; instance search does not cross the two spellings of
   -- the total space of the base-changed diagram, so both are supplied by hand
@@ -684,7 +684,7 @@ include h₁ h₂ hsD in
 to zero on `D₁` witnessed inside the preimage of `W`. -/
 theorem properPushforward_flatPullback_sub_flatPullback_isRationallyEquivalentToZeroWithin
     (k : ℤ)
-    (hbotInt : IsIntegral (⊥ : (branchSituation W.subscheme
+    (hbotInt : AlgebraicGeometry.IsIntegral (⊥ : (branchSituation W.subscheme
       ((Scheme.Modules.pullback W.subschemeι).obj L₁)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)
       (pullbackTensorSection W.subschemeι L₁ L₂ s)
@@ -695,7 +695,7 @@ theorem properPushforward_flatPullback_sub_flatPullback_isRationallyEquivalentTo
       (pullbackTensorSection W.subschemeι L₁ L₂ s)
       ((Scheme.Modules.pullback W.subschemeι).obj L₂)).X.IdealSheafData).subschemeι ≫ sD) =
         ((k + 1 : ℤ) : EInt))
-    (hWDint : IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
+    (hWDint : AlgebraicGeometry.IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
     (hWDdim : Stacks.Chow.schemeDeltaDimension C
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subschemeι ≫
         (zeroIdeal Y L₁ L₂ s).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
@@ -936,7 +936,7 @@ include h₁ h₂ hsD in
 witnessed inside the preimage of `W`. -/
 theorem cycleAssociatedToClosedSubscheme_comap_branch₁_sub_flatPullback_isRatEquivZeroWithin
     (k : ℤ)
-    (hbotInt : IsIntegral (⊥ : (branchSituation W.subscheme
+    (hbotInt : AlgebraicGeometry.IsIntegral (⊥ : (branchSituation W.subscheme
      ((Scheme.Modules.pullback W.subschemeι).obj L₁)
      ((Scheme.Modules.pullback W.subschemeι).obj L₂)
      (pullbackTensorSection W.subschemeι L₁ L₂ s)
@@ -947,7 +947,7 @@ theorem cycleAssociatedToClosedSubscheme_comap_branch₁_sub_flatPullback_isRatE
      (pullbackTensorSection W.subschemeι L₁ L₂ s)
      ((Scheme.Modules.pullback W.subschemeι).obj L₂)).X.IdealSheafData).subschemeι ≫ sD) =
        ((k + 1 : ℤ) : EInt))
-    (hWDint : IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
+    (hWDint : AlgebraicGeometry.IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
     (hWDdim : Stacks.Chow.schemeDeltaDimension C
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subschemeι ≫
         (zeroIdeal Y L₁ L₂ s).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt)) :
@@ -980,19 +980,19 @@ subscheme of δ-dimension `k+1` contained in the divisor `D`, the two cycles `i�
 `p₁^*i^*[W]` differ by a cycle rationally equivalent to zero on `D₁` witnessed inside the
 preimage of `W`. -/
 theorem leftRule_cycle_sub_rightRule_cycle_isRationallyEquivalentToZeroWithin_of_le
-    (k : ℤ) (hWint : IsIntegral W.subscheme)
+    (k : ℤ) (hWint : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : Stacks.Chow.schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (hW : zeroIdeal Y L₁ L₂ s ≤ W)
-    (hW₁int : IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
+    (hW₁int : AlgebraicGeometry.IsIntegral (R.normalize.D₁ ⊔ W.comap R.normalize.p).subscheme)
     (hW₁dim : Stacks.Chow.schemeDeltaDimension C
       ((R.normalize.D₁ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
         ((k + 1 + 1 : ℤ) : EInt))
-    (hW₂int : IsIntegral (R.normalize.D₂ ⊔ W.comap R.normalize.p).subscheme)
+    (hW₂int : AlgebraicGeometry.IsIntegral (R.normalize.D₂ ⊔ W.comap R.normalize.p).subscheme)
     (hW₂dim : Stacks.Chow.schemeDeltaDimension C
       ((R.normalize.D₂ ⊔ W.comap R.normalize.p).subschemeι ≫ R.normalize.p ≫ sY) =
         ((k + 1 + 1 : ℤ) : EInt))
     (hnle : ¬ R.normalize.D₁ ≤ R.normalize.D₂ ⊔ W.comap R.normalize.p)
-    (hbotInt : IsIntegral (⊥ : (branchSituation W.subscheme
+    (hbotInt : AlgebraicGeometry.IsIntegral (⊥ : (branchSituation W.subscheme
      ((Scheme.Modules.pullback W.subschemeι).obj L₁)
      ((Scheme.Modules.pullback W.subschemeι).obj L₂)
      (pullbackTensorSection W.subschemeι L₁ L₂ s)
@@ -1003,11 +1003,11 @@ theorem leftRule_cycle_sub_rightRule_cycle_isRationallyEquivalentToZeroWithin_of
      (pullbackTensorSection W.subschemeι L₁ L₂ s)
      ((Scheme.Modules.pullback W.subschemeι).obj L₂)).X.IdealSheafData).subschemeι ≫ sD) =
        ((k + 1 : ℤ) : EInt))
-    (hWDint : IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
+    (hWDint : AlgebraicGeometry.IsIntegral (W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subscheme)
     (hWDdim : Stacks.Chow.schemeDeltaDimension C
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).subschemeι ≫
         (zeroIdeal Y L₁ L₂ s).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
-    (hVint : IsIntegral
+    (hVint : AlgebraicGeometry.IsIntegral
       ((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).comap R.normalize.p₁).subscheme)
     (hVdim : Stacks.Chow.schemeDeltaDimension C
       (((W.comap (zeroIdeal Y L₁ L₂ s).subschemeι).comap R.normalize.p₁).subschemeι ≫

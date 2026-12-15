@@ -49,6 +49,7 @@ tag registration is new here, so that no second provider of the same statement i
 * [Stacks Project, Tag 0CQB](https://stacks.math.columbia.edu/tag/0CQB)
 -/
 
+namespace Stacks
 add_to_stacks 0CQB "In a short exact sequence of inverse systems of abelian groups indexed by the
   natural numbers, if the outer two systems are Mittag-Leffler, then the middle system is
   Mittag-Leffler." isMittagLeffler_of_shortExact
@@ -58,7 +59,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 namespace Rlim
 
@@ -123,7 +124,7 @@ private lemma finsuppDiagram_hom_ext {J : Type u} [Category.{w} J] (ι : Type t)
 private def finsuppDiagramIsoCoproduct {J : Type u} [Category.{w} J] (ι : Type t)
     (A : J ⥤ Ab.{max v t}) : finsuppDiagram ι A ≅ ∐ (fun _ : Discrete ι => A) where
   hom := finsuppDiagramDesc ι (fun i => Sigma.ι (fun _ : Discrete ι => A) ⟨i⟩)
-  inv := Sigma.desc (fun i => finsuppDiagramι ι A i.as)
+  inv := Limits.Sigma.desc (fun i => finsuppDiagramι ι A i.as)
   hom_inv_id := by
     apply finsuppDiagram_hom_ext ι
     intro i
@@ -353,3 +354,4 @@ end Rlim
 end
 
 end
+end Stacks

@@ -184,11 +184,11 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 01CU at `n = -1`, which lands in `L^{⊗ (-1 + 1)}`, reindexed to `L^{⊗ 0}` and read as the
 monoidal unit. -/
 public def negOneMulIso :
-    tensorPower 𝒪 h𝒪 L (-1) ⊗ L ≅ 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
-  AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (-1)) L ≪≫
+    TensorPower.tensorPower 𝒪 h𝒪 L (-1) ⊗ L ≅ 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
+  AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L ≪≫
     tensorPowerSuccIso 𝒪 h𝒪 L (-1) ≪≫
     tensorPowerReindex 𝒪 h𝒪 L (show (-1 : ℤ) + 1 = 0 by omega) ≪≫
-    eqToIso (tensorPower_zero 𝒪 h𝒪 L) ≪≫
+    eqToIso (TensorPower.tensorPower_zero 𝒪 h𝒪 L) ≪≫
     (AlgebraicGeometry.SheafOfModules.unitIso 𝒪 h𝒪).symm
 
 /-- **The left trivialization `L ⊗ L^{⊗ -1} ≅ 𝟙`.** The right trivialization composed with
@@ -196,15 +196,15 @@ public def negOneMulIso :
   `Stacks.SheafOfModules.Tensor.sheafTensor` itself, so
 that no `BraidedCategory` instance on sheaves of modules is needed. -/
 public def negOneMulIso' :
-    L ⊗ tensorPower 𝒪 h𝒪 L (-1) ≅ 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
-  AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 L (tensorPower 𝒪 h𝒪 L (-1)) ≪≫
-    tensorSheafBraiding 𝒪 h𝒪 L (tensorPower 𝒪 h𝒪 L (-1)) ≪≫
-    (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (tensorPower 𝒪 h𝒪 L (-1)) L).symm ≪≫
+    L ⊗ TensorPower.tensorPower 𝒪 h𝒪 L (-1) ≅ 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :=
+  AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 L (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) ≪≫
+    tensorSheafBraiding 𝒪 h𝒪 L (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) ≪≫
+    (AlgebraicGeometry.SheafOfModules.tensorIso 𝒪 h𝒪 (TensorPower.tensorPower 𝒪 h𝒪 L (-1)) L).symm ≪≫
     negOneMulIso 𝒪 h𝒪 L
 
 /-- **The `(-1)`st tensor power of Tag 01CU is a two-sided tensor inverse of `L`.** -/
 public def negOneTensorInverse : TensorInverse L where
-  inv := tensorPower 𝒪 h𝒪 L (-1)
+  inv := TensorPower.tensorPower 𝒪 h𝒪 L (-1)
   mulIso := negOneMulIso' 𝒪 h𝒪 L
   mulIso' := negOneMulIso 𝒪 h𝒪 L
 
@@ -292,8 +292,8 @@ Both sides are the inverse object of a two-sided tensor inverse of `g^* L` — t
 identifies them. Unlike the nonnegative case this is not an induction on the exponent. -/
 public def pullbackTensorPowerNegOneIso :
     (pullbackFunctor g).obj
-        (tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) ≅
-      tensorPower X'.presheaf (isSheaf_structureRingPresheaf X')
+        (TensorPower.tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) ≅
+      TensorPower.tensorPower X'.presheaf (isSheaf_structureRingPresheaf X')
         ((pullbackFunctor g).obj L) (-1) :=
   TensorInverse.invIso
     (pullbackTensorInverse g L
@@ -318,8 +318,8 @@ public def inverseQuotientBaseChangeIso (L' : Mods X')
     [Stacks.SheafOfModules.IsInvertible X'.presheaf (isSheaf_structureRingPresheaf X') L']
     (hL : L' ≅ (pullbackFunctor g).obj L) :
     (pullbackFunctor g).obj
-        (tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) ≅
-      tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1) :=
+        (TensorPower.tensorPower X.presheaf (isSheaf_structureRingPresheaf X) L (-1)) ≅
+      TensorPower.tensorPower X'.presheaf (isSheaf_structureRingPresheaf X') L' (-1) :=
   TensorInverse.invIso
     (pullbackTensorInverse g L
       (negOneTensorInverse X.presheaf (isSheaf_structureRingPresheaf X) L))

@@ -40,9 +40,11 @@ predicate `IsContainedInJacobson` of Tag 0ELY.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- For a Noetherian ring `R` and an ideal `I` contained in the Jacobson radical of `R`, the
 complement of the vanishing locus of `I` is a Jacobson space. -/
@@ -123,3 +125,4 @@ theorem jacobsonSpace_compl_zeroLocus_of_le_jacobson
   jacobsonSpace_compl_zeroLocus_aux R I hI
 
 end PrimeSpectrum
+end Stacks

@@ -44,6 +44,7 @@ algebraization is `B`.
   III Théorème 7.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -135,3 +136,4 @@ public theorem isRigSmooth_algebraization :
 end Rig
 
 end
+end Stacks

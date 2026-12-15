@@ -52,40 +52,44 @@ same declaration.
 * [The Stacks Project, Lemma 20.46.10 (08CD)](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The image of a distinguished triangle of `D(𝒪_X)` under restriction to an open subscheme
 followed by pushforward along a closed immersion `i : U ⟶ Y`, which is a distinguished triangle
 of `D(𝒪_Y)`: both functors are exact, hence triangulated on derived categories. -/
-public def pushforwardRestrictTriangle {X U Y : Scheme.{u}} (a : U ⟶ X) [IsOpenImmersion a]
-    (i : U ⟶ Y) [IsClosedImmersion i] (T : Triangle (DerivedCategory X.Modules)) :
+public def pushforwardRestrictTriangle {X U Y : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion a]
+    (i : U ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] (T : Triangle (DerivedCategory X.Modules)) :
     Triangle (DerivedCategory Y.Modules) :=
-  (pushforward i).mapDerivedCategory.mapTriangle.obj
-    ((restrictFunctor a).mapDerivedCategory.mapTriangle.obj T)
+  (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.mapTriangle.obj
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor a).mapDerivedCategory.mapTriangle.obj T)
 
 /-- `AlgebraicGeometry.Scheme.Modules.pushforwardRestrictTriangle` is distinguished. -/
-public theorem pushforwardRestrictTriangle_distinguished {X U Y : Scheme.{u}} (a : U ⟶ X)
-    [IsOpenImmersion a] (i : U ⟶ Y) [IsClosedImmersion i]
+public theorem pushforwardRestrictTriangle_distinguished {X U Y : AlgebraicGeometry.Scheme.{u}} (a : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion a] (i : U ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i]
     {T : Triangle (DerivedCategory X.Modules)} (hT : T ∈ distinguishedTriangles) :
     pushforwardRestrictTriangle a i T ∈ distinguishedTriangles :=
-  (pushforward i).mapDerivedCategory.map_distinguished _
-    ((restrictFunctor a).mapDerivedCategory.map_distinguished T hT)
+  (AlgebraicGeometry.Scheme.Modules.pushforward i).mapDerivedCategory.map_distinguished _
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor a).mapDerivedCategory.map_distinguished T hT)
 
 end Scheme.Modules
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Stacks 09UL, part (1).** If the first term of a distinguished triangle of `D(𝒪_X)` is
 `(m + 1)`-pseudo-coherent relative to `S` and the second is `m`-pseudo-coherent relative to `S`,
@@ -93,7 +97,7 @@ then the third is `m`-pseudo-coherent relative to `S`. -/
 @[stacks 09UL "part (1)",
   sga "6 I 2.6" "row 1 (n+1, n, n)",
   sga "6 III 1.4" "1st line (G underlined)"]
-public theorem isPseudoCoherentFrom_obj₃_of_distinguished [LocallyOfFiniteType f] (m : ℤ)
+public theorem isPseudoCoherentFrom_obj₃_of_distinguished [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distinguishedTriangles)
     (hE : IsPseudoCoherentFrom f T.obj₁ (m + 1)) (hE' : IsPseudoCoherentFrom f T.obj₂ m) :
     IsPseudoCoherentFrom f T.obj₃ m := by
@@ -116,7 +120,7 @@ public theorem isPseudoCoherentFrom_obj₃_of_distinguished [LocallyOfFiniteType
 @[stacks 09UL "part (2)",
   sga "6 I 2.6" "row 2 (n, n, n)",
   sga "6 III 1.4" "2nd line (F underlined)"]
-public theorem isPseudoCoherentFrom_obj₂_of_distinguished [LocallyOfFiniteType f] (m : ℤ)
+public theorem isPseudoCoherentFrom_obj₂_of_distinguished [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distinguishedTriangles)
     (hE : IsPseudoCoherentFrom f T.obj₁ m) (hE'' : IsPseudoCoherentFrom f T.obj₃ m) :
     IsPseudoCoherentFrom f T.obj₂ m := by
@@ -141,7 +145,7 @@ then the first is `(m + 1)`-pseudo-coherent relative to `S`. -/
 @[stacks 09UL "part (3)",
   sga "6 I 2.6" "row 3 (n, n, n-1)",
   sga "6 III 1.4" "3rd line (E underlined)"]
-public theorem isPseudoCoherentFrom_obj₁_of_distinguished [LocallyOfFiniteType f] (m : ℤ)
+public theorem isPseudoCoherentFrom_obj₁_of_distinguished [AlgebraicGeometry.LocallyOfFiniteType f] (m : ℤ)
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distinguishedTriangles)
     (hE' : IsPseudoCoherentFrom f T.obj₂ (m + 1)) (hE'' : IsPseudoCoherentFrom f T.obj₃ m) :
     IsPseudoCoherentFrom f T.obj₁ (m + 1) := by
@@ -163,7 +167,7 @@ public theorem isPseudoCoherentFrom_obj₁_of_distinguished [LocallyOfFiniteType
 /-- **Stacks 09UL, the "moreover" clause for the third term.** If the first two terms of a
 distinguished triangle of `D(𝒪_X)` are pseudo-coherent relative to `S`, so is the third. -/
 @[stacks 09UL "moreover, third term"]
-public theorem isPseudoCoherent_obj₃_of_distinguished [LocallyOfFiniteType f]
+public theorem isPseudoCoherent_obj₃_of_distinguished [AlgebraicGeometry.LocallyOfFiniteType f]
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distinguishedTriangles)
     (hE : IsPseudoCoherent f T.obj₁) (hE' : IsPseudoCoherent f T.obj₂) :
     IsPseudoCoherent f T.obj₃ :=
@@ -172,7 +176,7 @@ public theorem isPseudoCoherent_obj₃_of_distinguished [LocallyOfFiniteType f]
 /-- **Stacks 09UL, the "moreover" clause for the second term.** If the first and third terms of a
 distinguished triangle of `D(𝒪_X)` are pseudo-coherent relative to `S`, so is the second. -/
 @[stacks 09UL "moreover, second term"]
-public theorem isPseudoCoherent_obj₂_of_distinguished [LocallyOfFiniteType f]
+public theorem isPseudoCoherent_obj₂_of_distinguished [AlgebraicGeometry.LocallyOfFiniteType f]
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distinguishedTriangles)
     (hE : IsPseudoCoherent f T.obj₁) (hE'' : IsPseudoCoherent f T.obj₃) :
     IsPseudoCoherent f T.obj₂ :=
@@ -181,7 +185,7 @@ public theorem isPseudoCoherent_obj₂_of_distinguished [LocallyOfFiniteType f]
 /-- **Stacks 09UL, the "moreover" clause for the first term.** If the last two terms of a
 distinguished triangle of `D(𝒪_X)` are pseudo-coherent relative to `S`, so is the first. -/
 @[stacks 09UL "moreover, first term"]
-public theorem isPseudoCoherent_obj₁_of_distinguished [LocallyOfFiniteType f]
+public theorem isPseudoCoherent_obj₁_of_distinguished [AlgebraicGeometry.LocallyOfFiniteType f]
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distinguishedTriangles)
     (hE' : IsPseudoCoherent f T.obj₂) (hE'' : IsPseudoCoherent f T.obj₃) :
     IsPseudoCoherent f T.obj₁ := by
@@ -194,3 +198,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

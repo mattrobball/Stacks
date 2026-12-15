@@ -50,15 +50,17 @@ a clopen subset — everything or nothing — of each member, hence is open (Sta
 * [Stacks Project, Tag 03N0](https://stacks.math.columbia.edu/tag/03N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {X : Scheme.{u}} {σ : Type v} {R : σ → σ → Prop} {Model : X.ProEt → σ → Prop}
+variable {X : AlgebraicGeometry.Scheme.{u}} {σ : Type v} {R : σ → σ → Prop} {Model : X.ProEt → σ → Prop}
 
 /-- **Models over objects with points over one point of `X` have related values.** If `Model`
 is stable under restriction and two models over one nonempty object have related values, then
@@ -70,19 +72,19 @@ theorem related_of_apply_eq
     (huniq : ∀ (Y : X.ProEt) (_ : Y.left) ⦃s t : σ⦄, Model Y s → Model Y t → R s t)
     {Y₁ Y₂ : X.ProEt} {s t : σ} (h₁ : Model Y₁ s) (h₂ : Model Y₂ t) (y₁ : Y₁.left)
     (y₂ : Y₂.left) (h : Y₁.hom y₁ = Y₂.hom y₂) : R s t := by
-  obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback y₁ y₂ h
-  have : WeaklyEtale Y₂.hom := Y₂.prop
-  have : WeaklyEtale Y₁.hom := Y₁.prop
-  let V : X.ProEt := ProEt.mk (pullback.fst Y₁.hom Y₂.hom ≫ Y₁.hom)
+  obtain ⟨z, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y₁ y₂ h
+  have : AlgebraicGeometry.WeaklyEtale Y₂.hom := Y₂.prop
+  have : AlgebraicGeometry.WeaklyEtale Y₁.hom := Y₁.prop
+  let V : X.ProEt := AlgebraicGeometry.Scheme.ProEt.mk (pullback.fst Y₁.hom Y₂.hom ≫ Y₁.hom)
   let a : V ⟶ Y₁ := MorphismProperty.Over.homMk (pullback.fst Y₁.hom Y₂.hom) rfl trivial
   let b : V ⟶ Y₂ := MorphismProperty.Over.homMk (pullback.snd Y₁.hom Y₂.hom)
     (pullback.condition (f := Y₁.hom) (g := Y₂.hom)).symm trivial
   exact huniq V z (hres a h₁) (hres b h₂)
 
-variable (hR : Equivalence R)
+variable (hR : _root_.Equivalence R)
   (hres : ∀ ⦃Y Y' : X.ProEt⦄ (_ : Y' ⟶ Y) ⦃s : σ⦄, Model Y s → Model Y' s)
   (huniq : ∀ (Y : X.ProEt) (_ : Y.left) ⦃s t : σ⦄, Model Y s → Model Y t → R s t)
-  (hloc : ∀ U : X.ProEt, ∃ S ∈ ProEt.topology X U,
+  (hloc : ∀ U : X.ProEt, ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X U,
     ∀ ⦃W : X.ProEt⦄ ⦃g : W ⟶ U⦄, S g → ∃ s, Model W s)
 
 include hR hres huniq hloc
@@ -94,29 +96,29 @@ theorem isOpen_setOf_exists_model (s : σ) :
   classical
   rw [isOpen_iff_forall_mem_open]
   rintro x ⟨Y, y, t, hYt, hts, rfl⟩
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (x := Y.hom y)
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := Y.hom y)
     (U := ⊤) trivial
   let T : X.ProEt := ofAffineOpen ⟨U, hU⟩
-  have : IsAffine T.left := hU
+  have : AlgebraicGeometry.IsAffine T.left := hU
   obtain ⟨S, hS, hSm⟩ := hloc T
   obtain ⟨E, hfin, hE, hle, hEa⟩ := AlgebraicGeometry.ProEtale.exists_indEtale_covering_le S hS
   choose s' hs' using fun k => hSm (hle _ (E.sieve₀_f k))
   have hw : ∀ k, (E.f k).left ≫ T.hom = (E.X k).hom := fun k => MorphismProperty.Over.w (E.f k)
-  have hwe : ∀ k, WeaklyEtale (E.f k).left := fun k => by
-    have h₁ : WeaklyEtale ((E.f k).left ≫ T.hom) := by
+  have hwe : ∀ k, AlgebraicGeometry.WeaklyEtale (E.f k).left := fun k => by
+    have h₁ : AlgebraicGeometry.WeaklyEtale ((E.f k).left ≫ T.hom) := by
       rw [hw]
       exact (E.X k).prop
-    have : WeaklyEtale T.hom := T.prop
-    exact MorphismProperty.of_postcomp (W := @WeaklyEtale) (W' := @WeaklyEtale) _ T.hom this h₁
+    have : AlgebraicGeometry.WeaklyEtale T.hom := T.prop
+    exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.WeaklyEtale) (W' := @AlgebraicGeometry.WeaklyEtale) _ T.hom this h₁
   have hhom : ∀ k (e : (E.X k).left), (E.X k).hom e = T.hom ((E.f k).left e) := fun k e => by
     rw [← hw k]
-    exact Scheme.Hom.comp_apply _ _ e
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ e
   have hsurj : ∀ p : T.left, ∃ k, p ∈ Set.range (E.f k).left := fun p => by
     obtain ⟨V, g, hg, z, rfl⟩ := exists_mem_range_of_mem_topology hE p
     obtain ⟨_, a, _, ⟨k⟩, rfl⟩ := hg
-    exact ⟨k, a.left z, (Scheme.Hom.comp_apply _ _ z).symm⟩
+    exact ⟨k, a.left z, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z).symm⟩
   have hfpqc : Presieve.ofArrows (fun k => (E.X k).left) (fun k => (E.f k).left) ∈
-      Scheme.fpqcPrecoverage T.left :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage T.left :=
     Scheme.ofArrows_mem_fpqcPrecoverage_of_finite_index inferInstance _ _ (fun k => (hEa k).1)
       (fun k => (hwe k).flat) hsurj
   let W : ∀ k, (E.X k).left.Opens := fun k => if R (s' k) s then ⊤ else ⊥
@@ -125,7 +127,7 @@ theorem isOpen_setOf_exists_model (s : σ) :
     refine related_of_apply_eq hres huniq (hs' k) (hs' l)
       (pullback.fst (E.f k).left (E.f l).left z) (pullback.snd (E.f k).left (E.f l).left z) ?_
     rw [hhom, hhom]
-    exact congrArg T.hom (by rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+    exact congrArg T.hom (by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       pullback.condition])
   obtain ⟨V, hV, -⟩ := existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage _ _ hfpqc W
     fun k l => by
@@ -140,11 +142,11 @@ theorem isOpen_setOf_exists_model (s : σ) :
   · rintro _ ⟨p, hp, rfl⟩
     obtain ⟨k, e, rfl⟩ := hsurj p
     exact ⟨E.X k, e, s' k, hs' k, (hmem k e).1 hp, hhom k e⟩
-  · have : IsOpenImmersion T.hom := inferInstanceAs (IsOpenImmersion U.ι)
+  · have : AlgebraicGeometry.IsOpenImmersion T.hom := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U.ι)
     exact T.hom.isOpenEmbedding.isOpenMap _ V.isOpen
   · obtain ⟨p, hp⟩ : Y.hom y ∈ Set.range T.hom := by
       change Y.hom y ∈ Set.range U.ι
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact hxU
     obtain ⟨k, e, rfl⟩ := hsurj p
     have hk : R (s' k) s := hR.trans (related_of_apply_eq hres huniq (hs' k) hYt e y
@@ -167,7 +169,7 @@ theorem exists_forall_related_of_connectedSpace [ConnectedSpace X] :
   let Z : σ → Set X := fun s =>
     {x : X | ∃ (Y : X.ProEt) (y : Y.left) (t : σ), Model Y t ∧ R t s ∧ Y.hom y = x}
   have hcov : ∀ x : X, ∃ s, x ∈ Z s := fun x => by
-    obtain ⟨S, hS, hSm⟩ := hloc (ProEt.mk (𝟙 X))
+    obtain ⟨S, hS, hSm⟩ := hloc (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
     obtain ⟨Y, g, hg, y, rfl⟩ := exists_mem_range_of_mem_topology hS x
     obtain ⟨s, hs⟩ := hSm hg
     have hgY : g.left = Y.hom := (Category.comp_id _).symm.trans (MorphismProperty.Over.w g)
@@ -205,7 +207,7 @@ with w-contractible ring of global sections maps to `Y` and has a point `w` (`Y`
 such objects, Stacks 098I); the point of `X_proét` at `w` (`clopenPointOver`) has a nonempty
 fibre at `W`, hence at `Y`. -/
 theorem exists_point_nonempty_fiber_obj.{w} {Y : X.ProEt} (y : Y.left) :
-    ∃ p : (ProEt.topology X).Point.{max (u + 1) w}, Nonempty (p.fiber.obj Y) := by
+    ∃ p : (AlgebraicGeometry.Scheme.ProEt.topology X).Point.{max (u + 1) w}, Nonempty (p.fiber.obj Y) := by
   obtain ⟨I, V, f, hcov, hV⟩ := hasEnoughObjects_isAffineWContractible (S := X) Y
   obtain ⟨Z, g, hg, z, -⟩ := exists_mem_range_of_mem_topology hcov y
   obtain ⟨_, a, _, ⟨i⟩, -⟩ := hg
@@ -222,50 +224,50 @@ variable (R : Type (max (u + 1) v)) [CommRing R]
 
 /-- Presheaves of `R`-modules on `X_proét` admit sheafification. -/
 local instance hasSheafify_proEt_moduleCat' :
-    HasSheafify (ProEt.topology X) (ModuleCat.{max (u + 1) v} R) :=
+    HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v} R) :=
   hasSheafify_moduleCat.{u + 1, u, v, max (u + 1) v} _ _
 
 /-- Presheaves of `R`-modules on the slice of `X_proét` over `U` admit sheafification. -/
 local instance hasSheafify_proEt_over_moduleCat' (U : X.ProEt) :
-    HasSheafify ((ProEt.topology X).over U) (ModuleCat.{max (u + 1) v} R) :=
+    HasSheafify ((AlgebraicGeometry.Scheme.ProEt.topology X).over U) (ModuleCat.{max (u + 1) v} R) :=
   hasSheafify_moduleCat.{u + 1, u, v, max (u + 1) v} _ _
 
 /-- Restriction of sheaves to a slice of `X_proét` is additive. -/
 local instance additive_overPullback_proEt (W : X.ProEt) :
-    ((ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) W).Additive := by
-  have : PreservesFiniteLimits ((ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) W ⋙
-      sheafToPresheaf ((ProEt.topology X).over W) (ModuleCat.{max (u + 1) v} R)) := by
-    change PreservesFiniteLimits (sheafToPresheaf (ProEt.topology X) _ ⋙
+    ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) W).Additive := by
+  have : PreservesFiniteLimits ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) W ⋙
+      sheafToPresheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over W) (ModuleCat.{max (u + 1) v} R)) := by
+    change PreservesFiniteLimits (sheafToPresheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _ ⋙
       (Functor.whiskeringLeft _ _ _).obj (Over.forget W).op)
     infer_instance
   have : PreservesFiniteLimits
-      ((ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) W) :=
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) W) :=
     preservesFiniteLimits_of_reflects_of_preserves _ (sheafToPresheaf _ _)
   exact Functor.additive_of_preserves_binary_products _
 
 /-- A constant model over an object of `X_proét` restricts along a morphism. -/
 theorem nonempty_constantComplexModel_of_hom
-    (T : CochainComplex (Sheaf (ProEt.topology X) (ModuleCat.{max (u + 1) v} R)) ℤ)
+    (T : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v} R)) ℤ)
     {Y Y' : X.ProEt} (g : Y' ⟶ Y) {P : CochainComplex (ModuleCat.{max (u + 1) v} R) ℤ}
     (e : Nonempty (DerivedCategory.Q.obj
-        ((((ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) Y).mapHomologicalComplex
+        ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) Y).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj T) ≅
       DerivedCategory.Q.obj
-        (((constantSheaf ((ProEt.topology X).over Y)
+        (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y)
           (ModuleCat.{max (u + 1) v} R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) :
     Nonempty (DerivedCategory.Q.obj
-        ((((ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) Y').mapHomologicalComplex
+        ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R) Y').mapHomologicalComplex
           (ComplexShape.up ℤ)).obj T) ≅
       DerivedCategory.Q.obj
-        (((constantSheaf ((ProEt.topology X).over Y')
+        (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y')
           (ModuleCat.{max (u + 1) v} R)).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) := by
   let A := ModuleCat.{max (u + 1) v} R
-  have : ((ProEt.topology X).overMapPullback A g).IsLeftAdjoint :=
-    ((Over.mapPullbackAdj g).sheafPushforwardContinuous ((ProEt.topology X).over Y')
-      ((ProEt.topology X).over Y)).isLeftAdjoint
-  have : ((ProEt.topology X).overMapPullback A g).Additive :=
+  have : ((AlgebraicGeometry.Scheme.ProEt.topology X).overMapPullback A g).IsLeftAdjoint :=
+    ((Over.mapPullbackAdj g).sheafPushforwardContinuous ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y')
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y)).isLeftAdjoint
+  have : ((AlgebraicGeometry.Scheme.ProEt.topology X).overMapPullback A g).Additive :=
     Functor.additive_of_preserves_binary_products _
-  exact Stacks.ConstantSheaf.exists_constantComplexModel_of_hom (ProEt.topology X) A g T P e.some
+  exact Stacks.ConstantSheaf.exists_constantComplexModel_of_hom (AlgebraicGeometry.Scheme.ProEt.topology X) A g T P e.some
 
 variable [IsNoetherianRing R]
 
@@ -282,30 +284,30 @@ complexes of coefficients, as is seen at a point of the site lifting to it
 `exists_forall_related_of_connectedSpace` makes the coefficients of all models over nonempty
 objects isomorphic to one of them. Empty members of a covering may be dropped. -/
 theorem exists_uniform_constantComplex_representation_of_connectedSpace [ConnectedSpace X]
-    (K : DerivedCategory.Bounded (Sheaf (ProEt.topology X) (ModuleCat.{max (u + 1) v} R)))
+    (K : DerivedCategory.Bounded (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v} R)))
     (hK : ∀ n : ℤ,
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max (u + 1) v}
-        (ProEt.topology X) R
-        ((DerivedCategory.homologyFunctor (Sheaf (ProEt.topology X)
+        (AlgebraicGeometry.Scheme.ProEt.topology X) R
+        ((DerivedCategory.homologyFunctor (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
           (ModuleCat.{max (u + 1) v} R)) n).obj K.obj)) :
-    ∃ (T : CochainComplex (Sheaf (ProEt.topology X) (ModuleCat.{max (u + 1) v} R)) ℤ)
+    ∃ (T : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v} R)) ℤ)
       (_e : K.obj ≅ DerivedCategory.Q.obj T)
       (P : CochainComplex (ModuleCat.{max (u + 1) v} R) ℤ) (a b : ℤ),
       (∀ n, n ∉ Set.Icc a b → IsZero (P.X n)) ∧ (∀ n, ModuleCat.isFG R (P.X n)) ∧
       ∀ U : X.ProEt, ∃ (ι : Type (u + 1)) (W : ι → X.ProEt) (g : ∀ j, W j ⟶ U),
-        Sieve.ofArrows W g ∈ ProEt.topology X U ∧ ∀ j, Nonempty (W j).left ∧
+        Sieve.ofArrows W g ∈ AlgebraicGeometry.Scheme.ProEt.topology X U ∧ ∀ j, Nonempty (W j).left ∧
           Nonempty (DerivedCategory.Q.obj
-            ((((ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R)
+            ((((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v} R)
               (W j)).mapHomologicalComplex (ComplexShape.up ℤ)).obj T) ≅
           DerivedCategory.Q.obj
-            (((constantSheaf ((ProEt.topology X).over (W j))
+            (((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over (W j))
               (ModuleCat.{max (u + 1) v} R)).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj P)) := by
   classical
-  let J := ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) v} R
   obtain ⟨T, e, I, V, f, hcov, hmodel⟩ :=
-    Stacks.ConstantSheaf.exists_cover_constantComplex_representation' J R (ProEt.mk (𝟙 X)) K hK
+    Stacks.ConstantSheaf.exists_cover_constantComplex_representation' J R (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) K hK
   -- values: bounded complexes of finite modules; relation: isomorphism in `D(R)`
   let σ := {P : CochainComplex A ℤ // ∃ a b : ℤ, (∀ n, n ∉ Set.Icc a b → IsZero (P.X n)) ∧
     ∀ n, ModuleCat.isFG R (P.X n)}
@@ -315,7 +317,7 @@ theorem exists_uniform_constantComplex_representation_of_connectedSpace [Connect
     (((J.overPullback A W).mapHomologicalComplex (ComplexShape.up ℤ)).obj T) ≅
       DerivedCategory.Q.obj
         (((constantSheaf (J.over W) A).mapHomologicalComplex (ComplexShape.up ℤ)).obj P.val))
-  have hRel : Equivalence Rel :=
+  have hRel : _root_.Equivalence Rel :=
     ⟨fun _ => ⟨Iso.refl _⟩, fun ⟨e⟩ => ⟨e.symm⟩, fun ⟨e⟩ ⟨e'⟩ => ⟨e ≪≫ e'⟩⟩
   have hres : ∀ ⦃Y Y' : X.ProEt⦄ (_ : Y' ⟶ Y) ⦃s : σ⦄, Model Y s → Model Y' s :=
     fun _ _ g _ h => nonempty_constantComplexModel_of_hom R T g h
@@ -324,7 +326,7 @@ theorem exists_uniform_constantComplex_representation_of_connectedSpace [Connect
     obtain ⟨p, ⟨x⟩⟩ := exists_point_nonempty_fiber_obj.{u, v} y
     exact Stacks.ConstantSheaf.exists_iso_of_constantComplexModels_of_point' J R p x x T s.val t.val
       es et
-  have hloc : ∀ U : X.ProEt, ∃ S ∈ ProEt.topology X U,
+  have hloc : ∀ U : X.ProEt, ∃ S ∈ AlgebraicGeometry.Scheme.ProEt.topology X U,
       ∀ ⦃W : X.ProEt⦄ ⦃g : W ⟶ U⦄, S g → ∃ s, Model W s := by
     intro U
     refine ⟨(Sieve.ofArrows V f).pullback (isTerminal_mk_id.from U),
@@ -364,3 +366,4 @@ end ConstantModels
 end AlgebraicGeometry.Scheme.ProEt
 
 end
+end Stacks

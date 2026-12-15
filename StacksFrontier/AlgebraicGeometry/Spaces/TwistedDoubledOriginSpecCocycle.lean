@@ -72,15 +72,17 @@ composite the fibre products below are stated with, and a rewrite cannot see thr
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S T V : Scheme.{u}} {g : T ⟶ S} {s : T ⟶ T} {p : V ⟶ T} {τ : V ⟶ V}
+variable {S T V : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S} {s : T ⟶ T} {p : V ⟶ T} {τ : V ⟶ V}
 
 /-- A generalized point of `V ×_S T` over `c : X ⟶ V` lying in the summand `j` of the splitting
 `ε : V ⨿ V ≅ V ×_S T` acts as `c ≫ r`, where `r` is the action `α` on that summand. -/
@@ -90,7 +92,7 @@ private theorem comp_action_of_split (ε : V ⨿ V ≅ pullback (p ≫ g) g)
     {α : pullback (p ≫ g) g ⟶ V} {j : V ⟶ V ⨿ V} {a : V ⟶ T} {r : V ⟶ V}
     (hj : j ≫ coprod.desc (𝟙 V) (𝟙 V) = 𝟙 V) (hja : j ≫ coprod.desc p (p ≫ s) = a)
     (hjα : j ≫ coprod.desc (𝟙 V) τ = r) (hα : ε.hom ≫ α = coprod.desc (𝟙 V) τ)
-    {X : Scheme.{u}} (t : X ⟶ pullback (p ≫ g) g) (c : X ⟶ V)
+    {X : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ pullback (p ≫ g) g) (c : X ⟶ V)
     (hf : t ≫ pullback.fst (p ≫ g) g = c) (hs : t ≫ pullback.snd (p ≫ g) g = c ≫ a) :
     t ≫ α = c ≫ r := by
   have ht : t = c ≫ j ≫ ε.hom := by
@@ -107,7 +109,7 @@ theorem splitAction_diagonal (ε : V ⨿ V ≅ pullback (p ≫ g) g)
     (hεf : ε.hom ≫ pullback.fst (p ≫ g) g = coprod.desc (𝟙 V) (𝟙 V))
     (hεs : ε.hom ≫ pullback.snd (p ≫ g) g = coprod.desc p (p ≫ s))
     {α : pullback (p ≫ g) g ⟶ V} (hα : ε.hom ≫ α = coprod.desc (𝟙 V) τ)
-    {X : Scheme.{u}} (t : X ⟶ pullback (p ≫ g) g) (c : X ⟶ V)
+    {X : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ pullback (p ≫ g) g) (c : X ⟶ V)
     (hf : t ≫ pullback.fst (p ≫ g) g = c) (hs : t ≫ pullback.snd (p ≫ g) g = c ≫ p) :
     t ≫ α = c := by
   exact (comp_action_of_split ε hεf hεs (coprod.inl_desc _ _)
@@ -122,7 +124,7 @@ theorem splitAction_twisted (ε : V ⨿ V ≅ pullback (p ≫ g) g)
     (hεf : ε.hom ≫ pullback.fst (p ≫ g) g = coprod.desc (𝟙 V) (𝟙 V))
     (hεs : ε.hom ≫ pullback.snd (p ≫ g) g = coprod.desc p (p ≫ s))
     {α : pullback (p ≫ g) g ⟶ V} (hα : ε.hom ≫ α = coprod.desc (𝟙 V) τ)
-    {X : Scheme.{u}} (t : X ⟶ pullback (p ≫ g) g) (c : X ⟶ V)
+    {X : AlgebraicGeometry.Scheme.{u}} (t : X ⟶ pullback (p ≫ g) g) (c : X ⟶ V)
     (hf : t ≫ pullback.fst (p ≫ g) g = c) (hs : t ≫ pullback.snd (p ≫ g) g = c ≫ p ≫ s) :
     t ≫ α = c ≫ τ := by
   exact comp_action_of_split ε hεf hεs (coprod.inr_desc _ _)
@@ -130,7 +132,7 @@ theorem splitAction_twisted (ε : V ⨿ V ≅ pullback (p ≫ g) g)
 
 /-- The splitting of the base change of `p'` along `g` compares with any fibre square of
 `p' ≫ g` and `g`. -/
-private theorem exists_split_iso {V' P : Scheme.{u}} {p' : V' ⟶ T} {f₁ : P ⟶ V'} {f₂ : P ⟶ T}
+private theorem exists_split_iso {V' P : AlgebraicGeometry.Scheme.{u}} {p' : V' ⟶ T} {f₁ : P ⟶ V'} {f₂ : P ⟶ T}
     (hsplit : IsPullback (coprod.desc (𝟙 T) (𝟙 T)) (coprod.desc (𝟙 T) s) g g)
     (H : IsPullback f₁ f₂ (p' ≫ g) g) :
     ∃ E : V' ⨿ V' ≅ P, E.hom ≫ f₁ = coprod.desc (𝟙 V') (𝟙 V') ∧
@@ -161,7 +163,7 @@ theorem cocycle_of_semilinear (ε : V ⨿ V ≅ pullback (p ≫ g) g)
     {α : pullback (p ≫ g) g ⟶ V} (hα : ε.hom ≫ α = coprod.desc (𝟙 V) τ)
     (hAct : ∀ {Z : Over S} (v : Z ⟶ (Over.map g).obj (Over.mk p)) (x : Z ⟶ Over.mk g),
       (gluingAction (Over.mk p) φ v x).left = ((prod.lift v x).left ≫ k.hom) ≫ α) :
-    prod.map φ (𝟙 (Over.mk g)) ≫ prodMapLastTwo φ = prodMapFirstThird φ := by
+    prod.map φ (𝟙 (Over.mk g)) ≫ CategoryTheory.Limits.prodMapLastTwo φ = CategoryTheory.Limits.prodMapFirstThird φ := by
   have hkey : τ ≫ p ≫ s = p := by
     rw [← Category.assoc, hτ, Category.assoc, hss, Category.comp_id]
   have hLfst : ∀ {Z : Over S} (v : Z ⟶ (Over.map g).obj (Over.mk p)) (x : Z ⟶ Over.mk g),
@@ -195,19 +197,19 @@ theorem cocycle_of_semilinear (ε : V ⨿ V ≅ pullback (p ≫ g) g)
     · rw [Category.assoc, hk1, hE₁u, hεf]
     · rw [Category.assoc, hk2, hE₁w, hεs]
   -- reassociated forms of the facts above, for use inside a longer composite
-  have hE₁u' : ∀ {X : Scheme.{u}} (z : V ⟶ X),
+  have hE₁u' : ∀ {X : AlgebraicGeometry.Scheme.{u}} (z : V ⟶ X),
       E₁.hom ≫ (prod.fst : (Over.map g).obj (Over.mk p) ⨯ Over.mk g ⟶ _).left ≫ z =
         coprod.desc (𝟙 V) (𝟙 V) ≫ z := fun z => by rw [← Category.assoc, hE₁u]
-  have hE₁w' : ∀ {X : Scheme.{u}} (z : T ⟶ X),
+  have hE₁w' : ∀ {X : AlgebraicGeometry.Scheme.{u}} (z : T ⟶ X),
       E₁.hom ≫ (prod.snd : (Over.map g).obj (Over.mk p) ⨯ Over.mk g ⟶ _).left ≫ z =
         coprod.desc p (p ≫ s) ≫ z := fun z => by rw [← Category.assoc, hE₁w]
-  have hE₁k' : ∀ {X : Scheme.{u}} (z : pullback (p ≫ g) g ⟶ X),
+  have hE₁k' : ∀ {X : AlgebraicGeometry.Scheme.{u}} (z : pullback (p ≫ g) g ⟶ X),
       E₁.hom ≫ k.hom ≫ z = ε.hom ≫ z := fun z => by rw [← Category.assoc, hE₁k]
-  have hE₂f' : ∀ {X : Scheme.{u}}
+  have hE₂f' : ∀ {X : AlgebraicGeometry.Scheme.{u}}
       (z : ((Over.map g).obj (Over.mk p) ⨯ Over.mk g).left ⟶ X),
       E₂.hom ≫ (prod.fst : ((Over.map g).obj (Over.mk p) ⨯ Over.mk g) ⨯ Over.mk g ⟶ _).left ≫
           z = coprod.desc (𝟙 _) (𝟙 _) ≫ z := fun z => by rw [← Category.assoc, hE₂f]
-  have hE₂s' : ∀ {X : Scheme.{u}} (z : T ⟶ X),
+  have hE₂s' : ∀ {X : AlgebraicGeometry.Scheme.{u}} (z : T ⟶ X),
       E₂.hom ≫ (prod.snd : ((Over.map g).obj (Over.mk p) ⨯ Over.mk g) ⨯ Over.mk g ⟶ _).left ≫
           z = coprod.desc (prod.snd : (Over.map g).obj (Over.mk p) ⨯ Over.mk g ⟶ _).left
             ((prod.snd : (Over.map g).obj (Over.mk p) ⨯ Over.mk g ⟶ _).left ≫ s) ≫ z :=
@@ -302,7 +304,7 @@ identity and the twisted structure morphism `p ≫ s`, where the action is `τ`,
 theorem exists_descentDatum_not_isEffective_of_semilinear
     (hsplit : IsPullback (coprod.desc (𝟙 T) (𝟙 T)) (coprod.desc (𝟙 T) s) g g)
     (hss : s ≫ s = 𝟙 T) (hττ : τ ≫ τ = 𝟙 V) (hτ : τ ≫ p = p ≫ s)
-    (hno : ∀ (W₀ : Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ V),
+    (hno : ∀ (W₀ : AlgebraicGeometry.Scheme.{u}) (w₀ : W₀ ⟶ S) (α₀ : pullback g w₀ ≅ V),
       α₀.hom ≫ p = pullback.fst g w₀ →
       τ ≫ α₀.inv ≫ pullback.snd g w₀ = α₀.inv ≫ pullback.snd g w₀ → False) :
     ∃ D : DescentDatum g, ¬ DescentData.IsEffective D := by
@@ -397,3 +399,4 @@ theorem exists_descentDatum_not_isEffective_of_semilinear
 end AlgebraicGeometry
 
 end
+end Stacks

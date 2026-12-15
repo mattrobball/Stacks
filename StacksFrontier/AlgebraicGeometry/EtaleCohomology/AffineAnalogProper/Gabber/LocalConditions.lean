@@ -53,7 +53,7 @@ def VanishesOffSet {X : Scheme.{u}} (G : Sheaf X.smallEtaleTopology AddCommGrpCa
 along every immersion of a reduced scheme with image inside `S` is the constant sheaf `E`. -/
 def IsConstantOnSet {X : Scheme.{u}} (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (S : Set X) (E : AddCommGrpCat.{u + 1}) : Prop :=
-  ∀ ⦃W : Scheme.{u}⦄ (ι : W ⟶ X) [IsImmersion ι] [IsReduced W], Set.range ι.base ⊆ S →
+  ∀ ⦃W : Scheme.{u}⦄ (ι : W ⟶ X) [IsImmersion ι] [AlgebraicGeometry.IsReduced W], Set.range ι.base ⊆ S →
     Nonempty ((etaleAbelianInverseImage.{u, 0} ι).obj G ≅
       (constantSheaf W.smallEtaleTopology AddCommGrpCat.{u + 1}).obj E)
 
@@ -179,7 +179,7 @@ theorem VanishesOffSet.directImage {S : Set X} (h : VanishesOffSet G S) :
       (asIso (smallEtaleBaseChangeAb ι i fst snd sq.w)).app K ≪≫
       (etaleAbelianDirectImage.{u, 0} fst).mapIso
         ((Functor.sheafPullbackConstruction.sheafPullbackIso (smallEtaleBaseChange snd)
-          AddCommGrpCat.{u + 1} Z.smallEtaleTopology (pullback ι i).smallEtaleTopology).app K)
+          AddCommGrpCat.{u + 1} Z.smallEtaleTopology (Limits.pullback ι i).smallEtaleTopology).app K)
   have hz : IsZero ((etaleAbelianInverseImage.{u, 0} snd).obj K) :=
     isZero_inverseImage_inverseImage h i snd
       (disjoint_range_comp_of_comp_eq pullback.condition.symm hd)
@@ -194,7 +194,7 @@ theorem IsConstantOnSet.directImage {S : Set X} {E : AddCommGrpCat.{u + 1}}
       ((etaleAbelianDirectImage.{u, 0} i).obj ((etaleAbelianInverseImage.{u, 0} i).obj G))
       (S ∩ Set.range i.base) E := by
   intro W ι _ _ hs
-  obtain ⟨ι', hfac⟩ := Scheme.exists_comp_eq_of_isImmersion_of_isReduced i ι
+  obtain ⟨ι', hfac⟩ := AlgebraicGeometry.Scheme.exists_comp_eq_of_isImmersion_of_isReduced i ι
     (fun x hx => (hs hx).2)
   obtain ⟨e⟩ := h ι (fun x hx => (hs hx).1)
   have hu := isIso_etaleAbelianInverseImage_map_unit.{u, 0} i G

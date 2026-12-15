@@ -30,6 +30,7 @@ along `tₙ` in place of `iₙ`.
   transition map.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -37,11 +38,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **`Xₙ = Xₙ₊₁ ×_{Spec Aₙ₊₁} Spec Aₙ`**: the square of the transition `Xₙ ⟶ Xₙ₊₁` of the
 infinitesimal base changes over the transition `Spec Aₙ ⟶ Spec Aₙ₊₁` of the affine bases is
@@ -234,3 +236,5 @@ theorem isIso_homEquiv_symm_stageTensorSectionsTransition
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

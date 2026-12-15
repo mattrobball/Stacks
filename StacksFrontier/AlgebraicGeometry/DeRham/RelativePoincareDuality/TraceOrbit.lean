@@ -34,6 +34,7 @@ global function `g` (`AlgebraicGeometry.Scheme.Hom.bijective_globalFunctionClass
 * [Stacks Project, Tag 0G8I](https://stacks.math.columbia.edu/tag/0G8I)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,7 +42,7 @@ attribute [local instance high]
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open Stacks.Cohomology.DerivedRelativeCupProduct (isIso_homEquiv_map_app_comp_relativeCupProduct)
@@ -50,8 +51,9 @@ open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi (TensorHomAdjun
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The cup product with the class of the unit**: the composite
 
@@ -90,23 +92,23 @@ class of the unit followed by `g · t` is the class of `g` followed by the map
 `Rf_*Ω^0 ⟶ R𝓗om(Rf_*Ω^n[n], 𝒪_S)` determined by the pairing of `t` in degree zero. -/
 theorem homEquiv_symm_unitCupWedge_comp (DY : DerivedTensorHomAdjunction S) (n : ℤ)
     (g : Γ(X, ⊤))
-    (t : (Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero n)⟦n⟧) ⟶
+    (t : (Stacks.Duality.derivedPushforward f).obj (((formsInDegreeZero f n))⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj) :
-    (DY.homEquiv _ _ _).symm (unitCupWedge f n ≫ f.formsShiftSMul n g ≫ t) =
+    (DY.homEquiv _ _ _).symm (unitCupWedge f n ≫ (formsShiftSMul f n g) ≫ t) =
       globalFunctionClass f g ≫
-        (DY.homEquiv _ _ _).symm (f.relativeHodgePairing n 0 (n - 0) (by ring) t) := by
+        (DY.homEquiv _ _ _).symm ((relativeHodgePairing f n 0 (n - 0) (by ring) t)) := by
   have h₂ := relativeHodgePairing_formsShiftSMul f n 0 (n - 0) (by ring) g t
-  have h₁ : unitCupWedge f n ≫ f.formsShiftSMul n g ≫ t =
+  have h₁ : unitCupWedge f n ≫ (formsShiftSMul f n g) ≫ t =
       ((derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O).map
         (structureSheafClass f)).app
           ((Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f (n - 0))⟦n⟧)) ≫
-        f.relativeHodgePairing n 0 (n - 0) (by ring) (f.formsShiftSMul n g ≫ t) :=
+        (relativeHodgePairing f n 0 (n - 0) (by ring) ((formsShiftSMul f n g) ≫ t)) :=
     (Category.assoc _ _ _).trans ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) rfl))
   have h₃ : ((derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O).map
         (structureSheafClass f)).app
           ((Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f (n - 0))⟦n⟧)) ≫
         ((derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O).map
-          ((Stacks.Duality.derivedPushforward f).map (f.formsInDegreeZeroSMul g 0))).app
+          ((Stacks.Duality.derivedPushforward f).map ((formsInDegreeZeroSMul f g 0)))).app
             ((Stacks.Duality.derivedPushforward f).obj ((formsInDegreeZero f (n - 0))⟦n⟧)) =
       ((derivedTensorProductFunctor (Stacks.SheafOfModules.ringedSite S.sheaf).O).map
         (globalFunctionClass f g)).app
@@ -116,7 +118,7 @@ theorem homEquiv_symm_unitCupWedge_comp (DY : DerivedTensorHomAdjunction S) (n :
   refine (congrArg (DY.homEquiv _ _ _).symm (h₁.trans ((congrArg (_ ≫ ·) h₂).trans
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) h₃))))).trans ?_
   exact TensorHomAdjunction.homEquiv_symm_map_app_comp
-    DY (globalFunctionClass f g) (f.relativeHodgePairing n 0 (n - 0) (by ring) t)
+    DY (globalFunctionClass f g) ((relativeHodgePairing f n 0 (n - 0) (by ring) t))
 
 
 variable {f} in
@@ -125,15 +127,15 @@ degree zero is perfect: `t' = g · t` for some `g ∈ Γ(X, 𝒪_X)`. Precomposi
 `unitCupWedge`, the map `𝒪_S ⟶ R𝓗om(Rf_*Ω^n[n], 𝒪_S)` determined by `t'` factors through the
 isomorphism `Rf_*Ω^0 ≅ R𝓗om(Rf_*Ω^n[n], 𝒪_S)` given by `t`, hence is the class of some `g`. -/
 theorem exists_eq_formsShiftSMul_comp (DY : DerivedTensorHomAdjunction S) (n : ℤ)
-    {t : (Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero n)⟦n⟧) ⟶
+    {t : (Stacks.Duality.derivedPushforward f).obj (((formsInDegreeZero f n))⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj}
-    (ht : IsIso ((DY.homEquiv _ _ _).symm (f.relativeHodgePairing n 0 (n - 0) (by ring) t)))
-    (t' : (Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero n)⟦n⟧) ⟶
+    (ht : IsIso ((DY.homEquiv _ _ _).symm ((relativeHodgePairing f n 0 (n - 0) (by ring) t))))
+    (t' : (Stacks.Duality.derivedPushforward f).obj (((formsInDegreeZero f n))⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj) :
-    ∃ g : Γ(X, ⊤), t' = f.formsShiftSMul n g ≫ t := by
+    ∃ g : Γ(X, ⊤), t' = (formsShiftSMul f n g) ≫ t := by
   obtain ⟨g, hg⟩ := (bijective_globalFunctionClass f).2
     ((DY.homEquiv _ _ _).symm (unitCupWedge f n ≫ t') ≫
-      @inv _ _ _ _ ((DY.homEquiv _ _ _).symm (f.relativeHodgePairing n 0 (n - 0) (by ring) t)) ht)
+      @inv _ _ _ _ ((DY.homEquiv _ _ _).symm ((relativeHodgePairing f n 0 (n - 0) (by ring) t))) ht)
   refine ⟨g, ?_⟩
   have e := (homEquiv_symm_unitCupWedge_comp f DY n g t).trans
     ((congrArg (· ≫ _) hg).trans ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·)
@@ -145,10 +147,10 @@ theorem exists_eq_formsShiftSMul_comp (DY : DerivedTensorHomAdjunction S) (n : �
 variable {f} in
 /-- **The multiple `g · t` determines `g`** once the pairing of `t` in degree zero is perfect. -/
 theorem formsShiftSMul_comp_injective (DY : DerivedTensorHomAdjunction S) (n : ℤ)
-    {t : (Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero n)⟦n⟧) ⟶
+    {t : (Stacks.Duality.derivedPushforward f).obj (((formsInDegreeZero f n))⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj}
-    (ht : IsIso ((DY.homEquiv _ _ _).symm (f.relativeHodgePairing n 0 (n - 0) (by ring) t))) :
-    Function.Injective (fun g : Γ(X, ⊤) => f.formsShiftSMul n g ≫ t) := fun g g' h => by
+    (ht : IsIso ((DY.homEquiv _ _ _).symm ((relativeHodgePairing f n 0 (n - 0) (by ring) t)))) :
+    Function.Injective (fun g : Γ(X, ⊤) => (formsShiftSMul f n g) ≫ t) := fun g g' h => by
   have e := ((homEquiv_symm_unitCupWedge_comp f DY n g t).symm.trans
     (congrArg (fun s => (DY.homEquiv _ _ _).symm (unitCupWedge f n ≫ s)) h)).trans
       (homEquiv_symm_unitCupWedge_comp f DY n g' t)
@@ -157,7 +159,7 @@ theorem formsShiftSMul_comp_injective (DY : DerivedTensorHomAdjunction S) (n : �
 
 /-- Multiplication by `g` and then by `h` is multiplication by `h g`. -/
 theorem formsShiftSMul_comp_formsShiftSMul (n : ℤ) (g h : Γ(X, ⊤)) :
-    f.formsShiftSMul n g ≫ f.formsShiftSMul n h = f.formsShiftSMul n (h * g) :=
+    (formsShiftSMul f n g) ≫ (formsShiftSMul f n h) = (formsShiftSMul f n (h * g)) :=
   (Functor.map_comp _ _ _).symm.trans (congrArg (Stacks.Duality.derivedPushforward f).map
     ((Functor.map_comp _ _ _).symm.trans (congrArg (shiftFunctor _ n).map
       ((DerivedCategory.Q.map_comp _ _).symm.trans (congrArg DerivedCategory.Q.map
@@ -166,7 +168,7 @@ theorem formsShiftSMul_comp_formsShiftSMul (n : ℤ) (g h : Γ(X, ⊤)) :
             (Stacks.Cohomology.InvertibleDerived.smulHom_comp (X := X.toRingedSpace) g h _))))))))
 
 /-- Multiplication by `1` is the identity. -/
-theorem formsShiftSMul_one (n : ℤ) : f.formsShiftSMul n 1 = 𝟙 _ :=
+theorem formsShiftSMul_one (n : ℤ) : (formsShiftSMul f n 1) = 𝟙 _ :=
   (congrArg (Stacks.Duality.derivedPushforward f).map ((congrArg (shiftFunctor _ n).map
     ((congrArg DerivedCategory.Q.map ((congrArg
       (HomologicalComplex.single X.Modules (ComplexShape.up ℤ) 0).map
@@ -179,33 +181,35 @@ variable {f} in
 /-- **Two maps with perfect pairings in degree zero differ by a unit**: if the pairings of `t` and
 `t'` in degree zero are perfect then `t' = u · t` for a unit `u` of `Γ(X, 𝒪_X)`. -/
 theorem exists_units_eq_formsShiftSMul_comp (DY : DerivedTensorHomAdjunction S) (n : ℤ)
-    {t t' : (Stacks.Duality.derivedPushforward f).obj ((f.formsInDegreeZero n)⟦n⟧) ⟶
+    {t t' : (Stacks.Duality.derivedPushforward f).obj (((formsInDegreeZero f n))⟦n⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree S 0).obj}
-    (ht : IsPerfectDerivedPairing DY (f.relativeHodgePairing n 0 (n - 0) (by ring) t))
-    (ht' : IsPerfectDerivedPairing DY (f.relativeHodgePairing n 0 (n - 0) (by ring) t')) :
-    ∃ u : (Γ(X, ⊤))ˣ, t' = f.formsShiftSMul n u ≫ t := by
+    (ht : IsPerfectDerivedPairing DY ((relativeHodgePairing f n 0 (n - 0) (by ring) t)))
+    (ht' : IsPerfectDerivedPairing DY ((relativeHodgePairing f n 0 (n - 0) (by ring) t'))) :
+    ∃ u : (Γ(X, ⊤))ˣ, t' = (formsShiftSMul f n u) ≫ t := by
   obtain ⟨g, hg⟩ := exists_eq_formsShiftSMul_comp DY n ht.2.2 t'
   obtain ⟨h, hh⟩ := exists_eq_formsShiftSMul_comp DY n ht'.2.2 t
-  have e : f.formsShiftSMul n (g * h) ≫ t = f.formsShiftSMul n 1 ≫ t :=
-    ((congrArg (· ≫ t) (f.formsShiftSMul_comp_formsShiftSMul n h g).symm).trans
+  have e : (formsShiftSMul f n (g * h)) ≫ t = (formsShiftSMul f n 1) ≫ t :=
+    ((congrArg (· ≫ t) ((Hom.formsShiftSMul_comp_formsShiftSMul f n h g)).symm).trans
       ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) hg.symm).trans hh.symm))).trans
-      ((Category.id_comp t).symm.trans (congrArg (· ≫ t) (f.formsShiftSMul_one n).symm))
+      ((Category.id_comp t).symm.trans (congrArg (· ≫ t) ((Hom.formsShiftSMul_one f n)).symm))
   have hgh : g * h = 1 := formsShiftSMul_comp_injective DY n ht.2.2 e
   exact ⟨⟨g, h, hgh, (mul_comm h g).trans hgh⟩, hg⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 /-- **Uniqueness in [Stacks, Tag 0G8I]**: two maps `t, t' : Rf_*Ω^n_{X/S}[n] ⟶ 𝒪_S` with the
 property of that lemma differ by multiplication by a unit of `Γ(X, 𝒪_X)`. -/
 theorem IsRelativePoincareTrace.exists_units {D : RelativeDualitySituation.{u}}
-    {t t' : (Stacks.Duality.derivedPushforward D.f).obj ((D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧) ⟶
+    {t t' : (Stacks.Duality.derivedPushforward D.f).obj (((AlgebraicGeometry.Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧) ⟶
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj}
     (ht : D.IsRelativePoincareTrace t) (ht' : D.IsRelativePoincareTrace t') :
-    ∃ u : (Γ(D.X, ⊤))ˣ, t' = D.f.formsShiftSMul D.n u ≫ t :=
+    ∃ u : (Γ(D.X, ⊤))ˣ, t' = (AlgebraicGeometry.Scheme.Hom.formsShiftSMul D.f D.n u) ≫ t :=
   Scheme.Hom.exists_units_eq_formsShiftSMul_comp _ D.n (ht 0) (ht' 0)
 
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

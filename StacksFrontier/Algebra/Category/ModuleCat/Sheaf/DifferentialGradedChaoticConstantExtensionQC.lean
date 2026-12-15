@@ -48,11 +48,11 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.ChaoticSite
 
-attribute [local instance] _root_.SheafOfModules.GradedAlgebra.sectionsGOne
-  _root_.SheafOfModules.GradedAlgebra.sectionsGMul _root_.SheafOfModules.GradedAlgebra.sectionsGRing
+attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
+  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
   Stacks.uliftIntAlgebra
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
   DifferentialGraded.Bimodule
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
@@ -61,7 +61,7 @@ variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
 
 section Strict
 
-variable (A : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+variable (A : SheafOfModules.DifferentialGradedAlgebra.{u, u}
   (Stacks.SheafOfModules.Tensor.ringSheaf (constCommRingSheaf (C := C) R)))
   (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
@@ -122,15 +122,15 @@ variable {K}
 /-- **`K ⊗_R A` is quasi-coherent when `K` is orthogonal on the left to the acyclic
 complexes.** -/
 theorem isQCModule_extendFunctor_obj
-    (hK : (_root_.DifferentialGradedModule.acyclic' (baseDGA R)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (baseDGA R)).obj (baseModule K))) :
+    (hK : (DifferentialGradedModule.acyclic' (baseDGA R)).leftOrthogonal
+      ((DifferentialGradedModule.toHomotopyCategory (baseDGA R)).obj (baseModule K))) :
     Chaotic.IsQCModule ((extendFunctor A).obj K) := by
   intro U V a
-  have hV : (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra V)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).obj
+  have hV : (DifferentialGradedModule.acyclic' (A.sectionAlgebra V)).leftOrthogonal
+      ((DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).obj
         (((extendFunctor A).obj K).sectionModule V)) :=
-    (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra V)).leftOrthogonal.prop_of_iso
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).mapIso
+    (DifferentialGradedModule.acyclic' (A.sectionAlgebra V)).leftOrthogonal.prop_of_iso
+      ((DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).mapIso
         ((extensionSystem A K).sectionsIso V).symm)
       (leftOrthogonal_tensorCompFunctor_obj (structureHom A V) hK)
   have := isIso_plainSectionComparison_extendFunctor A K a
@@ -144,7 +144,7 @@ section Resolution
 
 attribute [local instance] HasDerivedCategory.standard
 
-open _root_.DifferentialGradedModule in
+open _root_.Stacks.DifferentialGradedModule in
 /-- **Every object of `D(R)` is the class of a complex orthogonal on the left to the acyclic
 complexes**: the complex of homogeneous components of a resolution with property (P). -/
 theorem exists_leftOrthogonal_iso_Q (L : CochainComplex (ModuleCat.{u} R) ℤ) :
@@ -172,7 +172,7 @@ section Derived
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 
-variable {B : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
+variable {B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
 
 /-- The derived extension of scalars at the class of a complex `K` is the class of `K ⊗_R B`. -/
 def derivedExtendQIso (hB : ExtendInvertsQuasiIso B) (K : CochainComplex (ModuleCat.{u} R) ℤ) :
@@ -185,8 +185,8 @@ def derivedExtendQIso (hB : ExtendInvertsQuasiIso B) (K : CochainComplex (Module
 acyclic complexes is quasi-coherent. -/
 theorem qc_derivedExtend_Q_obj (hB : ExtendInvertsQuasiIso B)
     {K : CochainComplex (ModuleCat.{u} R) ℤ}
-    (hK : (_root_.DifferentialGradedModule.acyclic' (baseDGA R)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (baseDGA R)).obj (baseModule K))) :
+    (hK : (DifferentialGradedModule.acyclic' (baseDGA R)).leftOrthogonal
+      ((DifferentialGradedModule.toHomotopyCategory (baseDGA R)).obj (baseModule K))) :
     Chaotic.QC B ((derivedExtend hB).obj (DerivedCategory.Q.obj K)) :=
   (Chaotic.QC B).prop_of_iso (derivedExtendQIso hB K).symm
     ((Chaotic.qc_derivedClass_iff (O := constCommRingSheaf (C := C) R) B _).2

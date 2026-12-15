@@ -92,7 +92,7 @@ reading used here, and the comparison between the two is a restriction of scalar
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen)
 open Stacks.Cohomology.DerivedSectionsOverBase
   (sectionsOver derivedSectionsOver derivedSectionsOverUnit sectionsOverComplexComparison
@@ -128,8 +128,8 @@ abbrev deRhamBaseRingHom :
 relative de Rham complex are the restrictions of scalars of the sheaves of relative differential
 forms along it. -/
 abbrev deRhamCoefficientMap :=
-  _root_.AlgebraicGeometry.SheafOfModules.underlyingRingHom
-    (φ := _root_.AlgebraicGeometry.inverseImageStructureMap (Spec.map φ))
+  SheafOfModules.underlyingRingHom
+    (φ := inverseImageStructureMap (Spec.map φ))
 
 /-- Sheaves of `(Spec φ)^{-1}𝒪_{Spec R}`-modules have enough injectives, so their cohomology is
 available. The module universe of `Stacks.LargeModuleUniverse.enoughInjectives` is not determined
@@ -171,7 +171,7 @@ of `deRhamRingedSpace φ`. This is `AlgebraicGeometry.Scheme.Hom.deRhamComplex` 
 complex: the two ascriptions are equal by definition. -/
 abbrev deRhamComplexNat :
     CochainComplex (SheafOfModules.{u} (structureSheafRing (deRhamRingedSpace φ))) ℕ :=
-  (Spec.map φ).deRhamComplex
+  (Scheme.Hom.deRhamComplex (Spec.map φ))
 
 /-- `Ω^•_{Spec A/Spec R}`, extended by zero to negative degrees: the shape in which the relative
 de Rham complex is an object of the unbounded derived category. -/
@@ -216,8 +216,8 @@ theorem isZero_hgroup_deRhamComplex_X (p : ℕ) (q : ℕ) (hq : 0 < q) :
 /-- **`Ω^p_{Spec A/Spec R}` is right acyclic for `R`-linear global sections**, in every degree
 `p`. This is the hypothesis of Leray's acyclicity lemma. -/
 theorem rightAcyclic_deRhamComplex_X (p : ℕ) :
-    (sectionsOver (deRhamRingedSpace φ) (deRhamBaseRingHom φ)).rightAcyclic
-      ((deRhamComplexNat φ).X p) :=
+    (CategoryTheory.Functor.rightAcyclic (sectionsOver (deRhamRingedSpace φ) (deRhamBaseRingHom φ))
+      ((deRhamComplexNat φ).X p)) :=
   rightAcyclic_sectionsOver_of_isZero_hgroup (deRhamRingedSpace φ) (deRhamBaseRingHom φ) _
     (isZero_hgroup_deRhamComplex_X φ p)
 
@@ -225,8 +225,8 @@ theorem rightAcyclic_deRhamComplex_X (p : ℕ) :
 integer degree: the nonnegative ones carry a sheaf of relative differential forms, the others a
 zero object. -/
 theorem rightAcyclic_deRhamComplexInt_X (n : ℤ) :
-    (sectionsOver (deRhamRingedSpace φ) (deRhamBaseRingHom φ)).rightAcyclic
-      ((deRhamComplexInt φ).X n) :=
+    (CategoryTheory.Functor.rightAcyclic (sectionsOver (deRhamRingedSpace φ) (deRhamBaseRingHom φ))
+      ((deRhamComplexInt φ).X n)) :=
   Stacks.AcyclicQuasiIso.rightAcyclic_extend_X
     (sectionsOver (deRhamRingedSpace φ) (deRhamBaseRingHom φ))
     (deRhamComplexNat φ) (rightAcyclic_deRhamComplex_X φ) n

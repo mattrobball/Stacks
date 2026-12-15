@@ -44,6 +44,7 @@ section after base change along the surjection `π`, so it is an isomorphism by
 * [Stacks Project, Tag 04DZ](https://stacks.math.columbia.edu/tag/04DZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -51,33 +52,34 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-- **Descending a morphism into an étale scheme along an étale surjection.** Let `k : M ⟶ X` be
 surjective and étale, let `a : A ⟶ X` be arbitrary and let `u : U ⟶ X` be étale. A morphism
 `β : A ×_X M ⟶ U` over `X` whose two restrictions along the projections of
 `(A ×_X M) ×_A (A ×_X M)` agree is the restriction of a morphism `A ⟶ U` over `X`. -/
-theorem exists_hom_of_pullbackFst_comp_eq_of_etale_surjective {X A U M : Scheme.{u}} (a : A ⟶ X)
-    (u : U ⟶ X) [Etale u] (k : M ⟶ X) [Etale k] [Surjective k] (β : pullback a k ⟶ U)
+theorem exists_hom_of_pullbackFst_comp_eq_of_etale_surjective {X A U M : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ X)
+    (u : U ⟶ X) [AlgebraicGeometry.Etale u] (k : M ⟶ X) [AlgebraicGeometry.Etale k] [AlgebraicGeometry.Surjective k] (β : pullback a k ⟶ U)
     (hβ : β ≫ u = pullback.fst a k ≫ a)
     (hcomp : pullback.fst (pullback.fst a k) (pullback.fst a k) ≫ β =
       pullback.snd (pullback.fst a k) (pullback.fst a k) ≫ β) :
     ∃ γ : A ⟶ U, γ ≫ u = a ∧ pullback.fst a k ≫ γ = β := by
-  set T : Scheme.{u} := pullback u a with hT
+  set T : AlgebraicGeometry.Scheme.{u} := pullback u a with hT
   set π : pullback a k ⟶ A := pullback.fst a k with hπ
-  have _ : Etale π := by rw [hπ]; infer_instance
-  have _ : Surjective π := by rw [hπ]; infer_instance
+  have _ : AlgebraicGeometry.Etale π := by rw [hπ]; infer_instance
+  have _ : AlgebraicGeometry.Surjective π := by rw [hπ]; infer_instance
   set gT : T ⟶ A := pullback.snd u a with hgT
   set uT : T ⟶ U := pullback.fst u a with huT
-  have _ : Etale gT := by rw [hgT]; infer_instance
+  have _ : AlgebraicGeometry.Etale gT := by rw [hgT]; infer_instance
   set s : pullback a k ⟶ T := pullback.lift β π hβ with hs
   have hsg : s ≫ gT = π := by rw [hs, hgT]; exact pullback.lift_snd _ _ _
   have hsu : s ≫ uT = β := by rw [hs, huT]; exact pullback.lift_fst _ _ _
   set qB : pullback (gT ≫ a) k ⟶ T := pullback.fst (gT ≫ a) k with hqB
   set qM : pullback (gT ≫ a) k ⟶ M := pullback.snd (gT ≫ a) k with hqM
-  have _ : Etale qB := by rw [hqB]; infer_instance
-  have _ : Surjective qB := by rw [hqB]; infer_instance
+  have _ : AlgebraicGeometry.Etale qB := by rw [hqB]; infer_instance
+  have _ : AlgebraicGeometry.Surjective qB := by rw [hqB]; infer_instance
   have hpVw : (qB ≫ gT) ≫ a = qM ≫ k := by
     rw [Category.assoc, hqB, hqM]
     exact pullback.condition
@@ -105,10 +107,10 @@ theorem exists_hom_of_pullbackFst_comp_eq_of_etale_surjective {X A U M : Scheme.
     · exact hpVfst.symm
     · rw [hπ]
       exact IsPullback.of_hasPullback a k
-  have _ : Etale pV :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Etale) hV inferInstance
-  have _ : IsOpenImmersion r := isOpenImmersion_of_section_of_etale pV r hrsec
-  have hinv : ∀ {Z : Scheme.{u}} (x y : Z ⟶ pullback a k), x ≫ π = y ≫ π → x ≫ s = y ≫ s := by
+  have _ : AlgebraicGeometry.Etale pV :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.Etale) hV inferInstance
+  have _ : AlgebraicGeometry.IsOpenImmersion r := isOpenImmersion_of_section_of_etale pV r hrsec
+  have hinv : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (x y : Z ⟶ pullback a k), x ≫ π = y ≫ π → x ≫ s = y ≫ s := by
     intro Z x y hxy
     refine pullback.hom_ext ?_ ?_
     · change (x ≫ s) ≫ uT = (y ≫ s) ≫ uT
@@ -138,7 +140,7 @@ theorem exists_hom_of_pullbackFst_comp_eq_of_etale_surjective {X A U M : Scheme.
     have he : s t = qB y := by
       rw [← hrfst]
       exact hxy
-    obtain ⟨c, -, hc₂⟩ := Scheme.Pullback.exists_preimage_pullback t y he
+    obtain ⟨c, -, hc₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback t y he
     exact ⟨(pullback.snd s qB ≫ pV) c, (congrArg (fun m ↦ m c) hbr).trans hc₂⟩
   have hqq : Topology.IsQuotientMap qB :=
     qB.isOpenMap.isQuotientMap qB.continuous qB.surjective
@@ -149,7 +151,7 @@ theorem exists_hom_of_pullbackFst_comp_eq_of_etale_surjective {X A U M : Scheme.
   set O : T.Opens := ⟨O₀, hO₀open⟩ with hO
   have hOpre : qB ⁻¹ᵁ O = r.opensRange := TopologicalSpace.Opens.ext hO₀
   have hsrange : Set.range s.base ⊆ Set.range O.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨t, rfl⟩
     have ht : r t ∈ qB ⁻¹' O₀ := by
       rw [hO₀]
@@ -157,11 +159,11 @@ theorem exists_hom_of_pullbackFst_comp_eq_of_etale_surjective {X A U M : Scheme.
     have hgt : qB (r t) = s t := by
       simpa using congrArg (fun m : pullback a k ⟶ T ↦ m t) hrfst
     exact hgt ▸ ht
-  set σ : pullback a k ⟶ O.toScheme := IsOpenImmersion.lift O.ι s hsrange with hσdef
-  have hσ : σ ≫ O.ι = s := IsOpenImmersion.lift_fac _ _ _
+  set σ : pullback a k ⟶ O.toScheme := AlgebraicGeometry.IsOpenImmersion.lift O.ι s hsrange with hσdef
+  have hσ : σ ≫ O.ι = s := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hgraph : IsPullback σ r O.ι qB :=
-    IsOpenImmersion.isPullback σ r O.ι qB (hrfst.trans hσ.symm) (by simpa using hOpre)
-  have _ : Etale (O.ι ≫ gT) := by rw [hgT]; infer_instance
+    AlgebraicGeometry.IsOpenImmersion.isPullback σ r O.ι qB (hrfst.trans hσ.symm) (by simpa using hOpre)
+  have _ : AlgebraicGeometry.Etale (O.ι ≫ gT) := by rw [hgT]; infer_instance
   have hsection : IsPullback σ (𝟙 (pullback a k)) (O.ι ≫ gT) π := by
     simpa only [hrsec] using hgraph.paste_vert hV
   have _ : IsIso (O.ι ≫ gT) := isIso_of_etale_of_isPullback_id (O.ι ≫ gT) π σ hsection
@@ -179,3 +181,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

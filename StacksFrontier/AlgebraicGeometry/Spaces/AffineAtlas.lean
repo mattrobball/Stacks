@@ -40,19 +40,21 @@ disjoint union of affine schemes, each of which maps into an affine open of `S`.
 * [Stacks Project, Tag 03FX](https://stacks.math.columbia.edu/tag/03FX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Affine opens over affine opens -/
 
 /-- Every point of the source of a morphism of schemes `q : X ⟶ Y` has an affine open
 neighbourhood which is contained in the preimage of an affine open of `Y`. -/
-theorem Scheme.exists_affineOpen_le_preimage_affineOpen {X Y : Scheme.{u}} (q : X ⟶ Y)
+theorem Scheme.exists_affineOpen_le_preimage_affineOpen {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y)
     (x : X) : ∃ (A : X.affineOpens) (W : Y.affineOpens), x ∈ A.val ∧ A.val ≤ q ⁻¹ᵁ W.val := by
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
     (a := q x) (Set.mem_univ _) isOpen_univ
@@ -62,7 +64,7 @@ theorem Scheme.exists_affineOpen_le_preimage_affineOpen {X Y : Scheme.{u}} (q : 
 
 /-- The affine opens of `X` which are contained in the preimage of an affine open of `Y`
 along a morphism `q : X ⟶ Y` cover `X`. -/
-theorem Scheme.iSup_affineOpens_le_preimage_affineOpens {X Y : Scheme.{u}} (q : X ⟶ Y) :
+theorem Scheme.iSup_affineOpens_le_preimage_affineOpens {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y) :
     (⨆ A : {A : X.affineOpens // ∃ W : Y.affineOpens, A.val ≤ q ⁻¹ᵁ W.val},
       (A.val.val : X.Opens)) = ⊤ := by
   refine eq_top_iff.mpr fun x _ ↦ ?_
@@ -71,12 +73,12 @@ theorem Scheme.iSup_affineOpens_le_preimage_affineOpens {X Y : Scheme.{u}} (q : 
 
 /-! ### Representable morphism properties of represented morphisms -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image along `AlgebraicGeometry.BigFppfOver.toScheme` of a property of scheme
 morphisms which is stable under base change is again stable under base change. -/
 theorem BigFppfOver.isStableUnderBaseChange_inverseImage
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨fun hs hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := P)
     (hs.map (BigFppfOver.toScheme B S hS)) hg⟩
@@ -85,7 +87,7 @@ theorem BigFppfOver.isStableUnderBaseChange_inverseImage
 relatively representable form of a base-change stable property of scheme morphisms exactly
 when the underlying morphism of schemes satisfies that property. -/
 theorem BigFppfOver.presheaf_inverseImage_yoneda_map_iff
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     {W U : BigFppfOver B S hS} (j : W ⟶ U) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map j) ↔
       P ((BigFppfOver.toScheme B S hS).map j) := by
@@ -118,72 +120,72 @@ theorem IsAlgebraicSpace.exists_affine_coproduct_atlas
       (e : (∐ fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i)) ≅
         (BigFppfOver.toScheme B S hS).obj U),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i))) ∧
       (∀ i, Sigma.ι (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W i)) i ≫ e.hom =
         (BigFppfOver.toScheme B S hS).map (j i)) ∧
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
       (∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) (yoneda.map (j i) ≫ f)) ∧
-      (∀ i, ∃ (V : S.Opens), IsAffineOpen V ∧
+      (∀ i, ∃ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V ∧
         ∀ y : (BigFppfOver.toScheme B S hS).obj (W i),
           ((BigFppfOver.toScheme B S hS).map (j i) ≫ B.inclusion.map U.hom) y ∈ V) := by
   obtain ⟨V, p, hpS, hpE⟩ := hF.exists_atlas
-  set X : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj V
+  set X : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj V
   set q : X ⟶ S := B.inclusion.map V.hom
   set I : Type u := {A : X.affineOpens // ∃ W : S.affineOpens, A.val ≤ q ⁻¹ᵁ W.val}
-  set Y : I → Scheme.{u} := fun i ↦ (i.val.val : X.Opens)
+  set Y : I → AlgebraicGeometry.Scheme.{u} := fun i ↦ (i.val.val : X.Opens)
   set a : (∐ Y) ⟶ X := Sigma.desc fun i ↦ (i.val.val : X.Opens).ι with ha
   have hcover : (⨆ i : I, (i.val.val : X.Opens)) = ⊤ :=
     Scheme.iSup_affineOpens_le_preimage_affineOpens q
-  have hmkI : Cardinal.mk I ≤ X.size :=
+  have hmkI : Cardinal.mk I ≤ (AlgebraicGeometry.Scheme.size X) :=
     (Cardinal.mk_le_of_injective (f := fun i : I ↦ i.val)
       fun _ _ hij ↦ Subtype.ext hij).trans (Scheme.mk_affineOpens_le_size X)
-  have hZ : (∐ Y).size < B.cutoff :=
-    (schemeSize_coproduct_le Y X.size (Scheme.aleph0_le_size X) hmkI
+  have hZ : (AlgebraicGeometry.Scheme.size (∐ Y)) < B.cutoff :=
+    (schemeSize_coproduct_le Y (AlgebraicGeometry.Scheme.size X) (Scheme.aleph0_le_size X) hmkI
       fun i ↦ Scheme.size_coe_opens_le X i.val.val).trans_lt V.left.property
-  set mk : ∀ {T : Scheme.{u}}, B.Contains T → (T ⟶ X) → BigFppfOver B S hS := fun hT h ↦
+  set mk : ∀ {T : AlgebraicGeometry.Scheme.{u}}, B.Contains T → (T ⟶ X) → BigFppfOver B S hS := fun hT h ↦
     Over.mk ((B.inclusion.preimage (X := B.obj hT) (Y := V.left)
       (show B.inclusion.obj (B.obj hT) ⟶ B.inclusion.obj V.left from h)) ≫ V.hom)
-  have hmk : ∀ {T : Scheme.{u}} (hT : B.Contains T) (h : T ⟶ X),
+  have hmk : ∀ {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (h : T ⟶ X),
       B.inclusion.map (mk hT h).hom = h ≫ q := fun _ _ ↦
     (B.inclusion.map_comp _ _).trans (by rw [B.inclusion.map_preimage])
   set U := mk hZ a
   set g : U ⟶ V := Over.homMk (B.inclusion.preimage
     (show B.inclusion.obj (B.obj hZ) ⟶ B.inclusion.obj V.left from a))
   have hgmap : (BigFppfOver.toScheme B S hS).map g = a := B.inclusion.map_preimage _
-  have hasurj : Surjective a := by
-    refine Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_iff_forall.mpr fun x ↦ ?_)
+  have hasurj : AlgebraicGeometry.Surjective a := by
+    refine AlgebraicGeometry.Surjective.sigmaDesc_of_union_range_eq_univ (Set.eq_univ_iff_forall.mpr fun x ↦ ?_)
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp
       (hcover.ge (show x ∈ (⊤ : X.Opens) from trivial))
     exact Set.mem_iUnion.mpr ⟨i, ⟨x, hi⟩, rfl⟩
-  have haetale : Etale a := by
-    have : IsZariskiLocalAtSource (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
-    exact IsZariskiLocalAtSource.sigmaDesc (P := @Etale) fun _ ↦ inferInstance
+  have haetale : AlgebraicGeometry.Etale a := by
+    have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc (P := @AlgebraicGeometry.Etale) fun _ ↦ inferInstance
   have hcs : MorphismProperty.IsStableUnderComposition
-      ((MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) := by
-    have : MorphismProperty.IsStableUnderComposition (@Surjective.{u}) :=
+    have : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Surjective.{u}) :=
       MorphismProperty.IsMultiplicative.toIsStableUnderComposition
     have : MorphismProperty.IsStableUnderComposition
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)) :=
       MorphismProperty.IsStableUnderComposition.inverseImage _
     infer_instance
   have hce : MorphismProperty.IsStableUnderComposition
-      ((MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      ((MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf) :=
     (Space.isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
-  have hgs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have hgs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map g) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ g).2 (hgmap ▸ hasurj)
-  have hge : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hge : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map g) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ g).2 (hgmap ▸ haetale)
   have hYlt : ∀ i : I, B.Contains (Y i) := fun i ↦
@@ -194,9 +196,9 @@ theorem IsAlgebraicSpace.exists_affine_coproduct_atlas
     refine BigFppfOver.exists_hom_of_comp_eq B S hS (X := W i) (Y := U) (Sigma.ι Y i) ?_
     rw [hmk, hmk, ← Category.assoc, Sigma.ι_comp_desc]
   choose j hjmap using hj
-  have hjimm : ∀ i : I, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i ↦
+  have hjimm : ∀ i : I, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i)) := fun i ↦
     (hjmap i) ▸ inferInstance
-  have hjetale : ∀ i : I, Etale ((BigFppfOver.toScheme B S hS).map (j i)) := fun i ↦
+  have hjetale : ∀ i : I, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (j i)) := fun i ↦
     (hjmap i) ▸ inferInstance
   refine ⟨U, yoneda.map g ≫ p, I, W, j, Iso.refl _,
     MorphismProperty.comp_mem _ _ _ hgs hpS, MorphismProperty.comp_mem _ _ _ hge hpE,
@@ -217,16 +219,16 @@ theorem IsAlgebraicSpace.exists_etale_surjective_coproduct_affine_cover
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     ∃ (U : BigFppfOver B S hS)
       (f : yoneda.obj U ⟶ F)
-      (I : Type u) (Y : I → Scheme.{u})
+      (I : Type u) (Y : I → AlgebraicGeometry.Scheme.{u})
       (e : (∐ Y) ≅ (BigFppfOver.toScheme B S hS).obj U),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
-      (∀ i, IsAffine (Y i)) ∧
-      (∀ i, ∃ (V : S.Opens), IsAffineOpen V ∧
+      (∀ i, AlgebraicGeometry.IsAffine (Y i)) ∧
+      (∀ i, ∃ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V ∧
         ∀ y : Y i,
           (Sigma.ι Y i ≫ e.hom ≫ B.inclusion.map U.hom) y ∈ V) := by
   obtain ⟨U, f, I, W, j, e, hfS, hfE, hWaff, hje, -, -, hWover⟩ :=
@@ -242,12 +244,12 @@ separated. -/
 theorem IsAlgebraicSpace.exists_etale_surjective_isSeparated_cover
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
-      Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) ∧
+      AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f := by
   obtain ⟨U, f, I, Y, e, hfS, hfE, hYaff, -⟩ :=
     IsAlgebraicSpace.exists_etale_surjective_coproduct_affine_cover B S hS F hF
@@ -257,3 +259,4 @@ theorem IsAlgebraicSpace.exists_etale_surjective_isSeparated_cover
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,9 +31,10 @@ from the adjunction avoids producing the objectwise comparison by hand and gives
 at every universe through `CategoryTheory.Limits.PreservesLimitsOfSize`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -61,3 +62,4 @@ instance preservesLimits_relocalizeRestrict :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

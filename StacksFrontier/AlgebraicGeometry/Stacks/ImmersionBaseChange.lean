@@ -50,25 +50,27 @@ quantifier `AlgebraicGeometry.Stack.IsImmersion` rather than through
 * [Stacks Project, Tag 04YL](https://stacks.math.columbia.edu/tag/04YL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 045C at the immersion property of Stacks 04XB.** In a 2-fibre product square over a
 cospan `g : 𝒵 ⟶ 𝒴`, `f : 𝒳 ⟶ 𝒴` of categories fibred in groupoids over the big fppf site of `S`,
 the projection to `𝒵` is an immersion as soon as `f` is. -/
 @[stacks 045C "the immersion property of Stacks 04XB, for the first projection"]
 theorem isImmersion_baseChange
-    (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS))
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (R : Bicategory.TwoCommSq g f) (hR : Bicategory.IsTwoFibreProduct R)
+    (R : CategoryTheory.Bicategory.TwoCommSq g f) (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R)
     (hf : Stack.IsImmersion B S hS f) :
     Stack.IsImmersion B S hS R.fst := by
   rintro U z hz F hF ⟨e⟩
@@ -81,18 +83,18 @@ of the canonical 2-fibre product square over a cospan `(g, f)` of categories fib
 is an immersion as soon as `g` is. -/
 @[stacks 045C "the immersion property of Stacks 04XB, for the canonical second projection"]
 theorem isImmersion_twoFibreProductSnd
-    {𝒵 𝒴 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒵 𝒴 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) (hg : Stack.IsImmersion B S hS g) :
     Stack.IsImmersion B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd :=
   relativeProperty_of_forall_nonempty_equivalenceOver_fst B S hS
     (Space.immersionProperty B S hS)
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g f).snd
     (nonempty_equivalenceOver_twoFibreProductSnd B S hS g f)
     (isImmersion_baseChange.{u, u, u + 1} B S hS 𝒵 𝒴 𝒳 g f
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) hg)
 
 section AlgebraicStacksLevel
 
@@ -108,12 +110,12 @@ Stacks 045C holds unconditionally — and transported to `P` along the compariso
 Stacks 0457 for the relative property. -/
 @[stacks 045C "the immersion property of Stacks 04XB, at a 2-fibre product of algebraic stacks"]
 theorem isImmersion_snd_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : Stack.IsImmersion B S hS g.hom) :
     Stack.IsImmersion B S hS P.snd.hom := by
   classical
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS g f
-  let d : Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f) :=
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom P (twoFibreProductSquareAlgebraicStacks B S hS g f) :=
     Quotient.out (hQ.from P)
   have hd : Functor.IsEquivalence d.hom.hom.hom.toFunctor :=
     isEquivalence_of_isTwoFibreProductAlgebraicStacks B S hS hP hQ d
@@ -141,7 +143,7 @@ carry it. The definition itself is carried by `AlgebraicStacks.IsImmersion`. -/
 2-fibre product of algebraic stacks",
   stacks 0501 "immersions"]
 theorem isImmersion_snd_of_isTwoFibreProduct
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hg : IsImmersion B S hS g) :
     IsImmersion B S hS P.snd :=
   ⟨isRepresentableByAlgebraicSpaces_snd_of_isTwoFibreProduct B S hS P hP hg.1,
@@ -154,3 +156,4 @@ end AlgebraicStacksLevel
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

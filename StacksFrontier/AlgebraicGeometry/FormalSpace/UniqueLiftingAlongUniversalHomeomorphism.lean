@@ -36,25 +36,27 @@ functors from the site to schemes and to sheaves.
 * [Stacks Project, Tag 0BTY](https://stacks.math.columbia.edu/tag/0BTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Unique lifting along universal homeomorphisms -/
 
 /-- **Stacks 0BTY, as unique lifting.** Along a universal homeomorphism of schemes `w`, morphisms
 into a scheme étale over the target lift uniquely from base changes. -/
 @[sga "3 VIIB 1.6.D" "partial, special case"]
-theorem uniqueLiftingAlong_of_universalHomeomorphism {W Z X Y : Scheme.{u}} (w : W ⟶ Z)
-    [UniversalHomeomorphism w] (p : X ⟶ Z) (q : Y ⟶ Z) [Etale q] :
-    UniqueLiftingAlong w p q :=
-  UniqueLiftingAlong.of_pullback fun φ hφ ↦ Stacks.Etale.existsUnique_hom_of_pullback_hom w p q φ hφ
+theorem uniqueLiftingAlong_of_universalHomeomorphism {W Z X Y : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ Z)
+    [UniversalHomeomorphism w] (p : X ⟶ Z) (q : Y ⟶ Z) [AlgebraicGeometry.Etale q] :
+    CategoryTheory.Limits.UniqueLiftingAlong w p q :=
+  CategoryTheory.Limits.UniqueLiftingAlong.of_pullback fun φ hφ ↦ Stacks.Etale.existsUnique_hom_of_pullback_hom w p q φ hφ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of schemes between the underlying schemes of two objects of the big fppf site
 over a third, compatible with the two structure morphisms to it, is a morphism of the site. -/
@@ -90,11 +92,11 @@ underlying morphism of schemes is a universal homeomorphism, and let `q : Y ⟶ 
 morphisms from any `p : X ⟶ Z` to `q` lift uniquely along `w`. -/
 theorem uniqueLiftingAlong_bigFppfOver {W Z X Y : BigFppfOver B S hS} (w : W ⟶ Z)
     (p : X ⟶ Z) (q : Y ⟶ Z) (hw : UniversalHomeomorphism ((BigFppfOver.toScheme B S hS).map w))
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) :
-    UniqueLiftingAlong w p q := by
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    CategoryTheory.Limits.UniqueLiftingAlong w p q := by
   let _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  refine UniqueLiftingAlong.of_map (BigFppfOver.toScheme B S hS)
+  refine CategoryTheory.Limits.UniqueLiftingAlong.of_map (BigFppfOver.toScheme B S hS)
     (fun ψ hψ ↦ exists_map_toScheme_eq B S hS p q ψ hψ)
     (fun _ _ a p' b q' hX hY ↦ ⟨hX.map _, hY.map _⟩) ?_
   exact uniqueLiftingAlong_of_universalHomeomorphism _ _ _
@@ -105,13 +107,13 @@ site whose underlying morphism of schemes is a universal homeomorphism, and let 
 uniquely along `h w`. -/
 theorem uniqueLiftingAlong_sheafifiedYoneda {W Z X Y : BigFppfOver B S hS} (w : W ⟶ Z)
     (p : X ⟶ Z) (q : Y ⟶ Z) (hw : UniversalHomeomorphism ((BigFppfOver.toScheme B S hS).map w))
-    (hq : Etale ((BigFppfOver.toScheme B S hS).map q)) :
-    UniqueLiftingAlong ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map w)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) := by
+    (hq : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    CategoryTheory.Limits.UniqueLiftingAlong ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map w)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : PreservesLimitsOfShape WalkingCospan
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   exact (uniqueLiftingAlong_bigFppfOver B S hS w p q hw hq).map _
 
@@ -119,3 +121,4 @@ theorem uniqueLiftingAlong_sheafifiedYoneda {W Z X Y : BigFppfOver B S hS} (w : 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

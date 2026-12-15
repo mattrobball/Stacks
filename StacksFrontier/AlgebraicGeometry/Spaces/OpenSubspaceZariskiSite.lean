@@ -40,17 +40,19 @@ in which the inclusion-preserving half of the source's assertion is the uniquene
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks Tag 03BZ.** Let `X` be an algebraic space over `S`.
 
@@ -77,3 +79,4 @@ theorem openSubspacesOrderIso_and_isZariskiCover_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

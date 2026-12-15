@@ -51,7 +51,7 @@ there.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived Opposite
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived Opposite
 open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius
 
 attribute [local instance] HasDerivedCategory.standard
@@ -152,7 +152,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_eq_of_baseChangeQ
     {G : EtaleModules.{u, 0} Λ Z ⥤ EtaleModules.{u, 0} Λ Y.left}
     [I.Additive] [g.Additive] [g'.Additive] [G.Additive] {βn : I ⋙ g ⟶ g' ⋙ G}
     {M : CochainComplex.Plus (EtaleModules.{u, 0} Λ X₁)}
-    (h : Functor.BaseChangeQuasiIsoAt G I g g' βn M)
+    (h : CategoryTheory.Functor.BaseChangeQuasiIsoAt G I g g' βn M)
     (T : CochainComplex.Plus (EtaleModules.{u, 0} Λ Z))
     (ψ : g'.mapCochainComplexPlus.obj M ⟶ T) (hψ : QuasiIso ψ.hom)
     (hT : ∀ n, Injective (T.obj.X n))
@@ -204,7 +204,7 @@ theorem perfectDerivedTrace_rationalPointStalkFrobenius_directImage_eq_fibre [Is
   obtain ⟨hpE, htE⟩ := cohomologicalTraceFormula_of_etale Λ kbar p q hcard (fieldPointOver k) E hE
   let K' := (etaleModuleInverseImage.{u, 0} Λ (pullback.fst π.left y)).mapCochainComplexPlus.obj M
   obtain ⟨T, ψ, hψ, hT, -, -⟩ :=
-    Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) K' (𝟙 _)
+    CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution (𝟭 _) K' (𝟙 _)
   have : ∀ n, Injective (T.obj.X n) := hT
   have hP := quasiIso_etaleModuleBaseChange_comp_of_isProper Λ π.left
     (IsPullback.of_hasPullback π.left y) pullback.condition.symm M (isTorsionPlus_of_finite Λ _ _)

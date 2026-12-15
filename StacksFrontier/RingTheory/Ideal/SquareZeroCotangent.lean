@@ -27,11 +27,13 @@ immersion is a first-order thickening.
 * [Stacks Project, Tag 01R3](https://stacks.math.columbia.edu/tag/01R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
@@ -48,14 +50,15 @@ theorem toCotangent_injective_of_sqZero (hI : I ^ 2 = ⊥) :
 surjective always and injective here, so it is a linear equivalence `I ≃ₗ[R] I/I²`. -/
 noncomputable def toCotangentEquivOfSqZero (hI : I ^ 2 = ⊥) : I ≃ₗ[R] I.Cotangent :=
   LinearEquiv.ofBijective I.toCotangent
-    ⟨I.toCotangent_injective_of_sqZero hI, I.toCotangent_surjective⟩
+    ⟨(Ideal.toCotangent_injective_of_sqZero I hI), I.toCotangent_surjective⟩
 
 /-- The equivalence `Ideal.toCotangentEquivOfSqZero` sends `x ∈ I` to its class
 `Ideal.toCotangent x` in `I/I²`. -/
 @[simp]
 theorem toCotangentEquivOfSqZero_apply (hI : I ^ 2 = ⊥) (x : I) :
-    I.toCotangentEquivOfSqZero hI x = I.toCotangent x := rfl
+    (Ideal.toCotangentEquivOfSqZero I hI x) = I.toCotangent x := rfl
 
 end Ideal
 
 end
+end Stacks

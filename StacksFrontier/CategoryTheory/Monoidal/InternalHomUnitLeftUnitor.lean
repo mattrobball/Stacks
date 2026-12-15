@@ -8,9 +8,10 @@ public import StacksFrontier.CategoryTheory.Monoidal.InternalHomUnitHomothety
 Morphisms whose whiskering recovers the left unitor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 namespace CategoryTheory.MonoidalCategory
 
@@ -68,3 +69,4 @@ theorem bijective_comp_iff_of_whiskerRight_comp_eq_leftUnitor {K A : C} (c : A â
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

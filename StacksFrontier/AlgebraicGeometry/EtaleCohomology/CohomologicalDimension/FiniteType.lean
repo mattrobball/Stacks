@@ -63,13 +63,15 @@ Noetherian. They are constructed in the statements, not assumed.
 * [Stacks Project, Tag 0F10](https://stacks.math.columbia.edu/tag/0F10)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **The affine case of part (1).** A morphism `g : Z ⟶ V` of affine schemes of finite type
 over a field `K` has a finite bound on the higher direct images of torsion sheaves. It is
@@ -96,10 +98,11 @@ theorem Hom.etaleCohomologicalDimension_lt_top_of_finiteType (K : Type u) [Field
     (hf : f ≫ y = x) :
     haveI := quasiCompact_of_finiteType K x y f
     haveI := quasiSeparated_of_finiteType K x f
-    f.etaleCohomologicalDimension < ⊤ :=
+    (etaleCohomologicalDimension f) < ⊤ :=
   Hom.etaleCohomologicalDimension_lt_top_of_finiteType_of_isAffine K x y f hf
     fun gX _ gY _ g hg => Hom.exists_isEtaleHigherDirectImageBound_of_isAffine K gX gY g hg
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

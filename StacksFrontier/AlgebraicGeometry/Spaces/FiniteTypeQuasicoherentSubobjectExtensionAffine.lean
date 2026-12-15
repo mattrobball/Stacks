@@ -36,22 +36,24 @@ is quasi-separated.
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine algebraic space is quasi-separated**: it is represented by an affine scheme,
 which is quasi-separated, and Stacks 03JX applies. -/
-theorem isAbsolutelyQuasiSeparated_of_isAffineSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_of_isAffineSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hV : IsAffineSpace B S hS V) : IsAbsolutelyQuasiSeparated B S hS hZ V := by
   obtain ⟨T, hT, ⟨e⟩⟩ := hV
@@ -63,15 +65,15 @@ algebraic space, `U ⊆ V` a quasi-compact open subspace, `ℱ` a quasi-coherent
 `𝒢 ⊆ ℱ|_U` a quasi-coherent submodule of finite type.  Then `𝒢` is the restriction of a
 quasi-coherent submodule of `ℱ` of finite type. -/
 @[sga "6 0 2.11" "special case"]
-theorem exists_etaleSubmodule_extension_of_isAffineSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_etaleSubmodule_extension_of_isAffineSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (V : AlgebraicSpaces B S hS)
     (hVa : IsAffineSpace B S hS V.obj) (U : Subfunctor V.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompactSpace B S hS U.toFunctor)
-    (F : Modules.{u, u} B S hS V.obj V.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS V.obj V.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (G : ((etaleModulePullback.{u, u} B S hS (openSubspaceHom B S hS U hU)
       (isEtale_openSubspaceHom B S hS U hU)).obj F).Submodule)
-    (hGq : G.toSheafOfModules.IsQuasicoherentOnSite) (hGf : G.toSheafOfModules.IsFiniteType) :
-    ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    (hGq : (SheafOfModules.IsQuasicoherentOnSite G.toSheafOfModules)) (hGf : G.toSheafOfModules.IsFiniteType) :
+    ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧
       etaleSubmoduleRestrict B S hS _ (isEtale_openSubspaceHom B S hS U hU) K = G := by
   have hVqs := isAbsolutelyQuasiSeparated_of_isAffineSpace B S hS hZ hVa
@@ -91,3 +93,4 @@ theorem exists_etaleSubmodule_extension_of_isAffineSpace (hZ : B.Contains (⊤_ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

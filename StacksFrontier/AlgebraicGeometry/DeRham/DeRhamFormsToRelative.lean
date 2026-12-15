@@ -76,15 +76,17 @@ the kernel's budget for the definitional checks against degree normalisation.
 * [Stacks Project, Tag 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite SheafOfModules.GradedAlgebra
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite SheafOfModules.GradedAlgebra
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- **The canonical map `Ω_{X/S} ⟶ Ω_{X/Y}` carries `d_{X/S} a` to `d_{X/Y} a`.** This is the
 defining property of the canonical map of the square with horizontal edges `𝟙 X` and `g`
@@ -241,3 +243,4 @@ theorem deRhamFormsToRelativeHom_comm_d (n : ℕ) (U : (X.Opens)ᵒᵖ)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

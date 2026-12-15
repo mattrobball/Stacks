@@ -53,9 +53,10 @@ an identification of `End_{D(B)}(RHom_A(B, ω))` with `Hom_{D(A)}(1, B[0])` carr
 * [Stacks Project, Tag 0AX0](https://stacks.math.columbia.edu/tag/0AX0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CochainComplex CochainComplex.HomComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -306,3 +307,4 @@ theorem exists_endAddEquiv_hom_derivedTensorUnit [IsNoetherianRing A] (f : A →
 end Dualizing
 
 end
+end Stacks

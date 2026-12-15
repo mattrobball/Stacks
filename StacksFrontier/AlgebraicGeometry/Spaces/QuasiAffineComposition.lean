@@ -24,25 +24,27 @@ is again quasi-affine.
 * [Stacks Project, Tag 03WN](https://stacks.math.columbia.edu/tag/03WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The composite of two quasi-affine morphisms of algebraic spaces over a
 scheme `S` is quasi-affine. -/
 @[stacks 03WN]
-theorem IsQuasiAffineHom.comp {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem IsQuasiAffineHom.comp {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : IsQuasiAffineHom B S hS f) (hg : IsQuasiAffineHom B S hS g) :
     IsQuasiAffineHom B S hS (f ≫ g) :=
   let : MorphismProperty.IsStableUnderComposition
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.IsStableUnderComposition.inverseImage _
   isQuasiAffineHom_of_presheaf (MorphismProperty.comp_mem _ f g
@@ -55,3 +57,4 @@ add_to_stacks 03WK "representable case: 03HA-quasi-affine iff affine base change
 end AlgebraicGeometry.Space
 
 end
+end Stacks

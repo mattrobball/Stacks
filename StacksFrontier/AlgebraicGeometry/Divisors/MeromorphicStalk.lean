@@ -100,44 +100,44 @@ variable {X : TopCat.{u}} (O : TopCat.Sheaf CommRingCat.{u} X)
 
 /-- The canonical morphism `𝒪 ⟶ 𝒦` of presheaves of commutative rings to the sheaf of total
 quotient rings. -/
-abbrev toTotalQuotient : O.presheaf ⟶ (totalQuotientSheaf O).presheaf :=
-  (toTotalQuotientSheaf O).hom
+abbrev toTotalQuotient : O.presheaf ⟶ (AlgebraicGeometry.totalQuotientSheaf O).presheaf :=
+  (AlgebraicGeometry.toTotalQuotientSheaf O).hom
 
 /-- The sectionwise tensor product `𝒦 ⊗_𝒪 F`, before sheafification: its sections over an open
 set `U` are `𝒦(U) ⊗_{𝒪(U)} F(U)`. -/
 abbrev meromorphicSectionPresheaf : PresheafOfModules.{u}
-    ((totalQuotientSheaf O).presheaf ⋙ forget₂ CommRingCat RingCat) :=
+    ((AlgebraicGeometry.totalQuotientSheaf O).presheaf ⋙ forget₂ CommRingCat RingCat) :=
   changeOfRings (toTotalQuotient O) F.val
 
 /-- The canonical morphism `F ⟶ 𝒦(F)` of presheaves of `𝒪`-modules: the unit of extension of
 scalars followed by the sheafification map. On sections it sends `l` to the image of `1 ⊗ l`. -/
 def toMeromorphicSectionSheaf :
     F.val ⟶ (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (toTotalQuotient O)).obj
-      (meromorphicSectionSheaf O F).val :=
+      (AlgebraicGeometry.meromorphicSectionSheaf O F).val :=
   toChangeOfRings (toTotalQuotient O) F.val ≫
     (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (toTotalQuotient O)).map
-      (toSheafifyModules (totalQuotientSheaf O) (meromorphicSectionPresheaf O F))
+      (toSheafifyModules (AlgebraicGeometry.totalQuotientSheaf O) (meromorphicSectionPresheaf O F))
 
 /-- `𝒦(F)` read as a presheaf of `𝒪`-modules, by restriction of scalars along `𝒪 ⟶ 𝒦`. This is
 the form in which the source regards `F` as a subsheaf of `𝒦(F)`. -/
 abbrev meromorphicSectionRestrict : PresheafOfModules.{u}
     (O.presheaf ⋙ forget₂ CommRingCat RingCat) :=
   (Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (toTotalQuotient O)).obj
-    (meromorphicSectionSheaf O F).val
+    (AlgebraicGeometry.meromorphicSectionSheaf O F).val
 
 /-- The stalk of `𝒦(F)` is a module over the stalk of `𝒪`, by restriction of scalars along
 `𝒪 ⟶ 𝒦`. -/
 instance moduleStalkMeromorphicSectionSheaf (x : X) :
-    Module ↑(O.presheaf.stalk x) ↑((presheafOn (meromorphicSectionSheaf O F).val).stalk x) :=
+    Module ↑(O.presheaf.stalk x) ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf O F).val).stalk x) :=
   moduleStalk (O := O.presheaf)
     ((Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (toTotalQuotient O)).obj
-      (meromorphicSectionSheaf O F).val) x
+      (AlgebraicGeometry.meromorphicSectionSheaf O F).val) x
 
 /-- The map `F_x → 𝒦(F)_x` induced on stalks by the canonical morphism `F ⟶ 𝒦(F)`, as a linear
 map over the local ring `𝒪_x`. -/
 def toMeromorphicSectionStalk (x : X) :
     ↑((presheafOn F.val).stalk x) →ₗ[O.presheaf.stalk x]
-      ↑((presheafOn (meromorphicSectionSheaf O F).val).stalk x) :=
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf O F).val).stalk x) :=
   stalkMap (toMeromorphicSectionSheaf O F) x
 
 /-- The map `F_x → 𝒦(F)_x` sends the germ of a section `m` to the germ of the image of
@@ -145,12 +145,12 @@ def toMeromorphicSectionStalk (x : X) :
 theorem toMeromorphicSectionStalk_germ (x : X) (W : Opens X) (hx : x ∈ W)
     (m : ↑(F.val.obj (op W))) :
     toMeromorphicSectionStalk O F x (germ F.val W x hx m) =
-      germ (meromorphicSectionSheaf O F).val W x hx
-        (((toSheafifyModules (totalQuotientSheaf O) (meromorphicSectionPresheaf O F)).app
+      germ (AlgebraicGeometry.meromorphicSectionSheaf O F).val W x hx
+        (((toSheafifyModules (AlgebraicGeometry.totalQuotientSheaf O) (meromorphicSectionPresheaf O F)).app
           (op W)).hom (cofTmul (toTotalQuotient O) F.val W 1 m)) :=
   (stalkMap_germ (toMeromorphicSectionSheaf O F) x W hx m).trans
-    (congrArg (fun y => germ (meromorphicSectionSheaf O F).val W x hx
-      (((toSheafifyModules (totalQuotientSheaf O) (meromorphicSectionPresheaf O F)).app
+    (congrArg (fun y => germ (AlgebraicGeometry.meromorphicSectionSheaf O F).val W x hx
+      (((toSheafifyModules (AlgebraicGeometry.totalQuotientSheaf O) (meromorphicSectionPresheaf O F)).app
         (op W)).hom y)) (toChangeOfRings_app (toTotalQuotient O) F.val W m))
 
 /-- The map `F_x → 𝒦(F)_x` is the comparison map to the stalk of the sectionwise tensor product
@@ -158,18 +158,18 @@ followed by the stalk map of sheafification. -/
 theorem toMeromorphicSectionStalk_eq (x : X) :
     toMeromorphicSectionStalk O F x =
       (stalkMap ((Stacks.PresheafOfModules.ChangeOfRings.restrictScalars (toTotalQuotient O)).map
-          (toSheafifyModules (totalQuotientSheaf O) (meromorphicSectionPresheaf O F))) x).comp
+          (toSheafifyModules (AlgebraicGeometry.totalQuotientSheaf O) (meromorphicSectionPresheaf O F))) x).comp
         (toChangeOfRingsStalk (toTotalQuotient O) F.val x) :=
   stalkMap_comp _ _ x
 
 /-- The two scalar actions on the stalk of `𝒦(F)` — that of `𝒪_x` by restriction of scalars and
 that of `𝒦_x` through the structure map — are compatible. -/
 theorem isScalarTower_stalk_meromorphicSectionSheaf (x : X)
-    [Algebra ↑(O.presheaf.stalk x) ↑((totalQuotientSheaf O).presheaf.stalk x)]
-    (halg : algebraMap ↑(O.presheaf.stalk x) ↑((totalQuotientSheaf O).presheaf.stalk x) =
+    [Algebra ↑(O.presheaf.stalk x) ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x)]
+    (halg : algebraMap ↑(O.presheaf.stalk x) ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x) =
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map (toTotalQuotient O)).hom) :
-    IsScalarTower ↑(O.presheaf.stalk x) ↑((totalQuotientSheaf O).presheaf.stalk x)
-      ↑((presheafOn (meromorphicSectionSheaf O F).val).stalk x) :=
+    IsScalarTower ↑(O.presheaf.stalk x) ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x)
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf O F).val).stalk x) :=
   isScalarTower_of_germ_smul (toTotalQuotient O) x halg fun _ hx r t =>
     (presheafGerm_smul (meromorphicSectionRestrict O F) hx r t).symm
 
@@ -179,17 +179,17 @@ of `F_x` along `𝒪_x → 𝒦_x`; that is, `𝒦(F)_x = 𝒦_x ⊗_{𝒪_x} F_
 theorem isBaseChange_toMeromorphicSectionStalk (x : X) :
     letI := stalkAlgebra (toTotalQuotient O) x
     letI := isScalarTower_stalk_meromorphicSectionSheaf O F x rfl
-    IsBaseChange ↑((totalQuotientSheaf O).presheaf.stalk x)
+    IsBaseChange ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x)
       (toMeromorphicSectionStalk O F x) := by
   let := stalkAlgebra (toTotalQuotient O) x
   let := isScalarTower_stalk_meromorphicSectionSheaf O F x rfl
   refine IsBaseChange.of_equiv
     ((changeOfRingsStalkEquiv (toTotalQuotient O) F.val x rfl).trans
-      (sheafifyModulesStalkEquiv (totalQuotientSheaf O) (meromorphicSectionPresheaf O F) x))
+      (sheafifyModulesStalkEquiv (AlgebraicGeometry.totalQuotientSheaf O) (meromorphicSectionPresheaf O F) x))
     fun m => ?_
   exact (congrArg
-      (sheafifyModulesStalkEquiv (totalQuotientSheaf O) (meromorphicSectionPresheaf O F) x)
-      (one_smul ↑((totalQuotientSheaf O).presheaf.stalk x)
+      (sheafifyModulesStalkEquiv (AlgebraicGeometry.totalQuotientSheaf O) (meromorphicSectionPresheaf O F) x)
+      (one_smul ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x)
         (toChangeOfRingsStalk (toTotalQuotient O) F.val x m))).trans
     (LinearMap.congr_fun (toMeromorphicSectionStalk_eq O F x) m).symm
 
@@ -197,9 +197,9 @@ theorem isBaseChange_toMeromorphicSectionStalk (x : X) :
 `𝒦_x ⊗_{𝒪_x} F_x ≃ 𝒦(F)_x`. -/
 def meromorphicSectionStalkEquiv (x : X) :
     letI := stalkAlgebra (toTotalQuotient O) x
-    TensorProduct ↑(O.presheaf.stalk x) ↑((totalQuotientSheaf O).presheaf.stalk x)
-        ↑((presheafOn F.val).stalk x) ≃ₗ[(totalQuotientSheaf O).presheaf.stalk x]
-      ↑((presheafOn (meromorphicSectionSheaf O F).val).stalk x) :=
+    TensorProduct ↑(O.presheaf.stalk x) ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x)
+        ↑((presheafOn F.val).stalk x) ≃ₗ[(AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x]
+      ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf O F).val).stalk x) :=
   let := stalkAlgebra (toTotalQuotient O) x
   let := isScalarTower_stalk_meromorphicSectionSheaf O F x rfl
   (isBaseChange_toMeromorphicSectionStalk O F x).equiv
@@ -208,8 +208,8 @@ def meromorphicSectionStalkEquiv (x : X) :
 represented, on some neighbourhood of `x`, by a section which is a nonzerodivisor in the local
 ring at every point of that neighbourhood. -/
 abbrev regularGerms (x : X) : Submonoid ↑(O.presheaf.stalk x) :=
-  (O.presheaf.submonoidPresheafOfStalk
-    fun y => nonZeroDivisors ↑(O.presheaf.stalk y)).stalk x
+  (Stacks.TopCat.Presheaf.SubmonoidPresheaf.stalk (O.presheaf.submonoidPresheafOfStalk
+    fun y => nonZeroDivisors ↑(O.presheaf.stalk y)) x)
 
 /-- The germ at `x` of a section of `𝒪` which is a nonzerodivisor in the local ring at every
 point of its domain is a regular germ. -/
@@ -275,12 +275,12 @@ theorem isLocalizedModule_toMeromorphicSectionStalk (x : X) :
   let := stalkAlgebra (toTotalQuotient O) x
   let := isScalarTower_stalk_meromorphicSectionSheaf O F x rfl
   have hloc : IsLocalization (regularGerms O x)
-      ↑((totalQuotientSheaf O).presheaf.stalk x) :=
+      ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x) :=
     Stacks.Presheaf.Localization.isLocalization_stalk_localizationSheaf
       ⟨X, O.presheaf, O.presheaf.submonoidPresheafOfStalk
         fun y => nonZeroDivisors ↑(O.presheaf.stalk y)⟩ x
   exact (isLocalizedModule_iff_isBaseChange (regularGerms O x)
-    ↑((totalQuotientSheaf O).presheaf.stalk x) (toMeromorphicSectionStalk O F x)).mpr
+    ↑((AlgebraicGeometry.totalQuotientSheaf O).presheaf.stalk x) (toMeromorphicSectionStalk O F x)).mpr
       (isBaseChange_toMeromorphicSectionStalk O F x)
 
 /-- **Local normal form of a meromorphic section.** Every germ of a meromorphic section of `F`
@@ -288,7 +288,7 @@ at `x` has a denominator: a germ `b` of a regular section of `𝒪` and a germ `
 `F` with `b • z` the image of `a`. This is the statement `z = a / b` with `b` a nonzerodivisor,
 read in the stalk. -/
 theorem exists_regularGerm_smul_eq (x : X)
-    (z : ↑((presheafOn (meromorphicSectionSheaf O F).val).stalk x)) :
+    (z : ↑((presheafOn (AlgebraicGeometry.meromorphicSectionSheaf O F).val).stalk x)) :
     ∃ b ∈ regularGerms O x, ∃ a : ↑((presheafOn F.val).stalk x),
       b • z = toMeromorphicSectionStalk O F x a := by
   have := isLocalizedModule_toMeromorphicSectionStalk O F

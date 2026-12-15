@@ -30,12 +30,14 @@ its consequence for total tensor complexes. It is the identification that lets a
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 /-- Base change of modules along an algebra, `X ↦ D ⊗_C X`, with the module structure over `D`
 acting on the left factor. -/
@@ -349,3 +351,4 @@ def modelComplexRestrictIso :
 end Pushout
 
 end RingTheory.TorIndependence
+end Stacks

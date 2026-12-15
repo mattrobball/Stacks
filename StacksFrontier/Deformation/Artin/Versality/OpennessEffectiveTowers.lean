@@ -38,9 +38,10 @@ transition maps of the tower, as an effective system of Stacks 0CXT is.
 * [Stacks Project, Tag 0CXT](https://stacks.math.columbia.edu/tag/0CXT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -54,17 +55,17 @@ representable by algebraic spaces, satisfying (RS*) and limit preserving, in whi
 first-order thickenings over affine opens of `S` map compatibly to one object over a first-order
 thickening. Then `𝒳` satisfies openness of versality. -/
 theorem isOpenVersality_of_hasWeaklyEffectiveThickeningTowers [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (h1 : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (h2 : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (h3 : IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (h4 : HasWeaklyEffectiveThickeningTowers B S hS 𝒳.val.p IsAffineOpen) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_hasLocalRetractions B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids h2
     (hasLocalRetractions_of_hasRepresentableDiagonal B S hS 𝒳 h1
@@ -79,17 +80,17 @@ representable by algebraic spaces, satisfying (RS*) and limit preserving, in whi
 first-order thickenings over affine opens of `S` are effective. Then `𝒳` satisfies openness of
 versality. -/
 theorem isOpenVersality_of_hasEffectiveThickeningTowers [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (h1 : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (h2 : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (h3 : IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (h4 : HasEffectiveThickeningTowers B S hS 𝒳.val.p IsAffineOpen) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_hasWeaklyEffectiveThickeningTowers B S hS 𝒳 h1 h2 h3
     (HasEffectiveThickeningTowers.weaklyEffective B S hS 𝒳.val.p h4)
@@ -97,3 +98,4 @@ theorem isOpenVersality_of_hasEffectiveThickeningTowers [IsLocallyNoetherian S]
 end Deformation.Artin
 
 end
+end Stacks

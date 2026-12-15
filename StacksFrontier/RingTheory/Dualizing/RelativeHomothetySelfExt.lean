@@ -25,7 +25,8 @@ a nonzero shift of itself, at least when `K` is bounded below.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Dualizing
 
@@ -158,3 +159,4 @@ theorem isIso_relativeHomothety_iff_selfExt (K : DerivedCategory (ModuleCat.{u} 
 end
 
 end Dualizing
+end Stacks

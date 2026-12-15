@@ -25,6 +25,7 @@ of abelian groups with surjective comparison maps is acyclic (0AAT).
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-!
@@ -50,7 +51,7 @@ The cycles `(Z^{-1}_i)` are an extension of `(H^{-1}_i)` by the boundaries, a qu
 for the limit complex, whose homology isomorphism is the comparison map.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v w
 
@@ -146,7 +147,7 @@ noncomputable def comparisonHomologyLimit {A B C : ℕᵒᵖ ⥤ Ab.{v}}
 
 /-- An essentially constant tower of abelian groups is Mittag-Leffler. -/
 lemma isMittagLeffler_of_isEssentiallyConstantPro (F : ℕᵒᵖ ⥤ Ab.{v})
-    (h : EssentiallyConstantPro.IsEssentiallyConstantPro F) : (F ⋙ forget Ab).IsMittagLeffler := by
+    (h : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro F) : (F ⋙ forget Ab).IsMittagLeffler := by
   obtain ⟨c, i, s, hs⟩ := h
   rw [Functor.isMittagLeffler_iff_subset_range_comp]
   intro j
@@ -393,7 +394,7 @@ lemma cycles_isMittagLeffler {A_neg2 A_neg1 A_0 : ℕᵒᵖ ⥤ Ab.{v}}
     (d_neg2 : A_neg2 ⟶ A_neg1) (d_neg1 : A_neg1 ⟶ A_0)
     (h_neg1 : ∀ i, d_neg2.app i ≫ d_neg1.app i = 0)
     (hML_neg2 : (A_neg2 ⋙ forget Ab).IsMittagLeffler)
-    (hEC : EssentiallyConstantPro.IsEssentiallyConstantPro
+    (hEC : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro
         (homologyInvSystem d_neg2 d_neg1 h_neg1)) :
     (cycles d_neg2 d_neg1 h_neg1 ⋙ forget Ab).IsMittagLeffler :=
   isMittagLeffler_of_shortExact _ (shortExact_kernel_ι (projection d_neg2 d_neg1 h_neg1))
@@ -538,7 +539,7 @@ theorem isIso_comparisonHomologyLimit_of_isMittagLeffler
     (h_0 : ∀ i, d_neg1.app i ≫ d_0.app i = 0)
     (hML_neg2 : (A_neg2 ⋙ forget Ab).IsMittagLeffler)
     (hML_neg1 : (A_neg1 ⋙ forget Ab).IsMittagLeffler)
-    (hEC : EssentiallyConstantPro.IsEssentiallyConstantPro
+    (hEC : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro
       (homologyInvSystem d_neg2 d_neg1 h_neg1)) :
     IsIso (comparisonHomologyLimit d_neg1 d_0 h_0) := by
   have hZ := cycles_isMittagLeffler d_neg2 d_neg1 h_neg1 hML_neg2 hEC
@@ -559,7 +560,7 @@ the comparison maps `K^n_β → lim_{γ < β} K^n_γ` are surjective for every `
 and `n`, then the limit complex `lim_{β < α} K_β` is acyclic.
 -/
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w w'
 
@@ -932,3 +933,4 @@ theorem acyclic_limit_of_acyclic_of_surjective (α : Ordinal.{u})
     (OrdinalInverseSystem.acyclic_limit_below K hAcyclic hs)
 
 end
+end Stacks

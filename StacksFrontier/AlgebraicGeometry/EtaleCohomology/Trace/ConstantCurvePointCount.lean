@@ -36,19 +36,19 @@ namespace Stacks.EtaleCohomology
 
 /-- A morphism `φ` of a curve with `Ψ ≫ φ = F^e` for an automorphism `Ψ` is not constant. -/
 theorem not_constant_of_iso_comp_eq_absoluteFrobeniusPow {Ω : Type u} [Field Ω] {C : Scheme.{u}}
-    (g : C ⟶ Spec (.of Ω)) [IsCurve Ω g] (p : ℕ) [Fact p.Prime] (hC : IsInCharacteristic C p)
-    (e : ℕ) (φ : C ⟶ C) (Ψ : C ≅ C) (hΨ : Ψ.hom ≫ φ = absoluteFrobeniusPow C p hC e) :
+    (g : C ⟶ Spec (.of Ω)) [AlgebraicGeometry.IsCurve Ω g] (p : ℕ) [Fact p.Prime] (hC : IsInCharacteristic C p)
+    (e : ℕ) (φ : C ⟶ C) (Ψ : C ≅ C) (hΨ : Ψ.hom ≫ φ = AlgebraicGeometry.absoluteFrobeniusPow C p hC e) :
     ¬ ∃ y : C, ∀ x : C, φ.base x = y := by
   rintro ⟨y, hy⟩
   have hall : ∀ x : C, x = y := fun x => by
-    have h := absoluteFrobeniusPow_base_apply C p hC e x
+    have h := AlgebraicGeometry.absoluteFrobeniusPow_base_apply C p hC e x
     rw [← hΨ, Scheme.Hom.comp_base, TopCat.comp_app] at h
     rw [← h]
     exact hy _
   have : Subsingleton (C : Type u) := ⟨fun a b => (hall a).trans (hall b).symm⟩
   have : DiscreteTopology (C : Type u) := Subsingleton.discreteTopology
   have hle := topologicalKrullDim_zero_of_discreteTopology (C : Type u)
-  rw [IsCurve.topologicalKrullDim_eq_one g] at hle
+  rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one g] at hle
   norm_num at hle
 
 section Pow
@@ -61,14 +61,14 @@ variable {k : Type u} [Field k] [Fintype k] (Y : Over (Spec (.of k))) (kbar : Ty
 theorem galoisBaseChange_comp_geometricFrobeniusBaseChangePow (m : ℕ) (τ : kbar ≃ₐ[k] kbar)
     (hτ : ∀ x : kbar, τ x = x ^ p ^ (q * m)) :
     galoisBaseChange Y kbar τ ≫ geometricFrobeniusBaseChangePow Y kbar p q hcard m =
-      absoluteFrobeniusPow (fieldBaseChange Y kbar) p
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange Y kbar) p
         (isInCharacteristic_fieldBaseChange Y kbar p) (q * m) := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, geometricFrobeniusBaseChangePow_fst, galoisBaseChange_comp_fst_assoc,
-      absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_of_over Y)]
+      AlgebraicGeometry.absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_of_over Y)]
   · rw [Category.assoc, geometricFrobeniusBaseChangePow_snd, galoisBaseChange_comp_snd,
-      absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_specAlgebraMap k kbar p),
-      specMap_eq_absoluteFrobeniusPow τ.toAlgHom.toRingHom p (q * m)
+      AlgebraicGeometry.absoluteFrobeniusPow_naturality _ p _ (isInCharacteristic_specAlgebraMap k kbar p),
+      AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow τ.toAlgHom.toRingHom p (q * m)
         (isInCharacteristic_specAlgebraMap k kbar p) (fun a ↦ hτ a)]
 
 omit [Fact p.Prime] [CharP k p] in
@@ -82,7 +82,7 @@ theorem arithmeticFrobenius_pow_apply [ExpChar kbar p] [PerfectRing kbar p] (m :
         ← pow_add, Nat.mul_succ, add_comm]
 
 variable [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
-  [IsCurve kbar (pullback.snd Y.hom (specAlgebraMap k kbar))]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd Y.hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd Y.hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd Y.hom (specAlgebraMap k kbar))]
 
@@ -102,7 +102,7 @@ theorem natCast_natCard_fixedSections_geometricFrobeniusBaseChangePow (m : ℕ) 
   have hC := isInCharacteristic_fieldBaseChange Y kbar p
   let Ψ := galoisBaseChangeIso Y kbar (arithmeticFrobenius k kbar p q hcard ^ m)
   have hΨ : Ψ.hom ≫ geometricFrobeniusBaseChangePow Y kbar p q hcard m =
-      absoluteFrobeniusPow (fieldBaseChange Y kbar) p hC (q * m) :=
+      AlgebraicGeometry.absoluteFrobeniusPow (fieldBaseChange Y kbar) p hC (q * m) :=
     galoisBaseChange_comp_geometricFrobeniusBaseChangePow Y kbar p q hcard m _
       (arithmeticFrobenius_pow_apply kbar p q hcard m)
   have hq : 0 < q * m := Nat.mul_pos (Nat.pos_of_ne_zero (ne_zero_of_card_eq_pow hcard))
@@ -113,7 +113,7 @@ theorem natCast_natCard_fixedSections_geometricFrobeniusBaseChangePow (m : ℕ) 
   have h := weilTraceInput kbar p (isAlgebraic_zmod_of_finite k kbar p) (fieldBaseChange Y kbar)
     (pullback.snd Y.hom (specAlgebraMap k kbar))
     (geometricFrobeniusBaseChangePow Y kbar p q hcard m) w hnc (q * m) hq hC Ψ hΨ ℓ n hℓ hn
-  have hdeg := degreeOver_eq_pow_of_comp_eq_absoluteFrobeniusPow (k := kbar) p
+  have hdeg := AlgebraicGeometry.degreeOver_eq_pow_of_comp_eq_absoluteFrobeniusPow (k := kbar) p
     (pullback.snd Y.hom (specAlgebraMap k kbar)) hC
     (geometricFrobeniusBaseChangePow Y kbar p q hcard m) w hnc (q * m) hq Ψ hΨ
   rw [hdeg] at h
@@ -173,8 +173,8 @@ theorem natCard_fixedSections_geometricFrobeniusBaseChangePow (m : ℕ) (K : Int
   have hKc : IsInCharacteristic (Spec (.of K)) p := isInCharacteristic_specAlgebraMap k K p
   have hY : IsInCharacteristic Y.left p := isInCharacteristic_of_over Y
   have hepi := epi_SpecMap_algebraMap_of_field K kbar
-  have hFK : absoluteFrobeniusPow (Spec (.of K)) p hKc (q * m) = 𝟙 _ := by
-    rw [← specMap_eq_absoluteFrobeniusPow (RingHom.id K) p (q * m) hKc (fun a => by
+  have hFK : AlgebraicGeometry.absoluteFrobeniusPow (Spec (.of K)) p hKc (q * m) = 𝟙 _ := by
+    rw [← AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow (RingHom.id K) p (q * m) hKc (fun a => by
       rw [RingHom.id_apply, ← hK, FiniteField.pow_card])]
     exact Spec.map_id _
   let Φ : fieldValuedPoints Y.hom K → fixedSections (pullback.snd Y.hom (specAlgebraMap k kbar))
@@ -182,7 +182,7 @@ theorem natCard_fixedSections_geometricFrobeniusBaseChangePow (m : ℕ) (K : Int
     ⟨fieldValuedPointLift Y kbar K b, fieldValuedPointLift_snd Y kbar K b, by
       refine pullback.hom_ext ?_ ?_
       · rw [Category.assoc, geometricFrobeniusBaseChangePow_fst, fieldValuedPointLift_fst_assoc,
-          ← absoluteFrobeniusPow_naturality b.val p hKc hY, hFK, Category.id_comp,
+          ← AlgebraicGeometry.absoluteFrobeniusPow_naturality b.val p hKc hY, hFK, Category.id_comp,
           fieldValuedPointLift_fst]
       · rw [Category.assoc, geometricFrobeniusBaseChangePow_snd]⟩
   refine (Nat.card_eq_of_bijective Φ ⟨fun b b' hbb => ?_, fun s => ?_⟩).symm
@@ -191,9 +191,9 @@ theorem natCard_fixedSections_geometricFrobeniusBaseChangePow (m : ℕ) (K : Int
     exact Subtype.ext ((cancel_epi _).1 h)
   · set a := s.val ≫ pullback.fst Y.hom (specAlgebraMap k kbar) with ha_def
     have hfix : Spec.map (CommRingCat.ofHom (iterateFrobenius kbar p (q * m))) ≫ a = a := by
-      rw [specMap_eq_absoluteFrobeniusPow (iterateFrobenius kbar p (q * m)) p (q * m) hk
+      rw [AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow (iterateFrobenius kbar p (q * m)) p (q * m) hk
           (fun z => by rw [iterateFrobenius_def]),
-        absoluteFrobeniusPow_naturality a p hk hY, ha_def, Category.assoc,
+        AlgebraicGeometry.absoluteFrobeniusPow_naturality a p hk hY, ha_def, Category.assoc,
         ← geometricFrobeniusBaseChangePow_fst Y kbar p q hcard m, ← Category.assoc, s.property.2]
     have hstr : a ≫ Y.hom = specAlgebraMap k kbar := by
       rw [ha_def, Category.assoc, pullback.condition, ← Category.assoc, s.property.1,

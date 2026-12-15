@@ -35,9 +35,10 @@ comparison hold for it.
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -172,3 +173,4 @@ theorem restrictionBaseChangeIsoGeneral_inv_app_q_obj
 end Dualizing
 
 end
+end Stacks

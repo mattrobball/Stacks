@@ -33,47 +33,49 @@ quasi-coherent because its restriction is (`AlgebraicGeometry.Stack.FibredDenseS
 * [Stacks Project, Tag 0H0E](https://stacks.math.columbia.edu/tag/0H0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (M : Space.QuasicoherentModule C S hS G)
 
 /-- **Condition (8) of Stacks 0H0E for `(T, a) ↦ Γ(T, a^*𝒢)`**: it is the restriction to the affine
 points of a quasi-coherent module on the pointwise quotient `[U/_pR]`. -/
 theorem exists_quasicoherent_pointModuleSheaf :
-    ∃ h : Presheaf.IsSheaf (AffineCategory.siteKindRingedSite C S hS (presheafOfGroupoids
+    ∃ h : Presheaf.IsSheaf (AffineCategory.siteKindRingedSite C S hS (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-        (isFiberedInGroupoids_presheafOfGroupoids _) .fppf).J (pointModuleSheaf G M).val.presheaf,
-      letI := AffineCategory.isDenseSubsite_inclusion_siteKind C S hS (presheafOfGroupoids
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf).J (pointModuleSheaf G M).val.presheaf,
+      letI := AffineCategory.isDenseSubsite_inclusion_siteKind C S hS (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-        (isFiberedInGroupoids_presheafOfGroupoids _) .fppf
-      ∃ G₀ : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS (presheafOfGroupoids
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf
+      ∃ G₀ : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS (CategoryTheory.presheafOfGroupoids
           (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-          (isFiberedInGroupoids_presheafOfGroupoids _) .fppf),
-        G₀.IsQuasicoherentOnSite ∧
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf),
+        (SheafOfModules.IsQuasicoherentOnSite G₀) ∧
           Nonempty ((Stacks.DenseSubsiteModules.moduleRestriction
-            (AffineCategory.siteKindRingedSite C S hS (presheafOfGroupoids
+            (AffineCategory.siteKindRingedSite C S hS (CategoryTheory.presheafOfGroupoids
               (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-              (isFiberedInGroupoids_presheafOfGroupoids _) .fppf).J
-            (BigFppfOver.associatedTopology C S hS (presheafOfGroupoids
+              (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf).J
+            (BigFppfOver.associatedTopology C S hS (CategoryTheory.presheafOfGroupoids
               (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf)
-            (AffineCategory.inclusion C S hS (presheafOfGroupoids
+            (AffineCategory.inclusion C S hS (CategoryTheory.presheafOfGroupoids
               (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-            (FibredSite.ringStructureSheafCore C S hS (presheafOfGroupoids
+            (FibredSite.ringStructureSheafCore C S hS (CategoryTheory.presheafOfGroupoids
               (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-              (isFiberedInGroupoids_presheafOfGroupoids _) .fppf)).obj G₀ ≅
+              (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf)).obj G₀ ≅
             (⟨(pointModuleSheaf G M).val, h⟩ : SheafOfModules.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf (AffineCategory.siteKindRingedSite C S hS
-                (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-                (isFiberedInGroupoids_presheafOfGroupoids _) .fppf).O))) :=
-  ((AffineCategory.tfae_isQuasicoherent C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+                (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+                (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf).O))) :=
+  ((AffineCategory.tfae_isQuasicoherent C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
     (pointModuleSheaf G M)) _ List.mem_cons_self _
     (List.mem_cons_of_mem _ <| List.mem_cons_of_mem _ <| List.mem_cons_of_mem _ <|
       List.mem_cons_of_mem _ <| List.mem_cons_of_mem _ <| List.mem_cons_of_mem _ <|
@@ -82,12 +84,12 @@ theorem exists_quasicoherent_pointModuleSheaf :
 
 /-- The quasi-coherent module on `[U/_pR]` extending `(T, a) ↦ Γ(T, a^*𝒢)`. -/
 def pointwiseModule : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-    (isFiberedInGroupoids_presheafOfGroupoids _) .fppf) :=
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) .fppf) :=
   (exists_quasicoherent_pointModuleSheaf G M).choose_spec.choose
 
 /-- The module `pointwiseModule` on `[U/_pR]` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_pointwiseModule : (pointwiseModule G M).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_pointwiseModule : (SheafOfModules.IsQuasicoherentOnSite (pointwiseModule G M)) :=
   (exists_quasicoherent_pointModuleSheaf G M).choose_spec.choose_spec.1
 
 /-- The identification of the restriction of `pointwiseModule` to the affine points with
@@ -98,7 +100,7 @@ def pointwiseModuleAffineIso :=
 /-- The morphism `[U/_pR] ⟶ [U/R]` is a dense subsite for the fppf topologies. -/
 instance : (pointwiseToQuotientStack G).IsDenseSubsite
     (BigFppfOver.associatedTopology C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf)
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf)
     (BigFppfOver.associatedTopology C S hS (quotientStack G).p .fppf) :=
   isDenseSubsite_pointwiseToQuotientStack G
 
@@ -106,7 +108,7 @@ instance : (pointwiseToQuotientStack G).IsDenseSubsite
 abbrev pointwiseRestriction :=
   Stacks.DenseSubsiteModules.moduleRestriction
     (BigFppfOver.associatedTopology C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf)
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p .fppf)
     (BigFppfOver.associatedTopology C S hS (quotientStack G).p .fppf) (pointwiseToQuotientStack G)
     (FibredSite.ringStructureSheafCore C S hS (quotientStack G).p
       (isFiberedInGroupoids_quotientStack G) .fppf)
@@ -123,9 +125,9 @@ def quotientStackModuleOfGroupoid : QuotientStackModules G :=
 
 /-- The module `quotientStackModuleOfGroupoid` on `[U/R]` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_quotientStackModuleOfGroupoid :
-    (quotientStackModuleOfGroupoid G M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (quotientStackModuleOfGroupoid G M)) :=
   FibredDenseSubsite.isQuasicoherentOnSite_of_moduleRestriction _ (quotientStack G).p
-    (isFiberedInGroupoids_presheafOfGroupoids _) (isFiberedInGroupoids_quotientStack G)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) (isFiberedInGroupoids_quotientStack G)
     (pointwiseToQuotientStack G) _ _ _ _
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((pointwiseRestriction G).objObjPreimageIso (pointwiseModule G M)).symm
@@ -134,3 +136,4 @@ theorem isQuasicoherentOnSite_quotientStackModuleOfGroupoid :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

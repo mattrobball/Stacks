@@ -71,10 +71,10 @@ def pointMap : Spec (.of S) ⟶ Spec (.of k[X]) :=
   Spec.map (CommRingCat.ofHom (aeval (R := k) c).toRingHom)
 
 /-- The base change `Z_S = Z ×_k Spec S`. -/
-abbrev baseChange : Scheme.{u} := pullback f (Spec.map (CommRingCat.ofHom (algebraMap k S)))
+abbrev baseChange : Scheme.{u} := Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k S)))
 
 /-- **The cyclic cover** `X = 𝕃 ×_{𝔸¹_k} Spec S`, i.e. `Spec_{Z_S}(Sym(L_S)/(φ - c))`. -/
-abbrev cover : Scheme.{u} := pullback (rootMap f φ) (pointMap S c)
+abbrev cover : Scheme.{u} := Limits.pullback (rootMap f φ) (pointMap S c)
 
 /-- `𝕃 ⟶ 𝔸¹_k ⟶ Spec k` is the structure morphism of `𝕃`. -/
 theorem rootMap_comp : rootMap f φ ≫ Spec.map (CommRingCat.ofHom (algebraMap k k[X])) =

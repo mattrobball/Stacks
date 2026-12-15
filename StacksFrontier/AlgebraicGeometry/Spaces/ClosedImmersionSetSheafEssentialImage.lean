@@ -101,17 +101,19 @@ whole cofinal system and the colimit collapses.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-! ### Refining a neighbourhood away from the closed subspace -/
@@ -202,7 +204,7 @@ theorem nonempty_isTerminal_smallEtaleDirectImage_obj_of_chartPreimage_eq_empty 
     SmallEtale.bot_mem_topology B S hS Z.obj _
       (isEmpty_smallBaseChange_of_disjoint_range B S hS i hi V hV)
   exact ⟨(G.isTerminalOfBotCover _ hbot).ofIso
-    ((Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op V)).mapIso
+    ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op V)).mapIso
       ((smallEtaleDirectImageIsoSheafPushforward B S hS i hi).app G)).symm⟩
 
 /-! ### The essential-image clause of Stacks 04E5, part (1) -/
@@ -234,10 +236,10 @@ theorem smallEtalePushforward_essImage_iff_of_isClosedImmersion (i : Z ⟶ X)
   · rintro ⟨G, ⟨e⟩⟩ V hV
     exact ⟨((nonempty_isTerminal_smallEtaleDirectImage_obj_of_chartPreimage_eq_empty
       B S hS i hi.rep G V hV).some).ofIso
-        ((Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op V)).mapIso e)⟩
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) (op V)).mapIso e)⟩
   · intro h
     have hiso : IsIso ((smallToposMorphismTypeU B S hS i).adj.unit.app F) := by
-      refine (GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff _).1
+      refine (CategoryTheory.GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff _).1
         (isConservativeFamilyOfPoints_etaleSitePoint B S hS X.obj X.property) _ fun x ↦ ?_
       by_cases hx : x.image ∈ Set.range (pointsMap B S hS Z.obj i.hom)
       · obtain ⟨z, rfl⟩ := exists_geometricPoint_map_eq_of_mem_range B S hS i hi x hx
@@ -256,3 +258,4 @@ theorem smallEtalePushforward_essImage_iff_of_isClosedImmersion (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

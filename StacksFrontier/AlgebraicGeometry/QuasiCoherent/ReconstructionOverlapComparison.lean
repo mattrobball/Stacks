@@ -100,13 +100,15 @@ unfold definitionally once per index and per conjunct.
 * [Stacks Project, Lemma 17.16.3 (Tag 01CD)](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- One object is named through two chains of definitions — the structure sheaf of a scheme as
 `AlgebraicGeometry.Scheme.ringCatSheaf` and as
@@ -128,21 +130,21 @@ Two steps.  The inverse image moves past the tensor product by [Stacks, Tag 01CD
 left-hand factor held fixed, which is
 `AlgebraicGeometry.tensorLeftFunctorCompPullback`; then the two inverse images compose, by
 `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
-def pullbackTensorFunctorPullbackIso {S V W : Scheme.{u}} (g : V ⟶ S) (q : W ⟶ V)
+def pullbackTensorFunctorPullbackIso {S V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ S) (q : W ⟶ V)
     (L : SheafOfModules.{u} V.ringCatSheaf) :
-    pullbackTensorFunctor g L ⋙ Scheme.Modules.pullback q ≅
-      pullbackTensorFunctor (q ≫ g) ((Scheme.Modules.pullback q).obj L) :=
+    pullbackTensorFunctor g L ⋙ AlgebraicGeometry.Scheme.Modules.pullback q ≅
+      pullbackTensorFunctor (q ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback q).obj L) :=
   Functor.isoWhiskerLeft
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent S.ringCatSheaf) ⋙
-        Scheme.Modules.pullback g)
+        AlgebraicGeometry.Scheme.Modules.pullback g)
       (tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
           V.ringCatSheaf.property L) ≪≫
     Functor.isoWhiskerLeft (ObjectProperty.ι (SheafOfModules.isQuasicoherent S.ringCatSheaf))
-      (Functor.isoWhiskerRight (Scheme.Modules.pullbackComp q g)
+      (Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackComp q g)
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨W.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ W.presheaf
             (forget₂ CommRingCat RingCat) W.ringCatSheaf.property⟩).obj
-          ((Scheme.Modules.pullback q).obj L)))
+          ((AlgebraicGeometry.Scheme.Modules.pullback q).obj L)))
 
 /-- **Restriction of quasi-coherent modules to an open, read in all modules, is the inverse
 image along the inclusion.**  The restriction functor
@@ -151,17 +153,17 @@ image along the inclusion.**  The restriction functor
 `CategoryTheory.ObjectProperty.liftCompιIso` cancels the lift against the inclusion, and
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback` identifies restriction along an
 open immersion with the inverse image. -/
-def quasicoherentRestrictionCompIotaIsoPullback {Y : Scheme.{u}} (V : Y.Opens) :
+def quasicoherentRestrictionCompIotaIsoPullback {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens) :
     quasicoherentRestriction V.ι ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) ⋙
-        Scheme.Modules.pullback V.ι :=
+        AlgebraicGeometry.Scheme.Modules.pullback V.ι :=
   (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).liftCompιIso
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) ⋙
-        Scheme.Modules.restrictFunctor V.ι)
-      (fun M ↦ Scheme.Modules.isQuasicoherent_restrictFunctor V.ι M.obj) ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι)
+      (fun M ↦ AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor V.ι M.obj) ≪≫
     Functor.isoWhiskerLeft (ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf))
-      (Scheme.Modules.restrictFunctorIsoPullback V.ι)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι)
 
 /-! ### The per-chart calculation -/
 
@@ -186,7 +188,7 @@ apply; the inverse image along `k` is moved inside by
 `AlgebraicGeometry.pullbackTensorFunctorPullbackIso`; and the remaining restriction to `U` is
 absorbed into the target by
 `AlgebraicGeometry.pullbackTensorFunctorQuasicoherentRestrictIso`. -/
-def pullbackTensorFunctorIsoOfChartIso {X Y : Scheme.{u}}
+def pullbackTensorFunctorIsoOfChartIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     {V : Y.Opens} {U : X.Opens}
@@ -196,26 +198,26 @@ def pullbackTensorFunctorIsoOfChartIso {X Y : Scheme.{u}}
     (α : E ⋙ quasicoherentRestriction V.ι ≅ quasicoherentRestriction U.ι ⋙ F)
     (β : F ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f.hom L)
-    {W : Scheme.{u}} (k : W ⟶ V.toScheme) (c : W ⟶ Y) (b : W ⟶ X)
+    {W : AlgebraicGeometry.Scheme.{u}} (k : W ⟶ V.toScheme) (c : W ⟶ Y) (b : W ⟶ X)
     (hc : k ≫ V.ι = c) (hb : (k ≫ f.hom) ≫ U.ι = b) :
     E ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) ⋙
-        Scheme.Modules.pullback c ≅
-      pullbackTensorFunctor b ((Scheme.Modules.pullback k).obj L) := by
+        AlgebraicGeometry.Scheme.Modules.pullback c ≅
+      pullbackTensorFunctor b ((AlgebraicGeometry.Scheme.Modules.pullback k).obj L) := by
   subst hc hb
   exact Functor.isoWhiskerLeft E (Functor.isoWhiskerLeft
         (ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf))
-        (Scheme.Modules.pullbackComp k V.ι).symm) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp k V.ι).symm) ≪≫
     Functor.isoWhiskerLeft E (Functor.isoWhiskerRight
-      (quasicoherentRestrictionCompIotaIsoPullback V).symm (Scheme.Modules.pullback k)) ≪≫
+      (quasicoherentRestrictionCompIotaIsoPullback V).symm (AlgebraicGeometry.Scheme.Modules.pullback k)) ≪≫
     Functor.isoWhiskerRight α
       (ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ⋙
-        Scheme.Modules.pullback k) ≪≫
+        AlgebraicGeometry.Scheme.Modules.pullback k) ≪≫
     Functor.isoWhiskerLeft (quasicoherentRestriction U.ι)
-      (Functor.isoWhiskerRight β (Scheme.Modules.pullback k)) ≪≫
+      (Functor.isoWhiskerRight β (AlgebraicGeometry.Scheme.Modules.pullback k)) ≪≫
     Functor.isoWhiskerLeft (quasicoherentRestriction U.ι)
       (pullbackTensorFunctorPullbackIso f.hom k L) ≪≫
     pullbackTensorFunctorQuasicoherentRestrictIso U (k ≫ f.hom)
-      ((Scheme.Modules.pullback k).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback k).obj L)
 
 /-! ### The comparison isomorphism on an overlap -/
 
@@ -234,7 +236,7 @@ the isomorphism is the composite of one computation with the inverse of the othe
 This is the hypothesis `θ` of
 `AlgebraicGeometry.eq_of_iso_pullbackTensorFunctor_of_range_subset`; its other hypothesis is
 `AlgebraicGeometry.range_subset_coe_of_comp_ι`. -/
-def pullbackTensorFunctorOverlapIso {X Y : Scheme.{u}}
+def pullbackTensorFunctorOverlapIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     {V₁ V₂ : Y.Opens} {U₁ U₂ : X.Opens}
@@ -253,10 +255,10 @@ def pullbackTensorFunctorOverlapIso {X Y : Scheme.{u}}
       pullbackTensorFunctor f₂.hom L₂) :
     pullbackTensorFunctor
         (Y.homOfLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁) ≫ f₁.hom ≫ U₁.ι)
-        ((Scheme.Modules.pullback (Y.homOfLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁))).obj L₁) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Y.homOfLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁))).obj L₁) ≅
       pullbackTensorFunctor
         (Y.homOfLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂) ≫ f₂.hom ≫ U₂.ι)
-        ((Scheme.Modules.pullback (Y.homOfLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂))).obj L₂) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (Y.homOfLE (inf_le_right : V₁ ⊓ V₂ ≤ V₂))).obj L₂) :=
   (pullbackTensorFunctorIsoOfChartIso E f₁ L₁ α₁ β₁
       (Y.homOfLE (inf_le_left : V₁ ⊓ V₂ ≤ V₁)) (V₁ ⊓ V₂).ι _
       (Y.homOfLE_ι _) (Category.assoc _ _ _)).symm ≪≫
@@ -272,12 +274,12 @@ def pullbackTensorFunctorOverlapIso {X Y : Scheme.{u}}
 This is the second hypothesis of
 `AlgebraicGeometry.eq_of_iso_pullbackTensorFunctor_of_range_subset` for the chart map
 `b = (inclusion ≫ f.hom) ≫ U.ι`, which factors through `U.ι` by construction. -/
-theorem range_subset_coe_of_comp_ι {X W : Scheme.{u}} {U : X.Opens} (a : W ⟶ U.toScheme)
+theorem range_subset_coe_of_comp_ι {X W : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (a : W ⟶ U.toScheme)
     (b : W ⟶ X) (hb : a ≫ U.ι = b) : Set.range b ⊆ (U : Set X) := by
   subst hb
-  rw [← Scheme.Opens.range_ι]
+  rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
   rintro z ⟨x, rfl⟩
-  exact ⟨a x, (Scheme.Hom.comp_apply _ _ _).symm⟩
+  exact ⟨a x, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm⟩
 
 /-- **Two open immersions with isomorphic inverse-image-and-tensor functors have the same
 image.**  Let `W` be quasi-compact, let `S` be quasi-compact and quasi-separated, let
@@ -288,9 +290,9 @@ image.**  Let `W` be quasi-compact, let `S` be quasi-compact and quasi-separated
 image in a quasi-compact open from one morphism to the other.  Because `g` is an open immersion
 out of a quasi-compact scheme its own image *is* such an open, so applying that lemma to it
 gives one containment, and applying it to `g'` gives the other. -/
-theorem range_eq_of_iso_pullbackTensorFunctor {W S : Scheme.{u}} [CompactSpace W]
-    [CompactSpace S] [QuasiSeparatedSpace S] (g g' : W ⟶ S) [IsOpenImmersion g]
-    [IsOpenImmersion g'] (N N' : SheafOfModules.{u} W.ringCatSheaf)
+theorem range_eq_of_iso_pullbackTensorFunctor {W S : AlgebraicGeometry.Scheme.{u}} [CompactSpace W]
+    [CompactSpace S] [QuasiSeparatedSpace S] (g g' : W ⟶ S) [AlgebraicGeometry.IsOpenImmersion g]
+    [AlgebraicGeometry.IsOpenImmersion g'] (N N' : SheafOfModules.{u} W.ringCatSheaf)
     [Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N]
     [Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N']
     (θ : pullbackTensorFunctor g N ≅ pullbackTensorFunctor g' N') :
@@ -309,7 +311,7 @@ The comparison isomorphism `AlgebraicGeometry.pullbackTensorFunctorOverlapIso` i
 `AlgebraicGeometry.range_subset_of_iso_pullbackTensorFunctor`; that the first chart map lands in
 `U₁` is `AlgebraicGeometry.range_subset_coe_of_comp_ι`, and the restrictions of the `Lₐ` to the
 overlap are invertible by [Stacks, Tag 0B8L]. -/
-theorem range_subset_of_chartIso_overlap {X Y : Scheme.{u}} [CompactSpace X]
+theorem range_subset_of_chartIso_overlap {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X]
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -351,7 +353,7 @@ Both chart maps are open immersions, being a composite of an inclusion of opens,
 and an inclusion of opens, so
 `AlgebraicGeometry.range_eq_of_iso_pullbackTensorFunctor` applies to the comparison isomorphism
 `AlgebraicGeometry.pullbackTensorFunctorOverlapIso`. -/
-theorem range_eq_of_chartIso_overlap {X Y : Scheme.{u}} [CompactSpace X]
+theorem range_eq_of_chartIso_overlap {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X]
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -398,23 +400,23 @@ hypothesis of the rigidity theorem
 The isomorphism is `AlgebraicGeometry.pullbackTensorFunctorOverlapIso` and the equality of
 images is `AlgebraicGeometry.range_eq_of_chartIso_overlap`; the overlap is quasi-compact because
 the `V i` are and `Y` is quasi-separated. -/
-theorem exists_iso_pullbackTensorFunctor_of_isAffineOpenCover {X Y : Scheme.{u}}
+theorem exists_iso_pullbackTensorFunctor_of_isAffineOpenCover {X Y : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
-    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
+    {ι : Type u} (U : ι → X.Opens) (hUaff : ∀ i, AlgebraicGeometry.IsAffineOpen (U i)) (hUcover : IsOpenCover U) :
     ∃ (V : ι → Y.Opens) (f : ∀ i, (V i).toScheme ≅ (U i).toScheme)
       (L : ∀ i, SheafOfModules.{u} (V i).toScheme.ringCatSheaf),
-      IsOpenCover V ∧ (∀ i, IsAffineOpen (V i)) ∧
+      IsOpenCover V ∧ (∀ i, AlgebraicGeometry.IsAffineOpen (V i)) ∧
         (∀ i, Stacks.SheafOfModules.IsInvertible (V i).toScheme.presheaf
           (V i).toScheme.ringCatSheaf.property (L i)) ∧
         (∀ i j, Nonempty (pullbackTensorFunctor
             (Y.homOfLE (inf_le_left : V i ⊓ V j ≤ V i) ≫ (f i).hom ≫ (U i).ι)
-            ((Scheme.Modules.pullback
+            ((AlgebraicGeometry.Scheme.Modules.pullback
               (Y.homOfLE (inf_le_left : V i ⊓ V j ≤ V i))).obj (L i)) ≅
           pullbackTensorFunctor
             (Y.homOfLE (inf_le_right : V i ⊓ V j ≤ V j) ≫ (f j).hom ≫ (U j).ι)
-            ((Scheme.Modules.pullback
+            ((AlgebraicGeometry.Scheme.Modules.pullback
               (Y.homOfLE (inf_le_right : V i ⊓ V j ≤ V j))).obj (L j)))) ∧
         ∀ i j, Set.range (Y.homOfLE (inf_le_left : V i ⊓ V j ≤ V i) ≫ (f i).hom ≫ (U i).ι) =
           Set.range (Y.homOfLE (inf_le_right : V i ⊓ V j ≤ V j) ≫ (f j).hom ≫ (U j).ι) := by
@@ -433,3 +435,4 @@ theorem exists_iso_pullbackTensorFunctor_of_isAffineOpenCover {X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

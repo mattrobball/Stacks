@@ -72,13 +72,15 @@ regular.
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An explicit size bound for a limit of affine schemes -/
 
@@ -89,10 +91,10 @@ This is `AlgebraicGeometry.Scheme.size_lt_of_isLimit_of_isAffine` with the bound
 instead of being compared to a cutoff, which is what makes it usable for a family of limits
 indexed by a type too large for the cofinality of that cutoff. -/
 theorem Scheme.size_le_of_isLimit_of_isAffine {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (V : J ⥤ Scheme.{u}) (hV : ∀ j, IsAffine (V.obj j)) {μ : Cardinal.{u}}
-    (hsize : ∀ j, (V.obj j).size ≤ μ) {c : Cone V} (hc : IsLimit c) :
-    c.pt.size ≤ max ℵ₀ (#J * μ) := by
-  have hpt : IsAffine c.pt := Scheme.isAffine_of_isLimit c hc
+    (V : J ⥤ AlgebraicGeometry.Scheme.{u}) (hV : ∀ j, AlgebraicGeometry.IsAffine (V.obj j)) {μ : Cardinal.{u}}
+    (hsize : ∀ j, (AlgebraicGeometry.Scheme.size (V.obj j)) ≤ μ) {c : Cone V} (hc : IsLimit c) :
+    (AlgebraicGeometry.Scheme.size c.pt) ≤ max ℵ₀ (#J * μ) := by
+  have hpt : AlgebraicGeometry.IsAffine c.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit c hc
   have hΓ : ∀ j, #Γ(V.obj j, ⊤) ≤ μ := by
     intro j
     have := hV j
@@ -103,7 +105,7 @@ theorem Scheme.size_le_of_isLimit_of_isAffine {J : Type u} [Category.{u} J] [IsC
     refine Cardinal.mk_le_of_surjective (f := fun p : Σ j : J, Γ(V.obj j, ⊤) =>
       show Γ(c.pt, ⊤) from (c.π.app p.1).appTop p.2) ?_
     intro x
-    obtain ⟨j, y, hy⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit V c hc x
+    obtain ⟨j, y, hy⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit V c hc x
     exact ⟨⟨j, y⟩, hy⟩
   have h₂ : #(Σ j : J, Γ(V.obj j, ⊤)) ≤ #J * μ := by
     rw [Cardinal.mk_sigma]
@@ -124,12 +126,12 @@ private theorem mk_slice_hom_le {i : J} (a b : Over i) : #(a ⟶ b) ≤ #(a.left
 
 /-- With the index category small against the cofinality of the cutoff, the slice of the slice
 over `i₀` is below the cutoff, and so is any supremum of sizes of site objects over the slice. -/
-private theorem mk_over_slice_lt_cutoff_of_lt_cof (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem mk_over_slice_lt_cutoff_of_lt_cof (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hSize : #J < B.cutoff.ord.cof)
     (hHomSize : ∀ i j : J, #(i ⟶ j) < B.cutoff.ord.cof) (i₀ : J) :
     #(Over (Over.mk (𝟙 i₀) : Over i₀)) < B.cutoff ∧
       ∀ W : Over i₀ → BigFppfOver B S hS,
-        (⨆ k : Over i₀, ((BigFppfOver.toScheme B S hS).obj (W k)).size) < B.cutoff := by
+        (⨆ k : Over i₀, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W k)))) < B.cutoff := by
   have hJ : #(Over i₀) < B.cutoff.ord.cof :=
     mk_over_lt B.aleph0_lt_cutoff_cof hSize hHomSize i₀
   have hJ' : #(Over (Over.mk (𝟙 i₀) : Over i₀)) < B.cutoff.ord.cof :=
@@ -154,7 +156,7 @@ end SliceSize
 section SiteDiagram
 
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The size-bounded subcategory of schemes creates the limit of the diagram of schemes
 underlying a diagram in the big fppf site of `S`, as soon as that limit exists and is
@@ -176,7 +178,7 @@ underlying schemes, and its containment in the site. -/
 private theorem hasLimit_of_contains (V : J ⥤ BigFppfOver B S hS)
     (hlim : HasLimit (underlyingDiagram V))
     (hsize : B.Contains (limit (underlyingDiagram V))) : HasLimit V := by
-  have hconn : IsConnected J := IsCofiltered.isConnected J
+  have hconn : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have _ : HasLimit (underlyingDiagram V) := hlim
   have _ := createsLimitInclusionOfContains V hlim hsize
   have : HasLimit (V ⋙ BigFppfOver.forget B S hS) := hasLimit_of_created _ B.inclusion
@@ -186,7 +188,7 @@ end SiteDiagram
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Limits
 
@@ -219,12 +221,12 @@ private theorem hasLimit_underlyingDiagram_and_limitInSite
         (∀ (W' : Over i₀ → BigFppfOver B S hS) (q : ∀ k, W' k ⟶ Z),
           (∀ k : Over i₀, ∃ p : yoneda.obj (W' k) ⟶ D.obj k.left,
             IsPullback p (yoneda.map (q k)) (D.map k.hom) g) →
-          (⨆ k : Over i₀, ((BigFppfOver.toScheme B S hS).obj (W' k)).size) < B.cutoff) →
+          (⨆ k : Over i₀, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W' k)))) < B.cutoff) →
         BigFppfOver.LimitInSite W) ∧
       ((∀ ⦃i j : I⦄ (f : i ⟶ j), Mono (D.map f)) → BigFppfOver.LimitInSite W) := by
   -- Stacks 03WG, (2) ⇒ (1) for the transition morphisms: both ends are algebraic spaces
   have hrep : ∀ k : Over i₀, (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (D.map k.hom) := fun k =>
     (presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS
       (hD k.left) (hD i₀) (hAffine k.hom)).2
@@ -279,53 +281,53 @@ private theorem hasLimit_underlyingDiagram_and_limitInSite
     (hrep k).property g _ _ (hsq k)
   have hlimRd : HasLimit Rd := CofilteredLimit.hasLimit_of_isAffineHom_of_isCofiltered ρ hρnat
   set k₀ : Over i₀ := Over.mk (𝟙 i₀)
-  have hlim : (limit Rd).size < B.cutoff → BigFppfOver.LimitInSite W := fun h c hc => by
-    change c.pt.size < B.cutoff
-    rwa [show c.pt.size = (limit Rd).size from
+  have hlim : (AlgebraicGeometry.Scheme.size (limit Rd)) < B.cutoff → BigFppfOver.LimitInSite W := fun h c hc => by
+    change (AlgebraicGeometry.Scheme.size c.pt) < B.cutoff
+    rwa [show (AlgebraicGeometry.Scheme.size c.pt) = (AlgebraicGeometry.Scheme.size (limit Rd)) from
       Scheme.size_congr (hc.conePointUniqueUpToIso (limit.isLimit Rd))]
   refine ⟨hlimRd, fun hk₀ hν => hlim ?_, fun hmono => hlim ?_⟩
   · -- the limit scheme is covered by the preimages of the affine opens of the test object,
     -- and each of those is an affine limit of stages of bounded size
-    set ν : Cardinal.{u} := ⨆ k : Over i₀, (Rd.obj k).size
+    set ν : Cardinal.{u} := ⨆ k : Over i₀, (AlgebraicGeometry.Scheme.size (Rd.obj k))
     have hνlt : ν < B.cutoff :=
       hν (fun k => W.obj k) (fun k => ρ' k) fun k =>
         ⟨(jk k).hom ≫ Limits.pullback.fst (D.map k.hom) g, hsq k⟩
     have hpreim : ∀ U : ((BigFppfOver.toScheme B S hS).obj Z).affineOpens,
-        (↑((limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val)) : Scheme.{u}).size
+        (AlgebraicGeometry.Scheme.size (↑((limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val)) : AlgebraicGeometry.Scheme.{u}))
           ≤ max ℵ₀ (#(Over k₀) * ν) := by
       intro U
       have hstage : ∀ j : Over k₀, Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val) = ρ j.left ⁻¹ᵁ U.val := by
         intro j
-        rw [← Scheme.Hom.comp_preimage, hρnat j.hom]
-      have haff : ∀ j : Over k₀, IsAffine ((opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.val)).obj j) := by
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hρnat j.hom]
+      have haff : ∀ j : Over k₀, AlgebraicGeometry.IsAffine ((AlgebraicGeometry.opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.val)).obj j) := by
         intro j
-        change IsAffineOpen (Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val))
+        change AlgebraicGeometry.IsAffineOpen (Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val))
         rw [hstage j]
         exact U.property.preimage (ρ j.left)
       have hsize : ∀ j : Over k₀,
-          ((opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.val)).obj j).size ≤ ν := by
+          (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.opensDiagram Rd k₀ (ρ k₀ ⁻¹ᵁ U.val)).obj j)) ≤ ν := by
         intro j
         refine le_trans (Scheme.size_coe_opens_le (Rd.obj j.left)
           (Rd.map j.hom ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val))) ?_
         exact le_ciSup Cardinal.bddAbove_of_small j.left
       have hlim := Scheme.size_le_of_isLimit_of_isAffine _ haff hsize
-        (isLimitOpensCone Rd (limit.cone Rd) (limit.isLimit Rd) k₀ (ρ k₀ ⁻¹ᵁ U.val))
-      rwa [opensCone_pt] at hlim
+        (AlgebraicGeometry.isLimitOpensCone Rd (limit.cone Rd) (limit.isLimit Rd) k₀ (ρ k₀ ⁻¹ᵁ U.val))
+      rwa [AlgebraicGeometry.opensCone_pt] at hlim
     have hcov : (⨆ U : ((BigFppfOver.toScheme B S hS).obj Z).affineOpens,
         (limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val)) = ⊤ := by
       refine eq_top_iff.2 fun x _ => ?_
       have hx : (ρ k₀).base (((limit.cone Rd).π.app k₀).base x)
           ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj Z).Opens) := trivial
-      rw [← iSup_affineOpens_eq_top] at hx
+      rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hx
       obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
       exact TopologicalSpace.Opens.mem_iSup.2 ⟨U, hU⟩
     have _ : Nonempty ((BigFppfOver.toScheme B S hS).obj Z).affineOpens :=
-      ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+      ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
     have hbound := Scheme.size_le_of_iSup_eq_top
       (fun U : ((BigFppfOver.toScheme B S hS).obj Z).affineOpens =>
         (limit.cone Rd).π.app k₀ ⁻¹ᵁ (ρ k₀ ⁻¹ᵁ U.val)) hcov
     refine lt_of_le_of_lt hbound (max_lt
-      (((BigFppfOver.toScheme B S hS).obj Z).mk_affineOpens_le_size.trans_lt Z.left.property)
+      ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj Z)).trans_lt Z.left.property)
       ((ciSup_le' hpreim).trans_lt ?_))
     exact max_lt B.aleph0_lt_cutoff (Cardinal.mul_lt_of_lt B.aleph0_lt_cutoff.le hk₀ hνlt)
   · -- the limit scheme is a subobject of the test object, so one bound serves for it
@@ -357,7 +359,7 @@ private theorem relativelyRepresentable_limitπ_of_limitInSite_aux (i₀ : I)
   intro Z g
   -- Stacks 03WG, (2) ⇒ (1) for the transition morphisms: both ends are algebraic spaces
   have hrep : ∀ k : Over i₀, (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (D.map k.hom) := fun k =>
     (presheaf_isAffineHom_of_isAffineHom_of_isAlgebraicSpace B S hS
       (hD k.left) (hD i₀) (hAffine k.hom)).2
@@ -416,7 +418,7 @@ private theorem relativelyRepresentable_limitπ_core
       (W : Over i₀ → BigFppfOver B S hS) (q : ∀ k : Over i₀, W k ⟶ Z),
       (∀ k : Over i₀, ∃ p : yoneda.obj (W k) ⟶ D.obj k.left,
         IsPullback p (yoneda.map (q k)) (D.map k.hom) g) →
-      (⨆ k : Over i₀, ((BigFppfOver.toScheme B S hS).obj (W k)).size) < B.cutoff) :
+      (⨆ k : Over i₀, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W k)))) < B.cutoff) :
     yoneda.relativelyRepresentable (limit.π D i₀) :=
   relativelyRepresentable_limitπ_of_limitInSite_aux B S hS D i₀
     (fun Z g W hiso =>
@@ -545,7 +547,7 @@ theorem baseChangeSizeBounded_of_natTrans_mono {E : I ⥤ (BigFppfOver B S hS)�
           b ≫ m ≫ yoneda.map (hrep.snd (g ≫ η.app i₀)) := by
         rw [← Category.assoc, hab, Category.assoc]
       simpa only [m, IsPullback.lift_snd] using h2
-  have hW'size : ((BigFppfOver.toScheme B S hS).obj W').size ≤ μ :=
+  have hW'size : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W')) ≤ μ :=
     hbound k W' _ _ hW'
   refine (size_le_monoSizeBound_of_mono B S hS m hm).trans (max_le_max ?_ hW'size)
   exact Cardinal.power_le_power_left two_ne_zero
@@ -566,10 +568,10 @@ theorem baseChangeSizeBounded_of_isPullback (T : I ⥤ BigFppfOver B S hS)
     (π : ∀ i, D.obj i ⟶ yoneda.obj (T.obj i))
     (hsq : ∀ {i j : I} (f : i ⟶ j), IsPullback (D.map f) (π i) (π j) (yoneda.map (T.map f)))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff)
-    (hT : ∀ i, ((BigFppfOver.toScheme B S hS).obj (T.obj i)).size ≤ μ) :
+    (hT : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (T.obj i))) ≤ μ) :
     BaseChangeSizeBounded B S hS D := by
   intro i₀ Z g
-  refine ⟨max μ ((BigFppfOver.toScheme B S hS).obj Z).size, max_lt hμ Z.left.property,
+  refine ⟨max μ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z)), max_lt hμ Z.left.property,
     fun k W p q hpq ↦ ?_⟩
   -- `W` is the fibre product of `T k` and `Z` over `T i₀`
   have hW : IsPullback (p ≫ π k.left) q (yoneda.map (T.map k.hom)) (g ≫ π i₀) :=
@@ -626,6 +628,7 @@ end Space
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### An explicit size bound for a limit of affine schemes -/
 
@@ -642,13 +645,13 @@ end SliceSize
 section SiteDiagram
 
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 end SiteDiagram
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Limits
 
@@ -744,3 +747,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

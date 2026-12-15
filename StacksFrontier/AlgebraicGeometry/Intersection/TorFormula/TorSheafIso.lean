@@ -34,9 +34,10 @@ isomorphism.
 * [Stacks Project, Lemma 43.19.4 (Tag 0B0W)](https://stacks.math.columbia.edu/tag/0B0W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -61,8 +62,8 @@ def torSheafMapIso {F F' : X.Modules} (e : F ≅ F') (G : X.Modules) (p : ℕ) :
 Each summand is the cycle of a `Tor` sheaf, and the two `Tor` sheaves are isomorphic. -/
 theorem intersectionProductCycle_congr_left_of_iso (C : Stacks.Chow.ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (hX : IsRegular X) {F F' : X.Modules} (e : F ≅ F') (G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hF' : SheafOfModules.IsCoherent F')
-    (hG : SheafOfModules.IsCoherent G) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hF' : Root.SheafOfModules.IsCoherent F')
+    (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -82,8 +83,8 @@ theorem intersectionProductCycle_congr_left_of_iso (C : Stacks.Chow.ChowSituatio
 families of `Tor` sheaves being isomorphic. -/
 theorem torSheafDeltaDimension_le_of_iso (C : Stacks.Chow.ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (hX : IsRegular X) {F F' : X.Modules} (e : F ≅ F') (G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hF' : SheafOfModules.IsCoherent F')
-    (hG : SheafOfModules.IsCoherent G) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hF' : Root.SheafOfModules.IsCoherent F')
+    (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -100,7 +101,7 @@ theorem torSheafDeltaDimension_le_of_iso (C : Stacks.Chow.ChowSituation.{u}) (f 
 /-- The delta-dimension bound for the `Tor` sheaves of `(F, G)` gives it for those of `(G, F)`. -/
 private theorem torSheafDeltaDimension_le_swap (C : Stacks.Chow.ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (hX : IsRegular X) (F G : X.Modules)
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G) (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G) (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -118,8 +119,8 @@ private theorem torSheafDeltaDimension_le_swap (C : Stacks.Chow.ChowSituation.{u
 symmetry of the alternating sum. -/
 theorem torSheafDeltaDimension_le_of_iso_right (C : Stacks.Chow.ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (hX : IsRegular X) (F : X.Modules) {G G' : X.Modules} (e : G ≅ G')
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G)
-    (hG' : SheafOfModules.IsCoherent G') (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G)
+    (hG' : Root.SheafOfModules.IsCoherent G') (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -139,8 +140,8 @@ by the symmetry of the alternating sum. -/
 theorem intersectionProductCycle_congr_right_of_iso (C : Stacks.Chow.ChowSituation.{u})
     (f : X ⟶ C.S) [LocallyOfFiniteType f] (hX : IsRegular X) (F : X.Modules)
     {G G' : X.Modules} (e : G ≅ G')
-    (hF : SheafOfModules.IsCoherent F) (hG : SheafOfModules.IsCoherent G)
-    (hG' : SheafOfModules.IsCoherent G') (k : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (hG : Root.SheafOfModules.IsCoherent G)
+    (hG' : Root.SheafOfModules.IsCoherent G') (k : ℤ)
     (hFk : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular X hX F G hF hG i
       Stacks.Chow.schemeDeltaDimension C
@@ -160,3 +161,4 @@ theorem intersectionProductCycle_congr_right_of_iso (C : Stacks.Chow.ChowSituati
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

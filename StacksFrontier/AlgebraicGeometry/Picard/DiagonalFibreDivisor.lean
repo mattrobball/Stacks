@@ -57,7 +57,7 @@ variable {S X : Scheme.{u}} (f : X ⟶ S)
 
 /-- The ideal of the diagonal of `X ×_S X`, i.e. of the graph of the identity regarded as a
 relative point of `X` over the second factor. -/
-def diagonalIdeal : (pullback f f).IdealSheafData :=
+def diagonalIdeal : (Limits.pullback f f).IdealSheafData :=
   pointIdeal (Over.mk f) (Over.mk f) (𝟙 _)
 
 /-- The diagonal of a separated morphism is a closed immersion, in the form of the graph of the
@@ -81,7 +81,7 @@ theorem isRelativeEffectiveCartierDivisor_diagonalIdeal [IsSeparated f]
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
       ((pointIdeal (Over.mk f) (Over.mk f) (𝟙 _)).subschemeι ≫
         ((Over.pullback (Over.mk f).hom).obj (Over.mk f)).hom) 1
-  exact isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
+  exact AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree _ _
 
 /-- **The diagonal of a smooth relative curve is an effective Cartier divisor.** -/
 theorem isEffectiveCartierDivisor_diagonalIdeal [IsSeparated f]
@@ -92,7 +92,7 @@ theorem isEffectiveCartierDivisor_diagonalIdeal [IsSeparated f]
 variable {f}
 
 /-- The fibre `X ⟶ X ×_S X`, `y ↦ (y, t)`, of the second projection over a section `t` of `f`. -/
-def fibreAt (t : S ⟶ X) (ht : t ≫ f = 𝟙 S) : X ⟶ pullback f f :=
+def fibreAt (t : S ⟶ X) (ht : t ≫ f = 𝟙 S) : X ⟶ Limits.pullback f f :=
   pullback.lift (𝟙 X) (f ≫ t) (by rw [Category.assoc, ht, Category.comp_id, Category.id_comp])
 
 /-- The first projection of `fibreAt t ht` is the identity of `X`. -/
@@ -114,7 +114,7 @@ theorem isPullback_fibreAt (t : S ⟶ X) (ht : t ≫ f = 𝟙 S) :
   exact IsPullback.id_horiz f
 
 /-- The diagonal morphism `X ⟶ X ×_S X`. -/
-def diag (f : X ⟶ S) : X ⟶ pullback f f :=
+def diag (f : X ⟶ S) : X ⟶ Limits.pullback f f :=
   pullback.lift (𝟙 X) (𝟙 X) (by simp)
 
 /-- The first projection of the diagonal is the identity of `X`. -/
@@ -193,7 +193,7 @@ theorem isEffectiveCartierDivisor_ker_section [IsSeparated f] [SmoothOfRelativeD
 Picard group of a scheme is stated at. -/
 theorem isInvertible_negativeTwist' {Y : Scheme.{u}} (D : Y.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) :
-    Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatIsSheaf
+    Stacks.SheafOfModules.IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y)
       (Stacks.Divisors.negativeTwist' D) :=
   have := hD
   Stacks.Divisors.isInvertible_negativeTwist_picard D
@@ -205,9 +205,9 @@ theorem pullbackPicardClass_negativeTwist' {Y Z : Scheme.{u}} (h : Z ⟶ Y) (D :
     (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) :
     Stacks.SheafOfModules.pullbackPicardClass h (Stacks.Divisors.negativeTwist' D)
         (isInvertible_negativeTwist' D hD) =
-      Z.picardClass (Stacks.Divisors.negativeTwist' E) (isInvertible_negativeTwist' E hE) := by
+      (AlgebraicGeometry.Scheme.picardClass Z (Stacks.Divisors.negativeTwist' E) (isInvertible_negativeTwist' E hE)) := by
   subst hDE
-  exact (Z.picardClass_eq_iff _ _ _ _).mpr
+  exact ((AlgebraicGeometry.Scheme.picardClass_eq_iff Z _ _ _ _)).mpr
     ⟨Stacks.Divisors.pullbackIdealSheafComapIso h D hE⟩
 
 /-- **The restriction of the diagonal to the fibre over a section is the divisor of the
@@ -217,8 +217,8 @@ theorem pullbackPicardClass_fibreAt_diagonalIdeal [IsSeparated f] [SmoothOfRelat
     Stacks.SheafOfModules.pullbackPicardClass (fibreAt t ht)
         (Stacks.Divisors.negativeTwist' (diagonalIdeal f))
         (isInvertible_negativeTwist' _ (isEffectiveCartierDivisor_diagonalIdeal f)) =
-      X.picardClass (Stacks.Divisors.negativeTwist' t.ker)
-        (isInvertible_negativeTwist' _ (isEffectiveCartierDivisor_ker_section t ht)) :=
+      (AlgebraicGeometry.Scheme.picardClass X (Stacks.Divisors.negativeTwist' t.ker)
+        (isInvertible_negativeTwist' _ (isEffectiveCartierDivisor_ker_section t ht))) :=
   pullbackPicardClass_negativeTwist' _ _ _ (diagonalIdeal_comap_fibreAt t ht)
     (isEffectiveCartierDivisor_diagonalIdeal f) (isEffectiveCartierDivisor_ker_section t ht)
 

@@ -42,13 +42,15 @@ instance before the bijective case is applied. The completions are Noetherian lo
 existing instances, so no extra hypotheses are needed.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
 
-open AlgebraicGeometry AdicCompletion CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.AdicCompletion _root_.CategoryTheory _root_.IsLocalRing
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A bijective local homomorphism of Noetherian local rings is étale as a homomorphism of
 local rings: it is flat, formally unramified and essentially of finite type. -/
@@ -77,3 +79,4 @@ theorem isEtaleLocalHom_of_bijective_adicCompletionMap {A : Type u} {B : Type v}
 end RingHom
 
 end
+end Stacks

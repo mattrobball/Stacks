@@ -44,10 +44,11 @@ solutions are the classes restricting to `c`. This is the proof of Tag 0GQ9 with
 * [Stacks Project, Tag 08V5](https://stacks.math.columbia.edu/tag/08V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 
@@ -63,11 +64,11 @@ variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   (S : RingedToposExtensionProblem X B)
   [HasWeakSheafify X.J CommRingCat.{u}] [X.J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{t} (Sheaf.targetModules.{u, u, u} X.J X.O)]
+  [HasDerivedCategory.{t} (CategoryTheory.Sheaf.targetModules.{u, u, u} X.J X.O)]
 
 omit [X.J.WEqualsLocallyBijective CommRingCat] [HasSheafify X.J AddCommGrpCat]
   [X.J.WEqualsLocallyBijective AddCommGrpCat]
-  [HasDerivedCategory (Sheaf.targetModules X.J X.O)] in
+  [HasDerivedCategory (CategoryTheory.Sheaf.targetModules X.J X.O)] in
 /-- A section of the base ideal, read as a coefficient of the presentation `f⁻¹O_{B'}[E] ⟶ O`,
 lies in its kernel. -/
 theorem coeff_idealInclusion_mem {E : X.Cᵒᵖ ⥤ Type u}
@@ -88,7 +89,7 @@ theorem coeff_idealInclusion_mem {E : X.Cᵒᵖ ⥤ Type u}
 
 omit [HasWeakSheafify X.J CommRingCat] [X.J.WEqualsLocallyBijective CommRingCat]
   [HasSheafify X.J AddCommGrpCat] [X.J.WEqualsLocallyBijective AddCommGrpCat]
-  [HasDerivedCategory (Sheaf.targetModules X.J X.O)] in
+  [HasDerivedCategory (CategoryTheory.Sheaf.targetModules X.J X.O)] in
 /-- **The trivial extension `O ⋉ G` over the thickened base induces `0` on the base ideal**, so its
 obstruction is `-c`. -/
 theorem idealObstruction_trivialSolution (U : X.Cᵒᵖ) (a : S.I.val.obj U) :
@@ -366,3 +367,4 @@ end CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

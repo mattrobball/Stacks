@@ -43,13 +43,15 @@ involved all being identities. `Functor.CoreMonoidal` is used rather than
 structure needs them to be.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category Functor
+open _root_.CategoryTheory MonoidalCategory Category Functor
 
 universe v u
 
 namespace CategoryTheory.Idempotents
+open scoped _root_.CategoryTheory.Idempotents
 
 section OfComm
 
@@ -57,10 +59,10 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Every morphism of a Karoubi envelope is an `ofComm`: the idempotent of its source is
 absorbed into it. -/
-theorem Karoubi.eq_ofComm {P Q : Karoubi C} (f : P ⟶ Q) :
-    f = Karoubi.ofComm f.f (by rw [Karoubi.p_comp, Karoubi.comp_p]) := by
-  apply Karoubi.hom_ext
-  rw [Karoubi.ofComm_f, Karoubi.p_comp]
+theorem Karoubi.eq_ofComm {P Q : Idempotents.Karoubi C} (f : P ⟶ Q) :
+    f = Karoubi.ofComm f.f (by rw [Idempotents.Karoubi.p_comp, Idempotents.Karoubi.comp_p]) := by
+  apply Idempotents.Karoubi.hom_ext
+  rw [Karoubi.ofComm_f, Idempotents.Karoubi.p_comp]
 
 end OfComm
 
@@ -71,32 +73,32 @@ variable (C : Type u) [Category.{v} C] [MonoidalCategory C]
 /-- The monoidal structure of `toKaroubi C : C ⥤ Karoubi C`: the unit and tensor comparison
 morphisms are the identities of `C`, because `(X, 𝟙) ⊗ (Y, 𝟙) = (X ⊗ Y, 𝟙 ⊗ 𝟙)` and
 `𝟙 ⊗ 𝟙 = 𝟙`. -/
-def toKaroubiCoreMonoidal : (toKaroubi C).CoreMonoidal where
+def toKaroubiCoreMonoidal : (Idempotents.toKaroubi C).CoreMonoidal where
   εIso := Iso.refl _
   μIso X Y := Karoubi.isoOfIso (Iso.refl (X ⊗ Y)) (by simp)
-  μIso_hom_natural_left f X' := by apply Karoubi.hom_ext; simp [Karoubi.ofComm_f]
-  μIso_hom_natural_right X' f := by apply Karoubi.hom_ext; simp [Karoubi.ofComm_f]
+  μIso_hom_natural_left f X' := by apply Idempotents.Karoubi.hom_ext; simp [Karoubi.ofComm_f]
+  μIso_hom_natural_right X' f := by apply Idempotents.Karoubi.hom_ext; simp [Karoubi.ofComm_f]
   associativity X Y Z := by
-    apply Karoubi.hom_ext
+    apply Idempotents.Karoubi.hom_ext
     simp [Karoubi.ofComm_f, Karoubi.associator_hom]
   left_unitality X := by
-    apply Karoubi.hom_ext
+    apply Idempotents.Karoubi.hom_ext
     simp [Karoubi.ofComm_f, Karoubi.leftUnitor_hom]
   right_unitality X := by
-    apply Karoubi.hom_ext
+    apply Idempotents.Karoubi.hom_ext
     simp [Karoubi.ofComm_f, Karoubi.rightUnitor_hom]
 
 /-- `toKaroubi C : C ⥤ Karoubi C` is a monoidal functor, for the monoidal structure
 `(X, p) ⊗ (Y, q) = (X ⊗ Y, p ⊗ q)` on the Karoubi envelope. -/
-instance toKaroubiMonoidal : (toKaroubi C).Monoidal :=
+instance toKaroubiMonoidal : (Idempotents.toKaroubi C).Monoidal :=
   (toKaroubiCoreMonoidal C).toMonoidal
 
 /-- The unit comparison morphism of `toKaroubi C` is an identity. -/
-@[simp] theorem toKaroubi_ε_f : (LaxMonoidal.ε (toKaroubi C)).f = 𝟙 (𝟙_ C) := rfl
+@[simp] theorem toKaroubi_ε_f : (LaxMonoidal.ε (Idempotents.toKaroubi C)).f = 𝟙 (𝟙_ C) := rfl
 
 /-- The tensor comparison morphism of `toKaroubi C` is an identity. -/
 @[simp] theorem toKaroubi_μ_f (X Y : C) :
-    (LaxMonoidal.μ (toKaroubi C) X Y).f = 𝟙 (X ⊗ Y) := by
+    (LaxMonoidal.μ (Idempotents.toKaroubi C) X Y).f = 𝟙 (X ⊗ Y) := by
   change (𝟙 X ⊗ₘ 𝟙 Y) ≫ 𝟙 (X ⊗ Y) = 𝟙 (X ⊗ Y)
   rw [MonoidalCategory.id_tensorHom_id, comp_id]
 
@@ -108,14 +110,14 @@ variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
 /-- `toKaroubi C : C ⥤ Karoubi C` is a lax braided functor: the commutativity constraint of
 `Karoubi C` is that of `C` cut down by the idempotents, which here are identities. -/
-instance toKaroubiLaxBraided : (toKaroubi C).LaxBraided where
+instance toKaroubiLaxBraided : (Idempotents.toKaroubi C).LaxBraided where
   braided X Y := by
-    apply Karoubi.hom_ext
+    apply Idempotents.Karoubi.hom_ext
     simp [Karoubi.braiding_hom, Karoubi.ofComm_f]
 
 /-- `toKaroubi C : C ⥤ Karoubi C` is a braided functor; for `C` symmetric monoidal this says it
 is a symmetric monoidal functor. -/
-instance toKaroubiBraided : (toKaroubi C).Braided where
+instance toKaroubiBraided : (Idempotents.toKaroubi C).Braided where
 
 end Braided
 
@@ -125,17 +127,18 @@ variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [IsIdempotentComplet
 
 /-- The functor of `toKaroubiEquivalence C` is `toKaroubi C`, hence monoidal. -/
 instance toKaroubiEquivalenceFunctorMonoidal :
-    (toKaroubiEquivalence C).functor.Monoidal :=
-  inferInstanceAs (toKaroubi C).Monoidal
+    (Idempotents.toKaroubiEquivalence C).functor.Monoidal :=
+  inferInstanceAs (Idempotents.toKaroubi C).Monoidal
 
 /-- For `C` idempotent complete the inverse of `toKaroubiEquivalence C : C ≌ Karoubi C` is
 monoidal, `toKaroubi C` being monoidal. -/
 noncomputable instance toKaroubiInverseMonoidal :
-    (toKaroubiEquivalence C).inverse.Monoidal :=
-  (toKaroubiEquivalence C).inverseMonoidal
+    (Idempotents.toKaroubiEquivalence C).inverse.Monoidal :=
+  (Idempotents.toKaroubiEquivalence C).inverseMonoidal
 
 end IdempotentComplete
 
 end CategoryTheory.Idempotents
 
 end
+end Stacks

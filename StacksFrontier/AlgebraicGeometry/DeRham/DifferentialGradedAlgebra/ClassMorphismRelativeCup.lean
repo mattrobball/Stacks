@@ -33,6 +33,7 @@ graded modules commute with the action `M ⊗^𝐋 Ω^• ⟶ Tot(M ⊗ Ω^•) 
 * [Stacks Project, Section 0FU3](https://stacks.math.columbia.edu/tag/0FU3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,7 +41,7 @@ attribute [local instance high]
 @[expose] public section
 
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens CategoryTheory.Prod
@@ -48,18 +49,19 @@ open scoped Stacks.Topology.SheafTensorAdditiveOnOpens CategoryTheory.Prod
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 section Generic
 
-variable {S : RingedSpace.{u, u}}
-  (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S.sheaf))
+variable {S : AlgebraicGeometry.RingedSpace.{u, u}}
+  (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S.sheaf))
 
 /-- **The derived action of a right differential graded module**
 `M ⊗^𝐋 𝒜 ⟶ Tot(M ⊗ 𝒜) ⟶ M` in `D(𝒪_X)`: the canonical map from the derived to the ordinary
 tensor product, followed by the action `AlgebraicGeometry.SheafOfModules.dgAction`. -/
-noncomputable def derivedAction (M : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜) :
+noncomputable def derivedAction (M : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜) :
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).obj
         (DerivedCategory.Q.obj M.complex, DerivedCategory.Q.obj 𝒜.complex) ⟶
       DerivedCategory.Q.obj M.complex :=
@@ -68,7 +70,7 @@ noncomputable def derivedAction (M : _root_.SheafOfModules.DifferentialGradedMod
 
 /-- **The derived action is natural along maps of right differential graded modules.** -/
 theorem derivedAction_naturality
-    {M N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜} (f : M ⟶ N) :
+    {M N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜} (f : M ⟶ N) :
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).map
         (DerivedCategory.Q.map f.toHomologicalComplex ×ₘ 𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫
         derivedAction 𝒜 N =
@@ -91,7 +93,7 @@ theorem derivedAction_naturality
 `𝒜[n] ⊗^𝐋 𝒜 ⟶ 𝒜[n]` is the derived action of `N`, read through the identification of the complex
 of `N` with `𝒜[n]` and the commutation of the localization with the translation. -/
 noncomputable def derivedActionOfShift (n : ℤ)
-    (N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
+    (N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜)
     (hN : N.complex = 𝒜.complex⟦n⟧) :
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).obj
         ((DerivedCategory.Q.obj 𝒜.complex)⟦n⟧, DerivedCategory.Q.obj 𝒜.complex) ⟶
@@ -111,12 +113,12 @@ noncomputable def derivedShiftedMul (n : ℤ) :
         ((DerivedCategory.Q.obj 𝒜.complex)⟦n⟧, DerivedCategory.Q.obj 𝒜.complex) ⟶
       (DerivedCategory.Q.obj 𝒜.complex)⟦n⟧ :=
   derivedActionOfShift 𝒜 n
-    (_root_.SheafOfModules.DifferentialGradedModule.shiftedModule
+    (SheafOfModules.DifferentialGradedModule.shiftedModule
       (X := Stacks.SheafOfModules.opensRingedSite S.sheaf) 𝒜
-      (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) n)
-    (_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.shiftFunctor_obj_complex
+      (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) n)
+    (SheafOfModules.DifferentialGradedModule.HomotopyCategory.shiftFunctor_obj_complex
       (X := Stacks.SheafOfModules.opensRingedSite S.sheaf) 𝒜 n
-      (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))
+      (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))
 
 /-- The naturality squares behind `roof_derivedAction`, with every object and morphism a
 variable. -/
@@ -142,8 +144,8 @@ theorem roof_action_paste {C : Type*} [Category* C] (T : C × C ⥤ C)
 `F` commutes with the derived action: `(F ⊗ 1) ≫ μ_{𝒜[n]} = μ_𝒜 ≫ F` in `D(𝒪_X)`. -/
 theorem roof_derivedAction (n : ℤ)
     (F : DerivedCategory.Q.obj 𝒜.complex ⟶ (DerivedCategory.Q.obj 𝒜.complex)⟦n⟧)
-    {I N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
-    (x : _root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜 ⟶ I) (b : N ⟶ I)
+    {I N : SheafOfModules.DifferentialGradedModule.{u, u, u} 𝒜}
+    (x : SheafOfModules.DifferentialGradedModule.regularModule 𝒜 ⟶ I) (b : N ⟶ I)
     (hb : QuasiIso b.toHomologicalComplex) (hN : N.complex = 𝒜.complex⟦n⟧)
     (hroof : F ≫ (DerivedCategory.Q.commShiftIso n).inv.app 𝒜.complex ≫
       eqToHom (congrArg DerivedCategory.Q.obj hN.symm) ≫
@@ -151,7 +153,7 @@ theorem roof_derivedAction (n : ℤ)
           DerivedCategory.Q.map x.toHomologicalComplex) :
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).map
         (F ×ₘ 𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫ derivedActionOfShift 𝒜 n N hN =
-      derivedAction 𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫ F := by
+      derivedAction 𝒜 (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫ F := by
   obtain ⟨Nc, Nmul, h₁, h₂, h₃⟩ := N
   dsimp only at hN b hb hroof ⊢
   subst hN
@@ -182,7 +184,7 @@ theorem roof_derivedAction (n : ℤ)
     (congrArg (fun g => TX.map (g ×ₘ 𝟙 (DerivedCategory.Q.obj 𝒜.complex))) hQx).trans hsplit
   have key : TX.map ((F ≫ (DerivedCategory.Q.commShiftIso n).inv.app 𝒜.complex) ×ₘ
         𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫ derivedAction 𝒜 ⟨_, Nmul, h₁, h₂, h₃⟩ =
-      derivedAction 𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫
+      derivedAction 𝒜 (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫
         F ≫ (DerivedCategory.Q.commShiftIso n).inv.app 𝒜.complex :=
     (@cancel_mono _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _ hQb) _ _).1
       (key_paste _ _ _ _ _ _ _ _ _ nx nb hsx hQx)
@@ -196,8 +198,8 @@ theorem roof_derivedAction (n : ℤ)
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
 /-- The translation functors of `D(𝒜, d)`. -/
 noncomputable local instance :
-    HasShift (_root_.SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u} 𝒜) ℤ :=
-  _root_.SheafOfModules.DifferentialGradedModule.derivedCategoryHasShift
+    HasShift (SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u} 𝒜) ℤ :=
+  SheafOfModules.DifferentialGradedModule.derivedCategoryHasShift
     (X := Stacks.SheafOfModules.opensRingedSite S.sheaf) 𝒜
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat in
@@ -206,23 +208,23 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 `μ_𝒜 : 𝒜 ⊗^𝐋 𝒜 ⟶ 𝒜` and `μ_{𝒜[n]} : 𝒜[n] ⊗^𝐋 𝒜 ⟶ 𝒜[n]` of the regular module and of its
 translate. -/
 theorem derivedForgetShiftedHom_derivedAction (n : ℤ)
-    (g : (_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} 𝒜).obj
-        ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient 𝒜).obj
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) ⟶
-      ((_root_.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} 𝒜).obj
-        ((_root_.SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient 𝒜).obj
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜)))⟦n⟧) :
+    (g : (SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} 𝒜).obj
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient 𝒜).obj
+          (SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) ⟶
+      ((SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} 𝒜).obj
+        ((SheafOfModules.DifferentialGradedModule.HomotopyCategory.quotient 𝒜).obj
+          (SheafOfModules.DifferentialGradedModule.regularModule 𝒜)))⟦n⟧) :
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).map
-        (_root_.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom
+        (SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom
           (X := Stacks.SheafOfModules.opensRingedSite S.sheaf) 𝒜
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) n g ×ₘ
+          (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) n g ×ₘ
           𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫ derivedShiftedMul 𝒜 n =
-      derivedAction 𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫
-        _root_.SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom
+      derivedAction 𝒜 (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫
+        SheafOfModules.DifferentialGradedModule.derivedForgetShiftedHom
           (X := Stacks.SheafOfModules.opensRingedSite S.sheaf) 𝒜
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) n g := by
+          (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) n g := by
   obtain ⟨I, x, b, hb, hroof⟩ :=
-    _root_.SheafOfModules.DifferentialGradedModule.exists_derivedForgetShiftedHom_comp_eq
+    SheafOfModules.DifferentialGradedModule.exists_derivedForgetShiftedHom_comp_eq
       (X := Stacks.SheafOfModules.opensRingedSite S.sheaf) 𝒜 n g
   exact roof_derivedAction 𝒜 n _ x b hb _ hroof
 
@@ -235,7 +237,7 @@ theorem relative_paste {C D : Type*} [Category* C] [Category* D] (P : C ⥤ D) {
   subst ht
   rw [← Category.assoc, hn, Category.assoc, ← P.map_comp, hl, P.map_comp, Category.assoc]
 
-variable {Y : RingedSpace.{u, u}} (f : S ⟶ Y)
+variable {Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : S ⟶ Y)
 
 /-- **An `𝒜`-linear morphism `𝒜 ⟶ 𝒜[n]` is compatible with the relative cup products.** For a
 morphism of ringed spaces `f : (X, 𝒪_X) ⟶ (Y, 𝒪_Y)` and a morphism `F : 𝒜 ⟶ 𝒜[n]` of `D(𝒪_X)`
@@ -250,7 +252,7 @@ theorem relativeCupProduct_comp_of_derivedAction (n : ℤ)
     (hF : (Functor.uncurry.obj
           (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).map
         (F ×ₘ 𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫ derivedShiftedMul 𝒜 n =
-      derivedAction 𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫ F) :
+      derivedAction 𝒜 (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) ≫ F) :
     Eq ((Functor.uncurry.obj
           (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf)).map
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f).map F ×ₘ
@@ -263,7 +265,7 @@ theorem relativeCupProduct_comp_of_derivedAction (n : ℤ)
       ((Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct f
           (DerivedCategory.Q.obj 𝒜.complex) (DerivedCategory.Q.obj 𝒜.complex) ≫
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f).map
-          (derivedAction 𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))) ≫
+          (derivedAction 𝒜 (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))) ≫
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward f).map F) := by
   have hn := Stacks.Cohomology.DerivedRelativeCupProduct.relativeCupProduct_natural f F
     (𝟙 (DerivedCategory.Q.obj 𝒜.complex))
@@ -277,3 +279,5 @@ theorem relativeCupProduct_comp_of_derivedAction (n : ℤ)
 end Generic
 
 end AlgebraicGeometry.SheafOfModules
+end
+end Stacks

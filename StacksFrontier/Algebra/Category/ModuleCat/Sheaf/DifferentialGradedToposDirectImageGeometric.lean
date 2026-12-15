@@ -77,18 +77,18 @@ cone is proved separately, in
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf AlgebraicGeometry
-open SheafOfModules SheafOfModules.DifferentialGradedModule
+open SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 universe w v u v' u'
 
 namespace Stacks.Sheaves.RingedToposModules
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
-  [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
-  [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})]
+  [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})] [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
+  [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
+  [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -99,13 +99,13 @@ of which changes the underlying sheaf of sets; so the underlying sheaf of sets o
 direct image of the underlying sheaf of sets of `M` on the nose, and naturality in `M` is free.
 This is the datum `ν` of `SheafOfModules.DifferentialGradedModule.toposPushforward`. -/
 noncomputable def toposPushforwardSetIso (f : RingedToposHom X Y) :
-    _root_.SheafOfModules.toSetSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
+    Stacks.SheafOfModules.toSetSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
         f.toToposHom.pushforward ≅
       pushforwardModules f ⋙
-        _root_.SheafOfModules.toSetSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
+        Stacks.SheafOfModules.toSetSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) :=
   Iso.refl _
 
-omit [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})] [HasWeakSheafify X.J AddCommGrpCat.{w}]
+omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})] [HasWeakSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- The comparison is the identity on each module, by construction. -/
 @[simp]

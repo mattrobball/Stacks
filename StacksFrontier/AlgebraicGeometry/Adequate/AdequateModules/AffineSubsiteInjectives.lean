@@ -68,14 +68,14 @@ universe u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The `A`-algebras of a chosen big site over `Spec A` form an essentially small category: such
 an algebra has cardinality below the cutoff, so it is isomorphic to one carried by a subset of a
 fixed type of that cardinality. -/
 public theorem essentiallySmall_affineSubsite :
     EssentiallySmall.{u} (AdequateFunctor.AlgebrasInSite (A : Type u)
-      (schemeSizeBelow B.cutoff)) :=
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   have := AdequateFunctor.essentiallySmall_algebraInSite (A : Type u) B.cutoff
   inferInstance
 
@@ -83,7 +83,7 @@ public theorem essentiallySmall_affineSubsite :
 above the universe of the site, a small model at `u` lifting to one at `max u m`. -/
 public theorem essentiallySmall_affineSubsite_max :
     EssentiallySmall.{max u m} (AdequateFunctor.AlgebrasInSite (A : Type u)
-      (schemeSizeBelow B.cutoff)) := by
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff)) := by
   have := essentiallySmall_affineSubsite B
   rw [essentiallySmall_iff]
   exact ⟨small_lift _, inferInstance⟩

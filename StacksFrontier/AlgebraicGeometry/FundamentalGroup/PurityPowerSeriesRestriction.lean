@@ -143,7 +143,7 @@ public theorem fullyFaithful_finiteEtaleBaseChange_restrict_mvPowerSeries (A : T
     (hV : (Spec.map (CommRingCat.ofHom
         (MvPowerSeries.constantCoeff : MvPowerSeries (Fin d) A →+* A)) ⁻¹ᵁ V :
       Set (Spec (.of A))) = {IsLocalRing.closedPoint A}ᶜ) :
-    Nonempty (finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange (Spec.map (CommRingCat.ofHom
       (MvPowerSeries.constantCoeff : MvPowerSeries (Fin d) A →+* A)) ∣_ V)).FullyFaithful := by
   have : 0 < d := hd
   let s : Spec (.of A) ⟶ Spec (.of (MvPowerSeries (Fin d) A)) :=
@@ -152,7 +152,7 @@ public theorem fullyFaithful_finiteEtaleBaseChange_restrict_mvPowerSeries (A : T
   have : IsClosedImmersion (s ∣_ V) := isClosedImmersion_restrict_spec_constantCoeff A d V
   have : TopologicalSpace.NoetherianSpace V.toScheme :=
     V.ι.isOpenEmbedding.isInducing.noetherianSpace
-  have : IsNoetherian V.toScheme := AlgebraicGeometry.IsNoetherian.mk
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := AlgebraicGeometry.IsNoetherian.mk
   exact fullyFaithful_finiteEtaleBaseChange_of_completionEquivalence (s ∣_ V)
     (Stacks.Algebraization.completionFullyFaithful_of_sectionsCompleteQuasiAffine (s ∣_ V)
       ⟨Scheme.IsQuasiAffine.of_isImmersion (f := V.ι),

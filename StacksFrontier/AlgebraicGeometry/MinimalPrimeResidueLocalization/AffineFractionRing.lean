@@ -39,20 +39,22 @@ with section-level ring theory without carrying the presentation along.
 * [Stacks Project, Tag 035P](https://stacks.math.columbia.edu/tag/035P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The generic points lying in an affine open form a finite type.** An affine open is
 quasi-compact, so it has finitely many irreducible components, and its generic points inject into
 them. -/
-public theorem finite_genericPointsInOpen {X : Scheme.{u}}
+public theorem finite_genericPointsInOpen {X : AlgebraicGeometry.Scheme.{u}}
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     Finite {η : genericPoints X // η.val ∈ U} := by
   have : Finite (genericPoints (U : Set X)) :=
     (genericPoints.finite (hX U hU.isCompact)).to_subtype
@@ -64,9 +66,9 @@ closure of the coordinate ring in its total ring of fractions.** The `Γ(X, U)`-
 on the left is the one given by `ν.app U`, so the equivalence carries `ν.app U` to
 `algebraMap`. -/
 public noncomputable def normalizationSectionsAlgEquivIntegralClosureFractionRing
-    {X : Scheme.{u}} [IsReduced X]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra Γ(X, U)
         Γ(Scheme.normalizationScheme X hX, Scheme.normalization X hX ⁻¹ᵁ U) :=
       ((Scheme.normalization X hX).app U).hom.toAlgebra
@@ -91,3 +93,4 @@ public noncomputable def normalizationSectionsAlgEquivIntegralClosureFractionRin
 end AlgebraicGeometry
 
 end
+end Stacks

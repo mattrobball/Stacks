@@ -57,6 +57,7 @@ through a covering of every object of `Cris(X/S)`.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,8 +70,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -243,7 +244,7 @@ include τ in
 with affine ambient scheme which maps to an object `C` of `Cris(X/S)` with affine ambient scheme**,
 for `N` the universe lift of a quasi-coherent sheaf of modules: both sides are the base change of
 the sections over `C`. -/
-theorem bijective_lowerShriekCounitULift_app (hN₀ : N₀.IsQuasicoherentOnSite)
+theorem bijective_lowerShriekCounitULift_app (hN₀ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₀))
     [IsAffine C.obj.thickening.target.scheme] [IsAffine B.thickening.target.scheme] :
     Function.Bijective ((lowerShriekCounitULift N₀).val.app (op B)) := by
   have hlqc := GlobalCrystallineSituation.isLocallyQuasiCoherent_of_isQuasicoherentOnSite N₀ hN₀
@@ -347,7 +348,7 @@ isomorphism** for `N` the universe lift of a quasi-coherent sheaf of `𝒪_{X'/S
 which is bijective over the restrictions of `A` to an affine open cover, by
 `exists_restrictOpen_hom_ι` and `bijective_lowerShriekCounitULift_app`. -/
 theorem isIso_crisModulePullback_map_moduleLowerShriekAdjunction_counit
-    (N₀ : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN₀ : N₀.IsQuasicoherentOnSite) :
+    (N₀ : SheafOfModules.{u} (crystallineStructureSheaf S')) (hN₀ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₀)) :
     IsIso ((crisModulePullback.{u + 1} fS fX hf).map
       ((moduleLowerShriekAdjunction S').counit.app ((bigModuleULift S').obj N₀))) := by
   apply isIso_of_forall_exists_presieve_bijective
@@ -360,3 +361,6 @@ theorem isIso_crisModulePullback_map_moduleLowerShriekAdjunction_counit
   exact @bijective_lowerShriekCounitULift_app S' N₀ _ _ (hτ x.down).some hN₀ (hC x.down) (hW x.down)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

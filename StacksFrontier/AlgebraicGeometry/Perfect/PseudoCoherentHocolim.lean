@@ -73,7 +73,7 @@ passed explicitly in the statements and re-read at those spellings by two local 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
-open AlgebraicGeometry StrictlyPerfect
+open AlgebraicGeometry _root_.Stacks.StrictlyPerfect
 
 universe w u
 
@@ -168,18 +168,18 @@ theorem isPseudoCoherent_of_forall_exists_perfect_isIso
     (h : ∀ m : ℤ, ∃ (P : DerivedCategory (OXMod.{u, u} X)) (f : P ⟶ K),
       Stacks.Cohomology.PerfectComplexes.IsPerfect P ∧
         ∀ i : ℤ, m ≤ i → IsIso ((DerivedCategory.homologyFunctor _ i).map f)) :
-    RingedSpace.IsPseudoCoherent K := by
-  refine (RingedSpace.isPseudoCoherent_iff_forall K).2 fun m => ?_
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent K := by
+  refine (AlgebraicGeometry.RingedSpace.isPseudoCoherent_iff_forall K).2 fun m => ?_
   obtain ⟨P, f, hP, hf⟩ := h m
   obtain ⟨Cn, g, δ, hT⟩ := distinguished_cocone_triangle f
-  have hPpc : RingedSpace.IsPseudoCoherentFrom P m := by
+  have hPpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom P m := by
     obtain ⟨E, hE, e⟩ :=
       Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect P hP
     exact ⟨E, hE m, e⟩
-  have hCpc : RingedSpace.IsPseudoCoherentFrom Cn m :=
-    RingedSpace.isPseudoCoherentFrom_of_isZero_homology_ge Cn m fun j hj =>
+  have hCpc : AlgebraicGeometry.RingedSpace.IsPseudoCoherentFrom Cn m :=
+    AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_of_isZero_homology_ge Cn m fun j hj =>
       isZero_homologyFunctor_obj₃_of_isIso _ hT m hf j hj
-  exact RingedSpace.isPseudoCoherentFrom_obj₂_of_distinguished m _ hT hPpc hCpc
+  exact AlgebraicGeometry.RingedSpace.isPseudoCoherentFrom_obj₂_of_distinguished m _ hT hPpc hCpc
 
 /-- **[Stacks, Tag 0DJN], (2) ⟹ (1), on any ringed space.** Let `K` be an object of `D(𝒪_X)`
 and let `F : ℕ ⥤ D(𝒪_X)` be a system of perfect objects `Kₙ = F.obj n` with coprojections
@@ -191,7 +191,7 @@ theorem isPseudoCoherent_of_perfect_truncGE_isIso (K : DerivedCategory (OXMod.{u
     (F : ℕ ⥤ DerivedCategory (OXMod.{u, u} X)) (c : ∀ n, F.obj n ⟶ K)
     (hF : ∀ n, Stacks.Cohomology.PerfectComplexes.IsPerfect (F.obj n))
     (hc : ∀ n : ℕ, IsIso ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).map (c n))) :
-    RingedSpace.IsPseudoCoherent K := by
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent K := by
   refine isPseudoCoherent_of_forall_exists_perfect_isIso K fun m => ?_
   refine ⟨F.obj m.natAbs, c m.natAbs, hF _, fun i hi => ?_⟩
   exact (isIso_truncGE_map_iff (c m.natAbs) _).1 (hc m.natAbs) i (by omega)
@@ -203,9 +203,9 @@ theorem isPseudoCoherent_of_isHomotopyColimitWith_perfect
     (K : DerivedCategory (OXMod.{u, u} X)) (F : ℕ ⥤ DerivedCategory (OXMod.{u, u} X))
     [HasCoproduct F.obj] (c : ∀ n, F.obj n ⟶ K)
     (hF : ∀ n, Stacks.Cohomology.PerfectComplexes.IsPerfect (F.obj n))
-    (_hK : IsHomotopyColimitWith F K c)
+    (_hK : CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c)
     (hc : ∀ n : ℕ, IsIso ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).map (c n))) :
-    RingedSpace.IsPseudoCoherent K :=
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent K :=
   isPseudoCoherent_of_perfect_truncGE_isIso K F c hF hc
 
 end RingedSpace
@@ -342,19 +342,19 @@ cohomology of the `Kₙ` (Stacks 0CRK), and so is the cohomology of `K`, since t
 the tower is eventually constant with value `H^i(K)`; and `H^i(b)` is the comparison of the two
 colimits. So `b` is an isomorphism, and `K` is a homotopy colimit. -/
 theorem isHomotopyColimitWith_approximationTower :
-    IsHomotopyColimitWith (approximationTowerFunctor start step) K
+    CategoryTheory.Pretriangulated.IsHomotopyColimitWith (approximationTowerFunctor start step) K
       (approximationTowerι start step) := by
   let F := approximationTowerFunctor start step
   let c := approximationTowerι start step
-  let φ : ∐ F.obj ⟶ ∐ F.obj := Sigma.desc fun n ↦ Sigma.ι F.obj n -
+  let φ : ∐ F.obj ⟶ ∐ F.obj := Limits.Sigma.desc fun n ↦ Sigma.ι F.obj n -
       F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
   obtain ⟨L, p₀, q₀, hT₀⟩ := distinguished_cocone_triangle φ
-  have hφ : φ ≫ Sigma.desc c = 0 := by
+  have hφ : φ ≫ Limits.Sigma.desc c = 0 := by
     refine Sigma.hom_ext _ _ fun n => ?_
     simp only [φ, colimit.ι_desc_assoc, Discrete.functor_obj_eq_as, Cofan.mk_ι_app,
       Preadditive.sub_comp, Category.assoc, colimit.ι_desc, comp_zero]
     rw [approximationTowerFunctor_map_comp_ι, sub_self]
-  obtain ⟨b, hb⟩ := Triangle.yoneda_exact₂ _ hT₀ (Sigma.desc c) hφ
+  obtain ⟨b, hb⟩ := Triangle.yoneda_exact₂ _ hT₀ (Limits.Sigma.desc c) hφ
   have hιb : ∀ n, Sigma.ι F.obj n ≫ p₀ ≫ b = c n := fun n => by
     change Sigma.ι F.obj n ≫ (Triangle.mk φ p₀ q₀).mor₂ ≫ b = c n
     rw [← hb, Sigma.ι_comp_desc]
@@ -362,7 +362,7 @@ theorem isHomotopyColimitWith_approximationTower :
     rw [DerivedCategory.isIso_iff]
     intro i
     let H := DerivedCategory.homologyFunctor C i
-    obtain ⟨e, he⟩ := exists_iso_colimit_of_isHomotopyColimit F H p₀ q₀ hT₀
+    obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F H p₀ q₀ hT₀
     have hdesc : colimit.desc (F ⋙ H) (approximationTowerHomologyCocone start step i) =
         e.hom ≫ H.map b := by
       refine colimit.hom_ext fun n => ?_
@@ -455,8 +455,8 @@ theorem isZero_stalk_of_iso {M N : X.Modules} (e : M ≅ N) (x : X)
 
 /-- The comparison with the standard model preserves pseudo-coherence. -/
 theorem isPseudoCoherent_toStandardModel_obj {K : DerivedCategory X.Modules}
-    (hK : @RingedSpace.IsPseudoCoherent X.toRingedSpace h K) :
-    @RingedSpace.IsPseudoCoherent X.toRingedSpace (HasDerivedCategory.standard _)
+    (hK : @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h K) :
+    @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace (HasDerivedCategory.standard _)
       ((toStandardModel X).functor.obj K) := by
   obtain ⟨Kc, hKc, ⟨e⟩⟩ := hK
   exact ⟨Kc, hKc, ⟨((modelCompQIso h (HasDerivedCategory.standard _)).app Kc).symm ≪≫
@@ -495,16 +495,16 @@ local instance instHasDerivedCategoryOXMod :
 /-- A perfect object of `D(𝒪_X)` is pseudo-coherent (Stacks 08CQ), at any model. -/
 theorem isPseudoCoherent_of_isPerfect {P : DerivedCategory X.Modules}
     (hP : @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h P) :
-    @RingedSpace.IsPseudoCoherent X.toRingedSpace h P := by
+    @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h P := by
   obtain ⟨E, hE, e⟩ := Stacks.Cohomology.TorAmplitude.isPseudoCoherent_of_isPerfect P hP
   exact ⟨E, hE, e⟩
 
 /-- The cohomology sheaves of a pseudo-coherent object of `D(𝒪_X)` are quasi-coherent
 (Stacks 08E5), at any model. -/
 theorem isQuasicoherent_homology_of_isPseudoCoherent {K : DerivedCategory X.Modules}
-    (hK : @RingedSpace.IsPseudoCoherent X.toRingedSpace h K) (i : ℤ) :
+    (hK : @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h K) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent :=
-  @isQuasicoherentDerived_of_isPseudoCoherent X h K hK i
+  @AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent X h K hK i
 
 /-- **[Stacks, Tag 08ES] at an arbitrary model.** Let `X` be quasi-compact and quasi-separated,
 `T ⊆ X` closed with quasi-compact complement, and `K` a pseudo-coherent object of `D(𝒪_X)` whose
@@ -513,7 +513,7 @@ and a map `P ⟶ K` inducing isomorphisms on cohomology in every degree `> m`. -
 theorem exists_perfect_approximation_of_isPseudoCoherent [CompactSpace X] [QuasiSeparatedSpace X]
     {T : Set X} (hT : IsClosed T) (hTc : IsCompact Tᶜ) {K : DerivedCategory X.Modules}
     (hK : @Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn _ X.ringCatSheaf h T K)
-    (hpc : @RingedSpace.IsPseudoCoherent X.toRingedSpace h K) (m : ℤ) :
+    (hpc : @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h K) (m : ℤ) :
     ∃ (P : DerivedCategory X.Modules) (α : P ⟶ K),
       @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h P ∧
       @Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn _ X.ringCatSheaf h T P ∧
@@ -525,7 +525,7 @@ theorem exists_perfect_approximation_of_isPseudoCoherent [CompactSpace X] [Quasi
   obtain ⟨P₀, hP₀, hP₀T, α₀, hα₀, -⟩ := hr (E.functor.obj K) m
     (fun i => (AlgebraicGeometry.isQuasicoherentModules X).prop_of_iso
       (toStandardModelHomologyIso i K).symm (isQuasicoherent_homology_of_isPseudoCoherent hpc i))
-    ((@RingedSpace.isPseudoCoherent_iff_forall X.toRingedSpace (HasDerivedCategory.standard _)
+    ((@AlgebraicGeometry.RingedSpace.isPseudoCoherent_iff_forall X.toRingedSpace (HasDerivedCategory.standard _)
       _).1 hpc₀ (m - r))
     (fun i x _ hx => isZero_stalk_of_iso (toStandardModelHomologyIso i K).symm x (hK i x hx))
   refine ⟨E.inverse.obj P₀, E.inverse.map α₀ ≫ E.unitInv.app K, ?_, fun i x hx => ?_,
@@ -588,7 +588,7 @@ degrees `≥ a`, so `P ⟶ K ⟶ C` vanishes and `α` factors through `β` (Lemm
 theorem exists_approximation_step [CompactSpace X] [QuasiSeparatedSpace X]
     {T : Set X} (hT : IsClosed T) (hTc : IsCompact Tᶜ) {K : DerivedCategory X.Modules}
     (hK : @Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn _ X.ringCatSheaf h T K)
-    (hpc : @RingedSpace.IsPseudoCoherent X.toRingedSpace h K) (n : ℕ)
+    (hpc : @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h K) (n : ℕ)
     {P : DerivedCategory X.Modules} (α : P ⟶ K)
     (hP : @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h P) :
     ∃ (P' : DerivedCategory X.Modules) (α' : P' ⟶ K) (g : P ⟶ P'),
@@ -620,12 +620,12 @@ theorem exists_perfect_hocolim_of_isPseudoCoherent_of_supportedOn [CompactSpace 
     [QuasiSeparatedSpace X] (T : Set X) (hT : IsClosed T) (hTc : IsCompact Tᶜ)
     (K : DerivedCategory X.Modules)
     (hK : @Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn _ X.ringCatSheaf h T K)
-    (hpc : @RingedSpace.IsPseudoCoherent X.toRingedSpace h K) :
+    (hpc : @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h K) :
     ∃ (F : ℕ ⥤ DerivedCategory X.Modules) (_ : HasCoproduct F.obj) (c : ∀ n, F.obj n ⟶ K),
       (∀ n, @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (F.obj n)) ∧
       (∀ n, @Stacks.Cohomology.PushforwardRestriction.CohomologySupportedOn _ X.ringCatSheaf h T
         (F.obj n)) ∧
-      IsHomotopyColimitWith F K c ∧
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c ∧
       ∀ n : ℕ, IsIso ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).map (c n)) := by
   let Good : DerivedCategory X.Modules → Prop := fun P =>
     @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h P ∧
@@ -666,10 +666,10 @@ because it does at `n + 1`. -/
 @[stacks 0DJN]
 theorem isPseudoCoherent_iff_exists_perfect_hocolim [CompactSpace X] [QuasiSeparatedSpace X]
     (K : DerivedCategory X.Modules) :
-    @RingedSpace.IsPseudoCoherent X.toRingedSpace h K ↔
+    @AlgebraicGeometry.RingedSpace.IsPseudoCoherent X.toRingedSpace h K ↔
       ∃ (F : ℕ ⥤ DerivedCategory X.Modules) (_ : HasCoproduct F.obj) (c : ∀ n, F.obj n ⟶ K),
         (∀ n, @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h (F.obj n)) ∧
-        IsHomotopyColimitWith F K c ∧
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K c ∧
         ∀ n : ℕ, IsIso ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).map (c n)) := by
   refine ⟨fun hpc => ?_, fun ⟨F, hF, c, hP, hc, htr⟩ =>
     @isPseudoCoherent_of_isHomotopyColimitWith_perfect X.toRingedSpace h K F hF c hP hc htr⟩

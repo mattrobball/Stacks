@@ -21,8 +21,8 @@ file records the tag on them.
 
 add_to_stacks 095F
   "sets and abelian groups: constructible iff constructible on every member of any open covering"
-  AlgebraicGeometry.isConstructibleFiniteSheaf_iff_forall_restrict
+  Stacks.AlgebraicGeometry.isConstructibleFiniteSheaf_iff_forall_restrict
 
 add_to_stacks 095F
   "Noetherian-ring modules: constructible iff constructible on every member of any open covering"
-  AlgebraicGeometry.isConstructibleModuleSheaf_iff_forall_restrict
+  Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_iff_forall_restrict

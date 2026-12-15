@@ -54,9 +54,10 @@ opens of a scheme form a poset, so any two morphisms between the same two opens 
 * [Stacks Project, Tag 07ZN](https://stacks.math.columbia.edu/tag/07ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -356,3 +357,4 @@ theorem pushforward_annihilatorSubsheaf_range_eq
 end AlgebraicGeometry
 
 end
+end Stacks

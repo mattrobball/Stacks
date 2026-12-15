@@ -76,16 +76,18 @@ uniqueness half each use it once.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The test thickening of an affine test space is representable -/
 
@@ -157,7 +159,7 @@ theorem isUniversalFirstOrderThickening_range_yoneda_map
   rw [hb₀] at hcomm ⊢
   obtain ⟨T₀, _hT₀aff, ⟨eT'⟩⟩ := hT'
   -- Read `eT'.inv` as an étale chart of `T'` and pull the thickening back along it.
-  have heE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have heE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf eT'.inv :=
     presheaf_etale_of_isEtale B S hS (isEtale_of_iso B S hS eT'.symm)
   obtain ⟨U₀, j, q, hpb, hjFO⟩ :=
@@ -225,3 +227,4 @@ theorem isUniversalFirstOrderThickening_range_yoneda_map
 end AlgebraicGeometry.Space
 
 end
+end Stacks

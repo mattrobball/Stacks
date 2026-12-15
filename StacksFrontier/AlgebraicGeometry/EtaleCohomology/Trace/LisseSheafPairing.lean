@@ -27,8 +27,8 @@ a pairing of the sections of the lisse sheaves `ℱ_P × ℱ_Q → ℱ_R`, natur
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -79,35 +79,35 @@ end SMul
 
 section Pairing
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (Λ : Type) [CommRing Λ] [Finite Λ]
-  {P Q R : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)}
+  {P Q R : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)}
 
 variable (μ : P.obj.obj.obj.V →ₗ[Λ] Q.obj.obj.obj.V →ₗ[Λ] R.obj.obj.obj.V)
-  (hμ : ∀ (g : EtaleFundamentalGroup X.obj x) (a : P.obj.obj.obj.V) (b : Q.obj.obj.obj.V),
+  (hμ : ∀ (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) (a : P.obj.obj.obj.V) (b : Q.obj.obj.obj.V),
     μ ((P.obj.obj.obj.ρ g).asHom.hom a) ((Q.obj.obj.obj.ρ g).asHom.hom b) =
       (R.obj.obj.obj.ρ g).asHom.hom (μ a b))
 
 /-- The biadditive pairing of sections `ℱ_P(U) × ℱ_Q(U) → ℱ_R(U)` attached to `μ`. -/
-abbrev lisseSheafAddPairing (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
+abbrev lisseSheafAddPairing (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) :
     ((lisseSheaf B X x Λ).obj P).obj.obj U →+ ((lisseSheaf B X x Λ).obj Q).obj.obj U →+
       ((lisseSheaf B X x Λ).obj R).obj.obj U :=
-  finiteLocallyConstantPairing (SmallEtale.topology B X.obj X.property)
+  finiteLocallyConstantPairing (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (canonicalFiniteLocallyConstantSetsEquivalence B X x)
-    ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj P)
-    ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj Q)
-    ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj R)
+    ((finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P)
+    ((finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj Q)
+    ((finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj R)
     (finiteTypeContinuousModuleBilinearAddHom Λ μ) hμ U
 
 /-- **The pairing of sections attached to `μ` is `Λ`-linear in the first variable.** -/
-theorem lisseSheafAddPairing_smul_left (U : (SmallEtale B X.obj X.property)ᵒᵖ) (c : Λ)
+theorem lisseSheafAddPairing_smul_left (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) (c : Λ)
     (a : ((lisseSheaf B X x Λ).obj P).obj.obj U) (b : ((lisseSheaf B X x Λ).obj Q).obj.obj U) :
     lisseSheafAddPairing B X x Λ μ hμ U (c • a) b =
       c • lisseSheafAddPairing B X x Λ μ hμ U a b := by
-  let J := SmallEtale.topology B X.obj X.property
+  let J := AlgebraicGeometry.SmallEtale.topology B X.obj X.property
   let e := canonicalFiniteLocallyConstantSetsEquivalence B X x
-  let φ := finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)
-  have hc : ∀ (g : EtaleFundamentalGroup X.obj x) (a : P.obj.obj.obj.V) (b : Q.obj.obj.obj.V),
+  let φ := finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+  have hc : ∀ (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) (a : P.obj.obj.obj.V) (b : Q.obj.obj.obj.V),
       (c • μ) ((P.obj.obj.obj.ρ g).asHom.hom a) ((Q.obj.obj.obj.ρ g).asHom.hom b) =
         (R.obj.obj.obj.ρ g).asHom.hom ((c • μ) a b) := fun g a b => by
     simp only [LinearMap.smul_apply, hμ, LinearMap.map_smul]
@@ -136,14 +136,14 @@ theorem lisseSheafAddPairing_smul_left (U : (SmallEtale B X.obj X.property)ᵒ�
   rw [h1, h2]
 
 /-- **The pairing of sections attached to `μ` is `Λ`-linear in the second variable.** -/
-theorem lisseSheafAddPairing_smul_right (U : (SmallEtale B X.obj X.property)ᵒᵖ) (c : Λ)
+theorem lisseSheafAddPairing_smul_right (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) (c : Λ)
     (a : ((lisseSheaf B X x Λ).obj P).obj.obj U) (b : ((lisseSheaf B X x Λ).obj Q).obj.obj U) :
     lisseSheafAddPairing B X x Λ μ hμ U a (c • b) =
       c • lisseSheafAddPairing B X x Λ μ hμ U a b := by
-  let J := SmallEtale.topology B X.obj X.property
+  let J := AlgebraicGeometry.SmallEtale.topology B X.obj X.property
   let e := canonicalFiniteLocallyConstantSetsEquivalence B X x
-  let φ := finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)
-  have hc : ∀ (g : EtaleFundamentalGroup X.obj x) (a : P.obj.obj.obj.V) (b : Q.obj.obj.obj.V),
+  let φ := finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
+  have hc : ∀ (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x) (a : P.obj.obj.obj.V) (b : Q.obj.obj.obj.V),
       (c • μ) ((P.obj.obj.obj.ρ g).asHom.hom a) ((Q.obj.obj.obj.ρ g).asHom.hom b) =
         (R.obj.obj.obj.ρ g).asHom.hom ((c • μ) a b) := fun g a b => by
     simp only [LinearMap.smul_apply, hμ, LinearMap.map_smul]
@@ -173,7 +173,7 @@ theorem lisseSheafAddPairing_smul_right (U : (SmallEtale B X.obj X.property)ᵒ�
 
 /-- **The `Λ`-bilinear pairing of sections `ℱ_P(U) × ℱ_Q(U) → ℱ_R(U)`** attached to a
 `π₁`-equivariant `Λ`-bilinear map `μ : P × Q → R` by Tag 0DV5. -/
-def lisseSheafBilinear (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
+def lisseSheafBilinear (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ) :
     ((lisseSheaf B X x Λ).obj P).obj.obj U →ₗ[Λ] ((lisseSheaf B X x Λ).obj Q).obj.obj U →ₗ[Λ]
       ((lisseSheaf B X x Λ).obj R).obj.obj U :=
   LinearMap.mk₂ Λ (fun a b => lisseSheafAddPairing B X x Λ μ hμ U a b)
@@ -183,22 +183,22 @@ def lisseSheafBilinear (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
     (fun c a b => lisseSheafAddPairing_smul_right B X x Λ μ hμ U c a b)
 
 /-- The bilinear pairing of sections is the biadditive one. -/
-theorem lisseSheafBilinear_apply (U : (SmallEtale B X.obj X.property)ᵒᵖ)
+theorem lisseSheafBilinear_apply (U : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ)
     (a : ((lisseSheaf B X x Λ).obj P).obj.obj U) (b : ((lisseSheaf B X x Λ).obj Q).obj.obj U) :
     lisseSheafBilinear B X x Λ μ hμ U a b = lisseSheafAddPairing B X x Λ μ hμ U a b :=
   rfl
 
 /-- **The bilinear pairing of sections commutes with restriction.** -/
-theorem lisseSheafBilinear_naturality {U V : (SmallEtale B X.obj X.property)ᵒᵖ} (f : U ⟶ V)
+theorem lisseSheafBilinear_naturality {U V : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ} (f : U ⟶ V)
     (a : ((lisseSheaf B X x Λ).obj P).obj.obj U) (b : ((lisseSheaf B X x Λ).obj Q).obj.obj U) :
     ((lisseSheaf B X x Λ).obj R).obj.map f (lisseSheafBilinear B X x Λ μ hμ U a b) =
       lisseSheafBilinear B X x Λ μ hμ V (((lisseSheaf B X x Λ).obj P).obj.map f a)
         (((lisseSheaf B X x Λ).obj Q).obj.map f b) :=
-  finiteLocallyConstantPairing_naturality (SmallEtale.topology B X.obj X.property)
+  finiteLocallyConstantPairing_naturality (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (canonicalFiniteLocallyConstantSetsEquivalence B X x)
-    ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj P)
-    ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj Q)
-    ((finiteTypeContinuousModuleForgetAbelian Λ (EtaleFundamentalGroup X.obj x)).obj R)
+    ((finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P)
+    ((finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj Q)
+    ((finiteTypeContinuousModuleForgetAbelian Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj R)
     (finiteTypeContinuousModuleBilinearAddHom Λ μ) hμ f a b
 
 end Pairing

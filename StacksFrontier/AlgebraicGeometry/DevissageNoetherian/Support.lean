@@ -180,16 +180,16 @@ theorem isZero_of_supp_eq_empty {X : Scheme.{u}} (F : X.Modules)
 
 /-- **The support of a coherent module on a scheme is closed.** Coherence is used only through
 finite type. -/
-theorem isClosed_supp_of_isCoherent {X : Scheme.{u}} (F : X.Modules) (hF : F.IsCoherent) :
+theorem isClosed_supp_of_isCoherent {X : Scheme.{u}} (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     IsClosed (SheafOfModules.supp F) :=
   have := hF
-  have := SheafOfModules.IsCoherent.isFiniteType (M := F)
+  have := Root.SheafOfModules.IsCoherent.isFiniteType (M := F)
   isClosed_supp X.sheaf F
 
 /-- **Closedness of the support of every coherent module**, as the hypothesis `hclosed` of
 `Stacks.AlgebraicGeometry.DevissageNoetherian.isIdealDevissable_of_isCoherent`. -/
 theorem forall_isClosed_supp (X : Scheme.{u}) :
-    ∀ F : X.Modules, F.IsCoherent → IsClosed (SheafOfModules.supp F) :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → IsClosed (SheafOfModules.supp F) :=
   fun F hF => isClosed_supp_of_isCoherent F hF
 
 /-- **Vanishing of every module with empty support**, as the hypothesis `hvanish` of

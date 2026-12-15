@@ -43,6 +43,7 @@ category).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -269,3 +270,4 @@ lemma DifferentialGradedModule.op_algebraMap_smul {R : Type*} [CommRing R]
     MulOpposite.op (algebraMap R A.A r) • m = r • m := by
   rw [Algebra.algebraMap_eq_smul_one, MulOpposite.op_smul, MulOpposite.op_one]
   exact smul_one_smul (MulOpposite A.A) r m
+end Stacks

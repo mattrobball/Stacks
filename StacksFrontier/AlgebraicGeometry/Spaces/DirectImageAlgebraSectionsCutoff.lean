@@ -55,15 +55,17 @@ absorbs it; no regularity of the cutoff is used.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A bound on the sections of a sheaf over every étale scheme chart passes to its direct
 image**, along an arbitrary morphism of algebraic spaces. -/
@@ -90,3 +92,4 @@ theorem sectionsBelowCutoff_pushforwardAlgebra {X : AlgebraicSpaces B S hS} (Y :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,11 +57,12 @@ with the dévissage depends on which prime it sits at.
 * [Stacks Project, Tag 05ID](https://stacks.math.columbia.edu/tag/05ID)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -73,7 +74,7 @@ theorem isIso_residueFieldMap_opens_comp {S : Scheme.{u}} {s : S} (U : EtaleNeig
     (hU : U.IsElementary) (W : U.scheme.Opens) (p : W.toScheme) (hp : W.ι p = U.point) :
     IsIso ((W.ι ≫ U.toBase).residueFieldMap p) := by
   rw [Scheme.residueFieldMap_comp]
-  exact IsIso.comp_isIso' ((U.toBase.isIso_residueFieldMap_congr hp).mpr
+  exact IsIso.comp_isIso' (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr U.toBase hp)).mpr
     ((U.isElementary_iff).mp hU)) inferInstance
 
 /-- **Stacks Project, Tag 05HR followed by Remark 05I0.** A quasi-coherent module of finite type
@@ -163,6 +164,7 @@ theorem exists_affine_elementaryEtaleNeighborhood_completeDevissageAt_globalSect
 end AlgebraicGeometry
 
 namespace Module.NonemptyCompleteDevissageAt
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05IB, the projectivity conclusion at a prime**, with injectivity of the
 maps `alpha i` as a hypothesis. A module with a complete dévissage at a prime whose maps
@@ -181,3 +183,4 @@ public theorem projective_of_injective_alpha {R : Type u} {S : Type v} {N : Type
 end Module.NonemptyCompleteDevissageAt
 
 end
+end Stacks

@@ -37,7 +37,8 @@ Term condition: a direct sum of two modules, each a direct summand of a finite f
 `O`-module, is again a direct summand of a finite free `O`-module.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 -- We work over a ringed site `(C, O)`: a site `C` with a sheaf of rings `R = O`.
 -- The category of `O`-modules is `SheafOfModules.{m} R`; it is a preadditive (in fact
@@ -255,3 +256,4 @@ theorem mappingCone_isStrictlyPerfect
     exact IsDirectSummandOfFiniteFree.of_iso R e
       (IsDirectSummandOfFiniteFree.biprod R (hA.termDirectSummand (i + 1))
         (hB.termDirectSummand i))
+end Stacks

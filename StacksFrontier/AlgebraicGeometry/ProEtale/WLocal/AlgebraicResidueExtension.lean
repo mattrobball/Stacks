@@ -26,9 +26,11 @@ The hypothesis is an equality of the zero locus of `I` with the set of closed po
 * [Stacks Project, Tag 097A](https://stacks.math.columbia.edu/tag/097A)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalSpace
 
@@ -60,3 +62,4 @@ theorem closedPoints_of_mem_zeroLocus_map
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

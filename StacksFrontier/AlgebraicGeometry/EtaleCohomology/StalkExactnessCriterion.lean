@@ -53,17 +53,19 @@ geometric points of `S` and not of the neighbourhood.
 * [Stacks Project, Tag 04FM](https://stacks.math.columbia.edu/tag/04FM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Exactness
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A sieve which every lift of every geometric point factors through is a covering sieve: the
 geometric point attached to a point of an étale neighbourhood lifts tautologically to it, so the
@@ -170,3 +172,4 @@ end Exactness
 end AlgebraicGeometry
 
 end
+end Stacks

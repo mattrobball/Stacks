@@ -191,7 +191,7 @@ theorem exists_restrict_iso_free (F : X.Modules)
 free restrictions to open subschemes is the same as having local generators data with invertible
 evaluation maps. -/
 theorem isLocallyFree_iff_localGenerators (F : X.Modules) :
-    F.IsLocallyFree ↔ SheafOfModules.IsLocallyFree.{u, u, u} F := by
+    (AlgebraicGeometry.Scheme.Modules.IsLocallyFree F) ↔ SheafOfModules.IsLocallyFree.{u, u, u} F := by
   constructor
   · intro h
     choose U hU I e using h
@@ -203,7 +203,7 @@ theorem isLocallyFree_iff_localGenerators (F : X.Modules) :
 
 /-- The two notions of finite local freeness of a sheaf of modules on a scheme agree. -/
 theorem isFiniteLocallyFree_iff_localGenerators (F : X.Modules) :
-    F.IsFiniteLocallyFree ↔
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) ↔
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F := by
   constructor
   · intro h
@@ -217,7 +217,7 @@ theorem isFiniteLocallyFree_iff_localGenerators (F : X.Modules) :
 /-- The two notions of finite local freeness of rank `r` of a sheaf of modules on a scheme
 agree. -/
 theorem isFiniteLocallyFreeOfRank_iff_localGenerators (F : X.Modules) (r : ℕ) :
-    F.IsFiniteLocallyFreeOfRank r ↔
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank F r) ↔
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r := by
   constructor
   · intro h
@@ -243,7 +243,7 @@ variable (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M]
 theorem tilde_isLocallyFree_iff_module :
     SheafOfModules.IsLocallyFree.{u, u, u}
         (tilde (R := CommRingCat.of R) (ModuleCat.of R M)) ↔ Module.IsLocallyFree R M :=
-  (isLocallyFree_iff_localGenerators _).symm.trans (_root_.tilde_isLocallyFree_iff R M)
+  (isLocallyFree_iff_localGenerators _).symm.trans (tilde_isLocallyFree_iff R M)
 
 /-- The sheaf `M̃` associated to an `R`-module `M` is a finite locally free `𝒪_X`-module on
 `X = Spec R`, in the sense of Stacks Tag 01C6, if and only if `M` is a finite locally free
@@ -253,7 +253,7 @@ theorem tilde_isFiniteLocallyFree_iff_module :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (tilde (R := CommRingCat.of R) (ModuleCat.of R M)) ↔ Module.IsFiniteLocallyFree R M :=
   (isFiniteLocallyFree_iff_localGenerators _).symm.trans
-    (_root_.tilde_isFiniteLocallyFree_iff R M)
+    (tilde_isFiniteLocallyFree_iff R M)
 
 /-- The sheaf `M̃` associated to an `R`-module `M` is a finite locally free `𝒪_X`-module of rank
 `r` on `X = Spec R`, in the sense of Stacks Tag 01C6, if and only if `M` is a finite locally free
@@ -264,7 +264,7 @@ theorem tilde_isFiniteLocallyFreeOfRank_iff_module (r : ℕ) :
         (tilde (R := CommRingCat.of R) (ModuleCat.of R M)) r ↔
       Module.IsFiniteLocallyFreeOfRank R M r :=
   (isFiniteLocallyFreeOfRank_iff_localGenerators _ r).symm.trans
-    (_root_.tilde_isFiniteLocallyFreeOfRank_iff R M r)
+    (tilde_isFiniteLocallyFreeOfRank_iff R M r)
 
 end Tilde
 
@@ -276,9 +276,9 @@ namespace AlgebraicGeometry
 
 /-- Finite local freeness of rank `r` transports along an isomorphism of sheaves of modules on
 a scheme. -/
-theorem scheme_rank_transport_iso
+theorem _root_.Stacks.AlgebraicGeometry.scheme_rank_transport_iso
     {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (r : ℕ)
-    (hM : M.IsFiniteLocallyFreeOfRank r) : N.IsFiniteLocallyFreeOfRank r := by
+    (hM : (Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank M r)) : (Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank N r) := by
   intro x
   obtain ⟨U, hxU, ⟨hU⟩⟩ := hM x
   exact ⟨U, hxU, ⟨((Scheme.Modules.restrictFunctor U.ι).mapIso e).symm ≪≫ hU⟩⟩

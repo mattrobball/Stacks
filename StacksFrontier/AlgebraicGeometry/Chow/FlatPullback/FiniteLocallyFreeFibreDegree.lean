@@ -92,11 +92,11 @@ theorem fibreDegreeIsRank_of_isFiniteLocallyFreeOfRank (C : ChowSituation.{u})
   have hfin : IsFinite f := Stacks.Morphisms.isFinite_of_isFiniteLocallyFreeOfRank f d
   have hf0 : AlgebraicGeometry.RelativeDimension f 0 :=
     Stacks.Morphisms.relativeDimension_zero_of_isFiniteLocallyFreeOfRank f d
-  have hlqf : LocallyQuasiFinite f := (locallyQuasiFinite_iff_relativeDimension_zero f).2 hf0
+  have hlqf : LocallyQuasiFinite f := (AlgebraicGeometry.locallyQuasiFinite_iff_relativeDimension_zero f).2 hf0
   intro y hy
   have hrank : f.finrank y = d :=
     (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq f d).1 inferInstance y
-  have hsum := congrFun (separableDegreeWeightedFiberSum_flatQuasiFiniteWeight f) y
+  have hsum := congrFun (AlgebraicGeometry.separableDegreeWeightedFiberSum_flatQuasiFiniteWeight f) y
   rw [hrank] at hsum
   rw [← hsum, finsum_mem_def]
   refine finsum_congr fun x ↦ ?_
@@ -121,7 +121,7 @@ theorem fibreDegreeIsRank_of_isFiniteLocallyFreeOfRank (C : ChowSituation.{u})
           (Field.finInsepDegree (Y.residueField (f.base x)) (X.residueField x) : ℤ) := by
       rw [← Nat.cast_mul, Field.finSepDegree_mul_finInsepDegree]
       rfl
-    rw [Set.indicator_of_mem hxmem, ite_eq_left hx, hweight, hdeg, flatQuasiFiniteWeight]
+    rw [Set.indicator_of_mem hxmem, ite_eq_left hx, hweight, hdeg, AlgebraicGeometry.flatQuasiFiniteWeight]
     ring
   · rw [Set.indicator_of_notMem (show x ∉ f.base ⁻¹' {y} from hx), ite_eq_right hx]
 

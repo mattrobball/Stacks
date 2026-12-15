@@ -51,9 +51,10 @@ be equivalent, and useless, because every consumer would have to transport back.
 * [Stacks Project, Lemma 20.26.4 (Tag 06YS)](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -146,3 +147,4 @@ lemma tensorTotalShiftIso₂_tensorTotalSection
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

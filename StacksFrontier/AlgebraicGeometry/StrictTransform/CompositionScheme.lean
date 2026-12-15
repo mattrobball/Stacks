@@ -292,7 +292,7 @@ public theorem exists_scheme_iso_comp (f : X ⟶ S) (b : S₁ ⟶ S) (c : S₂ �
   have hdomTau := isSchemeTheoreticallyDominant_toSubscheme
     (ideal (schemeToBase f b E) c E') (exceptionalComplement (schemeToBase f b E) c E')
     (ideal_eq_ker_ι (schemeToBase f b E) c E')
-  have hPdense := Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion
+  have hPdense := AlgebraicGeometry.Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion
     ((ideal f b E).subschemeι ⁻¹ᵁ exceptionalComplement f b E)
     (isSchemeTheoreticallyDense_preimage_subschemeι (ideal f b E)
       (exceptionalComplement f b E) (ideal_eq_ker_ι f b E))

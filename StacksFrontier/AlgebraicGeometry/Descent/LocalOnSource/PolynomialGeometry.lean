@@ -49,26 +49,27 @@ as the zero scheme of the system `subPowGraphSituation` and applying the Jacobia
 affine space is `ULift (Fin d)` wherever the ambient schemes must lie in a single universe.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
 
-open MvPolynomial in
+open _root_.MvPolynomial in
 /-- Imposing the relations `qᵢ(y) = xᵢ` on the polynomial ring in a second family of
 variables `y` over `MvPolynomial ι R` recovers the polynomial ring in the `y`. -/
 noncomputable def polynomialGraphEquiv
     {R ι : Type*} [CommRing R] (q : ι → MvPolynomial ι R) :
     (MvPolynomial ι (MvPolynomial ι R) ⧸
-      Ideal.span (Set.range fun i => MvPolynomial.map C (q i) - C (X i))) ≃+*
+      Ideal.span (Set.range fun i => MvPolynomial.map C (q i) - C (_root_.MvPolynomial.X i))) ≃+*
       MvPolynomial ι R := by
-  let I := Ideal.span (Set.range fun i => MvPolynomial.map C (q i) - C (X i))
+  let I := Ideal.span (Set.range fun i => MvPolynomial.map C (q i) - C (_root_.MvPolynomial.X i))
   let ev : MvPolynomial ι (MvPolynomial ι R) →+* MvPolynomial ι R :=
-    eval₂Hom (aeval q).toRingHom X
-  have hev (i : ι) : ev (MvPolynomial.map C (q i) - C (X i)) = 0 := by
+    eval₂Hom (aeval q).toRingHom _root_.MvPolynomial.X
+  have hev (i : ι) : ev (MvPolynomial.map C (q i) - C (_root_.MvPolynomial.X i)) = 0 := by
     have hmap : ev.comp (MvPolynomial.map C) = RingHom.id _ := by
       apply MvPolynomial.ringHom_ext
       · intro r; simp [ev]
@@ -79,11 +80,11 @@ noncomputable def polynomialGraphEquiv
     Ideal.Quotient.lift I ev fun _ ha =>
       (Ideal.span_le (I := RingHom.ker ev)).2 (Set.range_subset_iff.2 hev) ha
   let G : MvPolynomial ι R →+* (MvPolynomial ι (MvPolynomial ι R) ⧸ I) :=
-    eval₂Hom ((Ideal.Quotient.mk I).comp (C.comp C)) (fun i => Ideal.Quotient.mk I (X i))
+    eval₂Hom ((Ideal.Quotient.mk I).comp (C.comp C)) (fun i => Ideal.Quotient.mk I (_root_.MvPolynomial.X i))
   have hFG : F.comp G = RingHom.id _ := by
     apply MvPolynomial.ringHom_ext <;> intro <;> simp [F, G, ev]
   have hGC (r : R) : G (C r) = Ideal.Quotient.mk I (C (C r)) := by simp [G]
-  have hGX (i : ι) : G (X i) = Ideal.Quotient.mk I (X i) := by simp [G]
+  have hGX (i : ι) : G (_root_.MvPolynomial.X i) = Ideal.Quotient.mk I (_root_.MvPolynomial.X i) := by simp [G]
   have hGmap (r : MvPolynomial ι R) :
       G r = Ideal.Quotient.mk I (MvPolynomial.map C r) := by
     have he : G = (Ideal.Quotient.mk I).comp (MvPolynomial.map C) := by
@@ -91,7 +92,7 @@ noncomputable def polynomialGraphEquiv
       · intro r; simp [hGC]
       · intro i; simp [hGX]
     exact DFunLike.congr_fun he r
-  have hrel (i : ι) : G (q i) = Ideal.Quotient.mk I (C (X i)) := by
+  have hrel (i : ι) : G (q i) = Ideal.Quotient.mk I (C (_root_.MvPolynomial.X i)) := by
     rw [hGmap, ← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.subset_span ⟨i, rfl⟩
   have hGF : G.comp F = RingHom.id _ := by
@@ -1073,3 +1074,4 @@ lemma smoothAt_has_smooth_open_neighborhood
 end AlgebraicGeometry
 
 end
+end Stacks

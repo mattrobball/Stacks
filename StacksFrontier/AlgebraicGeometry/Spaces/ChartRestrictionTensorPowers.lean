@@ -40,17 +40,19 @@ chart used in the proof of [Stacks, Tag 0D35].
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The restriction of a tensor product of quasi-coherent modules to an étale chart is the
 tensor product of the restrictions.** The restriction to a chart is the identity-chart
@@ -61,20 +63,20 @@ is monoidal on quasi-coherent modules
 (`AlgebraicGeometry.Space.restrictToChartSchemeIdEtaleChartTensorIso`). -/
 noncomputable def restrictToChartTensorIso (A : SmallEtale B S hS X.obj)
     (F G : Modules.{u, u} B S hS X.obj
-        X.property) [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
+        X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] [(SheafOfModules.IsQuasicoherentOnSite G)] :
     chartRestrictionSchemeModule B S hS X (F ⊗ G) A ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(chartScheme A).toRingedSpace.presheaf, (chartScheme A).toRingedSpace.IsSheaf⟩).obj
           (chartRestrictionSchemeModule B S hS X F A)).obj
             (chartRestrictionSchemeModule B S hS X G A) := by
-  have hPF : ((modulePullback B S hS (chartToSpace B S hS X A)).obj F).IsQuasicoherentOnSite :=
+  have hPF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (chartToSpace B S hS X A)).obj F)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (chartToSpace B S hS X A) F inferInstance
-  have hPG : ((modulePullback B S hS (chartToSpace B S hS X A)).obj G).IsQuasicoherentOnSite :=
+  have hPG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (chartToSpace B S hS X A)).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (chartToSpace B S hS X A) G inferInstance
-  have hFG : (F ⊗
-      G).IsQuasicoherentOnSite := isQuasicoherentOnSite_tensorObj B S hS X.obj X.property F G
+  have hFG : (SheafOfModules.IsQuasicoherentOnSite (F ⊗
+      G)) := isQuasicoherentOnSite_tensorObj B S hS X.obj X.property F G
   let e₁ := restrictToChartIsoChartSpaceIdEtaleChart B S hS X A (F ⊗ G) hFG
   let e₂ := (restrictToChartSchemeFunctor B S hS (chartSpace B S hS X A).obj
       (chartSpace B S hS X A).property
@@ -90,9 +92,9 @@ noncomputable def restrictToChartTensorIso (A : SmallEtale B S hS X.obj)
 
 /-- **The tensor powers of a quasi-coherent module are quasi-coherent.** -/
 theorem isQuasicoherentOnSite_natTensorPow (L : Modules.{u, u} B S hS X.obj X.property)
-    [L.IsQuasicoherentOnSite] :
-    ∀ n : ℕ, (Stacks.TensorPowers.natTensorPow L n).IsQuasicoherentOnSite
-  | 0 => SheafOfModules.isQuasicoherentOnSite_unit _
+    [(SheafOfModules.IsQuasicoherentOnSite L)] :
+    ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite (Stacks.TensorPowers.natTensorPow L n))
+  | 0 => Root.SheafOfModules.isQuasicoherentOnSite_unit _
   | n + 1 =>
     have := isQuasicoherentOnSite_natTensorPow L n
     isQuasicoherentOnSite_tensorObj B S hS X.obj X.property _ L
@@ -101,7 +103,7 @@ theorem isQuasicoherentOnSite_natTensorPow (L : Modules.{u, u} B S hS X.obj X.pr
 the `n`-th tensor power of the restriction**, for the tensor powers
 `Stacks.Ample.tensorPowModule` of the invertible module `L|_V` of the chart's scheme. -/
 noncomputable def chartRestrictionSchemeModuleNatTensorPowIso (A : SmallEtale B S hS X.obj)
-    (L : Modules.{u, u} B S hS X.obj X.property) [L.IsQuasicoherentOnSite]
+    (L : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite L)]
     [Stacks.Ample.IsInvertibleModule (chartScheme A) (chartRestrictionSchemeModule B S hS X L A)] :
     ∀ n : ℕ, chartRestrictionSchemeModule B S hS X (Stacks.TensorPowers.natTensorPow L n) A ≅
       Stacks.Ample.tensorPowModule (chartScheme A) (chartRestrictionSchemeModule B S hS X L A)
@@ -133,3 +135,4 @@ noncomputable def chartRestrictionSchemeModuleNatTensorPowIso (A : SmallEtale B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

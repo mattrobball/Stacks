@@ -60,38 +60,41 @@ with `AlgebraicGeometry.Stack.ValuativeCriterion.Existence` of Stacks 0CLK on al
 * [Stacks Project, Tag 08LP](https://stacks.math.columbia.edu/tag/08LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The forgetful functor of a universe lift of the hom-sets is fibred in groupoids: it is an
 isomorphism of categories. -/
 theorem isFiberedInGroupoids_uliftHomDown (C : Type*) [Category C] :
-    (ULiftHom.down : ULiftHom C ⥤ C).IsFiberedInGroupoids where
+    (IsFiberedInGroupoids (ULiftHom.down : ULiftHom C ⥤ C)) where
   exists_lift {V U} f x hx := by
     subst hx
-    exact ⟨ULiftHom.objUp V, ULift.up f, IsHomLift.map (p := ULiftHom.down) (ULift.up f)⟩
+    exact ⟨ULiftHom.objUp V, ULift.up f, Functor.IsHomLift.map (p := ULiftHom.down) (ULift.up f)⟩
   unique_lift {x y z} φ ψ f hf :=
     ⟨ULift.up f, ⟨rfl, ULift.ext hf⟩, fun χ hχ => ULift.ext hχ.1⟩
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `𝒮_Y`, the test schemes over an algebraic space `Y`, as an object of the 2-category of
 categories fibred in groupoids over the big fppf site of `S`. -/
 def baseCFG (Y : AlgebraicSpaces B S hS) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (baseBasedCategory Y)
-    (Functor.IsFiberedInGroupoids.comp _ _
-      (Functor.isFiberedInGroupoids_uliftHomDown (SchemesOver Y))
-      (Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) Y))
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (baseBasedCategory Y)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _
+      (CategoryTheory.Functor.isFiberedInGroupoids_uliftHomDown (SchemesOver Y))
+      (CategoryTheory.Functor.IsFiberedInGroupoids.costructuredArrow_proj (schemeSpaceFunctor B S hS) Y))
 
 /-- The projection `Coh_{X/Y} ⟶ 𝒮_Y` of Stacks 08LP, as a 1-morphism of categories fibred in
 groupoids. -/
@@ -110,14 +113,14 @@ inverse image along `X_h : X_{A.T} ⟶ X_T` is isomorphic to the module of `A`. 
 def CoherentSituation.ExtendsOverValuationRings (D : CoherentSituation B S hS) : Prop :=
   ∀ (R : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
-    (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K))) (b : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of R) ⟶ S)
     (A : CoherentObject D) (T : SchemesOver D.Y) (h : A.T ⟶ T),
     (CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
-        siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
+        siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
           siteObject B S hS hR b) h →
     ∃ (F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property)
-      (_ : F.IsQuasicoherentOnSite) (_ : F.IsFinitePresentationOnSite)
+      (_ : (SheafOfModules.IsQuasicoherentOnSite F)) (_ : (SheafOfModules.IsFinitePresentationOnSite F))
       (_ : IsFlatOver B S hS (D.space T).property (D.projection T).hom F)
       (_ : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
         (hU : IsClosed (D.support T F)),
@@ -144,7 +147,7 @@ theorem CoherentSituation.fiberedValuativeExistence_toBaseCFG_of_extendsOverValu
   obtain ⟨F, hqc, hfp, hfl, hpr, φ, hφ⟩ := hD q.R q.K q.ring_mem q.field_mem
     q.base q.x (ULiftHom.objDown.{u + 1, u + 1} q.y) h (by
       have e : q.genericMap = Over.homMk (ObjectProperty.homMk
-          (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)))) :=
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)))) :=
         Over.OverMorphism.ext (B.inclusion.map_injective q.genericMap_left)
       rwa [← e])
   let a : CoherentObject D := ⟨(ULiftHom.objDown.{u + 1, u + 1} q.y), F, hqc, hfp, hfl, hpr⟩
@@ -157,3 +160,4 @@ theorem CoherentSituation.fiberedValuativeExistence_toBaseCFG_of_extendsOverValu
 end AlgebraicGeometry.Space
 
 end
+end Stacks

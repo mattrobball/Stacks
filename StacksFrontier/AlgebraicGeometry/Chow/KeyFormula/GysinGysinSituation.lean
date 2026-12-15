@@ -60,7 +60,7 @@ namespace Stacks.Chow
 
 open Stacks.Divisors
 
-variable {Y : Scheme.{u}} [IsIntegral Y] [IsLocallyNoetherian Y] (M M' : Y.Modules)
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian Y] (M M' : Y.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
   [AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M']
   (t : Γ(M, ⊤)) (t' : Γ(M', ⊤))

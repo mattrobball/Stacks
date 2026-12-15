@@ -59,16 +59,18 @@ appears.
 * [Stacks Project, Tag 03FJ](https://stacks.math.columbia.edu/tag/03FJ)
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Opposite
 open Stacks.CechSite Stacks.Descent
 
 universe u m
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left] (A : Type u) (M : Type m) [CommRing A]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left] (A : Type u) (M : Type m) [CommRing A]
   [Algebra (Γ(U.left, ⊤) : Type u) A] [AddCommGroup M] [Module (Γ(U.left, ⊤) : Type u) M]
 
 /-- **Stacks 03FJ for a one-member covering of an affine object of `Over S` by an affine
@@ -85,7 +87,7 @@ public theorem isZero_cechCohomology_singleton_succ_overAffine
         amitsurCoefficients.{u, u, m} (Γ(U.left, ⊤) : Type u) M)
     (harrow : sectionsTerminalArrow ((overAffineAlgSpec U).obj (op a))
         (overAffineAlgΓ U).leftOp ≅
-      algebraMapArrow (Γ(U.left, ⊤) : Type u) A)
+      AlgebraicTopology.algebraMapArrow (Γ(U.left, ⊤) : Type u) A)
     (p : ℕ) :
     IsZero (cechCohomology
       (PreZeroHypercover.singleton.{max u m} ((overAffineAlgSpec U).obj (op a)).hom) F
@@ -97,3 +99,4 @@ public theorem isZero_cechCohomology_singleton_succ_overAffine
 end AlgebraicGeometry
 
 end
+end Stacks

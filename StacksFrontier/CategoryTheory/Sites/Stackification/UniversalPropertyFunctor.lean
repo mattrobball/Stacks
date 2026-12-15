@@ -81,11 +81,14 @@ independent of all of them. No `UnivLE` hypothesis occurs.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-! ### Local presentations -/
 
@@ -93,14 +96,14 @@ section Presentation
 
 universe v₁ v₂ u₁ u₂
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- A *local presentation* of an object `x` of the fibre of `p` over `U` relative to a sieve `R`
 on `U`: an object of the fibre over the source of each member of `R`, together with an
 identification of it with the chosen pullback of `x` along that member. -/
-structure LocalPresentation (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (x : p.Fiber U) (R : Sieve U) where
+structure LocalPresentation (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (x : p.Fiber U) (R : CategoryTheory.Sieve U) where
   /-- The object presenting `x` over the source of a member of the sieve. -/
   obj : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R.arrows f → p.Fiber V
   /-- Its identification with the chosen pullback of `x`. -/
@@ -108,40 +111,40 @@ structure LocalPresentation (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (x : p.
 
 namespace LocalPresentation
 
-variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U : 𝒮} {x : p.Fiber U} {R : Sieve U}
+variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U : 𝒮} {x : p.Fiber U} {R : CategoryTheory.Sieve U}
   (P : LocalPresentation p x R)
 
 /-- The cartesian morphism to `x` over `f` that a local presentation carries at a member `f` of
 the sieve: the identification with the chosen pullback, followed by the chosen cartesian lift. -/
 noncomputable def mor ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) : (P.obj f hf).val ⟶ x.val :=
-  Fiber.fiberInclusion.map (P.iso f hf).hom ≫ IsPreFibered.pullbackMap x.property f
+  CategoryTheory.Functor.Fiber.fiberInclusion.map (P.iso f hf).hom ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f
 
 /-- An isomorphism of a fibre onto a chosen pullback, followed by the chosen cartesian lift, is
 strongly cartesian. -/
 private lemma isStronglyCartesian_fiberInclusion_map_comp_pullbackMap {V W : 𝒮} {a : p.Fiber V}
-    (x : p.Fiber W) (f : V ⟶ W) (e : a ⟶ pullbackFiber p x f) [IsIso e] :
-    p.IsStronglyCartesian f (Fiber.fiberInclusion.map e ≫
-        IsPreFibered.pullbackMap x.property f) := by
-  have h1 : p.IsHomLift (𝟙 V) (Fiber.fiberInclusion.map e) := e.property
-  have h1i : IsIso (Fiber.fiberInclusion.map e) := inferInstance
-  have h1' : p.IsStronglyCartesian (𝟙 V) (Fiber.fiberInclusion.map e) :=
-    IsStronglyCartesian.of_isIso p (𝟙 V) _
+    (x : p.Fiber W) (f : V ⟶ W) (e : a ⟶ pullbackFiber p x f) [CategoryTheory.IsIso e] :
+    p.IsStronglyCartesian f (CategoryTheory.Functor.Fiber.fiberInclusion.map e ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f) := by
+  have h1 : p.IsHomLift (𝟙 V) (CategoryTheory.Functor.Fiber.fiberInclusion.map e) := e.property
+  have h1i : CategoryTheory.IsIso (CategoryTheory.Functor.Fiber.fiberInclusion.map e) := inferInstance
+  have h1' : p.IsStronglyCartesian (𝟙 V) (CategoryTheory.Functor.Fiber.fiberInclusion.map e) :=
+    CategoryTheory.Functor.IsStronglyCartesian.of_isIso p (𝟙 V) _
   have h0 : p.IsStronglyCartesian (𝟙 V ≫ f)
-    (Fiber.fiberInclusion.map e ≫ IsPreFibered.pullbackMap x.property f) := inferInstance
-  rwa [Category.id_comp] at h0
+    (CategoryTheory.Functor.Fiber.fiberInclusion.map e ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f) := inferInstance
+  rwa [CategoryTheory.Category.id_comp] at h0
 
 /-- Two morphisms of a fibre into an iterated chosen pullback agree as soon as their composites
 with the two chosen cartesian lifts do. -/
 private lemma hom_ext_pullbackFiber_pullbackFiber {T U V : 𝒮} (x' : p.Fiber T) (fb : U ⟶ T)
     (g : V ⟶ U) {z : p.Fiber V} (ψ ψ' : z ⟶ pullbackFiber p (pullbackFiber p x' fb) g)
-    (h : Fiber.fiberInclusion.map ψ ≫ IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
-        IsPreFibered.pullbackMap x'.property fb =
-      Fiber.fiberInclusion.map ψ' ≫ IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
-        IsPreFibered.pullbackMap x'.property fb) :
+    (h : CategoryTheory.Functor.Fiber.fiberInclusion.map ψ ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb =
+      CategoryTheory.Functor.Fiber.fiberInclusion.map ψ' ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb) :
     ψ = ψ' :=
   fiber_hom_ext_of_cartesian (g ≫ fb)
-    (IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
-        IsPreFibered.pullbackMap x'.property fb)
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb)
     (isCartesian_pullbackMap_comp_pullbackMap x' fb g (g ≫ fb) rfl) _ _ h
 
 /-- `CategoryTheory.Functor.LocalPresentation.mor` is strongly cartesian over the member of the
@@ -161,14 +164,14 @@ morphism of the presentation, is strongly cartesian over any morphism the compos
 equals. -/
 lemma isStronglyCartesian_pullbackMap_comp_mor ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f)
     (γ : W ⟶ V) {b : W ⟶ U} (hb : γ ≫ f = b) :
-    p.IsStronglyCartesian b (IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf) := by
-  have hc : p.IsCartesian γ (IsPreFibered.pullbackMap (P.obj f hf).property γ) :=
-    IsPreFibered.pullbackMap.IsCartesian _ _
-  have hc' : p.IsStronglyCartesian γ (IsPreFibered.pullbackMap (P.obj f hf).property
+    p.IsStronglyCartesian b (CategoryTheory.Functor.IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf) := by
+  have hc : p.IsCartesian γ (CategoryTheory.Functor.IsPreFibered.pullbackMap (P.obj f hf).property γ) :=
+    CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _
+  have hc' : p.IsStronglyCartesian γ (CategoryTheory.Functor.IsPreFibered.pullbackMap (P.obj f hf).property
       γ) := inferInstance
   have h2 := P.isStronglyCartesian_mor f hf
   have h0 : p.IsStronglyCartesian (γ ≫ f)
-    (IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf) := inferInstance
+    (CategoryTheory.Functor.IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf) := inferInstance
   rwa [hb] at h0
 
 /-- **The comparison of the presenting objects along a refinement.** The chosen pullback along `γ`
@@ -178,7 +181,7 @@ isomorphic in the fibre. -/
 noncomputable def isoAlong ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W ⟶ V) {b : W ⟶ U}
     (hb : γ ≫ f = b) (hb' : R.arrows b) : pullbackFiber p (P.obj f hf) γ ≅ P.obj b hb' :=
   have _h1 := P.isStronglyCartesian_pullbackMap_comp_mor hf γ hb
-  fiberIsoOfCartesian b (IsPreFibered.pullbackMap (P.obj f hf).property γ ≫
+  fiberIsoOfCartesian b (CategoryTheory.Functor.IsPreFibered.pullbackMap (P.obj f hf).property γ ≫
       P.mor f hf) (P.mor b hb')
     inferInstance (P.isCartesian_mor b hb')
 
@@ -186,8 +189,8 @@ noncomputable def isoAlong ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ 
 @[reassoc (attr := simp)]
 lemma isoAlong_hom_fac ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W ⟶ V) {b : W ⟶ U}
     (hb : γ ≫ f = b) (hb' : R.arrows b) :
-    Fiber.fiberInclusion.map (P.isoAlong hf γ hb hb').hom ≫ P.mor b hb' =
-      IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf :=
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (P.isoAlong hf γ hb hb').hom ≫ P.mor b hb' =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse form of the defining factorization of
@@ -195,8 +198,8 @@ lemma isoAlong_hom_fac ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W 
 @[reassoc (attr := simp)]
 lemma isoAlong_inv_fac ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W ⟶ V) {b : W ⟶ U}
     (hb : γ ≫ f = b) (hb' : R.arrows b) :
-    Fiber.fiberInclusion.map (P.isoAlong hf γ hb hb').inv ≫
-        IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf =
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (P.isoAlong hf γ hb hb').inv ≫
+        CategoryTheory.Functor.IsPreFibered.pullbackMap (P.obj f hf).property γ ≫ P.mor f hf =
       P.mor b hb' :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
@@ -204,15 +207,15 @@ lemma isoAlong_inv_fac ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W 
 followed by the cartesian morphism of the presentation, is the chosen cartesian lift. -/
 @[reassoc (attr := simp)]
 lemma iso_inv_comp_mor ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) :
-    Fiber.fiberInclusion.map (P.iso f
-        hf).inv ≫ P.mor f hf = IsPreFibered.pullbackMap x.property f := by
-  rw [mor, ← Category.assoc, ← Fiber.fiberInclusion.map_comp, Iso.inv_hom_id,
-    Fiber.fiberInclusion.map_id, Category.id_comp]
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (P.iso f
+        hf).inv ≫ P.mor f hf = CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f := by
+  rw [mor, ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Iso.inv_hom_id,
+    CategoryTheory.Functor.Fiber.fiberInclusion.map_id, CategoryTheory.Category.id_comp]
 
 /-- Two morphisms of a fibre into a presenting object agree as soon as their composites with the
 cartesian morphism of the presentation do. -/
 lemma hom_ext ⦃V : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) {z : p.Fiber V} (ψ ψ' : z ⟶ P.obj f hf)
-    (h : Fiber.fiberInclusion.map ψ ≫ P.mor f hf = Fiber.fiberInclusion.map ψ' ≫ P.mor f hf) :
+    (h : CategoryTheory.Functor.Fiber.fiberInclusion.map ψ ≫ P.mor f hf = CategoryTheory.Functor.Fiber.fiberInclusion.map ψ' ≫ P.mor f hf) :
     ψ = ψ' :=
   fiber_hom_ext_of_cartesian f (P.mor f hf) (P.isCartesian_mor f hf) _ _ h
 
@@ -228,28 +231,28 @@ lemma iso_inv_eq ⦃V W : 𝒮⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W ⟶ V)
     (P.iso b hb').inv = (pullbackFiberCompIso' x f γ b hb).inv ≫
       pullbackFiberHom (P.iso f hf).inv γ ≫ (P.isoAlong hf γ hb hb').hom := by
   refine P.hom_ext hb' _ _ ?_
-  rw [Fiber.fiberInclusion.map_comp, Fiber.fiberInclusion.map_comp, Category.assoc,
-    Category.assoc, isoAlong_hom_fac, pullbackFiberHom_fac_assoc, iso_inv_comp_mor,
+  rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Category.assoc,
+    CategoryTheory.Category.assoc, isoAlong_hom_fac, pullbackFiberHom_fac_assoc, iso_inv_comp_mor,
     iso_inv_comp_mor, pullbackFiberCompIso'_inv_fac]
 
 /-- The tautological local presentation of an object of a fibre by its own chosen pullbacks. -/
 @[simps]
-noncomputable def self (x : p.Fiber U) (R : Sieve U) : LocalPresentation p x R where
+noncomputable def self (x : p.Fiber U) (R : CategoryTheory.Sieve U) : LocalPresentation p x R where
   obj := fun ⦃_V⦄ f _ => pullbackFiber p x f
-  iso := fun ⦃_V⦄ _ _ => Iso.refl _
+  iso := fun ⦃_V⦄ _ _ => CategoryTheory.Iso.refl _
 
 /-- The structure morphisms of the tautological local presentation are the chosen pullback
 morphisms. -/
 @[simp]
-lemma self_mor (x : p.Fiber U) (R : Sieve U) ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) :
-    (self x R).mor f hf = IsPreFibered.pullbackMap x.property f := by
+lemma self_mor (x : p.Fiber U) (R : CategoryTheory.Sieve U) ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R.arrows f) :
+    (self x R).mor f hf = CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f := by
   rw [mor]
-  simp only [self_iso, Iso.refl_hom]
-  exact Category.id_comp _
+  simp only [self_iso, CategoryTheory.Iso.refl_hom]
+  exact CategoryTheory.Category.id_comp _
 
 /-! #### The transition morphism induced by a morphism of the total category -/
 
-variable {T : 𝒮} {x' : p.Fiber T} {R' : Sieve T} (Q : LocalPresentation p x' R')
+variable {T : 𝒮} {x' : p.Fiber T} {R' : CategoryTheory.Sieve T} (Q : LocalPresentation p x' R')
 
 /-- **The transition morphism of a morphism of `𝒳` between two locally presented objects.** Let
 `m : x ⟶ x'` be a morphism of `𝒳` over `fb : U ⟶ T`, let `g` be a member of the sieve presenting
@@ -265,20 +268,20 @@ noncomputable def transition {fb : U ⟶ T} (m : x.val ⟶ x'.val) (hm : p.IsHom
   have hlift : p.IsHomLift h (P.mor g hg ≫ m) := by
     have h0 : p.IsHomLift (g ≫ fb) (P.mor g hg ≫ m) := inferInstance
     rwa [hgh] at h0
-  ⟨IsCartesian.map p h (Q.mor h hh) (P.mor g hg ≫ m), inferInstance⟩
+  ⟨CategoryTheory.Functor.IsCartesian.map p h (Q.mor h hh) (P.mor g hg ≫ m), inferInstance⟩
 
 /-- The defining factorization of `CategoryTheory.Functor.LocalPresentation.transition`. -/
 @[reassoc (attr := simp)]
 lemma transition_fac {fb : U ⟶ T} (m : x.val ⟶ x'.val) (hm : p.IsHomLift fb m)
     ⦃V : 𝒮⦄ {g : V ⟶ U} (hg : R.arrows g) {h : V ⟶ T} (hh : R'.arrows h) (hgh : g ≫ fb = h) :
-    Fiber.fiberInclusion.map (P.transition Q m hm hg hh hgh) ≫ Q.mor h hh = P.mor g hg ≫ m := by
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (P.transition Q m hm hg hh hgh) ≫ Q.mor h hh = P.mor g hg ≫ m := by
   have := hm
   have hcart := Q.isCartesian_mor h hh
   have hg' := P.isCartesian_mor g hg
   have hlift : p.IsHomLift h (P.mor g hg ≫ m) := by
     have h0 : p.IsHomLift (g ≫ fb) (P.mor g hg ≫ m) := inferInstance
     rwa [hgh] at h0
-  exact IsCartesian.fac p h (Q.mor h hh) (P.mor g hg ≫ m)
+  exact CategoryTheory.Functor.IsCartesian.fac p h (Q.mor h hh) (P.mor g hg ≫ m)
 
 /-- The transition morphism does not depend on the morphism of the base that `m` is read as lying
 over. -/
@@ -293,7 +296,7 @@ its defining factorization. -/
 lemma transition_uniq {fb : U ⟶ T} (m : x.val ⟶ x'.val) (hm : p.IsHomLift fb m)
     ⦃V : 𝒮⦄ {g : V ⟶ U} (hg : R.arrows g) {h : V ⟶ T} (hh : R'.arrows h) (hgh : g ≫ fb = h)
     (w : P.obj g hg ⟶ Q.obj h hh)
-    (hw : Fiber.fiberInclusion.map w ≫ Q.mor h hh = P.mor g hg ≫ m) :
+    (hw : CategoryTheory.Functor.Fiber.fiberInclusion.map w ≫ Q.mor h hh = P.mor g hg ≫ m) :
     w = P.transition Q m hm hg hh hgh :=
   Q.hom_ext hh _ _ (by rw [hw, transition_fac])
 
@@ -301,24 +304,24 @@ lemma transition_uniq {fb : U ⟶ T} (m : x.val ⟶ x'.val) (hm : p.IsHomLift fb
 identity. -/
 @[simp]
 lemma transition_id ⦃V : 𝒮⦄ {g : V ⟶ U} (hg : R.arrows g) :
-    P.transition P (𝟙 x.val) (IsHomLift.id x.property) hg hg (Category.comp_id g) = 𝟙 _ :=
-  (P.transition_uniq P (𝟙 x.val) (IsHomLift.id x.property) hg hg (Category.comp_id g) (𝟙 _)
-    (by rw [Fiber.fiberInclusion.map_id, Category.id_comp, Category.comp_id])).symm
+    P.transition P (𝟙 x.val) (CategoryTheory.IsHomLift.id x.property) hg hg (CategoryTheory.Category.comp_id g) = 𝟙 _ :=
+  (P.transition_uniq P (𝟙 x.val) (CategoryTheory.IsHomLift.id x.property) hg hg (CategoryTheory.Category.comp_id g) (𝟙 _)
+    (by rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_id, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id])).symm
 
 /-- The transition morphisms of a composite compose. -/
-lemma transition_comp {T' : 𝒮} {x'' : p.Fiber T'} {R'' : Sieve T'}
+lemma transition_comp {T' : 𝒮} {x'' : p.Fiber T'} {R'' : CategoryTheory.Sieve T'}
     (S : LocalPresentation p x'' R'') {fb : U ⟶ T} (m : x.val ⟶ x'.val) (hm : p.IsHomLift fb m)
     {fb' : T ⟶ T'} (m' : x'.val ⟶ x''.val) (hm' : p.IsHomLift fb' m')
     ⦃V : 𝒮⦄ {g : V ⟶ U} (hg : R.arrows g) {h : V ⟶ T} (hh : R'.arrows h) (hgh : g ≫ fb = h)
     {k : V ⟶ T'} (hk : R''.arrows k) (hhk : h ≫ fb' = k) :
     P.transition Q m hm hg hh hgh ≫ Q.transition S m' hm' hh hk hhk =
       P.transition (fb := fb ≫ fb') S (m ≫ m') (have := hm; have := hm'; inferInstance) hg hk
-        (by rw [← hhk, ← hgh, Category.assoc]) := by
+        (by rw [← hhk, ← hgh, CategoryTheory.Category.assoc]) := by
   refine P.transition_uniq (fb := fb ≫ fb') S (m ≫ m')
     (have := hm; have := hm'; inferInstance) hg hk
-    (by rw [← hhk, ← hgh, Category.assoc]) _ ?_
-  rw [Fiber.fiberInclusion.map_comp, Category.assoc, transition_fac, ← Category.assoc,
-    transition_fac, Category.assoc]
+    (by rw [← hhk, ← hgh, CategoryTheory.Category.assoc]) _ ?_
+  rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Category.assoc, transition_fac, ← CategoryTheory.Category.assoc,
+    transition_fac, CategoryTheory.Category.assoc]
 
 /-- The chosen cartesian morphism of the source presentation, followed by a morphism `m` of `𝒳`
 over `fb`, is strongly cartesian over any morphism that `g ≫ fb` equals. -/
@@ -336,7 +339,7 @@ target presentation are cartesian over the same morphism of the base, so the tra
 is the canonical comparison of the two. -/
 lemma isIso_transition {fb : U ⟶ T} (m : x.val ⟶ x'.val) (hm : p.IsStronglyCartesian fb m)
     ⦃V : 𝒮⦄ {g : V ⟶ U} (hg : R.arrows g) {h : V ⟶ T} (hh : R'.arrows h) (hgh : g ≫ fb = h) :
-    IsIso (P.transition Q m (have := hm; inferInstance) hg hh hgh) := by
+    CategoryTheory.IsIso (P.transition Q m (have := hm; inferInstance) hg hh hgh) := by
   have hc := P.isStronglyCartesian_mor_comp m hm hg hgh
   have hc' : p.IsCartesian h (P.mor g hg ≫ m) := inferInstance
   have heq : P.transition Q m (have := hm; inferInstance) hg hh hgh =
@@ -356,18 +359,18 @@ lemma isoAlong_comp_transition {fb : U ⟶ T} (m : x.val ⟶ x'.val) (hm : p.IsH
     (γ : W ⟶ V) {g' : W ⟶ U} (hgg : γ ≫ g = g') (hg' : R.arrows g') {h' : W ⟶ T}
     (hhh : γ ≫ h = h') (hh' : R'.arrows h') :
     (P.isoAlong hg γ hgg hg').hom ≫
-        P.transition Q m hm hg' hh' (by rw [← hgg, ← hhh, ← hgh, Category.assoc]) =
+        P.transition Q m hm hg' hh' (by rw [← hgg, ← hhh, ← hgh, CategoryTheory.Category.assoc]) =
       pullbackFiberHom (P.transition Q m hm hg hh hgh) γ ≫ (Q.isoAlong hh γ hhh hh').hom := by
   refine Q.hom_ext hh' _ _ ?_
-  rw [Fiber.fiberInclusion.map_comp, Fiber.fiberInclusion.map_comp, Category.assoc,
-    Category.assoc, transition_fac, isoAlong_hom_fac, isoAlong_hom_fac_assoc,
+  rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Category.assoc,
+    CategoryTheory.Category.assoc, transition_fac, isoAlong_hom_fac, isoAlong_hom_fac_assoc,
     pullbackFiberHom_fac_assoc, transition_fac]
 
 /-! #### Gluing a morphism from a family of transition morphisms -/
 
 section Glue
 
-variable {J : GrothendieckTopology 𝒮}
+variable {J : CategoryTheory.GrothendieckTopology 𝒮}
 
 /-- **A morphism of `𝒳` glued from local transition morphisms.** Let `x` and `x'` be objects of
 the fibres over `U` and `T`, locally presented relative to sieves `R` and `R'`, and let
@@ -382,9 +385,9 @@ and glued by `CategoryTheory.Functor.exists_fiberHom_of_locally`; the compatibil
 that theorem is the hypothesis here, read through
 `CategoryTheory.Functor.LocalPresentation.iso_inv_eq`. -/
 theorem exists_hom_of_transition (P : LocalPresentation p x R) {T : 𝒮} {x' : p.Fiber T}
-    {R' : Sieve T} (Q : LocalPresentation p x' R')
+    {R' : CategoryTheory.Sieve T} (Q : LocalPresentation p x' R')
     (hmor : ∀ (a b : p.Fiber U), IsMorSheaf p J U a b)
-    (fb : U ⟶ T) {R₀ : Sieve U} (hR₀ : R₀ ∈ J U)
+    (fb : U ⟶ T) {R₀ : CategoryTheory.Sieve U} (hR₀ : R₀ ∈ J U)
     (hsub : ∀ ⦃V : 𝒮⦄ ⦃g : V ⟶ U⦄, R₀.arrows g → R.arrows g)
     (hsub' : ∀ ⦃V : 𝒮⦄ ⦃g : V ⟶ U⦄, R₀.arrows g → R'.arrows (g ≫ fb))
     (τ : ∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g),
@@ -393,12 +396,12 @@ theorem exists_hom_of_transition (P : LocalPresentation p x R) {T : 𝒮} {x' : 
       (hb' : R₀.arrows b),
       (P.isoAlong (hsub hg) γ hb (hsub hb')).hom ≫ τ b hb' =
         pullbackFiberHom (τ g hg) γ ≫
-          (Q.isoAlong (hsub' hg) γ (by rw [← hb, Category.assoc]) (hsub' hb')).hom) :
+          (Q.isoAlong (hsub' hg) γ (by rw [← hb, CategoryTheory.Category.assoc]) (hsub' hb')).hom) :
     ∃ m : x.val ⟶ x'.val, p.IsHomLift fb m ∧
       (∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g),
         P.mor g (hsub hg) ≫ m =
-          Fiber.fiberInclusion.map (τ g hg) ≫ Q.mor (g ≫ fb) (hsub' hg)) ∧
-      ((∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g), IsIso (τ g hg)) →
+          CategoryTheory.Functor.Fiber.fiberInclusion.map (τ g hg) ≫ Q.mor (g ≫ fb) (hsub' hg)) ∧
+      ((∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g), CategoryTheory.IsIso (τ g hg)) →
         p.IsStronglyCartesian fb m) := by
   -- The local family of morphisms between the chosen pullbacks of `x` and of `fb^* x'`.
   set Θ : ∀ ⦃V : 𝒮⦄ (g : V ⟶ U), R₀.arrows g →
@@ -407,11 +410,11 @@ theorem exists_hom_of_transition (P : LocalPresentation p x R) {T : 𝒮} {x' : 
       (pullbackFiberCompIso' x' fb g (g ≫ fb) rfl).inv with hΘdef
   -- Its composite with the composite of the two chosen cartesian lifts.
   have hfac : ∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g),
-      Fiber.fiberInclusion.map (Θ g hg) ≫
-          IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
-          IsPreFibered.pullbackMap x'.property fb =
-        Fiber.fiberInclusion.map (P.iso g (hsub hg)).inv ≫
-          Fiber.fiberInclusion.map (τ g hg) ≫ Q.mor (g ≫ fb) (hsub' hg) := by
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (Θ g hg) ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap (pullbackFiber p x' fb).property g ≫
+          CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb =
+        CategoryTheory.Functor.Fiber.fiberInclusion.map (P.iso g (hsub hg)).inv ≫
+          CategoryTheory.Functor.Fiber.fiberInclusion.map (τ g hg) ≫ Q.mor (g ≫ fb) (hsub' hg) := by
     intro V g hg
     rw [hΘdef, mor]
     simp
@@ -426,47 +429,47 @@ theorem exists_hom_of_transition (P : LocalPresentation p x R) {T : 𝒮} {x' : 
     have key : (P.iso b (hsub hb')).inv ≫ τ b hb' =
         (pullbackFiberCompIso' x g γ b hb).inv ≫
           pullbackFiberHom ((P.iso g (hsub hg)).inv ≫ τ g hg) γ ≫
-          (Q.isoAlong (hsub' hg) γ (by rw [← hb, Category.assoc]) (hsub' hb')).hom := by
-      rw [P.iso_inv_eq (hsub hg) γ hb (hsub hb'), Category.assoc, Category.assoc,
+          (Q.isoAlong (hsub' hg) γ (by rw [← hb, CategoryTheory.Category.assoc]) (hsub' hb')).hom := by
+      rw [P.iso_inv_eq (hsub hg) γ hb (hsub hb'), CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
         hτ g hg γ b hb hb', pullbackFiberHom_comp]
-      simp [Category.assoc]
+      simp [CategoryTheory.Category.assoc]
     refine hom_ext_pullbackFiber_pullbackFiber x' fb b _ _ ?_
-    have key' := congrArg Fiber.fiberInclusion.map key
-    simp only [Fiber.fiberInclusion.map_comp] at key'
+    have key' := congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map key
+    simp only [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp] at key'
     rw [hfac b hb', reassoc_of% key']
-    simp only [Fiber.fiberInclusion.map_comp, Category.assoc, isoAlong_hom_fac,
+    simp only [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Category.assoc, isoAlong_hom_fac,
       pullbackFiberHom_fac_assoc, pullbackFiberCompIso'_hom_fac_assoc]
     rw [hfac g hg]
   obtain ⟨v, hv⟩ := exists_fiberHom_of_locally p (hmor x (pullbackFiber p x' fb)) hR₀ Θ
     (fun ⦃_V _W⦄ g hg γ b hb hb' => hcompat g hg γ b hb hb')
-  have h1 : p.IsHomLift (𝟙 U) (Fiber.fiberInclusion.map v) := v.property
-  refine ⟨Fiber.fiberInclusion.map v ≫ IsPreFibered.pullbackMap x'.property fb, ?_, ?_, ?_⟩
+  have h1 : p.IsHomLift (𝟙 U) (CategoryTheory.Functor.Fiber.fiberInclusion.map v) := v.property
+  refine ⟨CategoryTheory.Functor.Fiber.fiberInclusion.map v ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb, ?_, ?_, ?_⟩
   · have h0 : p.IsHomLift (𝟙 U ≫ fb)
-      (Fiber.fiberInclusion.map v ≫ IsPreFibered.pullbackMap x'.property fb) := inferInstance
-    rwa [Category.id_comp] at h0
+      (CategoryTheory.Functor.Fiber.fiberInclusion.map v ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb) := inferInstance
+    rwa [CategoryTheory.Category.id_comp] at h0
   · intro V g hg
-    rw [mor, Category.assoc, ← Category.assoc (IsPreFibered.pullbackMap x.property g),
-      ← pullbackFiberHom_fac v g, Category.assoc, hv g hg, hfac g hg,
-      ← Category.assoc, ← Fiber.fiberInclusion.map_comp, Iso.hom_inv_id,
-      Fiber.fiberInclusion.map_id]
-    exact Category.id_comp _
+    rw [mor, CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property g),
+      ← pullbackFiberHom_fac v g, CategoryTheory.Category.assoc, hv g hg, hfac g hg,
+      ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Iso.hom_inv_id,
+      CategoryTheory.Functor.Fiber.fiberInclusion.map_id]
+    exact CategoryTheory.Category.id_comp _
   · -- If every transition morphism is invertible, so is every member of the glued family, hence
     -- the glued morphism of the fibre, and the result is a chosen cartesian lift up to that
     -- isomorphism.
     intro hiso
-    have hΘiso : ∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g), IsIso (Θ g hg) := by
+    have hΘiso : ∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g), CategoryTheory.IsIso (Θ g hg) := by
       intro V g hg
       have := hiso g hg
       rw [hΘdef]
       infer_instance
     obtain ⟨e, he⟩ := exists_fiberIso_of_locally p hmor hR₀
-      (fun ⦃_V⦄ g hg => @asIso _ _ _ _ (Θ g hg) (hΘiso g hg))
+      (fun ⦃_V⦄ g hg => @CategoryTheory.asIso _ _ _ _ (Θ g hg) (hΘiso g hg))
       (fun ⦃_V _W⦄ g hg γ b hb hb' => hcompat g hg γ b hb hb')
     have hev : e.hom = v := by
       refine eq_of_pullbackFiberHom_locally_eq p (hmor x (pullbackFiber p x' fb)) hR₀ ?_
       intro V g hg
-      rw [he g hg, hv g hg, asIso_hom]
-    have hvi : IsIso v := hev ▸ inferInstance
+      rw [he g hg, hv g hg, CategoryTheory.asIso_hom]
+    have hvi : CategoryTheory.IsIso v := hev ▸ inferInstance
     exact isStronglyCartesian_fiberInclusion_map_comp_pullbackMap x' fb v
 
 /-- **A morphism out of a locally presented object is determined by its restrictions.** Two
@@ -475,32 +478,32 @@ with the cartesian morphisms of a local presentation, over the members of a cove
 equal. -/
 theorem hom_ext_of_locally (P : LocalPresentation p x R) {T : 𝒮} {x' : p.Fiber T}
     (hmor : ∀ (a b : p.Fiber U), IsMorSheaf p J U a b)
-    {fb : U ⟶ T} {R₀ : Sieve U} (hR₀ : R₀ ∈ J U)
+    {fb : U ⟶ T} {R₀ : CategoryTheory.Sieve U} (hR₀ : R₀ ∈ J U)
     (hsub : ∀ ⦃V : 𝒮⦄ ⦃g : V ⟶ U⦄, R₀.arrows g → R.arrows g)
     {m m' : x.val ⟶ x'.val} (hm : p.IsHomLift fb m) (hm' : p.IsHomLift fb m')
     (h : ∀ ⦃V : 𝒮⦄ (g : V ⟶ U) (hg : R₀.arrows g),
       P.mor g (hsub hg) ≫ m = P.mor g (hsub hg) ≫ m') :
     m = m' := by
-  have hcart : p.IsCartesian fb (IsPreFibered.pullbackMap x'.property fb) :=
-    IsPreFibered.pullbackMap.IsCartesian _ _
+  have hcart : p.IsCartesian fb (CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb) :=
+    CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian _ _
   have := hm
   have := hm'
   -- The two morphisms, read as morphisms of the fibre into the chosen pullback of `x'`.
   set v : x ⟶ pullbackFiber p x' fb :=
-    ⟨IsCartesian.map p fb (IsPreFibered.pullbackMap x'.property fb) m, inferInstance⟩ with hvdef
+    ⟨CategoryTheory.Functor.IsCartesian.map p fb (CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb) m, inferInstance⟩ with hvdef
   set v' : x ⟶ pullbackFiber p x' fb :=
-    ⟨IsCartesian.map p fb (IsPreFibered.pullbackMap x'.property fb) m', inferInstance⟩ with hv'def
-  have hvfac : Fiber.fiberInclusion.map v ≫ IsPreFibered.pullbackMap x'.property fb = m :=
-    IsCartesian.fac p fb (IsPreFibered.pullbackMap x'.property fb) m
-  have hv'fac : Fiber.fiberInclusion.map v' ≫ IsPreFibered.pullbackMap x'.property fb = m' :=
-    IsCartesian.fac p fb (IsPreFibered.pullbackMap x'.property fb) m'
+    ⟨CategoryTheory.Functor.IsCartesian.map p fb (CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb) m', inferInstance⟩ with hv'def
+  have hvfac : CategoryTheory.Functor.Fiber.fiberInclusion.map v ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb = m :=
+    CategoryTheory.Functor.IsCartesian.fac p fb (CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb) m
+  have hv'fac : CategoryTheory.Functor.Fiber.fiberInclusion.map v' ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb = m' :=
+    CategoryTheory.Functor.IsCartesian.fac p fb (CategoryTheory.Functor.IsPreFibered.pullbackMap x'.property fb) m'
   have hvv' : v = v' := by
     refine eq_of_pullbackFiberHom_locally_eq p (hmor x (pullbackFiber p x' fb)) hR₀ ?_
     intro V g hg
     refine hom_ext_pullbackFiber_pullbackFiber x' fb g _ _ ?_
-    rw [← Category.assoc, ← Category.assoc, pullbackFiberHom_fac, pullbackFiberHom_fac,
-      Category.assoc, Category.assoc, hvfac, hv'fac,
-      ← P.iso_inv_comp_mor g (hsub hg), Category.assoc, Category.assoc, h g hg]
+    rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, pullbackFiberHom_fac, pullbackFiberHom_fac,
+      CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hvfac, hv'fac,
+      ← P.iso_inv_comp_mor g (hsub hg), CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, h g hg]
   rw [← hvfac, ← hv'fac, hvv']
 
 end Glue
@@ -521,44 +524,44 @@ section Bridge
 universe vb v v₄ v' u₁ u₂ u₃ u₄
 
 set_option backward.isDefEq.respectTransparency false
-variable {𝒞 : Type u₁} [Category.{vb} 𝒞] {𝒮 : Type u₂} [Category.{v} 𝒮] {𝒮' : Type u₃}
-  [Category.{v} 𝒮'] {𝒳 : Type u₄} [Category.{v₄} 𝒳] {J : GrothendieckTopology 𝒞}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{vb} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v} 𝒮] {𝒮' : Type u₃}
+  [CategoryTheory.Category.{v} 𝒮'] {𝒳 : Type u₄} [CategoryTheory.Category.{v₄} 𝒳] {J : CategoryTheory.GrothendieckTopology 𝒞}
   {p : 𝒮 ⥤ 𝒞} {p' : 𝒮' ⥤ 𝒞} {q : 𝒳 ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'} {F : 𝒮 ⥤ 𝒳}
   [p.IsFibered] [p'.IsFibered] [q.IsFibered]
 
 /-- Contracting the chosen pullback of an image along an identity is the image of the
 contraction. -/
-lemma IsFibredOneMorphism.mapPullbackFiberIso_id_inv_comp {𝒴 : Type u₃} [Category.{v'} 𝒴]
-    {r : 𝒴 ⥤ 𝒞} [r.IsFibered] {K : 𝒮 ⥤ 𝒴} (hK : p.IsFibredOneMorphism r K) {V : 𝒞}
+lemma IsFibredOneMorphism.mapPullbackFiberIso_id_inv_comp {𝒴 : Type u₃} [CategoryTheory.Category.{v'} 𝒴]
+    {r : 𝒴 ⥤ 𝒞} [r.IsFibered] {K : 𝒮 ⥤ 𝒴} (hK : (IsFibredOneMorphism p r K)) {V : 𝒞}
     (a : p.Fiber V) :
     (hK.mapPullbackFiberIso a (𝟙 V)).inv ≫
         (pullbackFiberIdIso ((fiberFunctorOfCompEq hK.comp_eq V).obj a)).hom =
       (fiberFunctorOfCompEq hK.comp_eq V).map (pullbackFiberIdIso a).hom := by
-  refine Fiber.hom_ext ?_
-  rw [Fiber.fiberInclusion.map_comp, pullbackFiberIdIso_hom_fac,
+  refine CategoryTheory.Functor.Fiber.hom_ext ?_
+  rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, pullbackFiberIdIso_hom_fac,
     IsFibredOneMorphism.mapPullbackFiberIso_inv_fac,
     fiberInclusion_map_fiberFunctorOfCompEq_map, pullbackFiberIdIso_hom_fac]
 
 namespace Stackification
 
-variable (hG : p.IsFibredOneMorphism p' G) (hF : p.IsFibredOneMorphism q F)
+variable (hG : (IsFibredOneMorphism p p' G)) (hF : (IsFibredOneMorphism p q F))
   (hmor : ∀ (U : 𝒞) (x y : p.Fiber U),
-    Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
+    CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
   (hqmor : ∀ (U : 𝒞) (x y : q.Fiber U), IsMorSheaf q J U x y)
 
 /-- The transfer of an isomorphism of fibres is an isomorphism: the transfer of its inverse is an
 inverse, by functoriality of the transfer. -/
 lemma isIso_transfer {U : 𝒞} {a b : p.Fiber U}
     (θ : (fiberFunctorOfCompEq hG.comp_eq U).obj a ⟶ (fiberFunctorOfCompEq hG.comp_eq U).obj b)
-    [IsIso θ] : IsIso (transfer hG hF hmor hqmor θ) :=
+    [CategoryTheory.IsIso θ] : CategoryTheory.IsIso (transfer hG hF hmor hqmor θ) :=
   ⟨⟨transfer hG hF hmor hqmor (_root_.CategoryTheory.inv θ),
-    by rw [← transfer_comp, IsIso.hom_inv_id, transfer_id],
-    by rw [← transfer_comp, IsIso.inv_hom_id, transfer_id]⟩⟩
+    by rw [← transfer_comp, CategoryTheory.IsIso.hom_inv_id, transfer_id],
+    by rw [← transfer_comp, CategoryTheory.IsIso.inv_hom_id, transfer_id]⟩⟩
 
 section Presentations
 
-variable {U : 𝒞} {x' : p'.Fiber U} {R : Sieve U}
+variable {U : 𝒞} {x' : p'.Fiber U} {R : CategoryTheory.Sieve U}
   (s : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U), R.arrows f → p.Fiber V)
   (φ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R.arrows f),
     (fiberFunctorOfCompEq hG.comp_eq V).obj (s f hf) ≅ pullbackFiber p' x' f)
@@ -581,12 +584,12 @@ the chosen cartesian lift of `γ`, followed by the cartesian morphism at `f`. -/
 lemma mapPullbackFiberIso_inv_comp_isoAlong ⦃V W : 𝒞⦄ {f : V ⟶ U} (hf : R.arrows f) (γ : W ⟶ V)
     {b : W ⟶ U} (hb : γ ≫ f = b) (hb' : R.arrows b) :
     (hG.mapPullbackFiberIso (s f hf) γ).inv ≫ ((presG hG s φ).isoAlong hf γ hb hb').hom =
-      (localIso hG s φ hf hb' γ (𝟙 W) (by rw [Category.id_comp]; exact hb)).hom ≫
+      (localIso hG s φ hf hb' γ (𝟙 W) (by rw [CategoryTheory.Category.id_comp]; exact hb)).hom ≫
         (fiberFunctorOfCompEq hG.comp_eq W).map (pullbackFiberIdIso (s b hb')).hom := by
   refine (presG hG s φ).hom_ext hb' _ _ ?_
-  rw [Fiber.fiberInclusion.map_comp, Category.assoc, LocalPresentation.isoAlong_hom_fac]
+  rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Category.assoc, LocalPresentation.isoAlong_hom_fac]
   simp [LocalPresentation.mor, presG_iso, localIso_hom, localIsoCore_hom,
-    Fiber.fiberInclusion.map_comp, fiberInclusion_map_fiberFunctorOfCompEq_map,
+    CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, fiberInclusion_map_fiberFunctorOfCompEq_map,
     pullbackFiberIdIso_hom_fac, IsFibredOneMorphism.mapPullbackFiberIso_inv_fac_assoc,
     pullbackFiberHom_fac_assoc, pullbackFiberComparison_hom_fac]
 
@@ -616,7 +619,7 @@ lemma presF_isoAlong (hζ : (descentDatum hG hF hmor hqmor s φ).Descends q y ζ
     {f : V ⟶ U} (hf : R.arrows f) (γ : W ⟶ V) {b : W ⟶ U} (hb : γ ≫ f = b) (hb' : R.arrows b) :
     (presF hG hF hmor hqmor s φ hζ).isoAlong hf γ hb hb' =
       (descentDatum hG hF hmor hqmor s φ).isoAlong hf γ hb hb' := by
-  refine Iso.ext ((presF hG hF hmor hqmor s φ hζ).hom_ext hb' _ _ ?_)
+  refine CategoryTheory.Iso.ext ((presF hG hF hmor hqmor s φ hζ).hom_ext hb' _ _ ?_)
   rw [LocalPresentation.isoAlong_hom_fac, presF_mor, presF_mor,
     SieveDescentDatum.isoAlong_comp hζ hf γ hb hb']
 
@@ -634,15 +637,15 @@ lemma presF_isoAlong_hom (hζ : (descentDatum hG hF hmor hqmor s φ).Descends q 
     transfer_map hG hF hmor hqmor (pullbackFiberIdIso (s b hb')).hom,
     ← hF.mapPullbackFiberIso_id_inv_comp (s b hb'),
     presF_isoAlong hG hF hmor hqmor s φ hζ hf γ hb hb', SieveDescentDatum.isoAlong,
-    Iso.trans_hom, descentDatum_iso_hom]
-  simp only [Category.assoc]
+    CategoryTheory.Iso.trans_hom, descentDatum_iso_hom]
+  simp only [CategoryTheory.Category.assoc]
   rfl
 
 /-- **A morphism out of a descended object is determined by its restrictions.** Two morphisms out
 of the object a descent datum of local presentations descends to, lying over one and the same
 morphism of the base and agreeing after composition with the descending family, are equal. -/
 theorem hom_ext_of_descends (hζ : (descentDatum hG hF hmor hqmor s φ).Descends q y ζ)
-    {R₀ : Sieve U} (hR₀ : R₀ ∈ J U)
+    {R₀ : CategoryTheory.Sieve U} (hR₀ : R₀ ∈ J U)
     (hsub : ∀ ⦃V : 𝒞⦄ ⦃g : V ⟶ U⦄, R₀.arrows g → R.arrows g)
     {T : 𝒞} {z : q.Fiber T} {fb : U ⟶ T} {n n' : y.val ⟶ z.val}
     (hn : q.IsHomLift fb n) (hn' : q.IsHomLift fb n')
@@ -660,7 +663,7 @@ end Presentations
 
 section Transition
 
-variable {U T : 𝒞} {x' : p'.Fiber U} {x'' : p'.Fiber T} {R : Sieve U} {R' : Sieve T}
+variable {U T : 𝒞} {x' : p'.Fiber U} {x'' : p'.Fiber T} {R : CategoryTheory.Sieve U} {R' : CategoryTheory.Sieve T}
   (s : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U), R.arrows f → p.Fiber V)
   (φ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R.arrows f),
     (fiberFunctorOfCompEq hG.comp_eq V).obj (s f hf) ≅ pullbackFiber p' x' f)
@@ -688,7 +691,7 @@ lemma isoAlong_comp_transfer_transition
     {h₁ : W ⟶ T} (hhh : γ ≫ h = h₁) (hh₁ : R'.arrows h₁) :
     ((presF hG hF hmor hqmor s φ hζ).isoAlong hg γ hgg hg₁).hom ≫
         transfer hG hF hmor hqmor ((presG hG s φ).transition (presG hG s' φ') m hm hg₁ hh₁
-          (by rw [← hgg, ← hhh, ← hgh, Category.assoc])) =
+          (by rw [← hgg, ← hhh, ← hgh, CategoryTheory.Category.assoc])) =
       pullbackFiberHom (transfer hG hF hmor hqmor
           ((presG hG s φ).transition (presG hG s' φ') m hm hg hh hgh)) γ ≫
         ((presF hG hF hmor hqmor s' φ' hζ').isoAlong hh γ hhh hh₁).hom := by
@@ -697,18 +700,18 @@ lemma isoAlong_comp_transfer_transition
   have key : ((hG.mapPullbackFiberIso (s g hg) γ).inv ≫
         ((presG hG s φ).isoAlong hg γ hgg hg₁).hom) ≫
         (presG hG s φ).transition (presG hG s' φ') m hm hg₁ hh₁
-          (by rw [← hgg, ← hhh, ← hgh, Category.assoc]) =
+          (by rw [← hgg, ← hhh, ← hgh, CategoryTheory.Category.assoc]) =
       ((hG.mapPullbackFiberIso (s g hg) γ).inv ≫
         pullbackFiberHom ((presG hG s φ).transition (presG hG s' φ') m hm hg hh hgh) γ ≫
         (hG.mapPullbackFiberIso (s' h hh) γ).hom) ≫
         ((hG.mapPullbackFiberIso (s' h hh) γ).inv ≫
           ((presG hG s' φ').isoAlong hh γ hhh hh₁).hom) := by
-    simp only [Category.assoc, Iso.hom_inv_id_assoc]
+    simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id_assoc]
     exact congrArg (fun z => (hG.mapPullbackFiberIso (s g hg) γ).inv ≫ z) hGid
   rw [presF_isoAlong_hom hG hF hmor hqmor s φ hζ hg γ hgg hg₁,
     presF_isoAlong_hom hG hF hmor hqmor s' φ' hζ' hh γ hhh hh₁,
     pullbackFiberHom_transfer]
-  simp only [Category.assoc, Iso.inv_hom_id_assoc]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_assoc]
   rw [← transfer_comp, ← transfer_comp, key]
 
 /-- **The morphism of `𝒳` induced by a morphism of `𝒮'`.** Let `x'` and `x''` be objects of the
@@ -732,13 +735,13 @@ theorem exists_hom_of_descends
       (∀ ⦃V : 𝒞⦄ (g : V ⟶ U) (hg : R.arrows g) {h : V ⟶ T} (hh : R'.arrows h)
         (hgh : g ≫ fb = h),
         ζ g hg ≫ n =
-          Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
+          CategoryTheory.Functor.Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
             ((presG hG s φ).transition (presG hG s' φ') m hm hg hh hgh)) ≫ ζ' h hh) ∧
       ((∀ ⦃V : 𝒞⦄ (g : V ⟶ U) (hg : R.arrows g) {h : V ⟶ T} (hh : R'.arrows h)
           (hgh : g ≫ fb = h),
-          IsIso ((presG hG s φ).transition (presG hG s' φ') m hm hg hh hgh)) →
+          CategoryTheory.IsIso ((presG hG s φ).transition (presG hG s' φ') m hm hg hh hgh)) →
         q.IsStronglyCartesian fb n) := by
-  have hR₀ : R ⊓ Sieve.pullback fb R' ∈ J U :=
+  have hR₀ : R ⊓ CategoryTheory.Sieve.pullback fb R' ∈ J U :=
     J.intersection_covering hR (J.pullback_stable fb hR')
   obtain ⟨n, hn, hloc, hcart⟩ := LocalPresentation.exists_hom_of_transition
     (presF hG hF hmor hqmor s φ hζ) (presF hG hF hmor hqmor s' φ' hζ')
@@ -747,7 +750,7 @@ theorem exists_hom_of_descends
       ((presG hG s φ).transition (presG hG s' φ') m hm hg.1 hg.2 rfl))
     (fun ⦃_V _W⦄ g hg γ b hb hb' =>
       isoAlong_comp_transfer_transition hG hF hmor hqmor s φ s' φ' hζ hζ' m hm
-        hg.1 hg.2 rfl γ hb hb'.1 (by rw [← hb, Category.assoc]) hb'.2)
+        hg.1 hg.2 rfl γ hb hb'.1 (by rw [← hb, CategoryTheory.Category.assoc]) hb'.2)
   refine ⟨n, hn, ?_, ?_⟩
   · intro V g hg h hh hgh
     subst hgh
@@ -770,7 +773,7 @@ object by objects of `𝒮` along it, and an object of `𝒳` to which the image
 objects descend. -/
 structure DescentData {U : 𝒞} (x' : p'.Fiber U) where
   /-- The sieve along which the object is presented. -/
-  sieve : Sieve U
+  sieve : CategoryTheory.Sieve U
   /-- It covers. -/
   mem : sieve ∈ J U
   /-- The local objects of `𝒮`. -/
@@ -787,15 +790,15 @@ structure DescentData {U : 𝒞} (x' : p'.Fiber U) where
   descends : (descentDatum hG hF hmor hqmor obj iso).Descends q pt hom
 
 /-- An object of `𝒮`, read as an object of the fibre over its image. -/
-abbrev selfFiber (A : 𝒮) : p.Fiber (p.obj A) := Fiber.mk rfl
+abbrev selfFiber (A : 𝒮) : p.Fiber (p.obj A) := CategoryTheory.Functor.Fiber.mk rfl
 
-omit [Category.{v₄, u₄} 𝒳] [p.IsFibered] [p'.IsFibered] [q.IsFibered] in
+omit [CategoryTheory.Category.{v₄, u₄} 𝒳] [p.IsFibered] [p'.IsFibered] [q.IsFibered] in
 /-- The identity of `G A`, read as a morphism over the identification of the two ways of reading
 `G A` in a fibre of `𝒮'`. -/
 lemma isHomLift_id_map (A : 𝒮) :
-    p'.IsHomLift (eqToHom (Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) := by
-  refine IsHomLift.of_fac' p' (eqToHom (Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) rfl
-    (Functor.congr_obj hG.comp_eq A) ?_
+    p'.IsHomLift (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) := by
+  refine CategoryTheory.IsHomLift.of_fac' p' (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) rfl
+    (CategoryTheory.Functor.congr_obj hG.comp_eq A) ?_
   simp
 
 /-- The tautological presentation of `G A` in `𝒮'` by the chosen pullbacks of `A`, relative to the
@@ -805,12 +808,12 @@ noncomputable abbrev presGSelf (A : 𝒮) :
       ((fiberFunctorOfCompEq hG.comp_eq (p.obj A)).obj (selfFiber A)) ⊤ :=
   presG hG (pullbackObjects (selfFiber A) ⊤) (pullbackPresentation hG (selfFiber A) ⊤)
 
-omit [Category.{v₄, u₄} 𝒳] [q.IsFibered] in
+omit [CategoryTheory.Category.{v₄, u₄} 𝒳] [q.IsFibered] in
 /-- The cartesian morphism of the tautological presentation of `G A` is the image under `G` of the
 chosen cartesian lift. -/
 @[simp]
-lemma presGSelf_mor (A : 𝒮) ⦃V : 𝒞⦄ (f : V ⟶ p.obj A) (hf : (⊤ : Sieve (p.obj A)).arrows f) :
-    (presGSelf hG A).mor f hf = G.map (IsPreFibered.pullbackMap (selfFiber A).property f) := by
+lemma presGSelf_mor (A : 𝒮) ⦃V : 𝒞⦄ (f : V ⟶ p.obj A) (hf : (⊤ : CategoryTheory.Sieve (p.obj A)).arrows f) :
+    (presGSelf hG A).mor f hf = G.map (CategoryTheory.Functor.IsPreFibered.pullbackMap (selfFiber A).property f) := by
   rw [LocalPresentation.mor]
   exact hG.mapPullbackFiberIso_inv_fac (selfFiber A) f
 
@@ -832,7 +835,7 @@ lemma nonempty_descentData {U : 𝒞} (x' : p'.Fiber U) :
 
 /-- A choice of such a datum at each object of `𝒮'`, read in the fibre over its image. -/
 noncomputable def chosen (X : 𝒮') :
-    DescentData hG hF hmor hqmor (Fiber.mk (rfl : p'.obj X = p'.obj X)) :=
+    DescentData hG hF hmor hqmor (CategoryTheory.Functor.Fiber.mk (rfl : p'.obj X = p'.obj X)) :=
   (nonempty_descentData hG hF hmor hqmor hobj hdesc _).some
 
 /-- **The value on objects of the extension of `F` along `G`.** -/
@@ -844,7 +847,7 @@ lemma extendObj_proj (X : 𝒮') : q.obj (extendObj hG hF hmor hqmor hobj hdesc 
 
 /-- The local presentation of `X` in `𝒮'` carried by the chosen datum. -/
 noncomputable def presGOf (X : 𝒮') :
-    LocalPresentation p' (Fiber.mk (rfl : p'.obj X = p'.obj X))
+    LocalPresentation p' (CategoryTheory.Functor.Fiber.mk (rfl : p'.obj X = p'.obj X))
       (chosen hG hF hmor hqmor hobj hdesc X).sieve :=
   presG hG (chosen hG hF hmor hqmor hobj hdesc X).obj (chosen hG hF hmor hqmor hobj hdesc X).iso
 
@@ -868,14 +871,14 @@ private lemma extendMap_choose_spec {X Y : 𝒮'} (ψ : X ⟶ Y) :
         (hgh : g ≫ p'.map ψ = h),
         (chosen hG hF hmor hqmor hobj hdesc X).hom g hg ≫
             extendMap hG hF hmor hqmor hobj hdesc ψ =
-          Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
+          CategoryTheory.Functor.Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
             ((presGOf hG hF hmor hqmor hobj hdesc X).transition
               (presGOf hG hF hmor hqmor hobj hdesc Y) ψ inferInstance hg hh hgh)) ≫
             (chosen hG hF hmor hqmor hobj hdesc Y).hom h hh) ∧
       ((∀ ⦃V : 𝒞⦄ (g : V ⟶ p'.obj X) (hg : (chosen hG hF hmor hqmor hobj hdesc X).sieve.arrows g)
           {h : V ⟶ p'.obj Y} (hh : (chosen hG hF hmor hqmor hobj hdesc Y).sieve.arrows h)
           (hgh : g ≫ p'.map ψ = h),
-          IsIso ((presGOf hG hF hmor hqmor hobj hdesc X).transition
+          CategoryTheory.IsIso ((presGOf hG hF hmor hqmor hobj hdesc X).transition
             (presGOf hG hF hmor hqmor hobj hdesc Y) ψ inferInstance hg hh hgh)) →
         q.IsStronglyCartesian (p'.map ψ) (extendMap hG hF hmor hqmor hobj hdesc ψ)) :=
   (exists_hom_of_descends hG hF hmor hqmor _ (chosen hG hF hmor hqmor hobj hdesc X).iso
@@ -898,7 +901,7 @@ lemma extendMap_spec {X Y : 𝒮'} (ψ : X ⟶ Y) ⦃V : 𝒞⦄ (g : V ⟶ p'.o
     (hh : (chosen hG hF hmor hqmor hobj hdesc Y).sieve.arrows h) (hgh : g ≫ p'.map ψ = h) :
     (chosen hG hF hmor hqmor hobj hdesc X).hom g hg ≫
         extendMap hG hF hmor hqmor hobj hdesc ψ =
-      Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
         ((presGOf hG hF hmor hqmor hobj hdesc X).transition
           (presGOf hG hF hmor hqmor hobj hdesc Y) ψ inferInstance hg hh hgh)) ≫
         (chosen hG hF hmor hqmor hobj hdesc Y).hom h hh :=
@@ -910,26 +913,26 @@ lemma extendMap_id (X : 𝒮') :
     extendMap hG hF hmor hqmor hobj hdesc (𝟙 X) = 𝟙 (extendObj hG hF hmor hqmor hobj hdesc X) := by
   have hid : q.IsHomLift (p'.map (𝟙 X)) (𝟙 (extendObj hG hF hmor hqmor hobj hdesc X)) := by
     rw [p'.map_id]
-    exact IsHomLift.id (chosen hG hF hmor hqmor hobj hdesc X).pt.property
+    exact CategoryTheory.IsHomLift.id (chosen hG hF hmor hqmor hobj hdesc X).pt.property
   refine hom_ext_of_descends hG hF hmor hqmor _ (chosen hG hF hmor hqmor hobj hdesc X).iso
     (chosen hG hF hmor hqmor hobj hdesc X).descends
     (chosen hG hF hmor hqmor hobj hdesc X).mem (fun ⦃_V⦄ ⦃_g⦄ hg => hg)
     (isHomLift_extendMap hG hF hmor hqmor hobj hdesc (𝟙 X)) hid ?_
   intro V g hg
-  have hgh : g ≫ p'.map (𝟙 X) = g := by rw [p'.map_id, Category.comp_id]
+  have hgh : g ≫ p'.map (𝟙 X) = g := by rw [p'.map_id, CategoryTheory.Category.comp_id]
   have htriv : (presGOf hG hF hmor hqmor hobj hdesc X).transition
       (presGOf hG hF hmor hqmor hobj hdesc X) (𝟙 X) inferInstance hg hg hgh = 𝟙 _ :=
     ((presGOf hG hF hmor hqmor hobj hdesc X).transition_uniq
       (presGOf hG hF hmor hqmor hobj hdesc X) (𝟙 X) inferInstance hg hg hgh
       (𝟙 _) (by
-        rw [Fiber.fiberInclusion.map_id, Category.id_comp]
-        exact (Category.comp_id _).symm)).symm
+        rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_id, CategoryTheory.Category.id_comp]
+        exact (CategoryTheory.Category.comp_id _).symm)).symm
   rw [extendMap_spec hG hF hmor hqmor hobj hdesc (𝟙 X) g hg hg hgh, htriv]
   rw [show (𝟙 ((presGOf hG hF hmor hqmor hobj hdesc X).obj g hg)) =
       𝟙 ((fiberFunctorOfCompEq hG.comp_eq V).obj
         ((chosen hG hF hmor hqmor hobj hdesc X).obj g hg)) from rfl,
-    transfer_id, Fiber.fiberInclusion.map_id, Category.id_comp]
-  exact (Category.comp_id _).symm
+    transfer_id, CategoryTheory.Functor.Fiber.fiberInclusion.map_id, CategoryTheory.Category.id_comp]
+  exact (CategoryTheory.Category.comp_id _).symm
 
 /-- The extension of a composite is the composite of the extensions: the transition morphisms
 compose, and the transfer is functorial. -/
@@ -945,8 +948,8 @@ lemma extendMap_comp {X Y Z : 𝒮'} (ψ₁ : X ⟶ Y) (ψ₂ : Y ⟶ Z) :
         extendMap hG hF hmor hqmor hobj hdesc ψ₂) := inferInstance
     rwa [← p'.map_comp] at h0
   have hR₀ : (chosen hG hF hmor hqmor hobj hdesc X).sieve ⊓
-      Sieve.pullback (p'.map ψ₁) (chosen hG hF hmor hqmor hobj hdesc Y).sieve ⊓
-      Sieve.pullback (p'.map (ψ₁ ≫ ψ₂)) (chosen hG hF hmor hqmor hobj hdesc Z).sieve ∈
+      CategoryTheory.Sieve.pullback (p'.map ψ₁) (chosen hG hF hmor hqmor hobj hdesc Y).sieve ⊓
+      CategoryTheory.Sieve.pullback (p'.map (ψ₁ ≫ ψ₂)) (chosen hG hF hmor hqmor hobj hdesc Z).sieve ∈
         J (p'.obj X) :=
     J.intersection_covering
       (J.intersection_covering (chosen hG hF hmor hqmor hobj hdesc X).mem
@@ -957,7 +960,7 @@ lemma extendMap_comp {X Y Z : 𝒮'} (ψ₁ : X ⟶ Y) (ψ₂ : Y ⟶ Z) :
     (isHomLift_extendMap hG hF hmor hqmor hobj hdesc (ψ₁ ≫ ψ₂)) hcomp ?_
   rintro V g ⟨⟨hgX, hgY⟩, hgZ⟩
   have hassoc : (g ≫ p'.map ψ₁) ≫ p'.map ψ₂ = g ≫ p'.map (ψ₁ ≫ ψ₂) := by
-    rw [p'.map_comp, Category.assoc]
+    rw [p'.map_comp, CategoryTheory.Category.assoc]
   have hcomp' :
       (presGOf hG hF hmor hqmor hobj hdesc X).transition
           (presGOf hG hF hmor hqmor hobj hdesc Y) ψ₁ inferInstance hgX hgY rfl ≫
@@ -967,10 +970,10 @@ lemma extendMap_comp {X Y Z : 𝒮'} (ψ₁ : X ⟶ Y) (ψ₂ : Y ⟶ Z) :
         (presGOf hG hF hmor hqmor hobj hdesc Z) (ψ₁ ≫ ψ₂) inferInstance hgX hgZ rfl := by
     rw [LocalPresentation.transition_comp]
     rfl
-  rw [extendMap_spec hG hF hmor hqmor hobj hdesc (ψ₁ ≫ ψ₂) g hgX hgZ rfl, ← Category.assoc,
-    extendMap_spec hG hF hmor hqmor hobj hdesc ψ₁ g hgX hgY rfl, Category.assoc,
+  rw [extendMap_spec hG hF hmor hqmor hobj hdesc (ψ₁ ≫ ψ₂) g hgX hgZ rfl, ← CategoryTheory.Category.assoc,
+    extendMap_spec hG hF hmor hqmor hobj hdesc ψ₁ g hgX hgY rfl, CategoryTheory.Category.assoc,
     extendMap_spec hG hF hmor hqmor hobj hdesc ψ₂ (g ≫ p'.map ψ₁) hgY hgZ hassoc,
-    ← Category.assoc, ← Fiber.fiberInclusion.map_comp, ← transfer_comp, hcomp']
+    ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, ← transfer_comp, hcomp']
 
 /-- **The extension preserves strongly cartesian morphisms**, in the form in which the morphism of
 the base is the image of the morphism. Every transition morphism of a strongly cartesian morphism
@@ -998,25 +1001,25 @@ noncomputable def extend : 𝒮' ⥤ 𝒳 where
 /-- **The extension is strictly over `𝒞`.** Its value on an object lies in the fibre over the
 image of that object, and its value on a morphism lies over the image of that morphism. -/
 theorem extend_comp_eq : extend hG hF hmor hqmor hobj hdesc ⋙ q = p' := by
-  refine Functor.ext (fun X => extendObj_proj hG hF hmor hqmor hobj hdesc X) ?_
+  refine CategoryTheory.Functor.ext (fun X => extendObj_proj hG hF hmor hqmor hobj hdesc X) ?_
   intro X Y ψ
   have := isHomLift_extendMap hG hF hmor hqmor hobj hdesc ψ
-  exact IsHomLift.fac' q (p'.map ψ) (extendMap hG hF hmor hqmor hobj hdesc ψ)
+  exact CategoryTheory.IsHomLift.fac' q (p'.map ψ) (extendMap hG hF hmor hqmor hobj hdesc ψ)
 
 /-- **The extension is a 1-morphism of fibred categories over `𝒞`**: it is strictly over `𝒞` and
 preserves strongly cartesian morphisms. -/
 @[stacks 0435]
 theorem extend_isFibredOneMorphism :
-    p'.IsFibredOneMorphism q (extend hG hF hmor hqmor hobj hdesc) where
+    (IsFibredOneMorphism p' q (extend hG hF hmor hqmor hobj hdesc)) where
   comp_eq := extend_comp_eq hG hF hmor hqmor hobj hdesc
   map_isStronglyCartesian := by
     intro Rb Tb f a b ψ hψ
     have := hψ
-    have hab : p'.obj a = Rb := IsHomLift.domain_eq p' f ψ
-    have hbb : p'.obj b = Tb := IsHomLift.codomain_eq p' f ψ
+    have hab : p'.obj a = Rb := CategoryTheory.IsHomLift.domain_eq p' f ψ
+    have hbb : p'.obj b = Tb := CategoryTheory.IsHomLift.codomain_eq p' f ψ
     subst hab
     subst hbb
-    have hf : f = p'.map ψ := IsHomLift.eq_of_isHomLift p' f ψ
+    have hf : f = p'.map ψ := CategoryTheory.IsHomLift.eq_of_isHomLift p' f ψ
     subst hf
     exact isStronglyCartesian_extendMap hG hF hmor hqmor hobj hdesc ψ hψ
 
@@ -1034,30 +1037,30 @@ noncomputable def unitHom (A : 𝒮) :
     (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).descends
     (descentDatum_descends_map hG hF hmor hqmor (selfFiber A) ⊤)
     (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).mem (J.top_mem (p.obj A))
-    (fb := eqToHom (Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) (isHomLift_id_map hG A)).choose
+    (fb := CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) (isHomLift_id_map hG A)).choose
 
 /-- The three properties of the morphism glued by `exists_hom_of_descends` that define
 `unitHom`. -/
 private lemma unitHom_choose_spec (A : 𝒮) :
-    q.IsHomLift (eqToHom (Functor.congr_obj hG.comp_eq A))
+    q.IsHomLift (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A))
         (unitHom hG hF hmor hqmor hobj hdesc A) ∧
       (∀ ⦃V : 𝒞⦄ (g : V ⟶ p'.obj (G.obj A))
         (hg : (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).sieve.arrows g)
-        {h : V ⟶ p.obj A} (hh : (⊤ : Sieve (p.obj A)).arrows h)
-        (hgh : g ≫ eqToHom (Functor.congr_obj hG.comp_eq A) = h),
+        {h : V ⟶ p.obj A} (hh : (⊤ : CategoryTheory.Sieve (p.obj A)).arrows h)
+        (hgh : g ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) = h),
         (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).hom g hg ≫
             unitHom hG hF hmor hqmor hobj hdesc A =
-          Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
+          CategoryTheory.Functor.Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
             ((presGOf hG hF hmor hqmor hobj hdesc (G.obj A)).transition (presGSelf hG A)
               (𝟙 (G.obj A)) (isHomLift_id_map hG A) hg hh hgh)) ≫
-            F.map (IsPreFibered.pullbackMap (selfFiber A).property h)) ∧
+            F.map (CategoryTheory.Functor.IsPreFibered.pullbackMap (selfFiber A).property h)) ∧
       ((∀ ⦃V : 𝒞⦄ (g : V ⟶ p'.obj (G.obj A))
           (hg : (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).sieve.arrows g)
-          {h : V ⟶ p.obj A} (hh : (⊤ : Sieve (p.obj A)).arrows h)
-          (hgh : g ≫ eqToHom (Functor.congr_obj hG.comp_eq A) = h),
-          IsIso ((presGOf hG hF hmor hqmor hobj hdesc (G.obj A)).transition (presGSelf hG A)
+          {h : V ⟶ p.obj A} (hh : (⊤ : CategoryTheory.Sieve (p.obj A)).arrows h)
+          (hgh : g ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) = h),
+          CategoryTheory.IsIso ((presGOf hG hF hmor hqmor hobj hdesc (G.obj A)).transition (presGSelf hG A)
             (𝟙 (G.obj A)) (isHomLift_id_map hG A) hg hh hgh)) →
-        q.IsStronglyCartesian (eqToHom (Functor.congr_obj hG.comp_eq A))
+        q.IsStronglyCartesian (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A))
           (unitHom hG hF hmor hqmor hobj hdesc A)) :=
   (exists_hom_of_descends hG hF hmor hqmor
     (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).obj
@@ -1066,51 +1069,51 @@ private lemma unitHom_choose_spec (A : 𝒮) :
     (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).descends
     (descentDatum_descends_map hG hF hmor hqmor (selfFiber A) ⊤)
     (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).mem (J.top_mem (p.obj A))
-    (fb := eqToHom (Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A))
+    (fb := CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A))
     (isHomLift_id_map hG A)).choose_spec
 
 /-- The component at `A` of the 2-isomorphism lies over the identification of the images of
 `G A` and `A` in `𝒞`. -/
 lemma isHomLift_unitHom (A : 𝒮) :
-    q.IsHomLift (eqToHom (Functor.congr_obj hG.comp_eq A))
+    q.IsHomLift (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A))
       (unitHom hG hF hmor hqmor hobj hdesc A) :=
   (unitHom_choose_spec hG hF hmor hqmor hobj hdesc A).1
 
 /-- The local characterization of the component of the 2-isomorphism. -/
 lemma unitHom_spec (A : 𝒮) ⦃V : 𝒞⦄ (g : V ⟶ p'.obj (G.obj A))
     (hg : (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).sieve.arrows g)
-    {h : V ⟶ p.obj A} (hh : (⊤ : Sieve (p.obj A)).arrows h)
-    (hgh : g ≫ eqToHom (Functor.congr_obj hG.comp_eq A) = h) :
+    {h : V ⟶ p.obj A} (hh : (⊤ : CategoryTheory.Sieve (p.obj A)).arrows h)
+    (hgh : g ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) = h) :
     (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).hom g hg ≫
         unitHom hG hF hmor hqmor hobj hdesc A =
-      Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
+      CategoryTheory.Functor.Fiber.fiberInclusion.map (transfer hG hF hmor hqmor
         ((presGOf hG hF hmor hqmor hobj hdesc (G.obj A)).transition (presGSelf hG A)
           (𝟙 (G.obj A)) (isHomLift_id_map hG A) hg hh hgh)) ≫
-        F.map (IsPreFibered.pullbackMap (selfFiber A).property h) :=
+        F.map (CategoryTheory.Functor.IsPreFibered.pullbackMap (selfFiber A).property h) :=
   (unitHom_choose_spec hG hF hmor hqmor hobj hdesc A).2.1 g hg hh hgh
 
 /-- The component of the 2-isomorphism is strongly cartesian over an isomorphism of the base,
 hence an isomorphism. -/
-lemma isIso_unitHom (A : 𝒮) : IsIso (unitHom hG hF hmor hqmor hobj hdesc A) := by
-  have hid : p'.IsStronglyCartesian (eqToHom (Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) :=
+lemma isIso_unitHom (A : 𝒮) : CategoryTheory.IsIso (unitHom hG hF hmor hqmor hobj hdesc A) := by
+  have hid : p'.IsStronglyCartesian (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A)) :=
     have := isHomLift_id_map hG A
-    IsStronglyCartesian.of_isIso p' (eqToHom (Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A))
-  have hcart : q.IsStronglyCartesian (eqToHom (Functor.congr_obj hG.comp_eq A))
+    CategoryTheory.Functor.IsStronglyCartesian.of_isIso p' (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A)) (𝟙 (G.obj A))
+  have hcart : q.IsStronglyCartesian (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A))
       (unitHom hG hF hmor hqmor hobj hdesc A) := by
     refine (unitHom_choose_spec hG hF hmor hqmor hobj hdesc A).2.2 ?_
     intro V g hg h hh hgh
     exact LocalPresentation.isIso_transition
       (presGOf hG hF hmor hqmor hobj hdesc (G.obj A)) (presGSelf hG A)
       (𝟙 (G.obj A)) hid hg hh hgh
-  exact IsStronglyCartesian.isIso_of_base_isIso q (eqToHom (Functor.congr_obj hG.comp_eq A)) _
+  exact CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso q (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A)) _
 
-omit [Category.{v₄, u₄} 𝒳] [p.IsFibered] [p'.IsFibered] [q.IsFibered] hobj hdesc in
+omit [CategoryTheory.Category.{v₄, u₄} 𝒳] [p.IsFibered] [p'.IsFibered] [q.IsFibered] hobj hdesc in
 /-- The image under `G` of a morphism of `𝒮`, read over the identifications of the fibres. -/
 lemma map_comp_eqToHom {A B : 𝒮} (u : A ⟶ B) :
-    p'.map (G.map u) ≫ eqToHom (Functor.congr_obj hG.comp_eq B) =
-      eqToHom (Functor.congr_obj hG.comp_eq A) ≫ p.map u := by
-  have h := Functor.congr_hom hG.comp_eq u
-  rw [Functor.comp_map] at h
+    p'.map (G.map u) ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq B) =
+      CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) ≫ p.map u := by
+  have h := CategoryTheory.Functor.congr_hom hG.comp_eq u
+  rw [CategoryTheory.Functor.comp_map] at h
   rw [h]
   simp
 
@@ -1125,22 +1128,22 @@ lemma unitHom_naturality {A B : 𝒮} (u : A ⟶ B) :
   have hbase := map_comp_eqToHom hG u
   have hFu : q.IsHomLift (p.map u) (F.map u) := isHomLift_map_of_comp_eq hF.comp_eq (p.map u) u
   -- Both sides lie over the same morphism of the base.
-  have hL : q.IsHomLift (eqToHom (Functor.congr_obj hG.comp_eq A) ≫ p.map u)
+  have hL : q.IsHomLift (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) ≫ p.map u)
       (extendMap hG hF hmor hqmor hobj hdesc (G.map u) ≫
         unitHom hG hF hmor hqmor hobj hdesc B) := by
     have h1 := isHomLift_extendMap hG hF hmor hqmor hobj hdesc (G.map u)
     have h2 := isHomLift_unitHom hG hF hmor hqmor hobj hdesc B
-    have h0 : q.IsHomLift (p'.map (G.map u) ≫ eqToHom (Functor.congr_obj hG.comp_eq B))
+    have h0 : q.IsHomLift (p'.map (G.map u) ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq B))
       (extendMap hG hF hmor hqmor hobj hdesc (G.map u) ≫
         unitHom hG hF hmor hqmor hobj hdesc B) := inferInstance
     rwa [hbase] at h0
-  have hR : q.IsHomLift (eqToHom (Functor.congr_obj hG.comp_eq A) ≫ p.map u)
+  have hR : q.IsHomLift (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) ≫ p.map u)
       (unitHom hG hF hmor hqmor hobj hdesc A ≫ F.map u) := by
     have h1 := isHomLift_unitHom hG hF hmor hqmor hobj hdesc A
     have h2 := hFu
     infer_instance
   have hR₀ : (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).sieve ⊓
-      Sieve.pullback (p'.map (G.map u))
+      CategoryTheory.Sieve.pullback (p'.map (G.map u))
         (chosen hG hF hmor hqmor hobj hdesc (G.obj B)).sieve ∈ J (p'.obj (G.obj A)) :=
     J.intersection_covering (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).mem
       (J.pullback_stable _ (chosen hG hF hmor hqmor hobj hdesc (G.obj B)).mem)
@@ -1149,24 +1152,24 @@ lemma unitHom_naturality {A B : 𝒮} (u : A ⟶ B) :
     (chosen hG hF hmor hqmor hobj hdesc (G.obj A)).descends hR₀
     (fun ⦃_V⦄ ⦃_g⦄ hg => hg.1)
     (z := (fiberFunctorOfCompEq hF.comp_eq (p.obj B)).obj (selfFiber B))
-    (fb := eqToHom (Functor.congr_obj hG.comp_eq A) ≫ p.map u) hL hR ?_
+    (fb := CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) ≫ p.map u) hL hR ?_
   rintro V g ⟨hgA, hgB⟩
   -- Name the three composites so that reassociation cannot reach into the sieve indices.
   obtain ⟨h, hh⟩ : ∃ k : V ⟶ p'.obj (G.obj B), g ≫ p'.map (G.map u) = k := ⟨_, rfl⟩
-  obtain ⟨g₂, hg₂⟩ : ∃ k : V ⟶ p.obj A, g ≫ eqToHom (Functor.congr_obj hG.comp_eq A) = k := ⟨_, rfl⟩
-  obtain ⟨h₂, hh₂⟩ : ∃ k : V ⟶ p.obj B, h ≫ eqToHom (Functor.congr_obj hG.comp_eq B) = k := ⟨_, rfl⟩
+  obtain ⟨g₂, hg₂⟩ : ∃ k : V ⟶ p.obj A, g ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A) = k := ⟨_, rfl⟩
+  obtain ⟨h₂, hh₂⟩ : ∃ k : V ⟶ p.obj B, h ≫ CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq B) = k := ⟨_, rfl⟩
   have hgB' : (chosen hG hF hmor hqmor hobj hdesc (G.obj B)).sieve.arrows h := hh ▸ hgB
   -- The morphism of `𝒮` comparing the chosen pullbacks of `A` and of `B` over `V`.
   have hg2 : g₂ ≫ p.map u = h₂ := by
-    rw [← hg₂, ← hh₂, ← hh, Category.assoc, Category.assoc, hbase]
-  set w := (LocalPresentation.self (selfFiber A) (⊤ : Sieve (p.obj A))).transition
-    (LocalPresentation.self (selfFiber B) (⊤ : Sieve (p.obj B))) u inferInstance
+    rw [← hg₂, ← hh₂, ← hh, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hbase]
+  set w := (LocalPresentation.self (selfFiber A) (⊤ : CategoryTheory.Sieve (p.obj A))).transition
+    (LocalPresentation.self (selfFiber B) (⊤ : CategoryTheory.Sieve (p.obj B))) u inferInstance
     (g := g₂) trivial trivial hg2 with hwdef
-  have hwfac : Fiber.fiberInclusion.map w ≫ IsPreFibered.pullbackMap (selfFiber B).property h₂ =
-      IsPreFibered.pullbackMap (selfFiber A).property g₂ ≫ u := by
+  have hwfac : CategoryTheory.Functor.Fiber.fiberInclusion.map w ≫ CategoryTheory.Functor.IsPreFibered.pullbackMap (selfFiber B).property h₂ =
+      CategoryTheory.Functor.IsPreFibered.pullbackMap (selfFiber A).property g₂ ≫ u := by
     have hfac := LocalPresentation.transition_fac
-      (LocalPresentation.self (selfFiber A) (⊤ : Sieve (p.obj A)))
-      (LocalPresentation.self (selfFiber B) (⊤ : Sieve (p.obj B))) u inferInstance
+      (LocalPresentation.self (selfFiber A) (⊤ : CategoryTheory.Sieve (p.obj A)))
+      (LocalPresentation.self (selfFiber B) (⊤ : CategoryTheory.Sieve (p.obj B))) u inferInstance
       (g := g₂) trivial trivial hg2
     rwa [LocalPresentation.self_mor, LocalPresentation.self_mor, ← hwdef] at hfac
   -- The two composites of transition morphisms in `𝒮'` agree.
@@ -1180,33 +1183,33 @@ lemma unitHom_naturality {A B : 𝒮} (u : A ⟶ B) :
         (fiberFunctorOfCompEq hG.comp_eq V).map w := by
     -- The two transition morphisms of an identity, composed with the cartesian morphism of the
     -- tautological presentation.
-    have hT2 : Fiber.fiberInclusion.map
+    have hT2 : CategoryTheory.Functor.Fiber.fiberInclusion.map
           ((presGOf hG hF hmor hqmor hobj hdesc (G.obj B)).transition (presGSelf hG B)
             (𝟙 (G.obj B)) (isHomLift_id_map hG B) hgB' trivial hh₂) ≫
           (presGSelf hG B).mor h₂ trivial =
         (presGOf hG hF hmor hqmor hobj hdesc (G.obj B)).mor h hgB' := by
       rw [LocalPresentation.transition_fac]
-      exact Category.comp_id _
-    have hT3 : Fiber.fiberInclusion.map
+      exact CategoryTheory.Category.comp_id _
+    have hT3 : CategoryTheory.Functor.Fiber.fiberInclusion.map
           ((presGOf hG hF hmor hqmor hobj hdesc (G.obj A)).transition (presGSelf hG A)
             (𝟙 (G.obj A)) (isHomLift_id_map hG A) hgA trivial hg₂) ≫
           (presGSelf hG A).mor g₂ trivial =
         (presGOf hG hF hmor hqmor hobj hdesc (G.obj A)).mor g hgA := by
       rw [LocalPresentation.transition_fac]
-      exact Category.comp_id _
+      exact CategoryTheory.Category.comp_id _
     refine (presGSelf hG B).hom_ext trivial _ _ ?_
-    rw [Fiber.fiberInclusion.map_comp, Fiber.fiberInclusion.map_comp, Category.assoc,
-      Category.assoc, hT2, LocalPresentation.transition_fac, presGSelf_mor,
+    rw [CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Category.assoc,
+      CategoryTheory.Category.assoc, hT2, LocalPresentation.transition_fac, presGSelf_mor,
       fiberInclusion_map_fiberFunctorOfCompEq_map, ← G.map_comp, hwfac, G.map_comp,
-      ← Category.assoc, ← presGSelf_mor hG A g₂ trivial, hT3]
+      ← CategoryTheory.Category.assoc, ← presGSelf_mor hG A g₂ trivial, hT3]
   -- Restrict both sides and compare.
-  rw [← Category.assoc, extendMap_spec hG hF hmor hqmor hobj hdesc (G.map u) g hgA hgB' hh,
-    Category.assoc, unitHom_spec hG hF hmor hqmor hobj hdesc B h hgB' trivial hh₂,
-    ← Category.assoc, ← Fiber.fiberInclusion.map_comp, ← transfer_comp, hkey,
-    transfer_comp, transfer_map, Fiber.fiberInclusion.map_comp, Category.assoc,
+  rw [← CategoryTheory.Category.assoc, extendMap_spec hG hF hmor hqmor hobj hdesc (G.map u) g hgA hgB' hh,
+    CategoryTheory.Category.assoc, unitHom_spec hG hF hmor hqmor hobj hdesc B h hgB' trivial hh₂,
+    ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, ← transfer_comp, hkey,
+    transfer_comp, transfer_map, CategoryTheory.Functor.Fiber.fiberInclusion.map_comp, CategoryTheory.Category.assoc,
     fiberInclusion_map_fiberFunctorOfCompEq_map, ← F.map_comp, hwfac, F.map_comp,
-    ← Category.assoc, ← unitHom_spec hG hF hmor hqmor hobj hdesc A g hgA trivial hg₂,
-    Category.assoc]
+    ← CategoryTheory.Category.assoc, ← unitHom_spec hG hF hmor hqmor hobj hdesc A g hgA trivial hg₂,
+    CategoryTheory.Category.assoc]
 
 /-- The component of the 2-isomorphism lies over an identity: it lies over the identification of
 the two ways of reading `G A` in a fibre, which is the identity once both sides are read in the
@@ -1214,11 +1217,11 @@ fibre over the image of `A`. -/
 lemma isHomLift_id_unitHom (A : 𝒮) :
     q.IsHomLift (𝟙 (p.obj A)) (unitHom hG hF hmor hqmor hobj hdesc A) := by
   have hlift := isHomLift_unitHom hG hF hmor hqmor hobj hdesc A
-  have hfac := IsHomLift.fac' q (eqToHom (Functor.congr_obj hG.comp_eq A))
+  have hfac := CategoryTheory.IsHomLift.fac' q (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A))
     (unitHom hG hF hmor hqmor hobj hdesc A)
-  refine IsHomLift.of_fac' q (𝟙 (p.obj A)) _
-    ((extendObj_proj hG hF hmor hqmor hobj hdesc (G.obj A)).trans (Functor.congr_obj hG.comp_eq A))
-    (IsHomLift.codomain_eq q (eqToHom (Functor.congr_obj hG.comp_eq A))
+  refine CategoryTheory.IsHomLift.of_fac' q (𝟙 (p.obj A)) _
+    ((extendObj_proj hG hF hmor hqmor hobj hdesc (G.obj A)).trans (CategoryTheory.Functor.congr_obj hG.comp_eq A))
+    (CategoryTheory.IsHomLift.codomain_eq q (CategoryTheory.eqToHom (CategoryTheory.Functor.congr_obj hG.comp_eq A))
       (unitHom hG hF hmor hqmor hobj hdesc A)) ?_
   rw [hfac]
   simp
@@ -1228,9 +1231,9 @@ lemma isHomLift_id_unitHom (A : 𝒮) :
 both are descents of presentations of one and the same object of `𝒮'`. -/
 @[stacks 0435]
 noncomputable def unit : G ⋙ extend hG hF hmor hqmor hobj hdesc ≅ F :=
-  have : ∀ A : 𝒮, IsIso (unitHom hG hF hmor hqmor hobj hdesc A) :=
+  have : ∀ A : 𝒮, CategoryTheory.IsIso (unitHom hG hF hmor hqmor hobj hdesc A) :=
     isIso_unitHom hG hF hmor hqmor hobj hdesc
-  NatIso.ofComponents (fun A => asIso (unitHom hG hF hmor hqmor hobj hdesc A))
+  CategoryTheory.NatIso.ofComponents (fun A => CategoryTheory.asIso (unitHom hG hF hmor hqmor hobj hdesc A))
     (fun {_A _B} u => unitHom_naturality hG hF hmor hqmor hobj hdesc u)
 
 /-- The component at `A` of the 2-isomorphism `G ⋙ H ≅ F` is `unitHom A`. -/
@@ -1254,3 +1257,4 @@ end Bridge
 end Functor
 
 end CategoryTheory
+end Stacks

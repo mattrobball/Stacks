@@ -38,12 +38,12 @@ map is an isomorphism.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
+  Stacks.AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
 attribute [local instance]
-  AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
-attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
-attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+  Stacks.AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePullback_additive
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 
 @[expose] public noncomputable section
 
@@ -306,7 +306,7 @@ private theorem isIso_map_of_isIso_homology_map_mapHomotopyCategory_single {T : 
     {pcg pcf : VY ⥤ VX'} [pcg.Additive] [pcf.Additive] (a : pf ⊣ qf) (a' : pf' ⊣ qf')
     (eg₀ : pg ⋙ pf' ≅ pcg) (eg₁ : pcg ≅ P t₂) (ef₀ : pf ⋙ pg' ≅ pcf) (ef₁ : pcf ≅ P t₁) (M : VX)
     (h0 : IsIso ((DerivedCategory.homologyFunctor VY' 0).map (DerivedCategory.Qh.map
-      (map (a.mapHomotopyCategory (ComplexShape.up ℤ)) (a'.mapHomotopyCategory (ComplexShape.up ℤ))
+      (map ((Adjunction.mapHomotopyCategory a (ComplexShape.up ℤ))) ((Adjunction.mapHomotopyCategory a' (ComplexShape.up ℤ)))
         (Functor.mapHomotopyCategoryCompIso eg₀ (ComplexShape.up ℤ) ≪≫
           Stacks.Homology.mapHomotopyCategoryIso eg₁ (ComplexShape.up ℤ))
         ((Functor.mapHomotopyCategoryCompIso ef₀ (ComplexShape.up ℤ) ≪≫
@@ -340,7 +340,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 open AlgebraicGeometry.Space Stacks.CategoryTheory.BaseChange.DegreeZeroBaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Degree-zero cohomology of complexes and the comparison of a right exact functor -/
 
@@ -350,50 +350,50 @@ variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
 
 /-- The comparison `G(H⁰(A)) ⟶ H⁰(G(A))` of a right exact functor is an isomorphism when the
 complex `A` vanishes in positive degrees. -/
-private theorem isIso_homologyComparison_zero_of_isStrictlyLE (G : C ⥤ D) [G.Additive]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_zero_of_isStrictlyLE (G : C ⥤ D) [G.Additive]
     [PreservesFiniteColimits G] (A : CochainComplex C ℤ) [A.IsStrictlyLE 0] :
-    IsIso (G.homologyComparisonRightExactHomologyComparison A 0) := by
+    IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison G A 0)) := by
   have hA : IsZero (A.X 1) := A.isZero_of_isStrictlyLE 0 1 (by omega)
   have hd : A.d 0 1 = 0 := hA.eq_of_tgt _ _
   have hd' : ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj A).d 0 1 = 0 :=
     (G.map_isZero hA).eq_of_tgt _ _
   have := A.isIso_iCycles 0 1 (by simp) hd
   have := ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj A).isIso_iCycles 0 1 (by simp) hd'
-  have : IsIso (G.cyclesComparisonRightExactHomologyComparison A 0 ≫
+  have : IsIso ((Stacks.CategoryTheory.Functor.cyclesComparisonRightExactHomologyComparison G A 0) ≫
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj A).iCycles 0) := by
-    rw [Functor.cyclesComparisonRightExactHomologyComparison, HomologicalComplex.liftCycles_i]
+    rw [Stacks.CategoryTheory.Functor.cyclesComparisonRightExactHomologyComparison, HomologicalComplex.liftCycles_i]
     infer_instance
-  have : IsIso (G.cyclesComparisonRightExactHomologyComparison A 0) :=
+  have : IsIso ((Stacks.CategoryTheory.Functor.cyclesComparisonRightExactHomologyComparison G A 0)) :=
     IsIso.of_isIso_comp_right _ (((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj A).iCycles 0)
-  exact G.isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyComparison A 0
+  exact (Stacks.CategoryTheory.Functor.isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyComparison G A 0)
 
 /-- A right exact functor carries a map of complexes inducing an isomorphism on `H⁰` to one, as
 soon as the comparisons `G(H⁰) ⟶ H⁰(G)` at both complexes are isomorphisms. -/
-private theorem isIso_homologyMap_map_zero (G : C ⥤ D) [G.Additive] [PreservesFiniteColimits G]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyMap_map_zero (G : C ⥤ D) [G.Additive] [PreservesFiniteColimits G]
     {A A' : CochainComplex C ℤ} (h : A ⟶ A')
-    (hA : IsIso (G.homologyComparisonRightExactHomologyComparison A 0))
-    (hA' : IsIso (G.homologyComparisonRightExactHomologyComparison A' 0))
+    (hA : IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison G A 0)))
+    (hA' : IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison G A' 0)))
     (hh : IsIso (HomologicalComplex.homologyMap h 0)) :
     IsIso (HomologicalComplex.homologyMap
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map h) 0) := by
-  have e := G.homologyComparison_naturality_rightExactHomologyComparison 0 h
-  have : IsIso (G.homologyComparisonRightExactHomologyComparison A 0 ≫
+  have e := (Stacks.CategoryTheory.Functor.homologyComparison_naturality_rightExactHomologyComparison G 0 h)
+  have : IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison G A 0) ≫
       HomologicalComplex.homologyMap ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map h) 0) := by
     rw [← e]
     infer_instance
-  exact IsIso.of_isIso_comp_left (G.homologyComparisonRightExactHomologyComparison A 0) _
+  exact IsIso.of_isIso_comp_left ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison G A 0)) _
 
 /-- The comparison `G(H⁰) ⟶ H⁰(G)` is invariant under an isomorphism of right exact functors. -/
-private theorem isIso_homologyComparison_of_natIso {G G' : C ⥤ D} [G.Additive] [G'.Additive]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_of_natIso {G G' : C ⥤ D} [G.Additive] [G'.Additive]
     [PreservesFiniteColimits G] [PreservesFiniteColimits G'] (e : G ≅ G')
     (A : CochainComplex C ℤ) (n : ℤ)
-    (h : IsIso (G.homologyComparisonRightExactHomologyComparison A n)) :
-    IsIso (G'.homologyComparisonRightExactHomologyComparison A n) := by
+    (h : IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison G A n))) :
+    IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison G' A n)) := by
   have := h
-  have : IsIso ((𝟭 D).homologyComparisonRightExactHomologyComparison
-      ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj A) n) :=
-    (𝟭 D).isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison _ n
-  exact Functor.isIso_homologyComparison_of_comp_rightExactHomologyComparison G (𝟭 D) G'
+  have : IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (𝟭 D)
+      ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj A) n)) :=
+    (Stacks.CategoryTheory.Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison (𝟭 D) _ n)
+  exact Stacks.CategoryTheory.Functor.isIso_homologyComparison_of_comp_rightExactHomologyComparison G (𝟭 D) G'
     (Functor.rightUnitor G ≪≫ e) A n
 
 end Homology
@@ -403,127 +403,127 @@ end Homology
 
 section Pullback
 
-variable {Y Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ Y)
+variable {Y Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (g : Y' ⟶ Y)
 
 /-- The pullback of modules along the morphism of small étale ringed topoi is right exact: it is a
 left adjoint. -/
-private instance preservesFiniteColimits_smallEtalePullbackModules :
-    PreservesFiniteColimits ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) :=
-  haveI := (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
-    (X := smallEtaleRingedTopos B S hS Y') (Y := smallEtaleRingedTopos B S hS Y)
-    (smallEtaleRingedToposHom B S hS g)).isLeftAdjoint
+private instance _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.preservesFiniteColimits_smallEtalePullbackModules :
+    PreservesFiniteColimits ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) :=
+  haveI := (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+    (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y') (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).isLeftAdjoint
   PreservesColimitsOfSize.preservesFiniteColimits.{0, 0} _
 
 /-- A complex of `𝒪_Y`-modules vanishing in positive degrees receives a quasi-isomorphism from a
 K-flat complex with flat terms vanishing in positive degrees. -/
-private theorem exists_quasiIso_kFlat_of_isStrictlyLE
-    (A : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.exists_quasiIso_kFlat_of_isStrictlyLE
+    (A : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ)
     [A.IsStrictlyLE 0] :
-    ∃ (R : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
+    ∃ (R : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ)
       (r : R ⟶ A), QuasiIso r ∧ R.IsStrictlyLE 0 ∧
-        smallEtaleModuleKFlat B S hS Y
+        Stacks.AlgebraicGeometry.Space.smallEtaleModuleKFlat B S hS Y
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj R) := by
-  let Pflat : ObjectProperty (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) :=
-    fun M => AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u}
-      (O := (smallEtaleRingedTopos B S hS Y).O) M
+  let Pflat : ObjectProperty (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) :=
+    fun M => Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u}
+      (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O) M
   have hz : IsZero (A.X 1) := A.isZero_of_isStrictlyLE 0 1 (by omega)
-  let _ : Pflat.ContainsZero := ⟨⟨A.X 1, hz, isFlat_of_isZero B S hS hz⟩⟩
-  have hcover : ∀ M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y),
-      ∃ (N : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) (_ : Pflat N)
+  let _ : Pflat.ContainsZero := ⟨⟨A.X 1, hz, Stacks.AlgebraicGeometry.Space.isFlat_of_isZero B S hS hz⟩⟩
+  have hcover : ∀ M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y),
+      ∃ (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) (_ : Pflat N)
         (p : N ⟶ M), Epi p := by
     intro M
     obtain ⟨N, p, hN, hp⟩ :=
       Stacks.SheafOfModules.FlatCover.exists_epi_from_isFlat_ofSize
-        (smallEtaleRingedTopos B S hS Y).O M
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O M
     exact ⟨N, hN, p, hp⟩
-  obtain ⟨R, r, -, hr, hflat, hLE⟩ := (CochainComplex.exists_quasiIso_prop Pflat hcover 0).1 A
-  exact ⟨R, r, hr, hLE, smallEtaleModuleKFlat_of_isStrictlyLE B S hS Y R 0 hflat⟩
+  obtain ⟨R, r, -, hr, hflat, hLE⟩ := (Stacks.CochainComplex.exists_quasiIso_prop Pflat hcover 0).1 A
+  exact ⟨R, r, hr, hLE, Stacks.AlgebraicGeometry.Space.smallEtaleModuleKFlat_of_isStrictlyLE B S hS Y R 0 hflat⟩
 
 /-- Degreewise pullback of a map of complexes inducing an isomorphism on `H⁰`, between complexes
 on which `g^*` commutes with `H⁰`, induces an isomorphism on `H⁰`. -/
-private theorem isIso_homology_pullbackOnHomotopy_map_quotient_map
-    {A A' : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_pullbackOnHomotopy_map_quotient_map
+    {A A' : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ}
     (h : A ⟶ A')
-    (hA : IsIso ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-      |>.homologyComparisonRightExactHomologyComparison A 0))
-    (hA' : IsIso ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-      |>.homologyComparisonRightExactHomologyComparison A' 0))
+    (hA : IsIso (Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison
+      (G := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) A 0))
+    (hA' : IsIso (Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison
+      (G := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) A' 0))
     (hh : IsIso (HomologicalComplex.homologyMap h 0)) :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((pullbackOnHomotopy (smallEtaleRingedToposHom B S hS g)).map
+      ((pullbackOnHomotopy (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map h))) := by
   rw [Functor.comp_map, Functor.mapHomotopyCategory_map]
-  exact (isIso_homology_Qh_map_quotient_map_iff _).2 (isIso_homologyMap_map_zero _ h hA hA' hh)
+  exact (isIso_homology_Qh_map_quotient_map_iff _).2 (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyMap_map_zero _ h hA hA' hh)
 
 /-- **`Tor₀` is the pullback.** For a complex `A` of `𝒪_Y`-modules vanishing in positive
 degrees, the comparison `Lg^*A ⟶ g^*A` is an isomorphism on degree-zero cohomology. -/
-private theorem isIso_homology_smallEtaleDerivedModulePullbackComparison_app_of_isStrictlyLE
-    (A : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_smallEtaleDerivedModulePullbackComparison_app_of_isStrictlyLE
+    (A : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ)
     [A.IsStrictlyLE 0] :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((smallEtaleDerivedModulePullbackComparison B S hS g).app
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj A))) := by
-  obtain ⟨R, r, hr, hLE, hR⟩ := exists_quasiIso_kFlat_of_isStrictlyLE A
-  have := isIso_smallEtaleDerivedModulePullbackComparison_app B S hS g _ hR
+  obtain ⟨R, r, hr, hLE, hR⟩ := Stacks.AlgebraicGeometry.Space.DescentStratum.exists_quasiIso_kFlat_of_isStrictlyLE A
+  have := Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModulePullbackComparison_app B S hS g _ hR
   have := isIso_Qh_map_quotient_map r
   exact isIso_map_of_comm_of_isIso (DerivedCategory.homologyFunctor _ 0)
-    ((smallEtaleDerivedModulePullbackComparison B S hS g).naturality
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g).naturality
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map r))
-    (Functor.map_isIso _ ((smallEtaleDerivedModulePullback B S hS g).map
+    (Functor.map_isIso _ ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map
       (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map r))))
     inferInstance
-    (isIso_homology_pullbackOnHomotopy_map_quotient_map g r
-      (isIso_homologyComparison_zero_of_isStrictlyLE _ R)
-      (isIso_homologyComparison_zero_of_isStrictlyLE _ A)
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_pullbackOnHomotopy_map_quotient_map g r
+      (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_zero_of_isStrictlyLE _ R)
+      (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_zero_of_isStrictlyLE _ A)
       inferInstance)
 
 /-- The derived pullback of a map of complexes inducing an isomorphism on `H⁰` induces an
 isomorphism on `H⁰`, when the comparison `Lg^* ⟶ g^*` is an isomorphism on `H⁰` at the source
 and an isomorphism at the target, and `g^*` commutes with `H⁰` on both complexes. -/
-private theorem isIso_homology_map_smallEtaleDerivedModulePullback_map
-    {A A' : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_map_smallEtaleDerivedModulePullback_map
+    {A A' : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ}
     (h : A ⟶ A')
     (hA : IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((smallEtaleDerivedModulePullbackComparison B S hS g).app
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj A))))
-    (hA' : IsIso ((smallEtaleDerivedModulePullbackComparison B S hS g).app
+    (hA' : IsIso ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj A')))
-    (hcA : IsIso ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-      |>.homologyComparisonRightExactHomologyComparison A 0))
-    (hcA' : IsIso ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-      |>.homologyComparisonRightExactHomologyComparison A' 0))
+    (hcA : IsIso (Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison
+      (G := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) A 0))
+    (hcA' : IsIso (Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison
+      (G := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) A' 0))
     (hh : IsIso (HomologicalComplex.homologyMap h 0)) :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((DerivedCategory.Qh ⋙ smallEtaleDerivedModulePullback B S hS g).map
+      ((DerivedCategory.Qh ⋙ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map h))) :=
   isIso_map_of_comm_of_isIso' (DerivedCategory.homologyFunctor _ 0)
-    ((smallEtaleDerivedModulePullbackComparison B S hS g).naturality
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g).naturality
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map h))
     (Functor.map_isIso _ _) hA
-    (isIso_homology_pullbackOnHomotopy_map_quotient_map g h hcA hcA' hh)
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_pullbackOnHomotopy_map_quotient_map g h hcA hcA' hh)
 
 /-- **`H⁰(Lg^* y)` for a map `y : M ⟶ P` inducing an isomorphism on `H⁰`**, with `M` vanishing in
 positive degrees and `P` K-flat with `g^*` commuting with `H⁰(P)`, is an isomorphism. -/
-private theorem isIso_homology_map_smallEtaleDerivedModulePullback_map_of_kFlat
-    {M P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ}
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_map_smallEtaleDerivedModulePullback_map_of_kFlat
+    {M P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ}
     [M.IsStrictlyLE 0]
-    (hP : smallEtaleModuleKFlat B S hS Y ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
-    (hcP : IsIso ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-      |>.homologyComparisonRightExactHomologyComparison P 0))
+    (hP : Stacks.AlgebraicGeometry.Space.smallEtaleModuleKFlat B S hS Y ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
+    (hcP : IsIso (Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison
+      (G := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) P 0))
     (y : DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj M) ⟶
       DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
     (hy : IsIso ((DerivedCategory.homologyFunctor _ 0).map y)) :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((smallEtaleDerivedModulePullback B S hS g).map y)) := by
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map y)) := by
   obtain ⟨X', hX', ι, hι, g₁, rfl⟩ := exists_eq_comp_Qh_map_quotient_map y
   have hg₁ : IsIso ((DerivedCategory.homologyFunctor _ 0).map
       (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map g₁))) := by
     rw [Functor.map_comp] at hy
     exact IsIso.of_isIso_comp_left ((DerivedCategory.homologyFunctor _ 0).map ι) _
-  have hL := isIso_homology_map_smallEtaleDerivedModulePullback_map g g₁
-    (isIso_homology_smallEtaleDerivedModulePullbackComparison_app_of_isStrictlyLE g X')
-    (isIso_smallEtaleDerivedModulePullbackComparison_app B S hS g _ hP)
-    (isIso_homologyComparison_zero_of_isStrictlyLE _ X')
+  have hL := Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_map_smallEtaleDerivedModulePullback_map g g₁
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_smallEtaleDerivedModulePullbackComparison_app_of_isStrictlyLE g X')
+    (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedModulePullbackComparison_app B S hS g _ hP)
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_zero_of_isStrictlyLE _ X')
     hcP ((isIso_homology_Qh_map_quotient_map_iff g₁).1 hg₁)
   rw [Functor.map_comp, Functor.map_comp]
   exact IsIso.comp_isIso' inferInstance hL
@@ -533,25 +533,25 @@ end Pullback
 
 section DirectImage
 
-variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **`R⁰f_* = f_*`.** The unit `f_*N[0] ⟶ Rf_*N[0]` of the derived direct image is an
 isomorphism on degree-zero cohomology, `f_*` being left exact. -/
-private theorem isIso_homology_totalRightDerivedUnit_app_single
-    (N : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_totalRightDerivedUnit_app_single
+    (N : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      (((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS X)
-        (Y := smallEtaleRingedTopos B S hS Y)
-        (smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit
-          DerivedCategory.Qh (sourceQuasiIso (smallEtaleRingedTopos B S hS X))).app
+      (((pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit
+          DerivedCategory.Qh (sourceQuasiIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X))).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj N)))) := by
-  have := (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
-    (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
-    (smallEtaleRingedToposHom B S hS f)).isRightAdjoint
-  have : PreservesFiniteLimits (AlgebraicGeometry.RingedToposHom.pushforwardModules
-      (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS Y)
-      (smallEtaleRingedToposHom B S hS f)) :=
+  have := (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+    (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).isRightAdjoint
+  have : PreservesFiniteLimits (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules
+      (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)) :=
     PreservesLimitsOfSize.preservesFiniteLimits.{0, 0} _
   exact isIso_homology_unit_app_single _ _ _ N
 
@@ -559,88 +559,88 @@ end DirectImage
 
 section Topos
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
 
 /-- The base change map of Stacks 03LU is invertible at a module as soon as the base change map
 of modules of the small étale ringed topoi is invertible there: the converse of
 `AlgebraicGeometry.Space.isIso_smallEtaleModuleBaseChangeMap_of_isIso_moduleBaseChangeMap_app`. -/
-private theorem isIso_moduleBaseChangeMap_app_of_isIso_smallEtaleModuleBaseChangeMap
-    (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (h : IsIso (smallEtaleModuleBaseChangeMap B S hS f g f' g' w M)) :
-    IsIso ((moduleBaseChangeMap f g f' g' w).app M) :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_moduleBaseChangeMap_app_of_isIso_smallEtaleModuleBaseChangeMap
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (h : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleModuleBaseChangeMap B S hS f g f' g' w M)) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' w).app M) :=
   isIso_mateEquiv_symm_app_of_isIso_map
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f))
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X')
-      (Y := smallEtaleRingedTopos B S hS Y') (smallEtaleRingedToposHom B S hS f'))
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS Y')
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS g))
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X')
-      (Y := smallEtaleRingedTopos B S hS X) (smallEtaleRingedToposHom B S hS g'))
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X')
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHomComp B S hS f' g))
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X')
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHomComp B S hS g' f))
-    (fun k : X' ⟶ Y => RingedToposHom.pullbackAdjPushforwardModules
-      (X := smallEtaleRingedTopos B S hS X') (Y := smallEtaleRingedTopos B S hS Y)
-      (smallEtaleRingedToposHom B S hS k)) w
-    (RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS f')
-      (smallEtaleRingedToposHom B S hS g))
-    (pushforwardModulesCompTransport B S hS f' g)
-    (RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS g')
-      (smallEtaleRingedToposHom B S hS f))
-    (pushforwardModulesCompTransport B S hS g' f)
-    (modulePullbackAdjunction B S hS g) (modulePullbackAdjunction B S hS g')
-    (pushforwardModules_eq_modulePushforward B S hS g)
-    (pushforwardModules_eq_modulePushforward B S hS g')
-    (pushforwardModules_eq_modulePushforward B S hS f)
-    (pushforwardModules_eq_modulePushforward B S hS f')
-    (fun k => pushforwardModules_eq_modulePushforward B S hS k)
-    (modulePushforward_comp_eq B S hS f' g) (modulePushforward_comp_eq B S hS g' f)
-    (modulePushforwardCompIso B S hS f' g) (modulePushforwardCompIso B S hS g' f)
-    (modulePushforwardCompIso.eq_1 B S hS f' g) (modulePushforwardCompIso.eq_1 B S hS g' f)
-    (moduleBaseChangeMap f g f' g' w) (moduleBaseChangeMap.eq_1 f g f' g' w) M h
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y') (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f'))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y')
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g'))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS f' g))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS g' f))
+    (fun k : X' ⟶ Y => Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
+      (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X') (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS k)) w
+    (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g))
+    (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS f' g)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g')
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+    (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompTransport B S hS g' f)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g) (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS g')
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS g)
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS g')
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f)
+    (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS f')
+    (fun k => Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS k)
+    (Stacks.AlgebraicGeometry.Space.modulePushforward_comp_eq B S hS f' g) (Stacks.AlgebraicGeometry.Space.modulePushforward_comp_eq B S hS g' f)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS f' g) (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS g' f)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso.eq_1 B S hS f' g) (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso.eq_1 B S hS g' f)
+    (Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' w) (Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap.eq_1 f g f' g' w) M h
 
 /-- The base change map of modules of the small étale ringed topoi is invertible at `G` as soon
 as the underived base change map on homotopy categories at `G[0]` is an isomorphism on
 degree-zero cohomology. -/
-private theorem isIso_smallEtaleModuleBaseChangeMap_of_isIso_homology
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_smallEtaleModuleBaseChangeMap_of_isIso_homology
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
     (h0 : IsIso ((DerivedCategory.homologyFunctor _ 0).map (DerivedCategory.Qh.map
-      (smallEtaleUnderivedBaseChangeMap B S hS f g f' g' w
+      (Stacks.AlgebraicGeometry.Space.smallEtaleUnderivedBaseChangeMap B S hS f g f' g' w
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)))))) :
-    IsIso (smallEtaleModuleBaseChangeMap B S hS f g f' g' w G) :=
-  have := RingedToposHom.pullbackModules_additive (smallEtaleRingedToposHomComp B S hS f' g)
-  have := RingedToposHom.pullbackModules_additive (smallEtaleRingedToposHomComp B S hS g' f)
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleModuleBaseChangeMap B S hS f g f' g' w G) :=
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_additive (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS f' g)
+  have := Stacks.AlgebraicGeometry.RingedToposHom.pullbackModules_additive (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHomComp B S hS g' f)
   isIso_map_of_isIso_homology_map_mapHomotopyCategory_single
     (fun k : X' ⟶ Y => Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
-        (X := smallEtaleRingedTopos B S hS X') (Y := smallEtaleRingedTopos B S hS Y)
-        (smallEtaleRingedToposHom B S hS k).toModulesHom) w
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f))
-    (RingedToposHom.pullbackAdjPushforwardModules (X := smallEtaleRingedTopos B S hS X')
-      (Y := smallEtaleRingedTopos B S hS Y') (smallEtaleRingedToposHom B S hS f'))
-    (RingedToposHom.pullbackModulesCompIso (smallEtaleRingedToposHom B S hS f')
-        (smallEtaleRingedToposHom B S hS g)).symm (pullbackModulesCompTransport B S hS f' g)
-    (RingedToposHom.pullbackModulesCompIso (smallEtaleRingedToposHom B S hS g')
-        (smallEtaleRingedToposHom B S hS f)).symm (pullbackModulesCompTransport B S hS g' f)
+        (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X') (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS k).toModulesHom) w
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y') (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f'))
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f')
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g)).symm (Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS f' g)
+    (Stacks.AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g')
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).symm (Stacks.AlgebraicGeometry.Space.pullbackModulesCompTransport B S hS g' f)
     G h0
 
 /-- `R⁰f'_*` at `(g')^*G[0]`, read on the homotopy category. -/
-private theorem isIso_homology_totalRightDerivedUnit_app_pullbackMapHomotopy_single
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_totalRightDerivedUnit_app_pullbackMapHomotopy_single
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      (((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS X')
-        (Y := smallEtaleRingedTopos B S hS Y')
-        (smallEtaleRingedToposHom B S hS f')).totalRightDerivedUnit
-          DerivedCategory.Qh (sourceQuasiIso (smallEtaleRingedTopos B S hS X'))).app
-        ((smallEtalePullbackMapHomotopy B S hS g').obj
+      (((pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y')
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f')).totalRightDerivedUnit
+          DerivedCategory.Qh (sourceQuasiIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X'))).app
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePullbackMapHomotopy B S hS g').obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))))) := by
-  let F' := (smallEtaleRingedToposHom B S hS g').toModulesHom.pullbackModules
-  let e : (smallEtalePullbackMapHomotopy B S hS g').obj
+  let F' := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g').toModulesHom.pullbackModules
+  let e : (Stacks.AlgebraicGeometry.Space.smallEtalePullbackMapHomotopy B S hS g').obj
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)) ≅
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
@@ -648,214 +648,214 @@ private theorem isIso_homology_totalRightDerivedUnit_app_pullbackMapHomotopy_sin
     (HomotopyCategory.quotient _ _).mapIso
       ((HomologicalComplex.singleMapHomologicalComplex F' (ComplexShape.up ℤ) 0).app G)
   exact (NatTrans.isIso_app_iff_of_iso (Functor.whiskerRight
-    ((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS X')
-        (Y := smallEtaleRingedTopos B S hS Y')
-        (smallEtaleRingedToposHom B S hS f')).totalRightDerivedUnit
-          DerivedCategory.Qh (sourceQuasiIso (smallEtaleRingedTopos B S hS X')))
+    ((pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y')
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f')).totalRightDerivedUnit
+          DerivedCategory.Qh (sourceQuasiIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')))
     (DerivedCategory.homologyFunctor _ 0)) e).2
-    (isIso_homology_totalRightDerivedUnit_app_single f' (F'.obj G))
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_totalRightDerivedUnit_app_single f' (F'.obj G))
 
 /-- The direct image of `G[0]` vanishes in positive degrees. -/
-private theorem isStrictlyLE_pushforwardModules_single
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isStrictlyLE_pushforwardModules_single
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) :
     CochainComplex.IsStrictlyLE
-      (((AlgebraicGeometry.RingedToposHom.pushforwardModules (X := smallEtaleRingedTopos B S hS X)
-        (Y := smallEtaleRingedTopos B S hS Y)
-        (smallEtaleRingedToposHom B S hS f)).mapHomologicalComplex
+      (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)) 0 :=
   (CochainComplex.isStrictlyLE_iff _ 0).2 fun _ hi =>
-    (AlgebraicGeometry.RingedToposHom.pushforwardModules (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).map_isZero
+    (Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).map_isZero
       (HomologicalComplex.isZero_single_obj_X _ _ _ _ (ne_of_gt hi))
 
 /-- `Tor₀` at `f_*G[0]`: the comparison `Lg^*(f_*G[0]) ⟶ g^*(f_*G[0])` is an isomorphism on
 degree-zero cohomology. -/
-private theorem isIso_homology_smallEtaleDerivedModulePullbackComparison_app_pushforward_single
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_smallEtaleDerivedModulePullbackComparison_app_pushforward_single
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((smallEtaleDerivedModulePullbackComparison B S hS g).app
-        ((smallEtalePushforwardMapHomotopy B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g).app
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePushforwardMapHomotopy B S hS f).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))))) :=
-  have := isStrictlyLE_pushforwardModules_single f G
-  isIso_homology_smallEtaleDerivedModulePullbackComparison_app_of_isStrictlyLE g
-    (((AlgebraicGeometry.RingedToposHom.pushforwardModules (X := smallEtaleRingedTopos B S hS X)
-        (Y := smallEtaleRingedTopos B S hS Y)
-        (smallEtaleRingedToposHom B S hS f)).mapHomologicalComplex
+  have := Stacks.AlgebraicGeometry.Space.DescentStratum.isStrictlyLE_pushforwardModules_single f G
+  Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_smallEtaleDerivedModulePullbackComparison_app_of_isStrictlyLE g
+    (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))
 
 /-- The identification of `(g')^*A` computed with `AlgebraicGeometry.Space.modulePullback` with
 `(g')^*A` computed with the pullback of the morphism of ringed topoi, read in the derived category
 through the homotopy category. -/
-private def pullbackQIso
-    (A : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ) :
-    DerivedCategory.Q.obj (((modulePullback B S hS g').mapHomologicalComplex
+private def _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.pullbackQIso
+    (A : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
+    DerivedCategory.Q.obj (((Stacks.AlgebraicGeometry.Space.modulePullback B S hS g').mapHomologicalComplex
       (ComplexShape.up ℤ)).obj A) ≅
       DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-        ((((smallEtaleRingedToposHom B S hS g').toModulesHom.pullbackModules).mapHomologicalComplex
+        ((((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g').toModulesHom.pullbackModules).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj A)) :=
   let F := Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
-    (X := smallEtaleRingedTopos B S hS X') (Y := smallEtaleRingedTopos B S hS X)
-    (smallEtaleRingedToposHom B S hS g').toModulesHom
-  let G' : type_of% F := modulePullback B S hS g'
-  haveI : G'.Additive := modulePullback_additive g'
+    (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X') (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g').toModulesHom
+  let G' : type_of% F := Stacks.AlgebraicGeometry.Space.modulePullback B S hS g'
+  haveI : G'.Additive := Stacks.AlgebraicGeometry.Space.modulePullback_additive g'
   (DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex (F := F) (G := G')
-    (pullbackModulesIsoModulePullback B S hS g') (ComplexShape.up ℤ)).app A)).symm ≪≫
+    (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback B S hS g') (ComplexShape.up ℤ)).app A)).symm ≪≫
     ((DerivedCategory.quotientCompQhIso _).app _).symm
 
 /-- The comparison `L(g')^*(Q A) ⟶ Q((g')^* A)` followed by `pullbackQIso` is the comparison of
 the derived pullback on the homotopy category. -/
-private theorem smallEtaleDerivedModulePullbackQComparison_comp_pullbackQIso
-    (A : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ) :
-    smallEtaleDerivedModulePullbackQComparison g' A ≫ (pullbackQIso g' A).hom =
-      (smallEtaleDerivedModulePullback B S hS g').map
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.smallEtaleDerivedModulePullbackQComparison_comp_pullbackQIso
+    (A : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
+    Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackQComparison g' A ≫ (Stacks.AlgebraicGeometry.Space.DescentStratum.pullbackQIso g' A).hom =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map
           ((DerivedCategory.quotientCompQhIso _).inv.app A) ≫
-        (smallEtaleDerivedModulePullbackComparison B S hS g').app
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g').app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj A) := by
   let F := Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
-    (X := smallEtaleRingedTopos B S hS X') (Y := smallEtaleRingedTopos B S hS X)
-    (smallEtaleRingedToposHom B S hS g').toModulesHom
-  let G' : type_of% F := modulePullback B S hS g'
-  have : G'.Additive := modulePullback_additive g'
+    (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X') (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g').toModulesHom
+  let G' : type_of% F := Stacks.AlgebraicGeometry.Space.modulePullback B S hS g'
+  have : G'.Additive := Stacks.AlgebraicGeometry.Space.modulePullback_additive g'
   exact comp_hom_comp_trans_symm_hom
-    ((smallEtaleDerivedModulePullback B S hS g').map
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g').map
       ((DerivedCategory.quotientCompQhIso _).inv.app A))
-    ((smallEtaleDerivedModulePullbackComparison B S hS g').app
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g').app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj A))
     ((DerivedCategory.quotientCompQhIso _).app
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj A))
     (DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex (F := F) (G := G')
-      (pullbackModulesIsoModulePullback B S hS g') (ComplexShape.up ℤ)).app A))
+      (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback B S hS g') (ComplexShape.up ℤ)).app A))
 
 end Topos
 
 section Square
 
-variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
+variable {X Y X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
 
 /-- The identification `Rf_*(G[0]) ≅ P` of the target of the unit `f_*G[0] ⟶ Rf_*G[0]` with a
 model `P`, through the homotopy category. -/
-private def unitTargetIso (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
-    (e : DerivedCategory.Q.obj P ≅ (derivedPushforward (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj
+private def _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.unitTargetIso (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ)
+    (e : DerivedCategory.Q.obj P ≅ (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj
       (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))) :
-    (derivedPushforward (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj
+    (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))) ≅
       DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P) :=
-  (derivedPushforward (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).mapIso
+  (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).mapIso
       ((DerivedCategory.quotientCompQhIso _).app _) ≪≫ e.symm ≪≫
     ((DerivedCategory.quotientCompQhIso _).app P).symm
 
 /-- `H⁰(Lg^*(f_*G[0] ⟶ Rf_*G[0]))` is an isomorphism when `Rf_*G[0]` is represented by a K-flat
 complex `P` with `g^*H⁰(P) = H⁰(g^*P)`. -/
-private theorem isIso_homology_map_smallEtaleDerivedModulePullback_map_totalRightDerivedUnit
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
-    (hP : smallEtaleModuleKFlat B S hS Y ((HomotopyCategory.quotient _ _).obj P))
-    (e : DerivedCategory.Q.obj P ≅ (derivedPushforward (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_map_smallEtaleDerivedModulePullback_map_totalRightDerivedUnit
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ)
+    (hP : Stacks.AlgebraicGeometry.Space.smallEtaleModuleKFlat B S hS Y ((HomotopyCategory.quotient _ _).obj P))
+    (e : DerivedCategory.Q.obj P ≅ (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj
       (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)))
-    (hcP : IsIso ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-      |>.homologyComparisonRightExactHomologyComparison P 0)) :
+    (hcP : IsIso (Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison
+      (G := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules) P 0)) :
     IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((smallEtaleDerivedModulePullback B S hS g).map
-        (((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS X)
-          (Y := smallEtaleRingedTopos B S hS Y)
-          (smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
-            (sourceQuasiIso (smallEtaleRingedTopos B S hS X))).app
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map
+        (((pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+          (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
+            (sourceQuasiIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X))).app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))))) :=
-  have := isStrictlyLE_pushforwardModules_single f G
-  isIso_map_map_of_isIso_map_map_comp _ _ _ (unitTargetIso f G P e).hom
-    (isIso_homology_map_smallEtaleDerivedModulePullback_map_of_kFlat g
-      (M := ((AlgebraicGeometry.RingedToposHom.pushforwardModules
-        (X := smallEtaleRingedTopos B S hS X)
-        (Y := smallEtaleRingedTopos B S hS Y)
-        (smallEtaleRingedToposHom B S hS f)).mapHomologicalComplex
+  have := Stacks.AlgebraicGeometry.Space.DescentStratum.isStrictlyLE_pushforwardModules_single f G
+  isIso_map_map_of_isIso_map_map_comp _ _ _ (Stacks.AlgebraicGeometry.Space.DescentStratum.unitTargetIso f G P e).hom
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_map_smallEtaleDerivedModulePullback_map_of_kFlat g
+      (M := ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules
+        (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+        (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))
       hP hcP _
-      (isIso_map_comp_of_isIso_map _ _ (unitTargetIso f G P e).hom
-        (isIso_homology_totalRightDerivedUnit_app_single f G)))
+      (isIso_map_comp_of_isIso_map _ _ (Stacks.AlgebraicGeometry.Space.DescentStratum.unitTargetIso f G P e).hom
+        (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_totalRightDerivedUnit_app_single f G)))
 
 /-- The comparison `g^*H⁰(P) ⟶ H⁰(g^*P)` is invertible for the pullback of modules of the
 morphism of small étale ringed topoi as soon as it is for
 `AlgebraicGeometry.Space.modulePullback`. -/
-private theorem isIso_homologyComparison_pullbackModules
-    (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
-    (hcmp : IsIso ((modulePullback B S hS g).homologyComparisonRightExactHomologyComparison P 0)) :
-    IsIso (((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-      ).homologyComparisonRightExactHomologyComparison P 0) := by
-  let F := (smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
-  let G' : type_of% F := modulePullback B S hS g
-  have : G'.Additive := modulePullback_additive g
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_pullbackModules
+    (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ)
+    (hcmp : IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g) P 0))) :
+    IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
+      ) P 0)) := by
+  let F := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules
+  let G' : type_of% F := Stacks.AlgebraicGeometry.Space.modulePullback B S hS g
+  have : G'.Additive := Stacks.AlgebraicGeometry.Space.modulePullback_additive g
   have : PreservesFiniteColimits G' :=
-    preservesFiniteColimits_of_natIso (F := F) (G := G') (pullbackModulesIsoModulePullback B S hS g)
-  exact isIso_homologyComparison_of_natIso (G := G') (G' := F)
-    (pullbackModulesIsoModulePullback B S hS g).symm P 0 hcmp
+    preservesFiniteColimits_of_natIso (F := F) (G := G') (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback B S hS g)
+  exact Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_of_natIso (G := G') (G' := F)
+    (Stacks.AlgebraicGeometry.Space.pullbackModulesIsoModulePullback B S hS g).symm P 0 hcmp
 
 /-- The base change map followed by `Rf'_*` of the comparison, at `G[0]` read on the homotopy
 category, is invertible when the composite of Stacks 0CTM, part (2) is. -/
-private theorem isIso_smallEtaleDerivedBaseChangeComp_Qh_single
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (hbc : IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_smallEtaleDerivedBaseChangeComp_Qh_single
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (hbc : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
       (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))
-      _ (smallEtaleDerivedModulePullbackQComparison g'
+      _ (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackQComparison g'
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)))) :
-    IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
+    IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))) _
-      ((smallEtaleDerivedModulePullbackComparison B S hS g').app
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g').app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)))) :=
-  (isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso B S hS f g f' g' w _ _ _ _ _ _
+  (Stacks.AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeComp_iff_of_iso B S hS f g f' g' w _ _ _ _ _ _
     ((DerivedCategory.quotientCompQhIso _).app _).symm
-    (pullbackQIso g' ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))
-    (smallEtaleDerivedModulePullbackQComparison_comp_pullbackQIso g' _).symm).1 hbc
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.pullbackQIso g' ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.smallEtaleDerivedModulePullbackQComparison_comp_pullbackQIso g' _).symm).1 hbc
 
 /-- The identity of `Stacks.CategoryTheory.BaseChange.map_comparison` for a square of
 algebraic spaces: the derived base change map at a complex `K`, read through the unit of `Rf_*`
 and the comparison of `L(g')^*`, is the comparison of `Lg^*` followed by the underived base
 change map and the unit of `Rf'_*`. -/
-private theorem derivedBaseChangeMap_comparison
-    (K : HomotopyCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
+private theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.derivedBaseChangeMap_comparison
+    (K : HomotopyCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
       (ComplexShape.up ℤ)) :
-    (smallEtaleDerivedModulePullback B S hS g).map
-        (((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS X)
-          (Y := smallEtaleRingedTopos B S hS Y)
-          (smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
-            (sourceQuasiIso (smallEtaleRingedTopos B S hS X))).app K) ≫
-      smallEtaleDerivedBaseChangeComp B S hS f g f' g' w (DerivedCategory.Qh.obj K) _
-        ((smallEtaleDerivedModulePullbackComparison B S hS g').app K) =
-    (smallEtaleDerivedModulePullbackComparison B S hS g).app
-        ((smallEtalePushforwardMapHomotopy B S hS f).obj K) ≫
-      DerivedCategory.Qh.map (smallEtaleUnderivedBaseChangeMap B S hS f g f' g' w K) ≫
-      ((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS X')
-          (Y := smallEtaleRingedTopos B S hS Y')
-          (smallEtaleRingedToposHom B S hS f')).totalRightDerivedUnit DerivedCategory.Qh
-            (sourceQuasiIso (smallEtaleRingedTopos B S hS X'))).app
-        ((smallEtalePullbackMapHomotopy B S hS g').obj K) :=
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map
+        (((pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+          (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
+            (sourceQuasiIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X))).app K) ≫
+      Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w (DerivedCategory.Qh.obj K) _
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g').app K) =
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g).app
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePushforwardMapHomotopy B S hS f).obj K) ≫
+      DerivedCategory.Qh.map (Stacks.AlgebraicGeometry.Space.smallEtaleUnderivedBaseChangeMap B S hS f g f' g' w K) ≫
+      ((pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X')
+          (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y')
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f')).totalRightDerivedUnit DerivedCategory.Qh
+            (sourceQuasiIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X'))).app
+        ((Stacks.AlgebraicGeometry.Space.smallEtalePullbackMapHomotopy B S hS g').obj K) :=
   map_comparison_of_eq
-    (smallEtaleMapHomotopyAdjunction B S hS f) (smallEtaleMapHomotopyAdjunction B S hS f')
-    (smallEtaleDerivedModuleAdjunction B S hS f) (smallEtaleDerivedModuleAdjunction B S hS f')
-    (smallEtaleDerivedModulePullbackComparison B S hS f)
-    (smallEtaleDerivedModulePullbackComparison B S hS f')
-    (smallEtaleDerivedModulePullbackComparison B S hS g)
-    (smallEtaleDerivedModulePullbackComparison B S hS g') _ _
-    (fun f ↦ smallEtaleDerivedModulePullback B S hS f) (smallEtalePullbackMapHomotopy B S hS)
-    (fun f ↦ smallEtaleDerivedModulePullbackComparison B S hS f) w
-    (smallEtaleDerivedModulePullbackCompIso B S hS f' g)
-    (smallEtaleDerivedModulePullbackCompIso B S hS g' f)
-    (smallEtaleUnderivedPullbackCompIso B S hS f' g)
-    (smallEtaleUnderivedPullbackCompIso B S hS g' f)
-    (smallEtaleDerivedModuleAdjunction_counit_fac B S hS f)
-    (smallEtaleDerivedModuleAdjunction_counit_fac B S hS f')
-    (smallEtaleDerivedModulePullbackCompIso_hom_app_comparison B S hS f' g)
-    (smallEtaleDerivedModulePullbackCompIso_hom_app_comparison B S hS g' f) K
+    (Stacks.AlgebraicGeometry.Space.smallEtaleMapHomotopyAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleMapHomotopyAdjunction B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS g') _ _
+    (fun f ↦ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtalePullbackMapHomotopy B S hS)
+    (fun f ↦ Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackComparison B S hS f) w
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS f' g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso B S hS g' f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleUnderivedPullbackCompIso B S hS f' g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleUnderivedPullbackCompIso B S hS g' f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction_counit_fac B S hS f)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModuleAdjunction_counit_fac B S hS f')
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_comparison B S hS f' g)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackCompIso_hom_app_comparison B S hS g' f) K
 
 /-- **The degree-zero base change map from the derived one, with the degree-zero comparison
 read on the unit of `Rf_*`.**
@@ -873,30 +873,30 @@ Suppose that
 
 Then the base change map `g^*f_*G ⟶ f'_*(g')^*G` of
 `AlgebraicGeometry.Space.moduleBaseChangeMap` is an isomorphism. -/
-theorem isIso_moduleBaseChangeMap_app_of_isIso_homology_map_unit
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_moduleBaseChangeMap_app_of_isIso_homology_map_unit
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
     (hu : IsIso ((DerivedCategory.homologyFunctor _ 0).map
-      ((smallEtaleDerivedModulePullback B S hS g).map
-        (((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS X)
-          (Y := smallEtaleRingedTopos B S hS Y)
-          (smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
-            (sourceQuasiIso (smallEtaleRingedTopos B S hS X))).app
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS g).map
+        (((pushforwardOnHomotopy (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+          (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).totalRightDerivedUnit DerivedCategory.Qh
+            (sourceQuasiIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X))).app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
             ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))))))
-    (hbc : IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
+    (hbc : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
       (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))
-      _ (smallEtaleDerivedModulePullbackQComparison g'
+      _ (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackQComparison g'
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)))) :
-    IsIso ((moduleBaseChangeMap f g f' g' w).app G) :=
-  isIso_moduleBaseChangeMap_app_of_isIso_smallEtaleModuleBaseChangeMap f g f' g' w G
-    (isIso_smallEtaleModuleBaseChangeMap_of_isIso_homology f g f' g' w G
+    IsIso ((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' w).app G) :=
+  Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_moduleBaseChangeMap_app_of_isIso_smallEtaleModuleBaseChangeMap f g f' g' w G
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_smallEtaleModuleBaseChangeMap_of_isIso_homology f g f' g' w G
       (isIso_map_of_comm₃_of_isIso (DerivedCategory.homologyFunctor _ 0)
-        (derivedBaseChangeMap_comparison f g f' g' w _) hu
+        (Stacks.AlgebraicGeometry.Space.DescentStratum.derivedBaseChangeMap_comparison f g f' g' w _) hu
         (by
-          have := isIso_smallEtaleDerivedBaseChangeComp_Qh_single f g f' g' w G hbc
+          have := Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_smallEtaleDerivedBaseChangeComp_Qh_single f g f' g' w G hbc
           exact Functor.map_isIso _ _)
-        (isIso_homology_smallEtaleDerivedModulePullbackComparison_app_pushforward_single f g G)
-        (isIso_homology_totalRightDerivedUnit_app_pullbackMapHomotopy_single f' g' G)))
+        (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_smallEtaleDerivedModulePullbackComparison_app_pushforward_single f g G)
+        (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_totalRightDerivedUnit_app_pullbackMapHomotopy_single f' g' G)))
 
 /-- **The degree-zero base change map from the derived one, through a K-flat model on the base.**
 
@@ -906,22 +906,22 @@ If the comparison `g^*H⁰(P) ⟶ H⁰(g^*P)` of the right exact `g^*` is an iso
 composite `Lg^*Rf_*G[0] ⟶ Rf'_*((g')^*G)[0]` of Stacks 0CTM, part (2) is an isomorphism, then the
 base change map `g^*f_*G ⟶ f'_*(g')^*G` of `AlgebraicGeometry.Space.moduleBaseChangeMap` is an
 isomorphism. -/
-theorem isIso_moduleBaseChangeMap_app_of_isIso_homologyComparison
-    (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
-    (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
-    (hP : smallEtaleModuleKFlat B S hS Y ((HomotopyCategory.quotient _ _).obj P))
-    (e : DerivedCategory.Q.obj P ≅ (derivedPushforward (X := smallEtaleRingedTopos B S hS X)
-      (Y := smallEtaleRingedTopos B S hS Y) (smallEtaleRingedToposHom B S hS f)).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_moduleBaseChangeMap_app_of_isIso_homologyComparison
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))
+    (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS Y)) ℤ)
+    (hP : Stacks.AlgebraicGeometry.Space.smallEtaleModuleKFlat B S hS Y ((HomotopyCategory.quotient _ _).obj P))
+    (e : DerivedCategory.Q.obj P ≅ (derivedPushforward (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f)).obj
       (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)))
-    (hcmp : IsIso ((modulePullback B S hS g).homologyComparisonRightExactHomologyComparison P 0))
-    (hbc : IsIso (smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
+    (hcmp : IsIso ((Stacks.CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g) P 0)))
+    (hbc : IsIso (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedBaseChangeComp B S hS f g f' g' w
       (DerivedCategory.Q.obj ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G))
-      _ (smallEtaleDerivedModulePullbackQComparison g'
+      _ (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackQComparison g'
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)))) :
-    IsIso ((moduleBaseChangeMap f g f' g' w).app G) :=
-  isIso_moduleBaseChangeMap_app_of_isIso_homology_map_unit f g f' g' w G
-    (isIso_homology_map_smallEtaleDerivedModulePullback_map_totalRightDerivedUnit f g G P hP e
-      (isIso_homologyComparison_pullbackModules g P hcmp)) hbc
+    IsIso ((Stacks.AlgebraicGeometry.Space.moduleBaseChangeMap f g f' g' w).app G) :=
+  Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_moduleBaseChangeMap_app_of_isIso_homology_map_unit f g f' g' w G
+    (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homology_map_smallEtaleDerivedModulePullback_map_totalRightDerivedUnit f g G P hP e
+      (Stacks.AlgebraicGeometry.Space.DescentStratum.isIso_homologyComparison_pullbackModules g P hcmp)) hbc
 
 end Square
 

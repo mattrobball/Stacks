@@ -16,6 +16,7 @@ public import StacksFrontier.RingTheory.Henselian.StrictHenselization
 public import StacksFrontier.RingTheory.Kaehler.JacobiZariski
 public import StacksFrontier.RingTheory.NaiveCotangent.Defs
 
+namespace Stacks
 @[expose] public section
 
 
@@ -73,7 +74,7 @@ as a local complete intersection.
 * [Stacks Project, Tag 0D08](https://stacks.math.columbia.edu/tag/0D08)
 -/
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex _root_.TensorProduct
 
 universe u v w
 
@@ -88,6 +89,7 @@ directly.
 -/
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The naive cotangent complex `NL_{B/A}` after termwise extension of scalars from `B` to `B'`.
 Its differential is the base change of the canonical conormal map. -/
@@ -95,7 +97,7 @@ public noncomputable def naiveCotangentComplexBaseChange
     (A : Type u) (B B' : Type v) [CommRing A] [CommRing B] [CommRing B']
     [Algebra A B] [Algebra B B'] : ChainComplex (ModuleCat.{max u v} B') ℕ :=
   HomologicalComplex.double
-    (ModuleCat.ofHom ((Generators.self A B).toExtension.cotangentComplex.baseChange B'))
+    (ModuleCat.ofHom ((_root_.Algebra.Generators.self A B).toExtension.cotangentComplex.baseChange B'))
     (show (ComplexShape.down ℕ).Rel 1 0 from rfl)
 
 /-- The canonical map
@@ -107,17 +109,17 @@ public noncomputable def naiveCotangentComplexBaseChangeComparison
     [IsScalarTower A B B'] [IsScalarTower A A' B'] :
     naiveCotangentComplexBaseChange A B B' ⟶
       HomologicalComplex.double
-        (ModuleCat.ofHom (Generators.self A' B').toExtension.cotangentComplex)
+        (ModuleCat.ofHom (_root_.Algebra.Generators.self A' B').toExtension.cotangentComplex)
         (show (ComplexShape.down ℕ).Rel 1 0 from rfl) :=
-  let f : (Generators.self A B).toExtension.Hom
-      (Generators.self A' B').toExtension :=
-    (Generators.defaultHom (Generators.self A B) (Generators.self A' B')).toExtensionHom
-  let f₁ : (Generators.self A B).toExtension.Cotangent →ₗ[B]
-      (Generators.self A' B').toExtension.Cotangent := Extension.Cotangent.map f
-  let f₀ : (Generators.self A B).toExtension.CotangentSpace →ₗ[B]
-      (Generators.self A' B').toExtension.CotangentSpace := Extension.CotangentSpace.map f
+  let f : (_root_.Algebra.Generators.self A B).toExtension.Hom
+      (_root_.Algebra.Generators.self A' B').toExtension :=
+    (_root_.Algebra.Generators.defaultHom (_root_.Algebra.Generators.self A B) (_root_.Algebra.Generators.self A' B')).toExtensionHom
+  let f₁ : (_root_.Algebra.Generators.self A B).toExtension.Cotangent →ₗ[B]
+      (_root_.Algebra.Generators.self A' B').toExtension.Cotangent := _root_.Algebra.Extension.Cotangent.map f
+  let f₀ : (_root_.Algebra.Generators.self A B).toExtension.CotangentSpace →ₗ[B]
+      (_root_.Algebra.Generators.self A' B').toExtension.CotangentSpace := _root_.Algebra.Extension.CotangentSpace.map f
   let d' := ModuleCat.ofHom
-    (Generators.self A' B').toExtension.cotangentComplex
+    (_root_.Algebra.Generators.self A' B').toExtension.cotangentComplex
   let hrel : (ComplexShape.down ℕ).Rel 1 0 := rfl
   let hne : (1 : ℕ) ≠ 0 := by omega
   HomologicalComplex.mkHomFromDouble
@@ -133,16 +135,16 @@ public noncomputable def naiveCotangentComplexBaseChangeComparison
       simp only [← Category.assoc]
       apply (cancel_mono
         (HomologicalComplex.doubleXIso₁
-          (ModuleCat.ofHom (Generators.self A' B').toExtension.cotangentComplex)
+          (ModuleCat.ofHom (_root_.Algebra.Generators.self A' B').toExtension.cotangentComplex)
           hrel hne).inv).2
       apply ModuleCat.hom_ext
       ext x
-      change (Generators.self A' B').toExtension.cotangentComplex
+      change (_root_.Algebra.Generators.self A' B').toExtension.cotangentComplex
           (f₁.liftBaseChange B' (1 ⊗ₜ[B] x)) =
         f₀.liftBaseChange B'
-          ((Generators.self A B).toExtension.cotangentComplex.baseChange B' (1 ⊗ₜ[B] x))
+          ((_root_.Algebra.Generators.self A B).toExtension.cotangentComplex.baseChange B' (1 ⊗ₜ[B] x))
       simp only [LinearMap.baseChange_tmul, LinearMap.liftBaseChange_tmul, one_smul]
-      rw [Extension.CotangentSpace.map_cotangentComplex])
+      rw [_root_.Algebra.Extension.CotangentSpace.map_cotangentComplex])
     (by simp)
 
 private theorem formallyEtale_of_ind_etale
@@ -242,7 +244,7 @@ private theorem cotangentMap_toComp_injective_of_ind_etale
   obtain ⟨J, _, _, D, t, s, hs, hts⟩ :=
     CommAlgCat.ind_etale_iff_ind_algebraMap.mp h
   obtain ⟨I, _, _, _, F, _⟩ := IsFiltered.exists_directed J
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   let p : ColimitPresentation J (CommRingCat.of C) := ⟨D, s, hs⟩
   let q := p.reindex F
   let sys : RingMapSystemUnbundled.{v} I :=
@@ -294,69 +296,69 @@ public theorem h1Cotangent_liftBaseChange_bijective_of_ind_etale
     (A : Type u) (B C : Type v) [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
     (h : (CommAlgCat.etale.{v} B).ind.{v} (CommAlgCat.of B C)) :
-    Function.Bijective ((H1Cotangent.map A A B C).liftBaseChange C) := by
+    Function.Bijective ((_root_.Algebra.H1Cotangent.map A A B C).liftBaseChange C) := by
   have : Module.Flat B C := CommAlgCat.flat_of_ind_etale h
-  have : FormallyEtale B C := formallyEtale_of_ind_etale h
-  refine ⟨?_, fun y => (H1Cotangent.exact_liftBaseChange_map_of_flat A B C y).mp
+  have : _root_.Algebra.FormallyEtale B C := formallyEtale_of_ind_etale h
+  refine ⟨?_, fun y => (_root_.Algebra.H1Cotangent.exact_liftBaseChange_map_of_flat A B C y).mp
     (Subsingleton.elim _ _)⟩
   rw [injective_iff_map_eq_zero]
   intro x hx
-  let P := Generators.self A B
-  let Q := Generators.self B C
-  let W := Generators.self A C
-  let f := (Generators.defaultHom P W).toExtensionHom
-  let g := (Generators.defaultHom W (Q.comp P)).toExtensionHom
+  let P := _root_.Algebra.Generators.self A B
+  let Q := _root_.Algebra.Generators.self B C
+  let W := _root_.Algebra.Generators.self A C
+  let f := (_root_.Algebra.Generators.defaultHom P W).toExtensionHom
+  let g := (_root_.Algebra.Generators.defaultHom W (Q.comp P)).toExtensionHom
   have heq :
-      (Extension.Cotangent.map (Q.toComp P).toExtensionHom).liftBaseChange C ∘ₗ
+      (_root_.Algebra.Extension.Cotangent.map (Q.toComp P).toExtensionHom).liftBaseChange C ∘ₗ
           P.toExtension.h1Cotangentι.baseChange C =
-        (Q.comp P).toExtension.h1Cotangentι ∘ₗ Extension.H1Cotangent.map g ∘ₗ
-          (Extension.H1Cotangent.map f).liftBaseChange C := by
+        (Q.comp P).toExtension.h1Cotangentι ∘ₗ _root_.Algebra.Extension.H1Cotangent.map g ∘ₗ
+          (_root_.Algebra.Extension.H1Cotangent.map f).liftBaseChange C := by
     apply AlgebraTensorModule.ext
     intro a y
     simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul,
       LinearMap.liftBaseChange_tmul, map_smul]
-    change a • Extension.h1Cotangentι (Extension.H1Cotangent.map _ y) =
-      a • Extension.h1Cotangentι (Extension.H1Cotangent.map g (Extension.H1Cotangent.map f y))
-    rw [← Extension.H1Cotangent.map_comp_apply, Extension.H1Cotangent.map_eq]
+    change a • _root_.Algebra.Extension.h1Cotangentι (_root_.Algebra.Extension.H1Cotangent.map _ y) =
+      a • _root_.Algebra.Extension.h1Cotangentι (_root_.Algebra.Extension.H1Cotangent.map g (_root_.Algebra.Extension.H1Cotangent.map f y))
+    rw [← _root_.Algebra.Extension.H1Cotangent.map_comp_apply, _root_.Algebra.Extension.H1Cotangent.map_eq]
   apply Module.Flat.lTensor_preserves_injective_linearMap
-    P.toExtension.h1Cotangentι Extension.h1Cotangentι_injective
+    P.toExtension.h1Cotangentι _root_.Algebra.Extension.h1Cotangentι_injective
   apply cotangentMap_toComp_injective_of_ind_etale P Q h
-  change ((Extension.Cotangent.map (Q.toComp P).toExtensionHom).liftBaseChange C ∘ₗ
+  change ((_root_.Algebra.Extension.Cotangent.map (Q.toComp P).toExtensionHom).liftBaseChange C ∘ₗ
     P.toExtension.h1Cotangentι.baseChange C) x = _
   rw [map_zero, heq]
   change (Q.comp P).toExtension.h1Cotangentι
-    (Extension.H1Cotangent.map g (((H1Cotangent.map A A B C).liftBaseChange C) x)) = 0
+    (_root_.Algebra.Extension.H1Cotangent.map g (((_root_.Algebra.H1Cotangent.map A A B C).liftBaseChange C) x)) = 0
   rw [hx, map_zero, map_zero]
 
 private theorem h1Cotangent_map_bijective_of_formallyEtale
     (A B C : Type*) [CommRing A] [CommRing B] [CommRing C]
     [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
-    [FormallyEtale A B] : Function.Bijective (H1Cotangent.map A B C C) := by
-  let P := Generators.self A B
-  let Q := Generators.self B C
-  let W := Generators.self A C
+    [_root_.Algebra.FormallyEtale A B] : Function.Bijective (_root_.Algebra.H1Cotangent.map A B C C) := by
+  let P := _root_.Algebra.Generators.self A B
+  let Q := _root_.Algebra.Generators.self B C
+  let W := _root_.Algebra.Generators.self A C
   have hd : Function.Bijective P.toExtension.cotangentComplex :=
-    ⟨(Extension.subsingleton_h1Cotangent P.toExtension).mp inferInstance,
+    ⟨(_root_.Algebra.Extension.subsingleton_h1Cotangent P.toExtension).mp inferInstance,
       fun y => (P.toExtension.exact_cotangentComplex_toKaehler y).mp
         (Subsingleton.elim _ _)⟩
   have hd' : LinearMap.ker (P.toExtension.cotangentComplex.baseChange C) = ⊥ :=
     LinearMap.ker_eq_bot.mpr ((LinearEquiv.ofBijective _ hd).baseChange B C).injective
-  have hinj : Function.Injective (Extension.H1Cotangent.map (Q.ofComp P).toExtensionHom) := by
+  have hinj : Function.Injective (_root_.Algebra.Extension.H1Cotangent.map (Q.ofComp P).toExtensionHom) := by
     rw [injective_iff_map_eq_zero]
     intro x hx
     have hx' : x.val ∈ LinearMap.ker (Q.comp P).toExtension.cotangentComplex ⊓
-        LinearMap.ker (Extension.Cotangent.map (Q.ofComp P).toExtensionHom) :=
+        LinearMap.ker (_root_.Algebra.Extension.Cotangent.map (Q.ofComp P).toExtensionHom) :=
       ⟨x.property, congrArg Subtype.val hx⟩
     rw [← Generators.Cotangent.map_ker_baseChange_cotangentComplex Q P,
       hd', Submodule.map_bot, Submodule.mem_bot] at hx'
     exact Subtype.ext hx'
-  refine ⟨?_, fun y => (H1Cotangent.exact_map_δ A B C y).mp (Subsingleton.elim _ _)⟩
-  have hi := hinj.comp (Generators.H1Cotangent.equiv W (Q.comp P)).injective
+  refine ⟨?_, fun y => (_root_.Algebra.H1Cotangent.exact_map_δ A B C y).mp (Subsingleton.elim _ _)⟩
+  have hi := hinj.comp (_root_.Algebra.Generators.H1Cotangent.equiv W (Q.comp P)).injective
   convert hi using 1
   funext x
-  change Extension.H1Cotangent.map _ x =
-    Extension.H1Cotangent.map _ (Extension.H1Cotangent.map _ x)
-  rw [← Extension.H1Cotangent.map_comp_apply, Extension.H1Cotangent.map_eq]
+  change _root_.Algebra.Extension.H1Cotangent.map _ x =
+    _root_.Algebra.Extension.H1Cotangent.map _ (_root_.Algebra.Extension.H1Cotangent.map _ x)
+  rw [← _root_.Algebra.Extension.H1Cotangent.map_comp_apply, _root_.Algebra.Extension.H1Cotangent.map_eq]
 
 private theorem h1Cotangent_liftBaseChange_bijective_of_ind_etale_square
     (A A' : Type u) (B B' : Type v) [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
@@ -364,15 +366,15 @@ private theorem h1Cotangent_liftBaseChange_bijective_of_ind_etale_square
     [IsScalarTower A B B'] [IsScalarTower A A' B']
     (hA : (CommAlgCat.etale.{u} A).ind.{u} (CommAlgCat.of A A'))
     (hB : (CommAlgCat.etale.{v} B).ind.{v} (CommAlgCat.of B B')) :
-    Function.Bijective ((H1Cotangent.map A A' B B').liftBaseChange B') := by
-  have : FormallyEtale A A' := formallyEtale_of_ind_etale hA
-  have heq : (H1Cotangent.map A A' B B').liftBaseChange B' =
-      H1Cotangent.map A A' B' B' ∘ₗ (H1Cotangent.map A A B B').liftBaseChange B' := by
+    Function.Bijective ((_root_.Algebra.H1Cotangent.map A A' B B').liftBaseChange B') := by
+  have : _root_.Algebra.FormallyEtale A A' := formallyEtale_of_ind_etale hA
+  have heq : (_root_.Algebra.H1Cotangent.map A A' B B').liftBaseChange B' =
+      _root_.Algebra.H1Cotangent.map A A' B' B' ∘ₗ (_root_.Algebra.H1Cotangent.map A A B B').liftBaseChange B' := by
     apply AlgebraTensorModule.ext
     intro a x
     simp only [LinearMap.comp_apply, LinearMap.liftBaseChange_tmul, map_smul]
-    unfold H1Cotangent.map
-    rw [← Extension.H1Cotangent.map_comp_apply, Extension.H1Cotangent.map_eq]
+    unfold _root_.Algebra.H1Cotangent.map
+    rw [← _root_.Algebra.Extension.H1Cotangent.map_comp_apply, _root_.Algebra.Extension.H1Cotangent.map_eq]
   rw [heq]
   exact (h1Cotangent_map_bijective_of_formallyEtale A A' B').comp
     (h1Cotangent_liftBaseChange_bijective_of_ind_etale A B B' hB)
@@ -380,7 +382,7 @@ private theorem h1Cotangent_liftBaseChange_bijective_of_ind_etale_square
 private theorem kaehlerDifferential_map_bijective_of_formallyUnramified
     (A A' B : Type*) [CommRing A] [CommRing A'] [CommRing B]
     [Algebra A A'] [Algebra A B] [Algebra A' B] [IsScalarTower A A' B]
-    [FormallyUnramified A A'] :
+    [_root_.Algebra.FormallyUnramified A A'] :
     Function.Bijective (KaehlerDifferential.map A A' B B) := by
   refine ⟨?_, KaehlerDifferential.map_surjective A A' B⟩
   rw [injective_iff_map_eq_zero]
@@ -393,7 +395,7 @@ private theorem kaehlerDifferential_liftBaseChange_bijective_of_formallyEtale
     (A A' B B' : Type*) [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
     [Algebra A A'] [Algebra A B] [Algebra B B'] [Algebra A' B'] [Algebra A B']
     [IsScalarTower A B B'] [IsScalarTower A A' B']
-    [FormallyUnramified A A'] [FormallyEtale B B'] :
+    [_root_.Algebra.FormallyUnramified A A'] [_root_.Algebra.FormallyEtale B B'] :
     Function.Bijective ((KaehlerDifferential.map A A' B B').liftBaseChange B') := by
   have heq : (KaehlerDifferential.map A A' B B').liftBaseChange B' =
       KaehlerDifferential.map A A' B' B' ∘ₗ KaehlerDifferential.mapBaseChange A B B' := by
@@ -407,15 +409,15 @@ private theorem toKaehler_map_tmul_D
     {A A' B B' : Type*} [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
     [Algebra A A'] [Algebra A B] [Algebra B B'] [Algebra A' B'] [Algebra A B']
     [IsScalarTower A B B'] [IsScalarTower A A' B']
-    (P : Extension A B) (Q : Extension A' B') (f : P.Hom Q) (x : B) (y : P.Ring) :
-    Q.toKaehler ((Extension.CotangentSpace.map f)
+    (P : _root_.Algebra.Extension A B) (Q : _root_.Algebra.Extension A' B') (f : P.Hom Q) (x : B) (y : P.Ring) :
+    Q.toKaehler ((_root_.Algebra.Extension.CotangentSpace.map f)
         (x ⊗ₜ[P.Ring] KaehlerDifferential.D A P.Ring y)) =
       (KaehlerDifferential.map A A' B B')
         (P.toKaehler (x ⊗ₜ[P.Ring] KaehlerDifferential.D A P.Ring y)) := by
-  rw [Extension.CotangentSpace.map_tmul]
-  simp only [Extension.toKaehler, KaehlerDifferential.mapBaseChange_tmul,
-    KaehlerDifferential.map_D, Extension.Hom.toAlgHom_apply,
-    Extension.Hom.algebraMap_toRingHom, map_smul, algebraMap_smul]
+  rw [_root_.Algebra.Extension.CotangentSpace.map_tmul]
+  simp only [_root_.Algebra.Extension.toKaehler, KaehlerDifferential.mapBaseChange_tmul,
+    KaehlerDifferential.map_D, _root_.Algebra.Extension.Hom.toAlgHom_apply,
+    _root_.Algebra.Extension.Hom.algebraMap_toRingHom, map_smul, algebraMap_smul]
 
 private theorem quasiIso_of_kernel_map
     {R : Type*} [Ring R] {S T : ShortComplex (ModuleCat.{v} R)} (φ : S ⟶ T)
@@ -475,12 +477,12 @@ private theorem quasiIso_baseChangeComparison_of_bijective
     (A A' : Type u) (B B' : Type v) [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
     [Algebra A A'] [Algebra A B] [Algebra B B'] [Algebra A' B'] [Algebra A B']
     [IsScalarTower A B B'] [IsScalarTower A A' B'] [Module.Flat B B']
-    (h₁ : Function.Bijective ((H1Cotangent.map A A' B B').liftBaseChange B'))
+    (h₁ : Function.Bijective ((_root_.Algebra.H1Cotangent.map A A' B B').liftBaseChange B'))
     (h₀ : Function.Bijective ((KaehlerDifferential.map A A' B B').liftBaseChange B')) :
     QuasiIso (naiveCotangentComplexBaseChangeComparison A A' B B') := by
-  let P := (Generators.self A B).toExtension
-  let Q := (Generators.self A' B').toExtension
-  let f := (Generators.defaultHom (Generators.self A B) (Generators.self A' B')).toExtensionHom
+  let P := (_root_.Algebra.Generators.self A B).toExtension
+  let Q := (_root_.Algebra.Generators.self A' B').toExtension
+  let f := (_root_.Algebra.Generators.defaultHom (_root_.Algebra.Generators.self A B) (_root_.Algebra.Generators.self A' B')).toExtensionHom
   let d := ModuleCat.ofHom (P.cotangentComplex.baseChange B')
   let d' := ModuleCat.ofHom Q.cotangentComplex
   let hrel : (ComplexShape.down ℕ).Rel 1 0 := rfl
@@ -493,11 +495,11 @@ private theorem quasiIso_baseChangeComparison_of_bijective
   let e₁' := doubleXIso₀ d' hrel
   let e₀' := doubleXIso₁ d' hrel hn
   have hφ₁ : φ.f 1 = e₁.hom ≫ ModuleCat.ofHom
-      ((Extension.Cotangent.map f).liftBaseChange B') ≫ e₁'.inv := by
+      ((_root_.Algebra.Extension.Cotangent.map f).liftBaseChange B') ≫ e₁'.inv := by
     dsimp only [φ, naiveCotangentComplexBaseChangeComparison]
     erw [mkHomFromDouble_f₀]
   have hφ₀ : φ.f 0 = e₀.hom ≫ ModuleCat.ofHom
-      ((Extension.CotangentSpace.map f).liftBaseChange B') ≫ e₀'.inv := by
+      ((_root_.Algebra.Extension.CotangentSpace.map f).liftBaseChange B') ≫ e₀'.inv := by
     dsimp only [φ, naiveCotangentComplexBaseChangeComparison]
     erw [mkHomFromDouble_f₁]
   change QuasiIso φ
@@ -530,13 +532,13 @@ private theorem quasiIso_baseChangeComparison_of_bijective
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
     apply congrArg (fun z => e₀.hom ≫ z)
     apply ModuleCat.hom_ext
-    apply ((Generators.self A B).cotangentSpaceBasis.baseChange B').ext
+    apply ((_root_.Algebra.Generators.self A B).cotangentSpaceBasis.baseChange B').ext
     intro x
     simp only [ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.comp_apply,
       Module.Basis.baseChange_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
       LinearMap.baseChange_tmul, LinearMap.liftBaseChange_tmul, one_smul]
     apply congrArg eH'
-    rw [Generators.cotangentSpaceBasis_apply]
+    rw [_root_.Algebra.Generators.cotangentSpaceBasis_apply]
     exact toKaehler_map_tmul_D P Q f 1 (MvPolynomial.X x)
   · rw [quasiIsoAt_iff' φ 2 1 0 (by simp) (by simp)]
     let i := ModuleCat.ofHom (P.h1Cotangentι.baseChange B') ≫ e₁.inv
@@ -549,9 +551,9 @@ private theorem quasiIso_baseChangeComparison_of_bijective
       (exact_double_left (ModuleCat.ofHom Q.h1Cotangentι) d' Q.exact_hCotangentι_cotangentComplex)
       (e₁.symm.toLinearEquiv.injective.comp
         (Module.Flat.lTensor_preserves_injective_linearMap P.h1Cotangentι
-          Extension.h1Cotangentι_injective))
-      (e₁'.symm.toLinearEquiv.injective.comp Extension.h1Cotangentι_injective)
-      (ModuleCat.ofHom ((H1Cotangent.map A A' B B').liftBaseChange B')) h₁ ?_
+          _root_.Algebra.Extension.h1Cotangentι_injective))
+      (e₁'.symm.toLinearEquiv.injective.comp _root_.Algebra.Extension.h1Cotangentι_injective)
+      (ModuleCat.ofHom ((_root_.Algebra.H1Cotangent.map A A' B B').liftBaseChange B')) h₁ ?_
     change i ≫ φ.f 1 = _ ≫ i'
     dsimp only [i, i']
     rw [hφ₁]
@@ -584,8 +586,8 @@ public theorem quasiIso_baseChangeComparison_of_ind_etale
     (hA : (CommAlgCat.etale.{u} A).ind.{u} (CommAlgCat.of A A'))
     (hB : (CommAlgCat.etale.{v} B).ind.{v} (CommAlgCat.of B B')) :
     QuasiIso (naiveCotangentComplexBaseChangeComparison A A' B B') := by
-  have : FormallyEtale A A' := formallyEtale_of_ind_etale hA
-  have : FormallyEtale B B' := formallyEtale_of_ind_etale hB
+  have : _root_.Algebra.FormallyEtale A A' := formallyEtale_of_ind_etale hA
+  have : _root_.Algebra.FormallyEtale B B' := formallyEtale_of_ind_etale hB
   have : Module.Flat B B' := CommAlgCat.flat_of_ind_etale hB
   exact quasiIso_baseChangeComparison_of_bijective A A' B B'
     (h1Cotangent_liftBaseChange_bijective_of_ind_etale_square A A' B B' hA hB)
@@ -686,3 +688,4 @@ public theorem naiveCotangentComplex_quasiIso_henselizationPair
 end Algebra
 
 end
+end Stacks

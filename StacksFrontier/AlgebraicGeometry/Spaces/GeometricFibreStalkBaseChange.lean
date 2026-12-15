@@ -41,11 +41,12 @@ fibre stalk — holds at `x̄'` for `F'` exactly when it holds at `x̄` for `F`.
 * [Stacks Project, Tag 0584](https://stacks.math.columbia.edu/tag/0584)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -290,8 +291,9 @@ end ModIff
 /-! ### Base change of clause (1) of Stacks 0CZS -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Clause (1) of Stacks 0CZS is invariant under base change.**  In a cartesian square of
 algebraic spaces
@@ -455,3 +457,4 @@ theorem flat_geometricFibreModuleStalk_modulePullback_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

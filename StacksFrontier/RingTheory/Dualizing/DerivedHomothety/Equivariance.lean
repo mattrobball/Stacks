@@ -73,9 +73,10 @@ degreewise computations are stated by `change` and closed by `exact` rather than
 * [Stacks Project, Tag 0AX0](https://stacks.math.columbia.edu/tag/0AX0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CochainComplex CochainComplex.HomComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -379,3 +380,4 @@ end Model
 end Dualizing
 
 end
+end Stacks

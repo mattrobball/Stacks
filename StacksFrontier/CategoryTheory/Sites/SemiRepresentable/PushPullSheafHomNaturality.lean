@@ -70,9 +70,10 @@ and `rw` works there.
 * [Stacks Project, Tag 0D8E](https://stacks.math.columbia.edu/tag/0D8E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
 open Stacks.CategoryTheory
 
 universe u
@@ -345,3 +346,4 @@ theorem pushPullSheafHomIso_naturality :
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

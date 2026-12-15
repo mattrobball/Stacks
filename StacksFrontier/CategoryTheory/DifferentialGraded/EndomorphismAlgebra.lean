@@ -50,6 +50,7 @@ its objects may live anywhere.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -367,3 +368,4 @@ theorem endTotal_one_eq : (1 : endTotal A x) = DirectSum.of (endFamily A x) 0 (A
   rwa [show (GradedMonoid.GOne.one : endFamily A x 0) = A.id x by with_unfolding_all rfl] at h
 
 end DGCategory
+end Stacks

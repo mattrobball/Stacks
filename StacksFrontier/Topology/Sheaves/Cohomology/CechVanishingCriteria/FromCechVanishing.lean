@@ -93,8 +93,8 @@ Tag 01EP's `underlying_isFlasque`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -120,7 +120,7 @@ instance sheafSections_additive
 
 /-- A presheaf of modules with carriers in `Type v`, lifted termwise to `Type (max u v)`. -/
 private noncomputable def liftPresheafOfModules {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     (F : PresheafOfModules.{v} R.obj) : PresheafOfModules.{max u v} R.obj where
   obj U := ModuleCat.of _ (ULift.{u} (F.obj U))
   map {U V} f := ModuleCat.ofHom
@@ -140,7 +140,7 @@ private noncomputable def liftPresheafOfModules {X : Type u} [TopologicalSpace X
 
 /-- The lift of a morphism of presheaves of modules. -/
 private noncomputable def liftPresheafOfModulesMap {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     {F G : PresheafOfModules.{v} R.obj} (f : F ⟶ G) :
     liftPresheafOfModules F ⟶ liftPresheafOfModules G where
   app U := ModuleCat.ofHom {
@@ -156,7 +156,7 @@ private noncomputable def liftPresheafOfModulesMap {X : Type u} [TopologicalSpac
 
 /-- The universe lift as a functor on presheaves of modules. -/
 private noncomputable def liftPresheafOfModulesFunctor {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
     PresheafOfModules.{v} R.obj ⥤ PresheafOfModules.{max u v} R.obj where
   obj := liftPresheafOfModules
   map := liftPresheafOfModulesMap
@@ -165,7 +165,7 @@ private noncomputable def liftPresheafOfModulesFunctor {X : Type u} [Topological
 
 private noncomputable instance liftPresheafOfModulesFunctor_preservesFiniteLimits
     {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
     Limits.PreservesFiniteLimits (liftPresheafOfModulesFunctor R) where
   preservesFiniteLimits J _ _ := {
     preservesLimit := fun {F} => {
@@ -182,7 +182,7 @@ private noncomputable instance liftPresheafOfModulesFunctor_preservesFiniteLimit
 
 /-- A sheaf of modules with carriers in `Type v`, lifted termwise to `Type (max u v)`. -/
 private noncomputable def liftSheafOfModules {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     (F : SheafOfModules.{v} R) : SheafOfModules.{max u v} R where
   val := liftPresheafOfModules F.val
   isSheaf := Presheaf.isSheaf_comp_of_isSheaf _ F.val.presheaf
@@ -190,7 +190,7 @@ private noncomputable def liftSheafOfModules {X : Type u} [TopologicalSpace X]
 
 /-- The universe lift as a functor on sheaves of modules. -/
 private noncomputable def liftSheafOfModulesFunctor {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
     SheafOfModules.{v} R ⥤ SheafOfModules.{max u v} R where
   obj := liftSheafOfModules
   map f := ⟨liftPresheafOfModulesMap f.val⟩
@@ -199,7 +199,7 @@ private noncomputable def liftSheafOfModulesFunctor {X : Type u} [TopologicalSpa
 
 private noncomputable instance liftSheafOfModulesFunctor_preservesFiniteLimits
     {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
     Limits.PreservesFiniteLimits (liftSheafOfModulesFunctor R) := by
   let e : liftSheafOfModulesFunctor R ⋙ SheafOfModules.forget R ≅
       SheafOfModules.forget R ⋙ liftPresheafOfModulesFunctor R :=
@@ -213,7 +213,7 @@ private noncomputable instance liftSheafOfModulesFunctor_preservesFiniteLimits
 /-- The abelian presheaf underlying the lift of `F` is the termwise `ULift` of the abelian
 presheaf underlying `F`. -/
 private noncomputable def liftUnderlyingPresheafIso {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     (F : SheafOfModules.{v} R) :
     ((SheafOfModules.toSheaf R ⋙
       sheafToPresheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}).obj
@@ -227,9 +227,9 @@ private noncomputable def liftUnderlyingPresheafIso {X : Type u} [TopologicalSpa
 private lemma locallySurjective_ulift_iff {C : Type u} [Category.{r} C]
     (J : GrothendieckTopology C) {P Q : Cᵒᵖ ⥤ AddCommGrpCat.{v}}
     (η : P ⟶ Q) :
-    Presheaf.IsLocallySurjective J
+    CategoryTheory.Presheaf.IsLocallySurjective J
         (Functor.whiskerRight η AddCommGrpCat.uliftFunctor.{u, v}) ↔
-      Presheaf.IsLocallySurjective J η := by
+      CategoryTheory.Presheaf.IsLocallySurjective J η := by
   have heq (U : C) (x : Q.obj (op U)) :
       Presheaf.imageSieve
           (Functor.whiskerRight η AddCommGrpCat.uliftFunctor.{u, v}) (ULift.up x) =
@@ -262,11 +262,11 @@ private lemma sheafCompose_ulift_preservesEpimorphisms
   let E := sheafCompose J AddCommGrpCat.uliftFunctor.{u, v}
   constructor
   intro F G f hf
-  have hlow : Presheaf.IsLocallySurjective J f.hom :=
+  have hlow : CategoryTheory.Presheaf.IsLocallySurjective J f.hom :=
     (CategoryTheory.Sheaf.isLocallySurjective_iff_epi'
       (J := J) (A := AddCommGrpCat.{v}) (φ := f)).mpr hf
   have hlocal : CategoryTheory.Sheaf.IsLocallySurjective (E.map f) := by
-    change Presheaf.IsLocallySurjective J
+    change CategoryTheory.Presheaf.IsLocallySurjective J
       (Functor.whiskerRight f.hom AddCommGrpCat.uliftFunctor.{u, v})
     exact (locallySurjective_ulift_iff J f.hom).2 hlow
   exact (CategoryTheory.Sheaf.isLocallySurjective_iff_epi'
@@ -274,7 +274,7 @@ private lemma sheafCompose_ulift_preservesEpimorphisms
 
 private noncomputable instance liftSheafOfModulesFunctor_preservesEpimorphisms
     {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v})
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v})
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
     [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{v}]
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
@@ -308,7 +308,7 @@ private noncomputable instance liftSheafOfModulesFunctor_preservesEpimorphisms
 
 private noncomputable instance liftSheafOfModulesFunctor_additive
     {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
     (liftSheafOfModulesFunctor R).Additive where
   map_add := by
     intro F G f g
@@ -317,7 +317,7 @@ private noncomputable instance liftSheafOfModulesFunctor_additive
 
 private noncomputable instance liftSheafOfModulesFunctor_preservesHomology
     {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v})
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v})
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v}]
     [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{v}]
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
@@ -335,14 +335,14 @@ universe lift from one and the same complex. -/
 
 /-- The abelian sheaf underlying a sheaf of modules whose carriers are in `Type (max u v)`. -/
 private noncomputable abbrev highUnderlyingSheaf {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     (F : SheafOfModules.{max u v} R) :
     TopCat.Sheaf AddCommGrpCat.{max u v} (TopCat.of X) :=
   (SheafOfModules.toSheaf R).obj F
 
 /-- The abelian sheaf underlying the universe lift of a sheaf of modules. -/
 private noncomputable abbrev liftUnderlyingSheaf {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     (F : SheafOfModules.{v} R) :
     TopCat.Sheaf AddCommGrpCat.{max u v} (TopCat.of X) :=
   (SheafOfModules.toSheaf R).obj (liftSheafOfModules F)
@@ -352,7 +352,7 @@ private noncomputable abbrev liftUnderlyingSheaf {X : Type u} [TopologicalSpace 
 space. -/
 @[ega "0 12.2.1" "partial", sga "4 V 4.6" "special case"]
 private theorem highInjective_underlying_isFlasque {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     (I : SheafOfModules.{max u v} R) [Injective I] :
     (highUnderlyingSheaf I).IsFlasque :=
   Stacks.Cohomology.CechSheaf.underlying_isFlasque I
@@ -361,7 +361,7 @@ private theorem highInjective_underlying_isFlasque {X : Type u} [TopologicalSpac
 restriction is surjective by Tag 01EA, and `ULift` preserves surjectivity. -/
 @[ega "0 12.2.1" "partial", sga "4 V 4.6" "special case"]
 private theorem liftInjective_underlying_isFlasque {X : Type u} [TopologicalSpace X]
-    {R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
+    {R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}}
     (I : SheafOfModules.{v} R) [Injective I] :
     (liftUnderlyingSheaf I).IsFlasque := by
   constructor
@@ -586,14 +586,14 @@ private theorem flasque_quotient_generic {X : TopCat.{u}}
 
 /-- Sheaves of modules whose underlying abelian sheaf is flasque. -/
 private noncomputable abbrev flasqueProperty {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) :
     ObjectProperty (SheafOfModules.{max u v} R) :=
   fun M => (highUnderlyingSheaf M).IsFlasque
 
 /-- Every sheaf of modules embeds into one with flasque underlying abelian sheaf, namely into an
 injective one. -/
 private theorem flasqueProperty_exists_mono {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v})
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v})
     [EnoughInjectives (SheafOfModules.{max u v} R)]
     (M : SheafOfModules.{max u v} R) :
     ∃ N, ∃ (_ : flasqueProperty R N), ∃ f : M ⟶ N, Mono f := by
@@ -604,7 +604,7 @@ private theorem flasqueProperty_exists_mono {X : Type u} [TopologicalSpace X]
 /-- The class of sheaves of modules with flasque underlying abelian sheaf satisfies the
 two-out-of-three property for short exact sequences and keeps sections over an open exact. -/
 private theorem flasqueProperty_shortExact {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) (U : Opens X)
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) (U : Opens X)
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}]
     [HasLimitsOfSize.{u, u} AddCommGrpCat.{max u v}]
     (S : ShortComplex (SheafOfModules.{max u v} R)) (hS : S.ShortExact)
@@ -619,7 +619,7 @@ private theorem flasqueProperty_shortExact {X : Type u} [TopologicalSpace X]
     SheafOfModules.toSheaf R ⋙
       (sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}).obj (op U)
   let T : SheafOfModules.{max u v} R ⥤
-      Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max u v} :=
+      CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{max u v} :=
     SheafOfModules.toSheaf R
   let Ttop : SheafOfModules.{max u v} R ⥤
       TopCat.Sheaf AddCommGrpCat.{max u v} (TopCat.of X) := T
@@ -807,7 +807,7 @@ universe `v` above `u`**, hence injective resolutions and right derived functors
 its homs, which also live in `Type u`, and `UnivLE.{v, v}` for the rings. -/
 @[sga "4½ Etat_0 6.2" "special case"]
 instance enoughInjectivesSheafOfModulesUnivLE {X : Type u} [TopologicalSpace X]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) [UnivLE.{u, v}] :
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v}) [UnivLE.{u, v}] :
     EnoughInjectives (SheafOfModules.{v} R) :=
   haveI := Stacks.SheafOfModules.coefficientSheafification.{u, u, v} (Opens.grothendieckTopology X)
   haveI :=
@@ -819,7 +819,7 @@ of modules vanishes, then every positive right-derived functor of sections vanis
 @[stacks 01EV]
 public theorem isZero_rightDerived_sections_of_isZero_cechHomology
     {X : Type u} [TopologicalSpace X] [UnivLE.{u, v}]
-    (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v})
+    (R : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{v})
     (F : SheafOfModules.{v} R)
     (hF : ∀ {I : Type (max u v)} (U : I → Opens X) (p : ℕ), 0 < p →
       IsZero (((cechComplexFunctor U).obj

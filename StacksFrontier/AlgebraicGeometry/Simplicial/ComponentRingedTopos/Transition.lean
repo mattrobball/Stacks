@@ -57,35 +57,35 @@ canonical unit and composition comparisons of inverse images of sheaves of sets.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 attribute [local implicit_reducible]
-  CategoryTheory.SimplicialSiteSituation.componentRingedTopos
+  Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedTopos
   Stacks.Sheaves.ToposPullback.pullbackCommRingSheafFunctor
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-variable (S : SimplicialSiteSituation.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u})
 
 /-- Restriction of sheaves of sets to a simplicial component preserves finite products. -/
-instance preservesFiniteProducts_restrict (n : SimplexCategory) :
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.preservesFiniteProducts_restrict (n : SimplexCategory) :
     PreservesFiniteProducts (S.restrict.{u, u} n) :=
   inferInstanceAs (PreservesFiniteProducts
     ((S.inclusion n).sheafPushforwardContinuous (Type u) (S.componentTopology n) S.totalTopology))
 
 /-- The inverse image of the morphism of topoi induced by a simplex map preserves finite
 products. -/
-instance preservesFiniteProducts_transitionMorphism_inverseImage {m n : SimplexCategory}
+instance _root_.Stacks.CategoryTheory.SimplicialSiteSituation.preservesFiniteProducts_transitionMorphism_inverseImage {m n : SimplexCategory}
     (φ : m ⟶ n) : PreservesFiniteProducts (S.transitionMorphism φ).inverseImage :=
   have := (S.transitionMorphism φ).preservesFiniteLimits
   inferInstance
 
 /-- The inverse image of sheaves of commutative rings along the morphism of topoi `f_φ` induced
 by a simplex map `φ : m ⟶ n`. -/
-noncomputable abbrev transitionInverseImageCommRing {m n : SimplexCategory} (φ : m ⟶ n) :
+noncomputable abbrev _root_.Stacks.CategoryTheory.SimplicialSiteSituation.transitionInverseImageCommRing {m n : SimplexCategory} (φ : m ⟶ n) :
     Sheaf (S.componentTopology m) CommRingCat.{u} ⥤
       Sheaf (S.componentTopology n) CommRingCat.{u} :=
   inverseImageCommRingFunctor (J := S.componentTopology n) (K := S.componentTopology m)
@@ -99,7 +99,7 @@ variable (O : Sheaf S.totalTopology CommRingCat.{u})
 restriction of sheaves of commutative rings, is the transport of the ring operations of `O`
 along restriction of sheaves of sets to that component. The comparison is the identity on
 sections. -/
-noncomputable def componentStructureSheafIso (n : SimplexCategory) :
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentStructureSheafIso (n : SimplexCategory) :
     pullbackCommRingSheaf (K := S.totalTopology) (S.componentTopology n)
         (S.restrict.{u, u} n) O ≅
       (S.componentRingedTopos O n).O :=
@@ -107,7 +107,7 @@ noncomputable def componentStructureSheafIso (n : SimplexCategory) :
 
 /-- On underlying sheaves of sets, the forward map of `componentStructureSheafIso` is the identity.
 -/
-@[simp] theorem componentStructureSheafIso_hom_forget (n : SimplexCategory) :
+@[simp] theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentStructureSheafIso_hom_forget (n : SimplexCategory) :
     (sheafCompose (S.componentTopology n) (forget CommRingCat.{u})).map
         (S.componentStructureSheafIso O n).hom =
       𝟙 ((S.restrict.{u, u} n).obj
@@ -115,7 +115,7 @@ noncomputable def componentStructureSheafIso (n : SimplexCategory) :
   rfl
 
 /-- On underlying sheaves of sets, the inverse of `componentStructureSheafIso` is the identity. -/
-@[simp] theorem componentStructureSheafIso_inv_forget (n : SimplexCategory) :
+@[simp] theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentStructureSheafIso_inv_forget (n : SimplexCategory) :
     (sheafCompose (S.componentTopology n) (forget CommRingCat.{u})).map
         (S.componentStructureSheafIso O n).inv =
       𝟙 ((S.restrict.{u, u} n).obj
@@ -126,7 +126,7 @@ noncomputable def componentStructureSheafIso (n : SimplexCategory) :
 simplex map `φ : m ⟶ n`: the inverse-image transition
 `CategoryTheory.SimplicialSiteSituation.fiberTransition` of sheaves of sets, carrying the ring
 operations of `O` along. -/
-noncomputable def fiberTransitionCommRing {m n : SimplexCategory} (φ : m ⟶ n) :
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.fiberTransitionCommRing {m n : SimplexCategory} (φ : m ⟶ n) :
     (S.transitionInverseImageCommRing φ).obj (S.componentRingedTopos O m).O ⟶
       (S.componentRingedTopos O n).O :=
   (S.transitionInverseImageCommRing φ).map (S.componentStructureSheafIso O m).inv ≫
@@ -137,7 +137,7 @@ noncomputable def fiberTransitionCommRing {m n : SimplexCategory} (φ : m ⟶ n)
 
 /-- On underlying sheaves of sets, the structure-sheaf transition is the inverse-image transition
 `CategoryTheory.SimplicialSiteSituation.fiberTransition`. -/
-theorem fiberTransitionCommRing_forget {m n : SimplexCategory} (φ : m ⟶ n) :
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.fiberTransitionCommRing_forget {m n : SimplexCategory} (φ : m ⟶ n) :
     (sheafCompose (S.componentTopology n) (forget CommRingCat.{u})).map
         (S.fiberTransitionCommRing O φ) =
       (S.fiberTransition φ).app
@@ -162,9 +162,9 @@ theorem fiberTransitionCommRing_forget {m n : SimplexCategory} (φ : m ⟶ n) :
       (S.fiberTransition φ).app
         ((sheafCompose S.totalTopology (forget CommRingCat.{u})).obj O) :=
     pullbackCommRingSheafMapOfNatTrans_forget (S.componentTopology n) (S.fiberTransition φ) O
-  rw [fiberTransitionCommRing, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
+  rw [Stacks.CategoryTheory.SimplicialSiteSituation.fiberTransitionCommRing, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
     CategoryTheory.Functor.map_comp]
-  simp only [hrestrict, hcomp, htransition, componentStructureSheafIso_hom_forget]
+  simp only [hrestrict, hcomp, htransition, Stacks.CategoryTheory.SimplicialSiteSituation.componentStructureSheafIso_hom_forget]
   change 𝟙 _ ≫ 𝟙 _ ≫ (S.fiberTransition φ).app
         ((sheafCompose S.totalTopology (forget CommRingCat.{u})).obj O) ≫ 𝟙 _ =
       (S.fiberTransition φ).app ((sheafCompose S.totalTopology (forget CommRingCat.{u})).obj O)
@@ -173,7 +173,7 @@ theorem fiberTransitionCommRing_forget {m n : SimplexCategory} (φ : m ⟶ n) :
 /-- The morphism of ringed topoi `f_φ : (Sh(C_n), O_n) ⟶ (Sh(C_m), O_m)` induced by a simplex
 map `φ : m ⟶ n`: the morphism of topoi of Stacks 09WE, with the structure-sheaf transition as
 its structure map in inverse-image form. -/
-noncomputable def transitionRingedToposHom {m n : SimplexCategory} (φ : m ⟶ n) :
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.transitionRingedToposHom {m n : SimplexCategory} (φ : m ⟶ n) :
     RingedToposHom (S.componentRingedTopos O n) (S.componentRingedTopos O m) where
   toToposHom := S.transitionMorphism φ
   fSharp := (commRingImageAdjunction (S.transitionMorphism φ)).homEquiv
@@ -182,13 +182,13 @@ noncomputable def transitionRingedToposHom {m n : SimplexCategory} (φ : m ⟶ n
 
 /-- The underlying morphism of topoi of the induced ringed morphism is the morphism of topoi of
 Stacks 09WE. -/
-@[simp] theorem transitionRingedToposHom_toToposHom {m n : SimplexCategory} (φ : m ⟶ n) :
+@[simp] theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.transitionRingedToposHom_toToposHom {m n : SimplexCategory} (φ : m ⟶ n) :
     (S.transitionRingedToposHom O φ).toToposHom = S.transitionMorphism φ :=
   rfl
 
 /-- The structure map of the induced ringed morphism, in inverse-image form, is the
 structure-sheaf transition. -/
-@[simp] theorem transitionRingedToposHom_fSharpInverseImage {m n : SimplexCategory}
+@[simp] theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.transitionRingedToposHom_fSharpInverseImage {m n : SimplexCategory}
     (φ : m ⟶ n) :
     (S.transitionRingedToposHom O φ).fSharpInverseImage = S.fiberTransitionCommRing O φ :=
   ((commRingImageAdjunction (S.transitionMorphism φ)).homEquiv
@@ -201,7 +201,7 @@ section Comparisons
 /-- The ring-valued inverse-image unit comparison: the inverse image of sheaves of commutative
 rings along `f_𝟙` is the identity. It is the ring-valued lift of
 `CategoryTheory.SimplicialSiteSituation.canonicalIdentityComparison`. -/
-noncomputable def canonicalCommRingIdentityComparison (n : SimplexCategory) :
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.canonicalCommRingIdentityComparison (n : SimplexCategory) :
     S.transitionInverseImageCommRing (𝟙 n) ≅
       𝟭 (Sheaf (S.componentTopology n) CommRingCat.{u}) :=
   pullbackCommRingSheafFunctorIsoOfNatIso (S.componentTopology n)
@@ -212,7 +212,7 @@ noncomputable def canonicalCommRingIdentityComparison (n : SimplexCategory) :
 
 /-- The ring-valued unit comparison has the prescribed comparison of inverse images of sheaves
 of sets underneath. -/
-theorem canonicalCommRingIdentityComparison_forget (n : SimplexCategory)
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.canonicalCommRingIdentityComparison_forget (n : SimplexCategory)
     (R : Sheaf (S.componentTopology n) CommRingCat.{u}) :
     (sheafCompose (S.componentTopology n) (forget CommRingCat.{u})).map
         ((S.canonicalCommRingIdentityComparison n).hom.app R) =
@@ -227,7 +227,7 @@ theorem canonicalCommRingIdentityComparison_forget (n : SimplexCategory)
         ((sheafCompose (S.componentTopology n) (forget CommRingCat.{u})).obj R) :=
     pullbackCommRingSheafIsoOfNatIso_hom_forget (S.componentTopology n)
       (S.canonicalIdentityComparison n) R
-  rw [canonicalCommRingIdentityComparison, Iso.trans_hom, NatTrans.comp_app,
+  rw [Stacks.CategoryTheory.SimplicialSiteSituation.canonicalCommRingIdentityComparison, Iso.trans_hom, NatTrans.comp_app,
     CategoryTheory.Functor.map_comp]
   simp only [hlift, forget_map_pullbackCommRingSheafFunctorId_hom_app,
     pullbackCommRingSheafFunctorIsoOfNatIso_hom_app]
@@ -236,7 +236,7 @@ theorem canonicalCommRingIdentityComparison_forget (n : SimplexCategory)
 /-- The ring-valued inverse-image compositor: the inverse image of sheaves of commutative rings
 along `f_{ψ ≫ φ}` is the iterated inverse image along `f_ψ` and `f_φ`. It is the ring-valued
 lift of `CategoryTheory.SimplicialSiteSituation.canonicalCompositionComparison`. -/
-noncomputable def canonicalCommRingCompositionComparison {l m n : SimplexCategory}
+noncomputable def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.canonicalCommRingCompositionComparison {l m n : SimplexCategory}
     (ψ : l ⟶ m) (φ : m ⟶ n) :
     S.transitionInverseImageCommRing (ψ ≫ φ) ≅
       S.transitionInverseImageCommRing ψ ⋙ S.transitionInverseImageCommRing φ :=
@@ -249,7 +249,7 @@ noncomputable def canonicalCommRingCompositionComparison {l m n : SimplexCategor
 
 /-- The ring-valued compositor has the prescribed comparison of inverse images of sheaves of
 sets underneath. -/
-theorem canonicalCommRingCompositionComparison_forget {l m n : SimplexCategory}
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.canonicalCommRingCompositionComparison_forget {l m n : SimplexCategory}
     (ψ : l ⟶ m) (φ : m ⟶ n) (R : Sheaf (S.componentTopology l) CommRingCat.{u}) :
     (sheafCompose (S.componentTopology n) (forget CommRingCat.{u})).map
         ((S.canonicalCommRingCompositionComparison ψ φ).hom.app R) =
@@ -270,7 +270,7 @@ theorem canonicalCommRingCompositionComparison_forget {l m n : SimplexCategory}
         (S.transitionMorphism φ).inverseImage).inv.app R) = 𝟙 _ :=
     forget_map_inverseImageCommRingComp_inv (S.transitionMorphism ψ)
       (S.transitionMorphism φ) R
-  rw [canonicalCommRingCompositionComparison, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
+  rw [Stacks.CategoryTheory.SimplicialSiteSituation.canonicalCommRingCompositionComparison, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     CategoryTheory.Functor.map_comp]
   simp only [hlift, hcomp, pullbackCommRingSheafFunctorIsoOfNatIso_hom_app]
   exact Category.comp_id _
@@ -279,7 +279,7 @@ variable (O : Sheaf S.totalTopology CommRingCat.{u})
 
 /-- The structure-sheaf transition of an identity simplex map is the ring-valued unit
 comparison. -/
-theorem fiberTransitionCommRing_id (n : SimplexCategory) :
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.fiberTransitionCommRing_id (n : SimplexCategory) :
     S.fiberTransitionCommRing O (𝟙 n) =
       (S.canonicalCommRingIdentityComparison n).hom.app (S.componentRingedTopos O n).O := by
   refine (sheafCompose (S.componentTopology n) (forget CommRingCat.{u})).map_injective ?_
@@ -288,7 +288,7 @@ theorem fiberTransitionCommRing_id (n : SimplexCategory) :
 
 /-- The structure-sheaf transition of a composite simplex map is the composite of the two
 transitions, compared by the ring-valued compositor. -/
-theorem fiberTransitionCommRing_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.fiberTransitionCommRing_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
     S.fiberTransitionCommRing O (ψ ≫ φ) =
       (S.canonicalCommRingCompositionComparison ψ φ).hom.app
           (S.componentRingedTopos O l).O ≫

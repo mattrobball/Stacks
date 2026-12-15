@@ -19,11 +19,13 @@ functor of Stacks 08JX, part (1), to a statement over the members of a covering 
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -31,7 +33,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local irreducible] modulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The degree-zero sections functor of `P`, restricted to the test schemes over `Y`, is the
 degree-zero sections functor of `k^*P`.** -/
@@ -44,8 +46,8 @@ def degreeZeroSectionsPrecompIso {X Y : AlgebraicSpaces B S hS} (k : Y ⟶ X)
   (kerSectionsPrecompIso k (SheafOfModules.unit _) (P.fromOpcycles 0 1)).symm ≪≫
     (toposModulePullbackData B S hS).relKerIso (toposModulePullbackData_isCoherent B S hS)
       (schemesOverConeMap k) (modulePullbackUnitIsoTopos k).symm _ _
-      (P.mapOpcyclesIsoOfPreservesCokernel ((toposModulePullbackData B S hS).pull k) (-1) 0
-        (by norm_num))
+      ((HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := P) ((toposModulePullbackData B S hS).pull k) (-1) 0
+        (by norm_num)))
       (Iso.refl _)
       (by
         rw [Iso.refl_hom, Category.comp_id, HomologicalComplex.mapOpcyclesIso_hom_fromOpcycles])
@@ -53,3 +55,4 @@ def degreeZeroSectionsPrecompIso {X Y : AlgebraicSpaces B S hS} (k : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

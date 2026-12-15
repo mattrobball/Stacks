@@ -62,8 +62,8 @@ The statements consume `Stacks.EtaleCohomology.etaleDerivedHom`, defined in the 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -97,7 +97,7 @@ theorem isIso_etaleDerivedInverseImageHomComparison_of_isPerfect
   have hp : ExactPairing ((etaleDerivedEquivalence.{u, r} Λ Y).functor.obj K)
       (AlgebraicGeometry.RingedSite.derivedDual (etaleRingedSite.{u, r} Λ Y)
         ((etaleDerivedEquivalence.{u, r} Λ Y).functor.obj K)) :=
-    @MonoidalCategory.exactPairingReseatOfReseat _ _
+    @CategoryTheory.MonoidalCategory.exactPairingReseatOfReseat _ _
       (Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal (etaleRingedSite.{u, r} Λ Y).O)
       _ _ _ _ _ _ _ _ p
   rw [etaleDerivedInverseImageHomComparison]

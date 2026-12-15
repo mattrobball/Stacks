@@ -80,9 +80,10 @@ alike.
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u v' u'
 
@@ -117,6 +118,7 @@ end Site
 end AlgebraicGeometry.RingedSite
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 section Site
 
@@ -202,11 +204,11 @@ ringed topoi `(model) ⟶ X`.**  Its underlying continuous functor is the compar
 `X` with its small model, and its structure map is
 `CategoryTheory.GrothendieckTopology.smallModelStructureIso`, hence an isomorphism. -/
 noncomputable def toSmallModelHom :
-    RingedToposSiteHom (GrothendieckTopology.smallModel.{w} X.J X.O) X where
+    RingedToposSiteHom (CategoryTheory.GrothendieckTopology.smallModel.{w} X.J X.O) X where
   u := (equivSmallModel.{w} X.C).functor
   isContinuous := inferInstanceAs ((equivSmallModel.{w} X.C).functor.IsContinuous
-    X.J (GrothendieckTopology.smallModelTopology.{w} X.J))
-  fSharp := (GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom
+    X.J (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J))
+  fSharp := (CategoryTheory.GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom
 
 /-- The underlying functor of `toSmallModelHom` is the comparison functor of the small model. -/
 @[simp]
@@ -217,13 +219,13 @@ theorem toSmallModelHom_u :
 @[simp]
 theorem toSmallModelHom_fSharp :
     (toSmallModelHom.{w} X).fSharp =
-      (GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom := rfl
+      (CategoryTheory.GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).hom := rfl
 
 /-- **The comparison is an equivalence of ringed topoi, not merely a morphism**: its structure
 map is an isomorphism, being the component of the unit isomorphism of an equivalence of sheaf
 categories. -/
 theorem isIso_toSmallModelHom_fSharp : IsIso (toSmallModelHom.{w} X).fSharp :=
-  (GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).isIso_hom
+  (CategoryTheory.GrothendieckTopology.smallModelStructureIso.{w} X.J X.O).isIso_hom
 
 /-- **The comparison in the other direction, as a morphism of ringed topoi `X ⟶ (model)`.**  Its
 underlying continuous functor is the comparison read from the model to the site, and its
@@ -231,10 +233,10 @@ structure map is the *identity*: the structure sheaf of the model is by definiti
 restriction of the structure sheaf of `X` along that functor, so the two sides of the structure
 map are the same sheaf. -/
 noncomputable def fromSmallModelHom :
-    RingedToposSiteHom X (GrothendieckTopology.smallModel.{w} X.J X.O) where
+    RingedToposSiteHom X (CategoryTheory.GrothendieckTopology.smallModel.{w} X.J X.O) where
   u := (equivSmallModel.{w} X.C).inverse
   isContinuous := inferInstanceAs ((equivSmallModel.{w} X.C).inverse.IsContinuous
-    (GrothendieckTopology.smallModelTopology.{w} X.J) X.J)
+    (CategoryTheory.GrothendieckTopology.smallModelTopology.{w} X.J) X.J)
   fSharp := 𝟙 _
 
 /-- The underlying functor of `fromSmallModelHom` is the inverse comparison functor of the small
@@ -248,10 +250,11 @@ model. -/
 @[simp]
 theorem fromSmallModelHom_fSharp :
     (fromSmallModelHom.{w} X).fSharp =
-      𝟙 (GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O) := rfl
+      𝟙 (CategoryTheory.GrothendieckTopology.smallModelStructureSheaf.{w} X.J X.O) := rfl
 
 end Hom
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

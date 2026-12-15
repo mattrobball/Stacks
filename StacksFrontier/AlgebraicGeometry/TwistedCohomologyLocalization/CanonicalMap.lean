@@ -287,7 +287,7 @@ theorem numeratorMap_smul_pow (k n : ℕ) (ξ : gradedPiece X L F p U (n : ℤ))
 
 /-- **The family is compatible with multiplying numerator and denominator by `s`.** -/
 theorem numeratorMap_compatible (n k : ℕ) (x : twistedCohomologyModule X L F p U)
-    (hx : x ∈ grading X L F p U ((n * 1 : ℕ) : ℤ)) :
+    (hx : x ∈ TwistedGradedModule.grading X L F p U ((n * 1 : ℕ) : ℤ)) :
     numeratorMap X L s F p U (n + k) (homogeneousSection X L s ^ k • x) =
       numeratorMap X L s F p U n x := by
   rw [Nat.mul_one] at hx
@@ -304,7 +304,7 @@ def canonicalMap :
     degreeZeroLocalization X L F p U (homogeneousSection X L s) →+
       (Hgroup X.ringCatSheaf (nonvanishingPart X L s U) p F : Type u) :=
   degreeZeroLocalizationLiftOfDegree
-    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (grading X L F p U)
+    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (TwistedGradedModule.grading X L F p U)
     (homogeneousSection_mem X L s) (numeratorMap X L s F p U)
     (numeratorMap_compatible X L s F p U)
 
@@ -312,14 +312,14 @@ def canonicalMap :
 theorem canonicalMap_fraction
     (z : degreeZeroLocalization X L F p U (homogeneousSection X L s)) (n : ℕ)
     (x : twistedCohomologyModule X L F p U)
-    (hx : x ∈ grading X L F p U ((n * 1 : ℕ) : ℤ))
+    (hx : x ∈ TwistedGradedModule.grading X L F p U ((n * 1 : ℕ) : ℤ))
     (hz : (z : LocalizedModule.Away (homogeneousSection X L s)
         (twistedCohomologyModule X L F p U)) =
       LocalizedModule.mk (S := Submonoid.powers (homogeneousSection X L s)) x
         ⟨homogeneousSection X L s ^ n, by exact ⟨n, rfl⟩⟩) :
     canonicalMap X L s F p U z = numeratorMap X L s F p U n x :=
   degreeZeroLocalizationLiftOfDegree_fraction
-    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (grading X L F p U)
+    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (TwistedGradedModule.grading X L F p U)
     (homogeneousSection_mem X L s) (numeratorMap X L s F p U)
     (numeratorMap_compatible X L s F p U) z n x hx hz
 
@@ -346,7 +346,7 @@ def restrictTwistIso (hU : U ≤ nonvanishingOpen L s) (j : ℤ) :
 /-- **No homogeneous numerator over an open inside `X_s` is killed by the comparison.** -/
 theorem eq_zero_of_numeratorMap_eq_zero (hU : U ≤ nonvanishingOpen L s) (n : ℕ)
     (x : twistedCohomologyModule X L F p U)
-    (hx : x ∈ grading X L F p U ((n * 1 : ℕ) : ℤ))
+    (hx : x ∈ TwistedGradedModule.grading X L F p U ((n * 1 : ℕ) : ℤ))
     (h0 : numeratorMap X L s F p U n x = 0) : x = 0 := by
   rw [Nat.mul_one] at hx
   obtain ⟨ξ, rfl⟩ := hx
@@ -359,7 +359,7 @@ theorem eq_zero_of_numeratorMap_eq_zero (hU : U ≤ nonvanishingOpen L s) (n : �
 theorem exists_numeratorMap_one_eq (hU : U ≤ nonvanishingOpen L s)
     (y : (Hgroup X.ringCatSheaf (nonvanishingPart X L s U) p F : Type u)) :
     ∃ x : twistedCohomologyModule X L F p U,
-      ∃ _ : x ∈ grading X L F p U ((1 * 1 : ℕ) : ℤ),
+      ∃ _ : x ∈ TwistedGradedModule.grading X L F p U ((1 * 1 : ℕ) : ℤ),
         numeratorMap X L s F p U 1 x = y := by
   refine ⟨DirectSum.of _ ((1 : ℕ) : ℤ)
       ((ConcreteCategory.hom (restrictTwistIso X L s F p U hU ((1 : ℕ) : ℤ)).inv)
@@ -391,7 +391,7 @@ is bijective_canonicalMap_of_isCompact, and neither case subsumes the other."]
 theorem bijective_canonicalMap_of_le_nonvanishingOpen (hU : U ≤ nonvanishingOpen L s) :
     Function.Bijective (canonicalMap X L s F p U) :=
   bijective_degreeZeroLocalizationLiftOfDegree
-    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (grading X L F p U)
+    (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L) (TwistedGradedModule.grading X L F p U)
     (homogeneousSection_mem X L s) (numeratorMap X L s F p U)
     (numeratorMap_compatible X L s F p U)
     (exists_numeratorMap_one_eq X L s F p U hU)

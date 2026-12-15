@@ -112,7 +112,7 @@ end
 
 /-! ### The algebra map the universal property consumes -/
 
-variable (H : ConormalAlgebraHom i i' f)
+variable (H : AlgebraicGeometry.ConormalAlgebraHom i i' f)
   [hci : (conormalAlgebraSheaf i).IsQuasicoherent]
 
 /-- **The algebra map `𝒞_{Y/X,*} ⟶ (C_ZX ⟶ Y)_* 𝒪_{C_ZX}`.** It is the bridge
@@ -165,7 +165,7 @@ variable {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') 
 morphism `C_ZX ⟶ C_{Z'}X'` over `f` induced by the canonical map of conormal graded algebras of
 [Stacks, Tag 0634]. -/
 def normalConeMapOfSquare (comm : f ≫ i' = i ≫ g) : normalCone i ⟶ normalCone i' :=
-  normalConeMap i i' f (conormalAlgebraHom i i' f g comm).hom
+  normalConeMap i i' f (AlgebraicGeometry.conormalAlgebraHom i i' f g comm).hom
 
 /-- **The canonical morphism of normal cones lies over `f`.** -/
 theorem normalConeMapOfSquare_toBase (comm : f ≫ i' = i ≫ g) :

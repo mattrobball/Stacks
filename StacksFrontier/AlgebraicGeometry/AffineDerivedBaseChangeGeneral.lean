@@ -75,9 +75,10 @@ stated there.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ u
 
@@ -128,7 +129,7 @@ theorem baseChange_leray_compat {Rk Rk' : DX' ⥤ DS}
     rw [hcmp, eqToHom_refl, Category.id_comp, NatTrans.comp_app]
   have hA' : ΓR.map (cA.hom.app M) ≫ LA.hom.app M = ℓf.hom.app (Rg'.obj M) ≫
       I.map (ℓg'.hom.app M) ≫ rA.hom.app (Γf'.obj M) := by
-    rw [hA, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, Functor.map_id, Category.id_comp]
+    rw [hA, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
   rw [← h₂, ← hA', eq_of_heq hT, hB, hcmp', h₃, Functor.map_comp, Functor.map_comp]
   simp only [Category.assoc]
 
@@ -193,6 +194,7 @@ theorem isIso_homEquiv_symm_of_baseChange {Lg' : DX ⥤ DX'} {Lg : DS ⥤ DS'}
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -204,8 +206,8 @@ of `D(𝒪_X)` with quasi-coherent cohomology sheaves, the cohomology sheaves of
 quasi-coherent. Here `Rf_*` is
 `Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward`, the right adjoint of
 [Stacks, Tag 079W]. -/
-theorem isQuasicoherent_homology_derivedPushforward_ringedSpace_of_qcqs {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
+theorem isQuasicoherent_homology_derivedPushforward_ringedSpace_of_qcqs {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     [HasDerivedCategory.{w₁} (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))]
     [HasDerivedCategory.{w₂} (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))]
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
@@ -364,20 +366,20 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 equal morphisms `k₁ = k₂` agree, as morphisms with (equal but not syntactically equal) sources.
 -/
 theorem derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_congr_hom_app
-    {A A' : Type u} [CommRing A] [CommRing A'] {X X' : Scheme.{u}} {k₁ k₂ : X' ⟶ X}
-    (hk : k₁ = k₂) (f : X ⟶ Spec (.of A)) (f' : X' ⟶ Spec (.of A')) (φ : A →+* A')
-    (h₁ : k₁ ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
-    (h₂ : k₂ ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) (M : DerivedCategory X'.Modules) :
+    {A A' : Type u} [CommRing A] [CommRing A'] {X X' : AlgebraicGeometry.Scheme.{u}} {k₁ k₂ : X' ⟶ X}
+    (hk : k₁ = k₂) (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of A')) (φ : A →+* A')
+    (h₁ : k₁ ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+    (h₂ : k₂ ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (M : DerivedCategory X'.Modules) :
     (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso k₁ f f' φ h₁).hom.app M ≍
       (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso k₂ f f' φ h₂).hom.app M := by
   subst hk
   rfl
 
 /-- A scheme `f : X ⟶ Spec R` lies over `Spec R` along the identity of `R`. -/
-theorem comp_id_eq_comp_specMap_id {R : Type u} [CommRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) :
-    f ≫ 𝟙 (Spec (.of R)) = f ≫ Spec.map (CommRingCat.ofHom (RingHom.id R)) := by
-  rw [show CommRingCat.ofHom (RingHom.id R) = 𝟙 (CommRingCat.of R) from rfl, Spec.map_id]
+theorem comp_id_eq_comp_specMap_id {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) :
+    f ≫ 𝟙 (AlgebraicGeometry.Spec (.of R)) = f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id R)) := by
+  rw [show CommRingCat.ofHom (RingHom.id R) = 𝟙 (CommRingCat.of R) from rfl, AlgebraicGeometry.Spec.map_id]
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The Leray identifications of a square over `Spec R' ⟶ Spec R` are compatible.** For
@@ -386,9 +388,9 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 the comparison `Rf_* Rg'_* ⟶ Rg_* Rf'_*` of the two iterated derived pushforwards followed by the
 Leray identifications of `g = Spec φ` and of `f'`. -/
 theorem derivedGlobalSectionsOver_leray_baseChange_compat
-    {R R' : Type u} [CommRing R] [CommRing R'] (φ : R →+* R') {X X' : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) (f' : X' ⟶ Spec (.of R')) (g' : X' ⟶ X)
-    (sq : g' ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ)) (M : DerivedCategory X'.Modules) :
+    {R R' : Type u} [CommRing R] [CommRing R'] (φ : R →+* R') {X X' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of R')) (g' : X' ⟶ X)
+    (sq : g' ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (M : DerivedCategory X'.Modules) :
     CategoryTheory.LerayBaseChangeCompat (restrictScalarsIdDerivedIso (RingHom.id R) rfl).symm
       (restrictScalarsIdDerivedIso (RingHom.id R') rfl).symm
       (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso f (𝟙 _) f (RingHom.id R)
@@ -396,32 +398,32 @@ theorem derivedGlobalSectionsOver_leray_baseChange_compat
       (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso f' (𝟙 _) f' (RingHom.id R')
         (comp_id_eq_comp_specMap_id f'))
       (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso
-        (Spec.map (CommRingCat.ofHom φ)) (𝟙 _) (𝟙 _) φ (specMap_comp_id_eq φ))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) (𝟙 _) (𝟙 _) φ (specMap_comp_id_eq φ))
       (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso g' f f' φ sq)
       (Stacks.Cohomology.DerivedBaseChange.Mate.derivedPushforwardComparisonSquare
         (derivedAdjunction f.toLRSHom.toShHom) (derivedAdjunction f'.toLRSHom.toShHom)
-        (derivedAdjunction (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)
+        (derivedAdjunction (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom)
         (derivedAdjunction g'.toLRSHom.toShHom)
         (Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft g'.toLRSHom.toShHom
-          f'.toLRSHom.toShHom f.toLRSHom.toShHom (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom
+          f'.toLRSHom.toShHom f.toLRSHom.toShHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom
           (congrArg (fun k => k.toLRSHom.toShHom) sq))
         (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical g'.toLRSHom.toShHom
           f.toLRSHom.toShHom)) M := by
-  let g := Spec.map (CommRingCat.ofHom φ)
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
   have sq' : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom := congrArg (fun k => k.toLRSHom.toShHom) sq
-  have hk' : (g' ≫ f) ≫ 𝟙 (Spec (.of R)) = f' ≫ Spec.map (CommRingCat.ofHom φ) := by
+  have hk' : (g' ≫ f) ≫ 𝟙 (AlgebraicGeometry.Spec (.of R)) = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
     rw [Category.comp_id, sq]
-  have hk'' : (f' ≫ g) ≫ 𝟙 (Spec (.of R)) = f' ≫ Spec.map (CommRingCat.ofHom φ) :=
+  have hk'' : (f' ≫ g) ≫ 𝟙 (AlgebraicGeometry.Spec (.of R)) = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) :=
     Category.comp_id _
   have hA := derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_comp g' f
-    (𝟙 (Spec (.of R))) f f' (RingHom.id R) φ φ (RingHom.comp_id φ).symm
+    (𝟙 (AlgebraicGeometry.Spec (.of R))) f f' (RingHom.id R) φ φ (RingHom.comp_id φ).symm
     (comp_id_eq_comp_specMap_id f) sq hk' M
   have hB := derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_comp f' g
-    (𝟙 (Spec (.of R))) (𝟙 (Spec (.of R'))) f' φ (RingHom.id R') φ (RingHom.id_comp φ).symm
+    (𝟙 (AlgebraicGeometry.Spec (.of R))) (𝟙 (AlgebraicGeometry.Spec (.of R'))) f' φ (RingHom.id R') φ (RingHom.id_comp φ).symm
     (specMap_comp_id_eq φ) (comp_id_eq_comp_specMap_id f') hk'' M
   have hT := derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso_congr_hom_app sq
-    (𝟙 (Spec (.of R))) f' φ hk' hk'' M
+    (𝟙 (AlgebraicGeometry.Spec (.of R))) f' φ hk' hk'' M
   have hcmp :=
     Stacks.Cohomology.DerivedBaseChange.derivedPushforwardComparisonSquare_natTrans_eq_compIso
       g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom sq'
@@ -461,7 +463,7 @@ attribute [local instance 10000] HasDerivedCategory.standard in
 adjunctions on ringed spaces, whose transpose along the bottom is
 `Stacks.Cohomology.DerivedBaseChange.Mate.derivedBaseChangeMap_unit_fac`. Stated at variable
 functors. -/
-theorem isIso_homEquiv_symm_of_derivedBaseChangeMap {X' X S' S : RingedSpace.{u, u}}
+theorem isIso_homEquiv_symm_of_derivedBaseChangeMap {X' X S' S : AlgebraicGeometry.RingedSpace.{u, u}}
     {Lf : DerivedCategory (SheafOfModules.{u} (structureSheafRing S)) ⥤
       DerivedCategory (SheafOfModules.{u} (structureSheafRing X))}
     {Lg : DerivedCategory (SheafOfModules.{u} (structureSheafRing S)) ⥤
@@ -524,14 +526,14 @@ unit of `Lg'^* ⊣ Rg'_*` and of `Rg'_* h`, followed by the linear Leray identif
 
 No cartesian hypothesis on the square is needed. -/
 theorem isIso_derivedBaseChangeComparison_of_isIso_derivedBaseChangeMap
-    {R R' : Type u} [CommRing R] [CommRing R'] (φ : R →+* R') {X X' : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [QuasiCompact f] [QuasiSeparated f] (f' : X' ⟶ Spec (.of R'))
-    (g' : X' ⟶ X) (sq : g' ≫ f = f' ≫ Spec.map (CommRingCat.ofHom φ))
+    {R R' : Type u} [CommRing R] [CommRing R'] (φ : R →+* R') {X X' : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (f' : X' ⟶ AlgebraicGeometry.Spec (.of R'))
+    (g' : X' ⟶ X) (sq : g' ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (K : DerivedCategory X.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherent)
     (M : DerivedCategory X'.Modules) (h : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ M)
     (hbc : IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap g'.toLRSHom.toShHom
-      f'.toLRSHom.toShHom f.toLRSHom.toShHom (Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom
+      f'.toLRSHom.toShHom f.toLRSHom.toShHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).toLRSHom.toShHom
       (congrArg (fun k => k.toLRSHom.toShHom) sq) K ≫
         (derivedPushforward f'.toLRSHom.toShHom).map h)) :
     IsIso (StacksDraft.DerivedInverseLimit.derivedBaseChangeComparison.{u, u, u} φ
@@ -540,10 +542,10 @@ theorem isIso_derivedBaseChangeComparison_of_isIso_derivedBaseChangeMap
             (derivedPushforward g'.toLRSHom.toShHom).map h) ≫
         (derivedGlobalSectionsOverDerivedPushforwardRestrictScalarsIso g' f f' φ sq).hom.app
           M)) := by
-  let g := Spec.map (CommRingCat.ofHom φ)
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
   have sq' : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom := congrArg (fun k => k.toLRSHom.toShHom) sq
-  let P : DerivedCategory (Spec (.of R)).Modules := (derivedPushforward f.toLRSHom.toShHom).obj K
+  let P : DerivedCategory (AlgebraicGeometry.Spec (.of R)).Modules := (derivedPushforward f.toLRSHom.toShHom).obj K
   have hP : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj P).IsQuasicoherent :=
     isQuasicoherent_homology_derivedPushforward_ringedSpace_of_qcqs f K hK
   have hD1 := isIso_derivedBaseChangeComparison_affineBaseChangeMap φ P hP
@@ -569,3 +571,4 @@ theorem isIso_derivedBaseChangeComparison_of_isIso_derivedBaseChangeMap
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -22,6 +22,7 @@ quotient of its integral closure in its total ring of fractions by the original 
 
 @[expose] public section
 
+namespace Stacks
 /-- The delta invariant of a commutative ring is the length of the quotient of its integral
 closure in its total ring of fractions by the image of the ring.  For a reduced
 one-dimensional Nagata local ring, this quotient has finite length. -/
@@ -31,3 +32,4 @@ one-dimensional Nagata local ring, this quotient has finite length. -/
 public noncomputable abbrev Ring.deltaInvariant (A : Type*) [CommRing A] : ℕ∞ :=
   Module.length A (↥(integralClosure A (FractionRing A)) ⧸
     LinearMap.range (Algebra.linearMap A ↥(integralClosure A (FractionRing A))))
+end Stacks

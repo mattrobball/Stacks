@@ -143,9 +143,9 @@ of sets `G`, i.e. to `V ↦ ∐_{s ∈ G(V)} P(V)`, and a morphism `b` to `Funct
 which carries the summand indexed by `s` to the summand indexed by `s` by `b`. -/
 def copowerFunctor (G : Cᵒᵖ ⥤ Type u) :
     (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ (Cᵒᵖ ⥤ AddCommGrpCat.{u}) where
-  obj P := P.copower G
-  map b := Functor.copowerMap b (𝟙 G)
-  map_id P := Functor.copowerMap_id P G
+  obj P := (CategoryTheory.Functor.copower P G)
+  map b := CategoryTheory.Functor.copowerMap b (𝟙 G)
+  map_id P := CategoryTheory.Functor.copowerMap_id P G
   map_comp b b' := by simp
 
 /-- Evaluating `Stacks.copowerFunctor G` at an object `V` of the site is evaluation at `V`
@@ -260,13 +260,13 @@ any covering sieve on which `m` dies, because the restriction maps of the copowe
 summand indexed by `s` into a summand by the restriction maps of `P`. -/
 theorem isZero_presheafToSheaf_copower (G : Cᵒᵖ ⥤ Type u) {P : Cᵒᵖ ⥤ AddCommGrpCat.{u}}
     (hP : IsZero ((presheafToSheaf J AddCommGrpCat.{u}).obj P)) :
-    IsZero ((presheafToSheaf J AddCommGrpCat.{u}).obj (P.copower G)) := by
+    IsZero ((presheafToSheaf J AddCommGrpCat.{u}).obj ((CategoryTheory.Functor.copower P G))) := by
   refine isZero_presheafToSheaf_of_mem_locallyZero J _ fun X x => ?_
-  have htop : locallyZero J (P.copower G) X = ⊤ := by
+  have htop : locallyZero J ((CategoryTheory.Functor.copower P G)) X = ⊤ := by
     refine eq_top_of_sigmaIota_mem _ _ fun s m => ?_
     refine J.superset_covering ?_ (mem_locallyZero_of_isZero_presheafToSheaf J P hP X m)
     intro Y f hf
-    simp only [Presheaf.equalizerSieve_apply, map_zero, Functor.copower_map] at hf ⊢
+    simp only [Presheaf.equalizerSieve_apply, map_zero, CategoryTheory.Functor.copower_map] at hf ⊢
     have hc := ConcreteCategory.congr_hom
       (Sigma.ι_comp_map' (f := fun _ => P.obj (op Y)) (g := fun _ => P.obj X)
         (G.map f.op) (fun _ => P.map f.op) s) m

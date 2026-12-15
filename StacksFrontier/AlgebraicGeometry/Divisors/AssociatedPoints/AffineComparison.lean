@@ -45,11 +45,13 @@ stalk `F_x` being the localization of `Γ(F, U)` at that prime, which is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Descent of an exact-annihilator associated prime along a localization of modules at a
 finitely generated prime: if the maximal ideal of the localized ring is an associated prime of
@@ -118,8 +120,8 @@ private lemma exactAssociated_of_localize {R S M N : Type*} [CommRing R] [CommRi
 /-- **Stacks 02OK, part (1).** An associated prime of the sections of a quasi-coherent sheaf on
 an affine open gives an associated point of the sheaf. -/
 @[stacks 02OK "part (1)"]
-theorem isAssociatedPoint_of_isAssociatedPrime_sections {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
+theorem isAssociatedPoint_of_isAssociatedPrime_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U)
     (h : IsAssociatedPrimeStacks Γ(X, U) Γ(F, U) (hU.primeIdealOf ⟨x, hx⟩).asIdeal) :
     Stacks.Divisors.IsAssociatedPoint F x := by
   let p := (hU.primeIdealOf ⟨x, hx⟩).asIdeal
@@ -160,8 +162,8 @@ theorem isAssociatedPoint_of_isAssociatedPrime_sections {X : Scheme.{u}} (F : X.
 /-- **Stacks 02OK, part (2).** If the prime corresponding to an associated point is finitely
 generated, then it is associated to the module of sections on the affine open. -/
 @[stacks 02OK "part (2)"]
-theorem isAssociatedPrime_sections_of_isAssociatedPoint_of_fg {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U) {x : X} (hx : x ∈ U)
+theorem isAssociatedPrime_sections_of_isAssociatedPoint_of_fg {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U)
     (hfg : (hU.primeIdealOf ⟨x, hx⟩).asIdeal.FG) (h : Stacks.Divisors.IsAssociatedPoint F x) :
     IsAssociatedPrimeStacks Γ(X, U) Γ(F, U) (hU.primeIdealOf ⟨x, hx⟩).asIdeal := by
   let p := (hU.primeIdealOf ⟨x, hx⟩).asIdeal
@@ -182,11 +184,11 @@ corresponding to a point of an affine open is associated to the module of sectio
 the point is associated to the sheaf. -/
 @[stacks 02OK "locally Noetherian case", ega "IV 3.1.2" "more general"]
 theorem isAssociatedPrime_sections_iff_isAssociatedPoint_of_isLocallyNoetherian
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens)
-    (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U) :
     IsAssociatedPrimeStacks Γ(X, U) Γ(F, U) (hU.primeIdealOf ⟨x, hx⟩).asIdeal ↔
       Stacks.Divisors.IsAssociatedPoint F x := by
-  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing Γ(X, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   exact ⟨isAssociatedPoint_of_isAssociatedPrime_sections F U hU hx,
     isAssociatedPrime_sections_of_isAssociatedPoint_of_fg F U hU hx
       (Ideal.FG.of_isNoetherianRing _)⟩
@@ -243,8 +245,8 @@ private theorem isWeaklyAssociatedPrime_iff_of_isLocalization_atPrime {R S : Typ
 quasi-coherent sheaf if and only if its corresponding prime ideal is weakly associated to the
 module of sections. -/
 @[stacks 056M]
-theorem isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint {X : Scheme.{u}} (F : X.Modules)
-    [F.IsQuasicoherent] (U : X.Opens) (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+theorem isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    [F.IsQuasicoherent] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     IsWeaklyAssociatedPrime Γ(X, U) Γ(F, U) (hU.primeIdealOf ⟨x, hx⟩).asIdeal ↔
       Stacks.Divisors.IsWeaklyAssociatedPoint F x := by
   let p := (hU.primeIdealOf ⟨x, hx⟩).asIdeal
@@ -262,3 +264,4 @@ theorem isWeaklyAssociatedPrime_iff_isWeaklyAssociatedPoint {X : Scheme.{u}} (F 
     (loc := affineGerm_isLocalized F U hU x hx)
 
 end AlgebraicGeometry
+end Stacks

@@ -106,12 +106,14 @@ introduced.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite
+open scoped _root_.TensorProduct
 
 noncomputable section
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -207,7 +209,7 @@ theorem moduleAssociator_moduleTensorSection (U : X.Cᵒᵖ)
       moduleTensorSection X U F
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj G).obj H) s
         (moduleTensorSection X U G H t u) := by
-  rw [_root_.SheafOfModules.associator_eq_strict]
+  rw [Stacks.SheafOfModules.associator_eq_strict]
   exact Stacks.SheafOfModules.associator_hom_val_app_tmul X.O.obj
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf X.O) F G H U s t u
 
@@ -295,3 +297,4 @@ end Mon
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

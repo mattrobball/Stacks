@@ -68,11 +68,13 @@ The open substack itself, and the two characterizations of it, are in
 * [Stacks Project, Tag 0058](https://stacks.math.columbia.edu/tag/0058)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -134,16 +136,16 @@ theorem isOpenCurvesLocus_isCohenMacaulayDimOneFamily :
 
 /-- A morphism of schemes into the spectrum of a field is flat. -/
 @[ega "IV 11.9.9" "Parenthetical clause"]
-theorem flat_of_eq_spec_field {X Y : Scheme.{u}} (f : X ⟶ Y) (k : Type u) [Field k]
-    (hY : Y = Spec (.of k)) : Flat f := by
+theorem flat_of_eq_spec_field {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (k : Type u) [Field k]
+    (hY : Y = AlgebraicGeometry.Spec (.of k)) : AlgebraicGeometry.Flat f := by
   subst hY
   infer_instance
 
 /-- A proper morphism of schemes into the spectrum of a field is locally of finite
 presentation, the spectrum of a field being Noetherian. -/
-theorem locallyOfFinitePresentation_of_eq_spec_field {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (k : Type u) [Field k] (hY : Y = Spec (.of k)) [IsProper f] :
-    LocallyOfFinitePresentation f := by
+theorem locallyOfFinitePresentation_of_eq_spec_field {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (k : Type u) [Field k] (hY : Y = AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] :
+    AlgebraicGeometry.LocallyOfFinitePresentation f := by
   subst hY
   infer_instance
 
@@ -157,8 +159,8 @@ having dimension one. -/
 equidimensional of dimension one"]
 theorem isCohenMacaulayDimOneFamily_curveFamilyOfSchemeMorphism_iff
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     IsCohenMacaulayDimOneFamily B hZ
         (curveFamilyOfSchemeMorphism B hZ g
@@ -175,11 +177,11 @@ theorem isCohenMacaulayDimOneFamily_curveFamilyOfSchemeMorphism_iff
   set F := BigFppfOver.toScheme B integerBase hZ
   have := flat_of_eq_spec_field (F.map g) k hU
   have := locallyOfFinitePresentation_of_eq_spec_field (F.map g) k hU
-  have hfib : ∀ v : F.obj U, IsLocallyNoetherian ((F.map g).fiber v) := fun v => by
-    have : LocallyOfFiniteType ((F.map g).fiberToSpecResidueField v) := by
-      change LocallyOfFiniteType (pullback.snd (F.map g) ((F.obj U).fromSpecResidueField v))
+  have hfib : ∀ v : F.obj U, AlgebraicGeometry.IsLocallyNoetherian ((F.map g).fiber v) := fun v => by
+    have : AlgebraicGeometry.LocallyOfFiniteType ((F.map g).fiberToSpecResidueField v) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd (F.map g) ((F.obj U).fromSpecResidueField v))
       infer_instance
-    exact LocallyOfFiniteType.isLocallyNoetherian ((F.map g).fiberToSpecResidueField v)
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((F.map g).fiberToSpecResidueField v)
   have hCM := isCohenMacaulay_schemeSpaceMap_iff_of_target_eq_spec B hZ g k hU hfib
   have hdimOne :=
     hasRelativeDimension_schemeSpaceMap_iff_forall_irreducibleComponents B hZ 1 g k hU
@@ -192,3 +194,4 @@ theorem isCohenMacaulayDimOneFamily_curveFamilyOfSchemeMorphism_iff
 end AlgebraicGeometry
 
 end
+end Stacks

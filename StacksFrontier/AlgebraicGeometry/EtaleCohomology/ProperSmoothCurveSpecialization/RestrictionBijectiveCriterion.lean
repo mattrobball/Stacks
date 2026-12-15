@@ -64,7 +64,7 @@ variable (ℓ : ℕ) [Fact ℓ.Prime] {W Zs Zt : Scheme.{u}} (i : Zs ⟶ W) (h :
 
 /-- `Hᵠ(X, ℤ/ℓ) = Ext^q(ℤ/ℓ_X, ℤ/ℓ_X)`. -/
 abbrev H (X : Scheme.{u}) (q : ℕ) : Type (u + 1) :=
-  Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod ℓ) X.smallEtaleTopology)
+  Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod ℓ) X.smallEtaleTopology)
     (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod ℓ) X.smallEtaleTopology) q
 
 omit [Fact ℓ.Prime] in

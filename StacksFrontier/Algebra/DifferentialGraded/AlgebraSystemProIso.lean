@@ -29,7 +29,8 @@ in Remark 0GZ5, Lemma 0GZH and the proof of Proposition 0GZK.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe w u
 
@@ -104,3 +105,4 @@ def trans (e : SystemProIso A B) (e' : SystemProIso B C) : SystemProIso A C wher
 end SystemProIso
 
 end DifferentialGradedAlgebra
+end Stacks

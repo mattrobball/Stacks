@@ -115,20 +115,20 @@ namespace Stacks.Adequate
 /-- The cutoff category of schemes is closed under finite coproducts. -/
 private theorem schemeSizeBelow_closedUnderFiniteCoproducts (κ : Cardinal.{u}) (hκ : ℵ₀ < κ)
     (hcof : ℵ₀ < κ.ord.cof) (J : Type) [Finite J] :
-    (schemeSizeBelow κ).IsClosedUnderColimitsOfShape (Discrete J) :=
-  have := schemeSizeBelow_isClosedUnderColimitsOfShape_discrete hκ hcof
+    (AlgebraicGeometry.schemeSizeBelow κ).IsClosedUnderColimitsOfShape (Discrete J) :=
+  have := AlgebraicGeometry.schemeSizeBelow_isClosedUnderColimitsOfShape_discrete hκ hcof
     (ι := ULift.{u} J) (by simp)
   (ObjectProperty.isClosedUnderColimitsOfShape_iff_of_equivalence _
     (Discrete.equivalence (Equiv.ulift.{u} (α := J)))).1 inferInstance
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- The canonical functor from a chosen big site to all schemes preserves finite
 coproducts. -/
 private theorem preservesColimitsOfShape_toScheme (B : BigSite τ S) (α : Type) [Finite α] :
     PreservesColimitsOfShape (Discrete α)
-      (Over.forget (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff) ⋙
-        ObjectProperty.ι (schemeSizeBelow B.cutoff)) :=
+      (Over.forget (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⋙
+        ObjectProperty.ι (AlgebraicGeometry.schemeSizeBelow B.cutoff)) :=
   have := schemeSizeBelow_closedUnderFiniteCoproducts B.cutoff B.aleph0_lt_cutoff
     (BigSite.aleph0_lt_cutoff_cof B) α
   inferInstance
@@ -147,32 +147,32 @@ object of the site, and the induced morphism from it is flat and surjective.** -
 private theorem isAffine_and_flat_and_surjective_sigmaDesc (B : BigSite τ S) {U : B.category}
     {I : Type} [Finite I] (X : I → B.category) [HasCoproduct X] (f : ∀ i, X i ⟶ U)
     (haff : ∀ i, IsAffine (X i).left.obj)
-    (hprop : ∀ i, coveringMorphismProperty τ (B.toOver.map (f i)).left)
+    (hprop : ∀ i, AlgebraicGeometry.coveringMorphismProperty τ (B.toOver.map (f i)).left)
     (hsurj : ∀ x : U.left.obj, ∃ i, x ∈ Set.range (B.toOver.map (f i)).left) :
-    IsAffine (∐ X).left.obj ∧ Flat (B.toOver.map (Sigma.desc f)).left ∧
-      Surjective (B.toOver.map (Sigma.desc f)).left := by
+    IsAffine (∐ X).left.obj ∧ Flat (B.toOver.map (Limits.Sigma.desc f)).left ∧
+      Surjective (B.toOver.map (Limits.Sigma.desc f)).left := by
   let : PreservesColimitsOfShape (Discrete I) (B.toOver ⋙ Over.forget S) :=
     preservesColimitsOfShape_toScheme B I
   set G : B.category ⥤ Scheme.{u} := B.toOver ⋙ Over.forget S
   let : ∀ i, IsAffine (G.obj (X i)) := haff
   set e : G.obj (∐ X) ≅ ∐ (fun i => G.obj (X i)) := PreservesCoproduct.iso G X
-  have hg : G.map (Sigma.desc f) = e.hom ≫ Sigma.desc (fun i => G.map (f i)) :=
+  have hg : G.map (Limits.Sigma.desc f) = e.hom ≫ Limits.Sigma.desc (fun i => G.map (f i)) :=
     e.inv_comp_eq.mp (sigmaComparison_map_desc G X _ f)
   have : IsZariskiLocalAtSource (@Flat : MorphismProperty Scheme.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (P := @Flat) (Q := RingHom.Flat)
-  have : Flat (Sigma.desc (fun i => G.map (f i))) := IsZariskiLocalAtSource.sigmaDesc fun i =>
-    (coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ _ (hprop i)).1
-  have : Surjective (Sigma.desc (fun i => G.map (f i))) := by
+  have : Flat (Limits.Sigma.desc (fun i => G.map (f i))) := IsZariskiLocalAtSource.sigmaDesc fun i =>
+    (AlgebraicGeometry.coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ _ (hprop i)).1
+  have : Surjective (Limits.Sigma.desc (fun i => G.map (f i))) := by
     refine ⟨fun x => ?_⟩
     obtain ⟨i, y, hy⟩ := hsurj x
     exact ⟨Sigma.ι (fun i => G.obj (X i)) i y, by rwa [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]⟩
   refine ⟨?_, ?_, ?_⟩
   · change IsAffine (G.obj (∐ X))
     exact IsAffine.of_isIso e.hom
-  · change Flat (G.map (Sigma.desc f))
+  · change Flat (G.map (Limits.Sigma.desc f))
     rw [hg]
     infer_instance
-  · change Surjective (G.map (Sigma.desc f))
+  · change Surjective (G.map (Limits.Sigma.desc f))
     rw [hg]
     infer_instance
 
@@ -189,7 +189,7 @@ public theorem BigSite.isZero_cechCohomology_of_finite_affine_covering (B : BigS
     (F : SheafOfModules.{max u m} B.structureSheaf) (hF : IsAdequate B F) {U : B.category}
     (E : PreZeroHypercover.{0} U) (hU : IsAffine U.left.obj) (hfin : Finite E.I₀)
     (haff : ∀ i, IsAffine (E.X i).left.obj)
-    (hprop : ∀ i, coveringMorphismProperty τ (B.toOver.map (E.f i)).left)
+    (hprop : ∀ i, AlgebraicGeometry.coveringMorphismProperty τ (B.toOver.map (E.f i)).left)
     (hsurj : ∀ x : U.left.obj, ∃ i, x ∈ Set.range (B.toOver.map (E.f i)).left)
     (k : ℕ) (hk : 0 < k) :
     letI : HasFiniteLimits B.category := B.hasFiniteLimits_category
@@ -205,7 +205,7 @@ public theorem BigSite.isZero_cechCohomology_of_finite_affine_covering (B : BigS
     isAffine_and_flat_and_surjective_sigmaDesc B E.X E.f haff hprop hsurj
   let := hflat
   let := hsurjsum
-  refine (affineCechExactness_of_isAdequate.{u, m} B F hF (Sigma.desc E.f) hU haffsum
+  refine (affineCechExactness_of_isAdequate.{u, m} B F hF (Limits.Sigma.desc E.f) hU haffsum
     hflat hsurjsum k hk).of_iso ?_
   exact (HomologicalComplex.homologyMapIso
     (@asIso _ _ _ _ _ (Stacks.CechSite.isIso_cechComplexMap_of_preservesFiniteProducts E

@@ -81,15 +81,17 @@ Universal closedness follows from clause (2) of **Stacks 0H2A** by the implicati
 * [Stacks Project, Tag 0509](https://stacks.math.columbia.edu/tag/0509)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 namespace ValuativeCriterion
@@ -107,7 +109,7 @@ restricted to discrete valuation rings"]
 abbrev DiscreteExistence (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ q : ValuativeSquare B S hS f, IsDiscreteValuationRing q.R →
     ∃ e : q.DominatingExtension,
-      Nonempty (DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma)
+      Nonempty (CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma)
 
 end ValuativeCriterion
 
@@ -121,7 +123,7 @@ the equivalence of **Stacks 0CLE**. -/
 @[stacks 0H2C "step 1 of the proof: the hypothesis is stable under base change, via Tag 0CLE"]
 theorem discreteExistence_baseChange
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hf : ValuativeCriterion.DiscreteExistence B S hS f) :
     ValuativeCriterion.DiscreteExistence B S hS P.fst := by
   classical
@@ -151,7 +153,7 @@ theorem discreteExistence_baseChange
       j := e.j, j_canonical := e.j_canonical, a := e.a, a_canonical := e.a_canonical,
       k := e.k, k_canonical := e.k_canonical, commute := e.commute }
   have hγ : IsIso E.inducedGamma :=
-    (CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
+    (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
   obtain ⟨E'⟩ := CategoryTheory.DottedArrowBaseChange.dottedArrows_baseChange_equivalence
     E.j (E.k ≫ q.x) P.snd.hom P.fst.hom f.hom (E.a ≫ q.y) g.hom φ
     (asIso E.inducedGamma) hcart
@@ -163,7 +165,7 @@ theorem discreteExistence_baseChange
     dsimp only [ValuativeSquare.DominatingExtension.inducedGamma]
     simp only [Iso.trans_hom, Iso.symm_hom, Bicategory.whiskerRightIso_hom,
       Bicategory.whiskerLeftIso_hom]
-    exact CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y q.x P.fst.hom P.snd.hom
+    exact CategoryTheory.CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y q.x P.fst.hom P.snd.hom
       g.hom f.hom e.commute q.γ φ.hom
   exact ⟨E, ⟨E'.inverse.obj
     { a := d.a, α := d.α, β := d.β, compat := hγeq.trans d.compat }⟩⟩
@@ -184,7 +186,7 @@ immersion `i` by **Stacks 0CLP**, lifts that further to `𝒵`. -/
 theorem isClosed_of_discreteExistence (f : 𝒳 ⟶ 𝒴)
     (hf : IsFiniteType B S hS f)
     (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hlift : ValuativeCriterion.DiscreteExistence B S hS f) :
     IsClosed B S hS f := by
   classical
@@ -261,9 +263,9 @@ Noetherian (**Stacks 06R6**), and it again satisfies the hypothesis by
 theorem isClosed_baseChange_affine_isLocallyOfFinitePresentation_of_discreteExistence
     (f : 𝒳 ⟶ 𝒴) (hf : IsFiniteType B S hS f)
     (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hlift : ValuativeCriterion.DiscreteExistence B S hS f) :
-    ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ (g : Stack.schemeStack.{u, w} B S hS Z ⟶ 𝒴),
         IsLocallyOfFinitePresentation B S hS g →
           IsClosed B S hS (Stack.twoFibreProductSquareAlgebraicStacks B S hS g f).fst := by
@@ -289,7 +291,7 @@ finite type, hence quasi-compact, so (2) implies (1) of **Stacks 0H2A**. -/
 theorem universallyClosed_of_discreteExistence
     (f : 𝒳 ⟶ 𝒴) (hf : IsFiniteType B S hS f)
     (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hlift : ValuativeCriterion.DiscreteExistence B S hS f) :
     UniversallyClosed B S hS f :=
   universallyClosed_of_isQuasiCompactMorphism_of_isClosed_affine_lfp B S hS f hf.2
@@ -301,3 +303,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

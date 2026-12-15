@@ -64,9 +64,10 @@ map between objects of `𝒞_Λ` commuting with the maps to `k` carries nonunits
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry CategoryTheory IsLocalRing
 
 universe u
 
@@ -428,3 +429,4 @@ end
 end
 
 end Deformation.Artin
+end Stacks

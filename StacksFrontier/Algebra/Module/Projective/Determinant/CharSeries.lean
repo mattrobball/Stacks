@@ -36,6 +36,7 @@ true determinant on every finite projective module. On a finite free module it i
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open scoped TensorProduct
 open PowerSeries
 
@@ -265,3 +266,4 @@ public theorem charSeries_of_exact {i : A →ₗ[Λ] E} {q : E →ₗ[Λ] B} (hi
   · exact (one_sub_smul_baseChange_comp q ε β hβ.symm d).symm
 
 end ProjectiveDeterminant
+end Stacks

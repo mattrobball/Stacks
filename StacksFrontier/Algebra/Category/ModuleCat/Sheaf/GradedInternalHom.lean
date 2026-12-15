@@ -96,6 +96,7 @@ site rather than the structure sheaf of a ringed site; a ringed site `X` is the 
 * [Stacks Project, Tag 0FR4](https://stacks.math.columbia.edu/tag/0FR4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -103,6 +104,7 @@ open CategoryTheory
 universe t a w z s h v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A B : GradedAlgebra.{t, a} R}
@@ -336,7 +338,7 @@ theorem app_congr_heq {n : ℤ} (f : GradedHomOfDegree M L n) {i i' j : ℤ} (hi
 
 /-- Restrict a homogeneous homomorphism to the slice site over an object of the site. -/
 def toLocal {n : ℤ} (f : GradedHomOfDegree M L n) (U : C) : GradedLocalHom M L n U where
-  app i j hij V := homSections (f.app i j hij) (Opposite.op V.left)
+  app i j hij V := Root.SheafOfModules.homSections (f.app i j hij) (Opposite.op V.left)
   map_smul i j hij V r x := homSections_smul (f.app i j hij) (Opposite.op V.left) r x
   naturality i j hij {_V _W} g x := homSections_naturality (f.app i j hij) g.left.op x
   map_mul i j hij p V x b := f.map_mul i j hij p (Opposite.op V.left) x b
@@ -547,3 +549,4 @@ end IsGradedInternalHom
 end SheafOfModules
 
 end
+end Stacks

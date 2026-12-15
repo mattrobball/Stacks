@@ -57,17 +57,19 @@ subspace of classes.
 * [Stacks Project, Tag 03KE](https://stacks.math.columbia.edu/tag/03KE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03KE, the case `(δ)`.** An algebraic space with a Zariski open covering by
 reasonable open subspaces is reasonable.
@@ -86,12 +88,12 @@ theorem isReasonableSpace_of_isZariskiCover
     IsReasonableSpace B S hS X := by
   classical
   intro U hUaff φ hφ
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hUaff
   have _ : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hφrep : yoneda.relativelyRepresentable φ :=
     Functor.relativelyRepresentable.diag_iff.1 hX.diagonal_representable φ
@@ -135,7 +137,7 @@ theorem isReasonableSpace_of_isZariskiCover
   choose V inc hincOpen hincRange hVaff using fun j : J ↦
     BigFppfOver.exists_affineOpen_restrict B S hS U j.val.2
   have hincEtale : ∀ j : J, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yoneda.map (inc j) ≫ φ) := by
     intro j
     have _ : AlgebraicGeometry.IsOpenImmersion
@@ -159,9 +161,9 @@ theorem isReasonableSpace_of_isZariskiCover
     intro j
     obtain ⟨g, hg⟩ := hfactor j
     have hgEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g :=
-      MorphismProperty.presheaf_of_comp_mono _ (by rw [hg]; exact hincEtale j)
+      CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ (by rw [hg]; exact hincEtale j)
     refine hasUniversallyBoundedFibers_of_baseChange_of_range_subset B S hS hX
       (hcover.1 j.val.1).1 (Xᵢ j.val.1).ι (yoneda.map (inc j) ≫ φ) ?_
       (i := 𝟙 (yoneda.obj (V j))) (p := g) ?_ (hδ j.val.1 (V j) (hVaff j) g hgEtale)
@@ -183,3 +185,4 @@ theorem isReasonableSpace_of_isZariskiCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

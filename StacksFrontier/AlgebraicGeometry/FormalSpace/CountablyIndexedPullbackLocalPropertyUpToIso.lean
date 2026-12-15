@@ -35,15 +35,17 @@ equivalent conditions of Stacks 0ANG, then so does the second projection `pr₂ 
 * [Stacks Project, Tag 0AN3](https://stacks.math.columbia.edu/tag/0AN3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `S` be a scheme. Let `P` be a local property of morphisms of `WAdm^count` which is
 stable under base change. Let `f : X ⟶ Y` and `g : Z ⟶ Y` be morphisms of locally countably
@@ -65,7 +67,7 @@ theorem hasProperty_pullback_snd_of_isLocalUpToIso_of_isLocallyCountablyIndexed
     (hZ : IsLocallyCountablyIndexed B S hS Z)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS
       TopologicalRing.IsCountablyWeaklyAdmissible P f) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) ∧
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) ∧
       HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
         (pullback.snd f g) ∧
       HasPropertyAfterTargetCover B S hS TopologicalRing.IsCountablyWeaklyAdmissible P
@@ -98,7 +100,7 @@ theorem hasProperty_tfae_pullback_snd_of_isLocalUpToIso_of_isLocallyCountablyInd
         TopologicalRing.IsCountablyWeaklyAdmissible P f ∨
       HasPropertyAfterTargetCover B S hS TopologicalRing.IsCountablyWeaklyAdmissible P f ∨
       HasPropertyAfterSourceCover B S hS TopologicalRing.IsCountablyWeaklyAdmissible P f) :
-    IsLocallyCountablyIndexed B S hS (pullback f g) ∧
+    IsLocallyCountablyIndexed B S hS (Limits.pullback f g) ∧
       List.TFAE
         [ HasPropertyOnEveryAffineEtaleDiagram B S hS
             TopologicalRing.IsCountablyWeaklyAdmissible P (pullback.snd f g),
@@ -136,3 +138,4 @@ theorem hasProperty_tfae_pullback_snd_of_isLocalUpToIso_of_isLocallyCountablyInd
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -22,33 +22,35 @@ to `T` is an affine scheme `T_k` étale over `T` (Stacks 0AKN, Stacks 03FV), and
   morphisms of charts which is jointly surjective on points is a covering on affine points.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
 
 /-- The comparison of the underlying presheaf of a sheafified representable with the
 universe-lifted Yoneda presheaf. -/
 noncomputable abbrev sheafifiedYonedaObjULiftIso (T : BigFppfOver B S hS) :
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T).obj ≅
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T).obj ≅
       (uliftYoneda.{u + 1}).obj T :=
   (sheafifiedYonedaCompForgetIso B S hS).app T
 
 /-- The comparison `sheafifiedYonedaObjULiftIso` is natural in the representing object. -/
 theorem sheafifiedYonedaObjULiftIso_hom_naturality {T T' : BigFppfOver B S hS} (f : T' ⟶ T) :
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f).hom ≫
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f).hom ≫
         (sheafifiedYonedaObjULiftIso T).hom =
       (sheafifiedYonedaObjULiftIso T').hom ≫ (uliftYoneda.{u + 1}).map f :=
   (sheafifiedYonedaCompForgetIso B S hS).hom.naturality f
 
 /-- The points of a sheafified representable are the points of the representing scheme. -/
 noncomputable def pointsEquivSchemeSheafified (T : BigFppfOver B S hS) :
-    Space.pointsULift.{u + 1} B S hS ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    Space.pointsULift.{u + 1} B S hS ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       T).obj ≃ (BigFppfOver.toScheme B S hS).obj T where
   toFun p := Space.pointsEquivSchemeULift.{u + 1} B S hS T
     (Space.pointsMapULift.{u + 1} B S hS _ (sheafifiedYonedaObjULiftIso T).hom p)
@@ -76,10 +78,10 @@ private theorem pointsMapULift_comp_apply_aux
 representable with the points of the representing scheme is natural in the representing
 object. -/
 theorem pointsEquivSchemeSheafified_naturality {T T' : BigFppfOver B S hS} (f : T' ⟶ T)
-    (p : Space.pointsULift.{u + 1} B S hS ((Sheaf.sheafifiedYoneda
+    (p : Space.pointsULift.{u + 1} B S hS ((CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).obj T').obj) :
     pointsEquivSchemeSheafified T (Space.pointsMapULift.{u + 1} B S hS _
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f).hom p) =
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f).hom p) =
       (BigFppfOver.toScheme B S hS).map f (pointsEquivSchemeSheafified T' p) := by
   dsimp only [pointsEquivSchemeSheafified, Equiv.coe_fn_mk]
   rw [← pointsMapULift_comp_apply_aux, sheafifiedYonedaObjULiftIso_hom_naturality,
@@ -102,12 +104,12 @@ theorem exists_pointsMapULift_eq_of_isPullback {ι : Type*} {Y : R.AffineEtale}
         r = y)
     {U : AffineEtaleFormalCharts B S hS X} {Uk : ι → AffineEtaleFormalCharts B S hS X}
     (v : ∀ k, Uk k ⟶ U)
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj Y) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj Y) ⟶
       U.obj.left}
-    {ak : ∀ k, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    {ak : ∀ k, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       (R.affineChartObj (Yk k)) ⟶ (Uk k).obj.left}
     (ha : IsPullback a (R.affineChartMap Y) U.obj.hom R.inclusion)
-    (hcomm : ∀ k, (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hcomm : ∀ k, (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((Space.AffineEtale.toOver B S hS R.space.obj).map (f k)) ≫ a = ak k ≫ (v k).hom.left)
     (x : Space.pointsULift.{u + 1} B S hS U.obj.left.obj) :
     ∃ k, ∃ z : Space.pointsULift.{u + 1} B S hS (Uk k).obj.left.obj,
@@ -116,7 +118,7 @@ theorem exists_pointsMapULift_eq_of_isPullback {ι : Type*} {Y : R.AffineEtale}
   obtain ⟨k, r, hr⟩ := hf (pointsEquivSchemeSheafified _ q)
   refine ⟨k, Space.pointsMapULift.{u + 1} B S hS _ (ak k).hom
     ((pointsEquivSchemeSheafified _).symm r), ?_⟩
-  have hq : Space.pointsMapULift.{u + 1} B S hS _ ((Sheaf.sheafifiedYoneda
+  have hq : Space.pointsMapULift.{u + 1} B S hS _ ((CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).map ((Space.AffineEtale.toOver B S hS
         R.space.obj).map (f k))).hom ((pointsEquivSchemeSheafified _).symm r) = q := by
     apply (pointsEquivSchemeSheafified _).injective
@@ -153,10 +155,10 @@ theorem mem_topology_of_jointly_surjective_points {ι : Type (u + 1)}
           rw [NatTrans.naturality_apply, hb, Functor.map_comp, op_comp, Functor.map_comp_apply]⟩⟩ :
         Sieve T) ∈ BigAffineFppf.topology B S hS T := by
   let J := BigFppfOver.topology B S hS
-  let sY := Sheaf.sheafifiedYoneda J
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda J
   let incl := BigAffineFppf.inclusion B S hS
-  let i : sY.obj (incl.obj T) ⟶ U.obj.left := (Sheaf.sectionEquiv J).symm a
-  have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj (incl.obj T)) := T.property
+  let i : sY.obj (incl.obj T) ⟶ U.obj.left := (CategoryTheory.Sheaf.sectionEquiv J).symm a
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (incl.obj T)) := T.property
   let chart : ∀ k, AffineEtaleFormalCharts B S hS U.obj.left := fun k =>
     ⟨Over.mk (v k).hom.left, (Uk k).property.1,
       AffineEtaleFormalCharts.isRepresentableEtale_hom_left (v k)⟩
@@ -177,14 +179,14 @@ theorem mem_topology_of_jointly_surjective_points {ι : Type (u + 1)}
   refine (BigAffineFppf.topology B S hS).superset_covering (S := Sieve.ofArrows Tk tk) ?_ ?_
   · rw [Sieve.ofArrows, Sieve.generate_le_iff]
     rintro T' t ⟨k⟩
-    refine ⟨k, Sheaf.sectionEquiv J (d k).fst, ?_⟩
-    calc (v k).hom.left.hom.app _ (Sheaf.sectionEquiv J (d k).fst)
-        = Sheaf.sectionEquiv J ((d k).fst ≫ (v k).hom.left) :=
-          (Sheaf.sectionEquiv_comp J _ _).symm
-      _ = Sheaf.sectionEquiv J (sY.map (d k).proj ≫ i) :=
-          congrArg (Sheaf.sectionEquiv J) (d k).isPullback.w
-      _ = U.obj.left.obj.map (d k).proj.op (Sheaf.sectionEquiv J i) :=
-          Sheaf.sectionEquiv_map_comp J _ _
+    refine ⟨k, CategoryTheory.Sheaf.sectionEquiv J (d k).fst, ?_⟩
+    calc (v k).hom.left.hom.app _ (CategoryTheory.Sheaf.sectionEquiv J (d k).fst)
+        = CategoryTheory.Sheaf.sectionEquiv J ((d k).fst ≫ (v k).hom.left) :=
+          (CategoryTheory.Sheaf.sectionEquiv_comp J _ _).symm
+      _ = CategoryTheory.Sheaf.sectionEquiv J (sY.map (d k).proj ≫ i) :=
+          congrArg (CategoryTheory.Sheaf.sectionEquiv J) (d k).isPullback.w
+      _ = U.obj.left.obj.map (d k).proj.op (CategoryTheory.Sheaf.sectionEquiv J i) :=
+          CategoryTheory.Sheaf.sectionEquiv_map_comp J _ _
       _ = _ := by
           rw [Equiv.apply_symm_apply]
           rfl
@@ -199,3 +201,4 @@ theorem mem_topology_of_jointly_surjective_points {ι : Type (u + 1)}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

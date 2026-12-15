@@ -97,8 +97,8 @@ transported to the two functors.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -116,15 +116,15 @@ scalars. This is `AlgebraicGeometry.Scheme.linearOfRingHom` at that ring map, na
 `A`-linear structure used here and by `Stacks.LocalCohomology.sectionsOverBase_linear` is one
 and the same. -/
 @[instance_reducible]
-def Scheme.Modules.linearOverBase : Linear A X.Modules :=
-  Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase : Linear A X.Modules :=
+  Stacks.AlgebraicGeometry.Scheme.linearOfRingHom X A (Stacks.LocalCohomology.baseScalars A f)
 
 /-- **`A`-linear global sections and sections over the base are the same functor.** Both are
 evaluation on the whole space followed by restriction of scalars along the structure map; the
 two spellings of that map, `f.appTop` and `f.appLE ⊤ ⊤`, are equal by
 `AlgebraicGeometry.Scheme.Hom.appLE_eq_app`. -/
-theorem sectionsOverBase_eq_globalSectionsOver :
-    Stacks.LocalCohomology.sectionsOverBase.{u, u} A f = globalSectionsOver f :=
+theorem _root_.Stacks.AlgebraicGeometry.sectionsOverBase_eq_globalSectionsOver :
+    Stacks.LocalCohomology.sectionsOverBase.{u, u} A f = Stacks.AlgebraicGeometry.globalSectionsOver f :=
   congrArg
     (fun G => _root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)) ⋙ G)
     (congrArg (fun φ => ModuleCat.restrictScalars φ)
@@ -136,11 +136,11 @@ theorem sectionsOverBase_eq_globalSectionsOver :
 by multiplication by its image in `Γ(X, 𝒪_X)`, and on global sections by that image itself. This
 is `Stacks.LocalCohomology.sectionsOverBase_linear` read through
 `AlgebraicGeometry.sectionsOverBase_eq_globalSectionsOver`. -/
-theorem globalSectionsOver_linear_linearOverBase :
-    letI := Scheme.Modules.linearOverBase f
-    Functor.Linear A (globalSectionsOver f) :=
-  let := Scheme.Modules.linearOverBase f
-  sectionsOverBase_eq_globalSectionsOver f ▸
+theorem _root_.Stacks.AlgebraicGeometry.globalSectionsOver_linear_linearOverBase :
+    letI := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
+    Functor.Linear A (Stacks.AlgebraicGeometry.globalSectionsOver f) :=
+  let := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
+  Stacks.AlgebraicGeometry.sectionsOverBase_eq_globalSectionsOver f ▸
     Stacks.LocalCohomology.sectionsOverBase_linear.{u, u} A f
 
 /-- **Unbounded derived global sections over the base is an `A`-linear functor.** It is the
@@ -148,13 +148,13 @@ total right derived functor of `AlgebraicGeometry.globalSectionsOver` along `Der
 both of which are `A`-linear, so this is
 `CategoryTheory.Functor.linear_of_isRightDerivedFunctor`. No exactness of global sections is
 involved. -/
-instance derivedGlobalSectionsOver_linear [HasDerivedCategory.{w₁} X.Modules]
+instance _root_.Stacks.AlgebraicGeometry.derivedGlobalSectionsOver_linear [HasDerivedCategory.{w₁} X.Modules]
     [HasDerivedCategory.{w₂} (ModuleCat.{u} A)] [Linear A X.Modules]
-    [Functor.Linear A (globalSectionsOver f)] :
-    Functor.Linear A (derivedGlobalSectionsOver f) :=
-  Functor.linear_of_isRightDerivedFunctor A
+    [Functor.Linear A (Stacks.AlgebraicGeometry.globalSectionsOver f)] :
+    Functor.Linear A (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f) :=
+  Stacks.CategoryTheory.Functor.linear_of_isRightDerivedFunctor A
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
-    (derivedGlobalSectionsOver f) (derivedGlobalSectionsOverUnit f)
+    (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver f) (Stacks.AlgebraicGeometry.derivedGlobalSectionsOverUnit f)
 
 end AlgebraicGeometry
 
@@ -162,16 +162,16 @@ namespace Stacks.Duality
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
   [QuasiCompact f] [QuasiSeparated f] [Linear k X.Modules]
-  [Functor.Linear k (globalSectionsOver f)]
+  [Functor.Linear k (AlgebraicGeometry.globalSectionsOver f)]
 
 omit [QuasiCompact f] [QuasiSeparated f] in
 /-- **Hypercohomology of multiplication by a scalar is multiplication by that scalar.** Both
 `RΓ(X, -)` and `H^n` are `k`-linear, so the composite sends `a • 𝟙` to `a • 𝟙`. -/
 theorem derivedCohomologyOverField_map_smul_id (K : DerivedCategory X.Modules) (n : ℤ) (a : k) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} k) n).map
-        ((derivedGlobalSectionsOver f).map (a • 𝟙 K)) =
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).map (a • 𝟙 K)) =
       a • 𝟙 (derivedCohomologyOverField f K n) :=
-  (Functor.linear_iff k (derivedGlobalSectionsOver f ⋙
+  (Functor.linear_iff k (AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
     DerivedCategory.homologyFunctor (ModuleCat.{u} k) n)).1 inferInstance K a
 
 /-- **The degree-zero duality commutes with the action of `k`.** Writing `a • u` as
@@ -202,7 +202,7 @@ def dualityLinearEquivZero (K : quasiCoherentDerivedCategory X) :
 so `a • α = (a • 𝟙) ≫ α`, and `Stacks.Duality.extDualityAddEquiv_naturality` moves the scalar
 across. -/
 theorem extDualityAddEquiv_smul (K : quasiCoherentDerivedCategory X) (i : ℤ) (a : k)
-    (α : DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
+    (α : CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i) :
     extDualityAddEquiv f K i (a • α) = a • extDualityAddEquiv f K i α := by
   have h : a • α = (a • 𝟙 K.obj) ≫ α := by rw [Linear.smul_comp, Category.id_comp]
   rw [h, extDualityAddEquiv_naturality, derivedCohomologyOverField_map_smul_id,
@@ -221,7 +221,7 @@ over `k`. -/
 @[stacks 0BS2 "clause (4) as an isomorphism of k-vector spaces for the k-linear structure \
 over the base, which is what makes it count dimensions over k"]
 def extDualityLinearEquiv (K : quasiCoherentDerivedCategory X) (i : ℤ) :
-    DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃ₗ[k]
+    CategoryTheory.DerivedCategory.Ext K.obj (dualizingComplexOverField f).obj i ≃ₗ[k]
       (derivedCohomologyOverField f K.obj (-i) ⟶ ModuleCat.of k k) where
   __ := extDualityAddEquiv f K i
   map_smul' := extDualityAddEquiv_smul f K i
@@ -241,7 +241,7 @@ matched against the `ℕ`-indexed degree of `AlgebraicGeometry.cohomologyOverFie
 transporting anything. -/
 def derivedCohomologyOverFieldDualLinearEquiv (F : X.Modules) (n : ℕ) (m : ℤ) (hm : m = n) :
     (derivedCohomologyOverField f ((DerivedCategory.singleFunctor X.Modules 0).obj F) m ⟶
-        ModuleCat.of k k) ≃ₗ[k] (cohomologyOverField k f F n →ₗ[k] k) := by
+        ModuleCat.of k k) ≃ₗ[k] (AlgebraicGeometry.cohomologyOverField k f F n →ₗ[k] k) := by
   subst hm
   exact (ModuleCat.homLinearEquiv (R := k)).trans (LinearEquiv.arrowCongr
     (cohomologyOverFieldLinearEquivDerivedCohomologyOverField k f F n).symm

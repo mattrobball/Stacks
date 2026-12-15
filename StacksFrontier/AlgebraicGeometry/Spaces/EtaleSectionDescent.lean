@@ -53,17 +53,19 @@ section of the base change `p' : P ×_T T' ⟶ T'` is the base change of a secti
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -257,7 +259,7 @@ theorem exists_section_of_isPullback_of_section (hT : IsAlgebraicSpace B S hS T)
     have _ : IsIso (α ≫ ((Γ.preimage q).ι ≫ p')) := hαv ▸ inferInstance
     exact IsIso.of_isIso_comp_left α _
   have sqOuter : IsPullback (Γ.fromPreimage q) ((Γ.preimage q).ι ≫ p') (Γ.ι ≫ p) g :=
-    (Subfunctor.isPullback_preimage q Γ).paste_vert sq
+    (CategoryTheory.Subfunctor.isPullback_preimage q Γ).paste_vert sq
   have _ : IsIso (Γ.ι ≫ p) :=
     isIso_of_isEtale_of_isPullback_of_isIso_of_universallyInjective B S hS hΓ.1 hT
       (isEtale_comp B S hS (isEtale_of_isOpenImmersion B S hS hΓ.2) hp) hgui hgs sqOuter
@@ -289,7 +291,7 @@ theorem exists_hom_of_section_descent (hY : IsAlgebraicSpace B S hS Y₀)
     {g : T' ⟶ T} (hint : IsIntegralHom B S hS g) (hgui : UniversallyInjective B S hS g)
     (hgs : IsSurjective B S hS g) (d : T' ⟶ V₀) (hd : d ≫ v = g ≫ t) :
     ∃ a : T ⟶ V₀, g ≫ a = d ∧ a ≫ v = t := by
-  have hP : IsAlgebraicSpace B S hS (pullback t v) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback t v) :=
     isAlgebraicSpace_pullback B S hS t v hT hV hY
   have hp : IsEtale B S hS (pullback.fst t v) :=
     isEtale_of_isPullback_presheaf B S hS hV hT hY (IsPullback.of_hasPullback t v).flip hv
@@ -309,3 +311,4 @@ end Morphisms
 end AlgebraicGeometry.Space
 
 end
+end Stacks

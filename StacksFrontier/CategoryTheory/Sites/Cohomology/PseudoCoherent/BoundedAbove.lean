@@ -36,9 +36,10 @@ since it needs zero-detection for sheaves of modules along a covering.
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w m d
 
@@ -131,3 +132,4 @@ public theorem exists_bound_isZero_homology_restrictComplex_of_finite
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

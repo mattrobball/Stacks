@@ -16,6 +16,7 @@ equivalence `CategoryTheory.FintypeCat.uSwitchEquivalence` between categories of
 * `CategoryTheory.contActionUniverseEquivalence`: the equivalence of categories.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped FintypeCatDiscrete
@@ -23,6 +24,7 @@ open scoped FintypeCatDiscrete
 universe u v
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Finite discrete continuous `G`-sets in one universe are the same as finite discrete
 continuous `G`-sets in any other universe. -/
@@ -47,3 +49,4 @@ def contActionUniverseEquivalence (G : Type*) [Group G] [TopologicalSpace G] :
 end CategoryTheory
 
 end
+end Stacks

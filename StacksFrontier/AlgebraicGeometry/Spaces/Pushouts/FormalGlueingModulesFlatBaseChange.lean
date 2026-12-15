@@ -163,15 +163,17 @@ The module universe is the universe `u` of the schemes, because
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Open complements and inverse images -/
 
@@ -401,8 +403,8 @@ theorem pullbackGlueingComma_obj_property
     (hU : HasLocalInverseImagePresentations B S hS c.gU)
     (hY : HasLocalInverseImagePresentations B S hS c.gY) (t : D.moduleGlueingData) :
     IsIso (c.pullbackGlueingComma.obj t.obj).hom ∧
-      (c.pullbackGlueingComma.obj t.obj).left.IsQuasicoherentOnSite ∧
-      (c.pullbackGlueingComma.obj t.obj).right.IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite (c.pullbackGlueingComma.obj t.obj).left) ∧
+      (SheafOfModules.IsQuasicoherentOnSite (c.pullbackGlueingComma.obj t.obj).right) :=
   ⟨c.isIso_pullbackGlueingComma_obj_hom t.obj t.property.1,
     isQuasicoherentOnSite_modulePullback B S hS c.gU hU t.obj.left t.property.2.1,
     isQuasicoherentOnSite_modulePullback B S hS c.gY hY t.obj.right t.property.2.2⟩
@@ -432,3 +434,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

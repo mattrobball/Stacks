@@ -60,9 +60,10 @@ group component of a composite is computed by
 `AlgebraicGeometry.Space.actionPointwiseGroupElement_comp`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory Opposite
 open scoped CategoryTheory.MonObj
 
 attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
@@ -73,10 +74,11 @@ attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
 universe u w
 
 namespace AlgebraicGeometry.Stack.ClassifyingAtlasCech
+open scoped _root_.AlgebraicGeometry
 
 open Space.GroupAlgebraicSpace
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-! ### Points of the final algebraic space -/
 
@@ -272,7 +274,7 @@ abbrev atlasFunctor :
     (algebraicSpaceStack.{u, w} C S hS (Space.terminalSpace C S hS).obj
       (Space.terminalSpace C S hS).property).val.val.obj ⥤
       (classifyingAlgebraicStack.{u, w} G hG).val.val.obj :=
-  CatFiberedInGroupoids.homFunctor (classifyingAtlas.{u, w} G hG).hom
+  CategoryTheory.CatFiberedInGroupoids.homFunctor (classifyingAtlas.{u, w} G hG).hom
 
 /-- The structure functor of the classifying stack. -/
 abbrev stackProj :
@@ -327,7 +329,7 @@ theorem isHomLift_map_iff {𝒜 ℬ 𝒮 : Type*} [Category* 𝒜] [Category* �
     (F : 𝒜 ⥤ ℬ) {p : 𝒜 ⥤ 𝒮} {q : ℬ ⥤ 𝒮} (h : F ⋙ q = p) {R R' : 𝒮} (f : R ⟶ R') {a b : 𝒜}
     (φ : a ⟶ b) : q.IsHomLift f (F.map φ) ↔ p.IsHomLift f φ := by
   subst h
-  exact (Functor.isHomLift_comp_iff F q f φ).symm
+  exact (CategoryTheory.Functor.isHomLift_comp_iff F q f φ).symm
 
 /-- A morphism of the pointwise groupoid fibration between base points lies over `m` if and only
 if its base is `m`. -/
@@ -861,7 +863,7 @@ object. -/
 theorem stackProj_atlasFunctor_obj' (x : (fibredCategory C S hS
     (Space.terminalSpace C S hS).obj).val.obj) :
     (stackProj.{u, w} G hG).obj ((atlasFunctor.{u, w} G hG).obj x) = x.base :=
-  Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p (classifyingAtlas.{u, w} G hG).hom) x
+  Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (classifyingAtlas.{u, w} G hG).hom) x
 
 variable {G hG}
 
@@ -887,7 +889,7 @@ instance isHomLift_tupleIso {n : ℕ} (a : CechTuple.{u, w} G hG n) (i : Fin (n 
     (stackProj.{u, w} G hG).IsHomLift (𝟙 (tupleBase a)) (tupleIso a i).hom := by
   have h1 : (stackProj.{u, w} G hG).IsHomLift (𝟙 (tupleBase a))
       ((atlasFunctor.{u, w} G hG).map (fromAtlasObj (a.source i) (source_base a i))) :=
-    (isHomLift_map_iff _ (CatFiberedInGroupoids.homFunctor_comp_p
+    (isHomLift_map_iff _ (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
       (classifyingAtlas.{u, w} G hG).hom) _ _).2 inferInstance
   have := a.comparison_lift i
   change (stackProj.{u, w} G hG).IsHomLift (𝟙 (tupleBase a))
@@ -1093,3 +1095,4 @@ def isTerminalCanonicalTuple (hΓ : IsUniversalPoints G q pts) :
 end AlgebraicGeometry.Stack.ClassifyingAtlasCech
 
 end
+end Stacks

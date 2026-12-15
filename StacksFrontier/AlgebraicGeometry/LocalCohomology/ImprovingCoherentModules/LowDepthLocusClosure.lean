@@ -98,7 +98,7 @@ public theorem closure_lowDepth_subset_of_isDualizingComplex
     {M : Type u} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : Dualizing.IsDualizingComplex K)
     (T : Set (PrimeSpectrum A)) (hT : StableUnderSpecialization T)
-    (himm : ∀ p q : PrimeSpectrum A, IsImmediateSpecialization p q → q ∈ T → p ∉ T →
+    (himm : ∀ p q : PrimeSpectrum A, TopologicalSpace.IsImmediateSpecialization p q → q ∈ T → p ∉ T →
       (1 : ℕ∞) ≤ Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M)) :
@@ -117,7 +117,7 @@ public theorem closure_lowDepth_subset_of_isDualizingComplex
   · exact hpB.1
   have hdp := not_one_le_depth_of_mem_closure (M := M) p B (fun q hq => hq.2) hp hpB
   by_contra hpT
-  have hex : ∃ q : PrimeSpectrum A, q ∈ B ∧ IsImmediateSpecialization p q := by
+  have hex : ∃ q : PrimeSpectrum A, q ∈ B ∧ TopologicalSpace.IsImmediateSpecialization p q := by
     by_contra hcontra
     have hsub : (Subtype.val '' (Subtype.val ⁻¹' B :
           Set ↑(PrimeSpectrum.zeroLocus (p.asIdeal : Set A)))) ⊆

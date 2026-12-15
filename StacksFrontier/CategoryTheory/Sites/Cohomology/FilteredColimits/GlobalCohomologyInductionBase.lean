@@ -115,7 +115,7 @@ theorem exists_hom_isLocallySurjective_terminal_from (S : Set (Sheaf J (Type u))
     ∃ K ∈ S, Nonempty (K ⟶ G) ∧ Sheaf.IsLocallySurjective (terminal.from K) := by
   obtain ⟨K, hKS, hK⟩ := h_terminal
   obtain ⟨K', hK'S, g, hg⟩ :=
-    h_lift (Limits.prod.snd : G ⨯ K ⟶ K) hKS (Sheaf.isLocallySurjective_prod_snd hG)
+    h_lift (Limits.prod.snd : G ⨯ K ⟶ K) hKS (CategoryTheory.Sheaf.isLocallySurjective_prod_snd hG)
   refine ⟨K', hK'S, ⟨g ≫ Limits.prod.fst⟩, ?_⟩
   have := hg
   have := hK
@@ -134,11 +134,11 @@ a functor preserves a colimit as soon as that comparison map is an isomorphism. 
 theorem preservesColimitsOfShape_globalSections_type_of_coveringSet (S : Set (Sheaf J (Type u)))
     (hSa : ∀ G : Sheaf J (Type u), Sheaf.IsLocallySurjective (terminal.from G) →
       ∃ K ∈ S, Nonempty (K ⟶ G) ∧ Sheaf.IsLocallySurjective (terminal.from K))
-    (hSb : ∀ K ∈ S, Sheaf.IsQuasiCompact (K ⨯ K)) :
+    (hSb : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact (K ⨯ K)) :
     PreservesColimitsOfShape I (Sheaf.Γ J (Type u)) := by
   constructor
   intro F
-  have hbij := (Sheaf.injective_and_bijective_colimit_post_globalSections J F).2.2.2 ⟨S, hSa, hSb⟩
+  have hbij := (CategoryTheory.Sheaf.injective_and_bijective_colimit_post_globalSections J F).2.2.2 ⟨S, hSa, hSb⟩
   have : IsIso (colimit.post F (Sheaf.Γ J (Type u))) := (isIso_iff_bijective _).2 hbij
   exact preservesColimit_of_isIso_post _ _
 
@@ -210,7 +210,7 @@ theorem isIso_colimit_post_rightDerived_globalSections_of_isZero (S : Set (Sheaf
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     (hvan : ∀ E : I ⥤ Sheaf J Ab.{u}, (∀ i, Injective (E.obj i)) → ∀ n : ℕ,
       IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj (colimit E)))
     (p : ℕ) (F : I ⥤ Sheaf J Ab.{u}) :

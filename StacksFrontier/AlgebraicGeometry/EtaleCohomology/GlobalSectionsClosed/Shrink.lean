@@ -384,7 +384,7 @@ namespace Stacks.EtaleCohomology
 variable {X : Scheme.{u}}
 variable {Z : Scheme.{u}} (i : Z ⟶ X)
 variable (F : Sheaf (Scheme.smallEtaleTopology X) (Type (max (u + 1) v)))
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open TopologicalSpace
 
 /-- **A global section of the inverse image is, on a covering of `X`, the pullback of a section

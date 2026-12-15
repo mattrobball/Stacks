@@ -61,15 +61,17 @@ which Descent, Proposition 03DX(2) is available.
 * [Stacks Project, Tag 03EA](https://stacks.math.columbia.edu/tag/03EA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Sections of a subobject -/
@@ -165,7 +167,7 @@ restricted generators of `M`; flat base change rewrites its coefficient tuple al
 generating family of the coefficient tuples landing in `Q`, and that family lands in `P` by
 hypothesis. -/
 private theorem exists_covering_mem_range_of_chartCoeffSubmodule_le
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M : Modules.{u, u} B S hS F hF} (hMcart : IsCartesianOnAffineCharts M)
     {V : SmallEtale B S hS F} (hV : IsNoetherianAffineChart B S hS F V)
     {n : ℕ} (s : Fin n → M.val.obj (op V))
@@ -179,7 +181,7 @@ private theorem exists_covering_mem_range_of_chartCoeffSubmodule_le
       ∀ ⦃Y : SmallEtale B S hS F⦄ (h : Y ⟶ W), Sv.arrows h →
         chartRestrictLinear M h y ∈ LinearMap.range (P.arrow.val.app (op Y)).hom := by
   classical
-  have hVaff : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) := hV.1
+  have hVaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) := hV.1
   have hVn : IsNoetherianRing (chartRing B S hS F hF V) := hV.2
   -- a finite generating family of the coefficient tuples landing in `Q`
   obtain ⟨k, g, hgmem, hgspan⟩ := IsNoetherianRing.exists_fin_generating_coeffs_mem
@@ -194,7 +196,7 @@ private theorem exists_covering_mem_range_of_chartCoeffSubmodule_le
   -- refine that covering sieve by the charts with affine underlying scheme
   let Sv₂ : Sieve W :=
     { arrows := fun Y h => ∃ (A : SmallEtale B S hS F) (l : Y ⟶ A) (mm : A ⟶ W),
-        IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A) ∧
           Sv₁.arrows mm ∧ h = l ≫ mm
       downward_closed := by
         rintro Y Y' h ⟨A, l, mm, hA, hmm, rfl⟩ q
@@ -258,7 +260,7 @@ The affine surjective étale chart of Stacks 03H6 covers the site by itself, and
 quasi-compact object of the site, so the covering by the Noetherian affine charts carrying
 generators is refined through finitely many of its members. -/
 private theorem exists_finite_coversTop_isNoetherianAffineChart_generates
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hqc : IsQuasiCompactSpace B S hS F) (M : Modules.{u, u} B S hS F hF)
     (hM : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val) :
     ∃ (r : ℕ) (V : Fin r → SmallEtale B S hS F),
@@ -270,12 +272,12 @@ private theorem exists_finite_coversTop_isNoetherianAffineChart_generates
   obtain ⟨U, a, hUaff, hasurj, haet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS F hF).mp hqc
   -- the atlas, read as an object of the small étale site
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 U)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 U)).2
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 U)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-  have haet' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have haet' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a := by
     have h := haet U (yoneda.map (𝟙 U)) hid
     rwa [CategoryTheory.Functor.map_id, Category.id_comp] at h
@@ -284,7 +286,7 @@ private theorem exists_finite_coversTop_isNoetherianAffineChart_generates
     (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U a).1 hasurj
   have hcovU : (smallEtaleRingedSite B S hS F hF).J.CoversTop (fun _ : PUnit.{u + 2} => Uc) :=
     SmallEtale.coversTop_of_isSurjective B S hS F hF Uc hUcsurj
-  have hUcaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hUcaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj Uc)) := hUaff
   -- finitely many members of the Noetherian affine covering refine the atlas
   obtain ⟨r, zz, φ, -, hzmem, hzcov, -⟩ :=
@@ -309,14 +311,14 @@ coherent module on a Noetherian algebraic space: an ascending sequence of quasi-
 of a coherent `𝒪_F`-module is eventually constant. -/
 @[stacks 07UJ]
 theorem exists_eventually_constant_quasicoherentSubobjects
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     (M : Modules.{u, u} B S hS F hF) (hM : IsCoherent B S hS F hF M)
     (G : ℕ → Subobject M)
     (hG : ∀ n, SheafOfModules.IsQuasicoherentOnSite (G n : Modules.{u, u} B S hS F hF))
     (hmono : Monotone G) :
     ∃ n, ∀ k, n ≤ k → G k = G n := by
   classical
-  have : Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+  have : Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hN.2.2⟩
   have hMcart : IsCartesianOnAffineCharts M :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF M hM.toIsQuasicoherentOnSite
@@ -381,3 +383,4 @@ theorem exists_eventually_constant_quasicoherentSubobjects
 end AlgebraicGeometry.Space
 
 end
+end Stacks

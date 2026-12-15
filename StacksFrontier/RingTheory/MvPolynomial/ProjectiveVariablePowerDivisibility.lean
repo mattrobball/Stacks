@@ -4,7 +4,8 @@ public import StacksFrontier.RingTheory.MvPolynomial.FreeModuleVariablePowerDivi
 
 @[expose] public noncomputable section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 universe u v w x
 
@@ -49,3 +50,4 @@ theorem exists_eq_smul_pow_of_smul_eq_smul_of_projective {R : Type u} [CommRing 
     exact (LinearMap.congr_fun hs v).symm
 
 end MvPolynomial
+end Stacks

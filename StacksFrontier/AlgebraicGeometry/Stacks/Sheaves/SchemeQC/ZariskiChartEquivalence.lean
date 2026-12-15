@@ -34,17 +34,19 @@ between the subcategories of Stacks 0GZS
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SubsiteQuasiCoherentEquivalence
 
 universe u t t'
 
 namespace AlgebraicGeometry.ZariskiCharts
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (p : BigFppfOver B S hS ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (p : BigFppfOver B S hS ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (hp1 : p = 𝟭 (BigFppfOver B S hS))
 
 /-- The comparison of `(Aff/S)` with its small model is a dense subsite inclusion for the Zariski
@@ -80,7 +82,7 @@ opens of `S` into `(Aff/S)`, read on the lifted sites. -/
 noncomputable def liftedAffineOpensInclusion :
     (zariskiChartLiftedSite.{u, t} B S hS).C ⥤
       (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).C :=
-  haveI := essentiallySmall_lift.{max (u + 1) t, u}
+  haveI := CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   (equivSmallModel.{max (u + 1) t}
       (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))).inverse ⋙
@@ -107,7 +109,7 @@ instance liftedAffineOpensInclusion_isContinuous :
     (liftedAffineOpensInclusion B S hS p hp hp1).IsContinuous
       (zariskiChartLiftedSite.{u, t} B S hS).J
       (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).J := by
-  have := essentiallySmall_lift.{max (u + 1) t, u}
+  have := CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   have := affineOpensInclusion_isContinuous B S hS p hp hp1
   have : (affineOpensInclusion B S hS p hp1 ⋙ AsSmall.equiv.functor).IsContinuous
@@ -126,7 +128,7 @@ instance liftedAffineOpensInclusion_isCocontinuous :
     (liftedAffineOpensInclusion B S hS p hp hp1).IsCocontinuous
       (zariskiChartLiftedSite.{u, t} B S hS).J
       (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).J := by
-  have := essentiallySmall_lift.{max (u + 1) t, u}
+  have := CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   have := affineOpensInclusion_isCocontinuous B S hS p hp hp1
   have : (affineOpensInclusion B S hS p hp1 ⋙ AsSmall.equiv.functor).IsCocontinuous
@@ -141,10 +143,10 @@ instance liftedAffineOpensInclusion_isCocontinuous :
 
 /-- The functor of the lifted sites defines a morphism of sites. -/
 theorem liftedAffineOpensInclusion_isMorphismOfSites :
-    (liftedAffineOpensInclusion B S hS p hp hp1).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (liftedAffineOpensInclusion B S hS p hp hp1)
       (zariskiChartLiftedSite.{u, t} B S hS).J
-      (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).J := by
-  have := essentiallySmall_lift.{max (u + 1) t, u}
+      (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).J) := by
+  have := CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   let E := equivSmallModel.{max (u + 1) t}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
@@ -180,7 +182,7 @@ noncomputable def liftedAffineOpensStructureIso :
         CommRingCat.{max (u + 1) t} (zariskiChartLiftedSite.{u, t} B S hS).J
         (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).J).obj
         (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).O :=
-  haveI := essentiallySmall_lift.{max (u + 1) t, u}
+  haveI := CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (Functor.isoWhiskerLeft (equivSmallModel.{max (u + 1) t}
@@ -224,7 +226,7 @@ theorem coversTop_affineOpensInclusion :
     (zariskiContains B S hS)).2.isCoverDense
   have hK : (bigZariskiOverTopology B S hS).CoversTop
       (affineOpensInclusion B S hS p hp1 ⋙ AffineCategory.inclusion B S hS p).obj :=
-    GrothendieckTopology.coversTop_comp_of_isCoverDense
+    CategoryTheory.GrothendieckTopology.coversTop_comp_of_isCoverDense
       (SmallAffineZariski.inclusion B.toBigZariskiSite S (zariskiContains B S hS))
       (smallZariskiIncl B S hS)
       (SmallZariski.topology B.toBigZariskiSite S (zariskiContains B S hS))
@@ -247,9 +249,9 @@ theorem exists_finite_covering_liftedAffineOpensHom
       (π : ∀ i, obj i ⟶ x),
       Sieve.ofArrows obj π ∈ (zariskiAffineLiftedSite.{u, u + 1, u, t} B S hS p hp).J x ∧
       (∀ i, ∃ y, Nonempty (obj i ⟶ (liftedAffineOpensHom B S hS p hp hp1).u.obj y)) ∧
-      ∀ i, IsOpenImmersion ((zariskiAffineLiftedToScheme.{u, u + 1, u, t} B S hS
+      ∀ i, AlgebraicGeometry.IsOpenImmersion ((zariskiAffineLiftedToScheme.{u, u + 1, u, t} B S hS
         p hp).map (π i)) := by
-  have := essentiallySmall_lift.{max (u + 1) t, u}
+  have := CategoryTheory.essentiallySmall_lift.{max (u + 1) t, u}
     (SmallAffineZariski B.toBigZariskiSite S (zariskiContains B S hS))
   obtain ⟨E, hfin, hzar, hcov, hle⟩ := AffineCategory.exists_finite_zariski_covering B S hS
     p hp _
@@ -257,7 +259,7 @@ theorem exists_finite_covering_liftedAffineOpensHom
   let ε : Fin (Nat.card E.I₀) ≃ E.I₀ := (Finite.equivFin E.I₀).symm
   let E' := E.reindex ε
   have hs : E'.sieve₀ = E.sieve₀ := congrArg Sieve.generate (E.presieve₀_reindex ε)
-  obtain ⟨-, hopen⟩ := (Scheme.presieve₀_mem_precoverage_iff _).mp hzar
+  obtain ⟨-, hopen⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hzar
   refine ⟨Nat.card E.I₀, fun i => AsSmall.up.obj (E'.X i), fun i => AsSmall.up.map (E'.f i),
     ?_, fun i => ?_, fun i => hopen (ε i)⟩
   · refine (RingedSite.lift_asSmallDown_isDenseSubsite.{t}
@@ -293,7 +295,7 @@ theorem nonempty_descentCover_liftedAffineOpensHom
     rintro _ _ ⟨j⟩
     exact Sieve.ofArrows_mk (fun j : ULift.{t'} (Fin n) => obj j.down) (fun j => π j.down) ⟨j⟩
   have het' : ∀ j : ULift.{t'} (Fin n),
-      Etale ((zariskiAffineLiftedToScheme.{u, u + 1, u, t} B S hS p hp).map (π j.down)) :=
+      AlgebraicGeometry.Etale ((zariskiAffineLiftedToScheme.{u, u + 1, u, t} B S hS p hp).map (π j.down)) :=
     fun j => have := hopen j.down; inferInstance
   exact ⟨⟨ULift.{t'} (Fin n), fun j => obj j.down, fun j => π j.down, hπ', fun j => hhom j.down,
     fun L hL j => isIso_comparison_of_zariskiEtaleCover.{u, u + 1, u, t} B S hS
@@ -364,3 +366,4 @@ def liftedAffineOpensCartesianEquivalence :
 
 
 end AlgebraicGeometry.ZariskiCharts
+end Stacks

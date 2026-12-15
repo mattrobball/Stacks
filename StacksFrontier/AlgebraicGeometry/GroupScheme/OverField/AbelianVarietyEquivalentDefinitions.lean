@@ -87,10 +87,11 @@ it is needed instead for `AlgebraicGeometry.smooth_of_grpObj`.
 * [Stacks Project, Tag 056T](https://stacks.math.columbia.edu/tag/056T)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory AlgebraicGeometry
-open CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry
+open _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -107,7 +108,7 @@ is the nilradical, so the closed subscheme Tag 047M speaks about is the reductio
 private theorem geometricallyIrreducible_nilradical_of_irreducibleSpace
     (k : Type u) [Field k] (G : Over (Spec (.of k))) [GrpObj G]
     [IrreducibleSpace G.left] :
-    GeometricallyIrreducible (G.left.nilradical.subschemeι ≫ G.hom) := by
+    AlgebraicGeometry.GeometricallyIrreducible (G.left.nilradical.subschemeι ≫ G.hom) := by
   have hG : G = Over.mk G.hom := by
     cases G
     rfl
@@ -142,12 +143,12 @@ back along the universal homeomorphism `A_red ⟶ A`. -/
   sga "3 VIA 2.6.5" "(ii), special case"]
 theorem geometricallyIrreducible_of_isProper_of_connectedSpace_of_geometricallyReduced
     (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A]
-    [IsProper A.hom] [ConnectedSpace A.left] [GeometricallyReduced A.hom] :
-    GeometricallyIrreducible A.hom := by
+    [IsProper A.hom] [ConnectedSpace A.left] [AlgebraicGeometry.GeometricallyReduced A.hom] :
+    AlgebraicGeometry.GeometricallyIrreducible A.hom := by
   have : IrreducibleSpace A.left := irreducibleSpace_of_connectedSpace A
   have hred := geometricallyIrreducible_nilradical_of_irreducibleSpace k A
   refine ⟨fun K _ g Z _ _ hpull => ?_⟩
-  let e : Z ≅ pullback A.hom g := (Over.forget A.left).mapIso hpull.isoOverPullback
+  let e : Z ≅ Limits.pullback A.hom g := (Over.forget A.left).mapIso hpull.isoOverPullback
   exact e.hom.homeomorph.irreducibleSpace_iff.mpr
     (irreducibleSpace_pullback_of_geometricallyIrreducible_nilradical A.hom hred K g)
 
@@ -159,13 +160,13 @@ geometric integrality by Tag 038K; properness and geometric integrality are Defi
 @[sga "3 IX 5.5" "special case"]
 theorem isAbelianVariety_of_isProper_of_connectedSpace_of_geometricallyReduced
     (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A]
-    [IsProper A.hom] [ConnectedSpace A.left] [GeometricallyReduced A.hom] :
+    [IsProper A.hom] [ConnectedSpace A.left] [AlgebraicGeometry.GeometricallyReduced A.hom] :
     IsAbelianVariety k A := by
-  have : GeometricallyIrreducible A.hom :=
+  have : AlgebraicGeometry.GeometricallyIrreducible A.hom :=
     geometricallyIrreducible_of_isProper_of_connectedSpace_of_geometricallyReduced k A
-  have : GeometricallyIntegral A.hom :=
+  have : AlgebraicGeometry.GeometricallyIntegral A.hom :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible A.hom
-  have hIntegral : IsIntegral A.left :=
+  have hIntegral : AlgebraicGeometry.IsIntegral A.left :=
     GeometricallyIntegral.isIntegral_of_subsingleton (f := A.hom)
   have hvariety : IsProperVariety k A.hom := by
     refine (isProperVariety_iff k A.hom).2 ⟨?_, ‹IsProper A.hom›⟩
@@ -174,7 +175,7 @@ theorem isAbelianVariety_of_isProper_of_connectedSpace_of_geometricallyReduced
             toLocallyOfFiniteType := inferInstance
             toQuasiCompact := inferInstance }
   exact { toIsProperVariety := hvariety
-          toGeometricallyIntegral := ‹GeometricallyIntegral A.hom› }
+          toGeometricallyIntegral := ‹AlgebraicGeometry.GeometricallyIntegral A.hom› }
 
 /-- The sixteen choices of Tag 0H2U at once, in one direction. Let `A` be a group scheme over a
 field `k` which is projective or proper, is geometrically irreducible or irreducible or
@@ -190,9 +191,9 @@ geometric reducedness by Tag 056T. -/
 theorem isAbelianVariety_of_choices
     (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A]
     (hcompact : IsProjective A.hom ∨ IsProper A.hom)
-    (hconnected : GeometricallyIrreducible A.hom ∨ IrreducibleSpace A.left ∨
+    (hconnected : AlgebraicGeometry.GeometricallyIrreducible A.hom ∨ IrreducibleSpace A.left ∨
       GeometricallyConnected A.hom ∨ ConnectedSpace A.left)
-    (hreduced : Smooth A.hom ∨ GeometricallyReduced A.hom) :
+    (hreduced : Smooth A.hom ∨ AlgebraicGeometry.GeometricallyReduced A.hom) :
     IsAbelianVariety k A := by
   have : IsProper A.hom := hcompact.elim (·.isProper) id
   have : ConnectedSpace A.left := by
@@ -202,7 +203,7 @@ theorem isAbelianVariety_of_choices
     · infer_instance
     · exact GeometricallyConnected.connectedSpace_of_subsingleton A.hom
     · assumption
-  have : GeometricallyReduced A.hom :=
+  have : AlgebraicGeometry.GeometricallyReduced A.hom :=
     hreduced.elim (fun _ => geometricallyReduced_of_smooth A.hom) id
   exact isAbelianVariety_of_isProper_of_connectedSpace_of_geometricallyReduced k A
 
@@ -227,7 +228,7 @@ sixteen choices of Tag 0H2U: proper, connected, and geometrically reduced. -/
 theorem isAbelianVariety_iff_isProper_of_connectedSpace_of_geometricallyReduced
     (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A] :
     IsAbelianVariety k A ↔
-      IsProper A.hom ∧ ConnectedSpace A.left ∧ GeometricallyReduced A.hom := by
+      IsProper A.hom ∧ ConnectedSpace A.left ∧ AlgebraicGeometry.GeometricallyReduced A.hom := by
   refine ⟨fun h => ?_, fun ⟨_, _, _⟩ => ?_⟩
   · have := GeometricallyIrreducible.irreducibleSpace_of_subsingleton A.hom
     exact ⟨h.toIsProper, inferInstance, inferInstance⟩
@@ -239,7 +240,7 @@ theorem geometricallyConnected_of_isAbelianVariety
     (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A]
     [IsAbelianVariety k A] : GeometricallyConnected A.hom :=
   ⟨fun _ _ y Z fst snd h ↦ @IrreducibleSpace.connectedSpace Z _
-    ((inferInstance : GeometricallyIrreducible A.hom).geometrically_irreducibleSpace y fst snd h)⟩
+    ((inferInstance : AlgebraicGeometry.GeometricallyIrreducible A.hom).geometrically_irreducibleSpace y fst snd h)⟩
 
 /-- **Stacks Project, Tag 0H2U.** Let `k` be a field and `A` a group scheme over `k`. Pick one
 property from each of the three sets
@@ -265,15 +266,15 @@ strongest choice and implies every other. -/
 theorem isAbelianVariety_iff_of_choices
     (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A] :
     ∀ P₁ ∈ [IsProjective A.hom, IsProper A.hom],
-    ∀ P₂ ∈ [GeometricallyIrreducible A.hom, IrreducibleSpace A.left,
+    ∀ P₂ ∈ [AlgebraicGeometry.GeometricallyIrreducible A.hom, IrreducibleSpace A.left,
       GeometricallyConnected A.hom, ConnectedSpace A.left],
-    ∀ P₃ ∈ [Smooth A.hom, GeometricallyReduced A.hom],
+    ∀ P₃ ∈ [Smooth A.hom, AlgebraicGeometry.GeometricallyReduced A.hom],
       (IsAbelianVariety k A ↔ P₁ ∧ P₂ ∧ P₃) := by
   have hconv : IsAbelianVariety k A →
       (IsProjective A.hom ∧ IsProper A.hom) ∧
-        (GeometricallyIrreducible A.hom ∧ IrreducibleSpace A.left ∧
+        (AlgebraicGeometry.GeometricallyIrreducible A.hom ∧ IrreducibleSpace A.left ∧
           GeometricallyConnected A.hom ∧ ConnectedSpace A.left) ∧
-        (Smooth A.hom ∧ GeometricallyReduced A.hom) := by
+        (Smooth A.hom ∧ AlgebraicGeometry.GeometricallyReduced A.hom) := by
     intro h
     have hirr : IrreducibleSpace A.left :=
       GeometricallyIrreducible.irreducibleSpace_of_subsingleton A.hom
@@ -295,3 +296,4 @@ add_to_stacks 0BFC AlgebraicGeometry.smooth_of_isAbelianVariety
 end AlgebraicGeometry
 
 end
+end Stacks

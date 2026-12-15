@@ -50,14 +50,16 @@ universal closedness descends along `g` by Stacks 03IT; the last two steps are
 * [Stacks Project, Tag 07ZZ](https://stacks.math.columbia.edu/tag/07ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u m
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjSituation
 
@@ -88,3 +90,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

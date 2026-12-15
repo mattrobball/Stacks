@@ -64,11 +64,13 @@ smoothness half needs Stacks 0D04, 0DPJ and 0D3D.
 * [Stacks Project, Tag 06D4](https://stacks.math.columbia.edu/tag/06D4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -86,7 +88,7 @@ The total space is a proper scheme `Y` of dimension at most one over `K`. It is 
 separated, so it has an ample invertible module (Stacks 09NZ), which is relatively ample over the
 affine base `Spec K` (Stacks 01VK). -/
 theorem exists_polarizedFamily_of_base_eq {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (F : CurveFamily B hZ)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (F : CurveFamily B hZ)
     (hF : F.base = (schemeOverIntegers B).obj (B.obj hK))
     (hrep : F.total.obj.IsRepresentable)
     (hdim : ∀ x : Space.points B integerBase hZ F.total.obj,
@@ -105,9 +107,9 @@ theorem exists_polarizedFamily_of_base_eq {K : Type u} [Field K]
     (ObjectProperty.fullyFaithfulι _).preimageIso total.obj.reprW
   let g : T ⟶ (schemeOverIntegers B).obj (B.obj hK) := yoneda.preimage (e.hom.hom ≫ toBase.hom)
   have hg : yoneda.map g = e.hom.hom ≫ toBase.hom := yoneda.map_preimage _
-  let Y : Scheme.{u} := (BigFppfOver.toScheme B integerBase hZ).obj T
-  let f : Y ⟶ Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map g
-  have hproperY : IsProper f := by
+  let Y : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B integerBase hZ).obj T
+  let f : Y ⟶ AlgebraicGeometry.Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map g
+  have hproperY : AlgebraicGeometry.IsProper f := by
     refine Space.isProper_toScheme_map_of_isProper_yoneda_map B integerBase hZ g ?_
     rw [hg]
     have : IsIso e.hom.hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).map e.hom))
@@ -115,19 +117,19 @@ theorem exists_polarizedFamily_of_base_eq {K : Type u} [Field K]
       total.property (isAlgebraicSpace_yoneda B integerBase hZ _) e.hom.hom toBase.hom
       (Space.isProper_of_isIso B integerBase hZ e.hom.hom) hproper
   have := hproperY
-  have : Subsingleton (Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
-  have : IsLocallyNoetherian (Spec (.of K)) := inferInstance
-  have : Flat f := inferInstance
-  have : LocallyOfFinitePresentation f := inferInstance
+  have : Subsingleton (AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of K)) := inferInstance
+  have : AlgebraicGeometry.Flat f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := inferInstance
   have hdimY : topologicalKrullDim (Y : Type u) ≤ 1 := by
     change topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1
     rw [← Space.dimension_yoneda_eq_topologicalKrullDim B integerBase hZ,
       Space.dimension_eq_of_iso B integerBase hZ (isAlgebraicSpace_yoneda B integerBase hZ _)
         total.property ((ObjectProperty.ι _).mapIso e)]
     exact iSup_le hdim
-  have : CompactSpace Y := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsNoetherian Y :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace Y := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : AlgebraicGeometry.IsNoetherian Y :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := inferInstance }
   have : Y.IsSeparated := ⟨by rw [← terminal.comp_from f]; infer_instance⟩
   -- the polarization
@@ -163,7 +165,7 @@ theorem exists_polarizedFamily_of_base_eq {K : Type u} [Field K]
           (by change topologicalKrullDim (Y : Type u) ≤ _; simpa using hdimY) }
   -- the comparison of the two total spaces
   let ι : (schemeOverIntegers B).obj P.totalObj ≅ T :=
-    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    Over.isoMk (Iso.refl _) (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   have hιg : ι.hom ≫ g = P.structureMapOverIntegers := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
@@ -190,7 +192,7 @@ theorem exists_polarizedFamily_of_base_eq {K : Type u} [Field K]
       (𝟙 ((schemeOverIntegers B).obj (B.obj hK))) h :=
     inferInstanceAs ((curvesProjectionOver B hZ).IsHomLift ((curvesProjectionOver B hZ).map h) h)
   have := hlift
-  have hp : (curvesProjectionOver B hZ).IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (curvesProjectionOver B hZ)) :=
     (curvesFiberedCategory B hZ).isFiberedInGroupoids
   have := hp.isStronglyCartesian_homLift (𝟙 ((schemeOverIntegers B).obj (B.obj hK))) h
   have : IsIso h := Functor.IsStronglyCartesian.isIso_of_base_isIso
@@ -217,24 +219,24 @@ field spectrum `Spec k` of the site, which is again a field object; there
 family, the family of curves and the comparison isomorphism form an object of the 2-fibre
 product whose second projection is the pulled-back family. -/
 theorem isSurjectiveOnObjects_polarizedCurvesSquare_snd
-    (h3Z : (polarizedProjection B ⋙ schemeOverIntegers B).IsFiberedInGroupoids)
-    (hrep : ∀ (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (F : CurveFamily B hZ),
+    (h3Z : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjection B ⋙ schemeOverIntegers B)))
+    (hrep : ∀ (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (F : CurveFamily B hZ),
       F.base = (schemeOverIntegers B).obj (B.obj hK) → F.total.obj.IsRepresentable)
-    (hdim : ∀ (K : Type u) [Field K] (hK : B.Contains (Spec (.of K))) (F : CurveFamily B hZ),
+    (hdim : ∀ (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (F : CurveFamily B hZ),
       F.base = (schemeOverIntegers B).obj (B.obj hK) →
         ∀ x : Space.points B integerBase hZ F.total.obj,
           Space.dimensionAtPoint B integerBase hZ F.total.obj F.total.property x ≤ 1) :
     Stack.IsSurjectiveOnObjects B integerBase hZ
       (polarizedCurvesFiberedCategory B hZ h3Z).val.p (curvesFiberedCategory B hZ).val.p
-      (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ h3Z).snd) := by
   intro U ⟨k, hk, ⟨i⟩⟩ y hy
   let : Field k := hk
-  have hK : B.Contains (Spec (.of k)) := by
-    have hb : ((BigFppfOver.toScheme B integerBase hZ).obj U).size < B.cutoff := U.left.property
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
+    have hb : (Scheme.size ((BigFppfOver.toScheme B integerBase hZ).obj U)) < B.cutoff := U.left.property
     rwa [Scheme.size_congr i] at hb
   let V : BigFppfOver B integerBase hZ := (schemeOverIntegers B).obj (B.obj hK)
   let f : V ⟶ U := Over.homMk (B.inclusion.preimage i.inv)
-    (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   obtain ⟨F, α, hα⟩ := (curvesFiberedCategory B hZ).isFiberedInGroupoids.exists_lift f y hy
   have hF : F.base = V := IsHomLift.domain_eq (curvesFiberedCategory B hZ).val.p f α
   obtain ⟨P, φ, hPb, hφ⟩ :=
@@ -246,3 +248,4 @@ theorem isSurjectiveOnObjects_polarizedCurvesSquare_snd
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -15,9 +15,10 @@ closed subscheme of `Spec R`. These open subfunctors cover the sheaf, so it is r
 Fitting stratum of the chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -196,7 +197,7 @@ theorem nonempty_chartAt_X_equiv (x : X) (i : ℤ) :
 universally of bottom rank `r` Zariski locally. -/
 instance isLocallySurjective_sigmaDesc_stratumHom :
     Presheaf.IsLocallySurjective Scheme.zariskiTopology
-      (Sigma.desc fun x : X => (chartAt hE b htor x).stratumHom r) where
+      (Limits.Sigma.desc fun x : X => (chartAt hE b htor x).stratumHom r) where
   imageSieve_mem {T} s := by
     set t := s.val
     have ht : IsUniversallyFreeBottom E a r t := s.property
@@ -211,7 +212,7 @@ instance isLocallySurjective_sigmaDesc_stratumHom :
       (t.base (show T from y))).app _ u, ?_⟩
     change ((Sigma.ι (fun x : X => yoneda.obj ((chartAt hE b htor x).stratum r).left)
       (t.base (show T from y)) ≫
-        Sigma.desc fun x : X => (chartAt hE b htor x).stratumHom r).app _) u = _
+        Limits.Sigma.desc fun x : X => (chartAt hE b htor x).stratumHom r).app _) u = _
     rw [Sigma.ι_comp_desc]
     exact Subtype.ext hu
 
@@ -259,7 +260,7 @@ theorem exists_iso_of_forall_factorsThrough_iff {A A' B : Scheme.{u}} (m : A ⟶
 theorem exists_iso_pullback_snd_stratum {Z : Scheme.{u}} (j : Z ⟶ X) [Mono j]
     (hj : ∀ (Y : Scheme.{u}) (f : Y ⟶ X), (∃ g : Y ⟶ Z, g ≫ j = f) ↔
       IsUniversallyFreeBottom E a r f) (c : Chart E a) :
-    ∃ e : pullback j c.ι ≅ (c.stratum r).left,
+    ∃ e : Limits.pullback j c.ι ≅ (c.stratum r).left,
       e.hom ≫ (c.stratum r).hom = pullback.snd j c.ι := by
   have := isImmersion_fittingRankStratum c.dualCoker r
   refine exists_iso_of_forall_factorsThrough_iff _ _ fun T t => ?_
@@ -317,3 +318,4 @@ end Glue
 end AlgebraicGeometry.BottomRankStratum
 
 end
+end Stacks

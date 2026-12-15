@@ -46,18 +46,20 @@ is the one induced by `Equivalence.commShiftInverse`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
 namespace HomotopyCategory
 
-variable (A : Type u) [Category.{v} A] [Abelian A]
+variable (A : Type u) [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
-open Limits ZeroObject Pretriangulated in
+open _root_.CategoryTheory.Limits ZeroObject _root_.CategoryTheory.Pretriangulated in
 instance : (minusProjective A).ContainsZero where
   exists_zero :=
-    ⟨(HomotopyCategory.quotient _ _).obj 0, Functor.map_isZero _ (isZero_zero _),
+    ⟨(HomotopyCategory.quotient _ _).obj 0, CategoryTheory.Functor.map_isZero _ (isZero_zero _),
       ⟨0, (inferInstance : (0 : CochainComplex A ℤ).IsStrictlyLE 0)⟩, fun i ↦
         ((HomologicalComplex.eval A (ComplexShape.up ℤ) i).map_isZero (isZero_zero _)).projective⟩
 
@@ -67,10 +69,10 @@ instance : (minusProjective A).IsStableUnderShift ℤ where
         obtain ⟨K : CochainComplex _ _, rfl⟩ := K.quotient_obj_surjective
         obtain ⟨⟨q, hq⟩, hproj⟩ := hK
         have : K.IsStrictlyLE q := hq
-        rw [ObjectProperty.prop_shift_iff, HomotopyCategory.shift_quotient_obj]
+        rw [CategoryTheory.ObjectProperty.prop_shift_iff, HomotopyCategory.shift_quotient_obj]
         exact ⟨⟨q - n, K.isStrictlyLE_shift q n (q - n) (by lia)⟩, fun i ↦ hproj (i + n)⟩ }
 
-open Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 instance : (minusProjective A).IsTriangulatedClosed₃ where
   ext₃' T hT h₁ h₂ := by
     obtain ⟨⟨n₁, _⟩, h₁⟩ := h₁
@@ -79,8 +81,8 @@ instance : (minusProjective A).IsTriangulatedClosed₃ where
       (HomotopyCategory.quotient _ _).map_surjective T.mor₁
     refine ⟨_, ⟨⟨max (n₁ - 1) n₂, ?_⟩, fun i ↦ ?_⟩,
       ⟨Triangle.π₃.mapIso (isoTriangleOfIso₁₂ T _ hT
-        (HomotopyCategory.mappingCone_triangleh_distinguished f) (Iso.refl _) (Iso.refl _)
-        ((Category.comp_id _).trans (hf.symm.trans (Category.id_comp _).symm)))⟩⟩
+        (HomotopyCategory.mappingCone_triangleh_distinguished f) (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _)
+        ((CategoryTheory.Category.comp_id _).trans (hf.symm.trans (CategoryTheory.Category.id_comp _).symm)))⟩⟩
     · rw [CochainComplex.isStrictlyLE_iff]
       intro i hi
       exact (CochainComplex.mappingCone.isZero_X_iff f i).2
@@ -88,7 +90,7 @@ instance : (minusProjective A).IsTriangulatedClosed₃ where
           CochainComplex.isZero_of_isStrictlyLE T.obj₂.as n₂ _ (by lia)⟩
     · have := h₁ (i + 1)
       have := h₂ i
-      exact Projective.of_iso (HomologicalComplex.homotopyCofiber.XIsoBiprod f i (i + 1) rfl).symm
+      exact CategoryTheory.Projective.of_iso (HomologicalComplex.homotopyCofiber.XIsoBiprod f i (i + 1) rfl).symm
         inferInstance
 
 /-- The bounded above complexes of projective objects form a triangulated subcategory of the
@@ -116,11 +118,11 @@ and `P ⊆ A` is the additive subcategory of projectives, then `D⁻(A) ≅ K⁻
 categories: the canonical functor `K⁻(P) ⥤ D⁻(A)` is an equivalence of categories and a
 triangulated functor. -/
 @[stacks 03T6 "(4) in full: D⁻(A) ≅ K⁻(P) as triangulated categories"]
-theorem isEquivalence_toDerivedMinus_and_isTriangulated [EnoughProjectives A] :
+theorem isEquivalence_toDerivedMinus_and_isTriangulated [CategoryTheory.EnoughProjectives A] :
     (toDerivedMinus A).IsEquivalence ∧ (toDerivedMinus A).IsTriangulated :=
   ⟨isEquivalence_toDerivedMinus A, inferInstance⟩
 
-variable [EnoughProjectives A]
+variable [CategoryTheory.EnoughProjectives A]
 
 /-- The equivalence `K⁻(Proj A) ≌ D⁻(A)` whose functor is the canonical functor
 `toDerivedMinus`. -/
@@ -152,10 +154,11 @@ equivalence: both it and its quasi-inverse are triangulated functors. -/
 @[stacks 03T6 "(4): K⁻(P) ≌ D⁻(A) is an equivalence of triangulated categories"]
 theorem isTriangulated_toDerivedMinusEquivalence :
     (toDerivedMinusEquivalence A).IsTriangulated :=
-  Equivalence.IsTriangulated.mk' _ (inferInstanceAs (toDerivedMinus A).IsTriangulated)
+  CategoryTheory.Equivalence.IsTriangulated.mk' _ (inferInstanceAs (toDerivedMinus A).IsTriangulated)
 
 end MinusProjective
 
 end HomotopyCategory
 
 end CategoryTheory
+end Stacks

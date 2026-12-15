@@ -58,9 +58,10 @@ identification with `Sheaf.H` is `Stacks.Thickenings.sheafCohomologyOneExtEquiv`
 
 @[expose] public section
 
+namespace Stacks
 universe u w
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 namespace TopologicalSpace.DimensionFunction
 
@@ -244,3 +245,4 @@ theorem nonempty_dimensionFunction_iff_dimensionObstructionExt_eq_zero
     (iso_hom_apply_eq_zero_iff _ _).symm
 
 end TopologicalSpace.DimensionFunction
+end Stacks

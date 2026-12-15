@@ -60,15 +60,17 @@ clause (4).
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06VE (4) for the second functor of the lemma.**  The functor
 `QCoh(𝒪_S) ⥤ Mod(S_étale, 𝒪)`, `𝓕 ↦ 𝓕^a`, is right exact: the inclusion of the quasi-coherent
@@ -77,7 +79,7 @@ right exact because it is a left adjoint. -/
 @[stacks 06VE "part (4), small site at τ = étale"]
 public theorem preservesFiniteColimits_associatedModuleQcoh :
     PreservesFiniteColimits (AlgebraicGeometry.SmallEtale.associatedModuleQcoh B S hS) := by
-  have := ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have := CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
     (SheafOfModules.isQuasicoherent S.ringCatSheaf)
   have : PreservesFiniteColimits (associatedModuleOfSheaf B S hS) :=
     ⟨fun _ _ _ => preservesColimitsOfShape_associatedModuleOfSheaf B S hS _⟩
@@ -94,7 +96,7 @@ the exactness assertion of Stacks 08H8. -/
 @[stacks 06VE "part (5), left exactness half"]
 public theorem preservesFiniteLimits_associatedModuleQcoh :
     PreservesFiniteLimits (associatedModuleQcoh B S hS) := by
-  have := ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
+  have := CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass
     (SheafOfModules.isQuasicoherent S.ringCatSheaf)
   exact Limits.comp_preservesFiniteLimits
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (associatedModuleOfSheaf B S hS)
@@ -113,3 +115,4 @@ public theorem shortExact_map_associatedModuleQcoh
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

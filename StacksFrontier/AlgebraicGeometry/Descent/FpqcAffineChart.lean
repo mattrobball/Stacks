@@ -83,15 +83,17 @@ special shape of the covering consumed by Stacks 041Z needs.
 * [Stacks Project, Tag 041Z](https://stacks.math.columbia.edu/tag/041Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The affine chart of a finite fpqc covering -/
 
@@ -112,23 +114,23 @@ covering-level half of the disjoint union step of Stacks 0APL; the sheaf-conditi
 which consumes the cofan returned here. -/
 @[sga "3 IV 6.3.1" "footnote (58), i = 1"]
 theorem exists_affine_chart_of_finite_fpqc
-    {Z : BigFppfOver B S hS} (hZ : IsAffine ((toScheme B S hS).obj Z))
+    {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj Z))
     {ι : Type v} [Finite ι] (W : ι → BigFppfOver B S hS) (w : ∀ i, W i ⟶ Z)
-    (hWaff : ∀ i, IsAffine ((toScheme B S hS).obj (W i)))
+    (hWaff : ∀ i, AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (W i)))
     (hmem : Presieve.ofArrows W w ∈
-      Scheme.fpqcPrecoverage.comap (toScheme B S hS) Z) :
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (toScheme B S hS) Z) :
     ∃ (c : BigFppfOver B S hS) (inj : ∀ i, W i ⟶ c) (q : c ⟶ Z),
       Nonempty (IsColimit (Cofan.mk c inj)) ∧
-      IsAffine ((toScheme B S hS).obj c) ∧
-      Surjective ((toScheme B S hS).map q) ∧
-      Flat ((toScheme B S hS).map q) ∧
-      QuasiCompact ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.IsAffine ((toScheme B S hS).obj c) ∧
+      AlgebraicGeometry.Surjective ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.Flat ((toScheme B S hS).map q) ∧
+      AlgebraicGeometry.QuasiCompact ((toScheme B S hS).map q) ∧
       ∀ i, inj i ≫ q = w i := by
   set G := toScheme B S hS with hG
   have hc : IsColimit (Cofan.mk (∐ W) (Sigma.ι W)) := coproductIsCoproduct W
   obtain ⟨e, he⟩ := exists_iso_sigma_of_isColimit_cofan W hc
-  have hWaff' (i : ι) : IsAffine (G.obj (W i)) := hWaff i
-  have hcaff : IsAffine (G.obj (∐ W)) := IsAffine.of_isIso e.inv
+  have hWaff' (i : ι) : AlgebraicGeometry.IsAffine (G.obj (W i)) := hWaff i
+  have hcaff : AlgebraicGeometry.IsAffine (G.obj (∐ W)) := AlgebraicGeometry.IsAffine.of_isIso e.inv
   -- the comparison isomorphism identifies `G.map (Sigma.desc w)` with the coproduct descent
   have hgdesc : e.hom ≫ G.map (Sigma.desc w) = Sigma.desc fun i ↦ G.map (w i) := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
@@ -137,27 +139,27 @@ theorem exists_affine_chart_of_finite_fpqc
     exact congrArg G.map hfac
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hmem
   obtain ⟨-, hfl⟩ := hmem
-  obtain ⟨hjs, hwflat⟩ := (Scheme.ofArrows_mem_precoverage_iff _).mp hfl
-  have _hfri : MorphismProperty.RespectsIso (@Flat.{u}) :=
+  obtain ⟨hjs, hwflat⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mp hfl
+  have _hfri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _hsri : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have _hsri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   -- an iso-stable property passes from the coproduct descent to `G.map (Sigma.desc w)`
-  have transport (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+  have transport (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
       (h : P (Sigma.desc fun i ↦ G.map (w i))) : P (G.map (Sigma.desc w)) := by
     rw [← hgdesc] at h
     exact (P.cancel_left_of_respectsIso e.hom _).mp h
-  have hflat : Flat (G.map (Sigma.desc w)) := by
-    have hw (i : ι) : Flat (G.map (w i)) := hwflat i
-    exact transport (@Flat.{u}) inferInstance
-  have hsurj : Surjective (G.map (Sigma.desc w)) := by
-    refine transport (@Surjective.{u}) ⟨fun y ↦ ?_⟩
+  have hflat : AlgebraicGeometry.Flat (G.map (Sigma.desc w)) := by
+    have hw (i : ι) : AlgebraicGeometry.Flat (G.map (w i)) := hwflat i
+    exact transport (@AlgebraicGeometry.Flat.{u}) inferInstance
+  have hsurj : AlgebraicGeometry.Surjective (G.map (Sigma.desc w)) := by
+    refine transport (@AlgebraicGeometry.Surjective.{u}) ⟨fun y ↦ ?_⟩
     obtain ⟨i, z, hzy⟩ := hjs y
     refine ⟨Sigma.ι (fun i ↦ G.obj (W i)) i z, ?_⟩
-    rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
     exact hzy
   have hZ' := hZ
-  have hqc : QuasiCompact (G.map (Sigma.desc w)) := inferInstance
+  have hqc : AlgebraicGeometry.QuasiCompact (G.map (Sigma.desc w)) := inferInstance
   exact ⟨∐ W, Sigma.ι W, Sigma.desc w, ⟨hc⟩, hcaff, hsurj, hflat, hqc,
     fun i ↦ Sigma.ι_comp_desc _ _⟩
 
@@ -182,31 +184,32 @@ the site. Only the two fields `AlgebraicGeometry.BigFppfSite.aleph0_lt_cutoff` a
 cutoff is used. -/
 theorem exists_bigFppfOver_Spec_of_injective_appTop
     {a v : BigFppfOver B S hS}
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hv : IsAffine ((BigFppfOver.toScheme B S hS).obj v))
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hv : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj v))
     {C : CommRingCat.{u}} (k : Γ((BigFppfOver.toScheme B S hS).obj a, ⊤) ⟶ C)
     {p : C ⟶ Γ((BigFppfOver.toScheme B S hS).obj v, ⊤)} (hp : Function.Injective p.hom) :
     ∃ (b : BigFppfOver B S hS) (i : b ⟶ a)
-      (ε : (BigFppfOver.toScheme B S hS).obj b ≅ Spec C),
-      ε.hom ≫ Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv =
+      (ε : (BigFppfOver.toScheme B S hS).obj b ≅ AlgebraicGeometry.Spec C),
+      ε.hom ≫ AlgebraicGeometry.Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv =
         (BigFppfOver.toScheme B S hS).map i := by
   have _ := ha
   have _ := hv
-  have hmk : Cardinal.mk C ≤ ((BigFppfOver.toScheme B S hS).obj v).size ^ ℵ₀ := by
+  have hmk : Cardinal.mk C ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj v)) ^ ℵ₀ := by
     refine le_trans (le_trans (Cardinal.mk_le_of_injective hp) (le_max_right ℵ₀ _)) ?_
     rw [← Scheme.size_of_isAffine ((BigFppfOver.toScheme B S hS).obj v)]
     exact self_le_power _ one_le_aleph0
-  have hsize : (Spec C).size < B.cutoff :=
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec C)) < B.cutoff :=
     Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit C v.left.property hmk
-  exact ⟨Over.mk (Y := (⟨Spec C, hsize⟩ : B.Schemes))
-      (ObjectProperty.homMk ((Spec.map k ≫
+  exact ⟨Over.mk (Y := (⟨AlgebraicGeometry.Spec C, hsize⟩ : B.Schemes))
+      (ObjectProperty.homMk ((AlgebraicGeometry.Spec.map k ≫
         ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫ a.hom.hom)),
     Over.homMk
       (ObjectProperty.homMk
-        (Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv))
+        (AlgebraicGeometry.Spec.map k ≫ ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv))
       (by apply ObjectProperty.hom_ext; rfl),
     Iso.refl _, Category.id_comp _⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

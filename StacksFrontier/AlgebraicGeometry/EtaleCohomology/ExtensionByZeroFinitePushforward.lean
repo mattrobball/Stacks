@@ -78,13 +78,15 @@ its naturality proved rather than carried.
 * [Stacks Project, Tag 0959](https://stacks.math.columbia.edu/tag/0959)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   (U : SmallEtale B X.obj X.property) (V : SmallEtale B Y.obj Y.property)
@@ -135,8 +137,8 @@ at `F` is then the adjoint of an identification of `g_*F` with the restriction o
 to `V`, which the uniqueness characterisation of extension by zero turns into an
 isomorphism. -/
 public theorem isIso_extensionByZeroFinitePushforwardComparison
-    [IsOpenImmersion (B.inclusion.map U.obj.hom)]
-    [IsOpenImmersion (B.inclusion.map V.obj.hom)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map U.obj.hom)]
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.obj.hom)]
     (hbc : abelianRestriction B X.obj X.property U ⋙
         B.smallPushforward g AddCommGrpCat.{u + 1} ≅
       B.smallPushforward f AddCommGrpCat.{u + 1} ⋙
@@ -171,3 +173,4 @@ public theorem isIso_extensionByZeroFinitePushforwardComparison
 end AlgebraicGeometry
 
 end
+end Stacks

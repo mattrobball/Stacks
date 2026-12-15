@@ -38,7 +38,8 @@ transport, and `Shrink` performs it.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.FiniteProjectiveModule
 
@@ -233,7 +234,7 @@ public theorem projection_isCofiberedInGroupoids
     letI := 𝓕.category
     IsCofiberedInGroupoids 𝓕.projection := by
   let := 𝓕.category
-  change (𝓕.projection.op).IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids (𝓕.projection.op))
   constructor
   · intro V U f x hx
     let X := x.unop
@@ -356,3 +357,4 @@ public theorem projection_isCofiberedInGroupoids
 end Family
 
 end Deformation.Examples.FiniteProjectiveModule
+end Stacks

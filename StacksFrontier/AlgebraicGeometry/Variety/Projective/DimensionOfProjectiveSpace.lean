@@ -48,13 +48,15 @@ The ring and the module are taken in a single universe, as the coordinate compar
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -136,3 +138,4 @@ theorem topologicalKrullDim_add_two_le_of_two_le_codimension [FiniteDimensional 
 end AlgebraicGeometry
 
 end
+end Stacks

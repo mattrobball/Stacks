@@ -82,13 +82,15 @@ is required: `SheafOfModules.detectsRange_of_baseChangeEquiv` relates the given 
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe w u v r m
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -203,3 +205,4 @@ theorem surjective_val_app_of_epi_of_detectsRange {T : C} {P N : SheafOfModules.
 end SheafOfModules
 
 end
+end Stacks

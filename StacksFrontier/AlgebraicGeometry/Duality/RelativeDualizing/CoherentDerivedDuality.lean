@@ -208,14 +208,14 @@ theorem derivedSheafHomBidualMap_naturality
       derivedSheafHomBidualMap Rc K L ≫
         (derivedSheafHomInto Rc K).map (((derivedSheafHomInto Rc K).map f.op).op) := by
   have h₁ : derivedSheafHomMap Rc (𝟙 K) (𝟙 K) = 𝟙 (((derivedSheafHom Rc).obj (op K)).obj K) :=
-    RingedSite.derivedSheafHomMap_id (ringedSite Rc) (derivedInternalHom Rc) K K
+    AlgebraicGeometry.RingedSite.derivedSheafHomMap_id (ringedSite Rc) (derivedInternalHom Rc) K K
   have h₂ : derivedTensorMap Rc (𝟙 (((derivedSheafHom Rc).obj (op K)).obj K)) f =
       ((derivedSheafHom Rc).obj (op K)).obj K ◁ f :=
-    RingedSite.derivedTensorMap_id_left (ringedSite Rc)
+    AlgebraicGeometry.RingedSite.derivedTensorMap_id_left (ringedSite Rc)
       (canonicalDerivedTensorProduct (ringedSite Rc)) _ f
   have h₃ : ∀ {A B : DerivedCategory (StructureSheafModules Rc)} (a : A ⟶ B),
       derivedSheafHomMap Rc a (𝟙 K) = (derivedSheafHomInto Rc K).map a.op := fun a =>
-    RingedSite.derivedSheafHomMap_id_right (ringedSite Rc) (derivedInternalHom Rc) a K
+    AlgebraicGeometry.RingedSite.derivedSheafHomMap_id_right (ringedSite Rc) (derivedInternalHom Rc) a K
   have hev := derivedSheafHomEvaluation_natural Rc f (𝟙 K) (𝟙 K)
   rw [h₁, h₂, h₃, h₃] at hev
   dsimp only [derivedSheafHomBidualMap]

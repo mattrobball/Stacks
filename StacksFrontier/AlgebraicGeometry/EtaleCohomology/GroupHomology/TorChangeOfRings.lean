@@ -331,7 +331,7 @@ theorem coinflationDual_zero (N : FiniteTypeContinuousModule.{0, w, w} Λ Q) :
       (CharacterModule.moduleCatDualFunctor Λ).map ((coinvariantsProjection Λ π).app N).op ≫
         ((restrictedCohomologyZeroDualIso Λ (ContinuousMonoidHom.id Q')).app
           (Opposite.op ((finiteTypeContinuousModuleRes.{0, w, w} Λ π).obj N))).inv := by
-  rw [coinflationDual, inflation, DeltaFunctor.IsUniversal.lift_app_zero]
+  rw [coinflationDual, inflation, CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero]
   have h₁ := (cohomologyDeltaZeroIso Λᵐᵒᵖ Q).inv_hom_id_app
     ((finiteTypeContinuousModuleDual.{0, w, w} Λ Q).obj (Opposite.op N))
   have h₂ := (cohomologyDeltaZeroIso Λᵐᵒᵖ Q').inv.naturality (resDualHom π N)

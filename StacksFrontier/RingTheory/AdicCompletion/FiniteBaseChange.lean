@@ -55,6 +55,7 @@ proved here.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 open IsLocalRing
@@ -94,6 +95,7 @@ noncomputable instance unique_primesOver_maximalIdeal (A A' : Type*) [CommRing A
 end IsLocalRing
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- **Completion commutes with finite base change over a local ring.**
 
@@ -173,3 +175,4 @@ theorem isLocalRing_integralClosure_of_isPurelyInseparable
     intro R hR
     rw [← hR.isPrime.pow_mem_iff_mem (q ^ n) (hqpos n), hx, ← Ideal.mem_comap, hcon R hR]
   rw [e Q hQ, e P hP]
+end Stacks

@@ -44,19 +44,21 @@ Deligne–Mumford, which is the first conjunct of each of conditions (1) and (2)
 * [Stacks Project, Tag 0CIY](https://stacks.math.columbia.edu/tag/0CIY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism étale in the relative sense of Stacks 03YK is unramified in that sense. -/
 theorem hasRelativeProperty_unramified_of_isRelativelyEtale
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {g : 𝒜 ⟶ ℬ}
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} {g : 𝒜 ⟶ ℬ}
     (hg : IsRelativelyEtale B S hS g)
     (hgrep : IsRepresentableByAlgebraicSpaces B S hS g.hom) :
     haveI : (Space.unramifiedMorphismProperty B S hS).IsStableUnderBaseChange :=
@@ -96,7 +98,7 @@ theorem isLocallyOfFinitePresentation_of_isRelativelyEtale {𝒜 : AlgebraicStac
       (isRelativelySmooth_of_isRelativelyEtale B S hS t.hom ht)
       (Space.isLocallyOfFinitePresentation_id B S hS hT))
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 include hZ in
 /-- Let `f : 𝒳 ⟶ 𝒴` be a 1-morphism of algebraic stacks over `S`, let `W` be an algebraic space
@@ -138,3 +140,4 @@ theorem isDM_of_surjectiveEtalePresentation_flatBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

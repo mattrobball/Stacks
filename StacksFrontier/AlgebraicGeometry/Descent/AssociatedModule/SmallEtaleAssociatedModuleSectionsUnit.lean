@@ -49,15 +49,17 @@ about the abelian presheaf underlying `𝓕^a` itself.
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- On the small étale site, `𝓕^a` is the pullback-sections presheaf of Stacks 03DS, with no
 sheafification: Stacks 070S identifies `𝓕^a` with the sheafification of that presheaf, which is
@@ -98,3 +100,4 @@ public theorem associatedModulePresheafIso_hom_naturality (F : S.Modules) [F.IsQ
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

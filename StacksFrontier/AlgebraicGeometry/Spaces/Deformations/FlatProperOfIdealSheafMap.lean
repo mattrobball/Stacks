@@ -32,15 +32,17 @@ isomorphism. This file records the two forms in which the step is consumed:
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Flatness, properness and finite presentation are invariant under composition with
 isomorphisms on both sides**: `e ≫ t ≫ e'` has the three properties when `t` has them, as
@@ -95,3 +97,4 @@ theorem isFlat_isProper_isFinitePresentation_of_isIso_modulePullback_map_idealSh
 end AlgebraicGeometry.Space
 
 end
+end Stacks

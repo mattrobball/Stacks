@@ -96,7 +96,7 @@ functor between them.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.FilteredComplex
 open Stacks.Cohomology.HypercohomologyEdge
 
@@ -113,7 +113,7 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 /-- Sheaves of `O_X`-modules on a ringed space form a Grothendieck abelian category. -/
 local instance isGrothendieckAbelian_structureSheafModules :
     IsGrothendieckAbelian.{u} (StructureSheafModules Rc) :=
-  _root_.SheafOfModules.isGrothendieckAbelianU.{u, u, u} (structureSheaf Rc)
+  isGrothendieckAbelianU.{u, u, u} (structureSheaf Rc)
 
 /-! ### The Ext sheaves -/
 

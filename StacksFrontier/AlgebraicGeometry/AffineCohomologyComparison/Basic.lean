@@ -93,7 +93,7 @@ variable {A B C : Type*} [Category* A] [Category* B] [Category* C]
 /-- **The right derived functor of `F` at an `F`-acyclic object.** Right acyclicity of `X` says
 precisely that the unit of `RF` is invertible at `X[0]`, and the source of that unit is
 `F(X)[0]`. -/
-public def rightDerivedFunctorPlusObjSingleIso (X : A) (hX : F.rightAcyclic X) :
+public def rightDerivedFunctorPlusObjSingleIso (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) :
     F.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj X) ≅
       (DerivedCategory.Plus.singleFunctor B 0).obj (F.obj X) :=
   haveI : IsIso (F.rightDerivedFunctorPlusUnith.app
@@ -114,19 +114,19 @@ public def rightDerivedFunctorPlusObjSingleIso (X : A) (hX : F.rightAcyclic X) :
       (HomotopyCategory.Plus.quasiIso A) F.rightDerivedFunctorPlus
       F.rightDerivedFunctorPlusUnith]
     infer_instance
-  F.rightDerivedFunctorPlus.mapIso ((Functor.singleFunctorPlusIsoCompQh 0).app X) ≪≫
+  F.rightDerivedFunctorPlus.mapIso ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app X) ≪≫
     (asIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X))).symm ≪≫
-    F.mapSingleFunctorCompQhIso.app X
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso F).app X
 
 /-- **The collapse of the right derived functor of a composite at an acyclic object**, in the
 `ℤ`-indexed form. If `F` carries injective objects to `G`-acyclic objects — the hypothesis of
 [Stacks, Tag 015M] — and if `X` is right acyclic for `F`, then
 `R^n (G ∘ F)(X) ≅ R^n G (F X)`. -/
 public def rightDerivedPlusCollapseIso
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
-    (X : A) (hX : F.rightAcyclic X) (n : ℤ) :
-    ((F ⋙ G).rightDerivedPlus n).obj X ≅ (G.rightDerivedPlus n).obj (F.obj X) :=
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) (n : ℤ) :
+    ((CategoryTheory.Functor.rightDerivedPlus (F ⋙ G) n)).obj X ≅ ((CategoryTheory.Functor.rightDerivedPlus G n)).obj (F.obj X) :=
   (DerivedCategory.Plus.homologyFunctor C n).mapIso
     ((Stacks.Cohomology.DerivedPushforwardSections.compIso F G hFG).app
         ((DerivedCategory.Plus.singleFunctor A 0).obj X) ≪≫
@@ -135,8 +135,8 @@ public def rightDerivedPlusCollapseIso
 /-- **The collapse of the right derived functor of a composite at an acyclic object**, for
 Mathlib's `ℕ`-indexed right derived functors. -/
 public def rightDerivedCollapseIso
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
-    (X : A) (hX : F.rightAcyclic X) (n : ℕ) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) (n : ℕ) :
     ((F ⋙ G).rightDerived n).obj X ≅ (G.rightDerived n).obj (F.obj X) :=
   (Stacks.DerivedIndexing.rightDerivedIso (F ⋙ G) n).app X ≪≫
     rightDerivedPlusCollapseIso F G hFG X hX n ≪≫
@@ -155,7 +155,7 @@ direct image along an affine morphism: the higher direct images vanish, and the 
 preserves finite limits, being a right adjoint. -/
 public theorem rightAcyclic_pushforward_of_isAffineHom
     [AlgebraicGeometry.IsAffineHom f] (F : X.Modules) [F.IsQuasicoherent] :
-    (AlgebraicGeometry.Scheme.Modules.pushforward f).rightAcyclic F := by
+    (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.Scheme.Modules.pushforward f) F) := by
   refine (Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat
     (AlgebraicGeometry.Scheme.Modules.pushforward f) F).2 fun n hn => ?_
   exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n F).2
@@ -166,8 +166,8 @@ public theorem rightAcyclic_pushforward_of_isAffineHom
 injective module has right acyclic global sections. No hypothesis on `f` is used. -/
 public theorem rightAcyclic_moduleGlobalSections_pushforward_obj
     (I : X.Modules) (hI : Injective I) :
-    (moduleGlobalSections S).rightAcyclic
-      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (moduleGlobalSections S)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj I)) :=
   @Stacks.Cohomology.PushforwardAcyclic.pushforward_injective_rightAcyclic _ _
     (asRingedSpaceHom f) I hI ⊤
 

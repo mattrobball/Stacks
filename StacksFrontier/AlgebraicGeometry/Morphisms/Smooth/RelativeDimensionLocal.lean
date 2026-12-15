@@ -45,35 +45,37 @@ comparisons of fibre dimensions.
 * [Stacks Project, Tag 04QZ](https://stacks.math.columbia.edu/tag/04QZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `f` restricted to an open `U` is smooth of relative dimension `n`, then the fibre of `f`
 through any point of `U` has dimension `n` at that point. -/
-theorem fiberDimensionAt_eq_of_smoothOfRelativeDimension_ι {n : ℕ} {X Y : Scheme.{u}}
-    (f : X ⟶ Y) {U : X.Opens} [SmoothOfRelativeDimension n (U.ι ≫ f)] (x : U) :
+theorem fiberDimensionAt_eq_of_smoothOfRelativeDimension_ι {n : ℕ} {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) {U : X.Opens} [AlgebraicGeometry.SmoothOfRelativeDimension n (U.ι ≫ f)] (x : U) :
     topologicalKrullDimAt (f.fiber (f (U.ι x))) (f.asFiber (U.ι x)) = (n : WithBot ℕ∞) :=
   (fiberDimensionAt_comp_openImmersion U.ι f x).symm.trans
     (fiberDimensionAt_eq_of_smoothOfRelativeDimension (U.ι ≫ f) n x)
 
 /-- If `f` restricted to an open `U` is smooth and the fibres of `f` have dimension `n` at every
 point of `U`, then `f` restricted to `U` is smooth of relative dimension `n`. -/
-theorem smoothOfRelativeDimension_ι_of_fiberDimensionAt_eq {n : ℕ} {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (U : X.Opens) [Smooth (U.ι ≫ f)]
+theorem smoothOfRelativeDimension_ι_of_fiberDimensionAt_eq {n : ℕ} {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (U : X.Opens) [AlgebraicGeometry.Smooth (U.ι ≫ f)]
     (h : ∀ x : U, topologicalKrullDimAt (f.fiber (f (U.ι x))) (f.asFiber (U.ι x)) =
       (n : WithBot ℕ∞)) :
-    SmoothOfRelativeDimension n (U.ι ≫ f) :=
+    AlgebraicGeometry.SmoothOfRelativeDimension n (U.ι ≫ f) :=
   Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq _ n fun x =>
     (fiberDimensionAt_comp_openImmersion U.ι f x).trans (h x)
 
 /-- A morphism with a point in its source is smooth of at most one relative dimension. -/
-theorem SmoothOfRelativeDimension.eq_of_smoothOfRelativeDimension {n m : ℕ} {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [SmoothOfRelativeDimension n f] [SmoothOfRelativeDimension m f] (x : X) :
+theorem SmoothOfRelativeDimension.eq_of_smoothOfRelativeDimension {n m : ℕ} {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.SmoothOfRelativeDimension n f] [AlgebraicGeometry.SmoothOfRelativeDimension m f] (x : X) :
     n = m := by
   have h := (fiberDimensionAt_eq_of_smoothOfRelativeDimension f n x).symm.trans
     (fiberDimensionAt_eq_of_smoothOfRelativeDimension f m x)
@@ -81,9 +83,9 @@ theorem SmoothOfRelativeDimension.eq_of_smoothOfRelativeDimension {n m : ℕ} {X
 
 /-- Two open neighbourhoods of a point on which a morphism is smooth of relative dimensions `n`
 and `m` force `n = m`. -/
-theorem smoothOfRelativeDimension_unique {n m : ℕ} {X Y : Scheme.{u}} (f : X ⟶ Y) {x : X}
+theorem smoothOfRelativeDimension_unique {n m : ℕ} {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {x : X}
     {U V : X.Opens} (hU : x ∈ U) (hV : x ∈ V)
-    (hn : SmoothOfRelativeDimension n (U.ι ≫ f)) (hm : SmoothOfRelativeDimension m (V.ι ≫ f)) :
+    (hn : AlgebraicGeometry.SmoothOfRelativeDimension n (U.ι ≫ f)) (hm : AlgebraicGeometry.SmoothOfRelativeDimension m (V.ι ≫ f)) :
     n = m := by
   have h := (fiberDimensionAt_eq_of_smoothOfRelativeDimension_ι (n := n) f (U := U)
     ⟨x, hU⟩).symm.trans (fiberDimensionAt_eq_of_smoothOfRelativeDimension_ι (n := m) f (U := V)
@@ -94,9 +96,9 @@ theorem smoothOfRelativeDimension_unique {n m : ℕ} {X Y : Scheme.{u}} (f : X �
 neighbourhood is the open and closed locus of [Stacks, Tag 02NM] where the fibre dimension is
 that of the point. (`AlgebraicGeometry.Smooth.exists_smoothOfRelativeDimension_nbhd` is the same
 statement in another file, whose imports are much heavier.) -/
-private theorem exists_smoothOfRelativeDimension_relativeDimensionOpen {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Smooth f]
-    (x : X) : ∃ (n : ℕ) (U : X.Opens), x ∈ U ∧ SmoothOfRelativeDimension n (U.ι ≫ f) :=
+private theorem exists_smoothOfRelativeDimension_relativeDimensionOpen {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
+    (x : X) : ∃ (n : ℕ) (U : X.Opens), x ∈ U ∧ AlgebraicGeometry.SmoothOfRelativeDimension n (U.ι ≫ f) :=
   ⟨relativeDimensionFunction f (isCohenMacaulay_fiber_of_smooth f) x,
     relativeDimensionOpen f (isCohenMacaulay_fiber_of_smooth f)
       (relativeDimensionFunction f (isCohenMacaulay_fiber_of_smooth f) x),
@@ -105,39 +107,39 @@ private theorem exists_smoothOfRelativeDimension_relativeDimensionOpen {X Y : Sc
 
 /-- Smoothness of relative dimension `n` is étale local on the source and the target. -/
 theorem isEtaleLocalOnSourceAndTarget_smoothOfRelativeDimension (n : ℕ) :
-    IsEtaleLocalOnSourceAndTarget (@SmoothOfRelativeDimension.{u} n) where
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.SmoothOfRelativeDimension.{u} n) where
   precomp := ⟨fun {X Y Z} i hi f hf => by
-    have : Etale i := hi
-    have : SmoothOfRelativeDimension n f := hf
-    have h : SmoothOfRelativeDimension (0 + n) (i ≫ f) := inferInstance
+    have : AlgebraicGeometry.Etale i := hi
+    have : AlgebraicGeometry.SmoothOfRelativeDimension n f := hf
+    have h : AlgebraicGeometry.SmoothOfRelativeDimension (0 + n) (i ≫ f) := inferInstance
     rwa [Nat.zero_add] at h⟩
   pullbackSnd_of_etale f hf g _ :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (self := smoothOfRelativeDimension_isStableUnderBaseChange n)
+      (self := AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange n)
       (IsPullback.of_hasPullback f g) hf
   iff_forall_exists_etale_neighborhood f := by
     refine ⟨fun hf x => ⟨_, _, 𝟙 _, 𝟙 _, f, x, inferInstance, inferInstance, rfl, by simp, hf⟩,
       fun H => ?_⟩
-    have : Smooth f := (isEtaleLocalOnSourceAndTarget_smooth.iff_forall_exists_etale_neighborhood
+    have : AlgebraicGeometry.Smooth f := (isEtaleLocalOnSourceAndTarget_smooth.iff_forall_exists_etale_neighborhood
       f).2 fun x => by
         obtain ⟨U, V, a, b, h, u, ha, hb, hu, hc, hh⟩ := H x
-        exact ⟨U, V, a, b, h, u, ha, hb, hu, hc, SmoothOfRelativeDimension.smooth n h⟩
+        exact ⟨U, V, a, b, h, u, ha, hb, hu, hc, AlgebraicGeometry.SmoothOfRelativeDimension.smooth n h⟩
     refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq f n fun x => ?_
     obtain ⟨U, V, a, b, h, u, ha, hb, hu, hc, hh⟩ := H x
     obtain ⟨m, W, hxW, hW⟩ := exists_smoothOfRelativeDimension_relativeDimensionOpen f x
-    have : Etale a := ha
-    have : Etale b := hb
-    have : SmoothOfRelativeDimension n h := hh
-    have : SmoothOfRelativeDimension 0 (a ∣_ W) :=
+    have : AlgebraicGeometry.Etale a := ha
+    have : AlgebraicGeometry.Etale b := hb
+    have : AlgebraicGeometry.SmoothOfRelativeDimension n h := hh
+    have : AlgebraicGeometry.SmoothOfRelativeDimension 0 (a ∣_ W) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (self := smoothOfRelativeDimension_isStableUnderBaseChange 0)
-        (isPullback_morphismRestrict a W).flip inferInstance
-    have h₁ : SmoothOfRelativeDimension (0 + m) ((a ∣_ W) ≫ W.ι ≫ f) := inferInstance
-    have h₂ : SmoothOfRelativeDimension (0 + (n + 0)) ((a ⁻¹ᵁ W).ι ≫ h ≫ b) := inferInstance
+        (self := AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange 0)
+        (AlgebraicGeometry.isPullback_morphismRestrict a W).flip inferInstance
+    have h₁ : AlgebraicGeometry.SmoothOfRelativeDimension (0 + m) ((a ∣_ W) ≫ W.ι ≫ f) := inferInstance
+    have h₂ : AlgebraicGeometry.SmoothOfRelativeDimension (0 + (n + 0)) ((a ⁻¹ᵁ W).ι ≫ h ≫ b) := inferInstance
     have e : (a ∣_ W) ≫ W.ι ≫ f = (a ⁻¹ᵁ W).ι ≫ h ≫ b := by
-      rw [← Category.assoc, morphismRestrict_ι, Category.assoc, hc]
+      rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc, hc]
     rw [e] at h₁
-    have hu' : u ∈ a ⁻¹ᵁ W := by rw [Scheme.Hom.mem_preimage, hu]; exact hxW
+    have hu' : u ∈ a ⁻¹ᵁ W := by rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, hu]; exact hxW
     have hmn := SmoothOfRelativeDimension.eq_of_smoothOfRelativeDimension
       ((a ⁻¹ᵁ W).ι ≫ h ≫ b) (n := 0 + m) (m := 0 + (n + 0)) ⟨u, hu'⟩
     simp only [Nat.zero_add, Nat.add_zero] at hmn
@@ -146,24 +148,24 @@ theorem isEtaleLocalOnSourceAndTarget_smoothOfRelativeDimension (n : ℕ) :
 
 /-- A nonempty scheme which is smooth of relative dimension `n` and locally quasi-finite over a
 base has `n = 0`. -/
-theorem SmoothOfRelativeDimension.eq_zero_of_locallyQuasiFinite {n : ℕ} {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [SmoothOfRelativeDimension n f] [LocallyQuasiFinite f] [Nonempty X] : n = 0 := by
+theorem SmoothOfRelativeDimension.eq_zero_of_locallyQuasiFinite {n : ℕ} {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.SmoothOfRelativeDimension n f] [AlgebraicGeometry.LocallyQuasiFinite f] [Nonempty X] : n = 0 := by
   let x : X := Classical.arbitrary X
-  have : DiscreteTopology (f.fiber (f x)) := IsLocallyArtinian.discreteTopology
+  have : DiscreteTopology (f.fiber (f x)) := AlgebraicGeometry.IsLocallyArtinian.discreteTopology
   have h := (fiberDimensionAt_eq_of_smoothOfRelativeDimension f n x).symm.trans
     (topologicalKrullDimAt_eq_zero_of_isIsolatedPoint _ (isOpen_discrete _))
   exact_mod_cast h
 
 /-- A flat morphism locally of finite presentation whose fibre over `y` is smooth of relative
 dimension `n` is smooth of relative dimension `n` near every point over `y`. -/
-theorem exists_smoothOfRelativeDimension_nbhd_of_fiber {n : ℕ} {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] [LocallyOfFinitePresentation f] (y : Y)
-    [SmoothOfRelativeDimension n (f.fiberToSpecResidueField y)] (x : X) (hx : f x = y) :
-    ∃ U : X.Opens, x ∈ U ∧ SmoothOfRelativeDimension n (U.ι ≫ f) := by
+theorem exists_smoothOfRelativeDimension_nbhd_of_fiber {n : ℕ} {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (y : Y)
+    [AlgebraicGeometry.SmoothOfRelativeDimension n (f.fiberToSpecResidueField y)] (x : X) (hx : f x = y) :
+    ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.SmoothOfRelativeDimension n (U.ι ≫ f) := by
   subst hx
   have hsq : IsPullback (f.fiberι (f x)) (f.fiberToSpecResidueField (f x)) f
       (Y.fromSpecResidueField (f x)) := IsPullback.of_hasPullback _ _
-  have : Smooth (f.fiberToSpecResidueField (f x)) := SmoothOfRelativeDimension.smooth n _
+  have : AlgebraicGeometry.Smooth (f.fiberToSpecResidueField (f x)) := AlgebraicGeometry.SmoothOfRelativeDimension.smooth n _
   -- the fibre dimension of `f` at `x` is `n`
   have hdx : topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = (n : WithBot ℕ∞) := by
     have h := (topologicalKrullDimAt_fiber_eq_of_isPullback hsq (f.asFiber x)).symm.trans
@@ -175,11 +177,11 @@ theorem exists_smoothOfRelativeDimension_nbhd_of_fiber {n : ℕ} {X Y : Scheme.{
   set O := f.smoothLocus with hO
   have hxO : x ∈ O := by
     have h := Scheme.Hom.smoothLocus_eq_preimage_of_isPullback hsq (Or.inl inferInstance)
-    rw [Scheme.Hom.smoothLocus_eq_top] at h
+    rw [AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top] at h
     have h' : f.asFiber x ∈ (f.fiberι (f x)) ⁻¹ᵁ f.smoothLocus := h ▸ trivial
-    rwa [Scheme.Hom.mem_preimage, f.fiberι_asFiber] at h'
-  have : Smooth (O.ι ≫ f) := by
-    rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq, ← hO,
+    rwa [AlgebraicGeometry.Scheme.Hom.mem_preimage, f.fiberι_asFiber] at h'
+  have : AlgebraicGeometry.Smooth (O.ι ≫ f) := by
+    rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff, ← AlgebraicGeometry.Scheme.Hom.preimage_smoothLocus_eq, ← hO,
       eq_top_iff]
     intro z _
     exact z.property
@@ -196,7 +198,7 @@ theorem exists_smoothOfRelativeDimension_nbhd_of_fiber {n : ℕ} {X Y : Scheme.{
   subst hmn
   have hle : O.ι ''ᵁ W ≤ O := O.ι_image_le W
   refine ⟨O.ι ''ᵁ W, ⟨⟨x, hxO⟩, hxW, rfl⟩, ?_⟩
-  have : Smooth ((O.ι ''ᵁ W).ι ≫ f) := by
+  have : AlgebraicGeometry.Smooth ((O.ι ''ᵁ W).ι ≫ f) := by
     rw [← X.homOfLE_ι hle, Category.assoc]
     infer_instance
   refine smoothOfRelativeDimension_ι_of_fiberDimensionAt_eq f _ fun z => ?_
@@ -208,3 +210,4 @@ theorem exists_smoothOfRelativeDimension_nbhd_of_fiber {n : ℕ} {X Y : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

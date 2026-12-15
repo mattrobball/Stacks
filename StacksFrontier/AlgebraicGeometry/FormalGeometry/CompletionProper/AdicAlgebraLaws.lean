@@ -82,10 +82,11 @@ category algebra of `AlgebraicGeometry.tensorSheafSwap_comp_tensorDescentApp` is
 * [Stacks Project, Tag 088F](https://stacks.math.columbia.edu/tag/088F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 open Stacks.Algebraization (HasProperSupport)
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.RelativeSpec.AlgebraSheaf (multiplication multiplication_tmul mulSection)
@@ -97,6 +98,7 @@ open Stacks.SheafOfModules.TensorPresentations (tensorSheafSwap tensorSheafSwap_
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
   Stacks.PullbackTensorCoherence.braidedCategory
@@ -106,7 +108,7 @@ attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
 /-- A morphism precomposed with the symmetry, on a local pure tensor, is the morphism on the
 swapped pure tensor. -/
-private theorem swap_comp_app_toTensorSheafSection {Y : Scheme.{u}} (E : Y.Modules) {F : Y.Modules}
+private theorem swap_comp_app_toTensorSheafSection {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules) {F : Y.Modules}
     (μ : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj (E)).obj (E)) ⟶ F)
     (U : Y.Opens) (x y : E.val.obj (.op U)) :
@@ -129,7 +131,7 @@ symmetry exchanges the two factors
 multiplication is the product of sections
 (`Stacks.RelativeSpec.AlgebraSheaf.multiplication_tmul`), and what remains is `mul_comm` in the
 commutative ring `A(U)`. -/
-public theorem tensorSheafSwap_comp_multiplication {W : Scheme.{u}} (A : AlgebraSheaf W) :
+public theorem tensorSheafSwap_comp_multiplication {W : AlgebraicGeometry.Scheme.{u}} (A : AlgebraSheaf W) :
     (tensorSheafSwap W.toRingedSpace (AlgebraSheaf.underlyingModule A)
           (AlgebraSheaf.underlyingModule A)).hom ≫ multiplication A =
       multiplication A := by
@@ -148,7 +150,7 @@ sheafification-unit image of a pure tensor, and the symmetry exchanges the two f
 the hypothesis applies directly. Nothing about `μ` is used beyond the hypothesis: it is stated
 over a variable scheme and a variable morphism, and the descent supplies the hypothesis
 separately. -/
-public theorem mulPresheafOfHom_comm {Y : Scheme.{u}} (E : Y.Modules)
+public theorem mulPresheafOfHom_comm {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules)
     (μ : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj (E)).obj (E)) ⟶ E)
     (hμ : (tensorSheafSwap Y.toRingedSpace E E).hom ≫ μ = μ)
@@ -186,16 +188,16 @@ Three inputs, and no others: the symmetry passes the comparison of [Stacks, Tag 
 absorbs it. Every scheme is a variable, so that the instantiation at the fibre product
 `AlgebraicGeometry.adicBaseChange A I f n` carries no
 `Stacks.SheafOfModules.TensorStalkRingedSpace.tensorSheafMap`. -/
-public theorem tensorSheafSwap_comp_tensorDescentApp {W W'' : Scheme.{u}} (w : W ⟶ W'')
-    (N : W''.Modules) {M : W.Modules} (ε : (Scheme.Modules.pullback w).obj N ⟶ M)
-    (δ : M ⟶ (Scheme.Modules.pullback w).obj N)
+public theorem tensorSheafSwap_comp_tensorDescentApp {W W'' : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ W'')
+    (N : W''.Modules) {M : W.Modules} (ε : (AlgebraicGeometry.Scheme.Modules.pullback w).obj N ⟶ M)
+    (δ : M ⟶ (AlgebraicGeometry.Scheme.Modules.pullback w).obj N)
     (mul : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨W.toRingedSpace.presheaf, W.toRingedSpace.IsSheaf⟩).obj (M)).obj (M)) ⟶ M)
     (hmul : (tensorSheafSwap W.toRingedSpace M M).hom ≫ mul = mul) :
-    (Scheme.Modules.pullback w).map (tensorSheafSwap W''.toRingedSpace N N).hom ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback w).map (tensorSheafSwap W''.toRingedSpace N N).hom ≫
         tensorDescentApp w N M ε δ mul =
       tensorDescentApp w N M ε δ mul :=
-  (congrArg (fun z => (Scheme.Modules.pullback w).map
+  (congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback w).map
         (tensorSheafSwap W''.toRingedSpace N N).hom ≫ z)
       (tensorDescentApp_eq w N M ε δ mul)).trans
     ((swapDescentChain (schemePullbackTensorIso_tensorSheafSwap w N N)
@@ -206,15 +208,15 @@ public theorem tensorSheafSwap_comp_tensorDescentApp {W W'' : Scheme.{u}} (w : W
 
 section Descent
 
-variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-  (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
+  (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
     AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
   (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
   (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
   (hBtrans : ∀ n, Nonempty
     ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-  (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+  (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
   (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
     (AlgebraSheaf.underlyingModule (B 0)))
   (P : Stacks.Algebraization.CoherentModulesProperOver f)
@@ -226,7 +228,7 @@ component `AlgebraicGeometry.adicAlgebraMulApp` of the descended multiplication 
 inverse image of the symmetry of the tensor square of the algebraization. The commutativity input
 is `AlgebraicGeometry.tensorSheafSwap_comp_multiplication` at `B n`. -/
 public theorem tensorSheafSwap_comp_adicAlgebraMulApp (n : ℕ) :
-    (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map
           (tensorSheafSwap X.toRingedSpace P.obj.obj P.obj.obj).hom ≫
         adicAlgebraMulApp A I f hpullback B hqc hBtrans hMcoh hM0 P e n =
       adicAlgebraMulApp A I f hpullback B hqc hBtrans hMcoh hM0 P e n :=
@@ -250,15 +252,15 @@ public theorem tensorSheafSwap_comp_hom_of_adicAlgebraMulApp
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (P.obj.obj)).obj
       (P.obj.obj)) ⟶ P.obj.obj)
     (hμ : ∀ n : ℕ,
-      (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
         adicAlgebraMulApp A I f hpullback B hqc hBtrans hMcoh hM0 P e n) :
     (tensorSheafSwap X.toRingedSpace P.obj.obj P.obj.obj).hom ≫ μ = μ :=
   (existsUnique_multiplication_of_adicAlgebraModuleSystem A I f hpullback B hqc hBtrans hMcoh
       hM0 P e h088F).unique
     (fun n =>
-      ((Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map_comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map_comp
             (tensorSheafSwap X.toRingedSpace P.obj.obj P.obj.obj).hom μ).trans
-        ((congrArg (fun z => (Scheme.Modules.pullback
+        ((congrArg (fun z => (AlgebraicGeometry.Scheme.Modules.pullback
                 (pullback.fst f (adicThickeningι A I n))).map
               (tensorSheafSwap X.toRingedSpace P.obj.obj P.obj.obj).hom ≫ z) (hμ n)).trans
           (tensorSheafSwap_comp_adicAlgebraMulApp A I f hpullback B hqc hBtrans hMcoh hM0 P e n)))
@@ -278,7 +280,7 @@ public theorem mulPresheafOfHom_comm_of_adicAlgebraMulApp
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (P.obj.obj)).obj
       (P.obj.obj)) ⟶ P.obj.obj)
     (hμ : ∀ n : ℕ,
-      (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
         adicAlgebraMulApp A I f hpullback B hqc hBtrans hMcoh hM0 P e n)
     (U : (X.Opens)ᵒᵖ) (x y : P.obj.obj.val.obj U) :
     PresheafOfModules.Hom.app (mulPresheafOfHom P.obj.obj μ) U (x ⊗ₜ[Γ(X, U.unop)] y) =
@@ -292,3 +294,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

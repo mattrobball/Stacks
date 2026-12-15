@@ -68,9 +68,10 @@ trivial lifts directly.
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -80,7 +81,7 @@ section Retraction
 
 universe u
 
-variable {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A') (B : BigFppfSite.{u})
+variable {A A' : Type u} [CommRing A] [CommRing A'] (f : A →+* A') (B : AlgebraicGeometry.BigFppfSite.{u})
   (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (toS' : Spec (.of A') ⟶ S)
   (hA : B.Contains (Spec (.of A))) (hA' : B.Contains (Spec (.of A')))
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toS')
@@ -126,12 +127,12 @@ namespace ChartedObject
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
 
 /-- The cartesian arrow exhibiting the trivial lift of a charted object over `Spec A[M]` as
 the pullback of `x` along the retraction `Spec A[M] ⟶ Spec A`. -/
-public abbrev trivialRetract (P : ChartedObject B S hS p c) (hp : p.IsFiberedInGroupoids)
+public abbrev trivialRetract (P : ChartedObject B S hS p c) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (M : SiteModule P.ring B) : (P.trivialLift hp M).val.right ⟶ P.point :=
   Deformation.Artin.trivialRetract P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p P.point
     P.obj.obj.property hp M
@@ -143,7 +144,7 @@ public abbrev squareZeroRetract (P : ChartedObject B S hS p c) (M : SiteModule P
 
 /-- The transition arrow of the trivial lifts of a charted object along a map of
 coefficients. -/
-public abbrev trivialTransition (P : ChartedObject B S hS p c) (hp : p.IsFiberedInGroupoids)
+public abbrev trivialTransition (P : ChartedObject B S hS p c) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {M N : SiteModule P.ring B} (s : M ⟶ N) :
     (P.trivialLift hp N).val.right ⟶ (P.trivialLift hp M).val.right :=
   Deformation.Artin.trivialTransition P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p
@@ -151,13 +152,13 @@ public abbrev trivialTransition (P : ChartedObject B S hS p c) (hp : p.IsFibered
 
 /-- The transition arrow of the trivial lifts of a charted object, as a morphism of lifts. -/
 public abbrev trivialTransitionHom (P : ChartedObject B S hS p c)
-    (hp : p.IsFiberedInGroupoids) {M N : SiteModule P.ring B} (s : M ⟶ N) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {M N : SiteModule P.ring B} (s : M ⟶ N) :
     (P.trivialLift hp N).val ⟶ (P.trivialLift hp M).val :=
   trivialTransitionUnder P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p P.point
     P.obj.obj.property hp s
 
 /-- The functor `Inf_x` of a charted object, with values in sets. -/
-public abbrev infAutSet (P : ChartedObject B S hS p c) (hp : p.IsFiberedInGroupoids) :
+public abbrev infAutSet (P : ChartedObject B S hS p c) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     SiteModule P.ring B ⥤ Type w :=
   infinitesimalAutomorphismSetFunctor P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p
     P.point P.obj.obj.property hp
@@ -165,7 +166,7 @@ public abbrev infAutSet (P : ChartedObject B S hS p c) (hp : p.IsFiberedInGroupo
 /-- The transition of `Inf_x` along a map of coefficients is conjugation by the transition
 arrow of the trivial lifts. -/
 public theorem infAutSet_map_conj (P : ChartedObject B S hS p c)
-    (hp : p.IsFiberedInGroupoids) {M N : SiteModule P.ring B} (s : M ⟶ N)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {M N : SiteModule P.ring B} (s : M ⟶ N)
     (θ : P.trivialLift hp M ⟶ P.trivialLift hp M) :
     ((P.infAutSet hp).map s θ).val.right ≫ P.trivialTransition hp s =
       P.trivialTransition hp s ≫ θ.val.right := by
@@ -182,13 +183,13 @@ end ChartedObject
 
 section TrivialComparison
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
-  (hp : p.IsFiberedInGroupoids) {P Q : ChartedObject B S hS p c}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {P Q : ChartedObject B S hS p c}
   (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring) (halg : f = h.alg.ringMap)
 
 include halg in
@@ -345,13 +346,13 @@ end TrivialComparison
 
 section InfAutMap
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 universe u v w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {c : AffineChart S}
-  (hp : p.IsFiberedInGroupoids) {P Q : ChartedObject B S hS p c}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {c : AffineChart S}
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {P Q : ChartedObject B S hS p c}
   (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring) (halg : f = h.alg.ringMap)
 
 include hp halg in
@@ -515,7 +516,7 @@ public theorem infAutBaseChangeFun_add {M : SiteModule P.ring B} {N : SiteModule
       (prodRestrictScalarsHom f P.obj.alg.mem Q.obj.alg.mem ψ m).1 +
         (prodRestrictScalarsHom f P.obj.alg.mem Q.obj.alg.mem ψ m).2
     rw [prodRestrictScalarsHom_apply]
-    exact map_add ψ.hom m.1 m.2
+    exact _root_.map_add ψ.hom m.1 m.2
   set z := F.functor.map i₁ z₁ + F.functor.map i₂ z₂ with hz
   have hproj (j : M ⟶ siteModuleProd P.ring B P.obj.alg.mem M M)
       (k : siteModuleProd P.ring B P.obj.alg.mem M M ⟶ M) (hjk : j ≫ k = 𝟙 M)
@@ -663,3 +664,4 @@ end InfAutMap
 end Deformation.Artin
 
 end
+end Stacks

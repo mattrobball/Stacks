@@ -60,9 +60,9 @@ theorem exists_boundedDeRhamSpectralSequence_of_smooth
     [QuasiCompact f] [QuasiSeparated f] [Smooth f] :
     ∃ E : CohomologicalSpectralSequence
         (SheafOfModules.{u} (structureSheafRing (Stacks.DeRhamDirectImage.inverseImageBase g))) 1,
-      _root_.IsBounded E ∧
+      IsBounded E ∧
       (∀ p q : ℤ, Nonempty ((E.page 1).X (p, q) ≅ deRhamFirstPage f g p q)) ∧
-      SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) :=
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) :=
   exists_boundedDeRhamSpectralSequence_of_stepSquares f g (stepSquares f g)
 
 end Stacks.DeRhamSmooth

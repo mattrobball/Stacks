@@ -25,37 +25,38 @@ faithful (`Deformation.Artin.fullyFaithful_fiberSquareComparison_of_hasRepresent
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u v t
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-attribute [local instance] Space.preservesLimitsOfShape_walkingCospan_toScheme
+attribute [local instance] AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme
 
 /-- **A flat affine base change of a square of condition (RS*) is again a pushout of schemes.**
 For a square `Q` of the site with affine corners, cartesian square of global sections and a
 thickening as second map, and a flat morphism `h : V ⟶ Q.Z` from an affine object, the image in
 schemes of the base change of `Q` along `h` is a pushout. -/
-public theorem isPushout_toScheme_baseChange_of_flat (Q : BaseSquare (BigFppfOver B S hS))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.Z)]
-    (hΓ : IsPullback ((BigFppfOver.toScheme B S hS).map Q.i).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.j).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.f).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.g).appTop)
-    (hg : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map Q.g))
-    {V : BigFppfOver B S hS} (h : V ⟶ Q.Z) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [Flat ((BigFppfOver.toScheme B S hS).map h)] :
-    IsPushout ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).f)
-      ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).g)
-      ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).i)
-      ((BigFppfOver.toScheme B S hS).map (Q.baseChange h).j) := by
-  let T := BigFppfOver.toScheme B S hS
+public theorem isPushout_toScheme_baseChange_of_flat (Q : CategoryTheory.Functor.BaseSquare (AlgebraicGeometry.BigFppfOver B S hS))
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.U)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.V)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.W)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.Z)]
+    (hΓ : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.i).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.j).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.f).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g).appTop)
+    (hg : Stacks.Thickenings.IsThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g))
+    {V : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ Q.Z) [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    [Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h)] :
+    IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).f)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).g)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).i)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Q.baseChange h).j) := by
+  let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let QB := Q.baseChange h
   let a := Q.baseChangeHom h
   have sY : IsPullback (T.map QB.i) (T.map a.aV) (T.map h) (T.map Q.i) :=
@@ -75,23 +76,23 @@ public theorem isPushout_toScheme_baseChange_of_flat (Q : BaseSquare (BigFppfOve
 
 /-- **Uniqueness of cocones at a flat base change of a square of condition (RS*).** -/
 public theorem hasUniqueSquareCocones_baseChange_of_flat
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, t} (BigFppfOver B S hS))
-    (hdiag : Stack.HasRepresentableDiagonal B S hS 𝒳) (Q : BaseSquare (BigFppfOver B S hS))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.W)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Q.Z)]
-    (hΓ : IsPullback ((BigFppfOver.toScheme B S hS).map Q.i).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.j).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.f).appTop
-      ((BigFppfOver.toScheme B S hS).map Q.g).appTop)
-    (hg : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map Q.g))
-    {V : BigFppfOver B S hS} (h : V ⟶ Q.Z) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [Flat ((BigFppfOver.toScheme B S hS).map h)] :
-    HasUniqueSquareCocones 𝒳.val.p (Q.baseChange h).f (Q.baseChange h).g (Q.baseChange h).i
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, t} (AlgebraicGeometry.BigFppfOver B S hS))
+    (hdiag : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳) (Q : CategoryTheory.Functor.BaseSquare (AlgebraicGeometry.BigFppfOver B S hS))
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.U)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.V)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.W)]
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Q.Z)]
+    (hΓ : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.i).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.j).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.f).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g).appTop)
+    (hg : Stacks.Thickenings.IsThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map Q.g))
+    {V : AlgebraicGeometry.BigFppfOver B S hS} (h : V ⟶ Q.Z) [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    [Flat ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map h)] :
+    CategoryTheory.Functor.HasUniqueSquareCocones 𝒳.val.p (Q.baseChange h).f (Q.baseChange h).g (Q.baseChange h).i
       (Q.baseChange h).j := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-  let T := BigFppfOver.toScheme B S hS
+  let T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let QB := Q.baseChange h
   let a := Q.baseChangeHom h
   have sY : IsPullback (T.map QB.i) (T.map a.aV) (T.map h) (T.map Q.i) :=
@@ -104,9 +105,10 @@ public theorem hasUniqueSquareCocones_baseChange_of_flat
   have : IsAffine (T.obj QB.U) := IsAffine.of_isPullback sX
   have hthick : Stacks.Thickenings.IsThickening (T.map QB.g) :=
     Stacks.Thickenings.isThickening_of_isPullback sX'' hg
-  exact hasUniqueSquareCocones_of_fullyFaithful 𝒳.isFiberedInGroupoids (chosenPullbacks _)
+  exact hasUniqueSquareCocones_of_fullyFaithful 𝒳.isFiberedInGroupoids (CategoryTheory.Functor.chosenPullbacks _)
     QB.f QB.g QB.i QB.j QB.w
     (fullyFaithful_fiberSquareComparison_of_hasRepresentableDiagonal B S hS 𝒳 hdiag QB.g QB.f
       QB.j QB.i QB.w.symm hthick (isPushout_toScheme_baseChange_of_flat B S hS Q hΓ hg h).flip)
 
 end Deformation.Artin
+end Stacks

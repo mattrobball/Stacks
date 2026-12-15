@@ -37,11 +37,11 @@ variable (Λ : Type) [Ring Λ]
 section Naturality
 
 variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} {g' : X' ⟶ X}
-  {j₁ j₂ : CompactificationOf (Over.mk f)} {j₁' j₂' : CompactificationOf (Over.mk f')}
+  {j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)} {j₁' j₂' : AlgebraicGeometry.CompactificationOf (Over.mk f')}
   (ψ : j₁ ⟶ j₂) (ψ' : j₁' ⟶ j₂') (φ₁ : j₁'.space ⟶ j₁.space) (φ₂ : j₂'.space ⟶ j₂.space)
   (hc₁ : IsPullback g' j₁'.immersion j₁.immersion φ₁)
   (hc₂ : IsPullback g' j₂'.immersion j₂.immersion φ₂)
-  (wp : CompactificationOf.Hom.map ψ' ≫ φ₂ = φ₁ ≫ CompactificationOf.Hom.map ψ)
+  (wp : AlgebraicGeometry.CompactificationOf.Hom.map ψ' ≫ φ₂ = φ₁ ≫ AlgebraicGeometry.CompactificationOf.Hom.map ψ)
   (w₁ : j₁'.toBase ≫ g = φ₁ ≫ j₁.toBase) (w₂ : j₂'.toBase ≫ g = φ₂ ≫ j₂.toBase)
 
 include wp in
@@ -57,8 +57,8 @@ theorem derivedLowerShriekBaseChangeCube_naturality :
       Functor.whiskerLeft (etaleModuleDerivedInverseImagePlus.{u, 0} Λ g')
         (derivedLowerShriekHom Λ ψ') :=
   derivedLowerShriekBaseChangeCube_hom Λ ψ ψ' φ₁ φ₂ hc₁ hc₂ wp w₁ w₂
-    (etaleModuleRefinementComparison_baseChange Λ (CompactificationOf.immersion_comp_map ψ)
-      (CompactificationOf.immersion_comp_map ψ') hc₁ hc₂ wp)
+    (etaleModuleRefinementComparison_baseChange Λ (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ)
+      (AlgebraicGeometry.CompactificationOf.immersion_comp_map ψ') hc₁ hc₂ wp)
 
 end Naturality
 
@@ -66,8 +66,8 @@ section Horizontal
 
 variable {X Y X' Y' X'' Y'' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {f'' : X'' ⟶ Y''}
   {g₁ : Y' ⟶ Y} {g₁' : X' ⟶ X} {g₂ : Y'' ⟶ Y'} {g₂' : X'' ⟶ X'}
-  (j : CompactificationOf (Over.mk f)) (j' : CompactificationOf (Over.mk f'))
-  (j'' : CompactificationOf (Over.mk f'')) (φ₁ : j'.space ⟶ j.space) (φ₂ : j''.space ⟶ j'.space)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (j' : AlgebraicGeometry.CompactificationOf (Over.mk f'))
+  (j'' : AlgebraicGeometry.CompactificationOf (Over.mk f'')) (φ₁ : j'.space ⟶ j.space) (φ₂ : j''.space ⟶ j'.space)
   (hc₁ : IsPullback g₁' j'.immersion j.immersion φ₁)
   (hc₂ : IsPullback g₂' j''.immersion j'.immersion φ₂)
   (w₁ : j'.toBase ≫ g₁ = φ₁ ≫ j.toBase) (w₂ : j''.toBase ≫ g₂ = φ₂ ≫ j'.toBase)
@@ -77,7 +77,7 @@ variable {X Y X' Y' X'' Y'' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'} {f'' : 
 theorem derivedLowerShriekBaseChangeCube_paste :
     derivedLowerShriekBaseChangeCube Λ j j'' (φ₂ ≫ φ₁) (hc₂.paste_horiz hc₁) w₁₂ =
       Functor.whiskerLeft (derivedLowerShriek.{u, 0} f j Λ)
-          (Functor.mapDerivedCategoryPlusCompIsoh
+          (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
             (etaleModuleInverseImageCompIso.{u, 0} Λ g₂ g₁).symm).inv ≫
         (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (derivedLowerShriekBaseChangeCube Λ j j' φ₁ hc₁ w₁)
@@ -86,7 +86,7 @@ theorem derivedLowerShriekBaseChangeCube_paste :
         Functor.whiskerLeft (etaleModuleDerivedInverseImagePlus.{u, 0} Λ g₁')
           (derivedLowerShriekBaseChangeCube Λ j' j'' φ₂ hc₂ w₂) ≫
         (Functor.associator _ _ _).inv ≫
-        Functor.whiskerRight (Functor.mapDerivedCategoryPlusCompIsoh
+        Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
             (etaleModuleInverseImageCompIso.{u, 0} Λ g₂' g₁').symm).hom
           (derivedLowerShriek.{u, 0} f'' j'' Λ) :=
   derivedLowerShriekBaseChangeCube_comp Λ j j' j'' φ₁ φ₂ hc₁ hc₂ w₁ w₂ w₁₂

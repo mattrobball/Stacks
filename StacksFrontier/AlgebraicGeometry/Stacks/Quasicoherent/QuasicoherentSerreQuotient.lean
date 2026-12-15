@@ -65,19 +65,21 @@ of 0778 and 0779 as hypotheses, over the presheaf-level `LQCoh^fbc`; they are le
 * [Stacks Project, Tag 02MS](https://stacks.math.columbia.edu/tag/02MS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
   FlatFppf.wEqualsLocallyBijective_fppf_addCommGrpCat
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- `Parasitic(𝒪_𝒳) ∩ LQCoh^fbc(𝒪_𝒳)`: the parasitic objects (**Stacks 0773**) of
 `LQCoh^fbc(𝒪_𝒳)`, as an object property of `LQCoh^fbc(𝒪_𝒳)`. -/
@@ -124,7 +126,7 @@ instance preservesFiniteColimits_lqcohFbcCoherator :
 fact **Stacks 07B2** uses when it divides by it: it is the kernel of the right exact coherator
 of **Stacks 0778**, by **Stacks 0779** part (1). -/
 instance isSerreClass_parasiticLqcohFbc : (parasiticLqcohFbc B E h S hS 𝒳).IsSerreClass :=
-  Abelian.isSerreClass_of_rightAdjoint (lqcohFbcCoheratorAdjunction B E h S hS 𝒳)
+  CategoryTheory.Abelian.isSerreClass_of_rightAdjoint (lqcohFbcCoheratorAdjunction B E h S hS 𝒳)
     (parasiticLqcohFbc_iff_isZero B E h S hS 𝒳)
 
 /-- **Stacks 07B2**, the displayed identification
@@ -138,7 +140,7 @@ parasitic objects"]
 theorem isLocalization_lqcohFbcCoherator :
     (lqcohFbcCoherator B E h S hS 𝒳).IsLocalization
       (parasiticLqcohFbc B E h S hS 𝒳).isoModSerre :=
-  Abelian.isLocalization_isoModSerre_of_rightAdjoint (lqcohFbcCoheratorAdjunction B E h S hS 𝒳)
+  CategoryTheory.Abelian.isLocalization_isoModSerre_of_rightAdjoint (lqcohFbcCoheratorAdjunction B E h S hS 𝒳)
     (parasiticLqcohFbc_iff_isZero B E h S hS 𝒳)
 
 /-- **Stacks 07B2**, the displayed identification as an equivalence of categories between the
@@ -172,3 +174,4 @@ def lqcohFbcSerreQuotientAdjunction :
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

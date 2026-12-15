@@ -28,9 +28,10 @@ Stacks 08WA). This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -39,8 +40,9 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {V W X T T₂ T₁ : AlgebraicSpaces B S hS} (i₂ : V ⟶ W) (j : W ⟶ X) (i₁ : V ⟶ X)
   (hi : i₂ ≫ j = i₁) (p : V ⟶ T) (f₂ : W ⟶ T₂) (f₁ : X ⟶ T₁) (t₂ : T ⟶ T₂) (γ : T₂ ⟶ T₁)
   (t₁ : T ⟶ T₁) (ht : t₂ ≫ γ = t₁) (k : W ⟶ T₁) (hk : j ≫ f₁ = k) (hk' : f₂ ≫ γ = k)
@@ -95,3 +97,4 @@ theorem premise_homEquiv_comp_map_eq_cubeTopTranspose_comp_of_eq_spaceModuleAdj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

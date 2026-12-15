@@ -74,11 +74,11 @@ open CategoryTheory TensorProduct
 universe u
 
 /-- **The Tor-formula multiplicity depends only on the isomorphism class of its module.** -/
-theorem Ideal.localIntersectionMultiplicity_congr {R : Type u} [CommRing R] (I : Ideal R)
+theorem _root_.Stacks.Ideal.localIntersectionMultiplicity_congr {R : Type u} [CommRing R] (I : Ideal R)
     {M N : ModuleCat.{u} R} (e : M ≅ N) :
-    I.localIntersectionMultiplicity M = I.localIntersectionMultiplicity N :=
+    (Stacks.Ideal.localIntersectionMultiplicity I M) = (Stacks.Ideal.localIntersectionMultiplicity I N) :=
   tsum_congr fun i => by
-    rw [ModuleCat.length_eq_of_iso
+    rw [Stacks.ModuleCat.length_eq_of_iso
       (((Tor (ModuleCat.{u} R) i).obj (ModuleCat.of R (R ⧸ I))).mapIso e)]
 
 namespace AlgebraicGeometry.IdealSheafData
@@ -86,10 +86,10 @@ namespace AlgebraicGeometry.IdealSheafData
 /-- **Transport of an ideal sheaf's stalk along an equality of points.** Along `h : a = b`, the
 stalk of `I` at `a` is the image of the stalk of `I` at `b` under the transport isomorphism of
 local rings. -/
-theorem stalk_eqToHom {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) {a b : X}
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.stalk_eqToHom {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) {a b : X}
     (h : a = b) :
-    stalk I a =
-      Ideal.map (eqToHom (congrArg X.presheaf.stalk h.symm)).hom (stalk I b) := by
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk I a =
+      Ideal.map (eqToHom (congrArg X.presheaf.stalk h.symm)).hom (Stacks.AlgebraicGeometry.IdealSheafData.stalk I b) := by
   subst h
   simp
 
@@ -98,12 +98,12 @@ one.** If `p : Z ⟶ X` sends `z` to a point `x` of `X` (only up to the equality
 necessarily `p.base z` literally), then the stalk at `z` of the inverse image of `I` along `p`
 is the image of the stalk of `I` at `x` under `p`'s local ring map at `z`, composed with the
 transport along `hb`. -/
-theorem stalk_comap_eq_map_of_stalkMap {X Z : AlgebraicGeometry.Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.stalk_comap_eq_map_of_stalkMap {X Z : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (p : Z ⟶ X) (z : Z) {x : X} (hb : p.base z = x) :
-    stalk (I.comap p) z =
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (I.comap p) z =
       Ideal.map ((p.stalkMap z).hom.comp (eqToHom (congrArg X.presheaf.stalk hb.symm)).hom)
-        (stalk I x) := by
-  rw [stalk_comap, stalk_eqToHom I hb, Ideal.map_map]
+        (Stacks.AlgebraicGeometry.IdealSheafData.stalk I x) := by
+  rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_comap, Stacks.AlgebraicGeometry.IdealSheafData.stalk_eqToHom I hb, Ideal.map_map]
 
 end AlgebraicGeometry.IdealSheafData
 
@@ -298,9 +298,9 @@ ideals of `A`. Then
 theorem localIntersectionMultiplicity_ker_eq (φ : A ⊗[k] A →+* B) (T : Submonoid (A ⊗[k] A))
     (hT : letI := φ.toAlgebra; IsLocalization T B) (d : B →+* A)
     (hd : (Algebra.TensorProduct.lmul' k (S := A)).toRingHom = d.comp φ) (I J : Ideal A) :
-    (RingHom.ker d).localIntersectionMultiplicity
-        ((ModuleCat.extendScalars φ).obj (extObj (k := k) (A ⧸ I) (A ⧸ J))) =
-      I.localIntersectionMultiplicity (A ⧸ J) :=
+    (Stacks.Ideal.localIntersectionMultiplicity (RingHom.ker d)
+        ((ModuleCat.extendScalars φ).obj (extObj (k := k) (A ⧸ I) (A ⧸ J)))) =
+      (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) :=
   tsum_congr fun i => by
     rw [length_diagonalTor φ T hT d hd i (A ⧸ I) (A ⧸ J)]
 
@@ -319,14 +319,14 @@ two projections; the equality then reads `e(X × X, Δ · V × W, Δ(Z)) = e(X, 
 theorem localIntersectionMultiplicity_sup_map_eq (φ : A ⊗[k] A →+* B)
     (T : Submonoid (A ⊗[k] A)) (hT : letI := φ.toAlgebra; IsLocalization T B) (d : B →+* A)
     (hd : (Algebra.TensorProduct.lmul' k (S := A)).toRingHom = d.comp φ) (I J : Ideal A) :
-    (RingHom.ker d).localIntersectionMultiplicity
+    (Stacks.Ideal.localIntersectionMultiplicity (RingHom.ker d)
         (B ⧸ (I.map (φ.comp (algebraMap A (A ⊗[k] A))) ⊔
           J.map (φ.comp (Algebra.TensorProduct.includeRight
-            (R := k) (A := A) (B := A)).toRingHom))) =
-      I.localIntersectionMultiplicity (A ⧸ J) := by
+            (R := k) (A := A) (B := A)).toRingHom)))) =
+      (Stacks.Ideal.localIntersectionMultiplicity I (A ⧸ J)) := by
   rw [← map_exteriorIdeal I J φ]
-  exact ((RingHom.ker d).localIntersectionMultiplicity_congr
-      (extendScalarsExtObjIso I J φ)).symm.trans
+  exact ((Stacks.Ideal.localIntersectionMultiplicity_congr (RingHom.ker d)
+      (extendScalarsExtObjIso I J φ))).symm.trans
     (localIntersectionMultiplicity_ker_eq φ T hT d hd I J)
 
 end Stalk
@@ -335,7 +335,7 @@ end Stalk
 
 section Geometric
 
-open _root_.Stacks.AlgebraicGeometry CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 /-- **The stalk at `Δ(x)` of the ideal sheaf of the fibre product of two closed subschemes.**
 Let `f : X ⟶ Y` be a morphism of schemes, `x` a point of `X`, and `I`, `J` two quasi-coherent

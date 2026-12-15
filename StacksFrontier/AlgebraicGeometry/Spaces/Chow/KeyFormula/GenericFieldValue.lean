@@ -66,16 +66,18 @@ point of `j^*ℒ`, which the chosen trivialisation of `j^*ℒ` trivialises.
 * [Stacks Project, Tag 0ENC](https://stacks.math.columbia.edu/tag/0ENC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
@@ -93,7 +95,7 @@ theorem bijective_algebraMap_of_isField_of_isFractionRing {R K : Type*} [CommRin
   refine ⟨a * c, ?_⟩
   rw [eq_comm, IsLocalization.mk'_eq_iff_eq_mul, ← map_mul, mul_assoc, mul_comm c, hc, mul_one]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -236,7 +238,7 @@ theorem PrimeDivisor.pullbacksMeromorphicSections_genericFieldMorphism :
 def PrimeDivisor.genericFieldToStalkSpec :
     Z.genericFieldSpec B S hS hX hdec ⟶ Z.genericStalkSpec B S hS hX hdec :=
   Over.homMk (B.inclusion.preimage
-    (Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥(Z.genericStalkRing B S hS hX hdec))))) (by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥(Z.genericStalkRing B S hS hX hdec))))) (by
     have h2 : B.inclusion.map (Z.genericStalkSpec B S hS hX hdec).hom =
         ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme).fromSpecStalk
           (Z.genericChart B S hS hX hdec).point ≫
@@ -253,7 +255,7 @@ def PrimeDivisor.genericFieldToStalkSpec :
 spectrum of the residue map. -/
 theorem PrimeDivisor.toScheme_map_genericFieldToStalkSpec :
     (BigFppfOver.toScheme B S hS).map (Z.genericFieldToStalkSpec B S hS hX hdec) =
-      Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥(Z.genericStalkRing B S hS hX hdec))) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥(Z.genericStalkRing B S hS hX hdec))) :=
   B.inclusion.map_preimage _
 
 /-- The closed point followed by `Spec 𝒪_{U, u} → U` is the residue-field morphism of the chart. -/
@@ -354,7 +356,7 @@ theorem PrimeDivisor.isField_genericFieldSections :
     IsField ((structurePresheaf B S hS (Z.genericFieldSpace B S hS hX hdec).obj).obj
         (op (Z.genericFieldChart B S hS hX hdec))) :=
   MulEquiv.isField (Field.toIsField (Z.genericResidueField B S hS hX hdec))
-    (Scheme.ΓSpecIso (CommRingCat.of
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
       (Z.genericResidueField B S hS hX hdec))).commRingCatIsoToRingEquiv.toMulEquiv
 
 /-- If the image of `s_ξ` in the fibre vanished, so would the restrictions of the inverse image
@@ -506,21 +508,21 @@ theorem PrimeDivisor.isFractionRing_genericFieldMeromorphic :
         (Z.genericFieldSpace B S hS hX hdec).property).obj.obj
           (op (Z.genericFieldChart B S hS hX hdec))) := by
   have hred : HasEtaleLocalProperty B S hS (Z.genericFieldSpace B S hS hX hdec).obj
-      (fun T : Scheme.{u} ↦ IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_of_representable B S hS _ _ (Z.genericFieldSpec B S hS hX hdec)
-      (Iso.refl _) (inferInstanceAs (IsReduced (Spec (.of (Z.genericResidueField B S hS hX hdec)))))
+      (Iso.refl _) (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (Z.genericResidueField B S hS hX hdec)))))
   have hnoeth : HasEtaleLocalProperty B S hS (Z.genericFieldSpace B S hS hX hdec).obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_of_representable B S hS _ _ (Z.genericFieldSpec B S hS hX hdec)
       (Iso.refl _)
-      (inferInstanceAs (IsLocallyNoetherian (Spec (.of (Z.genericResidueField B S hS hX hdec)))))
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (Z.genericResidueField B S hS hX hdec)))))
   exact isFractionRing_meromorphicFunctionSheaf_obj B S hS (Z.genericFieldSpace B S hS hX hdec)
     (fun _ hz => by
       rwa [weaklyAssociatedPointsOfSpace_eq_setOf_localRingDimension_eq_zero B S hS _ hred] at hz)
     (hasLocallyFiniteIrreducibleComponents_of_isLocallyNoetherian B S hS _
       (Z.genericFieldSpace B S hS hX hdec).property hnoeth)
     (Z.genericFieldChart B S hS hX hdec)
-    (inferInstanceAs (IsAffine (Spec (.of (Z.genericResidueField B S hS hX hdec)))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (Z.genericResidueField B S hS hX hdec)))))
 
 /-- **The meromorphic functions on `Spec κ(u)` are `κ(u)`**: an element of `κ(u)` is read as a
 regular function on `Spec κ(u)` and then as a meromorphic one, and both steps are bijective. -/
@@ -536,18 +538,18 @@ def PrimeDivisor.genericFieldMeromorphicEquiv :
       ((meromorphicFunctionSheaf B S hS (Z.genericFieldSpace B S hS hX hdec).obj
         (Z.genericFieldSpace B S hS hX hdec).property).obj.obj
           (op (Z.genericFieldChart B S hS hX hdec)))).comp
-      (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom)
     ((bijective_algebraMap_of_isField_of_isFractionRing
       (Z.isField_genericFieldSections B S hS hX hdec)).comp
       (ConcreteCategory.bijective_of_isIso
-        (Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv))
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv))
 
 /-- `κ(u)` maps to the meromorphic functions on `Spec κ(u)` through the regular ones. -/
 theorem PrimeDivisor.genericFieldMeromorphicEquiv_apply (c : Z.genericResidueField B S hS hX hdec) :
     Z.genericFieldMeromorphicEquiv B S hS hX hdec c =
       chartToMeromorphic (X := Z.genericFieldSpace B S hS hX hdec)
         (Z.genericFieldChart B S hS hX hdec)
-        ((Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom c) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom c) :=
   rfl
 
 /-! ### The value at the generic point -/
@@ -642,3 +644,4 @@ theorem PrimeDivisor.genericFieldValue_spec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

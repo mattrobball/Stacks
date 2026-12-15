@@ -27,6 +27,7 @@ a morphism `Spec ℤ ⟶ ℙⁿ_ℤ` through the standard affine chart.
 * [Stacks Project, Tag 01NF](https://stacks.math.columbia.edu/tag/01NF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -34,10 +35,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The point of the integral model of projective space all of whose homogeneous coordinates
 are `1`, read on an arbitrary scheme through the terminal morphism to `Spec ℤ`. -/
-def allOnesPointAtUniverse (S : Scheme.{u}) (n : ℕ) : S ⟶ projectiveSpaceAtUniverse.{u} n := by
+def allOnesPointAtUniverse (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : S ⟶ projectiveSpaceAtUniverse.{u} n := by
   let R := ULift.{u} ℤ
   let A := MvPolynomial (Fin (n + 1)) R
   let 𝒜 := MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R
@@ -51,31 +53,32 @@ def allOnesPointAtUniverse (S : Scheme.{u}) (n : ℕ) : S ⟶ projectiveSpaceAtU
   let e : HomogeneousLocalization.Away 𝒜 x →+* R :=
     (Localization.awayLift ε x hx).comp
       (algebraMap (HomogeneousLocalization.Away 𝒜 x) (Localization.Away x))
-  exact specULiftZIsTerminal.from S ≫ Spec.map (CommRingCat.ofHom e) ≫
-    Proj.awayι 𝒜 x (MvPolynomial.isHomogeneous_X R 0) (by omega)
+  exact AlgebraicGeometry.specULiftZIsTerminal.from S ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫
+    AlgebraicGeometry.Proj.awayι 𝒜 x (MvPolynomial.isHomogeneous_X R 0) (by omega)
 
 /-- The section of `ℙⁿ_S ⟶ S` named by the point all of whose homogeneous coordinates
 are `1`. -/
-def allOnesSection (S : Scheme.{u}) (n : ℕ) : S ⟶ projectiveSpaceOver n S :=
+def allOnesSection (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) : S ⟶ projectiveSpaceOver n S :=
   pullback.lift (𝟙 S) (allOnesPointAtUniverse S n) (terminal.hom_ext _ _)
 
 /-- The morphism `allOnesSection S n` is a section of the structure morphism `ℙⁿ_S ⟶ S`. -/
 @[simp]
-theorem allOnesSection_comp_structureMorphism (S : Scheme.{u}) (n : ℕ) :
+theorem allOnesSection_comp_structureMorphism (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     allOnesSection S n ≫ (projectiveSpaceOver n S ↘ S) = 𝟙 S :=
   pullback.lift_fst _ _ _
 
 /-- **The structure morphism of projective space over any base scheme has a section.** -/
-theorem exists_section_projectiveSpaceOver (S : Scheme.{u}) (n : ℕ) :
+theorem exists_section_projectiveSpaceOver (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :
     ∃ s : S ⟶ projectiveSpaceOver n S, s ≫ (projectiveSpaceOver n S ↘ S) = 𝟙 S :=
   ⟨allOnesSection S n, allOnesSection_comp_structureMorphism S n⟩
 
 /-- **The structure morphism of projective space over a ring has a section.** -/
 theorem exists_section_projectiveSpaceOverRing (R : CommRingCat.{u}) (n : ℕ) :
-    ∃ s : Spec R ⟶ projectiveSpaceOverRing n R,
-      s ≫ (projectiveSpaceOverRing n R ↘ Spec R) = 𝟙 (Spec R) :=
-  exists_section_projectiveSpaceOver (Spec R) n
+    ∃ s : AlgebraicGeometry.Spec R ⟶ projectiveSpaceOverRing n R,
+      s ≫ (projectiveSpaceOverRing n R ↘ AlgebraicGeometry.Spec R) = 𝟙 (AlgebraicGeometry.Spec R) :=
+  exists_section_projectiveSpaceOver (AlgebraicGeometry.Spec R) n
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -83,10 +83,10 @@ syntactic.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
-attribute [local instance] AlgebraicGeometry.schemeModulesMonoidal
-  AlgebraicGeometry.schemeModulesSymmetric
+attribute [local instance] Stacks.AlgebraicGeometry.schemeModulesMonoidal
+  Stacks.AlgebraicGeometry.schemeModulesSymmetric
 
 universe u
 

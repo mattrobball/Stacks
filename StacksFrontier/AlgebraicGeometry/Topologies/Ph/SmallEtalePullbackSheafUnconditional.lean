@@ -36,15 +36,17 @@ through descent of small étale sheaves along the proper surjection.
 * [Stacks Project, Tag 0GF0](https://stacks.math.columbia.edu/tag/0GF0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) S hS) (Type (u + 1)))
 
 /-- **Stacks 0DDW.** For a sheaf of sets `F` on the small étale site of `S`, the rule
@@ -70,3 +72,4 @@ public theorem smallEtaleInverseImage_isSheaf_ph_and_isIso_unit :
 end AlgebraicGeometry
 
 end
+end Stacks

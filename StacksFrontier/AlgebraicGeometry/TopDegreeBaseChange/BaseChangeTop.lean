@@ -43,7 +43,7 @@ set of the tag.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange

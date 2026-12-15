@@ -28,15 +28,17 @@ The hypotheses are the geometric inputs on `X`; this file only specialises
 * [Stacks Project, Tag 0FVZ](https://stacks.math.columbia.edu/tag/0FVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
 universe u
 
 namespace AlgebraicGeometry.FermatQuartic
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] [IsProper (toSpec k)] [AlgebraicGeometry.Smooth (toSpec k)]
+variable (k : Type u) [Field k] [AlgebraicGeometry.IsProper (toSpec k)] [AlgebraicGeometry.Smooth (toSpec k)]
 
 /-- **`Ext²(Ω_{X/k}, ω_X) = 0` on the Fermat quartic `X`**, for `X` smooth and proper over `k`,
 equidimensional of dimension `2`, with `H⁰(X, Ω_{X/k}) = 0`. -/
@@ -45,7 +47,7 @@ theorem subsingleton_ext_relativeDifferentials_dualizingModule_of_vanishing
     (hd : topologicalKrullDim (fermatQuartic k) = (2 : ℕ))
     (h0 : Subsingleton (SheafOfModules.unit (fermatQuartic k).ringCatSheaf ⟶
       Scheme.Hom.relativeDifferentials (toSpec k))) :
-    Subsingleton (Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
+    Subsingleton (Abelian.Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
       (Stacks.Duality.dualizingModule (toSpec k)) 2) :=
   Stacks.Duality.subsingleton_ext_relativeDifferentials_dualizingModule (toSpec k) hequi 2 hd h0
 
@@ -58,7 +60,7 @@ theorem subsingleton_ext_relativeDifferentials_unit_of_vanishing
       Scheme.Hom.relativeDifferentials (toSpec k)))
     (hω : Nonempty (Stacks.Duality.dualizingModule (toSpec k) ≅
       SheafOfModules.unit (fermatQuartic k).ringCatSheaf)) :
-    Subsingleton (Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
+    Subsingleton (Abelian.Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
       (SheafOfModules.unit (fermatQuartic k).ringCatSheaf) 2) :=
   Stacks.Duality.subsingleton_ext_relativeDifferentials_of_iso (toSpec k) hequi 2 hd h0
     hω.some.symm
@@ -66,3 +68,4 @@ theorem subsingleton_ext_relativeDifferentials_unit_of_vanishing
 end AlgebraicGeometry.FermatQuartic
 
 end
+end Stacks

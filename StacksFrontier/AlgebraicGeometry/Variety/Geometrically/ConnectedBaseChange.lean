@@ -28,9 +28,11 @@ to `k'` is represented by the pullback projection to `Spec k'`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -38,27 +40,27 @@ universe u
 its base change along a field extension is geometrically connected. -/
 @[stacks 054N]
 public theorem geometricallyConnected_iff_baseChange_fieldExtension
-    {X : Scheme.{u}} (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    (f : X ⟶ Spec (.of k)) :
-    GeometricallyConnected f ↔
-      GeometricallyConnected
-        (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
-  let g : Spec (.of k') ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k k'))
-  change GeometricallyConnected f ↔ GeometricallyConnected (pullback.snd f g)
+    {X : AlgebraicGeometry.Scheme.{u}} (k k' : Type u) [Field k] [Field k'] [Algebra k k']
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyConnected f ↔
+      AlgebraicGeometry.GeometricallyConnected
+        (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
+  let g : AlgebraicGeometry.Spec (.of k') ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+  change AlgebraicGeometry.GeometricallyConnected f ↔ AlgebraicGeometry.GeometricallyConnected (pullback.snd f g)
   refine ⟨fun _ ↦ inferInstance, fun h ↦ ⟨?_⟩⟩
-  rw [geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
+  rw [AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   intro K _ _
   obtain ⟨M, _, _, _, _, _, _⟩ := exists_common_extension k k' K
-  let y : Spec (.of M) ⟶ Spec (.of k') :=
-    Spec.map (CommRingCat.ofHom (algebraMap k' M))
-  let z : Spec (.of M) ⟶ Spec (.of K) :=
-    Spec.map (CommRingCat.ofHom (algebraMap K M))
-  let q : Spec (.of K) ⟶ Spec (.of k) :=
-    Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let y : AlgebraicGeometry.Spec (.of M) ⟶ AlgebraicGeometry.Spec (.of k') :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k' M))
+  let z : AlgebraicGeometry.Spec (.of M) ⟶ AlgebraicGeometry.Spec (.of K) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K M))
+  let q : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
   have heq : z ≫ q = y ≫ g := by
     dsimp [y, z, g, q]
-    simp only [← Spec.map_comp]
+    simp only [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     exact (IsScalarTower.algebraMap_apply k K M x).symm.trans
@@ -75,3 +77,4 @@ public theorem geometricallyConnected_iff_baseChange_fieldExtension
       (pullback.snd z (pullback.fst q f)).continuous)
 
 end AlgebraicGeometry
+end Stacks

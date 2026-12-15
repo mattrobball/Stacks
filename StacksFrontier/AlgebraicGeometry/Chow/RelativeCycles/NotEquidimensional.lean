@@ -586,7 +586,7 @@ theorem nonneg_topologicalKrullDimAt {Y : Type*} [TopologicalSpace Y] (y : Y) :
 /-- A morphism of relative dimension zero has discrete fibres, so a specialization between two
 points of one of its fibres is an equality. -/
 theorem eq_of_specializes_of_relativeDimensionLE_zero {Y S : Scheme.{u}} (f : Y ⟶ S)
-    [LocallyOfFiniteType f] (hf : RelativeDimensionLE f 0) (x y : Y) (hxy : x ⤳ y)
+    [LocallyOfFiniteType f] (hf : AlgebraicGeometry.RelativeDimensionLE f 0) (x y : Y) (hxy : x ⤳ y)
     (heq : f x = f y) : x = y := by
   have : LocallyQuasiFinite f :=
     ((AlgebraicGeometry.forall_quasiFiniteAt_iff f).mp (fun z =>
@@ -691,7 +691,7 @@ private theorem ker_eq_comap_of_isPullback {P Y Z W : Scheme.{u}} {a : P ⟶ Y} 
 
 /-- The kernel of a morphism out of an integral scheme is the reduced closure of the image of
 its generic point. -/
-private theorem ker_eq_integralComponentAt {Y Z : Scheme.{u}} [IsIntegral Y] (f : Y ⟶ Z) :
+private theorem ker_eq_integralComponentAt {Y Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (f : Y ⟶ Z) :
     f.ker = integralComponentAt (f (genericPoint Y)) := by
   rw [← integralComponentAt_map]
   have h : Closeds.closure ({genericPoint Y} : Set Y) = ⊤ :=
@@ -789,7 +789,7 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {Y :
 
 /-- The spectrum of the residue field of a point is integral. -/
 private theorem isIntegral_spec_residueField {S : Scheme.{u}} (s : S) :
-    IsIntegral (Spec (S.residueField s)) := by
+    AlgebraicGeometry.IsIntegral (Spec (S.residueField s)) := by
   have : IsDomain ↥(S.residueField s) := Field.isDomain
   infer_instance
 
@@ -812,7 +812,7 @@ private theorem specializationIntegralCycle_sectionFiberPoint (σ : Spec (.of R)
   have hfibre : specializationSpecialFibre f
       (sectionFiberPoint f σ hσ (genericPoint (Spec (.of R)))) =
       integralComponentAt (sectionFiberPoint f σ hσ (IsLocalRing.closedPoint R)) := by
-    have : IsIntegral (Spec ((Spec (.of R)).residueField (IsLocalRing.closedPoint R))) :=
+    have : AlgebraicGeometry.IsIntegral (Spec ((Spec (.of R)).residueField (IsLocalRing.closedPoint R))) :=
       isIntegral_spec_residueField (S := Spec (.of R)) (IsLocalRing.closedPoint R)
     change (specializationClosure f
       (sectionFiberPoint f σ hσ (genericPoint (Spec (.of R))))).comap
@@ -913,20 +913,20 @@ private theorem baseChangeFamily_eq_twoPointCycle {Y S T : Scheme.{u}} (f : Y �
     [LocallyOfFiniteType f] (g : T ⟶ S) (α : FamilyOfCycles f 0) (t : T)
     (p q : f.fiber (g t)) (p' q' : (pullback.snd f g).fiber t)
     (hα : (α (g t) : AlgebraicCycle (f.fiber (g t)) ℤ) = twoPointCycle p q)
-    (hp : restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t p' = p)
-    (hq : restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t q' = q)
+    (hp : AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t p' = p)
+    (hq : AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t q' = q)
     (hIp : (integralComponentAt p).comap
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) =
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) =
       integralComponentAt p')
     (hIq : (integralComponentAt q).comap
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) =
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t) =
       integralComponentAt q')
     (hdimp : fiberPointDimension (pullback.snd f g) t p' = 0)
     (hdimq : fiberPointDimension (pullback.snd f g) t q' = 0) :
     (baseChangeFamily f g 0 α t : AlgebraicCycle ((pullback.snd f g).fiber t) ℤ) =
       twoPointCycle p' q' := by
   classical
-  set m := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
+  set m := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t
     with hm
   have hcoeff (z : f.fiber (g t)) (z' : (pullback.snd f g).fiber t)
       (hI : (integralComponentAt z).comap m = integralComponentAt z')
@@ -992,7 +992,7 @@ private theorem baseChangedSection_isPullback {P Y T S : Scheme.{u}} {a : P ⟶ 
 over `g t` along the residue field extension. -/
 private theorem baseChangeFiber_isPullback {Y S T : Scheme.{u}} (f : Y ⟶ S) (g : T ⟶ S) (t : T) :
     IsPullback
-      (restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
+      (AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t)
       ((pullback.snd f g).fiberToSpecResidueField t) (f.fiberToSpecResidueField (g t))
       (Spec.map (g.residueFieldMap t)) :=
   isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback f g) t
@@ -1001,10 +1001,10 @@ private theorem baseChangeFiber_isPullback {Y S T : Scheme.{u}} (f : Y ⟶ S) (g
 fibres into the total spaces: the general square's compatibility, at the pullback square. -/
 private theorem restrictedFiberMap_baseChange_fiberι {Y S T : Scheme.{u}} (f : Y ⟶ S) (g : T ⟶ S)
     (t : T) :
-    restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t ≫
+    AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition t ≫
         f.fiberι (g t) =
       (pullback.snd f g).fiberι t ≫ pullback.fst f g :=
-  restrictedFiberMap_fiberι ..
+  AlgebraicGeometry.restrictedFiberMap_fiberι ..
 
 /-- The section `Spec κ(s) ⟶ X_s` of the fibre over `s` at `t = c`, written on the
 scheme-theoretic residue field of `s`. -/
@@ -1054,11 +1054,11 @@ private def baseChangedEvaluationPoint (k : Type u) [Field k] {T : Scheme.{u}}
 fibre below it. -/
 private theorem baseChangedEvaluationPoint_map (k : Type u) [Field k] {T : Scheme.{u}}
     (g : T ⟶ baseScheme k) (t : T) (c : (g t).asIdeal.ResidueField) :
-    restrictedFiberMap (projection k) (pullback.snd (projection k) g)
+    AlgebraicGeometry.restrictedFiberMap (projection k) (pullback.snd (projection k) g)
         (pullback.fst (projection k) g) g pullback.condition t
         (baseChangedEvaluationPoint k g t c) =
       evaluationFiberPoint k (g t) c := by
-  change (baseChangedEvaluationSection k g t c ≫ restrictedFiberMap (projection k)
+  change (baseChangedEvaluationSection k g t c ≫ AlgebraicGeometry.restrictedFiberMap (projection k)
     (pullback.snd (projection k) g) (pullback.fst (projection k) g) g pullback.condition t) _ = _
   rw [baseChangedEvaluationSection, baseChangedSection_fst,
     ← evaluationRationalSection_genericPoint]
@@ -1070,7 +1070,7 @@ out by the rational section. -/
 private theorem baseChangedEvaluationPoint_integralComponentAt (k : Type u) [Field k]
     {T : Scheme.{u}} (g : T ⟶ baseScheme k) (t : T) (c : (g t).asIdeal.ResidueField) :
     (integralComponentAt (evaluationFiberPoint k (g t) c)).comap
-        (restrictedFiberMap (projection k) (pullback.snd (projection k) g)
+        (AlgebraicGeometry.restrictedFiberMap (projection k) (pullback.snd (projection k) g)
           (pullback.fst (projection k) g) g pullback.condition t) =
       integralComponentAt (baseChangedEvaluationPoint k g t c) := by
   have := evaluationRationalSection_isClosedImmersion k (g t) c
@@ -1097,7 +1097,7 @@ private theorem eq_baseChangedEvaluationPoint (k : Type u) [Field k] {T : Scheme
     (hz : pullback.fst (projection k) g ((pullback.snd (projection k) g).fiberι t z) =
       evaluationPoint k (g t) c) :
     z = baseChangedEvaluationPoint k g t c := by
-  have hmap : restrictedFiberMap (projection k) (pullback.snd (projection k) g)
+  have hmap : AlgebraicGeometry.restrictedFiberMap (projection k) (pullback.snd (projection k) g)
       (pullback.fst (projection k) g) g pullback.condition t z =
       evaluationFiberPoint k (g t) c := by
     apply ((projection k).fiberι (g t)).isEmbedding.injective
@@ -1212,7 +1212,7 @@ private theorem translation_fixed_on_fiber (k : Type u) [Field k] (s : baseSchem
 /-- Translation of the coordinate, carried along a base change `g : T ⟶ S`. -/
 private def baseChangedTranslationIso (k : Type u) [Field k] {T : Scheme.{u}}
     (g : T ⟶ baseScheme k) (b : BaseRing k) :
-    pullback (projection k) g ≅ pullback (projection k) g :=
+    Limits.pullback (projection k) g ≅ Limits.pullback (projection k) g :=
   asIso (pullback.map (projection k) g (projection k) g (translationIso k b).hom (𝟙 _) (𝟙 _)
     (by simpa using (translationIso_projection k b).symm) (by simp))
 
@@ -1253,7 +1253,7 @@ private theorem baseChangedEvaluationSection_fst (k : Type u) [Field k] {T : Sch
         Spec.map (Scheme.Spec.residueFieldIso (.of (BaseRing k)) (g t)).inv ≫
           evaluationPointMap k (g t) c := by
   rw [← restrictedFiberMap_baseChange_fiberι, ← Category.assoc]
-  change (baseChangedSection _ _ _ ≫ restrictedFiberMap (projection k)
+  change (baseChangedSection _ _ _ ≫ AlgebraicGeometry.restrictedFiberMap (projection k)
     (pullback.snd (projection k) g) (pullback.fst (projection k) g) g pullback.condition t) ≫ _ = _
   rw [baseChangedSection_fst]
   simp only [evaluationRationalSection, Category.assoc, evaluationSectionMap_fiberι]
@@ -1390,7 +1390,7 @@ theorem isRelativeCycle_exampleFamily (k : Type u) [Field k] :
           Spec.map (CommRingCat.ofHom Polynomial.C) = g
         rw [← Spec.map_comp, ← hG]
         exact congrArg Spec.map (CommRingCat.hom_ext (Polynomial.eval₂RingHom_comp_C _ _))
-      set σ : Spec (.of R) ⟶ pullback (projection k) g :=
+      set σ : Spec (.of R) ⟶ Limits.pullback (projection k) g :=
         pullback.lift H (𝟙 _) (by simpa using hH) with hσ'
       have hσ : σ ≫ pullback.snd (projection k) g = 𝟙 _ := pullback.lift_snd _ _ _
       have hσfst : σ ≫ pullback.fst (projection k) g = H := pullback.lift_fst _ _ _
@@ -1415,7 +1415,7 @@ theorem isRelativeCycle_exampleFamily (k : Type u) [Field k] :
           exact z.asIdeal.zero_mem
         refine (eq_evaluationPoint_of_mem_graph k (H z) hyH hxyH).trans
           (congrArg (fun w : baseScheme k ↦ evaluationPoint k w (xImage k w / yImage k w)) hHz)
-      set τ : Spec (.of R) ⟶ pullback (projection k) g :=
+      set τ : Spec (.of R) ⟶ Limits.pullback (projection k) g :=
         σ ≫ (baseChangedTranslationIso k g (MvPolynomial.X (1 : Fin 2))).hom with hτ'
       have hτ : τ ≫ pullback.snd (projection k) g = 𝟙 _ := by
         rw [hτ', Category.assoc, baseChangedTranslationIso_snd, hσ]

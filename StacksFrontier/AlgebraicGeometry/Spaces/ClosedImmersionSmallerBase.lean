@@ -45,26 +45,28 @@ have the same underlying morphism of schemes.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **A property of a morphism of presheaves, tested on representable base changes, is carried to
 its lower-shriek extension.** The converse of `AlgebraicGeometry.presheaf_relocalizeMap_of`. -/
-theorem presheaf_relocalizeMap (Q : MorphismProperty Scheme.{u})
+theorem presheaf_relocalizeMap (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q]
     {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
     (hk : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B W hW)).presheaf k) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
-      ((OverShriek.relocalizePresheafFunctor h).map k) := by
-  have _ : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k) := by
+  have _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_preservesConnectedLimits h
   refine MorphismProperty.relative.of_exists (F := yoneda) ?_
   intro V' e'
@@ -76,11 +78,11 @@ theorem presheaf_relocalizeMap (Q : MorphismProperty Scheme.{u})
   set p₀ := hk.1.fst e₀
   have hpullS : IsPullback
       ((relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T₀).inv ≫
-        (OverShriek.relocalizePresheafFunctor h).map p₀)
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map p₀)
       (yoneda.map ((Over.map h).map r₀))
-      ((OverShriek.relocalizePresheafFunctor h).map k)
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)
       (relocalizeChart B W S hW hS h e₀) := by
-    refine (hpull₀.map (OverShriek.relocalizePresheafFunctor h)).of_iso
+    refine (hpull₀.map (CategoryTheory.OverShriek.relocalizePresheafFunctor h)).of_iso
       (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T₀) (Iso.refl _)
       (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h _) (Iso.refl _) ?_ ?_ ?_ ?_
     · simp
@@ -90,7 +92,7 @@ theorem presheaf_relocalizeMap (Q : MorphismProperty Scheme.{u})
   set ι := relocalizeBaseHom B W S hW hS h hψ
   refine ⟨(Over.map h).obj T₀,
     (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T₀).inv ≫
-      (OverShriek.relocalizePresheafFunctor h).map p₀,
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map p₀,
     (Over.map h).map r₀ ≫ inv ι, ?_, ?_⟩
   · refine hpullS.of_iso (Iso.refl _) (Iso.refl _)
       (yoneda.mapIso (asIso ι)).symm (Iso.refl _) ?_ ?_ ?_ ?_
@@ -109,7 +111,7 @@ property of morphisms of presheaves. -/
 theorem isClosedImmersion_respectsIso :
     MorphismProperty.RespectsIso (@Space.IsClosedImmersion B S hS) := by
   have h₁ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -117,16 +119,16 @@ theorem isClosedImmersion_respectsIso :
 /-- **Being a closed immersion is unchanged by the lower-shriek extension.** -/
 theorem isClosedImmersion_relocalizeMap_iff {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (k : X ⟶ Y) :
-    IsClosedImmersion B S hS ((OverShriek.relocalizePresheafFunctor h).map k) ↔
+    IsClosedImmersion B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k) ↔
       IsClosedImmersion B W hW k :=
   ⟨isClosedImmersion_of_relocalizeMap B W S hW hS h k,
     presheaf_relocalizeMap B W S hW hS h
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) k⟩
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) k⟩
 
 /-- **The structural morphism of a lower-shriek extension is a closed immersion exactly when the
 structural morphism over `W` is one.** -/
 theorem isClosedImmersion_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsClosedImmersion B S hS (OverShriek.relocalizeToYoneda h F) ↔
+    IsClosedImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) ↔
       IsClosedImmersion B W hW (toYonedaId B W hW F) := by
   have _ := isIso_relocalizeToYoneda_yonedaId B W S hW hS h
   have _ := isClosedImmersion_respectsIso B S hS
@@ -134,13 +136,13 @@ theorem isClosedImmersion_relocalizeToYoneda_iff (F : (BigFppfOver B W hW)ᵒᵖ
     MorphismProperty.cancel_right_of_respectsIso (@Space.IsClosedImmersion B S hS)]
   exact isClosedImmersion_relocalizeMap_iff B W S hW hS h (toYonedaId B W hW F)
 
-variable (S' : Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
+variable (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS')
 
 /-- **The structural morphism of an algebraic space over `W` is a closed immersion over `S`
 exactly when it is one over a larger base `S'`.** Both sides are the condition over `W` itself. -/
 theorem isClosedImmersion_relocalizeToYoneda_comp_iff (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) :
-    IsClosedImmersion B S' hS' (OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
-      IsClosedImmersion B S hS (OverShriek.relocalizeToYoneda h F) :=
+    IsClosedImmersion B S' hS' (CategoryTheory.OverShriek.relocalizeToYoneda (h ≫ g) F) ↔
+      IsClosedImmersion B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) :=
   (isClosedImmersion_relocalizeToYoneda_iff B W S' hW hS' (h ≫ g) F).trans
     (isClosedImmersion_relocalizeToYoneda_iff B W S hW hS h F).symm
 
@@ -172,3 +174,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

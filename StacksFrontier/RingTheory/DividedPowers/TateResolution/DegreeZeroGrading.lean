@@ -46,9 +46,11 @@ in degree zero of the target.
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -143,3 +145,4 @@ end Grading
 end DividedPowers.TateResolution
 
 end
+end Stacks

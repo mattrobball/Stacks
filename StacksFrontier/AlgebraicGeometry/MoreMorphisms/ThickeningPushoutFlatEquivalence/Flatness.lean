@@ -52,15 +52,15 @@ variable {Z : Scheme.{u}} {P Q S : Z.Modules} (u : P ⟶ S) (v : Q ⟶ S) (U : Z
 /-- The compatible pairs of sections over `U`: the pairs of sections of `P` and `Q` with the same
 image in `S`. -/
 noncomputable def compatibleSections : Submodule Γ(Z, U) (Γ(P, U) × Γ(Q, U)) :=
-  LinearMap.ker ((Scheme.Modules.sectionsLinearMap u U).comp (LinearMap.fst _ _ _) -
-    (Scheme.Modules.sectionsLinearMap v U).comp (LinearMap.snd _ _ _))
+  LinearMap.ker ((AlgebraicGeometry.Scheme.Modules.sectionsLinearMap u U).comp (LinearMap.fst _ _ _) -
+    (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap v U).comp (LinearMap.snd _ _ _))
 
 /-- A pair of sections is compatible exactly when its two images in `S` agree. -/
 theorem mem_compatibleSections (p : Γ(P, U) × Γ(Q, U)) :
     p ∈ compatibleSections u v U ↔ u.app U p.1 = v.app U p.2 := by
   rw [compatibleSections, LinearMap.mem_ker]
   simp only [LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.fst_apply,
-    LinearMap.snd_apply, Scheme.Modules.sectionsLinearMap_apply, sub_eq_zero]
+    LinearMap.snd_apply, AlgebraicGeometry.Scheme.Modules.sectionsLinearMap_apply, sub_eq_zero]
 
 /-- The first projection of the compatible pairs of sections, as a linear map. -/
 noncomputable def compatibleSectionsFstMap :
@@ -110,7 +110,7 @@ noncomputable def compatibleSectionsIsLimit :
 /-- The sections over `U` of the fibre product of `u` and `v` are the compatible pairs of
 sections. -/
 noncomputable def sectionsPullbackIso :
-    (moduleSections Z U).obj (pullback u v) ≅
+    (moduleSections Z U).obj (Limits.pullback u v) ≅
       ModuleCat.of Γ(Z, U) (compatibleSections u v U) :=
   IsLimit.conePointUniqueUpToIso
     (isLimitOfHasPullbackOfPreservesLimit (moduleSections Z U) u v)
@@ -194,17 +194,17 @@ theorem flat_of_ringEquiv_base {R R' S M : Type u} [CommRing R] [CommRing R'] [C
 adjunction on sections, followed by restriction. -/
 theorem pullbackSection_eq {A B : Scheme.{u}} (p : A ⟶ B) (F : B.Modules) (W : B.Opens)
     (W' : A.Opens) (h : W' ≤ p ⁻¹ᵁ W) (a : Γ(F, W)) :
-    Scheme.Modules.pullbackSection p F W W' h a =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection p F W W' h a =
       ((Scheme.Modules.pullback p).obj F).presheaf.map (homOfLE h).op
         (((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app F).app W a) := rfl
 
 omit [IsAffineHom f] in
 /-- `Stacks.Pushout.targetUnitNat` acts on sections by pulling a section back to the common
 chart. -/
-theorem targetUnitNat_app_app (N : (pullback (pushout.inr i f) g).Modules) (U : V'.Opens)
+theorem targetUnitNat_app_app (N : (Limits.pullback (pushout.inr i f) g).Modules) (U : V'.Opens)
     (a : Γ(N, targetRestriction i f g ⁻¹ᵁ U)) :
     ((targetUnitNat i f g).app N).app U a =
-      Scheme.Modules.pullbackSection (commonToTarget i f g) N
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToTarget i f g) N
         (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
         (commonChart_le_targetChart i f g U) a :=
   rfl
@@ -212,10 +212,10 @@ theorem targetUnitNat_app_app (N : (pullback (pushout.inr i f) g).Modules) (U : 
 omit [IsAffineHom f] in
 /-- `Stacks.Pushout.ambientUnitNat` acts on sections by pulling a section back to the common
 chart. -/
-theorem ambientUnitNat_app_app (N : (pullback (pushout.inl i f) g).Modules) (U : V'.Opens)
+theorem ambientUnitNat_app_app (N : (Limits.pullback (pushout.inl i f) g).Modules) (U : V'.Opens)
     (b : Γ(N, ambientRestriction i f g ⁻¹ᵁ U)) :
     ((ambientUnitNat i f g).app N).app U b =
-      Scheme.Modules.pullbackSection (commonToAmbient i f g) N
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToAmbient i f g) N
         (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
         (commonChart_le_ambientChart i f g U) b :=
   rfl
@@ -227,7 +227,7 @@ theorem glueTargetNat_app_app (T : GluingTriple i f g) (U : V'.Opens)
     (a : Γ(T.target, targetRestriction i f g ⁻¹ᵁ U)) :
     ((glueTargetNat i f g).app T).app U a =
       T.comparison.hom.app (commonRestriction i f g ⁻¹ᵁ U)
-        (Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
           (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
           (commonChart_le_targetChart i f g U) a) :=
   rfl
@@ -238,7 +238,7 @@ chart. -/
 theorem glueAmbientNat_app_app (T : GluingTriple i f g) (U : V'.Opens)
     (b : Γ(T.ambient, ambientRestriction i f g ⁻¹ᵁ U)) :
     ((glueAmbientNat i f g).app T).app U b =
-      Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
         (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
         (commonChart_le_ambientChart i f g U) b :=
   rfl
@@ -251,10 +251,10 @@ theorem mem_compatibleSections_glue (T : GluingTriple i f g) (U : V'.Opens)
       Γ(T.ambient, ambientRestriction i f g ⁻¹ᵁ U)) :
     p ∈ compatibleSections ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T) U ↔
       T.comparison.hom.app (commonRestriction i f g ⁻¹ᵁ U)
-          (Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
             (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
             (commonChart_le_targetChart i f g U) p.1) =
-        Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
+        AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
           (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
           (commonChart_le_ambientChart i f g U) p.2 :=
   mem_compatibleSections ((glueTargetNat i f g).app T) ((glueAmbientNat i f g).app T) U p
@@ -319,27 +319,27 @@ common chart of the restriction of `N` to `U` are the base change of the section
 chart of `V` along restriction along `U ⟶ V`, by an isomorphism sending `1 ⊗ a` to the pullback
 of the section `a`. -/
 theorem exists_targetChartSectionsBaseChangeIso (hi : IsThickening i) [IsAffineHom f]
-    (N : (pullback (pushout.inr i f) g).Modules) [N.IsQuasicoherent] {U : V'.Opens}
+    (N : (Limits.pullback (pushout.inr i f) g).Modules) [N.IsQuasicoherent] {U : V'.Opens}
     (hU : IsAffineOpen U) :
     ∃ e : (ModuleCat.extendScalars ((commonToTarget i f g).appLE (targetRestriction i f g ⁻¹ᵁ U)
           (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_targetChart i f g U)).hom).obj
-          (ModuleCat.of Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U)
+          (ModuleCat.of Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U)
             Γ(N, targetRestriction i f g ⁻¹ᵁ U)) ≅
-        ModuleCat.of Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)
+        ModuleCat.of Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)
           Γ((Scheme.Modules.pullback (commonToTarget i f g)).obj N,
             commonRestriction i f g ⁻¹ᵁ U),
       ∀ a : Γ(N, targetRestriction i f g ⁻¹ᵁ U),
-        e.hom ((1 : Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
-            Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
+        e.hom ((1 : Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
+            Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
             ((commonToTarget i f g).appLE (targetRestriction i f g ⁻¹ᵁ U)
               (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_targetChart i f g U)).hom] a) =
-          Scheme.Modules.pullbackSection (commonToTarget i f g) N
+          AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToTarget i f g) N
             (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
             (commonChart_le_targetChart i f g U) a :=
-  ⟨affinePullbackSectionsBaseChangeIso (commonToTarget i f g) N
+  ⟨AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (commonToTarget i f g) N
       (isAffineOpen_targetChart i f g hi hU) (isAffineOpen_commonChart i f g hi hU)
       (commonChart_le_targetChart i f g U),
-    affinePullbackSectionsBaseChangeIso_one_tmul (commonToTarget i f g) N
+    AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul (commonToTarget i f g) N
       (isAffineOpen_targetChart i f g hi hU) (isAffineOpen_commonChart i f g hi hU)
       (commonChart_le_targetChart i f g U)⟩
 
@@ -350,28 +350,28 @@ common chart of the restriction of `N` to `U` are the base change of the section
 chart of `U'` along restriction along `U ⟶ U'`, by an isomorphism sending `1 ⊗ b` to the pullback
 of the section `b`. -/
 theorem exists_ambientChartSectionsBaseChangeIso (hi : IsThickening i) [IsAffineHom f]
-    (N : (pullback (pushout.inl i f) g).Modules) [N.IsQuasicoherent] {U : V'.Opens}
+    (N : (Limits.pullback (pushout.inl i f) g).Modules) [N.IsQuasicoherent] {U : V'.Opens}
     (hU : IsAffineOpen U) :
     ∃ e : (ModuleCat.extendScalars ((commonToAmbient i f g).appLE
           (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
           (commonChart_le_ambientChart i f g U)).hom).obj
-          (ModuleCat.of Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U)
+          (ModuleCat.of Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U)
             Γ(N, ambientRestriction i f g ⁻¹ᵁ U)) ≅
-        ModuleCat.of Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)
+        ModuleCat.of Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)
           Γ((Scheme.Modules.pullback (commonToAmbient i f g)).obj N,
             commonRestriction i f g ⁻¹ᵁ U),
       ∀ b : Γ(N, ambientRestriction i f g ⁻¹ᵁ U),
-        e.hom ((1 : Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
-            Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U),
+        e.hom ((1 : Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
+            Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U),
             ((commonToAmbient i f g).appLE (ambientRestriction i f g ⁻¹ᵁ U)
               (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_ambientChart i f g U)).hom] b) =
-          Scheme.Modules.pullbackSection (commonToAmbient i f g) N
+          AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToAmbient i f g) N
             (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
             (commonChart_le_ambientChart i f g U) b :=
-  ⟨affinePullbackSectionsBaseChangeIso (commonToAmbient i f g) N
+  ⟨AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (commonToAmbient i f g) N
       (isAffineOpen_ambientChart i f g hi hU) (isAffineOpen_commonChart i f g hi hU)
       (commonChart_le_ambientChart i f g U),
-    affinePullbackSectionsBaseChangeIso_one_tmul (commonToAmbient i f g) N
+    AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul (commonToAmbient i f g) N
       (isAffineOpen_ambientChart i f g hi hU) (isAffineOpen_commonChart i f g hi hU)
       (commonChart_le_ambientChart i f g U)⟩
 
@@ -389,46 +389,46 @@ theorem exists_chartComparisonBaseChangeIso (hi : IsThickening i) [IsAffineHom f
     ∃ γ : (ModuleCat.extendScalars ((commonToTarget i f g).appLE
           (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
           (commonChart_le_targetChart i f g U)).hom).obj
-          (ModuleCat.of Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U)
+          (ModuleCat.of Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U)
             Γ(T.target, targetRestriction i f g ⁻¹ᵁ U)) ≅
         (ModuleCat.extendScalars ((commonToAmbient i f g).appLE
           (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
           (commonChart_le_ambientChart i f g U)).hom).obj
-          (ModuleCat.of Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U)
+          (ModuleCat.of Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U)
             Γ(T.ambient, ambientRestriction i f g ⁻¹ᵁ U)),
       ∀ (x : Γ(T.target, targetRestriction i f g ⁻¹ᵁ U))
         (y : Γ(T.ambient, ambientRestriction i f g ⁻¹ᵁ U)),
-        (γ.hom ((1 : Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
-            Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
+        (γ.hom ((1 : Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
+            Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
             ((commonToTarget i f g).appLE (targetRestriction i f g ⁻¹ᵁ U)
               (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_targetChart i f g U)).hom] x) =
-          (1 : Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
-            Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U),
+          (1 : Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
+            Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U),
             ((commonToAmbient i f g).appLE (ambientRestriction i f g ⁻¹ᵁ U)
               (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_ambientChart i f g U)).hom] y) ↔
           T.comparison.hom.app (commonRestriction i f g ⁻¹ᵁ U)
-              (Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
                 (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
                 (commonChart_le_targetChart i f g U) x) =
-            Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
+            AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
               (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
               (commonChart_le_ambientChart i f g U) y := by
   refine Exists.elim (exists_targetChartSectionsBaseChangeIso i f g hi T.target hU)
     fun cT hcT => Exists.elim (exists_ambientChartSectionsBaseChangeIso i f g hi T.ambient hU)
-    fun cA hcA => ⟨cT ≪≫ (moduleSections (pullback (i ≫ pushout.inl i f) g)
+    fun cA hcA => ⟨cT ≪≫ (moduleSections (Limits.pullback (i ≫ pushout.inl i f) g)
       (commonRestriction i f g ⁻¹ᵁ U)).mapIso T.comparison ≪≫ cA.symm, fun x y => ?_⟩
   have hcAhi : ∀ z, cA.hom (cA.inv z) = z := fun z =>
     DFunLike.congr_fun (ModuleCat.hom_ext_iff.mp cA.inv_hom_id) z
   have hcAih : ∀ z, cA.inv (cA.hom z) = z := fun z =>
     DFunLike.congr_fun (ModuleCat.hom_ext_iff.mp cA.hom_inv_id) z
-  have h1 : (cT ≪≫ (moduleSections (pullback (i ≫ pushout.inl i f) g)
+  have h1 : (cT ≪≫ (moduleSections (Limits.pullback (i ≫ pushout.inl i f) g)
         (commonRestriction i f g ⁻¹ᵁ U)).mapIso T.comparison ≪≫ cA.symm).hom
-      ((1 : Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
-        Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
+      ((1 : Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U)) ⊗ₜ[
+        Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U),
         ((commonToTarget i f g).appLE (targetRestriction i f g ⁻¹ᵁ U)
           (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_targetChart i f g U)).hom] x) =
       cA.inv (T.comparison.hom.app (commonRestriction i f g ⁻¹ᵁ U)
-        (Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
           (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
           (commonChart_le_targetChart i f g U) x)) :=
     congrArg (fun z => cA.inv (T.comparison.hom.app (commonRestriction i f g ⁻¹ᵁ U) z)) (hcT x)
@@ -451,9 +451,9 @@ theorem exists_chartCompatibleModules (hi : IsThickening i) [IsAffineHom f]
     {I : Ideal Γ(X', pushout.inl i f ⁻¹ᵁ W)}
     {base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I}
     (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
-    (kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
-    (kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
-    (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
+    (kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
+    (kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
+    (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
     (hD : ∀ z : s.D, kC (s.DtoC z) =
       ((commonToTarget i f g).appLE (targetRestriction i f g ⁻¹ᵁ U)
         (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_targetChart i f g U)).hom (kD z))
@@ -470,10 +470,10 @@ theorem exists_chartCompatibleModules (hi : IsThickening i) [IsAffineHom f]
         ∀ (n : Xc.fst) (m : Xc.snd),
           (Xc.iso.hom ((1 : s.C) ⊗ₜ[s.D,s.DtoC] n) = (1 : s.C) ⊗ₜ[s.C',s.C'toC] m) ↔
             T.comparison.hom.app (commonRestriction i f g ⁻¹ᵁ U)
-                (Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
+                (AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToTarget i f g) T.target
                   (targetRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
                   (commonChart_le_targetChart i f g U) (eD n)) =
-              Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
+              AlgebraicGeometry.Scheme.Modules.pullbackSection (commonToAmbient i f g) T.ambient
                 (ambientRestriction i f g ⁻¹ᵁ U) (commonRestriction i f g ⁻¹ᵁ U)
                 (commonChart_le_ambientChart i f g U) (eA m) :=
   Exists.elim (exists_chartComparisonBaseChangeIso i f g hi T hU) fun γ hγ =>
@@ -501,9 +501,9 @@ theorem exists_chartGluingSectionsCompatiblePairsLinearEquiv (hi : IsThickening 
     {I : Ideal Γ(X', pushout.inl i f ⁻¹ᵁ W)}
     {base : RingFibreProduct.Situation (chartToBase i f W) (chartSurjection i f W) I}
     (s : MilnorPatching.RelativeModuleFibreProductSituation (D' := Γ(V', U)) base)
-    (kD : s.D ≃+* Γ(pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
-    (kC' : s.C' ≃+* Γ(pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
-    (kC : s.C ≃+* Γ(pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
+    (kD : s.D ≃+* Γ(Limits.pullback (pushout.inr i f) g, targetRestriction i f g ⁻¹ᵁ U))
+    (kC' : s.C' ≃+* Γ(Limits.pullback (pushout.inl i f) g, ambientRestriction i f g ⁻¹ᵁ U))
+    (kC : s.C ≃+* Γ(Limits.pullback (i ≫ pushout.inl i f) g, commonRestriction i f g ⁻¹ᵁ U))
     (hD : ∀ z : s.D, kC (s.DtoC z) =
       ((commonToTarget i f g).appLE (targetRestriction i f g ⁻¹ᵁ U)
         (commonRestriction i f g ⁻¹ᵁ U) (commonChart_le_targetChart i f g U)).hom (kD z))

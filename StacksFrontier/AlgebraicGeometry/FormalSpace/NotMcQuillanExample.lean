@@ -41,9 +41,10 @@ is the spectrum of its ring because the stage is affine.
 * [Stacks Project, Tag 0AIC](https://stacks.math.columbia.edu/tag/0AIC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -75,7 +76,7 @@ public theorem exists_isAffineFormalAlgebraicSpace_not_hasSomeSurjectivePresenta
   -- The infinite stage of `D₀` factors through a stage of `D₁` by a thickening.
   obtain ⟨k, g, hg⟩ := exists_factor_to_affine_stage B S hS X I₁ D₁ hD₁ e₁ (D₀.obj i₀)
     (colimit.ι (D₀ ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i₀ ≫ e₀.inv)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i₀ ≫ e₀.inv)
   have : Infinite ((BigAffineFppf.toScheme B S hS).obj (D₁.obj k)) :=
     Infinite.of_injective _ (isThickening_of_factor_stage B S hS X I₀ D₀ hD₀ e₀ I₁ D₁ hD₁ e₁ i₀ k g
       hg).homeomorph.injective
@@ -106,3 +107,4 @@ public theorem exists_isAffineFormalAlgebraicSpace_not_hasAllSurjectivePresentat
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

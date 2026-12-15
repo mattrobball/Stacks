@@ -41,15 +41,17 @@ of Stacks 08BV and the five lemma (`AlgebraicGeometry.restrictionLifting_of_cove
 * [Stacks Project, Tag 0G4L](https://stacks.math.columbia.edu/tag/0G4L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isNoetherian_opens_toScheme
 
@@ -57,30 +59,30 @@ attribute [local instance] isNoetherian_opens_toScheme
 
 /-- The image of the restriction `f ∣_ W : f⁻¹(W) ⟶ W` of a morphism of schemes to an open `W` of
 its target is the preimage in `W` of the image of `f`. -/
-public lemma range_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens) :
+public lemma range_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens) :
     Set.range (f ∣_ W).base = W.ι.base ⁻¹' Set.range f.base := by
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    exact ⟨y.val, (morphismRestrict_base_coe f W y).symm⟩
+    exact ⟨y.val, (AlgebraicGeometry.morphismRestrict_base_coe f W y).symm⟩
   · rintro ⟨z, hz⟩
     have hzW : z ∈ f ⁻¹ᵁ W := by
       change f.base z ∈ (W : Set Y)
       rw [hz]
       exact x.property
-    exact ⟨⟨z, hzW⟩, Subtype.ext ((morphismRestrict_base_coe f W ⟨z, hzW⟩).trans hz)⟩
+    exact ⟨⟨z, hzW⟩, Subtype.ext ((AlgebraicGeometry.morphismRestrict_base_coe f W ⟨z, hzW⟩).trans hz)⟩
 
 /-- Evaluating a composite of morphisms of schemes at a point. -/
-public lemma apply_eq_of_comp_eq {A B C : Scheme.{u}} {f : A ⟶ B} {g : B ⟶ C} {h : A ⟶ C}
+public lemma apply_eq_of_comp_eq {A B C : AlgebraicGeometry.Scheme.{u}} {f : A ⟶ B} {g : B ⟶ C} {h : A ⟶ C}
     (e : f ≫ g = h) (x : A) : g.base (f.base x) = h.base x := by
   subst e
   rfl
 
 /-- Restricting along two sides of a commutative square of open immersions gives isomorphic
 functors on `D^b_{Coh}`. -/
-public def restrictBoundedCoherentLiftSquareIso {P Q R Z : Scheme.{u}} [IsLocallyNoetherian Q]
-    [IsLocallyNoetherian R] [IsLocallyNoetherian Z] (a : P ⟶ Q) (b : Q ⟶ Z) (c : P ⟶ R)
-    (d : R ⟶ Z) [IsOpenImmersion a] [IsOpenImmersion b] [IsOpenImmersion c] [IsOpenImmersion d]
+public def restrictBoundedCoherentLiftSquareIso {P Q R Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Q]
+    [AlgebraicGeometry.IsLocallyNoetherian R] [AlgebraicGeometry.IsLocallyNoetherian Z] (a : P ⟶ Q) (b : Q ⟶ Z) (c : P ⟶ R)
+    (d : R ⟶ Z) [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b] [AlgebraicGeometry.IsOpenImmersion c] [AlgebraicGeometry.IsOpenImmersion d]
     (h : a ≫ b = c ≫ d) :
     restrictBoundedCoherentLift b ⋙ restrictBoundedCoherentLift a ≅
       restrictBoundedCoherentLift d ⋙ restrictBoundedCoherentLift c :=
@@ -89,14 +91,14 @@ public def restrictBoundedCoherentLiftSquareIso {P Q R Z : Scheme.{u}} [IsLocall
 
 /-- On a scheme with no points there is exactly one morphism between two sheaves of modules: the
 ring of sections over any open is the zero ring, so every module of sections is zero. -/
-public lemma subsingleton_hom_modules_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y] (M N : Y.Modules) :
+public lemma subsingleton_hom_modules_of_isEmpty {Y : AlgebraicGeometry.Scheme.{u}} [IsEmpty Y] (M N : Y.Modules) :
     Subsingleton (M ⟶ N) := by
-  refine ⟨fun a b => Scheme.Modules.hom_ext _ _ fun V => ?_⟩
+  refine ⟨fun a b => AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun V => ?_⟩
   ext x
   exact (Module.subsingleton Γ(Y, V) _).elim _ _
 
 /-- On a scheme with no points every object of the derived category of modules is zero. -/
-public lemma isZero_derivedCategory_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y]
+public lemma isZero_derivedCategory_of_isEmpty {Y : AlgebraicGeometry.Scheme.{u}} [IsEmpty Y]
     (K : DerivedCategory Y.Modules) : IsZero K := by
   have hC : IsZero (DerivedCategory.Q.objPreimage K) := by
     rw [IsZero.iff_id_eq_zero]
@@ -106,24 +108,24 @@ public lemma isZero_derivedCategory_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y]
 
 /-- On a scheme with no points there is at most one morphism between two objects of
 `D^b_{Coh}`. -/
-public lemma subsingleton_hom_boundedCoherentDerived_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y]
+public lemma subsingleton_hom_boundedCoherentDerived_of_isEmpty {Y : AlgebraicGeometry.Scheme.{u}} [IsEmpty Y]
     (A B : BoundedCoherentDerived Y) : Subsingleton (A ⟶ B) :=
   ⟨fun _f _g => (boundedCoherentDerived Y).ι.map_injective
     ((isZero_derivedCategory_of_isEmpty A.obj).eq_of_src _ _)⟩
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Being pro-isomorphic to a Deligne system -/
 
 section Characterization
 
-variable {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X]
+variable {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
 
 /-- A system pro-isomorphic to a Deligne system restricts to an essentially constant system on
 `U`. -/
 public lemma ProIsoDeligneSystem.isEssentiallyConstantPro {F : ℕᵒᵖ ⥤ BoundedCoherentDerived X}
     (h : ProIsoDeligneSystem j F) :
-    EssentiallyConstantPro.IsEssentiallyConstantPro (F ⋙ restrictBoundedCoherentLift j) :=
+    CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro (F ⋙ restrictBoundedCoherentLift j) :=
   (DeligneSystem.values j).isEssentiallyConstantPro_of_proIsoDeligne
     (proIsoDeligneSystem_iff.mp h)
 
@@ -131,7 +133,7 @@ public lemma ProIsoDeligneSystem.isEssentiallyConstantPro {F : ℕᵒᵖ ⥤ Bou
 `colim_n Hom_X(K_n, L)` with `colim_n Hom_U(K_n|_U, L|_U)`, elementwise. -/
 public lemma ProIsoDeligneSystem.restrictionLifting {F : ℕᵒᵖ ⥤ BoundedCoherentDerived X}
     (h : ProIsoDeligneSystem j F) (N : BoundedCoherentDerived X) :
-    RestrictionLifting F (restrictBoundedCoherentLift j) N :=
+    CategoryTheory.RestrictionLifting F (restrictBoundedCoherentLift j) N :=
   (DeligneSystem.values j).restrictionLifting_of_proIsoDeligne (proIsoDeligneSystem_iff.mp h) N
 
 /-- **A characterization of the systems pro-isomorphic to a Deligne system.** An inverse system
@@ -143,13 +145,13 @@ the argument of the source. -/
 public theorem proIsoDeligneSystem_iff_isEssentiallyConstantPro_and_restrictionLifting
     {F : ℕᵒᵖ ⥤ BoundedCoherentDerived X} :
     ProIsoDeligneSystem j F ↔
-      EssentiallyConstantPro.IsEssentiallyConstantPro (F ⋙ restrictBoundedCoherentLift j) ∧
-        ∀ N, RestrictionLifting F (restrictBoundedCoherentLift j) N := by
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro (F ⋙ restrictBoundedCoherentLift j) ∧
+        ∀ N, CategoryTheory.RestrictionLifting F (restrictBoundedCoherentLift j) N := by
   refine ⟨fun h => ⟨h.isEssentiallyConstantPro, h.restrictionLifting⟩, fun ⟨hess, hRL⟩ => ?_⟩
   rw [proIsoDeligneSystem_iff]
   obtain ⟨c, i, s, hs⟩ := hess
-  exact ⟨c.pt, ⟨ProSeq.isoOfSeqHomColimIso
-    (proHomComparisonIso F (restrictBoundedCoherentLift j) c i s hs hRL ≪≫
+  exact ⟨c.pt, ⟨CategoryTheory.ProSeq.isoOfSeqHomColimIso
+    (CategoryTheory.proHomComparisonIso F (restrictBoundedCoherentLift j) c i s hs hRL ≪≫
       ((DeligneSystem.values j).systemHomIso c.pt).symm)⟩⟩
 
 /-- On a scheme with no points every inverse system is pro-isomorphic to a Deligne system. -/
@@ -173,15 +175,15 @@ end Characterization
 
 /-- A Deligne system along `j₁` is a Deligne system along any open immersion `j₂` with the same
 image: the image of `j` enters only through the vanishing locus of the ideal. -/
-public def DeligneSystem.congrRange {U₁ U₂ : Scheme.{u}} {j₁ : U₁ ⟶ X} {j₂ : U₂ ⟶ X}
-    [IsOpenImmersion j₁] [IsOpenImmersion j₂] [IsNoetherian X]
+public def DeligneSystem.congrRange {U₁ U₂ : AlgebraicGeometry.Scheme.{u}} {j₁ : U₁ ⟶ X} {j₂ : U₂ ⟶ X}
+    [AlgebraicGeometry.IsOpenImmersion j₁] [AlgebraicGeometry.IsOpenImmersion j₂] [AlgebraicGeometry.IsNoetherian X]
     (h : Set.range j₁.base = Set.range j₂.base) (D : DeligneSystem j₁) : DeligneSystem j₂ :=
   { D with support_idealSheaf := D.support_idealSheaf.trans (by rw [h]) }
 
 /-- **Being pro-isomorphic to a Deligne system depends on the open immersion only through its
 image.** -/
-public lemma ProIsoDeligneSystem.congr_range {U₁ U₂ : Scheme.{u}} {j₁ : U₁ ⟶ X} {j₂ : U₂ ⟶ X}
-    [IsOpenImmersion j₁] [IsOpenImmersion j₂] [IsNoetherian X]
+public lemma ProIsoDeligneSystem.congr_range {U₁ U₂ : AlgebraicGeometry.Scheme.{u}} {j₁ : U₁ ⟶ X} {j₂ : U₂ ⟶ X}
+    [AlgebraicGeometry.IsOpenImmersion j₁] [AlgebraicGeometry.IsOpenImmersion j₂] [AlgebraicGeometry.IsNoetherian X]
     (h : Set.range j₁.base = Set.range j₂.base) {F : ℕᵒᵖ ⥤ BoundedCoherentDerived X} :
     ProIsoDeligneSystem j₁ F ↔ ProIsoDeligneSystem j₂ F :=
   ⟨fun ⟨D, i⟩ => ⟨D.congrRange h, i⟩, fun ⟨D, i⟩ => ⟨D.congrRange h.symm, i⟩⟩
@@ -190,19 +192,19 @@ public lemma ProIsoDeligneSystem.congr_range {U₁ U₂ : Scheme.{u}} {j₁ : U�
 
 /-- Restricting a system along an open immersion `f` and then to `f⁻¹(O)` is isomorphic to
 restricting it to `O` and then along `f ∣_ O`. -/
-private def restrictCompRestrictIso {Y X : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    (f : Y ⟶ X) [IsOpenImmersion f] (O : X.Opens) (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X) :
+private def restrictCompRestrictIso {Y X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] (O : X.Opens) (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X) :
     (F ⋙ restrictBoundedCoherentLift f) ⋙ restrictBoundedCoherentLift (f ⁻¹ᵁ O).ι ≅
       (F ⋙ restrictBoundedCoherentLift O.ι) ⋙ restrictBoundedCoherentLift (f ∣_ O) :=
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft F
-    (restrictBoundedCoherentLiftSquareIso _ _ _ _ (morphismRestrict_ι f O).symm) ≪≫
+    (restrictBoundedCoherentLiftSquareIso _ _ _ _ (AlgebraicGeometry.morphismRestrict_ι f O).symm) ≪≫
     (Functor.associator _ _ _).symm
 
 /-- **[Stacks, Tag 0G4T] for a covering by two opens**, with `j` the inclusion of an open
 subscheme `U`. If `X = V ∪ W` and the restrictions of `(K_n)` to `V` and to `W` are pro-isomorphic
 to Deligne systems along `U ∩ V → V` and `U ∩ W → W`, then `(K_n)` is pro-isomorphic to a Deligne
 system along `U → X`. -/
-public theorem proIsoDeligneSystem_of_sup_eq_top [IsNoetherian X] (U V W : X.Opens)
+public theorem proIsoDeligneSystem_of_sup_eq_top [AlgebraicGeometry.IsNoetherian X] (U V W : X.Opens)
     (hVW : V ⊔ W = ⊤) (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X)
     (hV : ProIsoDeligneSystem (U.ι ∣_ V) (F ⋙ restrictBoundedCoherentLift V.ι))
     (hW : ProIsoDeligneSystem (U.ι ∣_ W) (F ⋙ restrictBoundedCoherentLift W.ι)) :
@@ -217,7 +219,7 @@ public theorem proIsoDeligneSystem_of_sup_eq_top [IsNoetherian X] (U V W : X.Ope
         rfl))
   have ess (O : X.Opens)
       (hO : ProIsoDeligneSystem (U.ι ∣_ O) (F ⋙ restrictBoundedCoherentLift O.ι)) :
-      EssentiallyConstantPro.IsEssentiallyConstantPro
+      CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro
         ((F ⋙ restrictBoundedCoherentLift U.ι) ⋙ restrictBoundedCoherentLift (U.ι ⁻¹ᵁ O).ι) :=
     hO.isEssentiallyConstantPro.of_iso (restrictCompRestrictIso U.ι O F).symm
   refine proIsoDeligneSystem_iff_isEssentiallyConstantPro_and_restrictionLifting.mpr
@@ -232,7 +234,7 @@ public theorem proIsoDeligneSystem_of_sup_eq_top [IsNoetherian X] (U V W : X.Ope
 
 /-- **The inductive step**: if the restrictions of `(K_n)` to two opens `A` and `B` of `X` are
 pro-isomorphic to Deligne systems, so is its restriction to `A ∪ B`. -/
-public theorem proIsoDeligneSystem_sup [IsNoetherian X] (U A B : X.Opens)
+public theorem proIsoDeligneSystem_sup [AlgebraicGeometry.IsNoetherian X] (U A B : X.Opens)
     (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X)
     (hA : ProIsoDeligneSystem (U.ι ∣_ A) (F ⋙ restrictBoundedCoherentLift A.ι))
     (hB : ProIsoDeligneSystem (U.ι ∣_ B) (F ⋙ restrictBoundedCoherentLift B.ι)) :
@@ -245,18 +247,18 @@ public theorem proIsoDeligneSystem_sup [IsNoetherian X] (U A B : X.Opens)
         ((F ⋙ restrictBoundedCoherentLift T.ι) ⋙ restrictBoundedCoherentLift (T.ι ⁻¹ᵁ O).ι) := by
     refine ProIsoDeligneSystem.of_natIso (restrictCompRestrictIso T.ι O F)
       (hO.restrict (T.ι ∣_ O) (U'.ι ∣_ (T.ι ⁻¹ᵁ O)) ?_)
-    rw [range_morphismRestrict, range_morphismRestrict, Scheme.Opens.range_ι,
-      Scheme.Opens.range_ι]
+    rw [range_morphismRestrict, range_morphismRestrict, AlgebraicGeometry.Scheme.Opens.range_ι,
+      AlgebraicGeometry.Scheme.Opens.range_ι]
     ext x
     change T.ι.base ((T.ι ⁻¹ᵁ O).ι.base x) ∈ (U : Set X) ↔
       O.ι.base ((T.ι ∣_ O).base x) ∈ (U : Set X)
-    rw [apply_eq_of_comp_eq (morphismRestrict_ι T.ι O),
-      apply_eq_of_comp_eq (morphismRestrict_ι T.ι O).symm, morphismRestrict_ι]
+    rw [apply_eq_of_comp_eq (AlgebraicGeometry.morphismRestrict_ι T.ι O),
+      apply_eq_of_comp_eq (AlgebraicGeometry.morphismRestrict_ι T.ι O).symm, AlgebraicGeometry.morphismRestrict_ι]
   have hcover : T.ι ⁻¹ᵁ A ⊔ T.ι ⁻¹ᵁ B = ⊤ := T.ι_preimage_self
   refine (ProIsoDeligneSystem.congr_range ?_).mp
     (proIsoDeligneSystem_of_sup_eq_top U' (T.ι ⁻¹ᵁ A) (T.ι ⁻¹ᵁ B) hcover
       (F ⋙ restrictBoundedCoherentLift T.ι) (step A hA) (step B hB))
-  rw [range_morphismRestrict, Scheme.Opens.range_ι, Scheme.Opens.range_ι]
+  rw [range_morphismRestrict, AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Opens.range_ι]
   rfl
 
 /-- **Stacks Project, Tag 0G4T.** Let `j : U → X` be an open immersion of Noetherian schemes, let
@@ -268,8 +270,8 @@ immersion `U ∩ W_i → W_i`.
 The covering is any family `W : ι → X.Opens` indexed by a finite type, with `⨆ i, W i = ⊤`; the
 open immersion `U ∩ W_i → W_i` is the restriction `j ∣_ W i` of `j`. -/
 @[stacks 0G4T]
-public theorem proIsoDeligneSystem_iff_forall_restrict (j : U ⟶ X) [IsOpenImmersion j]
-    [IsNoetherian X] (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X) {ι : Type*} [Finite ι]
+public theorem proIsoDeligneSystem_iff_forall_restrict (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsNoetherian X] (F : ℕᵒᵖ ⥤ BoundedCoherentDerived X) {ι : Type*} [Finite ι]
     (W : ι → X.Opens) (hW : ⨆ i, W i = ⊤) :
     ProIsoDeligneSystem j F ↔
       ∀ i, ProIsoDeligneSystem (j ∣_ W i) (F ⋙ restrictBoundedCoherentLift (W i).ι) := by
@@ -278,7 +280,7 @@ public theorem proIsoDeligneSystem_iff_forall_restrict (j : U ⟶ X) [IsOpenImme
   have := Fintype.ofFinite ι
   set U₀ := j.opensRange with hU₀
   have hr : Set.range U₀.ι.base = Set.range j.base := by
-    rw [Scheme.Opens.range_ι, hU₀, Scheme.Hom.coe_opensRange]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, hU₀, AlgebraicGeometry.Scheme.Hom.coe_opensRange]
   rw [← ProIsoDeligneSystem.congr_range hr]
   have h' : ∀ i, ProIsoDeligneSystem (U₀.ι ∣_ W i) (F ⋙ restrictBoundedCoherentLift (W i).ι) :=
     fun i => (ProIsoDeligneSystem.congr_range (by
@@ -311,3 +313,4 @@ public theorem proIsoDeligneSystem_iff_forall_restrict (j : U ⟶ X) [IsOpenImme
 end AlgebraicGeometry
 
 end
+end Stacks

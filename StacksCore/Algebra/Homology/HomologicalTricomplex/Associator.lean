@@ -31,7 +31,8 @@ Mathlib API.
 
 @[expose] public section
 
-open CategoryTheory Category Limits
+namespace Stacks
+open _root_.CategoryTheory Category Limits
 
 variable {C : Type*} [Category* C] [Preadditive C] {I₁ I₂ I₃ I₁₂ I₂₃ J : Type*}
   {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c₃ : ComplexShape I₃}
@@ -175,3 +176,4 @@ theorem ιTotal₁₂_d_up_ℤ (p q r n : ℤ) (h : p + q + r = n) :
 end upℤ
 
 end HomologicalComplex₃
+end Stacks

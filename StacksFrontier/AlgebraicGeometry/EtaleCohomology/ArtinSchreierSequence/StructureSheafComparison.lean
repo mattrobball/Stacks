@@ -131,7 +131,7 @@ theorem pullTop_map {X : Scheme.{u}} {U V : X.Etale} (g : V ⟶ U) (a : Γ(X, �
   rfl
 
 /-- Multiplication by a global function on `𝐆_a` at coefficients `AddCommGrpCat.{u}`. -/
-def additiveSheafBaseSmul (a : Γ(X, ⊤)) : additiveSheafBase X ⟶ additiveSheafBase X :=
+def additiveSheafBaseSmul (a : Γ(X, ⊤)) : AlgebraicGeometry.additiveSheafBase X ⟶ AlgebraicGeometry.additiveSheafBase X :=
   ⟨{ app := fun U => AddCommGrpCat.ofHom
         (AddMonoidHom.mulRight (pullTop U.unop a) : Γ(U.unop.left, ⊤) →+ Γ(U.unop.left, ⊤))
      naturality := fun U V g => by
@@ -143,9 +143,9 @@ def additiveSheafBaseSmul (a : Γ(X, ⊤)) : additiveSheafBase X ⟶ additiveShe
 /-- Multiplication by a global function on `𝐆_a` at coefficients `AddCommGrpCat.{u + 1}`: the
 universe lift of `additiveSheafBaseSmul`. -/
 def additiveSheafSmul (a : Γ(X, ⊤)) : additiveSheaf.{u, u + 1} X ⟶ additiveSheaf.{u, u + 1} X :=
-  (additiveSheafBaseUliftIso X).inv ≫
+  (AlgebraicGeometry.additiveSheafBaseUliftIso X).inv ≫
     (sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}).map
-      (additiveSheafBaseSmul X a) ≫ (additiveSheafBaseUliftIso X).hom
+      (additiveSheafBaseSmul X a) ≫ (AlgebraicGeometry.additiveSheafBaseUliftIso X).hom
 
 /-- `additiveSheafSmul` on sections. -/
 theorem additiveSheafSmul_app_ofSection (a : Γ(X, ⊤)) (U : X.Etale) (x : Γ(U.left, ⊤)) :
@@ -169,7 +169,7 @@ theorem additiveSheafSmul_comp_frobeniusMap {p : ℕ} (hp : p.Prime) (hX : (p : 
 underlying the structure module, its sections over an open `V` being `Γ(V, ⊤) = Γ(X, V)`
 (`AlgebraicGeometry.Scheme.restrictFunctorΓ`). -/
 def zariskiPushforwardAdditiveIso :
-    (smallEtaleZariskiPushforward X).obj (additiveSheafBase X) ≅
+    (AlgebraicGeometry.smallEtaleZariskiPushforward X).obj (AlgebraicGeometry.additiveSheafBase X) ≅
       (SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf) :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (Functor.isoWhiskerRight X.restrictFunctorΓ
@@ -177,28 +177,28 @@ def zariskiPushforwardAdditiveIso :
 
 /-- **The comparison `ε_* 𝐆_a = 𝒪_X` intertwines the two multiplications by a global function.** -/
 theorem zariskiPushforwardAdditiveIso_hom_smul (a : Γ(X, ⊤)) :
-    (smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a) ≫
+    (AlgebraicGeometry.smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a) ≫
         (zariskiPushforwardAdditiveIso X).hom =
       (zariskiPushforwardAdditiveIso X).hom ≫
         (SheafOfModules.toSheaf X.ringCatSheaf).map
-          (globalSmul a (SheafOfModules.unit X.ringCatSheaf)) := by
+          (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf)) := by
   ext V x
   change Γ(Scheme.Opens.toScheme V.unop, ⊤) at x
-  have h1 : ((smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a) ≫
+  have h1 : ((AlgebraicGeometry.smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a) ≫
       (zariskiPushforwardAdditiveIso X).hom).hom.app V x =
         (Scheme.Opens.topIso V.unop).hom (x * (Scheme.Opens.ι V.unop).appTop a) := rfl
   have h2 : ((zariskiPushforwardAdditiveIso X).hom ≫ (SheafOfModules.toSheaf X.ringCatSheaf).map
-      (globalSmul a (SheafOfModules.unit X.ringCatSheaf))).hom.app V x =
-        (globalSmul a (SheafOfModules.unit X.ringCatSheaf)).app V.unop
+      (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf))).hom.app V x =
+        (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf)).app V.unop
           ((Scheme.Opens.topIso V.unop).hom x) := rfl
   have hr : (Scheme.Opens.topIso V.unop).hom ((Scheme.Opens.ι V.unop).appTop a) =
-      restrictTop a V.unop := by
-    rw [Scheme.Opens.topIso_hom, Scheme.Hom.appTop, Scheme.Opens.ι_app, restrictTop]
+      AlgebraicGeometry.restrictTop a V.unop := by
+    rw [Scheme.Opens.topIso_hom, Scheme.Hom.appTop, Scheme.Opens.ι_app, AlgebraicGeometry.restrictTop]
     refine (ConcreteCategory.comp_apply _ _ a).symm.trans ?_
     exact congrArg (fun h : Γ(X, ⊤) ⟶ Γ(X, V.unop) => h a)
       ((X.presheaf.map_comp _ _).symm.trans (congrArg X.presheaf.map (Subsingleton.elim _ _)))
   rw [h1, h2]
-  refine Eq.trans ?_ (globalSmul_app a _ V.unop _).symm
+  refine Eq.trans ?_ (AlgebraicGeometry.globalSmul_app a _ V.unop _).symm
   rw [map_mul, hr, mul_comm]
   rfl
 
@@ -214,13 +214,13 @@ direct images vanishing), `ε_* 𝐆_a = 𝒪_X`, and the comparison of [Stacks,
 sections of modules with those of the underlying abelian sheaf. -/
 @[sga "4 VII 2.1" "special case"]
 def additiveSheafBaseHIso (n : ℕ) :
-    AddCommGrpCat.of (Sheaf.H.{u, u} (additiveSheafBase X) n) ≅
+    AddCommGrpCat.of (Sheaf.H.{u, u} (AlgebraicGeometry.additiveSheafBase X) n) ≅
       Hgroup X.ringCatSheaf ⊤ n (SheafOfModules.unit X.ringCatSheaf) :=
-  (Stacks.Cohomology.TerminalCohomology.h'IsoH X.smallEtaleTopology (additiveSheafBase X)
-      n _ (isTerminal_opensToEtale_top X)).symm ≪≫
+  (Stacks.Cohomology.TerminalCohomology.h'IsoH X.smallEtaleTopology (AlgebraicGeometry.additiveSheafBase X)
+      n _ (AlgebraicGeometry.isTerminal_opensToEtale_top X)).symm ≪≫
     (Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso
-      (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (opensToEtale X)
-      (additiveSheafBase X) ⊤ n
+      (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (AlgebraicGeometry.opensToEtale X)
+      (AlgebraicGeometry.additiveSheafBase X) ⊤ n
       (fun q hq _ => isZero_rightDerived_pushforward_additiveSheafBase X q hq)).symm ≪≫
     ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n).mapIso
       (zariskiPushforwardAdditiveIso X)).app (op ⊤) ≪≫
@@ -234,50 +234,50 @@ theorem additiveSheafBaseHIso_naturality (a : Γ(X, ⊤)) (n : ℕ) :
     AddCommGrpCat.ofHom (Sheaf.H.map (additiveSheafBaseSmul X a) n) ≫
         (additiveSheafBaseHIso X n).hom =
       (additiveSheafBaseHIso X n).hom ≫
-        (Hfunctor X.ringCatSheaf ⊤ n).map (globalSmul a (SheafOfModules.unit X.ringCatSheaf)) := by
+        (Hfunctor X.ringCatSheaf ⊤ n).map (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf)) := by
   have hF := fun q (hq : 1 ≤ q) (_ : q ≤ n) =>
     isZero_rightDerived_pushforward_additiveSheafBase X q hq
   have h1 : AddCommGrpCat.ofHom (Sheaf.H.map (additiveSheafBaseSmul X a) n) ≫
-      (Stacks.Cohomology.TerminalCohomology.h'IsoH X.smallEtaleTopology (additiveSheafBase X)
-        n _ (isTerminal_opensToEtale_top X)).inv =
-      (Stacks.Cohomology.TerminalCohomology.h'IsoH X.smallEtaleTopology (additiveSheafBase X)
-        n _ (isTerminal_opensToEtale_top X)).inv ≫
+      (Stacks.Cohomology.TerminalCohomology.h'IsoH X.smallEtaleTopology (AlgebraicGeometry.additiveSheafBase X)
+        n _ (AlgebraicGeometry.isTerminal_opensToEtale_top X)).inv =
+      (Stacks.Cohomology.TerminalCohomology.h'IsoH X.smallEtaleTopology (AlgebraicGeometry.additiveSheafBase X)
+        n _ (AlgebraicGeometry.isTerminal_opensToEtale_top X)).inv ≫
       ((Sheaf.cohomologyPresheafFunctor X.smallEtaleTopology n).map
-        (additiveSheafBaseSmul X a)).app (op ((opensToEtale X).obj ⊤)) :=
+        (additiveSheafBaseSmul X a)).app (op ((AlgebraicGeometry.opensToEtale X).obj ⊤)) :=
     ((extFunctor n).mapIso (Stacks.Cohomology.TerminalCohomology.freeOfTerminalIsoConstantSheaf
-      X.smallEtaleTopology _ (isTerminal_opensToEtale_top X)).symm.op).inv.naturality
+      X.smallEtaleTopology _ (AlgebraicGeometry.isTerminal_opensToEtale_top X)).symm.op).inv.naturality
         (additiveSheafBaseSmul X a)
   have h2 := Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso_naturality
-    (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (opensToEtale X)
+    (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (AlgebraicGeometry.opensToEtale X)
     (additiveSheafBaseSmul X a) ⊤ n hF hF
   have h2' : ((Sheaf.cohomologyPresheafFunctor X.smallEtaleTopology n).map
-        (additiveSheafBaseSmul X a)).app (op ((opensToEtale X).obj ⊤)) ≫
+        (additiveSheafBaseSmul X a)).app (op ((AlgebraicGeometry.opensToEtale X).obj ⊤)) ≫
       (Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso
-        (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (opensToEtale X)
-        (additiveSheafBase X) ⊤ n hF).inv =
+        (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (AlgebraicGeometry.opensToEtale X)
+        (AlgebraicGeometry.additiveSheafBase X) ⊤ n hF).inv =
       (Stacks.Cohomology.BiggerSite.sheafCohomologyPushforwardIso
-        (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (opensToEtale X)
-        (additiveSheafBase X) ⊤ n hF).inv ≫
+        (Opens.grothendieckTopology X) (Scheme.smallEtaleTopology X) (AlgebraicGeometry.opensToEtale X)
+        (AlgebraicGeometry.additiveSheafBase X) ⊤ n hF).inv ≫
       ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n).map
-        ((smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a))).app (op ⊤) := by
+        ((AlgebraicGeometry.smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a))).app (op ⊤) := by
     rw [Iso.comp_inv_eq, Category.assoc, h2, Iso.inv_hom_id_assoc]
   have h3 : ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n).map
-        ((smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a))).app (op ⊤) ≫
+        ((AlgebraicGeometry.smallEtaleZariskiPushforward X).map (additiveSheafBaseSmul X a))).app (op ⊤) ≫
       (((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n).mapIso
         (zariskiPushforwardAdditiveIso X)).app (op ⊤)).hom =
       (((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n).mapIso
         (zariskiPushforwardAdditiveIso X)).app (op ⊤)).hom ≫
       ((Sheaf.cohomologyPresheafFunctor (Opens.grothendieckTopology X) n).map
         ((SheafOfModules.toSheaf X.ringCatSheaf).map
-          (globalSmul a (SheafOfModules.unit X.ringCatSheaf)))).app (op ⊤) := by
+          (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf)))).app (op ⊤) := by
     rw [Iso.app_hom, Functor.mapIso_hom, ← NatTrans.comp_app, ← NatTrans.comp_app,
       ← Functor.map_comp, ← Functor.map_comp, zariskiPushforwardAdditiveIso_hom_smul]
   have h4 :=
     Stacks.Cohomology.FreeYonedaUnivLE.sheafCohomologyIsoRightDerivedSections_hom_naturality
       (Opens.grothendieckTopology X) ((SheafOfModules.toSheaf X.ringCatSheaf).map
-        (globalSmul a (SheafOfModules.unit X.ringCatSheaf))) n ⊤
+        (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf))) n ⊤
   have h5 := (ModuleSheafCohomology.sectionsComparisonIso (Opens.grothendieckTopology X)
-    X.ringCatSheaf ⊤ n).inv.naturality (globalSmul a (SheafOfModules.unit X.ringCatSheaf))
+    X.ringCatSheaf ⊤ n).inv.naturality (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf))
   simp only [additiveSheafBaseHIso, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Category.assoc]
   rw [reassoc_of% h1, reassoc_of% h2', reassoc_of% h3, reassoc_of% h4]
   exact congrArg _ (congrArg _ (congrArg _ (congrArg _ h5)))
@@ -299,25 +299,25 @@ def additiveSheafHEquiv (n : ℕ) :
     Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology X AddCommGrpCat.{u}
   letI : HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
     CategoryTheory.IsGrothendieckAbelian.hasExt _
-  haveI := (etaleUlift_properties.{u, u, u + 1} X).1
-  haveI := (etaleUlift_properties.{u, u, u + 1} X).2
-  (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (additiveSheafBaseUliftIso X).symm n).trans <|
+  haveI := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} X).1
+  haveI := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} X).2
+  (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (AlgebraicGeometry.additiveSheafBaseUliftIso X).symm n).trans <|
   (Stacks.Cohomology.CoefficientLift.sheafHUliftAddEquiv.{u, u, u + 1, w} X.smallEtaleTopology
-      (additiveSheafBase X) n).symm.trans
+      (AlgebraicGeometry.additiveSheafBase X) n).symm.trans
     (additiveSheafBaseHIso X n).addCommGroupIsoToAddEquiv
 
 /-- **`additiveSheafHEquiv` intertwines multiplication by a global function.** -/
 theorem additiveSheafHEquiv_smul (a : Γ(X, ⊤)) (n : ℕ)
     (x : Sheaf.H.{w, u + 1} (additiveSheaf.{u, u + 1} X) n) :
     additiveSheafHEquiv X n (Sheaf.H.map (additiveSheafSmul X a) n x) =
-      (Hfunctor X.ringCatSheaf ⊤ n).map (globalSmul a (SheafOfModules.unit X.ringCatSheaf))
+      (Hfunctor X.ringCatSheaf ⊤ n).map (AlgebraicGeometry.globalSmul a (SheafOfModules.unit X.ringCatSheaf))
         (additiveSheafHEquiv X n x) := by
   have : IsGrothendieckAbelian.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
     Scheme.isGrothendieckAbelian_sheaf_smallEtaleTopology X AddCommGrpCat.{u}
   let : HasExt.{u} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) :=
     CategoryTheory.IsGrothendieckAbelian.hasExt _
-  have := (etaleUlift_properties.{u, u, u + 1} X).1
-  have := (etaleUlift_properties.{u, u, u + 1} X).2
+  have := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} X).1
+  have := (AlgebraicGeometry.etaleUlift_properties.{u, u, u + 1} X).2
   let L := sheafCompose X.smallEtaleTopology AddCommGrpCat.uliftFunctor.{u + 1, u}
   have : L.Additive := ⟨by intros; rfl⟩
   have : PreservesFiniteLimits L :=
@@ -327,20 +327,20 @@ theorem additiveSheafHEquiv_smul (a : Γ(X, ⊤)) (n : ℕ)
     Stacks.Cohomology.CoefficientLift.uliftSheafCompose_preservesFiniteColimits.{u, u + 1}
       X.smallEtaleTopology
   let E := Stacks.Cohomology.CoefficientLift.sheafHUliftAddEquiv.{u, u, u + 1, w}
-    X.smallEtaleTopology (additiveSheafBase X) n
-  have h1 : Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (additiveSheafBaseUliftIso X).symm n
+    X.smallEtaleTopology (AlgebraicGeometry.additiveSheafBase X) n
+  have h1 : Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (AlgebraicGeometry.additiveSheafBaseUliftIso X).symm n
       (Sheaf.H.map (additiveSheafSmul X a) n x) =
       Sheaf.H.map (L.map (additiveSheafBaseSmul X a)) n
-        (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (additiveSheafBaseUliftIso X).symm n
+        (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (AlgebraicGeometry.additiveSheafBaseUliftIso X).symm n
           x) := by
     change (x.comp (Ext.mk₀ (additiveSheafSmul X a)) (add_zero n)).comp
-        (Ext.mk₀ (additiveSheafBaseUliftIso X).inv) (add_zero n) =
-      (x.comp (Ext.mk₀ (additiveSheafBaseUliftIso X).inv) (add_zero n)).comp
+        (Ext.mk₀ (AlgebraicGeometry.additiveSheafBaseUliftIso X).inv) (add_zero n) =
+      (x.comp (Ext.mk₀ (AlgebraicGeometry.additiveSheafBaseUliftIso X).inv) (add_zero n)).comp
         (Ext.mk₀ (L.map (additiveSheafBaseSmul X a))) (add_zero n)
     simp only [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, additiveSheafSmul,
       Category.assoc, Iso.hom_inv_id, Category.comp_id]
     rfl
-  have h2 : ∀ z : Sheaf.H.{u, u} (additiveSheafBase X) n,
+  have h2 : ∀ z : Sheaf.H.{u, u} (AlgebraicGeometry.additiveSheafBase X) n,
       E (Sheaf.H.map (additiveSheafBaseSmul X a) n z) =
         Sheaf.H.map (L.map (additiveSheafBaseSmul X a)) n (E z) := by
     intro z
@@ -350,25 +350,25 @@ theorem additiveSheafHEquiv_smul (a : Γ(X, ⊤)) (n : ℕ)
       (z.mapExactFunctor L)
     change (((extFunctor.{w} n).mapIso
       (Stacks.Cohomology.CoefficientLift.constantSheafUliftIso.{u, u + 1}
-        X.smallEtaleTopology).symm.op).inv.app (L.obj (additiveSheafBase X)))
+        X.smallEtaleTopology).symm.op).inv.app (L.obj (AlgebraicGeometry.additiveSheafBase X)))
           ((z.comp (Ext.mk₀ (additiveSheafBaseSmul X a)) (add_zero n)).mapExactFunctor L) =
       ((((extFunctor.{w} n).mapIso
       (Stacks.Cohomology.CoefficientLift.constantSheafUliftIso.{u, u + 1}
-        X.smallEtaleTopology).symm.op).inv.app (L.obj (additiveSheafBase X)))
+        X.smallEtaleTopology).symm.op).inv.app (L.obj (AlgebraicGeometry.additiveSheafBase X)))
           (z.mapExactFunctor L)).comp (Ext.mk₀ (L.map (additiveSheafBaseSmul X a))) (add_zero n)
     rw [Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
     exact hn
   have h2' : E.symm (Sheaf.H.map (L.map (additiveSheafBaseSmul X a)) n
-      (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (additiveSheafBaseUliftIso X).symm n x)) =
+      (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (AlgebraicGeometry.additiveSheafBaseUliftIso X).symm n x)) =
       Sheaf.H.map (additiveSheafBaseSmul X a) n (E.symm
-        (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (additiveSheafBaseUliftIso X).symm n
+        (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (AlgebraicGeometry.additiveSheafBaseUliftIso X).symm n
           x)) := by
     rw [AddEquiv.symm_apply_eq, h2, AddEquiv.apply_symm_apply]
   have h3 := ConcreteCategory.congr_hom (additiveSheafBaseHIso_naturality X a n)
     (E.symm
-      (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (additiveSheafBaseUliftIso X).symm n x))
+      (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (AlgebraicGeometry.additiveSheafBaseUliftIso X).symm n x))
   change (additiveSheafBaseHIso X n).hom (E.symm
-      (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (additiveSheafBaseUliftIso X).symm n
+      (Stacks.Cohomology.CoefficientLift.sheafHIsoCongr (AlgebraicGeometry.additiveSheafBaseUliftIso X).symm n
         (Sheaf.H.map (additiveSheafSmul X a) n x))) = _
   rw [h1, h2']
   exact h3
@@ -386,25 +386,25 @@ variable [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
 `k`-vector space `AlgebraicGeometry.cohomologyOverField`. -/
 def additiveSheafCohomologyOverFieldEquiv (n : ℕ) :
     Sheaf.H.{w, u + 1} (additiveSheaf.{u, u + 1} X) n ≃+
-      cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n :=
+      AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n :=
   (additiveSheafHEquiv.{w} X n).trans
-    (cohomologyOverFieldAddEquivHgroup k f (SheafOfModules.unit X.ringCatSheaf) n).symm
+    (AlgebraicGeometry.cohomologyOverFieldAddEquivHgroup k f (SheafOfModules.unit X.ringCatSheaf) n).symm
 
 /-- **The comparison is `k`-linear**: multiplication by the image of `c ∈ k` on `𝐆_a` induces
 multiplication by `c` on `H ^ n (X, 𝒪_X)`. -/
 theorem additiveSheafCohomologyOverFieldEquiv_smul (c : k) (n : ℕ)
     (x : Sheaf.H.{w, u + 1} (additiveSheaf.{u, u + 1} X) n) :
     additiveSheafCohomologyOverFieldEquiv k f n
-        (Sheaf.H.map (additiveSheafSmul X (baseScalarSection k f c)) n x) =
+        (Sheaf.H.map (additiveSheafSmul X (AlgebraicGeometry.baseScalarSection k f c)) n x) =
       c • additiveSheafCohomologyOverFieldEquiv k f n x := by
-  set G := cohomologyOverFieldAddEquivHgroup k f (SheafOfModules.unit X.ringCatSheaf) n
-  have h := cohomologyOverFieldAddEquivHgroup_naturality k f
-    (globalSmul (baseScalarSection k f c) (SheafOfModules.unit X.ringCatSheaf)) n
+  set G := AlgebraicGeometry.cohomologyOverFieldAddEquivHgroup k f (SheafOfModules.unit X.ringCatSheaf) n
+  have h := AlgebraicGeometry.cohomologyOverFieldAddEquivHgroup_naturality k f
+    (AlgebraicGeometry.globalSmul (AlgebraicGeometry.baseScalarSection k f c) (SheafOfModules.unit X.ringCatSheaf)) n
     (G.symm (additiveSheafHEquiv.{w} X n x))
   rw [AddEquiv.apply_symm_apply] at h
   change G.symm (additiveSheafHEquiv.{w} X n _) = c • G.symm (additiveSheafHEquiv.{w} X n x)
   rw [additiveSheafHEquiv_smul.{w}]
-  exact (G.symm_apply_eq.mpr h.symm).trans (cohomologyOverFieldMap_globalSmul k f c _ n _)
+  exact (G.symm_apply_eq.mpr h.symm).trans (AlgebraicGeometry.cohomologyOverFieldMap_globalSmul k f c _ n _)
 
 /-- The map induced on cohomology by a difference of morphisms of sheaves. -/
 theorem sheafH_map_sub_id {C : Type*} [Category* C] {J : GrothendieckTopology C}
@@ -432,10 +432,10 @@ def structureSheafTopDegreeFrobeniusComparison {p : ℕ} (hp : p.Prime) [CharP k
   frobenius_smul a v := by
     set E := additiveSheafCohomologyOverFieldEquiv k f n
     have hv : E.symm (a • v) =
-        Sheaf.H.map (additiveSheafSmul X (baseScalarSection k f a)) n (E.symm v) := by
+        Sheaf.H.map (additiveSheafSmul X (AlgebraicGeometry.baseScalarSection k f a)) n (E.symm v) := by
       rw [AddEquiv.symm_apply_eq, additiveSheafCohomologyOverFieldEquiv_smul.{w},
         AddEquiv.apply_symm_apply]
-    have hpow : baseScalarSection k f (a ^ p) = baseScalarSection k f a ^ p :=
+    have hpow : AlgebraicGeometry.baseScalarSection k f (a ^ p) = AlgebraicGeometry.baseScalarSection k f a ^ p :=
       map_pow _ a p
     simp only [AddMonoidHom.coe_comp, AddEquiv.coe_toAddMonoidHom, Function.comp_apply]
     rw [hv, ← Sheaf.H.map_comp_apply, additiveSheafSmul_comp_frobeniusMap,

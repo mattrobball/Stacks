@@ -20,9 +20,10 @@ maximal ideal is Gorenstein.
 * [Stacks Project, Tag 0BJJ](https://stacks.math.columbia.edu/tag/0BJJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -78,7 +79,7 @@ variable {R : Type u} [CommRing R]
 
 /-- `Ext^i_R(R, N)` vanishes outside degree `0`. -/
 private lemma subsingleton_ext_ulift_self (N : ModuleCat.{u} R) {i : ℤ} (hi : i ≠ 0) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R (ULift.{u} R)))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj N) i) := by
   rcases lt_or_gt_of_ne hi with h | h
@@ -92,7 +93,7 @@ private lemma subsingleton_ext_ulift_self (N : ModuleCat.{u} R) {i : ℤ} (hi : 
 
 /-- `Ext^0_R(R, R) = Hom_R(R, R) = R`. -/
 private noncomputable def extZeroUliftSelfLinearEquiv (R : Type u) [CommRing R] :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R (ULift.{u} R)))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         (ModuleCat.of R (ULift.{u} R))) 0 ≃ₗ[R] ULift.{u} R :=
@@ -106,7 +107,7 @@ private noncomputable def extZeroUliftSelfLinearEquiv (R : Type u) [CommRing R] 
 
 /-- Multiplication by a nonzerodivisor `f` is injective on `Ext^i_R(R, R)` for every `i`. -/
 private lemma isSMulRegular_ext_ulift_self {f : R} (hf : IsSMulRegular R f) (i : ℤ) :
-    IsSMulRegular (DerivedCategory.Ext
+    IsSMulRegular (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj (ModuleCat.of R (ULift.{u} R)))
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
         (ModuleCat.of R (ULift.{u} R))) i) f := by
@@ -240,3 +241,4 @@ theorem isGorensteinLocalRing_quotient_span_singleton_iff
 end Dualizing
 
 end
+end Stacks

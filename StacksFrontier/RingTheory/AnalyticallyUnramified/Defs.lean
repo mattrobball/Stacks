@@ -95,6 +95,7 @@ Noetherian local domains of Nagata with non-reduced completion do not.
 * [Stacks Project, Tag 032Y](https://stacks.math.columbia.edu/tag/032Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A local ring `R` with maximal ideal `m` is **analytically unramified** if its completion
@@ -113,3 +114,4 @@ public theorem isAnalyticallyUnramified_iff (R : Type*) [CommRing R] [IsLocalRin
   Iff.rfl
 
 end
+end Stacks

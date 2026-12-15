@@ -56,16 +56,18 @@ and is expensive for instance search to unfold while refuting a goal about anoth
 * [The Stacks Project, Definition 20.46.4 (08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 open scoped ZeroObject
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 attribute [local instance 10] nestedModulesEquivalence_functor_additive
 
@@ -158,3 +160,4 @@ public theorem isPseudoCoherentFrom_single
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -6,6 +6,7 @@ public import Mathlib.RingTheory.Trace.Basic
 
 @[expose] public section
 
+namespace Stacks
 open Algebra TensorProduct Matrix
 
 namespace Algebra
@@ -37,7 +38,7 @@ theorem det_embeddingsMatrixReindex_ne_zero {F K L : Type*}
 def liftEmbeddings (F K L : Type*)
     [CommSemiring F] [Semiring K] [CommSemiring L] [Algebra F K] [Algebra F L] :
     L ⊗[F] K →ₐ[L] (K →ₐ[F] L) → L :=
-  lift (ofId _ _) embeddings fun _ _ ↦ .all _ _
+  _root_.Algebra.TensorProduct.lift (ofId _ _) embeddings fun _ _ ↦ .all _ _
 where
   /-- The `F`-algebra homomorphism `K →ₐ[F] (K →ₐ[F] L) → L` of evaluation: it sends
   `y : K` to the function `σ ↦ σ y`. -/
@@ -106,3 +107,4 @@ noncomputable def liftEmbeddingsEquiv (F K L : Type*)
     liftEmbeddingsEquiv F K L (x ⊗ₜ y) σ = x * σ y := rfl
 
 end Algebra
+end Stacks

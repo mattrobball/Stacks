@@ -105,19 +105,21 @@ No limit property of the system of intersections is assumed: it comes from `D`, 
 * [Stacks Project, Lemma 65.39.2 (Tag 03FT)](https://stacks.math.columbia.edu/tag/03FT)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section EdsPreimageInterPullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W₀.property U₀ f₀)
@@ -149,8 +151,8 @@ namespace RelativeDescentSituation
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] isDirected_laterIndex
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
   {W₀ : AlgebraicSpaces B S hS} {V₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {U₀ : Subfunctor W₀.obj} {f₀ : V₀ ⟶ W₀.obj}
@@ -305,3 +307,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

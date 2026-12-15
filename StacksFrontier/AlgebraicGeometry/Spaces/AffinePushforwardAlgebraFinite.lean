@@ -53,17 +53,19 @@ finite, respectively of finite presentation, over the base.
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **Finiteness is invariant under isomorphism of algebra sheaves.** -/
@@ -83,7 +85,7 @@ theorem IsFinitePresentation.of_iso {A C : AlgebraSheaf.{u, m} B S hS F hF} (e :
 
 end AlgebraSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine opens of an étale chart are étale charts -/
 
@@ -93,11 +95,11 @@ an étale chart. -/
 theorem presheaf_etale_openObjHom_comp {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ Y}
     (hqe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (O : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (yoneda.map (openObjHom B S hS U O) ≫ q) := by
   have := isMultiplicative_presheaf_etale B S hS
@@ -122,7 +124,7 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 composites of `g : yoneda.obj a ⟶ Y` with the inclusions of the affine opens of the scheme of `a`
 have `Q`, then so has the represented base change of `f` along `g`. -/
 theorem property_snd_of_property_snd_affineOpens
-    (Q : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget Q]
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtTarget Q]
     {f : X ⟶ Y} (hrep : yoneda.relativelyRepresentable f) {a : BigFppfOver B S hS}
     (g : yoneda.obj a ⟶ Y)
     (hQ : ∀ V : ((BigFppfOver.toScheme B S hS).obj a).affineOpens,
@@ -138,18 +140,18 @@ descends effectively along the surjective étale morphisms of the site.  A relat
 representable morphism of algebraic spaces whose represented base changes along the affine opens
 of *one* surjective étale chart of its target have `Q` has `Q` on *every* affine base change. -/
 theorem holdsOnAffineBaseChange_of_etaleChart_affineOpens
-    (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
-    [MorphismProperty.IsStableUnderBaseChange Q] [IsZariskiLocalAtTarget Q]
-    (hQaff : ∀ {Z W : Scheme.{u}} (p : W ⟶ Z), Q p → IsAffine Z → IsAffine W)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
+    [MorphismProperty.IsStableUnderBaseChange Q] [AlgebraicGeometry.IsZariskiLocalAtTarget Q]
+    (hQaff : ∀ {Z W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Z), Q p → AlgebraicGeometry.IsAffine Z → AlgebraicGeometry.IsAffine W)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS Q)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     {f : X ⟶ Y} (hrep : yoneda.relativelyRepresentable f)
     {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ Y}
     (hqs : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hQ : ∀ V : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
       Q ((BigFppfOver.toScheme B S hS).map
@@ -177,10 +179,10 @@ theorem isFinite_of_etaleChart_affineOpens
     {f : X ⟶ Y} (hrep : yoneda.relativelyRepresentable f)
     {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ Y}
     (hqs : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hfin : ∀ V : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
       _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map
@@ -190,7 +192,7 @@ theorem isFinite_of_etaleChart_affineOpens
   have _ := isZariskiLocalAtTarget_isFinite.{u}
   refine (isFinite_iff_holdsOnAffineBaseChange f).2 ?_
   exact holdsOnAffineBaseChange_of_etaleChart_affineOpens B S hS
-    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun p hp hZ => isAffine_of_isFinite p hp hZ)
     (isEffectiveDescentAlongSurjectiveEtale_isFinite B S hS) hX hY hrep hqs hqe hfin
 
@@ -202,10 +204,10 @@ theorem isIntegralHom_of_etaleChart_affineOpens
     {f : X ⟶ Y} (hrep : yoneda.relativelyRepresentable f)
     {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ Y}
     (hqs : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hint : ∀ V : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
       _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map
@@ -215,39 +217,39 @@ theorem isIntegralHom_of_etaleChart_affineOpens
   have _ := isZariskiLocalAtTarget_isIntegralHom.{u}
   refine (isIntegralHom_iff_holdsOnAffineBaseChange f).2 ?_
   exact holdsOnAffineBaseChange_of_etaleChart_affineOpens B S hS
-    (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (fun p hp hZ => isAffine_of_isIntegralHom p hp hZ)
     (isEffectiveDescentAlongSurjectiveEtale_isIntegralHom B S hS) hX hY hrep hqs hqe hint
 
 /-! ### Affine criteria -/
 
 /-- **A morphism of affine schemes with finite sections map is finite.** -/
-theorem isFinite_of_isAffine_of_finite_appTop {V W : Scheme.{u}} (p : W ⟶ V) [IsAffine V]
-    [IsAffine W] (h : RingHom.Finite (p.appTop).hom) :
+theorem isFinite_of_isAffine_of_finite_appTop {V W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ V) [AlgebraicGeometry.IsAffine V]
+    [AlgebraicGeometry.IsAffine W] (h : RingHom.Finite (p.appTop).hom) :
     _root_.AlgebraicGeometry.IsFinite p :=
   (_root_.AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType p).mpr
-    ⟨(@HasAffineProperty.iff_of_isAffine @_root_.AlgebraicGeometry.IsIntegralHom _
+    ⟨(@AlgebraicGeometry.HasAffineProperty.iff_of_isAffine @_root_.AlgebraicGeometry.IsIntegralHom _
         _root_.AlgebraicGeometry.IsIntegralHom.hasAffineProperty _ _ p _).mpr
       ⟨inferInstance, RingHom.IsIntegral.of_finite h⟩,
-      (HasRingHomProperty.iff_of_isAffine
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine
         (P := @_root_.AlgebraicGeometry.LocallyOfFiniteType)).mpr (RingHom.FiniteType.of_finite h)⟩
 
 /-- **A morphism of affine schemes whose sections map is of finite presentation is locally of
 finite presentation.** -/
-theorem locallyOfFinitePresentation_of_isAffine_of_finitePresentation_appTop {V W : Scheme.{u}}
-    (p : W ⟶ V) [IsAffine V] [IsAffine W] (h : RingHom.FinitePresentation (p.appTop).hom) :
+theorem locallyOfFinitePresentation_of_isAffine_of_finitePresentation_appTop {V W : AlgebraicGeometry.Scheme.{u}}
+    (p : W ⟶ V) [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine W] (h : RingHom.FinitePresentation (p.appTop).hom) :
     _root_.AlgebraicGeometry.LocallyOfFinitePresentation p :=
-  (HasRingHomProperty.iff_of_isAffine
+  (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine
     (P := @_root_.AlgebraicGeometry.LocallyOfFinitePresentation)).mpr h
 
 /-- Being locally of finite presentation is Zariski-local at the target. -/
 theorem isZariskiLocalAtTarget_locallyOfFinitePresentation :
-    IsZariskiLocalAtTarget
+    AlgebraicGeometry.IsZariskiLocalAtTarget
       (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u}) :=
-  @HasAffineProperty.instIsZariskiLocalAtTarget _ _
-    (@HasRingHomProperty.HasAffineProperty _ _
-      instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+  @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _
+    (@AlgebraicGeometry.HasRingHomProperty.HasAffineProperty _ _
+      AlgebraicGeometry.instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation)
 
 /-! ### The relative spectrum of a finite algebra -/
 
@@ -260,7 +262,7 @@ theorem algebraMap_smallBaseChangeSharpCommRingCat (g : Over Z)
     (hrep : yoneda.relativelyRepresentable g.hom.hom) (C : SmallEtale B S hS Z.obj) :
     (AlgebraSheaf.ofHom (smallBaseChangeSharpCommRingCat B S hS g.hom hrep)).algebraMap (op C) =
       ((BigFppfOver.toScheme B S hS).map (hrep.snd C.obj.hom)).appTop.hom := by
-  rw [← Scheme.Γ_map_op]
+  rw [← AlgebraicGeometry.Scheme.Γ_map_op]
   rfl
 
 /-- The represented base change of an affine morphism along an affine open of an étale chart has
@@ -268,15 +270,15 @@ affine source. -/
 private theorem isAffine_pullback_openObjHom_comp {f : X ⟶ Y}
     (hrep : yoneda.relativelyRepresentable f) {U : BigFppfOver B S hS} (q : yoneda.obj U ⟶ Y)
     (haff : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f)
     (V : ((BigFppfOver.toScheme B S hS).obj U).affineOpens) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (hrep.pullback (yoneda.map (openObjHom B S hS U V.val) ≫ q))) :=
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
   have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map
       (hrep.snd (yoneda.map (openObjHom B S hS U V.val) ≫ q))) := haff.property_snd _
-  isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map
+  AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map
     (hrep.snd (yoneda.map (openObjHom B S hS U V.val) ≫ q)))
 
 /-- **An algebraic space affine over the base whose direct-image algebra is finite is finite over
@@ -297,7 +299,7 @@ theorem isFinite_affineOver_of_isFinite_pushforwardAlgebra (W : AffineOver B S h
   have hfin := hexp ⟨CostructuredArrow.mk (yoneda.map (openObjHom B S hS U V.val) ≫ q),
     presheaf_etale_openObjHom_comp B S hS hqe V.val⟩ V.property
   rw [algebraMap_smallBaseChangeSharpCommRingCat B S hS W.obj hrep] at hfin
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
   have := isAffine_pullback_openObjHom_comp B S hS hrep q haff V
   exact isFinite_of_isAffine_of_finite_appTop ((BigFppfOver.toScheme B S hS).map
     (hrep.snd (yoneda.map (openObjHom B S hS U V.val) ≫ q))) hfin
@@ -307,10 +309,10 @@ direct-image algebra is integral over the affine opens of one surjective étale 
 theorem isIntegralHom_of_isIntegral_pushforwardAlgebra_affineOpens (W : AffineOver B S hS Z)
     {U : BigFppfOver B S hS} {q : yoneda.obj U ⟶ Z.obj}
     (hqs : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hqe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hW : ∀ V : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
       RingHom.IsIntegral ((pushforwardAlgebra B S hS W.obj).algebraMap
@@ -340,9 +342,9 @@ theorem isIntegralHom_of_isIntegral_pushforwardAlgebra_affineOpens (W : AffineOv
       (RingHom.IsIntegral.of_finite (RingHom.Finite.of_surjective _
         (AlgebraSheaf.bijective_iso_right_app e (op C)).2))
   rw [algebraMap_smallBaseChangeSharpCommRingCat B S hS W.obj hrep] at hint
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
   have := isAffine_pullback_openObjHom_comp B S hS hrep q haff V
-  exact (@HasAffineProperty.iff_of_isAffine @_root_.AlgebraicGeometry.IsIntegralHom _
+  exact (@AlgebraicGeometry.HasAffineProperty.iff_of_isAffine @_root_.AlgebraicGeometry.IsIntegralHom _
     _root_.AlgebraicGeometry.IsIntegralHom.hasAffineProperty _ _ _ _).mpr ⟨inferInstance, hint⟩
 
 /-- **An algebraic space affine over the base whose direct-image algebra is integral is integral
@@ -373,29 +375,29 @@ theorem isFinitePresentation_affineOver_of_isFinitePresentation_pushforwardAlgeb
       ((BigFppfOver.toScheme B S hS).map (hrep.snd q)) := by
     refine property_snd_of_property_snd_affineOpens B S hS
       (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
-        MorphismProperty Scheme.{u}) hrep q fun V => ?_
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) hrep q fun V => ?_
     have hfp := hexp ⟨CostructuredArrow.mk (yoneda.map (openObjHom B S hS U V.val) ≫ q),
       presheaf_etale_openObjHom_comp B S hS hqe V.val⟩ V.property
     rw [algebraMap_smallBaseChangeSharpCommRingCat B S hS W.obj hrep] at hfp
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (openObj B S hS U V.val)) := V.property
     have := isAffine_pullback_openObjHom_comp B S hS hrep q haff V
     exact locallyOfFinitePresentation_of_isAffine_of_finitePresentation_appTop
       ((BigFppfOver.toScheme B S hS).map
         (hrep.snd (yoneda.map (openObjHom B S hS U V.val) ≫ q))) hfp
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have _ := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have hpe : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hrep.fst q) :=
     MorphismProperty.of_isPullback (hrep.isPullback q).flip hqe
   have hps : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hrep.fst q) :=
     MorphismProperty.of_isPullback (hrep.isPullback q).flip hqs
   refine ⟨?_, isQuasiCompact_of_isAffineHom' B S hS _ W.obj.left.property Z.property W.property,
@@ -411,3 +413,4 @@ theorem isFinitePresentation_affineOver_of_isFinitePresentation_pushforwardAlgeb
 end AlgebraicGeometry.Space
 
 end
+end Stacks

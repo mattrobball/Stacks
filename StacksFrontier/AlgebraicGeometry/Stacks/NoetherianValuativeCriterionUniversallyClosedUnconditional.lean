@@ -28,15 +28,17 @@ This file restates the three results of
 * [Stacks Project, Tag 0H2C](https://stacks.math.columbia.edu/tag/0H2C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
 
 namespace AlgebraicStacks
@@ -74,3 +76,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

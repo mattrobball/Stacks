@@ -114,14 +114,16 @@ localization, Stacks 01HR — is Mathlib's.
 * [Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The germ map of an affine scheme is the localization at the prime of the point -/
 
@@ -132,7 +134,7 @@ variable (A : CommRingCat.{u}) (y : PrimeSpectrum (A : Type u))
 /-- **The germ map is Mathlib's `StructureSheaf.toStalk`.** Both are the structure map of `A`
 into the global sections of `Spec A` followed by the germ at `y`: the inverse of the global
 sections isomorphism of Stacks 01HR *is* that structure map, by `Scheme.ΓSpecIso_inv`. -/
-theorem specGermRingHom_eq_toStalk : specGermRingHom A y = (StructureSheaf.toStalk A y).hom := rfl
+theorem specGermRingHom_eq_toStalk : specGermRingHom A y = (AlgebraicGeometry.StructureSheaf.toStalk A y).hom := rfl
 
 /-- **The germ map exhibits the local ring as the localization at the prime of the point.** For
 `y` a point of `Spec A`, the germ map `A ⟶ 𝒪_{Spec A, y}` makes `𝒪_{Spec A, y}` the localization
@@ -141,15 +143,15 @@ of `A` at `y.asIdeal`. This is Mathlib's
 `AlgebraicGeometry.specGermRingHom`. -/
 theorem isLocalization_atPrime_specGermRingHom :
     letI := (specGermRingHom A y).toAlgebra
-    IsLocalization.AtPrime (ToType ((Spec A).presheaf.stalk y)) y.asIdeal :=
-  StructureSheaf.IsLocalization.to_stalk (R := (A : Type u)) y
+    IsLocalization.AtPrime (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) y.asIdeal :=
+  AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (R := (A : Type u)) y
 
 /-- **The germ map is flat**, being a localization. -/
 theorem flat_specGermRingHom : RingHom.Flat (specGermRingHom A y) := by
   let := (specGermRingHom A y).toAlgebra
   have := isLocalization_atPrime_specGermRingHom A y
   exact RingHom.flat_algebraMap_iff.mpr
-    (IsLocalization.flat (ToType ((Spec A).presheaf.stalk y)) y.asIdeal.primeCompl)
+    (IsLocalization.flat (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) y.asIdeal.primeCompl)
 
 variable {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
 
@@ -158,7 +160,7 @@ of `A`, and base change along a localization of rings is a localization of modul
 theorem isLocalizedModule_tensorProduct_mk_specGermRingHom :
     letI := (specGermRingHom A y).toAlgebra
     IsLocalizedModule y.asIdeal.primeCompl
-      (TensorProduct.mk (A : Type u) (ToType ((Spec A).presheaf.stalk y)) M 1) := by
+      (TensorProduct.mk (A : Type u) (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) M 1) := by
   let := (specGermRingHom A y).toAlgebra
   have := isLocalization_atPrime_specGermRingHom A y
   infer_instance
@@ -171,14 +173,14 @@ theorem isLocalizedModule_map_specGermRingHom_eq_lTensor (F : M →ₗ[A] N) :
     letI := (specGermRingHom A y).toAlgebra
     letI := isLocalization_atPrime_specGermRingHom A y
     IsLocalizedModule.map y.asIdeal.primeCompl
-        (TensorProduct.mk (A : Type u) (ToType ((Spec A).presheaf.stalk y)) M 1)
-        (TensorProduct.mk (A : Type u) (ToType ((Spec A).presheaf.stalk y)) N 1) F =
-      LinearMap.lTensor (ToType ((Spec A).presheaf.stalk y)) F := by
+        (TensorProduct.mk (A : Type u) (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) M 1)
+        (TensorProduct.mk (A : Type u) (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) N 1) F =
+      LinearMap.lTensor (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) F := by
   let := (specGermRingHom A y).toAlgebra
   have := isLocalization_atPrime_specGermRingHom A y
   refine IsLocalizedModule.linearMap_ext y.asIdeal.primeCompl
-    (TensorProduct.mk (A : Type u) (ToType ((Spec A).presheaf.stalk y)) M 1)
-    (TensorProduct.mk (A : Type u) (ToType ((Spec A).presheaf.stalk y)) N 1) ?_
+    (TensorProduct.mk (A : Type u) (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) M 1)
+    (TensorProduct.mk (A : Type u) (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) N 1) ?_
   rw [IsLocalizedModule.map_comp]
   ext m
   simp
@@ -191,12 +193,12 @@ ring the pointwise map of Stacks 0DJ7 is stated over. -/
 theorem bijective_localizedModule_map_iff_bijective_lTensor (F : M →ₗ[A] N) :
     letI := (specGermRingHom A y).toAlgebra
     (Function.Bijective (LocalizedModule.map y.asIdeal.primeCompl F) ↔
-      Function.Bijective (LinearMap.lTensor (ToType ((Spec A).presheaf.stalk y)) F)) := by
+      Function.Bijective (LinearMap.lTensor (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) F)) := by
   let := (specGermRingHom A y).toAlgebra
   have := isLocalization_atPrime_specGermRingHom A y
   rw [Stacks.StalkLocalization.bijective_localizedModule_map_iff _ F
-    (TensorProduct.mk (A : Type u) (ToType ((Spec A).presheaf.stalk y)) M 1)
-    (TensorProduct.mk (A : Type u) (ToType ((Spec A).presheaf.stalk y)) N 1),
+    (TensorProduct.mk (A : Type u) (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) M 1)
+    (TensorProduct.mk (A : Type u) (ToType ((AlgebraicGeometry.Spec A).presheaf.stalk y)) N 1),
     isLocalizedModule_map_specGermRingHom_eq_lTensor A y F]
 
 end Localization
@@ -207,10 +209,10 @@ end Localization
 a point of `Spec C`, the germ map of `B` at the image of `z` followed by the stalk map of
 `Spec φ` is `φ` followed by the germ map of `C` at `z`. This is Mathlib's
 `AlgebraicGeometry.stalkMap_toStalk` read over `AlgebraicGeometry.specGermRingHom`. -/
-theorem specGermRingHom_stalkMap {B C : CommRingCat.{u}} (φ : B ⟶ C) (z : Spec C) :
-    ((Spec.map φ).stalkMap z).hom.comp (specGermRingHom B (Spec.map φ z)) =
+theorem specGermRingHom_stalkMap {B C : CommRingCat.{u}} (φ : B ⟶ C) (z : AlgebraicGeometry.Spec C) :
+    ((AlgebraicGeometry.Spec.map φ).stalkMap z).hom.comp (specGermRingHom B (AlgebraicGeometry.Spec.map φ z)) =
       (specGermRingHom C z).comp φ.hom :=
-  congrArg CommRingCat.Hom.hom (stalkMap_toStalk φ z)
+  congrArg CommRingCat.Hom.hom (AlgebraicGeometry.stalkMap_toStalk φ z)
 
 /-! ### The stalk square of a commutative square of schemes -/
 
@@ -222,82 +224,82 @@ theorem stalkCongr_hom_comp {T : TopCat.{u}} (F : T.Presheaf CommRingCat.{u}) {x
   TopCat.Presheaf.stalkSpecializes_comp F e'.ge e.ge
 
 /-- The two routes round a commutative square of schemes send a point to the same point. -/
-private theorem apply_eq_of_comp_eq {W Y Z T : Scheme.{u}} (p : W ⟶ Y) (q : Y ⟶ T) (r : W ⟶ Z)
+private theorem apply_eq_of_comp_eq {W Y Z T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Y) (q : Y ⟶ T) (r : W ⟶ Z)
     (s : Z ⟶ T) (w : p ≫ q = r ≫ s) (z : W) : q (p z) = s (r z) := by
-  simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : W ⟶ T => k z) w
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : W ⟶ T => k z) w
 
 /-- **The stalk maps of a commutative square of schemes commute.** For `p ≫ q = r ≫ s` and `z` a
 point of the initial corner, going round one way and going round the other give the same ring map
 out of the local ring at `q (p z)`, once that local ring is identified with the one at `s (r z)`
 by the specialization isomorphism. -/
-theorem stalkMap_comp_stalkMap_of_comm {W Y Z T : Scheme.{u}} (p : W ⟶ Y) (q : Y ⟶ T)
+theorem stalkMap_comp_stalkMap_of_comm {W Y Z T : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ Y) (q : Y ⟶ T)
     (r : W ⟶ Z) (s : Z ⟶ T) (w : p ≫ q = r ≫ s) (z : W) :
     q.stalkMap (p z) ≫ p.stalkMap z =
       (T.presheaf.stalkCongr (.of_eq (show q (p z) = s (r z) by
-        simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : W ⟶ T => k z) w))).hom ≫
+        simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : W ⟶ T => k z) w))).hom ≫
         s.stalkMap (r z) ≫ r.stalkMap z := by
-  rw [← Scheme.Hom.stalkMap_comp, ← Scheme.Hom.stalkMap_comp,
-    Scheme.Hom.stalkMap_congr_hom _ _ w z]
+  rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp, ← AlgebraicGeometry.Scheme.Hom.stalkMap_comp,
+    AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom _ _ w z]
   rfl
 
 /-! ### The four comparison isomorphisms of a chart, and the four compatibilities -/
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
-  (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+  (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A')
 
 /-- The image of `y` in `X` through `X'` is its image through `Spec ch.A`. -/
-theorem apply_g'_incU' : g' (ch.incU' y) = ch.incU (Spec.map ch.c y) :=
+theorem apply_g'_incU' : g' (ch.incU' y) = ch.incU (AlgebraicGeometry.Spec.map ch.c y) :=
   apply_eq_of_comp_eq _ _ _ _ ch.wU'U y
 
 /-- The image of `y` in `S'` through `X'` is its image through `Spec ch.R'`. -/
-theorem apply_f'_incU' : f' (ch.incU' y) = ch.incV' (Spec.map ch.d y) :=
+theorem apply_f'_incU' : f' (ch.incU' y) = ch.incV' (AlgebraicGeometry.Spec.map ch.d y) :=
   apply_eq_of_comp_eq _ _ _ _ ch.wU'V' y
 
 /-- `U` maps into `V`, on points. -/
-theorem apply_f_incU (z : Spec ch.A) : f (ch.incU z) = ch.incV (Spec.map ch.a z) :=
+theorem apply_f_incU (z : AlgebraicGeometry.Spec ch.A) : f (ch.incU z) = ch.incV (AlgebraicGeometry.Spec.map ch.a z) :=
   apply_eq_of_comp_eq _ _ _ _ ch.wU z
 
 /-- `V'` maps into `V`, on points. -/
-theorem apply_g_incV' (z : Spec ch.R') : g (ch.incV' z) = ch.incV (Spec.map ch.b z) :=
+theorem apply_g_incV' (z : AlgebraicGeometry.Spec ch.R') : g (ch.incV' z) = ch.incV (AlgebraicGeometry.Spec.map ch.b z) :=
   apply_eq_of_comp_eq _ _ _ _ ch.wV' z
 
 /-- The image of `y` in `S` through `X'` and `X` is its image through `Spec ch.A` and
 `Spec ch.R`. -/
 theorem apply_f_g'_incU' :
-    f (g' (ch.incU' y)) = ch.incV (Spec.map ch.a (Spec.map ch.c y)) := by
+    f (g' (ch.incU' y)) = ch.incV (AlgebraicGeometry.Spec.map ch.a (AlgebraicGeometry.Spec.map ch.c y)) := by
   rw [ch.apply_g'_incU' y, ch.apply_f_incU]
 
 /-- The Spec of the chart's pushout square, as a commutative square of schemes. -/
-theorem specW : Spec.map ch.c ≫ Spec.map ch.a = Spec.map ch.d ≫ Spec.map ch.b := by
-  rw [← Spec.map_comp, ← Spec.map_comp, ch.isPushout.w]
+theorem specW : AlgebraicGeometry.Spec.map ch.c ≫ AlgebraicGeometry.Spec.map ch.a = AlgebraicGeometry.Spec.map ch.d ≫ AlgebraicGeometry.Spec.map ch.b := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ch.isPushout.w]
 
 /-- **The comparison at `U'`**: the stalk map of the open immersion `Spec 𝒪_{X'}(U') ⟶ X'`,
 identifying `𝒪_{X', x'}` with `𝒪_{Spec ch.A', y}`. -/
-def stalkCompA' : X'.presheaf.stalk (ch.incU' y) ⟶ (Spec ch.A').presheaf.stalk y :=
+def stalkCompA' : X'.presheaf.stalk (ch.incU' y) ⟶ (AlgebraicGeometry.Spec ch.A').presheaf.stalk y :=
   ch.incU'.stalkMap y
 
 /-- **The comparison at `U`**: `𝒪_{X, g' x'}` is `𝒪_{Spec ch.A, Spec(c) y}`, the two points
 agreeing by `wU'U`. -/
 def stalkCompA : X.presheaf.stalk (g' (ch.incU' y)) ⟶
-    (Spec ch.A).presheaf.stalk (Spec.map ch.c y) :=
+    (AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y) :=
   (X.presheaf.stalkCongr (.of_eq (ch.apply_g'_incU' y))).hom ≫
-    ch.incU.stalkMap (Spec.map ch.c y)
+    ch.incU.stalkMap (AlgebraicGeometry.Spec.map ch.c y)
 
 /-- **The comparison at `V'`**: `𝒪_{S', f' x'}` is `𝒪_{Spec ch.R', Spec(d) y}`, the two points
 agreeing by `wU'V'`. -/
 def stalkCompR' : S'.presheaf.stalk (f' (ch.incU' y)) ⟶
-    (Spec ch.R').presheaf.stalk (Spec.map ch.d y) :=
+    (AlgebraicGeometry.Spec ch.R').presheaf.stalk (AlgebraicGeometry.Spec.map ch.d y) :=
   (S'.presheaf.stalkCongr (.of_eq (ch.apply_f'_incU' y))).hom ≫
-    ch.incV'.stalkMap (Spec.map ch.d y)
+    ch.incV'.stalkMap (AlgebraicGeometry.Spec.map ch.d y)
 
 /-- **The comparison at `V`**: `𝒪_{S, f (g' x')}` is `𝒪_{Spec ch.R, Spec(a) (Spec(c) y)}`, the
 two points agreeing by `wU'U` and `wU`. -/
 def stalkCompR : S.presheaf.stalk (f (g' (ch.incU' y))) ⟶
-    (Spec ch.R).presheaf.stalk (Spec.map ch.a (Spec.map ch.c y)) :=
+    (AlgebraicGeometry.Spec ch.R).presheaf.stalk (AlgebraicGeometry.Spec.map ch.a (AlgebraicGeometry.Spec.map ch.c y)) :=
   (S.presheaf.stalkCongr (.of_eq (ch.apply_f_g'_incU' y))).hom ≫
-    ch.incV.stalkMap (Spec.map ch.a (Spec.map ch.c y))
+    ch.incV.stalkMap (AlgebraicGeometry.Spec.map ch.a (AlgebraicGeometry.Spec.map ch.c y))
 
 /-- The comparison at `U'` is an isomorphism: `U'` is an open of `X'` once the outer square is
 cartesian, and the stalk map of an open immersion is an isomorphism. -/
@@ -324,32 +326,32 @@ theorem isIso_stalkCompR : IsIso (ch.stalkCompR y) := by
 comparisons at `U` and at `U'`, is the stalk map of `Spec ch.c` at `y`. -/
 theorem stalkCompA_stalkMap_g' :
     (ch.stalkCompA' y).hom.comp (g'.stalkMap (ch.incU' y)).hom =
-      ((Spec.map ch.c).stalkMap y).hom.comp (ch.stalkCompA y).hom :=
+      ((AlgebraicGeometry.Spec.map ch.c).stalkMap y).hom.comp (ch.stalkCompA y).hom :=
   congrArg CommRingCat.Hom.hom
-    (stalkMap_comp_stalkMap_of_comm ch.incU' g' (Spec.map ch.c) ch.incU ch.wU'U y)
+    (stalkMap_comp_stalkMap_of_comm ch.incU' g' (AlgebraicGeometry.Spec.map ch.c) ch.incU ch.wU'U y)
 
 /-- **The compatibility for `ch.d`.** The stalk map of `f' : X' ⟶ S'` at `x'`, read through the
 comparisons at `V'` and at `U'`, is the stalk map of `Spec ch.d` at `y`. -/
 theorem stalkCompR'_stalkMap_f' :
     (ch.stalkCompA' y).hom.comp (f'.stalkMap (ch.incU' y)).hom =
-      ((Spec.map ch.d).stalkMap y).hom.comp (ch.stalkCompR' y).hom :=
+      ((AlgebraicGeometry.Spec.map ch.d).stalkMap y).hom.comp (ch.stalkCompR' y).hom :=
   congrArg CommRingCat.Hom.hom
-    (stalkMap_comp_stalkMap_of_comm ch.incU' f' (Spec.map ch.d) ch.incV' ch.wU'V' y)
+    (stalkMap_comp_stalkMap_of_comm ch.incU' f' (AlgebraicGeometry.Spec.map ch.d) ch.incV' ch.wU'V' y)
 
 /-- **The compatibility for `ch.a`.** The stalk map of `f : X ⟶ S` at `g' x'`, read through the
 comparisons at `V` and at `U`, is the stalk map of `Spec ch.a` at `Spec(c) y`. -/
 theorem stalkCompR_stalkMap_f :
     (ch.stalkCompA y).hom.comp (f.stalkMap (g' (ch.incU' y))).hom =
-      ((Spec.map ch.a).stalkMap (Spec.map ch.c y)).hom.comp (ch.stalkCompR y).hom := by
+      ((AlgebraicGeometry.Spec.map ch.a).stalkMap (AlgebraicGeometry.Spec.map ch.c y)).hom.comp (ch.stalkCompR y).hom := by
   refine congrArg CommRingCat.Hom.hom (?_ :
     f.stalkMap (g' (ch.incU' y)) ≫ ch.stalkCompA y =
-      ch.stalkCompR y ≫ (Spec.map ch.a).stalkMap (Spec.map ch.c y))
+      ch.stalkCompR y ≫ (AlgebraicGeometry.Spec.map ch.a).stalkMap (AlgebraicGeometry.Spec.map ch.c y))
   dsimp only [stalkCompA, stalkCompR]
   simp only [Category.assoc]
-  rw [Scheme.Hom.stalkMap_congr_point_assoc f (g' (ch.incU' y))
-      (ch.incU (Spec.map ch.c y)) (ch.apply_g'_incU' y),
-    stalkMap_comp_stalkMap_of_comm ch.incU f (Spec.map ch.a) ch.incV ch.wU
-      (Spec.map ch.c y)]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point_assoc f (g' (ch.incU' y))
+      (ch.incU (AlgebraicGeometry.Spec.map ch.c y)) (ch.apply_g'_incU' y),
+    stalkMap_comp_stalkMap_of_comm ch.incU f (AlgebraicGeometry.Spec.map ch.a) ch.incV ch.wU
+      (AlgebraicGeometry.Spec.map ch.c y)]
   simp only [← Category.assoc]
   rw [stalkCongr_hom_comp]
 
@@ -358,25 +360,25 @@ through the comparisons at `V` and at `V'`, is the base stalk map of the Spec of
 pushout square at `y`. -/
 theorem stalkCompR_baseStalkMap (w : g' ≫ f = f' ≫ g) :
     (ch.stalkCompR' y).hom.comp (baseStalkMap f g f' g' w (ch.incU' y)) =
-      (baseStalkMap (Spec.map ch.a) (Spec.map ch.b) (Spec.map ch.d) (Spec.map ch.c)
+      (baseStalkMap (AlgebraicGeometry.Spec.map ch.a) (AlgebraicGeometry.Spec.map ch.b) (AlgebraicGeometry.Spec.map ch.d) (AlgebraicGeometry.Spec.map ch.c)
         ch.specW y).comp (ch.stalkCompR y).hom := by
   have hsq : f (g' (ch.incU' y)) = g (f' (ch.incU' y)) :=
     apply_eq_of_comp_eq _ _ _ _ w _
-  have hbase : Spec.map ch.a (Spec.map ch.c y) = Spec.map ch.b (Spec.map ch.d y) :=
+  have hbase : AlgebraicGeometry.Spec.map ch.a (AlgebraicGeometry.Spec.map ch.c y) = AlgebraicGeometry.Spec.map ch.b (AlgebraicGeometry.Spec.map ch.d y) :=
     apply_eq_of_comp_eq _ _ _ _ ch.specW y
   refine congrArg CommRingCat.Hom.hom (?_ :
     (S.presheaf.stalkCongr (.of_eq hsq)).hom ≫
         g.stalkMap (f' (ch.incU' y)) ≫ ch.stalkCompR' y =
-      ch.stalkCompR y ≫ ((Spec ch.R).presheaf.stalkCongr (.of_eq hbase)).hom ≫
-        (Spec.map ch.b).stalkMap (Spec.map ch.d y))
+      ch.stalkCompR y ≫ ((AlgebraicGeometry.Spec ch.R).presheaf.stalkCongr (.of_eq hbase)).hom ≫
+        (AlgebraicGeometry.Spec.map ch.b).stalkMap (AlgebraicGeometry.Spec.map ch.d y))
   dsimp only [stalkCompR', stalkCompR]
   simp only [Category.assoc]
-  rw [Scheme.Hom.stalkMap_congr_point_assoc g (f' (ch.incU' y))
-      (ch.incV' (Spec.map ch.d y)) (ch.apply_f'_incU' y),
-    stalkMap_comp_stalkMap_of_comm ch.incV' g (Spec.map ch.b) ch.incV ch.wV'
-      (Spec.map ch.d y),
-    Scheme.Hom.stalkMap_congr_point_assoc ch.incV (Spec.map ch.a (Spec.map ch.c y))
-      (Spec.map ch.b (Spec.map ch.d y)) hbase]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point_assoc g (f' (ch.incU' y))
+      (ch.incV' (AlgebraicGeometry.Spec.map ch.d y)) (ch.apply_f'_incU' y),
+    stalkMap_comp_stalkMap_of_comm ch.incV' g (AlgebraicGeometry.Spec.map ch.b) ch.incV ch.wV'
+      (AlgebraicGeometry.Spec.map ch.d y),
+    AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point_assoc ch.incV (AlgebraicGeometry.Spec.map ch.a (AlgebraicGeometry.Spec.map ch.c y))
+      (AlgebraicGeometry.Spec.map ch.b (AlgebraicGeometry.Spec.map ch.d y)) hbase]
   simp only [← Category.assoc]
   rw [stalkCongr_hom_comp, stalkCongr_hom_comp, stalkCongr_hom_comp]
 
@@ -385,3 +387,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

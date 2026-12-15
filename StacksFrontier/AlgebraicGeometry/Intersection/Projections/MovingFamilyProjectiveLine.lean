@@ -31,9 +31,10 @@ Here `𝐏^1` is the projective space of a two-dimensional vector space.
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -178,3 +179,4 @@ public theorem exists_movingFamily_over_projectiveLine
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

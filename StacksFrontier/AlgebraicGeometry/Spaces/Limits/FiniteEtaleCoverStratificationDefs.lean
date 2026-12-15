@@ -38,15 +38,17 @@ constrained beyond the inclusions `Z_{i+1} ⊆ Z_i`.
 * [Stacks Project, Tag 0GUP](https://stacks.math.columbia.edu/tag/0GUP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **One step of the chain of Stacks 0GUP.** For subfunctors `Z' ⊆ Z` of `X`, there is a scheme
@@ -76,3 +78,4 @@ def HasFiniteEtaleCoverStratification (W : Subfunctor X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,21 +49,23 @@ locally.
 * [Stacks Project, Tag 00NQ](https://stacks.math.columbia.edu/tag/00NQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **At a point of a scheme smooth over a field whose local ring has Krull dimension at least
 two, the local ring has depth at least two.** The local ring is regular by [Stacks, Tag 056S],
 and a regular local ring is Cohen–Macaulay. -/
 theorem two_le_depth_stalk_of_smooth_of_two_le_ringKrullDim {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] (x : X)
     (hdim : (2 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x)) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) := by
-  have hreg : IsLocallyNoetherian X ∧ ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y) :=
+  have hreg : AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ y : X, IsRegularLocalRing (X.presheaf.stalk y) :=
     ((isRegular_tfae X).out 1 2).mp (isRegular_of_smooth_over_field f)
   have : IsRegularLocalRing (X.presheaf.stalk x) := hreg.2 x
   exact IsRegularLocalRing.two_le_depth_of_two_le_ringKrullDim _ hdim
@@ -72,7 +74,7 @@ theorem two_le_depth_stalk_of_smooth_of_two_le_ringKrullDim {k : Type u} [Field 
 two, the local ring has depth at least two.** At a closed point of a scheme locally of finite
 type over a field the local dimension of the space is the Krull dimension of the local ring. -/
 theorem two_le_depth_stalk_of_smooth_of_isClosed (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] (x : X)
     (hx : IsClosed ({x} : Set X)) (hdim : (2 : WithBot ℕ∞) ≤ topologicalKrullDimAt X x) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) :=
@@ -85,7 +87,7 @@ dimension at least two**: the local ring at every closed point has depth at leas
 On an irreducible scheme locally of finite type over a field the local dimension at any point is
 the dimension of the whole space, so the dimension hypothesis is read once, on `X`. -/
 theorem two_le_depth_stalk_of_smooth_of_irreducible (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [Smooth f] [IrreducibleSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth f] [IrreducibleSpace X]
     (hdim : (2 : WithBot ℕ∞) ≤ topologicalKrullDim X) (x : X)
     (hx : IsClosed ({x} : Set X)) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -96,3 +98,4 @@ theorem two_le_depth_stalk_of_smooth_of_irreducible (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

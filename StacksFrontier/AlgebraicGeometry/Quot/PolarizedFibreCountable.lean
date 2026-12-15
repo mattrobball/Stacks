@@ -32,32 +32,35 @@ coherent modules (Stacks 0G0W).
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace PolarizedFibreCode
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ)))}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))}
 
 /-- A code for a polarized family over `K`: the isomorphism class of its total space among the
 schemes of finite type over `K`, and the isomorphism class of a coherent module on the chosen
 representative of that class. -/
-abbrev Code (K : Scheme.{u}) :=
-  Σ c : Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
-      (fun X : Over K => LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom))),
+abbrev Code (K : AlgebraicGeometry.Scheme.{u}) :=
+  Σ c : _root_.Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory
+      (fun X : Over K => AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom))),
     Skeleton (SheafOfModules.CoherentModules c.out.obj.left.ringCatSheaf)
 
 end PolarizedFibreCode
 
 open PolarizedFibreCode
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

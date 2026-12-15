@@ -28,9 +28,10 @@ represented by an affine object of the site.
   space has a reduction represented by an affine object of the site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -74,7 +75,7 @@ theorem exists_isReduction_isAffine_of_isAffineFormalAlgebraicSpace
   let _ : IsDirected I (· ≤ ·) := hdir
   let JT := BigFppfOver.topology B S hS
   let _ : JT.Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda JT
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda JT
   let P := MorphismProperty.inverseImage
     (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
     (BigFppfOver.toScheme B S hS)
@@ -84,7 +85,7 @@ theorem exists_isReduction_isAffine_of_isAffineFormalAlgebraicSpace
   let _ : F.Full := inferInstance
   let _ : F.Faithful := inferInstance
   let _ : PreservesLimitsOfShape WalkingCospan F := by
-    dsimp [F, Sheaf.sheafifiedYoneda]
+    dsimp [F, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let i₀ : I := Classical.arbitrary I
   let T₀ : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (D.obj i₀)
@@ -103,7 +104,7 @@ theorem exists_isReduction_isAffine_of_isAffineFormalAlgebraicSpace
     relative_uliftYoneda_of_sheafifiedYoneda B S hS P hr
   let ε : F ⋙ sheafToPresheaf JT (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
-    Functor.isoWhiskerRight (Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
+    Functor.isoWhiskerRight (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' JT)
         (sheafToPresheaf JT (Type (u + 1))) ≪≫ JT.uliftYonedaCompSheafToPresheaf
   have hatlas : (uliftYoneda.{u + 1}).obj Tred ≅ (F.obj Tred).obj := (ε.app Tred).symm
   refine ⟨F.obj Tred, r, Tred,
@@ -121,3 +122,4 @@ theorem exists_isReduction_isAffine_of_isAffineFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

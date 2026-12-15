@@ -39,32 +39,32 @@ direct image of a witness.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
   [AlgebraicGeometry.Etale (B.inclusion.map π)] {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- The levels of a lisse ℓ-adic sheaf are locally constant of finite type. -/
 public theorem LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse
     (G : LAdicSheaf.{u, u + 1} B X ℓ) (hG : G.IsLisse) (n : ℕ) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B X.obj X.property) (G.level n) := by
+      (topology B X.obj X.property) (G.level n) := by
   intro U
   obtain ⟨I, V, f, hcov, htriv⟩ :=
     (LAdicSheaf.isFiniteLocallyConstant_level_of_isLisse G hG n).exists_finite_cover U
@@ -76,22 +76,22 @@ section Trace
 
 variable (G : LAdicSheaf.{u, u + 1} B X ℓ)
   (hG : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-    (SmallEtale.topology B X.obj X.property) (G.level n))
+    (topology B X.obj X.property) (G.level n))
   (v : Y.obj) [Finite (Y.obj.residueField v)]
-  [Fintype (GeometricLifts B π (geometricPointAt Y.obj v))]
-  [DecidableEq (GeometricLifts B π (geometricPointAt Y.obj v))]
+  [Fintype (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))]
+  [DecidableEq (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))]
 
 /-- The trace of a Frobenius power on the rational stalk of `π_* G` at `v` is the sum, over the
 lifts of `v̄` fixed by that power, of the traces of the diagonal blocks. -/
 public theorem LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow (n : ℕ) :
     haveI := isIso_frobeniusPointHom_hom Y.obj v
     LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-        (SmallEtale.LAdicSheaf.directImage π G hG) v ‹_› ^ n) =
+        (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π G hG) v ‹_› ^ n) =
       ∑ x ∈ Finset.univ.filter
           (fun x => ((geometricLiftsPerm π (frobeniusPointHom Y.obj v)) ^ n) x = x),
         LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.directImageRationalPr π G hG _ x ∘ₗ
           (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-            (SmallEtale.LAdicSheaf.directImage π G hG) v ‹_› ^ n) ∘ₗ
+            (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π G hG) v ‹_› ^ n) ∘ₗ
           LAdicSheaf.directImageRationalInc π G hG _ x) :=
   have := isIso_frobeniusPointHom_hom Y.obj v
   trace_pow_eq_sum_of_permutedBlocks (LAdicSheaf.directImageRationalPr π G hG _)
@@ -101,11 +101,11 @@ public theorem LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow (n : ℕ)
     (geometricLiftsPerm π (frobeniusPointHom Y.obj v)) _
     (LAdicSheaf.rationalStalkEnd_directImage_comp_inc_comp_pr π G hG _) n
 
-omit [Fintype (GeometricLifts B π (geometricPointAt Y.obj v))] in
+omit [Fintype (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v))] in
 /-- If `π_v ^ (e + 1)` fixes the lift `x̄` over `u`, and `#κ(u) ^ (m + 1) = #κ(v) ^ (e + 1)`, then
 the trace of the diagonal block of `π_v ^ (e + 1)` at `x̄` is `Tr(π_u ^ (m + 1) | G_ū ⊗ ℚ_ℓ)`. -/
 public theorem LAdicSheaf.trace_directImageRationalBlock_eq
-    (x : GeometricLifts B π (geometricPointAt Y.obj v)) (e : ℕ)
+    (x : AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v)) (e : ℕ)
     (hx : haveI := isIso_frobeniusPointHom_hom Y.obj v
       ((geometricLiftsPerm π (frobeniusPointHom Y.obj v)) ^ (e + 1)) x = x)
     [Finite (X.obj.residueField (geometricLiftPoint B π v x))] (m : ℕ)
@@ -113,7 +113,7 @@ public theorem LAdicSheaf.trace_directImageRationalBlock_eq
       Nat.card (Y.obj.residueField v) ^ (e + 1)) :
     LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.directImageRationalPr π G hG _ x ∘ₗ
         (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-          (SmallEtale.LAdicSheaf.directImage π G hG) v ‹_› ^ (e + 1)) ∘ₗ
+          (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π G hG) v ‹_› ^ (e + 1)) ∘ₗ
         LAdicSheaf.directImageRationalInc π G hG _ x) =
       LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B X ℓ G
         (geometricLiftPoint B π v x) ‹_› ^ (m + 1)) := by
@@ -122,11 +122,11 @@ public theorem LAdicSheaf.trace_directImageRationalBlock_eq
   have hfix : (a.iterate e).hom ≫ x.val = x.val := by
     have := congrArg Subtype.val hx
     rwa [geometricLiftsPerm_pow_succ_apply] at this
-  let b : GeometricPoint.Hom (geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x)
-      (geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x) :=
+  let b : AlgebraicGeometry.GeometricPoint.Hom (AlgebraicGeometry.geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x)
+      (AlgebraicGeometry.geometricPointLift (B.inclusion.map π) (geometricPointAt Y.obj v) x) :=
     ⟨(a.iterate e).hom, hfix⟩
   change LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.directImageRationalPr π G hG _ x ∘ₗ
-      (LAdicSheaf.rationalStalkEnd B Y ℓ (SmallEtale.LAdicSheaf.directImage π G hG) a ^ (e + 1)) ∘ₗ
+      (LAdicSheaf.rationalStalkEnd B Y ℓ (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π G hG) a ^ (e + 1)) ∘ₗ
       LAdicSheaf.directImageRationalInc π G hG _ x) =
     LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkEnd B X ℓ G
       (frobeniusPointHom X.obj (geometricLiftPoint B π v x)) ^ (m + 1))
@@ -141,22 +141,22 @@ end Trace
 
 variable (F : LAdicSheaf.{u, u + 1} B X ℓ)
   (hF : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-    (SmallEtale.topology B X.obj X.property) (F.level n))
+    (topology B X.obj X.property) (F.level n))
   {k : Type u} [Field k] [Finite k] (fV : Y.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fV]
 
 /-- If `F` is `ι`-realizable, then so is its direct image `π_* F` along the finite étale
 morphism `π`, with witness the direct image of a witness for `F`. -/
 public theorem LAdicSheaf.IsIotaRealizable.directImage {ι : ℚ_[ℓ] →+* ℂ}
     (hFr : LAdicSheaf.IsIotaRealizable B X ℓ (B.inclusion.map π ≫ fV) F ι) :
-    LAdicSheaf.IsIotaRealizable B Y ℓ fV (SmallEtale.LAdicSheaf.directImage π F hF) ι := by
+    LAdicSheaf.IsIotaRealizable B Y ℓ fV (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F hF) ι := by
   classical
   obtain ⟨F', hF'l, hreal⟩ := hFr
   have hF' := LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse F' hF'l
-  refine ⟨SmallEtale.LAdicSheaf.directImage π F' hF',
-    SmallEtale.LAdicSheaf.directImage_isLisse π F' hF', fun v n hn => ?_⟩
+  refine ⟨AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F' hF',
+    AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage_isLisse π F' hF', fun v n hn => ?_⟩
   have hv : Finite (Y.obj.residueField v.val) := finite_residueField fV v.val v.property
-  have := finite_geometricLifts B π (geometricPointAt Y.obj v.val)
-  let : Fintype (GeometricLifts B π (geometricPointAt Y.obj v.val)) := Fintype.ofFinite _
+  have := AlgebraicGeometry.finite_geometricLifts B π (geometricPointAt Y.obj v.val)
+  let : Fintype (AlgebraicGeometry.GeometricLifts B π (geometricPointAt Y.obj v.val)) := Fintype.ofFinite _
   have := isIso_frobeniusPointHom_hom Y.obj v.val
   obtain ⟨e, rfl⟩ : ∃ e, n = e + 1 := ⟨n - 1, by omega⟩
   rw [LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow π F hF v.val,
@@ -167,11 +167,11 @@ public theorem LAdicSheaf.IsIotaRealizable.directImage {ι : ℚ_[ℓ] →+* ℂ
       ((geometricLiftsPerm π (frobeniusPointHom Y.obj v.val)) ^ (e + 1)) x = x),
       ι (LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.directImageRationalPr π F hF _ x ∘ₗ
           (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-            (SmallEtale.LAdicSheaf.directImage π F hF) v.val ‹_› ^ (e + 1)) ∘ₗ
+            (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F hF) v.val ‹_› ^ (e + 1)) ∘ₗ
           LAdicSheaf.directImageRationalInc π F hF _ x) +
         LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.directImageRationalPr π F' hF' _ x ∘ₗ
           (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-            (SmallEtale.LAdicSheaf.directImage π F' hF') v.val ‹_› ^ (e + 1)) ∘ₗ
+            (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F' hF') v.val ‹_› ^ (e + 1)) ∘ₗ
           LAdicSheaf.directImageRationalInc π F' hF' _ x)) ∈ (Complex.ofRealHom).range := by
     intro x hx
     have hx' := (Finset.mem_filter.1 hx).2
@@ -184,7 +184,7 @@ public theorem LAdicSheaf.IsIotaRealizable.directImage {ι : ℚ_[ℓ] →+* ℂ
     have huc : IsClosed ({geometricLiftPoint B π v.val x} : Set X.obj) := by
       have : Finite ((B.inclusion.obj X).residueField (geometricLiftPoint B π v.val x)) :=
         ‹Finite (X.obj.residueField (geometricLiftPoint B π v.val x))›
-      exact isClosed_singleton_of_module_finite_residueField (B.inclusion.map π ≫ fV) _ (by
+      exact AlgebraicGeometry.isClosed_singleton_of_module_finite_residueField (B.inclusion.map π ≫ fV) _ (by
         let : Algebra k ((B.inclusion.obj X).residueField (geometricLiftPoint B π v.val x)) :=
           ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (B.inclusion.map π ≫ fV).appTop ≫
             (B.inclusion.obj X).Γevaluation (geometricLiftPoint B π v.val x)).hom.toAlgebra

@@ -36,7 +36,8 @@ compared along a morphism of thickenings in Remark 0D1P.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RingedToposModules Stacks.SheafOfModules.ChangeOfRings
   Stacks.Sheaves.FinitePresentation Stacks.Sheaves.ToposPullback
 
@@ -61,8 +62,9 @@ local instance (priority := high) isIso_terminalComparison_inverseImage_problemI
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
   (g : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
@@ -168,12 +170,12 @@ inverse image along `g` of the image of `t` in `t⁻¹𝒪_{Y'}`. -/
 theorem ringOneHom_comp_map_problemIdealSection_comp_map_inclSheafSets
     (t : SheafOfModules.unit (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ :
       AlgebraicSpaces B S hS)) ⟶ conormalModule B S hS Y' Z) :
-    ringOneHom (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
+    CategoryTheory.Sheaf.ringOneHom (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
         (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS
               (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)) ≫
-      (moduleSheafFunctor (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
+      (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf (SmallEtale.topology B S hS X.obj)
         (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedTopos B S hS
@@ -190,12 +192,12 @@ theorem ringOneHom_comp_map_problemIdealSection_comp_map_inclSheafSets
                 (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O)).map t) ≫
       (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage.map
         (baseExtension hZ).inclSheafSets =
-    (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage.globalSectionMap
-      (ringOneHom
+    (CategoryTheory.Functor.globalSectionMap (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
+      (CategoryTheory.Sheaf.ringOneHom
           (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map t ≫
-        (baseExtension hZ).inclSheafSets) := by
+        (baseExtension hZ).inclSheafSets)) := by
   have h₁ := ringOneHom_comp_map_pullbackModuleUnitIso_hom_comp_map (SmallEtale.topology B S
       hS X.obj)
     (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage
@@ -203,7 +205,8 @@ theorem ringOneHom_comp_map_problemIdealSection_comp_map_inclSheafSets
       (smallEtaleRingedTopos B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)).O) t
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) h₁).trans ?_
-  exact Functor.globalSectionMap_comp
+  exact CategoryTheory.Functor.globalSectionMap_comp
     (smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage _ _
 
 end AlgebraicGeometry.Space.FlatThickeningDeformation
+end Stacks

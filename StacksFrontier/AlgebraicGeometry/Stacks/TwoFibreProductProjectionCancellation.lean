@@ -69,30 +69,32 @@ not determined by the instance binders, so it is written out as well.
 * [Stacks Project, Tag 06G6](https://stacks.math.columbia.edu/tag/06G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The first projection of a product of two categories fibred in groupoids over the big fppf
 site of `S`, as a 1-morphism of the 2-category: the product is the 2-fibre product over the
 final object, and this is its first projection. -/
-def productFstHom (𝒵 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
-    CatFiberedInGroupoids.product 𝒵 𝒴 ⟶ 𝒵 :=
+def productFstHom (𝒵 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) :
+    CategoryTheory.CatFiberedInGroupoids.product 𝒵 𝒴 ⟶ 𝒵 :=
   Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.fst 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS))
+    { toFunctor := CategoryTheory.TwoFibreProductOver.fst 𝒵.val.p 𝒴.val.p (𝟭 (BigFppfOver B S hS))
         𝒵.val.p 𝒴.val.p
-      w := TwoFibreProductOver.fst_comp_eq }
+      w := CategoryTheory.TwoFibreProductOver.fst_comp_eq }
 
 variable (P : MorphismProperty (AlgebraicSpaces B S hS))
   [P.IsStableUnderBaseChange]
   [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
-  (𝒲 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒲 ⟶ 𝒳)
+  (𝒲 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒲 ⟶ 𝒳)
 
 /-- **Cancelling the product projection.** Let `P` be a property of morphisms of algebraic spaces
 over `S` which is stable under base change, local on the target for the fppf precoverage, and
@@ -112,17 +114,17 @@ theorem prop_representingMap_relativeDiagonalSquare_fst
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt.val.p
-      (presheafOfCategories (V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.product 𝒲 𝒲).val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲).val.p
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (hcancel : ∀ ⦃X Y Z : AlgebraicSpaces B S hS⦄ (a : X ⟶ Y) (b : Y ⟶ Z), P (a ≫ b) → P a)
     (hP : HasRelativeProperty.{u, u, u + 1, u} B S hS P
       (Bicategory.InducedBicategory.mkHom (twoFibreProductFst B S hS 𝒳 𝒲 𝒲 f.hom f.hom))
       (isRepresentableByAlgebraicSpaces_twoFibreProductFst B S hS 𝒳 𝒲 𝒲 f.hom f.hom hf)) :
     P (ObjectProperty.homMk
         (representingMap B S hS (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt
-          (CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
+          (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
           (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).fst) :
       (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ (⟨W, hW⟩ : AlgebraicSpaces B S hS)) := by
   obtain ⟨W₁, hW₁, ⟨eW₁⟩⟩ := h𝒲
@@ -147,21 +149,21 @@ theorem prop_representingMap_relativeDiagonalSquare_fst_of_hasRelativeProperty
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt.val.p
-      (presheafOfCategories (V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.product 𝒲 𝒲).val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲).val.p
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (hcancel : ∀ ⦃X Y Z : AlgebraicSpaces B S hS⦄ (a : X ⟶ Y) (b : Y ⟶ Z), P (a ≫ b) → P a)
     (hPf : HasRelativeProperty.{u, u, u + 1, u} B S hS P f hf) :
     P (ObjectProperty.homMk
         (representingMap B S hS (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt
-          (CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
+          (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
           (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).fst) :
       (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ (⟨W, hW⟩ : AlgebraicSpaces B S hS)) :=
   prop_representingMap_relativeDiagonalSquare_fst B S hS P 𝒲 𝒳 f hf h𝒲 V W hV hW eV eW hcancel
     (hasRelativeProperty_baseChange.{u, u, u, u} B S hS P 𝒲 𝒳 𝒲 f f
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f f)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f f)
       hf hPf)
 
 /-- **Cancelling the product projection, at unramifiedness.** Let `f : 𝒲 ⟶ 𝒳` be a 1-morphism of
@@ -179,10 +181,10 @@ theorem isUnramified_representingMap_relativeDiagonalSquare_fst
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt.val.p
-      (presheafOfCategories (V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.product 𝒲 𝒲).val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲).val.p
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (hP : haveI : (Space.unramifiedMorphismProperty B S hS).IsStableUnderBaseChange :=
         Space.isUnramified_isStableUnderBaseChange B S hS
       haveI : (Space.unramifiedMorphismProperty B S hS).IsLocalAtTarget
@@ -194,7 +196,7 @@ theorem isUnramified_representingMap_relativeDiagonalSquare_fst
         (isRepresentableByAlgebraicSpaces_twoFibreProductFst B S hS 𝒳 𝒲 𝒲 f.hom f.hom hf)) :
     Space.IsUnramified B S hS
       (representingMap B S hS (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt
-        (CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
         (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).fst) := by
   have : (Space.unramifiedMorphismProperty B S hS).IsStableUnderBaseChange :=
     Space.isUnramified_isStableUnderBaseChange B S hS
@@ -219,10 +221,10 @@ theorem isLocallyQuasiFinite_representingMap_relativeDiagonalSquare_fst
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
     (eV : StacksRepresentableCFG.EquivalenceOver
       (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt.val.p
-      (presheafOfCategories (V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.product 𝒲 𝒲).val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲).val.p
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (hP : haveI : (Space.locallyQuasiFiniteProperty B S hS).IsStableUnderBaseChange :=
         Space.isLocallyQuasiFinite_isStableUnderBaseChange B S hS
       HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -231,7 +233,7 @@ theorem isLocallyQuasiFinite_representingMap_relativeDiagonalSquare_fst
         (isRepresentableByAlgebraicSpaces_twoFibreProductFst B S hS 𝒳 𝒲 𝒲 f.hom f.hom hf)) :
     Space.IsLocallyQuasiFinite B S hS
       (representingMap B S hS (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).pt
-        (CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒲 𝒲) V W eV eW
         (relativeDiagonalSquare.{u, u, u} B S hS 𝒲 𝒲 𝒳 f f).fst) := by
   have : (Space.locallyQuasiFiniteProperty B S hS).IsStableUnderBaseChange :=
     Space.isLocallyQuasiFinite_isStableUnderBaseChange B S hS
@@ -243,3 +245,4 @@ theorem isLocallyQuasiFinite_representingMap_relativeDiagonalSquare_fst
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

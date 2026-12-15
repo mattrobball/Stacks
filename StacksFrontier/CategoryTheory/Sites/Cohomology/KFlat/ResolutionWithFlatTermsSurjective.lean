@@ -62,7 +62,7 @@ which is how `ιTruncLE` is defined in the first place.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 
 universe u
 
@@ -71,7 +71,7 @@ namespace CochainComplex
 /-- Below the truncation bound the canonical monomorphism `K.truncLE n ⟶ K` is an isomorphism
 in that degree. The canonical truncation only modifies the complex in degree `n`, where it
 takes the cycles, and above it, where it vanishes. -/
-public theorem isIso_ιTruncLE_f {C : Type*} [Category* C] [Abelian C]
+public theorem _root_.Stacks.CochainComplex.isIso_ιTruncLE_f {C : Type*} [Category* C] [Abelian C]
     (K : CochainComplex C ℤ) (n i : ℤ) (hi : i < n) :
     IsIso ((K.ιTruncLE n).f i) := by
   have hfi : (ComplexShape.embeddingUpIntLE n).f (n - i).natAbs = i := by

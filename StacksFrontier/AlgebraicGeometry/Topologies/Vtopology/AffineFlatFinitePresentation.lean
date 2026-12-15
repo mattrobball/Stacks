@@ -28,6 +28,7 @@ individually; packaging them into `AlgebraicGeometry.FinitePresentation` is then
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry
 
@@ -46,3 +47,4 @@ abbrev IsAffineFlatOfFinitePresentation {T : AlgebraicGeometry.Scheme.{u}}
     AlgebraicGeometry.LocallyOfFinitePresentation X.hom
 
 end AlgebraicGeometry
+end Stacks

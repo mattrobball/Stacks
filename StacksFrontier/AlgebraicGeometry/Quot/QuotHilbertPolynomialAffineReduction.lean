@@ -34,15 +34,17 @@ proper over them is an algebraic space proper over `B`
 * [Stacks Project, Tag 0DPC](https://stacks.math.columbia.edu/tag/0DPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
   (L : Modules.{u, u} B S hS D.X.obj D.X.property)
   [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -61,7 +63,7 @@ Hilbert polynomial condition is fppf local
 (`AlgebraicGeometry.Space.QuotSituation.isSheaf_hilbertPolynomialQuot`). -/
 theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_represented
     (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ D.Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
         ∃ (Z : BigFppfOver B S hS) (q : Z ⟶ W)
           (e : yoneda.obj Z ⋙ uliftFunctor.{u + 1, u} ≅
             (@hilbertPolynomialQuot B S hS
@@ -89,3 +91,4 @@ theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_represented
 end AlgebraicGeometry.Space.QuotSituation
 
 end
+end Stacks

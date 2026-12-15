@@ -43,15 +43,17 @@ that map, which is the limit in the site, is all of `lim U_j`.
 * [Stacks Project, Tag 082Z](https://stacks.math.columbia.edu/tag/082Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Limits of presheaves on the big fppf site over `S`, given directly: instance search for them
 times out under Lean v4.35.0. These are `local` instances, with names unique to this file. -/
@@ -123,12 +125,12 @@ theorem schemeTheoreticImageSubfunctor_stageBaseChangeCone_π
     (hAffine : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a))
     (hlim : IsAlgebraicSpace B S hS (limit D))
     (hdom : ∀ i, schemeTheoreticImageSubfunctor B S hS (limit.π D i) = ⊤)
-    (hf₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f₀) (j : Over i₀) :
     schemeTheoreticImageSubfunctor B S hS ((stageBaseChangeCone B S hS i₀ D U₀ f₀).π.app j) =
       ⊤ := by
   have hsq := isPullback_stageBaseChangeCone_π (f₀ := f₀) j
-  have hG : IsAlgebraicSpace B S hS (pullback (D.map j.hom) f₀) :=
+  have hG : IsAlgebraicSpace B S hS (Limits.pullback (D.map j.hom) f₀) :=
     isAlgebraicSpace_pullback B S hS _ _ (hD j.left)
       (isAlgebraicSpace_yoneda B S hS _) (hD i₀)
   have hfst : IsEtale B S hS (stageBaseChangeFst B S hS i₀ D U₀ f₀ j) :=
@@ -161,7 +163,7 @@ theorem AffineChartSystem.nonempty_limitBridge_of_dominant
     (hAffine : ∀ {i j : I} (a : i ⟶ j), IsAffineHom B S hS (D.map a))
     (hlim : IsAlgebraicSpace B S hS (limit D))
     (hdom : ∀ i, schemeTheoreticImageSubfunctor B S hS (limit.π D i) = ⊤)
-    (hf₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f₀) :
     Nonempty C.LimitBridge := by
   classical
@@ -174,7 +176,7 @@ theorem AffineChartSystem.nonempty_limitBridge_of_dominant
   obtain ⟨A, p, q, hpb⟩ := isAffineHom_π_of_isAlgebraicSpace B S hS D hAffine (limit.isLimit D)
     hlim i₀ (hD i₀) U₀ f₀
   let e : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj A) ≅ c.pt := hpb.isoPullback
-  have hW : ∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj k)) :=
+  have hW : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (C.siteDiagram.obj k)) :=
     C.isAffine_obj
   -- the charts of the base change are dominated by it
   have hdomk (k : Over i₀) : schemeTheoreticImageSubfunctor B S hS (e.hom ≫ c.π.app k) = ⊤ := by
@@ -191,23 +193,23 @@ theorem AffineChartSystem.nonempty_limitBridge_of_dominant
       rw [Functor.map_preimage, hdomk k]
       trivial
     have hle := ker_le_of_mem_schemeTheoreticImageSubfunctor B S hS _ _ hmem
-    rw [CategoryTheory.Functor.map_id, Scheme.Hom.ker_eq_bot_of_isIso (𝟙 _)] at hle
+    rw [CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso (𝟙 _)] at hle
     exact le_bot_iff.1 hle
-  have hW' : ∀ k, IsAffine ((C.siteDiagram ⋙ BigFppfOver.toScheme B S hS).obj k) := hW
+  have hW' : ∀ k, AlgebraicGeometry.IsAffine ((C.siteDiagram ⋙ BigFppfOver.toScheme B S hS).obj k) := hW
   have hideal : BigFppfOver.coverIdeal C.siteDiagram e.hom = ⊥ := by
     refine eq_bot_iff.2 fun a ha => ?_
-    obtain ⟨k, t, rfl⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit
+    obtain ⟨k, t, rfl⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit
       (C.siteDiagram ⋙ BigFppfOver.toScheme B S hS) _ (limit.isLimit _) a
     have h0 : ((limit.π (C.siteDiagram ⋙ BigFppfOver.toScheme B S hS) k).appTop ≫
         (BigFppfOver.limitPoint C.siteDiagram e.hom).appTop) t = 0 := ha
-    rw [← Scheme.Hom.comp_appTop, BigFppfOver.limitPoint_π] at h0
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, BigFppfOver.limitPoint_π] at h0
     set m := (BigFppfOver.toScheme B S hS).map (yoneda.preimage (e.hom ≫ c.π.app k))
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj A)) := A.property
     have htk : t ∈ RingHom.ker m.appTop.hom := h0
-    have hideal' := Scheme.Hom.ker_apply m ⟨⊤, isAffineOpen_top _⟩
+    have hideal' := AlgebraicGeometry.Scheme.Hom.ker_apply m ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
     rw [hker k] at hideal'
-    have ht : t ∈ (⊥ : Scheme.IdealSheafData _).ideal ⟨⊤, isAffineOpen_top _⟩ := by
+    have ht : t ∈ (⊥ : AlgebraicGeometry.Scheme.IdealSheafData _).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ := by
       rwa [hideal']
     simp [show t = 0 by simpa using ht]
   -- so the closed subscheme cut out by the kernel is the whole scheme limit
@@ -245,7 +247,7 @@ abbrev HasChartLimitBridges {I : Type u} [Category.{u} I]
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∀ (i₀ : I) (U₀ : BigAffineFppf B S hS)
     (f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀),
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f₀ →
     ∀ C : AffineChartSystem B S hS i₀ D U₀ f₀, Nonempty C.LimitBridge
 
@@ -272,7 +274,7 @@ theorem hasChartLimitBridges_of_dominant {I : Type u} [Category.{u} I] [IsCofilt
 bridges**, with no condition on the size of its index set: its limit is the given algebraic
 space, and the limit projections are its projections up to an isomorphism. -/
 theorem NoetherianApproximation.hasChartLimitBridges_of_dominant
-    {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (A : NoetherianApproximation B S hS hZ X)
     (hdom : ∀ j, letI := A.preorder;
       schemeTheoreticImageSubfunctor B S hS (A.π.app j) = ⊤) :
@@ -293,3 +295,4 @@ theorem NoetherianApproximation.hasChartLimitBridges_of_dominant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

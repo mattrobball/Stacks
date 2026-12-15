@@ -39,6 +39,7 @@ image of the divided power ideal.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -125,3 +126,4 @@ end FormsAlgEquiv
 end Crystalline
 
 end
+end Stacks

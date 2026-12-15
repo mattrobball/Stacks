@@ -43,9 +43,11 @@ special case to be stated separately: `⋀^0 M` has no contraction into negative
 decomposition there is vacuous.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
@@ -108,3 +110,4 @@ theorem injective_wedgeLeft_of_mem_ker_contraction (φ : M →ₗ[R] R) (e : M) 
 end exteriorPower
 
 end
+end Stacks

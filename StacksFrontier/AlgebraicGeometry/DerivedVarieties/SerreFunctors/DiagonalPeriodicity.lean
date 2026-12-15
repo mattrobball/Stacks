@@ -44,6 +44,7 @@ this identification.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open CategoryTheory.Limits
 open CategoryTheory.Pretriangulated
@@ -443,3 +444,4 @@ lemma diagonalPeriodicityEquiv_d₂
   simp only [← Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
 end AlgebraicGeometry
+end Stacks

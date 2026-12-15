@@ -21,9 +21,10 @@ motives it is the multiplicativity of fundamental classes behind axiom (B)(b) (S
 * `CategoryTheory.GradedCategory.TwistedKaroubi.unitTwistTrace_tensor_ofObjHom_mul`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory MonObj
+open _root_.CategoryTheory MonoidalCategory MonObj
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -58,3 +59,4 @@ theorem unitTwistTrace_tensor_ofObjHom_mul {A B P : C} [MonObj P]
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
 end
+end Stacks

@@ -50,21 +50,23 @@ transformation between functors into a groupoid is automatically invertible. So 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Opposite Bicategory
+open Opposite _root_.CategoryTheory.Bicategory
 
 universe v₁ v₂ u₁ u₂
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 -- `Fiber` and `Fiber.fiberInclusion` are plain `def`s, so goals mentioning an object of a fibre or
 -- its image in `𝒳` are not type-correct at `implicit` transparency and `rw`/`simp` refuse them.
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
 namespace ChoiceOfPullbacks
 
-variable {p : 𝒳 ⥤ 𝒮} (c : p.ChoiceOfPullbacks)
+variable {p : 𝒳 ⥤ 𝒮} (c : (ChoiceOfPullbacks p))
 
 /-! ### The comparison isomorphisms, indexed by a base morphism equal to a composite
 
@@ -79,18 +81,18 @@ occurs in the goals. -/
 noncomputable def idIso {U : 𝒮} (k : U ⟶ U) (hk : k = 𝟙 U) (x : p.Fiber U) : c.obj k x ≅ x :=
   have : p.IsCartesian k (𝟙 x.val) := by
     subst hk
-    have : p.IsHomLift (𝟙 U) (𝟙 x.val) := IsHomLift.id x.property
+    have : p.IsHomLift (𝟙 U) (𝟙 x.val) := CategoryTheory.IsHomLift.id x.property
     infer_instance
   fiberIsoOfCartesian k (c.map k x) (𝟙 x.val) inferInstance this
 
 /-- The comparison `k^* x ≅ x` is, in `𝒳`, the chosen lift of `k` at `x`. -/
 lemma fiberInclusion_map_idIso_hom {U : 𝒮} (k : U ⟶ U) (hk : k = 𝟙 U) (x : p.Fiber U) :
-    Fiber.fiberInclusion.map (c.idIso k hk x).hom = c.map k x := by
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (c.idIso k hk x).hom = c.map k x := by
   have : p.IsCartesian k (𝟙 x.val) := by
     subst hk
-    have : p.IsHomLift (𝟙 U) (𝟙 x.val) := IsHomLift.id x.property
+    have : p.IsHomLift (𝟙 U) (𝟙 x.val) := CategoryTheory.IsHomLift.id x.property
     infer_instance
-  exact (Category.comp_id _).symm.trans
+  exact (CategoryTheory.Category.comp_id _).symm.trans
     (fiberIsoOfCartesian_hom_fac k (c.map k x) (𝟙 x.val) inferInstance this)
 
 /-- The composite of the chosen lifts of `g` and `f` is strongly cartesian over any `k` equal to
@@ -115,7 +117,7 @@ to the chosen lift of `k`. -/
 @[reassoc]
 lemma compIso_hom_fac {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (k : W ⟶ U) (hk : k = g ≫ f)
     (x : p.Fiber U) :
-    Fiber.fiberInclusion.map (c.compIso g f k hk x).hom ≫ c.map g (c.obj f x) ≫ c.map f x =
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (c.compIso g f k hk x).hom ≫ c.map g (c.obj f x) ≫ c.map f x =
       c.map k x := by
   have := c.isStronglyCartesian_map_comp_map g f k hk x
   exact fiberIsoOfCartesian_hom_fac k (c.map k x) (c.map g (c.obj f x) ≫ c.map f x)
@@ -126,23 +128,23 @@ lemma compIso_hom_fac {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (k : W ⟶ U) (
 @[reassoc]
 lemma compIso_inv_fac {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (k : W ⟶ U) (hk : k = g ≫ f)
     (x : p.Fiber U) :
-    Fiber.fiberInclusion.map (c.compIso g f k hk x).inv ≫ c.map k x =
+    CategoryTheory.Functor.Fiber.fiberInclusion.map (c.compIso g f k hk x).inv ≫ c.map k x =
       c.map g (c.obj f x) ≫ c.map f x := by
-  rw [← c.compIso_hom_fac g f k hk x, ← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id,
-    Functor.map_id, Category.id_comp]
+  rw [← c.compIso_hom_fac g f k hk x, ← CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id,
+    CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp]
 
 /-- Transport of a chosen lift along an equality of base morphisms. -/
 lemma eqToHom_comp_map {V U : 𝒮} {k k' : V ⟶ U} (e : k = k') (x : p.Fiber U)
-    (h : Fiber.fiberInclusion.obj (c.obj k x) = Fiber.fiberInclusion.obj (c.obj k' x)) :
-    eqToHom h ≫ c.map k' x = c.map k x := by
+    (h : CategoryTheory.Functor.Fiber.fiberInclusion.obj (c.obj k x) = CategoryTheory.Functor.Fiber.fiberInclusion.obj (c.obj k' x)) :
+    CategoryTheory.eqToHom h ≫ c.map k' x = c.map k x := by
   subst e
   simp
 
 /-- Naturality of `ChoiceOfPullbacks.idIso`. -/
 lemma idIso_hom_naturality {U : 𝒮} (k : U ⟶ U) (hk : k = 𝟙 U) {x x' : p.Fiber U} (α : x ⟶ x') :
     c.homMap k α ≫ (c.idIso k hk x').hom = (c.idIso k hk x).hom ≫ α :=
-  Fiber.hom_ext <| by
-    rw [Functor.map_comp, Functor.map_comp, fiberInclusion_map_idIso_hom,
+  CategoryTheory.Functor.Fiber.hom_ext <| by
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, fiberInclusion_map_idIso_hom,
       fiberInclusion_map_idIso_hom, homMap_fac]
 
 /-- Naturality of `ChoiceOfPullbacks.compIso`. -/
@@ -152,50 +154,50 @@ lemma compIso_hom_naturality {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) (k : W �
       (c.compIso g f k hk x).hom ≫ c.homMap g (c.homMap f α) := by
   have := c.isStronglyCartesian_map_comp_map g f k hk x'
   refine fiber_hom_ext_of_cartesian k (c.map g (c.obj f x') ≫ c.map f x') inferInstance _ _ ?_
-  rw [Functor.map_comp, Functor.map_comp, Category.assoc, compIso_hom_fac, homMap_fac,
-    Category.assoc, homMap_fac_assoc, homMap_fac, compIso_hom_fac_assoc]
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, compIso_hom_fac, homMap_fac,
+    CategoryTheory.Category.assoc, homMap_fac_assoc, homMap_fac, compIso_hom_fac_assoc]
 
 /-! ### The pseudofunctor of a choice of pullbacks (Stacks 02XO) -/
 
 /-- Object part: `U ↦ 𝒳_U`. -/
-noncomputable abbrev pseudofunctorObj (U : LocallyDiscrete 𝒮ᵒᵖ) : Cat :=
-  Cat.of (p.Fiber U.as.unop)
+noncomputable abbrev pseudofunctorObj (U : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) : CategoryTheory.Cat :=
+  CategoryTheory.Cat.of (p.Fiber U.as.unop)
 
 /-- 1-cell part: a morphism `φ` of `LocallyDiscrete 𝒮ᵒᵖ` goes to the pullback functor along
 `φ.as.unop`. -/
-noncomputable def pseudofunctorMap {U V : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) :
+noncomputable def pseudofunctorMap {U V : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) :
     pseudofunctorObj (p := p) U ⟶ pseudofunctorObj (p := p) V :=
-  Cat.Hom.ofFunctor (c.pullbackFunctor φ.as.unop)
+  CategoryTheory.Cat.Hom.ofFunctor (c.pullbackFunctor φ.as.unop)
 
-lemma pseudofunctorMap_obj {U V : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V)
+lemma pseudofunctorMap_obj {U V : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V)
     (x : pseudofunctorObj (p := p) U) :
     (c.pseudofunctorMap φ).toFunctor.obj x = c.obj φ.as.unop x := rfl
 
-lemma pseudofunctorMap_map {U V : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V)
+lemma pseudofunctorMap_map {U V : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V)
     {x x' : pseudofunctorObj (p := p) U} (α : x ⟶ x') :
     (c.pseudofunctorMap φ).toFunctor.map α = c.homMap φ.as.unop α := rfl
 
 /-- The unitor `(𝟙 U)^* ≅ 𝟭`, the isomorphism `α_U` of Stacks 02XO (2). -/
-noncomputable def pseudofunctorMapId (U : LocallyDiscrete 𝒮ᵒᵖ) :
+noncomputable def pseudofunctorMapId (U : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) :
     c.pseudofunctorMap (𝟙 U) ≅ 𝟙 (pseudofunctorObj (p := p) U) :=
-  Cat.Hom.isoMk (NatIso.ofComponents (c.idIso (𝟙 U : U ⟶ U).as.unop rfl)
+  CategoryTheory.Cat.Hom.isoMk (CategoryTheory.NatIso.ofComponents (c.idIso (𝟙 U : U ⟶ U).as.unop rfl)
     fun α => c.idIso_hom_naturality _ rfl α)
 
 /-- The compositor `(φ ≫ γ)^* ≅ φ^* ⋙ γ^*`, the isomorphism `α_{g,f}` of Stacks 02XO (1). -/
-noncomputable def pseudofunctorMapComp {U V W : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W) :
+noncomputable def pseudofunctorMapComp {U V W : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W) :
     c.pseudofunctorMap (φ ≫ γ) ≅ c.pseudofunctorMap φ ≫ c.pseudofunctorMap γ :=
-  Cat.Hom.isoMk (NatIso.ofComponents (c.compIso γ.as.unop φ.as.unop (φ ≫ γ).as.unop rfl)
+  CategoryTheory.Cat.Hom.isoMk (CategoryTheory.NatIso.ofComponents (c.compIso γ.as.unop φ.as.unop (φ ≫ γ).as.unop rfl)
     fun α => c.compIso_hom_naturality _ _ _ rfl α)
 
-lemma pseudofunctorMapId_hom_app (U : LocallyDiscrete 𝒮ᵒᵖ) (x : pseudofunctorObj (p := p) U) :
+lemma pseudofunctorMapId_hom_app (U : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) (x : pseudofunctorObj (p := p) U) :
     (c.pseudofunctorMapId U).hom.toNatTrans.app x = (c.idIso (𝟙 U : U ⟶ U).as.unop rfl x).hom := rfl
 
-lemma pseudofunctorMapComp_hom_app {U V W : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W)
+lemma pseudofunctorMapComp_hom_app {U V W : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W)
     (x : pseudofunctorObj (p := p) U) :
     (c.pseudofunctorMapComp φ γ).hom.toNatTrans.app x =
       (c.compIso γ.as.unop φ.as.unop (φ ≫ γ).as.unop rfl x).hom := rfl
 
-lemma pseudofunctorMapComp_inv_app {U V W : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W)
+lemma pseudofunctorMapComp_inv_app {U V W : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W)
     (x : pseudofunctorObj (p := p) U) :
     (c.pseudofunctorMapComp φ γ).inv.toNatTrans.app x =
       (c.compIso γ.as.unop φ.as.unop (φ ≫ γ).as.unop rfl x).inv := rfl
@@ -213,72 +215,72 @@ lemma compIso_assoc {U₀ U₁ U₂ U₃ : 𝒮} (f : U₁ ⟶ U₀) (g : U₂ �
     (fg : U₂ ⟶ U₀) (hfg : fg = g ≫ f) (gh : U₃ ⟶ U₁) (hgh : gh = h ≫ g) (k k' : U₃ ⟶ U₀)
     (hk : k = h ≫ fg) (hk' : k' = gh ≫ f) (X : p.Fiber U₀) (e : c.obj k X = c.obj k' X) :
     (c.compIso h fg k hk X).hom ≫ c.homMap h (c.compIso g f fg hfg X).hom ≫
-        (c.compIso h g gh hgh (c.obj f X)).inv ≫ (c.compIso gh f k' hk' X).inv = eqToHom e := by
+        (c.compIso h g gh hgh (c.obj f X)).inv ≫ (c.compIso gh f k' hk' X).inv = CategoryTheory.eqToHom e := by
   refine fiber_hom_ext_of_cartesian k' (c.map k' X) inferInstance _ _ ?_
-  have hkk : k = k' := by rw [hk, hk', hfg, hgh, Category.assoc]
-  rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
-    Category.assoc, compIso_inv_fac, compIso_inv_fac_assoc, homMap_fac_assoc, compIso_hom_fac,
+  have hkk : k = k' := by rw [hk, hk', hfg, hgh, CategoryTheory.Category.assoc]
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
+    CategoryTheory.Category.assoc, compIso_inv_fac, compIso_inv_fac_assoc, homMap_fac_assoc, compIso_hom_fac,
     compIso_hom_fac, CategoryTheory.eqToHom_map, eqToHom_comp_map c hkk]
 
 /-- The left unit law of the comparisons, at an object `X`. -/
 lemma compIso_idIso_left {V U : 𝒮} (g : V ⟶ U) (i : U ⟶ U) (hi : i = 𝟙 U) (k : V ⟶ U)
     (hk : k = g ≫ i) (X : p.Fiber U) (e : c.obj k X = c.obj g X) :
-    (c.compIso g i k hk X).hom ≫ c.homMap g (c.idIso i hi X).hom = eqToHom e := by
+    (c.compIso g i k hk X).hom ≫ c.homMap g (c.idIso i hi X).hom = CategoryTheory.eqToHom e := by
   refine fiber_hom_ext_of_cartesian g (c.map g X) inferInstance _ _ ?_
-  have hkg : k = g := by rw [hk, hi, Category.comp_id]
-  rw [Functor.map_comp, Category.assoc, homMap_fac, fiberInclusion_map_idIso_hom,
+  have hkg : k = g := by rw [hk, hi, CategoryTheory.Category.comp_id]
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, homMap_fac, fiberInclusion_map_idIso_hom,
     compIso_hom_fac, CategoryTheory.eqToHom_map, eqToHom_comp_map c hkg]
 
 /-- The right unit law of the comparisons, at an object `X`. -/
 lemma compIso_idIso_right {V U : 𝒮} (i : V ⟶ V) (hi : i = 𝟙 V) (f : V ⟶ U) (k : V ⟶ U)
     (hk : k = i ≫ f) (X : p.Fiber U) (e : c.obj k X = c.obj f X) :
-    (c.compIso i f k hk X).hom ≫ (c.idIso i hi (c.obj f X)).hom = eqToHom e := by
+    (c.compIso i f k hk X).hom ≫ (c.idIso i hi (c.obj f X)).hom = CategoryTheory.eqToHom e := by
   refine fiber_hom_ext_of_cartesian f (c.map f X) inferInstance _ _ ?_
-  have hkf : k = f := by rw [hk, hi, Category.id_comp]
-  rw [Functor.map_comp, Category.assoc, fiberInclusion_map_idIso_hom, compIso_hom_fac,
+  have hkf : k = f := by rw [hk, hi, CategoryTheory.Category.id_comp]
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, fiberInclusion_map_idIso_hom, compIso_hom_fac,
     CategoryTheory.eqToHom_map, eqToHom_comp_map c hkf]
 
 /-- The associativity coherence of the pullback pseudofunctor of a choice of pullbacks. -/
-lemma pseudofunctorMapComp_associator {b₀ b₁ b₂ b₃ : LocallyDiscrete 𝒮ᵒᵖ} (f : b₀ ⟶ b₁)
+lemma pseudofunctorMapComp_associator {b₀ b₁ b₂ b₃ : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (f : b₀ ⟶ b₁)
     (g : b₁ ⟶ b₂) (h : b₂ ⟶ b₃) :
     (c.pseudofunctorMapComp (f ≫ g) h).hom ≫
         (c.pseudofunctorMapComp f g).hom ▷ c.pseudofunctorMap h ≫
           (α_ (c.pseudofunctorMap f) (c.pseudofunctorMap g) (c.pseudofunctorMap h)).hom ≫
             c.pseudofunctorMap f ◁ (c.pseudofunctorMapComp g h).inv ≫
               (c.pseudofunctorMapComp f (g ≫ h)).inv =
-      eqToHom (by rw [Category.assoc]) := by
-  apply Cat.Hom₂.ext
+      CategoryTheory.eqToHom (by rw [CategoryTheory.Category.assoc]) := by
+  apply CategoryTheory.Cat.Hom₂.ext
   ext X
-  simp only [Cat.Hom₂.comp_app, Cat.whiskerRight_app, Cat.whiskerLeft_app,
-    Cat.associator_hom_app, Cat.Hom₂.eqToHom_toNatTrans, CategoryTheory.eqToHom_app,
-    eqToHom_refl, Category.id_comp, pseudofunctorMapComp_hom_app, pseudofunctorMapComp_inv_app]
+  simp only [CategoryTheory.Cat.Hom₂.comp_app, CategoryTheory.Cat.whiskerRight_app, CategoryTheory.Cat.whiskerLeft_app,
+    CategoryTheory.Cat.associator_hom_app, CategoryTheory.Cat.Hom₂.eqToHom_toNatTrans, CategoryTheory.eqToHom_app,
+    CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp, pseudofunctorMapComp_hom_app, pseudofunctorMapComp_inv_app]
   exact c.compIso_assoc f.as.unop g.as.unop h.as.unop _ rfl _ rfl _ _ rfl rfl X _
 
 /-- The left unitor coherence of the pullback pseudofunctor of a choice of pullbacks. -/
-lemma pseudofunctorMapComp_left_unitor {b₀ b₁ : LocallyDiscrete 𝒮ᵒᵖ} (f : b₀ ⟶ b₁) :
+lemma pseudofunctorMapComp_left_unitor {b₀ b₁ : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (f : b₀ ⟶ b₁) :
     (c.pseudofunctorMapComp (𝟙 b₀) f).hom ≫
         (c.pseudofunctorMapId b₀).hom ▷ c.pseudofunctorMap f ≫
           (λ_ (c.pseudofunctorMap f)).hom =
-      eqToHom (by rw [Category.id_comp]) := by
-  apply Cat.Hom₂.ext
+      CategoryTheory.eqToHom (by rw [CategoryTheory.Category.id_comp]) := by
+  apply CategoryTheory.Cat.Hom₂.ext
   ext X
-  simp only [Cat.Hom₂.comp_app, Cat.whiskerRight_app, Cat.Hom₂.eqToHom_toNatTrans,
-    Cat.leftUnitor_hom_app, CategoryTheory.eqToHom_app, eqToHom_refl, Category.comp_id,
+  simp only [CategoryTheory.Cat.Hom₂.comp_app, CategoryTheory.Cat.whiskerRight_app, CategoryTheory.Cat.Hom₂.eqToHom_toNatTrans,
+    CategoryTheory.Cat.leftUnitor_hom_app, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_refl, CategoryTheory.Category.comp_id,
     pseudofunctorMapComp_hom_app, pseudofunctorMapId_hom_app]
   exact c.compIso_idIso_left f.as.unop _ rfl _ rfl X _
 
 /-- The right unitor coherence of the pullback pseudofunctor of a choice of pullbacks. -/
-lemma pseudofunctorMapComp_right_unitor {b₀ b₁ : LocallyDiscrete 𝒮ᵒᵖ} (f : b₀ ⟶ b₁) :
+lemma pseudofunctorMapComp_right_unitor {b₀ b₁ : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (f : b₀ ⟶ b₁) :
     (c.pseudofunctorMapComp f (𝟙 b₁)).hom ≫
         c.pseudofunctorMap f ◁ (c.pseudofunctorMapId b₁).hom ≫
           (ρ_ (c.pseudofunctorMap f)).hom =
-      eqToHom (by rw [Category.comp_id]) := by
-  apply Cat.Hom₂.ext
+      CategoryTheory.eqToHom (by rw [CategoryTheory.Category.comp_id]) := by
+  apply CategoryTheory.Cat.Hom₂.ext
   ext X
-  simp only [Cat.Hom₂.comp_app, Cat.whiskerLeft_app, Cat.Hom₂.eqToHom_toNatTrans,
-    Cat.rightUnitor_hom_app, CategoryTheory.eqToHom_app, eqToHom_refl,
+  simp only [CategoryTheory.Cat.Hom₂.comp_app, CategoryTheory.Cat.whiskerLeft_app, CategoryTheory.Cat.Hom₂.eqToHom_toNatTrans,
+    CategoryTheory.Cat.rightUnitor_hom_app, CategoryTheory.eqToHom_app, CategoryTheory.eqToHom_refl,
     pseudofunctorMapComp_hom_app, pseudofunctorMapId_hom_app]
-  refine (Category.assoc _ _ _).symm.trans ((Category.comp_id _).trans ?_)
+  refine (CategoryTheory.Category.assoc _ _ _).symm.trans ((CategoryTheory.Category.comp_id _).trans ?_)
   exact c.compIso_idIso_right _ rfl f.as.unop (f ≫ 𝟙 b₁).as.unop rfl X _
 
 /-- **Stacks 02XO (3)**, for an arbitrary choice of pullbacks. The pseudofunctor
@@ -286,8 +288,8 @@ lemma pseudofunctorMapComp_right_unitor {b₀ b₁ : LocallyDiscrete 𝒮ᵒᵖ}
 `f ↦ f^*` (the pullback functor of `c`), with unitor `α_U` and compositor `α_{g,f}` the canonical
 isomorphisms of Stacks 02XO (1), (2). -/
 @[stacks 02XO "(3), for an arbitrary choice of pullbacks"]
-noncomputable def pseudofunctor : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat :=
-  pseudofunctorOfIsLocallyDiscrete
+noncomputable def pseudofunctor : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) CategoryTheory.Cat :=
+  CategoryTheory.pseudofunctorOfIsLocallyDiscrete
     (obj := pseudofunctorObj (p := p))
     (map := fun {_ _} φ => c.pseudofunctorMap φ)
     (mapId := fun U => c.pseudofunctorMapId U)
@@ -297,18 +299,18 @@ noncomputable def pseudofunctor : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat
     (map₂_right_unitor := fun {_ _} f => c.pseudofunctorMapComp_right_unitor f)
 
 /-- The value of `c.pseudofunctor` at `U` is the fibre `𝒳_U`. -/
-lemma pseudofunctor_obj (U : 𝒮) : c.pseudofunctor.obj ⟨op U⟩ = Cat.of (p.Fiber U) := rfl
+lemma pseudofunctor_obj (U : 𝒮) : c.pseudofunctor.obj ⟨op U⟩ = CategoryTheory.Cat.of (p.Fiber U) := rfl
 
 /-- The value of `c.pseudofunctor` at `f : V ⟶ U` is the pullback functor `f^*` of `c`. -/
 lemma pseudofunctor_map {V U : 𝒮} (f : V ⟶ U) :
-    (c.pseudofunctor.map (⟨f.op⟩ : (⟨op U⟩ : LocallyDiscrete 𝒮ᵒᵖ) ⟶ ⟨op V⟩)).toFunctor =
+    (c.pseudofunctor.map (⟨f.op⟩ : (⟨op U⟩ : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) ⟶ ⟨op V⟩)).toFunctor =
       c.pullbackFunctor f := rfl
 
 /-- **Stacks 02XO (2).** The component at `x` of the unitor of `c.pseudofunctor` is, in `𝒳`, the
 chosen lift of the identity at `x`. -/
 @[stacks 02XO "(2), for an arbitrary choice of pullbacks"]
-lemma pseudofunctor_mapId_hom_app (U : LocallyDiscrete 𝒮ᵒᵖ) (x : p.Fiber U.as.unop) :
-    Fiber.fiberInclusion.map ((c.pseudofunctor.mapId U).hom.toNatTrans.app x) =
+lemma pseudofunctor_mapId_hom_app (U : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) (x : p.Fiber U.as.unop) :
+    CategoryTheory.Functor.Fiber.fiberInclusion.map ((c.pseudofunctor.mapId U).hom.toNatTrans.app x) =
       c.map (𝟙 U.as.unop) x := by
   exact c.fiberInclusion_map_idIso_hom _ rfl x
 
@@ -316,9 +318,9 @@ lemma pseudofunctor_mapId_hom_app (U : LocallyDiscrete 𝒮ᵒᵖ) (x : p.Fiber 
 makes the triangle with the chosen lifts commute: followed by the chosen lifts of `γ` and of `φ`,
 it is the chosen lift of the composite. -/
 @[stacks 02XO "(1), for an arbitrary choice of pullbacks"]
-lemma pseudofunctor_mapComp_hom_app_fac {U V W : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W)
+lemma pseudofunctor_mapComp_hom_app_fac {U V W : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V) (γ : V ⟶ W)
     (x : p.Fiber U.as.unop) :
-    Fiber.fiberInclusion.map ((c.pseudofunctor.mapComp φ γ).hom.toNatTrans.app x) ≫
+    CategoryTheory.Functor.Fiber.fiberInclusion.map ((c.pseudofunctor.mapComp φ γ).hom.toNatTrans.app x) ≫
         c.map γ.as.unop (c.obj φ.as.unop x) ≫ c.map φ.as.unop x =
       c.map (φ ≫ γ).as.unop x := by
   exact c.compIso_hom_fac _ _ _ rfl x
@@ -326,10 +328,10 @@ lemma pseudofunctor_mapComp_hom_app_fac {U V W : LocallyDiscrete 𝒮ᵒᵖ} (φ
 /-- **Stacks 02XO (1), uniqueness.** The component at `x` of the compositor of `c.pseudofunctor` at
 `(φ, γ)` is the unique morphism of the fibre making the triangle with the chosen lifts commute. -/
 @[stacks 02XO "(1), uniqueness, for an arbitrary choice of pullbacks"]
-lemma pseudofunctor_mapComp_hom_app_unique {U V W : LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V)
+lemma pseudofunctor_mapComp_hom_app_unique {U V W : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ} (φ : U ⟶ V)
     (γ : V ⟶ W) (x : p.Fiber U.as.unop)
     (θ : c.obj (φ ≫ γ).as.unop x ⟶ c.obj γ.as.unop (c.obj φ.as.unop x))
-    (hθ : Fiber.fiberInclusion.map θ ≫ c.map γ.as.unop (c.obj φ.as.unop x) ≫
+    (hθ : CategoryTheory.Functor.Fiber.fiberInclusion.map θ ≫ c.map γ.as.unop (c.obj φ.as.unop x) ≫
         c.map φ.as.unop x = c.map (φ ≫ γ).as.unop x) :
     θ = (c.pseudofunctor.mapComp φ γ).hom.toNatTrans.app x := by
   have := c.isStronglyCartesian_map_comp_map γ.as.unop φ.as.unop (φ ≫ γ).as.unop rfl x
@@ -348,11 +350,11 @@ there is a unique isomorphism `α_{g,f} : (f ∘ g)^* ≅ g^* ∘ f^*` of functo
 pullbacks"]
 theorem existsUnique_compIso {W V U : 𝒮} (g : W ⟶ V) (f : V ⟶ U) :
     ∃! α : c.pullbackFunctor (g ≫ f) ≅ c.pullbackFunctor f ⋙ c.pullbackFunctor g,
-      ∀ y : p.Fiber U, Fiber.fiberInclusion.map (α.hom.app y) ≫ c.map g (c.obj f y) ≫
+      ∀ y : p.Fiber U, CategoryTheory.Functor.Fiber.fiberInclusion.map (α.hom.app y) ≫ c.map g (c.obj f y) ≫
         c.map f y = c.map (g ≫ f) y := by
   refine ⟨c.pullbackFunctorCompIso g f, fun y => c.objCompIso_hom_fac g f y, fun α hα => ?_⟩
   ext y
-  exact congrArg Fiber.fiberInclusion.map <| fiber_hom_ext_of_cartesian (g ≫ f)
+  exact congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map <| fiber_hom_ext_of_cartesian (g ≫ f)
     (c.map g (c.obj f y) ≫ c.map f y) inferInstance (α.hom.app y)
     ((c.pullbackFunctorCompIso g f).hom.app y) ((hα y).trans (c.objCompIso_hom_fac g f y).symm)
 
@@ -364,10 +366,10 @@ end ChoiceOfPullbacks
 every `f : V ⟶ U` and every `x` over `U`, is a choice of pullbacks: every morphism lying over `f`
 is strongly cartesian over `f` (`IsFiberedInGroupoids.isStronglyCartesian_homLift`). -/
 noncomputable def ChoiceOfPullbacks.ofIsFiberedInGroupoids {p : 𝒳 ⥤ 𝒮}
-    (hp : p.IsFiberedInGroupoids) (obj : ∀ {V U : 𝒮} (_f : V ⟶ U), p.Fiber U → p.Fiber V)
+    (hp : (IsFiberedInGroupoids p)) (obj : ∀ {V U : 𝒮} (_f : V ⟶ U), p.Fiber U → p.Fiber V)
     (map : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), (obj f x).val ⟶ x.val)
     (isHomLift : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), p.IsHomLift f (map f x)) :
-    p.ChoiceOfPullbacks where
+    (ChoiceOfPullbacks p) where
   obj f x := obj f x
   map f x := map f x
   isStronglyCartesian f x :=
@@ -392,16 +394,17 @@ and compositor are characterised by `ChoiceOfPullbacks.pseudofunctor_mapId_hom_a
 @[stacks 003V "the equivalence (1) ⇔ (2), every morphism strongly cartesian, and the \
 groupoid-valued pseudofunctor of Lemma 02XO attached to any choice of lifts"]
 theorem isFiberedInGroupoids_iff_and_isStronglyCartesian_and_isGroupoid (p : 𝒳 ⥤ 𝒮) :
-    (p.IsFiberedInGroupoids ↔ p.IsFibered ∧ ∀ S, IsGroupoid (p.Fiber S)) ∧
-      ∀ hp : p.IsFiberedInGroupoids,
+    ((IsFiberedInGroupoids p) ↔ p.IsFibered ∧ ∀ S, CategoryTheory.IsGroupoid (p.Fiber S)) ∧
+      ∀ hp : (IsFiberedInGroupoids p),
         (∀ {x y : 𝒳} (φ : y ⟶ x), p.IsStronglyCartesian (p.map φ) φ) ∧
         ∀ (obj : ∀ {V U : 𝒮} (_f : V ⟶ U), p.Fiber U → p.Fiber V)
           (map : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), (obj f x).val ⟶ x.val)
           (isHomLift : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), p.IsHomLift f (map f x))
-          (U : LocallyDiscrete 𝒮ᵒᵖ),
-          IsGroupoid
+          (U : CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ),
+          CategoryTheory.IsGroupoid
             ((ChoiceOfPullbacks.ofIsFiberedInGroupoids hp obj map isHomLift).pseudofunctor.obj U) :=
   ⟨IsFiberedInGroupoids.iff_isFibered_and_fiber_isGroupoid, fun hp =>
     ⟨fun φ => hp.isStronglyCartesian φ, fun _ _ _ U => hp.fiber_isGroupoid U.as.unop⟩⟩
 
 end CategoryTheory.Functor
+end Stacks

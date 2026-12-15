@@ -46,21 +46,23 @@ algebra and `ψ` sends the variables to `s₀, …, sᵣ`.
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS X.obj X.property)
 
 /-- **The nonvanishing locus of a read global section is compatible with base change.** -/
-theorem mem_nonvanishingLocus_pointGlobalSection_iff (hM : M.IsQuasicoherentOnSite)
+theorem mem_nonvanishingLocus_pointGlobalSection_iff (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {T T' : BigFppfOver B S hS} (h : T' ⟶ T) (k : representedAlgebraicSpace B S hS T ⟶ X)
     (k' : representedAlgebraicSpace B S hS T' ⟶ X) (e : representedMap B S hS h ≫ k = k')
     (σ : (globalSectionsFunctor.{u + 1, u, u, u}
@@ -106,7 +108,7 @@ def IsGeneratedReading (T : BigFppfOver B S hS) (k : representedAlgebraicSpace B
 
 /-- **Having no common zero is compatible with base change**: along `h ≫ k` it holds at a point
 of `T'` exactly when it holds along `k` at its image. -/
-theorem isGeneratedReading_comp_iff (hM : M.IsQuasicoherentOnSite) {T T' : BigFppfOver B S hS}
+theorem isGeneratedReading_comp_iff (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {T T' : BigFppfOver B S hS}
     (h : T' ⟶ T) (k : representedAlgebraicSpace B S hS T ⟶ X)
     (k' : representedAlgebraicSpace B S hS T' ⟶ X) (e : representedMap B S hS h ≫ k = k') :
     IsGeneratedReading B S hS M s T' k' ↔
@@ -130,14 +132,14 @@ theorem representedMap_comp_sectionPoint {T T' : BigFppfOver B S hS} (h : T' ⟶
 
 /-- **The subfunctor of the scheme points of `X` at which the read sections of `s` have no common
 zero.** -/
-def sectionsGenerationSubfunctor (hM : M.IsQuasicoherentOnSite) : Subfunctor X.obj where
+def sectionsGenerationSubfunctor (hM : (SheafOfModules.IsQuasicoherentOnSite M)) : Subfunctor X.obj where
   obj T := {x | IsGeneratedReading B S hS M s T.unop (sectionPoint B S hS x)}
   map f x hx := (isGeneratedReading_comp_iff B S hS M s hM f.unop _ _
     (representedMap_comp_sectionPoint B S hS f.unop x)).2 fun _ => hx _
 
 /-- A section `x` of `X` over `T` lies in the generation subfunctor exactly when the read sections
 of `s` along its scheme point have no common zero on `T`. -/
-theorem mem_sectionsGenerationSubfunctor_iff (hM : M.IsQuasicoherentOnSite)
+theorem mem_sectionsGenerationSubfunctor_iff (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {T : BigFppfOver B S hS} (x : X.obj.obj (op T)) :
     x ∈ (sectionsGenerationSubfunctor B S hS M s hM).obj (op T) ↔
       IsGeneratedReading B S hS M s T (sectionPoint B S hS x) :=
@@ -158,7 +160,7 @@ theorem isOpen_iUnion_nonvanishingLocus_pointGlobalSection (T : BigFppfOver B S 
 
 /-- **The preimage of the generation subfunctor along a scheme point is the open subscheme where
 the read sections have no common zero.** -/
-theorem range_yoneda_map_eq_preimage_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentOnSite)
+theorem range_yoneda_map_eq_preimage_sectionsGenerationSubfunctor (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {A : BigFppfOver B S hS} (q : yoneda.obj A ⟶ X.obj) {b : BigFppfOver B S hS} (i : b ⟶ A)
     (hirange : Set.range ((BigFppfOver.toScheme B S hS).map i) =
       ⋃ j, Stacks.Ample.nonvanishingLocus
@@ -194,16 +196,16 @@ theorem range_yoneda_map_eq_preimage_sectionsGenerationSubfunctor (hM : M.IsQuas
     refine (hmem _).2 ?_
     rintro z ⟨y, rfl⟩
     refine hirange ▸ ⟨(BigFppfOver.toScheme B S hS).map g y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp]
     rfl
   · exact fun hf => hiuniv f ((hmem f).1 hf)
 
 include hinv in
 /-- The inclusion of the generation subfunctor is an open immersion. -/
-theorem isOpenImmersion_ι_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentOnSite) :
+theorem isOpenImmersion_ι_sectionsGenerationSubfunctor (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsOpenImmersion B S hS (sectionsGenerationSubfunctor B S hS M s hM).ι := by
   have hRI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative.of_exists fun A q => ?_
@@ -213,8 +215,8 @@ theorem isOpenImmersion_ι_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentO
   have hkey := range_yoneda_map_eq_preimage_sectionsGenerationSubfunctor B S hS M s hM q i
     hirange hiuniv
   have hmono : Mono i := inverseImage_isOpenImmersion_le_monomorphisms i hi
-  have hsq := Subfunctor.isPullback_fromPreimage (sectionsGenerationSubfunctor B S hS M s hM) q
-  have hiso := Subfunctor.isIso_lift hkey.le hkey.ge
+  have hsq := CategoryTheory.Subfunctor.isPullback_fromPreimage (sectionsGenerationSubfunctor B S hS M s hM) q
+  have hiso := CategoryTheory.Subfunctor.isIso_lift hkey.le hkey.ge
   refine ⟨b, Subfunctor.lift (yoneda.map i) hkey.le ≫
     (sectionsGenerationSubfunctor B S hS M s hM).fromPreimage q, i, ?_, hi⟩
   refine IsPullback.of_iso_pullback
@@ -226,7 +228,7 @@ theorem isOpenImmersion_ι_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentO
 
 /-- The generation subfunctor is a sheaf: having no common zero is local on the source, a covering
 sieve being jointly surjective on points. -/
-theorem isSheaf_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentOnSite) :
+theorem isSheaf_sectionsGenerationSubfunctor (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS)
       (sectionsGenerationSubfunctor B S hS M s hM).toFunctor := by
   rw [isSheaf_iff_isSheaf_of_type,
@@ -238,7 +240,7 @@ theorem isSheaf_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentOnSite) :
 
 include hinv in
 /-- **The generation subfunctor is an open subspace.** -/
-theorem isOpenSubspace_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentOnSite) :
+theorem isOpenSubspace_sectionsGenerationSubfunctor (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsOpenSubspace B S hS (sectionsGenerationSubfunctor B S hS M s hM) :=
   have hι := isOpenImmersion_ι_sectionsGenerationSubfunctor B S hS M s hinv hM
   ⟨IsAlgebraicSpace.of_relativelyRepresentable
@@ -247,3 +249,4 @@ theorem isOpenSubspace_sectionsGenerationSubfunctor (hM : M.IsQuasicoherentOnSit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

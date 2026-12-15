@@ -52,7 +52,7 @@ the heartbeat budget.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -31,7 +31,7 @@ part (3) of Stacks 02OS.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 universe u
 
@@ -50,9 +50,9 @@ theorem nonempty_pullback_iso_twistingSheaf_neg_one_of_tensor_iso_unit {T : Sche
     (M : T.Modules)
     (e : ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨T.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ T.presheaf (forget₂ CommRingCat RingCat)
-          T.ringCatIsSheaf⟩).obj M).obj (Stacks.Divisors.negativeTwist' D) ≅
+          (AlgebraicGeometry.Scheme.ringCatIsSheaf T)⟩).obj M).obj (Stacks.Divisors.negativeTwist' D) ≅
       _root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf
-        T.presheaf T.ringCatIsSheaf)) :
+        T.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T))) :
     Nonempty ((Scheme.Modules.pullback f).obj M ≅ twistingSheaf (reesGrading I) (-1)) := by
   set E : (AlgebraicGeometry.Proj (reesGrading I)).IdealSheafData :=
     (Scheme.IdealSheafData.ofIdealTop
@@ -60,56 +60,56 @@ theorem nonempty_pullback_iso_twistingSheaf_neg_one_of_tensor_iso_unit {T : Sche
   have hEc : Stacks.Divisors.IsEffectiveCartierDivisor E :=
     isEffectiveCartierDivisor_comap_toSpec_ofIdealTop I
   -- the ideal sheaf of `D` is invertible, so `D` is an effective Cartier divisor
-  have hN : Stacks.SheafOfModules.IsInvertible T.presheaf T.ringCatIsSheaf
+  have hN : Stacks.SheafOfModules.IsInvertible T.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T)
       (Stacks.Divisors.negativeTwist' D) :=
     (Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit _).mpr
       ⟨M, ⟨Stacks.SheafOfModules.tensorSheafBraiding _ _ _ _ ≪≫ e⟩⟩
   have hDc : Stacks.Divisors.IsEffectiveCartierDivisor D :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp hN
-  have hM : Stacks.SheafOfModules.IsInvertible T.presheaf T.ringCatIsSheaf M :=
+  have hM : Stacks.SheafOfModules.IsInvertible T.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T) M :=
     (Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit _).mpr ⟨_, ⟨e⟩⟩
-  have hMN : Stacks.SheafOfModules.IsInvertible T.presheaf T.ringCatIsSheaf
+  have hMN : Stacks.SheafOfModules.IsInvertible T.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf T)
       (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨T.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ T.presheaf (forget₂ CommRingCat RingCat)
-          T.ringCatIsSheaf⟩).obj M).obj (Stacks.Divisors.negativeTwist' D)) :=
+          (AlgebraicGeometry.Scheme.ringCatIsSheaf T)⟩).obj M).obj (Stacks.Divisors.negativeTwist' D)) :=
     have := hM
     have := hN
     Stacks.SheafOfModules.isInvertible_tensorSheaf _ _ _ _
   -- `[M] = -[𝓘_D]` in `Pic(T)`
-  have hsum : T.picardClass M hM + T.picardClass _ hN = 0 :=
-    (T.picardClass_tensorSheaf M _ hM hN hMN).trans ((T.picardClass_eq_zero_iff _ hMN).mpr ⟨e⟩)
-  have hclass : T.picardClass M hM = -T.picardClass _ hN := eq_neg_of_add_eq_zero_left hsum
+  have hsum : (AlgebraicGeometry.Scheme.picardClass T M hM) + (AlgebraicGeometry.Scheme.picardClass T _ hN) = 0 :=
+    ((AlgebraicGeometry.Scheme.picardClass_tensorSheaf T M _ hM hN hMN)).trans (((AlgebraicGeometry.Scheme.picardClass_eq_zero_iff T _ hMN)).mpr ⟨e⟩)
+  have hclass : (AlgebraicGeometry.Scheme.picardClass T M hM) = -(AlgebraicGeometry.Scheme.picardClass T) _ hN := eq_neg_of_add_eq_zero_left hsum
   -- pull back along `f`
   have hfM : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj (reesGrading I)).presheaf
-      (AlgebraicGeometry.Proj (reesGrading I)).ringCatIsSheaf ((Scheme.Modules.pullback f).obj M) :=
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.Proj (reesGrading I))) ((Scheme.Modules.pullback f).obj M) :=
     Stacks.RingedSpace.modulePullback_isInvertible_of f.toLRSHom.toShHom M hM
-  have hl : Stacks.SheafOfModules.pullbackPicardHom f (T.picardClass M hM) =
-      (AlgebraicGeometry.Proj (reesGrading I)).picardClass
-        ((Scheme.Modules.pullback f).obj M) hfM :=
+  have hl : Stacks.SheafOfModules.pullbackPicardHom f ((AlgebraicGeometry.Scheme.picardClass T M hM)) =
+      (AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (reesGrading I))
+        ((Scheme.Modules.pullback f).obj M) hfM) :=
     Stacks.SheafOfModules.pullbackPicardHom_picardClass f M hM
-  have hr : Stacks.SheafOfModules.pullbackPicardHom f (-T.picardClass _ hN) =
-      -(AlgebraicGeometry.Proj (reesGrading I)).picardClass
+  have hr : Stacks.SheafOfModules.pullbackPicardHom f (-(AlgebraicGeometry.Scheme.picardClass T) _ hN) =
+      -(AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (reesGrading I)))
         (Stacks.Divisors.negativeTwist' E) (Stacks.Hilbert.isInvertible_negativeTwist' E hEc) :=
     (map_neg _ _).trans (congrArg Neg.neg
       ((Stacks.SheafOfModules.pullbackPicardHom_picardClass f _ hN).trans
         (Stacks.Hilbert.pullbackPicardClass_negativeTwist' f D E hD hDc hEc)))
-  have h1 : (AlgebraicGeometry.Proj (reesGrading I)).picardClass
-      ((Scheme.Modules.pullback f).obj M) hfM =
-      -(AlgebraicGeometry.Proj (reesGrading I)).picardClass
+  have h1 : (AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (reesGrading I))
+      ((Scheme.Modules.pullback f).obj M) hfM) =
+      -(AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (reesGrading I)))
         (Stacks.Divisors.negativeTwist' E) (Stacks.Hilbert.isInvertible_negativeTwist' E hEc) :=
     hl.symm.trans ((congrArg (Stacks.SheafOfModules.pullbackPicardHom f) hclass).trans hr)
   -- `-[𝓘_E] = [𝒪(E)] = [𝒪(-1)]`
   have := hEc
-  have h3 : (AlgebraicGeometry.Proj (reesGrading I)).picardClass
-      (Stacks.Divisors.negativeTwist' E) (Stacks.Hilbert.isInvertible_negativeTwist' E hEc) =
+  have h3 : (AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (reesGrading I))
+      (Stacks.Divisors.negativeTwist' E) (Stacks.Hilbert.isInvertible_negativeTwist' E hEc)) =
       -Stacks.Divisors.picardClass E :=
     Stacks.Divisors.negativeTwistPicardClass_eq_neg E
   have h4 : Stacks.Divisors.picardClass E =
-      (AlgebraicGeometry.Proj (reesGrading I)).picardClass (twistingSheaf (reesGrading I) (-1))
-        (isInvertible_blowUpTwist I (-1)) :=
-    ((AlgebraicGeometry.Proj (reesGrading I)).picardClass_eq_iff _ _ _ _).mpr
+      (AlgebraicGeometry.Scheme.picardClass (AlgebraicGeometry.Proj (reesGrading I)) (twistingSheaf (reesGrading I) (-1))
+        (isInvertible_blowUpTwist I (-1))) :=
+    ((AlgebraicGeometry.Scheme.picardClass_eq_iff (AlgebraicGeometry.Proj (reesGrading I)) _ _ _ _)).mpr
       ⟨invertibleSheafComapToSpecIsoTwistingSheafNegOne I⟩
-  exact ((AlgebraicGeometry.Proj (reesGrading I)).picardClass_eq_iff _ _ _ _).mp
+  exact ((AlgebraicGeometry.Scheme.picardClass_eq_iff (AlgebraicGeometry.Proj (reesGrading I)) _ _ _ _)).mp
     (h1.trans ((congrArg Neg.neg h3).trans ((neg_neg _).trans h4)))
 
 end Stacks.Blowup

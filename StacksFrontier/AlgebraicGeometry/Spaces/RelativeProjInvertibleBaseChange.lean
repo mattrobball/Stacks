@@ -49,7 +49,8 @@ over `X` are compatible with further base change to `X'` (`pointEquivProjOver_co
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -66,6 +67,7 @@ open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -219,7 +221,7 @@ theorem preimage_clauseThree_coveringOpen_eq_top {T : BigFppfOver s.site s.base 
       (toGradedPowerMap ψ).coveringOpen).obj (op T)) :
     (BigFppfOver.toScheme s.site s.base s.containsBase).map t ⁻¹ᵁ
       (toGradedPowerMap (clauseThreeTwisting ψ g f' g' hsq)).coveringOpen = ⊤ := by
-  rw [clauseThree_coveringOpen, ← Scheme.Hom.comp_preimage, ← Functor.map_comp]
+  rw [clauseThree_coveringOpen, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← Functor.map_comp]
   exact top_unique fun y _ => (mem_subspaceOfOpens_iff _ _ _ X _ _).1 ht y
 
 /-- The point `r_{ℒ,ψ} ∘ w` of `P` over a test scheme `w : T ⟶ U(ψ)` lies over `f ∘ w`. -/
@@ -300,18 +302,18 @@ theorem clauseThree_morphism {T : BigFppfOver s.site s.base s.containsBase} (t :
           ⟨u, hu⟩).property.trans ?_
       refine (liftOfPreimageEqTop_ι _ _
         (s.relativeProjPoints.preimage_coveringOpen_pullback_eq_top ψ g' t ht)).symm.trans ?_
-      refine (congrArg (lX ≫ ·) (Scheme.homOfLE_ι _ hleX).symm).trans ?_
+      refine (congrArg (lX ≫ ·) (AlgebraicGeometry.Scheme.homOfLE_ι _ hleX).symm).trans ?_
       refine (congrArg (fun k => lX ≫ _ ≫ k) ((Category.comp_id _).symm.trans e1.symm)).trans ?_
       exact (congrArg (lX ≫ ·) (Category.assoc _ _ _).symm).trans (Category.assoc _ _ _).symm
   have hl : lX ≫ ((BigFppfOver.toScheme s.site s.base s.containsBase).obj X').homOfLE hleX =
       lY ≫ ((BigFppfOver.toScheme s.site s.base s.containsBase).obj X').homOfLE hleY :=
     (cancel_mono (toGradedPowerMap C).coveringOpen.ι).1
-      ((Category.assoc _ _ _).trans ((congrArg (lX ≫ ·) (Scheme.homOfLE_ι _ hleX)).trans
+      ((Category.assoc _ _ _).trans ((congrArg (lX ≫ ·) (AlgebraicGeometry.Scheme.homOfLE_ι _ hleX)).trans
         ((liftOfPreimageEqTop_ι _ _
           (s.relativeProjPoints.preimage_coveringOpen_pullback_eq_top ψ g' t ht)).trans
           ((liftOfPreimageEqTop_ι _ _
             (preimage_clauseThree_coveringOpen_eq_top ψ g f' g' hsq t ht)).symm.trans
-            ((congrArg (lY ≫ ·) (Scheme.homOfLE_ι _ hleY)).symm.trans
+            ((congrArg (lY ≫ ·) (AlgebraicGeometry.Scheme.homOfLE_ι _ hleY)).symm.trans
               (Category.assoc _ _ _).symm)))))
   refine hY.trans ?_
   refine (congrArg (· ≫ _) hσ).trans ?_
@@ -364,7 +366,7 @@ theorem clauseThree_descentIncl_comp :
           (s.quadrupleRestriction.restrict g' f (yoneda.map f' ≫ g) hsq.symm)
           (ψ.pullback ((BigFppfOver.toScheme s.site s.base s.containsBase).map g')))
         (baseDescent_clauseThreeTwisting ψ g f' g' hsq) :=
-  Scheme.homOfLE_homOfLE _ _ _
+  AlgebraicGeometry.Scheme.homOfLE_homOfLE _ _ _
 
 /-- **`j^*r_{ℒ,ψ}^*(⨁_d 𝒪(d)) ≅ r_{ℒ',ψ'}^*(⨁_d 𝒪'(d))`**, the canonical identification through
 which clause (3) compares `θ'` with `θ`: the pseudofunctoriality of the inverse image along
@@ -819,3 +821,4 @@ theorem tag0D2Z :
 end Tag
 
 end AlgebraicGeometry.Space.RelativeProjSituation
+end Stacks

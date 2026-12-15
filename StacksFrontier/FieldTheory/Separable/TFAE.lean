@@ -191,7 +191,7 @@ subset `s` of `K` the set of `p`-th powers of elements of `s` is `k`-linearly in
 @[stacks 030W "Stated for the exponential characteristic, so that characteristic zero is the case
   `p = 1`, where all four conditions hold; the source assumes `p > 0`. Condition (2) quantifies over
   arbitrary, not just finite, linearly independent subsets. See the module docstring."]
-public theorem Algebra.isTranscendentalSeparable_tfae (k K : Type*) [Field k] [Field K]
+public theorem _root_.Stacks.Algebra.isTranscendentalSeparable_tfae (k K : Type*) [Field k] [Field K]
     [Algebra k K] (p : ℕ) [ExpChar k p] :
     List.TFAE
       [Algebra.IsTranscendentalSeparable k K,

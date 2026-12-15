@@ -27,9 +27,10 @@ objects. This is condition (2) of the versality criterion of [Stacks, Tag 06IU].
 * [Stacks Project, Tag 07YM](https://stacks.math.columbia.edu/tag/07YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -39,9 +40,9 @@ universe u
 
 section ObjectBaseLift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {F : Type u} [Category.{u} F] (p : F ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {F : Type u} [Category.{u} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   {Λ A k : Type u} [CommRing Λ] [CommRing A] [Field k]
   [Algebra Λ A] [Algebra Λ k] [Algebra A k]
   (iΛ : Spec (CommRingCat.of Λ) ⟶ S) [Mono iΛ]
@@ -199,3 +200,4 @@ end ObjectBaseLift
 end Deformation.Artin
 
 end
+end Stacks

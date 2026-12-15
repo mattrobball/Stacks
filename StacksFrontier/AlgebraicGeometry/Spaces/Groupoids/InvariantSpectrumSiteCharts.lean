@@ -38,28 +38,30 @@ the category of algebraic spaces.
 * [Stacks Project, Tag 0DUR](https://stacks.math.columbia.edu/tag/0DUR)
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids Stacks.Morphisms
 open AlgebraicGeometry.GroupoidScheme
 
 noncomputable section
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An étale, jointly surjective family of morphisms of the site generates a covering sieve. -/
 theorem generate_ofArrows_mem_topology_of_etale {X : BigFppfOver B S hS} {ι : Type*}
     (Z : ι → BigFppfOver B S hS) (u : ∀ i, Z i ⟶ X)
-    (he : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (u i)))
+    (he : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (u i)))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj X,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (u i)).base) :
     Sieve.generate (Presieve.ofArrows Z u) ∈ BigFppfOver.topology B S hS X :=
   BigFppfOver.sieve_generate_ofArrows_mem_topology Z u
-    ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
       ⟨hsurj, fun i => have := he i; ⟨inferInstance, inferInstance⟩⟩)
 
 /-! ### The invariant spectrum on the site -/
@@ -67,8 +69,8 @@ theorem generate_ofArrows_mem_topology_of_etale {X : BigFppfOver B S hS} {ι : T
 /-- **The invariant spectrum of a groupoid scheme with affine object scheme lies in every big
 fppf site containing the object scheme**: it is no larger than the object scheme, the invariant
 ring being a subring of its global functions. -/
-theorem contains_spec_invariantRing_of_contains (G : GroupoidScheme S) [IsAffine G.objects.left]
-    (hU : B.Contains G.objects.left) : B.Contains (Spec (.of (invariantRing G))) := by
+theorem contains_spec_invariantRing_of_contains (G : GroupoidScheme S) [AlgebraicGeometry.IsAffine G.objects.left]
+    (hU : B.Contains G.objects.left) : B.Contains (AlgebraicGeometry.Spec (.of (invariantRing G))) := by
   refine lt_of_le_of_lt ?_ hU
   rw [Scheme.size_Spec, Scheme.size_of_isAffine G.objects.left]
   exact max_le_max le_rfl (Cardinal.mk_le_of_injective Subtype.val_injective)
@@ -77,8 +79,8 @@ section Realization
 
 variable (hS) (G : GroupoidScheme S) (hU : B.Contains G.objects.left)
   (hR : B.Contains G.arrows.left)
-  (σ : Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
-  (hM : B.Contains (Spec (.of (invariantRing G))))
+  (σ : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
+  (hM : B.Contains (AlgebraicGeometry.Spec (.of (invariantRing G))))
 
 /-- The source map of `G`, on the site. -/
 abbrev sourceSite : schemeSiteObject B hS hR ⟶ schemeSiteObject B hS hU :=
@@ -108,7 +110,7 @@ theorem sourceSite_comp_quotientSite :
 
 /-- **`φ : U ⟶ M` is a categorical quotient among the objects of the site**, because it is one in
 the category of all schemes. -/
-theorem isSiteCategoricalQuotient_quotientSite [IsAffine G.objects.left] [IsAffine G.arrows.left]
+theorem isSiteCategoricalQuotient_quotientSite [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
     [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left] :
     IsSiteCategoricalQuotient (sourceSite hS G hU hR) (targetSite hS G hU hR)
       (quotientSite hS G hU σ hσ hM) :=
@@ -121,11 +123,11 @@ end Realization
 
 section Chart
 
-variable {G : GroupoidScheme S} [IsAffine G.objects.left] [IsAffine G.arrows.left]
+variable {G : GroupoidScheme S} [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
   (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-  (σ : Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
-  (hM : B.Contains (Spec (.of (invariantRing G))))
+  (σ : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
+  (hM : B.Contains (AlgebraicGeometry.Spec (.of (invariantRing G))))
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
   (ψ : yoneda.obj (schemeSiteObject B hS hU) ⟶ Y)
   (hψ : yoneda.map (sourceSite hS G hU hR) ≫ ψ = yoneda.map (targetSite hS G hU hR) ≫ ψ)
@@ -139,13 +141,13 @@ through `b : U'' ⟶ W`, and `b` is a categorical quotient among the objects of 
 morphisms `R'' ⟶ U''`. -/
 theorem exists_siteChart
     (hv : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) v)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) v)
     [_root_.AlgebraicGeometry.IsSeparated ((siteToOver B hS).obj V).hom]
     (u' : (BigFppfOver.toScheme B S hS).obj (twistedObject hU hY ψ v)) :
     ∃ (W U'' R'' : BigFppfOver B S hS) (e : W ⟶ invariantSpectrumSite hS G σ hM) (k : W ⟶ V)
       (a : U'' ⟶ schemeSiteObject B hS hU) (b : U'' ⟶ W) (j : U'' ⟶ twistedObject hU hY ψ v)
       (s'' t'' : R'' ⟶ U''),
-      Etale ((BigFppfOver.toScheme B S hS).map e) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map e) ∧
         IsPullback ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b)
           ((BigFppfOver.toScheme B S hS).map (quotientSite hS G hU σ hσ hM))
           ((BigFppfOver.toScheme B S hS).map e) ∧
@@ -154,7 +156,7 @@ theorem exists_siteChart
         u' ∈ Set.range ((BigFppfOver.toScheme B S hS).map j).base := by
   classical
   let D := twistedBaseChangeOfSpace hU hR hY ψ hψ v
-  have : Etale D.proj.left := etale_twistedBaseChangeOfSpace_proj hU hR hY ψ hψ v hv
+  have : AlgebraicGeometry.Etale D.proj.left := etale_twistedBaseChangeOfSpace_proj hU hR hY ψ hψ v hv
   have : _root_.AlgebraicGeometry.IsSeparated D.proj.left :=
     isSeparated_twistedBaseChangeOfSpace_proj hU hR hY ψ hψ v
   obtain ⟨G'', ι, e₀, k₀, hGo, hGa, hGs, hGt, hιo, hιa, he₀, hpb, hk₀, hk₀S, hu'⟩ :=
@@ -165,7 +167,7 @@ theorem exists_siteChart
   have hR'' : B.Contains G''.arrows.left :=
     BigFppfSite.contains_of_isOpenImmersion B ι.mapArrows.left
       (contains_twistedArrows hU hR hY ψ v)
-  have hW : B.Contains (Spec (.of (invariantRing G''))) :=
+  have hW : B.Contains (AlgebraicGeometry.Spec (.of (invariantRing G''))) :=
     BigFppfSite.contains_of_locallyOfFinitePresentation B e₀ hM
   have hσ'' : objectsToInvariantSpectrum G'' ≫ e₀ ≫ σ = G''.objects.hom := by
     rw [← Category.assoc, ← hpb.w, Category.assoc, hσ]
@@ -195,7 +197,7 @@ end Chart
 /-! ### Agreement on an affine object étale over `M` -/
 
 /-- A morphism of schemes with affine source is separated. -/
-private theorem isSeparated_of_isAffine_source {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine X] :
+private theorem isSeparated_of_isAffine_source {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine X] :
     _root_.AlgebraicGeometry.IsSeparated f := by
   have : _root_.AlgebraicGeometry.IsSeparated (f ≫ terminal.from Y) := by
     rw [Subsingleton.elim (f ≫ terminal.from Y) (terminal.from X)]
@@ -204,20 +206,20 @@ private theorem isSeparated_of_isAffine_source {X Y : Scheme.{u}} (f : X ⟶ Y) 
 
 section Overlap
 
-variable (hS) {G : GroupoidScheme S} [IsAffine G.objects.left] [IsAffine G.arrows.left]
+variable (hS) {G : GroupoidScheme S} [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left]
   [IsFiniteLocallyFree G.source.left] [IsFiniteLocallyFree G.target.left]
   (hU : B.Contains G.objects.left) (hR : B.Contains G.arrows.left)
-  (σ : Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
-  (hM : B.Contains (Spec (.of (invariantRing G))))
+  (σ : AlgebraicGeometry.Spec (.of (invariantRing G)) ⟶ S) (hσ : objectsToInvariantSpectrum G ≫ σ = G.objects.hom)
+  (hM : B.Contains (AlgebraicGeometry.Spec (.of (invariantRing G))))
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- The algebraic space represented by `M`. -/
 theorem isAlgebraicSpace_invariantSpectrumSite :
     IsAlgebraicSpace B S hS (yoneda.obj (invariantSpectrumSite hS G σ hM)) :=
   isAlgebraicSpace_yoneda B S hS _
 
-omit [IsAffine G.objects.left] [IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
+omit [AlgebraicGeometry.IsAffine G.objects.left] [AlgebraicGeometry.IsAffine G.arrows.left] [IsFiniteLocallyFree G.source.left]
   [IsFiniteLocallyFree G.target.left] in
 /-- The morphism of representable presheaves induced by `φ : U ⟶ M` coequalizes those induced by
 the source and target maps of `G`. -/
@@ -232,8 +234,8 @@ include hR in
 `AlgebraicGeometry.Space.exists_siteChart` for `Y = M` and `V = Z`; on each chart the two morphisms
 agree by uniqueness against algebraic spaces, and the charts form an étale covering of `Z`. -/
 theorem eq_of_twistedToAux_comp_eq (Z : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)] (ζ : Z ⟶ invariantSpectrumSite hS G σ hM)
-    (hζ : Etale ((BigFppfOver.toScheme B S hS).map ζ)) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)] (ζ : Z ⟶ invariantSpectrumSite hS G σ hM)
+    (hζ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ζ)) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) (α₁ α₂ : yoneda.obj Z ⟶ Y)
     (h : yoneda.map (twistedToAux hU (isAlgebraicSpace_invariantSpectrumSite hS σ hM)
         (yoneda.map (quotientSite hS G hU σ hσ hM)) (yoneda.map ζ)) ≫ α₁ =
@@ -245,18 +247,18 @@ theorem eq_of_twistedToAux_comp_eq (Z : BigFppfOver B S hS)
   set hYM := isAlgebraicSpace_invariantSpectrumSite hS σ hM
   set φs := quotientSite hS G hU σ hσ hM
   have hvM : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map ζ) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ ζ).2 hζ
-  have : IsAffine ((siteToOver B hS).obj Z).left :=
-    ‹IsAffine ((BigFppfOver.toScheme B S hS).obj Z)›
+  have : AlgebraicGeometry.IsAffine ((siteToOver B hS).obj Z).left :=
+    ‹AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)›
   have := isSeparated_of_isAffine_source ((siteToOver B hS).obj Z).hom
   have hpbZ := (Functor.relativelyRepresentable.of_diag hYM.diagonal_representable
     (yoneda.map ζ)).isPullback_of_map φs
   have hpbS := hpbZ.map (BigFppfOver.toScheme B S hS)
-  have hsurjφ : Surjective ((BigFppfOver.toScheme B S hS).map φs) :=
+  have hsurjφ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map φs) :=
     ⟨surjective_objectsToInvariantSpectrum G⟩
-  have hsurjAux : Surjective ((BigFppfOver.toScheme B S hS).map
+  have hsurjAux : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map
       (twistedToAux hU hYM (yoneda.map φs) (yoneda.map ζ))) :=
     MorphismProperty.of_isPullback hpbS.flip hsurjφ
   choose u' hu' using fun z => hsurjAux.surj z
@@ -270,16 +272,16 @@ theorem eq_of_twistedToAux_comp_eq (Z : BigFppfOver B S hS)
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, Functor.map_comp]
     exact (hpb z).w
-  have hket : ∀ z, Etale ((BigFppfOver.toScheme B S hS).map (k z)) := fun z =>
-    MorphismProperty.of_postcomp (W := @Etale) (W' := @Etale) _ _ hζ
+  have hket : ∀ z, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (k z)) := fun z =>
+    MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale) (W' := @AlgebraicGeometry.Etale) _ _ hζ
       (by simpa only [← Functor.map_comp, hkζ z] using he z)
   have hksurj : ∀ z : (BigFppfOver.toScheme B S hS).obj Z,
       ∃ i, z ∈ Set.range ((BigFppfOver.toScheme B S hS).map (k i)).base := by
     intro z
     obtain ⟨x, hx⟩ := hrange z
     refine ⟨z, ((BigFppfOver.toScheme B S hS).map (b z)).base x, ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hbk z, Functor.map_comp,
-      Scheme.Hom.comp_apply, hx, hu' z]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hbk z, Functor.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hx, hu' z]
   refine hom_ext_of_cover B S hS hY.isSheaf Z W k
     (generate_ofArrows_mem_topology_of_etale W k hket hksurj) fun z => ?_
   refine (hq z).hom_ext hY ?_
@@ -295,3 +297,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

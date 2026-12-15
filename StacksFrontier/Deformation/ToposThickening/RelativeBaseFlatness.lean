@@ -26,10 +26,11 @@ square is supplied from flatness over the base.
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor
   commRingImageAdjunction)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
@@ -127,3 +128,4 @@ theorem isFlat_restrictScalars_relBaseRight_iff [X'.J.HasSheafCompose (forget Co
 end Deformation.ToposThickening
 
 end
+end Stacks

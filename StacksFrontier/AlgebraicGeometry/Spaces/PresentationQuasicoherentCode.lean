@@ -23,15 +23,17 @@ transition `α : t^*𝓕 ⟶ s^*𝓕` is determined by finitely many sections of
   of finitely presented quasi-coherent `𝒪_F`-modules into a type of that cardinality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
   (P : Presentation B S hS F hF)
 
@@ -39,7 +41,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 abbrev FinitePresentationModules (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) :=
   {M : Modules.{u, u} B S hS F hF //
-    M.IsQuasicoherentOnSite ∧ SheafOfModules.IsFinitePresentationOnSite M}
+    (SheafOfModules.IsQuasicoherentOnSite M) ∧ SheafOfModules.IsFinitePresentationOnSite M}
 
 /-- The codes of the finitely presented quasi-coherent modules on the presenting scheme of a
 presentation. -/
@@ -65,10 +67,10 @@ def pullbackFinitePresentationModule {X Y : AlgebraicSpaces B S hS} (g : X ⟶ Y
 
 /-- A sigma type over a type of cardinality at most an infinite cardinal `c`, with fibres of
 cardinality at most `c`, has cardinality at most `c`. -/
-theorem _root_.Cardinal.mk_sigma_le_of_le {K : Type u} {X : K → Type u} {c : Cardinal.{u}}
+theorem _root_.Stacks.Cardinal.mk_sigma_le_of_le {K : Type u} {X : K → Type u} {c : Cardinal.{u}}
     (hc : ℵ₀ ≤ c) (hK : #K ≤ c) (hX : ∀ κ, #(X κ) ≤ c) : #(Σ κ, X κ) ≤ c := by
   rw [Cardinal.mk_sigma]
-  calc sum (fun κ => #(X κ)) ≤ sum (fun _ : K => c) := sum_le_sum _ _ hX
+  calc _root_.Cardinal.sum (fun κ => #(X κ)) ≤ _root_.Cardinal.sum (fun _ : K => c) := sum_le_sum _ _ hX
     _ = lift.{u} #K * lift.{u} c := sum_const _ _
     _ = #K * c := by simp
     _ ≤ c * c := by gcongr
@@ -76,7 +78,7 @@ theorem _root_.Cardinal.mk_sigma_le_of_le {K : Type u} {X : K → Type u} {c : C
 
 /-- Tuples of elements of a finitely generated module over a ring of cardinality at most an
 infinite cardinal `c` form a type of cardinality at most `c`. -/
-private theorem _root_.Cardinal.mk_fin_arrow_le_of_module_finite {A M : Type u} [Ring A]
+private theorem _root_.Stacks.Cardinal.mk_fin_arrow_le_of_module_finite {A M : Type u} [Ring A]
     [AddCommGroup M] [Module A M] [Module.Finite A M] {c : Cardinal.{u}} (hc : ℵ₀ ≤ c)
     (hA : #A ≤ c) (n : ℕ) : #(Fin n → M) ≤ c := by
   rw [show #(Fin n → M) = #M ^ (n : Cardinal) by simp]
@@ -105,8 +107,8 @@ theorem heq_of_heq_of_injective {K : Type*} {A : K → Type*} {X : K → Type*}
 /-- **The isomorphism classes of finitely presented quasi-coherent modules on an algebraic space
 with a presentation by affine schemes are at most `max ℵ₀ (max #𝒪(U) #𝒪(R))`.** -/
 theorem exists_code_of_presentation
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj P.U))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj P.R)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.U))
+    (hR : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.R)) :
     ∃ (ι : Type u) (_ : #ι ≤ max ℵ₀
         (max #(chartRing B S hS (yoneda.obj P.U) (isAlgebraicSpace_yoneda B S hS P.U)
             (idChart B S hS P.U))
@@ -153,11 +155,11 @@ theorem exists_code_of_presentation
         #(chartRing B S hS (yoneda.obj P.R) (isAlgebraicSpace_yoneda B S hS P.R)
           (idChart B S hS P.R)))
     refine Cardinal.mk_sigma_le_of_le hc ?_ fun κ => ?_
-    · exact (mk_subtype_le _).trans <| mk_sigma_nat_le hc fun n => mk_sigma_nat_le hc fun k =>
-        mk_fin_fin_le hc ((le_max_left _ _).trans (le_max_right _ _)) k n
+    · exact (mk_subtype_le _).trans <| Stacks.Cardinal.mk_sigma_nat_le hc fun n => Stacks.Cardinal.mk_sigma_nat_le hc fun k =>
+        Stacks.Cardinal.mk_fin_fin_le hc ((le_max_left _ _).trans (le_max_right _ _)) k n
     · have := module_finitePresentation_sections_of_isFinitePresentationOnSite (Ws κ).val
         (Ws κ).property.1 (Ws κ).property.2 (idChart B S hS P.R) hR
-      exact mk_fin_arrow_le_of_module_finite hc ((le_max_right _ _).trans (le_max_right _ _)) _
+      exact Stacks.Cardinal.mk_fin_arrow_le_of_module_finite hc ((le_max_right _ _).trans (le_max_right _ _)) _
   · intro M M' h
     have hκ : κ M = κ M' := congrArg Sigma.fst h
     obtain ⟨i⟩ := nonempty_iso_of_heq_transportedTransition
@@ -168,3 +170,4 @@ theorem exists_code_of_presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

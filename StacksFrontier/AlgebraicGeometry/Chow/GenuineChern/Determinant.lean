@@ -62,14 +62,14 @@ theorem firstChernClassCapChow_heq {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFi
 theorem isFiniteLocallyFreeOfRank_det {X : Scheme.{u}} (E : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Modules.exteriorPower E (r : ℤ)) 1 := by
-  simpa only [Nat.choose_self] using Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r r
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower E (r : ℤ)) 1 := by
+  simpa only [Nat.choose_self] using AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower E r r
 
 /-- The top exterior power of a module of constant rank is invertible. -/
 theorem isInvertible_det {X : Scheme.{u}} (E : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
     AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Modules.exteriorPower E (r : ℤ)) :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower E (r : ℤ)) :=
   have := isFiniteLocallyFreeOfRank_det E r
   isInvertible_of_isFiniteLocallyFreeOfRank_one _
 
@@ -81,12 +81,12 @@ theorem nonempty_det_tensor_iso {X : Scheme.{u}} {F E L : X.Modules} (i : F ⟶ 
     [hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] :
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
-          (Scheme.Modules.exteriorPower F ((m + 1 : ℕ) : ℤ))).obj
-        (Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ))) ≅
-      Scheme.Modules.exteriorPower E ((m + 2 : ℕ) : ℤ)) :=
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower F ((m + 1 : ℕ) : ℤ))).obj
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ))) ≅
+      AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 2 : ℕ) : ℤ)) :=
   ⟨@asIso _ _ _ _ _ (@Stacks.SheafOfModules.TopWedge.isIso_detComparison _ X.sheaf F E L
-    (_root_.SheafOfModules.algebras _ F) (_root_.SheafOfModules.algebras _ E)
-    (_root_.SheafOfModules.algebras _ L) i q w hS.exact hS.mono_f hS.epi_g (m + 1) 0 hF hL)⟩
+    (SheafOfModules.algebras _ F) (SheafOfModules.algebras _ E)
+    (SheafOfModules.algebras _ L) i q w hS.exact hS.mono_f hS.epi_g (m + 1) 0 hF hL)⟩
 
 /-- The first Chern class cap of an invertible module agrees with that of its first exterior
 power. -/
@@ -94,13 +94,13 @@ private theorem firstChernClassCapChow_exteriorPower_one {X : Scheme.{u}} (p : X
     [LocallyOfFiniteType p] (L : X.Modules) (d : ℤ)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ))]
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ))]
     (x : chowGroup C p (d + 1)) :
     firstChernClassCapChow C d p L x =
-      firstChernClassCapChow C d p (Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ)) x :=
+      firstChernClassCapChow C d p (AlgebraicGeometry.Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ)) x :=
   firstChernClassCapChow_congr C p d
-    (show L ≅ Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ) from
-      (_root_.SheafOfModules.algebras _ L).exteriorPowerOneIso.symm) x
+    (show L ≅ AlgebraicGeometry.Scheme.Modules.exteriorPower L ((1 : ℕ) : ℤ) from
+      (SheafOfModules.algebras _ L).exteriorPowerOneIso.symm) x
 
 /-- **The identity at `π^*α`, from a short exact sequence on the projective bundle.**  Let
 `0 ⟶ ℱ ⟶ π^*ℰ ⟶ 𝒪(1) ⟶ 0` be short exact on `𝐏(ℰ)` with `ℱ` of rank `m + 1`.  Additivity of the
@@ -115,7 +115,7 @@ private theorem firstChern_eq_firstChernClassCapChow_exteriorPower_bundle (H : T
       (k : ℤ) (α : chowGroup C sX k),
       haveI := isInvertible_det E (m + 1)
       firstChern E C sX (m + 1) k α =
-        firstChernClassCapChow C (k - 1) sX (Scheme.Modules.exteriorPower E ((m + 1 : ℕ) : ℤ))
+        firstChernClassCapChow C (k - 1) sX (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 : ℕ) : ℤ))
           (chowGroupCast C sX (by omega) α))
     {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (E : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 1 + 1)]
@@ -130,12 +130,12 @@ private theorem firstChern_eq_firstChernClassCapChow_exteriorPower_bundle (H : T
     (d : ℤ) (β : chowGroup C (bundleProj E ≫ sX) d) :
     haveI := isInvertible_det E (m + 1 + 1)
     haveI := isInvertible_pullback (bundleProj E)
-      (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
     firstChern ((Scheme.Modules.pullback (bundleProj E)).obj E) C (bundleProj E ≫ sX)
         (m + 1 + 1) d β =
       firstChernClassCapChow C (d - 1) (bundleProj E ≫ sX)
         ((Scheme.Modules.pullback (bundleProj E)).obj
-          (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ)))
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ)))
         (chowGroupCast C (bundleProj E ≫ sX) (by omega) β) := by
   have := isInvertible_det E (m + 1 + 1)
   have hL : AlgebraicGeometry.SheafOfModules.IsInvertible (bundle E).presheaf
@@ -148,17 +148,17 @@ private theorem firstChern_eq_firstChernClassCapChow_exteriorPower_bundle (H : T
   have := isInvertible_det (bundleTwist E) 1
   have := isInvertible_det ((Scheme.Modules.pullback (bundleProj E)).obj E) (m + 1 + 1)
   have := isInvertible_pullback (bundleProj E)
-    (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
   let π := bundleProj E
   have hadd := @firstChern_add_of_shortExact _ H HF HS (m + 1) _ (π ≫ sX) _
     (ShortComplex.mk f g w) hSE 1 hrF hπA hO _ β
   have hK' := @ih _ (π ≫ sX) _ F hrF _ β
   have hO' := firstChern_one (π ≫ sX) H (bundleTwist E) _ β
   obtain ⟨t⟩ := @nonempty_det_tensor_iso _ _ _ _ f g w hSE m hrF hO
-  have t' : Scheme.Modules.tensorObj (Scheme.Modules.exteriorPower F ((m + 1 : ℕ) : ℤ))
-      (Scheme.Modules.exteriorPower (bundleTwist E) ((1 : ℕ) : ℤ)) ≅
-      (Scheme.Modules.pullback π).obj (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ)) :=
-    t ≪≫ (Scheme.Modules.exteriorPowerPullbackIso π E _).symm
+  have t' : AlgebraicGeometry.Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.exteriorPower F ((m + 1 : ℕ) : ℤ))
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (bundleTwist E) ((1 : ℕ) : ℤ)) ≅
+      (Scheme.Modules.pullback π).obj (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ)) :=
+    t ≪≫ (AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso π E _).symm
   rw [show firstChern ((Scheme.Modules.pullback π).obj E) C (π ≫ sX) (m + 1 + 1) d β =
       firstChern (ShortComplex.mk f g w).X₂ C (π ≫ sX) (m + 1 + 1) d β from rfl, hadd, hK', hO',
     firstChernClassCapChow_exteriorPower_one (π ≫ sX) (bundleTwist E),
@@ -175,7 +175,7 @@ private theorem firstChern_eq_firstChernClassCapChow_exteriorPower_succ_succ (H 
       (k : ℤ) (α : chowGroup C sX k),
       haveI := isInvertible_det E (m + 1)
       firstChern E C sX (m + 1) k α =
-        firstChernClassCapChow C (k - 1) sX (Scheme.Modules.exteriorPower E ((m + 1 : ℕ) : ℤ))
+        firstChernClassCapChow C (k - 1) sX (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 : ℕ) : ℤ))
           (chowGroupCast C sX (by omega) α))
     {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (E : X.Modules)
     [hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (m + 1 + 1)]
@@ -183,7 +183,7 @@ private theorem firstChern_eq_firstChernClassCapChow_exteriorPower_succ_succ (H 
     haveI := isInvertible_det E (m + 1 + 1)
     firstChern E C sX (m + 1 + 1) k α =
       firstChernClassCapChow C (k - 1) sX
-        (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
         (chowGroupCast C sX (by omega) α) := by
   have := isInvertible_det E (m + 1 + 1)
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
@@ -208,7 +208,7 @@ private theorem firstChern_eq_firstChernClassCapChow_exteriorPower_succ_succ (H 
       τ hτ hL (m + 1) hπA
   have hT1 : (ShortComplex.mk (kernel.ι τ) τ (kernel.condition τ)).ShortExact :=
     { exact := ShortComplex.exact_kernel τ }
-  have := isInvertible_pullback π (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
+  have := isInvertible_pullback π (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
   obtain ⟨β, hβ⟩ : ∃ β, β = flatPullbackChow C (π ≫ sX) sX π rfl (m + 1 + 1 - 1) hd k
     (flatPullbackFactorsThroughRationalEquivalence_general C _ sX _ rfl _ hd k) α := ⟨_, rfl⟩
   have hbundle := firstChern_eq_firstChernClassCapChow_exteriorPower_bundle H HF HS m ih sX E
@@ -226,8 +226,8 @@ private theorem firstChern_eq_firstChernClassCapChow_exteriorPower_succ_succ (H 
       (chowGroupCast C sX (by omega) α))) ?_).trans
     (flatPullbackChow_firstChernClassCapChow_heq C (π ≫ sX) sX π rfl (m + 1 + 1 - 1) hd
       (fun k => flatPullbackFactorsThroughRationalEquivalence_general C _ sX _ rfl _ hd k)
-      (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
-      ((Scheme.Modules.pullback π).obj (Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ)))
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ))
+      ((Scheme.Modules.pullback π).obj (AlgebraicGeometry.Scheme.Modules.exteriorPower E ((m + 1 + 1 : ℕ) : ℤ)))
       (Iso.refl _) (k - 1) (chowGroupCast C sX (by omega) α) _
       (chowGroupCast_heq C _ _ _)).symm
   refine (chowGroupCast_heq C _ _ _).trans (HEq.trans ?_ (chowGroupCast_heq C _ _ _).symm)
@@ -244,7 +244,7 @@ theorem firstChern_eq_firstChernClassCapChow_exteriorPower (H : TopHalf C) (HF :
     (k : ℤ) (α : chowGroup C sX k),
     haveI := isInvertible_det E r
     firstChern E C sX r k α =
-      firstChernClassCapChow C (k - 1) sX (Scheme.Modules.exteriorPower E (r : ℤ))
+      firstChernClassCapChow C (k - 1) sX (AlgebraicGeometry.Scheme.Modules.exteriorPower E (r : ℤ))
         (chowGroupCast C sX (by omega) α) := by
   induction r using Nat.strong_induction_on with
   | _ r ih =>
@@ -252,11 +252,11 @@ theorem firstChern_eq_firstChernClassCapChow_exteriorPower (H : TopHalf C) (HF :
   have := isInvertible_det E r
   rcases r with _ | _ | m
   · -- rank zero: `⋀⁰ ℰ ≅ 𝒪_X`, whose first Chern class vanishes
-    have e0 : Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ) ≅ SheafOfModules.unit X.ringCatSheaf :=
-      (_root_.SheafOfModules.algebras _ E).exteriorPieceIso_zero
+    have e0 : AlgebraicGeometry.Scheme.Modules.exteriorPower E ((0 : ℕ) : ℤ) ≅ SheafOfModules.unit X.ringCatSheaf :=
+      (SheafOfModules.algebras _ E).exteriorPieceIso_zero
     have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
         (SheafOfModules.unit X.ringCatSheaf) := by
-      have := SheafOfModules.isFiniteLocallyFreeOfRank_unit X
+      have := AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit X
       exact isInvertible_of_isFiniteLocallyFreeOfRank_one _
     rw [firstChernClassCapChow_congr C sX (k - 1) e0]
     induction (chowGroupCast C sX (show k = k - 1 + 1 by omega) α) using

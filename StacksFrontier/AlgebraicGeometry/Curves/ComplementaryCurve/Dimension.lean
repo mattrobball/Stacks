@@ -62,20 +62,20 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 union of the ambient irreducible components not contained in that subscheme.** -/
 theorem coe_support_complementaryCurveIdeal_eq_iUnion
     (hnodal : HasAtWorstNodalSingularities k X) (I : X.IdealSheafData) :
-    ((complementaryCurveIdeal I).support : Set X) =
+    ((AlgebraicGeometry.complementaryCurveIdeal I).support : Set X) =
       ⋃ A : {A : Set X // A ∈ irreducibleComponents X ∧ ¬ A ⊆ (I.support : Set X)},
         (A.val : Set X) := by
   have hLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   set Zcomps := {A : Set X // A ∈ irreducibleComponents X ∧ ¬ A ⊆ (I.support : Set X)}
   have hcomponents : LocallyFinite (fun A : irreducibleComponents X => (A : Set X)) := by
-    simpa using locallyFinite_irreducibleComponents_image (𝟙 X)
+    simpa using AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X)
   have hUnionClosed : IsClosed (⋃ A : Zcomps, (A.val : Set X)) :=
-    (locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun A =>
+    (TopologicalSpace.locallyFinite_component_subfamily hcomponents _).isClosed_iUnion fun A =>
       isClosed_of_mem_irreducibleComponents A.val A.property.1
   have hSup : (↑(⨆ A : Zcomps, Closeds.closure A.val) : Set X) = ⋃ A : Zcomps, (A.val : Set X) :=
-    coe_iSup_closure_eq_iUnion_of_isClosed (fun A : Zcomps => A.val)
+    TopologicalSpace.coe_iSup_closure_eq_iUnion_of_isClosed (fun A : Zcomps => A.val)
       (fun A => isClosed_of_mem_irreducibleComponents A.val A.property.1) hUnionClosed
-  rw [show complementaryCurveIdeal I =
+  rw [show AlgebraicGeometry.complementaryCurveIdeal I =
     Scheme.IdealSheafData.vanishingIdeal (⨆ A : Zcomps, Closeds.closure A.val) from
       complementaryCurveIdeal_eq_union_irreducibleComponents hnodal I,
     Scheme.IdealSheafData.coe_support_vanishingIdeal, hSup]
@@ -83,18 +83,18 @@ theorem coe_support_complementaryCurveIdeal_eq_iUnion
 /-- **Every irreducible component of the closure of the complement of a closed subscheme of a
 one-dimensional equidimensional nodal curve has dimension one.** -/
 theorem topologicalKrullDim_irreducibleComponent_complementaryCurve_eq_one
-    (hXeq : Equidimensional X) (hXdim : topologicalKrullDim X = 1)
+    (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) (I : X.IdealSheafData)
-    (W : Set (complementaryCurve I)) (hW : W ∈ irreducibleComponents (complementaryCurve I)) :
+    (W : Set (AlgebraicGeometry.complementaryCurve I)) (hW : W ∈ irreducibleComponents (AlgebraicGeometry.complementaryCurve I)) :
     topologicalKrullDim W = 1 := by
   classical
   have hLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have hCS : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
   have hN : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have hNS : NoetherianSpace X := inferInstance
-  set ι := (complementaryCurveι I).base with hι
+  set ι := (AlgebraicGeometry.complementaryCurveι I).base with hι
   have hemb : Topology.IsEmbedding ι :=
-    (complementaryCurveι I).isClosedEmbedding.isEmbedding
+    (AlgebraicGeometry.complementaryCurveι I).isClosedEmbedding.isEmbedding
   have himg : IsIrreducible (ι '' W) := hW.1.image ι (by fun_prop)
   have hfin : {A : Set X | A ∈ irreducibleComponents X ∧
       ¬ A ⊆ (I.support : Set X)}.Finite :=
@@ -122,23 +122,23 @@ theorem topologicalKrullDim_irreducibleComponent_complementaryCurve_eq_one
 /-- **The closure of the complement of a closed subscheme of a one-dimensional equidimensional
 nodal curve is equidimensional.** -/
 theorem equidimensional_complementaryCurve
-    (hXeq : Equidimensional X) (hXdim : topologicalKrullDim X = 1)
+    (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) (I : X.IdealSheafData) :
-    Equidimensional (complementaryCurve I) :=
+    TopologicalSpace.Equidimensional (AlgebraicGeometry.complementaryCurve I) :=
   TopologicalSpace.Equidimensional.of_forall_topologicalKrullDim_eq fun W hW =>
     topologicalKrullDim_irreducibleComponent_complementaryCurve_eq_one hXeq hXdim hnodal I W hW
 
 /-- **The closure of the complement of a closed subscheme of a one-dimensional equidimensional
 nodal curve is one-dimensional, as soon as it is nonempty.** -/
 theorem topologicalKrullDim_complementaryCurve_eq_one
-    (hXeq : Equidimensional X) (hXdim : topologicalKrullDim X = 1)
+    (hXeq : TopologicalSpace.Equidimensional X) (hXdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) (I : X.IdealSheafData)
-    (hne : Nonempty (complementaryCurve I)) :
-    topologicalKrullDim (complementaryCurve I) = 1 := by
+    (hne : Nonempty (AlgebraicGeometry.complementaryCurve I)) :
+    topologicalKrullDim (AlgebraicGeometry.complementaryCurve I) = 1 := by
   obtain ⟨y⟩ := hne
   refine le_antisymm ?_ ?_
   · rw [← hXdim]
-    exact (complementaryCurveι I).isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le
+    exact (AlgebraicGeometry.complementaryCurveι I).isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le
   · rw [← topologicalKrullDim_irreducibleComponent_complementaryCurve_eq_one hXeq hXdim hnodal I
       (irreducibleComponent y) (irreducibleComponent_mem_irreducibleComponents y)]
     exact topologicalKrullDim_subspace_le _ _

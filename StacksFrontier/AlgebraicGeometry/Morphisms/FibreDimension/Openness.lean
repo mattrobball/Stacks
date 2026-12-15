@@ -44,29 +44,31 @@ transport lemmas are proved first and used by both results.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On affine schemes, the local dimension of a fibre is the relative dimension of the
 corresponding ring map. -/
 public lemma affine_fiberDimensionAt_eq {R T : CommRingCat.{u}}
-    (φ : R ⟶ T) (x : Spec T) :
-    topologicalKrullDimAt ((Spec.map φ).fiber (Spec.map φ x))
-        ((Spec.map φ).asFiber x) =
+    (φ : R ⟶ T) (x : AlgebraicGeometry.Spec T) :
+    topologicalKrullDimAt ((AlgebraicGeometry.Spec.map φ).fiber (AlgebraicGeometry.Spec.map φ x))
+        ((AlgebraicGeometry.Spec.map φ).asFiber x) =
       @Algebra.relativeDimensionAt R T _ _ φ.hom.toAlgebra x.asIdeal x.isPrime := by
   let _ := φ.hom.toAlgebra
-  rw [topologicalKrullDimAt_eq_of_homeomorph ((Spec.map φ).fiberHomeo _) _,
+  rw [topologicalKrullDimAt_eq_of_homeomorph ((AlgebraicGeometry.Spec.map φ).fiberHomeo _) _,
     Algebra.relativeDimensionAt]
   congr 1
-  exact Subtype.ext ((Spec.map φ).fiberι_asFiber x)
+  exact Subtype.ext ((AlgebraicGeometry.Spec.map φ).fiberι_asFiber x)
 
 /-- A subset is open if its preimage under each map of an open-immersion cover is open. -/
-private lemma isOpen_of_forall_isOpen_preimage_cover {X : Scheme.{u}} (𝒰 : X.OpenCover)
-    [∀ i, IsOpenImmersion (𝒰.f i)] {s : Set X} (h : ∀ i, IsOpen (𝒰.f i ⁻¹' s)) : IsOpen s := by
-  refine (isOpen_iff_of_cover (fun i ↦ IsOpenImmersion.isOpen_range (𝒰.f i))
+private lemma isOpen_of_forall_isOpen_preimage_cover {X : AlgebraicGeometry.Scheme.{u}} (𝒰 : X.OpenCover)
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (𝒰.f i)] {s : Set X} (h : ∀ i, IsOpen (𝒰.f i ⁻¹' s)) : IsOpen s := by
+  refine (isOpen_iff_of_cover (fun i ↦ AlgebraicGeometry.IsOpenImmersion.isOpen_range (𝒰.f i))
     (Set.iUnion_eq_univ_iff.mpr fun x ↦ ⟨𝒰.idx x, 𝒰.covers x⟩)).2 fun i ↦ ?_
   rw [(𝒰.f i).isOpenEmbedding.isOpen_iff_preimage_isOpen Set.inter_subset_left,
     Set.preimage_inter, Set.preimage_range, Set.univ_inter]
@@ -75,17 +77,17 @@ private lemma isOpen_of_forall_isOpen_preimage_cover {X : Scheme.{u}} (𝒰 : X.
 /-- **Stacks Project, Tag 02FZ.** For a locally finite type morphism of schemes, the locus where
 the local dimension of the fibre is at most `n` is open. -/
 @[stacks 02FZ, ega "IV 13.1.3"]
-public lemma isOpen_setOf_fiberDimensionAt_le {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (n : ℕ) :
+public lemma isOpen_setOf_fiberDimensionAt_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (n : ℕ) :
     IsOpen {x : X |
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (n : WithBot ℕ∞)} := by
-  wlog hS : ∃ R, S = Spec R generalizing X S
-  · let Υ : Scheme.OpenCover X := S.affineCover.pullback₁ f
+  wlog hS : ∃ R, S = AlgebraicGeometry.Spec R generalizing X S
+  · let Υ : AlgebraicGeometry.Scheme.OpenCover X := S.affineCover.pullback₁ f
     refine isOpen_of_forall_isOpen_preimage_cover Υ fun i ↦ ?_
     dsimp only [Υ] at i ⊢
-    have hopenTarget : IsOpenImmersion (S.affineCover.f i) := S.affineCover.map_prop i
-    have hftPull : LocallyOfFiniteType (S.affineCover.pullbackHom f i) := by
-      change LocallyOfFiniteType (pullback.snd f (S.affineCover.f i))
+    have hopenTarget : AlgebraicGeometry.IsOpenImmersion (S.affineCover.f i) := S.affineCover.map_prop i
+    have hftPull : AlgebraicGeometry.LocallyOfFiniteType (S.affineCover.pullbackHom f i) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.affineCover.f i))
       infer_instance
     convert this (S.affineCover.pullbackHom f i) ⟨_, rfl⟩ using 1
     ext x
@@ -93,7 +95,7 @@ public lemma isOpen_setOf_fiberDimensionAt_le {X S : Scheme.{u}} (f : X ⟶ S)
     rw [fiberDimensionAt_eq_of_open_square (Υ.f i) f (S.affineCover.pullbackHom f i)
       (S.affineCover.f i) (IsPullback.of_hasPullback f (S.affineCover.f i)).w x]
   obtain ⟨R, rfl⟩ := hS
-  wlog hX : ∃ T, X = Spec T generalizing X f
+  wlog hX : ∃ T, X = AlgebraicGeometry.Spec T generalizing X f
   · refine isOpen_of_forall_isOpen_preimage_cover X.affineCover fun i ↦ ?_
     convert this (X.affineCover.f i ≫ f) ⟨_, rfl⟩ using 1
     ext x
@@ -101,21 +103,21 @@ public lemma isOpen_setOf_fiberDimensionAt_le {X S : Scheme.{u}} (f : X ⟶ S)
     rw [fiberDimensionAt_eq_of_open_square (X.affineCover.f i) f
       (X.affineCover.f i ≫ f) (𝟙 _) (by simp) x]
   obtain ⟨T, rfl⟩ := hX
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective f
+  obtain ⟨φ, rfl⟩ := AlgebraicGeometry.Spec.map_surjective f
   have : RingHom.FiniteType φ.hom :=
-    HasRingHomProperty.Spec_iff.mp (show LocallyOfFiniteType (Spec.map φ) from inferInstance)
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) from inferInstance)
   algebraize [φ.hom]
   change @IsOpen (PrimeSpectrum T) PrimeSpectrum.zariskiTopology {x : PrimeSpectrum T |
-    topologicalKrullDimAt ((Spec.map φ).fiber (Spec.map φ x))
-      ((Spec.map φ).asFiber x) ≤ (n : WithBot ℕ∞)}
+    topologicalKrullDimAt ((AlgebraicGeometry.Spec.map φ).fiber (AlgebraicGeometry.Spec.map φ x))
+      ((AlgebraicGeometry.Spec.map φ).asFiber x) ≤ (n : WithBot ℕ∞)}
   convert (Algebra.isOpen_setOf_relativeDimensionAt_le (R := R) (S := T) n) using 1
   ext x
   exact (congrArg (fun d : WithBot ℕ∞ ↦ d ≤ (n : WithBot ℕ∞))
     (affine_fiberDimensionAt_eq φ x)).to_iff
 
 /-- The bounded fibre-dimension locus meets each affine chart in a compact set. -/
-private lemma isCompact_inter_affineChart {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (n : ℕ) (U : S.affineOpens) (V : X.affineOpens)
+private lemma isCompact_inter_affineChart {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (n : ℕ) (U : S.affineOpens) (V : X.affineOpens)
     (e : V.val ≤ f ⁻¹ᵁ U.val) :
     IsCompact ({x : X |
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (n : WithBot ℕ∞)} ∩
@@ -158,8 +160,8 @@ private lemma isCompact_inter_affineChart {X S : Scheme.{u}} (f : X ⟶ S)
 /-- **Stacks Project, Tag 02G0.** For a morphism of schemes locally of finite presentation, the
 locus where the local dimension of the fibre is at most `n` is retrocompact. -/
 @[stacks 02G0]
-public lemma isRetrocompact_setOf_fiberDimensionAt_le {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] (n : ℕ) :
+public lemma isRetrocompact_setOf_fiberDimensionAt_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (n : ℕ) :
     IsRetrocompact {x : X |
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ (n : WithBot ℕ∞)} := by
   let L : Set X := {x | topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤
@@ -186,7 +188,7 @@ public lemma isRetrocompact_setOf_fiberDimensionAt_le {X S : Scheme.{u}} (f : X 
     rw [hW, Set.inter_iUnion₂]
     exact t.isCompact_biUnion fun i _ => isCompact_inter_affineChart f n (U i) (V i) (e i)
   intro K hKcomp hKopen
-  obtain ⟨s, hs, hK⟩ := isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp
+  obtain ⟨s, hs, hK⟩ := AlgebraicGeometry.isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp
     ⟨hKcomp, hKopen⟩
   change IsCompact (L ∩ K)
   rw [hK]
@@ -194,3 +196,4 @@ public lemma isRetrocompact_setOf_fiberDimensionAt_le {X S : Scheme.{u}} (f : X 
   exact hs.isCompact_biUnion fun W _ => hAffine W
 
 end AlgebraicGeometry
+end Stacks

@@ -68,13 +68,15 @@ The dimension measured here is the Krull dimension of a local ring, so it takes 
 * [Stacks Project, Tag 0BAM](https://stacks.math.columbia.edu/tag/0BAM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Having a local ring of Krull dimension `d` is an étale-local property of germs of
 schemes: an étale morphism of schemes preserves the dimension of the local rings at
@@ -84,12 +86,12 @@ theorem GermOfScheme.isEtaleLocal_ringKrullDim_stalk_eq (d : WithBot ℕ∞) :
       ringKrullDim (X.scheme.presheaf.stalk X.point) = d := by
   intro X Y f hf
   obtain ⟨g, -, hg⟩ := hf
-  have : Etale g.hom := hg
-  have : Etale (Scheme.Opens.ι g.source) := inferInstance
-  have h := (ringKrullDim_stalk_eq_of_etale (Scheme.Opens.ι g.source)
+  have : AlgebraicGeometry.Etale g.hom := hg
+  have : AlgebraicGeometry.Etale (AlgebraicGeometry.Scheme.Opens.ι g.source) := inferInstance
+  have h := (ringKrullDim_stalk_eq_of_etale (AlgebraicGeometry.Scheme.Opens.ι g.source)
       ⟨X.point, g.mem_source⟩).symm.trans
     (ringKrullDim_stalk_eq_of_etale g.hom ⟨X.point, g.mem_source⟩)
-  rw [show Scheme.Opens.ι g.source ⟨X.point, g.mem_source⟩ = X.point from rfl,
+  rw [show AlgebraicGeometry.Scheme.Opens.ι g.source ⟨X.point, g.mem_source⟩ = X.point from rfl,
     g.map_point] at h
   change (ringKrullDim (Y.scheme.presheaf.stalk Y.point) = d) ↔
     (ringKrullDim (X.scheme.presheaf.stalk X.point) = d)
@@ -97,7 +99,7 @@ theorem GermOfScheme.isEtaleLocal_ringKrullDim_stalk_eq (d : WithBot ℕ∞) :
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A point `u` of a scheme chart `a : yoneda.obj U ⟶ F` lies over the point `x` of `F` when
@@ -124,7 +126,7 @@ abbrev HasChartLocalRingDimension (x : points B S hS F) (d : ℕ∞) : Prop :=
   ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
     (u : (BigFppfOver.toScheme B S hS).obj U),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a ∧
     ChartPoint B S hS U a u x ∧
     ringKrullDim (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk u) = (d : WithBot ℕ∞)
@@ -135,7 +137,7 @@ abbrev AllChartsLocalRingDimension (x : points B S hS F) (d : ℕ∞) : Prop :=
   ∀ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
     (u : (BigFppfOver.toScheme B S hS).obj U),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a →
     ChartPoint B S hS U a u x →
     ringKrullDim (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk u) = (d : WithBot ℕ∞)
@@ -146,7 +148,7 @@ private theorem hasChartLocalRingDimension_iff_fieldChart (x : points B S hS F) 
     HasChartLocalRingDimension B S hS x d ↔
       ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) a ∧
         ∃ p : FieldValuedPoint B S hS (yoneda.obj U),
           pointsMap B S hS (yoneda.obj U) a (p.class B S hS (yoneda.obj U)) = x ∧
@@ -194,7 +196,7 @@ theorem hasChartLocalRingDimension_iff_ringKrullDim_stalk (U : BigFppfOver B S h
   simpa [hasChartLocalRingDimension_iff_fieldChart, hpx] using hrepr
 
 /-- The Krull dimension of a stalk of a scheme is a natural number or infinity, never `⊥`. -/
-private theorem exists_coe_eq_ringKrullDim_stalk (X : Scheme.{u}) (x : X) :
+private theorem exists_coe_eq_ringKrullDim_stalk (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ∃ d : ℕ∞, ringKrullDim (X.presheaf.stalk x) = (d : WithBot ℕ∞) := by
   have hnonneg : (0 : WithBot ℕ∞) ≤ ringKrullDim (X.presheaf.stalk x) :=
     ringKrullDim_nonneg_of_nontrivial
@@ -247,7 +249,7 @@ the local ring of an étale scheme chart at any point above it. -/
 theorem localRingDimension_eq_of_chartPoint (hF : IsAlgebraicSpace B S hS F)
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ F)
     (ha : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (u : (BigFppfOver.toScheme B S hS).obj U) (x : points B S hS F)
     (hu : ChartPoint B S hS U a u x) :
@@ -264,3 +266,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -254,7 +254,7 @@ open Stacks.AlgebraicGeometry.SectionsBaseChange
 
 namespace Stacks.Sites
 
-open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry
 
 variable {T : Scheme.{u}} (M : T.Modules) [M.IsQuasicoherent]
     {C : Type (u + 1)} [Category.{u} C] (toOver : C ⥤ Over T)
@@ -320,7 +320,7 @@ theorem bijective_liftBaseChange_siteAssociatedModule {Z₁ Z₂ : Over T} (g : 
       IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
     ∀ ρ : Γ((Scheme.Modules.pullback Z₁.hom).obj M, ⊤) →ₗ[Γ(Z₁.left, ⊤)]
         Γ((Scheme.Modules.pullback Z₂.hom).obj M, ⊤),
-      (∀ a, ρ a = _root_.AlgebraicGeometry.pullbackSectionsMap M g a) →
+      (∀ a, ρ a = pullbackSectionsMap M g a) →
         Function.Bijective (ρ.liftBaseChange Γ(Z₂.left, ⊤)) := by
   subst hφ
   intro ρ hρ
@@ -359,11 +359,11 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space.SmallEtale
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry _root_.AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    (X : SmallEtale B S hS F)
+    (X : Space.SmallEtale B S hS F)
 
 /-- **A module on an algebraic space which is `Mᵃ` on the slice at a chart is cartesian between
 the affine charts over that chart.**
@@ -383,45 +383,45 @@ charts lying over `X`, which is the hypothesis the chart-sections files of this 
 content is the affine base change isomorphism of `Mᵃ`
 (`Stacks.Sites.bijective_liftBaseChange_siteAssociatedModule`) transported along the two
 components of the isomorphism. -/
-theorem bijective_sectionsBaseChange_of_sliceAssociatedModule_iso
-    (G : Modules.{u, u} B S hS F hF) (M : (chartScheme X).Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.bijective_sectionsBaseChange_of_sliceAssociatedModule_iso
+    (G : Space.Modules.{u, u} B S hS F hF) (M : (Space.chartScheme X).Modules)
     [M.IsQuasicoherent]
-    (hM : Presheaf.IsSheaf ((topology B S hS F).over X)
-      (Stacks.Sites.associatedPresheaf (chartScheme X) M (sliceToOver B S hS F X)))
-    (e : sliceModule B S hS F hF X G ≅ sliceAssociatedModule B S hS F hF X M hM)
+    (hM : Presheaf.IsSheaf ((Space.SmallEtale.topology B S hS F).over X)
+      (Stacks.Sites.associatedPresheaf (Space.chartScheme X) M (Space.SmallEtale.sliceToOver B S hS F X)))
+    (e : Space.SmallEtale.sliceModule B S hS F hF X G ≅ Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM)
     {Z₁ Z₂ : Over X} (f : Z₂ ⟶ Z₁)
-    (h₁ : IsAffine (chartScheme Z₁.left))
-    (h₂ : IsAffine (chartScheme Z₂.left)) :
-    Function.Bijective (sectionsBaseChange G f.left) := by
-  have i₁ : IsAffine ((sliceToOver B S hS F X).obj Z₁).left := h₁
-  have i₂ : IsAffine ((sliceToOver B S hS F X).obj Z₂).left := h₂
-  let _ := chartAlgebra (hF := hF) f.left
-  let _ := chartSectionsModule G f.left
-  have _ := chartSections_isScalarTower G f.left
-  let _ : Module (chartRing B S hS F hF Z₁.left)
-      ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₁)) :=
-    ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₁)).isModule
-  let _ : Module (chartRing B S hS F hF Z₂.left)
-      ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)) :=
-    ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)).isModule
-  let _ : Module (chartRing B S hS F hF Z₁.left)
-      ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)) :=
-    Module.compHom _ (chartRestrict (hF := hF) f.left)
-  have _ : IsScalarTower (chartRing B S hS F hF Z₁.left) (chartRing B S hS F hF Z₂.left)
-      ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)) :=
+    (h₁ : IsAffine (Space.chartScheme Z₁.left))
+    (h₂ : IsAffine (Space.chartScheme Z₂.left)) :
+    Function.Bijective (Space.sectionsBaseChange G f.left) := by
+  have i₁ : IsAffine ((Space.SmallEtale.sliceToOver B S hS F X).obj Z₁).left := h₁
+  have i₂ : IsAffine ((Space.SmallEtale.sliceToOver B S hS F X).obj Z₂).left := h₂
+  let _ := Space.chartAlgebra (hF := hF) f.left
+  let _ := Space.chartSectionsModule G f.left
+  have _ := Space.chartSections_isScalarTower G f.left
+  let _ : Module (Space.chartRing B S hS F hF Z₁.left)
+      ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₁)) :=
+    ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₁)).isModule
+  let _ : Module (Space.chartRing B S hS F hF Z₂.left)
+      ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)) :=
+    ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)).isModule
+  let _ : Module (Space.chartRing B S hS F hF Z₁.left)
+      ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)) :=
+    Module.compHom _ (Space.chartRestrict (hF := hF) f.left)
+  have _ : IsScalarTower (Space.chartRing B S hS F hF Z₁.left) (Space.chartRing B S hS F hF Z₂.left)
+      ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂)) :=
     IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
-  let σ : ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₁) : Type u) →ₗ[
-      chartRing B S hS F hF Z₁.left]
-      ((sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂) : Type u) :=
-    ((sliceAssociatedModule B S hS F hF X M hM).val.map f.op).hom
-  have hσ : Function.Bijective (σ.liftBaseChange (chartRing B S hS F hF Z₂.left)) :=
+  let σ : ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₁) : Type u) →ₗ[
+      Space.chartRing B S hS F hF Z₁.left]
+      ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.obj (op Z₂) : Type u) :=
+    ((Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM).val.map f.op).hom
+  have hσ : Function.Bijective (σ.liftBaseChange (Space.chartRing B S hS F hF Z₂.left)) :=
     Stacks.Sites.bijective_liftBaseChange_siteAssociatedModule M
-      ((sliceToOver B S hS F X).map f) (by simp) (chartRestrict (hF := hF) f.left)
+      ((Space.SmallEtale.sliceToOver B S hS F X).map f) (by simp) (Space.chartRestrict (hF := hF) f.left)
       (congrArg CommRingCat.Hom.hom (Scheme.Hom.appLE_eq_app _).symm) σ
-      (fun a => Stacks.Sites.siteAssociatedModule_map_apply M (sliceToOver B S hS F X)
-        ((topology B S hS F).over X) (isSheaf_sliceStructurePresheaf B S hS F hF X) hM f a)
+      (fun a => Stacks.Sites.siteAssociatedModule_map_apply M (Space.SmallEtale.sliceToOver B S hS F X)
+        ((Space.SmallEtale.topology B S hS F).over X) (Space.SmallEtale.isSheaf_sliceStructurePresheaf B S hS F hF X) hM f a)
   have hb := Stacks.SheafOfModules.bijective_app e.hom e.inv e.hom_inv_id e.inv_hom_id
-  exact bijective_liftBaseChange_of_linearEquiv (chartRestrictLinear G f.left) σ
+  exact bijective_liftBaseChange_of_linearEquiv (Space.chartRestrictLinear G f.left) σ
     (.ofBijective _ (hb (op Z₁))) (.ofBijective _ (hb (op Z₂)))
     (fun m => PresheafOfModules.naturality_apply e.hom.val f.op m) hσ
 
@@ -432,16 +432,16 @@ as the restriction of `G` to the slice at `X` is an `Mᵃ`.
 
 This is the shape in which `AlgebraicGeometry.Space.IsCartesianOnAffineCharts` is stated, with
 the one extra datum — the morphism to `X` — that restricts it to the charts over `X`. -/
-theorem bijective_sectionsBaseChange_of_sliceAssociatedModule_iso_of_hom
-    (G : Modules.{u, u} B S hS F hF) (M : (chartScheme X).Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.bijective_sectionsBaseChange_of_sliceAssociatedModule_iso_of_hom
+    (G : Space.Modules.{u, u} B S hS F hF) (M : (Space.chartScheme X).Modules)
     [M.IsQuasicoherent]
-    (hM : Presheaf.IsSheaf ((topology B S hS F).over X)
-      (Stacks.Sites.associatedPresheaf (chartScheme X) M (sliceToOver B S hS F X)))
-    (e : sliceModule B S hS F hF X G ≅ sliceAssociatedModule B S hS F hF X M hM)
-    {U V : SmallEtale B S hS F} (f : V ⟶ U) (p : U ⟶ X)
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) :
-    Function.Bijective (sectionsBaseChange G f) :=
-  bijective_sectionsBaseChange_of_sliceAssociatedModule_iso B S hS F hF X G M hM e
+    (hM : Presheaf.IsSheaf ((Space.SmallEtale.topology B S hS F).over X)
+      (Stacks.Sites.associatedPresheaf (Space.chartScheme X) M (Space.SmallEtale.sliceToOver B S hS F X)))
+    (e : Space.SmallEtale.sliceModule B S hS F hF X G ≅ Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM)
+    {U V : Space.SmallEtale B S hS F} (f : V ⟶ U) (p : U ⟶ X)
+    (hU : IsAffine (Space.chartScheme U)) (hV : IsAffine (Space.chartScheme V)) :
+    Function.Bijective (Space.sectionsBaseChange G f) :=
+  Space.SmallEtale.bijective_sectionsBaseChange_of_sliceAssociatedModule_iso B S hS F hF X G M hM e
     (Z₁ := Over.mk p) (Z₂ := Over.mk (f ≫ p)) (Over.homMk f rfl) hU hV
 
 /-- **Essential surjectivity of `(-)ᵃ` on the slice at a chart gives the base change criterion
@@ -457,17 +457,17 @@ the chart `X`, in the spelling the slice construction of
 `StacksFrontier.AlgebraicGeometry.Spaces.SliceAssociatedModule` produces.  It is not proved in this
 tree; see the implementation notes for what is owed.  No `@[stacks]` attribute is claimed: this
 is one implication of Tag 03DX(2) and carries its essential surjectivity as a hypothesis. -/
-theorem bijective_sectionsBaseChange_of_exists_sliceAssociatedModule_iso
-    (G : Modules.{u, u} B S hS F hF)
-    (hEss : ∃ (M : (chartScheme X).Modules) (_ : M.IsQuasicoherent)
-      (hM : Presheaf.IsSheaf ((topology B S hS F).over X)
-        (Stacks.Sites.associatedPresheaf (chartScheme X) M (sliceToOver B S hS F X))),
-      Nonempty (sliceModule B S hS F hF X G ≅ sliceAssociatedModule B S hS F hF X M hM))
-    {U V : SmallEtale B S hS F} (f : V ⟶ U) (p : U ⟶ X)
-    (hU : IsAffine (chartScheme U)) (hV : IsAffine (chartScheme V)) :
-    Function.Bijective (sectionsBaseChange G f) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.bijective_sectionsBaseChange_of_exists_sliceAssociatedModule_iso
+    (G : Space.Modules.{u, u} B S hS F hF)
+    (hEss : ∃ (M : (Space.chartScheme X).Modules) (_ : M.IsQuasicoherent)
+      (hM : Presheaf.IsSheaf ((Space.SmallEtale.topology B S hS F).over X)
+        (Stacks.Sites.associatedPresheaf (Space.chartScheme X) M (Space.SmallEtale.sliceToOver B S hS F X))),
+      Nonempty (Space.SmallEtale.sliceModule B S hS F hF X G ≅ Space.SmallEtale.sliceAssociatedModule B S hS F hF X M hM))
+    {U V : Space.SmallEtale B S hS F} (f : V ⟶ U) (p : U ⟶ X)
+    (hU : IsAffine (Space.chartScheme U)) (hV : IsAffine (Space.chartScheme V)) :
+    Function.Bijective (Space.sectionsBaseChange G f) := by
   obtain ⟨M, _, hM, ⟨e⟩⟩ := hEss
-  exact bijective_sectionsBaseChange_of_sliceAssociatedModule_iso_of_hom B S hS F hF X G M hM e
+  exact Space.SmallEtale.bijective_sectionsBaseChange_of_sliceAssociatedModule_iso_of_hom B S hS F hF X G M hM e
     f p hU hV
 
 /-- **Essential surjectivity of `(-)ᵃ` at every affine chart gives
@@ -488,15 +488,15 @@ of `F`, in the spelling
 
 that this tree carries as `h03DX`, to essential surjectivity of `(-)ᵃ` on the slices at affine
 charts.  The reverse implication is not touched. -/
-theorem isCartesianOnAffineCharts_of_essSurj (G : Modules.{u, u} B S hS F hF)
-    (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∃ (M : (chartScheme Y).Modules) (_ : M.IsQuasicoherent)
-        (hM : Presheaf.IsSheaf ((topology B S hS F).over Y)
-          (Stacks.Sites.associatedPresheaf (chartScheme Y) M
-            (sliceToOver B S hS F Y))),
-        Nonempty (sliceModule B S hS F hF Y G ≅ sliceAssociatedModule B S hS F hF Y M hM)) :
-    IsCartesianOnAffineCharts G := fun U _V hU hV f =>
-  bijective_sectionsBaseChange_of_exists_sliceAssociatedModule_iso B S hS F hF U G
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isCartesianOnAffineCharts_of_essSurj (G : Space.Modules.{u, u} B S hS F hF)
+    (hEss : ∀ Y : Space.SmallEtale B S hS F, IsAffine (Space.chartScheme Y) →
+      ∃ (M : (Space.chartScheme Y).Modules) (_ : M.IsQuasicoherent)
+        (hM : Presheaf.IsSheaf ((Space.SmallEtale.topology B S hS F).over Y)
+          (Stacks.Sites.associatedPresheaf (Space.chartScheme Y) M
+            (Space.SmallEtale.sliceToOver B S hS F Y))),
+        Nonempty (Space.SmallEtale.sliceModule B S hS F hF Y G ≅ Space.SmallEtale.sliceAssociatedModule B S hS F hF Y M hM)) :
+    Space.IsCartesianOnAffineCharts G := fun U _V hU hV f =>
+  Space.SmallEtale.bijective_sectionsBaseChange_of_exists_sliceAssociatedModule_iso B S hS F hF U G
     (hEss U hU) f (𝟙 U) hU hV
 
 end AlgebraicGeometry.Space.SmallEtale

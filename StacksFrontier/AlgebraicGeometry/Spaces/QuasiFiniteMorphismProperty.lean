@@ -56,15 +56,17 @@ Stacks 02X2 category.
 * [Stacks Project, Tag 03XL](https://stacks.math.columbia.edu/tag/03XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03XK**, the locally quasi-finite case: the composite of two locally quasi-finite
 morphisms of algebraic spaces over `S` is locally quasi-finite.
@@ -79,7 +81,7 @@ theorem isLocallyQuasiFinite_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hf : IsLocallyQuasiFinite B S hS f) (hg : IsLocallyQuasiFinite B S hS g) :
     IsLocallyQuasiFinite B S hS (f ≫ g) :=
   have _ : MorphismProperty.IsStableUnderComposition
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
         @AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
     MorphismProperty.IsStableUnderComposition.inf
   holdsOnEveryEtaleChart_comp B S hS _
@@ -111,7 +113,7 @@ instance isLocallyQuasiFinite_isStableUnderBaseChange :
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         IsLocallyQuasiFinite B S hS f.hom) :=
   have _ : MorphismProperty.IsStableUnderBaseChange
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
         @AlgebraicGeometry.LocallyQuasiFinite.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.inf
   holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS _
@@ -166,3 +168,4 @@ instance locallyQuasiFiniteProperty_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

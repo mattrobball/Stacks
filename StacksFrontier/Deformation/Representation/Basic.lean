@@ -44,6 +44,7 @@ special fibre uses the object of `𝒞_Λ` with underlying ring exactly `k`, so 
 * [Stacks Project, Tag 0D3J](https://stacks.math.columbia.edu/tag/0D3J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -241,3 +242,4 @@ noncomputable def deformationCategoryProjection {Λ : Type u} {k : Type w} {Γ :
 end Deformation
 
 end
+end Stacks

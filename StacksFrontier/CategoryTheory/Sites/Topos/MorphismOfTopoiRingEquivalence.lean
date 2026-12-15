@@ -27,9 +27,10 @@ form in which Stacks 05ZT states its conclusion.
   `𝒪 ≅ f_*𝒜` of sheaves of rings is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w w' v v' u u'
 
@@ -77,3 +78,4 @@ theorem ringAdjunctionIsoOfIso_hom [f.pushforward.IsEquivalence]
 end MorphismOfTopoi
 
 end
+end Stacks

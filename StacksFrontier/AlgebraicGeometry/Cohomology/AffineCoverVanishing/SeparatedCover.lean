@@ -41,7 +41,7 @@ presheaf, whose `Ext` universe is a free parameter.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.AffineCover
 
@@ -89,11 +89,11 @@ vanishes in every degree at least the least number of affine opens needed to cov
 theorem isZero_cohomologyPresheaf_of_isSeparated_of_isCompact (U : X.Opens)
     (hUcompact : IsCompact (U : Set X)) (hUsep : Scheme.IsSeparated (U : Scheme))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ)
-    (hp : minimalAffineCoverCardinality U ≤ p) :
+    (hp : AlgebraicGeometry.minimalAffineCoverCardinality U ≤ p) :
     IsZero ((((SheafOfModules.toSheaf X.ringCatSheaf).obj F).cohomologyPresheaf p).obj
       (op U)) := by
   classical
-  obtain ⟨V, hV, hVcover⟩ := exists_affine_cover_card_eq U hUcompact
+  obtain ⟨V, hV, hVcover⟩ := AlgebraicGeometry.exists_affine_cover_card_eq U hUcompact
   refine isZero_cohomologyPresheaf_of_infClosed_cover
     (fun W ↦ IsAffineOpen W ∧ W ≤ U) ?_ (fun _ h ↦ h.1) V
     (fun i ↦ ⟨hV i, hVcover ▸ le_iSup V i⟩) U hVcover F p hp
@@ -108,7 +108,7 @@ end Vanishing
 private lemma isZero_hgroup_of_isSeparated_of_isCompact (U : X.Opens)
     (hUcompact : IsCompact (U : Set X)) (hUsep : Scheme.IsSeparated (U : Scheme))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ)
-    (hp : minimalAffineCoverCardinality U ≤ p) :
+    (hp : AlgebraicGeometry.minimalAffineCoverCardinality U ≤ p) :
     IsZero (Hgroup X.ringCatSheaf U p F) := by
   let _ : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) := inferInstance
   exact (isZero_hgroup_iff_isZero_cohomologyPresheaf U F p).mpr
@@ -169,7 +169,7 @@ theorem isZero_cohomologyPresheaf_of_finset_separated_cover {ι : Type*} (V : ι
     (F : X.Modules) [F.IsQuasicoherent] (T : X.Opens) (I : Finset ι) (d : ℕ)
     (hc : ∀ J : Finset ι, IsCompact ((T ⊓ J.inf V : X.Opens) : Set X))
     (hd : ∀ J : Finset ι, J ⊆ I →
-      J.card + minimalAffineCoverCardinality (T ⊓ J.inf V) - 1 ≤ d)
+      J.card + AlgebraicGeometry.minimalAffineCoverCardinality (T ⊓ J.inf V) - 1 ≤ d)
     (q : ℕ) (hq : d ≤ q) :
     IsZero ((((SheafOfModules.toSheaf X.ringCatSheaf).obj F).cohomologyPresheaf q).obj
       (op (T ⊓ I.sup V))) := by
@@ -180,7 +180,7 @@ theorem isZero_cohomologyPresheaf_of_finset_separated_cover {ι : Type*} (V : ι
     rw [show T ⊓ (∅ : Finset ι).sup V = ⊥ by simp]
     exact isZero_hgroup_bot F q
   | @insert a I ha ih =>
-    have hsingle : minimalAffineCoverCardinality (T ⊓ V a) ≤ d := by
+    have hsingle : AlgebraicGeometry.minimalAffineCoverCardinality (T ⊓ V a) ≤ d := by
       simpa using hd {a} (by simp)
     have hBcompact : IsCompact ((T ⊓ V a : X.Opens) : Set X) := by simpa using hc {a}
     have hBsep : Scheme.IsSeparated ((T ⊓ V a : X.Opens) : Scheme) := by
@@ -204,12 +204,12 @@ theorem isZero_cohomologyPresheaf_of_finset_separated_cover {ι : Type*} (V : ι
       have h := hc (insert a J)
       rwa [show (insert a J).inf V = V a ⊓ J.inf V by simp, ← inf_assoc] at h
     have hd' : ∀ J : Finset ι, J ⊆ I →
-        J.card + minimalAffineCoverCardinality ((T ⊓ V a) ⊓ J.inf V) - 1 ≤ d - 1 := by
+        J.card + AlgebraicGeometry.minimalAffineCoverCardinality ((T ⊓ V a) ⊓ J.inf V) - 1 ≤ d - 1 := by
       intro J hJ
       have hk := hd (insert a J) (Finset.insert_subset_insert a hJ)
       rw [Finset.card_insert_of_notMem (fun h ↦ ha (hJ h)),
         show (insert a J).inf V = V a ⊓ J.inf V by simp] at hk
-      have h : J.card + minimalAffineCoverCardinality (T ⊓ (V a ⊓ J.inf V)) - 1 ≤ d - 1 := by
+      have h : J.card + AlgebraicGeometry.minimalAffineCoverCardinality (T ⊓ (V a ⊓ J.inf V)) - 1 ≤ d - 1 := by
         omega
       rwa [← inf_assoc] at h
     have hI' := ih (T ⊓ V a) (d - 1) hc' hd' (q - 1) (Nat.sub_le_sub_right hq 1)
@@ -237,7 +237,7 @@ theorem isZero_cohomologyPresheaf_of_finset_cover [QuasiSeparatedSpace X] {ι : 
     (hVsep : ∀ i, Scheme.IsSeparated (V i : Scheme))
     (F : X.Modules) [F.IsQuasicoherent] (I : Finset ι) (d : ℕ)
     (hd : ∀ J : Finset ι, J ⊆ I →
-      J.card + minimalAffineCoverCardinality (T ⊓ J.inf V) - 1 ≤ d)
+      J.card + AlgebraicGeometry.minimalAffineCoverCardinality (T ⊓ J.inf V) - 1 ≤ d)
     (q : ℕ) (hq : d ≤ q) :
     IsZero ((((SheafOfModules.toSheaf X.ringCatSheaf).obj F).cohomologyPresheaf q).obj
       (op (T ⊓ I.sup V))) :=
@@ -254,7 +254,7 @@ theorem isZero_cohomologyPresheaf_of_finset_cover_of_inter_isCompact {ι : Type*
       IsCompact ((T' ⊓ V i : X.Opens) : Set X))
     (F : X.Modules) [F.IsQuasicoherent] (I : Finset ι) (d : ℕ)
     (hd : ∀ J : Finset ι, J ⊆ I →
-      J.card + minimalAffineCoverCardinality (T ⊓ J.inf V) - 1 ≤ d)
+      J.card + AlgebraicGeometry.minimalAffineCoverCardinality (T ⊓ J.inf V) - 1 ≤ d)
     (q : ℕ) (hq : d ≤ q) :
     IsZero ((((SheafOfModules.toSheaf X.ringCatSheaf).obj F).cohomologyPresheaf q).obj
       (op (T ⊓ I.sup V))) :=
@@ -275,17 +275,17 @@ theorem isZero_cohomology_of_degree_ge_separatedCoverBound {X : Scheme.{u}} [Com
     (hU_compact : ∀ i, IsCompact (U i : Set X))
     (hU_separated : ∀ i, Scheme.IsSeparated (U i : Scheme))
     (hd : d = Finset.univ.sup fun I : Finset (Fin n) ↦
-      I.card + minimalAffineCoverCardinality (⨅ i ∈ I, U i) - 1)
+      I.card + AlgebraicGeometry.minimalAffineCoverCardinality (⨅ i ∈ I, U i) - 1)
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ) (hp : d ≤ p) :
     IsZero ((((SheafOfModules.toSheaf X.ringCatSheaf).obj F).cohomologyPresheaf p).obj
       (op (⊤ : X.Opens))) := by
   classical
   have hbound : ∀ J : Finset (Fin n), J ⊆ Finset.univ →
-      J.card + minimalAffineCoverCardinality (⊤ ⊓ J.inf U) - 1 ≤ d := by
+      J.card + AlgebraicGeometry.minimalAffineCoverCardinality (⊤ ⊓ J.inf U) - 1 ≤ d := by
     intro J _
     rw [hd]
     simpa [Finset.inf_eq_iInf] using Finset.le_sup (f := fun I : Finset (Fin n) ↦
-      I.card + minimalAffineCoverCardinality (⨅ i ∈ I, U i) - 1) (Finset.mem_univ J)
+      I.card + AlgebraicGeometry.minimalAffineCoverCardinality (⨅ i ∈ I, U i) - 1) (Finset.mem_univ J)
   have hvan := isZero_cohomologyPresheaf_of_finset_cover (⊤ : X.Opens)
     (by simpa using (isCompact_univ : IsCompact (Set.univ : Set X)))
     U hU_compact hU_separated F Finset.univ d hbound p hp

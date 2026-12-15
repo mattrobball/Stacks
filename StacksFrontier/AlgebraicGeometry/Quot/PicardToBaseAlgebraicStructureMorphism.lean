@@ -45,15 +45,17 @@ is smoothness of the other.
 * [Stacks Project, Tag 0DPJ](https://stacks.math.columbia.edu/tag/0DPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Yoneda identification `AlgebraicGeometry.Space.baseToElements` of `𝒮_Y` with the
 category of elements of `Y`, read as a 1-morphism of algebraic stacks out of the small model of
@@ -65,7 +67,7 @@ def baseAlgebraicStackToElements (Y : AlgebraicSpaces B S hS) :
 
 /-- The Yoneda identification `baseAlgebraicStackToElements Y` is an equivalence. -/
 theorem isEquivalence_baseAlgebraicStackToElements (Y : AlgebraicSpaces B S hS) :
-    Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor
+    Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (baseAlgebraicStackToElements.{u, w} Y).hom) :=
   Stack.AlgebraicStacks.isEquivalence_fromSmallModel B S hS (isAlgebraicStack_baseCFG.{u, w} Y)
     (baseAlgebraicStack.{u, w} Y) (baseToElements Y) (baseToElements_isEquivalence Y)
@@ -82,7 +84,7 @@ theorem picardToBaseAlgebraic_comp_baseAlgebraicStackToElements (D : CoherentSit
       picardStructureMorphism D h0D04 := by
   apply Bicategory.InducedBicategory.hom_ext
   apply Bicategory.InducedBicategory.hom_ext
-  apply BasedCategory.BasedFunctor.ext'
+  apply CategoryTheory.BasedCategory.BasedFunctor.ext'
   exact congrArg (fun F => F ⋙ (baseToElements D.Y).toFunctor)
     (Stack.AlgebraicStacks.smallModelHom_toFunctor_comp_shrinkHoms_inverse B S hS h0D04
       (isAlgebraicStack_baseCFG.{u, w} D.Y)
@@ -107,3 +109,4 @@ theorem isSmooth_picardToBaseAlgebraic_of_isSmooth_picardStructureMorphism
 end AlgebraicGeometry.Space
 
 end
+end Stacks

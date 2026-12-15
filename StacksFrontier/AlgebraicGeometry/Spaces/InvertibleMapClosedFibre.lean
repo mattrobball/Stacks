@@ -63,21 +63,23 @@ pullback. Points of the fibre product are lifted with Stacks 03H4,
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section EpiIso
 
@@ -123,11 +125,11 @@ theorem epi_of_epi_modulePullback_of_isPullback {X Y X₀ Y₀ : AlgebraicSpaces
     (j : X₀ ⟶ X) (sq : IsPullback j.hom f₀.hom f.hom i.hom)
     (hi : ∀ W : Set (points B S hS Y.obj), IsClosed W → W.Nonempty →
       ∃ y₀, pointsMap B S hS Y₀.obj i.hom y₀ ∈ W)
-    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (hNft : SheafOfModules.IsFiniteTypeOnSite N) (u : M ⟶ N)
+    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hNft : SheafOfModules.IsFiniteTypeOnSite N) (u : M ⟶ N)
     (hu : Epi ((modulePullback B S hS j).map u)) : Epi u := by
   set Q : Modules.{u, u} B S hS X.obj X.property := cokernel u
-  have hQqc : Q.IsQuasicoherentOnSite :=
+  have hQqc : (SheafOfModules.IsQuasicoherentOnSite Q) :=
     @isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property M N hM hN u
   have hQft := isFiniteTypeOnSite_cokernel_of_isFiniteTypeOnSite B S hS X.obj X.property u hNft
   have hZ := isClosed_supportOfSheaf_of_epi B S hS X.obj X.property (cokernel.π u) hNft
@@ -164,7 +166,7 @@ theorem isIso_of_isIso_modulePullback_of_isPullback {X Y X₀ Y₀ : AlgebraicSp
     {M L : Modules.{u, u} B S hS X.obj X.property} (hM : IsInvertibleModule X M)
     (hL : IsInvertibleModule X L) (s : M ⟶ L)
     (hs : IsIso ((modulePullback B S hS j).map s)) : IsIso s := by
-  have : L.IsFinitePresentationOnSite := isFinitePresentationOnSite_of_isInvertibleModule L hL
+  have : (SheafOfModules.IsFinitePresentationOnSite L) := isFinitePresentationOnSite_of_isInvertibleModule L hL
   have : Epi s := epi_of_epi_modulePullback_of_isPullback f hf i f₀ j sq hi
     (isQuasicoherentOnSite_of_isInvertibleModule X M hM)
     (isQuasicoherentOnSite_of_isInvertibleModule X L hL) inferInstance s
@@ -195,13 +197,13 @@ is an isomorphism.** Let `R` be a local ring whose spectrum lies in the site, le
 `κ` the residue field. A map `s : M ⟶ L` of invertible `𝒪_X`-modules whose pullback to `X₀` is
 an isomorphism is an isomorphism. -/
 theorem isIso_of_isIso_modulePullback_closedPoint (R : Type u) [CommRing R] [IsLocalRing R]
-    (ring_mem : B.Contains (Spec (.of R)))
-    (field_mem : B.Contains (Spec (.of (IsLocalRing.ResidueField R))))
-    (base : Spec (.of R) ⟶ S) {X X₀ : AlgebraicSpaces B S hS}
+    (ring_mem : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (field_mem : B.Contains (AlgebraicGeometry.Spec (.of (IsLocalRing.ResidueField R))))
+    (base : AlgebraicGeometry.Spec (.of R) ⟶ S) {X X₀ : AlgebraicSpaces B S hS}
     (f : X ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS ring_mem base))
     (hf : UniversallyClosed B S hS f.hom)
     (f₀ : X₀ ⟶ (schemeSpaceFunctor B S hS).obj (siteObject B S hS field_mem
-      (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) ≫ base)))
     (j : X₀ ⟶ X)
     (sq : IsPullback j.hom f₀.hom f.hom ((schemeSpaceFunctor B S hS).map
       (specSiteObjectMap (IsLocalRing.residue R) ring_mem field_mem base)).hom)
@@ -211,12 +213,13 @@ theorem isIso_of_isIso_modulePullback_closedPoint (R : Type u) [CommRing R] [IsL
   refine isIso_of_isIso_modulePullback_of_isPullback f hf _ f₀ j sq ?_ hM hL s hs
   refine exists_pointsMap_yoneda_mem_of_isClosed _ fun W hW ⟨w, hw⟩ => ?_
   refine ⟨IsLocalRing.closedPoint (IsLocalRing.ResidueField R), ?_⟩
-  change Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) _ ∈ W
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)) _ ∈ W
   have : IsLocalHom (CommRingCat.ofHom (IsLocalRing.residue R)).hom :=
     inferInstanceAs (IsLocalHom (IsLocalRing.residue R))
-  rw [Spec_closedPoint]
+  rw [AlgebraicGeometry.Spec_closedPoint]
   exact (IsLocalRing.specializes_closedPoint (R := R) w).mem_closed hW hw
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -391,7 +391,7 @@ private theorem regular_quotient_of_free_kaehler_and_nonzero_fiber_differential
 private theorem quotient_flat_of_fiber_isSMulRegular
     {R A : Type*} [CommRing R] [CommRing A] [IsLocalRing R] [IsLocalRing A]
     [Algebra R A] [IsLocalHom (algebraMap R A)] [Module.Flat R A]
-    (hfp : (algebraMap R A).EssentiallyOfFinitePresentation) (a : A)
+    (hfp : (RingHom.EssentiallyOfFinitePresentation (algebraMap R A))) (a : A)
     (ha : IsSMulRegular
       (A ⧸ (Ideal.map (algebraMap R A) (IsLocalRing.maximalIdeal R) •
         (⊤ : Submodule A A))) a) :

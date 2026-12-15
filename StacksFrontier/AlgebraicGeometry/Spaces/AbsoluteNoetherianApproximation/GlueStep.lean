@@ -76,15 +76,17 @@ compatible opens `W_j ⊆ V_j` étale over `U_j` with limit `W = V ×_X U`, the 
 Noetherian approximation of `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- **The gluing step of the proof of Stacks 07SU.** Let `X` be an algebraic space covered by an
 open `U` and a closed `Z`, and `f : V ⟶ X` an étale surjection from a scheme which is an
@@ -93,55 +95,55 @@ isomorphism over `Z`. Given, over a common directed index, a system `U_j` with l
 `W = V ×_X U`, the quotients `V_j / R_j` of the glued relations form a Noetherian approximation of
 `X` in the sense of `HasConventionalNoetherianApproximation`. -/
 theorem hasConventionalNoetherianApproximation_of_gluing
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (_hXqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X)
-    (U : Subfunctor X) (hU : IsOpenSubspace B (⊤_ Scheme.{u}) hZ U)
-    (Z : Subfunctor X) (hZc : IsClosedSubspace B (⊤_ Scheme.{u}) hZ Z)
-    (hcover : ∀ x : points B (⊤_ Scheme.{u}) hZ X,
-      x ∈ Set.range (pointsMap B (⊤_ Scheme.{u}) hZ U.toFunctor U.ι) ∨
-        x ∈ Set.range (pointsMap B (⊤_ Scheme.{u}) hZ Z.toFunctor Z.ι))
-    (V : BigFppfOver B (⊤_ Scheme.{u}) hZ) (f : yoneda.obj V ⟶ X)
-    (_hVc : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V))
-    (_hVs : Scheme.IsSeparated ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V))
-    (hfs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf f)
-    (hfe : IsEtale B (⊤_ Scheme.{u}) hZ f) (hfZ : IsIso (pullback.fst Z.ι f))
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (_hXqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X)
+    (U : Subfunctor X) (hU : IsOpenSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U)
+    (Z : Subfunctor X) (hZc : IsClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z)
+    (hcover : ∀ x : points B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X,
+      x ∈ Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U.toFunctor U.ι) ∨
+        x ∈ Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z.toFunctor Z.ι))
+    (V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (f : yoneda.obj V ⟶ X)
+    (_hVc : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V))
+    (_hVs : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj V))
+    (hfs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf f)
+    (hfe : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f) (hfZ : IsIso (pullback.fst Z.ι f))
     -- the approximation of the open `U`
     {J : Type u} [Preorder J] [Nonempty J] [IsDirected J (· ≤ ·)]
-    (D : Jᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hD : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.obj j))
-    (hDqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (D.obj j))
+    (D : Jᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hD : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj j))
+    (hDqs : ∀ j, IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (D.obj j))
     (uπ : (Functor.const Jᵒᵖ).obj U.toFunctor ⟶ D) (huπ : IsLimit (Cone.mk _ uπ))
     -- the approximation of `V`
-    (Vs : Jᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ) (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
-    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
-    (hVsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j)))
-    (hVsft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j))))
+    (Vs : Jᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
+    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
+    (hVsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j)))
+    (hVsft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j))))
     (hVsaff : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'),
       _root_.AlgebraicGeometry.IsAffineHom
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Vs.map e)))
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Vs.map e)))
     -- the compatible open subschemes `W_j ⊆ V_j`, étale over the stages `U_j`
-    (Ws : Jᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ) (ι : Ws ⟶ Vs)
+    (Ws : Jᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (ι : Ws ⟶ Vs)
     (hι : ∀ j, _root_.AlgebraicGeometry.IsOpenImmersion
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (ι.app j)))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (ι.app j)))
     (hιcart : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'), IsPullback (Ws.map e) (ι.app j) (ι.app j') (Vs.map e))
-    (g : Ws ⋙ yoneda ⟶ D) (hge : ∀ j, IsEtale B (⊤_ Scheme.{u}) hZ (g.app j))
+    (g : Ws ⋙ yoneda ⟶ D) (hge : ∀ j, IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (g.app j))
     (hgcart : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'),
       IsPullback (yoneda.map (Ws.map e)) (g.app j) (g.app j') (D.map e))
-    (hWsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Ws.obj j)))
+    (hWsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Ws.obj j)))
     -- the open `W = f⁻¹(U)` of `V`, and its compatibility with the systems
-    (W : BigFppfOver B (⊤_ Scheme.{u}) hZ) (ιW : W ⟶ V) (gW : yoneda.obj W ⟶ U.toFunctor)
+    (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (ιW : W ⟶ V) (gW : yoneda.obj W ⟶ U.toFunctor)
     (hW : IsPullback (yoneda.map ιW) gW f U.ι)
     (wπ : (Functor.const Jᵒᵖ).obj W ⟶ Ws)
     (hwcart : ∀ j, IsPullback (wπ.app j) ιW (ι.app j) (vπ.app j))
     (hwg : ∀ j, yoneda.map (wπ.app j) ≫ g.app j = gW ≫ uπ.app j) :
     HasConventionalNoetherianApproximation B hZ X := by
-  let G : GluedRelationSystemData B (⊤_ Scheme.{u}) hZ Jᵒᵖ := ⟨D, hD, Vs, Ws, ι, hι, g, hge⟩
+  let G : GluedRelationSystemData B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Jᵒᵖ := ⟨D, hD, Vs, Ws, ι, hι, g, hge⟩
   have := G.isEtaleEquivalenceRelation
   exact hasConventionalNoetherianApproximation_of_relationSystem hX U hU Z hZc hcover V f hfs
-    (presheaf_etale_of_isEtale B (⊤_ Scheme.{u}) hZ hfe) hfe hfZ D hD uπ huπ Vs Ws G.P G.R vπ hvπ
+    (presheaf_etale_of_isEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hfe) hfe hfZ D hD uπ huπ Vs Ws G.P G.R vπ hvπ
     hVsc hVsft
     (fun j => quasiSeparatedSpace_of_locallyOfFiniteType_terminal _) hVsaff ι hι g W ιW gW hW wπ
     hwcart hwg G.p₁ G.p₂ G.isPullback_p G.δ (fun j => inferInstance) G.a G.b G.s G.t G.isPushout
@@ -157,3 +159,4 @@ theorem hasConventionalNoetherianApproximation_of_gluing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,9 +61,9 @@ quasi-coherence of cohomology, both conditions on a representing complex, are ca
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -92,7 +92,7 @@ private theorem isPerfect_q_of_restrict {X : Scheme.{u}} (C : CochainComplex X.M
   obtain ⟨V, hx, hV⟩ := h x
   exact ⟨V, hx, Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
     (X := V.toScheme.toRingedSpace)
-    ((RingedSpace.derivedRestrictModulesIsoRestrictFunctor X V).app _).symm hV⟩
+    ((AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor X V).app _).symm hV⟩
 
 /-- Perfectness at the standard model passes from the restriction along `Spec Γ(X, V) ⟶ X` to the
 restriction along `V ⟶ X`, for an affine open `V`. -/
@@ -112,9 +112,9 @@ private theorem isPerfect_restrict_of_fromSpec {X : Scheme.{u}} (C : CochainComp
     (X := V.toScheme.toRingedSpace) ?_ h'
   exact (Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.mapIso
       ((Scheme.Modules.restrictFunctor hV.fromSpec).mapDerivedCategoryFactors.app C).symm ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Scheme.Modules.restrictFunctorComp hV.isoSpec.hom hV.fromSpec).symm).app _ ≪≫
-    (Functor.mapDerivedCategoryCongr (Scheme.Modules.restrictFunctorCongr hcomp)).app _
+    (CategoryTheory.Functor.mapDerivedCategoryCongr (Scheme.Modules.restrictFunctorCongr hcomp)).app _
 
 end Standard
 
@@ -132,7 +132,7 @@ condition on a representing complex, is carried to and from the standard model, 
 available. -/
 theorem isPerfect_of_isCompactObject_of_qcqs (X : Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (K : Stacks.Duality.quasiCoherentDerivedCategory X)
-    (hK : IsCompactObject.{u} K) :
+    (hK : CategoryTheory.IsCompactObject.{u} K) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K.obj := by
   obtain ⟨C, ⟨eC⟩⟩ := Functor.EssSurj.mem_essImage DerivedCategory.Q K.obj
   refine (Stacks.Cohomology.PerfectComplexes.isPerfect_iff_of_model _ _ (by exact Iso.refl _)
@@ -147,8 +147,8 @@ theorem isPerfect_of_isCompactObject_of_qcqs (X : Scheme.{u}) [CompactSpace X]
   have : (Stacks.Duality.quasiCoherentDerivedPushforward hV.fromSpec
       (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs hV.fromSpec)).Additive :=
     adj.right_adjoint_additive
-  have hc : IsCompactObject.{u} ((restrictedDerivedRestrict hV.fromSpec).obj K) :=
-    isCompactObject_map_of_adjunction adj hK
+  have hc : CategoryTheory.IsCompactObject.{u} ((restrictedDerivedRestrict hV.fromSpec).obj K) :=
+    CategoryTheory.isCompactObject_map_of_adjunction adj hK
   have hp := (AlgebraicGeometry.isCompactObject_iff_isPerfect_spec_of_model Γ(X, V) _).1 hc
   have hp' : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec Γ(X, V)).toRingedSpace)
       (DerivedCategory.Q.obj
@@ -184,7 +184,7 @@ theorem exists_finite_perfect_generators (X : Scheme.{u}) [CompactSpace X]
   let K' : Stacks.Duality.quasiCoherentDerivedCategory X := ⟨K, hK⟩
   have hz : IsZero K' := by
     refine hEgen _ ?_
-    rw [rightOrthogonal_shiftClosure_ofObj_iff]
+    rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
     intro i n g
     apply ιQ.map_injective
     rw [Functor.map_zero, ← cancel_epi ((ιQ.commShiftIso n).inv.app (E i)), comp_zero]
@@ -231,16 +231,16 @@ theorem exists_isPerfect_generator_modules (X : Scheme.{u}) [CompactSpace X]
         (∀ (n : ℤ) (f : G⟦n⟧ ⟶ K), f = 0) → IsZero K := by
   obtain ⟨ι, hι, E, hEp, hEgen⟩ := Stacks.Duality.QcqsPerfect.exists_finite_perfect_generators X
   let := Fintype.ofFinite ι
-  let e := modelEquiv (Scheme.Modules.hasDerivedCategory X) (HasDerivedCategory.standard X.Modules)
+  let e := modelEquiv (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) (HasDerivedCategory.standard X.Modules)
   let : e.functor.CommShift ℤ := StacksDraft.Perfect.derivedEquivalenceCommShift _ _
   let F : ι → DerivedCategory X.Modules := fun i => e.functor.obj (E i)
   have hF : ∀ i, Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1}
       (X := X.toRingedSpace) (F i) := fun i => by
     obtain ⟨C, ⟨eC⟩⟩ :=
       Functor.EssSurj.mem_essImage
-        (@DerivedCategory.Q _ _ _ (Scheme.Modules.hasDerivedCategory X)) (E i)
+        (@DerivedCategory.Q _ _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)) (E i)
     have e₂ : DerivedCategory.Q.obj C ≅ F i :=
-      ((modelCompQIso (Scheme.Modules.hasDerivedCategory X)
+      ((modelCompQIso (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
         (HasDerivedCategory.standard X.Modules)).app C).symm ≪≫ e.functor.mapIso eC
     exact (Stacks.Cohomology.PerfectComplexes.isPerfect_iff_of_model _ _ (by exact eC)
       (by exact e₂)).1 (hEp i)
@@ -253,18 +253,18 @@ theorem exists_isPerfect_generator_modules (X : Scheme.{u}) [CompactSpace X]
   refine ⟨⨁ F, P.prop_of_isLimit_fan (biproduct.isLimit F) hF, fun K hK hKG => ?_⟩
   obtain ⟨C, ⟨eK⟩⟩ := Functor.EssSurj.mem_essImage DerivedCategory.Q K
   have eK' : e.inverse.obj K ≅
-      (@DerivedCategory.Q _ _ _ (Scheme.Modules.hasDerivedCategory X)).obj C :=
-    e.inverse.mapIso eK.symm ≪≫ (modelInverseCompQIso (Scheme.Modules.hasDerivedCategory X)
+      (@DerivedCategory.Q _ _ _ (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)).obj C :=
+    e.inverse.mapIso eK.symm ≪≫ (modelInverseCompQIso (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
       (HasDerivedCategory.standard _)).app C
   have hK' : ∀ i : ℤ, ((@DerivedCategory.homologyFunctor _ _ _
-      (Scheme.Modules.hasDerivedCategory X) i).obj (e.inverse.obj K)).IsQuasicoherent := fun i =>
+      (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) i).obj (e.inverse.obj K)).IsQuasicoherent := fun i =>
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
       ((DerivedCategory.homologyFunctor X.Modules i).mapIso eK.symm ≪≫
         (DerivedCategory.homologyFunctorFactors X.Modules i).app C ≪≫
         ((@DerivedCategory.homologyFunctorFactors _ _ _
-          (Scheme.Modules.hasDerivedCategory X) i).app C).symm ≪≫
+          (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) i).app C).symm ≪≫
         (@DerivedCategory.homologyFunctor _ _ _
-          (Scheme.Modules.hasDerivedCategory X) i).mapIso eK'.symm) (hK i)
+          (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X) i).mapIso eK'.symm) (hK i)
   have hz := hEgen (e.inverse.obj K) hK' fun i n g => by
     apply e.functor.map_injective
     rw [Functor.map_zero, ← cancel_epi ((e.functor.commShiftIso n).inv.app (E i)),

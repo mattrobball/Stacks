@@ -60,9 +60,10 @@ canonical.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open AdicCompletion IsLocalRing
+open _root_.AdicCompletion _root_.IsLocalRing
 
 namespace AdicCompletion
 
@@ -156,6 +157,7 @@ theorem essFiniteType_residueField_adicCompletionMap {A : Type u} {B : Type v}
 end AdicCompletion
 
 namespace Algebra.FormallyUnramified
+open scoped _root_.Algebra _root_.Algebra.FormallyUnramified
 
 /-- A formally unramified local algebra over a local ring, with Noetherian target and separable
 residue field extension, extends the maximal ideal of the base to the maximal ideal of the
@@ -227,6 +229,7 @@ theorem map_maximalIdeal_of_isSeparable
 end Algebra.FormallyUnramified
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **Stacks Project, Tag 039I**, parts (1) and (2). An essentially finite type local
 homomorphism of Noetherian local rings is formally unramified if and only if the induced
@@ -276,7 +279,7 @@ theorem formallyUnramified_iff_formallyUnramified_adicCompletion
         (ResidueField (AdicCompletion (maximalIdeal B) B)) := by
       have : Algebra.EssFiniteType (ResidueField (AdicCompletion (maximalIdeal A) A))
           (ResidueField (AdicCompletion (maximalIdeal B) B)) :=
-        essFiniteType_algebraMap.mp
+        RingHom.essFiniteType_algebraMap.mp
           (AdicCompletion.essFiniteType_residueField_adicCompletionMap f hft)
       exact Algebra.FormallyUnramified.isSeparable _ _
     exact (Algebra.FormallyUnramified.iff_map_maximalIdeal_eq (R := A) (S := B)).mpr
@@ -374,14 +377,14 @@ theorem isEtaleLocalHom_adicCompletion_iff_etale_adicCompletion
         (AdicCompletion (maximalIdeal B) B) :=
       Algebra.FinitePresentation.of_finiteType.mp inferInstance
     have : Module.Flat (AdicCompletion (maximalIdeal A) A)
-        (AdicCompletion (maximalIdeal B) B) := flat_algebraMap_iff.mp hflat
+        (AdicCompletion (maximalIdeal B) B) := RingHom.flat_algebraMap_iff.mp hflat
     exact Algebra.Etale.of_formallyUnramified_of_flat
   · intro h
     have : Algebra.Etale (AdicCompletion (maximalIdeal A) A)
       (AdicCompletion (maximalIdeal B) B) := h
     have : Algebra.FiniteType (AdicCompletion (maximalIdeal A) A)
       (AdicCompletion (maximalIdeal B) B) := inferInstance
-    exact ⟨(Etale.iff_flat_and_formallyUnramified.mp (etale_algebraMap.mpr h)).1, inferInstance,
+    exact ⟨(RingHom.Etale.iff_flat_and_formallyUnramified.mp (RingHom.etale_algebraMap.mpr h)).1, inferInstance,
       Algebra.EssFiniteType.of_finiteType _ _⟩
 
 /-- **Stacks Project, Tag 039M.** The completion of the target of an étale local homomorphism of
@@ -404,7 +407,7 @@ theorem exists_linearEquiv_fin_adicCompletion_of_isEtaleLocalHom
   let : Algebra A B := f.toAlgebra
   have : Module.Finite Ac Bc :=
     moduleFinite_adicCompletion_of_formallyUnramified f hf.2.1 hf.2.2
-  have : Module.Flat Ac Bc := flat_algebraMap_iff.mp ((adicCompletionMap_flat_iff f).2 hf.1)
+  have : Module.Flat Ac Bc := RingHom.flat_algebraMap_iff.mp ((adicCompletionMap_flat_iff f).2 hf.1)
   have : Module.Free Ac Bc := Module.free_of_flat_of_isLocalRing
   set b := Module.Free.chooseBasis Ac Bc with hb
   have : Nontrivial Bc := inferInstance
@@ -414,3 +417,4 @@ theorem exists_linearEquiv_fin_adicCompletion_of_isEtaleLocalHom
     (Finsupp.linearEquivFunOnFinite Ac Ac (Fin _))
 
 end RingHom
+end Stacks

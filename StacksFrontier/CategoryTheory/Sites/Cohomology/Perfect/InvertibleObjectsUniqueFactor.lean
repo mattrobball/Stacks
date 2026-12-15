@@ -54,9 +54,10 @@ and `1` are nowhere equal; only `LocallyEitherUnit`, which is Stacks 04ES (1), i
 * [Stacks Project, Tag 04EU](https://stacks.math.columbia.edu/tag/04EU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -213,3 +214,4 @@ end ProductDecomposition
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

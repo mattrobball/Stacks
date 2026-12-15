@@ -30,19 +30,21 @@ algebraic spaces of finite presentation over the base into the `2`-fibre product
 `FP_U ×_{FP_V} FP_W` (Stacks 0E8Z).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 /-! ### Finite presentation and isomorphisms of arrows -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (f' : X' ⟶ Y')
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -79,7 +81,7 @@ theorem isFinitePresentation_pullback_snd_range {F G H : (BigFppfOver B S hS)ᵒ
     {g : F ⟶ H} {p : G ⟶ H} [Mono p] {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : P ⟶ F}
     {b : P ⟶ G} (h : IsPullback a b g p) (hb : IsFinitePresentation B S hS b) :
     IsFinitePresentation B S hS (pullback.snd g (Subfunctor.range p).ι) := by
-  have h' := h.of_toRange
+  have h' := (CategoryTheory.IsPullback.of_toRange h)
   have hb' : IsFinitePresentation B S hS (b ≫ Subfunctor.toRange p) :=
     isFinitePresentation_of_arrowIso B S hS b (b ≫ Subfunctor.toRange p) (𝟙 _)
       (Subfunctor.toRange p) (by simp) hb
@@ -153,7 +155,7 @@ open CategoryTheory.SubterminalGlueing
 
 attribute [local instance] BigFppfOver.hasSheafify_type
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z U W V : BigFppfOver B S hS}
 
 /-! ### Coverings of the base by two opens -/
@@ -163,8 +165,8 @@ generate a covering sieve of its fppf topology. This is
 `AlgebraicGeometry.BigFppfOver.ofArrows_mem_topology_of_isOpenImmersion` for a two-element
 family. -/
 theorem ofTwoArrows_mem_topology (jU : U ⟶ Z) (jW : W ⟶ Z)
-    (hjU : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
-    (hjW : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
+    (hjU : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jU))
+    (hjW : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jW))
     (hcov : ∀ x : (BigFppfOver.toScheme B S hS).obj Z,
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jU) ∨
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map jW)) :
@@ -188,7 +190,7 @@ Mayer--Vietoris square for the fppf topology. -/
 noncomputable def mayerVietorisSquare
     (hcov : Sieve.ofTwoArrows jU jW ∈ BigFppfOver.topology B S hS Z)
     (X : BigFppfOver B S hS) : (BigFppfOver.topology B S hS).MayerVietorisSquare :=
-  (BigFppfOver.topology B S hS).mayerVietorisSquareProd hZ hV hcov X
+  (CategoryTheory.GrothendieckTopology.mayerVietorisSquareProd (BigFppfOver.topology B S hS) hZ hV hcov X)
 
 /-- The sheaf condition of an algebraic space over `S` at the Mayer--Vietoris square of an object
 `X` relative to a two-element covering of the base: the sections over `X` are the fibre product
@@ -249,7 +251,7 @@ theorem baseChangeSquareIso_hom_app_left (w : iU ≫ jU = iW ≫ jW)
     (T : FinitePresentationSpacesOver B S hS Z) :
     (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS V)).map
         ((baseChangeSquareIso B S hS w).hom.app T) =
-      (Over.pullbackSquareIso (u := yoneda.map jU) (p := yoneda.map jW)
+      (CategoryTheory.Over.pullbackSquareIso (u := yoneda.map jU) (p := yoneda.map jW)
         (q := yoneda.map iU) (v := yoneda.map iW)
         (by rw [← Functor.map_comp, ← Functor.map_comp, w])).hom.app T.obj :=
   Functor.map_preimage _ _
@@ -286,8 +288,8 @@ theorem over_hom_ext_of_pullback_map_eq
     f = g := by
   refine Over.OverMorphism.ext ?_
   refine natTrans_ext_of_prod_app B S hS hZ hV hcov hY ?_ ?_
-  · exact Over.app_prod_eq_of_pullback_map_eq hZ jU (isSubterminal_of_mono_isTerminal hZ jU) hfU
-  · exact Over.app_prod_eq_of_pullback_map_eq hZ jW (isSubterminal_of_mono_isTerminal hZ jW) hfW
+  · exact CategoryTheory.Over.app_prod_eq_of_pullback_map_eq hZ jU (CategoryTheory.isSubterminal_of_mono_isTerminal hZ jU) hfU
+  · exact CategoryTheory.Over.app_prod_eq_of_pullback_map_eq hZ jW (CategoryTheory.isSubterminal_of_mono_isTerminal hZ jW) hfW
 
 include hZ in
 /-- **The comparison functor into the `2`-fibre product is faithful.** Two morphisms with the
@@ -309,3 +311,4 @@ end FinitePresentationSpacesOver
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -85,9 +85,10 @@ available; the complex-level identity above is independent of it and holds for e
 * [Stacks Project, Tag 093Y](https://stacks.math.columbia.edu/tag/093Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open AlgebraicGeometry.SheafOfModules
 open Stacks.Cohomology.SheafHomComplexCurrying
 
@@ -96,10 +97,11 @@ universe u
 attribute [local instance] CochainComplex.monoidalClosed CochainComplex.symmetricCategory
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
-  (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-! The monoidal, symmetric and closed structures on `Mod(𝒪)`, and the graded-object
 hypotheses of the monoidal structure on `Comp(Mod(𝒪))`, are the ones
@@ -114,25 +116,25 @@ None of them is an assumption: they are the same instances as there. -/
 
 /-- The monoidal structure on `Mod(𝒪)` whose tensor product is
 `Stacks.SheafOfModules.Tensor.sheafTensor`, with the site written out. -/
-local instance monoidalSite : MonoidalCategory (Mod X.O) :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor (J := X.J) X.O
+local instance monoidalSite : MonoidalCategory (Cohomology.SheafHomComplexCurrying.Mod X.O) :=
+  SheafOfModules.monoidalCategorySheafTensor (J := X.J) X.O
 
 /-- `⊗_𝒪` is symmetric, named for the same reason. -/
-local instance symmetricSite : SymmetricCategory (Mod X.O) :=
-  _root_.SheafOfModules.symmetricCategorySheafTensor (J := X.J) X.O
+local instance symmetricSite : SymmetricCategory (Cohomology.SheafHomComplexCurrying.Mod X.O) :=
+  SheafOfModules.symmetricCategorySheafTensor (J := X.J) X.O
 
 /-- `⊗_𝒪` is bilinear on morphisms, named for the same reason. -/
-local instance monoidalPreadditiveSite : MonoidalPreadditive (Mod X.O) :=
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor (J := X.J) X.O
+local instance monoidalPreadditiveSite : MonoidalPreadditive (Cohomology.SheafHomComplexCurrying.Mod X.O) :=
+  SheafOfModules.monoidalPreadditiveSheafTensor (J := X.J) X.O
 
 /-- `Mod(𝒪)` is monoidal closed, named for the same reason. -/
-local instance monoidalClosedSite : MonoidalClosed (Mod X.O) :=
-  _root_.SheafOfModules.monoidalClosedSheafTensor (J := X.J) X.O
+local instance monoidalClosedSite : MonoidalClosed (Cohomology.SheafHomComplexCurrying.Mod X.O) :=
+  SheafOfModules.monoidalClosedSheafTensor (J := X.J) X.O
 
 /-- `- ⊗_𝒪 𝒢` commutes with colimits, named for the same reason. -/
-local instance preservesColimitTensorRightSite {T : Type*} [Category T] (F : T ⥤ Mod X.O)
-    (N : Mod X.O) : PreservesColimit F (tensorRight N) :=
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor (J := X.J) X.O F N
+local instance preservesColimitTensorRightSite {T : Type*} [Category T] (F : T ⥤ Cohomology.SheafHomComplexCurrying.Mod X.O)
+    (N : Cohomology.SheafHomComplexCurrying.Mod X.O) : PreservesColimit F (tensorRight N) :=
+  SheafOfModules.preservesColimit_tensorRight_sheafTensor (J := X.J) X.O F N
 
 /-- The total complexes of the tensor double complexes of complexes of `𝒪`-modules exist. -/
 local instance hasMapBifunctorMod : ∀ K L : Complexes X.O,
@@ -143,25 +145,25 @@ local instance hasMapBifunctorMod : ∀ K L : Complexes X.O,
 /-- The graded tensor products of `𝒪`-modules exist; the same instance as in
 `Stacks.Cohomology.SheafHomComplexCurrying`, named rather than synthesized because instance
 search solves the `∀`-quantified form only in applied form. -/
-local instance hasTensorMod : ∀ A B : GradedObject ℤ (Mod X.O), GradedObject.HasTensor A B :=
+local instance hasTensorMod : ∀ A B : GradedObject ℤ (Cohomology.SheafHomComplexCurrying.Mod X.O), GradedObject.HasTensor A B :=
   hasTensor (J := X.J) X.O
 
 /-- The left-bracketed triple graded tensor products of `𝒪`-modules are good. -/
-local instance hasGoodTensor₁₂TensorMod : ∀ A B C : GradedObject ℤ (Mod X.O),
+local instance hasGoodTensor₁₂TensorMod : ∀ A B C : GradedObject ℤ (Cohomology.SheafHomComplexCurrying.Mod X.O),
     GradedObject.HasGoodTensor₁₂Tensor A B C := hasGoodTensor₁₂Tensor (J := X.J) X.O
 
 /-- The right-bracketed triple graded tensor products of `𝒪`-modules are good. -/
-local instance hasGoodTensorTensor₂₃Mod : ∀ A B C : GradedObject ℤ (Mod X.O),
+local instance hasGoodTensorTensor₂₃Mod : ∀ A B C : GradedObject ℤ (Cohomology.SheafHomComplexCurrying.Mod X.O),
     GradedObject.HasGoodTensorTensor₂₃ A B C := hasGoodTensorTensor₂₃ (J := X.J) X.O
 
 /-- A morphism out of a fourfold graded tensor product of `𝒪`-modules is determined on the
 summands. -/
-local instance hasTensor₄ObjExtMod : ∀ A B C D : GradedObject ℤ (Mod X.O),
+local instance hasTensor₄ObjExtMod : ∀ A B C D : GradedObject ℤ (Cohomology.SheafHomComplexCurrying.Mod X.O),
     GradedObject.HasTensor₄ObjExt A B C D := hasTensor₄ObjExt (J := X.J) X.O
 
 /-- `𝒪_f`, as a complex of `𝒪`-modules concentrated in degree zero. -/
 abbrev awayComplex : Complexes X.O :=
-  (CochainComplex.singleFunctor (Mod X.O) 0).obj (awayModule X f)
+  (CochainComplex.singleFunctor (Cohomology.SheafHomComplexCurrying.Mod X.O) 0).obj (awayModule X f)
 
 /-- **`Tot(𝒪_f ⊗_𝒪 𝒪_g) = 𝒪_{f g}`** for the complexes concentrated in degree zero: the total
 complex of the tensor double complex of two such complexes is concentrated in degree zero, on
@@ -169,7 +171,7 @@ the tensor product of the two sheaves, which is `𝒪_{f g}`. -/
 def awayComplexTensorIso :
     awayComplex X (mulGlobalSection X f g) ≅
       tensorComplex X.O (awayComplex X f) (awayComplex X g) :=
-  ((CochainComplex.singleFunctor (Mod X.O) 0).mapIso (awayTensorSheafIso X f g)).symm ≪≫
+  ((CochainComplex.singleFunctor (Cohomology.SheafHomComplexCurrying.Mod X.O) 0).mapIso (awayTensorSheafIso X f g)).symm ≪≫
     (HomologicalComplex.mapBifunctorSingleIso (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (awayModule X f) (awayModule X g)).symm
 
@@ -184,7 +186,7 @@ def awaySheafHomComplexMulIso (I : Complexes X.O) :
         (awayComplex X (mulGlobalSection X f g)) I :=
   Stacks.Cohomology.SheafHomComplexCurrying.sheafHomTensorIso X.O
       (awayComplex X f) (awayComplex X g) I ≪≫
-    (MonoidalClosed.preIso (awayComplexTensorIso X f g)).app I
+    (CategoryTheory.MonoidalClosed.preIso (awayComplexTensorIso X f g)).app I
 
 section Derived
 
@@ -221,3 +223,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

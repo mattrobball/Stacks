@@ -47,12 +47,12 @@ universe u
 /-- **A derived colimit of an isomorphic system.** If `K = hocolim Gₙ` with coprojections `cₙ`
 and `e : F ≅ G` is an isomorphism of systems, then `K = hocolim Fₙ` with coprojections
 `eₙ ≫ cₙ`. -/
-theorem CategoryTheory.Pretriangulated.IsHomotopyColimitWith.ofIsoSystem {D : Type*}
+theorem _root_.Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith.ofIsoSystem {D : Type*}
     [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F G : ℕ ⥤ D} [HasCoproduct F.obj] [HasCoproduct G.obj] {K : D} {c : ∀ n, G.obj n ⟶ K}
-    (e : F ≅ G) (h : IsHomotopyColimitWith G K c) :
-    IsHomotopyColimitWith F K (fun n => e.hom.app n ≫ c n) := by
+    (e : F ≅ G) (h : Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith G K c) :
+    Stacks.CategoryTheory.Pretriangulated.IsHomotopyColimitWith F K (fun n => e.hom.app n ≫ c n) := by
   obtain ⟨p, q, hT, hc⟩ := h
   let σ : ∐ F.obj ≅ ∐ G.obj :=
     { hom := Limits.Sigma.desc fun n => e.hom.app n ≫ Limits.Sigma.ι G.obj n
@@ -109,27 +109,27 @@ theorem exists_isHomotopyColimitWith_derivedGlobalSectionsOver_derivedSheafHom
     [Flat f] [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] :
     ∃ (L : ℕᵒᵖ ⥤ DerivedCategory X.Modules)
       (d : ∀ n, (Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op (L.obj (op n))) ⋙
-          derivedGlobalSectionsOver p ⟶
+          AlgebraicGeometry.derivedGlobalSectionsOver p ⟶
         Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f.toLRSHom.toShHom ⋙
-          derivedGlobalSectionsOver (f ≫ p)),
+          AlgebraicGeometry.derivedGlobalSectionsOver (f ≫ p)),
       (∀ n, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (L.obj (op n))) ∧
       (∀ n, Functor.whiskerRight ((Stacks.SheafOfModules.derivedSheafHom X.sheaf).map
-          (L.map (homOfLE (Nat.le_succ n)).op).op) (derivedGlobalSectionsOver p) ≫ d (n + 1) =
+          (L.map (homOfLE (Nat.le_succ n)).op).op) (AlgebraicGeometry.derivedGlobalSectionsOver p) ≫ d (n + 1) =
           d n) ∧
       ∀ K : DerivedCategory X.Modules,
         (∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent) →
-        IsHomotopyColimitWith
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith
           (L.rightOp ⋙ (Stacks.SheafOfModules.derivedSheafHom X.sheaf).flip.obj K ⋙
-            derivedGlobalSectionsOver p)
-          ((derivedGlobalSectionsOver (f ≫ p)).obj
+            AlgebraicGeometry.derivedGlobalSectionsOver p)
+          ((AlgebraicGeometry.derivedGlobalSectionsOver (f ≫ p)).obj
             ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
               f.toLRSHom.toShHom).obj K))
           (fun n => (d n).app K) := by
   obtain ⟨E, c, hEp, hcomp, hcolim⟩ :=
     exists_isHomotopyColimitWith_derivedGlobalSectionsOver_derivedTensor p f
   let T := Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.toRingedSpace.sheaf
-  let Γ := derivedGlobalSectionsOver p
-  let O := RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite X.sheaf)
+  let Γ := AlgebraicGeometry.derivedGlobalSectionsOver p
+  let O := AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite X.sheaf)
   let L : ℕᵒᵖ ⥤ DerivedCategory X.Modules :=
     E.op ⋙ (Stacks.SheafOfModules.derivedSheafHom X.sheaf).flip.obj O
   have hEs : ∀ n, (Stacks.SheafOfModules.ringedSite X.sheaf).IsPerfect (E.obj n) := fun n =>
@@ -163,7 +163,7 @@ theorem exists_isHomotopyColimitWith_derivedGlobalSectionsOver_derivedSheafHom
         E ⋙ T.obj K ⋙ Γ :=
       NatIso.ofComponents (fun n => Γ.mapIso ((ψ n).app K).symm) fun {n m} g =>
         (Γ.map_comp _ _).symm.trans ((congrArg Γ.map (hψ g K)).trans (Γ.map_comp _ _))
-    exact (IsHomotopyColimitWith.ofIsoSystem e h).congr_coprojections fun n => rfl
+    exact (CategoryTheory.Pretriangulated.IsHomotopyColimitWith.ofIsoSystem e h).congr_coprojections fun n => rfl
 
 end Tag
 

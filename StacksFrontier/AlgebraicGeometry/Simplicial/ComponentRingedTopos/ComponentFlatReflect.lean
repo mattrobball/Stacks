@@ -60,9 +60,10 @@ restriction to the component is the comparison of Stacks 00XR (1), as in
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.RelationSheaf Stacks.Sheaves.ToposPullback
 
 universe u
@@ -184,3 +185,4 @@ theorem isFlat_of_forall_isFlat_componentPullbackModule'
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

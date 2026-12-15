@@ -69,13 +69,14 @@ quotient is `A ⧸ 𝔭ᵢ`.
 
 @[expose] public section
 
+namespace Stacks
 /-- The support of a module isomorphic to `R ⧸ I` is the zero locus `V(I)`. -/
 private theorem support_eq_zeroLocus_of_equiv_quotient {R : Type*} [CommRing R] {N : Type*}
     [AddCommGroup N] [Module R N] {I : Ideal R} (e : N ≃ₗ[R] R ⧸ I) :
     Module.support R N = PrimeSpectrum.zeroLocus (I : Set R) := by
   rw [e.support_eq, Module.support_eq_zeroLocus, Ideal.annihilator_quotient]
 
-open Module PrimeSpectrum in
+open Module _root_.PrimeSpectrum in
 /-- Core step (Stacks 00L3 applied to a single inclusion `N₁ ≤ N₂` whose
 quotient is `A / 𝔭`): the support of `N₂` is the support of `N₁` together with
 `V(𝔭)`. Uses the short exact sequence `0 → N₁ → N₂ → N₂/N₁ → 0`. -/
@@ -95,7 +96,7 @@ theorem support_eq_support_union_zeroLocus
   congr 1
   exact (Submodule.comapSubtypeEquivOfLe hle).support_eq
 
-open Module PrimeSpectrum in
+open Module _root_.PrimeSpectrum in
 /-- Induction along the filtration: the support of the `m`-th submodule
 `Mₘ = s.toFun m` is the union of `V(𝔭ᵢ)` over the steps `i` strictly below `m`. -/
 theorem support_toFun_eq_iUnion_zeroLocus
@@ -133,7 +134,7 @@ theorem support_toFun_eq_iUnion_zeroLocus
       or_and_right, exists_or]
     exact or_congr_right ⟨fun hx => ⟨i, rfl, hx⟩, fun ⟨j, hj, hx⟩ => (Fin.ext hj : j = i) ▸ hx⟩
 
-open Module PrimeSpectrum in
+open Module _root_.PrimeSpectrum in
 /-- **Stacks 00L4, main statement.** With the filtration data of Stacks 00L0,
 the support of `M` is the union of the closed sets `V(𝔭ᵢ)`. -/
 @[stacks 00L4]
@@ -154,7 +155,7 @@ theorem support_eq_iUnion_zeroLocus
   exact (support_toFun_eq_iUnion_zeroLocus A M s hhead p hp s.length (Nat.lt_succ_self _)).trans
     (Set.iUnion_congr fun i => by simp [i.isLt])
 
-open Module PrimeSpectrum in
+open Module _root_.PrimeSpectrum in
 /-- **Stacks 00L4, "in particular".** Each prime `𝔭ᵢ` lies in the support of
 `M`. -/
 @[stacks 00L4]
@@ -371,3 +372,6 @@ theorem isFiniteLength_of_support_subset {R : Type*} [CommRing R] [IsNoetherianR
   · exact IsFiniteLength.of_subsingleton
   · exact isFiniteLength_of_support
       (h.antisymm (Set.singleton_subset_iff.mpr (IsLocalRing.closedPoint_mem_support R M)))
+end
+end
+end Stacks

@@ -85,11 +85,12 @@ by the divided power chain rule, hence every `ξ^[n] z^i`; and those are the fre
 * [Stacks Project, Lemma 60.6.9, Tag 07HW](https://stacks.math.columbia.edu/tag/07HW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
 open scoped TensorProduct
 
@@ -111,7 +112,7 @@ public theorem isDPMorphism_algebraMap_primeDividedPowers (hp : p ≠ 0) :
     (isDPMorphism_relationQuotientMk B p lam hp)
     (DividedPowers.IsDPMorphism.comp (zPolyDPRing B).dividedPowers
       (isDPMorphism_C_polynomialDividedPowerRing (xiDPRing B))
-      (setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B Unit))
+      (DividedPowers.setIndexedDividedPowerPolynomialCoefficient_isDPMorphism B Unit))
   have h : (relationQuotientMk B p lam).comp
       ((Polynomial.C : XiAlg B →+* Polynomial (XiAlg B)).comp
         (algebraMap (B : Type u) (XiAlg B))) =
@@ -890,7 +891,7 @@ public theorem exists_homotopyInverse_pthRootExtension_dividedPowerDifferentials
     (B : DividedPowerRing.{u}) (p : ℕ) (lam : (B : Type u)) (hp : p ≠ 0)
     [Algebra A (B : Type u)]
     [Nontrivial (XiAlg B)] [Fact p.Prime]
-    [Algebra (IntegersAtPrime p) (B : Type u)]
+    [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)]
     [AddCommGroup M] [Module (B : Type u) M]
     (S : SourceDeRham A (B : Type u))
     (S' : SourceDeRham A (primeRing B p lam))
@@ -1027,3 +1028,4 @@ end Crystalline
 end
 
 end
+end Stacks

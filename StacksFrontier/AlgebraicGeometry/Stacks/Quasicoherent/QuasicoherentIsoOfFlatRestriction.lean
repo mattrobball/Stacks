@@ -46,13 +46,15 @@ The module universe is `u + 1`, that of `AlgebraicGeometry.Stack.FlatFppf.module
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The flat objects of the slice of `𝒳` at an object: the arrows `w ⟶ z` with `w` flat. -/
@@ -65,7 +67,7 @@ theorem associatedTopology_overForget_comp (z : 𝒳.val.val.obj) :
     BigFppfOver.associatedTopology B S hS (Over.forget z ⋙ 𝒳.val.val.p) .fppf =
       (fppfTopology B S hS 𝒳.val).over z :=
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
-  Functor.inheritedTopology_overForget_comp 𝒳.val.val.p _ z
+  CategoryTheory.Functor.inheritedTopology_overForget_comp 𝒳.val.val.p _ z
 
 /-- The flat objects of a slice are closed under the pullbacks of **Stacks 07AK** (1) for the
 fppf topology. -/
@@ -77,14 +79,14 @@ theorem isClosedUnderSitePullback_sliceFlatObject (z : 𝒳.val.val.obj) :
 /-- The slice of `𝒳` at an object, viewed over the schemes over `S` through `Over.forget z`, is
 fibred in groupoids. -/
 theorem isFiberedInGroupoids_overForget_comp (z : 𝒳.val.val.obj) :
-    (Over.forget z ⋙ 𝒳.val.val.p).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.comp _ _ (Functor.IsFiberedInGroupoids.over_forget z)
+    (CategoryTheory.Functor.IsFiberedInGroupoids (Over.forget z ⋙ 𝒳.val.val.p)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.comp _ _ (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget z)
     𝒳.val.isFiberedInGroupoids
 
 /-- The inclusion of the flat objects of a slice is continuous. -/
 theorem isContinuous_ι_sliceFlatObject (z : 𝒳.val.val.obj) :
     (sliceFlatObject B S hS 𝒳 z).ι.IsContinuous
-      ((sliceFlatObject B S hS 𝒳 z).ι.inheritedTopology ((fppfTopology B S hS 𝒳.val).over z))
+      ((CategoryTheory.Functor.inheritedTopology (sliceFlatObject B S hS 𝒳 z).ι ((fppfTopology B S hS 𝒳.val).over z)))
       ((fppfTopology B S hS 𝒳.val).over z) := by
   have h := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
     (Over.forget z ⋙ 𝒳.val.val.p) (sliceFlatObject B S hS 𝒳 z) .fppf
@@ -95,7 +97,7 @@ theorem isContinuous_ι_sliceFlatObject (z : 𝒳.val.val.obj) :
 /-- The inclusion of the flat objects of a slice is cocontinuous. -/
 theorem isCocontinuous_ι_sliceFlatObject (z : 𝒳.val.val.obj) :
     (sliceFlatObject B S hS 𝒳 z).ι.IsCocontinuous
-      ((sliceFlatObject B S hS 𝒳 z).ι.inheritedTopology ((fppfTopology B S hS 𝒳.val).over z))
+      ((CategoryTheory.Functor.inheritedTopology (sliceFlatObject B S hS 𝒳 z).ι ((fppfTopology B S hS 𝒳.val).over z)))
       ((fppfTopology B S hS 𝒳.val).over z) := by
   have h := isCocontinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
     (Over.forget z ⋙ 𝒳.val.val.p) (sliceFlatObject B S hS 𝒳 z) .fppf
@@ -110,19 +112,19 @@ isomorphism at every flat object is an isomorphism.** -/
 theorem isIso_over_of_isIso_val_app_flatObject {M N : SheafOfModules.{u + 1} R} (φ : M ⟶ N)
     (hφ : ∀ x, flatObject B S hS 𝒳.val x → IsIso (φ.val.app (op x)))
     {z : 𝒳.val.val.obj} (hz : flatObject B S hS 𝒳.val z)
-    (hM : (M.over z).HasGlobalPresentation) (hN : (N.over z).HasGlobalPresentation) :
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation (M.over z))) (hN : (Stacks.SheafOfModules.HasGlobalPresentation (N.over z))) :
     IsIso (φ.over z) := by
   let P := sliceFlatObject B S hS 𝒳 z
   let K := (fppfTopology B S hS 𝒳.val).over z
-  let KP := P.ι.inheritedTopology K
+  let KP := (CategoryTheory.Functor.inheritedTopology P.ι K)
   have := isContinuous_ι_sliceFlatObject B S hS 𝒳 z
   have := isCocontinuous_ι_sliceFlatObject B S hS 𝒳 z
   have : HasSheafify K AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} K
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} K
   have : K.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} K
   have : HasSheafify KP AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} KP
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} KP
   have : KP.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} KP
   let S' := (P.ι.sheafPushforwardContinuous RingCat.{u} KP K).obj (R.over z)
@@ -142,7 +144,7 @@ theorem isIso_over_of_isIso_val_app_flatObject {M N : SheafOfModules.{u + 1} R} 
 /-- **A morphism of quasi-coherent modules on an algebraic stack which is an isomorphism at every
 flat object is an isomorphism.** -/
 theorem isIso_of_isIso_val_app_flatObject {M N : SheafOfModules.{u + 1} R}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (hφ : ∀ x, flatObject B S hS 𝒳.val x → IsIso (φ.val.app (op x))) : IsIso φ :=
   Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_over
     (coversTop_flatObject_hasGlobalPresentation B S hS 𝒳 M N hM hN) φ fun i =>
@@ -155,7 +157,7 @@ namespace FlatFppf
 flat-fppf site is an isomorphism is an isomorphism**, at module universe `u + 1`. -/
 theorem isIso_of_isIso_moduleInverseImage_map
     {M N : SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (hφ : IsIso ((moduleInverseImage B S hS 𝒳).map φ)) : IsIso φ :=
   isIso_of_isIso_val_app_flatObject B S hS 𝒳 hM hN φ fun x hx =>
     Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_val_app ((moduleInverseImage B S hS 𝒳).map φ)
@@ -164,3 +166,4 @@ theorem isIso_of_isIso_moduleInverseImage_map
 end FlatFppf
 
 end AlgebraicGeometry.Stack
+end Stacks

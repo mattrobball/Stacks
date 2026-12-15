@@ -60,17 +60,19 @@ which contains affineness, and countable indexing needs no affineness at all.
 * [Stacks Project, Tag 0AKX](https://stacks.math.columbia.edu/tag/0AKX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A small index -/
 
@@ -249,3 +251,4 @@ end GeneralIndex
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

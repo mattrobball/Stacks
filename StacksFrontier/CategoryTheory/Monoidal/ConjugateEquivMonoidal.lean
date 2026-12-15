@@ -24,13 +24,15 @@ products in the purity half of [Tag 03VH](https://stacks.math.columbia.edu/tag/0
   compatibility along a monoidal adjunction of endofunctors.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open MonoidalCategory Functor.OplaxMonoidal Functor.LaxMonoidal
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor.OplaxMonoidal _root_.CategoryTheory.Functor.LaxMonoidal
 
-variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
+variable {C D : Type*} [Category* C] [Category* D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D]
   {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂)
   [L₁.OplaxMonoidal] [L₂.OplaxMonoidal] [R₁.LaxMonoidal] [R₂.LaxMonoidal]
   [adj₁.IsMonoidal] [adj₂.IsMonoidal]
@@ -40,29 +42,30 @@ monoidal adjunctions `L₁ ⊣ R₁` and `L₂ ⊣ R₂` and `β : L₂ ⟶ L₁
 structures, the conjugate `R₁ ⟶ R₂` is a monoidal natural transformation. -/
 theorem isMonoidal_conjugateEquiv (β : L₂ ⟶ L₁) (hη : β.app (𝟙_ C) ≫ η L₁ = η L₂)
     (hδ : ∀ X Y : C, β.app (X ⊗ Y) ≫ δ L₁ X Y = δ L₂ X Y ≫ (β.app X ⊗ₘ β.app Y)) :
-    NatTrans.IsMonoidal (conjugateEquiv adj₁ adj₂ β) where
+    CategoryTheory.NatTrans.IsMonoidal (CategoryTheory.conjugateEquiv adj₁ adj₂ β) where
   unit := by
     apply (adj₂.homEquiv _ _).symm.injective
-    rw [homEquiv_counit, homEquiv_counit, Functor.map_comp, Category.assoc,
-      conjugateEquiv_counit, β.naturality_assoc, map_ε_comp_counit_app_unit adj₁, hη,
-      map_ε_comp_counit_app_unit adj₂]
+    rw [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+      CategoryTheory.conjugateEquiv_counit, β.naturality_assoc, CategoryTheory.Adjunction.map_ε_comp_counit_app_unit adj₁, hη,
+      CategoryTheory.Adjunction.map_ε_comp_counit_app_unit adj₂]
   tensor X Y := by
     apply (adj₂.homEquiv _ _).symm.injective
-    rw [homEquiv_counit, homEquiv_counit, Functor.map_comp, Category.assoc,
-      conjugateEquiv_counit, β.naturality_assoc, map_μ_comp_counit_app_tensor adj₁,
-      reassoc_of% (hδ (R₁.obj X) (R₁.obj Y)), Functor.map_comp, Category.assoc,
-      map_μ_comp_counit_app_tensor adj₂, ← δ_natural_assoc, tensorHom_comp_tensorHom,
-      tensorHom_comp_tensorHom, conjugateEquiv_counit, conjugateEquiv_counit]
+    rw [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+      CategoryTheory.conjugateEquiv_counit, β.naturality_assoc, CategoryTheory.Adjunction.map_μ_comp_counit_app_tensor adj₁,
+      reassoc_of% (hδ (R₁.obj X) (R₁.obj Y)), CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+      CategoryTheory.Adjunction.map_μ_comp_counit_app_tensor adj₂, ← δ_natural_assoc, tensorHom_comp_tensorHom,
+      tensorHom_comp_tensorHom, CategoryTheory.conjugateEquiv_counit, CategoryTheory.conjugateEquiv_counit]
 
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-open MonoidalCategory Functor.OplaxMonoidal Functor.LaxMonoidal
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.Functor.OplaxMonoidal _root_.CategoryTheory.Functor.LaxMonoidal
 
 section Transpose
 
-variable {C : Type*} [Category* C] [MonoidalCategory C] {Φ Ψ : C ⥤ C} (adj : Φ ⊣ Ψ)
+variable {C : Type*} [Category* C] [CategoryTheory.MonoidalCategory C] {Φ Ψ : C ⥤ C} (adj : Φ ⊣ Ψ)
   [Φ.Monoidal] [Ψ.LaxMonoidal] [adj.IsMonoidal]
 
 /-- **Transposing a pairing compatibility along a monoidal adjunction.** Let `Φ ⊣ Ψ` be a
@@ -75,16 +78,17 @@ theorem μ_comp_map_comp_homEquiv_symm {F G T : C} (μ' : F ⊗ G ⟶ T) (τF : 
     (h : (τF ⊗ₘ τG) ≫ μ Ψ F G ≫ Ψ.map μ' = μ' ≫ τT) :
     μ Φ F G ≫ Φ.map μ' ≫ (adj.homEquiv _ _).symm τT =
       ((adj.homEquiv _ _).symm τF ⊗ₘ (adj.homEquiv _ _).symm τG) ≫ μ' := by
-  rw [← cancel_epi (δ Φ F G), Functor.Monoidal.δ_μ_assoc]
+  rw [← CategoryTheory.cancel_epi (δ Φ F G), CategoryTheory.Functor.Monoidal.δ_μ_assoc]
   apply (adj.homEquiv _ _).injective
-  rw [Adjunction.homEquiv_naturality_left, Equiv.apply_symm_apply, Adjunction.homEquiv_unit,
-    Functor.map_comp, Functor.map_comp, ← Category.assoc, unit_app_tensor_comp_map_δ adj,
-    Category.assoc, ← μ_natural_assoc, ← h, tensorHom_comp_tensorHom_assoc]
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left, Equiv.apply_symm_apply, CategoryTheory.Adjunction.homEquiv_unit,
+    CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, ← CategoryTheory.Category.assoc, CategoryTheory.Adjunction.unit_app_tensor_comp_map_δ adj,
+    CategoryTheory.Category.assoc, ← μ_natural_assoc, ← h, tensorHom_comp_tensorHom_assoc]
   congr 2 <;> exact ((adj.homEquiv _ _).apply_symm_apply _).symm.trans
-    (Adjunction.homEquiv_unit _ _ _ _)
+    (CategoryTheory.Adjunction.homEquiv_unit _ _ _ _)
 
 end Transpose
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

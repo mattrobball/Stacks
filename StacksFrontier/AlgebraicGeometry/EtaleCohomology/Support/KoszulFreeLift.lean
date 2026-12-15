@@ -36,13 +36,15 @@ lets the lifted sequence be recognised componentwise.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem exteriorPower_finiteFree {R : Type u} [CommRing R] (r n : ℕ) :
     Module.Finite R (⋀[R]^n (Fin r → R)) ∧ Module.Free R (⋀[R]^n (Fin r → R)) :=
@@ -387,3 +389,4 @@ public theorem exists_finiteFree_lift_of_fibrewise_koszul
   exact hscalarSeq
 
 end AlgebraicGeometry
+end Stacks

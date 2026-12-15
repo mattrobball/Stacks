@@ -33,15 +33,17 @@ of [Stacks Project, Tag 05ZS]; the compatible charts the pushout is built from f
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (hlift : HasEtaleChartLifts B S hS)
   {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y)
   (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
@@ -69,10 +71,10 @@ theorem pushout_spec_of_chartLift :
         IsPullback (schemeSpaceMap cY) pY w (pushout.inr i f) →
         IsPullback (schemeSpaceMap jY) pX pY f → schemeSpaceMap jX' ≫ pX' = pX ≫ i →
         jY ≫ cY = jX' ≫ cX' →
-        IsPullback (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cY).op)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cX').op)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jY).op)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jX').op)) := by
+        IsPullback (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cY).op)
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cX').op)
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jY).op)
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jX').op)) := by
   intro hatlas
   let := hasPushout_of_isThickening_of_isAffineHom B S hS hatlas i f hi hf
   exact ⟨inferInstance, pushout_inr_isThickening B S hS hatlas i f hi hf,
@@ -176,3 +178,4 @@ theorem pushoutGluing_flat_of_chartLift :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

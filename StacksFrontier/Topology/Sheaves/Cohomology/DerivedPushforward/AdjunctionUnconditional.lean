@@ -109,7 +109,7 @@ publicly through its import of `KFlat.PullbackFromTheStalkCriterion`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open TopologicalSpace MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 
@@ -123,18 +123,18 @@ Neither hypothesis on `C` can be dropped, and no hypothesis on `φ` is needed �
 is not assumed flat over `R`.  This is
 `CochainComplex.KFlat.acyclic_tensorObj_extendScalars_of_kFlat_of_acyclic` at the unit complex,
 read through the left unitor of the monoidal structure on complexes of `S`-modules. -/
-theorem acyclic_extendScalarsLarge_of_kFlat_of_acyclic.{v, uR, uS}
+theorem _root_.Stacks.CochainComplex.KFlat.acyclic_extendScalarsLarge_of_kFlat_of_acyclic.{v, uR, uS}
     {R : Type uR} {S : Type uS} [CommRing R] [CommRing S] (φ : R →+* S)
     {C : CochainComplex (ModuleCat.{max v uR uS} R) ℤ}
-    (hC : CochainComplex.KFlat.{uR, max v uS} C) (hCac : C.Acyclic) :
-    ((CochainComplex.extendScalarsLarge.{v, uR, uS} φ).obj C).Acyclic := by
+    (hC : Stacks.CochainComplex.KFlat.{uR, max v uS} C) (hCac : C.Acyclic) :
+    ((Stacks.CochainComplex.extendScalarsLarge.{v, uR, uS} φ).obj C).Acyclic := by
   let _ : MonoidalCategoryStruct (ModuleCat.{max v uR uS} S) :=
-    ModuleCat.liftedModuleMonoidalStruct.{uS, max v uR}
+    Stacks.ModuleCat.liftedModuleMonoidalStruct.{uS, max v uR}
   let _ : MonoidalCategory (ModuleCat.{max v uR uS} S) :=
-    ModuleCat.liftedModuleMonoidal.{uS, max v uR}
+    Stacks.ModuleCat.liftedModuleMonoidal.{uS, max v uR}
   let _ : MonoidalPreadditive (ModuleCat.{max v uR uS} S) :=
-    ModuleCat.liftedModuleMonoidalPreadditive.{uS, max v uR}
-  have h := acyclic_tensorObj_extendScalars_of_kFlat_of_acyclic.{v, uR, uS} φ hC hCac
+    Stacks.ModuleCat.liftedModuleMonoidalPreadditive.{uS, max v uR}
+  have h := Stacks.CochainComplex.KFlat.acyclic_tensorObj_extendScalars_of_kFlat_of_acyclic.{v, uR, uS} φ hC hCac
     (HomologicalComplex.tensorUnit (ModuleCat.{max v uR uS} S) (ComplexShape.up ℤ))
   exact fun i => HomologicalComplex.ExactAt.of_iso (h i) (HomologicalComplex.leftUnitor _)
 

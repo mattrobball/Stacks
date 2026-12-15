@@ -38,29 +38,31 @@ locally constant functions on `U` differs from `Λ` when `U` is disconnected.
 * [Stacks Project, Tag 08T9](https://stacks.math.columbia.edu/tag/08T9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SchemeOverRing
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- The constant presheaf `U ↦ Λ` of commutative rings on the small Zariski site of `X`. -/
-abbrev constantBasePresheaf (X : Scheme.{u}) : (Opens ↥X)ᵒᵖ ⥤ CommRingCat.{u} :=
+abbrev constantBasePresheaf (X : AlgebraicGeometry.Scheme.{u}) : (Opens ↥X)ᵒᵖ ⥤ CommRingCat.{u} :=
   (Functor.const _).obj (CommRingCat.of Λ)
 
 /-- The map from the constant presheaf `U ↦ Λ` to the constant sheaf `Λ̲`, its sheafification:
 the unit of sheafification. -/
-def constantBasePresheafToSheaf (X : Scheme.{u}) :
+def constantBasePresheafToSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     constantBasePresheaf Λ X ⟶ (constantBaseSheaf Λ X).obj :=
   toSheafify (Opens.grothendieckTopology ↥X) (constantBasePresheaf Λ X)
 
 /-- The map from the constant presheaf `U ↦ Λ` to the constant sheaf `Λ̲` is inverted by
 sheafification. -/
-theorem W_constantBasePresheafToSheaf (X : Scheme.{u}) :
+theorem W_constantBasePresheafToSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     (Opens.grothendieckTopology ↥X).W (constantBasePresheafToSheaf Λ X) :=
   (Opens.grothendieckTopology ↥X).W_toSheafify _
 
@@ -117,3 +119,4 @@ def sheafifiedSectionwiseCotangentComplexConstantAbIso :
 end AlgebraicGeometry.SchemeOverRing
 
 end
+end Stacks

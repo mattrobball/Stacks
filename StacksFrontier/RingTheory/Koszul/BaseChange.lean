@@ -22,6 +22,7 @@ functional `φ`, and it moves along a base change `R → S`.
   two functionals are compatible.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped ExteriorAlgebra
@@ -134,3 +135,4 @@ end BaseChange
 end Koszul
 
 end
+end Stacks

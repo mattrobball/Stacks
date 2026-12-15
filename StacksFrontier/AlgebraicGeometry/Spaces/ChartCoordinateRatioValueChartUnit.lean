@@ -15,15 +15,17 @@ hypotheses on identifications `UV`, `UA` of the readings of `𝒪` with `𝒪`. 
 identity for identifications equal to that one, with no further hypothesis on them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ChartUnit
 
@@ -103,9 +105,9 @@ section Coordinates
 variable {U P X : AlgebraicSpaces B S hS} (ι : U ⟶ P) (π : P ⟶ X)
   {F : Modules.{u, u} B S hS X.obj X.property} {L : Modules.{u, u} B S hS P.obj P.property}
   (τ : (modulePullback B S hS π).obj F ⟶ L)
-  {E : Modules.{u, u} B S hS X.obj X.property} (hEq : E.IsQuasicoherentOnSite)
-  (hOq : (SheafOfModules.unit (structureRingSheaf B S hS X) :
-    Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite)
+  {E : Modules.{u, u} B S hS X.obj X.property} (hEq : (SheafOfModules.IsQuasicoherentOnSite E))
+  (hOq : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit (structureRingSheaf B S hS X) :
+    Modules.{u, u} B S hS X.obj X.property)))
   (σE : E ⟶ F)
   (σO : (SheafOfModules.unit (structureRingSheaf B S hS X) : Modules.{u, u} B S hS X.obj
       X.property) ⟶ F)
@@ -147,18 +149,18 @@ theorem modulePullbackChartSection_value_eq_coordVector_of_chartUnit
         (schemeReading F (chartToSpace B S hS X d.V)))
     (hg : f ≫ Stacks.RelativeProj.projectiveBundleToBase (chartScheme d.V)
         (schemeReading F (chartToSpace B S hS X d.V)) =
-      _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
+      AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) d.g.left)
     (hf : Set.range f.base ⊆ Stacks.RelativeProj.splitQuotientComplement us)
     (ε : representedZariskiModule B S hS ((SmallEtale.toOver B S hS U.obj).obj d.U)
       ((modulePullback B S hS
         (X := representedAlgebraicSpace B S hS ((SmallEtale.toOver B S hS U.obj).obj d.U))
         (chartToSpace B S hS U d.U)).obj ((modulePullback B S hS ι).obj L)) ≅
-      (Scheme.Modules.pullback f).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (Stacks.RelativeProj.tautologicalDatum (schemeReading F (chartToSpace B S hS X d.V))).twist)
-    (hML : ∀ (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (hML : ∀ (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
         (σ₀ : M ⟶ F),
       QuotientReadingHyp M hM wρ
-        ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
             (associatedBigEtaleSite B) d.g.left)).map
           (schemeReadingMap (chartToSpace B S hS X d.V) σ₀) ≫
           (Stacks.RelativeProj.tautologicalDatum
@@ -200,9 +202,9 @@ section CoordinatesMk
 variable {U P X : AlgebraicSpaces B S hS} (ι : U ⟶ P) (π : P ⟶ X)
   {F : Modules.{u, u} B S hS X.obj X.property} {L : Modules.{u, u} B S hS P.obj P.property}
   (τ : (modulePullback B S hS π).obj F ⟶ L)
-  {E : Modules.{u, u} B S hS X.obj X.property} (hEq : E.IsQuasicoherentOnSite)
-  (hOq : (SheafOfModules.unit (structureRingSheaf B S hS X) :
-    Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite)
+  {E : Modules.{u, u} B S hS X.obj X.property} (hEq : (SheafOfModules.IsQuasicoherentOnSite E))
+  (hOq : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit (structureRingSheaf B S hS X) :
+    Modules.{u, u} B S hS X.obj X.property)))
   (σE : E ⟶ F)
   (σO : (SheafOfModules.unit (structureRingSheaf B S hS X) : Modules.{u, u} B S hS X.obj
       X.property) ⟶ F)
@@ -243,18 +245,18 @@ theorem modulePullbackChartSection_value_eq_coordVector_of_chartUnit_mk
         (schemeReading F (chartToSpace B S hS X Vc)))
     (hg : f ≫ Stacks.RelativeProj.projectiveBundleToBase (chartScheme Vc)
         (schemeReading F (chartToSpace B S hS X Vc)) =
-      _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
+      AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
     (hf : Set.range f.base ⊆ Stacks.RelativeProj.splitQuotientComplement us)
     (ε : representedZariskiModule B S hS ((SmallEtale.toOver B S hS U.obj).obj Uc)
       ((modulePullback B S hS
         (X := representedAlgebraicSpace B S hS ((SmallEtale.toOver B S hS U.obj).obj Uc))
         (chartToSpace B S hS U Uc)).obj ((modulePullback B S hS ι).obj L)) ≅
-      (Scheme.Modules.pullback f).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (Stacks.RelativeProj.tautologicalDatum (schemeReading F (chartToSpace B S hS X Vc))).twist)
-    (hML : ∀ (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (hML : ∀ (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
         (σ₀ : M ⟶ F),
       QuotientReadingHyp M hM wρ
-        ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
             (associatedBigEtaleSite B) g.left)).map
           (schemeReadingMap (chartToSpace B S hS X Vc) σ₀) ≫
           (Stacks.RelativeProj.tautologicalDatum
@@ -320,18 +322,18 @@ theorem modulePullbackChartSection_value_eq_coordVector_of_chartUnit_site
         (schemeReading F (chartToSpace B S hS X Vc)))
     (hg : f ≫ Stacks.RelativeProj.projectiveBundleToBase (chartScheme Vc)
         (schemeReading F (chartToSpace B S hS X Vc)) =
-      _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
+      AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)
     (hf : Set.range f.base ⊆ Stacks.RelativeProj.splitQuotientComplement us)
     (ε : representedZariskiModule B S hS ((SmallEtale.toOver B S hS U.obj).obj Uc)
       ((modulePullback B S hS
         (X := representedAlgebraicSpace B S hS ((SmallEtale.toOver B S hS U.obj).obj Uc))
         (chartToSpace B S hS U Uc)).obj ((modulePullback B S hS ι).obj L)) ≅
-      (Scheme.Modules.pullback f).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback f).obj
         (Stacks.RelativeProj.tautologicalDatum (schemeReading F (chartToSpace B S hS X Vc))).twist)
-    (hML : ∀ (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (hML : ∀ (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
         (σ₀ : M ⟶ F),
       QuotientReadingHyp M hM wρ
-        ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom
             (associatedBigEtaleSite B) g.left)).map
           (schemeReadingMap (chartToSpace B S hS X Vc) σ₀) ≫
           (Stacks.RelativeProj.tautologicalDatum
@@ -372,3 +374,4 @@ end CoordinatesMk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

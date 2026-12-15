@@ -6,6 +6,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -549,3 +550,4 @@ theorem totalD_comp_totalD (c : CplxCplx) (n : ℤ) :
   AddMonoidHom.ext fun x => c.totalD_totalD_eq_zero x
 
 end CplxCplx
+end Stacks

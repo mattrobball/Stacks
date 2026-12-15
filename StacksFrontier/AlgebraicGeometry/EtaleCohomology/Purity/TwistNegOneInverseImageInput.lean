@@ -32,22 +32,22 @@ The twisted tower does not depend on the structure map to the field
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology.Purity
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The Tate twist commutes with inverse image, on towers**: for `g : Y ⟶ X` a morphism of
@@ -55,7 +55,7 @@ Noetherian schemes of the big étale site, `fX : X ⟶ Spec k` with `ℓ` invert
 lisse ℓ-adic sheaf `F` on `X`, the inverse image of the tower `n ↦ 𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` is the
 tower `n ↦ 𝓗om(μ_{ℓⁿ⁺¹}, (g⁻¹ F)ₙ)`, as towers of sheaves of `ℤ_ℓ`-modules. -/
 def TwistNegOneTowerInverseImageInput : Prop :=
-  ∀ (X Y : B.Scheme) [IsNoetherian X.obj] [IsNoetherian Y.obj] (g : Y ⟶ X) (k : Type u) [Field k]
+  ∀ (X Y : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] (g : Y ⟶ X) (k : Type u) [Field k]
     (fX : X.obj ⟶ Spec (.of k)) [NeZero (ℓ : k)] (F : LAdicSheaf.{u, u + 1} B X ℓ), F.IsLisse →
     Nonempty (LAdicSheaf.twistNegOneTower fX F ⋙
         etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map g) ≅

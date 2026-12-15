@@ -143,9 +143,10 @@ object of `colim_F Vect(Spec A)` whose image under the comparison functor is the
 * [Stacks Project, Tag 0D2J](https://stacks.math.columbia.edu/tag/0D2J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe v u
 
@@ -165,12 +166,12 @@ across the two identifications, which is how the comparison
 categories the iterate `F'^j (Φ E)` is identified with `Φ (F^j E)`, and it is the latter which
 the gluing problem downstream is stated for. -/
 theorem exists_conj_iso_hom_eq {C : Type u} [Category.{v} C] {F : C ⥤ C} {m : ℕ} {E G : C}
-    (X Y : ℕ → C) (a : ∀ j : ℕ, (F.endoIter j).obj E ≅ X j)
-    (b : ∀ j : ℕ, (F.endoIter j).obj G ≅ Y j) (e : (⟨E, m⟩ : EndoColim F) ≅ ⟨G, m⟩) :
+    (X Y : ℕ → C) (a : ∀ j : ℕ, ((Functor.endoIter F j)).obj E ≅ X j)
+    (b : ∀ j : ℕ, ((Functor.endoIter F j)).obj G ≅ Y j) (e : (⟨E, m⟩ : EndoColim F) ≅ ⟨G, m⟩) :
     ∃ (k : ℕ) (u : X (m + k) ≅ Y (m + k)),
       e.hom = Hom.of k ((a (m + k)).hom ≫ u.hom ≫ (b (m + k)).inv) := by
   obtain ⟨k, u₀, hu₀⟩ := exists_iso_hom_eq e
-  obtain ⟨u₁, hu₁⟩ : ∃ u₁ : (F.endoIter (m + k)).obj E ≅ (F.endoIter (m + k)).obj G,
+  obtain ⟨u₁, hu₁⟩ : ∃ u₁ : ((Functor.endoIter F (m + k))).obj E ≅ ((Functor.endoIter F (m + k))).obj G,
       Hom.of k u₁.hom = e.hom := ⟨u₀, hu₀⟩
   refine ⟨k, (a (m + k)).symm ≪≫ u₁ ≪≫ b (m + k), ?_⟩
   refine Eq.trans hu₁.symm (congrArg (@Hom.of _ _ _ _ _ k) ?_)
@@ -181,6 +182,7 @@ end CategoryTheory.EndoColim
 /-! ### Categorical pullbacks along a transformation of cospans -/
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C] {F : A ⥤ B} {G : C ⥤ B}
   {A' B' C' : Type*} [Category* A'] [Category* B'] [Category* C'] {F' : A' ⥤ B'} {G' : C' ⥤ B'}
@@ -251,13 +253,14 @@ theorem essSurj_mapCospan (ψ : CatCospanTransform F G F' G') (hl : ψ.left.EssS
                 F'.mapIso (ψ.left.objObjPreimageIso y.fst) ≪≫ y.iso ≪≫
                   (G'.mapIso (ψ.right.objObjPreimageIso y.snd)).symm ≪≫
                     (ψ.squareRight.iso.app (ψ.right.objPreimage y.snd)).symm) }, ⟨?_⟩⟩
-    refine mkIso (by exact ψ.left.objObjPreimageIso y.fst)
+    refine Limits.CategoricalPullback.mkIso (by exact ψ.left.objObjPreimageIso y.fst)
       (by exact ψ.right.objObjPreimageIso y.snd) ?_
     simp
 
 end CategoryTheory.Limits.CategoricalPullback
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace OneGeneratorSquare
 
@@ -271,19 +274,19 @@ variable (A : Type u) [CommRing A] (f : A) (J : Ideal A) (p : ℕ) [Fact p.Prime
 /-- **The iterated Frobenius comparison on the leg from the centre into the exceptional
 corner**: the `k`-fold Frobenius pullback on the corner of the restriction of `ℰ` is the
 restriction of the `k`-fold Frobenius pullback of `ℰ`. -/
-abbrev ctrCornerSquareIter (k : ℕ) (E : (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect) :
-    ((frobExc A f J p hp).endoIter k).obj ((vectCtrExc A f J).obj E) ≅
-      (vectCtrExc A f J).obj (((frobCtr A f p hp).endoIter k).obj E) :=
-  EndoColim.squareIter (frobCtr A f p hp) (frobExc A f J p hp) (vectCtrExc A f J)
+abbrev ctrCornerSquareIter (k : ℕ) (E : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f}))))) :
+    ((CategoryTheory.Functor.endoIter (frobExc A f J p hp) k)).obj ((vectCtrExc A f J).obj E) ≅
+      (vectCtrExc A f J).obj (((CategoryTheory.Functor.endoIter (frobCtr A f p hp) k)).obj E) :=
+  CategoryTheory.EndoColim.squareIter (frobCtr A f p hp) (frobExc A f J p hp) (vectCtrExc A f J)
     (frobVectIsoCtrExc A f J p hp) k E
 
 /-- **The iterated Frobenius comparison on the leg from the modification into the exceptional
 corner**: the `k`-fold Frobenius pullback on the corner of the restriction of `ℰ` is the
 restriction of the `k`-fold Frobenius pullback of `ℰ`. -/
-abbrev modCornerSquareIter (k : ℕ) (E : (Spec (CommRingCat.of (A ⧸ J))).Vect) :
-    ((frobExc A f J p hp).endoIter k).obj ((vectModExc A f J).obj E) ≅
-      (vectModExc A f J).obj (((frobMod A J p hp).endoIter k).obj E) :=
-  EndoColim.squareIter (frobMod A J p hp) (frobExc A f J p hp) (vectModExc A f J)
+abbrev modCornerSquareIter (k : ℕ) (E : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J))))) :
+    ((CategoryTheory.Functor.endoIter (frobExc A f J p hp) k)).obj ((vectModExc A f J).obj E) ≅
+      (vectModExc A f J).obj (((CategoryTheory.Functor.endoIter (frobMod A J p hp) k)).obj E) :=
+  CategoryTheory.EndoColim.squareIter (frobMod A J p hp) (frobExc A f J p hp) (vectModExc A f J)
     (frobVectIsoModExc A f J p hp) k E
 
 end Corner
@@ -301,21 +304,21 @@ variable (A : Type u) [CommRing A] (f : A) (J : Ideal A) (p : ℕ) [Fact p.Prime
 stage.** If `Y.fst = (ℰ₁, n₁)` and `Y.snd = (ℰ₂, n₂)`, this is the isomorphism
 `(F_Z^{n₂,*}ℰ₁, n₁ + n₂) ≅ (ℰ₁, n₁)` of Stacks Tag 0EXA. -/
 def commonStageCentreIso :
-    (⟨((frobCtr A f p hp).endoIter Y.snd.stage).obj Y.fst.obj,
+    (⟨((CategoryTheory.Functor.endoIter (frobCtr A f p hp) Y.snd.stage)).obj Y.fst.obj,
         Y.fst.stage + Y.snd.stage⟩ : colimVectCentre A f p hp) ≅ Y.fst :=
-  EndoColim.objShiftIso (frobCtr A f p hp) Y.fst.stage Y.snd.stage Y.fst.obj
+  CategoryTheory.EndoColim.objShiftIso (frobCtr A f p hp) Y.fst.stage Y.snd.stage Y.fst.obj
 
 /-- **The modification component of an object of the categorical pullback, moved to the common
 stage.** If `Y.fst = (ℰ₁, n₁)` and `Y.snd = (ℰ₂, n₂)`, this is the isomorphism
 `(F_{X'}^{n₁,*}ℰ₂, n₁ + n₂) ≅ (ℰ₂, n₂)` of Stacks Tag 0EXA, after the comparison of the stage
 `n₁ + n₂` with the stage `n₂ + n₁` at which that isomorphism is stated. -/
 def commonStageModificationIso :
-    (⟨((frobMod A J p hp).endoIter Y.fst.stage).obj Y.snd.obj,
+    (⟨((CategoryTheory.Functor.endoIter (frobMod A J p hp) Y.fst.stage)).obj Y.snd.obj,
         Y.fst.stage + Y.snd.stage⟩ : colimVectModification A J p hp) ≅ Y.snd :=
-  EndoColim.stageCastIso (frobMod A J p hp)
-      (((frobMod A J p hp).endoIter Y.fst.stage).obj Y.snd.obj)
+  CategoryTheory.EndoColim.stageCastIso (frobMod A J p hp)
+      (((CategoryTheory.Functor.endoIter (frobMod A J p hp) Y.fst.stage)).obj Y.snd.obj)
       (Nat.add_comm Y.fst.stage Y.snd.stage) ≪≫
-    EndoColim.objShiftIso (frobMod A J p hp) Y.snd.stage Y.fst.stage Y.snd.obj
+    CategoryTheory.EndoColim.objShiftIso (frobMod A J p hp) Y.snd.stage Y.fst.stage Y.snd.obj
 
 end CommonStage
 
@@ -340,37 +343,37 @@ theorem exists_presented_compatible_pair (A : Type u) [CommRing A] (f : A) (J : 
     (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
     (Y : CategoricalPullback (OneGeneratorSquare.centreToExceptional A f J p hp)
       (OneGeneratorSquare.modificationToExceptional A f J p hp)) :
-    ∃ (m k : ℕ) (E₁ : (Spec (CommRingCat.of (A ⧸ Ideal.span {f}))).Vect)
-      (E₂ : (Spec (CommRingCat.of (A ⧸ J))).Vect)
+    ∃ (m k : ℕ) (E₁ : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ Ideal.span {f})))))
+      (E₂ : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ J)))))
       (σ₁ : (⟨E₁, m⟩ : OneGeneratorSquare.colimVectCentre A f p hp) ≅ Y.fst)
       (σ₂ : (⟨E₂, m⟩ : OneGeneratorSquare.colimVectModification A J p hp) ≅ Y.snd)
       (u : (OneGeneratorSquare.vectCtrExc A f J).obj
-            (((OneGeneratorSquare.frobCtr A f p hp).endoIter (m + k)).obj E₁) ≅
+            (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) (m + k))).obj E₁) ≅
           (OneGeneratorSquare.vectModExc A f J).obj
-            (((OneGeneratorSquare.frobMod A J p hp).endoIter (m + k)).obj E₂)),
+            (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) (m + k))).obj E₂)),
       (OneGeneratorSquare.centreToExceptional A f J p hp).map σ₁.hom ≫ Y.iso.hom ≫
           (OneGeneratorSquare.modificationToExceptional A f J p hp).map σ₂.inv =
-        EndoColim.Hom.of k
+        CategoryTheory.EndoColim.Hom.of k
           ((OneGeneratorSquare.ctrCornerSquareIter A f J p hp (m + k) E₁).hom ≫ u.hom ≫
             (OneGeneratorSquare.modCornerSquareIter A f J p hp (m + k) E₂).inv) := by
-  obtain ⟨k, u, hu⟩ := EndoColim.exists_conj_iso_hom_eq
+  obtain ⟨k, u, hu⟩ := CategoryTheory.EndoColim.exists_conj_iso_hom_eq
     (fun j ↦ (OneGeneratorSquare.vectCtrExc A f J).obj
-      (((OneGeneratorSquare.frobCtr A f p hp).endoIter j).obj
-        (((OneGeneratorSquare.frobCtr A f p hp).endoIter Y.snd.stage).obj Y.fst.obj)))
+      (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) j)).obj
+        (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) Y.snd.stage)).obj Y.fst.obj)))
     (fun j ↦ (OneGeneratorSquare.vectModExc A f J).obj
-      (((OneGeneratorSquare.frobMod A J p hp).endoIter j).obj
-        (((OneGeneratorSquare.frobMod A J p hp).endoIter Y.fst.stage).obj Y.snd.obj)))
+      (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) j)).obj
+        (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) Y.fst.stage)).obj Y.snd.obj)))
     (fun j ↦ OneGeneratorSquare.ctrCornerSquareIter A f J p hp j
-      (((OneGeneratorSquare.frobCtr A f p hp).endoIter Y.snd.stage).obj Y.fst.obj))
+      (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) Y.snd.stage)).obj Y.fst.obj))
     (fun j ↦ OneGeneratorSquare.modCornerSquareIter A f J p hp j
-      (((OneGeneratorSquare.frobMod A J p hp).endoIter Y.fst.stage).obj Y.snd.obj))
+      (((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) Y.fst.stage)).obj Y.snd.obj))
     ((OneGeneratorSquare.centreToExceptional A f J p hp).mapIso
           (OneGeneratorSquare.commonStageCentreIso A f J p hp Y) ≪≫ Y.iso ≪≫
       ((OneGeneratorSquare.modificationToExceptional A f J p hp).mapIso
         (OneGeneratorSquare.commonStageModificationIso A f J p hp Y)).symm)
   refine ⟨Y.fst.stage + Y.snd.stage, k,
-    ((OneGeneratorSquare.frobCtr A f p hp).endoIter Y.snd.stage).obj Y.fst.obj,
-    ((OneGeneratorSquare.frobMod A J p hp).endoIter Y.fst.stage).obj Y.snd.obj,
+    ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobCtr A f p hp) Y.snd.stage)).obj Y.fst.obj,
+    ((CategoryTheory.Functor.endoIter (OneGeneratorSquare.frobMod A J p hp) Y.fst.stage)).obj Y.snd.obj,
     OneGeneratorSquare.commonStageCentreIso A f J p hp Y,
     OneGeneratorSquare.commonStageModificationIso A f J p hp Y, u, ?_⟩
   exact Eq.trans rfl hu
@@ -416,24 +419,24 @@ theorem exists_finProj_of_vect_pair (A : Type u) [CommRing A] (f : A) (J : Ideal
     (W : CategoricalPullback (OneGeneratorSquare.vectModExc A f J)
       (OneGeneratorSquare.vectCtrExc A f J)) :
     ∃ L : FinProj (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f}))),
-      Nonempty ((CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
+      Nonempty ((CategoryTheory.Limits.CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
         ((MilnorPatching.OneGeneratorFrobenius.finProjComparison A f J).obj L) ≅ W) := by
-  have := CategoricalPullback.essSurj_mapCospan (tildeCornerCospanTransform A f J)
+  have := CategoryTheory.Limits.CategoricalPullback.essSurj_mapCospan (tildeCornerCospanTransform A f J)
     (tildeVect_essSurj (CommRingCat.of (A ⧸ J)))
     (tildeVect_essSurj (CommRingCat.of (A ⧸ Ideal.span {f})))
     (tildeVect_full (CommRingCat.of (A ⧸ (J ⊔ Ideal.span {f}))))
     (tildeVect_faithful (CommRingCat.of (A ⧸ (J ⊔ Ideal.span {f}))))
   obtain ⟨L, ⟨eL⟩⟩ := MilnorPatching.OneGeneratorFrobenius.exists_oneGeneratorFinProj_obj A f J
-    ((CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).objPreimage W)
-  exact ⟨L, ⟨(CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).mapIso eL ≪≫
-    (CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).objObjPreimageIso W⟩⟩
+    ((CategoryTheory.Limits.CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).objPreimage W)
+  exact ⟨L, ⟨(CategoryTheory.Limits.CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).mapIso eL ≪≫
+    (CategoryTheory.Limits.CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).objObjPreimageIso W⟩⟩
 
 /-- The vector bundle on the modification attached to a finite projective
 `A ⧸ (J ∩ fA)`-module by `AlgebraicGeometry.exists_finProj_of_vect_pair` is the one attached to
 its reduction to `A ⧸ J`. -/
 lemma mapCospan_finProjComparison_obj_fst (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (L : FinProj (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))) :
-    ((CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
+    ((CategoryTheory.Limits.CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
         ((MilnorPatching.OneGeneratorFrobenius.finProjComparison A f J).obj L)).fst =
       (tildeVect (CommRingCat.of (A ⧸ J))).obj
         ((FinProj.extendScalars (CommRingCat.ofHom (Ideal.Quotient.factor
@@ -445,7 +448,7 @@ lemma mapCospan_finProjComparison_obj_fst (A : Type u) [CommRing A] (f : A) (J :
 `A ⧸ fA`. -/
 lemma mapCospan_finProjComparison_obj_snd (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (L : FinProj (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))) :
-    ((CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
+    ((CategoryTheory.Limits.CategoricalPullback.mapCospan (tildeCornerCospanTransform A f J)).obj
         ((MilnorPatching.OneGeneratorFrobenius.finProjComparison A f J).obj L)).snd =
       (tildeVect (CommRingCat.of (A ⧸ Ideal.span {f}))).obj
         ((FinProj.extendScalars (CommRingCat.ofHom (Ideal.Quotient.factor
@@ -466,8 +469,8 @@ variable (A : Type u) [CommRing A] (f : A) (J : Ideal A) (n : ℕ)
 /-- **The vector bundle on `Spec A` glued from a finite projective `A ⧸ (J ∩ fA)`-module**: the
 restriction of `L^~` along `Spec` of the Frobenius factorisation
 `MilnorPatching.OneGeneratorFrobenius.betaHom`. -/
-def betaGluedVect : (Spec (CommRingCat.of A)).Vect :=
-  (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+def betaGluedVect : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
+  (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.betaHom hann p hp N hN)))).obj
     ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L)
 
@@ -477,8 +480,8 @@ restriction of the reduction of `L` to `A ⧸ fA`. The two restrictions are comp
 `AlgebraicGeometry.OneGeneratorSquare.specMap_betaHom_centre_square`, and the reduction of `L` is
 recognised by `AlgebraicGeometry.tildeVectPullbackIso`. -/
 def betaGluedVectCentreIso :
-    (Scheme.Vect.pullback (Spec.map (toCtr A f))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toCtr A f))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ Ideal.span {f}) p
             (natCast_quotient_eq_zero A p hp (Ideal.span {f})) N)))).obj
         ((tildeVect (CommRingCat.of (A ⧸ Ideal.span {f}))).obj
@@ -486,7 +489,7 @@ def betaGluedVectCentreIso :
             (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f})))).obj L)) :=
   (vectPullbackSquareIso (specMap_betaHom_centre_square A f J n hann p hp N hN)).app
       ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≪≫
-    (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ Ideal.span {f}) p
         (natCast_quotient_eq_zero A p hp (Ideal.span {f})) N)))).mapIso
       ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
@@ -498,8 +501,8 @@ by `AlgebraicGeometry.vectPullbackSquareIso` for the commuting square
 `AlgebraicGeometry.OneGeneratorSquare.specMap_betaHom_modification_square`, and the reduction of
 `L` is recognised by `AlgebraicGeometry.tildeVectPullbackIso`. -/
 def betaGluedVectModificationIso :
-    (Scheme.Vect.pullback (Spec.map (toMod A J))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toMod A J))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ J) p
             (natCast_quotient_eq_zero A p hp J) N)))).obj
         ((tildeVect (CommRingCat.of (A ⧸ J))).obj
@@ -507,7 +510,7 @@ def betaGluedVectModificationIso :
             (inf_le_left : J ⊓ Ideal.span {f} ≤ J)))).obj L)) :=
   (vectPullbackSquareIso (specMap_betaHom_modification_square A f J n hann p hp N hN)).app
       ((tildeVect (CommRingCat.of (A ⧸ (J ⊓ Ideal.span {f})))).obj L) ≪≫
-    (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow (A ⧸ J) p
         (natCast_quotient_eq_zero A p hp J) N)))).mapIso
       ((tildeVectPullbackIso (CommRingCat.ofHom (Ideal.Quotient.factor
@@ -521,8 +524,8 @@ twist of the reduction of `L` to `A ⧸ fA`.** This is
 `AlgebraicGeometry.frobeniusPullback`, which is the endofunctor whose colimit category is
 `colim_F Vect(Spec (A ⧸ fA))`. -/
 def betaGluedVectCentreTwistIso :
-    (Scheme.Vect.pullback (Spec.map (toCtr A f))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
-      ((frobCtr A f p hp).endoIter N).obj
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toCtr A f))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
+      ((CategoryTheory.Functor.endoIter (frobCtr A f p hp) N)).obj
         ((tildeVect (CommRingCat.of (A ⧸ Ideal.span {f}))).obj
           ((FinProj.extendScalars (CommRingCat.ofHom (Ideal.Quotient.factor
             (inf_le_right : J ⊓ Ideal.span {f} ≤ Ideal.span {f})))).obj L)) :=
@@ -536,8 +539,8 @@ Frobenius twist of the reduction of `L` to `A ⧸ J`.** This is
 the `p ^ N`-power map recognised as the `N`-fold Frobenius pullback by
 `AlgebraicGeometry.frobeniusPullbackIterSpecIso`. -/
 def betaGluedVectModificationTwistIso :
-    (Scheme.Vect.pullback (Spec.map (toMod A J))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
-      ((frobMod A J p hp).endoIter N).obj
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (toMod A J))).obj (betaGluedVect A f J n hann p hp N hN L) ≅
+      ((CategoryTheory.Functor.endoIter (frobMod A J p hp) N)).obj
         ((tildeVect (CommRingCat.of (A ⧸ J))).obj
           ((FinProj.extendScalars (CommRingCat.ofHom (Ideal.Quotient.factor
             (inf_le_left : J ⊓ Ideal.span {f} ≤ J)))).obj L)) :=
@@ -551,3 +554,4 @@ end OneGeneratorSquare
 end AlgebraicGeometry
 
 end
+end Stacks

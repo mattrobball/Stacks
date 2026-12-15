@@ -108,17 +108,17 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- **Coherence descends along the universe lift of the module sections**: an `𝒪_X`-module at
 the universe of the structure rings whose lift to the module universe `max (u + 1) w` is
 coherent is coherent. -/
-theorem isCoherent_of_isCoherent_moduleULift (M : Modules.{u, u} B S hS F hF)
-    (h : IsCoherent B S hS F hF ((Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-      (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M)) :
-    IsCoherent B S hS F hF M :=
-  { __ := SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'.{u + 1, u, u, u,
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherent_moduleULift (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (h : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF ((Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).obj M)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M :=
+  { __ := Stacks.SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'.{u + 1, u, u, u,
       max (u + 1) w} h.toIsQuasicoherentOnSite
     isFiniteType := Stacks.SheafOfModules.isFiniteType_of_sectionwiseEquiv
       (fun _ => RingEquiv.refl _) (fun _ => AddEquiv.ulift) (fun _ _ _ => rfl)
@@ -134,22 +134,22 @@ the structure rings.**  A coherent module is of finite type, so its sections are
 small at `u`); shrinking them gives a module whose lift is the given one
 (`Stacks.SheafOfModules.moduleULiftShrinkObjIso`), and coherence descends along the lift
 (`AlgebraicGeometry.Space.isCoherent_of_isCoherent_moduleULift`). -/
-theorem exists_isCoherent_moduleULift_iso (N : Modules.{u, max (u + 1) w} B S hS F hF)
-    (hN : IsCoherent B S hS F hF N) :
-    ∃ M : Modules.{u, u} B S hS F hF, IsCoherent B S hS F hF M ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isCoherent_moduleULift_iso (N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) w} B S hS F hF)
+    (hN : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF N) :
+    ∃ M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF, Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M ∧
       Nonempty ((Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-        (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M ≅ N) := by
-  have hes : EssentiallySmall.{u} (smallEtaleRingedSite B S hS F hF).C := by
-    change EssentiallySmall.{u} (SmallEtale B S hS F)
+        (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).obj M ≅ N) := by
+  have hes : EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C := by
+    change EssentiallySmall.{u} (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
     infer_instance
   have : ∀ U, Small.{u} (N.val.obj U) := fun U =>
     Stacks.SheafOfModules.small_val_obj_of_isFiniteType _ N hN.toIsCoherentOnSite.isFiniteType U
   let e : (Stacks.SheafOfModules.moduleULift.{max (u + 1) w, u}
-      (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj
-        (Stacks.SheafOfModules.shrinkObj (ringSheaf (smallEtaleRingedSite B S hS F hF).O) N) ≅ N :=
-    Stacks.SheafOfModules.moduleULiftShrinkObjIso (ringSheaf (smallEtaleRingedSite B S hS F hF).O) N
-  exact ⟨_, isCoherent_of_isCoherent_moduleULift B S hS F hF _
-    (isCoherent_of_iso B S hS hF e.symm hN), ⟨e⟩⟩
+      (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O)).obj
+        (Stacks.SheafOfModules.shrinkObj (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) N) ≅ N :=
+    Stacks.SheafOfModules.moduleULiftShrinkObjIso (ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) N
+  exact ⟨_, Stacks.AlgebraicGeometry.Space.isCoherent_of_isCoherent_moduleULift B S hS F hF _
+    (Stacks.AlgebraicGeometry.Space.isCoherent_of_iso B S hS hF e.symm hN), ⟨e⟩⟩
 
 end AlgebraicGeometry.Space
 

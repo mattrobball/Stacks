@@ -44,7 +44,7 @@ results specialise on the nose.
 @[expose] public section
 
 open CategoryTheory Limits MonoidalCategory GradedObject GradedObject.Monoidal
-open CategoryTheory.GradedCategory
+open _root_.Stacks.CategoryTheory.GradedCategory
 open scoped TensorProduct
 
 universe u w

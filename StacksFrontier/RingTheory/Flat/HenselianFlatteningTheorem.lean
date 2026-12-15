@@ -50,13 +50,15 @@ one ideal produced satisfies both halves of the tag.
 * [Stacks Project, Tag 05MN](https://stacks.math.columbia.edu/tag/05MN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u v w x
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- **The local flattening ideal over a henselian base**, tested against the local `A`-algebras
 with local structure map in the universe `max u x`. -/
@@ -90,7 +92,7 @@ theorem exists_ideal_condition_iff_map_eq_bot_of_henselian
     [Algebra.EssFiniteType S.A S.B] [Module.Finite S.B S.M] :
     ∃ I : Ideal S.A,
       (∀ R : LocalAlgCat.{u, x} S.A, S.Condition R ↔ Ideal.map (algebraMap S.A R) I = ⊥) ∧
-      ((algebraMap S.A S.B).EssentiallyOfFinitePresentation →
+      ((RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)) →
         Module.FinitePresentation S.B S.M → I.FG) := by
   obtain ⟨I, hI⟩ := exists_ideal_conditionOn_iff_map_eq_bot_of_henselian.{u, v, w, x} S
   refine ⟨I, fun R ↦ ?_, fun hB hM ↦ ?_⟩
@@ -125,7 +127,7 @@ theorem exists_ideal_flat_quotient_iff_le_of_henselian
     ∃ I : Ideal S.A,
       (∀ K : Ideal S.A,
         Module.Flat (S.A ⧸ K) (S.M ⧸ (K • (⊤ : Submodule S.A S.M))) ↔ I ≤ K) ∧
-      ((algebraMap S.A S.B).EssentiallyOfFinitePresentation →
+      ((RingHom.EssentiallyOfFinitePresentation (algebraMap S.A S.B)) →
         Module.FinitePresentation S.B S.M → I.FG) := by
   obtain ⟨I, hI, hfg⟩ := exists_ideal_condition_iff_map_eq_bot_of_henselian.{u, v, w, u} S
   refine ⟨I, fun K ↦ ?_, hfg⟩
@@ -152,7 +154,7 @@ theorem exists_ideal_flat_quotient_iff_le_of_henselian_of_isScalarTower (R : Typ
     [Module T X] [Module R X] [IsScalarTower R T X] [Module.Finite T X] :
     ∃ I : Ideal R,
       (∀ K : Ideal R, Module.Flat (R ⧸ K) (X ⧸ (K • (⊤ : Submodule R X))) ↔ I ≤ K) ∧
-      ((algebraMap R T).EssentiallyOfFinitePresentation →
+      ((RingHom.EssentiallyOfFinitePresentation (algebraMap R T)) →
         Module.FinitePresentation T X → I.FG) := by
   obtain ⟨I, hI, hfg⟩ := exists_ideal_flat_quotient_iff_le_of_henselian
     ({ A := R, B := T, M := X } : FlatAtPointSituation.{u, v, w})
@@ -164,3 +166,4 @@ theorem exists_ideal_flat_quotient_iff_le_of_henselian_of_isScalarTower (R : Typ
 end Module.FlatAtPointSituation
 
 end
+end Stacks

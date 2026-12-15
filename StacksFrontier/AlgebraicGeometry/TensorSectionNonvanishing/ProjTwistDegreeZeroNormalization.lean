@@ -100,21 +100,21 @@ variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClas
 
 /-- **`𝒪_X(c) ≅ 𝒪_X` for a vanishing twisting degree `c`.** -/
 def twistingSheafIsoUnitOfEq {c : ℤ} (hc : c = 0) :
-    twistingSheaf 𝒮 c ≅ SheafOfModules.unit (projRingSheaf 𝒮) :=
-  eqToIso (congrArg (twistingSheaf 𝒮) hc) ≪≫ twistingSheafZeroIsoUnit 𝒮
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c ≅ SheafOfModules.unit (projRingSheaf 𝒮) :=
+  eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf 𝒮) hc) ≪≫ twistingSheafZeroIsoUnit 𝒮
 
 /-- The coordinate of a local section of `𝒪_X(c)`, for a vanishing degree `c`, in the
 trivialization `twistingSheafIsoUnitOfEq`: a section of the structure sheaf over the same open.
 Its only purpose is to carry the structure-sheaf type ascription, so that it can be used as a
 scalar. -/
 def twistZeroCoord {c : ℤ} (hc : c = 0) (W : Opens (ProjectiveSpectrum.top 𝒮))
-    (s : (twistingSheaf 𝒮 c).val.obj (op W)) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).val.obj (op W)) :
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W) :=
   (twistingSheafIsoUnitOfEq 𝒮 hc).hom.val.app (op W) s
 
 /-- A section of `𝒪_X(c)` all of whose values are `1` has coordinate `1`. -/
 theorem twistZeroCoord_eq_one {c : ℤ} (hc : c = 0)
-    (W : Opens (ProjectiveSpectrum.top 𝒮)) (s : (twistingSheaf 𝒮 c).val.obj (op W))
+    (W : Opens (ProjectiveSpectrum.top 𝒮)) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).val.obj (op W))
     (hs : ∀ x : W, (s.val x) = 1) :
     twistZeroCoord 𝒮 hc W s = 1 := by
   change (twistingSheafIsoUnitOfEq 𝒮 hc).hom.val.app (op W) s =
@@ -133,7 +133,7 @@ variable (F : SheafOfModules.{u} (projRingSheaf 𝒮))
 /-- **`ℱ(c) ≅ ℱ` for a vanishing twisting degree `c`**: the trivialization of `𝒪_X(c)` tensored
 into the first factor, followed by the right unit constraint of the sheafified tensor
 product. -/
-def twistZeroCancelIso {c : ℤ} (hc : c = 0) : twistSheafOfModules 𝒮 F c ≅ F :=
+def twistZeroCancelIso {c : ℤ} (hc : c = 0) : ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F c ≅ F :=
   Stacks.SheafOfModules.TensorPower.tensorSheafMapIso
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj (isSheaf_proj 𝒮) (Iso.refl F)
       (twistingSheafIsoUnitOfEq 𝒮 hc) ≪≫
@@ -144,11 +144,11 @@ def twistZeroCancelIso {c : ℤ} (hc : c = 0) : twistSheafOfModules 𝒮 F c ≅
 sheafification unit is the scalar multiple of `t` by the coordinate of `s`. -/
 theorem twistZeroCancelIso_hom_val_app_toSheafify {c : ℤ} (hc : c = 0)
     (W : Opens (ProjectiveSpectrum.top 𝒮)) (t : F.val.obj (op W))
-    (s : (twistingSheaf 𝒮 c).val.obj (op W)) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).val.obj (op W)) :
     (twistZeroCancelIso 𝒮 F hc).hom.val.app (op W)
         (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
             (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).unit.app
-            (F.val ⊗ (twistingSheaf 𝒮 c).val)).app (op W)
+            (F.val ⊗ (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).val)).app (op W)
           (t ⊗ₜ[(ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W)] s)) =
       twistZeroCoord 𝒮 hc W s • t := by
   refine Eq.trans (congrArg (fun z ↦ (Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso
@@ -186,7 +186,7 @@ theorem twistZeroCancelIso_hom_val_app_mulTrivSection (hf : f ∈ 𝒮 d)
 /-- **Multiplying by `f ^ 0` undoes the cancellation isomorphism.** -/
 theorem mulTrivSection_twistZeroCancelIso_hom_val_app (hf : f ∈ 𝒮 d)
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (u : (twistSheafOfModules 𝒮 F ((0 : ℤ) * d)).val.obj (op W)) :
+    (u : (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((0 : ℤ) * d)).val.obj (op W)) :
     mulTrivSection 𝒮 hf 0 F hW
         ((twistZeroCancelIso 𝒮 F (zero_mul (d : ℤ))).hom.val.app (op W) u) = u :=
   injective_hom_val_app (twistZeroCancelIso 𝒮 F (zero_mul (d : ℤ))) (op W)
@@ -217,13 +217,13 @@ the twist with `ℱ` is the one the statement names, and then be used at `c = 0 
 `Stacks.AlgebraicGeometry.ProjTwistRestriction.mulTrivSection` lives. -/
 private theorem mulTrivSection_restrict_aux {c : ℤ} (hc : c = 0)
     (W : Opens (ProjectiveSpectrum.top 𝒮))
-    (μ : (F.val.obj (op W)) → ((twistSheafOfModules 𝒮 F c).val.obj (op W)))
+    (μ : (F.val.obj (op W)) → ((ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F c).val.obj (op W)))
     (hμ : ∀ u, μ ((twistZeroCancelIso 𝒮 F hc).hom.val.app (op W) u) = u)
-    (x : twistedGlobalSections 𝒮 F) :
+    (x : ProjectiveSpectrum.Proj.twistedGlobalSections 𝒮 F) :
     μ (F.val.map (homOfLE (le_top : W ≤ ⊤)).op
         ((twistZeroCancelIso 𝒮 F (rfl : (0 : ℤ) = 0)).hom.val.app (op ⊤)
           (degreeComponent 𝒮 F 0 x))) =
-      (twistSheafOfModules 𝒮 F c).val.map (homOfLE (le_top : W ≤ ⊤)).op
+      (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F c).val.map (homOfLE (le_top : W ≤ ⊤)).op
         (degreeComponent 𝒮 F c x) := by
   subst hc
   refine Eq.trans (congrArg μ (PresheafOfModules.naturality_apply
@@ -246,7 +246,7 @@ private theorem mulTrivSection_localComparison_degreeZero
         (localComparison 𝒮 F D p
           ((twistedGlobalSectionsAssociatedSheaf 𝒮 F D).val.map (homOfLE hle).op
             (degreeZeroToGlobalSections 𝒮 (twistedGlobalSectionsGrading 𝒮 F) m))) =
-      (twistSheafOfModules 𝒮 F ((0 : ℤ) * e)).val.map (homOfLE hle).op
+      (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((0 : ℤ) * e)).val.map (homOfLE hle).op
         (degreeComponent 𝒮 F ((0 : ℤ) * e) m.val) := by
   let := D.moduleInst
   let := D.gradedSMul

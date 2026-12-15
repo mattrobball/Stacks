@@ -188,46 +188,46 @@ open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 variable (Y : Scheme.{u})
 
 /-- The structure sheaf of a scheme, viewed as a module over itself, is invertible. -/
-instance isInvertible_unit :
-    AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property
-      (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_unit :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Y.toRingedSpace).property
+      (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) :=
   Stacks.SheafOfModules.isInvertible_unit _ _
 
 /-- The nonvanishing locus of a global section of the structure sheaf of a scheme is its basic
 open, as an open subset. -/
 @[ega "0 5.5.2" "special case"]
-theorem nonvanishingOpen_unit_eq_basicOpen
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_unit_eq_basicOpen
     [Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property
-      (SheafOfModules.unit (structureSheafRing Y.toRingedSpace))]
-    (s : (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)).sections) :
+      (Stacks.structureSheafRing Y.toRingedSpace).property
+      (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace))]
+    (s : (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)).sections) :
     nonvanishingOpen (X := Y.toRingedSpace)
-        (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) s
+        (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) s
       = Y.basicOpen (U := ⊤) (s.eval (op ⊤)) :=
   TopologicalSpace.Opens.ext (nonvanishingLocus_unit_eq_basicOpen Y.toRingedSpace s)
 
 /-- On an affine scheme the nonvanishing locus of a global section of the structure sheaf is
 affine. This is the case `L = O_X` of **Stacks Project, Tag 01PV**; the general case, for an
 arbitrary invertible sheaf, is not proved here. -/
-theorem isAffineOpen_nonvanishingOpen_unit [IsAffine Y]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_nonvanishingOpen_unit [IsAffine Y]
     [Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property
-      (SheafOfModules.unit (structureSheafRing Y.toRingedSpace))]
-    (s : (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)).sections) :
+      (Stacks.structureSheafRing Y.toRingedSpace).property
+      (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace))]
+    (s : (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)).sections) :
     IsAffineOpen (nonvanishingOpen (X := Y.toRingedSpace)
-      (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) s) := by
-  rw [nonvanishingOpen_unit_eq_basicOpen]
+      (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) s) := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_unit_eq_basicOpen]
   exact (isAffineOpen_top Y).basicOpen _
 
 /-- The structure sheaf of an affine scheme is ample: the unit section already has nonvanishing
 locus all of `X`, which is affine. -/
-theorem isAmple_unit [IsAffine Y] :
-    IsAmple Y (SheafOfModules.unit (structureSheafRing Y.toRingedSpace)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_unit [IsAffine Y] :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace)) := by
   refine ⟨inferInstance, fun x => ⟨1, le_refl 1, ?_⟩⟩
   have e := tensorPowerOneIso Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property
-    (SheafOfModules.unit (structureSheafRing Y.toRingedSpace))
+    (Stacks.structureSheafRing Y.toRingedSpace).property
+    (SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace))
   have h := (nonvanishingLocus_sectionsMap Y.toRingedSpace e.symm
     (unitSections Y.toRingedSpace)).trans (nonvanishingLocus_unitSections Y.toRingedSpace)
   refine ⟨SheafOfModules.sectionsMap e.symm.hom (unitSections Y.toRingedSpace),
@@ -236,11 +236,11 @@ theorem isAmple_unit [IsAffine Y] :
   exact TopologicalSpace.Opens.ext h
 
 /-- An affine scheme carries an ample invertible sheaf, namely its structure sheaf. -/
-theorem exists_isAmple_of_isAffine [IsAffine Y] :
-    ∃ (L : Y.Modules) (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
-        Y.toRingedSpace.presheaf (structureSheafRing Y.toRingedSpace).property L),
-      @IsAmple Y L hL :=
-  ⟨SheafOfModules.unit (structureSheafRing Y.toRingedSpace), inferInstance, isAmple_unit Y⟩
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_isAffine [IsAffine Y] :
+    ∃ (L : Y.Modules) (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible
+        Y.toRingedSpace.presheaf (Stacks.structureSheafRing Y.toRingedSpace).property L),
+      @Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y L hL :=
+  ⟨SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace), inferInstance, Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_unit Y⟩
 
 end AlgebraicGeometry.Scheme.Modules
 

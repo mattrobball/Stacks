@@ -46,11 +46,13 @@ arbitrary base change, and descent along a flat one — are
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 047W, case (4).**  In the flat, locally finitely presented groupoid
 situation the largest open of `U' ×_{g, U, t} R` on which `h` is flat is the inverse image along
@@ -59,22 +61,24 @@ the projection of an open of `U'`. -/
 public theorem exists_open_with_preimage_maximal_flatLocus
     (D : FlatLocallyFinitelyPresentedGroupoidSituation.{u}) :
     ∃ W : D.U'.Opens,
-      IsGreatest {V : D.fiberProduct.Opens | Flat (V.ι ≫ D.h)}
+      IsGreatest {V : D.fiberProduct.Opens | AlgebraicGeometry.Flat (V.ι ≫ D.h)}
         ((pullback.fst D.g D.groupoid.target.left) ⁻¹ᵁ W) := by
-  have : IsZariskiLocalAtSource (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Flat)
-  let R : MorphismProperty Scheme.{u} := fun _ _ f => Flat f ∧ LocallyOfFinitePresentation f
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Flat)
+  let R : MorphismProperty AlgebraicGeometry.Scheme.{u} := fun _ _ f => AlgebraicGeometry.Flat f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f
   exact exists_open_with_preimage_maximal_locus_of_pointwise
-    (@Flat.{u}) (@LocallyOfFinitePresentation.{u}) R (fun _ _ _ hf => hf.2)
+    (@AlgebraicGeometry.Flat.{u}) (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) R (fun _ _ _ hf => hf.2)
     (fun _ _ f x => IsFlatAt f.toLRSHom.toShHom x)
-    (fun _ _ f (_ : LocallyOfFinitePresentation f) => isOpen_setOf_isFlatAt f)
-    (fun _ _ f (_ : LocallyOfFinitePresentation f) x =>
+    (fun _ _ f (_ : AlgebraicGeometry.LocallyOfFinitePresentation f) => isOpen_setOf_isFlatAt f)
+    (fun _ _ f (_ : AlgebraicGeometry.LocallyOfFinitePresentation f) x =>
       ⟨fun ⟨U, hxU, hU⟩ => isFlatAt_of_flat_comp_ι f hU hxU, fun hx =>
         ⟨⟨{z | IsFlatAt f.toLRSHom.toShHom z}, isOpen_setOf_isFlatAt f⟩, hx,
           flat_of_subset_setOf_isFlatAt f _ fun _ hz => hz⟩⟩)
-    (fun {_ _ _ _ _ _ _ q} _ ⟨(_ : Flat q), _⟩ hp x' => isFlatAt_iff_of_isPullback hp x')
+    (fun {_ _ _ _ _ _ _ q} _ ⟨(_ : AlgebraicGeometry.Flat q), _⟩ hp x' =>
+      isFlatAt_iff_of_isPullback hp x')
     D.groupoid D.g
     (show R D.groupoid.source.left from ⟨inferInstance, inferInstance⟩)
     (show R D.groupoid.target.left from ⟨inferInstance, inferInstance⟩) inferInstance
 
 end AlgebraicGeometry
+end Stacks

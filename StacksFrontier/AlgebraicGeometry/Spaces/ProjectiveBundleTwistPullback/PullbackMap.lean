@@ -17,16 +17,18 @@ The coherence of the comparisons of iterated inverse images around a commutative
 `AlgebraicGeometry.Space.presentingFiberChartAtlas` of `𝐏(g^*ℰ)` and its composite with `θ`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_projectiveBundleOverChartToProjectiveBundle
 attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- `CategoryTheory.catToReflQuiver` offers a second route from `Category` to `Quiver`, by which an
 -- arrow `M ⟶ N` of modules written in a statement would not match the arrows of the inverse-image
@@ -37,7 +39,7 @@ attribute [-instance] CategoryTheory.catToReflQuiver
 
 section Comparison
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The inverse image of a morphism along a composite `x = w ≫ p`, through a factorization
 `p^*τ ≫ e = q` of its inverse image along `p`. -/
@@ -301,16 +303,16 @@ section Geometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
-local instance hasPullbacks_presheaf_PullbackMap {B : BigFppfSite.{u}} {S : Scheme.{u}}
+local instance hasPullbacks_presheaf_PullbackMap {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_PullbackMap {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
-  (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+  (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- **The morphism `θ : 𝐏(g^*ℰ) ⟶ 𝐏(ℰ)`**: the identification `𝐏(g^*ℰ) ≅ 𝐏(ℰ) ×_X X'`
@@ -417,3 +419,4 @@ end Geometry
 end AlgebraicGeometry.Space
 
 end
+end Stacks

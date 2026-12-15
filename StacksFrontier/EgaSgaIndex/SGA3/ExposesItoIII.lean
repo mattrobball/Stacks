@@ -204,6 +204,7 @@ The `add_to_sga` registrations of SGA 3, Exposés I, II and III, re-exported by
 `StacksFrontier.EgaSgaIndex.SGA3`.
 -/
 
+namespace Stacks
 /-- `add_to_sga_long "ref" "comment" "Full.Name"` is `add_to_sga "ref" "comment" Full.Name`,
 with the declaration named by a string literal, which can be wrapped with `\` gaps: for
 Mathlib's generated instance names that do not fit on one line. -/
@@ -871,3 +872,4 @@ add_to_sga "3 III 4.35" "more general" CategoryTheory.ShortComplex.ShortExact.δ
 add_to_sga "3 III 4.38" DualNumber
 add_to_sga "3 III 4.38" LieDerivation
 add_to_sga "3 III 4.38" LieDerivation.ad
+end Stacks

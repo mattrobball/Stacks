@@ -34,9 +34,10 @@ coeffaces `M` for `T` in degree one.
 * `AlgebraicGeometry.coeffacement_compactSupportRepresentationHomology_zero`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.EtaleCohomology
   Stacks.Frobenius Stacks.ContinuousCohomology
 
 universe u
@@ -52,12 +53,13 @@ local instance (priority := 3000) etaleModulesEnoughInjectivesCoeffaceable (Λ :
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] compactSpace_etaleFundamentalGroup
 
 /-- **`H¹(V, E_V)` depends only on the group underlying the finite module `E`**, in sheaves of
 modules over any ring. -/
-def rightDerivedOneConstantSheafAddEquiv (V : Scheme.{u}) (Λ Λ' : Type) [Ring Λ] [Ring Λ']
+def rightDerivedOneConstantSheafAddEquiv (V : AlgebraicGeometry.Scheme.{u}) (Λ Λ' : Type) [Ring Λ] [Ring Λ']
     (E : ModuleCat.{u + 1} Λ) (E' : ModuleCat.{u + 1} Λ') [Finite E] [Finite E'] (e : E ≃+ E') :
     ((etaleModuleGlobalSections.{u, 0} Λ V).rightDerived 1).obj
         ((constantSheaf V.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E) ≃+
@@ -75,8 +77,8 @@ def rightDerivedOneConstantSheafAddEquiv (V : Scheme.{u}) (Λ Λ' : Type) [Ring 
     (constantModuleCohomologyAddEquivSheafH Λ' E' V 1).symm.trans
       ((Stacks.DerivedIndexing.rightDerivedIso _ 1).app _).toLinearEquiv.toAddEquiv.symm
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [IsAlgClosure k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (j : CompactificationOf (Over.mk f))
@@ -206,7 +208,7 @@ theorem coeffacement_compactSupportRepresentationHomology_zero
     Finite.of_injective _ (ConcreteCategory.bijective_of_isIso eE.hom).1
   -- coeffacing `P` for the homology `H` in degree one
   obtain ⟨I, ι, hι, hEι⟩ :=
-    DeltaFunctor.ElementwiseEffaceable.exists_mono_map_eq_zero_of_finite (F := E)
+    CategoryTheory.DeltaFunctor.ElementwiseEffaceable.exists_mono_map_eq_zero_of_finite (F := E)
       ((finiteTypeContinuousModuleDual Λ _).obj (Opposite.op P)) 0
   have := hι
   have : (finiteTypeContinuousModuleDualEquivalence Λ (EtaleFundamentalGroup X.obj
@@ -245,3 +247,4 @@ theorem coeffacement_compactSupportRepresentationHomology_zero
 end AlgebraicGeometry
 
 end
+end Stacks

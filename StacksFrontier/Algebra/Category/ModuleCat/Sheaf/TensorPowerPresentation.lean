@@ -147,14 +147,14 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 
 /-- In a product of two categories, a morphism of the first factor and a morphism of the second
 commute when each is tensored with an identity. -/
-lemma prod_id_comp_comp_id {A A' : C} {B B' : D} (a : A ⟶ A') (b : B ⟶ B') :
+lemma _root_.Stacks.CategoryTheory.prod_id_comp_comp_id {A A' : C} {B B' : D} (a : A ⟶ A') (b : B ⟶ B') :
     (show (A, B) ⟶ (A, B') from (𝟙 A, b)) ≫ (show (A, B') ⟶ (A', B') from (a, 𝟙 B')) =
       (show (A, B) ⟶ (A', B) from (a, 𝟙 B)) ≫ (show (A', B) ⟶ (A', B') from (𝟙 A', b)) := by
   simp
 
 /-- Composing two morphisms of the second factor of a product of categories, with the first
 component the identity. -/
-lemma prod_id_comp_id_comp {A : C} {B B' B'' : D} (b : B ⟶ B') (b' : B' ⟶ B'') :
+lemma _root_.Stacks.CategoryTheory.prod_id_comp_id_comp {A : C} {B B' B'' : D} (b : B ⟶ B') (b' : B' ⟶ B'') :
     (show (A, B) ⟶ (A, B') from (𝟙 A, b)) ≫ (show (A, B') ⟶ (A, B'') from (𝟙 A, b')) =
       (show (A, B) ⟶ (A, B'') from (𝟙 A, b ≫ b')) := by
   simp
@@ -169,7 +169,7 @@ variable {D : Type u} [Category.{v} D] [HasZeroMorphisms D] [HasBinaryCoproducts
 /-- **A cokernel of a morphism out of a binary coproduct, computed in two steps.** If `g` is a
 cokernel of `u₁` and `h` is a cokernel of `u₂ ≫ g`, then `g ≫ h` is a cokernel of
 `coprod.desc u₁ u₂`. -/
-noncomputable def isCokernelCoprodDesc {u₁ : A₁ ⟶ B} {u₂ : A₂ ⟶ B} {g : B ⟶ E} {h : E ⟶ G}
+noncomputable def _root_.Stacks.CategoryTheory.Limits.isCokernelCoprodDesc {u₁ : A₁ ⟶ B} {u₂ : A₂ ⟶ B} {g : B ⟶ E} {h : E ⟶ G}
     {w₁ : u₁ ≫ g = 0} (hg : IsColimit (CokernelCofork.ofπ g w₁))
     {w₂ : (u₂ ≫ g) ≫ h = 0} (hh : IsColimit (CokernelCofork.ofπ h w₂))
     (w : coprod.desc u₁ u₂ ≫ (g ≫ h) = 0) :
@@ -212,18 +212,18 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 /-- **Naturality of the symmetry of the objectwise tensor product of presheaves of modules, in
 both variables at once.** `Stacks.tensorCommHom_comp_tensorRight_map` is the special case in which
 the first morphism is an identity. -/
-lemma tensorHom_tensorCommHom
+lemma _root_.Stacks.PresheafOfModules.tensorHom_tensorCommHom
     {F F' G G' : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat)}
     (u : F ⟶ F') (v : G ⟶ G') :
-    tensorHom u v ≫ Stacks.tensorCommHom F' G' =
-      Stacks.tensorCommHom F G ≫ tensorHom v u :=
-  tensorObj_hom_ext fun X x y ↦ by
-    refine Eq.trans ?_ (tensorHom_tmul v u X y x).symm
+    Stacks.PresheafOfModules.tensorHom u v ≫ Stacks.tensorCommHom F' G' =
+      Stacks.tensorCommHom F G ≫ Stacks.PresheafOfModules.tensorHom v u :=
+  Stacks.PresheafOfModules.tensorObj_hom_ext fun X x y ↦ by
+    refine Eq.trans ?_ (Stacks.PresheafOfModules.tensorHom_tmul v u X y x).symm
     exact congrArg (fun z ↦ Hom.app (Stacks.tensorCommHom F' G') X z)
-      (tensorHom_tmul u v X x y)
+      (Stacks.PresheafOfModules.tensorHom_tmul u v X x y)
 
 /-- Tensoring presheaves of modules on the right sends the zero morphism to the zero morphism. -/
-lemma tensorRight_map_zero (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
+lemma _root_.Stacks.PresheafOfModules.tensorRight_map_zero (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat))
     (A B : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat)) :
     (Stacks.tensorRight (O := O) F).map (0 : A ⟶ B) = 0 := by
   apply PresheafOfModules.hom_ext
@@ -234,13 +234,13 @@ lemma tensorRight_map_zero (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingC
   simp
 
 /-- Tensoring presheaves of modules on the right by a fixed presheaf preserves zero morphisms. -/
-noncomputable instance preservesZeroMorphisms_tensorRight
+noncomputable instance _root_.Stacks.PresheafOfModules.preservesZeroMorphisms_tensorRight
     (F : PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat)) :
     Functor.PreservesZeroMorphisms
       (show PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat) ⥤
           PresheafOfModules.{w} (O ⋙ forget₂ CommRingCat RingCat) from
         Stacks.tensorRight (O := O) F) where
-  map_zero A B := tensorRight_map_zero F A B
+  map_zero A B := Stacks.PresheafOfModules.tensorRight_map_zero F A B
 
 end PresheafOfModules
 
@@ -258,25 +258,25 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 source and target are spelled over `Stacks.commRingSheafToRingSheaf O♯`; the retyping is a `def`
 with an ascribed type, not an `abbrev`, because the two spellings are different
 discrimination-tree keys and a reducible wrapper would reintroduce both. -/
-noncomputable def tensorSheafRight (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
-    _root_.SheafOfModules.{w} (toRingCat J Osharp) ⥤
-      _root_.SheafOfModules.{w} (toRingCat J Osharp) :=
+noncomputable def tensorSheafRight (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤
+      _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).flip.obj M)
 
 /-- `Stacks.SheafOfModules.tensorSheafRight` is the first variable of the tensor bifunctor. -/
-theorem tensorSheafRight_obj (M A : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+theorem tensorSheafRight_obj (M A : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     (tensorSheafRight J M).obj A =
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj A).obj M := rfl
 
 /-- `Stacks.SheafOfModules.tensorSheafRight` on morphisms. -/
-theorem tensorSheafRight_map (M : _root_.SheafOfModules.{w} (toRingCat J Osharp))
-    {A A' : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (f : A ⟶ A') :
+theorem tensorSheafRight_map (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    {A A' : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (f : A ⟶ A') :
     (tensorSheafRight J M).map f =
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).map f).app M := rfl
 
 /-- Tensoring sheaves of modules on the right by a fixed sheaf preserves finite colimits. -/
 noncomputable instance preservesFiniteColimits_tensorSheafRight
-    (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+    (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     PreservesFiniteColimits (tensorSheafRight J M) :=
   Stacks.preservesFiniteColimits_sheafTensorRight Osharp M
 
@@ -284,7 +284,7 @@ noncomputable instance preservesFiniteColimits_tensorSheafRight
 the composite of the forgetful functor, the objectwise tensor product and sheafification, and the
 middle factor is where the content sits. -/
 noncomputable instance preservesZeroMorphisms_tensorSheafRight
-    (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+    (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     Functor.PreservesZeroMorphisms (tensorSheafRight J M) where
   map_zero A B :=
     (congrArg (Tensor.sheafification Osharp).map
@@ -294,9 +294,9 @@ noncomputable instance preservesZeroMorphisms_tensorSheafRight
 /-- **Tensoring on the left by a fixed sheaf of modules**, as an endofunctor. This is the second
 variable of `Stacks.SheafOfModules.Tensor.sheafTensor`;
 `Stacks.SheafOfModules.tensorSheafRight` is the first. -/
-noncomputable def tensorSheafLeft (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
-    _root_.SheafOfModules.{w} (toRingCat J Osharp) ⥤
-      _root_.SheafOfModules.{w} (toRingCat J Osharp) :=
+noncomputable def tensorSheafLeft (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤
+      _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   (Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj M
 
 /-! ### The symmetry of the tensor product of sheaves of modules -/
@@ -305,15 +305,15 @@ noncomputable def tensorSheafLeft (M : _root_.SheafOfModules.{w} (toRingCat J Os
 `Stacks.SheafOfModules.Tensor.sheafification` of the symmetry of the objectwise tensor
 product. -/
 noncomputable def tensorSheafCommIso
-    (M N : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+    (M N : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     (tensorSheafLeft J M).obj N ≅ (tensorSheafRight J M).obj N :=
   (Tensor.sheafification Osharp).mapIso (Stacks.tensorObjComm M.val N.val)
 
 /-- Naturality of `Stacks.SheafOfModules.tensorSheafCommIso`: it exchanges the two variables of
 the tensor product. -/
 lemma tensorSheafLeft_map_comp_tensorSheafCommIso
-    (M : _root_.SheafOfModules.{w} (toRingCat J Osharp))
-    {N N' : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (g : N ⟶ N') :
+    (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    {N N' : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : N ⟶ N') :
     (tensorSheafLeft J M).map g ≫ (tensorSheafCommIso J M N').hom =
       (tensorSheafCommIso J M N).hom ≫ (tensorSheafRight J M).map g :=
   ((Tensor.sheafification Osharp).map_comp _ _).symm.trans
@@ -322,7 +322,7 @@ lemma tensorSheafLeft_map_comp_tensorSheafCommIso
       ((Tensor.sheafification Osharp).map_comp _ _))
 
 /-- Tensoring on the left is naturally isomorphic to tensoring on the right, by the symmetry. -/
-noncomputable def tensorSheafLeftIso (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+noncomputable def tensorSheafLeftIso (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     tensorSheafLeft J M ≅ tensorSheafRight J M :=
   NatIso.ofComponents (fun N => tensorSheafCommIso J M N)
     fun g => tensorSheafLeft_map_comp_tensorSheafCommIso J M g
@@ -330,69 +330,69 @@ noncomputable def tensorSheafLeftIso (M : _root_.SheafOfModules.{w} (toRingCat J
 /-- Tensoring sheaves of modules on the left by a fixed sheaf preserves zero morphisms, through
 the symmetry `Stacks.SheafOfModules.tensorSheafLeftIso`. -/
 noncomputable instance preservesZeroMorphisms_tensorSheafLeft
-    (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+    (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     Functor.PreservesZeroMorphisms (tensorSheafLeft J M) :=
   Functor.preservesZeroMorphisms_of_iso (tensorSheafLeftIso J M).symm
 
 /-- Tensoring sheaves of modules on the left by a fixed sheaf preserves finite colimits, through
 the symmetry `Stacks.SheafOfModules.tensorSheafLeftIso`. -/
 noncomputable instance preservesFiniteColimits_tensorSheafLeft
-    (M : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+    (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     PreservesFiniteColimits (tensorSheafLeft J M) :=
   preservesFiniteColimits_of_natIso (tensorSheafLeftIso J M).symm
 
 /-- **Bifunctoriality of the tensor product of sheaves of modules**: tensoring in the first
 variable and in the second commute. -/
 lemma tensorSheafLeft_map_comp_tensorSheafRight_map
-    {A A' B B' : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (a : A ⟶ A') (b : B ⟶ B') :
+    {A A' B B' : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (a : A ⟶ A') (b : B ⟶ B') :
     (tensorSheafLeft J A).map b ≫ (tensorSheafRight J B').map a =
       (tensorSheafRight J B).map a ≫ (tensorSheafLeft J A').map b :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).map a).naturality b
 
 /-! ### One spelling for the two variables -/
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- **Tensoring a morphism on the left by `M`**, with source and target spelled through
 `Stacks.SheafOfModules.tensorSheafRight`. The two spellings `(A ⊗ B)` of the tensor product
 coming from the two variables are definitionally equal, but `CategoryStruct.comp` stores one of
 them, so a composite mixing them is not type-correct at `implicit` transparency and no rewrite
 may cross it. Every statement in the proof below is written through this one spelling. -/
-noncomputable def tensorSheafRightMapLeft (M : _root_.SheafOfModules.{w} (toRingCat J Osharp))
-    {B B' : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (g : B ⟶ B') :
+noncomputable def tensorSheafRightMapLeft (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    {B B' : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : B ⟶ B') :
     (tensorSheafRight J B).obj M ⟶ (tensorSheafRight J B').obj M :=
   (tensorSheafLeft J M).map g
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- `Stacks.SheafOfModules.freeTensorFreeIso` at the spelling of
 `Stacks.SheafOfModules.tensorSheafRight`. -/
 noncomputable def freeTensorFreeIsoRight (I K : Type w) :
-    (tensorSheafRight J (free (R := toRingCat J Osharp) K)).obj
-        (free (R := toRingCat J Osharp) I) ≅ free (R := toRingCat J Osharp) (I × K) :=
+    (tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) K)).obj
+        (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I) ≅ free (R := CategoryTheory.Sheaf.toRingCat J Osharp) (I × K) :=
   freeTensorFreeIso J I K
 
 /-- `Stacks.SheafOfModules.tensorSheafRightMapLeft` is functorial. -/
-lemma tensorSheafRightMapLeft_comp (M : _root_.SheafOfModules.{w} (toRingCat J Osharp))
-    {B B' B'' : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (g : B ⟶ B') (g' : B' ⟶ B'') :
+lemma tensorSheafRightMapLeft_comp (M : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    {B B' B'' : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (g : B ⟶ B') (g' : B' ⟶ B'') :
     tensorSheafRightMapLeft J M g ≫ tensorSheafRightMapLeft J M g' =
       tensorSheafRightMapLeft J M (g ≫ g') :=
   ((tensorSheafLeft J M).map_comp g g').symm
 
 /-- `Stacks.SheafOfModules.tensorSheafRightMapLeft` of the zero morphism is zero. -/
-lemma tensorSheafRightMapLeft_zero (M B B' : _root_.SheafOfModules.{w} (toRingCat J Osharp)) :
+lemma tensorSheafRightMapLeft_zero (M B B' : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     tensorSheafRightMapLeft J M (0 : B ⟶ B') = 0 :=
   Functor.map_zero (tensorSheafLeft J M) B B'
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- Bifunctoriality, at the pinned spelling. -/
 lemma tensorSheafRightMapLeft_comp_tensorSheafRight_map
-    {A A' B B' : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (a : A ⟶ A') (b : B ⟶ B') :
+    {A A' B B' : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (a : A ⟶ A') (b : B ⟶ B') :
     tensorSheafRightMapLeft J A b ≫ (tensorSheafRight J B').map a =
       (tensorSheafRight J B).map a ≫ tensorSheafRightMapLeft J A' b :=
   tensorSheafLeft_map_comp_tensorSheafRight_map J a b
 
 /-! ### The tensor product of two presented sheaves of modules -/
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- **The tensor product of two sheaves of modules presented by free sheaves of modules is itself
 presented by free sheaves of modules**, with generators `σ₁ × σ₂` and relations
 `(ι₁ × σ₂) ⊕ (σ₁ × ι₂)`. This is the key step of Stacks 01CE: the tensor product of the two
@@ -400,79 +400,79 @@ exact sequences `free ι₁ ⟶ free σ₁ ⟶ M ⟶ 0` and `free ι₂ ⟶ free
 sequence
 `(free ι₁ ⊗ free σ₂) ⊕ (free σ₁ ⊗ free ι₂) ⟶ free σ₁ ⊗ free σ₂ ⟶ M ⊗ N ⟶ 0`. -/
 noncomputable def presentationTensorSheaf {ι₁ σ₁ ι₂ σ₂ : Type w}
-    {M N : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
-    {f₁ : free (R := toRingCat J Osharp) ι₁ ⟶ free σ₁} {g₁ : free σ₁ ⟶ M}
+    {M N : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {f₁ : free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι₁ ⟶ free σ₁} {g₁ : free σ₁ ⟶ M}
     {w₁ : f₁ ≫ g₁ = 0} (h₁ : IsColimit (CokernelCofork.ofπ g₁ w₁))
-    {f₂ : free (R := toRingCat J Osharp) ι₂ ⟶ free σ₂} {g₂ : free σ₂ ⟶ N}
+    {f₂ : free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι₂ ⟶ free σ₂} {g₂ : free σ₂ ⟶ N}
     {w₂ : f₂ ≫ g₂ = 0} (h₂ : IsColimit (CokernelCofork.ofπ g₂ w₂)) :
     ((tensorSheafRight J N).obj M).Presentation := by
   have hsq := tensorSheafRightMapLeft_comp_tensorSheafRight_map J g₁ f₂
   have e₁ := isColimitCoforkMapOfIsColimit'
-    (tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)) w₁ h₁
+    (tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)) w₁ h₁
   have e₁' := isColimitCoforkMapOfIsColimit'
-    (tensorSheafRight J (free (R := toRingCat J Osharp) ι₂)) w₁ h₁
-  have hepi : Epi ((tensorSheafRight J (free (R := toRingCat J Osharp) ι₂)).map g₁) :=
+    (tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι₂)) w₁ h₁
+  have hepi : Epi ((tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι₂)).map g₁) :=
     epi_of_isColimit_cofork e₁'
   have e₂ : IsColimit (CokernelCofork.ofπ (tensorSheafRightMapLeft J M g₂)
       (show tensorSheafRightMapLeft J M f₂ ≫ tensorSheafRightMapLeft J M g₂ = 0 from by
         rw [tensorSheafRightMapLeft_comp, w₂, tensorSheafRightMapLeft_zero])) :=
     isColimitCoforkMapOfIsColimit' (tensorSheafLeft J M) w₂ h₂
   have e₃ := isCokernelEpiComp (hg := hepi) e₂
-    ((tensorSheafRight J (free (R := toRingCat J Osharp) ι₂)).map g₁) hsq
-  have h₁₀ : (tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)).map f₁ ≫
-      ((tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)).map g₁ ≫
+    ((tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι₂)).map g₁) hsq
+  have h₁₀ : (tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)).map f₁ ≫
+      ((tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)).map g₁ ≫
         tensorSheafRightMapLeft J M g₂) = 0 := by
     rw [← Category.assoc, ← Functor.map_comp, w₁, Functor.map_zero, zero_comp]
-  have h₂₀ : tensorSheafRightMapLeft J (free (R := toRingCat J Osharp) σ₁) f₂ ≫
-      ((tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)).map g₁ ≫
+  have h₂₀ : tensorSheafRightMapLeft J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₁) f₂ ≫
+      ((tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)).map g₁ ≫
         tensorSheafRightMapLeft J M g₂) = 0 := by
     rw [← Category.assoc, hsq, Category.assoc, tensorSheafRightMapLeft_comp, w₂,
       tensorSheafRightMapLeft_zero, comp_zero]
   have hzero : coprod.desc
-        ((tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)).map f₁)
-        (tensorSheafRightMapLeft J (free (R := toRingCat J Osharp) σ₁) f₂) ≫
-      ((tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)).map g₁ ≫
+        ((tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)).map f₁)
+        (tensorSheafRightMapLeft J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₁) f₂) ≫
+      ((tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)).map g₁ ≫
         tensorSheafRightMapLeft J M g₂) = 0 := by
     refine coprod.hom_ext ?_ ?_
     · rw [comp_zero, coprod.inl_desc_assoc]
       exact h₁₀
     · rw [comp_zero, coprod.inr_desc_assoc]
       exact h₂₀
-  have e₄ := isCokernelCoprodDesc e₁ e₃ hzero
+  have e₄ := CategoryTheory.Limits.isCokernelCoprodDesc e₁ e₃ hzero
   refine presentationOfIsCokernelFree
     ((coprod.mapIso (freeTensorFreeIsoRight J ι₁ σ₂) (freeTensorFreeIsoRight J σ₁ ι₂) ≪≫
-        freeSumIso (R := toRingCat J Osharp) (ι₁ × σ₂) (σ₁ × ι₂)).inv ≫
+        freeSumIso (R := CategoryTheory.Sheaf.toRingCat J Osharp) (ι₁ × σ₂) (σ₁ × ι₂)).inv ≫
       coprod.desc
-        ((tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)).map f₁)
-        (tensorSheafRightMapLeft J (free (R := toRingCat J Osharp) σ₁) f₂) ≫
+        ((tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)).map f₁)
+        (tensorSheafRightMapLeft J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₁) f₂) ≫
       (freeTensorFreeIsoRight J σ₁ σ₂).hom)
     ((freeTensorFreeIsoRight J σ₁ σ₂).inv ≫
-      (tensorSheafRight J (free (R := toRingCat J Osharp) σ₂)).map g₁ ≫
+      (tensorSheafRight J (free (R := CategoryTheory.Sheaf.toRingCat J Osharp) σ₂)).map g₁ ≫
       tensorSheafRightMapLeft J M g₂) ?_ ?_
   · simp only [Category.assoc, Iso.hom_inv_id_assoc, hzero, comp_zero]
   · exact IsCokernel.ofIso _ e₄ _
       (coprod.mapIso (freeTensorFreeIsoRight J ι₁ σ₂) (freeTensorFreeIsoRight J σ₁ ι₂) ≪≫
-        freeSumIso (R := toRingCat J Osharp) (ι₁ × σ₂) (σ₁ × ι₂))
+        freeSumIso (R := CategoryTheory.Sheaf.toRingCat J Osharp) (ι₁ × σ₂) (σ₁ × ι₂))
       (freeTensorFreeIsoRight J σ₁ σ₂) (Iso.refl _) (by simp) (by simp)
 
 /-- **The tensor product of two presented sheaves of modules is presented.** -/
 theorem nonempty_presentation_tensorSheaf
-    {M N : _root_.SheafOfModules.{w} (toRingCat J Osharp)}
+    {M N : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (p : M.Presentation) (q : N.Presentation) :
     Nonempty ((tensorSheafRight J N).obj M).Presentation :=
-  ⟨presentationTensorSheaf J p.isColimitRelationsHom q.isColimitRelationsHom⟩
+  ⟨presentationTensorSheaf J (SheafOfModules.Presentation.isColimitRelationsHom p) (SheafOfModules.Presentation.isColimitRelationsHom q)⟩
 
 /-! ### Every tensor power of a presented sheaf of modules is presented -/
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- **From a presentation of `F`, every tensor power of `F` has a presentation.** This is the
 tensor-algebra analogue of `Stacks.SheafOfModules.nonempty_presentation_symmetricPower`, and
 unlike it the argument is an induction on the degree rather than an appeal to Tag 01CJ: the
 degree-`n+2` tensor power is `F ⊗ Tⁿ⁺¹(F)` by definition, so
 `Stacks.SheafOfModules.nonempty_presentation_tensorSheaf` applies. -/
 theorem nonempty_presentation_tensorPower
-    {F : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (p : F.Presentation) (n : ℕ) :
-    Nonempty (_root_.SheafOfModules.tensorPower J F n).Presentation := by
+    {F : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (p : F.Presentation) (n : ℕ) :
+    Nonempty (tensorPower J F n).Presentation := by
   induction n with
   | zero => exact ⟨presentationUnit⟩
   | succ m ih =>
@@ -490,15 +490,15 @@ variable [∀ X : C, (J.over X).HasSheafCompose (forget₂ CommRingCat.{w} RingC
   [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{w}]
   [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- **A presentation of `F` over an object `U` of the site presents every tensor power of `F`
 over that same `U`.** The uniformity in the degree — one object of the site presenting every
 degree — is the content of Stacks 01CL for the tensor algebra, and this is where it is
 established: the object is the one over which `F` is presented, and no further shrinking happens
 in any degree. -/
 theorem nonempty_presentation_tensorPower_over (U : C)
-    {F : _root_.SheafOfModules.{w} (toRingCat J Osharp)} (p : (F.over U).Presentation) (n : ℕ) :
-    Nonempty ((_root_.SheafOfModules.tensorPower J F n).over U).Presentation := by
+    {F : _root_.SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)} (p : (F.over U).Presentation) (n : ℕ) :
+    Nonempty ((tensorPower J F n).over U).Presentation := by
   induction n with
   | zero => exact ⟨presentationUnit⟩
   | succ m ih =>
@@ -509,7 +509,7 @@ theorem nonempty_presentation_tensorPower_over (U : C)
       obtain ⟨r⟩ := nonempty_presentation_tensorSheaf (J.over U) (Osharp := Osharp.over U) p q
       exact ⟨presentationOfIso
         (Stacks.TensorCoherence.tensorSheafOverIso F
-          (_root_.SheafOfModules.tensorPower J F (m + 1)) U) r⟩
+          (tensorPower J F (m + 1)) U) r⟩
 
 end Over
 
@@ -522,7 +522,7 @@ universe t
 /-- A presentation of `F` over an open presents every tensor piece of `A` over that open. -/
 private theorem nonempty_presentation_tensor_piece_over {X : AlgebraicGeometry.RingedSpace.{t, t}}
     {F : _root_.SheafOfModules.{t} (structureSheafRing X)}
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) (U : Opens X.carrier) (n : ℕ)
     (p : (F.over U).Presentation) :
     Nonempty ((A.tensor.piece (n : ℤ)).over U).Presentation :=
@@ -532,7 +532,7 @@ private theorem nonempty_presentation_tensor_piece_over {X : AlgebraicGeometry.R
     (nonempty_presentation_tensorPower_over (Opens.grothendieckTopology X.carrier)
       (Osharp := X.sheaf) U p n).some⟩
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- **Each tensor power of a quasi-coherent sheaf of modules on a ringed space is
 quasi-coherent.** This is clause (5) of Stacks Tag 01CK for the tensor powers. A presentation of
 `F` over an open presents `Tⁿ(F)` over that same open, by
@@ -541,7 +541,7 @@ presents `F` presents each tensor power too. -/
 @[stacks 01CK "tensor powers of a quasi-coherent module"]
 theorem isQuasicoherent_tensorPower {X : AlgebraicGeometry.RingedSpace.{t, t}}
     (F : _root_.SheafOfModules.{t} (structureSheafRing X)) [F.IsQuasicoherent]
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) (n : ℕ) :
     (A.tensor.piece (n : ℤ)).IsQuasicoherent := by
   obtain ⟨c⟩ := _root_.SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData (M := F)
@@ -553,7 +553,7 @@ theorem isQuasicoherent_tensorPower {X : AlgebraicGeometry.RingedSpace.{t, t}}
         (nonempty_presentation_tensor_piece_over A (c.X i) n (c.presentation i)).some }
   exact q.isQuasicoherent
 
-open _root_.SheafOfModules in
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules in
 /-- **The tensor algebra of a quasi-coherent sheaf of modules on a ringed space is
 quasi-coherent.** This is the tensor assertion of Stacks Tag 01CL. The covering family is the one
 that presents `F`; no degree needs a smaller open, because
@@ -563,7 +563,7 @@ same open. -/
 theorem isQuasicoherent_tensorAlgebraSheaf_of_isQuasicoherent
     {X : AlgebraicGeometry.RingedSpace.{t, t}}
     (F : _root_.SheafOfModules.{t} (structureSheafRing X)) [F.IsQuasicoherent]
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) :
     A.tensorAlgebraSheaf.IsQuasicoherent := by
   obtain ⟨c⟩ := _root_.SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData (M := F)

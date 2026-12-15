@@ -71,13 +71,15 @@ factors through, but their hypothesis is redundant, and so is the one on
 * [Stacks Project, Tag 0202](https://stacks.math.columbia.edu/tag/0202)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Chow's lemma, as Stacks 0202 states it**: every separated, quasi-compact morphism of finite
 type over a quasi-compact, quasi-separated base admits a Chow modification.
@@ -86,8 +88,8 @@ The hypotheses are bound as instance arguments in the shape Stacks 0202 uses, so
 Stacks 0202 yields a term of this type by applying it to the morphism; `chowLemmaStatement` is
 that term. -/
 def ChowLemmaStatement : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f], HasChowModification f
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S]
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f], HasChowModification f
 
 /-- **The two phrasings of the conclusion of Chow's lemma agree.** Stacks 0202 produces an
 immersion into `AlgebraicGeometry.projectiveSpaceOver n S`, whereas
@@ -100,10 +102,10 @@ definitionally equal.
 Neither of the two files defining these schemes mentions the other, so this equality is not
 visible from either; it is recorded here because it is what lets a proof of Stacks 0202 be used
 for `AlgebraicGeometry.HasChowModification` without transport along an isomorphism. -/
-theorem hasChowModification_iff_projectiveSpaceOver {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem hasChowModification_iff_projectiveSpaceOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     HasChowModification f ↔
-      ∃ (n : ℕ) (X' : Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ projectiveSpaceOver n S),
-        IsProper π ∧ Surjective π ∧ IsImmersion i ∧
+      ∃ (n : ℕ) (X' : AlgebraicGeometry.Scheme.{u}) (π : X' ⟶ X) (i : X' ⟶ projectiveSpaceOver n S),
+        AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧ AlgebraicGeometry.IsImmersion i ∧
           π ≫ f = i ≫ pullback.fst (terminal.from S)
             (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
   Iff.rfl
@@ -113,7 +115,7 @@ Stacks 0DBF part (2) consumes Chow's lemma, and it discharges all five hypothese
 Stacks 0202: a proper morphism is separated, locally of finite type and quasi-compact, and an
 affine scheme is a compact and quasi-separated space. -/
 theorem ChowLemmaStatement.hasChowModification_of_isProper (hchow : ChowLemmaStatement.{u})
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffine Y] [IsProper f] : HasChowModification f :=
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsProper f] : HasChowModification f :=
   hchow f
 
 /-- **Stacks Project, Tag 0DBF, part (2), granted Chow's lemma as Stacks 0202 states it.** The
@@ -131,7 +133,7 @@ proof of Stacks 0202 produces, so nothing remains to be checked when Stacks 0202
 This statement carries no Stacks 0DBF attribute, since its hypothesis is redundant: the
 unconditional part (2) is `exists_standardPHCovering_refinement_bind` below. -/
 theorem exists_standardPHCovering_refinement_bind_of_chowLemmaStatement
-    (hchow : ChowLemmaStatement.{u}) {T : Scheme.{u}} [IsAffine T]
+    (hchow : ChowLemmaStatement.{u}) {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (E : PreZeroHypercover.{v} T) (hE : StandardPHCovering E.f)
     (F : ∀ i, PreZeroHypercover.{w} (E.X i))
     (hF : ∀ i, @StandardPHCovering (F i).I₀ (E.X i) (hE.isAffine i) (F i).X (F i).f) :
@@ -153,7 +155,7 @@ refinement by a standard ph covering of `T`.
 
 This consumes Chow's lemma (Stacks 0202) through `AlgebraicGeometry.chowLemmaStatement`. -/
 @[stacks 0DBF "part (2)"]
-theorem exists_standardPHCovering_refinement_bind {T : Scheme.{u}} [IsAffine T]
+theorem exists_standardPHCovering_refinement_bind {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (E : PreZeroHypercover.{v} T) (hE : StandardPHCovering E.f)
     (F : ∀ i, PreZeroHypercover.{w} (E.X i))
     (hF : ∀ i, @StandardPHCovering (F i).I₀ (E.X i) (hE.isAffine i) (F i).X (F i).f) :
@@ -164,3 +166,4 @@ theorem exists_standardPHCovering_refinement_bind {T : Scheme.{u}} [IsAffine T]
 end AlgebraicGeometry
 
 end
+end Stacks

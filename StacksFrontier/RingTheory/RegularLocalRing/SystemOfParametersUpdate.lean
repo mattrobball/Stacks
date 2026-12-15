@@ -32,6 +32,7 @@ Independence is Mathlib's `LinearIndependent.update`, whose hypothesis asks for 
 finite-dimensional of dimension `n`. The primed form is used so that `n = 0` is allowed.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -101,3 +102,4 @@ theorem update {y : Fin n → maximalIdeal R} (hy : IsRegularSystemOfParameters 
 end IsRegularSystemOfParameters
 
 end
+end Stacks

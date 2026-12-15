@@ -56,23 +56,25 @@ field.
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- Shortcut instance: instance search for products of presheaves on the big fppf site times
 out in Lean v4.35.0. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_contractedPieceConstantValue
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type) : HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
@@ -80,23 +82,23 @@ local instance (priority := high) hasLimitsOfShape_discrete_presheaf_contractedP
 represented by the identity of `Spec k` in the site, and the spectrum of a field is locally
 Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_baseFunctor :
-    HasEtaleLocalProperty B (Spec (CommRingCat.of k)) hk (baseFunctor k B hk)
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
-  hasEtaleLocalProperty_of_representable B (Spec (CommRingCat.of k)) hk _ _
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (baseFunctor k B hk)
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
+  hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ _
     (Over.mk (𝟙 (B.obj hk))) (Iso.refl _)
     ((AlgebraicGeometry.isLocallyNoetherian_Spec (R := CommRingCat.of k)).2 inferInstance)
 
-variable {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+variable {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
 
 /-- An algebraic space locally of finite type over the base is locally Noetherian, the base
 being the spectrum of a field. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z) (z : Z ⟶ baseFunctor k B hk)
-    (hz : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk z) :
-    HasEtaleLocalProperty B (Spec (CommRingCat.of k)) hk Z
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
-  isLocallyNoetherian_of_isLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk hZ
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) z hz
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z) (z : Z ⟶ baseFunctor k B hk)
+    (hz : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
+  isLocallyNoetherian_of_isLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hZ
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) z hz
     (hasEtaleLocalProperty_isLocallyNoetherian_baseFunctor k B hk)
 
 /-- **A rational point of the reduced closed subspace on a closed point of a locally Noetherian
@@ -109,28 +111,28 @@ morphism to the base, hence a monomorphism, and Stacks 06QY makes a monomorphism
 space either empty or an isomorphism; the point set of the base is nonempty because the point
 set of the subspace is. -/
 theorem isIso_rationalPoint_reducedClosedSubspace_singleton
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hN : HasEtaleLocalProperty B (Spec (CommRingCat.of k)) hk Z
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (y : points B (Spec (CommRingCat.of k)) hk Z)
-    (hy : IsClosed ({y} : Set (points B (Spec (CommRingCat.of k)) hk Z)))
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hN : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hy : IsClosed ({y} : Set (points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)))
     (a : baseFunctor k B hk ⟶
-      (reducedClosedSubspace B (Spec (CommRingCat.of k)) hk Z hZ {y} hy).toFunctor) :
+      (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z hZ {y} hy).toFunctor) :
     IsIso a := by
   obtain ⟨halg, -, hred, hnoeth, hne, hsub, -⟩ :=
-    isResidualSpaceAt_ι_reducedClosedSubspace B (Spec (CommRingCat.of k)) hk hZ hN y hy
-  have hcover : HasLocallyOfFinitePresentationFlatFieldCover B (Spec (CommRingCat.of k)) hk
-      (reducedClosedSubspace B (Spec (CommRingCat.of k)) hk Z hZ {y} hy).toFunctor :=
+    isResidualSpaceAt_ι_reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hZ hN y hy
+  have hcover : HasLocallyOfFinitePresentationFlatFieldCover B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+      (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z hZ {y} hy).toFunctor :=
     (isReduced_locallyNoetherian_singleton_iff_hasFinitePresentationCover B
-      (Spec (CommRingCat.of k)) hk _ halg).1 ⟨hred, hnoeth, hne, hsub⟩
+      (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ halg).1 ⟨hred, hnoeth, hne, hsub⟩
   have : IsSplitMono a :=
     IsSplitMono.mk' ⟨toBaseFunctor k B hk _, (base_isTerminal k B hk).hom_ext _ _⟩
   rcases isEmpty_points_or_isIso_of_mono_of_hasFinitePresentationCover B
-    (Spec (CommRingCat.of k)) hk
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) halg a hcover with hempty | hiso
-  · exact absurd (Function.isEmpty (pointsMap B (Spec (CommRingCat.of k)) hk _
+    (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) halg a hcover with hempty | hiso
+  · exact absurd (Function.isEmpty (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
       (toBaseFunctor k B hk
-        (reducedClosedSubspace B (Spec (CommRingCat.of k)) hk Z hZ {y} hy).toFunctor)))
+        (reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z hZ {y} hy).toFunctor)))
       (not_isEmpty_of_nonempty _)
   · exact hiso
 
@@ -146,21 +148,21 @@ rational point `a` of `W`, which is an isomorphism by
 morphism of `W` is the inverse of `a` and the factoring morphism is the structure morphism of
 the source followed by `a`. -/
 theorem exists_rationalPoint_comp_eq_of_range_pointsMap_subset_singleton
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ baseFunctor k B hk)
-    (hz : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk z)
-    {R : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hR : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk R)
-    (hRred : HasEtaleLocalProperty B (Spec (CommRingCat.of k)) hk R
-      (fun T : Scheme.{u} => IsReduced T))
-    (h₀ : R ⟶ Z) (y : points B (Spec (CommRingCat.of k)) hk Z)
-    (hy : IsClosed ({y} : Set (points B (Spec (CommRingCat.of k)) hk Z)))
-    (hrange : Set.range (pointsMap B (Spec (CommRingCat.of k)) hk R h₀) ⊆ {y})
+    (hz : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    {R : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hR : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk R)
+    (hRred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk R
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T))
+    (h₀ : R ⟶ Z) (y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hy : IsClosed ({y} : Set (points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)))
+    (hrange : Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk R h₀) ⊆ {y})
     (l : baseFunctor k B hk ⟶ R) :
     ∃ ζ : baseFunctor k B hk ⟶ Z, h₀ = toBaseFunctor k B hk R ≫ ζ := by
-  set W := reducedClosedSubspace B (Spec (CommRingCat.of k)) hk Z hZ {y} hy
+  set W := reducedClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z hZ {y} hy
   obtain ⟨h, hh⟩ := (exists_lift_reducedClosedSubspace_iff_pointsMap_range_subset B
-    (Spec (CommRingCat.of k)) hk Z hZ {y} hy hR hRred h₀).2 hrange
+    (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z hZ {y} hy hR hRred h₀).2 hrange
   have hiso : IsIso (l ≫ h) :=
     isIso_rationalPoint_reducedClosedSubspace_singleton k B hk hZ
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_toBase k B hk hZ z hz)
@@ -172,3 +174,4 @@ theorem exists_rationalPoint_comp_eq_of_range_pointsMap_subset_singleton
 end AlgebraicGeometry.Space
 
 end
+end Stacks

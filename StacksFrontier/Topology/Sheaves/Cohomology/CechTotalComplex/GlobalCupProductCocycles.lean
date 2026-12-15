@@ -47,8 +47,8 @@ open TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans totalComplexPair)
-open CochainComplex.DerivedTensor CochainComplex.DerivedTensor.ToTotal
-open RingTheory.TorProducts (cycleClass)
+open _root_.Stacks.CochainComplex.DerivedTensor _root_.Stacks.CochainComplex.DerivedTensor.ToTotal
+open _root_.Stacks.RingTheory.TorProducts (cycleClass)
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsUnitQ sectionsUnitQ_naturality)
 open scoped CategoryTheory.Prod
 
@@ -112,7 +112,7 @@ def totalCupPairing (K M : CochainComplex (SheafOfModules.{u} (structureSheafRin
         (i + j) :=
   cupPairing (cupProductOnSpace S) (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj M) i j ≫
     (DerivedCategory.homologyFunctor _ (i + j)).map
-      ((baseSections S).map ((derivedToTensorNatTrans S).app (K, M)))
+      ((baseSections S).map ((DerivedPullbackTensor.derivedToTensorNatTrans S).app (K, M)))
 
 /-- **The cup product of the classes of two global cocycles is the class of their naive cup
 product.** For global cocycles `z ∈ Zⁱ(Γ(S, 𝒦^•))` and `w ∈ Zʲ(Γ(S, ℳ^•))`, and `z₀` the
@@ -149,11 +149,11 @@ theorem totalCupPairing_globalCycleClass
         H.map ((Functor.uncurry.obj (tensorBase S)).map
           (sectionsUnitQ S ⊤ K ×ₘ sectionsUnitQ S ⊤ M)) ≫
         H.map ((cupProductOnSpace S).app (DerivedCategory.Q.obj K, DerivedCategory.Q.obj M)) ≫
-        H.map ((baseSections S).map ((derivedToTensorNatTrans S).app (K, M))) := by
+        H.map ((baseSections S).map ((DerivedPullbackTensor.derivedToTensorNatTrans S).app (K, M))) := by
     have h1' := RingTheory.TorProducts.tensor_cycleClass_naturality z w (sectionsUnitQ S ⊤ K)
       (sectionsUnitQ S ⊤ M) =≫ (H.map ((cupProductOnSpace S).app
         (DerivedCategory.Q.obj K, DerivedCategory.Q.obj M)) ≫
-          H.map ((baseSections S).map ((derivedToTensorNatTrans S).app (K, M))))
+          H.map ((baseSections S).map ((DerivedPullbackTensor.derivedToTensorNatTrans S).app (K, M))))
     simp only [Category.assoc] at h1' ⊢
     exact h1'
   refine e1.trans ?_

@@ -50,13 +50,15 @@ it, and any point it meets it in specializes from `x`, so the open contains `x`.
 * [Stacks Project, Tag 02NW](https://stacks.math.columbia.edu/tag/02NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.Morphisms.isFinite_respectsIso
 
@@ -82,21 +84,21 @@ theorem genericPoints_subset_of_dense_isOpen {T : Type*} [TopologicalSpace T]
 /-- Finiteness over an open subscheme is inherited by an affine open neighbourhood of any of its
 points: shrink the open to an affine one from the basis of affine opens, and restrict. -/
 theorem exists_affineOpen_mem_isFinite_restrict_of_isFinite_restrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} (hUfin : IsFinite (f ∣_ U))
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} (hUfin : AlgebraicGeometry.IsFinite (f ∣_ U))
     {η : Y} (hηU : η ∈ U) :
-    ∃ V : Y.affineOpens, η ∈ V.val ∧ IsFinite (f ∣_ V.val) := by
+    ∃ V : Y.affineOpens, η ∈ V.val ∧ AlgebraicGeometry.IsFinite (f ∣_ V.val) := by
   obtain ⟨-, ⟨V₀, hV₀, rfl⟩, hηV₀, hVU⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open hηU U.isOpen
   refine ⟨⟨V₀, hV₀⟩, hηV₀, ?_⟩
-  have : IsFinite (f ∣_ U) := hUfin
+  have : AlgebraicGeometry.IsFinite (f ∣_ U) := hUfin
   have himg : U.ι ''ᵁ (U.ι ⁻¹ᵁ V₀) = V₀ := by
     ext y
     refine ⟨?_, fun hy => ⟨⟨y, hVU hy⟩, hy, rfl⟩⟩
     rintro ⟨z, hz, rfl⟩
     exact hz
-  have hrestrict : IsFinite ((f ∣_ U) ∣_ (U.ι ⁻¹ᵁ V₀)) := inferInstance
-  have hone := (MorphismProperty.arrow_mk_iso_iff (P := @IsFinite)
-    (morphismRestrictRestrict f U (U.ι ⁻¹ᵁ V₀))).mp hrestrict
+  have hrestrict : AlgebraicGeometry.IsFinite ((f ∣_ U) ∣_ (U.ι ⁻¹ᵁ V₀)) := inferInstance
+  have hone := (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsFinite)
+    (AlgebraicGeometry.morphismRestrictRestrict f U (U.ι ⁻¹ᵁ V₀))).mp hrestrict
   rwa [himg] at hone
 
 /-- A quasi-finite morphism whose target has finitely many irreducible components is finite over
@@ -105,10 +107,10 @@ This reaches the conclusion of part (4) of [Stacks Project, Tag 02NW] along the 
 [Stacks Project, Tag 03HZ] advertises, that is from finiteness over a dense open
 ([Stacks Project, Tag 03I1]) and without assuming the morphism quasi-separated. -/
 theorem exists_affineOpen_mem_isFinite_restrict_of_quasiFinite
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [QuasiCompact f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.QuasiCompact f]
     [Finite (irreducibleComponents Y)] (η : Y) (hη : η ∈ genericPoints Y) :
-    ∃ V : Y.affineOpens, η ∈ V.val ∧ IsFinite (f ∣_ V.val) := by
+    ∃ V : Y.affineOpens, η ∈ V.val ∧ AlgebraicGeometry.IsFinite (f ∣_ V.val) := by
   obtain ⟨U, hUdense, hUfin⟩ := exists_dense_open_isFinite_of_quasiFinite f
   exact exists_affineOpen_mem_isFinite_restrict_of_isFinite_restrict f hUfin
     (genericPoints_subset_of_dense_isOpen (Set.toFinite _) U.isOpen hUdense hη)
@@ -116,3 +118,4 @@ theorem exists_affineOpen_mem_isFinite_restrict_of_quasiFinite
 end AlgebraicGeometry
 
 end
+end Stacks

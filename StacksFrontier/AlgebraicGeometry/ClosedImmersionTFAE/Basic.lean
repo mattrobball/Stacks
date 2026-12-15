@@ -31,7 +31,7 @@ the map on structure sheaves is surjective, with a quasi-coherent or locally gen
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

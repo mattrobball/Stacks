@@ -50,12 +50,14 @@ extension is made.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,7 +66,7 @@ with a morphism `p : Z' ⟶ X`, is a *universal first-order thickening* of `Z` o
 every compatible solid diagram built from a first-order thickening `T ⊂ T'` over `X` admits a
 unique morphism `T' ⟶ Z'` restricting to the given `T ⟶ Z` and lying over `X`. -/
 @[stacks 0602]
-structure IsUniversalFirstOrderThickening (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure IsUniversalFirstOrderThickening (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Z' : AlgebraicSpaces B S hS} (Z : Subfunctor Z'.obj)
     (p : Z' ⟶ X) : Prop where
   /-- The given inclusion is a first-order thickening. -/
@@ -79,3 +81,4 @@ structure IsUniversalFirstOrderThickening (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

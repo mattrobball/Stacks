@@ -82,7 +82,7 @@ immersion and let the square formed by `j' : X₀ ⟶ X`, `i₀ : X₀ ⟶ Y₀`
 pullback square, so that `i₀` is the base change of `i` along `j`. Then for every quasi-coherent
 ideal sheaf `I` on `X` the closed subscheme of `Y₀` obtained by reading `I` in `Y` and pulling back
 along `j` is the one obtained by pulling `I` back along `j'` and reading the result in `Y₀`. -/
-theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isPullback
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isPullback
     {X Y X₀ Y₀ : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i] {j' : X₀ ⟶ X} {i₀ : X₀ ⟶ Y₀}
     {j : Y₀ ⟶ Y} (h : IsPullback j' i₀ i j) (I : X.IdealSheafData) :
     (I.map i).comap j = (I.comap j').map i₀ := by
@@ -90,8 +90,8 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isPullback
       I.subschemeι := IsPullback.of_hasPullback _ _
   have hpaste : IsPullback (pullback.fst j' I.subschemeι ≫ i₀)
       (pullback.snd j' I.subschemeι) j (I.subschemeι ≫ i) := (hsq.flip.paste_vert h).flip
-  rw [Scheme.IdealSheafData.map, ← AlgebraicGeometry.ker_eq_comap_ker_of_isPullback hpaste,
-    Scheme.Hom.ker_comp, AlgebraicGeometry.ker_eq_comap_ker_of_isPullback hsq,
+  rw [Scheme.IdealSheafData.map, ← Stacks.AlgebraicGeometry.ker_eq_comap_ker_of_isPullback hpaste,
+    Scheme.Hom.ker_comp, Stacks.AlgebraicGeometry.ker_eq_comap_ker_of_isPullback hsq,
     Scheme.IdealSheafData.ker_subschemeι]
 
 namespace Stacks.Chow
@@ -239,7 +239,7 @@ theorem specializationSpecialFibre_inducedFiberMap
         (inducedFiberMap sX sY i hi (IsLocalRing.closedPoint R)) := by
   rw [specializationSpecialFibre, specializationSpecialFibre,
     specializationClosure_inducedFiberMap sX sY i hi ξ,
-    Scheme.IdealSheafData.comap_map_of_isPullback i
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isPullback i
       (isPullback_inducedFiberMap sX sY i hi (IsLocalRing.closedPoint R))]
 
 /-- **The specialization of a fundamental cycle commutes with pushforward along a closed
@@ -322,7 +322,7 @@ variable {X Y S S' : Scheme.{u}} (sX : X ⟶ S) [LocallyOfFiniteType sX] (sY : Y
   [LocallyOfFiniteType sY] (i : X ⟶ Y) [IsClosedImmersion i] (hi : i ≫ sY = sX) (g : S' ⟶ S)
 
 /-- The base change along `g : S' ⟶ S` of a morphism `i : X ⟶ Y` over `S`. -/
-def baseChangeMap : pullback sX g ⟶ pullback sY g :=
+def baseChangeMap : Limits.pullback sX g ⟶ Limits.pullback sY g :=
   pullback.map sX g sY g i (𝟙 S') (𝟙 S) (by simp [← hi]) (by simp)
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] [IsClosedImmersion i] in
@@ -360,19 +360,19 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] [IsClosedImmersion i] in
 /-- The morphism induced on fibres by the base change of `i` is compatible with the canonical
 morphisms from the fibres of a base change to the fibres over the image point. -/
 theorem restrictedFiberMap_comp_inducedFiberMap (t : S') :
-    restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g pullback.condition t ≫
+    AlgebraicGeometry.restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g pullback.condition t ≫
         inducedFiberMap sX sY i hi (g t) =
       inducedFiberMap (pullback.snd sX g) (pullback.snd sY g) (baseChangeMap sX sY i hi g)
           (baseChangeMap_snd sX sY i hi g) t ≫
-        restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g pullback.condition t := by
-  have hX : restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g
+        AlgebraicGeometry.restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g pullback.condition t := by
+  have hX : AlgebraicGeometry.restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g
         pullback.condition t ≫ sX.fiberι (g t) =
       (pullback.snd sX g).fiberι t ≫ pullback.fst sX g :=
-    restrictedFiberMap_fiberι sX (pullback.snd sX g) (pullback.fst sX g) g pullback.condition t
-  have hY : restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
+    AlgebraicGeometry.restrictedFiberMap_fiberι sX (pullback.snd sX g) (pullback.fst sX g) g pullback.condition t
+  have hY : AlgebraicGeometry.restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
         pullback.condition t ≫ sY.fiberι (g t) =
       (pullback.snd sY g).fiberι t ≫ pullback.fst sY g :=
-    restrictedFiberMap_fiberι sY (pullback.snd sY g) (pullback.fst sY g) g pullback.condition t
+    AlgebraicGeometry.restrictedFiberMap_fiberι sY (pullback.snd sY g) (pullback.fst sY g) g pullback.condition t
   refine (IsPullback.of_hasPullback sY (S.fromSpecResidueField (g t))).hom_ext ?_ ?_
   · change _ ≫ sY.fiberι (g t) = _ ≫ sY.fiberι (g t)
     conv_lhs => rw [Category.assoc, inducedFiberMap_fiberι, ← Category.assoc, hX]
@@ -381,8 +381,8 @@ theorem restrictedFiberMap_comp_inducedFiberMap (t : S') :
     rw [Category.assoc]
   · change _ ≫ sY.fiberToSpecResidueField (g t) = _ ≫ sY.fiberToSpecResidueField (g t)
     conv_lhs => rw [Category.assoc, inducedFiberMap_fiberToSpecResidueField,
-      restrictedFiberMap_comp_fiberToSpecResidueField]
-    conv_rhs => rw [Category.assoc, restrictedFiberMap_comp_fiberToSpecResidueField,
+      AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField]
+    conv_rhs => rw [Category.assoc, AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField,
       ← Category.assoc, inducedFiberMap_fiberToSpecResidueField]
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] [IsClosedImmersion i] in
@@ -391,11 +391,11 @@ omit [LocallyOfFiniteType sX] [LocallyOfFiniteType sY] [IsClosedImmersion i] in
 over `g t` is a pullback square. -/
 theorem isPullback_inducedFiberMap_baseChangeMap (t : S') :
     IsPullback
-      (restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g pullback.condition t)
+      (AlgebraicGeometry.restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g pullback.condition t)
       (inducedFiberMap (pullback.snd sX g) (pullback.snd sY g) (baseChangeMap sX sY i hi g)
         (baseChangeMap_snd sX sY i hi g) t)
       (inducedFiberMap sX sY i hi (g t))
-      (restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g pullback.condition t) :=
+      (AlgebraicGeometry.restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g pullback.condition t) :=
   (IsPullback.paste_vert_iff (isPullback_restrictedFiberMap_baseChange sY g t)
       (restrictedFiberMap_comp_inducedFiberMap sX sY i hi g t)).mp
     (by
@@ -409,13 +409,13 @@ private theorem baseChangeFamily_apply_cycleAssociated {Z : Scheme.{u}} (sZ : Z 
     (x : (pullback.snd sZ g).fiber t) :
     (baseChangeFamily sZ g r α t : AlgebraicCycle ((pullback.snd sZ g).fiber t) ℤ) x =
       (α (g t) : AlgebraicCycle (sZ.fiber (g t)) ℤ)
-          (restrictedFiberMap sZ (pullback.snd sZ g) (pullback.fst sZ g) g
+          (AlgebraicGeometry.restrictedFiberMap sZ (pullback.snd sZ g) (pullback.fst sZ g) g
             pullback.condition t x) *
         (cycleAssociatedToClosedSubscheme (fieldChowSituation (S'.residueField t))
           ((pullback.snd sZ g).fiberToSpecResidueField t)
-          ((integralComponentAt (restrictedFiberMap sZ (pullback.snd sZ g) (pullback.fst sZ g) g
+          ((integralComponentAt (AlgebraicGeometry.restrictedFiberMap sZ (pullback.snd sZ g) (pullback.fst sZ g) g
             pullback.condition t x)).comap
-            (restrictedFiberMap sZ (pullback.snd sZ g) (pullback.fst sZ g) g
+            (AlgebraicGeometry.restrictedFiberMap sZ (pullback.snd sZ g) (pullback.fst sZ g) g
               pullback.condition t)).subschemeι (r : ℤ)).val x :=
   rfl
 
@@ -427,7 +427,7 @@ private theorem cycleAssociated_comap_integralComponentAt_inducedFiberMap (r : �
     cycleAssociatedToClosedSubscheme (fieldChowSituation (S'.residueField t))
         ((pullback.snd sY g).fiberToSpecResidueField t)
         ((integralComponentAt ((inducedFiberMap sX sY i hi (g t)).base w)).comap
-          (restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
+          (AlgebraicGeometry.restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
             pullback.condition t)).subschemeι (r : ℤ) =
       properPushforward (fieldChowSituation (S'.residueField t))
         ((pullback.snd sX g).fiberToSpecResidueField t)
@@ -439,9 +439,9 @@ private theorem cycleAssociated_comap_integralComponentAt_inducedFiberMap (r : �
         (cycleAssociatedToClosedSubscheme (fieldChowSituation (S'.residueField t))
           ((pullback.snd sX g).fiberToSpecResidueField t)
           ((integralComponentAt w).comap
-            (restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g
+            (AlgebraicGeometry.restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g
               pullback.condition t)).subschemeι (r : ℤ)) := by
-  rw [← map_integralComponentAt, Scheme.IdealSheafData.comap_map_of_isPullback
+  rw [← map_integralComponentAt, AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_isPullback
       (inducedFiberMap sX sY i hi (g t)) (isPullback_inducedFiberMap_baseChangeMap sX sY i hi g t),
     ← cycleAssociatedToClosedSubscheme_map,
     properPushforward_cycleAssociatedToClosedSubscheme_of_isClosedImmersion_comp]
@@ -457,12 +457,12 @@ theorem baseChangeFamily_properPushforwardFamily (r : ℕ) (α : FamilyOfCycles 
   classical
   funext t
   have hcomm : ∀ x : (pullback.snd sX g).fiber t,
-      (restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
+      (AlgebraicGeometry.restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
             pullback.condition t).base
           ((inducedFiberMap (pullback.snd sX g) (pullback.snd sY g)
             (baseChangeMap sX sY i hi g) (baseChangeMap_snd sX sY i hi g) t).base x) =
         (inducedFiberMap sX sY i hi (g t)).base
-          ((restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g
+          ((AlgebraicGeometry.restrictedFiberMap sX (pullback.snd sX g) (pullback.fst sX g) g
             pullback.condition t).base x) := by
     intro x
     have h := congrArg (fun m : (pullback.snd sX g).fiber t ⟶ sY.fiber (g t) ↦ m x)
@@ -484,7 +484,7 @@ theorem baseChangeFamily_properPushforwardFamily (r : ℕ) (α : FamilyOfCycles 
       baseChangeFamily_apply_cycleAssociated]
   · rw [properPushforwardFamily_apply, fiberProperPushforward,
       properPushforward_apply_of_notMem_range _ _ _ _ _ _ _ hy]
-    by_cases hw : (restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
+    by_cases hw : (AlgebraicGeometry.restrictedFiberMap sY (pullback.snd sY g) (pullback.fst sY g) g
         pullback.condition t).base y ∈ Set.range (inducedFiberMap sX sY i hi (g t)).base
     · obtain ⟨w, hw⟩ := hw
       rw [← hw, cycleAssociated_comap_integralComponentAt_inducedFiberMap sX sY i hi g r t w,

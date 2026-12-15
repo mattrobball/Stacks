@@ -7,6 +7,7 @@ public import StacksFrontier.CategoryTheory.Triangulated.CompactObjects
 public import StacksFrontier.Homology.DerivedCategory.LocallySmall
 public import StacksFrontier.Homology.Perfect.LargeUniverse
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -58,8 +59,8 @@ with that extra structure.
 * [The Stacks Project, Tag 0DJ8](https://stacks.math.columbia.edu/tag/0DJ8)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 
 namespace StacksDraft.HomologicalDevissage
 
@@ -197,13 +198,13 @@ cells are direct sums of shifts of the `E i` ([stacks 09SN]); `θ` is invertible
 on all of those by the direct-sum step, hence on each `Xₙ` by the five lemma step, hence on
 `∐ Xₙ` and so on `X` itself. -/
 theorem isIso_app_shift_of_isCompactlyGenerated {ι : Type v} (E : ι → D)
-    (hEc : ∀ i, IsCompactObject.{v} (E i))
+    (hEc : ∀ i, CategoryTheory.IsCompactObject.{v} (E i))
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
     (hθ : ∀ (i : ι) (m : ℤ), IsIso (θ.app ((E i)⟦m⟧)))
     (X : D) (n : ℤ) : IsIso (θ.app (X⟦n⟧)) := by
   have := hEc
   obtain ⟨W, hcolim, h₀, hstep⟩ :=
-    Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated E hE X
+    CategoryTheory.Pretriangulated.exists_isHomotopyColimit_of_compactlyGenerated E hE X
   have hW : ∀ (k : ℕ) (m : ℤ), IsIso (θ.app ((W.obj k)⟦m⟧)) := by
     intro k
     induction k with
@@ -229,7 +230,7 @@ theorem isIso_app_shift_of_isCompactlyGenerated {ι : Type v} (E : ι → D)
 /-- The dévissage, read as the invertibility of `θ` in the functor category: the shift by zero
 is an isomorphism, so invertibility at every shift includes invertibility at the object. -/
 theorem isIso_of_isCompactlyGenerated {ι : Type v} (E : ι → D)
-    (hEc : ∀ i, IsCompactObject.{v} (E i))
+    (hEc : ∀ i, CategoryTheory.IsCompactObject.{v} (E i))
     (hE : ∀ Y : D, ((ofObj E).shiftClosure ℤ).rightOrthogonal Y → IsZero Y)
     (hθ : ∀ (i : ι) (m : ℤ), IsIso (θ.app ((E i)⟦m⟧))) : IsIso θ := by
   have h : ∀ X, IsIso (θ.app X) := fun X =>
@@ -265,7 +266,7 @@ theorem isIso_app_shift_of_isIso_app_shift_regularModule
     (X : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) : IsIso (θ.app (X⟦n⟧)) := by
   have : HasExactLimitsOfShape (Discrete ℕ) (ModuleCat.{u} R) :=
     StacksDraft.Perfect.moduleCat_hasExactLimitsOfShape_discrete_nat.{u, u}
-  have : IsCompactObject.{u} (ModuleCat.of R R) :=
+  have : CategoryTheory.IsCompactObject.{u} (ModuleCat.of R R) :=
     StacksDraft.Perfect.isCompactObject_regularModule
   have : HasCoproducts.{u} (DerivedCategory (ModuleCat.{u} R)) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory (ModuleCat.{u} R)
@@ -303,3 +304,4 @@ end DerivedModuleCat
 end StacksDraft.HomologicalDevissage
 
 end
+end Stacks

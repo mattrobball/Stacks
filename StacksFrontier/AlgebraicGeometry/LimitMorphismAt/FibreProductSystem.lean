@@ -75,18 +75,20 @@ models of `X²` and `X³` over the model of `X⁴`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
 
 namespace MorphismAt
 
-variable {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+variable {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
   {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
   {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄}
   {G₁ : GoodDiagram D s₁} {G₂ : GoodDiagram D s₂} {G₃ : GoodDiagram D s₃}
@@ -101,7 +103,7 @@ This is `@[reducible]` for the reason
 fibre products the statements below mention, and without it the module system hides them at
 `instances` transparency and no statement about a projection of one elaborates. -/
 @[reducible] noncomputable def fibreProductSystem (A : MorphismAt D a G₃ G₄ i₀ h₃ h₄)
-    (B : MorphismAt D b G₂ G₄ i₀ h₂ h₄) : Over (op i₀) ⥤ Scheme.{u} where
+    (B : MorphismAt D b G₂ G₄ i₀ h₂ h₄) : Over (op i₀) ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := pullback (B.maps.app j) (A.maps.app j)
   map {j _} c := pullback.lift
     (pullback.fst (B.maps.app j) (A.maps.app j) ≫
@@ -222,14 +224,14 @@ lemma isClosedImmersion_fibreComparisonApp (P : MorphismAt D p G₁ G₃ i₀ h�
     (B : MorphismAt D b G₂ G₄ i₀ h₂ h₄) (j : Over (op i₀))
     (hj : P.maps.app j ≫ A.maps.app j = Q.maps.app j ≫ B.maps.app j)
     (z : (fibreProductSystem A B).obj j ⟶
-      G₁.stageTarget ((Over.map (homOfLE h₁).op).obj j)) (hzci : IsClosedImmersion z)
+      G₁.stageTarget ((Over.map (homOfLE h₁).op).obj j)) (hzci : AlgebraicGeometry.IsClosedImmersion z)
     (hz : fibreComparisonApp P Q A B j hj ≫ z =
       (G₁.stageMap ((Over.map (homOfLE h₁).op).obj j)).imageι) :
-    IsClosedImmersion (fibreComparisonApp P Q A B j hj) :=
+    AlgebraicGeometry.IsClosedImmersion (fibreComparisonApp P Q A B j hj) :=
   have := hzci
-  have : IsClosedImmersion (fibreComparisonApp P Q A B j hj ≫ z) := by
+  have : AlgebraicGeometry.IsClosedImmersion (fibreComparisonApp P Q A B j hj ≫ z) := by
     rw [hz]; infer_instance
-  IsClosedImmersion.of_comp_isClosedImmersion _ z
+  AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ z
 
 end MorphismAt
 
@@ -240,7 +242,7 @@ the four morphisms on a common tail, there is an index above which the morphisms
 assemble into a morphism from the image system of `X¹` to the system of fibre products
 `X²_i ×_{X⁴_i} X³_i`. -/
 theorem exists_fibreComparison (D : LimitNoetherianSituation.{v, u} I)
-    {X₁ X₂ X₃ X₄ : Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
+    {X₁ X₂ X₃ X₄ : AlgebraicGeometry.Scheme.{u}} {s₁ : X₁ ⟶ D.limitScheme} {s₂ : X₂ ⟶ D.limitScheme}
     {s₃ : X₃ ⟶ D.limitScheme} {s₄ : X₄ ⟶ D.limitScheme}
     {p : X₁ ⟶ X₃} {q : X₁ ⟶ X₂} {a : X₃ ⟶ X₄} {b : X₂ ⟶ X₄} (hsq : p ≫ a = q ≫ b)
     {G₁ : GoodDiagram D s₁} {G₂ : GoodDiagram D s₂} {G₃ : GoodDiagram D s₃}
@@ -262,3 +264,4 @@ theorem exists_fibreComparison (D : LimitNoetherianSituation.{v, u} I)
     fun _ => ⟨pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩⟩
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

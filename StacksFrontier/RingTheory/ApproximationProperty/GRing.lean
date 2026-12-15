@@ -40,9 +40,10 @@ Popescu's theorem (Tag 07GC).
 * [Stacks Project, Tag 07GC](https://stacks.math.columbia.edu/tag/07GC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
@@ -75,3 +76,4 @@ theorem isGRing (hA : HasApproximationProperty A) : IsGRing A :=
 end IsLocalRing.HasApproximationProperty
 
 end
+end Stacks

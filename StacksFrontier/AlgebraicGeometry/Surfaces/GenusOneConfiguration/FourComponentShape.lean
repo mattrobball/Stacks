@@ -31,9 +31,11 @@ are in `StacksFrontier/AlgebraicGeometry/Surfaces/GenusOneConfiguration/FourComp
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The classification for four components -/
 
@@ -348,3 +350,4 @@ public lemma four_vertex_shape_of_minusTwo (T : NumericalType) (hn : T.component
   exact hshape
 
 end AlgebraicGeometry.NumericalType
+end Stacks

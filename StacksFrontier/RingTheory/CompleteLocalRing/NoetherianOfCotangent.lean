@@ -22,7 +22,8 @@ of a power series ring over `ℤ_[ℓ]` (Stacks 0315), hence Noetherian.
 
 @[expose] public section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace IsLocalRing
 
@@ -87,3 +88,4 @@ theorem isNoetherianRing_of_fg_maximalIdeal [IsAdicComplete (maximalIdeal R) R] 
   exact isNoetherianRing_of_surjective _ _ F hF
 
 end IsLocalRing
+end Stacks

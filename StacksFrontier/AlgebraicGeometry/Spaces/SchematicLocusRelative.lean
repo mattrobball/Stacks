@@ -50,15 +50,17 @@ we obtain the implications (2) ⇒ (1), (4) ⇒ (1) and (5) ⇒ (1) of Stacks 03
 * [Stacks Project, Tag 03WG](https://stacks.math.columbia.edu/tag/03WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine opens of a test object, as objects of the site -/
 
@@ -68,16 +70,16 @@ affine open as image, and its underlying scheme is affine. -/
 theorem BigFppfOver.exists_affineOpen_restrict (T : BigFppfOver B S hS)
     (U : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     ∃ (V : BigFppfOver B S hS) (u : V ⟶ T),
-      IsOpenImmersion ((BigFppfOver.toScheme B S hS).map u) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map u) ∧
       Set.range ((BigFppfOver.toScheme B S hS).map u) = (U.val : Set _) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := by
   obtain ⟨V, u, hu, hrange, -⟩ := exists_restrict_bigFppfOver T U.val
   refine ⟨V, u, hu, hrange, ?_⟩
-  have h2 : IsAffine (((BigFppfOver.toScheme B S hS).map u).opensRange : Scheme.{u}) := by
+  have h2 : AlgebraicGeometry.IsAffine (((BigFppfOver.toScheme B S hS).map u).opensRange : AlgebraicGeometry.Scheme.{u}) := by
     rw [show ((BigFppfOver.toScheme B S hS).map u).opensRange = U.val from
       TopologicalSpace.Opens.ext hrange]
     exact U.property
-  exact IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map u).isoOpensRange.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map u).isoOpensRange.hom
 
 /-- When the cutoff of a big fppf site is a regular cardinal, a scheme covered by the images
 of open immersions from objects of the site, indexed by the affine opens of an object `T` of
@@ -85,14 +87,14 @@ the site, is itself contained in the site. -/
 theorem BigFppfSite.contains_of_openCover_affineOpens_of_isRegular
     (hreg : B.cutoff.IsRegular) (T : BigFppfOver B S hS)
     {W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → BigFppfOver B S hS}
-    (Z : Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z)
-    (hk : ∀ U, IsOpenImmersion (k U)) (hcov : ∀ z : Z, ∃ U, z ∈ Set.range (k U)) :
+    (Z : AlgebraicGeometry.Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z)
+    (hk : ∀ U, AlgebraicGeometry.IsOpenImmersion (k U)) (hcov : ∀ z : Z, ∃ U, z ∈ Set.range (k U)) :
     B.Contains Z := by
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj T).affineOpens :=
-    ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+    ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
   have hι : Cardinal.mk ((BigFppfOver.toScheme B S hS).obj T).affineOpens <
       B.cutoff.ord.cof :=
-    ((BigFppfOver.toScheme B S hS).obj T).mk_affineOpens_le_size.trans_lt
+    (AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj T)).trans_lt
       (lt_of_lt_of_le T.left.property hreg.le_cof_ord)
   exact B.contains_of_openCover hι k hcov fun U => (W U).left.property
 
@@ -137,8 +139,8 @@ theorem isLocallySurjective_sigmaDesc_of_openCover
     have hx : (BigFppfOver.toScheme B S hS).map (j i) x ∈
         Set.range ((BigFppfOver.toScheme B S hS).map (j i)) := ⟨x, rfl⟩
     rw [hjrange i] at hx
-    simpa only [Functor.map_comp, Scheme.Hom.comp_apply, Scheme.Hom.coe_preimage,
-      Set.mem_preimage, SetLike.mem_coe, Scheme.Hom.mem_opensRange, Set.mem_range] using hx
+    simpa only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.coe_preimage,
+      Set.mem_preimage, SetLike.mem_coe, AlgebraicGeometry.Scheme.Hom.mem_opensRange, Set.mem_range] using hx
   obtain ⟨k, hk, -⟩ :=
     BigFppfOver.existsUnique_lift_of_isOpenImmersion (u i) (hu i) (j i ≫ m) hsub
   have hw : (yoneda.map (j i) ≫ σ) ≫ π = yoneda.map k ≫ yoneda.map (u i) := by
@@ -158,10 +160,10 @@ theorem isOpenImmersion_of_isPullback_yoneda_map
     (hpb : IsPullback q (yoneda.map p) π (yoneda.map u)) :
     IsOpenImmersion B S hS q := by
   have hst := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   have hbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ u).2 hu)
@@ -178,7 +180,7 @@ property `Q` of scheme morphisms which is Zariski local at the target. Suppose a
 `e.inv ≫ π = yoneda.map P`, and `Q` holds for the underlying morphism of schemes of `P`. -/
 @[sga "3 XI 3.4" "special case"]
 theorem exists_representing_over_of_openCover
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {T : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (π : F ⟶ yoneda.obj T)
     {ι : Type u} {V W : ι → BigFppfOver B S hS}
@@ -189,7 +191,7 @@ theorem exists_representing_over_of_openCover
       ∃ i, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (u i)))
     (hpb : ∀ i, IsPullback (q i) (yoneda.map (p i)) π (yoneda.map (u i)))
     (hQp : ∀ i, Q ((BigFppfOver.toScheme B S hS).map (p i)))
-    (hcontains : ∀ (Z : Scheme.{u})
+    (hcontains : ∀ (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (W i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
@@ -210,9 +212,9 @@ theorem exists_representing_over_of_openCover
       X := fun i => (BigFppfOver.toScheme B S hS).obj (V i)
       f := fun i => (BigFppfOver.toScheme B S hS).map (u i)
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         exact ⟨hucov, fun i => hu i⟩ }
-  refine IsZariskiLocalAtTarget.of_openCover 𝒰 fun i => ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover 𝒰 fun i => ?_
   obtain ⟨w, hwi⟩ : ∃ w : (BigFppfOver.toScheme B S hS).obj (W i) ≅
       Limits.pullback ((BigFppfOver.toScheme B S hS).map P)
         ((BigFppfOver.toScheme B S hS).map (u i)),
@@ -233,14 +235,14 @@ then `F` is representable over `T` with `Q` holding for the projection, provided
 every scheme covered by open immersions from affine objects of the site indexed by the affine
 opens of `T` is contained in the site. -/
 theorem exists_representing_over_of_holdsOnAffineBaseChange
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {T : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (π : F ⟶ yoneda.obj T)
     (hπ : HoldsOnAffineBaseChange B S hS Q π)
     (hcontains : ∀ (W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens →
         BigFppfOver B S hS),
-      (∀ U, IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
-      ∀ (Z : Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
+      (∀ U, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
       (∀ U, _root_.AlgebraicGeometry.IsOpenImmersion (k U)) →
       (∀ z : Z, ∃ U, z ∈ Set.range (k U)) → B.Contains Z) :
     ∃ (Y : BigFppfOver B S hS) (e : F ≅ yoneda.obj Y) (P : Y ⟶ T),
@@ -251,7 +253,7 @@ theorem exists_representing_over_of_holdsOnAffineBaseChange
   refine exists_representing_over_of_openCover B S hS hQ hF π
     (V := V) (W := W) (u := u) (p := p) (q := q) hu (fun y => ?_) hpb hQp (hcontains W hWaff)
   have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens) := trivial
-  rw [← iSup_affineOpens_eq_top] at hy
+  rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
   obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
   exact ⟨U, by rw [hurange U]; exact hU⟩
 
@@ -259,8 +261,8 @@ theorem exists_representing_over_of_holdsOnAffineBaseChange
 is Zariski local at the target holds on the affine base changes of `π : F ⟶ yoneda.obj T`, then
 `F` is representable over `T` with `Q` holding for the projection. -/
 theorem exists_representing_over_of_holdsOnAffineBaseChange_of_isRegular
-    {Q : MorphismProperty Scheme.{u}}
-    (hQ : IsZariskiLocalAtTarget Q) (hreg : B.cutoff.IsRegular)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q) (hreg : B.cutoff.IsRegular)
     {T : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) (π : F ⟶ yoneda.obj T)
     (hπ : HoldsOnAffineBaseChange B S hS Q π) :
@@ -285,15 +287,15 @@ every represented base change of it has `Q`, provided (`hcontains`) that for eve
 of the site, every scheme covered by open immersions from affine objects of the site indexed by
 the affine opens of `T` is contained in the site. -/
 theorem presheaf_of_holdsOnAffineBaseChange
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) {π : F ⟶ G}
     (hπ : HoldsOnAffineBaseChange B S hS Q π)
     (hcontains : ∀ (T : BigFppfOver B S hS)
       (W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → BigFppfOver B S hS),
-      (∀ U, IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
-      ∀ (Z : Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
+      (∀ U, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
       (∀ U, _root_.AlgebraicGeometry.IsOpenImmersion (k U)) →
       (∀ z : Z, ∃ U, z ∈ Set.range (k U)) → B.Contains Z) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf π := by
@@ -308,7 +310,7 @@ is Zariski local at the target holds on the affine base changes of a morphism `�
 sheaves, then `π` is relatively representable and every represented base change of it has
 `Q`. -/
 theorem presheaf_of_holdsOnAffineBaseChange_of_isRegular
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     (hreg : B.cutoff.IsRegular) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) {π : F ⟶ G}
@@ -331,7 +333,7 @@ theorem exists_mem_range_snd_of_zariskiCover
   obtain ⟨c, k, ⟨t, ht⟩, z, hz⟩ := BigFppfOver.exists_mem_arrows_mem_range B S hS
     (Presheaf.imageSieve_mem (BigFppfOver.topology B S hS)
       (Sigma.desc fun i => (U i).ι) (U := op T) (yonedaEquiv h)) y
-  obtain ⟨i, hi⟩ := Subfunctor.exists_mem_range_app_of_sigmaDesc (fun i => (U i).ι) (op c) t
+  obtain ⟨i, hi⟩ := CategoryTheory.Subfunctor.exists_mem_range_app_of_sigmaDesc (fun i => (U i).ι) (op c) t
   rw [ht] at hi
   obtain ⟨v, hv⟩ := hi
   obtain ⟨l, hl⟩ : ∃ l : yoneda.obj c ⟶ (U i).toFunctor,
@@ -345,7 +347,7 @@ theorem exists_mem_range_snd_of_zariskiCover
     rw [Functor.map_comp, yoneda.map_preimage,
       ((hU.1 i).2.rep.isPullback h).lift_snd l (yoneda.map k) hl]
   refine ⟨i, (BigFppfOver.toScheme B S hS).map n z, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, hnk]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, hnk]
   exact hz
 
 /-- Let `f : X ⟶ Y` be a morphism of sheaves on the big fppf category over `S`, let `U` be a
@@ -356,14 +358,14 @@ representable with `Q` on its represented base changes, then so is `f`, provided
 is contained in the site. -/
 @[sga "3 XI 3.4" "special case"]
 theorem presheaf_of_zariskiCover
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {f : X ⟶ Y}
     {I : Type u} {U : I → Subfunctor Y} (hU : IsZariskiCover B S hS I U)
     (hres : ∀ i, (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
       (Limits.pullback.snd f (U i).ι))
-    (hcontains : ∀ (W : I → BigFppfOver B S hS) (Z : Scheme.{u})
+    (hcontains : ∀ (W : I → BigFppfOver B S hS) (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (W i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
@@ -395,7 +397,7 @@ cutoff of the site, and let `Q` be a property of scheme morphisms which is Zaris
 target. If the base change of `f` along each member of the covering is relatively
 representable with `Q` on its represented base changes, then so is `f`. -/
 theorem presheaf_of_zariskiCover_of_lt_cof
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) {f : X ⟶ Y}
@@ -420,13 +422,13 @@ theorem presheaf_isAffineHom_of_isAffineHom
     (hf : IsAffineHom B S hS f)
     (hcontains : ∀ (T : BigFppfOver B S hS)
       (W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → BigFppfOver B S hS),
-      (∀ U, IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
-      ∀ (Z : Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
+      (∀ U, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
       (∀ U, _root_.AlgebraicGeometry.IsOpenImmersion (k U)) →
       (∀ z : Z, ∃ U, z ∈ Set.range (k U)) → B.Contains Z) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f := by
   have h := presheaf_of_holdsOnAffineBaseChange B S hS
     isZariskiLocalAtTarget_isAffineHom hX hY
@@ -440,7 +442,7 @@ the target makes the base change of `f` along it an affine morphism of algebraic
 (4) ⇒ (1) of Stacks 03WG. -/
 theorem presheaf_isAffineHom_of_etaleChart_isAffineHom
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
@@ -448,13 +450,13 @@ theorem presheaf_isAffineHom_of_etaleChart_isAffineHom
     (h₄ : IsAffineHom B S hS (Limits.pullback.snd f g))
     (hcontains : ∀ (T : BigFppfOver B S hS)
       (W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → BigFppfOver B S hS),
-      (∀ U, IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
-      ∀ (Z : Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
+      (∀ U, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
       (∀ U, _root_.AlgebraicGeometry.IsOpenImmersion (k U)) →
       (∀ z : Z, ∃ U, z ∈ Set.range (k U)) → B.Contains Z) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   presheaf_isAffineHom_of_surjectiveEtaleChart hdesc hX hY hs he
     (presheaf_of_holdsOnAffineBaseChange B S hS isZariskiLocalAtTarget_isAffineHom
@@ -474,23 +476,23 @@ theorem presheaf_isAffineHom_of_zariskiCover_isAffineHom
     (h₅ : ∀ i, IsAffineHom B S hS (Limits.pullback.snd f (U i).ι))
     (hcontains : ∀ (T : BigFppfOver B S hS)
       (W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → BigFppfOver B S hS),
-      (∀ U, IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
-      ∀ (Z : Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
+      (∀ U, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W U))) →
+      ∀ (Z : AlgebraicGeometry.Scheme.{u}) (k : ∀ U, (BigFppfOver.toScheme B S hS).obj (W U) ⟶ Z),
       (∀ U, _root_.AlgebraicGeometry.IsOpenImmersion (k U)) →
       (∀ z : Z, ∃ U, z ∈ Set.range (k U)) → B.Contains Z)
-    (hcontainsCover : ∀ (W : I → BigFppfOver B S hS) (Z : Scheme.{u})
+    (hcontainsCover : ∀ (W : I → BigFppfOver B S hS) (Z : AlgebraicGeometry.Scheme.{u})
       (k : ∀ i, (BigFppfOver.toScheme B S hS).obj (W i) ⟶ Z),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z, ∃ i, z ∈ Set.range (k i)) → B.Contains Z) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f := by
   have h := presheaf_of_zariskiCover B S hS isZariskiLocalAtTarget_isAffineHom
     hX.isSheaf hY.isSheaf hU
     (fun i => presheaf_of_holdsOnAffineBaseChange B S hS
       isZariskiLocalAtTarget_isAffineHom
-      (Presheaf.isSheaf_pullback _ f (U i).ι hX.isSheaf (hU.1 i).1.isSheaf hY.isSheaf)
+      (CategoryTheory.Presheaf.isSheaf_pullback _ f (U i).ι hX.isSheaf (hU.1 i).1.isSheaf hY.isSheaf)
       (hU.1 i).1.isSheaf ((isAffineHom_iff_holdsOnAffineBaseChange _).1 (h₅ i)) hcontains)
     hcontainsCover
   exact ⟨h.rep, h⟩
@@ -500,3 +502,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

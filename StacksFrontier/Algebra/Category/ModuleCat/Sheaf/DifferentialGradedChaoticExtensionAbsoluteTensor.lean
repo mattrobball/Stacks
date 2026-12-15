@@ -59,12 +59,12 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.ChaoticSite.AbsoluteExtension
 
-attribute [local instance] _root_.SheafOfModules.GradedAlgebra.sectionsGOne
-  _root_.SheafOfModules.GradedAlgebra.sectionsGMul _root_.SheafOfModules.GradedAlgebra.sectionsGRing
-  Stacks.uliftIntAlgebra _root_.DifferentialGradedModule.absTensorRightModule
-  _root_.DifferentialGradedModule.absTensorRightScalarTower
+attribute [local instance] SheafOfModules.GradedAlgebra.sectionsGOne
+  SheafOfModules.GradedAlgebra.sectionsGMul SheafOfModules.GradedAlgebra.sectionsGRing
+  Stacks.uliftIntAlgebra DifferentialGradedModule.absTensorRightModule
+  DifferentialGradedModule.absTensorRightScalarTower
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
   DifferentialGraded.Bimodule
 
 variable {C : Type u} [SmallCategory C] {R : Type u} [CommRing R]
@@ -77,9 +77,9 @@ variable (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
 /-- A complex of `R`-modules, as a differential graded module over `R` in degree zero, over the
 base ring `R`: the direct sum `⊕ₙ Kⁿ` with the differential of the complex. -/
-abbrev absBase : _root_.DifferentialGradedModule.{u, u, u}
-    (_root_.DifferentialGradedAlgebra.degreeZero R R) :=
-  _root_.DifferentialGradedModule.degreeZeroTotal (R := R) (S := R) K
+abbrev absBase : DifferentialGradedModule.{u, u, u}
+    (DifferentialGradedAlgebra.degreeZero R R) :=
+  DifferentialGradedModule.degreeZeroTotal (R := R) (S := R) K
 
 /-- The inclusion of the degree-`j` term into `⊕ₙ Kⁿ`. -/
 def lofR (j : ℤ) : K.X j →ₗ[R] (absBase K).M := DirectSum.lof R ℤ (fun n => K.X n) j
@@ -154,7 +154,7 @@ theorem lofR_mem (j : ℤ) (k : K.X j) : lofR K j k ∈ (absBase K).grading j :=
 /-- The differential of `⊕ₙ Kⁿ` on an element of `Kʲ`. -/
 theorem absBase_d_lofR (j : ℤ) (k : K.X j) :
     (absBase K).d (lofR K j k) = lofR K (j + 1) (K.d j (j + 1) k) :=
-  _root_.DifferentialGradedModule.complexDifferential_lof K j k
+  DifferentialGradedModule.complexDifferential_lof K j k
 
 /-- The projections commute with the differentials. -/
 theorem compR_d {j j' : ℤ} (h : j + 1 = j') (x : (absBase K).M) :
@@ -210,11 +210,11 @@ end Base
 
 section SectionAlgebra
 
-variable (D : Cᵒᵖ ⥤ _root_.DifferentialGradedAlgebra.{u, u} R)
+variable (D : Cᵒᵖ ⥤ DifferentialGradedAlgebra.{u, u} R)
 
 /-- The sheaf of differential graded algebras of the inverse system `D`, read over the underlying
 sheaf of rings of the constant sheaf of commutative rings. -/
-abbrev sysAlg : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+abbrev sysAlg : SheafOfModules.DifferentialGradedAlgebra.{u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (constCommRingSheaf (C := C) R)) :=
   systemAlgebra D
 
@@ -275,19 +275,19 @@ end SectionAlgebra
 
 section Absolute
 
-variable (D : Cᵒᵖ ⥤ _root_.DifferentialGradedAlgebra.{u, u} R)
+variable (D : Cᵒᵖ ⥤ DifferentialGradedAlgebra.{u, u} R)
   (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
 /-- **The absolute tensor product `K ⊗_R D(U)`**, a right differential graded `D(U)`-module on
 the tensor product of `R`-modules `(⊕ₙ Kⁿ) ⊗_R D(U)`. -/
-abbrev absTensor (U : Cᵒᵖ) : _root_.DifferentialGradedModule.{u, u, u} (D.obj U) :=
-  _root_.DifferentialGradedModule.absoluteTensor (absBase K) (D.obj U)
+abbrev absTensor (U : Cᵒᵖ) : DifferentialGradedModule.{u, u, u} (D.obj U) :=
+  DifferentialGradedModule.absoluteTensor (absBase K) (D.obj U)
 
 /-- The absolute tensor product `K ⊗_R D(U)`, read over the section algebra `A(U)`. -/
 abbrev absTarget (U : Cᵒᵖ) :
-    _root_.DifferentialGradedModule.{u, u, u} ((sysAlg D).sectionAlgebra U) :=
-  _root_.DifferentialGradedModule.restrictScalars (sectionAlgebraIso D U).hom
-    (_root_.DifferentialGradedModule.restrictBaseObj (ULift.{u} ℤ) (absTensor D K U))
+    DifferentialGradedModule.{u, u, u} ((sysAlg D).sectionAlgebra U) :=
+  DifferentialGradedModule.restrictScalars (sectionAlgebraIso D U).hom
+    (DifferentialGradedModule.restrictBaseObj (ULift.{u} ℤ) (absTensor D K U))
 
 /-- The pure tensor `x ⊗ a` of `(⊕ₙ Kⁿ) ⊗_R D(U)`. -/
 abbrev absTmul (U : Cᵒᵖ) (x : (absBase K).M) (a : (D.obj U).A) : (absTensor D K U).M :=
@@ -322,7 +322,7 @@ def absUnitAdd (U : Cᵒᵖ) : (baseModule K).M →+ (absTarget D K U).M :=
 /-- The unit `x ↦ x ⊗ 1`, into `(⊕ₙ Kⁿ) ⊗_R D(U)` read over `R` through `A(U)`. -/
 def absUnit (U : Cᵒᵖ) :
     baseModule K ⟶
-      (_root_.DifferentialGradedModule.restrictScalarsFunctor (structureHom (sysAlg D) U)).obj
+      (DifferentialGradedModule.restrictScalarsFunctor (structureHom (sysAlg D) U)).obj
         (absTarget D K U) where
   toFun := SectionSystem.uliftLinear.{u} (baseModule K).module (absTarget D K U).module
     (absUnitAdd D K U)
@@ -333,17 +333,17 @@ def absUnit (U : Cᵒᵖ) :
     exact TensorProduct.smul_tmul _ _ _
   map_grading n x hx := by
     have h :=
-      _root_.DifferentialGradedModule.absTmul_mem (absBase K) (D.obj U) n 0 (toAbsBase K x) 1
+      DifferentialGradedModule.absTmul_mem (absBase K) (D.obj U) n 0 (toAbsBase K x) 1
         ((baseModule_mem_iff K n x).1 hx) SetLike.GradedOne.one_mem
     rw [add_zero] at h
     exact h
   map_d := by
     refine DFunLike.ext _ _ fun x => ?_
     change absTmul D K U (toAbsBase K ((baseModule K).d x)) 1 =
-      _root_.DifferentialGradedModule.absTensorDifferential (absBase K) (D.obj U)
+      DifferentialGradedModule.absTensorDifferential (absBase K) (D.obj U)
         (absTmul D K U (toAbsBase K x) 1)
     rw [baseModule_d]
-    simp only [absTmul, _root_.DifferentialGradedModule.absTensorDifferential,
+    simp only [absTmul, DifferentialGradedModule.absTensorDifferential,
       LinearMap.add_apply, TensorProduct.map_tmul, LinearMap.id_apply]
     rw [← map_one (algebraMap R (D.obj U).A), DifferentialGradedAlgebra.d_algebraMap,
       TensorProduct.tmul_zero, add_zero]
@@ -502,7 +502,7 @@ theorem absEquiv_unitElt (U : Cᵒᵖ) (x : (baseModule K).M) :
 /-- The identification commutes with the differentials. -/
 theorem absEquiv_d (U : Cᵒᵖ) (z : (extensionSections (sysAlg D) K U).M) :
     absEquiv D K U ((extensionSections (sysAlg D) K U).d z) =
-      _root_.DifferentialGradedModule.absTensorDifferential (absBase K) (D.obj U)
+      DifferentialGradedModule.absTensorDifferential (absBase K) (D.obj U)
         (absEquiv D K U z) :=
   DFunLike.congr_fun (absComparison D K U).map_d z
 
@@ -515,14 +515,14 @@ theorem absEquiv_smul (U : Cᵒᵖ) (a : R) (z : (extensionSections (sysAlg D) K
   rw [secHom_structureHom]
   induction absEquiv D K U z using TensorProduct.inductionOn with
   | tmul x e =>
-    rw [_root_.DifferentialGradedModule.absTensor_smul_tmul, ← Algebra.commutes,
+    rw [DifferentialGradedModule.absTensor_smul_tmul, ← Algebra.commutes,
       ← Algebra.smul_def, TensorProduct.tmul_smul]
   | add w w' hw hw' => rw [smul_add, smul_add, hw, hw']
 
 /-- The identification preserves the gradings. -/
 theorem absEquiv_mem (U : Cᵒᵖ) {t : ℤ} {z : (extensionSections (sysAlg D) K U).M}
     (hz : z ∈ (extensionSections (sysAlg D) K U).grading t) :
-    absEquiv D K U z ∈ _root_.DifferentialGradedModule.absTensorGrading (absBase K) (D.obj U) t :=
+    absEquiv D K U z ∈ DifferentialGradedModule.absTensorGrading (absBase K) (D.obj U) t :=
   (absComparison D K U).map_grading t z hz
 
 

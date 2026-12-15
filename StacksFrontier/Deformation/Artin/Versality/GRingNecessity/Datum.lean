@@ -45,11 +45,12 @@ does not use it.
 * [Stacks Project, Tag 02HT](https://stacks.math.columbia.edu/tag/02HT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingNecessity
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
@@ -67,15 +68,15 @@ theorem specMap_fromSpecStalk_closedPoint {X : Scheme.{u}} (x : X) {R : Type u} 
 /-- The morphism `Spec R → X` given by an isomorphism of the completion of `𝒪_{X,x}` with a
 local ring `R` sends the closed point to `x`. -/
 theorem completedLocalRing_specMap_closedPoint {X : Scheme.{u}} (x : X) {R : Type u}
-    [CommRing R] [IsLocalRing R] (eR : Scheme.completedLocalRing X x ≃+* R) :
+    [CommRing R] [IsLocalRing R] (eR : AlgebraicGeometry.Scheme.completedLocalRing X x ≃+* R) :
     (Spec.map (CommRingCat.ofHom eR.toRingHom) ≫
       Spec.map (CommRingCat.ofHom
-        (algebraMap (X.presheaf.stalk x) (Scheme.completedLocalRing X x))) ≫
+        (algebraMap (X.presheaf.stalk x) (AlgebraicGeometry.Scheme.completedLocalRing X x))) ≫
       X.fromSpecStalk x) (specClosedPoint R) = x := by
   have : IsLocalHom eR.toRingHom := ⟨fun a ha => eR.symm_apply_apply a ▸ ha.map eR.symm⟩
   have := isLocalHom_algebraMap_adicCompletion (X.presheaf.stalk x)
   have h := specMap_fromSpecStalk_closedPoint x (eR.toRingHom.comp
-    (algebraMap (X.presheaf.stalk x) (Scheme.completedLocalRing X x)))
+    (algebraMap (X.presheaf.stalk x) (AlgebraicGeometry.Scheme.completedLocalRing X x)))
   rwa [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc] at h
 
 section Point
@@ -103,7 +104,7 @@ end Point
 section Base
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal]
-  (C : Type u) [CommRing C] [Algebra Λ C] (φ : C →ₐ[Λ] Completion 𝔪) (B : BigFppfSite.{u})
+  (C : Type u) [CommRing C] [Algebra Λ C] (φ : C →ₐ[Λ] Completion 𝔪) (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of Λ)))
 
 /-- A formal object of `𝒳` receiving a morphism from `ξ` has its closed point over `𝔪` and its
@@ -211,3 +212,4 @@ end Base
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

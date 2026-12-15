@@ -69,21 +69,21 @@ theorem milnorKTheoryOneAddEquiv_of_coe_eq {k : Type u} [Field k] (z : MilnorKTh
 
 /-- The pure symbol `{f, g}` is additive in its first entry. -/
 theorem milnorKTwoPureSymbol_mul_left (k : Type u) [Field k] (f f' g : kˣ) :
-    milnorKTwoPureSymbol k (f * f') g =
-      milnorKTwoPureSymbol k f g + milnorKTwoPureSymbol k f' g := by
-  simp only [milnorKTwoPureSymbol, ofMul_mul, TensorProduct.add_tmul, Submodule.Quotient.mk_add,
+    AlgebraicGeometry.milnorKTwoPureSymbol k (f * f') g =
+      AlgebraicGeometry.milnorKTwoPureSymbol k f g + AlgebraicGeometry.milnorKTwoPureSymbol k f' g := by
+  simp only [AlgebraicGeometry.milnorKTwoPureSymbol, ofMul_mul, TensorProduct.add_tmul, Submodule.Quotient.mk_add,
     map_add]
 
 /-- The pure symbol `{f, g}` is additive in its second entry. -/
 theorem milnorKTwoPureSymbol_mul_right (k : Type u) [Field k] (f g g' : kˣ) :
-    milnorKTwoPureSymbol k f (g * g') =
-      milnorKTwoPureSymbol k f g + milnorKTwoPureSymbol k f g' := by
-  simp only [milnorKTwoPureSymbol, ofMul_mul, TensorProduct.tmul_add, Submodule.Quotient.mk_add,
+    AlgebraicGeometry.milnorKTwoPureSymbol k f (g * g') =
+      AlgebraicGeometry.milnorKTwoPureSymbol k f g + AlgebraicGeometry.milnorKTwoPureSymbol k f g' := by
+  simp only [AlgebraicGeometry.milnorKTwoPureSymbol, ofMul_mul, TensorProduct.tmul_add, Submodule.Quotient.mk_add,
     map_add]
 
 /-- The class of the pure symbol in the Milnor K-ring is the product of the two symbols. -/
 theorem coe_milnorKTwoPureSymbol_eq_mul (k : Type u) [Field k] (f g : kˣ) :
-    ((milnorKTwoPureSymbol k f g : MilnorKTheory k 2) : MilnorKRing k) =
+    ((AlgebraicGeometry.milnorKTwoPureSymbol k f g : MilnorKTheory k 2) : MilnorKRing k) =
       milnorKSymbol k f * milnorKSymbol k g := by
   rw [coe_milnorKTwoPureSymbol, map_mul, milnorKSymbol_eq_mk', milnorKSymbol_eq_mk']
 
@@ -100,10 +100,10 @@ variable {A : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] [IsNoetherianRin
 
 /-- The tame symbol `(-1)^{v(f)v(g)} f^{v(g)}/g^{v(f)} mod 𝔪` of the discrete valuation ring
 `A'_𝔪` of the normalization, at the uniformizer the general tame symbol uses. -/
-def normalizationDvrSymbol [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ ⊥)
+def normalizationDvrSymbol [Ring.DimensionLEOne A] (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (m : MaximalSpectrum ↥(integralClosure A F)) (f g : Fˣ) :
     (ResidueField (Localization.AtPrime m.asIdeal))ˣ :=
-  letI := localizationAlgebra A F m.asIdeal
+  letI := Normalization.localizationAlgebra A F m.asIdeal
   haveI := isFractionRing_localization A F m.asIdeal
   haveI := isDiscreteValuationRing_localization A F hA m.asIdeal
   letI hϖ := (exists_irreducible (Localization.AtPrime m.asIdeal)).choose_spec
@@ -111,7 +111,7 @@ def normalizationDvrSymbol [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ ⊥)
     (dvrFracUnitPart hϖ g ^ dvrFracOrd hϖ f)⁻¹
 
 /-- The norm to `κ` of the tame symbol of `A'_𝔪`. -/
-def normalizationNormFactor [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ ⊥)
+def normalizationNormFactor [Ring.DimensionLEOne A] (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (m : MaximalSpectrum ↥(integralClosure A F)) (f g : Fˣ) : (ResidueField A)ˣ :=
   haveI := isLocalHom_algebraMap_localization A F m.asIdeal
   Units.map (Algebra.norm (ResidueField A) (S := ResidueField (Localization.AtPrime m.asIdeal)))
@@ -119,7 +119,7 @@ def normalizationNormFactor [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ ⊥
 
 /-- The product over the maximal ideals of the normalization of the norms of the tame symbols of
 the `A'_𝔪`. -/
-def normalizationNormProduct [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ ⊥) (f g : Fˣ) :
+def normalizationNormProduct [Ring.DimensionLEOne A] (hA : IsLocalRing.maximalIdeal A ≠ ⊥) (f g : Fˣ) :
     (ResidueField A)ˣ :=
   haveI := finite_maximalSpectrum_integralClosure A F
   letI := Fintype.ofFinite (MaximalSpectrum ↥(integralClosure A F))
@@ -129,7 +129,7 @@ def normalizationNormProduct [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ �
 maximal ideals of the normalization of the norms of the tame symbols of the `A'_𝔪`. -/
 theorem coe_oneDimTameSymbol_one_milnorKTwoPureSymbol [Ring.DimensionLEOne A]
     (hdim : ringKrullDim A = 1) (f g : Fˣ) :
-    (oneDimTameSymbol A F hdim 1 (milnorKTwoPureSymbol F f g) :
+    (oneDimTameSymbol A F hdim 1 (AlgebraicGeometry.milnorKTwoPureSymbol F f g) :
         MilnorKRing (ResidueField A)) =
       milnorKSymbol (ResidueField A)
         (normalizationNormProduct (maximalIdeal_ne_bot_of_ringKrullDim_eq_one A hdim) f g) := by
@@ -144,9 +144,9 @@ theorem coe_oneDimTameSymbol_one_milnorKTwoPureSymbol [Ring.DimensionLEOne A]
 def oneDimTamePairing (hdim : ringKrullDim A = 1) : Fˣ →* Fˣ →* (ResidueField A)ˣ where
   toFun f :=
     { toFun := fun g ↦ Additive.toMul (milnorKTheoryOneAddEquiv (ResidueField A)
-        (oneDimTameSymbol A F hdim 1 (milnorKTwoPureSymbol F f g)))
+        (oneDimTameSymbol A F hdim 1 (AlgebraicGeometry.milnorKTwoPureSymbol F f g)))
       map_one' := by
-        rw [show milnorKTwoPureSymbol F f 1 = 0 from by
+        rw [show AlgebraicGeometry.milnorKTwoPureSymbol F f 1 = 0 from by
           have h := milnorKTwoPureSymbol_mul_right F f 1 1
           rw [mul_one] at h
           exact (add_eq_left.mp h.symm)]
@@ -157,8 +157,8 @@ def oneDimTamePairing (hdim : ringKrullDim A = 1) : Fˣ →* Fˣ →* (ResidueFi
   map_one' := by
     refine MonoidHom.ext fun g ↦ ?_
     change Additive.toMul (milnorKTheoryOneAddEquiv (ResidueField A)
-      (oneDimTameSymbol A F hdim 1 (milnorKTwoPureSymbol F 1 g))) = 1
-    rw [show milnorKTwoPureSymbol F 1 g = 0 from by
+      (oneDimTameSymbol A F hdim 1 (AlgebraicGeometry.milnorKTwoPureSymbol F 1 g))) = 1
+    rw [show AlgebraicGeometry.milnorKTwoPureSymbol F 1 g = 0 from by
       have h := milnorKTwoPureSymbol_mul_left F 1 1 g
       rw [mul_one] at h
       exact (add_eq_left.mp h.symm)]
@@ -166,7 +166,7 @@ def oneDimTamePairing (hdim : ringKrullDim A = 1) : Fˣ →* Fˣ →* (ResidueFi
   map_mul' f f' := by
     refine MonoidHom.ext fun g ↦ ?_
     change Additive.toMul (milnorKTheoryOneAddEquiv (ResidueField A)
-      (oneDimTameSymbol A F hdim 1 (milnorKTwoPureSymbol F (f * f') g))) = _
+      (oneDimTameSymbol A F hdim 1 (AlgebraicGeometry.milnorKTwoPureSymbol F (f * f') g))) = _
     rw [milnorKTwoPureSymbol_mul_left, map_add, map_add]
     rfl
 
@@ -182,20 +182,20 @@ theorem oneDimTamePairing_apply [Ring.DimensionLEOne A] (hdim : ringKrullDim A =
 
 /-- The tame symbol of Stacks 02Q1, read as a pairing `F^* × F^* → κ^*`. -/
 def tameSymbolPairingHom (hdim : ringKrullDim A = 1) : Fˣ →* Fˣ →* (ResidueField A)ˣ :=
-  MonoidHom.mk' (fun f ↦ MonoidHom.mk' (fun g ↦ tameSymbol (K := F) hdim f g)
-    fun g g' ↦ (tameSymbol (K := F) hdim).map_mul_right f g g')
-    fun f f' ↦ MonoidHom.ext fun g ↦ (tameSymbol (K := F) hdim).map_mul_left f f' g
+  MonoidHom.mk' (fun f ↦ MonoidHom.mk' (fun g ↦ AlgebraicGeometry.tameSymbol (K := F) hdim f g)
+    fun g g' ↦ (AlgebraicGeometry.tameSymbol (K := F) hdim).map_mul_right f g g')
+    fun f f' ↦ MonoidHom.ext fun g ↦ (AlgebraicGeometry.tameSymbol (K := F) hdim).map_mul_left f f' g
 
 /-- The pairing `tameSymbolPairingHom` evaluates to the tame symbol `d_A(f, g)`. -/
 theorem tameSymbolPairingHom_apply (hdim : ringKrullDim A = 1) (f g : Fˣ) :
-    tameSymbolPairingHom hdim f g = tameSymbol (K := F) hdim f g := rfl
+    tameSymbolPairingHom hdim f g = AlgebraicGeometry.tameSymbol (K := F) hdim f g := rfl
 
 
 /-! ### The values on the generators -/
 
 section Generators
 
-variable [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ ⊥)
+variable [Ring.DimensionLEOne A] (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
 
 /-- The valuation at `𝔪` used by the tame symbol of `A'_𝔪`. -/
 abbrev normalizationVal (m : MaximalSpectrum ↥(integralClosure A F)) (f : Fˣ) : ℤ :=
@@ -204,7 +204,7 @@ abbrev normalizationVal (m : MaximalSpectrum ↥(integralClosure A F)) (f : Fˣ)
 /-- The unit part at `𝔪` used by the tame symbol of `A'_𝔪`. -/
 def normalizationUnitPart (m : MaximalSpectrum ↥(integralClosure A F)) (f : Fˣ) :
     (ResidueField (Localization.AtPrime m.asIdeal))ˣ :=
-  letI := localizationAlgebra A F m.asIdeal
+  letI := Normalization.localizationAlgebra A F m.asIdeal
   haveI := isFractionRing_localization A F m.asIdeal
   haveI := isDiscreteValuationRing_localization A F hA m.asIdeal
   dvrFracUnitPart (exists_irreducible (Localization.AtPrime m.asIdeal)).choose_spec f
@@ -255,7 +255,7 @@ theorem normalizationVal_of_isUnit (m : MaximalSpectrum ↥(integralClosure A F)
       (normalizationUnitPart hA m (normalizationFractionUnit x) :
         ResidueField (Localization.AtPrime m.asIdeal)) =
         residue _ (algebraMap _ (Localization.AtPrime m.asIdeal) (x : ↥(integralClosure A F))) := by
-  let := localizationAlgebra A F m.asIdeal
+  let := Normalization.localizationAlgebra A F m.asIdeal
   have := isFractionRing_localization A F m.asIdeal
   have := isDiscreteValuationRing_localization A F hA m.asIdeal
   have := isScalarTower_localization A F m.asIdeal
@@ -364,14 +364,14 @@ section Comparison
 variable [Ring.DimensionLEOne A] [Module.Finite A ↥(integralClosure A F)]
 
 /-- The generators of the nonzero elements of the normalization: its units and the `t_𝔪`. -/
-def normalizationGenerators (hA : maximalIdeal A ≠ ⊥) :
+def normalizationGenerators (hA : IsLocalRing.maximalIdeal A ≠ ⊥) :
     Set (nonZeroDivisors ↥(integralClosure A F)) :=
   {x | IsUnit (x : ↥(integralClosure A F))} ∪ Set.range (normalizationUniformizerNZD hA)
 
 omit [Module.Finite A ↥(integralClosure A F)] in
 /-- Every nonzero element of the normalization lies in the submonoid generated by its units and
 the `t_𝔪`. -/
-theorem mem_closure_normalizationGenerators' (hA : maximalIdeal A ≠ ⊥)
+theorem mem_closure_normalizationGenerators' (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (x : nonZeroDivisors ↥(integralClosure A F)) :
     x ∈ Submonoid.closure (normalizationGenerators (F := F) hA) := by
   obtain ⟨x, hx⟩ := x
@@ -574,7 +574,7 @@ one-dimensional Noetherian local domain `A` whose normalization is a finite `A`-
 `d_A(f, g) = ∏_𝔫 N_{κ(𝔫)/κ}(∂_{A'_𝔫}(f, g))`. -/
 theorem oneDimTamePairing_eq_tameSymbol (hdim : ringKrullDim A = 1)
     [Module.Finite A ↥(integralClosure A F)] (f g : Fˣ) :
-    oneDimTamePairing hdim f g = tameSymbol (K := F) hdim f g := by
+    oneDimTamePairing hdim f g = AlgebraicGeometry.tameSymbol (K := F) hdim f g := by
   let := dimensionLEOne_of_ringKrullDim_eq_one A hdim
   have key : ∀ x y : nonZeroDivisors A,
       oneDimTamePairing hdim (normalizationFractionUnit (toNormalizationNonZeroDivisors x))
@@ -594,9 +594,9 @@ one-dimensional Noetherian local domain `A` whose normalization is a finite `A`-
 normalization and norm and `d_A` the tame symbol of Stacks 02Q1. -/
 theorem oneDimTameSymbol_one_milnorKTwoPureSymbol (hdim : ringKrullDim A = 1)
     [Module.Finite A ↥(integralClosure A F)] (f g : Fˣ) :
-    oneDimTameSymbol A F hdim 1 (milnorKTwoPureSymbol F f g) =
+    oneDimTameSymbol A F hdim 1 (AlgebraicGeometry.milnorKTwoPureSymbol F f g) =
       (milnorKTheoryOneAddEquiv (ResidueField A)).symm
-        (Additive.ofMul (tameSymbol (K := F) hdim f g)) := by
+        (Additive.ofMul (AlgebraicGeometry.tameSymbol (K := F) hdim f g)) := by
   rw [AddEquiv.eq_symm_apply, ← oneDimTamePairing_eq_tameSymbol hdim f g]
   rfl
 
@@ -605,17 +605,17 @@ normalization is a finite `A`-module, the tame symbol `∂_A : K^M_2(F) → K^M_
 normalization and norm is the tame symbol `d_A` of Stacks 02Q1 descended to Milnor K-theory. -/
 theorem oneDimTameSymbol_one_eq_milnorKTwoTameSymbol (hdim : ringKrullDim A = 1)
     [Module.Finite A ↥(integralClosure A F)] :
-    oneDimTameSymbol A F hdim 1 = milnorKTwoTameSymbol (A := A) (K := F) hdim := by
+    oneDimTameSymbol A F hdim 1 = AlgebraicGeometry.milnorKTwoTameSymbol (A := A) (K := F) hdim := by
   refine AddMonoidHom.ext fun α ↦ ?_
-  induction α using milnorKTwo_induction with
+  induction α using AlgebraicGeometry.milnorKTwo_induction with
   | hsymb f g =>
-    rw [oneDimTameSymbol_one_milnorKTwoPureSymbol, milnorKTwoTameSymbol_pureSymbol]
+    rw [oneDimTameSymbol_one_milnorKTwoPureSymbol, AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol]
   | hadd a b ha hb => rw [map_add, map_add, ha, hb]
 
 /-- **Stacks 0EAY in degree two, for a Nagata local domain**, in particular an excellent one. -/
 theorem oneDimTameSymbol_one_eq_milnorKTwoTameSymbol_of_isNagataRing
     (hdim : ringKrullDim A = 1) (hN : IsNagataRing A) :
-    oneDimTameSymbol A F hdim 1 = milnorKTwoTameSymbol (A := A) (K := F) hdim :=
+    oneDimTameSymbol A F hdim 1 = AlgebraicGeometry.milnorKTwoTameSymbol (A := A) (K := F) hdim :=
   let := dimensionLEOne_of_ringKrullDim_eq_one A hdim
   have := module_finite_integralClosure_of_isNagataRing A F hN
   oneDimTameSymbol_one_eq_milnorKTwoTameSymbol hdim
@@ -633,7 +633,7 @@ theorem dvrMilnorTameSymbol_one_eq_milnorKTwoTameSymbol {A : Type u} [CommRing A
     [IsDiscreteValuationRing A] {F : Type u} [Field F] [Algebra A F] [IsFractionRing A F]
     {ϖ : A} (hϖ : Irreducible ϖ) :
     dvrMilnorTameSymbol (F := F) hϖ 1 =
-      milnorKTwoTameSymbol (A := A) (K := F) (IsDiscreteValuationRing.ringKrullDim_eq_one A) := by
+      AlgebraicGeometry.milnorKTwoTameSymbol (A := A) (K := F) (IsDiscreteValuationRing.ringKrullDim_eq_one A) := by
   have : Module.Finite A ↥(integralClosure A F) := by
     rw [IsIntegrallyClosed.integralClosure_eq_bot A F]
     infer_instance

@@ -35,11 +35,13 @@ morphism over the field are explicit.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An irreducible subspace of a `T0` space whose Krull dimension is at most one has Krull
 dimension exactly one as soon as it contains a point other than its generic point. -/
@@ -83,20 +85,20 @@ field is finite if the image of every one-dimensional irreducible component cont
 two points. -/
 @[stacks 0CCL]
 lemma isFinite_of_isProper_dimension_le_one_of_nontrivial_image_components
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) [IsProper pX]
-    (pY : Y ⟶ Spec (.of k)) [IsSeparated pY]
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper pX]
+    (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsSeparated pY]
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
     (hX : topologicalKrullDim X ≤ 1)
     (hcomponents : ∀ Z : irreducibleComponents X,
       topologicalKrullDim (Z : Set X) = 1 → (f '' (Z : Set X)).Nontrivial) :
-    IsFinite f := by
-  have : IsProper (f ≫ pY) := hf ▸ inferInstance
-  have : IsProper f := IsProper.of_comp f pY
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian pX
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace pX
-  have : IsNoetherian X := IsNoetherian.mk
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace pX
+    AlgebraicGeometry.IsFinite f := by
+  have : AlgebraicGeometry.IsProper (f ≫ pY) := hf ▸ inferInstance
+  have : AlgebraicGeometry.IsProper f := AlgebraicGeometry.IsProper.of_comp f pY
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pX
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace pX
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace pX
   have hfiberFinite : ∀ y : Y, IsClosed ({y} : Set Y) → (f ⁻¹' {y}).Finite := by
     intro y hy
     refine finite_of_isNoetherianSpace_and_all_points_closed _ (hy.preimage f.continuous)
@@ -143,14 +145,15 @@ lemma isFinite_of_isProper_dimension_le_one_of_nontrivial_image_components
     have hy : IsClosed ({f x} : Set Y) := by
       simpa only [Set.image_singleton] using f.isClosedMap _ (mem_closedPoints_iff.mp hx)
     have : Finite (f.fiber (f x)) := (f.fiberHomeo (f x)).finite_iff.mpr (hfiberFinite (f x) hy)
-    exact Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr (isOpen_discrete _)
+    exact AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr (isOpen_discrete _)
   have hloc : f.quasiFiniteLocus = ⊤ := by
     refine top_unique fun x _ ↦ ?_
     by_contra hxnot
     obtain ⟨z, hz⟩ := nonempty_inter_closedPoints (Z := (f.quasiFiniteLocus : Set X)ᶜ)
       ⟨x, hxnot⟩ f.quasiFiniteLocus.is_open'.isClosed_compl.isLocallyClosed
-    exact hz.1 (by simpa [Scheme.Hom.mem_quasiFiniteLocus] using hclosedPoint_quasiFinite z hz.2)
-  have : LocallyQuasiFinite f := (Scheme.Hom.quasiFiniteLocus_eq_top_iff (f := f)).mp hloc
+    exact hz.1 (by simpa [AlgebraicGeometry.Scheme.Hom.mem_quasiFiniteLocus] using hclosedPoint_quasiFinite z hz.2)
+  have : AlgebraicGeometry.LocallyQuasiFinite f := (AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus_eq_top_iff (f := f)).mp hloc
   exact .of_isProper_of_locallyQuasiFinite f
 
 end AlgebraicGeometry
+end Stacks

@@ -121,15 +121,15 @@ public theorem map_mem_pow_smul_top {R M N : Type*} [CommRing R] [AddCommGroup M
 
 /-- Naturality of the degree-zero comparison, read on elements. -/
 private theorem rightDerivedZeroIso_naturality_apply {W : Scheme.{u}} {M N : W.Modules}
-    (φ : M ⟶ N) (x : ↥((((moduleGlobalSections W).rightDerived 0)).obj M)) :
+    (φ : M ⟶ N) (x : ↥((((AlgebraicGeometry.moduleGlobalSections W).rightDerived 0)).obj M)) :
     ((moduleGlobalSectionsRightDerivedZeroIso W).hom.app N).hom
-        ((((moduleGlobalSections W).rightDerived 0).map φ).hom x) =
+        ((((AlgebraicGeometry.moduleGlobalSections W).rightDerived 0).map φ).hom x) =
       φ.app ⊤ (((moduleGlobalSectionsRightDerivedZeroIso W).hom.app M).hom x) :=
   NatTrans.naturality_apply (moduleGlobalSectionsRightDerivedZeroIso W).hom φ x
 
 /-- The degree-zero comparison is invertible, read on elements. -/
 private theorem rightDerivedZeroIso_hom_inv_apply {W : Scheme.{u}} (M : W.Modules)
-    (x : ↥((((moduleGlobalSections W).rightDerived 0)).obj M)) :
+    (x : ↥((((AlgebraicGeometry.moduleGlobalSections W).rightDerived 0)).obj M)) :
     ((moduleGlobalSectionsRightDerivedZeroIso W).inv.app M).hom
         (((moduleGlobalSectionsRightDerivedZeroIso W).hom.app M).hom x) = x :=
   ((moduleGlobalSectionsRightDerivedZeroIso W).app M).hom_inv_id_apply x
@@ -150,14 +150,14 @@ variable (f : X ⟶ Y) (y : Y)
 /-- The quotient `𝒪_{X'} / (𝔪_y 𝒪_{X'}) ⁿ` on `X' = X ×_Y Spec 𝒪_{Y,y}`. -/
 private abbrev baseQuotient (n : ℕ) : (stalkBaseChange f y).Modules :=
   idealPowerQuotient (infinitesimalBaseIdealSheaf f y) n
-    (Scheme.unitModule (stalkBaseChange f y))
+    (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))
 
 /-- The projection `𝒪_{X'} ⟶ 𝒪_{X'} / (𝔪_y 𝒪_{X'}) ⁿ`. -/
 private abbrev baseQuotientπ (n : ℕ) :
-    Scheme.unitModule (stalkBaseChange f y) ⟶ baseQuotient f y n :=
+    AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y) ⟶ baseQuotient f y n :=
   cokernel.π (C := (stalkBaseChange f y).Modules)
     (idealPowerMultiple (infinitesimalBaseIdealSheaf f y) n
-      (Scheme.unitModule (stalkBaseChange f y))).ι
+      (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).ι
 
 private theorem subschemeIso_appTop_inv_hom (n : ℕ) :
     (infinitesimalNeighbourhoodIsoSubscheme f y n).inv.appTop ≫
@@ -188,7 +188,7 @@ private theorem quotIso_hom_inv (n : ℕ)
     (idealPowerQuotientSubschemeIso (infinitesimalBaseIdealSheaf f y) n).hom.app ⊤
         ((idealPowerQuotientSubschemeIso (infinitesimalBaseIdealSheaf f y) n).inv.app ⊤ s) =
       s :=
-  ((moduleGlobalSections (stalkBaseChange f y)).mapIso
+  ((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).mapIso
     (idealPowerQuotientSubschemeIso (infinitesimalBaseIdealSheaf f y) n)).inv_hom_id_apply s
 
 private theorem quotIso_inv_hom (n : ℕ) (w : Γ(baseQuotient f y n,
@@ -196,7 +196,7 @@ private theorem quotIso_inv_hom (n : ℕ) (w : Γ(baseQuotient f y n,
     (idealPowerQuotientSubschemeIso (infinitesimalBaseIdealSheaf f y) n).inv.app ⊤
         ((idealPowerQuotientSubschemeIso (infinitesimalBaseIdealSheaf f y) n).hom.app ⊤ w) =
       w :=
-  ((moduleGlobalSections (stalkBaseChange f y)).mapIso
+  ((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).mapIso
     (idealPowerQuotientSubschemeIso (infinitesimalBaseIdealSheaf f y) n)).hom_inv_id_apply w
 
 /-! ### Global sections of the quotients are the functions on the infinitesimal neighbourhoods -/
@@ -263,7 +263,7 @@ private theorem quotSectionsToInfinitesimal_drop {n k : ℕ} (h : n ≤ k)
     (w : Γ(baseQuotient f y k, (⊤ : (stalkBaseChange f y).Opens))) :
     quotSectionsToInfinitesimal f y n
         ((idealPowerQuotientDrop (infinitesimalBaseIdealSheaf f y) h
-          (Scheme.unitModule (stalkBaseChange f y))).app ⊤ w) =
+          (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).app ⊤ w) =
       ((infinitesimalTransition f y h).appTop).hom (quotSectionsToInfinitesimal f y k w) :=
   (congrArg (fun s : Γ((infinitesimalBaseIdealSheaf f y ^ n).subscheme, ⊤) =>
       ((infinitesimalNeighbourhoodIsoSubscheme f y n).inv.appTop).hom s)
@@ -283,7 +283,7 @@ private theorem quotSectionsToInfinitesimal_zero (n : ℕ) :
 
 /-- **`H⁰(X', 𝒪_{X'}/𝓘 ⁿ) ⟶ Γ(X_n, 𝒪)`**, degree-zero cohomology included. -/
 private def quotToInfinitesimal (n : ℕ)
-    (x : ↥((((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
+    (x : ↥((((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
       (baseQuotient f y n))) : Γ(infinitesimalNeighbourhood f y n, ⊤) :=
   quotSectionsToInfinitesimal f y n
     (((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).hom.app
@@ -291,7 +291,7 @@ private def quotToInfinitesimal (n : ℕ)
 
 /-- The inverse of `Stacks.FormalFunctions.quotToInfinitesimal`. -/
 private def infinitesimalToQuot (n : ℕ) (t : Γ(infinitesimalNeighbourhood f y n, ⊤)) :
-    ↥((((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
+    ↥((((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
       (baseQuotient f y n)) :=
   ((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).inv.app
       (baseQuotient f y n)).hom (infinitesimalToQuotSections f y n t)
@@ -305,7 +305,7 @@ private theorem quotToInfinitesimal_infinitesimalToQuot (n : ℕ)
     (quotSectionsToInfinitesimal_infinitesimalToQuotSections f y n t)
 
 private theorem infinitesimalToQuot_quotToInfinitesimal (n : ℕ)
-    (x : ↥((((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
+    (x : ↥((((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
       (baseQuotient f y n))) :
     infinitesimalToQuot f y n (quotToInfinitesimal f y n x) = x :=
   (congrArg ((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).inv.app
@@ -328,12 +328,12 @@ private theorem quotToInfinitesimal_zero (n : ℕ) : quotToInfinitesimal f y n 0
 
 /-- **The transition square.** -/
 private theorem quotToInfinitesimal_drop {n k : ℕ} (h : n ≤ k)
-    (z : ↥((((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
+    (z : ↥((((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0)).obj
       (baseQuotient f y k))) :
     quotToInfinitesimal f y n
-        ((((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
+        ((((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
           (idealPowerQuotientDrop (infinitesimalBaseIdealSheaf f y) h
-            (Scheme.unitModule (stalkBaseChange f y)))).hom z) =
+            (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y)))).hom z) =
       infinitesimalFunctionsMap f y n k h (quotToInfinitesimal f y k z) :=
   (congrArg (quotSectionsToInfinitesimal f y n)
     (rightDerivedZeroIso_naturality_apply _ z)).trans
@@ -346,13 +346,13 @@ change comparison read through the identification of `H⁰` with global sections
 private def stalkToCohomology :
     pushforwardStalkModule f y →ₗ[↥(Y.presheaf.stalk y)]
       cohomologyOverBase ↥(Y.presheaf.stalk y) (stalkBaseChangeStructure f y) 0
-        (Scheme.unitModule (stalkBaseChange f y)) where
+        (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y)) where
   toFun a := ((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).inv.app
-    (Scheme.unitModule (stalkBaseChange f y))).hom ((stalkBaseChangeRestrictHom f y).hom a)
+    (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).hom ((stalkBaseChangeRestrictHom f y).hom a)
   map_add' a b := by
     simp only [map_add]
     exact map_add ((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).inv.app
-      (Scheme.unitModule (stalkBaseChange f y))).hom _ _
+      (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).hom _ _
   map_smul' r a := by
     have hr : (stalkBaseChangeRestrictHom f y).hom ((toPushforwardStalk f y).hom r) =
         baseRingHom ↥(Y.presheaf.stalk y) (stalkBaseChangeStructure f y) r := by
@@ -361,32 +361,32 @@ private def stalkToCohomology :
       rw [CommRingCat.comp_apply, CommRingCat.comp_apply] at h
       exact h
     change ((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).inv.app
-        (Scheme.unitModule (stalkBaseChange f y))).hom
+        (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).hom
         ((stalkBaseChangeRestrictHom f y).hom ((toPushforwardStalk f y).hom r * a)) =
       (baseRingHom ↥(Y.presheaf.stalk y) (stalkBaseChangeStructure f y) r) •
         ((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).inv.app
-          (Scheme.unitModule (stalkBaseChange f y))).hom
+          (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).hom
           ((stalkBaseChangeRestrictHom f y).hom a)
     rw [map_mul, hr]
     exact map_smul ((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).inv.app
-      (Scheme.unitModule (stalkBaseChange f y))).hom _ _
+      (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).hom _ _
 
 private theorem stalkToCohomology_bijective
     (hbc : Function.Bijective (stalkBaseChangeRestrictHom f y).hom) :
     Function.Bijective (stalkToCohomology f y) := by
   have hiso : Function.Bijective ((moduleGlobalSectionsRightDerivedZeroIso
-      (stalkBaseChange f y)).inv.app (Scheme.unitModule (stalkBaseChange f y))).hom :=
+      (stalkBaseChange f y)).inv.app (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).hom :=
     Function.bijective_iff_has_inverse.2
       ⟨((moduleGlobalSectionsRightDerivedZeroIso (stalkBaseChange f y)).hom.app
-          (Scheme.unitModule (stalkBaseChange f y))).hom,
-        rightDerivedZeroIso_inv_hom_apply (Scheme.unitModule (stalkBaseChange f y)),
-        rightDerivedZeroIso_hom_inv_apply (Scheme.unitModule (stalkBaseChange f y))⟩
+          (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))).hom,
+        rightDerivedZeroIso_inv_hom_apply (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y)),
+        rightDerivedZeroIso_hom_inv_apply (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))⟩
   exact hiso.comp hbc
 
 /-- **The projection square.** -/
 private theorem quotToInfinitesimal_stalk (n : ℕ) (a : pushforwardStalkModule f y) :
     quotToInfinitesimal f y n
-        ((((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
+        ((((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
           (baseQuotientπ f y n)).hom (stalkToCohomology f y a)) =
       infinitesimalStalkRestrict f y n a := by
   have e3 := ConcreteCategory.congr_hom (infinitesimalStalkRestrictHom_eq f y n) a
@@ -396,7 +396,7 @@ private theorem quotToInfinitesimal_stalk (n : ℕ) (a : pushforwardStalkModule 
       (stalkToCohomology f y a))).trans
     ((quotSectionsToInfinitesimal_π f y n _).trans ?_))
   refine (congrArg ((infinitesimalιBaseChange f y n).appTop).hom
-    (rightDerivedZeroIso_inv_hom_apply (Scheme.unitModule (stalkBaseChange f y))
+    (rightDerivedZeroIso_inv_hom_apply (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y))
       ((stalkBaseChangeRestrictHom f y).hom a))).trans e3.symm
 
 end Transport
@@ -414,21 +414,21 @@ public theorem isFormalFunctionsStalk_of_02O8 (f : X ⟶ Y) [IsProper f] [IsLoca
     IsFormalFunctionsStalk f y := by
   have hA : IsNoetherianRing ↥(Y.presheaf.stalk y) := inferInstance
   have : IsLocallyNoetherian (stalkBaseChange f y) := inferInstance
-  have hcoh : Stacks.SheafOfModules.IsCoherent (Scheme.unitModule (stalkBaseChange f y)) :=
+  have hcoh : Stacks.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y)) :=
     Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hbc := bijective_stalkBaseChangeRestrictHom f y
   obtain ⟨c, hker, -, hrange⟩ :=
     @exists_uniform_bound_cohomology_idealPowerQuotient_of_02O8 ↥(Y.presheaf.stalk y) _ hA _
       (stalkBaseChangeStructure f y) inferInstance (stalkMaximalIdeal y)
-      (Scheme.unitModule (stalkBaseChange f y)) hcoh 0 h02O8
+      (AlgebraicGeometry.Scheme.unitModule (stalkBaseChange f y)) hcoh 0 h02O8
   refine isFormalFunctionsStalk_of_uniformBounds f y c (fun n hn x hx => ?_)
     (fun n k hnk hc => ?_)
   · have hx0 : quotToInfinitesimal f y n
-        ((((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
+        ((((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
           (baseQuotientπ f y n)).hom (stalkToCohomology f y x)) = 0 :=
       (quotToInfinitesimal_stalk f y n x).trans (LinearMap.mem_ker.1 hx)
-    have hz : (((moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
+    have hz : (((AlgebraicGeometry.moduleGlobalSections (stalkBaseChange f y)).rightDerived 0).map
         (baseQuotientπ f y n)).hom (stalkToCohomology f y x) = 0 :=
       (quotToInfinitesimal_bijective f y n).1
         (hx0.trans (quotToInfinitesimal_zero f y n).symm)
@@ -480,7 +480,7 @@ public theorem isReesFinite_cohomologyIdealPowerSystem :
       (F' : X'.left.Modules) (_ : Stacks.SheafOfModules.IsCoherent F') (p' : ℕ),
       (cohomologyIdealPowerSystem I' X' F' p').IsReesFinite := by
   intro A' _ _ I' X' hX' F' hF' p'
-  have : _root_.SheafOfModules.IsCoherent F' :=
+  have : Root.SheafOfModules.IsCoherent F' :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent hF'
   exact isCohomologyReesFinite I' X' F' p' hX'
 

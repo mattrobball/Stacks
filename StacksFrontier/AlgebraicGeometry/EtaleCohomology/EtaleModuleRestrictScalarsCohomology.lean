@@ -60,8 +60,8 @@ variable {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ') (X : S
 `Λ`-modules. -/
 def rightDerivedPlusRestrictScalarsIso (M : EtaleModules.{u, 0} Λ' X) (i : ℤ) :
     (ModuleCat.restrictScalars.{u + 1} ρ).obj
-        (((etaleModuleGlobalSections.{u, 0} Λ' X).rightDerivedPlus i).obj M) ≅
-      ((etaleModuleGlobalSections.{u, 0} Λ X).rightDerivedPlus i).obj
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ' X) i)).obj M) ≅
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ X) i)).obj
         ((etaleModuleRestrictScalars ρ X).obj M) :=
   (Stacks.ExactDerivedPlus.mapDerivedCategoryPlusHomologyIso
       (ModuleCat.restrictScalars.{u + 1} ρ) i _).symm ≪≫
@@ -69,7 +69,7 @@ def rightDerivedPlusRestrictScalarsIso (M : EtaleModules.{u, 0} Λ' X) (i : ℤ)
       ((etaleModuleDerivedGlobalSectionsRestrictScalars ρ X).app
         ((DerivedCategory.Plus.singleFunctor _ 0).obj M) ≪≫
       (etaleModuleDerivedGlobalSections.{u, 0} Λ X).mapIso
-        (Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars ρ X) M))
+        (CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso (etaleModuleRestrictScalars ρ X) M))
 
 /-- **`Ext^i(Λ'_X, M) ≅ Ext^i(Λ_X, res_ρ M)`** as abelian groups, for a sheaf `M` of
 `Λ'`-modules on the small étale site of `X`: étale cohomology of a sheaf of modules, as `Ext`
@@ -81,10 +81,10 @@ def extConstantRestrictScalarsIso (M : EtaleModules.{u, 0} Λ' X) (i : ℕ) :
         X.smallEtaleTopology) i).obj ((etaleModuleRestrictScalars ρ X).obj M) :=
   (etaleModuleRightDerivedPlusIsoExt Λ' X M i).symm ≪≫
     (Iso.refl _ : (forget₂ (ModuleCat.{u + 1} Λ') AddCommGrpCat.{u + 1}).obj
-        (((etaleModuleGlobalSections.{u, 0} Λ' X).rightDerivedPlus (i : ℤ)).obj M) ≅
+        (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ' X) (i : ℤ))).obj M) ≅
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).obj
         ((ModuleCat.restrictScalars.{u + 1} ρ).obj
-          (((etaleModuleGlobalSections.{u, 0} Λ' X).rightDerivedPlus (i : ℤ)).obj M))) ≪≫
+          (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ' X) (i : ℤ))).obj M))) ≪≫
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).mapIso
       (rightDerivedPlusRestrictScalarsIso ρ X M i) ≪≫
     etaleModuleRightDerivedPlusIsoExt Λ X _ i
@@ -121,7 +121,7 @@ variable [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
 /-- `Ext` groups of sheaves of `ℤ`-modules on the small étale site are the `Ext` groups of the
 underlying sheaves of abelian groups. -/
 def etaleModuleUnderlyingAbelianExtAddEquiv (A N : EtaleModules.{u, 0} ℤ X) (i : ℕ) :
-    Ext.{u + 1} A N i ≃+ Ext.{u + 1} ((etaleModuleUnderlyingAbelian X ℤ).obj A)
+    Abelian.Ext.{u + 1} A N i ≃+ Abelian.Ext.{u + 1} ((etaleModuleUnderlyingAbelian X ℤ).obj A)
       ((etaleModuleUnderlyingAbelian X ℤ).obj N) i :=
   haveI : (etaleModuleUnderlyingAbelian X ℤ).Additive :=
     ⟨fun {_ _ _ _} => by

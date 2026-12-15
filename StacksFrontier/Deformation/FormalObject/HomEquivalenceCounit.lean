@@ -30,6 +30,7 @@ counit component is the resulting composite.
 * [Stacks Project, Tag 06HA](https://stacks.math.columbia.edu/tag/06HA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -37,7 +38,7 @@ namespace Deformation
 /-! ### Vanishing powers in adic truncations -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w uG vG
 
@@ -116,7 +117,7 @@ end
 /-! ### The counit -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF uG vG
 
@@ -633,3 +634,4 @@ end
 end Deformation
 
 end
+end Stacks

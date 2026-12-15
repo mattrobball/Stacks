@@ -111,15 +111,17 @@ as a finite product — Stacks 0AN9 — which this library does not carry.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The geometric half of the construction: **Stacks 0AN8** on the two vertical maps of the
 square writes its upper corners as the formal spectra of the completions of an étale
@@ -420,3 +422,4 @@ theorem chartPropertyAscendsAlongAffineEtale_of_propertyIsLocal
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

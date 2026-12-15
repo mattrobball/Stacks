@@ -33,7 +33,9 @@ connected components is the canonical map induced by continuity of contraction o
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- In a w-local space, every point specializes to a unique closed point, read in the subtype of
 closed points. -/
@@ -319,3 +321,4 @@ theorem bijective_of_wLocalMap_identifiesLocalRings
   exact localized_algebraMap_bijective hlocal hspec hflat P
 
 end AlgebraicGeometry.ProEtale
+end Stacks

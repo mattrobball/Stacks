@@ -54,11 +54,11 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable]
 
@@ -66,25 +66,25 @@ variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.C
 
 /-- A class on `X ×_k T` *has degree zero* when its point of the Picard functor lies in the
 degree-zero subgroup: every fibre has degree zero. -/
-abbrev HasDegreeZero (T : BigFppfOver B (Spec (.of k)) hk) (x : picardAt B hX hk f T) : Prop :=
+abbrev HasDegreeZero (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (x : picardAt B hX hk f T) : Prop :=
   toPicardFunctorHom B hX hk f T x ∈ degreeZeroAddSubgroup B hX hk f σ hσ T
 
 /-- **The classifying map `T ⟶ J` of a class on `X ×_k T` with degree-zero fibres.** -/
-def classifyingMap (T : BigFppfOver B (Spec (.of k)) hk) (x : picardAt B hX hk f T)
+def classifyingMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) (x : picardAt B hX hk f T)
     (hx : HasDegreeZero B hX hk f σ hσ T x) :
     (Over.post (X := B.obj hk) B.inclusion).obj T ⟶ (jacobianGrp B hX hk f σ hσ).X :=
   Additive.toMul ((jacobianHomAddEquiv B hX hk f σ hσ T).symm ⟨_, hx⟩)
 
 /-- Under `jacobianHomAddEquiv`, the classifying map of `x` corresponds to the point of the
 Picard functor defined by `x`. -/
-theorem jacobianHomAddEquiv_classifyingMap (T : BigFppfOver B (Spec (.of k)) hk)
+theorem jacobianHomAddEquiv_classifyingMap (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (x : picardAt B hX hk f T) (hx : HasDegreeZero B hX hk f σ hσ T x) :
     jacobianHomAddEquiv B hX hk f σ hσ T (Additive.ofMul (classifyingMap B hX hk f σ hσ T x hx)) =
       ⟨_, hx⟩ := by
   rw [classifyingMap, ofMul_toMul, AddEquiv.apply_symm_apply]
 
 /-- Every morphism `T ⟶ J` is a classifying map. -/
-theorem exists_classifyingMap_eq (T : BigFppfOver B (Spec (.of k)) hk)
+theorem exists_classifyingMap_eq (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (ψ : (Over.post (X := B.obj hk) B.inclusion).obj T ⟶ (jacobianGrp B hX hk f σ hσ).X) :
     ∃ (x : picardAt B hX hk f T) (hx : HasDegreeZero B hX hk f σ hσ T x),
       classifyingMap B hX hk f σ hσ T x hx = ψ := by
@@ -101,34 +101,34 @@ theorem exists_classifyingMap_eq (T : BigFppfOver B (Spec (.of k)) hk)
 
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The sum of two classes with degree-zero fibres has degree-zero fibres. -/
-theorem hasDegreeZero_add {T : BigFppfOver B (Spec (.of k)) hk} {x y : picardAt B hX hk f T}
+theorem hasDegreeZero_add {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} {x y : picardAt B hX hk f T}
     (hx : HasDegreeZero B hX hk f σ hσ T x) (hy : HasDegreeZero B hX hk f σ hσ T y) :
     HasDegreeZero B hX hk f σ hσ T (x + y) := by
   simpa [HasDegreeZero] using add_mem hx hy
 
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The negative of a class with degree-zero fibres has degree-zero fibres. -/
-theorem hasDegreeZero_neg {T : BigFppfOver B (Spec (.of k)) hk} {x : picardAt B hX hk f T}
+theorem hasDegreeZero_neg {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} {x : picardAt B hX hk f T}
     (hx : HasDegreeZero B hX hk f σ hσ T x) :
     HasDegreeZero B hX hk f σ hσ T (-x) := by
   simpa [HasDegreeZero] using neg_mem hx
 
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The difference of two classes with degree-zero fibres has degree-zero fibres. -/
-theorem hasDegreeZero_sub {T : BigFppfOver B (Spec (.of k)) hk} {x y : picardAt B hX hk f T}
+theorem hasDegreeZero_sub {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} {x y : picardAt B hX hk f T}
     (hx : HasDegreeZero B hX hk f σ hσ T x) (hy : HasDegreeZero B hX hk f σ hσ T y) :
     HasDegreeZero B hX hk f σ hσ T (x - y) := by
   simpa [HasDegreeZero] using sub_mem hx hy
 
 /-- Two morphisms `T ⟶ J` are equal when their classes in the Picard functor are. -/
-private theorem eq_of_jacobianHomAddEquiv_eq (T : BigFppfOver B (Spec (.of k)) hk)
+private theorem eq_of_jacobianHomAddEquiv_eq (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     {ψ ψ' : (Over.post (X := B.obj hk) B.inclusion).obj T ⟶ (jacobianGrp B hX hk f σ hσ).X}
     (h : jacobianHomAddEquiv B hX hk f σ hσ T (Additive.ofMul ψ) =
       jacobianHomAddEquiv B hX hk f σ hσ T (Additive.ofMul ψ')) : ψ = ψ' :=
   Additive.ofMul.injective ((jacobianHomAddEquiv B hX hk f σ hσ T).injective h)
 
 /-- **Classifying maps are additive.** -/
-theorem classifyingMap_add (T : BigFppfOver B (Spec (.of k)) hk) {x y : picardAt B hX hk f T}
+theorem classifyingMap_add (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) {x y : picardAt B hX hk f T}
     (hx : HasDegreeZero B hX hk f σ hσ T x) (hy : HasDegreeZero B hX hk f σ hσ T y) :
     classifyingMap B hX hk f σ hσ T (x + y) (hasDegreeZero_add B hX hk f σ hσ hx hy) =
       classifyingMap B hX hk f σ hσ T x hx * classifyingMap B hX hk f σ hσ T y hy := by
@@ -139,11 +139,11 @@ theorem classifyingMap_add (T : BigFppfOver B (Spec (.of k)) hk) {x y : picardAt
 
 /-- **The seesaw principle.** Two classes on `X ×_k T` with degree-zero fibres have the same
 classifying map exactly when they differ by the pullback of a class on `T`. -/
-theorem classifyingMap_eq_classifyingMap_iff (T : BigFppfOver B (Spec (.of k)) hk)
+theorem classifyingMap_eq_classifyingMap_iff (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     {x y : picardAt B hX hk f T}
     (hx : HasDegreeZero B hX hk f σ hσ T x) (hy : HasDegreeZero B hX hk f σ hσ T y) :
     classifyingMap B hX hk f σ hσ T x hx = classifyingMap B hX hk f σ hσ T y hy ↔
-      ∃ N : Stacks.Picard.ofScheme ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T),
+      ∃ N : Stacks.Picard.ofScheme ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T),
         Stacks.Picard.schemePullbackClass (baseChangeProj B hX hk f T) N = x - y := by
   have hex := exact_schemePullbackClass_baseChangeProj_toPicardFunctorHom B hX hk f σ hσ
     (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) T (x - y)
@@ -158,7 +158,7 @@ theorem classifyingMap_eq_classifyingMap_iff (T : BigFppfOver B (Spec (.of k)) h
 
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The pullback along `T' ⟶ T` of a class with degree-zero fibres has degree-zero fibres. -/
-theorem hasDegreeZero_picardMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
+theorem hasDegreeZero_picardMap {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
     {x : picardAt B hX hk f T} (hx : HasDegreeZero B hX hk f σ hσ T x) :
     HasDegreeZero B hX hk f σ hσ T' (picardMap B hX hk f g x) := by
   have h := (degreeZeroMap B hX hk f σ hσ g ⟨_, hx⟩).property
@@ -167,7 +167,7 @@ theorem hasDegreeZero_picardMap {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T'
   exact h
 
 /-- **Classifying maps are natural in the test scheme.** -/
-theorem classifyingMap_comp {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
+theorem classifyingMap_comp {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
     (x : picardAt B hX hk f T) (hx : HasDegreeZero B hX hk f σ hσ T x) :
     (Over.post (X := B.obj hk) B.inclusion).map g ≫ classifyingMap B hX hk f σ hσ T x hx =
       classifyingMap B hX hk f σ hσ T' (picardMap B hX hk f g x)
@@ -185,7 +185,7 @@ theorem classifyingMap_comp {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶
 /-! ### The Abel–Jacobi map -/
 
 /-- The curve `X` as a test scheme over `k`. -/
-abbrev curveObj : BigFppfOver B (Spec (.of k)) hk := Over.mk f
+abbrev curveObj : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk := Over.mk f
 
 /-- The curve `X` as a scheme over `k`. -/
 abbrev curveOver : Over (Spec (.of k)) := Over.mk (B.inclusion.map f)
@@ -226,16 +226,16 @@ def constantFamily :
 
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The fibre degree of the point of a degree-`d` family is `d`. -/
-theorem curveFibreDegree_familyClass {d : ℕ} (T : BigFppfOver B (Spec (.of k)) hk)
+theorem curveFibreDegree_familyClass {d : ℕ} (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (D : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map f))
-      (Over.mk (B.inclusion.map T.hom)) d) (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
+      (Over.mk (B.inclusion.map T.hom)) d) (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) :
     curveFibreDegree B hX hk f σ hσ T (toPicardFunctorHom B hX hk f T D.picardClass) t = d :=
   Stacks.AbelMap.toPicardFunctor_picardClass_mem B hX hk f
     (isDegreeComponent_curveDegreeSubfunctor B hX hk f σ hσ d) T D t
 
 omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The difference of the classes of two families of the same degree has degree zero. -/
-theorem hasDegreeZero_familyClass_sub {d : ℕ} (T : BigFppfOver B (Spec (.of k)) hk)
+theorem hasDegreeZero_familyClass_sub {d : ℕ} (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (D D' : Stacks.Hilbert.HilbertFamily (Over.mk (B.inclusion.map f))
       (Over.mk (B.inclusion.map T.hom)) d) :
     HasDegreeZero B hX hk f σ hσ T (D.picardClass - D'.picardClass) := by

@@ -47,82 +47,84 @@ stable under arbitrary base change.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is **completely decomposed** if every point of the target is the
 image of a point at which the induced map on residue fields is an isomorphism. -/
 @[stacks 0GTI "morphism"]
-def IsCompletelyDecomposed {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+def IsCompletelyDecomposed {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
   ∀ y : Y, ∃ x : X, f x = y ∧ IsIso (f.residueFieldMap x)
 
 /-- A family of morphisms of schemes with a common target is **completely decomposed** if the
 induced morphism from the coproduct of the source schemes is completely decomposed. -/
 @[stacks 0GTI "family"]
 def IsCompletelyDecomposedFamily {I : Type v} [Small.{u} I]
-    {X : I → Scheme.{u}} {Y : Scheme.{u}} (f : ∀ i, X i ⟶ Y) : Prop :=
+    {X : I → AlgebraicGeometry.Scheme.{u}} {Y : AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ Y) : Prop :=
   IsCompletelyDecomposed (Sigma.desc f)
 
 /-- The pointwise characterization of a completely decomposed morphism. -/
-theorem isCompletelyDecomposed_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem isCompletelyDecomposed_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsCompletelyDecomposed f ↔
       ∀ y : Y, ∃ x : X, f x = y ∧ IsIso (f.residueFieldMap x) :=
   Iff.rfl
 
 /-- Composites of morphisms inducing isomorphisms of residue fields at the relevant points induce
 an isomorphism of residue fields. -/
-private lemma isIso_residueFieldMap_comp_of_isIso {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
+private lemma isIso_residueFieldMap_comp_of_isIso {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     {x : X} (hf : IsIso (f.residueFieldMap x)) (hg : IsIso (g.residueFieldMap (f x))) :
     IsIso ((f ≫ g).residueFieldMap x) := by
-  rw [Scheme.residueFieldMap_comp]; exact IsIso.comp_isIso' hg hf
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]; exact IsIso.comp_isIso' hg hf
 
 /-- A family is completely decomposed exactly when every point of the target lifts to one of
 its members with unchanged residue field. -/
 theorem isCompletelyDecomposedFamily_iff {I : Type v} [Small.{u} I]
-    {X : I → Scheme.{u}} {Y : Scheme.{u}} (f : ∀ i, X i ⟶ Y) :
+    {X : I → AlgebraicGeometry.Scheme.{u}} {Y : AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ Y) :
     IsCompletelyDecomposedFamily f ↔
       ∀ y : Y, ∃ i, ∃ x : X i, f i x = y ∧ IsIso ((f i).residueFieldMap x) := by
   constructor
   · intro h y
     obtain ⟨z, hz, hzIso⟩ := h y
     have ⟨i, x, hzx⟩ : ∃ i, ∃ x : X i, Sigma.ι X i x = z := by
-      have hcov := (sigmaOpenCover X).exists_eq z
-      dsimp only [sigmaOpenCover, Scheme.Cover.copy] at hcov; exact hcov
+      have hcov := (AlgebraicGeometry.sigmaOpenCover X).exists_eq z
+      dsimp only [AlgebraicGeometry.sigmaOpenCover, AlgebraicGeometry.Scheme.Cover.copy] at hcov; exact hcov
     rw [← hzx] at hz hzIso
     refine ⟨i, x, ?_, ?_⟩
-    · simpa [← Scheme.Hom.comp_apply] using hz
+    · simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply] using hz
     · exact IsIso.of_isIso_fac_left
         (hh := isIso_residueFieldMap_comp_of_isIso inferInstance hzIso)
-        (Scheme.Hom.residueFieldMap_congr (Sigma.ι_comp_desc f i) x).symm
+        (AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (Sigma.ι_comp_desc f i) x).symm
   · intro h y
     obtain ⟨i, x, hxy, hxIso⟩ := h y
     refine ⟨Sigma.ι X i x, ?_, ?_⟩
-    · simpa [← Scheme.Hom.comp_apply] using hxy
+    · simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply] using hxy
     · have htotal : IsIso ((Sigma.ι X i ≫ Sigma.desc f).residueFieldMap x) := by
-        rw [Scheme.Hom.residueFieldMap_congr (Sigma.ι_comp_desc f i) x]
+        rw [AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr (Sigma.ι_comp_desc f i) x]
         exact IsIso.comp_isIso' (by infer_instance) hxIso
       exact IsIso.of_isIso_fac_right (hh := htotal)
-        (Scheme.residueFieldMap_comp (Sigma.ι X i) (Sigma.desc f) x).symm
+        (AlgebraicGeometry.Scheme.residueFieldMap_comp (Sigma.ι X i) (Sigma.desc f) x).symm
 
 /-- Every identity morphism of schemes is completely decomposed. -/
 @[simp]
-theorem isCompletelyDecomposed_id (X : Scheme.{u}) :
+theorem isCompletelyDecomposed_id (X : AlgebraicGeometry.Scheme.{u}) :
     IsCompletelyDecomposed (𝟙 X) := by
   intro x; refine ⟨x, rfl, ?_⟩
-  rw [Scheme.residueFieldMap_id]; exact IsIso.id _
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_id]; exact IsIso.id _
 
 /-- The composite of two completely decomposed morphisms of
 schemes is completely decomposed. -/
 @[stacks 0GTJ "morphisms"]
-lemma isCompletelyDecomposed_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+lemma isCompletelyDecomposed_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsCompletelyDecomposed f) (hg : IsCompletelyDecomposed g) :
     IsCompletelyDecomposed (f ≫ g) := by
   intro z; obtain ⟨y, rfl, hyIso⟩ := hg z
   obtain ⟨x, rfl, hxIso⟩ := hf y
-  exact ⟨x, Scheme.Hom.comp_apply f g x,
+  exact ⟨x, AlgebraicGeometry.Scheme.Hom.comp_apply f g x,
     isIso_residueFieldMap_comp_of_isIso hxIso hyIso⟩
 
 /-- Composing a completely decomposed family with a completely
@@ -130,8 +132,8 @@ decomposed family over each of its sources gives a completely decomposed family 
 dependent sum. -/
 @[stacks 0GTJ "families"]
 lemma isCompletelyDecomposedFamily_comp {I : Type v} [Small.{u} I]
-    {J : I → Type w} [∀ i, Small.{u} (J i)] {X : I → Scheme.{u}}
-    {X' : ∀ i, J i → Scheme.{u}} {Y : Scheme.{u}} (f : ∀ i, X i ⟶ Y)
+    {J : I → Type w} [∀ i, Small.{u} (J i)] {X : I → AlgebraicGeometry.Scheme.{u}}
+    {X' : ∀ i, J i → AlgebraicGeometry.Scheme.{u}} {Y : AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ Y)
     (g : ∀ i j, X' i j ⟶ X i) (hf : IsCompletelyDecomposedFamily f)
     (hg : ∀ i, IsCompletelyDecomposedFamily (g i)) :
     IsCompletelyDecomposedFamily
@@ -140,18 +142,18 @@ lemma isCompletelyDecomposedFamily_comp {I : Type v} [Small.{u} I]
   obtain ⟨i, x, rfl, hxIso⟩ := hf y
   obtain ⟨j, x', rfl, hx'Iso⟩ :=
     (isCompletelyDecomposedFamily_iff (g i)).mp (hg i) x
-  exact ⟨⟨i, j⟩, x', Scheme.Hom.comp_apply _ _ _,
+  exact ⟨⟨i, j⟩, x', AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _,
     isIso_residueFieldMap_comp_of_isIso hx'Iso hxIso⟩
 
 /-- A point of the source with trivial residue field extension lifts to a point of a base
 change with trivial residue field extension. -/
 private lemma exists_pullback_point_with_isIso_residueFieldMap
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (y : Y') (x : X)
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (y : Y') (x : X)
     (hx : f x = g y) (hfx : IsIso (f.residueFieldMap x)) :
-    ∃ x' : (pullback f g : Scheme).carrier, pullback.snd f g x' = y ∧
+    ∃ x' : (pullback f g : AlgebraicGeometry.Scheme).carrier, pullback.snd f g x' = y ∧
       IsIso ((pullback.snd f g).residueFieldMap x') := by
   let := hfx
-  let T : Scheme.Pullback.Triplet f g := .mk' x y hx
+  let T : AlgebraicGeometry.Scheme.Pullback.Triplet f g := .mk' x y hx
   let : IsIso (Y.residueFieldCongr hx).hom := (Y.residueFieldCongr hx).isIso_hom
   let : IsIso (Y.residueFieldCongr T.hx).hom := by infer_instance
   let : IsIso ((Y.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x) := by
@@ -164,29 +166,29 @@ private lemma exists_pullback_point_with_isIso_residueFieldMap
     apply CategoryTheory.Limits.pushout_inr_iso_of_left_iso
   let : Field T.tensor := (MulEquiv.isField (Field.toIsField (Y'.residueField y))
     (asIso T.tensorInr).symm.commRingCatIsoToRingEquiv.toMulEquiv).toField
-  let : IsOpenImmersion (Spec.map T.tensorInr) := by infer_instance
-  let p : Spec T.tensor := by
-    rw [Spec_carrier]
+  let : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map T.tensorInr) := by infer_instance
+  let p : AlgebraicGeometry.Spec T.tensor := by
+    rw [AlgebraicGeometry.Spec_carrier]
     exact ⊥
   refine ⟨T.SpecTensorTo p, T.snd_SpecTensorTo_apply p, ?_⟩
   have := Scheme.Pullback.isIso_residueFieldMap_specTensorTo_comp_residueFieldIso T p
   have : IsIso (T.SpecTensorTo.residueFieldMap p) :=
-    IsIso.of_isIso_comp_right _ (Scheme.Spec.residueFieldIso T.tensor p).hom
+    IsIso.of_isIso_comp_right _ (AlgebraicGeometry.Scheme.Spec.residueFieldIso T.tensor p).hom
   have hptComp : (T.SpecTensorTo ≫ pullback.snd f g) p =
-      (Spec.map T.tensorInr ≫ Y'.fromSpecResidueField T.y) p := by
+      (AlgebraicGeometry.Spec.map T.tensorInr ≫ Y'.fromSpecResidueField T.y) p := by
     rw [T.specTensorTo_snd]
   let : IsIso (Y'.residueFieldCongr hptComp).hom :=
     (Y'.residueFieldCongr hptComp).isIso_hom
   let : IsIso ((pullback.snd f g).residueFieldMap (T.SpecTensorTo p) ≫
       T.SpecTensorTo.residueFieldMap p) := by
-    rw [← Scheme.residueFieldMap_comp, Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p,
-      Scheme.residueFieldMap_comp]
+    rw [← AlgebraicGeometry.Scheme.residueFieldMap_comp, AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr T.specTensorTo_snd p,
+      AlgebraicGeometry.Scheme.residueFieldMap_comp]
     have hIsoFrom :=
-      isIso_residueFieldMap_fromSpecResidueField Y' T.y (Spec.map T.tensorInr p)
-    have : IsIso ((Spec.map T.tensorInr).residueFieldMap p) := by infer_instance
+      isIso_residueFieldMap_fromSpecResidueField Y' T.y (AlgebraicGeometry.Spec.map T.tensorInr p)
+    have : IsIso ((AlgebraicGeometry.Spec.map T.tensorInr).residueFieldMap p) := by infer_instance
     change IsIso ((Y'.residueFieldCongr hptComp).hom ≫
-      (Y'.fromSpecResidueField T.y).residueFieldMap ((Spec.map T.tensorInr) p) ≫
-      (Spec.map T.tensorInr).residueFieldMap p)
+      (Y'.fromSpecResidueField T.y).residueFieldMap ((AlgebraicGeometry.Spec.map T.tensorInr) p) ≫
+      (AlgebraicGeometry.Spec.map T.tensorInr).residueFieldMap p)
     exact IsIso.comp_isIso' (Y'.residueFieldCongr hptComp).isIso_hom
       (IsIso.comp_isIso' hIsoFrom (by infer_instance))
   exact IsIso.of_isIso_comp_right _ (T.SpecTensorTo.residueFieldMap p)
@@ -195,7 +197,7 @@ private lemma exists_pullback_point_with_isIso_residueFieldMap
 decomposed after arbitrary base change. -/
 @[stacks 0GTK "morphism"]
 lemma isCompletelyDecomposed_pullback
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
     (hf : IsCompletelyDecomposed f) :
     IsCompletelyDecomposed (pullback.snd f g) := by
   intro y
@@ -206,7 +208,7 @@ lemma isCompletelyDecomposed_pullback
 base change. -/
 @[stacks 0GTK "family"]
 lemma isCompletelyDecomposedFamily_pullback
-    {I : Type v} [Small.{u} I] {X : I → Scheme.{u}} {Y Y' : Scheme.{u}}
+    {I : Type v} [Small.{u} I] {X : I → AlgebraicGeometry.Scheme.{u}} {Y Y' : AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ Y) (g : Y' ⟶ Y)
     (hf : IsCompletelyDecomposedFamily f) :
     IsCompletelyDecomposedFamily (fun i ↦ pullback.snd (f i) g) := by
@@ -216,3 +218,4 @@ lemma isCompletelyDecomposedFamily_pullback
   exact ⟨i, exists_pullback_point_with_isIso_residueFieldMap (f i) g y x hx hfx⟩
 
 end AlgebraicGeometry
+end Stacks

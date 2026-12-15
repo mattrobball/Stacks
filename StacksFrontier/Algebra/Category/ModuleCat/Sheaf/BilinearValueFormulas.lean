@@ -91,7 +91,7 @@ composite of morphisms of presheaves of modules by `CategoryTheory.comp_apply` a
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.PresheafOfModules.ChangeOfRings
 
@@ -122,7 +122,7 @@ lemma tensorSheafHomEquivPresheafTensorHom_apply
     tensorSheafHomEquivPresheafTensorHom (hA := hA) t =
       (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).unit.app
-            (_root_.PresheafOfModules.tensorObj F.val G.val) ≫ t.val :=
+            (PresheafOfModules.tensorObj F.val G.val) ≫ t.val :=
   (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
     ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).homEquiv_unit _ _ t
 
@@ -133,12 +133,12 @@ the objectwise tensor product determined by the same pairing. This is the whole 
 morphisms of presheaves of modules; see
 `Stacks.SheafOfModules.bilinearEquivTensorSheafHom_val_app_unit_tmul` for the sectionwise form. -/
 lemma unit_comp_bilinearEquivTensorSheafHom_val
-    (q : { q : moduleSheaf (commRingSheaf J A hA) F ⨯ moduleSheaf (commRingSheaf J A hA) G ⟶
-        moduleSheaf (commRingSheaf J A hA) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) F ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) N //
       IsBilinearPairing (commRingSheaf J A hA) q }) :
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).unit.app
-            (_root_.PresheafOfModules.tensorObj F.val G.val) ≫
+            (PresheafOfModules.tensorObj F.val G.val) ≫
         (bilinearEquivTensorSheafHom (hA := hA) q).val =
       tensorHomOfPairing (hO := hA) q.property :=
   (tensorSheafHomEquivPresheafTensorHom_apply (hA := hA) (bilinearEquivTensorSheafHom (hA := hA)
@@ -162,14 +162,14 @@ value of `q` on `a` and `b`. This is the value formula for the direction of
 `Stacks.SheafOfModules.bilinearEquivTensorSheafHom` which step 4 of the chain of Tag 03EL
 traverses forwards and step 2 traverses backwards. -/
 lemma bilinearEquivTensorSheafHom_val_app_unit_tmul
-    (q : { q : moduleSheaf (commRingSheaf J A hA) F ⨯ moduleSheaf (commRingSheaf J A hA) G ⟶
-        moduleSheaf (commRingSheaf J A hA) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) F ⨯ CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (commRingSheaf J A hA) N //
       IsBilinearPairing (commRingSheaf J A hA) q }) (U : Cᵒᵖ)
     (a : F.val.obj U) (b : G.val.obj U) :
     (bilinearEquivTensorSheafHom (hA := hA) q).val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).unit.app
-            (_root_.PresheafOfModules.tensorObj F.val G.val)).app U
+            (PresheafOfModules.tensorObj F.val G.val)).app U
           (a ⊗ₜ[(A ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b)) =
       pairingApp (commRingSheaf J A hA) q.val U a b :=
   (app_apply_eq_of_comp_eq
@@ -191,7 +191,7 @@ lemma pairingApp_bilinearEquivTensorSheafHom_symm
       t.val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ⟨A, Presheaf.isSheaf_of_isSheaf_comp _ A (forget₂ CommRingCat RingCat) hA⟩).unit.app
-            (_root_.PresheafOfModules.tensorObj F.val G.val)).app U
+            (PresheafOfModules.tensorObj F.val G.val)).app U
           (a ⊗ₜ[(A ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U] b)) :=
   (pairingApp_pairingOfTensorHom (hO := hA)
       (tensorSheafHomEquivPresheafTensorHom (hA := hA) (F := F) (G := G) (N := N) t) U a b).trans
@@ -219,28 +219,28 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 across the adjunction `f⁻¹ ⊣ f_*` and composes with the inverse of the product comparison. This
 is the counterpart of `Stacks.SheafOfModules.inverseImagePairingEquiv_apply`. -/
 lemma inverseImagePairingEquiv_symm_apply
-    (p : moduleSheaf O F ⨯ moduleSheaf O G ⟶
-      moduleSheaf O ((directImageModules f O).obj N)) :
+    (p : CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G ⟶
+      CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj N)) :
     (inverseImagePairingEquiv f O F G N).symm p =
-      (PreservesLimitPair.iso f.inverseImage (moduleSheaf O F) (moduleSheaf O G)).inv ≫
-        (f.adj.homEquiv (moduleSheaf O F ⨯ moduleSheaf O G)
-          (moduleSheaf (inverseImageRingSheaf f O) N)).symm p := rfl
+      (PreservesLimitPair.iso f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)).inv ≫
+        (f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G)
+          (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N)).symm p := rfl
 
 /-- `Stacks.SheafOfModules.inverseImageBilinearEquiv` is
 `Stacks.SheafOfModules.inverseImagePairingEquiv` on underlying pairings: the bilinearity of the
 image is carried along, and is not part of the value. -/
 lemma inverseImageBilinearEquiv_apply_coe
-    (q : { q : moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
-          moduleSheaf (inverseImageRingSheaf f O) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N //
       IsBilinearPairing (inverseImageRingSheaf f O) q }) :
     (inverseImageBilinearEquiv f O F G N q).val = inverseImagePairingEquiv f O F G N q.val := rfl
 
 /-- The inverse of `Stacks.SheafOfModules.inverseImageBilinearEquiv` is the inverse of
 `Stacks.SheafOfModules.inverseImagePairingEquiv` on underlying pairings. -/
 lemma inverseImageBilinearEquiv_symm_apply_coe
-    (p : { p : moduleSheaf O F ⨯ moduleSheaf O G ⟶
-        moduleSheaf O ((directImageModules f O).obj N) // IsBilinearPairing O p }) :
+    (p : { p : CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G ⟶
+        CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj N) // IsBilinearPairing O p }) :
     ((inverseImageBilinearEquiv f O F G N).symm p).val =
       (inverseImagePairingEquiv f O F G N).symm p.val := rfl
 
@@ -250,14 +250,14 @@ comparison of `f⁻¹`. This is the value formula for the direction of
 `Stacks.SheafOfModules.inverseImageBilinearEquiv` which step 3 of the chain of Tag 03EL traverses
 backwards. -/
 lemma inverseImageBilinearEquiv_apply_coe_eq_unit_comp
-    (q : { q : moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
-          moduleSheaf (inverseImageRingSheaf f O) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N //
       IsBilinearPairing (inverseImageRingSheaf f O) q }) :
     (inverseImageBilinearEquiv f O F G N q).val =
-      f.adj.unit.app (moduleSheaf O F ⨯ moduleSheaf O G) ≫
+      f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G) ≫
         f.pushforward.map
-          (prodComparison f.inverseImage (moduleSheaf O F) (moduleSheaf O G) ≫ q.val) :=
+          (prodComparison f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G) ≫ q.val) :=
   f.adj.homEquiv_unit _ _ _
 
 /-- **The pairing of the inverse images produced by the inverse of the bijection of Tag 03D3.**
@@ -266,14 +266,14 @@ pairing, followed by the counit of `f⁻¹ ⊣ f_*`. This is the value formula f
 `Stacks.SheafOfModules.inverseImageBilinearEquiv` which step 3 of the chain of Tag 03EL traverses
 forwards. -/
 lemma inverseImageBilinearEquiv_symm_apply_coe_eq_comp_counit
-    (p : { p : moduleSheaf O F ⨯ moduleSheaf O G ⟶
-        moduleSheaf O ((directImageModules f O).obj N) // IsBilinearPairing O p }) :
+    (p : { p : CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G ⟶
+        CategoryTheory.Sheaf.moduleSheaf O ((directImageModules f O).obj N) // IsBilinearPairing O p }) :
     ((inverseImageBilinearEquiv f O F G N).symm p).val =
-      (PreservesLimitPair.iso f.inverseImage (moduleSheaf O F) (moduleSheaf O G)).inv ≫
+      (PreservesLimitPair.iso f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G)).inv ≫
         f.inverseImage.map p.val ≫
-          f.adj.counit.app (moduleSheaf (inverseImageRingSheaf f O) N) :=
-  congrArg (fun m ↦ (PreservesLimitPair.iso f.inverseImage (moduleSheaf O F)
-    (moduleSheaf O G)).inv ≫ m) (f.adj.homEquiv_counit _ _ _)
+          f.adj.counit.app (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N) :=
+  congrArg (fun m ↦ (PreservesLimitPair.iso f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F)
+    (CategoryTheory.Sheaf.moduleSheaf O G)).inv ≫ m) (f.adj.homEquiv_counit _ _ _)
 
 /-- The value on a pair of local sections of the pairing into the direct image produced by the
 bijection of Tag 03D3: carry the pair through the unit of `f⁻¹ ⊣ f_*`, then through the direct
@@ -281,21 +281,21 @@ image of the given pairing. The unit is where this stops: for a
 `CategoryTheory.Sheaf.MorphismOfTopoi` the direct image has no description on sections, so neither
 has the transposed pairing. -/
 lemma pairingApp_inverseImageBilinearEquiv
-    (q : { q : moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
-          moduleSheaf (inverseImageRingSheaf f O) N //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj F) ⨯
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) ((inverseImageModules f O).obj G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O) N //
       IsBilinearPairing (inverseImageRingSheaf f O) q }) (U : Dᵒᵖ)
-    (a : (sectionsFunctor K U).obj (moduleSheaf O F))
-    (b : (sectionsFunctor K U).obj (moduleSheaf O G)) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor K U).obj (CategoryTheory.Sheaf.moduleSheaf O F))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor K U).obj (CategoryTheory.Sheaf.moduleSheaf O G)) :
     pairingApp O (inverseImageBilinearEquiv f O F G N q).val U a b =
-      (sectionsFunctor K U).map
+      (CategoryTheory.Sheaf.sectionsFunctor K U).map
           (f.pushforward.map
-            (prodComparison f.inverseImage (moduleSheaf O F) (moduleSheaf O G) ≫ q.val))
-        ((sectionsFunctor K U).map (f.adj.unit.app (moduleSheaf O F ⨯ moduleSheaf O G))
-          (Functor.prodObjMk a b)) :=
-  (congrArg (fun m ↦ (sectionsFunctor K U).map m (Functor.prodObjMk a b))
+            (prodComparison f.inverseImage (CategoryTheory.Sheaf.moduleSheaf O F) (CategoryTheory.Sheaf.moduleSheaf O G) ≫ q.val))
+        ((CategoryTheory.Sheaf.sectionsFunctor K U).map (f.adj.unit.app (CategoryTheory.Sheaf.moduleSheaf O F ⨯ CategoryTheory.Sheaf.moduleSheaf O G))
+          (CategoryTheory.Functor.prodObjMk a b)) :=
+  (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor K U).map m (CategoryTheory.Functor.prodObjMk a b))
       (inverseImageBilinearEquiv_apply_coe_eq_unit_comp f O F G N q)).trans
-    ((sectionsFunctor K U).map_comp_apply _ _ _)
+    ((CategoryTheory.Sheaf.sectionsFunctor K U).map_comp_apply _ _ _)
 
 end InverseImage
 

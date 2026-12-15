@@ -59,11 +59,13 @@ fibres having genus `g` is the same as `R¹f_*𝒪_X` being locally free of rank
 * [Stacks Project, Tag 0E78](https://stacks.math.columbia.edu/tag/0E78)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -139,3 +141,4 @@ theorem isSmoothOverIntegers_moduliStableCurves_and_moduliStableCurvesOfGenus :
 end AlgebraicGeometry
 
 end
+end Stacks

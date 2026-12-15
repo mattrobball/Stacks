@@ -25,19 +25,21 @@ ideal `𝔪` of `A` into the maximal ideal of `𝒪_{X,x}` when `x` lies over th
 
 noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.VanishingSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (V : VanishingSituation.{u})
 
 /-- **The map `A → 𝒪_{X,x}` is injective** for every point `x` of the source of the
 modification. -/
 theorem baseToStalk_injective (x : V.X) :
-    Function.Injective (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom := by
-  have : IsIntegral V.X := V.modification.source_isIntegral
+    Function.Injective (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom := by
+  have : AlgebraicGeometry.IsIntegral V.X := V.modification.source_isIntegral
   set η := genericPoint V.X
   have hη : η ∈ genericPoints V.X := by simp [η, genericPoints_eq_singleton]
   have hsp : η ⤳ x := genericPoint_specializes x
@@ -46,25 +48,25 @@ theorem baseToStalk_injective (x : V.X) :
   have hnat : V.base.presheaf.stalkSpecializes hfsp ≫ V.f.stalkMap η =
       V.f.stalkMap x ≫ V.X.presheaf.stalkSpecializes hsp :=
     V.f.stalkSpecializes_stalkMap η x hsp
-  have hstalk : StructureSheaf.toStalk V.A (V.f x) ≫
-      V.base.presheaf.stalkSpecializes hfsp = StructureSheaf.toStalk V.A (V.f η) :=
-    StructureSheaf.toStalk_stalkSpecializes hfsp
-  have hcomp : (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x) ≫
-      V.X.presheaf.stalkSpecializes hsp = StructureSheaf.toStalk V.A (V.f η) ≫
+  have hstalk : AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
+      V.base.presheaf.stalkSpecializes hfsp = AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f η) :=
+    AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes hfsp
+  have hcomp : (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x) ≫
+      V.X.presheaf.stalkSpecializes hsp = AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f η) ≫
         V.f.stalkMap η := by
-    calc _ = StructureSheaf.toStalk V.A (V.f x) ≫
+    calc _ = AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
           (V.f.stalkMap x ≫ V.X.presheaf.stalkSpecializes hsp) := Category.assoc _ _ _
-      _ = StructureSheaf.toStalk V.A (V.f x) ≫
+      _ = AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
           (V.base.presheaf.stalkSpecializes hfsp ≫ V.f.stalkMap η) :=
-            congrArg (fun k => StructureSheaf.toStalk V.A (V.f x) ≫ k) hnat.symm
-      _ = (StructureSheaf.toStalk V.A (V.f x) ≫
+            congrArg (fun k => AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ k) hnat.symm
+      _ = (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫
           V.base.presheaf.stalkSpecializes hfsp) ≫ V.f.stalkMap η := (Category.assoc _ _ _).symm
       _ = _ := congrArg (fun k => k ≫ V.f.stalkMap η) hstalk
-  have hloc : Function.Injective (StructureSheaf.toStalk V.A (V.f η)).hom := by
+  have hloc : Function.Injective (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f η)).hom := by
     let p : PrimeSpectrum V.A := V.f η
-    let _ : Algebra V.A (V.base.presheaf.stalk p) := (StructureSheaf.toStalk V.A p).hom.toAlgebra
+    let _ : Algebra V.A (V.base.presheaf.stalk p) := (AlgebraicGeometry.StructureSheaf.toStalk V.A p).hom.toAlgebra
     have : IsLocalization.AtPrime (V.base.presheaf.stalk p) p.asIdeal :=
-      StructureSheaf.IsLocalization.to_stalk V.A p
+      AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk V.A p
     exact IsLocalization.injective (V.base.presheaf.stalk p) p.asIdeal.primeCompl_le_nonZeroDivisors
   refine Function.Injective.of_comp (f := (V.X.presheaf.stalkSpecializes hsp).hom) ?_
   convert (ConcreteCategory.bijective_of_isIso (V.f.stalkMap η)).1.comp hloc using 1
@@ -74,13 +76,13 @@ theorem baseToStalk_injective (x : V.X) :
 source lying over the closed point. -/
 theorem baseToStalk_mem_maximalIdeal (x : V.X) (hx : V.f x = V.closedPoint)
     {a : V.A} (ha : a ∈ V.maximalIdeal) :
-    (StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom a ∈
+    (AlgebraicGeometry.StructureSheaf.toStalk V.A (V.f x) ≫ V.f.stalkMap x).hom a ∈
       IsLocalRing.maximalIdeal (V.X.presheaf.stalk x) := by
   let p : PrimeSpectrum V.A := V.f x
-  let _ : Algebra V.A (V.base.presheaf.stalk p) := (StructureSheaf.toStalk V.A p).hom.toAlgebra
+  let _ : Algebra V.A (V.base.presheaf.stalk p) := (AlgebraicGeometry.StructureSheaf.toStalk V.A p).hom.toAlgebra
   have : IsLocalization.AtPrime (V.base.presheaf.stalk p) p.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk V.A p
-  have hmem : (StructureSheaf.toStalk V.A p).hom a ∈
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk V.A p
+  have hmem : (AlgebraicGeometry.StructureSheaf.toStalk V.A p).hom a ∈
       IsLocalRing.maximalIdeal (V.base.presheaf.stalk p) := by
     refine (IsLocalization.AtPrime.to_map_mem_maximal_iff
       (V.base.presheaf.stalk p) p.asIdeal a).mpr ?_
@@ -88,3 +90,4 @@ theorem baseToStalk_mem_maximalIdeal (x : V.X) (hx : V.f x = V.closedPoint)
   exact map_nonunit (V.f.stalkMap x).hom _ hmem
 
 end AlgebraicGeometry.VanishingSituation
+end Stacks

@@ -20,8 +20,8 @@ universe uA uB uK uL v uK₁ uL₁ uA₁ uB₁
 
 namespace Stacks.EliminateRamification
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- The adic lifting property is preserved by isomorphisms of local ring maps. -/
 theorem formallySmoothNAdic_of_ringEquiv.{w}

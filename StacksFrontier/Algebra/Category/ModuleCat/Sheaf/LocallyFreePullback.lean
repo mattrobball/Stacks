@@ -39,6 +39,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-
 # Problem Description
@@ -330,3 +331,4 @@ theorem free_isLocallyFree {X : AlgebraicGeometry.RingedSpace.{u, u}} (I : Type 
   -- the restricted ringed space `X.restrict ⊤`, which is what `IsLocallyFree` requires.)
   exact fun _ ↦ ⟨⊤, trivial, I,
     ⟨RS.Modules.pullback_obj_free_iso (X.ofRestrict (⊤ : Opens X).isOpenEmbedding) I⟩⟩
+end Stacks

@@ -404,7 +404,7 @@ computing it on sections. -/
 theorem internalHomPre_eq_internalHomMapLeftNatTrans
     {F F' : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)} (c : F' ⟶ F) :
     internalHomPre O c = internalHomMapLeftNatTrans O c :=
-  conjugateEquiv_eq_of_homEquiv _ _ _ _
+  Root.CategoryTheory.conjugateEquiv_eq_of_homEquiv _ _ _ _
     (fun A H f => homEquiv_comp_sheafInternalHomMapLeft_right O c A H f)
 
 /-- The same identification at a fixed target: the component of the mate at `H` is
@@ -493,18 +493,18 @@ localization morphism `j_U : (Sh(C/U), O_U) ⟶ (Sh(C), O)` is a morphism of rin
 *not* induced by any morphism of sites in that direction, so every square built from a
 localization lives at this level and nowhere else. -/
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
 
 /-- The pullback of sheaves of modules along a morphism of ringed topoi between the topoi of two
 ringed sites. This is `Stacks.SheafOfModules.InternalHom.ringedSitePullback` with the morphism of
 ringed topoi supplied directly rather than read off a morphism of ringed sites. -/
-abbrev toposPullback (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y)) :
+abbrev toposPullback (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y)) :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
-  Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules (X := RingedSite.ringedTopos X)
-    (Y := RingedSite.ringedTopos Y) φ.toModulesHom
+  Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules (X := AlgebraicGeometry.RingedSite.ringedTopos X)
+    (Y := AlgebraicGeometry.RingedSite.ringedTopos Y) φ.toModulesHom
 
-variable (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+variable (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
   (F G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
 
 /-- The pullback of the evaluation morphism of `Hom_{O_Y}(F, G)` along a morphism of ringed
@@ -533,12 +533,12 @@ def toposPullbackInternalHomMap :
 /-- At the morphism of ringed topoi of a morphism of ringed sites, the pulled-back evaluation
 morphism of this section is the one of
 `StacksFrontier.CategoryTheory.Sites.Modules.InternalHomAndFlatness.InternalHomPullback`. -/
-theorem toposPullbackEvaluation_ringedToposHom (f : RingedSite.Hom X Y) :
+theorem toposPullbackEvaluation_ringedToposHom (f : AlgebraicGeometry.RingedSite.Hom X Y) :
     toposPullbackEvaluation f.ringedToposHom F G = pullbackEvaluation f F G := rfl
 
 /-- At the morphism of ringed topoi of a morphism of ringed sites, the canonical map of this
 section is the canonical map of Stacks 0GMX. -/
-theorem toposPullbackInternalHomMap_ringedToposHom (f : RingedSite.Hom X Y) :
+theorem toposPullbackInternalHomMap_ringedToposHom (f : AlgebraicGeometry.RingedSite.Hom X Y) :
     toposPullbackInternalHomMap f.ringedToposHom F G = pullbackInternalHomMap f F G := rfl
 
 /-- **Stacks 0GMX for a morphism of ringed topoi**: the canonical map is compatible with
@@ -613,7 +613,7 @@ the pullback preserves colimits because it is a left adjoint, and it preserves f
 exactly when `f` is flat, which is what makes the second composite continuous as well — so a
 natural transformation that is invertible at the structure sheaf is invertible at `F`. -/
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 section FirstVariableFunctor
 
@@ -876,8 +876,8 @@ section UnitSource
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   (O : Sheaf J CommRingCat.{u})
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
 
 /-- **Internal Hom out of the structure sheaf is the identity functor**, the clause of
 Stacks 03EM that says a local map `O|_U ⟶ G|_U` is its value at the unit section.
@@ -892,7 +892,7 @@ def internalHomSecondFunctorUnitIso :
     internalHomSecondFunctor J O (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O)) ≅
       𝟭 _ :=
   (ihomIsoInternalHomSecondFunctor O _).symm ≪≫
-    MonoidalClosed.internalHom.mapIso (_root_.SheafOfModules.unitIso O).op ≪≫
+    MonoidalClosed.internalHom.mapIso (unitIso O).op ≪≫
       MonoidalClosed.unitNatIso.symm
 
 end UnitSource
@@ -971,8 +971,8 @@ end AbstractColimits
 
 section ToposFlat
 
-variable {X Y : RingedSite.{u, u, u}}
-  (φ : RingedToposHom (RingedSite.ringedTopos X) (RingedSite.ringedTopos Y))
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
+  (φ : AlgebraicGeometry.RingedToposHom (AlgebraicGeometry.RingedSite.ringedTopos X) (AlgebraicGeometry.RingedSite.ringedTopos Y))
   (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
 
 /-- The comparison of Stacks 03EL is natural in its second variable, read with the curried
@@ -1105,7 +1105,7 @@ end ToposFlat
 
 section RingedSiteFlat
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   (G : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J)) Y.O))
 
 /-- **The canonical maps of Stacks 0GMX are functorial in the first variable.** For a morphism
@@ -1205,7 +1205,7 @@ theorem isIso_pullbackInternalHomMap
   have := preservesFiniteColimits_internalHomFirstMate X.O ((ringedSitePullback f).obj G)
   have := preservesFiniteColimits_internalHomFirstMate Y.O G
   have hsize : Limits.PreservesColimitsOfSize.{0, 0} (ringedSitePullback f) :=
-    (RingedToposHom.pullbackAdjPushforwardModules
+    (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       f.ringedToposHom).leftAdjoint_preservesColimits
   have hcol : Limits.PreservesFiniteColimits (ringedSitePullback f) := inferInstance
   have hop : Limits.PreservesFiniteColimits (ringedSitePullback f).op :=

@@ -51,11 +51,13 @@ Supporting constructions:
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u w
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 variable {X : TopCat.{w}}
 
@@ -353,3 +355,4 @@ noncomputable def additionGroupEquivSectionwiseGroup :
         ((SectionwiseGroup.toAdditionGroup P G).group_eq U (G.group U) fun _ _ => rfl).symm)
 
 end TopCat.Presheaf
+end Stacks

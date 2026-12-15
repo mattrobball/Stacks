@@ -80,23 +80,25 @@ sites is taken concretely; each identification instantiates a generic lemma.
 * [Stacks Project, Tag 00XT](https://stacks.math.columbia.edu/tag/00XT)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.BigEtaleSpaceSite.hasLeftDerivedFunctor_pullbackOnHomotopy_composite
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] bigEtaleSections_additive smallEtaleGlobalSections_additive
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S) (X : T.Spaces)
 
 /-! ### The unit of `π_X^* ⊣ π_{X,*}` -/
 
@@ -297,3 +299,4 @@ def moduleOverXSmallEtaleCohomologyIsoAt
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

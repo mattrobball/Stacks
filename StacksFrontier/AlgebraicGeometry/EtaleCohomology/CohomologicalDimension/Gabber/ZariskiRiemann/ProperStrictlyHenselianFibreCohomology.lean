@@ -81,7 +81,7 @@ def sheafHIsoGeometricClosedFibreOfIsProper (G : Sheaf Y.smallEtaleTopology AddC
   ((Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH.{0, u, u + 1}
       Y.smallEtaleTopology q).app G).symm ≪≫
     (smallEtaleHigherDirectImageStalkIsoCohomologyClosedPoint f x hx G q).symm ≪≫
-    (GrothendieckTopology.Point.sheafFiberUliftIso.{u, u + 1} (pointSmallEtale x)
+    (CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftIso.{u, u + 1} (pointSmallEtale x)
       (((etaleAbelianDirectImage.{u, 0} f).rightDerived q).obj G)).symm ≪≫
     etaleAbelianSheafFiberRightDerivedDirectImageIsoOfIsProper f x G hG q
 

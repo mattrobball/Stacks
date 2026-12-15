@@ -29,16 +29,18 @@ on the scheme `X`, `AlgebraicGeometry.Space.isInvertibleModule_baseChangeModule`
 * [Stacks Project, Tag 0D2P](https://stacks.math.columbia.edu/tag/0D2P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -70,12 +72,12 @@ theorem isRelativelyAmple_of_baseChange_etale_of_isRepresentable
     (hLinv : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O)).property L)
-    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
+    (U₀ V₀ : BigFppfOver B S hS) (hU₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U₀))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀))
     (eU : U.obj ≅ yoneda.obj U₀) (eV : V.obj ≅ yoneda.obj V₀)
     (h₀ : V₀ ⟶ U₀) (hg : g.hom ≫ eU.hom = eV.hom ≫ yoneda.map h₀)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h₀))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map h₀))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h₀))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₀))
     (hX : X.obj.IsRepresentable)
     (hN : IsRelativelyAmple B S hS f' ((modulePullback B S hS pr).obj L)) :
     IsRelativelyAmple B S hS f L := by
@@ -105,10 +107,10 @@ theorem isRelativelyAmple_of_baseChange_etale_of_isRepresentable
   have := hNinv
   have := hU₀
   have := hV₀
-  have : Flat ((BigFppfOver.toScheme B S hS).map h₀) := inferInstance
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h₀) := inferInstance
   have hcov : Presieve.ofArrows (fun _ : PUnit.{u + 1} => (BigFppfOver.toScheme B S hS).obj V₀)
       (fun _ => (BigFppfOver.toScheme B S hS).map h₀) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U₀) := by
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U₀) := by
     rw [Presieve.ofArrows_pUnit]
     exact ((BigFppfOver.toScheme B S hS).map h₀).singleton_mem_fpqcPrecoverage
   refine ⟨hMinv, ?_⟩
@@ -120,3 +122,4 @@ theorem isRelativelyAmple_of_baseChange_etale_of_isRepresentable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

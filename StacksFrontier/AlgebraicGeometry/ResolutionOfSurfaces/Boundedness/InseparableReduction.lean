@@ -45,13 +45,15 @@ attribute is attached to it.
 * [Stacks Project, Tag 0B4U](https://stacks.math.columbia.edu/tag/0B4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 /-- **`p`-th powers of a purely inseparable extension of degree `p` lie in the base.** For a
 normal domain `A` of characteristic `p` and a domain `B` integral over `A`, with fraction fields
@@ -144,9 +146,9 @@ theorem isReductionToRationalSingularitiesPossible_of_frobenius (R B : Type u) [
   have hdimB : ringKrullDim B = 2 := (Algebra.IsIntegral.ringKrullDim_eq R B).symm.trans hdim
   obtain ⟨N, hN⟩ := exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdimB hcB
   refine ⟨N, fun Y _ g hg => ?_⟩
-  have : IsIntegral Y := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hg.source_isIntegral
   obtain ⟨Y', X', g', f', π, q, _, _, hg', hf', _, _, hcomm, hq⟩ := hdom Y g hg
-  have : IsIntegral Y' := hg'.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y' := hg'.source_isIntegral
   have hqmod : IsModification q := by
     subst hq
     exact isModification_of_comp hg hg'
@@ -186,7 +188,7 @@ theorem isReductionToRationalSingularitiesPossible_of_isPurelyInseparable_of_fro
     (exists_algebraMap_eq_pow_of_isPurelyInseparable R B p h) hrat hdom
 
 /-- An extension of prime degree has no intermediate fields besides its two ends. -/
-theorem _root_.IntermediateField.eq_bot_or_eq_top_of_finrank_prime {K L : Type*} [Field K] [Field L]
+theorem _root_.Stacks.IntermediateField.eq_bot_or_eq_top_of_finrank_prime {K L : Type*} [Field K] [Field L]
     [Algebra K L] (hp : (Module.finrank K L).Prime) (M : IntermediateField K L) :
     M = ⊥ ∨ M = ⊤ := by
   have : FiniteDimensional K L := Module.finite_of_finrank_pos hp.pos
@@ -237,3 +239,4 @@ theorem isReductionToRationalSingularitiesPossible_integralClosure_of_frobenius 
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

@@ -61,6 +61,7 @@ The step from fibres to stalks is carried as the explicit hypothesis
 * [Stacks Project, Tag 0BCC](https://stacks.math.columbia.edu/tag/0BCC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -70,7 +71,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -94,8 +95,9 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- **The fibre-to-stalk step of the proof of Stacks 0DLC**, as a proposition: a pseudo-coherent
@@ -143,7 +145,7 @@ condition read through `AlgebraicGeometry.Space.hasNoNegativeExtAt_iff_of_dual`;
 `AlgebraicGeometry.Space.subsingleton_pull_hom_structureObject_shift`. -/
 theorem negativeExtVanishesOfFibres_of_quasiCompact_of_quasiSeparated
     (h0DKY : RelativeDerivedHomDualExists B S hS) (hLE : FieldFibreDualVanishingIsLE B S hS)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hqc : IsQuasiCompactSpace B S hS Y.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (hp : IsProper B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
     (K E : derivedModules B S hS X)
@@ -176,7 +178,7 @@ Stacks 08JA and 0D6H (`AlgebraicGeometry.Space.homShiftEquivOfPushforwardSheafHo
 further base change, which the source's construction of `L` provides and which
 `AlgebraicGeometry.Space.RelativeDerivedHomDualExists` does not record. -/
 def RelativeDerivedHomDualExistsNatural : Prop :=
-  ∀ (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
+  ∀ (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
     IsQuasiCompactSpace B S hS Y.obj → IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
     IsProper B S hS f.hom →
     ∀ (hflat : IsFlat B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
@@ -193,3 +195,4 @@ def RelativeDerivedHomDualExistsNatural : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

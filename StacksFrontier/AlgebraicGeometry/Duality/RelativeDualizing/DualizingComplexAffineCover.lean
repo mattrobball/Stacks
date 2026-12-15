@@ -102,9 +102,9 @@ def tildeRestrictDerivedIso :
   letI : PreservesFiniteLimits (Scheme.Modules.restrictFunctor (Spec.map φ)) :=
     Stacks.DerivedQCoh.preservesFiniteLimits_restrictFunctor _
   letI : PreservesFiniteColimits (Scheme.Modules.restrictFunctor (Spec.map φ)) := inferInstance
-  Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
-    Functor.mapDerivedCategoryCongr (tildeRestrictIso φ) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _) ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCongr (tildeRestrictIso φ) ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl _)).symm
 
 end Stacks.AffineTilde
 

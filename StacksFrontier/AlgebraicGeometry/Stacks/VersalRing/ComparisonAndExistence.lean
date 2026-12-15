@@ -10,9 +10,10 @@ and a versal ring exists once the predeformation category is a deformation categ
 finite-dimensional tangent space.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -802,3 +803,4 @@ theorem exists_isVersal_ofPredeformation_eq_of_affineOpenPresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

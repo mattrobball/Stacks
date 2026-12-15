@@ -57,36 +57,36 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 /-- The direct image `π_* 𝒪_L(i)` along the cone projection of the truncation algebra, as a
 sheaf of `𝒪_P`-modules. -/
 abbrev twistPushforward (i : ℤ) : (AlgebraicGeometry.Proj 𝒜).Modules :=
-  (Scheme.Modules.pushforward (pi 𝒜)).obj (twistingSheaf (grading 𝒜) i)
+  (Scheme.Modules.pushforward (ProjAndSpecTruncation.pi 𝒜)).obj (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i)
 
 /-! ### The inclusion on sections -/
 
 /-- For `m ≥ i`, the inclusion `Γ(D₊(f), 𝒪_P(m)) → Γ(D₊(ψ f), 𝒪_L(i))`: the inclusion
 `(A[1/f])_m → (B[1/ψ f])_i` of `Stacks.Truncation.twistPieceIncl`, read on sections. -/
 def twistLift {i m : ℤ} (him : i ≤ m) {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) →+
-      (twistingSheaf (grading 𝒜) i).val.obj
-        (op (ProjectiveSpectrum.basicOpen (grading 𝒜) (psi 𝒜 f))) :=
-  (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (grading 𝒜) ((psi 𝒜).map_mem hf)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) →+
+      (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.obj
+        (op (ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f))) :=
+  (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (Truncation.grading 𝒜) ((psi 𝒜).map_mem hf)
       hd i).symm.toAddMonoidHom.comp
     ((twistPieceIncl 𝒜 hf hd him).comp
       (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd m).toAddMonoidHom)
 
 /-- The sections of `𝒪_L(i)` over `D₊(ψ f)`, read in `A[1/f]`. -/
 def twistSectionsToLocalization (i : ℤ) {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (twistingSheaf (grading 𝒜) i).val.obj
-        (op (ProjectiveSpectrum.basicOpen (grading 𝒜) (psi 𝒜 f))) →+ Localization.Away f :=
+    (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.obj
+        (op (ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f))) →+ Localization.Away f :=
   (twistPieceToLocalization 𝒜 hf i).comp
-    (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (grading 𝒜) ((psi 𝒜).map_mem hf)
+    (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (Truncation.grading 𝒜) ((psi 𝒜).map_mem hf)
       hd i).toAddMonoidHom
 
 /-- `twistSectionsToLocalization` is `locToLocalization` of the standard-open description. -/
 theorem twistSectionsToLocalization_apply (i : ℤ) {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (x : (twistingSheaf (grading 𝒜) i).val.obj
-        (op (ProjectiveSpectrum.basicOpen (grading 𝒜) (psi 𝒜 f)))) :
+    (x : (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.obj
+        (op (ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f)))) :
     twistSectionsToLocalization 𝒜 i hf hd x =
       locToLocalization 𝒜 ((Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading
-        (grading 𝒜) ((psi 𝒜).map_mem hf) hd i x : LocalizedModule.Away (psi 𝒜 f) _)) :=
+        (Truncation.grading 𝒜) ((psi 𝒜).map_mem hf) hd i x : LocalizedModule.Away (psi 𝒜 f) _)) :=
   rfl
 
 /-- **The sections of `𝒪_L(i)` over `D₊(ψ f)` embed in `A[1/f]`.** -/
@@ -98,7 +98,7 @@ theorem twistSectionsToLocalization_injective (i : ℤ) {d : ℕ} (hf : f ∈ �
 it starts from. -/
 @[simp] theorem twistSectionsToLocalization_twistLift {i m : ℤ} (him : i ≤ m) {d : ℕ}
     (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     twistSectionsToLocalization 𝒜 i hf hd (twistLift 𝒜 him hf hd s) =
       ((Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd m s :
         LocalizedModule.Away f A) : Localization.Away f) := by
@@ -109,16 +109,16 @@ it starts from. -/
 /-- **`twistLift` is semilinear for `HomogeneousLocalization.Away.map ψ f`.** -/
 theorem twistLift_smul {i m : ℤ} (him : i ≤ m) {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (r : HomogeneousLocalization.Away 𝒜 f)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     twistLift 𝒜 him hf hd ((ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom r • s) =
-      (ProjectiveSpectrum.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+      (ProjectiveSpectrum.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
           (HomogeneousLocalization.Away.map (psi 𝒜) f r) • twistLift 𝒜 him hf hd s := by
   refine twistSectionsToLocalization_injective 𝒜 i hf hd ?_
   have h1 := twistSectionsToLocalization_twistLift 𝒜 him hf hd
     ((ProjectiveSpectrum.Proj.awayToSection 𝒜 f).hom r • s)
   have h2 := twistSectionsToLocalization_twistLift 𝒜 him hf hd s
   have h3 := Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading_smul 𝒜 hf hd m r s
-  have h4 := Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading_smul (grading 𝒜)
+  have h4 := Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading_smul (Truncation.grading 𝒜)
     ((psi 𝒜).map_mem hf) hd i (HomogeneousLocalization.Away.map (psi 𝒜) f r)
     (twistLift 𝒜 him hf hd s)
   have h5 := awayToLocalization_map_psi 𝒜 d hf r
@@ -138,17 +138,17 @@ attribute [local instance] Stacks.AlgebraicGeometry.ProjConeTwist.instTwistSecti
 /-- The local inclusion `Γ(D₊(f), 𝒪_P(m)) → Γ(D₊(f), π_* 𝒪_L(i))`, for `m ≥ i`, as an additive
 map: `twistLift` followed by the transport along `π⁻¹(D₊(f)) = D₊(ψ f)`. -/
 def twistPushforwardAddHom (i m : ℤ) (him : i ≤ m) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) →+
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) →+
       (twistPushforward 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f)) :=
-  ((twistingSheaf (grading 𝒜) i).val.map
+  ((ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
     (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op).hom.toAddMonoidHom.comp
       (twistLift 𝒜 him hf hd)
 
 /-- `twistPushforwardAddHom` is `twistLift` followed by the transport. -/
 theorem twistPushforwardAddHom_apply (i m : ℤ) (him : i ≤ m) (d : ℕ) (hf : f ∈ 𝒜 d)
-    (hd : 0 < d) (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (hd : 0 < d) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     twistPushforwardAddHom 𝒜 i m him d hf hd s =
-      (twistingSheaf (grading 𝒜) i).val.map
+      (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
         (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op (twistLift 𝒜 him hf hd s) :=
   rfl
 
@@ -158,14 +158,14 @@ modules over the sections of `𝒪_P` on `D₊(f)`: `twistLift` followed by the 
 @[stacks 0EKF "the inclusion O_P(m) to pi_* O_L(i), m ≥ i, over one standard open D+(f), as a \
 map of modules over the sections of O_P there"]
 def twistPushforwardApp (i m : ℤ) (him : i ≤ m) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
-    (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) ⟶
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)) ⟶
       (twistPushforward 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f)) := by
   letI iN : Module (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))
       ((twistPushforward 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :=
     ((twistPushforward 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))).isModule
-  let L : ((twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →ₗ[
+  let L : ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) →ₗ[
       (((ProjectiveSpectrum.Proj.structureSheaf 𝒜).obj ⋙
         forget₂ CommRingCat.{u} RingCat.{u}).obj
         (op (ProjectiveSpectrum.basicOpen 𝒜 f)))]
@@ -176,22 +176,22 @@ def twistPushforwardApp (i m : ℤ) (him : i ≤ m) (d : ℕ) (hf : f ∈ 𝒜 d
         intro r s
         obtain ⟨a, rfl⟩ := awayToSection_surjective 𝒜 hf hd r
         have h1 := twistLift_smul 𝒜 him hf hd a s
-        have h2 := (twistingSheaf (grading 𝒜) i).val.map_smul
+        have h2 := (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map_smul
           (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-          ((ProjectiveSpectrum.Proj.awayToSection (grading 𝒜) (psi 𝒜 f)).hom
+          ((ProjectiveSpectrum.Proj.awayToSection (Truncation.grading 𝒜) (psi 𝒜 f)).hom
             (HomogeneousLocalization.Away.map (psi 𝒜) f a)) (twistLift 𝒜 him hf hd s)
         have h3 := awayToSection_pi_app 𝒜 d hf hd a
         refine (twistPushforwardAddHom_apply 𝒜 i m him d hf hd _).trans ?_
-        refine (congrArg (fun z => (twistingSheaf (grading 𝒜) i).val.map
+        refine (congrArg (fun z => (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
           (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op z) h1).trans ?_
         refine h2.trans ?_
         refine (congrArg (fun z : ((sheafCompose (Opens.grothendieckTopology
-            (ProjectiveSpectrum.top (grading 𝒜))) (forget₂ CommRingCat.{u} RingCat.{u})).obj
-              (ProjectiveSpectrum.Proj.structureSheaf (grading 𝒜))).obj.obj
-                (op (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)) =>
-          z • @id ((twistingSheaf (grading 𝒜) i).val.obj
-                (op (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)))
-            ((twistingSheaf (grading 𝒜) i).val.map
+            (ProjectiveSpectrum.top (Truncation.grading 𝒜))) (forget₂ CommRingCat.{u} RingCat.{u})).obj
+              (ProjectiveSpectrum.Proj.structureSheaf (Truncation.grading 𝒜))).obj.obj
+                (op (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)) =>
+          z • @id ((ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.obj
+                (op (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)))
+            ((ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
               (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op (twistLift 𝒜 him hf hd s)))
           h3).trans ?_
         rfl }
@@ -199,7 +199,7 @@ def twistPushforwardApp (i m : ℤ) (him : i ≤ m) (d : ℕ) (hf : f ∈ 𝒜 d
 
 /-- The components of the local map. -/
 theorem twistPushforwardApp_apply (i m : ℤ) (him : i ≤ m) (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (twistPushforwardApp 𝒜 i m him d hf hd).hom s = twistPushforwardAddHom 𝒜 i m him d hf hd s :=
   rfl
 
@@ -209,34 +209,34 @@ theorem twistPushforwardApp_apply (i m : ℤ) (him : i ≤ m) (d : ℕ) (hf : f 
 theorem twistLift_restrict {i m : ℤ} (him : i ≤ m) {d e : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (hg : g ∈ 𝒜 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    twistLift 𝒜 him hg he ((twistingSheaf 𝒜 m).val.map (homOfLE hfg).op s) =
-      (twistingSheaf (grading 𝒜) i).val.map
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    twistLift 𝒜 him hg he ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.map (homOfLE hfg).op s) =
+      (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
         (homOfLE (basicOpen_psi_le 𝒜 hf hd hg he hfg)).op (twistLift 𝒜 him hf hd s) := by
   refine twistSectionsToLocalization_injective 𝒜 i hg he ?_
   have h1 := twistSectionsToLocalization_twistLift 𝒜 him hg he
-    ((twistingSheaf 𝒜 m).val.map (homOfLE hfg).op s)
+    ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.map (homOfLE hfg).op s)
   have h2 := Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading_map_homOfLE 𝒜
     hf hd hg he hfg m s
   have h3 := ProjectiveSpectrum.localizedMap_eq_localizedRingMap 𝒜
-    (twistGrading (S := A) 𝒜 m) f g ⟨d, hd, hf⟩ ⟨e, he, hg⟩ hfg
+    (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 m) f g ⟨d, hd, hf⟩ ⟨e, he, hg⟩ hfg
     ((Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd m s :
       LocalizedModule.Away f A))
   have h4 := twistSectionsToLocalization_apply 𝒜 i hg he
-    ((twistingSheaf (grading 𝒜) i).val.map
+    ((ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
       (homOfLE (basicOpen_psi_le 𝒜 hf hd hg he hfg)).op (twistLift 𝒜 him hf hd s))
   have h5 := Stacks.ProjectiveCohomology.coe_sectionsTwistEquivAwayGrading_map_homOfLE
-    (grading 𝒜) ((psi 𝒜).map_mem hf) hd ((psi 𝒜).map_mem hg) he
+    (Truncation.grading 𝒜) ((psi 𝒜).map_mem hf) hd ((psi 𝒜).map_mem hg) he
     (basicOpen_psi_le 𝒜 hf hd hg he hfg) i (twistLift 𝒜 him hf hd s)
-  have h6 := ProjectiveSpectrum.localizedMap_eq_localizedRingMap (grading 𝒜)
-    (twistGrading (S := TruncationRing 𝒜) (grading 𝒜) i) (psi 𝒜 f) (psi 𝒜 g)
+  have h6 := ProjectiveSpectrum.localizedMap_eq_localizedRingMap (Truncation.grading 𝒜)
+    (ProjectiveSpectrum.Proj.twistGrading (S := TruncationRing 𝒜) (Truncation.grading 𝒜) i) (psi 𝒜 f) (psi 𝒜 g)
     (exists_psi_mem 𝒜 hf hd) (exists_psi_mem 𝒜 hg he) (basicOpen_psi_le 𝒜 hf hd hg he hfg)
-    ((Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (grading 𝒜)
+    ((Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (Truncation.grading 𝒜)
       ((psi 𝒜).map_mem hf) hd i (twistLift 𝒜 him hf hd s) :
         LocalizedModule.Away (psi 𝒜 f) (TruncationRing 𝒜)))
   have h7 := locToLocalization_localizedRingMap 𝒜 ⟨d, hd, hf⟩ ⟨e, he, hg⟩
     (exists_psi_mem 𝒜 hf hd) (exists_psi_mem 𝒜 hg he) hfg (basicOpen_psi_le 𝒜 hf hd hg he hfg)
-    ((Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (grading 𝒜)
+    ((Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (Truncation.grading 𝒜)
       ((psi 𝒜).map_mem hf) hd i (twistLift 𝒜 him hf hd s) :
         LocalizedModule.Away (psi 𝒜 f) (TruncationRing 𝒜)))
   have h8 := twistSectionsToLocalization_twistLift 𝒜 him hf hd s
@@ -263,30 +263,30 @@ restriction between two standard opens"]
 theorem twistPushforwardApp_restrict (i m : ℤ) (him : i ≤ m) {d e : ℕ} (hf : f ∈ 𝒜 d)
     (hd : 0 < d) (hg : g ∈ 𝒜 e) (he : 0 < e)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f)
-    (s : (twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     (twistPushforwardApp 𝒜 i m him e hg he).hom
-        ((twistingSheaf 𝒜 m).val.map (homOfLE hfg).op s) =
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.map (homOfLE hfg).op s) =
       (twistPushforward 𝒜 i).val.map (homOfLE hfg).op
         ((twistPushforwardApp 𝒜 i m him d hf hd).hom s) := by
-  have hL := (twistingSheaf (grading 𝒜) i).val.map_comp_apply
+  have hL := (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map_comp_apply
     (homOfLE (basicOpen_psi_le 𝒜 hf hd hg he hfg)).op
     (eqToHom (pi_preimage_basicOpen 𝒜 g e hg he)).op (twistLift 𝒜 him hf hd s)
-  have hR := (twistingSheaf (grading 𝒜) i).val.map_comp_apply
+  have hR := (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map_comp_apply
     (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op
-    ((TopologicalSpace.Opens.map (pi 𝒜).base).map (homOfLE hfg)).op (twistLift 𝒜 him hf hd s)
+    ((TopologicalSpace.Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hfg)).op (twistLift 𝒜 him hf hd s)
   refine (twistPushforwardApp_apply 𝒜 i m him e hg he _).trans ?_
   refine (twistPushforwardAddHom_apply 𝒜 i m him e hg he _).trans ?_
-  refine (congrArg (fun z => (twistingSheaf (grading 𝒜) i).val.map
+  refine (congrArg (fun z => (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
     (eqToHom (pi_preimage_basicOpen 𝒜 g e hg he)).op z)
     (twistLift_restrict 𝒜 him hf hd hg he hfg s)).trans ?_
   refine hL.symm.trans ?_
-  refine Eq.trans ?_ (pushforward_map_eq (pi 𝒜) (twistingSheaf (grading 𝒜) i) hfg _).symm
-  refine Eq.trans ?_ (congrArg (fun z => (twistingSheaf (grading 𝒜) i).val.map
-    ((TopologicalSpace.Opens.map (pi 𝒜).base).map (homOfLE hfg)).op z)
+  refine Eq.trans ?_ (pushforward_map_eq (ProjAndSpecTruncation.pi 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i) hfg _).symm
+  refine Eq.trans ?_ (congrArg (fun z => (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
+    ((TopologicalSpace.Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE hfg)).op z)
     ((twistPushforwardApp_apply 𝒜 i m him d hf hd s).trans
       (twistPushforwardAddHom_apply 𝒜 i m him d hf hd s))).symm
   refine Eq.trans ?_ hR
-  exact congrArg (fun φ => (twistingSheaf (grading 𝒜) i).val.map φ (twistLift 𝒜 him hf hd s))
+  exact congrArg (fun φ => (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map φ (twistLift 𝒜 him hf hd s))
     (Subsingleton.elim _ _)
 
 end Stacks.AlgebraicGeometry.ProjAndSpecTwistPushforward

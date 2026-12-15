@@ -51,15 +51,17 @@ does not use invertibility, so it is defined for an arbitrary module sheaf.
 * [Stacks Project, Tag 0ENB](https://stacks.math.columbia.edu/tag/0ENB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Sheafification of presheaves of abelian groups on the small étale site of `F`, in a universe
@@ -182,3 +184,4 @@ noncomputable abbrev IsRegularMeromorphicSection (hF : IsAlgebraicSpace B S hS F
 end AlgebraicGeometry.Space
 
 end
+end Stacks

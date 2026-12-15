@@ -72,15 +72,17 @@ restriction.
 * [Stacks Project, Tag 03D8](https://stacks.math.columbia.edu/tag/03D8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (f : X ⟶ Y)
 
 /-! ### The base change of an open of `Y` is its preimage -/
@@ -112,7 +114,7 @@ public noncomputable def restrictHom (V : Y.Opens) :
 public theorem restrictHom_comp (V : Y.Opens) :
     restrictHom B hX hY f V ≫ (opensObj B Y hY V).hom
       = (opensObj B X hX (f ⁻¹ᵁ V)).hom ≫ siteHom B hX hY f :=
-  ObjectProperty.hom_ext _ (morphismRestrict_ι f V)
+  ObjectProperty.hom_ext _ (AlgebraicGeometry.morphismRestrict_ι f V)
 
 /-- **The preimage of an open of `Y` maps to its base change.**  Over `X`, the preimage
 `f⁻¹(V)` carries the two morphisms `f ∣_ V` and the open immersion, which agree over `Y`, hence
@@ -151,7 +153,7 @@ public theorem range_baseChangeOpensObj_le (V : Y.Opens) :
       (fun k : (pullback (opensObj B Y hY V).hom (siteHom B hX hY f)).obj ⟶ Y => k.base z) hc
   have hmem : V.ι.base ((pullback.fst (opensObj B Y hY V).hom (siteHom B hX hY f)).hom.base z)
       ∈ (V : Set Y) := by
-    rw [← Scheme.Opens.range_ι V]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι V]
     exact Set.mem_range_self _
   change f.base ((pullback.snd (opensObj B Y hY V).hom (siteHom B hX hY f)).hom.base z)
     ∈ (V : Set Y)
@@ -220,32 +222,32 @@ public theorem comparisonComp_opensBaseChangeIso :
   ext : 2
   funext V
   change (structureMap B Y hY).hom.app V ≫
-      (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+      (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map
             (pullback.fst (opensObj B Y hY V.unop).hom (siteHom B hX hY f))).op ≫
         (structureSheaf B X hX).obj.map
           ((opensBaseChangeHom B hX hY f V.unop)).op =
     (f.toRingCatSheafHom).hom.app V ≫
       (structureMap B X hX).hom.app (op ((Opens.map f.base).obj V.unop))
-  have hcomb : (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+  have hcomb : (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map
             (pullback.fst (opensObj B Y hY V.unop).hom (siteHom B hX hY f))).op ≫
         (structureSheaf B X hX).obj.map ((opensBaseChangeHom B hX hY f V.unop)).op
-      = (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
+      = (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map
           (B.inclusion.map (restrictHom B hX hY f V.unop)).op :=
-    ((Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
+    ((AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
       (congrArg
         (fun k : B.obj (contains_opens B hX (f ⁻¹ᵁ V.unop)) ⟶ B.obj (contains_opens B hY V.unop)
-          => (Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map (B.inclusion.map k).op)
+          => (AlgebraicGeometry.Scheme.Γ ⋙ forget₂ CommRingCat RingCat.{u}).map (B.inclusion.map k).op)
         (opensBaseChangeHom_left_comp_fst B hX hY f V.unop))
   refine Eq.trans (congrArg (fun k => (structureMap B Y hY).hom.app V ≫ k) hcomb) ?_
   have key := Scheme.Opens.topIso_inv_appTop_of_comp f V.unop (f ∣_ V.unop)
-    (morphismRestrict_ι f V.unop)
-  change (forget₂ CommRingCat RingCat.{u}).map (Scheme.Opens.topIso (X := Y) V.unop).inv ≫
+    (AlgebraicGeometry.morphismRestrict_ι f V.unop)
+  change (forget₂ CommRingCat RingCat.{u}).map (AlgebraicGeometry.Scheme.Opens.topIso (X := Y) V.unop).inv ≫
       (forget₂ CommRingCat RingCat.{u}).map (f ∣_ V.unop).appTop =
     (forget₂ CommRingCat RingCat.{u}).map (f.app V.unop) ≫
       (forget₂ CommRingCat RingCat.{u}).map
-        (Scheme.Opens.topIso (X := X) ((Opens.map f.base).obj V.unop)).inv
+        (AlgebraicGeometry.Scheme.Opens.topIso (X := X) ((Opens.map f.base).obj V.unop)).inv
   exact ((forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
     ((congrArg (forget₂ CommRingCat RingCat.{u}).map key).trans
       ((forget₂ CommRingCat RingCat.{u}).map_comp _ _))
@@ -278,7 +280,7 @@ the *identity reading* of `𝓕 ↦ 𝓕^a` and is a tautology about `𝟭`; it 
 here made this enumeration a false completeness claim.) -/
 @[stacks 03FH "part (2), for the morphism of big fppf sites f_big of Stacks 070R"]
 public noncomputable def associatedModuleBigPullbackIso :
-    Scheme.Modules.pullback f ⋙ associatedModule B X hX ≅
+    AlgebraicGeometry.Scheme.Modules.pullback f ⋙ associatedModule B X hX ≅
       associatedModule B Y hY ⋙
         SheafOfModules.pullback.{u} (structureComparison B hX hY f) :=
   associatedModulePullbackIsoOfSquare B hX hY f (baseChange B hX hY f)
@@ -288,7 +290,7 @@ public noncomputable def associatedModuleBigPullbackIso :
 /-- **Stacks 03FH, part (2), at one module**: `(f^*𝓕)^a ≅ f_{big}^*(𝓕^a)`. -/
 @[stacks 03FH "part (2) at one module, for the morphism of big fppf sites f_big"]
 public noncomputable def associatedModuleBigObjPullbackIso (𝓕 : Y.Modules) :
-    (associatedModule B X hX).obj ((Scheme.Modules.pullback f).obj 𝓕) ≅
+    (associatedModule B X hX).obj ((AlgebraicGeometry.Scheme.Modules.pullback f).obj 𝓕) ≅
       (SheafOfModules.pullback.{u} (structureComparison B hX hY f)).obj
         ((associatedModule B Y hY).obj 𝓕) :=
   (associatedModuleBigPullbackIso B hX hY f).app 𝓕
@@ -296,3 +298,4 @@ public noncomputable def associatedModuleBigObjPullbackIso (𝓕 : Y.Modules) :
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

@@ -28,11 +28,13 @@ equivalence; this is the form of Stacks 04Z7 for the explicit 2-fibre product of
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory.Limits.CategoricalPullback
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -104,7 +106,7 @@ theorem essSurj_diagonal [G.Full] [G.Faithful] : (diagonal G).EssSurj where
     have : IsIso (G.map (G.preimage t.iso.hom)) := by
       rw [G.map_preimage]; infer_instance
     have : IsIso (G.preimage t.iso.hom) := isIso_of_fully_faithful G _
-    exact ⟨t.fst, ⟨mkIso (Iso.refl _) (asIso (G.preimage t.iso.hom)) (by simp)⟩⟩
+    exact ⟨t.fst, ⟨CategoricalPullback.mkIso (Iso.refl _) (asIso (G.preimage t.iso.hom)) (by simp)⟩⟩
 
 /-- If `E` is a groupoid and the diagonal of `G : C ⥤ E` is essentially surjective, then `G` is
 full. -/
@@ -132,3 +134,4 @@ end Diagonal
 end CategoryTheory.Limits.CategoricalPullback
 
 end
+end Stacks

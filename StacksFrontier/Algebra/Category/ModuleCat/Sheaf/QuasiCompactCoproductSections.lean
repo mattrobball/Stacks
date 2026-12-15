@@ -62,7 +62,7 @@ variable {X : TopCat.{u}} (R : Sheaf (Opens.grothendieckTopology X) RingCat.{w})
 family of it admits a finite subfamily which still covers. -/
 @[sga "4 VI 1.6.1" "partial"]
 theorem isQuasiCompactObject_of_isCompact (U : Opens X) (hU : IsCompact (U : Set X)) :
-    (Opens.grothendieckTopology X).IsQuasiCompactObject U := by
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (Opens.grothendieckTopology X) U) := by
   intro 𝒰 h𝒰
   obtain ⟨F, hF⟩ := hU.elim_finite_subcover (fun i => (𝒰.X i : Set X))
     (fun i => (𝒰.X i).isOpen) (by

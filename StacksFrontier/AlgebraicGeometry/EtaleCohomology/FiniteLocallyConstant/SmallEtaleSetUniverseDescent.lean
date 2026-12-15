@@ -28,18 +28,20 @@ This is `Stacks.ConstantSheaf.exists_isFiniteLocallyConstant_uliftFunctor_iso` a
 * [Stacks Project, Tag 03RU](https://stacks.math.columbia.edu/tag/03RU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A finite locally constant sheaf of sets on the small étale site of a scheme `S : Scheme.{u}`
 with sections in `Type (max (u + 1) v)` is the pointwise universe lift of one with sections in
 `Type (u + 1)`**, which is again finite locally constant. -/
-theorem exists_isFiniteLocallyConstant_smallEtale_uliftFunctor_iso (S : Scheme.{u})
+theorem exists_isFiniteLocallyConstant_smallEtale_uliftFunctor_iso (S : AlgebraicGeometry.Scheme.{u})
     (F : Sheaf S.smallEtaleTopology (Type max (u + 1) v))
     (hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant S.smallEtaleTopology F) :
     ∃ F₀ : Sheaf S.smallEtaleTopology (Type (u + 1)),
@@ -52,3 +54,4 @@ theorem exists_isFiniteLocallyConstant_smallEtale_uliftFunctor_iso (S : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

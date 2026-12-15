@@ -59,13 +59,15 @@ the three lemmas of the `GradedCast` section below are what make the substituted
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 open scoped TensorProduct
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section GradedCast
 
@@ -127,7 +129,7 @@ theorem regularModule_smul (A : GradedAlgebra.{t, m} R) (n i : ℤ) (U : Cᵒᵖ
 end GradedModule
 
 variable [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
-  {Osharp : Sheaf J CommRingCat.{t}} {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {Osharp : Sheaf J CommRingCat.{t}} {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 namespace RelativeTensor
 
@@ -335,7 +337,7 @@ theorem unitorHom_naturality {N N' : LeftGradedModule.{t, m, m} A} (f : N ⟶ N'
 `N ↦ A ⊗_A N` is isomorphic to the identity by `SheafOfModules.RelativeTensor.unitorIso`, so it
 carries a degreewise short exact sequence to a degreewise short exact sequence. -/
 @[stacks 0FR2 "the regular right graded module is flat, by the unit isomorphism"]
-theorem isGradedFlat_regularModule (A : GradedAlgebra.{t, m} (toRingCat J Osharp)) :
+theorem isGradedFlat_regularModule (A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     IsGradedFlat (GradedModule.regularModule A) := by
   intro N₁ N₂ N₃ f g hfg hSE n
   have nat₁ := unitorHom_naturality f n
@@ -354,3 +356,4 @@ end Flat
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

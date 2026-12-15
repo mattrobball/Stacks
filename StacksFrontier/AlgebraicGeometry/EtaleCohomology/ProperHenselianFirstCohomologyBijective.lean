@@ -94,8 +94,8 @@ theorem exists_pullback_fst_mem_of_isClosed {X Y Z : Scheme.{u}} (i : Z ⟶ X)
 change along `X₀ ⟶ X` is an equivalence on finite étale covers. -/
 theorem isEquivalence_finiteEtaleBaseChange_closedFibreInclusion (A : Type u) [CommRing A]
     [HenselianLocalRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] :
-    (finiteEtaleBaseChange (closedFibreInclusion A f)).IsEquivalence :=
-  isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing A f
+    (AlgebraicGeometry.finiteEtaleBaseChange (closedFibreInclusion A f)).IsEquivalence :=
+  AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianLocalRing A f
 
 /-- **Stacks 0A48 for `Y ×_X X₀ ⟶ Y`**, for `X` proper over a henselian local ring `A` and
 `f : Y ⟶ X` proper: `Y ×_X X₀` is the closed fibre of `Y` over `A`, by pasting of pullbacks, and
@@ -104,13 +104,13 @@ base change to the closed fibre of `Y` is an equivalence on finite étale covers
 theorem isEquivalence_finiteEtaleBaseChange_pullback_fst_closedFibreInclusion
     (A : Type u) [CommRing A] [HenselianLocalRing A] {X Y : Scheme.{u}}
     (p : X ⟶ Spec (.of A)) [IsProper p] (f : Y ⟶ X) [IsProper f] :
-    (finiteEtaleBaseChange (pullback.fst f (closedFibreInclusion A p))).IsEquivalence := by
+    (AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst f (closedFibreInclusion A p))).IsEquivalence := by
   have h : pullback.fst f (closedFibreInclusion A p) =
       (pullbackRightPullbackFstIso p (residueFieldPoint A) f).hom ≫
         closedFibreInclusion A (f ≫ p) :=
     (pullbackRightPullbackFstIso_hom_fst p (residueFieldPoint A) f).symm
   rw [h]
-  exact isEquivalence_finiteEtaleBaseChange_isIso_comp
+  exact AlgebraicGeometry.isEquivalence_finiteEtaleBaseChange_isIso_comp
     (pullbackRightPullbackFstIso p (residueFieldPoint A) f).hom (closedFibreInclusion A (f ≫ p))
     (isEquivalence_finiteEtaleBaseChange_closedFibreInclusion A (f ≫ p))
 
@@ -186,7 +186,7 @@ theorem bijective_hom_app_of_isIso {X : Scheme.{u}}
 /-- The direct image of the unit along `Y ×_X Z ⟶ Y`, on global sections, is the unit on sections
 over the finite étale `Y`-scheme `Y ×_X X`; it is surjective on a finite locally constant sheaf. -/
 theorem surjective_etaleAbelianDirectImage_map_unit_app_terminal {X Y P : Scheme.{u}}
-    (i' : P ⟶ Y) (f : Y ⟶ X) [(finiteEtaleBaseChange i').Full]
+    (i' : P ⟶ Y) (f : Y ⟶ X) [(AlgebraicGeometry.finiteEtaleBaseChange i').Full]
     (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
       ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj Q)] :
@@ -241,7 +241,7 @@ finite étale covers. By the base change isomorphism `(f_* Q)|_Z ≅ f'_* (Q|_{Y
 sections is the unit of `Q` on sections over the finite étale `Y`-scheme `Y ×_X X`, up to
 isomorphisms. -/
 theorem surjective_etaleAbelianUnit_app_directImage_terminal {X Y : Scheme.{u}} (i : Z ⟶ X)
-    (f : Y ⟶ X) [IsFinite f] [(finiteEtaleBaseChange (pullback.fst f i)).Full]
+    (f : Y ⟶ X) [IsFinite f] [(AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst f i)).Full]
     (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
       ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj Q)] :
@@ -269,7 +269,7 @@ restriction of the sections of the finite locally constant sheaf `Q` over the fi
 (`exists_etaleCohomologyRestrictionMap_one_eq_of_comp_eq_zero`). -/
 theorem surjective_etaleCohomologyRestrictionMap_directImage_constantSheaf_one {X Y : Scheme.{u}}
     (i : Z ⟶ X) (f : Y ⟶ X) [IsFinite f]
-    [(finiteEtaleBaseChange (pullback.fst f i)).IsEquivalence]
+    [(AlgebraicGeometry.finiteEtaleBaseChange (pullback.fst f i)).IsEquivalence]
     (hmeet : ∀ C : Set Y, IsClosed C → C.Nonempty → ∃ z, (pullback.fst f i).base z ∈ C)
     (M : AddCommGrpCat.{u + 1}) [Finite M] :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} i
@@ -329,7 +329,7 @@ theorem surjective_etaleCohomologyRestrictionMap_directImage_closedFibre_one
 /-- Composing degree-one `Ext`-classes with an isomorphism in degree zero is bijective. -/
 private theorem bijective_comp_mk₀_hom {C : Type*} [Category C] [Abelian C] [HasExt.{u + 1} C]
     {P Y Z : C} (e : Y ≅ Z) :
-    Function.Bijective fun z : Ext.{u + 1} P Y 1 => z.comp (Ext.mk₀ e.hom) (add_zero 1) :=
+    Function.Bijective fun z : Abelian.Ext.{u + 1} P Y 1 => z.comp (Ext.mk₀ e.hom) (add_zero 1) :=
   ⟨fun x y h => by
     simpa only [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, Iso.hom_inv_id,
       Ext.comp_mk₀_id] using congrArg (fun z => z.comp (Ext.mk₀ e.inv) (add_zero 1)) h,

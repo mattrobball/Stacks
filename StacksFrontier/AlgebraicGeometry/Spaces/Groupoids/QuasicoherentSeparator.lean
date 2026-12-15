@@ -71,16 +71,18 @@ through the atlas and through the represented morphisms `R' ⟶ T` are syntactic
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Comparison
 
@@ -135,7 +137,7 @@ theorem exists_comp_eq_of_comparison {C' : Type*} [Category* C'] (Ft Fs : C' ⥤
 
 end Abstract
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section ArrowChart
 
@@ -188,7 +190,7 @@ theorem arrowAtlas_comp_eq (f : R ⟶ representedAlgebraicSpace B S hS T) :
 /-- The morphism of schemes underlying `arrowAtlasMap f` is flat when `f` is. -/
 theorem flat_arrowAtlasMap (f : R ⟶ representedAlgebraicSpace B S hS T)
     (hf : IsFlat B S hS f.hom) :
-    Flat (B.inclusion.map (arrowAtlasMap f).left) := by
+    AlgebraicGeometry.Flat (B.inclusion.map (arrowAtlasMap f).left) := by
   have h1 : IsFlat B S hS (representedSpaceMap B S hS (arrowAtlasMap f)).hom := by
     rw [← arrowAtlas_comp_eq f]
     exact isFlat_comp B S hS (isAlgebraicSpace_yoneda B S hS _) R.property
@@ -227,10 +229,10 @@ noncomputable def representedZariskiQcohIso :
 morphism between the associated modules of the Zariski pullbacks. -/
 noncomputable abbrev associatedRepresentedTransition :
     (representedAssociatedModuleFunctor B S hS R').obj
-        ((Scheme.Modules.pullback (B.inclusion.map gt.left)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map gt.left)).obj
           (representedZariskiQcoh M).obj) ⟶
       (representedAssociatedModuleFunctor B S hS R').obj
-        ((Scheme.Modules.pullback (B.inclusion.map gs.left)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map gs.left)).obj
           (representedZariskiQcoh M).obj) :=
   comparisonTransport
     (representedAssociatedModulePullbackNatIso B S hS gt
@@ -245,8 +247,8 @@ morphism `g_t^*𝓕 ⟶ g_s^*𝓕` of Zariski modules on `R'` whose associated m
 corresponding to `M`; it exists because `𝓕 ↦ 𝓕^a` is fully faithful on quasi-coherent
 modules. -/
 noncomputable def representedZariskiTransition :
-    (Scheme.Modules.pullback (B.inclusion.map gt.left)).obj (representedZariskiQcoh M).obj ⟶
-      (Scheme.Modules.pullback (B.inclusion.map gs.left)).obj (representedZariskiQcoh M).obj :=
+    (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map gt.left)).obj (representedZariskiQcoh M).obj ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map gs.left)).obj (representedZariskiQcoh M).obj :=
   ((representedQuasicoherentSchemeEquivalence B S hS R').fullyFaithfulFunctor.preimage
     (ObjectProperty.homMk (associatedRepresentedTransition gt gs M α') :
       (representedQuasicoherentSchemeEquivalence B S hS R').functor.obj
@@ -280,7 +282,7 @@ which agree after `ι` agree on `x`.
 This is the closure step of Stacks 077U,
 `Stacks.AlgebraicGeometry.GroupoidCardinalGeneration.exists_transitionInvariant_mono_of_section`,
 run on the Zariski side and carried back along the comparison of Stacks 03DX (2). -/
-theorem exists_bounded_represented_invariant_submodule [Flat (B.inclusion.map gs.left)]
+theorem exists_bounded_represented_invariant_submodule [AlgebraicGeometry.Flat (B.inclusion.map gs.left)]
     {κ : Cardinal.{u}} (hκ : Cardinal.aleph0 ≤ κ)
     (hU : Cardinal.mk ((BigFppfOver.toScheme B S hS).obj T).affineOpens ≤ κ)
     (hR : Cardinal.mk ((BigFppfOver.toScheme B S hS).obj R').affineOpens ≤ κ)
@@ -292,7 +294,7 @@ theorem exists_bounded_represented_invariant_submodule [Flat (B.inclusion.map gs
       (ι : E.obj ⟶ M.obj)
       (β' : (modulePullback B S hS (representedSpaceMap B S hS gt)).obj E.obj ⟶
         (modulePullback B S hS (representedSpaceMap B S hS gs)).obj E.obj),
-      CardinalGeneration.IsCardinalGenerated Z κ ∧
+      (Stacks.SheafOfModules.IsCardinalGenerated Z κ) ∧
       Nonempty (E.obj ≅ (representedAssociatedModuleFunctor B S hS T).obj Z) ∧
       Mono ι ∧
       β' ≫ (modulePullback B S hS (representedSpaceMap B S hS gs)).map ι =
@@ -300,9 +302,9 @@ theorem exists_bounded_represented_invariant_submodule [Flat (B.inclusion.map gs
       ∀ (N : QuasicoherentSheaves.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
           (representedAlgebraicSpace B S hS T).property) (a b : M ⟶ N),
         ι ≫ a.hom = ι ≫ b.hom →
-          Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+          AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((representedQuasicoherentSchemeEquivalence B S hS T).inverse.map a).hom O x =
-            Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+            AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((representedQuasicoherentSchemeEquivalence B S hS T).inverse.map b).hom O x := by
   classical
   let eU := representedQuasicoherentSchemeEquivalence B S hS T
@@ -358,7 +360,7 @@ theorem exists_bounded_represented_invariant_submodule [Flat (B.inclusion.map gs
     exact hab
   have h2 : ιq ≫ eU.inverse.map a = ιq ≫ eU.inverse.map b :=
     comp_inverse_map_eq_of_counit eU ιq _ _ key
-  have h3 := congrArg (fun k => Scheme.Modules.Hom.app
+  have h3 := congrArg (fun k => AlgebraicGeometry.Scheme.Modules.Hom.app
     (X := (BigFppfOver.toScheme B S hS).obj T) k.hom O y) h2
   rw [← hy]
   simp only [ObjectProperty.FullSubcategory.comp_hom] at h3
@@ -420,7 +422,7 @@ The closure step of Stacks 077U is run on the atlas scheme `R'` of `R`, where `�
 morphism of Zariski modules; the resulting `β` on `R'` descends to `R` because the inverse image
 along the atlas is faithful and `s^*ι` is a monomorphism. -/
 theorem exists_bounded_invariant_submodule_of_atlas [(modulePullback B S hS π).Faithful]
-    [Flat (B.inclusion.map gs.left)] (hs : IsFlat B S hS s.hom) {κ : Cardinal.{u}}
+    [AlgebraicGeometry.Flat (B.inclusion.map gs.left)] (hs : IsFlat B S hS s.hom) {κ : Cardinal.{u}}
     (hκ : Cardinal.aleph0 ≤ κ)
     (hU : Cardinal.mk ((BigFppfOver.toScheme B S hS).obj T).affineOpens ≤ κ)
     (hR : Cardinal.mk ((BigFppfOver.toScheme B S hS).obj R').affineOpens ≤ κ)
@@ -431,16 +433,16 @@ theorem exists_bounded_invariant_submodule_of_atlas [(modulePullback B S hS π).
         (representedAlgebraicSpace B S hS T).property)
       (ι : E.obj ⟶ M.obj)
       (β : (modulePullback B S hS t).obj E.obj ⟶ (modulePullback B S hS s).obj E.obj),
-      CardinalGeneration.IsCardinalGenerated Z κ ∧
+      (Stacks.SheafOfModules.IsCardinalGenerated Z κ) ∧
       Nonempty (E.obj ≅ (representedAssociatedModuleFunctor B S hS T).obj Z) ∧
       Mono ι ∧
       β ≫ (modulePullback B S hS s).map ι = (modulePullback B S hS t).map ι ≫ α ∧
       ∀ (N : QuasicoherentSheaves.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
           (representedAlgebraicSpace B S hS T).property) (a b : M ⟶ N),
         ι ≫ a.hom = ι ≫ b.hom →
-          Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+          AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((representedQuasicoherentSchemeEquivalence B S hS T).inverse.map a).hom O x =
-            Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+            AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((representedQuasicoherentSchemeEquivalence B S hS T).inverse.map b).hom O x := by
   have h1 := exists_bounded_represented_invariant_submodule gt gs M
       (comparisonTransition (atlasPullbackIso π t gt hgt) (atlasPullbackIso π s gs hgs) α)
@@ -468,16 +470,16 @@ theorem exists_bounded_invariant_submodule {R : AlgebraicSpaces B S hS}
         (representedAlgebraicSpace B S hS T).property)
       (ι : E.obj ⟶ M.obj)
       (β : (modulePullback B S hS t).obj E.obj ⟶ (modulePullback B S hS s).obj E.obj),
-      CardinalGeneration.IsCardinalGenerated Z (arrowAtlasCardinal R T) ∧
+      (Stacks.SheafOfModules.IsCardinalGenerated Z (arrowAtlasCardinal R T)) ∧
       Nonempty (E.obj ≅ (representedAssociatedModuleFunctor B S hS T).obj Z) ∧
       Mono ι ∧
       β ≫ (modulePullback B S hS s).map ι = (modulePullback B S hS t).map ι ≫ α ∧
       ∀ (N : QuasicoherentSheaves.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
           (representedAlgebraicSpace B S hS T).property) (a b : M ⟶ N),
         ι ≫ a.hom = ι ≫ b.hom →
-          Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+          AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((representedQuasicoherentSchemeEquivalence B S hS T).inverse.map a).hom O x =
-            Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+            AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((representedQuasicoherentSchemeEquivalence B S hS T).inverse.map b).hom O x := by
   have := faithful_modulePullback_arrowAtlas R
   have := flat_arrowAtlasMap s hs
@@ -522,15 +524,15 @@ theorem exists_bounded_invariant_submodule_of_eq {R : AlgebraicSpaces B S hS} (s
       (E : QuasicoherentSheaves.{u, u} B S hS U.obj U.property)
       (ι : E.obj ⟶ M.obj)
       (β : (modulePullback B S hS t).obj E.obj ⟶ (modulePullback B S hS s).obj E.obj),
-      CardinalGeneration.IsCardinalGenerated Z (arrowAtlasCardinal R T) ∧
+      (Stacks.SheafOfModules.IsCardinalGenerated Z (arrowAtlasCardinal R T)) ∧
       Nonempty (E.obj ≅ (objectsAssociatedModuleFunctor hU).obj Z) ∧
       Mono ι ∧
       β ≫ (modulePullback B S hS s).map ι = (modulePullback B S hS t).map ι ≫ α ∧
       ∀ (N : QuasicoherentSheaves.{u, u} B S hS U.obj U.property) (a b : M ⟶ N),
         ι ≫ a.hom = ι ≫ b.hom →
-          Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+          AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((objectsQuasicoherentEquivalence hU).inverse.map a).hom O x =
-            Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
+            AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj T)
               ((objectsQuasicoherentEquivalence hU).inverse.map b).hom O x := by
   subst hU
   exact exists_bounded_invariant_submodule s t hs M α O x
@@ -564,10 +566,10 @@ theorem exists_isSeparating_of_objects_eq (G : GroupoidInAlgebraicSpaces B S hS 
   let κ := arrowAtlasCardinal G.arrows T
   let eU := objectsQuasicoherentEquivalence hU
   let Pz : ObjectProperty ((BigFppfOver.toScheme B S hS).obj T).Modules := fun M =>
-    M.IsQuasicoherent ∧ CardinalGeneration.IsCardinalGenerated M κ
+    M.IsQuasicoherent ∧ (Stacks.SheafOfModules.IsCardinalGenerated M κ)
   have : ObjectProperty.EssentiallySmall.{u}
       (fun M : ((BigFppfOver.toScheme B S hS).obj T).Modules =>
-        CardinalGeneration.IsCardinalGenerated M κ) :=
+        (Stacks.SheafOfModules.IsCardinalGenerated M κ)) :=
     AlgebraicGeometry.CardinalGenerated.essentiallySmall_isCardinalGenerated
       (X := ((BigFppfOver.toScheme B S hS).obj T).toRingedSpace) κ
   have : ObjectProperty.EssentiallySmall.{u} Pz :=
@@ -642,3 +644,4 @@ end QuasicoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

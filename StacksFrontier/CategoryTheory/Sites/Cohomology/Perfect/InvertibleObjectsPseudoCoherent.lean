@@ -24,6 +24,7 @@ the first assertion of Stacks 0FPV, for an invertible object.
 * [Stacks Project, Tag 0FPY](https://stacks.math.columbia.edu/tag/0FPY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteColimits
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteLimits
@@ -33,7 +34,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
 open Opposite Stacks.SheafOfModules.DerivedMonoidal ZeroObject
 
 universe u
@@ -65,11 +66,11 @@ theorem isStrictlyPerfect_and_isStrictlyGE_stupidTruncGE {C : Type u} [Category.
   · intro i hi
     simp only [Set.mem_ofPred_eq] at hi ⊢
     by_cases hai : a ≤ i
-    · have := K.isIso_ιStupidTrunc_embeddingUpIntGE_f a i hai
+    · have := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K a i hai)
       exact fun h => hi (h.of_iso (asIso ((K.ιStupidTrunc (ComplexShape.embeddingUpIntGE a)).f i)))
     · exact absurd (hz i (by omega)) hi
   · by_cases hai : a ≤ i
-    · have := K.isIso_ιStupidTrunc_embeddingUpIntGE_f a i hai
+    · have := (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K a i hai)
       exact IsDirectSummandOfFiniteFree.of_iso R
         (asIso ((K.ιStupidTrunc (ComplexShape.embeddingUpIntGE a)).f i))
         (hK.termDirectSummand i)
@@ -142,12 +143,12 @@ theorem isPseudoCoherentFrom_sub_one
     (restrictTensorIsoUnit V M N e) m _ hEP (DerivedCategory.Q.map β ≫ eR.hom) (fun i hi => ?_) ?_
   · refine isIso_homologyFunctor_map_Q_map_comp β eR i ?_
     rw [HomologicalComplex.homologyMap_comp]
-    have := P'.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE m i hi
+    have := (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE P' m i hi)
     have := hiso' i hi
     infer_instance
   · refine epi_homologyFunctor_map_Q_map_comp β eR m ?_
     rw [HomologicalComplex.homologyMap_comp]
-    have := P'.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE m
+    have := (HomologicalComplex.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE P' m)
     exact epi_comp _ _
 
 /-- An object of `D(O)` concentrated in degrees `≤ b` is `(b + 1)`-pseudo-coherent: the zero
@@ -196,3 +197,4 @@ theorem isPseudoCoherentFrom_of_isLE
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

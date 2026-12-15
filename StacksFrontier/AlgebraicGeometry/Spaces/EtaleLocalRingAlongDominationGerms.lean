@@ -54,13 +54,15 @@ variable and substituting is.
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A sequence is regular exactly when its image under an isomorphism of commutative rings is. -/
 private theorem isRegular_map_of_ringEquiv {A A' : Type*} [CommRing A] [CommRing A']
@@ -70,7 +72,7 @@ private theorem isRegular_map_of_ringEquiv {A A' : Type*} [CommRing A] [CommRing
   have := RingHomInvPair.symm (↑e : A →+* A') (↑e.symm : A' →+* A)
   e.toSemilinearEquiv.isRegular_congr' rs
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The comparison along a domination of geometric points -/
@@ -207,3 +209,4 @@ theorem exists_etaleLocalRingIso_isRegular_germ_iff_of_liesOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

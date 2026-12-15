@@ -67,9 +67,10 @@ member; the factorization is read off `pullbackLiftHom`, whose source is the res
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -319,7 +320,7 @@ theorem restrictOpenFunctor_functorPullback_pullback_mem_grothendieckTopology (A
 instance restrictOpenFunctor_isCocontinuous (A : Thickening S) :
     A.restrictOpenFunctor.IsCocontinuous
       (Opens.grothendieckTopology ↥A.thickening.target.scheme) (topology S) :=
-  Functor.isCocontinuous_toGrothendieck _ _ _ fun _ _ p R hR ↦ by
+  CategoryTheory.Functor.isCocontinuous_toGrothendieck _ _ _ fun _ _ p R hR ↦ by
     obtain ⟨E, rfl, hE⟩ := hR
     exact restrictOpenFunctor_functorPullback_pullback_mem_grothendieckTopology A p E hE
 
@@ -328,3 +329,4 @@ end Thickening
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -41,11 +41,13 @@ Stacks 0779) and reflects isomorphisms between quasi-coherent modules.
   preserves kernels and cokernels.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 universe v v' u u'
 
@@ -243,7 +245,7 @@ theorem nonempty_abelian : Nonempty (Abelian C.FullSubcategory) := by
 /-- **The inclusion of `C` into `P` preserves kernels**: the kernel of a map of `C` in `C` is its
 relative kernel, which is a kernel in `P`. -/
 lemma preservesKernel_ιOfLE {X Y : C.FullSubcategory} (f : X ⟶ Y) :
-    PreservesLimit (parallelPair f 0) (ιOfLE hd.le) :=
+    PreservesLimit (parallelPair f 0) (CategoryTheory.ObjectProperty.ιOfLE hd.le) :=
   preservesLimit_of_isLimit_kerι (hd.isLimitKer f) <|
     IsLimit.ofIsoLimit
       ((hd.isRelKernel_kerι f).isLimitFullSubcategory (C := P) (f := f.hom) le_rfl
@@ -253,15 +255,16 @@ lemma preservesKernel_ιOfLE {X Y : C.FullSubcategory} (f : X ⟶ Y) :
 /-- **The inclusion of `C` into `P` preserves cokernels**: the cokernel of a map of `C` in `C` is
 its cokernel in `𝒜`, which lies in `C` and hence in `P`. -/
 lemma preservesCokernel_ιOfLE {X Y : C.FullSubcategory} (f : X ⟶ Y) :
-    PreservesColimit (parallelPair f 0) (ιOfLE hd.le) := by
+    PreservesColimit (parallelPair f 0) (CategoryTheory.ObjectProperty.ιOfLE hd.le) := by
   have := hd.isClosedUnderCokernels
   have := C.preservesCokernels_ι f
-  have : PreservesColimit (parallelPair f 0) (ιOfLE hd.le ⋙ P.ι) :=
+  have : PreservesColimit (parallelPair f 0) (CategoryTheory.ObjectProperty.ιOfLE hd.le ⋙ P.ι) :=
     inferInstanceAs (PreservesColimit (parallelPair f 0) C.ι)
-  exact preservesColimit_of_reflects_of_preserves (ιOfLE hd.le) P.ι
+  exact preservesColimit_of_reflects_of_preserves (CategoryTheory.ObjectProperty.ιOfLE hd.le) P.ι
 
 end RelKernelData
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

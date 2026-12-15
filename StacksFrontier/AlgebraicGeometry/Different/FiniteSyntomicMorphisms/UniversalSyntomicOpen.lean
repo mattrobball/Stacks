@@ -49,23 +49,25 @@ about `AlgebraicGeometry.Syntomic`, which is defined through the latter.
 * [Stacks Project, Tag 02V3](https://stacks.math.columbia.edu/tag/02V3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
   AlgebraicGeometry.FiniteFreeAlgebra
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The two names this library carries for the predicate "`f` is syntomic at `x`" agree. -/
-theorem isSyntomicAt_iff_syntomicAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
+theorem isSyntomicAt_iff_syntomicAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) :
     IsSyntomicAt f x ↔ SyntomicAt f x := Iff.rfl
 
 /-- The locus where a morphism of schemes is syntomic is open: syntomicity at a point is
 witnessed by an affine open neighbourhood, and the same witness serves every point of that
 neighbourhood. -/
-theorem isOpen_setOf_syntomicAt {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem isOpen_setOf_syntomicAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     IsOpen {x : X | SyntomicAt f x} := by
   rw [isOpen_iff_forall_mem_open]
   intro x hx
@@ -96,9 +98,9 @@ family is finite. -/
 theorem universalSyntomicLocus_isOpen : IsOpen (universalSyntomicLocus.{u} d) := by
   let π := universalFamily.{u} d (universalAlgebraStructure d)
   have hprops := universalFamily_isFinite_flat_locallyOfFinitePresentation.{u} d
-  have : IsIntegralHom π := ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType π).mp hprops.1).1
-  have : UniversallyClosed π :=
-    (IsIntegralHom.iff_universallyClosed_and_isAffineHom).mp inferInstance |>.1
+  have : AlgebraicGeometry.IsIntegralHom π := ((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType π).mp hprops.1).1
+  have : AlgebraicGeometry.UniversallyClosed π :=
+    (AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom).mp inferInstance |>.1
   have hEq : universalSyntomicLocus.{u} d = (π '' {y | SyntomicAt π y}ᶜ)ᶜ :=
     Set.ext fun _ ↦ ⟨fun hb ⟨y, hy, hyb⟩ ↦ hy (hb y hyb),
       fun hb y hyb ↦ of_not_not fun hyW ↦ hb ⟨y, hyW, hyb⟩⟩
@@ -117,7 +119,7 @@ free family of rank `d` factors through the open subscheme
 `AlgebraicGeometry.universalSyntomicOpen` exactly when the base change of the family along `g` is
 syntomic. -/
 @[stacks 0FL0 "universal property"]
-theorem factorsThrough_universalSyntomicOpen_iff (T : Scheme.{u})
+theorem factorsThrough_universalSyntomicOpen_iff (T : AlgebraicGeometry.Scheme.{u})
     (g : T ⟶ scheme.{u} d) :
     (∃ ĝ : T ⟶ (universalSyntomicOpen.{u} d).toScheme,
         ĝ ≫ (universalSyntomicOpen.{u} d).ι = g) ↔
@@ -126,34 +128,35 @@ theorem factorsThrough_universalSyntomicOpen_iff (T : Scheme.{u})
   let U := universalSyntomicOpen.{u} d
   let p := pullback.snd π g
   have hprops := universalFamily_isFinite_flat_locallyOfFinitePresentation.{u} d
-  have : Flat π := hprops.2.1
-  have : LocallyOfFinitePresentation π := hprops.2.2
+  have : AlgebraicGeometry.Flat π := hprops.2.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation π := hprops.2.2
   have hbase := syntomicLocus_eq_preimage (pullback.fst π g) p π g (IsPullback.of_hasPullback π g)
   have hFactor : (∃ ĝ : T ⟶ U.toScheme, ĝ ≫ U.ι = g) ↔ Set.range g.base ⊆ (U : Set _) := by
-    refine ⟨?_, fun hg ↦ ⟨IsOpenImmersion.lift U.ι g
-      (by simpa only [Scheme.Opens.range_ι] using hg), IsOpenImmersion.lift_fac _ _ _⟩⟩
+    refine ⟨?_, fun hg ↦ ⟨AlgebraicGeometry.IsOpenImmersion.lift U.ι g
+      (by simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using hg), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩⟩
     rintro ⟨ĝ, hĝ⟩ _ ⟨t, rfl⟩
     have ht : g.base t ∈ Set.range U.ι :=
       ⟨ĝ.base t, by simpa using congrArg (fun k : T ⟶ _ ↦ k.base t) hĝ⟩
-    simpa only [Scheme.Opens.range_ι] using ht
+    simpa only [AlgebraicGeometry.Scheme.Opens.range_ι] using ht
   have hRange : Set.range g.base ⊆ (U : Set _) ↔ Syntomic p := by
     rw [Set.range_subset_iff]
-    change (∀ t : T, g t ∈ (U : Set _)) ↔ ∀ z : (pullback π g : Scheme), SyntomicAt p z
+    change (∀ t : T, g t ∈ (U : Set _)) ↔ ∀ z : (pullback π g : AlgebraicGeometry.Scheme), SyntomicAt p z
     rw [universalSyntomicOpen_coe_eq.{u} d]
-    have hbaseAt (z : (pullback π g : Scheme)) :
+    have hbaseAt (z : (pullback π g : AlgebraicGeometry.Scheme)) :
         SyntomicAt p z ↔ SyntomicAt π ((pullback.fst π g).base z) := by
       rw [← isSyntomicAt_iff_syntomicAt, ← isSyntomicAt_iff_syntomicAt]
-      simpa using congrArg (fun W : Set (pullback π g : Scheme) ↦ z ∈ W) hbase
+      simpa using congrArg (fun W : Set (pullback π g : AlgebraicGeometry.Scheme) ↦ z ∈ W) hbase
     refine ⟨fun hg z ↦ ?_, fun hz t y hy ↦ ?_⟩
     · have hz : π ((pullback.fst π g).base z) = g ((pullback.snd π g).base z) := by
         simpa using congrArg (fun k : pullback π g ⟶ scheme.{u} d ↦ k.base z)
           (pullback.condition (f := π) (g := g))
       exact (hbaseAt z).mpr (hg ((pullback.snd π g).base z) ((pullback.fst π g).base z) hz)
     · obtain ⟨z, hzfst, _⟩ :=
-        Scheme.Pullback.exists_preimage_pullback (f := π) (g := g) y t hy
+        AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := π) (g := g) y t hy
       simpa only [hzfst] using (hbaseAt z).mp (hz z)
   exact hFactor.trans hRange
 
 end AlgebraicGeometry
 
 end
+end Stacks

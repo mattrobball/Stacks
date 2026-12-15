@@ -60,19 +60,21 @@ schemes, Tag 07ZH, at the scheme points of the base.
 * [Stacks Project, Tag 07ZH](https://stacks.math.columbia.edu/tag/07ZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapComp
 open Stacks.AlgebraicGeometry.Tag07ZGMorphism
 open Stacks.AlgebraicGeometry.Tag07ZGTwist
 
 namespace AlgebraicGeometry.Space.RelativeProjHomPoints
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X P Q R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {πP : P ⟶ X} {πQ : Q ⟶ X} {πR : R ⟶ X}
     {dP : RelativeProjPoints B S hS πP} {dQ : RelativeProjPoints B S hS πQ}
     {dR : RelativeProjPoints B S hS πR}
@@ -148,29 +150,29 @@ the degreewise identity is the identity of graded maps. -/
 r_ψ|_{U(ψ ∘ φ)} : U(ψ ∘ φ) ⟶ U(φ), followed by the restriction of θ_ψ to U(ψ ∘ φ), is \
 θ_{ψ ∘ φ}, up to the canonical inverse-image isomorphisms"]
 theorem relativeTwistSpaceMap_comp (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X) (n : ℤ) :
-    (Scheme.Modules.pullbackCongr
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (relativeMapHomRestrict_comp_relativeMapHom (hφ.hom T f) (hψ.hom T f))).inv.app
         (relativeTwist (dP.algebra T f) n) ≫
-      (Scheme.Modules.pullbackComp (relativeMapHomRestrict (hφ.hom T f) (hψ.hom T f))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (relativeMapHomRestrict (hφ.hom T f) (hψ.hom T f))
           (relativeMapHom (hφ.hom T f))).inv.app (relativeTwist (dP.algebra T f) n) ≫
-      (Scheme.Modules.pullback (relativeMapHomRestrict (hφ.hom T f) (hψ.hom T f))).map
+      (AlgebraicGeometry.Scheme.Modules.pullback (relativeMapHomRestrict (hφ.hom T f) (hψ.hom T f))).map
           (hφ.relativeTwistSpaceMap T f n) ≫
-      (Scheme.Modules.pullbackComp (relativeMapHomRestrict (hφ.hom T f) (hψ.hom T f))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (relativeMapHomRestrict (hφ.hom T f) (hψ.hom T f))
           (hφ.hom T f).relativeMapDomain.ι).hom.app (relativeTwist (dQ.algebra T f) n) ≫
-      (Scheme.Modules.pullbackCongr
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (relativeMapHomRestrict_comp_ι (hφ.hom T f) (hψ.hom T f))).hom.app
         (relativeTwist (dQ.algebra T f) n) ≫
-      (Scheme.Modules.pullbackComp
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
           ((relativeProj (dR.algebra T f)).scheme.homOfLE
             (relativeMapDomain_comp_le (hφ.hom T f) (hψ.hom T f)))
           (relativeMapHom (hψ.hom T f))).inv.app (relativeTwist (dQ.algebra T f) n) ≫
-      (Scheme.Modules.pullback ((relativeProj (dR.algebra T f)).scheme.homOfLE
+      (AlgebraicGeometry.Scheme.Modules.pullback ((relativeProj (dR.algebra T f)).scheme.homOfLE
           (relativeMapDomain_comp_le (hφ.hom T f) (hψ.hom T f)))).map
         (hψ.relativeTwistSpaceMap T f n) ≫
-      (Scheme.Modules.pullbackComp ((relativeProj (dR.algebra T f)).scheme.homOfLE
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((relativeProj (dR.algebra T f)).scheme.homOfLE
             (relativeMapDomain_comp_le (hφ.hom T f) (hψ.hom T f)))
           (hψ.hom T f).relativeMapDomain.ι).hom.app (relativeTwist (dR.algebra T f) n) ≫
-      (Scheme.Modules.pullbackCongr (Scheme.homOfLE_ι (relativeProj (dR.algebra T f)).scheme
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.Scheme.homOfLE_ι (relativeProj (dR.algebra T f)).scheme
           (relativeMapDomain_comp_le (hφ.hom T f) (hψ.hom T f)))).hom.app
         (relativeTwist (dR.algebra T f) n) =
       (hφ.comp hψ).relativeTwistSpaceMap T f n :=
@@ -179,3 +181,4 @@ theorem relativeTwistSpaceMap_comp (T : BigFppfOver B S hS) (f : yoneda.obj T �
 end AlgebraicGeometry.Space.RelativeProjHomPoints
 
 end
+end Stacks

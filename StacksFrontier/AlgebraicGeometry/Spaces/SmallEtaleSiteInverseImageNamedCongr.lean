@@ -110,70 +110,70 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {T X Y Z : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {T X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **Compatibility of the named-composite inverse-image comparison with an equality of the
 inner morphism.**  This is `AlgebraicGeometry.Space.siteInverseImageComp_congr_left` with both
 composites carried as named morphisms. -/
-theorem siteInverseImageComp'_congr_left {f f' : X ⟶ Y} (e : f = f') (g : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_congr_left {f f' : X ⟶ Y} (e : f = f') (g : Y ⟶ Z)
     (fg : X ⟶ Z) (hfg : fg = f ≫ g) (fg' : X ⟶ Z) (hfg' : fg' = f' ≫ g) (efg : fg = fg')
-    (M : SiteModules B S hS Z) :
-    (transportNatTrans (congrArg (fun k : X ⟶ Y => siteInverseImage k) e)).app
-          ((siteInverseImage g).obj M) ≫ (siteInverseImageComp' f' g fg' hfg').inv.app M =
-      (siteInverseImageComp' f g fg hfg).inv.app M ≫
+    (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Z) :
+    (transportNatTrans (congrArg (fun k : X ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k) e)).app
+          ((Stacks.AlgebraicGeometry.Space.siteInverseImage g).obj M) ≫ (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f' g fg' hfg').inv.app M =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g fg hfg).inv.app M ≫
         (transportNatTrans
-          (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) efg)).app M :=
-  Stacks.CategoryTheory.congr_inv_app_of_eqToIso_trans (siteInverseImageComp f g)
-    (siteInverseImageComp f' g) (siteInverseImageComp' f g fg hfg)
-    (siteInverseImageComp' f' g fg' hfg')
-    (congrArg (fun k : X ⟶ Y => siteInverseImage k) e)
-    (congrArg (fun k : X ⟶ Y => siteInverseImage (k ≫ g)) e)
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hfg)
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hfg')
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) efg)
-    (siteInverseImageComp'_def f g fg hfg) (siteInverseImageComp'_def f' g fg' hfg') M
-    (siteInverseImageComp_congr_left e g M)
+          (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) efg)).app M :=
+  Stacks.CategoryTheory.congr_inv_app_of_eqToIso_trans (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f' g) (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g fg hfg)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f' g fg' hfg')
+    (congrArg (fun k : X ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage k) e)
+    (congrArg (fun k : X ⟶ Y => Stacks.AlgebraicGeometry.Space.siteInverseImage (k ≫ g)) e)
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hfg)
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hfg')
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) efg)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_def f g fg hfg) (Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_def f' g fg' hfg') M
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp_congr_left e g M)
 
 /-- **Compatibility of the named-composite inverse-image comparison with an equality of the
 outer morphism.**  This is `AlgebraicGeometry.Space.siteInverseImageComp_congr_right` with both
 composites carried as named morphisms. -/
-theorem siteInverseImageComp'_congr_right (f : X ⟶ Y) {g g' : Y ⟶ Z} (e : g = g')
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_congr_right (f : X ⟶ Y) {g g' : Y ⟶ Z} (e : g = g')
     (fg : X ⟶ Z) (hfg : fg = f ≫ g) (fg' : X ⟶ Z) (hfg' : fg' = f ≫ g') (efg : fg = fg')
-    (M : SiteModules B S hS Z) :
-    (siteInverseImage f).map
-          ((transportNatTrans (congrArg (fun k : Y ⟶ Z => siteInverseImage k) e)).app M) ≫
-        (siteInverseImageComp' f g' fg' hfg').inv.app M =
-      (siteInverseImageComp' f g fg hfg).inv.app M ≫
+    (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Z) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImage f).map
+          ((transportNatTrans (congrArg (fun k : Y ⟶ Z => Stacks.AlgebraicGeometry.Space.siteInverseImage k) e)).app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g' fg' hfg').inv.app M =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g fg hfg).inv.app M ≫
         (transportNatTrans
-          (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) efg)).app M :=
-  Stacks.CategoryTheory.map_congr_inv_app_of_eqToIso_trans (siteInverseImageComp f g)
-    (siteInverseImageComp f g') (siteInverseImageComp' f g fg hfg)
-    (siteInverseImageComp' f g' fg' hfg')
-    (congrArg (fun k : Y ⟶ Z => siteInverseImage k) e)
-    (congrArg (fun k : Y ⟶ Z => siteInverseImage (f ≫ k)) e)
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hfg)
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) hfg')
-    (congrArg (siteInverseImage (B := B) (S := S) (hS := hS)) efg)
-    (siteInverseImageComp'_def f g fg hfg) (siteInverseImageComp'_def f g' fg' hfg') M
-    (siteInverseImageComp_congr_right f e M)
+          (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) efg)).app M :=
+  Stacks.CategoryTheory.map_congr_inv_app_of_eqToIso_trans (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g') (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g fg hfg)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g' fg' hfg')
+    (congrArg (fun k : Y ⟶ Z => Stacks.AlgebraicGeometry.Space.siteInverseImage k) e)
+    (congrArg (fun k : Y ⟶ Z => Stacks.AlgebraicGeometry.Space.siteInverseImage (f ≫ k)) e)
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hfg)
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) hfg')
+    (congrArg (Stacks.AlgebraicGeometry.Space.siteInverseImage (B := B) (S := S) (hS := hS)) efg)
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_def f g fg hfg) (Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_def f g' fg' hfg') M
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp_congr_right f e M)
 
 /-- **The associativity pentagon for the named-composite inverse-image comparison, at an
 object.**  It is the isomorphism form `AlgebraicGeometry.Space.siteInverseImageComp'_assoc` read
 at `M` through `CategoryTheory.Functor.pentagon_app_of_trans_assoc`, which is the orientation
 the pasting argument
 `Stacks.Cohomology.DerivedBaseChangePasting.squareComparison_horizontal` consumes. -/
-theorem siteInverseImageComp'_assoc_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_assoc_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
     (gh : X ⟶ Z) (hgh : gh = g ≫ h) (fg : T ⟶ Y) (hfg : fg = f ≫ g)
-    (fgh : T ⟶ Z) (e₁ : fgh = fg ≫ h) (e₂ : fgh = f ≫ gh) (M : SiteModules B S hS Z) :
-    (siteInverseImageComp' f g fg hfg).inv.app ((siteInverseImage h).obj M) ≫
-        (siteInverseImageComp' fg h fgh e₁).inv.app M =
-      (siteInverseImage f).map ((siteInverseImageComp' g h gh hgh).inv.app M) ≫
-        (siteInverseImageComp' f gh fgh e₂).inv.app M :=
-  pentagon_app_of_trans_assoc (siteInverseImageComp' g h gh hgh).symm
-    (siteInverseImageComp' f g fg hfg).symm (siteInverseImageComp' fg h fgh e₁).symm
-    (siteInverseImageComp' f gh fgh e₂).symm
-    (siteInverseImageComp'_assoc f g h gh hgh fg hfg fgh e₁ e₂) M
+    (fgh : T ⟶ Z) (e₁ : fgh = fg ≫ h) (e₂ : fgh = f ≫ gh) (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Z) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g fg hfg).inv.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage h).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' fg h fgh e₁).inv.app M =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImage f).map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g h gh hgh).inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f gh fgh e₂).inv.app M :=
+  Stacks.CategoryTheory.Functor.pentagon_app_of_trans_assoc (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' g h gh hgh).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f g fg hfg).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' fg h fgh e₁).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f gh fgh e₂).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_assoc f g h gh hgh fg hfg fgh e₁ e₂) M
 
 /-! ### The pentagon with only the threefold composite named -/
 
@@ -183,77 +183,77 @@ ones;  the threefold composite is a named morphism `fgh` together with an equati
 each of its two bracketings, which is what lets both appear in one equation.  This is
 `AlgebraicGeometry.Space.siteInverseImageComp'_assoc` with the two naming equations that are
 `rfl` discharged. -/
-theorem siteInverseImageComp_assoc_named (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) (fgh : T ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_named (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) (fgh : T ⟶ Z)
     (e₁ : fgh = (f ≫ g) ≫ h) (e₂ : fgh = f ≫ g ≫ h) :
-    (isoWhiskerRight (siteInverseImageComp g h).symm (siteInverseImage f)).symm ≪≫
-        associator (siteInverseImage h) (siteInverseImage g) (siteInverseImage f) ≪≫
-        isoWhiskerLeft (siteInverseImage h) (siteInverseImageComp f g).symm ≪≫
-        (siteInverseImageComp' (f ≫ g) h fgh e₁).symm =
-      (siteInverseImageComp' f (g ≫ h) fgh e₂).symm := by
-  have H := siteInverseImageComp'_assoc f g h (g ≫ h) rfl (f ≫ g) rfl fgh e₁ e₂
-  rw [siteInverseImageComp'_rfl, siteInverseImageComp'_rfl] at H
+    (isoWhiskerRight (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImage f)).symm ≪≫
+        Functor.associator (Stacks.AlgebraicGeometry.Space.siteInverseImage h) (Stacks.AlgebraicGeometry.Space.siteInverseImage g) (Stacks.AlgebraicGeometry.Space.siteInverseImage f) ≪≫
+        isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.siteInverseImage h) (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).symm ≪≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f ≫ g) h fgh e₁).symm =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f (g ≫ h) fgh e₂).symm := by
+  have H := Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_assoc f g h (g ≫ h) rfl (f ≫ g) rfl fgh e₁ e₂
+  rw [Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_rfl, Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_rfl] at H
   exact H
 
 /-- `AlgebraicGeometry.Space.siteInverseImageComp_assoc_named` with the threefold composite
 taken to be `f ≫ g ≫ h`, so that the comparison on the right-hand side is the unprimed one. -/
-theorem siteInverseImageComp_assoc_right (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    (isoWhiskerRight (siteInverseImageComp g h).symm (siteInverseImage f)).symm ≪≫
-        associator (siteInverseImage h) (siteInverseImage g) (siteInverseImage f) ≪≫
-        isoWhiskerLeft (siteInverseImage h) (siteInverseImageComp f g).symm ≪≫
-        (siteInverseImageComp' (f ≫ g) h (f ≫ g ≫ h) (Category.assoc f g h).symm).symm =
-      (siteInverseImageComp f (g ≫ h)).symm := by
-  have H := siteInverseImageComp_assoc_named f g h (f ≫ g ≫ h) (Category.assoc f g h).symm rfl
-  rw [siteInverseImageComp'_rfl] at H
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_right (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
+    (isoWhiskerRight (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImage f)).symm ≪≫
+        Functor.associator (Stacks.AlgebraicGeometry.Space.siteInverseImage h) (Stacks.AlgebraicGeometry.Space.siteInverseImage g) (Stacks.AlgebraicGeometry.Space.siteInverseImage f) ≪≫
+        isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.siteInverseImage h) (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).symm ≪≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f ≫ g) h (f ≫ g ≫ h) (Category.assoc f g h).symm).symm =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f (g ≫ h)).symm := by
+  have H := Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_named f g h (f ≫ g ≫ h) (Category.assoc f g h).symm rfl
+  rw [Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_rfl] at H
   exact H
 
 /-- `AlgebraicGeometry.Space.siteInverseImageComp_assoc_named` with the threefold composite
 taken to be `(f ≫ g) ≫ h`, so that the comparison on the left-hand side is the unprimed one. -/
-theorem siteInverseImageComp_assoc_left (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    (isoWhiskerRight (siteInverseImageComp g h).symm (siteInverseImage f)).symm ≪≫
-        associator (siteInverseImage h) (siteInverseImage g) (siteInverseImage f) ≪≫
-        isoWhiskerLeft (siteInverseImage h) (siteInverseImageComp f g).symm ≪≫
-        (siteInverseImageComp (f ≫ g) h).symm =
-      (siteInverseImageComp' f (g ≫ h) ((f ≫ g) ≫ h) (Category.assoc f g h)).symm := by
-  have H := siteInverseImageComp_assoc_named f g h ((f ≫ g) ≫ h) rfl (Category.assoc f g h)
-  rw [siteInverseImageComp'_rfl] at H
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_left (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
+    (isoWhiskerRight (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImage f)).symm ≪≫
+        Functor.associator (Stacks.AlgebraicGeometry.Space.siteInverseImage h) (Stacks.AlgebraicGeometry.Space.siteInverseImage g) (Stacks.AlgebraicGeometry.Space.siteInverseImage f) ≪≫
+        isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.siteInverseImage h) (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).symm ≪≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp (f ≫ g) h).symm =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f (g ≫ h) ((f ≫ g) ≫ h) (Category.assoc f g h)).symm := by
+  have H := Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_named f g h ((f ≫ g) ≫ h) rfl (Category.assoc f g h)
+  rw [Stacks.AlgebraicGeometry.Space.siteInverseImageComp'_rfl] at H
   exact H
 
 /-- `AlgebraicGeometry.Space.siteInverseImageComp_assoc_named` at an object. -/
-theorem siteInverseImageComp_assoc_named_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) (fgh : T ⟶ Z)
-    (e₁ : fgh = (f ≫ g) ≫ h) (e₂ : fgh = f ≫ g ≫ h) (M : SiteModules B S hS Z) :
-    (siteInverseImageComp f g).inv.app ((siteInverseImage h).obj M) ≫
-        (siteInverseImageComp' (f ≫ g) h fgh e₁).inv.app M =
-      (siteInverseImage f).map ((siteInverseImageComp g h).inv.app M) ≫
-        (siteInverseImageComp' f (g ≫ h) fgh e₂).inv.app M :=
-  pentagon_app_of_trans_assoc (siteInverseImageComp g h).symm (siteInverseImageComp f g).symm
-    (siteInverseImageComp' (f ≫ g) h fgh e₁).symm
-    (siteInverseImageComp' f (g ≫ h) fgh e₂).symm
-    (siteInverseImageComp_assoc_named f g h fgh e₁ e₂) M
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_named_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) (fgh : T ⟶ Z)
+    (e₁ : fgh = (f ≫ g) ≫ h) (e₂ : fgh = f ≫ g ≫ h) (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Z) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).inv.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage h).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f ≫ g) h fgh e₁).inv.app M =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImage f).map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f (g ≫ h) fgh e₂).inv.app M :=
+  Stacks.CategoryTheory.Functor.pentagon_app_of_trans_assoc (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f ≫ g) h fgh e₁).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f (g ≫ h) fgh e₂).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_named f g h fgh e₁ e₂) M
 
 /-- `AlgebraicGeometry.Space.siteInverseImageComp_assoc_right` at an object. -/
-theorem siteInverseImageComp_assoc_right_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (M : SiteModules B S hS Z) :
-    (siteInverseImageComp f g).inv.app ((siteInverseImage h).obj M) ≫
-        (siteInverseImageComp' (f ≫ g) h (f ≫ g ≫ h)
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_right_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Z) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).inv.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage h).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f ≫ g) h (f ≫ g ≫ h)
           (Category.assoc f g h).symm).inv.app M =
-      (siteInverseImage f).map ((siteInverseImageComp g h).inv.app M) ≫
-        (siteInverseImageComp f (g ≫ h)).inv.app M :=
-  pentagon_app_of_trans_assoc (siteInverseImageComp g h).symm (siteInverseImageComp f g).symm
-    (siteInverseImageComp' (f ≫ g) h (f ≫ g ≫ h) (Category.assoc f g h).symm).symm
-    (siteInverseImageComp f (g ≫ h)).symm (siteInverseImageComp_assoc_right f g h) M
+      (Stacks.AlgebraicGeometry.Space.siteInverseImage f).map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f (g ≫ h)).inv.app M :=
+  Stacks.CategoryTheory.Functor.pentagon_app_of_trans_assoc (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' (f ≫ g) h (f ≫ g ≫ h) (Category.assoc f g h).symm).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f (g ≫ h)).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_right f g h) M
 
 /-- `AlgebraicGeometry.Space.siteInverseImageComp_assoc_left` at an object. -/
-theorem siteInverseImageComp_assoc_left_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
-    (M : SiteModules B S hS Z) :
-    (siteInverseImageComp f g).inv.app ((siteInverseImage h).obj M) ≫
-        (siteInverseImageComp (f ≫ g) h).inv.app M =
-      (siteInverseImage f).map ((siteInverseImageComp g h).inv.app M) ≫
-        (siteInverseImageComp' f (g ≫ h) ((f ≫ g) ≫ h)
+theorem _root_.Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_left_app (f : T ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
+    (M : Stacks.AlgebraicGeometry.Space.SiteModules B S hS Z) :
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).inv.app ((Stacks.AlgebraicGeometry.Space.siteInverseImage h).obj M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp (f ≫ g) h).inv.app M =
+      (Stacks.AlgebraicGeometry.Space.siteInverseImage f).map ((Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).inv.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f (g ≫ h) ((f ≫ g) ≫ h)
           (Category.assoc f g h)).inv.app M :=
-  pentagon_app_of_trans_assoc (siteInverseImageComp g h).symm (siteInverseImageComp f g).symm
-    (siteInverseImageComp (f ≫ g) h).symm
-    (siteInverseImageComp' f (g ≫ h) ((f ≫ g) ≫ h) (Category.assoc f g h)).symm
-    (siteInverseImageComp_assoc_left f g h) M
+  Stacks.CategoryTheory.Functor.pentagon_app_of_trans_assoc (Stacks.AlgebraicGeometry.Space.siteInverseImageComp g h).symm (Stacks.AlgebraicGeometry.Space.siteInverseImageComp f g).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp (f ≫ g) h).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp' f (g ≫ h) ((f ≫ g) ≫ h) (Category.assoc f g h)).symm
+    (Stacks.AlgebraicGeometry.Space.siteInverseImageComp_assoc_left f g h) M
 
 end AlgebraicGeometry.Space
 

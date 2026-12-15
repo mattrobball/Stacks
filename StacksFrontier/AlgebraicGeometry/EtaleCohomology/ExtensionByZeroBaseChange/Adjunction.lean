@@ -51,15 +51,17 @@ scheme universe, as it is for the coproducts defining the presheaf extension.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
   (U : SmallEtale B X hX)
 
 /-- Restriction of abelian étale sheaves along the étale morphism `U ⟶ X`. -/
@@ -184,3 +186,4 @@ public instance moduleExtensionByZero_isLeftAdjoint :
 end AlgebraicGeometry
 
 end
+end Stacks

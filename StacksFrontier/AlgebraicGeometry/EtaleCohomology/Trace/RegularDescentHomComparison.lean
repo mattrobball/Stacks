@@ -133,7 +133,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q) {R : Type} [Ring R]
   (D : EtaleModules.{u, 0} R X)
 
@@ -417,7 +417,7 @@ lemma twistChainEndo_etaleModuleHom
     (T : CochainComplex.Plus (EtaleModules.{u, 0} R (fieldBaseChange (Over.mk j.toBase) kbar)))
     (tw : T ⟶ (etaleModuleDirectImage.{u, 0} R (geometricFrobeniusBaseChange (Over.mk j.toBase)
       kbar p q hcard)).mapCochainComplexPlus.obj T) :
-    (Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} Λ
+    (CategoryTheory.Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ
           (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
@@ -439,7 +439,7 @@ lemma twistChainEndo_etaleModuleHom
           (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj T.obj)).hom ≫
       ((homFunctor M ρ).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} R
+        (CategoryTheory.Functor.twistChainEndo (etaleModuleDirectImage.{u, 0} R
           (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
           (etaleModuleDirectImage.{u, 0} R
             (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
@@ -519,7 +519,7 @@ theorem exists_compactSupportHomModel [IsSepClosed kbar]
           ((etaleModuleHom M ρ X).mapCochainComplexPlus.obj
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj D))) ≫ E.hom =
         E.hom ≫ DerivedCategory.Q.map (((homFunctor M ρ).mapHomologicalComplex
-          (ComplexShape.up ℤ)).map (Functor.twistChainEndo
+          (ComplexShape.up ℤ)).map (CategoryTheory.Functor.twistChainEndo
             (etaleModuleDirectImage.{u, 0} R
               (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
             (etaleModuleDirectImage.{u, 0} R
@@ -547,19 +547,19 @@ theorem exists_compactSupportHomModel [IsSepClosed kbar]
       (fieldBaseChange (Over.mk j.toBase) kbar)).mapHomologicalComplex (ComplexShape.up ℤ)).map
       Rs.ψ.hom)
       (hφ' := h1)
-  have hT₁ : ∀ n, (etaleModuleDirectImage.{u, 0} Λ
-    (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))).rightAcyclic
+  have hT₁ : ∀ n, (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} Λ
+    (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)))
       (((etaleModuleHom M ρ (fieldBaseChange (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
-        Rs.T).obj.X n) := fun n =>
+        Rs.T).obj.X n)) := fun n =>
     rightAcyclic_directImage_of_isAcyclicEverywhere
       (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) _
       (isAcyclicEverywhere_etaleModuleHom_of_injective_of_central M ρ hρ (Rs.T.obj.X n))
-  have hT₂ : ∀ n, (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar))).rightAcyclic
+  have hT₂ : ∀ n, (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
       ((etaleModuleDirectImage.{u, 0} Λ
         (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))).obj
         (((etaleModuleHom M ρ (fieldBaseChange (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
-        Rs.T).obj.X n)) :=
-    fun n => Functor.rightAcyclic_of_exact _ _
+        Rs.T).obj.X n))) :=
+    fun n => CategoryTheory.Functor.rightAcyclic_of_exact _ _
   let KR := (etaleModuleInverseImage.{u, 0} R
     (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
     ((etaleModuleExtensionByZero.{u, 0} R j.immersion).mapCochainComplexPlus.obj
@@ -641,7 +641,7 @@ theorem exists_compactSupportHomModel [IsSepClosed kbar]
     refine (Category.assoc _ _ _).symm.trans ?_
     refine (congrArg (· ≫ _) (DerivedCategory.Q.map_comp _ _).symm).trans ?_
     exact (DerivedCategory.Q.map_comp _ _).symm
-  have hc := Functor.twistAcyclicResolutionIso_hom_comp
+  have hc := CategoryTheory.Functor.twistAcyclicResolutionIso_hom_comp
     (etaleModuleDirectImage.{u, 0} Λ
       (geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard))
       (etaleModuleDirectImage.{u, 0} Λ
@@ -660,7 +660,7 @@ theorem exists_compactSupportHomModel [IsSepClosed kbar]
     (((etaleModuleDirectImage.{u, 0} R
       (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj Rs.T.obj)
-  refine ⟨Functor.twistAcyclicResolutionIso _ _ ψΛ hT₁ hT₂ ≪≫ DerivedCategory.Q.mapIso γ, ?_⟩
+  refine ⟨CategoryTheory.Functor.twistAcyclicResolutionIso _ _ ψΛ hT₁ hT₂ ≪≫ DerivedCategory.Q.mapIso γ, ?_⟩
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ DerivedCategory.Q.map γ.hom) hc).trans ?_
   refine (Category.assoc _ _ _).trans ?_

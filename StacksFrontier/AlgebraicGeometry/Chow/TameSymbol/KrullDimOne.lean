@@ -55,7 +55,7 @@ in particular `A` need not be a domain or reduced.
 
 @[expose] public section
 
-open IsLocalRing Module.FiniteLength
+open IsLocalRing _root_.Stacks.Module.FiniteLength
 
 universe u v
 

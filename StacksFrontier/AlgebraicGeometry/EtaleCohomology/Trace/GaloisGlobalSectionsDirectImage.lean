@@ -187,7 +187,7 @@ theorem etaleModuleDirectImageCompGlobalSections_hom_app_comp_ΓRes {X Z : Schem
       ΓX.hom.app F = _
     exact (Category.assoc _ _ _).trans ((congrArg _ ((Category.assoc _ _ _).trans
       ((Category.id_comp _).trans (Iso.inv_hom_id_app ΓX F)))).trans (Category.comp_id _))
-  rwa [Sheaf.ΓNatIsoSheafSections_hom_app_general, Sheaf.ΓNatIsoSheafSections_hom_app_general] at cL
+  rwa [CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general, CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general] at cL
 
 /-- `(r ∘ i_K, p) : Y_K ⟶ W ×_Ȳ Y` for a morphism `r : Ȳ_K ⟶ W` over `Ȳ`. -/
 abbrev fieldBaseChangeDirectImageLift {W : Yb.left.Etale} (r : fieldBaseChange Yb K ⟶ W.left)
@@ -407,7 +407,7 @@ private theorem map_comp_unit_comp_map_lift_aux {T : Scheme.{u}} (p : T ⟶ Y.le
 /-- **The section pulled back from a finite stage does not change when the stage grows.** For
 `E ⊆ E'`, the section pulled back from `a ∈ G(Y_E)` is the section pulled back from its restriction
 to `Y_{E'}`. -/
-theorem fieldStageSection_map (G : EtaleModules.{u, 0} R Y.left) {l m : FExt k K} (d : l ≤ m)
+theorem fieldStageSection_map (G : EtaleModules.{u, 0} R Y.left) {l m : AlgebraicGeometry.FExt k K} (d : l ≤ m)
     (x : G.obj.obj (op ((fieldStageSystem Y K).obj (op l)))) :
     fieldStageSection R Y K G m (G.obj.map ((fieldStageSystem Y K).map (homOfLE d).op).op x) =
       fieldStageSection R Y K G l x := by
@@ -434,17 +434,17 @@ theorem map_comp_unit_comp_map_smallEtaleBaseChangeLift {T : Scheme.{u}} (p : T 
 09YQ in degree zero): if `a, a' ∈ G(Y_E)` pull back to the same global section of `G|_{Y_K}`, they
 have the same restriction to `Y_{E'}` for some finite `E' ⊇ E`. -/
 theorem exists_map_eq_of_fieldStageSection_eq [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
-    (G : EtaleModules.{u, 0} R Y.left) {l : FExt k K}
+    (G : EtaleModules.{u, 0} R Y.left) {l : AlgebraicGeometry.FExt k K}
     (x x' : G.obj.obj (op ((fieldStageSystem Y K).obj (op l))))
     (h : fieldStageSection R Y K G l x = fieldStageSection R Y K G l x') :
-    ∃ (m : FExt k K) (d : l ≤ m),
+    ∃ (m : AlgebraicGeometry.FExt k K) (d : l ≤ m),
       G.obj.map ((fieldStageSystem Y K).map (homOfLE d).op).op x =
         G.obj.map ((fieldStageSystem Y K).map (homOfLE d).op).op x' := by
   have : CompactSpace ((fieldStageSystem Y K).obj (op ⊥)).left :=
-    compactSpace_fieldStage Y K (⊥ : FExt k K)
+    compactSpace_fieldStage Y K (⊥ : AlgebraicGeometry.FExt k K)
   have : QuasiSeparatedSpace ((fieldStageSystem Y K).obj (op ⊥)).left :=
-    quasiSeparatedSpace_fieldStage Y K (⊥ : FExt k K)
-  have : ∀ {i j : (FExt k K)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((fieldStageSystem Y K).map a).left :=
+    quasiSeparatedSpace_fieldStage Y K (⊥ : AlgebraicGeometry.FExt k K)
+  have : ∀ {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((fieldStageSystem Y K).map a).left :=
     fun a => isAffineHom_fieldStageMap Y K a
   let p := fieldBaseChangeProj Y K
   let H := (etaleModuleInverseImage.{u, 0} R p).obj G
@@ -493,11 +493,11 @@ variable {k : Type u} [Field k] {Y Yb : Over (Spec (.of k))} (i : Y ⟶ Yb) (K :
   [Field K] [Algebra k K] [Algebra.IsSeparable k K]
 
 /-- **`Ȳ_E ×_Ȳ Y ⟶ Y_E`**, as étale `Y`-schemes. -/
-def fieldStageDirectImageHom (l : FExt k K) :
+def fieldStageDirectImageHom (l : AlgebraicGeometry.FExt k K) :
     (smallEtaleBaseChange i.left).obj ((fieldStageSystem Yb K).obj (op l)) ⟶
       (fieldStageSystem Y K).obj (op l) :=
   MorphismProperty.Over.homMk
-    (pullback.lift (pullback.fst _ i.left ≫ pullback.fst (spectrumMap k l.val) Yb.hom)
+    (pullback.lift (pullback.fst _ i.left ≫ pullback.fst (AlgebraicGeometry.spectrumMap k l.val) Yb.hom)
       (pullback.snd _ i.left) (by
         have chain : ∀ {A B C D E F : Scheme.{u}} {f₁ : A ⟶ B} {f₂ : B ⟶ C} {s : C ⟶ D}
             {w : B ⟶ E} {y : E ⟶ D} {s₁ : A ⟶ F} {ι : F ⟶ E} {yh : F ⟶ D},
@@ -508,20 +508,20 @@ def fieldStageDirectImageHom (l : FExt k K) :
     (pullback.lift_snd _ _ _) trivial
 
 /-- **`Y_E ⟶ Ȳ_E ×_Ȳ Y`**, as étale `Y`-schemes. -/
-def fieldStageDirectImageInv (l : FExt k K) :
+def fieldStageDirectImageInv (l : AlgebraicGeometry.FExt k K) :
     (fieldStageSystem Y K).obj (op l) ⟶
       (smallEtaleBaseChange i.left).obj ((fieldStageSystem Yb K).obj (op l)) :=
   MorphismProperty.Over.homMk
     (pullback.lift
-      (pullback.lift (pullback.fst (spectrumMap k l.val) Y.hom)
-        (pullback.snd (spectrumMap k l.val) Y.hom ≫ i.left)
+      (pullback.lift (pullback.fst (AlgebraicGeometry.spectrumMap k l.val) Y.hom)
+        (pullback.snd (AlgebraicGeometry.spectrumMap k l.val) Y.hom ≫ i.left)
         (pullback.condition.trans ((Category.assoc _ _ _).trans
           (congrArg (_ ≫ ·) (Over.w i))).symm))
-      (pullback.snd (spectrumMap k l.val) Y.hom) (pullback.lift_snd _ _ _))
+      (pullback.snd (AlgebraicGeometry.spectrumMap k l.val) Y.hom) (pullback.lift_snd _ _ _))
     (pullback.lift_snd _ _ _) trivial
 
 /-- `Ȳ_E ×_Ȳ Y ⟶ Y_E ⟶ Ȳ_E ×_Ȳ Y` is the identity. -/
-theorem fieldStageDirectImageHom_comp_inv (l : FExt k K) :
+theorem fieldStageDirectImageHom_comp_inv (l : AlgebraicGeometry.FExt k K) :
     fieldStageDirectImageHom i K l ≫ fieldStageDirectImageInv i K l = 𝟙 _ := by
   apply MorphismProperty.Over.Hom.ext
   have c₁ : ∀ {A₀ A₁ A₂ A₃ : Scheme.{u}} {D : A₀ ⟶ A₁} {C : A₁ ⟶ A₀} {F : A₀ ⟶ A₂}
@@ -550,7 +550,7 @@ theorem fieldStageDirectImageHom_comp_inv (l : FExt k K) :
 
 /-- `(p̄_E ∘ i_K, p) : Y_K ⟶ Ȳ_E ×_Ȳ Y` followed by `Ȳ_E ×_Ȳ Y ⟶ Y_E` is the projection
 `Y_K ⟶ Y_E`. -/
-theorem fieldBaseChangeDirectImageLift_comp_fieldStageDirectImageHom_left (l : FExt k K) :
+theorem fieldBaseChangeDirectImageLift_comp_fieldStageDirectImageHom_left (l : AlgebraicGeometry.FExt k K) :
     fieldBaseChangeDirectImageLift i K (fieldStageProj Yb K (op l))
         (fieldStageCone_π_comp_hom Yb K (op l)) ≫ (fieldStageDirectImageHom i K l).left =
       fieldStageProj Y K (op l) := by
@@ -573,7 +573,7 @@ theorem fieldBaseChangeDirectImageLift_comp_fieldStageDirectImageHom_left (l : F
 
 /-- `Y_K ⟶ Ȳ_E ×_Ȳ Y ⟶ Y_E` is the projection to the finite stage, in the small étale site of
 `Y_K`. -/
-theorem smallEtaleBaseChangeLift_comp_fieldStageDirectImageHom (l : FExt k K) :
+theorem smallEtaleBaseChangeLift_comp_fieldStageDirectImageHom (l : AlgebraicGeometry.FExt k K) :
     smallEtaleBaseChangeLift (fieldBaseChangeProj Y K)
         ((smallEtaleBaseChange i.left).obj ((fieldStageSystem Yb K).obj (op l)))
         (fieldBaseChangeDirectImageLift i K (fieldStageProj Yb K (op l))
@@ -586,7 +586,7 @@ theorem smallEtaleBaseChangeLift_comp_fieldStageDirectImageHom (l : FExt k K) :
     (fieldBaseChangeDirectImageLift_comp_fieldStageDirectImageHom_left i K l)
 
 /-- `Ȳ_E ×_Ȳ Y ⟶ Y_E` is natural in the finite stage `E`. -/
-theorem fieldStageDirectImageHom_naturality {l m : FExt k K} (d : l ≤ m) :
+theorem fieldStageDirectImageHom_naturality {l m : AlgebraicGeometry.FExt k K} (d : l ≤ m) :
     (smallEtaleBaseChange i.left).map ((fieldStageSystem Yb K).map (homOfLE d).op) ≫
         fieldStageDirectImageHom i K l =
       fieldStageDirectImageHom i K m ≫ (fieldStageSystem Y K).map (homOfLE d).op := by
@@ -628,7 +628,7 @@ attribute [local instance] fextOrderBot fextIsDirected
 stage**: the section pulled back from `a ∈ (i_* H)(Ȳ_E) = H(Ȳ_E ×_Ȳ Y)` goes to the section pulled
 back from the restriction of `a` to `Y_E`. -/
 theorem ΓRes_fieldBaseChangeGlobalSectionsDirectImageMap_of_fieldStageSection
-    (H : EtaleModules.{u, 0} R Y.left) (l : FExt k K)
+    (H : EtaleModules.{u, 0} R Y.left) (l : AlgebraicGeometry.FExt k K)
     (x : H.obj.obj (op ((smallEtaleBaseChange i.left).obj ((fieldStageSystem Yb K).obj (op l)))))
     (z : (etaleModuleGlobalSections.{u, 0} R (fieldBaseChange Yb K)).obj
         ((etaleModuleInverseImage.{u, 0} R (fieldBaseChangeProj Yb K)).obj
@@ -664,7 +664,7 @@ theorem bijective_fieldBaseChangeGlobalSectionsDirectImageMap
     (H : EtaleModules.{u, 0} R Y.left) :
     Function.Bijective (fieldBaseChangeGlobalSectionsDirectImageMap R i K H) := by
   let G := (etaleModuleDirectImage.{u, 0} R i.left).obj H
-  have hzero : ∀ (Z : Over (Spec (.of k))) (F : EtaleModules.{u, 0} R Z.left) (l : FExt k K),
+  have hzero : ∀ (Z : Over (Spec (.of k))) (F : EtaleModules.{u, 0} R Z.left) (l : AlgebraicGeometry.FExt k K),
       fieldStageSection R Z K F l 0 = 0 := fun _ _ _ => by
     rw [fieldStageSection, moduleUnitSection, map_zero]
     exact map_zero _
@@ -707,7 +707,7 @@ theorem bijective_fieldBaseChangeGlobalSectionsDirectImageMap
     obtain ⟨z, hz⟩ := (show Function.Surjective ⇑(((etaleModuleInverseImage.{u, 0} R
         (fieldBaseChangeProj Yb K)).obj G).ΓRes (op (Scheme.Etale.mk
           (𝟙 (fieldBaseChange Yb K))))) by
-        rw [← Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalEtaleMkId _)]
+        rw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalEtaleMkId _)]
         exact (ConcreteCategory.bijective_of_isIso _).2)
       (fieldStageSection R Yb K G l x)
     refine ⟨z, ΓRes_etaleMkId_injective R _ ?_⟩
@@ -824,7 +824,7 @@ open scoped Stacks.DiscreteModuleTopology
 
 variable (R : Type) [Ring R] {k : Type u} [Field k] (kbar : Type u) [Field kbar] [Algebra k kbar]
   [Algebra.IsSeparable k kbar] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- A quasi-compact morphism to `Spec k`, as an object over `Spec k`, is quasi-compact. -/
 local instance quasiCompact_overMk_hom_of_quasiCompact [QuasiCompact f] :

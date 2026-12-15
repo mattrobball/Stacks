@@ -42,11 +42,13 @@ where the equalities can be eliminated.
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₂]
   {Lg : C₀ ⥤ C₁} {Lf : C₁ ⥤ C₂} {Lfg : C₀ ⥤ C₂}
@@ -57,7 +59,7 @@ followed by the isomorphism. -/
 theorem ofNatIsoRight_unit_app_eq_comp {C D : Type*} [Category* C] [Category* D] {F : C ⥤ D}
     {G H : D ⥤ C} (adj : F ⊣ G) (iso : G ≅ H) (M : C) :
     (adj.ofNatIsoRight iso).unit.app M = adj.unit.app M ≫ iso.hom.app (F.obj M) := by
-  rw [← homEquiv_id, homEquiv_ofNatIsoRight_apply, homEquiv_id]
+  rw [← Adjunction.homEquiv_id, Adjunction.homEquiv_ofNatIsoRight_apply, Adjunction.homEquiv_id]
 
 /-- **Transporting all the right adjoints along equalities does not change the comparison of
 left adjoints.**  Given adjunctions `Lg ⊣ Rg`, `Lf ⊣ Rf`, `Lfg ⊣ Rfg`, identifications
@@ -67,22 +69,22 @@ unchanged. -/
 theorem leftAdjointUniq_ofNatIsoRight_eqToIso (bg : Lg ⊣ Rg) (bf : Lf ⊣ Rf) (bfg : Lfg ⊣ Rfg)
     (pg : Rg ≅ Pg) (pf : Rf ≅ Pf) (pfg : Rfg ≅ Pfg) (τ : Pf ⋙ Pg ≅ Pfg)
     (eg : Pg = Qg) (ef : Pf = Qf) (efg : Pfg = Qfg) (M : C₀) :
-    (leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
+    (Adjunction.leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
         ((bg.ofNatIsoRight pg).comp (bf.ofNatIsoRight pf))).hom.app M =
-      (leftAdjointUniq (bfg.ofNatIsoRight (pfg ≪≫ eqToIso efg))
+      (Adjunction.leftAdjointUniq (bfg.ofNatIsoRight (pfg ≪≫ eqToIso efg))
         (((bg.ofNatIsoRight (pg ≪≫ eqToIso eg)).comp
           (bf.ofNatIsoRight (pf ≪≫ eqToIso ef))).ofNatIsoRight
             (Functor.compIsoCongr ef eg efg τ))).hom.app M := by
   subst eg ef efg
   apply ((bfg.ofNatIsoRight (pfg ≪≫ eqToIso rfl)).homEquiv _ _).injective
-  rw [homEquiv_leftAdjointUniq_hom_app, homEquiv_ofNatIsoRight_apply,
-    ofNatIsoRight_unit_app_eq_comp, comp_unit_app, ofNatIsoRight_unit_app_eq_comp,
+  rw [Adjunction.homEquiv_leftAdjointUniq_hom_app, Adjunction.homEquiv_ofNatIsoRight_apply,
+    ofNatIsoRight_unit_app_eq_comp, Adjunction.comp_unit_app, ofNatIsoRight_unit_app_eq_comp,
     ofNatIsoRight_unit_app_eq_comp, Functor.compIsoCongr_eq]
-  have key := homEquiv_leftAdjointUniq_hom_app ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
+  have key := Adjunction.homEquiv_leftAdjointUniq_hom_app ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
     ((bg.ofNatIsoRight pg).comp (bf.ofNatIsoRight pf)) M
-  rw [homEquiv_ofNatIsoRight_apply, homEquiv_ofNatIsoRight_apply, comp_unit_app,
+  rw [Adjunction.homEquiv_ofNatIsoRight_apply, Adjunction.homEquiv_ofNatIsoRight_apply, Adjunction.comp_unit_app,
     ofNatIsoRight_unit_app_eq_comp, ofNatIsoRight_unit_app_eq_comp] at key
-  have key' : bfg.homEquiv _ _ ((leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
+  have key' : bfg.homEquiv _ _ ((Adjunction.leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
       ((bg.ofNatIsoRight pg).comp (bf.ofNatIsoRight pf))).hom.app M) ≫ pfg.hom.app _ =
       ((bg.unit.app M ≫ pg.hom.app _) ≫ Pg.map (bf.unit.app _ ≫ pf.hom.app _)) ≫
         τ.hom.app _ := by
@@ -102,9 +104,9 @@ theorem leftAdjointUniq_ofNatIsoRight_eqToIso_inv (bg : Lg ⊣ Rg) (bf : Lf ⊣ 
     (κg : Rg ≅ Qg) (κf : Rf ≅ Qf) (κfg : Rfg ≅ Qfg) (μ : Qf ⋙ Qg ≅ Qfg)
     (hκg : κg = pg ≪≫ eqToIso eg) (hκf : κf = pf ≪≫ eqToIso ef)
     (hκfg : κfg = pfg ≪≫ eqToIso efg) (hμ : μ = Functor.compIsoCongr ef eg efg τ) (M : C₀) :
-    (leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
+    (Adjunction.leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
         ((bg.ofNatIsoRight pg).comp (bf.ofNatIsoRight pf))).hom.app M =
-      (leftAdjointUniq (((bg.ofNatIsoRight κg).comp (bf.ofNatIsoRight κf)).ofNatIsoRight μ)
+      (Adjunction.leftAdjointUniq (((bg.ofNatIsoRight κg).comp (bf.ofNatIsoRight κf)).ofNatIsoRight μ)
         (bfg.ofNatIsoRight κfg)).inv.app M := by
   subst hκg hκf hκfg hμ
   exact leftAdjointUniq_ofNatIsoRight_eqToIso bg bf bfg pg pf pfg τ eg ef efg M
@@ -117,9 +119,9 @@ theorem leftAdjointUniq_ofNatIsoRight_eqToIso_symm (bg : Lg ⊣ Rg) (bf : Lf ⊣
     (κg : Rg ≅ Qg) (κf : Rf ≅ Qf) (κfg : Rfg ≅ Qfg) (μ : Qf ⋙ Qg ≅ Qfg)
     (hκg : κg = pg ≪≫ eqToIso eg) (hκf : κf = pf ≪≫ eqToIso ef)
     (hκfg : κfg = pfg ≪≫ eqToIso efg) (hμ : μ = Functor.compIsoCongr ef eg efg τ) :
-    leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
+    Adjunction.leftAdjointUniq ((bfg.ofNatIsoRight pfg).ofNatIsoRight τ.symm)
         ((bg.ofNatIsoRight pg).comp (bf.ofNatIsoRight pf)) =
-      (leftAdjointUniq (((bg.ofNatIsoRight κg).comp (bf.ofNatIsoRight κf)).ofNatIsoRight μ)
+      (Adjunction.leftAdjointUniq (((bg.ofNatIsoRight κg).comp (bf.ofNatIsoRight κf)).ofNatIsoRight μ)
         (bfg.ofNatIsoRight κfg)).symm := by
   ext M
   exact leftAdjointUniq_ofNatIsoRight_eqToIso_inv bg bf bfg pg pf pfg τ eg ef efg κg κf κfg μ
@@ -128,12 +130,13 @@ theorem leftAdjointUniq_ofNatIsoRight_eqToIso_symm (bg : Lg ⊣ Rg) (bf : Lf ⊣
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The comparison of left adjoints of the Stacks 03D7 adjunctions for the morphisms of small
@@ -147,7 +150,7 @@ theorem leftAdjointUniq_viaComparison_eq (f : X ⟶ Y) (g : Y ⟶ Z) :
         ((smallEtaleRingedToposHom B S hS g).pullbackAdjPushforwardModulesViaComparison.comp
           (smallEtaleRingedToposHom B S hS f).pullbackAdjPushforwardModulesViaComparison) =
       (modulePullbackCompIso B S hS f g).symm :=
-  Adjunction.leftAdjointUniq_ofNatIsoRight_eqToIso_symm
+  CategoryTheory.Adjunction.leftAdjointUniq_ofNatIsoRight_eqToIso_symm
     (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
       (smallEtaleRingedToposHom B S hS g).toRingedToposModulesHom)
     (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
@@ -200,3 +203,4 @@ theorem gradedAlgebraPullbackCompIso_hom_app_app (f : X ⟶ Y) (g : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

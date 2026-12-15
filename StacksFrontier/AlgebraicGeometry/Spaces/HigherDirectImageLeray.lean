@@ -45,21 +45,23 @@ forgetting the module structure is exact, so it commutes with the right derived 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology.SiteModules
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X₁ X₂ Y : AlgebraicSpaces B S hS}
 
 /-- If `T ⋙ G ≅ T' ⋙ G'`, then `G` of the `n`-th right derived functor of `T` vanishes at `K` as
@@ -70,8 +72,8 @@ private theorem isZero_obj_rightDerived_of_iso {A D D' C : Type*} [Category A] [
     [T.Additive] [T'.Additive] [G.Additive] [G'.Additive] [G.PreservesHomology]
     [G'.PreservesHomology] (e : T ⋙ G ≅ T' ⋙ G') (n : ℕ) (K : A)
     (h : IsZero (G'.obj ((T'.rightDerived n).obj K))) : IsZero (G.obj ((T.rightDerived n).obj K)) :=
-  h.of_iso (((Functor.rightDerivedCompIso T G n).app K).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso e n).app K ≪≫ (Functor.rightDerivedCompIso T' G' n).app K)
+  h.of_iso (((CategoryTheory.Functor.rightDerivedCompIso T G n).app K).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso e n).app K ≪≫ (CategoryTheory.Functor.rightDerivedCompIso T' G' n).app K)
 
 /-- A module vanishes if its underlying `ULift`ed abelian group does. -/
 private theorem isZero_of_isZero_obj_uliftForget {R : Type u} [Ring R] {M : ModuleCat.{u} R}
@@ -136,7 +138,7 @@ def pushforwardGlobalSectionsRightDerivedCompIso (a : X₁ ⟶ X₂) (b : X₂ �
   have := modulePushforward_additive B S hS b
   have := modulePushforward_additive B S hS (a ≫ b)
   have := preservesFiniteLimits_globalSectionsFunctor_structureRingSheaf B S hS Y.obj Y.property
-  (Functor.rightDerivedIsoOfNatIso
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (Functor.isoWhiskerRight (modulePushforwardCompIso B S hS a b).symm _ ≪≫
         Functor.associator _ _ _) p).app N ≪≫
     Stacks.RightDerivedComp.objIsoOfAcyclicImage (modulePushforward B S hS a)
@@ -168,7 +170,7 @@ theorem acyclic_pushforwardEvaluation_modulePushforward_of_injective (a : X₁ �
     (b : X₂ ⟶ Y) (Z : Modules.{u, u} B S hS X₁.obj X₁.property) [Injective Z] :
     have := enoughInjectives_modules B S hS X₂.obj X₂.property
     Stacks.RightDerivedComp.acyclic (modulePushforward B S hS b ⋙
-      SheafOfModules.evaluation
+      _root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
         (Opposite.op W))
       ((modulePushforward B S hS a).obj Z) := by
@@ -176,8 +178,8 @@ theorem acyclic_pushforwardEvaluation_modulePushforward_of_injective (a : X₁ �
   have := hasInjectiveResolutions_modules B S hS X₂.obj X₂.property
   have := modulePushforward_additive B S hS b
   let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
-  have : (SheafOfModules.evaluation O (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  let T := modulePushforward B S hS b ⋙ SheafOfModules.evaluation O (Opposite.op W)
+  have : (_root_.SheafOfModules.evaluation O (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  let T := modulePushforward B S hS b ⋙ _root_.SheafOfModules.evaluation O (Opposite.op W)
   let T' := modulePushforward B S hS b ⋙ globalSectionsFunctor.{u + 1, u, u, u} O
   let G := forget₂ (ModuleCat.{u} (O.obj.obj (Opposite.op W))) AddCommGrpCat.{u} ⋙
     AddCommGrpCat.uliftFunctor.{u + 1, u}
@@ -204,17 +206,17 @@ theorem isZero_rightDerived_evaluation_of_isZero_rightDerived_globalSectionsFunc
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS Y.obj Y.property).O))).rightDerived n).obj K)) :
     have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
-    IsZero (((SheafOfModules.evaluation
+    IsZero (((_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
         (Opposite.op W)).rightDerived
         n).obj K) := by
   have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
   let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
-  have : (SheafOfModules.evaluation O (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  have : (_root_.SheafOfModules.evaluation O (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
   let G := forget₂ (ModuleCat.{u} (O.obj.obj (Opposite.op W))) AddCommGrpCat.{u} ⋙
     AddCommGrpCat.uliftFunctor.{u + 1, u}
   exact isZero_of_isZero_obj_uliftForget (isZero_obj_rightDerived_of_iso
-    (SheafOfModules.evaluation O (Opposite.op W)) (globalSectionsFunctor.{u + 1, u, u, u} O) G
+    (_root_.SheafOfModules.evaluation O (Opposite.op W)) (globalSectionsFunctor.{u + 1, u, u, u} O) G
     (forget₂ (ModuleCat.{u + 1} ↥(GlobalSectionRing O)) AddCommGrpCat.{u + 1})
     (globalSectionsFunctorForgetIsoEvaluation.{u + 1, u, u, u} O (Opposite.op W) hW.op).symm n K
     (Functor.map_isZero _ h))
@@ -234,11 +236,11 @@ def pushforwardEvaluationRightDerivedCompIso (a : X₁ ⟶ X₂) (b : X₂ ⟶ Y
       IsZero (((modulePushforward B S hS a).rightDerived q).obj N)) (p : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X₁.obj X₁.property
     have := hasInjectiveResolutions_modules B S hS X₂.obj X₂.property
-    ((modulePushforward B S hS (a ≫ b) ⋙ SheafOfModules.evaluation
+    ((modulePushforward B S hS (a ≫ b) ⋙ _root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
           (Opposite.op W)).rightDerived
         p).obj N ≅
-      ((modulePushforward B S hS b ⋙ SheafOfModules.evaluation
+      ((modulePushforward B S hS b ⋙ _root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
           (Opposite.op W)).rightDerived
         p).obj ((modulePushforward B S hS a).obj N) :=
@@ -247,14 +249,14 @@ def pushforwardEvaluationRightDerivedCompIso (a : X₁ ⟶ X₂) (b : X₂ ⟶ Y
   have := modulePushforward_additive B S hS a
   have := modulePushforward_additive B S hS b
   have := modulePushforward_additive B S hS (a ≫ b)
-  have : (SheafOfModules.evaluation
+  have : (_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
       (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  (Functor.rightDerivedIsoOfNatIso
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (Functor.isoWhiskerRight (modulePushforwardCompIso B S hS a b).symm _ ≪≫
         Functor.associator _ _ _) p).app N ≪≫
     Stacks.RightDerivedComp.objIsoOfAcyclicImage (modulePushforward B S hS a)
-      (modulePushforward B S hS b ⋙ SheafOfModules.evaluation
+      (modulePushforward B S hS b ⋙ _root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
         (Opposite.op W)) hN
       (fun Z _ => acyclic_pushforwardEvaluation_modulePushforward_of_injective B S hS hW a b Z) p
@@ -273,33 +275,33 @@ def evaluationRightDerivedIso (f : X₁ ⟶ Y) (F : Modules.{u, u} B S hS X₁.o
     (hR : ∀ q : ℕ,
       have := hasInjectiveResolutions_modules B S hS X₁.obj X₁.property
       have := enoughInjectives_modules B S hS Y.obj Y.property
-      Stacks.RightDerivedComp.acyclic (SheafOfModules.evaluation
+      Stacks.RightDerivedComp.acyclic (_root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
           (Opposite.op W))
         (((modulePushforward B S hS f).rightDerived q).obj F)) (n : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X₁.obj X₁.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
-    ((modulePushforward B S hS f ⋙ SheafOfModules.evaluation
+    ((modulePushforward B S hS f ⋙ _root_.SheafOfModules.evaluation
           ((Stacks.SheafOfModules.Tensor.ringSheaf
               (smallEtaleRingedSite B S hS Y.obj Y.property).O))
             (Opposite.op W)).rightDerived
           n).obj F ≅
-      (SheafOfModules.evaluation
+      (_root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
           (Opposite.op W)).obj (((modulePushforward B S hS f).rightDerived n).obj F) :=
   have := enoughInjectives_modules B S hS X₁.obj X₁.property
   have := hasInjectiveResolutions_modules B S hS X₁.obj X₁.property
   have := enoughInjectives_modules B S hS Y.obj Y.property
   have := modulePushforward_additive B S hS f
-  have : (SheafOfModules.evaluation
+  have : (_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
       (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
   (injectiveResolution F).isoRightDerivedObj (modulePushforward B S hS f ⋙
-      SheafOfModules.evaluation
+      _root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
         (Opposite.op W)) n ≪≫
     Stacks.Cohomology.RightDerivedCoEdge.homologyIsoMapHomologyOfAcyclic
-      (SheafOfModules.evaluation
+      (_root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
         (Opposite.op W))
       (Stacks.RightDerivedComp.mapCocomplex (modulePushforward B S hS f)
@@ -311,7 +313,7 @@ def evaluationRightDerivedIso (f : X₁ ⟶ Y) (F : Modules.{u, u} B S hS X₁.o
           (acyclic_globalSectionsFunctor_modulePushforward_of_injective B S hS f _ m hm))
       (fun q => Stacks.Cohomology.RightDerivedCoEdge.acyclic_of_iso _
         ((injectiveResolution F).isoRightDerivedObj (modulePushforward B S hS f) q) (hR q)) n ≪≫
-    (SheafOfModules.evaluation
+    (_root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
         (Opposite.op W)).mapIso
       ((injectiveResolution F).isoRightDerivedObj (modulePushforward B S hS f) n).symm
@@ -328,13 +330,13 @@ theorem isZero_rightDerived_pushforwardEvaluation_of_isZero_rightDerived_evaluat
     (b : X₂ ⟶ Y) {W₂ : SmallEtale B S hS X₂.obj} (hW₂ : IsTerminal W₂)
     (K : Modules.{u, u} B S hS X₂.obj X₂.property) (n : ℕ)
     (h : have := hasInjectiveResolutions_modules B S hS X₂.obj X₂.property
-      IsZero (((SheafOfModules.evaluation
+      IsZero (((_root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS X₂.obj X₂.property).O))
           (Opposite.op W₂)).rightDerived
           n).obj K)) :
     have := hasInjectiveResolutions_modules B S hS X₂.obj X₂.property
-    IsZero (((modulePushforward B S hS b ⋙ SheafOfModules.evaluation
+    IsZero (((modulePushforward B S hS b ⋙ _root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O))
         (Opposite.op W)).rightDerived
         n).obj K) := by
@@ -343,20 +345,20 @@ theorem isZero_rightDerived_pushforwardEvaluation_of_isZero_rightDerived_evaluat
   let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O)
   let O₂ := (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X₂.obj X₂.property).O)
-  have : (SheafOfModules.evaluation O (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  have : (SheafOfModules.evaluation O₂ (Opposite.op W₂)).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  let T := modulePushforward B S hS b ⋙ SheafOfModules.evaluation O (Opposite.op W)
+  have : (_root_.SheafOfModules.evaluation O (Opposite.op W)).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  have : (_root_.SheafOfModules.evaluation O₂ (Opposite.op W₂)).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  let T := modulePushforward B S hS b ⋙ _root_.SheafOfModules.evaluation O (Opposite.op W)
   let G := forget₂ (ModuleCat.{u} (O.obj.obj (Opposite.op W))) AddCommGrpCat.{u} ⋙
     AddCommGrpCat.uliftFunctor.{u + 1, u}
   let G₂ := forget₂ (ModuleCat.{u} (O₂.obj.obj (Opposite.op W₂))) AddCommGrpCat.{u} ⋙
     AddCommGrpCat.uliftFunctor.{u + 1, u}
-  let e : T ⋙ G ≅ SheafOfModules.evaluation O₂ (Opposite.op W₂) ⋙ G₂ :=
+  let e : T ⋙ G ≅ _root_.SheafOfModules.evaluation O₂ (Opposite.op W₂) ⋙ G₂ :=
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft (modulePushforward B S hS b)
       (globalSectionsFunctorForgetIsoEvaluation.{u + 1, u, u, u} O (Opposite.op W) hW.op).symm ≪≫
       (Functor.associator _ _ _).symm ≪≫ globalSectionsModulePushforwardIso B S hS b ≪≫
       globalSectionsFunctorForgetIsoEvaluation.{u + 1, u, u, u} O₂ (Opposite.op W₂) hW₂.op
   exact isZero_of_isZero_obj_uliftForget
-    (isZero_obj_rightDerived_of_iso T (SheafOfModules.evaluation O₂ (Opposite.op W₂)) G G₂ e n K
+    (isZero_obj_rightDerived_of_iso T (_root_.SheafOfModules.evaluation O₂ (Opposite.op W₂)) G G₂ e n K
       (Functor.map_isZero G₂ h))
 
 end TerminalChart
@@ -364,3 +366,4 @@ end TerminalChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

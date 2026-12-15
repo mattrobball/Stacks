@@ -7,6 +7,7 @@ public import StacksFrontier.RingTheory.RegularLocalRing.Basic
 import all StacksFrontier.RingTheory.RegularLocalRing.Basic
 import StacksCore.Tactic.EgaSgaAttribute
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -413,6 +414,7 @@ end AssociatedGraded
 open IsLocalRing
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 variable {R : Type u} [CommRing R] [IsRegularLocalRing R] (xs : List R)
 
@@ -464,3 +466,4 @@ noncomputable def gradedRingEquivMvPolynomial (hxs : Ideal.ofList xs = maximalId
 end IsRegularLocalRing
 
 end
+end Stacks

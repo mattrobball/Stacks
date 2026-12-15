@@ -54,7 +54,7 @@ variable {X Y : Scheme.{u}}
 
 /-- The kernel of the arrow of the subobject presented by a monomorphism is the kernel of
 that monomorphism. -/
-theorem Scheme.Hom.ker_subobject_mk_arrow (f : X ⟶ Y) [Mono f] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ker_subobject_mk_arrow (f : X ⟶ Y) [Mono f] :
     (Subobject.mk f).arrow.ker = f.ker := by
   rw [← Subobject.underlyingIso_hom_comp_eq_mk f, Scheme.Hom.ker_comp_of_isIso]
 
@@ -62,7 +62,7 @@ namespace Scheme.IdealSheafData
 
 /-- Pulling back the subobject presented by a closed subscheme gives the subobject
 presented by the pulled-back ideal sheaf. -/
-theorem subobject_pullback_mk_subschemeι (I : Y.IdealSheafData) (f : X ⟶ Y) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subobject_pullback_mk_subschemeι (I : Y.IdealSheafData) (f : X ⟶ Y) :
     (Subobject.pullback f).obj (Subobject.mk I.subschemeι) =
       Subobject.mk (I.comap f).subschemeι :=
   Subobject.pullback_obj_mk
@@ -70,10 +70,10 @@ theorem subobject_pullback_mk_subschemeι (I : Y.IdealSheafData) (f : X ⟶ Y) :
       (subschemeMap _ _ f (I.le_map_comap f)) f (by simp) (by simp [ker_subschemeι])).flip
 
 /-- An ideal sheaf is determined by the subobject that its closed subscheme presents. -/
-theorem subobject_mk_subschemeι_inj {I J : X.IdealSheafData} :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.subobject_mk_subschemeι_inj {I J : X.IdealSheafData} :
     Subobject.mk I.subschemeι = Subobject.mk J.subschemeι ↔ I = J := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ rfl⟩
-  simpa only [Scheme.Hom.ker_subobject_mk_arrow, ker_subschemeι] using
+  simpa only [Stacks.AlgebraicGeometry.Scheme.Hom.ker_subobject_mk_arrow, ker_subschemeι] using
     congrArg (fun Z : Subobject X ↦ Z.arrow.ker) h
 
 end Scheme.IdealSheafData
@@ -89,9 +89,9 @@ exactly when the closed immersion it presents is an invariant monomorphism. -/
 theorem isInvariantClosedSubscheme_iff_isInvariantMonomorphism
     (Z : G.objects.left.IdealSheafData) :
     IsInvariantClosedSubscheme G Z ↔ IsInvariantMonomorphism G Z.subschemeι := by
-  rw [IsInvariantMonomorphism, Scheme.IdealSheafData.subobject_pullback_mk_subschemeι,
-    Scheme.IdealSheafData.subobject_pullback_mk_subschemeι,
-    Scheme.IdealSheafData.subobject_mk_subschemeι_inj]
+  rw [IsInvariantMonomorphism, AlgebraicGeometry.Scheme.IdealSheafData.subobject_pullback_mk_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.subobject_pullback_mk_subschemeι,
+    AlgebraicGeometry.Scheme.IdealSheafData.subobject_mk_subschemeι_inj]
 
 /-- The whole object scheme is an invariant subobject. -/
 theorem isInvariantMonomorphism_id : IsInvariantMonomorphism G (𝟙 G.objects.left) := by

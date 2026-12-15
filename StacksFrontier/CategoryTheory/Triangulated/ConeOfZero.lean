@@ -33,9 +33,10 @@ summand on which it is zero contributes a cone of a zero morphism.
 * [Stacks Project, Tag 05QT](https://stacks.math.columbia.edu/tag/05QT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
 
@@ -105,3 +106,4 @@ theorem nonempty_iso_biprod_shift_of_cone_biprod_map_id_zero {A B Z : C} (g : A 
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

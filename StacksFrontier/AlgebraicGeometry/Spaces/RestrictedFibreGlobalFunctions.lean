@@ -44,16 +44,18 @@ charts has to be checked.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : Scheme.{u}} (hT : B.Contains T)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T)
     (g : B.obj hT ⟶ B.obj hS) (v : Y.obj.obj (op (Over.mk g)))
     (hv : IsEtaleChart B S hS Y.obj (CostructuredArrow.mk (yonedaEquiv.symm v)))
 
@@ -95,11 +97,11 @@ variable {B S hS} in
 /-- Identifying sections of a restriction with sections of the original presheaf is natural in
 the presheaf. -/
 theorem restrictYonedaEquiv_comp_map {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (φ : F ⟶ G)
-    {U : BigFppfOver B T hT} (t : yoneda.obj U ⟶ (OverShriek.relocalizeRestrict g).obj F) :
-    OverShriek.restrictYonedaEquiv g U G (t ≫ (OverShriek.relocalizeRestrict g).map φ) =
-      OverShriek.restrictYonedaEquiv g U F t ≫ φ := by
+    {U : BigFppfOver B T hT} (t : yoneda.obj U ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj F) :
+    CategoryTheory.OverShriek.restrictYonedaEquiv g U G (t ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map φ) =
+      CategoryTheory.OverShriek.restrictYonedaEquiv g U F t ≫ φ := by
   apply yonedaEquiv.injective
-  simp only [OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
+  simp only [CategoryTheory.OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
     yonedaEquiv_comp]
   rfl
 
@@ -109,10 +111,10 @@ fppf site of `T` and read as a section of `Y`, is the section `v` pulled back al
 theorem restrictYonedaEquiv_comp_restrictedSection (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (v : Y.obj (op (Over.mk g))) {U : BigFppfOver B T hT}
     (k : U ⟶ Over.mk (𝟙 (B.obj hT))) :
-    OverShriek.restrictYonedaEquiv g U Y (yoneda.map k ≫ restrictedSection B S hS Y hT g v) =
+    CategoryTheory.OverShriek.restrictYonedaEquiv g U Y (yoneda.map k ≫ restrictedSection B S hS Y hT g v) =
       yoneda.map (Over.homMk U.hom rfl : (Over.map g).obj U ⟶ Over.mk g) ≫ yonedaEquiv.symm v := by
   apply yonedaEquiv.injective
-  simp only [OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
+  simp only [CategoryTheory.OverShriek.restrictYonedaEquiv, Equiv.trans_apply, Equiv.apply_symm_apply,
     yonedaEquiv_comp, yonedaEquiv_yoneda_map, restrictedSection]
   change Y.map ((Over.map g).map k).op v = Y.map (Over.homMk U.hom rfl :
     (Over.map g).obj U ⟶ Over.mk g).op v
@@ -125,7 +127,7 @@ variable {B S hS} in
 /-- The projection of the fibre of `f` over `v` to the restriction of `X`. -/
 noncomputable abbrev restrictedFibreFst {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (v : Y.obj (op (Over.mk g))) :
-    restrictedFibre B S hS f hT g v ⟶ (OverShriek.relocalizeRestrict g).obj X :=
+    restrictedFibre B S hS f hT g v ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X :=
   pullback.fst _ _
 
 variable {B S hS} in
@@ -140,16 +142,16 @@ variable {B S hS} in
 theorem restrictedFibre_isPullback {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (v : Y.obj (op (Over.mk g))) :
     IsPullback (restrictedFibreFst hT g f v) (restrictedFibreSnd hT g f v)
-      ((OverShriek.relocalizeRestrict g).map f) (restrictedSection B S hS Y hT g v) :=
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map f) (restrictedSection B S hS Y hT g v) :=
   IsPullback.of_hasPullback _ _
 
 /-- A scheme point of the fibre of `f` over `v`, read as a point of `X`, maps to the point of `Y`
 given by `v`. -/
 theorem restrictYonedaEquiv_fibrePoint_comp {U : BigFppfOver B T hT}
     (α : yoneda.obj U ⟶ restrictedFibre B S hS f.hom hT g v) :
-    OverShriek.restrictYonedaEquiv g U X.obj (α ≫ restrictedFibreFst hT g f.hom v) ≫ f.hom =
+    CategoryTheory.OverShriek.restrictYonedaEquiv g U X.obj (α ≫ restrictedFibreFst hT g f.hom v) ≫ f.hom =
       yoneda.map (Over.homMk U.hom rfl : (Over.map g).obj U ⟶ Over.mk g) ≫ yonedaEquiv.symm v := by
-  have hc : (α ≫ restrictedFibreFst hT g f.hom v) ≫ (OverShriek.relocalizeRestrict g).map f.hom =
+  have hc : (α ≫ restrictedFibreFst hT g f.hom v) ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map f.hom =
       yoneda.map (Yoneda.fullyFaithful.preimage (α ≫ restrictedFibreSnd hT g f.hom v)) ≫
         restrictedSection B S hS Y.obj hT g v := by
     rw [Yoneda.fullyFaithful.map_preimage, Category.assoc, Category.assoc,
@@ -174,7 +176,7 @@ noncomputable def fibrePointLift {U : BigFppfOver B T hT}
   (isPullback_etaleSectionChart B S hS f hT g v hv).lift
     (ObjectProperty.homMk (yoneda.map (Over.homMk U.hom rfl : (Over.map g).obj U ⟶ Over.mk g)))
     (ObjectProperty.homMk
-      (OverShriek.restrictYonedaEquiv g U X.obj (α ≫ restrictedFibreFst hT g f.hom v)))
+      (CategoryTheory.OverShriek.restrictYonedaEquiv g U X.obj (α ≫ restrictedFibreFst hT g f.hom v)))
     (ObjectProperty.hom_ext _
       (restrictYonedaEquiv_fibrePoint_comp B S hS f hT g v α).symm)
 
@@ -201,7 +203,7 @@ theorem fibrePointToBaseChange_toX {U : BigFppfOver B T hT}
     (α : yoneda.obj U ⟶ restrictedFibre B S hS f.hom hT g v) :
     (fibrePointLift B S hS f hT g v hv α).hom ≫
         (chartBaseChange B S hS f (etaleSectionChart B S hS hT g v hv)).obj.hom.hom =
-      OverShriek.restrictYonedaEquiv g U X.obj (α ≫ restrictedFibreFst hT g f.hom v) :=
+      CategoryTheory.OverShriek.restrictYonedaEquiv g U X.obj (α ≫ restrictedFibreFst hT g f.hom v) :=
   congrArg InducedCategory.Hom.hom
     ((isPullback_etaleSectionChart B S hS f hT g v hv).lift_snd _ _ _)
 
@@ -259,13 +261,13 @@ theorem basePoint_comp_eq :
 noncomputable def basePointToFibre :
     yoneda.obj (basePointBase B S hS f hT g v hv β) ⟶ restrictedFibre B S hS f.hom hT g v :=
   (restrictedFibre_isPullback hT g f.hom v).lift
-    ((OverShriek.restrictYonedaEquiv g _ X.obj).symm
+    ((CategoryTheory.OverShriek.restrictYonedaEquiv g _ X.obj).symm
       (yoneda.map (inv (basePointIso B S hS f hT g v hv β)) ≫ β ≫
         (chartBaseChange B S hS f (etaleSectionChart B S hS hT g v hv)).obj.hom.hom))
     (yoneda.map (Over.homMk (basePointToV B S hS f hT g v hv β).left (by simp) :
       basePointBase B S hS f hT g v hv β ⟶ Over.mk (𝟙 (B.obj hT))))
     (by
-      apply (OverShriek.restrictYonedaEquiv g _ Y.obj).injective
+      apply (CategoryTheory.OverShriek.restrictYonedaEquiv g _ Y.obj).injective
       rw [restrictYonedaEquiv_comp_map, Equiv.apply_symm_apply,
         restrictYonedaEquiv_comp_restrictedSection, Category.assoc]
       exact (congrArg (yoneda.map (inv (basePointIso B S hS f hT g v hv β)) ≫ ·)
@@ -277,7 +279,7 @@ noncomputable def basePointToFibre :
 carries. -/
 theorem basePointToFibre_fst :
     basePointToFibre B S hS f hT g v hv β ≫ restrictedFibreFst hT g f.hom v =
-      (OverShriek.restrictYonedaEquiv g _ X.obj).symm
+      (CategoryTheory.OverShriek.restrictYonedaEquiv g _ X.obj).symm
         (yoneda.map (inv (basePointIso B S hS f hT g v hv β)) ≫ β ≫
           (chartBaseChange B S hS f (etaleSectionChart B S hS hT g v hv)).obj.hom.hom) :=
   (restrictedFibre_isPullback hT g f.hom v).lift_fst _ _ _
@@ -287,11 +289,11 @@ variable {B S hS f hT g v hv} in
 `X`. -/
 theorem restrictedFibre_hom_ext {U : BigFppfOver B T hT}
     {a b : yoneda.obj U ⟶ restrictedFibre B S hS f.hom hT g v}
-    (h : OverShriek.restrictYonedaEquiv g U X.obj (a ≫ restrictedFibreFst hT g f.hom v) =
-      OverShriek.restrictYonedaEquiv g U X.obj (b ≫ restrictedFibreFst hT g f.hom v)) :
+    (h : CategoryTheory.OverShriek.restrictYonedaEquiv g U X.obj (a ≫ restrictedFibreFst hT g f.hom v) =
+      CategoryTheory.OverShriek.restrictYonedaEquiv g U X.obj (b ≫ restrictedFibreFst hT g f.hom v)) :
     a = b :=
   (restrictedFibre_isPullback hT g f.hom v).hom_ext
-    ((OverShriek.restrictYonedaEquiv g U X.obj).injective h)
+    ((CategoryTheory.OverShriek.restrictYonedaEquiv g U X.obj).injective h)
     (((Over.mkIdTerminal : IsTerminal (Over.mk (𝟙 (B.obj hT)))).isTerminalObj yoneda _).hom_ext
       _ _)
 
@@ -442,7 +444,7 @@ theorem chartFunctionsFromFibre_chartFunctionsToFibre
       s := by
   refine Subtype.ext (funext fun d => ?_)
   refine Eq.trans ?_ (s.property (toChartOfFibreChart B S hS f hT g v hv d.unop).op)
-  change _ = (Scheme.Γ.map (B.inclusion.map (𝟙 d.unop.left.left)).op).hom _
+  change _ = (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map (𝟙 d.unop.left.left)).op).hom _
   rw [CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
   rfl
 
@@ -485,7 +487,7 @@ noncomputable def toFibreChartOfChart
     c ⟶ fibreChartOfChart B S hS f hT g v hv (chartOfFibreChart B S hS f hT g v hv c) :=
   CostructuredArrow.homMk (toBasePointBase B S hS f hT g v hv c) (by
     refine restrictedFibre_hom_ext ?_
-    change OverShriek.restrictYonedaEquiv g _ X.obj
+    change CategoryTheory.OverShriek.restrictYonedaEquiv g _ X.obj
       (yoneda.map (toBasePointBase B S hS f hT g v hv c) ≫
         basePointToFibre B S hS f hT g v hv (fibrePointLift B S hS f hT g v hv c.hom).hom ≫
           restrictedFibreFst hT g f.hom v) = _
@@ -500,7 +502,7 @@ theorem chartFunctionsToFibre_chartFunctionsFromFibre
       t := by
   refine Subtype.ext (funext fun c => ?_)
   refine Eq.trans ?_ (t.property (toFibreChartOfChart B S hS f hT g v hv c.unop).op)
-  change _ = (Scheme.Γ.map (B.inclusion.map (𝟙 c.unop.left.left)).op).hom (t.val
+  change _ = (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map (𝟙 c.unop.left.left)).op).hom (t.val
     (op (fibreChartOfChart B S hS f hT g v hv (chartOfFibreChart B S hS f hT g v hv c.unop))))
   rw [CategoryTheory.Functor.map_id, op_id, CategoryTheory.Functor.map_id]
   rfl
@@ -520,7 +522,7 @@ noncomputable def chartFunctionsFibreEquiv :
 
 section AffineBase
 
-variable (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
     (g : B.obj hA ⟶ B.obj hS) (v : Y.obj.obj (op (Over.mk g)))
     (hv : IsEtaleChart B S hS Y.obj (CostructuredArrow.mk (yonedaEquiv.symm v)))
 
@@ -530,7 +532,7 @@ theorem chartFunctionsToFibre_chartPullbackFunctions (a : A) :
     chartFunctionsToFibre B S hS f hA g v hv (chartPullbackFunctions B S hS _ _
       ((spacesBaseChange B S hS f).projection.app
         ((comparisonFunctor B S hS Y).obj (etaleSectionChart B S hS hA g v hv))).hom
-      ((Scheme.ΓSpecIso (.of A)).inv.hom a)) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a)) =
     chartFunctionsOfBase B A hA (restrictedFibre B S hS f.hom hA g v) a := by
   refine Subtype.ext (funext fun c => ?_)
   have hp : yoneda.preimage ((fibrePointLift B S hS f hA g v hv c.unop.hom).hom ≫
@@ -540,8 +542,8 @@ theorem chartFunctionsToFibre_chartPullbackFunctions (a : A) :
     yoneda.map_injective ((yoneda.map_preimage _).trans
       (fibrePointToBaseChange_proj B S hS f hA g v hv c.unop.hom))
   exact (congrArg (fun k : (Over.map g).obj c.unop.left ⟶ Over.mk g =>
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom
-      ((Scheme.ΓSpecIso (.of A)).inv.hom a)) hp).trans rfl
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a)) hp).trans rfl
 
 /-- **The structure map on an affine étale chart `Spec A ⟶ Y`, through the fibre over the
 chart.** Let `v` be an étale chart of `Y` with source `Spec A`. Then `f♯ : 𝒪_Y ⟶ f_*𝒪_X` is
@@ -550,13 +552,13 @@ bijective on it exactly when the global functions of the fibre of `f` over `v`, 
 theorem bijective_structureSharp_app_iff_bijective_algebraMap :
     Function.Bijective ((structureSharp B S hS f).hom.app
         (op (etaleSectionChart B S hS hA g v hv))).hom ↔
-      Function.Bijective (algebraMap A (globalFunctions B (Spec (.of A)) hA
+      Function.Bijective (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA
         (restrictedFibre B S hS f.hom hA g v))) := by
   rw [bijective_structureSharp_app_iff]
   have hP := isAlgebraicSpace_restrictedFibre B S hS f.hom X.property Y.property hA g v
   let eW := (globalFunctionsChartEquiv B S hS
     (chartBaseChange B S hS f (etaleSectionChart B S hS hA g v hv)).obj.left).val
-  let eF := (globalFunctionsChartEquiv B (Spec (.of A)) hA ⟨_, hP⟩).val
+  let eF := (globalFunctionsChartEquiv B (AlgebraicGeometry.Spec (.of A)) hA ⟨_, hP⟩).val
   let E := (eW.trans (chartFunctionsFibreEquiv B S hS f hA g v hv)).trans eF.symm
   have key (a : A) : eF (algebraMap A _ a) = chartFunctionsToFibre B S hS f hA g v hv
       ((globalFunctionsChartEquiv B S hS
@@ -565,24 +567,24 @@ theorem bijective_structureSharp_app_iff_bijective_algebraMap :
           (etaleSectionChart B S hS hA g v hv)).obj.left (Over.mk g)
           ((spacesBaseChange B S hS f).projection.app
             ((comparisonFunctor B S hS Y).obj (etaleSectionChart B S hS hA g v hv)))
-          ((Scheme.ΓSpecIso (.of A)).inv.hom a))) := by
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom a))) := by
     refine (globalFunctionsChartEquiv_algebraMap B A hA ⟨_, hP⟩ a).trans
       ((chartFunctionsToFibre_chartPullbackFunctions B S hS f A hA g v hv a).symm.trans ?_)
     exact congrArg (chartFunctionsToFibre B S hS f hA g v hv)
       (globalFunctionsChartEquiv_pullbackToGlobalFunctions B S hS _ (Over.mk g)
         ((spacesBaseChange B S hS f).projection.app
           ((comparisonFunctor B S hS Y).obj (etaleSectionChart B S hS hA g v hv))) _).symm
-  have hfun : ⇑(algebraMap A (globalFunctions B (Spec (.of A)) hA
+  have hfun : ⇑(algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA
       (restrictedFibre B S hS f.hom hA g v))) =
       E ∘ (pullbackToGlobalFunctions B S hS (chartBaseChange B S hS f
         (etaleSectionChart B S hS hA g v hv)).obj.left (Over.mk g)
         ((spacesBaseChange B S hS f).projection.app
           ((comparisonFunctor B S hS Y).obj (etaleSectionChart B S hS hA g v hv)))) ∘
-        ⇑(Scheme.ΓSpecIso (.of A)).inv.hom := by
+        ⇑(AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom := by
     funext a
     exact eF.injective ((key a).trans (eF.apply_symm_apply _).symm)
   rw [hfun]
-  have hΓ : Function.Bijective ⇑(Scheme.ΓSpecIso (.of A)).inv.hom :=
+  have hΓ : Function.Bijective ⇑(AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom :=
     (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
   rw [Function.Bijective.of_comp_iff' E.bijective, Function.Bijective.of_comp_iff _ hΓ]
   rfl
@@ -592,18 +594,18 @@ source `Spec A`, the global functions of the fibre of `f` over `v`, formed over 
 `A`.** Every affine étale chart of `Y` is isomorphic to one whose source is literally `Spec A`,
 and the affine charts are a dense subsite of the small étale site. -/
 theorem isIso_structureSharp_of_bijective_algebraMap
-    (h : ∀ (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A))) (g : B.obj hA ⟶ B.obj hS)
+    (h : ∀ (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (g : B.obj hA ⟶ B.obj hS)
       (v : Y.obj.obj (op (Over.mk g)))
       (_ : IsEtaleChart B S hS Y.obj (CostructuredArrow.mk (yonedaEquiv.symm v))),
-      Function.Bijective (algebraMap A (globalFunctions B (Spec (.of A)) hA
+      Function.Bijective (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA
         (restrictedFibre B S hS f.hom hA g v)))) :
     IsIso (structureSharp B S hS f) := by
   refine isIso_structureSharp_of_isAffine B S hS f fun V hV => ?_
   rw [← bijective_structureSharp_app_iff]
   let T := (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)
   let A : Type u := Γ(T, ⊤)
-  have hA : B.Contains (Spec (.of A)) := by
-    have hT : T.size < B.cutoff := V.obj.left.left.property
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of A)) := by
+    have hT : (AlgebraicGeometry.Scheme.size T) < B.cutoff := V.obj.left.left.property
     rwa [Scheme.size_congr T.isoSpec] at hT
   let iI : B.obj hA ≅ V.obj.left.left := B.inclusion.preimageIso T.isoSpec.symm
   let g := iI.hom ≫ V.obj.left.hom
@@ -613,7 +615,7 @@ theorem isIso_structureSharp_of_bijective_algebraMap
     yonedaEquiv.symm_apply_eq.2 (yonedaEquiv_naturality _ _)
   have hv : IsEtaleChart B S hS Y.obj (CostructuredArrow.mk (yonedaEquiv.symm v)) := by
     change (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (yonedaEquiv.symm v)
     rw [hvv]
     exact MorphismProperty.RespectsIso.precomp _ (yoneda.map kI.hom) _ V.property
@@ -631,3 +633,4 @@ end AffineBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

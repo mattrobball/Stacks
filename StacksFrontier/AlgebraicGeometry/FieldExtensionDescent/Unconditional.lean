@@ -32,29 +32,31 @@ quasi-projective over `K`.
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Stacks.AlgebraicGeometry.AmpleLimit
 
 universe u
 
 namespace AlgebraicGeometry.FieldExtensionDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  [CompactSpace X] [QuasiSeparatedSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Ample invertible sheaves descend to a finitely generated subalgebra.** An ample invertible
 sheaf on `X_K` descends to an ample invertible sheaf on the base change of `X` to some finitely
 generated `k`-subalgebra of `K`. -/
 public theorem exists_isAmple_baseChangeDiagram_obj
-    (L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules)
+    (L : (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules)
     [inst : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
+      (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
       (structureSheafRing
-        (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L]
+        (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L]
     (hamp : Scheme.Modules.IsAmple
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
+      (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
     ∃ (i : (FGSubalgebra k K)ᵒᵖ) (N : ((baseChangeDiagram k K f).obj i).Modules),
       ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         ((baseChangeDiagram k K f).obj i).toRingedSpace.presheaf
@@ -65,15 +67,15 @@ public theorem exists_isAmple_baseChangeDiagram_obj
       ((baseChangeDiagram k K f).obj i).toRingedSpace.presheaf
       (structureSheafRing ((baseChangeDiagram k K f).obj i).toRingedSpace).property Lᵢ := hLᵢ
   have hpb : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
+      (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
       (structureSheafRing
-        (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property
-      ((Scheme.Modules.pullback ((baseChangeLimitCone k K f).cone.π.app i)).obj Lᵢ) :=
+        (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((baseChangeLimitCone k K f).cone.π.app i)).obj Lᵢ) :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback
       ((baseChangeLimitCone k K f).cone.π.app i).toLRSHom.toShHom Lᵢ
   have hamp' : Scheme.Modules.IsAmple
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f)
-      ((Scheme.Modules.pullback ((baseChangeLimitCone k K f).cone.π.app i)).obj Lᵢ) :=
+      (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f)
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((baseChangeLimitCone k K f).cone.π.app i)).obj Lᵢ) :=
     Scheme.Modules.isAmple_of_iso e hamp
   obtain ⟨j, g, hj⟩ := exists_isAmple_pullback_baseChangeDiagram_map k K f i Lᵢ hamp'
   exact ⟨j, _, inferInstance, hj⟩
@@ -81,21 +83,22 @@ public theorem exists_isAmple_baseChangeDiagram_obj
 end AlgebraicGeometry.FieldExtensionDescent
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k))
+variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- Let `k` be a field and `X` a scheme over `k`. If there exists an ample invertible sheaf on
 `X_K` for some field extension `K/k`, then `X` has an ample invertible sheaf. -/
 @[stacks 0BDC]
 public theorem exists_isAmple_of_fieldExtension
-    (h : ∃ L : (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules,
+    (h : ∃ L : (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).Modules,
         ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
-          (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
+          (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace.presheaf
           (structureSheafRing
-            (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L,
+            (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f).toRingedSpace).property L,
           Scheme.Modules.IsAmple
-            (pullback (Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
+            (Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) f) L) :
     ∃ M : X.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property M,
       Scheme.Modules.IsAmple X M := by
@@ -112,7 +115,7 @@ public theorem exists_isAmple_of_fieldExtension
 field extension `K/k`, then `X` is quasi-projective over `k`. -/
 @[stacks 0BDE, ega "IV 9.1.5" "quasi-projective case", ega "II 6.6.5" "quasi-proj. descent"]
 public theorem isQuasiProjective_of_fieldExtension
-    (h : IsQuasiProjective (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
+    (h : IsQuasiProjective (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :
     IsQuasiProjective f :=
   isQuasiProjective_of_fieldExtension_of_exists_isAmple_comm k K f
     (exists_isAmple_of_fieldExtension k K f) h
@@ -120,3 +123,4 @@ public theorem isQuasiProjective_of_fieldExtension
 end AlgebraicGeometry
 
 end
+end Stacks

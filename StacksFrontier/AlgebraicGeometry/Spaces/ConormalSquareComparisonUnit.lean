@@ -256,7 +256,7 @@ transpose along `L₁ ⊣ R₁` of `u`, followed by the mate of `α`.
 This is the description of a comparison of left adjoints that a consumer needs: the comparison
 cannot describe its own values, but a composite whose first factor is the comparison has a
 computable transpose. -/
-theorem homEquiv_comp_conjugateEquiv_app {C : Type*} [Category C] {D : Type*} [Category D]
+theorem _root_.Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv_app {C : Type*} [Category C] {D : Type*} [Category D]
     {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁)
     (x : C) (c : D) (u : L₁.obj x ⟶ c) :
     adj₂.homEquiv x c (α.app x ≫ u) =
@@ -270,14 +270,14 @@ transformation of the left adjoints are carried to one another by that transform
 
 `CategoryTheory.Adjunction.eq_leftAdjointUniq_hom_app_comp` is the case of two adjunctions with
 the same right adjoint and `α` the comparison of their left adjoints. -/
-theorem eq_comp_of_homEquiv_eq {C : Type*} [Category C] {D : Type*} [Category D]
+theorem _root_.Stacks.CategoryTheory.eq_comp_of_homEquiv_eq {C : Type*} [Category C] {D : Type*} [Category D]
     {L₁ L₂ : C ⥤ D} {R₁ R₂ : D ⥤ C} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (α : L₂ ⟶ L₁)
     (x : C) (c : D) (u₁ : L₂.obj x ⟶ c) (u : L₁.obj x ⟶ c)
     (h : adj₂.homEquiv x c u₁ =
       adj₁.homEquiv x c u ≫ (conjugateEquiv adj₁ adj₂ α).app c) :
     u₁ = α.app x ≫ u :=
   (adj₂.homEquiv x c).injective
-    (h.trans (homEquiv_comp_conjugateEquiv_app adj₁ adj₂ α x c u).symm)
+    (h.trans (Stacks.CategoryTheory.homEquiv_comp_conjugateEquiv_app adj₁ adj₂ α x c u).symm)
 
 /-- **Two square comparisons that carry one composite of unit maps to the other are equal**, as
 soon as the composite they are tested against is a monomorphism.
@@ -286,14 +286,14 @@ This is the form in which the two statements of this file are the compatibility 
 comparisons: each says `p = Φ ≫ q` for its own comparison, with `p` and `q` the two composites of
 pullback of regular functions round the square, so once an identification of the two developments
 has put the two pairs `(p, q)` on top of one another the two comparisons coincide. -/
-theorem eq_of_comp_eq_comp {C : Type*} [Category C] {U₀ U₁ V : C} {Φ Ψ : U₀ ⟶ U₁}
+theorem _root_.Stacks.CategoryTheory.eq_of_comp_eq_comp {C : Type*} [Category C] {U₀ U₁ V : C} {Φ Ψ : U₀ ⟶ U₁}
     (p : U₀ ⟶ V) (q : U₁ ⟶ V) [Mono q] (hΦ : p = Φ ≫ q) (hΨ : p = Ψ ≫ q) : Φ = Ψ :=
   (cancel_mono q).mp (hΦ.symm.trans hΨ)
 
 /-- **A three-fold composite of natural transformations, read at an object.**  Stated here so
 that a consumer instantiates it instead of writing the equation out: see the implementation
 notes for what writing it out costs. -/
-theorem natTrans_comp_comp_app {C : Type*} [Category C] {D : Type*} [Category D]
+theorem _root_.Stacks.CategoryTheory.natTrans_comp_comp_app {C : Type*} [Category C] {D : Type*} [Category D]
     {F G H K : C ⥤ D} (x : F ⟶ G) (y : G ⟶ H) (z : H ⟶ K) (M : C) :
     (x ≫ y ≫ z).app M = x.app M ≫ y.app M ≫ z.app M :=
   rfl
@@ -306,7 +306,7 @@ square comparison carries the composite along the second route to the composite 
 
 Both statements of this file are this lemma; stating it in an arbitrary category is what keeps
 the associativity out of the geometric goals, as the implementation notes record. -/
-theorem eq_square_comp_of_cancel {C : Type*} [Category C] {U₀ U₁ U₂ U₃ V : C}
+theorem _root_.Stacks.CategoryTheory.eq_square_comp_of_cancel {C : Type*} [Category C] {U₀ U₁ U₂ U₃ V : C}
     (a : U₀ ⟶ U₁) (a' : U₁ ⟶ U₀) (e : U₁ ⟶ U₂) (c : U₂ ⟶ U₃) (r : U₃ ⟶ V)
     (p : U₀ ⟶ V) (θ₁ : U₁ ⟶ V) (θ₂ : U₂ ⟶ V)
     (ha : a ≫ a' = 𝟙 U₀) (h₁ : θ₂ = c ≫ r) (h₂ : e ≫ θ₂ = θ₁) (h₃ : θ₁ = a' ≫ p) :
@@ -318,17 +318,17 @@ object: it carries the map along the first of the two comparisons to the composi
 other route.  Everything structural happens here, with the morphisms as variables, so that a
 consumer supplies the geometric terms and nothing else; see the implementation notes for why
 that matters. -/
-theorem eq_app_comp_of_split {C : Type*} [Category C] {D : Type*} [Category D]
+theorem _root_.Stacks.CategoryTheory.eq_app_comp_of_split {C : Type*} [Category C] {D : Type*} [Category D]
     {F G H K : C ⥤ D} {Φ : F ⟶ K} (x : F ⟶ G) (y : G ⟶ H) (z : H ⟶ K)
     (hΦ : Φ = x ≫ y ≫ z) (M : C) {V : D} (r : K.obj M ⟶ V)
     (θ₁ : G.obj M ⟶ V) (θ₂ : H.obj M ⟶ V)
     (h₁ : θ₂ = z.app M ≫ r) (h₂ : y.app M ≫ θ₂ = θ₁) :
     x.app M ≫ θ₁ = Φ.app M ≫ r := by
   subst hΦ
-  rw [natTrans_comp_comp_app, Category.assoc, Category.assoc, ← h₁, h₂]
+  rw [Stacks.CategoryTheory.natTrans_comp_comp_app, Category.assoc, Category.assoc, ← h₁, h₂]
 
 /-- **Cancelling a retraction off the front of such an identity.** -/
-theorem eq_of_cancel_comp {C : Type*} [Category C] {U₀ U₁ W V : C}
+theorem _root_.Stacks.CategoryTheory.eq_of_cancel_comp {C : Type*} [Category C] {U₀ U₁ W V : C}
     (a : U₀ ⟶ U₁) (a' : U₁ ⟶ U₀) (θ : U₁ ⟶ V) (p : U₀ ⟶ V) (Ψ : U₀ ⟶ W) (r : W ⟶ V)
     (ha : a ≫ a' = 𝟙 U₀) (h : a ≫ θ = Ψ ≫ r) (h' : θ = a' ≫ p) :
     p = Ψ ≫ r := by
@@ -338,17 +338,17 @@ end CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison `p^*𝒪 ⟶ 𝒪` is transported along an equality of morphisms.**  For
 `e : p = q` the transport `p^* ⟶ q^*` followed by the comparison of `q` is the comparison of
 `p`. -/
-theorem eqToHom_app_comp_structureModulePullbackMap {W Y : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.eqToHom_app_comp_structureModulePullbackMap {W Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     {p q : W ⟶ Y} (e : p = q) :
-    (eqToHom (congrArg (fun h : W ⟶ Y ↦ modulePullback B S hS h) e)).app
-          (structureUnitModule B S hS Y) ≫
-        structureModulePullbackMap B S hS q =
-      structureModulePullbackMap B S hS p := by
+    (eqToHom (congrArg (fun h : W ⟶ Y ↦ Stacks.AlgebraicGeometry.Space.modulePullback B S hS h) e)).app
+          (Stacks.AlgebraicGeometry.Space.structureUnitModule B S hS Y) ≫
+        Stacks.AlgebraicGeometry.Space.structureModulePullbackMap B S hS q =
+      Stacks.AlgebraicGeometry.Space.structureModulePullbackMap B S hS p := by
   subst e
   exact Category.id_comp _
 
@@ -362,10 +362,10 @@ variable {R₀ R₁ R₂ : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **The comparison `p^*𝒪 ⟶ 𝒪` of ringed spaces is transported along an equality of
 morphisms.** -/
-theorem modulePullbackCongr_hom_app_comp_modulePullbackUnitToUnit {p q : R₀ ⟶ R₁} (e : p = q) :
-    (modulePullbackCongr e).hom.app (SheafOfModules.unit (structureSheafRing R₁)) ≫
-        modulePullbackUnitToUnit q =
-      modulePullbackUnitToUnit p := by
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackCongr_hom_app_comp_modulePullbackUnitToUnit {p q : R₀ ⟶ R₁} (e : p = q) :
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackCongr e).hom.app (SheafOfModules.unit (Stacks.structureSheafRing R₁)) ≫
+        Stacks.RingedSpaceModuleAdjunction.modulePullbackUnitToUnit q =
+      Stacks.RingedSpaceModuleAdjunction.modulePullbackUnitToUnit p := by
   subst e
   exact Category.id_comp _
 
@@ -379,26 +379,26 @@ Both sides are morphisms out of a pullback, hence determined by their transposes
 the mate of `RingedSpaceModuleAdjunction.modulePushforwardComp`, whose components are identity
 morphisms; what is left is the cocycle condition
 `RingedSpaceModuleAdjunction.structureSheafModuleHom_comp`, which holds on the nose. -/
-theorem modulePullbackComp_hom_app_unit_comp (f : R₀ ⟶ R₁) (g : R₁ ⟶ R₂) :
-    modulePullbackUnitToUnit (f ≫ g) =
-      (modulePullbackComp f g).hom.app (SheafOfModules.unit (structureSheafRing R₂)) ≫
-        (modulePullback f).map (modulePullbackUnitToUnit g) ≫ modulePullbackUnitToUnit f := by
-  refine eq_comp_of_homEquiv_eq
-    ((modulePullbackPushforwardAdjunction g).comp (modulePullbackPushforwardAdjunction f))
-    (modulePullbackPushforwardAdjunction (f ≫ g)) (modulePullbackComp f g).hom
-    (SheafOfModules.unit (structureSheafRing R₂))
-    (SheafOfModules.unit (structureSheafRing R₀)) _ _ ?_
-  rw [conjugateEquiv_modulePullbackComp_hom f g, Adjunction.comp_homEquiv, Equiv.trans_apply,
-    Adjunction.homEquiv_naturality_left, homEquiv_modulePullbackUnitToUnit f,
-    Adjunction.homEquiv_naturality_right, homEquiv_modulePullbackUnitToUnit g,
-    homEquiv_modulePullbackUnitToUnit (f ≫ g)]
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_hom_app_unit_comp (f : R₀ ⟶ R₁) (g : R₁ ⟶ R₂) :
+    Stacks.RingedSpaceModuleAdjunction.modulePullbackUnitToUnit (f ≫ g) =
+      (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp f g).hom.app (SheafOfModules.unit (Stacks.structureSheafRing R₂)) ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePullback f).map (Stacks.RingedSpaceModuleAdjunction.modulePullbackUnitToUnit g) ≫ Stacks.RingedSpaceModuleAdjunction.modulePullbackUnitToUnit f := by
+  refine Stacks.CategoryTheory.eq_comp_of_homEquiv_eq
+    ((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction g).comp (Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f))
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction (f ≫ g)) (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp f g).hom
+    (SheafOfModules.unit (Stacks.structureSheafRing R₂))
+    (SheafOfModules.unit (Stacks.structureSheafRing R₀)) _ _ ?_
+  rw [Stacks.RingedSpaceModuleAdjunction.conjugateEquiv_modulePullbackComp_hom f g, Adjunction.comp_homEquiv, Equiv.trans_apply,
+    Adjunction.homEquiv_naturality_left, Stacks.RingedSpaceModuleAdjunction.homEquiv_modulePullbackUnitToUnit f,
+    Adjunction.homEquiv_naturality_right, Stacks.RingedSpaceModuleAdjunction.homEquiv_modulePullbackUnitToUnit g,
+    Stacks.RingedSpaceModuleAdjunction.homEquiv_modulePullbackUnitToUnit (f ≫ g)]
   exact (Category.comp_id _).symm
 
 end RingedSpaceModuleAdjunction
 
 namespace Stacks.ClosedImmersion
 
-open _root_.Stacks.AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry _root_.RingedSpaceModuleAdjunction
 
 variable {Z Z' W W' : AlgebraicGeometry.RingedSpace.{u, u}} {i : Z ⟶ Z'} {j : W ⟶ W'}
     {f : Z ⟶ W} {k : Z' ⟶ W'}
@@ -415,17 +415,17 @@ transport along the square's commutativity in between.  The spaces-side mirror o
 is the half of the comparison this file does not prove; the module documentation writes it out
 and records what it costs. -/
 theorem pullbackCompIso_hom_comp_modulePullbackUnitToUnit (comm : i ≫ k = f ≫ j) :
-    (modulePullback f).map (modulePullbackUnitToUnit j) ≫ modulePullbackUnitToUnit f =
+    (RingedSpaceModuleAdjunction.modulePullback f).map (RingedSpaceModuleAdjunction.modulePullbackUnitToUnit j) ≫ RingedSpaceModuleAdjunction.modulePullbackUnitToUnit f =
       (pullbackCompIso comm (SheafOfModules.unit (structureSheafRing W'))).hom ≫
-        (modulePullback i).map (modulePullbackUnitToUnit k) ≫ modulePullbackUnitToUnit i := by
+        (RingedSpaceModuleAdjunction.modulePullback i).map (RingedSpaceModuleAdjunction.modulePullbackUnitToUnit k) ≫ RingedSpaceModuleAdjunction.modulePullbackUnitToUnit i := by
   have hsplit := pullbackCompIso_hom comm (SheafOfModules.unit (structureSheafRing W'))
-  have hik := modulePullbackComp_hom_app_unit_comp i k
-  have hfj := modulePullbackComp_hom_app_unit_comp f j
-  have htr := modulePullbackCongr_hom_app_comp_modulePullbackUnitToUnit comm.symm
-  have hcancel := Iso.inv_hom_id_app (modulePullbackComp f j)
+  have hik := RingedSpaceModuleAdjunction.modulePullbackComp_hom_app_unit_comp i k
+  have hfj := RingedSpaceModuleAdjunction.modulePullbackComp_hom_app_unit_comp f j
+  have htr := RingedSpaceModuleAdjunction.modulePullbackCongr_hom_app_comp_modulePullbackUnitToUnit comm.symm
+  have hcancel := Iso.inv_hom_id_app (RingedSpaceModuleAdjunction.modulePullbackComp f j)
     (SheafOfModules.unit (structureSheafRing W'))
   exact Eq.symm (Eq.trans (eq_whisker hsplit _)
-    (eq_square_comp_of_cancel _ _ _ _ _ _ _ _ hcancel hik htr hfj).symm)
+    (CategoryTheory.eq_square_comp_of_cancel _ _ _ _ _ _ _ _ hcancel hik htr hfj).symm)
 
 end Stacks.ClosedImmersion
 

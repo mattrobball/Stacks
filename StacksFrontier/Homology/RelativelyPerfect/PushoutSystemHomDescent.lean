@@ -51,10 +51,11 @@ only the cocycle condition `totalDerivedExtensionScalarsComp_assoc`.
 * [The Stacks Project, Tag 0DHX](https://stacks.math.columbia.edu/tag/0DHX)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace PseudoCoherence.PushoutSystem
 
@@ -536,7 +537,7 @@ theorem algCocone_ι_hom_apply (j : J) (x : P.algDiagram.obj j) :
 /-- `R∞` is a colimit of `R₀`-algebras when it is a colimit of rings. -/
 def isColimitAlgCocone [IsDirected J (· ≤ ·)] [Nonempty J] (hcR : IsColimit P.cR) :
     IsColimit P.algCocone := by
-  have : IsConnected J := IsFiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   have h : IsColimit ((Under.forget R₀).mapCocone P.underCocone) := hcR
   exact isColimitOfPreserves _ (isColimitOfReflects (Under.forget R₀) h)
 
@@ -679,3 +680,4 @@ end PushoutSystemData
 end Pushouts
 
 end PseudoCoherence.PushoutSystem
+end Stacks

@@ -55,14 +55,16 @@ nonempty stratum would have a nonempty fibre, hence give a point of `V`. So the 
 * [Stacks Project, Tag 086T](https://stacks.math.columbia.edu/tag/086T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -92,22 +94,22 @@ private theorem eq_empty_of_forall_genericPoints_notMem {Y : Type*} [Topological
 its fibre degree is constant because the target has a single point. -/
 @[ega "IV 18.2.7" "special case"]
 private theorem exists_isFiniteLocallyFreeOfRank_of_etale_of_isFinite {k : Type u} [Field k]
-    {A : Scheme.{u}} (f : A ⟶ Spec (.of k)) [_root_.AlgebraicGeometry.Etale f]
+    {A : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ AlgebraicGeometry.Spec (.of k)) [_root_.AlgebraicGeometry.Etale f]
     [_root_.AlgebraicGeometry.IsFinite f] : ∃ r : ℕ, IsFiniteLocallyFreeOfRank f r := by
-  have hlqf := _root_.AlgebraicGeometry.locallyQuasiFinite_of_etale f
-  have : LocallyOfFiniteType f := hlqf.1
-  have : LocallyQuasiFinite f := hlqf.2
-  have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
+  have hlqf := locallyQuasiFinite_of_etale f
+  have : AlgebraicGeometry.LocallyOfFiniteType f := hlqf.1
+  have : AlgebraicGeometry.LocallyQuasiFinite f := hlqf.2
+  have : CompactSpace A := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   obtain ⟨s, hs, -⟩ := existsUnique_rank_of_bounded_fiber f
-    (_root_.AlgebraicGeometry.hasUniversallyBoundedFibers_of_locallyQuasiFinite f)
-    (default : Spec (.of k))
+    (hasUniversallyBoundedFibers_of_locallyQuasiFinite f)
+    (default : AlgebraicGeometry.Spec (.of k))
   exact ⟨s, rank_of_constant_fiber_rank f s fun t ↦ by
-    rwa [Subsingleton.elim t (default : Spec (.of k))]⟩
+    rwa [Subsingleton.elim t (default : AlgebraicGeometry.Spec (.of k))]⟩
 
 /-- A fibre which is finite locally free of degree at most `n` does not have degree at least
 `n + 1`, the degree of a finite locally free morphism over a field being unique. -/
 private theorem not_degreeGe_succ_of_isFiniteLocallyFreeOfRank_le {k : Type u} [Field k]
-    {A : Scheme.{u}} (f : A ⟶ Spec (.of k)) {r n : ℕ} (hr : IsFiniteLocallyFreeOfRank f r)
+    {A : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ AlgebraicGeometry.Spec (.of k)) {r n : ℕ} (hr : IsFiniteLocallyFreeOfRank f r)
     (hrn : r ≤ n) : ¬ DegreeGe f (n + 1) := by
   rintro (hnf | ⟨t, htn, ht⟩)
   · exact hnf ((isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).1
@@ -117,8 +119,8 @@ private theorem not_degreeGe_succ_of_isFiniteLocallyFreeOfRank_le {k : Type u} [
 
 /-- Having degree at least `n + 1` forces the fibre to be nonempty: a morphism with empty
 source is finite locally free of degree zero. -/
-private theorem nonempty_of_degreeGe_succ {k : Type u} [Field k] {A : Scheme.{u}}
-    (f : A ⟶ Spec (.of k)) {n : ℕ} (h : DegreeGe f (n + 1)) : Nonempty A := by
+private theorem nonempty_of_degreeGe_succ {k : Type u} [Field k] {A : AlgebraicGeometry.Scheme.{u}}
+    (f : A ⟶ AlgebraicGeometry.Spec (.of k)) {n : ℕ} (h : DegreeGe f (n + 1)) : Nonempty A := by
   by_contra hA
   have : IsEmpty A := not_nonempty_iff.mp hA
   exact not_degreeGe_succ_of_isFiniteLocallyFreeOfRank_le f
@@ -126,7 +128,7 @@ private theorem nonempty_of_degreeGe_succ {k : Type u} [Field k] {A : Scheme.{u}
 
 /-! ### Reading an open set of points on the representing scheme -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private theorem mem_iff_pointsToScheme_mem {U : BigFppfOver B S hS}
     {W : Set (points B S hS (yoneda.obj U))}
@@ -185,7 +187,7 @@ of the fibre. -/
 private theorem mem_genericPoints_of_mem_fibre {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ X}
     (hφ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (p : FieldValuedPoint B S hS X)
     (hdim : localRingDimension B S hS (p.class B S hS X) = 0)
@@ -243,7 +245,7 @@ private theorem exists_isFiniteLocallyFreeOfRank_snd_of_mono
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ X}
     (hφ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hgenfin : (genericPoints ((BigFppfOver.toScheme B S hS).obj U)).Finite)
     (p : FieldValuedPoint B S hS X) (hmono : Mono (yonedaEquiv.symm p.value))
@@ -278,19 +280,19 @@ private theorem exists_isFiniteLocallyFreeOfRank_snd_of_mono
       ((relativelyRepresentable_of_isAlgebraicSpace B S hS hX φ).snd
         (yonedaEquiv.symm p.value))) :=
     hφ.property_snd _
-  have hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map
+  have hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map
       ((relativelyRepresentable_of_isAlgebraicSpace B S hS hX φ).snd
         (yonedaEquiv.symm p.value))) := by
-    rw [quasiCompact_iff_forall_isAffineOpen]
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     intro W _
     exact (Set.toFinite (((BigFppfOver.toScheme B S hS).map
       ((relativelyRepresentable_of_isAlgebraicSpace B S hS hX φ).snd
         (yonedaEquiv.symm p.value))) ⁻¹' (W : Set _))).isCompact
-  have hart : IsLocallyArtinian (Spec (CommRingCat.of p.carrier)) := inferInstance
-  have hlqf : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
+  have hart : AlgebraicGeometry.IsLocallyArtinian (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)) := inferInstance
+  have hlqf : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
       ((relativelyRepresentable_of_isAlgebraicSpace B S hS hX φ).snd
         (yonedaEquiv.symm p.value))) :=
-    (_root_.AlgebraicGeometry.locallyQuasiFinite_of_etale _).2
+    (locallyQuasiFinite_of_etale _).2
   have hfin : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map
       ((relativelyRepresentable_of_isAlgebraicSpace B S hS hX φ).snd
         (yonedaEquiv.symm p.value))) :=
@@ -310,7 +312,7 @@ private theorem hasUniversallyBoundedFibers_of_forall_not_degreeGe_succ
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {U : BigFppfOver B S hS} {φ : yoneda.obj U ⟶ X}
     (hφ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ) (n : ℕ)
     (hbound : ∀ p : FieldValuedPoint B S hS X,
       ¬ DegreeGe ((BigFppfOver.toScheme B S hS).map
@@ -356,13 +358,13 @@ its points of codimension zero is represented by a monomorphism from the spectru
 field. -/
 @[stacks 0BB8]
 theorem isReasonableSpace_of_finite_irreducibleComponents_of_mono
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hfinite : ∀ U : BigFppfOver B S hS,
       CompactSpace ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ f : yoneda.obj U ⟶ X,
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) f →
         (irreducibleComponents ((BigFppfOver.toScheme B S hS).obj U)).Finite)
     (hgeneric : ∀ x : points B S hS X, localRingDimension B S hS x = 0 →
@@ -371,7 +373,7 @@ theorem isReasonableSpace_of_finite_irreducibleComponents_of_mono
     IsReasonableSpace B S hS X := by
   classical
   intro U hU φ hφ
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   have hUcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := inferInstance
   have hgenfin : (genericPoints ((BigFppfOver.toScheme B S hS).obj U)).Finite :=
     genericPoints.finite (hfinite U hUcpt φ hφ)
@@ -457,3 +459,4 @@ theorem isReasonableSpace_of_finite_irreducibleComponents_of_mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

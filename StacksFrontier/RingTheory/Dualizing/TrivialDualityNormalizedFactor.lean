@@ -54,9 +54,10 @@ universe is `StacksDraft.DerivedRingEquivIso.derivedHomRingEquivIso` applied to
 * [Stacks Project, Tag 09S3](https://stacks.math.columbia.edu/tag/09S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGraded DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGraded DifferentialGradedModule
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -87,3 +88,4 @@ theorem exists_derivedHom_iso_derivedTensor_baseBimodule
 end Dualizing
 
 end
+end Stacks

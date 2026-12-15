@@ -60,30 +60,32 @@ property exactly when `t' = t(u ∪ -)` for a unit `u` of `H⁰(X, 𝒪_X)`
 * [Stacks Project, Tag 0FW6](https://stacks.math.columbia.edu/tag/0FW6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.CechSheaf (SectionRing)
 open Stacks.Cech.Hypercohomology
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
 open Stacks.Duality (sheafCohomology singleModule)
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.TopDegreeDifferential
+open _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential
   (rightDerived_map_deRham_d_eq_zero_of_isProper_of_smooth)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
   Stacks.SheafOfModules.Tensor.ringSheaf AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### `H⁰(X, Ω⁰) = H⁰(X, 𝒪_X)` and the unit law in the top degree -/
 
@@ -135,12 +137,12 @@ def deRhamBottomIso :
 
 /-- The forward map of `deRhamBottomIso` is `truncLEι`, the inclusion `Ω⁰[0] ⟶ σ^{≤0}Ω^•`. -/
 theorem deRhamBottomIso_hom :
-    (deRhamBottomIso f).hom = truncLEι (inverseImageRingSheaf f) (deRhamPlus f) 0 :=
+    (deRhamBottomIso f).hom = Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) 0 :=
   rfl
 
 section AffineDiagonal
 
-variable [IsAffineHom (pullback.diagonal (terminal.from X))]
+variable [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **`H⁰(X, Ω^•_{X/k}) ⟶ H⁰(X, 𝒪_X)`**, induced by `Ω^• ⟶ Ω⁰[0] = 𝒪_X[0]`: the projection onto
 `σ^{≤0}Ω^• = Ω⁰[0]`, the identification of `H⁰(X, Ω⁰[0])` with the Hodge cohomology group
@@ -169,13 +171,13 @@ theorem hodgeZeroAddEquiv_deRhamZeroHyper
     hodgeZeroAddEquiv f (deRhamZeroHyper f ξ) = formsTransfer f 0 0 (deRhamZeroClass f ξ) :=
   (hodgeZeroAddEquiv f).apply_symm_apply _
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X))] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] in
 /-- Mapping `deRhamZeroClass f ξ` along `Ω⁰[0] ⟶ σ^{≤0}Ω^•` recovers the image of `ξ` under the
 projection `Ω^• ⟶ σ^{≤0}Ω^•`. -/
 theorem hypercohomologyMap_truncLEι_deRhamZeroClass
     (ξ : hypercohomology (inverseImageRingSheaf f) (deRhamPlus f) 0) :
     hypercohomologyMap (inverseImageRingSheaf f)
-      (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) 0) 0
+      (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) 0) 0
         (deRhamZeroClass f ξ) =
       hypercohomologyMap (inverseImageRingSheaf f)
         (truncLEπ (inverseImageRingSheaf f) (deRhamPlus f) 0) 0
@@ -192,7 +194,7 @@ section Top
 
 variable (d : ℕ) (hd : ∀ n, (d : ℤ) < n → IsZero ((deRhamPlus f).obj.X n))
   (hι : Function.Bijective (hypercohomologyMap (inverseImageRingSheaf f)
-    (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)))
+    (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)))
 
 /-- **`H^{2d}(X, Ω^•) ≅ Hᵈ(X, Ωᵈ)`**, `k`-linearly, when the de Rham complex vanishes above
 degree `d` and `Ωᵈ[-d] ⟶ σ^{≤d}Ω^• = Ω^•` is bijective on `H^{2d}`. -/
@@ -203,7 +205,7 @@ def deRhamTopEquiv :
       (truncLEπ (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d))
       (bijective_hypercohomologyMap_truncLEπ (deRhamPlus f) d _ hd)).trans
     ((LinearEquiv.ofBijective (hypercohomologyMapK (inverseImageRingSheaf f) (deRhamCoeff f)
-      (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)) hι).symm.trans
+      (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)) hι).symm.trans
       (formsTransfer f d d))
 
 /-- On a class coming from the truncation `truncPlus` in degree `2d`, `deRhamTopEquiv` is the
@@ -220,7 +222,7 @@ theorem deRhamTopEquiv_hypercohomologyMap_ιTruncPlus
         (hypercohomologyMap (inverseImageRingSheaf f)
           (ιTruncPlus (inverseImageRingSheaf f) (deRhamPlus f) d) _ w) =
       hypercohomologyMap (inverseImageRingSheaf f)
-        (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)
+        (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)
           (hypercohomologyMap (inverseImageRingSheaf f) (truncPlusπ (deRhamPlus f).obj d) _ w) := by
     change (hypercohomologyMap _ _ _ ≫ hypercohomologyMap _ _ _) w =
       (hypercohomologyMap _ _ _ ≫ hypercohomologyMap _ _ _) w
@@ -281,7 +283,7 @@ section Duality
 variable (d : ℕ) [NoetherianSpace X] (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞))
   (hd : ∀ n, (d : ℤ) < n → IsZero ((deRhamPlus f).obj.X n))
   (hι : Function.Bijective (hypercohomologyMap (inverseImageRingSheaf f)
-    (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)))
+    (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)))
 
 /-- The cup product of de Rham cohomology over `k`, computed in hypercohomology. -/
 abbrev deRhamCupK (i j n : ℤ) (h : i + j = n) :
@@ -306,7 +308,7 @@ theorem isPerfPair_deRhamCupK (tH : sheafCohomology f (relativeDifferentialForms
       (truncLEPlus (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d) →ₗ[k] k :=
     tH ∘ₗ (formsTransfer f d d).toLinearMap ∘ₗ
       (LinearEquiv.ofBijective (hypercohomologyMapK (inverseImageRingSheaf f) (deRhamCoeff f)
-        (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)) hι).symm.toLinearMap
+        (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)) hι).symm.toLinearMap
   exact isPerfPair_cupK_of_gradedPerfect (deRhamCoeff f) (deRhamPlus f)
     (cechComputesSheaf_deRhamComplexInt_X f)
     (SheafOfModules.deRhamCechPairing (deRhamAlgebras f)
@@ -329,7 +331,7 @@ theorem deRhamCupK_zero_apply (t₀ : sheafCohomology f (relativeDifferentialFor
         (deRhamTopEquiv f d hd hι η)) :=
   congrArg t₀ (deRhamTopEquiv_cup f d hd hι ξ η)
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X))] [NoetherianSpace X] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] [NoetherianSpace X] in
 /-- The pairing `(g, w) ↦ tH(g · w)` is perfect when `tH` makes the pairings of Hodge duality
 perfect: it is the pairing `H⁰(X, Ω⁰) × Hᵈ(X, Ωᵈ) ⟶ k` through `H⁰(X, Ω⁰) = H⁰(X, 𝒪_X)`. -/
 theorem isPerfPair_smul_of_hodgePairing
@@ -519,8 +521,8 @@ end Duality
 /-- **De Rham cohomology `Hⁿ_{dR}(X/k)` as a `k`-vector space**: the `H⁰(Spec k, 𝒪)`-module of
 [Stacks, Tag 0FL6], read over `k` along `k ≅ H⁰(Spec k, 𝒪)`. -/
 abbrev deRhamCohomologyOverField (n : ℤ) : ModuleCat.{u} k :=
-  (ModuleCat.restrictScalars.{u} (Scheme.ΓSpecIso (.of k)).inv.hom).obj
-    (f.deRhamCohomologyBaseModule n)
+  (ModuleCat.restrictScalars.{u} (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).obj
+    ((deRhamCohomologyBaseModule f n))
 
 /-- De Rham cohomology is the hypercohomology of the de Rham complex, `k`-linearly. -/
 def deRhamHyperEquiv (n : ℤ) :
@@ -549,7 +551,7 @@ def deRhamCupBilinear (i j n : ℤ) (h : i + j = n) :
 /-- `deRhamCupBilinear` evaluates to the cup product `deRhamCup` of de Rham cohomology. -/
 theorem deRhamCupBilinear_apply (i j n : ℤ) (h : i + j = n) (x : deRhamCohomologyOverField f i)
     (y : deRhamCohomologyOverField f j) :
-    deRhamCupBilinear f i j n h x y = f.deRhamCup i j n h x y := by
+    deRhamCupBilinear f i j n h x y = (deRhamCup f i j n h x y) := by
   unfold deRhamCupBilinear deRhamCup SheafOfModules.deRhamCechCup
   rfl
 
@@ -561,10 +563,10 @@ def deRhamCohomologyZeroToSections : deRhamCohomologyOverField f 0 →+ Γ(X, �
 
 section Main
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X))] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] in
 /-- The terms of the de Rham complex of a morphism smooth of relative dimension `d` vanish above
 degree `d`. -/
-theorem isZero_deRhamPlus_X_of_lt (d : ℕ) [SmoothOfRelativeDimension d f] (n : ℤ)
+theorem isZero_deRhamPlus_X_of_lt (d : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension d f] (n : ℤ)
     (hn : (d : ℤ) < n) : IsZero ((deRhamPlus f).obj.X n) := by
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ n by omega)
   rw [deRhamPlus_X]
@@ -572,18 +574,18 @@ theorem isZero_deRhamPlus_X_of_lt (d : ℕ) [SmoothOfRelativeDimension d f] (n :
 
 /-- For `X` smooth and proper over `k` and equidimensional of dimension `d`, the inclusion
 `Ωᵈ[-d] ⟶ σ^{≤d}Ω^•` is bijective on `H^{2d}`. -/
-private theorem bijective_truncLEι_of_equidimensional [IsProper f] [Smooth f] (d : ℕ)
+private theorem bijective_truncLEι_of_equidimensional [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (d : ℕ)
     (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = d) :
     Function.Bijective (hypercohomologyMap (inverseImageRingSheaf f)
-      (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)) := by
+      (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) ((d : ℤ) + d)) := by
   have := smoothOfRelativeDimension_of_equidimensional k f hequi d hdim
-  have : IsNoetherian X :=
+  have : AlgebraicGeometry.IsNoetherian X :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k f
   exact bijective_hypercohomologyMap_truncLEι_deRham f d hdim.le fun e he => by
     subst he
     exact rightDerived_map_deRham_d_eq_zero_of_isProper_of_smooth f hequi (e + 1) hdim
 
-variable [IsProper f] [Smooth f] [Nonempty X] (d : ℕ) (hequi : TopologicalSpace.Equidimensional X)
+variable [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [Nonempty X] (d : ℕ) (hequi : TopologicalSpace.Equidimensional X)
   (hdim : topologicalKrullDim X = d)
 
 include hequi hdim in
@@ -605,7 +607,7 @@ theorem deRhamPoincareDualityHyper :
             deRhamZeroHyper f ξ = u ∧
               t' = t ∘ₗ deRhamCupK f 0 ((d : ℤ) + d) ((d : ℤ) + d) (zero_add _) ξ := by
   have := smoothOfRelativeDimension_of_equidimensional k f hequi d hdim
-  have : IsNoetherian X :=
+  have : AlgebraicGeometry.IsNoetherian X :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k f
   have hd := isZero_deRhamPlus_X_of_lt f d
   have hι := bijective_truncLEι_of_equidimensional f d hequi hdim
@@ -620,7 +622,7 @@ equidimensional: the map induced by `Ω^•_{X/k} ⟶ 𝒪_X[0]` is bijective. -
 theorem bijective_deRhamCohomologyZeroToSections :
     Function.Bijective (deRhamCohomologyZeroToSections f) := by
   have := smoothOfRelativeDimension_of_equidimensional k f hequi d hdim
-  have : IsNoetherian X :=
+  have : AlgebraicGeometry.IsNoetherian X :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k f
   have hι := bijective_truncLEι_of_equidimensional f d hequi hdim
   obtain ⟨tH, hH, -⟩ := hodgeDuality f d hequi hdim
@@ -698,7 +700,7 @@ is separated, so it has affine diagonal. -/
 there is t : H^{2d}_dR(X/k) -> k, unique up to precomposition with multiplication by a unit of \
 H^0(X, O_X), such that for all i the pairing H^i_dR(X/k) x H^{2d-i}_dR(X/k) -> k, \
 (xi, xi') |-> t(xi cup xi') is perfect"]
-theorem deRhamPoincareDuality [IsProper f] [Smooth f] [Nonempty X] (d : ℕ)
+theorem deRhamPoincareDuality [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] [Nonempty X] (d : ℕ)
     (hequi : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = d) :
     letI := AlgebraicGeometry.DeRhamTypeComplex.isAffineHom_diagonal_of_isProper f
     ∃ t : deRhamCohomologyOverField f ((d : ℤ) + d) →ₗ[k] k,
@@ -716,3 +718,4 @@ theorem deRhamPoincareDuality [IsProper f] [Smooth f] [Nonempty X] (d : ℕ)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

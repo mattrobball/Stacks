@@ -110,7 +110,7 @@ open Stacks.LocalCohomology
 /-! ### The structure sheaf as a module over itself -/
 
 private instance isCoherent_unitModule (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    (unitModule X).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (unitModule X)) :=
   Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
 
 /-! ### Krull's intersection theorem for the structure sheaf -/

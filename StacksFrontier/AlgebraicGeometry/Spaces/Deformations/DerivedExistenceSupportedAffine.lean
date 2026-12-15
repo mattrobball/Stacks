@@ -62,6 +62,7 @@ does not check that unfolding in reasonable time against the explicit `K`.
 * [Stacks Project, Tag 056I](https://stacks.math.columbia.edu/tag/056I)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
@@ -76,12 +77,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] HasDerivedCategory.standard
@@ -168,7 +170,7 @@ theorem exists_isProperOver_supportOfSheaf_homology_quasicoherentLimit_subset
   let X := D.X.left
   let e := affineSpaceAffineChartIso B S hS X.obj hX
   let T' := affineSpaceAffineChart B S hS X.obj hX
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') :=
     isAffine_affineSpaceAffineChart B S hS X.obj hX
   let U := etaleChartOfIso B S hS e
   let K := (spaceQuasicoherentProp B S hS X).ι.obj D.quasicoherentLimit
@@ -185,9 +187,9 @@ theorem exists_isProperOver_supportOfSheaf_homology_quasicoherentLimit_subset
       (IsPullback.of_horiz_isIso (fst := e.inv) (snd := e.inv ≫ h.hom) (f := h.hom)
         (g := 𝟙 _) ⟨by simp⟩) D.finitePresentation
   have hφ : φ.FiniteType := by
-    have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) :=
+    have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g) :=
       (finitePresentation_of_isFinitePresentation_yoneda_map B S hS g hfp).1
-    exact HasRingHomProperty.appTop (P := @LocallyOfFiniteType) _ inferInstance
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.LocallyOfFiniteType) _ inferInstance
   -- `RΓ(U, K)` is pseudo-coherent over `Γ(T₀)`
   have hM := (D.isPseudoCoherent_limitSectionsFunctor_quasicoherentLimit).ofIso
     (derivedPushforwardSectionsIsoEtaleChartOfIso e h K)
@@ -196,7 +198,7 @@ theorem exists_isProperOver_supportOfSheaf_homology_quasicoherentLimit_subset
       φ hφ _ hM i
   -- `J` kills `Γ(U, Hⁱ(K))`
   let F := (spaceDerivedHomology B S hS X i).obj K
-  have hFq : F.IsQuasicoherentOnSite := D.quasicoherentLimit.property i
+  have hFq : (SheafOfModules.IsQuasicoherentOnSite F) := D.quasicoherentLimit.property i
   have hU : IsAffineChart B S hS X.obj U := isAffine_toScheme_etaleChartOfIso e
   let v := chartDerivedSectionsHomologyIso B S hS X K D.quasicoherentLimit.property U hU i
   let RU := (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -319,3 +321,4 @@ end SupportedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -86,7 +86,7 @@ for `𝔞 = A`. That case is
 public theorem exists_ideal_isIso_homology_zero_completionUnit_of_formalSectionsHypotheses
     {A : Type u} [CommRing A] [IsNoetherianRing A] (I a : Ideal A) (hle : I ≤ a)
     {M : Type u} [AddCommGroup M] [Module A M] [Module.Finite A M]
-    {F : (complementZeroLocus A a : Scheme).Modules} (hFc : F.IsCoherent)
+    {F : (complementZeroLocus A a : Scheme).Modules} (hFc : (Root.SheafOfModules.IsCoherent F))
     (e : F ≅ (complementTilde A a (ModuleCat.of A M) :
       (complementZeroLocus A a : Scheme).Modules))
     (hFSH : FormalSectionsHypotheses A I a F)
@@ -133,7 +133,7 @@ injectivity is unconditional. Finally Stacks 0BK0's isomorphism is transported b
 public theorem isIso_comparisonMap_of_formalSectionsHypotheses_of_completedComplement
     (h0BLX : CompletedComplementIsFormalSections.{u})
     {B : Type u} [CommRing B] [IsNoetherianRing B] (I a : Ideal B) (hle : I ≤ a)
-    (G : (complementZeroLocus B a : Scheme).Modules) [hG : G.IsCoherent]
+    (G : (complementZeroLocus B a : Scheme).Modules) [hG : (Root.SheafOfModules.IsCoherent G)]
     (hFSH : FormalSectionsHypotheses B I a G) :
     IsIso (comparisonMap B I a G) := by
   obtain ⟨⟨N, hN, ⟨e⟩⟩, -⟩ :=

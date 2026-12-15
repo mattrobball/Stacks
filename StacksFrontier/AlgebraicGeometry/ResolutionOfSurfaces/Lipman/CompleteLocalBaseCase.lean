@@ -41,15 +41,17 @@ The tags consumed are arguments, stated as they are stated elsewhere: besides th
 * [Stacks Project, Tag 0B4P](https://stacks.math.columbia.edu/tag/0B4P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The base case of the induction of [Stacks, Tag 0BGN].** A Noetherian complete local normal
 domain `A`, finite over a two-dimensional regular complete local ring `R` with no intermediate
@@ -61,8 +63,8 @@ theorem exists_isResolution_of_forall_eq_bot_or_eq_top
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       (letI := hN.isNoetherianRing;
         ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧
         ∀ y : Y, ∃ _ : IsNoetherianRing (Y.presheaf.stalk y),
           Dualizing.IsGorensteinLocalRing (Y.presheaf.stalk y))
@@ -70,8 +72,8 @@ theorem exists_isResolution_of_forall_eq_bot_or_eq_top
       (hN : IsNagataRing A), ringKrullDim A = 2 → DefinesRationalSingularity A →
       IsNormalRing (AdicCompletion (maximalIdeal A) A) →
       (letI := hN.isNoetherianRing; Dualizing.IsGorensteinLocalRing A) →
-      ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} Y f ∧ IsRegular Y)
     (hrationalExt : ∀ (A B : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A]
       [CommRing B] [IsLocalRing B] [IsNormalDomain B] [Algebra A B]
@@ -96,8 +98,8 @@ theorem exists_isResolution_of_forall_eq_bot_or_eq_top
       IsReductionToRationalSingularitiesPossible A)
     (hreduction : ∀ (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A],
       IsNagataRing A → ringKrullDim A = 2 → IsReductionToRationalSingularitiesPossible A →
-      ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)),
-        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (Spec (.of A))
+      ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)),
+        Stacks.ResolutionOfSurfaces.NormalizedPointBlowupChain (AlgebraicGeometry.Spec (.of A))
           {IsLocalRing.closedPoint A} X f ∧
         ∀ x : X, IsClosed ({x} : Set X) → ∃ _ : IsDomain (X.presheaf.stalk x),
           DefinesRationalSingularity (X.presheaf.stalk x))
@@ -107,7 +109,7 @@ theorem exists_isResolution_of_forall_eq_bot_or_eq_top
     [FaithfulSMul R A] (hR : ringKrullDim R = 2)
     (hmin : letI := FractionRing.liftAlgebra R (FractionRing A);
       ∀ M : IntermediateField (FractionRing R) (FractionRing A), M = ⊥ ∨ M = ⊤) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f := by
   let := FractionRing.liftAlgebra R (FractionRing A)
   have : IsIntegrallyClosed R := isIntegrallyClosed_of_isRegularLocalRing R
   have : IsNormalDomain R := ⟨inferInstance, inferInstance⟩
@@ -141,7 +143,7 @@ theorem exists_isResolution_of_forall_eq_bot_or_eq_top
     (normalizedBlowUpSeq_of_normalizedPointBlowupChain (hchain.mono (Set.subset_univ _)))
   have := hXnormal
   have := hXnoeth
-  have : IsProper f := hfmod.isProper
+  have : AlgebraicGeometry.IsProper f := hfmod.isProper
   have hAexc : IsExcellent A := (isExcellent_of_standard_classes_and_finiteType.{u, u}).2.1 A
   have hsing := finite_singularLocus_of_locallyOfFiniteType_of_isExcellent hAexc f hXdim.le
   refine exists_isResolution_of_isModification_of_singularLocus A f hfmod hdimA hsing
@@ -158,3 +160,4 @@ theorem exists_isResolution_of_forall_eq_bot_or_eq_top
 end AlgebraicGeometry
 
 end
+end Stacks

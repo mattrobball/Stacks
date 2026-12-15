@@ -44,9 +44,10 @@ which is what makes the two composites cancellable against it.
 * [Stacks Project, Tag 06K3](https://stacks.math.columbia.edu/tag/06K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -162,3 +163,4 @@ end GroupoidInFunctors
 end Deformation
 
 end
+end Stacks

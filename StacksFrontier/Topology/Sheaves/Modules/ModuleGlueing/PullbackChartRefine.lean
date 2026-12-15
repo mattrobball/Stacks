@@ -60,12 +60,14 @@ of one inverse image.
 * [Stacks Project, Tag 01NQ](https://stacks.math.columbia.edu/tag/01NQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -74,28 +76,28 @@ Identifying `(a ≫ b ≫ c)^* N` with `a^* b^* c^* N` by splitting off `c` firs
 same as splitting off `b ≫ c` first and then applying `a^*` to the splitting of `c`. -/
 public theorem pullbackComp_assoc_inv_app {X Y Z T : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z)
     (c : Z ⟶ T) (N : T.Modules) :
-    (pullbackCongr (Category.assoc a b c)).inv.app N
-        ≫ (pullbackComp (a ≫ b) c).inv.app N
-        ≫ (pullbackComp a b).inv.app ((pullback c).obj N)
-      = (pullbackComp a (b ≫ c)).inv.app N
-        ≫ (pullback a).map ((pullbackComp b c).inv.app N) := by
-  have key := congrArg (fun z : (pullback (a ≫ b ≫ c) ⟶ pullback ((a ≫ b) ≫ c)) => z.app N)
-    (pseudofunctor_associativity a b c)
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc a b c)).inv.app N
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp (a ≫ b) c).inv.app N
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp a b).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback c).obj N)
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp a (b ≫ c)).inv.app N
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback a).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp b c).inv.app N) := by
+  have key := congrArg (fun z : (AlgebraicGeometry.Scheme.Modules.pullback (a ≫ b ≫ c) ⟶ AlgebraicGeometry.Scheme.Modules.pullback ((a ≫ b) ≫ c)) => z.app N)
+    (AlgebraicGeometry.Scheme.Modules.pseudofunctor_associativity a b c)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.associator_hom_app, Category.id_comp] at key
-  rw [← cancel_mono ((pullbackComp a b).hom.app ((pullback c).obj N) ≫
-    (pullbackComp (a ≫ b) c).hom.app N)]
+  rw [← cancel_mono ((AlgebraicGeometry.Scheme.Modules.pullbackComp a b).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback c).obj N) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (a ≫ b) c).hom.app N)]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app, Category.comp_id]
   rw [key]
-  simp [pullbackCongr]
+  simp [AlgebraicGeometry.Scheme.Modules.pullbackCongr]
 
 /-- The transport of the inverse image along `rfl` is the identity on components. -/
 private theorem pullbackCongr_rfl_hom_app {X Y : Scheme.{u}} {u : X ⟶ Y} (N : Y.Modules) :
-    (pullbackCongr (rfl : u = u)).hom.app N = 𝟙 _ := rfl
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : u = u)).hom.app N = 𝟙 _ := rfl
 
 /-- The inverse of the transport of the inverse image along `rfl` is the identity on components. -/
 private theorem pullbackCongr_rfl_inv_app {X Y : Scheme.{u}} {u : X ⟶ Y} (N : Y.Modules) :
-    (pullbackCongr (rfl : u = u)).inv.app N = 𝟙 _ := rfl
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : u = u)).inv.app N = 𝟙 _ := rfl
 
 /-- **The comparison of the inverse image along a composite, under a congruence in the first
 factor.** Identifying `(cm ≫ r)^* N` with `k^* (c ≫ r)^* N`, where `k ≫ c = cm`, can be done by
@@ -103,27 +105,27 @@ splitting off `r` first and then transporting along the congruence, or by transp
 congruence first and then splitting off `c`. -/
 public theorem pullbackComp_hom_app_pullbackCongr {A B C D : Scheme.{u}} (k : A ⟶ B) (c : B ⟶ C)
     (r : C ⟶ D) {cm : A ⟶ C} (hk : k ≫ c = cm) (hκ : k ≫ c ≫ r = cm ≫ r) (N : D.Modules) :
-    (pullbackCongr hk).inv.app ((pullback r).obj N)
-          ≫ (pullbackComp k c).inv.app ((pullback r).obj N)
-          ≫ (pullback k).map ((pullbackComp c r).hom.app N)
-      = (pullbackComp cm r).hom.app N ≫ (pullbackCongr hκ).inv.app N
-          ≫ (pullbackComp k (c ≫ r)).inv.app N := by
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hk).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj N)
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj N)
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp c r).hom.app N)
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp cm r).hom.app N ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hκ).inv.app N
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k (c ≫ r)).inv.app N := by
   subst hk
   have hco := pullbackComp_assoc_inv_app k c r N
   rw [pullbackCongr_rfl_inv_app, Category.id_comp,
-    show (pullbackCongr hκ).inv.app N
-      = (pullbackCongr (Category.assoc k c r)).hom.app N from rfl]
-  rw [← cancel_epi ((pullbackCongr (Category.assoc k c r)).inv.app N
-    ≫ (pullbackComp (k ≫ c) r).inv.app N)]
+    show (AlgebraicGeometry.Scheme.Modules.pullbackCongr hκ).inv.app N
+      = (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc k c r)).hom.app N from rfl]
+  rw [← cancel_epi ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc k c r)).inv.app N
+    ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp (k ≫ c) r).inv.app N)]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
-  rw [← Category.assoc ((pullbackCongr (Category.assoc k c r)).inv.app N),
-    ← Category.assoc ((pullbackCongr (Category.assoc k c r)).inv.app N
-      ≫ (pullbackComp (k ≫ c) r).inv.app N),
-    show ((pullbackCongr (Category.assoc k c r)).inv.app N
-          ≫ (pullbackComp (k ≫ c) r).inv.app N)
-        ≫ (pullbackComp k c).inv.app ((pullback r).obj N)
-      = (pullbackComp k (c ≫ r)).inv.app N
-        ≫ (pullback k).map ((pullbackComp c r).inv.app N) from
+  rw [← Category.assoc ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc k c r)).inv.app N),
+    ← Category.assoc ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc k c r)).inv.app N
+      ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp (k ≫ c) r).inv.app N),
+    show ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc k c r)).inv.app N
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp (k ≫ c) r).inv.app N)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj N)
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp k (c ≫ r)).inv.app N
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp c r).inv.app N) from
       (Category.assoc _ _ _).trans hco]
   simp only [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id_app,
     CategoryTheory.Functor.map_id]
@@ -155,27 +157,27 @@ variable {S T Y : Scheme.{u}}
 /-- The transport of the inverse image along a symmetric equality, on components, is the inverse
 of the transport along the equality. Both are `eqToHom` between the same pair of objects. -/
 public theorem pullbackCongr_symm_hom_app {u v : T ⟶ S} (p : u = v) (N : S.Modules) :
-    (pullbackCongr p.symm).hom.app N = (pullbackCongr p).inv.app N := rfl
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr p.symm).hom.app N = (AlgebraicGeometry.Scheme.Modules.pullbackCongr p).inv.app N := rfl
 
 /-- The transport of the inverse image along a symmetric equality, on components, inverted. -/
 public theorem pullbackCongr_symm_inv_app {u v : T ⟶ S} (p : u = v) (N : S.Modules) :
-    (pullbackCongr p.symm).inv.app N = (pullbackCongr p).hom.app N := rfl
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr p.symm).inv.app N = (AlgebraicGeometry.Scheme.Modules.pullbackCongr p).hom.app N := rfl
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso` written out as the three morphisms
 it composes. -/
 public theorem pullbackIsoOfRestrictIso_hom (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules}
     {M : Y.Modules} (e : N.restrict f ≅ M) (g : T ⟶ Y) {h : T ⟶ S} (hfac : h = g ≫ f) :
     (pullbackIsoOfRestrictIso f e g hfac).hom
-      = (pullbackCongr hfac).hom.app N ≫ (pullbackComp g f).inv.app N
-        ≫ (pullback g).map ((((restrictFunctorIsoPullback f).app N).symm ≪≫ e).hom) := rfl
+      = (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).hom.app N ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp g f).inv.app N
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ((((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).app N).symm ≪≫ e).hom) := rfl
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso` inverted, written out as the three
 morphisms it composes. -/
 public theorem pullbackIsoOfRestrictIso_inv (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules}
     {M : Y.Modules} (e : N.restrict f ≅ M) (g : T ⟶ Y) {h : T ⟶ S} (hfac : h = g ≫ f) :
     (pullbackIsoOfRestrictIso f e g hfac).inv
-      = (pullback g).map ((((restrictFunctorIsoPullback f).app N).symm ≪≫ e).inv)
-        ≫ (pullbackComp g f).hom.app N ≫ (pullbackCongr hfac).inv.app N := by
+      = (AlgebraicGeometry.Scheme.Modules.pullback g).map ((((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).app N).symm ≪≫ e).inv)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp g f).hom.app N ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).inv.app N := by
   simp [pullbackIsoOfRestrictIso]
 
 end Spellings
@@ -189,9 +191,9 @@ chart sheaf.** This is `AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIs
 identification of the inverse image along the chart taken as given rather than produced from an
 identification of the restriction along it. -/
 public def pullbackChartDesc (f : Y ⟶ S) {N : S.Modules} {M : Y.Modules}
-    (ε : (pullback f).obj N ≅ M) (g : T ⟶ Y) {h : T ⟶ S} (hfac : h = g ≫ f) :
-    (pullback h).obj N ≅ (pullback g).obj M :=
-  (pullbackCongr hfac).app N ≪≫ ((pullbackComp g f).app N).symm ≪≫ (pullback g).mapIso ε
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M) (g : T ⟶ Y) {h : T ⟶ S} (hfac : h = g ≫ f) :
+    (AlgebraicGeometry.Scheme.Modules.pullback h).obj N ≅ (AlgebraicGeometry.Scheme.Modules.pullback g).obj M :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).app N ≪≫ ((AlgebraicGeometry.Scheme.Modules.pullbackComp g f).app N).symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso ε
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso` is
 `AlgebraicGeometry.Scheme.Modules.pullbackChartDesc` of the identification of the inverse image
@@ -200,7 +202,7 @@ public theorem pullbackIsoOfRestrictIso_eq_pullbackChartDesc (f : Y ⟶ S) [IsOp
     {N : S.Modules} {M : Y.Modules} (e : N.restrict f ≅ M) (g : T ⟶ Y) {h : T ⟶ S}
     (hfac : h = g ≫ f) :
     pullbackIsoOfRestrictIso f e g hfac
-      = pullbackChartDesc f (((restrictFunctorIsoPullback f).app N).symm ≪≫ e) g hfac :=
+      = pullbackChartDesc f (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).app N).symm ≪≫ e) g hfac :=
   rfl
 
 /-- **The chart description of an inverse image is compatible with precomposing the factoring
@@ -209,48 +211,48 @@ factors as `b' ≫ f`, then the description of `h'^* N` as `b'^* M` is the inver
 the description of `h^* N` as `b^* M`, read through the comparisons of the inverse image along a
 composite. -/
 public theorem pullbackChartDesc_precomp (f : Y ⟶ S) {N : S.Modules} {M : Y.Modules}
-    (ε : (pullback f).obj N ≅ M)
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M)
     (b : T ⟶ Y) {h : T ⟶ S} (hb : h = b ≫ f)
     (κ : T' ⟶ T) {b' : T' ⟶ Y} (hsq : κ ≫ b = b') {h' : T' ⟶ S} (hκ : κ ≫ h = h')
     (hb' : h' = b' ≫ f) :
-    (pullbackCongr hκ).inv.app N ≫ (pullbackComp κ h).inv.app N
-          ≫ (pullback κ).map (pullbackChartDesc f ε b hb).hom
-          ≫ (pullbackComp κ b).hom.app M ≫ (pullbackCongr hsq).hom.app M
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hκ).inv.app N ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ h).inv.app N
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullback κ).map (pullbackChartDesc f ε b hb).hom
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ b).hom.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsq).hom.app M
       = (pullbackChartDesc f ε b' hb').hom := by
   subst hb
   subst hsq
   subst hκ
-  have hnat := (pullbackComp κ b).hom.naturality ε.hom
+  have hnat := (AlgebraicGeometry.Scheme.Modules.pullbackComp κ b).hom.naturality ε.hom
   simp only [Functor.comp_map] at hnat
-  calc (pullbackCongr (rfl : κ ≫ b ≫ f = κ ≫ b ≫ f)).inv.app N
-        ≫ (pullbackComp κ (b ≫ f)).inv.app N
-        ≫ (pullback κ).map (pullbackChartDesc f ε b rfl).hom
-        ≫ (pullbackComp κ b).hom.app M
-        ≫ (pullbackCongr (rfl : κ ≫ b = κ ≫ b)).hom.app M
-      = ((pullbackComp κ (b ≫ f)).inv.app N
-          ≫ (pullback κ).map ((pullbackComp b f).inv.app N))
-        ≫ (pullback κ).map ((pullback b).map ε.hom) ≫ (pullbackComp κ b).hom.app M := by
+  calc (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : κ ≫ b ≫ f = κ ≫ b ≫ f)).inv.app N
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ (b ≫ f)).inv.app N
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback κ).map (pullbackChartDesc f ε b rfl).hom
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ b).hom.app M
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : κ ≫ b = κ ≫ b)).hom.app M
+      = ((AlgebraicGeometry.Scheme.Modules.pullbackComp κ (b ≫ f)).inv.app N
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullback κ).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp b f).inv.app N))
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback κ).map ((AlgebraicGeometry.Scheme.Modules.pullback b).map ε.hom) ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ b).hom.app M := by
         simp only [pullbackChartDesc, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom,
           Functor.map_comp, Category.assoc]
         rw [pullbackCongr_rfl_inv_app, pullbackCongr_rfl_hom_app, pullbackCongr_rfl_hom_app]
         simp
-    _ = ((pullbackCongr (Category.assoc κ b f)).inv.app N
-          ≫ (pullbackComp (κ ≫ b) f).inv.app N
-          ≫ (pullbackComp κ b).inv.app ((pullback f).obj N))
-        ≫ (pullback κ).map ((pullback b).map ε.hom) ≫ (pullbackComp κ b).hom.app M := by
+    _ = ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc κ b f)).inv.app N
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp (κ ≫ b) f).inv.app N
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ b).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N))
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback κ).map ((AlgebraicGeometry.Scheme.Modules.pullback b).map ε.hom) ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ b).hom.app M := by
         rw [pullbackComp_assoc_inv_app]
     _ = (pullbackChartDesc f ε (κ ≫ b) hb').hom := by
         simp only [Category.assoc, hnat, pullbackChartDesc, Iso.trans_hom, Functor.mapIso_hom,
           Iso.app_hom]
-        rw [show (pullbackCongr hb').hom.app N
-            = (pullbackCongr (Category.assoc κ b f)).inv.app N from rfl]
+        rw [show (AlgebraicGeometry.Scheme.Modules.pullbackCongr hb').hom.app N
+            = (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc κ b f)).inv.app N from rfl]
         simp
 
 /-- **The chart description is functorial in the identification of the chart sheaf.** -/
 public theorem pullbackChartDesc_hom_comp_map (f : Y ⟶ S) {N : S.Modules} {M M' : Y.Modules}
-    (ε : (pullback f).obj N ≅ M) (ε' : (pullback f).obj N ≅ M') (ν : M ⟶ M')
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M) (ε' : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M') (ν : M ⟶ M')
     (hν : ε.hom ≫ ν = ε'.hom) (g : T ⟶ Y) {h : T ⟶ S} (hfac : h = g ≫ f) :
-    (pullbackChartDesc f ε g hfac).hom ≫ (pullback g).map ν
+    (pullbackChartDesc f ε g hfac).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullback g).map ν
       = (pullbackChartDesc f ε' g hfac).hom := by
   simp only [pullbackChartDesc, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom,
     Category.assoc, ← Functor.map_comp, hν]
@@ -258,14 +260,14 @@ public theorem pullbackChartDesc_hom_comp_map (f : Y ⟶ S) {N : S.Modules} {M M
 /-- The chart description through `f` of the inverse image along `b' ≫ l`, cut down along `l`, as
 a composite with the inverse image along `b'` of the chart comparison of `l` split off. -/
 public theorem pullbackChartDesc_comp_lhs (f : Y ⟶ S) {N : S.Modules} {M : Y.Modules}
-    (ε : (pullback f).obj N ≅ M) (l : Y' ⟶ Y) (b' : T ⟶ Y') :
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M) (l : Y' ⟶ Y) (b' : T ⟶ Y') :
     (pullbackChartDesc f ε (b' ≫ l) rfl).hom
-          ≫ (pullbackCongr (rfl : b' ≫ l = b' ≫ l)).inv.app M
-          ≫ (pullbackComp b' l).inv.app M
-      = ((pullbackComp (b' ≫ l) f).inv.app N
-            ≫ (pullbackComp b' l).inv.app ((pullback f).obj N))
-          ≫ (pullback b').map ((pullback l).map ε.hom) := by
-  have hnat := (pullbackComp b' l).inv.naturality ε.hom
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr (rfl : b' ≫ l = b' ≫ l)).inv.app M
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp b' l).inv.app M
+      = ((AlgebraicGeometry.Scheme.Modules.pullbackComp (b' ≫ l) f).inv.app N
+            ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp b' l).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback f).obj N))
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullback l).map ε.hom) := by
+  have hnat := (AlgebraicGeometry.Scheme.Modules.pullbackComp b' l).inv.naturality ε.hom
   simp only [Functor.comp_map] at hnat
   simp only [pullbackChartDesc, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Iso.app_inv,
     Iso.app_hom, Category.assoc]
@@ -275,13 +277,13 @@ public theorem pullbackChartDesc_comp_lhs (f : Y ⟶ S) {N : S.Modules} {M : Y.M
 /-- The chart description through the smaller chart `l ≫ f`, whose chart sheaf is the inverse image
 along `l` of that of `f`, with that chart comparison split off. -/
 public theorem pullbackChartDesc_comp_rhs (f : Y ⟶ S) {N : S.Modules} {M : Y.Modules}
-    (ε : (pullback f).obj N ≅ M) (l : Y' ⟶ Y) (b' : T ⟶ Y') :
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M) (l : Y' ⟶ Y) (b' : T ⟶ Y') :
     (pullbackChartDesc (l ≫ f) (pullbackChartDesc f ε l rfl) b'
           (Category.assoc b' l f)).hom
-      = ((pullbackCongr (Category.assoc b' l f)).hom.app N
-            ≫ (pullbackComp b' (l ≫ f)).inv.app N
-            ≫ (pullback b').map ((pullbackComp l f).inv.app N))
-          ≫ (pullback b').map ((pullback l).map ε.hom) := by
+      = ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.assoc b' l f)).hom.app N
+            ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp b' (l ≫ f)).inv.app N
+            ≫ (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullbackComp l f).inv.app N))
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullback b').map ((AlgebraicGeometry.Scheme.Modules.pullback l).map ε.hom) := by
   simp only [pullbackChartDesc, Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Iso.app_inv,
     Iso.app_hom, Functor.map_comp, Category.assoc]
   rw [pullbackCongr_rfl_hom_app]
@@ -292,11 +294,11 @@ chart `f'` factors through the chart `f` by `l`, then describing `h^* N` through
 cutting down along `l` is describing it through `f'`, with the chart sheaf of `f'` taken to be the
 inverse image along `l` of that of `f`. -/
 public theorem pullbackChartDesc_comp (f : Y ⟶ S) {N : S.Modules} {M : Y.Modules}
-    (ε : (pullback f).obj N ≅ M) (l : Y' ⟶ Y) {f' : Y' ⟶ S} (hl : f' = l ≫ f)
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M) (l : Y' ⟶ Y) {f' : Y' ⟶ S} (hl : f' = l ≫ f)
     (b' : T ⟶ Y') {b : T ⟶ Y} (hg : b' ≫ l = b) {h : T ⟶ S} (hb : h = b ≫ f)
     (hb' : h = b' ≫ f') :
-    (pullbackChartDesc f ε b hb).hom ≫ (pullbackCongr hg).inv.app M
-          ≫ (pullbackComp b' l).inv.app M
+    (pullbackChartDesc f ε b hb).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hg).inv.app M
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp b' l).inv.app M
       = (pullbackChartDesc f' (pullbackChartDesc f ε l hl) b' hb').hom := by
   subst hl
   subst hg
@@ -315,13 +317,13 @@ chart-refinement law of a sheaf glued from the charts. Then for a morphism `h` f
 `f'`, the description of `h^* N` through `f'` is its description through `f`, cut down along `l`
 and pushed through `ν`. -/
 public theorem pullbackChartDesc_refine (f : Y ⟶ S) {N : S.Modules} {M : Y.Modules}
-    (ε : (pullback f).obj N ≅ M) (l : Y' ⟶ Y) {f' : Y' ⟶ S} (hl : f' = l ≫ f)
-    {M' : Y'.Modules} (ε' : (pullback f').obj N ≅ M') (ν : (pullback l).obj M ⟶ M')
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback f).obj N ≅ M) (l : Y' ⟶ Y) {f' : Y' ⟶ S} (hl : f' = l ≫ f)
+    {M' : Y'.Modules} (ε' : (AlgebraicGeometry.Scheme.Modules.pullback f').obj N ≅ M') (ν : (AlgebraicGeometry.Scheme.Modules.pullback l).obj M ⟶ M')
     (hν : (pullbackChartDesc f ε l hl).hom ≫ ν = ε'.hom)
     (b' : T ⟶ Y') {b : T ⟶ Y} (hg : b' ≫ l = b) {h : T ⟶ S} (hb : h = b ≫ f)
     (hb' : h = b' ≫ f') :
-    (pullbackChartDesc f ε b hb).hom ≫ (pullbackCongr hg).inv.app M
-          ≫ (pullbackComp b' l).inv.app M ≫ (pullback b').map ν
+    (pullbackChartDesc f ε b hb).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hg).inv.app M
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp b' l).inv.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullback b').map ν
       = (pullbackChartDesc f' ε' b' hb').hom := by
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
@@ -335,15 +337,15 @@ an identification of the restriction along the chart. -/
 public theorem pullbackIsoOfRestrictIso_refine (f : Y ⟶ S) [IsOpenImmersion f] {N : S.Modules}
     {M : Y.Modules} (e : N.restrict f ≅ M) (l : Y' ⟶ Y) {f' : Y' ⟶ S} [IsOpenImmersion f']
     (hl : f' = l ≫ f) {M' : Y'.Modules} (e' : N.restrict f' ≅ M')
-    (ν : (pullback l).obj M ⟶ M')
+    (ν : (AlgebraicGeometry.Scheme.Modules.pullback l).obj M ⟶ M')
     (hν : (pullbackIsoOfRestrictIso f e l hl).hom ≫ ν
-      = (((restrictFunctorIsoPullback f').app N).symm ≪≫ e').hom)
+      = (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f').app N).symm ≪≫ e').hom)
     (b' : T ⟶ Y') {b : T ⟶ Y} (hg : b' ≫ l = b) {h : T ⟶ S} (hb : h = b ≫ f)
     (hb' : h = b' ≫ f') :
-    (pullbackIsoOfRestrictIso f e b hb).hom ≫ (pullbackCongr hg).inv.app M
-          ≫ (pullbackComp b' l).inv.app M ≫ (pullback b').map ν
+    (pullbackIsoOfRestrictIso f e b hb).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hg).inv.app M
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp b' l).inv.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullback b').map ν
       = (pullbackIsoOfRestrictIso f' e' b' hb').hom :=
-  pullbackChartDesc_refine f _ l hl (((restrictFunctorIsoPullback f').app N).symm ≪≫ e') ν hν
+  pullbackChartDesc_refine f _ l hl (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f').app N).symm ≪≫ e') ν hν
     b' hg hb hb'
 
 /-- `AlgebraicGeometry.Scheme.Modules.pullbackChartDesc_precomp` for
@@ -353,9 +355,9 @@ public theorem pullbackIsoOfRestrictIso_precomp (f : Y ⟶ S) [IsOpenImmersion f
     (b : T ⟶ Y) {h : T ⟶ S} (hb : h = b ≫ f)
     (κ : T' ⟶ T) {b' : T' ⟶ Y} (hsq : κ ≫ b = b') {h' : T' ⟶ S} (hκ : κ ≫ h = h')
     (hb' : h' = b' ≫ f) :
-    (pullbackCongr hκ).inv.app N ≫ (pullbackComp κ h).inv.app N
-          ≫ (pullback κ).map (pullbackIsoOfRestrictIso f e b hb).hom
-          ≫ (pullbackComp κ b).hom.app M ≫ (pullbackCongr hsq).hom.app M
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hκ).inv.app N ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ h).inv.app N
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullback κ).map (pullbackIsoOfRestrictIso f e b hb).hom
+          ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp κ b).hom.app M ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsq).hom.app M
       = (pullbackIsoOfRestrictIso f e b' hb').hom :=
   pullbackChartDesc_precomp f _ b hb κ hsq hκ hb'
 
@@ -371,8 +373,8 @@ variable {X' Y Z₁ Z₂ W : Scheme.{u}} {M₀ : Y.Modules} (r : X' ⟶ Y)
   {MZ₁ : Z₁.Modules} (e'₁ : N'.restrict c₁ ≅ MZ₁)
   (b₂ : Z₂ ⟶ W) (hfac₂ : c₂ ≫ r = b₂ ≫ d)
   {b₁ : Z₁ ⟶ W} (hsq : k ≫ b₂ = b₁) (hfac₁ : c₁ ≫ r = b₁ ≫ d)
-  (mm₂ : (pullback b₂).obj MW ⟶ MZ₂) (mm₁ : (pullback b₁).obj MW ⟶ MZ₁)
-  (ν : (pullback k).obj MZ₂ ⟶ MZ₁)
+  (mm₂ : (AlgebraicGeometry.Scheme.Modules.pullback b₂).obj MW ⟶ MZ₂) (mm₁ : (AlgebraicGeometry.Scheme.Modules.pullback b₁).obj MW ⟶ MZ₁)
+  (ν : (AlgebraicGeometry.Scheme.Modules.pullback k).obj MZ₂ ⟶ MZ₁)
 
 include hkc in
 omit [IsOpenImmersion c₂] [IsOpenImmersion c₁] in
@@ -385,13 +387,13 @@ omit [IsOpenImmersion c₂] [IsOpenImmersion c₁] in
 /-- **The chart descriptions of `M₀` pulled back along the two charts of `X'` are related by the
 comparisons of the inverse image along a composite.** -/
 public theorem pullbackComp_comp_pullbackIsoOfRestrictIso :
-    (pullbackCongr hkc).inv.app ((pullback r).obj M₀)
-        ≫ (pullbackComp k c₂).inv.app ((pullback r).obj M₀)
-        ≫ (pullback k).map ((pullbackComp c₂ r).hom.app M₀)
-        ≫ (pullback k).map ((pullbackIsoOfRestrictIso d eB b₂ hfac₂).hom)
-        ≫ (pullbackComp k b₂).hom.app MW
-        ≫ (pullbackCongr hsq).hom.app MW
-      = (pullbackComp c₁ r).hom.app M₀ ≫ (pullbackIsoOfRestrictIso d eB b₁ hfac₁).hom := by
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp c₂ r).hom.app M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((pullbackIsoOfRestrictIso d eB b₂ hfac₂).hom)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k b₂).hom.app MW
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsq).hom.app MW
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp c₁ r).hom.app M₀ ≫ (pullbackIsoOfRestrictIso d eB b₁ hfac₁).hom := by
   have hL3 := pullbackComp_hom_app_pullbackCongr k c₂ r hkc
     (comp_comp_eq_of_chart r c₂ k hkc) M₀
   have hpre := pullbackIsoOfRestrictIso_precomp d eB b₂ hfac₂ k hsq
@@ -404,14 +406,14 @@ comparison `ν` of the chart sheaves.** This is the chart-refinement law `hν` o
 solved for `ν`. -/
 public theorem chartTail_comp_comparison
     (hν : (pullbackIsoOfRestrictIso c₂ e'₂ k hkc.symm).hom ≫ ν
-      = (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom) :
-    (pullback k).map ((((restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
-        ≫ (pullbackComp k c₂).hom.app N' ≫ (pullbackCongr hkc).hom.app N'
-        ≫ (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom
+      = (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom) :
+    (AlgebraicGeometry.Scheme.Modules.pullback k).map ((((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).hom.app N' ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).hom.app N'
+        ≫ (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom
       = ν := by
   have hinv : (pullbackIsoOfRestrictIso c₂ e'₂ k hkc.symm).inv
-      = (pullback k).map ((((restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
-        ≫ (pullbackComp k c₂).hom.app N' ≫ (pullbackCongr hkc).hom.app N' :=
+      = (AlgebraicGeometry.Scheme.Modules.pullback k).map ((((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).hom.app N' ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).hom.app N' :=
     (pullbackIsoOfRestrictIso_inv c₂ e'₂ _ hkc.symm).trans
       (whisker_eq _ (whisker_eq _ (pullbackCongr_symm_inv_app hkc N')))
   refine Eq.trans ?_ ((Iso.inv_comp_eq _).mpr hν.symm)
@@ -423,18 +425,18 @@ include hkc hsq in
 chart member distributed over its four factors. -/
 public theorem chartMemberSplit
     (hν : (pullbackIsoOfRestrictIso c₂ e'₂ k hkc.symm).hom ≫ ν
-      = (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
-    (hmm : (pullback k).map mm₂ ≫ ν
-      = (pullbackComp k b₂).hom.app MW ≫ (pullbackCongr hsq).hom.app MW ≫ mm₁) :
-    (pullbackCongr hkc).inv.app ((pullback r).obj M₀)
-        ≫ (pullbackComp k c₂).inv.app ((pullback r).obj M₀)
-        ≫ (pullback k).map ((pullbackComp c₂ r).hom.app M₀)
-        ≫ (pullback k).map ((pullbackIsoOfRestrictIso d eB b₂ hfac₂).hom)
-        ≫ (pullback k).map mm₂
-        ≫ (pullback k).map ((((restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
-        ≫ (pullbackComp k c₂).hom.app N' ≫ (pullbackCongr hkc).hom.app N'
-        ≫ (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom
-      = (pullbackComp c₁ r).hom.app M₀
+      = (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
+    (hmm : (AlgebraicGeometry.Scheme.Modules.pullback k).map mm₂ ≫ ν
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp k b₂).hom.app MW ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsq).hom.app MW ≫ mm₁) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp c₂ r).hom.app M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((pullbackIsoOfRestrictIso d eB b₂ hfac₂).hom)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map mm₂
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).hom.app N' ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).hom.app N'
+        ≫ (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp c₁ r).hom.app M₀
         ≫ (pullbackIsoOfRestrictIso d eB b₁ hfac₁).hom ≫ mm₁ := by
   refine Eq.trans (whisker_eq _ (whisker_eq _ (whisker_eq _ (whisker_eq _ (whisker_eq _
     (chartTail_comp_comparison c₂ e'₂ k hkc e'₁ ν hν)))))) ?_
@@ -449,17 +451,17 @@ include hkc hsq in
 chart identification of `N'` there.** -/
 public theorem chartMember_comp_chartIso
     (hν : (pullbackIsoOfRestrictIso c₂ e'₂ k hkc.symm).hom ≫ ν
-      = (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
-    (hmm : (pullback k).map mm₂ ≫ ν
-      = (pullbackComp k b₂).hom.app MW ≫ (pullbackCongr hsq).hom.app MW ≫ mm₁) :
-    (pullbackCongr hkc).inv.app ((pullback r).obj M₀)
-        ≫ (pullbackComp k c₂).inv.app ((pullback r).obj M₀)
-        ≫ (pullback k).map ((pullbackComp c₂ r).hom.app M₀
+      = (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
+    (hmm : (AlgebraicGeometry.Scheme.Modules.pullback k).map mm₂ ≫ ν
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp k b₂).hom.app MW ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsq).hom.app MW ≫ mm₁) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp c₂ r).hom.app M₀
             ≫ (pullbackIsoOfRestrictIso d eB b₂ hfac₂).hom ≫ mm₂
-            ≫ (((restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
-        ≫ (pullbackComp k c₂).hom.app N' ≫ (pullbackCongr hkc).hom.app N'
-        ≫ (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom
-      = (pullbackComp c₁ r).hom.app M₀
+            ≫ (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).hom.app N' ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).hom.app N'
+        ≫ (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp c₁ r).hom.app M₀
         ≫ (pullbackIsoOfRestrictIso d eB b₁ hfac₁).hom ≫ mm₁ := by
   refine Eq.trans (whisker_eq _ (whisker_eq _ (eq_whisker (map_comp₄ _ _ _ _ _) _))) ?_
   refine Eq.trans (whisker_eq _ (whisker_eq _ (comp_assoc₅ _ _ _ _ _))) ?_
@@ -480,21 +482,21 @@ comparison `ν` of the chart sheaves of `N'` is what the first contributes and t
 consumes. -/
 public theorem chartMember_pullback_eq
     (hν : (pullbackIsoOfRestrictIso c₂ e'₂ k hkc.symm).hom ≫ ν
-      = (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
-    (hmm : (pullback k).map mm₂ ≫ ν
-      = (pullbackComp k b₂).hom.app MW ≫ (pullbackCongr hsq).hom.app MW ≫ mm₁) :
-    (pullbackCongr hkc).inv.app ((pullback r).obj M₀)
-        ≫ (pullbackComp k c₂).inv.app ((pullback r).obj M₀)
-        ≫ (pullback k).map ((pullbackComp c₂ r).hom.app M₀
+      = (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
+    (hmm : (AlgebraicGeometry.Scheme.Modules.pullback k).map mm₂ ≫ ν
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp k b₂).hom.app MW ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsq).hom.app MW ≫ mm₁) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).inv.app ((AlgebraicGeometry.Scheme.Modules.pullback r).obj M₀)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullback k).map ((AlgebraicGeometry.Scheme.Modules.pullbackComp c₂ r).hom.app M₀
             ≫ (pullbackIsoOfRestrictIso d eB b₂ hfac₂).hom ≫ mm₂
-            ≫ (((restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
-        ≫ (pullbackComp k c₂).hom.app N' ≫ (pullbackCongr hkc).hom.app N'
-      = (pullbackComp c₁ r).hom.app M₀
+            ≫ (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp k c₂).hom.app N' ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hkc).hom.app N'
+      = (AlgebraicGeometry.Scheme.Modules.pullbackComp c₁ r).hom.app M₀
         ≫ (pullbackIsoOfRestrictIso d eB b₁ hfac₁).hom ≫ mm₁
-        ≫ (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).inv := by
+        ≫ (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).inv := by
   refine Eq.trans (Category.comp_id _).symm ?_
   refine Eq.trans (whisker_eq _
-    (Iso.hom_inv_id (((restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁)).symm) ?_
+    (Iso.hom_inv_id (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁)).symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker (chartMember_comp_chartIso r d eB c₂ e'₂ k hkc e'₁ b₂ hfac₂
     hsq hfac₁ mm₂ mm₁ ν hν hmm) _) ?_
@@ -507,3 +509,4 @@ end ChartDesc
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

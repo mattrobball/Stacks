@@ -32,15 +32,17 @@ after `c` are equal. This is the uniqueness half of the statement that a contrac
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism whose structure map is injective on sections has full scheme-theoretic
 image.** If `c♯ : 𝒪_Y ⟶ c_*𝒪_X` is injective on the sections over every étale chart of `Y`, the
@@ -100,3 +102,4 @@ theorem eq_of_comp_eq_of_isIso_structureSharp {X Y Z T : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

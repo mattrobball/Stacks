@@ -14,7 +14,7 @@ intersection product of two cycles meeting properly restricts to the product of 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -23,13 +23,13 @@ namespace Stacks.Intersection.RationalEquivalenceProduct
 /-- **The intersection product restricts along an open immersion.** -/
 theorem cycleComap_torFormulaCycleIntersectionProduct_of_isOpenImmersion (K : Type u) [Field K]
     [IsAlgClosed K] {X U : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sU : U ⟶ Spec (.of K))
-    [IsVariety K sX] [IsVariety K sU] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sU] (hX : AlgebraicGeometry.IsRegular X)
     (hU : AlgebraicGeometry.IsRegular U) (j : U ⟶ X) [IsOpenImmersion j] (hj : j ≫ sX = sU)
     (dX r s n : ℕ) (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hdU : topologicalKrullDim U = topologicalKrullDim X) (hrs : r + s = dX + n)
     (α : CycleGroup (fieldChowSituation K) sX (r : ℤ))
     (β : CycleGroup (fieldChowSituation K) sX (s : ℤ))
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val) :
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     letI : IsLocallyNoetherian U := LocallyOfFiniteType.isLocallyNoetherian sU
     cycleComap j j.isOpenEmbedding.injective

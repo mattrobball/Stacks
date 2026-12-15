@@ -54,6 +54,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation`.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,7 +67,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' u
 
@@ -130,7 +131,7 @@ clause at the generality of [Stacks, Tag 07LN]**: for `F` a crystal in quasi-coh
 `Ru_{X/S, *}(F ⊗_{𝒪_{X/S}} Ω^i_{X/S}) = 0`. -/
 theorem isZero_derivedZariskiDirectImage_tensorDifferentialFormsSheaf_of_vanishing07LM
     (hV : Vanishing07LM S) (F : SheafOfModules.{u} (structureSheaf S))
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) (hi : 0 < i) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) (hi : 0 < i) :
     IsZero ((derivedZariskiDirectImage S).obj (tensorDifferentialFormsSheaf F i)) :=
   hV F (satisfiesVanishingHypotheses_of_isQuasicoherentOnSite F hF).1
     (satisfiesVanishingHypotheses_of_isQuasicoherentOnSite F hF).2 i hi
@@ -175,3 +176,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

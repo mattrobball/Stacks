@@ -58,7 +58,7 @@ variable {X X' : Scheme.{u}} {U : X.Opens} {b : X' ⟶ X}
 
 /-- The centre of a `U`-admissible blowup of an integral scheme with `U` nonempty is not the zero
 ideal: its support misses `U`, while the zero ideal is supported everywhere. -/
-theorem exists_ne_bot [IsIntegral X] (h : IsAdmissibleBlowup U b) (hU : (U : Set X).Nonempty) :
+theorem exists_ne_bot [AlgebraicGeometry.IsIntegral X] (h : IsAdmissibleBlowup U b) (hU : (U : Set X).Nonempty) :
     ∃ I : X.IdealSheafData, I ≠ ⊥ ∧
       ∃ e : X' ≅ AlgebraicGeometry.blowUp I, e.hom ≫ AlgebraicGeometry.blowUpToBase I = b := by
   obtain ⟨I, -, hdisj, e, he⟩ := (isAdmissibleBlowup_iff U b).mp h
@@ -69,20 +69,20 @@ theorem exists_ne_bot [IsIntegral X] (h : IsAdmissibleBlowup U b) (hU : (U : Set
 
 /-- **A `U`-admissible blowup of an integral scheme, with `U` nonempty, is integral** (Stacks
 02ND). -/
-theorem isIntegral [IsIntegral X] (h : IsAdmissibleBlowup U b) (hU : (U : Set X).Nonempty) :
-    IsIntegral X' := by
+theorem isIntegral [AlgebraicGeometry.IsIntegral X] (h : IsAdmissibleBlowup U b) (hU : (U : Set X).Nonempty) :
+    AlgebraicGeometry.IsIntegral X' := by
   obtain ⟨I, hI, e, -⟩ := h.exists_ne_bot hU
-  have := isIntegral_blowUp I hI
+  have := AlgebraicGeometry.isIntegral_blowUp I hI
   exact IsIntegral.of_isIso e.inv
 
 /-- **A `U`-admissible blowup of an integral scheme, with `U` nonempty, is birational.** -/
-theorem isBirational [IsIntegral X] (h : IsAdmissibleBlowup U b) (hU : (U : Set X).Nonempty) :
-    IsBirational b := by
+theorem isBirational [AlgebraicGeometry.IsIntegral X] (h : IsAdmissibleBlowup U b) (hU : (U : Set X).Nonempty) :
+    AlgebraicGeometry.IsBirational b := by
   obtain ⟨I, hI, e, he⟩ := h.exists_ne_bot hU
-  have := isIntegral_blowUp I hI
+  have := AlgebraicGeometry.isIntegral_blowUp I hI
   have := h.isIntegral hU
   rw [← he]
-  exact (isBirational_of_isIso_stalkMap_genericPoint e.hom).comp (isBirational_blowUpToBase I hI)
+  exact (AlgebraicGeometry.isBirational_of_isIso_stalkMap_genericPoint e.hom).comp (AlgebraicGeometry.isBirational_blowUpToBase I hI)
 
 end Stacks.Blowup.IsAdmissibleBlowup
 
@@ -161,7 +161,7 @@ each cohomology module, so the alternating classes in `K_0(Vect(W))` agree
 (`Stacks.Chow.alternatingKClass_eq_of_iso_derivedCategory`), and on `W` the total Chern class
 factors through `K_0(Vect(W))` by the Whitney sum formula
 (`Stacks.Chow.GenuineChern.prod_Icc_chernFamilyUnit_eq_of_iso`). -/
-theorem op_id_complexChernBounded_eq_of_iso [IsIntegral W] [IsLocallyNoetherian W]
+theorem op_id_complexChernBounded_eq_of_iso [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W]
     (P Q : CochainComplex W.Modules ℤ) (ρ σ : ℤ →₀ ℕ)
     (hP : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (P.X n) (ρ n))
     (hQ : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Q.X n) (σ n))
@@ -199,11 +199,11 @@ def pullbackComplexQIso {T : Scheme.{u}} (f : T ⟶ Y)
 include hP in
 /-- On an integral scheme the terms of a locally bounded complex of finite locally free modules
 have constant ranks: the fibre ranks at any point. -/
-theorem isFiniteLocallyFreeOfRank_complexRank [IsIntegral Y] (x : Y) (n : ℤ) :
+theorem isFiniteLocallyFreeOfRank_complexRank [AlgebraicGeometry.IsIntegral Y] (x : Y) (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (P.X n)
       (complexRank hP x n) := by
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (P.X n) := hP.1 n
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq (P.X n) _ x
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq (P.X n) _ x
     (complexRank_apply hP x n).symm
 
 /-- **Stacks 0ESZ along a morphism from an integral scheme over which the cohomology is perfect of
@@ -211,7 +211,7 @@ Tor dimension at most one.** Let `f : W ⟶ Y` be locally of finite type with `W
 `P`, `P'` be locally bounded complexes of finite locally free `𝒪_Y`-modules representing the same
 object of `D(𝒪_Y)`. If the cohomology modules of `Lf^*P` are perfect of Tor dimension at most
 one, then `c(P)` and `c(P')` operate in the same way on the Chow groups of `W`. -/
-theorem op_complexChern_eq_of_iso_of_isIntegral {W : Scheme.{u}} [IsIntegral W] (f : W ⟶ Y)
+theorem op_complexChern_eq_of_iso_of_isIntegral {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (f : W ⟶ Y)
     [LocallyOfFiniteType f] (e : DerivedCategory.Q.obj P ≅ DerivedCategory.Q.obj P')
     (hE : ∀ i : ℤ,
       IsPerfect.{u, u, u + 1} ((DerivedCategory.singleFunctor W.Modules 0).obj
@@ -244,7 +244,7 @@ locally free `𝒪_Y`-modules representing the same object of `D(𝒪_Y)`. There
 birational `π : T' ⟶ T` such that `c(P)` and `c(P')` operate in the same way on the Chow groups
 of `T'`: namely the admissible blowup of Stacks 0ESR applied to the perfect object `Lg^*P`, after
 which its cohomology modules are perfect of Tor dimension at most one. -/
-theorem exists_isBirational_op_complexChern_eq_of_iso {T : Scheme.{u}} [IsIntegral T]
+theorem exists_isBirational_op_complexChern_eq_of_iso {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
     (g : T ⟶ Y) [LocallyOfFiniteType g] (e : DerivedCategory.Q.obj P ≅ DerivedCategory.Q.obj P') :
     ∃ (T' : Scheme.{u}) (π : T' ⟶ T) (_ : IsProper π), AlgebraicGeometry.IsBirational π ∧
       (complexChern C sY hP).op (π ≫ g) = (complexChern C sY hP').op (π ≫ g) := by
@@ -255,7 +255,7 @@ theorem exists_isBirational_op_complexChern_eq_of_iso {T : Scheme.{u}} [IsIntegr
       Stacks.BlowUpComplexes.isPerfectComplex_of_isLocallyBoundedFiniteLocallyFree _ hPg,
       ⟨Iso.refl _⟩⟩
   obtain ⟨U, -, hU, -, T', b, hb, hE⟩ :=
-    exists_nonempty_open_admissibleBlowup_forall_isHomologyPerfectTorLEOne T
+    AlgebraicGeometry.exists_nonempty_open_admissibleBlowup_forall_isHomologyPerfectTorLEOne T
       (DerivedCategory.Q.obj (pullbackComplex g P)) hperf
   have := hb.isProper
   have := hb.isIntegral hU

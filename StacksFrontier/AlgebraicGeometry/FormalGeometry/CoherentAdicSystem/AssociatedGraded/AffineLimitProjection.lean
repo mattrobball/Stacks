@@ -61,7 +61,7 @@ private def transitionKernelPiece {X : Scheme.{u}} {I : X.IdealSheafData}
 
 private lemma transitionKernelPiece_isCoherent {X : Scheme.{u}}
     {I : X.IdealSheafData} (F : CoherentAdicSystems I) (n : ℤ) :
-    (transitionKernelPiece F n).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (transitionKernelPiece F n)) := by
   cases n with
   | ofNat n =>
     cases n with
@@ -320,7 +320,7 @@ quotients by the powers of the ideal are the terms. Together with
 `Stacks.Coherent.affineOpen_limit_projection_ker` this is the affine quotient presentation
 `Γ(F_n, U) = Γ(F, U) / I(U) ^ (n + 1) Γ(F, U)`. -/
 public lemma affineOpen_limit_projection_surjective {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ) :
     Function.Surjective (sectionsProjection F U.val n).hom := by
   have : IsAffine U.val.toScheme := U.property
@@ -397,7 +397,7 @@ private lemma affineOpenLimit_comap_ker {X : Scheme.{u}}
   exact heker
 
 private lemma affineOpenLimit_restrictScalars_ker {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ) :
     LinearMap.ker ((ModuleCat.restrictScalars U.val.topIso.inv.hom).map
         (limit.π (globalSectionsSystem (restrictSystem I F U.val)) (op n))).hom =
@@ -421,7 +421,7 @@ kernel `I(U) ^ (n + 1) · Γ(lim F_m, U)`. With
 presentation `Γ(F_n, U) = Γ(F, U) / I(U) ^ (n + 1) Γ(F, U)` that [Stacks, Tag 0EH6] reads the
 terms of the system off from. -/
 public lemma affineOpen_limit_projection_ker {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ) :
     LinearMap.ker (sectionsProjection F U.val n).hom =
       (I.ideal U) ^ (n + 1) • ⊤ :=
@@ -441,7 +441,7 @@ public abbrev sectionsLimit {X : Scheme.{u}} {I : X.IdealSheafData}
 
 /-- The kernel of the projection to the `n`-th term is the `(n + 1)`-st power piece. -/
 private lemma ker_sectionsProjection_eq_power {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ) :
     LinearMap.ker (sectionsProjection F U.val n).hom =
       AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) (n + 1) := by
@@ -449,7 +449,7 @@ private lemma ker_sectionsProjection_eq_power {X : Scheme.{u}}
 
 /-- On an affine open, the degree-zero piece of the limit is the zeroth term. -/
 private def affineOpenLimitZeroEquiv {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) :
     AssociatedGraded.piece (M := sectionsLimit F U.val) (I.ideal U) 0 ≃+
       Γ(F.obj.obj (op 0), U.val) :=
@@ -459,7 +459,7 @@ private def affineOpenLimitZeroEquiv {X : Scheme.{u}}
 /-- On an affine open, the positive-degree graded pieces of the limit are the transition
 kernels. -/
 private def affineOpenLimitKernelEquiv {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ) :
     AssociatedGraded.piece (M := sectionsLimit F U.val) (I.ideal U) (n + 1) ≃+
       LinearMap.ker ((sectionsSystem F U.val).map (homOfLE (Nat.le_succ n)).op).hom := by
@@ -475,7 +475,7 @@ private def affineOpenLimitKernelEquiv {X : Scheme.{u}}
 /-- The sections of the degree-`n` transition kernel over an affine open, identified with the
 degree-`n` associated graded piece of the limit. -/
 private def affineOpenTransitionSectionsEquiv {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ) :
     (transitionKernelPiece F (n : ℤ)).val.obj (op U.val) ≃+
       AssociatedGraded.piece (M := sectionsLimit F U.val) (I.ideal U) n := by
@@ -487,7 +487,7 @@ private def affineOpenTransitionSectionsEquiv {X : Scheme.{u}}
       (affineOpenLimitKernelEquiv I F U n).symm
 
 private theorem affineOpenLimitZeroEquiv_mk {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens)
     (a : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) 0) :
     affineOpenLimitZeroEquiv I F U (AssociatedGraded.mk (I.ideal U) 0 a) =
@@ -496,7 +496,7 @@ private theorem affineOpenLimitZeroEquiv_mk {X : Scheme.{u}}
   exact associatedGradedZeroPieceEquivOfSurjective_mk _ _ _ _ a
 
 private theorem affineOpenLimitKernelEquiv_mk_val {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ)
     (a : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) (n + 1)) :
     (affineOpenLimitKernelEquiv I F U n
@@ -506,7 +506,7 @@ private theorem affineOpenLimitKernelEquiv_mk_val {X : Scheme.{u}}
   exact associatedGradedPieceEquivKernel_mk_val _ _ _ _ _ _ _ _ _ a
 
 private theorem affineOpenTransitionZero_mk {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens)
     (a : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) 0)
     (x : (transitionKernelPiece F 0).val.obj (op U.val))
@@ -521,7 +521,7 @@ private theorem affineOpenTransitionZero_mk {X : Scheme.{u}}
   exact ((affineOpenLimitZeroEquiv I F U).apply_symm_apply x).symm.trans hh
 
 private theorem affineOpenTransitionSucc_mk {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ)
     (a : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) (n + 1))
     (x : (transitionKernelPiece F ((n + 1 : ℕ) : ℤ)).val.obj (op U.val))
@@ -557,20 +557,20 @@ private lemma transitionInclusion_injective {X : Scheme.{u}} {I : X.IdealSheafDa
     exact Subtype.ext ((kernelSectionsEquiv_val _ _ x).trans
       (h.trans (kernelSectionsEquiv_val _ _ y).symm))
 
-private def transitionMk {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData)
+private def transitionMk {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n : ℕ) :
     AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) n →+
       (transitionKernelPiece F n).val.obj (op U.val) :=
   (affineOpenTransitionSectionsEquiv I F U n).symm.toAddMonoidHom.comp
     (Submodule.mkQ _).toAddMonoidHom
 
-private lemma transitionMk_surjective {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionMk_surjective {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n : ℕ) : Function.Surjective (transitionMk I F U n) :=
   (affineOpenTransitionSectionsEquiv I F U n).symm.surjective.comp
     (Submodule.mkQ_surjective _)
 
-private lemma transitionMk_inclusion {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionMk_inclusion {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n : ℕ)
     (x : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) n) :
@@ -583,7 +583,7 @@ private lemma transitionMk_inclusion {X : Scheme.{u}} [IsNoetherian X]
   | zero => exact affineOpenTransitionZero_mk I F U x _ h
   | succ n => exact affineOpenTransitionSucc_mk I F U n x _ h
 
-private lemma transitionMk_smul {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionMk_smul {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n : ℕ) (r : Γ(X, U.val))
     (x : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) n) :
@@ -636,7 +636,7 @@ private lemma limitRestriction_projection {X : Scheme.{u}} {I : X.IdealSheafData
   simp only [limitRestriction, Category.assoc, preservesLimitIso_inv_π, limMap_π]
   rfl
 
-private lemma limitRestriction_power {X : Scheme.{u}} [IsNoetherian X]
+private lemma limitRestriction_power {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U V : X.affineOpens) (h : V.val ≤ U.val) (n : ℕ)
     (x : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) n) :
@@ -652,7 +652,7 @@ private lemma limitRestriction_power {X : Scheme.{u}} [IsNoetherian X]
       exact ((F.obj.obj (op n)).val.map (homOfLE h).op).hom.map_zero
     exact (affineOpen_limit_projection_ker I F V n).le hz
 
-private lemma transitionMk_restrict {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionMk_restrict {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U V : X.affineOpens) (h : V.val ≤ U.val) (n : ℕ)
     (x : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) n) :
@@ -701,7 +701,7 @@ private def affinePowerAction {X : Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The action of the associated graded algebra on the transition kernels over an affine open. -/
 private def affineOpenTransitionAction {X : Scheme.{u}}
-    [IsNoetherian X] (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) (n m : ℕ) :
     (transitionKernelPiece F (n : ℤ)).val.obj (op U.val) →+
       ((conormalPushforward I).piece (m : ℤ)).val.obj (op U.val) →+
@@ -732,7 +732,7 @@ private def affineOpenTransitionAction {X : Scheme.{u}}
           (e (n + m)).symm (d (AssociatedGraded.homogeneousSMul (I.ideal U) (c a) ((e n) y)))
       simp only [map_add, AssociatedGraded.homogeneousSMul_add_right] }
 
-private lemma affineOpenTransitionAction_mk {X : Scheme.{u}} [IsNoetherian X]
+private lemma affineOpenTransitionAction_mk {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n m : ℕ)
     (x : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) n)
@@ -749,7 +749,7 @@ private lemma affineOpenTransitionAction_mk {X : Scheme.{u}} [IsNoetherian X]
       (gradedPieceCast_mk (I.ideal U) (Nat.add_comm m n) _
         (affinePowerAction I F U n m x a) rfl)
 
-private lemma affineOpenTransitionAction_restrict {X : Scheme.{u}} [IsNoetherian X]
+private lemma affineOpenTransitionAction_restrict {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U V : X.affineOpens) (h : V.val ≤ U.val) (n m : ℕ)
     (x : (transitionKernelPiece F n).val.obj (op U.val))
@@ -767,7 +767,7 @@ private lemma affineOpenTransitionAction_restrict {X : Scheme.{u}} [IsNoetherian
   exact Subtype.ext (limitRestrictionFun_smul F U.val V.val h (a : Γ(X, U.val))
       (x : sectionsLimit F U.val))
 
-private lemma affineOpenTransitionAction_smul_left {X : Scheme.{u}} [IsNoetherian X]
+private lemma affineOpenTransitionAction_smul_left {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n m : ℕ) (r : Γ(X, U.val))
     (x : (transitionKernelPiece F n).val.obj (op U.val))
@@ -781,7 +781,7 @@ private lemma affineOpenTransitionAction_smul_left {X : Scheme.{u}} [IsNoetheria
   congr 1
   exact Subtype.ext (smul_comm _ _ _)
 
-private lemma affineOpenTransitionAction_smul_right {X : Scheme.{u}} [IsNoetherian X]
+private lemma affineOpenTransitionAction_smul_right {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n m : ℕ) (r : Γ(X, U.val))
     (x : (transitionKernelPiece F n).val.obj (op U.val))
@@ -795,7 +795,7 @@ private lemma affineOpenTransitionAction_smul_right {X : Scheme.{u}} [IsNoetheri
   congr 1
   exact Subtype.ext (mul_smul _ _ _)
 
-private lemma transitionMk_heq {X : Scheme.{u}} [IsNoetherian X]
+private lemma transitionMk_heq {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) {n m : ℕ} (h : n = m)
     (x : AssociatedGraded.power (M := sectionsLimit F U.val) (I.ideal U) n)
@@ -806,7 +806,7 @@ private lemma transitionMk_heq {X : Scheme.{u}} [IsNoetherian X]
   obtain rfl := Subtype.ext hxy
   rfl
 
-private lemma affineOpenTransitionAction_assoc {X : Scheme.{u}} [IsNoetherian X]
+private lemma affineOpenTransitionAction_assoc {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n i j : ℕ)
     (x : (transitionKernelPiece F n).val.obj (op U.val))
@@ -826,7 +826,7 @@ private lemma affineOpenTransitionAction_assoc {X : Scheme.{u}} [IsNoetherian X]
     ((a : Γ(X, U.val)) * (b : Γ(X, U.val))) • (x : sectionsLimit F U.val)
   rw [mul_smul, smul_comm]
 
-private lemma affineOpenTransitionAction_one {X : Scheme.{u}} [IsNoetherian X]
+private lemma affineOpenTransitionAction_one {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) (F : CoherentAdicSystems I)
     (U : X.affineOpens) (n : ℕ)
     (x : (transitionKernelPiece F n).val.obj (op U.val)) :

@@ -72,9 +72,10 @@ type of quasi-compact opens of `X`. It lives in the universe of `X`, so
 * [Stacks Project, Tag 09XX](https://stacks.math.columbia.edu/tag/09XX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open CategoryTheory CategoryTheory.Limits _root_.Topology
 
 universe u
 
@@ -126,8 +127,8 @@ theorem spectral_iff_directed_inverse_limit_finite_sober_homeomorph_invariant
 /-- Finite coordinate images of a constructibly closed Sierpinski subspace form a
 cofiltered presentation of that subspace. -/
 private theorem isDirectedInverseLimitOfFiniteSober_of_isClosed
-    {I : Type u} (S : Set (SierpinskiProduct I))
-    (hS : IsClosed[constructibleTopology (SierpinskiProduct I)] S) :
+    {I : Type u} (S : Set (Topology.SierpinskiProduct I))
+    (hS : IsClosed[constructibleTopology (Topology.SierpinskiProduct I)] S) :
     IsDirectedInverseLimitOfFiniteSober S := by
   classical
   let F : (Finset I)ᵒᵖ ⥤ TopCat.{u} :=
@@ -135,7 +136,7 @@ private theorem isDirectedInverseLimitOfFiniteSober_of_isClosed
       map f := TopCat.ofHom (Profinite.IndexFunctor.map S (leOfHom f.unop)) }
   let p (J : Finset I) := Profinite.IndexFunctor.π_app S (· ∈ J)
   let L := (TopCat.limitCone F).pt
-  let g (a : L) : SierpinskiProduct I := fun i =>
+  let g (a : L) : Topology.SierpinskiProduct I := fun i =>
     (a.val (Opposite.op {i})).val ⟨i, Finset.mem_singleton_self i⟩
   have hg (a : L) (J : Finset I) :
       (fun i : J => g a i) = (a.val (Opposite.op J)).val := by
@@ -143,9 +144,9 @@ private theorem isDirectedInverseLimitOfFiniteSober_of_isClosed
     have h := a.property (homOfLE (Finset.singleton_subset_iff.mpr i.property)).op
     exact (congrArg (fun z => z.val ⟨i.val, Finset.mem_singleton_self i.val⟩) h).symm
   have hgS (a : L) : g a ∈ S := by
-    rw [constructibleTopology_sierpinskiProduct] at hS
-    apply @closure_minimal _ (piDiscreteTopology I) S S Set.Subset.rfl hS
-    rw [@mem_closure_iff _ (piDiscreteTopology I)]
+    rw [Topology.constructibleTopology_sierpinskiProduct] at hS
+    apply @closure_minimal _ (Topology.piDiscreteTopology I) S S Set.Subset.rfl hS
+    rw [@mem_closure_iff _ (Topology.piDiscreteTopology I)]
     intro U hU haU
     obtain ⟨J, v, hv, hJv⟩ :=
       (@isOpen_pi_iff I (fun _ => Prop) (fun _ => ⊥) U).mp hU (g a) haU
@@ -177,7 +178,7 @@ theorem spectralSpace_iff_isDirectedInverseLimitOfFiniteSober
     SpectralSpace X ↔ IsDirectedInverseLimitOfFiniteSober X := by
   constructor
   · intro hX
-    obtain ⟨I, S, hS, ⟨e⟩⟩ := exists_isClosed_withConstructibleTopology_of_spectralSpace X
+    obtain ⟨I, S, hS, ⟨e⟩⟩ := Topology.exists_isClosed_withConstructibleTopology_of_spectralSpace X
     exact IsDirectedInverseLimitOfFiniteSober.of_homeomorph e
       (isDirectedInverseLimitOfFiniteSober_of_isClosed S hS)
   · rintro ⟨J, instJ, instCof, F, hfin, hqs, ht0, ⟨e⟩⟩
@@ -195,3 +196,4 @@ theorem spectralSpace_iff_isDirectedInverseLimitOfFiniteSober
       (spectralDiagram_invLimit_spectralSpace D)
 
 end
+end Stacks

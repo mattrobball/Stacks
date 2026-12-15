@@ -63,9 +63,10 @@ there the hypotheses reappear, because `pushPullRestrictionTransition` carries t
 * [Stacks Project, Tag 0D87](https://stacks.math.columbia.edu/tag/0D87)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t u
 
@@ -241,3 +242,4 @@ end Sets
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

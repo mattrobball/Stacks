@@ -78,20 +78,22 @@ transparency, so the rank hypothesis is restated at the second spelling before
 * [Stacks Project, Tag 0FJN](https://stacks.math.columbia.edu/tag/0FJN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The determinant `det(ℱ)` of a sheaf of modules on a scheme**: the determinant of
 [Stacks, Tag 0FJN], the annihilator of the degree-one part of the exterior algebra, taken for the
 chosen package of algebras `SheafOfModules.algebras` — the same package
 `AlgebraicGeometry.Scheme.Modules.exteriorAlgebra` is defined from. -/
-noncomputable abbrev determinant {X : Scheme.{u}} (F : X.Modules) : X.Modules :=
-  (_root_.SheafOfModules.algebras _ F).determinant
+noncomputable abbrev determinant {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) : X.Modules :=
+  (SheafOfModules.algebras _ F).determinant
 
 /-- **`⋀ⁿ ℱ ≅ det(ℱ)` for `ℱ` finite locally free of constant rank `n`**: [Stacks, Tag 0B37] at
 the scheme-level spellings of the exterior power and the determinant. This is
@@ -99,17 +101,17 @@ the scheme-level spellings of the exterior power and the determinant. This is
 `SheafOfModules.algebras`, with the rank hypothesis restated over
 `CategoryTheory.Sheaf.toRingCat`. -/
 @[sga "3 XV 5.7" "special case", sga "6 X 5.1" "special case"]
-noncomputable def exteriorPowerIsoDeterminant {X : Scheme.{u}} (F : X.Modules) (n : ℕ)
+noncomputable def exteriorPowerIsoDeterminant {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (n : ℕ)
     [hF : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F n] :
     exteriorPower F (n : ℤ) ≅ determinant F :=
   haveI : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F n := hF
-  (_root_.SheafOfModules.algebras _ F).determinantIsoExteriorPower n
+      (R := CategoryTheory.Sheaf.toRingCat (_root_.Opens.grothendieckTopology X) X.sheaf) F n := hF
+  (SheafOfModules.algebras _ F).determinantIsoExteriorPower n
 
 /-- **The determinant of a module of constant rank `n` has rank one**, being isomorphic to the
 top exterior power `⋀ⁿ ℱ`, whose rank is `binom(n, n) = 1`. -/
 @[sga "6 X 5.1" "special case"]
-theorem isFiniteLocallyFreeOfRank_determinant {X : Scheme.{u}} (F : X.Modules) (n : ℕ)
+theorem isFiniteLocallyFreeOfRank_determinant {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F n] :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (determinant F) 1 :=
   SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} (exteriorPowerIsoDeterminant F n)
@@ -118,7 +120,7 @@ theorem isFiniteLocallyFreeOfRank_determinant {X : Scheme.{u}} (F : X.Modules) (
 /-- **The determinant of a module of constant rank is invertible.** Its rank is one, and a sheaf
 of modules of rank one on a ringed space is invertible by clause 1 of [Stacks, Tag 0B8M]. No
 flatness or finite presentation is needed, so this is not the route of [Stacks, Tag 0FJN]. -/
-theorem isInvertible_determinant {X : Scheme.{u}} (F : X.Modules) (n : ℕ)
+theorem isInvertible_determinant {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F n] :
     SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (determinant F) :=
   have := isFiniteLocallyFreeOfRank_determinant F n
@@ -127,6 +129,7 @@ theorem isInvertible_determinant {X : Scheme.{u}} (F : X.Modules) (n : ℕ)
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0DJ5].** Let `k` be a field, `X` a proper scheme of dimension at most one over
 `k` and `ℰ` a finite locally free `𝒪_X`-module of constant rank `n`. Then
@@ -145,7 +148,7 @@ second is the identification `⋀ⁿ ℰ ≅ det(ℰ)` of [Stacks, Tag 0B37] tog
 the invertible degree with the rank-one degree. -/
 @[stacks 0DJ5]
 theorem curveDegree_eq_curveDegree_exteriorPower_eq_invertibleCurveDegree_determinant
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
     curveDegree k f hdim E n =
@@ -165,3 +168,4 @@ theorem curveDegree_eq_curveDegree_exteriorPower_eq_invertibleCurveDegree_determ
 end AlgebraicGeometry
 
 end
+end Stacks

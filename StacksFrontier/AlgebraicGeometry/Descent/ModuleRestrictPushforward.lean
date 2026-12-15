@@ -50,10 +50,11 @@ the data `RestrictIsoGlueData` wants, with no section-level computation.
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -156,3 +157,4 @@ def restrictPushforwardIsoOfPullbackIso {S A B : Scheme.{u}} (a : A ⟶ S) (b : 
 end AlgebraicGeometry
 
 end
+end Stacks

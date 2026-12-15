@@ -93,7 +93,7 @@ open Stacks.Divisors
 section Principal
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X]
+  [AlgebraicGeometry.IsIntegral X]
 
 /-- **The principal divisor of a rational function on `X` itself is rationally equivalent to
 zero.**
@@ -110,7 +110,7 @@ theorem isRationallyEquivalentToZero_of_eq_principalCycle [IsLocallyNoetherian X
     IsRationallyEquivalentToZero C p k α := by
   set I : X.IdealSheafData := ⊥ with hIdef
   let φ : I.subscheme ≅ X := asIso I.subschemeι
-  have hI : IsIntegral I.subscheme := IsIntegral.of_isIso φ.inv
+  have hI : AlgebraicGeometry.IsIntegral I.subscheme := IsIntegral.of_isIso φ.inv
   have : IsLocallyNoetherian I.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (I.subschemeι ≫ p)
   have hφhom : φ.hom = I.subschemeι := rfl
@@ -162,7 +162,7 @@ end Principal
 by the principal divisor of a nonzero rational function have the same class in the Chow group
 `A_k(X)`. -/
 theorem mk_eq_mk_of_coe_eq_add_principalCycle (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] [IsLocallyNoetherian X] {k : ℤ}
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {k : ℤ}
     (hk : schemeDeltaDimension C p = ((k + 1 : ℤ) : EInt)) {f : X.functionField} (hf : f ≠ 0)
     (α β : CycleGroup C p k)
     (h : (α : AlgebraicCycle X ℤ) = (β : AlgebraicCycle X ℤ) + principalCycle X f) :
@@ -176,7 +176,7 @@ theorem mk_eq_mk_of_coe_eq_add_principalCycle (C : ChowSituation.{u}) {X : Schem
 
 section Ratio
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
 
 /-- **Stacks 02SH, as an identity of cycles.** The Weil divisor of a meromorphic section `s = f·s'`
 of `L`, read as an algebraic cycle, is the cycle of the Weil divisor of `s'` plus the principal
@@ -195,14 +195,14 @@ theorem weilDivisorAlgebraicCycle_meromorphic_eq_add (hL : ∀ x : X, IsTriviali
   change weilDivisorAlgebraicCycle (weilDivisorOfMeromorphicSection hL s) x =
     weilDivisorAlgebraicCycle (weilDivisorOfMeromorphicSection hL s') x + principalCycle X f x
   rw [weilDivisorAlgebraicCycle_apply, weilDivisorAlgebraicCycle_apply, principalCycle_apply]
-  by_cases hx : ∃ Z : PrimeDivisor X, Z.genericPoint = x
+  by_cases hx : ∃ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint = x
   · obtain ⟨Z, rfl⟩ := hx
     rw [weilDivisorCoeff_genericPoint, weilDivisorCoeff_genericPoint,
       weilDivisorOfMeromorphicSection_apply, weilDivisorOfMeromorphicSection_apply]
     exact orderOfVanishing_eq_add_ord_of_eq_smul (hL Z.genericPoint) hs' hf hsf
-  · have hne : ∀ Z : PrimeDivisor X, Z.genericPoint ≠ x := fun Z hZ ↦ hx ⟨Z, hZ⟩
+  · have hne : ∀ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint ≠ x := fun Z hZ ↦ hx ⟨Z, hZ⟩
     have hcoh : coheight x ≠ 1 := fun h ↦
-      hne (PrimeDivisor.ofCoheightOne x h) (PrimeDivisor.genericPoint_ofCoheightOne x h)
+      hne (AlgebraicGeometry.PrimeDivisor.ofCoheightOne x h) (AlgebraicGeometry.PrimeDivisor.genericPoint_ofCoheightOne x h)
     rw [weilDivisorCoeff_eq_zero _ x hne, weilDivisorCoeff_eq_zero _ x hne,
       X.ord_eq_zero_of_coheight_neq_one hcoh, add_zero]
 
@@ -213,10 +213,10 @@ end Ratio
 section Independence
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
+  [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L : X.Modules}
 
 /-- Two nonzero meromorphic sections have Weil divisor cycles differing by `div(f)`, `f ≠ 0`. -/
-private theorem exists_ne_zero_weilDivisorAlgebraicCycle_eq_add {X : Scheme.{u}} [IsIntegral X]
+private theorem exists_ne_zero_weilDivisorAlgebraicCycle_eq_add {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] {L : X.Modules} (hL : ∀ x : X, IsTrivializedNear L x)
     {s s' : L.presheaf.stalk (genericPoint X)} (hs : s ≠ 0) (hs' : s' ≠ 0) :
     ∃ f : X.functionField, f ≠ 0 ∧
@@ -280,7 +280,7 @@ end Independence
 section ComponentRule
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
-  (L : X.Modules) (W : X.IdealSheafData) [IsIntegral W.subscheme]
+  (L : X.Modules) (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
   [IsLocallyNoetherian W.subscheme]
 
 /-- **The component rule of Stacks 02SO does not depend on the section it chose.** In the Chow
@@ -300,7 +300,7 @@ instance hypothesis, implied by the other hypotheses through
 
 No Stacks attribute is attached; see the module documentation. -/
 theorem mk_chernComponentCycleRule_eq
-    (hL : ∀ W : X.IdealSheafData, IsIntegral W.subscheme →
+    (hL : ∀ W : X.IdealSheafData, AlgebraicGeometry.IsIntegral W.subscheme →
       ∀ x : W.subscheme, IsTrivializedNear ((Scheme.Modules.pullback W.subschemeι).obj L) x)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     {s : ((Scheme.Modules.pullback W.subschemeι).obj L).presheaf.stalk
@@ -348,7 +348,7 @@ regularity; see the module documentation.
 
 No Stacks attribute is attached; see the module documentation. -/
 theorem mk_divisorOfMeromorphicSectionCycle_eq (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] {n : ℤ}
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s s' : AlgebraicGeometry.MeromorphicSection X.sheaf L)

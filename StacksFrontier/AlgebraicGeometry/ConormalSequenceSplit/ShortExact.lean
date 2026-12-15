@@ -126,7 +126,7 @@ arrow is carried between them by
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.ConormalSequenceRight
 open Stacks.RelativeDifferentialStalkMap
@@ -266,7 +266,7 @@ theorem mono_conormalDifferential_of_stalkSection {Z X S : Scheme.{u}} (i : Z �
     let : Algebra R A := algebraStalkMap q (i.liftCoborder.base z)
     let : Algebra A C := (i.liftCoborder.stalkMap z).hom.toAlgebra
     let : Algebra R C := algebraStalkMap (i.liftCoborder ≫ q) z
-    let : IsScalarTower R A C := Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
+    let : IsScalarTower R A C := AlgebraicGeometry.Scheme.Hom.isScalarTower_stalkMap i.liftCoborder q z
     -- the algebraic input: `kerCotangentToTensor` is injective
     obtain ⟨σ, hσ, hσR⟩ := hsec z
     have hinj : Function.Injective (KaehlerDifferential.kerCotangentToTensor R A C) :=
@@ -275,7 +275,7 @@ theorem mono_conormalDifferential_of_stalkSection {Z X S : Scheme.{u}} (i : Z �
     -- the identifications of the three stalks
     obtain ⟨eL, heL⟩ := exists_conormalSheafStalkCotangentEquiv i z
     obtain ⟨eM, heMgerm, -⟩ :=
-      Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
+      AlgebraicGeometry.Scheme.Hom.exists_relativeDifferentialsPullbackStalkEquiv i.liftCoborder q z
     have hψ : Function.Bijective
         ((stalkAb Z z).map (coborderPullbackDifferentialsIso i p).hom) :=
       ConcreteCategory.bijective_of_isIso
@@ -292,15 +292,15 @@ theorem mono_conormalDifferential_of_stalkSection {Z X S : Scheme.{u}} (i : Z �
           (stalkAb Z z).map (coborderPullbackDifferentialsIso i p).hom
             (TopCat.Presheaf.germ (C := Ab.{u})
             ((Scheme.Modules.pullback i.liftCoborder).obj
-              (Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.presheaf (i.liftCoborder ⁻¹ᵁ V) z hz
             (((Scheme.Modules.pullbackPushforwardAdjunction i.liftCoborder).unit.app
-              (Scheme.Hom.relativeDifferentials q)).val.app (op V)
-              ((Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).val.app (op V)
+              ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation q).d s.val))) := by
       intro V hz s
       refine Eq.trans (stalkAb_map_germ (conormalDifferential i p) z
         (i.liftCoborder ⁻¹ᵁ V) hz _) ?_
       refine Eq.trans (congrArg (TopCat.Presheaf.germ (C := Ab.{u})
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials p)).val.presheaf
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)).val.presheaf
         (i.liftCoborder ⁻¹ᵁ V) z hz)
         (congrArg (fun m => (m.val.app (op V)).hom s)
           (conormalComparison_comp_conormalDifferential i p))) ?_
@@ -551,7 +551,7 @@ noncomputable def conormalShortComplexRestrictSplitting_of_localRetraction
     (g : U.toScheme ⟶ V.toScheme) (hg : j ≫ g = 𝟙 V.toScheme)
     (hgS : g ≫ (V.ι ≫ i ≫ p) = U.ι ≫ p) :
     ((conormalShortComplex i p).map (Scheme.Modules.restrictFunctor V.ι)).Splitting :=
-  haveI hse := Scheme.Modules.shortExact_map_restrictFunctor V.ι (conormalShortComplex i p)
+  haveI hse := AlgebraicGeometry.Scheme.Modules.shortExact_map_restrictFunctor V.ι (conormalShortComplex i p)
     (conormalShortComplex_shortExact_of_localRetraction i p hloc)
   haveI : IsSplitEpi ((conormalShortComplex i p).map
       (Scheme.Modules.restrictFunctor V.ι)).g :=
@@ -611,8 +611,8 @@ theorem isIso_conormalDifferential_of_section {X S : Scheme.{u}} (p : X ⟶ S) (
   have hse := conormalShortComplex_shortExact_of_retraction s p p hs
     (by rw [hs, Category.comp_id])
   have : Mono (s ≫ p) := by rw [hs]; infer_instance
-  have hz : Limits.IsZero (Scheme.Hom.relativeDifferentials (s ≫ p)) :=
-    Scheme.Hom.isZero_relativeDifferentials_of_mono (s ≫ p)
+  have hz : Limits.IsZero (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (s ≫ p)) :=
+    AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentials_of_mono (s ≫ p)
   have : Epi (conormalDifferential s p) :=
     (ShortComplex.exact_iff_epi _ (hz.eq_zero_of_tgt _)).mp (conormalShortComplex_exact s p)
   have : Mono (conormalDifferential s p) := hse.mono_f

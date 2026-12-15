@@ -58,19 +58,21 @@ in the sense of the source.
 * [Stacks Project, Tag 035N](https://stacks.math.columbia.edu/tag/035N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ideal sheaf of the functions vanishing on an irreducible component `C` of a scheme `X`.
 Its closed subscheme is `C` equipped with its reduced induced structure. -/
-public abbrev irreducibleComponentIdeal {X : Scheme.{u}} (C : irreducibleComponents X) :
+public abbrev irreducibleComponentIdeal {X : AlgebraicGeometry.Scheme.{u}} (C : irreducibleComponents X) :
     X.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal
+  AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩ : Closeds X)
 
 /-- The geometric genus `g_geom(X/k)` of a proper scheme `X` over a field `k`: the sum, over the
@@ -80,15 +82,15 @@ irreducible components of dimension one of the base change of `X` to an algebrai
 This is the invariant introduced in the preamble of the source's section on genus versus
 geometric genus. -/
 @[stacks 0CE0 "definition of the geometric genus g_geom(X/k)"]
-public def geometricGenus (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsProper g] : ℕ :=
-  let Y : Scheme.{u} :=
-    pullback g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
-  let p : Y ⟶ Spec (.of (AlgebraicClosure k)) :=
-    pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
-  letI : IsNoetherian Y := {}
+public def geometricGenus (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper g] : ℕ :=
+  let Y : AlgebraicGeometry.Scheme.{u} :=
+    Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
+  let p : Y ⟶ AlgebraicGeometry.Spec (.of (AlgebraicClosure k)) :=
+    pullback.snd g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))
+  letI : AlgebraicGeometry.IsNoetherian Y := {}
   letI : Finite (irreducibleComponents Y) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := Y)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := Y)).to_subtype
   letI : Fintype (irreducibleComponents Y) := Fintype.ofFinite _
   ∑ Z : irreducibleComponents Y,
     let c := (irreducibleComponentIdeal Z).subschemeι ≫ p
@@ -99,13 +101,13 @@ public def geometricGenus (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spe
 /-- A proper scheme of dimension less than one over a field has geometric genus zero: extending
 the ground field does not change the dimension, so no irreducible component of the base change
 has dimension one. -/
-public theorem geometricGenus_eq_zero_of_dim_lt_one {k : Type u} [Field k] {X : Scheme.{u}}
-    (g : X ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim X < 1) :
+public theorem geometricGenus_eq_zero_of_dim_lt_one {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] (hdim : topologicalKrullDim X < 1) :
     geometricGenus k g = 0 := by
   classical
   have hd : topologicalKrullDim
-      (pullback (C := Scheme.{u}) g
-        (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) =
+      (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) =
       topologicalKrullDim X :=
     topologicalKrullDim_baseChange k (AlgebraicClosure k) _ _ g (.of_hasPullback _ _)
   unfold geometricGenus
@@ -120,3 +122,4 @@ public theorem geometricGenus_eq_zero_of_dim_lt_one {k : Type u} [Field k] {X : 
 end AlgebraicGeometry
 
 end
+end Stacks

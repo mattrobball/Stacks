@@ -50,7 +50,8 @@ a set of coverings as in Stacks 000X, is `AlgebraicGeometry.ProEtale.SetBigProet
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u v
 
@@ -68,10 +69,11 @@ def CategoryTheory.coveringPrecoverage {C : Type u} [Category.{v} C]
   coverings X := {R | ∃ E : PreZeroHypercover X, E.presieve₀ = R ∧ P ⟨X, E⟩}
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- The property cutting out the full subcategory of schemes below `k`. -/
-abbrev boundedSchemeProperty (k : Cardinal.{u}) : ObjectProperty Scheme.{u} :=
-  fun X ↦ X.size < k
+abbrev boundedSchemeProperty (k : Cardinal.{u}) : ObjectProperty AlgebraicGeometry.Scheme.{u} :=
+  fun X ↦ (AlgebraicGeometry.Scheme.size X) < k
 
 /-- The full subcategory of schemes whose size is below `k`. -/
 abbrev BoundedScheme (k : Cardinal.{u}) := (boundedSchemeProperty k).FullSubcategory
@@ -81,13 +83,13 @@ covering family for Mathlib's pro-étale precoverage. -/
 def IsProetaleCovering (k : Cardinal.{u})
     (U : Covering.{u + 1, u, u + 1} (BoundedScheme k)) : Prop :=
   (U.2.map (boundedSchemeProperty k).ι).presieve₀ ∈
-    Scheme.proetalePrecoverage.coverings U.1.obj
+    AlgebraicGeometry.Scheme.proetalePrecoverage.coverings U.1.obj
 
 /-- Having size below `k` is invariant under isomorphism of schemes. -/
 instance (k : Cardinal.{u}) : (boundedSchemeProperty k).IsClosedUnderIsomorphisms where
   of_iso {X Y} e h := by
-    change X.size < k at h
-    change Y.size < k
+    change (AlgebraicGeometry.Scheme.size X) < k at h
+    change (AlgebraicGeometry.Scheme.size Y) < k
     rwa [← AlgebraicGeometry.Scheme.size_congr e]
 
 /-- The schemes of size below `k` are closed under fibre products. -/
@@ -95,7 +97,7 @@ instance (k : Cardinal.{u}) :
     (boundedSchemeProperty k).IsClosedUnderLimitsOfShape WalkingCospan :=
   .mk' (by
     rintro _ ⟨F, hF⟩
-    change (limit F).size < k
+    change (AlgebraicGeometry.Scheme.size (limit F)) < k
     rw [AlgebraicGeometry.Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
     exact AlgebraicGeometry.Scheme.size_pullback_lt _ _ (hF .left) (hF .right))
 
@@ -118,20 +120,20 @@ structure BigProetaleSite where
   /-- The cutoff has uncountable cofinality. -/
   aleph0_lt_cutoff_cof : aleph0 < cutoff.ord.cof
   /-- The initially chosen set of schemes. -/
-  seedSchemes : Set Scheme.{u}
+  seedSchemes : Set AlgebraicGeometry.Scheme.{u}
   /-- The initial collection of schemes is set-sized at the working universe. -/
   seedSchemes_small : Small.{u} seedSchemes
   /-- Every initially chosen scheme belongs to the bounded category. -/
-  seedSchemes_mem : ∀ X ∈ seedSchemes, X.size < cutoff
+  seedSchemes_mem : ∀ X ∈ seedSchemes, (AlgebraicGeometry.Scheme.size X) < cutoff
   /-- Closure of the bounded category under the modified pro-étale bound. -/
   closed_under_proetaleBound :
-    ∀ {X Y : Scheme.{u}}, X.size < cutoff →
-      Y.size ≤ Cardinal.proetaleBound X.size → Y.size < cutoff
+    ∀ {X Y : AlgebraicGeometry.Scheme.{u}}, (AlgebraicGeometry.Scheme.size X) < cutoff →
+      (AlgebraicGeometry.Scheme.size Y) ≤ Cardinal.proetaleBound (AlgebraicGeometry.Scheme.size X) → (AlgebraicGeometry.Scheme.size Y) < cutoff
   /-- Closure under applying the modified bound to a countable supremum of object sizes. -/
   closed_under_proetaleBound_iSup :
-    ∀ {I : Type u}, #I ≤ aleph0 → ∀ (F : I → Scheme.{u}),
-      (∀ i, (F i).size < cutoff) → ∀ {X : Scheme.{u}},
-        X.size ≤ Cardinal.proetaleBound (⨆ i, (F i).size) → X.size < cutoff
+    ∀ {I : Type u}, #I ≤ aleph0 → ∀ (F : I → AlgebraicGeometry.Scheme.{u}),
+      (∀ i, (AlgebraicGeometry.Scheme.size (F i)) < cutoff) → ∀ {X : AlgebraicGeometry.Scheme.{u}},
+        (AlgebraicGeometry.Scheme.size X) ≤ Cardinal.proetaleBound (⨆ i, (AlgebraicGeometry.Scheme.size (F i))) → (AlgebraicGeometry.Scheme.size X) < cutoff
   /-- The cardinal bounding the index types of the chosen covering families. -/
   coveringBound : Cardinal.{u + 1}
   /-- The limit ordinal occurring in the set-sized choice of coverings. -/
@@ -163,13 +165,13 @@ namespace BigProetaleSite
 
 /-- A scheme is contained in a big pro-étale site when it satisfies the site's size cutoff. -/
 abbrev Contains (B : BigProetaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
-  X.size < B.cutoff
+  (AlgebraicGeometry.Scheme.size X) < B.cutoff
 
 /-- The underlying category of a big pro-étale site. -/
 abbrev Scheme (B : BigProetaleSite.{u}) := BoundedScheme B.cutoff
 
 /-- The fully faithful inclusion of a big pro-étale site's underlying category into schemes. -/
-abbrev inclusion (B : BigProetaleSite.{u}) : Functor B.Scheme AlgebraicGeometry.Scheme.{u} :=
+abbrev inclusion (B : BigProetaleSite.{u}) : CategoryTheory.Functor B.Scheme AlgebraicGeometry.Scheme.{u} :=
   (boundedSchemeProperty B.cutoff).ι
 
 /-- The inclusion of a big pro-étale site's underlying category into schemes is full. -/
@@ -204,7 +206,7 @@ abbrev covering (B : BigProetaleSite.{u}) : Covering B.Scheme → Prop :=
 
 /-- The precoverage consisting of the chosen covering families. -/
 def precoverage (B : BigProetaleSite.{u}) : Precoverage B.Scheme :=
-  coveringPrecoverage B.covering
+  CategoryTheory.coveringPrecoverage B.covering
 
 /-- The Grothendieck topology generated by the chosen pro-étale covering families. -/
 abbrev topology (B : BigProetaleSite.{u}) : GrothendieckTopology B.Scheme :=
@@ -244,7 +246,7 @@ lemma precoverage_eq_comap (B : BigProetaleSite.{u}) :
       change (E.map B.inclusion).presieve₀ ∈ _; rwa [PreZeroHypercover.presieve₀_map, hE]
     obtain ⟨⟨Y, F⟩, hF, hXY, hEF⟩ := B.covering_representatives ⟨X, E⟩ hcov
     obtain rfl : X = Y := hXY
-    exact ⟨F, (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEF).symm.trans hE, hF⟩
+    exact ⟨F, (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEF).symm.trans hE, hF⟩
 
 /-- The presieve of a single isomorphism is a covering presieve of a big pro-étale site. -/
 instance (B : BigProetaleSite.{u}) : B.precoverage.HasIsos := by
@@ -273,3 +275,4 @@ lemma mem_topology_iff (B : BigProetaleSite.{u}) {X : B.Scheme} (S : Sieve X) :
 end BigProetaleSite
 
 end AlgebraicGeometry.ProEtale
+end Stacks

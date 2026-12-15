@@ -58,17 +58,17 @@ algebra. Then every point `x'` of the normalization above `x` has `κ(x') = κ(x
 public theorem bijective_residueFieldMap_normalization_of_nonempty_algEquiv_prod
     {X : Scheme.{u}}
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X)
-    (hred : IsReduced (X.presheaf.stalk x))
+    (hred : _root_.IsReduced (X.presheaf.stalk x))
     (hsplit : Nonempty (quadraticAlgebra (X.presheaf.stalk x) ≃ₐ[ResidueField (X.presheaf.stalk x)]
       (ResidueField (X.presheaf.stalk x) × ResidueField (X.presheaf.stalk x))))
-    (x' : X.normalizationScheme hX) (hx' : X.normalization hX x' = x) :
-    Function.Bijective ((X.normalization hX).residueFieldMap x').hom := by
+    (x' : (AlgebraicGeometry.Scheme.normalizationScheme X hX)) (hx' : (AlgebraicGeometry.Scheme.normalization X hX x') = x) :
+    Function.Bijective (((AlgebraicGeometry.Scheme.normalization X hX)).residueFieldMap x').hom := by
   revert hred hsplit
   subst hx'
-  set ν := X.normalization hX
+  set ν := (AlgebraicGeometry.Scheme.normalization X hX)
   set x := ν x'
   intro hred hsplit
-  let : IsReduced (X.presheaf.stalk x) := hred
+  let : _root_.IsReduced (X.presheaf.stalk x) := hred
   -- `fractionRingReductionAlgEquiv` commutes with the algebra map of the local instance below,
   -- stated with that map so that `AlgEquiv.ofCommutes` rebuilds it over the local instance
   have hFrac (r : X.presheaf.stalk x) :
@@ -88,8 +88,8 @@ public theorem bijective_residueFieldMap_normalization_of_nonempty_algEquiv_prod
       (AlgEquiv.ofCommutes (fractionRingReductionAlgEquiv (X.presheaf.stalk x) hred :
         FractionRing (X.presheaf.stalk x ⧸ nilradical (X.presheaf.stalk x)) ≃+*
           FractionRing (X.presheaf.stalk x)) hFrac).mapIntegralClosure
-  obtain ⟨fiberEquiv, fiberResidue⟩ := normalizationFiberEquivMaximalSpectrum X hX x
-  let y : {z : Scheme.normalizationScheme X hX // Scheme.normalization X hX z = x} := ⟨x', rfl⟩
+  obtain ⟨fiberEquiv, fiberResidue⟩ := AlgebraicGeometry.normalizationFiberEquivMaximalSpectrum X hX x
+  let y : {z : AlgebraicGeometry.Scheme.normalizationScheme X hX // AlgebraicGeometry.Scheme.normalization X hX z = x} := ⟨x', rfl⟩
   obtain ⟨e, -, he2⟩ := fiberResidue y
   -- the matching maximal ideal of the integral closure
   let m : MaximalSpectrum
@@ -107,7 +107,7 @@ public theorem bijective_residueFieldMap_normalization_of_nonempty_algEquiv_prod
     surjective_algebraMap_residueField_integralClosure_of_nonempty_algEquiv_prod
       (X.presheaf.stalk x) hsplit m
   -- the composite ring equivalence, and its compatibility with `𝒪_{X,x}`
-  let ψ : (X.normalizationScheme hX).residueField x' ≃+* m.asIdeal.ResidueField :=
+  let ψ : ((AlgebraicGeometry.Scheme.normalizationScheme X hX)).residueField x' ≃+* m.asIdeal.ResidueField :=
     (e.trans eQuot.toRingEquiv).trans eRes.toRingEquiv
   have hcommA : ∀ a : X.presheaf.stalk x,
       ψ ((ν.residueFieldMap x').hom ((X.residue x).hom a)) =
@@ -147,26 +147,26 @@ public theorem nonempty_quadraticAlgebra_algEquiv_prod_iff_normalizationFiber
     (k : Type u) [Field k] {X : Scheme.{u}} [IsLocallyNoetherian X]
     (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
     (hnodal :
-      letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
+      letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk f x).hom.toAlgebra
       IsNodalAlgebra k (X.presheaf.stalk x)) :
     Nonempty (quadraticAlgebra (X.presheaf.stalk x) ≃ₐ[ResidueField (X.presheaf.stalk x)]
         (ResidueField (X.presheaf.stalk x) × ResidueField (X.presheaf.stalk x))) ↔
-      Set.encard {x' : X.normalizationScheme (finite_irreducibleComponents_of_isCompact X) |
-          X.normalization (finite_irreducibleComponents_of_isCompact X) x' = x} = 2 ∧
-        ∀ x' : X.normalizationScheme (finite_irreducibleComponents_of_isCompact X),
-          X.normalization (finite_irreducibleComponents_of_isCompact X) x' = x →
+      Set.encard {x' : (AlgebraicGeometry.Scheme.normalizationScheme X (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X)) |
+          (AlgebraicGeometry.Scheme.normalization X (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X) x') = x} = 2 ∧
+        ∀ x' : (AlgebraicGeometry.Scheme.normalizationScheme X (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X)),
+          (AlgebraicGeometry.Scheme.normalization X (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X) x') = x →
           Function.Bijective
-            ((X.normalization (finite_irreducibleComponents_of_isCompact X)).residueFieldMap
+            (((AlgebraicGeometry.Scheme.normalization X (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X))).residueFieldMap
               x').hom := by
-  let : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
+  let : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk f x).hom.toAlgebra
   have hbr := nonempty_quadraticAlgebra_algEquiv_prod_iff_numberOfBranches_eq_two k
     (X.presheaf.stalk x) hnodal
-  rw [← numberOfBranches_eq_numberOfBranchesOfLocalRing,
-    numberOfBranches_eq_encard_normalizationFiber X (finite_irreducibleComponents_of_isCompact X)
+  rw [← AlgebraicGeometry.numberOfBranches_eq_numberOfBranchesOfLocalRing,
+    AlgebraicGeometry.numberOfBranches_eq_encard_normalizationFiber X (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X)
       x] at hbr
   refine ⟨fun hsplit ↦ ⟨hbr.mp hsplit, fun x' hx' ↦ ?_⟩, fun h ↦ hbr.mpr h.1⟩
   exact bijective_residueFieldMap_normalization_of_nonempty_algEquiv_prod
-    (finite_irreducibleComponents_of_isCompact X) x hnodal.2.1 hsplit x' hx'
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X) x hnodal.2.1 hsplit x' hx'
 
 end Stacks.Curves
 

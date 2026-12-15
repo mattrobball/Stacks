@@ -9,7 +9,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SmoothAtlas
 public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleMorphisms
 public import StacksFrontier.AlgebraicGeometry.Spaces.Decent.ResidualSpaceExistence
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -47,14 +49,15 @@ being an isomorphism is fppf local on the target (Stacks 041Y).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open Stacks.Groupoids in
 /-- **The presentation of an algebraic space by a given atlas** (Stacks 0263): a surjective
@@ -62,15 +65,15 @@ open Stacks.Groupoids in
 noncomputable def C1573.bundledAtlasPresentation (X : AlgebraicSpaces B S hS)
     {V : BigFppfOver B S hS}
     (a : yoneda.obj V ⟶ X.obj)
-    (hasurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hasurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (haetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     Presentation B S hS X.obj X.property := by
   classical
   have hrel : MorphismProperty.relative yoneda
       (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) a := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) a := by
     simpa [MorphismProperty.presheaf] using haetale
   let hf : yoneda.relativelyRepresentable a := hrel.1
   let R := hf.pullback a
@@ -116,15 +119,15 @@ variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 every closed subspace. -/
 theorem C1573.exists_isBlowupAlong_of_presentation_isLocallyNoetherian {X : AlgebraicSpaces B S hS}
     (P : Presentation B S hS X.obj X.property)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj P.U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj P.U)]
     (Z : ClosedSubspaces B S hS X.obj) :
     ∃ (X' : AlgebraicSpaces B S hS) (b : X' ⟶ X), IsBlowupAlong B S hS Z b := by
   have := etale_toScheme_map_presentation_source P
-  have hR : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj P.R) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map P.source)
+  have hR : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj P.R) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B S hS).map P.source)
   have := etale_toScheme_map_presentationDoubleRho P
-  have hRR : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (presentationDouble P)) :=
-    LocallyOfFiniteType.isLocallyNoetherian
+  have hRR : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (presentationDouble P)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).map (presentationDoubleFst P ≫ P.source))
   have hN := isCartesianOnAffineCharts_centreIdeal Z
   have hc := @contains_relativeProj_reesSituation_of_contains_of_isLocallyNoetherian
@@ -140,7 +143,7 @@ change `X'' ×_X T ⟶ T` is the blowup of `T` in the inverse image of `Z`, then
 of `X` in `Z`. -/
 theorem C1573.isBlowupAlong_of_isBlowupAlong_pullbackSnd {X X'' T : AlgebraicSpaces B S hS}
     (P : Presentation B S hS X.obj X.property)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj P.U)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj P.U)]
     (Z : ClosedSubspaces B S hS X.obj) (b : X'' ⟶ X) (hb : IsPullbackDefined B S hS b Z)
     (a : T ⟶ X) (hsurj : IsSurjective B S hS a.hom) (het : IsEtale B S hS a.hom)
     (hT : IsBlowupAlong B S hS (preimageClosedSubspace a Z) (pullback.snd b a)) :
@@ -177,3 +180,4 @@ theorem C1573.isBlowupAlong_of_isBlowupAlong_pullbackSnd {X X'' T : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

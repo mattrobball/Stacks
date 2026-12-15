@@ -76,7 +76,7 @@ group `⨁ᵢ CH^i(X) ⊗ ℚ` makes it disappear (`of_codimChowCongr`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.GradedCategory
+open CategoryTheory CategoryTheory.MonoidalCategory _root_.Stacks.CategoryTheory.GradedCategory
 
 universe w v u' u
 
@@ -86,7 +86,7 @@ variable (R : Type w) [Ring R] {C : Type u'} [Category.{v} C] [Preadditive C] [L
 
 /-- A functor `F` to `R`-modules together with `R`-linear identifications `F(X) ≃ Hom(L, X)`,
 natural in `X`, is isomorphic to the linear co-Yoneda functor `Hom(L, -)` of `L`. -/
-def linearCoyonedaObjIsoOfLinearEquiv (L : C) (F : C ⥤ ModuleCat.{v} R)
+def _root_.Stacks.CategoryTheory.linearCoyonedaObjIsoOfLinearEquiv (L : C) (F : C ⥤ ModuleCat.{v} R)
     (e : ∀ X, F.obj X ≃ₗ[R] (L ⟶ X))
     (he : ∀ {X Y : C} (f : X ⟶ Y) (x : F.obj X), e Y (F.map f x) = e X x ≫ f) :
     F ≅ (linearCoyoneda R C).obj (Opposite.op L) :=
@@ -269,7 +269,7 @@ theorem toCorrFromPoint_injective (n : ℤ) (M : ChowMotiveCat k) (j : ℤ) :
 `j`. -/
 theorem toCorrFromPoint_mem_grade (n : ℤ) (M : ChowMotiveCat k) (j : ℤ)
     (α : CodimChow k M.scheme.obj.hom j) :
-    toCorrFromPoint n M j α ∈ grade (R := ℚ) (tate k n).X M.X j := by
+    toCorrFromPoint n M j α ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (tate k n).X M.X j := by
   rw [toCorrFromPoint_apply, totalChowEquiv_of, ← DirectSum.lof_eq_of ℚ]
   exact homOf_mem_grade _
 
@@ -403,7 +403,7 @@ degree `i + m` and fixed by the projector of `M`. -/
 private theorem mem_homSubmodule_tate_neg_iff (M : ChowMotiveCat k) (i : ℤ)
     (a : (tate k (-i)).X ⟶ M.X) :
     a ∈ TwistedKaroubi.homSubmodule (tate k (-i)) M ↔
-      a ∈ grade (R := ℚ) (tate k (-i)).X M.X (i + M.twist) ∧ a ≫ M.p = a := by
+      a ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (tate k (-i)).X M.X (i + M.twist) ∧ a ≫ M.p = a := by
   rw [TwistedKaroubi.mem_homSubmodule, tate_twist, show M.twist - -i = i + M.twist by ring]
   exact ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, Category.id_comp _, h.2⟩⟩
 
@@ -432,7 +432,7 @@ theorem chowGroupToHom_coe (M : ChowMotiveCat k) (i : ℤ) (α : chowGroup M i) 
 /-- Every morphism `Spec k ⟶ X` of the category of correspondences homogeneous of degree `j` is
 a rational Chow class of codimension `j`, by Stacks 0FG0 (3). -/
 theorem exists_toCorrFromPoint_eq (n : ℤ) (M : ChowMotiveCat k) (j : ℤ)
-    {a : (tate k n).X ⟶ M.X} (ha : a ∈ grade (R := ℚ) (tate k n).X M.X j) :
+    {a : (tate k n).X ⟶ M.X} (ha : a ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (tate k n).X M.X j) :
     ∃ α, toCorrFromPoint n M j α = a := by
   obtain ⟨c, rfl⟩ := mem_grade_iff.1 ha
   refine ⟨(pointCorrEquiv M.scheme j).symm c, ?_⟩
@@ -482,7 +482,7 @@ to the functor `Hom_{M_k}(𝟏(-i), -)`, functorially in the motive. -/
 @[stacks 0FGM "the functor CH^i(-) on M_k is representable by 1(-i)"]
 def chowFunctorIso (i : ℤ) :
     chowFunctor k i ≅ (linearCoyoneda ℚ (ChowMotiveCat k)).obj (Opposite.op (tate k (-i))) :=
-  linearCoyonedaObjIsoOfLinearEquiv ℚ (tate k (-i)) (chowFunctor k i)
+  CategoryTheory.linearCoyonedaObjIsoOfLinearEquiv ℚ (tate k (-i)) (chowFunctor k i)
     (fun M ↦ chowGroupEquivHom M i) fun f α ↦ chowGroupEquivHom_naturality f i α
 
 end ChowMotiveCat

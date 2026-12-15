@@ -53,26 +53,28 @@ instantiates the model and the equivalence at it.
 * [Stacks Project, Tag 09VL](https://stacks.math.columbia.edu/tag/09VL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- **The total Zariski site of a simplicial scheme as a ringed site.** The objects lie in the
 universe of the schemes and the morphisms in `Type 0`, so this is a `RingedSite.{u, 0, u}`;
 `AlgebraicGeometry.RingedSite.Hom` does not accept it, which is what
 `AlgebraicGeometry.SimplicialScheme.zariskiModelRingedSite` is for. -/
-public noncomputable def zariskiRingedSite (X : SimplicialObject Scheme.{u}) :
+public noncomputable def zariskiRingedSite (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     AlgebraicGeometry.RingedSite.{u, 0, u} where
   C := ZariskiOpen X
   J := zariskiTopology X
   O := structureSheaf X
 
 /-- The ringed site and the ringed topos of the total Zariski site carry the same data. -/
-public theorem zariskiRingedSite_ringedTopos (X : SimplicialObject Scheme.{u}) :
+public theorem zariskiRingedSite_ringedTopos (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     AlgebraicGeometry.RingedSite.toRingedTopos (zariskiRingedSite X) =
       zariskiRingedTopos X :=
   rfl
@@ -81,14 +83,14 @@ public theorem zariskiRingedSite_ringedTopos (X : SimplicialObject Scheme.{u}) :
 induced topology and the direct image of the structure sheaf: a ringed site whose objects, its
 morphisms and the sections of its structure sheaf all lie in the universe of the schemes, and
 therefore an endpoint that `AlgebraicGeometry.RingedSite.Hom` accepts. -/
-public noncomputable abbrev zariskiModelRingedSite (X : SimplicialObject Scheme.{u}) :
+public noncomputable abbrev zariskiModelRingedSite (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     AlgebraicGeometry.RingedSite.{u, u, u} :=
   Stacks.SheafOfModules.SmallModelSite.ringedSite.{u} (zariskiTopology X) (structureSheaf X)
 
 /-- **The sheaves of `𝒪_X`-modules on the total Zariski site are the sheaves of modules on its
 equi-universe model.** Reindexing along the model equivalence, which is an equivalence of the two
 categories of sheaves of modules even though their hom types lie in different universes. -/
-public noncomputable def zariskiModulesEquivModelModules (X : SimplicialObject Scheme.{u}) :
+public noncomputable def zariskiModulesEquivModelModules (X : SimplicialObject AlgebraicGeometry.Scheme.{u}) :
     Modules X ≌
       SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (zariskiModelRingedSite X).J))
@@ -99,3 +101,4 @@ public noncomputable def zariskiModulesEquivModelModules (X : SimplicialObject S
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

@@ -47,14 +47,14 @@ variable {k : Type u} [Field k]
 theorem exists_closedImmersion_grassmannian (X : (SmoothProjectiveScheme k).FullSubcategory) :
     ∃ l n : ℕ, 0 < l ∧ l < n ∧ ∃ ψ : X ⟶ SmoothProjectiveScheme.grassmannian k l n,
       IsClosedImmersion ψ.hom.left := by
-  obtain ⟨n, i, hi, hif⟩ := (isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+  obtain ⟨n, i, hi, hif⟩ := (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
     (SmoothProjectiveScheme.isProjective X)
   obtain ⟨j, hj, hjf⟩ :=
-    exists_isClosedImmersion_projectiveSpaceOver_of_le i hi hif (Nat.le_succ n)
+    AlgebraicGeometry.exists_isClosedImmersion_projectiveSpaceOver_of_le i hi hif (Nat.le_succ n)
   set S : Scheme.{u} := Spec (.of k)
-  let e : projectiveSpaceOver (n + 1) S ⟶ Grassmannian.schemeOver.{u} (n + 1) (n + 2) S :=
-    pullback.map (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} (n + 1)))
-      (terminal.from S) (terminal.from (Grassmannian.scheme.{u} (n + 1) (n + 2))) (𝟙 S)
+  let e : AlgebraicGeometry.projectiveSpaceOver (n + 1) S ⟶ AlgebraicGeometry.Grassmannian.schemeOver.{u} (n + 1) (n + 2) S :=
+    pullback.map (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)))
+      (terminal.from S) (terminal.from (AlgebraicGeometry.Grassmannian.scheme.{u} (n + 1) (n + 2))) (𝟙 S)
       (Stacks.ProjectiveSpaceModuli.grassmannianSuccIso.{u} (n + 1)).inv (𝟙 _)
       (by simp) (terminal.hom_ext _ _)
   have : MorphismProperty.IsStableUnderComposition @IsClosedImmersion :=

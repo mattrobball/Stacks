@@ -123,10 +123,10 @@ This is [Stacks, Tag 01ES]: the four fields are `SheafOfModules.enoughInjectives
 @[stacks 01ES, sga "4 V 3.2" "ringed space, open cover"]
 def cechSpectralSequence : CechSpectralSequenceData.{u, r, v, w} O 𝒰 :=
   letI : HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u r v w} :=
-    SheafOfModules.hasSheafify_opens.{max r v w, u} X
+    Root.SheafOfModules.hasSheafify_opens.{max r v w, u} X
   letI : (Opens.grothendieckTopology X).WEqualsLocallyBijective
       AddCommGrpCat.{max u r v w} :=
-    SheafOfModules.wEqualsLocallyBijective_opens.{max r v w, u} X
+    Root.SheafOfModules.wEqualsLocallyBijective_opens.{max r v w, u} X
   letI : EnoughInjectives (SheafOfModules.{max u r v w} O) :=
     SheafOfModules.enoughInjectives_opens.{max v w, u, r} X O
   { enoughInjectives := SheafOfModules.enoughInjectives_opens.{max v w, u, r} X O

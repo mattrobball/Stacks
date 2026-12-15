@@ -31,9 +31,10 @@ topologically of finite type together with the locality of both properties.
   the base-change condition as a hypothesis.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -77,6 +78,7 @@ theorem adicAndFiniteType_propertyIsLocalNoetherian' :
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section BaseChangeHypothesis
 
@@ -105,3 +107,4 @@ end BaseChangeHypothesis
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

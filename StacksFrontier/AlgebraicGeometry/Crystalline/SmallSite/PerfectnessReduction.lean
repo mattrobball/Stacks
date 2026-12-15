@@ -57,6 +57,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MY](https://stacks.math.columbia.edu/tag/07MY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,8 +68,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -299,3 +300,4 @@ theorem perfect07MY_of_boundedCohomology_of_perfectCohomology
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

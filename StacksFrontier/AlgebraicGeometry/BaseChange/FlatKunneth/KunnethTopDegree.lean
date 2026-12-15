@@ -41,9 +41,10 @@ The vanishing hypotheses enter through the amplitude of `RΓ(X, ℱ)`: an object
 * [Stacks Project, Tag 0G8J](https://stacks.math.columbia.edu/tag/0G8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen)
 open Stacks.Cohomology.GlobalKunneth (baseRing tensorBase sectionsOverBase singleD
   kunnethMapOfSheavesSchemeCanonical)
@@ -53,10 +54,11 @@ open scoped Stacks.StandardDerivedModel
 universe u
 
 namespace AlgebraicGeometry.FlatKunneth
+open scoped _root_.AlgebraicGeometry
 
 section Amplitude
 
-variable {S X : Scheme.{u}} (c : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (c : X ⟶ S)
 
 /-- **The cohomology of `RΓ(X, ℱ[0])` over `Γ(S, 𝒪_S)` vanishes above `i` as soon as that of `ℱ`
 does.** The cohomology modules of `RΓ(X, ℱ[0])` in nonnegative degrees are the right derived
@@ -83,7 +85,7 @@ end Amplitude
 
 section TopDegree
 
-variable {S X Y : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- **The Künneth isomorphism in the top degree** (the step "since we are looking in top degree
 there are no higher tor groups that intervene" of the proof of [Stacks, Tag 0G8J]). Let
@@ -95,8 +97,8 @@ degrees `≤ i` and `RΓ(Y, 𝒢)` in degrees `≤ j`, then
 
 the cohomology product of [Stacks, Tag 068H] followed by the Künneth isomorphism of
 [Stacks, Tag 0FU4]. -/
-def kunnethTopDegreeIso [IsAffine S] [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b]
-    [QuasiSeparated b] (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
+def kunnethTopDegreeIso [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.QuasiCompact a] [AlgebraicGeometry.QuasiSeparated a] [AlgebraicGeometry.QuasiCompact b]
+    [AlgebraicGeometry.QuasiSeparated b] (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent]
     (hG : IsFlatOver b.toLRSHom.toShHom G) (i j : ℤ)
     [((sectionsOverBase a.toLRSHom.toShHom).obj (singleD F)).IsLE i]
     [((sectionsOverBase b.toLRSHom.toShHom).obj (singleD G)).IsLE j] :
@@ -114,8 +116,8 @@ def kunnethTopDegreeIso [IsAffine S] [QuasiCompact a] [QuasiSeparated a] [QuasiC
 
 /-- The top-degree Künneth isomorphism is the cohomology product of [Stacks, Tag 068H] followed by
 the Künneth map of [Stacks, Tag 0FU4] in degree `i + j`. -/
-theorem kunnethTopDegreeIso_hom [IsAffine S] [QuasiCompact a] [QuasiSeparated a]
-    [QuasiCompact b] [QuasiSeparated b] (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent]
+theorem kunnethTopDegreeIso_hom [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.QuasiCompact a] [AlgebraicGeometry.QuasiSeparated a]
+    [AlgebraicGeometry.QuasiCompact b] [AlgebraicGeometry.QuasiSeparated b] (F : X.Modules) (G : Y.Modules) [F.IsQuasicoherent]
     [G.IsQuasicoherent] (hG : IsFlatOver b.toLRSHom.toShHom G) (i j : ℤ)
     [((sectionsOverBase a.toLRSHom.toShHom).obj (singleD F)).IsLE i]
     [((sectionsOverBase b.toLRSHom.toShHom).obj (singleD G)).IsLE j] :
@@ -130,3 +132,4 @@ end TopDegree
 end AlgebraicGeometry.FlatKunneth
 
 end
+end Stacks

@@ -76,9 +76,10 @@ change of base.
 * [Stacks Project, Tag 07I9](https://stacks.math.columbia.edu/tag/07I9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w' w u
 
@@ -199,7 +200,7 @@ theorem changeBaseConeTargetHom_naturality {j j' : J} (u : j ⟶ j') :
 depend on the leg.**  A morphism of the shape moves the one into the other, every object of the
 diagram having the same structure morphism before and after rebasing; connectedness spreads that
 over the whole shape. -/
-theorem changeBaseConeTargetHom_comp_toBase_eq [IsPreconnected J] (j j' : J) :
+theorem changeBaseConeTargetHom_comp_toBase_eq [CategoryTheory.IsPreconnected J] (j j' : J) :
     changeBaseConeTargetHom s j ≫ (K.obj j).toBase =
       changeBaseConeTargetHom s j' ≫ (K.obj j').toBase := by
   refine constant_of_preserves_morphisms (α := s.pt.thickening.target ⟶ S.S)
@@ -208,7 +209,7 @@ theorem changeBaseConeTargetHom_comp_toBase_eq [IsPreconnected J] (j j' : J) :
 
 /-- **The map to `X` read off a leg of a cone over a rebased diagram does not depend on the
 leg.** -/
-theorem changeBaseConeSourceHom_comp_toX_eq [IsPreconnected J] (j j' : J) :
+theorem changeBaseConeSourceHom_comp_toX_eq [CategoryTheory.IsPreconnected J] (j j' : J) :
     changeBaseConeSourceHom s j ≫ (K.obj j).toX =
       changeBaseConeSourceHom s j' ≫ (K.obj j').toX := by
   refine constant_of_preserves_morphisms (α := s.pt.thickening.source ⟶ S.X)
@@ -240,7 +241,7 @@ theorem changeBaseConeApex_toX (j₀ : J) :
     (changeBaseConeApex s j₀).toX = changeBaseConeSourceHom s j₀ ≫ (K.obj j₀).toX := rfl
 
 /-- A leg of the cone of `CRIS(X/S)` underlying a cone over a rebased diagram. -/
-def changeBaseConeLeg [IsPreconnected J] (j₀ j : J) : changeBaseConeApex s j₀ ⟶ K.obj j where
+def changeBaseConeLeg [CategoryTheory.IsPreconnected J] (j₀ j : J) : changeBaseConeApex s j₀ ⟶ K.obj j where
   sourceHom := changeBaseConeSourceHom s j
   targetHom := changeBaseConeTargetHom s j
   immersion_naturality := changeBaseCone_immersion_naturality s j
@@ -249,7 +250,7 @@ def changeBaseConeLeg [IsPreconnected J] (j₀ j : J) : changeBaseConeApex s j�
 
 /-- **A cone over a rebased diagram is the image of a cone over the diagram itself**, when the
 shape is preconnected. -/
-def changeBaseCone [IsPreconnected J] (j₀ : J) : Cone K where
+def changeBaseCone [CategoryTheory.IsPreconnected J] (j₀ : J) : Cone K where
   pt := changeBaseConeApex s j₀
   π :=
     { app := changeBaseConeLeg s j₀
@@ -261,18 +262,18 @@ variable {c : Cone K}
 
 /-- The thickened component of the lift of a cone over a rebased diagram through a limit cone,
 with the domain written as the apex of the given cone. -/
-def changeBaseLiftSourceHom [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
+def changeBaseLiftSourceHom [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
     s.pt.thickening.source ⟶ c.pt.thickening.source :=
   (hc.lift (changeBaseCone s j₀)).sourceHom
 
 /-- The ambient component of the lift of a cone over a rebased diagram through a limit cone,
 with the domain written as the apex of the given cone. -/
-def changeBaseLiftTargetHom [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
+def changeBaseLiftTargetHom [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
     s.pt.thickening.target ⟶ c.pt.thickening.target :=
   (hc.lift (changeBaseCone s j₀)).targetHom
 
 /-- The commuting square of thickenings of the lift. -/
-theorem changeBaseLift_immersion_naturality [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
+theorem changeBaseLift_immersion_naturality [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
     s.pt.thickening.immersion ≫ (changeBaseLiftTargetHom s j₀ hc).hom =
       changeBaseLiftSourceHom s j₀ hc ≫ c.pt.thickening.immersion :=
   (hc.lift (changeBaseCone s j₀)).immersion_naturality
@@ -286,13 +287,13 @@ private theorem comp_comp_eq_of_comp_eq {C : Type*} [Category C] {A B D E F : C}
 
 /-- The lift is a morphism over `S'`: it is one over `S`, and the structure morphism read off the
 leg `j₀` composed with `f` is that of the apex. -/
-theorem changeBaseLiftTargetHom_comp_toBase [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
+theorem changeBaseLiftTargetHom_comp_toBase [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
     changeBaseLiftTargetHom s j₀ hc ≫ c.pt.toBase ≫ f = s.pt.toBase := by
   exact comp_comp_eq_of_comp_eq (hc.lift (changeBaseCone s j₀)).base_naturality
     (changeBaseCone_base_naturality s j₀)
 
 /-- The lift is a morphism over `Y`. -/
-theorem changeBaseLiftSourceHom_comp_toX [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
+theorem changeBaseLiftSourceHom_comp_toX [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
     changeBaseLiftSourceHom s j₀ hc ≫ c.pt.toX ≫ g = s.pt.toX := by
   exact comp_comp_eq_of_comp_eq (hc.lift (changeBaseCone s j₀)).toX_naturality
     (changeBaseCone_toX_naturality s j₀)
@@ -300,7 +301,7 @@ theorem changeBaseLiftSourceHom_comp_toX [IsPreconnected J] (j₀ : J) (hc : IsL
 /-- **The lift of a cone over a rebased diagram through the image of a limit cone**: the lift of
 `changeBaseCone`, read as a morphism of `CRIS(Y/S')`.  Its two naturality conditions over `S'`
 and over `Y` are those of `changeBaseCone` composed with `f` and with `g`. -/
-def changeBaseLift [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
+def changeBaseLift [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
     s.pt ⟶ (changeBase S S' f g h).obj c.pt where
   sourceHom := changeBaseLiftSourceHom s j₀ hc
   targetHom := changeBaseLiftTargetHom s j₀ hc
@@ -309,7 +310,7 @@ def changeBaseLift [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
   toX_naturality := changeBaseLiftSourceHom_comp_toX s j₀ hc
 
 /-- The lift is a morphism of cones. -/
-theorem changeBaseLift_comp [IsPreconnected J] (j₀ : J) (hc : IsLimit c) (j : J) :
+theorem changeBaseLift_comp [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) (j : J) :
     changeBaseLift s j₀ hc ≫ (changeBase S S' f g h).map (c.π.app j) = s.π.app j := by
   have h1 := congrArg Thickening.Hom.sourceHom (hc.fac (changeBaseCone s j₀) j)
   have h2 := congrArg Thickening.Hom.targetHom (hc.fac (changeBaseCone s j₀) j)
@@ -319,7 +320,7 @@ theorem changeBaseLift_comp [IsPreconnected J] (j₀ : J) (hc : IsLimit c) (j : 
 morphism of `CRIS(X/S)` into the apex of `changeBaseCone`.**  This is what makes the lift unique:
 the two components, their commuting square and their factorisations through the leg `j₀` are all
 the datum of a morphism of `CRIS(X/S)`. -/
-def changeBaseConeUniqHom [IsPreconnected J] (j₀ : J)
+def changeBaseConeUniqHom [CategoryTheory.IsPreconnected J] (j₀ : J)
     (p : s.pt.thickening.source ⟶ c.pt.thickening.source)
     (q : s.pt.thickening.target ⟶ c.pt.thickening.target)
     (hpq : s.pt.thickening.immersion ≫ q.hom = p ≫ c.pt.thickening.immersion)
@@ -341,7 +342,7 @@ private theorem comp_eq_comp_of_comp_eq {C : Type*} [Category C] {A B D E : C}
 /-- **A morphism of `CRIS(Y/S')` into the image of the apex of a limit cone has the components of
 the lift.**  This is the uniqueness half of `isLimitChangeBaseMapCone`, stated on the two
 components so that nothing in the proof has to see through `changeBase`. -/
-theorem changeBaseConeUniq [IsPreconnected J] (j₀ : J) (hc : IsLimit c)
+theorem changeBaseConeUniq [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c)
     (p : s.pt.thickening.source ⟶ c.pt.thickening.source)
     (q : s.pt.thickening.target ⟶ c.pt.thickening.target)
     (hpq : s.pt.thickening.immersion ≫ q.hom = p ≫ c.pt.thickening.immersion)
@@ -358,7 +359,7 @@ theorem changeBaseConeUniq [IsPreconnected J] (j₀ : J) (hc : IsLimit c)
 
 /-- **Change of divided power base carries a limit cone over a preconnected diagram to a limit
 cone.**  The lift is `changeBaseLift`; uniqueness is `changeBaseConeUniq`. -/
-def isLimitChangeBaseMapCone [IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
+def isLimitChangeBaseMapCone [CategoryTheory.IsPreconnected J] (j₀ : J) (hc : IsLimit c) :
     IsLimit ((changeBase S S' f g h).mapCone c) where
   lift t := changeBaseLift t j₀ hc
   fac t j := changeBaseLift_comp t j₀ hc j
@@ -387,7 +388,7 @@ structure morphisms read off the different legs, and is used nowhere else.
 In particular change of base preserves fibre products and equalizers.  It says nothing about
 products of pairs: `WalkingPair` is not connected, and the ambient divided power scheme of a
 product in `CRIS(X/S)` is an envelope of `T₁ ×_S T₂`, built over the base that `f` moves. -/
-theorem changeBase_preservesLimitsOfShape (J : Type w) [Category.{w'} J] [IsConnected J] :
+theorem changeBase_preservesLimitsOfShape (J : Type w) [Category.{w'} J] [CategoryTheory.IsConnected J] :
     PreservesLimitsOfShape J (changeBase S S' f g h) where
   preservesLimit :=
     { preserves := fun hc ↦ ⟨isLimitChangeBaseMapCone (Classical.arbitrary J) hc⟩ }
@@ -397,3 +398,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

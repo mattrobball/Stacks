@@ -238,7 +238,7 @@ degree-zero part is `Γ(U, -)` and whose positive-degree parts are the cohomolog
 This does not exist at this pin for Mathlib's `ℕ`-indexed `CategoryTheory.Functor.rightDerived`;
 see the implementation notes of this file. -/
 structure IsCohomologyDeltaFunctor (U : Opens X)
-    (D : DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat) where
+    (D : CategoryTheory.DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat) where
   /-- The degree-zero part of `D` is sections over `U`. -/
   isoZero : D.functor 0 ≅ secF R U
   /-- The positive-degree parts of `D` are the cohomology functors over `U`. -/
@@ -288,7 +288,7 @@ complexes, cofinality — are what one uses to establish `CechDevissageStep`, an
 absent here; see the implementation notes. -/
 theorem higherCohomology_isZero_of_cechDevissage {Bas : Set (Opens X)}
     {Cov : Set (OpenCover X)} {U : Opens X}
-    {D : DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
+    {D : CategoryTheory.DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
     (hD : IsCohomologyDeltaFunctor R U D)
     (hstep : ∀ G : SheafOfModules.{w} R, CechDevissageStep R Bas Cov G) (hU : U ∈ Bas)
     (F : SheafOfModules.{w} R) (hF : HasVanishingHigherCech R Cov F) (n : ℕ) (hn : 0 < n) :
@@ -326,7 +326,7 @@ These four are what the source's hypotheses on `Bas` and `Cov` — basis, closur
 intersections of the Čech complexes, cofinality — are used for; they are therefore the whole
 remaining content of the tag, and none of them is available at this pin. -/
 theorem higherCohomology_isZero_of_gaps {Bas : Set (Opens X)} {Cov : Set (OpenCover X)}
-    {U : Opens X} {D : DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
+    {U : Opens X} {D : CategoryTheory.DeltaFunctor (SheafOfModules.{w} R) AddCommGrpCat}
     (hD : IsCohomologyDeltaFunctor R U D) (hinj : CechAcyclicInjectives R Cov)
     (hSE : CechShortExact R Cov)
     (hsec : ∀ S : ShortComplex (SheafOfModules.{w} R), S.ShortExact →

@@ -15,10 +15,11 @@ pullback `X ×_k Spec k̄` and `pr` as its first projection, the spelling of
   `AlgebraicGeometry.geometricGlobalSectionsTrivialEquivPullback_comp_naturality`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 
 universe u
 
@@ -54,13 +55,13 @@ theorem geometricGlobalSectionsTrivialEquivPullback_naturality
         (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1)
     (z : letI := connectedSpace_of_isCurve B X f
-      ((etaleModuleGlobalSections.{u, 0} Λ (pullback f (specAlgebraMap k kbar))).obj
+      ((etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))).obj
       ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).obj
         ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).obj ρ)))) :
     letI := connectedSpace_of_isCurve B X f
     geometricGlobalSectionsTrivialEquivPullback B X f kbar Λ y ρ' hρ'
-        (((etaleModuleGlobalSections.{u, 0} Λ (pullback f (specAlgebraMap k kbar))).map
+        (((etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
               (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map φ))).hom z) =
@@ -88,7 +89,7 @@ theorem geometricGlobalSectionsTrivialEquivPullback_comp_naturality
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y g) = 1) :
     letI := connectedSpace_of_isCurve B X f
     (geometricGlobalSectionsTrivialEquivPullback B X f kbar Λ y ρ' hρ').toLinearMap ∘ₗ
-        ((etaleModuleGlobalSections.{u, 0} Λ (pullback f (specAlgebraMap k kbar))).map
+        ((etaleModuleGlobalSections.{u, 0} Λ (Limits.pullback f (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map
             ((representationSheaf B X (y.map (fieldBaseChangeObjProj B X f kbar
               (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ).map φ))).hom =
@@ -102,3 +103,4 @@ theorem geometricGlobalSectionsTrivialEquivPullback_comp_naturality
 end AlgebraicGeometry
 
 end
+end Stacks

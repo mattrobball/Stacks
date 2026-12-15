@@ -43,7 +43,7 @@ nonzero vector, one power of `ℓ` kills the local terms at the boundary, under 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Matrix
 
 universe u
@@ -60,24 +60,24 @@ at infinity such that, whenever `ℓ ^ e` kills `H⁰(I_i, Mₙ)` and `H¹(I_i, 
 outside `V_k̄`. This proposition is not registered and is not a hypothesis of any registered
 statement. -/
 public def LAdicSheaf.LocalTermsSmoothBoundaryStalkInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B V.obj V.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B V.obj V.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Finite k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
-    [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
+    [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Smooth (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     (p : ℕ) [Fact p.Prime] [CharP k p] (_ : ℓ ≠ p)
     (L Ω : Type u) [Field L] [Field Ω]
@@ -86,19 +86,19 @@ public def LAdicSheaf.LocalTermsSmoothBoundaryStalkInput : Prop :=
     [Algebra L Ω] [Algebra (V.obj.residueField (genericPoint V.obj)) Ω]
     [IsScalarTower (V.obj.residueField (genericPoint V.obj)) L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic (V.obj.residueField (genericPoint V.obj)) Ω]
-    (r : ℕ) (ρ₀ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (r : ℕ) (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀),
     ∃ (m : ℕ) (I : Fin m → Subgroup Gal(L / V.obj.residueField (genericPoint V.obj))),
       (∀ i, LAdicSheaf.IsBoundaryInertia V.obj ℓ L (I i)) ∧
       ∀ e : ℕ, (∀ i, InertiaLevelsKilledBy (I i)
-          (ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e) →
+          (ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e) →
         ∀ n : ℕ, BoundaryStalksKilledBy (fieldBaseChangeMap j.obj.hom kbar)
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk f) kbar)).obj
               (LAdicSheaf.etaleLevel B V ℓ (representationLAdicSheaf B V
-                ((algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
+                ((AlgebraicGeometry.algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
                   (V.obj.fromSpecResidueField (genericPoint V.obj)))
                 (canonicalFiniteLocallyConstantAbelianSheafEquivalence B V _) ρ₀ hρ₀) n))
           (ℓ ^ e)
@@ -115,24 +115,24 @@ henselization, whose absolute Galois group is the inertia group of a place over 
 in `X̄` (Stacks 03QU). This proposition is not registered and is not a hypothesis of any
 registered statement. -/
 public def LAdicSheaf.SmoothBoundaryPointInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B V.obj V.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B V.obj V.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Finite k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
-    [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
+    [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Smooth (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     (p : ℕ) [Fact p.Prime] [CharP k p] (_ : ℓ ≠ p)
     (L Ω : Type u) [Field L] [Field Ω]
@@ -141,7 +141,7 @@ public def LAdicSheaf.SmoothBoundaryPointInput : Prop :=
     [Algebra L Ω] [Algebra (V.obj.residueField (genericPoint V.obj)) Ω]
     [IsScalarTower (V.obj.residueField (genericPoint V.obj)) L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic (V.obj.residueField (genericPoint V.obj)) Ω]
-    (r : ℕ) (ρ₀ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (r : ℕ) (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
@@ -150,8 +150,8 @@ public def LAdicSheaf.SmoothBoundaryPointInput : Prop :=
     ∃ I : Subgroup Gal(L / V.obj.residueField (genericPoint V.obj)),
       LAdicSheaf.IsBoundaryInertia V.obj ℓ L I ∧
       ∀ e : ℕ, InertiaLevelsKilledBy I (ρ₀.comp
-          (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e →
-        ∀ (n : ℕ) (s : GeometricPoint (fieldBaseChange j.obj.right kbar)), s.hom.base default = x →
+          (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e →
+        ∀ (n : ℕ) (s : AlgebraicGeometry.GeometricPoint (fieldBaseChange j.obj.right kbar)), s.hom.base default = x →
           (ℓ ^ e) • 𝟙 (((Scheme.pointSmallEtale s.hom).sheafFiber
             (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).obj
             ((etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
@@ -159,7 +159,7 @@ public def LAdicSheaf.SmoothBoundaryPointInput : Prop :=
               ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
                 (fieldBaseChangeProj (Over.mk f) kbar)).obj
                   (LAdicSheaf.etaleLevel B V ℓ (representationLAdicSheaf B V
-                    ((algebraicClosureGeometricPoint
+                    ((AlgebraicGeometry.algebraicClosureGeometricPoint
                         (V.obj.residueField (genericPoint V.obj)) Ω).map
                       (V.obj.fromSpecResidueField (genericPoint V.obj)))
                     (canonicalFiniteLocallyConstantAbelianSheafEquivalence B V _) ρ₀ hρ₀) n)))) =
@@ -171,7 +171,7 @@ public def LAdicSheaf.SmoothBoundaryPointInput : Prop :=
               ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
                 (fieldBaseChangeProj (Over.mk f) kbar)).obj
                   (LAdicSheaf.etaleLevel B V ℓ (representationLAdicSheaf B V
-                    ((algebraicClosureGeometricPoint
+                    ((AlgebraicGeometry.algebraicClosureGeometricPoint
                         (V.obj.residueField (genericPoint V.obj)) Ω).map
                       (V.obj.fromSpecResidueField (genericPoint V.obj)))
                     (canonicalFiniteLocallyConstantAbelianSheafEquivalence B V _) ρ₀ hρ₀) n)))) =
@@ -179,7 +179,7 @@ public def LAdicSheaf.SmoothBoundaryPointInput : Prop :=
 
 /-- The base change `V_k̄ ⟶ X̄_k̄` of a compactification `V ⟶ X̄` is an open immersion. -/
 private theorem isOpenImmersion_fieldBaseChangeMap_of_compactification {V : Scheme.{u}}
-    {k : Type u} [Field k] (f : V ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+    {k : Type u} [Field k] (f : V ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (kbar : Type u) [Field kbar] [Algebra k kbar] :
     IsOpenImmersion (fieldBaseChangeMap j.obj.hom kbar) :=
   have : IsOpenImmersion j.obj.hom.left := j.property.1
@@ -193,23 +193,23 @@ private theorem isOpenImmersion_fieldBaseChangeMap_of_compactification {V : Sche
 `k̄`, the complement of `V_k̄` in `X̄_k̄` is a finite set: `V_k̄` is a nonempty open of an integral
 scheme of dimension one. -/
 theorem finite_compl_range_fieldBaseChangeMap {V : Scheme.{u}} [Nonempty V] {k : Type u} [Field k]
-    (f : V ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
-    [Algebra k kbar] [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))] :
+    (f : V ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+    [Algebra k kbar] [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))] :
     (Set.range (fieldBaseChangeMap j.obj.hom kbar).base)ᶜ.Finite := by
   let fY := pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)
   have : IsProper fY :=
     MorphismProperty.of_isPullback (P := @IsProper)
       (IsPullback.of_hasPullback (Over.mk j.toBase).hom (specAlgebraMap k kbar))
       (inferInstanceAs (IsProper j.toBase))
-  have : IsIntegral (fieldBaseChange j.obj.right kbar) :=
-    IsCurve.toIsVariety.toIsIntegral (k := kbar) (f := fY)
+  have : AlgebraicGeometry.IsIntegral (fieldBaseChange j.obj.right kbar) :=
+    AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := kbar) (f := fY)
   have hdim : topologicalKrullDim (fieldBaseChange j.obj.right kbar) = 1 :=
-    IsCurve.topologicalKrullDim_eq_one (f := fY)
+    AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := fY)
   have : IsLocallyNoetherian (fieldBaseChange j.obj.right kbar) :=
     LocallyOfFiniteType.isLocallyNoetherian fY
   have : CompactSpace (fieldBaseChange j.obj.right kbar) :=
     QuasiCompact.compactSpace_of_compactSpace fY
-  have : IsNoetherian (fieldBaseChange j.obj.right kbar) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (fieldBaseChange j.obj.right kbar) := ⟨⟩
   have := isOpenImmersion_fieldBaseChangeMap_of_compactification f j kbar
   obtain ⟨v⟩ := ‹Nonempty V›
   obtain ⟨y, -, -⟩ := Scheme.Pullback.exists_preimage_pullback v (default : Spec (.of kbar))
@@ -239,7 +239,7 @@ theorem LAdicSheaf.localTermsSmoothBoundaryStalkInput_of_smoothBoundaryPointInpu
   refine ⟨S.card, fun i => I (S.equivFin.symm i), fun i => hI _, fun e he n s hs => ?_⟩
   let xs : S := ⟨s.hom.base default, (Set.Finite.mem_toFinset hfin).2 hs⟩
   have he' : InertiaLevelsKilledBy (I xs)
-      (ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e := by
+      (ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e := by
     have := he (S.equivFin xs)
     simp only [Equiv.symm_apply_apply] at this
     exact this
@@ -247,24 +247,24 @@ theorem LAdicSheaf.localTermsSmoothBoundaryStalkInput_of_smoothBoundaryPointInpu
 
 section Consumer
 
-variable (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B V.obj V.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B V.obj V.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-      V.obj] [IsAffine V.obj]
+  [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+      V.obj] [AlgebraicGeometry.IsAffine V.obj]
   (k : Type u) [Field k] [Finite k] (f : V.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosure k kbar]
-  [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
+  [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
   (p : ℕ) [Fact p.Prime] [CharP k p] (hℓp : ℓ ≠ p)
   (L Ω : Type u) [Field L] [Field Ω]
@@ -286,7 +286,7 @@ finitely many inertia groups of
 (`Stacks.EtaleCohomology.localTerms_nsmul_id_eq_zero_of_boundaryStalksKilledBy`). -/
 theorem LAdicSheaf.exists_localTermsKilledBy_of_smoothBoundary
     (h : LAdicSheaf.LocalTermsSmoothBoundaryStalkInput.{u})
-    (ρ₀ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
@@ -301,15 +301,15 @@ theorem LAdicSheaf.exists_localTermsKilledBy_of_smoothBoundary
       letI := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
         (integralClosure A L)
       ∃ e : ℕ, InertiaLevelsKilledBy (P.inertia Gal(L / V.obj.residueField (genericPoint V.obj)))
-        (ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e) :
+        (ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e) :
     ∃ K : ℕ, LAdicSheaf.LocalTermsKilledBy B V ℓ f j kbar
-      (representationLAdicSheaf B V ((algebraicClosureGeometricPoint
+      (representationLAdicSheaf B V ((AlgebraicGeometry.algebraicClosureGeometricPoint
         (V.obj.residueField (genericPoint V.obj)) Ω).map
             (V.obj.fromSpecResidueField (genericPoint V.obj)))
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B V _) ρ₀ hρ₀) K := by
   obtain ⟨m, I, hI, hbd⟩ := h B V ℓ k f j kbar p hℓp L Ω r ρ₀ hρ₀
   have hex : ∀ i, ∃ e : ℕ, InertiaLevelsKilledBy (I i)
-      (ρ₀.comp (galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e := by
+      (ρ₀.comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom) e := by
     intro i
     obtain ⟨A, _, _, _, _, _, _, _, P, _, _, hℓA, hA, hIP⟩ := hI i
     obtain ⟨e, he⟩ := hplace A P hℓA hA
@@ -353,7 +353,7 @@ gives the per-place bounds of
 `Stacks.EtaleCohomology.LAdicSheaf.exists_localTermsKilledBy_of_smoothBoundary`. -/
 theorem LAdicSheaf.exists_localTermsKilledBy_of_smooth
     (h : LAdicSheaf.LocalTermsSmoothBoundaryStalkInput.{u})
-    (τ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ)
@@ -368,8 +368,8 @@ theorem LAdicSheaf.exists_localTermsKilledBy_of_smooth
         (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P).subtype) = ⊥) :
     ∃ K : ℕ, LAdicSheaf.LocalTermsKilledBy B V ℓ f j kbar
       (LAdicSheaf.representationSheaf B V _ τ hτ) K := by
-  have := compactSpace_etaleFundamentalGroup V.obj
-    ((algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V.obj
+    ((AlgebraicGeometry.algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
       (V.obj.fromSpecResidueField (genericPoint V.obj)))
   refine LAdicSheaf.exists_localTermsKilledBy_of_smoothBoundary B V ℓ k f j kbar p hℓp L Ω r h
     (integralModel τ hτ) (continuous_integralModel τ hτ) ?_
@@ -377,16 +377,16 @@ theorem LAdicSheaf.exists_localTermsKilledBy_of_smooth
   let := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
     (integralClosure A L)
   refine exists_inertiaLevelsKilledBy_inertia A _ L P hℓA _
-    ((continuous_integralModel τ hτ).comp (galoisToFundamentalGroup V.obj L Ω).continuous) ?_
+    ((continuous_integralModel τ hτ).comp (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).continuous) ?_
   intro v hv
-  let x := (algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
+  let x := (AlgebraicGeometry.algebraicClosureGeometricPoint (V.obj.residueField (genericPoint V.obj)) Ω).map
     (V.obj.fromSpecResidueField (genericPoint V.obj))
   obtain ⟨Pm, hPm⟩ : ∃ Pm : GL (Fin r) ℚ_[ℓ], ∀ g, Matrix.GeneralLinearGroup.map
       (PadicInt.Coe.ringHom (p := ℓ)) (integralModel τ hτ g) = Pm⁻¹ * τ g * Pm :=
     ⟨_, map_integralModel τ hτ⟩
   let φQ : ℤ_[ℓ] →+* ℚ_[ℓ] := PadicInt.Coe.ringHom
   let vQ : Fin r → ℚ_[ℓ] := φQ ∘ v
-  have hfix : ∀ g : EtaleFundamentalGroup V.obj x,
+  have hfix : ∀ g : AlgebraicGeometry.EtaleFundamentalGroup V.obj x,
       ((integralModel τ hτ g : GL (Fin r) ℤ_[ℓ]) : Matrix (Fin r) (Fin r) ℤ_[ℓ]) *ᵥ v = v →
       ((τ g : GL (Fin r) ℚ_[ℓ]) : Matrix (Fin r) (Fin r) ℚ_[ℓ]) *ᵥ
         ((Pm : Matrix (Fin r) (Fin r) ℚ_[ℓ]) *ᵥ vQ) =

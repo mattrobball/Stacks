@@ -115,8 +115,8 @@ are forced rather than chosen.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -208,7 +208,7 @@ the compact generation of [Stacks, Tag 09IS]; the direct-sum preservation of
 `quasiCoherentDerivedTensorRight Y L ⋙ a` is [Stacks, Tag 0A9R], that `a` commutes with direct
 sums. The dévissage is `StacksDraft.CompactDevissage.isIso_app_of_isCompactlyGenerated`. -/
 theorem isIso_compareWithPullbackTensor_of_isIso_generators {ι : Type u}
-    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, IsCompactObject.{u} (E i))
+    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, CategoryTheory.IsCompactObject.{u} (E i))
     (hE : ∀ Z : quasiCoherentDerivedCategory Y,
       ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z)
     (hgen : ∀ i, IsIso (compareWithPullbackTensor f hpush α adj (E i) L))
@@ -229,7 +229,7 @@ which is [Stacks, Tag 0A9T].
 No `@[stacks]` attribute: this is a repackaging of the hypotheses of the dévissage above, not
 content of its own; 0A9T and 0A9U are registered where they are proved. -/
 theorem isIso_compareWithPullbackTensor_of_isPerfect_generator {ι : Type u}
-    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, IsCompactObject.{u} (E i))
+    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, CategoryTheory.IsCompactObject.{u} (E i))
     (hE : ∀ Z : quasiCoherentDerivedCategory Y,
       ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z)
     (hEperf : ∀ i, Stacks.Cohomology.PerfectComplexes.IsPerfect
@@ -268,7 +268,7 @@ variable (ρ : (quasiCoherentDerivedTensor Y).flip.obj (derivedStructureSheaf Y)
 `Stacks.Duality.isIso_compareWithPullbackTensor_of_isIso_generators`, followed by `a` applied to
 the right unitor `K ⊗ᴸ_{𝒪_Y} 𝒪_Y ≅ K`. -/
 theorem isIso_compareWithPullback_of_isIso_generators {ι : Type u}
-    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, IsCompactObject.{u} (E i))
+    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, CategoryTheory.IsCompactObject.{u} (E i))
     (hE : ∀ Z : quasiCoherentDerivedCategory Y,
       ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z)
     (hgen : ∀ i, IsIso (compareWithPullbackTensor f hpush α adj (E i)
@@ -291,7 +291,7 @@ generators replaced by `hperf`, invertibility at every perfect object, and `hEpe
 of the generating family. No `@[stacks]` attribute, for the reason given at
 `Stacks.Duality.isIso_compareWithPullbackTensor_of_isPerfect_generator`. -/
 theorem isIso_compareWithPullback_of_isPerfect_generator {ι : Type u}
-    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, IsCompactObject.{u} (E i))
+    (E : ι → quasiCoherentDerivedCategory Y) (hEc : ∀ i, CategoryTheory.IsCompactObject.{u} (E i))
     (hE : ∀ Z : quasiCoherentDerivedCategory Y,
       ((ofObj E).shiftClosure ℤ).rightOrthogonal Z → IsZero Z)
     (hEperf : ∀ i, Stacks.Cohomology.PerfectComplexes.IsPerfect

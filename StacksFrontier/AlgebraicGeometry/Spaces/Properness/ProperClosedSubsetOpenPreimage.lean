@@ -35,17 +35,19 @@ isomorphism over `T`.
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Inverse image along an open immersion of a closed subset proper over the base.**  If
@@ -65,13 +67,13 @@ theorem isProperOver_preimage_of_isOpenImmersion (hX : IsAlgebraicSpace B S hS X
   have hZalg : IsAlgebraicSpace B S hS Z.toFunctor :=
     hZdef ▸ isAlgebraicSpace_reducedClosedSubspace B S hS Y hY T hT
   set W := Z.preimage f with hWdef
-  have hsqW : IsPullback (Z.fromPreimage f) W.ι Z.ι f := Subfunctor.isPullback_preimage f Z
+  have hsqW : IsPullback (Z.fromPreimage f) W.ι Z.ι f := CategoryTheory.Subfunctor.isPullback_preimage f Z
   have hWalg : IsAlgebraicSpace B S hS W.toFunctor :=
     isAlgebraicSpace_of_isPullback hZalg hX hY.isSheaf hY.diagonal_representable hsqW
   -- the projection `W ⟶ Z` is an open immersion surjective on points, hence an isomorphism
   have hoi : IsOpenImmersion B S hS (Z.fromPreimage f) := by
     have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqW.flip hf
@@ -113,3 +115,4 @@ theorem isProperOver_preimage_of_isOpenImmersion (hX : IsAlgebraicSpace B S hS X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

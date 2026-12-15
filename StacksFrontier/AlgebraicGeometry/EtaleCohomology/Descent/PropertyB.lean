@@ -204,14 +204,14 @@ private lemma sectionLifting_of_hasPropertyB {X Y : Scheme.{u}} (f : X ⟶ Y)
   let (i : 𝒰.I₀) : OverClass (𝒰.X i) X := hOver.over i
   let (i : 𝒰.I₀) : Hom.IsOver (𝒰.f i) X := hOver.isOver_map i
   let (i : 𝒰.I₀) : Etale (𝒰.X i ↘ X) := hEt i
-  let liftArrow (i : 𝒰.I₀) : Etale.mk (𝒰.X i ↘ X) ⟶ P :=
+  let liftArrow (i : 𝒰.I₀) : AlgebraicGeometry.Scheme.Etale.mk (𝒰.X i ↘ X) ⟶ P :=
     @MorphismProperty.Over.homMk Scheme.{u} (inferInstance : Category.{u, u + 1} Scheme.{u})
       (@Etale : MorphismProperty Scheme.{u}) (⊤ : MorphismProperty Scheme.{u}) X
       (inferInstance : (⊤ : MorphismProperty Scheme.{u}).IsMultiplicative)
-      (Etale.mk (𝒰.X i ↘ X)) P (𝒰.f i) (hOver.isOver_map i).comp_over (by trivial)
+      (AlgebraicGeometry.Scheme.Etale.mk (𝒰.X i ↘ X)) P (𝒰.f i) (hOver.isOver_map i).comp_over (by trivial)
   have hlift (i : 𝒰.I₀) :
-      ∃ t : F.obj.obj (op (Etale.mk (𝒰.X i ↘ X))),
-        η.hom.app (op (Etale.mk (𝒰.X i ↘ X))) t = G.obj.map (liftArrow i).op s :=
+      ∃ t : F.obj.obj (op (AlgebraicGeometry.Scheme.Etale.mk (𝒰.X i ↘ X))),
+        η.hom.app (op (AlgebraicGeometry.Scheme.Etale.mk (𝒰.X i ↘ X))) t = G.obj.map (liftArrow i).op s :=
     hle ((𝒰.X i).asOverProp X (hEt i)) ((𝒰.f i).asOverProp X) ⟨i⟩
   let g := V.hom
   let I := ULift.{u + 1, u} 𝒱.I₀
@@ -256,9 +256,9 @@ private lemma sectionLifting_of_hasPropertyB {X Y : Scheme.{u}} (f : X ⟶ Y)
   let Ui : 𝒰'.I₀ → X.Etale := fun i ↦ by
     let : OverClass (𝒰.X i) X := hOver.over i
     let : Etale (𝒰.X i ↘ X) := hEt i
-    exact Etale.mk (𝒰.X i ↘ X)
+    exact AlgebraicGeometry.Scheme.Etale.mk (𝒰.X i ↘ X)
   let Di : 𝒰'.I₀ → X.Etale := fun i ↦
-    Etale.mk (Limits.Sigma.ι Wj i ≫ ej.hom ≫ eJ.inv ≫ Z.hom)
+    AlgebraicGeometry.Scheme.Etale.mk (Limits.Sigma.ι Wj i ≫ ej.hom ≫ eJ.inv ≫ Z.hom)
   let ki : ∀ i, Di i ⟶ Z := fun i ↦
     @MorphismProperty.Over.homMk Scheme.{u} (inferInstance : Category.{u, u + 1} Scheme.{u})
       (@Etale : MorphismProperty Scheme.{u}) (⊤ : MorphismProperty Scheme.{u}) X

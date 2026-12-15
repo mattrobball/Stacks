@@ -46,12 +46,12 @@ The other input of the argument, the nonvanishing of the sheaf-level Gysin map `
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction Stacks.Cohomology.SupportedComplexes
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.SupportedComplexes
 open AlgebraicGeometry.Scheme.Hom Stacks.Gysin Stacks.AlgebraicGeometry.ConormalEquations
 
 namespace Stacks.DeRham.CohomologicalGysin
@@ -69,9 +69,9 @@ variable {k : Type u} [Field k] {X Z : Scheme.{u}} (π : X ⟶ Spec (.of k)) (i 
 
 /-- **The class of `1 ∈ k = H^0(Z, 𝒪_Z)` in `H^0(Z, Ω^0_{Z/k})`**: the global section `1` of
 `𝒪_Z`, read in `Ω^0_{Z/k}` through `Ω^0_{Z/k} = 𝒪_Z` and in `H^0` through `H^0 = Γ`. -/
-def oneClass : Hgroup Z.ringCatSheaf ⊤ 0 (relativeDifferentialForms (i ≫ π) ((0 : ℕ) : ℤ)) :=
+def oneClass : Hgroup Z.ringCatSheaf ⊤ 0 (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) ((0 : ℕ) : ℤ)) :=
   ((HzeroIso Z.ringCatSheaf ⊤).app _).inv
-    ((secF Z.ringCatSheaf ⊤).map (relativeDifferentialFormsZeroIso (i ≫ π)).inv
+    ((secF Z.ringCatSheaf ⊤).map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (i ≫ π)).inv
       (unitSection Z.toRingedSpace))
 
 omit [IsClosedImmersion i] in
@@ -79,12 +79,12 @@ omit [IsClosedImmersion i] in
 theorem oneClass_ne_zero [Nonempty Z] : oneClass π i ≠ 0 := by
   have : Nonempty (⊤ : Z.Opens) := ⟨⟨Classical.arbitrary Z, trivial⟩⟩
   intro h
-  have h1 : (secF Z.ringCatSheaf ⊤).map (relativeDifferentialFormsZeroIso (i ≫ π)).inv
+  have h1 : (secF Z.ringCatSheaf ⊤).map (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (i ≫ π)).inv
       (unitSection Z.toRingedSpace) = 0 :=
     (map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso _).1).1 h
   have h2 : unitSection Z.toRingedSpace = 0 :=
     (map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso
-      ((secF Z.ringCatSheaf ⊤).mapIso (relativeDifferentialFormsZeroIso (i ≫ π))).inv).1).1 h1
+      ((secF Z.ringCatSheaf ⊤).mapIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (i ≫ π))).inv).1).1 h1
   exact one_ne_zero (α := Γ(Z, ⊤)) h2
 
 /-- The direct image of `Ω^0_{Z/k}` along a closed immersion, placed in any degree, has its
@@ -112,8 +112,8 @@ theorem finrank_globalSections_pushforwardRelativeForms_zero [IsIso (i ≫ π)] 
   have : Nonempty (i ⁻¹ᵁ (⊤ : X.Opens)) := ⟨⟨Classical.arbitrary Z, trivial⟩⟩
   let U : Z.Opens := i ⁻¹ᵁ (⊤ : X.Opens)
   let eθ := (_root_.SheafOfModules.evaluation Z.ringCatSheaf (op U)).mapIso
-    (relativeDifferentialFormsZeroIso (i ≫ π))
-  let a : Γ(Z, U) → (relativeDifferentialForms (i ≫ π) (((0 : ℕ) : ℤ))).val.obj (op U) :=
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsZeroIso (i ≫ π))
+  let a : Γ(Z, U) → (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (((0 : ℕ) : ℤ))).val.obj (op U) :=
     fun r => eθ.inv.hom r
   have ha : Function.Bijective a := eθ.symm.toLinearEquiv.bijective
   let ψ : k →+* Γ(Z, U) := (i.app ⊤).hom.comp (globalScalars π)
@@ -158,14 +158,14 @@ theorem gysinHodgeFormsMapOfConormalRank_oneClass_ne_zero_of_iso (d : ℕ) [IsPr
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs π)
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj ≅
       (DerivedCategory.singleFunctor X.Modules (-(d : ℤ))).obj
-        (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ))))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ))))
     (hγ : conormalGysinHom i π 0 (conormalRank_of_formallyUnramified i π d) ≠ 0) :
     gysinHodgeFormsMapOfConormalRank i π (c := d) 0 (conormalRank_of_formallyUnramified i π d)
       (supportVanishing_of_formallyUnramified i π d 0) 0 (oneClass π i) ≠ 0 := by
   have : Nonempty Z := ⟨(inv (i ≫ π)).base (Classical.arbitrary _)⟩
   have hinj := injective_gysinCohomologyMap_zero_of_duality π (Set.range i.base)
     i.isClosedEmbedding.isClosed_range d (pushforwardRelativeForms i π (((0 : ℕ) : ℤ)))
-    (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ)))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ)))
     (supportVanishing_of_formallyUnramified i π d 0)
     (conormalGysinHom i π 0 (conormalRank_of_formallyUnramified i π d) ≫
       (conormalGysinTargetIso i π d 0).hom)
@@ -177,16 +177,16 @@ theorem gysinHodgeFormsMapOfConormalRank_oneClass_ne_zero_of_iso (d : ℕ) [IsPr
   apply oneClass_ne_zero π i
   have h1 : gysinCohomologyMap (Set.range i.base) i.isClosedEmbedding.isClosed_range d
       (pushforwardRelativeForms i π (((0 : ℕ) : ℤ)))
-      (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ)))
       (supportVanishing_of_formallyUnramified i π d 0)
       (conormalGysinHom i π 0 (conormalRank_of_formallyUnramified i π d) ≫
         (conormalGysinTargetIso i π d 0).hom) 0
       (((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i 0).app
-        ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom (oneClass π i)) = 0 :=
+        ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom (oneClass π i)) = 0 :=
     h0
   exact (map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso
     ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i 0).app
-      ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom).1).1
+      ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom).1).1
     ((map_eq_zero_iff _ hinj).1 h1)
 
 /-- **[Stacks, Tag 0G8E], modulo the identification of the dualizing complex.** Let `X` be proper
@@ -204,7 +204,7 @@ theorem gysinHodgeFormsMapOfConormalRank_oneClass_ne_zero_of_dualizingIso (d : �
         (Stacks.Duality.isQuasicoherent_homology_derivedPushforward_of_qcqs π)
         (Stacks.Duality.DerivedPushforward.derivedStructureSheaf (Spec (CommRingCat.of k)))).obj ≅
       (DerivedCategory.singleFunctor X.Modules (-(d : ℤ))).obj
-        (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ)))) :
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (d : ℤ)))) :
     gysinHodgeFormsMapOfConormalRank i π (c := d) 0 (conormalRank_of_formallyUnramified i π d)
       (supportVanishing_of_formallyUnramified i π d 0) 0 (oneClass π i) ≠ 0 :=
   gysinHodgeFormsMapOfConormalRank_oneClass_ne_zero_of_iso π i d ψ
@@ -222,19 +222,19 @@ H^d(X, Omega^d_{X/k}) \
 of 0G8A sends 1 to a nonzero class"]
 theorem gysinHodgeFormsMapOfConormalRank_oneClass_ne_zero (d : ℕ) [IsProper π] [Smooth π]
     [IrreducibleSpace X] (hd : topologicalKrullDim X = d) [IsIso (i ≫ π)] :
-    haveI : SmoothOfRelativeDimension d π := smoothOfRelativeDimension_of_equidimensional k π
+    haveI : SmoothOfRelativeDimension d π := AlgebraicGeometry.smoothOfRelativeDimension_of_equidimensional k π
       (TopologicalSpace.Equidimensional.of_preirreducibleSpace X) d hd
-    haveI : LocallyOfFinitePresentation i := locallyOfFinitePresentation_of_comp i π
+    haveI : LocallyOfFinitePresentation i := AlgebraicGeometry.locallyOfFinitePresentation_of_comp i π
     gysinHodgeFormsMapOfConormalRank i π (c := d) 0 (conormalRank_of_formallyUnramified i π d)
       (supportVanishing_of_formallyUnramified i π d 0) 0 (oneClass π i) ≠ 0 :=
-  have : SmoothOfRelativeDimension d π := smoothOfRelativeDimension_of_equidimensional k π
+  have : SmoothOfRelativeDimension d π := AlgebraicGeometry.smoothOfRelativeDimension_of_equidimensional k π
     (TopologicalSpace.Equidimensional.of_preirreducibleSpace X) d hd
-  have : LocallyOfFinitePresentation i := locallyOfFinitePresentation_of_comp i π
-  have : (relativeDifferentialForms (i ≫ π) ((0 : ℕ) : ℤ)).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms (i ≫ π) 0
+  have : LocallyOfFinitePresentation i := AlgebraicGeometry.locallyOfFinitePresentation_of_comp i π
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) ((0 : ℕ) : ℤ)).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) 0
   have : (show X.Modules from pushforwardRelativeForms i π (((0 : ℕ) : ℤ))).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom i
-      (relativeDifferentialForms (i ≫ π) ((0 : ℕ) : ℤ)) inferInstance
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) ((0 : ℕ) : ℤ)) inferInstance
   gysinHodgeFormsMapOfConormalRank_oneClass_ne_zero_of_dualizingIso π i d
     ((Stacks.Duality.nonempty_relativeDualizingComplex_iso_and_relativeDualizingModule_iso_of_smooth
       π d).1.some ≪≫ (DerivedCategory.singleFunctor X.Modules (-(d : ℤ))).mapIso

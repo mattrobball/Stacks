@@ -55,7 +55,8 @@ itself rather than on a lift of `k`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.IsLocalRing
 
 namespace Deformation.Examples.ProjectiveGradedAlgebra
 
@@ -940,3 +941,4 @@ public theorem isDeformationCategory_deformationCategory
     satisfiesRS_projection (specialFiber (Λ := Λ) P grading) residueFieldBaseIso
 
 end Deformation.Examples.ProjectiveGradedAlgebra
+end Stacks

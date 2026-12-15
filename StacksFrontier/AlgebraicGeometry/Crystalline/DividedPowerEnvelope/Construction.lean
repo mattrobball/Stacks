@@ -26,6 +26,7 @@ universe: the functor of compatible maps preserves limits and has a solution set
 cardinality, so Brown representability for divided power rings corepresents it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -117,7 +118,7 @@ public def IdealPair.HomOver {A : Type u} {B : Type v} {C : Type w}
     (f : IdealPair.Hom I J) (a : IdealPair.Hom I K) :=
   {g : IdealPair.Hom J K // IdealPair.Hom.comp g f = a}
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 /-- Compatible maps into one divided power ring. -/
 private def envelopeData (A : DividedPowerRing) {B : Type u} [CommRing B]
@@ -869,3 +870,4 @@ end Envelope
 end Crystalline
 
 end
+end Stacks

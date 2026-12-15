@@ -54,68 +54,70 @@ comparison map `δ` is the mate of the identity; no colimit-preservation hypothe
 product is needed, and in particular `colim` is *not* claimed to be strong monoidal here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory CategoryTheory.Limits
+open _root_.CategoryTheory.MonoidalCategory CategoryTheory.Limits
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] [CategoryTheory.MonoidalCategory D]
 
 /-- **The constant-diagram functor `D ⥤ (C ⥤ D)` is monoidal**, as a `Functor.CoreMonoidal`:
 both the unit comparison and the tensorator are the identity in every component, because the
 monoidal structure on `C ⥤ D` is pointwise and the tensor unit of `C ⥤ D` is by definition
 `(Functor.const C).obj (𝟙_ D)`. -/
-def Functor.constCoreMonoidal : (Functor.const C (C := D)).CoreMonoidal where
-  εIso := Iso.refl _
-  μIso _ _ := NatIso.ofComponents fun _ => Iso.refl _
-  μIso_hom_natural_left _ _ := by ext; simp [NatIso.ofComponents]
-  μIso_hom_natural_right _ _ := by ext; simp [NatIso.ofComponents]
-  associativity _ _ _ := by ext; simp [NatIso.ofComponents]
-  left_unitality _ := by ext; simp [NatIso.ofComponents]
-  right_unitality _ := by ext; simp [NatIso.ofComponents]
+def Functor.constCoreMonoidal : (CategoryTheory.Functor.const C (C := D)).CoreMonoidal where
+  εIso := CategoryTheory.Iso.refl _
+  μIso _ _ := CategoryTheory.NatIso.ofComponents fun _ => CategoryTheory.Iso.refl _
+  μIso_hom_natural_left _ _ := by ext; simp [CategoryTheory.NatIso.ofComponents]
+  μIso_hom_natural_right _ _ := by ext; simp [CategoryTheory.NatIso.ofComponents]
+  associativity _ _ _ := by ext; simp [CategoryTheory.NatIso.ofComponents]
+  left_unitality _ := by ext; simp [CategoryTheory.NatIso.ofComponents]
+  right_unitality _ := by ext; simp [CategoryTheory.NatIso.ofComponents]
 
 /-- **`Functor.const C : D ⥤ (C ⥤ D)` is a monoidal functor** for the pointwise monoidal
 structure on the functor category. -/
-instance Functor.constMonoidal : (Functor.const C (C := D)).Monoidal :=
+instance Functor.constMonoidal : (CategoryTheory.Functor.const C (C := D)).Monoidal :=
   Functor.constCoreMonoidal.toMonoidal
 
 /-- The tensorator of `Functor.const C` is the identity in every component. -/
 @[simp]
 lemma Functor.constMonoidal_μ_app (X Y : D) (c : C) :
-    (Functor.LaxMonoidal.μ (Functor.const C (C := D)) X Y).app c = 𝟙 (X ⊗ Y) :=
+    (CategoryTheory.Functor.LaxMonoidal.μ (CategoryTheory.Functor.const C (C := D)) X Y).app c = 𝟙 (X ⊗ Y) :=
   rfl
 
 /-- The unit comparison of `Functor.const C` is the identity in every component. -/
 @[simp]
 lemma Functor.constMonoidal_ε_app (c : C) :
-    (Functor.LaxMonoidal.ε (Functor.const C (C := D))).app c = 𝟙 (𝟙_ D) :=
+    (CategoryTheory.Functor.LaxMonoidal.ε (CategoryTheory.Functor.const C (C := D))).app c = 𝟙 (𝟙_ D) :=
   rfl
 
 /-- The oplax tensorator of `Functor.const C` is the identity in every component. -/
 @[simp]
 lemma Functor.constMonoidal_δ_app (X Y : D) (c : C) :
-    (Functor.OplaxMonoidal.δ (Functor.const C (C := D)) X Y).app c = 𝟙 (X ⊗ Y) :=
+    (CategoryTheory.Functor.OplaxMonoidal.δ (CategoryTheory.Functor.const C (C := D)) X Y).app c = 𝟙 (X ⊗ Y) :=
   rfl
 
 /-- The oplax unit comparison of `Functor.const C` is the identity in every component. -/
 @[simp]
 lemma Functor.constMonoidal_η_app (c : C) :
-    (Functor.OplaxMonoidal.η (Functor.const C (C := D))).app c = 𝟙 (𝟙_ D) :=
+    (CategoryTheory.Functor.OplaxMonoidal.η (CategoryTheory.Functor.const C (C := D))).app c = 𝟙 (𝟙_ D) :=
   rfl
 
 /-- The braiding of the pointwise monoidal structure on a functor category is the braiding of
 the target in every component. -/
 @[simp]
-lemma Monoidal.braiding_app [BraidedCategory D] (F G : C ⥤ D) (c : C) :
+lemma Monoidal.braiding_app [CategoryTheory.BraidedCategory D] (F G : C ⥤ D) (c : C) :
     (β_ F G).hom.app c = (β_ (F.obj c) (G.obj c)).hom :=
   rfl
 
 /-- **`Functor.const C` is a braided monoidal functor** whenever `D` is braided: its tensorator
 is the identity, and the braiding of `C ⥤ D` is pointwise. -/
-instance Functor.constBraided [BraidedCategory D] : (Functor.const C (C := D)).Braided where
+instance Functor.constBraided [CategoryTheory.BraidedCategory D] : (CategoryTheory.Functor.const C (C := D)).Braided where
   braided _ _ := by ext; simp
 
 /-- **The colimit functor `(C ⥤ D) ⥤ D` is oplax monoidal.** It is left adjoint to
@@ -130,3 +132,4 @@ def Limits.colimOplaxMonoidal [HasColimitsOfShape C D] :
 end CategoryTheory
 
 end
+end Stacks

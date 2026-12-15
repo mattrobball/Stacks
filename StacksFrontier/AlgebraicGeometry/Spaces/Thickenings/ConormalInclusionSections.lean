@@ -44,8 +44,8 @@ about 140,000 heartbeats, against about 2,500 this way.
 * [Stacks Project, Tag 04E5](https://stacks.math.columbia.edu/tag/04E5)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.faithful_thickeningToposHom_pushforward
-attribute [local instance] AlgebraicGeometry.Space.full_thickeningToposHom_pushforward
+attribute [local instance] Stacks.AlgebraicGeometry.Space.faithful_thickeningToposHom_pushforward
+attribute [local instance] Stacks.AlgebraicGeometry.Space.full_thickeningToposHom_pushforward
 
 @[expose] public noncomputable section
 
@@ -78,74 +78,74 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.Sheaves.RingedToposModules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of the two direct images of modules is the identity on sections**, read as
 a heterogeneous equality: `AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app` with the
 section taken in the source of the comparison. -/
-theorem modulePushforwardIso_hom_app_val_app_heq {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (N : Modules.{u, u} B S hS X.obj X.property) (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
-    (y : ((smallEtaleRingedToposHom B S hS f).pushforwardModules.obj N).val.obj W) :
-    HEq (((modulePushforwardIso B S hS f).hom.app N).val.app W y) y :=
-  heq_of_eq (modulePushforwardIso_hom_app_val_app B S hS f N W y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app_heq {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)ᵒᵖ)
+    (y : ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).pushforwardModules.obj N).val.obj W) :
+    HEq (((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).hom.app N).val.app W y) y :=
+  heq_of_eq (Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app B S hS f N W y)
 
 section Transport
 
-variable {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
-  (M : Modules.{u, u} B S hS
-      (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj
-      (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).property)
-  (V : (SmallEtale B S hS X.obj)ᵒᵖ)
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+  (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS
+      (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj
+      (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).property)
+  (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
 
 /-- **The comparison `AlgebraicGeometry.Space.thickeningTransportIso` of the two direct images
 of `𝒪_Z`-modules along `i` is the identity on sections.** -/
-theorem thickeningTransportIso_hom_app_val_app
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningTransportIso_hom_app_val_app
     (x : ((SheafOfModules.restrictScalars
-        (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z)) ⋙
-        thickeningTransport B S hS Z).obj M).val.obj V) :
-    ((thickeningTransportIso B S hS Z).hom.app M).val.app V x = x :=
-  eq_of_heq (iso_hom_app_val_app_heq_of_eq_eqToIso_trans (thickeningTransportIso B S hS Z)
-    (modulePushforwardIso B S hS (subspaceInclusion B S hS X Z))
-    (restrictScalars_comp_thickeningTransport B S hS Z) rfl M V
-    (modulePushforwardIso_hom_app_val_app_heq B S hS (subspaceInclusion B S hS X Z) M V) x)
+        (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) ⋙
+        Stacks.AlgebraicGeometry.Space.thickeningTransport B S hS Z).obj M).val.obj V) :
+    ((Stacks.AlgebraicGeometry.Space.thickeningTransportIso B S hS Z).hom.app M).val.app V x = x :=
+  eq_of_heq (iso_hom_app_val_app_heq_of_eq_eqToIso_trans (Stacks.AlgebraicGeometry.Space.thickeningTransportIso B S hS Z)
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+    (Stacks.AlgebraicGeometry.Space.restrictScalars_comp_thickeningTransport B S hS Z) rfl M V
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app_heq B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) M V) x)
 
 end Transport
 
 section Inclusion
 
-variable {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
-  (hZ : IsFirstOrderThickening B S hS X Z.val)
+variable {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+  (hZ : Stacks.AlgebraicGeometry.Space.IsFirstOrderThickening B S hS X Z.val)
 
 include hZ in
 /-- **The inclusion `𝒞_{Z/X} ⟶ i^{-1}𝒪_X` on underlying sheaves of sets is
 `AlgebraicGeometry.Space.conormalSetInclusion`.**  Both have, after the faithful direct image
 along `i`, the inclusion `i_*𝒞_{Z/X} ≅ 𝓘 ⟶ 𝒪_X` followed by the unit `𝒪_X ⟶ i_*i^{-1}𝒪_X`. -/
-theorem moduleSheafFunctor_map_conormalInverseImageι :
-    (Sheaf.moduleSheafFunctor
-        (structureRingSheafInverseImage B S hS (subspaceInclusion B S hS X Z))).map
-        (conormalInverseImageι B S hS Z hZ) =
-      conormalSetInclusion B S hS Z hZ := by
-  have := (fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS
-    (subspaceInclusion B S hS X Z) Z.property.2).faithful
-  refine (smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).pushforward.map_injective
-    (Eq.trans ?_ (map_conormalSetInclusion B S hS Z hZ).symm)
-  refine Sheaf.hom_ext_sections fun V x ↦ ?_
-  have key := SheafOfModules.hom_congr_app_apply
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_conormalInverseImageι :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+        (Stacks.AlgebraicGeometry.Space.structureRingSheafInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))).map
+        (Stacks.AlgebraicGeometry.Space.conormalInverseImageι B S hS Z hZ) =
+      Stacks.AlgebraicGeometry.Space.conormalSetInclusion B S hS Z hZ := by
+  have := (Stacks.AlgebraicGeometry.Space.fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) Z.property.2).faithful
+  refine (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).pushforward.map_injective
+    (Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.map_conormalSetInclusion B S hS Z hZ).symm)
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun V x ↦ ?_
+  have key := Stacks.SheafOfModules.hom_congr_app_apply
     (Stacks.SheafOfModules.IdealTransport.map_idealι
-      (hηiso := isIso_thickeningRingUnit B S hS Z hZ.1)
-      (SmallEtale.topology B S hS X.obj) (thickeningToposHom B S hS Z).pushforward
-      (structureSharpRingInverseImage B S hS (subspaceInclusion B S hS X Z))
-      (thickeningRingUnit B S hS Z)
-      (structureSharp B S hS (subspaceInclusion B S hS X Z))
-      (conormalDirectImageIso B S hS Z hZ)) V x
-  refine key.trans (congrArg ((thickeningRingUnit B S hS Z).hom.app V) ?_)
-  have hι := SheafOfModules.hom_congr_app_apply
+      (hηiso := Stacks.AlgebraicGeometry.Space.isIso_thickeningRingUnit B S hS Z hZ.1)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.thickeningToposHom B S hS Z).pushforward
+      (Stacks.AlgebraicGeometry.Space.structureSharpRingInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+      (Stacks.AlgebraicGeometry.Space.thickeningRingUnit B S hS Z)
+      (Stacks.AlgebraicGeometry.Space.structureSharp B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+      (Stacks.AlgebraicGeometry.Space.conormalDirectImageIso B S hS Z hZ)) V x
+  refine key.trans (congrArg ((Stacks.AlgebraicGeometry.Space.thickeningRingUnit B S hS Z).hom.app V) ?_)
+  have hι := Stacks.SheafOfModules.hom_congr_app_apply
     ((Iso.inv_comp_eq _).2
-      (firstOrderConormalModuleIso_hom_comp_firstOrderConormalModuleι B S hS Z hZ).symm) V x
+      (Stacks.AlgebraicGeometry.Space.firstOrderConormalModuleIso_hom_comp_firstOrderConormalModuleι B S hS Z hZ).symm) V x
   refine Eq.trans ?_ hι.symm
-  exact (congrArg (fun y ↦ ((definingIdealSheaf B S hS X Z).ι.val.app V
-    ((firstOrderConormalModuleIso B S hS Z hZ).inv.val.app V y)))
-    (thickeningTransportIso_hom_app_val_app B S hS Z (conormalModule B S hS X Z) V x) :)
+  exact (congrArg (fun y ↦ ((Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).ι.val.app V
+    ((Stacks.AlgebraicGeometry.Space.firstOrderConormalModuleIso B S hS Z hZ).inv.val.app V y)))
+    (Stacks.AlgebraicGeometry.Space.thickeningTransportIso_hom_app_val_app B S hS Z (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z) V x) :)
 
 end Inclusion
 

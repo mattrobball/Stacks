@@ -98,19 +98,21 @@ De-privatizing it and deleting the restatement is a dedup target.
 * [Stacks Project, Lemma 20.38.3 (Tag 0D5S)](https://stacks.math.columbia.edu/tag/0D5S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
-open scoped TensorProduct
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars)
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe d u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Boundedness below across a functor -/
 
@@ -145,11 +147,12 @@ theorem isGE_mapDerivedCategory_iff {A B : Type*} [Category A] [Category B]
   exact ⟨fun h => isZero_of_faithful G h, fun h => Functor.map_isZero G h⟩
 
 namespace RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-- **On a quasi-compact ringed space local boundedness below is boundedness below.** The
 non-trivial direction is `AlgebraicGeometry.RingedSpace.exists_isGE_of_isLocallyBoundedBelow`;
 conversely a global bound is witnessed on the open `⊤` at every point. -/
-theorem isLocallyBoundedBelow_iff_exists_isGE (X : RingedSpace.{u, u})
+theorem isLocallyBoundedBelow_iff_exists_isGE (X : AlgebraicGeometry.RingedSpace.{u, u})
     [HasDerivedCategory.{d} (OXMod.{u, u} X)] [CompactSpace X.carrier]
     (E : DerivedCategory (OXMod.{u, u} X)) :
     IsLocallyBoundedBelow X E ↔ ∃ N : ℤ, E.IsGE N := by
@@ -162,7 +165,7 @@ end RingedSpace
 /-- **Derived pullback along a morphism of ringed spaces with exact pullback preserves
 boundedness below.** Nothing is derived: `Lf^*` is the degreewise `f^*` by Stacks 079W, and an
 exact additive functor preserves boundedness below. -/
-theorem isGE_derivedPullback {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+theorem isGE_derivedPullback {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     [PreservesFiniteLimits (modulePullback f)] [PreservesFiniteColimits (modulePullback f)]
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))) (N : ℤ) (h : K.IsGE N) :
     ((derivedPullback f).obj K).IsGE N :=
@@ -178,10 +181,10 @@ open AlgebraicGeometry.AffineRelativeTorAmplitude
 /-- The tilde functor `D(B) ⥤ D(𝒪_{Spec B})` preserves and reflects boundedness below. -/
 private theorem isGE_mapDerivedCategory_tilde_iff (B : Type u) [CommRing B]
     (K : DerivedCategory (ModuleCat.{u} B)) (N : ℤ) :
-    ((tilde.functor (CommRingCat.of B)).mapDerivedCategory.obj K).IsGE N ↔ K.IsGE N := by
-  have : (tilde.functor (CommRingCat.of B) :
-      ModuleCat.{u} B ⥤ OXMod.{u, u} (Spec (CommRingCat.of B)).toRingedSpace).Faithful :=
-    tilde.fullyFaithfulFunctor.faithful
+    ((AlgebraicGeometry.tilde.functor (CommRingCat.of B)).mapDerivedCategory.obj K).IsGE N ↔ K.IsGE N := by
+  have : (AlgebraicGeometry.tilde.functor (CommRingCat.of B) :
+      ModuleCat.{u} B ⥤ OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of B)).toRingedSpace).Faithful :=
+    AlgebraicGeometry.tilde.fullyFaithfulFunctor.faithful
   exact isGE_mapDerivedCategory_iff _ K N
 
 /-- **The tilde dictionary for boundedness below.** The derived sheafification `M̃^•` of a
@@ -192,7 +195,7 @@ The associated-sheaf functor is exact and faithful, so `isGE_mapDerivedCategory_
 theorem isGE_tildeObj_iff (A : Type u) [CommRing A] (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (N : ℤ) :
     (tildeObj A M).IsGE N ↔ (DerivedCategory.Q.obj M).IsGE N :=
-  (isGE_congr ((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M) N).symm.trans
+  (isGE_congr ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M) N).symm.trans
     (isGE_mapDerivedCategory_tilde_iff A _ N)
 
 /-- **The first clause of condition (2) of Stacks 0GEH is boundedness below of the complex.**
@@ -201,10 +204,10 @@ theorem isGE_tildeObj_iff (A : Type u) [CommRing A] (M : CochainComplex (ModuleC
 dictionary crosses to `D(A)`. -/
 theorem isLocallyBoundedBelow_tildeObj_iff_exists_isGE (A : Type u) [CommRing A]
     (M : CochainComplex (ModuleCat.{u} A) ℤ) :
-    RingedSpace.IsLocallyBoundedBelow (Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ↔
+    RingedSpace.IsLocallyBoundedBelow (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ↔
       ∃ N : ℤ, (DerivedCategory.Q.obj M).IsGE N :=
   (RingedSpace.isLocallyBoundedBelow_iff_exists_isGE
-    (Spec (CommRingCat.of A)).toRingedSpace _).trans
+    (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace _).trans
     (exists_congr fun N => isGE_tildeObj_iff A M N)
 
 /-! ### The fibre dictionary for boundedness below -/
@@ -217,8 +220,8 @@ variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 `A → A ⊗_R κ(p)`; this is `fibreSpecIso_inv_fst` read on the other leg. -/
 theorem fibreSpecIso_hom_fst (p : PrimeSpectrum R) :
     (fibreSpecIso R A p).hom ≫ Limits.pullback.fst (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField p)
-      = Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[R] p.asIdeal.ResidueField))) := by
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (A ⊗[R] p.asIdeal.ResidueField))) := by
   rw [← fibreSpecIso_inv_fst R A p, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
 
 /-- `fibreSpecIso_hom_fst` read as an equation of morphisms of ringed spaces, which is the form
@@ -226,12 +229,12 @@ the composition formula for derived pullback consumes. -/
 theorem fibreSpecIso_hom_fst_toShHom (p : PrimeSpectrum R) :
     (fibreSpecIso R A p).hom.toLRSHom.toShHom ≫
         (Limits.pullback.fst (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom
-      = (Spec.map (CommRingCat.ofHom
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom
+      = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap A (A ⊗[R] p.asIdeal.ResidueField)))).toLRSHom.toShHom := by
-  simpa only [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom] using
-    congrArg (fun k : Spec (CommRingCat.of (A ⊗[R] p.asIdeal.ResidueField)) ⟶
-        Spec (CommRingCat.of A) => k.toLRSHom.toShHom) (fibreSpecIso_hom_fst R A p)
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom] using
+    congrArg (fun k : AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[R] p.asIdeal.ResidueField)) ⟶
+        AlgebraicGeometry.Spec (CommRingCat.of A) => k.toLRSHom.toShHom) (fibreSpecIso_hom_fst R A p)
 
 /-- **The fibre dictionary for boundedness below.** The geometric derived fibre
 `L(X_p ⟶ X)^*M̃^•` on `X_p = Spec A ×_{Spec R} Spec κ(p)` is bounded below by `N` exactly when
@@ -244,7 +247,7 @@ and the tilde dictionary crosses the last step. Nothing is assumed of `R → A`.
 theorem isGE_derivedPullback_fibre_iff (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (p : PrimeSpectrum R) (N : ℤ) :
     ((derivedPullback (Limits.pullback.fst (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
           (tildeObj A M)).IsGE N ↔
       ((totalDerivedExtensionScalars.{u, u, u}
         (algebraMap A (A ⊗[R] p.asIdeal.ResidueField))).functor.obj
@@ -258,13 +261,13 @@ theorem isGE_derivedPullback_fibre_iff (M : CochainComplex (ModuleCat.{u} A) ℤ
     refine (isGE_congr ((Stacks.DerivedPullback.factorIso
       (fibreSpecIso R A p).hom.toLRSHom.toShHom
       (Limits.pullback.fst (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom
       _ (fibreSpecIso_hom_fst_toShHom R A p)).app (tildeObj A M)) N).1 ?_
     exact isGE_derivedPullback (fibreSpecIso R A p).hom.toLRSHom.toShHom _ N h
   · intro h
     refine (isGE_congr ((Stacks.DerivedPullback.factorIso
       (fibreSpecIso R A p).inv.toLRSHom.toShHom
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap A (A ⊗[R] p.asIdeal.ResidueField)))).toLRSHom.toShHom
       _ (fibreSpecIso_inv_fst_toShHom R A p)).app (tildeObj A M)) N).1 ?_
     refine isGE_derivedPullback (fibreSpecIso R A p).inv.toLRSHom.toShHom _ N ?_
@@ -289,9 +292,9 @@ theorem isLocallyBoundedBelow_fibre_iff_exists_isGE [Module.Flat R A]
     (M : CochainComplex (ModuleCat.{u} A) ℤ) (p : PrimeSpectrum R) :
     RingedSpace.IsLocallyBoundedBelow
         (Limits.pullback (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toRingedSpace
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toRingedSpace
         ((derivedPullback (Limits.pullback.fst (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
             (tildeObj A M)) ↔
       ∃ N : ℤ, ((totalDerivedExtensionScalars.{u, u, u}
         (algebraMap R p.asIdeal.ResidueField)).functor.obj
@@ -299,7 +302,7 @@ theorem isLocallyBoundedBelow_fibre_iff_exists_isGE [Module.Flat R A]
             (DerivedCategory.Q.obj M))).IsGE N := by
   have key : ∀ N : ℤ,
       ((derivedPullback (Limits.pullback.fst (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toLRSHom.toShHom).obj
             (tildeObj A M)).IsGE N ↔
         ((totalDerivedExtensionScalars.{u, u, u}
           (algebraMap R p.asIdeal.ResidueField)).functor.obj
@@ -311,7 +314,7 @@ theorem isLocallyBoundedBelow_fibre_iff_exists_isGE [Module.Flat R A]
     exact (PseudoCoherence.isGE_restrictScalars_iff
       (algebraMap p.asIdeal.ResidueField (A ⊗[R] p.asIdeal.ResidueField)) _ N).symm
   exact (RingedSpace.isLocallyBoundedBelow_iff_exists_isGE (Limits.pullback (specMap R A)
-    ((Spec (CommRingCat.of R)).fromSpecResidueField p)).toRingedSpace _).trans (exists_congr key)
+    ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField p)).toRingedSpace _).trans (exists_congr key)
 
 /-! ### Stacks 0GEH for a morphism of affine schemes -/
 
@@ -329,20 +332,20 @@ relative perfection of `M^•` over `R`, which the affine dictionary
 `isPerfectRelativeTo_tildeObj_iff` turns into `Spec R`-perfectness of `M̃^•`. -/
 theorem isPerfectRelativeTo_of_isLocallyBoundedBelow_and_fibres [Module.Flat R A]
     [Algebra.FinitePresentation R A] (M : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hpc : RingedSpace.IsPseudoCoherent (X := (Spec (CommRingCat.of A)).toRingedSpace)
+    (hpc : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace)
       (tildeObj A M))
-    (h1 : RingedSpace.IsLocallyBoundedBelow (Spec (CommRingCat.of A)).toRingedSpace
+    (h1 : RingedSpace.IsLocallyBoundedBelow (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace
       (tildeObj A M))
-    (h2 : ∀ s : Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
+    (h2 : ∀ s : AlgebraicGeometry.Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
       (Limits.pullback (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
       ((derivedPullback (Limits.pullback.fst (specMap R A)
-        ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
+        ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
           (tildeObj A M))) :
-    (specMap R A).IsPerfectRelativeTo
+    (Scheme.Hom.IsPerfectRelativeTo (specMap R A)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
-      (tildeObj A M) := by
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
+      (tildeObj A M)) := by
   refine (isPerfectRelativeTo_tildeObj_iff R A M).2 ?_
   refine (PseudoCoherence.isRelativelyPerfect_iff_isBoundedBelow_and_fibres_isBoundedBelow
     (PseudoCoherence.canonicalDerivedTensoringDatum R).tensor
@@ -392,3 +395,4 @@ end AffinePerfectDescent
 end AlgebraicGeometry
 
 end
+end Stacks

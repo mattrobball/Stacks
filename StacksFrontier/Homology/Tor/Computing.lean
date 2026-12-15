@@ -17,6 +17,7 @@ public import StacksFrontier.Algebra.Homology.HomotopyCategory.Minus
 public import StacksFrontier.Algebra.Homology.Resolution.ProjectiveResolution
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -61,11 +62,12 @@ across the localization.
 * [The Stacks Project, Tag 064G](https://stacks.math.columbia.edu/tag/064G)
 -/
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace CochainComplex.ComputingTor
+open scoped _root_.CochainComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -202,7 +204,7 @@ private theorem boundedHomotopyQuotient_essSurj {A : Type*} [Category A] [Preadd
       (boundedHomotopyProperty_quotient_obj_iff K).1 (hK ▸ X.property)
     exact ⟨⟨K, hKm⟩, ⟨(boundedHomotopyProperty A).ι.preimageIso (eqToIso hK)⟩⟩
 
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 private theorem boundedHomotopyQuotient_isLocalization
     {A : Type*} [Category A] [Preadditive A] [Limits.HasZeroObject A]
     [Limits.HasBinaryBiproducts A] :
@@ -487,3 +489,4 @@ end
 end CochainComplex.ComputingTor
 
 end
+end Stacks

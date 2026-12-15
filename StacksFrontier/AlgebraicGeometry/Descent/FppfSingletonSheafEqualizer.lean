@@ -28,15 +28,17 @@ This is the shape in which descent is applied to a single faithfully flat ring e
 * [Stacks Project, Tag 021S](https://stacks.math.columbia.edu/tag/021S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w)
 
 /-- A sheaf on the big fppf site over `S` is a sheaf for the one-element family spanned by a
@@ -44,9 +46,9 @@ surjective flat morphism locally of finite presentation. -/
 theorem isSheafFor_singleton_of_isSheaf_of_flat
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {V U : BigFppfOver B S hS} (f : V ⟶ U)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map f))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f)) :
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f)) :
     Presieve.IsSheafFor F (Presieve.singleton f) :=
   (Presieve.isSheafFor_iff_generate (Presieve.singleton f)).2
     ((isSheaf_iff_isSheaf_of_type (BigFppfOver.topology B S hS) F).1 hF _
@@ -60,9 +62,9 @@ theorem bijective_mapToEqualizer_of_isSheaf_of_flat
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {V U W : BigFppfOver B S hS} (f : V ⟶ U) (p₁ p₂ : W ⟶ V)
     (hW : IsPullback p₁ p₂ f f)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map f))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f)) :
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map f)) :
     Function.Bijective (regularTopology.mapToEqualizer F f p₁ p₂ hW.w) :=
   (isSheafFor_singleton_iff_bijective_mapToEqualizer f p₁ p₂ hW).1
     (isSheafFor_singleton_of_isSheaf_of_flat B S hS F hF f hsurj hflat hlfp)
@@ -73,8 +75,8 @@ theorem bijective_mapToEqualizer_of_isSheaf_of_etale
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {V U W : BigFppfOver B S hS} (f : V ⟶ U) (p₁ p₂ : W ⟶ V)
     (hW : IsPullback p₁ p₂ f f)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map f)) :
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map f)) :
     Function.Bijective (regularTopology.mapToEqualizer F f p₁ p₂ hW.w) :=
   (isSheafFor_singleton_iff_bijective_mapToEqualizer f p₁ p₂ hW).1
     (isSheafFor_singleton_of_isSheaf_of_flat B S hS F hF f hsurj inferInstance inferInstance)
@@ -82,3 +84,4 @@ theorem bijective_mapToEqualizer_of_isSheaf_of_etale
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

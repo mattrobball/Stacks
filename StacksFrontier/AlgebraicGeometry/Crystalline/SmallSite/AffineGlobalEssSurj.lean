@@ -86,6 +86,7 @@ Tag 07JK] assumes both.
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -95,8 +96,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -169,7 +170,7 @@ omit [IsAffine S.X] in
 /-- **The divided power ideal of an object of `CRIS(C/A)` is locally nilpotent.**  The prime `p`
 is nilpotent in the ambient ring `B`, so by [Stacks, Tag 07GR] every element of the divided power
 ideal `J` is nilpotent. -/
-theorem locallyNilpotent_ideal : T.ring.ideal.LocallyNilpotent := by
+theorem locallyNilpotent_ideal : (Ideal.LocallyNilpotent T.ring.ideal) := by
   refine (DividedPowers.locallyNilpotent_iff_isNilpotent_natCast S.prime.out
     T.ring.dividedPowers ?_).mpr T.prime_nilpotent
   have h := T.prime_nilpotent.map (Ideal.Quotient.mk T.ring.ideal)
@@ -439,3 +440,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

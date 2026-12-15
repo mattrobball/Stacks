@@ -49,15 +49,15 @@ variable {X : Scheme.{u}}
 This is coherence of a dual (Stacks Tag 01Y2 at target the structure sheaf) applied twice.
 Integrality of `X` is not used. -/
 theorem isCoherent_reflexiveHull [IsLocallyNoetherian X] (F : X.Modules)
-    (hF : F.IsCoherent) : (reflexiveHull F).IsCoherent :=
+    (hF : (Root.SheafOfModules.IsCoherent F)) : (Root.SheafOfModules.IsCoherent (reflexiveHull F)) :=
   InternalHomLocalKernel.isCoherent_dualSheaf (dualSheaf F)
     (InternalHomLocalKernel.isCoherent_dualSheaf F hF)
 
 /-- **The reflexive hull of a coherent module on an integral locally Noetherian scheme is
 reflexive.**  This is the sheaf-level reflexivity of a dual, applied to `F^∨`, with its
 coherence-of-duals hypothesis discharged. -/
-theorem isReflexive_reflexiveHull [IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules)
-    (hF : F.IsCoherent) : IsReflexive (reflexiveHull F) :=
+theorem isReflexive_reflexiveHull [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules)
+    (hF : (Root.SheafOfModules.IsCoherent F)) : IsReflexive (reflexiveHull F) :=
   (ReflexiveStalkCriterion.isCoherent_and_isReflexive_dualSheaf
     (fun G hG => InternalHomLocalKernel.isCoherent_dualSheaf G hG) (dualSheaf F)
     (InternalHomLocalKernel.isCoherent_dualSheaf F hF)).2

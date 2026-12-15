@@ -49,38 +49,40 @@ structure morphism is `AlgebraicGeometry.Scheme.toSpecΓ_naturality`, exactly as
 * [Stacks Project, Tag 0CE5](https://stacks.math.columbia.edu/tag/0CE5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.AlgebraicGeometry.ProperGeomConnected
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.AlgebraicGeometry.ProperGeomConnected
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The decomposition `hsum` of [Stacks, Tag 0CE5].**  For a proper curve `C` over a field `k`
 with field of global functions `κ = Γ(C, ⊤)`, the geometric genus of `C` over `k` is the sum, over
 the `k`-embeddings `t` of `κ` into an algebraic closure of `k`, of the geometric genera of the
 fibres of `C ⟶ Spec κ` over `t`. -/
 public theorem geometricGenus_eq_finsum_geometricGenus_pullback_snd_toSpecΓ
-    (k : Type u) [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsCurve k f] [IsProper f] :
-    letI : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-    letI : IsProper C.toSpecΓ := isProper_toSpecΓ f
+    (k : Type u) [Field k] {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f] :
+    letI : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+    letI : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : AlgebraicGeometry.IsProper C.toSpecΓ := isProper_toSpecΓ f
     geometricGenus k f =
       ∑ᶠ t : Γ(C, ⊤) →ₐ[k] AlgebraicClosure k,
         geometricGenus (AlgebraicClosure k)
-          (pullback.snd C.toSpecΓ (Spec.map (CommRingCat.ofHom t.toRingHom))) := by
-  let : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-  let : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+          (pullback.snd C.toSpecΓ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom))) := by
+  let : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+  let : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let : Module.Finite k Γ(C, ⊤) := by
     rw [← RingHom.finite_algebraMap]
-    exact (finite_appTop_of_universallyClosed k f).comp
-      (RingHom.Finite.of_surjective ((Scheme.ΓSpecIso (.of k)).inv.hom) fun x ↦
-        ⟨(Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
-  let : IsProper C.toSpecΓ := isProper_toSpecΓ f
-  have hfh : C.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (algebraMap k Γ(C, ⊤))) = f := by
-    change C.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) = f
-    rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality]
+    exact (AlgebraicGeometry.finite_appTop_of_universallyClosed k f).comp
+      (RingHom.Finite.of_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom) fun x ↦
+        ⟨(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom.hom x, by simp⟩)
+  let : AlgebraicGeometry.IsProper C.toSpecΓ := isProper_toSpecΓ f
+  have hfh : C.toSpecΓ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(C, ⊤))) = f := by
+    change C.toSpecΓ ≫ AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) = f
+    rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     simp
   exact geometricGenus_eq_finsum_geometricGenus_pullback_snd k Γ(C, ⊤) f C.toSpecΓ hfh
     (le_of_eq (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)))
@@ -94,27 +96,27 @@ This is `AlgebraicGeometry.geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_
 with its decomposition hypothesis discharged by
 `AlgebraicGeometry.geometricGenus_eq_finsum_geometricGenus_pullback_snd_toSpecΓ`. -/
 public theorem geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_fibreBound
-    (k : Type u) [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsCurve k f] [IsProper f] :
-    letI : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-    letI : IsProper C.toSpecΓ := isProper_toSpecΓ f
+    (k : Type u) [Field k] {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f] :
+    letI : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+    letI : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : AlgebraicGeometry.IsProper C.toSpecΓ := isProper_toSpecΓ f
     (∀ t : Γ(C, ⊤) →ₐ[k] AlgebraicClosure k,
       geometricGenus (AlgebraicClosure k)
-          (pullback.snd C.toSpecΓ (Spec.map (CommRingCat.ofHom t.toRingHom))) ≤
-        genus (pullback.snd C.toSpecΓ (Spec.map (CommRingCat.ofHom t.toRingHom)))) →
+          (pullback.snd C.toSpecΓ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom))) ≤
+        genus (pullback.snd C.toSpecΓ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom)))) →
     geometricGenus k f ≤ Field.finSepDegree k Γ(C, ⊤) * genus C.toSpecΓ := by
-  let : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-  let : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  let : IsProper C.toSpecΓ := isProper_toSpecΓ f
+  let : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+  let : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : AlgebraicGeometry.IsProper C.toSpecΓ := isProper_toSpecΓ f
   exact geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_fibreDecomposition k f
     (geometricGenus_eq_finsum_geometricGenus_pullback_snd_toSpecΓ k f)
 
 /-- Extension of the ground field along an arbitrary embedding of fields `φ : κ →+* L` does not
 change the dimension.  No `Algebra κ L` instance is presupposed, so the embedding may vary. -/
 public theorem topologicalKrullDim_pullback_snd_eq (κ L : Type u) [Field κ] [Field L]
-    (φ : κ →+* L) {X : Scheme.{u}} (p : X ⟶ Spec (.of κ)) [LocallyOfFiniteType p] :
-    topologicalKrullDim (pullback (C := Scheme.{u}) p
-        (Spec.map (CommRingCat.ofHom φ)) : Type u) =
+    (φ : κ →+* L) {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of κ)) [AlgebraicGeometry.LocallyOfFiniteType p] :
+    topologicalKrullDim (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) p
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) : Type u) =
       topologicalKrullDim (X : Type u) :=
   let : Algebra κ L := φ.toAlgebra
   topologicalKrullDim_baseChange κ L _ _ p (IsPullback.of_hasPullback _ _)
@@ -130,14 +132,14 @@ terms is bounded by the genus of the corresponding fibre by
 dimension one over the algebraically closed field `k̄`. -/
 @[stacks 0CE5]
 public theorem geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_isCurve
-    (k : Type u) [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k)) [IsCurve k f] [IsProper f] :
-    letI : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-    letI : IsProper C.toSpecΓ := isProper_toSpecΓ f
+    (k : Type u) [Field k] {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f] :
+    letI : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+    letI : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    letI : AlgebraicGeometry.IsProper C.toSpecΓ := isProper_toSpecΓ f
     geometricGenus k f ≤ Field.finSepDegree k Γ(C, ⊤) * genus C.toSpecΓ := by
-  let : Field Γ(C, ⊤) := (isField_of_universallyClosed k f).toField
-  let : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
-  let : IsProper C.toSpecΓ := isProper_toSpecΓ f
+  let : Field Γ(C, ⊤) := (AlgebraicGeometry.isField_of_universallyClosed k f).toField
+  let : Algebra k Γ(C, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let : AlgebraicGeometry.IsProper C.toSpecΓ := isProper_toSpecΓ f
   refine geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_fibreBound k f fun t ↦
     geometricGenus_le_genus_of_dim_le_one (AlgebraicClosure k) _ ?_
   rw [topologicalKrullDim_pullback_snd_eq Γ(C, ⊤) (AlgebraicClosure k) t.toRingHom C.toSpecΓ]
@@ -146,3 +148,4 @@ public theorem geometricGenus_le_finSepDegree_mul_genus_toSpecΓ_of_isCurve
 end AlgebraicGeometry
 
 end
+end Stacks

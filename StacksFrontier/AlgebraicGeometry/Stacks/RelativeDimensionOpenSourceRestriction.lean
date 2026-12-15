@@ -93,15 +93,17 @@ of the target that sees the point.
 * [Stacks Project, Tag 0DRQ](https://stacks.math.columbia.edu/tag/0DRQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The projection to a chart, on the representing algebraic spaces, of the base change of a
 1-morphism locally of finite type is locally of finite type. -/
@@ -109,17 +111,17 @@ private theorem isLocallyOfFiniteType_representingMap_fst_of_isLocallyOfFiniteTy
     (𝒳 𝒯 : AlgebraicStacks.{u, w} B S hS) (c : 𝒯 ⟶ 𝒳)
     (hc : AlgebraicStacks.IsLocallyOfFiniteType B S hS c)
     (V₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS V₀ ⟶ 𝒳)
-    {Sq : Bicategory.TwoCommSq a c} (hSq : Bicategory.IsTwoFibreProduct Sq)
+    {Sq : CategoryTheory.Bicategory.TwoCommSq a c} (hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq)
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver Sq.pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS Sq.pt.val (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) :=
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) :=
   isLocallyOfFiniteType_representingMap B S hS
     (𝒳 := Sq.pt) (𝒴 := schemeStack.{u, w} B S hS V₀) P (yoneda.obj V₀) hP
     (isAlgebraicSpace_yoneda B S hS V₀) eP
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₀) _
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) _
     (AlgebraicStacks.isLocallyOfFiniteType_baseChange B S hS c a Sq hSq hc)
 
 /-! ### The chart bridge at an arbitrary 2-fibre product square -/
@@ -136,10 +138,10 @@ relative dimension `d` at `z` in the sense of **Stacks 04NM**. -/
 theorem relativeDimensionAt_eq_iff_hasRelativeDimensionAt_baseChange
     (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (V₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS V₀ ⟶ 𝒳)
-    {Sq : Bicategory.TwoCommSq a f} (hSq : Bicategory.IsTwoFibreProduct Sq)
+    {Sq : CategoryTheory.Bicategory.TwoCommSq a f} (hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq)
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver Sq.pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (z : Space.points B S hS P) (d : ℕ∞) :
     relativeDimensionAt.{u, w} B S hS U hU 𝒳 f hf
@@ -148,7 +150,7 @@ theorem relativeDimensionAt_eq_iff_hasRelativeDimensionAt_baseChange
           (StacksRepresentableCFG.EquivalenceOver.refl _) Sq.snd.hom) z) = (d : WithBot ℕ∞) ↔
       Space.HasRelativeDimensionAt d B S hS
         (representingMap B S hS Sq.pt.val (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-          (PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) z := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) z := by
   have hprFT := isLocallyOfFiniteType_representingMap_fst_of_isLocallyOfFiniteType.{u, w}
     B S hS 𝒳 _ f hf V₀ a hSq P hP eP
   have hforward : ∀ e : ℕ∞, relativeDimensionAt.{u, w} B S hS U hU 𝒳 f hf
@@ -157,17 +159,17 @@ theorem relativeDimensionAt_eq_iff_hasRelativeDimensionAt_baseChange
         (StacksRepresentableCFG.EquivalenceOver.refl _) Sq.snd.hom) z) = (e : WithBot ℕ∞) →
       Space.HasRelativeDimensionAt e B S hS
         (representingMap B S hS Sq.pt.val (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-          (PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) z := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) z := by
     intro e he
     obtain ⟨p, q, hp, hq, hval⟩ := exists_eq_fieldFibreDimensionAt B S hS U hU 𝒳 f hf _
     refine hasRelativeDimensionAt_representingMap_fst_of_fieldFibreDimensionAt B S hS a f
       (isRepresentableByAlgebraicSpace_fibredCategory B S hS U hU) hf
-      (Bicategory.isTwoFibreProduct_underlying (P := Sq)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_underlying (P := Sq)
         (twoFibreProductSquareAlgebraicStacks B S hS a f) hSq
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           a.hom f.hom))
       ⟨P, hP, ⟨eP⟩⟩ (yoneda.obj V₀) P (isAlgebraicSpace_yoneda B S hS V₀) hP
-      (PresheafOfCategories.sliceElementsEquivalenceOver V₀) eP hprFT rfl
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) eP hprFT rfl
       _ z rfl p q ?_ e (by rw [← hval]; exact he)
     rw [hq]
     exact spacePointMap_representing_naturality B S hS P U Sq.pt.val
@@ -196,7 +198,7 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The inner square: the base change of the restriction `W ⟶ U` along the projection
 `U ×_𝒳 V ⟶ U` of the base change of `f` along the chart `a`. -/
-def restrictionInnerSquare : Bicategory.TwoCommSq
+def restrictionInnerSquare : CategoryTheory.Bicategory.TwoCommSq
     (twoFibreProductSquareAlgebraicStacks B S hS a f).snd
     (algebraicSpaceStackMap.{u, w} B S hS hW hU ι) :=
   twoFibreProductSquareAlgebraicStacks B S hS
@@ -206,14 +208,14 @@ def restrictionInnerSquare : Bicategory.TwoCommSq
 /-- The square which exhibits the apex of
 `AlgebraicGeometry.Stack.restrictionInnerSquare` as a base change of the restriction of `f` to
 `W` along the chart `a`: **Stacks 02XD** in the 2-category of algebraic stacks. -/
-def restrictionSquare : Bicategory.TwoCommSq a
+def restrictionSquare : CategoryTheory.Bicategory.TwoCommSq a
     (algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f) :=
   cancelSndSquareAlgebraicStacks B S hS a f (algebraicSpaceStackMap.{u, w} B S hS hW hU ι)
     (algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f) (Iso.refl _)
 
 /-- `AlgebraicGeometry.Stack.restrictionSquare` is a 2-fibre product square. -/
 def isTwoFibreProduct_restrictionSquare :
-    Bicategory.IsTwoFibreProduct (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a) :=
   isTwoFibreProduct_cancelSndSquareAlgebraicStacks B S hS a f
     (algebraicSpaceStackMap.{u, w} B S hS hW hU ι)
     (algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f) (Iso.refl _)
@@ -227,7 +229,7 @@ theorem isOpenImmersion_restrictionInnerSquare_fst
     (twoFibreProductSquareAlgebraicStacks B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS a f).snd
       (algebraicSpaceStackMap.{u, w} B S hS hW hU ι)).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS a f).snd
         (algebraicSpaceStackMap.{u, w} B S hS hW hU ι)))
@@ -237,7 +239,7 @@ variable (P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hP : IsAlgebraicSpace B S hS P) (hQ : IsAlgebraicSpace B S hS Q)
   (eP : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS a f).pt.val.val.p
-    (presheafOfCategories (P ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
 
 /-- The projection of the restricted base change onto the chart is the morphism of representing
 algebraic spaces induced by the inner projection, followed by the projection of the base change
@@ -245,10 +247,10 @@ of `f` onto the chart. -/
 theorem representingMap_restrictionSquare_fst
     (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eV : StacksRepresentableCFG.EquivalenceOver 𝒲.val.val.p
-      (presheafOfCategories (V ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     representingMap B S hS (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val
         𝒲.val Q V eQ eV
         (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).fst.hom =
@@ -270,7 +272,7 @@ theorem representingMap_restrictionSquare_fst
 theorem representingMap_restrictionSquare_snd
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     representingMap B S hS (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val
           (twoFibreProductSquareAlgebraicStacks B S hS a f).pt.val Q P eQ eP
           (restrictionInnerSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).fst.hom ≫
@@ -303,7 +305,7 @@ theorem representingMap_restrictionSquare_snd
     (𝒜 := (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val)
     (𝒞 := (algebraicSpaceStack.{u, w} B S hS U hU).val)
     B S hS Q U eQ (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (Bicategory.InducedBicategory.isoHom
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom
       (restrictionInnerSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).iso)
 
 include hP hQ in
@@ -313,7 +315,7 @@ theorem isOpenImmersion_representingMap_restrictionInnerSquare_fst
     (hι : Space.IsOpenImmersion B S hS ι)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     Space.IsOpenImmersion B S hS
       (representingMap B S hS (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val
         (twoFibreProductSquareAlgebraicStacks B S hS a f).pt.val Q P eQ eP
@@ -336,7 +338,7 @@ theorem surjective_representingMap_restrictionInnerSquare_snd
     (haSurj : IsSurjective B S hS a)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     Function.Surjective (Space.pointsMap B S hS Q
       (representingMap B S hS (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 a).pt.val
         (algebraicSpaceStack.{u, w} B S hS W hW).val Q W eQ
@@ -436,7 +438,7 @@ theorem relativeDimensionAt_comp_algebraicSpaceStackMap_of_isOpenImmersion
     Q hQ eQ hj y (d₀ : ℕ∞)).mp (by rw [hy]; exact_mod_cast hd₀)
   rw [representingMap_restrictionSquare_fst.{u, w} B S hS 𝒳 U W hU hW ι f
     (schemeStack.{u, w} B S hS V₀) a P Q eP (yoneda.obj V₀)
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₀) eQ] at h₁
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) eQ] at h₁
   have h₂ := (Space.hasRelativeDimensionAt_comp_iff B S hS (d₀ : ℕ∞) _ _
     (Space.presheaf_etale_of_isOpenImmersion B S hS
       (isOpenImmersion_representingMap_restrictionInnerSquare_fst.{u, w}
@@ -504,7 +506,7 @@ theorem isLocallyQuasiFinite_openChart_comp_of_forall_relativeDimensionAt_eq_zer
     (yoneda.map (AlgebraicStacks.openChartHom B S hS Z V)) hιOI f hf hjlft x]
   refine hV _ ?_
   rw [Space.pointsToScheme_pointsMap, AlgebraicStacks.openChartHom_toScheme]
-  exact (Scheme.Opens.range_ι V).le (Set.mem_range_self _)
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι V).le (Set.mem_range_self _)
 
 /-- Let `f : Z ⟶ 𝒴₀` be a 1-morphism locally of finite type from the algebraic stack of the
 algebraic space represented by a scheme `Z` of the site to an algebraic stack, and let `z₀ ∈ |Z|`
@@ -635,7 +637,7 @@ theorem exists_fieldFibreDimensionAt_eq_natCast
     exact fieldFibreDimensionAt_eq_dimensionAtPoint.{u, w} B S hS _ _ _ p W hW eW x
   have hgft := isLocallyOfFiniteType_representingMap_fieldFibreSquare_snd.{u, w} B S hS c hc p
     W (yoneda.obj p.base) hW (isAlgebraicSpace_yoneda B S hS p.base) eW
-    (PresheafOfCategories.sliceElementsEquivalenceOver p.base)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)
   obtain ⟨d, hd⟩ := Space.exists_hasRelativeDimensionAt_natCast B S hS hW
     (isAlgebraicSpace_yoneda B S hS p.base) _ hgft x
   refine ⟨d, ?_⟩
@@ -665,12 +667,12 @@ theorem hasRelativeDimensionAt_chartBaseChange_of_pointsMap_eq
     (hP : IsAlgebraicSpace B S hS P) (hP' : IsAlgebraicSpace B S hS P')
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (eP' : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a' c).pt.val.val.p
-      (presheafOfCategories (P' ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P' ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver 𝒯.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (ξ : Space.points B S hS P) (ξ' : Space.points B S hS P')
     (hξ : Space.pointsMap B S hS P
           (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
@@ -682,12 +684,12 @@ theorem hasRelativeDimensionAt_chartBaseChange_of_pointsMap_eq
     (hd : Space.HasRelativeDimensionAt d B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom) ξ) :
     Space.HasRelativeDimensionAt d B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a' c).pt.val
         (schemeStack.{u, w} B S hS V₁).val P' (yoneda.obj V₁) eP'
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₁)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₁)
         (twoFibreProductSquareAlgebraicStacks B S hS a' c).fst.hom) ξ' := by
   classical
   have hprFT := isLocallyOfFiniteType_representingMap_fst_of_isLocallyOfFiniteType.{u, w}
@@ -730,23 +732,23 @@ theorem hasRelativeDimensionAt_chartBaseChange_of_pointsMap_eq
             (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val eP).functor ξ))))
     (Quotient.out_eq _)
   obtain ⟨e, he⟩ := exists_fieldFibreDimensionAt_eq_natCast.{u, w} B S hS 𝒳 𝒯 c h𝒯 hc _ q
-  have hcan := Bicategory.isTwoFibreProduct_underlying
+  have hcan := CategoryTheory.Bicategory.isTwoFibreProduct_underlying
     (twoFibreProductSquareAlgebraicStacks B S hS a c)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a c)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       a.hom c.hom)
-  have hcan' := Bicategory.isTwoFibreProduct_underlying
+  have hcan' := CategoryTheory.Bicategory.isTwoFibreProduct_underlying
     (twoFibreProductSquareAlgebraicStacks B S hS a' c)
     (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a' c)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       a'.hom c.hom)
   have hξval := hasRelativeDimensionAt_representingMap_fst_of_fieldFibreDimensionAt B S hS a c
     h𝒯 hc hcan ⟨P, hP, ⟨eP⟩⟩ (yoneda.obj V₀) P (isAlgebraicSpace_yoneda B S hS V₀) hP
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₀) eP hprFT rfl _ ξ rfl _ q hq
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) eP hprFT rfl _ ξ rfl _ q hq
     (e : ℕ∞) he
   have hξ'val := hasRelativeDimensionAt_representingMap_fst_of_fieldFibreDimensionAt B S hS a' c
     h𝒯 hc hcan' ⟨P', hP', ⟨eP'⟩⟩ (yoneda.obj V₁) P' (isAlgebraicSpace_yoneda B S hS V₁) hP'
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₁) eP' hprFT' rfl _ ξ' rfl _ q
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₁) eP' hprFT' rfl _ ξ' rfl _ q
     (hq.trans hζ) (e : ℕ∞) he
   rw [eq_of_hasRelativeDimensionAt B S hS hP (isAlgebraicSpace_yoneda B S hS V₀) _ ξ hd hξval]
   exact hξ'val
@@ -762,9 +764,9 @@ theorem eq_of_hasRelativeDimensionAt_chartBaseChange_of_pointsMap_eq
     (P T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver 𝒯.val.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (ξ ξ' : Space.points B S hS P)
     (hξ : Space.pointsMap B S hS P
           (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
@@ -776,12 +778,12 @@ theorem eq_of_hasRelativeDimensionAt_chartBaseChange_of_pointsMap_eq
     (hd : Space.HasRelativeDimensionAt d B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom) ξ)
     (hd' : Space.HasRelativeDimensionAt d' B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom) ξ') : d = d' :=
   eq_of_hasRelativeDimensionAt B S hS hP (isAlgebraicSpace_yoneda B S hS V₀) _ ξ'
     (hasRelativeDimensionAt_chartBaseChange_of_pointsMap_eq.{u, w} B S hS 𝒳 𝒯 c h𝒯 hc V₀ V₀ a a
@@ -796,17 +798,17 @@ end ChartIndependence
 theorem isLocallyQuasiFinite_iff_forall_hasRelativeDimensionAt_zero_baseChange
     (𝒳 𝒯 : AlgebraicStacks.{u, w} B S hS) (c : 𝒯 ⟶ 𝒳)
     (V₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS V₀ ⟶ 𝒳)
-    {Sq : Bicategory.TwoCommSq a c} (hSq : Bicategory.IsTwoFibreProduct Sq)
+    {Sq : CategoryTheory.Bicategory.TwoCommSq a c} (hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq)
     (h𝒯 : IsRepresentableByAlgebraicSpace B S hS 𝒯.val)
     (hc : AlgebraicStacks.IsLocallyOfFiniteType B S hS c)
     (haSm : AlgebraicStacks.IsSmooth B S hS a) (haSurj : IsSurjective B S hS a)
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver Sq.pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     IsLocallyQuasiFinite B S hS c.hom ↔
       ∀ ξ : Space.points B S hS P, Space.HasRelativeDimensionAt 0 B S hS
         (representingMap B S hS Sq.pt.val (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-          (PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) ξ := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) ξ := by
   have hcrep := isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property h𝒯 c.hom
   have hprFT := isLocallyOfFiniteType_representingMap_fst_of_isLocallyOfFiniteType.{u, w}
     B S hS 𝒳 𝒯 c hc V₀ a hSq P hP eP
@@ -818,19 +820,19 @@ theorem isLocallyQuasiFinite_iff_forall_hasRelativeDimensionAt_zero_baseChange
     (AlgebraicStacks.isLocallyOfFinitePresentation_of_isSmooth B S hS a haSm) Sq hSq) ?_
   refine ⟨fun h => ?_, fun h => ⟨isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1}
     B S hS _ _ _ c.hom a.hom _
-    (Bicategory.isTwoFibreProduct_underlying (P := Sq)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_underlying (P := Sq)
       (twoFibreProductSquareAlgebraicStacks B S hS a c) hSq
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         a.hom c.hom)) hcrep, ?_⟩⟩
   · obtain ⟨hfst, hfstP⟩ := h
     exact (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS
       (Space.locallyQuasiFiniteProperty B S hS) Sq.fst.hom hfst P (yoneda.obj V₀) hP
       (isAlgebraicSpace_yoneda B S hS V₀) eP
-      (PresheafOfCategories.sliceElementsEquivalenceOver V₀)).mp hfstP
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)).mp hfstP
   · exact (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS
       (Space.locallyQuasiFiniteProperty B S hS) Sq.fst.hom _ P (yoneda.obj V₀) hP
       (isAlgebraicSpace_yoneda B S hS V₀) eP
-      (PresheafOfCategories.sliceElementsEquivalenceOver V₀)).mpr h
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)).mpr h
 
 /-! ### Restricting the source of a 1-morphism out of a scheme of the site -/
 
@@ -845,7 +847,7 @@ variable (𝒴₀ : AlgebraicStacks.{u, w} B S hS) (Z : BigFppfOver B S hS)
 
 /-- The inner square: the base change of the inclusion of the open `V` of the scheme `Z` along the
 projection `Z ×_𝒴₀ W ⟶ Z` of the base change of `c` along the chart `b`. -/
-private def sliceInnerSquare : Bicategory.TwoCommSq
+private def sliceInnerSquare : CategoryTheory.Bicategory.TwoCommSq
     (twoFibreProductSquareAlgebraicStacks B S hS b c).snd
     (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V)) :=
   twoFibreProductSquareAlgebraicStacks B S hS
@@ -855,7 +857,7 @@ private def sliceInnerSquare : Bicategory.TwoCommSq
 /-- The square which exhibits the apex of `AlgebraicGeometry.Stack.sliceInnerSquare` as a base
 change along the chart `b` of the restriction of `c` to the open `V`: **Stacks 02XD** in the
 2-category of algebraic stacks. -/
-private def sliceRestrictionSquare : Bicategory.TwoCommSq b
+private def sliceRestrictionSquare : CategoryTheory.Bicategory.TwoCommSq b
     (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V) ≫ c) :=
   cancelSndSquareAlgebraicStacks B S hS b c
     (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V))
@@ -863,7 +865,7 @@ private def sliceRestrictionSquare : Bicategory.TwoCommSq b
 
 /-- `AlgebraicGeometry.Stack.sliceRestrictionSquare` is a 2-fibre product square. -/
 private def isTwoFibreProduct_sliceRestrictionSquare :
-    Bicategory.IsTwoFibreProduct (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b) :=
   isTwoFibreProduct_cancelSndSquareAlgebraicStacks B S hS b c
     (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V))
     (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V) ≫ c) (Iso.refl _)
@@ -876,7 +878,7 @@ private theorem isOpenImmersion_sliceInnerSquare_fst :
     (twoFibreProductSquareAlgebraicStacks B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS b c).snd
       (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V))).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS b c).snd
         (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V))))
@@ -887,7 +889,7 @@ private theorem isOpenImmersion_sliceInnerSquare_fst :
 variable (P₁ Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (e₁ : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val.val.p
-    (presheafOfCategories (P₁ ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P₁ ⋙ typeToCat)).p)
 
 /-- The projection of the restricted base change onto the chart is the morphism of representing
 algebraic spaces induced by the inner projection, followed by the projection of the base change of
@@ -895,24 +897,24 @@ algebraic spaces induced by the inner projection, followed by the projection of 
 private theorem representingMap_sliceRestrictionSquare_fst
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     representingMap B S hS (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val
         (schemeStack.{u, w} B S hS W₀).val Q (yoneda.obj W₀) eQ
-        (PresheafOfCategories.sliceElementsEquivalenceOver W₀)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W₀)
         (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).fst.hom =
       representingMap B S hS (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val
           (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val Q P₁ eQ e₁
           (sliceInnerSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).fst.hom ≫
         representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val
           (schemeStack.{u, w} B S hS W₀).val P₁ (yoneda.obj W₀) e₁
-          (PresheafOfCategories.sliceElementsEquivalenceOver W₀)
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W₀)
           (twoFibreProductSquareAlgebraicStacks B S hS b c).fst.hom :=
   representingMap_comp
     (𝒜 := (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val)
     (ℬ := (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val)
     (𝒞 := (schemeStack.{u, w} B S hS W₀).val)
     B S hS Q P₁ (yoneda.obj W₀) eQ e₁
-    (PresheafOfCategories.sliceElementsEquivalenceOver W₀)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W₀)
     (sliceInnerSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).fst.hom
     (twoFibreProductSquareAlgebraicStacks B S hS b c).fst.hom
 
@@ -921,18 +923,18 @@ spaces. -/
 private theorem representingMap_sliceRestrictionSquare_snd
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     representingMap B S hS (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val
           (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val Q P₁ eQ e₁
           (sliceInnerSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).fst.hom ≫
         representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val
           (schemeStack.{u, w} B S hS Z).val P₁ (yoneda.obj Z) e₁
-          (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
           (twoFibreProductSquareAlgebraicStacks B S hS b c).snd.hom =
       representingMap B S hS (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val
           (schemeStack.{u, w} B S hS (AlgebraicStacks.openChart B S hS Z V)).val Q
           (yoneda.obj (AlgebraicStacks.openChart B S hS Z V)) eQ
-          (PresheafOfCategories.sliceElementsEquivalenceOver
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver
             (AlgebraicStacks.openChart B S hS Z V))
           (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).snd.hom ≫
         yoneda.map (AlgebraicStacks.openChartHom B S hS Z V) := by
@@ -941,7 +943,7 @@ private theorem representingMap_sliceRestrictionSquare_snd
     (ℬ := (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val)
     (𝒞 := (schemeStack.{u, w} B S hS Z).val)
     B S hS Q P₁ (yoneda.obj Z) eQ e₁
-    (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
     (sliceInnerSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).fst.hom
     (twoFibreProductSquareAlgebraicStacks B S hS b c).snd.hom
   have h₂ := representingMap_comp
@@ -949,16 +951,16 @@ private theorem representingMap_sliceRestrictionSquare_snd
     (ℬ := (schemeStack.{u, w} B S hS (AlgebraicStacks.openChart B S hS Z V)).val)
     (𝒞 := (schemeStack.{u, w} B S hS Z).val)
     B S hS Q (yoneda.obj (AlgebraicStacks.openChart B S hS Z V)) (yoneda.obj Z) eQ
-    (PresheafOfCategories.sliceElementsEquivalenceOver (AlgebraicStacks.openChart B S hS Z V))
-    (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (AlgebraicStacks.openChart B S hS Z V))
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
     (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).snd.hom
     (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V)).hom
   have h₃ : representingMap B S hS
       (schemeStack.{u, w} B S hS (AlgebraicStacks.openChart B S hS Z V)).val
       (schemeStack.{u, w} B S hS Z).val (yoneda.obj (AlgebraicStacks.openChart B S hS Z V))
       (yoneda.obj Z)
-      (PresheafOfCategories.sliceElementsEquivalenceOver (AlgebraicStacks.openChart B S hS Z V))
-      (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver (AlgebraicStacks.openChart B S hS Z V))
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
       (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V)).hom =
         yoneda.map (AlgebraicStacks.openChartHom B S hS Z V) :=
     representingMap_schemeFibredCategoryMap B S hS (AlgebraicStacks.openChartHom B S hS Z V)
@@ -967,8 +969,8 @@ private theorem representingMap_sliceRestrictionSquare_snd
   exact representingMap_congr_twoIso
     (𝒜 := (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val)
     (𝒞 := (schemeStack.{u, w} B S hS Z).val)
-    B S hS Q (yoneda.obj Z) eQ (PresheafOfCategories.sliceElementsEquivalenceOver Z)
-    (Bicategory.InducedBicategory.isoHom
+    B S hS Q (yoneda.obj Z) eQ (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom
       (sliceInnerSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).iso)
 
 /-- The morphism of representing algebraic spaces induced by the inner projection is an open
@@ -977,7 +979,7 @@ private theorem isOpenImmersion_representingMap_sliceInnerSquare_fst
     (hP₁ : IsAlgebraicSpace B S hS P₁) (hQ : IsAlgebraicSpace B S hS Q)
     (eQ : StacksRepresentableCFG.EquivalenceOver
       (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val.val.p
-      (presheafOfCategories (Q ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p) :
     Space.IsOpenImmersion B S hS
       (representingMap B S hS (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val
         (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val Q P₁ eQ e₁
@@ -1006,19 +1008,19 @@ theorem isLocallyQuasiFinite_openChart_comp_of_forall_exists_hasRelativeDimensio
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (hV : ∀ z : Space.points B S hS (yoneda.obj Z),
       Space.pointsToScheme B S hS Z z ∈ V →
         ∃ ξ : Space.points B S hS P,
           Space.pointsMap B S hS P
               (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
                 (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-                (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+                (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
                 (twoFibreProductSquareAlgebraicStacks B S hS a c).snd.hom) ξ = z ∧
             Space.HasRelativeDimensionAt 0 B S hS
               (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
                 (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-                (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+                (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
                 (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom) ξ) :
     IsLocallyQuasiFinite B S hS
       (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V) ≫ c).hom := by
@@ -1037,7 +1039,7 @@ theorem isLocallyQuasiFinite_openChart_comp_of_forall_exists_hasRelativeDimensio
       (AlgebraicStacks.isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS
         (AlgebraicStacks.isLocallyOfFinitePresentation_schemeStackMap.{u, w} B S hS
           (AlgebraicStacks.openChartHom B S hS Z V)
-          (inferInstanceAs (LocallyOfFinitePresentation V.ι)))) hc
+          (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation V.ι)))) hc
   have hP₁rep : IsRepresentableByAlgebraicSpace B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val :=
     isRepresentableByAlgebraicSpace_chartBaseChange B S hS 𝒴₀
@@ -1069,7 +1071,7 @@ theorem isLocallyQuasiFinite_openChart_comp_of_forall_exists_hasRelativeDimensio
   have hmem : Space.pointsToScheme B S hS Z (Space.pointsMap B S hS P₁
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS b c).pt.val
         (schemeStack.{u, w} B S hS Z).val P₁ (yoneda.obj Z) e₁
-        (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
         (twoFibreProductSquareAlgebraicStacks B S hS b c).snd.hom)
       (Space.pointsMap B S hS Q
         (representingMap B S hS (sliceRestrictionSquare.{u, w} B S hS 𝒴₀ Z c V W₀ b).pt.val
@@ -1079,11 +1081,11 @@ theorem isLocallyQuasiFinite_openChart_comp_of_forall_exists_hasRelativeDimensio
       representingMap_sliceRestrictionSquare_snd.{u, w} B S hS 𝒴₀ Z c V W₀ b P₁ Q e₁ eQ,
       Space.pointsMap_comp_apply, Space.pointsToScheme_pointsMap,
       AlgebraicStacks.openChartHom_toScheme]
-    exact (Scheme.Opens.range_ι V).le (Set.mem_range_self _)
+    exact (AlgebraicGeometry.Scheme.Opens.range_ι V).le (Set.mem_range_self _)
   obtain ⟨ξ, hξeq, hξ0⟩ := hV _ hmem
   exact hasRelativeDimensionAt_chartBaseChange_of_pointsMap_eq.{u, w} B S hS 𝒴₀
     (schemeStack.{u, w} B S hS Z) c hZrep hc V₀ W₀ a b P P₁ (yoneda.obj Z) hP hP₁ eP e₁
-    (PresheafOfCategories.sliceElementsEquivalenceOver Z) ξ _ hξeq hξ0
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z) ξ _ hξeq hξ0
 
 /-- Let `c : Z ⟶ 𝒴₀` be a 1-morphism locally of finite type from an object `Z` of the site, read
 as an algebraic stack through the slice of the site over it, to an algebraic stack; let `V ⟶ 𝒴₀`
@@ -1099,18 +1101,18 @@ theorem exists_opens_isLocallyQuasiFinite_schemeStack_of_hasRelativeDimensionAt_
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (ξ₀ : Space.points B S hS P)
     (hξ₀ : Space.HasRelativeDimensionAt 0 B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom) ξ₀) :
     ∃ V₁ : ((BigFppfOver.toScheme B S hS).obj Z).Opens,
       Space.pointsToScheme B S hS Z (Space.pointsMap B S hS P
           (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
             (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-            (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
             (twoFibreProductSquareAlgebraicStacks B S hS a c).snd.hom) ξ₀) ∈ V₁ ∧
         IsLocallyQuasiFinite B S hS
           (schemeStackMap.{u, w} B S hS (AlgebraicStacks.openChartHom B S hS Z V₁) ≫ c).hom := by
@@ -1119,32 +1121,32 @@ theorem exists_opens_isLocallyQuasiFinite_schemeStack_of_hasRelativeDimensionAt_
       (twoFibreProductSquareAlgebraicStacks B S hS a c).snd :=
     AlgebraicStacks.isSmooth_baseChange B S hS a c
       (twoFibreProductSquareAlgebraicStacks B S hS a c).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a c)) haSm
   have hπSm : Space.IsSmooth B S hS
       (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
         (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
         (twoFibreProductSquareAlgebraicStacks B S hS a c).snd.hom) :=
     isSmooth_representingMap_of_isSmooth B S hS
       (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
       (𝒳 := (twoFibreProductSquareAlgebraicStacks B S hS a c).pt)
       (𝒴 := schemeStack.{u, w} B S hS Z) P (yoneda.obj Z) hP
       (isAlgebraicSpace_yoneda B S hS Z) eP
-      (PresheafOfCategories.sliceElementsEquivalenceOver Z) _ hsndSm
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z) _ hsndSm
   have hprFT := isLocallyOfFiniteType_representingMap_fst_of_isLocallyOfFiniteType.{u, w}
     B S hS 𝒴₀ _ c hc V₀ a (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS a c)
     P hP eP
   refine ⟨⟨Space.pointsToScheme B S hS Z '' (Space.pointsMap B S hS P
           (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
             (schemeStack.{u, w} B S hS Z).val P (yoneda.obj Z) eP
-            (PresheafOfCategories.sliceElementsEquivalenceOver Z)
+            (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z)
             (twoFibreProductSquareAlgebraicStacks B S hS a c).snd.hom) ''
         {ξ : Space.points B S hS P | ∃ d : ℕ∞, d ≤ ((0 : ℕ) : ℕ∞) ∧
           Space.HasRelativeDimensionAt d B S hS
             (representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS a c).pt.val
               (schemeStack.{u, w} B S hS V₀).val P (yoneda.obj V₀) eP
-              (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+              (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
               (twoFibreProductSquareAlgebraicStacks B S hS a c).fst.hom) ξ}),
       (Space.isOpen_pointTopology_yoneda_iff_isOpen_image B S hS Z _).mp
         (Space.isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation B S hS hP
@@ -1169,3 +1171,4 @@ end SliceSource
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

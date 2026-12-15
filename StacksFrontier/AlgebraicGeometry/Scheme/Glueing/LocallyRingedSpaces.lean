@@ -45,6 +45,7 @@ they are `CategoryTheory.GlueData.glued`, `CategoryTheory.GlueData.ι` and
 * [Stacks Project, Tag 01JB](https://stacks.math.columbia.edu/tag/01JB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -61,6 +62,7 @@ add_to_stacks 01JB LocallyRingedSpace.GlueData.vPullbackConeIsLimit
 add_to_stacks 01JB LocallyRingedSpace.IsOpenImmersion.pullback_fst_of_right
 
 namespace AlgebraicGeometry.LocallyRingedSpace.GlueData
+open scoped _root_.AlgebraicGeometry.LocallyRingedSpace _root_.AlgebraicGeometry.LocallyRingedSpace.GlueData
 
 section Helpers
 
@@ -114,7 +116,7 @@ noncomputable def restrictOverlapIso (D : LocallyRingedSpace.GlueData.{u}) (i j 
 inclusion of `U i ∩ U j` into the chart `U i` recovers `D.f i j`. -/
 @[simp]
 lemma restrictOverlapIso_hom_fst (D : LocallyRingedSpace.GlueData.{u}) (i j : D.J) :
-    (D.restrictOverlapIso i j).hom ≫ pullback.fst (D.ι i) (D.ι j) = D.f i j :=
+    ((GlueData.restrictOverlapIso D i j)).hom ≫ pullback.fst (D.ι i) (D.ι j) = D.f i j :=
   (D.vPullbackConeIsLimit i j).conePointUniqueUpToIso_hom_comp
     (limit.isLimit (cospan (D.ι i) (D.ι j))) WalkingCospan.left
 
@@ -122,7 +124,7 @@ lemma restrictOverlapIso_hom_fst (D : LocallyRingedSpace.GlueData.{u}) (i j : D.
 gives the transition map followed by `D.f j i`. -/
 @[simp]
 lemma restrictOverlapIso_hom_snd (D : LocallyRingedSpace.GlueData.{u}) (i j : D.J) :
-    (D.restrictOverlapIso i j).hom ≫ pullback.snd (D.ι i) (D.ι j) = D.t i j ≫ D.f j i :=
+    ((GlueData.restrictOverlapIso D i j)).hom ≫ pullback.snd (D.ι i) (D.ι j) = D.t i j ≫ D.f j i :=
   (D.vPullbackConeIsLimit i j).conePointUniqueUpToIso_hom_comp
     (limit.isLimit (cospan (D.ι i) (D.ι j))) WalkingCospan.right
 
@@ -133,7 +135,7 @@ map `φ i j`, read in the chart `U j`, is `s` composed with the restriction isom
 theorem t_f_eq_restrictOverlapIso_comp (D : LocallyRingedSpace.GlueData.{u}) (i j : D.J)
     (s : pullback (D.ι i) (D.ι j) ⟶ D.U j)
     (hs : s ≫ D.ι j = pullback.fst (D.ι i) (D.ι j) ≫ D.ι i) :
-    D.t i j ≫ D.f j i = (D.restrictOverlapIso i j).hom ≫ s := by
+    D.t i j ≫ D.f j i = ((GlueData.restrictOverlapIso D i j)).hom ≫ s := by
   have hsnd : s = pullback.snd (D.ι i) (D.ι j) := by
     rw [← cancel_mono (D.ι j), hs, pullback.condition]
   rw [hsnd, restrictOverlapIso_hom_snd]
@@ -229,3 +231,4 @@ theorem hom_pullbackCharts_transition (D : LocallyRingedSpace.GlueData.{u})
 end AlgebraicGeometry.LocallyRingedSpace.GlueData
 
 end
+end Stacks

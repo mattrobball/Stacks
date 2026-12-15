@@ -96,17 +96,19 @@ subspace, which is the content of the source's references (**Stacks 05W2** part 
 * [Stacks Project, Tag 06M5](https://stacks.math.columbia.edu/tag/06M5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Largest open subspaces cut out by an open set of points -/
 
@@ -159,7 +161,7 @@ private theorem eq_preimage_of_isGreatest_of_preimage_eq
   have hrange : Set.range (pointsMap B S hS (W.val.preimage g').toFunctor (W.val.preimage g').ι) =
       pointsMap B S hS X' g' ⁻¹' Set.range (pointsMap B S hS W.val.toFunctor W.val.ι) := by
     rw [← Set.image_univ, ← Set.image_univ (f := pointsMap B S hS W.val.toFunctor W.val.ι),
-      preimage_image_pointsMap_of_isPullback B S hS (Subfunctor.isPullback_preimage g' W.val)
+      preimage_image_pointsMap_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage g' W.val)
         Set.univ, Set.preimage_univ, Set.image_univ]
   have key : W' =
       ⟨W.val.preimage g', isOpenSubspace_preimage B S hS g' W.val hX hX' W.property⟩ := by
@@ -259,9 +261,9 @@ theorem isUnramifiedAt_iff_of_isOpenSubspace {X Y : (BigFppfOver B S hS)ᵒᵖ �
       IsUnramifiedAt B S hS (U.ι ≫ f) x' := by
   have hQ : MorphismOfGerms.IsEtaleLocalOnSourceAndTarget
       (MorphismOfGerms.HasRepresentativeWithProperty
-        (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})) :=
+        (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget _
-      _root_.AlgebraicGeometry.unramified_isEtaleLocalOnSourceAndTarget
+      unramified_isEtaleLocalOnSourceAndTarget
   rw [isUnramifiedAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hX hY,
     isUnramifiedAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hU.1 hY]
   refine ⟨fun h c => h (etaleChartAtPointOfOpenSubspace B S hS U hU f c), fun h => ?_⟩
@@ -510,3 +512,4 @@ theorem eq_preimage_of_isGreatest_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

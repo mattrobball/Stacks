@@ -75,17 +75,19 @@ the first of the two comparisons listed as missing in that file.
 * [Stacks Project, Tag 04CF](https://stacks.math.columbia.edu/tag/04CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The structure map of Stacks 03G8, read through
@@ -163,3 +165,4 @@ def pushforwardStructureModuleIsoSmallBaseChange (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

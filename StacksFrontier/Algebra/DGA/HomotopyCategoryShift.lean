@@ -59,6 +59,7 @@ functor being additive.
 * [Stacks Project, Tag 09JQ](https://stacks.math.columbia.edu/tag/09JQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -241,3 +242,4 @@ instance instShiftFunctorHomotopyCategoryAdditive (k : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

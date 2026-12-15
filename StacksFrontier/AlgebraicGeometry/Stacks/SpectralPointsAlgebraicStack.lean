@@ -83,22 +83,24 @@ Stacks 050U. The containment of the terminal scheme in the site is
 * [Stacks Project, Tag 0GW7](https://stacks.math.columbia.edu/tag/0GW7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology reprPointTopology
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Construction A of the algebraic stack of a quasi-compact scheme over `S` is quasi-compact:
 its point space is the image of the point space of the algebraic stack of the same scheme over
 `S'`, along the equivalence `AlgebraicGeometry.Stack.factorSliceInverse`. -/
-theorem isQuasiCompactStack_changeBase_schemeStack (S' : Scheme.{u}) (hS' : B.Contains S')
+theorem isQuasiCompactStack_changeBase_schemeStack (S' : AlgebraicGeometry.Scheme.{u}) (hS' : B.Contains S')
     (g : B.obj hS ⟶ B.obj hS') (U : BigFppfOver B S hS)
     (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U)) :
     IsQuasiCompactStack.{u, w} B S' hS'
@@ -123,38 +125,38 @@ quasi-separated, so the cancellation of quasi-compactness along a 1-morphism wit
 relative diagonal applies there; the conclusion is carried back to `S` through the condition of
 Stacks 04XB, which does not depend on the base. -/
 theorem isQuasiCompactMorphism_of_isQuasiCompact_diagonal (𝒳 : AlgebraicStacks.{u, w} B S hS)
-    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) B.contains_terminal
-        (structureMorphism B (⊤_ Scheme.{u}) B.contains_terminal
+    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
           (AlgebraicStacks.viewOverIntegers B S hS B.contains_terminal 𝒳))))
     (U : BigFppfOver B S hS) (hU : CompactSpace ((BigFppfOver.toScheme B S hS).obj U))
     (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) :
     IsQuasiCompactMorphism.{u, w} B S hS f := by
   let g : B.obj hS ⟶ B.obj B.contains_terminal := ⟨terminal.from S⟩
-  let fZ : changeBaseAlgebraicStacks.{u, w, w} B S (⊤_ Scheme.{u}) hS B.contains_terminal g
+  let fZ : changeBaseAlgebraicStacks.{u, w, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS B.contains_terminal g
       (schemeStack.{u, w} B S hS U) ⟶
       AlgebraicStacks.viewOverIntegers B S hS B.contains_terminal 𝒳 :=
-    changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ Scheme.{u}) hS B.contains_terminal g f
-  have hstr := isQuasiCompactMorphism_structureMorphism.{u, w} B (⊤_ Scheme.{u})
+    changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS B.contains_terminal g f
+  have hstr := isQuasiCompactMorphism_structureMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
     B.contains_terminal inferInstance _
-    (isQuasiCompactStack_changeBase_schemeStack.{u, w} B S hS (⊤_ Scheme.{u})
+    (isQuasiCompactStack_changeBase_schemeStack.{u, w} B S hS (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal g U hU)
-  have hfZ : IsQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal fZ :=
-    isQuasiCompactMorphism_of_comp_of_isQuasiCompact_relativeDiagonal B (⊤_ Scheme.{u})
+  have hfZ : IsQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal fZ :=
+    isQuasiCompactMorphism_of_comp_of_isQuasiCompact_relativeDiagonal B (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal fZ _ (by rw [comp_structureMorphism]; exact hstr)
-      ((isQuasiCompactMorphism_relativeDiagonal_iff B (⊤_ Scheme.{u}) B.contains_terminal _).1 hΔ)
-  have hrepZ : IsRepresentableByAlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal
+      ((isQuasiCompactMorphism_relativeDiagonal_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal _).1 hΔ)
+  have hrepZ : IsRepresentableByAlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
       fZ.hom.hom :=
-    isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B (⊤_ Scheme.{u})
+    isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal (AlgebraicStacks.viewOverIntegers B S hS B.contains_terminal 𝒳).property
-      (isRepresentableByAlgebraicSpace_changeBase_scheme B S (⊤_ Scheme.{u}) hS
+      (isRepresentableByAlgebraicSpace_changeBase_scheme B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS
         B.contains_terminal g U) fZ.hom
   have hrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom :=
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒳.property
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U) f.hom
   exact (isQuasiCompact_iff_baseChange_quasiCompact B S hS f hrep).1
-    ((isQuasiCompact_changeBaseHom_iff B S (⊤_ Scheme.{u}) hS B.contains_terminal g f.hom).1
-      ((isQuasiCompact_iff_baseChange_quasiCompact B (⊤_ Scheme.{u}) B.contains_terminal fZ
+    ((isQuasiCompact_changeBaseHom_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS B.contains_terminal g f.hom).1
+      ((isQuasiCompact_iff_baseChange_quasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal fZ
         hrepZ).2 hfZ))
 
 /-- Under the identifications of point spaces with underlying schemes, the map on points induced
@@ -182,7 +184,7 @@ theorem range_pointsMap_openSiteObjectHom (U : BigFppfOver B S hS)
   rw [pointsMap_openSiteObjectHom_eq, Set.range_comp, Set.range_comp,
     (pointsHomeomorphScheme B S hS _).surjective.range_eq, Set.image_univ,
     Space.map_openSiteObjectHom, Homeomorph.image_symm]
-  exact congrArg _ (Scheme.Opens.range_ι O)
+  exact congrArg _ (AlgebraicGeometry.Scheme.Opens.range_ι O)
 
 /-- **A quasi-compact chart has quasi-compact saturations.** Let `f` be a quasi-compact
 1-morphism to `𝒳` from the algebraic stack of a scheme `U`. For a quasi-compact open `V` of the
@@ -230,7 +232,7 @@ theorem isCompact_preimage_image_pointsMap (U : BigFppfOver B S hS)
 /-- The point space of the algebraic stack of an affine scheme is spectral: it is homeomorphic to
 the underlying space of the scheme. -/
 theorem spectralSpace_points_schemeStack (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     SpectralSpace (AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS U)) := by
   have : SpectralSpace ((BigFppfOver.toScheme B S hS).obj U) := SpectralSpace.mk
   have : CompactSpace (AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS U)) :=
@@ -247,9 +249,9 @@ Stacks 050U. -/
 @[stacks 0DQN]
 theorem spectralSpace_points_of_isQuasiCompact_diagonal (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
-    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) B.contains_terminal
-        (structureMorphism B (⊤_ Scheme.{u}) B.contains_terminal
+    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
           (AlgebraicStacks.viewOverIntegers B S hS B.contains_terminal 𝒳)))) :
     SpectralSpace (points B S hS 𝒳.val.val 𝒳.val.property) := by
   obtain ⟨U, hU, f, hfsurj, hfsmooth⟩ :=
@@ -279,8 +281,8 @@ theorem spectralSpace_points_of_isAbsolutelyQuasiSeparated (𝒳 : AlgebraicStac
     (hqs : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS B.contains_terminal 𝒳) :
     SpectralSpace (points B S hS 𝒳.val.val 𝒳.val.property) :=
   spectralSpace_points_of_isQuasiCompact_diagonal.{u, w} B S hS 𝒳 hqc
-    ((isQuasiSeparated_iff_isQuasiCompactMorphism_diagonals B (⊤_ Scheme.{u}) B.contains_terminal
-      (structureMorphism B (⊤_ Scheme.{u}) B.contains_terminal
+    ((isQuasiSeparated_iff_isQuasiCompactMorphism_diagonals B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+      (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
         (AlgebraicStacks.viewOverIntegers B S hS B.contains_terminal 𝒳))).1 hqs).1
 
 /-- The map on points induced by the inclusion of the algebraic stack of an open subscheme is
@@ -302,11 +304,11 @@ theorem isOpenMap_pointsMap_openSiteObjectHom (U : BigFppfOver B S hS)
 diagonal and let `b` be a 1-morphism to `𝒳` from the algebraic stack of an affine scheme which is
 open on points. Then the image of `b` on points, an open subset of `|𝒳|`, is a spectral space. -/
 theorem spectralSpace_range_pointsMap (𝒳 : AlgebraicStacks.{u, w} B S hS)
-    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) B.contains_terminal
-        (structureMorphism B (⊤_ Scheme.{u}) B.contains_terminal
+    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
           (AlgebraicStacks.viewOverIntegers B S hS B.contains_terminal 𝒳))))
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (b : schemeStack.{u, w} B S hS V ⟶ 𝒳)
     (hb : IsOpenMap (AlgebraicStacks.pointsMap B S hS b)) :
     SpectralSpace (Set.range (AlgebraicStacks.pointsMap B S hS b)) := by
@@ -349,9 +351,9 @@ absolute diagonal is read as in Stacks 050D, as in
 `AlgebraicGeometry.Stack.spectralSpace_points_of_isQuasiCompact_diagonal`. -/
 @[stacks 0DQQ]
 theorem exists_spectralSpace_cover_and_t0Space_and_quasiSober (𝒳 : AlgebraicStacks.{u, w} B S hS)
-    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) B.contains_terminal
-        (structureMorphism B (⊤_ Scheme.{u}) B.contains_terminal
+    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
           (AlgebraicStacks.viewOverIntegers B S hS B.contains_terminal 𝒳)))) :
     (∃ 𝒰 : Set (Set (points B S hS 𝒳.val.val 𝒳.val.property)),
       (∀ W ∈ 𝒰, IsOpen W ∧ SpectralSpace W) ∧ ⋃₀ 𝒰 = Set.univ) ∧
@@ -366,7 +368,7 @@ theorem exists_spectralSpace_cover_and_t0Space_and_quasiSober (𝒳 : AlgebraicS
     exact (AlgebraicStacks.isOpenMap_pointsMap_of_isSmooth B S hS a hasm).comp
       (isOpenMap_pointsMap_openSiteObjectHom.{u, w} B S hS U O)
   let 𝒰 : Set (Set (AlgebraicStacks.points B S hS 𝒳)) :=
-    {W | ∃ O, IsAffineOpen O ∧ chartImage B S hS a O = W}
+    {W | ∃ O, AlgebraicGeometry.IsAffineOpen O ∧ chartImage B S hS a O = W}
   have h𝒰 : ∀ W ∈ 𝒰, IsOpen W ∧ SpectralSpace W := by
     rintro _ ⟨O, hO, rfl⟩
     exact ⟨by simpa only [Set.image_univ] using hbo O Set.univ isOpen_univ,
@@ -375,7 +377,7 @@ theorem exists_spectralSpace_cover_and_t0Space_and_quasiSober (𝒳 : AlgebraicS
   have hcover : ⋃₀ 𝒰 = Set.univ := by
     refine Set.eq_univ_of_forall fun x => ?_
     obtain ⟨u, rfl⟩ := hasurj x
-    obtain ⟨O, hO, hu, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨O, hO, hu, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (U := ⊤) (Set.mem_univ (pointsHomeomorphScheme B S hS U u))
     obtain ⟨z, rfl⟩ : u ∈ Set.range (AlgebraicStacks.pointsMap B S hS
         (schemeStackMap.{u, w} B S hS (Space.openSiteObjectHom B S hS U O))) := by
@@ -389,3 +391,4 @@ theorem exists_spectralSpace_cover_and_t0Space_and_quasiSober (𝒳 : AlgebraicS
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

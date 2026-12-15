@@ -470,7 +470,7 @@ theorem mem_of_mul_mem_of_isIntegral_of_isRadical
   have hz' : z = (c : Q) := hy.mul_left_cancel (congrArg Subtype.val hc)
   exact hz' ▸ c.property
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A Noetherian local ring with `𝔪² ⊆ (y)` for some `y ∈ 𝔪` has dimension at most one. -/
 theorem krullDimLE_one_of_maximalIdeal_sq_le_span
@@ -536,7 +536,7 @@ theorem eq_integralClosure_of_finite_of_radical_span
 
 /-! ### Nondegeneracy makes the polynomial quotient reduced -/
 
-open Polynomial in
+open _root_.Polynomial in
 /-- `K[X]/(aX² + bX + c)` is reduced when `4ac - b²` is nonzero. -/
 theorem isReduced_adjoinRoot_quadratic
     {K : Type*} [Field K] (a b c : K) (hd : 4 * a * c - b ^ 2 ≠ 0) :

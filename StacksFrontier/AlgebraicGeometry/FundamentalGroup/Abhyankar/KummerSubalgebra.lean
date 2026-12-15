@@ -29,12 +29,14 @@ localization at `φ` of a standard tamely ramified algebra `A[x]/(x^d - φ)` for
 
 @[expose] public noncomputable section
 
-open Polynomial IsLocalRing Stacks.KummerExtension
-open scoped TensorProduct
+namespace Stacks
+open _root_.Polynomial _root_.IsLocalRing Stacks.KummerExtension
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsDomain A] {φ : A}
   {A₀ K : Type u} [CommRing A₀] [IsDomain A₀] [IsDiscreteValuationRing A₀] [Field K]
@@ -416,3 +418,4 @@ theorem isUnit_of_isUnit_algebraMap_away {A : Type u} [CommRing A] [IsDomain A]
 end Unit
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

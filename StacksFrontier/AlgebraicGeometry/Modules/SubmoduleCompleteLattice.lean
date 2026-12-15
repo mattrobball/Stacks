@@ -33,6 +33,7 @@ how those modules used it: made available where it is needed rather than globall
 instances and a global instance invites loops between the two views.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
@@ -40,6 +41,7 @@ open CategoryTheory AlgebraicGeometry
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The submodules of a module on a scheme form a complete lattice.
 
@@ -53,3 +55,4 @@ def submoduleCompleteLattice {X : Scheme.{u}} {M : X.Modules} : CompleteLattice 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

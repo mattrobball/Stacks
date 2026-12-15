@@ -26,9 +26,10 @@ of monoids. All identities are checked on underlying morphisms of `C`, where the
   degree zero are morphisms of monoids of triples.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory MonObj Category
+open _root_.CategoryTheory MonoidalCategory MonObj Category
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -174,3 +175,4 @@ theorem isCommMonObj_ofObj [BraidedCategory C] [IsGradedBraided R C] (X : C) [Mo
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
 end
+end Stacks

@@ -34,7 +34,7 @@ composite of the two reindexings with
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules Opposite
 
 universe u

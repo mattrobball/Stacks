@@ -43,15 +43,17 @@ point is `𝔭 ∉ Z`.
 * [Stacks Project, Tag 0AQH](https://stacks.math.columbia.edu/tag/0AQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace Space
 
@@ -104,8 +106,8 @@ theorem maximalIdeal_pow_succ_le (D : Type u) [CommRing D] [IsLocalRing D] (n : 
 Noetherian complete local ring `D` with `Spec D` in the site, sections of an algebraic space over
 `Spec D` are the compatible families over the truncations `Spec(D/𝔪ⁿ⁺¹)`. -/
 theorem existsUnique_section_affineOver_truncations {D : Type u} [CommRing D] [IsLocalRing D]
-    (hD : IsNoetherianCompleteLocalRing D) (hc : B.Contains (Spec (.of D)))
-    (str : Spec (.of D) ⟶ S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (hD : IsNoetherianCompleteLocalRing D) (hc : B.Contains (AlgebraicGeometry.Spec (.of D)))
+    (str : AlgebraicGeometry.Spec (.of D) ⟶ S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
     (x : ∀ n, F.obj (op ((BigAffineFppf.inclusion B S hS).obj
       (quotientOver B S hS str hc (maximalIdeal D ^ (n + 1))))))
@@ -135,10 +137,10 @@ point of `V`, and let `t : Spec D ⟶ Y` lie over `V` along a morphism `q : Y �
 `y ∘ t` of image in `T'`. If `y : Y ⟶ X'` carries `|q|⁻¹ Z` into `T'` with
 `g ∘ y_{/Z} = x̂ ∘ q_{/Z}` for an adic `x̂`, then `Spec D ⟶ V` has image in `Z`. -/
 theorem hasImageIn_affineOverHom_of_lift {R : Type u} [CommRing R] [IsLocalRing R]
-    (hR : B.Contains (Spec (.of R))) (str : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (str : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {Z : Set (Space.points B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR str)))}
     (hm : (Space.pointsEquivScheme B S hS (FormalSpace.affineOver B S hS hR str)).symm
-      (IsLocalRing.closedPoint R : Spec (.of R)) ∈ Z)
+      (IsLocalRing.closedPoint R : AlgebraicGeometry.Spec (.of R)) ∈ Z)
     (xhat : Space.completionSheaf B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR str)) Z ⟶
       c.W) (hxhat : FormalSpace.IsAdicMorphism B S hS xhat)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -148,18 +150,18 @@ theorem hasImageIn_affineOverHom_of_lift {R : Type u} [CommRing R] [IsLocalRing 
         (fun _ hz => hz) ≫ xhat =
       Space.completionSheafRestrict B S hS y (Space.pointsMap B S hS Y q ⁻¹' Z) c.T' hT ≫ c.g)
     {D : Type u} [CommRing D] [IsLocalRing D] (hDc : IsNoetherianCompleteLocalRing D)
-    (ρ : R →+* D) [IsLocalHom ρ] (hD : B.Contains (Spec (.of D)))
-    (t : yoneda.obj (FormalSpace.affineOver B S hS hD (Spec.map (CommRingCat.ofHom ρ) ≫ str)) ⟶ Y)
+    (ρ : R →+* D) [IsLocalHom ρ] (hD : B.Contains (AlgebraicGeometry.Spec (.of D)))
+    (t : yoneda.obj (FormalSpace.affineOver B S hS hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ str)) ⟶ Y)
     (ht : t ≫ q = yoneda.map (FormalSpace.affineOverHom B S hS hD
-      (Spec.map (CommRingCat.ofHom ρ) ≫ str) (V := FormalSpace.affineOver B S hS hR str)
-      (Spec.map (CommRingCat.ofHom ρ)) rfl))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ str) (V := FormalSpace.affineOver B S hS hR str)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) rfl))
     (hb : Space.HasImageIn B S hS c.X' c.T' _ (yonedaEquiv (t ≫ y))) :
     Space.HasImageIn B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR str)) Z _
-      (FormalSpace.affineOverHom B S hS hD (Spec.map (CommRingCat.ofHom ρ) ≫ str)
-        (V := FormalSpace.affineOver B S hS hR str) (Spec.map (CommRingCat.ofHom ρ)) rfl) := by
-  let baseD := Spec.map (CommRingCat.ofHom ρ) ≫ str
+      (FormalSpace.affineOverHom B S hS hD (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ str)
+        (V := FormalSpace.affineOver B S hS hR str) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) rfl) := by
+  let baseD := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ str
   let sp := FormalSpace.affineOverHom B S hS hD baseD
-    (V := FormalSpace.affineOver B S hS hR str) (Spec.map (CommRingCat.ofHom ρ)) rfl
+    (V := FormalSpace.affineOver B S hS hR str) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) rfl
   let Wn : ℕ → BigFppfOver B S hS := fun n => (BigAffineFppf.inclusion B S hS).obj
     (FormalSpace.quotientOver B S hS baseD hD (maximalIdeal D ^ (n + 1)))
   let ιn : ∀ n, Wn n ⟶ FormalSpace.affineOver B S hS hD baseD := fun n =>
@@ -177,7 +179,7 @@ theorem hasImageIn_affineOverHom_of_lift {R : Type u} [CommRing R] [IsLocalRing 
     suffices h : PrimeSpectrum.comap ρ (PrimeSpectrum.comap (Ideal.Quotient.mk _) e') =
         IsLocalRing.closedPoint R by
       have h' : (BigFppfOver.toScheme B S hS).map (ιn n ≫ sp) e =
-          (IsLocalRing.closedPoint R : Spec (.of R)) := h
+          (IsLocalRing.closedPoint R : AlgebraicGeometry.Spec (.of R)) := h
       rw [h']
       exact hm
     have hle : maximalIdeal D ≤ (PrimeSpectrum.comap (Ideal.Quotient.mk
@@ -239,10 +241,10 @@ ring `R`, let `Z ⊆ |V|` contain the closed point and let `x̂ : V_{/Z} ⟶ W` 
 into `T'` with `g ∘ y_{/Z} = x̂ ∘ q_{/Z}`. Then `y ∘ j_Y` carries no point of `V ∖ Z` into
 `T'`. -/
 theorem pointsMap_notMem_T'_of_isProper {R : Type u} [CommRing R] [IsNoetherianRing R]
-    [IsLocalRing R] (hR : B.Contains (Spec (.of R))) (str : Spec (.of R) ⟶ S)
+    [IsLocalRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (str : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {Z : Set (Space.points B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR str)))}
     (hm : (Space.pointsEquivScheme B S hS (FormalSpace.affineOver B S hS hR str)).symm
-      (IsLocalRing.closedPoint R : Spec (.of R)) ∈ Z)
+      (IsLocalRing.closedPoint R : AlgebraicGeometry.Spec (.of R)) ∈ Z)
     (xhat : Space.completionSheaf B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR str)) Z ⟶
       c.W) (hxhat : FormalSpace.IsAdicMorphism B S hS xhat)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
@@ -269,7 +271,7 @@ theorem pointsMap_notMem_T'_of_isProper {R : Type u} [CommRing R] [IsNoetherianR
       (Space.FieldValuedPoint.map B S hS _ O.ι p)
     exact p.value.property (h1.symm.subset (Set.mem_singleton _))
   let a : PrimeSpectrum R := Space.pointsEquivScheme B S hS Vo v
-  have hva : (Space.pointsEquivScheme B S hS Vo).symm (a : Spec (.of R)) = v :=
+  have hva : (Space.pointsEquivScheme B S hS Vo).symm (a : AlgebraicGeometry.Spec (.of R)) = v :=
     (Space.pointsEquivScheme B S hS Vo).symm_apply_apply v
   have h𝔭 : a.asIdeal ≠ maximalIdeal R := fun h => hv (by
     have ha : a = IsLocalRing.closedPoint R := PrimeSpectrum.ext h
@@ -278,26 +280,26 @@ theorem pointsMap_notMem_T'_of_isProper {R : Type u} [CommRing R] [IsNoetherianR
   obtain ⟨D, _, _, _, ρ, hDc, hρ, hker, hcard⟩ :=
     IsLocalRing.exists_isAdicComplete_isDiscreteValuationRing_ker_eq a.asIdeal h𝔭
   have := hρ
-  have hD : B.Contains (Spec (.of D)) :=
+  have hD : B.Contains (AlgebraicGeometry.Spec (.of D)) :=
     Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (.of D) hR
       (by rw [Scheme.size_Spec]; exact hcard)
   let K := FractionRing D
-  have hK : B.Contains (Spec (.of K)) :=
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) :=
     Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (.of K) hR
       (by
         rw [Scheme.size_Spec]
         change Cardinal.mk (FractionRing D) ≤ _
         rw [Cardinal.mk_fractionRing]
         exact hcard)
-  let baseD := Spec.map (CommRingCat.ofHom ρ) ≫ str
+  let baseD := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ str
   let sp : FormalSpace.affineOver B S hS hD baseD ⟶ Vo :=
-    FormalSpace.affineOverHom B S hS hD baseD (V := Vo) (Spec.map (CommRingCat.ofHom ρ)) rfl
-  let ιK : siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap D K)) ≫ baseD) ⟶
+    FormalSpace.affineOverHom B S hS hD baseD (V := Vo) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ)) rfl
+  let ιK : siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D K)) ≫ baseD) ⟶
       FormalSpace.affineOver B S hS hD baseD :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap D K))) :
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D K))) :
       B.obj hK ⟶ B.obj hD)
   let gV := ιK ≫ sp
-  have hgV : ∀ b, (BigFppfOver.toScheme B S hS).map gV b = (a : Spec (.of R)) := fun b => by
+  have hgV : ∀ b, (BigFppfOver.toScheme B S hS).map gV b = (a : AlgebraicGeometry.Spec (.of R)) := fun b => by
     let b' : PrimeSpectrum K := b
     change PrimeSpectrum.comap ρ (PrimeSpectrum.comap (algebraMap D K) b') = a
     refine PrimeSpectrum.ext ?_
@@ -329,10 +331,10 @@ theorem pointsMap_notMem_T'_of_isProper {R : Type u} [CommRing R] [IsNoetherianR
   have ht1 : yoneda.map ιK ≫ t = k ≫ jY := L.generic_comm
   have ht2 : t ≫ q = yoneda.map sp := L.special_comm
   let ptK : (BigFppfOver.toScheme B S hS).obj
-      (siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap D K)) ≫ baseD)) :=
+      (siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D K)) ≫ baseD)) :=
     (IsLocalRing.closedPoint K : PrimeSpectrum K)
   let x₀ := (Space.pointsEquivScheme B S hS
-    (siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap D K)) ≫ baseD))).symm
+    (siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap D K)) ≫ baseD))).symm
       ptK
   have hx₀ : Space.pointsMap B S hS _ k x₀ = w := by
     refine Space.pointsMap_injective_of_mono B S hS O.ι ?_
@@ -383,7 +385,7 @@ theorem pointsMap_notMem_T'_of_isProper {R : Type u} [CommRing R] [IsNoetherianR
   have h0 := (Space.hasImageIn_yoneda_iff_forall_scheme Z sp).1 hImg
     (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D)
   have h0a : (BigFppfOver.toScheme B S hS).map sp (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) =
-      (a : Spec (.of R)) := by
+      (a : AlgebraicGeometry.Spec (.of R)) := by
     change PrimeSpectrum.comap ρ ⟨⊥, Ideal.isPrime_bot⟩ = a
     refine PrimeSpectrum.ext ?_
     change Ideal.comap ρ ⊥ = a.asIdeal
@@ -396,10 +398,10 @@ theorem pointsMap_notMem_T'_of_isProper {R : Type u} [CommRing R] [IsNoetherianR
 hypotheses of `AlgebraicGeometry.Artin.ContractionSituation.pointsMap_notMem_T'_of_isProper`,
 the composite `y ∘ j_Y : V ∖ Z ⟶ X'` factors through `U' = X' ∖ T'`. -/
 theorem exists_comp_U'_ι_of_isProper {R : Type u} [CommRing R] [IsNoetherianRing R]
-    [IsLocalRing R] (hR : B.Contains (Spec (.of R))) (str : Spec (.of R) ⟶ S)
+    [IsLocalRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (str : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {Z : Set (Space.points B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR str)))}
     (hm : (Space.pointsEquivScheme B S hS (FormalSpace.affineOver B S hS hR str)).symm
-      (IsLocalRing.closedPoint R : Spec (.of R)) ∈ Z)
+      (IsLocalRing.closedPoint R : AlgebraicGeometry.Spec (.of R)) ∈ Z)
     (xhat : Space.completionSheaf B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR str)) Z ⟶
       c.W) (hxhat : FormalSpace.IsAdicMorphism B S hS xhat)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
@@ -431,3 +433,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -62,27 +62,29 @@ literal `Spec.map` of an `algebraMap`.
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- A Galois automorphism of the extension, read on spectra. -/
-def specGaloisAction (σ : K ≃ₐ[k] K) : Spec (.of K) ⟶ Spec (.of K) :=
-  Spec.map (CommRingCat.ofHom (σ : K →+* K))
+def specGaloisAction (σ : K ≃ₐ[k] K) : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ : K →+* K))
 
 /-- The Galois automorphism, read on spectra, lies over `Spec k`. -/
 @[reassoc]
 theorem specGaloisAction_comp_specExtension (σ : K ≃ₐ[k] K) :
     specGaloisAction k K σ ≫ specExtension k K = specExtension k K := by
   dsimp [specGaloisAction, specExtension]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     show (σ : K →+* K).comp (algebraMap k K) = algebraMap k K from
       RingHom.ext fun x => σ.commutes x]
 
@@ -132,91 +134,91 @@ variable (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1
 
 /-- The splitting of `k' ⊗_k k'` as `k' × k'`, on spectra. -/
 def specExtensionTensorSplitSpecIso :
-    Spec (.of (K ⊗[k] K)) ≅ Spec (.of (K × K)) :=
-  Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
+    AlgebraicGeometry.Spec (.of (K ⊗[k] K)) ≅ AlgebraicGeometry.Spec (.of (K × K)) :=
+  AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
     (quadraticTensorProductSplit k K hdegree σ hσ).symm.toRingEquiv).op
 
 /-- **Stacks 03FN.** The self-product of the covering `Spec k' ⟶ Spec k` is the disjoint
 union of two copies of `Spec k'`, the diagonal and the graph of the Galois automorphism. -/
 def specExtensionFiberProductSplitIso :
-    pullback (specExtension k K) (specExtension k K) ≅ Spec (.of K) ⨿ Spec (.of K) :=
+    pullback (specExtension k K) (specExtension k K) ≅ AlgebraicGeometry.Spec (.of K) ⨿ AlgebraicGeometry.Spec (.of K) :=
   (AlgebraicGeometry.pullbackSpecIso k K K).trans
     ((specExtensionTensorSplitSpecIso k K hdegree σ hσ).trans
       (asIso (AlgebraicGeometry.coprodSpec K K)).symm)
 
 /-- A map into the split self-product, read through the first projection. -/
-private theorem coprod_comp_splitIso_inv_fst (c : Spec (.of K) ⟶ Spec (.of K) ⨿ Spec (.of K))
+private theorem coprod_comp_splitIso_inv_fst (c : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) ⨿ AlgebraicGeometry.Spec (.of K))
     (p : K × K →+* K)
-    (hc : c ≫ AlgebraicGeometry.coprodSpec K K = Spec.map (CommRingCat.ofHom p)) :
+    (hc : c ≫ AlgebraicGeometry.coprodSpec K K = AlgebraicGeometry.Spec.map (CommRingCat.ofHom p)) :
     c ≫ (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
         pullback.fst (specExtension k K) (specExtension k K) =
-      Spec.map (CommRingCat.ofHom (p.comp
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (p.comp
         ((quadraticTensorProductSplit k K hdegree σ hσ).toRingEquiv.toRingHom.comp
           Algebra.TensorProduct.includeLeftRingHom))) := by
   change (c ≫ AlgebraicGeometry.coprodSpec K K ≫
       (specExtensionTensorSplitSpecIso k K hdegree σ hσ).inv ≫
       (AlgebraicGeometry.pullbackSpecIso k K K).inv) ≫
-        pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) = _
+        pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) = _
   rw [← Category.assoc c, hc]
-  simp only [Category.assoc, specExtensionTensorSplitSpecIso, Scheme.Spec.mapIso_inv,
+  simp only [Category.assoc, specExtensionTensorSplitSpecIso, AlgebraicGeometry.Scheme.Spec.mapIso_inv,
     AlgebraicGeometry.pullbackSpecIso_inv_fst]
-  rw [Scheme.Spec_map (f := (RingEquiv.toCommRingCatIso
+  rw [AlgebraicGeometry.Scheme.Spec_map (f := (RingEquiv.toCommRingCatIso
     (quadraticTensorProductSplit k K hdegree σ hσ).symm.toRingEquiv).op.inv),
-    ← Spec.map_comp, ← Spec.map_comp]
+    ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- A map into the split self-product, read through the second projection. -/
-private theorem coprod_comp_splitIso_inv_snd (c : Spec (.of K) ⟶ Spec (.of K) ⨿ Spec (.of K))
+private theorem coprod_comp_splitIso_inv_snd (c : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) ⨿ AlgebraicGeometry.Spec (.of K))
     (p : K × K →+* K)
-    (hc : c ≫ AlgebraicGeometry.coprodSpec K K = Spec.map (CommRingCat.ofHom p)) :
+    (hc : c ≫ AlgebraicGeometry.coprodSpec K K = AlgebraicGeometry.Spec.map (CommRingCat.ofHom p)) :
     c ≫ (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
         pullback.snd (specExtension k K) (specExtension k K) =
-      Spec.map (CommRingCat.ofHom (p.comp
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (p.comp
         ((quadraticTensorProductSplit k K hdegree σ hσ).toRingEquiv.toRingHom.comp
           Algebra.TensorProduct.includeRight.toRingHom))) := by
   change (c ≫ AlgebraicGeometry.coprodSpec K K ≫
       (specExtensionTensorSplitSpecIso k K hdegree σ hσ).inv ≫
       (AlgebraicGeometry.pullbackSpecIso k K K).inv) ≫
-        pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-          (Spec.map (CommRingCat.ofHom (algebraMap k K))) = _
+        pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) = _
   rw [← Category.assoc c, hc]
-  simp only [Category.assoc, specExtensionTensorSplitSpecIso, Scheme.Spec.mapIso_inv,
+  simp only [Category.assoc, specExtensionTensorSplitSpecIso, AlgebraicGeometry.Scheme.Spec.mapIso_inv,
     AlgebraicGeometry.pullbackSpecIso_inv_snd]
-  rw [Scheme.Spec_map (f := (RingEquiv.toCommRingCatIso
+  rw [AlgebraicGeometry.Scheme.Spec_map (f := (RingEquiv.toCommRingCatIso
     (quadraticTensorProductSplit k K hdegree σ hσ).symm.toRingEquiv).op.inv),
-    ← Spec.map_comp, ← Spec.map_comp]
+    ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- The first summand of the split self-product is the diagonal. -/
 theorem specExtensionFiberProductSplitIso_inl :
-    (coprod.inl : Spec (.of K) ⟶ Spec (.of K) ⨿ Spec (.of K)) ≫
+    (coprod.inl : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) ⨿ AlgebraicGeometry.Spec (.of K)) ≫
       (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv =
         pullback.diagonal (specExtension k K) := by
   apply pullback.hom_ext
   · rw [Category.assoc, coprod_comp_splitIso_inv_fst k K hdegree σ hσ _ _
       (AlgebraicGeometry.coprodSpec_inl K K), quadraticTensorSplitFirst_includeLeft,
-      pullback.diagonal_fst, ← Spec.map_id]
+      pullback.diagonal_fst, ← AlgebraicGeometry.Spec.map_id]
     rfl
   · rw [Category.assoc, coprod_comp_splitIso_inv_snd k K hdegree σ hσ _ _
       (AlgebraicGeometry.coprodSpec_inl K K), quadraticTensorSplitFirst_includeRight,
-      pullback.diagonal_snd, ← Spec.map_id]
+      pullback.diagonal_snd, ← AlgebraicGeometry.Spec.map_id]
     rfl
 
 /-- The second summand of the split self-product projects to `Spec k'` by the identity in the
 first coordinate. -/
 theorem specExtensionFiberProductSplitIso_inr_fst :
-    (coprod.inr : Spec (.of K) ⟶ Spec (.of K) ⨿ Spec (.of K)) ≫
+    (coprod.inr : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) ⨿ AlgebraicGeometry.Spec (.of K)) ≫
       (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
-        pullback.fst (specExtension k K) (specExtension k K) = 𝟙 (Spec (.of K)) := by
+        pullback.fst (specExtension k K) (specExtension k K) = 𝟙 (AlgebraicGeometry.Spec (.of K)) := by
   rw [coprod_comp_splitIso_inv_fst k K hdegree σ hσ _ _ (AlgebraicGeometry.coprodSpec_inr K K),
-    quadraticTensorSplitSecond_includeLeft, ← Spec.map_id]
+    quadraticTensorSplitSecond_includeLeft, ← AlgebraicGeometry.Spec.map_id]
   rfl
 
 /-- The second summand of the split self-product is the graph of the Galois automorphism: its
 second coordinate is that automorphism. -/
 theorem specExtensionFiberProductSplitIso_inr_snd :
-    (coprod.inr : Spec (.of K) ⟶ Spec (.of K) ⨿ Spec (.of K)) ≫
+    (coprod.inr : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) ⨿ AlgebraicGeometry.Spec (.of K)) ≫
       (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
         pullback.snd (specExtension k K) (specExtension k K) = specGaloisAction k K σ := by
   rw [coprod_comp_splitIso_inv_snd k K hdegree σ hσ _ _ (AlgebraicGeometry.coprodSpec_inr K K),
@@ -228,7 +230,7 @@ is the identity on both summands. -/
 theorem specExtensionFiberProductSplitIso_first_factor :
     (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
         pullback.fst (specExtension k K) (specExtension k K) =
-      coprod.desc (𝟙 (Spec (.of K))) (𝟙 (Spec (.of K))) := by
+      coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (𝟙 (AlgebraicGeometry.Spec (.of K))) := by
   apply coprod.hom_ext
   · calc
       coprod.inl ≫ (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
@@ -236,14 +238,14 @@ theorem specExtensionFiberProductSplitIso_first_factor :
           pullback.diagonal (specExtension k K) ≫
             pullback.fst (specExtension k K) (specExtension k K) := by
             rw [← Category.assoc, specExtensionFiberProductSplitIso_inl]
-      _ = 𝟙 (Spec (.of K)) := pullback.diagonal_fst (specExtension k K)
-      _ = coprod.inl ≫ coprod.desc (𝟙 (Spec (.of K))) (𝟙 (Spec (.of K))) :=
+      _ = 𝟙 (AlgebraicGeometry.Spec (.of K)) := pullback.diagonal_fst (specExtension k K)
+      _ = coprod.inl ≫ coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (𝟙 (AlgebraicGeometry.Spec (.of K))) :=
           (coprod.inl_desc _ _).symm
   · calc
       coprod.inr ≫ (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
-          pullback.fst (specExtension k K) (specExtension k K) = 𝟙 (Spec (.of K)) :=
+          pullback.fst (specExtension k K) (specExtension k K) = 𝟙 (AlgebraicGeometry.Spec (.of K)) :=
             specExtensionFiberProductSplitIso_inr_fst k K hdegree σ hσ
-      _ = coprod.inr ≫ coprod.desc (𝟙 (Spec (.of K))) (𝟙 (Spec (.of K))) :=
+      _ = coprod.inr ≫ coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (𝟙 (AlgebraicGeometry.Spec (.of K))) :=
           (coprod.inr_desc _ _).symm
 
 /-- The second projection of the self-product of the covering, read through the splitting: it
@@ -251,7 +253,7 @@ is the identity on the diagonal summand and the Galois automorphism on the twist
 theorem specExtensionFiberProductSplitIso_second_factor :
     (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
         pullback.snd (specExtension k K) (specExtension k K) =
-      coprod.desc (𝟙 (Spec (.of K))) (specGaloisAction k K σ) := by
+      coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (specGaloisAction k K σ) := by
   apply coprod.hom_ext
   · calc
       coprod.inl ≫ (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
@@ -259,16 +261,17 @@ theorem specExtensionFiberProductSplitIso_second_factor :
           pullback.diagonal (specExtension k K) ≫
             pullback.snd (specExtension k K) (specExtension k K) := by
             rw [← Category.assoc, specExtensionFiberProductSplitIso_inl]
-      _ = 𝟙 (Spec (.of K)) := pullback.diagonal_snd (specExtension k K)
-      _ = coprod.inl ≫ coprod.desc (𝟙 (Spec (.of K))) (specGaloisAction k K σ) :=
+      _ = 𝟙 (AlgebraicGeometry.Spec (.of K)) := pullback.diagonal_snd (specExtension k K)
+      _ = coprod.inl ≫ coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (specGaloisAction k K σ) :=
           (coprod.inl_desc _ _).symm
   · calc
       coprod.inr ≫ (specExtensionFiberProductSplitIso k K hdegree σ hσ).inv ≫
           pullback.snd (specExtension k K) (specExtension k K) = specGaloisAction k K σ :=
             specExtensionFiberProductSplitIso_inr_snd k K hdegree σ hσ
-      _ = coprod.inr ≫ coprod.desc (𝟙 (Spec (.of K))) (specGaloisAction k K σ) :=
+      _ = coprod.inr ≫ coprod.desc (𝟙 (AlgebraicGeometry.Spec (.of K))) (specGaloisAction k K σ) :=
           (coprod.inr_desc _ _).symm
 
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

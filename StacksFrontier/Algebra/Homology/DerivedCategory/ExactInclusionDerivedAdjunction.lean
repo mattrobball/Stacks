@@ -77,7 +77,7 @@ total right derived functor `(R, β)` of `Q`, as soon as `D(ι)` is a left adjoi
 It is `CategoryTheory.Adjunction.derived` of the adjunction that `ι ⊣ Q` induces on homotopy
 categories. -/
 def inclusionDerivedAdjunction : ι.mapDerivedCategory ⊣ R :=
-  (adj.mapHomotopyCategoryAdjunction (ComplexShape.up ℤ)).derived
+  ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ))).derived
     (HomotopyCategory.quasiIso 𝒜 (ComplexShape.up ℤ))
     (HomotopyCategory.quasiIso ℳ (ComplexShape.up ℤ)) ι.mapDerivedCategoryFactorsh.hom β
 
@@ -88,9 +88,9 @@ lemma inclusionDerivedAdjunction_unit_fac_app (K : HomotopyCategory 𝒜 (Comple
     (inclusionDerivedAdjunction ι adj R β).unit.app (DerivedCategory.Qh.obj K) ≫
         R.map (ι.mapDerivedCategoryFactorsh.hom.app K) =
       DerivedCategory.Qh.map
-          ((adj.mapHomotopyCategoryAdjunction (ComplexShape.up ℤ)).unit.app K) ≫
+          (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ))).unit.app K) ≫
         β.app ((ι.mapHomotopyCategory (ComplexShape.up ℤ)).obj K) :=
-  Adjunction.derivedη_fac_app (adj.mapHomotopyCategoryAdjunction (ComplexShape.up ℤ))
+  Adjunction.derivedη_fac_app ((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ)))
     (HomotopyCategory.quasiIso 𝒜 (ComplexShape.up ℤ)) ι.mapDerivedCategoryFactorsh.hom β K
 
 variable [ι.Full] [ι.Faithful]
@@ -101,18 +101,18 @@ omit [HasDerivedCategory 𝒜] [HasDerivedCategory ℳ] [PreservesFiniteLimits �
 invertible. -/
 lemma isIso_mapHomotopyCategoryAdjunction_unit_app
     (K : HomotopyCategory 𝒜 (ComplexShape.up ℤ)) :
-    IsIso ((adj.mapHomotopyCategoryAdjunction (ComplexShape.up ℤ)).unit.app K) := by
+    IsIso (((CategoryTheory.Adjunction.mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ))).unit.app K) := by
   have : IsIso adj.unit := adj.unit_isIso_of_L_fully_faithful
   obtain ⟨K⟩ := K
-  have : IsIso ((Adjunction.mapHomologicalComplexAdjunction adj
+  have : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj
       (ComplexShape.up ℤ)).unit.app K) := by
-    have : ∀ n, IsIso (((Adjunction.mapHomologicalComplexAdjunction adj
+    have : ∀ n, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj
         (ComplexShape.up ℤ)).unit.app K).f n) := fun n => by
-      rw [Adjunction.mapHomologicalComplexAdjunction_unit_app_f]
+      rw [CategoryTheory.Adjunction.mapHomologicalComplexAdjunction_unit_app_f]
       infer_instance
     exact HomologicalComplex.Hom.isIso_of_components _
   exact Functor.map_isIso (HomotopyCategory.quotient 𝒜 (ComplexShape.up ℤ))
-    ((Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app K)
+    ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction adj (ComplexShape.up ℤ)).unit.app K)
 
 /-- For `ι` fully faithful, the unit of `D(ι) ⊣ R` is invertible at the class of a complex `K`
 exactly when `β` is invertible at `ι(K)`. -/

@@ -53,15 +53,17 @@ coefficient families gives the group structure of `Div(X)` with no further work.
 * [Stacks Project, Tag 0ENJ](https://stacks.math.columbia.edu/tag/0ENJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The set of points of `X` underlying a subfunctor of `X`, that is, the image of the points
@@ -82,7 +84,7 @@ structure PrimeDivisor where
   /-- The generic point of the closed subspace has codimension one in `X`. -/
   codimension_one : letI := pointTopology B S hS X
     ∃ ξ : points B S hS X, IsGenericPoint ξ (subspacePointSet B S hS X subspace) ∧
-      codimension (IrreducibleCloseds.closureSingleton ξ) = 1
+      codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton ξ) = 1
 
 /-- The set of points of `X` underlying a prime divisor. -/
 abbrev PrimeDivisor.support (Z : PrimeDivisor B S hS X) : Set (points B S hS X) :=
@@ -102,7 +104,7 @@ theorem PrimeDivisor.isGenericPoint_genericPoint (Z : PrimeDivisor B S hS X) :
 /-- The generic point of a prime divisor has codimension one in the ambient space. -/
 theorem PrimeDivisor.codimension_genericPoint (Z : PrimeDivisor B S hS X) :
     letI := pointTopology B S hS X
-    codimension (IrreducibleCloseds.closureSingleton (Z.genericPoint B S hS X)) = 1 :=
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton (Z.genericPoint B S hS X)) = 1 :=
   (Classical.choose_spec Z.codimension_one).2
 
 /-- A point lies in the set tested for local finiteness at a prime divisor exactly when the
@@ -151,3 +153,4 @@ theorem mem_weilDivisor_iff (D : PrimeDivisor B S hS X → ℤ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

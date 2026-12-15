@@ -66,6 +66,7 @@ Since this index is finite, `C^p(M)` is modelled as a product rather than a dire
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory
 
@@ -525,3 +526,4 @@ alias cechdInt_succ := cechd_succ
 alias cechdInt_comp_cechdInt := cechd_comp_cechd
 
 end ExtendedAlternatingCech
+end Stacks

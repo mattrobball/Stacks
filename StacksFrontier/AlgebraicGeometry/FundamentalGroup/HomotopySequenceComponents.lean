@@ -37,6 +37,7 @@ with both `p` and `c`.
   lift of a geometric point along a sectioned finite étale morphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -44,15 +45,16 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `f : X → Y` be a closed surjection all of whose fibres are connected. Then the preimage
 of a preconnected subset of `Y` is a preconnected subset of `X`. -/
 theorem isPreconnected_preimage_of_surjective_closed_connectedFibres
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y)
     (hfclosed : IsClosedMap f) (hfsurj : Function.Surjective f)
-    (hfib : ∀ y : Y, IsConnected (f ⁻¹' {y}))
-    {S : Set Y} (hS : IsPreconnected S) :
-    IsPreconnected (f ⁻¹' S) := by
+    (hfib : ∀ y : Y, _root_.IsConnected (f ⁻¹' {y}))
+    {S : Set Y} (hS : _root_.IsPreconnected S) :
+    _root_.IsPreconnected (f ⁻¹' S) := by
   refine isPreconnected_closed_iff.2 fun U V hU hV hcover ⟨u, huS, huU⟩ ⟨v, hvS, hvV⟩ ↦ ?_
   have hcoverS : S ⊆ f '' U ∪ f '' V := by
     intro y hy
@@ -71,7 +73,7 @@ of connected components. -/
 theorem closedMap_connectedFibres_bijective_connectedComponentsMap
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y)
     (hfcont : Continuous f) (hfclosed : IsClosedMap f)
-    (hfib : ∀ y : Y, IsConnected (f ⁻¹' {y})) :
+    (hfib : ∀ y : Y, _root_.IsConnected (f ⁻¹' {y})) :
     Function.Bijective hfcont.connectedComponentsMap := by
   have hfsurj : Function.Surjective f := fun y ↦ (hfib y).nonempty
   refine ⟨?_, ?_⟩
@@ -107,35 +109,35 @@ theorem fiber_subset_of_clopen_component
 /-- A section `i : B ⟶ E` of a finite étale morphism `p : E ⟶ B` of schemes is simultaneously an
 open immersion and a closed immersion. -/
 @[ega "IV 17.9.3" "finite étale morphisms", sga "6 VIII 1.3" "special case"]
-theorem finiteEtaleSection_isOpenAndClosed {B E : Scheme.{u}}
-    (p : E ⟶ B) [IsFinite p] [Etale p] (i : B ⟶ E)
-    (hi : i ≫ p = 𝟙 B) : IsOpenImmersion i ∧ IsClosedImmersion i := by
+theorem finiteEtaleSection_isOpenAndClosed {B E : AlgebraicGeometry.Scheme.{u}}
+    (p : E ⟶ B) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] (i : B ⟶ E)
+    (hi : i ≫ p = 𝟙 B) : AlgebraicGeometry.IsOpenImmersion i ∧ AlgebraicGeometry.IsClosedImmersion i := by
   have : Mono i := (SplitMono.mk p hi).mono
-  have : Etale (i ≫ p) := hi ▸ inferInstance
-  have : Etale i := Etale.of_comp i p
-  have : IsClosedImmersion (i ≫ p) := hi ▸ inferInstance
-  exact ⟨IsOpenImmersion.of_flat_of_mono i, IsClosedImmersion.of_comp i p⟩
+  have : AlgebraicGeometry.Etale (i ≫ p) := hi ▸ inferInstance
+  have : AlgebraicGeometry.Etale i := AlgebraicGeometry.Etale.of_comp i p
+  have : AlgebraicGeometry.IsClosedImmersion (i ≫ p) := hi ▸ inferInstance
+  exact ⟨AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono i, AlgebraicGeometry.IsClosedImmersion.of_comp i p⟩
 
 /-- A section of a finite étale morphism of schemes whose source is connected is an
 isomorphism. -/
 @[sga "1 I 5.3" "special case"]
-theorem finiteEtaleSection_isIso_of_connected {B E : Scheme.{u}}
-    [ConnectedSpace E] (p : E ⟶ B) [IsFinite p] [Etale p] (i : B ⟶ E)
+theorem finiteEtaleSection_isIso_of_connected {B E : AlgebraicGeometry.Scheme.{u}}
+    [ConnectedSpace E] (p : E ⟶ B) [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] (i : B ⟶ E)
     (hi : i ≫ p = 𝟙 B) : IsIso i := by
   obtain ⟨hOpen, hClosed⟩ := finiteEtaleSection_isOpenAndClosed p i hi
   have hrange : Set.range i.base = Set.univ :=
     (isClopen_iff.mp ⟨i.isClosedMap.isClosed_range, hOpen.isOpen_range⟩).resolve_left
       (Set.Nonempty.ne_empty ⟨_, Set.mem_range_self (p.base (Classical.arbitrary E))⟩)
-  exact (isIso_iff_isOpenImmersion_and_surjective i).2
-    ⟨hOpen, (surjective_iff i).2 (Set.range_eq_univ.mp hrange)⟩
+  exact (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective i).2
+    ⟨hOpen, (AlgebraicGeometry.surjective_iff i).2 (Set.range_eq_univ.mp hrange)⟩
 
 /-- Let `p : A ⟶ X` be finite étale with a section `i : X ⟶ A`, and let `c : A ⟶ T` be a
 morphism which is injective on connected components. Then a geometric point `x` of `X` has at
 most one lift `q` to `A` which agrees with `x ≫ i` after composing with `c` and with `x` after
 composing with `p`. -/
 theorem geometricFiber_pair_subsingleton_of_section
-    {A T X : Scheme.{u}} (c : A ⟶ T) (p : A ⟶ X)
-    [IsFinite p] [Etale p] (i : X ⟶ A) (hi : i ≫ p = 𝟙 X)
+    {A T X : AlgebraicGeometry.Scheme.{u}} (c : A ⟶ T) (p : A ⟶ X)
+    [AlgebraicGeometry.IsFinite p] [AlgebraicGeometry.Etale p] (i : X ⟶ A) (hi : i ≫ p = 𝟙 X)
     (hcomponents : Function.Injective c.continuous.connectedComponentsMap)
     (x : GeometricPoint X) :
     Subsingleton {q : x.source ⟶ A //
@@ -152,8 +154,8 @@ theorem geometricFiber_pair_subsingleton_of_section
       exact fiber_subset_of_clopen_component c.base c.continuous hcomponents
         ⟨i.isClosedMap.isClosed_range, hiOpen.isOpen_range⟩
         (x := i.base (x.hom.base ξ)) (Set.mem_range_self (x.hom.base ξ)) hxy hz
-    exact ⟨IsOpenImmersion.lift i q.val hrange,
-      (IsOpenImmersion.lift_fac i q.val hrange).symm⟩
+    exact ⟨AlgebraicGeometry.IsOpenImmersion.lift i q.val hrange,
+      (AlgebraicGeometry.IsOpenImmersion.lift_fac i q.val hrange).symm⟩
   refine ⟨fun q q' => Subtype.ext ?_⟩
   obtain ⟨a, ha⟩ := hfactor q
   obtain ⟨a', ha'⟩ := hfactor q'
@@ -164,3 +166,4 @@ theorem geometricFiber_pair_subsingleton_of_section
 end AlgebraicGeometry
 
 end
+end Stacks

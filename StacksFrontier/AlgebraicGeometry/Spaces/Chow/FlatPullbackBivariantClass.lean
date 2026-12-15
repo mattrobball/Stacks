@@ -39,13 +39,15 @@ bivariant classes `AlgebraicGeometry.Space.BivariantClassCanonical` of Stacks 0E
 * [Stacks Project, Tag 0ER6](https://stacks.math.columbia.edu/tag/0ER6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
 
@@ -132,7 +134,7 @@ private theorem flatPullbackMap_pullbackSnd_comp_eq {X Y Y' Y'' : D.Ambient}
     (hX'' : D.IsGood (pullback.fst f (h ≫ g) ≫ sX)) (s : ℕ)
     (hh : IsFlat D.site D.base D.base_mem h)
     (hs : HasRelativeDimension s D.site D.base D.base_mem h)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hb' : pullback.snd f g ≫ g ≫ sY = pullback.fst f g ≫ sX)
     (hb'' : pullback.snd f (h ≫ g) ≫ (h ≫ g) ≫ sY = pullback.fst f (h ≫ g) ≫ sX)
@@ -177,7 +179,7 @@ private theorem chowClassCanonical_properCyclePushforward_flatPullbackMap_gysinC
     (L : Modules.{u, u} D.site D.base D.base_mem Y' hY'.1) (t : L.sections)
     (hL : IsInvertibleSheaf D (g ≫ sY) hY' L)
     (hXd : D.IsGood (pullback.fst f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≫ sX))
-    (iso : pullback f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≅
+    (iso : Limits.pullback f ((vanishingLocus D (g ≫ sY) hY' L t).val.ι ≫ g) ≅
       (vanishingLocus D (pullback.fst f g ≫ sX) hX'
         (pullbackSheaf D (g ≫ sY) hY' (pullback.fst f g ≫ sX) hX'
           (ObjectProperty.homMk (pullback.snd f g)) L)
@@ -354,3 +356,4 @@ end Registration
 end AlgebraicGeometry.Space
 
 end
+end Stacks

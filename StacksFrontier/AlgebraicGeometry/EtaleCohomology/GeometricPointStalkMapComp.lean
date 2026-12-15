@@ -26,21 +26,23 @@ residue field, acts on stalks in the proof of [Stacks, Tag 03V0].
 * [Stacks Project, Tag 04FN](https://stacks.math.columbia.edu/tag/04FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The composite of two morphisms of geometric points. -/
-def GeometricPoint.Hom.comp {S : Scheme.{u}} {s t r : GeometricPoint S} (a : GeometricPoint.Hom s t)
+def GeometricPoint.Hom.comp {S : AlgebraicGeometry.Scheme.{u}} {s t r : GeometricPoint S} (a : GeometricPoint.Hom s t)
     (b : GeometricPoint.Hom t r) : GeometricPoint.Hom s r where
   hom := a.hom ≫ b.hom
   comm := by rw [Category.assoc, b.comm, a.comm]
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {s t r : GeometricPoint S}
 
 /-- The neighbourhood functors of `a ≫ b` and of `b` followed by `a` agree on objects. -/
@@ -86,3 +88,4 @@ theorem geometricPointStalkMap_comp (a : GeometricPoint.Hom s t) (b : GeometricP
 end AlgebraicGeometry
 
 end
+end Stacks

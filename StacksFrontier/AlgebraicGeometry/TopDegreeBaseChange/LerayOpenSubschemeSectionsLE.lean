@@ -94,7 +94,7 @@ a route that does not use this file.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage (moduleRestriction)
 open Stacks.Cohomology.DerivedSectionsLeray
   (sectionsOverOpen preimageSections sectionsOverOpenRestrictLE)

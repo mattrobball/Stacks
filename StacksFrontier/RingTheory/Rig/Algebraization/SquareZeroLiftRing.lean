@@ -18,11 +18,12 @@ defines the ring `T` obtained by glueing `S`, `H` and the lifts `V_{i}` of the l
   projections of `T` to `S`, `H` and the `V_i`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
 
-open TensorProduct Cech FormalGlueing
+open TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -172,3 +173,4 @@ theorem ext_glued {x y : TT N hN f S H e L hL} (h1 : x.val.1 = y.val.1) (h2 : x.
 end Rig.SquareZeroLift
 
 end
+end Stacks

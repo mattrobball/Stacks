@@ -60,7 +60,7 @@ universe u
 
 namespace Stacks.Examples
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- A subring of a henselian local ring which contains the maximal ideal and is local with a
 local inclusion is itself henselian. -/
@@ -214,12 +214,12 @@ private theorem constantCoeffSubring_prime_eq_bot_or_maximal {K : Type*} [Field 
 private theorem bijective_algebraMap_of_isHenselization
     (R A : Type*) [CommRing R] [HenselianLocalRing R]
     [CommRing A] [IsLocalRing A] [Algebra R A]
-    [IsHenselization R (ResidueField R) A] :
+    [IsLocalRing.IsHenselization R (ResidueField R) A] :
     Function.Bijective (algebraMap R A) := by
-  have : IsLocalHom (algebraMap R A) := IsHenselization.isLocalHom (L := ResidueField R)
-  have : HenselianLocalRing A := IsHenselization.henselian R (ResidueField R)
-  have hind := IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := A)
-  have hres := (IsHenselization.residueField_map_bijective (R := R) (Rh := A)).surjective
+  have : IsLocalHom (algebraMap R A) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField R)
+  have : HenselianLocalRing A := IsLocalRing.IsHenselization.henselian R (ResidueField R)
+  have hind := IsLocalRing.IsHenselization.ind_etale (R := R) (L := ResidueField R) (Rh := A)
+  have hres := (IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := A)).surjective
   obtain ⟨f, hf, _⟩ := HenselianLocalRing.existsUnique_isLocalHom_of_ind_etale
     (R := R) (Rh := A) (Sh := R) hind hres
   have : IsLocalHom f := hf
@@ -238,18 +238,18 @@ private theorem bijective_algebraMap_of_isHenselization
 /-- The henselization of the spectrum of a henselian local ring at its closed point is the
 spectrum itself. -/
 private theorem isIso_henselizationToBase_of_henselian (R : CommRingCat)
-    [HenselianLocalRing R] : IsIso (henselizationToBase (Spec R) (closedPoint R)) := by
+    [HenselianLocalRing R] : IsIso (AlgebraicGeometry.henselizationToBase (Spec R) (closedPoint R)) := by
   have : HenselianLocalRing ((Spec R).presheaf.stalk (closedPoint R)) :=
     HenselianLocalRing.of_ringEquiv (stalkClosedPointIso R).commRingCatIsoToRingEquiv.symm
   have : IsIso (CommRingCat.ofHom (algebraMap
       ((Spec R).presheaf.stalk (closedPoint R))
-      (henselizationRing (Spec R) (closedPoint R)))) :=
+      (AlgebraicGeometry.henselizationRing (Spec R) (closedPoint R)))) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (bijective_algebraMap_of_isHenselization _ _)
   have : IsIso ((Spec R).fromSpecStalk (closedPoint R)) := by
     rw [← Spec_stalkClosedPointIso]
     infer_instance
-  unfold henselizationToBase
+  unfold AlgebraicGeometry.henselizationToBase
   infer_instance
 
 /-- The structure sheaf is of finite presentation as a module over itself. -/
@@ -276,10 +276,10 @@ private theorem structureSheaf_isFinitePresentation (X : Scheme.{u}) :
       (SheafOfModules.free (R := X.ringCatSheaf) PUnit.{u + 1}) :=
     SheafOfModules.IsFinitePresentation.mk.{u, u, u} ⟨qc, hqc⟩
   exact (SheafOfModules.isFinitePresentation X.ringCatSheaf).prop_of_iso
-    (structureSheafFreeIso X) hfree
+    (AlgebraicGeometry.structureSheafFreeIso X) hfree
 
-open Polynomial CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.Polynomial _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 /-- In `R[t]/(at - b)`, the image of `a` times the class of `t` is the image of `b`. -/
 private theorem adjoinRoot_of_mul_root_eq {R : Type*} [CommRing R] (a b : R) :
@@ -494,8 +494,8 @@ private theorem example_specializes_to_closed_fiber {K : Type*} [Field K]
 /-- There is no impurity if a point of the fibre over the chosen point is a specialization of
 the generic point of the impurity. -/
 private theorem not_isImpurity_of_specializes
-    (P : PrePureSituation) (D : ImpurityDiagram P) (z : D.X_T) (hz : D.xi ⤳ z)
-    (hz' : D.toT z = D.t) : ¬ IsImpurity P D := by
+    (P : AlgebraicGeometry.PrePureSituation) (D : AlgebraicGeometry.ImpurityDiagram P) (z : D.X_T) (hz : D.xi ⤳ z)
+    (hz' : D.toT z = D.t) : ¬ AlgebraicGeometry.IsImpurity P D := by
   intro hD
   have hm : z ∈ closure {D.xi} ∩ Set.range (D.toT.fiberι D.t) :=
     ⟨specializes_iff_mem_closure.mp hz, by rw [D.toT.range_fiberι]; exact hz'⟩
@@ -505,8 +505,8 @@ private theorem not_isImpurity_of_specializes
 /-- There is no impurity over an isomorphism when every point of the source specializing over the
 chosen point specializes into its fibre. -/
 private theorem not_isImpurity_of_isIso
-    (P : PrePureSituation) (D : ImpurityDiagram P) [IsIso D.g]
-    (h : ∀ x : P.X, P.f x ⤳ P.s → ∃ y, x ⤳ y ∧ P.f y = P.s) : ¬ IsImpurity P D := by
+    (P : AlgebraicGeometry.PrePureSituation) (D : AlgebraicGeometry.ImpurityDiagram P) [IsIso D.g]
+    (h : ∀ x : P.X, P.f x ⤳ P.s → ∃ y, x ⤳ y ∧ P.f y = P.s) : ¬ AlgebraicGeometry.IsImpurity P D := by
   have : IsIso D.toX := D.isPullback.isIso_fst_of_isIso
   have hcomm (x : D.X_T) : P.f (D.toX x) = D.g (D.toT x) :=
     congrArg (fun f : D.X_T ⟶ P.S => f x) D.isPullback.w
@@ -524,17 +524,17 @@ private theorem not_isImpurity_of_isIso
 
 /-- Purity along a fibre over a point whose henselization is the base itself. -/
 private theorem isPureAlong_of_henselization_isIso
-    (P : PrePureSituation) [IsIso (henselizationToBase P.S P.s)]
-    (h : ∀ x : P.X, P.f x ⤳ P.s → ∃ y, x ⤳ y ∧ P.f y = P.s) : IsPureAlong P := by
+    (P : AlgebraicGeometry.PrePureSituation) [IsIso (AlgebraicGeometry.henselizationToBase P.S P.s)]
+    (h : ∀ x : P.X, P.f x ⤳ P.s → ∃ y, x ⤳ y ∧ P.f y = P.s) : AlgebraicGeometry.IsPureAlong P := by
   intro D hD hEl hImp
   obtain ⟨E, e, he, hE⟩ :=
-    (exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood P).mpr ⟨D, hD, hImp, hEl⟩
+    (AlgebraicGeometry.exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood P).mpr ⟨D, hD, hImp, hEl⟩
   have : IsIso E.g := by rw [he]; infer_instance
   exact not_isImpurity_of_isIso P E h hE
 
 /-- There is no impurity whose projection to the test family is an isomorphism. -/
 private theorem not_isImpurity_of_projection_isIso
-    (P : PrePureSituation) (D : ImpurityDiagram P) [IsIso D.toT] : ¬ IsImpurity P D := by
+    (P : AlgebraicGeometry.PrePureSituation) (D : AlgebraicGeometry.ImpurityDiagram P) [IsIso D.toT] : ¬ AlgebraicGeometry.IsImpurity P D := by
   refine not_isImpurity_of_specializes P D (D.toT.homeomorph.symm D.t) ?_
     (D.toT.homeomorph.apply_symm_apply D.t)
   have hs : D.toT.homeomorph D.xi ⤳ D.t := by
@@ -546,12 +546,12 @@ private theorem not_isImpurity_of_projection_isIso
 /-- Purity along a fibre over a point along whose henselization the morphism becomes an
 isomorphism. -/
 private theorem isPureAlong_of_henselization_pullback_isIso
-    (P : PrePureSituation) [IsIso (pullback.snd P.f (henselizationToBase P.S P.s))] :
-    IsPureAlong P := by
+    (P : AlgebraicGeometry.PrePureSituation) [IsIso (pullback.snd P.f (AlgebraicGeometry.henselizationToBase P.S P.s))] :
+    AlgebraicGeometry.IsPureAlong P := by
   intro D hD hEl hImp
   obtain ⟨E, e, he, hE⟩ :=
-    (exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood P).mpr ⟨D, hD, hImp, hEl⟩
-  have hpb : IsPullback E.toX (E.toT ≫ e.hom) P.f (henselizationToBase P.S P.s) :=
+    (AlgebraicGeometry.exists_isImpurity_henselization_iff_elementaryEtaleNeighborhood P).mpr ⟨D, hD, hImp, hEl⟩
+  have hpb : IsPullback E.toX (E.toT ≫ e.hom) P.f (AlgebraicGeometry.henselizationToBase P.S P.s) :=
     E.isPullback.of_iso (Iso.refl _) (Iso.refl _) e (Iso.refl _)
       (by simp) (by simp) (by simp) (by simpa using he)
   have : IsIso (E.toT ≫ e.hom) := by
@@ -589,8 +589,8 @@ henselization is an isomorphism. -/
 private theorem isIso_henselization_pullback_snd_linearSpec
     (R : CommRingCat.{u}) (a b : R) (s : Spec R) (ha : a ∉ s.asIdeal) :
     IsIso (pullback.snd (Spec.map (CommRingCat.ofHom (AdjoinRoot.of (C a * X - C b))))
-      (henselizationToBase (Spec R) s)) := by
-  let B := henselizationRing (Spec R) s
+      (AlgebraicGeometry.henselizationToBase (Spec R) s)) := by
+  let B := AlgebraicGeometry.henselizationRing (Spec R) s
   let : s.asIdeal.IsPrime := s.isPrime
   let : Algebra R ((Spec R).presheaf.stalk s) := StructureSheaf.stalkAlgebra R s
   let : IsLocalization.AtPrime ((Spec R).presheaf.stalk s) s.asIdeal :=
@@ -598,9 +598,9 @@ private theorem isIso_henselization_pullback_snd_linearSpec
   let φ : R →+* B := (algebraMap ((Spec R).presheaf.stalk s) B).comp
     (StructureSheaf.toStalk R s).hom
   let : Algebra R B := φ.toAlgebra
-  have heq : henselizationToBase (Spec R) s =
+  have heq : AlgebraicGeometry.henselizationToBase (Spec R) s =
       Spec.map (CommRingCat.ofHom (algebraMap R B)) := by
-    unfold henselizationToBase
+    unfold AlgebraicGeometry.henselizationToBase
     rw [Spec.fromSpecStalk_eq' R s]
     exact (Spec.map_comp (StructureSheaf.toStalk R s)
       (CommRingCat.ofHom (algebraMap ((Spec R).presheaf.stalk s) B))).symm
@@ -623,9 +623,9 @@ private theorem example_isPureAlong_closed
     letI : LocallyOfFinitePresentation f :=
       (LocallyOfFinitePresentation.SpecMap_iff _).mpr
         (RingHom.finitePresentation_algebraMap.mpr inferInstance)
-    IsPureAlong
+    AlgebraicGeometry.IsPureAlong
       ({ S := Spec (.of (constantCoeffSubring k)), X := Spec (.of (exampleAlgebra k y)),
-         f := f, F := F, s := closedPoint (constantCoeffSubring k) } : PrePureSituation) := by
+         f := f, F := F, s := closedPoint (constantCoeffSubring k) } : AlgebraicGeometry.PrePureSituation) := by
   let := constantCoeffSubring_isHenselian k
   have := isIso_henselizationToBase_of_henselian (.of (constantCoeffSubring k))
   apply isPureAlong_of_henselization_isIso
@@ -643,7 +643,7 @@ private theorem example_isPureRelative
     letI : LocallyOfFinitePresentation f :=
       (LocallyOfFinitePresentation.SpecMap_iff _).mpr
         (RingHom.finitePresentation_algebraMap.mpr inferInstance)
-    IsPureRelative f F := by
+    AlgebraicGeometry.IsPureRelative f F := by
   dsimp only
   let := constantCoeffSubring_isLocalRing k
   intro s
@@ -659,13 +659,13 @@ private theorem example_isPureRelative
   · obtain rfl : s = closedPoint (constantCoeffSubring k) := PrimeSpectrum.ext hs
     exact example_isPureAlong_closed k y hy F
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- Associated points are invariant under an isomorphism of modules. -/
 private lemma isAssociatedPoint_of_iso {X : Scheme.{u}} {F G : X.Modules}
     (e : F ≅ G) (x : X) (hx : Stacks.Divisors.IsAssociatedPoint F x) :
     Stacks.Divisors.IsAssociatedPoint G x :=
-  associatedPoints_subset_of_mono e.hom hx
+  AlgebraicGeometry.associatedPoints_subset_of_mono e.hom hx
 
 /-- A point of a one-point fibre lies in the relative assassin of the structure sheaf. -/
 theorem mem_relativeAssassin_of_fiberToSpecResidueField_isIso
@@ -688,7 +688,7 @@ theorem mem_relativeAssassin_of_fiberToSpecResidueField_isIso
       simp [Subsingleton.elim y z]
     rw [hsingleton, closure_univ]
   have : IrreducibleSpace (f.fiber s) := (irreducibleSpace_def _).mpr hgen.isIrreducible
-  have hass := mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent
+  have hass := AlgebraicGeometry.mem_schemeAssociatedPoints_of_isGenericPoint_irreducibleComponent
     (f.fiber s) (by rw [irreducibleComponents_eq_singleton]; exact Set.mem_singleton _) hgen
   apply (Stacks.Divisors.mem_relativeAssassin f F x).mpr
   refine ⟨s, z, ?_, hz⟩
@@ -723,11 +723,11 @@ private theorem example_not_isUniversallyPureRelative
     letI : LocallyOfFinitePresentation f :=
       (LocallyOfFinitePresentation.SpecMap_iff _).mpr
         (RingHom.finitePresentation_algebraMap.mpr inferInstance)
-    letI := structureSheaf_isFiniteType (Spec (.of (exampleAlgebra k y)))
+    letI := AlgebraicGeometry.structureSheaf_isFiniteType (Spec (.of (exampleAlgebra k y)))
     letI :=
       Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit
         (Spec (.of (exampleAlgebra k y)))
-    ¬ IsUniversallyPureRelative f
+    ¬ AlgebraicGeometry.IsUniversallyPureRelative f
       (SheafOfModules.unit (Spec (.of (exampleAlgebra k y))).ringCatSheaf) := by
   dsimp only
   let R := constantCoeffSubring k
@@ -789,12 +789,12 @@ private theorem example_not_isUniversallyPureRelative
     (isPullback_fiberToSpecResidueField_of_isPullback hpb t').isIso_snd_of_isIso
       (isIso_fiberToSpecResidueField_linearSpec
         (constantCoeffSubringX k) (constantCoeffSubringXY k y) (g t') ha)
-  let P : PrePureSituation :=
+  let P : AlgebraicGeometry.PrePureSituation :=
     { S := Spec (.of R), X := Spec (.of A), f := f,
       F := SheafOfModules.unit (Spec (.of A)).ringCatSheaf, s := g t,
-      isFiniteType := structureSheaf_isFiniteType _,
+      isFiniteType := AlgebraicGeometry.structureSheaf_isFiniteType _,
       isQuasicoherent := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _ }
-  let D : ImpurityDiagram P :=
+  let D : AlgebraicGeometry.ImpurityDiagram P :=
     { T := Spec (.of O), g := g, t' := t', t := t, specializes := hspec,
       mapsToChosenPoint := rfl, X_T := Spec (.of (A ⊗[R] O)),
       toX := toX, toT := toT, isPullback := hpb, xi := xi, xi_liesOver := hxi }
@@ -827,7 +827,7 @@ to it. -/
 @[stacks 05JK]
 theorem exists_isPureRelative_not_isUniversallyPureRelative :
     ∃ (X S : Scheme.{u}) (_ : IsAffine X) (_ : IsAffine S) (f : X ⟶ S)
-      (hf : FinitePresentation f) (F : X.Modules)
+      (hf : AlgebraicGeometry.FinitePresentation f) (F : X.Modules)
       (hF : SheafOfModules.IsFinitePresentation.{u, u, u} F)
       (hFT : SheafOfModules.IsFiniteType.{u, u, u} F)
       (hQC : SheafOfModules.IsQuasicoherent.{u, u, u} F),
@@ -837,7 +837,7 @@ theorem exists_isPureRelative_not_isUniversallyPureRelative :
       letI : SheafOfModules.IsFinitePresentation.{u, u, u} F := hF
       letI : SheafOfModules.IsFiniteType.{u, u, u} F := hFT
       letI : SheafOfModules.IsQuasicoherent.{u, u, u} F := hQC
-      IsPureRelative f F ∧ ¬ IsUniversallyPureRelative f F := by
+      AlgebraicGeometry.IsPureRelative f F ∧ ¬ AlgebraicGeometry.IsUniversallyPureRelative f F := by
   classical
   let k₀ := ULift.{u} ℚ
   let K := RatFunc k₀
@@ -858,9 +858,9 @@ theorem exists_isPureRelative_not_isUniversallyPureRelative :
     (LocallyOfFinitePresentation.SpecMap_iff _).mpr
       (RingHom.finitePresentation_algebraMap.mpr inferInstance)
   have : F.IsFinitePresentation := structureSheaf_isFinitePresentation _
-  have : F.IsFiniteType := structureSheaf_isFiniteType _
+  have : F.IsFiniteType := AlgebraicGeometry.structureSheaf_isFiniteType _
   have : F.IsQuasicoherent := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
-  let hf : FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
+  let hf : AlgebraicGeometry.FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
   refine ⟨Spec (.of A), Spec (.of R), inferInstance, inferInstance,
     f, hf, F, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
   · exact example_isPureRelative k y hy F

@@ -65,9 +65,10 @@ record; here it is necessary.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.RingedToposModules (hom_ext_moduleSheafFunctor)
 
 universe u
@@ -75,6 +76,7 @@ universe u
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe w vv uu
 
@@ -156,8 +158,9 @@ private theorem val_app_hom_apply_of_moduleSheafFunctor_map_eq
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 attribute [local irreducible] AlgebraicGeometry.Space.smallBaseChange
@@ -185,15 +188,15 @@ morphisms of sheaves of sets, with the right-hand side at the `CategoryTheory.Is
 spelling that the sections formula uses. -/
 theorem moduleSheafFunctor_map_modulePushforwardChartIso_hom_app_ran (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardChartIso B S hS f hf).hom.app M) =
       (smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M) :=
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M) :=
   CategoryTheory.Sheaf.moduleSheafFunctor_map_eq_of_val_app
     (R := structureRingSheaf B S hS Y)
     ((modulePushforwardChartIso B S hS f hf).hom.app M)
     ((smallEtaleDirectImageRanIso B S hS f ≪≫ chartRanIso B S hS f hf).hom.app
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M))
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M))
     (fun W z ↦ modulePushforwardChartIso_hom_app_apply B S hS f hf M W.unop z)
 
 /-- `AlgebraicGeometry.Space.modulePushforwardChartIso_hom_app_apply` with the right-hand side
@@ -204,11 +207,11 @@ theorem modulePushforwardChartIso_hom_app_chartComparison (f : X ⟶ Y)
     (z : ((modulePushforward B S hS f).obj M).val.obj W) :
     (((modulePushforwardChartIso B S hS f hf).hom.app M).val.app W).hom z =
       ((chartComparison B S hS f hf).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W z :=
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W z :=
   (modulePushforwardChartIso_hom_app_apply B S hS f hf M W.unop z).trans
     (CategoryTheory.Sheaf.hom_congr_app_apply
       (chartComparison_hom_app B S hS f hf
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).symm W z)
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).symm W z)
 
 /-- The comparison of the direct images of modules for the honest composite of the two morphisms
 of ringed topoi is the identity on sections.  This is
@@ -220,7 +223,7 @@ theorem pushforwardModulesCompIso_inv_app_val_app (f : X ⟶ Y) (g : Y ⟶ Z)
       (smallEtaleRingedToposHom B S hS g).pushforwardModules).obj M).val.obj W) :
     (((RingedToposHom.pushforwardModulesCompIso (smallEtaleRingedToposHom B S hS f)
         (smallEtaleRingedToposHom B S hS g)).inv.app M).val.app W).hom z = z :=
-  val_app_hom_apply_of_moduleSheafFunctor_map_eq
+  CategoryTheory.val_app_hom_apply_of_moduleSheafFunctor_map_eq
     (moduleSheafFunctor_map_pushforwardModulesCompIso_inv_app B S hS f g M) W z
 
 /-- The transport of `AlgebraicGeometry.Space.pushforwardModulesCompTransport` is the geometric
@@ -232,8 +235,8 @@ theorem pushforwardModulesCompTransport_hom_app_val_app (f : X ⟶ Y) (g : Y ⟶
       (smallEtaleRingedToposHom B S hS f)).pushforwardModules).obj M).val.obj W) :
     (((pushforwardModulesCompTransport B S hS f g).hom.app M).val.app W).hom y =
       ((smallToposMorphismTypeU_comp B S hS f g).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y :=
-  val_app_hom_apply_of_moduleSheafFunctor_map_eq
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y :=
+  CategoryTheory.val_app_hom_apply_of_moduleSheafFunctor_map_eq
     (moduleSheafFunctor_map_pushforwardModulesCompTransport_hom_app B S hS f g M) W y
 
 /-- The direct image of modules of Stacks 03LU acts on a morphism, on sections, by the direct
@@ -244,8 +247,8 @@ theorem modulePushforward_map_val_app_apply (g : Y ⟶ Z)
     (z : ((modulePushforward B S hS g).obj M).val.obj W) :
     (((modulePushforward B S hS g).map φ).val.app W).hom z =
       ((smallEtaleDirectImage B S hS g).map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map φ)).hom.app W z :=
-  val_app_hom_apply_of_moduleSheafFunctor_map_eq
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map φ)).hom.app W z :=
+  CategoryTheory.val_app_hom_apply_of_moduleSheafFunctor_map_eq
     (moduleSheafFunctor_map_modulePushforward_map B S hS g φ) W z
 
 /-! ### The composition law -/
@@ -264,10 +267,10 @@ theorem smallBaseChangeModulePushforwardCompIso_hom_app_val_app_comp' (f : X ⟶
           (smallBaseChange_comp B S hS f g hf hg hfg) (Type u)
           (SmallEtale.topology B S hS Z.obj) (SmallEtale.topology B S hS Y.obj)
           (SmallEtale.topology B S hS X.obj)).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y :=
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y :=
   (smallBaseChangeModulePushforwardCompIso_hom_app_val_app B S hS f g hf hg hfg M W y).trans
     (sheafPushforwardContinuousComp'_smallBaseChange_comp_app B S hS f g hf hg hfg
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M) W.unop y).symm
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M) W.unop y).symm
 
 /-- The composition law on sections.  Each of the five factors is replaced by the morphism of
 sheaves of sets it is, after which the identity is
@@ -292,7 +295,7 @@ theorem modulePushforwardChartIso_hom_comp_val_app (f : X ⟶ Y) (g : Y ⟶ Z)
         (smallBaseChange_comp B S hS f g hf hg hfg) (Type u)
         (SmallEtale.topology B S hS Z.obj) (SmallEtale.topology B S hS Y.obj)
         (SmallEtale.topology B S hS X.obj)).hom.app
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y)
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y)
     (modulePushforwardChartIso_hom_app_chartComparison B S hS g hg
       ((smallBaseChangeModulePushforward.{u, u} B S hS f hf).obj M) W _)) ?_
   refine Eq.trans (congrArg
@@ -300,21 +303,21 @@ theorem modulePushforwardChartIso_hom_comp_val_app (f : X ⟶ Y) (g : Y ⟶ Z)
           (smallBaseChange_comp B S hS f g hf hg hfg) (Type u)
           (SmallEtale.topology B S hS Z.obj) (SmallEtale.topology B S hS Y.obj)
           (SmallEtale.topology B S hS X.obj)).hom.app
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W
       (((chartComparison B S hS g hg).hom.app
         (((smallBaseChange B S hS f hf).sheafPushforwardContinuous (Type u)
             (SmallEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS X.obj)).obj
-          (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M))).hom.app W y))
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M))).hom.app W y))
     ((modulePushforward_map_val_app_apply B S hS g
         ((modulePushforwardChartIso B S hS f hf).hom.app M) W z).trans
       (congrArg (fun m ↦ ((smallEtaleDirectImage B S hS g).map m).hom.app W z)
         (moduleSheafFunctor_map_modulePushforwardChartIso_hom_app B S hS f hf M)))) ?_
   refine Eq.trans (CategoryTheory.Sheaf.hom_congr_app_apply
     (CategoryTheory.NatTrans.congr_app (chartComparison_comp B S hS f g hf hg hfg)
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)) W z) ?_
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)) W z) ?_
   refine Eq.trans (congrArg
     (fun y ↦ ((chartComparison B S hS (f ≫ g) hfg).hom.app
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y)
+      (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) M)).hom.app W y)
     (modulePushforwardCompIso_hom_app_val_app B S hS f g M W z).symm) ?_
   exact (modulePushforwardChartIso_hom_app_chartComparison B S hS (f ≫ g) hfg M W _).symm
 
@@ -343,3 +346,4 @@ theorem modulePushforwardChartIso_hom_comp (f : X ⟶ Y) (g : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

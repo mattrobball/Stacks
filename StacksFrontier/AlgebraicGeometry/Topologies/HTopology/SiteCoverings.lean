@@ -38,7 +38,8 @@ family are arbitrary schemes.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v
 
@@ -56,7 +57,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_standardHCovering
     (hstandard : IsStandardHCovering 𝒰.f) :
     ∃ 𝒱 : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, 𝒱⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent 𝒰 (𝒱.map B.inclusion) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent 𝒰 (𝒱.map B.inclusion) := by
   classical
   have : Finite 𝒰.I₀ := hstandard.1
   have : Fintype 𝒰.I₀ := Fintype.ofFinite 𝒰.I₀
@@ -65,7 +66,7 @@ public theorem exists_isCovering_tautologicallyEquivalent_standardHCovering
   set E : PreZeroHypercover.{u + 1} (B.inclusion.obj T) := 𝒰.reindex e
   have hE : IsStandardHCovering E.f := hstandard.reindex e
   have hfpE : ∀ i, FinitePresentation (E.f i) := hE.2.2.1
-  have hsmall : ∀ i, (E.X i).size < B.cutoff := by
+  have hsmall : ∀ i, (Scheme.size (E.X i)) < B.cutoff := by
     intro i
     have : LocallyOfFinitePresentation (E.f i) := (hfpE i).1
     have : QuasiCompact (E.f i) := (hfpE i).2.1
@@ -78,16 +79,17 @@ public theorem exists_isCovering_tautologicallyEquivalent_standardHCovering
   obtain ⟨⟨T', V⟩, hV, hT, hcomb⟩ := B.covering_representative ⟨T, W⟩ hW
   cases hT
   refine ⟨V, hV, ?_⟩
-  refine PreZeroHypercover.tautologicallyEquivalent_trans 𝒰 (W.map B.inclusion)
+  refine CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans 𝒰 (W.map B.inclusion)
     (V.map B.inclusion) ?_ ?_
-  · exact PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent _ _
-      (PreZeroHypercover.combinatoriallyEquivalent_reindex 𝒰 e)
-  · apply PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent
+  · exact CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent _ _
+      (CategoryTheory.PreZeroHypercover.combinatoriallyEquivalent_reindex 𝒰 e)
+  · apply CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent
     obtain ⟨⟨α, hX, hf⟩, ⟨β, hY, hg⟩⟩ :
-      PreZeroHypercover.CombinatoriallyEquivalent W V := hcomb
+      CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent W V := hcomb
     refine ⟨⟨α, fun i ↦ congrArg B.inclusion.obj (hX i), fun i ↦ ?_⟩,
       ⟨β, fun j ↦ congrArg B.inclusion.obj (hY j), fun j ↦ ?_⟩⟩
     · simpa [PreZeroHypercover.map] using congrArg B.inclusion.map (hf i)
     · simpa [PreZeroHypercover.map] using congrArg B.inclusion.map (hg j)
 
 end AlgebraicGeometry
+end Stacks

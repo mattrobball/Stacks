@@ -51,11 +51,13 @@ ideals is already known to be surjective.
 * [Stacks Project, Tag 05YT](https://stacks.math.columbia.edu/tag/05YT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 variable {A A' R R' M M' : Type*}
     [CommRing A] [CommRing A'] [CommRing R] [CommRing R']
@@ -195,3 +197,4 @@ theorem bijective_liftBaseChange_of_ker_le_map_ker
 end Module.BaseChange
 
 end
+end Stacks

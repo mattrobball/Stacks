@@ -146,24 +146,26 @@ below uses `inverseImageOpensMap`, the second one.
 * [Stacks Project, Tag 01CI](https://stacks.math.columbia.edu/tag/01CI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.RingedSpace Stacks.PullbackExteriorAlgebra
 open SheafOfModules.GradedAlgebra
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 /-- The inverse image `f⁻¹𝒜` of a sheaf of commutative rings along a continuous map, presented as
 a sheaf of rings on the carrier of the inverse-image ringed space. -/
-abbrev inverseImageRing {X : RingedSpace.{u, u}} (A : TopCat.Sheaf CommRingCat.{u} X.carrier)
+abbrev inverseImageRing {X : AlgebraicGeometry.RingedSpace.{u, u}} (A : TopCat.Sheaf CommRingCat.{u} X.carrier)
     {Y : TopCat.{u}} (f : Y ⟶ X.carrier) :
     TopCat.Sheaf CommRingCat.{u} (RingedSpace.inverseImage X f).carrier :=
   (TopCat.Sheaf.pullback CommRingCat.{u} f).obj A
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} (φ : A ⟶ X.sheaf)
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} (φ : A ⟶ X.sheaf)
   {Y : TopCat.{u}} (f : Y ⟶ X.carrier)
 
 /-- The inverse image `f⁻¹φ : f⁻¹𝒜 ⟶ f⁻¹ℬ` of a homomorphism of sheaves of commutative rings,
@@ -194,7 +196,7 @@ identification. -/
 theorem isExteriorAlgebra_inverseImageExteriorGenerator :
     IsExteriorAlgebra (differentialAlgebras.{u} (inverseImageRingMap φ f)).exterior
       (inverseImageExteriorGenerator φ f) :=
-  _root_.SheafOfModules.GradedAlgebra.isExteriorAlgebra_ofIso (inverseImageDifferentials φ f)
+  isExteriorAlgebra_ofIso (inverseImageDifferentials φ f)
     (differentialAlgebras.{u} (inverseImageRingMap φ f)).exterior_isExteriorAlgebra
 
 /-- **Stacks Project, Tag 0FKP, canonicality.** The canonical comparison between the inverse image
@@ -242,8 +244,8 @@ rule supplies. Everything below is transport-free.
 
 section Rule
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- **The de Rham rule, transport-free.** On a multiple of an ordered product of exact
@@ -619,7 +621,7 @@ theorem inverseImageDeRhamTerm_comm_d_apply (p : ℕ) (U : (Opens X.carrier)ᵒ�
       (differentialAlgebras.{u} φ).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
         U (p + 1) fun i => exactOne (differentialAlgebras.{u} φ) U
           ((Fin.cons b c : Fin (p + 1) → X.sheaf.obj.obj U) i) :=
-    (_root_.SheafOfModules.hom_congr_app_apply
+    (SheafOfModules.hom_congr_app_apply
         (deRhamComplex_d (differentialAlgebras.{u} φ)
           (deRhamDifferential (differentialAlgebras.{u} φ)) p) U _).trans
       (DeRhamDifferential.differential_smul_homogeneousProdLeft (differentialAlgebras.{u} φ)
@@ -642,7 +644,7 @@ theorem inverseImageDeRhamTerm_comm_d_apply (p : ℕ) (U : (Opens X.carrier)ᵒ�
               (fun i => inverseImageRingSection f U (c i)) :
                 Fin (p + 1) → (RingedSpace.inverseImage X f).sheaf.obj.obj
                   ((inverseImageOpensMap f).op.obj U)) i) :=
-    (_root_.SheafOfModules.hom_congr_app_apply
+    (SheafOfModules.hom_congr_app_apply
         (deRhamComplex_d (differentialAlgebras.{u} (inverseImageRingMap φ f))
           (deRhamDifferential (differentialAlgebras.{u} (inverseImageRingMap φ f))) p)
         ((inverseImageOpensMap f).op.obj U) _).trans
@@ -748,3 +750,4 @@ theorem inverseImageDeRhamComplexIso_unique
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -53,7 +53,8 @@ shift through its structure of a right derived functor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ)
@@ -62,8 +63,9 @@ open scoped Stacks.StandardDerivedModel
 universe u
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- The relative de Rham complex `Ω^•_{X/S}`, extended by zero, as an object of `D(X, p⁻¹𝒪_S)`. -/
 abbrev deRhamObject (p : X ⟶ S) :
@@ -121,3 +123,4 @@ def lerayHirschMorphism {N : ℕ} (n : Fin N → ℕ)
   biproduct.desc fun i => classDirectImageSummand f g (n i) (ξ i)
 
 end AlgebraicGeometry.DeRhamLerayHirsch
+end Stacks

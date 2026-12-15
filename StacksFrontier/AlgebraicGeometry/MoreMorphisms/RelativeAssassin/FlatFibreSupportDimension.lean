@@ -92,8 +92,8 @@ private lemma moduleFinite_sections {X : Scheme.{u}} (F : X.Modules)
     isFiniteType_of_modules_iso ((Scheme.Modules.restrictFunctorIsoPullback f).app F).symm
   have : Module.Finite Γ(X, U.val) Γ(G, ⊤) :=
     moduleFinite_of_isQuasicoherent_isFiniteType (CommRingCat.of Γ(X, U.val)) G
-  exact Module.Finite.of_surjective (affineSectionsLinearEquiv F U.property).toLinearMap
-    (affineSectionsLinearEquiv F U.property).surjective
+  exact Module.Finite.of_surjective (AlgebraicGeometry.affineSectionsLinearEquiv F U.property).toLinearMap
+    (AlgebraicGeometry.affineSectionsLinearEquiv F U.property).surjective
 
 /-- **Going down for the sections of a flat module.** On affine opens `U ≤ f ⁻¹ᵁ V`, the prime of
 a point `x` of the support generalizes to a prime of the support of the sections lying over the
@@ -407,7 +407,7 @@ theorem topologicalKrullDim_supp_fiber_le_of_generic
   let Ps : Set (f.fiber s) := SheafOfModules.supp Fs
   have : QuasiSober Ps :=
     (SheafOfModules.isClosed_supp Fs).isClosedEmbedding_subtypeVal.quasiSober
-  rw [topologicalKrullDim_eq_iSup_irreducibleComponents]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_irreducibleComponents]
   refine iSup_le fun C => iSup_le fun hC => ?_
   let cP : Ps := genericPoints.ofComponent ⟨C, hC⟩
   have hcGen : IsGenericPoint cP C := genericPoints.isGenericPoint_ofComponent ⟨C, hC⟩

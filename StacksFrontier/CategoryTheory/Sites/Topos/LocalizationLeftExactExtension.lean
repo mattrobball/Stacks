@@ -40,9 +40,10 @@ carrying `A(τ)` to `B(τ)` are isomorphic, by an isomorphism restricting to `α
   `α` along `j⁻¹`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite OverPresheafAux
+open _root_.CategoryTheory CategoryTheory.Limits Opposite OverPresheafAux
 
 universe w w' v u
 
@@ -352,3 +353,4 @@ end Extension
 end CategoryTheory.Stacks.Topos.Localized
 
 end
+end Stacks

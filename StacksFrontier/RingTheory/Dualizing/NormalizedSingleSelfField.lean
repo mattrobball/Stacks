@@ -23,7 +23,8 @@ is a field rather than for a `Field` instance, so that it applies to rings of se
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -49,3 +50,4 @@ theorem isNormalizedDualizingComplex_single_self_of_isField {A : Type u} [CommRi
     exact e.toLinearEquiv.toEquiv.nontrivial_congr.mpr (inferInstanceAs (Nontrivial A))
 
 end Dualizing
+end Stacks

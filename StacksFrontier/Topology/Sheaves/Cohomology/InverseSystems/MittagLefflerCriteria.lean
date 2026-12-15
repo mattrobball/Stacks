@@ -191,7 +191,7 @@ private instance topSectionRestrictScalars_preservesHomology :
 /-- A universal cohomological `δ`-functor computing the cohomology of sheaves of modules,
 chosen once and for all. -/
 private def cohomologyDelta :
-    DeltaFunctor (SheafOfModules.{u} R) (ModuleCat.{u} (RingCat.sectionsSubring R.obj)) :=
+    CategoryTheory.DeltaFunctor (SheafOfModules.{u} R) (ModuleCat.{u} (RingCat.sectionsSubring R.obj)) :=
   Classical.choose (SiteModules.exists_universal_cohomologyDeltaFunctor R)
 
 private lemma cohomologyDelta_functor (n : ℕ) :

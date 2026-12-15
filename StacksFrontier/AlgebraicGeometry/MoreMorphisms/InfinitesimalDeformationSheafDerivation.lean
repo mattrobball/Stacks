@@ -127,7 +127,7 @@ agree on `T₂`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction Opposite TopologicalSpace
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction Opposite TopologicalSpace
 
 universe u
 
@@ -219,15 +219,15 @@ lifting to `a' : T' ⟶ Y'` along `j : Y ⟶ Y'`, and an `𝒪_T`-linear
 It is `θ` transposed along `a^* ⊣ a_*`, applied to the universal derivation of `y`, and then
 included into `𝒪_{T'}` by `Stacks.Thickenings.firstOrderImmersionConormalSheafι`. -/
 def derivationSectionι (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a ≫ j)
-    (θ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+    (θ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
       Stacks.Conormal.conormalSheaf i)
     (V : Y'.Opens) (y : Γ(Y, j ⁻¹ᵁ V)) : Γ(T', a' ⁻¹ᵁ V) :=
   ((firstOrderImmersionConormalSheafι i hi).val.app (op (a' ⁻¹ᵁ V)))
     ((Stacks.Conormal.conormalSheaf i).val.map (eqToHom (preimage_square ca V)).op
       ((((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-            (Scheme.Hom.relativeDifferentials (j ≫ q))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q))
             (Stacks.Conormal.conormalSheaf i) θ).val.app (op (j ⁻¹ᵁ V)))
-        ((Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y)))
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y)))
 
 /-! ### The conormal sections of a morphism of thickenings, inside the ambient sheaf -/
 
@@ -346,7 +346,7 @@ end ConormalSectionι
 section Properties
 
 variable (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a ≫ j)
-  (θ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+  (θ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
     Stacks.Conormal.conormalSheaf i)
 
 /-- **`Stacks.Thickenings.derivationSectionι` as an additive map.** All three maps it is built
@@ -357,7 +357,7 @@ Bundling it is what makes `Mathlib`'s `map_add` and `map_zero` applicable: the i
 objects carry two definitionally equal but syntactically distinct additions, one from each
 spelling of the module they live in, and a rewrite cannot cross that junction. -/
 def derivationSectionιHom (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a ≫ j)
-    (θ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+    (θ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
       Stacks.Conormal.conormalSheaf i)
     (V : Y'.Opens) : Γ(Y, j ⁻¹ᵁ V) →+ Γ(T', a' ⁻¹ᵁ V) :=
   (((firstOrderImmersionConormalSheafι i hi).val.app
@@ -365,10 +365,10 @@ def derivationSectionιHom (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' 
       ((Stacks.Conormal.conormalSheaf i).val.map
         (eqToHom (preimage_square ca V)).op).hom.toAddMonoidHom).comp
     ((((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-            (Scheme.Hom.relativeDifferentials (j ≫ q))
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q))
             (Stacks.Conormal.conormalSheaf i) θ).val.app
           (op (j ⁻¹ᵁ V))).hom.toAddMonoidHom.comp
-      (Scheme.Hom.universalRelativeDerivation (j ≫ q)).d)
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d)
 
 /-- `Stacks.Thickenings.derivationSectionιHom` is `Stacks.Thickenings.derivationSectionι`. -/
 theorem derivationSectionιHom_apply (V : Y'.Opens) (y : Γ(Y, j ⁻¹ᵁ V)) :
@@ -389,11 +389,11 @@ theorem derivationSectionι_zero (V : Y'.Opens) : derivationSectionι hi q ca θ
 sections of `Ω_{Y/S}` over `j⁻¹V`: the transposed `θ` followed by
 `Stacks.Thickenings.conormalSectionι`. -/
 def derivationSectionιOuter (V : Y'.Opens) :
-    (Scheme.Hom.relativeDifferentials (j ≫ q)).val.obj (op (j ⁻¹ᵁ V)) →+
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)).val.obj (op (j ⁻¹ᵁ V)) →+
       Γ(T', a' ⁻¹ᵁ V) :=
   (conormalSectionιHom hi ca V).comp
     ((((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-        (Scheme.Hom.relativeDifferentials (j ≫ q))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q))
         (Stacks.Conormal.conormalSheaf i) θ).val.app (op (j ⁻¹ᵁ V))).hom.toAddMonoidHom)
 
 /-- `Stacks.Thickenings.derivationSectionι` is `Stacks.Thickenings.derivationSectionιOuter`
@@ -401,12 +401,12 @@ applied to the universal derivation. -/
 theorem derivationSectionι_eq_outer (V : Y'.Opens) (y : Γ(Y, j ⁻¹ᵁ V)) :
     derivationSectionι hi q ca θ V y =
       derivationSectionιOuter hi q ca θ V
-        ((Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y) :=
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y) :=
   rfl
 
 /-- **`Stacks.Thickenings.derivationSectionι` vanishes where the universal derivation does.** -/
 theorem derivationSectionι_eq_zero_of_d_eq_zero (V : Y'.Opens) (y : Γ(Y, j ⁻¹ᵁ V))
-    (hy : (Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y = 0) :
+    (hy : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y = 0) :
     derivationSectionι hi q ca θ V y = 0 :=
   (derivationSectionι_eq_outer hi q ca θ V y).trans
     ((congrArg (derivationSectionιOuter hi q ca θ V) hy).trans (map_zero _))
@@ -417,7 +417,7 @@ universal relative derivation does. -/
 theorem derivationSectionι_app_comp_eq_zero (W : S.Opens) (r : Γ(S, W)) :
     derivationSectionι hi q ca θ (q ⁻¹ᵁ W) (((j ≫ q).app W).hom r) = 0 :=
   derivationSectionι_eq_zero_of_d_eq_zero hi q ca θ (q ⁻¹ᵁ W) _
-    (Scheme.Hom.universalRelativeDerivation_d_app_eq_zero (j ≫ q) W r)
+    (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation_d_app_eq_zero (j ≫ q) W r)
 
 /-- **`Stacks.Thickenings.derivationSectionι` split at the conormal sheaf.** It is the transposed
 `θ` applied to the universal derivation, followed by
@@ -426,9 +426,9 @@ theorem derivationSectionι_eq (V : Y'.Opens) (y : Γ(Y, j ⁻¹ᵁ V)) :
     derivationSectionι hi q ca θ V y =
       conormalSectionι hi ca V
         ((((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-              (Scheme.Hom.relativeDifferentials (j ≫ q))
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q))
               (Stacks.Conormal.conormalSheaf i) θ).val.app (op (j ⁻¹ᵁ V)))
-          ((Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y)) :=
+          ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).d y)) :=
   rfl
 
 /-- **`Stacks.Thickenings.derivationSectionι` takes values in the defining ideal of `i`.** It is
@@ -459,9 +459,9 @@ theorem derivationSectionι_leibniz (V : Y'.Opens) (s t : Γ(Y', V)) :
     derivationSectionι hi q ca θ V ((j.app V).hom (s * t)) =
       (a'.app V).hom s * derivationSectionι hi q ca θ V ((j.app V).hom t) +
         (a'.app V).hom t * derivationSectionι hi q ca θ V ((j.app V).hom s) := by
-  have hD := ((Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
+  have hD := ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
       (((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-        (Scheme.Hom.relativeDifferentials (j ≫ q))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q))
         (Stacks.Conormal.conormalSheaf i) θ).val)).d_mul
     (X := op (j ⁻¹ᵁ V)) ((j.app V).hom s) ((j.app V).hom t)
   rw [map_mul, derivationSectionι_eq]
@@ -483,9 +483,9 @@ theorem derivationSectionι_naturality {V W : Y'.Opens} (hWV : W ≤ V) (y : Γ(
         ((Y.presheaf.map (homOfLE (j.preimage_mono hWV)).op).hom y) =
       (T'.presheaf.map (homOfLE (a'.preimage_mono hWV)).op).hom
         (derivationSectionι hi q ca θ V y) := by
-  have hD := ((Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
+  have hD := ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (j ≫ q)).postcomp
       (((Scheme.Modules.pullbackPushforwardAdjunction a).homEquiv
-        (Scheme.Hom.relativeDifferentials (j ≫ q))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q))
         (Stacks.Conormal.conormalSheaf i) θ).val)).d_map
     (homOfLE (j.preimage_mono hWV)).op y
   rw [derivationSectionι_eq]
@@ -515,7 +515,7 @@ exactly the condition that the difference derivation of [Stacks Project, Tag 04F
 `(b', a')` is `D`, which by [Stacks Project, Tag 02H5] determines `b'` uniquely. -/
 def IsDerivationAction (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a ≫ j)
     (cb : i ≫ b' = a ≫ j)
-    (θ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+    (θ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
       Stacks.Conormal.conormalSheaf i) : Prop :=
   ∀ (V : Y'.Opens) (s : Γ(Y', V)),
     (T'.presheaf.map
@@ -528,7 +528,7 @@ def IsDerivationAction (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a 
 sheaf level. Two lifts of `a` whose comorphisms are both `(a')^♯ + D` agree. -/
 theorem eq_of_isDerivationAction (hi : i.ker ^ 2 = ⊥) (q : Y' ⟶ S) (ca : i ≫ a' = a ≫ j)
     {c d : T' ⟶ Y'} (cc : i ≫ c = a ≫ j) (cd : i ≫ d = a ≫ j)
-    {θ : (Scheme.Modules.pullback a).obj (Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
+    {θ : (Scheme.Modules.pullback a).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j ≫ q)) ⟶
       Stacks.Conormal.conormalSheaf i}
     (hc : IsDerivationAction hi q ca cc θ) (hd : IsDerivationAction hi q ca cd θ) : c = d := by
   refine hom_ext_of_comp_eq_of_app (surjective_of_ker_sq_eq_bot hi)
@@ -582,9 +582,9 @@ theorem derivationAction_comp_of_derivationSection_comm
     (ca₂ : i₂ ≫ a₂' = a₂ ≫ j₂) (cb₂ : i₂ ≫ b₂' = a₂ ≫ j₂)
     (cT : i₂ ≫ h' = h ≫ i₁) (cj : j₂ ≫ f' = f ≫ j₁) (cX : a₂ ≫ f = h ≫ a₁)
     (cA : a₂' ≫ f' = h' ≫ a₁')
-    {θ₁ : (Scheme.Modules.pullback a₁).obj (Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
+    {θ₁ : (Scheme.Modules.pullback a₁).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₁ ≫ p₁)) ⟶
       Stacks.Conormal.conormalSheaf i₁}
-    {θ₂ : (Scheme.Modules.pullback a₂).obj (Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) ⟶
+    {θ₂ : (Scheme.Modules.pullback a₂).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (j₂ ≫ p₂)) ⟶
       Stacks.Conormal.conormalSheaf i₂}
     (hb₁ : IsDerivationAction hi₁ p₁ ca₁ cb₁ θ₁)
     (hb₂ : IsDerivationAction hi₂ p₂ ca₂ cb₂ θ₂)

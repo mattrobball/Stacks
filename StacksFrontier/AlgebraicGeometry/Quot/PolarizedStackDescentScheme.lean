@@ -42,14 +42,16 @@ with the gluing isomorphisms of `D` over every scheme mapping compatibly to two 
 * [Stacks Project, Tag 02L0](https://stacks.math.columbia.edu/tag/02L0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Functor (Fiber IsPreFibered)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Functor (Fiber IsPreFibered)
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A property of morphisms local at the target for a precoverage holds for a morphism as soon
 as it holds for its base changes along the members of a covering family, each presented by a
@@ -146,14 +148,15 @@ covering family. -/
 theorem BigFppfSite.ofArrows_inclusion_mem_fpqcPrecoverage {U : B.Schemes}
     {E : PreZeroHypercover.{u + 1} U} (hE : B.IsCovering ⟨U, E⟩) :
     Presieve.ofArrows (fun i => B.inclusion.obj (E.X i)) (fun i => B.inclusion.map (E.f i)) ∈
-      Scheme.fpqcPrecoverage (B.inclusion.obj U) := by
-  have h : E.presieve₀.map B.inclusion ∈ Scheme.fppfPrecoverage (B.inclusion.obj U) := hE.1
+      AlgebraicGeometry.Scheme.fpqcPrecoverage (B.inclusion.obj U) := by
+  have h : E.presieve₀.map B.inclusion ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj U) := hE.1
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at h
-  exact Scheme.fppfPrecoverage_le_fpqcPrecoverage _ h
+  exact AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ h
 
 end AlgebraicGeometry
 
 namespace CategoryTheory.Functor.SieveDescentDatum
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type*} [Category 𝒞] {𝒮 : Type*} [Category 𝒮] {𝒯 : Type*} [Category 𝒯]
   {p : 𝒮 ⥤ 𝒞} {q : 𝒯 ⥤ 𝒞} {F : 𝒮 ⥤ 𝒯} [p.IsFibered] [q.IsFibered]
@@ -217,6 +220,7 @@ theorem map_comp_eq_of_mapF (hF1 : IsFibredOneMorphism p q F) {U : 𝒞} {R : Si
 end CategoryTheory.Functor.SieveDescentDatum
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -224,7 +228,7 @@ variable {B : BigFppfSite.{u}}
 
 /-- A property of morphisms of schemes respecting isomorphisms holds for the structure morphism
 of a polarized family followed by an identification of its base. -/
-theorem PolarizedFamily.prop_toBase_comp_eqToHom {P : MorphismProperty Scheme.{u}}
+theorem PolarizedFamily.prop_toBase_comp_eqToHom {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {V : B.Schemes} {x : PolarizedFamily B} (h : x.base = V) (hx : P x.toBase) :
     P (x.toBase ≫ B.inclusion.map (eqToHom h)) := by
   subst h
@@ -240,9 +244,9 @@ with members `x i` over `V i`: a scheme `total` with a morphism `toBase` to `U` 
 structure morphism of `x i`, `toBase` and `f i` is cartesian, and such that the `totalMap i` are
 compatible with the gluing isomorphisms of `D`. -/
 structure PolarizedDescentScheme
-    (D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)) where
+    (D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))) where
   /-- The total space of the descended family. -/
-  total : Scheme.{u}
+  total : AlgebraicGeometry.Scheme.{u}
   /-- Its structure morphism. -/
   toBase : total ⟶ B.inclusion.obj U
   /-- The morphism from the total space of each member of the datum. -/
@@ -265,29 +269,29 @@ structure PolarizedDescentScheme
 
 namespace PolarizedDescentScheme
 
-variable {D : (polarizedProjection B).SieveDescentDatum (Sieve.ofArrows V f)}
+variable {D : (CategoryTheory.Functor.SieveDescentDatum (polarizedProjection B) (Sieve.ofArrows V f))}
 
 section Local
 
 variable (hf : Presieve.ofArrows (fun i => B.inclusion.obj (V i)) (fun i => B.inclusion.map (f i))
-    ∈ Scheme.fpqcPrecoverage (B.inclusion.obj U)) (S : PolarizedDescentScheme D)
+    ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage (B.inclusion.obj U)) (S : PolarizedDescentScheme D)
 include hf
 
 /-- The structure morphism of the descended family has a property fpqc local on the target as soon
 as the structure morphisms of the members of the datum have it. -/
-private theorem prop_toBase_of_forall {P : MorphismProperty Scheme.{u}}
-    [P.IsLocalAtTarget (Scheme.fpqcPrecoverage)]
+private theorem prop_toBase_of_forall {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsLocalAtTarget (AlgebraicGeometry.Scheme.fpqcPrecoverage)]
     (h : ∀ i, P (D.obj (f i) (Sieve.ofArrows_mk V f i)).val.toBase) : P S.toBase :=
   MorphismProperty.IsLocalAtTarget.of_forall_isPullback hf S.isPullback
     fun i => PolarizedFamily.prop_toBase_comp_eqToHom _ (h i)
 
 /-- **The descended family is proper** (Stacks 02L1): its base changes along the covering family
 are the members of the datum, which are proper. -/
-theorem isProper_toBase : IsProper S.toBase :=
+theorem isProper_toBase : AlgebraicGeometry.IsProper S.toBase :=
   prop_toBase_of_forall hf S fun i => (D.obj (f i) (Sieve.ofArrows_mk V f i)).val.proper
 
 /-- **The descended family is flat** (Stacks 02L2). -/
-theorem flat_toBase : Flat S.toBase :=
+theorem flat_toBase : AlgebraicGeometry.Flat S.toBase :=
   prop_toBase_of_forall hf S fun i => (D.obj (f i) (Sieve.ofArrows_mk V f i)).val.flat
 
 /-- **The descended family is of finite presentation** (Stacks 02L0). -/
@@ -335,3 +339,4 @@ end PolarizedDescentScheme
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -54,6 +54,7 @@ abelian sheaves.
 * [Stacks Project, Tag 0GV1](https://stacks.math.columbia.edu/tag/0GV1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
@@ -61,15 +62,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite MonoidalCategory
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
 
 /-- The abelian structure on modules, pinned at the universes in use. -/
@@ -292,9 +294,9 @@ of finite type when the image is. -/
 theorem exists_ideal_pushforwardSubmodule_eq_imageSubmodule (haff : IsAffineHom B S hS f.hom)
     (h : pushforwardUnitTensorMulHom φ ≫ cokernel.π φ = 0)
     (hM : (Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule φ).toSheafOfModules
-      |>.IsQuasicoherentOnSite) :
+      |>(SheafOfModules.IsQuasicoherentOnSite (M := ·))) :
     ∃ I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property)).Submodule,
-      I.toSheafOfModules.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules) ∧
       (SheafOfModules.IsFiniteTypeOnSite
           ((Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule φ).toSheafOfModules :
             Modules.{u, u} B S hS X.obj X.property) →
@@ -309,3 +311,4 @@ theorem exists_ideal_pushforwardSubmodule_eq_imageSubmodule (haff : IsAffineHom 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

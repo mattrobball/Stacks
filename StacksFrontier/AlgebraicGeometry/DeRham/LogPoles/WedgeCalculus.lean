@@ -49,41 +49,43 @@ insensitive to the spelling.
 * [Stacks Project, Tag 0FUP](https://stacks.math.columbia.edu/tag/0FUP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.SheafOfModules
 
-attribute [local instance] gradedFormsGOne gradedFormsGMul gradedFormsGRing
+attribute [local instance] AlgebraicGeometry.SheafOfModules.gradedFormsGOne AlgebraicGeometry.SheafOfModules.gradedFormsGMul AlgebraicGeometry.SheafOfModules.gradedFormsGRing
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The wedge product** `ω ∧ η` of a local relative `p`-form and a local relative `q`-form over
 an open `V`, in degree `p + q`. -/
 def formWedge (p q : ℕ) (V : X.Opens) (ω : Γ(relativeDifferentialForms f (p : ℤ), V))
     (η : Γ(relativeDifferentialForms f (q : ℤ), V)) :
     Γ(relativeDifferentialForms f ((p + q : ℕ) : ℤ), V) :=
-  formProduct (deRhamAlgebras f) p q (op V) ω η
+  SheafOfModules.formProduct (deRhamAlgebras f) p q (op V) ω η
 
 /-- A local relative `n`-form, read in the ring of all local forms over `V`. -/
 abbrev totForm (n : ℕ) (V : X.Opens) :
     Γ(relativeDifferentialForms f (n : ℤ), V) →+
-      totalForms (differentialAlgebras (inverseImageStructureMap f)) (op V) :=
-  ofGradedForm (differentialAlgebras (inverseImageStructureMap f)) (op V) (n : ℤ)
+      SheafOfModules.totalForms (SheafOfModules.differentialAlgebras (inverseImageStructureMap f)) (op V) :=
+  SheafOfModules.ofGradedForm (SheafOfModules.differentialAlgebras (inverseImageStructureMap f)) (op V) (n : ℤ)
 
 /-- A local function, read as a degree-zero element of the ring of all local forms over `V`. -/
 abbrev totScalar (V : X.Opens) (r : Γ(X, V)) :
-    totalForms (differentialAlgebras (inverseImageStructureMap f)) (op V) :=
-  scalarForm (differentialAlgebras (inverseImageStructureMap f)) (op V) r
+    SheafOfModules.totalForms (SheafOfModules.differentialAlgebras (inverseImageStructureMap f)) (op V) :=
+  SheafOfModules.scalarForm (SheafOfModules.differentialAlgebras (inverseImageStructureMap f)) (op V) r
 
 /-- The exact one-form `dc`, read in the ring of all local forms over `V`. -/
 abbrev totExact (V : X.Opens) (c : Γ(X, V)) :
-    totalForms (differentialAlgebras (inverseImageStructureMap f)) (op V) :=
-  exactForm (differentialAlgebras (inverseImageStructureMap f)) (op V) c
+    SheafOfModules.totalForms (SheafOfModules.differentialAlgebras (inverseImageStructureMap f)) (op V) :=
+  SheafOfModules.exactForm (SheafOfModules.differentialAlgebras (inverseImageStructureMap f)) (op V) c
 
 variable {f}
 
@@ -91,7 +93,7 @@ variable {f}
 abbrev formCast {m n : ℕ} (h : m
     = n) {V : X.Opens} (x : Γ(relativeDifferentialForms f (m : ℤ), V)) :
     Γ(relativeDifferentialForms f (n : ℤ), V) :=
-  _root_.SheafOfModules.gradedCast (fun k : ℕ => Γ(relativeDifferentialForms f (k : ℤ), V)) h x
+  SheafOfModules.gradedCast (fun k : ℕ => Γ(relativeDifferentialForms f (k : ℤ), V)) h x
 
 /-- Reading a local form in an equal degree does not change it in the ring of all local forms. -/
 theorem totForm_formCast {m n : ℕ} (h : m = n) {V : X.Opens}
@@ -110,49 +112,49 @@ theorem formCast_map {m n : ℕ} (h : m = n) {V V' : X.Opens} (hV : V' ≤ V)
 
 /-- A local `n`-form is determined by its image in the ring of all local forms. -/
 theorem totForm_injective (n : ℕ) (V : X.Opens) : Function.Injective (totForm f n V) :=
-  DirectSum.of_injective (β := gradedForms (deRhamAlgebras f) (op V)) (n : ℤ)
+  DirectSum.of_injective (β := SheafOfModules.gradedForms (deRhamAlgebras f) (op V)) (n : ℤ)
 
 /-- In the ring of all local forms, the wedge product `ω ∧ η` is the product of `ω` and `η`. -/
 theorem totForm_formWedge (p q : ℕ) (V : X.Opens) (ω : Γ(relativeDifferentialForms f (p : ℤ), V))
     (η : Γ(relativeDifferentialForms f (q : ℤ), V)) :
     totForm f (p + q) V (formWedge f p q V ω η) = totForm f p V ω * totForm f q V η :=
-  ofGradedForm_mul (deRhamAlgebras f) (op V) (p : ℤ) (q : ℤ) ω η
+  SheafOfModules.ofGradedForm_mul (deRhamAlgebras f) (op V) (p : ℤ) (q : ℤ) ω η
 
 /-- In the ring of all local forms, the form `r • ω` is the product `totScalar r * ω`. -/
 theorem totForm_smul (n : ℕ) (V : X.Opens) (r : Γ(X, V))
     (ω : Γ(relativeDifferentialForms f (n : ℤ), V)) :
     totForm f n V (r • ω) = totScalar f V r * totForm f n V ω :=
-  (scalarForm_mul (deRhamAlgebras f) (op V) r (n : ℤ) ω).symm
+  (SheafOfModules.scalarForm_mul (deRhamAlgebras f) (op V) r (n : ℤ) ω).symm
 
 /-- In the ring of all local forms, the form `dc ∧ β` is the product `totExact c * β`. -/
 theorem totForm_exactWedge (n : ℕ) (V : X.Opens) (c : Γ(X, V))
     (β : Γ(relativeDifferentialForms f (n : ℤ), V)) :
     totForm f (n + 1) V (exactWedge f n V c β) = totExact f V c * totForm f n V β :=
-  (ofGradedForm_reindexForm (deRhamAlgebras f) (Nat.add_comm 1 n) (op V) _).trans
-    (ofGradedForm_mul (deRhamAlgebras f) (op V) 1 (n : ℤ) _ β)
+  (SheafOfModules.ofGradedForm_reindexForm (deRhamAlgebras f) (Nat.add_comm 1 n) (op V) _).trans
+    (SheafOfModules.ofGradedForm_mul (deRhamAlgebras f) (op V) 1 (n : ℤ) _ β)
 
 /-- A local function commutes with every local form in the ring of all local forms. -/
 theorem totScalar_mul_comm (V : X.Opens) (r : Γ(X, V)) (n : ℕ)
     (ω : Γ(relativeDifferentialForms f (n : ℤ), V)) :
     totScalar f V r * totForm f n V ω = totForm f n V ω * totScalar f V r :=
-  (scalarForm_mul (deRhamAlgebras f) (op V) r (n : ℤ) ω).trans
-    (mul_scalarForm (deRhamAlgebras f) (op V) r (n : ℤ) ω).symm
+  (SheafOfModules.scalarForm_mul (deRhamAlgebras f) (op V) r (n : ℤ) ω).trans
+    (SheafOfModules.mul_scalarForm (deRhamAlgebras f) (op V) r (n : ℤ) ω).symm
 
 /-- A local function commutes with an exact one-form `dc` in the ring of all local forms. -/
 theorem totScalar_mul_totExact_comm (V : X.Opens) (r c : Γ(X, V)) :
     totScalar f V r * totExact f V c = totExact f V c * totScalar f V r :=
-  totScalar_mul_comm V r 1 (exactOne _ (op V) c)
+  totScalar_mul_comm V r 1 (SheafOfModules.exactOne _ (op V) c)
 
 /-- An exact one-form squares to zero: `dc ∧ dc = 0`. -/
 theorem totExact_mul_self (V : X.Opens) (c : Γ(X, V)) :
     totExact f V c * totExact f V c = 0 :=
-  exactForm_mul_self (deRhamAlgebras f) (op V) c
+  SheafOfModules.exactForm_mul_self (deRhamAlgebras f) (op V) c
 
 /-- A form of degree `n` and an exact one-form commute up to the sign `(-1)^n`. -/
 theorem totForm_mul_totExact (n : ℕ) (V : X.Opens) (ω : Γ(relativeDifferentialForms f (n : ℤ), V))
     (c : Γ(X, V)) :
     totForm f n V ω * totExact f V c = (-1 : ℤ) ^ n • (totExact f V c * totForm f n V ω) := by
-  have h := ofGradedForm_mul_comm (deRhamAlgebras f) n 1 (op V) ω (exactOne _ (op V) c)
+  have h := SheafOfModules.ofGradedForm_mul_comm (deRhamAlgebras f) n 1 (op V) ω (SheafOfModules.exactOne _ (op V) c)
   rw [mul_one] at h
   exact h
 
@@ -168,9 +170,9 @@ theorem totForm_deRhamD_smul (n : ℕ) (V : X.Opens) (r : Γ(X, V))
 
 private theorem ofGradedForm_XIsoOfEq_hom {m n : ℕ} (h : m = n) (V : X.Opens)
     (x : ((AlgebraicGeometry.SheafOfModules.deRhamComplex (deRhamAlgebras f)
-      (deRhamDifferential (deRhamAlgebras f))).X m).val.obj (op V)) :
+      (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).X m).val.obj (op V)) :
     totForm f n V (((AlgebraicGeometry.SheafOfModules.deRhamComplex (deRhamAlgebras f)
-      (deRhamDifferential (deRhamAlgebras f))).XIsoOfEq h).hom.val.app (op V) x) =
+      (SheafOfModules.deRhamDifferential (deRhamAlgebras f))).XIsoOfEq h).hom.val.app (op V) x) =
       totForm f m V x := by
   subst h
   rw [HomologicalComplex.XIsoOfEq_rfl]
@@ -185,13 +187,13 @@ theorem totForm_deRhamD_formWedge (p q : ℕ) (V : X.Opens)
       totForm f (p + 1) V (deRhamD f p V ω) * totForm f q V η +
         (-1 : ℤ) ^ p • (totForm f p V ω * totForm f (q + 1) V (deRhamD f q V η)) := by
   have h := congrArg (totForm f (p + q + 1) V)
-    (d_formProduct (deRhamAlgebras f) (deRhamDifferential (deRhamAlgebras f)) p q (op V) ω η)
+    (SheafOfModules.d_formProduct (deRhamAlgebras f) (SheafOfModules.deRhamDifferential (deRhamAlgebras f)) p q (op V) ω η)
   refine h.trans ((map_add (totForm f (p + q + 1) V) _ _).trans ?_)
   refine congrArg₂ (· + ·) ((ofGradedForm_XIsoOfEq_hom _ V _).trans ?_)
     ((map_zsmul (totForm f (p + q + 1) V) _ _).trans
       (congrArg (fun z => (-1 : ℤ) ^ p • z) ((ofGradedForm_XIsoOfEq_hom _ V _).trans ?_)))
-  · exact ofGradedForm_mul (deRhamAlgebras f) (op V) ((p + 1 : ℕ) : ℤ) (q : ℤ) _ η
-  · exact ofGradedForm_mul (deRhamAlgebras f) (op V) (p : ℤ) ((q + 1 : ℕ) : ℤ) ω _
+  · exact SheafOfModules.ofGradedForm_mul (deRhamAlgebras f) (op V) ((p + 1 : ℕ) : ℤ) (q : ℤ) _ η
+  · exact SheafOfModules.ofGradedForm_mul (deRhamAlgebras f) (op V) (p : ℤ) ((q + 1 : ℕ) : ℤ) ω _
 
 /-! ### Linearity, restriction and restriction to a subscheme -/
 
@@ -244,7 +246,7 @@ theorem formWedge_res (p q : ℕ) {V W : X.Opens} (h : W ≤ V)
         ((relativeDifferentialForms f (q : ℤ)).presheaf.map (homOfLE h).op η) :=
   ((deRhamAlgebras f).exterior.mul (p : ℤ) (q : ℤ)).naturality (homOfLE h).op ω η
 
-variable {Z : Scheme.{u}} (i : Z ⟶ X)
+variable {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
 
 /-- **Restriction to a subscheme is multiplicative**: `(ω ∧ η)|_Z = ω|_Z ∧ η|_Z`. -/
 theorem formRes_formWedge (p q : ℕ) (V : X.Opens) (ω : Γ(relativeDifferentialForms f (p : ℤ), V))
@@ -257,3 +259,4 @@ theorem formRes_formWedge (p q : ℕ) (V : X.Opens) (ω : Γ(relativeDifferentia
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -45,9 +45,10 @@ monomorphism, so both hypotheses of that instance are available here without bei
 * [Stacks Project, Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.WeakAssPushforward (IsWeaklyAssociatedPoint
   not_isWeaklyAssociatedPoint_pushforward_of_not_mem_range)
 
@@ -114,7 +115,7 @@ alias isIso_stalkFunctor_map_unit_of_mem := stalk_unit_isIso_of_mem
 complement of an open subscheme is canonically the pushforward of its restriction. -/
 @[stacks 0E9I "canonical sheaf isomorphism", ega "IV 5.10.6" "sufficiency"]
 theorem isIso_unit_restrict_pushforward_of_depth_ge_two
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       let M := TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x
@@ -128,8 +129,8 @@ theorem isIso_unit_restrict_pushforward_of_depth_ge_two
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
   have : ((𝟭 X.Modules).obj F).IsQuasicoherent := by
     simpa using (inferInstance : F.IsQuasicoherent)
-  have : ((𝟭 X.Modules).obj F).IsCoherent := by
-    simpa using (inferInstance : F.IsCoherent)
+  have : (Root.SheafOfModules.IsCoherent ((𝟭 X.Modules).obj F)) := by
+    simpa using (inferInstance : (Root.SheafOfModules.IsCoherent F))
   have : ((Scheme.Modules.restrictFunctor U.ι).obj F).IsQuasicoherent := inferInstance
   have : ((Scheme.Modules.pullback U.ι).obj F).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent (U : Scheme).ringCatSheaf).prop_of_iso
@@ -174,7 +175,7 @@ theorem isIso_unit_restrict_pushforward_of_depth_ge_two
 the open subscheme extends uniquely to a global section. -/
 @[stacks 0E9I "global sections"]
 theorem restriction_bijective_of_depth_ge_two
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent]
+    (X : Scheme.{u}) [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       let M := TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x
@@ -220,3 +221,4 @@ theorem restriction_bijective_of_depth_ge_two
 end AlgebraicGeometry
 
 end
+end Stacks

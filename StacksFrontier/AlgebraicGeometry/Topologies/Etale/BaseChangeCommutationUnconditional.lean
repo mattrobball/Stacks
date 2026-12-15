@@ -17,7 +17,8 @@ are carried there as hypotheses discharged, together with the new results built 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -26,6 +27,7 @@ namespace CategoryTheory
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a cartesian square in a big étale site, restriction to the small étale site of `S'`
 followed by base change along `f` is base change along `f'` followed by restriction to the
@@ -39,3 +41,4 @@ public noncomputable def smallEtaleCartesianIndexIsoGeneral
   smallEtaleCartesianIndexIso B g' f' f g h
 
 end AlgebraicGeometry
+end Stacks

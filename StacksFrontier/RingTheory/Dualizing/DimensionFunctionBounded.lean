@@ -31,7 +31,8 @@ bounded interval. For the dimension function of a dualizing complex, `A` has fin
 
 @[expose] public section
 
-open TopologicalSpace
+namespace Stacks
+open _root_.TopologicalSpace
 
 universe u
 
@@ -120,3 +121,4 @@ theorem exists_bound_dualizingDimensionFunction {A : Type u} [CommRing A] [IsNoe
     (ringKrullDim_lt_top_of_isDualizingComplex hK)
 
 end Dualizing
+end Stacks

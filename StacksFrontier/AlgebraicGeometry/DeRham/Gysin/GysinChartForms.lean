@@ -66,34 +66,34 @@ the square, and the unit of `f^* ⊣ f_*` at an open immersion is the presheaf r
 `Stacks.Tag01XLCoefficientIso.unit_pullbackPushforwardAdjunction_app_app`. -/
 theorem toRestrictForms_app (f : X' ⟶ X) [IsOpenImmersion f] (π : X ⟶ S) (π' : X' ⟶ S')
     (t : S' ⟶ S) (hcomm : f ≫ π = π' ≫ t) (n : ℤ) (U : X.Opens)
-    (ω : Γ(relativeDifferentialForms π n, U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, U)) :
     Scheme.Modules.Hom.app (toRestrictForms f π π' t hcomm n) (f ⁻¹ᵁ U)
-        ((relativeDifferentialForms π n).presheaf.map
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n).presheaf.map
           (homOfLE (f.image_preimage_le U)).op ω)
-      = relativeDifferentialFormsPullback f π π' t hcomm n U ω := by
+      = AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback f π π' t hcomm n U ω := by
   have h : Stacks.Tag01VSPullbackTensor.modulesPullbackUnit f
-        (relativeDifferentialForms π n) U ω =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) U ω =
       Scheme.Modules.Hom.app
-        ((Scheme.Modules.restrictFunctorIsoPullback f).hom.app (relativeDifferentialForms π n))
+        ((Scheme.Modules.restrictFunctorIsoPullback f).hom.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n))
         (f ⁻¹ᵁ U)
-        ((relativeDifferentialForms π n).presheaf.map
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n).presheaf.map
           (homOfLE (f.image_preimage_le U)).op ω) :=
     ConcreteCategory.congr_hom
       (Stacks.Tag01XLCoefficientIso.unit_pullbackPushforwardAdjunction_app_app f
-        (relativeDifferentialForms π n) U) ω
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n) U) ω
   exact congrArg
-    (Scheme.Modules.Hom.app (relativeDifferentialFormsMap f π π' t hcomm n) (f ⁻¹ᵁ U)) h.symm
+    (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap f π π' t hcomm n) (f ⁻¹ᵁ U)) h.symm
 
 /-- **The identification `(Ω^n_{X/S})|_W ≅ Ω^n_{W/S'}` of an open subscheme, on sections**: it
 carries a form to its pullback along the inclusion of the open subscheme. -/
 theorem relativeDifferentialFormsRestrictIsoOfEq_hom_app (π : X ⟶ S) (W : X.Opens)
     {π' : W.toScheme ⟶ S} (hπ' : W.ι ≫ π = π') (n : ℤ) (U : X.Opens)
-    (ω : Γ(relativeDifferentialForms π n, U)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, U)) :
     Scheme.Modules.Hom.app (relativeDifferentialFormsRestrictIsoOfEq π W hπ' n).hom
         (W.ι ⁻¹ᵁ U)
-        ((relativeDifferentialForms π n).presheaf.map
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n).presheaf.map
           (homOfLE (W.ι.image_preimage_le U)).op ω)
-      = relativeDifferentialFormsPullback W.ι π π' (𝟙 S)
+      = AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback W.ι π π' (𝟙 S)
           (by rw [hπ', Category.comp_id]) n U ω :=
   toRestrictForms_app W.ι π π' (𝟙 S) _ n U ω
 
@@ -135,8 +135,8 @@ the restrictions to the chart.** The sectionwise family `Stacks.Gysin.gysinWedge
 `𝒪_X`-homogeneous and compatible with restriction, which is exactly the data
 `Stacks.AlgebraicGeometry.ModuleLimits.homOfRestrictSections` consumes. -/
 def gysinWedgeOnHom (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℤ) :
-    Scheme.Modules.restrict (relativeDifferentialForms π p) W.ι ⟶
-      Scheme.Modules.restrict (relativeDifferentialForms π (p + (c : ℤ))) W.ι :=
+    Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p) W.ι ⟶
+      Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ))) W.ι :=
   homOfRestrictSections W (fun _ hV => gysinWedgeOn π f p hV)
     (fun _ hV => gysinWedgeOn_add π f p hV)
     (fun _ hV => gysinWedgeOn_smul π f p hV)
@@ -147,18 +147,18 @@ def gysinWedgeOnHom (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, 
 @[simp]
 theorem restrictSections_gysinWedgeOnHom (π : X ⟶ S) {W : X.Opens} {c : ℕ}
     (f : Fin c → Γ(X, W)) (p : ℤ) (V : X.Opens) (hV : V ≤ W)
-    (ω : Γ(relativeDifferentialForms π p, V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, V)) :
     restrictSections (gysinWedgeOnHom π f p) V hV ω = gysinWedgeOn π f p hV ω :=
   restrictSections_homOfRestrictSections _ _ _ _ _ V hV ω
 
 /-- The identification `(Ω^n_{X/S})|_W ≅ Ω^n_{W/S}` of an open subscheme over the same base, on
 sections: it carries a form to its pullback along `W.ι`. -/
 theorem relativeDifferentialFormsRestrictIso_hom_app (π : X ⟶ S) (W : X.Opens) (n : ℤ)
-    (U : X.Opens) (ω : Γ(relativeDifferentialForms π n, U)) :
+    (U : X.Opens) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n, U)) :
     Scheme.Modules.Hom.app (relativeDifferentialFormsRestrictIso π W n).hom (W.ι ⁻¹ᵁ U)
-        ((relativeDifferentialForms π n).presheaf.map
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π n).presheaf.map
           (homOfLE (W.ι.image_preimage_le U)).op ω)
-      = relativeDifferentialFormsPullback W.ι π (W.ι ≫ π) (𝟙 S)
+      = AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback W.ι π (W.ι ≫ π) (𝟙 S)
           (Category.comp_id (W.ι ≫ π)).symm n U ω :=
   relativeDifferentialFormsRestrictIsoOfEq_hom_app π W rfl n U ω
 
@@ -178,14 +178,14 @@ the equation wedge of the chart's own global equations. This is
 `Stacks.Gysin.relativeDifferentialFormsPullback_gysinWedgeOn` at the open immersion `W.ι`. -/
 theorem gysinWedgeHom_app_relativeDifferentialFormsRestrictIso (π : X ⟶ S) (W : X.Opens)
     {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℤ) (U : X.Opens) (hU : U ≤ W)
-    (ω : Γ(relativeDifferentialForms π p, U)) :
-    Scheme.Modules.Hom.app (gysinWedgeHom (W.ι ≫ π) (restrictEquations W f) p) (W.ι ⁻¹ᵁ U)
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p, U)) :
+    Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.gysinWedgeHom (W.ι ≫ π) (restrictEquations W f) p) (W.ι ⁻¹ᵁ U)
         (Scheme.Modules.Hom.app (relativeDifferentialFormsRestrictIso π W p).hom (W.ι ⁻¹ᵁ U)
-          ((relativeDifferentialForms π p).presheaf.map
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π p).presheaf.map
             (homOfLE (W.ι.image_preimage_le U)).op ω))
       = Scheme.Modules.Hom.app
           (relativeDifferentialFormsRestrictIso π W (p + (c : ℤ))).hom (W.ι ⁻¹ᵁ U)
-          ((relativeDifferentialForms π (p + (c : ℤ))).presheaf.map
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p + (c : ℤ))).presheaf.map
             (homOfLE (W.ι.image_preimage_le U)).op (gysinWedgeOn π f p hU ω)) := by
   rw [relativeDifferentialFormsRestrictIso_hom_app, relativeDifferentialFormsRestrictIso_hom_app,
     ← gysinWedgeOn_restrict π f p hU ω,
@@ -197,7 +197,7 @@ theorem gysinWedgeHom_app_relativeDifferentialFormsRestrictIso (π : X ⟶ S) (W
   exact congrArg
     (fun g : Fin c → Γ(W.toScheme, W.ι ⁻¹ᵁ U) =>
       gysinWedgeOn (W.ι ≫ π) g p (le_refl (W.ι ⁻¹ᵁ U))
-        (relativeDifferentialFormsPullback W.ι π (W.ι ≫ π) (𝟙 S)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback W.ι π (W.ι ≫ π) (𝟙 S)
           (Category.comp_id (W.ι ≫ π)).symm p U ω))
     (funext fun j => (app_ι_restrict_eq W f hU j).symm)
 

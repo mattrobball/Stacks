@@ -70,6 +70,7 @@ diagonal, the faces and the level map; `System.isUnital_iff`, `System.isCocycle_
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -79,8 +80,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite
+open scoped _root_.TensorProduct
 
 universe u v₁ u₁ w w' w''
 
@@ -1195,3 +1196,5 @@ end Stratification
 end StratifiedDescent
 
 end Crystalline
+end
+end Stacks

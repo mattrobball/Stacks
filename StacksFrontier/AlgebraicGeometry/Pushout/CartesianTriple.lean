@@ -55,13 +55,15 @@ of a cartesian triple.
 * [Stacks Project, Tag 0ECL](https://stacks.math.columbia.edu/tag/0ECL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}}
 
@@ -122,11 +124,11 @@ end CartesianTripleHom
 
 /-- The cartesian diagrams over a pushout situation whose three vertical morphisms are flat. -/
 abbrev FlatCartesianTriple (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :=
-  {d : CartesianDiagram s // Flat d.f ∧ Flat d.g ∧ Flat d.h}
+  {d : CartesianDiagram s // AlgebraicGeometry.Flat d.f ∧ AlgebraicGeometry.Flat d.g ∧ AlgebraicGeometry.Flat d.h}
 
 /-- The cartesian diagrams over a pushout situation whose three vertical morphisms are étale. -/
 abbrev EtaleCartesianTriple (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :=
-  {d : CartesianDiagram s // Etale d.f ∧ Etale d.g ∧ Etale d.h}
+  {d : CartesianDiagram s // AlgebraicGeometry.Etale d.f ∧ AlgebraicGeometry.Etale d.g ∧ AlgebraicGeometry.Etale d.h}
 
 /-- The category of flat cartesian triples, whose morphisms are the morphisms
 `AlgebraicGeometry.CartesianTripleHom` of the underlying cartesian diagrams. -/
@@ -159,12 +161,12 @@ instance (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
 /-- Being flat, separated and locally quasi-finite over the pushout `Y ⨿_Z X`. -/
 def flatSchemesOverProperty (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     ObjectProperty (Over (pushoutScheme s)) := fun W ↦
-  Flat W.hom ∧ IsSeparated W.hom ∧ LocallyOfFiniteType W.hom ∧ LocallyQuasiFinite W.hom
+  AlgebraicGeometry.Flat W.hom ∧ AlgebraicGeometry.IsSeparated W.hom ∧ AlgebraicGeometry.LocallyOfFiniteType W.hom ∧ AlgebraicGeometry.LocallyQuasiFinite W.hom
 
 /-- Being étale, separated and locally quasi-finite over the pushout `Y ⨿_Z X`. -/
 def etaleSchemesOverProperty (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     ObjectProperty (Over (pushoutScheme s)) := fun W ↦
-  Etale W.hom ∧ IsSeparated W.hom ∧ LocallyOfFiniteType W.hom ∧ LocallyQuasiFinite W.hom
+  AlgebraicGeometry.Etale W.hom ∧ AlgebraicGeometry.IsSeparated W.hom ∧ AlgebraicGeometry.LocallyOfFiniteType W.hom ∧ AlgebraicGeometry.LocallyQuasiFinite W.hom
 
 /-- The schemes over the pushout `Y ⨿_Z X` which are flat, separated and locally quasi-finite
 over it. -/
@@ -325,3 +327,4 @@ noncomputable def etaleTripleToOver (s : PushoutAlongClosedImmersionAndIntegralS
 end AlgebraicGeometry
 
 end
+end Stacks

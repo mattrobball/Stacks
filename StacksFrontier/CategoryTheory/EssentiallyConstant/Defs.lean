@@ -41,37 +41,39 @@ functor `M : I ⥤ 𝒞` and a *directed inverse system* is a functor `M : Iᵒ�
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite EssentiallyConstantInd
+open _root_.CategoryTheory.Limits Opposite EssentiallyConstantInd
 
 universe v u v' u'
 
 section Diagram
 
-variable {J : Type u} [Category.{v} J] {C : Type u'} [Category.{v'} C]
+variable {J : Type u} [CategoryTheory.Category.{v} J] {C : Type u'} [CategoryTheory.Category.{v'} C]
 
 /-- A diagram over a filtered category which is eventually constant from `i₀` (all transition
 morphisms out of `i₀` are isomorphisms) is an essentially constant diagram. -/
-theorem isEssentiallyConstantInd_of_isEventuallyConstantFrom [IsFiltered J] {M : J ⥤ C} {i₀ : J}
+theorem isEssentiallyConstantInd_of_isEventuallyConstantFrom [CategoryTheory.IsFiltered J] {M : J ⥤ C} {i₀ : J}
     (h : M.IsEventuallyConstantFrom i₀) : IsEssentiallyConstantInd M :=
   ⟨Cocone.mk (M.obj i₀) h.cocone.ι, i₀, 𝟙 _, by simp, fun j =>
-    ⟨IsFiltered.max i₀ j, IsFiltered.leftToMax i₀ j, IsFiltered.rightToMax i₀ j, by
-      simp [Functor.IsEventuallyConstantFrom.coconeιApp]⟩⟩
+    ⟨CategoryTheory.IsFiltered.max i₀ j, CategoryTheory.IsFiltered.leftToMax i₀ j, CategoryTheory.IsFiltered.rightToMax i₀ j, by
+      simp [CategoryTheory.Functor.IsEventuallyConstantFrom.coconeιApp]⟩⟩
 
 /-- A diagram over a cofiltered category which is eventually constant to `i₀` is essentially
 constant as a pro-object, i.e. its opposite diagram is an essentially constant diagram. -/
-theorem isEssentiallyConstantInd_op_of_isEventuallyConstantTo [IsCofiltered J] {M : J ⥤ C} {i₀ : J}
+theorem isEssentiallyConstantInd_op_of_isEventuallyConstantTo [CategoryTheory.IsCofiltered J] {M : J ⥤ C} {i₀ : J}
     (h : M.IsEventuallyConstantTo i₀) : IsEssentiallyConstantInd M.op :=
   isEssentiallyConstantInd_of_isEventuallyConstantFrom (i₀ := op i₀) fun {_} f =>
     have := h f.unop
-    inferInstanceAs (IsIso (M.map f.unop).op)
+    inferInstanceAs (CategoryTheory.IsIso (M.map f.unop).op)
 
 end Diagram
 
 section System
 
-variable {I : Type u} [Preorder I] [IsDirectedOrder I] [Nonempty I] {C : Type u'} [Category.{v'} C]
+variable {I : Type u} [Preorder I] [IsDirectedOrder I] [Nonempty I] {C : Type u'} [CategoryTheory.Category.{v'} C]
 
 /-- A directed system `(M_i, f_ii')`, i.e. a functor `M : I ⥤ 𝒞` on a directed set, is an
 *essentially constant system* when the diagram `M` is essentially constant. -/
@@ -117,3 +119,4 @@ theorem IsEssentiallyConstantInverseSystem.hasLimit {M : Iᵒᵖ ⥤ C}
 end System
 
 end CategoryTheory
+end Stacks

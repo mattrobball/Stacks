@@ -174,7 +174,7 @@ public def PsiChart
   ∀ (U : S.Opens) (hU : IsAffineOpen U) (n : ℕ) (a : A.sectionPieces U n),
     letI := D.chart_isOpenImmersion U hU
     D.mapSection U hU (n : ℤ) ⊤
-      (degreeSection (A.grading U) n
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading U) n
         ⟨DirectSum.of (A.sectionPieces U) n a, A.of_mem_grading U a⟩) =
       (D.chart_range U hU).symm ▸ ((psi n).val.app (op U) a)
 
@@ -200,12 +200,12 @@ public theorem psi_one_affine (hD : IsGradedChartIso D) (hpsi : PsiChart D psi) 
       algebra.one.eval (op ((relativeProj A).toBase ⁻¹ᵁ U)) := by
   let := D.chart_isOpenImmersion U hU
   have h1 : HEq (D.mapSection U hU ((0 : ℕ) : ℤ) ⊤
-      (degreeSection (A.grading U) 0
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading U) 0
         ⟨DirectSum.of (A.sectionPieces U) 0 (A.one U), A.of_mem_grading U (A.one U)⟩))
       ((psi 0).val.app (op U) (A.one U)) :=
     heq_of_eq_eqRec_symm (D.chart_range U hU) (hpsi U hU 0 (A.one U))
   have h2 : D.mapSection U hU ((0 : ℕ) : ℤ) ⊤
-      (degreeSection (A.grading U) 0
+      (ProjectiveSpectrum.Proj.degreeSection (A.grading U) 0
         ⟨DirectSum.of (A.sectionPieces U) 0 (A.one U), A.of_mem_grading U (A.one U)⟩) =
       algebra.one.eval (op ((relativeProj A).chart U hU ''ᵁ ⊤)) := by
     refine Eq.trans ?_ (hD.2 U hU ⊤)
@@ -258,7 +258,7 @@ public theorem psi_mul_affine (hD : IsGradedChartIso D) (hpsi : PsiChart D psi) 
   refine Eq.trans ?_ (hD.1 U hU (n : ℤ) (m : ℤ) ⊤ _ _)
   refine congrArg (D.mapSection U hU ((n : ℤ) + (m : ℤ)) ⊤) ?_
   refine Eq.trans ?_ (absoluteTwistProduct_degreeSection (A.grading U) n m _ _).symm
-  exact congrArg (degreeSection (A.grading U) (n + m))
+  exact congrArg (ProjectiveSpectrum.Proj.degreeSection (A.grading U) (n + m))
     (Subtype.ext (DirectSum.of_mul_of a b).symm)
 
 /-- **The section map preserves the product**, over every open of the base and in every pair of

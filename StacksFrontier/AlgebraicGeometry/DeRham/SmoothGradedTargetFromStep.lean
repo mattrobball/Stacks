@@ -34,7 +34,7 @@ that read into `Ω^n_{X/S}/F^{k+1}Ω^n_{X/S}` it is the summand followed by the 
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRhamDirectImage
 open Stacks.Sheaves.RingedSpaceCotangent (baseStructureMap)
 

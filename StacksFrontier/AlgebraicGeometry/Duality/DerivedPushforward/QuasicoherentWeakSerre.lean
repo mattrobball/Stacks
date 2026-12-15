@@ -79,7 +79,7 @@ direct-sum and Brown-representability statements about `D_QCoh(𝒪_X)` have con
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -114,7 +114,7 @@ theorem isQuasicoherent_X₂_of_shortExact_of_isoSpec {Y : Scheme.{u}} {R : Comm
     S.X₂.IsQuasicoherent := by
   obtain ⟨hS', h₁', h₃'⟩ := shortExact_map_restrictFunctor_isQuasicoherent e.inv hS h₁ h₃
   have key : ((Scheme.Modules.restrictFunctor e.inv).obj S.X₂).IsQuasicoherent :=
-    _root_.AlgebraicGeometry.isQuasicoherent_X₂_of_shortExact R (S := S.map _) hS'
+    AlgebraicGeometry.isQuasicoherent_X₂_of_shortExact R (S := S.map _) hS'
   have iso : ((Scheme.Modules.restrictFunctor e.inv).obj S.X₂).restrict e.hom ≅ S.X₂ :=
     ((Scheme.Modules.restrictFunctorComp e.hom e.inv).app S.X₂).symm ≪≫
       (Scheme.Modules.restrictFunctorCongr e.hom_inv_id).app S.X₂ ≪≫
@@ -156,7 +156,7 @@ instance isQuasicoherent_isClosedUnderExtensions :
 /-- **Quasi-coherent modules on a scheme form a weak Serre subcategory**: they contain zero, are
 closed under isomorphisms, and are closed under kernels, cokernels and extensions. -/
 instance isQuasicoherent_isWeakSerreClass :
-    (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherent X.ringCatSheaf)) where
 
 /-- The five-term formulation of `isQuasicoherent_isWeakSerreClass`: in an exact sequence
 `M₀ → M₁ → M₂ → M₃ → M₄` of `𝒪_X`-modules with the four outer terms quasi-coherent, the middle
@@ -164,10 +164,10 @@ term is quasi-coherent. -/
 theorem isQuasicoherent_isWeakSerre :
     WeakSerre.IsWeakSerre (SheafOfModules.isQuasicoherent X.ringCatSheaf) := by
   refine ⟨inferInstance,
-    (SheafOfModules.isQuasicoherent X.ringCatSheaf).exists_prop_of_isWeakSerreClass,
+    (CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass (SheafOfModules.isQuasicoherent X.ringCatSheaf)),
     fun E h₀ h₁ h₃ h₄ => ?_⟩
-  exact prop_mid_of_exact₄
-    ((SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_obj₂_of_exact)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+    ((CategoryTheory.ObjectProperty.prop_obj₂_of_exact (SheafOfModules.isQuasicoherent X.ringCatSheaf)))
     E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄
 
 /-- `D_QCoh(𝒪_X)`, the complexes of `𝒪_X`-modules with quasi-coherent cohomology, is a strictly

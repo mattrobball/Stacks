@@ -81,20 +81,22 @@ of those functors on the test schemes over `B`.
 * [Stacks Project, Tag 082M](https://stacks.math.columbia.edu/tag/082M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Quotients read on their quotient module -/
 
@@ -103,9 +105,9 @@ subobject of `F_T` recording a quotient: quasi-coherence, flatness over the test
 presentation, and support proper over the test scheme. -/
 def QuotSituation.IsQuotModule (D : QuotSituation B S hS) (T : SchemesOver D.Y)
     (Q : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) : Prop :=
-  Q.IsQuasicoherentOnSite ∧
+  (SheafOfModules.IsQuasicoherentOnSite Q) ∧
     IsFlatOver B S hS (D.space T).property (D.projection T).hom Q ∧
-      Q.IsFinitePresentationOnSite ∧ D.IsProperlySupportedOver T Q
+      (SheafOfModules.IsFinitePresentationOnSite Q) ∧ D.IsProperlySupportedOver T Q
 
 /-- A subobject of `F_T` lies in `Quot_{F/X/B}(T)` exactly when the quotient of `F_T` by it
 satisfies the four conditions of Stacks 09TR. -/
@@ -130,7 +132,7 @@ spaces which are separated and of finite presentation over an algebraic space `B
 a quasi-coherent `𝒪_X`-module `F`: the data along which the direct image induces a morphism
 `Quot_{F/X/B} ⟶ Quot_{π_*F/Y/B}`. -/
 @[stacks 0DP1 "the standing data"]
-structure QuotPushforwardSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure QuotPushforwardSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The base algebraic space over which the two spaces live. -/
   base : AlgebraicSpaces B S hS
   /-- The source of the morphism, the space the module lives on. -/
@@ -148,7 +150,7 @@ structure QuotPushforwardSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
   /-- The module on the source. -/
   F : Modules.{u, u} B S hS X.obj X.property
   /-- It is quasi-coherent (Stacks 03G9). -/
-  quasicoherent : F.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- The morphism is affine. -/
   affine : IsAffineHom B S hS π.hom
   /-- The morphism is quasi-finite. -/
@@ -190,7 +192,7 @@ The hypothesis is the scheme-target case of that tag, which is what
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isAffineHom` reduces it to. -/
 theorem isQuasicoherentOnSite_pushforwardModule
     (h : SchemeTargetAffinePushforwardQuasicoherent B S hS) :
-    D.pushforwardModule.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite D.pushforwardModule) :=
   isQuasicoherentOnSite_modulePushforward_of_isAffineHom B S hS h D.π D.affine D.F D.quasicoherent
 
 /-- The quotient situation `G/Y/B` of Stacks 09TR for the direct image `G = π_*F`, whose Quot
@@ -271,15 +273,15 @@ def pushforwardQuotient (h : SchemeTargetAffinePushforwardQuasicoherent B S hS)
     (c : PushforwardComparison D) (T : SchemesOver D.base)
     (K : Subobject (D.sourceSituation.baseChangeModule T)) :
     Subobject ((D.targetSituation h).baseChangeModule T) :=
-  Functor.conjSubobject (c.iso T) K
+  CategoryTheory.Functor.conjSubobject (c.iso T) K
 
 /-- The projection of `G_T` onto the direct image of a quotient of `F_T` is an epimorphism, so
 the direct image of a quotient really is a quotient. -/
 theorem epi_conjQuotientProjection_pushforward (c : PushforwardComparison D)
     (T : SchemesOver D.base) (K : Subobject (D.sourceSituation.baseChangeModule T)) :
-    Epi (Functor.conjQuotientProjection (c.iso T) K) :=
+    Epi (CategoryTheory.Functor.conjQuotientProjection (c.iso T) K) :=
   have := c.preservesEpimorphisms T
-  Functor.epi_conjQuotientProjection _ _
+  CategoryTheory.Functor.epi_conjQuotientProjection _ _
 
 attribute [local instance]
   AlgebraicGeometry.Space.QuotPushforwardSituation.epi_conjQuotientProjection_pushforward
@@ -293,7 +295,7 @@ def pushforwardQuotientCokernelIso (h : SchemeTargetAffinePushforwardQuasicohere
       (modulePushforward B S hS (D.baseChangeOfMap T)).obj
         (D.sourceSituation.quotientModule T K) :=
   have := c.preservesEpimorphisms T
-  Functor.conjSubobjectCokernelIso (c.iso T) K
+  CategoryTheory.Functor.conjSubobjectCokernelIso (c.iso T) K
 
 /-! ### The inputs the morphism of Quot functors is built from -/
 
@@ -362,3 +364,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

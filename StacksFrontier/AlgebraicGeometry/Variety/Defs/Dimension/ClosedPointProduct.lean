@@ -50,24 +50,26 @@ statement is a sum of two copies rather than a product with `2`.
 * [Stacks Project, Tag 0DS9](https://stacks.math.columbia.edu/tag/0DS9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}}
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- At a closed point of a fibre, the local dimension of the fibre as a space is the dimension of
 its local ring. -/
-private theorem topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (x : X) (hcl : IsClosed ({f.asFiber x} : Set (f.fiber (f x)))) :
+private theorem topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hcl : IsClosed ({f.asFiber x} : Set (f.fiber (f x)))) :
     topologicalKrullDimAt ↥(f.fiber (f x)) (f.asFiber x) =
       ringKrullDim ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) := by
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-    change LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (f x)))
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField (f x)))
     infer_instance
   exact topologicalKrullDimAt_eq_krullDimOfRing_stalk ↥(S.residueField (f x))
     (f.fiber (f x)) (f.fiberToSpecResidueField (f x)) _ hcl
@@ -79,61 +81,61 @@ The closedness hypotheses cannot be dropped: base change `A¹_k ⟶ Spec k` alon
 with `L` algebraically closed containing an element transcendental over `k`, and take the
 `L`-point of `A¹_L` at that element; it is a closed point, with a one-dimensional local ring,
 whose image in `A¹_k` is the generic point, with a zero-dimensional one. -/
-theorem ringKrullDim_stalk_fiber_eq_of_isPullback_of_isClosed {X' X S' S : Scheme.{u}}
+theorem ringKrullDim_stalk_fiber_eq_of_isPullback_of_isClosed {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} {f : X ⟶ S} {g : S' ⟶ S}
-    (hsq : IsPullback g' f' f g) [LocallyOfFiniteType f] (x' : X')
+    (hsq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] (x' : X')
     (hcl' : IsClosed ({f'.asFiber x'} : Set (f'.fiber (f' x'))))
     (hcl : IsClosed ({f.asFiber (g' x')} : Set (f.fiber (f (g' x'))))) :
     ringKrullDim ((f'.fiber (f' x')).presheaf.stalk (f'.asFiber x')) =
       ringKrullDim ((f.fiber (f (g' x'))).presheaf.stalk (f.asFiber (g' x'))) := by
-  have : LocallyOfFiniteType f' :=
-    locallyOfFiniteType_isStableUnderBaseChange.of_isPullback hsq ‹_›
+  have : AlgebraicGeometry.LocallyOfFiniteType f' :=
+    AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback hsq ‹_›
   rw [← topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk f' x' hcl',
     ← topologicalKrullDimAt_fiber_eq_ringKrullDim_stalk f (g' x') hcl,
     topologicalKrullDimAt_fiber_eq_of_isPullback hsq x']
 
 /-- **A point of a product lying over two closed points is itself closed.** -/
 theorem isClosed_singleton_pullback_of_isClosed (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (z : ↑(pullback f g))
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (z : ↑(Limits.pullback f g))
     (hx : IsClosed ({(pullback.fst f g) z} : Set X))
     (hy : IsClosed ({(pullback.snd f g) z} : Set Y)) :
-    IsClosed ({z} : Set ↑(pullback f g)) := by
-  let : MorphismProperty.IsStableUnderComposition @IsClosedImmersion :=
+    IsClosed ({z} : Set ↑(Limits.pullback f g)) := by
+  let : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsClosedImmersion :=
     ⟨fun _ _ hp hq => have := hp; have := hq; inferInstance⟩
-  have hix : IsClosedImmersion (X.fromSpecResidueField ((pullback.fst f g) z)) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hx
-  have hiy : IsClosedImmersion (Y.fromSpecResidueField ((pullback.snd f g) z)) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hy
-  have hafin : IsFinite (X.fromSpecResidueField ((pullback.fst f g) z) ≫ f) :=
-    isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance
-  have hart : IsLocallyArtinian
-      (pullback (X.fromSpecResidueField ((pullback.fst f g) z) ≫ f)
+  have hix : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField ((pullback.fst f g) z)) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
+  have hiy : AlgebraicGeometry.IsClosedImmersion (Y.fromSpecResidueField ((pullback.snd f g) z)) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hy
+  have hafin : AlgebraicGeometry.IsFinite (X.fromSpecResidueField ((pullback.fst f g) z) ≫ f) :=
+    AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance
+  have hart : AlgebraicGeometry.IsLocallyArtinian
+      (Limits.pullback (X.fromSpecResidueField ((pullback.fst f g) z) ≫ f)
         (Y.fromSpecResidueField ((pullback.snd f g) z) ≫ g)) :=
-    IsLocallyArtinian.of_locallyQuasiFinite (pullback.snd _ _)
+    AlgebraicGeometry.IsLocallyArtinian.of_locallyQuasiFinite (pullback.snd _ _)
   let m := pullback.map (X.fromSpecResidueField ((pullback.fst f g) z) ≫ f)
     (Y.fromSpecResidueField ((pullback.snd f g) z) ≫ g) f g
     (X.fromSpecResidueField ((pullback.fst f g) z))
     (Y.fromSpecResidueField ((pullback.snd f g) z)) (𝟙 _)
     ((Category.comp_id _).trans rfl) ((Category.comp_id _).trans rfl)
-  have hui : IsClosedImmersion m := MorphismProperty.pullbackMap hix hiy rfl rfl
+  have hui : AlgebraicGeometry.IsClosedImmersion m := MorphismProperty.pullbackMap hix hiy rfl rfl
   obtain ⟨w, hw⟩ : z ∈ Set.range m := by
-    rw [Scheme.Pullback.range_map]
-    simp [Scheme.range_fromSpecResidueField]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
+    simp [AlgebraicGeometry.Scheme.range_fromSpecResidueField]
   rw [← hw, ← Set.image_singleton]
   exact hui.isClosedEmbedding.isClosedMap _ (isClosed_discrete _)
 
 /-- **The dimension of the local ring of a product at a point over two closed points** is the
 sum of the dimensions of the local rings of the two factors. -/
 theorem ringKrullDim_stalk_pullback_of_isClosed (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [LocallyOfFiniteType g] (z : ↑(pullback f g))
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (z : ↑(Limits.pullback f g))
     (hx : IsClosed ({(pullback.fst f g) z} : Set X))
     (hy : IsClosed ({(pullback.snd f g) z} : Set Y)) :
-    ringKrullDim ((pullback f g).presheaf.stalk z) =
+    ringKrullDim ((Limits.pullback f g).presheaf.stalk z) =
       ringKrullDim (X.presheaf.stalk ((pullback.fst f g) z)) +
         ringKrullDim (Y.presheaf.stalk ((pullback.snd f g) z)) := by
-  rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k (pullback f g)
+  rw [← topologicalKrullDimAt_eq_krullDimOfRing_stalk k (Limits.pullback f g)
       (pullback.snd f g ≫ g) z (isClosed_singleton_pullback_of_isClosed k f g z hx hy),
     ← topologicalKrullDimAt_eq_krullDimOfRing_stalk k X f _ hx,
     ← topologicalKrullDimAt_eq_krullDimOfRing_stalk k Y g _ hy]
@@ -143,13 +145,14 @@ theorem ringKrullDim_stalk_pullback_of_isClosed (k : Type u) [Field k]
 twice is `2 dim(𝒪_{X, x})`**, written as a sum of two copies because `ringKrullDim` is valued
 in `WithBot ℕ∞`. -/
 theorem ringKrullDim_stalk_pullback_self_of_isClosed (k : Type u) [Field k]
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (z : ↑(pullback f f)) (x : X)
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (z : ↑(Limits.pullback f f)) (x : X)
     (hfst : (pullback.fst f f) z = x) (hsnd : (pullback.snd f f) z = x)
     (hx : IsClosed ({x} : Set X)) :
-    ringKrullDim ((pullback f f).presheaf.stalk z) =
+    ringKrullDim ((Limits.pullback f f).presheaf.stalk z) =
       ringKrullDim (X.presheaf.stalk x) + ringKrullDim (X.presheaf.stalk x) := by
   rw [ringKrullDim_stalk_pullback_of_isClosed k f f z (hfst ▸ hx) (hsnd ▸ hx), hfst, hsnd]
 
 end AlgebraicGeometry
 
 end
+end Stacks

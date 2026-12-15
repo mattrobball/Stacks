@@ -79,17 +79,17 @@ Stacks 0D6H for a change of topology. Its effect on `H^m` is the map
 `H^m_{τ'}(X, L) ⟶ H^m_τ(X, ε_X^{-1}L)` compared by Stacks 0EZB. -/
 def derivedCohomologyComparison (S : CohomologyComparison C) (X : C) :
     (globalSectionsOver S.coarseCoverage.toGrothendieck X).rightDerivedFunctorPlus ⟶
-      (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X)) ⋙
         (globalSectionsOver S.fineCoverage.toGrothendieck X).rightDerivedFunctorPlus :=
   Functor.whiskerRight (derivedComparisonUnit S X)
       (globalSectionsOver S.coarseCoverage.toGrothendieck X).rightDerivedFunctorPlus ≫
     (Functor.associator
-      (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X))
       (abelianComparisonPushforward S.fineCoverage S.coarseCoverage
         S.coarse_le_fine X).rightDerivedFunctorPlus
       (globalSectionsOver S.coarseCoverage.toGrothendieck X).rightDerivedFunctorPlus).hom ≫
     Functor.whiskerLeft
-      (abelianComparisonPullback S.fineCoverage S.coarseCoverage X).mapDerivedCategoryPlus
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianComparisonPullback S.fineCoverage S.coarseCoverage X))
       (derivedGlobalSectionsComparisonPlusIso S X).hom
 
 /-- **The comparison on cohomology is invertible at an object where the derived unit

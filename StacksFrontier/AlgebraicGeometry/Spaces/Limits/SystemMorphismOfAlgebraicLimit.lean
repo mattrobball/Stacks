@@ -42,20 +42,22 @@ The forms carrying the bound `#I < B.cutoff.ord.cof` are
 * [Stacks Project, Tag 0CPA](https://stacks.math.columbia.edu/tag/0CPA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace GoodDiagram
 
 section SystemMorphisms
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pX : X ⟶ D.limitCone.pt}
     {pY : Y ⟶ D.limitCone.pt}
@@ -230,3 +232,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

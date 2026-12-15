@@ -62,6 +62,7 @@ properties are assembled below from those of the two factors.
 
 public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry
 
@@ -83,6 +84,7 @@ add_to_ega "IV 1.2.3" AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace
 add_to_ega "IV 1.2.6" "special case" AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type*} [Category C] [HasTerminal C]
 
@@ -103,7 +105,7 @@ morphism `f : X ⟶ Y` lies in `P` if and only if `X ⟶ ⊤_ C` does. -/
 theorem terminal_from_iff (P : MorphismProperty C) [P.IsStableUnderComposition]
     [P.HasOfPostcompProperty P] {X Y : C} (f : X ⟶ Y) (hY : P (terminal.from Y)) :
     P f ↔ P (terminal.from X) :=
-  ⟨fun hf ↦ P.terminal_from_of_comp f hf hY, fun hX ↦ P.of_terminal_from f hX hY⟩
+  ⟨fun hf ↦ (MorphismProperty.terminal_from_of_comp P f hf hY), fun hX ↦ (MorphismProperty.of_terminal_from P f hX hY)⟩
 
 /-- For `P` stable under composition and base change and cancelling on the left, if each of
 `X ⟶ ⊤_ C`, `Y ⟶ ⊤_ C` and `Z ⟶ ⊤_ C` lies in `P`, then so does `X ×_Y Z ⟶ ⊤_ C`. -/
@@ -112,8 +114,8 @@ theorem terminal_from_pullback (P : MorphismProperty C) [P.IsStableUnderComposit
     {X Y Z : C} (f : X ⟶ Y) (g : Z ⟶ Y) [HasPullback f g]
     (hX : P (terminal.from X)) (hY : P (terminal.from Y)) (hZ : P (terminal.from Z)) :
     P (terminal.from (pullback f g)) :=
-  P.terminal_from_of_comp (pullback.snd f g)
-    (MorphismProperty.pullback_snd f g (P.of_terminal_from f hX hY)) hZ
+  (MorphismProperty.terminal_from_of_comp P (pullback.snd f g)
+    (MorphismProperty.pullback_snd f g ((MorphismProperty.of_terminal_from P f hX hY))) hZ)
 
 end CategoryTheory.MorphismProperty
 
@@ -195,7 +197,7 @@ is the converse that uses `Y.IsSeparated`. -/
 theorem isSeparated_iff_scheme_isSeparated (f : X ⟶ Y) [Y.IsSeparated] :
     IsSeparated f ↔ X.IsSeparated := by
   rw [Scheme.isSeparated_iff]
-  exact MorphismProperty.terminal_from_iff @IsSeparated f ((Scheme.isSeparated_iff Y).1 ‹_›)
+  exact CategoryTheory.MorphismProperty.terminal_from_iff @IsSeparated f ((Scheme.isSeparated_iff Y).1 ‹_›)
 
 /-- A morphism to a quasi-compact quasi-separated scheme is quasi-compact and quasi-separated if
 and only if its source is a quasi-compact quasi-separated scheme. -/
@@ -223,7 +225,7 @@ theorem quasiSeparatedSpace_pullback (f : X ⟶ Y) (g : Z ⟶ Y)
     [QuasiSeparatedSpace X] [QuasiSeparatedSpace Y] [QuasiSeparatedSpace Z] :
     QuasiSeparatedSpace ↑(pullback f g) :=
   (quasiSeparatedSpace_iff_quasiSeparated _).2 <|
-    MorphismProperty.terminal_from_pullback @QuasiSeparated f g
+    CategoryTheory.MorphismProperty.terminal_from_pullback @QuasiSeparated f g
       ((quasiSeparatedSpace_iff_quasiSeparated X).1 ‹_›)
       ((quasiSeparatedSpace_iff_quasiSeparated Y).1 ‹_›)
       ((quasiSeparatedSpace_iff_quasiSeparated Z).1 ‹_›)
@@ -233,7 +235,7 @@ theorem quasiSeparatedSpace_pullback (f : X ⟶ Y) (g : Z ⟶ Y)
 theorem isSeparated_pullback (f : X ⟶ Y) (g : Z ⟶ Y)
     [X.IsSeparated] [Y.IsSeparated] [Z.IsSeparated] : (pullback f g).IsSeparated :=
   (Scheme.isSeparated_iff _).2 <|
-    MorphismProperty.terminal_from_pullback @IsSeparated f g
+    CategoryTheory.MorphismProperty.terminal_from_pullback @IsSeparated f g
       ((Scheme.isSeparated_iff X).1 ‹_›) ((Scheme.isSeparated_iff Y).1 ‹_›)
       ((Scheme.isSeparated_iff Z).1 ‹_›)
 
@@ -264,3 +266,4 @@ theorem compactSpace_and_isSeparated_pullback (f : X ⟶ Y) (g : Z ⟶ Y)
   ⟨compactSpace_pullback f g, isSeparated_pullback f g⟩
 
 end AlgebraicGeometry
+end Stacks

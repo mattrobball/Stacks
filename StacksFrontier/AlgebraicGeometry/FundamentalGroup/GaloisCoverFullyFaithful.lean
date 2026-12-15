@@ -25,14 +25,16 @@ comparison map of `Z`, and a fully faithful functor reflects isomorphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Galois structures extend along fully faithful base change.** -/
-theorem exists_finiteEtaleGaloisCover_of_fullyFaithful {S T : Scheme.{u}} (q : T ⟶ S)
+theorem exists_finiteEtaleGaloisCover_of_fullyFaithful {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S)
     (hff : (finiteEtaleBaseChange q).FullyFaithful)
     (G : Type v) [Group G] [Finite G] (Y : FiniteEtaleOver S) (hY : ConnectedSpace Y.left)
     (Z : FiniteEtaleGaloisCover T G) (e : (finiteEtaleBaseChange q).obj Y ≅ Z.obj) :
@@ -82,8 +84,8 @@ theorem exists_finiteEtaleGaloisCover_of_fullyFaithful {S T : Scheme.{u}} (q : T
           congrArg (e.inv.left ≫ ·) h3
       _ = (e.inv.left ≫ pullback.fst Y.hom q) ≫ (act g).asIso.hom.left :=
           (Category.assoc _ _ _).symm
-  have : IsFinite Y.hom := Y.prop.1
-  have : Etale Y.hom := Y.prop.2
+  have : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   let A : FiniteEtaleOver S := MorphismProperty.Over.mk ⊤ (Limits.Sigma.desc fun _ : G ↦ Y.hom)
     (Stacks.FundamentalGroup.finiteEtale_sigmaDesc fun _ ↦ Y.prop)
   let B : FiniteEtaleOver S := MorphismProperty.Over.mk ⊤ (pullback.fst Y.hom Y.hom ≫ Y.hom)
@@ -106,3 +108,4 @@ theorem exists_finiteEtaleGaloisCover_of_fullyFaithful {S T : Scheme.{u}} (q : T
   exact ⟨{ obj := Y, connected := hY, action := act, comparisonIsIso := this }, e, hequiv⟩
 
 end AlgebraicGeometry
+end Stacks

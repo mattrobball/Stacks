@@ -132,7 +132,7 @@ public abbrev FiniteType := (isFiniteType B S hS).FullSubcategory
 /-- The projection from finite-type quasi-coherent modules to the big fppf site over `S`. -/
 public noncomputable abbrev finiteTypeProjection :
     FiniteType B S hS ⥤ AlgebraicGeometry.BigFppfOver B S hS :=
-  Functor.restrict (projection (B := B) (S := S) (hS := hS)) (isFiniteType B S hS)
+  CategoryTheory.Functor.restrict (projection (B := B) (S := S) (hS := hS)) (isFiniteType B S hS)
 
 /-- The comparison map of a strongly cartesian arrow over its own image is an isomorphism. -/
 private lemma isIso_homEquivPullbackHom_snd {y x : Object B S hS} (m : y ⟶ x)
@@ -154,7 +154,7 @@ private lemma isFiniteType_of_isStronglyCartesian {y x : Object B S hS} (m : y �
 /-- An object of the quasi-coherent category isomorphic over the identity to one of finite
 type is itself of finite type. -/
 private lemma isFiniteType_of_isoOverId {A : Object B S hS}
-    (hA : Functor.IsoOverId (projection (B := B) (S := S) (hS := hS)) (isFiniteType B S hS) A) :
+    (hA : CategoryTheory.Functor.IsoOverId (projection (B := B) (S := S) (hS := hS)) (isFiniteType B S hS) A) :
     A.module.IsFiniteType := by
   obtain ⟨C, hC, e, he⟩ := hA
   let : (projection (B := B) (S := S) (hS := hS)).IsHomLift (𝟙 _) e.hom := he
@@ -167,20 +167,20 @@ type: finite type is preserved by the pullbacks computing the strongly cartesian
 04U3, and it descends along fppf coverings by Stacks 05AZ, so Stacks 04TU applies to the full
 subcategory they cut out. Stacks 04U4 is `Stacks.QCoh.finiteTypeProjection_isStack`. -/
 public theorem isStack_finiteTypeProjection
-    (hp : Functor.IsStack (projection (B := B) (S := S) (hS := hS))
+    (hp : CategoryTheory.Functor.IsStack (projection (B := B) (S := S) (hS := hS))
       (AlgebraicGeometry.BigFppfOver.topology B S hS)) :
-    Functor.IsStack (finiteTypeProjection B S hS)
+    CategoryTheory.Functor.IsStack (finiteTypeProjection B S hS)
       (AlgebraicGeometry.BigFppfOver.topology B S hS) := by
   classical
   let p := projection (B := B) (S := S) (hS := hS)
   let P : ObjectProperty (Object B S hS) := isFiniteType B S hS
-  refine Functor.IsStack.fullSubcategory p _ hp P ?_ ?_
+  refine CategoryTheory.Functor.IsStack.fullSubcategory p _ hp P ?_ ?_
   · intro V U y x f phi hphi hx
     let : p.IsStronglyCartesian f phi := hphi
     have : p.IsStronglyCartesian (p.map phi) phi := by
       subst_hom_lift p f phi
       infer_instance
-    exact Functor.isoOverId_of_prop (p := p) (P := P)
+    exact CategoryTheory.Functor.isoOverId_of_prop (p := p) (P := P)
       (isFiniteType_of_isStronglyCartesian B S hS phi hx)
   · let : p.IsPreFibered := hp.isFibered.toIsPreFibered
     intro U ι Ui fi hcov x hx
@@ -226,10 +226,10 @@ public theorem isStack_finiteTypeProjection
     -- each pullback along the refining family.
     have hfinitePull (i : ι) :
         ((Scheme.Modules.pullback (Object.schemeMap
-          (homEquivPullbackHom (p.pullbackFiber x (fi i)).val x.val
+          (homEquivPullbackHom ((CategoryTheory.Functor.pullbackFiber p x (fi i))).val x.val
             (Functor.IsPreFibered.pullbackMap x.property (fi i))).1)).obj
                 x.val.module).IsFiniteType := by
-      let y := (p.pullbackFiber x (fi i)).val
+      let y := ((CategoryTheory.Functor.pullbackFiber p x (fi i))).val
       let m := Functor.IsPreFibered.pullbackMap x.property (fi i)
       let q := homEquivPullbackHom y x.val m
       have : p.IsFibered := hp.isFibered
@@ -257,7 +257,7 @@ public theorem isStack_finiteTypeProjection
       subst Y
       subst l
       rw [← hkl] at hfac
-      let y := (p.pullbackFiber x (fi i)).val
+      let y := ((CategoryTheory.Functor.pullbackFiber p x (fi i))).val
       let m := Functor.IsPreFibered.pullbackMap x.property (fi i)
       let q := homEquivPullbackHom y xObj m
       have hdom : p.obj y = Ui i := IsHomLift.domain_eq p (fi i) m
@@ -297,7 +297,7 @@ public theorem isStack_finiteTypeProjection
           Functor.map_comp, Category.assoc] using hstep
       rw [hfactor]
       exact isFiniteType_pullback_comp (Object.schemeMap q.1) g' xObj.module (hfinitePull i)
-    exact Functor.isoOverId_of_prop (p := p) (P := P)
+    exact CategoryTheory.Functor.isoOverId_of_prop (p := p) (P := P)
       (AlgebraicGeometry.isFiniteType_of_pullback_fpqc (X := X) xObj.module xObj.quasicoherent
         (fun j : Σ _ : Unit, E.I₀ ↦ B.inclusion.obj (E.X j.2))
         (fun j ↦ B.inclusion.map (E.f j.2) ≫ e.hom)

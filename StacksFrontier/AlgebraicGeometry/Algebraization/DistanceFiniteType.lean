@@ -65,15 +65,15 @@ private noncomputable def stratumIdeal {X : Scheme.{u}} (C : IrreducibleCloseds 
 
 private theorem vanishingSubscheme_isIntegral {X : Scheme.{u}}
     (V : IrreducibleCloseds X) :
-    IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+    AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (⟨(V : Set X), V.isClosed⟩ : Closeds X)).subscheme := by
   let I := Scheme.IdealSheafData.vanishingIdeal
     (⟨(V : Set X), V.isClosed⟩ : Closeds X)
   have hRange : Set.range I.subschemeι.base = (V : Set X) := by
     rw [I.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
     simp
-  have hred : IsReduced I.subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
+  have hred : AlgebraicGeometry.IsReduced I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal
       (⟨(V : Set X), V.isClosed⟩ : Closeds X)
   have hemb : Topology.IsEmbedding (I.subschemeι.base) :=
     IsPreimmersion.isEmbedding I.subschemeι
@@ -87,13 +87,13 @@ private theorem vanishingSubscheme_isIntegral {X : Scheme.{u}}
 
 /-- The subscheme of a stratum is integral. -/
 private instance isIntegral_stratumIdeal_subscheme {X : Scheme.{u}} (A : IrreducibleCloseds X) :
-    IsIntegral (stratumIdeal A).subscheme :=
+    AlgebraicGeometry.IsIntegral (stratumIdeal A).subscheme :=
   vanishingSubscheme_isIntegral A
 
 private theorem universallyCatenary_of_locallyFiniteType {X Y : Scheme.{u}}
     [IsLocallyNoetherian Y] [IsLocallyNoetherian X]
-    (hY : Scheme.IsUniversallyCatenary Y)
-    (f : X ⟶ Y) [LocallyOfFiniteType f] : Scheme.IsUniversallyCatenary X := by
+    (hY : AlgebraicGeometry.Scheme.IsUniversallyCatenary Y)
+    (f : X ⟶ Y) [LocallyOfFiniteType f] : AlgebraicGeometry.Scheme.IsUniversallyCatenary X := by
   change ∀ (T : Scheme.{u}) (g : T ⟶ X) [LocallyOfFiniteType g],
     IrreducibleClosedsCodim.IsCatenarySpace T
   intro T g hg
@@ -101,7 +101,7 @@ private theorem universallyCatenary_of_locallyFiniteType {X Y : Scheme.{u}}
   exact hY T (g ≫ f)
 
 private def mapDistanceSystem {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsNoetherian X] [IsNoetherian Y] (I : Y.IdealSheafData) (x : X)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (I : Y.IdealSheafData) (x : X)
     (s : DistanceSystem X (I.comap f).support x) :
     DistanceSystem Y I.support (f x) := by
   classical
@@ -137,7 +137,7 @@ private theorem stratumMap_exists {X Y : Scheme.{u}} (f : X ⟶ Y)
   have hset : closure (f.base '' (A : Set X)) = (B : Set Y) := by
     simpa only [IrreducibleCloseds.coe_map] using
       congrArg (fun C : IrreducibleCloseds Y => (C : Set Y)) hAB
-  refine (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support _ _).2 ?_
+  refine (AlgebraicGeometry.Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support _ _).2 ?_
   rintro y ⟨x, rfl⟩
   rw [coe_support_stratumIdeal, ← hset]
   exact subset_closure ⟨_, (stratumIdeal_range A).subset ⟨x, rfl⟩, rfl⟩
@@ -204,7 +204,7 @@ private theorem residue_trdeg_le_fiber_bound {X Y : Scheme.{u}}
     let := (f.residueFieldMap x).hom.toAlgebra
     (Cardinal.toENat (Algebra.trdeg (Y.residueField (f x)) (X.residueField x)) : ℕ∞) ≤ e := by
   let := (f.residueFieldMap x).hom.toAlgebra
-  have hdim := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
+  have hdim := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
   have htr : (Cardinal.toENat
       (Algebra.trdeg (Y.residueField (f x)) (X.residueField x)) : WithBot ℕ∞) ≤
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
@@ -250,7 +250,7 @@ private theorem stratumMap_dominant {X Y : Scheme.{u}} (f : X ⟶ Y)
     IsDominant (stratumMap f A B hAB) := by
   let IA := stratumIdeal A
   let IB := stratumIdeal B
-  let : IsIntegral IB.subscheme := vanishingSubscheme_isIntegral B
+  let : AlgebraicGeometry.IsIntegral IB.subscheme := vanishingSubscheme_isIntegral B
   rw [isDominant_iff, denseRange_iff_closure_range]
   apply Set.Subset.antisymm (Set.subset_univ _)
   rw [← (genericPoint_spec IB.subscheme).def,
@@ -313,8 +313,8 @@ private theorem stratum_localDimension_eq_topCodim {Y : Scheme.{u}}
   let p := liftPointToStratum W V.isIrreducible.genericPoint
     (hVW (irreducibleClosed_genericPoint_mem V))
   have hpoint : IrreducibleCloseds.map j.base j.continuous
-      (IrreducibleCloseds.closureSingleton p) =
-        IrreducibleCloseds.closureSingleton V.isIrreducible.genericPoint := by
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton p) =
+        Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton V.isIrreducible.genericPoint := by
     apply IrreducibleCloseds.ext
     rw [IrreducibleCloseds.coe_map]
     calc
@@ -332,7 +332,7 @@ private theorem stratum_localDimension_eq_topCodim {Y : Scheme.{u}}
     exact Set.subset_univ _
   have hcod := topCodim_closedEmbedding j.base j.isClosedEmbedding W
     (stratumIdeal_range W) topS rfl
-    (IrreducibleCloseds.closureSingleton p)
+    (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton p)
   rw [hpoint] at hcod
   rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight,
     ← (Order.coheight_orderIso ((irreducibleSetEquivPoints (α := I.subscheme)).symm) p)]
@@ -341,12 +341,12 @@ private theorem stratum_localDimension_eq_topCodim {Y : Scheme.{u}}
     calc
       Order.coheight ((irreducibleSetEquivPoints (α := I.subscheme)).symm p) =
           IrreducibleClosedsCodim.topCodim
-            (IrreducibleCloseds.closureSingleton p) topS :=
-        (topCodim_eq_coheight_of_isMax (IrreducibleCloseds.closureSingleton p) topS hmax).symm
+            (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton p) topS :=
+        (topCodim_eq_coheight_of_isMax (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton p) topS hmax).symm
       _ = IrreducibleClosedsCodim.topCodim
-          (IrreducibleCloseds.closureSingleton V.isIrreducible.genericPoint) W := hcod.symm
+          (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton V.isIrreducible.genericPoint) W := hcod.symm
       _ = IrreducibleClosedsCodim.topCodim V W := by
-        have hV : IrreducibleCloseds.closureSingleton V.isIrreducible.genericPoint = V := by
+        have hV : Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton V.isIrreducible.genericPoint = V := by
           apply IrreducibleCloseds.ext
           simp [V.isClosed.closure_eq]
         rw [hV]
@@ -409,7 +409,7 @@ private theorem stratumMap_inclusion_square {X Y : Scheme.{u}} (f : X ⟶ Y)
         rw [Category.assoc, stratumInclusion_fac, stratumMap_fac]
 
 private noncomputable def residueFieldEquivFunctionField {T : Scheme.{u}}
-    [IsIntegral T] : T.residueField (genericPoint T) ≃+* T.functionField := by
+    [AlgebraicGeometry.IsIntegral T] : T.residueField (genericPoint T) ≃+* T.functionField := by
   let φ := (T.residue (genericPoint T)).hom
   have hφ : Function.Bijective φ := by
     constructor
@@ -432,27 +432,27 @@ private lemma stalkMap_cast_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
   rfl
 
 private theorem residueTrdeg_eq_functionFieldTrdeg {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsIntegral X] [IsIntegral Y] [IsDominant f] :
+    (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsDominant f] :
     let η := genericPoint X
     let := (f.residueFieldMap η).hom.toAlgebra
-    let := (dominantFunctionFieldMap f).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
     Algebra.trdeg (Y.residueField (f η)) (X.residueField η) =
       Algebra.trdeg Y.functionField X.functionField := by
   let η := genericPoint X
   let : Algebra (Y.residueField (f η)) (X.residueField η) :=
     (f.residueFieldMap η).hom.toAlgebra
   let : Algebra Y.functionField X.functionField :=
-    (dominantFunctionFieldMap f).toAlgebra
-  have hgen : f η = genericPoint Y := ((tfae_isDominant_of_isIntegral f).out 1 2).mp ‹_›
+    (AlgebraicGeometry.dominantFunctionFieldMap f).toAlgebra
+  have hgen : f η = genericPoint Y := ((AlgebraicGeometry.tfae_isDominant_of_isIntegral f).out 1 2).mp ‹_›
   let eY₀ := residueFieldEquivFunctionField (T := Y)
   let eK : Y.residueField (f η) ≃+* Y.functionField :=
     (Y.residueFieldCongr hgen).commRingCatIsoToRingEquiv.trans eY₀
   let eX := residueFieldEquivFunctionField (T := X)
   have hcompat (z : Y.residueField (f η)) :
       eX ((f.residueFieldMap η).hom z) =
-        (dominantFunctionFieldMap f) (eK z) := by
+        (AlgebraicGeometry.dominantFunctionFieldMap f) (eK z) := by
     have h : (f.residueFieldMap η).hom z =
-        eX.symm ((dominantFunctionFieldMap f) (eK z)) := by
+        eX.symm ((AlgebraicGeometry.dominantFunctionFieldMap f) (eK z)) := by
       let a : Y.presheaf.stalk (f η) :=
         (eqToHom (congrArg Y.presheaf.stalk hgen.symm)).hom (eK z)
       have ha : Y.residue (f η) a = z := by
@@ -500,9 +500,9 @@ private theorem residue_trdeg_eq_of_closed_immersion_factor
   have hpoint : f (i x) = j (g x) := by
     have hh := congrArg (fun (k : X' ⟶ Y) => k.base x) h
     simpa only [Scheme.Hom.comp_apply] using hh.symm
-  have : IsIso (i.residueFieldMap x) := isIso_residueFieldMap_of_isClosedImmersion i x
+  have : IsIso (i.residueFieldMap x) := AlgebraicGeometry.isIso_residueFieldMap_of_isClosedImmersion i x
   have : IsIso (j.residueFieldMap (g x)) :=
-    isIso_residueFieldMap_of_isClosedImmersion j (g x)
+    AlgebraicGeometry.isIso_residueFieldMap_of_isClosedImmersion j (g x)
   let ei : X.residueField (i x) ≃+* X'.residueField x :=
     (asIso (i.residueFieldMap x)).commRingCatIsoToRingEquiv
   let ej : Y.residueField (f (i x)) ≃+* Y'.residueField (g x) :=
@@ -592,7 +592,7 @@ private theorem stratum_residue_trdeg_eq_ambient {X Y : Scheme.{u}}
   let i := IA.subschemeι
   let j := IB.subschemeι
   let g := stratumMap f A B hAB
-  let : IsIntegral IB.subscheme := vanishingSubscheme_isIntegral B
+  let : AlgebraicGeometry.IsIntegral IB.subscheme := vanishingSubscheme_isIntegral B
   have hsq : g ≫ j = i ≫ f := stratumMap_fac f A B hAB
   let η := genericPoint IA.subscheme
   have : IsClosedImmersion i := inferInstanceAs (IsClosedImmersion (stratumIdeal A).subschemeι)
@@ -606,17 +606,17 @@ private theorem stratum_functionField_trdeg_le_fiber_bound {X Y : Scheme.{u}}
     (A : IrreducibleCloseds X) (B : IrreducibleCloseds Y)
     (hAB : IrreducibleCloseds.map f.base f.continuous A = B) :
     let : IsDominant (stratumMap f A B hAB) := stratumMap_dominant f A B hAB
-    let := (dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
     Cardinal.toENat (Algebra.trdeg ((stratumIdeal B).subscheme).functionField
       ((stratumIdeal A).subscheme).functionField) ≤ e := by
   let IA := stratumIdeal A
   let IB := stratumIdeal B
   let g := stratumMap f A B hAB
-  let : IsIntegral IB.subscheme := vanishingSubscheme_isIntegral B
+  let : AlgebraicGeometry.IsIntegral IB.subscheme := vanishingSubscheme_isIntegral B
   let : IsDominant g := stratumMap_dominant f A B hAB
   let η := genericPoint IA.subscheme
   let : Algebra IB.subscheme.functionField IA.subscheme.functionField :=
-    (dominantFunctionFieldMap g).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap g).toAlgebra
   let : Algebra (Y.residueField (f (IA.subschemeι η)))
       (X.residueField (IA.subschemeι η)) :=
     (f.residueFieldMap (IA.subschemeι η)).hom.toAlgebra
@@ -635,7 +635,7 @@ private noncomputable def stratumTrdegNat {X Y : Scheme.{u}} (f : X ⟶ Y)
   let : IsDominant (stratumMap f A B hAB) := stratumMap_dominant f A B hAB
   let : Algebra ((stratumIdeal B).subscheme).functionField
       ((stratumIdeal A).subscheme).functionField :=
-    (dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
   exact (Cardinal.toENat (Algebra.trdeg ((stratumIdeal B).subscheme).functionField
     ((stratumIdeal A).subscheme).functionField)).toNat
 
@@ -654,7 +654,7 @@ private theorem stratum_functionField_trdeg_eq_ambient_of_generic_support {X Y :
     (hAB : IrreducibleCloseds.map f.base f.continuous A = B) (x : X)
     (hA : (A : Set X) = closure ({x} : Set X)) :
     let : IsDominant (stratumMap f A B hAB) := stratumMap_dominant f A B hAB
-    let := (dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
     let := (f.residueFieldMap x).hom.toAlgebra
     Cardinal.toENat (Algebra.trdeg ((stratumIdeal B).subscheme).functionField
       ((stratumIdeal A).subscheme).functionField) =
@@ -662,7 +662,7 @@ private theorem stratum_functionField_trdeg_eq_ambient_of_generic_support {X Y :
   let : IsDominant (stratumMap f A B hAB) := stratumMap_dominant f A B hAB
   let : Algebra ((stratumIdeal B).subscheme).functionField
       ((stratumIdeal A).subscheme).functionField :=
-    (dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap (stratumMap f A B hAB)).toAlgebra
   let η := genericPoint (stratumIdeal A).subscheme
   let : Algebra (Y.residueField (f ((stratumIdeal A).subschemeι η)))
       (X.residueField ((stratumIdeal A).subschemeι η)) :=
@@ -683,7 +683,7 @@ private theorem stratum_functionField_trdeg_eq_ambient_of_generic_support {X Y :
 
 private theorem stratum_dimension_formula {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (hY : Scheme.IsUniversallyCatenary Y)
+    (hY : AlgebraicGeometry.Scheme.IsUniversallyCatenary Y)
     (f : X ⟶ Y) [LocallyOfFiniteType f]
     (V' W' : IrreducibleCloseds X) (W : IrreducibleCloseds Y)
     (hV'W' : V' ≤ W')
@@ -702,7 +702,7 @@ private theorem stratum_dimension_formula {X Y : Scheme.{u}}
     let : LocallyOfFiniteType g := stratumMap_locallyOfFiniteType f W' W hW
     let : IsDominant g := stratumMap_dominant f W' W hW
     let := (g.residueFieldMap p').hom.toAlgebra
-    let := (dominantFunctionFieldMap g).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap g).toAlgebra
     ringKrullDim (((stratumIdeal W').subscheme).presheaf.stalk p') +
         (Cardinal.toENat (Algebra.trdeg
           (((stratumIdeal W).subscheme).residueField (g p'))
@@ -725,15 +725,15 @@ private theorem stratum_dimension_formula {X Y : Scheme.{u}}
   let : LocallyOfFiniteType g := stratumMap_locallyOfFiniteType f W' W hW
   let : IsDominant g := stratumMap_dominant f W' W hW
   let := (g.residueFieldMap p').hom.toAlgebra
-  let := (dominantFunctionFieldMap g).toAlgebra
-  have hcat : Scheme.IsUniversallyCatenary (stratumIdeal W).subscheme :=
+  let := (AlgebraicGeometry.dominantFunctionFieldMap g).toAlgebra
+  have hcat : AlgebraicGeometry.Scheme.IsUniversallyCatenary (stratumIdeal W).subscheme :=
     universallyCatenary_of_locallyFiniteType hY (stratumIdeal W).subschemeι
-  have hdim := localDimension_add_trdeg_eq g hcat p'
+  have hdim := AlgebraicGeometry.localDimension_add_trdeg_eq g hcat p'
   simpa [g] using hdim
 
 private theorem stratum_topCodim_formula {X Y : Scheme.{u}}
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (hY : Scheme.IsUniversallyCatenary Y)
+    (hY : AlgebraicGeometry.Scheme.IsUniversallyCatenary Y)
     (f : X ⟶ Y) [LocallyOfFiniteType f]
     (V' W' : IrreducibleCloseds X) (V W : IrreducibleCloseds Y)
     (hV'W' : V' ≤ W') (hVW : V ≤ W)
@@ -744,7 +744,7 @@ private theorem stratum_topCodim_formula {X Y : Scheme.{u}}
     let g := stratumMap f W' W hW
     let : IsDominant g := stratumMap_dominant f W' W hW
     let := (g.residueFieldMap p').hom.toAlgebra
-    let := (dominantFunctionFieldMap g).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap g).toAlgebra
     (IrreducibleClosedsCodim.topCodim V' W' : WithBot ℕ∞) +
         (Cardinal.toENat (Algebra.trdeg
           (((stratumIdeal W).subscheme).residueField (g p'))
@@ -761,7 +761,7 @@ private theorem stratum_topCodim_formula {X Y : Scheme.{u}}
   let : IsDominant g := stratumMap_dominant f W' W hW
   let : Algebra ((stratumIdeal W).subscheme).functionField
       ((stratumIdeal W').subscheme).functionField :=
-    (dominantFunctionFieldMap g).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap g).toAlgebra
   have hsq := stratumMap_inclusion_square f V' W' V W hV'W' hVW hW hV
   have hpoint : g p' = p := by
     have hh := congrArg (fun q : (stratumIdeal V').subscheme ⟶
@@ -799,7 +799,7 @@ private theorem nested_point_trdeg_eq_functionField_trdeg {X Y : Scheme.{u}}
     let η' := genericPoint (stratumIdeal V').subscheme
     let := (gW.residueFieldMap (i η')).hom.toAlgebra
     let := (gV.residueFieldMap η').hom.toAlgebra
-    let := (dominantFunctionFieldMap gV).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap gV).toAlgebra
     Cardinal.toENat (Algebra.trdeg
       (((stratumIdeal W).subscheme).residueField (gW (i η')))
       (((stratumIdeal W').subscheme).residueField (i η'))) =
@@ -812,15 +812,15 @@ private theorem nested_point_trdeg_eq_functionField_trdeg {X Y : Scheme.{u}}
   let : IsDominant gV := stratumMap_dominant f V' V hV
   let η' := genericPoint (stratumIdeal V').subscheme
   let := (gV.residueFieldMap η').hom.toAlgebra
-  let := (dominantFunctionFieldMap gV).toAlgebra
+  let := (AlgebraicGeometry.dominantFunctionFieldMap gV).toAlgebra
   have hn := stratum_residue_trdeg_eq_of_nested f V' W' V W hV'W' hVW hW hV
   have hf := residueTrdeg_eq_functionFieldTrdeg gV
   have h := congrArg Cardinal.toENat (hn.trans hf)
   simpa [i, η', gW, gV] using h
 
 private theorem stratum_codim_nat_add_trdeg {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y]
-    (hY : Scheme.IsUniversallyCatenary Y)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (hY : AlgebraicGeometry.Scheme.IsUniversallyCatenary Y)
     (f : X ⟶ Y) [LocallyOfFiniteType f] (e : ℕ)
     (he : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (e : WithBot ℕ∞))
     (V' W' : IrreducibleCloseds X) (V W : IrreducibleCloseds Y)
@@ -829,8 +829,8 @@ private theorem stratum_codim_nat_add_trdeg {X Y : Scheme.{u}}
     (hV : IrreducibleCloseds.map f.base f.continuous V' = V) :
     let : IsDominant (stratumMap f V' V hV) := stratumMap_dominant f V' V hV
     let : IsDominant (stratumMap f W' W hW) := stratumMap_dominant f W' W hW
-    let := (dominantFunctionFieldMap (stratumMap f V' V hV)).toAlgebra
-    let := (dominantFunctionFieldMap (stratumMap f W' W hW)).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap (stratumMap f V' V hV)).toAlgebra
+    let := (AlgebraicGeometry.dominantFunctionFieldMap (stratumMap f W' W hW)).toAlgebra
     (IrreducibleClosedsCodim.topCodim V W).toNat +
         (Cardinal.toENat (Algebra.trdeg ((stratumIdeal W).subscheme).functionField
           ((stratumIdeal W').subscheme).functionField)).toNat =
@@ -843,10 +843,10 @@ private theorem stratum_codim_nat_add_trdeg {X Y : Scheme.{u}}
   let : IsDominant gW := stratumMap_dominant f W' W hW
   let : Algebra ((stratumIdeal V).subscheme).functionField
       ((stratumIdeal V').subscheme).functionField :=
-    (dominantFunctionFieldMap gV).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap gV).toAlgebra
   let : Algebra ((stratumIdeal W).subscheme).functionField
       ((stratumIdeal W').subscheme).functionField :=
-    (dominantFunctionFieldMap gW).toAlgebra
+    (AlgebraicGeometry.dominantFunctionFieldMap gW).toAlgebra
   have hpoint := nested_point_trdeg_eq_functionField_trdeg f V' W' V W
     hV'W' hVW hW hV
   have hformula := stratum_topCodim_formula hY f V' W' V W hV'W' hVW hW hV
@@ -1004,8 +1004,8 @@ private theorem sequence_weight_bound {k : ℕ}
   omega
 
 private theorem mapDistanceSystem_weight_bound {X Y : Scheme.{u}}
-    [IsNoetherian X] [IsNoetherian Y]
-    (hY : Scheme.IsUniversallyCatenary Y)
+    [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (hY : AlgebraicGeometry.Scheme.IsUniversallyCatenary Y)
     (f : X ⟶ Y) [LocallyOfFiniteType f] (e : ℕ)
     (he : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (e : WithBot ℕ∞))
     (I : Y.IdealSheafData) (x : X)
@@ -1073,20 +1073,20 @@ most `e`, the distance at the image point is at most the distance at the source 
 plus `e` minus the residue-field transcendence degree. -/
 @[stacks 0EIZ]
 public theorem distanceFunction_add_trdeg_le
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian Y]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian Y]
     [LocallyOfFiniteType f] [QuasiCompact f]
-    (hY : Scheme.IsUniversallyCatenary Y)
+    (hY : AlgebraicGeometry.Scheme.IsUniversallyCatenary Y)
     (I : Y.IdealSheafData) (e : ℕ)
     (he : ∀ y : Y, topologicalKrullDim (f.fiber y) ≤ (e : WithBot ℕ∞))
     (x : X) :
-    let : IsNoetherian X :=
+    let : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
     let := (f.residueFieldMap x).hom.toAlgebra
     distanceFunction Y I.support (f x) +
         Cardinal.toENat (Algebra.trdeg (Y.residueField (f x)) (X.residueField x)) ≤
       distanceFunction X (I.comap f).support x + (e : ℕ∞) := by
-    let : IsNoetherian X :=
+    let : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
     let := (f.residueFieldMap x).hom.toAlgebra

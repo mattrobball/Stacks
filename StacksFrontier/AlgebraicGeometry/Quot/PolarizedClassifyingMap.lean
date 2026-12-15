@@ -57,11 +57,13 @@ whose families are presheaves and whose base change is a pointwise fibre product
 * [Stacks Project, Tag 0E96](https://stacks.math.columbia.edu/tag/0E96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -74,7 +76,7 @@ slice over `U`. Any object `w` carrying a morphism `ψ : w ⟶ x` over `a.hom` i
 category fibred in groupoids every lift is strongly cartesian
 (`CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift`), so the two are
 isomorphic over the identity. -/
-theorem nonempty_hom_liftBased_obj (p : 𝒮 ⥤ C) (hp : p.IsFiberedInGroupoids) (U : C)
+theorem nonempty_hom_liftBased_obj (p : 𝒮 ⥤ C) (hp : (IsFiberedInGroupoids p)) (U : C)
     (x : p.Fiber U) (a : Over U) {w : 𝒮} (ψ : w ⟶ x.val) (hψ : p.IsHomLift a.hom ψ) :
     Nonempty ((liftBased p hp U x).obj a ⟶ w) := by
   have := hψ
@@ -85,10 +87,11 @@ theorem nonempty_hom_liftBased_obj (p : 𝒮 ⥤ C) (hp : p.IsFiberedInGroupoids
 end CategoryTheory.Functor.TwoYoneda
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
   (hT : IsTerminal (B.obj hS)) (U₀ : BigFppfOver B S hS)
 
 /-- **The 1-morphism `𝒮_{U₀} → 𝒫olarized` named by a polarized family over `U₀`.** For an object
@@ -106,9 +109,9 @@ def polarizedClassifyingMap (x₀ : PolarizedFamily B) (h : x₀.base = U₀.lef
     (Stack.fibredCategory B S hS (yoneda.obj U₀)).val ⥤ᵇ
       (polarizedStackUnconditional B hS hT).val :=
   BasedFunctor.comp
-    { toFunctor := (PresheafOfCategories.sliceElementsEquivalenceOver U₀).inv.functor
-      w := (PresheafOfCategories.sliceElementsEquivalenceOver U₀).inv.w }
-    (Functor.TwoYoneda.liftBased (polarizedSliceProjection B hS hT)
+    { toFunctor := (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U₀).inv.functor
+      w := (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U₀).inv.w }
+    (CategoryTheory.Functor.TwoYoneda.liftBased (polarizedSliceProjection B hS hT)
       (polarizedStackUnconditional B hS hT).isFiberedInGroupoids U₀
       (polarizedFiberMk B hS hT x₀ h))
 
@@ -117,7 +120,7 @@ chosen cartesian lift of the family along `v`. -/
 theorem polarizedClassifyingMap_obj (x₀ : PolarizedFamily B) (h : x₀.base = U₀.left)
     (z : (Stack.fibredCategory B S hS (yoneda.obj U₀)).val.obj) :
     (polarizedClassifyingMap B hS hT U₀ x₀ h).obj z =
-      (Functor.TwoYoneda.liftBased (polarizedSliceProjection B hS hT)
+      (CategoryTheory.Functor.TwoYoneda.liftBased (polarizedSliceProjection B hS hT)
         (polarizedStackUnconditional B hS hT).isFiberedInGroupoids U₀
         (polarizedFiberMk B hS hT x₀ h)).obj (Over.mk z.fiber.as) := rfl
 
@@ -131,10 +134,11 @@ theorem nonempty_hom_polarizedClassifyingMap_obj (x₀ : PolarizedFamily B)
     {w : PolarizedFamily B} (ψ : w ⟶ x₀)
     (hψ : (polarizedSliceProjection B hS hT).IsHomLift z.fiber.as ψ) :
     Nonempty ((polarizedClassifyingMap B hS hT U₀ x₀ h).obj z ⟶ w) :=
-  Functor.TwoYoneda.nonempty_hom_liftBased_obj (polarizedSliceProjection B hS hT)
+  CategoryTheory.Functor.TwoYoneda.nonempty_hom_liftBased_obj (polarizedSliceProjection B hS hT)
     (polarizedStackUnconditional B hS hT).isFiberedInGroupoids U₀
     (polarizedFiberMk B hS hT x₀ h) (Over.mk z.fiber.as) ψ hψ
 
 end AlgebraicGeometry
 
 end
+end Stacks

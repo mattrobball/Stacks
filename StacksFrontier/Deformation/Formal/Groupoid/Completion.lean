@@ -44,7 +44,8 @@ functors and of the source and target maps; only its composition is transported.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -52,14 +53,14 @@ universe u v w z c d e
 
 /-- The first projection from the functor of composable arrows. -/
 public def composableFirst {C : Type c} [Category.{d} C]
-    (U R : Functor.{d, e} C (Type e)) (source target : R ⟶ U) :
+    (U R : CategoryTheory.Functor.{d, e} C (Type e)) (source target : R ⟶ U) :
     composableArrows U R source target ⟶ R where
   app T := ↾ (fun p : (composableArrows U R source target).obj T ↦ p.val.1)
   naturality _ _ _ := rfl
 
 /-- The second projection from the functor of composable arrows. -/
 public def composableSecond {C : Type c} [Category.{d} C]
-    (U R : Functor.{d, e} C (Type e)) (source target : R ⟶ U) :
+    (U R : CategoryTheory.Functor.{d, e} C (Type e)) (source target : R ⟶ U) :
     composableArrows U R source target ⟶ R where
   app T := ↾ (fun p : (composableArrows U R source target).obj T ↦ p.val.2)
   naturality _ _ _ := rfl
@@ -909,3 +910,4 @@ public noncomputable def completion {Λ : Type u} {k : Type w} [CommRing Λ]
 end GroupoidInFunctors
 
 end Deformation
+end Stacks

@@ -33,17 +33,19 @@ Noetherian `A` along which the two triples restrict to the same element of `F(A)
 * [Stacks Project, Tag 0GI1](https://stacks.math.columbia.edu/tag/0GI1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two morphisms into an algebraic space whose sheafified universe lifts agree after the
 inclusion of a completion agree already on the completion subfunctor. -/
@@ -87,18 +89,18 @@ attribute [local instance] Space.pointTopology
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ContractionWitnessComparison
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_ContractionWitnessComparison
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS}
 
 /-- **The witness of a transported triple**, the construction of the proof of Stacks 0GHA as
@@ -232,7 +234,7 @@ completions. Then `x'₂ ∘ ψ` and `x'₁` agree over `V'₁ ∖ p⁻¹ Z`, wh
 the completion along `p⁻¹ Z`, where both are `x̂'₁`; by the uniqueness statement of Stacks 0GI1
 they are equal. -/
 theorem CompatibilityWitness.exists_hom {V : BigFppfOver B S hS}
-    (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V))
     {Z : Set (Space.points B S hS (yoneda.obj V))} (hZ : IsClosed Z)
     {u : (Space.openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).toFunctor ⟶ c.U'.toFunctor}
     {xhat : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ c.W}
@@ -302,7 +304,7 @@ theorem CompatibilityWitness.exists_hom {V : BigFppfOver B S hS}
 /-- `AlgebraicGeometry.Artin.ContractionSituation.CompatibilityWitness.exists_hom` for witnesses
 of two triples which are equal. -/
 theorem CompatibilityWitness.exists_hom_of_eq {V : BigFppfOver B S hS}
-    (hV : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) {τ τ' : Triple c V}
+    (hV : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)) {τ τ' : Triple c V}
     (h : τ = τ') (ω : CompatibilityWitness c V τ.Z τ.u τ.xhat)
     (ω' : CompatibilityWitness c V τ'.Z τ'.u τ'.xhat) :
     ∃ ψ : ω.V' ⟶ ω'.V', ψ ≫ ω'.p = ω.p ∧ ψ ≫ ω'.x' = ω.x' := by
@@ -315,7 +317,7 @@ namespace ContractionEqualizer
 
 open ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {V : BigFppfOver B S hS} (d : ContractionEqualizer c V)
 
 /-- **The restricted witness maps to `E'`.** For the data of Stacks 0GHD and a morphism
@@ -328,7 +330,7 @@ Comparing the restricted witnesses `A ×_V V'₁` and `A ×_V V'₂` of the comm
 morphism `A ×_V V'₁ ⟶ V'₂` over `V` carrying `x'₂` to the restriction of `x'₁`, hence a
 morphism to `V' = V'₁ ×_V V'₂` equalizing the two morphisms to `X'`. -/
 theorem exists_toE'_of_mapTriple_eq {A : BigFppfOver B S hS}
-    (hA : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A)) (φ : A ⟶ V)
+    (hA : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj A)) (φ : A ⟶ V)
     (h : mapTriple c φ d.t₁ = mapTriple c φ d.t₂) :
     ∃ x : (d.w₁.pullback φ d.t₁).V' ⟶ d.eqz,
       x ≫ d.toBase = Limits.pullback.fst (yoneda.map φ) d.w₁.p ≫ yoneda.map φ ∧
@@ -368,3 +370,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

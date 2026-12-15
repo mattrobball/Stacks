@@ -50,6 +50,7 @@ target degree `i + k` and then transports along `i + k + n = j`, rather than eva
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -257,3 +258,4 @@ def rightModuleShiftAxiomB (C : DGCategory.{v, u} R) :
     exact RightModule.toShiftHom_homComp_left n ψ φ
 
 end DGCategory
+end Stacks

@@ -26,19 +26,21 @@ sections of `𝒪_F` with `c` regular (Stacks 0EMC), and `b = x · c` is then re
 * [Stacks Project, Tag 0ENC](https://stacks.math.columbia.edu/tag/0ENC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.regularSectionsLocalizationAlgebra
 attribute [local instance] AlgebraicGeometry.Space.regularSectionsLocalizationIsLocalization
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The canonical map `𝒪_F(Z) ⟶ 𝒦_F(Z)` is the localization map of Stacks 0EMC followed by the
@@ -136,3 +138,4 @@ theorem exists_sieve_isUnit_of_injective_mul (U : SmallEtale B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

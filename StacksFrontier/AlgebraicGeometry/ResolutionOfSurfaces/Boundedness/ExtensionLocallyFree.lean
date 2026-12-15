@@ -53,15 +53,17 @@ proof of [Stacks, Tag 0AXB].
 * [Stacks Project, Tag 0B3A](https://stacks.math.columbia.edu/tag/0B3A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {E : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {E : X.Modules}
   (f : SheafOfModules.unit X.ringCatSheaf ⟶ E) (g : E ⟶ SheafOfModules.unit X.ringCatSheaf)
   (w : f ≫ g = 0)
 
@@ -88,3 +90,4 @@ theorem isQuasicoherent_of_shortExact_unit (hS : (ShortComplex.mk f g w).ShortEx
 end AlgebraicGeometry
 
 end
+end Stacks

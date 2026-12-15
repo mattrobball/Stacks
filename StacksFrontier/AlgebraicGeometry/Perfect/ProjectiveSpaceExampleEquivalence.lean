@@ -142,17 +142,17 @@ a smaller universe — but none is witnessed here.
   carries.
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry AlgebraicGeometry.RingedSite
-open DifferentialGradedModule
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite
+open _root_.Stacks.DifferentialGradedModule
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
+attribute [local instance 10000] instPretriangulatedHomotopyCategory
 
 namespace Stacks.AlgebraicGeometry.ProjectiveGenerator
 
@@ -183,7 +183,7 @@ two-out-of-three in a distinguished triangle, and it holds on every shift of the
 because `K` receives no nonzero morphism from one; the dévissage then gives it at `K` itself,
 where it says that the identity of `K` is zero. -/
 theorem isWeakTriangulatedGenerator_q_regularModule (A : DifferentialGradedAlgebra.{u, v} R) :
-    ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+    CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
       ((toHomotopyCategory A ⋙ (quasiIsomorphisms.{u, v, v} A).Q).obj (regularModule A))) := by
   set E := (toHomotopyCategory A ⋙ (quasiIsomorphisms.{u, v, v} A).Q).obj (regularModule A)
   intro K hK
@@ -194,7 +194,7 @@ theorem isWeakTriangulatedGenerator_q_regularModule (A : DifferentialGradedAlgeb
       (ObjectProperty.singleton_iff K K).2 rfl⟩
   -- the right orthogonal of a shift-stable property is shift-stable
   have hshiftK : ∀ m : ℤ, ((ObjectProperty.singleton E).shiftClosure ℤ).rightOrthogonal
-      ((shiftFunctor (DifferentialGradedModule.derivedCategory.{u, v, v} A) m).obj K) :=
+      ((CategoryTheory.shiftFunctor (DifferentialGradedModule.derivedCategory.{u, v, v} A) m).obj K) :=
     fun m => ((ObjectProperty.singleton E).shiftClosure ℤ).rightOrthogonal.le_shift m _ hK
   have key : ∀ Z, P.leftOrthogonal Z := by
     refine General.property_of_coproducts_of_two_out_of_three_of_shifts A P.leftOrthogonal
@@ -218,7 +218,7 @@ end Regular
 
 section Site
 
-variable (X : _root_.AlgebraicGeometry.RingedSite.{u, v, w})
+variable (X : RingedSite.{u, v, w})
   (K : CochainComplex (ModO.{u, v, w, t} X) ℤ)
 
 /-- **`RHom(K, -)` commutes with the translation**: the `CommShift` structure that the adjunction
@@ -246,8 +246,8 @@ theorem isZero_of_isZero_derivedHom
         DifferentialGradedModule.derivedCategory.{0, max u v w t s, max u v w t s}
           (RingedSite.Rep.{u, v, w, t, s, 0} X ℤ K).algebra}
     (adj : tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K ⊣ G)
-    (hKgen : (ObjectProperty.singleton
-      (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K))).IsWeakTriangulatedGenerator)
+    (hKgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+      (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K)))))
     (Y : DerivedCategory (TensorModO.{u, v, w, t, s} X)) (hY : IsZero (G.obj Y)) :
     IsZero Y := by
   refine hKgen Y ?_
@@ -266,7 +266,7 @@ theorem isZero_of_isZero_derivedHom
               (liftComplex.{u, v, w, t, s} X K))))⟦a⟧) ≅
       (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K))⟦a⟧ :=
     ((tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K).commShiftIso a).app _ ≪≫
-      (shiftFunctor (DerivedCategory (TensorModO.{u, v, w, t, s} X)) a).mapIso
+      (CategoryTheory.shiftFunctor (DerivedCategory (TensorModO.{u, v, w, t, s} X)) a).mapIso
         (tensorWithComplexDerivedObjRegularIso.{u, v, w, t, s} X K)
   rw [← cancel_epi (hiso.hom ≫ e.inv), comp_zero, Category.assoc]
   exact hzero _ _
@@ -292,8 +292,8 @@ theorem tensorWithComplexDerived_isEquivalence
       (fun f : repRegularDerived.{u, v, w, t, s} X K ⟶
           (repRegularDerived.{u, v, w, t, s} X K)⟦n⟧ =>
         (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K).map f))
-    (hKgen : (ObjectProperty.singleton
-      (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K))).IsWeakTriangulatedGenerator) :
+    (hKgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+      (DerivedCategory.Q.obj (liftComplex.{u, v, w, t, s} X K))))) :
     (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K).IsEquivalence ∧
       (tensorWithComplexDerived.{u, v, w, t, s, 0} X ℤ K).IsTriangulated := by
   let adj := tensorWithComplexDerived_adj_derivedHomWithComplex.{u, v, w, t, s} X K
@@ -322,8 +322,8 @@ variable (A : Type u) [CommRing A] (n : ℕ)
 /-- `ℙⁿ_A` read as a ringed site: the poset of its open sets with the open-cover topology and
 its structure sheaf. This is the shape in which the derived tensor construction of Tag 09LX
 applies. -/
-def projectiveSpaceSite : _root_.AlgebraicGeometry.RingedSite.{u, u, u} :=
-  _root_.AlgebraicGeometry.RingedSpace.ringedSite
+def projectiveSpaceSite : RingedSite.{u, u, u} :=
+  RingedSpace.ringedSite
     (projectiveSpaceOverRing n (.of A)).toRingedSpace
 
 /-- The twist sum `P = 𝒪_X ⊕ 𝒪_X(-1) ⊕ ⋯ ⊕ 𝒪_X(-n)` of Tag 0CS8, placed in cohomological
@@ -358,9 +358,9 @@ theorem twistSum_tensorDerived_isEquivalence
             (twistSumComplex A n))⟦m⟧ =>
         (tensorWithComplexDerived.{u, u, u, u, u, 0} (projectiveSpaceSite A n) ℤ
           (twistSumComplex A n)).map f))
-    (hKgen : (ObjectProperty.singleton (DerivedCategory.Q.obj
+    (hKgen : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton (DerivedCategory.Q.obj
       (liftComplex.{u, u, u, u, u} (projectiveSpaceSite A n)
-        (twistSumComplex A n)))).IsWeakTriangulatedGenerator) :
+        (twistSumComplex A n)))))) :
     (tensorWithComplexDerived.{u, u, u, u, u, 0} (projectiveSpaceSite A n) ℤ
         (twistSumComplex A n)).IsEquivalence ∧
       (tensorWithComplexDerived.{u, u, u, u, u, 0} (projectiveSpaceSite A n) ℤ

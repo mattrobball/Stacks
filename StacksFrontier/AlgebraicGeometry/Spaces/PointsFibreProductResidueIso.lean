@@ -43,32 +43,34 @@ fibre product of presheaves.  That section is the common extension of the two re
 * [Stacks Project, Tag 02LE](https://stacks.math.columbia.edu/tag/02LE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two field points of a scheme through a point with trivial residue extension are
 determined by their composite.**  Let `q : A ⟶ C` induce an isomorphism of residue fields at
 `a`, and let `m₁ m₂ : Spec K ⟶ A` both have image `a`.  If `m₁ ≫ q = m₂ ≫ q`, then
 `m₁ = m₂`. -/
-theorem Scheme.Hom.eq_of_comp_eq_of_isIso_residueFieldMap {A C : Scheme.{u}} (q : A ⟶ C)
+theorem Scheme.Hom.eq_of_comp_eq_of_isIso_residueFieldMap {A C : AlgebraicGeometry.Scheme.{u}} (q : A ⟶ C)
     (a : A) [IsIso (q.residueFieldMap a)] {K : Type u} [Field K]
-    {m₁ m₂ : Spec (CommRingCat.of K) ⟶ A} (h₁ : ∀ s, m₁ s = a) (h₂ : ∀ s, m₂ s = a)
+    {m₁ m₂ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ A} (h₁ : ∀ s, m₁ s = a) (h₂ : ∀ s, m₂ s = a)
     (hq : m₁ ≫ q = m₂ ≫ q) : m₁ = m₂ := by
   obtain ⟨φ₁, rfl⟩ := exists_residueFieldHom_comp_fromSpecResidueField m₁ a h₁
   obtain ⟨φ₂, rfl⟩ := exists_residueFieldHom_comp_fromSpecResidueField m₂ a h₂
   have key : ∀ φ : A.residueField a ⟶ CommRingCat.of K,
-      (Spec.map φ ≫ A.fromSpecResidueField a) ≫ q =
-        (Scheme.SpecToEquivOfField K C).symm ⟨q a, q.residueFieldMap a ≫ φ⟩ := by
+      (AlgebraicGeometry.Spec.map φ ≫ A.fromSpecResidueField a) ≫ q =
+        (AlgebraicGeometry.Scheme.SpecToEquivOfField K C).symm ⟨q a, q.residueFieldMap a ≫ φ⟩ := by
     intro φ
-    simp only [Scheme.SpecToEquivOfField_symm_apply, Spec.map_comp, Category.assoc,
-      Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+    simp only [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply, AlgebraicGeometry.Spec.map_comp, Category.assoc,
+      AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
   rw [key, key] at hq
-  have hsig := (Scheme.SpecToEquivOfField K C).symm.injective hq
+  have hsig := (AlgebraicGeometry.Scheme.SpecToEquivOfField K C).symm.injective hq
   have h : q.residueFieldMap a ≫ φ₁ = q.residueFieldMap a ≫ φ₂ :=
     eq_of_heq (Sigma.mk.inj hsig).2
   rw [cancel_epi] at h
@@ -76,7 +78,7 @@ theorem Scheme.Hom.eq_of_comp_eq_of_isIso_residueFieldMap {A C : Scheme.{u}} (q 
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two sections of a fibre product of presheaves with the same components are equal. -/
 theorem eq_of_isPullback_app {P W Z C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -99,7 +101,7 @@ theorem pointsToScheme_class_eq (A : BigFppfOver B S hS)
   rw [pointsToScheme_class]
   change (BigFppfOver.toScheme B S hS).map p.value (IsLocalRing.closedPoint p.carrier) = _
   congr 1
-  exact @Subsingleton.elim _ (inferInstanceAs (Subsingleton (Spec (CommRingCat.of p.carrier))))
+  exact @Subsingleton.elim _ (inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier))))
     _ _
 
 /-- **The points of a fibre product over a point with trivial residue field extension are
@@ -166,3 +168,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

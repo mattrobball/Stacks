@@ -125,6 +125,7 @@ either.
 * [Stacks Project, Tag 07L1](https://stacks.math.columbia.edu/tag/07L1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -134,7 +135,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory Opposite AlgebraicGeometry Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory Opposite _root_.AlgebraicGeometry Simplicial
 
 universe u
 
@@ -157,9 +158,9 @@ of `...SmallSite.vanishing07LF_of_levelCosimplicialSectionsIso` asks for an isom
 `F` at the `p`-adic level `e`.  The tensor product is the one of
 `CategoryTheory.PresheafOfModules` and is **uncompleted**. -/
 abbrev levelFormsCosimplicialModule :
-    _root_.Crystalline.CosimplicialModule (wholeSpaceEnvelopeRing hp) :=
+    CosimplicialModule (wholeSpaceEnvelopeRing hp) :=
   levelSectionsCosimplicialModule hp F e ⊗
-    (_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
+    (exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
       (wholeSpaceEnvelopeDifferentials hp)
 
 /-- **The sections of `F` over the level `(q, e)` are a `D(q)`-module at the spelling
@@ -187,7 +188,7 @@ def levelFormsPsi :
         (F.val.obj (op (wholeSpaceLevelObj hp e m)) : Type u)
         ↥(⋀[((wholeSpaceEnvelopeRing hp).obj m : Type u)]^i
           ((wholeSpaceEnvelopeDifferentials hp).obj (op (op m)) : Type u)) :=
-  _root_.Crystalline.cosimplicialModuleTransition (levelFormsCosimplicialModule hp F i e) φ
+  cosimplicialModuleTransition (levelFormsCosimplicialModule hp F i e) φ
 
 /-! ### The transition map of `Ω_{D(*)}` -/
 
@@ -201,8 +202,8 @@ theorem levelEnvelopeReindex_isDPMorphism :
       (letI := wholeSpaceLevelEnvelopeAlgebra hp n.len
        letI := wholeSpaceLevelEnvelopeAlgebra hp m.len
        (levelEnvelopeReindex hp φ).toRingHom) :=
-  (_root_.Crystalline.envelopeReindex (affineSituation S hp)
-    (_root_.Crystalline.canonicalPresentation (affineSituation S hp)) φ).val.isDPMorphism
+  (envelopeReindex (affineSituation S hp)
+    (canonicalPresentation (affineSituation S hp)) φ).val.isDPMorphism
 
 /-- **The transition map `Ω_{D(n)} ⟶ Ω_{D(m)}` of the cosimplicial module `Ω_{D(*)}`**, as an
 additive map between the degrees written `Ω_{D(*)}(op (op n))`.  The renaming is what lets a
@@ -224,7 +225,7 @@ theorem levelEnvelopeDifferentialsMap_eq
     letI := wholeSpaceLevelEnvelopeAlgebra hp n.len
     letI := wholeSpaceLevelEnvelopeAlgebra hp m.len
     levelEnvelopeDifferentialsMap hp φ y =
-      _root_.Crystalline.completionDifferentialsMapₛₗ
+      completionDifferentialsMapₛₗ
         (wholeSpaceLevelEnvelope hp n.len).ideal
         (wholeSpaceLevelEnvelope hp n.len).dividedPowers
         (wholeSpaceLevelEnvelope hp m.len).ideal
@@ -240,12 +241,12 @@ identity for `Crystalline.exteriorPowerFunctor`, and `ModuleCat.exteriorPower.mk
 `exteriorPower.ιMulti`. -/
 theorem levelFormsExtPow_map_ιMulti
     (w : Fin i → ((wholeSpaceEnvelopeDifferentials hp).obj (op (op n)) : Type u)) :
-    ((_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
+    ((exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
         (wholeSpaceEnvelopeDifferentials hp)).map φ.op.op
         (exteriorPower.ιMulti ((wholeSpaceEnvelopeRing hp).obj n : Type u) i w) =
       exteriorPower.ιMulti ((wholeSpaceEnvelopeRing hp).obj m : Type u) i
         (fun j ↦ levelEnvelopeDifferentialsMap hp φ (w j)) :=
-  (_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).transition_mk
+  (exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).transition_mk
     (wholeSpaceEnvelopeDifferentials hp) φ w
 
 /-! ### The right vertical on a tensor of a wedge -/
@@ -259,7 +260,7 @@ theorem levelFormsPsi_tmul (x : (levelSectionsModuleTop hp F e n : Type u))
       ((wholeSpaceEnvelopeDifferentials hp).obj (op (op n)) : Type u))) :
     levelFormsPsi hp F i e φ (x ⊗ₜ y) =
       levelSectionsRestriction hp F e φ x ⊗ₜ
-        ((_root_.Crystalline.exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
+        ((exteriorPowerFunctor (wholeSpaceEnvelopeRing hp) i).functor.obj
           (wholeSpaceEnvelopeDifferentials hp)).map φ.op.op y :=
   rfl
 
@@ -293,3 +294,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

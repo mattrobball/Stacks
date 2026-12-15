@@ -28,13 +28,15 @@ receives `x̄` (`AlgebraicGeometry.Stack.GroupoidLift.StackChart.exists_hom_of_c
 * `AlgebraicGeometry.Stack.GroupoidLift.StackChart.exists_lift_of_chartPoint`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
@@ -83,9 +85,9 @@ theorem red_hom_ext (hA : Cardinal.mk A' < κ) {N : SmallAlg A' κ} (f g : red I
 
 end Algebra
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
 
@@ -156,27 +158,27 @@ abbrev rFace (i : Fin 3) : red I (descNerve T' hC 1) ⟶ red I (descNerve T' hC 
 abbrev rCodeg : red I (descNerve T' hC 1) ⟶ red I (descNerve T' hC 0) :=
   redHom I (codeg (ringOf B S hS T') C' 0)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The reduced vertices and faces satisfy `rV₀ ≫ rFace 0 = rVₗ ≫ rFace 2`. -/
 theorem rV₀_face_zero : rV₀ hC I ≫ rFace hC I 0 = rVₗ hC I ≫ rFace hC I 2 :=
   redHom_comp_eq I _ _ _ _ (AlgHom.ext fun _ ↦ rfl)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The reduced vertices and faces satisfy `rV₀ ≫ rFace 1 = rV₀ ≫ rFace 2`. -/
 theorem rV₀_face_one : rV₀ hC I ≫ rFace hC I 1 = rV₀ hC I ≫ rFace hC I 2 :=
   redHom_comp_eq I _ _ _ _ (AlgHom.ext fun _ ↦ rfl)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The reduced vertices and faces satisfy `rVₗ ≫ rFace 1 = rVₗ ≫ rFace 0`. -/
 theorem rVₗ_face_one : rVₗ hC I ≫ rFace hC I 1 = rVₗ hC I ≫ rFace hC I 0 :=
   redHom_comp_eq I _ _ _ _ (AlgHom.ext fun _ ↦ rfl)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The reduced codegeneracy is a retraction of the reduced vertex `0`. -/
 theorem rV₀_codeg : rV₀ hC I ≫ rCodeg hC I = 𝟙 _ :=
   redHom_comp_eq_id I _ _ (codeg_comp_face_one 0)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The reduced codegeneracy is a retraction of the reduced last vertex. -/
 theorem rVₗ_codeg : rVₗ hC I ≫ rCodeg hC I = 𝟙 _ :=
   redHom_comp_eq_id I _ _ (codeg_comp_vₗ 0)
@@ -301,12 +303,12 @@ abbrev qC : descNerve T' hC 0 ⟶ red I (descNerve T' hC 0) :=
 abbrev qC₁ : descNerve T' hC 1 ⟶ red I (descNerve T' hC 1) :=
   (thk I hI (descNerve T' hC 1)).q
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- Reduction commutes with the last vertex of the double overlap. -/
 theorem qC_rVₗ : qC hC I hI ≫ rVₗ hC I = descVₗ T' hC ≫ qC₁ hC I hI :=
   ObjectProperty.hom_ext _ (CommAlgCat.hom_ext (AlgHom.ext fun _ ↦ rfl))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- Reduction commutes with the vertex `0` of the double overlap. -/
 theorem qC_rV₀ : qC hC I hI ≫ rV₀ hC I = descV₀ T' hC ≫ qC₁ hC I hI :=
   ObjectProperty.hom_ext _ (CommAlgCat.hom_ext (AlgHom.ext fun _ ↦ rfl))
@@ -362,7 +364,7 @@ variable (hA : Cardinal.mk (ringOf B S hS T') < B.cutoff) {C' : Type u} [CommRin
   (hI : I ^ 2 = ⊥)
 
 include hI in
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The extension of the square-zero ideal `I` to `C'` is nilpotent. -/
 theorem isNilpotent_map_red : IsNilpotent (I.map (algebraMap (ringOf B S hS T') C')) :=
   ⟨2, by rw [← Ideal.map_pow, hI, Ideal.map_bot]; rfl⟩
@@ -398,14 +400,14 @@ theorem ofArrows_red_mem [Module.FaithfullyFlat (ringOf B S hS T') C']
       (fun _ ↦ specOverMap (baseThk B.aleph0_lt_cutoff hC hI hA).bot) ∈
         BigFppfOver.topology B S hS (specOver (red I (baseAlg (κ := B.cutoff) hA))) := by
   rw [Sieve.ofArrows, Presieve.ofArrows_pUnit]
-  have hFF := (flat_and_surjective_SpecMap_iff
+  have hFF := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff
     (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C'))).mpr
       (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
-  have hfp : LocallyOfFinitePresentation
-      (Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C'))) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mpr
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C'))) :=
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
       (RingHom.finitePresentation_algebraMap.mpr inferInstance)
-  have hpb := isPullback_SpecMap_of_isPushout _ _ _ _
+  have hpb := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (isPushout_red B.aleph0_lt_cutoff C' hC I hI hA)
   exact Space.sieve_generate_singleton_mem_topology_over_of_flat B S hS _
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb hFF.2)
@@ -419,7 +421,7 @@ from the object of a chart point at which the arrows have a formally étale char
 an object `x'` over `Spec A'`, a point `u : P → C'` with a morphism `ξ u ⟶ x'` over
 `Spec C' ⟶ Spec A'`, and a morphism `x̄ ⟶ x'` over `Spec (A' ⧸ I) ⟶ Spec A'`. -/
 theorem exists_lift_of_chartPoint
-    (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)))
     [Module.FaithfullyFlat (ringOf B S hS T') C']
     [Algebra.FinitePresentation (ringOf B S hS T') C']
     [Algebra.FormallySmooth (ringOf B S hS T') P.obj]
@@ -480,3 +482,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

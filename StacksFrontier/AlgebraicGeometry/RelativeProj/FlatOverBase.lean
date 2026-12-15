@@ -54,7 +54,7 @@ variable {A : Type u} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
 /-- Flatness over `R` of the charts `D₊(g i)` of a cover gives flatness of `Proj 𝒜 ⟶ Spec R`. -/
-private theorem flat_toSpecZero_comp_of_iSup_basicOpen_eq_top {R : CommRingCat.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_iSup_basicOpen_eq_top {R : CommRingCat.{u}}
     (b : R ⟶ CommRingCat.of (𝒜 0)) {ι : Type*} (g : ι → A) (m : ι → ℕ)
     (hm : ∀ i, 0 < m i) (hg : ∀ i, g i ∈ 𝒜 (m i))
     (hcover : (⨆ i, Proj.basicOpen 𝒜 (g i)) = ⊤)
@@ -77,31 +77,31 @@ private theorem flat_toSpecZero_comp_of_iSup_basicOpen_eq_top {R : CommRingCat.{
 
 Here `b : R ⟶ 𝒜 0` is an arbitrary map from the base ring to the degree-zero part, and flatness
 of the chart over `D₊(g i)` is flatness of the ring map `R → 𝒜 0 → Away 𝒜 (g i)`. -/
-theorem flat_toSpecZero_comp_of_flat_away {R : CommRingCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_flat_away {R : CommRingCat.{u}}
     (b : R ⟶ CommRingCat.of (𝒜 0)) {ι : Type*} (g : ι → A) (m : ι → ℕ)
     (hm : ∀ i, 0 < m i) (hg : ∀ i, g i ∈ 𝒜 (m i))
     (hadj : Algebra.adjoin (𝒜 0) (Set.range g) = ⊤)
     (hflat : ∀ i, RingHom.Flat
       ((fromZeroRingHom 𝒜 (Submonoid.powers (g i))).comp b.hom)) :
     Flat (Proj.toSpecZero 𝒜 ≫ Spec.map b) := by
-  exact flat_toSpecZero_comp_of_iSup_basicOpen_eq_top 𝒜 b g m hm hg
+  exact Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_iSup_basicOpen_eq_top 𝒜 b g m hm hg
     (Proj.iSup_basicOpen_eq_top' 𝒜 g (fun i ↦ ⟨_, hg i⟩) hadj) hflat
 
 /-- The same criterion with the covering hypothesis in the form `AlgebraicGeometry.Proj` uses for
 its affine open covers: the homogeneous elements `g i` of positive degree span the irrelevant
 ideal. -/
-theorem flat_toSpecZero_comp_of_flat_away' {R : CommRingCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_flat_away' {R : CommRingCat.{u}}
     (b : R ⟶ CommRingCat.of (𝒜 0)) {ι : Type*} (g : ι → A) (m : ι → ℕ)
     (hm : ∀ i, 0 < m i) (hg : ∀ i, g i ∈ 𝒜 (m i))
     (hspan : (HomogeneousIdeal.irrelevant 𝒜).toIdeal ≤ Ideal.span (Set.range g))
     (hflat : ∀ i, RingHom.Flat
       ((fromZeroRingHom 𝒜 (Submonoid.powers (g i))).comp b.hom)) :
     Flat (Proj.toSpecZero 𝒜 ≫ Spec.map b) := by
-  exact flat_toSpecZero_comp_of_iSup_basicOpen_eq_top 𝒜 b g m hm hg
+  exact Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_iSup_basicOpen_eq_top 𝒜 b g m hm hg
     (Proj.iSup_basicOpen_eq_top 𝒜 g hspan) hflat
 
 /-- **The homogeneous elements of positive degree span the irrelevant ideal.** -/
-theorem irrelevant_le_span_homogeneous :
+theorem _root_.Stacks.AlgebraicGeometry.Proj.irrelevant_le_span_homogeneous :
     (HomogeneousIdeal.irrelevant 𝒜).toIdeal ≤
       Ideal.span (Set.range fun i : Σ m : ℕ+, 𝒜 (m : ℕ) ↦ (i.2 : A)) := by
   classical
@@ -115,20 +115,20 @@ theorem irrelevant_le_span_homogeneous :
 
 /-- **The standard opens at the homogeneous elements of positive degree cover `Proj 𝒜`.** -/
 @[ega "II 3.1.6" "special case"]
-theorem iSup_basicOpen_homogeneous_eq_top :
+theorem _root_.Stacks.AlgebraicGeometry.Proj.iSup_basicOpen_homogeneous_eq_top :
     (⨆ i : Σ m : ℕ+, 𝒜 (m : ℕ), Proj.basicOpen 𝒜 (i.2 : A)) = ⊤ :=
-  Proj.iSup_basicOpen_eq_top 𝒜 _ (irrelevant_le_span_homogeneous 𝒜)
+  Proj.iSup_basicOpen_eq_top 𝒜 _ (Stacks.AlgebraicGeometry.Proj.irrelevant_le_span_homogeneous 𝒜)
 
 /-- **`Proj 𝒜` is flat over `Spec R` as soon as every standard affine chart at a homogeneous
 element of positive degree is.** No covering hypothesis is needed. -/
-theorem flat_toSpecZero_comp_of_flat_away_forall {R : CommRingCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_flat_away_forall {R : CommRingCat.{u}}
     (b : R ⟶ CommRingCat.of (𝒜 0))
     (hflat : ∀ (m : ℕ+) (f : 𝒜 (m : ℕ)), RingHom.Flat
       ((fromZeroRingHom 𝒜 (Submonoid.powers (f : A))).comp b.hom)) :
     Flat (Proj.toSpecZero 𝒜 ≫ Spec.map b) :=
-  flat_toSpecZero_comp_of_flat_away' 𝒜 b (ι := Σ i : ℕ+, 𝒜 (i : ℕ))
+  Stacks.AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_flat_away' 𝒜 b (ι := Σ i : ℕ+, 𝒜 (i : ℕ))
     (fun i ↦ (i.2 : A)) (fun i ↦ (i.1 : ℕ)) (fun i ↦ i.1.property) (fun i ↦ i.2.property)
-    (irrelevant_le_span_homogeneous 𝒜) fun i ↦ hflat i.1 i.2
+    (Stacks.AlgebraicGeometry.Proj.irrelevant_le_span_homogeneous 𝒜) fun i ↦ hflat i.1 i.2
 
 end AlgebraicGeometry.Proj
 
@@ -154,7 +154,7 @@ theorem flat_toBase_of_flat_away' {ι : S.affineOpens → Type*} (g : ∀ U, ι 
   refine d.prop_toBase @Flat fun U ↦ ?_
   rw [chartToOpen, ← Category.assoc,
     MorphismProperty.cancel_right_of_respectsIso (P := @Flat) _ (isAffineOpen U).isoSpec.inv]
-  exact Proj.flat_toSpecZero_comp_of_flat_away (𝒜 U) (d.base U) (g U) (m U) (hm U) (hg U)
+  exact AlgebraicGeometry.Proj.flat_toSpecZero_comp_of_flat_away (𝒜 U) (d.base U) (g U) (m U) (hm U) (hg U)
     (hadj U) (hflat U)
 
 end Stacks.RelativeProj.Data

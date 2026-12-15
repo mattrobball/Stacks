@@ -41,7 +41,8 @@ consumer may use whichever presentation of the direct sum it has to hand.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TorAmplitude
 
@@ -137,3 +138,4 @@ theorem hasFlatRepresentative_mapDerivedCategory_of_iso_sigma
         (h i))
 
 end StacksDraft.TorAmplitude
+end Stacks

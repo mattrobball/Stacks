@@ -47,17 +47,19 @@ The Quot presheaves take values in `Type (u + 1)`, so being a closed immersion i
 * [Stacks Project, Tag 083M](https://stacks.math.columbia.edu/tag/083M)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} {D₁ : Type*} {D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
   [Abelian D₁] [Abelian D₂] {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂}
@@ -105,7 +107,7 @@ theorem map_comp_cokernel_π_eq_zero_iff [L.PreservesEpimorphisms] [L.PreservesZ
     exact (cancel_epi (e.hom.app N)).1 (key.trans comp_zero.symm)
 
 /-- A map killed by `ψ` kills the projection onto the quotient by the kernel of `ψ`. -/
-theorem _root_.CategoryTheory.Limits.comp_cokernel_π_kernelSubobject_eq_zero {A N Q : D₁}
+theorem _root_.Stacks.CategoryTheory.Limits.comp_cokernel_π_kernelSubobject_eq_zero {A N Q : D₁}
     (ψ : A ⟶ Q) (ν : N ⟶ A) (h : ν ≫ ψ = 0) :
     ν ≫ cokernel.π (kernelSubobject ψ).arrow = 0 := by
   have hf : (kernelSubobject ψ).Factors ν := (kernelSubobject_factors_iff _ _).2 h
@@ -113,26 +115,27 @@ theorem _root_.CategoryTheory.Limits.comp_cokernel_π_kernelSubobject_eq_zero {A
 
 /-- If `p ≫ χ` is the projection onto the quotient by `K`, with `χ` an epimorphism, then the
 quotient of the source of `p` induced by the quotient presented by `χ` is the one by `K`. -/
-theorem _root_.CategoryTheory.Limits.kernelSubobject_comp_cokernel_π_kernelSubobject
+theorem _root_.Stacks.CategoryTheory.Limits.kernelSubobject_comp_cokernel_π_kernelSubobject
     {A M : D₁} (p : A ⟶ M) (K : Subobject A) (χ : M ⟶ cokernel K.arrow) [Epi χ]
     (h : p ≫ χ = cokernel.π K.arrow) :
     kernelSubobject (p ≫ cokernel.π (kernelSubobject χ).arrow) = K := by
   rw [← kernelSubobject_comp_mono _ (Abelian.cokernelKernelSubobjectIso χ).hom]
   simp only [Category.assoc, Abelian.cokernel_π_kernelSubobject_comp, h,
-    kernelSubobject_cokernel_π]
+    Limits.kernelSubobject_cokernel_π]
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
 variable (D : QuotSituation B S hS)
 
 /-- The Quot situation of a second quasi-coherent module `G` on the same space `X` over `B`. -/
-abbrev withModule (G : Modules.{u, u} B S hS D.X.obj D.X.property) (hG : G.IsQuasicoherentOnSite) :
+abbrev withModule (G : Modules.{u, u} B S hS D.X.obj D.X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     QuotSituation B S hS where
   X := D.X
   Y := D.Y
@@ -141,7 +144,7 @@ abbrev withModule (G : Modules.{u, u} B S hS D.X.obj D.X.property) (hG : G.IsQua
   quasicoherent := hG
   finitePresentation := D.finitePresentation
 
-variable {G : Modules.{u, u} B S hS D.X.obj D.X.property} {hG : G.IsQuasicoherentOnSite}
+variable {G : Modules.{u, u} B S hS D.X.obj D.X.property} {hG : (SheafOfModules.IsQuasicoherentOnSite G)}
   (φ : D.F ⟶ G)
 
 /-- The base change `φ_T : F_T ⟶ G_T` of a map of `𝒪_X`-modules to a test scheme. -/
@@ -178,7 +181,7 @@ def quotientSubobject (T : SchemesOver D.Y)
 def quotientSubobjectIso (T : SchemesOver D.Y)
     (L : Subobject ((D.withModule G hG).baseChangeModule T)) :
     D.quotientModule T (D.quotientSubobject φ T L) ≅ (D.withModule G hG).quotientModule T L :=
-  Abelian.cokernelKernelSubobjectIso
+  CategoryTheory.Abelian.cokernelKernelSubobjectIso
     (D.baseChangeModuleMap φ T ≫ (D.withModule G hG).quotientProjection T L)
 
 /-- A member of `Quot_{G/X/B}(T)` induces a member of `Quot_{F/X/B}(T)`. -/
@@ -197,7 +200,7 @@ theorem quotientPullback_quotientSubobject {T' T : SchemesOver D.Y} (g : T' ⟶ 
       D.quotientSubobject φ T' ((D.withModule G hG).quotientPullback g L) :=
   have := D.epi_baseChangeModuleMap (hG := hG) φ T
   have := D.epi_baseChangeModuleMap (hG := hG) φ T'
-  Functor.conjSubobject_kernelSubobject_map_comp_cokernel_π (D.baseChangeComparison g) φ L
+  CategoryTheory.Functor.conjSubobject_kernelSubobject_map_comp_cokernel_π (D.baseChangeComparison g) φ L
 
 /-- **The transformation `Quot_{G/X/B} ⟶ Quot_{F/X/B}`** induced by a surjection `φ : F ⟶ G`, on
 the test schemes over `B`: a quotient `G_T ⟶ Q` goes to the quotient `F_T ⟶ G_T ⟶ Q`. -/
@@ -210,11 +213,11 @@ def quotientInclusion : (D.withModule G hG).quotFunctor ⟶ D.quotFunctor where
 theorem quotientSubobject_injective (T : SchemesOver D.Y) :
     Function.Injective (D.quotientSubobject (hG := hG) φ T) := by
   intro L L' h
-  obtain ⟨e, he⟩ := Abelian.exists_iso_of_kernelSubobject_eq _ _ h
+  obtain ⟨e, he⟩ := CategoryTheory.Abelian.exists_iso_of_kernelSubobject_eq _ _ h
   have he' : (D.withModule G hG).quotientProjection T L ≫ e.hom =
       (D.withModule G hG).quotientProjection T L' :=
     (cancel_epi (D.baseChangeModuleMap φ T)).1 (by rw [← Category.assoc]; exact he)
-  rw [← kernelSubobject_cokernel_π L, ← kernelSubobject_cokernel_π L']
+  rw [← CategoryTheory.Limits.kernelSubobject_cokernel_π L, ← CategoryTheory.Limits.kernelSubobject_cokernel_π L']
   change kernelSubobject ((D.withModule G hG).quotientProjection T L) =
     kernelSubobject ((D.withModule G hG).quotientProjection T L')
   have : Mono e.hom := ⟨fun g h w => by
@@ -230,11 +233,11 @@ theorem shortExact_kernel :
     (by dsimp; infer_instance) (by dsimp; infer_instance)
 
 /-- The kernel of a surjection of quasi-coherent modules is quasi-coherent (Stacks 03M1). -/
-theorem isQuasicoherentOnSite_kernel_surjection (hG : G.IsQuasicoherentOnSite) :
-    (kernel φ).IsQuasicoherentOnSite := by
-  have : (ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).X₂.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_kernel_surjection (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite (kernel φ)) := by
+  have : (SheafOfModules.IsQuasicoherentOnSite (ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).X₂) :=
     D.quasicoherent
-  have : (ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).X₃.IsQuasicoherentOnSite := hG
+  have : (SheafOfModules.IsQuasicoherentOnSite (ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ)).X₃) := hG
   exact isQuasicoherent_left_of_shortExact' _ (D.shortExact_kernel φ)
 
 /-- Pullback of modules along a morphism of algebraic spaces preserves zero morphisms. -/
@@ -276,7 +279,7 @@ theorem exists_quotientSubobject_eq_iff {T : SchemesOver D.Y} {K : Subobject (D.
     have hν : (modulePullback B S hS (D.sourceProjection T)).map (kernel.ι φ) ≫
         (D.baseChangeModuleMap φ T ≫ (D.withModule G hG).quotientProjection T L) = 0 := by
       rw [← Category.assoc, D.map_kernel_ι_comp_baseChangeModuleMap φ T, zero_comp]
-    exact comp_cokernel_π_kernelSubobject_eq_zero _ _ hν
+    exact CategoryTheory.Limits.comp_cokernel_π_kernelSubobject_eq_zero _ _ hν
   · intro h
     let χ : (D.withModule G hG).baseChangeModule T ⟶ D.quotientModule T K :=
       (D.baseChangeModuleMapIsColimit φ T).desc (CokernelCofork.ofπ _ h)
@@ -285,9 +288,9 @@ theorem exists_quotientSubobject_eq_iff {T : SchemesOver D.Y} {K : Subobject (D.
     have : Epi χ := epi_of_epi_fac hχ
     refine ⟨kernelSubobject χ, ?_, ?_⟩
     · exact ((D.withModule G hG).mem_properlySupportedQuotients_iff T _).2
-        (IsQuotModule.of_iso (Abelian.cokernelKernelSubobjectIso χ).symm
+        (IsQuotModule.of_iso (CategoryTheory.Abelian.cokernelKernelSubobjectIso χ).symm
           ((D.mem_properlySupportedQuotients_iff T K).1 hK))
-    · exact kernelSubobject_comp_cokernel_π_kernelSubobject _ K χ hχ
+    · exact CategoryTheory.Limits.kernelSubobject_comp_cokernel_π_kernelSubobject _ K χ hχ
 
 omit [Epi φ] in
 /-- **The vanishing of `N_T ⟶ F_T ⟶ F_T/K` after base change.** For `t : T' ⟶ T`, the pullback of
@@ -300,7 +303,7 @@ theorem modulePullback_relativeMap_eq_zero_iff {T' T : SchemesOver D.Y} (g : T' 
           D.quotientProjection T K) = 0 ↔
       (modulePullback B S hS (D.sourceProjection T')).map (kernel.ι φ) ≫
         D.quotientProjection T' (D.quotientPullback g K) = 0 :=
-  Functor.map_comp_cokernel_π_eq_zero_iff (D.baseChangeComparison g) (kernel.ι φ) K
+  CategoryTheory.Functor.map_comp_cokernel_π_eq_zero_iff (D.baseChangeComparison g) (kernel.ι φ) K
 
 /-- The value of `Quot_{G/X/B} ⟶ Quot_{F/X/B}` at a test scheme. -/
 theorem quotientInclusion_app (T : SchemesOver D.Y)
@@ -385,7 +388,7 @@ The Quot functors take values in `Type (u + 1)`, so representability is read thr
 @[stacks 0DP5]
 theorem relative_closedImmersionOver_quotientInclusion :
     D.closedImmersionOver.relative uliftYoneda.{u + 1} (D.quotientInclusion (hG := hG) φ) := by
-  refine MorphismProperty.relative_of_injective_of_imageLoci _ _ ?_
+  refine CategoryTheory.MorphismProperty.relative_of_injective_of_imageLoci _ _ ?_
     (D.exists_imageLocus_quotientInclusion φ)
   rintro ⟨T⟩ ⟨L, hL⟩ ⟨L', hL'⟩ h
   have h' := ((D.quotientInclusion_app (hG := hG) φ T ⟨L, hL⟩).symm.trans h).trans
@@ -397,3 +400,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

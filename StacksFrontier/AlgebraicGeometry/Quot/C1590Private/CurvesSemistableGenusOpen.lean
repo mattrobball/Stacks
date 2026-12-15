@@ -55,14 +55,16 @@ No declaration here carries a `stacks` attribute: `hss`, `hopen` and `hR` are ar
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -94,7 +96,7 @@ these, for `g ≥ 1`, partition `S`. -/
 theorem semistable_genus_decomposition (hopen : PrestableGenusLociOpen B hZ)
     (G : CurveFamily B hZ) (hG : IsSemistableCurveFamily B hZ G) :
     ∃ Ω : ℕ → Set ((BigFppfOver.toScheme B integerBase hZ).obj G.base),
-      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
         Ω 0 = ∅ ∧ ⋃ (g : ℕ) (_ : 1 ≤ g), Ω g = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
           IsSemistableCurveFamilyOfFibreGenus B hZ g F ↔
@@ -142,7 +144,7 @@ theorem curvesSemistableOfGenus_isOpenSubstack_and_factors_iff_of
             CurveFamily.HasGenus B hZ (y.obj (Over.mk (𝟙 U.left))) g)) ∧
     ∀ G : CurveFamily B hZ, IsSemistableCurveFamily B hZ G →
       ∃ Ω : ℕ → Set ((BigFppfOver.toScheme B integerBase hZ).obj G.base),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           Ω 0 = ∅ ∧ ⋃ (g : ℕ) (_ : 1 ≤ g), Ω g = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsSemistableCurveFamilyOfFibreGenus B hZ g F ↔
@@ -159,8 +161,8 @@ theorem curvesSemistableOfGenus_isOpenSubstack_and_factors_iff_of
 /-- **The genus of the family of curves of a proper scheme over a field.** For a proper scheme
 `X` of dimension at most one over a field `k`, all fibres of its family of curves have genus `n`
 exactly when `X` has genus `n` over `k`. -/
-theorem hasFibresOfGenus_curveFamilyOfScheme_iff {k : Type u} [Field k] (X : Over (Spec (.of k)))
-    [IsProper X.hom] (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+theorem hasFibresOfGenus_curveFamilyOfScheme_iff {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsProper X.hom] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
     (n : ℕ) :
     (curveFamilyOfScheme X B hZ hk hdim).HasFibresOfGenus n ↔ genus X.hom = n :=
   CurveFamily.hasFibresOfGenus_curveFamilyOfSchemeMorphism_iff
@@ -171,7 +173,7 @@ theorem hasFibresOfGenus_curveFamilyOfScheme_iff {k : Type u} [Field k] (X : Ove
 over a field `k`, its family of curves is semistable of genus `n` exactly when it is semistable
 and `X` has genus `n` over `k`. -/
 theorem isSemistableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff {k : Type u} [Field k]
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hdim : topologicalKrullDim X.left ≤ 1) (n : ℕ) :
     IsSemistableCurveFamilyOfFibreGenus B hZ n (curveFamilyOfScheme X B hZ hk hdim) ↔
       IsSemistableCurveFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ∧ genus X.hom = n :=
@@ -185,8 +187,8 @@ scheme-valued point `y` whose family is identified with that of `X`, which is pa
 0E0E. -/
 theorem factors_curvesSemistableOfGenus_over_field_iff {g : ℕ}
     (hssg : IsOpenCurvesLocus B hZ (IsSemistableCurveFamilyOfFibreGenus B hZ g))
-    {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-    (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+    {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
     (U : BigFppfOver B integerBase hZ) (y : BigFppfOver B U.left.obj U.left.property ⥤
         CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -205,8 +207,8 @@ singularities of `X` are at-worst-nodal, `dim X = 1`, `k = H⁰(X, 𝒪_X)`, the
 and `X` has no rational tail. This is part (2) of Stacks 0E70, with the genus added. -/
 theorem factors_curvesSemistableOfGenus_over_field_iff_noRationalTail {g : ℕ} (hg : 1 ≤ g)
     (hssg : IsOpenCurvesLocus B hZ (IsSemistableCurveFamilyOfFibreGenus B hZ g))
-    {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-    (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+    {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
     (U : BigFppfOver B integerBase hZ) (y : BigFppfOver B U.left.obj U.left.property ⥤
         CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -214,9 +216,9 @@ theorem factors_curvesSemistableOfGenus_over_field_iff_noRationalTail {g : ℕ} 
     (∃ z : BigFppfOver B U.left.obj U.left.property ⥤
         ObjectProperty.FullSubcategory (IsSemistableCurveFamilyOfFibreGenus B hZ g),
         z ⋙ ObjectProperty.ι (IsSemistableCurveFamilyOfFibreGenus B hZ g) = y) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
           ∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C := by
   rw [factors_curvesSemistableOfGenus_over_field_iff hssg X hk hdim U y hy e,
     isSemistableCurveFamily_curveFamilyOfScheme_iff X hk hdim]
@@ -234,8 +236,8 @@ globally generated for every `m ≥ 2`. This is part (2)(c) of Stacks 0E70, with
 the dualizing sheaf `ω_X` is invertible because `X` is nodal. -/
 theorem factors_curvesSemistableOfGenus_over_field_iff_globallyGenerated {g : ℕ}
     (hssg : IsOpenCurvesLocus B hZ (IsSemistableCurveFamilyOfFibreGenus B hZ g))
-    {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-    (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+    {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
     (U : BigFppfOver B integerBase hZ) (y : BigFppfOver B U.left.obj U.left.property ⥤
         CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -243,18 +245,18 @@ theorem factors_curvesSemistableOfGenus_over_field_iff_globallyGenerated {g : �
     (∃ z : BigFppfOver B U.left.obj U.left.property ⥤
         ObjectProperty.FullSubcategory (IsSemistableCurveFamilyOfFibreGenus B hZ g),
         z ⋙ ObjectProperty.ι (IsSemistableCurveFamilyOfFibreGenus B hZ g) = y) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-      haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+      haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
       ∃ (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X.left)
         (hdim1 : topologicalKrullDim X.left = 1)
-        (hΓ : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
-        haveI : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hΓ
-        haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ Spec (.of k))
+        (hΓ : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)),
+        haveI : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hΓ
+        haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ AlgebraicGeometry.Spec (.of k))
         letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X.left
           hdim1 hnodal
         genus X.hom = g ∧ ∀ m : ℕ, 2 ≤ m → SheafOfModules.IsGeneratedByGlobalSections
           (tensorPower X.left.presheaf X.left.ringCatSheaf.property
-            (Stacks.Duality.dualizingSheafOverField (X.left ↘ Spec (.of k))) m) := by
+            (Stacks.Duality.dualizingSheafOverField (X.left ↘ AlgebraicGeometry.Spec (.of k))) m) := by
   rw [factors_curvesSemistableOfGenus_over_field_iff hssg X hk hdim U y hy e,
     isSemistableCurveFamily_curveFamilyOfScheme_iff_globallyGenerated X hk hdim]
   constructor
@@ -266,3 +268,4 @@ theorem factors_curvesSemistableOfGenus_over_field_iff_globallyGenerated {g : �
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -59,18 +59,20 @@ stated through the restriction homomorphism.
 * [Stacks Project, Tag 084U](https://stacks.math.columbia.edu/tag/084U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X) {U₀ R₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
   {t : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj R₀) ⟶
@@ -89,7 +91,7 @@ theorem isStagesColimit_appTop_chartStagesCone (hI : A.ChartsBounded) :
         ((A.chartStagesDiagram U₀ f₀).map (homOfLE h).op).appTop.hom x)
       (fun (i : A.Stages) x =>
         ((A.chartStagesConeOfChartsBounded U₀ f₀ hI).π.app (op i)).appTop.hom x) := by
-  have _ : ∀ a : (A.Stages)ᵒᵖ, IsAffine ((A.chartStagesDiagram U₀ f₀).obj a) :=
+  have _ : ∀ a : (A.Stages)ᵒᵖ, AlgebraicGeometry.IsAffine ((A.chartStagesDiagram U₀ f₀).obj a) :=
     fun a => A.isAffine_chartStagesDiagram_obj U₀ f₀ a
   exact isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed (A.chartStagesDiagram U₀ f₀)
     (A.chartStagesConeOfChartsBounded U₀ f₀ hI) (A.isLimit_chartStagesConeOfChartsBounded U₀ f₀ hI)
@@ -119,3 +121,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

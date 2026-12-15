@@ -69,29 +69,31 @@ The statement is about the image point of the geometric point; for a point `x` o
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Germ flatness and flatness of a stalk map -/
 
 /-- Flatness of the stalk map of a composite with an open immersion on the left is flatness of
 the stalk map of the second factor: the stalk map of an open immersion is an isomorphism. -/
-private theorem flat_stalkMap_comp_isOpenImmersion_iff {W X Y : Scheme.{u}} (j : W ⟶ X)
-    [IsOpenImmersion j] (f : X ⟶ Y) (w : W) :
+private theorem flat_stalkMap_comp_isOpenImmersion_iff {W X Y : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (f : X ⟶ Y) (w : W) :
     ((j ≫ f).stalkMap w).hom.Flat ↔ (f.stalkMap (j w)).hom.Flat := by
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   exact RingHom.Flat.comp_iff_of_bijective_left
     (ConcreteCategory.bijective_of_isIso (j.stalkMap w))
 
 /-- The germ morphism induced by a morphism of schemes at a point of its source is flat, in
 the sense of [Stacks Project, Tag 04ND], exactly when the induced homomorphism of local rings
 at that point is flat. -/
-theorem MorphismOfGerms.isFlat_ofSchemeHom_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+theorem MorphismOfGerms.isFlat_ofSchemeHom_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     MorphismOfGerms.IsFlat (MorphismOfGerms.ofSchemeHom f x) ↔ (f.stalkMap x).hom.Flat := by
   refine ⟨fun h => Space.flatAt_of_isFlat_germ f x h, fun h => ?_⟩
   refine ⟨⟨⊤, by simp, X.topIso.hom ≫ f, by change f x = f x; rfl⟩, rfl, ?_⟩
@@ -125,8 +127,8 @@ and (3), stated for ring maps. -/
 private theorem flat_comp_isHenselization_iff {R Rh Rsh A : Type*} [CommRing R] [IsLocalRing R]
     [CommRing Rh] [IsLocalRing Rh] [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rh]
     [Algebra Rh Rsh] [Algebra R Rsh] [IsScalarTower R Rh Rsh]
-    [IsHenselization R (ResidueField R) Rh] {K : Type*} [Field K]
-    [Algebra (ResidueField R) K] [IsHenselization R K Rsh] [CommRing A] (g : Rsh →+* A) :
+    [Stacks.IsLocalRing.IsHenselization R (ResidueField R) Rh] {K : Type*} [Field K]
+    [Algebra (ResidueField R) K] [Stacks.IsLocalRing.IsHenselization R K Rsh] [CommRing A] (g : Rsh →+* A) :
     (g.comp (algebraMap R Rsh)).Flat ↔ g.Flat := by
   let : Module Rsh A := g.toAlgebra.toModule
   exact (flat_tfae_henselization (R := R) (Rh := Rh) (Rsh := Rsh) (K := K) (Msh := A)).out 1 3
@@ -136,7 +138,7 @@ strict henselizations identifies flatness of its two vertical arrows. -/
 private theorem flat_iff_of_henselizationTower_square {R A K L : Type*} [CommRing R]
     [IsLocalRing R] [CommRing A] [IsLocalRing A] [Field K] [Algebra (ResidueField R) K]
     [IsSepClosure (ResidueField R) K] [Field L] [Algebra (ResidueField A) L]
-    [IsSepClosure (ResidueField A) L] (T : HenselizationTower R K) (U : HenselizationTower A L)
+    [IsSepClosure (ResidueField A) L] (T : Stacks.IsLocalRing.HenselizationTower R K) (U : Stacks.IsLocalRing.HenselizationTower A L)
     (f : R →+* A) (g : T.strictHenselization →+* U.strictHenselization)
     (h : g.comp (algebraMap R T.strictHenselization) =
       (algebraMap A U.strictHenselization).comp f) : f.Flat ↔ g.Flat := by
@@ -155,19 +157,19 @@ through chosen strict henselizations of the two local rings and chosen identific
 those with two further rings: it is flatness of any homomorphism matching the germs of global
 sections of the target. Affineness of the target is what makes the germs of its global
 sections generate the local ring, so the matching condition pins the homomorphism down. -/
-private theorem flat_stalkMap_iff_of_strictHenselization_germs {X Y : Scheme.{u}} [IsAffine Y]
+private theorem flat_stalkMap_iff_of_strictHenselization_germs {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) (x : X) (y : Y) (hxy : f x = y) {K L : Type*} [Field K]
     [Algebra (ResidueField (Y.presheaf.stalk y)) K]
     [IsSepClosure (ResidueField (Y.presheaf.stalk y)) K] [Field L]
     [Algebra (ResidueField (X.presheaf.stalk x)) L]
     [IsSepClosure (ResidueField (X.presheaf.stalk x)) L]
-    (T : HenselizationTower (Y.presheaf.stalk y) K)
-    (U : HenselizationTower (X.presheaf.stalk x) L) {C D : Type*} [CommRing C] [CommRing D]
+    (T : Stacks.IsLocalRing.HenselizationTower (Y.presheaf.stalk y) K)
+    (U : Stacks.IsLocalRing.HenselizationTower (X.presheaf.stalk x) L) {C D : Type*} [CommRing C] [CommRing D]
     (eY : T.strictHenselization ≃+* C) (eX : U.strictHenselization ≃+* D) (φ : C →+* D)
     (hc : ∀ a : Γ(Y, ⊤),
       φ (eY (algebraMap _ T.strictHenselization (Y.presheaf.germ ⊤ y trivial a))) =
         eX (algebraMap _ U.strictHenselization
-          (X.presheaf.germ ⊤ x trivial ((Scheme.Γ.map f.op).hom a)))) :
+          (X.presheaf.germ ⊤ x trivial ((AlgebraicGeometry.Scheme.Γ.map f.op).hom a)))) :
     (f.stalkMap x).hom.Flat ↔ φ.Flat := by
   subst hxy
   let g := eX.symm.toRingHom.comp (φ.comp eY.toRingHom)
@@ -175,9 +177,9 @@ private theorem flat_stalkMap_iff_of_strictHenselization_germs {X Y : Scheme.{u}
       (algebraMap _ U.strictHenselization).comp (f.stalkMap x).hom := by
     let : Algebra Γ(Y, ⊤) (Y.presheaf.stalk (f x)) :=
       TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨f x, trivial⟩ : (⊤ : Y.Opens))
-    have := (isAffineOpen_top Y).isLocalization_stalk (⟨f x, trivial⟩ : (⊤ : Y.Opens))
+    have := (AlgebraicGeometry.isAffineOpen_top Y).isLocalization_stalk (⟨f x, trivial⟩ : (⊤ : Y.Opens))
     apply IsLocalization.ringHom_ext
-      ((isAffineOpen_top Y).primeIdealOf ⟨f x, trivial⟩).asIdeal.primeCompl
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨f x, trivial⟩).asIdeal.primeCompl
     ext a
     change eX.symm (φ (eY (algebraMap _ T.strictHenselization
       (Y.presheaf.germ ⊤ (f x) trivial a)))) = _
@@ -190,7 +192,7 @@ private theorem flat_stalkMap_iff_of_strictHenselization_germs {X Y : Scheme.{u}
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Small étale neighbourhoods: existence and affine refinement -/
@@ -209,14 +211,14 @@ open immersion is étale. This is what makes the comparison of
 [Stacks Project, Tag 04KF] usable on germs of global chart sections. -/
 theorem exists_affine_smallEtaleNeighborhood {x : GeometricPoint B S hS F}
     (V : SmallEtaleNeighborhood x) :
-    ∃ W : SmallEtaleNeighborhood x, IsAffine (chartScheme W.chart) := by
+    ∃ W : SmallEtaleNeighborhood x, AlgebraicGeometry.IsAffine (chartScheme W.chart) := by
   obtain ⟨R, j, hj, q, hq⟩ :=
     exists_affine_point_refinement (chartGeometricPoint V) (chartGeometricPoint V).hom
   have := hj
-  have hB : B.Contains (Spec R) :=
+  have hB : B.Contains (AlgebraicGeometry.Spec R) :=
     Scheme.size_lt_of_isOpenImmersion j V.chart.obj.left.left.property
   exact ⟨(chartRefinement V hB j inferInstance q hq).left,
-    inferInstanceAs (IsAffine (Spec R))⟩
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R))⟩
 
 /-! ### The canonical homomorphism of étale local rings -/
 
@@ -233,7 +235,7 @@ pullback of sections. -/
 private theorem etaleLocalRingGerm_comp_map {x : GeometricPoint B S hS F}
     {U V : SmallEtaleNeighborhood x} (m : U ⟶ V) :
     (etaleLocalRingGerm B S hS F x (Opposite.op U)).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS F).map m.hom)).op).hom =
       etaleLocalRingGerm B S hS F x (Opposite.op V) := by
   have h := colimit.w (SmallEtaleNeighborhood.sections
@@ -243,9 +245,9 @@ private theorem etaleLocalRingGerm_comp_map {x : GeometricPoint B S hS F}
 
 /-- Pulling back chart sections along a composite is pulling back along the two factors. -/
 private theorem toScheme_gammaMap_comp {X Y Z : BigFppfOver B S hS} (a : X ⟶ Y) (b : Y ⟶ Z) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (a ≫ b)).op).hom =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a).op).hom.comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map b).op).hom := by
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (a ≫ b)).op).hom =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a).op).hom.comp
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map b).op).hom := by
   rw [Functor.map_comp, CategoryTheory.op_comp, Functor.map_comp, CommRingCat.hom_comp]
 
 /-- Maps into the two legs of a cartesian square of representables, agreeing over the base,
@@ -365,9 +367,9 @@ private theorem EtaleChartLift.germ_eq {f : F ⟶ G} {x : GeometricPoint B S hS 
     (hg : Z.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom)
     (hpg : Z.point ≫ g = V.point) :
     (etaleLocalRingGerm B S hS F x (Opposite.op Z)).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom =
       (etaleLocalRingGerm B S hS F x (Opposite.op L.U)).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map L.toImage).op).hom := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map L.toImage).op).hom := by
   obtain ⟨Q⟩ := nonempty_etaleChartLift (𝟙 F) Z
     (show SmallEtaleNeighborhood (geometricPointMap (𝟙 F) x) from N)
   have hqz : yoneda.map Q.toBase ≫ Z.chart.obj.hom = Q.U.chart.obj.hom := Q.chart_hom.symm
@@ -382,7 +384,7 @@ private theorem EtaleChartLift.germ_eq {f : F ⟶ G} {x : GeometricPoint B S hS 
   have he : (SmallEtale.toOver B S hS F).map m.hom ≫ g =
       (SmallEtale.toOver B S hS F).map n.hom ≫ L.toImage := hn.symm
   have he' := congrArg
-    (fun k => (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom) he
+    (fun k => (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom) he
   simp only [toScheme_gammaMap_comp] at he'
   exact congrArg
     (fun k => (etaleLocalRingGerm B S hS F x (Opposite.op Q.U)).comp k) he'
@@ -416,12 +418,12 @@ theorem existsUnique_etaleLocalRingMap (hF : IsAlgebraicSpace B S hS F) (f : F �
   set γ : ∀ V : SmallEtaleNeighborhood (geometricPointMap f x),
       (structurePresheaf B S hS G).obj (Opposite.op V.chart) →+* etaleLocalRing B S hS F x :=
     fun V => (etaleLocalRingGerm B S hS F x (Opposite.op (L V).U)).comp
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (L V).toImage).op).hom with hγ
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (L V).toImage).op).hom with hγ
   have hgerm : ∀ (V : SmallEtaleNeighborhood (geometricPointMap f x))
       (U : SmallEtaleNeighborhood x) (g : U.chart.obj.left ⟶ V.chart.obj.left),
       U.chart.obj.hom ≫ f = yoneda.map g ≫ V.chart.obj.hom → U.point ≫ g = V.point →
       (etaleLocalRingGerm B S hS F x (Opposite.op U)).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom = γ V :=
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom = γ V :=
     fun V U g hc hp => (L V).germ_eq U g hc hp
   set c : Cocone D :=
     { pt := etaleLocalRing B S hS F x
@@ -444,7 +446,7 @@ theorem existsUnique_etaleLocalRingMap (hF : IsAlgebraicSpace B S hS F) (f : F �
             intro z
             have hz := congrArg (fun k => k (ULift.down z)) h
             change γ V'.unop
-              ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a).op).hom
+              ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a).op).hom
                 (ULift.down z)) = γ V.unop (ULift.down z)
             simp only [hγ, toScheme_gammaMap_comp] at hz
             exact hz } } with hcdef
@@ -511,9 +513,9 @@ private theorem etaleLocalRingGerm_comp_eq_of_comm (hF : IsAlgebraicSpace B S hS
     (hg' : Z'.chart.obj.hom ≫ f = yoneda.map g' ≫ V.chart.obj.hom)
     (hpg' : Z'.point ≫ g' = V.point) :
     (etaleLocalRingGerm B S hS F x (Opposite.op Z)).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom =
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom =
       (etaleLocalRingGerm B S hS F x (Opposite.op Z')).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g').op).hom := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g').op).hom := by
   obtain ⟨N⟩ := nonempty_smallEtaleNeighborhood hF x
   obtain ⟨L⟩ := nonempty_etaleChartLift f N V
   rw [L.germ_eq Z g hg hpg, L.germ_eq Z' g' hg' hpg']
@@ -547,13 +549,13 @@ theorem isEtaleLocalRingMap_comp {H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     rw [← Category.assoc, hpl]; exact hpk
   rw [etaleLocalRingGerm_comp_eq_of_comm hF (f ≫ g) N Z h (l ≫ k) hcomm hpoint hcomm' hpoint']
   have target : (etaleLocalRingGerm B S hS F x (Opposite.op Z)).comp
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (l ≫ k)).op).hom =
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (l ≫ k)).op).hom =
       (φ.comp ψ).comp (etaleLocalRingGerm B S hS H
         (geometricPointMap g (geometricPointMap f x)) (Opposite.op P)) := by
     refine RingHom.ext fun a => ?_
     have h2 := DFunLike.congr_fun (hψ V P k hk hpk) a
     have h1 := DFunLike.congr_fun (hφ Z V l hl hpl)
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom a)
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom a)
     have hga := DFunLike.congr_fun (toScheme_gammaMap_comp (B := B) (S := S) (hS := hS) l k) a
     exact ((congrArg (fun t => etaleLocalRingGerm B S hS F x (Opposite.op Z) t) hga).trans
       h1).trans (congrArg (fun t => φ t) h2)
@@ -621,10 +623,10 @@ theorem isFlatAt_iff_etaleLocalRingMap_flat (hF : IsAlgebraicSpace B S hS F)
       MorphismOfGerms.isEtaleLocalOnSourceAndTarget_isFlat hF hG f x.image).mpr ?_
     exact ⟨c, (MorphismOfGerms.isFlat_ofSchemeHom_iff q u).mpr h⟩
   set E := bigEtaleSiteOfFppfSite B with hE
-  set TU := henselizationTower ((chartScheme U.chart).presheaf.stalk u)
+  set TU := Stacks.IsLocalRing.henselizationTower ((chartScheme U.chart).presheaf.stalk u)
     (separableClosure (ResidueField ((chartScheme U.chart).presheaf.stalk u))
       (chartGeometricPoint U).residueField) with hTU
-  set TV := henselizationTower ((chartScheme V.chart).presheaf.stalk v)
+  set TV := Stacks.IsLocalRing.henselizationTower ((chartScheme V.chart).presheaf.stalk v)
     (separableClosure (ResidueField ((chartScheme V.chart).presheaf.stalk v))
       (chartGeometricPoint V).residueField) with hTV
   refine hflat.trans (flat_stalkMap_iff_of_strictHenselization_germs q u v huv TV TU
@@ -637,14 +639,15 @@ theorem isFlatAt_iff_etaleLocalRingMap_flat (hF : IsAlgebraicSpace B S hS F)
         (etaleLocalRingGerm B S hS G (geometricPointMap f x) (Opposite.op V) a) :=
       congrArg _ (strictHenselizationEquivEtaleLocalRing_germ hG V E
         V.chart.obj.left.left.property TV a)
-    _ = etaleLocalRingGerm B S hS F x (Opposite.op U) ((Scheme.Γ.map q.op).hom a) :=
+    _ = etaleLocalRingGerm B S hS F x (Opposite.op U) ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a) :=
       (congrArg (fun k => k a)
         (etaleLocalRingMap_isEtaleLocalRingMap hF f x U V g hc hp)).symm
     _ = _ := (strictHenselizationEquivEtaleLocalRing_germ hF U E
-      U.chart.obj.left.left.property TU ((Scheme.Γ.map q.op).hom a)).symm
+      U.chart.obj.left.left.property TU ((AlgebraicGeometry.Scheme.Γ.map q.op).hom a)).symm
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

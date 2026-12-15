@@ -12,7 +12,9 @@ compatible with the divided powers of the extension `A⟨T⟩ = A ⊕ AT`.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 attribute [local implicit_reducible] TwistedModule
 
@@ -633,3 +635,4 @@ theorem oddExtensionDifferential_compatible
     exact Prod.ext hfst hsnd
 
 end DividedPowers.TateResolution
+end Stacks

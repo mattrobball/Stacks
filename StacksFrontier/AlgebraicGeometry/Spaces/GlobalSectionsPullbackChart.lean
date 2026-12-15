@@ -26,9 +26,10 @@ commutative diagram of étale scheme charts `V' ⟶ V` above `g`, it is the char
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sheaves.RingedToposModules (pullbackAdjPushforwardModules)
@@ -36,8 +37,9 @@ open Stacks.Sheaves.RingedToposModules (pullbackAdjPushforwardModules)
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **The geometric comparison of global sections of a direct image, on a chart.**  For a global
@@ -50,9 +52,9 @@ theorem pushforwardTerminalHomEquiv_hom_app_chart (f : X ⟶ Y)
     (V : SmallEtale B S hS Y.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op) :
     ((smallEtaleRingedToposModulesHom B S hS f).toToposHom.pushforwardTerminalHomEquiv E t).hom.app
-        j.right (terminalSheafSection (SmallEtale.topology B S hS X.obj) j.right) =
+        j.right (CategoryTheory.Sheaf.terminalSheafSection (SmallEtale.topology B S hS X.obj) j.right) =
       (moduleChartProjection B S hS f V j).app E
-        (t.hom.app (op V) (terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op V))) := by
+        (t.hom.app (op V) (CategoryTheory.Sheaf.terminalSheafSection (SmallEtale.topology B S hS Y.obj) (op V))) := by
   set k := (smallEtaleRingedToposModulesHom B S hS f).toToposHom.pushforwardTerminalHomEquiv E t
   have ht : t = (((smallEtaleRingedToposModulesHom B S hS f).toToposHom.pushforwardTerminalHomEquiv
         (⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)))).symm (𝟙 _)) ≫
@@ -64,7 +66,7 @@ theorem pushforwardTerminalHomEquiv_hom_app_chart (f : X ⟶ Y)
         (smallEtaleRingedToposModulesHom B S hS f).toToposHom E k _)
   rw [ht]
   refine Eq.trans ?_ (NatTrans.naturality_apply (moduleChartProjection B S hS f V j) k _).symm
-  exact congrArg (k.hom.app j.right) (eq_terminalSheafSection _).symm
+  exact congrArg (k.hom.app j.right) (CategoryTheory.Sheaf.eq_terminalSheafSection _).symm
 
 /-- The unit of the adjunction of **Stacks 03LU** is, on sections, the unit of the adjunction of
 **Stacks 03D7** for the small étale ringed topoi: the two differ by the comparison of the two
@@ -118,3 +120,4 @@ theorem modulePullbackGlobalSection_val_chartDiagram (g : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

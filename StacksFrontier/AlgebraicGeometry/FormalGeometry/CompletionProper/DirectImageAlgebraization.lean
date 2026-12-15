@@ -155,14 +155,14 @@ public theorem isKernelCokernelAnnihilatedByPower_iso_comp {Y : Scheme.{u}}
 
 /-! ### The direct image of a coherent module along a proper morphism -/
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f]
 
 /-- The direct image of a coherent module along a proper morphism onto a locally Noetherian base,
 as a coherent module. Coherence is [Stacks, Tag 02O5], unconditional. -/
 public def properPushforwardCoherent
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     AlgebraicGeometry.SheafOfModules.CoherentModules Y.ringCatSheaf :=
-  haveI : F.obj.IsCoherent := F.property
+  haveI : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   ⟨(Scheme.Modules.pushforward f).obj F.obj,
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F.obj⟩
 
@@ -223,15 +223,15 @@ public theorem isKernelCokernelAnnihilatedByPower_properDirectImageCompletionMap
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app 𝒢.obj))) :
     IsKernelCokernelAnnihilatedByPower K
       (properDirectImageCompletionMap f J 𝒢 F b G e) := by
-  have : 𝒢.obj.IsCoherent := 𝒢.property
-  have : F.obj.IsCoherent := F.property
-  have : ((𝟭 Y.Modules).obj 𝒢.obj).IsCoherent := 𝒢.property
-  have : ((Scheme.Modules.pullback f).obj 𝒢.obj).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent 𝒢.obj) := 𝒢.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+  have : (Root.SheafOfModules.IsCoherent ((𝟭 Y.Modules).obj 𝒢.obj)) := 𝒢.property
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj 𝒢.obj)) :=
     AlgebraicGeometry.isCoherent_pullback f 𝒢.obj
-  have : ((Scheme.Modules.pushforward f).obj
-      ((Scheme.Modules.pullback f).obj 𝒢.obj)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+      ((Scheme.Modules.pullback f).obj 𝒢.obj))) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f _
-  have : ((Scheme.Modules.pullback f ⋙ Scheme.Modules.pushforward f).obj 𝒢.obj).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f ⋙ Scheme.Modules.pushforward f).obj 𝒢.obj)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f
       ((Scheme.Modules.pullback f).obj 𝒢.obj)
   -- the closing paragraph of the source, applied to the adjunction map itself

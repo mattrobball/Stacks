@@ -74,15 +74,17 @@ which Stacks 0DNP does not assume. So the pointwise half is proved here, untagge
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 075U.** A 1-morphism of algebraic stacks over `S` is *smooth* when it passes the
 existential smooth-diagram test of Stacks 06FM at smoothness of morphisms of algebraic spaces:
@@ -115,3 +117,4 @@ theorem hasPropertyOnSomeSmoothDiagram_isLocallyOfFinitePresentation_of_isSmooth
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

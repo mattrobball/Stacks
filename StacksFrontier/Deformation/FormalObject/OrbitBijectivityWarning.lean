@@ -69,7 +69,8 @@ different orbits.
 
 @[expose] public section
 
-open CategoryTheory Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.Polynomial
 
 namespace Deformation.OrbitQuotient
 
@@ -253,7 +254,7 @@ theorem orbitRel_comp {A B : ArtinianLocalAlgCat.{0, 0, 0} Lam Kay} (f : A ⟶ B
 
 /-- The quotient of the functor represented by the dual numbers by the involution. -/
 noncomputable def quotFun : ArtinianLocalAlgCat.{0, 0, 0} Lam Kay ⥤ Type 0 where
-  obj A := Quotient (orbitSetoid A)
+  obj A := _root_.Quotient (orbitSetoid A)
   map {A B} f := TypeCat.ofHom
     (Quotient.map (fun alpha => alpha ≫ artinianToComplete.map f)
       (fun _ _ h => orbitRel_comp f h))
@@ -316,7 +317,7 @@ theorem xi_base : xi.base = dualBase := rfl
 
 /-! ### Failure of Schlessinger's condition (S2) -/
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- The functor `artinianToComplete` is faithful. -/
 theorem artinianToComplete_map_injective {A B : ArtinianLocalAlgCat.{0, 0, 0} Lam Kay}
@@ -511,7 +512,7 @@ theorem associatedMorphism_eq (P : ChosenPushforwards quotCat) :
   have hobj : ∀ X : (restrictedCoyoneda dualBase).Elements,
       (associatedMorphism quotCat_isPredeformationCategory.cofibered xi P).toBasedFunctor.obj X =
         (elementsBasedFunctor toQuot).obj X := fun X => associatedMorphism_obj P X
-  refine BasedCategory.BasedFunctor.ext' (CategoryTheory.Functor.ext hobj ?_)
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' (CategoryTheory.Functor.ext hobj ?_)
   intro X Y h
   apply Functor.Elements.hom_ext
   have hlift : (BasedCategory.ofFunctor
@@ -779,3 +780,4 @@ theorem exists_versal_orbitBijective_not_schlessingerConditionS2 :
     hasBijectiveDifferentialOnDerivationOrbits, not_schlessingerConditionS2⟩
 
 end Deformation
+end Stacks

@@ -89,7 +89,7 @@ theorem epi_unitToPushforwardObjUnit_structureSheafHom {Z X : Scheme.{u}} (i : Z
   set h := _root_.SheafOfModules.unitToPushforwardObjUnit
     (RingedSpaceModuleAdjunction.structureSheafHom i.toLRSHom.toShHom)
   have hloc := isLocallySurjective_c_toShHom i
-  have hlocAb : Presheaf.IsLocallySurjective
+  have hlocAb : CategoryTheory.Presheaf.IsLocallySurjective
       (Opens.grothendieckTopology X.carrier)
       ((_root_.SheafOfModules.toSheaf R).map h).hom := by
     constructor

@@ -51,12 +51,12 @@ beside the two squares of Stacks 043Z it belongs with.
 @[expose] public section
 
 add_to_stacks 04P9 "the lower-left square"
-  AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct
+  Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct
 
 add_to_stacks 04P9 "the lower-right square"
-  AlgebraicGeometry.Space.isPullback_comp_source
+  Stacks.AlgebraicGeometry.Space.isPullback_comp_source
 
 add_to_stacks 04P9 "the upper square"
-  AlgebraicGeometry.Space.isPullback_fst_comp
+  Stacks.AlgebraicGeometry.Space.isPullback_fst_comp
 
 end

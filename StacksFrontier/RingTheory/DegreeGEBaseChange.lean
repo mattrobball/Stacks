@@ -38,11 +38,13 @@ isomorphisms are compatible with the inclusions `𝔪ᵐ ⊆ 𝔪ⁿ` for `n ≤
 * [Stacks Project, Tag 08RE](https://stacks.math.columbia.edu/tag/08RE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {A : Type*} [CommRing A] {B : Type*} [CommRing B] [Algebra A B] (σ : Type*)
 
@@ -53,7 +55,7 @@ variable (A) in
 @[simp]
 theorem coe_basisDegreeGE (n : ℕ) (d : {d : σ →₀ ℕ // n ≤ d.degree}) :
     ((basisDegreeGE σ A n d : degreeGE σ A n) : MvPolynomial σ A) =
-      monomial (d : σ →₀ ℕ) 1 := by
+      _root_.MvPolynomial.monomial (d : σ →₀ ℕ) 1 := by
   simp [basisDegreeGE, Module.Basis.span_apply]
 
 /-! ### `degreeGE` is antitone -/
@@ -69,24 +71,24 @@ theorem degreeGE_antitone {n m : ℕ} (h : n ≤ m) : degreeGE σ A m ≤ degree
 /-- `map (algebraMap A B)` carries a polynomial all of whose monomials have degree at least `n`
 to one with the same property. -/
 theorem map_mem_degreeGE {n : ℕ} {p : MvPolynomial σ A} (hp : p ∈ degreeGE σ A n) :
-    map (algebraMap A B) p ∈ degreeGE σ B n :=
-  fun d hd => hp d (support_map_subset _ _ hd)
+    _root_.MvPolynomial.map (algebraMap A B) p ∈ degreeGE σ B n :=
+  fun d hd => hp d (_root_.MvPolynomial.support_map_subset _ _ hd)
 
 variable (A B) in
 /-- **The comparison map `𝔪ⁿ ⟶ 𝔪ⁿ_B`**, `A`-linear, given by `map (algebraMap A B)` on
 coefficients. -/
 def degreeGEMap (n : ℕ) : degreeGE σ A n →ₗ[A] degreeGE σ B n where
-  toFun p := ⟨map (algebraMap A B) (p : MvPolynomial σ A), map_mem_degreeGE σ p.property⟩
+  toFun p := ⟨_root_.MvPolynomial.map (algebraMap A B) (p : MvPolynomial σ A), map_mem_degreeGE σ p.property⟩
   map_add' _ _ := Subtype.ext (map_add (MvPolynomial.map (algebraMap A B)) _ _)
   map_smul' a p := Subtype.ext
-    ((mapAlgHom (R := A) (σ := σ) (Algebra.ofId A B)).toLinearMap.map_smul a
+    ((_root_.MvPolynomial.mapAlgHom (R := A) (σ := σ) (Algebra.ofId A B)).toLinearMap.map_smul a
       (p : MvPolynomial σ A))
 
 /-- The comparison map `𝔪ⁿ ⟶ 𝔪ⁿ_B` sends `p` to `map (algebraMap A B) p`. -/
 @[simp]
 theorem coe_degreeGEMap_apply (n : ℕ) (p : degreeGE σ A n) :
     ((degreeGEMap A B σ n p : degreeGE σ B n) : MvPolynomial σ B) =
-      map (algebraMap A B) (p : MvPolynomial σ A) :=
+      _root_.MvPolynomial.map (algebraMap A B) (p : MvPolynomial σ A) :=
   rfl
 
 variable (A B) in
@@ -141,3 +143,4 @@ theorem degreeGEBaseChange_comp_baseChange_inclusion {n m : ℕ} (h : n ≤ m) :
 end MvPolynomial
 
 end
+end Stacks

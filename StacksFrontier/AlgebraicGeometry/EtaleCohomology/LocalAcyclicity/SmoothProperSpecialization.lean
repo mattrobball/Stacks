@@ -33,10 +33,11 @@ every specialization map `sp : (Rf_*F)_s ⟶ (Rf_*F)_t` is an isomorphism (Tag 0
 * [Stacks Project, Tag 0GJW](https://stacks.math.columbia.edu/tag/0GJW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -55,8 +56,8 @@ theorem isLocallyAcyclic_of_isUniversallyLocallyAcyclic {X S : Scheme.{u}} (hX :
     (hS : B.Contains S) (f : X ⟶ S)
     (h : IsUniversallyLocallyAcyclic f) :
     IsLocallyAcyclic B hX hS f := by
-  have hP : B.Contains (pullback f (𝟙 S)) := Scheme.size_pullback_lt _ _ hX hS
-  let e : X ⟶ pullback f (𝟙 S) := pullback.lift (𝟙 X) f (by simp)
+  have hP : B.Contains (Limits.pullback f (𝟙 S)) := Scheme.size_pullback_lt _ _ hX hS
+  let e : X ⟶ Limits.pullback f (𝟙 S) := pullback.lift (𝟙 X) f (by simp)
   have he : IsIso e := ⟨⟨pullback.fst f (𝟙 S), pullback.lift_fst _ _ _, by
     apply pullback.hom_ext
     · rw [Category.assoc, pullback.lift_fst, Category.comp_id, Category.id_comp]
@@ -67,9 +68,9 @@ theorem isLocallyAcyclic_of_isUniversallyLocallyAcyclic {X S : Scheme.{u}} (hX :
   intro x n hn hcop
   have h₁ := h S (𝟙 S) B hP hS (x.map e) n hn hcop
   have h₂ := isLocallyAcyclicAt_of_isIntegralHom B hP hS hS hX sq
-    (smallEtaleConstantZModComplex (pullback f (𝟙 S)) n) h₁
+    (smallEtaleConstantZModComplex (Limits.pullback f (𝟙 S)) n) h₁
   let iso : (smallEtaleDerivedPullbackAb e).obj
-      (smallEtaleConstantZModComplex (pullback f (𝟙 S)) n) ≅ smallEtaleConstantZModComplex X n :=
+      (smallEtaleConstantZModComplex (Limits.pullback f (𝟙 S)) n) ≅ smallEtaleConstantZModComplex X n :=
     ((smallEtalePullbackAb e).mapDerivedCategorySingleFunctor 0).app _ ≪≫
       (DerivedCategory.singleFunctor _ 0).mapIso
         ((smallEtalePullbackAbConstantSheafIso e).app _)
@@ -130,3 +131,4 @@ theorem isIso_specializationMap_of_smooth_of_isProper
 end AlgebraicGeometry
 
 end
+end Stacks

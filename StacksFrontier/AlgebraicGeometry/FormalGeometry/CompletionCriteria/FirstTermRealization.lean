@@ -190,7 +190,7 @@ theorem exists_finiteModule_smul_eq_zero_tilde_restrict_iso
     ∃ M : ModuleCat.{u} (CommRingCat.of S.A), Module.Finite S.A (M : Type u) ∧
       (∀ x : (M : Type u), f • x = 0) ∧
       Nonempty ((AlgebraicGeometry.tilde M).restrict S.U.ι ≅ systemObj S F 0) := by
-  have hc : _root_.SheafOfModules.IsCoherent.{u} (systemObj S F 0) := F.property.isCoherent 0
+  have hc : Root.SheafOfModules.IsCoherent.{u} (systemObj S F 0) := F.property.isCoherent 0
   obtain ⟨M₀, hM₀, ⟨e₀⟩⟩ :=
     @AlgebraicGeometry.exists_finiteModule_tilde_restrict_zeroLocusCompl
       (CommRingCat.of S.A) S.noetherianA S.a (systemObj S F 0) hc

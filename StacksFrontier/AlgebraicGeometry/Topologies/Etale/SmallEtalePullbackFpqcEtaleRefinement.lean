@@ -78,13 +78,15 @@ to that module.
 * [Stacks Project, Tag 09XN](https://stacks.math.columbia.edu/tag/09XN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Geometry
 
@@ -121,7 +123,7 @@ public theorem BigEtaleOver.inclusion_map_comp_apply
     {X Y Z : BigEtaleOver B S.obj S.property} (f : X ⟶ Y) (g : Y ⟶ Z)
     (w : B.inclusion.obj X.left) :
     B.inclusion.map (f ≫ g).left w = B.inclusion.map g.left (B.inclusion.map f.left w) := by
-  rw [← Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
   rfl
 
 /-- The morphism into a fibre product over `X` determined by a pair of morphisms agreeing over
@@ -190,8 +192,8 @@ public theorem BigEtaleOver.baseProductLift_snd {W Y Z : BigEtaleOver B S.obj S.
 projection `Y ×_S Z ⟶ Z` is étale, being the base change of the structure morphism of `Y` along
 the structure morphism of `Z`. -/
 public theorem BigEtaleOver.etale_baseProductSnd_left (Y Z : BigEtaleOver B S.obj S.property)
-    (hY : Etale (B.inclusion.map Y.hom)) :
-    Etale (B.inclusion.map (BigEtaleOver.baseProductSnd B S Y Z).left) :=
+    (hY : AlgebraicGeometry.Etale (B.inclusion.map Y.hom)) :
+    AlgebraicGeometry.Etale (B.inclusion.map (BigEtaleOver.baseProductSnd B S Y Z).left) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     ((IsPullback.of_hasPullback Y.hom Z.hom).map B.inclusion) hY
 
@@ -199,8 +201,8 @@ public theorem BigEtaleOver.etale_baseProductSnd_left (Y Z : BigEtaleOver B S.ob
 being an open immersion. -/
 public theorem BigEtaleOver.etale_openObjι_left {X : BigEtaleOver B S.obj S.property}
     (V : (B.inclusion.obj X.left).Opens) :
-    Etale (B.inclusion.map (BigEtaleOver.openObjι B S V).left) :=
-  (inferInstance : Etale V.ι)
+    AlgebraicGeometry.Etale (B.inclusion.map (BigEtaleOver.openObjι B S V).left) :=
+  (inferInstance : AlgebraicGeometry.Etale V.ι)
 
 /-- **An fpqc covering stays an fpqc covering after base change.** The family of first
 projections of the fibre products `W ×_X Z i` is an fpqc covering of `W` as soon as
@@ -209,11 +211,11 @@ public theorem BigEtaleOver.pairProductFst_mem_fpqcPrecoverage_comap
     {X : BigEtaleOver B S.obj S.property} {I : Type*}
     (Z : I → BigEtaleOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
     {W : BigEtaleOver B S.obj S.property} (q : W ⟶ X) :
     Presieve.ofArrows (fun i => BigEtaleOver.pairProduct B S q (p i))
         (fun i => BigEtaleOver.pairProductFst B S q (p i)) ∈
-      Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) W := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) W := by
   rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hp ⊢
   exact Precoverage.mem_coverings_of_isPullback _ hp _ _
     (fun i => (BigEtaleOver.toScheme B S.obj S.property).map
@@ -234,7 +236,7 @@ section of `F` over `U` by the adjunction unit of the projection `π_S`. -/
 public def etaleUnitSection (U : SmallEtale B S.obj S.property) (t : F.obj.obj (op U)) :
     (etaleInverseImagePresheaf B S F).obj
       (op ((SmallEtale.inclusion B S.obj S.property).obj U)) :=
-  Functor.unitSection (SmallEtale.inclusion B S.obj S.property)
+  CategoryTheory.Functor.unitSection (SmallEtale.inclusion B S.obj S.property)
     (SmallEtale.topology B S.obj S.property) (BigEtaleOver.topology B S.obj S.property)
     (bigEtaleToSmallEtaleMorphism B S.obj S.property).adj F U t
 
@@ -283,7 +285,7 @@ lies in `V` because `Y` maps to `(U ×_S X) ×_X Z i` compatibly with both secti
 public theorem exists_etale_refinement_member {X : BigEtaleOver B S.obj S.property}
     {I : Type (u + 1)} (Z : I → BigEtaleOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
     (x : ∀ i, (etaleInverseImagePresheaf B S F).obj (op (Z i)))
     (hx : Presieve.Arrows.Compatible (etaleInverseImagePresheaf B S F) p x)
     {Y : BigEtaleOver B S.obj S.property} {i : I} (k : Y ⟶ Z i)
@@ -293,7 +295,7 @@ public theorem exists_etale_refinement_member {X : BigEtaleOver B S.obj S.proper
       (etaleInverseImagePresheaf B S F).map h.op (etaleUnitSection B S F U t)) :
     ∃ (V : BigEtaleOver B S.obj S.property) (v : V ⟶ X)
       (s : (etaleInverseImagePresheaf B S F).obj (op V)),
-      Etale (B.inclusion.map v.left) ∧
+      AlgebraicGeometry.Etale (B.inclusion.map v.left) ∧
         (∀ w : B.inclusion.obj Y.left,
           B.inclusion.map (k ≫ p i).left w ∈ Set.range (B.inclusion.map v.left)) ∧
         ∀ j, (etaleInverseImagePresheaf B S F).map
@@ -319,7 +321,7 @@ public theorem exists_etale_refinement_member {X : BigEtaleOver B S.obj S.proper
   -- The base change of the fpqc covering to the candidate, and the restricted family.
   have hpF : Presieve.ofArrows (fun j => BigEtaleOver.pairProduct B S qF (p j))
       (fun j => BigEtaleOver.pairProductFst B S qF (p j)) ∈
-      Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) VF :=
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) VF :=
     BigEtaleOver.pairProductFst_mem_fpqcPrecoverage_comap B S Z p hp qF
   have hxF : Presieve.Arrows.Compatible (etaleInverseImagePresheaf B S F)
       (fun j => BigEtaleOver.pairProductFst B S qF (p j))
@@ -339,9 +341,9 @@ public theorem exists_etale_refinement_member {X : BigEtaleOver B S.obj S.proper
   refine ⟨BigEtaleOver.openObj B S W, BigEtaleOver.openObjι B S W ≫ qF,
     (etaleInverseImagePresheaf B S F).map (BigEtaleOver.openObjι B S W).op tF, ?_, ?_, ?_⟩
   · -- The member is étale over `X`: an open immersion followed by a base change of `U ⟶ S`.
-    have h₁ : Etale (B.inclusion.map (BigEtaleOver.openObjι B S W).left) :=
+    have h₁ : AlgebraicGeometry.Etale (B.inclusion.map (BigEtaleOver.openObjι B S W).left) :=
       BigEtaleOver.etale_openObjι_left B S W
-    have h₂ : Etale (B.inclusion.map qF.left) :=
+    have h₂ : AlgebraicGeometry.Etale (B.inclusion.map qF.left) :=
       BigEtaleOver.etale_baseProductSnd_left B S _ X U.property
     rw [show (BigEtaleOver.openObjι B S W ≫ qF).left =
       (BigEtaleOver.openObjι B S W).left ≫ qF.left from rfl, B.inclusion.map_comp]
@@ -351,7 +353,7 @@ public theorem exists_etale_refinement_member {X : BigEtaleOver B S.obj S.proper
     have heq := (map_pairLift_eq_iff B S F qF (p i) a k haq (x i) tF).mpr hkey.symm
     have hmem := (forall_mem_etaleInverseImageEqLocus_iff B S F _ _
       (BigEtaleOver.pairLift B S qF (p i) a k haq)).mpr heq w
-    rw [← hW i, Scheme.Hom.mem_preimage, ← BigEtaleOver.inclusion_map_comp_apply,
+    rw [← hW i, AlgebraicGeometry.Scheme.Hom.mem_preimage, ← BigEtaleOver.inclusion_map_comp_apply,
       BigEtaleOver.pairLift_fst] at hmem
     refine ⟨⟨B.inclusion.map a.left w, hmem⟩,
       (BigEtaleOver.inclusion_map_comp_apply B S (BigEtaleOver.openObjι B S W) qF
@@ -373,7 +375,7 @@ public theorem exists_etale_refinement_member {X : BigEtaleOver B S.obj S.proper
           ((etaleInverseImagePresheaf B S F).map
             (BigEtaleOver.pairProductFst B S qF (p j)).op tF) := by
       intro q
-      rw [← hW j, Scheme.Hom.mem_preimage, ← BigEtaleOver.inclusion_map_comp_apply,
+      rw [← hW j, AlgebraicGeometry.Scheme.Hom.mem_preimage, ← BigEtaleOver.inclusion_map_comp_apply,
         BigEtaleOver.pairLift_fst, BigEtaleOver.inclusion_map_comp_apply,
         BigEtaleOver.openObjι_apply]
       exact (_ : (B.inclusion.obj (BigEtaleOver.openObj B S W).left)).property
@@ -401,7 +403,7 @@ public theorem exists_locally_represented_of_mem_fpqcPrecoverage
     (X : BigEtaleOver B S.obj S.property) (I : Type (u + 1))
     (Z : I → BigEtaleOver B S.obj S.property) (p : ∀ i, Z i ⟶ X)
     (hp : Presieve.ofArrows Z p ∈
-      Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S.obj S.property) X)
     (x : ∀ i, (etaleInverseImagePresheaf B S F).obj (op (Z i)))
     (hx : Presieve.Arrows.Compatible (etaleInverseImagePresheaf B S F) p x) :
     ∃ (K : Type (u + 1)) (V : K → BigEtaleOver B S.obj S.property) (v : ∀ k, V k ⟶ X)
@@ -442,7 +444,7 @@ end Refinement
 
 /-! ### The fpqc sheaf condition -/
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 09XN, the fpqc sheaf condition.** Let `S` be a scheme in a big étale site `B`, let
 `F` be a sheaf of sets on the small étale site of `S` and let `π_S` be the projection from the
@@ -464,7 +466,7 @@ alone would report the sub-label as covered when half of it is missing. -/
 public theorem bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc
     (F : Sheaf (SmallEtale.topology B S hS) (Type (u + 1))) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme B S hS)).toGrothendieck)
       ((bigEtaleToSmallEtaleMorphism B S hS).inverseImage.obj F).obj :=
   bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc_of_locallyRepresentable B S hS F
     fun X I Z p hp y hy =>
@@ -473,3 +475,4 @@ public theorem bigEtaleToSmallEtale_inverseImage_isSheaf_fpqc
 end AlgebraicGeometry
 
 end
+end Stacks

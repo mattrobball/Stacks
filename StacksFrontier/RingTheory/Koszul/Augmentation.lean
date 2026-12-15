@@ -34,6 +34,7 @@ Koszul complex is a projective resolution of the quotient.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace Koszul
@@ -169,3 +170,4 @@ theorem koszulAugmentation_quasiIso
     exact (hf i hi).isIso ((L.sc i).isZero_homology_of_isZero_X₂ hX) _
 
 end Koszul
+end Stacks

@@ -98,7 +98,7 @@ theorem hasGlobalPresentation_of_functor
       SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} (SheafOfModules.unit R'))
     (ηM : F.obj (SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} M) ≅
       SheafOfModules.uliftForPresentation.{u, v, w, w, max u v w} (F₀.obj M)) :
-    M.HasGlobalPresentation → (F₀.obj M).HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation M) → (Stacks.SheafOfModules.HasGlobalPresentation (F₀.obj M)) := by
   classical
   have := hF
   have := hF₀
@@ -155,14 +155,14 @@ noncomputable def pushforwardUliftIso
 
 /-- **A global presentation restricts along an arrow of the site.** -/
 theorem hasGlobalPresentation_overMap (M : SheafOfModules.{w} R) {X Y : C} (f : X ⟶ Y)
-    (h : (M.over Y).HasGlobalPresentation) : (M.over X).HasGlobalPresentation := by
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y))) : (Stacks.SheafOfModules.HasGlobalPresentation (M.over X)) := by
   have h1 : HasSheafify (J.over X) AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over X)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over X)
   have h2 : (J.over X).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (J.over X)
   have h3 : HasSheafify (J.over Y) AddCommGrpCat.{max u v w} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over Y)
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over Y)
   have h4 : (J.over Y).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
       max u v, v} (J.over Y)

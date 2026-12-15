@@ -45,19 +45,21 @@ member of the sequence, and hence the union, below `κ`.
 * [Stacks Project, Tag 01YT](https://stacks.math.columbia.edu/tag/01YT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SmallIndex
 
 /-- A finite option-sigma type of types of cardinality below an uncountable `κ` has cardinality
 below `κ`. -/
-theorem _root_.Cardinal.mk_option_sigma_lt {K : Type u} [Finite K] {X : K → Type u}
+theorem _root_.Stacks.Cardinal.mk_option_sigma_lt {K : Type u} [Finite K] {X : K → Type u}
     {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (h : ∀ k, #(X k) < κ) : #(Option (Σ k, X k)) < κ := by
   rw [Cardinal.mk_option, Cardinal.mk_sigma]
   refine Cardinal.add_lt_of_lt hκ.le ?_ (Cardinal.one_lt_aleph0.trans hκ)
@@ -182,12 +184,12 @@ lemma exists_small_isColimit_whisker_of_countable
           hkeq j.val ⟨k, p, q⟩ hpq⟩⟩
 
 /-- A morphism over `S` between schemes affine over `S` is affine. -/
-theorem isAffineHom_left_of_isAffineHom_hom {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
-    [IsAffineHom X.hom] [IsAffineHom Y.hom] : IsAffineHom f.left := by
-  have : IsAffineHom (f.left ≫ Y.hom) := by
+theorem isAffineHom_left_of_isAffineHom_hom {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom X.hom] [AlgebraicGeometry.IsAffineHom Y.hom] : AlgebraicGeometry.IsAffineHom f.left := by
+  have : AlgebraicGeometry.IsAffineHom (f.left ≫ Y.hom) := by
     rw [Over.w f]
     infer_instance
-  exact IsAffineHom.of_comp _ Y.hom
+  exact AlgebraicGeometry.IsAffineHom.of_comp _ Y.hom
 
 attribute [local instance] IsCofiltered.isConnected in
 /-- **A limit of schemes affine over quasi-compact bases, with countable rings at the stages, is
@@ -198,13 +200,13 @@ an uncountable `κ`, stays a family of limits after restriction to a directed su
 below `κ`. -/
 lemma exists_small_isLimit_whisker_of_countable_over
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {M : Type} [Finite M] {S : M → Scheme.{u}} [∀ m, CompactSpace (S m)]
+    {M : Type} [Finite M] {S : M → AlgebraicGeometry.Scheme.{u}} [∀ m, CompactSpace (S m)]
     (D : ∀ m, Iᵒᵖ ⥤ Over (S m)) (c : ∀ m, Cone (D m)) (hc : ∀ m, IsLimit (c m))
-    [∀ m i, IsAffineHom ((D m).obj i).hom] [∀ m, IsAffineHom (c m).pt.hom]
-    (hcount : ∀ m i (Y : Scheme.{u}) [IsAffine Y] (f : Y ⟶ ((D m).obj i).left)
-      [IsOpenImmersion f], Countable Γ(Y, ⊤))
+    [∀ m i, AlgebraicGeometry.IsAffineHom ((D m).obj i).hom] [∀ m, AlgebraicGeometry.IsAffineHom (c m).pt.hom]
+    (hcount : ∀ m i (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ ((D m).obj i).left)
+      [AlgebraicGeometry.IsOpenImmersion f], Countable Γ(Y, ⊤))
     {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
-    (hsize : ∀ m (Y : Scheme.{u}) [IsAffine Y] (f : Y ⟶ (c m).pt.left) [IsOpenImmersion f],
+    (hsize : ∀ m (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ (c m).pt.left) [AlgebraicGeometry.IsOpenImmersion f],
       #Γ(Y, ⊤) < κ) :
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·))
       (e : J →o I), #J < κ ∧ ∀ m, Nonempty (IsLimit ((c m).whisker e.monotone.functor.op)) := by
@@ -217,20 +219,20 @@ lemma exists_small_isLimit_whisker_of_countable_over
   let B (k : K) := Over.pullback ((U k.1).f k.2) ⋙ Over.forget _
   let cU (k : K) := (B k).mapCone (c k.1)
   have hU (k : K) : IsLimit (cU k) := isLimitOfPreserves (B k) (hc k.1)
-  have hXaff (k : K) : IsAffine ((U k.1).X k.2) :=
-    inferInstanceAs (IsAffine ((S k.1).affineCover.X _))
-  let _ (k : K) (i : Iᵒᵖ) : IsAffine ((D k.1 ⋙ B k).obj i) :=
-    inferInstanceAs (IsAffine (pullback ((D k.1).obj i).hom ((U k.1).f k.2)))
-  let _ (k : K) : IsAffine (cU k).pt :=
-    inferInstanceAs (IsAffine (pullback (c k.1).pt.hom ((U k.1).f k.2)))
+  have hXaff (k : K) : AlgebraicGeometry.IsAffine ((U k.1).X k.2) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine ((S k.1).affineCover.X _))
+  let _ (k : K) (i : Iᵒᵖ) : AlgebraicGeometry.IsAffine ((D k.1 ⋙ B k).obj i) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (pullback ((D k.1).obj i).hom ((U k.1).f k.2)))
+  let _ (k : K) : AlgebraicGeometry.IsAffine (cU k).pt :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (pullback (c k.1).pt.hom ((U k.1).f k.2)))
   let A (k : K) := (opOpEquivalence I).inverse ⋙
-    ((D k.1 ⋙ B k) ⋙ Scheme.Γ.rightOp).leftOp
+    ((D k.1 ⋙ B k) ⋙ AlgebraicGeometry.Scheme.Γ.rightOp).leftOp
   let r (k : K) : Cocone (A k) :=
-    (coconeLeftOpOfCone (Scheme.Γ.rightOp.mapCone (cU k))).whisker
+    (coconeLeftOpOfCone (AlgebraicGeometry.Scheme.Γ.rightOp.mapCone (cU k))).whisker
       (opOpEquivalence I).inverse
   have hr (k : K) : IsColimit (r k) :=
     (Functor.Final.isColimitWhiskerEquiv _ _).symm
-      (isColimitCoconeLeftOpOfCone _ (isLimitOfPreserves Scheme.Γ.rightOp (hU k)))
+      (isColimitCoconeLeftOpOfCone _ (isLimitOfPreserves AlgebraicGeometry.Scheme.Γ.rightOp (hU k)))
   have hA (k : K) (i : I) : Countable ((A k).obj i) :=
     hcount k.1 (op i) _ (pullback.fst ((D k.1).obj (op i)).hom ((U k.1).f k.2))
   have hpt (k : K) : #(r k).pt < κ := hsize k.1 _ (pullback.fst (c k.1).pt.hom ((U k.1).f k.2))
@@ -238,7 +240,7 @@ lemma exists_small_isLimit_whisker_of_countable_over
     exists_small_isColimit_whisker_of_countable r hr hA hκ hpt
   let E := e.monotone.functor.op
   refine ⟨J, inferInstance, inferInstance, inferInstance, e, hJκ, fun m => ⟨?_⟩⟩
-  let _ (i j : Jᵒᵖ) (a : i ⟶ j) : IsAffineHom (((E ⋙ D m) ⋙ Over.forget (S m)).map a) :=
+  let _ (i j : Jᵒᵖ) (a : i ⟶ j) : AlgebraicGeometry.IsAffineHom (((E ⋙ D m) ⋙ Over.forget (S m)).map a) :=
     isAffineHom_left_of_isAffineHom_hom ((D m).map (E.map a))
   let _ : HasLimit ((E ⋙ D m) ⋙ Over.forget (S m)) :=
     hasLimit_of_isCofiltered_of_isAffineHom _
@@ -246,12 +248,12 @@ lemma exists_small_isLimit_whisker_of_countable_over
   apply isLimit_of_isLimit_overPullback (E ⋙ D m) ((c m).whisker E) (U m)
   intro l
   apply isLimitOfReflects (Over.forget _)
-  let _ : IsAffine ((Over.forget ((U m).X l)).mapCone
+  let _ : AlgebraicGeometry.IsAffine ((Over.forget ((U m).X l)).mapCone
       ((Over.pullback ((U m).f l)).mapCone ((c m).whisker E))).pt :=
-    inferInstanceAs (IsAffine (pullback (c m).pt.hom ((U m).f l)))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (pullback (c m).pt.hom ((U m).f l)))
   let _ (j : Jᵒᵖ) :
-      IsAffine ((((E ⋙ D m) ⋙ Over.pullback ((U m).f l)) ⋙ Over.forget ((U m).X l)).obj j) :=
-    inferInstanceAs (IsAffine (pullback ((D m).obj (E.obj j)).hom ((U m).f l)))
+      AlgebraicGeometry.IsAffine ((((E ⋙ D m) ⋙ Over.pullback ((U m).f l)) ⋙ Over.forget ((U m).X l)).obj j) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (pullback ((D m).obj (E.obj j)).hom ((U m).f l)))
   apply isLimit_of_isLimit_globalSections
   apply isLimitOfCoconeLeftOpOfCone
   exact (Functor.Final.isColimitWhiskerEquiv (opOpEquivalence J).inverse _).toFun
@@ -266,14 +268,14 @@ limits have affine opens with rings of sections of cardinality below an uncounta
 family of limits after restriction to a directed subset of cardinality below `κ`. -/
 lemma exists_small_isLimit_whisker_of_countable
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {M : Type} [Finite M] (D : M → Iᵒᵖ ⥤ Scheme.{u}) (c : ∀ m, Cone (D m))
+    {M : Type} [Finite M] (D : M → Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : ∀ m, Cone (D m))
     (hc : ∀ m, IsLimit (c m))
-    [∀ m {i j : Iᵒᵖ} (f : i ⟶ j), IsAffineHom ((D m).map f)]
+    [∀ m {i j : Iᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom ((D m).map f)]
     [∀ m i, CompactSpace ((D m).obj i)] [∀ m i, QuasiSeparatedSpace ((D m).obj i)]
-    (hcount : ∀ m i (Y : Scheme.{u}) [IsAffine Y] (f : Y ⟶ (D m).obj i)
-      [IsOpenImmersion f], Countable Γ(Y, ⊤))
+    (hcount : ∀ m i (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ (D m).obj i)
+      [AlgebraicGeometry.IsOpenImmersion f], Countable Γ(Y, ⊤))
     {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
-    (hsize : ∀ m (Y : Scheme.{u}) [IsAffine Y] (f : Y ⟶ (c m).pt) [IsOpenImmersion f],
+    (hsize : ∀ m (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ (c m).pt) [AlgebraicGeometry.IsOpenImmersion f],
       #Γ(Y, ⊤) < κ) :
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·))
       (e : J →o I), #J < κ ∧ ∀ m, Nonempty (IsLimit ((c m).whisker e.monotone.functor.op)) := by
@@ -287,10 +289,10 @@ lemma exists_small_isLimit_whisker_of_countable
   have : (tailToOver i₀).Initial := initial_tailToOver i₀
   have hct (m : M) : IsLimit (ct m) :=
     (Functor.Initial.isLimitWhiskerEquiv (tailToOver i₀) _).symm ((hc m).overPost (op i₀))
-  have : ∀ (m : M) (i : Tᵒᵖ), IsAffineHom ((Dt m).obj i).hom := fun m i =>
-    inferInstanceAs (IsAffineHom ((D m).map _))
-  have : ∀ m : M, IsAffineHom (ct m).pt.hom := fun m =>
-    isAffineHom_π_app (D m) (c m) (hc m) (op i₀)
+  have : ∀ (m : M) (i : Tᵒᵖ), AlgebraicGeometry.IsAffineHom ((Dt m).obj i).hom := fun m i =>
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom ((D m).map _))
+  have : ∀ m : M, AlgebraicGeometry.IsAffineHom (ct m).pt.hom := fun m =>
+    AlgebraicGeometry.isAffineHom_π_app (D m) (c m) (hc m) (op i₀)
   obtain ⟨J, hJ, hne, hd, e, hJκ, he⟩ :=
     exists_small_isLimit_whisker_of_countable_over Dt ct hct
       (fun m i Y _ f hf => @hcount m (op (unop i).val) Y _ f hf) hκ
@@ -309,27 +311,27 @@ section Countable
 
 /-- **The ring of functions of an affine scheme locally of finite type over an affine scheme with
 countable ring of functions is countable.** -/
-theorem countable_Γ_of_locallyOfFiniteType {X T : Scheme.{u}} [IsAffine X] [IsAffine T]
-    (f : X ⟶ T) [LocallyOfFiniteType f] (hT : Countable Γ(T, ⊤)) : Countable Γ(X, ⊤) := by
+theorem countable_Γ_of_locallyOfFiniteType {X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine T]
+    (f : X ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType f] (hT : Countable Γ(T, ⊤)) : Countable Γ(X, ⊤) := by
   let : Algebra Γ(T, ⊤) Γ(X, ⊤) := (f.appLE (⊤ : T.Opens) ⊤ le_top).hom.toAlgebra
   have : Algebra.FiniteType Γ(T, ⊤) Γ(X, ⊤) := RingHom.finiteType_algebraMap.mp
-    (f.finiteType_appLE (isAffineOpen_top _) (isAffineOpen_top _) _)
+    (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) _)
   exact countable_of_finiteType Γ(T, ⊤) Γ(X, ⊤)
 
 /-- The ring of functions of the terminal scheme `Spec ℤ` is countable. -/
-theorem countable_Γ_terminal : Countable Γ(⊤_ Scheme.{u}, ⊤) := by
-  let e : ⊤_ Scheme.{u} ≅ Spec (.of (ULift.{u} ℤ)) :=
-    terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal
-  let r : Γ(⊤_ Scheme.{u}, ⊤) ≅ CommRingCat.of (ULift.{u} ℤ) :=
-    (Scheme.Γ.mapIso e.op).symm ≪≫ Scheme.ΓSpecIso _
+theorem countable_Γ_terminal : Countable Γ(⊤_ AlgebraicGeometry.Scheme.{u}, ⊤) := by
+  let e : ⊤_ AlgebraicGeometry.Scheme.{u} ≅ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)) :=
+    terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal
+  let r : Γ(⊤_ AlgebraicGeometry.Scheme.{u}, ⊤) ≅ CommRingCat.of (ULift.{u} ℤ) :=
+    (AlgebraicGeometry.Scheme.Γ.mapIso e.op).symm ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso _
   exact Countable.of_equiv _ (r.commRingCatIsoToRingEquiv.toEquiv.symm)
 
 /-- **An affine open of a scheme locally of finite type over `Spec ℤ` has a countable ring of
 functions.** -/
-theorem countable_Γ_of_isOpenImmersion_of_locallyOfFiniteType {X Y : Scheme.{u}} [IsAffine Y]
-    (f : Y ⟶ X) [IsOpenImmersion f] [LocallyOfFiniteType (terminal.from X)] :
+theorem countable_Γ_of_isOpenImmersion_of_locallyOfFiniteType {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.LocallyOfFiniteType (terminal.from X)] :
     Countable Γ(Y, ⊤) := by
-  have : LocallyOfFiniteType (terminal.from Y) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y) := by
     rw [← terminal.comp_from f]
     infer_instance
   exact countable_Γ_of_locallyOfFiniteType (terminal.from Y) countable_Γ_terminal
@@ -339,3 +341,4 @@ end Countable
 end AlgebraicGeometry
 
 end
+end Stacks

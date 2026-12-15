@@ -52,7 +52,7 @@ open scoped TensorProduct
 
 namespace Stacks.Smoothing
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -68,7 +68,7 @@ private theorem regularRingHom_of_isRegularRingMap
   let : p.IsPrime := hp
   let : Algebra Λ (p.Fiber Λ) := Algebra.TensorProduct.rightAlgebra
   let : Algebra p.ResidueField (p.Fiber Λ) := Algebra.TensorProduct.leftAlgebra
-  refine ⟨p.isNoetherianRing_fiber Λ, ?_⟩
+  refine ⟨(Stacks.Ideal.isNoetherianRing_fiber p Λ), ?_⟩
   refine ⟨(Algebra.forall_isRegularRing_tensorProduct_essFiniteType_iff_finite_isPurelyInseparable
     p.ResidueField (p.Fiber Λ)).2 ?_⟩
   intro K _ _ _ hpi
@@ -214,7 +214,7 @@ private theorem regularRingMap_residueFiber
       exact Algebra.TensorProduct.comm_tmul R (1 : Λ) x)
   let : Algebra Λ (p.Fiber Λ) := Algebra.TensorProduct.rightAlgebra
   let : Algebra p.ResidueField (p.Fiber Λ) := Algebra.TensorProduct.leftAlgebra
-  have := p.isNoetherianRing_fiber Λ
+  have := (Stacks.Ideal.isNoetherianRing_fiber p Λ)
   have hbase' : IsRegularRingHom (algebraMap p.ResidueField (Λ ⊗[R] p.ResidueField)) := hbase
   exact isRegularRingMap_of_regularRingHom p.ResidueField (p.Fiber Λ)
     (regularRingHom_of_algEquiv p.ResidueField (Λ ⊗[R] p.ResidueField)
@@ -434,7 +434,7 @@ private theorem indSmooth_totalFractionRing_of_field_case
   let : ∀ i, CommRing (L i) := fun _ => inferInstance
   let : ∀ i, Algebra (K i) (L i) := fun _ => inferInstance
   let : ∀ i, Algebra Λ (L i) := fun _ => Algebra.TensorProduct.rightAlgebra
-  let : ∀ i, IsNoetherianRing (L i) := fun i => (q i).isNoetherianRing_fiber Λ
+  let : ∀ i, IsNoetherianRing (L i) := fun i => (Stacks.Ideal.isNoetherianRing_fiber (q i) Λ)
   have hptProd : IndSmooth (∀ i, K i) (∀ i, L i) :=
     indSmooth_pi_fin n K L fun i => hfield (K i) (L i) (regularRingMap_residueFiber R Λ (q i)
       hregular)

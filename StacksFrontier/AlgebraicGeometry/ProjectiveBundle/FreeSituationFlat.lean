@@ -134,16 +134,16 @@ theorem flat_toSpecZero_freeSituationGrading (U : X.Opens) :
   have hf := irrelevant_le_map_freeSituationGradedInv n U
   have hg := irrelevant_le_map_freeSituationGradedHom n U
   have hiso : IsIso (Proj.map (freeSituationGradedInv n U) hf) :=
-    Proj.isIso_map hf hg (freeSituationGradedHom_comp_inv n U)
+    AlgebraicGeometry.Proj.isIso_map hf hg (freeSituationGradedHom_comp_inv n U)
       (freeSituationGradedInv_comp_hom n U)
   have hz : IsIso (CommRingCat.ofHom (freeSituationGradedInv n U).gradedZeroRingHom) := by
     rw [ConcreteCategory.isIso_iff_bijective]
     exact bijective_gradedZeroRingHom_freeSituationGradedInv n U
   have key : Flat (Proj.map (freeSituationGradedInv n U) hf ≫
       Proj.toSpecZero ((freeSituation X n).sectionRingGrading U)) := by
-    rw [Proj.map_toSpecZero]
+    rw [AlgebraicGeometry.Proj.map_toSpecZero]
     exact (MorphismProperty.cancel_right_of_respectsIso (P := @Flat) _ _).mpr
-      (Proj.flat_toSpecZero_mvPolynomial ↥(siteRing X (op U)) (coordIndex n))
+      (AlgebraicGeometry.Proj.flat_toSpecZero_mvPolynomial ↥(siteRing X (op U)) (coordIndex n))
   exact (MorphismProperty.cancel_left_of_respectsIso (P := @Flat) _ _).mp key
 
 /-! ### Flatness of the projection -/

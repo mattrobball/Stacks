@@ -93,22 +93,22 @@ namespace Stacks.EtaleCohomology
 universal homeomorphism: it is integral and universally injective by cancellation against the
 closed immersion of the image, and surjective because it is dominant with closed range. -/
 public theorem universalHomeomorphism_toImage {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] [UniversallyInjective f] : UniversalHomeomorphism f.toImage := by
+    [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] : AlgebraicGeometry.UniversalHomeomorphism f.toImage := by
   have : IsIntegralHom (f.toImage ≫ f.imageι) := by
     simpa using (inferInstance : IsIntegralHom f)
   have : IsIntegralHom f.toImage := IsIntegralHom.of_comp f.toImage f.imageι
-  have : UniversallyInjective f.toImage := by
+  have : AlgebraicGeometry.UniversallyInjective f.toImage := by
     apply ((tfae_universallyInjective f.toImage).out 1 2).mpr
     intro K _ a b hab
     have h : ∀ (L : Type u) [Field L],
         Function.Injective (fun g : Spec (.of L) ⟶ X => g ≫ f) :=
-      ((tfae_universallyInjective f).out 1 2).mp (inferInstance : UniversallyInjective f)
+      ((tfae_universallyInjective f).out 1 2).mp (inferInstance : AlgebraicGeometry.UniversallyInjective f)
     apply h K
     simpa using congrArg (fun k => k ≫ f.imageι) hab
   have : Surjective f.toImage := ⟨by
     rw [← Set.range_eq_univ, ← f.toImage.isClosedMap.isClosed_range.closure_eq]
     exact f.toImage.denseRange.closure_eq⟩
-  exact (universalHomeomorphism_iff_integral_universallyInjective_surjective _).2
+  exact (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective _).2
     ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- The open complement of the image of a universally closed morphism; the image is closed
@@ -119,11 +119,11 @@ public def openComplementRange {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversallyClos
 /-- An integral universally injective morphism and the closed immersion of its scheme-theoretic
 image have the same image, because the first factor of the factorization is surjective. -/
 public theorem openComplement_imageι {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegralHom f] [UniversallyInjective f] :
+    [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] :
     openComplement f.imageι = openComplementRange f := by
   have := universalHomeomorphism_toImage f
   have hsurj : Surjective f.toImage :=
-    ((universalHomeomorphism_iff_integral_universallyInjective_surjective
+    ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective
       f.toImage).1 inferInstance).2.2
   apply TopologicalSpace.Opens.ext
   change (Set.range f.imageι.base)ᶜ = (Set.range f.base)ᶜ
@@ -150,7 +150,7 @@ private theorem essImage_iff_of_comp_iso {C D E : Type*} [Category* C] [Category
 
 section SetSheaves
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f]
 
 /-- The factorization of the direct image of sheaves of sets through the small étale site of the
 scheme-theoretic image. -/
@@ -223,7 +223,7 @@ public def AbelianEssImageClosedImmersion : Prop :=
 
 section AbelianSheaves
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f]
 
 /-- The factorization of the direct image of abelian sheaves through the small étale site of the
 scheme-theoretic image. -/

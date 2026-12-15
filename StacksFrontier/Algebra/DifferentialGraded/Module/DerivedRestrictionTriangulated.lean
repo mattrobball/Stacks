@@ -40,9 +40,10 @@ statement *about* it.
 * [Stacks Project, Tag 09LS](https://stacks.math.columbia.edu/tag/09LS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -79,3 +80,4 @@ instance derivedRestriction_isTriangulated (φ : A.Hom B) :
 end DifferentialGradedModule
 
 end
+end Stacks

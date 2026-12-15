@@ -54,7 +54,7 @@ which says that the comparison `rightDerivedToSheafAbelianPushforwardIso` is com
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -81,9 +81,9 @@ theorem homologyπ_mapHomologyIso_inv_comp_homologyMap
       ShortComplex.cyclesMap τ ≫ ShortComplex.cyclesMap σ = c := by
     refine (cancel_mono S₂.iCycles).1 ?_
     rw [hc, Category.assoc, Category.assoc, ShortComplex.cyclesMap_i,
-      ShortComplex.cyclesMap_i_assoc, ShortComplex.mapCyclesIso_inv_comp_iCycles_assoc]
+      ShortComplex.cyclesMap_i_assoc, CategoryTheory.ShortComplex.mapCyclesIso_inv_comp_iCycles_assoc]
   rw [Category.assoc, ← Category.assoc (G.map S.homologyπ),
-    ShortComplex.π_comp_mapHomologyIso_inv, Category.assoc,
+    CategoryTheory.ShortComplex.π_comp_mapHomologyIso_inv, Category.assoc,
     ShortComplex.homologyπ_naturality_assoc, ShortComplex.homologyπ_naturality, ← hcyc]
   simp
 
@@ -462,7 +462,7 @@ of `resolutionSingleQhHom`, after the identification of `M` placed in degree zer
 category with its image from the homotopy category. -/
 theorem resolutionDerivedIso_hom_eq [HasDerivedCategory A] {M : A} (I : InjectiveResolution M) :
     (resolutionDerivedIso I).hom =
-      (Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
+      (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).hom.app M ≫
         DerivedCategory.Plus.Qh.map (resolutionSingleQhHom I) := by
   dsimp only [resolutionDerivedIso, resolutionSingleQhHom]
   simp
@@ -506,30 +506,30 @@ noncomputable def singleMapPlusHom (M : C₁) :
     T.mapHomotopyCategoryPlus.obj ((HomotopyCategory.Plus.singleFunctor C₁ 0).obj M) ⟶
       (HomotopyCategory.Plus.singleFunctor C₂ 0).obj (T.obj M) :=
   (HomotopyCategory.Plus.ι C₂).preimage
-    ((Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M)
 
 /-- `singleMapPlusHom` is `CategoryTheory.Functor.mapHomotopyCategorySingleFunctor` read in the
 unbounded homotopy category. -/
 theorem ι_map_singleMapPlusHom (M : C₁) :
     (HomotopyCategory.Plus.ι C₂).map (singleMapPlusHom T M) =
-      (Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M :=
+      (CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M :=
   Functor.map_preimage _ _
 
 /-- **`CategoryTheory.Functor.mapSingleFunctorCompQhIso` comes from the homotopy category.** Its
 component at `M`, followed by the identification of `T M` placed in degree zero with its image from
 the homotopy category, is `DerivedCategory.Plus.Qh` of `singleMapPlusHom`. -/
 theorem mapSingleFunctorCompQhIso_hom_app_comp [HasDerivedCategory C₂] (M : C₁) :
-    (Functor.mapSingleFunctorCompQhIso T).hom.app M ≫
-        (Functor.singleFunctorPlusIsoCompQh (A := C₂) 0).hom.app (T.obj M) =
+    (CategoryTheory.Functor.mapSingleFunctorCompQhIso T).hom.app M ≫
+        (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C₂) 0).hom.app (T.obj M) =
       DerivedCategory.Plus.Qh.map (singleMapPlusHom T M) := by
   apply (DerivedCategory.Plus.ι (C := C₂)).map_injective
-  have h1 : DerivedCategory.Plus.ι.map ((Functor.mapSingleFunctorCompQhIso T).hom.app M) =
+  have h1 : DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapSingleFunctorCompQhIso T).hom.app M) =
       𝟙 _ ≫ DerivedCategory.Qh.map
-          ((Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M) ≫ 𝟙 _ ≫
+          ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M) ≫ 𝟙 _ ≫
         (DerivedCategory.singleFunctorIsoCompQh C₂ 0).inv.app (T.obj M) :=
     map_cancelRight_hom_app DerivedCategory.Plus.ι _ M
   have h2 : DerivedCategory.Plus.ι.map
-        ((Functor.singleFunctorPlusIsoCompQh (A := C₂) 0).hom.app (T.obj M)) =
+        ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C₂) 0).hom.app (T.obj M)) =
       (DerivedCategory.singleFunctorIsoCompQh C₂ 0).hom.app (T.obj M) :=
     map_cancelRight_hom_app DerivedCategory.Plus.ι _ (T.obj M)
   have h3 : DerivedCategory.Plus.ι.map (DerivedCategory.Plus.Qh.map (singleMapPlusHom T M)) =
@@ -538,7 +538,7 @@ theorem mapSingleFunctorCompQhIso_hom_app_comp [HasDerivedCategory C₂] (M : C�
     Category.id_comp]
   exact (Category.assoc _ _ _).trans
     ((congrArg (fun g => DerivedCategory.Qh.map
-          ((Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M) ≫ g)
+          ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T 0).hom.app M) ≫ g)
         (Iso.inv_hom_id_app (DerivedCategory.singleFunctorIsoCompQh C₂ 0) (T.obj M))).trans
       (Category.comp_id _))
 

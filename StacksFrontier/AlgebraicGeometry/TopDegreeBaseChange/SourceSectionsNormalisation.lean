@@ -95,7 +95,7 @@ def affineOpenCohomologyIsoSectionsOf {X Y : Scheme.{u}} (f : X ⟶ Y)
     (F : X.Modules) (hF : F.IsQuasicoherent) (d : ℕ) :
     affineOpenCohomology f V F d ≅
       ModuleCat.of Γ(Y, V)
-        Γ(((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).obj F, V) :=
+        Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).obj F, V) :=
   have := hqc
   have := hqs
   have : IsAffine (V : Scheme) := hV
@@ -112,14 +112,14 @@ theorem sourceSectionsIsoTensor_inv_eq
     (F' : S.X'.Modules) [F'.IsQuasicoherent] (h : Y'' ⟶ S.Y')
     {V : S.Y'.Opens} (hV : IsAffineOpen V)
     {W : Y''.Opens} (hW : IsAffineOpen W) (hWV : W ≤ h ⁻¹ᵁ V)
-    (hqcoh : (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj
+    (hqcoh : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj
       F').IsQuasicoherent) :
     (sourceSectionsIsoTensor S F' h hV hW hWV).inv =
       (ModuleCat.extendScalars (h.appLE V W hWV).hom).map
           (affineOpenCohomologyIsoSectionsOf S.f' S.quasiCompact_f' S.quasiSeparated_f' hV F'
             inferInstance S.d).hom ≫
         (@affinePullbackSectionsBaseChangeIso _ _ h
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F') hqcoh V hV W hW
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F') hqcoh V hV W hW
           hWV).hom :=
   rfl
 

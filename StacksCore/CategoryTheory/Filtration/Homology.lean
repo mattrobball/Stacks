@@ -74,19 +74,22 @@ there, `Fil(𝒜)` not being abelian).
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 variable {C : Type*} [Category* C] {I : Type*} [Category* I]
 
 namespace FilteredObject
+open scoped _root_.CategoryTheory.FilteredObject
 
 /-! ### `Ker β / Im α` with its filtration -/
 
 section Homology
 
-variable [Abelian C] (S : ShortComplex (FilteredObject C I))
+variable [CategoryTheory.Abelian C] (S : CategoryTheory.ShortComplex (CategoryTheory.FilteredObject C I))
 
 /-- The filtered lift of `α = S.f : S.X₁ ⟶ S.X₂` through `Ker β ⊆ S.X₂` (with its induced
 filtration); its underlying morphism is `kernel.lift β.hom α.hom _` (`kernelObjLift_hom`). -/
@@ -95,7 +98,7 @@ noncomputable def kernelObjLift : S.X₁ ⟶ kernelObj S.g :=
 
 /-- The underlying morphism of the filtered lift `A ⟶ Ker β` is Mathlib's `kernel.lift`. -/
 @[simp] lemma kernelObjLift_hom :
-    (kernelObjLift S).hom = kernel.lift S.g.hom S.f.hom (congrArg Hom.hom S.zero) := rfl
+    (kernelObjLift S).hom = kernel.lift S.g.hom S.f.hom (congrArg CategoryTheory.FilteredObject.Hom.hom S.zero) := rfl
 
 /-- `A ⟶ Ker β ⟶ B` is `α`. -/
 @[reassoc (attr := simp)]
@@ -107,8 +110,8 @@ transported along `kernelIsoKernelObj`. -/
 @[reassoc (attr := simp)]
 lemma kernel_lift_kernelIsoKernelObj_hom :
     kernel.lift S.g S.f S.zero ≫ (kernelIsoKernelObj S.g).hom = kernelObjLift S :=
-  (cancel_mono (kernelι S.g)).1 <| by
-    rw [Category.assoc, kernelIsoKernelObj_hom_kernelι, kernel.lift_ι, kernelObjLift_comp_kernelι]
+  (CategoryTheory.cancel_mono (kernelι S.g)).1 <| by
+    rw [CategoryTheory.Category.assoc, kernelIsoKernelObj_hom_kernelι, kernel.lift_ι, kernelObjLift_comp_kernelι]
 
 /-- Cancellation in Stacks 05SJ (2) (`isStrict_comp_iff_of_mono`): `α = (A ⟶ Ker β) ≫ (Ker β ⟶ B)`
 with `Ker β ⟶ B` a strict monomorphism (`isStrict_pullbackHom`), so the filtered lift `A ⟶ Ker β`
@@ -123,7 +126,7 @@ lift `A ⟶ Ker β` computed in `Fil(𝒜)`, i.e. `Ker β / Im α` with the quot
 induced filtration on `Ker β`, which is the subquotient of Stacks 0129
 (`homologyObj_eq_subquotientObj`, steps `homologyObj_subobject`). Its underlying object is
 Mathlib's `cokernel (kernel.lift β.hom α.hom _)`, by `rfl`. -/
-noncomputable abbrev homologyObj : FilteredObject C I := cokernelObj (kernelObjLift S)
+noncomputable abbrev homologyObj : CategoryTheory.FilteredObject C I := cokernelObj (kernelObjLift S)
 
 /-- `Ker β / Im α` is the subquotient of Stacks 0129 for `X := Im α ⊆ Y := Ker β ⊆ B`, so the
 two filtrations of 0129 on it agree, with no hypothesis (`kernel.lift β.hom α.hom _` need not be
@@ -133,16 +136,16 @@ along `Ker β / Im α ⟶ B / Im α` (`isStrictHom_subquotientHom S.X₂ _ _`; o
 there `B / Im α` is `B / Im(kernel.lift β.hom α.hom _ ≫ kernel.ι β.hom)`, `kernel.lift_ι`). -/
 theorem homologyObj_eq_subquotientObj :
     homologyObj S =
-      subquotientObj S.X₂ (kernel.lift S.g.hom S.f.hom (congrArg Hom.hom S.zero))
+      subquotientObj S.X₂ (kernel.lift S.g.hom S.f.hom (congrArg CategoryTheory.FilteredObject.Hom.hom S.zero))
         (kernel.ι S.g.hom) :=
   rfl
 
 /-- The steps of `Ker β / Im α`: the images in `Ker β / Im α` of the steps `Ker β ∩ F^iB` of the
 induced filtration on `Ker β` (Stacks 0129). -/
 lemma homologyObj_subobject (i : I) :
-    (homologyObj S).subobject i =
-      (Subobject.exists (cokernel.π (kernel.lift S.g.hom S.f.hom (congrArg Hom.hom S.zero)))).obj
-        ((Subobject.pullback (kernel.ι S.g.hom)).obj (S.X₂.subobject i)) :=
+    (subobject (homologyObj S) i) =
+      (CategoryTheory.Subobject.«exists» (cokernel.π (kernel.lift S.g.hom S.f.hom (congrArg CategoryTheory.FilteredObject.Hom.hom S.zero)))).obj
+        ((CategoryTheory.Subobject.pullback (kernel.ι S.g.hom)).obj ((subobject S.X₂ i))) :=
   subquotientObj_subobject S.X₂ _ _ i
 
 /-- The projection `Ker β ⟶ Ker β / Im α`, a strict epimorphism: `IsStrict (homologyπObj S)`,
@@ -214,7 +217,7 @@ end Homology
 
 section Graded
 
-variable [Abelian C] (S : ShortComplex (FilteredObject C I)) {i j : I} (φ : i ⟶ j)
+variable [CategoryTheory.Abelian C] (S : CategoryTheory.ShortComplex (CategoryTheory.FilteredObject C I)) {i j : I} (φ : i ⟶ j)
 
 /-- Stacks 0128, abstract form: for a complex `S` of strict morphisms, `gr_φ` preserves the left
 homology of `S`, along any index arrow `φ`: it preserves the kernel of the strict `β`
@@ -227,7 +230,7 @@ instance preservesLeftHomologyOf_grMap [IsStrict S.f] [IsStrict S.g] :
   have : (homologyObjLeftHomologyData S).IsPreservedBy (grMap φ) :=
     ⟨preservesLimit_parallelPair_grMap_of_isStrict S.g φ,
       preservesColimit_parallelPair_grMap_of_isStrict (kernelObjLift S) φ⟩
-  Functor.PreservesLeftHomologyOf.mk' (grMap φ) (homologyObjLeftHomologyData S)
+  CategoryTheory.Functor.PreservesLeftHomologyOf.mk' (grMap φ) (homologyObjLeftHomologyData S)
 
 /-- Stacks 0128: `gr_φ(Ker β)`, `gr_φ(Ker β / Im α)`, with `gr_φ` of the kernel inclusion and of
 the projection, form a left homology data for `gr_φ(S)` (`LeftHomologyData.map_K`, `map_H`,
@@ -242,7 +245,7 @@ filtered lift `A ⟶ Ker β`: `LeftHomologyData.map_f'` followed by `homologyObj
 (`simp` rewrites the left-hand side with these two, so this is not a `simp` lemma). -/
 lemma grMapLeftHomologyData_f' [IsStrict S.f] [IsStrict S.g] :
     (grMapLeftHomologyData S φ).f' = (grMap φ).map (kernelObjLift S) :=
-  (ShortComplex.LeftHomologyData.map_f' _ _).trans
+  (CategoryTheory.ShortComplex.LeftHomologyData.map_f' _ _).trans
     (congrArg _ (homologyObjLeftHomologyData_f' S))
 
 /-- The cycles of `gr_φ(S)` are `gr_φ(Ker β)`: `cyclesIso` of `grMapLeftHomologyData S φ`, typed on
@@ -299,7 +302,7 @@ end Graded
 
 section GradedZ
 
-variable [Abelian C] (S : ShortComplex (FilteredObject C ℤᵒᵖ)) [IsStrict S.f] [IsStrict S.g]
+variable [CategoryTheory.Abelian C] (S : CategoryTheory.ShortComplex (CategoryTheory.FilteredObject C ℤᵒᵖ)) [IsStrict S.f] [IsStrict S.g]
 
 /-- Stacks 0128 in Stacks' indexing: `gr^p(Ker β / Im α) ≅ Ker(gr^p β) / Im(gr^p α)` for every
 `p`, for a complex of filtered objects over `ℤᵒᵖ` with `α`, `β` strict. -/
@@ -314,11 +317,12 @@ functor `GradedObject.eval p` preserves homology). -/
 @[stacks 0128 "in `Gr(𝒜)`: `gr(Ker β / Im α) = Ker(gr β) / Im(gr α)` as graded objects"]
 noncomputable def grGradedHomologyIso :
     grGraded.obj (homologyObj S) ≅ (S.map grGraded).homology :=
-  GradedObject.isoMk _ _ fun p =>
-    grHomologyIso S p ≪≫ (S.map grGraded).mapHomologyIso (GradedObject.eval p)
+  CategoryTheory.GradedObject.isoMk _ _ fun p =>
+    grHomologyIso S p ≪≫ (S.map grGraded).mapHomologyIso (CategoryTheory.GradedObject.eval p)
 
 end GradedZ
 
 end FilteredObject
 
 end CategoryTheory
+end Stacks

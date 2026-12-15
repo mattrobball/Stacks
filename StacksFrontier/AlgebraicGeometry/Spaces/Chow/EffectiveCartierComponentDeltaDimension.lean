@@ -103,9 +103,10 @@ the chart supplies is Stacks 0BCN (2) alone.
 * [Stacks Project, Tag 0EPZ](https://stacks.math.columbia.edu/tag/0EPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -149,6 +150,7 @@ theorem eq_of_specializes_val_of_isGenericPoint_mem_irreducibleComponents {α : 
   exact congrArg Subtype.val ((hspec'.antisymm (hξ.specializes hmem)).eq)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -175,20 +177,20 @@ which maximality of `W` forbids, and two points of an étale chart with the same
 one a generization of the other, are equal by Stacks 03K5.  Stacks 0BCN (2) then gives Krull
 dimension one. -/
 theorem codimension_closureSingleton_eq_one_of_isEffectiveCartierDivisor (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (hdec : IsDecentSpace B S hS X.obj)
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (E : ClosedSubspaces B S hS X.obj) (hE : IsEffectiveCartierDivisor B S hS X E)
     {W : Set (subspacePointSet B S hS X.obj E.val)}
     (hW : W ∈ irreducibleComponents (subspacePointSet B S hS X.obj E.val))
     {ξ : subspacePointSet B S hS X.obj E.val} (hξ : IsGenericPoint ξ W) :
-    codimension (IrreducibleCloseds.closureSingleton (ξ : points B S hS X.obj)) = 1 := by
+    codimension (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (ξ : points B S hS X.obj)) = 1 := by
   have ht0 : T0Space (points B S hS X.obj) := t0Space_points_of_isDecentSpace B S hS X.property hdec
   -- an étale chart of `X` through `ξ`
   obtain ⟨U, g, hg, p, hp⟩ := exists_etale_chart_at_point B S hS X.obj X.property (ξ : points B S
       hS X.obj)
-  have hLN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-    (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : Scheme.{u} => IsLocallyNoetherian Y)
+  have hLN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    (exists_atlas_iff_forall_etale B S hS X.obj (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y)
       X.property).mp hN U g hg
   -- the divisor is cut out on it by an effective Cartier ideal sheaf
   obtain ⟨I, R, j, e, hI, hmap, hpre⟩ :=
@@ -260,13 +262,13 @@ theorem codimension_closureSingleton_eq_one_of_isEffectiveCartierDivisor (B : Bi
   have hdim1 : ringKrullDim (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk
       (schemePoint B S hS U qU)) = 1 := by
     rw [← hpointI]
-    exact _root_.AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor I hI yI
+    exact ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor I hI yI
       ⟨⟨_, mem_irreducibleComponents_closure_singleton_of_forall_specializes_eq hmin⟩, rfl⟩
   have hchartdim := localRingDimension_eq_of_chartPoint B S hS X.property U g hg
     (schemePoint B S hS U qU) (ξ : points B S hS X.obj) ⟨qU, rfl, hvξ⟩
   rw [hdim1] at hchartdim
   rw [codimension_eq_localRingDimension B S hS X.property hdec
-    (IrreducibleCloseds.closureSingleton (ξ : points B S hS X.obj)) (ξ : points B S hS X.obj) rfl]
+    (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (ξ : points B S hS X.obj)) (ξ : points B S hS X.obj) rfl]
   exact_mod_cast hchartdim
 
 /-! ### Stacks 0EPZ, part (2) -/
@@ -296,7 +298,7 @@ theorem deltaDimensionIrreducible_closureSingleton_isEffectiveCartierDivisor
     (hW : W ∈ irreducibleComponents (subspacePointSet D.site D.base D.base_mem X E.val))
     {ξ : subspacePointSet D.site D.base D.base_mem X E.val} (hξ : IsGenericPoint ξ W) :
     deltaDimensionIrreducible D sX hX
-        (IrreducibleCloseds.closureSingleton (ξ : points D.site D.base D.base_mem X)) =
+        (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (ξ : points D.site D.base D.base_mem X)) =
       n - 1 := by
   have _hsober : QuasiSober (points D.site D.base D.base_mem X) :=
     quasiSober_points_of_isGood D sX hX
@@ -334,13 +336,14 @@ theorem deltaDimensionIrreducible_closureSingleton_isEffectiveCartierDivisor
     (ξ : points D.site D.base D.base_mem X)).1 hcod
   rw [hη] at hδ
   have hval : deltaDimensionIrreducible D sX hX
-      (IrreducibleCloseds.closureSingleton (ξ : points D.site D.base D.base_mem X)) =
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (ξ : points D.site D.base D.base_mem X)) =
       d (ξ : points D.site D.base D.base_mem X) := by
     rw [deltaDimensionIrreducible_eq_of_isGenericPoint D sX hX
-      (IrreducibleCloseds.closureSingleton (ξ : points D.site D.base D.base_mem X)) rfl]
+      (Stacks.TopologicalSpace.IrreducibleCloseds.closureSingleton (ξ : points D.site D.base D.base_mem X)) rfl]
     exact (hd _).symm
   exact hval.trans hδ
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

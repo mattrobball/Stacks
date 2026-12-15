@@ -36,6 +36,7 @@ field is a \(C_r\) field, and has the \(C_r\) property for systems of forms.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 /-- If `s * d ^ r < n` then, however large the shift `D`, `s` times the `r`-th power of
@@ -77,6 +78,7 @@ theorem exists_pos_mul_add_pow_lt_general {s d n r : ℕ} (hn : s * d ^ r < n) (
     _ = n * ((D + 1) * m) ^ (q + 1) := by rw [mul_pow]; ring
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {σ τ k : Type*} [CommSemiring k]
 
@@ -107,7 +109,7 @@ theorem exists_nonzero_common_zero_of_isHomogeneous_mvPolynomial
       β = fun i => genericBoundedPolynomial k i := ⟨_, rfl⟩
   obtain ⟨g, hg⟩ : ∃ g : S → MvPolynomial (Fin r) (MvPolynomial (Fin n × (Fin r → Fin e)) k),
       ∀ i, g i = MvPolynomial.eval₂ (MvPolynomial.map cc) β (f i) := ⟨_, fun _ => rfl⟩
-  have hgHC : ∀ i, (g i).IsCoeffHomogeneous d := by
+  have hgHC : ∀ i, (Stacks.MvPolynomial.IsCoeffHomogeneous (g i) d) := by
     intro i
     rw [hg, hcc, hβ]
     exact MvPolynomial.IsCoeffHomogeneous.eval₂ (hf i) _ fun l =>
@@ -261,3 +263,4 @@ theorem isCField_of_essFiniteType_trdeg_eq (k : Type*) [Field k] [IsAlgClosed k]
     (h : Algebra.trdeg k K = r) : IsCField K r :=
   (isCFieldForSystems_of_essFiniteType_trdeg_eq k K h).isCField
 
+end Stacks

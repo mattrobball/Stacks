@@ -42,27 +42,27 @@ namespace AlgebraicGeometry.TorsorCover
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
-variable {X Y : Scheme.{u}} {K : Type*} [AddCommGroup K] (T : TorsorCover X K) (f : Y ⟶ X)
+variable {X Y : Scheme.{u}} {K : Type*} [AddCommGroup K] (T : Stacks.AlgebraicGeometry.TorsorCover X K) (f : Y ⟶ X)
 
 /-- **A torsor cover with a lift of `f : Y ⟶ X` has trivial character after base change along
 `f`**: the lift is a morphism from the trivial cover of `Y` to the base change, and `π₁(Y)` fixes
 the unique point of the fibre of the trivial cover, hence its image. -/
-public theorem baseChange_character_eq_one_of_lift [ConnectedSpace Y] (s : Y ⟶ T.cover.left)
-    (hs : s ≫ T.cover.hom = f) (y : GeometricPoint Y)
-    (p₀ : (finiteEtaleFiberFunctor y).obj (T.baseChange f).cover) (γ : EtaleFundamentalGroup Y y) :
+public theorem _root_.Stacks.AlgebraicGeometry.TorsorCover.baseChange_character_eq_one_of_lift [ConnectedSpace Y] (s : Y ⟶ T.cover.left)
+    (hs : s ≫ T.cover.hom = f) (y : Stacks.AlgebraicGeometry.GeometricPoint Y)
+    (p₀ : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (T.baseChange f).cover) (γ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y y) :
     (T.baseChange f).character y p₀ γ = 1 := by
-  let I : FiniteEtaleOver Y := MorphismProperty.Over.mk ⊤ (𝟙 Y) ⟨inferInstance, inferInstance⟩
+  let I : Stacks.AlgebraicGeometry.FiniteEtaleOver Y := MorphismProperty.Over.mk ⊤ (𝟙 Y) ⟨inferInstance, inferInstance⟩
   let σ : I ⟶ (T.baseChange f).cover :=
     MorphismProperty.Over.homMk (pullback.lift s (𝟙 Y) (hs.trans (Category.id_comp f).symm))
       (pullback.lift_snd _ _ _)
-  let q : (finiteEtaleFiberFunctor y).obj I := ⟨y.hom, Category.comp_id _⟩
-  have hq : ∀ q' : (finiteEtaleFiberFunctor y).obj I, q' = q := fun q' =>
+  let q : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y).obj I := ⟨y.hom, Category.comp_id _⟩
+  have hq : ∀ q' : (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y).obj I, q' = q := fun q' =>
     Subtype.ext ((Category.comp_id _).symm.trans q'.property)
   apply Multiplicative.toAdd.injective
   rw [toAdd_one]
-  refine (T.baseChange f).character_eq_of_smul y p₀ γ ((finiteEtaleFiberFunctor y).map σ q) ?_
-  have hσ : γ • (finiteEtaleFiberFunctor y).map σ q =
-      (finiteEtaleFiberFunctor y).map σ (γ • q) :=
+  refine (T.baseChange f).character_eq_of_smul y p₀ γ ((Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y).map σ q) ?_
+  have hσ : γ • (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y).map σ q =
+      (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y).map σ (γ • q) :=
     ConcreteCategory.congr_hom (γ.asIso.hom.naturality σ) q
   rw [hσ, hq (γ • q), (T.baseChange f).τ_zero, CategoryTheory.Functor.map_id]
   rfl
@@ -99,8 +99,8 @@ namespace Stacks.EtaleCohomology
 
 section Origin
 
-variable (k' : Type u) [Field k'] {B : BigEtaleSite.{u}}
-  {hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))}
+variable (k' : Type u) [Field k'] {B : AlgebraicGeometry.BigEtaleSite.{u}}
+  {hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))}
 
 /-- **`t` vanishes at the origin of the `t`-line.** -/
 public theorem laumonPointRingHom_X_eq_zero
@@ -119,7 +119,7 @@ public theorem laumonPointRingHom_X_eq_zero
   rw [basicOpen_eq_of_affine, CategoryTheory.Functor.map_id] at h2
   exact (PrimeSpectrum.mem_basicOpen _ _).1 h2 (hy ▸ Ideal.subset_span rfl)
 
-variable {hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
+variable {hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
 
 /-- **The kernel `t (xⁿ⁰ + c x)` vanishes on a fibre of `pr₂` over the origin.** -/
 public theorem laumonFibre_appTop_laumonKernel (n₀ : ℕ) (c : k')
@@ -163,8 +163,8 @@ variable [Fintype k'] [ConnectedSpace (Spec (.of (Polynomial (Polynomial k'))))]
 composed with `π₁(Y, ȳ) → π₁(𝔸², i(ȳ)) ≅ π₁(𝔸², z)` (any change of base point `t`) it is `1`. -/
 public theorem artinSchreierCharacter_laumonFibre_eq_one {E : Type} [CommRing E]
     (ψ' : AddChar k' E) (n₀ : ℕ) (c : k')
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (p₀ : (finiteEtaleFiberFunctor z).obj
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c)))
     (y : (Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj)
     (hy : y.asIdeal = Ideal.span {Polynomial.X}) {Y : B.Scheme} [ConnectedSpace Y.obj]
@@ -173,29 +173,29 @@ public theorem artinSchreierCharacter_laumonFibre_eq_one {E : Type} [CommRing E]
       Spec (.of ((Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj.residueField y)))
     (hY : IsPullback (B.inclusion.map i) fY (B.inclusion.map (laumonFamilyProjection k' B hS hL))
       ((Stacks.ArtinSchreier.specObject (Polynomial k') B hL).obj.fromSpecResidueField y))
-    (yb : GeometricPoint Y.obj)
-    (t : finiteEtaleFiberFunctor z ≅ finiteEtaleFiberFunctor (yb.map i.hom))
-    (γ : EtaleFundamentalGroup Y.obj yb) :
+    (yb : AlgebraicGeometry.GeometricPoint Y.obj)
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor z ≅ AlgebraicGeometry.finiteEtaleFiberFunctor (yb.map i.hom))
+    (γ : AlgebraicGeometry.EtaleFundamentalGroup Y.obj yb) :
     Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial (Polynomial k'))
       (laumonKernel k' n₀ c) ψ' z p₀
-        (etaleFundamentalGroupBasePointHom t (etaleFundamentalGroupMap i.hom yb γ)) = 1 := by
+        (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t (AlgebraicGeometry.etaleFundamentalGroupMap i.hom yb γ)) = 1 := by
   let T := Stacks.ArtinSchreier.torsorCover k' (Polynomial (Polynomial k')) (laumonKernel k' n₀ c)
   obtain ⟨s, hs⟩ := Stacks.ArtinSchreier.exists_lift_cover_of_appTop_eq_zero k'
     (laumonKernel k' n₀ c) (B.inclusion.map i)
     (laumonFibre_appTop_laumonKernel k' n₀ c y hy i fY hY)
-  let q₀ : (finiteEtaleFiberFunctor (yb.map i.hom)).obj T.cover := t.hom.app T.cover p₀
-  let p' := (finiteEtaleFiberProjectionEquiv i.hom yb T.cover).symm q₀
-  have h1 : T.character z p₀ (etaleFundamentalGroupBasePointHom t
-      (etaleFundamentalGroupMap i.hom yb γ)) =
-      T.character (yb.map i.hom) q₀ (etaleFundamentalGroupMap i.hom yb γ) := by
+  let q₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (yb.map i.hom)).obj T.cover := t.hom.app T.cover p₀
+  let p' := (AlgebraicGeometry.finiteEtaleFiberProjectionEquiv i.hom yb T.cover).symm q₀
+  have h1 : T.character z p₀ (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t
+      (AlgebraicGeometry.etaleFundamentalGroupMap i.hom yb γ)) =
+      T.character (yb.map i.hom) q₀ (AlgebraicGeometry.etaleFundamentalGroupMap i.hom yb γ) := by
     have h := T.character_etaleFundamentalGroupMulEquiv t p₀ q₀
-      (etaleFundamentalGroupBasePointHom t (etaleFundamentalGroupMap i.hom yb γ))
-    rw [etaleFundamentalGroupMulEquiv_basePointHom] at h
+      (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t (AlgebraicGeometry.etaleFundamentalGroupMap i.hom yb γ))
+    rw [AlgebraicGeometry.etaleFundamentalGroupMulEquiv_basePointHom] at h
     exact h.symm
-  have h2 : T.character (yb.map i.hom) q₀ (etaleFundamentalGroupMap i.hom yb γ) = 1 := by
+  have h2 : T.character (yb.map i.hom) q₀ (AlgebraicGeometry.etaleFundamentalGroupMap i.hom yb γ) = 1 := by
     have h := T.baseChange_character i.hom yb p' γ
-    rw [show finiteEtaleFiberProjection i.hom yb T.cover p' = q₀ from
-      (finiteEtaleFiberProjectionEquiv i.hom yb T.cover).apply_symm_apply q₀] at h
+    rw [show AlgebraicGeometry.finiteEtaleFiberProjection i.hom yb T.cover p' = q₀ from
+      (AlgebraicGeometry.finiteEtaleFiberProjectionEquiv i.hom yb T.cover).apply_symm_apply q₀] at h
     exact h.symm.trans (T.baseChange_character_eq_one_of_lift i.hom s hs yb p' γ)
   apply Units.ext
   rw [Stacks.ArtinSchreier.artinSchreierCharacter_apply]
@@ -206,9 +206,9 @@ end Origin
 
 section Connected
 
-variable (k : Type u) [Field k] (k' : Type u) [Field k'] [Algebra k k'] {B : BigEtaleSite.{u}}
-  {hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))}
-  {hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
+variable (k : Type u) [Field k] (k' : Type u) [Field k'] [Algebra k k'] {B : AlgebraicGeometry.BigEtaleSite.{u}}
+  {hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))}
+  {hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))}
 
 /-- **A fibre of `pr₂` over a point `y` of the `t`-line is `Spec κ(y)[x]`, hence connected**: it
 is `U ×_k κ(y)` (`Stacks.EtaleCohomology.isPullback_laumonFibre_curve`) and

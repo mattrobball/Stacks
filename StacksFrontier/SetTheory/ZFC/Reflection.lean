@@ -47,6 +47,7 @@ is the von Neumann hierarchy from Mathlib (notation `V_ α`).
 
 @[expose] public section
 
+namespace Stacks
 open Order ZFSet
 
 universe u
@@ -350,3 +351,4 @@ theorem exists_superset_forall_realizeIn_iff_forall_realize
       ∃ α : Ordinal.{u}, Order.IsSuccLimit α ∧ M = V_ α := by
   obtain ⟨α, hLim, hM₀, hRefl⟩ := reflection_principle n m φ M₀
   exact ⟨V_ α, hM₀, fun x hx => forall_congr' fun i => hRefl x hx i, α, hLim, rfl⟩
+end Stacks

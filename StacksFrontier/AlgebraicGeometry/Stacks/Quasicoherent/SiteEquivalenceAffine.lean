@@ -86,15 +86,17 @@ by `AlgebraicGeometry.Stack.AffineCategory.isQuasicoherentOnSite_of_moduleRestri
 * [Stacks Project, Tag 0H0E](https://stacks.math.columbia.edu/tag/0H0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack.AffineCategory
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
 /-- **The cocontinuity half of Stacks 0H0B, in the indexed form.**  For each of the five
@@ -107,7 +109,7 @@ the five instances of `AlgebraicGeometry.Stack.AffineCategory.IsSpecialCocontinu
 taken from are the ones named there.  Both halves are needed to restrict a quasi-coherent module
 along the inclusion, and this one is stated here because the proofs of the two inputs of
 Stacks 0EM8 below are its only consumer. -/
-public theorem isCocontinuous_inclusion_siteKind (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+public theorem isCocontinuous_inclusion_siteKind (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     (inclusion B S hS p).IsCocontinuous
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
       (BigFppfOver.associatedTopology B S hS p τ) := by
@@ -133,10 +135,11 @@ public theorem isCocontinuous_inclusion_siteKind (hp : p.IsFiberedInGroupoids) (
 end AlgebraicGeometry.Stack.AffineCategory
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Affine
 
@@ -145,25 +148,25 @@ open Stack Stack.AffineCategory
 /-- A quasi-coherent sheaf of modules on the associated `τ`-site has cartesian restriction to the
 affine subcategory. -/
 private theorem isIso_restrictionBaseChange_moduleRestriction (τ : SiteKind)
-    [(inclusion B S hS p).IsCocontinuous
+    [(Stack.AffineCategory.inclusion B S hS p).IsCocontinuous
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
       (BigFppfOver.associatedTopology B S hS p τ)]
-    [(inclusion B S hS p).IsDenseSubsite
+    [(Stack.AffineCategory.inclusion B S hS p).IsDenseSubsite
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
       (BigFppfOver.associatedTopology B S hS p τ)]
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     {X Y : (AffineCategory B S hS p)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := (toScheme B S hS p).op ⋙ Scheme.Γ)
+      (R := (toScheme B S hS p).op ⋙ AlgebraicGeometry.Scheme.Γ)
       ((Stacks.DenseSubsiteModules.moduleRestriction
         (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
-        (BigFppfOver.associatedTopology B S hS p τ) (inclusion B S hS p)
+        (BigFppfOver.associatedTopology B S hS p τ) (Stack.AffineCategory.inclusion B S hS p)
         (ringStructureSheafCore B S hS p hp τ)).obj M).val f) := by
   exact isIso_restrictionBaseChange_of_isQuasicoherentOnSite B S hS p _ rfl hp τ _ _
     (Stacks.SheafOfModules.isQuasicoherentOnSite_restrictionAlongSubsite
       (J := associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
       (K := BigFppfOver.associatedTopology B S hS p τ)
-      (inclusion B S hS p) (ringStructureSheafCore B S hS p hp τ) M hM) f
+      (Stack.AffineCategory.inclusion B S hS p) (ringStructureSheafCore B S hS p hp τ) M hM) f
 
 /-- **The first input of Stacks 0EM8, at every one of the five topologies and with no
 hypothesis.**  A sheaf of modules on the associated `τ`-site of a category fibred in groupoids
@@ -188,7 +191,7 @@ public theorem isSheafFppfOfQuasicoherentOnSite_siteKind (τ : SiteKind) :
     isIso_restrictionBaseChange_moduleRestriction B S hS p hp τ M hM f
   have hsh : Presheaf.IsSheaf
       (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS .fppf))
-      ((inclusion B S hS p).op ⋙ M.val.presheaf) :=
+      ((Stack.AffineCategory.inclusion B S hS p).op ⋙ M.val.presheaf) :=
     isSheaf_of_cartesian B S hS p _ rfl hp .fppf _ hcart
   have ef := isEquivalence_sheafPushforwardContinuous_addCommGrpCat B S hS p hp
     (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS .fppf))
@@ -196,16 +199,16 @@ public theorem isSheafFppfOfQuasicoherentOnSite_siteKind (τ : SiteKind) :
   have et := isEquivalence_sheafPushforwardContinuous_addCommGrpCat B S hS p hp
     (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
     (BigFppfOver.associatedTopology B S hS p τ)
-  set Φf := (inclusion B S hS p).sheafPushforwardContinuous AddCommGrpCat.{u}
+  set Φf := (Stack.AffineCategory.inclusion B S hS p).sheafPushforwardContinuous AddCommGrpCat.{u}
     (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS .fppf))
     (BigFppfOver.associatedTopology B S hS p .fppf)
-  set Φt := (inclusion B S hS p).sheafPushforwardContinuous AddCommGrpCat.{u}
+  set Φt := (Stack.AffineCategory.inclusion B S hS p).sheafPushforwardContinuous AddCommGrpCat.{u}
     (associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ))
     (BigFppfOver.associatedTopology B S hS p τ)
-  set Z := Φf.objPreimage ⟨(inclusion B S hS p).op ⋙ M.val.presheaf, hsh⟩
-  have eZ : Φf.obj Z ≅ ⟨(inclusion B S hS p).op ⋙ M.val.presheaf, hsh⟩ :=
+  set Z := Φf.objPreimage ⟨(Stack.AffineCategory.inclusion B S hS p).op ⋙ M.val.presheaf, hsh⟩
+  have eZ : Φf.obj Z ≅ ⟨(Stack.AffineCategory.inclusion B S hS p).op ⋙ M.val.presheaf, hsh⟩ :=
     Φf.objObjPreimageIso _
-  have nat : (inclusion B S hS p).op ⋙ Z.obj ≅ (inclusion B S hS p).op ⋙ M.val.presheaf :=
+  have nat : (Stack.AffineCategory.inclusion B S hS p).op ⋙ Z.obj ≅ (Stack.AffineCategory.inclusion B S hS p).op ⋙ M.val.presheaf :=
     (sheafToPresheaf _ _).mapIso eZ
   have e : (⟨Z.obj, Z.property.of_le (BigFppfOver.associatedTopology_le_fppf B S hS p τ)⟩ :
       Sheaf (BigFppfOver.associatedTopology B S hS p τ) AddCommGrpCat.{u}) ≅
@@ -293,3 +296,4 @@ public theorem tfae_isQuasicoherentClause'
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

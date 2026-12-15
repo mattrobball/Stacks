@@ -27,7 +27,7 @@ namespace Stacks.EtaleCohomology
 the whole space, would be a single point, and a one-point space is discrete, hence of topological
 Krull dimension zero rather than one. -/
 theorem ne_genericPoint_of_mem_closedPoints {k : Type u} [Field k] {Y : Scheme.{u}}
-    (f : Y ⟶ Spec (.of k)) [IsCurve k f] {y : Y} (hy : y ∈ closedPoints Y) :
+    (f : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] {y : Y} (hy : y ∈ closedPoints Y) :
     y ≠ genericPoint Y := by
   intro hyg
   have hcl : IsClosed ({y} : Set Y) := hy
@@ -40,7 +40,7 @@ theorem ne_genericPoint_of_mem_closedPoints {k : Type u} [Field k] {Y : Scheme.{
     rw [show ({z} : Set Y) = Set.univ by rw [hall z]; exact huniv]
     exact isOpen_univ
   have h1 : topologicalKrullDim ↥Y ≤ 0 := topologicalKrullDim_zero_of_discreteTopology ↥Y
-  rw [IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)] at h1
+  rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)] at h1
   exact absurd h1 (by decide)
 
 /-! ### Open subschemes as objects of the small étale site -/
@@ -101,14 +101,14 @@ of a rational function `c` on `X`, then its order of vanishing at a point of `V`
 vanishing of `c` at the image point. -/
 theorem etaleGenericFibreOrd_eq_ord (V : X.Etale) [AlgebraicGeometry.IsIntegral V.left]
     [IsLocallyNoetherian V.left] [IsDominant V.hom]
-    (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ) (c : ↥X.functionField)
+    (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ) (c : ↥X.functionField)
     (hac : genericFibreToFunctionField (X := X) (U := V.left) V.hom
-        (a : Γ(pullback V.hom (genericPointInclusion X), ⊤)) =
-      dominantFunctionFieldMap (X := V.left) (S := X) V.hom c) (y : V.left) :
+        (a : Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤)) =
+      AlgebraicGeometry.dominantFunctionFieldMap (X := V.left) (S := X) V.hom c) (y : V.left) :
     etaleGenericFibreOrd.{u} V y (Additive.ofMul a) = X.ord c (V.hom.base y) := by
   refine (genericFibreOrd_apply (X := X) (U := V.left) V.hom y (Additive.ofMul a)).trans ?_
   change Scheme.ord (genericFibreToFunctionField (X := X) (U := V.left) V.hom
-    (a : Γ(pullback V.hom (genericPointInclusion X), ⊤))) y = _
+    (a : Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))) y = _
   rw [hac]
   exact Stacks.Chow.ord_dominantFunctionFieldMap_eq_ord_base_of_etale (X := X) (Z := V.left)
     V.hom c y
@@ -124,7 +124,7 @@ attribute [local instance] Classical.decEq
 attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
   hasCoproduct_closedPointSkyscraper_obj
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsCurve k fX]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fX]
   [Smooth fX]
 
 /-- **A section of `j_* 𝐆_{m,η}` over `V` whose divisor is the restriction of a section of one
@@ -134,7 +134,7 @@ theorem imageSieve_closedPointDivisorMap_of_divisorSections_eq {W V : X.Etale} (
     [AlgebraicGeometry.IsIntegral V.left] [CompactSpace V.left] [IsLocallyNoetherian V.left]
     [NoetherianSpace V.left] (x : closedPoints X)
     (β : (closedPointSkyscraper.{u, v} X x).obj.obj (op W))
-    (a : (Γ(pullback V.hom (genericPointInclusion X), ⊤))ˣ)
+    (a : (Γ(Limits.pullback V.hom (genericPointInclusion X), ⊤))ˣ)
     (hcore : genericFibreDivisorSections.{u, v} V (Additive.ofMul a) =
       DirectSum.of (fun y : closedPoints X =>
           ((closedPointSkyscraper.{u, v} X y).obj.obj (op V) : Type _)) x

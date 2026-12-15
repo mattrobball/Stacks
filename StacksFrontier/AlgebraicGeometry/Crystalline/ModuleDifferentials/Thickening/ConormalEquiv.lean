@@ -24,9 +24,10 @@ coproduct give two such maps whose difference is the required class.
 * [Stacks Project, Tag 07HV](https://stacks.math.columbia.edu/tag/07HV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 open DividedPowerRing
 
@@ -685,3 +686,4 @@ public noncomputable def dividedPowerDifferentialsEquivDiagonalConormal
 end Crystalline
 
 end
+end Stacks

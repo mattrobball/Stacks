@@ -62,9 +62,10 @@ that the finite replacement is still a scheme; no limit of algebraic spaces is f
 * [Stacks, Tag 09YC], [Stacks, Tag 09YB], [Stacks, Tag 0ABS], [Stacks, Tag 0G2D]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Morphisms
 
 universe u
@@ -296,23 +297,23 @@ theorem existsFiniteSurjectiveSchemeCover_of_openSubspace_cover
     exists_isFinite_factorization_of_isIntegralHom B S hS hY hY' hZcalg hYqc hYqs ν hνint f'
       hf'oi hZcqc hlft
   -- the two charts of `Y''`
-  have hPalg : IsAlgebraicSpace B S hS (pullback ν'' j) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback ν'' j) :=
     isAlgebraicSpace_pullback B S hS ν'' j hY'' hUalg hY
   have hfstoi : IsOpenImmersion B S hS (pullback.fst ν'' j) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback ν'' j).flip hj
   have hsndfin : IsFinite B S hS (pullback.snd ν'' j) :=
     isFinite_of_isPullback B S hS (IsPullback.of_hasPullback ν'' j) hν''fin
-  have hPrep : (pullback ν'' j).IsRepresentable := by
+  have hPrep : (Limits.pullback ν'' j).IsRepresentable := by
     obtain ⟨hrep, -⟩ :=
       (isFinite_iff_representable B S hS (pullback.snd ν'' j) hPalg hUalg).1 hsndfin
-    exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hrep
+    exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _ hrep
   have _ := hPrep
-  set eP : yoneda.obj (pullback ν'' j).reprX ≅ pullback ν'' j := (pullback ν'' j).reprW
+  set eP : yoneda.obj (Limits.pullback ν'' j).reprX ≅ Limits.pullback ν'' j := (Limits.pullback ν'' j).reprW
     with hePdef
   set Wfam : ULift.{u} Bool → BigFppfOver B S hS := fun b =>
     match b with
     | ⟨false⟩ => Zc
-    | ⟨true⟩ => (pullback ν'' j).reprX
+    | ⟨true⟩ => (Limits.pullback ν'' j).reprX
   set kfam : ∀ b, yoneda.obj (Wfam b) ⟶ Y'' := fun b =>
     match b with
     | ⟨false⟩ => f' ≫ h
@@ -333,9 +334,9 @@ theorem existsFiniteSurjectiveSchemeCover_of_openSubspace_cover
       obtain ⟨w, hw, -⟩ :=
         exists_points_of_isPullback B S hS (IsPullback.of_hasPullback ν'' j) _ uu hu'
       refine Set.mem_iUnion.2 ⟨⟨true⟩,
-        pointsMap B S hS (pullback ν'' j) eP.inv w, ?_⟩
-      change pointsMap B S hS (yoneda.obj (pullback ν'' j).reprX) (eP.hom ≫ pullback.fst ν'' j)
-        (pointsMap B S hS (pullback ν'' j) eP.inv w) = _
+        pointsMap B S hS (Limits.pullback ν'' j) eP.inv w, ?_⟩
+      change pointsMap B S hS (yoneda.obj (Limits.pullback ν'' j).reprX) (eP.hom ≫ pullback.fst ν'' j)
+        (pointsMap B S hS (Limits.pullback ν'' j) eP.inv w) = _
       rw [← pointsMap_comp_apply, eP.inv_hom_id_assoc]
       exact hw
     · obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS hsq y' vv hv.symm
@@ -345,9 +346,9 @@ theorem existsFiniteSurjectiveSchemeCover_of_openSubspace_cover
   have hY''rep : Y''.IsRepresentable := by
     refine isRepresentable_of_isOpenImmersion_cover B S hS hY''.isSheaf
       (ι := ULift.{u} Bool) ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff)
-      (μ := max ((BigFppfOver.toScheme B S hS).obj Zc).size
-        ((BigFppfOver.toScheme B S hS).obj (pullback ν'' j).reprX).size)
-      (max_lt Zc.left.property (pullback ν'' j).reprX.left.property)
+      (μ := max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Zc))
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (Limits.pullback ν'' j).reprX)))
+      (max_lt Zc.left.property (Limits.pullback ν'' j).reprX.left.property)
       (W := Wfam) ?_ kfam hkoi hkcov
     intro b
     rcases b with ⟨_ | _⟩
@@ -409,7 +410,7 @@ theorem existsFiniteSurjectiveSchemeCover_of_isEmpty_points
     ⟨fun w ↦ hempty.elim (pointsMap B S hS (yoneda.obj U) c w)⟩
   have hui : UniversallyInjective B S hS c := by
     intro Y' _ g a _ _
-    exact hUempty.elim (pointsMap B S hS (pullback g c) (pullback.snd g c) a)
+    exact hUempty.elim (pointsMap B S hS (Limits.pullback g c) (pullback.snd g c) a)
   have hiso : IsIso c :=
     isIso_of_isEtale_of_universallyInjective_of_isSurjective B S hS
       (isAlgebraicSpace_yoneda B S hS U) hX c hc hui hcs
@@ -571,3 +572,4 @@ theorem existsFiniteSurjectiveSchemeCover_of_isQuasiCompactSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

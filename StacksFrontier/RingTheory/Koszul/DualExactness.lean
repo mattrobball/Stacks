@@ -45,9 +45,10 @@ homological degree `n - k`.
 * [Stacks Project, Tag 0623](https://stacks.math.columbia.edu/tag/0623)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 open CategoryTheory
 
 universe u
@@ -147,13 +148,13 @@ theorem wedgePairing_bijective {a b : ℕ} (hab : a + b = n) :
     Function.Bijective (wedgePairing (R := R) hab) := by
   classical
   have hc : a + b = Fintype.card (Fin n) := by rwa [Fintype.card_fin]
-  have hd : ∀ t : Set.powersetCard (Fin n) b, Disjoint (compl hc t).val t.val :=
+  have hd : ∀ t : Set.powersetCard (Fin n) b, Disjoint (Set.powersetCard.compl hc t).val t.val :=
     fun t => (disjoint_iff_eq_compl hc).2 rfl
   let w : Set.powersetCard (Fin n) b → Rˣ := fun t =>
     Units.map (Int.castRingHom R).toMonoidHom (Equiv.Perm.sign (permOfDisjoint (hd t)))
   let B' : Module.Basis (Set.powersetCard (Fin n) b) R
       (Module.Dual R (⋀[R]^a (Fin n → R))) :=
-    (((Pi.basisFun R (Fin n)).exteriorPower a).dualBasis.reindex (compl hc).symm).unitsSMul w
+    (((Pi.basisFun R (Fin n)).exteriorPower a).dualBasis.reindex (Set.powersetCard.compl hc).symm).unitsSMul w
   have key : wedgePairing hab =
       (((Pi.basisFun R (Fin n)).exteriorPower b).equiv B' (Equiv.refl _)).toLinearMap := by
     refine ((Pi.basisFun R (Fin n)).exteriorPower b).ext fun t => ?_
@@ -161,7 +162,7 @@ theorem wedgePairing_bijective {a b : ℕ} (hab : a + b = n) :
     refine ((Pi.basisFun R (Fin n)).exteriorPower a).ext fun s => ?_
     rw [wedgePairing_basis, Module.Basis.unitsSMul_apply, Units.smul_def, LinearMap.smul_apply,
       Module.Basis.reindex_apply, Equiv.symm_symm, Module.Basis.dualBasis_apply_self, smul_eq_mul]
-    by_cases hs : s = compl hc t
+    by_cases hs : s = Set.powersetCard.compl hc t
     · subst hs
       rw [dite_eq_left (hd t), ite_eq_left rfl, mul_one]
       simp [w]
@@ -273,3 +274,4 @@ theorem mem_span_iff_exists_dual_d_eq {m : ℕ} (f : Fin (m + 1) → R)
 end Koszul
 
 end
+end Stacks

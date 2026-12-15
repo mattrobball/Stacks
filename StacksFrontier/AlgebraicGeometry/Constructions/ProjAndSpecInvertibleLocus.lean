@@ -99,8 +99,8 @@ theorem basicOpen_mul_le {m : ℕ} {c b : A} (hc : c ∈ 𝒜 (m + 1)) (hb : b �
 
 /-- **The comparison `L ⟶ 𝐕(𝒪_P(1))` is an isomorphism over `W`.** -/
 instance isIso_morphismRestrict_coneToVectorBundle_locus :
-    IsIso ((coneToVectorBundle 𝒜).left ∣_ (vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ locus 𝒜)) := by
-  set p := vectorBundleToBase _ (twistOne 𝒜)
+    IsIso ((coneToVectorBundle 𝒜).left ∣_ (Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ locus 𝒜)) := by
+  set p := Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜)
   set O := p ⁻¹ᵁ locus 𝒜
   rw [← MorphismProperty.isomorphisms.iff]
   refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict fun y => ?_
@@ -124,27 +124,27 @@ instance isIso_morphismRestrict_coneToVectorBundle_locus :
 cone is the vector bundle of `𝒪_P(1)|_W`, the relative spectrum of its symmetric algebra. -/
 @[stacks 0EKF "over the open W of Tag 01MU for d = 1, L|_W is the vector bundle V(O_P(1)|_W)"]
 def coneRestrictIsoVectorBundle :
-    (pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme ≅ vectorBundle (locus 𝒜).toScheme (twistOneRestrict 𝒜) :=
+    (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme ≅ Scheme.Modules.vectorBundle (locus 𝒜).toScheme (twistOneRestrict 𝒜) :=
   (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).isoOfEq
       (preimage_coneToVectorBundle 𝒜 (locus 𝒜)).symm ≪≫
-    asIso ((coneToVectorBundle 𝒜).left ∣_ (vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ locus 𝒜)) ≪≫
-    (isPullback_morphismRestrict (vectorBundleToBase _ (twistOne 𝒜)) (locus 𝒜)).flip.isoIsPullback
-      _ _ (isPullback_vectorBundleBaseChangeMap (locus 𝒜).ι (twistOne 𝒜))
+    asIso ((coneToVectorBundle 𝒜).left ∣_ (Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜) ⁻¹ᵁ locus 𝒜)) ≪≫
+    (isPullback_morphismRestrict (Scheme.Modules.vectorBundleToBase _ (twistOne 𝒜)) (locus 𝒜)).flip.isoIsPullback
+      _ _ (Scheme.Modules.isPullback_vectorBundleBaseChangeMap (locus 𝒜).ι (twistOne 𝒜))
 
 /-- The isomorphism `L|_W ≅ 𝐕(𝒪_P(1)|_W)` followed by the base-change morphism
 `𝐕(𝒪_P(1)|_W) ⟶ 𝐕(𝒪_P(1))` is the comparison `L ⟶ 𝐕(𝒪_P(1))` on `L|_W`. -/
 @[reassoc]
 theorem coneRestrictIsoVectorBundle_hom_comp_vectorBundleBaseChangeMap :
-    (coneRestrictIsoVectorBundle 𝒜).hom ≫ vectorBundleBaseChangeMap (locus 𝒜).ι (twistOne 𝒜) =
-      (pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ≫ (coneToVectorBundle 𝒜).left := by
+    (coneRestrictIsoVectorBundle 𝒜).hom ≫ Scheme.Modules.vectorBundleBaseChangeMap (locus 𝒜).ι (twistOne 𝒜) =
+      (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ≫ (coneToVectorBundle 𝒜).left := by
   simp [coneRestrictIsoVectorBundle]
 
 /-- **The isomorphism `L|_W ≅ 𝐕(𝒪_P(1)|_W)` lies over `W`**: followed by the projection of the
 vector bundle it is the restriction `π|_W` of the cone projection. -/
 @[stacks 0EKF "the identification L|_W = V(O_P(1)|_W) is one over W"]
 theorem coneRestrictIsoVectorBundle_hom_comp_vectorBundleToBase :
-    (coneRestrictIsoVectorBundle 𝒜).hom ≫ vectorBundleToBase _ (twistOneRestrict 𝒜) =
-      pi 𝒜 ∣_ locus 𝒜 := by
+    (coneRestrictIsoVectorBundle 𝒜).hom ≫ Scheme.Modules.vectorBundleToBase _ (twistOneRestrict 𝒜) =
+      ProjAndSpecTruncation.pi 𝒜 ∣_ locus 𝒜 := by
   rw [← cancel_mono (locus 𝒜).ι]
   simp [coneRestrictIsoVectorBundle, coneToVectorBundle_left_comp]
 
@@ -152,25 +152,25 @@ theorem coneRestrictIsoVectorBundle_hom_comp_vectorBundleToBase :
 
 /-- The zero section maps `W` into `L|_W`: `0⁻¹(π⁻¹ W) = W`. -/
 theorem zeroSection_preimage_pi_preimage_locus :
-    zeroSection 𝒜 ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ locus 𝒜) = locus 𝒜 := by
+    zeroSection 𝒜 ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜) = locus 𝒜 := by
   rw [← Scheme.Hom.comp_preimage, zeroSection_comp_pi]
   rfl
 
 /-- **The restriction `0|_W : W ⟶ L|_W` of the zero section.** -/
-def zeroSectionRestrict : (locus 𝒜).toScheme ⟶ (pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme :=
+def zeroSectionRestrict : (locus 𝒜).toScheme ⟶ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme :=
   ((AlgebraicGeometry.Proj 𝒜).isoOfEq (zeroSection_preimage_pi_preimage_locus 𝒜)).inv ≫
-    zeroSection 𝒜 ∣_ (pi 𝒜 ⁻¹ᵁ locus 𝒜)
+    zeroSection 𝒜 ∣_ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜)
 
 /-- `0|_W` is the zero section on `W`. -/
 @[reassoc]
 theorem zeroSectionRestrict_comp_ι :
-    zeroSectionRestrict 𝒜 ≫ (pi 𝒜 ⁻¹ᵁ locus 𝒜).ι = (locus 𝒜).ι ≫ zeroSection 𝒜 := by
+    zeroSectionRestrict 𝒜 ≫ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι = (locus 𝒜).ι ≫ zeroSection 𝒜 := by
   simp [zeroSectionRestrict]
 
 /-- `0|_W` is a section of `π|_W`. -/
 @[reassoc]
 theorem zeroSectionRestrict_comp_pi :
-    zeroSectionRestrict 𝒜 ≫ pi 𝒜 ∣_ locus 𝒜 = 𝟙 _ := by
+    zeroSectionRestrict 𝒜 ≫ ProjAndSpecTruncation.pi 𝒜 ∣_ locus 𝒜 = 𝟙 _ := by
   rw [← cancel_mono (locus 𝒜).ι, Category.assoc, morphismRestrict_ι,
     zeroSectionRestrict_comp_ι_assoc, zeroSection_comp_pi, Category.comp_id, Category.id_comp]
 
@@ -180,20 +180,20 @@ bundle**, the point of `𝐕(𝒪_P(1)|_W)` over `W` whose module morphism is ze
 vector bundle"]
 theorem zeroSectionRestrict_comp_coneRestrictIsoVectorBundle_hom :
     zeroSectionRestrict 𝒜 ≫ (coneRestrictIsoVectorBundle 𝒜).hom =
-      (vectorBundleOverZeroSection (twistOneRestrict 𝒜)).left := by
-  refine (isPullback_vectorBundleBaseChangeMap (locus 𝒜).ι (twistOne 𝒜)).hom_ext ?_ ?_
+      (Scheme.Modules.vectorBundleOverZeroSection (twistOneRestrict 𝒜)).left := by
+  refine (Scheme.Modules.isPullback_vectorBundleBaseChangeMap (locus 𝒜).ι (twistOne 𝒜)).hom_ext ?_ ?_
   · rw [Category.assoc, coneRestrictIsoVectorBundle_hom_comp_vectorBundleBaseChangeMap,
       zeroSectionRestrict_comp_ι_assoc, zeroSection_comp_coneToVectorBundle,
-      vectorBundleOverZeroSection_comp_vectorBundleBaseChangeMap]
+      Scheme.Modules.vectorBundleOverZeroSection_comp_vectorBundleBaseChangeMap]
   · rw [Category.assoc, coneRestrictIsoVectorBundle_hom_comp_vectorBundleToBase,
-      zeroSectionRestrict_comp_pi, vectorBundleOverZeroSection_left_comp]
+      zeroSectionRestrict_comp_pi, Scheme.Modules.vectorBundleOverZeroSection_left_comp]
 
 /-! ### The zero section is an effective Cartier divisor -/
 
 /-- The square formed by `0|_W`, `0` and the two inclusions is cartesian. -/
 theorem isPullback_zeroSectionRestrict :
-    IsPullback (zeroSectionRestrict 𝒜) (locus 𝒜).ι (pi 𝒜 ⁻¹ᵁ locus 𝒜).ι (zeroSection 𝒜) :=
-  (isPullback_morphismRestrict (zeroSection 𝒜) (pi 𝒜 ⁻¹ᵁ locus 𝒜)).of_iso
+    IsPullback (zeroSectionRestrict 𝒜) (locus 𝒜).ι (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι (zeroSection 𝒜) :=
+  (isPullback_morphismRestrict (zeroSection 𝒜) (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜)).of_iso
     ((AlgebraicGeometry.Proj 𝒜).isoOfEq (zeroSection_preimage_pi_preimage_locus 𝒜))
     (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp [zeroSectionRestrict]) (by simp)
     (by simp) (by simp)
@@ -216,13 +216,13 @@ variable {𝒜} in
 section is generated by a nonzerodivisor. -/
 theorem exists_isRegular_ker_zeroSection_app {m : ℕ} {c b : A} (hc : c ∈ 𝒜 (m + 1))
     (hb : b ∈ 𝒜 m) (O : (AlgebraicGeometry.Proj (Truncation.grading 𝒜)).Opens)
-    (hO : O = pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b)) :
+    (hO : O = ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b)) :
     ∃ f : Γ(AlgebraicGeometry.Proj (Truncation.grading 𝒜), O), _root_.IsRegular f ∧
       RingHom.ker ((zeroSection 𝒜).app O).hom = Ideal.span {f} := by
   subst hO
   obtain ⟨hreg, hker⟩ := ker_zeroSection_appLE_basicOpen_mul hc hb (rfl : c * b = c * b)
   refine ⟨_, hreg, Eq.trans ?_ hker⟩
-  have h0 : zeroSection 𝒜 ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b)) =
+  have h0 : zeroSection 𝒜 ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b)) =
       AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b) := by
     rw [← Scheme.Hom.comp_preimage, zeroSection_comp_pi]
     rfl
@@ -237,20 +237,20 @@ theorem exists_isRegular_ker_zeroSection_app {m : ℕ} {c b : A} (hc : c ∈ �
 
 variable {𝒜} in
 /-- The part of `L|_W` over a standard open `D₊(cb)` of `P`. -/
-abbrev chartOpen (c b : A) : (pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme.Opens :=
-  (pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ⁻¹ᵁ (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b))
+abbrev chartOpen (c b : A) : (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme.Opens :=
+  (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ⁻¹ᵁ (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b))
 
 variable {𝒜} in
 /-- `π⁻¹ D₊(cb) ⊆ L|_W` when `deg c = deg b + 1`. -/
 theorem pi_preimage_basicOpen_mul_le {m : ℕ} {c b : A} (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) :
-    pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b) ≤ pi 𝒜 ⁻¹ᵁ locus 𝒜 :=
+    ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b) ≤ ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜 :=
   Scheme.Hom.preimage_mono _ (basicOpen_mul_le 𝒜 hc hb)
 
 variable {𝒜} in
 /-- The image in `L` of the part of `L|_W` over `D₊(cb)` is `π⁻¹ D₊(cb)`. -/
 theorem image_chartOpen {m : ℕ} {c b : A} (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) :
-    (pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ''ᵁ chartOpen c b =
-      pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b) := by
+    (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ''ᵁ chartOpen c b =
+      ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b) := by
   rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
   exact inf_eq_right.mpr (pi_preimage_basicOpen_mul_le hc hb)
 
@@ -259,7 +259,7 @@ variable {𝒜} in
 theorem isAffineOpen_chartOpen {m : ℕ} {c b : A} (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) :
     IsAffineOpen (chartOpen (𝒜 := 𝒜) c b) := by
   have hg := DegreeOneUnitAway.mul_mem hc hb (rfl : c * b = c * b)
-  have hD : IsAffineOpen (pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b)) := by
+  have hD : IsAffineOpen (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 (c * b)) := by
     rw [pi_preimage_basicOpen 𝒜 _ _ hg (Nat.succ_pos _)]
     exact AlgebraicGeometry.Proj.isAffineOpen_basicOpen _ _ ((psi 𝒜).map_mem hg)
       (Nat.succ_pos _)
@@ -270,17 +270,17 @@ variable {𝒜} in
 /-- **Over `D₊(cb)` the ideal of `0|_W` is generated by a nonzerodivisor.** -/
 theorem exists_isRegular_ideal_ker_zeroSectionRestrict {m : ℕ} {c b : A}
     (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) :
-    ∃ f : Γ((pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme, chartOpen c b), _root_.IsRegular f ∧
+    ∃ f : Γ((ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme, chartOpen c b), _root_.IsRegular f ∧
       (zeroSectionRestrict 𝒜).ker.ideal ⟨_, isAffineOpen_chartOpen hc hb⟩ = Ideal.span {f} := by
   have := isClosedImmersion_zeroSection 𝒜
   obtain ⟨f, hf, hker⟩ := exists_isRegular_ker_zeroSection_app hc hb _ (image_chartOpen hc hb)
-  let e := ((pi 𝒜 ⁻¹ᵁ locus 𝒜).ι.appIso (chartOpen (𝒜 := 𝒜) c b)).symm.commRingCatIsoToRingEquiv
+  let e := ((ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι.appIso (chartOpen (𝒜 := 𝒜) c b)).symm.commRingCatIsoToRingEquiv
   refine ⟨e.symm f, isRegular_map_of_bijective e.symm.toRingHom e.symm.bijective hf, ?_⟩
   have h1 := Scheme.ker_ideal_of_isPullback_of_isOpenImmersion (zeroSection 𝒜)
-    (zeroSectionRestrict 𝒜) (locus 𝒜).ι (pi 𝒜 ⁻¹ᵁ locus 𝒜).ι (isPullback_zeroSectionRestrict 𝒜)
+    (zeroSectionRestrict 𝒜) (locus 𝒜).ι (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι (isPullback_zeroSectionRestrict 𝒜)
     ⟨_, isAffineOpen_chartOpen hc hb⟩
   have h2 := Scheme.Hom.ker_apply (zeroSection 𝒜)
-    ⟨_, (isAffineOpen_chartOpen hc hb).image_of_isOpenImmersion (pi 𝒜 ⁻¹ᵁ locus 𝒜).ι⟩
+    ⟨_, (isAffineOpen_chartOpen hc hb).image_of_isOpenImmersion (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι⟩
   refine h1.trans ?_
   rw [h2, hker]
   exact (Ideal.comap_symm (I := Ideal.span {f}) e.symm).trans
@@ -303,10 +303,10 @@ theorem isEffectiveCartierDivisor_ker_zeroSectionRestrict :
 cone `U` exactly when it is not in the image of `0|_W`. -/
 @[stacks 0EKF "U|_W is the complement of the zero section of L|_W"]
 theorem coe_preimage_openUInL_eq_compl_range_zeroSectionRestrict :
-    (((pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ⁻¹ᵁ openUInL 𝒜 : (pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme.Opens) :
-        Set (pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme) =
+    (((ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).ι ⁻¹ᵁ openUInL 𝒜 : (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme.Opens) :
+        Set (ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜).toScheme) =
       (Set.range (zeroSectionRestrict 𝒜))ᶜ := by
-  set Z := pi 𝒜 ⁻¹ᵁ locus 𝒜
+  set Z := ProjAndSpecTruncation.pi 𝒜 ⁻¹ᵁ locus 𝒜
   ext x
   have hpt : ∀ w, Z.ι (zeroSectionRestrict 𝒜 w) = zeroSection 𝒜 ((locus 𝒜).ι w) := fun w => by
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, zeroSectionRestrict_comp_ι]
@@ -318,7 +318,7 @@ theorem coe_preimage_openUInL_eq_compl_range_zeroSectionRestrict :
   · rintro ⟨p, hp⟩
     have hpW : p ∈ locus 𝒜 := by
       have : Z.ι x ∈ (Z : Set _) := by rw [← Scheme.Opens.range_ι Z]; exact ⟨x, rfl⟩
-      change pi 𝒜 (Z.ι x) ∈ locus 𝒜 at this
+      change ProjAndSpecTruncation.pi 𝒜 (Z.ι x) ∈ locus 𝒜 at this
       rwa [← hp, ← Scheme.Hom.comp_apply, zeroSection_comp_pi] at this
     obtain ⟨w, rfl⟩ : p ∈ Set.range (locus 𝒜).ι := by rwa [Scheme.Opens.range_ι]
     exact ⟨w, Z.ι.isOpenEmbedding.injective ((hpt w).trans hp)⟩

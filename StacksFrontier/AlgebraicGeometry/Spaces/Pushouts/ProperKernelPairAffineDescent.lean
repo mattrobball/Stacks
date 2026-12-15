@@ -35,15 +35,17 @@ global functions through Properties of Spaces, Lemma 66.33.1 (the relative form 
 * [Stacks Project, Tag 0AGG](https://stacks.math.columbia.edu/tag/0AGG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`Γ(U) ⟶ Γ(E₀) ⇉ Γ(E₁)` is an equalizer of rings**: pullback of global functions along
 `q : E₀ ⟶ U` is injective, and a global function on `E₀` whose pullbacks along `d₀` and `d₁`
@@ -64,8 +66,8 @@ include hG in
 `Γ(U) ⟶ Γ(E₀) ⇉ Γ(E₁)` is an equalizer: a morphism `f₀ : E₀ ⟶ W` over `V` equalizing `d₀` and
 `d₁` is `q ≫ f` for a unique `f : U ⟶ W` over `V`. -/
 theorem existsUnique_descend_of_globalFunctionsEqualizer {V W : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (w : W ⟶ V) (u : U ⟶ schemeSpace V)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (w : W ⟶ V) (u : U ⟶ schemeSpace V)
     (f₀ : E₀ ⟶ schemeSpace W) (hf₀ : f₀ ≫ schemeSpaceMap w = q ≫ u)
     (hd : d₀ ≫ f₀ = d₁ ≫ f₀) :
     ∃! f : U ⟶ schemeSpace W, f ≫ schemeSpaceMap w = u ∧ q ≫ f = f₀ := by
@@ -81,7 +83,7 @@ theorem existsUnique_descend_of_globalFunctionsEqualizer {V W : BigFppfOver B S 
   let φ : Γ((BigFppfOver.toScheme B S hS).obj W, ⊤) →+* globalFunctions B S hS U.obj :=
     e.symm.toRingHom.comp (φ₀.codRestrict qs.range hφ₀)
   have hqφ : qs.comp φ = φ₀ := RingHom.ext fun s => he ⟨φ₀ s, hφ₀ s⟩
-  have hφw : φ.comp (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom =
+  have hφw : φ.comp (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom =
       pullbackToGlobalFunctions B S hS U V u := by
     refine RingHom.ext fun s => hG.1 ?_
     have h1 := congrArg (fun k => k s) (pullbackToGlobalFunctions_comp_left B S hS q V u)
@@ -89,7 +91,7 @@ theorem existsUnique_descend_of_globalFunctionsEqualizer {V W : BigFppfOver B S 
       (pullbackToGlobalFunctions_comp_schemeSpaceMap_eq_comp B S hS E₀ w f₀)
     have h3 := congrArg (fun k => k s)
       (congrArg (pullbackToGlobalFunctions B S hS E₀ V) hf₀)
-    have h4 := congrArg (fun k => k ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom
+    have h4 := congrArg (fun k => k ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map w).op).hom
       s)) hqφ
     exact h4.trans (h2.symm.trans (h3.trans h1))
   obtain ⟨⟨f, hfw⟩, hf⟩ := ((morphismToAffineOverEquiv B S hS U w u).val).surjective ⟨φ, hφw⟩
@@ -187,7 +189,7 @@ diagram `E` over the Čech nerve of `π` and every affine realization `r` of `E`
 `Γ(r.U) ⟶ Γ(E₀) ⇉ Γ(E₁)` is an equalizer. -/
 def KernelPairSpecGlobalFunctionsEqualizer : Prop :=
   ∀ {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X),
-    HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} => IsLocallyNoetherian W) →
+    HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian W) →
     ∀ hg : IsProper B S hS g.hom,
     ∀ (B' : AlgebraicSpaces B S hS) (b : B' ⟶ X), IsAffineSpace B S hS B'.obj →
       IsEtale B S hS b.hom →
@@ -216,3 +218,4 @@ theorem properKernelPairCoequalizers_of_etaleSpaceDescent_of_globalFunctionsEqua
 end AlgebraicGeometry.Space
 
 end
+end Stacks

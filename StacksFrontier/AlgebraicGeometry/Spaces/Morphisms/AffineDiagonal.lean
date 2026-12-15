@@ -79,17 +79,19 @@ downstream of that module.
 * [Stacks Project, Tag 08GB](https://stacks.math.columbia.edu/tag/08GB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Parts (1) and (2): an affine diagonal on the intermediate space -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `X ⟶ Y ⟶ T` be morphisms of presheaves on the big fppf site of `S`. If the composite
 `X ⟶ T` is affine and the relative diagonal of `Y ⟶ T` is affine, then `X ⟶ Y` is affine. -/
@@ -126,8 +128,8 @@ private noncomputable def isTerminal_yoneda_obj_terminal (C : Type*) [Category C
 The base change of `V ⟶ S` along `Z ⟶ S` is the fibre product in the site, whose underlying
 scheme is affine because `V`, `Z` and the base are. -/
 theorem isAffineHom_yoneda_map_terminal_from
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS))))
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS))))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     IsAffineHom B S hS (yoneda.map (terminal.from V)) := by
   have _ : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have _ : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) := by
@@ -143,13 +145,13 @@ theorem isAffineHom_yoneda_map_terminal_from
       (terminal.from V)
       (terminal.from ((BigAffineFppf.inclusion B S hS).obj Z)) :=
     IsPullback.of_hasPullback _ _
-  have hP : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (Limits.pullback (terminal.from V)
         (terminal.from ((BigAffineFppf.inclusion B S hS).obj Z)))) := by
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hV
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj Z)) := Z.property
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS))) := hT
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (⊤_ (BigFppfOver B S hS))) := hT
     have _ : _root_.AlgebraicGeometry.IsAffineHom
         ((BigFppfOver.toScheme B S hS).map
           (terminal.from ((BigAffineFppf.inclusion B S hS).obj Z))) :=
@@ -169,7 +171,7 @@ factors through the smaller one has the same underlying scheme as a test object 
 smaller base, so the affine object representing the base change upstairs represents it
 downstairs too; the extension reflects Cartesian squares. -/
 theorem isAffineHom_of_isAffineHom_relocalizeChart
-    (W S' : Scheme.{u}) (hW : B.Contains W) (hS' : B.Contains S')
+    (W S' : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS' : B.Contains S')
     (h : B.obj hW ⟶ B.obj hS')
     {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} {U : BigFppfOver B W hW} (a : yoneda.obj U ⟶ F)
     (ha : IsAffineHom B S' hS' (relocalizeChart B W S' hW hS' h a)) :
@@ -214,7 +216,7 @@ theorem isAffineHom_of_isAffineHom_relocalizeChart
 
 /-! ### Parts (3) and (4): a morphism from an affine scheme -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A morphism from an affine object of the big fppf site of `S` to a presheaf whose absolute
 diagonal, in the sense of Stacks 03BS, is affine is affine. -/
@@ -222,23 +224,23 @@ diagonal, in the sense of Stacks 03BS, is affine is affine. -/
 theorem isAffineHom_of_affine_source_of_isAffineHom_diag
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (X : BigAffineFppf B S hS)
     (f : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj X) ⟶ Y)
-    (hΔ : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ Y))) :
+    (hΔ : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ Y))) :
     IsAffineHom B S hS f := by
   set m : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩ with hmdef
   set F := viewOverIntegers B S hS hZ Y with hFdef
-  set VZ : BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+  set VZ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     (Over.map m).obj ((BigAffineFppf.inclusion B S hS).obj X) with hVZdef
-  refine isAffineHom_of_isAffineHom_relocalizeChart B S (⊤_ Scheme.{u}) hS hZ m f ?_
-  have hTaff : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
-      (⊤_ (BigFppfOver B (⊤_ Scheme.{u}) hZ))) := by
-    have h0 : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  refine isAffineHom_of_isAffineHom_relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ m f ?_
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
+      (⊤_ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ))) := by
+    have h0 : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
         (Over.mk (𝟙 (B.obj hZ)))) := by
-      change IsAffine (⊤_ Scheme.{u})
+      change AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u})
       infer_instance
     exact _root_.AlgebraicGeometry.IsAffine.of_isIso
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map
         (terminalIsTerminal.uniqueUpToIso Over.mkIdTerminal).hom)
-  have hΔ' : IsAffineHom B (⊤_ Scheme.{u}) hZ (pullback.diagonal (terminal.from F)) := by
+  have hΔ' : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.diagonal (terminal.from F)) := by
     have hd : diag F = pullback.diagonal (terminal.from F) ≫ (prodIsoPullback F F).inv := by
       refine prod.hom_ext ?_ ?_ <;> simp
     have hd' : pullback.diagonal (terminal.from F)
@@ -246,17 +248,17 @@ theorem isAffineHom_of_affine_source_of_isAffineHom_diag
       rw [hd, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rw [hd']
     exact isAffineHom_comp_iso _ hΔ
-  have hXT : IsAffineHom B (⊤_ Scheme.{u}) hZ
-      (relocalizeChart B S (⊤_ Scheme.{u}) hS hZ m f ≫ terminal.from F) := by
-    have hstruct : relocalizeChart B S (⊤_ Scheme.{u}) hS hZ m f ≫ terminal.from F
+  have hXT : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ m f ≫ terminal.from F) := by
+    have hstruct : relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ m f ≫ terminal.from F
         = yoneda.map (terminal.from VZ)
           ≫ (terminalIsTerminal.uniqueUpToIso (isTerminal_yoneda_obj_terminal _)).inv :=
       terminal.hom_ext _ _
     rw [hstruct]
     exact isAffineHom_comp_iso _
-      (isAffineHom_yoneda_map_terminal_from B (⊤_ Scheme.{u}) hZ hTaff VZ X.property)
-  exact isAffineHom_of_isAffineHom_comp_of_isAffineHom_diagonal B (⊤_ Scheme.{u}) hZ
-    (relocalizeChart B S (⊤_ Scheme.{u}) hS hZ m f) (terminal.from F) hXT hΔ'
+      (isAffineHom_yoneda_map_terminal_from B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hTaff VZ X.property)
+  exact isAffineHom_of_isAffineHom_comp_of_isAffineHom_diagonal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+    (relocalizeChart B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ m f) (terminal.from F) hXT hΔ'
 
 /-- A morphism from an affine object of the big fppf site of `S` to a separated algebraic space,
 in the absolute sense of Stacks 03BS, is affine: its absolute diagonal is a closed immersion,
@@ -268,8 +270,9 @@ theorem isAffineHom_of_affine_source_of_isAbsolutelySeparated
     (hsep : IsAbsolutelySeparated B S hS hZ Y) :
     IsAffineHom B S hS f :=
   isAffineHom_of_affine_source_of_isAffineHom_diag B S hS hZ X f
-    (isAffineHom_of_isClosedImmersion B (⊤_ Scheme.{u}) hZ _ hsep)
+    (isAffineHom_of_isClosedImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ hsep)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,6 +46,7 @@ with no locality hypothesis on `A`.
 * `Derivation.ext_of_adjoin_eq` — and therefore agree on all of `B`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -53,6 +54,7 @@ open Polynomial
 universe u v w
 
 namespace Derivation
+open scoped _root_.Derivation
 
 section Aeval
 
@@ -235,3 +237,4 @@ end Ext
 end Derivation
 
 end
+end Stacks

@@ -62,6 +62,7 @@ on `n`; the case `n = 0` is Stacks 03M9.
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -69,15 +70,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -107,8 +109,8 @@ an exact sequence `A ⟶ B ⟶ C ⟶ 0` of `𝒪_X`-modules with `A` and `B` qua
 `C` is quasi-coherent, being the cokernel of `A ⟶ B` (Stacks 03M1). -/
 theorem isQuasicoherentOnSite_X₃_of_exact_of_epi
     {T : ShortComplex (Modules.{u, u} B S hS X.obj X.property)} (hT : T.Exact) (hg : Epi T.g)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite) :
-    T.X₃.IsQuasicoherentOnSite :=
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (SheafOfModules.IsQuasicoherentOnSite T.X₂)) :
+    (SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel T.f) hT.gIsCokernel)
     (isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property T.f)
@@ -120,9 +122,9 @@ whose source is quasi-compact.  Then `R^n f_*𝓕` is quasi-coherent for every q
 theorem isQuasicoherentOnSite_rightDerived_of_isSeparated_of_isAffineSpace (f : X ⟶ Y)
     (hY : IsAffineSpace B S hS Y.obj) (hX : IsQuasiCompactSpace B S hS X.obj)
     (hfqc : IsQuasiCompact B S hS f.hom) (hf : IsSeparated B S hS f.hom) (n : ℕ)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
-    (((modulePushforward B S hS f).rightDerived n).obj F).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj F)) := by
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   have := enoughInjectives_modules B S hS X.obj X.property
   have hZ := BigFppfSite.contains_terminal B
@@ -143,7 +145,7 @@ theorem isQuasicoherentOnSite_rightDerived_of_isSeparated_of_isAffineSpace (f : 
     isQuasiSeparated_of_isSeparated B S hS (isSeparated_of_isAffineHom B S hS g.hom U.property
         X.property hgaff)
   have hfqs : IsQuasiSeparated B S hS f.hom := isQuasiSeparated_of_isSeparated B S hS hf
-  have hvan : ∀ (H : Modules.{u, u} B S hS U.obj U.property), H.IsQuasicoherentOnSite → ∀ q, 0 < q →
+  have hvan : ∀ (H : Modules.{u, u} B S hS U.obj U.property), (SheafOfModules.IsQuasicoherentOnSite H) → ∀ q, 0 < q →
       IsZero (((modulePushforward B S hS f).rightDerived q).obj
         ((modulePushforward B S hS g).obj H)) := fun H hH q hq ↦
     (isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherent B S hS (g ≫ f) hgf
@@ -160,17 +162,17 @@ theorem isQuasicoherentOnSite_rightDerived_of_isSeparated_of_isAffineSpace (f : 
       (isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS f hfqc hfqs F hF)
   | succ n ih =>
     let H := (etaleModulePullback.{u, u} B S hS g hg).obj F
-    have hH : H.IsQuasicoherentOnSite := isQuasicoherentOnSite_etaleModulePullback B S hS g hg F hF
-    have hgH : ((modulePushforward B S hS g).obj H).IsQuasicoherentOnSite :=
+    have hH : (SheafOfModules.IsQuasicoherentOnSite H) := isQuasicoherentOnSite_etaleModulePullback B S hS g hg F hF
+    have hgH : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS g).obj H)) :=
       isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS g hgqc hgqs H hH
     let E : ShortComplex (Modules.{u, u} B S hS X.obj X.property) :=
       ShortComplex.mk (adj.unit.app F) (cokernel.π (adj.unit.app F)) (cokernel.condition _)
     have hE : E.ShortExact :=
       { exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _) }
-    have : ((𝟭 (Modules.{u, u} B S hS X.obj X.property)).obj F).IsQuasicoherentOnSite := hF
-    have : ((etaleModulePullback.{u, u} B S hS g hg ⋙ modulePushforward B S hS g).obj
-      F).IsQuasicoherentOnSite := hgH
-    have hG : (cokernel (adj.unit.app F)).IsQuasicoherentOnSite :=
+    have : (SheafOfModules.IsQuasicoherentOnSite ((𝟭 (Modules.{u, u} B S hS X.obj X.property)).obj F)) := hF
+    have : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback.{u, u} B S hS g hg ⋙ modulePushforward B S hS g).obj
+      F)) := hgH
+    have hG : (SheafOfModules.IsQuasicoherentOnSite (cokernel (adj.unit.app F))) :=
       isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property (adj.unit.app F)
     obtain ⟨delta, -, hwin⟩ :=
       Stacks.Cohomology.RightDerivedDelta.exists_delta_exact_composableArrows₅ hE
@@ -184,10 +186,10 @@ morphism of algebraic spaces over `S` and let `𝓕` be a quasi-coherent `𝒪_X
 `R^n f_*𝓕` is quasi-coherent for every `n`. -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward_of_isSeparated (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hf : IsSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) (n : ℕ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
-    (((modulePushforward B S hS f).rightDerived n).obj F).IsQuasicoherentOnSite :=
-  have : F.IsQuasicoherentOnSite := hF
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj F)) :=
+  have : (SheafOfModules.IsQuasicoherentOnSite F) := hF
   isQuasicoherentOnSite_rightDerived_of_forall_affine_chart B S hS f hfqc
     (isQuasiSeparated_of_isSeparated B S hS hf) F n
     (fun V ↦ preservesInjectiveObjects_etaleModulePullback B S hS
@@ -212,3 +214,4 @@ theorem quasicoherentHigherDirectImages_of_isSeparated (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

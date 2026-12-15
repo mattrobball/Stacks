@@ -33,16 +33,18 @@ the readings of meromorphic functions at points of the two charts.
 * [Stacks Project, Tag 0ENC](https://stacks.math.columbia.edu/tag/0ENC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The inverse image of a free generator generates freely everywhere -/
@@ -108,7 +110,7 @@ theorem exists_affine_chartDiagram_generator_through (f : X ⟶ Y)
       (structureRingSheaf B S hS Y).property L)
     (x : points B S hS X.obj) :
     ∃ (d : ChartDiagram B S hS X.obj Y.obj f.hom) (u : chartScheme d.U),
-      IsAffine (chartScheme d.U) ∧ IsAffine (chartScheme d.V) ∧
+      AlgebraicGeometry.IsAffine (chartScheme d.U) ∧ AlgebraicGeometry.IsAffine (chartScheme d.V) ∧
       chartSchemeToPoints B S hS X.obj d.U u = x ∧
       ∃ e : (W : SmallEtale B S hS Y.obj) → (W ⟶ d.V) → L.val.obj (op W),
         (∀ (W W' : SmallEtale B S hS Y.obj) (k : W ⟶ d.V) (g : W' ⟶ W),
@@ -147,7 +149,7 @@ chart pullback of `c` at `u`. -/
 theorem chartPointMeromorphicMap_chartMeromorphicFunctionPullback_of_le (f : X ⟶ Y)
     (hfm : PullbacksMeromorphicSections B S hS f.hom)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (hKU : IsFractionRing ((structurePresheaf B S hS X.obj).obj (op d.U))
       ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op d.U)))
     (hKV : IsFractionRing ((structurePresheaf B S hS Y.obj).obj (op d.V))
@@ -197,9 +199,10 @@ theorem chartPointMeromorphicMap_chartMeromorphicFunctionPullback_of_le (f : X �
       IsLocalization.map_eq _ _
     refine (congrArg ψ h1).trans (h4.trans (Eq.trans ?_ ((congrArg
       (chartPointMeromorphicMap B S hS X d.U hU hKU u) hpull).trans h2).symm))
-    exact congrArg (algebraMap _ _) (Scheme.Hom.germ_stalkMap_apply g ⊤ u trivial a)
+    exact congrArg (algebraMap _ _) (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply g ⊤ u trivial a)
   exact RingHom.congr_fun key c
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

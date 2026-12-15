@@ -26,13 +26,15 @@ if `Z ≅ D ⊞ A ≅ D' ⊞ A'` with `A, A' ∈ C^{≥ b+1}` and `D, D' ∈ C^{
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits Pretriangulated
 
 namespace CategoryTheory.Triangulated.TStructure
+open scoped _root_.CategoryTheory.Triangulated _root_.CategoryTheory.Triangulated.TStructure
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
-  (t : TStructure C)
+  (t : Triangulated.TStructure C)
 
 /-- **The third vertex of a triangle whose first vertex lies in degrees `≤ b` and whose third
 lies in degrees `≥ b + 1` is the truncation `τ^{≥ b+1}` of its second vertex.** -/
@@ -48,8 +50,8 @@ truncation `τ^{≥ b+1}` of the sum.** -/
 theorem nonempty_iso_truncGE_of_iso_biprod {Z A D : C} [HasBinaryBiproduct D A] (e : Z ≅ D ⊞ A)
     (b : ℤ) (hA : t.IsGE A (b + 1)) (hD : t.IsLE D b) :
     Nonempty (A ≅ (t.truncGE (b + 1)).obj Z) := by
-  obtain ⟨φ⟩ := t.nonempty_iso_truncGE_of_distTriang _ (binaryBiproductTriangle_distinguished D A)
-    b hD hA
+  obtain ⟨φ⟩ := (TStructure.nonempty_iso_truncGE_of_distTriang t _ (binaryBiproductTriangle_distinguished D A)
+    b hD hA)
   exact ⟨φ ≪≫ (t.truncGE (b + 1)).mapIso e.symm⟩
 
 /-- **Two decompositions of one object into a part in degrees `≤ b` and a part in degrees
@@ -59,13 +61,14 @@ theorem nonempty_iso_of_iso_biprod_of_iso_biprod {Z A D A' D' : C} [HasBinaryBip
     [HasBinaryBiproduct D' A'] (e : Z ≅ D ⊞ A) (e' : Z ≅ D' ⊞ A') (b : ℤ)
     (hA : t.IsGE A (b + 1)) (hD : t.IsLE D b) (hA' : t.IsGE A' (b + 1)) (hD' : t.IsLE D' b) :
     Nonempty (A ≅ A') := by
-  obtain ⟨φ⟩ := t.nonempty_iso_truncGE_of_iso_biprod e b hA hD
-  obtain ⟨φ'⟩ := t.nonempty_iso_truncGE_of_iso_biprod e' b hA' hD'
+  obtain ⟨φ⟩ := (TStructure.nonempty_iso_truncGE_of_iso_biprod t e b hA hD)
+  obtain ⟨φ'⟩ := (TStructure.nonempty_iso_truncGE_of_iso_biprod t e' b hA' hD')
   exact ⟨φ ≪≫ φ'.symm⟩
 
 end CategoryTheory.Triangulated.TStructure
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
 
@@ -73,13 +76,14 @@ variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
 part with cohomology in degrees `> b` have isomorphic high parts.** -/
 theorem nonempty_iso_of_iso_biprod_of_iso_biprod {Z H L H' L' : DerivedCategory A}
     (e : Z ≅ L ⊞ H) (e' : Z ≅ L' ⊞ H') (b : ℤ)
-    (hH : ∀ i ≤ b, IsZero ((homologyFunctor A i).obj H))
-    (hL : ∀ i, b < i → IsZero ((homologyFunctor A i).obj L))
-    (hH' : ∀ i ≤ b, IsZero ((homologyFunctor A i).obj H'))
-    (hL' : ∀ i, b < i → IsZero ((homologyFunctor A i).obj L')) :
+    (hH : ∀ i ≤ b, IsZero ((DerivedCategory.homologyFunctor A i).obj H))
+    (hL : ∀ i, b < i → IsZero ((DerivedCategory.homologyFunctor A i).obj L))
+    (hH' : ∀ i ≤ b, IsZero ((DerivedCategory.homologyFunctor A i).obj H'))
+    (hL' : ∀ i, b < i → IsZero ((DerivedCategory.homologyFunctor A i).obj L')) :
     Nonempty (H ≅ H') :=
-  TStructure.t.nonempty_iso_of_iso_biprod_of_iso_biprod e e' b
-    ((isGE_iff H (b + 1)).2 fun i hi => hH i (by lia)) ((isLE_iff L b).2 hL)
-    ((isGE_iff H' (b + 1)).2 fun i hi => hH' i (by lia)) ((isLE_iff L' b).2 hL')
+  (CategoryTheory.Triangulated.TStructure.nonempty_iso_of_iso_biprod_of_iso_biprod DerivedCategory.TStructure.t e e' b
+    ((DerivedCategory.isGE_iff H (b + 1)).2 fun i hi => hH i (by lia)) ((DerivedCategory.isLE_iff L b).2 hL)
+    ((DerivedCategory.isGE_iff H' (b + 1)).2 fun i hi => hH' i (by lia)) ((DerivedCategory.isLE_iff L' b).2 hL'))
 
 end DerivedCategory
+end Stacks

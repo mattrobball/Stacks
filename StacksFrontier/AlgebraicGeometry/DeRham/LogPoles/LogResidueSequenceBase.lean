@@ -58,7 +58,8 @@ forgetful functor to abelian sheaves, where they are those of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Perfect.AbelianFraction (abelianSheaf abHom)
 open scoped ZeroObject
 
@@ -66,8 +67,9 @@ universe u
 
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
 
 /-! ### The de Rham complex of the divisor, read on `X` -/
 
@@ -128,7 +130,7 @@ theorem divisorRestrictionBase_f (p : ℕ) :
 /-! ### The residue -/
 
 variable {I} (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)
-  (hlog : f.HasLogPolesDeRhamComplex I)
+  (hlog : (HasLogPolesDeRhamComplex f I))
 
 /-- The residue in each degree, in sheaves of `f^{-1}𝒪_S`-modules: `0` in degree `0` and
 `AlgebraicGeometry.Scheme.Hom.logResHom` in degree `p + 1`. -/
@@ -312,3 +314,4 @@ def logPolesShiftedSequence :
   Stacks.ShiftedBoundary.Sequence.ofShortExact _ _ _ (logResidueInt_shortExact f hI hlog)
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

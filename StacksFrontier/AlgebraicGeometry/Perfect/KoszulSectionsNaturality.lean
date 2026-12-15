@@ -34,7 +34,7 @@ keeps the rewrites type-correct without relaxing the transparency used for unifi
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf)
-open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
+open _root_.Stacks.ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 open Stacks.SheafOfModules (StructureSheafModules ringedSite derivedRestrict
   sliceToSubspaceFunctor derivedRestrictToSubspaceIso)
 
@@ -46,53 +46,53 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-! ### Morphism groups under isomorphisms and fully faithful functors -/
 
-private lemma homCongrAddEquiv_apply {C : Type*} [Category C] [Preadditive C] {X X' Y Y' : C}
+private lemma _root_.Stacks.Koszul.DerivedSystem.homCongrAddEquiv_apply {C : Type*} [Category C] [Preadditive C] {X X' Y Y' : C}
     (i : X ≅ X') (j : Y ≅ Y') (a : X ⟶ Y) :
-    homCongrAddEquiv i j a = i.inv ≫ a ≫ j.hom := rfl
+    Stacks.Koszul.DerivedSystem.homCongrAddEquiv i j a = i.inv ≫ a ≫ j.hom := rfl
 
-private lemma mapHomAddEquiv_symm_apply {C D : Type*} [Category C] [Category D] [Preadditive C]
+private lemma _root_.Stacks.Koszul.DerivedSystem.mapHomAddEquiv_symm_apply {C D : Type*} [Category C] [Category D] [Preadditive C]
     [Preadditive D] (F : C ⥤ D) [F.Additive] [F.Full] [F.Faithful] (X Y : C)
     (b : F.obj X ⟶ F.obj Y) :
-    (mapHomAddEquiv F X Y).symm b = F.preimage b := rfl
+    (Stacks.Koszul.DerivedSystem.mapHomAddEquiv F X Y).symm b = F.preimage b := rfl
 
 /-- Transporting a morphism along the components of a natural isomorphism commutes with
 postcomposition. -/
-private lemma homCongrAddEquiv_naturality {C D : Type*} [Category C] [Category D]
+private lemma _root_.Stacks.Koszul.DerivedSystem.homCongrAddEquiv_naturality {C D : Type*} [Category C] [Category D]
     [Preadditive D] {F G : C ⥤ D} (ρ : F ≅ G) {O E E' : C} (g : E ⟶ E')
     (a : G.obj O ⟶ G.obj E) :
-    homCongrAddEquiv (ρ.app O).symm (ρ.app E').symm (a ≫ G.map g) =
-      homCongrAddEquiv (ρ.app O).symm (ρ.app E).symm a ≫ F.map g := by
-  simp only [homCongrAddEquiv_apply, Iso.symm_inv, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
+    Stacks.Koszul.DerivedSystem.homCongrAddEquiv (ρ.app O).symm (ρ.app E').symm (a ≫ G.map g) =
+      Stacks.Koszul.DerivedSystem.homCongrAddEquiv (ρ.app O).symm (ρ.app E).symm a ≫ F.map g := by
+  simp only [Stacks.Koszul.DerivedSystem.homCongrAddEquiv_apply, Iso.symm_inv, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
     Category.assoc]
   rw [ρ.inv.naturality g]
 
 /-- The inverse of the isomorphism of morphism groups induced by a fully faithful functor
 commutes with postcomposition. -/
-private lemma mapHomAddEquiv_symm_naturality {C D : Type*} [Category C] [Category D]
+private lemma _root_.Stacks.Koszul.DerivedSystem.mapHomAddEquiv_symm_naturality {C D : Type*} [Category C] [Category D]
     [Preadditive C] [Preadditive D] (F : C ⥤ D) [F.Additive] [F.Full] [F.Faithful]
     {O E E' : C} (g : E ⟶ E') (b : F.obj O ⟶ F.obj E) :
-    (mapHomAddEquiv F O E').symm (b ≫ F.map g) = (mapHomAddEquiv F O E).symm b ≫ g := by
-  simp only [mapHomAddEquiv_symm_apply]
+    (Stacks.Koszul.DerivedSystem.mapHomAddEquiv F O E').symm (b ≫ F.map g) = (Stacks.Koszul.DerivedSystem.mapHomAddEquiv F O E).symm b ≫ g := by
+  simp only [Stacks.Koszul.DerivedSystem.mapHomAddEquiv_symm_apply]
   apply F.map_injective
   rw [F.map_preimage, F.map_comp, F.map_preimage]
 
 /-- Reading a morphism through the components of a natural isomorphism `P ⋙ T ≅ G` and then
 through the fully faithful functor `T` commutes with postcomposition. -/
-private lemma transport_naturality {B C D : Type*} [Category B] [Category C] [Category D]
+private lemma _root_.Stacks.Koszul.DerivedSystem.transport_naturality {B C D : Type*} [Category B] [Category C] [Category D]
     [Preadditive C] [Preadditive D] (T : C ⥤ D) [T.Additive] [T.Full] [T.Faithful] (P : B ⥤ C)
     {G : B ⥤ D} (ρ : P ⋙ T ≅ G) {O E E' : B} (g : E ⟶ E') (a : G.obj O ⟶ G.obj E) :
-    (mapHomAddEquiv T (P.obj O) (P.obj E')).symm
-        (homCongrAddEquiv (ρ.app O).symm (ρ.app E').symm (a ≫ G.map g)) =
-      (mapHomAddEquiv T (P.obj O) (P.obj E)).symm
-          (homCongrAddEquiv (ρ.app O).symm (ρ.app E).symm a) ≫ P.map g := by
-  rw [homCongrAddEquiv_naturality ρ g a]
-  exact mapHomAddEquiv_symm_naturality T (P.map g) _
+    (Stacks.Koszul.DerivedSystem.mapHomAddEquiv T (P.obj O) (P.obj E')).symm
+        (Stacks.Koszul.DerivedSystem.homCongrAddEquiv (ρ.app O).symm (ρ.app E').symm (a ≫ G.map g)) =
+      (Stacks.Koszul.DerivedSystem.mapHomAddEquiv T (P.obj O) (P.obj E)).symm
+          (Stacks.Koszul.DerivedSystem.homCongrAddEquiv (ρ.app O).symm (ρ.app E).symm a) ≫ P.map g := by
+  rw [Stacks.Koszul.DerivedSystem.homCongrAddEquiv_naturality ρ g a]
+  exact Stacks.Koszul.DerivedSystem.mapHomAddEquiv_symm_naturality T (P.map g) _
 
 /-! ### Sections over an object of a ringed site -/
 
 section RingedSiteStep
 
-variable (Y : RingedSite.{u, u, u}) (V : Y.C)
+variable (Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) (V : Y.C)
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u} Y.O).Additive]
@@ -107,64 +107,64 @@ variable (Y : RingedSite.{u, u, u}) (V : Y.C)
 
 /-- Reading a morphism `O|_V ⟶ E|_V` of `D(O|_V)` as a degree-zero hypercohomology class over an
 object `V` of a ringed site commutes with postcomposing by the restriction of `g : E ⟶ E'`. -/
-private lemma ringedSiteStep (E E' : DerivedCategory (SheafOfModules.{u} (ringSheaf Y.O)))
+private lemma _root_.Stacks.Koszul.DerivedSystem.ringedSiteStep (E E' : DerivedCategory (SheafOfModules.{u} (ringSheaf Y.O)))
     (g : E ⟶ E')
     (c : (SheafOfModules.overFunctor.{u} (ringSheaf Y.O) V).mapDerivedCategory.obj
-        (RingedSite.derivedStructureSheaf Y) ⟶
+        (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y) ⟶
       (SheafOfModules.overFunctor.{u} (ringSheaf Y.O) V).mapDerivedCategory.obj E) :
     ((Stacks.Cohomology.Localization.derivedSectionsOverObject Y V ⋙
           DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).mapIso
-        ((RingedSite.derivedStructureSheafHomNatIso Y).app E')).addCommGroupIsoToAddEquiv
-        ((RingedSite.derivedSheafHomSectionsEquiv Y V
-            (RingedSite.derivedStructureSheaf Y) E').symm
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso Y).app E')).addCommGroupIsoToAddEquiv
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv Y V
+            (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y) E').symm
           (c ≫ (SheafOfModules.overFunctor.{u} (ringSheaf Y.O) V).mapDerivedCategory.map g)) =
       ((Stacks.Cohomology.Localization.derivedSectionsOverObject Y V ⋙
           DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map g).hom
         (((Stacks.Cohomology.Localization.derivedSectionsOverObject Y V ⋙
               DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).mapIso
-            ((RingedSite.derivedStructureSheafHomNatIso Y).app E)).addCommGroupIsoToAddEquiv
-          ((RingedSite.derivedSheafHomSectionsEquiv Y V
-            (RingedSite.derivedStructureSheaf Y) E).symm c)) := by
-  have hnat := RingedSite.derivedSheafHomSectionsEquiv_naturality Y V
-    (𝟙 (RingedSite.derivedStructureSheaf Y)) g
-    ((RingedSite.derivedSheafHomSectionsEquiv Y V (RingedSite.derivedStructureSheaf Y) E).symm c)
+            ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso Y).app E)).addCommGroupIsoToAddEquiv
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv Y V
+            (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y) E).symm c)) := by
+  have hnat := Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv_naturality Y V
+    (𝟙 (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y)) g
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv Y V (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y) E).symm c)
   have hmor : (SheafOfModules.overFunctor.{u} (ringSheaf Y.O) V).mapDerivedCategory.map
-          (𝟙 (RingedSite.derivedStructureSheaf Y)) ≫
-        (RingedSite.derivedSheafHomSectionsEquiv Y V (RingedSite.derivedStructureSheaf Y) E)
-            ((RingedSite.derivedSheafHomSectionsEquiv Y V
-              (RingedSite.derivedStructureSheaf Y) E).symm c) ≫
+          (𝟙 (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y)) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv Y V (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y) E)
+            ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv Y V
+              (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y) E).symm c) ≫
           (SheafOfModules.overFunctor.{u} (ringSheaf Y.O) V).mapDerivedCategory.map g =
       c ≫ (SheafOfModules.overFunctor.{u} (ringSheaf Y.O) V).mapDerivedCategory.map g := by
     rw [AddEquiv.apply_symm_apply, CategoryTheory.Functor.map_id, Category.id_comp]
   have hsections := (AddEquiv.eq_symm_apply _).mpr (hnat.trans hmor)
   have hcomp : (Stacks.Cohomology.Localization.derivedSectionsOverObject Y V ⋙
           DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
-          ((Functor.uncurry.obj (RingedSite.derivedSheafHomBifunctor Y)).map
-            (((𝟙 (RingedSite.derivedStructureSheaf Y)).op, g) :
-              ((op (RingedSite.derivedStructureSheaf Y), E) :
+          ((Functor.uncurry.obj (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y)).map
+            (((𝟙 (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y)).op, g) :
+              ((op (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y), E) :
                 (DerivedCategory (SheafOfModules.{u} (ringSheaf Y.O)))ᵒᵖ ×
                   DerivedCategory (SheafOfModules.{u} (ringSheaf Y.O))) ⟶
-              (op (RingedSite.derivedStructureSheaf Y), E'))) ≫
+              (op (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y), E'))) ≫
         ((Stacks.Cohomology.Localization.derivedSectionsOverObject Y V ⋙
           DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).mapIso
-            ((RingedSite.derivedStructureSheafHomNatIso Y).app E')).hom =
+            ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso Y).app E')).hom =
       ((Stacks.Cohomology.Localization.derivedSectionsOverObject Y V ⋙
             DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).mapIso
-          ((RingedSite.derivedStructureSheafHomNatIso Y).app E)).hom ≫
+          ((Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso Y).app E)).hom ≫
         (Stacks.Cohomology.Localization.derivedSectionsOverObject Y V ⋙
           DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map g := by
-    have hu : (Functor.uncurry.obj (RingedSite.derivedSheafHomBifunctor Y)).map
-          (((𝟙 (RingedSite.derivedStructureSheaf Y)).op, g) :
-            ((op (RingedSite.derivedStructureSheaf Y), E) :
+    have hu : (Functor.uncurry.obj (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y)).map
+          (((𝟙 (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y)).op, g) :
+            ((op (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y), E) :
               (DerivedCategory (SheafOfModules.{u} (ringSheaf Y.O)))ᵒᵖ ×
                 DerivedCategory (SheafOfModules.{u} (ringSheaf Y.O))) ⟶
-            (op (RingedSite.derivedStructureSheaf Y), E')) =
-        ((RingedSite.derivedSheafHomBifunctor Y).obj
-          (op (RingedSite.derivedStructureSheaf Y))).map g := by
+            (op (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y), E')) =
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor Y).obj
+          (op (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf Y))).map g := by
       simp
     simp only [Functor.mapIso_hom, Iso.app_hom, ← Functor.map_comp, hu]
     congr 1
-    exact (RingedSite.derivedStructureSheafHomNatIso Y).hom.naturality g
+    exact (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso Y).hom.naturality g
   rw [← hsections]
   exact ConcreteCategory.congr_hom hcomp _
 
@@ -179,29 +179,29 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X) (U : Opens X)
 attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
 
-attribute [local instance] hasMapBifunctorSheafTensor preservesFiniteLimitsOver
-  preservesFiniteColimitsOver
+attribute [local instance] Stacks.Koszul.DerivedSystem.hasMapBifunctorSheafTensor Stacks.Koszul.DerivedSystem.preservesFiniteLimitsOver
+  Stacks.Koszul.DerivedSystem.preservesFiniteColimitsOver
 
 /-- **The identification of sections over `U` with morphisms out of `O_U` is natural in the
 module.** Postcomposing a morphism `O_U ⟶ E|_U` of `D(O_U)` with the restriction of
 `g : E ⟶ E'` corresponds to the map induced by `g` on degree-zero hypercohomology over `U`. -/
-theorem sectionsEquiv_naturality (E E' : DerivedCategory (StructureSheafModules Rc)) (g : E ⟶ E')
-    (a : (derivedRestriction (structureSheaf Rc) U).obj
-        (RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
-      (derivedRestriction (structureSheaf Rc) U).obj E) :
-    sectionsEquiv Rc U E' (a ≫ (derivedRestriction (structureSheaf Rc) U).map g) =
-      ((sectionsDegreeZero Rc U).map g).hom (sectionsEquiv Rc U E a) := by
-  simp only [sectionsEquiv, AddEquiv.trans_apply]
-  rw [transport_naturality (sliceToSubspaceFunctor Rc U).mapDerivedCategory (derivedRestrict Rc U)
+theorem _root_.Stacks.Koszul.DerivedSystem.sectionsEquiv_naturality (E E' : DerivedCategory (StructureSheafModules Rc)) (g : E ⟶ E')
+    (a : (derivedRestriction (Stacks.structureSheaf Rc) U).obj
+        (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
+      (derivedRestriction (Stacks.structureSheaf Rc) U).obj E) :
+    Stacks.Koszul.DerivedSystem.sectionsEquiv Rc U E' (a ≫ (derivedRestriction (Stacks.structureSheaf Rc) U).map g) =
+      ((Stacks.Koszul.DerivedSystem.sectionsDegreeZero Rc U).map g).hom (Stacks.Koszul.DerivedSystem.sectionsEquiv Rc U E a) := by
+  simp only [Stacks.Koszul.DerivedSystem.sectionsEquiv, AddEquiv.trans_apply]
+  rw [Stacks.Koszul.DerivedSystem.transport_naturality (sliceToSubspaceFunctor Rc U).mapDerivedCategory (derivedRestrict Rc U)
       (derivedRestrictToSubspaceIso Rc U)
-      (O := RingedSite.derivedStructureSheaf (ringedSite Rc)) g a]
+      (O := Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) g a]
   let : PreservesFiniteLimits (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite Rc).O) U) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits U
   let : PreservesFiniteColimits (SheafOfModules.overFunctor.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite Rc).O) U) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits U
-  exact ringedSiteStep (ringedSite Rc) U E E' g _
+  exact Stacks.Koszul.DerivedSystem.ringedSiteStep (ringedSite Rc) U E E' g _
 
 end Sections
 
@@ -210,12 +210,12 @@ variable {A : CommRingCat.{u}} {r : ℕ}
 /-- **Sections as morphisms out of `O_U` are natural in the module, for the union
 `U = D(f₁) ∪ ⋯ ∪ D(f_r)`.** Postcomposing `O_U ⟶ E|_U` with the restriction of `g : E ⟶ E'`
 corresponds to the map induced by `g` on degree-zero hypercohomology over `U`. -/
-theorem sectionsEquivOfUnion_naturality (f : Fin r → A)
-    (E E' : derivedCat A) (g : E ⟶ E')
-    (a : (restrictionToUnion f).obj (structureSheafObject A) ⟶ (restrictionToUnion f).obj E) :
-    sectionsEquivOfUnion f E' (a ≫ (restrictionToUnion f).map g) =
-      ((sectionsOnUnion f).map g).hom (sectionsEquivOfUnion f E a) :=
-  sectionsEquiv_naturality (Spec A).sheaf (unionOfBasicOpens f) E E' g a
+theorem _root_.Stacks.Koszul.DerivedSystem.sectionsEquivOfUnion_naturality (f : Fin r → A)
+    (E E' : Stacks.Koszul.DerivedSystem.derivedCat A) (g : E ⟶ E')
+    (a : (Stacks.Koszul.DerivedSystem.restrictionToUnion f).obj (Stacks.Koszul.DerivedSystem.structureSheafObject A) ⟶ (Stacks.Koszul.DerivedSystem.restrictionToUnion f).obj E) :
+    Stacks.Koszul.DerivedSystem.sectionsEquivOfUnion f E' (a ≫ (Stacks.Koszul.DerivedSystem.restrictionToUnion f).map g) =
+      ((Stacks.Koszul.DerivedSystem.sectionsOnUnion f).map g).hom (Stacks.Koszul.DerivedSystem.sectionsEquivOfUnion f E a) :=
+  Stacks.Koszul.DerivedSystem.sectionsEquiv_naturality (Spec A).sheaf (Stacks.Koszul.DerivedSystem.unionOfBasicOpens f) E E' g a
 
 end Koszul.DerivedSystem
 

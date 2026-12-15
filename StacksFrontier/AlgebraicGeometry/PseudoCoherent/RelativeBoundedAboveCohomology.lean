@@ -33,29 +33,32 @@ same declaration.
 * [The Stacks Project, Lemma 20.46.15 (09V8)](https://stacks.math.columbia.edu/tag/09V8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- Let `f : X ⟶ S` be a morphism of schemes locally of finite type, let `m` be an integer and let
 `E` be an object of `D(𝒪_X)` whose cohomology sheaves vanish in high degrees on a neighbourhood of
 every point. If `H^i(E)` is `(m - i)`-pseudo-coherent relative to `S` for every `i`, then `E` is
 `m`-pseudo-coherent relative to `S`. -/
 @[stacks 09UQ]
-public theorem isPseudoCoherentFrom_of_homology_of_locally_boundedAbove [LocallyOfFiniteType f]
+public theorem isPseudoCoherentFrom_of_homology_of_locally_boundedAbove [AlgebraicGeometry.LocallyOfFiniteType f]
     (m : ℤ) (E : DerivedCategory X.Modules)
     (hbdd : ∀ x : X, ∃ U : X.Opens, x ∈ U ∧ ∃ b : ℤ, ∀ i : ℤ, b < i →
-      IsZero ((Scheme.Modules.restrictFunctor U.ι).obj
+      IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
         ((DerivedCategory.homologyFunctor X.Modules i).obj E)))
     (hcoh : ∀ i : ℤ, IsModulePseudoCoherentFrom f
       ((DerivedCategory.homologyFunctor X.Modules i).obj E) (m - i)) :
@@ -67,13 +70,13 @@ public theorem isPseudoCoherentFrom_of_homology_of_locally_boundedAbove [Locally
   obtain ⟨B, hB⟩ := exists_isZero_restrict_of_isCompact
     (fun j => (DerivedCategory.homologyFunctor X.Modules j).obj E) U.val U.property.isCompact
     fun x _ => hbdd x
-  set R := Scheme.Modules.restrictFunctor U.val.ι with hR
-  set P := Scheme.Modules.pushforward i with hP
+  set R := AlgebraicGeometry.Scheme.Modules.restrictFunctor U.val.ι with hR
+  set P := AlgebraicGeometry.Scheme.Modules.pushforward i with hP
   have ehom : ∀ j : ℤ, (DerivedCategory.homologyFunctor _ j).obj
       (P.mapDerivedCategory.obj (R.mapDerivedCategory.obj E)) ≅
         P.obj (R.obj ((DerivedCategory.homologyFunctor X.Modules j).obj E)) := fun j =>
-    P.mapDerivedCategoryObjHomologyIso (R.mapDerivedCategory.obj E) j ≪≫
-      P.mapIso (R.mapDerivedCategoryObjHomologyIso E j)
+    (CategoryTheory.Functor.mapDerivedCategoryObjHomologyIso P (R.mapDerivedCategory.obj E) j) ≪≫
+      P.mapIso ((CategoryTheory.Functor.mapDerivedCategoryObjHomologyIso R E j))
   refine RingedSpace.isPseudoCoherentFrom_of_homology_of_boundedAbove.{u + 1, u} m B _
     (fun j hj => (Functor.map_isZero P (hB j hj)).of_iso (ehom j)) fun j _ => ?_
   have h0 := (Scheme.Modules.isPseudoCoherentFromAfterPushforward_iff i _ _).1
@@ -92,3 +95,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -44,12 +44,14 @@ The published statement is false: the obstruction is separatedness of the base c
 * [Stacks Project, Tag 04XS](https://stacks.math.columbia.edu/tag/04XS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.OverShriek
 open CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -76,7 +78,7 @@ Stacks 0CPQ sits on the corrected form
 hypothesis is on `g` and is strictly weaker than the conclusion. -/
 theorem
     isSeparated_of_isSeparated_comp_of_universallyInjective_of_universallyClosed_relativeDiagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfSurj : Stack.IsSurjective B S hS f)
     (hfFlat : IsFlat B S hS f)
@@ -136,7 +138,7 @@ particular universally closed there.
 Separatedness of `g` makes `Δ_g` separated, and then part (3) of **Stacks 050M** cancels the
 comparison 1-morphism `i` out of `Δ_{f ≫ g} = Δ_f ≫ i`. No hypothesis on `f` is used. -/
 theorem universallyClosed_relativeDiagonal_of_isSeparated
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hh : IsSeparated B S hS (f ≫ g)) (hg : IsSeparated B S hS g) :
     Stack.UniversallyClosed B S hS (relativeDiagonal B S hS f).hom :=
@@ -156,7 +158,7 @@ So the hypothesis on `Δ_f` cannot be replaced by anything strictly weaker: a pr
 universal closedness of `Δ_f` but not implying it cannot imply separatedness of `g`, because
 separatedness of `g` implies universal closedness of `Δ_f`. -/
 theorem isSeparated_iff_universallyClosed_relativeDiagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfSurj : Stack.IsSurjective B S hS f)
     (hfFlat : IsFlat B S hS f)
@@ -194,7 +196,7 @@ assumption is that the relative diagonal of g is separated, which is strictly we
 separated and holds whenever g is representable by algebraic spaces; the counterexample violates \
 exactly it"]
 theorem isSeparated_of_isSeparated_comp_of_universallyInjective_of_isSeparated_diagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfSurj : Stack.IsSurjective B S hS f)
     (hfFlat : IsFlat B S hS f)
@@ -219,7 +221,7 @@ separated (Stacks 04YQ, parts (3) and (4)), which is the hypothesis of
 `AlgebraicGeometry.Stack.AlgebraicStacks`
 `.isSeparated_of_isSeparated_comp_of_universallyInjective_of_isSeparated_diagonal`. -/
 theorem isSeparated_of_isSeparated_comp_of_universallyInjective_of_isRepresentableByAlgebraicSpaces
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hfSurj : Stack.IsSurjective B S hS f)
     (hfFlat : IsFlat B S hS f)
@@ -237,3 +239,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

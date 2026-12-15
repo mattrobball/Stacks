@@ -115,12 +115,13 @@ while a goal about sections carries the instances of the bundled `CommRingCat` o
 * [Stacks Project, Tag 08MG](https://stacks.math.columbia.edu/tag/08MG) — the ringed topos form
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Smooth
-open scoped AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] Stacks.Smooth.moduleMulOpposite
 
@@ -253,7 +254,7 @@ noncomputable def trivialThickeningObj (X : RingedSpace.{u, u})
   ambient := space X G
   i := thickening X G
   trivialization :=
-    { retraction := over (G := G) (𝟙 X)
+    { retraction := Deformation.TrivialSqZero.over (G := G) (𝟙 X)
       id := thickening_comp_over (G := G) (𝟙 X) }
   isFirstOrder := isFirstOrderThickening_thickening X G
 
@@ -369,7 +370,7 @@ theorem thickening_comp_trivialThickeningMap :
 open Stacks.Deformation.TrivialSqZero in
 /-- The induced morphism is compatible with the trivializations. -/
 theorem trivialThickeningMap_comp_over :
-    trivialThickeningMap φ ≫ over (G := G₂) (𝟙 X) = over (G := G₁) (𝟙 X) :=
+    trivialThickeningMap φ ≫ Deformation.TrivialSqZero.over (G := G₂) (𝟙 X) = Deformation.TrivialSqZero.over (G := G₁) (𝟙 X) :=
   ringedSpaceHom_ext_app (Category.comp_id _) fun U a => heq_of_eq (by
     refine TrivSqZeroExt.ext ?_ ?_
     · exact sqZeroExtMapApp_fst φ U (TrivSqZeroExt.inl a)
@@ -949,3 +950,4 @@ noncomputable def trivializedThickeningEquivalence (X : RingedSpace.{u, u}) :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

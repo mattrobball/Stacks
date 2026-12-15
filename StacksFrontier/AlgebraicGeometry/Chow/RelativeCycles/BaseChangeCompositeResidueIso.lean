@@ -93,7 +93,7 @@ theorem baseChangeFamily_baseChangeFamily_of_residueIso
         (pullbackLeftPullbackSndIso_hom_snd f g h') t r
         (baseChangeFamily f (h' ≫ g) r α t) := by
   classical
-  have hd : IsIso (restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+  have hd : IsIso (AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
       (pullback.fst (pullback.snd f g) h') h' pullback.condition t) :=
     @AlgebraicGeometry.isIso_baseChangeFiberMap _ _ _ (pullback.snd f g) h' t (hres t)
   have hR : IsIso (fiberRestrict (pullback.snd f (h' ≫ g))
@@ -110,14 +110,14 @@ theorem baseChangeFamily_baseChangeFamily_of_residueIso
   apply Function.locallyFinsuppWithin.ext
   intro y
   set C := fieldChowSituation (T.residueField t) with hC
-  set d := restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
+  set d := AlgebraicGeometry.restrictedFiberMap (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
     (pullback.fst (pullback.snd f g) h') h' pullback.condition t with hddef
   set R := fiberRestrict (pullback.snd f (h' ≫ g)) (pullback.snd (pullback.snd f g) h')
     (pullbackLeftPullbackSndIso f g h').hom
     (pullbackLeftPullbackSndIso_hom_snd f g h') t with hRdef
-  set u := restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t)
+  set u := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g pullback.condition (h' t)
     with hudef
-  set v := restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
+  set v := AlgebraicGeometry.restrictedFiberMap f (pullback.snd f (h' ≫ g)) (pullback.fst f (h' ≫ g)) (h' ≫ g)
     pullback.condition t with hvdef
   set s₃ := (pullback.snd (pullback.snd f g) h').fiberToSpecResidueField t with hs₃def
   set s₁ := (pullback.snd f (h' ≫ g)).fiberToSpecResidueField t with hs₁def
@@ -127,7 +127,7 @@ theorem baseChangeFamily_baseChangeFamily_of_residueIso
   -- the inverse of `d` moves the structure morphism of the fibre over `h' t` to the base
   have hstruct : (inv d ≫ s₃) ≫ Spec.map (h'.residueFieldMap t) =
       (pullback.snd f g).fiberToSpecResidueField (h' t) := by
-    rw [Category.assoc, hs₃def, ← restrictedFiberMap_comp_fiberToSpecResidueField
+    rw [Category.assoc, hs₃def, ← AlgebraicGeometry.restrictedFiberMap_comp_fiberToSpecResidueField
       (pullback.snd f g) (pullback.snd (pullback.snd f g) h')
       (pullback.fst (pullback.snd f g) h') h' pullback.condition t, ← hddef, ← Category.assoc,
       IsIso.inv_hom_id, Category.id_comp]

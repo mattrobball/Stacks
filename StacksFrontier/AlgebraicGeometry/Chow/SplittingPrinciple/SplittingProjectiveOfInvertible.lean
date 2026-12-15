@@ -79,7 +79,7 @@ theorem exists_splittingMorphism_isProjective_ofInvertible (C : ChowSituation.{u
     (E : I → X.Modules) (r : I → ℕ)
     (hE : ∀ i, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (E i) (r i)) :
     ∃ T : SplittingMorphism C sX (∑ i, (r i).choose 2),
-      IsProjective T.π ∧ Flat T.π ∧
+      AlgebraicGeometry.IsProjective T.π ∧ Flat T.π ∧
       AlgebraicGeometry.RelativeDimension T.π (∑ i, (r i).choose 2) ∧
       UniversallyChowInjective C T.π (∑ i, (r i).choose 2) T.relDim ∧
       (∀ i, Stacks.WeilCohomology.HasInvertibleFiltration T.P

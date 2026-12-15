@@ -33,16 +33,17 @@ the proof of Proposition 0GZK.
 * [Stacks Project, Lemma 15.93.17 (Tag 091Z)](https://stacks.math.columbia.edu/tag/091Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules Stacks.ChaoticSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.PresheafOfModules Stacks.ChaoticSite
   CountableMilnorTower KoszulCoefficientTower KoszulCompletion
 
 universe u
 
 namespace Koszul
 
-open _root_.SheafOfModules _root_.SheafOfModules.DifferentialGradedModule
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules.DifferentialGradedModule
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
@@ -158,3 +159,4 @@ theorem isIso_derivedExtendAdjunction_unit_app
 end Koszul
 
 end
+end Stacks

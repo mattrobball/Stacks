@@ -31,7 +31,7 @@ geometric inputs of the identification of the fibres of the Fourier family
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Polynomial
 open Stacks.Frobenius
 
@@ -73,8 +73,8 @@ end Eval
 
 section Fibre
 
-variable {k' : Type u} [Field k'] {B : BigEtaleSite.{u}}
-  {hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))} {V' : B.Scheme}
+variable {k' : Type u} [Field k'] {B : AlgebraicGeometry.BigEtaleSite.{u}}
+  {hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k')))} {V' : B.Scheme}
   (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL) (v : V'.obj)
 
 /-- **`φ_v = map ι ∘ φ_c`** when `t(v) = ι(c)`, `ι : k' → κ(v)`. -/
@@ -92,7 +92,7 @@ public theorem laumonFibreRingHom_eq_comp_laumonFourierEvalAlgHom (c : k')
       coe_mapRingHom, Polynomial.map_C, RingHom.comp_apply, ← hXc]
     simp [laumonFibreRingHom]
 
-variable {hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))} {U' : B.Scheme}
+variable {hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k'))))} {U' : B.Scheme}
   (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
 
 /-- **The fibre of the Fourier family over a point `v` with `κ(v) = k'` over `t = c` is
@@ -100,7 +100,7 @@ variable {hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))
 `Y → U' → 𝔸²` equal to `Y → X'` followed by the section `Spec(φ_c)` of `t = c`. -/
 public theorem exists_laumonFourierFibre_fieldExtension [Finite (V'.obj.residueField v)] (c : k')
     (hXc : laumonPointRingHom jV' v Polynomial.X = laumonPointRingHom jV' v (Polynomial.C c))
-    (hX' : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (hX' : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
     (hU : IsPullback (B.inclusion.map jU) (B.inclusion.map g')
       (B.inclusion.map (laumonFamilyProjection k' B hS hL)) (B.inclusion.map jV'))
     {Y : B.Scheme} (i : Y ⟶ U') (fY : Y.obj ⟶ Spec (.of (V'.obj.residueField v)))

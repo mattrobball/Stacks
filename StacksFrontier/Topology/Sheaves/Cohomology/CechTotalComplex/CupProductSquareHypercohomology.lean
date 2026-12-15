@@ -36,7 +36,7 @@ sheaf-tensor coefficient pairing. This is [Stacks, Tag 0FKV]
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 open TopologicalSpace AlgebraicGeometry
 open Stacks.Cohomology.DerivedGlobalCupProduct (cupProductOnSpace cupPairing cohomologyModule)
 open Stacks.Cohomology.GlobalKunneth (baseRing baseSections tensorBase)
@@ -45,7 +45,7 @@ open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans)
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open Stacks.Cech.ModuleCupProduct (CoeffRing totalCechComplexFunctorA)
 open Stacks.Cohomology.CechSheaf (coverObject)
-open RingTheory.TorProducts (cycleClass)
+open _root_.Stacks.RingTheory.TorProducts (cycleClass)
 open Stacks.Cech.Hypercohomology
 
 universe u

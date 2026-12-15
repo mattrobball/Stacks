@@ -87,25 +87,25 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens) (a : I.idea
 
 /-- The image of the standard chart at `a`, as an affine open of the blowup: it is the open range
 of an open immersion whose source is affine. -/
-def chartOpen : (blowUp I).affineOpens :=
+def chartOpen : (AlgebraicGeometry.blowUp I).affineOpens :=
   ⟨(chart I U a).opensRange, isAffineOpen_opensRange (chart I U a)⟩
 
 /-- The chart's image lies over the affine open `U` of the base. -/
-theorem chartOpen_le : (chartOpen I U a).val ≤ blowUpToBase I ⁻¹ᵁ U.val := by
+theorem chartOpen_le : (chartOpen I U a).val ≤ AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ U.val := by
   intro x hx
   obtain ⟨z, rfl⟩ := hx
-  change blowUpToBase I (chart I U a z) ∈ U.val
-  have h : (chart I U a ≫ blowUpToBase I) z =
+  change AlgebraicGeometry.blowUpToBase I (chart I U a z) ∈ U.val
+  have h : (chart I U a ≫ AlgebraicGeometry.blowUpToBase I) z =
       (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) (chartRing I U a))) ≫
         U.property.fromSpec) z := by rw [chart_blowUpToBase]
-  rw [show blowUpToBase I (chart I U a z) = (chart I U a ≫ blowUpToBase I) z from rfl, h]
+  rw [show AlgebraicGeometry.blowUpToBase I (chart I U a z) = (chart I U a ≫ AlgebraicGeometry.blowUpToBase I) z from rfl, h]
   exact U.property.range_fromSpec.le ⟨_, rfl⟩
 
 /-- **The sections of the blowup on the standard chart at `a` are the affine blowup algebra
 `Γ(X, U)[I/a]`.** The chart is an open immersion from `Spec Γ(X, U)[I/a]` whose image is
 `chartOpen I U a`, so `AlgebraicGeometry.IsOpenImmersion.ΓIsoTop` identifies the sections there
 with the global sections of `Spec Γ(X, U)[I/a]`. -/
-def chartΓIso : Γ(blowUp I, (chartOpen I U a).val) ≅ .of (chartRing I U a) :=
+def chartΓIso : Γ(AlgebraicGeometry.blowUp I, (chartOpen I U a).val) ≅ .of (chartRing I U a) :=
   (IsOpenImmersion.ΓIsoTop (chart I U a)).symm ≪≫ Scheme.ΓSpecIso _
 
 /-- The identification of the previous definition is the restriction map of the chart, followed by
@@ -137,7 +137,7 @@ direction — through `Spec` and `AlgebraicGeometry.Spec.map_injective` — beca
 argument of `Scheme.Hom.appLE` mentions the morphism, so the morphism cannot be rewritten
 underneath it. -/
 theorem appLE_chartOpen :
-    (blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a) ≫
+    (AlgebraicGeometry.blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a) ≫
       (chartΓIso I U a).hom =
       CommRingCat.ofHom (algebraMap Γ(X, U.val) (chartRing I U a)) := by
   apply Spec.map_injective
@@ -145,13 +145,13 @@ theorem appLE_chartOpen :
   -- instance search cannot see the open immersion through it; supply it as a local instance.
   have : IsOpenImmersion U.property.fromSpec := IsAffineOpen.isOpenImmersion_fromSpec U.property
   rw [← cancel_mono U.property.fromSpec, Spec.map_comp, Category.assoc,
-    IsAffineOpen.SpecMap_appLE_fromSpec (blowUpToBase I) U.property (chartOpen I U a).property,
+    IsAffineOpen.SpecMap_appLE_fromSpec (AlgebraicGeometry.blowUpToBase I) U.property (chartOpen I U a).property,
     ← Category.assoc, specMap_chartΓIso_hom_fromSpec, chart_blowUpToBase]
 
 /-- `chartΓIso` carries the pullback of a section of `U` to its image in `Γ(X, U)[I/a]`. -/
 private theorem chartΓIso_hom_appLE_apply (x : Γ(X, U.val)) :
     (chartΓIso I U a).hom
-        ((blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a) x) =
+        ((AlgebraicGeometry.blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a) x) =
       algebraMap Γ(X, U.val) (chartRing I U a) x := by
   have := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (appLE_chartOpen I U a)) x
   rwa [CommRingCat.hom_comp] at this
@@ -161,9 +161,9 @@ private theorem chartΓIso_hom_appLE_apply (x : Γ(X, U.val)) :
 `Stacks.Blowup.isRegular_algebraMap_affineBlowupAlgebra` — the ring-level half of
 [Stacks, Tag 02OS (2)]. -/
 theorem appLE_mem_nonZeroDivisors :
-    (blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a)
+    (AlgebraicGeometry.blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a)
         (a : Γ(X, U.val)) ∈
-      nonZeroDivisors Γ(blowUp I, (chartOpen I U a).val) := by
+      nonZeroDivisors Γ(AlgebraicGeometry.blowUp I, (chartOpen I U a).val) := by
   have hreg := isRegular_iff_mem_nonZeroDivisors.mp
     (Stacks.Blowup.isRegular_algebraMap_affineBlowupAlgebra (I.ideal U) (a : Γ(X, U.val))
       (Localization.Away (a : Γ(X, U.val))))
@@ -185,11 +185,11 @@ theorem appLE_mem_nonZeroDivisors :
 along `chartΓIso`, after `Stacks.IdealSheaf.ideal_comap_appLE` has expressed the ideal of
 `I.comap b` on the chart as the image of `I.ideal U`. -/
 theorem ideal_exceptionalIdeal_chartOpen :
-    (exceptionalIdeal I).ideal (chartOpen I U a) =
-      Ideal.span {(blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a)
+    (AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I U a) =
+      Ideal.span {(AlgebraicGeometry.blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a)
                    (a : Γ(X, U.val))} := by
   apply Stacks.IdealSheaf.ideal_map_hom_injective (chartΓIso I U a)
-  rw [Stacks.IdealSheaf.ideal_comap_appLE I (blowUpToBase I) U (chartOpen I U a)
+  rw [Stacks.IdealSheaf.ideal_comap_appLE I (AlgebraicGeometry.blowUpToBase I) U (chartOpen I U a)
       (chartOpen_le I U a), Ideal.map_map, ← CommRingCat.hom_comp, appLE_chartOpen,
     Ideal.map_span, Set.image_singleton, chartΓIso_hom_appLE_apply]
   exact Stacks.Blowup.map_ideal_algebraMap_affineBlowupAlgebra (I.ideal U) (a : Γ(X, U.val))
@@ -197,17 +197,17 @@ theorem ideal_exceptionalIdeal_chartOpen :
 
 /-- **The named generator of the exceptional ideal on the standard chart at `a`**: the pullback
 of `a` along the blowup morphism, restricted to the chart's image. -/
-def chartGenerator : Γ(blowUp I, (chartOpen I U a).val) :=
-  (blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a) (a : Γ(X, U.val))
+def chartGenerator : Γ(AlgebraicGeometry.blowUp I, (chartOpen I U a).val) :=
+  (AlgebraicGeometry.blowUpToBase I).appLE U.val (chartOpen I U a).val (chartOpen_le I U a) (a : Γ(X, U.val))
 
 /-- The exceptional ideal on the standard chart at `a` is generated by `chartGenerator`. -/
 theorem ideal_exceptionalIdeal_eq_span_chartGenerator :
-    (exceptionalIdeal I).ideal (chartOpen I U a) = Ideal.span {chartGenerator I U a} :=
+    (AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I U a) = Ideal.span {chartGenerator I U a} :=
   ideal_exceptionalIdeal_chartOpen I U a
 
 /-- `chartGenerator` is a nonzerodivisor. -/
 theorem chartGenerator_mem_nonZeroDivisors :
-    chartGenerator I U a ∈ nonZeroDivisors Γ(blowUp I, (chartOpen I U a).val) :=
+    chartGenerator I U a ∈ nonZeroDivisors Γ(AlgebraicGeometry.blowUp I, (chartOpen I U a).val) :=
   appLE_mem_nonZeroDivisors I U a
 
 /-- **The exceptional ideal sheaf is sectionwise trivial on the standard chart at `a`**, with the
@@ -215,10 +215,10 @@ trivialization "divide by `chartGenerator`". This is the general-base counterpar
 `Stacks.CartierAffineLocalConverse.trivialization` that the affine case of [Stacks, Tag 02OS (3)]
 consumes in `StacksFrontier/AlgebraicGeometry/Blowup/TwistOneIdealSheaf.lean`. -/
 def exceptionalChartTrivialization :
-    Stacks.SheafDescent.Trivialization (blowUp I).presheaf
+    Stacks.SheafDescent.Trivialization (AlgebraicGeometry.blowUp I).presheaf
       (Stacks.ClosedImmersion.idealSheaf
-        (exceptionalIdeal I).subschemeι.toLRSHom.toShHom).val (chartOpen I U a).val :=
-  Stacks.CartierAffineLocalConverse.trivialization (exceptionalIdeal I) (chartOpen I U a)
+        (AlgebraicGeometry.exceptionalIdeal I).subschemeι.toLRSHom.toShHom).val (chartOpen I U a).val :=
+  Stacks.CartierAffineLocalConverse.trivialization (AlgebraicGeometry.exceptionalIdeal I) (chartOpen I U a)
     (chartGenerator I U a) (chartGenerator_mem_nonZeroDivisors I U a)
     (ideal_exceptionalIdeal_eq_span_chartGenerator I U a)
 
@@ -244,9 +244,9 @@ proves that `blowUpToBase I ∣_ supportCompl I` is an isomorphism. The source's
 an open subscheme), to the case `Z = ∅`, where the Rees algebra is
 `⨁ₙ 𝒪_X` and the relative `Proj` is `X` itself — [Stacks, Constructions, Example 01MI]. -/
 theorem nonempty_isTerminal_blowUp_of_isIso
-    (hiso : IsIso (blowUpToBase I ∣_ supportCompl I)) :
-    ∃ h : IsCartierOver I (Over.mk (blowUpToBase I)),
-      Nonempty (IsTerminal (⟨Over.mk (blowUpToBase I), h⟩ : CartierOver I)) :=
+    (hiso : IsIso (AlgebraicGeometry.blowUpToBase I ∣_ supportCompl I)) :
+    ∃ h : IsCartierOver I (Over.mk (AlgebraicGeometry.blowUpToBase I)),
+      Nonempty (IsTerminal (⟨Over.mk (AlgebraicGeometry.blowUpToBase I), h⟩ : CartierOver I)) :=
   Stacks.Tag0806Lift.nonempty_isTerminal_blowUp_of''' I
     (isEffectiveCartierDivisor_exceptionalIdeal I) hiso
 

@@ -28,15 +28,17 @@ uniformity assertion of Stacks 0DUP
 * [Stacks Project, Tag 0DUG](https://stacks.math.columbia.edu/tag/0DUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Morphisms
 
 namespace AlgebraicGeometry.Stack.WellNighAffineChart
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (K : WellNighAffineChart.{u, w} B S hS 𝒳)
 
 /-- **The scheme-level input of uniformity.** For a flat extension `C ⟶ C'` of the invariant ring
@@ -46,22 +48,22 @@ groupoid of the chart is an affine groupoid of the site over `T ×_M U ⇉ U'` w
 theorem exists_flatBaseChange {C' : Type u} [CommRing C']
     [Algebra (invariantRing K.groupoidScheme) C'] [Module.Flat (invariantRing K.groupoidScheme) C']
     {T : BigFppfOver B S hS} (a₀ : T ⟶ K.moduliObject)
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of C'))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of C'))
     (heT : eT.hom ≫ GroupoidScheme.invariantSpectrumMap K.groupoidScheme C' =
       (BigFppfOver.toScheme B S hS).map a₀) :
     ∃ (U' : BigFppfOver B S hS) (pr₁ : U' ⟶ T) (pr₂ : U' ⟶ K.U)
       (_ : IsPullback pr₂ pr₁ K.quotientMap a₀) (V' : BigFppfOver B S hS) (s' t' : V' ⟶ U')
       (ρ : V' ⟶ K.V), s' ≫ pr₂ = ρ ≫ K.s ∧ t' ≫ pr₂ = ρ ≫ K.t ∧ s' ≫ pr₁ = t' ≫ pr₁ ∧
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ ψ : U' ⟶ Z, s' ≫ ψ = t' ≫ ψ → ∃! h : T ⟶ Z, pr₁ ≫ h = ψ := by
   classical
   obtain ⟨G'⟩ := GroupoidScheme.exists_affineInvariantBaseChange K.groupoidScheme C'
-  have : IsAffine G'.groupoid.objects.left := IsAffine.of_isIso G'.objectsIso.hom
-  have : IsAffine G'.groupoid.arrows.left := IsAffine.of_isIso G'.arrowsIso.hom
+  have : AlgebraicGeometry.IsAffine G'.groupoid.objects.left := AlgebraicGeometry.IsAffine.of_isIso G'.objectsIso.hom
+  have : AlgebraicGeometry.IsAffine G'.groupoid.arrows.left := AlgebraicGeometry.IsAffine.of_isIso G'.arrowsIso.hom
   have : IsFiniteLocallyFree G'.groupoid.source.left := G'.source_isFiniteLocallyFree
   have : IsFiniteLocallyFree G'.groupoid.target.left := G'.target_isFiniteLocallyFree
   -- the base-changed object and arrow schemes lie in the site
-  have hC' : B.Contains (Spec (.of C')) := BigFppfSite.contains_of_mono B eT.inv T.left.property
+  have hC' : B.Contains (AlgebraicGeometry.Spec (.of C')) := BigFppfSite.contains_of_mono B eT.inv T.left.property
   have hU'c : B.Contains G'.groupoid.objects.left :=
     BigFppfSite.contains_of_mono B G'.objects_isPullback.isoPullback.hom
       (Scheme.size_pullback_lt _ _ K.U.left.property hC')
@@ -72,7 +74,7 @@ theorem exists_flatBaseChange {C' : Type u} [CommRing C']
   let XV : Over S := Over.mk (G'.arrowsProjection ≫ K.groupoidScheme.arrows.hom)
   let U' : BigFppfOver B S hS := Space.schemeSiteObject B hS (X := XU) hU'c
   let V' : BigFppfOver B S hS := Space.schemeSiteObject B hS (X := XV) hV'c
-  let α : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of (invariantRing K.groupoidScheme)) :=
+  let α : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of (invariantRing K.groupoidScheme)) :=
     (BigFppfOver.toScheme B S hS).map a₀
   have heT' : eT.hom ≫ GroupoidScheme.invariantSpectrumMap K.groupoidScheme C' = α := heT
   have hinvM : eT.inv ≫ α = GroupoidScheme.invariantSpectrumMap K.groupoidScheme C' := by
@@ -156,20 +158,20 @@ theorem exists_flatBaseChange {C' : Type u} [CommRing C']
       have := congrArg (BigFppfOver.toScheme B S hS).map hψ
       rw [Functor.map_comp, Functor.map_comp, hs', ht'] at this
       exact this.symm
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := hZ
     obtain ⟨χ, hχ, hu⟩ := GroupoidScheme.existsUnique_comp_objects_hom_of_flat_of_isAffine
       K.groupoidScheme G' ((BigFppfOver.toScheme B S hS).map ψ) hψS
     -- `U' ⟶ T` is an epimorphism of schemes
-    have hepi : ∀ {W : Scheme.{u}} (c d : (BigFppfOver.toScheme B S hS).obj T ⟶ W),
+    have hepi : ∀ {W : AlgebraicGeometry.Scheme.{u}} (c d : (BigFppfOver.toScheme B S hS).obj T ⟶ W),
         (G'.groupoid.objects.hom ≫ eT.inv) ≫ c = (G'.groupoid.objects.hom ≫ eT.inv) ≫ d →
           c = d := by
       intro W c d hcd
       have := GroupoidScheme.isIso_specMap_canonicalMap K.groupoidScheme G'
       have hobj := GroupoidScheme.objects_hom_eq_objectsToInvariantSpectrum_comp K.groupoidScheme G'
       have h₁ : GroupoidScheme.objectsToInvariantSpectrum G'.groupoid ≫
-            (Spec.map (CommRingCat.ofHom G'.canonicalMapToInvariantFunctions) ≫ eT.inv ≫ c) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom G'.canonicalMapToInvariantFunctions) ≫ eT.inv ≫ c) =
           GroupoidScheme.objectsToInvariantSpectrum G'.groupoid ≫
-            (Spec.map (CommRingCat.ofHom G'.canonicalMapToInvariantFunctions) ≫ eT.inv ≫ d) := by
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom G'.canonicalMapToInvariantFunctions) ≫ eT.inv ≫ d) := by
         rw [← Category.assoc, hobj, ← Category.assoc, ← Category.assoc, hobj]
         simpa only [Category.assoc] using hcd
       exact (cancel_epi eT.inv).1 ((cancel_epi _).1
@@ -203,18 +205,18 @@ theorem exists_flatBaseChange {C' : Type u} [CommRing C']
 /-- The ring map `C ⟶ Γ(T)` induced by a morphism `T ⟶ M = Spec C` of the site. -/
 noncomputable abbrev baseRingHom {T : BigFppfOver B S hS} (a₀ : T ⟶ K.moduliObject) :
     CommRingCat.of (invariantRing K.groupoidScheme) ⟶ Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-  (Scheme.ΓSpecIso (.of (invariantRing K.groupoidScheme))).inv ≫
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a₀ :
-      (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of (invariantRing K.groupoidScheme))).op
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (invariantRing K.groupoidScheme))).inv ≫
+    AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map a₀ :
+      (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of (invariantRing K.groupoidScheme))).op
 
 /-- A morphism from `T` to `M = Spec C` is the unit of `T` followed by the spectrum of the
 induced ring map. -/
 theorem toSpecΓ_comp_specMap_baseRingHom {T : BigFppfOver B S hS} (a₀ : T ⟶ K.moduliObject) :
-    ((BigFppfOver.toScheme B S hS).obj T).toSpecΓ ≫ Spec.map (K.baseRingHom a₀) =
+    ((BigFppfOver.toScheme B S hS).obj T).toSpecΓ ≫ AlgebraicGeometry.Spec.map (K.baseRingHom a₀) =
       ((BigFppfOver.toScheme B S hS).map a₀ :
-        (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of (invariantRing K.groupoidScheme))) := by
-  refine ext_to_Spec ?_
-  rw [Scheme.Γ_map_op, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop, Scheme.ΓSpecIso_naturality]
+        (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of (invariantRing K.groupoidScheme))) := by
+  refine AlgebraicGeometry.ext_to_Spec ?_
+  rw [AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop, AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
   simp only [baseRingHom]
   exact congrArg (fun g => _ ≫ g) (Iso.hom_inv_id_assoc _ _)
 
@@ -222,7 +224,7 @@ theorem toSpecΓ_comp_specMap_baseRingHom {T : BigFppfOver B S hS} (a₀ : T ⟶
 theorem flat_of_isFlat {Y' : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
     (e : Y'.obj ≅ yoneda.obj T) (a : Y' ⟶ K.moduliSpace) (ha : Space.IsFlat B S hS a.hom)
     (a₀ : T ⟶ K.moduliObject) (ha₀ : e.inv ≫ a.hom = yoneda.map a₀) :
-    Flat ((BigFppfOver.toScheme B S hS).map a₀) := by
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map a₀) := by
   let V : Space.SmallEtale B S hS Y'.obj :=
     ⟨CostructuredArrow.mk e.inv,
       Space.presheaf_etale_of_isEtale B S hS (Space.isEtale_of_isIso B S hS e.inv)⟩
@@ -248,32 +250,33 @@ theorem isUniformCategoricalModuliSpaceIn_moduliMap :
   let a₀ : T ⟶ K.moduliObject := yoneda.preimage (e.inv ≫ a.hom)
   have ha₀ : e.inv ≫ a.hom = yoneda.map a₀ := (Functor.map_preimage _ _).symm
   have hflat := K.flat_of_isFlat e a ha a₀ ha₀
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   let : Algebra (invariantRing K.groupoidScheme) Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     (K.baseRingHom a₀).hom.toAlgebra
-  have hspec : (Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj T)).hom ≫
+  have hspec : (AlgebraicGeometry.Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj T)).hom ≫
       GroupoidScheme.invariantSpectrumMap K.groupoidScheme
         Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) = (BigFppfOver.toScheme B S hS).map a₀ :=
     K.toSpecΓ_comp_specMap_baseRingHom a₀
-  let α : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of (invariantRing K.groupoidScheme)) :=
+  let α : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of (invariantRing K.groupoidScheme)) :=
     (BigFppfOver.toScheme B S hS).map a₀
-  have hα : Flat α := hflat
+  have hα : AlgebraicGeometry.Flat α := hflat
   have : Module.Flat (invariantRing K.groupoidScheme)
       Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) := by
-    have heq : (Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj T)).inv ≫ α =
+    have heq : (AlgebraicGeometry.Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj T)).inv ≫ α =
         GroupoidScheme.invariantSpectrumMap K.groupoidScheme
           Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) := (Iso.inv_comp_eq _).2 hspec.symm
-    have hf : Flat (GroupoidScheme.invariantSpectrumMap K.groupoidScheme
+    have hf : AlgebraicGeometry.Flat (GroupoidScheme.invariantSpectrumMap K.groupoidScheme
         Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) := by
       rw [← heq]
       infer_instance
-    exact Flat.SpecMap_iff.1 hf
+    exact AlgebraicGeometry.Flat.SpecMap_iff.1 hf
   obtain ⟨U', pr₁, pr₂, hpb, V', s', t', ρ, hs, ht, hpr, hmod⟩ :=
-    K.exists_flatBaseChange a₀ (Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj T)) hspec
+    K.exists_flatBaseChange a₀ (AlgebraicGeometry.Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj T)) hspec
   exact isCategoricalModuliSpaceIn_of_isTwoFibreProduct _ hP
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
     (K.isCategoricalModuliSpaceIn_baseChange ha₀ hpb hT s' t' ρ hs ht hpr hmod)
 
 end AlgebraicGeometry.Stack.WellNighAffineChart
 
 end
+end Stacks

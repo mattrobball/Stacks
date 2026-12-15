@@ -84,7 +84,7 @@ Both sides are compared through `Stacks.Chow.isPullback_projectiveLineProjection
 determined by its projection to `X` and its `𝐏¹_ℤ`-coordinate, and both are computed by the
 characterizing equations of the two base-change morphisms. -/
 theorem constantSection_comp_projectiveLineProductBaseChange
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection (pullback.snd f g) e ≫ projectiveLineProductBaseChange f g =
       pullback.fst f g ≫ constantSection f e := by
   refine (isPullback_projectiveLineProjection f).hom_ext ?_ ?_
@@ -137,7 +137,7 @@ square.** For `p ≫ f = q ≫ g`, the constant section of `Y ×_{S'} 𝐏¹_{S'
 point `e` of `𝐏¹_ℤ`, followed by `Stacks.Chow.projectiveLineProductMap`, is `p` followed by the
 constant section of `X ×_S 𝐏¹_S ⟶ X` at `e`. -/
 theorem constantSection_comp_projectiveLineProductMap
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection q e ≫ projectiveLineProductMap f g w = p ≫ constantSection f e := by
   refine (isPullback_projectiveLineProjection f).hom_ext ?_ ?_
   · rw [Category.assoc, projectiveLineProductMap_comp_fst, ← Category.assoc,

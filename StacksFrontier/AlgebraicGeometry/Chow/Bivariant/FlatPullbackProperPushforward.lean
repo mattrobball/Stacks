@@ -64,7 +64,7 @@ theorem flatPullbackBivariantCap_proper_naturality_unconditional (C : ChowSituat
     [LocallyOfFiniteType sY] (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f] (hf : f ≫ sY = sX)
     (r : ℕ) (hfr : AlgebraicGeometry.RelativeDimension f r) {T T' : Scheme.{u}} (g : T ⟶ Y)
     [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback f (h ≫ g) ⟶ pullback f g) [IsProper h']
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g) [IsProper h']
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) (k : ℤ)
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C ((h ≫ g) ≫ sY) (g ≫ sY) h

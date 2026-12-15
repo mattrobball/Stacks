@@ -54,13 +54,15 @@ for the orbits of the generated relation.
 * [Stacks Project, Tag 048U](https://stacks.math.columbia.edu/tag/048U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A field `k` is *large* for a presheaf `F` on the big fppf site over `S` when some
 surjective étale atlas `W → F` by an object of the site has all its residue fields of
@@ -69,20 +71,20 @@ invariant `λ F = sup {ℵ₀, |κ(u)| : u ∈ W}`.
 
 The invariant does not depend on the atlas, so the existential quantifier could equally be
 universal; it is the shape in which the condition is used to lift a point of `F` over `k`. -/
-def IsLargeField (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+def IsLargeField (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
     (F : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u) (k : Type u) [Field k] : Prop :=
   ∃ (W : BigFppfOver site S hS) (w : yoneda.obj W ⟶ F),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS))) w ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme site S hS))) w ∧
     Cardinal.aleph0 ⊔ ⨆ u : (BigFppfOver.toScheme site S hS).obj W,
         Cardinal.mk (((BigFppfOver.toScheme site S hS).obj W).residueField u) <
       Cardinal.mk k
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS} {R U : Over B}
 
 /-- Over a sufficiently large algebraically closed field, an arrow of a pre-relation joining
@@ -222,3 +224,4 @@ theorem equivalent_iff_weaklyEquivalent_of_large_field {j : PreRelation R U}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

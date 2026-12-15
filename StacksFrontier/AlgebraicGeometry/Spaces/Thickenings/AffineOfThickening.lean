@@ -54,19 +54,21 @@ makes some `Zᵢ` affine, and then `X`, a finite order thickening of `Zᵢ`, is 
   terminal scheme.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Lemmas
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A constant system has bounded charts as soon as its index category is small.** The base
 change of an affine scheme-valued point along an identity is the point itself. -/
@@ -77,7 +79,7 @@ theorem chartsBounded_const {I : Type u} [Category.{u} I] {D : I ⥤ (BigFppfOve
   mk_over_lt := h.mk_over_lt
   bound i₀ U₀ f₀ := by
     have hstrong := B.cutoff_isStrongPrelimit
-    set s := ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)).size
+    set s := (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj U₀)))
     have hs : s < B.cutoff := ((BigAffineFppf.inclusion B S hS).obj U₀).left.property
     refine ⟨max ((2 : Cardinal) ^ (2 : Cardinal) ^ s) s, max_lt (hstrong (hstrong hs)) hs, ?_⟩
     intro j a W e
@@ -87,7 +89,7 @@ theorem chartsBounded_const {I : Type u} [Category.{u} I] {D : I ⥤ (BigFppfOve
     let e' : yoneda.obj W ≅ yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) :=
       e ≪≫ asIso (pullback.snd (((Functor.const I).obj F).map a) f₀)
     let m := (BigFppfOver.toScheme B S hS).map (Yoneda.fullyFaithful.preimageIso e').hom
-    calc ((BigFppfOver.toScheme B S hS).obj W).size ≤ max (2 ^ #((BigFppfOver.toScheme B S hS).obj
+    calc (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ max (2 ^ #((BigFppfOver.toScheme B S hS).obj
           ((BigAffineFppf.inclusion B S hS).obj U₀))) s := Scheme.size_le_of_mono m
       _ ≤ max ((2 : Cardinal) ^ (2 : Cardinal) ^ s) s := max_le_max
           (power_le_power_left two_ne_zero (Scheme.mk_le_two_pow_size _)) le_rfl
@@ -150,45 +152,45 @@ end Intersection
 
 section Terminal
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
 
-omit [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)] in
 /-- The charts `Vⱼ` of a presentation by a system of étale quotients are Noetherian schemes:
 they are quasi-compact and locally of finite type over `Spec ℤ`. -/
-theorem QuotientApproximation.isNoetherian_obj {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+theorem QuotientApproximation.isNoetherian_obj {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (A : QuotientApproximation hZ X) (j : A.Iᵒᵖ) :
     _root_.AlgebraicGeometry.IsNoetherian
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (A.E.obj.obj j)) := by
-  let e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal |>.symm
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (A.E.obj.obj j)) := by
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal |>.symm
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  have : IsLocallyNoetherian (⊤_ Scheme.{u}) := LocallyOfFiniteType.isLocallyNoetherian e.hom
+  have : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
   have := A.hlft j
   have := A.hcpt j
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (A.E.obj.obj j)) :=
-    LocallyOfFiniteType.isLocallyNoetherian
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (A.E.obj.obj j)))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (A.E.obj.obj j)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (A.E.obj.obj j)))
   exact {}
 
 /-- **A thickening of an affine algebraic space over the terminal scheme is affine.** -/
-theorem isAffineSpace_of_isThickening_of_terminal {X : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
-    {G : Subfunctor X.obj} (hG : IsThickening B (⊤_ Scheme.{u}) hZ X G)
-    (hGa : IsAffineSpace B (⊤_ Scheme.{u}) hZ G.toFunctor) :
-    IsAffineSpace B (⊤_ Scheme.{u}) hZ X.obj := by
+theorem isAffineSpace_of_isThickening_of_terminal {X : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    {G : Subfunctor X.obj} (hG : IsThickening B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X G)
+    (hGa : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ G.toFunctor) :
+    IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj := by
   classical
   -- `X` is quasi-compact and quasi-separated
-  have hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X.obj :=
+  have hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj :=
     isQuasiCompactSpace_of_isThickening B _ hZ hG hGa.isQuasiCompactSpace
-  have hGqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ G.toFunctor := by
-    let Gs : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ⟨G.toFunctor, hG.1.1⟩
-    let V : SpacesEtale B (⊤_ Scheme.{u}) hZ Gs := ⟨Over.mk (𝟙 Gs), fun U φ hφ ↦ hφ⟩
-    exact isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B (⊤_ Scheme.{u}) hZ hZ _
-      (isQuasiCompactSeparated_of_isAffineSpace B (⊤_ Scheme.{u}) hZ hZ Gs V hGa).2
-  have hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X.obj :=
-    isAbsolutelyQuasiSeparated_of_isSurjective_of_universallyClosed B (⊤_ Scheme.{u}) hZ hZ hG.1.1
+  have hGqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ G.toFunctor := by
+    let Gs : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ⟨G.toFunctor, hG.1.1⟩
+    let V : SpacesEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Gs := ⟨Over.mk (𝟙 Gs), fun U φ hφ ↦ hφ⟩
+    exact isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ _
+      (isQuasiCompactSeparated_of_isAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Gs V hGa).2
+  have hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X.obj :=
+    isAbsolutelyQuasiSeparated_of_isSurjective_of_universallyClosed B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hG.1.1
       X.property G.ι hG.2
-      (universallyClosed_of_isClosedImmersion B (⊤_ Scheme.{u}) hZ hG.1.1 X.property G.ι
+      (universallyClosed_of_isClosedImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hG.1.1 X.property G.ι
           hG.1.2) hGqs
   -- Stacks 07SU: a presentation by a small system of étale quotients
   obtain ⟨A, hAsmall⟩ := (nonempty_quotientApproximation X.property hqc hqs).some.exists_small
@@ -196,10 +198,10 @@ theorem isAffineSpace_of_isThickening_of_terminal {X : AlgebraicSpaces B (⊤_ S
   have := A.nonempty
   have := A.isDirected
   have : ∀ {i j : A.Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (A.E.obj.map g)) := fun g => A.hobj g
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (A.E.obj.map g)) := fun g => A.hobj g
   obtain ⟨e, he⟩ := A.exists_iso_limit X.property.isSheaf
   let Q := A.E.quotient
-  let hQ : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (Q.obj j) := fun j =>
+  let hQ : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Q.obj j) := fun j =>
     A.E.isAlgebraicSpace_quotient_obj j
   let π : ∀ j, X.obj ⟶ Q.obj j := fun j => e.hom ≫ limit.π Q j
   have hπw : ∀ {i j : A.Iᵒᵖ} (g : i ⟶ j), π i ≫ Q.map g = π j := fun {i j} g => by
@@ -210,36 +212,36 @@ theorem isAffineSpace_of_isThickening_of_terminal {X : AlgebraicSpaces B (⊤_ S
     rw [← Category.assoc, he, EtaleRelationSystem.limitToQuotient_π]
   -- the reductions of the stages, and their inverse images
   let R : ∀ j, Subfunctor (Q.obj j) := fun j =>
-    reducedClosedSubspace B (⊤_ Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ isClosed_univ
-  have hRc : ∀ j, IsClosedSubspace B (⊤_ Scheme.{u}) hZ (R j) := fun j =>
-    isClosedSubspace_reducedClosedSubspace B (⊤_ Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ
+    reducedClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ isClosed_univ
+  have hRc : ∀ j, IsClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R j) := fun j =>
+    isClosedSubspace_reducedClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ
       isClosed_univ
-  have hRpts : ∀ j, Set.range (pointsMap B (⊤_ Scheme.{u}) hZ (R j).toFunctor (R j).ι) =
+  have hRpts : ∀ j, Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R j).toFunctor (R j).ι) =
       Set.univ := fun j =>
-    range_pointsMap_ι_reducedClosedSubspace B (⊤_ Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ
+    range_pointsMap_ι_reducedClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ
       isClosed_univ
-  have hRred : ∀ j, HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ (R j).toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) := fun j =>
-    hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (⊤_ Scheme.{u}) hZ (Q.obj j) (hQ j)
+  have hRred : ∀ j, HasEtaleLocalProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R j).toFunctor
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := fun j =>
+    hasEtaleLocalProperty_isReduced_reducedClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Q.obj j) (hQ j)
       Set.univ isClosed_univ
-  have hRthick : ∀ j, IsThickening B (⊤_ Scheme.{u}) hZ ⟨Q.obj j, hQ j⟩ (R j) := fun j =>
+  have hRthick : ∀ j, IsThickening B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ⟨Q.obj j, hQ j⟩ (R j) := fun j =>
     ⟨hRc j, fun x => Set.eq_univ_iff_forall.1 (hRpts j) x⟩
-  have hRfin : ∀ j, IsFiniteOrderThickening B (⊤_ Scheme.{u}) hZ ⟨Q.obj j, hQ j⟩ (R j) :=
+  have hRfin : ∀ j, IsFiniteOrderThickening B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ⟨Q.obj j, hQ j⟩ (R j) :=
       fun j => by
     have := A.isNoetherian_obj j
-    exact isFiniteOrderThickening_of_atlas B (⊤_ Scheme.{u}) hZ (hRthick j) (A.E.obj.obj j)
+    exact isFiniteOrderThickening_of_atlas B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hRthick j) (A.E.obj.obj j)
       (A.E.toQuotient.app j)
       (quotientMap_surjective_unconditional B _ hZ (A.E.s.app j) (A.E.t.app j))
       (quotientMap_etale_unconditional B _ hZ (A.E.s.app j) (A.E.t.app j))
   let Z : A.Iᵒᵖ → Subfunctor X.obj := fun j => (R j).preimage (π j)
-  have hZfin : ∀ j, IsFiniteOrderThickening B (⊤_ Scheme.{u}) hZ X (Z j) := fun j =>
-    isFiniteOrderThickening_preimage B (⊤_ Scheme.{u}) hZ (R j)
+  have hZfin : ∀ j, IsFiniteOrderThickening B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X (Z j) := fun j =>
+    isFiniteOrderThickening_preimage B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R j)
       (ObjectProperty.homMk (π j) : X ⟶ ⟨Q.obj j, hQ j⟩) (hRfin j)
-  have hZthick : ∀ j, IsThickening B (⊤_ Scheme.{u}) hZ X (Z j) := fun j => (hZfin j).choose_spec.1
+  have hZthick : ∀ j, IsThickening B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X (Z j) := fun j => (hZfin j).choose_spec.1
   -- the inverse images decrease
   have hZm : ∀ {i j : A.Iᵒᵖ} (_ : i ⟶ j), Z i ≤ Z j := by
     intro i j g
-    obtain ⟨h, hh⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B (⊤_ Scheme.{u}) hZ
+    obtain ⟨h, hh⟩ := (exists_lift_closedSubspace_iff_pointsMap_range_subset B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (hQ j) (hRc i).1 (R j) (hRc j) (hRred i) ((R i).ι ≫ Q.map g)).2 (by
         rw [hRpts j]
         exact Set.subset_univ _)
@@ -253,9 +255,9 @@ theorem isAffineSpace_of_isThickening_of_terminal {X : AlgebraicSpaces B (⊤_ S
     exact (h.app U _).property
   -- the intersection `W` of the `Zⱼ` lies in `G`, hence is affine
   let W : Subfunctor X.obj := ⨅ j, Z j
-  have hWc : IsClosedSubspace B (⊤_ Scheme.{u}) hZ W :=
+  have hWc : IsClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ W :=
     isClosedSubspace_sInf B (⊤_
-        Scheme.{u}) hZ X.property _ (by rintro _ ⟨j, rfl⟩; exact (hZthick j).1)
+        AlgebraicGeometry.Scheme.{u}) hZ X.property _ (by rintro _ ⟨j, rfl⟩; exact (hZthick j).1)
   have hWG : W ≤ G := by
     refine le_of_isThickening_of_isLimit hG W A.E.obj A.cV A.hV A.f A.hsurj A.hetale ?_
     intro T v hv j U _ t ht
@@ -265,30 +267,30 @@ theorem isAffineSpace_of_isThickening_of_terminal {X : AlgebraicSpaces B (⊤_ S
         (A.E.toQuotient.app j).app (op T) (v ≫ A.cV.π.app j) :=
       ConcreteCategory.congr_hom (congr_app (hfπ j) (op T)) v
     rw [e1] at hvZ
-    have hqE : IsEtale B (⊤_ Scheme.{u}) hZ (A.E.toQuotient.app j) :=
+    have hqE : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.E.toQuotient.app j) :=
       (isEtale_iff_presheaf_of_yoneda B _ hZ _).2
         (quotientMap_etale_unconditional B _ hZ (A.E.s.app j) (A.E.t.app j))
-    have hVj := isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ (A.E.obj.obj j)
-    have hPc : IsClosedSubspace B (⊤_ Scheme.{u}) hZ ((R j).preimage (A.E.toQuotient.app j)) :=
+    have hVj := isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.E.obj.obj j)
+    have hPc : IsClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ((R j).preimage (A.E.toQuotient.app j)) :=
       isClosedSubspace_preimage B _ hZ (A.E.toQuotient.app j) (R j) (hQ j) hVj (hRc j)
-    have hPred : HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ
-        ((R j).preimage (A.E.toQuotient.app j)).toFunctor (fun Y : Scheme.{u} => IsReduced Y) := by
-      have heq := preimage_reducedClosedSubspace_of_isSmooth B (⊤_ Scheme.{u}) hZ (hQ j) hVj
+    have hPred : HasEtaleLocalProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        ((R j).preimage (A.E.toQuotient.app j)).toFunctor (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) := by
+      have heq := preimage_reducedClosedSubspace_of_isSmooth B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hQ j) hVj
         (A.E.toQuotient.app j) (isSmooth_of_isEtale B _ hZ (hQ j) hqE) Set.univ isClosed_univ
-      change HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ
-        ((reducedClosedSubspace B (⊤_ Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ
+      change HasEtaleLocalProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        ((reducedClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Q.obj j) (hQ j) Set.univ
           isClosed_univ).preimage (A.E.toQuotient.app j)).toFunctor _
       rw [heq]
       exact hasEtaleLocalProperty_isReduced_reducedClosedSubspace B _ hZ _ hVj _ _
-    exact app_eq_zero_of_mem_of_hasEtaleLocalProperty_isReduced B (⊤_ Scheme.{u}) hZ
+    exact app_eq_zero_of_mem_of_hasEtaleLocalProperty_isReduced B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       ((R j).preimage (A.E.toQuotient.app j)) hPc hPred (v ≫ A.cV.π.app j) hvZ U t ht
-  have hWa : IsAffineSpace B (⊤_ Scheme.{u}) hZ W.toFunctor :=
+  have hWa : IsAffineSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ W.toFunctor :=
     isAffineSpace_of_isAffineHom_of_algebraicSpaces (W := ⟨W.toFunctor, hWc.1⟩)
       (X := ⟨G.toFunctor, hG.1.1⟩)
       (ObjectProperty.homMk (Subfunctor.homOfLe hWG)) (isAffineHom_of_isClosedImmersion B _ hZ _
         (isClosedImmersion_homOfLe' B _ hZ hWc.2 hWG)) hGa
   -- the descent situation of the `Zⱼ`, with bounded charts
-  let D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ A.I :=
+  let D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ A.I :=
     { system := subfunctorSystem Z hZm
       algebraicSpace := fun i => (hZthick (op i)).1.1
       transition_affine := fun g => isAffineHom_of_isClosedImmersion B _ hZ _
@@ -308,13 +310,13 @@ theorem isAffineSpace_of_isThickening_of_terminal {X : AlgebraicSpaces B (⊤_ S
         dsimp only [subfunctorSystem, Functor.const_obj_map]
         rw [Subfunctor.homOfLe_ι]
         exact (Category.comp_id _).symm }
-  have hb : ChartsBounded B (⊤_ Scheme.{u}) hZ D.system :=
+  have hb : ChartsBounded B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ D.system :=
     ChartsBounded.of_mono (chartsBounded_const (A.chartsBounded_of_small hAsmall) X.obj) η
       (fun j => presheaf_monomorphisms_of_le
         (fun _ _ f (hf : _root_.AlgebraicGeometry.IsClosedImmersion f) => (inferInstance : Mono f))
         (hZthick j).1.2)
       (fun _ => isAffineHom_id X.obj)
-  obtain ⟨j, -, hj⟩ := hasAffineStageDescent_of_chartsBounded B (⊤_ Scheme.{u}) hZ hZ D hb hWa
+  obtain ⟨j, -, hj⟩ := hasAffineStageDescent_of_chartsBounded B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ D hb hWa
   exact isAffineSpace_of_isFiniteOrderThickening B _ hZ (hZfin (op j)) hj
 
 end Terminal
@@ -322,3 +324,4 @@ end Terminal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,7 +58,7 @@ attribute [local implicit_reducible] CategoryTheory.SingleFunctors.lift
   DerivedCategory.Plus.singleFunctors
 attribute [local implicit_reducible] DerivedCategory.Plus.homologyFunctor
 attribute [local implicit_reducible] CategoryTheory.InjectiveResolution.cochainComplex
-attribute [local implicit_reducible] CategoryTheory.Functor.rightDerivedPlus
+attribute [local implicit_reducible] Stacks.CategoryTheory.Functor.rightDerivedPlus
 
 universe u v w
 
@@ -479,8 +479,8 @@ private noncomputable def derivedCohomologyBoundary
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     (G : C ⥤ ModuleCat.{v} A) [G.Additive] [EnoughInjectives C]
     {S : ShortComplex C} (hS : S.ShortExact) (p : ℕ) :
-    (G.rightDerivedPlus (p : ℤ)).obj S.X₃ ⟶
-      (G.rightDerivedPlus ((p + 1 : ℕ) : ℤ)).obj S.X₁ := by
+    ((CategoryTheory.Functor.rightDerivedPlus G (p : ℤ))).obj S.X₃ ⟶
+      ((CategoryTheory.Functor.rightDerivedPlus G ((p + 1 : ℕ) : ℤ))).obj S.X₁ := by
   letI : G.rightDerivedFunctorPlus.CommShift ℤ :=
     Functor.IsRightDerivedFunctor.commShift _ G.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso C) ℤ
@@ -488,7 +488,7 @@ private noncomputable def derivedCohomologyBoundary
     Functor.IsRightDerivedFunctor.natTrans_commShift _ G.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso C) ℤ
   letI : G.rightDerivedFunctorPlus.IsTriangulated :=
-    Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus
+    CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus
       G _ G.rightDerivedFunctorPlusUnith
   let d := (singleFunctorPlusDelta (C := C)).comp G.rightDerivedFunctorPlus
   let T := Triangle.mk ((DerivedCategory.Plus.singleFunctor C 0 ⋙
@@ -503,13 +503,13 @@ private theorem derivedCohomologyBoundary_exact_and_naturality
     {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     (G : C ⥤ ModuleCat.{v} A) [G.Additive] [EnoughInjectives C] :
     (∀ {S : ShortComplex C} (hS : S.ShortExact) (p : ℕ),
-      ∃ hz : (G.rightDerivedPlus (p : ℤ)).map S.g ≫ derivedCohomologyBoundary G hS p = 0,
+      ∃ hz : ((CategoryTheory.Functor.rightDerivedPlus G (p : ℤ))).map S.g ≫ derivedCohomologyBoundary G hS p = 0,
         (ShortComplex.mk _ _ hz).Exact) ∧
     ∀ {S₁ S₂ : ShortComplex C} (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact)
       (φ : S₁ ⟶ S₂) (p : ℕ),
-      (G.rightDerivedPlus (p : ℤ)).map φ.τ₃ ≫ derivedCohomologyBoundary G h₂ p =
+      ((CategoryTheory.Functor.rightDerivedPlus G (p : ℤ))).map φ.τ₃ ≫ derivedCohomologyBoundary G h₂ p =
         derivedCohomologyBoundary G h₁ p ≫
-          (G.rightDerivedPlus ((p + 1 : ℕ) : ℤ)).map φ.τ₁ := by
+          ((CategoryTheory.Functor.rightDerivedPlus G ((p + 1 : ℕ) : ℤ))).map φ.τ₁ := by
   let RF := G.rightDerivedFunctorPlus
   let : G.rightDerivedFunctorPlus.CommShift ℤ :=
     Functor.IsRightDerivedFunctor.commShift _ G.rightDerivedFunctorPlusUnith
@@ -518,23 +518,23 @@ private theorem derivedCohomologyBoundary_exact_and_naturality
     Functor.IsRightDerivedFunctor.natTrans_commShift _ G.rightDerivedFunctorPlusUnith
       (HomotopyCategory.Plus.quasiIso C) ℤ
   let : G.rightDerivedFunctorPlus.IsTriangulated :=
-    Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus
+    CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus
       G _ G.rightDerivedFunctorPlusUnith
   let d := (singleFunctorPlusDelta (C := C)).comp RF
   let δ : ∀ {T : ShortComplex C}, T.ShortExact → ∀ i : ℕ,
-      (G.rightDerivedPlus (i : ℤ)).obj T.X₃ ⟶
-        (G.rightDerivedPlus ((i + 1 : ℕ) : ℤ)).obj T.X₁ :=
+      ((CategoryTheory.Functor.rightDerivedPlus G (i : ℤ))).obj T.X₃ ⟶
+        ((CategoryTheory.Functor.rightDerivedPlus G ((i + 1 : ℕ) : ℤ))).obj T.X₁ :=
     fun {T} hT i =>
       (DerivedCategory.Plus.homologyFunctor (ModuleCat.{v} A) 0).homologySequenceδ
         (Triangle.mk ((DerivedCategory.Plus.singleFunctor C 0 ⋙ RF).map T.f)
           ((DerivedCategory.Plus.singleFunctor C 0 ⋙ RF).map T.g) (d.δ hT))
         (i : ℤ) ((i + 1 : ℕ) : ℤ) rfl
-  have hdelta := Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal G d δ
+  have hdelta := CategoryTheory.Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal G d δ
     (by intro T hT i; rfl)
   obtain ⟨_, _, _, hex, _, hnat⟩ := hdelta.1
   exact ⟨fun hS p => by simpa only [derivedCohomologyBoundary] using hex hS p,
     fun h₁ h₂ φ p => by
-      simpa [derivedCohomologyBoundary, RF, δ, d, Functor.rightDerivedPlus,
+      simpa [derivedCohomologyBoundary, RF, δ, d, CategoryTheory.Functor.rightDerivedPlus,
         Functor.comp_map] using hnat h₁ h₂ φ p⟩
 
 private abbrev resolutionPlus {C : Type*} [Category C] [Abelian C]
@@ -755,7 +755,7 @@ private def cohomologyComparisonObj
     {C D : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     [Category D] [Abelian D] [HasDerivedCategory D] [EnoughInjectives C]
     (F : C ⥤ D) [F.Additive] (M : C) (p : ℕ) :
-    (F.rightDerivedPlus (p : ℤ)).obj M ≅ (F.rightDerived p).obj M :=
+    ((CategoryTheory.Functor.rightDerivedPlus F (p : ℤ))).obj M ≅ (F.rightDerived p).obj M :=
   (DerivedCategory.Plus.homologyFunctor D (p : ℤ)).mapIso
       (resolutionDerivedIso F (InjectiveResolution.of M)) ≪≫
     mappedResolutionHomologyIso F (InjectiveResolution.of M) p ≪≫
@@ -776,7 +776,7 @@ private def cohomologyComparison
     {C D : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
     [Category D] [Abelian D] [HasDerivedCategory D] [EnoughInjectives C]
     (F : C ⥤ D) [F.Additive] (p : ℕ) :
-    F.rightDerivedPlus (p : ℤ) ≅ F.rightDerived p :=
+    (CategoryTheory.Functor.rightDerivedPlus F (p : ℤ)) ≅ F.rightDerived p :=
   NatIso.ofComponents (fun M => cohomologyComparisonObj F M p) (by
     intro M N f
     let I := InjectiveResolution.of M
@@ -830,7 +830,7 @@ private lemma cohomologyBoundary_range_eq_ker
   have hz' : (G.rightDerived p).map S.g ≫ cohomologyBoundary G hS p = 0 := by
     dsimp only [cohomologyBoundary]
     rw [(cohomologyComparison G p).inv.naturality_assoc, ← Category.assoc
-      ((G.rightDerivedPlus (p : ℤ)).map S.g), hz, zero_comp, comp_zero]
+      (((CategoryTheory.Functor.rightDerivedPlus G (p : ℤ))).map S.g), hz, zero_comp, comp_zero]
   apply ShortComplex.Exact.moduleCat_range_eq_ker (S := ShortComplex.mk _ _ hz')
   apply ShortComplex.exact_of_iso _ hex
   refine ShortComplex.isoMk ((cohomologyComparison G p).app S.X₂)
@@ -846,12 +846,12 @@ private theorem exists_exact_cohomologyPlus
     {X : Type w} [TopologicalSpace X] [UnivLE.{max w v, v}]
     (S : ShortComplex (ModuleSheaf.{u, v, w} A X))
     (hS : S.ShortExact) (p : ℕ) :
-    ∃ δ : (((sheafSections (Opens.grothendieckTopology X)
-        (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus (p : ℤ)).obj S.X₃ ⟶
-        (((sheafSections (Opens.grothendieckTopology X)
-        (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus ((p + 1 : ℕ) : ℤ)).obj S.X₁,
-      ∃ hδ : (((sheafSections (Opens.grothendieckTopology X)
-          (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus (p : ℤ)).map S.g ≫ δ = 0,
+    ∃ δ : ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+        (ModuleCat.{v} A)).obj (op ⊤)) (p : ℤ))).obj S.X₃ ⟶
+        ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+        (ModuleCat.{v} A)).obj (op ⊤)) ((p + 1 : ℕ) : ℤ))).obj S.X₁,
+      ∃ hδ : ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+          (ModuleCat.{v} A)).obj (op ⊤)) (p : ℤ))).map S.g ≫ δ = 0,
         (ShortComplex.mk _ δ hδ).Exact := by
   let G := (sheafSections (Opens.grothendieckTopology X) (ModuleCat.{v} A)).obj (op ⊤)
   obtain ⟨hz, hex⟩ := (derivedCohomologyBoundary_exact_and_naturality G).1 hS p
@@ -862,14 +862,14 @@ private theorem exists_exact_cohomologyPlus_quotientStep
     {X : Type w} [TopologicalSpace X] [UnivLE.{max w v, v}]
     (I : Ideal A) (F : ℕᵒᵖ ⥤ ModuleSheaf.{u, v, w} A X)
     (hquotient : IsQuotientTower I F) (n p : ℕ) :
-    ∃ δ : (((sheafSections (Opens.grothendieckTopology X)
-        (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus (p : ℤ)).obj
+    ∃ δ : ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+        (ModuleCat.{v} A)).obj (op ⊤)) (p : ℤ))).obj
           (F.obj (op n)) ⟶
-        (((sheafSections (Opens.grothendieckTopology X)
-        (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus ((p + 1 : ℕ) : ℤ)).obj
+        ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+        (ModuleCat.{v} A)).obj (op ⊤)) ((p + 1 : ℕ) : ℤ))).obj
           (powerSheaf I (n + 1) (F.obj (op (n + 1)))),
-      ∃ hδ : (((sheafSections (Opens.grothendieckTopology X)
-          (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus (p : ℤ)).map
+      ∃ hδ : ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+          (ModuleCat.{v} A)).obj (op ⊤)) (p : ℤ))).map
           (F.map (homOfLE (Nat.le_succ n)).op) ≫ δ = 0,
         (ShortComplex.mk _ δ hδ).Exact :=
   exists_exact_cohomologyPlus (quotientTowerStep I n F hquotient)
@@ -882,18 +882,18 @@ private theorem exists_cohomologyTransition_range_eq_boundary_ker
     {X : Type w} [TopologicalSpace X] [UnivLE.{max w v, v}]
     (I : Ideal A) (F : ℕᵒᵖ ⥤ ModuleSheaf.{u, v, w} A X)
     (hquotient : IsQuotientTower I F) (n p : ℕ) :
-    ∃ δ : (((sheafSections (Opens.grothendieckTopology X)
-        (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus (p : ℤ)).obj
+    ∃ δ : ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+        (ModuleCat.{v} A)).obj (op ⊤)) (p : ℤ))).obj
           (F.obj (op n)) ⟶
-        (((sheafSections (Opens.grothendieckTopology X)
-        (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus ((p + 1 : ℕ) : ℤ)).obj
+        ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+        (ModuleCat.{v} A)).obj (op ⊤)) ((p + 1 : ℕ) : ℤ))).obj
           (powerSheaf I (n + 1) (F.obj (op (n + 1)))),
-      (((sheafSections (Opens.grothendieckTopology X)
-          (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus (p : ℤ)).map
+      ((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+          (ModuleCat.{v} A)).obj (op ⊤)) (p : ℤ))).map
           (F.map (homOfLE (Nat.le_succ n)).op) ≫ δ = 0 ∧
         LinearMap.range
-            ((((sheafSections (Opens.grothendieckTopology X)
-              (ModuleCat.{v} A)).obj (op ⊤)).rightDerivedPlus (p : ℤ)).map
+            (((CategoryTheory.Functor.rightDerivedPlus ((sheafSections (Opens.grothendieckTopology X)
+              (ModuleCat.{v} A)).obj (op ⊤)) (p : ℤ))).map
               (F.map (homOfLE (Nat.le_succ n)).op)).hom =
           LinearMap.ker δ.hom := by
   obtain ⟨δ, hδ, hex⟩ := exists_exact_cohomologyPlus_quotientStep I F hquotient n p

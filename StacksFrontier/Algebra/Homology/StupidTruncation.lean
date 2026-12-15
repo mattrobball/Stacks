@@ -49,6 +49,7 @@ That the inclusion `σ^{≥a}K ⟶ K` is an isomorphism on cohomology above `a` 
 `HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE`.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace StacksDraft.StupidTruncation
@@ -57,7 +58,7 @@ universe u v
 
 section Inclusion
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {A : Type*} [Category* A] [HasZeroMorphisms A] [HasZeroObject A]
   {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
@@ -91,7 +92,7 @@ lemma liftStupidTrunc_ι [e.IsTruncGE]
   ext i'
   by_cases hi' : ∃ i, e.f i = i'
   · obtain ⟨i, hi⟩ := hi'
-    rw [HomologicalComplex.comp_f, liftStupidTrunc_f K e f hi, ιStupidTrunc_f_eq K e hi,
+    rw [HomologicalComplex.comp_f, liftStupidTrunc_f K e f hi, Stacks.HomologicalComplex.ιStupidTrunc_f_eq K e hi,
       Category.assoc, Iso.inv_hom_id, Category.comp_id]
   · exact (L.isZero_X_of_isStrictlySupported e i' (by simpa using hi')).eq_of_src _ _
 
@@ -99,7 +100,7 @@ end Inclusion
 
 section Tower
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
   (K : CochainComplex C ℤ)
@@ -142,13 +143,13 @@ noncomputable abbrev stupidTruncGEXIso (a n : ℤ) (h : a ≤ n) :
 particular it is an isomorphism there. -/
 lemma ιStupidTruncGE_f (a n : ℤ) (h : a ≤ n) :
     (ιStupidTrunc K (embeddingUpIntGE a)).f n = (stupidTruncGEXIso K a n h).hom :=
-  ιStupidTrunc_f_eq K _ _
+  Stacks.HomologicalComplex.ιStupidTrunc_f_eq K _ _
 
 /-- In retained degrees the differential of `σ^{≥a}K` is that of `K`. -/
 theorem stupidTruncGE_d_eq (a i j : ℤ) (hi : a ≤ i) (hj : a ≤ j) :
     (K.stupidTrunc (embeddingUpIntGE a)).d i j =
       (stupidTruncGEXIso K a i hi).hom ≫ K.d i j ≫ (stupidTruncGEXIso K a j hj).inv :=
-  K.stupidTrunc_d_eq _ _ _
+  (Stacks.HomologicalComplex.stupidTrunc_d_eq K _ _ _)
 
 /-- In a degree retained by both truncations, the comparison `σ^{≥b}K ⟶ σ^{≥a}K` is an
 isomorphism, namely the composite of the two identifications with `Kⁿ`. -/
@@ -189,7 +190,7 @@ end Tower
 
 section ShortExact
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (K : CochainComplex C ℤ)
 
@@ -206,7 +207,7 @@ lemma stupidTruncGEShortComplex_shortExact (p : ℤ) :
   by_cases hn : n = p
   · subst n
     apply (ShortComplex.Splitting.ofIsZeroOfIsIso S ?_ ?_).shortExact
-    · exact K.isZero_X_stupidTrunc_embeddingUpIntGE (p + 1) p (by omega)
+    · exact (Stacks.HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K (p + 1) p (by omega))
     · change IsIso ((stupidTruncGEπ K p).f p)
       rw [stupidTruncGEπ_f]
       infer_instance
@@ -215,10 +216,11 @@ lemma stupidTruncGEShortComplex_shortExact (p : ℤ) :
       by_cases hpn : p < n
       · rw [stupidTruncGEMapLE_f K _ n (by omega)]
         infer_instance
-      · exact IsZero.isIso (K.isZero_X_stupidTrunc_embeddingUpIntGE (p + 1) n (by omega))
-          (K.isZero_X_stupidTrunc_embeddingUpIntGE p n (by omega)) _
+      · exact IsZero.isIso ((Stacks.HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K (p + 1) n (by omega)))
+          ((Stacks.HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K p n (by omega))) _
     · exact isZero_single_obj_X (.up ℤ) p (K.X p) n hn
 
 end ShortExact
 
 end StacksDraft.StupidTruncation
+end Stacks

@@ -271,20 +271,20 @@ right-hand side is what Stacks 0AT9
 (`AlgebraicGeometry.universallyInjective_of_rTensor_residueField_injective`) concludes, over the
 base ring `A ⧸ I₀` for the finitely generated nilpotent ideal `I₀` that Claim 1 of the source
 proof produces. -/
-theorem universallyInjectivePoly_iff_reduction_of_isNilpotent
-    (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄})
+theorem _root_.Stacks.AlgebraicGeometry.universallyInjectivePoly_iff_reduction_of_isNilpotent
+    (S : Stacks.AlgebraicGeometry.InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄})
     {I : Ideal S.A} (hI : IsNilpotent I) :
-    UniversallyInjectivePoly.{_, u₅} S.u ↔
-      UniversallyInjectivePoly.{_, u₅} (mapQSMulTop I S.u) :=
+    Stacks.UniversallyInjectivePoly.{_, u₅} S.u ↔
+      Stacks.UniversallyInjectivePoly.{_, u₅} (mapQSMulTop I S.u) :=
   universallyInjectivePoly_iff_mapQSMulTop_of_isNilpotent I S.u hI
 
 /-- The equivalence is not vacuous at either end: over a Noetherian base both sides hold, with
 `I = ⊥`, by the universal-injectivity clause of Stacks 0AT1. -/
-theorem universallyInjectivePoly_reduction_of_isNoetherianRing
-    (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄}) [IsNoetherianRing S.A] :
-    UniversallyInjectivePoly.{_, u₅} (mapQSMulTop (⊥ : Ideal S.A) S.u) :=
-  (universallyInjectivePoly_iff_reduction_of_isNilpotent S (I := ⊥) ⟨1, by simp⟩).mp
-    (universallyInjective_of_isNoetherianRing' S)
+theorem _root_.Stacks.AlgebraicGeometry.universallyInjectivePoly_reduction_of_isNoetherianRing
+    (S : Stacks.AlgebraicGeometry.InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄}) [IsNoetherianRing S.A] :
+    Stacks.UniversallyInjectivePoly.{_, u₅} (mapQSMulTop (⊥ : Ideal S.A) S.u) :=
+  (Stacks.AlgebraicGeometry.universallyInjectivePoly_iff_reduction_of_isNilpotent S (I := ⊥) ⟨1, by simp⟩).mp
+    (Stacks.AlgebraicGeometry.universallyInjective_of_isNoetherianRing' S)
 
 end AlgebraicGeometry
 

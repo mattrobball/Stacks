@@ -75,7 +75,7 @@ conditions are stated.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -91,9 +91,9 @@ namespace Stacks.Duality.DerivedPushforward
 retraction, and `CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_of_retract` applies. -/
 theorem isWeakTriangulatedGenerator_of_iso {C : Type*} [Category C] [Preadditive C]
     [HasShift C ℤ] {E F : C} (e : E ≅ F)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton F).IsWeakTriangulatedGenerator :=
-  ObjectProperty.isWeakTriangulatedGenerator_of_retract
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton F)) :=
+  CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_of_retract
     ⟨e.hom, e.inv, e.hom_inv_id⟩ hE
 
 /-- **`Lf^*(Lg^*E) ≅ L(f ≫ g)^*E` on the quasi-coherent derived categories.** This is
@@ -136,10 +136,10 @@ morphism of quasi-compact and quasi-separated schemes, `Lf^*` carries a weak gen
 `D_QCoh(𝒪_Y)` to a weak generator of `D_QCoh(𝒪_X)`. -/
 theorem isWeakTriangulatedGenerator_quasiCoherentDerivedPullback_of_isAffineHom (f : X ⟶ Y)
     [IsAffineHom f] (E : Stacks.Duality.quasiCoherentDerivedCategory Y)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
         ((Stacks.Duality.quasiCoherentDerivedPullback' f).obj E)
-      ).IsWeakTriangulatedGenerator :=
+      )) :=
   ((tfae_isZero_quasiCoherentDerivedPushforward f E hE).out 1 3).1
     (isZero_of_isZero_qcqsRestrictedDerivedPushforward_of_isAffineHom f)
 
@@ -165,10 +165,10 @@ immersion of quasi-compact and quasi-separated schemes, `Lf^*` carries a weak ge
 `D_QCoh(𝒪_Y)` to a weak generator of `D_QCoh(𝒪_X)`. -/
 theorem isWeakTriangulatedGenerator_quasiCoherentDerivedPullback_of_isOpenImmersion (f : X ⟶ Y)
     [IsOpenImmersion f] (E : Stacks.Duality.quasiCoherentDerivedCategory Y)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
         ((Stacks.Duality.quasiCoherentDerivedPullback' f).obj E)
-      ).IsWeakTriangulatedGenerator :=
+      )) :=
   ((tfae_isZero_quasiCoherentDerivedPushforward f E hE).out 1 3).1
     (isZero_of_isZero_qcqsRestrictedDerivedPushforward_of_isOpenImmersion f)
 
@@ -208,9 +208,9 @@ private theorem isWeakTriangulatedGenerator_quasiCoherentDerivedPullback_of_fac
     [QuasiSeparatedSpace W]
     (f : X ⟶ Y) (hf : IsAffineHom f ∨ IsOpenImmersion f) (i : W ⟶ Y) [IsOpenImmersion i]
     (fW : X ⟶ W) (hfac : fW ≫ i = f) (E : Stacks.Duality.quasiCoherentDerivedCategory W)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton
-      ((Stacks.Duality.quasiCoherentDerivedPullback' fW).obj E)).IsWeakTriangulatedGenerator := by
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+      ((Stacks.Duality.quasiCoherentDerivedPullback' fW).obj E))) := by
   have hrange : Set.range f ⊆ Set.range i :=
     Set.range_subset_iff.mpr fun x => ⟨fW x, by simpa using congrArg (fun q => q x) hfac⟩
   have heq : fW = IsOpenImmersion.lift i f hrange :=
@@ -316,10 +316,10 @@ theorem isWeakTriangulatedGenerator_quasiCoherentDerivedPullback_of_openFactoriz
       (_ : CompactSpace X) (_ : QuasiSeparatedSpace X)
       (_ : CompactSpace W) (_ : QuasiSeparatedSpace W)
       (E : Stacks.Duality.quasiCoherentDerivedCategory W),
-      (ObjectProperty.singleton E).IsWeakTriangulatedGenerator →
-      (ObjectProperty.singleton
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)) →
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
         ((Stacks.Duality.quasiCoherentDerivedPullback' fW).obj E)
-        ).IsWeakTriangulatedGenerator := by
+        )) := by
   intro X Y f₀ f hf hEq W i hi fW hfac hXc hXq hWc hWq E hE
   induction hf generalizing W hi hWc hWq E hE with
   | of f hf =>
@@ -367,15 +367,15 @@ theorem conditions_of_multiplicativeClosure {X Y : Scheme.{u}} [CompactSpace X]
     (hf : ((@IsAffineHom) ⊔ (@IsOpenImmersion) :
       MorphismProperty (Scheme.{u})).multiplicativeClosure f)
     (E : Stacks.Duality.quasiCoherentDerivedCategory Y)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
     (∀ K : Stacks.Duality.quasiCoherentDerivedCategory X,
         IsZero ((qcqsRestrictedDerivedPushforward f).obj K) → IsZero K) ∧
       (qcqsRestrictedDerivedPushforward f).ReflectsIsomorphisms ∧
-      (ObjectProperty.singleton
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
         ((Stacks.Duality.quasiCoherentDerivedPullback' f).obj E)
-        ).IsWeakTriangulatedGenerator := by
-  have h3 : (ObjectProperty.singleton
-      ((Stacks.Duality.quasiCoherentDerivedPullback' f).obj E)).IsWeakTriangulatedGenerator :=
+        )) := by
+  have h3 : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
+      ((Stacks.Duality.quasiCoherentDerivedPullback' f).obj E))) :=
     isWeakTriangulatedGenerator_quasiCoherentDerivedPullback_of_openFactorization f f hf rfl
       (𝟙 Y) f (Category.comp_id f) inferInstance inferInstance inferInstance inferInstance E hE
   have h1 := ((tfae_isZero_quasiCoherentDerivedPushforward f E hE).out 3 1).1 h3

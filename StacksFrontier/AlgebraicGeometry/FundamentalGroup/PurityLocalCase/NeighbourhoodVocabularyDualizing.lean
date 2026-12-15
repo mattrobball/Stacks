@@ -61,9 +61,10 @@ between the two is used.
 * [Stacks Project, Tag 0DXZ](https://stacks.math.columbia.edu/tag/0DXZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open Stacks.Algebraization (idealSheafNearVanishing)
 open Stacks.FundamentalGroup (finiteEtaleColimitEquivalence_puncturedSpectrum_of_dualizing)
 open Stacks.LocalCohomology (complementZeroLocus)
@@ -71,6 +72,7 @@ open Stacks.LocalCohomology (complementZeroLocus)
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocalLefschetzSituation
 
@@ -201,3 +203,4 @@ end LocalLefschetzSituation
 end AlgebraicGeometry
 
 end
+end Stacks

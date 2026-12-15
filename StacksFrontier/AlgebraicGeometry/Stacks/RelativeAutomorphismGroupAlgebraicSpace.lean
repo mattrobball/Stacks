@@ -36,15 +36,17 @@ elements of `Z`, carried along the monoidal equivalence `PSh(El Z) ≌ CategoryT
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -58,11 +60,11 @@ induced on the fibre product over `Z` by composition of relative automorphisms. 
 noncomputable def relativeAutomorphismSpaceOverGrpObj (f : 𝒳 ⟶ 𝒴)
     (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     GrpObj (relativeAutomorphismSpaceOver B S hS Z hZ f x) :=
-  letI := PresheafOfCategories.elementsTotalFunctorMonoidal Z
-  let P : ((presheafOfCategories (Z ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u :=
+  letI := CategoryTheory.PresheafOfCategories.elementsTotalFunctorMonoidal Z
+  let P : ((CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u :=
     relativeAutomorphismPresheaf B S hS Z hZ f x
   letI : GrpObj P := relativeAutomorphismPresheafGrpObj B S hS Z hZ f x
-  Functor.grpObjObj (F := PresheafOfCategories.elementsTotalFunctor Z) (G := P)
+  Functor.grpObjObj (F := CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z) (G := P)
 
 /-- The inverse of the group object over `Z` is the image under the total-presheaf functor of the
 inverse of the presheaf of groups: on a pair `(z, φ)` it is the inverse automorphism `φ⁻¹` at the
@@ -71,7 +73,7 @@ theorem relativeAutomorphismSpaceOverGrpObj_inv (f : 𝒳 ⟶ 𝒴)
     (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     GrpObj.inv (X := relativeAutomorphismSpaceOver B S hS Z hZ f x)
         (self := relativeAutomorphismSpaceOverGrpObj B S hS Z hZ f x) =
-      (PresheafOfCategories.elementsTotalFunctor Z).map
+      (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
         (GrpObj.inv (X := relativeAutomorphismPresheaf B S hS Z hZ f x)
           (self := relativeAutomorphismPresheafGrpObj B S hS Z hZ f x)) :=
   rfl
@@ -110,3 +112,4 @@ noncomputable def relativeAutomorphismGroupAlgebraicSpace (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

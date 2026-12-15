@@ -69,9 +69,10 @@ The model of the derived category and of the `Ext` groups is the standard one,
 * [Stacks Project, Tag 06YJ](https://stacks.math.columbia.edu/tag/06YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -132,7 +133,7 @@ theorem ambientMapLiftObstruction_eq_zero_iff (hi : IsFirstOrderThickening i)
   let adjE := (modulePullbackPushforwardAdjunction i).homEquiv F' ((modulePullback i).obj G')
   let ψ := adjE φ
   change (Abelian.Ext.mk₀ ψ).comp hS.extClass (zero_add 1) = 0 ↔ _
-  refine (hS.mk₀_comp_extClass_eq_zero_iff ψ).trans ?_
+  refine ((CategoryTheory.ShortComplex.ShortExact.mk₀_comp_extClass_eq_zero_iff hS ψ)).trans ?_
   change (∃ t : F' ⟶ G', t ≫ η.app G' = ψ) ↔ _
   have htranspose (t : F' ⟶ G') : adjE ((modulePullback i).map t) = t ≫ η.app G' := by
     rw [Adjunction.homEquiv_unit]
@@ -149,7 +150,7 @@ whose vanishing is necessary and sufficient for `φ` to lift to an `𝒪_{X'}`-l
 theorem exists_derivedMapLiftingObstruction (hi : IsFirstOrderThickening i)
     (F' G' : SheafOfModules.{u} (structureSheafRing X'))
     (φ : (modulePullback i).obj F' ⟶ (modulePullback i).obj G') :
-    ∃ o : DerivedCategory.Ext
+    ∃ o : CategoryTheory.DerivedCategory.Ext
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback i).obj
           ((DerivedCategory.singleFunctor _ 0).obj F'))
         ((DerivedCategory.singleFunctor _ 0).obj (infinitesimalPartOnSource i G')) 1,
@@ -186,3 +187,4 @@ theorem exists_derivedMapLiftingObstruction (hi : IsFirstOrderThickening i)
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

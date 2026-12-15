@@ -17,24 +17,27 @@ equivalences replaced by their inverses again commutes.
   `e.inverse ⋙ Q ≅ P ⋙ e'.inverse`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Equivalence
 
-variable {A : Type*} [Category A] {A' : Type*} [Category A']
-  {C : Type*} [Category C] {C' : Type*} [Category C']
+variable {A : Type*} [CategoryTheory.Category A] {A' : Type*} [CategoryTheory.Category A']
+  {C : Type*} [CategoryTheory.Category C] {C' : Type*} [CategoryTheory.Category C']
 
 /-- **Conjugate a commuting square of functors by equivalences on its two horizontal sides.**
 The inverse of an equivalence replaces it on both sides at once: the comparison is built from
 the unit of `e'` and the counit of `e`. -/
 def conjugateSquare (e : A ≌ A') (e' : C ≌ C') {P : A' ⥤ C'} {Q : A ⥤ C}
     (α : e.functor ⋙ P ≅ Q ⋙ e'.functor) : e.inverse ⋙ Q ≅ P ⋙ e'.inverse :=
-  (Functor.rightUnitor (e.inverse ⋙ Q)).symm ≪≫
-    Functor.isoWhiskerLeft (e.inverse ⋙ Q) e'.unitIso ≪≫
-    Functor.isoWhiskerLeft e.inverse (Functor.isoWhiskerRight α.symm e'.inverse) ≪≫
-    Functor.isoWhiskerRight e.counitIso (P ⋙ e'.inverse) ≪≫
-    Functor.leftUnitor (P ⋙ e'.inverse)
+  (CategoryTheory.Functor.rightUnitor (e.inverse ⋙ Q)).symm ≪≫
+    CategoryTheory.Functor.isoWhiskerLeft (e.inverse ⋙ Q) e'.unitIso ≪≫
+    CategoryTheory.Functor.isoWhiskerLeft e.inverse (CategoryTheory.Functor.isoWhiskerRight α.symm e'.inverse) ≪≫
+    CategoryTheory.Functor.isoWhiskerRight e.counitIso (P ⋙ e'.inverse) ≪≫
+    CategoryTheory.Functor.leftUnitor (P ⋙ e'.inverse)
 
 end CategoryTheory.Equivalence
 
 end
+end Stacks

@@ -76,6 +76,7 @@ the empty dévissage of the zero module is the repository's convention for that 
 * [Stacks Project, Tag 05HZ](https://stacks.math.columbia.edu/tag/05HZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry
@@ -83,6 +84,7 @@ open AlgebraicGeometry
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- A **complete dévissage** of a finite `S`-module `N` over a prime ideal `r` of `R`.
 
@@ -382,3 +384,4 @@ end CompleteDevissageAt
 end Module
 
 end
+end Stacks

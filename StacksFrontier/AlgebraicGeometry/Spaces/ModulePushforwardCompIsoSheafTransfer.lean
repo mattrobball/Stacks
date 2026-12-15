@@ -129,15 +129,17 @@ underlying sheaves of sets, what still separates their composite from
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The comparison on a local section -/
@@ -157,11 +159,11 @@ theorem modulePushforwardCompIso_hom_app_val_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (z : ((modulePushforward B S hS g).obj ((modulePushforward B S hS f).obj F)).val.obj W) :
     ((modulePushforwardCompIso B S hS f g).hom.app F).val.app W z =
       ((smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)).hom.app W z :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F)).hom.app W z :=
   (congrArg (fun m : (modulePushforward B S hS g).obj ((modulePushforward B S hS f).obj F) ⟶
       (modulePushforward B S hS (f ≫ g)).obj F ↦ m.val.app W z)
     (modulePushforwardCompIso_hom_app_eq B S hS f g F)).trans
-    (Sheaf.hom_congr_app_apply (moduleSheafFunctor_map_compIsoCongr_hom_app B S hS f g F) W z)
+    (CategoryTheory.Sheaf.hom_congr_app_apply (moduleSheafFunctor_map_compIsoCongr_hom_app B S hS f g F) W z)
 
 /-! ### The comparison on underlying sheaves of sets -/
 
@@ -178,11 +180,11 @@ sections of `AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_val_app`, 
 kernel's budget, as this file's implementation notes record. -/
 theorem moduleSheafFunctor_map_modulePushforwardCompIso_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((modulePushforwardCompIso B S hS f g).hom.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
-  Sheaf.hom_ext_sections fun W z ↦
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+  CategoryTheory.Sheaf.hom_ext_sections fun W z ↦
     modulePushforwardCompIso_hom_app_val_app B S hS f g F W z
 
 /-- `AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforwardCompIso_hom_app` as an
@@ -194,10 +196,10 @@ An isomorphism is determined by its `hom` (`CategoryTheory.Iso.ext`), so this ca
 beyond the previous result; it is stated because it is what gives the inverse half. -/
 theorem moduleSheafFunctor_mapIso_modulePushforwardCompIso_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).mapIso
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).mapIso
         ((modulePushforwardCompIso B S hS f g).app F) =
       (smallToposMorphismTypeU_comp B S hS f g).app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
   Iso.ext (moduleSheafFunctor_map_modulePushforwardCompIso_hom_app B S hS f g F)
 
 /-- **The inverse half of Stacks 03LU under the sheaf-of-sets functor**: the comparison
@@ -211,12 +213,13 @@ since the inverse of `CategoryTheory.Functor.mapIso` is the image of the inverse
 of `CategoryTheory.Iso.app` is the component of the inverse. -/
 theorem moduleSheafFunctor_map_modulePushforwardCompIso_inv_app (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : Modules.{u, u} B S hS X.obj X.property) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map
         ((modulePushforwardCompIso B S hS f g).inv.app F) =
       (smallToposMorphismTypeU_comp B S hS f g).inv.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).obj F) :=
   congrArg Iso.inv (moduleSheafFunctor_mapIso_modulePushforwardCompIso_app B S hS f g F)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

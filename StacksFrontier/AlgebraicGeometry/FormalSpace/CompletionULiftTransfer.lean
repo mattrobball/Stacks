@@ -44,15 +44,17 @@ statements to the corresponding bridge lemma for the universe lift of a morphism
 * [Stacks Project, Tag 0APZ](https://stacks.math.columbia.edu/tag/0APZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Isomorphism invariance of étaleness in a larger value universe -/
 
@@ -61,7 +63,7 @@ change whether it is étale. -/
 theorem isEtaleULift_isIso_comp_iff
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (e : F ⟶ G) [IsIso e] (f : G ⟶ H) :
     IsEtaleULift.{w} B S hS (e ≫ f) ↔ IsEtaleULift.{w} B S hS f := by
-  let P := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let P := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
   constructor
   · intro hf U φ hφ
@@ -76,7 +78,7 @@ change whether it is étale. -/
 theorem isEtaleULift_comp_isIso_iff
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G) (e : G ⟶ H) [IsIso e] :
     IsEtaleULift.{w} B S hS (f ≫ e) ↔ IsEtaleULift.{w} B S hS f := by
-  let P := (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let P := (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
   constructor
   · intro hf U φ hφ
@@ -193,3 +195,4 @@ theorem exists_hasPropertyULift_sheafifiedULiftMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

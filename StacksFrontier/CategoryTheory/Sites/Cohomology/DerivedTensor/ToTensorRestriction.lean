@@ -113,9 +113,9 @@ open Stacks.DerivedTensor.ExtensionByZero (restriction restrictionComplex
 
 universe d u
 
-attribute [local instance] AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
-  AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
-  AlgebraicGeometry.RingedSite.ringSheafOverSectionsCommRing
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing
+  Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.ringSheafOverSectionsCommRing
   Stacks.hasSheafCompose_forget₂_commRingCat
 
 namespace Stacks.DerivedTensor.SliceRestriction
@@ -123,7 +123,7 @@ namespace Stacks.DerivedTensor.SliceRestriction
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.tensorComplex
   tensorRestrictSourceFunctor tensorRestrictTargetFunctor
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]

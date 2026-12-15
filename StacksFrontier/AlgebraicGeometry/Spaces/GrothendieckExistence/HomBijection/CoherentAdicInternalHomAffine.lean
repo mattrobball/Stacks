@@ -35,19 +35,21 @@ Let `F` be a locally Noetherian algebraic space, `𝓘 ⊆ 𝒪_F` a quasi-coher
   chart.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Sections of the internal hom over a chart -/
@@ -62,8 +64,8 @@ def internalHomChartEval (M N : Modules.{u, u} B S hS F hF)
 
 /-- Over an affine chart, for quasi-coherent `M` and `N`, `internalHomChartEval` is bijective. -/
 theorem bijective_internalHomChartEval (M N : Modules.{u, u} B S hS F hF)
-    (U : (smallEtaleRingedSite B S hS F hF).C) (hU : IsAffine (chartScheme U))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (U : (smallEtaleRingedSite B S hS F hF).C) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Function.Bijective (internalHomChartEval B S hS F hF M N U) :=
   Function.Bijective.comp (g := sliceHomEvaluation B S hS F hF U (G := M) (G' := N))
     (f := fun s : (smallEtaleInternalHom B S hS F hF M N).val.obj (op U) =>
@@ -139,8 +141,8 @@ theorem smallInternalHomChartEval_mapRight (M : Modules.{u, u} B S hS F hF)
 /-- Over an affine chart, for quasi-coherent `M` and `N`, `smallInternalHomChartEval` is
 bijective. -/
 theorem bijective_smallInternalHomChartEval (M N : Modules.{u, u} B S hS F hF)
-    (U : (smallEtaleRingedSite B S hS F hF).C) (hU : IsAffine (chartScheme U))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (U : (smallEtaleRingedSite B S hS F hF).C) (hU : AlgebraicGeometry.IsAffine (chartScheme U))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     Function.Bijective (smallInternalHomChartEval B S hS F hF M N U) :=
   (bijective_internalHomChartEval B S hS F hF M N U hU hM hN).comp
     (smallEtaleInternalHomSmallShrink B S hS F hF M N (op U)).bijective
@@ -155,7 +157,7 @@ variable (𝓘 : (SheafOfModules.unit
 /-- **The sections of `M / 𝓘 ^ k M` over an affine chart are `M(V) / 𝓘(V) ^ k M(V)`.** -/
 def chartAdicQuotientEquiv (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (M : Modules.{u, u} B S hS F hF) (hMcart : IsCartesianOnAffineCharts M) (k : ℕ)
-    (V : (smallEtaleRingedSite B S hS F hF).C) (hV : IsAffine (chartScheme V)) :
+    (V : (smallEtaleRingedSite B S hS F hF).C) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (smallEtaleAdicQuotient B S hS F hF 𝓘 k M).val.obj (op V) ≃ₗ[chartRing B S hS F hF V]
       M.val.obj (op V) ⧸ (chartSectionIdeal B S hS F hF 𝓘 V ^ k •
         (⊤ : Submodule (chartRing B S hS F hF V) (M.val.obj (op V)))) :=
@@ -168,7 +170,7 @@ def chartAdicQuotientEquiv (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfMod
 /-- `chartAdicQuotientEquiv` sends the image of a section `x` of `M` to the class of `x`. -/
 theorem chartAdicQuotientEquiv_projection (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (M : Modules.{u, u} B S hS F hF) (hMcart : IsCartesianOnAffineCharts M) (k : ℕ)
-    (V : (smallEtaleRingedSite B S hS F hF).C) (hV : IsAffine (chartScheme V))
+    (V : (smallEtaleRingedSite B S hS F hF).C) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (x : M.val.obj (op V)) :
     chartAdicQuotientEquiv B S hS F hF 𝓘 hIcart M hMcart k V hV
         ((smallEtaleAdicQuotientProjection B S hS F hF 𝓘 k M).val.app (op V) x) =
@@ -183,10 +185,10 @@ end Quotient
 
 section Affine
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
     (M N : Modules.{u, u} B S hS F hF) [hM : IsCoherent B S hS F hF M]
     [hN : IsCoherent B S hS F hF N]
 
@@ -195,7 +197,7 @@ include hI in
 inverse system `𝓗 / 𝓘 ^ (n + 1) 𝓗` with the internal homs `𝓗om(M, N / 𝓘 ^ (n + 1) N)` is
 bijective on the inverse limits of the sections over `V`. -/
 theorem bijective_smallAdicSectionsMapAt_of_isAffine (V : (smallEtaleRingedSite B S hS F hF).C)
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     Function.Bijective (adicSectionsMapAt B S hS F hF
       (fun n => smallEtaleAdicQuotient B S hS F hF 𝓘 (n + 1)
         (smallEtaleInternalHomSmall B S hS F hF M N))
@@ -221,7 +223,7 @@ theorem bijective_smallAdicSectionsMapAt_of_isAffine (V : (smallEtaleRingedSite 
       hHcoh.toIsQuasicoherentOnSite
   have hNcart : IsCartesianOnAffineCharts N :=
     isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF _ hN.toIsQuasicoherentOnSite
-  have hNn : ∀ n : ℕ, (smallEtaleAdicQuotient B S hS F hF 𝓘 (n + 1) N).IsQuasicoherentOnSite :=
+  have hNn : ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite (smallEtaleAdicQuotient B S hS F hF 𝓘 (n + 1) N)) :=
     fun n => (isCoherent_idealPowerQuotient B S hS F hF 𝓘 hI N hN (n + 1)).toIsQuasicoherentOnSite
   let κ : ∀ n : ℕ, (smallEtaleAdicQuotient B S hS F hF 𝓘 (n + 1) N).val.obj (op V) ≃ₗ[_] _ :=
     fun n => chartAdicQuotientEquiv B S hS F hF 𝓘 hIcart N hNcart (n + 1) V hV
@@ -333,3 +335,4 @@ end Affine
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

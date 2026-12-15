@@ -82,17 +82,19 @@ carries one.
 * [Stacks Project, Tag 06DA](https://stacks.math.columbia.edu/tag/06DA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transfer from the site to algebraic spaces -/
 
@@ -126,7 +128,7 @@ theorem isLocalCompleteIntersection_of_isEtale
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} (hf : IsEtale B S hS f) :
     IsLocalCompleteIntersection B S hS f := by
   intro U V a b h ha hb hcomm
-  have : Etale ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h) :=
     etale_of_comp_etale_chart B S hS (hf U a ha) hb hcomm
   exact ((syntomic_iff_flat_and_isLocalCompleteIntersectionMorphism _).mp
     (syntomic_of_etale _)).2
@@ -169,3 +171,4 @@ theorem isLocalCompleteIntersection_yoneda_map_comp_of_isRegularImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

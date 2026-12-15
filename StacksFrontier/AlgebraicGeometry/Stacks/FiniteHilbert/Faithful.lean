@@ -24,41 +24,43 @@ base, cover and `𝒳` components.
 * [Stacks Project, Tag 05XV](https://stacks.math.columbia.edu/tag/05XV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v₁ u₁ v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-- An endomorphism of an object lying over `U` which lies over the identity of `U` is an
 endomorphism of the fibre category over `U`. -/
 private theorem fibreHom_of_isHomLift_id {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂}
     [Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞) {U : 𝒞} {a : 𝒮} (ha : p.obj a = U) {φ : a ⟶ a}
-    (h : p.IsHomLift (𝟙 U) φ) : p.FibreHom a a ha ha φ := by
+    (h : p.IsHomLift (𝟙 U) φ) : (CategoryTheory.Functor.FibreHom p a a ha ha φ) := by
   subst ha
   simp only [CategoryTheory.Functor.FibreHom, eqToHom_refl, Category.comp_id]
   exact h
 
 /-- The identity of an object lying over `U` is a morphism of the fibre category over `U`. -/
 private theorem fibreHom_id {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
-    (p : 𝒮 ⥤ 𝒞) {U : 𝒞} {a : 𝒮} (ha : p.obj a = U) : p.FibreHom a a ha ha (𝟙 a) :=
+    (p : 𝒮 ⥤ 𝒞) {U : 𝒞} {a : 𝒮} (ha : p.obj a = U) : (CategoryTheory.Functor.FibreHom p a a ha ha (𝟙 a)) :=
   fibreHom_of_isHomLift_id p ha (by subst ha; infer_instance)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
-  {𝒳 𝒴 : StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w} (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory}
 
 /-- A finite locally free morphism of positive degree `d` is surjective. -/
-private theorem surjective_of_isFiniteLocallyFreeOfRank (hd : 0 < d) {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f d] : Surjective f := by
+private theorem surjective_of_isFiniteLocallyFreeOfRank (hd : 0 < d) {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [Stacks.Morphisms.IsFiniteLocallyFreeOfRank f d] : AlgebraicGeometry.Surjective f := by
   have h := (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
     f).mp (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree f d)
-  have : IsFinite f := h.1
-  have : Flat f := h.2.1
+  have : AlgebraicGeometry.IsFinite f := h.1
+  have : AlgebraicGeometry.Flat f := h.2.1
   refine f.one_le_finrank_iff_surjective.mp fun y => ?_
-  change 1 ≤ Scheme.Hom.finrank f y
+  change 1 ≤ AlgebraicGeometry.Scheme.Hom.finrank f y
   rw [(Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq f d).mp inferInstance y]
   exact hd
 
@@ -84,8 +86,8 @@ private theorem eq_id_of_comp_alpha_eq (P : FiniteHilbert.Object B S hS 𝒳 �
     𝒴.isStackInGroupoids.isFiberedInGroupoids.isStronglyCartesian_homLift P.q P.α
   have hdom : 𝒴.toBasedCategory.p.obj (F.obj P.x) = P.Z :=
     IsHomLift.domain_eq 𝒴.toBasedCategory.p P.q P.α
-  let xr : 𝒴.toBasedCategory.p.Restriction P.q P.y P.y_over :=
-    Functor.Restriction.ofCartesian hdom P.y_over P.α hαcart
+  let xr : (CategoryTheory.Functor.Restriction 𝒴.toBasedCategory.p P.q P.y P.y_over) :=
+    CategoryTheory.Functor.Restriction.ofCartesian hdom P.y_over P.α hαcart
   let V : PUnit.{w + 1} → BigFppfOver B S hS := fun _ => P.Z
   let f0 : ∀ i, V i ⟶ P.U := fun _ => P.q
   let W : PUnit.{w + 1} → PUnit.{w + 1} → BigFppfOver B S hS := fun _ _ => pullback P.q P.q
@@ -93,8 +95,8 @@ private theorem eq_id_of_comp_alpha_eq (P : FiniteHilbert.Object B S hS 𝒳 �
   let pr2 : ∀ i j, W i j ⟶ V j := fun _ _ => pullback.snd P.q P.q
   have hW : ∀ i j, IsPullback (pr1 i j) (pr2 i j) (f0 i) (f0 j) :=
     fun _ _ => IsPullback.of_hasPullback P.q P.q
-  let xrW : ∀ i j, 𝒴.toBasedCategory.p.Restriction (pr1 i j ≫ f0 i) P.y P.y_over := fun _ _ =>
-    Functor.Restriction.ofIsFiberedInGroupoids 𝒴.toBasedCategory.p
+  let xrW : ∀ i j, (CategoryTheory.Functor.Restriction 𝒴.toBasedCategory.p (pr1 i j ≫ f0 i) P.y P.y_over) := fun _ _ =>
+    CategoryTheory.Functor.Restriction.ofIsFiberedInGroupoids 𝒴.toBasedCategory.p
       𝒴.isStackInGroupoids.isFiberedInGroupoids (pullback.fst P.q P.q ≫ P.q) P.y P.y_over
   have hcover : Sieve.ofArrows V f0 ∈ BigFppfOver.topology B S hS P.U := by
     simpa [V, f0, Sieve.ofArrows, Presieve.ofArrows_pUnit] using cover_mem_topology P hd
@@ -108,7 +110,7 @@ private theorem eq_id_of_comp_alpha_eq (P : FiniteHilbert.Object B S hS 𝒳 �
     rw [P.y_over]; exact hδ
   refine (hguniq δ ⟨fibreHom_of_isHomLift_id _ P.y_over hδ, ?_, ?_⟩).trans
     (hguniq (𝟙 P.y) ⟨fibreHom_id _ P.y_over, inferInstance, ?_⟩).symm
-  · exact Functor.isIso_of_isHomLift_id 𝒴.toBasedCategory.p
+  · exact CategoryTheory.Functor.isIso_of_isHomLift_id 𝒴.toBasedCategory.p
       𝒴.isStackInGroupoids.isFiberedInGroupoids δ hδ'
   · intro _
     change P.α ≫ δ = 𝟙 (F.obj P.x) ≫ P.α
@@ -147,3 +149,4 @@ theorem forgetRelativeStructure_faithful (hd : 0 < d) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -168,7 +168,7 @@ theorem finsum_fibre_flatPullbackWeight_eq_components (C : ChowSituation.{u})
 
 private theorem flatPullback_chernComponentCycle_coeff (C : ChowSituation.{u})
     {A B : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA] (sB : B ⟶ C.S)
-    [LocallyOfFiniteType sB] [IsIntegral B] [IsLocallyNoetherian B] (h : A ⟶ B)
+    [LocallyOfFiniteType sB] [AlgebraicGeometry.IsIntegral B] [IsLocallyNoetherian B] (h : A ⟶ B)
     [LocallyOfFiniteType h] [Flat h] (hb : h ≫ sB = sA) (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r) (k : ℤ) (N : B.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible B.presheaf B.ringCatSheaf.property N]
@@ -219,7 +219,7 @@ private theorem exists_componentCycles (C : ChowSituation.{u}) {X' X : Scheme.{u
     (p : X ⟶ C.S) [LocallyOfFiniteType p] (f : X' ⟶ X) [LocallyOfFiniteType f] [Flat f]
     (r : ℕ) (k : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (W : X.IdealSheafData) [IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
+    (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
     (W' : X'.IdealSheafData) (g : W'.subscheme ⟶ W.subscheme) [Flat g]
     (hsq : g ≫ W.subschemeι = W'.subschemeι ≫ f)
     (hDimRaw : ∀ V : irreducibleComponents W'.subscheme,
@@ -374,7 +374,7 @@ private theorem rationallyEquivalentToZero_sub_of_components (C : ChowSituation.
     {X' X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (f : X' ⟶ X)
     [LocallyOfFiniteType f] [Flat f] (r : ℕ) (k : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (W : X.IdealSheafData) [IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
+    (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
     (W' : X'.IdealSheafData) [IsLocallyNoetherian W'.subscheme]
     (g : W'.subscheme ⟶ W.subscheme) [LocallyOfFiniteType g] [Flat g]
     (hsq : g ≫ W.subschemeι = W'.subschemeι ≫ f)

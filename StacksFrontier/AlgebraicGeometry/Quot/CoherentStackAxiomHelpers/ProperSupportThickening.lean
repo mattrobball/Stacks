@@ -41,15 +41,17 @@ says that the support of `F` is proper over `T`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Proper support descends along a thickening of the base.**  In a cartesian square of
 algebraic spaces `X' ⟶ X` over the morphism `T' ⟶ T` represented by a thickening of schemes,
@@ -63,7 +65,7 @@ theorem hasProperSupport_of_isPullback_of_isThickening
     (hh : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map h))
     (hf : IsLocallyOfFiniteType B S hS f.hom) (hf' : IsLocallyOfFiniteType B S hS f'.hom)
     (F : Modules.{u, u} B S hS X.obj X.property)
-    (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F)) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (hF' : HasProperSupport B S hS X'.property ((schemeSpaceFunctor B S hS).obj T').property
         f'.hom hf'
       ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g').obj F))) :
@@ -102,7 +104,7 @@ theorem hasProperSupport_of_isPullback_of_isThickening
   let j : R'.toFunctor ⟶ X.obj := R'.ι ≫ g'.hom
   have hcij : IsClosedImmersion B S hS j := isClosedImmersion_comp B S hS _ _ hR'cl.2 hci_g'
   have hPmono : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ≤
       MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
     intro A A' k hk
@@ -127,7 +129,7 @@ theorem hasProperSupport_of_isPullback_of_isThickening
     refine ⟨hZalg, ?_⟩
     have h := MorphismProperty.RespectsIso.precomp
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) e.inv j hcij
     exact he ▸ h
   have hR'T : Set.range (pointsMap B S hS R'.toFunctor R'.ι) = T₁ :=
@@ -166,3 +168,4 @@ theorem hasProperSupport_of_isPullback_of_isThickening
     ⟨Subfunctor.range j, hZ, hZT, hproperZ⟩
 
 end AlgebraicGeometry.Space
+end Stacks

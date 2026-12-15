@@ -56,7 +56,8 @@ its inclusion preserves them.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v w
@@ -457,3 +458,4 @@ lemma imagePushoutToTensor_base
 end BinaryCoproduct
 
 end Crystalline
+end Stacks

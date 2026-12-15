@@ -37,12 +37,14 @@ presentation's index map; and the local fibre dimension is the same cardinality.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.RelativeDifferentialStalkMap
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a submersive presentation of `B` over `A`, the Kähler differentials of a localization
 `B'` of `B` at a prime, taken relative to a localization `A₀` of `A`, are free of rank the
@@ -73,14 +75,14 @@ sheaf of relative differentials is the local dimension of the fibre at that poin
   sga "1 II 4.3" "(ii) rank formula",
   ega "IV 17.15.5" "a) => c) rank",
   ega "IV 17.15.15" "smooth ⇒ rank=dim_x f"]
-theorem finrank_stalk_relativeDifferentials_eq_fiberDimensionAt {X S : Scheme.{u}} (f : X ⟶ S)
-    [Smooth f] (x : X) :
+theorem finrank_stalk_relativeDifferentials_eq_fiberDimensionAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Smooth f] (x : X) :
     (Module.finrank (ToType (X.sheaf.presheaf.stalk x))
         (ToType (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
           (Scheme.Hom.relativeDifferentials f).val.presheaf x)) : WithBot ℕ∞) =
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
   classical
-  obtain ⟨U, hU, V, hV, hxV, hVU, hstd⟩ := Smooth.exists_isStandardSmooth f x
+  obtain ⟨U, hU, V, hV, hxV, hVU, hstd⟩ := AlgebraicGeometry.Smooth.exists_isStandardSmooth f x
   have hxU : f x ∈ U := hVU hxV
   let A := ToType Γ(S, U)
   let B := ToType Γ(X, V)
@@ -96,8 +98,8 @@ theorem finrank_stalk_relativeDifferentials_eq_fiberDimensionAt {X S : Scheme.{u
   have : IsScalarTower A A₀ B₀ := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hcompat : f.appLE U V hVU ≫ X.presheaf.germ V x hxV =
       S.presheaf.germ U (f x) hxU ≫ f.stalkMap x := by
-    rw [Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res (homOfLE hVU) x hxV]
-    exact (Scheme.Hom.germ_stalkMap f U x hxU).symm
+    rw [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res (homOfLE hVU) x hxV]
+    exact (AlgebraicGeometry.Scheme.Hom.germ_stalkMap f U x hxU).symm
   have : IsScalarTower A B B₀ := by
     refine IsScalarTower.of_algebraMap_eq fun a => ?_
     change (f.stalkMap x).hom ((S.presheaf.germ U (f x) hxU).hom a) = _
@@ -117,3 +119,4 @@ theorem finrank_stalk_relativeDifferentials_eq_fiberDimensionAt {X S : Scheme.{u
   rfl
 
 end AlgebraicGeometry
+end Stacks

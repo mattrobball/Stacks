@@ -50,7 +50,8 @@ deformation category `𝓕_{𝒳,k,x}` of Stacks 07WY.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w v₂ v₃
 
@@ -58,9 +59,9 @@ universe u v w v₂ v₃
 
 namespace Deformation.Artin
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (x : 𝒳)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : 𝒳)
   (hx : p.obj x = algebraOver k B S hS toS hk)
 
 /-- **`T_x(k)` is finite dimensional when it embeds naturally into a finite-dimensional linear
@@ -133,7 +134,7 @@ theorem finiteDimensional_tangentFunctor_obj_of_natural_injective_prod
   let L := (IsLinearMap.mk' _ hlin₁).prod (IsLinearMap.mk' _ hlin₂)
   exact FiniteDimensional.of_injective L fun _ _ hab => (T.liftEquiv _).injective (hinj hab)
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **`Inf_x(k)` is finite dimensional when a finite-dimensional linear functor surjects
 naturally onto it.**  Let `G` be a `k`-linear functor on finite-dimensional `k`-vector spaces
@@ -346,3 +347,4 @@ end Predeformation
 end Deformation.Artin
 
 end
+end Stacks

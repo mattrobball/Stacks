@@ -320,9 +320,9 @@ isomorphic one, and the second moves the exact functor `Γ(U, -)` past the right
 functor. -/
 public noncomputable def rightDerivedPlus_cechZero_obj_iso (hE : E.sieve₀ ∈ J U) (n : ℤ)
     (F : Sheaf J AddCommGrpCat.{u}) :
-    ((Stacks.CechComparison.sheafIncl J ⋙
-        Stacks.CechComparison.cechZeroFunctor E).rightDerivedPlus n).obj F ≅
-      (((Stacks.CechComparison.sheafIncl J).rightDerivedPlus n).obj F).obj (op U) :=
+    ((CategoryTheory.Functor.rightDerivedPlus (Stacks.CechComparison.sheafIncl J ⋙
+        Stacks.CechComparison.cechZeroFunctor E) n)).obj F ≅
+      (((CategoryTheory.Functor.rightDerivedPlus (Stacks.CechComparison.sheafIncl J) n)).obj F).obj (op U) :=
   (Stacks.Cohomology.HigherDirectImagePresheaf.rightDerivedPlusNatIsoOfIso
       (cechCohomologyZeroFunctorIso J U E hE) n).app F ≪≫
     ((Stacks.Cohomology.HigherDirectImagePresheaf.rightDerivedPlusPostcomposeIso
@@ -334,7 +334,7 @@ presheaves is `H^n(U, F)`; this is the objectwise half of Stacks 03AY, evaluated
 @[sga "4 IV 4.8" "for every U", sga "4 V 2.4.2" "(X), special case"]
 public noncomputable def rightDerivedPlus_sheafIncl_obj_obj_iso (n : ℕ)
     (F : Sheaf J AddCommGrpCat.{u}) :
-    (((Stacks.CechComparison.sheafIncl J).rightDerivedPlus (n : ℤ)).obj F).obj (op U) ≅
+    (((CategoryTheory.Functor.rightDerivedPlus (Stacks.CechComparison.sheafIncl J) (n : ℤ))).obj F).obj (op U) ≅
       (F.cohomologyPresheaf n).obj (op U) :=
   (sectionsFunctor U).mapIso
     (Stacks.CechComparison.rightDerivedPlus_sheafToPresheaf_obj_iso_cohomologyPresheaf J F n)
@@ -343,8 +343,8 @@ public noncomputable def rightDerivedPlus_sheafIncl_obj_obj_iso (n : ℕ)
 `Ȟ⁰(𝒰, -) ∘ i` at an abelian sheaf `F` is the sheaf cohomology `H^n(U, F)`, for `n : ℕ`. -/
 public noncomputable def rightDerivedPlus_cechZero_obj_iso_cohomologyPresheaf
     (hE : E.sieve₀ ∈ J U) (n : ℕ) (F : Sheaf J AddCommGrpCat.{u}) :
-    ((Stacks.CechComparison.sheafIncl J ⋙
-        Stacks.CechComparison.cechZeroFunctor E).rightDerivedPlus (n : ℤ)).obj F ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (Stacks.CechComparison.sheafIncl J ⋙
+        Stacks.CechComparison.cechZeroFunctor E) (n : ℤ))).obj F ≅
       (F.cohomologyPresheaf n).obj (op U) :=
   rightDerivedPlus_cechZero_obj_iso J U E hE (n : ℤ) F ≪≫
     rightDerivedPlus_sheafIncl_obj_obj_iso J U n F
@@ -371,8 +371,8 @@ public theorem exists_cechToCohomology_spectralSequence_cohomologyAbutment
     ∃ S : CohomologicalSpectralSequence AddCommGrpCat.{u} 0,
       (∀ p q : ℕ, Nonempty ((S.page 2 zero_le_two).X ((p : ℤ), (q : ℤ)) ≅
         cechCohomology E (F.cohomologyPresheaf q) p)) ∧
-      SpectralSequence.AbutsTo S (fun n ↦
-        (((Stacks.CechComparison.sheafIncl J).rightDerivedPlus n).obj F).obj (op U)) := by
+      CategoryTheory.SpectralSequence.AbutsTo S (fun n ↦
+        (((CategoryTheory.Functor.rightDerivedPlus (Stacks.CechComparison.sheafIncl J) n)).obj F).obj (op U)) := by
   obtain ⟨S, hE₂, habuts⟩ :=
     Stacks.CechComparison.exists_cechToCohomology_spectralSequence_pageTwo J E F
   exact ⟨S, hE₂, habuts.of_iso (fun n ↦ rightDerivedPlus_cechZero_obj_iso J U E hE n F)⟩
@@ -406,7 +406,7 @@ public theorem exists_cechToCohomology_spectralSequence_sheafCohomologyAbutment
       (∀ p q : ℕ, Nonempty ((S.page 2 zero_le_two).X ((p : ℤ), (q : ℤ)) ≅
         cechCohomology E (F.cohomologyPresheaf q) p)) ∧
       (∀ n : ℕ, Nonempty (H (n : ℤ) ≅ (F.cohomologyPresheaf n).obj (op U))) ∧
-      SpectralSequence.AbutsTo S H := by
+      CategoryTheory.SpectralSequence.AbutsTo S H := by
   obtain ⟨S, hE₂, habuts⟩ :=
     exists_cechToCohomology_spectralSequence_cohomologyAbutment J U E hE F
   exact ⟨S, _, hE₂, fun n ↦ ⟨rightDerivedPlus_sheafIncl_obj_obj_iso J U n F⟩, habuts⟩

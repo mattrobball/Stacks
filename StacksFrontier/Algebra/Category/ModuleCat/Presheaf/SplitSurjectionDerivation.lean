@@ -55,6 +55,7 @@ split — and hands in the composite; the semilinearity hypothesis `κ_smul` is 
 where it holds, namely at sections of the kernel.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -62,6 +63,7 @@ open CategoryTheory
 universe w v u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R₀ A Q : Cᵒᵖ ⥤ CommRingCat.{w}}
   (π : A ⟶ Q) (sec : Q ⟶ A)
@@ -175,3 +177,4 @@ theorem splitSurjectionDerivation_d (hsec : sec ≫ π = 𝟙 Q) (ψ : R₀ ⟶ 
 end PresheafOfModules
 
 end
+end Stacks

@@ -35,17 +35,19 @@ Stacks 0H0Z itself, for both the lisse-étale and the flat-fppf site and with no
 * [Stacks Project, Tag 07AS](https://stacks.math.columbia.edu/tag/07AS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Restriction to the flat-fppf site carries the constant sheaf `ℤ` to the constant sheaf
@@ -68,3 +70,4 @@ def restriction_constantSheafIso :
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

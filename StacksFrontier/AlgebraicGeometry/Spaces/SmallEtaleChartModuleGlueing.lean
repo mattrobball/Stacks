@@ -224,15 +224,17 @@ a quasi-inverse datum, and the identification of
 * [Stacks Project, Tag 03LV](https://stacks.math.columbia.edu/tag/03LV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The chartwise pullbacks of modules -/
@@ -454,7 +456,7 @@ theorem chartModuleRestrictionComp_cocycle_app (F : Modules.{u, u} B S hS X.obj 
       (chartModuleInverseImageComp B S hS X f g).hom.app
           ((chartModuleRestriction B S hS X U).obj F) ≫
         ((chartModuleRestrictionComp B S hS X (g ≫ f)).app F).hom :=
-  Functor.cocycle_app_of_iso (chartModuleRestrictionComp B S hS X f)
+  CategoryTheory.Functor.cocycle_app_of_iso (chartModuleRestrictionComp B S hS X f)
     (chartModuleInverseImageComp B S hS X f g) (chartModuleRestrictionComp B S hS X g)
     (chartModuleRestrictionComp B S hS X (g ≫ f))
     (chartModuleRestrictionComp_cocycle B S hS X f g) F
@@ -524,7 +526,7 @@ theorem chartModuleRestrictionTransitions_cocycle (F : Modules.{u, u} B S hS X.o
       chartModuleInverseImageCompApp B S hS X f g
           ((chartModuleRestriction B S hS X U).obj F) ≫
         (chartModuleRestrictionTransitions B S hS X F (g ≫ f)).hom :=
-  Functor.cocycle_app_of_iso_of_eq (chartModuleRestrictionComp B S hS X f)
+  CategoryTheory.Functor.cocycle_app_of_iso_of_eq (chartModuleRestrictionComp B S hS X f)
     (chartModuleInverseImageComp B S hS X f g) (chartModuleRestrictionComp B S hS X g)
     (chartModuleRestrictionComp B S hS X (g ≫ f))
     (chartModuleRestrictionComp_cocycle B S hS X f g) F
@@ -558,7 +560,7 @@ theorem isChartModuleCocycle_chartModuleRestrictionTransitionFamily
     IsChartModuleCocycle B S hS X (chartModuleRestrictionFamily B S hS X F)
       (chartModuleRestrictionTransitionFamily B S hS X F) := by
   intro W V U f g
-  refine Functor.map_comp_eq_comp_of_heq (chartModuleInverseImage B S hS X g) ?_ ?_ ?_ ?_
+  refine CategoryTheory.Functor.map_comp_eq_comp_of_heq (chartModuleInverseImage B S hS X g) ?_ ?_ ?_ ?_
     _ _ _ _ (chartModuleRestrictionTransitions B S hS X F f).hom
     (chartModuleRestrictionTransitions B S hS X F g).hom
     (chartModuleInverseImageCompApp B S hS X f g
@@ -621,3 +623,4 @@ theorem chartModuleGlueingFunctor_map_app {F G : Modules.{u, u} B S hS X.obj X.p
 end AlgebraicGeometry.Space
 
 end
+end Stacks

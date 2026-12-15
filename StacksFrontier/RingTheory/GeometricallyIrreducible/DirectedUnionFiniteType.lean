@@ -25,9 +25,11 @@ geometrically irreducible finite type `k`-algebras.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Algebra.IsGeometricallyIrreducible
+open scoped _root_.Algebra
 
 variable {k S : Type u} [Field k] [CommRing S] [Algebra k S]
 
@@ -49,3 +51,4 @@ theorem exists_directed_fg_subalgebras (hS : Algebra.IsGeometricallyIrreducible 
   · exact isGeometricallyIrreducible_of_subalgebra k S hS A.val
 
 end Algebra.IsGeometricallyIrreducible
+end Stacks

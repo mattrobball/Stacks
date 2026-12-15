@@ -61,7 +61,7 @@ universe v u w
 namespace Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
-  (A : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w))
+  (A : Sheaf J CommRingCat.{w}) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
 
 /-- Restriction in `A(-)[E(-)]` sends the coefficient `C r` to the coefficient `C` of the
 restriction of `r`. -/

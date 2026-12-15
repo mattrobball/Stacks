@@ -76,15 +76,17 @@ either way.
 * [Stacks Project, Tag 0D01](https://stacks.math.columbia.edu/tag/0D01)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Z X Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (z : Z ⟶ Q) (x : X ⟶ Q)
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X)
     (hQ : IsAlgebraicSpace B S hS Q)
@@ -118,7 +120,7 @@ theorem hasHilbertModelsOver_of_isAlgebraicSpace : HasHilbertModelsOver hQ := by
   exact exists_hilbertPresheafModel_isAlgebraicSpace (structureSheafQuotSituation f hfp) f hfp
     hsep N hN
     (N.isLocallyOfFinitePresentation_toBase hN
-      (show (structureSheafModule B S hS W).IsFinitePresentationOnSite from
+      (show (SheafOfModules.IsFinitePresentationOnSite (structureSheafModule B S hS W)) from
         SheafOfModules.isFinitePresentationOnSite_unit)) e he
 
 /-- The ambient space `Z ×_Q X` of the graph construction is of finite presentation over `Q` when
@@ -231,3 +233,4 @@ theorem isLocallyOfFinitePresentation_relativeHomProjection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

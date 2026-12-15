@@ -102,21 +102,21 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
   [K.HasTotal (ComplexShape.up ℤ)]
 
 /-- The step subobjects of the second filtration are the images of the filtration maps. -/
-private lemma stepSubobject₂_eq :
-    stepSubobject K (fun (_ : ℤ) j => j) = fun p n =>
-      Subobject.mk (((K.totalFiltration₂.filtration.ι.app (op p)).f n)) :=
-  funext₂ fun p n => stepSubobject_eq K _ (fun _ _ => le_rfl) (fun _ _ => by omega) p n
+private lemma _root_.Stacks.HomologicalComplex₂.stepSubobject₂_eq :
+    Stacks.HomologicalComplex₂.stepSubobject K (fun (_ : ℤ) j => j) = fun p n =>
+      Subobject.mk ((((Stacks.HomologicalComplex₂.totalFiltration₂ K).filtration.ι.app (op p)).f n)) :=
+  funext₂ fun p n => Stacks.HomologicalComplex₂.stepSubobject_eq K _ (fun _ _ => le_rfl) (fun _ _ => by omega) p n
 
 /-- **The second spectral sequence of a double complex is the spectral sequence of a filtered
 complex**, namely of the total complex filtered by the second coordinate.  This is what makes the
 convergence identification `E_∞^{p,q} ≅ gr^pH^{p+q}` of
 `CochainComplex.Filtered.canonicalPageInfinityIsoGr` available to it. -/
-lemma spectralSequence₂_eq_filteredSpectralSequence :
-    spectralSequence₂ K = CochainComplex.filteredSpectralSequence K.totalFiltration₂ :=
-  spectralSequence_congr
-    (stepSubobject₂_eq K)
-    (antitone_stepSubobject₂ K)
-    (CochainComplex.filtrationSubobject_antitone K.totalFiltration₂)
+lemma _root_.Stacks.HomologicalComplex₂.spectralSequence₂_eq_filteredSpectralSequence :
+    Stacks.HomologicalComplex₂.spectralSequence₂ K = Stacks.CochainComplex.filteredSpectralSequence (Stacks.HomologicalComplex₂.totalFiltration₂ K) :=
+  Stacks.HomologicalComplex₂.spectralSequence_congr
+    (Stacks.HomologicalComplex₂.stepSubobject₂_eq K)
+    (Stacks.HomologicalComplex₂.antitone_stepSubobject₂ K)
+    (Stacks.CochainComplex.filtrationSubobject_antitone (Stacks.HomologicalComplex₂.totalFiltration₂ K))
 
 /-- **The second spectral sequence of a double complex is the spectral sequence of the total
 complex filtered by the second coordinate, naturally in the double complex.**
@@ -129,25 +129,25 @@ underlying morphism of `totalFiltrationMap` is `Tot(φ)` by
 `Stacks.Cohomology.CechSpectral.totalFiltrationMap_hom` -- differing only in the presentation of
 the two filtrations, so this is
 `FilteredComplexSpectralSequence.spectralSequenceMap_filtration_congr` at `stepSubobject_eq`. -/
-theorem spectralSequenceMap₂_eqToHom
+theorem _root_.Stacks.HomologicalComplex₂.spectralSequenceMap₂_eqToHom
     {K L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
     [K.HasTotal (ComplexShape.up ℤ)] [L.HasTotal (ComplexShape.up ℤ)] (φ : K ⟶ L) :
-    spectralSequenceMap₂ φ ≫ eqToHom (spectralSequence₂_eq_filteredSpectralSequence L) =
-      eqToHom (spectralSequence₂_eq_filteredSpectralSequence K) ≫
-        CochainComplex.filteredSpectralSequenceMap
+    Stacks.HomologicalComplex₂.spectralSequenceMap₂ φ ≫ eqToHom (Stacks.HomologicalComplex₂.spectralSequence₂_eq_filteredSpectralSequence L) =
+      eqToHom (Stacks.HomologicalComplex₂.spectralSequence₂_eq_filteredSpectralSequence K) ≫
+        Stacks.CochainComplex.filteredSpectralSequenceMap
           (Stacks.Cohomology.CechSpectral.totalFiltrationMap
             (fun (_ : ℤ) j => j) (fun _ _ => le_rfl) (fun _ _ => by omega) φ) :=
-  FilteredComplexSpectralSequence.spectralSequenceMap_filtration_congr _
-    (stepSubobject₂_eq K) (stepSubobject₂_eq L) _ _ _ _ _ _
+  Stacks.FilteredComplexSpectralSequence.spectralSequenceMap_filtration_congr _
+    (Stacks.HomologicalComplex₂.stepSubobject₂_eq K) (Stacks.HomologicalComplex₂.stepSubobject₂_eq L) _ _ _ _ _ _
 
 /-- **A projector onto the summands with `p ≤ j` is the identity** as soon as the summands it
 omits are zero.  The summands it keeps it fixes, and on a summand it omits both sides are maps out
 of a zero object. -/
-lemma totalProjector_eq_id_of_isZero (p : ℤ)
+lemma _root_.Stacks.HomologicalComplex₂.totalProjector_eq_id_of_isZero (p : ℤ)
     (hz : ∀ i j : ℤ, j < p → IsZero ((K.X i).X j)) (n : ℤ) :
-    K.totalProjector (fun (_ : ℤ) j => p ≤ j) n = 𝟙 _ := by
+    (Stacks.HomologicalComplex₂.totalProjector K (fun (_ : ℤ) j => p ≤ j) n) = 𝟙 _ := by
   refine total.hom_ext _ fun i j hij => ?_
-  rw [ι_totalProjector, Category.comp_id]
+  rw [Stacks.HomologicalComplex₂.ι_totalProjector, Category.comp_id]
   split_ifs with h
   · rfl
   · exact ((hz i j (by omega)).eq_of_src _ _).symm
@@ -155,12 +155,12 @@ lemma totalProjector_eq_id_of_isZero (p : ℤ)
 /-- **A projector onto the summands with `p ≤ j` in total degree `n < p` is zero** as soon as the
 double complex vanishes in negative outer degree: a surviving summand has `i = n - j ≤ n - p < 0`,
 so it is zero. -/
-lemma totalProjector_eq_zero_of_isZero (hz : ∀ i j : ℤ, i < 0 → IsZero ((K.X i).X j)) (p n : ℤ)
+lemma _root_.Stacks.HomologicalComplex₂.totalProjector_eq_zero_of_isZero (hz : ∀ i j : ℤ, i < 0 → IsZero ((K.X i).X j)) (p n : ℤ)
     (hnp : n < p) :
-    K.totalProjector (fun (_ : ℤ) j => p ≤ j) n = 0 := by
+    (Stacks.HomologicalComplex₂.totalProjector K (fun (_ : ℤ) j => p ≤ j) n) = 0 := by
   refine total.hom_ext _ fun i j hij => ?_
   have hij' : i + j = n := hij
-  rw [ι_totalProjector, comp_zero]
+  rw [Stacks.HomologicalComplex₂.ι_totalProjector, comp_zero]
   split_ifs with h
   · exact (hz i j (by omega)).eq_of_src _ _
   · rfl
@@ -172,13 +172,13 @@ degree then the zeroth step `F_{II}^0 Tot^n = ⨁_{i + j = n, j ≥ 0} K^{i,j}` 
 This is the hypothesis of that name in
 `Stacks.Cohomology.Leray.FunctorialFirstQuadrantAbutsTo.ofFunctorialFilteredComplex` and in
 `CochainComplex.Filtered.functorialFirstQuadrantAbutment`. -/
-lemma isIso_totalFiltration₂_ι_f (hz : ∀ i j : ℤ, j < 0 → IsZero ((K.X i).X j)) (n : ℤ) :
-    IsIso ((K.totalFiltration₂.filtration.ι.app (op (0 : ℤ))).f n) := by
-  change IsIso (imageSubobject (K.totalProjector (fun (_ : ℤ) j => (0 : ℤ) ≤ j) n)).arrow
-  have : Epi (K.totalProjector (fun (_ : ℤ) j => (0 : ℤ) ≤ j) n) := by
-    rw [totalProjector_eq_id_of_isZero K 0 hz n]; infer_instance
+lemma _root_.Stacks.HomologicalComplex₂.isIso_totalFiltration₂_ι_f (hz : ∀ i j : ℤ, j < 0 → IsZero ((K.X i).X j)) (n : ℤ) :
+    IsIso (((Stacks.HomologicalComplex₂.totalFiltration₂ K).filtration.ι.app (op (0 : ℤ))).f n) := by
+  change IsIso (imageSubobject ((Stacks.HomologicalComplex₂.totalProjector K (fun (_ : ℤ) j => (0 : ℤ) ≤ j) n))).arrow
+  have : Epi ((Stacks.HomologicalComplex₂.totalProjector K (fun (_ : ℤ) j => (0 : ℤ) ≤ j) n)) := by
+    rw [Stacks.HomologicalComplex₂.totalProjector_eq_id_of_isZero K 0 hz n]; infer_instance
   have := epi_of_epi_fac (imageSubobject_arrow_comp
-    (K.totalProjector (fun (_ : ℤ) j => (0 : ℤ) ≤ j) n))
+    ((Stacks.HomologicalComplex₂.totalProjector K (fun (_ : ℤ) j => (0 : ℤ) ≤ j) n)))
   exact isIso_of_mono_of_epi _
 
 /-- **`hbot` for the second total filtration.**  If the double complex vanishes in negative outer
@@ -187,11 +187,11 @@ degree then the step `F_{II}^p Tot^n` is zero in every total degree `n < p`.
 This is the hypothesis of that name in
 `Stacks.Cohomology.Leray.FunctorialFirstQuadrantAbutsTo.ofFunctorialFilteredComplex` and in
 `CochainComplex.Filtered.functorialFirstQuadrantAbutment`. -/
-lemma isZero_totalFiltration₂_obj_X (hz : ∀ i j : ℤ, i < 0 → IsZero ((K.X i).X j)) (p n : ℤ)
+lemma _root_.Stacks.HomologicalComplex₂.isZero_totalFiltration₂_obj_X (hz : ∀ i j : ℤ, i < 0 → IsZero ((K.X i).X j)) (p n : ℤ)
     (hnp : n < p) :
-    IsZero ((K.totalFiltration₂.filtration.obj (op p)).X n) := by
-  change IsZero ((imageSubobject (K.totalProjector (fun (_ : ℤ) j => p ≤ j) n) : C))
-  rw [totalProjector_eq_zero_of_isZero K hz p n hnp, imageSubobject_zero]
+    IsZero (((Stacks.HomologicalComplex₂.totalFiltration₂ K).filtration.obj (op p)).X n) := by
+  change IsZero ((imageSubobject ((Stacks.HomologicalComplex₂.totalProjector K (fun (_ : ℤ) j => p ≤ j) n)) : C))
+  rw [Stacks.HomologicalComplex₂.totalProjector_eq_zero_of_isZero K hz p n hnp, imageSubobject_zero]
   exact IsZero.of_iso (isZero_zero C) Subobject.botCoeIsoZero
 
 end HomologicalComplex₂
@@ -232,7 +232,7 @@ variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u r v w}
 /-- **`htop` for the Čech double complex of a sheaf of modules**: the zeroth step of the
 filtration of `Tot(K^{•,•}(F))` by the Čech degree is the whole total complex. -/
 lemma isIso_cechDouble_totalFiltration₂_ι_f (F : SheafOfModules.{max u r v w} O) (n : ℤ) :
-    IsIso (((cechDouble.{u, r, v, w} O 𝒰 F).totalFiltration₂.filtration.ι.app
+    IsIso (((HomologicalComplex₂.totalFiltration₂ (cechDouble.{u, r, v, w} O 𝒰 F)).filtration.ι.app
       (op (0 : ℤ))).f n) :=
   HomologicalComplex₂.isIso_totalFiltration₂_ι_f _
     (fun i j hj => isZero_cechDoubleFunctor_X_X.{u, r, v, w} O 𝒰 _ i j (Or.inr hj)) n
@@ -241,7 +241,7 @@ lemma isIso_cechDouble_totalFiltration₂_ι_f (F : SheafOfModules.{max u r v w}
 filtration of `Tot(K^{•,•}(F))` by the Čech degree vanishes in total degrees below `p`. -/
 lemma isZero_cechDouble_totalFiltration₂_obj_X (F : SheafOfModules.{max u r v w} O) (p n : ℤ)
     (hnp : n < p) :
-    IsZero (((cechDouble.{u, r, v, w} O 𝒰 F).totalFiltration₂.filtration.obj (op p)).X n) :=
+    IsZero (((HomologicalComplex₂.totalFiltration₂ (cechDouble.{u, r, v, w} O 𝒰 F)).filtration.obj (op p)).X n) :=
   HomologicalComplex₂.isZero_totalFiltration₂_obj_X _
     (fun i j hi => isZero_cechDoubleFunctor_X_X.{u, r, v, w} O 𝒰 _ i j (Or.inl hi)) p n hnp
 

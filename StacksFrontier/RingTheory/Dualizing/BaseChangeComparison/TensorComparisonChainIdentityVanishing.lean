@@ -19,9 +19,10 @@ is one of the pieces of the chain-level identity behind [Stacks, Tag 0E2A].
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -54,3 +55,4 @@ theorem mapBifunctorMap_f_ι_tmul_eq_zero_of_single.{u₁, w₁} {S : Type u₁}
 end Dualizing
 
 end
+end Stacks

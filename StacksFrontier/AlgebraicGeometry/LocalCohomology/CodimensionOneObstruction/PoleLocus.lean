@@ -178,7 +178,7 @@ avoiding `z`. Then every open `W` containing the generic point contains `S ⊓ D
 `g : Γ(X, V₀)` with `z ∈ D(g)`.
 
 This is the first paragraph of [Stacks, Tag 0AWC] in geometric form. -/
-theorem exists_basicOpen_inter_le {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+theorem exists_basicOpen_inter_le {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     {V₀ : X.Opens} (hV₀ : IsAffineOpen V₀) {z : X} (hz : z ∈ V₀)
     (hdim : ringKrullDim (X.presheaf.stalk z) ≤ 1) {S W : X.Opens} (hzS : z ∉ S)
     (hW : genericPoint X ∈ W) :

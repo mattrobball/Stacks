@@ -115,7 +115,7 @@ open Stacks.Sheaves.ToposPullback
 
 namespace Stacks.CategoryTheory
 
-open _root_.CategoryTheory
+open _root_.CategoryTheory _root_.Stacks.CategoryTheory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
@@ -166,44 +166,44 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The structure map at the spelling of the morphism of topoi -/
 
-variable {X Y Z : AlgebraicSpaces B S hS}
+variable {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The structure map of Stacks 03G8 on sheaves of sets**, with its target spelled as the
 direct image of the morphism of small étale topoi of Stacks 03G2 part (3).  This is
 `AlgebraicGeometry.Space.structureSharpSet`; only the spelling of the direct image differs, and
 the two spellings are the same functor.  See the implementation notes for why the respelling is
 a declaration of its own. -/
-noncomputable def structureSharpPush (f : X ⟶ Y) :
-    structureSetSheaf B S hS Y ⟶
-      (smallToposMorphismTypeU B S hS f).pushforward.obj (structureSetSheaf B S hS X) :=
-  structureSharpSet B S hS f
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.structureSharpPush (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y ⟶
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.obj (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) :=
+  Stacks.AlgebraicGeometry.Space.structureSharpSet B S hS f
 
 /-- `AlgebraicGeometry.Space.structureSharpPush` is the structure map on sheaves of sets. -/
-theorem structureSharpPush_eq (f : X ⟶ Y) :
-    structureSharpPush B S hS f = structureSharpSet B S hS f :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpPush_eq (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS f = Stacks.AlgebraicGeometry.Space.structureSharpSet B S hS f :=
   rfl
 
 /-- **Stacks 03G8, compatibility with composition**, at the spelling of
 `AlgebraicGeometry.Space.structureSharpPush`. -/
-theorem structureSharpPush_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
-    structureSharpPush B S hS g ≫
-        (smallToposMorphismTypeU B S hS g).pushforward.map (structureSharpPush B S hS f) ≫
-        (smallToposMorphismTypeU_comp B S hS f g).hom.app (structureSetSheaf B S hS X) =
-      structureSharpPush B S hS (f ≫ g) :=
-  structureSharpSet_comp B S hS f g
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpPush_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
+    Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS g ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS g).pushforward.map (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS f) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS f g).hom.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) =
+      Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (f ≫ g) :=
+  Stacks.AlgebraicGeometry.Space.structureSharpSet_comp B S hS f g
 
 /-- **The structure map is transported along an equality of morphisms by the induced
 `eqToHom`.**  The two morphisms are variables, so the equality can be substituted; this is the
 form in which the hypothesis `i ≫ a' = i ≫ b'` of a pair of lifts is used. -/
-theorem structureSharpPush_comp_eqToIso_hom_app {k₁ k₂ : X ⟶ Y} (e : k₁ = k₂) :
-    structureSharpPush B S hS k₁ ≫
-        (eqToIso (congrArg (fun k => (smallToposMorphismTypeU B S hS k).pushforward)
-          e)).hom.app (structureSetSheaf B S hS X) =
-      structureSharpPush B S hS k₂ := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpPush_comp_eqToIso_hom_app {k₁ k₂ : X ⟶ Y} (e : k₁ = k₂) :
+    Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS k₁ ≫
+        (eqToIso (congrArg (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward)
+          e)).hom.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) =
+      Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS k₂ := by
   subst e
   exact Category.comp_id _
 
@@ -211,20 +211,20 @@ theorem structureSharpPush_comp_eqToIso_hom_app {k₁ k₂ : X ⟶ Y} (e : k₁ 
 
 section Restrict
 
-variable {X' Y' : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
-  (hG : IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
-  (h : IsThickening.inclusion B S hS hG ≫ a' = IsThickening.inclusion B S hS hG ≫ b')
+variable {X' Y' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
+  (hG : Stacks.AlgebraicGeometry.Space.IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
+  (h : Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ a' = Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ b')
 
 /-- **The comparison of the two composites with the direct image of the inclusion is the two
 composition isomorphisms of Stacks 03G2 part (3) with the transport along the hypothesis
 between them.**  This is the definition of
 `AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq`, stated so that it can be
 substituted into the generic bookkeeping lemma. -/
-theorem smallEtaleCompPushforwardIsoOfRestrictEq_eq :
-    smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h =
-      smallToposMorphismTypeU_comp B S hS (IsThickening.inclusion B S hS hG) a' ≪≫
-        eqToIso (congrArg (fun k => (smallToposMorphismTypeU B S hS k).pushforward) h) ≪≫
-        (smallToposMorphismTypeU_comp B S hS (IsThickening.inclusion B S hS hG) b').symm :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq_eq :
+    Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h =
+      Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) a' ≪≫
+        eqToIso (congrArg (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward) h) ≪≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) b').symm :=
   rfl
 
 /-- **The two structure maps of two lifts agree after the structure map of the thickening**, at
@@ -235,53 +235,53 @@ direct image along `b'` of `i^♯ : 𝒪_{X'} ⟶ i_*𝒪_X`.
 
 Both sides are the structure map of `i ≫ a' = i ≫ b'`, read backwards through the composition
 isomorphism of Stacks 03G2 part (3). -/
-theorem structureSharpPush_comp_smallEtalePushforwardIsoOfRestrictEq :
-    structureSharpPush B S hS a' ≫
-        (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-          (structureSetSheaf B S hS X') ≫
-        (smallToposMorphismTypeU B S hS b').pushforward.map
-          (structureSharpPush B S hS (IsThickening.inclusion B S hS hG)) =
-      structureSharpPush B S hS b' ≫
-        (smallToposMorphismTypeU B S hS b').pushforward.map
-          (structureSharpPush B S hS (IsThickening.inclusion B S hS hG)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpPush_comp_smallEtalePushforwardIsoOfRestrictEq :
+    Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS a' ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+          (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X') ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').pushforward.map
+          (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)) =
+      Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS b' ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').pushforward.map
+          (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)) :=
   Stacks.CategoryTheory.comp_natIso_app_comp_map_eq
-    (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
-    (smallToposMorphismTypeU_comp B S hS (IsThickening.inclusion B S hS hG) a')
-    (smallToposMorphismTypeU_comp B S hS (IsThickening.inclusion B S hS hG) b')
-    (eqToIso (congrArg (fun k => (smallToposMorphismTypeU B S hS k).pushforward) h))
-    (smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h)
-    (smallEtaleCompPushforwardIsoOfRestrictEq_eq B S hS hG a' b' h)
-    (structureSharpPush B S hS (IsThickening.inclusion B S hS hG))
-    (structureSharpPush B S hS a') (structureSharpPush B S hS b')
-    (structureSharpPush B S hS (IsThickening.inclusion B S hS hG ≫ a'))
-    (structureSharpPush B S hS (IsThickening.inclusion B S hS hG ≫ b'))
-    (smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward B S hS hG a' b' h _)
-    (structureSharpPush_comp B S hS (IsThickening.inclusion B S hS hG) a')
-    (structureSharpPush_comp B S hS (IsThickening.inclusion B S hS hG) b')
-    (structureSharpPush_comp_eqToIso_hom_app B S hS h)
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) a')
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) b')
+    (eqToIso (congrArg (fun k => (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS k).pushforward) h))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleCompPushforwardIsoOfRestrictEq_eq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG))
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS a') (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS b')
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ a'))
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG ≫ b'))
+    (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq_hom_app_pushforward B S hS hG a' b' h _)
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) a')
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush_comp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG) b')
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush_comp_eqToIso_hom_app B S hS h)
 
 /-- The underlying morphism of sheaves of sets of
 `AlgebraicGeometry.Space.structureSharpOfRestrictEq` is the structure map of `a'` followed by
 the comparison of the two direct images of sheaves of sets. -/
-theorem forget_structureSharpOfRestrictEq :
-    (sheafCompose (SmallEtale.topology B S hS Y'.obj) (forget RingCat.{u})).map
-        (structureSharpOfRestrictEq B S hS hG a' b' h) =
-      structureSharpPush B S hS a' ≫
-        (smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
-          (structureSetSheaf B S hS X') :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.forget_structureSharpOfRestrictEq :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj) (forget RingCat.{u})).map
+        (Stacks.AlgebraicGeometry.Space.structureSharpOfRestrictEq B S hS hG a' b' h) =
+      Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS a' ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h).hom.app
+          (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X') :=
   (Functor.map_comp _ _ _).trans
-    (congrArg (fun m => structureSharpPush B S hS a' ≫ m)
-      (forget_structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h))
+    (congrArg (fun m => Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS a' ≫ m)
+      (Stacks.AlgebraicGeometry.Space.forget_structureRingSheafDirectImageIsoOfRestrictEq B S hS hG a' b' h))
 
 /-- The underlying morphism of sheaves of sets of the direct image along `b'` of the structure
 map of the inclusion is the direct image of its own underlying morphism of sheaves of sets. -/
-theorem forget_pullbackRingSheafMap_structureSharp_inclusion :
-    (sheafCompose (SmallEtale.topology B S hS Y'.obj) (forget RingCat.{u})).map
-        (pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS Y'.obj)
-          (smallEtaleDirectImage B S hS b')
-          (structureSharp B S hS (IsThickening.inclusion B S hS hG))) =
-      (smallToposMorphismTypeU B S hS b').pushforward.map
-        (structureSharpPush B S hS (IsThickening.inclusion B S hS hG)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.forget_pullbackRingSheafMap_structureSharp_inclusion :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj) (forget RingCat.{u})).map
+        (pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS b')
+          (Stacks.AlgebraicGeometry.Space.structureSharp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG))) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS b').pushforward.map
+        (Stacks.AlgebraicGeometry.Space.structureSharpPush B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)) :=
   ringSheafMap_pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} _ _ _
 
 /-- **The two structure maps of two lifts agree after the structure map of the thickening**, for
@@ -293,22 +293,22 @@ defining ideal of the thickening.
 It is the set-level statement with the ring operations carried along: the forgetful functor on
 sheaves of rings is faithful, and both the comparison and the direct image of a homomorphism are
 known on underlying sheaves of sets. -/
-theorem structureSharpOfRestrictEq_comp_pushforward_structureSharp :
-    structureSharpOfRestrictEq B S hS hG a' b' h ≫
-        pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS Y'.obj)
-          (smallEtaleDirectImage B S hS b')
-          (structureSharp B S hS (IsThickening.inclusion B S hS hG)) =
-      structureSharp B S hS b' ≫
-        pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (SmallEtale.topology B S hS Y'.obj)
-          (smallEtaleDirectImage B S hS b')
-          (structureSharp B S hS (IsThickening.inclusion B S hS hG)) := by
-  refine (sheafCompose (SmallEtale.topology B S hS Y'.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpOfRestrictEq_comp_pushforward_structureSharp :
+    Stacks.AlgebraicGeometry.Space.structureSharpOfRestrictEq B S hS hG a' b' h ≫
+        pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS b')
+          (Stacks.AlgebraicGeometry.Space.structureSharp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)) =
+      Stacks.AlgebraicGeometry.Space.structureSharp B S hS b' ≫
+        pullbackRingSheafMap.{u, u, u, u + 1, u, u + 1} (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS b')
+          (Stacks.AlgebraicGeometry.Space.structureSharp B S hS (Stacks.AlgebraicGeometry.Space.IsThickening.inclusion B S hS hG)) := by
+  refine (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y'.obj)
     (forget RingCat.{u})).map_injective ?_
   refine ((Functor.map_comp _ _ _).trans ?_).trans (Functor.map_comp _ _ _).symm
-  rw [forget_pullbackRingSheafMap_structureSharp_inclusion B S hS hG b',
-    forget_structureSharpOfRestrictEq B S hS hG a' b' h]
+  rw [Stacks.AlgebraicGeometry.Space.forget_pullbackRingSheafMap_structureSharp_inclusion B S hS hG b',
+    Stacks.AlgebraicGeometry.Space.forget_structureSharpOfRestrictEq B S hS hG a' b' h]
   exact (Category.assoc _ _ _).trans
-    (structureSharpPush_comp_smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
+    (Stacks.AlgebraicGeometry.Space.structureSharpPush_comp_smallEtalePushforwardIsoOfRestrictEq B S hS hG a' b' h)
 
 end Restrict
 

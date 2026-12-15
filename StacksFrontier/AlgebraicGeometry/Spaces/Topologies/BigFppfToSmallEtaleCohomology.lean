@@ -48,18 +48,20 @@ sheaf and the constant sheaf are both left adjoint to `Γ_fppf`.
 * [Stacks Project, Tag 08J6](https://stacks.math.columbia.edu/tag/08J6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
 
 /-- Global sections on the small étale site of `X`: sections over its final object. -/
@@ -118,16 +120,16 @@ def fppfDerivedGlobalSectionsIso :
   haveI : (fppfToSmallEtaleAbelianPushforward T E h X).PreservesInjectiveObjects :=
     Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
       (fppfToSmallEtaleAbelianAdjunction T E h X)
-  Functor.rightDerivedFunctorPlusNatIso (fppfGlobalSectionsIso T E h X) ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _ fun _ _ ↦
-      Functor.rightAcyclic_of_injective _ _
+  CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (fppfGlobalSectionsIso T E h X) ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _ fun _ _ ↦
+      CategoryTheory.Functor.rightAcyclic_of_injective _ _
 
 /-- **The canonical map `RΓ(X_étale, K) ⟶ RΓ_fppf(X, a_X⁻¹K)`**: the unit `K ⟶ Ra_{X,*}a_X⁻¹K`
 followed by `RΓ_étale ∘ Ra_{X,*} = RΓ_fppf` (Stacks 08J6). -/
 def etaleToFppfDerivedGlobalSections :
     (etaleGlobalSections T E h X).rightDerivedFunctorPlus ⟶
-      (CategoryTheory.Sites.abelianInverseImage
-        (fppfToSmallEtaleMorphism T E h X)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+        (fppfToSmallEtaleMorphism T E h X))) ⋙
         (fppfGlobalSections T X).rightDerivedFunctorPlus :=
   (Functor.leftUnitor _).inv ≫
     Functor.whiskerRight (Stacks.ComparingTopologies.derivedPlusAdjunction
@@ -152,8 +154,8 @@ theorem isIso_etaleToFppfDerivedGlobalSections_of
 map `etaleToFppfDerivedGlobalSections`. -/
 def derivedGlobalSectionsIso_of (hsch : SchemeFppfEtaleHigherVanishing E.fppfSite) :
     (etaleGlobalSections T E h X).rightDerivedFunctorPlus ≅
-      (CategoryTheory.Sites.abelianInverseImage
-        (fppfToSmallEtaleMorphism T E h X)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+        (fppfToSmallEtaleMorphism T E h X))) ⋙
         (fppfGlobalSections T X).rightDerivedFunctorPlus :=
   haveI := isIso_etaleToFppfDerivedGlobalSections_of T E h X hsch
   asIso (etaleToFppfDerivedGlobalSections T E h X)
@@ -173,8 +175,8 @@ theorem isIso_etaleToFppfCohomology_of (hsch : SchemeFppfEtaleHigherVanishing E.
 def etaleCohomologyDerivedIso_of (hsch : SchemeFppfEtaleHigherVanishing E.fppfSite) (q : ℤ) :
     (etaleGlobalSections T E h X).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q ≅
-      (CategoryTheory.Sites.abelianInverseImage
-        (fppfToSmallEtaleMorphism T E h X)).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+        (fppfToSmallEtaleMorphism T E h X))) ⋙
         (fppfGlobalSections T X).rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q :=
   Functor.isoWhiskerRight (derivedGlobalSectionsIso_of T E h X hsch) _ ≪≫
@@ -193,7 +195,7 @@ def etaleCohomologyIso_of (hsch : SchemeFppfEtaleHigherVanishing E.fppfSite)
       ((DerivedCategory.Plus.singleFunctor _ 0).obj F) ≪≫
     (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).mapIso
       ((fppfGlobalSections T X).rightDerivedFunctorPlus.mapIso
-        (Functor.mapDerivedCategoryPlusObjSingleIso _ F)) ≪≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusObjSingleIso _ F)) ≪≫
     CategoryTheory.rightDerivedPlusObjIso _ _ q
 
 /-- **The example of Stacks 0DGH, granted the scheme case**: for an abelian group `A`,
@@ -212,3 +214,4 @@ def etaleCohomologyConstantIso_of (hsch : SchemeFppfEtaleHigherVanishing E.fppfS
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

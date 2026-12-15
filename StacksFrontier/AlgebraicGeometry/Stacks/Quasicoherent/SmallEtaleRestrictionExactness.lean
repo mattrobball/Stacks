@@ -58,13 +58,15 @@ which is already available, and the second is proved here in the same style, thr
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m r
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category* C] {R R' : Cᵒᵖ ⥤ RingCat.{r}} (α : R ⟶ R')
 
@@ -77,12 +79,13 @@ No inequality between the universe of the sections and the universe of the rings
 contrast with `PresheafOfModules.preservesColimitsOfShape_restrictScalars_of_ringUniverse`:
 extension of scalars leaves the universe of the module where it is. -/
 noncomputable instance preservesFiniteLimits_restrictScalars :
-    PreservesFiniteLimits (restrictScalars.{m} α) where
+    PreservesFiniteLimits (PresheafOfModules.restrictScalars.{m} α) where
   preservesFiniteLimits _ _ _ :=
-    ⟨fun {_} => ⟨fun _ {hc} => ⟨evaluationJointlyReflectsLimits _ _ fun X =>
+    ⟨fun {_} => ⟨fun _ {hc} => ⟨PresheafOfModules.evaluationJointlyReflectsLimits _ _ fun X =>
       isLimitOfPreserves (ModuleCat.restrictScalars (α.app X).hom)
-        (isLimitOfPreserves (evaluation R' X) hc)⟩⟩⟩
+        (isLimitOfPreserves (PresheafOfModules.evaluation R' X) hc)⟩⟩⟩
 
 end PresheafOfModules
 
 end
+end Stacks

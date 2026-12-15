@@ -87,21 +87,21 @@ namespace AlgebraicGeometry
 
 /-- A morphism smooth of relative dimension `n` has relative dimension `n` in the sense of
 Stacks 02NJ: the dimension of the fibre through every point of the source is `n`. -/
-theorem relativeDimension_of_smoothOfRelativeDimension {X S : Scheme.{u}} (f : X ⟶ S) (n : ℕ)
-    [SmoothOfRelativeDimension n f] [LocallyOfFiniteType f] : RelativeDimension f n :=
-  relativeDimension_of_open_square (𝟙 X) f f (𝟙 S) (by simp) fun x =>
-    fiberDimensionAt_eq_of_smoothOfRelativeDimension f n x
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_of_smoothOfRelativeDimension {X S : Scheme.{u}} (f : X ⟶ S) (n : ℕ)
+    [SmoothOfRelativeDimension n f] [LocallyOfFiniteType f] : Stacks.AlgebraicGeometry.RelativeDimension f n :=
+  Stacks.AlgebraicGeometry.relativeDimension_of_open_square (𝟙 X) f f (𝟙 S) (by simp) fun x =>
+    Stacks.AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension f n x
 
 /-- Smooth of relative dimension `n` is stable under base change: the first projection
 `X ×_S Y ⟶ X` is smooth of relative dimension `n` when `Y ⟶ S` is. -/
-instance smoothOfRelativeDimension_pullback_fst {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+instance _root_.Stacks.AlgebraicGeometry.smoothOfRelativeDimension_pullback_fst {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (n : ℕ) [SmoothOfRelativeDimension n g] : SmoothOfRelativeDimension n (pullback.fst f g) :=
   (smoothOfRelativeDimension_isStableUnderBaseChange (n := n)).of_isPullback
     (IsPullback.of_hasPullback f g).flip ‹_›
 
 /-- Smooth of relative dimension `n` is stable under base change: the second projection
 `X ×_S Y ⟶ Y` is smooth of relative dimension `n` when `X ⟶ S` is. -/
-instance smoothOfRelativeDimension_pullback_snd {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+instance _root_.Stacks.AlgebraicGeometry.smoothOfRelativeDimension_pullback_snd {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (n : ℕ) [SmoothOfRelativeDimension n f] : SmoothOfRelativeDimension n (pullback.snd f g) :=
   (smoothOfRelativeDimension_isStableUnderBaseChange (n := n)).of_isPullback
     (IsPullback.of_hasPullback f g) ‹_›
@@ -125,7 +125,7 @@ def rationalDegreeEquiv {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType s
 dimension `r`, the rationalisation of `Stacks.Chow.flatPullbackChowOfRelativeDimension`. -/
 def rationalFlatPullback {X' X : Scheme.{u}} (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX']
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (f : X' ⟶ X) [LocallyOfFiniteType f] [Flat f]
-    (hbase : f ≫ sX = sX') (r : ℕ) (hf : RelativeDimension f r) (a : ℤ) :
+    (hbase : f ≫ sX = sX') (r : ℕ) (hf : AlgebraicGeometry.RelativeDimension f r) (a : ℤ) :
     RationalChowGroup C sX a →ₗ[ℚ] RationalChowGroup C sX' (a + r) :=
   LinearMap.baseChange ℚ
     (flatPullbackChowOfRelativeDimension C sX' sX f hbase r hf a).toIntLinearMap
@@ -145,7 +145,7 @@ end Rational
 
 section Intersection
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   {W : Scheme.{u}} (sW : W ⟶ C.S) [LocallyOfFiniteType sW] [Smooth sW] [IsSeparated sW]
 
@@ -195,7 +195,7 @@ end Intersection
 
 section Action
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   {X Y : Scheme.{u}} (sX : X ⟶ C.S) (sY : Y ⟶ C.S) [LocallyOfFiniteType sX]
   [LocallyOfFiniteType sY] (d e : ℕ) [SmoothOfRelativeDimension d sX]
@@ -219,7 +219,7 @@ def correspondencePushforwardOfDimension (r i j : ℤ) (h : i + r = j) :
     ((rationalIntersectionProduct C hδ (pullback.fst sX sY ≫ sX) ((d : ℤ) + e) (e - r)
         (d - i + e)).compl₂
       (rationalFlatPullback C (pullback.fst sX sY ≫ sX) sX (pullback.fst sX sY) rfl e
-        (relativeDimension_of_smoothOfRelativeDimension (pullback.fst sX sY) e) (d - i)))
+        (AlgebraicGeometry.relativeDimension_of_smoothOfRelativeDimension (pullback.fst sX sY) e) (d - i)))
     ((rationalDegreeEquiv C sY (by rw [← h]; ring)).toLinearMap ∘ₗ
       rationalProperPushforward C (pullback.fst sX sY ≫ sX) sY (pullback.snd sX sY)
         pullback.condition.symm _)
@@ -235,16 +235,16 @@ variable {S X Y Z : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) (sZ : Z ⟶ S)
 /-- The projection `pr₁₂ : X × Y × Z ⟶ X × Y`, the triple product being
 `(X × Y) ×_Y (Y × Z)`. -/
 abbrev tripleProj₁₂ :
-    (pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ pullback sX sY :=
+    (Limits.pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ Limits.pullback sX sY :=
   pullback.fst (pullback.snd sX sY) (pullback.fst sY sZ)
 
 /-- The projection `pr₂₃ : X × Y × Z ⟶ Y × Z`. -/
 abbrev tripleProj₂₃ :
-    (pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ pullback sY sZ :=
+    (Limits.pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ Limits.pullback sY sZ :=
   pullback.snd (pullback.snd sX sY) (pullback.fst sY sZ)
 
 /-- The structure morphism of the triple product `X × Y × Z` over the base. -/
-abbrev tripleStructure : (pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ S :=
+abbrev tripleStructure : (Limits.pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ S :=
   tripleProj₁₂ sX sY sZ ≫ pullback.fst sX sY ≫ sX
 
 /-- The composite `X × Y × Z ⟶ Y × Z ⟶ Y ⟶ S` is the structure morphism of the triple product. -/
@@ -263,7 +263,7 @@ theorem tripleProj_comp_comp :
 
 /-- The projection `pr₁₃ : X × Y × Z ⟶ X × Z`. -/
 abbrev tripleProj₁₃ :
-    (pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ pullback sX sZ :=
+    (Limits.pullback (pullback.snd sX sY) (pullback.fst sY sZ) : Scheme.{u}) ⟶ Limits.pullback sX sZ :=
   pullback.lift (tripleProj₁₂ sX sY sZ ≫ pullback.fst sX sY)
     (tripleProj₂₃ sX sY sZ ≫ pullback.snd sY sZ) (tripleProj_comp_comp sX sY sZ)
 
@@ -286,7 +286,7 @@ end TripleProduct
 
 section Composition
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0)
   {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) (sY : Y ⟶ C.S) (sZ : Z ⟶ C.S) [LocallyOfFiniteType sX]
   [LocallyOfFiniteType sY] [LocallyOfFiniteType sZ]
@@ -315,10 +315,10 @@ def correspondenceCompOfDimension (r s t : ℤ) (h : r + s = t) :
         (e - r + f) (f - s + d)).compl₁₂
       (rationalFlatPullback C (tripleStructure sX sY sZ) (pullback.fst sX sY ≫ sX)
         (tripleProj₁₂ sX sY sZ) rfl f
-        (relativeDimension_of_smoothOfRelativeDimension (tripleProj₁₂ sX sY sZ) f) (e - r))
+        (AlgebraicGeometry.relativeDimension_of_smoothOfRelativeDimension (tripleProj₁₂ sX sY sZ) f) (e - r))
       (rationalFlatPullback C (tripleStructure sX sY sZ) (pullback.fst sY sZ ≫ sY)
         (tripleProj₂₃ sX sY sZ) (tripleProj₂₃_comp_structure sX sY sZ) d
-        (relativeDimension_of_smoothOfRelativeDimension (tripleProj₂₃ sX sY sZ) d)
+        (AlgebraicGeometry.relativeDimension_of_smoothOfRelativeDimension (tripleProj₂₃ sX sY sZ) d)
         (f - s))).flip)
     ((rationalDegreeEquiv C (pullback.fst sX sZ ≫ sX) (by rw [← h]; ring)).toLinearMap ∘ₗ
       rationalProperPushforward C (tripleStructure sX sY sZ) (pullback.fst sX sZ ≫ sX)

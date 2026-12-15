@@ -45,19 +45,21 @@ field to the target space is itself a monomorphism.
 * [Stacks Project, Tag 0EMX](https://stacks.math.columbia.edu/tag/0EMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 03K4 "injectivity" AlgebraicGeometry.Space.iso_of_mono_of_point_eq
 add_to_stacks 03K4 "surjectivity"
   AlgebraicGeometry.Space.IsDecentSpace.hasMonomorphicFieldRepresentative
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### The residue field at a point -/
@@ -120,7 +122,7 @@ def IsInducedResidueFieldHom (hDecentX : IsDecentSpace B S hS X)
   let px := (residueFieldRepresentative B S hS X hDecentX x).val
   let py := (residueFieldRepresentative B S hS Y hDecentY (pointsMap B S hS X f x)).val
   ∃ g : px.siteObject B S hS X ⟶ py.siteObject B S hS Y,
-    B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) ∧
+    B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ∧
       yoneda.map g ≫ residueFieldMorphism B S hS Y hDecentY (pointsMap B S hS X f x) =
         residueFieldMorphism B S hS X hDecentX x ≫ f
 
@@ -143,8 +145,8 @@ theorem existsUnique_isInducedResidueFieldHom (hY : IsAlgebraicSpace B S hS Y)
     FieldValuedPoint.existsUnique_factor_of_class_eq_of_mono B S hS Y hY py qx hclass
   dsimp only [qx, FieldValuedPoint.map] at g hg
   let φ : py.carrier →+* px.carrier :=
-    ((Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom
-  have hspec : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) := by dsimp [φ]; simp
+    ((AlgebraicGeometry.Spec.fullyFaithful.preimage (B.inclusion.map g.left)).unop).hom
+  have hspec : B.inclusion.map g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by dsimp [φ]; simp
   have hg' : Y.map g.op py.value = f.app (Opposite.op (px.siteObject B S hS X)) px.value := hg
   have hsquare : yoneda.map g ≫ fieldMorphism B S hS Y py =
       fieldMorphism B S hS X px ≫ f := by
@@ -153,7 +155,7 @@ theorem existsUnique_isInducedResidueFieldHom (hY : IsAlgebraicSpace B S hS Y)
     exact (yonedaEquiv_symm_naturality_right (px.siteObject B S hS X) f px.value).symm
   refine ⟨φ, ⟨g, hspec, hsquare⟩, ?_⟩
   rintro φ' ⟨g', hspec', hsquare'⟩
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective
+  exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective
     (hspec'.symm.trans ((congrArg (fun k ↦ B.inclusion.map k.left)
       (yoneda.map_injective ((cancel_mono (fieldMorphism B S hS Y py)).1
         (hsquare'.trans hsquare.symm)))).trans hspec)))
@@ -244,11 +246,12 @@ theorem isIso_residueFieldHom_iff_mono (hY : IsAlgebraicSpace B S hS Y)
       infer_instance
     have hleftIso : IsIso (B.inclusion.map g.left) := inferInstance
     rw [hgSpec] at hleftIso
-    have : IsIso (Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
-      simpa [Scheme.Spec, φ] using hleftIso
+    have : IsIso (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op) := by
+      simpa [AlgebraicGeometry.Scheme.Spec, φ] using hleftIso
     exact (isIso_op_iff _).mp
-      ((Functor.FullyFaithful.ofFullyFaithful Scheme.Spec).isIso_of_isIso_map _)
+      ((Functor.FullyFaithful.ofFullyFaithful AlgebraicGeometry.Scheme.Spec).isIso_of_isIso_map _)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

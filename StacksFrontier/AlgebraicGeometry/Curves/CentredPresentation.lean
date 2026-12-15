@@ -43,6 +43,7 @@ hypothesis `Algebra.FinitePresentation` follows from `Algebra.FiniteType` over a
 ring.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open MvPolynomial
@@ -50,6 +51,7 @@ open MvPolynomial
 universe u v w t
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {R : Type u} {S : Type v} {ι : Type w} {σ : Type t}
   [CommRing R] [CommRing S] [Algebra R S]
@@ -80,7 +82,7 @@ theorem aeval_sub_comp_mvPolynomialShift (c : ι → R) (v : ι → S) :
 
 /-- Translate a family of generators by constants: the generators of `S` whose `i`-th member is
 `P.val i - c i`. -/
-def Generators.translate (P : Generators R S ι) (c : ι → R) : Generators R S ι where
+def Generators.translate (P : Algebra.Generators R S ι) (c : ι → R) : Algebra.Generators R S ι where
   val i := P.val i - algebraMap R S (c i)
   σ' s := mvPolynomialShift R c (P.σ' s)
   aeval_val_σ' s := by
@@ -91,8 +93,8 @@ def Generators.translate (P : Generators R S ι) (c : ι → R) : Generators R S
 
 /-- The `i`-th translated generator is `P.val i - c i`. -/
 @[simp]
-theorem Generators.translate_val (P : Generators R S ι) (c : ι → R) (i : ι) :
-    (P.translate c).val i = P.val i - algebraMap R S (c i) := rfl
+theorem Generators.translate_val (P : Algebra.Generators R S ι) (c : ι → R) (i : ι) :
+    ((translate P c)).val i = P.val i - algebraMap R S (c i) := rfl
 
 /-- Evaluating at translated generators after translating is evaluating at the original
 generators. -/
@@ -104,19 +106,19 @@ theorem aeval_sub_mvPolynomialShift (c : ι → R) (v : ι → S) (f : MvPolynom
 
 /-- Evaluating at the translated generators after translating is evaluating at the original
 generators. -/
-theorem Generators.aeval_translate_val (P : Generators R S ι) (c : ι → R)
+theorem Generators.aeval_translate_val (P : Algebra.Generators R S ι) (c : ι → R)
     (f : MvPolynomial ι R) :
-    aeval (P.translate c).val (mvPolynomialShift R c f) = aeval P.val f :=
+    aeval ((translate P c)).val (mvPolynomialShift R c f) = aeval P.val f :=
   aeval_sub_mvPolynomialShift c P.val f
 
 /-- The kernel of a translated family of generators is the image of the original kernel under
 the translation. -/
-theorem Generators.ker_translate (P : Generators R S ι) (c : ι → R) :
-    (P.translate c).ker = Ideal.map (mvPolynomialShift R c) P.ker := by
+theorem Generators.ker_translate (P : Algebra.Generators R S ι) (c : ι → R) :
+    ((translate P c)).ker = Ideal.map (mvPolynomialShift R c) P.ker := by
   refine le_antisymm (fun f hf => ?_) ?_
-  · rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker] at hf
+  · rw [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker] at hf
     have hmem : (mvPolynomialShift R c).symm f ∈ P.ker := by
-      rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
+      rw [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
         ← Generators.aeval_translate_val P c ((mvPolynomialShift R c).symm f),
         AlgEquiv.apply_symm_apply]
       exact hf
@@ -124,14 +126,14 @@ theorem Generators.ker_translate (P : Generators R S ι) (c : ι → R) :
     rwa [AlgEquiv.apply_symm_apply] at this
   · rw [Ideal.map_le_iff_le_comap]
     intro g hg
-    rw [Generators.ker_eq_ker_aeval_val, RingHom.mem_ker] at hg
-    rw [Ideal.mem_comap, Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
+    rw [Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker] at hg
+    rw [Ideal.mem_comap, Algebra.Generators.ker_eq_ker_aeval_val, RingHom.mem_ker,
       Generators.aeval_translate_val P c g]
     exact hg
 
 /-- Translate the generators of a presentation by constants. -/
-def Presentation.translate (P : Presentation R S ι σ) (c : ι → R) : Presentation R S ι σ where
-  toGenerators := P.toGenerators.translate c
+def Presentation.translate (P : Algebra.Presentation R S ι σ) (c : ι → R) : Algebra.Presentation R S ι σ where
+  toGenerators := (Algebra.Generators.translate P.toGenerators c)
   relation j := mvPolynomialShift R c (P.relation j)
   span_range_relation_eq_ker := by
     rw [Generators.ker_translate, ← P.span_range_relation_eq_ker, Ideal.map_span,
@@ -140,8 +142,8 @@ def Presentation.translate (P : Presentation R S ι σ) (c : ι → R) : Present
 
 /-- The `i`-th generator of the translated presentation is `P.val i - c i`. -/
 @[simp]
-theorem Presentation.translate_val (P : Presentation R S ι σ) (c : ι → R) (i : ι) :
-    (P.translate c).val i = P.val i - algebraMap R S (c i) := rfl
+theorem Presentation.translate_val (P : Algebra.Presentation R S ι σ) (c : ι → R) (i : ι) :
+    ((translate P c)).val i = P.val i - algebraMap R S (c i) := rfl
 
 /-! ### Existence of a centred presentation -/
 
@@ -157,7 +159,7 @@ theorem Presentation.exists_centred_of_surjective_algebraMap_quotient
     Algebra.FinitePresentation.of_finiteType.mp inferInstance
   set P₀ := Algebra.Presentation.ofFinitePresentation R A with hP₀
   choose c hc using fun i => hsurj (Ideal.Quotient.mk p (P₀.val i))
-  refine ⟨_, _, P₀.translate c, fun i => ?_⟩
+  refine ⟨_, _, (translate P₀ c), fun i => ?_⟩
   have hmk : (Ideal.Quotient.mk p) (algebraMap R A (c i)) = algebraMap R (A ⧸ p) (c i) := by
     rw [IsScalarTower.algebraMap_apply R A (A ⧸ p), Ideal.Quotient.algebraMap_eq]
   rw [Presentation.translate_val, ← Ideal.Quotient.eq_zero_iff_mem, map_sub, hmk, hc i,
@@ -181,3 +183,4 @@ theorem Presentation.exists_centred_of_isAlgClosed
 end Algebra
 
 end
+end Stacks

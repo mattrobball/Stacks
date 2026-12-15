@@ -29,6 +29,7 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLA](https://stacks.math.columbia.edu/tag/0DLA)
 -/
 
+namespace Stacks
 open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite in
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
 attribute [local instance]
@@ -38,7 +39,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -81,6 +82,7 @@ theorem IsHypercoverDescentCocycle.of_components {A : Type u₁} [Category.{v₁
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -95,7 +97,7 @@ attribute [local instance]
 
 attribute [local implicit_reducible] AlgebraicGeometry.RingedToposHom.comp MorphismOfTopoi.comp
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : SimplicialObject (AlgebraicSpaces B S hS))
 
 /-! ### The vertices of `⦋2⦌` on `X` -/
@@ -148,7 +150,7 @@ theorem strictPairRealization_cocycle
     {K₀ : spacesEtaleDerivedModules B S hS (X.obj (op (SimplexCategory.mk 0)))}
     (α : (spacesEtaleDerivedPull B S hS (X.δ (1 : Fin 2))).obj K₀ ≅
       (spacesEtaleDerivedPull B S hS (X.δ (0 : Fin 2))).obj K₀)
-    (hα : @IsHypercoverDescentCocycle _ _ (spacesEtaleDerivedModules B S hS)
+    (hα : @CategoryTheory.IsHypercoverDescentCocycle _ _ (spacesEtaleDerivedModules B S hS)
       (fun _ => inferInstance) (fun f => spacesEtaleDerivedPull B S hS f)
       (fun f g => spacesEtaleDerivedPullComp B S hS f g) _ _ _ (X.δ (1 : Fin 2)) (X.δ (0 : Fin 2))
       (X.δ (2 : Fin 3)) (X.δ (0 : Fin 3)) (X.δ (1 : Fin 3)) _ α)
@@ -186,12 +188,12 @@ theorem strictPairRealization_cocycle
   have hF := comp _ _ _ SimplexCategory.delta_zero_comp_delta_one (strictPairVertex_one_zero X)
   -- The functors, squares and triangles are read off from `hA`, ..., `hF`; `α`, `ι` and `hι`
   -- are elaborated after them, so that every datum is in the form of the six instances.
-  refine hypercoverCocycle_of_realize (strictComponentDerivedRealize X (SimplexCategory.mk 0))
+  refine CategoryTheory.hypercoverCocycle_of_realize (strictComponentDerivedRealize X (SimplexCategory.mk 0))
     (strictComponentDerivedRealize X (SimplexCategory.mk 1))
     (strictComponentDerivedRealize X (SimplexCategory.mk 2))
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ε (by exact id α) (by exact ι)
     (by exact hι) _ _ _ _ _ _ hA hB hC hD hE hF ?_
-  exact IsHypercoverDescentCocycle.of_components (spacesEtaleDerivedModules B S hS)
+  exact CategoryTheory.IsHypercoverDescentCocycle.of_components (spacesEtaleDerivedModules B S hS)
     (fun _ => inferInstance) (fun f => spacesEtaleDerivedPull B S hS f)
     (fun f g => spacesEtaleDerivedPullComp B S hS f g) (by exact rfl) (by exact rfl)
     (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl) (by exact rfl)
@@ -239,7 +241,7 @@ theorem strictPairRealization_delta_zero
         (strictComponentDerivedTransitionIso X (SimplexCategory.δ (0 : Fin 2))).hom.app _ ≫
           (spacesEtaleDerivedPull B S hS (X.δ (0 : Fin 2))).map
             (strictPairDegreeZeroIso X Pr ε).hom ≫ (strictPairDegreeOneIso X Pr ε).inv :=
-  hypercoverPair_realize_delta_zero (strictComponentDerivedRealize X (SimplexCategory.mk 0))
+  CategoryTheory.hypercoverPair_realize_delta_zero (strictComponentDerivedRealize X (SimplexCategory.mk 0))
     (strictComponentDerivedRealize X (SimplexCategory.mk 1))
     ((strictSituation X).derivedTransitionPullback (strictStructureSheaf X)
       (SimplexCategory.δ (0 : Fin 2)))
@@ -268,7 +270,7 @@ theorem strictPairRealization_delta_one
         (strictComponentDerivedTransitionIso X (SimplexCategory.δ (1 : Fin 2))).hom.app _ ≫
           (spacesEtaleDerivedPull B S hS (X.δ (1 : Fin 2))).map
             (strictPairDegreeZeroIso X Pr ε).hom ≫ α.hom ≫ (strictPairDegreeOneIso X Pr ε).inv :=
-  hypercoverPair_realize_delta_one (strictComponentDerivedRealize X (SimplexCategory.mk 0))
+  CategoryTheory.hypercoverPair_realize_delta_one (strictComponentDerivedRealize X (SimplexCategory.mk 0))
     (strictComponentDerivedRealize X (SimplexCategory.mk 1))
     ((strictSituation X).derivedTransitionPullback (strictStructureSheaf X)
       (SimplexCategory.δ (1 : Fin 2)))
@@ -337,3 +339,4 @@ theorem strictPairRealization : StrictPairRealization X := by
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

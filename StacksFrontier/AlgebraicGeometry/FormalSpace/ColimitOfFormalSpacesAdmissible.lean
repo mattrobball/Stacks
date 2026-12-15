@@ -58,20 +58,22 @@ the condition.
 * [Stacks Project, Tag 0GVN](https://stacks.math.columbia.edu/tag/0GVN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A coproduct of epimorphisms is an epimorphism. -/
 private theorem epi_sigmaDesc_comp_ι {C : Type*} [Category* C] {β : Type*} {f g : β → C}
     [HasCoproduct f] [HasCoproduct g] (p : ∀ i, f i ⟶ g i) (hp : ∀ i, Epi (p i)) :
-    Epi (Sigma.desc fun i ↦ p i ≫ Sigma.ι g i) := by
+    Epi (Limits.Sigma.desc fun i ↦ p i ≫ Sigma.ι g i) := by
   constructor
   intro Z v w hvw
   refine Sigma.hom_ext _ _ fun i ↦ ?_
@@ -84,9 +86,9 @@ private theorem epi_sigmaDesc_comp_ι {C : Type*} [Category* C] {β : Type*} {f 
 corresponding map out of `∐ f` is. -/
 private theorem epi_isColimit_desc_of_epi_sigmaDesc {C : Type*} [Category* C] {β : Type*}
     {f : β → C} [HasCoproduct f] {c : Cofan f} (hc : IsColimit c) {X : C}
-    (φ : ∀ i, f i ⟶ X) (hφ : Epi (Sigma.desc φ)) : Epi (hc.desc (Cofan.mk X φ)) := by
+    (φ : ∀ i, f i ⟶ X) (hφ : Epi (Limits.Sigma.desc φ)) : Epi (hc.desc (Cofan.mk X φ)) := by
   let e := (coproductIsCoproduct f).coconePointUniqueUpToIso hc
-  have het : e.hom ≫ hc.desc (Cofan.mk X φ) = Sigma.desc φ := by
+  have het : e.hom ≫ hc.desc (Cofan.mk X φ) = Limits.Sigma.desc φ := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     have hi : Sigma.ι f i ≫ e.hom = c.ι.app (Discrete.mk i) :=
       IsColimit.comp_coconePointUniqueUpToIso_hom (coproductIsCoproduct f) hc (Discrete.mk i)
@@ -102,16 +104,16 @@ private theorem exists_epi_uliftYoneda_sigmaObj {X : FppfSheaf B S hS}
     {I : Type (u + 1)} [Small.{u} I] [B.AdmitsCoproductIndex I]
     [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)] (R : I → BigFppfOver B S hS)
     {Y : I → FppfSheaf B S hS} (b : ∀ i, (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj
-      (R i) ⟶ Y i) (hb : ∀ i, Epi (b i)) (c : ∀ i, Y i ⟶ X) (hc : Epi (Sigma.desc c)) :
+      (R i) ⟶ Y i) (hb : ∀ i, Epi (b i)) (c : ∀ i, Y i ⟶ X) (hc : Epi (Limits.Sigma.desc c)) :
     ∃ t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj
       (BigFppfOver.sigmaObj B S hS R) ⟶ X, Epi t := by
   let J := BigFppfOver.topology B S hS
   have hLift : IsColimit (Cofan.mk (J.uliftYoneda.{u + 1}.obj (BigFppfOver.sigmaObj B S hS R))
       fun i ↦ J.uliftYoneda.{u + 1}.map (BigFppfOver.sigmaIncl B S hS R i)) :=
     BigFppfOver.isColimitUliftYonedaSigmaCofan B S hS R
-  have hdesc : Epi (Sigma.desc fun i ↦ b i ≫ c i) := by
-    have hfac : (Sigma.desc fun i ↦ b i ≫ c i) =
-        (Sigma.desc fun i ↦ b i ≫ Sigma.ι Y i) ≫ Sigma.desc c := by
+  have hdesc : Epi (Limits.Sigma.desc fun i ↦ b i ≫ c i) := by
+    have hfac : (Limits.Sigma.desc fun i ↦ b i ≫ c i) =
+        (Limits.Sigma.desc fun i ↦ b i ≫ Sigma.ι Y i) ≫ Limits.Sigma.desc c := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       simp
     rw [hfac]
@@ -130,7 +132,7 @@ theorem exists_representable_epi_of_admissible_cover (X : FppfSheaf B S hS)
     (hXi : ∀ i, SatisfiesSetTheoreticCondition B S hS (Xi i))
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     ∃ (U : BigFppfOver B S hS)
       (t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ X), Epi t := by
   classical
@@ -157,7 +159,7 @@ theorem exists_representable_epi_of_admissible_cover (X : FppfSheaf B S hS)
 the kernel pair `T ×_X T ⟶ X` along `g`. -/
 private theorem exists_isPullback_pullback_pullback_snd {X T Y : FppfSheaf B S hS} (t : T ⟶ X)
     (g : Y ⟶ X) :
-    ∃ c : pullback (pullback.snd t g) (pullback.snd t g) ⟶ pullback t t,
+    ∃ c : Limits.pullback (pullback.snd t g) (pullback.snd t g) ⟶ Limits.pullback t t,
       IsPullback c (pullback.fst (pullback.snd t g) (pullback.snd t g) ≫ pullback.snd t g)
         (pullback.fst t t ≫ t) g := by
   have hEsq : IsPullback (pullback.fst t t) (pullback.snd t t) t t := IsPullback.of_hasPullback t t
@@ -174,26 +176,26 @@ private theorem exists_isPullback_pullback_pullback_snd {X T Y : FppfSheaf B S h
 kernel pair of `t`**: their coproduct is the base change of `T ×_X T` along `∐ Xᵢ ⟶ X`. -/
 private theorem exists_epi_sigmaDesc_pullback_pullback_snd {X T : FppfSheaf B S hS}
     {I : Type (u + 1)} [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
-    (Xi : I → FppfSheaf B S hS) (f : ∀ i, Xi i ⟶ X) (hcover : Epi (Sigma.desc f)) (t : T ⟶ X) :
-    ∃ c : ∀ i, pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ pullback t t,
-      Epi (Sigma.desc c) := by
+    (Xi : I → FppfSheaf B S hS) (f : ∀ i, Xi i ⟶ X) (hcover : Epi (Limits.Sigma.desc f)) (t : T ⟶ X) :
+    ∃ c : ∀ i, Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶ Limits.pullback t t,
+      Epi (Limits.Sigma.desc c) := by
   let J := BigFppfOver.topology B S hS
-  have hÊ : IsPullback (pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f))
-      (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f)) (pullback.fst t t ≫ t)
-      (Sigma.desc f) := IsPullback.of_hasPullback _ _
-  have hê : Epi (pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f)) := by
+  have hÊ : IsPullback (pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f))
+      (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) (pullback.fst t t ≫ t)
+      (Limits.Sigma.desc f) := IsPullback.of_hasPullback _ _
+  have hê : Epi (pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) := by
     rw [← Sheaf.isLocallySurjective_iff_epi]
-    exact Presheaf.isLocallySurjective_of_isPullback J
+    exact CategoryTheory.Presheaf.isLocallySurjective_of_isPullback J
       (hÊ.map (sheafToPresheaf J (Type (u + 1))))
       (hf := (Sheaf.isLocallySurjective_iff_epi _).mpr hcover)
   choose c hc using fun i ↦ exists_isPullback_pullback_pullback_snd B S hS t (f i)
   refine ⟨c, ?_⟩
   -- The same cover, read over the coproduct of the atlas rather than over `X`.
-  have hrel' : ∀ i, ∃ c' : pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶
-      pullback (pullback.fst t t ≫ t) (Sigma.desc f),
-      c' ≫ pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f) = c i ∧
+  have hrel' : ∀ i, ∃ c' : Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)) ⟶
+      Limits.pullback (pullback.fst t t ≫ t) (Limits.Sigma.desc f),
+      c' ≫ pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f) = c i ∧
         IsPullback c' (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
-          pullback.snd t (f i)) (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f))
+          pullback.snd t (f i)) (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f))
           (Sigma.ι Xi i) := by
     intro i
     refine ⟨hÊ.lift (c i) (pullback.fst (pullback.snd t (f i)) (pullback.snd t (f i)) ≫
@@ -205,19 +207,19 @@ private theorem exists_epi_sigmaDesc_pullback_pullback_snd {X T : FppfSheaf B S 
     · rw [hÊ.lift_snd]
       simp
   choose c' hc'fac hc' using hrel'
-  obtain ⟨hcofan⟩ := Sheaf.nonempty_isColimit_cofanMk_of_isPullback J (Sigma.ι Xi)
-    (coproductIsCoproduct Xi) (pullback.snd (pullback.fst t t ≫ t) (Sigma.desc f)) c' _ hc'
-  have heq : Sigma.desc c =
-      (Sigma.desc c') ≫ pullback.fst (pullback.fst t t ≫ t) (Sigma.desc f) := by
+  obtain ⟨hcofan⟩ := CategoryTheory.Sheaf.nonempty_isColimit_cofanMk_of_isPullback J (Sigma.ι Xi)
+    (coproductIsCoproduct Xi) (pullback.snd (pullback.fst t t ≫ t) (Limits.Sigma.desc f)) c' _ hc'
+  have heq : Limits.Sigma.desc c =
+      (Limits.Sigma.desc c') ≫ pullback.fst (pullback.fst t t ≫ t) (Limits.Sigma.desc f) := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     rw [Sigma.ι_comp_desc, ← Category.assoc, Sigma.ι_comp_desc, hc'fac i]
-  have hiso : Sigma.desc c' = ((coproductIsCoproduct fun i ↦
-      pullback (pullback.snd t (f i)) (pullback.snd t (f i))).coconePointUniqueUpToIso
+  have hiso : Limits.Sigma.desc c' = ((coproductIsCoproduct fun i ↦
+      Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i))).coconePointUniqueUpToIso
         hcofan).hom := by
     refine Sigma.hom_ext _ _ fun i ↦ ?_
     rw [Sigma.ι_comp_desc]
     exact (IsColimit.comp_coconePointUniqueUpToIso_hom
-      (coproductIsCoproduct fun i ↦ pullback (pullback.snd t (f i)) (pullback.snd t (f i)))
+      (coproductIsCoproduct fun i ↦ Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i)))
       hcofan (Discrete.mk i)).symm
   rw [heq, hiso]
   exact @epi_comp _ _ _ _ _ _ inferInstance _ hê
@@ -237,11 +239,11 @@ theorem satisfiesSetTheoreticCondition_of_admissible_cover (X : FppfSheaf B S hS
     (f : ∀ i, Xi i ⟶ X) (hXi : ∀ i, SatisfiesSetTheoreticCondition B S hS (Xi i))
     (hcover : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f))
     (hpiece : ∀ (U : BigFppfOver B S hS)
       (t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ X) (i : I),
       ∃ (R : BigFppfOver B S hS) (α : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj R ⟶
-        pullback (pullback.snd t (f i)) (pullback.snd t (f i))), Epi α) :
+        Limits.pullback (pullback.snd t (f i)) (pullback.snd t (f i))), Epi α) :
     SatisfiesSetTheoreticCondition B S hS X := by
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -275,7 +277,7 @@ theorem exists_epi_pullback_pullback_snd_colimitι {Λ : Type (u + 1)} [Preorder
     (U : BigFppfOver B S hS)
     (t : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj U ⟶ colimit E) (i : Λ) :
     ∃ (R : BigFppfOver B S hS) (α : (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.obj R ⟶
-      pullback (pullback.snd t (colimit.ι E i)) (pullback.snd t (colimit.ι E i))), Epi α := by
+      Limits.pullback (pullback.snd t (colimit.ι E i)) (pullback.snd t (colimit.ι E i))), Epi α := by
   classical
   let : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
@@ -295,7 +297,7 @@ theorem exists_epi_pullback_pullback_snd_colimitι {Λ : Type (u + 1)} [Preorder
   have hP : IsPullback (G.map p) (G.map (pullback.fst t (colimit.ι E i)))
       (colimit.ι E i).hom ξ :=
     ((IsPullback.of_hasPullback t (colimit.ι E i)).map G).flip
-  let e : (pullback t (colimit.ι E i)).obj ≅ uliftYoneda.{u + 1}.obj V' :=
+  let e : (Limits.pullback t (colimit.ι E i)).obj ≅ uliftYoneda.{u + 1}.obj V' :=
     hP.isoIsPullback _ _ hV'
   have he : e.hom ≫ fst' = p.hom := hP.isoIsPullback_hom_fst _ _ hV'
   -- the relation over the stage, read on presheaves and transported along `e`
@@ -307,10 +309,10 @@ theorem exists_epi_pullback_pullback_snd_colimitι {Λ : Type (u + 1)} [Preorder
     · simp only [Iso.refl_hom, Category.comp_id]; exact he.symm
   obtain ⟨R, ⟨eR⟩⟩ := essImage_pullback_of_isFormalAlgebraicSpace B S hS (hform i) V' V'
     fst' fst'
-  let ePre : (J.uliftYoneda.{u + 1}.obj R).obj ≅ (pullback p p).obj :=
+  let ePre : (J.uliftYoneda.{u + 1}.obj R).obj ≅ (Limits.pullback p p).obj :=
     (J.uliftYonedaCompSheafToPresheaf.{u + 1}.app R) ≪≫ eR ≪≫
       (hQ.isoPullback).symm
-  let eSh : J.uliftYoneda.{u + 1}.obj R ≅ pullback p p :=
+  let eSh : J.uliftYoneda.{u + 1}.obj R ≅ Limits.pullback p p :=
     (fullyFaithfulSheafToPresheaf J (Type (u + 1))).preimageIso ePre
   exact ⟨R, eSh.hom, inferInstance⟩
 
@@ -454,3 +456,4 @@ theorem not_forall_isFormalAlgebraicSpace_colimit_closedImmersions [Nonempty S] 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -75,19 +75,19 @@ variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 
 /-- The inverse of a bijective morphism of module descent data is again compatible with the
 transition isomorphisms. -/
-theorem inverse_comm {D E : DescentData.{u, u, w} R A} (g : D ⟶ E)
+theorem _root_.Stacks.ModuleCat.DescentData.inverse_comm {D E : Stacks.ModuleCat.DescentData.{u, u, w} R A} (g : D ⟶ E)
     (hg : Function.Bijective g.hom.hom) :
     (D.transition.toLinearMap.restrictScalars R).comp
-        ((restrictHom R A (ModuleCat.ofHom
+        ((Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom
           (LinearEquiv.ofBijective g.hom.hom hg).symm.toLinearMap)).rTensor A) =
-      ((restrictHom R A (ModuleCat.ofHom
+      ((Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom
           (LinearEquiv.ofBijective g.hom.hom hg).symm.toLinearMap)).lTensor A).comp
         (E.transition.toLinearMap.restrictScalars R) := by
   let e : D.module ≃ₗ[A] E.module := LinearEquiv.ofBijective g.hom.hom hg
-  let G : restrictModule R A D.module →ₗ[R] restrictModule R A E.module :=
-    restrictHom R A g.hom
-  let Gi : restrictModule R A E.module →ₗ[R] restrictModule R A D.module :=
-    restrictHom R A (ModuleCat.ofHom e.symm.toLinearMap)
+  let G : Stacks.ModuleCat.restrictModule R A D.module →ₗ[R] Stacks.ModuleCat.restrictModule R A E.module :=
+    Stacks.ModuleCat.restrictHom R A g.hom
+  let Gi : Stacks.ModuleCat.restrictModule R A E.module →ₗ[R] Stacks.ModuleCat.restrictModule R A D.module :=
+    Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom e.symm.toLinearMap)
   have hGGi : G.comp Gi = LinearMap.id := by
     ext x
     exact e.apply_symm_apply (show E.module from x)
@@ -113,57 +113,57 @@ theorem inverse_comm {D E : DescentData.{u, u, w} R A} (g : D ⟶ E)
 
 /-- A morphism of module descent data whose underlying `A`-linear map is bijective is an
 isomorphism of descent data. -/
-def isoOfBijective {D E : DescentData.{u, u, w} R A} (g : D ⟶ E)
+def _root_.Stacks.ModuleCat.DescentData.isoOfBijective {D E : Stacks.ModuleCat.DescentData.{u, u, w} R A} (g : D ⟶ E)
     (hg : Function.Bijective g.hom.hom) : D ≅ E where
   hom := g
   inv :=
     { hom := ModuleCat.ofHom (LinearEquiv.ofBijective g.hom.hom hg).symm.toLinearMap
-      comm := inverse_comm R A g hg }
+      comm := Stacks.ModuleCat.DescentData.inverse_comm R A g hg }
   hom_inv_id := by
-    refine DescentData.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
+    refine Stacks.ModuleCat.DescentData.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
     exact (LinearEquiv.ofBijective g.hom.hom hg).symm_apply_apply x
   inv_hom_id := by
-    refine DescentData.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
+    refine Stacks.ModuleCat.DescentData.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
     exact (LinearEquiv.ofBijective g.hom.hom hg).apply_symm_apply x
 
 end ModuleCat.DescentData
 
 namespace Stacks.Descent
 
-open ModuleCat
+open _root_.ModuleCat
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 
 /-- The transition isomorphism of a base extension, on pure tensors. -/
 private theorem baseExtension_transition_tmul (M : ModuleCat.{max u w} R) (a b : A) (m : M) :
-    ((baseExtension.{u, u, w} R A).functor.obj M).transition
-        ((show ((baseExtension.{u, u, w} R A).functor.obj M).module from
+    ((Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj M).transition
+        ((show ((Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj M).module from
           (a ⊗ₜ[R] m)) ⊗ₜ[R] b) =
-      a ⊗ₜ[R] (show restrictModule R A ((baseExtension.{u, u, w} R A).functor.obj M).module from
-        (b ⊗ₜ[R] m : ((baseExtension.{u, u, w} R A).functor.obj M).module)) :=
-  (baseExtension.{u, u, w} R A).transition_tmul M a b m
+      a ⊗ₜ[R] (show Stacks.ModuleCat.restrictModule R A ((Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj M).module from
+        (b ⊗ₜ[R] m : ((Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj M).module)) :=
+  (Stacks.ModuleCat.baseExtension.{u, u, w} R A).transition_tmul M a b m
 
 /-- The counit `a ⊗ m ↦ a • m` is compatible with the transition isomorphisms, on a pure tensor
 `n ⊗ b`. -/
 theorem invariantsCounitHom_comm_tmul (h : Algebra.UniversallyInjective R A)
-    (D : DescentData.{u, u, max u w} R A)
-    (n : restrictModule R A
-      ((baseExtension.{u, u, w} R A).functor.obj ((pushforward R A).obj D)).module) (b : A) :
+    (D : Stacks.ModuleCat.DescentData.{u, u, max u w} R A)
+    (n : Stacks.ModuleCat.restrictModule R A
+      ((Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj ((Stacks.ModuleCat.pushforward R A).obj D)).module) (b : A) :
     D.transitionRestrictScalars R A
-        (restrictHom R A (ModuleCat.ofHom (invariantsTensorEquiv R A h D).toLinearMap) n ⊗ₜ[R] b) =
-      ((restrictHom R A (ModuleCat.ofHom (invariantsTensorEquiv R A h D).toLinearMap)).lTensor A)
-        (((baseExtension.{u, u, w} R A).functor.obj
-          ((pushforward R A).obj D)).transitionRestrictScalars R A (n ⊗ₜ[R] b)) := by
-  let C := (baseExtension.{u, u, w} R A).functor.obj ((pushforward R A).obj D)
+        (Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom (invariantsTensorEquiv R A h D).toLinearMap) n ⊗ₜ[R] b) =
+      ((Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom (invariantsTensorEquiv R A h D).toLinearMap)).lTensor A)
+        (((Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj
+          ((Stacks.ModuleCat.pushforward R A).obj D)).transitionRestrictScalars R A (n ⊗ₜ[R] b)) := by
+  let C := (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj ((Stacks.ModuleCat.pushforward R A).obj D)
   let e := invariantsTensorEquiv R A h D
-  let g : restrictModule R A C.module →ₗ[R] restrictModule R A D.module :=
-    restrictHom R A (ModuleCat.ofHom e.toLinearMap)
+  let g : Stacks.ModuleCat.restrictModule R A C.module →ₗ[R] Stacks.ModuleCat.restrictModule R A D.module :=
+    Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom e.toLinearMap)
   change D.transitionRestrictScalars R A ((g n) ⊗ₜ[R] b) =
     (g.lTensor A) (C.transitionRestrictScalars R A (n ⊗ₜ[R] b))
   induction n using TensorProduct.inductionOn with
   | add n₁ n₂ h₁ h₂ =>
-    let n₁' : restrictModule R A C.module := n₁
-    let n₂' : restrictModule R A C.module := n₂
+    let n₁' : Stacks.ModuleCat.restrictModule R A C.module := n₁
+    let n₂' : Stacks.ModuleCat.restrictModule R A C.module := n₂
     calc
       D.transitionRestrictScalars R A (g (n₁' + n₂') ⊗ₜ[R] b) =
           D.transitionRestrictScalars R A (g n₁ ⊗ₜ[R] b) +
@@ -182,27 +182,27 @@ theorem invariantsCounitHom_comm_tmul (h : Algebra.UniversallyInjective R A)
         ((show C.module from (a ⊗ₜ[R] m)) ⊗ₜ[R] b))
     rw [show C.transitionRestrictScalars R A
           ((show C.module from (a ⊗ₜ[R] m)) ⊗ₜ[R] b) =
-        a ⊗ₜ[R] (show restrictModule R A C.module from (b ⊗ₜ[R] m : C.module)) from
-          baseExtension_transition_tmul.{u, w} R A ((pushforward R A).obj D) a b m,
+        a ⊗ₜ[R] (show Stacks.ModuleCat.restrictModule R A C.module from (b ⊗ₜ[R] m : C.module)) from
+          baseExtension_transition_tmul.{u, w} R A ((Stacks.ModuleCat.pushforward R A).obj D) a b m,
       LinearMap.lTensor_tmul]
     change D.transitionRestrictScalars R A ((e (a ⊗ₜ[R] m)) ⊗ₜ[R] b) =
-      a ⊗ₜ[R] (show restrictModule R A D.module from e (b ⊗ₜ[R] m))
+      a ⊗ₜ[R] (show Stacks.ModuleCat.restrictModule R A D.module from e (b ⊗ₜ[R] m))
     rw [invariantsTensorEquiv_tmul R A h D a m, invariantsTensorEquiv_tmul R A h D b m]
     exact transition_smul_tmul R A D a b m
 
 /-- The counit `a ⊗ m ↦ a • m` is compatible with the transition isomorphisms. -/
 theorem invariantsCounitHom_comm (h : Algebra.UniversallyInjective R A)
-    (D : DescentData.{u, u, max u w} R A) :
+    (D : Stacks.ModuleCat.DescentData.{u, u, max u w} R A) :
     (D.transition.toLinearMap.restrictScalars R).comp
-        ((restrictHom R A (ModuleCat.ofHom
+        ((Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom
           (invariantsTensorEquiv R A h D).toLinearMap)).rTensor A) =
-      ((restrictHom R A (ModuleCat.ofHom
+      ((Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom
           (invariantsTensorEquiv R A h D).toLinearMap)).lTensor A).comp
-        (((baseExtension.{u, u, w} R A).functor.obj
-          ((pushforward R A).obj D)).transition.toLinearMap.restrictScalars R) := by
-  let C := (baseExtension.{u, u, w} R A).functor.obj ((pushforward R A).obj D)
-  let g : restrictModule R A C.module →ₗ[R] restrictModule R A D.module :=
-    restrictHom R A (ModuleCat.ofHom (invariantsTensorEquiv R A h D).toLinearMap)
+        (((Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj
+          ((Stacks.ModuleCat.pushforward R A).obj D)).transition.toLinearMap.restrictScalars R) := by
+  let C := (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj ((Stacks.ModuleCat.pushforward R A).obj D)
+  let g : Stacks.ModuleCat.restrictModule R A C.module →ₗ[R] Stacks.ModuleCat.restrictModule R A D.module :=
+    Stacks.ModuleCat.restrictHom R A (ModuleCat.ofHom (invariantsTensorEquiv R A h D).toLinearMap)
   change (D.transition.toLinearMap.restrictScalars R).comp (g.rTensor A) =
     (g.lTensor A).comp (C.transition.toLinearMap.restrictScalars R)
   exact TensorProduct.ext' fun n b => invariantsCounitHom_comm_tmul.{u, w} R A h D n b
@@ -210,25 +210,25 @@ theorem invariantsCounitHom_comm (h : Algebra.UniversallyInjective R A)
 /-- The counit of the base-extension/invariants pair, as a morphism of descent data: the
 base extension of `H⁰(s(N_•))` maps to `N` by `a ⊗ m ↦ a • m`. -/
 def invariantsCounitHom (h : Algebra.UniversallyInjective R A)
-    (D : DescentData.{u, u, max u w} R A) :
-    (baseExtension.{u, u, w} R A).functor.obj ((pushforward R A).obj D) ⟶ D where
+    (D : Stacks.ModuleCat.DescentData.{u, u, max u w} R A) :
+    (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj ((Stacks.ModuleCat.pushforward R A).obj D) ⟶ D where
   hom := ModuleCat.ofHom (invariantsTensorEquiv R A h D).toLinearMap
   comm := invariantsCounitHom_comm.{u, w} R A h D
 
 /-- The counit is an isomorphism of descent data. -/
 def invariantsCounitIso (h : Algebra.UniversallyInjective R A)
-    (D : DescentData.{u, u, max u w} R A) :
-    (baseExtension.{u, u, w} R A).functor.obj ((pushforward R A).obj D) ≅ D :=
-  DescentData.isoOfBijective R A (invariantsCounitHom.{u, w} R A h D)
+    (D : Stacks.ModuleCat.DescentData.{u, u, max u w} R A) :
+    (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor.obj ((Stacks.ModuleCat.pushforward R A).obj D) ≅ D :=
+  Stacks.ModuleCat.DescentData.isoOfBijective R A (invariantsCounitHom.{u, w} R A h D)
     (invariantsTensorEquiv R A h D).bijective
 
 /-- The unit `𝟭 ≅ baseExtension ⋙ pushforward`: an `R`-module is the invariants of the canonical
 descent datum on its base extension, by `m ↦ 1 ⊗ m`. -/
 def invariantsUnitNatIso (h : Algebra.UniversallyInjective R A) :
     𝟭 (ModuleCat.{max u w} R) ≅
-      (baseExtension.{u, u, w} R A).functor ⋙ pushforward R A :=
+      (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor ⋙ Stacks.ModuleCat.pushforward R A :=
   NatIso.ofComponents
-    (fun M => (baseExtensionUnitEquiv R A h M).toModuleIso)
+    (fun M => (Stacks.ModuleCat.baseExtensionUnitEquiv R A h M).toModuleIso)
     (fun {M N} f => by
       refine ModuleCat.hom_ext (LinearMap.ext fun m => Subtype.ext ?_)
       change (1 : A) ⊗ₜ[R] f.hom m = LinearMap.baseChange A f.hom ((1 : A) ⊗ₜ[R] m)
@@ -237,21 +237,21 @@ def invariantsUnitNatIso (h : Algebra.UniversallyInjective R A) :
 /-- The counit `pushforward ⋙ baseExtension ≅ 𝟭`: a descent datum is the base extension of its
 invariants, by `a ⊗ m ↦ a • m`. -/
 def invariantsCounitNatIso (h : Algebra.UniversallyInjective R A) :
-    pushforward R A ⋙ (baseExtension.{u, u, w} R A).functor ≅
-      𝟭 (DescentData.{u, u, max u w} R A) :=
+    Stacks.ModuleCat.pushforward R A ⋙ (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor ≅
+      𝟭 (Stacks.ModuleCat.DescentData.{u, u, max u w} R A) :=
   NatIso.ofComponents
     (fun D => invariantsCounitIso.{u, w} R A h D)
     (fun {D E} g => by
-      refine DescentData.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
+      refine Stacks.ModuleCat.DescentData.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
       change invariantsTensorEquiv R A h E
-          (LinearMap.baseChange A (pushforwardMap R A g) x) =
+          (LinearMap.baseChange A (Stacks.ModuleCat.pushforwardMap R A g) x) =
         g.hom.hom (invariantsTensorEquiv R A h D x)
       induction x using TensorProduct.inductionOn with
       | add x y hx hy => simp only [map_add, hx, hy]
       | tmul a m =>
         have hL : invariantsTensorEquiv R A h E
-              (LinearMap.baseChange A (pushforwardMap R A g) (a ⊗ₜ[R] m)) =
-            a • ((pushforwardMap R A g m).val : E.module) := by
+              (LinearMap.baseChange A (Stacks.ModuleCat.pushforwardMap R A g) (a ⊗ₜ[R] m)) =
+            a • ((Stacks.ModuleCat.pushforwardMap R A g m).val : E.module) := by
           rw [LinearMap.baseChange_tmul]
           exact invariantsTensorEquiv_tmul R A h E a _
         have hR : g.hom.hom (invariantsTensorEquiv R A h D (a ⊗ₜ[R] m)) =
@@ -265,8 +265,8 @@ def invariantsCounitNatIso (h : Algebra.UniversallyInjective R A) :
 descent data for modules along `R → A`, with inverse `ModuleCat.pushforward`, that is
 `(N, φ) ↦ H⁰(s(N_•))`. -/
 def invariantsEquivalence (h : Algebra.UniversallyInjective R A) :
-    ModuleCat.{max u w} R ≌ DescentData.{u, u, max u w} R A :=
-  CategoryTheory.Equivalence.mk (baseExtension.{u, u, w} R A).functor (pushforward R A)
+    ModuleCat.{max u w} R ≌ Stacks.ModuleCat.DescentData.{u, u, max u w} R A :=
+  CategoryTheory.Equivalence.mk (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor (Stacks.ModuleCat.pushforward R A)
     (invariantsUnitNatIso.{u, w} R A h) (invariantsCounitNatIso.{u, w} R A h)
 
 /-- **Stacks 023N, part (3).** For a faithfully flat ring map `R → A` the functor
@@ -276,32 +276,32 @@ Only part (3) is registered here; part (2), that the functor is an equivalence, 
 `ModuleCat.isEffectiveDescentMorphismForModules_of_faithfullyFlat`. -/
 @[stacks 023N "(3)", sga "1 VIII 1.6" "more general"]
 def faithfullyFlatInvariantsEquivalence [Module.FaithfullyFlat R A] :
-    ModuleCat.{max u w} R ≌ DescentData.{u, u, max u w} R A :=
+    ModuleCat.{max u w} R ≌ Stacks.ModuleCat.DescentData.{u, u, max u w} R A :=
   invariantsEquivalence.{u, w} R A (.of_faithfullyFlat R A)
 
 /-- The forward functor of the equivalence of Stacks 023N is base extension. -/
 theorem faithfullyFlatInvariantsEquivalence_functor [Module.FaithfullyFlat R A] :
     (faithfullyFlatInvariantsEquivalence.{u, w} R A).functor =
-      (baseExtension.{u, u, w} R A).functor := rfl
+      (Stacks.ModuleCat.baseExtension.{u, u, w} R A).functor := rfl
 
 /-- **Stacks 023N, part (3).** The inverse functor of the equivalence of Stacks 023N is
 `ModuleCat.pushforward`, that is `(N, φ) ↦ H⁰(s(N_•))`. -/
 @[stacks 023N "(3)"]
 theorem faithfullyFlatInvariantsEquivalence_inverse [Module.FaithfullyFlat R A] :
-    (faithfullyFlatInvariantsEquivalence.{u, w} R A).inverse = pushforward R A := rfl
+    (faithfullyFlatInvariantsEquivalence.{u, w} R A).inverse = Stacks.ModuleCat.pushforward R A := rfl
 
 /-- The inverse functor of the equivalence of Stacks 023N, read off at a single descent datum
 `(N, φ)`: it is `H⁰(s(N_•)) = {n ∈ N | φ(n ⊗ 1) = 1 ⊗ n}`. -/
 theorem faithfullyFlatInvariantsEquivalence_inverse_obj [Module.FaithfullyFlat R A]
-    (D : DescentData.{u, u, max u w} R A) :
+    (D : Stacks.ModuleCat.DescentData.{u, u, max u w} R A) :
     (faithfullyFlatInvariantsEquivalence.{u, w} R A).inverse.obj D =
-      ModuleCat.of R (invariantSubmodule R A D) := rfl
+      ModuleCat.of R (Stacks.ModuleCat.invariantSubmodule R A D) := rfl
 
 /-- The inverse functor of the equivalence of Stacks 023N sends a descent datum `(N, φ)` to the
 sections of `N` on which the two pullbacks agree. -/
 theorem mem_faithfullyFlatInvariantsEquivalence_inverse_obj [Module.FaithfullyFlat R A]
-    (D : DescentData.{u, u, max u w} R A) (n : restrictModule R A D.module) :
-    n ∈ invariantSubmodule R A D ↔
+    (D : Stacks.ModuleCat.DescentData.{u, u, max u w} R A) (n : Stacks.ModuleCat.restrictModule R A D.module) :
+    n ∈ Stacks.ModuleCat.invariantSubmodule R A D ↔
       D.transition (n ⊗ₜ[R] (1 : A)) = (1 : A) ⊗ₜ[R] n := Iff.rfl
 
 end Stacks.Descent

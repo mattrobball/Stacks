@@ -44,14 +44,16 @@ destructuring it is reinstated as a local instance for the bridge and for
 * [Stacks Project, Tag 01VH](https://stacks.math.columbia.edu/tag/01VH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AmplePullbackPart1 (tensorPullbackPowModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsQuasiProjective
 
@@ -64,7 +66,7 @@ relative to `f` and `M` on `Y` ample relative to `g` it gives a threshold beyond
 `L ⊗ f^* M ^⊗ a` is ample relative to `f ≫ g`, and the threshold itself is used as the
 exponent. -/
 @[stacks 0C4M, ega "I 6.6.4" "(ii), special case"]
-public theorem comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [CompactSpace S]
+public theorem comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [CompactSpace S]
     (hf : IsQuasiProjective f) (hg : IsQuasiProjective g) : IsQuasiProjective (f ≫ g) := by
   obtain ⟨L, hLinv, hLA⟩ := hf.exists_isRelativelyAmple
   obtain ⟨M, hMinv, hMA⟩ := hg.exists_isRelativelyAmple
@@ -86,3 +88,4 @@ end IsQuasiProjective
 end AlgebraicGeometry
 
 end
+end Stacks

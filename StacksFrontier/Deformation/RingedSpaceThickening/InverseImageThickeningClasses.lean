@@ -31,7 +31,8 @@ complexes (`inverseImageNaiveCotangentMap`).
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (ringedSpaceStructureMap)
 open Stacks.Sites.SqZeroPullback
@@ -151,7 +152,7 @@ def inverseImageExtMap {G : SheafOfModules.{u} (structureSheafRing Y)}
     (z : extOneNaiveCotangent (g ≫ f) G) :
     extOneNaiveCotangent (inverseImageSpaceHom f g) (restrictedModule g G) :=
   DerivedCategory.Q.map (inverseImageNaiveCotangentMap f g) ≫
-    (inverseImageRestriction g).mapExtOne z
+    (CategoryTheory.Functor.mapExtOne (inverseImageRestriction g) z)
 
 section PullbackClass
 
@@ -408,7 +409,7 @@ theorem extClass_inverseImagePullback
       (J := Opens.grothendieckTopology Y.carrier) Y.sheaf)}
     (Q : SquareZeroAlgebraExtension (g ≫ f) G) :
     (inverseImagePullback Q).extClass = inverseImageExtMap Q.extClass :=
-  (Functor.Q_map_comp_mapExtOne_conormalExtClass (inverseImageRestriction g) _ _
+  (CategoryTheory.Functor.Q_map_comp_mapExtOne_conormalExtClass (inverseImageRestriction g) _ _
     (extensionPresentationComparison Q) (pullbackPresentationComparison Q)
     ((DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
       (Stacks.SheafOfModules.quasiIso_naiveCotangentComplexComparison _ _ _ _ _))
@@ -421,7 +422,7 @@ theorem extClass_inverseImagePullback
       (Opens.grothendieckTopology Y.carrier) (inverseImageBaseRing (g ≫ f)) Y.sheaf
       (structureRingMap (g ≫ f)) Q.generators Q.generatorsMap) _
     ((congrArg (· ≫ _) (pullbackPresentationMap_f_negOne Q)).trans
-      (Functor.eqToHom_comp_comp_map_eqToHom_comp_map _ _ _ _ _ _ _
+      (CategoryTheory.Functor.eqToHom_comp_comp_map_eqToHom_comp_map _ _ _ _ _ _ _
         (pullbackConormalMap_comp Q)))).symm
 
 /-- **The class of `𝒪'₂`.** The class, under the bijection of **Stacks 0GPZ** for the ringed
@@ -440,3 +441,4 @@ theorem isomorphismClassesEquivExt_inverseImagePullback
   extClass_inverseImagePullback Q
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

@@ -19,14 +19,16 @@ It produces the decompositions `V ≅ ⨁ 𝒪_{Spec k}[0]` that
 * `AlgebraicGeometry.exists_iso_biproduct_perfectUnitSpecField`: the decomposition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -34,10 +36,10 @@ variable {k : Type u} [Field k]
 
 /-- **A perfect complex on `Spec k` concentrated in degree zero, with `H^0` quasi-coherent of
 finite type, is a finite direct sum of copies of `𝒪_{Spec k}[0]` in `D_perf(𝒪_{Spec k})`.** -/
-theorem exists_iso_biproduct_perfectUnitSpecField (V : PerfectDerivedCategory (Spec (.of k)))
+theorem exists_iso_biproduct_perfectUnitSpecField (V : PerfectDerivedCategory (AlgebraicGeometry.Spec (.of k)))
     [V.obj.IsGE 0] [V.obj.IsLE 0]
-    [((DerivedCategory.homologyFunctor (Spec (.of k)).Modules 0).obj V.obj).IsQuasicoherent]
-    [((DerivedCategory.homologyFunctor (Spec (.of k)).Modules 0).obj V.obj).IsFiniteType] :
+    [((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of k)).Modules 0).obj V.obj).IsQuasicoherent]
+    [((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of k)).Modules 0).obj V.obj).IsFiniteType] :
     ∃ n : ℕ, Nonempty (V ≅ ⨁ fun _ : Fin n => (perfectUnitSpecField (k := k))) := by
   obtain ⟨n, ⟨e⟩⟩ := exists_iso_biproduct_singleFunctor_unit_of_isGE_of_isLE V.obj 0
   exact ⟨n, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso
@@ -46,3 +48,4 @@ theorem exists_iso_biproduct_perfectUnitSpecField (V : PerfectDerivedCategory (S
 end AlgebraicGeometry
 
 end
+end Stacks

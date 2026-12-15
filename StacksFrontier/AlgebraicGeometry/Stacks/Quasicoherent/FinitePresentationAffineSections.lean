@@ -51,14 +51,16 @@ The proof has two steps.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {x : 𝒳}
 
 /-- A module that is the cokernel of a linear map from a finite module to a finite free module
@@ -84,7 +86,7 @@ the structure sheaf at `W`, acting compatibly: it is the cokernel of the map bet
 free modules of sections of the presentation. -/
 theorem finitePresentation_sections_of_hasFiniteGlobalPresentation
     (M : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp .fppf).over x))
-    (hM : M.HasFiniteGlobalPresentation) (W : Over x) (hW : IsAffineOver B S hS (p.obj W.left))
+    (hM : (Stacks.SheafOfModules.HasFiniteGlobalPresentation M)) (W : Over x) (hW : IsAffineOver B S hS (p.obj W.left))
     (A : Type*) [CommRing A] [Module A (M.val.obj (op W))]
     (fA : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u) ≃+* A)
     (hfA : ∀ (c : (((ringStructureSheafCore B S hS p hp .fppf).over x).obj.obj (op W) : Type u))
@@ -93,7 +95,7 @@ theorem finitePresentation_sections_of_hasFiniteGlobalPresentation
   obtain ⟨n, k, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcok⟩⟩ := hM
   have _ : HasSheafify ((BigFppfOver.associatedTopology B S hS p .fppf).over x)
       AddCommGrpCat.{max v w u} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max v w u, w, max v w} _
   have _ : ((BigFppfOver.associatedTopology B S hS p .fppf).over x).WEqualsLocallyBijective
       AddCommGrpCat.{max v w u} :=
     SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max v w u, max v w, w} _
@@ -150,7 +152,7 @@ presentation over `Γ(z)`.  This is
 object `Over.mk g` of the slice, whose sections are those of `F` over `z`. -/
 theorem finitePresentation_obj_of_hasFiniteGlobalPresentation_over
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf)) {V z : 𝒳} (g : z ⟶ V)
-    (hV : (F.over V).HasFiniteGlobalPresentation) (hz : IsAffineOver B S hS (p.obj z)) :
+    (hV : (Stacks.SheafOfModules.HasFiniteGlobalPresentation (F.over V))) (hz : IsAffineOver B S hS (p.obj z)) :
     letI := objModule B S hS p hp F z
     Module.FinitePresentation (objRing B S hS p z) (F.val.obj (op z)) :=
   let : Module (objRing B S hS p z) ((F.over V).val.obj (op (Over.mk g))) :=
@@ -172,7 +174,7 @@ affine objects; and finite presentation descends along the product
 (`Module.FinitePresentation.of_forall_bijective_liftBaseChange_pi`). -/
 theorem finitePresentation_objRing_of_isFinitePresentationOnSite
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hF : F.IsQuasicoherentOnSite) (hfp : F.IsFinitePresentationOnSite) (y : 𝒳)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (hfp : (Stacks.SheafOfModules.IsFinitePresentationOnSite F)) (y : 𝒳)
     (hy : IsAffineOver B S hS (p.obj y)) :
     letI := objModule B S hS p hp F y
     Module.FinitePresentation (objRing B S hS p y) (F.val.obj (op y)) := by
@@ -188,10 +190,10 @@ theorem finitePresentation_objRing_of_isFinitePresentationOnSite
     Module.compHom _ (algebraMap (objRing B S hS p y) (objRing B S hS p (z i)))
   have : ∀ i, IsScalarTower (objRing B S hS p y) (objRing B S hS p (z i))
       (F.val.obj (op (z i))) := fun i => IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
-  have : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := hzaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) := hy
+  have : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj (z i))) := hzaff
   have : Module.FaithfullyFlat (objRing B S hS p y) (∀ i, objRing B S hS p (z i)) :=
-    _root_.AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
+    AlgebraicGeometry.faithfullyFlat_pi_gamma_of_ofArrows_mem_fppfPrecoverage
       (fun i => (BigFppfOver.toScheme B S hS).map (p.map (φ i))) hfppf fun _ => rfl
   have : ∀ i, Module.FinitePresentation (objRing B S hS p (z i)) (F.val.obj (op (z i))) := by
     intro i
@@ -210,8 +212,8 @@ finite presentation is quasi-coherent, so this is
 `AlgebraicGeometry.FibredSite.finitePresentation_objRing_of_isFinitePresentationOnSite`. -/
 theorem finitePresentation_obj_of_isFinitePresentationOnSite
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    [F.IsFinitePresentationOnSite] (y : 𝒳)
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y))) :
+    [(Stacks.SheafOfModules.IsFinitePresentationOnSite F)] (y : 𝒳)
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y))) :
     Module.FinitePresentation ((ringStructureSheafCore B S hS p hp .fppf).obj.obj (op y))
       (F.val.obj (op y)) :=
   finitePresentation_objRing_of_isFinitePresentationOnSite B S hS p hp F inferInstance
@@ -225,10 +227,11 @@ quasi-coherent module with that property is of finite presentation on the étale
 finiteness hypothesis on the étale side which Stacks 06WM (5) and Stacks 0771 (7) consume. -/
 theorem isFinitePresentationOnSite_restrictSiteModules_etale_of_fppf
     (𝒴 : Stack.AlgebraicStacks.{u, w} B S hS) (F : Stack.fppfModules B S hS 𝒴)
-    [F.IsFinitePresentationOnSite] :
-    (restrictSiteModules B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids .etale
-      F).IsFinitePresentationOnSite :=
+    [(Stacks.SheafOfModules.IsFinitePresentationOnSite F)] :
+    (Stacks.SheafOfModules.IsFinitePresentationOnSite (restrictSiteModules B S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids .etale
+      F)) :=
   isFinitePresentationOnSite_restrictSiteModules_etale B S hS 𝒴 F inferInstance
     (finitePresentation_obj_of_isFinitePresentationOnSite B S hS _ _ F)
 
 end AlgebraicGeometry.FibredSite
+end Stacks

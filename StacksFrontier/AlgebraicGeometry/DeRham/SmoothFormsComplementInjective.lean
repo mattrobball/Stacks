@@ -39,7 +39,7 @@ universe u v
 namespace exteriorPower
 
 /-- **An exterior power of a projective module is projective.** -/
-theorem projective {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.exteriorPower.projective {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Projective R M] (n : ℕ) : Module.Projective R (⋀[R]^n M) := by
   obtain ⟨s, hs⟩ := Module.projective_def'.mp (inferInstance : Module.Projective R M)
   refine Module.Projective.of_split (exteriorPower.map n s)
@@ -56,7 +56,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f]
 affine opens `W ⊆ f⁻¹V`, `Γ(Ω^d_{X/S}, W)` is a projective `Γ(X, W)`-module. -/
 theorem projective_sections_relativeDifferentialForms (W : X.affineOpens) (V : S.affineOpens)
     (e : W.val ≤ f ⁻¹ᵁ V.val) (d : ℕ) :
-    Module.Projective Γ(X, W.val) Γ(Scheme.Hom.relativeDifferentialForms f (d : ℤ), W.val) := by
+    Module.Projective Γ(X, W.val) Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (d : ℤ), W.val) := by
   have hsm : (f.appLE V.val W.val e).hom.Smooth := HasRingHomProperty.appLE (P := @Smooth) f
     inferInstance V W e
   let := (f.appLE V.val W.val e).hom.toAlgebra
@@ -73,7 +73,7 @@ theorem projective_sections_relativeDifferentialForms (W : X.affineOpens) (V : S
 open.** -/
 theorem isSMulRegular_sections_relativeDifferentialForms (W : X.affineOpens) (V : S.affineOpens)
     (e : W.val ≤ f ⁻¹ᵁ V.val) (d : ℕ) (g : Γ(X, W.val)) (hg : IsRegular g) :
-    IsSMulRegular Γ(Scheme.Hom.relativeDifferentialForms f (d : ℤ), W.val) g :=
+    IsSMulRegular Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (d : ℤ), W.val) g :=
   have := projective_sections_relativeDifferentialForms f W V e d
   Module.Flat.isSMulRegular_of_isRegular hg
 
@@ -99,7 +99,7 @@ theorem eq_zero_of_res_compl_support_eq_zero_of_isSMulRegular {X : Scheme.{u}} (
       show homOfLE (inf_le_left : W.val ⊓ X.basicOpen g ≤ W.val) ≫ homOfLE hWU =
         homOfLE hle ≫ homOfLE (inf_le_left : U ⊓ I.support.compl ≤ U) from rfl,
       op_comp, Functor.map_comp, ConcreteCategory.comp_apply, hs, map_zero]
-  obtain ⟨k, hk⟩ := Scheme.Modules.exists_pow_smul_res_eq_zero_of_isCompact M g W.val
+  obtain ⟨k, hk⟩ := AlgebraicGeometry.Scheme.Modules.exists_pow_smul_res_eq_zero_of_isCompact M g W.val
     W.property.isCompact le_rfl _ hz
   rw [show X.presheaf.map (homOfLE (le_refl W.val)).op g = g by simp] at hk
   exact hM W (g ^ k) (hg.pow k) (hk.trans (smul_zero _).symm)
@@ -109,10 +109,10 @@ theorem eq_zero_of_res_compl_support_eq_zero_of_isSMulRegular {X : Scheme.{u}} (
 `X`, a section of `Ω^d_{X/S}` over `U` that restricts to zero on `U ∖ V(I)` is zero. -/
 theorem eq_zero_of_res_compl_support_eq_zero [IsAffine S] (I : X.IdealSheafData)
     (hI : IsEffectiveCartierDivisor I) (d : ℕ) {U : X.Opens}
-    (s : Γ(Scheme.Hom.relativeDifferentialForms f (d : ℤ), U))
-    (hs : (Scheme.Hom.relativeDifferentialForms f (d : ℤ)).presheaf.map
+    (s : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (d : ℤ), U))
+    (hs : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (d : ℤ)).presheaf.map
       (homOfLE (inf_le_left : U ⊓ I.support.compl ≤ U)).op s = 0) : s = 0 :=
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms f d
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms f d
   eq_zero_of_res_compl_support_eq_zero_of_isSMulRegular _
     (fun W g hg ↦ isSMulRegular_sections_relativeDifferentialForms f W
       ⟨⊤, isAffineOpen_top S⟩ (by simp) d g hg) I hI s hs

@@ -23,15 +23,17 @@ immersion.
 * [Stacks Project, Tag 05W5](https://stacks.math.columbia.edu/tag/05W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An étale universally injective morphism of algebraic spaces over `S` is a monomorphism. -/
@@ -54,3 +56,4 @@ theorem isOpenImmersion_of_isEtale_of_universallyInjective (hX : IsAlgebraicSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

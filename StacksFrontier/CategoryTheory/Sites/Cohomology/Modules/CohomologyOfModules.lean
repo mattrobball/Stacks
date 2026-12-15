@@ -197,14 +197,14 @@ abbrev GlobalSections (M : SheafOfModules.{w} O) := M.sections
 /-- Global sections of a module are maps out of the terminal presheaf of sets, as in the
 source. -/
 def globalSectionsEquivTerminalHom (M : SheafOfModules.{w} O) :
-    GlobalSections O M ≃ Presheaf.globalSections (M.val.presheaf ⋙ forget _) :=
-  (Presheaf.globalSectionsEquivSections (M.val.presheaf ⋙ forget _)).symm
+    GlobalSections O M ≃ CategoryTheory.Presheaf.globalSections (M.val.presheaf ⋙ forget _) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections (M.val.presheaf ⋙ forget _)).symm
 
 /-- The scalars are the global sections of `O` in the source's terminal-presheaf
 formulation. -/
 def globalSectionRingEquivTerminalHom :
-    GlobalSectionRing O ≃ Presheaf.globalSections (O.obj ⋙ forget RingCat) :=
-  (Presheaf.globalSectionsEquivSections (O.obj ⋙ forget RingCat)).symm
+    GlobalSectionRing O ≃ CategoryTheory.Presheaf.globalSections (O.obj ⋙ forget RingCat) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections (O.obj ⋙ forget RingCat)).symm
 
 /-- Forgetting the module structure recovers Mathlib's functor of compatible sections. -/
 def globalSectionsFunctorForget :
@@ -355,12 +355,12 @@ morphisms, form a universal cohomological `δ`-functor. -/
 @[stacks 071H "the universal cohomological delta-functor"]
 theorem exists_universal_cohomologyDeltaFunctor {C : Type u} [SmallCategory C]
     {J : GrothendieckTopology C} (R : Sheaf J RingCat.{u}) :
-    ∃ H : DeltaFunctor (SheafOfModules.{u} R)
+    ∃ H : CategoryTheory.DeltaFunctor (SheafOfModules.{u} R)
         (ModuleCat.{u} (RingCat.sectionsSubring R.obj)),
       (∀ i, H.functor i = cohomologyFunctor R i) ∧ H.IsUniversal := by
   refine ⟨Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
     (globalSectionsFunctor R), fun _ ↦ rfl, ?_⟩
-  apply DeltaFunctor.isUniversal_of_isZero_injective
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective
   intro n I hI
   exact Functor.isZero_rightDerived_obj_injective_succ _ n I
 

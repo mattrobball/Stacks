@@ -66,15 +66,17 @@ is used a second time.
 * [Stacks Project, Tag 03JL](https://stacks.math.columbia.edu/tag/03JL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 /-- **`Ext` out of a zero object vanishes in every degree.**  The degree-`i` extension group is a
 group of morphisms out of the image of the source under the degree-zero inclusion of the abelian
@@ -87,8 +89,9 @@ theorem subsingleton_zExt_of_isZero {C : Type u} [Category.{v} C] [Abelian C]
 end CategoryTheory.Abelian
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **The term `K^p` of the Koszul complex is a zero object when `W_{p+1}` has no points.**  By
@@ -117,8 +120,8 @@ theorem isZero_zExt_koszulComplex_X_of_isEmpty_points (U : SpacesEtale B S hS X)
     (hW : IsEmpty (points B S hS
       (underlying B S hS X (diagonalComplement B S hS X U (p + 1) hsep)).obj))
     (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1}) (q : ℤ) :
-    IsZero (AddCommGrpCat.of (Abelian.zExt ((koszulComplex B S hS X U).X p) F q)) :=
-  have := Abelian.subsingleton_zExt_of_isZero
+    IsZero (AddCommGrpCat.of (CategoryTheory.Abelian.zExt ((koszulComplex B S hS X U).X p) F q)) :=
+  have := CategoryTheory.Abelian.subsingleton_zExt_of_isZero
     (isZero_koszulComplex_X_of_isEmpty_points B S hS X U p hsep hW) F q
   AddCommGrpCat.isZero_of_subsingleton _
 
@@ -139,7 +142,7 @@ theorem isZero_sheafH_of_zExt_column_bounds (W : BigFppfOver B S hS)
       (diagonalComplement B S hS X (chartObj B S hS X W c hc) m hsep)).obj))
     (e : ℕ → ℕ) (F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1})
     (hcol : ∀ (p : ℕ) (q : ℤ), p < d → (e p : ℤ) ≤ q →
-      IsZero (AddCommGrpCat.of (Abelian.zExt
+      IsZero (AddCommGrpCat.of (CategoryTheory.Abelian.zExt
         ((koszulComplex B S hS X (chartObj B S hS X W c hc)).X p) F q)))
     (n : ℕ) (hn : ∀ p : ℕ, p < d → e p + p ≤ n) :
     IsZero (AddCommGrpCat.of (Sheaf.H F n)) := by
@@ -175,7 +178,7 @@ theorem exists_forall_isZero_sheafH_of_exists_zExt_column_bounds (W : BigFppfOve
     (P : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1} → Prop)
     (hcol : ∀ p : ℕ, ∃ ep : ℕ, ∀ F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1},
       P F → ∀ q : ℤ, (ep : ℤ) ≤ q →
-        IsZero (AddCommGrpCat.of (Abelian.zExt
+        IsZero (AddCommGrpCat.of (CategoryTheory.Abelian.zExt
           ((koszulComplex B S hS X (chartObj B S hS X W c hc)).X p) F q))) :
     ∃ N : ℕ, ∀ F : Sheaf (topology B S hS X) AddCommGrpCat.{u + 1},
       P F → ∀ n : ℕ, N ≤ n → IsZero (AddCommGrpCat.of (Sheaf.H F n)) := by
@@ -189,3 +192,4 @@ theorem exists_forall_isZero_sheafH_of_exists_zExt_column_bounds (W : BigFppfOve
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

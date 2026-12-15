@@ -45,7 +45,8 @@ enough injectives (`AdequateFunctor.moduleValuedFunctor_enoughInjectives`).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w t t' v₁ v₂ u₁ u₂ u
 
@@ -272,3 +273,4 @@ theorem subsingleton_ext_pushforward_of_projective_restrictFunctor
 end Ext
 
 end AdequateFunctor
+end Stacks

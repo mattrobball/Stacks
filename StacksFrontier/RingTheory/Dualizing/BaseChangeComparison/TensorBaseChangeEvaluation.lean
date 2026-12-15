@@ -36,9 +36,10 @@ the chain map `h` of `Dualizing.derivedTensorBaseChange_eq_model` is not needed 
 * [Stacks Project, Tag 0E1X](https://stacks.math.columbia.edu/tag/0E1X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StacksDraft.DerivedHom
+open _root_.CategoryTheory StacksDraft.DerivedHom
 
 namespace Dualizing
 
@@ -95,3 +96,4 @@ theorem derivedTensorBaseChange_eq_evaluation
 end Dualizing
 
 end
+end Stacks

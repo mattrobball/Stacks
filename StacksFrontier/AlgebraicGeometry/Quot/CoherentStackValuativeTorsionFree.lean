@@ -46,44 +46,46 @@ The statements are made for an arbitrary ring map `R ⟶ A` under which the nonz
 * [Stacks Project, Tag 0DLR](https://stacks.math.columbia.edu/tag/0DLR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The pullback along `Spec A ⟶ Spec R` of a nonzero global function on `Spec R` is a unit, if
 the nonzero elements of `R` become units in `A`. -/
 theorem isUnit_Spec_map_appTop {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
     (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebraMap R A r))
-    (t : Γ(Spec (CommRingCat.of R), ⊤)) (ht : t ≠ 0) :
-    IsUnit ((Spec.map (CommRingCat.ofHom (algebraMap R A))).appTop t) := by
-  set t' : R := (Scheme.ΓSpecIso (CommRingCat.of R)).hom t
-  have htt' : t = (Scheme.ΓSpecIso (CommRingCat.of R)).inv t' :=
-    (Iso.hom_inv_id_apply (Scheme.ΓSpecIso (CommRingCat.of R)) t).symm
+    (t : Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤)) (ht : t ≠ 0) :
+    IsUnit ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))).appTop t) := by
+  set t' : R := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).hom t
+  have htt' : t = (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv t' :=
+    (Iso.hom_inv_id_apply (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)) t).symm
   have ht' : t' ≠ 0 := fun h0 => ht (by rw [htt', h0, map_zero])
   have hnat := congrArg (fun φ => φ t')
-    (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R A)))
+    (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R A)))
   simp only [ConcreteCategory.comp_apply] at hnat
   rw [htt', ← hnat]
-  exact (hRA t' ht').map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+  exact (hRA t' ht').map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
 
 /-- A morphism of objects of the big fppf site equal, up to the identifications of its source and
 target, to the morphism underlying `Spec A ⟶ Spec R`, pulls back nonzero global functions to
 units if the nonzero elements of `R` become units in `A`. -/
 theorem isUnit_appTop_of_eq_eqToHom {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
     (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebraMap R A r))
-    {hR : B.Contains (Spec (.of R))} {hA : B.Contains (Spec (.of A))} {b : Spec (.of R) ⟶ S}
+    {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {b : AlgebraicGeometry.Spec (.of R) ⟶ S}
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q)
-    (hP : P = siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b))
+    (hP : P = siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b))
     (hQ : Q = siteObject B S hS hR b)
     (hψ : ψ = eqToHom hP ≫ (Over.homMk
-        (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+        (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) ≫ eqToHom hQ.symm)
     (t : Γ((BigFppfOver.toScheme B S hS).obj Q, ⊤)) (ht : t ≠ 0) :
     IsUnit (((BigFppfOver.toScheme B S hS).map ψ).appTop t) := by
@@ -94,7 +96,7 @@ theorem isUnit_appTop_of_eq_eqToHom {R A : Type u} [CommRing R] [CommRing A] [Al
 
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
-  {hR : B.Contains (Spec (.of R))} {hA : B.Contains (Spec (.of A))} {b : Spec (.of R) ⟶ S}
+  {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {b : AlgebraicGeometry.Spec (.of R) ⟶ S}
   {U T : SchemesOver Y} (h : U ⟶ T)
 
 /-- **The nonzero functions on `T` pull back to units on `U`.**  For a morphism `h : U ⟶ T` of
@@ -103,14 +105,14 @@ units in `A` (for instance `A` the fraction field of a domain `R`), the pullback
 every nonzero global function on `T` is a unit. -/
 theorem isUnit_appTop_of_isHomLift (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebraMap R A r))
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (t : Γ((BigFppfOver.toScheme B S hS).obj T.left, ⊤)) (ht : t ≠ 0) :
     IsUnit (((BigFppfOver.toScheme B S hS).map h.left).appTop t) := by
-  let φ : siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+  let φ : siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
       siteObject B S hS hR b :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))))
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))
   exact isUnit_appTop_of_eq_eqToHom hRA h.left
     (IsHomLift.domain_eq (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y) φ h)
     (IsHomLift.codomain_eq (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y) φ h)
@@ -119,14 +121,14 @@ theorem isUnit_appTop_of_isHomLift (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebra
 /-- The scheme of a test scheme lying over `Spec R` is `Spec R`. -/
 noncomputable def isoSpecOfIsHomLift
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h) :
-    (BigFppfOver.toScheme B S hS).obj T.left ≅ Spec (CommRingCat.of R) :=
-  let φ : siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+    (BigFppfOver.toScheme B S hS).obj T.left ≅ AlgebraicGeometry.Spec (CommRingCat.of R) :=
+  let φ : siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
       siteObject B S hS hR b :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))))
-  eqToIso (show (BigFppfOver.toScheme B S hS).obj T.left = Spec (CommRingCat.of R) from
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))
+  eqToIso (show (BigFppfOver.toScheme B S hS).obj T.left = AlgebraicGeometry.Spec (CommRingCat.of R) from
     congrArg (BigFppfOver.toScheme B S hS).obj
       (IsHomLift.codomain_eq (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y) φ h))
 
@@ -137,8 +139,8 @@ pullback to it of a nonzero global function on `T` is a unit. -/
 theorem isUnit_appTop_chart_baseChangeMap_of_isHomLift
     (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebraMap R A r))
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (U' : SmallEtale B S hS (baseChangeSpace f U).obj)
     (γ : (SmallEtale.toOver B S hS (baseChangeSpace f U).obj).obj U' ⟶ T.left)
@@ -154,7 +156,7 @@ theorem isUnit_appTop_chart_baseChangeMap_of_isHomLift
     change _ = yoneda.map γ₀ ≫ ((schemeSpaceFunctor B S hS).map h.left).hom
     rw [Functor.map_preimage]
     rfl
-  rw [hγ₀, Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
+  rw [hγ₀, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply]
   exact (isUnit_appTop_of_isHomLift R A h hRA hh t ht).map _
 
 /-- **`j_*F_K` is torsion free over `T`.**  Let `R` be a valuation ring, `R ⟶ A` a ring map under
@@ -165,11 +167,11 @@ torsion free over `T`. -/
 theorem isTorsionFreeOver_modulePushforward_baseChangeMap_of_isHomLift [IsDomain R]
     [ValuationRing R] (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebraMap R A r))
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsTorsionFreeOver B S hS (baseChangeSpace f T).property (baseChangeInclusion f T).hom
       ((modulePushforward B S hS (baseChangeMap f h)).obj F) :=
   isTorsionFreeOver_modulePushforward_of_valuationRing (isoSpecOfIsHomLift R A h hh)
@@ -184,11 +186,11 @@ every subobject `G ⊂ j_*F` is torsion free over `T`, in the form consumed by
 theorem isTorsionFreeOver_subobject_modulePushforward_baseChangeMap [IsDomain R]
     [ValuationRing R] (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebraMap R A r))
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (G : Subobject ((modulePushforward B S hS (baseChangeMap f h)).obj F)) :
     IsTorsionFreeOver B S hS (baseChangeSpace f T).property (baseChangeInclusion f T).hom
       (G : Modules.{u, u} B S hS (baseChangeSpace f T).obj (baseChangeSpace f T).property) :=
@@ -204,15 +206,15 @@ free, hence flat by Stacks 0539, hence of finite presentation by Stacks 0DLR. -/
 theorem isFlatOver_and_isFinitePresentationOnCharts_subobject_pushforward
     [IsDomain R] [ValuationRing R] (hRA : ∀ r : R, r ≠ 0 → IsUnit (algebraMap R A r))
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (hfp : IsLocallyOfFinitePresentation B S hS (baseChangeInclusion f T).hom)
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (G : Subobject ((modulePushforward B S hS (baseChangeMap f h)).obj F))
-    [hGqc : (G : Modules.{u, u} B S hS (baseChangeSpace f T).obj
-      (baseChangeSpace f T).property).IsQuasicoherentOnSite]
+    [hGqc : (SheafOfModules.IsQuasicoherentOnSite (G : Modules.{u, u} B S hS (baseChangeSpace f T).obj
+      (baseChangeSpace f T).property))]
     (hGft : SheafOfModules.IsFiniteTypeOnSite
       (G : Modules.{u, u} B S hS (baseChangeSpace f T).obj (baseChangeSpace f T).property)) :
     IsFlatOver B S hS (baseChangeSpace f T).property (baseChangeInclusion f T).hom
@@ -226,3 +228,4 @@ theorem isFlatOver_and_isFinitePresentationOnCharts_subobject_pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

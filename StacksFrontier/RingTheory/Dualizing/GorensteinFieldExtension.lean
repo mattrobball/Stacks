@@ -59,9 +59,10 @@ below, and the second is existentially quantified in
 * [Stacks Project, Tag 00SS](https://stacks.math.columbia.edu/tag/00SS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -105,3 +106,4 @@ public theorem isGorensteinRing_tensorProduct_of_essFiniteType_fieldExtension
 end Dualizing
 
 end
+end Stacks

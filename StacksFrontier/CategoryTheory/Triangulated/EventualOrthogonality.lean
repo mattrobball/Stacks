@@ -27,23 +27,25 @@ triangulated envelope `⟨G⟩`. This is the step "(2) implies (7)(a)" in the pr
 * [Stacks, Tag 0GEN](https://stacks.math.columbia.edu/tag/0GEN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u v' u'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Preadditive Pretriangulated ZeroObject
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Preadditive _root_.CategoryTheory.Pretriangulated ZeroObject
 
 /-- If `p : A ⟶ B` is an epimorphism and there is at most one morphism `A ⟶ X`, then there is at
 most one morphism `B ⟶ X`. -/
-private theorem subsingleton_of_epi {C : Type u} [Category.{v} C] {A B X : C} (p : A ⟶ B) [Epi p]
+private theorem subsingleton_of_epi {C : Type u} [CategoryTheory.Category.{v} C] {A B X : C} (p : A ⟶ B) [CategoryTheory.Epi p]
     [Subsingleton (A ⟶ X)] : Subsingleton (B ⟶ X) :=
-  ⟨fun _ _ => (cancel_epi p).1 (Subsingleton.elim _ _)⟩
+  ⟨fun _ _ => (CategoryTheory.cancel_epi p).1 (Subsingleton.elim _ _)⟩
 
 /-- If every morphism `B ⟶ X` factors through `g : B ⟶ D` and there is at most one morphism
 `D ⟶ X`, then there is at most one morphism `B ⟶ X`. -/
-private theorem subsingleton_of_factors_left {C : Type u} [Category.{v} C] {B D X : C} (g : B ⟶ D)
+private theorem subsingleton_of_factors_left {C : Type u} [CategoryTheory.Category.{v} C] {B D X : C} (g : B ⟶ D)
     (h : ∀ f : B ⟶ X, ∃ k : D ⟶ X, f = g ≫ k) [Subsingleton (D ⟶ X)] :
     Subsingleton (B ⟶ X) := by
   refine ⟨fun f f' => ?_⟩
@@ -53,7 +55,7 @@ private theorem subsingleton_of_factors_left {C : Type u} [Category.{v} C] {B D 
 
 /-- If every morphism `A ⟶ B` factors through `g : D ⟶ B` and there is at most one morphism
 `A ⟶ D`, then there is at most one morphism `A ⟶ B`. -/
-private theorem subsingleton_of_factors_right {C : Type u} [Category.{v} C] {A B D : C}
+private theorem subsingleton_of_factors_right {C : Type u} [CategoryTheory.Category.{v} C] {A B D : C}
     (g : D ⟶ B) (h : ∀ f : A ⟶ B, ∃ k : A ⟶ D, f = k ≫ g) [Subsingleton (A ⟶ D)] :
     Subsingleton (A ⟶ B) := by
   refine ⟨fun f f' => ?_⟩
@@ -63,8 +65,8 @@ private theorem subsingleton_of_factors_right {C : Type u} [Category.{v} C] {A B
 
 section Pretriangulated
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [Pretriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
 
 section Triangles
 
@@ -106,33 +108,33 @@ section Shift
 def EventuallyOrthogonal (l : Filter ℤ) (P E : C) : Prop :=
   ∀ᶠ i in l, Subsingleton (P⟦-i⟧ ⟶ E)
 
-omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- A morphism `X⟦n⟧ ⟶ E` is a morphism `X ⟶ E⟦-n⟧`, the shifts being adjoint. -/
 theorem subsingleton_shift_iff (X E : C) (n : ℤ) :
     Subsingleton (X⟦n⟧ ⟶ E) ↔ Subsingleton (X ⟶ E⟦-n⟧) :=
-  ((shiftEquiv C n).toAdjunction.homEquiv X E).subsingleton_congr
+  ((CategoryTheory.shiftEquiv C n).toAdjunction.homEquiv X E).subsingleton_congr
 
 variable {l : Filter ℤ} (hl : ∀ k : ℤ, Filter.Tendsto (fun i => i + k) l l)
 
-omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 include hl in
 /-- Eventual orthogonality to `E` is stable under the shifts. -/
 theorem eventuallyOrthogonal_shift {P E : C} (hP : EventuallyOrthogonal l P E) (n : ℤ) :
     EventuallyOrthogonal l (P⟦n⟧) E := by
   refine ((hl (-n)).eventually hP).mono fun i hi => ?_
   have e : (P⟦n⟧)⟦-i⟧ ≅ P⟦-(i + -n)⟧ :=
-    (shiftFunctorAdd' C n (-i) (-(i + -n)) (by omega)).symm.app P
+    (CategoryTheory.shiftFunctorAdd' C n (-i) (-(i + -n)) (by omega)).symm.app P
   exact subsingleton_of_epi e.inv
 
 include hl in
 /-- **Eventual orthogonality propagates through the triangulated envelope.** Along a filter `l` on
 `ℤ` invariant under the translations, if `G` is eventually orthogonal to `E`, so is every object
 of `⟨G⟩`. This is the induction principle of [Stacks, Tag 0ATH]. -/
-theorem triangEnvelope_singleton_le_eventuallyOrthogonal [IsTriangulated C] (G E : C)
+theorem triangEnvelope_singleton_le_eventuallyOrthogonal [CategoryTheory.IsTriangulated C] (G E : C)
     (hG : EventuallyOrthogonal l G E) :
-    (ObjectProperty.singleton G).triangEnvelope ≤ fun P => EventuallyOrthogonal l P E := by
+    (CategoryTheory.ObjectProperty.singleton G).triangEnvelope ≤ fun P => EventuallyOrthogonal l P E := by
   have shiftDist : ∀ (T : Triangle C) (_ : T ∈ distTriang C) (i : ℤ),
       (Triangle.shiftFunctor C (-i)).obj T ∈ distTriang C := fun T hT i =>
     Triangle.shift_distinguished T hT (-i)
@@ -151,7 +153,7 @@ theorem triangEnvelope_singleton_le_eventuallyOrthogonal [IsTriangulated C] (G E
     let T' := (Triangle.shiftFunctor C (-i)).obj T
     have hT' := shiftDist T hT i
     have e : (T.obj₃⟦(-1 : ℤ)⟧)⟦-i⟧ ≅ T'.obj₃⟦(-1 : ℤ)⟧ :=
-      (shiftFunctorComm C (-1) (-i)).app T.obj₃
+      (CategoryTheory.shiftFunctorComm C (-1) (-i)).app T.obj₃
     have : Subsingleton (T'.obj₂ ⟶ E) := hb
     have : Subsingleton (T'.obj₃⟦(-1 : ℤ)⟧ ⟶ E) := subsingleton_of_epi e.hom
     exact subsingleton_obj₁_of_distinguished T' hT'
@@ -165,7 +167,7 @@ theorem triangEnvelope_singleton_le_eventuallyOrthogonal [IsTriangulated C] (G E
     refine (h₁'.and h₂).mono fun i ⟨ha, hb⟩ => ?_
     let T' := (Triangle.shiftFunctor C (-i)).obj T
     have e : (T.obj₁⟦(1 : ℤ)⟧)⟦-i⟧ ≅ T'.obj₁⟦(1 : ℤ)⟧ :=
-      (shiftFunctorComm C 1 (-i)).app T.obj₁
+      (CategoryTheory.shiftFunctorComm C 1 (-i)).app T.obj₁
     have : Subsingleton (T'.obj₂ ⟶ E) := hb
     have : Subsingleton (T'.obj₁⟦(1 : ℤ)⟧ ⟶ E) := subsingleton_of_epi e.hom
     exact subsingleton_obj₃_of_distinguished T' (shiftDist T hT i)
@@ -180,22 +182,22 @@ theorem triangEnvelope_singleton_le_eventuallyOrthogonal [IsTriangulated C] (G E
 
 section Target
 
-omit hl [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit hl [HasZeroObject C] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Eventual orthogonality only depends on the target up to isomorphism. -/
 theorem eventuallyOrthogonal_of_iso_target {P E E' : C} (e : E ≅ E')
     (h : EventuallyOrthogonal l P E) : EventuallyOrthogonal l P E' :=
-  h.mono fun _ _ => ⟨fun _ _ => (cancel_mono e.inv).1 (Subsingleton.elim _ _)⟩
+  h.mono fun _ _ => ⟨fun _ _ => (CategoryTheory.cancel_mono e.inv).1 (Subsingleton.elim _ _)⟩
 
-omit hl [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit hl [HasZeroObject C] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Eventual orthogonality only depends on the source up to isomorphism. -/
 theorem eventuallyOrthogonal_of_iso_source {P P' E : C} (e : P ≅ P')
     (h : EventuallyOrthogonal l P E) : EventuallyOrthogonal l P' E :=
-  h.mono fun i _ => subsingleton_of_epi ((shiftFunctor C (-i)).mapIso e).hom
+  h.mono fun i _ => subsingleton_of_epi ((CategoryTheory.shiftFunctor C (-i)).mapIso e).hom
 
-omit hl [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit hl [HasZeroObject C] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 /-- Everything is eventually orthogonal to a zero object. -/
 theorem eventuallyOrthogonal_of_isZero_target {P E : C} (hE : IsZero E) :
     EventuallyOrthogonal l P E :=
@@ -209,18 +211,18 @@ theorem eventuallyOrthogonal_of_biprod_left {P Q E : C}
   rw [subsingleton_shift_iff] at hi ⊢
   exact subsingleton_of_epi (biprod.fst : P ⊞ Q ⟶ P)
 
-omit [HasZeroObject C] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
-  [Pretriangulated C] in
+omit [HasZeroObject C] [CategoryTheory.Preadditive C] [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
+  [CategoryTheory.Pretriangulated C] in
 include hl in
 /-- Eventual orthogonality to `E` passes to the shifts of `E`. -/
 theorem eventuallyOrthogonal_shift_target {P E : C} (h : EventuallyOrthogonal l P E) (n : ℤ) :
     EventuallyOrthogonal l P (E⟦n⟧) := by
   refine ((hl n).eventually h).mono fun i hi => ?_
   have e : (P⟦-i⟧)⟦-n⟧ ≅ P⟦-(i + n)⟧ :=
-    (shiftFunctorAdd' C (-i) (-n) (-(i + n)) (by omega)).symm.app P
+    (CategoryTheory.shiftFunctorAdd' C (-i) (-n) (-(i + n)) (by omega)).symm.app P
   have h' : Subsingleton ((P⟦-i⟧)⟦-n⟧ ⟶ E) := subsingleton_of_epi e.inv
   exact @Equiv.subsingleton _ _
-    ((shiftEquiv' C (-n) n (by omega)).toAdjunction.homEquiv (P⟦-i⟧) E).symm h'
+    ((CategoryTheory.shiftEquiv' C (-n) n (by omega)).toAdjunction.homEquiv (P⟦-i⟧) E).symm h'
 
 omit hl in
 /-- **Two out of three for the target, second vertex.** -/
@@ -249,8 +251,8 @@ end Pretriangulated
 
 section Adjunction
 
-variable {C : Type u} [Category.{v} C] [HasShift C ℤ]
-  {D : Type u'} [Category.{v'} D] [HasShift D ℤ]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.HasShift C ℤ]
+  {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.HasShift D ℤ]
   {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) [L.CommShift ℤ]
 
 include adj in
@@ -270,3 +272,4 @@ end Adjunction
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

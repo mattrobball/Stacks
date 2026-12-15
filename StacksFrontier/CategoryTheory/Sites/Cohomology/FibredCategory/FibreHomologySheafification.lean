@@ -117,25 +117,25 @@ private theorem coverage_refine_saturate {C : Type*} [Category C]
 private theorem inheritedTopology_refine {X : s.C} {S : Sieve X}
     (hS : S ∈ s.topology X) :
     ∃ R : Presieve X,
-      R ∈ s.p.inheritedPrecoverage s.base.J.toPrecoverage X ∧ Sieve.generate R ≤ S := by
-  let K := s.p.inheritedCoverage s.base.J
+      R ∈ (CategoryTheory.Functor.inheritedPrecoverage s.p s.base.J.toPrecoverage X) ∧ Sieve.generate R ≤ S := by
+  let K := (CategoryTheory.Functor.inheritedCoverage s.p s.base.J)
   have : Precoverage.HasIsos K.toPrecoverage := by
-    change Precoverage.HasIsos (s.p.inheritedPrecoverage s.base.J.toPrecoverage)
+    change Precoverage.HasIsos ((CategoryTheory.Functor.inheritedPrecoverage s.p s.base.J.toPrecoverage))
     infer_instance
   have : Precoverage.IsStableUnderComposition K.toPrecoverage := by
     change Precoverage.IsStableUnderComposition
-      (s.p.inheritedPrecoverage s.base.J.toPrecoverage)
+      ((CategoryTheory.Functor.inheritedPrecoverage s.p s.base.J.toPrecoverage))
     infer_instance
   have hK : S ∈ K.toGrothendieck X := by
     rw [← Coverage.toGrothendieck_toPrecoverage K]
-    simpa [K, Functor.inheritedCoverage, FibredCategorySituation.topology,
-      Functor.inheritedTopology_eq] using hS
+    simpa [K, CategoryTheory.Functor.inheritedCoverage, FibredCategorySituation.topology,
+      CategoryTheory.Functor.inheritedTopology_eq] using hS
   obtain ⟨R, hR, hle⟩ := coverage_refine_saturate K (Coverage.mem_toGrothendieck.mp hK)
-  exact ⟨R, by simpa [K, Functor.inheritedCoverage] using hR, hle⟩
+  exact ⟨R, by simpa [K, CategoryTheory.Functor.inheritedCoverage] using hR, hle⟩
 
 private theorem inheritedPrecoverage_pullback_le_sieve {X : s.C}
     (R : Presieve X)
-    (hR : R ∈ s.p.inheritedPrecoverage s.base.J.toPrecoverage X)
+    (hR : R ∈ (CategoryTheory.Functor.inheritedPrecoverage s.p s.base.J.toPrecoverage X))
     {S : Sieve X} (hRS : Sieve.generate R ≤ S) :
     (Sieve.generate (R.map s.p)).functorPullback s.p ≤ S := by
   intro Z g hg
@@ -393,7 +393,7 @@ private theorem fiberUnit_pullback_square
           ((sheafToPresheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj
             ((presheafToSheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj F)) h =
       fiberCartesianRestriction s F h ≫
-        Functor.whiskerLeft ((Functor.chosenPullbacks s.p).pullbackFunctor h).op
+        Functor.whiskerLeft ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h).op
           (fiberSheafificationUnit s F W) := by
   apply NatTrans.ext
   funext x
@@ -439,13 +439,13 @@ private theorem replacementChainMap_pullback_locally_surjective
             (𝟭 (s.p.Fiber W)) (fiberSheafificationUnit s F W)).f n).hom y =
             ((CategoryHomology.replacementChainMap.{uC, uC,
               max w uD vD uC}
-              ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+              ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
               (fiberCartesianRestriction s
                 ((sheafToPresheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj
                   ((presheafToSheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj F)) h)).f
               n).hom x := by
   classical
-  let c := Functor.chosenPullbacks s.p
+  let c := CategoryTheory.Functor.chosenPullbacks s.p
   let G := (sheafToPresheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj
     ((presheafToSheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj F)
   let I : Finset (ComposableArrows (s.p.Fiber V) n) := DFinsupp.support x
@@ -544,10 +544,10 @@ private theorem replacementChainMap_pullback_locally_injective
     ∃ B : Sieve V, B ∈ s.base.J V ∧
       ∀ ⦃W : s.base.C⦄ (h : W ⟶ V), B h →
         ((CategoryHomology.replacementChainMap.{uC, uC,
-          max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+          max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
           (fiberCartesianRestriction s F h)).f n).hom x = 0 := by
   classical
-  let c := Functor.chosenPullbacks s.p
+  let c := CategoryTheory.Functor.chosenPullbacks s.p
   let ηV := fiberSheafificationUnit s F V
   let I : Finset (ComposableArrows (s.p.Fiber V) n) := DFinsupp.support x
   let X : ComposableArrows (s.p.Fiber V) n → s.C := fun i =>
@@ -624,12 +624,12 @@ private theorem replacementChainMap_pullback_locally_surjective_cycle
             max w uD vD uC} (𝟭 (s.p.Fiber Z))
             (fiberSheafificationUnit s F Z)).f n).hom y =
             ((CategoryHomology.replacementChainMap.{uC, uC,
-              max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+              max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
               (fiberCartesianRestriction s
                 ((sheafToPresheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj
                   ((presheafToSheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj F)) k)).f n).hom
               (((CategoryHomology.replacementChainMap.{uC, uC,
-                max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+                max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
                 (fiberCartesianRestriction s
                   ((sheafToPresheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj
                     ((presheafToSheaf s.topology AddCommGrpCat.{max w uD vD uC}).obj F))
@@ -656,7 +656,7 @@ private theorem replacementChainMap_pullback_locally_surjective_cycle
       (𝟭 (s.p.Fiber T)) (fiberSheafificationUnit s F T)
     let r := CategoryHomology.replacementChainMap.{uC, uC,
       max w uD vD uC}
-      ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+      ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
       (fiberCartesianRestriction s G h)
     have hm := congrArg (fun q => (ConcreteCategory.hom q) y) (m.comm n j)
     have hr := congrArg (fun q => (ConcreteCategory.hom q) x) (r.comm n j)
@@ -695,11 +695,11 @@ private theorem replacementChainMap_pullback_locally_surjective_cycle
   have hy := Classical.choose_spec (hpre h hh)
   let mF := CategoryHomology.replacementChainMap.{uC, uC,
     max w uD vD uC}
-    ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+    ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
     (fiberCartesianRestriction s F k)
   let mG := CategoryHomology.replacementChainMap.{uC, uC,
     max w uD vD uC}
-    ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+    ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
     (fiberCartesianRestriction s G k)
   let uT := CategoryHomology.replacementChainMap.{uC, uC,
     max w uD vD uC}
@@ -716,9 +716,9 @@ private theorem replacementChainMap_pullback_locally_surjective_cycle
     rw [hm, hdiff]
   let mGh := CategoryHomology.replacementChainMap.{uC, uC,
     max w uD vD uC}
-    ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+    ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
     (fiberCartesianRestriction s G h)
-  let p := (Functor.chosenPullbacks s.p).pullbackFunctor k
+  let p := (CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k
   let tF : (Functor.Fiber.fiberInclusion (p := s.p) (S := T)).op ⋙ F ⟶
       p.op ⋙ ((Functor.Fiber.fiberInclusion (p := s.p) (S := Z)).op ⋙ F) :=
     fiberCartesianRestriction s F k
@@ -947,10 +947,10 @@ private theorem fiberHomology_unit_locally_surjective
     let mU := CategoryHomology.replacementChainMap.{uC, uC,
       max w uD vD uC} (𝟭 (s.p.Fiber Z)) (fiberSheafificationUnit s F Z)
     let mGh := CategoryHomology.replacementChainMap.{uC, uC,
-      max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+      max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
         (fiberCartesianRestriction s G h)
     let mGk := CategoryHomology.replacementChainMap.{uC, uC,
-      max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+      max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
         (fiberCartesianRestriction s G k)
     let bF := chainComplex_cyclesOfElement (K := K_FZ) n y hcycle
     let bG := HomologicalComplex.cyclesMap mU n bF
@@ -988,30 +988,30 @@ private theorem fiberHomology_unit_locally_surjective
         I_GZ.inv.hom ((K_GZ.homologyπ n).hom aZ) := by
       change (CategoryHomology.categoryHomologyMap.{uC, uC,
         max w uD vD uC}
-          ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+          ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
           (fiberCartesianRestriction s G k) n).hom
           ((CategoryHomology.categoryHomologyMap.{uC, uC,
             max w uD vD uC}
-            ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+            ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
             (fiberCartesianRestriction s G h) n).hom
               (I_V.inv.hom ((K_V.homologyπ n).hom a))) = _
       calc
         _ = (CategoryHomology.categoryHomologyMap.{uC, uC,
           max w uD vD uC}
-              ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+              ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
               (fiberCartesianRestriction s G k) n).hom
               (I_GT.inv.hom ((K_GT.homologyπ n).hom aT)) :=
             congrArg (fun q =>
               (CategoryHomology.categoryHomologyMap.{uC, uC,
                 max w uD vD uC}
-                ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+                ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
                 (fiberCartesianRestriction s G k) n).hom q)
               (categoryHomologyMap_replacement_apply.{uC, max w uD vD uC}
-                ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+                ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
                 (fiberCartesianRestriction s G h) n a aT (by simp [aT, mGh]))
         _ = I_GZ.inv.hom ((K_GZ.homologyπ n).hom aZ) :=
             categoryHomologyMap_replacement_apply.{uC, max w uD vD uC}
-              ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+              ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
               (fiberCartesianRestriction s G k) n aT aZ (by simp [aZ, mGk])
     have hz : I_V.inv.hom ((K_V.homologyπ n).hom a) = z := by
       apply (AddCommGrpCat.mono_iff_injective I_V.hom).mp inferInstance
@@ -1081,11 +1081,11 @@ private theorem fiberHomology_unit_locally_injective
     (s := s) (F := F) (n + 1) q
   let mF (T : s.base.C) (h : T ⟶ V) :=
     CategoryHomology.replacementChainMap.{uC, uC,
-      max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+      max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
       (fiberCartesianRestriction s F h)
   let mG (T : s.base.C) (h : T ⟶ V) :=
     CategoryHomology.replacementChainMap.{uC, uC,
-      max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+      max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
       (fiberCartesianRestriction s G h)
   let uT (T : s.base.C) := CategoryHomology.replacementChainMap.{uC, uC,
     max w uD vD uC} (𝟭 (s.p.Fiber T)) (fiberSheafificationUnit s F T)
@@ -1099,7 +1099,7 @@ private theorem fiberHomology_unit_locally_injective
     intro T h hh
     let qlift := Classical.choose (hlift h hh)
     have hq := Classical.choose_spec (hlift h hh)
-    let p := (Functor.chosenPullbacks s.p).pullbackFunctor h
+    let p := (CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h
     let tF : (Functor.Fiber.fiberInclusion (p := s.p) (S := V)).op ⋙ F ⟶
         p.op ⋙ ((Functor.Fiber.fiberInclusion (p := s.p) (S := T)).op ⋙ F) :=
       fiberCartesianRestriction s F h
@@ -1154,7 +1154,7 @@ private theorem fiberHomology_unit_locally_injective
     let qlift := Classical.choose (hlift h hh)
     let mFh := mF T h
     let mFk := CategoryHomology.replacementChainMap.{uC, uC,
-      max w uD vD uC} ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+      max w uD vD uC} ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
         (fiberCartesianRestriction s F k)
     let K_FT := CategoryHomology.simplicialReplacementComplex
       ((Functor.Fiber.fiberInclusion (p := s.p) (S := T)).op ⋙ F)
@@ -1199,10 +1199,10 @@ private theorem fiberHomology_unit_locally_injective
       max w uD vD uC} ((Functor.Fiber.fiberInclusion (p := s.p) (S := V)).op ⋙ F) n
     have hres : (H.map (.op k)).hom ((H.map (.op h)).hom z) = 0 := by
       have hrep := categoryHomologyMap_replacement_apply.{uC, max w uD vD uC}
-        ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+        ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
         (fiberCartesianRestriction s F h) n cV aT (by simp [aT, mFh, mF])
       have hrep' := categoryHomologyMap_replacement_apply.{uC, max w uD vD uC}
-        ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+        ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
         (fiberCartesianRestriction s F k) n aT aZ rfl
       have hz : I_FV.inv.hom ((K_FV.homologyπ n).hom cV) = z := by
         have hcV' := hcV
@@ -1214,11 +1214,11 @@ private theorem fiberHomology_unit_locally_injective
         fiberHomologyPresheaf_map s F n h]
       change (CategoryHomology.categoryHomologyMap.{uC, uC,
           max w uD vD uC}
-          ((Functor.chosenPullbacks s.p).pullbackFunctor k)
+          ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor k)
           (fiberCartesianRestriction s F k) n).hom
           ((CategoryHomology.categoryHomologyMap.{uC, uC,
             max w uD vD uC}
-            ((Functor.chosenPullbacks s.p).pullbackFunctor h)
+            ((CategoryTheory.Functor.chosenPullbacks s.p).pullbackFunctor h)
             (fiberCartesianRestriction s F h) n).hom
               (I_FV.inv.hom ((K_FV.homologyπ n).hom cV))) = 0
       rw [hrep, hrep', hπaZ]

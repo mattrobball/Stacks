@@ -126,13 +126,15 @@ the clause `codimension … = 1` is index `2` and `deltaDimension … = n - 1` i
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -322,9 +324,9 @@ An integral closed subspace `Z ⊆ X` contributing to that coefficient has a non
 theorem properPushforwardCoeff_divisorCycleCoefficients_eq_zero
     (hintX : IsIntegralSpace D.site D.base D.base_mem X)
     (hintY : IsIntegralSpace D.site D.base D.base_mem Y)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x)
-    (dY : DimensionFunction (points D.site D.base D.base_mem Y))
+    (dY : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Y))
     (hdY : ∀ y, dY y = D.deltaValue sY y) {n : ℤ}
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt)) (f : X ⟶ Y)
@@ -383,9 +385,9 @@ variable (LX : Modules.{u, u} D.site D.base D.base_mem X hX.1)
 
 variable (hintX : IsIntegralSpace D.site D.base D.base_mem X)
     (hintY : IsIntegralSpace D.site D.base D.base_mem Y)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x)
-    (dY : DimensionFunction (points D.site D.base D.base_mem Y))
+    (dY : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Y))
     (hdY : ∀ y, dY y = D.deltaValue sY y) {n : ℤ}
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt))
@@ -602,3 +604,4 @@ end Identities
 end AlgebraicGeometry.Space
 
 end
+end Stacks

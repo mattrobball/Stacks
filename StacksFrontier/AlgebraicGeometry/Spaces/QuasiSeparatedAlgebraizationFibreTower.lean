@@ -28,21 +28,23 @@ quasi-separated case of Stacks 0GHK
   change of `u : F_n ⟶ Q`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] {I : Ideal A} {B : BigFppfSite.{u}}
-  {hS : B.Contains (Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
-  {F G Q R : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+  {hS : B.Contains (AlgebraicGeometry.Spec (.of A))} {hSn : ∀ n, B.Contains (adicThickening A I n)}
+  {F G Q R : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
 
 /-- Properness is stable under base change, read on a cartesian square of presheaves between
 algebraic spaces. -/
-theorem isProper_snd_of_isPullback {S : Scheme.{u}} {hS' : B.Contains S}
+theorem isProper_snd_of_isPullback {S : AlgebraicGeometry.Scheme.{u}} {hS' : B.Contains S}
     {W X Y Z : (BigFppfOver B S hS')ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS' W)
     (hX : IsAlgebraicSpace B S hS' X) (hY : IsAlgebraicSpace B S hS' Y)
     (hZ : IsAlgebraicSpace B S hS' Z) {fst : W ⟶ X} {snd : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
@@ -58,7 +60,7 @@ theorem isProper_snd_of_isPullback {S : Scheme.{u}} {hS' : B.Contains S}
 
 /-- Étaleness is stable under base change, read on a cartesian square of presheaves between
 algebraic spaces. -/
-theorem isEtale_snd_of_isPullback {S : Scheme.{u}} {hS' : B.Contains S}
+theorem isEtale_snd_of_isPullback {S : AlgebraicGeometry.Scheme.{u}} {hS' : B.Contains S}
     {W X Y Z : (BigFppfOver B S hS')ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS' W)
     (hX : IsAlgebraicSpace B S hS' X) (hY : IsAlgebraicSpace B S hS' Y)
     (hZ : IsAlgebraicSpace B S hS' Z) {fst : W ⟶ X} {snd : W ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
@@ -74,7 +76,7 @@ theorem isEtale_snd_of_isPullback {S : Scheme.{u}} {hS' : B.Contains S}
 
 /-- Two morphisms into the base agree: the base is the terminal presheaf. -/
 theorem eq_of_hom_yoneda_baseObject (a b : F ⟶ yoneda.obj (baseObject A B hS)) : a = b :=
-  (isTerminal_yoneda_obj_base B (Spec (.of A)) hS).hom_ext a b
+  (isTerminal_yoneda_obj_base B (AlgebraicGeometry.Spec (.of A)) hS).hom_ext a b
 
 /-! ### Cartesian towers of fibre products -/
 
@@ -131,7 +133,7 @@ theorem isPullback_adicFibreMap_fst {fF : F ⟶ yoneda.obj (baseObject A B hS)} 
 section Product
 
 variable {fF : F ⟶ yoneda.obj (baseObject A B hS)} {fQ : Q ⟶ yoneda.obj (baseObject A B hS)}
-  {P : BigFppfOver B (Spec (.of A)) hS} (p : P ⟶ baseObject A B hS)
+  {P : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS} (p : P ⟶ baseObject A B hS)
 
 /-- **The `n`-th adic fibre of `F ×_S P` is `F_n ×_S P`**: the square formed by the adic fibre
 `(F ×_S P)_n ⟶ F_n` of the projection and the projections to `P` and to the base is
@@ -193,3 +195,4 @@ end Product
 end AlgebraicGeometry.Space
 
 end
+end Stacks

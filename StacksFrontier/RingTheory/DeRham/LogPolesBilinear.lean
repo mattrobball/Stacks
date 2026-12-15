@@ -72,7 +72,7 @@ Where `J = (t)` its diagonal value `B(t, t) = t · d(φ(t)) − dt ∧ φ(t)` is
 `t` of the differential of the log form `φ(t)/t`. -/
 def logPairingFun (φ : ↥J →ₗ[R] ↥(⋀[R]^p (Ω[R⁄A]))) (a b : ↥J) :
     ↥(⋀[R]^(p + 1) (Ω[R⁄A])) :=
-  (a : R) • deRhamDifferential (A := A) p (φ b) -
+  (a : R) • KaehlerDifferential.deRhamDifferential (A := A) p (φ b) -
     exteriorPower.wedgeLeft (KaehlerDifferential.D A R (b : R)) p (φ a)
 
 variable {A}
@@ -103,7 +103,7 @@ theorem logPairingFun_smul_right (φ : ↥J →ₗ[R] ↥(⋀[R]^p (Ω[R⁄A])))
       (b : R) • exteriorPower.wedgeLeft (KaehlerDifferential.D A R c) p (φ a) := by
     simpa only [map_smul] using
       congrArg (exteriorPower.wedgeLeft (KaehlerDifferential.D A R c) p) hcomm
-  simp only [logPairingFun, Submodule.coe_smul, smul_eq_mul, map_smul, deRhamDifferential_smul,
+  simp only [logPairingFun, Submodule.coe_smul, smul_eq_mul, map_smul, KaehlerDifferential.deRhamDifferential_smul,
     Derivation.leibniz, exteriorPower.wedgeLeft_add, LinearMap.add_apply,
     exteriorPower.wedgeLeft_smul, LinearMap.smul_apply, smul_add, smul_sub, smul_smul,
     mul_comm (a : R) c]
@@ -114,8 +114,8 @@ theorem logPairingFun_smul_right (φ : ↥J →ₗ[R] ↥(⋀[R]^p (Ω[R⁄A])))
 theorem logPairingFun_symm (φ : ↥J →ₗ[R] ↥(⋀[R]^p (Ω[R⁄A]))) (a b : ↥J) :
     logPairingFun A φ a b = logPairingFun A φ b a := by
   have hcomm : (a : R) • φ b = (b : R) • φ a := smul_apply_comm φ b.property a.property
-  have hd := congrArg (deRhamDifferential (A := A) p) hcomm
-  rw [deRhamDifferential_smul, deRhamDifferential_smul] at hd
+  have hd := congrArg (KaehlerDifferential.deRhamDifferential (A := A) p) hcomm
+  rw [KaehlerDifferential.deRhamDifferential_smul, KaehlerDifferential.deRhamDifferential_smul] at hd
   simp only [logPairingFun]
   rw [sub_eq_sub_iff_add_eq_add]
   exact (add_comm _ _).trans (hd.trans (add_comm _ _))

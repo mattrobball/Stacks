@@ -78,7 +78,7 @@ product is bilinear in arbitrary cycles, which is all the reduction needs.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -102,18 +102,18 @@ of its clauses,
 `Stacks.Intersection.CycleFlatPullback.flatPullback_torFormulaCycleIntersectionProduct_eq`.
 -/
 theorem flatPullback_torSubvarietyProductOfBound (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y) (f : X ⟶ Y)
     [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (n : ℤ) (v w : Y)
     (h : haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
       TorSupportBound (fieldChowSituation K) sY hY n v w) :
-    haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) n
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) n
           ⟨torSubvarietyProductOfBound (fieldChowSituation K) sY hY n h,
             intersectionProductCycle_mem_cyclesOfDimension (fieldChowSituation K) sY hY
               (structureSheafAt v) (structureSheafAt w) (isCoherent_structureSheafAt v)
@@ -121,8 +121,8 @@ theorem flatPullback_torSubvarietyProductOfBound (K : Type u) [Field K] {X Y : S
       intersectionProductCycle (fieldChowSituation K) sX hX
         ((Scheme.Modules.pullback f).obj (structureSheafAt v))
         ((Scheme.Modules.pullback f).obj (structureSheafAt w))
-        (isCoherent_pullback f (structureSheafAt v))
-        (isCoherent_pullback f (structureSheafAt w)) (n + (e : ℤ))
+        (AlgebraicGeometry.isCoherent_pullback f (structureSheafAt v))
+        (AlgebraicGeometry.isCoherent_pullback f (structureSheafAt w)) (n + (e : ℤ))
         (Stacks.Intersection.FlatPullback.schemeDeltaDimension_torSheaf_flatPullback_le
           K sX sY hX hY f hbase e he (structureSheafAt v) (structureSheafAt w)
           (isCoherent_structureSheafAt v) (isCoherent_structureSheafAt w) n h) :=

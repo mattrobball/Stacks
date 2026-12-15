@@ -33,15 +33,17 @@ interface, which outside developments still refer to, as aliases of those declar
 * [Stacks Project, Tag 04U2](https://stacks.math.columbia.edu/tag/04U2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A scheme over `S` in the chosen big fppf site, equipped with a quasi-coherent module.
 This is `Stacks.QCoh.Object`. -/
@@ -73,9 +75,10 @@ target module along `f` to the source module. -/
 noncomputable abbrev qcohHomEquivPullbackHom (A C : QCohObject B S hS) :
     (A ⟶ C) ≃
       Σ f : A.base ⟶ C.base,
-        (Scheme.Modules.pullback (Stacks.QCoh.Object.schemeMap f)).obj C.module ⟶ A.module :=
+        (AlgebraicGeometry.Scheme.Modules.pullback (Stacks.QCoh.Object.schemeMap f)).obj C.module ⟶ A.module :=
   Stacks.QCoh.homEquivPullbackHom A C
 
 end AlgebraicGeometry
 
 end
+end Stacks

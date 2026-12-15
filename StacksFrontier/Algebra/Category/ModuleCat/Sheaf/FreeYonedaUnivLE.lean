@@ -64,13 +64,15 @@ The smallness hypotheses are the ones the constructions actually use —
 convention of `SeparatorUnivLE.lean`; `UnivLE.{r, v}` and `UnivLE.{w, v}` supply them.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t v w u r
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{w} C] (R : Cᵒᵖ ⥤ RingCat.{r}) [∀ X, Small.{v} (R.obj X)]
 
@@ -245,6 +247,7 @@ instance isLocallySurjective_idRing {J : GrothendieckTopology C} :
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{w} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r})
   [∀ X, Small.{v} (R.obj.obj X)] [LocallySmall.{v} C]
@@ -275,3 +278,4 @@ lemma freeYonedaSheafUnivLEEquiv_comp {M N : SheafOfModules.{v} R} {U : C}
 end SheafOfModules
 
 end
+end Stacks

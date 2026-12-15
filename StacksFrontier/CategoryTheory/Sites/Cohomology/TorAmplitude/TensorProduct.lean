@@ -74,7 +74,7 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 section Flatness
 
-variable {Y : RingedSite.{u, v, max u v}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, max u v}}
   [HasSheafify Y.J AddCommGrpCat.{max u v}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
@@ -83,11 +83,11 @@ is the direct-sum clause of Stacks 05NG after reindexing along `Equiv.ulift`; th
 there has the index type in the universe of the sections, while the direct sums appearing in a
 total complex are indexed by a subtype of `ℤ × ℤ`. -/
 theorem isFlat_coproduct_of_smallIndex {ι : Type}
-    (F : ι → RingedSite.Modules.{u, v, max u v} Y) [HasCoproduct F]
+    (F : ι → AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) [HasCoproduct F]
     (hF : ∀ i, AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v}
       (O := Y.O) (F i)) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v} (O := Y.O) (∐ F) := by
-  let G : ULift.{max u v} ι → RingedSite.Modules.{u, v, max u v} Y := fun i => F i.down
+  let G : ULift.{max u v} ι → AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y := fun i => F i.down
   let _ : HasCoproduct G :=
     hasCoproduct_of_equiv_of_iso F G Equiv.ulift (fun _ => Iso.refl _)
   refine Stacks.SheafOfModules.FlatRetract.isFlat_of_iso Y.O (M := ∐ G) ?_
@@ -101,7 +101,7 @@ theorem isFlat_coproduct_of_smallIndex {ι : Type}
 /-- **Every term of the total complex of a double complex of flat `O`-modules is flat.** The
 term in degree `i` is the direct sum of the terms `Z^{p, q}` with `p + q = i`. -/
 theorem isFlat_total
-    (Z : HomologicalComplex₂ (RingedSite.Modules.{u, v, max u v} Y)
+    (Z : HomologicalComplex₂ (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [Z.HasTotal (ComplexShape.up ℤ)]
     (hflat : ∀ p q, AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, max u v, max u v}
@@ -115,19 +115,19 @@ end Flatness
 
 section Derived
 
-variable {Y : RingedSite.{u, v, max u v}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, max u v}}
   [HasSheafify Y.J AddCommGrpCat.{max u v}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, max u v} Y)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, max u v, max u v, max u v} Y.O).obj
     M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, max u v} Y) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
       (ComplexShape.up ℤ)]
 
 variable (T : DerivedTensorProduct.{u, v, max u v, d} Y)
-  (K L : RingedSite.DerivedModules.{u, v, max u v, d} Y)
+  (K L : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, max u v, d} Y)
 
 /-- **Stacks 09JA for ordered intervals.** The derived tensor product of an object of Tor
 amplitude in `[a, b]` with an object of Tor amplitude in `[c, d]` has Tor amplitude in
@@ -148,7 +148,7 @@ theorem hasTorAmplitude_tensor_of_le (a b c d : ℤ) (hab : a ≤ b) (hcd : c �
     exact fun i hi => hBzero i (by simp only [Set.mem_Icc]; omega)
   have hAkflat := Stacks.SheafOfModules.kFlat_of_boundedAbove_of_flat Y.O A ⟨b, hALE⟩ hAflat
   have hBkflat := Stacks.SheafOfModules.kFlat_of_boundedAbove_of_flat Y.O B ⟨d, hBLE⟩ hBflat
-  let Z : HomologicalComplex₂ (RingedSite.Modules.{u, v, max u v} Y)
+  let Z : HomologicalComplex₂ (AlgebraicGeometry.RingedSite.Modules.{u, v, max u v} Y)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) :=
     (((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).mapBifunctorHomologicalComplex
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj A).obj B

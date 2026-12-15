@@ -100,7 +100,7 @@ theorem isIso_smallEtaleDerivedBaseChangeAb_app_of_isProper [IsProper g]
     (sq : IsPullback e h g f') (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ T))
     (hK : isTorsionPlus.{u, 0} Λ T K) :
     IsIso ((smallEtaleDerivedBaseChangeAb f' g h e sq.w.symm).app
-      ((etaleModuleForgetAb.{u, 0} Λ T).mapDerivedCategoryPlus.obj K)) := by
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ T)).obj K)) := by
   rw [isIso_smallEtaleDerivedBaseChangeAb_app_iff,
     isIso_etaleModuleDerivedBaseChangeMatePlus_app_iff]
   exact isIso_etaleModuleDerivedBaseChange_of_isProper Λ g sq K hK

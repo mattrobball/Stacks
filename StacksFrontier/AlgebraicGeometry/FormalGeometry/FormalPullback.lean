@@ -80,7 +80,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -155,7 +155,7 @@ public noncomputable def formalPullbackModule (X : Scheme.{u}) [IsLocallyNoether
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (Fsys : Stacks.Coherent.CoherentAdicSystems I)
     (α : Fsys.obj ⟶ ((completionFunctor X I).obj G).obj) : X.Modules :=
-  pullback (C := X.Modules) (completionToLimit X I G) (limMap (C := X.Modules) α)
+  Limits.pullback (C := X.Modules) (completionToLimit X I G) (limMap (C := X.Modules) α)
 
 /-- The projection of the formal pullback to `G`. This is the map that realises `α` after
 completion. -/
@@ -798,8 +798,8 @@ public theorem coherent_completion_pullback_sections {X : Scheme.{u}} [IsLocally
       (completionToLimit X I G).val.app (op U.val) g) :
     ∃! m : Γ(F.obj, U), affineSectionMap a.hom U m = g ∧
       (completionToLimit X I F).val.app (op U.val) m = x := by
-  have hFc : F.obj.IsCoherent := F.property
-  have hGc : G.obj.IsCoherent := G.property
+  have hFc : (Root.SheafOfModules.IsCoherent F.obj) := F.property
+  have hGc : (Root.SheafOfModules.IsCoherent G.obj) := G.property
   obtain ⟨hFq, hFt⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj
   obtain ⟨hGq, hGt⟩ :=
@@ -903,7 +903,7 @@ public theorem formalPullbackModule_isCoherent {X : Scheme.{u}} [IsLocallyNoethe
           (∀ V : U.val.toScheme.affineOpens, IsIPowerTorsion Γ(U.val.toScheme, V)
             (Γ((restrictCoherentModules U.val.ι G).obj, V) ⧸
               LinearMap.range (affineSectionMap b.hom V)) ((I.comap U.val.ι).ideal V))) :
-    (formalPullbackModule X I G Fsys α).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (formalPullbackModule X I G Fsys α)) := by
   refine AlgebraicGeometry.Modules.isCoherent_of_restrict _ (fun U : X.affineOpens => U.val)
     (iSup_affineOpens_eq_top X) fun U => ?_
   obtain ⟨F, b, β, hβ, hbK, hbC⟩ := h U

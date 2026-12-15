@@ -27,6 +27,7 @@ reflexive over `A`: the coefficient of `1` in `ψ_y(φ)` is `φ(y)`, and an `A[H
   `N` is reflexive over `A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Finset
@@ -34,6 +35,7 @@ open Finset
 universe u v w
 
 namespace MonoidAlgebra
+open scoped _root_.MonoidAlgebra
 
 variable {A : Type u} [CommRing A] {H : Type v} [Group H] [Fintype H] {N : Type w}
   [AddCommGroup N] [Module A N] (ρ : H →* Module.End A N)
@@ -81,27 +83,27 @@ def DualRep.equiv : DualRep ρ ≃ₗ[A] Module.Dual A N := LinearEquiv.refl _ _
 omit [Fintype H] in
 /-- The basis element `a h` of `A[H]` acts on `N^∨` by `(a h · φ)(y) = a φ(ρ(h⁻¹) y)`. -/
 lemma single_smul_dualRep (h : H) (a : A) (φ : DualRep ρ) (y : N) :
-    DualRep.equiv ρ (single h a • φ) y = a * DualRep.equiv ρ φ (ρ h⁻¹ y) := by
+    DualRep.equiv ρ (MonoidAlgebra.single h a • φ) y = a * DualRep.equiv ρ φ (ρ h⁻¹ y) := by
   change (MonoidAlgebra.lift A (Module.End A (Module.Dual A N)) H (dualRepAction ρ)
-    (single h a)) φ y = _
+    (MonoidAlgebra.single h a)) φ y = _
   rw [MonoidAlgebra.lift_single]
   rfl
 
 /-- **`ψ_y : N^∨ → A[H]`, `φ ↦ ∑_g φ(g · y) g`**, an `A[H]`-linear map. -/
 def dualRepHom (y : N) : DualRep ρ →ₗ[MonoidAlgebra A H] MonoidAlgebra A H where
-  toFun φ := ∑ g : H, single g (DualRep.equiv ρ φ (ρ g y))
+  toFun φ := ∑ g : H, MonoidAlgebra.single g (DualRep.equiv ρ φ (ρ g y))
   map_add' φ φ' := by
-    simp only [map_add, LinearMap.add_apply, single_add, sum_add_distrib]
+    simp only [map_add, LinearMap.add_apply, MonoidAlgebra.single_add, sum_add_distrib]
   map_smul' r φ := by
-    change ∑ g : H, single g (DualRep.equiv ρ (r • φ) (ρ g y)) =
-      r * ∑ g : H, single g (DualRep.equiv ρ φ (ρ g y))
+    change ∑ g : H, MonoidAlgebra.single g (DualRep.equiv ρ (r • φ) (ρ g y)) =
+      r * ∑ g : H, MonoidAlgebra.single g (DualRep.equiv ρ φ (ρ g y))
     induction r using MonoidAlgebra.induction_linear with
     | zero => simp
     | add s t hs ht =>
-      simp only [add_smul, map_add, LinearMap.add_apply, single_add, sum_add_distrib, hs, ht,
+      simp only [add_smul, map_add, LinearMap.add_apply, MonoidAlgebra.single_add, sum_add_distrib, hs, ht,
         add_mul]
     | single x a =>
-      simp only [single_smul_dualRep, mul_sum, single_mul_single]
+      simp only [single_smul_dualRep, mul_sum, MonoidAlgebra.single_mul_single]
       rw [eq_comm]
       refine Fintype.sum_equiv (Equiv.mulLeft x) _ _ fun g => ?_
       simp [← mul_apply_eq_comp, ← map_mul]
@@ -110,13 +112,13 @@ def dualRepHom (y : N) : DualRep ρ →ₗ[MonoidAlgebra A H] MonoidAlgebra A H 
 lemma dualRepHom_coeff (y : N) (φ : DualRep ρ) (h : H) :
     (dualRepHom ρ y φ).coeff h = DualRep.equiv ρ φ (ρ h y) := by
   classical
-  change (∑ g : H, single g (DualRep.equiv ρ φ (ρ g y))).coeff h = _
+  change (∑ g : H, MonoidAlgebra.single g (DualRep.equiv ρ φ (ρ g y))).coeff h = _
   simp [MonoidAlgebra.coeff_sum, MonoidAlgebra.coeff_single, Finsupp.single_apply]
 
 omit [Fintype H] in
 /-- Scalar multiplication by `a ∈ A` on `N^∨` agrees with the action of `a · 1 ∈ A[H]`. -/
 lemma smul_dualRep_eq_single_one_smul (a : A) (φ : DualRep ρ) :
-    a • φ = single (1 : H) a • φ := by
+    a • φ = MonoidAlgebra.single (1 : H) a • φ := by
   apply (DualRep.equiv ρ).injective
   ext y
   rw [single_smul_dualRep, inv_one, map_one, one_apply_eq_self]
@@ -135,16 +137,17 @@ theorem bijective_dualRepHom (heval : Function.Bijective (Module.Dual.eval A N))
         map_add' := fun φ φ' => by simp
         map_smul' := fun a φ => by
           change (f (a • (DualRep.equiv ρ).symm φ)).coeff 1 = a • (f _).coeff 1
-          rw [smul_dualRep_eq_single_one_smul, map_smul, smul_eq_mul, coeff_single_mul_apply]
+          rw [smul_dualRep_eq_single_one_smul, map_smul, smul_eq_mul, MonoidAlgebra.coeff_single_mul_apply]
           simp }
     obtain ⟨y, hy⟩ := heval.2 g
     refine ⟨y, LinearMap.ext fun φ => MonoidAlgebra.ext (Finsupp.ext fun h => ?_)⟩
     rw [dualRepHom_coeff, ← coeff_one_single_inv_mul, ← smul_eq_mul, ← map_smul]
-    have := congrArg (fun F => F (DualRep.equiv ρ (single h⁻¹ (1 : A) • φ))) hy
-    change DualRep.equiv ρ (single h⁻¹ (1 : A) • φ) y = (f (single h⁻¹ (1 : A) • φ)).coeff 1
+    have := congrArg (fun F => F (DualRep.equiv ρ (MonoidAlgebra.single h⁻¹ (1 : A) • φ))) hy
+    change DualRep.equiv ρ (MonoidAlgebra.single h⁻¹ (1 : A) • φ) y = (f (MonoidAlgebra.single h⁻¹ (1 : A) • φ)).coeff 1
       at this
     rw [← this, single_smul_dualRep, one_mul, inv_inv]
 
 end MonoidAlgebra
 
 end
+end Stacks

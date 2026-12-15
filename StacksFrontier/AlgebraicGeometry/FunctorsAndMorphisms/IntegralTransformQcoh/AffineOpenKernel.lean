@@ -85,10 +85,11 @@ pseudo-functoriality of `AlgebraicGeometry.affineSourceKernelSourceChangeIso`, i
 * [Stacks Project, Tag 0FZF](https://stacks.math.columbia.edu/tag/0FZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -143,7 +144,7 @@ theorem openSubInclusionOver_trans {U U' U'' : X.left.Opens} (h : U' ≤ U) (h' 
 /-- The map of charts of `X ×_R Y` induced by the inclusion of a smaller open subscheme of
 `X`. -/
 abbrev openSubChartMap {U U' : X.left.Opens} (h : U' ≤ U) :
-    pullback (openSubOver R X U').hom Y.hom ⟶ pullback (openSubOver R X U).hom Y.hom :=
+    Limits.pullback (openSubOver R X U').hom Y.hom ⟶ Limits.pullback (openSubOver R X U).hom Y.hom :=
   sourceChangeMap R (openSubOver R X U) (openSubOver R X U') Y (openSubInclusionOver R X h)
 
 /-- The morphisms `f × id_Y` of Tag 0FZF compose, for a composite given up to equality. -/
@@ -170,7 +171,7 @@ of a smaller open followed by the chart map.**  This is `AlgebraicGeometry.openL
 the chart maps, and it is what lets a comparison living on the chart of `U ⊓ V` produce the
 comparison of the charts of `U` and of `V`. -/
 theorem openLift_baseChangeOpenTargetMap_comp {U U' : X.left.Opens} (h : U' ≤ U)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZ : Z ≤ (baseChangeOpenTargetMap R X Y U').opensRange)
     (hU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange) :
     openLift (baseChangeOpenTargetMap R X Y U') hZ ≫ openSubChartMap R X Y h =
@@ -193,7 +194,7 @@ variable (R : Type u) [CommRing R] (X Y : Over (Spec (.of R)))
 /-- **The kernel attached to an affine open of `X`:** the quasi-coherent module on `U ×_R Y`
 whose integral transform is `F ∘ j_{U,*}`. -/
 def openKernel {U : X.left.Opens} (hU : IsAffineOpen U) :
-    Scheme.QuasicoherentModules (pullback (openSubOver R X U).hom Y.hom) :=
+    Scheme.QuasicoherentModules (Limits.pullback (openSubOver R X U).hom Y.hom) :=
   letI : IsAffine (openSubOver R X U).left := hU
   affineSourceKernel R X Y F hF (openSubOverHom R X U)
 
@@ -230,7 +231,7 @@ def openKernelRestrictSigma {U U' : X.left.Opens} (hU : IsAffineOpen U) (hU' : I
   (Scheme.Modules.restrictFunctorIsoPullback (openSubChartMap R X Y h)).app
       (openKernel R X Y F hF hU).obj ≪≫
     (ObjectProperty.ι (SheafOfModules.isQuasicoherent
-      (pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso
+      (Limits.pullback (openSubOver R X U').hom Y.hom).ringCatSheaf)).mapIso
         (openKernelRestrictIso R X Y F hF hU hU' h)
 
 /-- **The comparison, over an open contained in both charts, of the restrictions of the kernels
@@ -238,7 +239,7 @@ of two affine opens**, taken through the chart of the intersection.  The interse
 affine open because `X` has affine diagonal, so it carries a kernel, and both kernels restrict to
 it. -/
 def openKernelMiddleIso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
     Scheme.Modules.restrict (openKernel R X Y F hF hU).obj
@@ -258,7 +259,7 @@ def openKernelMiddleIso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffin
 /-- **The comparison of the two charts over an open contained in both**, in the shape the `iso`
 field of `AlgebraicGeometry.RestrictIsoGlueData` asks for. -/
 def openKernelChartIso {U V : X.left.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    {Z : (pullback X.hom Y.hom).Opens}
+    {Z : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) :
     (Scheme.Modules.restrict ((Scheme.Modules.pushforward
@@ -275,7 +276,7 @@ shrinking the open.  Both comparisons are taken through the chart of the interse
 `AlgebraicGeometry.openLiftShrinkIso_restrictMiddleIso` says that the comparison through a middle
 chart, shrunk, is the comparison through that chart over the smaller open. -/
 theorem restrictLocal_openKernelChartIso {U V : X.left.Opens} (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) {Z Z' : (pullback X.hom Y.hom).Opens}
+    (hV : IsAffineOpen V) {Z Z' : (Limits.pullback X.hom Y.hom).Opens}
     (hZU : Z ≤ (baseChangeOpenTargetMap R X Y U).opensRange)
     (hZV : Z ≤ (baseChangeOpenTargetMap R X Y V).opensRange) (hZ' : Z' ≤ Z) :
     restrictLocal (openKernelChartIso R X Y F hF hU hV hZU hZV).hom hZ' =
@@ -304,3 +305,4 @@ end Kernel
 end AlgebraicGeometry
 
 end
+end Stacks

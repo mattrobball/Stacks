@@ -102,32 +102,32 @@ degrees bounded by `n` (`AlgebraicGeometry.boundsFiberDegrees_offSection`), so i
 inductive hypothesis. `Stacks.Etale.exists_etale_pullback_iso_of_isCompl` assembles the two. -/
 theorem exists_affine_etale_pullback_iso_of_section (n : ℕ)
     (ih : EssSurjAffineEtalePullbackBounded.{u} n) (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [IsAffine X] [IsAffine Y]
+    [AlgebraicGeometry.UniversalHomeomorphism f] [IsAffine X] [IsAffine Y]
     {U : Scheme.{u}} (p : U ⟶ X) [Etale p] [IsAffine U] (s : X ⟶ U)
-    (hs : s ≫ p = 𝟙 X) (hdeg : BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
-    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : pullback q f ≅ U),
+    (hs : s ≫ p = 𝟙 X) (hdeg : AlgebraicGeometry.BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
+    ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : Limits.pullback q f ≅ U),
       e.hom ≫ p = pullback.snd q f := by
-  have hsoi : IsOpenImmersion s := isOpenImmersion_of_section_of_etale p s hs
+  have hsoi : IsOpenImmersion s := AlgebraicGeometry.isOpenImmersion_of_section_of_etale p s hs
   -- the range of the section and the off-section part are complementary
-  have hcompl : IsCompl s.opensRange ((offSection p s hs).ι).opensRange := by
+  have hcompl : IsCompl s.opensRange ((AlgebraicGeometry.offSection p s hs).ι).opensRange := by
     rw [Scheme.Opens.opensRange_ι]
-    exact isCompl_opensRange_offSection p s hs
+    exact AlgebraicGeometry.isCompl_opensRange_offSection p s hs
   -- the section piece: a copy of `X`, descending to `Y` itself
-  have h₁ : ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ X),
+  have h₁ : ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : Limits.pullback q f ≅ X),
       e.hom ≫ (s ≫ p) = pullback.snd q f := by
     obtain ⟨V, q, hq, -, e, he⟩ :=
       exists_affine_etale_pullback_iso_of_isOpenImmersion f (𝟙 X) inferInstance
     exact ⟨V, q, hq, e, by rwa [hs]⟩
   -- the off-section piece: bounded by `n`, so the inductive hypothesis applies
   have h₂ : ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q)
-      (e : pullback q f ≅ (offSection p s hs).toScheme),
-      e.hom ≫ ((offSection p s hs).ι ≫ p) = pullback.snd q f := by
+      (e : Limits.pullback q f ≅ (AlgebraicGeometry.offSection p s hs).toScheme),
+      e.hom ≫ ((AlgebraicGeometry.offSection p s hs).ι ≫ p) = pullback.snd q f := by
     obtain ⟨V, q, hq, -, e, he⟩ := ih f inferInstance inferInstance inferInstance
-      (offSection p s hs).toScheme ((offSection p s hs).ι ≫ p) inferInstance
-      (isAffine_offSection p s hs) (boundsFiberDegrees_offSection p s hs n hdeg)
+      (AlgebraicGeometry.offSection p s hs).toScheme ((AlgebraicGeometry.offSection p s hs).ι ≫ p) inferInstance
+      (AlgebraicGeometry.isAffine_offSection p s hs) (AlgebraicGeometry.boundsFiberDegrees_offSection p s hs n hdeg)
     exact ⟨V, q, hq, e, he⟩
   obtain ⟨V, q, hq, e, he⟩ :=
-    exists_etale_pullback_iso_of_isCompl f p s (offSection p s hs).ι hcompl h₁ h₂
+    exists_etale_pullback_iso_of_isCompl f p s (AlgebraicGeometry.offSection p s hs).ι hcompl h₁ h₂
   exact ⟨V, q, hq, isAffine_of_isAffine_pullback f q (IsAffine.of_isIso e.hom), e, he⟩
 
 /-! ### The inductive step up to one descent -/
@@ -152,25 +152,25 @@ homeomorphism `W_X ⟶ W` of affine schemes and yields `T`. Surjectivity of `W �
 that of `p`: the composite `W_X ⟶ U ⟶ X ⟶ Y` is surjective and factors through `W`. -/
 theorem exists_affine_etale_descent_of_surjective (n : ℕ)
     (ih : EssSurjAffineEtalePullbackBounded.{u} n) (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [IsAffine X] [IsAffine Y]
+    [AlgebraicGeometry.UniversalHomeomorphism f] [IsAffine X] [IsAffine Y]
     {U : Scheme.{u}} (p : U ⟶ X) [Etale p] [IsAffine U] [Surjective p]
-    (hdeg : BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
+    (hdeg : AlgebraicGeometry.BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ)) :
     ∃ (W : Scheme.{u}) (w : W ⟶ Y) (_ : Etale w) (_ : IsAffine W) (_ : Surjective w)
       (T : Scheme.{u}) (t : T ⟶ W) (_ : Etale t) (_ : IsAffine T)
-      (e : pullback t (pullback.snd f w) ≅ pullback p (pullback.fst f w)),
+      (e : Limits.pullback t (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w)),
         e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd t (pullback.snd f w) := by
   -- Tag 04DW for a universal homeomorphism, refined to an affine dominating scheme
   obtain ⟨W, w, hw, hWaff, a, hasurj, hacomm⟩ :=
     EtaleCohomology.exists_isAffine_etale_surjective_of_hasPropertyC f
       (hasPropertyC_of_universalHomeomorphism f) p inferInstance
   -- `W_X ⟶ W` is a universal homeomorphism of affine schemes
-  have hUH : UniversalHomeomorphism (pullback.snd f w) := by
-    rw [universalHomeomorphism_iff]
+  have hUH : AlgebraicGeometry.UniversalHomeomorphism (pullback.snd f w) := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback f w) ((universalHomeomorphism_iff f).mp inferInstance)
+      (IsPullback.of_hasPullback f w) ((AlgebraicGeometry.universalHomeomorphism_iff f).mp inferInstance)
   -- `W ⟶ Y` is surjective because `p` is
   obtain ⟨-, -, hfsurj⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
   have hfstsurj : Surjective (pullback.fst f w) := by
     rw [← hacomm]
     infer_instance
@@ -179,15 +179,15 @@ theorem exists_affine_etale_descent_of_surjective (n : ℕ)
     infer_instance
   have hwsurj : Surjective w := Surjective.of_comp (pullback.snd f w) w
   -- the base change of `p` to `W_X`, and the section of it given by `a`
-  have hdegbc : BoundsFiberDegrees (pullback.snd p (pullback.fst f w)) ((n + 1 : ℕ) : ℤ) :=
+  have hdegbc : AlgebraicGeometry.BoundsFiberDegrees (pullback.snd p (pullback.fst f w)) ((n + 1 : ℕ) : ℤ) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := fun {_ _ : Scheme.{u}} (r : _ ⟶ _) ↦ BoundsFiberDegrees r ((n + 1 : ℕ) : ℤ))
+      (P := fun {_ _ : Scheme.{u}} (r : _ ⟶ _) ↦ AlgebraicGeometry.BoundsFiberDegrees r ((n + 1 : ℕ) : ℤ))
       (IsPullback.of_hasPullback p (pullback.fst f w)) hdeg
   -- the splitting over `W_X`
   exact ⟨W, w, hw, hWaff, hwsurj,
     exists_affine_etale_pullback_iso_of_section n ih (pullback.snd f w)
       (pullback.snd p (pullback.fst f w))
-      (pullback.lift a (𝟙 (pullback f w)) (by rwa [Category.id_comp]))
+      (pullback.lift a (𝟙 (Limits.pullback f w)) (by rwa [Category.id_comp]))
       (pullback.lift_snd _ _ _) hdegbc⟩
 
 end Stacks.Etale

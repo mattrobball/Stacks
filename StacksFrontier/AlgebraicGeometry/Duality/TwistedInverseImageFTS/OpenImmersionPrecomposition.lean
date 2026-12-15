@@ -31,7 +31,7 @@ compactifications of a choice of compactifications, this holds after the isomorp
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -43,8 +43,8 @@ namespace Stacks.Duality
 
 section PrecompOpen
 
-variable {S₀ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S₀] {A' A B : FTS S₀} (h : A' ⟶ A)
-  [IsOpenImmersion h.left] (g : A ⟶ B) (j : CompactificationOf (Over.mk g.left))
+variable {S₀ : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S₀] {A' A B : AlgebraicGeometry.FTS S₀} (h : A' ⟶ A)
+  [IsOpenImmersion h.left] (g : A ⟶ B) (j : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
 
 /-- The nested compactification of `h ≫ g` for an open immersion `h`, over a compactification
 `Ā` of `g`: `R = Ā` and `Q = A`. -/
@@ -141,7 +141,7 @@ theorem factorIso_precompOpen_chase {𝒟 : Type*} [Category 𝒟] {o₀ o₁ o�
 
 namespace UpperShriek
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`k^! ≅ h^! ∘ g^!` for an open immersion `h` and `h ≫ g = k`**, at the chosen
 compactifications, followed by `h^! = Lh^*`: it is `k^! ≅ (h ≫ g)^!` at any compactification of
@@ -150,7 +150,7 @@ compactifications, followed by `h^! = Lh^*`: it is `k^! ≅ (h ≫ g)^!` at any 
 theorem factorIsoOf_hom_app_comp_shriekOfIsoPullbackOfIsOpenImmersion {W V Y : Scheme.{u}}
     {h : W ⟶ V} {g : V ⟶ Y} {k : W ⟶ Y} (e : h ≫ g = k) (hh : IsShriekable h)
     (hg : IsShriekable g) (hk : IsShriekable k) [IsOpenImmersion h]
-    (j : CompactificationOf (Over.mk g)) (jk : CompactificationOf (Over.mk k))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jk : AlgebraicGeometry.CompactificationOf (Over.mk k))
     (K : quasiCoherentDerivedCategoryPlusOfModel Y) :
     haveI := hg.target_noetherian
     haveI : IsOpenImmersion (ftsHomOf h hk.separatedFiniteType hg.separatedFiniteType e).left :=

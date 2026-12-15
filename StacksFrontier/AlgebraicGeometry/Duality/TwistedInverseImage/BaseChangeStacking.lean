@@ -81,7 +81,7 @@ spellings once, at the application site.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -208,13 +208,13 @@ theorem derivedPushforwardSquareIso_vcomp (w : k ≫ f ≫ g = (f' ≫ g') ≫ m
     (w₁ : k ≫ f = f' ≫ l) (w₂ : l ≫ g = g' ≫ m) :
     derivedPushforwardSquareIso k (f' ≫ g') (f ≫ g) m w =
       isoWhiskerLeft (derivedPushforward k) (derivedPushforwardCompIso f g).symm ≪≫
-        (associator (derivedPushforward k) (derivedPushforward f)
+        (Functor.associator (derivedPushforward k) (derivedPushforward f)
             (derivedPushforward g)).symm ≪≫
           isoWhiskerRight (derivedPushforwardSquareIso k f' f l w₁) (derivedPushforward g) ≪≫
-            associator (derivedPushforward f') (derivedPushforward l) (derivedPushforward g) ≪≫
+            Functor.associator (derivedPushforward f') (derivedPushforward l) (derivedPushforward g) ≪≫
               isoWhiskerLeft (derivedPushforward f')
                   (derivedPushforwardSquareIso l g' g m w₂) ≪≫
-                (associator (derivedPushforward f') (derivedPushforward g')
+                (Functor.associator (derivedPushforward f') (derivedPushforward g')
                     (derivedPushforward m)).symm ≪≫
                   isoWhiskerRight (derivedPushforwardCompIso f' g')
                     (derivedPushforward m) :=
@@ -261,17 +261,17 @@ private theorem lift_squareIso_vcomp {C₁ C₂ C₃ C₄ C₅ C₆ : Type*} [Ca
     (hsT : ∀ K, (sT'.hom.app K).hom = sT.hom.app K.obj)
     (hsB : ∀ K, (sB'.hom.app K).hom = sB.hom.app K.obj)
     (hsO : ∀ K, (sO'.hom.app K).hom = sO.hom.app K.obj)
-    (h : sO = isoWhiskerLeft Fk cR.symm ≪≫ (associator Fk Ff Fg).symm ≪≫
-      isoWhiskerRight sT Fg ≪≫ associator Ff' Fl Fg ≪≫ isoWhiskerLeft Ff' sB ≪≫
-        (associator Ff' Fg' Fm).symm ≪≫ isoWhiskerRight cL Fm) :
+    (h : sO = isoWhiskerLeft Fk cR.symm ≪≫ (Functor.associator Fk Ff Fg).symm ≪≫
+      isoWhiskerRight sT Fg ≪≫ Functor.associator Ff' Fl Fg ≪≫ isoWhiskerLeft Ff' sB ≪≫
+        (Functor.associator Ff' Fg' Fm).symm ≪≫ isoWhiskerRight cL Fm) :
     sO' = isoWhiskerLeft (P₂.lift (P₁.ι ⋙ Fk) hk) cR'.symm ≪≫
-      (associator (P₂.lift (P₁.ι ⋙ Fk) hk) (P₃.lift (P₂.ι ⋙ Ff) hf)
+      (Functor.associator (P₂.lift (P₁.ι ⋙ Fk) hk) (P₃.lift (P₂.ι ⋙ Ff) hf)
         (P₄.lift (P₃.ι ⋙ Fg) hg)).symm ≪≫
       isoWhiskerRight sT' (P₄.lift (P₃.ι ⋙ Fg) hg) ≪≫
-      associator (P₅.lift (P₁.ι ⋙ Ff') hf') (P₃.lift (P₅.ι ⋙ Fl) hl)
+      Functor.associator (P₅.lift (P₁.ι ⋙ Ff') hf') (P₃.lift (P₅.ι ⋙ Fl) hl)
         (P₄.lift (P₃.ι ⋙ Fg) hg) ≪≫
       isoWhiskerLeft (P₅.lift (P₁.ι ⋙ Ff') hf') sB' ≪≫
-      (associator (P₅.lift (P₁.ι ⋙ Ff') hf') (P₆.lift (P₅.ι ⋙ Fg') hg')
+      (Functor.associator (P₅.lift (P₁.ι ⋙ Ff') hf') (P₆.lift (P₅.ι ⋙ Fg') hg')
         (P₄.lift (P₆.ι ⋙ Fm) hm)).symm ≪≫
       isoWhiskerRight cL' (P₄.lift (P₆.ι ⋙ Fm) hm) := by
   refine Iso.ext (NatTrans.ext (funext fun K => ObjectProperty.hom_ext _ ?_))
@@ -332,18 +332,18 @@ theorem quasiCoherentDerivedPushforwardSquareIso_vcomp (w : k ≫ f ≫ g = (f' 
         hpushm w =
       isoWhiskerLeft (quasiCoherentDerivedPushforward k hpushk)
           (quasiCoherentDerivedPushforwardCompIso f g hpushf hpushg hpushfg).symm ≪≫
-        (associator (quasiCoherentDerivedPushforward k hpushk)
+        (Functor.associator (quasiCoherentDerivedPushforward k hpushk)
             (quasiCoherentDerivedPushforward f hpushf)
             (quasiCoherentDerivedPushforward g hpushg)).symm ≪≫
           isoWhiskerRight (quasiCoherentDerivedPushforwardSquareIso k f' f l hpushk hpushf
               hpushf' hpushl w₁) (quasiCoherentDerivedPushforward g hpushg) ≪≫
-            associator (quasiCoherentDerivedPushforward f' hpushf')
+            Functor.associator (quasiCoherentDerivedPushforward f' hpushf')
                 (quasiCoherentDerivedPushforward l hpushl)
                 (quasiCoherentDerivedPushforward g hpushg) ≪≫
               isoWhiskerLeft (quasiCoherentDerivedPushforward f' hpushf')
                   (quasiCoherentDerivedPushforwardSquareIso l g' g m hpushl hpushg hpushg'
                     hpushm w₂) ≪≫
-                (associator (quasiCoherentDerivedPushforward f' hpushf')
+                (Functor.associator (quasiCoherentDerivedPushforward f' hpushf')
                     (quasiCoherentDerivedPushforward g' hpushg')
                     (quasiCoherentDerivedPushforward m hpushm)).symm ≪≫
                   isoWhiskerRight (quasiCoherentDerivedPushforwardCompIso f' g' hpushf'

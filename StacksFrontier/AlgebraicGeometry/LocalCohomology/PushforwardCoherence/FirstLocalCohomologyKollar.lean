@@ -71,7 +71,7 @@ theorem finite_localCohomologyModule_one_iff_forall_ringKrullDim_ne_one (A : Typ
         let R := AdicCompletion (J.map (algebraMap (A ⧸ p.asIdeal) B)) B
         ∀ r : Ideal R, IsAssociatedPrimeStacks R R r → ringKrullDim (R ⧸ r) ≠ 1 := by
   classical
-  have : (complementTilde A I M).IsCoherent := isCoherent_complementTilde A I M
+  have : (Root.SheafOfModules.IsCoherent (complementTilde A I M)) := isCoherent_complementTilde A I M
   refine (finite_localCohomologyModule_one_iff_isCoherent_pushforward A I M).trans
     ((isCoherent_pushforward_iff_forall_two_le_ringKrullDim
       (complementZeroLocus A I).ι (complementTilde A I M)).trans ?_)

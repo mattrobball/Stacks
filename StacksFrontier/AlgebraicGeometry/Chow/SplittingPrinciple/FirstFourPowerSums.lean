@@ -29,6 +29,7 @@ coerced to the ambient polynomial ring `MvPolynomial ℕ+ ℤ`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
 
 open MvPolynomial
@@ -65,3 +66,4 @@ theorem coe_powerSumPolynomial_four :
   ring
 
 end AlgebraicGeometry
+end Stacks

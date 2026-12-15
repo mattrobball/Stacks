@@ -48,14 +48,14 @@ theorem newtonPowerSum_mul_of_commute {a b : GradedCapFamily G}
     (ha : ∀ k, a k 0 = (1 : GradedCapFamily G) k 0)
     (hb : ∀ k, b k 0 = (1 : GradedCapFamily G) k 0)
     (hcomm : Commute (logDerivFamily a) b) (r r' : GradedCapFamily G) (p : ℕ) :
-    newtonPowerSum (r + r') (fun i : ℕ+ => homComponent (i : ℕ) (a * b)) p =
-      newtonPowerSum r (fun i : ℕ+ => homComponent (i : ℕ) a) p +
-        newtonPowerSum r' (fun i : ℕ+ => homComponent (i : ℕ) b) p := by
+    AlgebraicGeometry.newtonPowerSum (r + r') (fun i : ℕ+ => homComponent (i : ℕ) (a * b)) p =
+      AlgebraicGeometry.newtonPowerSum r (fun i : ℕ+ => homComponent (i : ℕ) a) p +
+        AlgebraicGeometry.newtonPowerSum r' (fun i : ℕ+ => homComponent (i : ℕ) b) p := by
   rcases Nat.eq_zero_or_pos p with hp | hp
   · subst hp
-    simp only [newtonPowerSum_zero]
-  · rw [newtonPowerSum_eq_of_pos (r + r') 0 _ p hp, newtonPowerSum_eq_of_pos r 0 _ p hp,
-      newtonPowerSum_eq_of_pos r' 0 _ p hp,
+    simp only [AlgebraicGeometry.newtonPowerSum_zero]
+  · rw [AlgebraicGeometry.newtonPowerSum_eq_of_pos (r + r') 0 _ p hp, AlgebraicGeometry.newtonPowerSum_eq_of_pos r 0 _ p hp,
+      AlgebraicGeometry.newtonPowerSum_eq_of_pos r' 0 _ p hp,
       ← powerSumFamily_eq_newtonPowerSum (mul_apply_zero ha hb),
       ← powerSumFamily_eq_newtonPowerSum ha, ← powerSumFamily_eq_newtonPowerSum hb,
       powerSumFamily_mul_of_commute ha hb hcomm]
@@ -68,9 +68,9 @@ theorem newtonPowerSum_mul_of_commute_homComponent {a b : GradedCapFamily G}
     (hb : ∀ k, b k 0 = (1 : GradedCapFamily G) k 0)
     (h : ∀ i j, Commute (homComponent i a) (homComponent j b))
     (r r' : GradedCapFamily G) (p : ℕ) :
-    newtonPowerSum (r + r') (fun i : ℕ+ => homComponent (i : ℕ) (a * b)) p =
-      newtonPowerSum r (fun i : ℕ+ => homComponent (i : ℕ) a) p +
-        newtonPowerSum r' (fun i : ℕ+ => homComponent (i : ℕ) b) p :=
+    AlgebraicGeometry.newtonPowerSum (r + r') (fun i : ℕ+ => homComponent (i : ℕ) (a * b)) p =
+      AlgebraicGeometry.newtonPowerSum r (fun i : ℕ+ => homComponent (i : ℕ) a) p +
+        AlgebraicGeometry.newtonPowerSum r' (fun i : ℕ+ => homComponent (i : ℕ) b) p :=
   newtonPowerSum_mul_of_commute ha hb
     (commute_logDerivFamily_of_commute_homComponent ha h) r r' p
 
@@ -95,11 +95,11 @@ theorem op_apply_zero {a : TotalChowClass C sY} (ha : a 0 = (1 : TotalChowClass 
 Newton's recursion on the homogeneous components of its operation. -/
 theorem op_newtonPowerSum (s c : TotalChowClass C sY) {T : Scheme.{u}} (g : T ⟶ Y)
     [LocallyOfFiniteType g] (p : ℕ) :
-    (newtonPowerSum s (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) c) p).op g =
-      newtonPowerSum (s.op g)
+    (AlgebraicGeometry.newtonPowerSum s (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) c) p).op g =
+      AlgebraicGeometry.newtonPowerSum (s.op g)
         (fun i : ℕ+ => Stacks.Chow.homComponent (i : ℕ) (c.op g)) p := by
   simpa only [TotalChowClass.opRingHom_apply, TotalChowClass.op_homComponent] using
-    map_newtonPowerSum (TotalChowClass.opRingHom g) s
+    AlgebraicGeometry.map_newtonPowerSum (TotalChowClass.opRingHom g) s
       (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) c) p
 
 /-- **The Newton-additivity identity in the ring of total Chow cohomology classes.** Let `a` and
@@ -112,9 +112,9 @@ theorem newtonPowerSum_mul_of_commute_homComponent {a b : TotalChowClass C sY}
     (ha : a 0 = (1 : TotalChowClass C sY) 0) (hb : b 0 = (1 : TotalChowClass C sY) 0)
     (h : ∀ i j, Commute (TotalChowClass.homComponent i a) (TotalChowClass.homComponent j b))
     (r r' : TotalChowClass C sY) (p : ℕ) :
-    newtonPowerSum (r + r') (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) (a * b)) p =
-      newtonPowerSum r (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) a) p +
-        newtonPowerSum r' (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) b) p := by
+    AlgebraicGeometry.newtonPowerSum (r + r') (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) (a * b)) p =
+      AlgebraicGeometry.newtonPowerSum r (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) a) p +
+        AlgebraicGeometry.newtonPowerSum r' (fun i : ℕ+ => TotalChowClass.homComponent (i : ℕ) b) p := by
   refine TotalChowClass.ext_op fun g _ => ?_
   rw [TotalChowClass.op_add, op_newtonPowerSum, op_newtonPowerSum, op_newtonPowerSum,
     TotalChowClass.op_mul, TotalChowClass.op_add]

@@ -85,13 +85,13 @@ variable {P Y : Scheme.{u}} (g : P ⟶ Y) [Smooth g]
 
 /-- The open and closed locus of `P` where the smooth morphism `g` has relative dimension `d`. -/
 abbrev dimensionOpen (d : ℕ) : P.Opens :=
-  relativeDimensionOpen g (isCohenMacaulay_fiber_of_smooth g) d
+  AlgebraicGeometry.relativeDimensionOpen g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g) d
 
 /-- The inclusion of the locus of relative dimension `d` of `g` is a closed immersion. -/
 instance isClosedImmersion_dimensionOpen_ι (d : ℕ) : IsClosedImmersion (dimensionOpen g d).ι :=
   .of_isPreimmersion _ (by
     rw [Scheme.Opens.range_ι]
-    exact (relativeDimensionOpen_isClopen g (isCohenMacaulay_fiber_of_smooth g) d).1)
+    exact (AlgebraicGeometry.relativeDimensionOpen_isClopen g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g) d).1)
 
 /-- The restriction of a proper `g` to its locus of relative dimension `d` is proper. -/
 instance isProper_dimensionOpen_ι_comp [IsProper g] (d : ℕ) :
@@ -101,19 +101,19 @@ instance isProper_dimensionOpen_ι_comp [IsProper g] (d : ℕ) :
 dimension `d`. -/
 instance smoothOfRelativeDimension_dimensionOpen_ι_comp (d : ℕ) :
     SmoothOfRelativeDimension d ((dimensionOpen g d).ι ≫ g) :=
-  smoothOfRelativeDimension_relativeDimensionOpen g d
+  AlgebraicGeometry.smoothOfRelativeDimension_relativeDimensionOpen g d
 
 end Strata
 
 section Piece
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   {P : Scheme.{u}} (ι : X.left ⟶ P) [IsImmersion ι] (g : P ⟶ Y.left) [Smooth g] [IsProper g]
   (hfac : ι ≫ g = f.left) (d : ℕ) (O : P.Opens) (hOd : O ≤ dimensionOpen g d)
   (hOc : O ≤ ι.coborderRange)
 
 /-- The open `ι⁻¹(O)` of `X` as an object of `FTS S`. -/
-abbrev pieceFTS : FTS S := FTS.mk ((ι ⁻¹ᵁ O).ι ≫ X.hom)
+abbrev pieceFTS : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk ((ι ⁻¹ᵁ O).ι ≫ X.hom)
 
 /-- The inclusion of `ι⁻¹(O)` as a morphism of `FTS S`. -/
 abbrev pieceHom : pieceFTS ι O ⟶ X := MorphismProperty.Over.homMk (ι ⁻¹ᵁ O).ι rfl
@@ -160,12 +160,12 @@ omit [IsProper g] in
 /-- If `f` is a local complete intersection morphism, then `ι⁻¹(O) ⟶ O` is a Koszul-regular
 immersion. -/
 theorem isKoszulRegularImmersion_pieceImmersion
-    (hlci : IsLocalCompleteIntersectionMorphism f.left) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) :
     haveI := isClosedImmersion_pieceImmersion ι g d O hOd hOc
     Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion
       (pieceImmersion ι g d O hOd) :=
   have := isClosedImmersion_pieceImmersion ι g d O hOd hOc
-  isKoszulRegularImmersion_of_koszul f.left
+  AlgebraicGeometry.isKoszulRegularImmersion_of_koszul f.left
     ((pieceOpen g d O).ι ≫ (dimensionOpen g d).ι ≫ g) (ι ⁻¹ᵁ O) (pieceImmersion ι g d O hOd)
     hlci (pieceImmersion_fac f ι g hfac d O hOd).symm
 
@@ -176,7 +176,7 @@ rank `m` along `ι⁻¹(O)`. -/
 theorem isFiniteLocallyFreeOfRank_pieceImmersion
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.left.ringCatSheaf) (Stacks.Conormal.conormalSheaf ι)] (m : ℕ)
-    (hm : ∀ x ∈ ι ⁻¹ᵁ O, Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf ι) x = m) :
+    (hm : ∀ x ∈ ι ⁻¹ᵁ O, AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf ι) x = m) :
     haveI := isClosedImmersion_pieceImmersion ι g d O hOd hOc
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (R := (ι ⁻¹ᵁ O).toScheme.ringCatSheaf)
@@ -185,7 +185,7 @@ theorem isFiniteLocallyFreeOfRank_pieceImmersion
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     (conormalSheafRestrictIsoOfFac ι O (Scheme.Opens.isoOfLE hOd).hom
       (pieceImmersion ι g d O hOd) (pieceImmersion_comp_isoOfLE_hom ι g d O hOd))
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_restrict_of_fiberRank_eq
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_restrict_of_fiberRank_eq
       (Stacks.Conormal.conormalSheaf ι) (ι ⁻¹ᵁ O) m hm)
 
 include hfac hOd hOc in
@@ -194,15 +194,15 @@ include hfac hOd hOc in
 cohomology sheaf `H^k(f^!𝒪_Y)` has nonzero stalks exactly for `k = -(d - m)`, and there is a map
 `(∧^{d-m} Ω_{X/Y})|_{ι⁻¹(O)} ⟶ H^{-(d-m)}(f^!𝒪_Y)|_{ι⁻¹(O)}` whose stalk at `x` is an isomorphism
 exactly when `f` is smooth at `x`. -/
-theorem upperShriekHomology_piece (hlci : IsLocalCompleteIntersectionMorphism f.left)
+theorem upperShriekHomology_piece (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.left.ringCatSheaf) (Stacks.Conormal.conormalSheaf ι)] (m : ℕ)
-    (hm : ∀ x ∈ ι ⁻¹ᵁ O, Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf ι) x = m)
-    (c : CompactificationOf (Over.mk f.left)) :
+    (hm : ∀ x ∈ ι ⁻¹ᵁ O, AlgebraicGeometry.Scheme.Modules.fiberRank (Stacks.Conormal.conormalSheaf ι) x = m)
+    (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     (∀ x ∈ ι ⁻¹ᵁ O, ∀ k : ℤ,
       Nontrivial ↑((upperShriekHomology f c k).presheaf.stalk x) ↔ k = -((d : ℤ) - m)) ∧
     ∃ ψ : (Scheme.Modules.restrictFunctor (ι ⁻¹ᵁ O).ι).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) ((d : ℤ) - m)) ⟶
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) ((d : ℤ) - m)) ⟶
       (Scheme.Modules.restrictFunctor (ι ⁻¹ᵁ O).ι).obj
         (upperShriekHomology f c (-((d : ℤ) - m))),
       ∀ x : (ι ⁻¹ᵁ O).toScheme, IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
@@ -230,19 +230,19 @@ end Piece
 
 section Global
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   {P : Scheme.{u}} (ι : X.left ⟶ P) [IsImmersion ι] (g : P ⟶ Y.left) [Smooth g] [IsProper g]
   (hfac : ι ≫ g = f.left)
 
 include hfac in
 omit [AlgebraicGeometry.IsNoetherian S] [IsProper g] in
 /-- The conormal sheaf of the immersion `ι` is finite locally free. -/
-theorem isFiniteLocallyFree_conormalSheaf (hlci : IsLocalCompleteIntersectionMorphism f.left) :
+theorem isFiniteLocallyFree_conormalSheaf (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.left.ringCatSheaf) (Stacks.Conormal.conormalSheaf ι) :=
   AlgebraicGeometry.RegularIdealSheaf.isFiniteLocallyFree_conormalSheaf_of_isH1RegularImmersion
     ι (Stacks.AlgebraicGeometry.RegularIdealSheaf.isH1RegularImmersion_of_isKoszulRegularImmersion
-      ι (isKoszulRegularImmersion_of_koszul_comp_smooth ι g (hfac ▸ hlci)))
+      ι (AlgebraicGeometry.isKoszulRegularImmersion_of_koszul_comp_smooth ι g (hfac ▸ hlci)))
 
 include hfac in
 /-- Let `S` be Noetherian and `f : X ⟶ Y` a local complete intersection morphism of `FTS S`
@@ -256,15 +256,15 @@ As `r` is only locally constant, the map is given on each piece of a decompositi
 pairwise disjoint open and closed subschemes covering `X` on which `r` is constant. -/
 @[stacks 0E9Z]
 theorem exists_fundamentalClass_of_isLocalCompleteIntersection
-    (hlci : IsLocalCompleteIntersectionMorphism f.left) (j : CompactificationOf (Over.mk f.left)) :
+    (hlci : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f.left) (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     ∃ r : X.left → ℤ, IsLocallyConstant r ∧
       (∀ (x : X.left) (k : ℤ),
         Nontrivial ↑((upperShriekHomology f j k).presheaf.stalk x) ↔ k = -r x) ∧
       ∃ (A : Type) (V : A → X.left.Opens) (n : A → ℤ),
-        (∀ a, IsClosed (V a : Set X.left)) ∧ Pairwise (Function.onFun Disjoint V) ∧ (⨆ a, V a) = ⊤ ∧
+        (∀ a, IsClosed (V a : Set X.left)) ∧ _root_.Pairwise (Function.onFun Disjoint V) ∧ (⨆ a, V a) = ⊤ ∧
         (∀ a, ∀ x ∈ V a, r x = n a) ∧
         ∀ a, ∃ φ : (Scheme.Modules.restrictFunctor (V a).ι).obj
-            (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials f.left) (n a)) ⟶
+            (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f.left) (n a)) ⟶
           (Scheme.Modules.restrictFunctor (V a).ι).obj (upperShriekHomology f j (-n a)),
           ∀ x : (V a).toScheme, IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
               (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
@@ -275,9 +275,9 @@ theorem exists_fundamentalClass_of_isLocalCompleteIntersection
   let C : X.left.Modules := Stacks.Conormal.conormalSheaf ι
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.left.ringCatSheaf) C :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.toFiniteLocallyFree C ‹_›
-  let mf : X.left → ℕ := Scheme.Modules.fiberRank C
-  have hmf : IsLocallyConstant mf := Scheme.Modules.isLocallyConstant_fiberRank C
-  let df : LocallyConstant P ℕ := relativeDimensionFunction g (isCohenMacaulay_fiber_of_smooth g)
+  let mf : X.left → ℕ := AlgebraicGeometry.Scheme.Modules.fiberRank C
+  have hmf : IsLocallyConstant mf := AlgebraicGeometry.Scheme.Modules.isLocallyConstant_fiberRank C
+  let df : LocallyConstant P ℕ := AlgebraicGeometry.relativeDimensionFunction g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g)
   have hdf : IsLocallyConstant (fun x : X.left ↦ df (ι x)) :=
     df.isLocallyConstant.comp_continuous ι.continuous
   have hT : ∀ m : ℕ, ∃ T : P.Opens, ∀ x : X.left, x ∈ ι ⁻¹ᵁ T ↔ mf x = m := by
@@ -289,7 +289,7 @@ theorem exists_fundamentalClass_of_isLocalCompleteIntersection
   have hmem : ∀ a x, x ∈ ι ⁻¹ᵁ O a ↔ mf x = a.2 ∧ df (ι x) = a.1 := by
     intro a x
     change (ι x ∈ T a.2 ∧ ι x ∈ dimensionOpen g a.1) ∧ ι x ∈ ι.coborderRange ↔ _
-    have h3 := mem_relativeDimensionOpen g (isCohenMacaulay_fiber_of_smooth g) a.1 (ι x)
+    have h3 := AlgebraicGeometry.mem_relativeDimensionOpen g (AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth g) a.1 (ι x)
     exact ⟨fun h ↦ ⟨(hT a.2 x).1 h.1.1, h3.1 h.1.2⟩,
       fun h ↦ ⟨⟨(hT a.2 x).2 h.1, h3.2 h.2⟩, subset_coborder ⟨x, rfl⟩⟩⟩
   have hself : ∀ x, x ∈ ι ⁻¹ᵁ O (df (ι x), mf x) := fun x ↦ (hmem _ x).2 ⟨rfl, rfl⟩

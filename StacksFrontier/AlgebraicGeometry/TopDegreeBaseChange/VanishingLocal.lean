@@ -150,11 +150,11 @@ theorem isZero_rightDerivedPlus_pushforward_of_affineCase
       (g : Y₁ ⟶ Y₀), IsPullback g' f' f g → [IsAffine Y₀] → [IsAffine Y₁] →
       [QuasiCompact f] → [QuasiSeparated f] →
       (∀ j : ℤ, (S.d : ℤ) < j → ∀ G : X₀.Modules, G.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus j).obj G)) →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) j)).obj G)) →
       ∀ i : ℤ, (S.d : ℤ) < i → ∀ F₁ : X₁.Modules, F₁.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward f').rightDerivedPlus i).obj F₁))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f') i)).obj F₁))
     (i : ℤ) (hi : (S.d : ℤ) < i) (F' : S.X'.Modules) [F'.IsQuasicoherent] :
-    IsZero (((Scheme.Modules.pushforward S.f').rightDerivedPlus i).obj F') := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') i)).obj F') := by
   have : CompactSpace S.X := S.isCompact_X
   have : QuasiSeparatedSpace S.X := S.isQuasiSeparated_X
   have : CompactSpace S.Y := S.isCompact_Y
@@ -193,13 +193,13 @@ theorem isZero_rightDerivedPlus_pushforward_of_affineCase
   obtain ⟨_, _⟩ : QuasiCompact fU ∧ QuasiSeparated fU := by
     rw [hfUeq]; exact ⟨inferInstance, inferInstance⟩
   have hvanU : ∀ j : ℤ, (S.d : ℤ) < j → ∀ G : (UX : Scheme).Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward fU).rightDerivedPlus j).obj G) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward fU) j)).obj G) := by
     intro j hj G hG
     simpa only [fU, ← Scheme.Hom.resLE_eq_morphismRestrict] using
       vanishes_above_morphismRestrict S (U y') (hU y').isCompact j hj G hG
   let Fv := (Scheme.Modules.restrictFunctor (Scheme.Opens.ι UY)).obj F'
   have hz : IsZero
-      (((Scheme.Modules.pushforward (S.f' ∣_ V y')).rightDerivedPlus (n : ℤ)).obj Fv) := by
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V y')) (n : ℤ))).obj Fv) := by
     simpa only [f'V, ← Scheme.Hom.resLE_eq_morphismRestrict] using
       haffine fU g'V f'V gV hres hvanU n hi Fv inferInstance
   exact IsZero.of_iso hz

@@ -51,17 +51,19 @@ compatible family:
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafify
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
@@ -175,3 +177,4 @@ theorem modulePullback_map_pointHom_thetaOfFamily_chartMap
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

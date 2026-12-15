@@ -59,6 +59,7 @@ neighbourhood of zero, so it contains a basis member.
 * [Stacks Project, Tag 0GB4](https://stacks.math.columbia.edu/tag/0GB4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -66,7 +67,7 @@ namespace TopologicalRing
 section
 
 open Filter
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 /-- A weak ideal of definition consists of topologically nilpotent elements. -/
 private theorem le_topologicalNilradical_of_isWeakIdealOfDefinition {R : Type*} [CommRing R]
@@ -192,7 +193,7 @@ end
 section Canonical
 
 open Filter
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 variable {B A C : Type*} [CommRing B] [CommRing A] [CommRing C]
   [Algebra B A] [Algebra B C]
@@ -270,3 +271,4 @@ end Canonical
 end TopologicalRing
 
 end
+end Stacks

@@ -81,13 +81,13 @@ theorem tensorHom_eq_strict {Z : RingedSpace.{u, u}}
     {A A' B B' : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)}
     (u : A ⟶ A') (v : B ⟶ B') :
     @MonoidalCategoryStruct.tensorHom _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct
         A A' B B' u v =
       @MonoidalCategoryStruct.tensorHom _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct
         A A' B B' u v :=
   (@MonoidalCategory.tensorHom_def _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf) _ _ _ _ u v).trans
+      (SheafOfModules.monoidalCategorySheafTensor Z.sheaf) _ _ _ _ u v).trans
     ((congrArg₂ (fun a b ↦ a ≫ b)
         (whiskerRight_eq_strict u B) (whiskerLeft_eq_strict A' v)).trans
       (@MonoidalCategory.tensorHom_def _ _

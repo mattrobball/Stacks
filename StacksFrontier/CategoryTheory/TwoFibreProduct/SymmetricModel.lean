@@ -24,12 +24,14 @@ common codomain of the cospan `B`, which is the category called `𝒞` here.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.CategoricalPullback
 
 variable {𝒜 : Type u₁} {ℬ : Type u₂} {𝒞 : Type u₃}
-variable [Category.{v₁} 𝒜] [Category.{v₂} ℬ] [Category.{v₃} 𝒞]
+variable [CategoryTheory.Category.{v₁} 𝒜] [CategoryTheory.Category.{v₂} ℬ] [CategoryTheory.Category.{v₃} 𝒞]
 variable (F : 𝒜 ⥤ 𝒞) (G : ℬ ⥤ 𝒞)
 
 /-- **Stacks 06RL.** The symmetric model of the 2-fibre product `𝒜 ×_𝒞 ℬ`: an object is a
@@ -73,37 +75,37 @@ attribute [reassoc] Hom.wa Hom.wb
 componentwise; two morphisms are equal iff their three components agree (this is
 the `@[ext]` lemma `Hom.ext`). -/
 @[simps]
-instance : Category (Quintuple F G) where
+instance : CategoryTheory.Category (Quintuple F G) where
   Hom := Hom
   id X := { f := 𝟙 _, g := 𝟙 _, h := 𝟙 _ }
   comp {X Y Z} φ ψ :=
     { f := φ.f ≫ ψ.f
       g := φ.g ≫ ψ.g
       h := φ.h ≫ ψ.h
-      wa := by rw [F.map_comp, Category.assoc, ψ.wa, φ.wa_assoc]
-      wb := by rw [G.map_comp, Category.assoc, ψ.wb, φ.wb_assoc] }
+      wa := by rw [F.map_comp, CategoryTheory.Category.assoc, ψ.wa, φ.wa_assoc]
+      wb := by rw [G.map_comp, CategoryTheory.Category.assoc, ψ.wb, φ.wb_assoc] }
 
 /-- **Stacks 06RL.** The comparison functor from the symmetric model to the standard 2-fibre
 product: on objects it sends `(A, B, C, a, b)` to `(A, B, a ≪≫ b.symm)`, whose structural
 morphism is `b⁻¹ ∘ a`, and on morphisms it sends `(f, g, h)` to `(f, g)`. -/
 @[stacks 06RL, simps]
-def toCategoricalPullback : Quintuple F G ⥤ CategoricalPullback F G where
+def toCategoricalPullback : Quintuple F G ⥤ CategoryTheory.Limits.CategoricalPullback F G where
   obj X := { fst := X.A, snd := X.B, iso := X.a ≪≫ X.b.symm }
   map {X Y} φ :=
     { fst := φ.f
       snd := φ.g
       w := by
         have hwb : φ.h ≫ Y.b.inv = X.b.inv ≫ G.map φ.g := by
-          rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, ← φ.wb]
+          rw [CategoryTheory.Iso.comp_inv_eq, CategoryTheory.Category.assoc, CategoryTheory.Iso.eq_inv_comp, ← φ.wb]
         dsimp
-        rw [φ.wa_assoc, Category.assoc, hwb] }
+        rw [φ.wa_assoc, CategoryTheory.Category.assoc, hwb] }
 
 /-- A natural quasi-inverse to `Quintuple.toCategoricalPullback`, sending an object
 `(A, B, φ : F A ≅ G B)` of `CategoricalPullback F G` to the quintuple
 `(A, B, G B, φ, 𝟙)`. -/
 @[simps]
-def ofCategoricalPullback : CategoricalPullback F G ⥤ Quintuple F G where
-  obj P := { A := P.fst, B := P.snd, C := G.obj P.snd, a := P.iso, b := Iso.refl _ }
+def ofCategoricalPullback : CategoryTheory.Limits.CategoricalPullback F G ⥤ Quintuple F G where
+  obj P := { A := P.fst, B := P.snd, C := G.obj P.snd, a := P.iso, b := CategoryTheory.Iso.refl _ }
   map {P Q} ψ :=
     { f := ψ.fst
       g := ψ.snd
@@ -125,7 +127,7 @@ instance : (toCategoricalPullback (F := F) (G := G)).Faithful where
       have h2 := ψ.wa
       rw [hf] at h1
       have : X.a.hom ≫ φ.h = X.a.hom ≫ ψ.h := by rw [← h1, ← h2]
-      exact (Iso.cancel_iso_hom_left X.a φ.h ψ.h).mp this
+      exact (CategoryTheory.Iso.cancel_iso_hom_left X.a φ.h ψ.h).mp this
 
 /-- `Quintuple.toCategoricalPullback` is full: a pullback morphism `(fst, snd)` lifts to the
 quintuple morphism with `h := X.a.inv ≫ F.map fst ≫ Y.a.hom`; the `wa` square is immediate, and
@@ -142,7 +144,7 @@ instance : (toCategoricalPullback (F := F) (G := G)).Full where
         = X.b.hom ≫ (X.a.inv ≫ F.map (X := X.A) (Y := Y.A) φ.fst ≫ Y.a.hom) := by
       have hw := φ.w
       dsimp [toCategoricalPullback] at hw
-      simp only [Category.assoc] at hw
+      simp only [CategoryTheory.Category.assoc] at hw
       have key : G.map (X := X.B) (Y := Y.B) φ.snd
           = X.b.hom ≫ X.a.inv ≫ F.map (X := X.A) (Y := Y.A) φ.fst ≫ Y.a.hom ≫ Y.b.inv := by
         simp [hw]
@@ -155,7 +157,7 @@ instance : (toCategoricalPullback (F := F) (G := G)).Full where
 isomorphic to the image of `ofCategoricalPullback.obj P` via identity components. -/
 instance : (toCategoricalPullback (F := F) (G := G)).EssSurj where
   mem_essImage P := by
-    refine ⟨ofCategoricalPullback.obj P, ⟨mkIso (Iso.refl _) (Iso.refl _) ?_⟩⟩
+    refine ⟨ofCategoricalPullback.obj P, ⟨CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) ?_⟩⟩
     dsimp [toCategoricalPullback, ofCategoricalPullback]
     simp
 
@@ -169,3 +171,4 @@ theorem isEquivalence_toCategoricalPullback :
 end Quintuple
 
 end CategoryTheory.Limits.CategoricalPullback
+end Stacks

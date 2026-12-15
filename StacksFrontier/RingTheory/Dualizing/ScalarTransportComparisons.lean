@@ -45,9 +45,10 @@ The derived categories are the standard model, so the transport is used at the u
 instantiation `derivedScalarEquivalence.{u, v, max u v + 1}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -127,3 +128,4 @@ end Equivalence
 end StacksDraft.DerivedHom
 
 end
+end Stacks

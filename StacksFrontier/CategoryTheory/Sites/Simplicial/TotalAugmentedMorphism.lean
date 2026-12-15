@@ -56,9 +56,10 @@ functor, which the morphism between the simplicial sites commutes with.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -200,3 +201,4 @@ end CocontinuousSimplicialSite.Morphism
 end CategoryTheory
 
 end
+end Stacks

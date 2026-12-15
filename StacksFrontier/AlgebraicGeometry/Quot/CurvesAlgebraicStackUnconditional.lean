@@ -26,11 +26,13 @@ space `A`, the stack `A-Curves` of families of curves over `A` (Remark 0D54) (St
 * [Stacks Project, Tag 0D54](https://stacks.math.columbia.edu/tag/0D54)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -56,3 +58,4 @@ theorem isAlgebraicStack_curvesStack_and_curveFamilyOver :
 end AlgebraicGeometry
 
 end
+end Stacks

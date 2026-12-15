@@ -34,7 +34,9 @@ maximal ideal.
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The sum of the residue degrees at finitely many distinct maximal ideals of a
 finite-dimensional commutative algebra is at most the dimension of the algebra. -/
@@ -62,3 +64,4 @@ public lemma sum_finrank_residueField_le_finrank
     _ ≤ Module.finrank k A := LinearMap.finrank_le_finrank_of_surjective hsurjf
 
 end Algebra
+end Stacks

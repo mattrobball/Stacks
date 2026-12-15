@@ -41,13 +41,15 @@ followed by `CategoryTheory.DerivedCategory.Q`; it agrees by `rfl` with
 * [Stacks Project, Tag 01HV](https://stacks.math.columbia.edu/tag/01HV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10] HasDerivedCategory.standard
 
@@ -59,8 +61,8 @@ variable {S : ComplexAndDivisorSituation.{u, d}}
 
 /-- Extension of scalars along the germ map `Γ(X, U) ⟶ 𝒪_{X,x}` of an affine open is exact: the
 germ map is a localization, hence flat. -/
-theorem preservesFiniteLimits_extendScalars_affineGermRingHom {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+theorem preservesFiniteLimits_extendScalars_affineGermRingHom {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u}
       (Stacks.Duality.affineGermRingHom hU x hx)) :=
   let := (Stacks.Duality.affineGermRingHom hU x hx).toAlgebra
@@ -99,3 +101,4 @@ end AffineChart
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

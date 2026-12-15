@@ -46,9 +46,11 @@ grading of the coefficient algebra; `positiveEvenPart_degreeZeroGrade` and
 * [Stacks Project, Tag 0F4I](https://stacks.math.columbia.edu/tag/0F4I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -109,3 +111,4 @@ public theorem exists_gradedDividedPowerPolynomial_of_indices
 end DividedPowers.TateResolution
 
 end
+end Stacks

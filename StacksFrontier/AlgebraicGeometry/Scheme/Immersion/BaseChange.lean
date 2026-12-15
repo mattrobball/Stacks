@@ -57,7 +57,7 @@ each rewrite would have to see through that.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -150,7 +150,7 @@ private theorem exists_iso_pullbackSnd_pullbackClosedSubspace {X Y S : Scheme.{u
     (hJ₀ : Nonempty (SheafOfModules.LocalGeneratorsData.{u} J₀))
     (zL : X.toLocallyRingedSpace ≅ (closedSubspace S.toLocallyRingedSpace J₀ j₀ hJ₀).space)
     (hzL : zL.hom ≫ (closedSubspace S.toLocallyRingedSpace J₀ j₀ hJ₀).inclusion = f.toLRSHom) :
-    ∃ ε : (pullback f g).toLocallyRingedSpace ≅
+    ∃ ε : (Limits.pullback f g).toLocallyRingedSpace ≅
         (pullbackClosedSubspace g.toLRSHom J₀ j₀ hJ₀).space,
       (pullback.snd f g).toLRSHom =
         ε.hom ≫ (pullbackClosedSubspace g.toLRSHom J₀ j₀ hJ₀).inclusion := by
@@ -187,7 +187,7 @@ private theorem exists_iso_pullbackSnd_pullbackClosedSubspace {X Y S : Scheme.{u
   have hePA : (hP.isoPullback ≪≫ hA.isoPullback.symm).hom ≫ aι = pullback.snd f g := by
     simp
   exact ⟨Scheme.forgetToLocallyRingedSpace.mapIso (hP.isoPullback ≪≫ hA.isoPullback.symm),
-    (congrArg (fun q : pullback f g ⟶ Y => q.toLRSHom) hePA).symm⟩
+    (congrArg (fun q : Limits.pullback f g ⟶ Y => q.toLRSHom) hePA).symm⟩
 
 /-! ### The ideal sheaf of the base change -/
 

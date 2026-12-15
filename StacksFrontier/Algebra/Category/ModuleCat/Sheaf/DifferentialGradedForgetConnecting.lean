@@ -42,11 +42,13 @@ along these identifications of complexes, which are equalities, by `eqToHom`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe w u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **Forgetting the action of a right differential graded module is faithful**: a morphism of
 right differential graded modules is its underlying morphism of complexes. -/
@@ -58,6 +60,7 @@ instance toCochainComplex_faithful {C : Type*} [Category* C] {J : GrothendieckTo
 end SheafOfModules
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -162,3 +165,4 @@ theorem derivedForget_map_shortExactδTranslate
     (i := (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 this)) _
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

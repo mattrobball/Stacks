@@ -48,6 +48,7 @@ vocabulary.
 * [The Stacks Project, Lemma 15.82.3 (065H)](https://stacks.math.columbia.edu/tag/065H)
 -/
 
+namespace Stacks
 open CategoryTheory
 
 namespace PseudoCoherence
@@ -133,3 +134,4 @@ public theorem isModuleRelativelyPseudoCoherent_iff_forall
   Iff.rfl
 
 end PseudoCoherence
+end Stacks

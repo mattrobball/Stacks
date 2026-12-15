@@ -345,7 +345,7 @@ private theorem etale_of_algebraDiscriminantIdeal_eq_top
     rw [LocallyOfFinitePresentation.SpecMap_iff]
     exact RingHom.finitePresentation_algebraMap.mpr inferInstance
   have hg : Etale g := by
-    apply etale_of_flat_of_fibers_finite_separable
+    apply AlgebraicGeometry.etale_of_flat_of_fibers_finite_separable
     intro (p : PrimeSpectrum R)
     let K := p.asIdeal.ResidueField
     have hEtaleScheme : Etale (Spec.map (CommRingCat.ofHom (algebraMap K (K ⊗[R] A)))) :=
@@ -361,7 +361,7 @@ private theorem etale_of_algebraDiscriminantIdeal_eq_top
     let e := Spec.stalkIso (.of R) p
     have : IsLocalRing ((Spec (.of R)).presheaf.stalk p) :=
       e.commRingCatIsoToRingEquiv.symm.isLocalRing
-    exact (etale_iff_iso_coproduct_spectra_finite_separable
+    exact (AlgebraicGeometry.etale_iff_iso_coproduct_spectra_finite_separable
       (IsLocalRing.ResidueField ((Spec (.of R)).presheaf.stalk p))
       (g.fiberToSpecResidueField p)).mp hEtaleFiber
   exact RingHom.etale_algebraMap.mp (HasRingHomProperty.Spec_iff.mp hg)
@@ -390,7 +390,7 @@ private theorem etale_iff_discriminantIdeal_eq_top_scheme :
     intro U
     have hfp := affineSections_finite_projective f U
     exact algebraDiscriminantIdeal_eq_top_of_etale_affineSections f U hfp.1 hfp.2
-  · refine (etale_iff_forall_etaleAt f).2 fun x ↦ ?_
+  · refine (AlgebraicGeometry.etale_iff_forall_etaleAt f).2 fun x ↦ ?_
     let V₀ := (Y.affineCover.f (Y.affineCover.idx (f x))).opensRange
     have hV₀ : IsAffineOpen V₀ := isAffineOpen_opensRange _
     have hxV : f x ∈ V₀ := Y.affineCover.covers (f x)
@@ -458,7 +458,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Stacks.Morphisms.IsFiniteLocallyFree 
 
 /-- A point over an affine open with unit discriminant ideal is a point of unramifiedness. -/
 private theorem unramifiedAt_of_discriminantIdeal_eq_top_on_affine (V : Y.affineOpens)
-    (h : (discriminantIdeal f).ideal V = ⊤) (x : X) (hx : f x ∈ V.val) : UnramifiedAt f x := by
+    (h : (discriminantIdeal f).ideal V = ⊤) (x : X) (hx : f x ∈ V.val) : AlgebraicGeometry.UnramifiedAt f x := by
   let : Algebra Γ(Y, V.val) Γ(X, f ⁻¹ᵁ V.val) := (f.app V.val).hom.toAlgebra
   have := algebra_etale_of_discriminantIdeal_eq_top f V h
   refine ⟨f ⁻¹ᵁ V.val, IsAffineHom.isAffine_preimage V.val V.property, hx, V.val, V.property,
@@ -469,12 +469,12 @@ private theorem unramifiedAt_of_discriminantIdeal_eq_top_on_affine (V : Y.affine
 /-- If every point of the source over an affine open of the target is a point of unramifiedness,
 then the discriminant ideal is the unit ideal on that affine open. -/
 private theorem discriminantIdeal_eq_top_of_unramifiedAt (V : Y.affineOpens)
-    (h : ∀ x : X, f x ∈ V.val → UnramifiedAt f x) : (discriminantIdeal f).ideal V = ⊤ := by
+    (h : ∀ x : X, f x ∈ V.val → AlgebraicGeometry.UnramifiedAt f x) : (discriminantIdeal f).ideal V = ⊤ := by
   let : Algebra Γ(Y, V.val) Γ(X, f ⁻¹ᵁ V.val) := (f.app V.val).hom.toAlgebra
   have : Module.Finite Γ(Y, V.val) Γ(X, f ⁻¹ᵁ V.val) := (affineSections_finite_projective f V).1
   have : Module.Projective Γ(Y, V.val) Γ(X, f ⁻¹ᵁ V.val) := (affineSections_finite_projective f V).2
   obtain ⟨hflat, hfp⟩ := affineSections_flat_finitePresentation f V
-  have hetale := etale_sections_of_unramifiedAt f V.property
+  have hetale := AlgebraicGeometry.etale_sections_of_unramifiedAt f V.property
     (IsAffineHom.isAffine_preimage V.val V.property) h hflat hfp
   rw [Scheme.Hom.appLE_eq_app] at hetale
   rw [discriminantIdeal_ideal]
@@ -482,15 +482,15 @@ private theorem discriminantIdeal_eq_top_of_unramifiedAt (V : Y.affineOpens)
 
 /-- The support of the discriminant ideal sheaf consists of the images of the ramified points. -/
 private theorem discriminantIdeal_support_iff (y : Y) :
-    y ∈ (discriminantIdeal f).support ↔ ∃ x : X, f x = y ∧ ¬ UnramifiedAt f x := by
+    y ∈ (discriminantIdeal f).support ↔ ∃ x : X, f x = y ∧ ¬ AlgebraicGeometry.UnramifiedAt f x := by
   classical
   obtain ⟨_, _, _⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).mp
       inferInstance
   refine ⟨fun hy ↦ ?_, fun ⟨x, hxy, hx⟩ ↦ ?_⟩
   · by_contra hn
-    let Z : Set X := {x | ¬ UnramifiedAt f x}
-    have hZ : IsClosed Z := (isOpen_setOf_unramifiedAt f).isClosed_compl
+    let Z : Set X := {x | ¬ AlgebraicGeometry.UnramifiedAt f x}
+    have hZ : IsClosed Z := (AlgebraicGeometry.isOpen_setOf_unramifiedAt f).isClosed_compl
     let W : Y.Opens := ⟨(f '' Z)ᶜ, (f.isClosedMap Z hZ).isOpen_compl⟩
     have hyW : y ∈ W := by
       rintro ⟨x, hx, hxy⟩
@@ -518,7 +518,7 @@ sheaf exactly when the morphism is étale. -/
 theorem discriminantIdeal_properties :
     Stacks.Divisors.IsLocallyPrincipal (discriminantIdeal f) ∧
       (∀ y : Y, y ∈ (discriminantIdeal f).support ↔
-        ∃ x : X, f x = y ∧ ¬ UnramifiedAt f x) ∧
+        ∃ x : X, f x = y ∧ ¬ AlgebraicGeometry.UnramifiedAt f x) ∧
       (Etale f ↔ discriminantIdeal f = ⊤) :=
   ⟨discriminantIdeal_locallyPrincipal f, discriminantIdeal_support_iff f,
     etale_iff_discriminantIdeal_eq_top_scheme f⟩

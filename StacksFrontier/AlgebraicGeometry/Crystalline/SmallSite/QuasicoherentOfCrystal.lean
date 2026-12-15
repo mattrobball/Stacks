@@ -60,6 +60,7 @@ out in the module documentation of
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,7 +70,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -85,8 +86,8 @@ theorem isQuasicoherentOnSite_of_forall_exists_restrictOpen
     (M : SheafOfModules.{u} (structureSheaf S))
     (h : ∀ (A : CrystallineThickening S) (x : A.obj.thickening.target.scheme),
       ∃ V : A.obj.thickening.target.scheme.Opens,
-        x ∈ V ∧ (M.over (A.restrictOpen V)).HasGlobalPresentation) :
-    M.IsQuasicoherentOnSite := by
+        x ∈ V ∧ (Stacks.SheafOfModules.HasGlobalPresentation (M.over (A.restrictOpen V)))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   choose V hxV hV using h
   refine ⟨fun A ↦ ?_⟩
   refine ⟨ULift.{u + 1} ↥A.obj.thickening.target.scheme,
@@ -105,8 +106,8 @@ to the affine opens of its ambient scheme, and the ambient scheme of such a rest
 affine open subscheme. -/
 theorem isQuasicoherentOnSite_of_forall_isAffine (M : SheafOfModules.{u} (structureSheaf S))
     (h : ∀ B : CrystallineThickening S, IsAffine B.obj.thickening.target.scheme →
-      (M.over B).HasGlobalPresentation) :
-    M.IsQuasicoherentOnSite := by
+      (Stacks.SheafOfModules.HasGlobalPresentation (M.over B))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) := by
   refine isQuasicoherentOnSite_of_forall_exists_restrictOpen M fun A x ↦ ?_
   obtain ⟨W, hWaff, hxW, -⟩ := exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
   exact ⟨W, hxW, h (A.restrictOpen W) hWaff⟩
@@ -119,7 +120,7 @@ theorem hasColimitsOfShape_discrete_ambient (A : CrystallineThickening S) (I : T
     HasColimitsOfShape (Discrete I)
       (SheafOfModules.{u} (Thickening.ringRestrictionSheaf A.obj)) := by
   have _ : HasSheafify (Opens.grothendieckTopology ↥A.obj.thickening.target.scheme)
-      AddCommGrpCat.{u} := GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} _
+      AddCommGrpCat.{u} := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       (Opens.grothendieckTopology ↥A.obj.thickening.target.scheme) AddCommGrpCat.{u} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} _
@@ -212,7 +213,7 @@ noncomputable def restrictOverCrystallineCoproductUliftIso (I₀ : Type u)
       (fun j : ULift.{u + 1} I₀ ↦ (ambientUliftFunctor A).map (ambientCoproductι A I₀ j.down)) :
         Cofan fun _ : ULift.{u + 1} I₀ ↦ (ambientUliftFunctor A).obj
           (SheafOfModules.unit (Thickening.ringRestrictionSheaf A.obj))) :=
-    isColimit_cofan_ulift _ (isColimitCofanMkObjOfIsColimit (ambientUliftFunctor A) _
+    CategoryTheory.Limits.isColimit_cofan_ulift _ (isColimitCofanMkObjOfIsColimit (ambientUliftFunctor A) _
       (ambientCoproductι A I₀) (isColimitAmbientCoproductCofan A I₀))
   exact IsColimit.coconePointUniqueUpToIso
     (isColimitRestrictOverCrystallineCoproductCofan B (ULift.{u + 1} I₀) h) hT
@@ -256,7 +257,7 @@ theorem existsUnique_comp_moduleRestrictionSheafOver_of_isSheafCrystal
       (isColimitRestrictOverCrystallineCoproductCofan B (ULift.{u + 1} I₀) X.hom)
       (isColimitRestrictOverCrystallineCoproductCofan B (ULift.{u + 1} I₀) (𝟙 B))
       (bijective_fmapCompOver_toTerminalOver_uliftUnit B X Z)
-  exact existsUnique_comp_of_bijective hθ h₂ (fmapCompOver_toTerminalOver_zero B X _ _) hP
+  exact CategoryTheory.Limits.existsUnique_comp_of_bijective hθ h₂ (fmapCompOver_toTerminalOver_zero B X _ _) hP
     (bijective_fmapCompOver_toTerminalOver_uliftOver B M X (hcrys X.left B X.hom) Z) k hk
 
 /-- **The presentation of the affine ambient scheme of `B`, restricted to the ambient scheme of an
@@ -279,7 +280,7 @@ noncomputable def isColimitCokernelCoforkRestrictOverOfIsSheafCrystal
       ((moduleRestrictionSheafOverFunctor.{u + 1} X.hom).map b)
       (moduleRestrictionSheafOver_map_comp_eq_zero B X.hom hab)) :=
   haveI := preservesFiniteColimits_ambientUliftFunctor X.left
-  isColimitCokernelCoforkOfDescent (ambientUliftFunctor X.left)
+  CategoryTheory.Limits.isColimitCokernelCoforkOfDescent (ambientUliftFunctor X.left)
     (Q₀ := ambientCoproduct X.left K₀) (P₀ := ambientCoproduct X.left I₀)
     (N₀ := (moduleRestrictionSheafOverFunctor.{u} X.hom).obj (M.over B))
     (restrictOverCrystallineCoproductUliftIso B K₀ X.hom)
@@ -305,7 +306,7 @@ theorem hasGlobalPresentation_over_of_isAffine
     {M : SheafOfModules.{u} (structureSheaf S)} (hlqc : IsLocallyQuasiCoherent M)
     (hcrys : IsSheafCrystal M) (B : CrystallineThickening S)
     [IsAffine B.obj.thickening.target.scheme] :
-    (M.over B).HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation (M.over B)) := by
   obtain ⟨I₀, K₀, a, b, hab, ⟨h₂⟩⟩ :=
     exists_crystallineCoproduct_cokernelCofork_restrictOver hlqc B
   have := CohomologyRestriction.hasCokernels_sheafOfModules_over B
@@ -339,7 +340,7 @@ the tag holds, and the two hypotheses are exactly the source's conditions (a) an
   quasi-coherent on the site"]
 theorem isQuasicoherentOnSite_of_isLocallyQuasiCoherent
     {M : SheafOfModules.{u} (structureSheaf S)} (hlqc : IsLocallyQuasiCoherent M)
-    (hcrys : IsSheafCrystal M) : M.IsQuasicoherentOnSite :=
+    (hcrys : IsSheafCrystal M) : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
   isQuasicoherentOnSite_of_forall_isAffine M fun B hB ↦
     have := hB
     hasGlobalPresentation_over_of_isAffine hlqc hcrys B
@@ -358,7 +359,7 @@ the module documentation. -/
 @[stacks 07IT "the equivalence on the small site Cris(X/S), with the crystal condition read with
   the comparison maps of sheaves of modules"]
 theorem isQuasicoherentOnSite_iff (M : SheafOfModules.{u} (structureSheaf S)) :
-    M.IsQuasicoherentOnSite ↔ IsLocallyQuasiCoherent M ∧ IsSheafCrystal M :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ↔ IsLocallyQuasiCoherent M ∧ IsSheafCrystal M :=
   ⟨fun hM ↦ ⟨isLocallyQuasiCoherent_of_isQuasicoherentOnSite M hM,
       isSheafCrystal_of_isQuasicoherentOnSite M hM⟩,
     fun h ↦ isQuasicoherentOnSite_of_isLocallyQuasiCoherent h.1 h.2⟩
@@ -366,3 +367,4 @@ theorem isQuasicoherentOnSite_iff (M : SheafOfModules.{u} (structureSheaf S)) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

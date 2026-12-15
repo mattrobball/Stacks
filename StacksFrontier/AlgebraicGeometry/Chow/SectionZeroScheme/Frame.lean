@@ -45,7 +45,7 @@ theorem isBasis_frame {X : Scheme.{u}} (F : X.Modules) (r : ℕ)
     Opens.IsBasis {V : X.Opens | IsAffineOpen V ∧
       Nonempty (F.restrict V.ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r)))} :=
   Stacks.AlgebraicGeometry.ProjectiveBundleVanishing.isBasis_trivializing F
-    (Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf F r)
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf F r)
 
 /-- Every point of every open has an affine neighbourhood inside that open carrying a frame. -/
 theorem exists_frame {X : Scheme.{u}} (F : X.Modules) (r : ℕ)

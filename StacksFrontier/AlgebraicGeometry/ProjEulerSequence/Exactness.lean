@@ -229,7 +229,7 @@ theorem eulerStalkCoord_smul (k : Fin (n + 1))
     (biproduct.π (twistMinusOneFamily R n) k)).hom.map_smul
       ((stalkRingEquiv R n x).symm b) d
   have hbridge := associatedModuleSheafStalk_ringCat_smul (polyGrading R n)
-    (twistGrading (polyGrading R n) (-1)) x ((stalkRingEquiv R n x).symm b)
+    (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) x ((stalkRingEquiv R n x).symm b)
     ((AlgebraicGeometry.SheafOfModules.stalkMap (projRingSheaf (polyGrading R n)) x
       (biproduct.π (twistMinusOneFamily R n) k)).hom d)
   rw [RingEquiv.apply_symm_apply] at hbridge
@@ -292,7 +292,7 @@ theorem twistingSheafZeroStalkEquiv_stalkMap_eulerContraction
           (fun φ : AlgebraicGeometry.SheafOfModules.stalkObj (projRingSheaf (polyGrading R n)) x
                 (twistMinusOneFamily R n k) ⟶
               AlgebraicGeometry.SheafOfModules.stalkObj (projRingSheaf (polyGrading R n)) x
-                (twistingSheaf (polyGrading R n) 0) =>
+                (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 0) =>
             φ.hom ((AlgebraicGeometry.SheafOfModules.stalkMap
               (projRingSheaf (polyGrading R n)) x
               (biproduct.π (twistMinusOneFamily R n) k)).hom d))

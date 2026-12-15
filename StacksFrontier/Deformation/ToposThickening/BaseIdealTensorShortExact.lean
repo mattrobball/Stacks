@@ -39,10 +39,11 @@ The pullback sheafifies with the sealed `Stacks.SheafOfModules.Tensor.sheafifica
 * [Stacks Project, Tag 03EX](https://stacks.math.columbia.edu/tag/03EX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 
 universe v u w vS uS wS vS' uS' wS'
@@ -199,3 +200,4 @@ end BaseIdeal
 end Deformation.ToposThickening
 
 end
+end Stacks

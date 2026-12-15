@@ -64,13 +64,15 @@ the base change requires the pullback square; they are therefore instance argume
 * [Stacks Project, Tag 0CWF](https://stacks.math.columbia.edu/tag/0CWF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CWG.** Let `f : X ⟶ S` be locally of finite type and let `F` be a
 quasi-coherent `𝒪_X`-module of finite type. Then `F` is *flat over `S` in dimensions `≥ n`* if
@@ -80,15 +82,15 @@ flat over `S` has dimension less than `n`.
 This is the first of the two equivalent conditions of Stacks 0CWF; the second one is
 `AlgebraicGeometry.isFlatOverInDimensionsGE_iff_forall_toENat_trdeg_lt`. -/
 @[stacks 0CWG]
-def IsFlatOverInDimensionsGE {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+def IsFlatOverInDimensionsGE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ) : Prop :=
   ∀ s : S, topologicalKrullDim
     ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} < (n : WithBot ℕ∞)
 
 /-- Flatness over the base in dimensions `≥ n` unfolds to the fibrewise dimension bound on the
 non-flat locus. -/
-theorem isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+theorem isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (n : ℕ) :
     IsFlatOverInDimensionsGE f F n ↔
       ∀ s : S, topologicalKrullDim
@@ -99,8 +101,8 @@ theorem isFlatOverInDimensionsGE_iff_forall_topologicalKrullDim_lt {X S : Scheme
 /-- **Stacks Project, Tag 0CWF.** `F` is flat over `S` in dimensions `≥ n` if and only if
 `trdeg_{κ(f x)} κ(x) < n` at every point `x` of `X` at which `F` is not flat over `S`: the
 second of the two equivalent conditions defining Stacks 0CWG. -/
-theorem isFlatOverInDimensionsGE_iff_forall_toENat_trdeg_lt {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ) :
+theorem isFlatOverInDimensionsGE_iff_forall_toENat_trdeg_lt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ) :
     IsFlatOverInDimensionsGE f F n ↔
       ∀ x : X, ¬ IsFlatOverAt f.toLRSHom.toShHom F x →
         letI : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -110,15 +112,16 @@ theorem isFlatOverInDimensionsGE_iff_forall_toENat_trdeg_lt {X S : Scheme.{u}} (
   topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff f F n
 
 /-- Flatness over the base in dimensions `≥ n` is stable under arbitrary base change. -/
-theorem IsFlatOverInDimensionsGE.of_isPullback {X S S' X' : Scheme.{u}} {f : X ⟶ S}
+theorem IsFlatOverInDimensionsGE.of_isPullback {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'} (hsq : IsPullback g' f' f g)
-    [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ)
-    [LocallyOfFiniteType f'] [((Scheme.Modules.pullback g').obj F).IsQuasicoherent]
-    [((Scheme.Modules.pullback g').obj F).IsFiniteType]
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ)
+    [AlgebraicGeometry.LocallyOfFiniteType f'] [((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsQuasicoherent]
+    [((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsFiniteType]
     (hF : IsFlatOverInDimensionsGE f F n) :
-    IsFlatOverInDimensionsGE f' ((Scheme.Modules.pullback g').obj F) n := fun s' ↦
+    IsFlatOverInDimensionsGE f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) n := fun s' ↦
   topologicalKrullDim_not_isFlatOverAt_fiber_lt_of_isPullback hsq F n hF s'
 
 end AlgebraicGeometry
 
 end
+end Stacks

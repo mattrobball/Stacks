@@ -51,7 +51,7 @@ attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalen
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 universe u r
 
@@ -95,7 +95,7 @@ attribute [local instance]
 /-- Restriction of scalars of sheaves of `Λ̲₂`-modules is additive. -/
 theorem additive_coefficientChangeHom_pushforwardTopos :
     (coefficientChangeHom.{u, r} φ X).pushforwardTopos.Additive :=
-  RingedToposSiteHom.pushforwardTopos_additive _
+  AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive _
 
 attribute [local instance]
   Stacks.EtaleCohomology.ChangeOfRings.additive_coefficientChangeHom_pushforwardTopos
@@ -118,15 +118,15 @@ abbrev ringedDerivedExtendScalars :
 def ringedDerivedExtendScalarsAdj :
     ringedDerivedExtendScalars.{u, r} φ X ⊣
       (coefficientChangeHom.{u, r} φ X).pushforwardTopos.mapDerivedCategory :=
-  (coefficientChangeHom.{u, r} φ X).pullbackPushforwardAdjunctionTopos
-    |>.derivedMapDerivedCategoryOfResolutions
+  Stacks.CategoryTheory.Adjunction.derivedMapDerivedCategoryOfResolutions
+    (coefficientChangeHom.{u, r} φ X).pullbackPushforwardAdjunctionTopos
     (Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
       (Y := (etaleRingedSite.{u, r} Λ₁ X).ringedTopos))
     (fun K => Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat
       (Y := (etaleRingedSite.{u, r} Λ₁ X).ringedTopos) K)
     (fun s hs hK hM =>
       Stacks.Cohomology.DerivedPullbackOnRingedTopoi.pullbackInvertsQuasiIso_isKFlat
-        (coefficientChangeHom.{u, r} φ X) (Functor.isMorphismOfSites_id _) s hs hK hM)
+        (coefficientChangeHom.{u, r} φ X) (CategoryTheory.Functor.isMorphismOfSites_id _) s hs hK hM)
 
 
 /-- **Restriction of scalars `res : D(X_étale, Λ₂) ⥤ D(X_étale, Λ₁)`** along `φ : Λ₁ ⟶ Λ₂`,

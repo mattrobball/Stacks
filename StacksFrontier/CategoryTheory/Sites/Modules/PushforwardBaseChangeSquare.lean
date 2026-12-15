@@ -55,11 +55,13 @@ isomorphism `rX ⋙ LV ≅ L ⋙ rY` and the base-change morphism.
 
 @[expose] public section
 
+namespace Stacks
 universe w v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ v₅ v₆ v₇ v₈ u₅ u₆ u₇ u₈
 
 open CategoryTheory Functor Opposite
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₅} [Category.{v₅} C] {D : Type u₆} [Category.{v₆} D]
   {C' : Type u₇} [Category.{v₇} C'] {D' : Type u₈} [Category.{v₈} D']
@@ -351,7 +353,7 @@ noncomputable def rightAdjointSquareIso :
 noncomputable def baseChangeMap :
     directImage JX JY (u := u) O ⋙ restrictionX JX JY JV JW c O ⟶
       restrictionY JY JW (pY := pY) O ⋙ directImageV JY JV JW (uV := uV) O :=
-  Adjunction.squareBaseChange (adjunctionX JX JY JV JW adjX c O) (adjunctionY JY JW adjY O)
+  CategoryTheory.Adjunction.squareBaseChange (adjunctionX JX JY JV JW adjX c O) (adjunctionY JY JW adjY O)
     (rightAdjointSquareIso JX JY JV JW adjX adjY c O).hom
 
 /-- **On sections, the base-change morphism is restriction along `c⁻¹`.** -/
@@ -359,7 +361,7 @@ theorem baseChangeMap_app_val_app (N : SheafOfModules.{w} O) (V : CVᵒᵖ) (x) 
     ((baseChangeMap JX JY JV JW adjX adjY c O).app N).val.app V x =
       N.val.map (c.inv.app V.unop).op x := by
   have h := baseChangeTransformation_triangle adjX adjY c V.unop
-  simp only [baseChangeMap, Adjunction.squareBaseChange, mateEquiv_symm_apply,
+  simp only [baseChangeMap, CategoryTheory.Adjunction.squareBaseChange, mateEquiv_symm_apply,
     NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Functor.leftUnitor_inv_app,
     Functor.rightUnitor_hom_app, Category.id_comp, Functor.comp_map, SheafOfModules.comp_val,
@@ -398,3 +400,4 @@ instance isIso_baseChangeMap : IsIso (baseChangeMap JX JY JV JW adjX adjY c O) :
   infer_instance
 
 end AlgebraicGeometry.ChangeOfSitesSquare
+end Stacks

@@ -85,7 +85,7 @@ presentation) and closed (finite) in the irreducible `ℙ^d_k`.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpaceOfModule
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule
 open Stacks.AlgebraicGeometry.ProjPolyChart
 
 universe u
@@ -107,7 +107,7 @@ dimension `< e - 1` and so misses the zero locus of some `(e - 1)`-dimensional `
 `W' + k v`, or `W'` enlarged by any vector if `v ∈ W'`, works. -/
 theorem exists_finrank_eq_disjoint_linearSubspace [IsAlgClosed k] [FiniteDimensional k V]
     [Nontrivial V] (e : ℕ) (he : e ≤ Module.finrank k V)
-    (Z : Set (projectiveSpaceOfModule k V)) (hZ : IsClosed Z)
+    (Z : Set (AlgebraicGeometry.projectiveSpaceOfModule k V)) (hZ : IsClosed Z)
     (hdim : topologicalKrullDim Z < (e : WithBot ℕ∞)) :
     ∃ W : Submodule k V, Module.finrank k W = e ∧ Disjoint Z (linearSubspace k V W) := by
   induction e generalizing Z with
@@ -145,7 +145,7 @@ theorem exists_finrank_eq_disjoint_linearSubspace [IsAlgClosed k] [FiniteDimensi
       simp only [Wc, hne, ↓reduceDIte] at this
       exact this hmem
     have hAdim : topologicalKrullDim A < (e : WithBot ℕ∞) := by
-      have h1 := hnd.topologicalKrullDim_add_one_le (hAclosed.preimage continuous_subtypeVal)
+      have h1 := (Stacks.IsNowhereDense.topologicalKrullDim_add_one_le hnd (hAclosed.preimage continuous_subtypeVal))
       rw [topologicalKrullDim_preimage_val Z A Set.inter_subset_left] at h1
       have h2 : topologicalKrullDim A + 1 < (e : WithBot ℕ∞) + 1 := by
         refine lt_of_le_of_lt h1 ?_
@@ -177,23 +177,23 @@ variable {k : Type u} [Field k]
 coordinate isomorphism followed by `projToSpecCoeff` is the structure morphism of `𝐏(W)`. -/
 theorem projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_projToSpecCoeff {W : Type u}
     [AddCommGroup W] [Module k W] {n : ℕ} (b : Module.Basis (Fin (n + 1)) k W) :
-    (projectiveSpaceOfModuleIsoProjMvPolynomial b).hom ≫ projToSpecCoeff k n =
-      projectiveSpaceOfModuleToSpec k W := by
+    (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial b).hom ≫ projToSpecCoeff k n =
+      AlgebraicGeometry.projectiveSpaceOfModuleToSpec k W := by
   rw [projToSpecCoeff, Stacks.ProjBaseChange.projZeroRingHom'_comp_algebraMap]
-  exact projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero b
+  exact AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero b
 
 /-- **A projective scheme over a field embeds in `𝐏(kᴺ⁺¹)` over `k`.** Over the affine base
 `Spec k` projectivity is H-projectivity, a closed immersion into `ℙᴺ_k` over `k`, and the
 standard basis of `kᴺ⁺¹` identifies `ℙᴺ_k` with `𝐏(kᴺ⁺¹)` over `k`. -/
 theorem exists_isClosedImmersion_projectiveSpaceOfModule_of_isProjective {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (hproj : IsProjective sX) :
-    ∃ (N : ℕ) (i : X ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k)),
-      IsClosedImmersion i ∧ i ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = sX := by
-  obtain ⟨N, i, hi, hip⟩ := (isProjective_iff_isProjectiveMorphism_of_isAffine sX).mp hproj
-  refine ⟨N, i ≫ (basisProjectiveSpaceIso (Pi.basisFun k (Fin (N + 1)))).hom, ?_, ?_⟩
+    (sX : X ⟶ Spec (.of k)) (hproj : AlgebraicGeometry.IsProjective sX) :
+    ∃ (N : ℕ) (i : X ⟶ AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)),
+      IsClosedImmersion i ∧ i ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = sX := by
+  obtain ⟨N, i, hi, hip⟩ := (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine sX).mp hproj
+  refine ⟨N, i ≫ (AlgebraicGeometry.basisProjectiveSpaceIso (Pi.basisFun k (Fin (N + 1)))).hom, ?_, ?_⟩
   · have := hi
     infer_instance
-  · rw [Category.assoc, basisProjectiveSpaceIso_hom_comp_toSpec, ← hip]
+  · rw [Category.assoc, AlgebraicGeometry.basisProjectiveSpaceIso_hom_comp_toSpec, ← hip]
     rfl
 
 /-- **The finite syntomic morphism of the proof of axiom (A6) for de Rham cohomology.** Let `k`
@@ -205,11 +205,11 @@ The morphism is the projection of an embedding `X ⊆ 𝐏(V)` away from a linea
 from `X` (Section 0B1N, Lemma 0B1P); it is flat by miracle flatness (Tag 00R4) and hence
 syntomic, `X` being smooth over `k` (Tag 069M). -/
 theorem exists_isFinite_syntomic_toProjectiveSpace [IsAlgClosed k] {X : Scheme.{u}}
-    [IrreducibleSpace X] (sX : X ⟶ Spec (.of k)) [Smooth sX] (hproj : IsProjective sX) (d : ℕ)
+    [IrreducibleSpace X] (sX : X ⟶ Spec (.of k)) [Smooth sX] (hproj : AlgebraicGeometry.IsProjective sX) (d : ℕ)
     (hdim : topologicalKrullDim X = (d : WithBot ℕ∞)) :
     ∃ f : X ⟶ AlgebraicGeometry.Proj (polyGrading k d),
-      f ≫ projToSpecCoeff k d = sX ∧ IsFinite f ∧ Surjective f ∧ Flat f ∧ Syntomic f ∧
-        IsLocalCompleteIntersectionMorphism f := by
+      f ≫ projToSpecCoeff k d = sX ∧ IsFinite f ∧ Surjective f ∧ Flat f ∧ AlgebraicGeometry.Syntomic f ∧
+        AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f := by
   obtain ⟨N, i, hi, hisX⟩ := exists_isClosedImmersion_projectiveSpaceOfModule_of_isProjective sX
     hproj
   have := hi
@@ -221,8 +221,8 @@ theorem exists_isFinite_syntomic_toProjectiveSpace [IsAlgClosed k] {X : Scheme.{
     exact (i.isClosedEmbedding.isEmbedding.toHomeomorph.isHomeomorph.topologicalKrullDim_eq).symm
   -- so `d + 1 ≤ dim V`
   have hdN : d + 1 ≤ Module.finrank k V := by
-    have h := topologicalKrullDim_subspace_le (projectiveSpaceOfModule k V) (Set.range i.base)
-    rw [hZdim, topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV] at h
+    have h := topologicalKrullDim_subspace_le (AlgebraicGeometry.projectiveSpaceOfModule k V) (Set.range i.base)
+    rw [hZdim, AlgebraicGeometry.topologicalKrullDim_projectiveSpaceOfModule_of_finrank_eq hV] at h
     have : d ≤ N := by exact_mod_cast h
     omega
   obtain ⟨W, hWrank, hWdisj⟩ := exists_finrank_eq_disjoint_linearSubspace (d + 1) hdN
@@ -231,7 +231,7 @@ theorem exists_isFinite_syntomic_toProjectiveSpace [IsAlgClosed k] {X : Scheme.{
   obtain ⟨j, hj, hjfin⟩ := exists_isFinite_projection_of_disjoint i W hWdisj
   let b : Module.Basis (Fin (d + 1)) k W := Module.finBasisOfFinrankEq k W hWrank
   let f : X ⟶ AlgebraicGeometry.Proj (polyGrading k d) :=
-    j ≫ projection k V W ≫ (projectiveSpaceOfModuleIsoProjMvPolynomial b).hom
+    j ≫ projection k V W ≫ (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial b).hom
   have hf : f ≫ projToSpecCoeff k d = sX := by
     simp only [f, Category.assoc,
       projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_projToSpecCoeff, projection_comp_toSpec]
@@ -246,23 +246,23 @@ theorem exists_isFinite_syntomic_toProjectiveSpace [IsAlgClosed k] {X : Scheme.{
   have : Smooth (projToSpecCoeff k d) := SmoothOfRelativeDimension.smooth d _
   have hsX : SmoothOfRelativeDimension d sX := by
     refine Stacks.Smooth.smoothOfRelativeDimension_of_fiberDimensionAt_eq sX d fun x => ?_
-    rw [topologicalKrullDimAt_fiber_eq,
-      ← topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X sX x, hdim]
+    rw [AlgebraicGeometry.topologicalKrullDimAt_fiber_eq,
+      ← AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible k X sX x, hdim]
   have : SmoothOfRelativeDimension d (f ≫ projToSpecCoeff k d) := by rw [hf]; exact hsX
   have hflat : Flat f := Stacks.Discriminant.flat_of_locallyQuasiFinite (projToSpecCoeff k d) f d
   have : IsLocallyNoetherian (AlgebraicGeometry.Proj (polyGrading k d)) :=
     LocallyOfFiniteType.isLocallyNoetherian (projToSpecCoeff k d)
   have : LocallyOfFinitePresentation f :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
-  have hsyn : Syntomic f :=
-    syntomic_of_syntomic_comp_of_flat f (projToSpecCoeff k d) (hf ▸ syntomic_of_smooth sX)
+  have hsyn : AlgebraicGeometry.Syntomic f :=
+    AlgebraicGeometry.syntomic_of_syntomic_comp_of_flat f (projToSpecCoeff k d) (hf ▸ AlgebraicGeometry.syntomic_of_smooth sX)
   have hsurj : Surjective f := by
     refine ⟨Set.range_eq_univ.mp ?_⟩
     have hclopen : IsClopen (Set.range f.base) :=
       ⟨f.isClosedMap.isClosed_range, f.isOpenMap.isOpen_range⟩
     exact hclopen.eq_univ (Set.range_nonempty _)
   exact ⟨f, hf, hfin, hsurj, hflat, hsyn,
-    (flat_and_isLocalCompleteIntersectionMorphism_of_finite_syntomic ⟨hfin, hsyn⟩).2⟩
+    (AlgebraicGeometry.flat_and_isLocalCompleteIntersectionMorphism_of_finite_syntomic ⟨hfin, hsyn⟩).2⟩
 
 /-- **The finite syntomic morphism of the proof of axiom (A6) for de Rham cohomology**, with the
 dimension of `X` stated as `AlgebraicGeometry.RelativeDimension sX d`, as in
@@ -272,12 +272,12 @@ Then there is a morphism `f : X ⟶ ℙ^d_k = Proj k[T₀, …, T_d]` over `k` w
 surjective, flat, syntomic and a local complete intersection morphism. -/
 theorem exists_isFinite_syntomic_toProjectiveSpace_of_relativeDimension [IsAlgClosed k]
     {X : Scheme.{u}} [IrreducibleSpace X] (sX : X ⟶ Spec (.of k)) [Smooth sX]
-    (hproj : IsProjective sX) (d : ℕ) (hd : RelativeDimension sX d) :
+    (hproj : AlgebraicGeometry.IsProjective sX) (d : ℕ) (hd : AlgebraicGeometry.RelativeDimension sX d) :
     ∃ f : X ⟶ AlgebraicGeometry.Proj (polyGrading k d),
-      f ≫ projToSpecCoeff k d = sX ∧ IsFinite f ∧ Surjective f ∧ Flat f ∧ Syntomic f ∧
-        IsLocalCompleteIntersectionMorphism f :=
+      f ≫ projToSpecCoeff k d = sX ∧ IsFinite f ∧ Surjective f ∧ Flat f ∧ AlgebraicGeometry.Syntomic f ∧
+        AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f :=
   exists_isFinite_syntomic_toProjectiveSpace sX hproj d
-    (topologicalKrullDim_eq_of_relativeDimension sX hd)
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension sX hd)
 
 end Projection
 

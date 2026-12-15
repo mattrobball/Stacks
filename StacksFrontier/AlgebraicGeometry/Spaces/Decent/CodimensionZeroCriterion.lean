@@ -64,17 +64,19 @@ on the source of each étale morphism onto `X`, which is again decent by Stacks 
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### A codimension-zero point has no proper generization -/
@@ -107,7 +109,7 @@ theorem eq_of_specializes_of_localRingDimension_eq_zero (hX : IsAlgebraicSpace B
     U φ hφ u hux
   have hu'eq : u' = u :=
     (schemePointsHomeomorph B S hS U).injective
-      (forall_specializes_eq_of_mem_genericPoints hgen _
+      (TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hgen _
         ((pointsToScheme_specializes_iff B S hS U u' u).2 hu'u))
   rw [← hu', hu'eq, hux]
 
@@ -128,7 +130,7 @@ theorem localRingDimension_eq_zero_of_mem_genericPoints (hX : IsAlgebraicSpace B
     ⟨U, φ, pointsToScheme B S hS U u, hetale, ?_, ?_⟩
   · rw [← hux]
     exact chartPoint_pointsToScheme B S hS U φ u
-  refine mem_genericPoints_of_forall_specializes_eq ?_
+  refine TopologicalSpace.mem_genericPoints_of_forall_specializes_eq ?_
   intro w hw
   obtain ⟨u', rfl⟩ : ∃ u', pointsToScheme B S hS U u' = w :=
     ⟨(schemePointsHomeomorph B S hS U).symm w,
@@ -137,7 +139,7 @@ theorem localRingDimension_eq_zero_of_mem_genericPoints (hX : IsAlgebraicSpace B
   have himg : pointsMap B S hS (yoneda.obj U) φ u = pointsMap B S hS (yoneda.obj U) φ u' := by
     have hspec : pointsMap B S hS (yoneda.obj U) φ u' ⤳ x := by
       simpa [hux] using hu'u.map (continuous_pointsMap B S hS φ)
-    rw [hux, forall_specializes_eq_of_mem_genericPoints hx _ hspec]
+    rw [hux, TopologicalSpace.forall_specializes_eq_of_mem_genericPoints hx _ hspec]
   rw [eq_of_specializes_of_pointsMap_eq_of_hasFiniteChartFibers B S hS hX
     (hasFiniteChartFibersAtEveryPoint_of_isDecentSpace B S hS hdec) U φ hφ u u' himg hu'u]
 
@@ -150,7 +152,7 @@ theorem mem_genericPoints_of_localRingDimension_eq_zero (hX : IsAlgebraicSpace B
     (hx : localRingDimension B S hS x = 0) : x ∈ genericPoints (points B S hS X) := by
   have := t0Space_points_of_isDecentSpace B S hS hX hdec
   have := quasiSober_points_of_isDecentSpace B S hS hX hdec
-  exact mem_genericPoints_of_forall_specializes_eq
+  exact TopologicalSpace.mem_genericPoints_of_forall_specializes_eq
     (eq_of_specializes_of_localRingDimension_eq_zero B S hS hX hdec hx)
 
 /-! ### The four conditions -/
@@ -203,3 +205,4 @@ theorem mem_genericPoints_iff_localRingDimension_eq_zero (hX : IsAlgebraicSpace 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

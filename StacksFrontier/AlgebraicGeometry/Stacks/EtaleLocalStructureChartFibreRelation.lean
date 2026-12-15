@@ -79,15 +79,17 @@ the 1-morphism of its image on `𝒳'`.
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibre of the target map of a quotient chart over the chart point is `U ×_{𝒳'} Spec κ(u)`,
 given the chart's relation data.** Let `K` be a quotient chart of an algebraic stack, let `z` be a
@@ -107,7 +109,7 @@ theorem exists_isTwoFibreProduct_targetFibre_of_relation
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS K.U).val 𝒴.val
         hom.hom.hom).val.p
-      (presheafOfCategories ((schemeSpace K.V :
+      (CategoryTheory.presheafOfCategories ((schemeSpace K.V :
         AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p)
     (hs : yoneda.map K.s = SelfIntersection.relationSourceMap
       (U := schemeSpace K.U)
@@ -119,10 +121,10 @@ theorem exists_isTwoFibreProduct_targetFibre_of_relation
       (representedChart B S hS K.U) eR) :
     ∃ (p : FieldValuedPoint B S hS 𝒴.val.val)
       (g : schemeFibredCategory B S hS K.U ⟶ 𝒴.val)
-      (Q : Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒴.val p))
-      (_hQ : Bicategory.IsTwoFibreProduct Q)
+      (Q : CategoryTheory.Bicategory.TwoCommSq g (fieldValuedPointMorphism B S hS 𝒴.val p))
+      (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
       (eF : StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-        (presheafOfCategories
+        (CategoryTheory.presheafOfCategories
           (yoneda.obj (ChartGroupoid.targetFibreObj K z) ⋙ typeToCat)).p),
       pointClass B S hS 𝒴.val.val 𝒴.val.isFiberedInGroupoids p =
         AlgebraicStacks.pointsMap B S hS hom (pointClass B S hS
@@ -136,11 +138,11 @@ theorem exists_isTwoFibreProduct_targetFibre_of_relation
         = yoneda.map (ChartGroupoid.targetFibreToObjects K z) := by
   classical
   let g₀ : (schemeStack.{u, w} B S hS K.U).val ⟶ 𝒴.val := hom.hom
-  let relSq := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ g₀
+  let relSq := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ g₀
   let v : schemeFibredCategory B S hS (ChartGroupoid.residuePointObj K z) ⟶
       schemeFibredCategory B S hS K.U :=
     schemeFibredCategoryMap B S hS (ChartGroupoid.residuePointMap K z)
-  let C := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} relSq.fst v
+  let C := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} relSq.fst v
   have hrelRep : IsRepresentableByAlgebraicSpace B S hS relSq.pt :=
     ⟨yoneda.obj K.V, isAlgebraicSpace_yoneda B S hS K.V, ⟨eR⟩⟩
   have hvRep : IsRepresentableByAlgebraicSpaces B S hS v.hom :=
@@ -185,9 +187,9 @@ theorem exists_isTwoFibreProduct_targetFibre_of_relation
     (isPullback_sitePullback B S hS (ChartGroupoid.residuePointMap K z) K.t).map yoneda
   let i : T₁ ≅ yoneda.obj (ChartGroupoid.targetFibreObj K z) := hPB₁.isoIsPullback _ _ hPB₂
   let eF : StacksRepresentableCFG.EquivalenceOver C.pt.val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         (yoneda.obj (ChartGroupoid.targetFibreObj K z) ⋙ typeToCat)).p :=
-    eT₁.trans (PresheafOfCategories.equivalenceOverOfIso i)
+    eT₁.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso i)
   -- the second projection of the relation square names the source morphism of the groupoid
   have hrelsnd : representingMap B S hS relSq.pt (schemeFibredCategory B S hS K.U)
       (yoneda.obj K.V) (yoneda.obj K.U) eR (representedChart B S hS K.U) relSq.snd =
@@ -231,8 +233,8 @@ theorem exists_isTwoFibreProduct_targetFibre_of_relation
   let θ : v ≫ g₀ ≅ fieldValuedPointMorphism B S hS 𝒴.val p :=
     Bicategory.whiskerRightIso θ₀.symm g₀ ≪≫
       Bicategory.InducedBicategory.isoMk (fieldValuedPointMorphism_comp_iso B S hS g₀.hom q)
-  exact ⟨p, g₀, CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} g₀ g₀ v _ θ,
-    CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} g₀ g₀ v _ θ,
+  exact ⟨p, g₀, CategoryTheory.CatFiberedInGroupoids.cancelFstSquare.{u, u, u + 1, u + 1} g₀ g₀ v _ θ,
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelFstSquare.{u, u, u + 1, u + 1} g₀ g₀ v _ θ,
     eF, rfl, hfinal⟩
 
 /-- **A quotient chart with compact fibre over its chart point, from the chart's relation data.**
@@ -264,7 +266,7 @@ theorem exists_compactSpace_targetFibre_of_relation
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS K.U).val 𝒴.val
         hom.hom.hom).val.p
-      (presheafOfCategories ((schemeSpace K.V :
+      (CategoryTheory.presheafOfCategories ((schemeSpace K.V :
         AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p)
     (hs : yoneda.map K.s = SelfIntersection.relationSourceMap
       (U := schemeSpace K.U)
@@ -282,7 +284,7 @@ theorem exists_compactSpace_targetFibre_of_relation
           (BigFppfSite.residueField_spec_contains B K.contains_objects _)))) = x) :
     ∃ (K' : ChartGroupoid B S hS 𝒳) (z' : Space.points B S hS (yoneda.obj K'.U)),
       AlgebraicStacks.pointsMap B S hS K'.map (K'.point z') = x ∧
-      CompactSpace ↑(pullback (K'.groupoid.objects.left.fromSpecResidueField
+      CompactSpace ↑(Limits.pullback (K'.groupoid.objects.left.fromSpecResidueField
         (Space.pointsToScheme B S hS K'.U z')) K'.groupoid.target.left) := by
   obtain ⟨p, g, Q, hQ, eF, hp, hrep⟩ :=
     exists_isTwoFibreProduct_targetFibre_of_relation B S hS K z hom eR hs ht
@@ -297,3 +299,4 @@ theorem exists_compactSpace_targetFibre_of_relation
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

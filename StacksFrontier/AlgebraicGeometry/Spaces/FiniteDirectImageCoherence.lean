@@ -97,21 +97,23 @@ commits to them and then fails on the universe constraint.
 * [Stacks Project, Tag 04CF](https://stacks.math.columbia.edu/tag/04CF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The coherence criterion on a locally Noetherian algebraic space -/
 
@@ -126,10 +128,10 @@ The base change property of the sections over the affine charts, which the condi
 it. -/
 @[stacks 07UB "conditions (1) and (2)"]
 theorem isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (M : Modules.{u, u} B S hS F hF) :
     IsCoherent B S hS F hF M ↔
-      (M.IsQuasicoherentOnSite ∧
+      ((SheafOfModules.IsQuasicoherentOnSite M) ∧
         PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val) := by
   refine ⟨fun h => ⟨h.toIsQuasicoherentOnSite, h.toIsCoherentOnSite.isFiniteType⟩, fun h => ?_⟩
   exact (isCoherent_iff_isQuasicoherent_and_isFiniteType_of_isCartesian_of_isLocallyNoetherian
@@ -171,22 +173,22 @@ Local Noetherianity is étale-local by `AlgebraicGeometry.isLocallyNoetherian_is
 `AlgebraicGeometry.Space.exists_atlas_iff_forall_etale` upgrades the atlas condition of
 Stacks 03E6 to a statement about every étale chart. -/
 theorem isLocallyNoetherian_chart
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (V : SmallEtale B S hS Y.obj) :
-    IsLocallyNoetherian
+    AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS Y.obj).obj V)) :=
-  (exists_atlas_iff_forall_etale B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)
+  (exists_atlas_iff_forall_etale B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)
     Y.property).1 hY V.obj.left V.obj.hom V.property
 
 /-- The algebraic space of an étale chart of a locally Noetherian algebraic space is locally
 Noetherian.  This is `AlgebraicGeometry.Space.isLocallyNoetherian_chart` read through
 `AlgebraicGeometry.Space.hasEtaleLocalProperty_chart`. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_chart
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (V : SmallEtale B S hS Y.obj) :
     HasEtaleLocalProperty B S hS
       ((SpacesEtale.toSpaces B S hS Y).obj ((comparisonFunctor B S hS Y).obj V)).obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
   hasEtaleLocalProperty_chart B S hS _ V (isLocallyNoetherian_chart B S hS hY V)
 
 /-! ### The coherence of the direct image along a finite morphism -/
@@ -209,18 +211,18 @@ is the caller's, not the atlas that `hY` supplies, which is what lets `hchart` b
 *affine* chart; that is possible here because local Noetherianity of an arbitrary chart is
 available, by `AlgebraicGeometry.Space.isLocallyNoetherian_chart`. -/
 theorem isCoherent_modulePushforward_of_isFinite (f : X ⟶ Y) (hf : IsFinite B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (G : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj X.property G)
     (V : SmallEtale B S hS Y.obj) (hsurj : IsSurjective B S hS V.obj.hom)
     (hchart : IsFinite B S hS (chartBaseChangeProjection B S hS f V).hom →
       HasEtaleLocalProperty B S hS
         ((SpacesEtale.toSpaces B S hS Y).obj ((comparisonFunctor B S hS Y).obj V)).obj
-        (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) →
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) →
       IsCoherent B S hS X.obj X.property G →
-      ((chartLocalizedModulePushforward B S hS f V).obj
-        ((moduleChartBaseChangeRestriction B S hS f V).obj G)).IsCoherentOnSite) :
+      (SheafOfModules.IsCoherentOnSite ((chartLocalizedModulePushforward B S hS f V).obj
+        ((moduleChartBaseChangeRestriction B S hS f V).obj G)))) :
     IsCoherent B S hS Y.obj Y.property ((modulePushforward B S hS f).obj G) := by
-  have : ((modulePushforward B S hS f).obj G).IsCoherentOnSite :=
+  have : (SheafOfModules.IsCoherentOnSite ((modulePushforward B S hS f).obj G)) :=
     isCoherentOnSite_modulePushforward_of_over_of_isSurjective B S hS f G V hsurj
       (hchart (isFinite_chartBaseChangeProjection B S hS f V hf)
         (hasEtaleLocalProperty_isLocallyNoetherian_chart B S hS hY V) hG)
@@ -229,3 +231,4 @@ theorem isCoherent_modulePushforward_of_isFinite (f : X ⟶ Y) (hf : IsFinite B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,13 +34,15 @@ Everything is stated over the slice `𝒮/U.left` of a slice `𝒮 = 𝒟/X`, re
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
@@ -78,10 +80,10 @@ lemma backward_pullbackSliceFunctor_comp :
 presheaf.** For two objects `x`, `y` of the fibre of `p` over `U`, the presheaf on the slice
 `𝒮/U.left` of vertical morphisms between the chosen pullbacks of `x` and of `y` is `Isom(x, y)`,
 transported along the iterated-slice functor. -/
-noncomputable def vertHomPresheafIsoIsomPresheaf (hp : p.IsFiberedInGroupoids) :
+noncomputable def vertHomPresheafIsoIsomPresheaf (hp : (IsFiberedInGroupoids p)) :
     VertHom.presheaf hp (backward_pullbackSliceFunctor_comp p U x)
         (backward_pullbackSliceFunctor_comp p U y) ≅
-      (Over.iteratedSliceBackward U).op ⋙ p.isomPresheaf x y :=
+      (Over.iteratedSliceBackward U).op ⋙ (isomPresheaf p x y) :=
   NatIso.ofComponents
     (fun a => Equiv.toIso
       { toFun := fun φ => ⟨⟨φ.val, φ.property⟩,
@@ -96,14 +98,14 @@ noncomputable def vertHomPresheafIsoIsomPresheaf (hp : p.IsFiberedInGroupoids) :
         ⟨φ.val, φ.property⟩ _ ?_)
       change (VertHom.restrict hp (backward_pullbackSliceFunctor_comp p U x)
           (backward_pullbackSliceFunctor_comp p U y) h.unop φ).val ≫
-            IsPreFibered.pullbackMap y.property ((Over.iteratedSliceBackward U).obj a'.unop).hom
+            Functor.IsPreFibered.pullbackMap y.property ((Over.iteratedSliceBackward U).obj a'.unop).hom
         = pullbackFiberMap p x ((Over.iteratedSliceBackward U).map h.unop) ≫ φ.val ≫
-            IsPreFibered.pullbackMap y.property ((Over.iteratedSliceBackward U).obj a.unop).hom
+            Functor.IsPreFibered.pullbackMap y.property ((Over.iteratedSliceBackward U).obj a.unop).hom
       rw [← pullbackFiberMap_fac p y ((Over.iteratedSliceBackward U).map h.unop)]
       have hfac := VertHom.restrict_fac hp (backward_pullbackSliceFunctor_comp p U x)
         (backward_pullbackSliceFunctor_comp p U y) h.unop φ
       exact ((Category.assoc _ _ _).symm.trans
-        (congrArg (fun t => t ≫ IsPreFibered.pullbackMap y.property
+        (congrArg (fun t => t ≫ Functor.IsPreFibered.pullbackMap y.property
           ((Over.iteratedSliceBackward U).obj a.unop).hom) hfac)).trans (Category.assoc _ _ _))
 
 end Comparison
@@ -118,8 +120,8 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v�
   {𝒯 : Type u₂} [Category.{v₂} 𝒯]
 variable {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {Z₁ Z₂ : 𝒯 ⥤ X}
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
+attribute [local implicit_reducible] fst
+  snd
 
 /-- The 1-morphism into the product `𝒳 ×_𝒞 𝒳` given by a pair of 1-morphisms into `𝒳`. -/
 def pairFunctor (h₁ : Z₁ ⋙ p = p𝒯) (h₂ : Z₂ ⋙ p = p𝒯) : 𝒯 ⥤ Prod' p where
@@ -166,3 +168,4 @@ lemma snd_pairFunctor (h₁ : Z₁ ⋙ p = p𝒯) (h₂ : Z₂ ⋙ p = p𝒯) :
 end CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 end
+end Stacks

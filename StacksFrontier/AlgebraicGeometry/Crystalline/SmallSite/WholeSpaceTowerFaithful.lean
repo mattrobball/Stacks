@@ -29,6 +29,7 @@ In `Crystalline.GlobalCrystallineSituation.SmallSite`.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,7 +41,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u uI
 
@@ -80,3 +81,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

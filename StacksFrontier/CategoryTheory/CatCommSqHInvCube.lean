@@ -25,7 +25,9 @@ If the four squares paste compatibly with the two 2-cells, so do their horizonta
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.CatCommSq
+open scoped _root_.CategoryTheory _root_.CategoryTheory.CatCommSq
 
 section Square
 
@@ -34,12 +36,12 @@ variable {C₁ C₂ C₃ C₄ : Type*} [Category* C₁] [Category* C₂] [Catego
 
 /-- The horizontal inverse of a square, read through the bottom equivalence: the counit, then
 `R` of the inverse counit, then the square. -/
-theorem functor_map_hInv_iso_inv_app (h : CatCommSq T.functor L R B.functor) (X : C₂) :
-    B.functor.map ((hInv T L R B h).iso.inv.app X) =
+theorem functor_map_hInv_iso_inv_app (h : CategoryTheory.CatCommSq T.functor L R B.functor) (X : C₂) :
+    B.functor.map ((CategoryTheory.CatCommSq.hInv T L R B h).iso.inv.app X) =
       B.counitIso.hom.app (R.obj X) ≫ R.map (T.counitIso.inv.app X) ≫
         h.iso.hom.app (T.inverse.obj X) := by
-  rw [hInv_iso_inv_app]
-  simp [Equivalence.fun_inv_map, ← Equivalence.counit_app_functor]
+  rw [CategoryTheory.CatCommSq.hInv_iso_inv_app]
+  simp [CategoryTheory.Equivalence.fun_inv_map, ← CategoryTheory.Equivalence.counit_app_functor]
 
 end Square
 
@@ -53,41 +55,41 @@ variable {A₁ A₂ A₃ A₄ B₁ B₂ B₃ B₄ : Type*} [Category* A₁] [Cat
 
 /-- **Horizontal inverses along a cube.** If the four 2-commutative squares `h_g` paste
 compatibly with the 2-cells `Θ_𝒜` and `Θ_ℬ`, so do their horizontal inverses. -/
-theorem hInv_cube (hq : CatCommSq E₁.functor Fq Gq E₂.functor)
-    (hp : CatCommSq E₂.functor Fp Gp E₄.functor) (hs : CatCommSq E₁.functor Fs Gs E₃.functor)
-    (hr : CatCommSq E₃.functor Fr Gr E₄.functor)
+theorem hInv_cube (hq : CategoryTheory.CatCommSq E₁.functor Fq Gq E₂.functor)
+    (hp : CategoryTheory.CatCommSq E₂.functor Fp Gp E₄.functor) (hs : CategoryTheory.CatCommSq E₁.functor Fs Gs E₃.functor)
+    (hr : CategoryTheory.CatCommSq E₃.functor Fr Gr E₄.functor)
     (ΘA : ∀ Y : A₁, Fp.obj (Fq.obj Y) ⟶ Fr.obj (Fs.obj Y)) (ΘB : Gq ⋙ Gp ⟶ Gs ⋙ Gr)
     (hcube : ∀ Y : A₁, E₄.functor.map (ΘA Y) ≫ hr.iso.inv.app (Fs.obj Y) ≫
         Gr.map (hs.iso.inv.app Y) =
       hp.iso.inv.app (Fq.obj Y) ≫ Gp.map (hq.iso.inv.app Y) ≫ ΘB.app (E₁.functor.obj Y))
     (X : B₁) :
-    (hInv E₂ Fp Gp E₄ hp).iso.inv.app (Gq.obj X) ≫
-        Fp.map ((hInv E₁ Fq Gq E₂ hq).iso.inv.app X) ≫ ΘA (E₁.inverse.obj X) =
-      E₄.inverse.map (ΘB.app X) ≫ (hInv E₃ Fr Gr E₄ hr).iso.inv.app (Gs.obj X) ≫
-        Fr.map ((hInv E₁ Fs Gs E₃ hs).iso.inv.app X) := by
+    (CategoryTheory.CatCommSq.hInv E₂ Fp Gp E₄ hp).iso.inv.app (Gq.obj X) ≫
+        Fp.map ((CategoryTheory.CatCommSq.hInv E₁ Fq Gq E₂ hq).iso.inv.app X) ≫ ΘA (E₁.inverse.obj X) =
+      E₄.inverse.map (ΘB.app X) ≫ (CategoryTheory.CatCommSq.hInv E₃ Fr Gr E₄ hr).iso.inv.app (Gs.obj X) ≫
+        Fr.map ((CategoryTheory.CatCommSq.hInv E₁ Fs Gs E₃ hs).iso.inv.app X) := by
   apply E₄.functor.map_injective
   have hc : Gp.map (hq.iso.hom.app (E₁.inverse.obj X)) ≫
       hp.iso.hom.app (Fq.obj (E₁.inverse.obj X)) ≫ E₄.functor.map (ΘA (E₁.inverse.obj X)) =
       ΘB.app (E₁.functor.obj (E₁.inverse.obj X)) ≫ Gr.map (hs.iso.hom.app (E₁.inverse.obj X)) ≫
         hr.iso.hom.app (Fs.obj (E₁.inverse.obj X)) := by
-    rw [← cancel_epi (hp.iso.inv.app (Fq.obj (E₁.inverse.obj X)) ≫
+    rw [← CategoryTheory.cancel_epi (hp.iso.inv.app (Fq.obj (E₁.inverse.obj X)) ≫
       Gp.map (hq.iso.inv.app (E₁.inverse.obj X)))]
-    simp only [Category.assoc]
+    simp only [CategoryTheory.Category.assoc]
     rw [← reassoc_of% (hcube (E₁.inverse.obj X))]
-    simp [← Functor.map_comp_assoc]
-  have hn₁ := hp.iso.hom.naturality ((hInv E₁ Fq Gq E₂ hq).iso.inv.app X)
-  have hn₂ := hr.iso.hom.naturality ((hInv E₁ Fs Gs E₃ hs).iso.inv.app X)
+    simp [← CategoryTheory.Functor.map_comp_assoc]
+  have hn₁ := hp.iso.hom.naturality ((CategoryTheory.CatCommSq.hInv E₁ Fq Gq E₂ hq).iso.inv.app X)
+  have hn₂ := hr.iso.hom.naturality ((CategoryTheory.CatCommSq.hInv E₁ Fs Gs E₃ hs).iso.inv.app X)
   have hΘ := ΘB.naturality (E₁.counitIso.inv.app X)
-  simp only [Functor.comp_obj, Functor.comp_map] at hn₁ hn₂ hΘ
-  simp only [Functor.map_comp]
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at hn₁ hn₂ hΘ
+  simp only [CategoryTheory.Functor.map_comp]
   rw [functor_map_hInv_iso_inv_app E₂ Fp Gp E₄ hp, functor_map_hInv_iso_inv_app E₃ Fr Gr E₄ hr,
-    Equivalence.fun_inv_map]
-  simp only [Category.assoc]
+    CategoryTheory.Equivalence.fun_inv_map]
+  simp only [CategoryTheory.Category.assoc]
   rw [← reassoc_of% hn₁, ← hn₂, functor_map_hInv_iso_inv_app E₁ Fq Gq E₂ hq,
     functor_map_hInv_iso_inv_app E₁ Fs Gs E₃ hs]
-  simp only [Functor.map_comp, Category.assoc]
-  simp only [← Gp.map_comp_assoc, ← Gr.map_comp_assoc, Iso.inv_hom_id_app_assoc]
-  simp only [Functor.map_comp, Category.assoc]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+  simp only [← Gp.map_comp_assoc, ← Gr.map_comp_assoc, CategoryTheory.Iso.inv_hom_id_app_assoc]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
   rw [hc, reassoc_of% hΘ]
   simp
 
@@ -96,20 +98,20 @@ end Cube
 section LayeredCube
 
 variable {𝒟T 𝒟W 𝒟T' 𝒟W' 𝒵T 𝒵W 𝒵T' 𝒵W' ℰT ℰW ℰT' ℰW' : Type*}
-  {_ : Category 𝒟T} {_ : Category 𝒟W} {_ : Category 𝒟T'} {_ : Category 𝒟W'}
-  {_ : Category 𝒵T} {_ : Category 𝒵W} {_ : Category 𝒵T'} {_ : Category 𝒵W'}
-  {_ : Category ℰT} {_ : Category ℰW} {_ : Category ℰT'} {_ : Category ℰW'}
-  {PT : ObjectProperty 𝒟T} {PW : ObjectProperty 𝒟W} {PT' : ObjectProperty 𝒟T'}
-  {PW' : ObjectProperty 𝒟W'} {QT : ObjectProperty ℰT} {QW : ObjectProperty ℰW}
-  {QT' : ObjectProperty ℰT'} {QW' : ObjectProperty ℰW'}
+  {_ : CategoryTheory.Category 𝒟T} {_ : CategoryTheory.Category 𝒟W} {_ : CategoryTheory.Category 𝒟T'} {_ : CategoryTheory.Category 𝒟W'}
+  {_ : CategoryTheory.Category 𝒵T} {_ : CategoryTheory.Category 𝒵W} {_ : CategoryTheory.Category 𝒵T'} {_ : CategoryTheory.Category 𝒵W'}
+  {_ : CategoryTheory.Category ℰT} {_ : CategoryTheory.Category ℰW} {_ : CategoryTheory.Category ℰT'} {_ : CategoryTheory.Category ℰW'}
+  {PT : CategoryTheory.ObjectProperty 𝒟T} {PW : CategoryTheory.ObjectProperty 𝒟W} {PT' : CategoryTheory.ObjectProperty 𝒟T'}
+  {PW' : CategoryTheory.ObjectProperty 𝒟W'} {QT : CategoryTheory.ObjectProperty ℰT} {QW : CategoryTheory.ObjectProperty ℰW}
+  {QT' : CategoryTheory.ObjectProperty ℰT'} {QW' : CategoryTheory.ObjectProperty ℰW'}
 
 /-- The square `sq_g` of a layered square, read componentwise: `ε'(M_g⁻¹) ≫ ρ_g⁻¹`. -/
-theorem layeredSquare_inv_app {𝒟 𝒟' 𝒵 𝒵' ℰ ℰ' : Type*} {_ : Category 𝒟} {_ : Category 𝒟'}
-    {_ : Category 𝒵} {_ : Category 𝒵'} {_ : Category ℰ} {_ : Category ℰ'}
+theorem layeredSquare_inv_app {𝒟 𝒟' 𝒵 𝒵' ℰ ℰ' : Type*} {_ : CategoryTheory.Category 𝒟} {_ : CategoryTheory.Category 𝒟'}
+    {_ : CategoryTheory.Category 𝒵} {_ : CategoryTheory.Category 𝒵'} {_ : CategoryTheory.Category ℰ} {_ : CategoryTheory.Category ℰ'}
     {L : 𝒟 ⥤ 𝒟'} {Z : 𝒵 ⥤ 𝒵'} {E : ℰ ⥤ ℰ'} {c : 𝒟 ⥤ 𝒵} {c' : 𝒟' ⥤ 𝒵'} {ε : 𝒵 ⥤ ℰ}
     {ε' : 𝒵' ⥤ ℰ'} (M : c ⋙ Z ≅ L ⋙ c') (ρ : ε ⋙ E ≅ Z ⋙ ε') (sq : c ⋙ ε ⋙ E ≅ L ⋙ c' ⋙ ε')
-    (hsq : sq = Functor.isoWhiskerLeft c ρ ≪≫ (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight M ε' ≪≫ Functor.associator _ _ _) (X : 𝒟) :
+    (hsq : sq = CategoryTheory.Functor.isoWhiskerLeft c ρ ≪≫ (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight M ε' ≪≫ CategoryTheory.Functor.associator _ _ _) (X : 𝒟) :
     sq.inv.app X = ε'.map (M.inv.app X) ≫ ρ.inv.app (c.obj X) := by
   subst hsq
   simp
@@ -142,17 +144,17 @@ theorem hInv_cube_of_layers
     (ρq : εT ⋙ Eq ≅ Zq ⋙ εW) (ρp : εW ⋙ Ep ≅ Zp ⋙ εW') (ρs : εT ⋙ Es ≅ Zs ⋙ εT')
     (ρr : εT' ⋙ Er ≅ Zr ⋙ εW')
     (sqq : cT ⋙ εT ⋙ Eq ≅ Lq₀ ⋙ cW ⋙ εW)
-    (hsqq : sqq = Functor.isoWhiskerLeft cT ρq ≪≫ (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight Mq εW ≪≫ Functor.associator _ _ _)
+    (hsqq : sqq = CategoryTheory.Functor.isoWhiskerLeft cT ρq ≪≫ (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight Mq εW ≪≫ CategoryTheory.Functor.associator _ _ _)
     (sqp : cW ⋙ εW ⋙ Ep ≅ Lp₀ ⋙ cW' ⋙ εW')
-    (hsqp : sqp = Functor.isoWhiskerLeft cW ρp ≪≫ (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight Mp εW' ≪≫ Functor.associator _ _ _)
+    (hsqp : sqp = CategoryTheory.Functor.isoWhiskerLeft cW ρp ≪≫ (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight Mp εW' ≪≫ CategoryTheory.Functor.associator _ _ _)
     (sqs : cT ⋙ εT ⋙ Es ≅ Ls₀ ⋙ cT' ⋙ εT')
-    (hsqs : sqs = Functor.isoWhiskerLeft cT ρs ≪≫ (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight Ms εT' ≪≫ Functor.associator _ _ _)
+    (hsqs : sqs = CategoryTheory.Functor.isoWhiskerLeft cT ρs ≪≫ (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight Ms εT' ≪≫ CategoryTheory.Functor.associator _ _ _)
     (sqr : cT' ⋙ εT' ⋙ Er ≅ Lr₀ ⋙ cW' ⋙ εW')
-    (hsqr : sqr = Functor.isoWhiskerLeft cT' ρr ≪≫ (Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight Mr εW' ≪≫ Functor.associator _ _ _)
+    (hsqr : sqr = CategoryTheory.Functor.isoWhiskerLeft cT' ρr ≪≫ (CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight Mr εW' ≪≫ CategoryTheory.Functor.associator _ _ _)
     (σq : PW.lift (PT.ι ⋙ Lq₀) hLq₀ ⋙ EW.functor ≅ ET.functor ⋙ QW.lift (QT.ι ⋙ Eq) hEq)
     (hσq : ∀ X, (σq.hom.app X).hom = eW.hom.app ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj X) ≫
       sqq.inv.app X.obj ≫ Eq.map (eT.inv.app X))
@@ -172,20 +174,20 @@ theorem hInv_cube_of_layers
     (hL2 : ∀ X, Mp.inv.app (Lq₀.obj X) ≫ Zp.map (Mq.inv.app X) ≫ Zd.app (cT.obj X) =
       cW'.map (ΘS X) ≫ Mr.inv.app (Ls₀.obj X) ≫ Zr.map (Ms.inv.app X))
     (P : QT.FullSubcategory) :
-    (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).map ((hInv ET (PW.lift (PT.ι ⋙ Lq₀) hLq₀)
+    (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).map ((CategoryTheory.CatCommSq.hInv ET (PW.lift (PT.ι ⋙ Lq₀) hLq₀)
         (QW.lift (QT.ι ⋙ Eq) hEq) EW ⟨σq.symm⟩).iso.hom.app P) ≫
-      (hInv EW (PW'.lift (PW.ι ⋙ Lp₀) hLp₀) (QW'.lift (QW.ι ⋙ Ep) hEp) EW' ⟨σp.symm⟩).iso.hom.app
+      (CategoryTheory.CatCommSq.hInv EW (PW'.lift (PW.ι ⋙ Lp₀) hLp₀) (QW'.lift (QW.ι ⋙ Ep) hEp) EW' ⟨σp.symm⟩).iso.hom.app
         ((QW.lift (QT.ι ⋙ Eq) hEq).obj P) ≫
-      EW'.inverse.map (ObjectProperty.homMk (θ₁.app P.obj) :
+      EW'.inverse.map (CategoryTheory.ObjectProperty.homMk (θ₁.app P.obj) :
         (QW'.lift (QW.ι ⋙ Ep) hEp).obj ((QW.lift (QT.ι ⋙ Eq) hEq).obj P) ⟶
           (QW'.lift (QT'.ι ⋙ Er) hEr).obj ((QT'.lift (QT.ι ⋙ Es) hEs).obj P)) =
-    (ObjectProperty.homMk (ΘS (ET.inverse.obj P).obj) :
+    (CategoryTheory.ObjectProperty.homMk (ΘS (ET.inverse.obj P).obj) :
         (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).obj ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj (ET.inverse.obj P)) ⟶
           (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).obj ((PT'.lift (PT.ι ⋙ Ls₀) hLs₀).obj
             (ET.inverse.obj P))) ≫
-      (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).map ((hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀)
+      (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).map ((CategoryTheory.CatCommSq.hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀)
         (QT'.lift (QT.ι ⋙ Es) hEs) ET' ⟨σs.symm⟩).iso.hom.app P) ≫
-      (hInv ET' (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀) (QW'.lift (QT'.ι ⋙ Er) hEr) EW'
+      (CategoryTheory.CatCommSq.hInv ET' (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀) (QW'.lift (QT'.ι ⋙ Er) hEr) EW'
         ⟨σr.symm⟩).iso.hom.app ((QT'.lift (QT.ι ⋙ Es) hEs).obj P) := by
   have hD : ∀ X, εW'.map (cW'.map (ΘS X)) ≫ sqr.inv.app (Ls₀.obj X) ≫ Er.map (sqs.inv.app X) =
       sqp.inv.app (Lq₀.obj X) ≫ Ep.map (sqq.inv.app X) ≫ θ₁.app (εT.obj (cT.obj X)) := by
@@ -195,86 +197,87 @@ theorem hInv_cube_of_layers
     have n1 := ρp.inv.naturality (Mq.inv.app X)
     have n2 := ρr.inv.naturality (Ms.inv.app X)
     have h2 := congrArg εW'.map (hL2 X)
-    simp only [Functor.comp_obj, Functor.comp_map] at n1 n2
-    simp only [Functor.map_comp] at h2
-    simp only [Functor.map_comp, Category.assoc]
+    simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at n1 n2
+    simp only [CategoryTheory.Functor.map_comp] at h2
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
     rw [← reassoc_of% n1, hL1, reassoc_of% h2, reassoc_of% n2]
   let ΘB : QW.lift (QT.ι ⋙ Eq) hEq ⋙ QW'.lift (QW.ι ⋙ Ep) hEp ⟶
       QT'.lift (QT.ι ⋙ Es) hEs ⋙ QW'.lift (QT'.ι ⋙ Er) hEr :=
-    { app := fun P => (ObjectProperty.homMk (θ₁.app P.obj) :
+    { app := fun P => (CategoryTheory.ObjectProperty.homMk (θ₁.app P.obj) :
         (QW'.lift (QW.ι ⋙ Ep) hEp).obj ((QW.lift (QT.ι ⋙ Eq) hEq).obj P) ⟶
           (QW'.lift (QT'.ι ⋙ Er) hEr).obj ((QT'.lift (QT.ι ⋙ Es) hEs).obj P))
       naturality := fun _ _ f => by ext; exact θ₁.naturality f.hom }
-  have hcube : ∀ Y, EW'.functor.map (ObjectProperty.homMk (ΘS Y.obj) :
+  have hcube : ∀ Y, EW'.functor.map (CategoryTheory.ObjectProperty.homMk (ΘS Y.obj) :
       (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).obj ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj Y) ⟶
         (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).obj ((PT'.lift (PT.ι ⋙ Ls₀) hLs₀).obj Y)) ≫
-      (⟨σr.symm⟩ : CatCommSq ET'.functor _ _ EW'.functor).iso.inv.app
+      (⟨σr.symm⟩ : CategoryTheory.CatCommSq ET'.functor _ _ EW'.functor).iso.inv.app
         ((PT'.lift (PT.ι ⋙ Ls₀) hLs₀).obj Y) ≫
       (QW'.lift (QT'.ι ⋙ Er) hEr).map
-        ((⟨σs.symm⟩ : CatCommSq ET.functor _ _ ET'.functor).iso.inv.app Y) =
-      (⟨σp.symm⟩ : CatCommSq EW.functor _ _ EW'.functor).iso.inv.app
+        ((⟨σs.symm⟩ : CategoryTheory.CatCommSq ET.functor _ _ ET'.functor).iso.inv.app Y) =
+      (⟨σp.symm⟩ : CategoryTheory.CatCommSq EW.functor _ _ EW'.functor).iso.inv.app
         ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj Y) ≫
       (QW'.lift (QW.ι ⋙ Ep) hEp).map
-        ((⟨σq.symm⟩ : CatCommSq ET.functor _ _ EW.functor).iso.inv.app Y) ≫
+        ((⟨σq.symm⟩ : CategoryTheory.CatCommSq ET.functor _ _ EW.functor).iso.inv.app Y) ≫
       ΘB.app (ET.functor.obj Y) := by
     intro Y
     ext
-    have ne := eW'.hom.naturality (ObjectProperty.homMk (ΘS Y.obj) :
+    have ne := eW'.hom.naturality (CategoryTheory.ObjectProperty.homMk (ΘS Y.obj) :
       (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).obj ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj Y) ⟶
         (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).obj ((PT'.lift (PT.ι ⋙ Ls₀) hLs₀).obj Y))
     have nθ := θ₁.naturality (eT.inv.app Y)
-    simp only [Functor.comp_obj, Functor.comp_map, ObjectProperty.ι_map,
-      ObjectProperty.homMk_hom, ObjectProperty.ι_obj] at ne nθ
-    simp only [Iso.symm_inv, ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.lift_map,
-      Functor.comp_map, ObjectProperty.ι_map, hσq, hσp, hσs, hσr, Functor.map_comp,
-      Category.assoc, ΘB, ObjectProperty.homMk_hom]
+    simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map, CategoryTheory.ObjectProperty.ι_map,
+      CategoryTheory.ObjectProperty.homMk_hom, CategoryTheory.ObjectProperty.ι_obj] at ne nθ
+    simp only [CategoryTheory.Iso.symm_inv, CategoryTheory.ObjectProperty.FullSubcategory.comp_hom, CategoryTheory.ObjectProperty.lift_map,
+      CategoryTheory.Functor.comp_map, CategoryTheory.ObjectProperty.ι_map, hσq, hσp, hσs, hσr, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Category.assoc, ΘB, CategoryTheory.ObjectProperty.homMk_hom]
     rw [reassoc_of% ne]
-    simp only [← Er.map_comp_assoc, ← Ep.map_comp_assoc, Iso.inv_hom_id_app_assoc]
-    simp only [Functor.map_comp, Category.assoc]
+    simp only [← Er.map_comp_assoc, ← Ep.map_comp_assoc, CategoryTheory.Iso.inv_hom_id_app_assoc]
+    simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
     rw [nθ]
     have h3 := congrArg (fun t => eW'.hom.app ((PW'.lift (PW.ι ⋙ Lp₀) hLp₀).obj
       ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj Y)) ≫ t ≫ Er.map (Es.map (eT.inv.app Y))) (hD Y.obj)
-    simp only [Category.assoc] at h3
+    simp only [CategoryTheory.Category.assoc] at h3
     exact h3
   have h := hInv_cube ET EW ET' EW' _ _ _ _ _ _ _ _ ⟨σq.symm⟩ ⟨σp.symm⟩ ⟨σs.symm⟩ ⟨σr.symm⟩
-    (fun Y => (ObjectProperty.homMk (ΘS Y.obj) :
+    (fun Y => (CategoryTheory.ObjectProperty.homMk (ΘS Y.obj) :
       (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).obj ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj Y) ⟶
         (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).obj ((PT'.lift (PT.ι ⋙ Ls₀) hLs₀).obj Y))) ΘB hcube P
   have comp_eq_of_inv : ∀ {A B A' B' : PW'.FullSubcategory} (a : A ⟶ B) (b : B ⟶ A)
       (y : B ⟶ B') (x : A ⟶ A') (c : A' ⟶ B') (d : B' ⟶ A'), a ≫ b = 𝟙 A → d ≫ c = 𝟙 B' →
         b ≫ x = y ≫ d → a ≫ y = x ≫ c := fun a b y x c d hab hdc h => by
-    calc a ≫ y = a ≫ y ≫ d ≫ c := by rw [hdc, Category.comp_id]
+    calc a ≫ y = a ≫ y ≫ d ≫ c := by rw [hdc, CategoryTheory.Category.comp_id]
       _ = x ≫ c := by rw [← reassoc_of% h, reassoc_of% hab]
   have key := comp_eq_of_inv
-    ((PW'.lift (PW.ι ⋙ Lp₀) hLp₀).map ((hInv ET (PW.lift (PT.ι ⋙ Lq₀) hLq₀) (QW.lift
-      (QT.ι ⋙ Eq) hEq) EW ⟨σq.symm⟩).iso.hom.app P) ≫ (hInv EW (PW'.lift (PW.ι ⋙ Lp₀) hLp₀)
+    ((PW'.lift (PW.ι ⋙ Lp₀) hLp₀).map ((CategoryTheory.CatCommSq.hInv ET (PW.lift (PT.ι ⋙ Lq₀) hLq₀) (QW.lift
+      (QT.ι ⋙ Eq) hEq) EW ⟨σq.symm⟩).iso.hom.app P) ≫ (CategoryTheory.CatCommSq.hInv EW (PW'.lift (PW.ι ⋙ Lp₀) hLp₀)
         (QW'.lift (QW.ι ⋙ Ep) hEp) EW' ⟨σp.symm⟩).iso.hom.app ((QW.lift (QT.ι ⋙ Eq) hEq).obj P))
-    ((hInv EW (PW'.lift (PW.ι ⋙ Lp₀) hLp₀) (QW'.lift (QW.ι ⋙ Ep) hEp) EW' ⟨σp.symm⟩).iso.inv.app
-      ((QW.lift (QT.ι ⋙ Eq) hEq).obj P) ≫ (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).map ((hInv ET (PW.lift
+    ((CategoryTheory.CatCommSq.hInv EW (PW'.lift (PW.ι ⋙ Lp₀) hLp₀) (QW'.lift (QW.ι ⋙ Ep) hEp) EW' ⟨σp.symm⟩).iso.inv.app
+      ((QW.lift (QT.ι ⋙ Eq) hEq).obj P) ≫ (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).map ((CategoryTheory.CatCommSq.hInv ET (PW.lift
         (PT.ι ⋙ Lq₀) hLq₀) (QW.lift (QT.ι ⋙ Eq) hEq) EW ⟨σq.symm⟩).iso.inv.app P))
     (EW'.inverse.map (ΘB.app P))
-    (ObjectProperty.homMk (ΘS (ET.inverse.obj P).obj) :
+    (CategoryTheory.ObjectProperty.homMk (ΘS (ET.inverse.obj P).obj) :
       (PW'.lift (PW.ι ⋙ Lp₀) hLp₀).obj ((PW.lift (PT.ι ⋙ Lq₀) hLq₀).obj (ET.inverse.obj P)) ⟶
         (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).obj ((PT'.lift (PT.ι ⋙ Ls₀) hLs₀).obj (ET.inverse.obj P)))
-    ((PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).map ((hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
-      (QT.ι ⋙ Es) hEs) ET' ⟨σs.symm⟩).iso.hom.app P) ≫ (hInv ET' (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀)
+    ((PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).map ((CategoryTheory.CatCommSq.hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
+      (QT.ι ⋙ Es) hEs) ET' ⟨σs.symm⟩).iso.hom.app P) ≫ (CategoryTheory.CatCommSq.hInv ET' (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀)
         (QW'.lift (QT'.ι ⋙ Er) hEr) EW' ⟨σr.symm⟩).iso.hom.app ((QT'.lift (QT.ι ⋙ Es) hEs).obj P))
-    ((hInv ET' (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀) (QW'.lift
+    ((CategoryTheory.CatCommSq.hInv ET' (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀) (QW'.lift
       (QT'.ι ⋙ Er) hEr) EW' ⟨σr.symm⟩).iso.inv.app ((QT'.lift (QT.ι ⋙ Es) hEs).obj P) ≫ (PW'.lift
-        (PT'.ι ⋙ Lr₀) hLr₀).map ((hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
+        (PT'.ι ⋙ Lr₀) hLr₀).map ((CategoryTheory.CatCommSq.hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
           (QT.ι ⋙ Es) hEs) ET' ⟨σs.symm⟩).iso.inv.app P))
-    (by rw [Category.assoc, Iso.hom_inv_id_app_assoc, ← Functor.map_comp, Iso.hom_inv_id_app,
-      Functor.map_id])
+    (by rw [CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id_app_assoc, ← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.hom_inv_id_app,
+      CategoryTheory.Functor.map_id])
     (by
-      have e : (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).map ((hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
+      have e : (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).map ((CategoryTheory.CatCommSq.hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
         (QT.ι ⋙ Es) hEs) ET' ⟨σs.symm⟩).iso.inv.app P) ≫ (PW'.lift (PT'.ι ⋙ Lr₀) hLr₀).map
-          ((hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
+          ((CategoryTheory.CatCommSq.hInv ET (PT'.lift (PT.ι ⋙ Ls₀) hLs₀) (QT'.lift
             (QT.ι ⋙ Es) hEs) ET' ⟨σs.symm⟩).iso.hom.app P) = 𝟙 _ := by
-        rw [← Functor.map_comp, Iso.inv_hom_id_app]; exact Functor.map_id _ _
-      rw [Category.assoc, reassoc_of% e, Iso.inv_hom_id_app]; rfl)
-    (by simpa only [Category.assoc] using h)
-  simpa only [Category.assoc] using key
+        rw [← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id_app]; exact CategoryTheory.Functor.map_id _ _
+      rw [CategoryTheory.Category.assoc, reassoc_of% e, CategoryTheory.Iso.inv_hom_id_app]; rfl)
+    (by simpa only [CategoryTheory.Category.assoc] using h)
+  simpa only [CategoryTheory.Category.assoc] using key
 
 end LayeredCube
 
 end CategoryTheory.CatCommSq
+end Stacks

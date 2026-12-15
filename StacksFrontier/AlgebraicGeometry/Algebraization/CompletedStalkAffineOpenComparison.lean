@@ -72,9 +72,9 @@ theorem isLocalization_atPrime_affineOpenCompletedPrime :
 omit [IsNoetherianRing Γ(X, U)] in
 /-- The stalk of `ℐ` at a point of `U` is the extension of `ℐ(U)`. -/
 theorem stalk_eq_map_algebraMap_stalk :
-    IdealSheafData.stalk I x.val =
+    AlgebraicGeometry.IdealSheafData.stalk I x.val =
       (I.ideal ⟨U, hU⟩).map (algebraMap Γ(X, U) (X.presheaf.stalk x.val)) :=
-  IdealSheafData.stalk_eq_map_germ I x.val ⟨U, hU⟩ x.property
+  AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x.val ⟨U, hU⟩ x.property
 
 omit [IsNoetherianRing Γ(X, U)] in
 /-- The extension of `ℐ(U)` to the completion and then to the localization at `𝔮` is its
@@ -106,7 +106,7 @@ def completedLocalRingAffineOpenAlgEquiv :
 
 /-- The levels of `completedLocalRingAffineOpenAlgEquiv`, as `Γ(X, U)`-algebra maps. -/
 def completedLocalRingAffineOpenLevel (n : ℕ) :
-    (X.presheaf.stalk x.val ⧸ IdealSheafData.stalk I x.val ^ n) →ₐ[Γ(X, U)]
+    (X.presheaf.stalk x.val ⧸ AlgebraicGeometry.IdealSheafData.stalk I x.val ^ n) →ₐ[Γ(X, U)]
       (Localization.AtPrime q.asIdeal ⧸
         ((I.ideal ⟨U, hU⟩).map (algebraMap Γ(X, U)
           (Localization.AtPrime q.asIdeal))) ^ n) :=
@@ -126,7 +126,7 @@ theorem evalₐ_completedLocalRingAffineOpenAlgEquiv (n : ℕ) (r : completedLoc
         (Localization.AtPrime q.asIdeal))) n
         (completedLocalRingAffineOpenAlgEquiv I hU x hIx q hq r) =
       completedLocalRingAffineOpenLevel I hU x hIx q hq n
-        (AdicCompletion.evalₐ (IdealSheafData.stalk I x.val) n r) := by
+        (AdicCompletion.evalₐ (AlgebraicGeometry.IdealSheafData.stalk I x.val) n r) := by
   have := hU.isLocalization_stalk x
   have := isLocalization_atPrime_affineOpenCompletedPrime I hU x hIx q hq
   let c₁ := AdicCompletion.congrAlgEquiv (A := Γ(X, U))
@@ -136,10 +136,10 @@ theorem evalₐ_completedLocalRingAffineOpenAlgEquiv (n : ℕ) (r : completedLoc
         (algebraMap Γ(X, U) (X.presheaf.stalk x.val))) n (c₁ r) =
       Ideal.quotientEquivAlgOfEq Γ(X, U)
         (congrArg (· ^ n) (stalk_eq_map_algebraMap_stalk I hU x))
-        (AdicCompletion.evalₐ (IdealSheafData.stalk I x.val) n r) := by
+        (AdicCompletion.evalₐ (AlgebraicGeometry.IdealSheafData.stalk I x.val) n r) := by
     refine (AdicCompletion.evalₐ_adicCompletionAlgEquivOfQuotientEquiv _ _ _ _ n r).trans ?_
     obtain ⟨r₀, hr₀⟩ := Ideal.Quotient.mk_surjective
-      (AdicCompletion.evalₐ (IdealSheafData.stalk I x.val) n r)
+      (AdicCompletion.evalₐ (AlgebraicGeometry.IdealSheafData.stalk I x.val) n r)
     rw [← hr₀]
     rfl
   have h1 := evalₐ_adicCompletionLocalizationAlgEquiv (I.ideal ⟨U, hU⟩)
@@ -305,7 +305,7 @@ variable [Module Γ(X, U) (formalStalk F x.val)]
 /-- The level identification of the formal stalk with the stalk of a term, as a
 `Γ(X, U)`-linear equivalence. -/
 def formalStalkAffineLevelEquiv (n : ℕ) :
-    (formalStalk F x.val ⧸ (IdealSheafData.stalk I x.val ^ (n + 1) •
+    (formalStalk F x.val ⧸ (AlgebraicGeometry.IdealSheafData.stalk I x.val ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk x.val) (formalStalk F x.val)))) ≃ₗ[Γ(X, U)]
       affineOpenStalkLevel F x n where
   toFun z := formalStalkQuotientEquivStalk F x.val n z
@@ -319,7 +319,7 @@ def formalStalkAffineLevelEquiv (n : ℕ) :
 
 /-- **The levels of the completed stalk are the levels of `M_𝔮`**, `Γ(X, U)`-linearly. -/
 def completedStalkAffineOpenLevelEquiv : ∀ n : ℕ,
-    (formalStalk F x.val ⧸ (IdealSheafData.stalk I x.val ^ n •
+    (formalStalk F x.val ⧸ (AlgebraicGeometry.IdealSheafData.stalk I x.val ^ n •
         (⊤ : Submodule (X.presheaf.stalk x.val) (formalStalk F x.val)))) ≃ₗ[Γ(X, U)]
       (affineOpenLocalizedCompletion hU q (L := L) ⧸
         ((I.ideal ⟨U, hU⟩).map (algebraMap Γ(X, U)
@@ -327,7 +327,7 @@ def completedStalkAffineOpenLevelEquiv : ∀ n : ℕ,
           (⊤ : Submodule (Localization.AtPrime q.asIdeal)
             (affineOpenLocalizedCompletion hU q (L := L)))))
   | 0 =>
-    haveI := subsingleton_quotient_idealPow_zero_smul_top (IdealSheafData.stalk I x.val)
+    haveI := subsingleton_quotient_idealPow_zero_smul_top (AlgebraicGeometry.IdealSheafData.stalk I x.val)
       (formalStalk F x.val)
     haveI := subsingleton_quotient_idealPow_zero_smul_top
       ((I.ideal ⟨U, hU⟩).map (algebraMap Γ(X, U)
@@ -340,7 +340,7 @@ def completedStalkAffineOpenLevelEquiv : ∀ n : ℕ,
 include hε in
 /-- The level identifications are compatible with the transition maps. -/
 theorem completedStalkAffineOpenLevelEquiv_transitionMap {m n : ℕ} (h : m ≤ n)
-    (z : formalStalk F x.val ⧸ (IdealSheafData.stalk I x.val ^ n •
+    (z : formalStalk F x.val ⧸ (AlgebraicGeometry.IdealSheafData.stalk I x.val ^ n •
         (⊤ : Submodule (X.presheaf.stalk x.val) (formalStalk F x.val)))) :
     AdicCompletion.transitionMap _ (affineOpenLocalizedCompletion hU q (L := L)) h
         ((completedStalkAffineOpenLevelEquiv hU F ε x hIx q hq n).toAddEquiv z) =

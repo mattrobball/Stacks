@@ -44,15 +44,17 @@ of Stacks 045G — can apply the statements without first bundling it.
 * [Stacks Project, Tag 07SY](https://stacks.math.columbia.edu/tag/07SY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The functor of points of an algebraic space on a thickening-and-affine pushout square.**
 Let `i : X ⟶ X'` be a thickening and `f : X ⟶ Y` an affine morphism of schemes over `S` whose
@@ -65,7 +67,7 @@ theorem existsUnique_hom_of_isThickening_of_isAffineHom
     {X X' Y Y' : BigFppfOver B S hS}
     (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [_root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hPushout : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map a)
@@ -112,7 +114,7 @@ theorem existsUnique_section_of_isThickening_of_isAffineHom
     {X X' Y Y' : BigFppfOver B S hS}
     (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y') (b : Y ⟶ Y')
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [_root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hPushout : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f)
       ((BigFppfOver.toScheme B S hS).map a)
@@ -142,3 +144,4 @@ theorem existsUnique_section_of_isThickening_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

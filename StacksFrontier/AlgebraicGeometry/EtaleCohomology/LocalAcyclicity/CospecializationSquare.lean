@@ -558,67 +558,67 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Cospecialization
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
-  (s : GeometricPoint S) (t : GeometricPoint (strictHenselization B S hS s))
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hS : B.Contains S) (f : X ⟶ S)
+  (s : Stacks.AlgebraicGeometry.GeometricPoint S) (t : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.strictHenselization B S hS s))
   (K : smallEtaleDerivedCategory X)
 
 /-- The inverse image `i⁻¹β_{K,s,t}` on the closed geometric fibre `X_s` of the comparison
 `β_{K,s,t} : K|_Y ⟶ Rh_*(K|_{X_t})`, along `i : X_s ⟶ Y = X ×_S Spec 𝒪^{sh}_{S,s}`. -/
-abbrev cospecializationUnitOnClosedFibre :=
-  (smallEtaleDerivedPullbackAb (geometricFibreToStrictHenselizationBaseChange B hS f s)).map
-    (cospecializationUnit B hS f s t K)
+abbrev _root_.Stacks.AlgebraicGeometry.cospecializationUnitOnClosedFibre :=
+  (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).map
+    (Stacks.AlgebraicGeometry.cospecializationUnit B hS f s t K)
 
 /-- **The cospecialization map of the source**, `RΓ(X_t, K) ⟶ RΓ(X_s, K)`, defined whenever
 `i⁻¹β_{K,s,t}` is invertible: identify `RΓ(X_t, K)` with `RΓ(Y, Rh_*(K|_{X_t}))`, pull back
 along `i : X_s ⟶ Y`, apply the inverse of `i⁻¹β_{K,s,t}` and identify `i⁻¹(K|_Y)` with
 `K|_{X_s}`. Here `X_t` is the fibre `Y ×_{Spec 𝒪^{sh}_{S,s}} t` of the source. -/
-def cospecializationMapOfIsIso [IsIso (cospecializationUnitOnClosedFibre B hS f s t K)] :
-    (smallEtaleDerivedGlobalSections (cospecializationFibre B hS f s t)).obj
-        ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K) ⟶
-      (smallEtaleDerivedGlobalSections (geometricFibre f s)).obj
-        ((smallEtaleDerivedPullbackAb (geometricFibreToSource f s)).obj K) :=
+def _root_.Stacks.AlgebraicGeometry.cospecializationMapOfIsIso [IsIso (Stacks.AlgebraicGeometry.cospecializationUnitOnClosedFibre B hS f s t K)] :
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t)).obj K) ⟶
+      (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s)).obj K) :=
   (smallEtaleDerivedGlobalSectionsPushforwardIsoAb
-      (cospecializationFibreToBaseChange B hS f s t)).inv.app
-      ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K) ≫
+      (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).inv.app
+      ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t)).obj K) ≫
     (smallEtaleDerivedGlobalSectionsRestriction
-      (geometricFibreToStrictHenselizationBaseChange B hS f s)).app _ ≫
-    (smallEtaleDerivedGlobalSections (geometricFibre f s)).map
-      (inv (cospecializationUnitOnClosedFibre B hS f s t K)) ≫
-    (smallEtaleDerivedGlobalSections (geometricFibre f s)).map
-      ((Functor.mapDerivedCategoryCompIsoOfCompIso
-        (geometricFibrePullbackAbCompIso B hS f s)).hom.app K)
+      (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).app _ ≫
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)).map
+      (inv (Stacks.AlgebraicGeometry.cospecializationUnitOnClosedFibre B hS f s t K)) ≫
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)).map
+      ((Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+        (Stacks.AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS f s)).hom.app K)
 
 /-- Pullback of cohomology along `h : X_t ⟶ Y`, written as derived global sections on `Y` of
 `β_{K,s,t}` followed by `RΓ(Y, Rh_* -) ≅ RΓ(X_t, -)`. -/
-abbrev cospecializationRestriction :
-    (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s)).obj
-        ((smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s)).obj K) ⟶
-      (smallEtaleDerivedGlobalSections (cospecializationFibre B hS f s t)).obj
-        ((smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t)).obj K) :=
-  (smallEtaleDerivedGlobalSections (strictHenselizationBaseChange B hS f s)).map
-      (cospecializationUnit B hS f s t K) ≫
+abbrev _root_.Stacks.AlgebraicGeometry.cospecializationRestriction :
+    (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)).obj K) ⟶
+      (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t)).obj K) :=
+  (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.strictHenselizationBaseChange B hS f s)).map
+      (Stacks.AlgebraicGeometry.cospecializationUnit B hS f s t K) ≫
     (smallEtaleDerivedGlobalSectionsPushforwardIsoAb
-      (cospecializationFibreToBaseChange B hS f s t)).hom.app _
+      (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)).hom.app _
 
 /-- **The core of Stacks 0GJV.** Pulling back cohomology along `h : X_t ⟶ Y` and then applying
 the cospecialization map is the map of Stacks 0GIX to the closed fibre,
 `RΓ(X ×_S Spec 𝒪^{sh}_{S,s}, K) ⟶ RΓ(X_s, K)`. -/
-theorem cospecializationRestriction_comp_cospecializationMapOfIsIso
-    [IsIso (cospecializationUnitOnClosedFibre B hS f s t K)] :
-    cospecializationRestriction B hS f s t K ≫ cospecializationMapOfIsIso B hS f s t K =
-      (strictHenselizationSectionsToFibreSections B hS f s).app K := by
-  simp only [cospecializationRestriction, cospecializationMapOfIsIso, Category.assoc,
+theorem _root_.Stacks.AlgebraicGeometry.cospecializationRestriction_comp_cospecializationMapOfIsIso
+    [IsIso (Stacks.AlgebraicGeometry.cospecializationUnitOnClosedFibre B hS f s t K)] :
+    Stacks.AlgebraicGeometry.cospecializationRestriction B hS f s t K ≫ Stacks.AlgebraicGeometry.cospecializationMapOfIsIso B hS f s t K =
+      (Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f s).app K := by
+  simp only [Stacks.AlgebraicGeometry.cospecializationRestriction, Stacks.AlgebraicGeometry.cospecializationMapOfIsIso, Category.assoc,
     Iso.hom_inv_id_app_assoc]
   rw [← Category.assoc, (smallEtaleDerivedGlobalSectionsRestriction
-    (geometricFibreToStrictHenselizationBaseChange B hS f s)).naturality, Functor.comp_map,
+    (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)).naturality, Functor.comp_map,
     Category.assoc, ← Functor.map_comp_assoc, IsIso.hom_inv_id, CategoryTheory.Functor.map_id,
     Category.id_comp]
-  rw [fibreSections_app]
+  rw [Stacks.AlgebraicGeometry.fibreSections_app]
 
 /-- The rearrangement behind
 `AlgebraicGeometry.specializationStalk_comp_baseChange_comp_cospecializationMapGeometricFibre`,
 for bare morphisms. -/
-private theorem square_rearrange {C : Type*} [Category C] {A₀ A₁ A₂ B₁ B₂ B₃ B₄ : C}
+private theorem _root_.Stacks.AlgebraicGeometry.square_rearrange {C : Type*} [Category C] {A₀ A₁ A₂ B₁ B₂ B₃ B₄ : C}
     {sp : A₀ ⟶ A₁} {F₁ : A₁ ⟶ B₁} {F₂ : B₁ ⟶ B₂} {Tr : B₂ ⟶ B₃} {C₀ : B₃ ⟶ B₄}
     {Fs : A₀ ⟶ A₂} {SpS : A₂ ⟶ B₁} {R : A₂ ⟶ B₃} {Ss : A₂ ⟶ B₄}
     (h₉ : Fs ≫ SpS = sp ≫ F₁) (hS : SpS ≫ F₂ ≫ Tr = R) (hC : R ≫ C₀ = Ss) :
@@ -626,13 +626,13 @@ private theorem square_rearrange {C : Type*} [Category C] {A₀ A₁ A₂ B₁ B
   rw [← reassoc_of% h₉, reassoc_of% hS, hC]
 
 /-- The first projection of the factorization of `h`, for bare morphisms. -/
-private theorem factor_fst {C : Type*} [Category C] {A₀ A₁ A₂ A₃ Z : C} {e : A₀ ⟶ A₁}
+private theorem _root_.Stacks.AlgebraicGeometry.factor_fst {C : Type*} [Category C] {A₀ A₁ A₂ A₃ Z : C} {e : A₀ ⟶ A₁}
     {i : A₁ ⟶ A₂} {a : A₂ ⟶ A₃} {F : A₃ ⟶ Z} {p' : A₂ ⟶ Z} {g : A₁ ⟶ Z} {r : A₀ ⟶ Z}
     (ha : a ≫ F = p') (hi : i ≫ p' = g) (he : e ≫ g = r) : (e ≫ i ≫ a) ≫ F = r := by
   rw [Category.assoc, Category.assoc, ha, hi, he]
 
 /-- The second projection of the factorization of `h`, for bare morphisms. -/
-private theorem factor_snd {C : Type*} [Category C] {A₀ A₁ A₂ A₃ Z Z' P : C} {e : A₀ ⟶ A₁}
+private theorem _root_.Stacks.AlgebraicGeometry.factor_snd {C : Type*} [Category C] {A₀ A₁ A₂ A₃ Z Z' P : C} {e : A₀ ⟶ A₁}
     {i : A₁ ⟶ A₂} {a : A₂ ⟶ A₃} {G : A₃ ⟶ Z} {G' : A₂ ⟶ Z'} {c : Z' ⟶ Z} {m : A₁ ⟶ P}
     {γ : P ⟶ Z'} {n : A₀ ⟶ P} {τ : P ⟶ Z} {r' : A₀ ⟶ Z}
     (ha : a ≫ G = G' ≫ c) (hi : i ≫ G' = m ≫ γ) (he : e ≫ m = n) (hc : γ ≫ c = τ)
@@ -642,141 +642,141 @@ private theorem factor_snd {C : Type*} [Category C] {A₀ A₁ A₂ A₃ Z Z' P 
 /-- The two models of the fibre over `t`: the fibre `Y ×_{Spec 𝒪^{sh}_{S,s}} t` of the base change
 `Y = X ×_S Spec 𝒪^{sh}_{S,s}`, and the geometric fibre `X ×_S t` of `f` at the image of `t` in
 `S`, are canonically isomorphic by pasting of pullback squares. -/
-def cospecializationFibreIso :
-    cospecializationFibre B hS f s t ≅
-      geometricFibre f (t.map (strictHenselizationToBase B S hS s)) :=
-  pullbackLeftPullbackSndIso f (strictHenselizationToBase B S hS s) t.hom
+def _root_.Stacks.AlgebraicGeometry.cospecializationFibreIso :
+    Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t ≅
+      Stacks.AlgebraicGeometry.geometricFibre f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) :=
+  pullbackLeftPullbackSndIso f (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s) t.hom
 
 /-- The isomorphism of the two models of the fibre over `t` lies over `X`. -/
-theorem cospecializationFibreIso_hom_comp_toSource :
-    (cospecializationFibreIso B hS f s t).hom ≫
-        geometricFibreToSource f (t.map (strictHenselizationToBase B S hS s)) =
-      cospecializationFibreToSource B hS f s t :=
+theorem _root_.Stacks.AlgebraicGeometry.cospecializationFibreIso_hom_comp_toSource :
+    (Stacks.AlgebraicGeometry.cospecializationFibreIso B hS f s t).hom ≫
+        Stacks.AlgebraicGeometry.geometricFibreToSource f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) =
+      Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t :=
   pullbackLeftPullbackSndIso_hom_fst _ _ _
 
 /-- **The morphism `h : X_t ⟶ Y` factors through the base change to the strict henselization at
 the specialized point**: it is the isomorphism of the two models of `X_t`, followed by the
 canonical morphism from the geometric fibre at the specialized point to the base change there,
 and by `id_X × c`. -/
-theorem cospecializationFibreIso_hom_comp_comp :
-    (cospecializationFibreIso B hS f s t).hom ≫
-        geometricFibreToStrictHenselizationBaseChange B hS f
-          (t.map (strictHenselizationToBase B S hS s)) ≫
-        strictHenselizationBaseChangeSpecializationMap B hS f s t =
-      cospecializationFibreToBaseChange B hS f s t := by
+theorem _root_.Stacks.AlgebraicGeometry.cospecializationFibreIso_hom_comp_comp :
+    (Stacks.AlgebraicGeometry.cospecializationFibreIso B hS f s t).hom ≫
+        Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) ≫
+        Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap B hS f s t =
+      Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t := by
   apply pullback.hom_ext
-  · exact factor_fst (strictHenselizationBaseChangeSpecializationMap_comp_toSource B hS f s t)
-      (geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f
-        (t.map (strictHenselizationToBase B S hS s)))
+  · exact Stacks.AlgebraicGeometry.factor_fst (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap_comp_toSource B hS f s t)
+      (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange_comp_toSource B hS f
+        (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))
       (pullbackLeftPullbackSndIso_hom_fst _ _ _)
-  · have hi : geometricFibreToStrictHenselizationBaseChange B hS f
-          (t.map (strictHenselizationToBase B S hS s)) ≫
-        strictHenselizationBaseChangeToStrictHenselization B hS f
-          (t.map (strictHenselizationToBase B S hS s)) =
-        geometricFibreToPoint f (t.map (strictHenselizationToBase B S hS s)) ≫
-          geometricPointToStrictHenselization B S hS (t.map (strictHenselizationToBase B S hS s)) :=
+  · have hi : Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) ≫
+        Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) =
+        Stacks.AlgebraicGeometry.geometricFibreToPoint f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) ≫
+          Stacks.AlgebraicGeometry.geometricPointToStrictHenselization B S hS (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) :=
       pullback.lift_snd _ _ _
-    have he : (cospecializationFibreIso B hS f s t).hom ≫
-        geometricFibreToPoint f (t.map (strictHenselizationToBase B S hS s)) =
-        cospecializationFibreToPoint B hS f s t :=
+    have he : (Stacks.AlgebraicGeometry.cospecializationFibreIso B hS f s t).hom ≫
+        Stacks.AlgebraicGeometry.geometricFibreToPoint f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) =
+        Stacks.AlgebraicGeometry.cospecializationFibreToPoint B hS f s t :=
       pullbackLeftPullbackSndIso_hom_snd _ _ _
-    have hr : cospecializationFibreToBaseChange B hS f s t ≫
-        strictHenselizationBaseChangeToStrictHenselization B hS f s =
-        cospecializationFibreToPoint B hS f s t ≫ t.hom :=
+    have hr : Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t ≫
+        Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToStrictHenselization B hS f s =
+        Stacks.AlgebraicGeometry.cospecializationFibreToPoint B hS f s t ≫ t.hom :=
       pullback.condition
-    exact factor_snd
-      (strictHenselizationBaseChangeSpecializationMap_comp_toStrictHenselization B hS f s t)
-      hi he (geometricPointToStrictHenselization_comp_specializationMorphism B S hS s t) hr
+    exact Stacks.AlgebraicGeometry.factor_snd
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap_comp_toStrictHenselization B hS f s t)
+      hi he (Stacks.AlgebraicGeometry.geometricPointToStrictHenselization_comp_specializationMorphism B S hS s t) hr
 
 /-- The identification of the inverse images of `K` to the model `Y ×_{Spec 𝒪^{sh}_{S,s}} t` of
 the fibre over `t`: the restriction to `X ×_S t` followed by the isomorphism of the two models,
 against the restriction along `h ≫ p`, assembled from the composition isomorphisms of inverse
 images along the factorization `e ≫ i_t ≫ (id_X × c) = h`. -/
-abbrev cospecializationFibrePullbackIso :=
-  smallEtaleDerivedPullbackTransportIso (strictHenselizationBaseChangeToSource B hS f s)
-    (strictHenselizationBaseChangeSpecializationMap B hS f s t)
-    (strictHenselizationBaseChangeToSource B hS f (t.map (strictHenselizationToBase B S hS s)))
-    (geometricFibreToStrictHenselizationBaseChange B hS f
-      (t.map (strictHenselizationToBase B S hS s)))
-    (geometricFibreToSource f (t.map (strictHenselizationToBase B S hS s)))
-    (cospecializationFibreIso B hS f s t).hom
-    (cospecializationFibreToBaseChange B hS f s t)
-    (cospecializationFibreIso_hom_comp_comp B hS f s t)
+abbrev _root_.Stacks.AlgebraicGeometry.cospecializationFibrePullbackIso :=
+  smallEtaleDerivedPullbackTransportIso (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)
+    (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationMap B hS f s t)
+    (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))
+    (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f
+      (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))
+    (Stacks.AlgebraicGeometry.geometricFibreToSource f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))
+    (Stacks.AlgebraicGeometry.cospecializationFibreIso B hS f s t).hom
+    (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)
+    (Stacks.AlgebraicGeometry.cospecializationFibreIso_hom_comp_comp B hS f s t)
     (smallEtaleDerivedPullbackAbCompIsoQhLift
-      (strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t))
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
-      (geometricFibrePullbackAbCompIso B hS f (t.map (strictHenselizationToBase B S hS s))))
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSpecializationPullbackAbCompIso B hS f s t))
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+      (Stacks.AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s))))
     (smallEtaleDerivedPullbackAbCompIsoQhLift
-      (smallEtalePullbackAbCompIso (cospecializationFibreToBaseChange B hS f s t)
-        (strictHenselizationBaseChangeToSource B hS f s)))
+      (smallEtalePullbackAbCompIso (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)
+        (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s)))
 
 /-- Restriction of cohomology from the geometric fibre `X ×_S t` at the image of `t` to the model
 `Y ×_{Spec 𝒪^{sh}_{S,s}} t` of the fibre, along the isomorphism of the two models. It is an
 isomorphism. -/
-def cospecializationFibreSections :
+def _root_.Stacks.AlgebraicGeometry.cospecializationFibreSections :
     smallEtaleDerivedPullbackAb
-          (geometricFibreToSource f (t.map (strictHenselizationToBase B S hS s))) ⋙
+          (Stacks.AlgebraicGeometry.geometricFibreToSource f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s))) ⋙
         smallEtaleDerivedGlobalSections
-          (geometricFibre f (t.map (strictHenselizationToBase B S hS s))) ⟶
-      smallEtaleDerivedPullbackAb (cospecializationFibreToSource B hS f s t) ⋙
-        smallEtaleDerivedGlobalSections (cospecializationFibre B hS f s t) :=
+          (Stacks.AlgebraicGeometry.geometricFibre f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s))) ⟶
+      smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.cospecializationFibreToSource B hS f s t) ⋙
+        smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t) :=
   Functor.whiskerLeft
       (smallEtaleDerivedPullbackAb
-        (geometricFibreToSource f (t.map (strictHenselizationToBase B S hS s))))
-      (smallEtaleDerivedGlobalSectionsRestriction (cospecializationFibreIso B hS f s t).hom) ≫
+        (Stacks.AlgebraicGeometry.geometricFibreToSource f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s))))
+      (smallEtaleDerivedGlobalSectionsRestriction (Stacks.AlgebraicGeometry.cospecializationFibreIso B hS f s t).hom) ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (cospecializationFibrePullbackIso B hS f s t).hom
-      (smallEtaleDerivedGlobalSections (cospecializationFibre B hS f s t))
+    Functor.whiskerRight (Stacks.AlgebraicGeometry.cospecializationFibrePullbackIso B hS f s t).hom
+      (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t))
 
 /-- `AlgebraicGeometry.fibreSections_app` as an identity of transformations. -/
-private theorem strictHenselizationSectionsToFibreSections_eq (s : GeometricPoint S) :
-    strictHenselizationSectionsToFibreSections B hS f s =
+private theorem _root_.Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections_eq (s : Stacks.AlgebraicGeometry.GeometricPoint S) :
+    Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f s =
       Functor.whiskerLeft
-          (smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+          (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
           (smallEtaleDerivedGlobalSectionsRestriction
-            (geometricFibreToStrictHenselizationBaseChange B hS f s)) ≫
+            (Stacks.AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange B hS f s)) ≫
         (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight
-          (Functor.mapDerivedCategoryCompIsoOfCompIso
-            (geometricFibrePullbackAbCompIso B hS f s)).hom
-          (smallEtaleDerivedGlobalSections (geometricFibre f s)) := by
+          (Stacks.CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
+            (Stacks.AlgebraicGeometry.geometricFibrePullbackAbCompIso B hS f s)).hom
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)) := by
   ext K
-  rw [fibreSections_app]
+  rw [Stacks.AlgebraicGeometry.fibreSections_app]
   simp
 
 /-- Pulling back cohomology along `id_X × c`, then to the geometric fibre at the specialized
 point, then to the model `Y ×_{Spec 𝒪^{sh}_{S,s}} t` of that fibre, is pulling back cohomology
 along `h : X_t ⟶ Y`. -/
-theorem sectionsSpecialization_comp_fibreSections_comp_cospecializationFibreSections :
-    strictHenselizationSectionsSpecializationAt B hS f s t ≫
-        strictHenselizationSectionsToFibreSections B hS f
-          (t.map (strictHenselizationToBase B S hS s)) ≫
-        cospecializationFibreSections B hS f s t =
+theorem _root_.Stacks.AlgebraicGeometry.sectionsSpecialization_comp_fibreSections_comp_cospecializationFibreSections :
+    Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t ≫
+        Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)) ≫
+        Stacks.AlgebraicGeometry.cospecializationFibreSections B hS f s t =
       Functor.whiskerLeft
-          (smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+          (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
           (smallEtaleDerivedGlobalSectionsRestriction
-            (cospecializationFibreToBaseChange B hS f s t)) ≫
+            (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)) ≫
         (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (smallEtaleDerivedPullbackAbCompIsoQhLift
-            (smallEtalePullbackAbCompIso (cospecializationFibreToBaseChange B hS f s t)
-              (strictHenselizationBaseChangeToSource B hS f s))).hom
-          (smallEtaleDerivedGlobalSections (cospecializationFibre B hS f s t)) := by
-  rw [strictHenselizationSectionsToFibreSections_eq]
+            (smallEtalePullbackAbCompIso (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)
+              (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))).hom
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t)) := by
+  rw [Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections_eq]
   exact smallEtaleDerivedGlobalSectionsRestriction_transport _ _ _ _ _ _ _ _ _ _ _
 
 /-- Pulling back cohomology along `h : X_t ⟶ Y` is `RΓ(Y, β_{K,s,t})` followed by
 `RΓ(Y, Rh_* -) ≅ RΓ(X_t, -)`. -/
-theorem cospecializationRestriction_eq :
+theorem _root_.Stacks.AlgebraicGeometry.cospecializationRestriction_eq :
     (Functor.whiskerLeft
-          (smallEtaleDerivedPullbackAb (strictHenselizationBaseChangeToSource B hS f s))
+          (smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))
           (smallEtaleDerivedGlobalSectionsRestriction
-            (cospecializationFibreToBaseChange B hS f s t)) ≫
+            (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)) ≫
         (Functor.associator _ _ _).inv ≫
         Functor.whiskerRight (smallEtaleDerivedPullbackAbCompIsoQhLift
-            (smallEtalePullbackAbCompIso (cospecializationFibreToBaseChange B hS f s t)
-              (strictHenselizationBaseChangeToSource B hS f s))).hom
-          (smallEtaleDerivedGlobalSections (cospecializationFibre B hS f s t))).app K =
-      cospecializationRestriction B hS f s t K := by
+            (smallEtalePullbackAbCompIso (Stacks.AlgebraicGeometry.cospecializationFibreToBaseChange B hS f s t)
+              (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource B hS f s))).hom
+          (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.cospecializationFibre B hS f s t))).app K =
+      Stacks.AlgebraicGeometry.cospecializationRestriction B hS f s t K := by
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_inv_app, Category.id_comp]
   exact (globalSections_smallEtaleDerivedPushforwardAbPullbackUnit_app _ _ K).symm
@@ -787,14 +787,14 @@ the cohomology of the model `Y ×_{Spec 𝒪^{sh}_{S,s}} t` of `X_t` and apply
 `AlgebraicGeometry.cospecializationMapOfIsIso`. It is defined whenever `i⁻¹β_{K,s,t}` is
 invertible, which is Stacks 0GJU. -/
 @[sga "4½ Arcata 5.1.6" "more general"]
-def cospecializationMapGeometricFibre [IsIso (cospecializationUnitOnClosedFibre B hS f s t K)] :
+def _root_.Stacks.AlgebraicGeometry.cospecializationMapGeometricFibre [IsIso (Stacks.AlgebraicGeometry.cospecializationUnitOnClosedFibre B hS f s t K)] :
     (smallEtaleDerivedGlobalSections
-          (geometricFibre f (t.map (strictHenselizationToBase B S hS s)))).obj
+          (Stacks.AlgebraicGeometry.geometricFibre f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))).obj
         ((smallEtaleDerivedPullbackAb
-          (geometricFibreToSource f (t.map (strictHenselizationToBase B S hS s)))).obj K) ⟶
-      (smallEtaleDerivedGlobalSections (geometricFibre f s)).obj
-        ((smallEtaleDerivedPullbackAb (geometricFibreToSource f s)).obj K) :=
-  (cospecializationFibreSections B hS f s t).app K ≫ cospecializationMapOfIsIso B hS f s t K
+          (Stacks.AlgebraicGeometry.geometricFibreToSource f (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s)))).obj K) ⟶
+      (smallEtaleDerivedGlobalSections (Stacks.AlgebraicGeometry.geometricFibre f s)).obj
+        ((smallEtaleDerivedPullbackAb (Stacks.AlgebraicGeometry.geometricFibreToSource f s)).obj K) :=
+  (Stacks.AlgebraicGeometry.cospecializationFibreSections B hS f s t).app K ≫ Stacks.AlgebraicGeometry.cospecializationMapOfIsIso B hS f s t K
 
 /-- **Stacks 0GJV, for any invertibility of `i⁻¹β_{K,s,t}`.** The square
 
@@ -807,30 +807,30 @@ def cospecializationMapGeometricFibre [IsIso (cospecializationUnitOnClosedFibre 
 
 commutes, the horizontal arrows being the base change maps of Stacks 0GIX (the composites of its
 two canonical maps). -/
-theorem specializationStalk_comp_baseChange_comp_cospecializationMapGeometricFibre
-    [IsIso (cospecializationUnitOnClosedFibre B hS f s t K)] :
-    (smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
+theorem _root_.Stacks.AlgebraicGeometry.specializationStalk_comp_baseChange_comp_cospecializationMapGeometricFibre
+    [IsIso (Stacks.AlgebraicGeometry.cospecializationUnitOnClosedFibre B hS f s t K)] :
+    (Stacks.AlgebraicGeometry.smallEtaleDerivedSpecializationStalkAbAt B S hS s t).app
           ((smallEtaleDerivedPushforwardAb f).obj K) ≫
-        (derivedPushforwardStalkToStrictHenselizationSections B hS f
-          (t.map (strictHenselizationToBase B S hS s))).app K ≫
-        (strictHenselizationSectionsToFibreSections B hS f
-          (t.map (strictHenselizationToBase B S hS s))).app K ≫
-        cospecializationMapGeometricFibre B hS f s t K =
-      (derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K ≫
-        (strictHenselizationSectionsToFibreSections B hS f s).app K := by
+        (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s))).app K ≫
+        (Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s))).app K ≫
+        Stacks.AlgebraicGeometry.cospecializationMapGeometricFibre B hS f s t K =
+      (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections B hS f s).app K ≫
+        (Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f s).app K := by
   have h9 := NatTrans.congr_app
-    (derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization B hS f s t) K
+    (Stacks.AlgebraicGeometry.derivedPushforwardStalkToStrictHenselizationSections_comp_sectionsSpecialization B hS f s t) K
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app] at h9
-  have hS' : (strictHenselizationSectionsSpecializationAt B hS f s t).app K ≫
-      (strictHenselizationSectionsToFibreSections B hS f
-          (t.map (strictHenselizationToBase B S hS s))).app K ≫
-        (cospecializationFibreSections B hS f s t).app K =
-      cospecializationRestriction B hS f s t K :=
+  have hS' : (Stacks.AlgebraicGeometry.strictHenselizationSectionsSpecializationAt B hS f s t).app K ≫
+      (Stacks.AlgebraicGeometry.strictHenselizationSectionsToFibreSections B hS f
+          (t.map (Stacks.AlgebraicGeometry.strictHenselizationToBase B S hS s))).app K ≫
+        (Stacks.AlgebraicGeometry.cospecializationFibreSections B hS f s t).app K =
+      Stacks.AlgebraicGeometry.cospecializationRestriction B hS f s t K :=
     (NatTrans.congr_app
-      (sectionsSpecialization_comp_fibreSections_comp_cospecializationFibreSections
-        B hS f s t) K).trans (cospecializationRestriction_eq B hS f s t K)
-  exact square_rearrange h9 hS'
-    (cospecializationRestriction_comp_cospecializationMapOfIsIso B hS f s t K)
+      (Stacks.AlgebraicGeometry.sectionsSpecialization_comp_fibreSections_comp_cospecializationFibreSections
+        B hS f s t) K).trans (Stacks.AlgebraicGeometry.cospecializationRestriction_eq B hS f s t K)
+  exact Stacks.AlgebraicGeometry.square_rearrange h9 hS'
+    (Stacks.AlgebraicGeometry.cospecializationRestriction_comp_cospecializationMapOfIsIso B hS f s t K)
 
 end Cospecialization
 

@@ -30,7 +30,7 @@ such a triangle, with its first map pinned, is carried
 
 namespace Stacks.Injectives
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w w₁ w₂ v₁ v₂ u₁ u₂
 

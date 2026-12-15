@@ -139,7 +139,7 @@ def dualFreeIso (S : Scheme.{u}) (ι : Type u) [Finite ι] (Y : ModuleSheaf S)
     Y ≅ SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) ι :=
   letI : Limits.HasFiniteBiproducts (ModuleSheaf S) :=
     Limits.HasFiniteBiproducts.of_hasFiniteProducts
-  rightDualIsoIhomUnit (SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) ι) Y ≪≫
+  CategoryTheory.rightDualIsoIhomUnit (SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) ι) Y ≪≫
     Stacks.SheafOfModules.InternalHom.ihomFreeIsoProduct S.sheaf
       (SheafOfModules.unit (Tensor.ringSheaf S.sheaf)) ι ≪≫
     Limits.biproductIso _
@@ -156,7 +156,7 @@ theorem isFiniteLocallyFreeOfRank_matrixAlgebra (S : Scheme.{u}) (d : ℕ) :
   have e : (matrixAlgebra S d).X ≅
       SheafOfModules.free (R := Tensor.ringSheaf S.sheaf)
         (ULift.{u, 0} (Fin d) × ULift.{u, 0} (Fin d)) :=
-    (asIso (MonoidalClosed.ihomDualHom
+    (asIso (CategoryTheory.MonoidalClosed.ihomDualHom
         (SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} (Fin d)))
         ((SheafOfModules.free (R := Tensor.ringSheaf S.sheaf) (ULift.{u, 0} (Fin d)))ᘁ)
         (SheafOfModules.free (R := Tensor.ringSheaf S.sheaf)

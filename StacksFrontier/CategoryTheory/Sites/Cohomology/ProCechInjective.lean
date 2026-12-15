@@ -328,7 +328,7 @@ def levelSetoid (n : ℕ) (B : C) : Setoid (LevelHom T n B) where
 variable (T) in
 /-- The maps from `B` to the pro-object `(T(n)_e)_e`, that is, the colimit over `e` of the sets
 of morphisms `B ⟶ T(n)_e`: level maps up to pushing to a common level. -/
-def ProHom (n : ℕ) (B : C) : Type v := Quotient (levelSetoid T n B)
+def ProHom (n : ℕ) (B : C) : Type v := _root_.Quotient (levelSetoid T n B)
 
 namespace ProHom
 
@@ -972,7 +972,7 @@ theorem isZero_homology_sectionsComplex [HasSheafify J AddCommGrpCat.{max u v}]
     (hT₂ : ∀ B : C, 𝒜 B → IsProProductAt T B) (n : ℕ) (hn : 1 ≤ n) :
     IsZero ((sectionsComplex T H.obj).homology n) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  have : Injective H.obj := Sheaf.injective_obj H
+  have : Injective H.obj := CategoryTheory.Sheaf.injective_obj H
   rw [← HomologicalComplex.exactAt_iff_isZero_homology,
     HomologicalComplex.exactAt_iff' _ m (m + 1) (m + 1 + 1) (by simp) (by simp),
     ShortComplex.ab_exact_iff]

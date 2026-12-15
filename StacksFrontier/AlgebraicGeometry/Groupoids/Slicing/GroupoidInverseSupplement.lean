@@ -20,6 +20,7 @@ arrow may be cancelled from the left of such a composite.
   then `b = b'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
@@ -27,10 +28,11 @@ open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse of the composite of two generalized arrows of a groupoid scheme is the composite
 of their inverses in the reverse order. -/
-theorem groupoidCompose_comp_inverse {S : Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
+theorem groupoidCompose_comp_inverse {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
     (a b : T ⟶ G.arrows) (w : a ≫ G.source = b ≫ G.target)
     (w' : (b ≫ G.inverse) ≫ G.source = (a ≫ G.inverse) ≫ G.target) :
     G.compose a b w ≫ G.inverse = G.compose (b ≫ G.inverse) (a ≫ G.inverse) w' := by
@@ -50,7 +52,7 @@ theorem groupoidCompose_comp_inverse {S : Scheme.{u}} (G : GroupoidScheme S) {T 
 
 /-- A generalized arrow of a groupoid scheme may be cancelled from the left of a composite: if
 `G.compose a b w = G.compose a b' w'`, then `b = b'`. -/
-theorem groupoidCompose_cancel_left {S : Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
+theorem groupoidCompose_cancel_left {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {T : Over S}
     (a b b' : T ⟶ G.arrows) (w : a ≫ G.source = b ≫ G.target)
     (w' : a ≫ G.source = b' ≫ G.target)
     (h : G.compose a b w = G.compose a b' w') : b = b' := by
@@ -74,3 +76,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

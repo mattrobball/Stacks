@@ -42,13 +42,15 @@ Noetherian property; irreducibility of `|X|` needs neither.
 * [Stacks Project, Tag 0ENU](https://stacks.math.columbia.edu/tag/0ENU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedChangeOfRings Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedChangeOfRings Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.CoordinateAxesQuotient
+open scoped _root_.AlgebraicGeometry
 
 open AffineLineInvolution
 
@@ -101,7 +103,7 @@ theorem puncturedCoordinateAxes_eq_basicOpen :
       (coordinateAxes S).basicOpen f ≤ (coordinateAxes S).basicOpen (xSection S + ySection S) := by
     intro f hf
     have h' := (coordinateAxes S).basicOpen_mul f (xSection S + ySection S)
-    rw [hf, Scheme.basicOpen_pow _ _ two_pos] at h'
+    rw [hf, AlgebraicGeometry.Scheme.basicOpen_pow _ _ two_pos] at h'
     rw [h']
     exact inf_le_right
   refine le_antisymm (sup_le (key _ ?_) (key _ ?_)) ((coordinateAxes S).basicOpen_add_le _ _)
@@ -109,31 +111,31 @@ theorem puncturedCoordinateAxes_eq_basicOpen :
   · rw [mul_add, mul_comm, xSection_mul_ySection, zero_add, pow_two]
 
 /-- The punctured coordinate axes are an affine open. -/
-theorem isAffineOpen_puncturedCoordinateAxes : IsAffineOpen (puncturedCoordinateAxes S) := by
+theorem isAffineOpen_puncturedCoordinateAxes : AlgebraicGeometry.IsAffineOpen (puncturedCoordinateAxes S) := by
   rw [puncturedCoordinateAxes_eq_basicOpen]
-  exact (isAffineOpen_top _).basicOpen _
+  exact (AlgebraicGeometry.isAffineOpen_top _).basicOpen _
 
 /-- The punctured coordinate axes form an affine scheme. -/
-instance : IsAffine (puncturedCoordinateAxes S).toScheme :=
+instance : AlgebraicGeometry.IsAffine (puncturedCoordinateAxes S).toScheme :=
   isAffineOpen_puncturedCoordinateAxes S
 
 /-- The first projection `R ⟶ U` of the relation is quasi-compact: it is a morphism of affine
 schemes. -/
-theorem quasiCompact_relationTarget : QuasiCompact (relationPreRelation S).target.left := by
+theorem quasiCompact_relationTarget : AlgebraicGeometry.QuasiCompact (relationPreRelation S).target.left := by
   rw [relationPreRelation_target, relationLeftOver_left]
-  have : IsAffine (relationScheme S) := inferInstance
-  have : IsAffineHom (relationLeft S) := inferInstance
+  have : AlgebraicGeometry.IsAffine (relationScheme S) := inferInstance
+  have : AlgebraicGeometry.IsAffineHom (relationLeft S) := inferInstance
   infer_instance
 
 /-! ### The quotient -/
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of S.k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of S.k)) hS) (Type u)]
+variable (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of S.k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS) (Type u)]
 
 /-- The chart `U ⟶ X`. -/
 noncomputable abbrev chart :
     yoneda.obj (axesChart S B hS) ⟶ (quotientSpace S B hS).obj :=
-  quotientChart (BigFppfOver.topology B (Spec (.of S.k)) hS) (Over.post B.inclusion)
+  Groupoids.quotientChart (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS) (Over.post B.inclusion)
     (axesChart S B hS) (relationPreRelation S)
 
 /-- The pre-relation `R ⇉ U` of the coordinate axes is an étale equivalence relation. -/
@@ -145,86 +147,86 @@ private instance isEtaleEquivalenceRelation_axesChart :
 /-- The diagonal of `X` is representable, with no descent hypothesis. -/
 theorem relativelyRepresentable_diag_quotientSpace :
     yoneda.relativelyRepresentable (diag (quotientSpace S B hS).obj) :=
-  Space.relativelyRepresentable_diag_quotientSheaf B (Spec (.of S.k)) hS
+  Space.relativelyRepresentable_diag_quotientSheaf B (AlgebraicGeometry.Spec (.of S.k)) hS
     (axesChart S B hS) (relationPreRelation S)
-    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (Spec (.of S.k)) hS)
+    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (AlgebraicGeometry.Spec (.of S.k)) hS)
 
 /-- The chart `U ⟶ X` is surjective. -/
 theorem presheafSurjective_chart :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of S.k)) hS)).presheaf (chart S B hS) :=
-  Space.presheaf_surjective_quotientChart_of_relativelyRepresentable_diag B (Spec (.of S.k)) hS
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS)).presheaf (chart S B hS) :=
+  Space.presheaf_surjective_quotientChart_of_relativelyRepresentable_diag B (AlgebraicGeometry.Spec (.of S.k)) hS
     (axesChart S B hS) (relationPreRelation S) (relativelyRepresentable_diag_quotientSpace S B hS)
 
 /-- The chart `U ⟶ X` is étale. -/
 theorem presheafEtale_chart :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of S.k)) hS)).presheaf (chart S B hS) :=
-  Space.presheaf_etale_quotientChart_of_relativelyRepresentable_diag B (Spec (.of S.k)) hS
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS)).presheaf (chart S B hS) :=
+  Space.presheaf_etale_quotientChart_of_relativelyRepresentable_diag B (AlgebraicGeometry.Spec (.of S.k)) hS
     (axesChart S B hS) (relationPreRelation S) (relativelyRepresentable_diag_quotientSpace S B hS)
 
 /-- The coordinate axes are a Noetherian scheme. -/
 instance isLocallyNoetherian_axesChart :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B (Spec (.of S.k)) hS).obj (axesChart S B hS)) :=
-  inferInstanceAs (IsLocallyNoetherian (Spec (.of (NodalRing S.k))))
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS).obj (axesChart S B hS)) :=
+  inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (NodalRing S.k))))
 
 /-- The coordinate axes are a reduced scheme. -/
 instance isReduced_axesChart :
-    IsReduced ((BigFppfOver.toScheme B (Spec (.of S.k)) hS).obj (axesChart S B hS)) :=
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS).obj (axesChart S B hS)) :=
   haveI : _root_.IsReduced (CommRingCat.of (NodalRing S.k)) := isReduced_nodalRing S.k
-  inferInstanceAs (IsReduced (Spec (.of (NodalRing S.k))))
+  inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (NodalRing S.k))))
 
 /-- A property of schemes holding for the chart `U` holds étale locally on `X`. -/
 private theorem hasEtaleLocalProperty_quotientSpace_of_axesChart
-    (P : Scheme.{u} → Prop)
-    (h : P ((BigFppfOver.toScheme B (Spec (.of S.k)) hS).obj (axesChart S B hS))) :
-    Space.HasEtaleLocalProperty B (Spec (.of S.k)) hS (quotientSpace S B hS).obj P :=
+    (P : AlgebraicGeometry.Scheme.{u} → Prop)
+    (h : P ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS).obj (axesChart S B hS))) :
+    Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj P :=
   ⟨axesChart S B hS, chart S B hS, presheafSurjective_chart S B hS, presheafEtale_chart S B hS, h⟩
 
 /-- `X` is reduced: its chart `U` is. -/
 theorem hasEtaleLocalProperty_isReduced :
-    Space.HasEtaleLocalProperty B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+    Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   hasEtaleLocalProperty_quotientSpace_of_axesChart S B hS _ inferInstance
 
 /-- `X` is locally Noetherian: its chart `U` is. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian :
-    Space.HasEtaleLocalProperty B (Spec (.of S.k)) hS (quotientSpace S B hS).obj
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y) :=
+    Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) :=
   hasEtaleLocalProperty_quotientSpace_of_axesChart S B hS _ inferInstance
 
-omit [HasSheafify (BigFppfOver.topology B (Spec (.of S.k)) hS) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS) (Type u)] in
 /-- The coordinate axes, as an object of the big fppf site, are quasi-separated over `Spec ℤ`:
 they form an affine scheme. -/
 theorem quasiSeparated_axesChart :
-    QuasiSeparated (B.inclusion.map (axesChart S B hS).hom ≫ terminal.from (Spec (.of S.k))) := by
-  have h := (quasiSeparatedSpace_iff_quasiSeparated
-    ((BigFppfOver.toScheme B (Spec (.of S.k)) hS).obj (axesChart S B hS))).mp inferInstance
+    AlgebraicGeometry.QuasiSeparated (B.inclusion.map (axesChart S B hS).hom ≫ terminal.from (AlgebraicGeometry.Spec (.of S.k))) := by
+  have h := (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated
+    ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS).obj (axesChart S B hS))).mp inferInstance
   rwa [terminal.hom_ext
-    (terminal.from ((BigFppfOver.toScheme B (Spec (.of S.k)) hS).obj (axesChart S B hS)))
-    (B.inclusion.map (axesChart S B hS).hom ≫ terminal.from (Spec (.of S.k)))] at h
+    (terminal.from ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS).obj (axesChart S B hS)))
+    (B.inclusion.map (axesChart S B hS).hom ≫ terminal.from (AlgebraicGeometry.Spec (.of S.k)))] at h
 
 /-- `X` is quasi-separated: the chart `U ⟶ X` is a surjective étale atlas by an affine scheme
 and its kernel pair is a base change of the quasi-compact first projection `R ⟶ U`, so
 Stacks 07S4 applies. -/
-theorem isAbsolutelyQuasiSeparated_quotientSpace (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsAbsolutelyQuasiSeparated B (Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj := by
+theorem isAbsolutelyQuasiSeparated_quotientSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj := by
   obtain ⟨d, p₁, p₂, hpb, ⟨w, hw⟩, -⟩ :=
-    Space.exists_isPullback_quotientChart B (Spec (.of S.k)) hS (axesChart S B hS)
+    Space.exists_isPullback_quotientChart B (AlgebraicGeometry.Spec (.of S.k)) hS (axesChart S B hS)
       (relationPreRelation S) (axesChart S B hS) (𝟙 _)
   rw [CategoryTheory.Functor.map_id, Category.id_comp] at hpb
   exact Space.isAbsolutelyQuasiSeparated_of_etaleAtlas_quasiCompact_projection
-    B (Spec (.of S.k)) hS hZ (isAlgebraicSpace_quotientSpace S B hS)
+    B (AlgebraicGeometry.Spec (.of S.k)) hS hZ (isAlgebraicSpace_quotientSpace S B hS)
     (presheafSurjective_chart S B hS) (presheafEtale_chart S B hS)
     (quasiSeparated_axesChart S B hS) hpb
-    (MorphismProperty.of_isPullback (P := @QuasiCompact.{u}) hw (quasiCompact_relationTarget S))
+    (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact.{u}) hw (quasiCompact_relationTarget S))
 
 /-- `X` is Noetherian: it is quasi-compact, quasi-separated and locally Noetherian. -/
-theorem isNoetherian_quotientSpace (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsNoetherian B (Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj :=
-  ⟨⟨axesChart S B hS, chart S B hS, inferInstanceAs (CompactSpace (Spec _)),
+theorem isNoetherian_quotientSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.IsNoetherian B (AlgebraicGeometry.Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj :=
+  ⟨⟨axesChart S B hS, chart S B hS, inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec _)),
       presheafSurjective_chart S B hS,
-      (Space.isEtale_iff_presheaf_of_yoneda B (Spec (.of S.k)) hS _).2
+      (Space.isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of S.k)) hS _).2
         (presheafEtale_chart S B hS)⟩,
     isAbsolutelyQuasiSeparated_quotientSpace S B hS hZ,
     hasEtaleLocalProperty_isLocallyNoetherian S B hS⟩
@@ -232,21 +234,21 @@ theorem isNoetherian_quotientSpace (hZ : B.Contains (⊤_ Scheme.{u})) :
 /-- `|X|` is irreducible: the universal homeomorphism `X ⟶ 𝔸¹_k` identifies it with `|𝔸¹_k|`,
 which is irreducible. -/
 theorem irreducibleSpace_points_quotientSpace :
-    IrreducibleSpace (Space.points B (Spec (.of S.k)) hS (quotientSpace S B hS).obj) := by
+    IrreducibleSpace (Space.points B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj) := by
   let F := Over.post (X := B.obj hS) B.inclusion
   let A := Stacks.Groupoids.points F (affineLine S.k)
   have hA := Space.isAlgebraicSpace_points_affineLine B S.k hS
   have h := universalHomeomorphism_sumMap B S hS A hA (𝟙 A)
   let e₁ := h.homeomorph
-  let e₂ := Space.pointsHomeomorphOfIso B (Spec (.of S.k)) hS
+  let e₂ := Space.pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of S.k)) hS
     (asIso (pullback.snd (𝟙 A) (sumMap S B hS)))
-  let e₃ := (Space.pointsHomeomorphOfIso B (Spec (.of S.k)) hS
+  let e₃ := (Space.pointsHomeomorphOfIso B (AlgebraicGeometry.Spec (.of S.k)) hS
     (Space.pointsYonedaIso F (affineLineChart S.k B hS))).trans
-      (Space.schemePointsHomeomorph B (Spec (.of S.k)) hS (affineLineChart S.k B hS))
+      (Space.schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of S.k)) hS (affineLineChart S.k B hS))
   let e := e₃.symm.trans (e₁.symm.trans e₂)
   have : IrreducibleSpace
-      ((BigFppfOver.toScheme B (Spec (.of S.k)) hS).obj (affineLineChart S.k B hS)) :=
-    inferInstanceAs (IrreducibleSpace (AffineSpace PUnit.{u + 1} (Spec (.of S.k))))
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of S.k)) hS).obj (affineLineChart S.k B hS)) :=
+    inferInstanceAs (IrreducibleSpace (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of S.k))))
   rw [irreducibleSpace_def]
   have hi := (irreducibleSpace_def _).mp this
   have himg := hi.image e e.continuous.continuousOn
@@ -254,20 +256,21 @@ theorem irreducibleSpace_points_quotientSpace :
   rwa [Set.top_eq_univ]
 
 /-- `X` is integral: reduced, decent and with irreducible space of points. -/
-theorem isIntegralSpace_quotientSpace (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsIntegralSpace B (Spec (.of S.k)) hS (quotientSpace S B hS).obj :=
+theorem isIntegralSpace_quotientSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.IsIntegralSpace B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj :=
   ⟨hasEtaleLocalProperty_isReduced S B hS,
-    Space.isDecentSpace_of_isNoetherian B (Spec (.of S.k)) hS hZ
+    Space.isDecentSpace_of_isNoetherian B (AlgebraicGeometry.Spec (.of S.k)) hS hZ
       (isAlgebraicSpace_quotientSpace S B hS) (isNoetherian_quotientSpace S B hS hZ),
     irreducibleSpace_points_quotientSpace S B hS⟩
 
 /-- **Stacks 0ENU.** The quotient `X = U/R` of the coordinate axes is integral and
 Noetherian. -/
-theorem isIntegralSpace_and_isNoetherian_quotientSpace (hZ : B.Contains (⊤_ Scheme.{u})) :
-    Space.IsIntegralSpace B (Spec (.of S.k)) hS (quotientSpace S B hS).obj ∧
-      Space.IsNoetherian B (Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj :=
+theorem isIntegralSpace_and_isNoetherian_quotientSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
+    Space.IsIntegralSpace B (AlgebraicGeometry.Spec (.of S.k)) hS (quotientSpace S B hS).obj ∧
+      Space.IsNoetherian B (AlgebraicGeometry.Spec (.of S.k)) hS hZ (quotientSpace S B hS).obj :=
   ⟨isIntegralSpace_quotientSpace S B hS hZ, isNoetherian_quotientSpace S B hS hZ⟩
 
 end AlgebraicGeometry.CoordinateAxesQuotient
 
 end
+end Stacks

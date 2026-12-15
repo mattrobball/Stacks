@@ -37,7 +37,7 @@ with the diagonal claim `Stacks.WeilDeRham.diagonalClaim` and top-degree injecti
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.TopDegreeDifferential
+open _root_.Stacks.AlgebraicGeometry.TopDegreeDifferential
 
 universe u
 
@@ -59,7 +59,7 @@ theorem topDifferentialVanishes_of_section (n : ℕ) (B : CommRingCat.{u})
     have : IsClosedImmersion σ := IsClosedImmersion.of_comp σ g
     have : Smooth (σ ≫ g) := by rw [hσ]; infer_instance
     have : FormallyUnramified (σ ≫ g) := by rw [hσ]; infer_instance
-    have : LocallyOfFinitePresentation σ := locallyOfFinitePresentation_of_comp σ g
+    have : LocallyOfFinitePresentation σ := AlgebraicGeometry.locallyOfFinitePresentation_of_comp σ g
     exact topDifferentialVanishes_of_diagonalClaim (A := B) g e σ hσ
       (diagonalClaim (A := B) g e σ hσ) (topInjective (A := B) g e σ hσ)
 
@@ -68,9 +68,9 @@ theorem topDifferentialVanishes_of_section (n : ℕ) (B : CommRingCat.{u})
 fibres nonempty and equidimensional of dimension `n` — the map
 `d : Rⁿf_*Ω^{n-1}_{X/S} ⟶ Rⁿf_*Ωⁿ_{X/S}` induced by the de Rham differential is zero. -/
 @[stacks 0G8J]
-theorem higherDirectImage_map_deRham_d_top_eq_zero (D : RelativeDualitySituation.{u}) :
+theorem higherDirectImage_map_deRham_d_top_eq_zero (D : AlgebraicGeometry.RelativeDualitySituation.{u}) :
     (Stacks.Cohomology.AbelianSheaf.higherDirectImage D.f.base D.n).map
-      ((SheafOfModules.toSheaf _).map (D.f.deRhamComplex.d (D.n - 1) D.n)) = 0 :=
+      ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).d (D.n - 1) D.n)) = 0 :=
   D.higherDirectImage_map_deRham_d_eq_zero_of_section fun B hB Y g _ _ _ σ hσ =>
     topDifferentialVanishes_of_section D.n B hB Y g σ hσ
 

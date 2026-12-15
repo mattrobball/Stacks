@@ -33,10 +33,11 @@ morphisms of modules.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w u₁ v₁ u₂ v₂
 
@@ -274,3 +275,4 @@ theorem differential_isLinearMap
 end
 
 end Deformation
+end Stacks

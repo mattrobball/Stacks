@@ -46,9 +46,10 @@ would duplicate that argument; applying the transports below to it gives
 * [Stacks Project, Tag 0FDF](https://stacks.math.columbia.edu/tag/0FDF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u d
 
@@ -72,7 +73,7 @@ additive groups, so it carries a nonzero class of `K'₀(X)` to a nonzero class 
 theorem exists_ne_zero_K0_bounded (X : Scheme.{u})
     [HasDerivedCategory.{d} (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)]
     (h : ∃ x : CoherentKZero X, x ≠ 0) :
-    ∃ x : Pretriangulated.K0
+    ∃ x : CategoryTheory.Pretriangulated.K0
       (DerivedCategory.Bounded (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)),
       x ≠ 0 := by
   obtain ⟨e, -⟩ := exists_addEquiv_coherentKZero_K0_bounded X
@@ -83,7 +84,7 @@ the second identification `AlgebraicGeometry.exists_addEquiv_coherentKZero_K0`. 
 theorem exists_ne_zero_K0_boundedCoherent (X : Scheme.{u})
     [HasDerivedCategory.{d} (SheafOfModules.{u} X.ringCatSheaf)]
     (h : ∃ x : CoherentKZero X, x ≠ 0) :
-    ∃ x : Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
+    ∃ x : CategoryTheory.Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
       (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)).FullSubcategory, x ≠ 0 := by
   obtain ⟨e, -, -⟩ := exists_addEquiv_coherentKZero_K0 X
   exact h.imp' e fun _ => e.map_ne_zero_iff.2
@@ -96,7 +97,7 @@ left-hand group of the chain is not. -/
 theorem exists_ne_zero_K0_bounded_standard (X : Scheme.{u})
     (h : ∃ x : CoherentKZero X, x ≠ 0) :
     letI := coherentModulesHasDerivedCategory X
-    ∃ x : Pretriangulated.K0
+    ∃ x : CategoryTheory.Pretriangulated.K0
       (DerivedCategory.Bounded (Stacks.SheafOfModules.CoherentModules X.ringCatSheaf)),
       x ≠ 0 :=
   let := coherentModulesHasDerivedCategory X
@@ -113,7 +114,7 @@ witness, from [Stacks, Tag 0FDH], that `K'₀(Spec ℚ) ≠ 0`. Nothing is assum
 chain is exhibited, at a named scheme, as a group that is not zero. -/
 theorem exists_ne_zero_K0_bounded_specRat :
     letI := coherentModulesHasDerivedCategory (Spec (CommRingCat.of ℚ))
-    ∃ x : Pretriangulated.K0 (DerivedCategory.Bounded
+    ∃ x : CategoryTheory.Pretriangulated.K0 (DerivedCategory.Bounded
       (Stacks.SheafOfModules.CoherentModules (Spec (CommRingCat.of ℚ)).ringCatSheaf)),
       x ≠ 0 :=
   exists_ne_zero_K0_bounded_standard _
@@ -122,3 +123,4 @@ theorem exists_ne_zero_K0_bounded_specRat :
 end AlgebraicGeometry
 
 end
+end Stacks

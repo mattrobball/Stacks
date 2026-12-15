@@ -63,9 +63,10 @@ degree one, to the structure sheaf, which is coherent because `X` is locally Noe
 * [Stacks Project, Tag 01XK](https://stacks.math.columbia.edu/tag/01XK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Ample Stacks.RelativeVeryAmple
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
 open Stacks.AlgebraicGeometry.AmpleTwistAcyclicity
@@ -79,6 +80,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
@@ -108,8 +110,8 @@ theorem exists_isZero_secondCohomology_twistSheaf [IsNoetherianRing A] :
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       IsZero (((cohomologyDeltaFunctor (blowUpScheme A)).functor 2).obj
         (twistSheaf A (n : ℤ))) := by
-  have : IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
-  have : (unitModule (blowUpScheme A)).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme A) := isLocallyNoetherian_blowUpScheme A
+  have : (Root.SheafOfModules.IsCoherent (unitModule (blowUpScheme A))) :=
     Stacks.AlgebraicGeometry.CoherentKernel.structureSheaf_isCoherent (blowUpScheme A)
   obtain ⟨n₀, hn₀⟩ := exists_isZero_rightDerivedPlus_pushforward_tensorPowModule
     (blowUpToBase (centre A)) (unitModule (blowUpScheme A)) (blowUpTwist (centre A) 1)
@@ -118,11 +120,11 @@ theorem exists_isZero_secondCohomology_twistSheaf [IsNoetherianRing A] :
   have : (schemeTwist A (unitModule (blowUpScheme A)) (n : ℤ)).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.RelativeAmpleTwistVanishing.isQuasicoherent_tensorPowTwist
       (unitModule (blowUpScheme A)) (twistNegOne A) (-(n : ℤ))
-  have hpush : IsZero (((Scheme.Modules.pushforward (blowUpToBase (centre A))).rightDerivedPlus
-      ((2 : ℕ) : ℤ)).obj (schemeTwist A (unitModule (blowUpScheme A)) (n : ℤ))) :=
+  have hpush : IsZero (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward (blowUpToBase (centre A)))
+      ((2 : ℕ) : ℤ))).obj (schemeTwist A (unitModule (blowUpScheme A)) (n : ℤ))) :=
     IsZero.of_iso (hn₀ n 2 hn (by omega))
-      (((Scheme.Modules.pushforward (blowUpToBase (centre A))).rightDerivedPlus
-        ((2 : ℕ) : ℤ)).mapIso (schemeTwistNatIso A (unitModule (blowUpScheme A)) n))
+      (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward (blowUpToBase (centre A)))
+        ((2 : ℕ) : ℤ))).mapIso (schemeTwistNatIso A (unitModule (blowUpScheme A)) n))
   have hzero : IsZero (((cohomologyDeltaFunctor (blowUpScheme A)).functor 2).obj
       (schemeTwist A (unitModule (blowUpScheme A)) (n : ℤ))) :=
     (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff
@@ -170,8 +172,8 @@ theorem isZero_firstCohomology_exceptionalIdealPow (n : ℕ) :
     IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
         (blowUpScheme S.A)).rightDerived 1).obj
       (idealSheafOfModules (exceptionalIdeal (centre S.A) ^ n))) := by
-  have h : IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
-      (rationalSingularitySituationBlowUp S).X).rightDerivedPlus 1).obj
+  have h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections
+      (rationalSingularitySituationBlowUp S).X) 1)).obj
       (idealSheafOfModules ((rationalSingularitySituationBlowUp S).exceptionalIdeal ^ n))) :=
     RationalSingularitySituation.isZero_firstCohomology_exceptionalIdealPow_unconditional
       (rationalSingularitySituationBlowUp S) n
@@ -182,14 +184,14 @@ theorem isZero_firstCohomology_exceptionalIdealPow (n : ℕ) :
 /-- The exceptional curve has Noetherian underlying space: it is proper over the residue field,
 hence quasi-compact, and locally Noetherian. -/
 theorem noetherianSpace_exceptionalCurve : NoetherianSpace (exceptionalCurve S.A) := by
-  have : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+  have : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
     isProper_exceptionalDivisorToCentre_residuePoint S.A
   have : CompactSpace (exceptionalCurve S.A) :=
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-  have : IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
-  have : IsNoetherian (exceptionalCurve S.A) := { }
-  exact IsNoetherian.noetherianSpace
+  have : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve S.A) := isLocallyNoetherian_exceptionalCurve S.A
+  have : AlgebraicGeometry.IsNoetherian (exceptionalCurve S.A) := { }
+  exact AlgebraicGeometry.IsNoetherian.noetherianSpace
 
 /-- The exceptional curve has dimension at most one, by clause (1) of [Stacks, Tag 0B63]. -/
 theorem topologicalKrullDim_exceptionalCurve_le :
@@ -202,7 +204,7 @@ immersion `i` and the exceptional curve is a Noetherian space of dimension one, 
 theorem isZero_secondCohomology_pushforward (G : (exceptionalCurve S.A).Modules) :
     IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
         (blowUpScheme S.A)).rightDerived 2).obj
-      ((Scheme.Modules.pushforward (exceptionalImmersion S.A)).obj G)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion S.A)).obj G)) :=
   have := noetherianSpace_exceptionalCurve S
   Stacks.CohomologyVanishing.isZero_rightDerived_pushforward_of_noetherianSpace_of_dim_le
     (exceptionalImmersion S.A) (d := 1) (topologicalKrullDim_exceptionalCurve_le S) (by omega) G
@@ -267,7 +269,7 @@ theorem isZero_firstCohomology_curveTwistSheaf (n : ℕ) :
     exact isZero_obj_of_iso _ (exceptionalTwistedSequenceIsoOne S.A n) h2
   have hpush : IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections
       (blowUpScheme S.A)).rightDerived 1).obj
-      ((Scheme.Modules.pushforward (exceptionalImmersion S.A)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (exceptionalImmersion S.A)).obj
         (curveTwistSheaf S.A (n : ℤ)))) :=
     isZero_obj_of_iso _ (exceptionalTwistedSequenceIsoThree S.A n).symm hX
   have hres := IsZero.of_iso hpush
@@ -281,3 +283,4 @@ end Situation
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

@@ -58,11 +58,12 @@ element past `z - f^{N-t} x`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 universe u v
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 open DividedPowers.TateResolution
 
@@ -664,3 +665,4 @@ theorem exists_primitive_of_comparisonToKoszul (f : R) {N t : ℕ} (h : t ≤ N)
 end QuasiIsomorphism
 
 end Koszul
+end Stacks

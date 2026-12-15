@@ -145,19 +145,21 @@ same type, but instance search does not cross between them, while a definitional
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
 section ArbitraryBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The `Γ(V, ⊤)`-algebra structure on the ring of global functions of an object of the big fppf
 category over `S` equipped with a morphism to `V`. -/
@@ -265,7 +267,7 @@ theorem isPullback_site_testChartDiagram (α : V.obj.left ⟶ Y₀)
   dsimp only
   rintro rfl T V k hk α hα
   refine IsPullback.of_map_of_faithful yoneda
-    (IsPullback.of_eq (isPullback_yoneda_testChartDiagram B S hS _ rfl T k hk V) rfl
+    (CategoryTheory.IsPullback.of_eq (isPullback_yoneda_testChartDiagram B S hS _ rfl T k hk V) rfl
       (yoneda_map_testChartProjection B S hS _ rfl T k hk V).symm
       ((Category.comp_id _).symm.trans hα) ((Category.comp_id _).symm.trans hk))
 
@@ -285,10 +287,10 @@ theorem isPullback_chartScheme_testChartDiagram (α : V.obj.left ⟶ Y₀)
 site is affine.** -/
 theorem isAffine_pullback_baseChangeProjection' (α : V.obj.left ⟶ Y₀)
     (hα : (V.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((D.relativelyRepresentable_baseChangeProjection' B S hS hDY T k hk).pullback
           V.obj.hom)) := by
   have := hT
@@ -305,10 +307,10 @@ theorem isAffine_pullback_baseChangeProjection' (α : V.obj.left ⟶ Y₀)
 object is affine.** -/
 theorem isAffine_chartScheme_testChartDiagram (α : V.obj.left ⟶ Y₀)
     (hα : (V.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hV : IsAffine (chartScheme V)) :
-    IsAffine (chartScheme (testChartDiagram B S hS D hDY T k hk V).U) :=
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
+    AlgebraicGeometry.IsAffine (chartScheme (testChartDiagram B S hS D hDY T k hk V).U) :=
   isAffine_pullback_baseChangeProjection' B S hS D hDY T k hk V α hα hT hY₀ hV
 
 /-- Pullback of functions to the base-changed chart along the projection to the chart of `X`,
@@ -323,16 +325,16 @@ theorem appTop_testChartDiagram_chartToSite (α : V.obj.left ⟶ Y₀)
       ((BigFppfOver.toScheme B S hS).map
         ((D.relativelyRepresentable_baseChangeProjection' B S hS hDY T k hk).snd V.obj.hom ≫
           α)).appTop.hom r := by
-  rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- **The ring of functions of the base change of an affine chart by an affine test object over
 an affine object of the site is the tensor product over the functions of that object.** -/
 def chartRingTestAlgEquiv (α : V.obj.left ⟶ Y₀)
     (hα : (V.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
     letI : Algebra (Γ((BigFppfOver.toScheme B S hS).obj Y₀, ⊤) : Type u)
         (chartRing B S hS D.X.obj D.X.property V) := chartSiteAlgebra B S hS D.X V α
     letI : Algebra (Γ((BigFppfOver.toScheme B S hS).obj Y₀, ⊤) : Type u)
@@ -404,7 +406,7 @@ def chartRingTestAlgEquiv (α : V.obj.left ⟶ Y₀)
     have h := congrArg
       (fun m : chartScheme (testChartDiagram B S hS D hDY T k hk V).U ⟶
         (BigFppfOver.toScheme B S hS).obj Y₀ => m.appTop.hom a) hsq.w
-    simp only [Scheme.Hom.comp_appTop] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop] at h
     rw [hg]
     exact h.symm.trans (hu a)
   have key : ∀ b : (Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤) : Type u),
@@ -439,9 +441,9 @@ theorem val_app_testChartDiagram_eq_zero
 /-- **The chart-wise reading of the vanishing at the test object, as an iff.** -/
 theorem val_app_testChartDiagram_eq_zero_iff_lTensor (α : V.obj.left ⟶ Y₀)
     (hα : (V.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hV : IsAffine (chartScheme V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI : Algebra
       (chartRing B S hS (chartSpace B S hS D.X (testChartDiagram B S hS D hDY T k hk V).V).obj
         (chartSpace B S hS D.X (testChartDiagram B S hS D hDY T k hk V).V).property
@@ -470,7 +472,7 @@ end ModuleMapSituation
 
 end ArbitraryBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) [IsAffine S]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) [AlgebraicGeometry.IsAffine S]
 
 /-- The `Γ(S, ⊤)`-algebra structure on the ring of global functions of an object of the big
 fppf category over `S`, given by its structure morphism to the base.  Not an instance: it
@@ -616,7 +618,7 @@ theorem isPullback_site_baseTestChartDiagram :
     IsPullback ((D.relativelyRepresentable_baseChangeProjection B S hS T).snd V.obj.hom)
         (D.baseTestChartProjection B S hS T V)
         (toBaseTerminal B S hS V.obj.left) (toBaseTerminal B S hS T) :=
-  IsPullback.of_eq
+  CategoryTheory.IsPullback.of_eq
     (ModuleMapSituation.isPullback_site_testChartDiagram B S hS
       (D.toModuleMapSituation B S hS) (D.toModuleMapSituation_Y B S hS) (D.baseTest B S hS T)
       (toBaseTerminal B S hS T) (D.baseTest_hom_comp_eqToHom B S hS T) V
@@ -640,22 +642,22 @@ theorem isPullback_chartScheme_baseTestChartDiagram :
 
 /-- **The base change of an affine chart by an affine test object is affine.** -/
 theorem isAffine_pullback_baseChangeProjection
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((D.relativelyRepresentable_baseChangeProjection B S hS T).pullback V.obj.hom)) :=
   ModuleMapSituation.isAffine_pullback_baseChangeProjection' B S hS
     (D.toModuleMapSituation B S hS) (D.toModuleMapSituation_Y B S hS) (D.baseTest B S hS T)
     (toBaseTerminal B S hS T) (D.baseTest_hom_comp_eqToHom B S hS T) V
     (baseChartDiagram B S hS (D.toModuleMapSituation B S hS).X V).g
-    (D.chartToBase_comp_eqToHom B S hS V) hT ‹IsAffine S› hV
+    (D.chartToBase_comp_eqToHom B S hS V) hT ‹AlgebraicGeometry.IsAffine S› hV
 
 /-- **The chart of `X ×_S T` of the chart diagram of an affine chart and an affine test object
 is affine.** -/
 theorem isAffine_chartScheme_baseTestChartDiagram
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine (chartScheme V)) :
-    IsAffine (chartScheme (D.baseTestChartDiagram B S hS T V).U) :=
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
+    AlgebraicGeometry.IsAffine (chartScheme (D.baseTestChartDiagram B S hS T V).U) :=
   D.isAffine_pullback_baseChangeProjection B S hS T V hT hV
 
 /-- Pullback of functions to the base-changed chart along the two projections agrees with
@@ -672,7 +674,7 @@ theorem appTop_baseTestChartDiagram_chartToBase (r : Γ(S, ⊤)) :
     (chartToBase_comp_chartDiagram B S hS
       ((D.toModuleMapSituation B S hS).baseChangeProjection (D.baseTest B S hS T))
       (D.baseTestChartDiagram B S hS T V))
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h
 
 /-- **The ring of functions of the base change of an affine chart by an affine test object is
 the tensor product of the ring of functions of the chart and the ring of functions of the test
@@ -681,8 +683,8 @@ scheme over the ring of functions of the base.**
 The isomorphism is one of `𝒪_X(V)`-algebras for the algebra structure
 `AlgebraicGeometry.Space.chartDiagramAlgebra` of the chart diagram of the chart and its base
 change, which is what compatibility with the chart diagram means. -/
-def chartRingBaseTestAlgEquiv (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+def chartRingBaseTestAlgEquiv (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
     letI : Algebra Γ(S, ⊤)
         (chartRing B S hS (D.toModuleMapSituation B S hS).X.obj
           (D.toModuleMapSituation B S hS).X.property V) :=
@@ -713,7 +715,7 @@ def chartRingBaseTestAlgEquiv (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj 
     (D.toModuleMapSituation_Y B S hS) (D.baseTest B S hS T) (toBaseTerminal B S hS T)
     (D.baseTest_hom_comp_eqToHom B S hS T) V
     (baseChartDiagram B S hS (D.toModuleMapSituation B S hS).X V).g
-    (D.chartToBase_comp_eqToHom B S hS V) hT ‹IsAffine S› hV
+    (D.chartToBase_comp_eqToHom B S hS V) hT ‹AlgebraicGeometry.IsAffine S› hV
 
 /-- **Vanishing of the base change of the map of modules at the test object gives its vanishing
 on the sections over the base change of every chart of `X`.**
@@ -746,8 +748,8 @@ with `𝒪_X(V) ⊗_{Γ(S, ⊤)} Γ(T, ⊤)`. -/
 theorem lTensor_val_app_eq_zero_of_isZeroAt
     (hzero : (D.toModuleMapSituation B S hS).IsZeroAt (modulePullbackSystem B S hS)
       (D.baseTest B S hS T))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hV : IsAffine (chartScheme V)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI : Algebra
       (chartRing B S hS
         (chartSpace B S hS (D.toModuleMapSituation B S hS).X
@@ -781,7 +783,7 @@ theorem lTensor_val_app_eq_zero_of_isZeroAt
       (D.toModuleMapSituation B S hS) (D.toModuleMapSituation_Y B S hS) (D.baseTest B S hS T)
       (toBaseTerminal B S hS T) (D.baseTest_hom_comp_eqToHom B S hS T) V
       (baseChartDiagram B S hS (D.toModuleMapSituation B S hS).X V).g
-      (D.chartToBase_comp_eqToHom B S hS V) hT ‹IsAffine S› hV).1
+      (D.chartToBase_comp_eqToHom B S hS V) hT ‹AlgebraicGeometry.IsAffine S› hV).1
     (D.val_app_baseTestChartDiagram_eq_zero B S hS T V hzero)
 
 end ModuleMapFlatTargetSituation
@@ -789,3 +791,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

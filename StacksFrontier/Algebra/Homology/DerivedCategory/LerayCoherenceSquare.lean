@@ -67,14 +67,14 @@ variable {X : Type u₁} {Y : Type u₂} {Z : Type u₄}
 read in the ambient homotopy category: the inverse half. -/
 private lemma mapHomotopyCategoryPlusNatIso_inv_app_hom (F G : X ⥤ Y) [F.Additive] [G.Additive]
     (e : F ≅ G) (K : HomotopyCategory.Plus X) :
-    ((mapHomotopyCategoryPlusNatIso e).inv.app K).hom =
+    ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).inv.app K).hom =
       (NatTrans.mapHomotopyCategory e.inv (ComplexShape.up ℤ)).app K.obj := rfl
 
 /-- The action of an isomorphism of additive functors on bounded below homotopy categories,
 read in the ambient homotopy category: the forward half. -/
 private lemma mapHomotopyCategoryPlusNatIso_hom_app_hom (F G : X ⥤ Y) [F.Additive] [G.Additive]
     (e : F ≅ G) (K : HomotopyCategory.Plus X) :
-    ((mapHomotopyCategoryPlusNatIso e).hom.app K).hom =
+    ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app K).hom =
       (NatTrans.mapHomotopyCategory e.hom (ComplexShape.up ℤ)).app K.obj := rfl
 
 /-- The coherence isomorphism for a composite on bounded below homotopy categories, read in the
@@ -142,22 +142,22 @@ private lemma unit_comp_comparison_hom (F : X ⥤ Y) (G : Y ⥤ Z) (H : X ⥤ Z)
     [F.Additive] [G.Additive] [H.Additive] [F.PreservesInjectiveObjects]
     (e : F ⋙ G ≅ H) (K : HomotopyCategory.Plus X) :
     H.rightDerivedFunctorPlusUnith.app K ≫
-        ((rightDerivedFunctorPlusNatIso e).symm ≪≫
-          rightDerivedFunctorPlusCompIso F G).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso e).inv.app K) ≫
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).symm ≪≫
+          CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F G).hom.app (DerivedCategory.Plus.Qh.obj K) =
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).inv.app K) ≫
         DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).inv.app K) ≫
         G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj K) ≫
           G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app K) := by
   have h1 : H.rightDerivedFunctorPlusUnith.app K ≫
-      (rightDerivedFunctorPlusNatIso e).inv.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso e).inv.app K) ≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).inv.app (DerivedCategory.Plus.Qh.obj K) =
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).inv.app K) ≫
         (F ⋙ G).rightDerivedFunctorPlusUnith.app K := by
-    rw [rightDerivedFunctorPlusNatIso, rightDerivedNatIso_inv]
+    rw [CategoryTheory.Functor.rightDerivedFunctorPlusNatIso, rightDerivedNatIso_inv]
     exact rightDerivedNatTrans_app _ _ _ _ _ _ K
   dsimp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app]
-  rw [← Category.assoc, h1, Category.assoc, rightDerivedFunctorPlusCompIso_hom,
-    rightDerivedFunctorPlusComp_fac_app]
+  rw [← Category.assoc, h1, Category.assoc, CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom,
+    CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app]
 
 /-- **The factorization characterising the derived comparison of a square**
 `s : F ⋙ G ≅ F' ⋙ G'` with `F` and `F'` preserving injective objects: composed with the units of
@@ -169,11 +169,11 @@ private lemma unit_comp_square_hom (F : X ⥤ Y) (G : Y ⥤ Z) (F' : X ⥤ Y') (
     (s : F ⋙ G ≅ F' ⋙ G') (K : HomotopyCategory.Plus X) :
     G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj K) ≫
         G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app K) ≫
-          ((rightDerivedFunctorPlusCompIso F G).symm ≪≫ rightDerivedFunctorPlusNatIso s ≪≫
-            rightDerivedFunctorPlusCompIso F' G').hom.app (DerivedCategory.Plus.Qh.obj K) =
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F G).symm ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s ≪≫
+            CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F' G').hom.app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app K) ≫
-        DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso s).hom.app K) ≫
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso s).hom.app K) ≫
         DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (F' ⋙ G'))).inv.app K) ≫
         G'.rightDerivedFunctorPlusUnith.app (F'.mapHomotopyCategoryPlus.obj K) ≫
@@ -183,23 +183,23 @@ private lemma unit_comp_square_hom (F : X ⥤ Y) (G : Y ⥤ Z) (F' : X ⥤ Y') (
       DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app K) ≫
         (F ⋙ G).rightDerivedFunctorPlusUnith.app K ≫
-          (rightDerivedFunctorPlusCompIso F G).hom.app (DerivedCategory.Plus.Qh.obj K) := by
-    rw [rightDerivedFunctorPlusCompIso_hom, rightDerivedFunctorPlusComp_fac_app,
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F G).hom.app (DerivedCategory.Plus.Qh.obj K) := by
+    rw [CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom, CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app,
       ← Category.assoc, ← DerivedCategory.Plus.Qh.map_comp, Iso.hom_inv_id_app,
       CategoryTheory.Functor.map_id, Category.id_comp]
   have h1 : (F ⋙ G).rightDerivedFunctorPlusUnith.app K ≫
-      (rightDerivedFunctorPlusNatIso s).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso s).hom.app K) ≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso s).hom.app (DerivedCategory.Plus.Qh.obj K) =
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso s).hom.app K) ≫
         (F' ⋙ G').rightDerivedFunctorPlusUnith.app K := by
-    rw [rightDerivedFunctorPlusNatIso, rightDerivedNatIso_hom]
+    rw [CategoryTheory.Functor.rightDerivedFunctorPlusNatIso, rightDerivedNatIso_hom]
     exact rightDerivedNatTrans_app _ _ _ _ _ _ K
   have h2 : (F' ⋙ G').rightDerivedFunctorPlusUnith.app K ≫
-      (rightDerivedFunctorPlusCompIso F' G').hom.app (DerivedCategory.Plus.Qh.obj K) =
+      (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F' G').hom.app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (F' ⋙ G'))).inv.app K) ≫
         G'.rightDerivedFunctorPlusUnith.app (F'.mapHomotopyCategoryPlus.obj K) ≫
           G'.rightDerivedFunctorPlus.map (F'.rightDerivedFunctorPlusUnith.app K) := by
-    rw [rightDerivedFunctorPlusCompIso_hom, rightDerivedFunctorPlusComp_fac_app]
+    rw [CategoryTheory.Functor.rightDerivedFunctorPlusCompIso_hom, CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app]
   dsimp only [Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app]
   rw [← Category.assoc (G.rightDerivedFunctorPlusUnith.app _), h0]
   simp only [Category.assoc, Iso.hom_inv_id_app_assoc]
@@ -239,22 +239,22 @@ right derivation under isomorphism of functors, followed by the composition comp
 `a ⋙ q`. -/
 def derivedLeft (ea : a ⋙ q ≅ p) :
     p.rightDerivedFunctorPlus ≅ a.rightDerivedFunctorPlus ⋙ q.rightDerivedFunctorPlus :=
-  (rightDerivedFunctorPlusNatIso ea).symm ≪≫ rightDerivedFunctorPlusCompIso a q
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso ea).symm ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a q
 
 /-- **The derived comparison `Rq ≅ Rb ⋙ Rg`** attached to `eb : b ⋙ g ≅ q`. -/
 def derivedLeftTail (eb : b ⋙ g ≅ q) :
     q.rightDerivedFunctorPlus ≅ b.rightDerivedFunctorPlus ⋙ g.rightDerivedFunctorPlus :=
-  (rightDerivedFunctorPlusNatIso eb).symm ≪≫ rightDerivedFunctorPlusCompIso b g
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso eb).symm ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso b g
 
 /-- **The derived comparison `Rp ≅ Rc ⋙ Rr`** attached to `ec : c ⋙ r ≅ p`. -/
 def derivedRight (ec : c ⋙ r ≅ p) :
     p.rightDerivedFunctorPlus ≅ c.rightDerivedFunctorPlus ⋙ r.rightDerivedFunctorPlus :=
-  (rightDerivedFunctorPlusNatIso ec).symm ≪≫ rightDerivedFunctorPlusCompIso c r
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso ec).symm ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso c r
 
 /-- **The derived comparison `Rr ≅ Rd ⋙ Rg`** attached to `ed : d ⋙ g ≅ r`. -/
 def derivedRightTail (ed : d ⋙ g ≅ r) :
     r.rightDerivedFunctorPlus ≅ d.rightDerivedFunctorPlus ⋙ g.rightDerivedFunctorPlus :=
-  (rightDerivedFunctorPlusNatIso ed).symm ≪≫ rightDerivedFunctorPlusCompIso d g
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso ed).symm ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusCompIso d g
 
 /-- **The derived comparison `Ra ⋙ Rb ≅ Rc ⋙ Rd` of the square** attached to
 `sq : a ⋙ b ≅ c ⋙ d`: the composition comparison for `a ⋙ b` inverted, the invariance
@@ -262,14 +262,14 @@ comparison for `sq`, and the composition comparison for `c ⋙ d`. -/
 def derivedSquare (sq : a ⋙ b ≅ c ⋙ d) :
     a.rightDerivedFunctorPlus ⋙ b.rightDerivedFunctorPlus ≅
       c.rightDerivedFunctorPlus ⋙ d.rightDerivedFunctorPlus :=
-  (rightDerivedFunctorPlusCompIso a b).symm ≪≫ rightDerivedFunctorPlusNatIso sq ≪≫
-    rightDerivedFunctorPlusCompIso c d
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso a b).symm ≪≫ CategoryTheory.Functor.rightDerivedFunctorPlusNatIso sq ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso c d
 
 /-- The characterising factorization of `Stacks.DerivedFunctor.LeraySquare.derivedLeft`. -/
 private lemma unit_comp_derivedLeft (ea : a ⋙ q ≅ p) (K : HomotopyCategory.Plus A) :
     p.rightDerivedFunctorPlusUnith.app K ≫
         (derivedLeft ea).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso ea).inv.app K) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ea).inv.app K) ≫
         DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (a ⋙ q))).inv.app K) ≫
         q.rightDerivedFunctorPlusUnith.app (a.mapHomotopyCategoryPlus.obj K) ≫
@@ -280,7 +280,7 @@ private lemma unit_comp_derivedLeft (ea : a ⋙ q ≅ p) (K : HomotopyCategory.P
 private lemma unit_comp_derivedLeftTail (eb : b ⋙ g ≅ q) (K : HomotopyCategory.Plus B) :
     q.rightDerivedFunctorPlusUnith.app K ≫
         (derivedLeftTail eb).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso eb).inv.app K) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso eb).inv.app K) ≫
         DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (b ⋙ g))).inv.app K) ≫
         g.rightDerivedFunctorPlusUnith.app (b.mapHomotopyCategoryPlus.obj K) ≫
@@ -291,7 +291,7 @@ private lemma unit_comp_derivedLeftTail (eb : b ⋙ g ≅ q) (K : HomotopyCatego
 private lemma unit_comp_derivedRight (ec : c ⋙ r ≅ p) (K : HomotopyCategory.Plus A) :
     p.rightDerivedFunctorPlusUnith.app K ≫
         (derivedRight ec).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso ec).inv.app K) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ec).inv.app K) ≫
         DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (c ⋙ r))).inv.app K) ≫
         r.rightDerivedFunctorPlusUnith.app (c.mapHomotopyCategoryPlus.obj K) ≫
@@ -302,7 +302,7 @@ private lemma unit_comp_derivedRight (ec : c ⋙ r ≅ p) (K : HomotopyCategory.
 private lemma unit_comp_derivedRightTail (ed : d ⋙ g ≅ r) (K : HomotopyCategory.Plus C) :
     r.rightDerivedFunctorPlusUnith.app K ≫
         (derivedRightTail ed).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso ed).inv.app K) ≫
+      DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ed).inv.app K) ≫
         DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (d ⋙ g))).inv.app K) ≫
         g.rightDerivedFunctorPlusUnith.app (d.mapHomotopyCategoryPlus.obj K) ≫
@@ -317,7 +317,7 @@ private lemma unit_comp_derivedSquare (sq : a ⋙ b ≅ c ⋙ d) (K : HomotopyCa
           (derivedSquare sq).hom.app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (a ⋙ b))).hom.app K) ≫
-        DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatIso sq).hom.app K) ≫
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso sq).hom.app K) ≫
         DerivedCategory.Plus.Qh.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (c ⋙ d))).inv.app K) ≫
         d.rightDerivedFunctorPlusUnith.app (c.mapHomotopyCategoryPlus.obj K) ≫
@@ -407,18 +407,18 @@ private lemma coherence_homotopy (sq : a ⋙ b ≅ c ⋙ d) (ea : a ⋙ q ≅ p)
     (hcoh : ∀ X : A, eb.hom.app (a.obj X) ≫ ea.hom.app X =
       g.map (sq.hom.app X) ≫ ed.hom.app (c.obj X) ≫ ec.hom.app X)
     (K : HomotopyCategory.Plus A) :
-    (mapHomotopyCategoryPlusNatIso ea).inv.app K ≫
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ea).inv.app K ≫
         (mapHomotopyCategoryPlusCompIso (Iso.refl (a ⋙ q))).inv.app K ≫
-        (mapHomotopyCategoryPlusNatIso eb).inv.app (a.mapHomotopyCategoryPlus.obj K) ≫
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso eb).inv.app (a.mapHomotopyCategoryPlus.obj K) ≫
         (mapHomotopyCategoryPlusCompIso (Iso.refl (b ⋙ g))).inv.app
           (a.mapHomotopyCategoryPlus.obj K) ≫
         g.mapHomotopyCategoryPlus.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (a ⋙ b))).hom.app K ≫
-            (mapHomotopyCategoryPlusNatIso sq).hom.app K ≫
+            (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso sq).hom.app K ≫
             (mapHomotopyCategoryPlusCompIso (Iso.refl (c ⋙ d))).inv.app K) =
-      (mapHomotopyCategoryPlusNatIso ec).inv.app K ≫
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ec).inv.app K ≫
         (mapHomotopyCategoryPlusCompIso (Iso.refl (c ⋙ r))).inv.app K ≫
-        (mapHomotopyCategoryPlusNatIso ed).inv.app (c.mapHomotopyCategoryPlus.obj K) ≫
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ed).inv.app (c.mapHomotopyCategoryPlus.obj K) ≫
         (mapHomotopyCategoryPlusCompIso (Iso.refl (d ⋙ g))).inv.app
           (c.mapHomotopyCategoryPlus.obj K) := by
   ext
@@ -445,7 +445,7 @@ private lemma derivedSquare_leg (sq : a ⋙ b ≅ c ⋙ d) (K : HomotopyCategory
           ((derivedSquare sq).hom.app (DerivedCategory.Plus.Qh.obj K)) =
       DerivedCategory.Plus.Qh.map (g.mapHomotopyCategoryPlus.map
           ((mapHomotopyCategoryPlusCompIso (Iso.refl (a ⋙ b))).hom.app K ≫
-            (mapHomotopyCategoryPlusNatIso sq).hom.app K ≫
+            (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso sq).hom.app K ≫
             (mapHomotopyCategoryPlusCompIso (Iso.refl (c ⋙ d))).inv.app K)) ≫
         g.rightDerivedFunctorPlusUnith.app
             (d.mapHomotopyCategoryPlus.obj (c.mapHomotopyCategoryPlus.obj K)) ≫
@@ -469,14 +469,14 @@ private lemma unit_comp_leftRoute (sq : a ⋙ b ≅ c ⋙ d) (ea : a ⋙ q ≅ p
         g.rightDerivedFunctorPlus.map
           ((derivedSquare sq).hom.app (DerivedCategory.Plus.Qh.obj K)) =
       DerivedCategory.Plus.Qh.map
-          ((mapHomotopyCategoryPlusNatIso ea).inv.app K ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ea).inv.app K ≫
             (mapHomotopyCategoryPlusCompIso (Iso.refl (a ⋙ q))).inv.app K ≫
-            (mapHomotopyCategoryPlusNatIso eb).inv.app (a.mapHomotopyCategoryPlus.obj K) ≫
+            (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso eb).inv.app (a.mapHomotopyCategoryPlus.obj K) ≫
             (mapHomotopyCategoryPlusCompIso (Iso.refl (b ⋙ g))).inv.app
               (a.mapHomotopyCategoryPlus.obj K) ≫
             g.mapHomotopyCategoryPlus.map
               ((mapHomotopyCategoryPlusCompIso (Iso.refl (a ⋙ b))).hom.app K ≫
-                (mapHomotopyCategoryPlusNatIso sq).hom.app K ≫
+                (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso sq).hom.app K ≫
                 (mapHomotopyCategoryPlusCompIso (Iso.refl (c ⋙ d))).inv.app K)) ≫
         g.rightDerivedFunctorPlusUnith.app
             (d.mapHomotopyCategoryPlus.obj (c.mapHomotopyCategoryPlus.obj K)) ≫
@@ -499,9 +499,9 @@ private lemma unit_comp_rightRoute (ec : c ⋙ r ≅ p) (ed : d ⋙ g ≅ r)
         (derivedRightTail ed).hom.app
           (c.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
       DerivedCategory.Plus.Qh.map
-          ((mapHomotopyCategoryPlusNatIso ec).inv.app K ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ec).inv.app K ≫
             (mapHomotopyCategoryPlusCompIso (Iso.refl (c ⋙ r))).inv.app K ≫
-            (mapHomotopyCategoryPlusNatIso ed).inv.app (c.mapHomotopyCategoryPlus.obj K) ≫
+            (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ed).inv.app (c.mapHomotopyCategoryPlus.obj K) ≫
             (mapHomotopyCategoryPlusCompIso (Iso.refl (d ⋙ g))).inv.app
               (c.mapHomotopyCategoryPlus.obj K)) ≫
         g.rightDerivedFunctorPlusUnith.app

@@ -24,30 +24,32 @@ the restriction of a morphism between their inverse images to `X_j ×_{X_i} R`.
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_FinitePresentationModuleBaseChangeFullness
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   CategoryTheory.Limits.functorCategoryHasLimitsOfShape
 
 /-- The pullback of two morphisms of presheaves on the big fppf site over `S`. -/
 local instance (priority := high) hasPullback_presheaf_FinitePresentationModuleBaseChangeFullness
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hL : HasSiteLimit B S hS D)
@@ -85,7 +87,7 @@ theorem exists_homRestrict_eq_of_baseChange
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i))
     (hRqc : IsQuasiCompactSpace B S hS R.obj) (hRqs : IsAbsolutelyQuasiSeparated B S hS hZ R.obj)
     {M N : Modules.{u, u} B S hS R.obj R.property}
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N))
     (φ : (modulePullback B S hS (limitBaseChangeSnd B S hS D hL hD R r)).obj M ⟶
       (modulePullback B S hS (limitBaseChangeSnd B S hS D hL hD R r)).obj N) :
     ∃ (j : Over i) (ψ : (modulePullback B S hS (stageBaseChangeSpaceSnd B S hS D hD R r j)).obj M ⟶
@@ -192,7 +194,7 @@ change `X ×_{X_i} R` of the limit agree have equal inverse images to the base c
 `X_j ×_{X_i} R` of some later stage. -/
 theorem eventually_map_eq_of_baseChange' (hRqc : IsQuasiCompactSpace B S hS R.obj)
     {M N : Modules.{u, u} B S hS R.obj R.property}
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite) (x y : M ⟶ N)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N)) (x y : M ⟶ N)
     (h : (modulePullback B S hS (limitBaseChangeSnd B S hS D hL hD R r)).map x =
       (modulePullback B S hS (limitBaseChangeSnd B S hS D hL hD R r)).map y) :
     ∃ j : Over i,
@@ -228,3 +230,4 @@ theorem eventually_map_eq_of_baseChange' (hRqc : IsQuasiCompactSpace B S hS R.ob
 end AlgebraicGeometry.Space
 
 end
+end Stacks

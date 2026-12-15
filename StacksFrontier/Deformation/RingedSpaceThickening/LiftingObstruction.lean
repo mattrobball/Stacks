@@ -45,9 +45,10 @@ whose vanishing is necessary and sufficient for the existence of an `𝒪_{X'}`-
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive
 open Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -98,6 +99,7 @@ theorem comp_comp_add_sub_comp {T A W V : C} (u : T ⟶ A) (w : A ⟶ W) (y : T 
 end CategoryTheory.Preadditive
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category C] [Abelian C]
 
@@ -145,7 +147,7 @@ theorem essImage_of_extensionAction_eq_zero (hi : IsFirstOrderThickening i)
           (AlgebraicGeometry.SheafOfModules.idealSheaf i, E.Z.left) ⟶
             (AlgebraicGeometry.SheafOfModules.idealSheaf i, (modulePushforward i).obj F))) ≫
           (extensionTensorComparison i F ≫ z) ≫ E.f) h).trans
-      (comp_comp_zero_comp _ _ _))
+      (CategoryTheory.Preadditive.comp_comp_zero_comp _ _ _))
 
 /-- The obstruction `o(φ, ψ) ∈ Ext¹_{𝒪_X}(ℱ, ℒ)` to lifting a pair of maps `φ : ℱ ⟶ 𝒢` and
 `ψ : 𝒦 ⟶ ℒ`, compatible with the canonical maps of two extensions across a first order
@@ -190,7 +192,7 @@ noncomputable def mapLiftingObstruction
       CategoryTheory.Abelian.pullbackShortComplex_shortExact hS' _
     have := hR.epi_g
     let k : (modulePushforward i).obj K ⟶
-        pullback (E.g ≫ (modulePushforward i).map φ) E'.g :=
+        Limits.pullback (E.g ≫ (modulePushforward i).map φ) E'.g :=
       pullback.lift E.f ((modulePushforward i).map ψ ≫ E'.f) (by
         rw [← Category.assoc, CategoryTheory.Abelian.YonedaExtension.comp_eq_zero E, zero_comp,
           Category.assoc, CategoryTheory.Abelian.YonedaExtension.comp_eq_zero E', comp_zero])
@@ -253,16 +255,16 @@ noncomputable def mapLiftingObstruction
     have hdecomp : DE.f = (modulePushforward i).map biprod.fst ≫ k +
         (modulePushforward i).map (biprod.snd - biprod.fst ≫ ψ) ≫ R.f :=
       pullback.hom_ext (f := E.g ≫ (modulePushforward i).map φ) (g := E'.g)
-        (hfst.trans (add_comp_comp_eq_of_comp_eq_zero _ k _ R.f _ hk1 hl1).symm)
-        (hsnd.trans ((add_comp_comp_eq _ k _ R.f _ hk2 hl2).trans
+        (hfst.trans (CategoryTheory.Preadditive.add_comp_comp_eq_of_comp_eq_zero _ k _ R.f _ hk1 hl1).symm)
+        (hsnd.trans ((CategoryTheory.Preadditive.add_comp_comp_eq _ k _ R.f _ hk2 hl2).trans
           ((congrArg (fun z => (modulePushforward i).map biprod.fst ≫
               ((modulePushforward i).map ψ ≫ E'.f) + z ≫ E'.f) hmapsub).trans
-            (comp_comp_add_sub_comp _ _ _ _))).symm)
+            (CategoryTheory.Preadditive.comp_comp_add_sub_comp _ _ _ _))).symm)
     have hQf : QE.f = R.f ≫ cokernel.π k := rfl
     have hq : DE.f ≫ cokernel.π k =
         (modulePushforward i).map (biprod.snd - biprod.fst ≫ ψ) ≫ QE.f :=
       (congrArg (fun z => z ≫ cokernel.π k) hdecomp).trans
-        ((add_comp_comp_eq_of_comp_eq_zero_left _ k _ R.f (cokernel.π k)
+        ((CategoryTheory.Preadditive.add_comp_comp_eq_of_comp_eq_zero_left _ k _ R.f (cokernel.π k)
             (cokernel.condition k)).trans
           (congrArg (fun z => (modulePushforward i).map (biprod.snd - biprod.fst ≫ ψ) ≫ z)
             hQf.symm))
@@ -323,7 +325,7 @@ noncomputable def mapLiftingObstruction
     have hpair : cDE ≫ biprod.snd = cDE ≫ (biprod.fst ≫ ψ) :=
       (c₂.trans hc.symm).trans
         ((congrArg (fun z => z ≫ ψ) e₁).symm.trans (Category.assoc _ _ _))
-    have hQzero := e₃.symm.trans (comp_sub_eq_zero cDE biprod.snd (biprod.fst ≫ ψ) hpair)
+    have hQzero := e₃.symm.trans (CategoryTheory.Preadditive.comp_sub_eq_zero cDE biprod.snd (biprod.fst ≫ ψ) hpair)
     have hmapzero := (congrArg (fun z => (modulePushforward i).map z) hQzero).trans
       ((modulePushforward i).map_zero _ _)
     have hess := essImage_of_extensionAction_eq_zero i hi F L QE hmapzero
@@ -340,3 +342,4 @@ noncomputable def mapLiftingObstruction
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

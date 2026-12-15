@@ -114,18 +114,18 @@ variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
 /-- **The exterior power of the dual is the dual of the exterior power.** For a finite free
 module `M` the canonical pairing `exteriorPower.pairingDual` is bijective, so it identifies
 `⋀ⁿ(M^∨)` with `(⋀ⁿ M)^∨`. -/
-noncomputable def pairingDualEquiv (R : Type u) [CommRing R] (M : Type v) [AddCommGroup M]
+noncomputable def _root_.Stacks.exteriorPower.pairingDualEquiv (R : Type u) [CommRing R] (M : Type v) [AddCommGroup M]
     [Module R M] [Module.Free R M] [Module.Finite R M] (n : ℕ) :
     ⋀[R]^n (Module.Dual R M) ≃ₗ[R] Module.Dual R (⋀[R]^n M) :=
   LinearEquiv.ofBijective (pairingDual R M n) (bijective_pairingDual R M n)
 
 @[simp]
-theorem pairingDualEquiv_apply [Module.Free R M] [Module.Finite R M] (n : ℕ)
-    (x : ⋀[R]^n (Module.Dual R M)) : pairingDualEquiv R M n x = pairingDual R M n x := rfl
+theorem _root_.Stacks.exteriorPower.pairingDualEquiv_apply [Module.Free R M] [Module.Finite R M] (n : ℕ)
+    (x : ⋀[R]^n (Module.Dual R M)) : Stacks.exteriorPower.pairingDualEquiv R M n x = pairingDual R M n x := rfl
 
 /-- The top wedge of a dual basis, paired against the top wedge of a family of vectors, is the
 determinant of the coordinate matrix of that family. -/
-theorem pairingDual_ιMulti_dualBasis_apply_ιMulti {n : ℕ} (b : Module.Basis (Fin n) R M)
+theorem _root_.Stacks.exteriorPower.pairingDual_ιMulti_dualBasis_apply_ιMulti {n : ℕ} (b : Module.Basis (Fin n) R M)
     (v : Fin n → M) :
     pairingDual R M n (ιMulti R n b.dualBasis) (ιMulti R n v) = b.det v := by
   classical
@@ -138,21 +138,21 @@ theorem pairingDual_ιMulti_dualBasis_apply_ιMulti {n : ℕ} (b : Module.Basis 
 /-- **The top wedge of a dual basis is the dual of the top wedge of the basis.** Under
 `exteriorPower.pairingDual` the section `t₁^∨ ∧ ⋯ ∧ tₙ^∨` of `⋀ⁿ(M^∨)` goes to the linear form
 `Stacks.DeRham.basisTopDual` that takes the value `1` on `t₁ ∧ ⋯ ∧ tₙ`. -/
-theorem pairingDual_ιMulti_dualBasis {n : ℕ} (b : Module.Basis (Fin n) R M) :
+theorem _root_.Stacks.exteriorPower.pairingDual_ιMulti_dualBasis {n : ℕ} (b : Module.Basis (Fin n) R M) :
     pairingDual R M n (ιMulti R n b.dualBasis) = Stacks.DeRham.basisTopDual b := by
   refine LinearMap.ext_on (ιMulti_span R n M) ?_
   rintro x ⟨v, rfl⟩
-  rw [pairingDual_ιMulti_dualBasis_apply_ιMulti, Stacks.DeRham.basisTopDual,
+  rw [Stacks.exteriorPower.pairingDual_ιMulti_dualBasis_apply_ιMulti, Stacks.DeRham.basisTopDual,
     alternatingMapLinearEquiv_apply_ιMulti]
 
 /-- **Change of basis for the top wedge of a dual basis.** Replacing the basis `b` by `b'`
 multiplies `t₁^∨ ∧ ⋯ ∧ tₙ^∨` by the determinant of `b` in the basis `b'`. -/
-theorem ιMulti_dualBasis_eq_smul [Module.Free R M] [Module.Finite R M] {n : ℕ}
+theorem _root_.Stacks.exteriorPower.ιMulti_dualBasis_eq_smul [Module.Free R M] [Module.Finite R M] {n : ℕ}
     (b b' : Module.Basis (Fin n) R M) :
     ιMulti R n b'.dualBasis = b'.det b • ιMulti R n b.dualBasis := by
-  refine (pairingDualEquiv R M n).injective ?_
-  rw [pairingDualEquiv_apply, pairingDualEquiv_apply, map_smul,
-    pairingDual_ιMulti_dualBasis, pairingDual_ιMulti_dualBasis,
+  refine (Stacks.exteriorPower.pairingDualEquiv R M n).injective ?_
+  rw [Stacks.exteriorPower.pairingDualEquiv_apply, Stacks.exteriorPower.pairingDualEquiv_apply, map_smul,
+    Stacks.exteriorPower.pairingDual_ιMulti_dualBasis, Stacks.exteriorPower.pairingDual_ιMulti_dualBasis,
     Stacks.DeRham.basisTopDual, Stacks.DeRham.basisTopDual, ← map_smul]
   exact congrArg _ ((Module.Basis.det b').eq_smul_basis_det b)
 

@@ -41,6 +41,7 @@ identifications `(F|_{u(U_{m,j})})|_{u(U_{n,i})} = F|_{u(U_{n,i})}`. Consequentl
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -63,7 +64,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SimplicialSemiRepresentable Stacks.CategoryTheory.Hypercovering
 
 universe u uB vB
@@ -73,9 +74,9 @@ attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyTotal
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentWEqualsLocallyBijectiveTotal
   CategoryTheory.SimplicialSiteSituation.objectModuleDescentHasWeakSheafifyComponent
-  RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
-  RingedToposHom.pullbackModules_preservesFiniteColimits_of_adjunction
-  RingedSite.overFunctor_preservesFiniteLimits' RingedSite.overFunctor_preservesFiniteColimits'
+  AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteLimits_of_isIso_fSharp
+  AlgebraicGeometry.RingedToposHom.pullbackModules_preservesFiniteColimits_of_adjunction
+  AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteLimits' AlgebraicGeometry.RingedSite.overFunctor_preservesFiniteColimits'
 
 namespace CategoryTheory
 
@@ -332,3 +333,4 @@ def Solution.summandIdentification (S : G.Solution) :
 end AlgebraicGeometry.RingedSite.LocallyGiven
 
 end
+end Stacks

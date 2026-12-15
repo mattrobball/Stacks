@@ -44,37 +44,39 @@ morphism is an isomorphism the inverse image along its inverse returns the centr
 * [Stacks Project, Tag 0806](https://stacks.math.columbia.edu/tag/0806)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The open complement of the centre of a blowup. -/
 private abbrev centreCompl : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
 
 /-- A birational morphism of integral schemes maps the generic point to the generic point. -/
-private theorem apply_genericPoint_of_isBirational {A B : Scheme.{u}} [IsIntegral A]
-    [IsIntegral B] {f : A ⟶ B} (hf : IsBirational f) : f (genericPoint A) = genericPoint B := by
+private theorem apply_genericPoint_of_isBirational {A B : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral A]
+    [AlgebraicGeometry.IsIntegral B] {f : A ⟶ B} (hf : IsBirational f) : f (genericPoint A) = genericPoint B := by
   have := hf.bijOn.mapsTo (by rw [genericPoints_eq_singleton]; rfl :
     genericPoint A ∈ genericPoints A)
   rwa [genericPoints_eq_singleton, Set.mem_singleton_iff] at this
 
 /-- A point of the blowup over the generic point lies over the complement of the centre. -/
-private theorem mem_preimage_centreCompl [IsIntegral X] (hI : I ≠ ⊥) {y : blowUp I}
+private theorem mem_preimage_centreCompl [AlgebraicGeometry.IsIntegral X] (hI : I ≠ ⊥) {y : blowUp I}
     (h : blowUpToBase I y = genericPoint X) : y ∈ blowUpToBase I ⁻¹ᵁ centreCompl I := by
   change blowUpToBase I y ∈ centreCompl I
   rw [h]
   exact genericPoint_notMem_supportSet I hI
 
 /-- **The blowup of an integral scheme in a nonzero ideal is birational.** -/
-theorem isBirational_blowUpToBase [IsIntegral X] (hI : I ≠ ⊥) :
+theorem isBirational_blowUpToBase [AlgebraicGeometry.IsIntegral X] (hI : I ≠ ⊥) :
     IsBirational (blowUpToBase I) := by
-  have hint : IsIntegral (blowUp I) := isIntegral_blowUp I hI
+  have hint : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp I hI
   have hiso : IsIso (blowUpToBase I ∣_ centreCompl I) := isIso_blowUp_restrict_compl_support I
   have hdiff : genericPoints X \ I.supportSet = genericPoints X := by
     refine Set.Subset.antisymm Set.sdiff_subset fun z hz => ⟨hz, ?_⟩
@@ -88,16 +90,16 @@ theorem isBirational_blowUpToBase [IsIntegral X] (hI : I ≠ ⊥) :
     refine mem_preimage_centreCompl I hI ?_
     simpa [genericPoints_eq_singleton] using hbij.mapsTo hy
   have hstalk : IsIso ((blowUpToBase I ∣_ centreCompl I).stalkMap ⟨y, hyU⟩) :=
-    ((isIso_iff_isIso_stalkMap (blowUpToBase I ∣_ centreCompl I)).mp hiso).2 ⟨y, hyU⟩
+    ((AlgebraicGeometry.isIso_iff_isIso_stalkMap (blowUpToBase I ∣_ centreCompl I)).mp hiso).2 ⟨y, hyU⟩
   exact ((MorphismProperty.isomorphisms CommRingCat).arrow_mk_iso_iff
-    (morphismRestrictStalkMap (blowUpToBase I) (centreCompl I) ⟨y, hyU⟩)).mp hstalk
+    (AlgebraicGeometry.morphismRestrictStalkMap (blowUpToBase I) (centreCompl I) ⟨y, hyU⟩)).mp hstalk
 
 /-- **A morphism into a blowup is birational as soon as its composite with the blowup morphism
 is.** -/
-theorem isBirational_of_comp_blowUpToBase {A : Scheme.{u}} [IsIntegral A] [IsIntegral X]
+theorem isBirational_of_comp_blowUpToBase {A : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral A] [AlgebraicGeometry.IsIntegral X]
     (hI : I ≠ ⊥) (g : A ⟶ blowUp I)
     (hg : IsBirational (g ≫ blowUpToBase I)) : IsBirational g := by
-  have hint : IsIntegral (blowUp I) := isIntegral_blowUp I hI
+  have hint : AlgebraicGeometry.IsIntegral (blowUp I) := isIntegral_blowUp I hI
   have hb := isBirational_blowUpToBase I hI
   have hiso : IsIso (blowUpToBase I ∣_ centreCompl I) := isIso_blowUp_restrict_compl_support I
   -- Both the generic point of the blowup and the image of the generic point of `A` lie over the
@@ -109,7 +111,7 @@ theorem isBirational_of_comp_blowUpToBase {A : Scheme.{u}} [IsIntegral A] [IsInt
   have hy := mem_preimage_centreCompl I hI hbη
   have hres : ∀ z : (blowUpToBase I ⁻¹ᵁ centreCompl I),
       ((blowUpToBase I ∣_ centreCompl I) z).val = blowUpToBase I z.val := fun z =>
-    morphismRestrict_base_coe (blowUpToBase I) (centreCompl I) z
+    AlgebraicGeometry.morphismRestrict_base_coe (blowUpToBase I) (centreCompl I) z
   have hgen : g (genericPoint A) = genericPoint (blowUp I) := by
     have hcoe : (blowUpToBase I ∣_ centreCompl I) ⟨g (genericPoint A), hx⟩ =
         (blowUpToBase I ∣_ centreCompl I) ⟨genericPoint (blowUp I), hy⟩ :=
@@ -126,7 +128,7 @@ theorem isBirational_of_comp_blowUpToBase {A : Scheme.{u}} [IsIntegral A] [IsInt
       exact hb.isIso_stalkMap _ (by rw [genericPoints_eq_singleton]; rfl)
     have hcomp : IsIso ((g ≫ blowUpToBase I).stalkMap (genericPoint A)) :=
       hg.isIso_stalkMap _ (by rw [genericPoints_eq_singleton]; rfl)
-    rw [Scheme.Hom.stalkMap_comp] at hcomp
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hcomp
     exact (isIso_comp_left_iff ((blowUpToBase I).stalkMap (g (genericPoint A)))
       (g.stalkMap (genericPoint A))).mp hcomp
 
@@ -138,9 +140,10 @@ theorem isEffectiveCartierDivisor_of_isIso_blowUpToBase [IsIso (blowUpToBase I)]
     (I.comap (blowUpToBase I)) hD
   change Stacks.Divisors.IsEffectiveCartierDivisor
     ((I.comap (blowUpToBase I)).comap (inv (blowUpToBase I))) at h
-  rwa [← Scheme.IdealSheafData.comap_comp, IsIso.inv_hom_id,
-    Scheme.IdealSheafData.comap_id] at h
+  rwa [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, IsIso.inv_hom_id,
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_id] at h
 
 end AlgebraicGeometry
 
 end
+end Stacks

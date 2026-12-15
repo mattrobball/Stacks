@@ -56,11 +56,13 @@ larger.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- Coproducts of sheaves of modules, indexed in the module universe. Instance search times out
 looking for them through the `Discrete` shape, so they are taken from `HasColimitsOfSize`. -/
@@ -86,13 +88,13 @@ namespace RelativeTensor
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : GradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 section
 
 variable {D : Type m} [Category.{m} D]
-  [HasColimitsOfShape D (SheafOfModules.{m} (toRingCat J Osharp))]
-  [HasExactColimitsOfShape D (SheafOfModules.{m} (toRingCat J Osharp))]
+  [HasColimitsOfShape D (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))]
+  [HasExactColimitsOfShape D (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))]
 
 /-- **A colimit of flat right graded modules is flat**, along any shape whose colimits of
 sheaves of modules are exact. -/
@@ -107,12 +109,12 @@ theorem isGradedFlat_of_isColimit {K : D ⥤ GradedModule.{t, m, m} A} {c : Coco
     fun d ↦ hK d N₁ N₂ N₃ u w huw hN n
   have hzero : ∀ d : D, gradedTensorMap (K.obj d) u n ≫ gradedTensorMap (K.obj d) w n = 0 :=
     fun d ↦ (key d).elim fun h _ ↦ h
-  let S : ShortComplex (D ⥤ SheafOfModules.{m} (toRingCat J Osharp)) :=
+  let S : ShortComplex (D ⥤ SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
     ShortComplex.mk (Functor.whiskerLeft K (gradedTensorDegreeNatTrans u n))
       (Functor.whiskerLeft K (gradedTensorDegreeNatTrans w n)) (NatTrans.ext (funext hzero))
   have hSE : ∀ d : D,
       (S.map ((CategoryTheory.evaluation D
-        (SheafOfModules.{m} (toRingCat J Osharp))).obj d)).ShortExact :=
+        (SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp))).obj d)).ShortExact :=
     fun d ↦ (key d).elim fun _ h ↦ h
   have hpres : ∀ N : LeftGradedModule.{t, m, m} A,
       PreservesColimitsOfShape D (gradedTensorDegree N n) := fun N ↦
@@ -131,7 +133,7 @@ theorem isGradedFlat_of_isColimit {K : D ⥤ GradedModule.{t, m, m} A} {c : Coco
     gradedTensorMapRight_gradedTensorMap (c.ι.app d) w n
   exact ⟨(colim.mapShortComplex S hc₁ c₂ c₃ (gradedTensorMap c.pt u n)
       (gradedTensorMap c.pt w n) hu hw).zero,
-    colim.shortExact_mapShortComplex hSE hc₁ hc₂ hc₃ _ _ hu hw⟩
+    CategoryTheory.Limits.colim.shortExact_mapShortComplex hSE hc₁ hc₂ hc₃ _ _ hu hw⟩
 
 end
 
@@ -140,7 +142,7 @@ end
 graded-flatness half of the direct sum clause"]
 theorem isGradedFlat_of_isColimitCofan {ι : Type m} {P : ι → GradedModule.{t, m, m} A}
     {c : Cofan P} (hc : IsColimit c) (hP : ∀ i, IsGradedFlat (P i)) : IsGradedFlat c.pt := by
-  have := ab4OfSize.{t, m} (toRingCat J Osharp)
+  have := ab4OfSize.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)
   exact isGradedFlat_of_isColimit hc fun d ↦ hP d.as
 
 /-- **A filtered colimit of flat right graded modules is flat.** -/
@@ -154,3 +156,4 @@ theorem isGradedFlat_of_isColimit_isFiltered {D : Type m} [SmallCategory D] [IsF
 end RelativeTensor
 
 end SheafOfModules
+end Stacks

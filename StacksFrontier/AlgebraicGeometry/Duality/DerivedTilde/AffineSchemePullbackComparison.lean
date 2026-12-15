@@ -54,16 +54,18 @@ implementation notes of those files.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The horizontal functor `D(Γ(X, ⊤)) ⥤ D(𝒪_X)` of the affine comparison square**, for an
 affine scheme `X`: derived sheafification on `Spec Γ(X, ⊤)` followed by derived pullback along the
@@ -71,9 +73,9 @@ canonical isomorphism `X ≅ Spec Γ(X, ⊤)`.
 
 For `X = Spec R` this is `(tilde.functor R).mapDerivedCategory` up to the canonical isomorphism,
 which is the functor `AlgebraicGeometry.affinePullbackComparison` is stated with. -/
-abbrev affineSchemeDerivedTilde (X : Scheme.{u}) [IsAffine X] :
+abbrev affineSchemeDerivedTilde (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     DerivedCategory (ModuleCat.{u} Γ(X, ⊤)) ⥤ DerivedCategory X.Modules :=
-  (tilde.functor Γ(X, ⊤)).mapDerivedCategory ⋙ Stacks.Duality.derivedPullback X.isoSpec.hom
+  (AlgebraicGeometry.tilde.functor Γ(X, ⊤)).mapDerivedCategory ⋙ Stacks.Duality.derivedPullback X.isoSpec.hom
 
 /-- **[Stacks, Tag 08DW] part (2) for a morphism of arbitrary affine schemes.** Let `g : Y ⟶ X` be
 a morphism of affine schemes, given by the ring map `g.appTop : Γ(X, ⊤) ⟶ Γ(Y, ⊤)`. Then the
@@ -89,7 +91,7 @@ This is `AlgebraicGeometry.affinePullbackComparison` conjugated by the two canon
 `X ≅ Spec Γ(X, ⊤)` and `Y ≅ Spec Γ(Y, ⊤)`, the composition formula
 `Stacks.Duality.derivedPullbackCompIso` crossing the resulting two triangles. -/
 @[stacks 08DW "part (2) for a morphism of arbitrary affine schemes"]
-def affineSchemePullbackComparison {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (g : Y ⟶ X) :
+def affineSchemePullbackComparison {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (g : Y ⟶ X) :
     affineSchemeDerivedTilde X ⋙ Stacks.Duality.derivedPullback g ≅
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (CommRingCat.Hom.hom g.appTop)).functor ⋙
@@ -97,10 +99,10 @@ def affineSchemePullbackComparison {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] 
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (Stacks.Duality.derivedPullbackCompIso g X.isoSpec.hom) ≪≫
     Functor.isoWhiskerLeft _ (eqToIso (congrArg
-      (fun q : Y ⟶ Spec Γ(X, ⊤) => Stacks.Duality.derivedPullback q)
-      (Scheme.isoSpec_hom_naturality g).symm)) ≪≫
+      (fun q : Y ⟶ AlgebraicGeometry.Spec Γ(X, ⊤) => Stacks.Duality.derivedPullback q)
+      (AlgebraicGeometry.Scheme.isoSpec_hom_naturality g).symm)) ≪≫
     Functor.isoWhiskerLeft _
-      (Stacks.Duality.derivedPullbackCompIso Y.isoSpec.hom (Spec.map g.appTop)).symm ≪≫
+      (Stacks.Duality.derivedPullbackCompIso Y.isoSpec.hom (AlgebraicGeometry.Spec.map g.appTop)).symm ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (affinePullbackComparison Γ(X, ⊤) Γ(Y, ⊤) g.appTop) _ ≪≫
     Functor.associator _ _ _
@@ -108,3 +110,4 @@ def affineSchemePullbackComparison {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] 
 end AlgebraicGeometry
 
 end
+end Stacks

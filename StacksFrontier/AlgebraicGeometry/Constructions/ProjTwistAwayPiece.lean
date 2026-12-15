@@ -43,11 +43,11 @@ and computes this isomorphism on the global sections of [Stacks, Tag 01MP].
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistGrading twistingSheaf
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading twistGrading twistingSheaf
   degreeZeroFraction degreeZeroLocalization_twistGrading_eq)
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections (degreeZeroToGlobalSections_basicOpen)
 open Stacks.AlgebraicGeometry.ProjTwistSections (mem_twistGrading_zero)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.GradedLocalization (gradedPiece)
 open Stacks.ProjectiveCohomology (awayGrading sectionsTwistEquivAwayGrading
   coe_sectionsTwistEquivAwayGrading mem_degreeZeroLocalization_twistGrading_iff)

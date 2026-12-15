@@ -73,9 +73,10 @@ that this file introduces no definition.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w t
 
@@ -153,7 +154,7 @@ private theorem ofArrows_over_mem {C : Type u} [Category.{v} C] (J : Grothendiec
 /-- Finite local freeness is inherited by the restriction to a localized site.  This is the
 unranked companion of `AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank.over`, and it is
 the restriction half of Stacks 03DN for finite local freeness. -/
-theorem _root_.SheafOfModules.IsFiniteLocallyFreeOnSite.over {C : Type u} [Category.{v} C]
+theorem _root_.Stacks.SheafOfModules.IsFiniteLocallyFreeOnSite.over {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} {M : SheafOfModules.{w} R}
     (h : SheafOfModules.IsFiniteLocallyFreeOnSite M) (U : C) :
     SheafOfModules.IsFiniteLocallyFreeOnSite (R := R.over U) (M.over U) := by
@@ -264,3 +265,4 @@ theorem isFiniteLocallyFreeOfRank_unit :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

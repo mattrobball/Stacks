@@ -29,13 +29,15 @@ The elementwise criterion for injectivity on homology used with these results is
 `HomologicalComplex.mono_homologyMap_iff_elementwise`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.DescentLocusComparison
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
 
@@ -43,18 +45,18 @@ open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
 `a : X' ⟶ X`, an open cover `U` of `X`, and `X'` quasi-compact and separated over an affine
 scheme, there is a finite family of affine opens of `X'` covering it, each contained in the inverse
 image of a member of `U`, with affine finite intersections. -/
-theorem exists_affine_refinement {A : Type u} [CommRing A] {X X' : Scheme.{u}} (a : X' ⟶ X)
-    (f' : X' ⟶ Spec (.of A)) [QuasiCompact f'] [IsSeparated f'] {I : Type u}
+theorem exists_affine_refinement {A : Type u} [CommRing A] {X X' : AlgebraicGeometry.Scheme.{u}} (a : X' ⟶ X)
+    (f' : X' ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.QuasiCompact f'] [AlgebraicGeometry.IsSeparated f'] {I : Type u}
     (U : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) :
     ∃ (I' : Type u) (_ : Fintype I') (_ : LinearOrder I') (W : I' → X'.Opens) (π : I' → I),
-      (∀ k, W k ≤ a ⁻¹ᵁ U (π k)) ∧ (⊤ : X'.Opens) = ⨆ k, W k ∧ (∀ k, IsAffineOpen (W k)) ∧
-        ∀ (r : ℕ) (s : Fin (r + 1) → I'), IsAffineOpen (⨅ k, W (s k)) := by
+      (∀ k, W k ≤ a ⁻¹ᵁ U (π k)) ∧ (⊤ : X'.Opens) = ⨆ k, W k ∧ (∀ k, AlgebraicGeometry.IsAffineOpen (W k)) ∧
+        ∀ (r : ℕ) (s : Fin (r + 1) → I'), AlgebraicGeometry.IsAffineOpen (⨅ k, W (s k)) := by
   classical
-  have hcompact : CompactSpace ↥X' := QuasiCompact.compactSpace_of_compactSpace f'
+  have hcompact : CompactSpace ↥X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f'
   have hmem : ∀ x : X', ∃ i, a x ∈ U i := fun x =>
     TopologicalSpace.Opens.mem_iSup.1 (hU ▸ trivial : a x ∈ (⨆ i, U i : X.Opens))
   choose ι hι using hmem
-  have hV : ∀ x : X', ∃ V : X'.Opens, IsAffineOpen V ∧ x ∈ V ∧ V ≤ a ⁻¹ᵁ U (ι x) := fun x => by
+  have hV : ∀ x : X', ∃ V : X'.Opens, AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V ∧ V ≤ a ⁻¹ᵁ U (ι x) := fun x => by
     obtain ⟨_, ⟨V', hV', rfl⟩, hxV, hVle⟩ := X'.isBasis_affineOpens.exists_subset_of_mem_open
       (show x ∈ (a ⁻¹ᵁ U (ι x) : Set X') from hι x) (a ⁻¹ᵁ U (ι x)).isOpen
     exact ⟨V', hV', hxV, hVle⟩
@@ -62,7 +64,7 @@ theorem exists_affine_refinement {A : Type u} [CommRing A] {X X' : Scheme.{u}} (
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : X' => (V x : Set X'))
     (fun x => (V x).isOpen) (fun x _ => Set.mem_iUnion.2 ⟨x, hxV x⟩)
   let W : ↥t → X'.Opens := fun k => V k.val
-  have hWaff : ∀ k, IsAffineOpen (W k) := fun k => hVaff k.val
+  have hWaff : ∀ k, AlgebraicGeometry.IsAffineOpen (W k) := fun k => hVaff k.val
   refine ⟨↥t, inferInstance, linearOrderOfSTO WellOrderingRel, W, fun k => ι k.val,
     fun k => hVle k.val, ?_, hWaff, fun r s => Stacks.Cech.inter_isAffineOpen f' W hWaff s⟩
   refine le_antisymm (fun x _ => ?_) le_top
@@ -71,7 +73,7 @@ theorem exists_affine_refinement {A : Type u} [CommRing A] {X X' : Scheme.{u}} (
 
 /-- **Degree-zero cohomology of the alternating Čech complex is the module of global sections**,
 for a cover of the whole scheme. -/
-def homologyZeroLinearEquiv {B : Type u} [CommRing B] {X : Scheme.{u}} (f : X ⟶ Spec (.of B))
+def homologyZeroLinearEquiv {B : Type u} [CommRing B] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of B))
     {I : Type u} (U : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (F : X.Modules) :
     letI := Stacks.Cech.sectionsModule f F ⊤
     (Stacks.Cech.alternatingCechModuleComplex f U F).homology 0 ≃ₗ[B] Γ(F, ⊤) :=
@@ -89,3 +91,4 @@ def homologyZeroLinearEquiv {B : Type u} [CommRing B] {X : Scheme.{u}} (f : X �
 end AlgebraicGeometry.DescentLocusComparison
 
 end
+end Stacks

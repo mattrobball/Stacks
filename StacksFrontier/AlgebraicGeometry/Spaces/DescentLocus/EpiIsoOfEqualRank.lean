@@ -48,11 +48,13 @@ sheaves of `RingCat`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v u₁
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -218,3 +220,4 @@ theorem isIso_of_epi_of_isFiniteLocallyFreeOfIntRank
   exact isIso_of_reflects_iso f (_root_.SheafOfModules.toSheaf R)
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

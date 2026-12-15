@@ -64,7 +64,7 @@ for with a transparency option.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -116,7 +116,7 @@ module `𝒪_X(-D)`, and the exactness of the sequence does not depend on it. -/
 theorem divisorIdeal_shortExact :
     ∃ hz : divisorIdealMap D ≫ divisorQuotientMap D = 0,
       (ShortComplex.mk (divisorIdealMap D) (divisorQuotientMap D) hz).ShortExact :=
-  ⟨kernel.condition _, ShortComplex.shortExact_mk_kernel_ι _⟩
+  ⟨kernel.condition _, CategoryTheory.ShortComplex.shortExact_mk_kernel_ι _⟩
 
 end Stacks.IdealSheafSequence
 

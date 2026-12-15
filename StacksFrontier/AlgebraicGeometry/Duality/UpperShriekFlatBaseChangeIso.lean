@@ -40,7 +40,7 @@ compactification of `f'`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -57,9 +57,9 @@ def quasiCoherentDerivedPullbackPlusOfFlat {Z W : Scheme.{u}} (e : Z ⟶ W) [Fla
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ quasiCoherentDerivedPullback' e)
     fun K => isBoundedBelow_quasiCoherentDerivedPullback_obj_of_flat e K.obj K.property
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X' X Y' Y : FTS S} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X' X Y' Y : AlgebraicGeometry.FTS S} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
   {f : X ⟶ Y} {g : Y' ⟶ Y} [Flat g.left] (sq : IsPullback g'.left f'.left f.left g.left)
-  (c : CompactificationOf (Over.mk f.left))
+  (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **The base change map `L(g')^* ∘ f^! ≅ (f')^! ∘ Lg^*` as an isomorphism on `D^+_QCoh(𝒪_Y)`**,
 with `f^!` computed at a compactification `j` of `f` and `(f')^!` at its base change `j'`. -/
@@ -88,7 +88,7 @@ compactification `c'` of `f'`. It is the base change map `L(g')^* j^* ā ≅ (j'
 (j')^* ā' Lg^*` of the base change `j'` of `j`, followed by the comparison
 `(f')^!_{j'} ≅ (f')^!_{c'}` of [Stacks, Tag 0AA0] at `Lg^*K ∈ D^+_QCoh(𝒪_{Y'})`. -/
 @[stacks 0E9U]
-def upperShriekFlatBaseChangeIso (c' : CompactificationOf (Over.mk f'.left)) :
+def upperShriekFlatBaseChangeIso (c' : AlgebraicGeometry.CompactificationOf (Over.mk f'.left)) :
     (ObjectProperty.ι _ : quasiCoherentDerivedCategoryPlusOfModel Y.left ⥤ _) ⋙
         upperShriek f c ⋙ quasiCoherentDerivedPullback' g'.left ≅
       (ObjectProperty.ι _ : quasiCoherentDerivedCategoryPlusOfModel Y.left ⥤ _) ⋙

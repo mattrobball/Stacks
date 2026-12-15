@@ -23,15 +23,17 @@ square with étale bottom arrow as soon as the canonical comparison of Stacks 03
 * `AlgebraicGeometry.Space.isIso_smallEtaleModuleBaseChangeMap_of_isIso_comparison`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶ X) (w : g' ≫ f = f' ≫ g)
@@ -93,3 +95,4 @@ theorem isIso_smallEtaleModuleBaseChangeMap_of_isIso_comparison (sq : IsPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,9 +44,10 @@ and hence affine morphisms.
 * [Stacks Project, Tag 01KO](https://stacks.math.columbia.edu/tag/01KO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -140,3 +141,4 @@ public theorem isQuasiAffine_of_fieldExtension
 end AlgebraicGeometry
 
 end
+end Stacks

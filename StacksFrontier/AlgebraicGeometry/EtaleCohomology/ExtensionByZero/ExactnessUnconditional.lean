@@ -36,7 +36,7 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u v w w'
 
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
+attribute [local instance] Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
 attribute [local instance] AlgebraicGeometry.Etale.instIsMultiplicativeScheme
 
 namespace AlgebraicGeometry.Scheme.Etale
@@ -47,7 +47,7 @@ end AlgebraicGeometry.Scheme.Etale
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 
@@ -62,7 +62,7 @@ injective abelian sheaf on the small étale site of `X`, then `I|_U` is an injec
 sheaf on the small étale site of `U`. -/
 instance etaleRestriction_preservesInjectiveObjects :
     (etaleRestriction.{u, v} j).PreservesInjectiveObjects :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     (extensionByZeroAdj.{u, v} j)
 

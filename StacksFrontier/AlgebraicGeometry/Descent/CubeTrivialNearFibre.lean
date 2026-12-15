@@ -30,7 +30,7 @@ resulting section on the fibre is then spread over a neighbourhood by properness
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open Stacks.AlgebraicGeometry.ProperFlatGlobalSections AlgebraicGeometry.DescentLocusComparison
+open Stacks.AlgebraicGeometry.ProperFlatGlobalSections _root_.Stacks.AlgebraicGeometry.DescentLocusComparison
 
 universe u
 
@@ -46,7 +46,7 @@ theorem bijective_globalRingHom_pullback_fst_comp {K : Type u} [Field K] {X Y : 
     [IsProper g] [Flat g] [LocallyOfFinitePresentation g] [GeometricallyIntegral g] :
     Function.Bijective (Stacks.Cech.globalRingHom (pullback.fst f g ≫ f)).hom := by
   have : GeometricallyReduced (pullback.fst f g ≫ f) :=
-    geometricallyReduced_pullback_over_field f g
+    AlgebraicGeometry.geometricallyReduced_pullback_over_field f g
   have : GeometricallyIrreducible (pullback.fst f g ≫ f) :=
     GeometricallyIrreducible.comp _ _
   have : GeometricallyIntegral (pullback.fst f g ≫ f) :=
@@ -87,15 +87,15 @@ theorem exists_basicOpen_nonvanishing (H : IsPullback r q fX fY)
     (j₁ : Y ⟶ P) (hj₁r : j₁ ≫ r = fY ≫ σ) (hj₁q : j₁ ≫ q = 𝟙 Y)
     (j₂ : X ⟶ P) (hj₂r : j₂ ≫ r = 𝟙 X) (hj₂q : j₂ ≫ q = fX ≫ τ)
     (L : P.Modules) [Stacks.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property L]
-    (e₁ : (Scheme.Modules.pullback j₁).obj L ≅ Scheme.unitModule Y)
-    (e₂ : (Scheme.Modules.pullback j₂).obj L ≅ Scheme.unitModule X)
+    (e₁ : (Scheme.Modules.pullback j₁).obj L ≅ AlgebraicGeometry.Scheme.unitModule Y)
+    (e₂ : (Scheme.Modules.pullback j₂).obj L ≅ AlgebraicGeometry.Scheme.unitModule X)
     (U₀ : X.Opens) (hU₀ : IsAffineOpen U₀) (hσU₀ : σ ⁻¹ᵁ U₀ = ⊤)
     (V₀ : Y.Opens) (hV₀ : IsAffineOpen V₀) (hτV₀ : τ ⁻¹ᵁ V₀ = ⊤)
     (p : Ideal A) [p.IsPrime] {P' : Scheme.{u}} {g' : P' ⟶ P}
     {π' : P' ⟶ Spec (.of p.ResidueField)}
     (hsq' : IsPullback g' π' (r ≫ fX)
       (Spec.map (CommRingCat.ofHom (algebraMap A p.ResidueField))))
-    (e' : Nonempty ((Scheme.Modules.pullback g').obj L ≅ Scheme.unitModule P')) :
+    (e' : Nonempty ((Scheme.Modules.pullback g').obj L ≅ AlgebraicGeometry.Scheme.unitModule P')) :
     ∃ a : A, a ∉ p ∧ ∃ s : Γ(L, ⊤), ∀ x : P,
       (r ≫ fX).base x ∈ PrimeSpectrum.basicOpen a → x ∈ Stacks.Ample.nonvanishingLocus L s := by
   classical
@@ -109,7 +109,7 @@ theorem exists_basicOpen_nonvanishing (H : IsPullback r q fX fY)
   have : L.IsFinitePresentation :=
     Stacks.SheafOfModules.isFinitePresentation_of_isInvertible_ringedSpace P.toRingedSpace L
       inferInstance
-  have hL : IsFlatOver (r ≫ fX).toLRSHom.toShHom L := isFlatOver_of_isInvertible (r ≫ fX) L
+  have hL : AlgebraicGeometry.IsFlatOver (r ≫ fX).toLRSHom.toShHom L := isFlatOver_of_isInvertible (r ≫ fX) L
   -- covers adapted to the sections
   obtain ⟨I, _, _, U', hU', hUaff', haffU', a₀, rfl⟩ :=
     exists_finiteAffineCover_with_affine fX U₀ hU₀
@@ -136,15 +136,15 @@ theorem exists_basicOpen_nonvanishing (H : IsPullback r q fX fY)
     IsPullback.of_right (by rw [← hq₀, hsqX.w]; exact hbig) hr₀.symm H.flip
   have hsqP : IsPullback gP (r₀ ≫ fX₀) (r ≫ fX) sp := hA.paste_vert hsqX
   -- sections and faces on the fibres
-  set σ₀ : Spec (.of κ) ⟶ pullback fX sp := pullback.lift (sp ≫ σ) (𝟙 _)
+  set σ₀ : Spec (.of κ) ⟶ Limits.pullback fX sp := pullback.lift (sp ≫ σ) (𝟙 _)
     (by rw [Category.assoc, hσ, Category.comp_id, Category.id_comp])
   have hσ₀ : σ₀ ≫ fX₀ = 𝟙 _ := pullback.lift_snd _ _ _
   have hσ₀g : σ₀ ≫ gX = sp ≫ σ := pullback.lift_fst _ _ _
-  set τ₀ : Spec (.of κ) ⟶ pullback fY sp := pullback.lift (sp ≫ τ) (𝟙 _)
+  set τ₀ : Spec (.of κ) ⟶ Limits.pullback fY sp := pullback.lift (sp ≫ τ) (𝟙 _)
     (by rw [Category.assoc, hτ, Category.comp_id, Category.id_comp])
   have hτ₀ : τ₀ ≫ fY₀ = 𝟙 _ := pullback.lift_snd _ _ _
   have hτ₀g : τ₀ ≫ gY = sp ≫ τ := pullback.lift_fst _ _ _
-  set j₁₀ : pullback fY sp ⟶ pullback fX₀ fY₀ := pullback.lift (fY₀ ≫ σ₀) (𝟙 _)
+  set j₁₀ : Limits.pullback fY sp ⟶ Limits.pullback fX₀ fY₀ := pullback.lift (fY₀ ≫ σ₀) (𝟙 _)
     (by rw [Category.assoc, hσ₀, Category.comp_id, Category.id_comp])
   have hj₁₀r : j₁₀ ≫ r₀ = fY₀ ≫ σ₀ := pullback.lift_fst _ _ _
   have hj₁₀q : j₁₀ ≫ q₀ = 𝟙 _ := pullback.lift_snd _ _ _
@@ -153,7 +153,7 @@ theorem exists_basicOpen_nonvanishing (H : IsPullback r q fX fY)
     · rw [Category.assoc, Category.assoc, ← hr₀, reassoc_of% hj₁₀r, hσ₀g, hj₁r,
         reassoc_of% hsqY.w]
     · rw [Category.assoc, Category.assoc, ← hq₀, reassoc_of% hj₁₀q, hj₁q, Category.comp_id]
-  set j₂₀ : pullback fX sp ⟶ pullback fX₀ fY₀ := pullback.lift (𝟙 _) (fX₀ ≫ τ₀)
+  set j₂₀ : Limits.pullback fX sp ⟶ Limits.pullback fX₀ fY₀ := pullback.lift (𝟙 _) (fX₀ ≫ τ₀)
     (by rw [Category.assoc, hτ₀, Category.comp_id, Category.id_comp])
   have hj₂₀r : j₂₀ ≫ r₀ = 𝟙 _ := pullback.lift_fst _ _ _
   have hj₂₀q : j₂₀ ≫ q₀ = fX₀ ≫ τ₀ := pullback.lift_snd _ _ _
@@ -170,12 +170,12 @@ theorem exists_basicOpen_nonvanishing (H : IsPullback r q fX fY)
   have hΓP₀ : Function.Bijective (Stacks.Cech.globalRingHom (r₀ ≫ fX₀)).hom :=
     bijective_globalRingHom_pullback_fst_comp fX₀ fY₀
   -- the triviality on the fibre, transported to this presentation of it
-  set i : pullback fX₀ fY₀ ⟶ P' := hsq'.lift gP (r₀ ≫ fX₀) hsqP.w
+  set i : Limits.pullback fX₀ fY₀ ⟶ P' := hsq'.lift gP (r₀ ≫ fX₀) hsqP.w
   have hi : i ≫ g' = gP := hsq'.lift_fst _ _ _
-  let e₀ : (Scheme.Modules.pullback gP).obj L ≅ Scheme.unitModule (pullback fX₀ fY₀) :=
+  let e₀ : (Scheme.Modules.pullback gP).obj L ≅ AlgebraicGeometry.Scheme.unitModule (Limits.pullback fX₀ fY₀) :=
     ((Scheme.Modules.pullbackCongr hi).app L).symm ≪≫
       ((Scheme.Modules.pullbackComp i g').app L).symm ≪≫
-      (Scheme.Modules.pullback i).mapIso e' ≪≫ Scheme.Modules.pullbackUnitIso i
+      (Scheme.Modules.pullback i).mapIso e' ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackUnitIso i
   -- a global section nonzero on the fibre
   obtain ⟨s, hs⟩ := exists_section_pullback_ne_zero H σ τ hσ hτ j₁ hj₁r hj₁q j₂ hj₂r hj₂q L hL
     e₁ e₂ U' hU' hUaff' haffU' V' hV' hVaff' haffV' a₀ hσU₀ b₀ hτV₀ p hsqX hsqY hsqP H₀ rfl

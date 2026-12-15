@@ -45,7 +45,7 @@ namespace Stacks.SheafOfModules.DerivedTensorProduct
 
 open AlgebraicGeometry.RingedSite
 
-variable {X : RingedSite.{u', v', u}}
+variable {X : AlgebraicGeometry.RingedSite.{u', v', u}}
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -80,43 +80,43 @@ end Stacks.SheafOfModules.DerivedTensorProduct
 
 namespace Deformation.ComplexLift
 
-open AlgebraicGeometry.RingedSite Stacks.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.RingedSite Stacks.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 variable [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable {O : Sheaf J CommRingCat.{u}}
-variable [HasDerivedCategory.{d} (Modules.{u', v', u} (ringedSiteOf J O))]
+variable [HasDerivedCategory.{d} (Modules.{u', v', u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O))]
 
 /-- The derived category of `Modules (ringedSiteOf J O)`, as a derived category of
 `SheafOfModules (ringSheaf O)`; the two categories are equal by
 `Deformation.ComplexLift.modules_ringedSiteOf`. -/
-abbrev hasDerivedCategoryRingSheafOf :
+abbrev _root_.Stacks.Deformation.ComplexLift.hasDerivedCategoryRingSheafOf :
     HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :=
-  inferInstanceAs (HasDerivedCategory.{d} (Modules.{u', v', u} (ringedSiteOf J O)))
+  inferInstanceAs (HasDerivedCategory.{d} (Modules.{u', v', u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O)))
 
-attribute [local instance] hasDerivedCategoryRingSheafOf
+attribute [local instance] Stacks.Deformation.ComplexLift.hasDerivedCategoryRingSheafOf
 
 variable
-  [(Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', u, u, u} (ringedSiteOf J O).O).Additive]
+  [(Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', u, u, u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O).O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u', v', u, u, u}
-    (ringedSiteOf J O).O).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules.{u', v', u} (ringedSiteOf J O)) ℤ),
+    (Stacks.Deformation.ComplexLift.ringedSiteOf J O).O).obj M).Additive]
+  [∀ (K L : CochainComplex (Modules.{u', v', u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O)) ℤ),
     HomologicalComplex.HasMapBifunctor K L
-      (Stacks.SheafOfModules.Tensor.sheafTensor (ringedSiteOf J O).O) (ComplexShape.up ℤ)]
+      (Stacks.SheafOfModules.Tensor.sheafTensor (Stacks.Deformation.ComplexLift.ringedSiteOf J O).O) (ComplexShape.up ℤ)]
 
 /-- The partial functor `- ⊗^L_O M[0]` of a derived tensor product of the ringed site `(C, O)` is
 isomorphic to the derived tensor product `- ⊗_O^L M` built from flat resolutions. -/
-def singleTensorIsoDerivedTensorRight
-    (T : DerivedTensorProduct.{u', v', u, d} (ringedSiteOf J O))
+def _root_.Stacks.Deformation.ComplexLift.singleTensorIsoDerivedTensorRight
+    (T : DerivedTensorProduct.{u', v', u, d} (Stacks.Deformation.ComplexLift.ringedSiteOf J O))
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     T.tensor.flip.obj (DerivedCategory.Q.obj
         ((CochainComplex.singleFunctor
-          (Modules.{u', v', u} (ringedSiteOf J O)) 0).obj M)) ≅
-      derivedTensorRight.{d} M :=
-  T.singleTensorIsoOfLeftDerived M (derivedTensorRight.{d} M)
-    (derivedTensorRightCounit.{d} M)
-    (isLeftDerivedFunctor_derivedTensorRightCounit.{d} M)
+          (Modules.{u', v', u} (Stacks.Deformation.ComplexLift.ringedSiteOf J O)) 0).obj M)) ≅
+      Stacks.Deformation.ComplexLift.derivedTensorRight.{d} M :=
+  T.singleTensorIsoOfLeftDerived M (Stacks.Deformation.ComplexLift.derivedTensorRight.{d} M)
+    (Stacks.Deformation.ComplexLift.derivedTensorRightCounit.{d} M)
+    (Stacks.Deformation.ComplexLift.isLeftDerivedFunctor_derivedTensorRightCounit.{d} M)
 
 end Deformation.ComplexLift
 

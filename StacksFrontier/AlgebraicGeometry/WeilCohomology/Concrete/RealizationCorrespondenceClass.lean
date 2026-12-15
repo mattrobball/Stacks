@@ -53,22 +53,22 @@ variable {k : Type u} [Field k] {F : Type w} [Field F] [CharZero F] (W : WeilDat
 codimension `c`. -/
 def corrClassInt (X Y : (SmoothProjectiveScheme k).FullSubcategory) (e r c : ℤ) :
     chowGroup (fieldChowSituation k) (pullback.fst X.obj.hom Y.obj.hom ≫ X.obj.hom) (e - r) →+
-      W.H (prod X Y) :=
-  (W.cycleClassRing (prod X Y) c).comp (chowGroupToCodimension (prod X Y).obj.hom (e - r) c)
+      W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y) :=
+  (W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod X Y) c).comp (chowGroupToCodimension (WeilCohomology.SmoothProjectiveScheme.prod X Y).obj.hom (e - r) c)
 
 omit [CharZero F] in
 /-- The cycle class `γ(α)` of an integral class `α` read in codimension `c` lies in
 `H^{2c}(X × Y)`. -/
 theorem corrClassInt_mem (X Y : (SmoothProjectiveScheme k).FullSubcategory) (e r c : ℤ)
     (α : chowGroup (fieldChowSituation k) (pullback.fst X.obj.hom Y.obj.hom ≫ X.obj.hom) (e - r)) :
-    W.corrClassInt X Y e r c α ∈ W.grade (prod X Y) (2 * c) :=
+    W.corrClassInt X Y e r c α ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * c) :=
   W.cycleClassRing_mem _ _ _
 
 /-- **The cohomology class of a rational correspondence** `t ∈ Corrʳ(X, Y) = CH_{e-r}(X × Y) ⊗ ℚ`
 (`Y` of dimension `e`), read in codimension `c`: `q ⊗ α ↦ q · γ(α)` in `H^{2c}(X × Y)`, the class
 `α` of dimension `e - r` being read in `CH^c(X × Y)` (`chowGroupToCodimension`). -/
 def corrClass (X Y : (SmoothProjectiveScheme k).FullSubcategory) (e r c : ℤ) :
-    Correspondence (fieldChowSituation k) X.obj.hom Y.obj.hom e r →+ W.H (prod X Y) :=
+    Correspondence (fieldChowSituation k) X.obj.hom Y.obj.hom e r →+ W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y) :=
   (TensorProduct.lift (R := ℤ) (LinearMap.mk₂ ℤ
     (fun (q : ℚ) α ↦ (q : F) • W.corrClassInt X Y e r c α)
     (fun q q' α ↦ by rw [Rat.cast_add, add_smul]) (fun n q α ↦ by
@@ -87,7 +87,7 @@ theorem corrClass_tmul (X Y : (SmoothProjectiveScheme k).FullSubcategory) (e r c
 `H^{2c}(X × Y)`. -/
 theorem corrClass_mem (X Y : (SmoothProjectiveScheme k).FullSubcategory) (e r c : ℤ)
     (t : Correspondence (fieldChowSituation k) X.obj.hom Y.obj.hom e r) :
-    W.corrClass X Y e r c t ∈ W.grade (prod X Y) (2 * c) := by
+    W.corrClass X Y e r c t ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * c) := by
   induction t using TensorProduct.inductionOn with
   | tmul q α => exact Submodule.smul_mem _ _ (W.corrClassInt_mem _ _ _ _ _ _)
   | add t t' h h' => rw [map_add]; exact Submodule.add_mem _ h h'
@@ -130,8 +130,8 @@ private theorem pull_cycleClassRing_chowGroupToCodimension_flat {F : Type w} [Fi
     {W : WeilData k F} (hCa : W.CycleClassPullback)
     {P Q : (SmoothProjectiveScheme k).FullSubcategory} (f : P ⟶ Q)
     (hfl : Flat f.hom.left) {d e t : ℕ}
-    (hP : RelativeDimension P.obj.hom d) (hQ : RelativeDimension Q.obj.hom e)
-    (ht : RelativeDimension f.hom.left t) (htd : t + e = d) (m c : ℤ) (hm : m = e - c)
+    (hP : AlgebraicGeometry.RelativeDimension P.obj.hom d) (hQ : AlgebraicGeometry.RelativeDimension Q.obj.hom e)
+    (ht : AlgebraicGeometry.RelativeDimension f.hom.left t) (htd : t + e = d) (m c : ℤ) (hm : m = e - c)
     (x : chowGroup (fieldChowSituation k) Q.obj.hom m) :
     W.pull f (W.cycleClassRing Q c (chowGroupToCodimension Q.obj.hom m c x)) =
       W.cycleClassRing P c (chowGroupToCodimension P.obj.hom (m + t) c
@@ -150,18 +150,18 @@ theorem traceProj_corrClassInt_compositionInt (hA : W.PoincareDuality)
     (α : chowGroup (fieldChowSituation k) (pullback.fst X.obj.hom Y.obj.hom ≫ X.obj.hom)
       ((e : ℤ) - 0))
     (β : chowGroup (fieldChowSituation k) (pullback.fst Y.obj.hom Z.obj.hom ≫ Y.obj.hom)
-      ((f : ℤ) - 0)) (v : W.H (prod X Z)) :
-    W.traceProj (prod X Z) (d + f) (isNonemptyEquidimensional_prod hX hZ)
+      ((f : ℤ) - 0)) (v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Z)) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Z) (d + f) (isNonemptyEquidimensional_prod hX hZ)
         (W.corrClassInt X Z f (0 + 0) d
           (compositionInt k X.obj.hom Y.obj.hom Z.obj.hom (canonicalDiagonalClassFamily k)
             hX.relativeDimension hY.relativeDimension hZ.relativeDimension 0 0 α β) * v) =
-      W.traceProj (prod (prod X Y) Z) (d + e + f)
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (d + e + f)
         (isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hY) hZ)
-        (W.pull (fst (prod X Y) Z) (W.corrClassInt X Y e 0 d α) *
+        (W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (W.corrClassInt X Y e 0 d α) *
           W.pull (prodPr₂₃ X Y Z) (W.corrClassInt Y Z f 0 e β) * W.pull (prodPr₁₃ X Y Z) v) := by
   have hT := isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hY) hZ
   have hR := isNonemptyEquidimensional_prod hX hZ
-  have hN : RelativeDimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom) (f + (e + d)) :=
+  have hN : AlgebraicGeometry.RelativeDimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom) (f + (e + d)) :=
     relativeDimension_tripleBase k _ _ _ hX.relativeDimension hY.relativeDimension
       hZ.relativeDimension
   set μ := compositionCycle k X.obj.hom Y.obj.hom Z.obj.hom (canonicalDiagonalClassFamily k)
@@ -169,11 +169,11 @@ theorem traceProj_corrClassInt_compositionInt (hA : W.PoincareDuality)
   have e1 : W.corrClassInt X Z f (0 + 0) d
       (compositionInt k X.obj.hom Y.obj.hom Z.obj.hom (canonicalDiagonalClassFamily k)
         hX.relativeDimension hY.relativeDimension hZ.relativeDimension 0 0 α β) =
-      W.cycleClassRing (prod X Z) d (equidimensionalPushforward (prodPr₁₃ X Y Z) (d + e + f)
+      W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod X Z) d (equidimensionalPushforward (prodPr₁₃ X Y Z) (d + e + f)
         (d + f) (d + e) d (by push_cast; ring)
         (chowGroupToCodimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom) ((f : ℤ) - (0 + 0))
           (d + e) μ)) :=
-    congrArg (W.cycleClassRing (prod X Z) d)
+    congrArg (W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod X Z) d)
       (chowGroupToCodimension_properChowPushforward hT.relativeDimension (prodPr₁₃ X Y Z) _ _ _
         (by push_cast; ring) (by push_cast; ring) μ)
   have hpush := traceProj_mul_cycleClassRing_pushforward hA.perfectPairing hC.pushforward
@@ -182,7 +182,7 @@ theorem traceProj_corrClassInt_compositionInt (hA : W.PoincareDuality)
       (d + e) μ) v
   have e2 : chowGroupToCodimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom)
       ((f : ℤ) - (0 + 0)) (d + e) μ =
-      codimensionIntersectionProduct k (prod (prod X Y) Z).obj.hom d e
+      codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z).obj.hom d e
         (chowGroupToCodimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom) ((e : ℤ) - 0 + f) d
           (flatPullbackChow (fieldChowSituation k) (tripleBase X.obj.hom Y.obj.hom Z.obj.hom)
     (prodBase X.obj.hom Y.obj.hom) (pr₁₂ X.obj.hom Y.obj.hom Z.obj.hom)
@@ -196,21 +196,21 @@ theorem traceProj_corrClassInt_compositionInt (hA : W.PoincareDuality)
     refine (chowGroupToCodimension_chowGroupDegreeEquiv _ _ _ _ _).trans ?_
     exact chowGroupToCodimension_selfIntersectionProduct _ hN _ _ d e
       (by push_cast; ring) (by push_cast; ring) _ _
-  have hP : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) :=
+  have hP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) :=
     (isNonemptyEquidimensional_prod hX hY).relativeDimension
-  have hQ : RelativeDimension (prodBase Y.obj.hom Z.obj.hom) (e + f) :=
+  have hQ : AlgebraicGeometry.RelativeDimension (prodBase Y.obj.hom Z.obj.hom) (e + f) :=
     (isNonemptyEquidimensional_prod hY hZ).relativeDimension
-  have hT' : RelativeDimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom) (d + e + f) :=
+  have hT' : AlgebraicGeometry.RelativeDimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom) (d + e + f) :=
     hT.relativeDimension
-  have key : W.cycleClassRing (prod (prod X Y) Z) (d + e)
+  have key : W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (d + e)
       (chowGroupToCodimension (tripleBase X.obj.hom Y.obj.hom Z.obj.hom) ((f : ℤ) - (0 + 0))
         (d + e) μ) =
-      W.pull (fst (prod X Y) Z) (W.corrClassInt X Y e 0 d α) *
+      W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (W.corrClassInt X Y e 0 d α) *
         W.pull (prodPr₂₃ X Y Z) (W.corrClassInt Y Z f 0 e β) := by
     rw [e2]
-    refine (cycleClassRing_mul hC.mul (prod (prod X Y) Z) d e _ _).trans ?_
+    refine (cycleClassRing_mul hC.mul (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) d e _ _).trans ?_
     exact congrArg₂ (· * ·)
-      (pull_cycleClassRing_chowGroupToCodimension_flat hC.pullback (fst (prod X Y) Z)
+      (pull_cycleClassRing_chowGroupToCodimension_flat hC.pullback (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z)
         (inferInstanceAs (Flat (pr₁₂ X.obj.hom Y.obj.hom Z.obj.hom))) hT' hP
         (relativeDimension_pr₁₂ k _ _ _ hZ.relativeDimension) (by ring) ((e : ℤ) - 0) d
         (by push_cast; ring) α).symm
@@ -218,11 +218,11 @@ theorem traceProj_corrClassInt_compositionInt (hA : W.PoincareDuality)
         (inferInstanceAs (Flat (pr₂₃ X.obj.hom Y.obj.hom Z.obj.hom))) hT' hQ
         (relativeDimension_pr₂₃ k _ _ _ hX.relativeDimension) (by ring) ((f : ℤ) - 0) e
         (by push_cast; ring) β).symm
-  have hAB : W.pull (fst (prod X Y) Z) (W.corrClassInt X Y e 0 d α) *
+  have hAB : W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (W.corrClassInt X Y e 0 d α) *
       W.pull (prodPr₂₃ X Y Z) (W.corrClassInt Y Z f 0 e β) ∈
-      W.grade (prod (prod X Y) Z) (2 * ((d : ℤ) + e)) := by
+      W.grade (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (2 * ((d : ℤ) + e)) := by
     have := SetLike.GradedMul.mul_mem
-      (W.pull_grade (fst (prod X Y) Z) _ _ (W.corrClassInt_mem X Y e 0 d α))
+      (W.pull_grade (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) _ _ (W.corrClassInt_mem X Y e 0 d α))
       (W.pull_grade (prodPr₂₃ X Y Z) _ _ (W.corrClassInt_mem Y Z f 0 e β))
     rwa [show (2 : ℤ) * d + 2 * e = 2 * (d + e) by ring] at this
   rw [mul_comm_of_mem_grade_two_mul (W.corrClassInt_mem _ _ _ _ _ _), e1, hpush, key,
@@ -238,14 +238,14 @@ theorem traceProj_corrClass_composition (hA : W.PoincareDuality)
     {d e f : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
     (hZ : IsNonemptyEquidimensional Z f)
     (c : Correspondence (fieldChowSituation k) X.obj.hom Y.obj.hom e 0)
-    (c' : Correspondence (fieldChowSituation k) Y.obj.hom Z.obj.hom f 0) (v : W.H (prod X Z)) :
-    W.traceProj (prod X Z) (d + f) (isNonemptyEquidimensional_prod hX hZ)
+    (c' : Correspondence (fieldChowSituation k) Y.obj.hom Z.obj.hom f 0) (v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Z)) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Z) (d + f) (isNonemptyEquidimensional_prod hX hZ)
         (W.corrClass X Z f (0 + 0) d
           (composition k X.obj.hom Y.obj.hom Z.obj.hom (canonicalDiagonalClassFamily k)
             hX.relativeDimension hY.relativeDimension hZ.relativeDimension 0 0 c c') * v) =
-      W.traceProj (prod (prod X Y) Z) (d + e + f)
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (d + e + f)
         (isNonemptyEquidimensional_prod (isNonemptyEquidimensional_prod hX hY) hZ)
-        (W.pull (fst (prod X Y) Z) (W.corrClass X Y e 0 d c) *
+        (W.pull (fst (WeilCohomology.SmoothProjectiveScheme.prod X Y) Z) (W.corrClass X Y e 0 d c) *
           W.pull (prodPr₂₃ X Y Z) (W.corrClass Y Z f 0 e c') * W.pull (prodPr₁₃ X Y Z) v) := by
   induction c using TensorProduct.inductionOn with
   | add c₁ c₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, add_mul, h₁, h₂]
@@ -264,23 +264,23 @@ satisfies `∫_{X × Y} γ([Γ]) ∪ v = ∫_T Γ^*v`. -/
 theorem traceProj_corrClass_closedSubscheme (hA : W.PoincareDuality) (hB : W.Kunneth)
     (hC : W.CycleClassAxiom hA.perfectPairing) {X Y T : (SmoothProjectiveScheme k).FullSubcategory}
     {d e : ℕ} (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hT : IsNonemptyEquidimensional T e) (Γ : T ⟶ prod X Y) [IsClosedImmersion Γ.hom.left]
-    (v : W.H (prod X Y)) :
-    W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+    (hT : IsNonemptyEquidimensional T e) (Γ : T ⟶ WeilCohomology.SmoothProjectiveScheme.prod X Y) [IsClosedImmersion Γ.hom.left]
+    (v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) :
+    W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
         (W.corrClass X Y e 0 d ((1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk
-          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (prod X Y).obj.hom Γ.hom.left
+          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod X Y).obj.hom Γ.hom.left
             ((e : ℤ) - 0))) * v) =
       W.traceProj T e hT (W.pull Γ v) := by
   have hXY := isNonemptyEquidimensional_prod hX hY
-  have hΓ : RelativeDimension (Γ.hom.left ≫ (prod X Y).obj.hom) e :=
+  have hΓ : AlgebraicGeometry.RelativeDimension (Γ.hom.left ≫ (WeilCohomology.SmoothProjectiveScheme.prod X Y).obj.hom) e :=
     relativeDimension_of_eq (Over.w Γ.hom).symm hT.relativeDimension
   have hcl : W.corrClass X Y e 0 d ((1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk
-      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (prod X Y).obj.hom Γ.hom.left
+      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod X Y).obj.hom Γ.hom.left
         ((e : ℤ) - 0))) =
       (W.twCoord _ (2 * (d : ℤ)) d (W.pushforward hA.perfectPairing Γ hT hXY 0 0 (2 * d) d
-        (by push_cast; ring) (by push_cast; ring) (W.unitTw T 0 0 rfl)) : W.H (prod X Y)) := by
+        (by push_cast; ring) (by push_cast; ring) (W.unitTw T 0 0 rfl)) : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) := by
     rw [corrClass_tmul, Rat.cast_one, one_smul]
-    change W.cycleClassRing (prod X Y) d (chowGroupToCodimension (prod X Y).obj.hom ((e : ℤ) - 0) d
+    change W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod X Y) d (chowGroupToCodimension (WeilCohomology.SmoothProjectiveScheme.prod X Y).obj.hom ((e : ℤ) - 0) d
       (QuotientAddGroup.mk _)) = _
     rw [chowGroupToCodimension_mk_cycleAssociatedToClosedSubscheme _ _ hΓ _ _ (sub_zero _),
       cycleClassRing_apply, W.cycleClass_closedSubschemeClass_eq_pushforward_one hA hB hC Γ hT hXY
@@ -315,7 +315,7 @@ theorem corrClassInt_tensorInt (hA : W.PoincareDuality)
       ((e : ℤ) - 0))
     (β : chowGroup (fieldChowSituation k) (pullback.fst X'.obj.hom Y'.obj.hom ≫ X'.obj.hom)
       ((e' : ℤ) - 0)) :
-    W.corrClassInt (prod X X') (prod Y Y') ((e + e' : ℕ) : ℤ) (0 + 0) ((d + d' : ℕ) : ℤ)
+    W.corrClassInt (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') ((e + e' : ℕ) : ℤ) (0 + 0) ((d + d' : ℕ) : ℤ)
         (tensorInt k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k)
           hX.relativeDimension hX'.relativeDimension hY.relativeDimension hY'.relativeDimension
           0 0 α β) =
@@ -323,22 +323,22 @@ theorem corrClassInt_tensorInt (hA : W.PoincareDuality)
         W.pull (prodTensorPr₂₄ X X' Y Y') (W.corrClassInt X' Y' e' 0 d' β) := by
   have hN := relativeDimension_tensorBase k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom
     hX.relativeDimension hX'.relativeDimension hY.relativeDimension hY'.relativeDimension
-  have hD : RelativeDimension (tensorBase X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom)
+  have hD : AlgebraicGeometry.RelativeDimension (tensorBase X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom)
       ((e' + d') + (d + e)) := by
     rw [show (e' + d') + (d + e) = (e' + e) + (d' + d) by ring]; exact hN
-  have hD' : RelativeDimension (tensorBase X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom)
+  have hD' : AlgebraicGeometry.RelativeDimension (tensorBase X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom)
       ((e + d) + (d' + e')) := by
     rw [show (e + d) + (d' + e') = (e' + e) + (d' + d) by ring]; exact hN
-  have hP : RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) :=
+  have hP : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom Y.obj.hom) (d + e) :=
     (isNonemptyEquidimensional_prod hX hY).relativeDimension
-  have hP' : RelativeDimension (prodBase X'.obj.hom Y'.obj.hom) (d' + e') :=
+  have hP' : AlgebraicGeometry.RelativeDimension (prodBase X'.obj.hom Y'.obj.hom) (d' + e') :=
     (isNonemptyEquidimensional_prod hX' hY').relativeDimension
-  have e2 : chowGroupToCodimension (prod (prod X X') (prod Y Y')).obj.hom
+  have e2 : chowGroupToCodimension (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y')).obj.hom
       (((e + e' : ℕ) : ℤ) - (0 + 0)) ((d : ℤ) + d')
       (tensorInt k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k)
           hX.relativeDimension hX'.relativeDimension hY.relativeDimension hY'.relativeDimension
           0 0 α β) =
-      codimensionIntersectionProduct k (prod (prod X X') (prod Y Y')).obj.hom d d'
+      codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y')).obj.hom d d'
         (chowGroupToCodimension (tensorBase X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom)
           ((e : ℤ) - 0 + ((e' + d' : ℕ) : ℤ)) d
           (flatPullbackChow (fieldChowSituation k)
@@ -362,13 +362,13 @@ theorem corrClassInt_tensorInt (hA : W.PoincareDuality)
       (tensorBase X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom) _ _ _).trans ?_
     exact chowGroupToCodimension_selfIntersectionProduct _ hN _ _ d d'
       (by push_cast; ring) (by push_cast; ring) _ _
-  refine (cycleClassRing_chowGroupToCodimension_congr (prod (prod X X') (prod Y Y')) _
+  refine (cycleClassRing_chowGroupToCodimension_congr (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) _
     (by push_cast; rfl : ((d + d' : ℕ) : ℤ) = (d : ℤ) + d')
     (tensorInt k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k)
       hX.relativeDimension hX'.relativeDimension hY.relativeDimension hY'.relativeDimension
       0 0 α β)).trans ?_
   refine (congrArg (W.cycleClassRing _ _) e2).trans ?_
-  refine (cycleClassRing_mul hC.mul (prod (prod X X') (prod Y Y')) d d' _ _).trans ?_
+  refine (cycleClassRing_mul hC.mul (WeilCohomology.SmoothProjectiveScheme.prod (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y')) d d' _ _).trans ?_
   exact congrArg₂ (· * ·)
     (pull_cycleClassRing_chowGroupToCodimension_flat hC.pullback (prodTensorPr₁₃ X X' Y Y')
       (inferInstanceAs (Flat (tensorPr₁₃ X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom))) hD hP
@@ -388,7 +388,7 @@ theorem corrClass_tensorBlock (hA : W.PoincareDuality)
     (hY : IsNonemptyEquidimensional Y e) (hY' : IsNonemptyEquidimensional Y' e')
     (c : Correspondence (fieldChowSituation k) X.obj.hom Y.obj.hom e 0)
     (c' : Correspondence (fieldChowSituation k) X'.obj.hom Y'.obj.hom e' 0) :
-    W.corrClass (prod X X') (prod Y Y') ((e + e' : ℕ) : ℤ) (0 + 0) ((d + d' : ℕ) : ℤ)
+    W.corrClass (WeilCohomology.SmoothProjectiveScheme.prod X X') (WeilCohomology.SmoothProjectiveScheme.prod Y Y') ((e + e' : ℕ) : ℤ) (0 + 0) ((d + d' : ℕ) : ℤ)
         (tensorBlock k X.obj.hom X'.obj.hom Y.obj.hom Y'.obj.hom (canonicalDiagonalClassFamily k)
           hX.relativeDimension hX'.relativeDimension hY.relativeDimension hY'.relativeDimension
           0 0 c c') =

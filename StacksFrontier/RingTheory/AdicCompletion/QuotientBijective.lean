@@ -14,7 +14,9 @@ with the extension of `I`; this packages it as bijectivity of `Ideal.quotientMap
 
 @[expose] public section
 
+namespace Stacks
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- Completion induces an isomorphism on the quotient by a finitely generated ideal. -/
 theorem quotientMap_bijective {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG) :
@@ -32,3 +34,4 @@ theorem quotientMap_bijective {R : Type*} [CommRing R] (I : Ideal R) (hI : I.FG)
     fun y => ⟨E y, E.injective (he _)⟩⟩
 
 end AdicCompletion
+end Stacks

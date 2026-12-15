@@ -78,7 +78,7 @@ monoidal unit is the sheafification of the latter, and this is the counit of the
 adjunction there, which is an isomorphism because sheaves of modules are reflective in presheaves
 of modules. -/
 def unitComparison : 𝟙_ X.Modules ≅ unitModule X :=
-  _root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
+  AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X)
 
 /-- **The section `1` of the free rank-one sheaf of modules.** Its sections over `⊤` are the

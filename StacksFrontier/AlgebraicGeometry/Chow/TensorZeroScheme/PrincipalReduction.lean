@@ -131,12 +131,12 @@ structure PrincipalSquare (C : Stacks.Chow.ChowSituation.{u}) {X : Scheme.{u}} (
   g_relativeDimension : letI : LocallyOfFiniteType g := g_locallyOfFiniteType
     AlgebraicGeometry.RelativeDimension g 1
   /-- **Tag 0F99(3)**: the global section `s'` of `𝒪_{X'}` whose zero scheme is `D'`. -/
-  s' : Γ(Scheme.unitModule X', ⊤)
+  s' : Γ(AlgebraicGeometry.Scheme.unitModule X', ⊤)
   /-- The left-hand vertical map `p : D' ⟶ D`. -/
-  p : (Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') s').subscheme ⟶
+  p : (Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') s').subscheme ⟶
     (Stacks.Divisors.zeroScheme X L s).subscheme
   /-- The square commutes: `i' ≫ g = p ≫ i`. -/
-  comm : (Stacks.Divisors.zeroScheme X' (Scheme.unitModule X') s').subschemeι ≫ g =
+  comm : (Stacks.Divisors.zeroScheme X' (AlgebraicGeometry.Scheme.unitModule X') s').subschemeι ≫ g =
     p ≫ (Stacks.Divisors.zeroScheme X L s).subschemeι
   /-- **Tag 0F99(1)**: `p` is locally of finite type. -/
   p_locallyOfFiniteType : LocallyOfFiniteType p
@@ -176,7 +176,7 @@ instance : AlgebraicGeometry.Flat R.p := R.p_flat
 /-- The closed subscheme `D' ⊆ X'`: the zero scheme of the global section `s'` of `𝒪_{X'}` of
 clause (3). -/
 abbrev branch : R.X'.IdealSheafData :=
-  Stacks.Divisors.zeroScheme R.X' (Scheme.unitModule R.X') R.s'
+  Stacks.Divisors.zeroScheme R.X' (AlgebraicGeometry.Scheme.unitModule R.X') R.s'
 
 /-- The structure morphism of `D'` over the base situation of chapter 42, taken along
 `i' ≫ g`. -/
@@ -210,7 +210,7 @@ def flatPullbackAmbient (k : ℤ) :
 def gysinBranch (k : ℤ) :
     Stacks.Chow.chowGroup C (R.g ≫ sX) (k + 1) →+
       Stacks.Chow.chowGroup C R.branchStructureMorphism k :=
-  Stacks.Chow.gysinChowOfInvertible C (R.g ≫ sX) k (Scheme.unitModule R.X') R.s'
+  Stacks.Chow.gysinChowOfInvertible C (R.g ≫ sX) k (AlgebraicGeometry.Scheme.unitModule R.X') R.s'
 
 /-- **`p^* : A_k(D) ⟶ A_{k+1}(D')`, the flat pullback along the left-hand map of the square.**
 

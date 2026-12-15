@@ -53,13 +53,15 @@ the pushforward with which rational equivalence is written, and that
 * [Stacks Project, Tag 0EQB](https://stacks.math.columbia.edu/tag/0EQB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -179,7 +181,7 @@ theorem isFlat_and_hasRelativeDimension_fromPreimage :
     (isGood_ι_preimage_integralClosedSubspace D sX hX sY hY f V)
     (V.subspace.ι ≫ sY) (isGood_integralClosedSubspace D sY hY V) sX hX sY hY
     (fromPreimage_comp_ι_comp D sX sY f hbase V) hbase
-    (Subfunctor.isPullback_preimage f V.subspace) r hflat hr).2
+    (CategoryTheory.Subfunctor.isPullback_preimage f V.subspace) r hflat hr).2
 
 include hbase hflat hr in
 /-- For an integral closed subspace `V ⊆ Y` and a cycle `d ∈ Z_m(V)`,
@@ -213,7 +215,7 @@ theorem flatPullbackMap_integralClosedSubspacePushforward_eq_closedPushforward
     (isGood_ι_preimage_integralClosedSubspace D sX hX sY hY f V)
     (V.subspace.ι ≫ sY) (isGood_integralClosedSubspace D sY hY V) sX hX sY hY
     (fromPreimage_comp_ι_comp D sX sY f hbase V) rfl rfl hbase r hflat hr
-    (Subfunctor.isPullback_preimage f V.subspace)
+    (CategoryTheory.Subfunctor.isPullback_preimage f V.subspace)
     (isProper_of_isClosedImmersion D.site D.base D.base_mem V.isClosedSubspace.1 hY.1
       V.subspace.ι V.isClosedSubspace.2) m n hmn d
 
@@ -353,3 +355,4 @@ end Summand
 end AlgebraicGeometry.Space
 
 end
+end Stacks

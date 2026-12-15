@@ -85,13 +85,15 @@ input.
 * [Stacks Project, Tag 0A9A](https://stacks.math.columbia.edu/tag/0A9A)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-! ### Orthogonality to the shifts of an object killed by the left adjoint -/
 
@@ -115,8 +117,8 @@ killed by the left adjoint.** A morphism `K⟦a⟧ ⟶ R Y` corresponds under th
 morphism `L (K⟦a⟧) ⟶ Y` out of a zero object, so there is at most one of them. -/
 theorem rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj {K : C}
     (hK : IsZero (L.obj K)) (Y : D) :
-    ((singleton K).shiftClosure ℤ).rightOrthogonal (R.obj Y) := by
-  rw [rightOrthogonal_shiftClosure_ofObj_iff]
+    ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal (R.obj Y) := by
+  rw [Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff]
   intro _ a f
   exact (Stacks.DerivedTruncation.subsingleton_hom_rightAdjoint_obj_of_isZero adj
     (isZero_map_shift_of_isZero_map hK a) Y).allEq f 0
@@ -127,8 +129,8 @@ left adjoint.** This is the implication "(1) implies (2)" of [Stacks, Tag 09IR]:
 orthogonality is closed under isomorphism. -/
 theorem rightOrthogonal_shiftClosure_singleton_of_isIso_unit {K E : C}
     (hK : IsZero (L.obj K)) (hE : IsIso (adj.unit.app E)) :
-    ((singleton K).shiftClosure ℤ).rightOrthogonal E :=
-  prop_of_iso _ (asIso (adj.unit.app E)).symm
+    ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E :=
+  ObjectProperty.prop_of_iso _ (asIso (adj.unit.app E)).symm
     (rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adj hK (L.obj E))
 
 end Shift
@@ -169,13 +171,13 @@ subcategory of the source, so the third vertex of a distinguished triangle
 theorem isZero_of_rightOrthogonal_shiftClosure_singleton_of_isZero_map
     {K E N : C} (hK : IsZero (L.obj K)) (hE : IsIso (adj.counit.app (L.obj E)))
     (hdet : ∀ M : C, IsZero (L.obj M) →
-      ((singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M)
-    (hortho : ((singleton K).shiftClosure ℤ).rightOrthogonal E)
+      ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M)
+    (hortho : ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E)
     {g : R.obj (L.obj E) ⟶ N} {h : N ⟶ E⟦(1 : ℤ)⟧}
     (hT : Triangle.mk (adj.unit.app E) g h ∈ distTriang C) :
     IsZero N := by
   refine hdet N (Triangle.isZero₃_of_isIso₁ _ (L.map_distinguished _ hT) ?_)
-    (ext_of_isTriangulatedClosed₃ _ _ hT hortho
+    (ObjectProperty.ext_of_isTriangulatedClosed₃ _ _ hT hortho
       (rightOrthogonal_shiftClosure_singleton_rightAdjoint_obj adj hK (L.obj E)))
   exact isIso_map_unit_of_isIso_counit adj E hE
 
@@ -187,8 +189,8 @@ invertible first morphism. -/
 theorem isIso_unit_of_rightOrthogonal_shiftClosure_singleton {K E : C}
     (hK : IsZero (L.obj K)) (hE : IsIso (adj.counit.app (L.obj E)))
     (hdet : ∀ M : C, IsZero (L.obj M) →
-      ((singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M)
-    (hortho : ((singleton K).shiftClosure ℤ).rightOrthogonal E) :
+      ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M)
+    (hortho : ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E) :
     IsIso (adj.unit.app E) := by
   obtain ⟨N, g, h, hT⟩ := distinguished_cocone_triangle (adj.unit.app E)
   exact (Triangle.isZero₃_iff_isIso₁ _ hT).1
@@ -202,8 +204,8 @@ mathematics of the source sits. -/
 theorem isIso_unit_iff_rightOrthogonal_shiftClosure_singleton {K E : C}
     (hK : IsZero (L.obj K)) (hE : IsIso (adj.counit.app (L.obj E)))
     (hdet : ∀ M : C, IsZero (L.obj M) →
-      ((singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
-    IsIso (adj.unit.app E) ↔ ((singleton K).shiftClosure ℤ).rightOrthogonal E :=
+      ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
+    IsIso (adj.unit.app E) ↔ ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal E :=
   ⟨rightOrthogonal_shiftClosure_singleton_of_isIso_unit adj hK,
     isIso_unit_of_rightOrthogonal_shiftClosure_singleton adj hK hE hdet⟩
 
@@ -215,11 +217,11 @@ three the sources use: `L K = 0` (the Koszul complex restricts to zero on the op
 of the counit (`Rj_*` is fully faithful), and `hdet` ([Stacks, Tag 09IR] proper). -/
 theorem isWeakTriangulatedGenerator_singleton_biprod_of_detection
     {Q K : C} [HasBinaryBiproduct Q K] {P : D} (hret : Retract P (L.obj Q))
-    (hP : (singleton P).IsWeakTriangulatedGenerator)
+    (hP : (IsWeakTriangulatedGenerator (ObjectProperty.singleton P)))
     (hK : IsZero (L.obj K)) (hcounit : ∀ Y : D, IsIso (adj.counit.app Y))
     (hdet : ∀ M : C, IsZero (L.obj M) →
-      ((singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
-    (singleton (Q ⊞ K)).IsWeakTriangulatedGenerator :=
+      ((ObjectProperty.singleton K).shiftClosure ℤ).rightOrthogonal M → IsZero M) :
+    (IsWeakTriangulatedGenerator (ObjectProperty.singleton (Q ⊞ K))) :=
   isWeakTriangulatedGenerator_singleton_biprod_of_adjunction adj hret hP fun _ hortho =>
     isIso_unit_of_rightOrthogonal_shiftClosure_singleton adj hK (hcounit _) hdet hortho
 
@@ -228,3 +230,4 @@ end Triangulated
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

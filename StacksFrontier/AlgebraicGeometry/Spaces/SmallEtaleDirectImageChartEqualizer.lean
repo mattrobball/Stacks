@@ -56,9 +56,10 @@ isomorphism identifies the sections of `P'` over a chart with those of `P`.
 * [Stacks Project, Tag 075M](https://stacks.math.columbia.edu/tag/075M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ u₁ v u
 
@@ -88,6 +89,7 @@ theorem Fork.exists_of_isLimit_type {X Y : Type v} {f g : X ⟶ Y} {c : Fork f g
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
@@ -113,8 +115,9 @@ theorem sheafIsoSectionsEquiv_apply {F G : Sheaf J (Type w)} (e : F ≅ G) (U : 
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The presentation isomorphism -/
@@ -228,11 +231,11 @@ noncomputable def smallEtaleDirectImageChartEqualizerEquiv (f : X ⟶ Y)
       ((comparisonFunctor B S hS X).map b) g g) :
     ((smallEtaleDirectImage B S hS f).obj P).obj.obj (op V) ≃
       {y : P.obj.obj (op W) // P.obj.map a.op y = P.obj.map b.op y} :=
-  (Fork.IsLimit.ptEquivSubtype (isLimitForkOfEtaleChartCovering B S hS X
+  (CategoryTheory.Limits.Fork.IsLimit.ptEquivSubtype (isLimitForkOfEtaleChartCovering B S hS X
       ((smallEtaleComparisonRestriction B S hS X).asEquivalence.inverse.obj P).obj
       ((smallEtaleComparisonRestriction B S hS X).asEquivalence.inverse.obj P).property hg hpb
       (smallEtaleDirectImageChartEqualizer_fork_comm B S hS P hpb))).trans
-    (Functor.equalizerSubtypeEquivOfIso
+    (CategoryTheory.Functor.equalizerSubtypeEquivOfIso
       (smallEtaleDirectImagePresentationIso B S hS P) a.op b.op)
 
 /-- **Restriction of a section of the direct image to a chart of the source.**  The first arrow
@@ -290,7 +293,7 @@ theorem smallEtaleDirectImageChartEqualizerEquiv_injective (f : X ⟶ Y)
     (hpb : IsPullback ((comparisonFunctor B S hS X).map a)
       ((comparisonFunctor B S hS X).map b) g g) :
     Function.Injective (smallEtaleDirectImageChartSection B S hS f P V g) :=
-  injective_val_comp_equiv_subtype (smallEtaleDirectImageChartEqualizerEquiv B S hS f P V hg hpb)
+  CategoryTheory.Limits.injective_val_comp_equiv_subtype (smallEtaleDirectImageChartEqualizerEquiv B S hS f P V hg hpb)
 
 /-- **Every section over the chart equalized by the two projections is the restriction of a
 section of the direct image.** -/
@@ -305,7 +308,7 @@ theorem smallEtaleDirectImageChartEqualizerEquiv_exists (f : X ⟶ Y)
     (y : P.obj.obj (op W)) (hy : P.obj.map a.op y = P.obj.map b.op y) :
     ∃ s : ((smallEtaleDirectImage B S hS f).obj P).obj.obj (op V),
       smallEtaleDirectImageChartSection B S hS f P V g s = y :=
-  exists_val_eq_of_equiv_subtype (smallEtaleDirectImageChartEqualizerEquiv B S hS f P V hg hpb) hy
+  CategoryTheory.Limits.exists_val_eq_of_equiv_subtype (smallEtaleDirectImageChartEqualizerEquiv B S hS f P V hg hpb) hy
 
 /-- **The equalizer presentation of the sections of the direct image over a chart, from a
 covering chart of the base change.**  Given an étale scheme chart `W` of `X` whose comparison
@@ -350,3 +353,4 @@ theorem exists_smallEtaleDirectImageChartEqualizerEquiv (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

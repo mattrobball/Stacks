@@ -58,7 +58,7 @@ attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget�
 
 section Slice
 
-variable (X : RingedSite.{u, u, u}) (U : X.C)
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) (U : X.C)
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify (X.J.over U) AddCommGrpCat.{u}]
@@ -155,15 +155,15 @@ the bijection of [Stacks, Tag 08J8] with its formula
 `AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply` substituted. -/
 theorem bijective_derivedSheafHomCounit
     (Z L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    Function.Bijective (fun g : Z ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M =>
+    Function.Bijective (fun g : Z ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M =>
       ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map g).app L ≫
-        RingedSite.derivedSheafHomCounit X L M) := by
-  have h : (fun g : Z ⟶ ((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M =>
+        AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M) := by
+  have h : (fun g : Z ⟶ ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M =>
       ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map g).app L ≫
-        RingedSite.derivedSheafHomCounit X L M) = RingedSite.derivedCurryHomEquiv X Z L M :=
-    funext fun g => (RingedSite.derivedCurryHomEquiv_apply X Z L M g).symm
+        AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M) = AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X Z L M :=
+    funext fun g => (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply X Z L M g).symm
   rw [h]
-  exact (RingedSite.derivedCurryHomEquiv X Z L M).bijective
+  exact (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv X Z L M).bijective
 
 variable [HasBinaryProducts X.C] [IsIso (Over.forgetAdjStar U).unit]
 
@@ -182,14 +182,14 @@ theorem isIso_derivedSheafHomRestrictionTranspose
     IsIso (derivedSheafHomRestrictionTranspose X U L M) := by
   have := Stacks.DerivedTensor.ExtensionByZero.isIso_derivedAdjunction_unit X U
   have currying_eq : sliceCurryEquiv X U L M =
-      RingedSite.derivedCurryHomEquiv (X.over U)
-        ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
+        ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
         ((restrictD X U).obj L) ((restrictD X U).obj M) := rfl
   have transpose_image := congrArg (fun morphism => sliceCurryEquiv X U L M morphism)
     (derivedSheafHomRestrictionTranspose_eq_symm_apply X U L M)
   have ht := (transpose_image.trans
     ((sliceCurryEquiv X U L M).apply_symm_apply (derivedSheafHomRestrictionDatum X U L M))).symm
-  rw [currying_eq, RingedSite.derivedCurryHomEquiv_apply] at ht
+  rw [currying_eq, AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply] at ht
   exact CategoryTheory.InternalHomTransfer.isIso_of_tensorHomBijective
     (Stacks.SheafOfModules.derivedTensorProductFunctor X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U))
@@ -197,9 +197,9 @@ theorem isIso_derivedSheafHomRestrictionTranspose
     (sliceTensorRestrictionObjIso X U)
     (fun f B => sliceTensorRestrictionObjIso_naturality X U f B)
     (projectionIso X U)
-    (RingedSite.derivedSheafHomCounit X L M)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)
     (fun Z => bijective_derivedSheafHomCounit X Z L M)
-    (RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L) ((restrictD X U).obj M))
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L) ((restrictD X U).obj M))
     (fun Z => bijective_derivedSheafHomCounit (X.over U) Z _ _)
     (derivedSheafHomRestrictionTranspose X U L M) ht.symm
 
@@ -208,8 +208,8 @@ theorem isIso_derivedSheafHomRestrictionTranspose
 `R𝓗om_O(L, M)|_U ≅ R𝓗om_{O|_U}(L|_U, M|_U)`. -/
 def derivedSheafHomRestrictionTransposeIso
     (L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    (restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ≅
-      ((RingedSite.derivedSheafHomBifunctor (X.over U)).obj
+    (restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M) ≅
+      ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (X.over U)).obj
           (op ((restrictD X U).obj L))).obj ((restrictD X U).obj M) :=
   haveI := isIso_derivedSheafHomRestrictionTranspose X U L M
   asIso (derivedSheafHomRestrictionTranspose X U L M)
@@ -218,19 +218,19 @@ def derivedSheafHomRestrictionTransposeIso
 when the evaluation morphism of the restrictions is one.** -/
 theorem isIso_map_derivedSheafHomCounit_iff
     (L M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    IsIso ((restrictD X U).map (RingedSite.derivedSheafHomCounit X L M)) ↔
-      IsIso (RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
+    IsIso ((restrictD X U).map (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)) ↔
+      IsIso (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L)
         ((restrictD X U).obj M)) := by
   have := Stacks.DerivedTensor.ExtensionByZero.isIso_derivedAdjunction_unit X U
   have currying_eq : sliceCurryEquiv X U L M =
-      RingedSite.derivedCurryHomEquiv (X.over U)
-        ((restrictD X U).obj (((RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (X.over U)
+        ((restrictD X U).obj (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).obj (op L)).obj M))
         ((restrictD X U).obj L) ((restrictD X U).obj M) := rfl
   have transpose_image := congrArg (fun morphism => sliceCurryEquiv X U L M morphism)
     (derivedSheafHomRestrictionTranspose_eq_symm_apply X U L M)
   have ht := (transpose_image.trans
     ((sliceCurryEquiv X U L M).apply_symm_apply (derivedSheafHomRestrictionDatum X U L M))).symm
-  rw [currying_eq, RingedSite.derivedCurryHomEquiv_apply] at ht
+  rw [currying_eq, AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_apply] at ht
   exact CategoryTheory.InternalHomTransfer.isIso_map_iff_of_tensorHomBijective
     (Stacks.SheafOfModules.derivedTensorProductFunctor X)
     (Stacks.SheafOfModules.derivedTensorProductFunctor (X.over U))
@@ -238,9 +238,9 @@ theorem isIso_map_derivedSheafHomCounit_iff
     (sliceTensorRestrictionObjIso X U)
     (fun f B => sliceTensorRestrictionObjIso_naturality X U f B)
     (projectionIso X U)
-    (RingedSite.derivedSheafHomCounit X L M)
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit X L M)
     (fun Z => bijective_derivedSheafHomCounit X Z L M)
-    (RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L) ((restrictD X U).obj M))
+    (AlgebraicGeometry.RingedSite.derivedSheafHomCounit (X.over U) ((restrictD X U).obj L) ((restrictD X U).obj M))
     (fun Z => bijective_derivedSheafHomCounit (X.over U) Z _ _)
     (derivedSheafHomRestrictionTranspose X U L M) ht.symm
 
@@ -250,7 +250,7 @@ end Slice
 
 section Glueing
 
-variable (X : RingedSite.{u, u, u}) [HasBinaryProducts X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [HasBinaryProducts X.C]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -275,10 +275,10 @@ theorem isInvertible_of_isInvertible_restriction
       HomologicalComplex.HasMapBifunctor K L (sheafTensor.{u, u, u, u, u} (X.over (Y i)).O)
         (ComplexShape.up ℤ)]
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hL : ∀ i, letI := RingedSite.derivedTensorMonoidal (X.over (Y i))
-      MonoidalCategory.IsInvertible ((restrictD X (Y i)).obj L)) :
-    letI := RingedSite.derivedTensorMonoidal X
-    MonoidalCategory.IsInvertible L :=
+    (hL : ∀ i, letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal (X.over (Y i))
+      CategoryTheory.MonoidalCategory.IsInvertible ((restrictD X (Y i)).obj L)) :
+    letI := AlgebraicGeometry.RingedSite.derivedTensorMonoidal X
+    CategoryTheory.MonoidalCategory.IsInvertible L :=
   isInvertible_of_isIso_transpose_of_isInvertible_restriction X hY L
     (fun i => isIso_derivedSheafHomRestrictionTranspose X (Y i) L _) hL
 

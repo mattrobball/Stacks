@@ -93,7 +93,7 @@ abbrev specFieldExt : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofH
 
 /-- A purely inseparable extension of fields is an epimorphism onto reduced schemes: two
 morphisms from a reduced scheme to `Spec K` which agree after `Spec K ⟶ Spec k` agree. -/
-theorem eq_of_comp_specFieldExt_eq [IsPurelyInseparable k K] {Z : Scheme.{u}} [IsReduced Z]
+theorem eq_of_comp_specFieldExt_eq [IsPurelyInseparable k K] {Z : Scheme.{u}} [AlgebraicGeometry.IsReduced Z]
     (g₁ g₂ : Z ⟶ Spec (.of K)) (h : g₁ ≫ specFieldExt k K = g₂ ≫ specFieldExt k K) :
     g₁ = g₂ := by
   apply ext_of_isAffine
@@ -137,10 +137,10 @@ def pairObj : LocallyOfFiniteTypeOver (Spec (.of k)) :=
 
 /-- The reduction of `Spec K ×_k Spec K`, as a scheme locally of finite type over `Spec k`. -/
 def pairRedObj : LocallyOfFiniteTypeOver (Spec (.of k)) :=
-  ⟨Over.mk ((pullback (specFieldExt k K) (specFieldExt k K)).reductionι ≫
+  ⟨Over.mk ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback (specFieldExt k K) (specFieldExt k K))) ≫
       pullback.fst (specFieldExt k K) (specFieldExt k K) ≫ specFieldExt k K),
-    inferInstanceAs (LocallyOfFiniteType ((pullback (specFieldExt k K)
-      (specFieldExt k K)).reductionι ≫ pullback.fst (specFieldExt k K) (specFieldExt k K) ≫
+    inferInstanceAs (LocallyOfFiniteType ((AlgebraicGeometry.Scheme.reductionι (Limits.pullback (specFieldExt k K)
+      (specFieldExt k K))) ≫ pullback.fst (specFieldExt k K) (specFieldExt k K) ≫
         specFieldExt k K))⟩
 
 /-- `Spec K ⟶ Spec k` as a morphism over `Spec k`. -/
@@ -158,7 +158,7 @@ def pairSnd : pairObj k K ⟶ extObj k K :=
 
 /-- The reduction morphism of `Spec K ×_k Spec K`. -/
 def pairRedι : pairRedObj k K ⟶ pairObj k K :=
-  ObjectProperty.homMk (Over.homMk (pullback (specFieldExt k K) (specFieldExt k K)).reductionι
+  ObjectProperty.homMk (Over.homMk (AlgebraicGeometry.Scheme.reductionι (Limits.pullback (specFieldExt k K) (specFieldExt k K)))
     rfl)
 
 /-- `Spec K ⟶ Spec k` is surjective, both spectra being single points. -/
@@ -174,8 +174,8 @@ one `k`-algebra map from a purely inseparable extension to a reduced ring. -/
 theorem pairRedι_comp_pairFst [IsPurelyInseparable k K] :
     pairRedι k K ≫ pairFst k K = pairRedι k K ≫ pairSnd k K := by
   ext : 2
-  change (pullback (specFieldExt k K) (specFieldExt k K)).reductionι ≫ pullback.fst _ _ =
-    (pullback (specFieldExt k K) (specFieldExt k K)).reductionι ≫ pullback.snd _ _
+  change (AlgebraicGeometry.Scheme.reductionι (Limits.pullback (specFieldExt k K) (specFieldExt k K))) ≫ pullback.fst _ _ =
+    (AlgebraicGeometry.Scheme.reductionι (Limits.pullback (specFieldExt k K) (specFieldExt k K))) ≫ pullback.snd _ _
   exact eq_of_comp_specFieldExt_eq k K _ _ (by simp only [Category.assoc, pullback.condition])
 
 /-- A morphism which is an isomorphism induces a surjection on every residue field. -/
@@ -227,7 +227,7 @@ theorem not_isRepresentable_effectiveRelativeCyclesFunctor_specFieldExt
     apply R.homEquiv.injective
     rw [R.homEquiv_comp, R.homEquiv_comp, Equiv.apply_symm_apply]
     apply effectiveRelativeCyclesMap_injective (specFieldExt k K) 0 (pairRedι k K)
-      (pullback (specFieldExt k K) (specFieldExt k K)).surjective_reductionι
+      (AlgebraicGeometry.Scheme.surjective_reductionι (Limits.pullback (specFieldExt k K) (specFieldExt k K)))
     change (effectiveRelativeCyclesMap _ 0 (pairRedι k K) ∘
         effectiveRelativeCyclesMap _ 0 (pairFst k K)) ξ =
       (effectiveRelativeCyclesMap _ 0 (pairRedι k K) ∘

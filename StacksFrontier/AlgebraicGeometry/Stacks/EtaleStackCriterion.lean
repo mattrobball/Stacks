@@ -94,13 +94,15 @@ sieve-indexed stack condition (`CategoryTheory.Functor.isStack_of_isStackInGroup
 * [Stacks Project, Tag 042W](https://stacks.math.columbia.edu/tag/042W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-! ### Two general facts about stacks -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -108,8 +110,8 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.
 
 /-- The morphism-presheaf sheaf condition for a topology passes to every coarser topology. -/
 private theorem isMorSheaf_of_le {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {J J' : GrothendieckTopology 𝒮}
-    (hJ : J' ≤ J) {U : 𝒮} {x y : p.Fiber U} (h : p.IsMorSheaf J U x y) :
-    p.IsMorSheaf J' U x y := by
+    (hJ : J' ≤ J) {U : 𝒮} {x y : p.Fiber U} (h : (IsMorSheaf p J U x y)) :
+    (IsMorSheaf p J' U x y) := by
   rw [IsMorSheaf, isSheaf_iff_isSheaf_of_type] at h ⊢
   exact Presieve.isSheaf_of_le _ (Stacks.Sites.over_mono hJ U) h
 
@@ -117,7 +119,7 @@ private theorem isMorSheaf_of_le {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {J J' : Groth
 coarser topology covers for the finer one, so descent along it is effective, and a sheaf for the
 finer localised topology is a sheaf for the coarser one. -/
 theorem IsStack.of_le {p : 𝒳 ⥤ 𝒮} {J J' : GrothendieckTopology 𝒮} (hJ : J' ≤ J)
-    (hp : p.IsStack J) : p.IsStack J' where
+    (hp : (IsStack p J)) : (IsStack p J') where
   isFibered := hp.isFibered
   isMorSheaf := by
     have := hp.isFibered
@@ -135,23 +137,24 @@ over `k : V ⟶ U`, then the chosen restriction of `x` along `k` is isomorphic, 
 `V`, to the image of `a`: both are cartesian lifts of `k` with target `x`. This is the converse of
 `CategoryTheory.Functor.exists_isHomLift_of_essImage`. -/
 theorem essImage_pullbackFiber_of_isHomLift {p : 𝒜 ⥤ 𝒮} {q : 𝒳 ⥤ 𝒮} [q.IsPreFibered]
-    (hq : q.IsFiberedInGroupoids) {F : 𝒜 ⥤ 𝒳} (hF : F ⋙ q = p) {U V : 𝒮} (x : q.Fiber U)
+    (hq : (IsFiberedInGroupoids q)) {F : 𝒜 ⥤ 𝒳} (hF : F ⋙ q = p) {U V : 𝒮} (x : q.Fiber U)
     (k : V ⟶ U) (a : 𝒜) (ha : p.obj a = V) (φ : F.obj a ⟶ x.val) (hφ : q.IsHomLift k φ) :
     (fiberFunctorOfCompEq hF V).essImage (pullbackFiber q x k) := by
   have : q.IsStronglyCartesian k φ := hq.isStronglyCartesian_homLift k φ
-  exact ⟨Fiber.mk ha, ⟨fiberIsoOfCartesian (p := q)
-    (z := (fiberFunctorOfCompEq hF V).obj (Fiber.mk ha)) (z' := pullbackFiber q x k) k φ
-    (IsPreFibered.pullbackMap x.property k)
-    (IsStronglyCartesian.isCartesian_of_isStronglyCartesian q k φ)
-    (IsPreFibered.pullbackMap.IsCartesian x.property k)⟩⟩
+  exact ⟨Functor.Fiber.mk ha, ⟨fiberIsoOfCartesian (p := q)
+    (z := (fiberFunctorOfCompEq hF V).obj (Functor.Fiber.mk ha)) (z' := pullbackFiber q x k) k φ
+    (Functor.IsPreFibered.pullbackMap x.property k)
+    (Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian q k φ)
+    (Functor.IsPreFibered.pullbackMap.IsCartesian x.property k)⟩⟩
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphism presheaves are fppf sheaves when the diagonal is representable -/
 
@@ -161,15 +164,15 @@ spaces.** This is the argument of
 beyond condition (2) of Stacks 045G: an algebraic space is an fpqc sheaf (Stacks 0APL), and the
 sheaf condition passes through the universe lift and the iterated-slice equivalence. -/
 theorem isMorSheaf_fpqc_of_isAlgebraicSpaceIsomPresheaf
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳)
     (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U) :
     haveI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-    𝒳.val.p.IsMorSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) U x y := by
+    (CategoryTheory.Functor.IsMorSheaf 𝒳.val.p
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) U x y) := by
   have hfib : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   have hiso : Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap
         (BigFppfOver.toScheme B U.left.obj U.left.property)).toGrothendieck)
       (isomSpace B S hS 𝒳 U x y) := by
     obtain ⟨F, hF, ⟨i⟩⟩ := h𝒳 U x y
@@ -178,22 +181,22 @@ theorem isMorSheaf_fpqc_of_isAlgebraicSpaceIsomPresheaf
     exact (Presieve.isSheaf_comp_uliftFunctor_iff _).1
       (Presieve.isSheaf_iso _ i (Presieve.isSheaf_comp_uliftFunctor _ h0))
   rw [BigFppfOver.fpqcTopology_eq_over] at hiso
-  rw [Functor.IsMorSheaf, BigFppfOver.fpqcTopology_eq_over,
+  rw [CategoryTheory.Functor.IsMorSheaf, BigFppfOver.fpqcTopology_eq_over,
     ← Presheaf.isSheaf_of_iso_iff
       (isomPresheafIsoMorPresheaf 𝒳.val.p 𝒳.isFiberedInGroupoids x y),
     ← Presheaf.isSheaf_of_iso_iff
       ((Functor.associator (Over.iteratedSliceForward U).op
-          (Over.iteratedSliceBackward U).op (𝒳.val.p.isomPresheaf x y)).symm ≪≫
+          (Over.iteratedSliceBackward U).op ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y))).symm ≪≫
         Functor.isoWhiskerRight (NatIso.op (Over.iteratedSliceEquiv U).unitIso)
-          (𝒳.val.p.isomPresheaf x y) ≪≫
-        (𝒳.val.p.isomPresheaf x y).leftUnitor)]
+          ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)) ≪≫
+        ((CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).leftUnitor)]
   have : (Over.iteratedSliceForward U).IsContinuous
-      (((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
-      ((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over
+      (((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over
         (B.obj (X := U.left.obj) U.left.property)) :=
     inferInstanceAs ((Over.iteratedSliceForward U).IsContinuous
-      (((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
-      ((Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over U.left))
+      (((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over (B.obj hS)).over U)
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap B.inclusion).toGrothendieck.over U.left))
   exact (Over.iteratedSliceForward U).op_comp_isSheaf_of_isSheaf _ _ _ hiso
 
 /-- **The morphism presheaves are fppf sheaves when the isomorphism presheaves are algebraic
@@ -201,13 +204,13 @@ spaces**: condition (2) of the fppf stack condition (Stacks 026F) for a category
 groupoids satisfying condition (2) of Stacks 045G. The fppf topology is coarser than the fpqc
 topology. -/
 theorem isMorSheaf_of_isAlgebraicSpaceIsomPresheaf
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicSpaceIsomPresheaf B S hS 𝒳)
     (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U) :
     haveI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-    𝒳.val.p.IsMorSheaf (BigFppfOver.topology B S hS) U x y := by
+    (CategoryTheory.Functor.IsMorSheaf 𝒳.val.p (BigFppfOver.topology B S hS) U x y) := by
   have hfib : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-  refine Functor.isMorSheaf_of_le ?_
+  refine CategoryTheory.Functor.isMorSheaf_of_le ?_
     (isMorSheaf_fpqc_of_isAlgebraicSpaceIsomPresheaf B S hS 𝒳 h𝒳 U x y)
   rw [BigFppfOver.fpqcTopology_eq_over]
   exact Stacks.Sites.over_mono
@@ -218,15 +221,15 @@ theorem isMorSheaf_of_isAlgebraicSpaceIsomPresheaf
 namespace SelfIntersection
 
 variable {B S hS}
-variable {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 variable {F : 𝒰 ⟶ 𝒳}
 variable {U R : AlgebraicSpaces B S hS}
 variable
   (eU : StacksRepresentableCFG.EquivalenceOver
-    𝒰.val.p (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    𝒰.val.p (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS 𝒰 𝒳 F.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- The source morphism of the self-intersection groupoid of Stacks 04T4 (4) is smooth when the
 presenting 1-morphism is. This is the argument of
@@ -241,9 +244,9 @@ theorem isSmooth_selfIntersectionGroupoid_source
   (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS
       (Space.smoothMorphismProperty B S hS) F hF).mp hsmooth
     𝒰 ⟨U.obj, U.property, ⟨eU⟩⟩ F
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F).swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F))
     R.obj U.obj R.property U.property eR eU
 
 /-- The target morphism of the self-intersection groupoid of Stacks 04T4 (4) is smooth when the
@@ -258,8 +261,8 @@ theorem isSmooth_selfIntersectionGroupoid_target
   (hasRelativeProperty_iff_forall_space_baseChange.{u, u} B S hS
       (Space.smoothMorphismProperty B S hS) F hF).mp hsmooth
     𝒰 ⟨U.obj, U.property, ⟨eU⟩⟩ F
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} F F)
     R.obj U.obj R.property U.property eR eU
 
 end SelfIntersection
@@ -280,8 +283,8 @@ The universe lift of `𝒴` and the fppf quotient stack `[U/R]` of the self-inte
 `f` are both étale stackifications of the pointwise groupoid fibration of that groupoid, hence
 equivalent over the site (Stacks 02ZP); see the module documentation. -/
 theorem isStack_of_isStack_etale_of_smoothAtlas
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
-    (hstack : 𝒴.val.p.IsStack ((etaleTopology B).over (B.obj hS)))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.val.p ((etaleTopology B).over (B.obj hS))))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     (U : BigFppfOver B S hS) (f : schemeFibredCategory B S hS U ⟶ 𝒴)
     (hfrep : IsRepresentableByAlgebraicSpaces B S hS f.hom)
@@ -291,14 +294,14 @@ theorem isStack_of_isStack_etale_of_smoothAtlas
         (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map V.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
             (schemeFibredCategory B S hS U).val.p 𝒴.val.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         (let g := (algebraicSpaceMap B S hS V
           ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
          Space.IsSurjective B S hS g ∧ Space.IsSmooth B S hS g)) :
-    𝒴.val.p.IsStack (BigFppfOver.topology B S hS) := by
+    (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)) := by
   classical
   let Jet := (etaleTopology B).over (B.obj hS)
   let Jf := BigFppfOver.topology B S hS
@@ -307,8 +310,8 @@ theorem isStack_of_isStack_etale_of_smoothAtlas
   let 𝒰 := schemeFibredCategory B S hS U
   let Usp : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let eU : StacksRepresentableCFG.EquivalenceOver
-      𝒰.val.p (presheafOfCategories (Usp.obj ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver U
+      𝒰.val.p (CategoryTheory.presheafOfCategories (Usp.obj ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U
   obtain ⟨Robj, hRobj, ⟨eR₀⟩⟩ :=
     SelfIntersection.isRepresentableByAlgebraicSpace_relation B S hS 𝒰 𝒴 f.hom
       (hasAlgebraicSpaceProducts_of_hasRepresentableDiagonal.{u, u, u + 1, u, u, u, u}
@@ -317,7 +320,7 @@ theorem isStack_of_isStack_etale_of_smoothAtlas
   let R : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒴 f.hom).val.p
-      (presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p := eR₀
   let hsetU := SelfIntersection.isFiberedInSetoids_source eU
   let G := SelfIntersection.selfIntersectionGroupoid eU eR hsetU
   -- It is smooth (Stacks 04T5 (1)).
@@ -346,20 +349,20 @@ theorem isStack_of_isStack_etale_of_smoothAtlas
   let P := Stack.quotientPrestack G
   let Xu := SelfIntersection.stackUlift 𝒴
   let Y := Stack.quotientStack G
-  have hXugpd : Xu.p.IsFiberedInGroupoids :=
-    BasedCategory.isFiberedInGroupoids_ulift 𝒴.val 𝒴.isFiberedInGroupoids
+  have hXugpd : (CategoryTheory.Functor.IsFiberedInGroupoids Xu.p) :=
+    CategoryTheory.BasedCategory.isFiberedInGroupoids_ulift 𝒴.val 𝒴.isFiberedInGroupoids
   have : Xu.p.IsFibered := hXugpd.isFibered
-  have hYgpd : Y.p.IsFiberedInGroupoids := Stack.isFiberedInGroupoids_quotientStack G
+  have hYgpd : (CategoryTheory.Functor.IsFiberedInGroupoids Y.p) := Stack.isFiberedInGroupoids_quotientStack G
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   let FX := SelfIntersection.toStackUliftOfPointwise eU eR hsetU
-  have hFX : P.p.IsFibredOneMorphism Xu.p FX :=
+  have hFX : (CategoryTheory.Functor.IsFibredOneMorphism P.p Xu.p FX) :=
     SelfIntersection.isFibredOneMorphism_toStackUliftOfPointwise eU eR hsetU
-  have hFY : P.p.IsFibredOneMorphism Y.p (Stack.toQuotientStack G) :=
+  have hFY : (CategoryTheory.Functor.IsFibredOneMorphism P.p Y.p (Stack.toQuotientStack G)) :=
     Stack.isFibredOneMorphism_toQuotientStack G
   -- The stack conditions.
-  have hXu : Xu.p.IsStack Jet := BasedCategory.isStack_ulift 𝒴.val Jet hstack
-  have hYf : Y.p.IsStack Jf := Stack.isStack_quotientStack G
-  have hYet : Y.p.IsStack Jet := hYf.of_le hle
+  have hXu : (CategoryTheory.Functor.IsStack Xu.p Jet) := CategoryTheory.BasedCategory.isStack_ulift 𝒴.val Jet hstack
+  have hYf : (CategoryTheory.Functor.IsStack Y.p Jf) := Stack.isStack_quotientStack G
+  have hYet : (CategoryTheory.Functor.IsStack Y.p Jet) := hYf.of_le hle
   -- Clause (1) of Stacks 02ZN for `P ⟶ 𝒴`: the comparison of morphism presheaves is an iso.
   have hGmor : ∀ (T : BigFppfOver B S hS) (a b : P.p.Fiber T),
       Presheaf.IsLocallyInjective (Jet.over T) (hFX.morPresheafMap a b) ∧
@@ -370,51 +373,51 @@ theorem isStack_of_isStack_etale_of_smoothAtlas
   -- Clause (1) of Stacks 02ZN for `P ⟶ [U/R]`, at the étale topology: the comparison of
   -- morphism presheaves is locally bijective for the fppf topology between fppf sheaves.
   have hmor𝒴 : ∀ (T : BigFppfOver B S hS) (x y : 𝒴.val.p.Fiber T),
-      𝒴.val.p.IsMorSheaf Jf T x y :=
+      (CategoryTheory.Functor.IsMorSheaf 𝒴.val.p Jf T x y) :=
     isMorSheaf_of_isAlgebraicSpaceIsomPresheaf B S hS 𝒴
       ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒴).1 hdiag)
-  have hmorXu : ∀ (T : BigFppfOver B S hS) (x y : Xu.p.Fiber T), Xu.p.IsMorSheaf Jf T x y :=
-    (BasedCategory.uliftEquivalence 𝒴.val).isMorSheaf Jf hmor𝒴
+  have hmorXu : ∀ (T : BigFppfOver B S hS) (x y : Xu.p.Fiber T), (CategoryTheory.Functor.IsMorSheaf Xu.p Jf T x y) :=
+    (CategoryTheory.BasedCategory.uliftEquivalence 𝒴.val).isMorSheaf Jf hmor𝒴
   have hFmor : ∀ (T : BigFppfOver B S hS) (a b : P.p.Fiber T),
       Presheaf.IsLocallyInjective (Jet.over T) (hFY.morPresheafMap a b) ∧
         Presheaf.IsLocallySurjective (Jet.over T) (hFY.morPresheafMap a b) := by
     intro T a b
     have := SelfIntersection.isIso_morPresheafMap_toStackUliftOfPointwise eU eR hsetU T a b
-    have hPsheaf : Presheaf.IsSheaf (Jf.over T) (Functor.morPresheaf P.p a b) :=
+    have hPsheaf : Presheaf.IsSheaf (Jf.over T) (CategoryTheory.Functor.morPresheaf P.p a b) :=
       (Presheaf.isSheaf_of_iso_iff (asIso (hFX.morPresheafMap a b))).2 (hmorXu T _ _)
     obtain ⟨_, _⟩ := Stack.isLocallyBijective_toQuotientStack G T a b
     have : IsIso (hFY.morPresheafMap a b) :=
-      Presheaf.isIso_of_isLocallyBijective (Jf.over T) _ hPsheaf (hYf.isMorSheaf T _ _)
+      CategoryTheory.Presheaf.isIso_of_isLocallyBijective (Jf.over T) _ hPsheaf (hYf.isMorSheaf T _ _)
     exact ⟨inferInstance, inferInstance⟩
   -- Clause (2) of Stacks 02ZN for `P ⟶ 𝒴`, at the étale topology.
   have hGobj : ∀ (T : BigFppfOver B S hS) (x : Xu.p.Fiber T), ∃ Rs ∈ Jet T,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ T⦄, Rs.arrows k →
-        (Functor.fiberFunctorOfCompEq hFX.comp_eq V).essImage
-          (Functor.pullbackFiber Xu.p x k) := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hFX.comp_eq V).essImage
+          (CategoryTheory.Functor.pullbackFiber Xu.p x k) := by
     intro T x
-    obtain ⟨Rs, hRs, hlift⟩ := hXlift T ⟨(BasedCategory.uliftDown 𝒴.val).obj x.val, x.property⟩
+    obtain ⟨Rs, hRs, hlift⟩ := hXlift T ⟨(CategoryTheory.BasedCategory.uliftDown 𝒴.val).obj x.val, x.property⟩
     refine ⟨Rs, (hRs : Rs ∈ (etaleTopology B).over (B.obj hS) T), fun V k hk => ?_⟩
     obtain ⟨z, φ, hφ⟩ := hlift hk
     have hz : 𝒰.val.p.obj z = V :=
       (Functor.congr_obj f.hom.w z).symm.trans (IsHomLift.domain_eq 𝒴.val.p k φ)
     let a : P.obj := (Stack.quotientPrestackEquivalence G).functor.obj
-      ⟨V, PresheafOfCategories.sectionOfObj eU z hz⟩
+      ⟨V, CategoryTheory.PresheafOfCategories.sectionOfObj eU z hz⟩
     have hc := SelfIntersection.isHomLift_representingComparisonIso (f := f.hom) eU z hz
-    have hup : BasedCategory.uliftUp.{u, u + 1, u, u + 1, u + 1, u + 1} 𝒴.val ⋙ Xu.p =
+    have hup : CategoryTheory.BasedCategory.uliftUp.{u, u + 1, u, u + 1, u + 1, u + 1} 𝒴.val ⋙ Xu.p =
         𝒴.val.p := rfl
     have : 𝒴.val.p.IsHomLift k
         ((SelfIntersection.representingComparisonIso (f := f.hom) eU z hz).hom ≫ φ) :=
-      Functor.isHomLift_comp_of_isHomLift_id 𝒴.val.p _ φ k hc hφ
+      CategoryTheory.Functor.isHomLift_comp_of_isHomLift_id 𝒴.val.p _ φ k hc hφ
     have hlift' : Xu.p.IsHomLift k
-        ((BasedCategory.uliftUp.{u, u + 1, u, u + 1, u + 1, u + 1} 𝒴.val).map
+        ((CategoryTheory.BasedCategory.uliftUp.{u, u + 1, u, u + 1, u + 1, u + 1} 𝒴.val).map
           ((SelfIntersection.representingComparisonIso (f := f.hom) eU z hz).hom ≫ φ)) :=
-      Functor.isHomLift_map_of_comp_eq hup k _
-    exact Functor.essImage_pullbackFiber_of_isHomLift hXugpd hFX.comp_eq x k a rfl _ hlift'
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq hup k _
+    exact CategoryTheory.Functor.essImage_pullbackFiber_of_isHomLift hXugpd hFX.comp_eq x k a rfl _ hlift'
   -- Clause (2) of Stacks 02ZN for `P ⟶ [U/R]`, at the étale topology.
   have hFobj : ∀ (T : BigFppfOver B S hS) (y : Y.p.Fiber T), ∃ Rs ∈ Jet T,
       ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ T⦄, Rs.arrows k →
-        (Functor.fiberFunctorOfCompEq hFY.comp_eq V).essImage
-          (Functor.pullbackFiber Y.p y k) := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hFY.comp_eq V).essImage
+          (CategoryTheory.Functor.pullbackFiber Y.p y k) := by
     intro T y
     obtain ⟨Rs, hRs, hlift⟩ := hYlift T y
     refine ⟨Rs, (hRs : Rs ∈ (etaleTopology B).over (B.obj hS) T), fun V k hk => ?_⟩
@@ -423,18 +426,18 @@ theorem isStack_of_isStack_etale_of_smoothAtlas
     let a : P.obj := ULiftHom.objUp.{u + 1, u + 1}
       ⟨(ULiftHom.objDown.{u + 1, u + 1} z).base,
         (ULiftHom.objDown.{u + 1, u + 1} z).fiber.as⟩
-    have hd : Y.p.obj ((CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj z) =
+    have hd : Y.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor (quotientStackProjectionHom G)).obj z) =
         V := IsHomLift.domain_eq Y.p k φ
     have ha : P.p.obj a = V := (Functor.congr_obj hFY.comp_eq a).symm.trans hd
-    exact Functor.essImage_pullbackFiber_of_isHomLift hYgpd hFY.comp_eq y k a ha φ hφ'
+    exact CategoryTheory.Functor.essImage_pullbackFiber_of_isHomLift hYgpd hFY.comp_eq y k a ha φ hφ'
   -- The two étale stackifications are equivalent over the site (Stacks 02ZP).
-  obtain ⟨E⟩ := Functor.Stackification.nonempty_isEquivalenceOver_extend
+  obtain ⟨E⟩ := CategoryTheory.Functor.Stackification.nonempty_isEquivalenceOver_extend
     (hG := hFX) (J := Jet) (hF := hFY) hGmor hGobj hFmor hFobj hXu hYet
-  let e := (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
-    (Functor.Stackification.extend_comp_eq hFX hFY hGmor hYet.isMorSheaf hGobj
-      hYet.hasEffectiveDescent) E).toBasedEquivalence
-  have hXuf : Xu.p.IsStack Jf := (BasedCategory.isStack_iff_of_equivalence e Jf).2 hYf
-  exact (BasedCategory.isStack_ulift_iff 𝒴.val Jf).2 hXuf
+  let e := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (StacksRepresentableCFG.EquivalenceOver.ofFunctorIsEquivalenceOver
+    (CategoryTheory.Functor.Stackification.extend_comp_eq hFX hFY hGmor hYet.isMorSheaf hGobj
+      hYet.hasEffectiveDescent) E))
+  have hXuf : (CategoryTheory.Functor.IsStack Xu.p Jf) := (CategoryTheory.BasedCategory.isStack_iff_of_equivalence e Jf).2 hYf
+  exact (CategoryTheory.BasedCategory.isStack_ulift_iff 𝒴.val Jf).2 hXuf
 
 /-- **Stacks 076V.** Let `S` be a scheme of a big fppf site and let `𝒳` be a category over the
 common underlying category of the big fppf and big étale sites of `S` such that
@@ -455,9 +458,9 @@ universe of the families of the site. The fppf stack clause is
 the corresponding clauses of Stacks 026O"]
 theorem isAlgebraicStack_of_isStackInGroupoids_etale_of_smoothAtlas
     (𝒳 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
-    (hstack : 𝒳.p.IsStackInGroupoids.{u + 1} ((etaleTopology B).over (B.obj hS)))
+    (hstack : (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} 𝒳.p ((etaleTopology B).over (B.obj hS))))
     (hdiag : IsRepresentableByAlgebraicSpaces B S hS
-      (diagonalBasedFunctor B S hS (CatFiberedInGroupoids.mk 𝒳 hstack.isFiberedInGroupoids)))
+      (diagonalBasedFunctor B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hstack.isFiberedInGroupoids)))
     (U : BigFppfOver B S hS)
     (f : (schemeFibredCategory B S hS U).val ⥤ᵇ 𝒳)
     (hfrep : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -467,18 +470,18 @@ theorem isAlgebraicStack_of_isStackInGroupoids_etale_of_smoothAtlas
         (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map V.hom)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
             (schemeFibredCategory B S hS U).val.p 𝒳.p y f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         (let g := (algebraicSpaceMap B S hS V
           ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
          Space.IsSurjective B S hS g ∧ Space.IsSmooth B S hS g)) :
     IsAlgebraicStack.{u, w} B S hS 𝒳 := by
   have hgpd := hstack.isFiberedInGroupoids
   have : 𝒳.p.IsFibered := hgpd.isFibered
-  have hX : 𝒳.p.IsStack (BigFppfOver.topology B S hS) :=
-    isStack_of_isStack_etale_of_smoothAtlas (CatFiberedInGroupoids.mk 𝒳 hgpd)
-      (Functor.isStack_of_isStackInGroupoids hstack) hdiag U
+  have hX : (CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS)) :=
+    isStack_of_isStack_etale_of_smoothAtlas (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hgpd)
+      (CategoryTheory.Functor.isStack_of_isStackInGroupoids hstack) hdiag U
       (Bicategory.InducedBicategory.mkHom f) hfrep hfprop
   exact ⟨hgpd, ⟨hX, hX.isStackInGroupoids hgpd⟩, hdiag, U, f, hfrep, hfprop⟩
 
@@ -487,3 +490,4 @@ end Criterion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

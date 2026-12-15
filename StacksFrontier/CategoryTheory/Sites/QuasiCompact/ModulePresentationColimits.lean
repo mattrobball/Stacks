@@ -139,7 +139,7 @@ noncomputable def extensionByZeroUnitPresheaf (R : Sheaf J RingCat.{w}) (U : C) 
 abelian groups in `AddCommGrpCat.{t}` exists for `J`. -/
 local instance (J : GrothendieckTopology C) [UnivLE.{u₁, t}] [UnivLE.{v₁, t}] :
     HasSheafify J AddCommGrpCat.{t} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{t, v₁, u₁} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{t, v₁, u₁} J
 
 /-- If the objects and morphisms of `C` are `t`-small, then a morphism of presheaves of abelian
 groups in `AddCommGrpCat.{t}` becomes an isomorphism after `J`-sheafification exactly when it is

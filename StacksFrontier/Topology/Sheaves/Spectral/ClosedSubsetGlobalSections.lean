@@ -288,14 +288,14 @@ meets the closure of every point of `Y` in a connected set, because the closure 
 is contained in `Y`. -/
 private theorem isConnected_inter_closure_closed_subtype {X : Type*} [TopologicalSpace X]
     {Y Z : Set X} (hY : IsClosed Y)
-    (hconn : ∀ x : X, IsConnected (Z ∩ closure ({x} : Set X))) :
-    ∀ y : Y, IsConnected ({z : Y | (z : X) ∈ Z} ∩ closure ({y} : Set Y)) := by
+    (hconn : ∀ x : X, _root_.IsConnected (Z ∩ closure ({x} : Set X))) :
+    ∀ y : Y, _root_.IsConnected ({z : Y | (z : X) ∈ Z} ∩ closure ({y} : Set Y)) := by
   intro y
   let C : Set X := Z ∩ closure ({(y : X)} : Set X)
   have hcl : closure ({(y : X)} : Set X) ⊆ Y :=
     closure_minimal (Set.singleton_subset_iff.mpr y.property) hY
   have hCY : C ⊆ Set.range (Subtype.val : Y → X) := fun z hz => ⟨⟨z, hcl hz.2⟩, rfl⟩
-  have hpre : IsConnected ((Subtype.val : Y → X) ⁻¹' C) :=
+  have hpre : _root_.IsConnected ((Subtype.val : Y → X) ⁻¹' C) :=
     (hconn y.val).preimage_of_isClosedMap Subtype.val_injective
       hY.isClosedEmbedding_subtypeVal.isClosedMap hCY
   have heq : ({z : Y | (z : X) ∈ Z} ∩ closure ({y} : Set Y)) =
@@ -314,7 +314,7 @@ as closed, and the connectedness hypothesis makes exactly one of them contain ea
 private lemma exists_isLocallyConstant_extension
     {X : Type u} [TopologicalSpace X] [SpectralSpace X]
     {S : Type u} (Z : Set X) (hZ : IsClosed Z)
-    (hconn : ∀ x : X, IsConnected (Z ∩ closure ({x} : Set X)))
+    (hconn : ∀ x : X, _root_.IsConnected (Z ∩ closure ({x} : Set X)))
     (f : Z → S) (hf : IsLocallyConstant f) :
     ∃ g : X → S, IsLocallyConstant g ∧ ∀ z : Z, g z.val = f z := by
   let A (s : S) : Set X := {x | ∃ z : Z, z.val = x ∧ f z = s}
@@ -345,7 +345,7 @@ private lemma exists_isLocallyConstant_extension
     exact ⟨fun h => h.elim (hAZ s ·) And.left,
       fun hx => (em (x ∈ A s)).imp_right fun ha => ⟨hx, ha⟩⟩
   have hdisj (s : S) : Disjoint (A s) (B s) := Set.disjoint_left.mpr fun _ ha hb => hb.2 ha
-  have hext (s : S) := _root_.exists_isClosed_partition hZ hconn
+  have hext (s : S) := exists_isClosed_partition hZ hconn
     (hAclosed s) (hBclosed s) (hAB s) (hdisj s)
   choose P Q hPc hQc hcover hPQ hPA hQB using hext
   have hmem (s : S) (x : X) : x ∈ P s ∪ Q s := (hcover s).symm ▸ Set.mem_univ x
@@ -431,16 +431,16 @@ private theorem constantToContinuousPresheaf_stalk_bijective (X : TopCat.{u}) (S
     Function.Bijective ((TopCat.Presheaf.stalkFunctor (Type u) x).map
       (constantToContinuousPresheaf X S)) := by
   have hα : Function.Bijective (fun s : S =>
-      (constantPresheafOnSpace X (Type u) S).germ ⊤ x trivial s) :=
+      (constantPresheafOnSpace X (Type u) S).germ ⊤ x _root_.trivial s) :=
     alphaX_bijective X S x
   let P := (sheafToTop (X := X) (TopCat.discrete.obj S)).presheaf
   constructor
   · intro a b hab
     obtain ⟨sa, rfl⟩ := hα.2 a
     obtain ⟨sb, rfl⟩ := hα.2 b
-    have ha := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x trivial
+    have ha := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x _root_.trivial
       (constantToContinuousPresheaf X S) sa
-    have hb := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x trivial
+    have hb := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x _root_.trivial
       (constantToContinuousPresheaf X S) sb
     rw [ha, hb] at hab
     obtain ⟨W, hW, iU, iV, hmap⟩ := P.germ_eq x (by trivial) (by trivial)
@@ -469,10 +469,10 @@ private theorem constantToContinuousPresheaf_stalk_bijective (X : TopCat.{u}) (S
       change (ConcreteCategory.hom f) ⟨y.val, hWU y.property⟩ = a
       change (ConcreteCategory.hom f) z = a at hzE
       simpa [hz'] using hzE
-    refine ⟨(constantPresheafOnSpace X (Type u) S).germ ⊤ x trivial a, ?_⟩
-    have hmap := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x trivial
+    refine ⟨(constantPresheafOnSpace X (Type u) S).germ ⊤ x _root_.trivial a, ?_⟩
+    have hmap := TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x _root_.trivial
       (constantToContinuousPresheaf X S) a
-    have htop : P.germ ⊤ x trivial ((constantToContinuousPresheaf X S).app (op ⊤) a) =
+    have htop : P.germ ⊤ x _root_.trivial ((constantToContinuousPresheaf X S).app (op ⊤) a) =
         P.germ W x hxW ((constantToContinuousPresheaf X S).app (op W) a) := by
       have hc : P.map (homOfLE le_top).op
           ((constantToContinuousPresheaf X S).app (op ⊤) a) =
@@ -602,19 +602,19 @@ private lemma exists_globalConstantSection_germ_eq
     (X : TopCat.{u}) (S : Type u)
     (s : (constantSheafOnSpace X (Type u) S).obj.obj (op ⊤)) (x : X) :
     let F : TopCat.Sheaf (Type u) X := constantSheafOnSpace X (Type u) S
-    ∃ a : S, F.presheaf.germ ⊤ x trivial s =
-      F.presheaf.germ ⊤ x trivial (globalConstantSection X S a) := by
+    ∃ a : S, F.presheaf.germ ⊤ x _root_.trivial s =
+      F.presheaf.germ ⊤ x _root_.trivial (globalConstantSection X S a) := by
   let F : TopCat.Sheaf (Type u) X := constantSheafOnSpace X (Type u) S
-  change ∃ a : S, F.presheaf.germ ⊤ x trivial s =
-    F.presheaf.germ ⊤ x trivial (globalConstantSection X S a)
+  change ∃ a : S, F.presheaf.germ ⊤ x _root_.trivial s =
+    F.presheaf.germ ⊤ x _root_.trivial (globalConstantSection X S a)
   let P := constantPresheafOnSpace X (Type u) S
   let η := toSheafify (Opens.grothendieckTopology X) P
   let c := (TopCat.Presheaf.stalkFunctor (Type u) x).map η
   have : IsIso c :=
     TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x (Type u) P
-  obtain ⟨a, ha⟩ := (alphaX_bijective X S x).2 ((inv c) (F.presheaf.germ ⊤ x trivial s))
+  obtain ⟨a, ha⟩ := (alphaX_bijective X S x).2 ((inv c) (F.presheaf.germ ⊤ x _root_.trivial s))
   refine ⟨a, (IsIso.inv_hom_id_apply c _).symm.trans ((congrArg c ha.symm).trans ?_)⟩
-  exact TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x trivial η a
+  exact TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ x _root_.trivial η a
 
 /-- The comparison with the sheaf of continuous maps sends a `Stacks.globalConstantSection` to the
 constant map. -/
@@ -645,7 +645,7 @@ private lemma locallyConstantOfConstantSection_eq_of_germ
     (X : TopCat.{u}) (S : Type u) (x : X)
     (s t : (constantSheafOnSpace X (Type u) S).obj.obj (op ⊤))
     (h : let F : TopCat.Sheaf (Type u) X := constantSheafOnSpace X (Type u) S
-      F.presheaf.germ ⊤ x trivial s = F.presheaf.germ ⊤ x trivial t) :
+      F.presheaf.germ ⊤ x _root_.trivial s = F.presheaf.germ ⊤ x _root_.trivial t) :
     locallyConstantOfConstantSection X S s x =
       locallyConstantOfConstantSection X S t x := by
   let H := sheafToTop (X := X) (TopCat.discrete.obj S)
@@ -1145,7 +1145,7 @@ every point of `Y` in a connected set. -/
 private lemma exists_locallyConstant_extension_intersection
     {X : Type u} [TopologicalSpace X] [SpectralSpace X]
     (Y Z : Set X) (hY : IsClosed Y) (hZ : IsClosed Z)
-    (hconn : ∀ x : X, IsConnected (Z ∩ closure ({x} : Set X)))
+    (hconn : ∀ x : X, _root_.IsConnected (Z ∩ closure ({x} : Set X)))
     (S : Type u)
     (f : {z : Z | (z : X) ∈ Y} → S) (hf : IsLocallyConstant f) :
     ∃ g : Y → S, IsLocallyConstant g ∧
@@ -1153,7 +1153,7 @@ private lemma exists_locallyConstant_extension_intersection
   let : SpectralSpace Y := spectralSpace_closed_subtype Y hY
   let T : Set Y := {y | (y : X) ∈ Z}
   have hT : IsClosed T := hZ.preimage continuous_subtypeVal
-  have hconnY : ∀ y : Y, IsConnected (T ∩ closure ({y} : Set Y)) :=
+  have hconnY : ∀ y : Y, _root_.IsConnected (T ∩ closure ({y} : Set Y)) :=
     isConnected_inter_closure_closed_subtype hY hconn
   let φ : T → {z : Z | (z : X) ∈ Y} :=
     fun y => ⟨⟨y.val.val, y.property⟩, y.val.property⟩
@@ -1235,7 +1235,7 @@ trace of `Y` on `Z`, which extends to `Y` by
 private theorem surjective_restriction_closedConstantPushforward
     {X : Type u} [TopologicalSpace X] [SpectralSpace X]
     (Y Z : Set X) (hY : IsClosed Y) (hZ : IsClosed Z)
-    (hconn : ∀ x : X, IsConnected (Z ∩ closure ({x} : Set X)))
+    (hconn : ∀ x : X, _root_.IsConnected (Z ∩ closure ({x} : Set X)))
     (S : Type u) :
     Function.Surjective (globalSectionsRestriction Z
       (constantSheafPushforward Y S)) := by
@@ -1333,7 +1333,7 @@ finite constant sheaves on quasi-compact opens: such a sheaf embeds into a finit
 pushforwards of finite constant sheaves from closed constructible subsets. -/
 private theorem surjective_restriction_of_finitePresentation
     {X : Type u} [TopologicalSpace X] [SpectralSpace X]
-    (Z : Set X) (hconn : ∀ x : X, IsConnected (Z ∩ closure ({x} : Set X)))
+    (Z : Set X) (hconn : ∀ x : X, _root_.IsConnected (Z ∩ closure ({x} : Set X)))
     (F : TopCat.Sheaf (Type u) (TopCat.of X))
     (hF : HasFiniteBasisCoequalizerPresentation
       {U : Opens X | IsCompact (U : Set X)} F)
@@ -1360,7 +1360,7 @@ sections of every sheaf of sets on `X`. -/
 theorem bijective_globalSectionsRestriction_of_isConnected_inter_closure
     {X : Type u} [TopologicalSpace X] [SpectralSpace X]
     (Z : Set X) (hZ : IsClosed Z)
-    (hconn : ∀ x : X, IsConnected (Z ∩ closure ({x} : Set X)))
+    (hconn : ∀ x : X, _root_.IsConnected (Z ∩ closure ({x} : Set X)))
     (F : TopCat.Sheaf (Type u) (TopCat.of X)) :
     Function.Bijective (globalSectionsRestriction Z F) := by
   refine ⟨?_, ?_⟩

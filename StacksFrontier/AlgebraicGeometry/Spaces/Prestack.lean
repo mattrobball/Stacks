@@ -59,16 +59,18 @@ of the representable presheaf of the base.
 * [Stacks Project, Tag 04UA](https://stacks.math.columbia.edu/tag/04UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private abbrev SpacesObj :=
   Comma
@@ -81,7 +83,7 @@ private def spacesFiberPresheaf
     {U : BigFppfOver B S hS}
     (X : (spacesProjection B S hS).Fiber U) :
     (Over U)ᵒᵖ ⥤ Type u :=
-  OverShriek.fiber (𝟙 (yoneda.obj U))
+  CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U))
     (X.val.hom ≫ yoneda.map (eqToHom X.property))
 
 private theorem spacesFiberPresheaf_isSheaf
@@ -100,7 +102,7 @@ private theorem spacesFiberPresheaf_isSheaf
   have hU' : Presheaf.IsSheaf (J.over U) ((Over.forget U).op ⋙ yoneda.obj U) :=
     (Over.forget U).op_comp_isSheaf_of_isSheaf (J.over U) J (yoneda.obj U) hU
   rw [isSheaf_iff_isSheaf_of_type]
-  exact OverShriek.isSheaf_fiber (K := J.over U) (𝟙 (yoneda.obj U))
+  exact CategoryTheory.OverShriek.isSheaf_fiber (K := J.over U) (𝟙 (yoneda.obj U))
     (X.val.hom ≫ yoneda.map (eqToHom X.property))
     ((isSheaf_iff_isSheaf_of_type (J.over U) _).1 hX')
     (((isSheaf_iff_isSheaf_of_type (J.over U) _).1 hU').isSeparated)
@@ -108,13 +110,13 @@ private theorem spacesFiberPresheaf_isSheaf
 private noncomputable def overShriek_homEquiv
     {V : BigFppfOver B S hS}
     (A A' : Over (yoneda.obj V)) :
-    (OverShriek.fiber (𝟙 (yoneda.obj V)) A.hom ⟶
-      OverShriek.fiber (𝟙 (yoneda.obj V)) A'.hom) ≃ (A ⟶ A') := by
-  let e := OverShriek.presheafEquivalence (U := V)
+    (CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V)) A.hom ⟶
+      CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V)) A'.hom) ≃ (A ⟶ A') := by
+  let e := CategoryTheory.OverShriek.presheafEquivalence (U := V)
   exact (e.fullyFaithfulFunctor.homEquiv (X := e.inverse.obj A)
       (Y := e.inverse.obj A')).trans
-    (Iso.homCongr ((OverShriek.presheafCounitIso (U := V)).app A)
-      ((OverShriek.presheafCounitIso (U := V)).app A'))
+    (Iso.homCongr ((CategoryTheory.OverShriek.presheafCounitIso (U := V)).app A)
+      ((CategoryTheory.OverShriek.presheafCounitIso (U := V)).app A'))
 
 private def spacesFiberOver
     {V : BigFppfOver B S hS}
@@ -201,8 +203,8 @@ private noncomputable def spacesFiberHomEquiv
     {V : BigFppfOver B S hS}
     (X Y : (spacesProjection B S hS).Fiber V) :
     (X ⟶ Y) ≃ (spacesFiberPresheaf B S hS X ⟶ spacesFiberPresheaf B S hS Y) := by
-  change (X ⟶ Y) ≃ (OverShriek.fiber (𝟙 (yoneda.obj V))
-    (spacesFiberOver B S hS X).hom ⟶ OverShriek.fiber (𝟙 (yoneda.obj V))
+  change (X ⟶ Y) ≃ (CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V))
+    (spacesFiberOver B S hS X).hom ⟶ CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V))
       (spacesFiberOver B S hS Y).hom)
   exact (spacesFiberOverHomEquiv B S hS X Y).trans
     (overShriek_homEquiv B S hS (spacesFiberOver B S hS X)
@@ -212,8 +214,8 @@ private noncomputable def presheafFiberPullbackIso
     {V U : BigFppfOver B S hS} (g : V ⟶ U)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (φ : F ⟶ yoneda.obj U) :
-    OverShriek.fiber (𝟙 (yoneda.obj V)) (pullback.fst (yoneda.map g) φ) ≅
-      (Over.map g).op ⋙ OverShriek.fiber (𝟙 (yoneda.obj U)) φ := by
+    CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj V)) (pullback.fst (yoneda.map g) φ) ≅
+      (Over.map g).op ⋙ CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj U)) φ := by
   classical
   refine NatIso.ofComponents (fun W => ?_) ?_
   · let e : ((pullback (yoneda.map g) φ).obj (op W.unop.left)) ≃
@@ -361,11 +363,11 @@ private noncomputable def spacesChosenPullbackIso
     [hFib : (spacesProjection B S hS).IsFibered]
     {U V : BigFppfOver B S hS}
     (X : (spacesProjection B S hS).Fiber U) (g : V ⟶ U) :
-    Functor.pullbackFiber (spacesProjection B S hS) X g ≅
+    CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X g ≅
       ⟨spacesExplicitPullback B S hS X.val (g ≫ eqToHom X.property.symm), by
         simp [spacesExplicitPullback, spacesProjection]⟩ := by
   rcases X with ⟨X0, rfl⟩
-  change Functor.pullbackFiber (spacesProjection B S hS) ⟨X0, rfl⟩ g ≅
+  change CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) ⟨X0, rfl⟩ g ≅
     ⟨spacesExplicitPullback B S hS X0 g, by
       simp [spacesExplicitPullback, spacesProjection]⟩
   let p := spacesProjection B S hS
@@ -376,12 +378,12 @@ private noncomputable def spacesChosenPullbackIso
     letI : p.IsStronglyCartesian g ψ :=
       spacesExplicitPullbackMap_isStronglyCartesian B S hS X0 g
     Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p g ψ
-  exact Functor.fiberIsoOfCartesian g φ ψ hφ hψ
+  exact CategoryTheory.Functor.fiberIsoOfCartesian g φ ψ hφ hψ
 
 private noncomputable def spacesFiberPresheafFunctor
     (V : BigFppfOver B S hS) :
     (spacesProjection B S hS).Fiber V ⥤ (Over V)ᵒᵖ ⥤ Type u :=
-  spacesFiberOverFunctor B S hS V ⋙ OverShriek.fiberFunctor (𝟙 (yoneda.obj V))
+  spacesFiberOverFunctor B S hS V ⋙ CategoryTheory.OverShriek.fiberFunctor (𝟙 (yoneda.obj V))
 
 -- The presheaf equivalence and its counit require deeper reduction here.
 private lemma spacesFiberHomEquiv_eq_map
@@ -389,33 +391,33 @@ private lemma spacesFiberHomEquiv_eq_map
     {X Y : (spacesProjection B S hS).Fiber V} (m : X ⟶ Y) :
     spacesFiberHomEquiv B S hS X Y m =
       (spacesFiberPresheafFunctor B S hS V).map m := by
-  let E := OverShriek.presheafEquivalence (U := V)
+  let E := CategoryTheory.OverShriek.presheafEquivalence (U := V)
   let FF := E.fullyFaithfulFunctor
   let A := spacesFiberOver B S hS X
   let A' := spacesFiberOver B S hS Y
-  let c := OverShriek.presheafCounitIso (U := V)
+  let c := CategoryTheory.OverShriek.presheafCounitIso (U := V)
   let φ := spacesFiberOverHom B S hS m
-  have hn : OverShriek.presheafFunctorToOver.map
-        ((OverShriek.fiberFunctor (𝟙 (yoneda.obj V))).map φ) ≫ c.hom.app A' =
+  have hn : CategoryTheory.OverShriek.presheafFunctorToOver.map
+        ((CategoryTheory.OverShriek.fiberFunctor (𝟙 (yoneda.obj V))).map φ) ≫ c.hom.app A' =
       c.hom.app A ≫ φ := by
     simpa only [Functor.comp_map, Functor.id_map, A, A'] using
       c.hom.naturality φ
-  have hn' : OverShriek.presheafFunctorToOver.map ((OverShriek.fiberFunctor
+  have hn' : CategoryTheory.OverShriek.presheafFunctorToOver.map ((CategoryTheory.OverShriek.fiberFunctor
         (𝟙 (yoneda.obj V))).map φ) ≫ (c.app A').hom = (c.app A).hom ≫ φ := hn
   have hleft :
-      OverShriek.presheafFunctorToOver.map (spacesFiberHomEquiv B S hS X Y m) =
+      CategoryTheory.OverShriek.presheafFunctorToOver.map (spacesFiberHomEquiv B S hS X Y m) =
         (Iso.homCongr (c.app A) (c.app A')).symm φ := by
-    change OverShriek.presheafFunctorToOver.map
+    change CategoryTheory.OverShriek.presheafFunctorToOver.map
         (FF.preimage ((Iso.homCongr (c.app A) (c.app A')).symm φ)) = _
     exact FF.map_preimage _
   have hright :
-      OverShriek.presheafFunctorToOver.map
-          ((OverShriek.fiberFunctor (𝟙 (yoneda.obj V))).map φ) =
+      CategoryTheory.OverShriek.presheafFunctorToOver.map
+          ((CategoryTheory.OverShriek.fiberFunctor (𝟙 (yoneda.obj V))).map φ) =
         (Iso.homCongr (c.app A) (c.app A')).symm φ := by
     apply (cancel_mono (c.app A').hom).1
     calc
-      OverShriek.presheafFunctorToOver.map
-          ((OverShriek.fiberFunctor (𝟙 (yoneda.obj V))).map φ) ≫
+      CategoryTheory.OverShriek.presheafFunctorToOver.map
+          ((CategoryTheory.OverShriek.fiberFunctor (𝟙 (yoneda.obj V))).map φ) ≫
           (c.app A').hom = (c.app A).hom ≫ φ := hn'
       _ = ((Iso.homCongr (c.app A) (c.app A')).symm φ) ≫ (c.app A').hom := by
             simp [Iso.homCongr, Category.assoc]
@@ -436,14 +438,14 @@ private noncomputable def spacesChosenPullbackPresheafIso
     {U V : BigFppfOver B S hS}
     (X : (spacesProjection B S hS).Fiber U) (g : V ⟶ U) :
     spacesFiberPresheaf B S hS
-        (Functor.pullbackFiber (spacesProjection B S hS) X g) ≅
+        (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X g) ≅
       (Over.map g).op ⋙ spacesFiberPresheaf B S hS X := by
   classical
   rcases X with ⟨X0, rfl⟩
   let e := spacesChosenPullbackIso (B := B) (S := S) (hS := hS) ⟨X0, rfl⟩ g
   have e' := (spacesFiberPresheafFunctor B S hS V).mapIso e
   dsimp [spacesFiberPresheafFunctor, spacesFiberOverFunctor, spacesFiberOver,
-    spacesFiberPresheaf, OverShriek.fiberFunctor] at e'
+    spacesFiberPresheaf, CategoryTheory.OverShriek.fiberFunctor] at e'
   exact e' ≪≫ presheafFiberPullbackIso B S hS g X0.hom
 
 private lemma spacesChosenPullbackPresheafIso_apply_val
@@ -452,7 +454,7 @@ private lemma spacesChosenPullbackPresheafIso_apply_val
     (X : (spacesProjection B S hS).Fiber U) (f : V ⟶ U)
     (T : Over V)
     (s : (spacesFiberPresheaf B S hS
-      (Functor.pullbackFiber (spacesProjection B S hS) X f)).obj (op T)) :
+      (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f)).obj (op T)) :
     ((spacesChosenPullbackPresheafIso B S hS X f).hom.app (op T) s).val =
       (Functor.IsPreFibered.pullbackMap X.property f).left.hom.app (op T.left) s.val := by
   rcases X with ⟨X0, rfl⟩
@@ -469,8 +471,8 @@ private lemma spacesChosenPullbackPresheafIso_apply_val
       exact spacesExplicitPullbackMap_isStronglyCartesian B S hS X0 f
     exact Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian p f ψ
   have hfac : e.hom.val.left.hom ≫ ψ.left.hom = φ.left.hom := by
-    have hh := Functor.fiberIsoOfCartesian_hom_fac (p := p) (b := f) (a := X0)
-      (z := Functor.pullbackFiber p ⟨X0, rfl⟩ f)
+    have hh := CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac (p := p) (b := f) (a := X0)
+      (z := CategoryTheory.Functor.pullbackFiber p ⟨X0, rfl⟩ f)
       (z' := ⟨spacesExplicitPullback B S hS X0 f, by
         rfl⟩) φ ψ hφ hψ
     exact congrArg (fun k => k.left.hom) hh
@@ -522,7 +524,7 @@ private lemma spacesChosenPullbackPresheafIso_natural
     {X Y : (spacesProjection B S hS).Fiber U} (m : X ⟶ Y)
     (f : V ⟶ U) :
     (spacesFiberPresheafFunctor B S hS V).map
-        (Functor.pullbackFiberHom m f) ≫
+        (CategoryTheory.Functor.pullbackFiberHom m f) ≫
       (spacesChosenPullbackPresheafIso B S hS Y f).hom =
     (spacesChosenPullbackPresheafIso B S hS X f).hom ≫
       Functor.whiskerLeft (Over.map f).op
@@ -534,17 +536,17 @@ private lemma spacesChosenPullbackPresheafIso_natural
   apply Subtype.ext
   change ((spacesChosenPullbackPresheafIso B S hS Y f).hom.app T
       (((spacesFiberPresheafFunctor B S hS V).map
-        (Functor.pullbackFiberHom m f)).app T s)).val = _
+        (CategoryTheory.Functor.pullbackFiberHom m f)).app T s)).val = _
   rw [spacesChosenPullbackPresheafIso_apply_val B S hS Y f T.unop
     (((spacesFiberPresheafFunctor B S hS V).map
-      (Functor.pullbackFiberHom m f)).app T s)]
+      (CategoryTheory.Functor.pullbackFiberHom m f)).app T s)]
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, CategoryTheory.comp_apply]
   have hX : ((spacesChosenPullbackPresheafIso B S hS X f).hom.app T s).val =
       (Functor.IsPreFibered.pullbackMap X.property f).left.hom.app (op T.unop.left) s.val := by
     simpa using spacesChosenPullbackPresheafIso_apply_val
       (B := B) (S := S) (hS := hS) (X := X) (f := f) (T := T.unop) s
   have hfac := congrArg (fun k => k.left.hom)
-    (Functor.pullbackFiberHom_fac m f)
+    (CategoryTheory.Functor.pullbackFiberHom_fac m f)
   have hfac' := congrArg (fun k => k.app (op T.unop.left) s.val) hfac
   have hfac'' :
       (Functor.IsPreFibered.pullbackMap Y.property f).left.hom.app (op T.unop.left)
@@ -595,11 +597,11 @@ private lemma spacesChosenPullbackPresheafIso_comp_named
     (X : (spacesProjection B S hS).Fiber U) (f : V ⟶ U) (g : W ⟶ V)
     (b : W ⟶ U) (h : g ≫ f = b) :
     (spacesChosenPullbackPresheafIso B S hS
-      (Functor.pullbackFiber (spacesProjection B S hS) X f) g).hom ≫
+      (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f) g).hom ≫
         (Functor.isoWhiskerLeft (Over.map g).op
           (spacesChosenPullbackPresheafIso B S hS X f)).hom =
       (spacesFiberPresheafFunctor B S hS W).map
-          (Functor.pullbackFiberCompIso' X f g b h).hom ≫
+          (CategoryTheory.Functor.pullbackFiberCompIso' X f g b h).hom ≫
     (spacesChosenPullbackPresheafIso B S hS X b).hom ≫
       (Functor.isoWhiskerRight (spacesOverMapCompNamed B S hS f g b h).symm
         (spacesFiberPresheaf B S hS X)).hom := by
@@ -610,14 +612,14 @@ private lemma spacesChosenPullbackPresheafIso_comp_named
   apply Subtype.ext
   let T' := (Over.map g).obj T.unop
   let e₁ := spacesChosenPullbackPresheafIso B S hS
-    (Functor.pullbackFiber (spacesProjection B S hS) X f) g
+    (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f) g
   let e₂ := spacesChosenPullbackPresheafIso B S hS X f
   let e₃ := spacesChosenPullbackPresheafIso B S hS X b
-  let c := Functor.pullbackFiberCompIso' X f g b h
+  let c := CategoryTheory.Functor.pullbackFiberCompIso' X f g b h
   let u := e₁.hom.app T s
   let z := (spacesFiberPresheafFunctor B S hS W).map c.hom |>.app T s
   let ag := (Functor.IsPreFibered.pullbackMap
-    (Functor.pullbackFiber (spacesProjection B S hS) X f).property g).left.hom.app
+    (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f).property g).left.hom.app
       (op T.unop.left)
   let af := (Functor.IsPreFibered.pullbackMap X.property f).left.hom.app (op T'.left)
   let ac := (Functor.Fiber.fiberInclusion.map c.hom).left.hom.app (op T.unop.left)
@@ -625,12 +627,12 @@ private lemma spacesChosenPullbackPresheafIso_comp_named
   have hu : u.val = ag s.val := by
     simpa [u, e₁, ag] using
       spacesChosenPullbackPresheafIso_apply_val B S hS
-        (Functor.pullbackFiber (spacesProjection B S hS) X f) g T.unop s
+        (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f) g T.unop s
   have hv : (e₂.hom.app (op T') u).val = af u.val := by
     simpa [e₂, af] using
       spacesChosenPullbackPresheafIso_apply_val B S hS X f T' u
   have hz : z.val = ac s.val := by
-    change ((OverShriek.fiberMap (𝟙 (yoneda.obj W))
+    change ((CategoryTheory.OverShriek.fiberMap (𝟙 (yoneda.obj W))
       (spacesFiberOverHom B S hS c.hom)).app T s).val = ac s.val
     rfl
   have hw : (e₃.hom.app T z).val = agf z.val := by
@@ -639,9 +641,9 @@ private lemma spacesChosenPullbackPresheafIso_comp_named
       (spacesFiberPresheaf B S hS X)).hom.app T (e₃.hom.app T z)).val =
       (e₃.hom.app T z).val := by
     cases h
-    simp [spacesOverMapCompNamed, spacesFiberPresheaf, OverShriek.fiber, Over.isoMk]
+    simp [spacesOverMapCompNamed, spacesFiberPresheaf, CategoryTheory.OverShriek.fiber, Over.isoMk]
   have hcomp := congrArg (fun k => k.left.hom.app (op T.unop.left) s.val)
-    (Functor.pullbackFiberCompIso'_hom_fac X f g b h)
+    (CategoryTheory.Functor.pullbackFiberCompIso'_hom_fac X f g b h)
   have hcomp' : af (ag s.val) = agf (ac s.val) := by
     have hh := hcomp.symm
     simp only [Comma.comp_left,
@@ -666,20 +668,20 @@ private lemma spacesChosenPullbackHom_comp_named
     {U V W : BigFppfOver B S hS}
     {X Y : (spacesProjection B S hS).Fiber U}
     (f : V ⟶ U)
-    (m : (Functor.pullbackFiber (spacesProjection B S hS) X f) ⟶
-      (Functor.pullbackFiber (spacesProjection B S hS) Y f))
+    (m : (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f) ⟶
+      (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y f))
     (g : W ⟶ V) (b : W ⟶ U)
     (h : g ≫ f = b) :
-    let cX := Functor.pullbackFiberCompIso' X f g b h
-    let cY := Functor.pullbackFiberCompIso' Y f g b h
+    let cX := CategoryTheory.Functor.pullbackFiberCompIso' X f g b h
+    let cY := CategoryTheory.Functor.pullbackFiberCompIso' Y f g b h
     let eXf := spacesChosenPullbackPresheafIso B S hS X f
     let eYf := spacesChosenPullbackPresheafIso B S hS Y f
     let eXb := spacesChosenPullbackPresheafIso B S hS X b
     let eYb := spacesChosenPullbackPresheafIso B S hS Y b
-    let m₂ := cX.inv ≫ Functor.pullbackFiberHom m g ≫ cY.hom
+    let m₂ := cX.inv ≫ CategoryTheory.Functor.pullbackFiberHom m g ≫ cY.hom
     (Iso.homCongr eXb eYb (spacesFiberHomEquiv B S hS
-      (Functor.pullbackFiber (spacesProjection B S hS) X b)
-      (Functor.pullbackFiber (spacesProjection B S hS) Y b) m₂)) ≫
+      (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X b)
+      (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y b) m₂)) ≫
       (Functor.isoWhiskerRight (spacesOverMapCompNamed B S hS f g b h).symm
         (spacesFiberPresheaf B S hS Y)).hom =
     (Functor.isoWhiskerRight (spacesOverMapCompNamed B S hS f g b h).symm
@@ -687,19 +689,19 @@ private lemma spacesChosenPullbackHom_comp_named
       Functor.whiskerLeft (Over.map g).op
         (Iso.homCongr eXf eYf
           (spacesFiberHomEquiv B S hS
-            (Functor.pullbackFiber (spacesProjection B S hS) X f)
-            (Functor.pullbackFiber (spacesProjection B S hS) Y f)
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f)
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y f)
             m)) := by
-  let cX := Functor.pullbackFiberCompIso' X f g b h
-  let cY := Functor.pullbackFiberCompIso' Y f g b h
+  let cX := CategoryTheory.Functor.pullbackFiberCompIso' X f g b h
+  let cY := CategoryTheory.Functor.pullbackFiberCompIso' Y f g b h
   let eXf := spacesChosenPullbackPresheafIso B S hS X f
   let eYf := spacesChosenPullbackPresheafIso B S hS Y f
   let eXb := spacesChosenPullbackPresheafIso B S hS X b
   let eYb := spacesChosenPullbackPresheafIso B S hS Y b
   let DX := spacesChosenPullbackPresheafIso B S hS
-    (Functor.pullbackFiber (spacesProjection B S hS) X f) g
+    (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f) g
   let DY := spacesChosenPullbackPresheafIso B S hS
-    (Functor.pullbackFiber (spacesProjection B S hS) Y f) g
+    (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y f) g
   let SX := Functor.isoWhiskerRight (spacesOverMapCompNamed B S hS f g b h).symm
     (spacesFiberPresheaf B S hS X)
   let SY := Functor.isoWhiskerRight (spacesOverMapCompNamed B S hS f g b h).symm
@@ -707,7 +709,7 @@ private lemma spacesChosenPullbackHom_comp_named
   let G := (Over.map g).op
   let iX := DX ≪≫ Functor.isoWhiskerLeft G eXf
   let jX := (spacesFiberPresheafFunctor B S hS W).mapIso cX ≪≫ eXb ≪≫ SX
-  let m₂ := cX.inv ≫ Functor.pullbackFiberHom m g ≫ cY.hom
+  let m₂ := cX.inv ≫ CategoryTheory.Functor.pullbackFiberHom m g ≫ cY.hom
   have hcompX := spacesChosenPullbackPresheafIso_comp_named B S hS X f g b h
   have hcompY := spacesChosenPullbackPresheafIso_comp_named B S hS Y f g b h
   have hnat := spacesChosenPullbackPresheafIso_natural B S hS m g
@@ -727,32 +729,32 @@ private lemma spacesChosenPullbackHom_comp_named
       _ = SX.hom ≫ Functor.whiskerLeft G eXf.inv ≫ DX.inv := by
           rw [hXmove']
   have hnat' : (spacesFiberPresheafFunctor B S hS W).map
-        (Functor.pullbackFiberHom m g) ≫ DY.hom =
+        (CategoryTheory.Functor.pullbackFiberHom m g) ≫ DY.hom =
       DX.hom ≫ Functor.whiskerLeft G
         ((spacesFiberPresheafFunctor B S hS V).map m) := by
     simpa [DX, DY, G] using hnat
   have hnat'' : DX.inv ≫
-      (spacesFiberPresheafFunctor B S hS W).map (Functor.pullbackFiberHom m g) ≫ DY.hom =
+      (spacesFiberPresheafFunctor B S hS W).map (CategoryTheory.Functor.pullbackFiberHom m g) ≫ DY.hom =
       Functor.whiskerLeft G ((spacesFiberPresheafFunctor B S hS V).map m) := by
     calc
       DX.inv ≫ (spacesFiberPresheafFunctor B S hS W).map
-          (Functor.pullbackFiberHom m g) ≫ DY.hom =
+          (CategoryTheory.Functor.pullbackFiberHom m g) ≫ DY.hom =
           DX.inv ≫ ((spacesFiberPresheafFunctor B S hS W).map
-            (Functor.pullbackFiberHom m g) ≫ DY.hom) := by simp
+            (CategoryTheory.Functor.pullbackFiberHom m g) ≫ DY.hom) := by simp
       _ = DX.inv ≫ (DX.hom ≫ Functor.whiskerLeft G
             ((spacesFiberPresheafFunctor B S hS V).map m)) := by rw [hnat']
       _ = Functor.whiskerLeft G
             ((spacesFiberPresheafFunctor B S hS V).map m) := by simp
   have hnatComp :
       (SX.hom ≫ Functor.whiskerLeft G eXf.inv ≫ DX.inv) ≫
-        (spacesFiberPresheafFunctor B S hS W).map (Functor.pullbackFiberHom m g) ≫
+        (spacesFiberPresheafFunctor B S hS W).map (CategoryTheory.Functor.pullbackFiberHom m g) ≫
         (DY.hom ≫ Functor.whiskerLeft G eYf.hom) =
       SX.hom ≫ Functor.whiskerLeft G
         (eXf.inv ≫ (spacesFiberPresheafFunctor B S hS V).map m ≫ eYf.hom) := by
     calc
       _ = SX.hom ≫ Functor.whiskerLeft G eXf.inv ≫
           (DX.inv ≫ (spacesFiberPresheafFunctor B S hS W).map
-            (Functor.pullbackFiberHom m g) ≫ DY.hom) ≫
+            (CategoryTheory.Functor.pullbackFiberHom m g) ≫ DY.hom) ≫
           Functor.whiskerLeft G eYf.hom := by simp [Category.assoc]
       _ = SX.hom ≫ Functor.whiskerLeft G eXf.inv ≫
           Functor.whiskerLeft G ((spacesFiberPresheafFunctor B S hS V).map m) ≫
@@ -768,18 +770,18 @@ private lemma spacesChosenPullbackHom_comp_named
   calc
     eXb.inv ≫ (spacesFiberPresheafFunctor B S hS W).map m₂ ≫ eYb.hom ≫ SY.hom =
         (eXb.inv ≫ (spacesFiberPresheafFunctor B S hS W).map cX.inv) ≫
-          (spacesFiberPresheafFunctor B S hS W).map (Functor.pullbackFiberHom m g) ≫
+          (spacesFiberPresheafFunctor B S hS W).map (CategoryTheory.Functor.pullbackFiberHom m g) ≫
           ((spacesFiberPresheafFunctor B S hS W).map cY.hom ≫ eYb.hom ≫ SY.hom) := by
             simp [m₂, Functor.map_comp, Category.assoc]
     _ = (SX.hom ≫ Functor.whiskerLeft G eXf.inv ≫ DX.inv) ≫
-          (spacesFiberPresheafFunctor B S hS W).map (Functor.pullbackFiberHom m g) ≫
+          (spacesFiberPresheafFunctor B S hS W).map (CategoryTheory.Functor.pullbackFiberHom m g) ≫
           (DY.hom ≫ Functor.whiskerLeft G eYf.hom) := by rw [hXmove, hcompY']
     _ = SX.hom ≫ Functor.whiskerLeft G
           (eXf.inv ≫ (spacesFiberPresheafFunctor B S hS V).map m ≫ eYf.hom) := hnatComp
     _ = SX.hom ≫ Functor.whiskerLeft G
           (Iso.homCongr eXf eYf (spacesFiberHomEquiv B S hS
-            (Functor.pullbackFiber (spacesProjection B S hS) X f)
-            (Functor.pullbackFiber (spacesProjection B S hS) Y f)
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f)
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y f)
             m)) := by
       simp [Iso.homCongr, spacesFiberHomEquiv_eq_map]
 
@@ -881,10 +883,10 @@ private noncomputable def spacesMorSectionEquiv
     [hFib : (spacesProjection B S hS).IsFibered]
     {U : BigFppfOver B S hS}
     (X Y : (spacesProjection B S hS).Fiber U) (T : Over U) :
-    (Functor.morPresheaf (spacesProjection B S hS) X Y).obj (op T) ≃
+    (CategoryTheory.Functor.morPresheaf (spacesProjection B S hS) X Y).obj (op T) ≃
       (presheafHom (spacesFiberPresheaf B S hS X) (spacesFiberPresheaf B S hS Y)).obj (op T) := by
-  let X' := Functor.pullbackFiber (spacesProjection B S hS) X T.hom
-  let Y' := Functor.pullbackFiber (spacesProjection B S hS) Y T.hom
+  let X' := CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X T.hom
+  let Y' := CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y T.hom
   let eX := spacesChosenPullbackPresheafIso B S hS X T.hom
   let eY := spacesChosenPullbackPresheafIso B S hS Y T.hom
   change (X' ⟶ Y') ≃ _
@@ -903,7 +905,7 @@ private noncomputable def spacesMorPresheafIso
     [hFib : (spacesProjection B S hS).IsFibered]
     {U : BigFppfOver B S hS}
     (X Y : (spacesProjection B S hS).Fiber U) :
-    Functor.morPresheaf (spacesProjection B S hS) X Y ≅
+    CategoryTheory.Functor.morPresheaf (spacesProjection B S hS) X Y ≅
       presheafHom (spacesFiberPresheaf B S hS X) (spacesFiberPresheaf B S hS Y) :=
   NatIso.ofComponents
     (fun T => (spacesMorSectionEquiv B S hS X Y T.unop).toIso)
@@ -911,11 +913,11 @@ private noncomputable def spacesMorPresheafIso
       intro T₁ T₂ q
       ext m
       change spacesMorSectionEquiv B S hS X Y T₂.unop
-          ((Functor.morPresheaf (spacesProjection B S hS) X Y).map q m) =
+          ((CategoryTheory.Functor.morPresheaf (spacesProjection B S hS) X Y).map q m) =
         (presheafHom (spacesFiberPresheaf B S hS X)
           (spacesFiberPresheaf B S hS Y)).map q
           (spacesMorSectionEquiv B S hS X Y T₁.unop m)
-      rw [Functor.morPresheaf_map_apply, Functor.morRestrict_eq_pullbackFiberHom]
+      rw [CategoryTheory.Functor.morPresheaf_map_apply, CategoryTheory.Functor.morRestrict_eq_pullbackFiberHom]
       let W := (Functor.whiskeringLeft (Over (unop T₂).left)ᵒᵖ
         (Over (unop T₂))ᵒᵖ (Type u)).obj
           (Over.iteratedSliceBackward (unop T₂)).op
@@ -931,36 +933,36 @@ private noncomputable def spacesMorPresheafIso
       let T₂' := unop T₂
       let eX₂ := spacesChosenPullbackPresheafIso B S hS X T₂'.hom
       let eY₂ := spacesChosenPullbackPresheafIso B S hS Y T₂'.hom
-      let cX := Functor.pullbackFiberCompIso' X (unop T₁).hom
+      let cX := CategoryTheory.Functor.pullbackFiberCompIso' X (unop T₁).hom
         (Over.Hom.left q.unop) T₂'.hom (Over.w q.unop)
-      let cY := Functor.pullbackFiberCompIso' Y (unop T₁).hom
+      let cY := CategoryTheory.Functor.pullbackFiberCompIso' Y (unop T₁).hom
         (Over.Hom.left q.unop) T₂'.hom (Over.w q.unop)
-      let m₂ := cX.inv ≫ Functor.pullbackFiberHom m (Over.Hom.left q.unop) ≫ cY.hom
+      let m₂ := cX.inv ≫ CategoryTheory.Functor.pullbackFiberHom m (Over.Hom.left q.unop) ≫ cY.hom
       let α₂ := (Iso.homCongr eX₂ eY₂)
         ((spacesFiberHomEquiv B S hS
-          (Functor.pullbackFiber (spacesProjection B S hS) X T₂'.hom)
-          (Functor.pullbackFiber (spacesProjection B S hS) Y T₂'.hom)) m₂)
+          (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X T₂'.hom)
+          (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y T₂'.hom)) m₂)
       let f₁ := (unop T₁).hom
       let g₁ := Over.Hom.left q.unop
       let eX₁ := spacesChosenPullbackPresheafIso B S hS X f₁
       let eY₁ := spacesChosenPullbackPresheafIso B S hS Y f₁
       let α₁ := Iso.homCongr eX₁ eY₁
         (spacesFiberHomEquiv B S hS
-          (Functor.pullbackFiber (spacesProjection B S hS) X f₁)
-          (Functor.pullbackFiber (spacesProjection B S hS) Y f₁) m)
+          (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f₁)
+          (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y f₁) m)
       let α := (spacesHomEquivIteratedSlice B S hS
         (spacesFiberPresheaf B S hS X) (spacesFiberPresheaf B S hS Y)
         (unop T₁)).symm
           (eX₁.inv ≫ spacesFiberHomEquiv B S hS
-            (Functor.pullbackFiber (spacesProjection B S hS) X f₁)
-            (Functor.pullbackFiber (spacesProjection B S hS) Y f₁) m ≫ eY₁.hom)
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X f₁)
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y f₁) m ≫ eY₁.hom)
       have hAlpha : α = (spacesHomEquivIteratedSlice B S hS
           (spacesFiberPresheaf B S hS X) (spacesFiberPresheaf B S hS Y)
           (unop T₁)).symm
         ((spacesChosenPullbackPresheafIso B S hS X (unop T₁).hom).inv ≫
           spacesFiberHomEquiv B S hS
-            (Functor.pullbackFiber (spacesProjection B S hS) X (unop T₁).hom)
-            (Functor.pullbackFiber (spacesProjection B S hS) Y (unop T₁).hom) m ≫
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) X (unop T₁).hom)
+            (CategoryTheory.Functor.pullbackFiber (spacesProjection B S hS) Y (unop T₁).hom) m ≫
           (spacesChosenPullbackPresheafIso B S hS Y (unop T₁).hom).hom) := rfl
       have hsec : spacesMorSectionEquiv B S hS X Y T₁.unop m = α := rfl
       let SX := Functor.isoWhiskerRight
@@ -1032,7 +1034,7 @@ private noncomputable def spacesMorPresheafIso
           simp [κ, SX, spacesOverMapCompNamed, iteratedSliceBackwardMapIso,
             Over.iteratedSliceBackward, Over.iteratedSliceForward,
             Over.iteratedSliceEquiv, Over.isoMk, Over.homMk,
-            spacesFiberPresheaf, OverShriek.fiber,
+            spacesFiberPresheaf, CategoryTheory.OverShriek.fiber,
             id_apply] at hκAt'
           change ((SY.inv.app W'
               ((Functor.whiskerLeft (Over.map g₁).op α₁).app W'
@@ -1051,7 +1053,7 @@ private noncomputable def spacesMorPresheafIso
               simp only [Comma.snd_obj, ObjectProperty.ι_obj, Functor.op_obj, Over.map_obj_left,
                 yoneda_obj_obj, NatTrans.comp_app, yoneda_map_app, types_comp_apply,
                 TypeCat.hom_ofHom, TypeCat.Fun.coe_mk, NatTrans.id_app, Over.map_obj_hom,
-                types_id_apply, spacesFiberPresheaf, OverShriek.fiber, spacesOverMapCompNamed,
+                types_id_apply, spacesFiberPresheaf, CategoryTheory.OverShriek.fiber, spacesOverMapCompNamed,
                 Functor.comp_obj, Over.isoMk, Iso.op_symm, id_eq, Functor.isoWhiskerRight_inv,
                 Iso.symm_inv, Functor.whiskerRight_app, NatIso.ofComponents_hom_app, Iso.symm_hom,
                 Iso.op_inv, Quiver.Hom.unop_op, CostructuredArrow.isoMk_inv_left, Iso.refl_inv,
@@ -1089,8 +1091,8 @@ theorem spacesProjection_isMorSheaf :
       spacesProjection_isFibered B S hS
     ∀ (U : BigFppfOver B S hS)
       (X Y : (spacesProjection B S hS).Fiber U),
-      (spacesProjection B S hS).IsMorSheaf
-        (BigFppfOver.topology B S hS) U X Y := by
+      (CategoryTheory.Functor.IsMorSheaf (spacesProjection B S hS)
+        (BigFppfOver.topology B S hS) U X Y) := by
   intro U X Y
   let J := BigFppfOver.topology B S hS
   let FX : Sheaf (J.over U) (Type u) :=
@@ -1099,7 +1101,7 @@ theorem spacesProjection_isMorSheaf :
     ⟨spacesFiberPresheaf B S hS Y, spacesFiberPresheaf_isSheaf B S hS Y⟩
   have hHom : Presheaf.IsSheaf (J.over U) (presheafHom FX.obj FY.obj) :=
     Presheaf.IsSheaf.hom FX.obj FY.obj FY.property
-  unfold Functor.IsMorSheaf
+  unfold CategoryTheory.Functor.IsMorSheaf
   have : (spacesProjection B S hS).IsFibered :=
     spacesProjection_isFibered B S hS
   exact (Presheaf.isSheaf_of_iso_iff (spacesMorPresheafIso B S hS X Y)).2 hHom
@@ -1107,3 +1109,4 @@ theorem spacesProjection_isMorSheaf :
 end AlgebraicGeometry
 
 end
+end Stacks

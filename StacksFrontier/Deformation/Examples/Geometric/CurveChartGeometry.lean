@@ -36,7 +36,8 @@ is affine because `X_red → X` restricted to it is a thickening of an affine sc
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -60,7 +61,7 @@ theorem exists_isAffineOpen_subset_le_of_topologicalKrullDim_le_one [IsSeparated
   have hι : Stacks.Thickenings.IsThickening ι :=
     AlgebraicGeometry.FormalSpace.isThickening_nilradical_subschemeι X
   have : IsClosedImmersion ι := hι.1
-  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := isReduced_nilradical_subscheme X
+  have : AlgebraicGeometry.IsReduced X.nilradical.subscheme := AlgebraicGeometry.isReduced_nilradical_subscheme X
   have : AlgebraicGeometry.IsNoetherian X.nilradical.subscheme :=
     Stacks.HQuasiProjectiveDimensionOne.isNoetherian_of_finiteType_over_field (ι ≫ f)
   have : X.nilradical.subscheme.IsSeparated :=
@@ -68,7 +69,7 @@ theorem exists_isAffineOpen_subset_le_of_topologicalKrullDim_le_one [IsSeparated
   have hdim' : topologicalKrullDim (X.nilradical.subscheme : Type u) ≤ 1 := by
     rwa [IsHomeomorph.topologicalKrullDim_eq _ hι.isHomeomorph]
   obtain ⟨L, hLinv, hL⟩ :=
-    InvertibleSheafGeneral.exists_isAmple_of_isReduced_of_topologicalKrullDim_le_one
+    AlgebraicGeometry.InvertibleSheafGeneral.exists_isAmple_of_isReduced_of_topologicalKrullDim_le_one
       X.nilradical.subscheme hdim'
   have := hLinv
   have hE' : (ι.base ⁻¹' E).Finite := hE.preimage ι.isClosedEmbedding.injective.injOn
@@ -170,3 +171,4 @@ theorem smooth_sectionsAlgebra_of_le_smoothLocus [LocallyOfFinitePresentation f]
   exact isSmoothAt_primeIdealOf f hU x (hle x.property)
 
 end Deformation.Examples
+end Stacks

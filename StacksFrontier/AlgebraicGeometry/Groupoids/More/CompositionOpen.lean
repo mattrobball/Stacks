@@ -30,7 +30,8 @@ morphism is `G.comp.left`.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
@@ -60,3 +61,4 @@ public theorem isOpenMap_comp_of_objects_isFieldSpectrum
   exact hp.comp ((Over.forget S).mapIso (asIso d)).inv.homeomorph.isOpenMap
 
 end AlgebraicGeometry.GroupoidScheme
+end Stacks

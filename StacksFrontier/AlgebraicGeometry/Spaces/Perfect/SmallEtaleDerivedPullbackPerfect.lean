@@ -45,6 +45,7 @@ pullback of `AlgebraicGeometry.Space.smallEtaleRingedToposHom f` with the module
 * [Stacks Project, Tag 08H6](https://stacks.math.columbia.edu/tag/08H6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
@@ -57,16 +58,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- An object isomorphic to a perfect object is perfect. -/
@@ -200,7 +202,7 @@ def smallEtaleDerivedModulePullbackModelIso :
         (spacesEtaleModelHom B S hS f) ⋙ spacesEtaleModelModulesDerivedFunctor B S hS X ≅
       spacesEtaleModelModulesDerivedFunctor B S hS Y ⋙
         smallEtaleDerivedModulePullback B S hS f :=
-  Functor.totalLeftDerivedConjugateIso _ DerivedCategory.Qh DerivedCategory.Qh _
+  CategoryTheory.Functor.totalLeftDerivedConjugateIso _ DerivedCategory.Qh DerivedCategory.Qh _
     (smallEtaleModuleQuasiIso B S hS Y) _ _ (spacesEtaleModelModulesFactorsh B S hS Y)
     (smallEtaleModulePullbackOnHomotopyModelIso B S hS f ψ)
 
@@ -225,3 +227,5 @@ theorem isPerfect_smallEtaleDerivedModulePullback_of_modelIso
 end Comparison
 
 end AlgebraicGeometry.Space
+end
+end Stacks

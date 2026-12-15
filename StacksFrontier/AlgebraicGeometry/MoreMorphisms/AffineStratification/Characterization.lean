@@ -32,38 +32,40 @@ and its inclusion is an affine morphism.
 * [Stacks Project, Tag 0F2V](https://stacks.math.columbia.edu/tag/0F2V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AffineStratification
 
 /-- The strata of an affine stratification indexed by `0, …, m`, read as a family indexed by
 `0, …, d`: the indices beyond `m` carry the empty stratum. -/
-private def padStrata {X : Scheme.{u}} {m : ℕ} (s : AffineStratification X (Fin (m + 1)))
+private def padStrata {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ} (s : AffineStratification X (Fin (m + 1)))
     (d : ℕ) : Fin (d + 1) → Set X := fun k =>
   if hk : (k : ℕ) < m + 1 then s.strata ⟨k, hk⟩ else ∅
 
-private lemma padStrata_of_lt {X : Scheme.{u}} {m : ℕ} (s : AffineStratification X (Fin (m + 1)))
+private lemma padStrata_of_lt {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ} (s : AffineStratification X (Fin (m + 1)))
     (d : ℕ) {k : Fin (d + 1)} (hk : (k : ℕ) < m + 1) :
     padStrata s d k = s.strata ⟨k, hk⟩ := dite_eq_left hk
 
-private lemma padStrata_of_not_lt {X : Scheme.{u}} {m : ℕ}
+private lemma padStrata_of_not_lt {X : AlgebraicGeometry.Scheme.{u}} {m : ℕ}
     (s : AffineStratification X (Fin (m + 1))) (d : ℕ) {k : Fin (d + 1)}
     (hk : ¬ (k : ℕ) < m + 1) : padStrata s d k = ∅ := dite_eq_right hk
 
-private lemma padStrata_castLE {X : Scheme.{u}} {m d : ℕ}
+private lemma padStrata_castLE {X : AlgebraicGeometry.Scheme.{u}} {m d : ℕ}
     (s : AffineStratification X (Fin (m + 1))) (hmd : m + 1 ≤ d + 1) (i : Fin (m + 1)) :
     padStrata s d (Fin.castLE hmd i) = s.strata i := by
   rw [padStrata_of_lt s d (show ((Fin.castLE hmd i : Fin (d + 1)) : ℕ) < m + 1 from i.isLt)]
   exact congrArg s.strata (Fin.ext rfl)
 
-private lemma padStrata_isLocallyFiniteStratification {X : Scheme.{u}} {m d : ℕ}
+private lemma padStrata_isLocallyFiniteStratification {X : AlgebraicGeometry.Scheme.{u}} {m d : ℕ}
     (s : AffineStratification X (Fin (m + 1))) (hmd : m ≤ d) :
     IsLocallyFiniteStratification (padStrata s d) := by
   have hmd' : m + 1 ≤ d + 1 := by omega
@@ -98,18 +100,18 @@ private lemma padStrata_isLocallyFiniteStratification {X : Scheme.{u}} {m d : �
     · rw [padStrata_of_not_lt s d hk]
       simp
 
-private lemma padStrata_isAffine {X : Scheme.{u}} {m d : ℕ}
+private lemma padStrata_isAffine {X : AlgebraicGeometry.Scheme.{u}} {m d : ℕ}
     (s : AffineStratification X (Fin (m + 1))) (k : Fin (d + 1))
     (hLC : IsLocallyClosed (padStrata s d k)) :
-    IsAffine (reducedInducedScheme (padStrata s d k) hLC) ∧
-      IsAffineHom (reducedInducedInclusion (padStrata s d k) hLC) := by
+    AlgebraicGeometry.IsAffine (reducedInducedScheme (padStrata s d k) hLC) ∧
+      AlgebraicGeometry.IsAffineHom (reducedInducedInclusion (padStrata s d k) hLC) := by
   by_cases hk : (k : ℕ) < m + 1
   · let i : Fin (m + 1) := ⟨(k : ℕ), hk⟩
     let hTi := s.isLocallyFiniteStratification.isStratification.isPartition.locallyClosed i
     let f := reducedInducedInclusion (s.strata i) hTi
-    have : IsAffine (reducedInducedScheme (s.strata i) hTi) := s.isAffine i
-    have : IsAffineHom f := s.isAffineHom i
-    have : IsImmersion f := by
+    have : AlgebraicGeometry.IsAffine (reducedInducedScheme (s.strata i) hTi) := s.isAffine i
+    have : AlgebraicGeometry.IsAffineHom f := s.isAffineHom i
+    have : AlgebraicGeometry.IsImmersion f := by
       dsimp [f, reducedInducedInclusion]
       infer_instance
     exact isAffine_reducedInduced_of_range_eq _ hLC f
@@ -124,7 +126,7 @@ private lemma padStrata_isAffine {X : Scheme.{u}} {m d : ℕ}
 /-- An affine stratification indexed by `0, …, m` read as one indexed by `0, …, d`, for
 `m ≤ d`: the indices beyond `m` carry the empty stratum, which is affine with affine
 inclusion. -/
-private def ofLe {X : Scheme.{u}} {m d : ℕ} (s : AffineStratification X (Fin (m + 1)))
+private def ofLe {X : AlgebraicGeometry.Scheme.{u}} {m d : ℕ} (s : AffineStratification X (Fin (m + 1)))
     (hmd : m ≤ d) : AffineStratification X (Fin (d + 1)) :=
   { strata := padStrata s d
     isLocallyFiniteStratification := padStrata_isLocallyFiniteStratification s hmd
@@ -139,7 +141,7 @@ number in [Stacks, Tag 0F2V]. The hypothesis is what makes the infimum defining 
 taken over a nonempty set of lengths: a scheme with no finite affine stratification has affine
 stratification number zero, and then the left-hand side holds for every `d` with no
 stratification to be had. -/
-theorem affineStratificationNumber_le_iff (X : Scheme.{u}) [CompactSpace X]
+theorem affineStratificationNumber_le_iff (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] (d : ℕ) :
     affineStratificationNumber X ≤ d ↔ Nonempty (AffineStratification X (Fin (d + 1))) := by
   refine ⟨fun h => ?_, fun h => Nat.sInf_le h⟩
@@ -149,3 +151,4 @@ theorem affineStratificationNumber_le_iff (X : Scheme.{u}) [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

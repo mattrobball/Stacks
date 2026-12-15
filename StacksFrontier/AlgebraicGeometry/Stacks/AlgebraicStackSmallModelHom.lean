@@ -26,15 +26,17 @@ types of the source, applying the functor, and shrinking again.
 * [Stacks Project, Tag 03YP](https://stacks.math.columbia.edu/tag/03YP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₁ v₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : BasedCategory.{v₁, u + 1} (BigFppfOver B S hS)}
   {𝒴 : BasedCategory.{v₂, u + 1} (BigFppfOver B S hS)}
 
@@ -49,9 +51,9 @@ noncomputable def AlgebraicStacks.smallModelHom
   letI := locallySmall_of_isAlgebraicStack B S hS h𝒴
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
     (BasedFunctor.comp
-      (BasedFunctor.comp (⟨ShrinkHoms.inverse.{u} 𝒳.obj, rfl⟩ : 𝒳.shrinkHoms.{u} ⥤ᵇ 𝒳) f)
-      (⟨ShrinkHoms.functor.{u} 𝒴.obj, BasedCategory.shrinkHoms_functor_comp 𝒴⟩ :
-        𝒴 ⥤ᵇ 𝒴.shrinkHoms.{u})))
+      (BasedFunctor.comp (⟨ShrinkHoms.inverse.{u} 𝒳.obj, rfl⟩ : (CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒳) ⥤ᵇ 𝒳) f)
+      (⟨ShrinkHoms.functor.{u} 𝒴.obj, CategoryTheory.BasedCategory.shrinkHoms_functor_comp 𝒴⟩ :
+        𝒴 ⥤ᵇ (CategoryTheory.BasedCategory.shrinkHoms.{u} 𝒴))))
 
 /-- **The square comparing a based functor with its small model commutes on the nose**: following
 the small model of the functor by the comparison out of the small model of the target is the
@@ -68,8 +70,9 @@ theorem AlgebraicStacks.smallModelHom_toFunctor_comp_shrinkHoms_inverse
   let := locallySmall_of_isAlgebraicStack B S hS h𝒴
   change ShrinkHoms.inverse.{u} 𝒳.obj ⋙ f.toFunctor ⋙
     (ShrinkHoms.functor.{u} 𝒴.obj ⋙ ShrinkHoms.inverse.{u} 𝒴.obj) = _
-  rw [BasedCategory.shrinkHoms_functor_comp_inverse 𝒴, Functor.comp_id]
+  rw [CategoryTheory.BasedCategory.shrinkHoms_functor_comp_inverse 𝒴, Functor.comp_id]
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -72,7 +72,7 @@ speaks about sections rather than about limits.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.Immersion Stacks.ClosedImmersion
 

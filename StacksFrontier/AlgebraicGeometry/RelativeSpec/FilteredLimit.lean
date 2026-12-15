@@ -179,7 +179,7 @@ opposite of the category of schemes over `S`. -/
 @[sga "3 VIB 10.0" "partial"]
 def affineDiagram : J ⥤ (Over S)ᵒᵖ :=
   ObjectProperty.lift _ F hF ⋙ (affineQuasicoherentEquivalence S).inverse ⋙
-    (IsAffineHomOver S).ι.op
+    (AlgebraicGeometry.IsAffineHomOver S).ι.op
 
 /-- Every term of `Stacks.RelativeSpec.affineDiagram` is affine over the base. -/
 instance isAffineHom_affineDiagram (j : J) :
@@ -235,7 +235,7 @@ theorem exists_isLimit_of_isColimit_pushforwardAlgebra {X S : Scheme.{u}} (f : X
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom (D.map g)) ∧
       (∀ i, IsAffineHom (st.app i)) ∧
       (∀ i, Nonempty (pushforwardAlgebra (st.app i) ≅ F.obj i.unop)) := by
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   have : IsAffineHom (Over.mk f : Over S).hom := inferInstanceAs (IsAffineHom f)
   obtain ⟨π, ⟨hπ⟩, -⟩ := exists_isLimit_leftOp_of_isColimit (pushforwardAlgebraFunctor S)
     (affineDiagram F hF) (Over.mk f) (affineDiagramIso F hF) t ht

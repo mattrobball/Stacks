@@ -112,7 +112,7 @@ variable (𝒜 : ℕ → σ) [_root_.GradedRing 𝒜]
 component of `y * x` is `y` times the degree-`m` component of `x`. -/
 theorem proj_mul_left_eq {y : A} {j : ℕ} (hy : y ∈ 𝒜 j) (x : A) (m : ℕ) :
     proj 𝒜 (j + m) (y * x) = y * proj 𝒜 m x := by
-  rw [mul_comm y x, _root_.proj_mul_eq 𝒜 x y j (j + m) hy (Nat.le_add_right j m),
+  rw [mul_comm y x, proj_mul_eq 𝒜 x y j (j + m) hy (Nat.le_add_right j m),
     show j + m - j = m from by omega, mul_comm]
 
 /-- **A product with a homogeneous element lies in a homogeneous ideal exactly when all the
@@ -157,13 +157,13 @@ theorem exists_trimmed_colon_singleton_eq (I : Ideal A) (x : A) :
   have hmemu : ∀ d ∈ u, proj 𝒜 d (∑ m ∈ u, proj 𝒜 m x) = proj 𝒜 d x := by
     intro d hd
     rw [map_sum, Finset.sum_eq_single_of_mem d hd fun b _ hb =>
-        _root_.proj_eq_zero_of_mem_ne 𝒜 (_root_.proj_mem 𝒜 x b) hb,
-      _root_.proj_eq_self_of_mem 𝒜 (_root_.proj_mem 𝒜 x d)]
+        proj_eq_zero_of_mem_ne 𝒜 (proj_mem 𝒜 x b) hb,
+      proj_eq_self_of_mem 𝒜 (proj_mem 𝒜 x d)]
   have hnotu : ∀ d : ℕ, d ∉ u → proj 𝒜 d (∑ m ∈ u, proj 𝒜 m x) = 0 := by
     intro d hd
     rw [map_sum]
     exact Finset.sum_eq_zero fun b hb =>
-      _root_.proj_eq_zero_of_mem_ne 𝒜 (_root_.proj_mem 𝒜 x b) fun hbd => hd (hbd ▸ hb)
+      proj_eq_zero_of_mem_ne 𝒜 (proj_mem 𝒜 x b) fun hbd => hd (hbd ▸ hb)
   refine ⟨∑ m ∈ u, proj 𝒜 m x, ?_, ?_, ?_⟩
   · refine colon_singleton_eq_of_sub_mem ?_
     have hx : ∑ m ∈ s, proj 𝒜 m x = x := by
@@ -213,7 +213,7 @@ private theorem proj_mul_top {r x : A} {g n₀ : ℕ} (hgtop : ∀ i : ℕ, g < 
       proj 𝒜 (g + n₀) (r * (decompose 𝒜 x n : A)) = 0 := by
     intro n hn hne
     have hnn₀ : n ≤ n₀ := hle n hn
-    rw [_root_.proj_mul_eq 𝒜 r _ n (g + n₀) (SetLike.coe_mem _) (by omega),
+    rw [proj_mul_eq 𝒜 r _ n (g + n₀) (SetLike.coe_mem _) (by omega),
       hgtop (g + n₀ - n) (by omega), zero_mul]
   have hexp : proj 𝒜 (g + n₀) (r * x) =
       ∑ n ∈ (decompose 𝒜 x).support, proj 𝒜 (g + n₀) (r * (decompose 𝒜 x n : A)) := by
@@ -221,7 +221,7 @@ private theorem proj_mul_top {r x : A} {g n₀ : ℕ} (hgtop : ∀ i : ℕ, g < 
     rw [map_sum]
   by_cases hmem : n₀ ∈ (decompose 𝒜 x).support
   · rw [hexp, Finset.sum_eq_single_of_mem n₀ hmem hzero,
-      _root_.proj_mul_eq 𝒜 r _ n₀ (g + n₀) (SetLike.coe_mem _) (Nat.le_add_left n₀ g),
+      proj_mul_eq 𝒜 r _ n₀ (g + n₀) (SetLike.coe_mem _) (Nat.le_add_left n₀ g),
       show g + n₀ - n₀ = g from by omega]
     simp only [GradedRing.proj_apply]
   · have hx0 : proj 𝒜 n₀ x = 0 := by
@@ -280,7 +280,7 @@ theorem isHomogeneous_of_isPrime_colon_singleton {I p : Ideal A}
         by_contra hc
         refine hdzI ?_
         rw [show b * x = x * b from mul_comm b x,
-          _root_.proj_mul_eq_zero_of_lt 𝒜 x b j d hb (not_le.mp hc)]
+          proj_mul_eq_zero_of_lt 𝒜 x b j d hb (not_le.mp hc)]
         exact I.zero_mem
       obtain ⟨m', rfl⟩ : ∃ m', d = j + m' := ⟨d - j, by omega⟩
       have hval : proj 𝒜 (j + m') (b * x) = b * proj 𝒜 m' x := proj_mul_left_eq 𝒜 hb x m'
@@ -319,14 +319,14 @@ theorem isHomogeneous_of_isPrime_colon_singleton {I p : Ideal A}
         have hgmem : g ∈ (decompose 𝒜 r).support := (GradedRing.mem_support_iff 𝒜 r g).mpr hgne
         have hgp : proj 𝒜 g r ∈ p := by
           by_contra hc
-          refine stepA g (proj 𝒜 g r) (_root_.proj_mem 𝒜 r g) hc n₀ hn₀ ?_
+          refine stepA g (proj 𝒜 g r) (proj_mem 𝒜 r g) hc n₀ hn₀ ?_
           rw [← proj_mul_top 𝒜 hgtop hn₀top, GradedRing.proj_apply]
           exact hI (g + n₀) ((hcolx r).mp hrp)
         have hgsame : proj 𝒜 g (r - proj 𝒜 g r) = 0 := by
-          rw [map_sub, _root_.proj_eq_self_of_mem 𝒜 (_root_.proj_mem 𝒜 r g), sub_self]
+          rw [map_sub, proj_eq_self_of_mem 𝒜 (proj_mem 𝒜 r g), sub_self]
         have hgdiff : ∀ e : ℕ, g ≠ e → proj 𝒜 e (r - proj 𝒜 g r) = proj 𝒜 e r := by
           intro e hge
-          rw [map_sub, _root_.proj_eq_zero_of_mem_ne 𝒜 (_root_.proj_mem 𝒜 r g) hge, sub_zero]
+          rw [map_sub, proj_eq_zero_of_mem_ne 𝒜 (proj_mem 𝒜 r g) hge, sub_zero]
         have hsub : (decompose 𝒜 (r - proj 𝒜 g r)).support ⊆
             (decompose 𝒜 r).support.erase g := by
           intro e he'
@@ -387,7 +387,7 @@ theorem not_irrelevant_le_of_saturated {I p : Ideal A}
     (hp : p.IsPrime) (hpx : ∃ x : A, p = I.colon {x}) :
     ¬(HomogeneousIdeal.irrelevant 𝒜).toIdeal ≤ p := by
   obtain ⟨y, hy1, hyp⟩ := exists_mem_degree_notMem_of_saturated 𝒜 hsat hp hpx 1
-  exact fun hle => hyp (hle (_root_.mem_irrelevant_of_mem_of_pos 𝒜 hy1 Nat.one_pos))
+  exact fun hle => hyp (hle (mem_irrelevant_of_mem_of_pos 𝒜 hy1 Nat.one_pos))
 
 /-- **Over a Noetherian graded ring, no associated prime of a saturated ideal contains the
 irrelevant ideal.** -/

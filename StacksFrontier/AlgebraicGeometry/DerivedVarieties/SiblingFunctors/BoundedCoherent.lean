@@ -94,13 +94,15 @@ by `CategoryTheory.ObjectProperty.isTriangulated_ιOfLE`, proved here in general
 * [Stacks Project, Tag 0FDC](https://stacks.math.columbia.edu/tag/0FDC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -109,31 +111,32 @@ variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Pread
 /-- The inclusion of a triangulated subcategory into a larger one commutes with the shift: it
 does so after composition with the fully faithful inclusion of the larger subcategory, where it
 becomes the inclusion of the smaller one. -/
-noncomputable instance commShift_ιOfLE (h : P ≤ Q) : (ιOfLE h).CommShift ℤ :=
-  Functor.CommShift.ofComp (ιOfLECompιIso h) ℤ
+noncomputable instance commShift_ιOfLE (h : P ≤ Q) : (ObjectProperty.ιOfLE h).CommShift ℤ :=
+  Functor.CommShift.ofComp (ObjectProperty.ιOfLECompιIso h) ℤ
 
 /-- The identification of the inclusion of a triangulated subcategory into a larger one, followed
 by the inclusion of that larger one, with the inclusion of the smaller one is compatible with the
 shift. -/
 instance natTransCommShift_ιOfLECompιIso (h : P ≤ Q) :
-    NatTrans.CommShift (ιOfLECompιIso h).hom ℤ :=
+    NatTrans.CommShift (ObjectProperty.ιOfLECompιIso h).hom ℤ :=
   Functor.CommShift.ofComp_compatibility _ _
 
 /-- The inclusion of a triangulated subcategory into a larger one is exact: a triangle of the
 smaller subcategory is distinguished exactly when its image in the ambient category is, and that
 image is unchanged by the inclusion. -/
-instance isTriangulated_ιOfLE (h : P ≤ Q) : (ιOfLE h).IsTriangulated :=
-  (Functor.isTriangulated_iff_comp_right (ιOfLECompιIso h)).2 inferInstance
+instance isTriangulated_ιOfLE (h : P ≤ Q) : (ObjectProperty.ιOfLE h).IsTriangulated :=
+  (Functor.isTriangulated_iff_comp_right (ObjectProperty.ιOfLECompιIso h)).2 inferInstance
 
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 section Comparison
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The comparison functor `D^b(Coh(𝒪_X)) ⥤ D^b_Coh(𝒪_X)` of [Stacks, Tag 0FDB], followed by the
 inclusion of `D^b_Coh(𝒪_X)` into `D(𝒪_X)`, is the derived functor of the inclusion
@@ -180,7 +183,7 @@ end Comparison
 
 section Siblings
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
   (F F' : (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X)).FullSubcategory ⥤
     (DerivedCategoryB.derivedCategoryBBounded (coherentInModules Y)).FullSubcategory)
   [F.CommShift ℤ] [F.IsTriangulated] [F'.CommShift ℤ] [F'.IsTriangulated]
@@ -206,7 +209,7 @@ theorem AreSiblingsCoherent.restrictionIso (h : AreSiblingsCoherent F F') :
 `D^b(Coh(𝒪_X))`; on a Noetherian scheme the comparison functor of [Stacks, Tag 0FDB] is an
 equivalence, in particular essentially surjective, so every object is such an object up to
 isomorphism. -/
-theorem AreSiblingsCoherent.objIso [IsNoetherian X] (h : AreSiblingsCoherent F F')
+theorem AreSiblingsCoherent.objIso [AlgebraicGeometry.IsNoetherian X] (h : AreSiblingsCoherent F F')
     (K : (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X)).FullSubcategory) :
     Nonempty (F.obj K ≅ F'.obj K) := by
   obtain ⟨e⟩ := AreSiblings.objIso h ((coherentToModulesDerivedBounded X).objPreimage K)
@@ -228,7 +231,7 @@ theorem areSiblingsCoherent_of
 `D^b_Coh(𝒪_X) ⥤ D^b_Coh(𝒪_Y)` are siblings exactly when their restrictions to the coherent
 modules are naturally isomorphic and their values at every object of `D^b_Coh(𝒪_X)` are
 isomorphic. -/
-theorem areSiblingsCoherent_iff [IsNoetherian X] :
+theorem areSiblingsCoherent_iff [AlgebraicGeometry.IsNoetherian X] :
     AreSiblingsCoherent F F' ↔
       Nonempty (boundedCoherentSingleFunctor X ⋙ F ≅ boundedCoherentSingleFunctor X ⋙ F') ∧
         ∀ K, Nonempty (F.obj K ≅ F'.obj K) :=
@@ -241,7 +244,7 @@ section Perfect
 /-- Perfectness, read as a property of objects of `D(𝒪_X)` in the spelling
 `Mod(𝒪_X) = SheafOfModules X.ringCatSheaf` of [Stacks, Tag 0FDB]. The full subcategory it cuts
 out is `D_perf(𝒪_X)`. -/
-abbrev perfectInModules (X : Scheme.{u}) :
+abbrev perfectInModules (X : AlgebraicGeometry.Scheme.{u}) :
     ObjectProperty (DerivedCategory (SheafOfModules.{u} X.ringCatSheaf)) :=
   Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
 
@@ -250,7 +253,7 @@ abbrev perfectInModules (X : Scheme.{u}) :
 `Stacks.Cohomology.PerfectTriangulatedSubcategory.isTriangulated_isPerfect`, restated at the
 abbreviation, which instance search does not see through. Everything the triangulated structure
 of `D_perf(𝒪_X)` needs is found from this. -/
-instance isTriangulated_perfectInModules (X : Scheme.{u}) :
+instance isTriangulated_perfectInModules (X : AlgebraicGeometry.Scheme.{u}) :
     (perfectInModules X).IsTriangulated :=
   inferInstanceAs (ObjectProperty.IsTriangulated
     (Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) :
@@ -259,7 +262,7 @@ instance isTriangulated_perfectInModules (X : Scheme.{u}) :
 /-- **[Stacks, Tag 0FDC] as an equality of properties of objects of `D(𝒪_X)`.** On a quasi-compact
 regular scheme the perfect objects are exactly the objects which are bounded with coherent
 cohomology, so `D_perf(𝒪_X)` and `D^b_Coh(𝒪_X)` are cut out by the same property. -/
-theorem perfectInModules_eq_derivedCategoryBBounded (X : Scheme.{u}) (hX : IsRegular X)
+theorem perfectInModules_eq_derivedCategoryBBounded (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRegular X)
     [CompactSpace X] :
     perfectInModules X = DerivedCategoryB.derivedCategoryBBounded (coherentInModules X) := by
   funext K
@@ -267,7 +270,7 @@ theorem perfectInModules_eq_derivedCategoryBBounded (X : Scheme.{u}) (hX : IsReg
     (Stacks.AlgebraicGeometry.PerfectCohomology.isPerfect_iff_isBoundedCoherent_of_isRegular
       hX K)
 
-variable {X Y : Scheme.{u}} (hX : IsRegular X) (hY : IsRegular Y) [CompactSpace X]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (hX : IsRegular X) (hY : IsRegular Y) [CompactSpace X]
   [CompactSpace Y]
   (F F' : (perfectInModules X).FullSubcategory ⥤ (perfectInModules Y).FullSubcategory)
   [F.CommShift ℤ] [F.IsTriangulated] [F'.CommShift ℤ] [F'.IsTriangulated]
@@ -291,3 +294,4 @@ end Perfect
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -65,9 +65,10 @@ hypothesis that `z` lies in the support.
 * [Stacks Project, Tag 0B07](https://stacks.math.columbia.edu/tag/0B07)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -98,7 +99,7 @@ theorem length_tor_zero_toNat_eq_length_quotient_sup_of_tor_subsingleton {A : Ty
     (Module.length A (((Tor (ModuleCat.{u} A) 0).obj (ModuleCat.of A (A ⧸ I))).obj
         (ModuleCat.of A (A ⧸ J)))).toNat =
       (Module.length A (A ⧸ (I ⊔ J))).toNat := by
-  have hsum : I.localIntersectionMultiplicity (A ⧸ J) =
+  have hsum : (Ideal.localIntersectionMultiplicity I (A ⧸ J)) =
       ((Module.length A (((Tor (ModuleCat.{u} A) 0).obj (ModuleCat.of A (A ⧸ I))).obj
         (ModuleCat.of A (A ⧸ J)))).toNat : ℚ) := by
     rw [Ideal.localIntersectionMultiplicity, tsum_eq_single 0]
@@ -417,8 +418,8 @@ theorem localIntersectionMultiplicity_stalk_eq_length_stalk_sup_of_isCohenMacaul
         ringKrullDim (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z))
     (hcomponent : (IdealSheafData.stalk V z ⊔ IdealSheafData.stalk W z).radical =
       IsLocalRing.maximalIdeal (Y.presheaf.stalk z)) :
-    (IdealSheafData.stalk V z).localIntersectionMultiplicity
-        (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z) =
+    (Ideal.localIntersectionMultiplicity (IdealSheafData.stalk V z)
+        (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z)) =
       ((Module.length (Y.presheaf.stalk z)
         (Y.presheaf.stalk z ⧸ IdealSheafData.stalk (V ⊔ W) z)).toNat : ℚ) := by
   have := AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hY z
@@ -494,8 +495,8 @@ theorem cohenMacaulayIntersectionFormula
           IsLocalRing.maximalIdeal (Y.presheaf.stalk z)) :
     (∀ z : Y, Stacks.Chow.relativeDimension C.dimensionFunction f z = k →
         z ∈ V.support → z ∈ W.support →
-          (IdealSheafData.stalk V z).localIntersectionMultiplicity
-              (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z) =
+          (Ideal.localIntersectionMultiplicity (IdealSheafData.stalk V z)
+              (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z)) =
             ((Module.length (Y.presheaf.stalk z)
               (Y.presheaf.stalk z ⧸ IdealSheafData.stalk (V ⊔ W) z)).toNat : ℚ)) ∧
       (Stacks.Chow.cycleAssociatedToClosedSubscheme C f (V ⊔ W).subschemeι k).val =
@@ -511,3 +512,4 @@ theorem cohenMacaulayIntersectionFormula
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

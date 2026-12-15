@@ -53,10 +53,10 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 the generic fibre, the curve; a flat morphism of finite presentation with smooth fibres is smooth.
 Nodality is the same fibrewise criterion with a smooth special fibre. -/
 public theorem smooth_and_isAtWorstNodal_of_isProjectiveLineSpecialFiber {C X : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (p : X ⟶ Spec (.of R))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsMinimalModel c p e) (h : IsProjectiveLineSpecialFiber p) :
-    Smooth p ∧ IsAtWorstNodalOfRelativeDimensionOne p := by
+    Smooth p ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p := by
   have := hX.isIso_globalSections
   have := hX.isProper
   obtain ⟨hflat, hlft, hqc, hce⟩ := hX.isModel
@@ -95,21 +95,21 @@ is isomorphic to the one at hand, or there are two non-isomorphic minimal models
 minimal model has the projective line as special fibre ([Stacks, Tag 0CDA]), hence is smooth and
 at-worst-nodal. -/
 public theorem forall_of_exists_isMinimalModel {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
     (P : ∀ {X : Scheme.{u}}, (X ⟶ Spec (.of R)) → Prop)
     (hiso : ∀ {X Y : Scheme.{u}} (φ : Y ≅ X) (p : X ⟶ Spec (.of R)), P p → P (φ.hom ≫ p))
     (hsmooth : ∀ {X : Scheme.{u}} (p : X ⟶ Spec (.of R)), Smooth p →
-      IsAtWorstNodalOfRelativeDimensionOne p → P p)
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p → P p)
     (h : ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
       IsMinimalModel c p e ∧ P p) :
     ∀ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of R))
-      (eY : C ≅ pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      (eY : C ≅ Limits.pullback q (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
       IsMinimalModel c q eY → P q := by
   obtain ⟨X, p, e, hX, hP⟩ := h
   intro Y q eY hY
-  rcases Nat.eq_zero_or_pos (genus c) with hg | hg
+  rcases Nat.eq_zero_or_pos (AlgebraicGeometry.genus c) with hg | hg
   · by_cases hex : ∃ φ : X ≅ Y, φ.hom ≫ q = p ∧
         e.hom ≫ pullback.fst p (Spec.map (CommRingCat.ofHom (algebraMap R K))) ≫ φ.hom =
           eY.hom ≫ pullback.fst q (Spec.map (CommRingCat.ofHom (algebraMap R K)))
@@ -117,7 +117,7 @@ public theorem forall_of_exists_isMinimalModel {C : Scheme.{u}} (c : C ⟶ Spec 
       have := hiso φ.symm p hP
       rwa [Iso.symm_hom, ← hφ, Iso.inv_hom_id_assoc] at this
     · have hP1 := isProjectiveLineSpecialFiber_of_isMinimalModel c
-        ((isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance hg
+        ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc) inferInstance hg
         ⟨X, Y, p, q, e, eY, hX, hY, hex⟩ q eY hY
       obtain ⟨hs, hn⟩ := smooth_and_isAtWorstNodal_of_isProjectiveLineSpecialFiber c q eY hY hP1
       exact hsmooth q hs hn
@@ -137,22 +137,22 @@ reduction ([Stacks, Tag 0CDH]); minimal models are `Stacks.Models.IsMinimalModel
 ([Stacks, Tag 0C2V]). -/
 @[stacks 0CDG]
 public theorem tfae_hasSemistableReduction {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] :
     List.TFAE [HasSemistableReduction R c hc,
       ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-        (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-        IsMinimalModel c p e ∧ IsAtWorstNodalOfRelativeDimensionOne p,
+        (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+        IsMinimalModel c p e ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p,
       ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-        (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-        IsMinimalModel c p e → IsAtWorstNodalOfRelativeDimensionOne p] := by
+        (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+        IsMinimalModel c p e → AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p] := by
   tfae_have 1 → 2 := exists_isMinimalModel_isAtWorstNodal_of_hasSemistableReduction c hc
   tfae_have 2 → 1 := fun ⟨X, p, e, hX, hn⟩ ↦
     hasSemistableReduction_of_isMinimalModel_of_isAtWorstNodal c hc p e hX hn
   tfae_have 3 → 2 := exists_isMinimalModel_isAtWorstNodal_of_forall c hc
   tfae_have 2 → 3 := forall_of_exists_isMinimalModel c hc
-    (fun p ↦ IsAtWorstNodalOfRelativeDimensionOne p)
-    (fun φ p hp ↦ isAtWorstNodalOfRelativeDimensionOne_comp_etale p φ.hom hp)
+    (fun p ↦ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p)
+    (fun φ p hp ↦ AlgebraicGeometry.isAtWorstNodalOfRelativeDimensionOne_comp_etale p φ.hom hp)
     (fun _ _ hn ↦ hn)
   tfae_finish
 
@@ -168,17 +168,17 @@ Condition (1) is the base's `Stacks.Models.HasGoodReduction`, the definition of 
 ([Stacks, Tag 0CA6]). -/
 @[stacks 0CDI]
 public theorem tfae_hasGoodReduction {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hc : IsProjective c)
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hc : AlgebraicGeometry.IsProjective c)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] :
     List.TFAE [HasGoodReduction R c hc,
       ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-        (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+        (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
         IsMinimalModel c p e ∧ Smooth p,
       ∀ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-        (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+        (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
         IsMinimalModel c p e → Smooth p] := by
   have hH : Stacks.HProjective.IsHProjective c :=
-    (isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc
+    (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine c).mp hc
   tfae_have 1 → 2 := fun ⟨X, p, e, hmod, hprop, hsm⟩ ↦ by
     have := hprop
     have := hsm

@@ -121,15 +121,17 @@ default transparency, which is why `toEtaleHom_u`, `fromEtaleHom_u` and
 * [Stacks Project, Tag 03AD](https://stacks.math.columbia.edu/tag/03AD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The model site -/
 
@@ -148,7 +150,7 @@ comparison continuous and for which the comparison is a dense subsite inclusion 
 directions. -/
 public noncomputable abbrev smallModelTopology :
     GrothendieckTopology (SmallModel.{u} (SmallEtale B S hS)) :=
-  GrothendieckTopology.smallModelTopology (topology B S hS)
+  CategoryTheory.GrothendieckTopology.smallModelTopology (topology B S hS)
 
 /-- The structure sheaf of the model: the restriction, along the comparison, of the structure
 sheaf `T ↦ Γ(T, 𝒪_T)` of the small étale site of `S`.
@@ -161,7 +163,7 @@ and a statement phrased with it forces every `HasSheafify`, `WEqualsLocallyBijec
 `HasSheafCompose` instance to be restated at the projected spelling of the topology. -/
 public noncomputable abbrev smallModelStructureSheaf :
     Sheaf (smallModelTopology B S hS) CommRingCat.{u} :=
-  GrothendieckTopology.smallModelStructureSheaf (topology B S hS) (commRingStructureSheaf B S hS)
+  CategoryTheory.GrothendieckTopology.smallModelStructureSheaf (topology B S hS) (commRingStructureSheaf B S hS)
 
 /-- **The `Type u`-presented model of the small étale ringed topos of `S`.**  Its site is the
 small model of the small étale site, with the transported topology, and its structure sheaf is
@@ -172,7 +174,7 @@ Unlike `AlgebraicGeometry.SmallEtale.ringedTopos`, which is a `RingedSite.{u + 1
 is a `RingedSite.{u, u, u}`: the universe shape at which Stacks 06YY, 05VD and 07A4 are
 available. -/
 public noncomputable def smallModelRingedTopos : RingedSite.{u, u, u} :=
-  GrothendieckTopology.smallModel (topology B S hS) (commRingStructureSheaf B S hS)
+  CategoryTheory.GrothendieckTopology.smallModel (topology B S hS) (commRingStructureSheaf B S hS)
 
 /-- The site of the model is the small model of the small étale site. -/
 @[simp]
@@ -212,7 +214,7 @@ public noncomputable def toEtaleStructureIso :
       (((smallModelEquiv B S hS).functor).sheafPushforwardContinuous CommRingCat.{u}
         (topology B S hS) (smallModelTopology B S hS)).obj
           (smallModelRingedTopos B S hS).O :=
-  GrothendieckTopology.smallModelStructureIso (topology B S hS) (commRingStructureSheaf B S hS)
+  CategoryTheory.GrothendieckTopology.smallModelStructureIso (topology B S hS) (commRingStructureSheaf B S hS)
 
 /-- **The comparison of the model with the small étale ringed topos, as a morphism of ringed
 topoi `(model) ⟶ (S_étale, 𝒪)`.**  Its underlying continuous functor is the comparison of the
@@ -288,9 +290,9 @@ This is the statement that `ε`'s own presentation cannot support: `ε` is prese
 `CategoryTheory.Functor.IsMorphismOfSites` is stated only for small categories in a single
 universe. -/
 public theorem isMorphismOfSites_opensToSmallModel :
-    (opensToSmallModel B S hS).IsMorphismOfSites
-      (Opens.grothendieckTopology ↥S) (smallModelTopology B S hS) :=
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (opensToSmallModel B S hS)
+      (Opens.grothendieckTopology ↥S) (smallModelTopology B S hS)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 /-- **`ε` read on the model**: the morphism of ringed topoi
 `(model) ⟶ (S_Zar, 𝒪_S)` obtained by composing the morphism `ε` of Stacks 08H7 with the
@@ -300,7 +302,7 @@ Both source and target are `RingedSite.{u, u, u}`, so every statement of the Sta
 05VD and 07A4 chain applies to this morphism; `ε` itself, whose source is a
 `RingedSite.{u + 1, u, u}`, is outside the universe shape those statements are made at. -/
 public noncomputable def toZariskiSmallModelHom :
-    RingedToposSiteHom (smallModelRingedTopos B S hS) S.zariskiRingedTopos :=
+    RingedToposSiteHom (smallModelRingedTopos B S hS) (AlgebraicGeometry.Scheme.zariskiRingedTopos S) :=
   (toZariskiRingedToposHom B S hS).comp (toEtaleHom B S hS)
 
 /-- The functor underlying `ε` read on the model is the inclusion of the small Zariski site of
@@ -313,15 +315,15 @@ public theorem toZariskiSmallModelHom_u :
 `hmos` that every statement of the Stacks 06YY, 0G6R, 05VD and 08H5 chain carries, so it is
 recorded here at the spelling in which those statements demand it. -/
 public theorem isMorphismOfSites_toZariskiSmallModelHom_u :
-    ((toZariskiSmallModelHom B S hS).u).IsMorphismOfSites
-      S.zariskiRingedTopos.J (smallModelRingedTopos B S hS).J :=
+    (CategoryTheory.Functor.IsMorphismOfSites ((toZariskiSmallModelHom B S hS).u))
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos S).J (smallModelRingedTopos B S hS).J :=
   isMorphismOfSites_opensToSmallModel B S hS
 
 /-- The morphism of topoi underlying `ε` read on the model, which exists because the underlying
 functor is a morphism of sites (Stacks 00XC). -/
 @[sga "4 VII 4.2.2"]
 public noncomputable def toZariskiSmallModelToposHom :
-    MorphismOfTopoi (smallModelRingedTopos B S hS).Topos S.zariskiRingedTopos.Topos :=
+    MorphismOfTopoi (smallModelRingedTopos B S hS).Topos (AlgebraicGeometry.Scheme.zariskiRingedTopos S).Topos :=
   (toZariskiSmallModelHom B S hS).toToposHom (isMorphismOfSites_toZariskiSmallModelHom_u B S hS)
 
 end AlgebraicGeometry.SmallEtale
@@ -329,12 +331,13 @@ end AlgebraicGeometry.SmallEtale
 end
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of the model with the small étale site, read from the model, is continuous. -/
 instance isContinuous_smallModelEquiv_symm_functor_smallModelTopology :
@@ -347,12 +350,13 @@ end AlgebraicGeometry.SmallEtale
 end
 
 @[expose] public noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of the small étale site with the model is continuous. -/
 instance isContinuous_smallModelEquiv_symm_inverse_smallModelTopology :
@@ -363,3 +367,4 @@ instance isContinuous_smallModelEquiv_symm_inverse_smallModelTopology :
 
 end AlgebraicGeometry.SmallEtale
 end
+end Stacks

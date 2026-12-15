@@ -113,7 +113,7 @@ complex of a sequence of global sections (Stacks Tag 062K) is compared to at a p
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open SheafOfModules.GradedAlgebra (ringSheafOfIsSheaf)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (ringSheafOfIsSheaf)
 
 universe u
 
@@ -304,14 +304,14 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 family is the Kronecker delta at `k`. -/
 theorem freeSection_eval_eq_freeMk (V : (Opens ↥X)ᵒᵖ) (k : ι) :
     (_root_.SheafOfModules.freeSection
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval V =
-      freeMk (S := toRingCat (Opens.grothendieckTopology ↥X) Osharp) V (Pi.single k 1) := by
-  have hexp : freeMk (S := toRingCat (Opens.grothendieckTopology ↥X) Osharp) V
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval V =
+      freeMk (S := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) V (Pi.single k 1) := by
+  have hexp : freeMk (S := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) V
         (Pi.single k 1) =
       ∑ i : ι, (_root_.SheafOfModules.ιFree
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) i).val.app V
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) i).val.app V
           (toUnit V ((Pi.single k 1 :
-            ι → ↑((toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj V)) i)) := rfl
+            ι → ↑((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj V)) i)) := rfl
   rw [hexp, Finset.sum_eq_single_of_mem k (Finset.mem_univ k)
     (fun b _ hb => by rw [Pi.single_eq_of_ne hb]; exact map_zero _), Pi.single_eq_same]
   exact freeSection_eval k V
@@ -321,30 +321,30 @@ open set. -/
 noncomputable def freeSheafBasis (U : Opens ↥X) :
     Module.Basis ι ↑((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op U))
       ↑((_root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.obj (op U)) :=
-  freeCoordBasis (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property (op U)
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.obj (op U)) :=
+  freeCoordBasis (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property (op U)
 
 /-- The `k`-th vector of `Stacks.SheafOfModules.freeSheafBasis` is the `k`-th tautological
 section. -/
 theorem freeSheafBasis_apply (U : Opens ↥X) (k : ι) :
     freeSheafBasis (Osharp := Osharp) U k =
       (_root_.SheafOfModules.freeSection
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval (op U) := by
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval (op U) := by
   have h1 : freeSheafBasis (Osharp := Osharp) U k =
-      freeCoordBasis (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property (op U) k := rfl
+      freeCoordBasis (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property (op U) k := rfl
   rw [h1]
   refine (freeCoord_bijective
-    (S := toRingCat (Opens.grothendieckTopology ↥X) Osharp) (op U)).1 ?_
+    (S := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) (op U)).1 ?_
   rw [freeCoord_freeCoordBasis, freeSection_eval_eq_freeMk, freeCoord_freeMk]
 
 /-- `Stacks.SheafOfModules.freeSheafBasis` is natural: restriction carries the `k`-th basis
 vector to the `k`-th basis vector. -/
 theorem freeSheafBasis_natural {U V : Opens ↥X} (h : V ≤ U) (k : ι) :
     resAddHom (_root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val h
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val h
         (freeSheafBasis (Osharp := Osharp) U k) =
       freeSheafBasis V k :=
-  freeCoordBasis_map (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
+  freeCoordBasis_map (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
     (homOfLE h).op k
 
 /-- **The stalk of a finite free sheaf of modules is free on the index type over the stalk of
@@ -352,7 +352,7 @@ the structure sheaf**, the basis being the germs of the tautological sections. -
 noncomputable def freeStalkEquiv (x : ↥X) :
     (ι → ↑(TopCat.Presheaf.stalk Osharp.obj x)) ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       ↑(TopCat.Presheaf.stalk (_root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.presheaf x) :=
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.presheaf x) :=
   stalkEquivOfBasis _ freeSheafBasis freeSheafBasis_natural x
 
 /-- **The characterizing formula for the stalk of a finite free sheaf of modules**: the standard
@@ -361,9 +361,9 @@ basis vector at `k` corresponds to the germ of the `k`-th tautological section. 
 theorem freeStalkEquiv_single {x : ↥X} (U : Opens ↥X) (hx : x ∈ U) (k : ι) :
     freeStalkEquiv (Osharp := Osharp) (ι := ι) x (Pi.single k 1) =
       TopCat.Presheaf.germ (_root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.presheaf U x hx
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.presheaf U x hx
         ((_root_.SheafOfModules.freeSection
-          (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval (op U)) :=
+          (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval (op U)) :=
   (stalkEquivOfBasis_single _ freeSheafBasis freeSheafBasis_natural U hx k).trans
     (congrArg (germAddHom _ U hx) (freeSheafBasis_apply (Osharp := Osharp) U k))
 
@@ -371,9 +371,9 @@ theorem freeStalkEquiv_single {x : ↥X} (U : Opens ↥X) (hx : x ∈ U) (k : ι
 theorem freeStalkEquiv_symm_germ_freeSection {x : ↥X} (U : Opens ↥X) (hx : x ∈ U) (k : ι) :
     (freeStalkEquiv (Osharp := Osharp) (ι := ι) x).symm
         (TopCat.Presheaf.germ (_root_.SheafOfModules.free
-          (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.presheaf U x hx
+          (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ι).val.presheaf U x hx
           ((_root_.SheafOfModules.freeSection
-            (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval (op U))) =
+            (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) k).eval (op U))) =
       Pi.single k 1 :=
   (LinearEquiv.symm_apply_eq _).2 (freeStalkEquiv_single U hx k).symm
 
@@ -405,7 +405,7 @@ theorem koszulFreeStalkEquiv_germ_freeSection {x : ↥X} (U : Opens ↥X) (hx : 
     koszulFreeStalkEquiv (Osharp := Osharp) (r := r) x
         (TopCat.Presheaf.germ (koszulFreeSheaf Osharp r).val.presheaf U x hx
           ((_root_.SheafOfModules.freeSection
-            (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp)
+            (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)
             (ULift.up k)).eval (op U))) =
       Pi.single k 1 := by
   rw [koszulFreeStalkEquiv, LinearEquiv.trans_apply,
@@ -418,7 +418,7 @@ theorem koszulFreeStalkEquiv_germ_freeSection {x : ↥X} (U : Opens ↥X) (hx : 
   · rw [Pi.single_eq_of_ne h]
     exact Pi.single_eq_of_ne (fun hj => h (ULift.up_injective hj)) _
 
-variable (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable (A : TensorExteriorSymmetricAlgebras
   (Opens.grothendieckTopology ↥X) (koszulFreeSheaf Osharp r))
 
 /-- **The stalk of the degree-`n` exterior power of `O♯ʳ` is `⋀ⁿ_{O_x}((O_x)ʳ)`**: Tag 01CH in
@@ -484,11 +484,11 @@ variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {Osharp : Sheaf J CommRingCat.{u}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
-  {F : _root_.SheafOfModules.{u} (toRingCat J Osharp)}
+  {F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}] in
 /-- A sheaf of modules all of whose sections vanish is a zero object. -/
-theorem isZero_of_forall_section_eq_zero {M : _root_.SheafOfModules.{u} (toRingCat J Osharp)}
+theorem isZero_of_forall_section_eq_zero {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (h : ∀ (U : Cᵒᵖ) (y : M.val.obj U), y = 0) : IsZero M := by
   rw [IsZero.iff_id_eq_zero]
   ext U y
@@ -496,21 +496,21 @@ theorem isZero_of_forall_section_eq_zero {M : _root_.SheafOfModules.{u} (toRingC
 
 /-- **The exterior algebra of a sheaf of modules is a zero object in every negative degree.** -/
 theorem isZero_exteriorPiece_of_neg
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) {n : ℤ} (hn : n < 0) :
+    (A : TensorExteriorSymmetricAlgebras J F) {n : ℤ} (hn : n < 0) :
     IsZero (A.exterior.piece n) :=
   isZero_of_forall_section_eq_zero fun U y => A.exteriorPiece_eq_zero_of_neg n hn U y
 
 /-- The tensor-algebra counterpart of
 `Stacks.SheafOfModules.isZero_exteriorPiece_of_neg`. -/
 theorem isZero_tensorPiece_of_neg
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) {n : ℤ} (hn : n < 0) :
+    (A : TensorExteriorSymmetricAlgebras J F) {n : ℤ} (hn : n < 0) :
     IsZero (A.tensor.piece n) :=
   isZero_of_forall_section_eq_zero fun U y => A.tensorPiece_eq_zero_of_neg n hn U y
 
 /-- The symmetric-algebra counterpart of
 `Stacks.SheafOfModules.isZero_exteriorPiece_of_neg`. -/
 theorem isZero_symmetricPiece_of_neg
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras J F) {n : ℤ} (hn : n < 0) :
+    (A : TensorExteriorSymmetricAlgebras J F) {n : ℤ} (hn : n < 0) :
     IsZero (A.symmetric.piece n) :=
   isZero_of_forall_section_eq_zero fun U y => A.symmetricPiece_eq_zero_of_neg n hn U y
 

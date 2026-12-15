@@ -50,7 +50,8 @@ image of such a map computable on sections.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
@@ -528,3 +529,4 @@ theorem app_overId_eq_app_mk_map_id {D : Type*} [Category D] (F : D ⥤ X.C) (W 
   exact hk.trans (map_op_id_apply B.val _)
 
 end AlgebraicGeometry.RingedSite
+end Stacks

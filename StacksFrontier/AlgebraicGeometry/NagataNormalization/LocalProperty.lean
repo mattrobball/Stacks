@@ -61,13 +61,15 @@ point set, so it lives in the scheme's universe.
 * [Stacks Project, Tag 033X](https://stacks.math.columbia.edu/tag/033X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace CommRing
+open scoped _root_.CommRing
 
 variable {P : (R : Type u) → [CommRing R] → Prop}
 
@@ -200,7 +202,7 @@ end AlgebraicGeometry
 
 /-- Being a Nagata scheme is locally satisfying the Nagata property of rings. -/
 theorem isNagataScheme_iff_isLocally (X : Scheme.{u}) :
-    IsNagataScheme X ↔ IsLocally (fun (R : Type u) [CommRing R] => IsNagataRing R) X :=
+    IsNagataScheme X ↔ AlgebraicGeometry.IsLocally (fun (R : Type u) [CommRing R] => IsNagataRing R) X :=
   Iff.rfl
 
 /-- **Stacks Project, Tag 033X.** For a scheme `X`, being Nagata is equivalent to the section
@@ -217,18 +219,18 @@ theorem isNagataScheme_tfae (X : Scheme.{u}) :
       ∃ (I : Type u) (U : I → X.Opens),
         IsOpenCover U ∧ ∀ i, IsNagataScheme (U i).toScheme] := by
   tfae_have 1 ↔ 2 :=
-    isLocally_iff_forall_affineOpens CommRing.isNagataRing_propertyIsLocal X
+    AlgebraicGeometry.isLocally_iff_forall_affineOpens CommRing.isNagataRing_propertyIsLocal X
   tfae_have 1 ↔ 3 :=
-    isLocally_iff_exists_affineOpenCover (fun (R : Type u) [CommRing R] => IsNagataRing R) X
+    AlgebraicGeometry.isLocally_iff_exists_affineOpenCover (fun (R : Type u) [CommRing R] => IsNagataRing R) X
   tfae_have 1 ↔ 4 :=
-    isLocally_iff_exists_openCover CommRing.isNagataRing_propertyIsLocal X
+    AlgebraicGeometry.isLocally_iff_exists_openCover CommRing.isNagataRing_propertyIsLocal X
   tfae_finish
 
 /-- **Stacks Project, Tag 033X.** Every open subscheme of a Nagata scheme is Nagata. -/
 @[stacks 033X "open subschemes"]
 theorem isNagataScheme_open {X : Scheme.{u}} (hX : IsNagataScheme X) (U : X.Opens) :
     IsNagataScheme U.toScheme :=
-  isLocally_open CommRing.isNagataRing_propertyIsLocal X hX U
+  AlgebraicGeometry.isLocally_open CommRing.isNagataRing_propertyIsLocal X hX U
 
 /-- On a Nagata scheme the ring of sections over every affine open is a Nagata ring. -/
 theorem IsNagataScheme.isNagataRing_sections {X : Scheme.{u}} (hX : IsNagataScheme X)
@@ -249,12 +251,12 @@ theorem isUniversallyJapaneseScheme_tfae (X : Scheme.{u}) :
       ∃ (I : Type u) (U : I → X.Opens),
         IsOpenCover U ∧ ∀ i, IsUniversallyJapaneseScheme (U i).toScheme] := by
   tfae_have 1 ↔ 2 :=
-    isLocally_iff_forall_affineOpens CommRing.isUniversallyJapaneseRing_propertyIsLocal X
+    AlgebraicGeometry.isLocally_iff_forall_affineOpens CommRing.isUniversallyJapaneseRing_propertyIsLocal X
   tfae_have 1 ↔ 3 :=
-    isLocally_iff_exists_affineOpenCover
+    AlgebraicGeometry.isLocally_iff_exists_affineOpenCover
       (fun (R : Type u) [CommRing R] => IsUniversallyJapaneseRing R) X
   tfae_have 1 ↔ 4 :=
-    isLocally_iff_exists_openCover CommRing.isUniversallyJapaneseRing_propertyIsLocal X
+    AlgebraicGeometry.isLocally_iff_exists_openCover CommRing.isUniversallyJapaneseRing_propertyIsLocal X
   tfae_finish
 
 /-- **Stacks Project, Tag 033W.** Every open subscheme of a universally Japanese scheme is
@@ -262,6 +264,7 @@ universally Japanese. -/
 @[stacks 033W "open subschemes"]
 theorem isUniversallyJapaneseScheme_open {X : Scheme.{u}} (hX : IsUniversallyJapaneseScheme X)
     (U : X.Opens) : IsUniversallyJapaneseScheme U.toScheme :=
-  isLocally_open CommRing.isUniversallyJapaneseRing_propertyIsLocal X hX U
+  AlgebraicGeometry.isLocally_open CommRing.isUniversallyJapaneseRing_propertyIsLocal X hX U
 
 end
+end Stacks

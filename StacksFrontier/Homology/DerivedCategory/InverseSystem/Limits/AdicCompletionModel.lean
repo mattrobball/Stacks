@@ -35,9 +35,10 @@ over the rings `Λ/Iⁿ⁺¹`.
 * [Stacks Project, Tag 09C5](https://stacks.math.columbia.edu/tag/09C5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -245,3 +246,4 @@ end KFlat
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

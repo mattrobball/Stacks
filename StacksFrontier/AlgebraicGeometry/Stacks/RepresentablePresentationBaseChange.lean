@@ -71,11 +71,13 @@ through Stacks 04T4 and 04T5 and the induced morphism of quotient stacks through
 * [Stacks Project, Tag 04Y6](https://stacks.math.columbia.edu/tag/04Y6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -190,3 +192,4 @@ theorem nonempty_iso_baseChangedRelationSquare :
 end CategoryTheory.CatFiberedInGroupoids.RepresentablePresentation
 
 end
+end Stacks

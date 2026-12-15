@@ -41,13 +41,15 @@ it rather than with the identity.
 * [Stacks Project, Tag 04Q5](https://stacks.math.columbia.edu/tag/04Q5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing data of Situation 04Q5: two groupoid schemes over a base scheme sharing a
 scheme of objects which is the spectrum of a field, and a morphism between them whose
@@ -55,7 +57,7 @@ component on objects is the identity. -/
 @[stacks 04Q5]
 structure GroupoidMorphismOverFieldSituation where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The field whose spectrum is the common scheme of objects. -/
   k : Type u
   /-- The field structure on `k`. -/
@@ -67,7 +69,7 @@ structure GroupoidMorphismOverFieldSituation where
   /-- The two groupoid schemes have the same scheme of objects. -/
   objects_eq : G₁.objects = G₂.objects
   /-- The common scheme of objects is the spectrum of `k`. -/
-  objects_left_eq : G₁.objects.left = Spec (.of k)
+  objects_left_eq : G₁.objects.left = AlgebraicGeometry.Spec (.of k)
   /-- The morphism `(id_U, a)` of groupoid schemes. -/
   hom : GroupoidScheme.Hom G₁ G₂
   /-- Its component on objects is the identity of the common scheme of objects. -/
@@ -80,7 +82,7 @@ namespace GroupoidMorphismOverFieldSituation
 variable (T : GroupoidMorphismOverFieldSituation.{u})
 
 /-- The scheme of objects of the second groupoid scheme is the spectrum of `k` as well. -/
-theorem objects_left_right_eq : T.G₂.objects.left = Spec (.of T.k) :=
+theorem objects_left_right_eq : T.G₂.objects.left = AlgebraicGeometry.Spec (.of T.k) :=
   (congrArg Over.left T.objects_eq).symm.trans T.objects_left_eq
 
 /-- Tag 04Q6 at the data of the situation: if the image of `a` on arrows is open, it is
@@ -88,7 +90,7 @@ closed. -/
 theorem isClosed_range_mapArrows_of_isOpen
     (hopen : IsOpen (Set.range T.hom.mapArrows.left.base)) :
     IsClosed (Set.range T.hom.mapArrows.left.base) :=
-  _root_.AlgebraicGeometry.isClosed_range_mapArrows_of_isOpen (k := T.k) T.hom T.objects_eq
+  AlgebraicGeometry.isClosed_range_mapArrows_of_isOpen (k := T.k) T.hom T.objects_eq
     T.objects_left_eq T.mapObjects_eq hopen
 
 /-- Tag 04Q9 at the data of the situation: if the image of `a` on arrows is locally closed, it
@@ -96,7 +98,7 @@ is closed. -/
 theorem isClosed_range_mapArrows_of_isLocallyClosed
     (h : IsLocallyClosed (Set.range T.hom.mapArrows.left.base)) :
     IsClosed (Set.range T.hom.mapArrows.left.base) :=
-  _root_.AlgebraicGeometry.isClosed_range_mapArrows_of_isLocallyClosed (k := T.k) T.hom
+  AlgebraicGeometry.isClosed_range_mapArrows_of_isLocallyClosed (k := T.k) T.hom
     T.objects_eq T.objects_left_eq T.mapObjects_eq h
 
 /-- Tag 04Q7 at the data of the situation: the closure of the image of `a` on arrows is stable
@@ -108,7 +110,7 @@ theorem comp_mapsTo_closure_range_mapArrows :
         (pullback.snd T.G₂.source T.G₂.target).left.base ⁻¹'
           closure (Set.range T.hom.mapArrows.left.base))
       (closure (Set.range T.hom.mapArrows.left.base)) :=
-  _root_.AlgebraicGeometry.comp_mapsTo_closure_range_mapArrows (k := T.k) T.hom T.objects_eq
+  AlgebraicGeometry.comp_mapsTo_closure_range_mapArrows (k := T.k) T.hom T.objects_eq
     T.objects_left_eq T.mapObjects_eq
 
 /-- Tag 04Q8 at the data of the situation, for `k` perfect: the groupoid structure on the
@@ -120,14 +122,14 @@ noncomputable def reducedClosureImage [PerfectField T.k] :
 
 /-- Tag 04QA at the data of the situation: for `a` quasi-compact on arrows, the groupoid
 structure on the scheme-theoretic image of `a`. -/
-theorem exists_groupoidScheme_image [QuasiCompact T.hom.mapArrows.left] :
+theorem exists_groupoidScheme_image [AlgebraicGeometry.QuasiCompact T.hom.mapArrows.left] :
     ∃ (H : GroupoidScheme T.S) (j : GroupoidScheme.Hom H T.G₂)
       (hHobjects : H.objects = T.G₂.objects)
       (hHarrows : H.arrows = Over.mk (T.hom.mapArrows.left.imageι ≫ T.G₂.arrows.hom)),
         (j.mapObjects = eqToHom hHobjects) ∧
         (j.mapArrows.left =
           eqToHom (congrArg Over.left hHarrows) ≫ T.hom.mapArrows.left.imageι) :=
-  _root_.AlgebraicGeometry.exists_groupoidScheme_image (k := T.k) T.hom T.objects_eq
+  AlgebraicGeometry.exists_groupoidScheme_image (k := T.k) T.hom T.objects_eq
     T.objects_left_eq T.mapObjects_eq
 
 end GroupoidMorphismOverFieldSituation
@@ -135,3 +137,4 @@ end GroupoidMorphismOverFieldSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,13 +36,14 @@ if `ξ` and `ζ` have the same image in `Ext¹_{𝒪_Y}(Lg^*𝖭𝖫_{X/S}, 𝒢
 * [Stacks Project, Tag 0GQ2](https://stacks.math.columbia.edu/tag/0GQ2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackComparisonOnComplex)
@@ -131,7 +132,7 @@ instance : IsIso (derivedPullbackLiftProj g) := by
     (derivedPullbackComparison g)
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ))
     _ (derivedPullbackLiftProjCounit g)).1 ?_
-  refine LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  refine CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ))
     (Stacks.Cohomology.KFlatDerivedPullback.IsKFlat X)
     (fun N => by
@@ -251,8 +252,8 @@ theorem inverseImageLift_derivedUnit_tail
           (((modulePullback (inverseImageLift g)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M)) =
       DerivedCategory.Q.map
-        (((modulePullbackPushforwardAdjunction (inverseImageLift g)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app M) := by
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageLift g))
+          (ComplexShape.up ℤ))).unit.app M) := by
   let ι := inverseImageLift g
   let Mq := (HomotopyCategory.quotient
     (SheafOfModules.{u} (structureSheafRing (inverseImageRingedSpace g)))
@@ -263,8 +264,8 @@ theorem inverseImageLift_derivedUnit_tail
         (((modulePullback ι).mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app M) ≫
       ((modulePushforward ι).mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app N =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-        (((modulePullbackPushforwardAdjunction ι).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app M) := by
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction ι)
+          (ComplexShape.up ℤ))).unit.app M) := by
     change (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
         ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
           (modulePullbackPushforwardAdjunction ι) (ComplexShape.up ℤ)).unit.app M) ≫
@@ -274,7 +275,7 @@ theorem inverseImageLift_derivedUnit_tail
     simp only [CategoryTheory.Functor.map_id, Category.comp_id]
     congr 1
   have hq := DerivedCategory.quotientCompQhIso_hom_naturality
-    (((modulePullbackPushforwardAdjunction ι).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M)
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction ι) (ComplexShape.up ℤ))).unit.app M)
   rw [← CategoryTheory.Functor.map_comp_assoc, ← CategoryTheory.Functor.map_comp_assoc,
     Category.assoc, hH]
   exact (congrArg (_ ≫ ·) hq).trans (Iso.inv_hom_id_app_assoc _ _ _)
@@ -288,8 +289,8 @@ theorem inverseImageLift_derivedAdjunction_unit_app_Q
         (derivedPushforward (inverseImageLift g)).map
           (derivedPullbackComparisonOnComplex (inverseImageLift g) M) =
       DerivedCategory.Q.map
-        (((modulePullbackPushforwardAdjunction (inverseImageLift g)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app M) ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageLift g))
+          (ComplexShape.up ℤ))).unit.app M) ≫
         (modulePushforward (inverseImageLift g)).mapDerivedCategoryFactors.inv.app
           (((modulePullback (inverseImageLift g)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M) ≫
@@ -314,7 +315,7 @@ theorem inverseImageLift_derivedAdjunction_unit_app_Q
     ((DerivedCategory.quotientCompQhIso _).hom.app N)
   have hfh := (modulePushforward ι).mapDerivedCategoryFactorsh_hom_app N
   have hq := DerivedCategory.quotientCompQhIso_hom_naturality
-    (((modulePullbackPushforwardAdjunction ι).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app M)
+    (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction ι) (ComplexShape.up ℤ))).unit.app M)
   have hG : (modulePushforward ι).mapDerivedCategoryFactorsh.inv.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj N) ≫
       (modulePushforward ι).mapDerivedCategory.map
@@ -407,8 +408,8 @@ def liftProjTransport (K : CochainComplex (SheafOfModules.{u} (structureSheafRin
 
 /-- The degreewise unit `π^*K ⟶ ι_*ι^*π^*K ≅ ι_*g^*K`. -/
 abbrev liftProjUnit (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) :=
-  ((modulePullbackPushforwardAdjunction (inverseImageLift g)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app (((modulePullback (inverseImageProj g)).mapHomologicalComplex
+  ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageLift g))
+      (ComplexShape.up ℤ))).unit.app (((modulePullback (inverseImageProj g)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K) ≫
     ((modulePushforward (inverseImageLift g)).mapHomologicalComplex (ComplexShape.up ℤ)).map
       ((Functor.mapHomologicalComplexCompIso (pullbackLiftProjIso g) (ComplexShape.up ℤ)).hom.app K)
@@ -453,12 +454,12 @@ theorem liftProjTransport_comparison
 
 /-- The unit of `g^* ⊣ g_*` on complexes, through `g = π ∘ ι`. -/
 theorem unit_liftProjUnit (K : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ) :
-    ((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app K ≫
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+        (ComplexShape.up ℤ))).unit.app K ≫
       ((modulePushforward (inverseImageProj g)).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (liftProjUnit g K) =
-      ((modulePullbackPushforwardAdjunction g).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app K ≫
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+          (ComplexShape.up ℤ))).unit.app K ≫
         (NatTrans.mapHomologicalComplex (pushforwardLiftProjNatIso g).inv
           (ComplexShape.up ℤ)).app _ := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
@@ -485,25 +486,25 @@ theorem liftProjUnit_comp_pullbackNaiveCotangentMap :
         ((modulePushforward (inverseImageLift g)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (pullbackNaiveCotangentMap g f) =
       pullbackNaiveCotangentMap (inverseImageProj g) f ≫ inverseImageNaiveCotangentMap f g := by
-  apply (((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _).injective
-  have hκ : ((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).homEquiv _ _ (pullbackNaiveCotangentMap (inverseImageProj g) f) =
+  apply (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+    (ComplexShape.up ℤ))).homEquiv _ _).injective
+  have hκ : ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+      (ComplexShape.up ℤ))).homEquiv _ _ (pullbackNaiveCotangentMap (inverseImageProj g) f) =
       naiveCotangentPushMap (inverseImageProj g) f := Equiv.apply_symm_apply _ _
-  have hr := ((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv_naturality_right
+  have hr := ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+    (ComplexShape.up ℤ))).homEquiv_naturality_right
       (pullbackNaiveCotangentMap (inverseImageProj g) f) (inverseImageNaiveCotangentMap f g)
   have hφ := (NatTrans.mapHomologicalComplex (pushforwardLiftProjNatIso g).inv
     (ComplexShape.up ℤ)).naturality (pullbackNaiveCotangentMap g f)
-  have hg : ((modulePullbackPushforwardAdjunction g).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app _ ≫
+  have hg : ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction g)
+        (ComplexShape.up ℤ))).unit.app _ ≫
       ((modulePushforward g).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (pullbackNaiveCotangentMap g f) = naiveCotangentPushMap g f :=
     (Adjunction.homEquiv_unit _ _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
   refine (Adjunction.homEquiv_unit _ _ _ _).trans ?_
   refine (congrArg
-      (((modulePullbackPushforwardAdjunction (inverseImageProj g)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app (PresentedSquareZeroExtension.relativeComplex f) ≫ ·)
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction (inverseImageProj g))
+        (ComplexShape.up ℤ))).unit.app (PresentedSquareZeroExtension.relativeComplex f) ≫ ·)
     (CategoryTheory.Functor.map_comp
       ((modulePushforward (inverseImageProj g)).mapHomologicalComplex (ComplexShape.up ℤ))
       (liftProjUnit g (PresentedSquareZeroExtension.relativeComplex f))
@@ -721,7 +722,7 @@ private theorem assemble_R {C : Type*} [Category* C] {A₀ A₁ A₂ E T : C} (u
     (h₁ : v ≫ X = Y) (h₂ : w ≫ cl = Y ≫ S) (h₃ : u ≫ w = 𝟙 _) : (u ≫ v) ≫ X ≫ S = cl := by
   rw [Category.assoc, reassoc_of% h₁, ← h₂, reassoc_of% h₃]
 
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 /-- `mapDoubleIso` in degree `-1`. -/
 theorem mapDoubleIso_hom_f_negOne {X' Y' : RingedSpace.{u, u}} (h : Y' ⟶ X')
     {C B : SheafOfModules.{u} (structureSheafRing X')} (d : C ⟶ B)
@@ -731,16 +732,16 @@ theorem mapDoubleIso_hom_f_negOne {X' Y' : RingedSpace.{u, u}} (h : Y' ⟶ X')
     (mapDoubleIso h d).hom.f (-1) ≫ eqToHom h₂ = (modulePullback h).map (eqToHom h₁) := by
   have hinv : (mapDoubleIso h d).inv.f (-1) =
       eqToHom h₂ ≫ (modulePullback h).map (eqToHom h₁.symm) := by
-    change (doubleMapFunctorHom (modulePullback h) d ComplexShape.upIntRelNegOneZero (by decide)).f
+    change (HomologicalComplex.doubleMapFunctorHom (modulePullback h) d ComplexShape.upIntRelNegOneZero (by decide)).f
       (-1) = _
-    rw [doubleMapFunctorHom, mkHomFromDouble_f₀]
+    rw [HomologicalComplex.doubleMapFunctorHom, mkHomFromDouble_f₀]
     rfl
   rw [← cancel_epi ((mapDoubleIso h d).inv.f (-1)), ← Category.assoc,
     ← HomologicalComplex.comp_f, Iso.inv_hom_id, HomologicalComplex.id_f, Category.id_comp, hinv,
     Category.assoc, ← CategoryTheory.Functor.map_comp, eqToHom_trans, eqToHom_refl,
     CategoryTheory.Functor.map_id, Category.comp_id]
 
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 /-- The inverse of `mapDoubleIso` in degree `-1`. -/
 theorem mapDoubleIso_inv_f_negOne {X' Y' : RingedSpace.{u, u}} (h : Y' ⟶ X')
     {C B : SheafOfModules.{u} (structureSheafRing X')} (d : C ⟶ B)
@@ -748,9 +749,9 @@ theorem mapDoubleIso_inv_f_negOne {X' Y' : RingedSpace.{u, u}} (h : Y' ⟶ X')
     (h₂ : (double ((modulePullback h).map d) ComplexShape.upIntRelNegOneZero).X (-1) =
       (modulePullback h).obj C) :
     (mapDoubleIso h d).inv.f (-1) = eqToHom h₂ ≫ (modulePullback h).map (eqToHom h₁.symm) := by
-  change (doubleMapFunctorHom (modulePullback h) d ComplexShape.upIntRelNegOneZero (by decide)).f
+  change (HomologicalComplex.doubleMapFunctorHom (modulePullback h) d ComplexShape.upIntRelNegOneZero (by decide)).f
     (-1) = _
-  rw [doubleMapFunctorHom, mkHomFromDouble_f₀]
+  rw [HomologicalComplex.doubleMapFunctorHom, mkHomFromDouble_f₀]
   rfl
 
 /-- The unit `π^* ⟶ ι_*ι^*π^* ≅ ι_*g^*` is natural. -/
@@ -854,8 +855,8 @@ theorem key_xi :
       inverseImagePushoutExtMap c P.extClass := by
   have hX : IsIso (DerivedCategory.Q.map (LiftGluing.compX P)) :=
     PresentedSquareZeroExtension.isIso_Q_map_comparison f P.generators P.generatorsMap
-  have hπ := (modulePullback (inverseImageProj g)).isIso_Q_map_mapHomologicalComplex_map
-    (LiftGluing.compX P)
+  have hπ := (CategoryTheory.Functor.isIso_Q_map_mapHomologicalComplex_map (modulePullback (inverseImageProj g))
+    (LiftGluing.compX P))
   have hid₁ : IsIso (DerivedCategory.Q.map (𝟙 (HomologicalComplex.double
       ((modulePullback g).map (LiftGluing.dX P)) ComplexShape.upIntRelNegOneZero))) := by
     rw [CategoryTheory.Functor.map_id]; infer_instance
@@ -865,7 +866,7 @@ theorem key_xi :
     rw [CategoryTheory.Functor.map_id]; infer_instance
   have hid₀ : IsIso (DerivedCategory.Q.map (𝟙 (LiftGluing.KX P))) := by
     rw [CategoryTheory.Functor.map_id]; infer_instance
-  have hfwd := Functor.Q_map_comp_mapExtOne_conormalExtClass
+  have hfwd := CategoryTheory.Functor.Q_map_comp_mapExtOne_conormalExtClass
     (modulePushforward (inverseImageLift g)) ((modulePullback g).map (LiftGluing.dX P))
     ((modulePullback (inverseImageProj g)).map (LiftGluing.dX P)) (𝟙 _) (𝟙 _) hid₁ hid₂
     (xiComparison P) (xiComparison P) (by simp)
@@ -873,7 +874,7 @@ theorem key_xi :
     ((modulePullback (inverseImageProj g)).map (LiftGluing.δX P) ≫ inverseImageIdealMap c)
     (by simp [HomologicalComplex.double]) (by simp [HomologicalComplex.double])
     (xiComparison_f_negOne P c _ _)
-  have hrev := Functor.Q_map_comp_conormalExtClass_eq_mapExtOne_comp
+  have hrev := CategoryTheory.Functor.Q_map_comp_conormalExtClass_eq_mapExtOne_comp
     (modulePullback (inverseImageProj g)) (LiftGluing.dX P)
     ((modulePullback (inverseImageProj g)).map (LiftGluing.dX P)) (𝟙 _) (𝟙 _) hid₀ hid₂
     (mapDoubleIso (inverseImageProj g) (LiftGluing.dX P)).hom
@@ -898,22 +899,22 @@ theorem key_xi :
       DerivedCategory.Q.map (mapDoubleIso (inverseImageProj g) (LiftGluing.dX P)).inv ≫
         DerivedCategory.Q.map (((modulePullback (inverseImageProj g)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (LiftGluing.compX P)) := CategoryTheory.Functor.map_comp _ _ _
-  have e2 := (modulePullback (inverseImageProj g)).mapExtOne_Q_map_comp (LiftGluing.compX P)
-    P.extClass
+  have e2 := (CategoryTheory.Functor.mapExtOne_Q_map_comp (modulePullback (inverseImageProj g)) (LiftGluing.compX P)
+    P.extClass)
   have e3 := LiftGluing.Q_map_compX_comp_extClass P
   have hR : DerivedCategory.Q.map φ ≫ inverseImagePushoutExtMap c P.extClass =
       (NaiveCotangentTwoTerm.ofDoubleNegOne
             ((modulePullback (inverseImageProj g)).map (LiftGluing.dX P))).conormalExtClass
         (restrictedModule g G)
         ((modulePullback (inverseImageProj g)).map (LiftGluing.δX P) ≫ inverseImageIdealMap c) := by
-    have h₁ := e2.symm.trans (congrArg (modulePullback (inverseImageProj g)).mapExtOne e3)
+    have h₁ := e2.symm.trans (congrArg (CategoryTheory.Functor.mapExtOne (modulePullback (inverseImageProj g))) e3)
     have h₃ : DerivedCategory.Q.map (mapDoubleIso (inverseImageProj g) (LiftGluing.dX P)).inv ≫
         DerivedCategory.Q.map (mapDoubleIso (inverseImageProj g) (LiftGluing.dX P)).hom = 𝟙 _ := by
       rw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
     have hrev' := (congrArg (DerivedCategory.Q.map
         (mapDoubleIso (inverseImageProj g) (LiftGluing.dX P)).hom ≫ ·)
           (Category.id_comp _)).symm.trans
-      (hrev.trans (congrArg (fun t => (modulePullback (inverseImageProj g)).mapExtOne t ≫
+      (hrev.trans (congrArg (fun t => (CategoryTheory.Functor.mapExtOne (modulePullback (inverseImageProj g)) t) ≫
         ((DerivedCategory.singleFunctor _ 0).map (inverseImageIdealMap c))⟦(1 : ℤ)⟧')
           (Category.id_comp _)))
     exact (congrArg (· ≫ _) e1).trans (assemble_R _ _ _ _ _ _ _ h₁ hrev' h₃)
@@ -932,7 +933,7 @@ theorem key_xi :
         (liftProjUnit g (LiftGluing.KX P))
         (((modulePushforward (inverseImageLift g)).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (mapDoubleIso g (LiftGluing.dX P)).hom))))).symm.trans
-      ((congrArg (_ ≫ ·) (congrArg (modulePushforward (inverseImageLift g)).mapExtOne
+      ((congrArg (_ ≫ ·) (congrArg (CategoryTheory.Functor.mapExtOne (modulePushforward (inverseImageLift g)))
         (Category.id_comp _))).symm.trans hfwd')
   have L2 := (liftProjTransport_naturality g (LiftGluing.compX P)
     (pullbackExtClass g f (LiftGluing.cAdj g c) P.extClass)).symm
@@ -1009,3 +1010,5 @@ theorem nonempty_compatibleMorphism_iff_images_eq
 end Final
 
 end AlgebraicGeometry.RingedSpaceThickening
+end
+end Stacks

@@ -53,11 +53,13 @@ with `ε • ε = 0` inside the ideal.
 * [Stacks Project, Tag 08LI](https://stacks.math.columbia.edu/tag/08LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct TrivSqZeroExt
 
 namespace DualNumber
+open scoped _root_.DualNumber
 
 universe u v
 
@@ -188,3 +190,4 @@ public theorem quotEpsSMulEquivEpsSMul_mk [Module.Flat K[ε] M] (m : M) :
 end DualNumber
 
 end
+end Stacks

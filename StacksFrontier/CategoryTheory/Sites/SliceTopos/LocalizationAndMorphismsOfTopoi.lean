@@ -126,14 +126,16 @@ are those of tag 04H1 and tag 03CF, the identifications are tag 04IQ (`j_F = j_U
 * [Stacks 04IU](https://stacks.math.columbia.edu/tag/04IU)
 -/
 
+namespace Stacks
 namespace CategoryTheory.SliceTopos
+open scoped _root_.CategoryTheory
 
 section
 
 universe u
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 open OverShriek
-open CategoryTheory Limits Opposite CategoryTheory.SliceTopos CategoryTheory.OverShriek
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.SliceTopos CategoryTheory.OverShriek
 
 attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
 
@@ -394,7 +396,7 @@ private lemma comp_eq_of_eq_inv_comp {A : Type*} [Category A] {W X Y Z T : A} (i
 private theorem underlyingIso_hom_app_comp_hom_proof {C : Type u} [SmallCategory C] {D : Type u}
     [SmallCategory D] {J : GrothendieckTopology C} {K : GrothendieckTopology D} {u : C ⥤ D}
     [u.IsContinuous J K]
-    (hu : u.IsMorphismOfSites J K) (V : C) (H : Sheaf (J.over V) (Type u)) :
+    (hu : (Functor.IsMorphismOfSites u J K)) (V : C) (H : Sheaf (J.over V) (Type u)) :
     (underlyingIso J K u V).hom.app H ≫
         ((sheafFunctorToOver (U := V) J ⋙
             (hu.morphismOfTopoi.over
@@ -435,7 +437,7 @@ Stacks 03CF via the identifications `j_F = j_U`, `j_G = j_V` of Stacks 04IQ. -/
 public theorem underlyingIso_hom_app_comp_hom {C : Type u} [SmallCategory C] {D : Type u}
     [SmallCategory D] {J : GrothendieckTopology C} {K : GrothendieckTopology D} {u : C ⥤ D}
     [u.IsContinuous J K]
-    (hu : u.IsMorphismOfSites J K) (V : C) (H : Sheaf (J.over V) (Type u)) :
+    (hu : (Functor.IsMorphismOfSites u J K)) (V : C) (H : Sheaf (J.over V) (Type u)) :
     (underlyingIso J K u V).hom.app H ≫
         ((sheafFunctorToOver (U := V) J ⋙
             (hu.morphismOfTopoi.over
@@ -573,13 +575,14 @@ with tag 04IU".
 -/
 
 namespace CategoryTheory.SliceTopos
+open scoped _root_.CategoryTheory
 
 section
 
 universe u
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 open OverShriek
-open CategoryTheory Limits CategoryTheory.SliceTopos CategoryTheory.OverShriek
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SliceTopos CategoryTheory.OverShriek
 
 namespace Stacks.SliceTopos.RelocalizationSquare
 
@@ -639,7 +642,7 @@ private lemma isPullback_underlyingIso_hom_app {C : Type u} [SmallCategory C]
             (K.over (u.obj V))).obj H)).hom
       ((u.sheafPullback (Type u) J K).map ((sheafFunctorToOver (U := V) J).obj H).hom)
       (sheafPullbackSheafifyYonedaIso u J K V).inv := by
-  have hu : u.IsMorphismOfSites J K :=
+  have hu : (Functor.IsMorphismOfSites u J K) :=
     Functor.isMorphismOfSites_of_preservesFiniteLimits u J K
   refine IsPullback.of_horiz_isIso ⟨(Iso.eq_comp_inv _).2 ?_⟩
   rw [Category.assoc]
@@ -743,13 +746,14 @@ identification of the two lower right corners is Stacks 04IU in full generality
 (`underlyingIso_hom_app_comp_hom`), which is where `hu` is used. -/
 
 namespace CategoryTheory.SliceTopos
+open scoped _root_.CategoryTheory
 
 section
 
 universe u
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits
 open OverShriek
-open CategoryTheory Limits CategoryTheory.SliceTopos CategoryTheory.OverShriek
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SliceTopos CategoryTheory.OverShriek
 
 attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
 
@@ -762,7 +766,7 @@ cartesian square; its horizontal edges are invertible and it commutes by Stacks 
 private lemma isPullback_underlyingIso_hom_app_of_isMorphismOfSites {C : Type u}
     [SmallCategory C] {D : Type u} [SmallCategory D] (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) (u : C ⥤ D) [u.IsContinuous J K]
-    (hu : u.IsMorphismOfSites J K) (V : C) (H : Sheaf (J.over V) (Type u)) :
+    (hu : (Functor.IsMorphismOfSites u J K)) (V : C) (H : Sheaf (J.over V) (Type u)) :
     IsPullback ((underlyingIso J K u V).hom.app H)
       ((sheafFunctorToOver (U := u.obj V) K).obj
           (((Over.post (X := V) u).sheafPullback (Type u) (J.over V)
@@ -808,7 +812,7 @@ statement involves the morphism of topoi `f` it defines. -/
 public theorem isPullback_sheafFunctorToOver_overMap_overPost_of_isMorphismOfSites
     {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D] {J : GrothendieckTopology C}
     {K : GrothendieckTopology D} {u : C ⥤ D} [u.IsContinuous J K]
-    (hu : u.IsMorphismOfSites J K) (V : C) {U : D} (c : U ⟶ u.obj V)
+    (hu : (Functor.IsMorphismOfSites u J K)) (V : C) {U : D} (c : U ⟶ u.obj V)
     (H : Sheaf (J.over V) (Type u)) :
     IsPullback
       (((inverseImageCompSheafFunctorToOverIso c K).hom.app
@@ -837,3 +841,4 @@ end
 end
 
 end CategoryTheory.SliceTopos
+end Stacks

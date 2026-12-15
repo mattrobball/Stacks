@@ -21,13 +21,13 @@ projective over a neighbourhood of that point.
 @[expose] public section
 
 add_to_stacks 0B44 "the characterizations of projectivity over a base with an ample invertible
-  sheaf" AlgebraicGeometry.isProjective_tfae_of_exists_isAmple
-add_to_stacks 0B44 "base change" AlgebraicGeometry.ProjectiveSchemesOver.baseChange
-add_to_stacks 0B44 "composition" AlgebraicGeometry.isProjective_comp_of_hasAmpleInvertibleSheaf
-add_to_stacks 0B44 "fibre products" AlgebraicGeometry.isProjective_pullback_snd_comp
+  sheaf" Stacks.AlgebraicGeometry.isProjective_tfae_of_exists_isAmple
+add_to_stacks 0B44 "base change" Stacks.AlgebraicGeometry.ProjectiveSchemesOver.baseChange
+add_to_stacks 0B44 "composition" Stacks.AlgebraicGeometry.isProjective_comp_of_hasAmpleInvertibleSheaf
+add_to_stacks 0B44 "fibre products" Stacks.AlgebraicGeometry.isProjective_pullback_snd_comp
 add_to_stacks 0B44 "finite morphisms"
-  AlgebraicGeometry.isProjective_of_isFinite_of_hasAmpleInvertibleSheaf
+  Stacks.AlgebraicGeometry.isProjective_of_isFinite_of_hasAmpleInvertibleSheaf
 add_to_stacks 0B44 "finite disjoint unions"
-  AlgebraicGeometry.projectiveOver_isClosedUnderFiniteCoproducts
+  Stacks.AlgebraicGeometry.projectiveOver_isClosedUnderFiniteCoproducts
 add_to_stacks 0B44 "projectivity spreads out from a fibre"
   Stacks.AmpleFibreLimit.exists_mem_isRelativelyAmple_of_isAmple_fibre

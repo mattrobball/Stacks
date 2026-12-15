@@ -63,15 +63,17 @@ the canonical reduction.
 * [Stacks Project, Tag 00XR](https://stacks.math.columbia.edu/tag/00XR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : FppfSheaf B S hS}
 
 /-! ### Stacks 0DED -/
 
@@ -164,3 +166,4 @@ noncomputable def canonicalSmallToposMorphism_inverseImageObjObjIso
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

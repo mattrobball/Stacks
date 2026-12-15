@@ -47,9 +47,10 @@ Everything is in the namespace `Crystalline`.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v
 
@@ -144,3 +145,4 @@ end TowerComparison
 end Crystalline
 
 end
+end Stacks

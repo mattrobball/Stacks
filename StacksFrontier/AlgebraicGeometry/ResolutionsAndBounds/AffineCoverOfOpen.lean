@@ -39,13 +39,15 @@ particular its quasi-compactness, with it.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The underlying set of an open together with finitely many affine opens is the union. -/
 private theorem coe_sup_biSup_affineOpens (U : X.Opens) (s : Finset X.affineOpens) :
@@ -58,7 +60,7 @@ scheme. -/
 theorem exists_finset_affineOpens_sup_eq_top [CompactSpace X] (U : X.Opens) :
     ∃ s : Finset X.affineOpens, U ⊔ (⨆ V ∈ s, (V : X.Opens)) = ⊤ := by
   classical
-  have hcover : (⨆ V : X.affineOpens, (V : X.Opens)) = ⊤ := iSup_affineOpens_eq_top X
+  have hcover : (⨆ V : X.affineOpens, (V : X.Opens)) = ⊤ := AlgebraicGeometry.iSup_affineOpens_eq_top X
   have hsub : (Set.univ : Set X) ⊆ ⋃ V : X.affineOpens, ((V : X.Opens) : Set X) := by
     intro x _
     have hx : x ∈ (⨆ V : X.affineOpens, (V : X.Opens)) := by rw [hcover]; trivial
@@ -80,8 +82,9 @@ theorem isCompact_sup_biSup_affineOpens {U : X.Opens} (hU : IsCompact U.carrier)
 /-- The inclusion of a quasi-compact open of a quasi-separated scheme is a quasi-compact
 morphism. -/
 theorem quasiCompact_opens_ι [QuasiSeparatedSpace X] {U : X.Opens} (hU : IsCompact U.carrier) :
-    QuasiCompact U.ι :=
-  quasiCompact_iff_isSpectralMap.mpr
+    AlgebraicGeometry.QuasiCompact U.ι :=
+  AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr
     (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp (hU.isRetrocompact U.is_open'))
 
 end AlgebraicGeometry
+end Stacks

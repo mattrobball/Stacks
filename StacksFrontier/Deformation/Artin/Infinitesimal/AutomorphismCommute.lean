@@ -42,7 +42,8 @@ automorphisms are expressed in.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -56,10 +57,10 @@ namespace Deformation.Artin
 
 section FiberEndMonoid
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category C] {Y : Type*} [Category Y]
-  (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids)
+  (q : Y ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   {U V : C} {g : V ⟶ U} {a : q.Fiber U} {b : q.Fiber V}
   (φ : b.val ⟶ a.val) (hφ : q.IsHomLift g φ)
 
@@ -76,7 +77,7 @@ end FiberEndMonoid
 
 section Codiagonal
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
   (M : SiteModule A B)
 
 include hA in
@@ -110,12 +111,12 @@ end Codiagonal
 
 section Commute
 
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- The transition maps of the set-valued functor `Inf_x` carry the identity automorphism to
@@ -226,3 +227,4 @@ public theorem comp_comm_infinitesimalAutomorphism (hRS : SatisfiesRSStar B S hS
 end Commute
 
 end Deformation.Artin
+end Stacks

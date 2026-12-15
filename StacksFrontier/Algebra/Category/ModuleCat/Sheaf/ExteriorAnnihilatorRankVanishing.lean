@@ -141,23 +141,23 @@ end Stacks.SheafOfModules
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  {F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
 
 /-- **Every germ of the degree-`n` exterior annihilator vanishes when the degree-`n` part of the
 annihilator in the stalk does.** The germ of an annihilated section is annihilated in the
 exterior algebra of the stalk, hence lies in that part. -/
-theorem subsingleton_stalk_exteriorAnnihilator_of_part_eq_bot (x : ↥X) (n : ℕ)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.subsingleton_stalk_exteriorAnnihilator_of_part_eq_bot (x : ↥X) (n : ℕ)
     (hbot : Stacks.ExteriorAnnihilator.part (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) n = ⊥) :
     Subsingleton (ToType (TopCat.Presheaf.stalk
       (A.exteriorAnnihilator n).toSheafOfModules.val.presheaf x)) := by
   refine subsingleton_of_forall_eq 0 fun a => ?_
-  refine injective_submoduleStalkι x ?_
+  refine Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι x ?_
   rw [map_zero]
   obtain ⟨U, hx, s, rfl⟩ := TopCat.Presheaf.exists_germ_eq
     (A.exteriorAnnihilator n).toSheafOfModules.val.presheaf a
-  rw [submoduleStalkι_germ x U hx s]
+  rw [Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.submoduleStalkι_germ x U hx s]
   refine A.germ_eq_zero_of_germWedge_eq_zero x n hx _ ?_
   exact congrArg Subtype.val ((Submodule.mem_bot _).1 (hbot.le
     ((Stacks.ExteriorAnnihilator.mem_part_iff _).mpr fun μ =>
@@ -165,7 +165,7 @@ theorem subsingleton_stalk_exteriorAnnihilator_of_part_eq_bot (x : ↥X) (n : �
 
 /-- **A degreewise exterior annihilator all of whose stalkwise parts vanish is a zero object.**
 All its stalks are singletons, so its identity is the zero morphism. -/
-theorem isZero_exteriorAnnihilator_of_part_eq_bot (n : ℕ)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isZero_exteriorAnnihilator_of_part_eq_bot (n : ℕ)
     (hbot : ∀ x : ↥X, Stacks.ExteriorAnnihilator.part
       (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) n = ⊥) :
@@ -179,12 +179,12 @@ does.** This is the form the base change of the rank idempotent produces: on a t
 the stalk of `F` is a base change of the module of sections, and
 `ProjectiveDeterminant.rankIdempotent_baseChange` carries the vanishing of the idempotent of the
 module of sections to the vanishing of the idempotent of every stalk. -/
-theorem isZero_exteriorAnnihilator_of_rankIdempotent_eq_zero (n : ℕ)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isZero_exteriorAnnihilator_of_rankIdempotent_eq_zero (n : ℕ)
     (hfin : ∀ x : ↥X, Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)))
     (hproj : ∀ x : ↥X, Module.Projective (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)))
-    (he : ∀ x : ↥X, @ProjectiveDeterminant.rankIdempotent
+    (he : ∀ x : ↥X, @Stacks.ProjectiveDeterminant.rankIdempotent
       (ToType (TopCat.Presheaf.stalk Osharp.obj x)) _
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) _ _ (hfin x) (hproj x) n = 0) :
     IsZero ((A.exteriorAnnihilator n).toSheafOfModules) := by
@@ -205,7 +205,7 @@ does the degree-`n` part of the annihilator in each stalk, hence so does `annₙ
 
 Note that the conclusion is stated for every `n ∉ s`, which is weaker as a hypothesis than any
 inequality `n > N`: a degree exceeding every member of `s` is in particular not a member. -/
-theorem isZero_exteriorAnnihilator_of_not_mem_finset_cover
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isZero_exteriorAnnihilator_of_not_mem_finset_cover
     (hfin : ∀ x : ↥X, Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj x))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf x)))
     (hproj : ∀ x : ↥X, Module.Projective (ToType (TopCat.Presheaf.stalk Osharp.obj x))
@@ -213,7 +213,7 @@ theorem isZero_exteriorAnnihilator_of_not_mem_finset_cover
     {s : Finset ℕ}
     (hs : ∀ x : ↥X, (Set.univ : Set (PrimeSpectrum
         (ToType (TopCat.Presheaf.stalk Osharp.obj x)))) ⊆
-      ⋃ m ∈ s, ProjectiveDeterminant.rankLocus
+      ⋃ m ∈ s, Stacks.ProjectiveDeterminant.rankLocus
         (ToType (TopCat.Presheaf.stalk F.val.presheaf x)) m)
     {n : ℕ} (hn : n ∉ s) :
     IsZero ((A.exteriorAnnihilator n).toSheafOfModules) := by
@@ -226,7 +226,7 @@ theorem isZero_exteriorAnnihilator_of_not_mem_finset_cover
 
 section RingedSpace
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 /-- **The degree-`n` exterior annihilator vanishes for `n` outside a finset covering the rank
 strata of every stalk**, on a ringed space and under the hypotheses of Tag 0FJN themselves: the
@@ -234,20 +234,20 @@ stalkwise finiteness and projectivity are supplied by the finite presentation of
 with flatness of its stalks, through
 `SheafOfModules.TensorExteriorSymmetricAlgebras.projective_stalk` and
 `Stacks.SheafOfModules.finitePresentation_stalk`. -/
-theorem isZero_exteriorAnnihilator_of_isFlat_of_not_mem_finset_cover {Y : RingedSpace.{u, u}}
-    (G : SheafOfModules.{u} (structureSheafRing Y)) [G.IsFinitePresentation]
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.isZero_exteriorAnnihilator_of_isFlat_of_not_mem_finset_cover {Y : RingedSpace.{u, u}}
+    (G : SheafOfModules.{u} (Stacks.structureSheafRing Y)) [G.IsFinitePresentation]
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
     (hflat : ∀ x : Y, @Module.Flat _ _ _ _ (Stacks.SheafOfModules.stalkModule G x))
     {s : Finset ℕ}
     (hs : ∀ x : Y, (Set.univ : Set (PrimeSpectrum _)) ⊆
-      ⋃ m ∈ s, @ProjectiveDeterminant.rankLocus _ _ _ _
+      ⋃ m ∈ s, @Stacks.ProjectiveDeterminant.rankLocus _ _ _ _
         (Stacks.SheafOfModules.stalkModule G x) m)
     {n : ℕ} (hn : n ∉ s) :
     IsZero ((A.exteriorAnnihilator n).toSheafOfModules) := by
   let : SheafOfModules.IsFinitePresentation
-      (R := toRingCat (Opens.grothendieckTopology Y.carrier) Y.sheaf) G := ‹_›
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology Y.carrier) Y.sheaf) G := ‹_›
   refine A.isZero_exteriorAnnihilator_of_not_mem_finset_cover (fun x => ?_)
-    (fun x => projective_stalk x (hflat x)) hs hn
+    (fun x => Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.projective_stalk x (hflat x)) hs hn
   let instG := Stacks.SheafOfModules.stalkModule G x
   have : @Module.FinitePresentation _ _ _ _ instG :=
     Stacks.SheafOfModules.finitePresentation_stalk G x

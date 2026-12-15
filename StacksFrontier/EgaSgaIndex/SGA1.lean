@@ -194,6 +194,7 @@ are not tagged where they are declared: Mathlib and core declarations without an
 `add_to_stacks` pointer in this library, and (with `--draft-only`) those of `StacksCore/`.
 -/
 
+namespace Stacks
 /-- `add_to_sga_long "ref" "comment" "Full.Name"` is `add_to_sga "ref" "comment" Full.Name`,
 with the declaration named by a string literal, which can be wrapped with `\` gaps: for
 Mathlib's generated instance names that do not fit on one line. -/
@@ -917,3 +918,4 @@ add_to_sga "1 XIII 5.3.0" "special case" autEquivRootsOfUnity_apply_rootOfSplit
 add_to_sga "1 XIII 5.3.0" "special case" autEquivRootsOfUnity_smul
 add_to_sga "1 XIII 5.3.0" rootsOfUnity
 add_to_sga "1 XIII 6.1" CategoryTheory.Limits.pullback
+end Stacks

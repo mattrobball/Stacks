@@ -153,7 +153,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -182,8 +182,8 @@ public lemma isIso_morphismRestrict_pullback_snd {X Y Y' : Scheme.{u}} (f : X �
     (IsPullback.of_bot' s (isPullback_morphismRestrict f V)).flip hf
 
 /-- A scheme proper over a Noetherian scheme is Noetherian. -/
-public lemma isNoetherian_of_isProper {A B : Scheme.{u}} (h : A ⟶ B) [IsNoetherian B]
-    [IsProper h] : IsNoetherian A where
+public lemma isNoetherian_of_isProper {A B : Scheme.{u}} (h : A ⟶ B) [AlgebraicGeometry.IsNoetherian B]
+    [IsProper h] : AlgebraicGeometry.IsNoetherian A where
   toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian h
   toCompactSpace := QuasiCompact.compactSpace_of_compactSpace h
 
@@ -236,9 +236,9 @@ public lemma comap_comap_of_comm {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' 
 
 section Transport
 
-variable {X Y Y' : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] [IsNoetherian Y']
+variable {X Y Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian Y']
   (f : X ⟶ Y) [IsProper f] (g : Y' ⟶ Y) [Flat g]
-  [IsNoetherian (Limits.pullback f g)] (J : Y.IdealSheafData)
+  [AlgebraicGeometry.IsNoetherian (Limits.pullback f g)] (J : Y.IdealSheafData)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
 
 /-- **The comparison of the base change of the completion of a direct image with the completion
@@ -393,16 +393,16 @@ end Chart
 
 section Square
 
-variable {X Y X' Y' : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] [IsNoetherian X']
-  [IsNoetherian Y'] {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
+variable {X Y X' Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian X']
+  [AlgebraicGeometry.IsNoetherian Y'] {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
   (w : g' ≫ f = f' ≫ g) (J : Y.IdealSheafData)
   (hJ : (J.comap f).comap g' = (J.comap g).comap f')
-  (F : X.Modules) [F.IsCoherent]
-  [((Scheme.Modules.pushforward f).obj F).IsCoherent]
-  [((Scheme.Modules.pullback g').obj F).IsCoherent]
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent]
+  (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g').obj F))]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))]
 
-omit [AlgebraicGeometry.IsNoetherian Y] [((Scheme.Modules.pushforward f).obj F).IsCoherent] in
+omit [AlgebraicGeometry.IsNoetherian Y] [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] in
 /-- `Stacks.Coherent.pullbackCompletionComparison_projection` restated so that the coherent
 module `(g')^*𝓕` carries the ambient coherence instance. -/
 private lemma pullback_map_completionProjection (k : ℕ) :
@@ -413,7 +413,7 @@ private lemma pullback_map_completionProjection (k : ℕ) :
         ⟨(Scheme.Modules.pullback g').obj F, inferInstance⟩ k :=
   pullbackCompletionComparison_projection g' (J.comap f) ⟨F, inferInstance⟩ (op k)
 
-omit [AlgebraicGeometry.IsNoetherian Y] [((Scheme.Modules.pushforward f).obj F).IsCoherent] in
+omit [AlgebraicGeometry.IsNoetherian Y] [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] in
 /-- `Stacks.Coherent.completionProjection_pullbackCompletionTerm` for an arbitrary presentation
 of the inverse-image ideal sheaf on the corner, so that the transport can be substituted away. -/
 private lemma completionProjection_pullbackCompletionTerm_of_eq {L : X'.IdealSheafData}
@@ -429,8 +429,8 @@ private lemma completionProjection_pullbackCompletionTerm_of_eq {L : X'.IdealShe
   exact comp_comp_eqToHom_refl _ (pullback_map_completionProjection J F k)
 
 omit [AlgebraicGeometry.IsNoetherian Y']
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent]
-  [AlgebraicGeometry.IsNoetherian Y] [((Scheme.Modules.pushforward f).obj F).IsCoherent] in
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))]
+  [AlgebraicGeometry.IsNoetherian Y] [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] in
 /-- **The levelwise comparison `(g')^*(𝓕^) ⟶ (((g')^*𝓕)^)` is normalised by the projections.**
 The identification `hJ` of the two inverse-image ideal sheaves of the corner is a parameter; for
 a commuting square it is `Stacks.Coherent.comap_comap_of_comm`. -/
@@ -458,8 +458,8 @@ public def pushforwardCompletionBaseChange :
       (ObjectProperty.homMk
         (Stacks.AlgebraicGeometry.FlatBaseChange.pushforwardBaseChange w F))).hom
 
-omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X'] [F.IsCoherent]
-  [((Scheme.Modules.pullback g').obj F).IsCoherent] in
+omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X'] [(Root.SheafOfModules.IsCoherent F)]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g').obj F))] in
 /-- The components of `Stacks.Coherent.pushforwardCompletionBaseChange`. -/
 public lemma pushforwardCompletionBaseChange_app (n : ℕᵒᵖ) :
     (pushforwardCompletionBaseChange w J F).app n =
@@ -470,8 +470,8 @@ public lemma pushforwardCompletionBaseChange_app (n : ℕᵒᵖ) :
             (Stacks.AlgebraicGeometry.FlatBaseChange.pushforwardBaseChange w F))).hom.app n :=
   rfl
 
-omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X'] [F.IsCoherent]
-  [((Scheme.Modules.pullback g').obj F).IsCoherent] in
+omit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian X'] [(Root.SheafOfModules.IsCoherent F)]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g').obj F))] in
 /-- The base-change comparison carries the projection of `f_*𝓕` onto the `k`-th term of its
 completion to the projection of `f'_*((g')^*𝓕)`. -/
 private lemma projection_comp_pushforwardCompletionBaseChange (k : ℕ) :
@@ -490,7 +490,7 @@ private lemma projection_comp_pushforwardCompletionBaseChange (k : ℕ) :
         ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩ (op k))).trans
       (Stacks.Algebraization.completionFunctor_map_quotient Y' (J.comap g) _ k))
 
-omit [AlgebraicGeometry.IsNoetherian X] [F.IsCoherent] in
+omit [AlgebraicGeometry.IsNoetherian X] [(Root.SheafOfModules.IsCoherent F)] in
 /-- The left-hand composite of `Stacks.Coherent.pushforwardCompletionBaseChange_comp_comparison`,
 after the projection of `f_*𝓕` has been cancelled. -/
 private lemma projection_comp_left (k : ℕ) :
@@ -520,8 +520,8 @@ private lemma pullback_map_pushforwardCompletionComparison (k : ℕ) :
   map_comp_of_comp_eq _ (pushforwardCompletionComponent_π f J F k)
 
 omit [AlgebraicGeometry.IsNoetherian Y']
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent]
-  [AlgebraicGeometry.IsNoetherian Y] [((Scheme.Modules.pushforward f).obj F).IsCoherent] in
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))]
+  [AlgebraicGeometry.IsNoetherian Y] [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] in
 /-- The direct image under `f'` of
 `Stacks.Coherent.completionProjection_pullbackCompletionTerm`. -/
 private lemma pushforward_map_completionTerm (k : ℕ) :
@@ -537,8 +537,8 @@ private lemma pushforward_map_completionTerm (k : ℕ) :
   map_comp_of_comp_eq _ (completionProjection_pullbackCompletionTerm J hJ F k)
 
 omit [AlgebraicGeometry.IsNoetherian Y']
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent]
-  [AlgebraicGeometry.IsNoetherian Y] [((Scheme.Modules.pushforward f).obj F).IsCoherent] in
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))]
+  [AlgebraicGeometry.IsNoetherian Y] [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))] in
 /-- The level-`k` base-change comparison carries the inverse image of the direct image of the
 projection of `𝓕` to the direct image of the projection of `(g')^*𝓕`. -/
 private lemma pushforward_projection_comp_completionTermBaseChange (k : ℕ) :
@@ -560,7 +560,7 @@ private lemma pushforward_projection_comp_completionTermBaseChange (k : ℕ) :
     (comp_right (pushforward_map_completionTerm J hJ F k))
 
 omit [AlgebraicGeometry.IsNoetherian Y']
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent] in
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))] in
 /-- The right-hand composite of `Stacks.Coherent.pushforwardCompletionBaseChange_comp_comparison`,
 after the projection of `f_*𝓕` has been cancelled. -/
 private lemma projection_comp_right (k : ℕ) :
@@ -620,15 +620,15 @@ end Square
 
 section Datum
 
-variable {X Y X' Y' : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] [IsNoetherian X']
-  [IsNoetherian Y'] {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
+variable {X Y X' Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsNoetherian X']
+  [AlgebraicGeometry.IsNoetherian Y'] {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X}
   (w : g' ≫ f = f' ≫ g) (J : Y.IdealSheafData)
   (hJ : (J.comap f).comap g' = (J.comap g).comap f')
   (G : CoherentAdicSystems J)
-  (F : X.Modules) [F.IsCoherent] [((Scheme.Modules.pullback g').obj F).IsCoherent]
-  [((Scheme.Modules.pushforward f).obj F).IsCoherent]
-  [((Scheme.Modules.pushforward f').obj
-    ((Scheme.Modules.pullback g').obj F)).IsCoherent]
+  (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g').obj F))]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj
+    ((Scheme.Modules.pullback g').obj F)))]
   (β : (coherentAdicPullback f J).obj G ≅
     (Stacks.Algebraization.completionFunctor X (J.comap f)).obj ⟨F, inferInstance⟩)
 
@@ -648,8 +648,8 @@ public def baseChangeDatumSystemIso {L : X'.IdealSheafData}
       (pullbackCompletionIso g' (J.comap f) ⟨F, inferInstance⟩) ≪≫
     completionSystemCongr hL (⟨(Scheme.Modules.pullback g').obj F, inferInstance⟩)
 
-omit [((Scheme.Modules.pushforward f).obj F).IsCoherent]
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))] in
 /-- The components of `Stacks.Coherent.baseChangeDatumSystemIso`. -/
 public lemma baseChangeDatumSystemIso_hom_app {L : X'.IdealSheafData}
     (hL : (J.comap f).comap g' = L) (n : ℕᵒᵖ) :
@@ -672,8 +672,8 @@ public def baseChangeDatumIso :
         (⟨(Scheme.Modules.pullback g').obj F, inferInstance⟩) :=
   ObjectProperty.isoMk _ (baseChangeDatumSystemIso w J G F β hJ)
 
-omit [((Scheme.Modules.pushforward f).obj F).IsCoherent]
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))] in
 /-- The components of `Stacks.Coherent.baseChangeDatumIso`. -/
 public lemma baseChangeDatumIso_hom_app (n : ℕᵒᵖ) :
     (baseChangeDatumIso w J hJ G F β).hom.hom.app n =
@@ -685,8 +685,8 @@ public lemma baseChangeDatumIso_hom_app (n : ℕᵒᵖ) :
           (⟨(Scheme.Modules.pullback g').obj F, inferInstance⟩)).obj.obj n) hJ) :=
   baseChangeDatumSystemIso_hom_app w J G F β hJ n
 
-omit [((Scheme.Modules.pushforward f).obj F).IsCoherent]
-  [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent] in
+omit [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))] in
 /-- **The base-change comparison carries the maps `γ` of Stacks 088B to the maps `γ` of the
 transported datum.** The two factors of `γ` are handled separately: the adjunction map by
 `Stacks.AlgebraicGeometry.FlatBaseChange.pushforwardBaseChange_unit`, and the factor `f_*β` by
@@ -792,12 +792,12 @@ public theorem isKernelCokernelAnnihilatedByPower_of_eq_baseIdealSheafOnSpec
     {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
     (L : (Spec (.of A)).IdealSheafData) (hL : L = baseIdealSheafOnSpec A I)
     (K : (Spec (.of A)).IdealSheafData) (hf : IsIso (f ∣_ K.support.compl))
-    (G : CoherentAdicSystems L) (F : X.Modules) [F.IsCoherent] :
+    (G : CoherentAdicSystems L) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X :=
+    letI : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ (β : (coherentAdicPullback f L).obj G ≅
         (Stacks.Algebraization.completionFunctor X (L.comap f)).obj ⟨F, inferInstance⟩)
@@ -955,12 +955,12 @@ private lemma smul_eq_zero_of_chart {Y : Scheme.{u}} [IsLocallyNoetherian Y]
       Stacks.Algebraization.isIPowerTorsion_sections_of_isPowerAnnihilated hM U x
     exact ⟨n, hn⟩
   have hone := IPowerTorsion.one_tmul_bijective
-    ((_root_.tensorProduct_mk_bijective_of_ideal_power_torsion.{u, u, u} Γ(Y, U.val)
+    ((tensorProduct_mk_bijective_of_ideal_power_torsion.{u, u, u} Γ(Y, U.val)
       (J.ideal U) Γ(M, U.val) htors).1
       Γ(Spec (CommRingCat.of (adicCompletionSections J U)), (⊤ : _)) hQ)
   refine smul_eq_zero_of_injective_sectionsComparison (adicCompletionChart J U) M K t U
     ⟨⊤, isAffineOpen_top _⟩ hVU
-    (Scheme.Modules.pullbackSection (adicCompletionChart J U) M U.val ⊤ hVU)
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (adicCompletionChart J U) M U.val ⊤ hVU)
     (fun s x => AlgebraicGeometry.pullbackSectionHom_smul (adicCompletionChart J U) M U.val ⊤
       hVU s x)
     (fun x hx => ?_) hpull hr a
@@ -982,9 +982,9 @@ private lemma smul_eq_zero_of_chart {Y : Scheme.{u}} [IsLocallyNoetherian Y]
 
 section ChartBound
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (J K : Y.IdealSheafData)
-  (f : X ⟶ Y) [IsProper f] (G : CoherentAdicSystems J) (F : X.Modules) [F.IsCoherent]
-  [((Scheme.Modules.pushforward f).obj F).IsCoherent]
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (J K : Y.IdealSheafData)
+  (f : X ⟶ Y) [IsProper f] (G : CoherentAdicSystems J) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+  [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))]
 
 /-- **The levelwise kernels and cokernels of `α`, pulled back along the completion chart of an
 affine open `U`, are annihilated by one power of `𝒦`.** This is the complete affine case of
@@ -1012,16 +1012,16 @@ private lemma exists_idealPowerMultiple_pullback_chart_eq_bot
       ((J.ideal U).map (algebraMap Γ(Y, U.val) (adicCompletionSections J U)))
       (adicCompletionSections J U) :=
     isAdicComplete_adicCompletionSections J U
-  have : IsNoetherian (Spec (CommRingCat.of (adicCompletionSections J U))) :=
+  have : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of (adicCompletionSections J U))) :=
     isNoetherian_specAdicCompletionSections J U
-  have : IsNoetherian (Limits.pullback f (adicCompletionChart J U)) :=
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback f (adicCompletionChart J U)) :=
     isNoetherian_of_isProper (Limits.pullback.snd f (adicCompletionChart J U))
-  have : ((Scheme.Modules.pullback
-      (Limits.pullback.fst f (adicCompletionChart J U))).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback
+      (Limits.pullback.fst f (adicCompletionChart J U))).obj F)) :=
     AlgebraicGeometry.isCoherent_pullback (Limits.pullback.fst f (adicCompletionChart J U)) F
-  have : ((Scheme.Modules.pushforward (Limits.pullback.snd f (adicCompletionChart J U))).obj
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Limits.pullback.snd f (adicCompletionChart J U))).obj
       ((Scheme.Modules.pullback
-        (Limits.pullback.fst f (adicCompletionChart J U))).obj F)).IsCoherent :=
+        (Limits.pullback.fst f (adicCompletionChart J U))).obj F))) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward
       (Limits.pullback.snd f (adicCompletionChart J U)) _
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -1070,14 +1070,14 @@ flatness of the chart reflects the resulting annihilation to the inverse images 
 cokernels, and the equivalence of `Γ(Y, U)` with its completion on `𝒥(U)`-power torsion modules
 descends it to the sections over `U`. -/
 public theorem isKernelCokernelAnnihilatedByPower_of_isNoetherian
-    {X Y : Scheme.{u}} [IsNoetherian Y] (J K : Y.IdealSheafData)
+    {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] (J K : Y.IdealSheafData)
     (f : X ⟶ Y) [IsProper f] (hf : IsIso (f ∣_ K.support.compl))
-    (G : CoherentAdicSystems J) (F : X.Modules) [F.IsCoherent] :
+    (G : CoherentAdicSystems J) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X :=
+    letI : AlgebraicGeometry.IsNoetherian X :=
       { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
         toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-    letI : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
       AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
     ∀ (β : (coherentAdicPullback f J).obj G ≅
         (Stacks.Algebraization.completionFunctor X (J.comap f)).obj ⟨F, inferInstance⟩)
@@ -1088,23 +1088,23 @@ public theorem isKernelCokernelAnnihilatedByPower_of_isNoetherian
         Stacks.Algebraization.IsKernelCokernelAnnihilatedByPower K α.hom := by
   intro β α hα
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsNoetherian X :=
+  let : AlgebraicGeometry.IsNoetherian X :=
     { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := QuasiCompact.compactSpace_of_compactSpace f }
-  let : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
     AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
   refine isKernelCokernelAnnihilatedByPower_of_restrict K α.hom fun U => ?_
   obtain ⟨t, hT⟩ :=
     exists_idealPowerMultiple_pullback_chart_eq_bot J K f G F hf U β α hα
   refine ⟨t, fun k => ?_⟩
-  have hGk : (G.obj.obj (op k)).IsCoherent := G.property.1 k
-  have hCk : (((Stacks.Algebraization.completionFunctor Y J).obj
-      ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩).obj.obj (op k)).IsCoherent :=
+  have hGk : (Root.SheafOfModules.IsCoherent (G.obj.obj (op k))) := G.property.1 k
+  have hCk : (Root.SheafOfModules.IsCoherent (((Stacks.Algebraization.completionFunctor Y J).obj
+      ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩).obj.obj (op k))) :=
     ((Stacks.Algebraization.completionFunctor Y J).obj
       ⟨(Scheme.Modules.pushforward f).obj F, inferInstance⟩).property.1 k
-  have : (kernel (C := Y.Modules) (α.hom.app (op k))).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (kernel (C := Y.Modules) (α.hom.app (op k)))) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (α.hom.app (op k))
-  have : (cokernel (C := Y.Modules) (α.hom.app (op k))).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (cokernel (C := Y.Modules) (α.hom.app (op k)))) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel (α.hom.app (op k))
   have : (kernel (C := Y.Modules) (α.hom.app (op k))).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _

@@ -48,9 +48,11 @@ does not lie on the other copy.
 
 noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,32 +61,32 @@ section PointsOfLine
 variable {k : Type u} [Field k]
 
 /-- The point `x = a` of the affine line, the maximal ideal `(x - a)`. -/
-def affineLinePointOf (a : k) : Spec (.of k[X]) :=
-  ⟨Ideal.span {X - C a}, (Ideal.span_singleton_prime (X_sub_C_ne_zero a)).2 (prime_X_sub_C a)⟩
+def affineLinePointOf (a : k) : AlgebraicGeometry.Spec (.of k[X]) :=
+  ⟨Ideal.span {Polynomial.X - C a}, (Ideal.span_singleton_prime (X_sub_C_ne_zero a)).2 (prime_X_sub_C a)⟩
 
 /-- The ideal `(x - a)` of the polynomial ring `k[x]` is maximal. -/
-theorem isMaximal_span_X_sub_C (a : k) : (Ideal.span {X - C a} : Ideal k[X]).IsMaximal := by
+theorem isMaximal_span_X_sub_C (a : k) : (Ideal.span {Polynomial.X - C a} : Ideal k[X]).IsMaximal := by
   rw [← Polynomial.ker_evalRingHom]
   exact RingHom.ker_isMaximal_of_surjective _ fun r ↦ ⟨C r, by simp⟩
 
 /-- The image of the `k`-point `x = a` is the point `(x - a)` of the first chart. -/
-theorem projectiveLineXChartPoint_apply (a : k) (z : Spec (.of k)) :
+theorem projectiveLineXChartPoint_apply (a : k) (z : AlgebraicGeometry.Spec (.of k)) :
     (projectiveLineXChartPoint a).base z = (projectiveLineXChart k).base (affineLinePointOf a) := by
   change (projectiveLineXChart k).base
-    ((Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a))).base z) = _
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom a))).base z) = _
   congr 1
   refine PrimeSpectrum.ext ?_
-  change Ideal.comap (Polynomial.evalRingHom a) z.asIdeal = Ideal.span {X - C a}
+  change Ideal.comap (Polynomial.evalRingHom a) z.asIdeal = Ideal.span {Polynomial.X - C a}
   have := z.isPrime
   rw [Ideal.eq_bot_of_prime z.asIdeal, ← RingHom.ker_eq_comap_bot, Polynomial.ker_evalRingHom]
 
 /-- Two `k`-points of `ℙ¹_k` over `k`, for `k` algebraically closed, with the same image are
 equal. -/
-theorem projectiveLine_point_ext [IsAlgClosed k] {f g : Spec (.of k) ⟶ projectiveLine k}
-    (hf : f ≫ (projectiveLine k ↘ Spec (.of k)) = 𝟙 _)
-    (hg : g ≫ (projectiveLine k ↘ Spec (.of k)) = 𝟙 _)
+theorem projectiveLine_point_ext [IsAlgClosed k] {f g : AlgebraicGeometry.Spec (.of k) ⟶ projectiveLine k}
+    (hf : f ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
+    (hg : g ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
     (h : f.base (IsLocalRing.closedPoint k) = g.base (IsLocalRing.closedPoint k)) : f = g :=
-  ext_of_apply_closedPoint_eq (projectiveLine k ↘ Spec (.of k)) hf hg h
+  AlgebraicGeometry.ext_of_apply_closedPoint_eq (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) hf hg h
 
 end PointsOfLine
 
@@ -101,14 +103,14 @@ theorem doublePointsToProjectiveLine_eq :
 points `x = aᵢ` of the first chart. -/
 theorem exists_doublePointsToAffineLine_eq (τ : doublePointsScheme k pts) :
     ∃ i, (doublePointsToAffineLine k pts).base τ = affineLinePointOf (pts i) := by
-  have hmem : (∏ i, (X - C (pts i)) ^ 2 : k[X]) ∈
+  have hmem : (∏ i, (Polynomial.X - C (pts i)) ^ 2 : k[X]) ∈
       ((doublePointsToAffineLine k pts).base τ).asIdeal := by
     change doublePointsMk pts _ ∈ τ.asIdeal
-    have : doublePointsMk pts (∏ i, (X - C (pts i)) ^ 2) = 0 := by
+    have : doublePointsMk pts (∏ i, (Polynomial.X - C (pts i)) ^ 2) = 0 := by
       funext i
       rw [doublePointsMk_apply, Pi.zero_apply, Ideal.Quotient.eq_zero_iff_mem, doublePointIdeal,
         Ideal.mem_span_singleton]
-      exact Finset.dvd_prod_of_mem (fun j ↦ (X - C (pts j)) ^ 2) (Finset.mem_univ i)
+      exact Finset.dvd_prod_of_mem (fun j ↦ (Polynomial.X - C (pts j)) ^ 2) (Finset.mem_univ i)
     rw [this]
     exact zero_mem _
   have := ((doublePointsToAffineLine k pts).base τ).isPrime
@@ -123,19 +125,19 @@ theorem exists_doublePointsToAffineLine_eq (τ : doublePointsScheme k pts) :
 integral morphism over `Spec k`. -/
 def gluedCurveSituation : PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
   haveI := isClosedImmersion_doublePointsToProjectiveLine k pts hpts
-  { S := Spec (.of k)
+  { S := AlgebraicGeometry.Spec (.of k)
     X := projectiveLine k
     Y := projectiveLine k
     Z := doublePointsScheme k pts
-    pX := projectiveLine k ↘ Spec (.of k)
-    pY := projectiveLine k ↘ Spec (.of k)
-    pZ := doublePointsToProjectiveLine k pts ≫ (projectiveLine k ↘ Spec (.of k))
+    pX := projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)
+    pY := projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)
+    pZ := doublePointsToProjectiveLine k pts ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k))
     i := doublePointsToProjectiveLine k pts
     j := doublePointsToProjectiveLine k pts
     i_over := rfl
     j_over := rfl
     fiber_preimage_subset_affine := fun _ ↦
-      ⟨(projectiveLineXChart k).opensRange, isAffineOpen_opensRange _,
+      ⟨(projectiveLineXChart k).opensRange, AlgebraicGeometry.isAffineOpen_opensRange _,
         fun z _ ↦ ⟨(doublePointsToAffineLine k pts).base z, rfl⟩⟩ }
 
 /-- The pushout square of the Stacks 0E25 presentation. -/
@@ -208,7 +210,7 @@ theorem exists_eq_projectiveLinePoint_of_gluedCurveInl_eq_gluedCurveInr
       (gluedCurveInl k pts hpts) (gluedCurveInr k pts hpts) :=
     isPullback_pushout_of_isClosedImmersion _ _
   have := hpb.hasPullback
-  obtain ⟨z, hz₁, hz₂⟩ := Scheme.Pullback.exists_preimage_pullback x y h
+  obtain ⟨z, hz₁, hz₂⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y h
   let τ := hpb.isoPullback.inv.base z
   have h₁ : (doublePointsToProjectiveLine k pts).base τ = x := by
     rw [← hz₁, ← hpb.isoPullback_inv_fst]
@@ -218,8 +220,8 @@ theorem exists_eq_projectiveLinePoint_of_gluedCurveInl_eq_gluedCurveInr
     rfl
   obtain ⟨i, hi⟩ := exists_doublePointsToAffineLine_eq k pts τ
   refine ⟨i, ?_, ?_⟩
-  · rw [← h₁, doublePointsToProjectiveLine_eq, Scheme.Hom.comp_base, TopCat.comp_app, hi]
-  · rw [← h₂, doublePointsToProjectiveLine_eq, Scheme.Hom.comp_base, TopCat.comp_app, hi]
+  · rw [← h₁, doublePointsToProjectiveLine_eq, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hi]
+  · rw [← h₂, doublePointsToProjectiveLine_eq, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app, hi]
 
 /-- The point at infinity of the first copy does not lie on the second copy. -/
 theorem gluedCurveInl_infinity_notMem_range_gluedCurveInr :
@@ -242,3 +244,4 @@ theorem gluedCurveInr_infinity_notMem_range_gluedCurveInl :
 end Glued
 
 end AlgebraicGeometry
+end Stacks

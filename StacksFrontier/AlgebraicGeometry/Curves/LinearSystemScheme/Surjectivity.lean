@@ -55,7 +55,7 @@ private theorem mem_range_familyBaseChangeMap_restrictHom {k : Type u} [Field k]
   mem_range_familyBaseChangeMap _ _ (inferInstanceAs (IsOpenImmersion U.ι)) x ⟨⟨_, hx⟩, rfl⟩
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+  [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
   (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   {n : ℕ} (w : letI := baseModule f L ⊤; Module.Basis (Fin (n + 1)) Γ(Spec (.of k), ⊤) Γ(L, ⊤))
 
@@ -64,7 +64,7 @@ abbrev coordHom {T : Over (Spec (.of k))} (c : Fin (n + 1) → Γ(T.left, ⊤))
     (hc : Ideal.span (Set.range c) = ⊤) : T ⟶ projOver k (n := n) :=
   Over.homMk (coordMor T.hom c hc) (coordMor_comp_projToSpec T.hom c hc)
 
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f] in
 /-- **The pullback of the universal divisor along `[c₀ : … : cₙ]` is the divisor of `Σ cᵢ wᵢ`.** -/
 theorem familyOf_coordHom {T : Over (Spec (.of k))} (c : Fin (n + 1) → Γ(T.left, ⊤))
     (hc : Ideal.span (Set.range c) = ⊤) :
@@ -82,7 +82,7 @@ theorem familyOf_coordHom {T : Over (Spec (.of k))} (c : Fin (n + 1) → Γ(T.le
         coordHom k (T := restrictOver ι) (fun m => ι.appTop (c m))
           (span_range_comp_eq_top ι c hc) :=
       Over.OverMorphism.ext (comp_coordMor T.hom ι c hc)
-    have hunit : IsUnit (ι.appTop (c i)) := Scheme.isUnit_of_basicOpen_eq_top _ <| by
+    have hunit : IsUnit (ι.appTop (c i)) := AlgebraicGeometry.Scheme.isUnit_of_basicOpen_eq_top _ <| by
       rw [← Scheme.preimage_basicOpen_top]; exact (U i).ι_preimage_self
     let c' : Fin (n + 1) → Γ((U i).toScheme, ⊤) := fun m => ↑hunit.unit⁻¹ * ι.appTop (c m)
     have hc'i : c' i = 1 := hunit.val_inv_mul
@@ -116,11 +116,11 @@ theorem familyOf_coordHom {T : Over (Spec (.of k))} (c : Fin (n + 1) → Γ(T.le
       coordSection_smul, zeroScheme_unit_smul _ _ ((Units.isUnit _).map _)]
     rfl
 
-omit [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f] in
 /-- The zero scheme of the zero section is everything. -/
 theorem zeroScheme_zero {Y : Scheme.{u}} (M : Y.Modules)
     [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M] :
-    zeroScheme Y M 0 = ⊥ := by
+    AlgebraicGeometry.zeroScheme Y M 0 = ⊥ := by
   refine le_antisymm (fun U => ?_) bot_le
   refine le_trans (Scheme.IdealSheafData.ideal_ofIdeals_le _ U) ?_
   change Ideal.span _ ≤ (⊥ : Ideal Γ(Y, U.val))
@@ -128,11 +128,11 @@ theorem zeroScheme_zero {Y : Scheme.{u}} (M : Y.Modules)
   rintro a ⟨φ, rfl⟩
   rw [SetLike.mem_coe, Ideal.mem_bot, map_zero, map_zero]
 
-omit [IsCurve k f] [Smooth f] in
+omit [AlgebraicGeometry.IsCurve k f] [Smooth f] in
 /-- **Over an affine base, a relative effective Cartier divisor with `𝒪(Z) ≅ pr_X^* L` is the
 divisor of a unimodular coordinate section.** -/
 theorem exists_coordDivisor_eq {V : Scheme.{u}} [IsAffine V] (h : V ⟶ Spec (.of k))
-    (Z : (pullback f h).IdealSheafData)
+    (Z : (Limits.pullback f h).IdealSheafData)
     (hZ : Stacks.Divisors.IsRelativeEffectiveCartierDivisor (pullback.snd f h) Z)
     (e : Stacks.Divisors.modulesInvertibleSheaf Z ≅
       (Scheme.Modules.pullback (pullback.fst f h)).obj L) :
@@ -141,10 +141,10 @@ theorem exists_coordDivisor_eq {V : Scheme.{u}} [IsAffine V] (h : V ⟶ Spec (.o
   have := isQuasicoherent_of_curve L
   have := compactSpace_of_curve k f
   have := quasiSeparatedSpace_of_curve k f
-  have hgi : GeometricallyIntegral f := geometricallyIntegral k f
+  have hgi : AlgebraicGeometry.GeometricallyIntegral f := geometricallyIntegral k f
   have : Stacks.Divisors.IsEffectiveCartierDivisor Z := hZ.1
-  have hZσ : Z = zeroScheme _ _ (e.hom.app ⊤ (Stacks.Divisors.canonicalSection Z)) :=
-    (Stacks.Divisors.zeroScheme_canonicalSection' Z).symm.trans (zeroScheme_eq_of_iso e rfl)
+  have hZσ : Z = AlgebraicGeometry.zeroScheme _ _ (e.hom.app ⊤ (Stacks.Divisors.canonicalSection Z)) :=
+    (Stacks.Divisors.zeroScheme_canonicalSection' Z).symm.trans (AlgebraicGeometry.zeroScheme_eq_of_iso e rfl)
   obtain ⟨c, hcσ⟩ := (coordSection_bijective (IsPullback.of_hasPullback f h) L w).2
     (e.hom.app ⊤ (Stacks.Divisors.canonicalSection Z))
   have hZc : Z = coordDivisor k f L w h c := hZσ.trans (by rw [coordDivisor, hcσ])
@@ -177,10 +177,10 @@ theorem exists_coordDivisor_eq {V : Scheme.{u}} [IsAffine V] (h : V ⟶ Spec (.o
     have h0 : coordSection ((pullback.snd f h).fiberι v ≫ pullback.fst f h)
         ((pullback.snd f h).fiberToSpecResidueField v) L w 0 = 0 := by simp [coordSection]
     rw [h0, zeroScheme_zero]
-  exact ne_bot_of_isEffectiveCartierDivisor
-    (isEffectiveCartierDivisor_comap_fiberι (pullback.snd f h) Z hZ v) hZv
+  exact AlgebraicGeometry.ne_bot_of_isEffectiveCartierDivisor
+    (AlgebraicGeometry.isEffectiveCartierDivisor_comap_fiberι (pullback.snd f h) Z hZ v) hZv
 
-omit [IsAlgClosed k] [IsProjectiveVariety k f] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsProjectiveVariety k f] in
 /-- The base change of the curve `X ⟶ Spec k` to any `S` is smooth of relative dimension one. -/
 theorem smoothOfRelativeDimension_one_pullback_snd {S : Scheme.{u}} (h : S ⟶ Spec (.of k)) :
     SmoothOfRelativeDimension 1 (pullback.snd f h) :=
@@ -206,7 +206,7 @@ theorem exists_coordDivisor_eq_comap_restrict {T : Over (Spec (.of k))}
   have hfl : Stacks.Morphisms.IsFiniteLocallyFree (Z.subschemeι ≫ pullback.snd f T.hom) :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d (h := hZ)
   have : Stacks.Divisors.IsEffectiveCartierDivisor Z :=
-    (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree (pullback.snd f T.hom) Z).1
+    (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree (pullback.snd f T.hom) Z).1
   have : IsAffine V.toScheme := hV
   have hpd : Stacks.Divisors.IsPullbackDefined
       (familyBaseChangeMap (curveOver f) (restrictHom V.ι)) Z :=
@@ -228,7 +228,7 @@ theorem exists_coordDivisor_eq_comap_restrict {T : Over (Spec (.of k))}
       ((Z.comap (familyBaseChangeMap (curveOver f) (restrictHom V.ι))).subschemeι ≫
         pullback.snd f (restrictOver (k := k) (T := T) V.ι).hom) :=
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ d
-  have hrel := isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
+  have hrel := AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree
     (pullback.snd f (restrictOver (k := k) (T := T) V.ι).hom)
     (Z.comap (familyBaseChangeMap (curveOver f) (restrictHom V.ι)))
   exact exists_coordDivisor_eq k f L w _ _ hrel
@@ -275,7 +275,7 @@ theorem exists_familyOf_eq {T : Over (Spec (.of k))}
         ← familyBaseChangeMap_comp, hab]))
   have hcompat : ∀ a b, pullback.fst (𝒰.f a) (𝒰.f b) ≫ (gl a).left =
       pullback.snd (𝒰.f a) (𝒰.f b) ≫ (gl b).left := hcompat'
-  let G : T.left ⟶ Proj (coordGrading k n) := 𝒰.glueMorphisms (fun t => (gl t).left) hcompat
+  let G : T.left ⟶ AlgebraicGeometry.Proj (coordGrading k n) := 𝒰.glueMorphisms (fun t => (gl t).left) hcompat
   have hG : ∀ t : T.left, (V t).ι ≫ G = (gl t).left := fun t => 𝒰.ι_glueMorphisms _ hcompat t
   have hGk : G ≫ projToSpec k n = T.hom := by
     refine 𝒰.hom_ext _ _ fun t => ?_

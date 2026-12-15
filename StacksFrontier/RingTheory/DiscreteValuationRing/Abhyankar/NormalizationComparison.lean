@@ -21,13 +21,15 @@ reduced tensor product is normal.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe uA uB uK uL uK₁ uL₁ uA₁ uB₁
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -831,3 +833,4 @@ end
 end
 
 end IsDiscreteValuationRing
+end Stacks

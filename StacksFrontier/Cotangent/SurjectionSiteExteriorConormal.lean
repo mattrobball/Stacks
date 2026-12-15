@@ -80,15 +80,17 @@ higher homology of `S_k`, which at `k = 2` is the `2`-torsion above.
 * [Stacks Project, Tag 08RA](https://stacks.math.columbia.edu/tag/08RA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
   (h : Function.Surjective (algebraMap A (B : Type u)))
@@ -184,3 +186,4 @@ theorem exteriorPower_conormal_leftDerivedColim_symmetricPower_of_surjective (k 
 end CommAlgCat
 
 end
+end Stacks

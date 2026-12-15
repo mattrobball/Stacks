@@ -109,7 +109,7 @@ quasi-coherent because it is invertible
 (`Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible`, applied at the invertibility
 spelling of Tag 01CS). So nothing about `E ⊗ ℒ` has to be assumed. -/
 instance isQuasicoherent_tensorObj : (Stacks.SymTwistChart.tensorObj E L).IsQuasicoherent :=
-  Scheme.Modules.isQuasicoherent_tensorObj E L inferInstance
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_tensorObj E L inferInstance
     (@Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible X L hinv)
 
 /-- **The chart comparison over a trivializing affine open**, for the trivialization chosen

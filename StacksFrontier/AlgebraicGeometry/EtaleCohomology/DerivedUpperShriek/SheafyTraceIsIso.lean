@@ -75,8 +75,8 @@ theorem isIso_derivedUpperShriekUnboundedSheafyTrace (Λ : Type) [CommRing Λ]
     (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y : Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
-    (∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ Y))
+    (∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ Y))
         (L : DerivedCategory (EtaleModules.{u, 0} Λ X)),
         IsIso (derivedUpperShriekUnboundedSheafyTrace.{u, 0} f j hΛ L K) := by
   obtain ⟨m, hm, hmΛ⟩ := hΛ

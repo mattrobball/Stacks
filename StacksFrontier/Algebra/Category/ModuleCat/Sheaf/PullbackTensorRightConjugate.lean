@@ -64,31 +64,31 @@ variable {C : Type*} {D₀ : Type*} {D₁ : Type*} [Category* C] [Category* D₀
 further functor.**  If two comparisons `c : P₂ ≅ P₁ ⋙ L` and `c' : P₂ ≅ P₁ ⋙ L'` differ at `M` by
 an isomorphism `σ : L ≅ L'`, then they conjugate every quotient of `P₁ M` to the same quotient of
 `P₂ M`. -/
-theorem conjSubobject_eq_of_hom_app_eq {P₁ : C ⥤ D₀} {P₂ : C ⥤ D₁} {L L' : D₀ ⥤ D₁}
+theorem _root_.Stacks.CategoryTheory.Functor.conjSubobject_eq_of_hom_app_eq {P₁ : C ⥤ D₀} {P₂ : C ⥤ D₁} {L L' : D₀ ⥤ D₁}
     (c : P₂ ≅ P₁ ⋙ L) (c' : P₂ ≅ P₁ ⋙ L') (σ : L ≅ L') {M : C}
     (h : c'.hom.app M = c.hom.app M ≫ σ.hom.app (P₁.obj M)) (K : Subobject (P₁.obj M)) :
-    conjSubobject c K = conjSubobject c' K := by
-  refine (kernelSubobject_eq_of_comp_mono (conjQuotientProjection c K)
-    (conjQuotientProjection c' K) (σ.hom.app (cokernel K.arrow)) ?_).symm
-  simp only [conjQuotientProjection, h, Category.assoc]
+    Stacks.CategoryTheory.Functor.conjSubobject c K = Stacks.CategoryTheory.Functor.conjSubobject c' K := by
+  refine (Stacks.CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono (Stacks.CategoryTheory.Functor.conjQuotientProjection c K)
+    (Stacks.CategoryTheory.Functor.conjQuotientProjection c' K) (σ.hom.app (cokernel K.arrow)) ?_).symm
+  simp only [Stacks.CategoryTheory.Functor.conjQuotientProjection, h, Category.assoc]
   exact congrArg (c.hom.app M ≫ ·) (σ.hom.naturality (cokernel.π K.arrow))
 
 /-- **Conjugating a quotient along a whiskered comparison.**  Conjugating a quotient of
 `P₁ (G M)` by `c : P₂ ≅ P₁ ⋙ L` is conjugating it by the comparison `G ⋙ P₂ ≅ (G ⋙ P₁) ⋙ L`
 obtained by whiskering `c` with `G`. -/
-theorem conjSubobject_isoWhiskerLeft_trans_associator_symm {C' : Type*} [Category* C']
+theorem _root_.Stacks.CategoryTheory.Functor.conjSubobject_isoWhiskerLeft_trans_associator_symm {C' : Type*} [Category* C']
     {P₁ : C ⥤ D₀} {P₂ : C ⥤ D₁} {L : D₀ ⥤ D₁} (G : C' ⥤ C) (c : P₂ ≅ P₁ ⋙ L) (M : C')
     (K : Subobject (P₁.obj (G.obj M))) :
-    conjSubobject (isoWhiskerLeft G c ≪≫ (associator G P₁ L).symm) (M := M) K =
-      conjSubobject c (M := G.obj M) K := by
-  simp only [conjSubobject, conjQuotientProjection, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
+    Stacks.CategoryTheory.Functor.conjSubobject (isoWhiskerLeft G c ≪≫ (associator G P₁ L).symm) (M := M) K =
+      Stacks.CategoryTheory.Functor.conjSubobject c (M := G.obj M) K := by
+  simp only [Stacks.CategoryTheory.Functor.conjSubobject, Stacks.CategoryTheory.Functor.conjQuotientProjection, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     isoWhiskerLeft_hom, whiskerLeft_app, associator_inv_app, Category.comp_id]
 
 end CategoryTheory.Functor
 
 namespace Stacks.SheafOfModules
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -103,7 +103,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.Sheaves.RingedToposModules.RingedToposHom
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -139,8 +139,8 @@ end Stacks.Sheaves.RingedToposModules.RingedToposHom
 
 namespace Stacks.Sheaves.RingedToposModules
 
-variable {X₀ : RingedSite.{u, v, w}} {X₁ : RingedSite.{u', v', w'}}
-  {X₂ : RingedSite.{u'', v'', w''}}
+variable {X₀ : AlgebraicGeometry.RingedSite.{u, v, w}} {X₁ : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {X₂ : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X₀.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X₁.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X₂.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -165,7 +165,7 @@ theorem pullbackTensorIso_hom_app_comp_inv
     (ψ : RingedToposHom X₁ X₀) (φ : RingedToposHom X₂ X₁) (χ : RingedToposHom X₂ X₀)
     (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
     (hτ : fSharpSetComp φ ψ ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X₂.O)) = fSharpSet χ)
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X₂.O)) = fSharpSet χ)
     (F L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X₀.O)) :
     (Stacks.SheafOfModules.pullbackTensorIso χ).hom.app (F, L) ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor X₂.O).map
@@ -200,34 +200,34 @@ theorem conjSubobject_pullbackTensorRightIso_pullbackModulesCompIso
     (hχ : χ = χ₀)
     (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ₀.toToposHom.pushforward)
     (hτ : fSharpSetComp φ ψ ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X₂.O)) = fSharpSet χ₀)
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X₂.O)) = fSharpSet χ₀)
     (F L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X₀.O))
     (K : Subobject (ψ.pullbackModules.obj F))
     (hepi₁ :
       (Stacks.SheafOfModules.tensorRightFunctorOf (ψ.pullbackModules.obj L)).PreservesEpimorphisms)
     (hepi₂ : φ.pullbackModules.PreservesEpimorphisms) :
-    Functor.conjSubobject
+    CategoryTheory.Functor.conjSubobject
         (eqToIso (congrArg (fun χ' : RingedToposHom X₂ X₀ ↦ χ'.pullbackModules) hχ) ≪≫
           pullbackModulesCompIso φ ψ χ₀ τ hτ)
         (M := (Stacks.SheafOfModules.tensorRightFunctorOf L).obj F)
-        (Functor.conjSubobject (RingedToposHom.pullbackTensorRightIso ψ L) K) =
-      Functor.conjSubobject (RingedToposHom.pullbackTensorRightIso χ L)
-        (Functor.conjSubobject
+        (CategoryTheory.Functor.conjSubobject (RingedToposHom.pullbackTensorRightIso ψ L) K) =
+      CategoryTheory.Functor.conjSubobject (RingedToposHom.pullbackTensorRightIso χ L)
+        (CategoryTheory.Functor.conjSubobject
           (eqToIso (congrArg (fun χ' : RingedToposHom X₂ X₀ ↦ χ'.pullbackModules) hχ) ≪≫
             pullbackModulesCompIso φ ψ χ₀ τ hτ) K) := by
   subst hχ
   have := hepi₁
   have := hepi₂
-  rw [← Functor.conjSubobject_isoWhiskerLeft_trans_associator_symm
+  rw [← CategoryTheory.Functor.conjSubobject_isoWhiskerLeft_trans_associator_symm
     (Stacks.SheafOfModules.tensorRightFunctorOf L)]
   rw [eqToIso_refl, Iso.refl_trans,
-    ← Functor.conjSubobject_comp (RingedToposHom.pullbackTensorRightIso ψ L)
+    ← CategoryTheory.Functor.conjSubobject_comp (RingedToposHom.pullbackTensorRightIso ψ L)
       (Functor.isoWhiskerLeft (Stacks.SheafOfModules.tensorRightFunctorOf L)
         (pullbackModulesCompIso φ ψ χ τ hτ) ≪≫
           (Functor.associator _ ψ.pullbackModules φ.pullbackModules).symm) _ (Iso.refl _) rfl,
-    ← Functor.conjSubobject_comp (pullbackModulesCompIso φ ψ χ τ hτ)
+    ← CategoryTheory.Functor.conjSubobject_comp (pullbackModulesCompIso φ ψ χ τ hτ)
       (RingedToposHom.pullbackTensorRightIso χ L) _ (Iso.refl _) rfl]
-  refine Functor.conjSubobject_eq_of_hom_app_eq _ _
+  refine CategoryTheory.Functor.conjSubobject_eq_of_hom_app_eq _ _
     (RingedToposHom.pullbackTensorRightIso φ (ψ.pullbackModules.obj L) ≪≫
       Functor.isoWhiskerLeft φ.pullbackModules
         ((Stacks.SheafOfModules.Tensor.sheafTensor X₂.O).flip.mapIso

@@ -101,15 +101,18 @@ follow. What *is* proved about the 1-morphisms is that they satisfy the defining
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 namespace Functor.IsFibredOneMorphism
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒴 : Type*} [Category 𝒴]
+variable {𝒴 : Type*} [CategoryTheory.Category 𝒴]
 
 /-- **Stacks 02ZK (2)**, the parenthetical.
 A functor `G : 𝒳 ⥤ 𝒴` over `𝒞`, that is with `G ⋙ q = p`, whose *target* `q : 𝒴 ⥤ 𝒞` is fibred
@@ -120,7 +123,7 @@ cartesian as soon as it lies over `f`, which it does because `G` is over `𝒞`.
 Fibredness of the source is not needed, and not assumed. -/
 @[sga "4 XVIII 1.4.6" "more general"]
 lemma of_isFiberedInGroupoids {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {G : 𝒳 ⥤ 𝒴}
-    (hq : q.IsFiberedInGroupoids) (hG : G ⋙ q = p) : Functor.IsFibredOneMorphism p q G where
+    (hq : (IsFiberedInGroupoids q)) (hG : G ⋙ q = p) : Functor.IsFibredOneMorphism p q G where
   comp_eq := hG
   map_isStronglyCartesian := by
     intro _ _ f _ _ φ hφ
@@ -134,13 +137,13 @@ end Functor.IsFibredOneMorphism
 An object of the 2-category of stacks in groupoids over the site `(𝒞, J)`: a category over `𝒞`
 whose structure functor is a stack in groupoids. -/
 @[stacks_fixed 02ZK "(1)"]
-structure StackInGroupoids (𝒞 : Type u₁) [Category.{v₁} 𝒞] (J : GrothendieckTopology 𝒞) where
+structure StackInGroupoids (𝒞 : Type u₁) [CategoryTheory.Category.{v₁} 𝒞] (J : CategoryTheory.GrothendieckTopology 𝒞) where
   /-- The underlying category over `𝒞`. -/
-  toBasedCategory : BasedCategory.{v₂, u₂} 𝒞
+  toBasedCategory : CategoryTheory.BasedCategory.{v₂, u₂} 𝒞
   /-- Its structure functor is a stack in groupoids over `(𝒞, J)`. -/
   isStackInGroupoids : Functor.IsStackInGroupoids.{w} toBasedCategory.p J
 
-variable {J : GrothendieckTopology 𝒞}
+variable {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 /-- **Stacks 02ZK**.
 The 2-category of stacks in groupoids over the site `(𝒞, J)`: the sub-2-category of the
@@ -151,8 +154,8 @@ on a 1-morphism beyond being a functor over `𝒞` — see
 2-category `BasedCategory 𝒞` of categories over `𝒞` spanned by the stacks in groupoids. -/
 @[stacks 02ZK]
 instance StackInGroupoids.bicategory :
-    Bicategory (StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J) :=
-  Bicategory.InducedBicategory.bicategory (C := BasedCategory.{v₂, u₂} 𝒞)
+    CategoryTheory.Bicategory (StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J) :=
+  CategoryTheory.Bicategory.InducedBicategory.bicategory (C := CategoryTheory.BasedCategory.{v₂, u₂} 𝒞)
     (F := fun 𝒳 : StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J ↦ 𝒳.toBasedCategory)
 
 namespace StackInGroupoids
@@ -166,7 +169,7 @@ The 1-morphisms of the 2-category of stacks in groupoids are the functors over `
 @[stacks 02ZK "(2)"]
 def homEquivBasedFunctor : (𝒳 ⟶ 𝒴) ≃ (𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory) where
   toFun f := f.hom
-  invFun G := Bicategory.InducedBicategory.mkHom G
+  invFun G := CategoryTheory.Bicategory.InducedBicategory.mkHom G
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -176,9 +179,9 @@ components lie over identities: a 2-morphism `F ⟶ G` is the same thing as a `B
 that is a morphism of functors `t` with `p'(t_x) = 𝟙 (p x)` for every object `x`. -/
 @[stacks 02ZK "(3)"]
 def twoHomEquivBasedNatTrans {𝒳 𝒴 : StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J} (F G : 𝒳 ⟶ 𝒴) :
-    (F ⟶ G) ≃ BasedNatTrans F.hom G.hom where
+    (F ⟶ G) ≃ CategoryTheory.BasedNatTrans F.hom G.hom where
   toFun η := η.hom
-  invFun t := Bicategory.InducedBicategory.Hom₂.mk t
+  invFun t := CategoryTheory.Bicategory.InducedBicategory.Hom₂.mk t
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -198,7 +201,7 @@ structure functor is fibred in groupoids is an object of the 2-category of stack
 
 The inclusion in the opposite direction is not available; see the implementation notes above. -/
 def ofBasedStack (𝒳 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J)
-    (h : 𝒳.toBasedCategory.p.IsFiberedInGroupoids) :
+    (h : (Functor.IsFiberedInGroupoids 𝒳.toBasedCategory.p)) :
     StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J where
   toBasedCategory := 𝒳.toBasedCategory
   isStackInGroupoids := 𝒳.isStack.isStackInGroupoids h
@@ -206,3 +209,4 @@ def ofBasedStack (𝒳 : BasedStack.{v₁, v₂, u₁, u₂} 𝒞 J)
 end StackInGroupoids
 
 end CategoryTheory
+end Stacks

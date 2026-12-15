@@ -85,26 +85,28 @@ of the restriction adjunction.
 * [Stacks Project, Tag 0DW8](https://stacks.math.columbia.edu/tag/0DW8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IrreducibleClosedsCodim
+open _root_.CategoryTheory _root_.TopologicalSpace IrreducibleClosedsCodim
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally Noetherian scheme **locally has a dualizing complex** when every point has an
 affine open neighbourhood whose ring of sections admits one. -/
-public def HasDualizingComplexOnAffineCover (X : Scheme.{u}) [IsLocallyNoetherian X] : Prop :=
+public def HasDualizingComplexOnAffineCover (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] : Prop :=
   ∀ x : X, ∃ U : X.affineOpens, x ∈ (U.val : Set X) ∧
-    letI : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    letI : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     ∃ ω : DerivedCategory (ModuleCat.{u} Γ(X, U.val)), Dualizing.IsDualizingComplex ω
 
 /-- The affine-local form of the dualizing hypothesis implies the cover form. -/
 public theorem hasDualizingComplexOnAffineCover_of_locallyHasDualizingComplex
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (h : LocallyHasDualizingComplex X) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (h : LocallyHasDualizingComplex X) :
     HasDualizingComplexOnAffineCover X := by
   intro x
   obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
@@ -113,7 +115,7 @@ public theorem hasDualizingComplexOnAffineCover_of_locallyHasDualizingComplex
 
 /-- A scheme which locally has a dualizing complex is universally catenary. -/
 public theorem isUniversallyCatenary_of_hasDualizingComplexOnAffineCover
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (h : HasDualizingComplexOnAffineCover X) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (h : HasDualizingComplexOnAffineCover X) :
     Scheme.IsUniversallyCatenary X := by
   classical
   refine Scheme.isUniversallyCatenary_of_affineOpenCover X
@@ -122,19 +124,19 @@ public theorem isUniversallyCatenary_of_hasDualizingComplexOnAffineCover
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨x, (h x).choose_spec.1⟩
   · intro x
     let : IsNoetherianRing Γ(X, ((h x).choose).val) :=
-      IsLocallyNoetherian.component_noetherian ((h x).choose)
+      AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ((h x).choose)
     obtain ⟨ω, hω⟩ := (h x).choose_spec.2
     exact Dualizing.isUniversallyCatenary_of_isDualizingComplex hω
 
 /-- The formal fibres of the local rings of a scheme which locally has a dualizing complex
 satisfy Serre's condition `(Sₙ)` for every `n`. -/
 public theorem formalFibersHavePropertySk_stalk_of_hasDualizingComplexOnAffineCover
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (h : HasDualizingComplexOnAffineCover X)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (h : HasDualizingComplexOnAffineCover X)
     (z : X) (n : ℕ) :
     Stacks.LocalCohomology.FormalFibersHavePropertySk (X.presheaf.stalk z) n := by
   classical
   obtain ⟨U, hzU, hω⟩ := h z
-  let : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  let : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   obtain ⟨ω, hω⟩ := hω
   rw [← formalFibersHavePropertySk_stalk_iff_primeIdealOf U.property hzU n]
   set p := U.property.primeIdealOf ⟨z, hzU⟩
@@ -154,7 +156,7 @@ public theorem formalFibersHavePropertySk_stalk_of_hasDualizingComplexOnAffineCo
 /-- A strict specialization strictly shrinks the closures of the two points. -/
 private lemma closureSingleton_lt_of_specializes {Y : Type*} [TopologicalSpace Y] [T0Space Y]
     {a b : Y} (hab : a ⤳ b) (hne : b ≠ a) :
-    IrreducibleCloseds.closureSingleton b < IrreducibleCloseds.closureSingleton a := by
+    TopologicalSpace.IrreducibleCloseds.closureSingleton b < TopologicalSpace.IrreducibleCloseds.closureSingleton a := by
   refine lt_of_le_of_ne (show closure ({b} : Set Y) ⊆ closure ({a} : Set Y) from
     hab.closure_subset) fun e ↦ hne ?_
   exact (inseparable_iff_closure_eq.mpr
@@ -164,69 +166,69 @@ private lemma closureSingleton_lt_of_specializes {Y : Type*} [TopologicalSpace Y
 closures. -/
 private lemma two_le_topCodim_of_not_isImmediateSpecialization {Y : Type*} [TopologicalSpace Y]
     [T0Space Y] {x z : Y} (hxz : x ⤳ z) (hne : z ≠ x)
-    (h : ¬ IsImmediateSpecialization x z) :
-    (2 : ℕ∞) ≤ topCodim (IrreducibleCloseds.closureSingleton z)
-      (IrreducibleCloseds.closureSingleton x) := by
+    (h : ¬ TopologicalSpace.IsImmediateSpecialization x z) :
+    (2 : ℕ∞) ≤ topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+      (TopologicalSpace.IrreducibleCloseds.closureSingleton x) := by
   obtain ⟨w, hxw, hwz, hwx, hwz'⟩ : ∃ w : Y, x ⤳ w ∧ w ⤳ z ∧ w ≠ x ∧ w ≠ z := by
     by_contra hc
     refine h ⟨hxz, Ne.symm hne, fun w hxw hwz ↦ ?_⟩
     by_contra hw
     exact hc ⟨w, hxw, hwz, fun e ↦ hw (Or.inl e), fun e ↦ hw (Or.inr e)⟩
-  have h1 : IrreducibleCloseds.closureSingleton z <
-      IrreducibleCloseds.closureSingleton w := closureSingleton_lt_of_specializes hwz (Ne.symm hwz')
-  have h2 : IrreducibleCloseds.closureSingleton w <
-      IrreducibleCloseds.closureSingleton x := closureSingleton_lt_of_specializes hxw hwx
+  have h1 : TopologicalSpace.IrreducibleCloseds.closureSingleton z <
+      TopologicalSpace.IrreducibleCloseds.closureSingleton w := closureSingleton_lt_of_specializes hwz (Ne.symm hwz')
+  have h2 : TopologicalSpace.IrreducibleCloseds.closureSingleton w <
+      TopologicalSpace.IrreducibleCloseds.closureSingleton x := closureSingleton_lt_of_specializes hxw hwx
   let f : Fin 3 → IrreducibleCloseds Y := fun i ↦
-    if (i : ℕ) = 0 then IrreducibleCloseds.closureSingleton z
-    else if (i : ℕ) = 1 then IrreducibleCloseds.closureSingleton w
-    else IrreducibleCloseds.closureSingleton x
+    if (i : ℕ) = 0 then TopologicalSpace.IrreducibleCloseds.closureSingleton z
+    else if (i : ℕ) = 1 then TopologicalSpace.IrreducibleCloseds.closureSingleton w
+    else TopologicalSpace.IrreducibleCloseds.closureSingleton x
   have hf : ∀ i : Fin 2, f i.castSucc < f i.succ := by
     intro i
     match i with
     | ⟨0, _⟩ => simpa [f] using h1
     | ⟨1, _⟩ => simpa [f] using h2
   have hmono : StrictMono f := Fin.strictMono_iff_lt_succ.mpr hf
-  simpa using length_le_topCodim (IrreducibleCloseds.closureSingleton z)
-    (IrreducibleCloseds.closureSingleton x) (LTSeries.mk 2 f hmono)
-    (show (LTSeries.mk 2 f hmono).head = IrreducibleCloseds.closureSingleton z from rfl)
-    (show (LTSeries.mk 2 f hmono).last = IrreducibleCloseds.closureSingleton x from rfl)
+  simpa using length_le_topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+    (TopologicalSpace.IrreducibleCloseds.closureSingleton x) (LTSeries.mk 2 f hmono)
+    (show (LTSeries.mk 2 f hmono).head = TopologicalSpace.IrreducibleCloseds.closureSingleton z from rfl)
+    (show (LTSeries.mk 2 f hmono).last = TopologicalSpace.IrreducibleCloseds.closureSingleton x from rfl)
 
 /-! ### The unit of the restriction adjunction -/
 
 /-- The unit of the pullback--pushforward adjunction is invertible wherever the unit of the
 restriction adjunction is. -/
-private lemma isIso_pullbackPushforward_unit_of_isIso_restrict_unit {X : Scheme.{u}}
+private lemma isIso_pullbackPushforward_unit_of_isIso_restrict_unit {X : AlgebraicGeometry.Scheme.{u}}
     (V : X.Opens) (M : X.Modules)
-    (h : IsIso ((Scheme.Modules.restrictAdjunction V.ι).unit.app M)) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app M) := by
-  have hcomp : (Scheme.Modules.restrictAdjunction V.ι).unit.app M ≫
-      (Scheme.Modules.pushforward V.ι).map
-        ((Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app M) =
-      (Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app M :=
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).unit.app M)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app M) := by
+  have hcomp : (AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).unit.app M ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).map
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app M) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app M :=
     Adjunction.unit_leftAdjointUniq_hom_app _ _ M
   rw [← hcomp]
-  have h2 : IsIso ((Scheme.Modules.pushforward V.ι).map
-      ((Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app M)) := inferInstance
+  have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).map
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app M)) := inferInstance
   infer_instance
 
 /-- A morphism of modules which becomes an isomorphism after restriction to an open subscheme
 is an isomorphism on the stalk at every point of that open. -/
-private lemma isIso_stalkMap_of_isIso_restrictFunctor_map {X : Scheme.{u}} (V : X.Opens)
+private lemma isIso_stalkMap_of_isIso_restrictFunctor_map {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens)
     {M N : X.Modules} (g : M ⟶ N)
-    (hg : IsIso ((Scheme.Modules.restrictFunctor V.ι).map g))
+    (hg : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map g))
     (y : X) (hy : y ∈ (V : Set X)) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf y g) := by
   have hrestr : IsIso (Scheme.Modules.stalkMapOfHom
-      ((Scheme.Modules.restrictFunctor V.ι).map g) (⟨y, hy⟩ : (V : Scheme))) := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map g) (⟨y, hy⟩ : (V : AlgebraicGeometry.Scheme))) := by
     let := hg
-    let h1 : IsIso ((Scheme.Modules.toPresheaf (V : Scheme)).map
-      ((Scheme.Modules.restrictFunctor V.ι).map g)) := inferInstance
-    change IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} (⟨y, hy⟩ : (V : Scheme))).map
-      ((Scheme.Modules.toPresheaf (V : Scheme)).map
-        ((Scheme.Modules.restrictFunctor V.ι).map g)))
+    let h1 : IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf (V : AlgebraicGeometry.Scheme)).map
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map g)) := inferInstance
+    change IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} (⟨y, hy⟩ : (V : AlgebraicGeometry.Scheme))).map
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf (V : AlgebraicGeometry.Scheme)).map
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map g)))
     exact Functor.map_isIso _ _
   exact isIso_stalkMap_of_isIso_stalkAb g y
-    ((isIso_stalkMapOfHom_restrictFunctor_map_iff V.ι g (⟨y, hy⟩ : (V : Scheme))).mp hrestr)
+    ((isIso_stalkMapOfHom_restrictFunctor_map_iff V.ι g (⟨y, hy⟩ : (V : AlgebraicGeometry.Scheme))).mp hrestr)
 
 /-! ### The extension across a closed subset of the given subset -/
 
@@ -239,32 +241,32 @@ subset and let `P` be a coherent module.  Let `Z ⊆ T` be closed and assume
 
 Then `j_*(P|_{X ∖ Z})` is a depth-two extension of `P` along `T`. -/
 public theorem exists_isDepthTwoExtension_of_isClosed
-    (X : Scheme.{u}) [IsNoetherian X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hcat : Scheme.IsUniversallyCatenary X)
     (hformal : ∀ z : X,
       Stacks.LocalCohomology.FormalFibersHavePropertySk (X.presheaf.stalk z) 1)
-    (T : Set X) (hT : StableUnderSpecialization T) (P : X.Modules) [P.IsCoherent]
+    (T : Set X) (hT : StableUnderSpecialization T) (P : X.Modules) [(Root.SheafOfModules.IsCoherent P)]
     (Z : Set X) (hZclosed : IsClosed Z) (hZT : Z ⊆ T)
     (hgood : ∀ x : X, x ∈ T → x ∉ Z →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (P.presheaf.stalk x))
-    (himm : ∀ x z : X, IsImmediateSpecialization x z → z ∈ T → x ∉ T →
+    (himm : ∀ x z : X, TopologicalSpace.IsImmediateSpecialization x z → z ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (P.presheaf.stalk x)) :
     ∃ (G : X.Modules) (ψ : P ⟶ G),
       IsDepthTwoExtension T ψ ∧ IsStabilizedOpenExtension T ψ := by
   classical
   set V : X.Opens := ⟨Zᶜ, hZclosed.isOpen_compl⟩
-  set A : (V : Scheme).Modules := (Scheme.Modules.restrictFunctor V.ι).obj P
-  have hAcoh : A.IsCoherent := Modules.isCoherent_restrict P V
-  set G : X.Modules := (Scheme.Modules.pushforward V.ι).obj A
-  set ψ : P ⟶ G := (Scheme.Modules.restrictAdjunction V.ι).unit.app P with hψdef
-  have hcond : ∀ x : (V : Scheme), x ∈ SheafOfModules.supp A → ∀ z : X, z ∉ (V : Set X) →
+  set A : (V : AlgebraicGeometry.Scheme).Modules := (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj P
+  have hAcoh : (Root.SheafOfModules.IsCoherent A) := Modules.isCoherent_restrict P V
+  set G : X.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj A
+  set ψ : P ⟶ G := (AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).unit.app P with hψdef
+  have hcond : ∀ x : (V : AlgebraicGeometry.Scheme), x ∈ SheafOfModules.supp A → ∀ z : X, z ∉ (V : Set X) →
       z ∈ closure ({V.ι.base x} : Set X) →
-      (1 : ℕ∞) < Module.depth ((V : Scheme).presheaf.stalk x)
-          (IsLocalRing.maximalIdeal ((V : Scheme).presheaf.stalk x)) (A.presheaf.stalk x) +
-        topCodim (IrreducibleCloseds.closureSingleton z)
-          (IrreducibleCloseds.closureSingleton (V.ι.base x)) := by
+      (1 : ℕ∞) < Module.depth ((V : AlgebraicGeometry.Scheme).presheaf.stalk x)
+          (IsLocalRing.maximalIdeal ((V : AlgebraicGeometry.Scheme).presheaf.stalk x)) (A.presheaf.stalk x) +
+        topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+          (TopologicalSpace.IrreducibleCloseds.closureSingleton (V.ι.base x)) := by
     intro x _ z hz hzx
     have hxV : V.ι.base x ∉ Z := x.property
     have hzZ : z ∈ Z := not_not.mp hz
@@ -276,34 +278,34 @@ public theorem exists_isDepthTwoExtension_of_isClosed
         (IsLocalRing.maximalIdeal (X.presheaf.stalk (V.ι.base x)))
         (P.presheaf.stalk (V.ι.base x))
     · calc (1 : ℕ∞) < 1 + 1 := by norm_num
-        _ ≤ _ + topCodim (IrreducibleCloseds.closureSingleton z)
-              (IrreducibleCloseds.closureSingleton (V.ι.base x)) :=
+        _ ≤ _ + topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+              (TopologicalSpace.IrreducibleCloseds.closureSingleton (V.ι.base x)) :=
           add_le_add hdx (one_le_topCodim_of_lt _ _ hlt)
     · have hxT : V.ι.base x ∉ T := fun hT ↦
         hdx (le_trans (by norm_num) (hgood _ hT hxV))
-      have hnotimm : ¬ IsImmediateSpecialization (V.ι.base x) z := fun h' ↦
+      have hnotimm : ¬ TopologicalSpace.IsImmediateSpecialization (V.ι.base x) z := fun h' ↦
         hdx (himm _ z h' (hZT hzZ) hxT)
       calc (1 : ℕ∞) < 2 := by norm_num
-        _ ≤ topCodim (IrreducibleCloseds.closureSingleton z)
-              (IrreducibleCloseds.closureSingleton (V.ι.base x)) :=
+        _ ≤ topCodim (TopologicalSpace.IrreducibleCloseds.closureSingleton z)
+              (TopologicalSpace.IrreducibleCloseds.closureSingleton (V.ι.base x)) :=
           two_le_topCodim_of_not_isImmediateSpecialization hxz hne hnotimm
         _ ≤ _ := le_add_self
-  have hGcoh : G.IsCoherent := by
+  have hGcoh : (Root.SheafOfModules.IsCoherent G) := by
     have h0 := open Stacks.LocalCohomologySequence in
       (forall_lt_depth_add_topCodim_iff_forall_isCoherent_rightDerived_opens_ι
         V A 1 hcat (fun z _ ↦ hformal z)).mp hcond 0 (by norm_num)
     exact ObjectProperty.prop_of_iso
-      (P := fun M : SheafOfModules.{u} X.ringCatSheaf ↦ M.IsCoherent)
+      (P := fun M : SheafOfModules.{u} X.ringCatSheaf ↦ (Root.SheafOfModules.IsCoherent M))
       (Stacks.AlgebraicGeometry.DerivedPushforward.pushforwardRightDerivedZeroObjIso V.ι A) h0
-  have hψrestrict : IsIso ((Scheme.Modules.restrictFunctor V.ι).map ψ) := by
-    have htri := (Scheme.Modules.restrictAdjunction V.ι).left_triangle_components P
-    have h12 : IsIso ((Scheme.Modules.restrictFunctor V.ι).map ψ ≫
-        (Scheme.Modules.restrictAdjunction V.ι).counit.app
-          ((Scheme.Modules.restrictFunctor V.ι).obj P)) := by
+  have hψrestrict : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map ψ) := by
+    have htri := (AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).left_triangle_components P
+    have h12 : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map ψ ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).counit.app
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj P)) := by
       rw [hψdef, htri]; infer_instance
-    exact IsIso.of_isIso_comp_right ((Scheme.Modules.restrictFunctor V.ι).map ψ)
-      ((Scheme.Modules.restrictAdjunction V.ι).counit.app
-        ((Scheme.Modules.restrictFunctor V.ι).obj P))
+    exact IsIso.of_isIso_comp_right ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map ψ)
+      ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι).counit.app
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj P))
   have hψiso : ∀ y : X, y ∈ (V : Set X) →
       IsIso (AlgebraicGeometry.SheafOfModules.stalkMap X.ringCatSheaf y ψ) :=
     isIso_stalkMap_of_isIso_restrictFunctor_map V ψ hψrestrict
@@ -314,11 +316,11 @@ public theorem exists_isDepthTwoExtension_of_isClosed
     by_cases hyZ : y ∈ Z
     · have hGft : G.IsFiniteType := by
         have := hGcoh
-        exact SheafOfModules.IsCoherent.isFiniteType
-      have hunit : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app G) :=
+        exact Root.SheafOfModules.IsCoherent.isFiniteType
+      have hunit : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app G) :=
         isIso_pullbackPushforward_unit_of_isIso_restrict_unit V G
-          (Adjunction.isIso_unit_app_of_iso (Scheme.Modules.restrictAdjunction V.ι)
-            (Iso.refl ((Scheme.Modules.pushforward V.ι).obj A)))
+          (Adjunction.isIso_unit_app_of_iso (AlgebraicGeometry.Scheme.Modules.restrictAdjunction V.ι)
+            (Iso.refl ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj A)))
       have := hGft
       exact
         Stacks.AlgebraicGeometry.PushforwardRegularity.two_le_depth_stalk_of_isIso_unit_of_notMem
@@ -329,8 +331,8 @@ public theorem exists_isDepthTwoExtension_of_isClosed
           Module.depth (X.presheaf.stalk y)
             (IsLocalRing.maximalIdeal (X.presheaf.stalk y)) (P.presheaf.stalk y) := by
         have h1 := Scheme.Modules.depth_stalk_pushforward_eq_of_isOpenImmersion V.ι A
-          (⟨y, hyV⟩ : (V : Scheme))
-        have h2 := Scheme.Modules.depth_stalk_restrict V.ι P (⟨y, hyV⟩ : (V : Scheme))
+          (⟨y, hyV⟩ : (V : AlgebraicGeometry.Scheme))
+        have h2 := Scheme.Modules.depth_stalk_restrict V.ι P (⟨y, hyV⟩ : (V : AlgebraicGeometry.Scheme))
         exact h1.trans h2
       rw [heq]
       exact hgood y hy hyZ
@@ -344,14 +346,14 @@ public theorem exists_isDepthTwoExtension_of_isClosed
     · exact fun y hy ↦ (not_not.mp hy).elim (fun h ↦ hZT h) (fun h ↦ hclosureT x hxT h)
     · exact fun _ hmem ↦ hmem (Or.inr (subset_closure rfl))
     · exact fun y hy ↦ hψiso y fun hc ↦ hy (Or.inl hc)
-    · let : G.IsCoherent := hGcoh
+    · let : (Root.SheafOfModules.IsCoherent G) := hGcoh
       exact isIso_unit_restrict_pushforward_of_depth_ge_two X G _ fun y hy ↦
         hGdepth y ((not_not.mp hy).elim (fun h ↦ hZT h) (fun h ↦ hclosureT x hxT h))
   · refine ⟨V, ?_, ?_, ?_, ?_⟩
     · exact fun y hy ↦ hZT (not_not.mp hy)
     · exact fun hmem ↦ absurd hmem hxT
     · exact fun y hy ↦ hψiso y hy
-    · let : G.IsCoherent := hGcoh
+    · let : (Root.SheafOfModules.IsCoherent G) := hGcoh
       exact isIso_unit_restrict_pushforward_of_depth_ge_two X G V fun y hy ↦
         hGdepth y (hZT (not_not.mp hy))
 
@@ -359,17 +361,17 @@ public theorem exists_isDepthTwoExtension_of_isClosed
 
 /-- The *low-depth locus* of `P` along `T`: the points of `T` at which the stalk of `P` has
 depth at most one. -/
-public def lowDepthLocus {X : Scheme.{u}} (T : Set X) (P : X.Modules) : Set X :=
+public def lowDepthLocus {X : AlgebraicGeometry.Scheme.{u}} (T : Set X) (P : X.Modules) : Set X :=
   {x : X | x ∈ T ∧ ¬ (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
     (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (P.presheaf.stalk x)}
 
 /-- The low-depth locus of `P` along `T` is contained in a closed subset of `T`. -/
-public def HasClosedLowDepthLocus {X : Scheme.{u}} (T : Set X) (P : X.Modules) : Prop :=
+public def HasClosedLowDepthLocus {X : AlgebraicGeometry.Scheme.{u}} (T : Set X) (P : X.Modules) : Prop :=
   ∃ Z : Set X, IsClosed Z ∧ Z ⊆ T ∧ lowDepthLocus T P ⊆ Z
 
 /-- The low-depth locus of `P` along `T` is contained in a closed subset of `T` as soon as its
 closure stays inside `T`. -/
-public theorem hasClosedLowDepthLocus_of_closure_subset {X : Scheme.{u}} (T : Set X)
+public theorem hasClosedLowDepthLocus_of_closure_subset {X : AlgebraicGeometry.Scheme.{u}} (T : Set X)
     (P : X.Modules) (h : closure (lowDepthLocus T P) ⊆ T) :
     HasClosedLowDepthLocus T P :=
   ⟨closure (lowDepthLocus T P), isClosed_closure, h, subset_closure⟩
@@ -379,9 +381,9 @@ carry a dualizing complex, let `T` be stable under specialization and let `F` be
 `depth(F_x) ≥ 1` at every immediate specialization into `T` from outside `T`.  Then the closure
 of `AlgebraicGeometry.lowDepthLocus T F` is contained in `T`. -/
 public theorem closure_lowDepthLocus_subset_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x)) :
     closure (lowDepthLocus T F) ⊆ T := by
@@ -391,7 +393,7 @@ public theorem closure_lowDepthLocus_subset_of_hasDualizingComplex
   let := hft
   intro w hw
   obtain ⟨U, hwU, hdualU⟩ := hdual w
-  let : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+  let : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
   obtain ⟨ω, hω⟩ := hdualU
   have : Module.Finite Γ(X, U.val) Γ(F, U.val) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F U.property
@@ -415,7 +417,7 @@ public theorem closure_lowDepthLocus_subset_of_hasDualizingComplex
         (U.property.isoSpec.hom.homeomorph.symm p), hb]
   have hTAstab : StableUnderSpecialization (f ⁻¹' T) := fun p q hpq hp ↦
     hT (hpq.map hfemb.continuous) hp
-  have himmA : ∀ p q : PrimeSpectrum Γ(X, U.val), IsImmediateSpecialization p q → q ∈ f ⁻¹' T →
+  have himmA : ∀ p q : PrimeSpectrum Γ(X, U.val), TopologicalSpace.IsImmediateSpecialization p q → q ∈ f ⁻¹' T →
       p ∉ f ⁻¹' T → (1 : ℕ∞) ≤ Module.depth (Localization.AtPrime p.asIdeal)
         (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl Γ(F, U.val)) := by
@@ -442,9 +444,9 @@ public theorem closure_lowDepthLocus_subset_of_hasDualizingComplex
 `AlgebraicGeometry.closure_lowDepthLocus_subset_of_hasDualizingComplex` the low-depth locus of `F`
 along `T` lies in a closed subset of `T`, namely in its own closure. -/
 public theorem hasClosedLowDepthLocus_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x)) :
     HasClosedLowDepthLocus T F :=
@@ -454,9 +456,9 @@ public theorem hasClosedLowDepthLocus_of_hasDualizingComplex
 /-- The extension `j_*(F|_{X ∖ Z})` across the closure of the low-depth locus is both a
 depth-two extension and a stabilized open extension. -/
 private theorem exists_isDepthTwoExtension_and_isStabilizedOpenExtension_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x)) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ ∧ IsStabilizedOpenExtension T φ := by
@@ -473,9 +475,9 @@ dualizing complex, let `T ⊆ X` be stable under specialization and let `F` be c
 admits a map to a coherent module which is an isomorphism on the stalks off `T` and whose stalks
 on `T` have depth at least two. -/
 public theorem exists_isDepthTwoExtension_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x)) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ := by
@@ -490,9 +492,9 @@ of coherent modules which is an isomorphism on the stalks off `T` and whose stal
 depth at least two, and it is unique: any other such map is carried to it by a unique
 isomorphism under `F`. -/
 public theorem existsUnique_isDepthTwoExtension_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x)) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ ∧
@@ -506,9 +508,9 @@ public theorem existsUnique_isDepthTwoExtension_of_hasDualizingComplex
 `depth(P_x) ≥ 1` at every immediate specialization into `T'` from outside `T'` has a stabilized
 open extension across the specialization-stable subset `T'`. -/
 public theorem exists_isStabilizedOpenExtension_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T' : Set X) (hT' : StableUnderSpecialization T') (P : X.Modules) [P.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T' → x ∉ T' →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T' : Set X) (hT' : StableUnderSpecialization T') (P : X.Modules) [(Root.SheafOfModules.IsCoherent P)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∉ T' →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (P.presheaf.stalk x)) :
     ∃ (G : X.Modules) (ψ : P ⟶ G), IsStabilizedOpenExtension T' ψ := by
@@ -518,7 +520,7 @@ public theorem exists_isStabilizedOpenExtension_of_hasDualizingComplex
   exact ⟨G, ψ, hstab⟩
 
 /-- The depth of a stalk is unchanged by a map of modules which is invertible on that stalk. -/
-private lemma depth_stalk_eq_of_isIso_stalkMapOfHom {X : Scheme.{u}} {M N : X.Modules}
+private lemma depth_stalk_eq_of_isIso_stalkMapOfHom {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (φ : M ⟶ N) (x : X) (h : IsIso (Scheme.Modules.stalkMapOfHom φ x)) :
     Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (M.presheaf.stalk x) =
@@ -539,14 +541,14 @@ locally has a dualizing complex, for `T` stable under specialization and `F` coh
 `depth(F_x) ≥ 1` at every immediate specialization into `T` from outside `T`, the depth-one
 quotient of `F` along `T` has a stabilized open extension across `T`. -/
 public theorem exists_isStabilizedOpenExtension_depthOneQuotient_of_hasDualizingComplex
-    (X : Scheme.{u}) [IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
-    (himm : ∀ x x' : X, IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hdual : HasDualizingComplexOnAffineCover X)
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (himm : ∀ x x' : X, TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T → x ∉ T →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (F.presheaf.stalk x)) :
     ∃ (G : X.Modules) (ψ : depthOneQuotient X T hT F ⟶ G),
       IsStabilizedOpenExtension T ψ := by
-  let : (depthOneQuotient X T hT F).IsCoherent := (depthOneQuotient_spec X T hT F).1
+  let : (Root.SheafOfModules.IsCoherent (depthOneQuotient X T hT F)) := (depthOneQuotient_spec X T hT F).1
   refine exists_isStabilizedOpenExtension_of_hasDualizingComplex X hdual T hT
     (depthOneQuotient X T hT F) (fun x x' himmx hx' hx ↦ ?_)
   rw [← depth_stalk_eq_of_isIso_stalkMapOfHom (toDepthOneQuotient X T hT F) x
@@ -556,3 +558,4 @@ public theorem exists_isStabilizedOpenExtension_depthOneQuotient_of_hasDualizing
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,18 +40,18 @@ in each variable.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DeRhamDirectImage
 open Stacks.DerivedTensor.RingedSite
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.Cohomology.BoxKunneth
 open scoped CategoryTheory.Prod
 
@@ -67,7 +67,7 @@ variable {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D] [Has
 
 /-- On a summand, the total complex of a bifunctor along a map in the first variable. -/
 @[reassoc]
-theorem ι_mapBifunctorMap_id_right {K₁ L₁ : CochainComplex C₁ ℤ} (f : K₁ ⟶ L₁)
+theorem _root_.Stacks.ι_mapBifunctorMap_id_right {K₁ L₁ : CochainComplex C₁ ℤ} (f : K₁ ⟶ L₁)
     (K₂ : CochainComplex C₂ ℤ) [HomologicalComplex.HasMapBifunctor K₁ K₂ F (ComplexShape.up ℤ)]
     [HomologicalComplex.HasMapBifunctor L₁ K₂ F (ComplexShape.up ℤ)] (i j n : ℤ) (h : i + j = n) :
     HomologicalComplex.ιMapBifunctor K₁ K₂ F (ComplexShape.up ℤ) i j n h ≫
@@ -79,7 +79,7 @@ theorem ι_mapBifunctorMap_id_right {K₁ L₁ : CochainComplex C₁ ℤ} (f : K
 
 /-- On a summand, the total complex of a bifunctor along a map in the second variable. -/
 @[reassoc]
-theorem ι_mapBifunctorMap_id_left (K₁ : CochainComplex C₁ ℤ) {K₂ L₂ : CochainComplex C₂ ℤ}
+theorem _root_.Stacks.ι_mapBifunctorMap_id_left (K₁ : CochainComplex C₁ ℤ) {K₂ L₂ : CochainComplex C₂ ℤ}
     (g : K₂ ⟶ L₂) [HomologicalComplex.HasMapBifunctor K₁ K₂ F (ComplexShape.up ℤ)]
     [HomologicalComplex.HasMapBifunctor K₁ L₂ F (ComplexShape.up ℤ)] (i j n : ℤ) (h : i + j = n) :
     HomologicalComplex.ιMapBifunctor K₁ K₂ F (ComplexShape.up ℤ) i j n h ≫
@@ -90,7 +90,7 @@ theorem ι_mapBifunctorMap_id_left (K₁ : CochainComplex C₁ ℤ) {K₂ L₂ :
     CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp]
 
 /-- The diagram chase behind the naturality of a summandwise comparison of total complexes. -/
-theorem chase_total {E : Type*} [Category E] {x₀ x₁ x₁' y₁ y₁' y₁'' z z' : E}
+theorem _root_.Stacks.chase_total {E : Type*} [Category E] {x₀ x₁ x₁' y₁ y₁' y₁'' z z' : E}
     (ι : x₀ ⟶ x₁) (m : x₁ ⟶ x₁') (c' : x₁' ⟶ z') (c : x₁ ⟶ z) (mB : z ⟶ z')
     (t : x₀ ⟶ y₁) (ι' : y₁ ⟶ x₁') (r' : y₁ ⟶ y₁') (ιB' : y₁' ⟶ z') (r : x₀ ⟶ y₁'')
     (ιB : y₁'' ⟶ z) (bm : y₁'' ⟶ y₁')
@@ -111,7 +111,7 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- The category of finite-order differential operators has binary biproducts. -/
 instance hasBinaryBiproducts_finiteOrder :
-    HasBinaryBiproducts (FiniteOrderDifferentialOperatorCategory a) :=
+    HasBinaryBiproducts (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) :=
   hasBinaryBiproducts_of_finite_biproducts _
 
 /-- The box-product bifunctor is additive in its first variable. -/
@@ -126,7 +126,7 @@ instance boxProductRelativeCurried_additive : (boxProductRelativeCurried a b).Ad
     rfl
 
 /-- The box-product bifunctor is additive in its second variable. -/
-instance boxProductRelativeCurried_obj_additive (F : FiniteOrderDifferentialOperatorCategory a) :
+instance boxProductRelativeCurried_obj_additive (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) :
     ((boxProductRelativeCurried a b).obj F).Additive where
   map_add {G G'} {E E'} := by
     change (boxProductRelative a b).map (X := (F, G)) (Y := (F, G')) (𝟙 F, E + E') =
@@ -136,8 +136,8 @@ instance boxProductRelativeCurried_obj_additive (F : FiniteOrderDifferentialOper
       Functor.map_add]
     rfl
 
-variable (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+variable (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
 
 /-- **The relative map** `Ra_*𝓕^• ⊗^𝐋_{𝒪_S} Rb_*𝓖^• ⟶ Rf_*Tot(𝓕^• ⊠ 𝓖^•)`: the relative Künneth
 map of [Stacks, Tag 0FLP] for the inverse-image ringed spaces, followed by `Rf_*` of steps (4)
@@ -273,13 +273,13 @@ theorem pullbackComplexComparison_naturality {Z Z' : RingedSpace.{u, u}} (g : Z 
       (((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).map φ))
 
 /-- `p^{-1}` of a morphism of complexes of differential operators on `X/S`. -/
-abbrev leftInverseImageMap {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ}
+abbrev leftInverseImageMap {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ}
     (φ : K ⟶ K') : leftInverseImageComplex a b K ⟶ leftInverseImageComplex a b K' :=
   ((modulePullback (fstProjection a b)).mapHomologicalComplex (ComplexShape.up ℤ)).map
     (((toInverseImageModules a).mapHomologicalComplex (ComplexShape.up ℤ)).map φ)
 
 /-- `q^{-1}` of a morphism of complexes of differential operators on `Y/S`. -/
-abbrev rightInverseImageMap {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ}
+abbrev rightInverseImageMap {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ}
     (ψ : L ⟶ L') : rightInverseImageComplex a b L ⟶ rightInverseImageComplex a b L' :=
   ((modulePullback (sndProjection a b)).mapHomologicalComplex (ComplexShape.up ℤ)).map
     (((toInverseImageModules b).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ)
@@ -288,8 +288,8 @@ variable (a b)
 
 /-- **Step (5) is natural in the complex on `X`.** -/
 theorem boxTotalComplexComparison_naturality_left
-    {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     HomologicalComplex.mapBifunctorMap (leftInverseImageMap (b := b) φ)
         (𝟙 (rightInverseImageComplex a b L)) (inverseImageSheafTensor a b) (ComplexShape.up ℤ) ≫
       boxTotalComplexComparison a b K' L =
@@ -309,8 +309,8 @@ theorem boxTotalComplexComparison_naturality_left
 
 /-- **Step (5) is natural in the complex on `Y`.** -/
 theorem boxTotalComplexComparison_naturality_right
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (ψ : L ⟶ L') :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (ψ : L ⟶ L') :
     HomologicalComplex.mapBifunctorMap (𝟙 (leftInverseImageComplex a b K))
         (rightInverseImageMap (a := a) ψ) (inverseImageSheafTensor a b) (ComplexShape.up ℤ) ≫
       boxTotalComplexComparison a b K L' =
@@ -370,8 +370,8 @@ private theorem functor_map_square {C D : Type*} [Category C] [Category D] (G : 
 
 /-- **Steps (4) and (5) are natural in the complex on `X`.** -/
 theorem boxTotalComplexDerivedComparison_naturality_left
-    {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     ((derivedTensorProductFunctor.{u, u + 1}
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).map
         ((derivedPullback.{u, u + 1, u + 1} (fstProjection a b)).map
@@ -401,8 +401,8 @@ theorem boxTotalComplexDerivedComparison_naturality_left
 
 /-- **Steps (4) and (5) are natural in the complex on `Y`.** -/
 theorem boxTotalComplexDerivedComparison_naturality_right
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (ψ : L ⟶ L') :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (ψ : L ⟶ L') :
     ((derivedTensorProductFunctor.{u, u + 1}
           (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
         ((derivedPullback.{u, u + 1, u + 1} (fstProjection a b)).obj
@@ -441,8 +441,8 @@ private theorem chase_functor {E E' : Type*} [Category E] [Category E'] (G : E �
 
 /-- **The relative map is natural in the complex on `X`.** -/
 theorem relativeBoxMap_natural_left
-    {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ) :
+    {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ} (φ : K ⟶ K')
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ) :
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).map
           ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).map
             (DerivedCategory.Q.map (((toInverseImageModules a).mapHomologicalComplex
@@ -465,8 +465,8 @@ theorem relativeBoxMap_natural_left
 
 /-- **The relative map is natural in the complex on `Y`.** -/
 theorem relativeBoxMap_natural_right
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (ψ : L ⟶ L') :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (ψ : L ⟶ L') :
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
           ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
             (DerivedCategory.Q.obj (leftComplex a K)))).map

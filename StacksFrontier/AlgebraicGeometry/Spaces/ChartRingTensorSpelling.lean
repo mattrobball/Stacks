@@ -61,16 +61,18 @@ would put two syntactically different `Module 𝒪_F(V) M(V)` instances in scope
 what the `@[instance_reducible]` attribute on those algebras exists to avoid.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The ring `𝒪_F(V)` of regular functions over an étale chart, at the spelling the
@@ -129,3 +131,4 @@ def tensorChartMeromorphicSectionModule (M : Modules.{u, u} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

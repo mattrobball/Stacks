@@ -18,6 +18,7 @@ locally free `Spec_S(H⁰(E)) → S`, after the shrinking that makes `H⁰(E)` f
 over `R_g`, the fibre of `A_g` at the prime above `p` being the base change of `κ(p) ⊗_R A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -108,3 +109,4 @@ theorem exists_away_finite_etale_of_formallyUnramified {R A : Type u} [CommRing 
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

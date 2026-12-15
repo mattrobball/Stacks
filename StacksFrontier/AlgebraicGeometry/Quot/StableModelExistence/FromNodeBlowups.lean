@@ -40,8 +40,8 @@ open Stacks.Models.StableModelExistence in
 /-- **The existence half of Stacks 0E97, from the special fibres of the node blowups.**
 `ExistsIsoOfStableModels` follows from `Input2`: the property (*) of the special fibre of the
 resolution of an at-worst-nodal model by blowing up nodes. -/
-theorem AlgebraicGeometry.existsIsoOfStableModels_of_input2 (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (g : ℕ) (h2 : Input2.{u}) : ExistsIsoOfStableModels B hZ g :=
-  existsIsoOfStableModels_of_input2_input5 B hZ g h2 input5
+theorem _root_.Stacks.AlgebraicGeometry.existsIsoOfStableModels_of_input2 (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains Stacks.AlgebraicGeometry.integerBase) (g : ℕ) (h2 : Input2.{u}) : Stacks.AlgebraicGeometry.ExistsIsoOfStableModels B hZ g :=
+  Stacks.AlgebraicGeometry.existsIsoOfStableModels_of_input2_input5 B hZ g h2 input5
 
 end

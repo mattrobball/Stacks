@@ -100,12 +100,14 @@ Combining it with `IdealSheaf.isIdealOfDefinitionOn_of_cover` is what a consumer
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open scoped Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -158,7 +160,7 @@ theorem isPreAdmissible_of_isAffineFormalOpen {X : LTRS.{u}} {U : Opens X}
   obtain ⟨A, hlinear, hA, ⟨chart⟩⟩ := hU
   let _ := hlinear
   let sectionIso : A ≅ X.presheaf.obj (op U) :=
-    spfGammaIso A.α hA ≪≫ PresheafedSpace.Γ.mapIso chart.op ≪≫
+    spfGammaIso A.α hA ≪≫ AlgebraicGeometry.PresheafedSpace.Γ.mapIso chart.op ≪≫
       X.presheaf.mapIso (eqToIso (congrArg op U.isOpenEmbedding_obj_top))
   obtain ⟨I, hI⟩ := hA.1
   exact ⟨I.map sectionIso.hom.val, isIdealOfDefinition_map_of_iso sectionIso hI⟩
@@ -166,6 +168,7 @@ theorem isPreAdmissible_of_isAffineFormalOpen {X : LTRS.{u}} {U : Opens X}
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -464,7 +467,7 @@ variable {X : LTRS.{u}}
 /-! ### The ideal-of-definition condition is strictly stronger -/
 
 /-- The pseudo-discretisation of a scheme has the same points as the scheme. -/
-instance subsingleton_schemeToLTRSObj (Z : Scheme.{u}) [Subsingleton ↥Z] :
+instance subsingleton_schemeToLTRSObj (Z : AlgebraicGeometry.Scheme.{u}) [Subsingleton ↥Z] :
     Subsingleton ↥(schemeToLTRSObj Z) :=
   ⟨fun a b => @Subsingleton.elim ↥Z _ a b⟩
 
@@ -473,7 +476,7 @@ an ideal sheaf of the pseudo-discretisation of the scheme (**Stacks 0AI0**). Tha
 most one point is what makes the sheaf condition hold: a section nilpotent near every point of
 its domain is nilpotent, because the only open with a point is the domain itself. On a general
 space the order of nilpotence over a covering is unbounded and this fails. -/
-noncomputable def nilradicalIdealSheaf (Z : Scheme.{u}) [Subsingleton ↥Z] :
+noncomputable def nilradicalIdealSheaf (Z : AlgebraicGeometry.Scheme.{u}) [Subsingleton ↥Z] :
     IdealSheaf (schemeToLTRSObj Z) where
   ideal U := nilradical ((schemeToLTRSObj Z).presheaf.obj (op U)).α
   map_mem := by
@@ -496,13 +499,13 @@ noncomputable def nilradicalIdealSheaf (Z : Scheme.{u}) [Subsingleton ↥Z] :
           (CommRingCat.subsingleton_of_isTerminal Z.sheaf.isTerminalOfEmpty) _ _⟩
 
 @[simp]
-theorem nilradicalIdealSheaf_ideal (Z : Scheme.{u}) [Subsingleton ↥Z]
+theorem nilradicalIdealSheaf_ideal (Z : AlgebraicGeometry.Scheme.{u}) [Subsingleton ↥Z]
     (U : Opens ↥(schemeToLTRSObj Z)) :
     (nilradicalIdealSheaf Z).ideal U = nilradical ((schemeToLTRSObj Z).presheaf.obj (op U)).α :=
   rfl
 
 /-- The sections over an open of the pseudo-discretisation of a one-point scheme are discrete. -/
-private theorem discreteTopology_sections_of_subsingleton (Z : Scheme.{u}) [Subsingleton ↥Z]
+private theorem discreteTopology_sections_of_subsingleton (Z : AlgebraicGeometry.Scheme.{u}) [Subsingleton ↥Z]
     (U : Opens ↥(schemeToLTRSObj Z)) :
     DiscreteTopology ((schemeToLTRSObj Z).presheaf.obj (op U)).α :=
   ⟨pseudoDiscreteTopology_eq_bot Z.presheaf
@@ -511,7 +514,7 @@ private theorem discreteTopology_sections_of_subsingleton (Z : Scheme.{u}) [Subs
 /-- The nilradical ideal sheaf of a one-point scheme is a weak ideal of definition over every
 class of opens: the sections over an open of a one-point space are discrete, so every ideal of
 them is open, and a nilpotent element of a ring is topologically nilpotent. -/
-theorem nilradicalIdealSheaf_isWeakIdealOfDefinitionOn (Z : Scheme.{u}) [Subsingleton ↥Z]
+theorem nilradicalIdealSheaf_isWeakIdealOfDefinitionOn (Z : AlgebraicGeometry.Scheme.{u}) [Subsingleton ↥Z]
     (𝒜 : Opens ↥(schemeToLTRSObj Z) → Prop) :
     (nilradicalIdealSheaf Z).IsWeakIdealOfDefinitionOn 𝒜 := by
   intro U _
@@ -521,7 +524,7 @@ theorem nilradicalIdealSheaf_isWeakIdealOfDefinitionOn (Z : Scheme.{u}) [Subsing
 /-- If the nilradical ideal sheaf of a one-point scheme is an ideal of definition over a class of
 opens containing `U`, then some power of the nilradical of the sections over `U` vanishes: those
 sections are discrete, so `{0}` is a neighbourhood of zero. -/
-theorem exists_pow_eq_bot_of_isIdealOfDefinitionOn_nilradicalIdealSheaf (Z : Scheme.{u})
+theorem exists_pow_eq_bot_of_isIdealOfDefinitionOn_nilradicalIdealSheaf (Z : AlgebraicGeometry.Scheme.{u})
     [Subsingleton ↥Z] {𝒜 : Opens ↥(schemeToLTRSObj Z) → Prop}
     {U : Opens ↥(schemeToLTRSObj Z)} (hU : 𝒜 U)
     (h : (nilradicalIdealSheaf Z).IsIdealOfDefinitionOn 𝒜) :
@@ -569,7 +572,7 @@ theorem exists_isWeakIdealOfDefinitionOn_not_isIdealOfDefinitionOn_of_nilradical
       I.IsWeakIdealOfDefinitionOn (IsAffineFormalOpen X) ∧
         ¬ I.IsIdealOfDefinitionOn (IsAffineFormalOpen X) := by
   classical
-  let Z : Scheme.{u} := Spec (CommRingCat.of R)
+  let Z : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of R)
   let _ : Subsingleton ↥Z := inferInstanceAs (Subsingleton (PrimeSpectrum R))
   refine ⟨schemeToLTRSObj Z, isFormalScheme_schemeToLTRSObj Z, IdealSheaf.nilradicalIdealSheaf Z,
     IdealSheaf.nilradicalIdealSheaf_isWeakIdealOfDefinitionOn Z _, fun hdef => ?_⟩
@@ -585,7 +588,7 @@ theorem exists_isWeakIdealOfDefinitionOn_not_isIdealOfDefinitionOn_of_nilradical
   rw [hUtop] at hn
   have hn' : (nilradical ↑(Z.presheaf.obj (op (⊤ : Opens ↥Z)))) ^ n = ⊥ := hn
   -- transport the vanishing power of the nilradical along `Γ(Spec R) = R`
-  let equiv := (Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
+  let equiv := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).commRingCatIsoToRingEquiv
   have hmap : Ideal.map equiv.toRingHom
       (nilradical ↑(Z.presheaf.obj (op (⊤ : Opens ↥Z)))) = nilradical R := by
     refine le_antisymm (Ideal.map_le_iff_le_comap.mpr fun element hmem =>
@@ -598,3 +601,4 @@ theorem exists_isWeakIdealOfDefinitionOn_not_isIdealOfDefinitionOn_of_nilradical
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

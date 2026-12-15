@@ -37,18 +37,20 @@ presentation.
 * [Stacks Project, Tag 04XD](https://stacks.math.columbia.edu/tag/04XD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
   [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
-  (𝒳 𝒴 𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+  (𝒳 𝒴 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (f : 𝒳 ⟶ 𝒴) (g : 𝒲 ⟶ 𝒴) (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
 
 /-- Let `P` be a property of morphisms of algebraic spaces over `S` stable under base
@@ -62,15 +64,15 @@ theorem hasRelativeProperty_of_prop_representingMap_of_localEssSurj
     (hg : ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒲.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
+          ∃ z : 𝒲.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
             𝒴.val.p.IsHomLift k φ)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
     (eV : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p)
+      Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      𝒲.val.p (presheafOfCategories (W ⋙ typeToCat)).p)
+      𝒲.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p)
     (hprop : P (ObjectProperty.homMk (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) :
       (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ (⟨W, hW⟩ : AlgebraicSpaces B S hS))) :
     HasRelativeProperty.{u, u, u + 1, u} B S hS P f hf :=
@@ -87,15 +89,15 @@ theorem hasRelativeProperty_iff_prop_representingMap_of_localEssSurj
     (hg : ∀ (U : BigFppfOver B S hS) (y : 𝒴.val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒲.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
+          ∃ z : 𝒲.val.obj, ∃ φ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj z ⟶ y.val,
             𝒴.val.p.IsHomLift k φ)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
     (eV : StacksRepresentableCFG.EquivalenceOver
-      Q.pt.val.p (presheafOfCategories (V ⋙ typeToCat)).p)
+      Q.pt.val.p (CategoryTheory.presheafOfCategories (V ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver
-      𝒲.val.p (presheafOfCategories (W ⋙ typeToCat)).p) :
+      𝒲.val.p (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     HasRelativeProperty.{u, u, u + 1, u} B S hS P f hf ↔
       P (ObjectProperty.homMk (representingMap B S hS Q.pt 𝒲 V W eV eW Q.fst) :
         (⟨V, hV⟩ : AlgebraicSpaces B S hS) ⟶ (⟨W, hW⟩ : AlgebraicSpaces B S hS)) :=
@@ -107,3 +109,4 @@ theorem hasRelativeProperty_iff_prop_representingMap_of_localEssSurj
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -171,9 +171,9 @@ theorem pullbackFst_comp_eq_of_base {D : Type*} [Category D] {S X Y Y' : D} {sX 
 
 /-- The two projections of a pullback have the same image in the base. -/
 private theorem apply_fst_eq_apply_snd {X Y Y' : Scheme.{u}} (p : X ⟶ Y) (g : Y' ⟶ Y)
-    (z : ↥(pullback p g : Scheme.{u})) : p (pullback.fst p g z) = g (pullback.snd p g z) := by
+    (z : ↥(Limits.pullback p g : Scheme.{u})) : p (pullback.fst p g z) = g (pullback.snd p g z) := by
   simpa only [Scheme.Hom.comp_apply] using
-    congrArg (fun q : pullback p g ⟶ Y => q z) (pullback.condition (f := p) (g := g))
+    congrArg (fun q : Limits.pullback p g ⟶ Y => q z) (pullback.condition (f := p) (g := g))
 
 /-! ### Reduction to one-point cycles -/
 
@@ -246,16 +246,16 @@ theorem familyOfCycles_apply_of_fiberι {X Y : Scheme.{u}} (p : X ⟶ Y) [Locall
 coefficient of the original family. -/
 theorem baseChangeFamily_apply_eq_zero {X Y Y' : Scheme.{u}} (p : X ⟶ Y)
     [LocallyOfFiniteType p] (g : Y' ⟶ Y) (r : ℕ) (α : FamilyOfCycles p r)
-    (z : (pullback p g : Scheme.{u}))
+    (z : (Limits.pullback p g : Scheme.{u}))
     (hα : (α (p ((pullback.fst p g) z))).val (p.asFiber ((pullback.fst p g) z)) = 0) :
     ((baseChangeFamily p g r α) ((pullback.snd p g) z)).val ((pullback.snd p g).asFiber z) = 0 := by
   rw [baseChangeFamily_apply]
-  let m := restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition
+  let m := AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition
     ((pullback.snd p g) z)
   have hm : p.fiberι (g ((pullback.snd p g) z)) (m ((pullback.snd p g).asFiber z)) =
       (pullback.fst p g) z := by
     have hm' : m ≫ p.fiberι _ = (pullback.snd p g).fiberι _ ≫ pullback.fst p g :=
-      restrictedFiberMap_fiberι p (pullback.snd p g) (pullback.fst p g) g pullback.condition _
+      AlgebraicGeometry.restrictedFiberMap_fiberι p (pullback.snd p g) (pullback.fst p g) g pullback.condition _
     change (m ≫ p.fiberι _) ((pullback.snd p g).asFiber z) = _
     rw [hm', Scheme.Hom.comp_apply, Scheme.Hom.fiberι_asFiber]
   rw [familyOfCycles_apply_of_fiberι p α _ _ _ hm, hα, zero_mul]
@@ -334,7 +334,7 @@ private theorem snd_eq_and_relativeDimension_of_cap_cycleComponent_ne_zero
     (C : ChowSituation.{u}) {X Y Y' : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     (p : X ⟶ Y) [LocallyOfFiniteType p] (g : Y' ⟶ Y) [IsProper g] (r : ℕ) (e : ℤ)
     (α : FamilyOfCycles p r) (β : CycleGroup C (g ≫ sY) e) (y : Y')
-    (z : ↥(pullback p g : Scheme.{u}))
+    (z : ↥(Limits.pullback p g : Scheme.{u}))
     (hz : (cap C (g ≫ sY) (pullback.snd p g) (baseChangeFamily p g r α)
       (cycleComponent C (g ≫ sY) β y)).val z ≠ 0) :
     (pullback.snd p g) z = y ∧
@@ -387,7 +387,7 @@ variable {X Y Y' : Scheme.{u}} (p : X ⟶ Y) (g : Y' ⟶ Y)
 /-- The map of fibres `(X ×_Y Y')_y ⟶ X_{g y}` is the base change of
 `Spec κ(y) ⟶ Spec κ(g y)` along the structure morphism of the fibre `X_{g y}`. -/
 theorem restrictedFiberMap_isPullback (y : Y') :
-    IsPullback (restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
+    IsPullback (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
         pullback.condition y)
       ((pullback.snd p g).fiberToSpecResidueField y) (p.fiberToSpecResidueField (g y))
       (Spec.map (g.residueFieldMap y)) :=
@@ -396,10 +396,10 @@ theorem restrictedFiberMap_isPullback (y : Y') :
 /-- The residue degree of a point in a fibre of the base change, measured along the map of
 fibres, is its residue degree along the projection `X ×_Y Y' ⟶ X`. -/
 theorem restrictedFiberMap_residueDegree (y : Y') (z : (pullback.snd p g).fiber y) :
-    (restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition
+    (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition
         y).residueDegree z =
       (pullback.fst p g).residueDegree ((pullback.snd p g).fiberι y z) := by
-  have hm := restrictedFiberMap_fiberι p (pullback.snd p g) (pullback.fst p g) g
+  have hm := AlgebraicGeometry.restrictedFiberMap_fiberι p (pullback.snd p g) (pullback.fst p g) g
     pullback.condition y
   have h := congrArg (fun q ↦ Scheme.Hom.residueDegree q z) hm
   simpa only [residueDegree_comp, residueDegree_eq_one_of_isPreimmersion, mul_one,
@@ -409,14 +409,14 @@ theorem restrictedFiberMap_residueDegree (y : Y') (z : (pullback.snd p g).fiber 
 theorem restrictedFiberMap_isFinite (y : Y')
     (h : letI := (g.residueFieldMap y).hom.toAlgebra
       FiniteDimensional (Y.residueField (g y)) (Y'.residueField y)) :
-    IsFinite (restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
+    IsFinite (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
       pullback.condition y) := by
   have hfinite : IsFinite (Spec.map (g.residueFieldMap y)) := (IsFinite.SpecMap_iff _).mpr h
   exact MorphismProperty.of_isPullback (restrictedFiberMap_isPullback p g y).flip hfinite
 
 /-- The map of fibres is flat, being the base change of a morphism of spectra of fields. -/
 theorem restrictedFiberMap_flat (y : Y') :
-    Flat (restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y) := by
+    Flat (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y) := by
   have hflat : Flat (Spec.map (g.residueFieldMap y)) := by
     rw [Flat.SpecMap_iff]
     let := (g.residueFieldMap y).hom.toAlgebra
@@ -429,7 +429,7 @@ theorem restrictedFiberMap_isFiniteLocallyFreeOfRank (y : Y')
     (h : letI := (g.residueFieldMap y).hom.toAlgebra
       FiniteDimensional (Y.residueField (g y)) (Y'.residueField y)) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
-      (restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y)
+      (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y)
       (g.residueDegree y) := by
   let : Algebra (Y.residueField (g y)) (Y'.residueField y) :=
     (g.residueFieldMap y).hom.toAlgebra
@@ -444,13 +444,13 @@ theorem restrictedFiberMap_isFiniteLocallyFreeOfRank (y : Y')
 /-- A sum over the fibre of the map of fibres above a point `q` is the sum over the points of
 `X ×_Y Y'` lying over the image of `q` in `X` and over `y` in `Y'`. -/
 theorem finsum_restrictedFiberMap_eq (y : Y') (q : p.fiber (g y)) {M : Type*} [AddCommMonoid M]
-    (w : ↥(pullback p g : Scheme.{u}) → M) :
-    (∑ᶠ z ∈ (restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
+    (w : ↥(Limits.pullback p g : Scheme.{u}) → M) :
+    (∑ᶠ z ∈ (AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
         pullback.condition y) ⁻¹' {q}, w ((pullback.snd p g).fiberι y z)) =
       ∑ᶠ z ∈ (pullback.fst p g) ⁻¹' {p.fiberι (g y) q} ∩ (pullback.snd p g) ⁻¹' {y}, w z := by
-  let m := restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
+  let m := AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
   have hm : m ≫ p.fiberι (g y) = (pullback.snd p g).fiberι y ≫ pullback.fst p g :=
-    restrictedFiberMap_fiberι p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
+    AlgebraicGeometry.restrictedFiberMap_fiberι p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
   apply finsum_mem_eq_of_bijOn ((pullback.snd p g).fiberι y)
   · refine ⟨?_, (pullback.snd p g).fiberι y |>.isEmbedding.injective.injOn, ?_⟩
     · intro z hz
@@ -544,7 +544,7 @@ theorem baseChangeFamily_eq_flatPullbackCoeff {X Y Y' : Scheme.{u}} (p : X ⟶ Y
     (hfinite : letI := (g.residueFieldMap y).hom.toAlgebra
       FiniteDimensional (Y.residueField (g y)) (Y'.residueField y))
     (z : (pullback.snd p g).fiber y) :
-    letI m := restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
+    letI m := AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
     letI : LocallyOfFiniteType (p.fiberToSpecResidueField (g y)) :=
       inferInstanceAs (LocallyOfFiniteType (pullback.snd p (Y.fromSpecResidueField (g y))))
     letI : IsFinite m := restrictedFiberMap_isFinite p g y hfinite
@@ -553,7 +553,7 @@ theorem baseChangeFamily_eq_flatPullbackCoeff {X Y Y' : Scheme.{u}} (p : X ⟶ Y
       flatPullbackCoeff (fieldChowSituation (Y.residueField (g y)))
         (m ≫ p.fiberToSpecResidueField (g y)) (p.fiberToSpecResidueField (g y)) m 0 (r : ℤ)
         (α (g y)) z := by
-  let m := restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
+  let m := AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
   have : IsFinite m := restrictedFiberMap_isFinite p g y hfinite
   have : LocallyOfFiniteType (p.fiberToSpecResidueField (g y)) :=
     inferInstanceAs (LocallyOfFiniteType (pullback.snd p (Y.fromSpecResidueField (g y))))
@@ -582,10 +582,10 @@ theorem finsum_baseChangeFamily_residueDegree {X Y Y' : Scheme.{u}} (p : X ⟶ Y
     (hfinite : letI := (g.residueFieldMap y).hom.toAlgebra
       FiniteDimensional (Y.residueField (g y)) (Y'.residueField y))
     (q : p.fiber (g y)) :
-    letI m := restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
+    letI m := AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
     (∑ᶠ z ∈ m ⁻¹' {q}, ((baseChangeFamily p g r α y).val) z * (m.residueDegree z : ℤ)) =
       (g.residueDegree y : ℤ) * (α (g y)).val q := by
-  let m := restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
+  let m := AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g pullback.condition y
   let C := fieldChowSituation (Y.residueField (g y))
   let s := p.fiberToSpecResidueField (g y)
   let α' := baseChangeFamily p g r α y
@@ -628,7 +628,7 @@ theorem finsum_baseChangeFamily_residueDegree {X Y Y' : Scheme.{u}} (p : X ⟶ Y
 residue field extension there: the transcendence degree of the extension is zero and the
 extension is essentially of finite type. -/
 theorem finiteDimensional_residueField_of_relativeDimension_eq {X Y S : Scheme.{u}}
-    (δ : DimensionFunction S) (sY : Y ⟶ S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
+    (δ : TopologicalSpace.DimensionFunction S) (sY : Y ⟶ S) [LocallyOfFiniteType sY] (f : X ⟶ Y)
     [LocallyOfFiniteType f] (x : X)
     (h : relativeDimension δ (f ≫ sY) x = relativeDimension δ sY (f x)) :
     letI := (f.residueFieldMap x).hom.toAlgebra
@@ -704,7 +704,7 @@ theorem properPushforward_cap_baseChangeFamily (C : ChowSituation.{u}) {X Y Y' :
       by_cases hx : p x = g y
       · let q := (p.fiberHomeo (g y)).symm ⟨x, hx⟩
         have hq : p.fiberι (g y) q = x := p.fiberι_fiberHomeo_symm (g y) ⟨x, hx⟩
-        let m := restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
+        let m := AlgebraicGeometry.restrictedFiberMap p (pullback.snd p g) (pullback.fst p g) g
           pullback.condition y
         have : IsFinite m := restrictedFiberMap_isFinite p g y hfinite
         have : Flat m := restrictedFiberMap_flat p g y
@@ -712,12 +712,12 @@ theorem properPushforward_cap_baseChangeFamily (C : ChowSituation.{u}) {X Y Y' :
           inferInstanceAs (LocallyOfFiniteType (pullback.snd p (Y.fromSpecResidueField (g y))))
         let α' := baseChangeFamily p g r α
         let γ := cap C (g ≫ sY) (pullback.snd p g) α' (cycleComponent C (g ≫ sY) β' y)
-        let w (z : ↥(pullback p g : Scheme.{u})) :=
+        let w (z : ↥(Limits.pullback p g : Scheme.{u})) :=
           γ.val z * ((pullback.fst p g).residueDegree z : ℤ)
-        have hzero (z : ↥(pullback p g : Scheme.{u})) (hz : (pullback.snd p g) z ≠ y) :
+        have hzero (z : ↥(Limits.pullback p g : Scheme.{u})) (hz : (pullback.snd p g) z ≠ y) :
             γ.val z = 0 := by
           simp [γ, cap_apply, capCoeff, cycleComponent_apply, hz]
-        have hweight (z : ↥(pullback p g : Scheme.{u})) :
+        have hweight (z : ↥(Limits.pullback p g : Scheme.{u})) :
             γ.val z * (if relativeDimension C.dimensionFunction (pullback.snd p g ≫ g ≫ sY) z =
                 relativeDimension C.dimensionFunction (p ≫ sY) ((pullback.fst p g) z)
               then ((pullback.fst p g).residueDegree z : ℤ) else 0) = w z := by

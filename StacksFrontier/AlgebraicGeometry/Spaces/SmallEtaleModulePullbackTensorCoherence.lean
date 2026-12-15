@@ -56,9 +56,10 @@ its sheafification.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 /-! ### Transport of the coherences along a conjugation of the tensor product -/
 
@@ -155,10 +156,11 @@ end Conjugation
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The comparison of Stacks 03EL for algebraic spaces is natural in its second variable, in
@@ -397,3 +399,4 @@ theorem modulePullbackTensorIso_rightUnitality (f : X ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

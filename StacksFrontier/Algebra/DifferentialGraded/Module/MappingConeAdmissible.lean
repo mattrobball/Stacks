@@ -45,6 +45,7 @@ compatibility with the right action is unavailable from the coordinate equivalen
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -169,3 +170,4 @@ theorem associatedTriangle_mappingCone_eq (f : K ⟶ L)
   rw [hδ]
 
 end DifferentialGradedModule
+end Stacks

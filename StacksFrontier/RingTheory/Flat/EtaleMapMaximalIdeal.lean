@@ -37,6 +37,7 @@ lies over `p`.
 * [Stacks Project, Tag 00UW](https://stacks.math.columbia.edu/tag/00UW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -74,3 +75,4 @@ theorem Algebra.comap_maximalIdeal_localizationAtPrime_eq
   exact (Ideal.LiesOver.over (p := p) (P := p')).symm
 
 end
+end Stacks

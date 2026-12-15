@@ -73,15 +73,17 @@ equivalences, and at any others the leg acquires a transport on each side.
 * [Stacks Project, Tag 0DS9](https://stacks.math.columbia.edu/tag/0DS9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Descending a 2-fibre product of algebraic stacks to the ambient 2-category -/
 
@@ -100,10 +102,10 @@ underlying square is the canonical square of
 `CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare`. -/
 noncomputable def isTwoFibreProduct_underlying_of_algebraicStacks
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵}
-    {P : Bicategory.TwoCommSq f g} (hP : Bicategory.IsTwoFibreProduct P) :
-    Bicategory.IsTwoFibreProduct P.underlying :=
-  Bicategory.isTwoFibreProduct_underlying (twoFibreProductSquareAlgebraicStacks B S hS f g) hP
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    {P : CategoryTheory.Bicategory.TwoCommSq f g} (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct P.underlying :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_underlying (twoFibreProductSquareAlgebraicStacks B S hS f g) hP
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom g.hom)
 
 /-! ### The two base changes of the refined self-intersection -/
@@ -127,27 +129,27 @@ representable source and target, so **Stacks 04ZP** applies to the canonical squ
 theorem isPullback_representingMap_refinementTargetBaseChange
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-    (sq : Bicategory.TwoCommSq f f)
-    {Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst}
-    (hQ : Bicategory.IsTwoFibreProduct Q)
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+    {Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst}
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (R P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hR : IsAlgebraicSpace B S hS R)
     (eR : StacksRepresentableCFG.EquivalenceOver sq.pt.val.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
     (eP : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     IsPullback
       (representingMap B S hS Q.pt.val (schemeStack.{u, w} B S hS U').val P (yoneda.obj U')
-        eP (PresheafOfCategories.sliceElementsEquivalenceOver U') Q.fst.hom)
+        eP (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') Q.fst.hom)
       (representingMap B S hS Q.pt.val sq.pt.val P R eP eR Q.snd.hom)
       (yoneda.map h)
       (representingMap B S hS sq.pt.val (schemeStack.{u, w} B S hS U).val R (yoneda.obj U)
-        eR (PresheafOfCategories.sliceElementsEquivalenceOver U) sq.fst.hom) := by
+        eR (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) sq.fst.hom) := by
   obtain ⟨C, -, ⟨eC⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1}
     B S hS sq.pt.val (schemeStack.{u, w} B S hS U).val (schemeStack.{u, w} B S hS U').val
     sq.fst.hom (schemeStackMap.{u, w} B S hS h).hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeStackMap.{u, w} B S hS h).hom sq.fst.hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (schemeStackMap.{u, w} B S hS h).hom sq.fst.hom)
     (isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS sq.fst.hom
       ⟨R, hR, ⟨eR⟩⟩ (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS U))
@@ -155,8 +157,8 @@ theorem isPullback_representingMap_refinementTargetBaseChange
   have key := isPullback_representingMap_of_isTwoFibreProduct B S hS
     (isTwoFibreProduct_underlying_of_algebraicStacks B S hS hQ)
     (yoneda.obj U') R (yoneda.obj U) P C
-    (PresheafOfCategories.sliceElementsEquivalenceOver U') eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eP eC
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') eR
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eP eC
   rw [← representingMap_schemeStackMap.{u, w} B S hS h]
   exact key
 
@@ -177,22 +179,22 @@ first-order. -/
 theorem representingMap_pasteFst_snd
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-    (sq : Bicategory.TwoCommSq f f)
-    (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
     (R P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eR : StacksRepresentableCFG.EquivalenceOver sq.pt.val.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
     (eP : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     representingMap B S hS Q.pt.val (schemeStack.{u, w} B S hS U).val P
-        (yoneda.obj U) eP (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (yoneda.obj U) eP (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (sq.pasteFst Q).snd.hom =
       representingMap B S hS Q.pt.val sq.pt.val P R eP eR Q.snd.hom ≫
         selfIntersectionSourceMap B S hS U f sq R
-          (PresheafOfCategories.sliceElementsEquivalenceOver U) eR := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR := by
   have hleg : (sq.pasteFst Q).snd.hom = Q.snd.hom ≫ sq.snd.hom := rfl
   rw [hleg, representingMap_comp B S hS P R (yoneda.obj U) eP eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) Q.snd.hom sq.snd.hom]
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) Q.snd.hom sq.snd.hom]
 
 /-- **The second step of the self-intersection of a refined chart, on representing presheaves.**
 Continuing from
@@ -217,31 +219,31 @@ fibre product. -/
 theorem isPullback_representingMap_refinementSourceBaseChange
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {U U' : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS U ⟶ 𝒳} {h : U' ⟶ U}
-    (sq : Bicategory.TwoCommSq f f)
-    (Q : Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
-    {T : Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h)}
-    (hT : Bicategory.IsTwoFibreProduct T)
+    (sq : CategoryTheory.Bicategory.TwoCommSq f f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (schemeStackMap.{u, w} B S hS h) sq.fst)
+    {T : CategoryTheory.Bicategory.TwoCommSq (sq.pasteFst Q).snd (schemeStackMap.{u, w} B S hS h)}
+    (hT : CategoryTheory.Bicategory.IsTwoFibreProduct T)
     (R P W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eR : StacksRepresentableCFG.EquivalenceOver sq.pt.val.val.p
-      (presheafOfCategories (R ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p)
     (eP : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (eW : StacksRepresentableCFG.EquivalenceOver T.pt.val.val.p
-      (presheafOfCategories (W ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (W ⋙ typeToCat)).p) :
     IsPullback
       (representingMap B S hS T.pt.val Q.pt.val W P eW eP T.fst.hom)
       (representingMap B S hS T.pt.val (schemeStack.{u, w} B S hS U').val W (yoneda.obj U')
-        eW (PresheafOfCategories.sliceElementsEquivalenceOver U') T.snd.hom)
+        eW (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U') T.snd.hom)
       (representingMap B S hS Q.pt.val sq.pt.val P R eP eR Q.snd.hom ≫
         selfIntersectionSourceMap B S hS U f sq R
-          (PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eR)
       (yoneda.map h) := by
   obtain ⟨C, -, ⟨eC⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1}
     B S hS (schemeStack.{u, w} B S hS U').val (schemeStack.{u, w} B S hS U).val Q.pt.val
     (schemeStackMap.{u, w} B S hS h).hom (sq.pasteFst Q).snd.hom
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
       (sq.pasteFst Q).snd.hom (schemeStackMap.{u, w} B S hS h).hom)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (sq.pasteFst Q).snd.hom (schemeStackMap.{u, w} B S hS h).hom)
     (isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS
       (schemeStackMap.{u, w} B S hS h).hom
@@ -251,8 +253,8 @@ theorem isPullback_representingMap_refinementSourceBaseChange
   have key := isPullback_representingMap_of_isTwoFibreProduct B S hS
     (isTwoFibreProduct_underlying_of_algebraicStacks B S hS hT)
     P (yoneda.obj U') (yoneda.obj U) W C
-    eP (PresheafOfCategories.sliceElementsEquivalenceOver U')
-    (PresheafOfCategories.sliceElementsEquivalenceOver U) eW eC
+    eP (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U')
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U) eW eC
   rw [← representingMap_pasteFst_snd.{u, w} B S hS sq Q R P eR eP,
     ← representingMap_schemeStackMap.{u, w} B S hS h]
   exact key
@@ -260,3 +262,4 @@ theorem isPullback_representingMap_refinementSourceBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

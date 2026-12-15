@@ -94,7 +94,7 @@ open Stacks.AlgebraicGeometry.RegularIdealSheaf
 namespace AlgebraicGeometry
 
 /-- Relative affine space on a finite index type is smooth over its base. -/
-theorem smooth_affineSpace_over (n : Type u) [Finite n] (S : Scheme.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.smooth_affineSpace_over (n : Type u) [Finite n] (S : Scheme.{u}) :
     Smooth (AffineSpace n S ↘ S) := by
   let T : Scheme.{u} := Spec (.of (ULift.{u} ℤ))
   let f : S ⟶ T :=
@@ -123,16 +123,16 @@ theorem smooth_affineSpace_over (n : Type u) [Finite n] (S : Scheme.{u}) :
 /-- **Stacks 069J.** A composition of local complete intersection morphisms is a local complete
 intersection morphism. -/
 @[stacks 069J]
-theorem isLocalCompleteIntersectionMorphism_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    (hf : IsLocalCompleteIntersectionMorphism f)
-    (hg : IsLocalCompleteIntersectionMorphism g) :
-    IsLocalCompleteIntersectionMorphism (f ≫ g) := by
+theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    (hf : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
+    (hg : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism g) :
+    Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (f ≫ g) := by
   have : LocallyOfFiniteType f :=
-    LocallyOfFiniteType.of_forall_finiteTypeAt f fun x => (hf x).1
+    Stacks.AlgebraicGeometry.LocallyOfFiniteType.of_forall_finiteTypeAt f fun x => (hf x).1
   have : LocallyOfFiniteType g :=
-    LocallyOfFiniteType.of_forall_finiteTypeAt g fun y => (hg y).1
+    Stacks.AlgebraicGeometry.LocallyOfFiniteType.of_forall_finiteTypeAt g fun y => (hg y).1
   intro x
-  refine ⟨finiteTypeAt_of_locallyOfFiniteType (f ≫ g) x, ?_⟩
+  refine ⟨Stacks.AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType (f ≫ g) x, ?_⟩
   obtain ⟨-, U₀, hxU₀, A, i', ρ, _, hregi', _, hfact⟩ := hf x
   obtain ⟨-, V, hyV, P, i, π, hi, hregi, _, hVg⟩ := hg (f.base x)
   -- the given factorization of `f` sends the point `⟨x, hxU₀⟩` of `U₀` into `ρ ⁻¹ᵁ V`
@@ -152,9 +152,9 @@ theorem isLocalCompleteIntersectionMorphism_comp {X Y S : Scheme.{u}} (f : X ⟶
   -- the affine open is quasi-affine and smooth over `V`, hence immerses regularly into `𝔸ⁿ_V`
   set ρ' : Aaff.val.toScheme ⟶ V.toScheme := ρ.resLE V Aaff.val hAle with hρ'
   have : Smooth ρ' := by rw [hρ']; infer_instance
-  obtain ⟨n, h, _, hhρ⟩ := exists_immersion_affineSpace ρ'
+  obtain ⟨n, h, _, hhρ⟩ := Stacks.AlgebraicGeometry.exists_immersion_affineSpace ρ'
   have : Smooth (AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme) :=
-    smooth_affineSpace_over _ _
+    Stacks.AlgebraicGeometry.smooth_affineSpace_over _ _
   have : Smooth (h ≫ (AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme)) := by
     rw [hhρ]; infer_instance
   have hregh : IsKoszulRegularImmersion h :=
@@ -162,7 +162,7 @@ theorem isLocalCompleteIntersectionMorphism_comp {X Y S : Scheme.{u}} (f : X ⟶
       (Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_of_smooth h
         (AffineSpace (ULift.{u} (Fin n)) V.toScheme ↘ V.toScheme))
   -- `𝔸ⁿ_V ⟶ 𝔸ⁿ_P` is a flat base change of `i`
-  have : Smooth (AffineSpace (ULift.{u} (Fin n)) P ↘ P) := smooth_affineSpace_over _ _
+  have : Smooth (AffineSpace (ULift.{u} (Fin n)) P ↘ P) := Stacks.AlgebraicGeometry.smooth_affineSpace_over _ _
   set m : AffineSpace (ULift.{u} (Fin n)) V.toScheme ⟶ AffineSpace (ULift.{u} (Fin n)) P :=
     AffineSpace.map (ULift.{u} (Fin n)) i with hm
   have : IsImmersion m :=
@@ -196,9 +196,9 @@ theorem isLocalCompleteIntersectionMorphism_comp {X Y S : Scheme.{u}} (f : X ⟶
 
 /-- An open immersion of schemes is a local complete intersection morphism: it is a
 Koszul-regular immersion, and a Koszul-regular immersion is Koszul by Stacks 069L. -/
-theorem isLocalCompleteIntersectionMorphism_of_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] : IsLocalCompleteIntersectionMorphism j :=
-  isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion j
+theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X)
+    [IsOpenImmersion j] : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism j :=
+  Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion j
     (isKoszulRegularImmersion_of_isOpenImmersion j)
 
 /-- The restriction of a local complete intersection morphism to an open of its source lying over
@@ -206,14 +206,14 @@ an open of its target is a local complete intersection morphism: the restriction
 the inclusion of the open of the target is the inclusion of the open of the source composed with
 the morphism, which is Koszul by Stacks 069J and Stacks 069L, and Stacks 069M cancels the smooth
 inclusion. -/
-theorem isLocalCompleteIntersectionMorphism_resLE {X S : Scheme.{u}} (f : X ⟶ S)
-    (hf : IsLocalCompleteIntersectionMorphism f) (V : S.Opens) (U : X.Opens)
-    (hUV : U ≤ f ⁻¹ᵁ V) : IsLocalCompleteIntersectionMorphism (f.resLE V U hUV) :=
-  isLocalCompleteIntersectionMorphism_of_comp_of_smooth (f.resLE V U hUV) V.ι
+theorem _root_.Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_resLE {X S : Scheme.{u}} (f : X ⟶ S)
+    (hf : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f) (V : S.Opens) (U : X.Opens)
+    (hUV : U ≤ f ⁻¹ᵁ V) : Stacks.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (f.resLE V U hUV) :=
+  Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_comp_of_smooth (f.resLE V U hUV) V.ι
     (by
       rw [Scheme.Hom.resLE_comp_ι f hUV]
-      exact isLocalCompleteIntersectionMorphism_comp U.ι f
-        (isLocalCompleteIntersectionMorphism_of_isOpenImmersion U.ι) hf)
+      exact Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp U.ι f
+        (Stacks.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isOpenImmersion U.ι) hf)
 
 end AlgebraicGeometry
 

@@ -108,16 +108,18 @@ particular a closed subspace.
 * [Stacks Project, Tag 05ZK](https://stacks.math.columbia.edu/tag/05ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' W' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {W : Subfunctor W'.obj}
     {p : Z' ⟶ X} {q : W' ⟶ Y}
 
@@ -255,3 +257,4 @@ noncomputable def universalThickeningConormalMap (g : X ⟶ Y) (f : Z.toFunctor 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

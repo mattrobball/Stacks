@@ -87,9 +87,9 @@ whole lemma (`AlgebraicGeometry.Space.RelativeProjSituation.tag0D2Z`).  At the p
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -247,11 +247,11 @@ theorem map_mul_of_pullbackUnit
     (e : ∀ n : ℤ, (pullbackFunctor g).obj (A.piece n) ⟶ B.piece n) (i k : ℤ)
     (h : ∀ (V : Opens Y₂.carrier) (a : (A.piece i).val.obj (op V))
       (b : (A.piece k).val.obj (op V)),
-      (e (i + k)).val.app (op ((opensMap g).obj V))
+      (e (i + k)).val.app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V))
           (pullbackUnit g (A.piece (i + k)) (op V) ((A.mul i k).app (op V) a b)) =
-        (B.mul i k).app (op ((opensMap g).obj V))
-          ((e i).val.app (op ((opensMap g).obj V)) (pullbackUnit g (A.piece i) (op V) a))
-          ((e k).val.app (op ((opensMap g).obj V)) (pullbackUnit g (A.piece k) (op V) b)))
+        (B.mul i k).app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V))
+          ((e i).val.app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V)) (pullbackUnit g (A.piece i) (op V) a))
+          ((e k).val.app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V)) (pullbackUnit g (A.piece k) (op V) b)))
     (U : (Opens Y₁.carrier)ᵒᵖ) (x : ((pullbackGradedAlgebra g A).piece i).val.obj U)
     (y : ((pullbackGradedAlgebra g A).piece k).val.obj U) :
     (e (i + k)).val.app U (((pullbackGradedAlgebra g A).mul i k).app U x y) =
@@ -260,12 +260,12 @@ theorem map_mul_of_pullbackUnit
   refine pullbackBilinear_ext g
     (bilinPostcomp ((pullbackGradedAlgebra g A).mul i k) (e (i + k)))
     (((B.mul i k).compLeft (e i).val).compRight (e k).val) (fun V a b => ?_) U x y
-  change (e (i + k)).val.app (op ((opensMap g).obj V))
-      (((pullbackGradedAlgebra g A).mul i k).app (op ((opensMap g).obj V))
+  change (e (i + k)).val.app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V))
+      (((pullbackGradedAlgebra g A).mul i k).app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V))
         (pullbackUnit g (A.piece i) (op V) a) (pullbackUnit g (A.piece k) (op V) b)) =
-    (B.mul i k).app (op ((opensMap g).obj V))
-      ((e i).val.app (op ((opensMap g).obj V)) (pullbackUnit g (A.piece i) (op V) a))
-      ((e k).val.app (op ((opensMap g).obj V)) (pullbackUnit g (A.piece k) (op V) b))
+    (B.mul i k).app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V))
+      ((e i).val.app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V)) (pullbackUnit g (A.piece i) (op V) a))
+      ((e k).val.app (op ((RingedSpaceModuleAdjunction.opensMap g).obj V)) (pullbackUnit g (A.piece k) (op V) b))
   rw [pullbackGradedAlgebra_mul_pullbackUnit]
   exact h V a b
 
@@ -537,12 +537,12 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {Y Proj : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Proj ⟶ Y}
-    (d : RelativeProjPoints B S hS π) {X : BigFppfOver B S hS} {f : yoneda.obj X ⟶ Y}
-    {L : ((BigFppfOver.toScheme B S hS).obj X).Modules}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {Y Proj : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {π : Proj ⟶ Y}
+    (d : Stacks.AlgebraicGeometry.Space.RelativeProjPoints B S hS π) {X : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {f : yoneda.obj X ⟶ Y}
+    {L : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X).Modules}
     [Stacks.Ample.IsInvertibleModule _ L]
-    (ψ : Twisting (𝟙 ((BigFppfOver.toScheme B S hS).obj X)) (situationAlgebra (d.algebra X f)) 1 L)
+    (ψ : Twisting (𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X)) (situationAlgebra (d.algebra X f)) 1 L)
 
 /-- **The last sentence of clause (3) of [Stacks, Tag 0D2Z]: `θ'` is the pullback of `θ`**, for
 the squares in which `Y' ⟶ Y` is the scheme point `f : X ⟶ Y`.  Consider the square with
@@ -559,14 +559,14 @@ point `f` the twists `𝒪(d)` of `Proj_Y(𝒜)` are those of `Proj_X(f^*𝒜)`,
 @[stacks 0D2Z "variant: clause (3), last sentence, for the squares in which \
 Y' -> Y is the scheme point f : X -> Y; the tag is \
 AlgebraicGeometry.Space.RelativeProjSituation.tag0D2Z"]
-theorem invertibleTheta_baseChange {X' : BigFppfOver B S hS} (g' : X' ⟶ X) :
-    (toGradedPowerMap (ψ.pullback ((BigFppfOver.toScheme B S hS).map g'))).theta =
-      (thetaSourceIso ψ ((BigFppfOver.toScheme B S hS).map g')).inv ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjPoints.invertibleTheta_baseChange {X' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g' : X' ⟶ X) :
+    (toGradedPowerMap (ψ.pullback ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g'))).theta =
+      (thetaSourceIso ψ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g')).inv ≫
         pullbackGradedAlgebraMap
-          (coveringOpenPullback ψ ((BigFppfOver.toScheme B S hS).map g')).toLRSHom.toShHom
+          (coveringOpenPullback ψ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g')).toLRSHom.toShHom
           (toGradedPowerMap ψ).theta ≫
-        (thetaTargetIso ψ ((BigFppfOver.toScheme B S hS).map g')).hom :=
-  theta_pullback ψ ((BigFppfOver.toScheme B S hS).map g')
+        (thetaTargetIso ψ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g')).hom :=
+  theta_pullback ψ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g')
 
 end AlgebraicGeometry.Space.RelativeProjPoints
 

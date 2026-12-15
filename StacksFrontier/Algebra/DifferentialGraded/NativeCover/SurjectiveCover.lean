@@ -30,6 +30,7 @@ shifts of `A`.
 * [The Stacks Project, Tag 09KN](https://stacks.math.columbia.edu/tag/09KN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DifferentialGraded.NativeCover
@@ -624,3 +625,4 @@ alias exists_surjective_cover := DifferentialGraded.NativeCover.exists_surjectiv
 end DifferentialGraded.NativeCover
 
 end
+end Stacks

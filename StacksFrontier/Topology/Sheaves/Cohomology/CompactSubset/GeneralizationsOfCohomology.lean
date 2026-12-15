@@ -260,7 +260,7 @@ theorem surjective_subsetSectionsMap_of_isStableCompact (F : X.Sheaf C) {K : Set
   have htop := isStableCompact_image_of_isCompact hK (V := ⊤)
     (by rw [Opens.coe_top]; exact isCompact_univ)
   obtain ⟨O, h, s, hs⟩ := exists_ambientSection_eq_of_isStableCompact F K htop σ
-  have hKO : K ⊆ (O : Set X) := fun w hw ↦ h (show (⟨w, hw⟩ : TopCat.of K) ∈ ⊤ from trivial)
+  have hKO : K ⊆ (O : Set X) := fun w hw ↦ h (show (⟨w, hw⟩ : TopCat.of K) ∈ ⊤ from _root_.trivial)
   exact ⟨colimit.ι (neighborhoodSections F K) (op (⟨O, hKO⟩ : OpenNhdsSet K)) s,
     (subsetSectionsMap_ι F K (op (⟨O, hKO⟩ : OpenNhdsSet K)) s).trans hs⟩
 
@@ -285,7 +285,7 @@ theorem surjective_restriction_pullback_of_isFlasque (I : X.Sheaf AddCommGrpCat.
     exists_ambientSection_eq_of_isStableCompact I K (isStableCompact_image_of_isCompact hK hV) σ
   obtain ⟨s', hs'⟩ := (AddCommGrpCat.epi_iff_surjective _).1
     (TopCat.Presheaf.IsFlasque.epi (F := I.presheaf) (homOfLE (le_top : O ≤ ⊤)).op) s
-  have htop : V₀ ≤ (Opens.map (Stacks.subsetInclusion X K)).obj ⊤ := fun _ _ ↦ trivial
+  have htop : V₀ ≤ (Opens.map (Stacks.subsetInclusion X K)).obj ⊤ := fun _ _ ↦ _root_.trivial
   refine ⟨ambientSection (Stacks.subsetInclusion X K) I htop s', ?_⟩
   refine TopCat.Presheaf.section_ext ((TopCat.Sheaf.pullback AddCommGrpCat.{u}
     (Stacks.subsetInclusion X K)).obj I) V _ _ fun z hz ↦ ?_
@@ -295,7 +295,7 @@ theorem surjective_restriction_pullback_of_isFlasque (I : X.Sheaf AddCommGrpCat.
   have h2 := germ_ambientSection (Stacks.subsetInclusion X K) I htop z (hVV₀ hz) s'
   have h3 := germ_ambientSection (Stacks.subsetInclusion X K) I hO z hz s
   have key : I.presheaf.germ O (Stacks.subsetInclusion X K z) (hO hz) s =
-      I.presheaf.germ (⊤ : Opens X) (Stacks.subsetInclusion X K z) trivial s' := by
+      I.presheaf.germ (⊤ : Opens X) (Stacks.subsetInclusion X K z) _root_.trivial s' := by
     rw [← hs']
     exact I.presheaf.germ_res_apply (homOfLE (le_top : O ≤ ⊤)) _ (hO hz) s'
   rw [h1, h2, ← hs, h3]
@@ -306,7 +306,7 @@ quasi-compact, generalization-stable subset of a spectral space vanishes. -/
 theorem isZero_cohomologyPresheaf_pullback_of_isFlasque_of_isStableCompact
     (I : X.Sheaf AddCommGrpCat.{u})
     [TopCat.Sheaf.IsFlasque I] {K : Set X} (hK : SpectralSubset.IsStableCompact K)
-    [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of K)) AddCommGrpCat.{u})]
+    [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of K)) AddCommGrpCat.{u})]
     (p : ℕ) (hp : 0 < p) :
     IsZero ((((TopCat.Sheaf.pullback AddCommGrpCat.{u}
       (Stacks.subsetInclusion X K)).obj I).cohomologyPresheaf p).obj (op ⊤)) := by
@@ -337,7 +337,7 @@ quasi-compact, generalization-stable subset of a spectral space vanishes. -/
 theorem isZero_cohomologyPresheaf_pullback_of_injective_of_isStableCompact
     (I : X.Sheaf AddCommGrpCat.{u})
     [Injective I] {K : Set X} (hK : SpectralSubset.IsStableCompact K)
-    [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of K)) AddCommGrpCat.{u})]
+    [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of K)) AddCommGrpCat.{u})]
     (p : ℕ) (hp : 0 < p) :
     IsZero ((((TopCat.Sheaf.pullback AddCommGrpCat.{u}
       (Stacks.subsetInclusion X K)).obj I).cohomologyPresheaf p).obj (op ⊤)) :=
@@ -351,14 +351,14 @@ end Vanishing
 section Main
 
 variable {X : TopCat.{u}} [SpectralSpace X] (K : Set X)
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology (TopCat.of K)) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of K)) AddCommGrpCat.{u})]
 
 /-- Along a quasi-compact subset stable under generalization the comparison map of
 [Stacks, Tag 09V3] is an isomorphism in degree zero. -/
 theorem isIso_cohomologyOfClosedMap_zero_of_isStableCompact
     (hK : SpectralSubset.IsStableCompact K)
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     IsIso (cohomologyOfClosedMap K F 0) := by
   have hκ : Function.Bijective
       (HasColimit.isoOfNatIso (openNeighborhoodCohomologyZeroIso K F)).hom :=
@@ -376,12 +376,12 @@ theorem isIso_cohomologyOfClosedMap_zero_of_isStableCompact
     exact ⟨c, hρ.1 ((extSectionsAddEquiv_cohomologyOfClosedMap_zero K F c).trans
       ((congrArg _ hc).trans hw))⟩
 
-omit [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] in
+omit [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] in
 /-- The positive-degree `Ext`-groups out of the free abelian sheaf on `K` into the restriction of
 an injective abelian sheaf vanish, on elements. -/
 theorem ext_eq_zero_of_injective_restriction_of_isStableCompact
     (hK : SpectralSubset.IsStableCompact K)
-    (I : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) [Injective I]
+    (I : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) [Injective I]
     (p : ℕ) (hp : 0 < p)
     (y : Ext.{u} ((freeYoneda (Opens.grothendieckTopology (TopCat.of K))).obj ⊤)
       ((restrictionFunctor X K).obj I) p) :
@@ -391,9 +391,9 @@ theorem ext_eq_zero_of_injective_restriction_of_isStableCompact
     (isZero_cohomologyPresheaf_pullback_of_injective_of_isStableCompact I hK p hp)).elim y 0
 
 variable (hK : SpectralSubset.IsStableCompact K) (p : ℕ)
-  (ih : ∀ G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
+  (ih : ∀ G : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
     Function.Bijective (cohomologyOfClosedMap K G p))
-  (S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
+  (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
   (hS : S.ShortExact) (hinj : Injective S.X₂)
 
 include hK ih hS hinj in
@@ -422,7 +422,7 @@ theorem surjective_cohomologyOfClosedMap_succ_of_isStableCompact :
 subset stable under generalization. -/
 theorem bijective_cohomologyOfClosedMap_of_isStableCompact
     (hK : SpectralSubset.IsStableCompact K) (p : ℕ) :
-    ∀ F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
+    ∀ F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u},
       Function.Bijective (cohomologyOfClosedMap K F p) := by
   induction p with
   | zero =>
@@ -432,7 +432,7 @@ theorem bijective_cohomologyOfClosedMap_of_isStableCompact
   | succ p ih =>
     intro F
     obtain ⟨S, hS, hinjF, rfl⟩ :
-        ∃ (S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
+        ∃ (S : ShortComplex (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))
           (_ : S.ShortExact) (_ : Injective S.X₂), S.X₁ = F :=
       ⟨ShortComplex.mk (Injective.ι F) (cokernel.π (Injective.ι F))
           (cokernel.condition (Injective.ι F)),
@@ -445,7 +445,7 @@ theorem bijective_cohomologyOfClosedMap_of_isStableCompact
 quasi-compact subset stable under generalization. -/
 theorem isIso_cohomologyOfClosedMap_of_isStableCompact
     (hK : SpectralSubset.IsStableCompact K)
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     IsIso (cohomologyOfClosedMap K F p) :=
   (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_cohomologyOfClosedMap_of_isStableCompact K hK p F)
@@ -499,13 +499,13 @@ theorem initial_compactOpenNhdsFunctor {E : Set X} (hE : IsCompact E) :
         fun x hx ↦ U.property.2.2 ⟨x, hx, specializes_refl x⟩⟩,
       ⟨ObjectProperty.homMk (homOfLE hU)⟩⟩
 
-variable (E : Set X) [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-  [HasExt.{u} (Sheaf (Opens.grothendieckTopology
+variable (E : Set X) [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
+  [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology
     (TopCat.of (SpectralSubset.generalizationsOf E))) AddCommGrpCat.{u})]
 
 /-- The diagram `U ↦ H^p(U, F)` over the quasi-compact open neighbourhoods of `E`. -/
 abbrev compactNeighborhoodCohomology
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     (SpectralSubset.CompactOpenNeighborhood E)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   (compactOpenNhdsFunctor E).op ⋙
     openNeighborhoodCohomology (SpectralSubset.generalizationsOf E) F p
@@ -516,7 +516,7 @@ the set of points specializing to a point of `E`. It is the comparison map of
 [Stacks, Tag 09V3] precomposed with the passage from the colimit over the quasi-compact open
 neighbourhoods of `E` to the colimit over all open neighbourhoods of that set. -/
 def cohomologyOfGeneralizationsMap
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     colimit (compactNeighborhoodCohomology E F p) ⟶
       (((restrictionFunctor X (SpectralSubset.generalizationsOf E)).obj
         F).cohomologyPresheaf p).obj (op ⊤) :=
@@ -533,7 +533,7 @@ of `E`. Then for every `p` the canonical map
 is an isomorphism. -/
 @[stacks 0A3D "cohomology_of_neighbourhoods"]
 theorem isIso_cohomologyOfGeneralizationsMap (hE : IsCompact E)
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (p : ℕ) :
     IsIso (cohomologyOfGeneralizationsMap E F p) := by
   have : (compactOpenNhdsFunctor E).Initial := initial_compactOpenNhdsFunctor hE
   have := isIso_cohomologyOfClosedMap_of_isStableCompact

@@ -104,10 +104,10 @@ with the sections map of the restricted comparison: the transition of
 theorem ofChartIso_restrictLocal_chartAdjunct_apply (i j : ι) {V V' : S.Opens}
     (hV : V ≤ chartOverlap f i j) (hV' : V' ≤ V)
     (s : ToType ((ofChartIso f mod β hcoc).glued.val.obj (op V'))) :
-    localAppFun (restrictLocal (ofChartIsoHom f mod i j (β i j)).hom hV) V' hV'
+    AlgebraicGeometry.localAppFun (AlgebraicGeometry.restrictLocal (ofChartIsoHom f mod i j (β i j)).hom hV) V' hV'
         (((ofChartIso f mod β hcoc).chartAdjunct i).app V' s) =
       ((ofChartIso f mod β hcoc).chartAdjunct j).app V' s :=
-  (localAppFun_restrictLocal_le (ofChartIsoHom f mod i j (β i j)).hom hV hV' _).symm.trans
+  (AlgebraicGeometry.localAppFun_restrictLocal_le (ofChartIsoHom f mod i j (β i j)).hom hV hV' _).symm.trans
     ((ofChartIso f mod β hcoc).trans_chartAdjunct i j
       ((hV'.trans hV).trans inf_le_left) ((hV'.trans hV).trans inf_le_right) s)
 
@@ -127,10 +127,10 @@ family of sections maps, so the two statements carry the same information, and t
 theorem ofChartIso_restrictFunctor_map_chartAdjunct (i j : ι) {V : S.Opens}
     (hV : V ≤ chartOverlap f i j) :
     (Scheme.Modules.restrictFunctor V.ι).map ((ofChartIso f mod β hcoc).chartAdjunct i) ≫
-        restrictLocal (ofChartIsoHom f mod i j (β i j)).hom hV =
+        AlgebraicGeometry.restrictLocal (ofChartIsoHom f mod i j (β i j)).hom hV =
       (Scheme.Modules.restrictFunctor V.ι).map ((ofChartIso f mod β hcoc).chartAdjunct j) :=
-  restrictFunctor_map_comp_eq _ _ _ fun _V' hV' =>
-    app_comp_localApp hV' _ _ _
+  AlgebraicGeometry.restrictFunctor_map_comp_eq _ _ _ fun _V' hV' =>
+    AlgebraicGeometry.app_comp_localApp hV' _ _ _
       (ofChartIso_restrictLocal_chartAdjunct_apply f mod β hcoc i j hV hV')
 
 end ModulesGlueData

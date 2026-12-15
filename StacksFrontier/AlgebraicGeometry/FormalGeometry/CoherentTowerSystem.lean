@@ -81,7 +81,7 @@ public structure ModuleSystem (i : ∀ n : ℕ, Xn n ⟶ Xn (n + 1)) where
   /-- The sheaf of modules on the `n`-th member of the tower. -/
   obj (n : ℕ) : (Xn n).Modules
   /-- Every term is coherent. -/
-  isCoherent (n : ℕ) : _root_.SheafOfModules.IsCoherent.{u} (obj n)
+  isCoherent (n : ℕ) : Root.SheafOfModules.IsCoherent.{u} (obj n)
   /-- The transition isomorphism `φₙ : iₙ^* ℱₙ₊₁ ≅ ℱₙ`. -/
   transitionIso (n : ℕ) : (Scheme.Modules.pullback (i n)).obj (obj (n + 1)) ≅ obj n
 
@@ -157,7 +157,7 @@ public def restriction [∀ n : ℕ, IsLocallyNoetherian (Xn n)]
     AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf ⥤ ModuleSystem i where
   obj F :=
     { obj := fun n => (Scheme.Modules.pullback (k n)).obj F.obj
-      isCoherent := fun n => isCoherent_pullback (k n) F.obj
+      isCoherent := fun n => AlgebraicGeometry.isCoherent_pullback (k n) F.obj
       transitionIso := fun n => (restrictionNatIso i k hk n).app F.obj }
   map φ :=
     { app := fun n => (Scheme.Modules.pullback (k n)).map φ.hom

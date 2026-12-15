@@ -86,7 +86,7 @@ instance mono_submoduleι_toSheafOfModules {M : X.Modules} (N : M.Submodule) :
 /-- The inclusion of a smaller submodule subsheaf into a larger one, followed by the inclusion of
 the larger one, is the inclusion of the smaller one. -/
 theorem homOfLE_comp_ι {M : X.Modules} {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
-    (SheafOfModules.Submodule.homOfLE hle :
+    (Root.SheafOfModules.Submodule.homOfLE hle :
           (N₁.toSheafOfModules : X.Modules) ⟶ N₂.toSheafOfModules) ≫ N₂.ι = N₁.ι := by
   ext W z
   rfl
@@ -94,12 +94,12 @@ theorem homOfLE_comp_ι {M : X.Modules} {N₁ N₂ : M.Submodule} (hle : N₁ �
 /-- The inclusion `F_n ⟶ F` of the sections annihilated by `Iⁿ`. -/
 noncomputable abbrev annihilatorι (I : X.IdealSheafData) (F : X.Modules) (n : ℕ) :
     annihilatorModule I F n ⟶ F :=
-  (idealPowerAnnihilator I.unitSubmodule F n).ι
+  (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).ι
 
 /-- The inclusion `F_n ⟶ F` is a monomorphism. -/
 instance mono_annihilatorι (I : X.IdealSheafData) (F : X.Modules) (n : ℕ) :
     Mono (annihilatorι I F n) :=
-  mono_submoduleι_toSheafOfModules (M := F) (idealPowerAnnihilator I.unitSubmodule F n)
+  mono_submoduleι_toSheafOfModules (M := F) (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n)
 
 /-- The inclusion `F_n ⟶ F` sends a section of `F_n` to the underlying section of `F`. -/
 theorem annihilatorι_app (I : X.IdealSheafData) (F : X.Modules) (n : ℕ) (W : X.Opens)
@@ -110,7 +110,7 @@ theorem annihilatorι_app (I : X.IdealSheafData) (F : X.Modules) (n : ℕ) (W : 
 `I^m`. -/
 noncomputable abbrev annihilatorLE (I : X.IdealSheafData) (F : X.Modules) {n m : ℕ}
     (h : n ≤ m) : annihilatorModule I F n ⟶ annihilatorModule I F m :=
-  SheafOfModules.Submodule.homOfLE (idealPowerAnnihilator_monotone I.unitSubmodule F h)
+  Root.SheafOfModules.Submodule.homOfLE (idealPowerAnnihilator_monotone (Scheme.IdealSheafData.unitSubmodule I) F h)
 
 /-- For `n ≤ m`, the inclusion `F_n ⟶ F_m` followed by `F_m ⟶ F` is the inclusion `F_n ⟶ F`. -/
 theorem annihilatorLE_comp_annihilatorι (I : X.IdealSheafData) (F : X.Modules) {n m : ℕ}
@@ -172,7 +172,7 @@ theorem exact_annihilatorι_app (I : X.IdealSheafData) (F : X.Modules) (n : ℕ)
 theorem quotientπ_app_eq_zero_iff (I : X.IdealSheafData) (F : X.Modules) (n : ℕ)
     {W : X.Opens} (y : Γ(F, W)) :
     (quotientπ I F n).app W y = 0 ↔
-      y ∈ (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op W) := by
+      y ∈ (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op W) := by
   refine ⟨fun hy ↦ ?_, fun hy ↦ (exact_annihilatorι_app I F n W y).mpr
     ⟨annihilatorMk I F n y hy, rfl⟩⟩
   obtain ⟨z, rfl⟩ := (exact_annihilatorι_app I F n W y).mp hy
@@ -181,7 +181,7 @@ theorem quotientπ_app_eq_zero_iff (I : X.IdealSheafData) (F : X.Modules) (n : �
 /-- A section of `F` whose image in `F / F_n` vanishes is annihilated by `Iⁿ`. -/
 theorem mem_annihilator_of_quotientπ_app_eq_zero (I : X.IdealSheafData) (F : X.Modules) (n : ℕ)
     {W : X.Opens} (y : Γ(F, W)) (hy : (quotientπ I F n).app W y = 0) :
-    y ∈ (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op W) :=
+    y ∈ (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op W) :=
   (quotientπ_app_eq_zero_iff I F n y).mp hy
 
 /-! ### Away from the support of `I` -/
@@ -190,14 +190,14 @@ theorem mem_annihilator_of_quotientπ_app_eq_zero (I : X.IdealSheafData) (F : X.
 subsheaf `Iⁿ` is the whole structure sheaf, so a section annihilated by it is zero. -/
 theorem eq_zero_of_mem_annihilator_of_le_compl_support (I : X.IdealSheafData) (F : X.Modules)
     (n : ℕ) {W : X.Opens} (hW : W ≤ (I.support.compl : X.Opens)) (s : Γ(F, W))
-    (hs : s ∈ (idealPowerAnnihilator I.unitSubmodule F n).toSubmodule.obj (op W)) :
+    (hs : s ∈ (idealPowerAnnihilator (Scheme.IdealSheafData.unitSubmodule I) F n).toSubmodule.obj (op W)) :
     s = 0 := by
-  have htop : (AlgebraicGeometry.idealPower I.unitSubmodule n).toSubmodule.obj (op W) = ⊤ := by
+  have htop : (AlgebraicGeometry.idealPower (Scheme.IdealSheafData.unitSubmodule I) n).toSubmodule.obj (op W) = ⊤ := by
     rw [idealPower_unitSubmodule I n]
     exact idealPowerMultiple_obj_eq_top_of_disjoint_support I n (structureModule X)
       (W := (I.support.compl : X.Opens)) disjoint_compl_left hW
   have h1 : (1 : Γ(X, W)) ∈
-      (AlgebraicGeometry.idealPower I.unitSubmodule n).toSubmodule.obj (op W) := by
+      (AlgebraicGeometry.idealPower (Scheme.IdealSheafData.unitSubmodule I) n).toSubmodule.obj (op W) := by
     rw [htop]
     trivial
   have h := hs (op W) (𝟙 (op W)) 1 h1

@@ -35,9 +35,10 @@ discharged.
   sheaf to its canonical descent datum along a morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v u' v'
 
@@ -64,6 +65,7 @@ public noncomputable def smallEtaleSheafDescentFunctorGeneral
 end AlgebraicGeometry
 
 namespace CategoryTheory.Pseudofunctor.DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.DescentData
 
 end CategoryTheory.Pseudofunctor.DescentData
 
@@ -72,3 +74,4 @@ namespace AlgebraicGeometry
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -99,13 +99,15 @@ along `CategoryTheory.Presheaf.isSheaf_of_isSheaf_comp`.
 * [Stacks Project, Tag 086K](https://stacks.math.columbia.edu/tag/086K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Étale-local surjectivity of an atlas -/
 
@@ -113,33 +115,33 @@ namespace AlgebraicGeometry.Space
 sites whose morphism of schemes is surjective and étale generates a covering sieve of the chosen
 étale topology. -/
 theorem generate_singleton_mem_etaleTopology (B : BigFppfSite.{u}) {X Y : B.Schemes}
-    (g : Y ⟶ X) (hs : Surjective (B.inclusion.map g)) (he : Etale (B.inclusion.map g)) :
+    (g : Y ⟶ X) (hs : AlgebraicGeometry.Surjective (B.inclusion.map g)) (he : AlgebraicGeometry.Etale (B.inclusion.map g)) :
     Sieve.generate (Presieve.singleton g) ∈ etaleTopology B X := by
   have hEt : Presieve.singleton (B.inclusion.map g) ∈
-      Scheme.etalePrecoverage (B.inclusion.obj X) := by
-    have : Surjective (B.inclusion.map g) := hs
-    exact (Scheme.singleton_mem_precoverage_iff (@Etale.{u} : MorphismProperty Scheme.{u})
-      (B.inclusion.map g)).2 ⟨Scheme.Hom.surjective (B.inclusion.map g), he⟩
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj X) := by
+    have : AlgebraicGeometry.Surjective (B.inclusion.map g) := hs
+    exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (B.inclusion.map g)).2 ⟨AlgebraicGeometry.Scheme.Hom.surjective (B.inclusion.map g), he⟩
   have hE : IsEtaleCovering (⟨X, PreZeroHypercover.singleton g⟩ : Covering B.Schemes) := by
     change ((PreZeroHypercover.singleton g).map B.inclusion).presieve₀ ∈
-      Scheme.etalePrecoverage (B.inclusion.obj X)
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj X)
     rw [PreZeroHypercover.presieve₀_map, PreZeroHypercover.presieve₀_singleton,
       Presieve.map_singleton]
     exact hEt
   obtain ⟨E', hE', hX, hComb⟩ := etaleCovering_has_representative B _ hE
   have hpre : (PreZeroHypercover.singleton g).presieve₀ ∈ etalePrecoverage B X := by
     cases hX
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E'.2, rfl, hE'⟩
   simpa only [PreZeroHypercover.presieve₀_singleton] using
     Precoverage.generate_mem_toGrothendieck hpre
 
 /-- A morphism of the big fppf category over `S` whose morphism of schemes is surjective and
 étale admits a section on every arrow of a covering sieve of the chosen étale topology. -/
-theorem exists_etaleCover_lift_of_surjective_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_etaleCover_lift_of_surjective_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {P T : BigFppfOver B S hS} (q : P ⟶ T)
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (he : Etale ((BigFppfOver.toScheme B S hS).map q)) :
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q)) :
     ∃ Z : Sieve T, Z ∈ (etaleTopology B).over (B.obj hS) T ∧
       ∀ ⦃W : BigFppfOver B S hS⦄ (k : W ⟶ T), Z k → ∃ a : W ⟶ P, a ≫ q = k := by
   have hbase : Sieve.generate (Presieve.singleton ((BigFppfOver.forget B S hS).map q)) ∈
@@ -167,12 +169,12 @@ represented presheaf on the big fppf category over `S` which is surjective and �
 representable base change is locally surjective for the chosen étale topology: every section of
 the target lifts, on a covering sieve of the étale topology, to a point of the representing
 object. -/
-theorem isLocallySurjective_etaleTopology_of_presheaf (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isLocallySurjective_etaleTopology_of_presheaf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : BigFppfOver B S hS}
     (g : yoneda.obj U ⟶ Y)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g) :
     Presheaf.IsLocallySurjective ((etaleTopology B).over (B.obj hS)) g := by
   refine ⟨fun {T} ξ ↦ ?_⟩
@@ -237,15 +239,15 @@ weaker than the source it names. (For the same reason `hasCoproducts_quasicohere
 which assumes as a hypothesis a clause of Stacks 03M1 that its own source proves, does not carry
 `@[stacks 08F3]`.) -/
 theorem isAlgebraicSpace_of_isSheaf_etale_of_isLocallySurjective_quotientMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf ((etaleTopology B).over (B.obj hS)) F)
     (hdiag : yoneda.relativelyRepresentable (diag F))
     (hatlas : ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f)
     (hquot : ∀ {R U : BigFppfOver B S hS} (s t : R ⟶ U),
       IsEtaleEquivalenceRelation (relation B S hS s t) →
@@ -262,10 +264,10 @@ theorem isAlgebraicSpace_of_isSheaf_etale_of_isLocallySurjective_quotientMap
   set target : R ⟶ U := yoneda.preimage (hrep.fst f) with htgt
   have hpull : IsPullback (yoneda.map target) (yoneda.map source) f f := by
     simpa only [htgt, Functor.map_preimage] using hrep.isPullback f
-  have hEtaleTarget : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hEtaleTarget : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) target :=
     hetale.property f (yoneda.map source) target hpull.flip
-  have hEtaleSource : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hEtaleSource : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) source :=
     hetale.property f (yoneda.map target) source hpull
   have htargetJ : (relation B S hS source target).target =
@@ -278,9 +280,9 @@ theorem isAlgebraicSpace_of_isSheaf_etale_of_isLocallySurjective_quotientMap
       (relation B S hS source target).source := by
     rw [htargetJ, hsourceJ]
     exact isEquivalenceRelation_of_isPullback B S hS f target source hpull
-  have : Etale (relation B S hS source target).source.left := by
+  have : AlgebraicGeometry.Etale (relation B S hS source target).source.left := by
     rw [hsourceJ]; exact hEtaleSource
-  have : Etale (relation B S hS source target).target.left := by
+  have : AlgebraicGeometry.Etale (relation B S hS source target).target.left := by
     rw [htargetJ]; exact hEtaleTarget
   have hjEt : IsEtaleEquivalenceRelation (relation B S hS source target) := ⟨⟩
   -- The fppf quotient sheaf of the relation, and its canonical map.
@@ -406,15 +408,15 @@ representability of `AlgebraicGeometry.Space.quotientMap`, and then only to reac
 asks for directly; that sharper form is the one to use. Neither form carries `@[stacks 076M]`:
 both are weaker than the source, which proves the result outright. -/
 theorem isAlgebraicSpace_of_isSheaf_etale_of_isAlgebraicSpace_quotientSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf ((etaleTopology B).over (B.obj hS)) F)
     (hdiag : yoneda.relativelyRepresentable (diag F))
     (hatlas : ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f)
     (hquot : ∀ {R U : BigFppfOver B S hS} (s t : R ⟶ U),
       IsEtaleEquivalenceRelation (relation B S hS s t) →
@@ -433,3 +435,4 @@ theorem isAlgebraicSpace_of_isSheaf_etale_of_isAlgebraicSpace_quotientSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

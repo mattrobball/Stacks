@@ -42,9 +42,10 @@ by `inferInstanceAs` at the unfolded spelling.
 * [Stacks Project, Tag 079U](https://stacks.math.columbia.edu/tag/079U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-! ### Exactness at a canonically descended commutation with the shift
 
@@ -56,6 +57,7 @@ structure that `CategoryTheory.Functor.CommShift₂.ofLocalization` produces. -/
 namespace CategoryTheory
 
 namespace Functor.CommShift
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.CommShift
 
 variable {A₀ B₀ : Type*} [Category* A₀] [Category* B₀] {M : Type*} [AddMonoid M]
   [HasShift A₀ M] [HasShift B₀ M] {G G' : A₀ ⥤ B₀} [G.CommShift M]
@@ -75,6 +77,7 @@ theorem natTrans_commShift_ofConj (α : G ≅ G')
 end Functor.CommShift
 
 namespace Localization
+open scoped _root_.CategoryTheory.Localization
 
 section WhiskerLeft
 
@@ -89,7 +92,7 @@ theorem natTrans_commShift_of_whiskerLeft (L : C ⥤ D) (W : MorphismProperty C)
     (τ : P ⟶ Q) (h : NatTrans.CommShift (Functor.whiskerLeft L τ) M) :
     NatTrans.CommShift τ M := by
   have := h
-  refine ⟨fun n => natTrans_ext L W fun X => ?_⟩
+  refine ⟨fun n => Localization.natTrans_ext L W fun X => ?_⟩
   have hw := NatTrans.shift_app_comm (Functor.whiskerLeft L τ) n X
   have hnat := τ.naturality ((L.commShiftIso n).hom.app X)
   dsimp at hw hnat ⊢
@@ -114,22 +117,22 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E] [HasShift C �
 the commutations with the shift that they inherit from the lifting data. -/
 theorem isTriangulated_of_lifting (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
     [L.CommShift ℤ] (G₀ : C ⥤ E) [G₀.CommShift ℤ] (P Q : D ⥤ E) [P.CommShift ℤ]
-    [P.IsTriangulated] [Lifting L W G₀ Q] (eP : L ⋙ P ≅ G₀)
+    [P.IsTriangulated] [Localization.Lifting L W G₀ Q] (eP : L ⋙ P ≅ G₀)
     (hP : NatTrans.CommShift eP.hom ℤ) :
     letI := Functor.commShiftOfLocalization L W ℤ G₀ Q
     Q.IsTriangulated := by
   let := Functor.commShiftOfLocalization L W ℤ G₀ Q
   have := hP
-  let : Lifting L W G₀ P := ⟨eP⟩
-  have : NatTrans.CommShift (liftNatIso L W G₀ G₀ P Q (Iso.refl G₀)).hom ℤ := by
+  let : Localization.Lifting L W G₀ P := ⟨eP⟩
+  have : NatTrans.CommShift (Localization.liftNatIso L W G₀ G₀ P Q (Iso.refl G₀)).hom ℤ := by
     refine natTrans_commShift_of_whiskerLeft L W _ ?_
-    have heq : Functor.whiskerLeft L (liftNatIso L W G₀ G₀ P Q (Iso.refl G₀)).hom =
-        (Lifting.iso L W G₀ P).hom ≫ (Lifting.iso L W G₀ Q).inv := by
+    have heq : Functor.whiskerLeft L (Localization.liftNatIso L W G₀ G₀ P Q (Iso.refl G₀)).hom =
+        (Localization.Lifting.iso L W G₀ P).hom ≫ (Localization.Lifting.iso L W G₀ Q).inv := by
       ext X
       simp
     rw [heq]
     infer_instance
-  exact Functor.isTriangulated_of_iso (liftNatIso L W G₀ G₀ P Q (Iso.refl G₀))
+  exact Functor.isTriangulated_of_iso (Localization.liftNatIso L W G₀ G₀ P Q (Iso.refl G₀))
 
 end Triangulated
 
@@ -140,7 +143,7 @@ variable {C₁ C₂ D₁ D₂ E : Type*} [Category* C₁] [Category* C₂] [Cate
   (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
   [L₁.IsLocalization W₁] [L₂.IsLocalization W₂]
   [W₁.ContainsIdentities] [W₂.ContainsIdentities] [L₂.CommShift M]
-  (G : C₁ ⥤ C₂ ⥤ E) (G' : D₁ ⥤ D₂ ⥤ E) [Lifting₂ L₁ L₂ W₁ W₂ G G']
+  (G : C₁ ⥤ C₂ ⥤ E) (G' : D₁ ⥤ D₂ ⥤ E) [Localization.Lifting₂ L₁ L₂ W₁ W₂ G G']
   [∀ X₁ : C₁, (G.obj X₁).CommShift M]
   [∀ (X₁ Y₁ : C₁) (f : X₁ ⟶ Y₁), NatTrans.CommShift (G.map f) M]
 
@@ -148,13 +151,13 @@ variable {C₁ C₂ D₁ D₂ E : Type*} [Category* C₁] [Category* C₂] [Cate
 `CategoryTheory.Localization.objCommShift` is compatible with the shifts.** -/
 theorem natTrans_commShift_objCommShift (Y₁ : D₁) :
     haveI := Localization.essSurj L₁ W₁
-    letI := Lifting₂.fst L₁ L₂ W₁ W₂ G G' (L₁.objPreimage Y₁)
+    letI := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ G G' (L₁.objPreimage Y₁)
     letI := Functor.commShiftOfLocalization L₂ W₂ M (G.obj (L₁.objPreimage Y₁))
       (G'.obj (L₁.obj (L₁.objPreimage Y₁)))
     letI := objCommShift (M := M) L₁ L₂ W₁ W₂ G G' Y₁
     NatTrans.CommShift (G'.mapIso (L₁.objObjPreimageIso Y₁)).hom M := by
   have := Localization.essSurj L₁ W₁
-  let := Lifting₂.fst L₁ L₂ W₁ W₂ G G' (L₁.objPreimage Y₁)
+  let := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ G G' (L₁.objPreimage Y₁)
   let := Functor.commShiftOfLocalization L₂ W₂ M (G.obj (L₁.objPreimage Y₁))
     (G'.obj (L₁.obj (L₁.objPreimage Y₁)))
   exact Functor.CommShift.natTrans_commShift_ofConj
@@ -180,7 +183,7 @@ variable {C₁ C₂ D₁ D₂ E : Type*} [Category* C₁] [Category* C₂] [Cate
   (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
   [L₁.IsLocalization W₁] [L₂.IsLocalization W₂]
   [W₁.ContainsIdentities] [W₂.ContainsIdentities] [L₂.CommShift ℤ]
-  (G : C₁ ⥤ C₂ ⥤ E) (G' : D₁ ⥤ D₂ ⥤ E) [Lifting₂ L₁ L₂ W₁ W₂ G G']
+  (G : C₁ ⥤ C₂ ⥤ E) (G' : D₁ ⥤ D₂ ⥤ E) [Localization.Lifting₂ L₁ L₂ W₁ W₂ G G']
   [∀ X₁ : C₁, (G.obj X₁).CommShift ℤ]
   [∀ (X₁ Y₁ : C₁) (f : X₁ ⟶ Y₁), NatTrans.CommShift (G.map f) ℤ]
 
@@ -189,7 +192,7 @@ canonically descended commutation with the shift**, as soon as it is exact over 
 first localization functor. -/
 theorem isTriangulated_objCommShift
     (h : ∀ X₁ : C₁,
-      letI := Lifting₂.fst L₁ L₂ W₁ W₂ G G' X₁
+      letI := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ G G' X₁
       letI := Functor.commShiftOfLocalization L₂ W₂ ℤ (G.obj X₁) (G'.obj (L₁.obj X₁))
       (G'.obj (L₁.obj X₁)).IsTriangulated)
     (Y₁ : D₁) :
@@ -197,7 +200,7 @@ theorem isTriangulated_objCommShift
     (G'.obj Y₁).IsTriangulated := by
   let := objCommShift (M := ℤ) L₁ L₂ W₁ W₂ G G' Y₁
   have := Localization.essSurj L₁ W₁
-  let := Lifting₂.fst L₁ L₂ W₁ W₂ G G' (L₁.objPreimage Y₁)
+  let := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ G G' (L₁.objPreimage Y₁)
   let := Functor.commShiftOfLocalization L₂ W₂ ℤ (G.obj (L₁.objPreimage Y₁))
     (G'.obj (L₁.obj (L₁.objPreimage Y₁)))
   have := h (L₁.objPreimage Y₁)
@@ -211,6 +214,7 @@ end Localization
 end CategoryTheory
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -225,7 +229,7 @@ example : (totalToHomotopy F).CommShift₂Int := by infer_instance
 /-- **The homotopy-category descent of `Tot(F(-, -))` commutes with the shifts in both
 variables.** -/
 instance homotopyBifunctor_commShift₂Int : (homotopyBifunctor F).CommShift₂Int :=
-  Functor.CommShift₂.ofLocalizationInt
+  CategoryTheory.Functor.CommShift₂.ofLocalizationInt
     (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomotopyCategory.quotient B (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
@@ -238,7 +242,7 @@ the commutation with the shift that `homotopyBifunctor_commShift₂Int` descends
 instance homotopyBifunctor_isTriangulated_flipObj
     (Y₂ : HomotopyCategory B (ComplexShape.up ℤ)) :
     ((homotopyBifunctor F).flip.obj Y₂).IsTriangulated :=
-  Localization.isTriangulated_objCommShift
+  CategoryTheory.Localization.isTriangulated_objCommShift
     (HomotopyCategory.quotient B (ComplexShape.up ℤ))
     (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
@@ -253,7 +257,7 @@ instance homotopyBifunctor_isTriangulated_flipObj
         (totalToHomotopy F).flip (homotopyBifunctor F).flip K₂
       let := Stacks.SheafOfModules.Tensor.Reduction.bifunctorXiR F K₂
       have := Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhiR_isTriangulated F K₂
-      exact Localization.isTriangulated_of_lifting
+      exact CategoryTheory.Localization.isTriangulated_of_lifting
         (HomotopyCategory.quotient A (ComplexShape.up ℤ))
         (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
         ((totalToHomotopy F).flip.obj K₂)
@@ -269,7 +273,7 @@ the commutation with the shift that `homotopyBifunctor_commShift₂Int` descends
 instance homotopyBifunctor_isTriangulated_obj
     (Y₁ : HomotopyCategory A (ComplexShape.up ℤ)) :
     ((homotopyBifunctor F).obj Y₁).IsTriangulated :=
-  Localization.isTriangulated_objCommShift
+  CategoryTheory.Localization.isTriangulated_objCommShift
     (HomotopyCategory.quotient A (ComplexShape.up ℤ))
     (HomotopyCategory.quotient B (ComplexShape.up ℤ))
     (HomologicalComplex.homotopyEquivalences A (ComplexShape.up ℤ))
@@ -284,7 +288,7 @@ instance homotopyBifunctor_isTriangulated_obj
         (totalToHomotopy F) (homotopyBifunctor F) K₁
       let := Stacks.SheafOfModules.Tensor.Reduction.bifunctorXi F K₁
       have := Stacks.SheafOfModules.Tensor.Reduction.bifunctorPhi_isTriangulated F K₁
-      exact Localization.isTriangulated_of_lifting
+      exact CategoryTheory.Localization.isTriangulated_of_lifting
         (HomotopyCategory.quotient B (ComplexShape.up ℤ))
         (HomologicalComplex.homotopyEquivalences B (ComplexShape.up ℤ))
         ((totalToHomotopy F).obj K₁)
@@ -314,7 +318,7 @@ variable [(kFlatQLeft F).IsLocalization (kFlatQuasiIsoLeft F)]
 /-- **The derived bifunctor commutes with the shifts in both variables**, with Mathlib's sign
 `(-1) ^ (p * q)`. -/
 instance derivedBifunctor_commShift₂Int : (derivedBifunctor F).CommShift₂Int :=
-  Functor.CommShift₂.ofLocalizationInt
+  CategoryTheory.Functor.CommShift₂.ofLocalizationInt
     (kFlatQLeft F) (kFlatQ F) (kFlatQuasiIsoLeft F) (kFlatQuasiIso F)
     (kFlatToDerived F) (derivedBifunctor F)
 
@@ -344,14 +348,14 @@ that `derivedBifunctor_commShift₂Int` descends, namely
 `CategoryTheory.Functor.CommShift₂.commShiftFlipObj CategoryTheory.CommShift₂Setup.int L`. -/
 instance derivedBifunctor_isTriangulated_flipObj (L : DerivedCategory B) :
     ((derivedBifunctor F).flip.obj L).IsTriangulated :=
-  Localization.isTriangulated_objCommShift (kFlatQ F) (kFlatQLeft F)
+  CategoryTheory.Localization.isTriangulated_objCommShift (kFlatQ F) (kFlatQLeft F)
     (kFlatQuasiIso F) (kFlatQuasiIsoLeft F)
     (kFlatToDerived F).flip (derivedBifunctor F).flip
     (fun K => by
       let := Localization.Lifting₂.fst (kFlatQ F) (kFlatQLeft F)
         (kFlatQuasiIso F) (kFlatQuasiIsoLeft F)
         (kFlatToDerived F).flip (derivedBifunctor F).flip K
-      exact Functor.isTriangulated_of_localization (kFlatQLeft F) (kFlatQuasiIsoLeft F)
+      exact CategoryTheory.Functor.isTriangulated_of_localization (kFlatQLeft F) (kFlatQuasiIsoLeft F)
         ((kFlatToDerived F).flip.obj K)
         ((derivedBifunctor F).flip.obj ((kFlatQ F).obj K)))
     L
@@ -361,14 +365,14 @@ that `derivedBifunctor_commShift₂Int` descends, namely
 `CategoryTheory.Functor.CommShift₂.commShiftObj CategoryTheory.CommShift₂Setup.int K`. -/
 instance derivedBifunctor_isTriangulated_obj (K : DerivedCategory A) :
     ((derivedBifunctor F).obj K).IsTriangulated :=
-  Localization.isTriangulated_objCommShift (kFlatQLeft F) (kFlatQ F)
+  CategoryTheory.Localization.isTriangulated_objCommShift (kFlatQLeft F) (kFlatQ F)
     (kFlatQuasiIsoLeft F) (kFlatQuasiIso F)
     (kFlatToDerived F) (derivedBifunctor F)
     (fun K' => by
       let := Localization.Lifting₂.fst (kFlatQLeft F) (kFlatQ F)
         (kFlatQuasiIsoLeft F) (kFlatQuasiIso F)
         (kFlatToDerived F) (derivedBifunctor F) K'
-      exact Functor.isTriangulated_of_localization (kFlatQ F) (kFlatQuasiIso F)
+      exact CategoryTheory.Functor.isTriangulated_of_localization (kFlatQ F) (kFlatQuasiIso F)
         ((kFlatToDerived F).obj K')
         ((derivedBifunctor F).obj ((kFlatQLeft F).obj K')))
     K
@@ -401,3 +405,4 @@ end Derived
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

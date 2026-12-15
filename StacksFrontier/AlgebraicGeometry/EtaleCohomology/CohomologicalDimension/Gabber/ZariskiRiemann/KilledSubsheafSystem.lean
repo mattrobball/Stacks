@@ -53,10 +53,11 @@ The existence of such a system is
 * [Stacks Project, Tag 0DDF](https://stacks.math.columbia.edu/tag/0DDF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -173,3 +174,4 @@ theorem zariskiRiemannKilling_of_killedSubsheafSystemBound {n : ℕ}
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

@@ -82,7 +82,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.UnderlyingAbelianSectionsWithSupport.abelianSheaves_isGrothendieckAbelian
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 
 variable (X : RingedSpace.{u, u}) (Z : Set X.carrier) (hZ : IsClosed Z)
 

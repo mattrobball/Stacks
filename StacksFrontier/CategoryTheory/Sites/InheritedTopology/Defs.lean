@@ -47,11 +47,13 @@ covering arrows, which exist by Stacks, Categories Lemma 4.35.15.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} {𝒴 : Type u₃} [Category.{v₁} 𝒞] [Category.{v₃} 𝒴]
 
@@ -82,3 +84,4 @@ def IsInheritedTopology
       Sieve.ofArrows (fun i => q.obj (Y' i)) (fun i => q.map (g i)) ∈ J (q.obj Y))
 
 end CategoryTheory.Functor
+end Stacks

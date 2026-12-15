@@ -40,34 +40,36 @@ such a contraction.
 * [Stacks Project, Tag 0C5J](https://stacks.math.columbia.edu/tag/0C5J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism from a scheme whose global functions form a field to an affine scheme is constant
 on points. -/
-public theorem const_of_isField_sections {Z : Scheme.{u}} (hZ : IsField Γ(Z, ⊤))
-    {A : Type u} [CommRing A] (g : Z ⟶ Spec (.of A)) (x y : Z) : g x = g y := by
+public theorem const_of_isField_sections {Z : AlgebraicGeometry.Scheme.{u}} (hZ : IsField Γ(Z, ⊤))
+    {A : Type u} [CommRing A] (g : Z ⟶ AlgebraicGeometry.Spec (.of A)) (x y : Z) : g x = g y := by
   let : Field Γ(Z, ⊤) := hZ.toField
-  have hg : g = (Z.toSpecΓ ≫ Spec.map g.appTop) ≫
-      Spec.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv := by
-    rw [← Scheme.toSpecΓ_naturality, Category.assoc,
+  have hg : g = (Z.toSpecΓ ≫ AlgebraicGeometry.Spec.map g.appTop) ≫
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv := by
+    rw [← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
       AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
   rw [hg]
-  change (Spec.map _ ≫ Spec.map _) (Z.toSpecΓ x) = (Spec.map _ ≫ Spec.map _) (Z.toSpecΓ y)
+  change (AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _) (Z.toSpecΓ x) = (AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _) (Z.toSpecΓ y)
   exact congrArg _ (Subsingleton.elim (α := PrimeSpectrum Γ(Z, ⊤)) _ _)
 
 /-- An exceptional curve of the first kind is carried to a single point by any morphism to an
 affine scheme. -/
-public theorem exists_const_on_exceptionalCurve {X : Scheme.{u}} (D : X.IdealSheafData)
+public theorem exists_const_on_exceptionalCurve {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme)
-    {A : Type u} [CommRing A] [Nonempty (Spec (CommRingCat.of A))]
-    (f : X ⟶ Spec (.of A)) :
-    ∃ y : Spec (CommRingCat.of A), ∀ d : D.subscheme, f (D.subschemeι d) = y := by
+    {A : Type u} [CommRing A] [Nonempty (AlgebraicGeometry.Spec (CommRingCat.of A))]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) :
+    ∃ y : AlgebraicGeometry.Spec (CommRingCat.of A), ∀ d : D.subscheme, f (D.subschemeι d) = y := by
   rcases isEmpty_or_nonempty D.subscheme with hemp | hne
   · exact ⟨Classical.arbitrary _, fun d => (hemp.false d).elim⟩
   · obtain ⟨d₀⟩ := hne
@@ -77,12 +79,12 @@ public theorem exists_const_on_exceptionalCurve {X : Scheme.{u}} (D : X.IdealShe
 
 /-- A morphism from `X` to the spectrum of a nontrivial ring factors uniquely through the
 contraction of an exceptional curve of the first kind in `X`. -/
-public theorem exists_factor_of_contraction {X X' : Scheme.{u}} (D : X.IdealSheafData)
+public theorem exists_factor_of_contraction {X X' : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
     (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b)
-    {A : Type u} [CommRing A] [Nontrivial A] (f : X ⟶ Spec (.of A)) :
-    ∃! f' : X' ⟶ Spec (.of A), b ≫ f' = f := by
-  have : Nonempty (Spec (CommRingCat.of A)) :=
+    {A : Type u} [CommRing A] [Nontrivial A] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) :
+    ∃! f' : X' ⟶ AlgebraicGeometry.Spec (.of A), b ≫ f' = f := by
+  have : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
     ⟨⟨(Ideal.exists_maximal A).choose, (Ideal.exists_maximal A).choose_spec.isPrime⟩⟩
   exact existsUnique_comp_eq_of_isContractionOfExceptionalCurve D b hb f
     (exists_const_on_exceptionalCurve D k e f)
@@ -90,39 +92,39 @@ public theorem exists_factor_of_contraction {X X' : Scheme.{u}} (D : X.IdealShea
 /-- Let `b : X ⟶ X'` be, up to the isomorphism `ε`, the blow-up of `X'` at the closed point `z`.
 If `b ≫ f'` is at worst nodal of relative dimension one, then so is the restriction of `f'` to the
 complement of `z`. -/
-public theorem nodal_on_compl_centre {X X' S : Scheme.{u}}
+public theorem nodal_on_compl_centre {X X' S : AlgebraicGeometry.Scheme.{u}}
     (b : X ⟶ X') (z : X') (hz : IsClosed ({z} : Set X'))
-    (ε : X ≅ blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')))
+    (ε : X ≅ blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')))
     (hε : ε.hom ≫ blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) = b)
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds X')) = b)
     (f' : X' ⟶ S) (hf : IsAtWorstNodalOfRelativeDimensionOne (b ≫ f')) :
     IsAtWorstNodalOfRelativeDimensionOne
-      (Scheme.Opens.ι (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) ≫ f') := by
+      (AlgebraicGeometry.Scheme.Opens.ι (⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩ : X'.Opens) ≫ f') := by
   have : MorphismProperty.RespectsIso
-      (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty Scheme.{u}) :=
+      (@IsAtWorstNodalOfRelativeDimensionOne.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let W : X'.Opens := ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩
   change IsAtWorstNodalOfRelativeDimensionOne (W.ι ≫ f')
   have hoff : IsIso (b ∣_ W) :=
     isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
-      (Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
+      (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
   have hres : IsAtWorstNodalOfRelativeDimensionOne ((b ∣_ W) ≫ W.ι ≫ f') := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     exact isAtWorstNodalOfRelativeDimensionOne_comp_etale (b ≫ f') (b ⁻¹ᵁ W).ι hf
   exact (MorphismProperty.cancel_left_of_respectsIso
     (@IsAtWorstNodalOfRelativeDimensionOne.{u}) (b ∣_ W) (W.ι ≫ f')).mp hres
 
 /-- An exceptional curve of the first kind is an integral scheme. -/
 @[ega "II 7.4.14" "more general"]
-public theorem isIntegral_subscheme_of_iso_projectiveLineProj {X : Scheme.{u}}
+public theorem isIntegral_subscheme_of_iso_projectiveLineProj {X : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (k : Type u) [Field k]
-    (e : projectiveLineProj k ≅ D.subscheme) : IsIntegral D.subscheme := by
-  have : IsIntegral (projectiveLineProj k) :=
+    (e : projectiveLineProj k ≅ D.subscheme) : AlgebraicGeometry.IsIntegral D.subscheme := by
+  have : AlgebraicGeometry.IsIntegral (projectiveLineProj k) :=
     Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj k 1
-  exact IsIntegral.of_isIso e.hom
+  exact AlgebraicGeometry.IsIntegral.of_isIso e.hom
 
 /-- A contraction of an exceptional curve of the first kind is surjective. -/
-public theorem surjective_of_isContractionOfExceptionalCurve {X X' : Scheme.{u}}
+public theorem surjective_of_isContractionOfExceptionalCurve {X X' : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme)
     (b : X ⟶ X') (hb : IsContractionOfExceptionalCurve D b) :
     Function.Surjective b.base := by
@@ -131,7 +133,7 @@ public theorem surjective_of_isContractionOfExceptionalCurve {X X' : Scheme.{u}}
   let W : X'.Opens := ⟨({z} : Set X')ᶜ, hz.isOpen_compl⟩
   have hoff : IsIso (b ∣_ W) :=
     isIso_morphismRestrict_compl_of_blowUp_iso _ z hz
-      (Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
+      (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) ε hε
   intro y
   by_cases hy : y = z
   · subst hy
@@ -142,10 +144,10 @@ public theorem surjective_of_isContractionOfExceptionalCurve {X X' : Scheme.{u}}
     obtain ⟨x, hx⟩ := (asIso (b ∣_ W)).hom.homeomorph.surjective ⟨y, hyW⟩
     refine ⟨(b ⁻¹ᵁ W).ι x, ?_⟩
     have : ((b ∣_ W) ≫ W.ι) x = y := congrArg (fun t : W => (t : X')) hx
-    rwa [morphismRestrict_ι] at this
+    rwa [AlgebraicGeometry.morphismRestrict_ι] at this
 
 /-- The comparison map of global functions along a contraction is an isomorphism. -/
-public theorem isIso_appTop_of_isContractionOfExceptionalCurve {X X' : Scheme.{u}}
+public theorem isIso_appTop_of_isContractionOfExceptionalCurve {X X' : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) :
     IsIso b.appTop := by
   have : IsIso b.c := hb.isIso_c
@@ -154,3 +156,4 @@ public theorem isIso_appTop_of_isContractionOfExceptionalCurve {X X' : Scheme.{u
 end AlgebraicGeometry
 
 end
+end Stacks

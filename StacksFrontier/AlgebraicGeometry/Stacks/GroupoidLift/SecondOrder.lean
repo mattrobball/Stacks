@@ -21,10 +21,11 @@ changing `r` by the corresponding infinitesimal automorphism makes the defect va
   descent arrow between lifted points satisfying the cocycle condition exactly.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
-open CategoryTheory
+open _root_.CategoryTheory
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
@@ -738,3 +739,4 @@ end NerveDatum
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

@@ -51,9 +51,10 @@ Postnikov system of Stacks 0D9I and the comparison of Stacks 0D9E, this gives St
 * [Stacks Project, Tag 09WI](https://stacks.math.columbia.edu/tag/09WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Simplicial
 
 universe v u
@@ -164,3 +165,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

@@ -16,68 +16,70 @@ relative approximation of `f`: its stages are quasi-separated algebraic spaces o
 faithful; affineness of the transition morphisms and the limit property descend.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Finite type over `Spec ℤ` is invariant under isomorphism.** -/
-theorem isFiniteType_terminal_of_iso {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-    {F G : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (e : F ≅ G)
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from F)) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from G) :=
+theorem isFiniteType_terminal_of_iso {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {F G : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (e : F ≅ G)
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from F)) :
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from G) :=
   ⟨(isLocallyOfFiniteType_terminal_iff_of_iso B _ hZ e).mp h.1,
-    isQuasiCompact_of_isPullback B (⊤_ Scheme.{u}) hZ
+    isQuasiCompact_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (IsPullback.of_horiz_isIso (fst := e.inv) (snd := terminal.from G)
         (f := terminal.from F) (g := 𝟙 _) ⟨terminal.hom_ext _ _⟩) h.2⟩
 
 /-- The view over `Spec ℤ` of an algebraic space over `Spec ℤ` being of finite type is invariant
 under isomorphism. -/
 theorem isFiniteType_viewOverIntegers_of_iso {B : BigFppfSite.{u}}
-    {hZ : B.Contains (⊤_ Scheme.{u})}
-    {F G : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (e : F ≅ G)
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ F))) :
-    IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ G)) :=
-  isFiniteType_terminal_of_iso ((OverShriek.relocalizePresheafFunctor _).mapIso e) h
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    {F G : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (e : F ≅ G)
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F))) :
+    IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ G)) :=
+  isFiniteType_terminal_of_iso ((CategoryTheory.OverShriek.relocalizePresheafFunctor _).mapIso e) h
 
 /-- Affineness of a morphism is invariant under conjugation by isomorphisms. -/
-theorem isAffineHom_of_arrowIso {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem isAffineHom_of_arrowIso {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : F ⟶ G) (e₁ : F' ≅ F) (e₂ : G ≅ G')
     (hg : IsAffineHom B S hS g) : IsAffineHom B S hS (e₁.hom ≫ g ≫ e₂.hom) :=
   isAffineHom_comp B S hS _ _ (isAffineHom_of_isIso e₁.hom)
     (isAffineHom_comp B S hS _ _ hg (isAffineHom_of_isIso e₂.hom))
 
 variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B')
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Relative approximations descend along an enlargement of the big fppf site.** -/
-theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
     (f : X ⟶ Y)
     (hR : HasRelativeApproximation B' (largerContains h hZ)
-      ((changeBigSite B B' h (⊤_ Scheme.{u}) hZ).map f).hom) :
+      ((changeBigSite B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map f).hom) :
     HasRelativeApproximation B hZ f.hom := by
   classical
   obtain ⟨R⟩ := hR
   let _ := R.preorder
   let _ := R.nonempty
   let _ := R.isDirected
-  let F := changeBigSite B B' h (⊤_ Scheme.{u}) hZ
-  obtain ⟨hF⟩ := changeBigSite_fullyFaithful B B' h (⊤_ Scheme.{u}) hZ
+  let F := changeBigSite B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  obtain ⟨hF⟩ := changeBigSite_fullyFaithful B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   have _ := hF.full
   have _ := hF.faithful
   let hZ' := largerContains h hZ
-  let P' := fun F : (BigFppfOver B' (⊤_ Scheme.{u}) hZ')ᵒᵖ ⥤ Type u =>
-    IsAlgebraicSpace B' (⊤_ Scheme.{u}) hZ' F
-  let ι' : AlgebraicSpaces B' (⊤_ Scheme.{u}) hZ' ⥤ _ := ObjectProperty.ι P'
+  let P' := fun F : (BigFppfOver B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ')ᵒᵖ ⥤ Type u =>
+    IsAlgebraicSpace B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ' F
+  let ι' : AlgebraicSpaces B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ' ⥤ _ := ObjectProperty.ι P'
   -- the two systems of stages, as algebraic spaces on the larger site
-  let G : R.Iᵒᵖ ⥤ AlgebraicSpaces B' (⊤_ Scheme.{u}) hZ' :=
+  let G : R.Iᵒᵖ ⥤ AlgebraicSpaces B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ' :=
     ObjectProperty.lift _ (R.diagram ⋙ Arrow.leftFunc) R.isAlgebraicSpace_left
-  let H : R.Iᵒᵖ ⥤ AlgebraicSpaces B' (⊤_ Scheme.{u}) hZ' :=
+  let H : R.Iᵒᵖ ⥤ AlgebraicSpaces B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ' :=
     ObjectProperty.lift _ (R.diagram ⋙ Arrow.rightFunc) R.isAlgebraicSpace_right
   have hG : ∀ j, F.essImage (G.obj j) := fun j =>
     mem_essImage_changeBigSite_of_isFiniteType B B' h hZ (G.obj j)
@@ -88,8 +90,8 @@ theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_
   -- descend them through the equivalence onto the essential image
   let E := F.toEssImage
   have _ : E.IsEquivalence := { }
-  let L : R.Iᵒᵖ ⥤ AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ObjectProperty.lift _ G hG ⋙ E.inv
-  let M : R.Iᵒᵖ ⥤ AlgebraicSpaces B (⊤_ Scheme.{u}) hZ := ObjectProperty.lift _ H hH ⋙ E.inv
+  let L : R.Iᵒᵖ ⥤ AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ObjectProperty.lift _ G hG ⋙ E.inv
+  let M : R.Iᵒᵖ ⥤ AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := ObjectProperty.lift _ H hH ⋙ E.inv
   let eL : L ⋙ F ≅ G :=
     Functor.isoWhiskerLeft L F.toEssImageCompι.symm ≪≫
       Functor.isoWhiskerLeft (ObjectProperty.lift _ G hG)
@@ -111,7 +113,7 @@ theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_
   have hβ {a b : R.Iᵒᵖ} (g : a ⟶ b) : L.map g ≫ β b = β a ≫ M.map g := F.map_injective (by
     simp only [F.map_comp, hFβ, Category.assoc, reassoc_of% (nL g), reassoc_of% (hα g), nM])
   -- the descended system of arrows
-  let D : R.Iᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+  let D : R.Iᵒᵖ ⥤ Arrow ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
     { obj := fun j => Arrow.mk (β j).hom
       map := fun g => Arrow.homMk' (L.map g).hom (M.map g).hom
         (congrArg InducedCategory.Hom.hom (hβ g))
@@ -155,9 +157,9 @@ theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_
   let cM : Cone M :=
     Cone.mk Y (NatTrans.mk πM fun _ _ g => (Category.id_comp _).trans (hπMnat g).symm)
   have hlimL : IsLimit ((ObjectProperty.ι _).mapCone cL) := by
-    refine isLimitOfIsLimitChangeBigSite B B' h (⊤_ Scheme.{u}) hZ _ ?_
+    refine isLimitOfIsLimitChangeBigSite B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ ?_
     refine (IsLimit.postcomposeHomEquiv (Functor.isoWhiskerRight eL ι') _)
-      ((Arrow.isLimitLeftOfIsLimit R.isLimit).ofIsoLimit (Cone.ext (Iso.refl _) fun j => ?_))
+      ((CategoryTheory.Arrow.isLimitLeftOfIsLimit R.isLimit).ofIsoLimit (Cone.ext (Iso.refl _) fun j => ?_))
     change (R.π.app j).left = 𝟙 _ ≫ (F.map (πL j)).hom ≫ (eL.hom.app j).hom
     rw [Category.id_comp, hFπL]
     change (R.π.app j).left = ((ObjectProperty.homMk (R.π.app j).left : F.obj X ⟶ G.obj j) ≫
@@ -165,9 +167,9 @@ theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_
     rw [Iso.inv_hom_id_app, Category.comp_id]
     rfl
   have hlimM : IsLimit ((ObjectProperty.ι _).mapCone cM) := by
-    refine isLimitOfIsLimitChangeBigSite B B' h (⊤_ Scheme.{u}) hZ _ ?_
+    refine isLimitOfIsLimitChangeBigSite B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ ?_
     refine (IsLimit.postcomposeHomEquiv (Functor.isoWhiskerRight eM ι') _)
-      ((Arrow.isLimitRightOfIsLimit initialIsInitial R.isLimit).ofIsoLimit
+      ((CategoryTheory.Arrow.isLimitRightOfIsLimit initialIsInitial R.isLimit).ofIsoLimit
         (Cone.ext (Iso.refl _) fun j => ?_))
     change (R.π.app j).right = 𝟙 _ ≫ (F.map (πM j)).hom ≫ (eM.hom.app j).hom
     rw [Category.id_comp, hFπM]
@@ -192,27 +194,27 @@ theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_
   -- the properties of the stages descend
   have hpropL (j : R.Iᵒᵖ) :=
     isAbsolutelyQuasiSeparated_and_isFiniteType_of_changeBigSite B B' h hZ (L.obj j)
-      (isQuasiSeparatedOver_of_iso B' (⊤_ Scheme.{u}) hZ'
-        ((OverShriek.relocalizePresheafFunctor _).mapIso (ι'.mapIso (eL.app j)).symm)
+      (isQuasiSeparatedOver_of_iso B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ'
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor _).mapIso (ι'.mapIso (eL.app j)).symm)
         (R.isAbsolutelyQuasiSeparated_left j))
       (isFiniteType_viewOverIntegers_of_iso (ι'.mapIso (eL.app j)).symm
         (R.isFiniteTypeOverIntegers_left j))
   have hpropM (j : R.Iᵒᵖ) :=
     isAbsolutelyQuasiSeparated_and_isFiniteType_of_changeBigSite B B' h hZ (M.obj j)
-      (isQuasiSeparatedOver_of_iso B' (⊤_ Scheme.{u}) hZ'
-        ((OverShriek.relocalizePresheafFunctor _).mapIso (ι'.mapIso (eM.app j)).symm)
+      (isQuasiSeparatedOver_of_iso B' (⊤_ AlgebraicGeometry.Scheme.{u}) hZ'
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor _).mapIso (ι'.mapIso (eM.app j)).symm)
         (R.isAbsolutelyQuasiSeparated_right j))
       (isFiniteType_viewOverIntegers_of_iso (ι'.mapIso (eM.app j)).symm
         (R.isFiniteTypeOverIntegers_right j))
-  have haffL {a b : R.Iᵒᵖ} (g : a ⟶ b) : IsAffineHom B (⊤_ Scheme.{u}) hZ (L.map g).hom := by
-    refine isAffineHom_of_isAffineHom_changeBigSite B B' h (⊤_ Scheme.{u}) hZ (L.map g) ?_
+  have haffL {a b : R.Iᵒᵖ} (g : a ⟶ b) : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (L.map g).hom := by
+    refine isAffineHom_of_isAffineHom_changeBigSite B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (L.map g) ?_
     have e : F.map (L.map g) = eL.hom.app a ≫ G.map g ≫ eL.inv.app b := by
       rw [nL', Iso.hom_inv_id_app_assoc]
     rw [e]
     exact isAffineHom_of_arrowIso (G.map g).hom (ι'.mapIso (eL.app a)) (ι'.mapIso (eL.app b)).symm
       (R.isAffineHom_left g)
-  have haffM {a b : R.Iᵒᵖ} (g : a ⟶ b) : IsAffineHom B (⊤_ Scheme.{u}) hZ (M.map g).hom := by
-    refine isAffineHom_of_isAffineHom_changeBigSite B B' h (⊤_ Scheme.{u}) hZ (M.map g) ?_
+  have haffM {a b : R.Iᵒᵖ} (g : a ⟶ b) : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (M.map g).hom := by
+    refine isAffineHom_of_isAffineHom_changeBigSite B B' h (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (M.map g) ?_
     have e : F.map (M.map g) = eM.hom.app a ≫ H.map g ≫ eM.inv.app b := by
       rw [nM, Iso.hom_inv_id_app_assoc]
     rw [e]
@@ -231,3 +233,4 @@ theorem hasRelativeApproximation_of_changeBigSite {X Y : AlgebraicSpaces B (⊤_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

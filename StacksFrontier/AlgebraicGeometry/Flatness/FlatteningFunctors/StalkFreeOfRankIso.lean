@@ -33,18 +33,20 @@ fed through that isomorphism.
 * [Stacks Project, Tag 05MS](https://stacks.math.columbia.edu/tag/05MS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The linear equivalence of stalks induced by an isomorphism of sheaves of modules.** The
 stalk functor carries an isomorphism to an isomorphism, and the induced map of stalks is linear
 over the stalk of the structure sheaf. -/
-noncomputable def stalkLinearEquivOfModuleIso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+noncomputable def stalkLinearEquivOfModuleIso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     (x : X) :
     TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.val.presheaf x ≃ₗ[X.presheaf.stalk x]
       TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) N.val.presheaf x :=
@@ -57,10 +59,11 @@ noncomputable def stalkLinearEquivOfModuleIso {X : Scheme.{u}} {M N : X.Modules}
 /-- **Freeness of a fixed finite rank of a stalk is invariant under an isomorphism of modules.**
 The stalks are linearly equivalent over the local ring at the point, so a trivialisation of one
 transports to the other. -/
-theorem StalkFreeOfRank.of_moduleIso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (x : X)
+theorem StalkFreeOfRank.of_moduleIso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N) (x : X)
     (p : ℕ) (h : StalkFreeOfRank M x p) : StalkFreeOfRank N x p :=
   h.elim fun g => ⟨(stalkLinearEquivOfModuleIso e x).symm.trans g⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

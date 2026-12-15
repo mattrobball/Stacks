@@ -57,6 +57,7 @@ pairs.
 * [Stacks Project, Tag 06GH](https://stacks.math.columbia.edu/tag/06GH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -495,3 +496,4 @@ end ArtinianLocalAlgCat
 end Deformation
 
 end
+end Stacks

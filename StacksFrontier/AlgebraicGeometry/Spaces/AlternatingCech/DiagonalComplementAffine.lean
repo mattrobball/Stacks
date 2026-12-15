@@ -30,13 +30,15 @@ and so is the complement `W_n` of the diagonals in it, whose inclusion is a clos
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+namespace Stacks
+open _root_.CategoryTheory Category Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 attribute [local instance] CategoryTheory.Over.ConstructProducts.over_binaryProduct_of_pullback
@@ -107,3 +109,4 @@ theorem isAffineHom_diagonalComplement_hom (U : SpacesEtale B S hS X)
     (isAffineHom_selfProd_hom U hU m)
 
 end AlgebraicGeometry.Space.SpacesEtale
+end Stacks

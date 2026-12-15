@@ -30,6 +30,7 @@ image lying over `O` is exactly the image of `h`.
 * [Stacks Project, Tag 0DBF](https://stacks.math.columbia.edu/tag/0DBF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -37,8 +38,9 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Z X : Scheme.{u}} (h : Z ⟶ X)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ X)
 
 /-- The inclusion of the scheme-theoretic image of a morphism is injective on points. -/
 theorem imageι_injective : Function.Injective h.imageι :=
@@ -46,9 +48,9 @@ theorem imageι_injective : Function.Injective h.imageι :=
 
 /-- The underlying set of the scheme-theoretic image of a quasi-compact morphism is the
 closure of the image of that morphism. -/
-theorem range_imageι_eq_closure_range [QuasiCompact h] :
+theorem range_imageι_eq_closure_range [AlgebraicGeometry.QuasiCompact h] :
     Set.range h.imageι = closure (Set.range h) := by
-  rw [Scheme.Hom.imageι, Scheme.IdealSheafData.range_subschemeι, Scheme.Hom.support_ker]
+  rw [AlgebraicGeometry.Scheme.Hom.imageι, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.Hom.support_ker]
 
 /-- A point of the scheme-theoretic image lies in the image of
 `AlgebraicGeometry.Scheme.Hom.toImage` precisely when the point of the target below it lies in
@@ -57,16 +59,16 @@ theorem mem_range_toImage_iff (x : h.image) :
     x ∈ Set.range h.toImage ↔ h.imageι x ∈ Set.range h := by
   refine ⟨?_, ?_⟩
   · rintro ⟨z, rfl⟩
-    exact ⟨z, by rw [← Scheme.Hom.comp_apply, h.toImage_imageι]⟩
+    exact ⟨z, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.toImage_imageι]⟩
   · rintro ⟨z, hz⟩
     refine ⟨z, imageι_injective h ?_⟩
-    rw [← Scheme.Hom.comp_apply, h.toImage_imageι, hz]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.toImage_imageι, hz]
 
 /-- The part of the scheme-theoretic image of a quasi-compact morphism lying over an open `O` of
 the target in which the image is closed is exactly that image. The hypothesis is
 `closure (Set.range h) ∩ O = Set.range h`, which for `Set.range h ⊆ O` says precisely that
 `Set.range h` is closed in the subspace `O`. -/
-theorem range_toImage_eq_preimage [QuasiCompact h] {O : Set X}
+theorem range_toImage_eq_preimage [AlgebraicGeometry.QuasiCompact h] {O : Set X}
     (hO : closure (Set.range h) ∩ O = Set.range h) :
     Set.range h.toImage = h.imageι ⁻¹' O := by
   ext x
@@ -77,12 +79,12 @@ theorem range_toImage_eq_preimage [QuasiCompact h] {O : Set X}
 
 /-- For a closed immersion `w` followed by an open immersion `j`, the part of the
 scheme-theoretic image of `w ≫ j` lying over the image of `j` is exactly the image of `w ≫ j`. -/
-theorem range_toImage_comp_isOpenImmersion {W Y : Scheme.{u}} (w : W ⟶ Y) (j : Y ⟶ X)
-    [IsClosedImmersion w] [IsOpenImmersion j] [QuasiCompact (w ≫ j)] :
+theorem range_toImage_comp_isOpenImmersion {W Y : AlgebraicGeometry.Scheme.{u}} (w : W ⟶ Y) (j : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion w] [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact (w ≫ j)] :
     Set.range (w ≫ j).toImage = (w ≫ j).imageι ⁻¹' Set.range j := by
   refine range_toImage_eq_preimage _ ?_
   have hrange : Set.range (w ≫ j) = j '' Set.range w := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
   have hclosed : IsClosed (Set.range w) := w.isClosedEmbedding.isClosed_range
   refine Set.eq_of_subset_of_subset ?_
     (Set.subset_inter subset_closure (hrange ▸ Set.image_subset_range _ _))
@@ -95,11 +97,12 @@ theorem range_toImage_comp_isOpenImmersion {W Y : Scheme.{u}} (w : W ⟶ Y) (j :
 
 /-- The case of `AlgebraicGeometry.range_toImage_comp_isOpenImmersion` in which the open
 immersion is the inclusion of an open subscheme. -/
-theorem range_toImage_comp_opens_ι {W : Scheme.{u}} (O : X.Opens) (w : W ⟶ O.toScheme)
-    [IsClosedImmersion w] [QuasiCompact (w ≫ O.ι)] :
+theorem range_toImage_comp_opens_ι {W : AlgebraicGeometry.Scheme.{u}} (O : X.Opens) (w : W ⟶ O.toScheme)
+    [AlgebraicGeometry.IsClosedImmersion w] [AlgebraicGeometry.QuasiCompact (w ≫ O.ι)] :
     Set.range (w ≫ O.ι).toImage = (w ≫ O.ι).imageι ⁻¹' (O : Set X) := by
-  rw [range_toImage_comp_isOpenImmersion, Scheme.Opens.range_ι]
+  rw [range_toImage_comp_isOpenImmersion, AlgebraicGeometry.Scheme.Opens.range_ι]
 
 end AlgebraicGeometry
 
 end
+end Stacks

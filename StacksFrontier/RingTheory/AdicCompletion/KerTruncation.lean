@@ -20,9 +20,11 @@ completion has the same adic truncations as the ring.
   is bijective, so the completion has the same adic truncations as `L`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 universe u
 
@@ -61,3 +63,4 @@ public theorem bijective_quotientMapOfPow (hI : I.FG) :
 end AdicCompletion
 
 end
+end Stacks

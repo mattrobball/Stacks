@@ -220,7 +220,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) {I J : Type u} (UX : I → X.Opens) (U
 `T_{a(i)} = g^{-1}(Y_{a(i)})` of the test scheme, the source being the fibre product along the
 restricted test morphism `T_{a(i)} ⟶ Y_{a(i)}` followed by the inclusion of `Y_{a(i)}`. -/
 def pieceBaseChangeMap (i : I) :
-    pullback f (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl ≫ (UY (a i)).ι) ⟶ pullback f g :=
+    Limits.pullback f (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl ≫ (UY (a i)).ι) ⟶ Limits.pullback f g :=
   pullback.map f (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl ≫ (UY (a i)).ι) f g (𝟙 X)
     ((g ⁻¹ᵁ UY (a i)).ι) (𝟙 Y) (by simp) (by simp)
 
@@ -274,8 +274,8 @@ theorem opensRange_pieceBaseChangeMap (i : I) :
 base change: the comparison of `Stacks.Chow.pieceComparison` at the restricted test morphism,
 followed by the base change of the inclusion of the piece `T_{a(i)}` of the test scheme. -/
 def pieceImmersion (i : I) :
-    pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ⟶
-      pullback f g :=
+    Limits.pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ⟶
+      Limits.pullback f g :=
   pieceComparison f UX UY a ha i (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) ≫
     pieceBaseChangeMap f UY a g i
 
@@ -392,7 +392,7 @@ theorem isPullback_testPieceMap (i : I) :
     (((h ≫ g) ⁻¹ᵁ UY (a i)).ι) ((g ⁻¹ᵁ UY (a i)).ι) h
     (testPieceMap_comp_ι UY a g h i).symm (by simp)).flip
 
-variable (h' : pullback f (h ≫ g) ⟶ pullback f g)
+variable (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
   (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g))
 
 /-- The `i`-th piece of `X ×_Y T'` is the preimage under `h'` of the `i`-th piece of `X ×_Y T`. -/
@@ -419,9 +419,9 @@ theorem range_pieceImmersion_comp_subset (i : I) :
 the `i`-th pieces, obtained from the universal property of the open immersion cutting out the
 `i`-th piece of `X ×_Y T`. -/
 def piecePullbackMap (i : I) :
-    pullback (pieceMap f UX UY a ha i)
+    Limits.pullback (pieceMap f UX UY a ha i)
         ((h ≫ g).resLE (UY (a i)) ((h ≫ g) ⁻¹ᵁ UY (a i)) le_rfl) ⟶
-      pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) :=
+      Limits.pullback (pieceMap f UX UY a ha i) (g.resLE (UY (a i)) (g ⁻¹ᵁ UY (a i)) le_rfl) :=
   IsOpenImmersion.lift (pieceImmersion f UX UY a ha g i)
     (pieceImmersion f UX UY a ha (h ≫ g) i ≫ h')
     (range_pieceImmersion_comp_subset f UX UY a ha g h h' hfst i)
@@ -749,7 +749,7 @@ test morphism arrives as the restriction of a morphism to a piece. -/
 theorem BivariantClass.proper_naturality_of_eq (c : BivariantClass C G sX sY f hf p)
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (q : T' ⟶ T) [IsProper q]
     (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : q ≫ g = m)
-    (q' : pullback f m ⟶ pullback f g)
+    (q' : Limits.pullback f m ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f m) q' q (pullback.snd f g))
     (hfst : q' ≫ pullback.fst f g = pullback.fst f m) (k : ℤ)
     (hqY : q ≫ (g ≫ sY) = m ≫ sY) :
@@ -771,7 +771,7 @@ theorem BivariantClass.flat_naturality_of_eq (c : BivariantClass C G sX sY f hf 
     {T T' : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] (q : T' ⟶ T)
     [LocallyOfFiniteType q] [Flat q] (m : T' ⟶ Y) [LocallyOfFiniteType m] (hm : q ≫ g = m)
     (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension q r)
-    (q' : pullback f m ⟶ pullback f g)
+    (q' : Limits.pullback f m ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f m) q' q (pullback.snd f g))
     (hfst : q' ≫ pullback.fst f g = pullback.fst f m) (k : ℤ)
     (hqY : q ≫ (g ≫ sY) = m ≫ sY) :

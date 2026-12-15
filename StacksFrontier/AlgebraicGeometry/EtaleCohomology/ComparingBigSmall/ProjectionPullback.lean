@@ -88,11 +88,13 @@ extensions defining `π_{T,*}`'s own right adjoint.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S) (A : Type w) [Category.{w'} A]
 
@@ -184,7 +186,7 @@ public def smallEtaleRestrictionProjectionPullbackIso :
   haveI : IsIso ((SmallEtale.inclusion B T.obj T.property).sheafAdjunctionContinuous A
       (SmallEtale.topology B T.obj T.property)
       (BigEtaleOver.topology B T.obj T.property)).unit :=
-    Functor.isIso_unit_of_sheafPushforwardContinuous
+    CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous
       (SmallEtale.inclusion B T.obj T.property) A
       (SmallEtale.topology B T.obj T.property)
       (BigEtaleOver.topology B T.obj T.property)
@@ -229,17 +231,17 @@ public instance smallEtaleRestrictionAlong_preservesFiniteLimits :
 continuous, so restriction along it is also a sheaf pullback, hence a left adjoint. -/
 public instance smallEtaleRestrictionAlong_preservesFiniteColimits :
     PreservesFiniteColimits (smallEtaleRestriction B T S f) := by
-  have adj := (smallEtaleToBigEtaleFunctor B T S f).sheafAdjunctionPullbackCocontinuous
-    Ab.{u + 1} (SmallEtale.topology B T.obj T.property)
+  have adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (smallEtaleToBigEtaleFunctor B T S f)
+    Ab.{u + 1}) (SmallEtale.topology B T.obj T.property)
     (BigEtaleOver.topology B S.obj S.property)
   have : PreservesFiniteColimits
-      ((smallEtaleToBigEtaleFunctor B T S f).sheafPullbackCocontinuous Ab.{u + 1}
+      ((CategoryTheory.Functor.sheafPullbackCocontinuous (smallEtaleToBigEtaleFunctor B T S f) Ab.{u + 1})
         (SmallEtale.topology B T.obj T.property)
         (BigEtaleOver.topology B S.obj S.property)) :=
     (adj.leftAdjoint_preservesColimits.{u + 1, u + 1}).preservesFiniteColimits
   exact preservesFiniteColimits_of_natIso
-    ((smallEtaleToBigEtaleFunctor B T S f
-        ).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (smallEtaleToBigEtaleFunctor B T S f
+        ))
       Ab.{u + 1} (SmallEtale.topology B T.obj T.property)
       (BigEtaleOver.topology B S.obj S.property))
 
@@ -453,3 +455,4 @@ public def bigSmallEtaleDerivedSectionsIso :
 end Abelian
 
 end AlgebraicGeometry
+end Stacks

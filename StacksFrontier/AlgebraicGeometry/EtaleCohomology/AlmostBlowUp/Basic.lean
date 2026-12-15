@@ -30,25 +30,27 @@ underlying schemes, which is why it is phrased in the category of schemes over `
 * [Stacks Project, Tag 0EWM](https://stacks.math.columbia.edu/tag/0EWM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An almost blowup square with centre `I.subscheme` and modification `b`. The exceptional
 closed subscheme is `(I.comap b).subscheme`. -/
 @[stacks 0EWM]
-public structure IsAlmostBlowUpSquare {X X' : Scheme.{u}}
+public structure IsAlmostBlowUpSquare {X X' : AlgebraicGeometry.Scheme.{u}}
     (I : X.IdealSheafData) (b : X' ⟶ X) : Prop where
   /-- The centre is a finitely presented closed subscheme. -/
   center_finitePresentation : FinitePresentation I.subschemeι
   /-- The inverse-image centre is locally principal. -/
   exceptional_locallyPrincipal : Stacks.Divisors.IsLocallyPrincipal (I.comap b)
   /-- The modification is proper. -/
-  proper : IsProper b
+  proper : AlgebraicGeometry.IsProper b
   /-- The modification is of finite presentation. -/
   finitePresentation : FinitePresentation b
   /-- Removing the sections supported on the inverse-image centre gives the blowup of the
@@ -62,3 +64,4 @@ add_to_stacks 0EV6 "almost_blow_up_square" AlgebraicGeometry.IsAlmostBlowUpSquar
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -94,9 +94,10 @@ relating two `conormalDifference`s by a separate antisymmetry lemma.
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sites.FreeAlgebra
 open Stacks.Sites.Conormal
 
@@ -720,3 +721,4 @@ end Sufficiency
 end Deformation.ToposThickening.FirstOrderLiftDiagram
 
 end
+end Stacks

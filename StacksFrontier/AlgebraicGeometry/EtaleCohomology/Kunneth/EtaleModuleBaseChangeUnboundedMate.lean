@@ -97,7 +97,7 @@ abbrev etaleRingedSquareBaseChangeTransported :
     Functor.whiskerLeft _ (Stacks.CategoryTheory.BaseChange.twoSquare
       (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f))
       (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f'))
-      (RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _))
 
 /-- The chase computing the descended side, over variables. -/
@@ -232,7 +232,7 @@ abbrev etaleRingedSquareBaseChangeTransportedComplex
     (K : CochainComplex (EtaleModules.{u, r} Λ X) ℤ) :=
   Stacks.DerivedCategorySquare.baseChangeRightComplex (etaleRingedPushforwardCompIso.{u, r} Λ f)
     (etaleRingedPullbackCompIso.{u, r} Λ g) K
-    (RingedToposHom.TwoIso.moduleBaseChangeComplex.{max r (u + 1)}
+    (AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex.{max r (u + 1)}
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)
       (((etaleModulesEquivalence.{u, r} Λ X).functor.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K))
@@ -253,7 +253,7 @@ theorem etaleRingedSquareBaseChangeTransported_fac
         ((etaleDerivedPushforwardIso.{u, r} Λ f).hom.app (DerivedCategory.Q.obj K)) ≫
       Stacks.CategoryTheory.BaseChange.map (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f))
         (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f'))
-        (RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
+        (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
           (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _)
         ((etaleDerivedEquivalence.{u, r} Λ X).functor.obj (DerivedCategory.Q.obj K)) =
     (etaleDerivedEquivalence.{u, r} Λ Y').functor.map
@@ -293,7 +293,7 @@ theorem etaleRingedSquareBaseChangeTransported_fac
       (isIso_etaleRingedDerivedPullbackComparison_app.{u, r} Λ g _))
     (@IsIso.hom_inv_id _ _ _ _ _ iB)
   have hFr := solve_fac (etaleRingedDerivedPushforward.{u, r} Λ f') _ _ _ _ _ _ _ _
-    (RingedToposHom.TwoIso.derivedBaseChange_fac
+    (AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_fac
       (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)
       (((etaleModulesEquivalence.{u, r} Λ X).functor.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K))
@@ -309,7 +309,7 @@ theorem etaleRingedSquareBaseChangeTransported_fac
     (Stacks.CategoryTheory.BaseChange.map_naturality
       (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f))
       (derivedAdjunction (etaleRingedToposHom.{u, r} Λ f'))
-      (RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
+      (AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso.{max (u + 1) r}
         (etaleRingedToposHomSquareTwoIso.{u, r} Λ f g f' g' w)) (Iso.refl _)
       ((etaleDerivedEquivalenceFactorsIso.{u, r} Λ (X := X)).hom.app K)) _ _ _ hFr _
     (map_comp₃ (HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) _ _ _)
@@ -328,7 +328,7 @@ theorem etaleModuleBaseChangeTransportedComplex_eq
     Stacks.DerivedCategorySquare.baseChangeRightComplex, HomologicalComplex.comp_f,
     Functor.mapHomologicalComplex_map_f, Stacks.DerivedCategorySquare.degreewiseHom_f,
     Stacks.DerivedCategorySquare.degreewiseInv_f,
-    RingedToposHom.TwoIso.moduleBaseChangeComplex_f]
+    AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex_f]
   have hc' : ((etaleModuleComplexBaseChangeUnbounded.{u, r} Λ f g g' f' w).app K).f n =
       (etaleModuleBaseChange.{u, r} Λ f f' g g' w.symm).app (K.X n) := by
     have hdef : etaleModuleComplexBaseChangeUnbounded.{u, r} Λ f g g' f' w =

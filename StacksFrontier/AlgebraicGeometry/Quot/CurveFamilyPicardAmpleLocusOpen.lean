@@ -40,13 +40,15 @@ Every input is a theorem of the library:
 * [Stacks Project, Tag 0372](https://stacks.math.columbia.edu/tag/0372)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -58,7 +60,7 @@ theorem exists_isOpenImmersion_factors_iff_isInAmpleLocus (X : CurveFamily B hZ)
     {T' : BigFppfOver B integerBase hZ} (π : T' ⟶ X.base)
     (A : Space.PicardObject X.picardSituation) (hA : A.T = X.picardTestScheme π) :
     ∃ (V : BigFppfOver B integerBase hZ) (v : V ⟶ T'),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map v) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map v) ∧
         ∀ {T'' : BigFppfOver B integerBase hZ} (g : T'' ⟶ T'),
           ((∃ k : T'' ⟶ V, k ≫ v = g) ↔
             (Space.PicardSituation.pullbackObject A
@@ -89,12 +91,12 @@ contains the image of `y` and to which the pullback of `A` is in the ample locus
 theorem exists_isOpenImmersion_isInAmpleLocus_of_point (X : CurveFamily B hZ)
     (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ X.base)
     (A : Space.PicardObject X.picardSituation) (hA : A.T = X.picardTestScheme π)
-    (K' : Type u) (_ : Field K') (hK' : B.Contains (Spec (.of K')))
+    (K' : Type u) (_ : Field K') (hK' : B.Contains (AlgebraicGeometry.Spec (.of K')))
     (y : (schemeOverIntegers B).obj (B.obj hK') ⟶ T')
     (hy : (Space.PicardSituation.pullbackObject A
       (X.picardTestSchemeMap y π ≫ eqToHom hA.symm)).IsInAmpleLocus) :
     ∃ (V : BigFppfOver B integerBase hZ) (ι : V ⟶ T'),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map ι) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map ι) ∧
       Set.range ((BigFppfOver.toScheme B integerBase hZ).map y) ⊆
         Set.range ((BigFppfOver.toScheme B integerBase hZ).map ι) ∧
       (Space.PicardSituation.pullbackObject A
@@ -112,3 +114,4 @@ theorem exists_isOpenImmersion_isInAmpleLocus_of_point (X : CurveFamily B hZ)
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

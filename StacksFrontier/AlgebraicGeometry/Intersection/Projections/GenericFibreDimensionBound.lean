@@ -51,9 +51,10 @@ is harmless because a component with dense image has dimension at least `n`.
 * [Stacks Project, Tag 01RL](https://stacks.math.columbia.edu/tag/01RL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -157,7 +158,7 @@ private lemma topologicalKrullDim_fiber_genericPoint_integralComponent_le
         (((Stacks.Chow.integralComponentAt x).subschemeι ≫ f).fiber (genericPoint S)) ≤
       ((D - n : ℕ) : WithBot ℕ∞) := by
   set I := Stacks.Chow.integralComponentAt x with hI
-  have hint : IsIntegral I.subscheme := Stacks.Chow.isIntegral_integralComponentAt x
+  have hint : AlgebraicGeometry.IsIntegral I.subscheme := Stacks.Chow.isIntegral_integralComponentAt x
   have hdimW : topologicalKrullDim I.subscheme ≤ (D : WithBot ℕ∞) := by
     rwa [Stacks.Chow.topologicalKrullDim_subscheme I, hI,
       Stacks.Chow.coe_support_integralComponentAt x]
@@ -276,3 +277,4 @@ public theorem exists_isOpen_forall_topologicalKrullDim_fiber_add_le_of_ne_top
 end AlgebraicGeometry
 
 end
+end Stacks

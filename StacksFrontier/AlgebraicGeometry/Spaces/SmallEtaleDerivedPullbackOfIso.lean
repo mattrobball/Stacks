@@ -35,6 +35,7 @@ On a single module, `Lι^*(M[0]) ≅ (ι^*M)[0]`, an isomorphism being étale.
 * [Stacks Project, Tag 07A6](https://stacks.math.columbia.edu/tag/07A6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -42,17 +43,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **Derived pullback along an isomorphism of algebraic spaces is an equivalence**, with
 quasi-inverse the derived pullback along the inverse isomorphism. -/
@@ -126,3 +128,4 @@ def smallEtaleDerivedModulePullbackSingleInvIsoOfIso (ι : X ≅ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

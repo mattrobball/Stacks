@@ -74,7 +74,7 @@ Stacks 0E9I identify `H⁰(V, F)` with `H⁰(U, F)` for every open `V ⊆ U` con
 @[stacks 0EIG]
 theorem isIso_globalToFormalSections_of_depthTwoOffFormalLocus
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I a : Ideal A)
-    (F : (complementZeroLocus A a : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A a : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hIa : I ≤ a) (hcomplete : IsAdicComplete I A)
     (hdualizing : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
     (hdim : AssociatedPointsClosureDimensionBound A I a F)

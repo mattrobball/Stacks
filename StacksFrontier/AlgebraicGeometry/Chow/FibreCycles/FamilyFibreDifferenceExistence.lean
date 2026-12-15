@@ -153,7 +153,7 @@ instance isClosedImmersion_familyBaseChange [IsClosedImmersion i] :
 
 /-- The constant sections are compatible with the morphism induced on families. -/
 theorem constantSection_comp_familyBaseChange
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection (i ≫ f) e ≫ familyBaseChange f i = i ≫ constantSection f e := by
   refine pullback.hom_ext ?_ ?_
   · simp only [familyBaseChange, constantSection, Category.assoc, pullback.lift_fst,
@@ -165,7 +165,7 @@ theorem constantSection_comp_familyBaseChange
 /-- The constant section of the family over `Y` is the base change of the constant section of
 the family over `X` along the induced morphism. -/
 theorem isPullback_constantSection_familyBaseChange [IsClosedImmersion i]
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     IsPullback (constantSection (i ≫ f) e) i (familyBaseChange f i) (constantSection f e) := by
   refine IsPullback.of_right (h₁₂ := pullback.fst (i ≫ f) (relativeProjectiveLine S ↘ S))
     (h₂₂ := pullback.fst f (relativeProjectiveLine S ↘ S)) (v₁₃ := i) ?_ ?_
@@ -177,7 +177,7 @@ theorem isPullback_constantSection_familyBaseChange [IsClosedImmersion i]
 
 /-- A unit of the ring of rational functions of an integral scheme is the rational function of
 an invertible section on an affine open, which is automatically dense. -/
-theorem exists_unit_section (Z : Scheme.{u}) [IsIntegral Z] (g : (rationalFunctions Z)ˣ) :
+theorem exists_unit_section (Z : Scheme.{u}) [AlgebraicGeometry.IsIntegral Z] (g : (rationalFunctions Z)ˣ) :
     ∃ (U : Z.Opens) (_ : IsAffineOpen U) (hU : Dense (U : Set Z)) (s : (Γ(Z, U))ˣ),
       ofSection Z ⟨U, hU⟩ (s : Γ(Z, U)) = (g : rationalFunctions Z) := by
   set e := (rationalFunctionsEquivFunctionField Z).val with he
@@ -205,7 +205,7 @@ theorem comap_ker_section_eq_map {Z : Scheme.{u}} (σ : X ⟶ projectiveLineProd
       pullback.snd j σ := by
     rw [← Category.assoc, pullback.condition, Category.assoc, hσ, Category.comp_id]
   rw [he]
-  exact (ker_eq_comap_ker_of_isPullback (IsPullback.of_hasPullback j σ).flip).symm
+  exact (AlgebraicGeometry.ker_eq_comap_ker_of_isPullback (IsPullback.of_hasPullback j σ).flip).symm
 
 /-! ### The graph closure, read inside the family over the ambient scheme -/
 
@@ -253,8 +253,8 @@ theorem range_graphFamilyMember_subschemeι :
 
 /-- The member is integral when the graph closure is: a closed immersion is an isomorphism onto
 the subscheme it cuts out. -/
-theorem isIntegral_graphFamilyMember [IsIntegral (graphClosure (i ≫ f) U s)] :
-    IsIntegral (graphFamilyMember f i U s).subscheme := by
+theorem isIntegral_graphFamilyMember [AlgebraicGeometry.IsIntegral (graphClosure (i ≫ f) U s)] :
+    AlgebraicGeometry.IsIntegral (graphFamilyMember f i U s).subscheme := by
   have h2 : IsIso (Scheme.Hom.toImage (graphFamilyInclusion f i U s)) := inferInstance
   exact @IsIntegral.of_isIso _ _ ‹_› (Scheme.Hom.toImage (graphFamilyInclusion f i U s)) h2
 
@@ -303,7 +303,7 @@ theorem support_graphFamilyMember_subset :
 /-- The member lies in the image of a section `σ`, the preimage of a set `T ⊆ 𝐏¹_S`, only if the
 generic point of the graph closure maps into `T`. -/
 private theorem not_subset_range_graphFamilyMember {σ : X ⟶ projectiveLineProduct f}
-    {T : Set (relativeProjectiveLine S)} [IsIntegral (graphClosure (i ≫ f) U s)]
+    {T : Set (relativeProjectiveLine S)} [AlgebraicGeometry.IsIntegral (graphClosure (i ≫ f) U s)]
     (hσ : Set.range σ = pullback.snd f (relativeProjectiveLine S ↘ S) ⁻¹' T)
     (h : genericPoint (graphClosure (i ≫ f) U s) ∉
       graphLineProjection (i ≫ f) U s ⁻¹' T) :
@@ -323,9 +323,9 @@ end Graph
 
 section Nondegenerate
 
-variable [IsClosedImmersion i] [IsIntegral Y] (U : Y.Opens) [QuasiCompact U.ι]
+variable [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Y] (U : Y.Opens) [QuasiCompact U.ι]
   [Nonempty U.toScheme] (g : (Γ(Y, U))ˣ)
-  [IsIntegral (graphClosure (i ≫ f) U (g : Γ(Y, U)))]
+  [AlgebraicGeometry.IsIntegral (graphClosure (i ≫ f) U (g : Γ(Y, U)))]
 
 /-- **The member is not contained in the image of the zero section.** Its generic point is the
 image of the generic point of the graph closure, which Tag 02RQ puts off the zero fibre. -/
@@ -358,16 +358,16 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFini
 
 /-- **The delta-dimension of the member equals that of the ambient closed subscheme.** The
 member is isomorphic to the graph closure, whose delta-dimension Tag 02RQ computes. -/
-theorem schemeDeltaDimension_familyBase_graphFamilyMember [IsIntegral Y] [QuasiCompact U.ι]
+theorem schemeDeltaDimension_familyBase_graphFamilyMember [AlgebraicGeometry.IsIntegral Y] [QuasiCompact U.ι]
     (g : (Γ(Y, U))ˣ) (hU : Dense (U : Set Y)) {n : ℤ}
     (hn : schemeDeltaDimension C (i ≫ f) = (n : EInt)) :
     schemeDeltaDimension C (familyBase f (graphFamilyMember f i U (g : Γ(Y, U)))) =
       (n : EInt) := by
-  have hYint : IsIntegral (graphClosure (i ≫ f) U (g : Γ(Y, U))) :=
+  have hYint : AlgebraicGeometry.IsIntegral (graphClosure (i ≫ f) U (g : Γ(Y, U))) :=
     isIntegral_graphClosure (i ≫ f) U (g : Γ(Y, U)) hU
   have hYft : LocallyOfFiniteType (graphBaseMorphism (i ≫ f) U (g : Γ(Y, U))) :=
     locallyOfFiniteType_graphBaseMorphism (i ≫ f) U (g : Γ(Y, U))
-  have : IsIntegral (graphFamilyMember f i U (g : Γ(Y, U))).subscheme :=
+  have : AlgebraicGeometry.IsIntegral (graphFamilyMember f i U (g : Γ(Y, U))).subscheme :=
     isIntegral_graphFamilyMember f i U (g : Γ(Y, U))
   have hIso : IsIso (Scheme.Hom.toImage (graphFamilyInclusion f i U (g : Γ(Y, U)))) :=
     inferInstance
@@ -395,15 +395,15 @@ theorem schemeDeltaDimension_familyBase_graphFamilyMember [IsIntegral Y] [QuasiC
   exact schemeDeltaDimension_graphClosure C (i ≫ f) U g n hn hU hYft
 
 /-- **The dimension hypothesis of Stacks 02S4 part (3), for the member.** -/
-theorem relativeDimension_familyBase_graphFamilyMember [IsIntegral Y] [QuasiCompact U.ι]
+theorem relativeDimension_familyBase_graphFamilyMember [AlgebraicGeometry.IsIntegral Y] [QuasiCompact U.ι]
     (g : (Γ(Y, U))ˣ) (hU : Dense (U : Set Y)) {n : ℤ}
     (hn : schemeDeltaDimension C (i ≫ f) = (n : EInt))
     (ξ : genericPoints (graphFamilyMember f i U (g : Γ(Y, U))).subscheme) :
     relativeDimension C.dimensionFunction
       (familyBase f (graphFamilyMember f i U (g : Γ(Y, U)))) ξ.val = n := by
-  have hYint : IsIntegral (graphClosure (i ≫ f) U (g : Γ(Y, U))) :=
+  have hYint : AlgebraicGeometry.IsIntegral (graphClosure (i ≫ f) U (g : Γ(Y, U))) :=
     isIntegral_graphClosure (i ≫ f) U (g : Γ(Y, U)) hU
-  have : IsIntegral (graphFamilyMember f i U (g : Γ(Y, U))).subscheme :=
+  have : AlgebraicGeometry.IsIntegral (graphFamilyMember f i U (g : Γ(Y, U))).subscheme :=
     isIntegral_graphFamilyMember f i U (g : Γ(Y, U))
   have hξ : ξ.val = genericPoint (graphFamilyMember f i U (g : Γ(Y, U))).subscheme := by
     simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using ξ.property
@@ -458,7 +458,7 @@ Part (6) of Tag 02RQ gives the identity on `V`, where the two fibres of the grap
 closed subschemes of `V`; proper pushforward along the closed immersion `V ⟶ X` carries it to
 `X`, and the two fibres of the member are exactly the images of those two. -/
 theorem principalDivisorPushforward_eq_sub_fibreCycles (k : ℤ) (V : X.IdealSheafData)
-    (hV : IsIntegral V.subscheme)
+    (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ f) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) (U : V.subscheme.Opens) [QuasiCompact U.ι]
     (hU : Dense (U : Set V.subscheme)) (t : (Γ(V.subscheme, U))ˣ)
@@ -471,7 +471,7 @@ theorem principalDivisorPushforward_eq_sub_fibreCycles (k : ℤ) (V : X.IdealShe
         (cycleAssociatedToClosedSubscheme C f
           (infinityFiber f
             (graphFamilyMember f V.subschemeι U (t : Γ(V.subscheme, U)))).subschemeι k).val := by
-  have hVint : IsIntegral V.subscheme := hV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hV
   have : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ f)
   have h₀ : IsClosedImmersion ((graphZeroFiber (V.subschemeι ≫ f) U
@@ -538,11 +538,11 @@ theorem principalDivisorPushforward_eq_sub_fibreCycles (k : ℤ) (V : X.IdealShe
 `V ⊆ X` of delta-dimension `k + 1` and a rational function on it, the graph closure gives a
 closed subscheme of `X ×_S 𝐏¹_S` with all the properties part (3) asks of a family member and
 with fibre difference the pushforward of the principal divisor. -/
-theorem exists_graphFamilyMember (k : ℤ) (V : X.IdealSheafData) (hV : IsIntegral V.subscheme)
+theorem exists_graphFamilyMember (k : ℤ) (V : X.IdealSheafData) (hV : AlgebraicGeometry.IsIntegral V.subscheme)
     (hdim : schemeDeltaDimension C (V.subschemeι ≫ f) = ((k + 1 : ℤ) : EInt))
     (g : (rationalFunctions V.subscheme)ˣ) :
     ∃ W : (projectiveLineProduct f).IdealSheafData,
-      IsIntegral W.subscheme ∧
+      AlgebraicGeometry.IsIntegral W.subscheme ∧
       (∀ ξ : genericPoints W.subscheme,
         relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1) ∧
       ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f) ∧
@@ -552,14 +552,14 @@ theorem exists_graphFamilyMember (k : ℤ) (V : X.IdealSheafData) (hV : IsIntegr
       (∀ x : X, principalDivisorPushforward C f V hV g x =
         (cycleAssociatedToClosedSubscheme C f (zeroFiber f W).subschemeι k).val x -
           (cycleAssociatedToClosedSubscheme C f (infinityFiber f W).subschemeι k).val x) := by
-  have hVint : IsIntegral V.subscheme := hV
+  have hVint : AlgebraicGeometry.IsIntegral V.subscheme := hV
   have hLN : IsLocallyNoetherian V.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (V.subschemeι ≫ f)
   obtain ⟨U, hUaff, hU, t, ht⟩ := exists_unit_section V.subscheme g
   have hqc : QuasiCompact U.ι :=
     AlgebraicGeometry.quasiCompact_ι_of_isCompact U hUaff.isCompact
   have hne : Nonempty U.toScheme := Set.nonempty_coe_sort.mpr hU.nonempty
-  have hYint : IsIntegral (graphClosure (V.subschemeι ≫ f) U (t : Γ(V.subscheme, U))) :=
+  have hYint : AlgebraicGeometry.IsIntegral (graphClosure (V.subschemeι ≫ f) U (t : Γ(V.subscheme, U))) :=
     isIntegral_graphClosure (V.subschemeι ≫ f) U (t : Γ(V.subscheme, U)) hU
   refine ⟨graphFamilyMember f V.subschemeι U (t : Γ(V.subscheme, U)),
     isIntegral_graphFamilyMember f V.subschemeι U (t : Γ(V.subscheme, U)),
@@ -584,7 +584,7 @@ unchanged. -/
 theorem exists_familyFibreDifferences (k : ℤ) (α : CycleGroup C f k)
     (hα : IsRationallyEquivalentToZero C f k α) :
     ∃ (J : Type u) (W : J → (projectiveLineProduct f).IdealSheafData),
-      (∀ j, IsIntegral (W j).subscheme) ∧
+      (∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme) ∧
       (∀ j, ∀ ξ : genericPoints (W j).subscheme,
         relativeDimension C.dimensionFunction (familyBase f (W j)) ξ.val = k + 1) ∧
       (∀ j, ¬ Set.range (W j).subschemeι ⊆ Set.range (zeroSection f)) ∧

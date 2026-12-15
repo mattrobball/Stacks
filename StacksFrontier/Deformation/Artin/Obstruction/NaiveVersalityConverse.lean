@@ -46,9 +46,10 @@ any point.
 * [Stacks Project, Tag 07YL](https://stacks.math.columbia.edu/tag/07YL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -60,13 +61,13 @@ section Converse
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
   [IsNoetherianRing Λ] [IsNoetherianRing A] [Algebra.FiniteType Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (CommRingCat.of A) ⟶ S) (hA : B.Contains (Spec (CommRingCat.of A)))
   (baseMap : Spec (CommRingCat.of Λ) ⟶ S) [Mono baseMap]
   (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
 variable (E : DerivedCategory (ModuleCat.{u} A))
   (hE : (DerivedCategory.TStructure.t (C := ModuleCat.{u} A)).minus E)
@@ -125,3 +126,4 @@ end Converse
 end Deformation.Artin
 
 end
+end Stacks

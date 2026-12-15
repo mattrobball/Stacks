@@ -41,20 +41,22 @@ from representability of the charts, without Tag 0615.
 * [Stacks Project, Tag 06CR](https://stacks.math.columbia.edu/tag/06CR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 061H.** Let `ψ : U ⟶ V`, `u : U ⟶ X`, `v : V ⟶ Y` and `f : X ⟶ Y` be morphisms of
 algebraic spaces over `S` forming a commuting square. If the two vertical arrows `u` and `v`
 are étale and `f` is formally smooth, then `ψ` is formally smooth. -/
 @[stacks 061H]
 theorem formallySmooth_of_isEtale_square
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U V X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hU : IsAlgebraicSpace B S hS U) (hV : IsAlgebraicSpace B S hS V)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
@@ -77,3 +79,4 @@ theorem formallySmooth_of_isEtale_square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

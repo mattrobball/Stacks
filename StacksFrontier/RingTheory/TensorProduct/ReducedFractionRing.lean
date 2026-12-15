@@ -42,6 +42,7 @@ the nilradical appears on both sides.
 
 @[expose] public section
 
+namespace Stacks
 open scoped nonZeroDivisors TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
@@ -176,3 +177,4 @@ theorem isFractionRing_nilradicalQuotient_tensorProduct [IsArtinianRing F] [IsDo
   exact hreg (by simpa [Algebra.smul_def, mul_comm] using hy)
 
 end BaseChange
+end Stacks

@@ -33,6 +33,7 @@ membership in `D⁻(ℤ)` is the vanishing of their cohomology in all sufficient
 * [Stacks Project, Tag 0GFH](https://stacks.math.columbia.edu/tag/0GFH)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -49,16 +50,17 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A complex is bounded above exactly when its cohomology vanishes in all sufficiently large
 degrees. -/
@@ -194,3 +196,4 @@ theorem tfae_isLE_of_isPerfect_generator (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,14 +53,16 @@ derived categories below do not elaborate afresh.
 * [Stacks Project, Tag 0F16](https://stacks.math.columbia.edu/tag/0F16)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sites.CoarserTopology Stacks.Cohomology.MayerVietoris
 
 universe w u v r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -70,7 +72,7 @@ namespace BigHOver
 affine almost blowup squares of the big h category over `S` and of a topology `J'` on that
 category that a `J'`-sheaf of sets whose restriction maps along every square of the family form a
 cartesian square is a sheaf for the h topology. -/
-def IsAffineAlmostBlowUpFamilyDetecting {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+def IsAffineAlmostBlowUpFamilyDetecting {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {ι : Type w} (sq : ι → AffineAlmostBlowUpSquare B S hS)
     (J' : GrothendieckTopology (BigHOver B S hS)) : Prop :=
   ∀ F : Sheaf J' (Type (u + 1)),
@@ -81,7 +83,7 @@ end BigHOver
 
 section
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (O : Sheaf (BigHOver.topology B S hS) CommRingCat.{r})
   {J' : GrothendieckTopology (BigHOver B S hS)} (hJ : J' ≤ BigHOver.topology B S hS)
   [HasSheafify (BigHOver.topology B S hS) AddCommGrpCat.{v}]
@@ -159,3 +161,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

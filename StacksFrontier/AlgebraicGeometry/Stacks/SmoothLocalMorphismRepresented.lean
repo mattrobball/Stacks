@@ -81,15 +81,17 @@ of the statement of the tagged assertion.
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The 1-morphism from the category of elements of a presheaf `F` representing a category `𝒳`
 fibred in groupoids over the big fppf site of `S` to `𝒳` itself: the backward 1-morphism of the
@@ -99,12 +101,12 @@ groupoids.
 This is the left vertical arrow of the diagram that the proof of the third assertion of
 Stacks 06FM tests condition (2) on, and — applied to the target — its right vertical arrow. -/
 def equivalenceOverInvMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     fibredCategory B S hS F ⟶ 𝒳 :=
-  (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨eX.inv.functor, eX.inv.w⟩
+  (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨eX.inv.functor, eX.inv.w⟩
 
 /-- **The backward 1-morphism of a representing equivalence induces the identity.** Read through
 the identity comparison on the source and the given one on the target, the morphism of
@@ -116,26 +118,26 @@ section named by an object `z` of the category of elements of `F` both sides rea
 `z` carries: the left by `CategoryTheory.PresheafOfCategories.sectionOfObj_refl` and the right by
 `CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj`. -/
 theorem representingMap_equivalenceOverInvMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     representingMap B S hS (fibredCategory B S hS F) 𝒳 F F
         (StacksRepresentableCFG.EquivalenceOver.refl _) eX
         (equivalenceOverInvMap B S hS F eX) = 𝟙 F := by
   refine morphismSpaceEquiv_eq_of_sectionOfObj B S hS (fibredCategory B S hS F) 𝒳 F F
     (StacksRepresentableCFG.EquivalenceOver.refl _) eX _ (𝟙 F) (fun z W hz => ?_)
   subst hz
-  exact (PresheafOfCategories.sectionOfObj_inv_obj eX z).symm
+  exact (CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eX z).symm
 
 /-- **Stacks 02ZZ for the backward 1-morphism of a representing equivalence.** Source and target
 are both representable by algebraic spaces, so the 1-morphism is representable by algebraic
 spaces. -/
 theorem isRepresentableByAlgebraicSpaces_equivalenceOverInvMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     IsRepresentableByAlgebraicSpaces B S hS (equivalenceOverInvMap B S hS F eX).hom :=
   isRepresentableByAlgebraicSpaces_of_isRepresentableByAlgebraicSpace B S hS
     (equivalenceOverInvMap B S hS F eX)
@@ -145,10 +147,10 @@ theorem isRepresentableByAlgebraicSpaces_equivalenceOverInvMap
 Stacks 04XB: by the bridge of Stacks 04XB for represented source and target it is enough that the
 morphism of representing presheaves it induces be smooth, and that morphism is the identity. -/
 theorem isRelativelySmooth_equivalenceOverInvMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     IsRelativelySmooth B S hS (equivalenceOverInvMap B S hS F eX) := by
   refine (isRelativelySmooth_iff_isSmooth_representingMap B S hS
     (equivalenceOverInvMap B S hS F eX)
@@ -162,12 +164,12 @@ sense of Stacks 06D4, and with no field extension: an object `y` of `𝒳` over 
 is the target of the inverse of the unit of the equivalence at `y`, whose source lies over `U`
 and which lies over the identity of `U`. -/
 theorem isSurjectiveOnObjects_equivalenceOverInvMap
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p) :
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     IsSurjectiveOnObjects B S hS (fibredCategory B S hS F).val.p 𝒳.val.p
-      (CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS F eX)) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (equivalenceOverInvMap B S hS F eX)) := by
   intro U hU y hy
   refine ⟨U, hU, 𝟙 U, eX.hom.functor.obj y,
     (Functor.congr_obj eX.hom.w y).trans hy, (eX.unitIso.app y).inv, ?_⟩
@@ -185,12 +187,12 @@ Both 1-morphisms induce the induced morphism itself: the first by
 second by that computation at `𝒳`. The equivalence of Stacks 04SW is injective, so the two lie in
 one 2-isomorphism class. -/
 theorem nonempty_twoIso_equivalenceOverInvMap
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) :
     Nonempty ((associatedMap B S hS (representingMap B S hS 𝒳 𝒴 F G eX eY f)).val ≫
       equivalenceOverInvMap B S hS G eY ≅ equivalenceOverInvMap B S hS F eX ≫ f) := by
@@ -222,13 +224,13 @@ vertical 1-morphisms and the induced morphism as its top horizontal morphism. No
 `P` is needed for this direction. -/
 theorem hasPropertyOnSomeSmoothDiagram_of_prop_representingMap
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴)
     (hprop : P (representingMap B S hS 𝒳 𝒴 F G eX eY f)) :
     HasPropertyOnSomeSmoothDiagram B S hS P f :=
@@ -252,15 +254,15 @@ equivalences. -/
 theorem hasPropertyOnSomeSmoothDiagram_iff_represented
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
     (hP : Space.IsSmoothLocalOnSourceAndTarget B S hS P)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (_h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (_h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eX : StacksRepresentableCFG.EquivalenceOver
-      𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eY : StacksRepresentableCFG.EquivalenceOver
-      𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (f : 𝒳 ⟶ 𝒴) :
     HasPropertyOnSomeSmoothDiagram B S hS P f ↔
       P (representingMap B S hS 𝒳 𝒴 F G eX eY f) :=
@@ -270,3 +272,4 @@ theorem hasPropertyOnSomeSmoothDiagram_iff_represented
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

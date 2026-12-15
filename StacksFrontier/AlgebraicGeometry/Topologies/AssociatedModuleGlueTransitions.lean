@@ -66,7 +66,7 @@ variable {X X₁ X₂ Y : Scheme.{u}} {f₁ : X ⟶ X₁} {f₂ : X ⟶ X₂} {M
 composites.**  For `χ : f₁⁺ M₁ ⟶ f₂⁺ M₂` and `g : Y ⟶ X`, this is `g⁺ χ` conjugated by the
 comparisons `g⁺ f₁⁺ ≅ (g ≫ f₁)⁺` and `g⁺ f₂⁺ ≅ (g ≫ f₂)⁺`, followed by the identifications of
 the composites with two given morphisms. -/
-public noncomputable def transport (g : Y ⟶ X) {gf₁ : Y ⟶ X₁} {gf₂ : Y ⟶ X₂}
+public noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.transport (g : Y ⟶ X) {gf₁ : Y ⟶ X₁} {gf₂ : Y ⟶ X₂}
     (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂)
     (χ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂) :
     (Scheme.Modules.pullback gf₁).obj M₁ ⟶ (Scheme.Modules.pullback gf₂).obj M₂ :=
@@ -75,30 +75,30 @@ public noncomputable def transport (g : Y ⟶ X) {gf₁ : Y ⟶ X₁} {gf₂ : Y
       (Scheme.Modules.pullbackCongr h₂).hom.app M₂
 
 /-- `transport` of a composite is the composite of the transports. -/
-public theorem transport_comp {X₃ : Scheme.{u}} {f₃ : X ⟶ X₃} {M₃ : X₃.Modules} (g : Y ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.transport_comp {X₃ : Scheme.{u}} {f₃ : X ⟶ X₃} {M₃ : X₃.Modules} (g : Y ⟶ X)
     {gf₁ : Y ⟶ X₁} {gf₂ : Y ⟶ X₂} {gf₃ : Y ⟶ X₃} (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂)
     (h₃ : g ≫ f₃ = gf₃)
     (χ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂)
     (ψ : (Scheme.Modules.pullback f₂).obj M₂ ⟶ (Scheme.Modules.pullback f₃).obj M₃) :
-    transport g h₁ h₃ (χ ≫ ψ) = transport g h₁ h₂ χ ≫ transport g h₂ h₃ ψ := by
-  simp only [transport, Functor.map_comp, Category.assoc, Iso.hom_inv_id_app_assoc]
+    Stacks.AlgebraicGeometry.Scheme.Modules.transport g h₁ h₃ (χ ≫ ψ) = Stacks.AlgebraicGeometry.Scheme.Modules.transport g h₁ h₂ χ ≫ Stacks.AlgebraicGeometry.Scheme.Modules.transport g h₂ h₃ ψ := by
+  simp only [Stacks.AlgebraicGeometry.Scheme.Modules.transport, Functor.map_comp, Category.assoc, Iso.hom_inv_id_app_assoc]
 
 /-- `transport` of the identity along equal composites is the identity. -/
-public theorem transport_id (g : Y ⟶ X) {gf₁ : Y ⟶ X₁} (h₁ : g ≫ f₁ = gf₁) (h₁' : g ≫ f₁ = gf₁) :
-    transport g h₁ h₁' (𝟙 ((Scheme.Modules.pullback f₁).obj M₁)) = 𝟙 _ := by
-  simp only [transport]
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.transport_id (g : Y ⟶ X) {gf₁ : Y ⟶ X₁} (h₁ : g ≫ f₁ = gf₁) (h₁' : g ≫ f₁ = gf₁) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.transport g h₁ h₁' (𝟙 ((Scheme.Modules.pullback f₁).obj M₁)) = 𝟙 _ := by
+  simp only [Stacks.AlgebraicGeometry.Scheme.Modules.transport]
   rw [(Scheme.Modules.pullback g).map_id]
   simp
 
 /-- The pullback of a morphism of pullbacks, recovered from its `transport`. -/
-public theorem pullback_map_eq_transport (g : Y ⟶ X) {gf₁ : Y ⟶ X₁} {gf₂ : Y ⟶ X₂}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullback_map_eq_transport (g : Y ⟶ X) {gf₁ : Y ⟶ X₁} {gf₂ : Y ⟶ X₂}
     (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂)
     (χ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂) :
     (Scheme.Modules.pullback g).map χ =
       (Scheme.Modules.pullbackComp g f₁).hom.app M₁ ≫ (Scheme.Modules.pullbackCongr h₁).hom.app M₁ ≫
-        transport g h₁ h₂ χ ≫ (Scheme.Modules.pullbackCongr h₂).inv.app M₂ ≫
+        Stacks.AlgebraicGeometry.Scheme.Modules.transport g h₁ h₂ χ ≫ (Scheme.Modules.pullbackCongr h₂).inv.app M₂ ≫
           (Scheme.Modules.pullbackComp g f₂).inv.app M₂ := by
-  simp only [transport, Category.assoc, Iso.hom_inv_id_app, Iso.hom_inv_id_app_assoc]
+  simp only [Stacks.AlgebraicGeometry.Scheme.Modules.transport, Category.assoc, Iso.hom_inv_id_app, Iso.hom_inv_id_app_assoc]
   exact (Category.comp_id _).symm
 
 end Scheme.Modules
@@ -107,14 +107,14 @@ end Scheme.Modules
 `AlgebraicGeometry.Scheme.Modules.transport`.**  This is
 `AlgebraicGeometry.modulePullbackPseudofunctor_pullHom` with the two modules and the two
 morphisms to the targets allowed to differ. -/
-public theorem modulePullbackPseudofunctor_pullHom_eq {X X₁ X₂ Y : Scheme.{u}} {f₁ : X ⟶ X₁}
+public theorem _root_.Stacks.AlgebraicGeometry.modulePullbackPseudofunctor_pullHom_eq {X X₁ X₂ Y : Scheme.{u}} {f₁ : X ⟶ X₁}
     {f₂ : X ⟶ X₂} {M₁ : X₁.Modules} {M₂ : X₂.Modules}
     (φ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂)
     (g : Y ⟶ X) (gf₁ : Y ⟶ X₁) (gf₂ : Y ⟶ X₂) (h₁ : g ≫ f₁ = gf₁) (h₂ : g ≫ f₂ = gf₂) :
-    pullHom (F := modulePullbackPseudofunctor) φ g gf₁ gf₂ h₁ h₂ =
-      Scheme.Modules.transport g h₁ h₂ φ := by
+    pullHom (F := Stacks.AlgebraicGeometry.modulePullbackPseudofunctor) φ g gf₁ gf₂ h₁ h₂ =
+      Stacks.AlgebraicGeometry.Scheme.Modules.transport g h₁ h₂ φ := by
   subst h₁ h₂
-  simp only [Scheme.Modules.transport, Scheme.Modules.pullbackCongr, eqToIso_refl,
+  simp only [Stacks.AlgebraicGeometry.Scheme.Modules.transport, Scheme.Modules.pullbackCongr, eqToIso_refl,
     Iso.refl_inv, Iso.refl_hom, NatTrans.id_app, Category.id_comp, Category.comp_id]
   rfl
 
@@ -122,7 +122,7 @@ public theorem modulePullbackPseudofunctor_pullHom_eq {X X₁ X₂ Y : Scheme.{u
 
 /-- Global sections of the components of a natural isomorphism of functors to modules on a
 scheme cancel. -/
-public theorem natIso_app_top_inv_hom {D : Type*} [Category D] {Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.natIso_app_top_inv_hom {D : Type*} [Category D] {Y : Scheme.{u}}
     {G G' : D ⥤ Y.Modules} (e : G ≅ G') (P : D) (x : Γ(G'.obj P, ⊤)) :
     ((e.hom.app P).app ⊤) (((e.inv.app P).app ⊤) x) = x := by
   rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id_app]
@@ -130,7 +130,7 @@ public theorem natIso_app_top_inv_hom {D : Type*} [Category D] {Y : Scheme.{u}}
 
 /-- Global sections of the components of a natural isomorphism of functors to modules on a
 scheme cancel. -/
-public theorem natIso_app_top_hom_inv {D : Type*} [Category D] {Y : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.natIso_app_top_hom_inv {D : Type*} [Category D] {Y : Scheme.{u}}
     {G G' : D ⥤ Y.Modules} (e : G ≅ G') (P : D) (x : Γ(G.obj P, ⊤)) :
     ((e.inv.app P).app ⊤) (((e.hom.app P).app ⊤) x) = x := by
   rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, Iso.hom_inv_id_app]
@@ -138,52 +138,52 @@ public theorem natIso_app_top_hom_inv {D : Type*} [Category D] {Y : Scheme.{u}}
 
 /-- **`AlgebraicGeometry.pullbackSectionsMap` along an arrow with identity underlying morphism**
 is the transport along the equality of the two structure morphisms. -/
-public theorem pullbackSectionsMap_homMk_id {Y A : Scheme.{u}} (F : Y.Modules) {f₁ f₂ : A ⟶ Y}
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsMap_homMk_id {Y A : Scheme.{u}} (F : Y.Modules) {f₁ f₂ : A ⟶ Y}
     (w : 𝟙 A ≫ f₂ = f₁) (h : f₂ = f₁) (m : Γ((Scheme.Modules.pullback f₂).obj F, ⊤)) :
-    pullbackSectionsMap F (Over.homMk (𝟙 A) w : Over.mk f₁ ⟶ Over.mk f₂) m =
+    Stacks.AlgebraicGeometry.pullbackSectionsMap F (Over.homMk (𝟙 A) w : Over.mk f₁ ⟶ Over.mk f₂) m =
       ((Scheme.Modules.pullbackCongr h).hom.app F).app ⊤ m := by
   subst h
   have h1 : (Over.homMk (𝟙 A) w : Over.mk f₂ ⟶ Over.mk f₂) = 𝟙 _ := by ext; rfl
   rw [h1]
-  exact congr($((quasiCoherentPresheafConstruction Y F).functor.map_id (op (Over.mk f₂))) m)
+  exact congr($((Stacks.AlgebraicGeometry.quasiCoherentPresheafConstruction Y F).functor.map_id (op (Over.mk f₂))) m)
 
 /-- Pulling back along `f` and then `g`, undoing the comparison, and reading the sections through
 the identity of the underlying scheme recovers the section.  Stated at abstract morphisms, where
 the two spellings of the composite agree on the nose. -/
-public theorem pullbackSectionsMap_comp_inv {A Z Y : Scheme.{u}} (F : Y.Modules) (f : A ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackSectionsMap_comp_inv {A Z Y : Scheme.{u}} (F : Y.Modules) (f : A ⟶ Z)
     (g : Z ⟶ Y) {k : A ⟶ Y} (h : f ≫ g = k) (x : Γ((Scheme.Modules.pullback k).obj F, ⊤)) :
-    pullbackSectionsMap F
+    Stacks.AlgebraicGeometry.pullbackSectionsMap F
         (Over.homMk (𝟙 A) ((Category.id_comp _).trans h) : Over.mk k ⟶ Over.mk (f ≫ g))
         (((Scheme.Modules.pullbackComp f g).hom.app F).app ⊤
           (((Scheme.Modules.pullbackComp f g).inv.app F).app ⊤
             (((Scheme.Modules.pullbackCongr h).inv.app F).app ⊤ x))) = x := by
-  rw [natIso_app_top_inv_hom]
-  exact (pullbackSectionsMap_homMk_id F _ h _).trans
-    (natIso_app_top_inv_hom (Scheme.Modules.pullbackCongr h) F x)
+  rw [Stacks.AlgebraicGeometry.natIso_app_top_inv_hom]
+  exact (Stacks.AlgebraicGeometry.pullbackSectionsMap_homMk_id F _ h _).trans
+    (Stacks.AlgebraicGeometry.natIso_app_top_inv_hom (Scheme.Modules.pullbackCongr h) F x)
 
 /-- **The pullback of a cokernel of free modules is a cokernel of free modules.**  Pullback is
 a left adjoint, so it preserves cokernels, and it carries free modules to free modules. -/
-public noncomputable def pullbackCokernelFreeIso {X Y : Scheme.{u}} (g : Y ⟶ X) {L L' : Type u}
+public noncomputable def _root_.Stacks.AlgebraicGeometry.pullbackCokernelFreeIso {X Y : Scheme.{u}} (g : Y ⟶ X) {L L' : Type u}
     (φ : SheafOfModules.free (R := X.ringCatSheaf) L' ⟶
       SheafOfModules.free (R := X.ringCatSheaf) L) :
     (Scheme.Modules.pullback g).obj (cokernel (C := X.Modules) φ) ≅
-      cokernel (C := Y.Modules) ((Scheme.Modules.pullbackFreeIso g L').inv ≫
-        (Scheme.Modules.pullback g).map φ ≫ (Scheme.Modules.pullbackFreeIso g L).hom) := by
+      cokernel (C := Y.Modules) ((Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g L').inv ≫
+        (Scheme.Modules.pullback g).map φ ≫ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g L).hom) := by
   have : (Scheme.Modules.pullback g).IsLeftAdjoint :=
     (Scheme.Modules.pullbackPushforwardAdjunction g).isLeftAdjoint
   exact PreservesCokernel.iso (Scheme.Modules.pullback g) φ ≪≫
-    cokernel.mapIso _ _ (Scheme.Modules.pullbackFreeIso g L') (Scheme.Modules.pullbackFreeIso g L)
+    cokernel.mapIso _ _ (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g L') (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso g L)
       (Iso.hom_inv_id_assoc _ _).symm
 
 
 /-- `AlgebraicGeometry.Scheme.Modules.transport` along the identity is the identity. -/
-public theorem Scheme.Modules.transport_id_left {X X₁ X₂ : Scheme.{u}} {f₁ : X ⟶ X₁} {f₂ : X ⟶ X₂}
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.transport_id_left {X X₁ X₂ : Scheme.{u}} {f₁ : X ⟶ X₁} {f₂ : X ⟶ X₂}
     {M₁ : X₁.Modules} {M₂ : X₂.Modules} (h₁ : 𝟙 X ≫ f₁ = f₁) (h₂ : 𝟙 X ≫ f₂ = f₂)
     (χ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂) :
-    Scheme.Modules.transport (𝟙 X) h₁ h₂ χ = χ :=
-  (modulePullbackPseudofunctor_pullHom_eq χ (𝟙 X) f₁ f₂ h₁ h₂).symm.trans
+    Stacks.AlgebraicGeometry.Scheme.Modules.transport (𝟙 X) h₁ h₂ χ = χ :=
+  (Stacks.AlgebraicGeometry.modulePullbackPseudofunctor_pullHom_eq χ (𝟙 X) f₁ f₂ h₁ h₂).symm.trans
     (CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_id
-      (F := modulePullbackPseudofunctor) χ)
+      (F := Stacks.AlgebraicGeometry.modulePullbackPseudofunctor) χ)
 
 end AlgebraicGeometry
 
@@ -304,7 +304,7 @@ public def Good {X Y T : C} (d : SliceCokernelDatum S toOver K hSh hR M X)
     (_ : g ≫ (toOver.obj T).hom = (toOver.obj W).hom) (a : W ⟶ X) (b : W ⟶ Y)
     (ha : g ≫ α = (toOver.map a).left) (hb : g ≫ β = (toOver.map b).left)
     (y : Γ((Scheme.Modules.pullback (toOver.map a).left).obj d.F, ⊤)),
-    d'.θ b ((Scheme.Modules.transport g ha hb χ).app ⊤ y) = d.θ a y
+    d'.θ b ((AlgebraicGeometry.Scheme.Modules.transport g ha hb χ).app ⊤ y) = d.θ a y
 
 /-- The underlying morphism of schemes of a composite arrow of the site. -/
 private theorem map_left_comp_eq {W X Y : C} (u : W ⟶ X) (v : X ⟶ Y) :
@@ -333,7 +333,7 @@ public theorem good_id {X T : C} (d : SliceCokernelDatum S toOver K hSh hR M X)
     Good d d α α (𝟙 _) := by
   intro W g _ a b ha hb y
   obtain rfl : a = b := eq_of_map_left_eq (toOver := toOver) (ha.symm.trans hb)
-  rw [Scheme.Modules.transport_id]
+  rw [AlgebraicGeometry.Scheme.Modules.transport_id]
   rfl
 
 omit [toOver.Faithful] [K.HasPullbacks] [K.IsStableUnderBaseChange] in
@@ -350,7 +350,7 @@ public theorem Good.comp {X Y Z T : C} {d : SliceCokernelDatum S toOver K hSh hR
     (hχ : Good d d' α β χ) (hψ : Good d' d'' β γ ψ) : Good d d'' α γ (χ ≫ ψ) := by
   intro W g hg a c ha hc y
   obtain ⟨b, hb⟩ := exists_map_left_eq (toOver := toOver) (g ≫ β) (by rw [Category.assoc, hβ, hg])
-  rw [Scheme.Modules.transport_comp g ha hb.symm hc χ ψ, Scheme.Modules.Hom.comp_app]
+  rw [AlgebraicGeometry.Scheme.Modules.transport_comp g ha hb.symm hc χ ψ, Scheme.Modules.Hom.comp_app]
   exact (hψ W g hg b c hb.symm hc _).trans (hχ W g hg a b ha hb.symm y)
 
 omit [toOver.Full] [toOver.Faithful] [K.HasPullbacks] [K.IsStableUnderBaseChange] in
@@ -368,15 +368,15 @@ public theorem Good.pullHom {X Y T T' : C} {d : SliceCokernelDatum S toOver K hS
     (β' : (toOver.obj T').left ⟶ (toOver.obj Y).left) (h₁ : c ≫ α = α') (h₂ : c ≫ β = β') :
     Good d d' α' β'
       (CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-        (F := modulePullbackPseudofunctor) χ c α' β' h₁ h₂) := by
+        (F := AlgebraicGeometry.modulePullbackPseudofunctor) χ c α' β' h₁ h₂) := by
   intro W g hg a b ha hb y
-  have key : Scheme.Modules.transport g ha hb
+  have key : AlgebraicGeometry.Scheme.Modules.transport g ha hb
       (CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-        (F := modulePullbackPseudofunctor) χ c α' β' h₁ h₂) =
-      Scheme.Modules.transport (g ≫ c) (by rw [Category.assoc, h₁, ha])
+        (F := AlgebraicGeometry.modulePullbackPseudofunctor) χ c α' β' h₁ h₂) =
+      AlgebraicGeometry.Scheme.Modules.transport (g ≫ c) (by rw [Category.assoc, h₁, ha])
         (by rw [Category.assoc, h₂, hb]) χ := by
-    refine (modulePullbackPseudofunctor_pullHom_eq _ g _ _ ha hb).symm.trans ?_
-    refine Eq.trans ?_ (modulePullbackPseudofunctor_pullHom_eq χ (g ≫ c) _ _ _ _)
+    refine (AlgebraicGeometry.modulePullbackPseudofunctor_pullHom_eq _ g _ _ ha hb).symm.trans ?_
+    refine Eq.trans ?_ (AlgebraicGeometry.modulePullbackPseudofunctor_pullHom_eq χ (g ≫ c) _ _ _ _)
     exact CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom_pullHom _ _ _ _ _ _ _
       h₁ h₂ ha hb
   rw [key]
@@ -413,7 +413,7 @@ public noncomputable def sectionsIso {X : C} (d : SliceCokernelDatum S toOver K 
   (Functor.isoWhiskerLeft (sliceToOver S toOver T).op
       (quasiCoherentPresheafBaseChangeIso d.F (Over.mk (toOver.map a).left))).symm ≪≫
     Functor.isoWhiskerRight (NatIso.op (sliceOverMapIso a)).symm
-      (quasiCoherentPresheafFunctor _ d.F) ≪≫
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor _ d.F) ≪≫
     Functor.isoWhiskerLeft (Over.map a).op
       ((SheafOfModules.forget _ ⋙ PresheafOfModules.toPresheaf _).mapIso d.iso) ≪≫
     (Iso.refl ((Over.forget T).op ⋙ M.val.presheaf) :
@@ -426,7 +426,7 @@ public theorem sectionsIso_hom_app_apply {X : C} (d : SliceCokernelDatum S toOve
     (m : Γ((Scheme.Modules.pullback (toOver.map T'.hom).left).obj
       ((Scheme.Modules.pullback (toOver.map a).left).obj d.F), ⊤)) :
     (d.sectionsIso a).hom.app (op T') m =
-      d.θ (T'.hom ≫ a) (pullbackSectionsMap d.F ((sliceOverMapIso a).inv.app T')
+      d.θ (T'.hom ≫ a) (AlgebraicGeometry.pullbackSectionsMap d.F ((sliceOverMapIso a).inv.app T')
         (((Scheme.Modules.pullbackComp (toOver.map T'.hom).left (toOver.map a).left).hom.app
           d.F).app ⊤ m)) :=
   rfl
@@ -442,13 +442,13 @@ public noncomputable def sectionsModuleIso {X : C}
         (isSheaf_structurePresheaf_sliceToOver S toOver T K.toGrothendieck hR)
         (hSh T _ inferInstance)).val ≅
       (sliceModuleOver S toOver T K.toGrothendieck hR M).val :=
-  PresheafOfModules.isoOfPresheafIso (d.sectionsIso a) (fun T' r m => by
+  CategoryTheory.PresheafOfModules.isoOfPresheafIso (d.sectionsIso a) (fun T' r m => by
     obtain ⟨T'⟩ := T'
     refine Eq.trans (d.sectionsIso_hom_app_apply a T' (r • m)) ?_
     refine Eq.trans (congrArg (d.θ (T'.hom ≫ a))
-      ((congrArg (pullbackSectionsMap d.F ((sliceOverMapIso a).inv.app T'))
+      ((congrArg (AlgebraicGeometry.pullbackSectionsMap d.F ((sliceOverMapIso a).inv.app T'))
         (Scheme.Modules.Hom.app_smul _ r m)).trans
-        (pullbackSectionsMap_smul d.F ((sliceOverMapIso a).inv.app T') r _))) ?_
+        (AlgebraicGeometry.pullbackSectionsMap_smul d.F ((sliceOverMapIso a).inv.app T') r _))) ?_
     exact (d.θIso (T'.hom ≫ a)).hom.hom.map_smul r _)
 
 
@@ -496,7 +496,7 @@ public theorem bijective_slice_pullback {X T : C} (d : SliceCokernelDatum S toOv
     [N.IsQuasicoherent] :
     Function.Bijective fun χ : (Scheme.Modules.pullback α).obj d.F ⟶ N =>
       associatedModuleMap ((toOver.obj T).left) (sliceToOver S toOver T) χ :=
-  bijective_associatedModuleMap_of_iso _ (pullbackCokernelFreeIso α d.φ)
+  bijective_associatedModuleMap_of_iso _ (AlgebraicGeometry.pullbackCokernelFreeIso α d.φ)
     (bijective_slice_cokernel (S := S) (toOver := toOver) (K := K) (hSh := hSh) (hR := hR)
       hZariski T _)
 
@@ -526,7 +526,7 @@ public theorem exists_good {X Y T : C} (d : SliceCokernelDatum S toOver K hSh hR
         (((Scheme.Modules.pullbackCongr ha).inv.app d.F).app ⊤ x)) = d.θ (w ≫ a) x := by
     intro x
     exact (d.sectionsIso_hom_app_apply a (Over.mk w) _).trans (congrArg (d.θ (w ≫ a))
-      (pullbackSectionsMap_comp_inv d.F (toOver.map w).left (toOver.map a).left ha x))
+      (AlgebraicGeometry.pullbackSectionsMap_comp_inv d.F (toOver.map w).left (toOver.map a).left ha x))
   have hB : ∀ n : Γ((Scheme.Modules.pullback (toOver.map w).left).obj
       ((Scheme.Modules.pullback (toOver.map b).left).obj d'.F), ⊤),
       (d'.sectionsIso b).hom.app (op (Over.mk w)) n = d'.θ (w ≫ b)
@@ -534,8 +534,8 @@ public theorem exists_good {X Y T : C} (d : SliceCokernelDatum S toOver K hSh hR
           (((Scheme.Modules.pullbackComp (toOver.map w).left (toOver.map b).left).hom.app
             d'.F).app ⊤ n)) := fun n =>
     (d'.sectionsIso_hom_app_apply b (Over.mk w) n).trans (congrArg (d'.θ (w ≫ b))
-      (pullbackSectionsMap_homMk_id d'.F ((Category.id_comp _).trans hb) hb _))
-  simp only [Scheme.Modules.transport, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply]
+      (AlgebraicGeometry.pullbackSectionsMap_homMk_id d'.F ((Category.id_comp _).trans hb) hb _))
+  simp only [AlgebraicGeometry.Scheme.Modules.transport, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply]
   rw [hχw, hA]
   exact (hB _).symm.trans (((d'.sectionsIso b).app (op (Over.mk w))).inv_hom_id_apply _)
 
@@ -573,13 +573,13 @@ public theorem Good.ext {X Y T : C} {d : SliceCokernelDatum S toOver K hSh hR M 
     ((Scheme.Modules.pullback (toOver.map Z.hom).left).map χ').app ⊤ m
   have ha := map_left_comp_eq (toOver := toOver) Z.hom a
   have hb := map_left_comp_eq (toOver := toOver) Z.hom b
-  have key' : (Scheme.Modules.transport _ ha hb χ).app ⊤ =
-      (Scheme.Modules.transport _ ha hb χ').app ⊤ := by
+  have key' : (AlgebraicGeometry.Scheme.Modules.transport _ ha hb χ).app ⊤ =
+      (AlgebraicGeometry.Scheme.Modules.transport _ ha hb χ').app ⊤ := by
     ext y
     exact d'.θ_injective (Z.hom ≫ b) ((h Z.left _ (Over.w (toOver.map Z.hom)) _ _ ha hb y).trans
       (h' Z.left _ (Over.w (toOver.map Z.hom)) _ _ ha hb y).symm)
-  rw [Scheme.Modules.pullback_map_eq_transport _ ha hb χ,
-    Scheme.Modules.pullback_map_eq_transport _ ha hb χ']
+  rw [AlgebraicGeometry.Scheme.Modules.pullback_map_eq_transport _ ha hb χ,
+    AlgebraicGeometry.Scheme.Modules.pullback_map_eq_transport _ ha hb χ']
   simp only [Scheme.Modules.Hom.comp_app]
   rw [key']
 
@@ -589,7 +589,7 @@ include hZariski in
 /-- **The transitions of the descent datum of Tag 03OJ**, over every object of the site: the
 unique good morphisms. -/
 public noncomputable def testTransitions :
-    Stacks.Descent.TestTransitions modulePullbackPseudofunctor (fun T : C => (toOver.obj T).left)
+    Stacks.Descent.TestTransitions AlgebraicGeometry.modulePullbackPseudofunctor (fun T : C => (toOver.obj T).left)
       (fun T => (toOver.obj T).hom) V (fun i => (dd i).F) where
   τ T i j α β hα hβ := (exists_good' hZariski (dd i) (dd j) α β hα hβ).choose
   pullHom_τ T T' c hc i j α β hα hβ α' β' h₁ h₂ :=
@@ -633,7 +633,7 @@ public theorem Good.apply_self {X Y T : C} {d : SliceCokernelDatum S toOver K hS
     (y : Γ((Scheme.Modules.pullback (toOver.map a).left).obj d.F, ⊤)) :
     d'.θ b (χ.app ⊤ y) = d.θ a y := by
   have := h T (𝟙 _) (Category.id_comp _) a b (Category.id_comp _) (Category.id_comp _) y
-  rwa [Scheme.Modules.transport_id_left] at this
+  rwa [AlgebraicGeometry.Scheme.Modules.transport_id_left] at this
 
 end Existence
 

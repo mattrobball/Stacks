@@ -47,9 +47,10 @@ This file records that `a⁻¹ : D⁺_tors(D) ⟶ D⁺_{𝒜, tors}` is an equiv
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -98,7 +99,7 @@ variable [HasDerivedCategory (Sheaf K AddCommGrpCat.{u})]
     (totalInverseImageAb S D K a).essImage G)
   (hunit : ∀ X, (DerivedCategoryB.derivedCategoryB
       (Stacks.Torsion.torsionSheafProperty K)).inverseImage DerivedCategory.Plus.ι X →
-    IsIso ((abelianTotalAdjunction S D K a).rightDerivedFunctorPlus.unit.app X))
+    IsIso ((Adjunction.rightDerivedFunctorPlus (abelianTotalAdjunction S D K a)).unit.app X))
 
 /-- **`a⁻¹ : D⁺_tors(D) ⟶ D⁺_{𝒜, tors}` is an equivalence with quasi-inverse `Ra_*`**, granted
 that `a⁻¹` is faithful on abelian sheaves with every cartesian abelian sheaf in its essential
@@ -109,10 +110,10 @@ def derivedPlusTorsionEquivalence :
           DerivedCategory.Plus.ι).FullSubcategory ≌
       ((DerivedCategoryB.derivedCategoryB
         (cartesianTorsionAbSheaf S)).inverseImage DerivedCategory.Plus.ι).FullSubcategory :=
-  (abelianTotalAdjunction S D K a).rightDerivedFunctorPlusEquivalenceOfProp _ _
+  (Adjunction.rightDerivedFunctorPlusEquivalenceOfProp (abelianTotalAdjunction S D K a) _ _
     (cartesianTorsionAbSheaf_totalInverseImageAb S D K a)
     (fun G hG ↦ torsionSheafProperty_of_totalInverseImageAb S D K a G hG.2) hunit
-    (exists_torsion_totalInverseImageAb_iso S D K a hsurj)
+    (exists_torsion_totalInverseImageAb_iso S D K a hsurj))
 
 /-- **The forward functor of the equivalence is `a⁻¹`.** -/
 theorem derivedPlusTorsionEquivalence_functor :
@@ -124,11 +125,12 @@ theorem derivedPlusTorsionEquivalence_functor :
 /-- **The quasi-inverse of the equivalence is `Ra_*`.** -/
 theorem derivedPlusTorsionEquivalence_inverse :
     (derivedPlusTorsionEquivalence S D K a hsurj hunit).inverse =
-      (abelianTotalAdjunction S D K a).rightDerivedFunctorPlusRightAdjointOfProp _ _
+      (Adjunction.rightDerivedFunctorPlusRightAdjointOfProp (abelianTotalAdjunction S D K a) _ _
         (fun G hG ↦ torsionSheafProperty_of_totalInverseImageAb S D K a G hG.2) hunit
-        (exists_torsion_totalInverseImageAb_iso S D K a hsurj) :=
+        (exists_torsion_totalInverseImageAb_iso S D K a hsurj)) :=
   rfl
 
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

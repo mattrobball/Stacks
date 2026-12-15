@@ -21,22 +21,24 @@ satisfies the sheaf condition along it, with the double intersection read throug
 * `AlgebraicGeometry.Space.ChartGlue.exists_of_map_specMap_eq`: the sheaf condition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T' : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 section Cover
 
 variable {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C] [CommRing D]
-  [Algebra (ringOf B S hS T') D] (hC : B.Contains (Spec (CommRingCat.of C)))
-  (hD : B.Contains (Spec (CommRingCat.of D))) (φ : C →ₐ[ringOf B S hS T'] D)
+  [Algebra (ringOf B S hS T') D] (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)))
+  (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D))) (φ : C →ₐ[ringOf B S hS T'] D)
 
 /-- **The spectrum of a faithfully flat, finitely presented algebra map generates a covering
 sieve.** -/
@@ -44,11 +46,11 @@ theorem specMap_mem_topology (hff : (φ : C →+* D).FaithfullyFlat)
     (hfp : (φ : C →+* D).FinitePresentation) :
     Sieve.generate (Presieve.singleton (specMap B S hS T' hC hD φ)) ∈
       BigFppfOver.topology B S hS (specObj B S hS T' C hC) := by
-  have hflat : Flat (Spec.map (CommRingCat.ofHom (φ : C →+* D))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @Flat)]; exact hff.flat
-  have hlfp : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (φ : C →+* D))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)]; exact hfp
-  have hsurj : Function.Surjective (Spec.map (CommRingCat.ofHom (φ : C →+* D))) :=
+  have hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ : C →+* D))) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)]; exact hff.flat
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ : C →+* D))) := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]; exact hfp
+  have hsurj : Function.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (φ : C →+* D))) :=
     (RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.1 hff).2
   have h := mem_topology_of_family B S hS (U := specObj B S hS T' C hC) (I := PUnit.{u + 2})
     (fun _ ↦ B.obj hD) (fun _ ↦ (specMap B S hS T' hC hD φ).left) (fun _ ↦ hflat)
@@ -67,8 +69,8 @@ end Cover
 section Separation
 
 variable {C D : Type u} [CommRing C] [Algebra (ringOf B S hS T') C] [CommRing D]
-  [Algebra (ringOf B S hS T') D] (hC : B.Contains (Spec (CommRingCat.of C)))
-  (hD : B.Contains (Spec (CommRingCat.of D))) (φ : C →ₐ[ringOf B S hS T'] D)
+  [Algebra (ringOf B S hS T') D] (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of C)))
+  (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D))) (φ : C →ₐ[ringOf B S hS T'] D)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
 
 include hF in
@@ -91,21 +93,21 @@ end Separation
 section Glue
 
 variable {D : Type u} [CommRing D] [Algebra (ringOf B S hS T') D]
-  (hA : B.Contains (Spec (CommRingCat.of (ringOf B S hS T'))))
-  (hD : B.Contains (Spec (CommRingCat.of D)))
-  (hDD : B.Contains (Spec (CommRingCat.of (D ⊗[ringOf B S hS T'] D))))
+  (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ringOf B S hS T'))))
+  (hD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of D)))
+  (hDD : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (D ⊗[ringOf B S hS T'] D))))
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- The two projections of `Spec (D ⊗ D)` and their pullback property. -/
 lemma isPullback_specMap_tensor :
-    IsPullback (Spec.map (CommRingCat.ofHom ((Algebra.TensorProduct.includeLeft :
+    IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Algebra.TensorProduct.includeLeft :
         D →ₐ[ringOf B S hS T'] D ⊗[ringOf B S hS T'] D) : D →+* D ⊗[ringOf B S hS T'] D)))
-      (Spec.map (CommRingCat.ofHom ((Algebra.TensorProduct.includeRight :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Algebra.TensorProduct.includeRight :
         D →ₐ[ringOf B S hS T'] D ⊗[ringOf B S hS T'] D) : D →+* D ⊗[ringOf B S hS T'] D)))
-      (Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D)))
-      (Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D))) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D))) :=
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct (ringOf B S hS T') D D)
 
 include hF in
@@ -129,9 +131,9 @@ theorem exists_of_map_specMap_eq (hff : (algebraMap (ringOf B S hS T') D).Faithf
     (fun _ ↦ specMap B S hS T' hA hD (Algebra.ofId _ D))
     hcov' (fun _ ↦ yonedaEquiv.symm z) (fun _ _ Z s t hst ↦ by
       have hst' : (BigFppfOver.toScheme B S hS).map s ≫
-          Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D)) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D)) =
           (BigFppfOver.toScheme B S hS).map t ≫
-            Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D)) := by
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') D)) := by
         have := congrArg (BigFppfOver.toScheme B S hS).map hst
         rw [Functor.map_comp, Functor.map_comp, toScheme_map_specMap] at this
         exact this
@@ -166,3 +168,4 @@ end Glue
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

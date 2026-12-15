@@ -186,7 +186,7 @@ attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-! The five instances making the derived category of modules on a slice of the site available
 — a sheafification for abelian sheaves there, the identification of its weak equivalences with
@@ -202,8 +202,8 @@ did not import the host.  Keeping both copies is not merely redundant: the type
 one name resolution happened to pick, and a statement proved against one copy would not compose
 with a statement proved against the other. -/
 
-attribute [local instance] hasSheafifyOver wEqualsLocallyBijectiveOver additiveOverMap
-  preservesFiniteLimitsOverMap preservesFiniteColimitsOverMap
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafifyOver Stacks.AlgebraicGeometry.RingedSite.wEqualsLocallyBijectiveOver Stacks.AlgebraicGeometry.RingedSite.additiveOverMap
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimitsOverMap Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimitsOverMap
 
 /-! ### The unit presheaf law -/
 
@@ -211,7 +211,7 @@ attribute [local instance] hasSheafifyOver wEqualsLocallyBijectiveOver additiveO
 functor.** It is `Stacks.SheafOfModules.overMapIdIso` transported to unbounded derived
 categories, followed by the identification of the derived action of the identity functor with
 the identity functor. -/
-def overMapIdDerivedIso (V : X.C) :
+def _root_.Stacks.AlgebraicGeometry.RingedSite.overMapIdDerivedIso (V : X.C) :
     (SheafOfModules.overMap.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (𝟙 V)).mapDerivedCategory ≅
       𝟭 (DerivedCategory
@@ -223,23 +223,23 @@ def overMapIdDerivedIso (V : X.C) :
 /-- **The restriction map of the section complexes of a complex of `O`-modules along an arrow of
 the site.** Over an arrow `g : W ⟶ V` it is, in each degree, the restriction map of the
 underlying presheaf of abelian groups of that degree of the complex. -/
-abbrev sectionComplexRestrict
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.sectionComplexRestrict
     (A : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {V W : X.C} (g : W ⟶ V) :
-    sectionComplex X A V ⟶ sectionComplex X A W :=
+    Stacks.AlgebraicGeometry.RingedSite.sectionComplex X A V ⟶ Stacks.AlgebraicGeometry.RingedSite.sectionComplex X A W :=
   (NatTrans.mapHomologicalComplex
     (Functor.whiskerLeft (sheafToPresheaf X.J AddCommGrpCat.{u})
       ((evaluation X.Cᵒᵖ AddCommGrpCat.{u}).map g.op)) (ComplexShape.up ℤ)).app
-    (underlyingComplex X A)
+    (Stacks.AlgebraicGeometry.RingedSite.underlyingComplex X A)
 
 /-- **The degreewise description of the restriction map of section complexes**: in degree `n` it
 is the restriction map of the underlying presheaf of the degree-`n` term. -/
-theorem sectionComplexRestrict_f
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sectionComplexRestrict_f
     (A : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {V W : X.C} (g : W ⟶ V) (n : ℤ) :
-    (sectionComplexRestrict X A g).f n =
+    (Stacks.AlgebraicGeometry.RingedSite.sectionComplexRestrict X A g).f n =
       ((sheafToPresheaf X.J AddCommGrpCat.{u}).obj
-        ((underlyingComplex X A).X n)).map g.op :=
+        ((Stacks.AlgebraicGeometry.RingedSite.underlyingComplex X A).X n)).map g.op :=
   rfl
 
 end AlgebraicGeometry.RingedSite

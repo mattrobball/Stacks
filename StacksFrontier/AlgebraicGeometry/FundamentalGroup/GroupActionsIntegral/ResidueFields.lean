@@ -35,11 +35,13 @@ and separable closedness of the residue field.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 0BSQ normal_local_domain_sepClosed_fractionField_isStrictlyHenselian
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
-open Polynomial
+open _root_.Polynomial
 
 private lemma residueField_perfect
     (R : Type*) [CommRing R] [IsLocalRing R] [IsDomain R]
@@ -133,3 +135,4 @@ public theorem isAlgClosed_residueField_of_normal
   infer_instance
 
 end IsLocalRing
+end Stacks

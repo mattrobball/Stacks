@@ -202,7 +202,7 @@ let `φ : E ⟶ P` be locally of finite type and `G ∈ D(𝒪_P)` with defined 
 restriction of `c_p(G)` along `φ`. -/
 theorem modificationChernClass_eq_zero_of_derivedPullback_iso (p : ℕ) {P : Scheme.{u}}
     (sP : P ⟶ C.S) [LocallyOfFiniteType sP]
-    (φ : pullback (modificationProjectionAtInfinity f b) z ⟶ P) [LocallyOfFiniteType φ]
+    (φ : Limits.pullback (modificationProjectionAtInfinity f b) z ⟶ P) [LocallyOfFiniteType φ]
     (hφ : φ ≫ sP = pullback.fst (modificationProjectionAtInfinity f b) z ≫
       modificationInclusionAtInfinity f b ≫ modificationProjection f b ≫ f)
     {G : DerivedCategory P.Modules} (hG : HasDefinedChernClasses G)
@@ -277,7 +277,7 @@ theorem isPullback_exceptionalDivisorToFibreAtInfinity :
         ← Scheme.IdealSheafData.comap_comp]
       rfl
     rw [hE, Scheme.IdealSheafData.comap_sup, ← ker_modificationInclusionAtInfinity_blowupAtInfinity
-      i.ker f, ker_comap_self, sup_bot_eq]
+      i.ker f, AlgebraicGeometry.ker_comap_self, sup_bot_eq]
 
 /-- **The base change of `𝐏¹_Z ⟶ W` along `E ⟶ W` is `Z ⟶ C_ZX ⟶ E`**, the vertex of the
 normal cone followed by the open immersion `C_ZX ⟶ E` of Stacks 0FBH: the exceptional divisor

@@ -119,15 +119,15 @@ namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
 /-- **A twist of a coherent sheaf on `Proj 𝒮` is coherent**, for a graded ring generated in
 degree one over its degree-zero part: `𝒪(d)` is invertible there, and the tensor product of a
 coherent sheaf with an invertible one is coherent. -/
-theorem isCoherent_twistSheafOfModules {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistSheafOfModules {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S]
     [AddSubgroupClass σ S] (𝒮 : ℕ → σ) [GradedRing 𝒮]
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤)
     (F : (AlgebraicGeometry.Proj 𝒮).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (d : ℤ) :
-    _root_.SheafOfModules.IsCoherent (twistSheafOfModules 𝒮 F d) :=
-  @AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible
-    (AlgebraicGeometry.Proj 𝒮) F (twistingSheaf 𝒮 d) hF
-    (algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen d)
+    (hF : Stacks.Root.SheafOfModules.IsCoherent F) (d : ℤ) :
+    Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F d) :=
+  @Stacks.AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible
+    (AlgebraicGeometry.Proj 𝒮) F (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d) hF
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf 𝒮 hgen d)
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
@@ -154,7 +154,7 @@ def cohomologyZeroIsoSections (F : (AlgebraicGeometry.Proj (polyGrading R n)).Mo
 [Stacks, Tag 01YS] clause (3) at `i = 0`, with `H⁰` identified with `Γ`. -/
 theorem moduleFinite_sections_of_isCoherent [IsNoetherianRing R]
     (F : (AlgebraicGeometry.Proj (polyGrading R n)).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     Module.Finite R ((ModuleCat.restrictScalars.{u} (coeffScalar R n)).obj
       ((Stacks.Cohomology.sectionsFunctor
         (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).obj F)) :=
@@ -169,13 +169,13 @@ variable (F : (AlgebraicGeometry.Proj (polyGrading R n)).Modules)
 /-- **Each `Γ(ℙⁿ_R, ℱ(d))` is a finite `R`-module** for `ℱ` coherent: the twist is coherent and
 the previous statement applies to it. -/
 theorem moduleFinite_twistedSectionsComponent [IsNoetherianRing R]
-    (hF : _root_.SheafOfModules.IsCoherent F) (d : ℤ) :
+    (hF : Root.SheafOfModules.IsCoherent F) (d : ℤ) :
     Module.Finite R ((ModuleCat.restrictScalars.{u} (coeffScalar R n)).obj
       ((Stacks.Cohomology.sectionsFunctor
         (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).obj
-          (twistSheafOfModules (polyGrading R n) F d))) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading R n) F d))) :=
   moduleFinite_sections_of_isCoherent R n _
-    (isCoherent_twistSheafOfModules (polyGrading R n)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_twistSheafOfModules (polyGrading R n)
       (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin (n + 1)) R) F hF d)
 
 /-! ### The homogeneous pieces span finitely generated submodules -/
@@ -184,19 +184,19 @@ theorem moduleFinite_twistedSectionsComponent [IsNoetherianRing R]
 `R[T₀, …, Tₙ]`-submodule**, for `ℱ` coherent on `ℙⁿ_R` over a Noetherian ring: the piece is
 `Γ(ℙⁿ_R, ℱ(d))`, a finite `R`-module, and a coefficient acts as a constant polynomial. -/
 theorem fg_span_twistedGlobalSectionsGrading [IsNoetherianRing R]
-    (hF : _root_.SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (D : TwistedGlobalSectionsModule (polyGrading R n) F) (d : ℤ) :
     letI := D.moduleInst
     (Submodule.span (MvPolynomial (Fin (n + 1)) R)
       (twistedGlobalSectionsGrading (polyGrading R n) F d :
-        Set (twistedGlobalSections (polyGrading R n) F))).FG := by
+        Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections (polyGrading R n) F))).FG := by
   classical
   let := D.moduleInst
   let : Module R (twistedSectionsComponent (polyGrading R n) F d) :=
     ((ModuleCat.restrictScalars.{u} (coeffScalar R n)).obj
       ((Stacks.Cohomology.sectionsFunctor
         (AlgebraicGeometry.Proj (polyGrading R n)) ⊤).obj
-          (twistSheafOfModules (polyGrading R n) F d))).isModule
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafOfModules (polyGrading R n) F d))).isModule
   have hfin : Module.Finite R (twistedSectionsComponent (polyGrading R n) F d) :=
     moduleFinite_twistedSectionsComponent R n F hF d
   obtain ⟨t, ht⟩ := Module.finite_def.mp hfin
@@ -216,15 +216,15 @@ is produced by
 is what makes `Stacks.ProjectiveSpace.Cohomology.moduleFinite_truncation_of_isCoherent` the
 clause. -/
 theorem moduleFinite_truncation_of_span_grading [IsNoetherianRing R]
-    (hF : _root_.SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (D : TwistedGlobalSectionsModule (polyGrading R n) F) (k B : ℤ)
     (hstep : letI := D.moduleInst
       ∀ d : ℤ, B < d →
         (twistedGlobalSectionsGrading (polyGrading R n) F d :
-            Set (twistedGlobalSections (polyGrading R n) F)) ⊆
+            Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections (polyGrading R n) F)) ⊆
           Submodule.span (MvPolynomial (Fin (n + 1)) R)
             (twistedGlobalSectionsGrading (polyGrading R n) F (d - 1) :
-              Set (twistedGlobalSections (polyGrading R n) F))) :
+              Set (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistedGlobalSections (polyGrading R n) F))) :
     letI := D.moduleInst
     Module.Finite (MvPolynomial (Fin (n + 1)) R)
       (TwistedGlobalSectionsModule.truncation (polyGrading R n) F D k) :=

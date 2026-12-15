@@ -64,7 +64,8 @@ for cochain complexes in an arbitrary preadditive category, and `shiftHomCochain
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 universe u v w
 
@@ -73,6 +74,7 @@ variable {R : Type u} [CommRing R]
 namespace CochainComplex.HomComplex
 
 namespace Cochain
+open scoped _root_.CochainComplex.HomComplex.Cochain
 
 variable {C : Type*} [Category C] [Preadditive C]
 
@@ -170,9 +172,9 @@ a right module introduces no sign — and on the target with the Koszul-signed s
 @[stacks 0FQ9 "left modules"]
 theorem LeftAction.shiftHomCochain_comp (act : A.LeftAction M) (a b p q : ℤ) (α : A.grading p)
     (z : Cochain M N q) :
-    shiftHomCochain M N a b (p + q) ((act.action p α).comp z rfl) =
-      ((act.shift b).action p α).comp (shiftHomCochain M N a b q z) (by omega) := by
-  rw [HomComplex.shiftHomCochain_comp, LeftAction.shift_action, Cochain.units_smul_comp]
+    Stacks.CochainComplex.HomComplex.shiftHomCochain M N a b (p + q) ((act.action p α).comp z rfl) =
+      ((act.shift b).action p α).comp (Stacks.CochainComplex.HomComplex.shiftHomCochain M N a b q z) (by omega) := by
+  rw [Stacks.CochainComplex.HomComplex.shiftHomCochain_comp, LeftAction.shift_action, Cochain.units_smul_comp]
 
 /-- **Stacks 0FQ9**, right modules. If `M` is a right differential graded `A`-module then the
 identification `Hom^•(M, N)[a - b] ≅ Hom^•(M[b], N[a])` of Tag 0FNN is a map of left differential
@@ -183,15 +185,16 @@ where that factor is `(-1)^(p k)`. -/
 @[stacks 0FQ9 "right modules"]
 theorem RightAction.shiftHomCochain_homAction (t : A.RightAction M) (a b p q : ℤ)
     (α : A.grading p) (z : Cochain M N q) :
-    shiftHomCochain M N a b (p + q)
+    Stacks.CochainComplex.HomComplex.shiftHomCochain M N a b (p + q)
         ((p * (a - b)).negOnePow • (t.homLeftAction N).homAction p q (p + q) (by omega) α z) =
       ((t.shift b).homLeftAction (N⟦a⟧)).homAction p (q + (b - a)) (p + q + (b - a)) (by omega) α
-        (shiftHomCochain M N a b q z) := by
+        (Stacks.CochainComplex.HomComplex.shiftHomCochain M N a b q z) := by
   rw [RightAction.homLeftAction_homAction, RightAction.homLeftAction_homAction,
-    shiftHomCochain_units_smul, shiftHomCochain_units_smul, HomComplex.shiftHomCochain_comp,
+    Stacks.CochainComplex.HomComplex.shiftHomCochain_units_smul, Stacks.CochainComplex.HomComplex.shiftHomCochain_units_smul, Stacks.CochainComplex.HomComplex.shiftHomCochain_comp,
     RightAction.shift_action, Cochain.units_smul_comp]
   simp only [smul_smul, ← Int.negOnePow_add]
   congr 1
-  exact negOnePow_congr (c := p * a - p * b) (by ring)
+  exact Stacks.CochainComplex.HomComplex.negOnePow_congr (c := p * a - p * b) (by ring)
 
 end DifferentialGradedAlgebra
+end Stacks

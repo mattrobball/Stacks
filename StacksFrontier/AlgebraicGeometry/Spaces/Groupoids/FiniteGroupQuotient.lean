@@ -45,20 +45,22 @@ composed with `CategoryTheory.Over.prodLeftIsoPullback`, so a property respectin
 isomorphisms transfers.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A morphism property which respects isomorphisms and holds for the diagonal of `U ⟶ S`
 holds for the underlying morphism of the graph `prod.lift f.hom (𝟙 U)` of an automorphism
 `f` of `U` over `S`. -/
-theorem property_graph (U : Over S) (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+theorem property_graph (U : Over S) (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     (hP : P (pullback.diagonal U.hom)) (f : Aut U) :
     P ((prod.lift f.asIso.hom (𝟙 U) : U ⟶ U ⨯ U).left) := by
   let d : U ⟶ U ⨯ U := prod.lift (𝟙 U) (𝟙 U)
@@ -87,15 +89,15 @@ theorem isClosedImmersion_autGraph (U : Over S) [_root_.AlgebraicGeometry.IsSepa
     _root_.AlgebraicGeometry.IsClosedImmersion
       ((prod.lift f.asIso.hom (𝟙 U) : U ⟶ U ⨯ U).left) :=
   property_graph U (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} :
-    MorphismProperty Scheme.{u}) inferInstance f
+    MorphismProperty AlgebraicGeometry.Scheme.{u}) inferInstance f
 
 /-- The graph of an automorphism of a quasi-separated `S`-scheme is quasi-compact on
 underlying schemes. -/
-theorem quasiCompact_graph (U : Over S) [QuasiSeparated U.hom] (f : Aut U) :
-    QuasiCompact ((prod.lift f.asIso.hom (𝟙 U) : U ⟶ U ⨯ U).left) := by
-  have : MorphismProperty.RespectsIso (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+theorem quasiCompact_graph (U : Over S) [AlgebraicGeometry.QuasiSeparated U.hom] (f : Aut U) :
+    AlgebraicGeometry.QuasiCompact ((prod.lift f.asIso.hom (𝟙 U) : U ⟶ U ⨯ U).left) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ _ _ => inferInstance
-  exact property_graph U (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) inferInstance f
+  exact property_graph U (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) inferInstance f
 
 /-- The coproduct inclusions of an `S`-scheme `U` are carried to the coproduct inclusions
 of its underlying scheme. -/
@@ -111,7 +113,7 @@ theorem left_ι_actionRelationUnderlyingIso (U : Over S) (G : Type v) [Group G] 
 out of a coproduct of copies of `U` in `CategoryTheory.Over S`, indexed by a small type, as
 soon as it holds for the descent of the restrictions to the summands over a shrunken index
 type. -/
-theorem property_left_of_sigmaDesc {U W : Over S} (P : MorphismProperty Scheme.{u})
+theorem property_left_of_sigmaDesc {U W : Over S} (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] (G : Type v) [Group G] [Small.{u} G] (j : (∐ fun _ : G => U) ⟶ W)
     (h : P (Sigma.desc fun i : Shrink.{u} G =>
       (Sigma.ι (fun _ : G => U) ((equivShrink.{u} G).symm i) ≫ j).left)) : P j.left := by
@@ -142,27 +144,27 @@ theorem property_left_of_sigmaDesc {U W : Over S} (P : MorphismProperty Scheme.{
 
 /-- A finite coproduct of quasi-compact morphisms with a common target is quasi-compact: the
 preimage of an affine open is the union of the images of the finitely many preimages. -/
-theorem quasiCompact_sigmaDesc_of_finite {ι : Type u} [Finite ι] {Y : ι → Scheme.{u}}
-    {T : Scheme.{u}} (f : ∀ i, Y i ⟶ T) (hf : ∀ i, QuasiCompact (f i)) :
-    QuasiCompact (Sigma.desc f) := by
-  refine quasiCompact_iff_forall_isAffineOpen.mpr fun W hW => ?_
+theorem quasiCompact_sigmaDesc_of_finite {ι : Type u} [Finite ι] {Y : ι → AlgebraicGeometry.Scheme.{u}}
+    {T : AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ T) (hf : ∀ i, AlgebraicGeometry.QuasiCompact (f i)) :
+    AlgebraicGeometry.QuasiCompact (Sigma.desc f) := by
+  refine AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen.mpr fun W hW => ?_
   change IsCompact ((Sigma.desc f).base ⁻¹' (W : Set T))
   have hdecomp : ((Sigma.desc f).base ⁻¹' (W : Set T)) =
       ⋃ i, (Sigma.ι Y i).base '' ((f i).base ⁻¹' (W : Set T)) := by
     ext x
     refine ⟨fun hx => ?_, fun hx => ?_⟩
-    · obtain ⟨⟨i, y⟩, rfl⟩ := (sigmaMk Y).surjective x
-      rw [sigmaMk_mk]
+    · obtain ⟨⟨i, y⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk Y).surjective x
+      rw [AlgebraicGeometry.sigmaMk_mk]
       refine Set.mem_iUnion.mpr ⟨i, y, ?_, rfl⟩
       change (f i).base y ∈ W
-      simpa [← Scheme.Hom.comp_apply] using hx
+      simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply] using hx
     · obtain ⟨i, y, hy, rfl⟩ := Set.mem_iUnion.mp hx
       change (f i).base y ∈ W at hy
-      simpa [← Scheme.Hom.comp_apply] using hy
+      simpa [← AlgebraicGeometry.Scheme.Hom.comp_apply] using hy
   rw [hdecomp]
   exact isCompact_iUnion fun i =>
-    ((quasiCompact_iff_forall_isAffineOpen.mp (hf i)) W hW).image
-      (Scheme.Hom.continuous (Sigma.ι Y i))
+    ((AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen.mp (hf i)) W hW).image
+      (AlgebraicGeometry.Scheme.Hom.continuous (Sigma.ι Y i))
 
 /-- The restriction of the graph relation of a group action to the summand indexed by `g` is
 the graph of the automorphism `g` acts by. -/
@@ -191,11 +193,11 @@ theorem isClosedImmersion_actionRelation (U : Over S) (G : Type v) [Group G] [Fi
     [_root_.AlgebraicGeometry.IsSeparated U.hom] :
     _root_.AlgebraicGeometry.IsClosedImmersion (actionRelation U G a).left := by
   have : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ _ _ => inferInstance
   have hfinite : _root_.AlgebraicGeometry.IsFinite (actionRelation U G a).left := by
     refine property_left_of_sigmaDesc
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) G _ ?_
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G _ ?_
     have (i : Shrink.{u} G) : _root_.AlgebraicGeometry.IsFinite ((Sigma.ι (fun _ : G => U)
         ((equivShrink.{u} G).symm i) ≫ actionRelation U G a).left) := by
       rw [ι_comp_actionRelation]
@@ -210,11 +212,11 @@ theorem isClosedImmersion_actionRelation (U : Over S) (G : Type v) [Group G] [Fi
 over `S` is quasi-compact: it is a finite coproduct of graphs of automorphisms of a
 quasi-separated scheme. -/
 theorem quasiCompact_actionRelation (U : Over S) (G : Type v) [Group G] [Finite G]
-    [Small.{u} G] (a : G →* Aut U) [QuasiSeparated U.hom] :
-    QuasiCompact (actionRelation U G a).left := by
-  have : MorphismProperty.RespectsIso (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+    [Small.{u} G] (a : G →* Aut U) [AlgebraicGeometry.QuasiSeparated U.hom] :
+    AlgebraicGeometry.QuasiCompact (actionRelation U G a).left := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.respectsIso_of_isStableUnderComposition fun _ _ _ _ => inferInstance
-  refine property_left_of_sigmaDesc (@QuasiCompact.{u} : MorphismProperty Scheme.{u}) G _ ?_
+  refine property_left_of_sigmaDesc (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) G _ ?_
   refine quasiCompact_sigmaDesc_of_finite _ fun i => ?_
   rw [ι_comp_actionRelation]
   exact quasiCompact_graph U (a ((equivShrink.{u} G).symm i))
@@ -222,3 +224,4 @@ theorem quasiCompact_actionRelation (U : Over S) (G : Type v) [Group G] [Finite 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

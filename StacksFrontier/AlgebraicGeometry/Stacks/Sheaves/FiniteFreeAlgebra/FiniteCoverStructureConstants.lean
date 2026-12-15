@@ -31,9 +31,10 @@ equivalent to the quotient stack `[X/G]` of the conjugation action of the unit-f
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -82,11 +83,11 @@ extension of `AlgebraicGeometry.FiniteFreeAlgebra.specQuotientPrestack` across t
 big fppf site over `S`, to the quotient stack `[X/G]` of the conjugation action of the \
 unit-fixing subgroup `G` of `GL_d` on the scheme `X` of structure constants"]
 theorem nonempty_isEquivalenceOver_finiteCover_conjugationQuotient :
-    Nonempty (Functor.IsEquivalenceOver
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (Space.structureConstantsQuotientStack 𝒞 S hS d (Space.terminalSpace 𝒞 S hS)).p
-      (Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
+      (CategoryTheory.Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
         (B := 𝒞) (S := S) (hS := hS) (d := d)))
-      (Functor.Stackification.extend
+      (CategoryTheory.Functor.Stackification.extend
         (AlgebraicGeometry.Stack.isFibredOneMorphism_toQuotientStack
           (conjugationGroupoidInSpaces 𝒞 S hS d (isAlgebraicSpace_conjugationGroup 𝒞 S hS d)
           (isAlgebraicSpace_conjugationObject 𝒞 S hS d)))
@@ -110,3 +111,4 @@ theorem nonempty_isEquivalenceOver_finiteCover_conjugationQuotient :
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

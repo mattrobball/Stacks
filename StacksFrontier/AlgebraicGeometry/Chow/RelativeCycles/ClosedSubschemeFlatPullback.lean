@@ -52,9 +52,9 @@ theorem fibreDim_flatPullbackClosedSubscheme_le (f : X ⟶ S) [LocallyOfFiniteTy
     [LocallyOfFiniteType fU] (j : U ⟶ X) [LocallyOfFiniteType j] [Flat j] (h : j ≫ f = fU)
     (e : ℕ) (he : AlgebraicGeometry.RelativeDimension j e) (i : Z ⟶ X) [IsClosedImmersion i]
     (r : ℕ)
-    (hZ : ∀ s : S, topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤
+    (hZ : ∀ s : S, topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤
       (r : WithBot ℕ∞)) (s : S) :
-    topologicalKrullDim (pullback (pullback.snd i j) (fU.fiberι s) : Scheme.{u}) ≤
+    topologicalKrullDim (Limits.pullback (pullback.snd i j) (fU.fiberι s) : Scheme.{u}) ≤
       ((r + e : ℕ) : WithBot ℕ∞) := by
   have hb := supportDimension_le_of_flatPullback f fU j h e he
     ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)) r
@@ -80,7 +80,7 @@ theorem familyAssociatedToClosedSubscheme_flatPullback (f : X ⟶ S) [LocallyOfF
     (fU : U ⟶ S) [LocallyOfFiniteType fU] (j : U ⟶ X) [LocallyOfFiniteType j] [Flat j]
     (h : j ≫ f = fU) (e : ℕ) (he : AlgebraicGeometry.RelativeDimension j e) (i : Z ⟶ X)
     [IsClosedImmersion i] (r : ℕ)
-    (hZ : ∀ s : S, topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤
+    (hZ : ∀ s : S, topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤
       (r : WithBot ℕ∞)) :
     flatPullbackFamily f fU j h e he r (familyAssociatedToClosedSubscheme f i r) =
       familyAssociatedToClosedSubscheme fU (pullback.snd i j) (r + e) := by

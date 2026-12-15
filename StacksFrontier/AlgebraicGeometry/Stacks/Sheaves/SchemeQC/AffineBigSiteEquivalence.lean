@@ -64,15 +64,17 @@ module on a set in `Type (u + 1)` lies in `QC((Aff/S), O)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.ZariskiCharts
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0H00.** Let `S` be a scheme in a big fppf site `B`. Then `QC((Aff/S), O)` — the
 triangulated category of quasi-coherent objects (Stacks 0GYV) of the derived category of
@@ -155,3 +157,4 @@ theorem affineBigSiteQuasiCoherentDerivedEquivalence_inverse
   rfl
 
 end AlgebraicGeometry.Stack
+end Stacks

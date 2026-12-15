@@ -36,9 +36,10 @@ with `Algebra.IsGeometricallyIntegral.of_algEquiv`.
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -99,3 +100,4 @@ public theorem exists_fg_ideal_forall_blowup_chart_exists_away_basis
     R S M f r hfibre hfp hrank
 
 end
+end Stacks

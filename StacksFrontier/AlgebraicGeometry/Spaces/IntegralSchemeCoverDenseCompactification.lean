@@ -75,17 +75,19 @@ reduction step of the proof of Stacks 09YB, assembled from tagged results.
 * [Stacks Project, Tag 03ZR](https://stacks.math.columbia.edu/tag/03ZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The morphism from the source of a quasi-compact morphism onto its scheme-theoretic image is
@@ -193,3 +195,4 @@ theorem exists_isSchemeTheoreticallyDense_isIntegralHom_factorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

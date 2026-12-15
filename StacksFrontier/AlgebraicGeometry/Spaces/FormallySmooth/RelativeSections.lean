@@ -38,23 +38,25 @@ of algebraic spaces is formally smooth.
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A' : Type u} [CommRing A'] {s₀ : Spec (.of A') ⟶ S} {hA' : B.Contains (Spec (.of A'))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A' : Type u} [CommRing A'] {s₀ : AlgebraicGeometry.Spec (.of A') ⟶ S} {hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : X ⟶ yoneda.obj (specOver B S hS s₀ A' hA'))
 
 /-- The spectrum of `R` lies in the site; an instance argument, so that it is found rather than
 passed. -/
 abbrev InSite (B : BigFppfSite.{u}) (R : Type u) [CommRing R] : Prop :=
-  Fact (B.Contains (Spec (.of R)))
+  Fact (B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- **The sections of `X` over `Spec R` lying over `Spec A'`.** -/
 def RelSec (R : Type u) [CommRing R] [Algebra A' R] [hR : InSite B R] : Type u :=
@@ -141,7 +143,7 @@ theorem existsUnique_glue (hX : IsAlgebraicSpace B S hS X)
     (Stacks.Smooth.isFirstOrderThickening_specMap (CommRingCat.ofHom g₂.toRingHom) hsurj
       hsq).isThickening
   have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f) := by
-    change _root_.AlgebraicGeometry.IsAffineHom (Spec.map _)
+    change _root_.AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map _)
     infer_instance
   have hpo : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
@@ -175,7 +177,7 @@ theorem isPullback_specOverHom_tensor [Algebra R R'] [IsScalarTower A' R R']
         ((Algebra.TensorProduct.includeRight : R' →ₐ[R] R' ⊗[R] R').restrictScalars A'))
       (specOverHom B S hS s₀ hR.out hR'.out (IsScalarTower.toAlgHom A' R R'))
       (specOverHom B S hS s₀ hR.out hR'.out (IsScalarTower.toAlgHom A' R R')) := by
-  have h := isPullback_SpecMap_of_isPushout _ _ _ _
+  have h := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct R R' R')
   have : ReflectsLimit (cospan (specOverHom B S hS s₀ hR.out hR'.out
       (IsScalarTower.toAlgHom A' R R')) (specOverHom B S hS s₀ hR.out hR'.out
@@ -193,15 +195,15 @@ theorem existsUnique_descend (hX : IsAlgebraicSpace B S hS X) [Algebra R R']
       (map ((Algebra.TensorProduct.includeRight : R' →ₐ[R] R' ⊗[R] R').restrictScalars A') s' :
         RelSec p (R' ⊗[R] R'))) :
     ∃! s : RelSec p R, map (IsScalarTower.toAlgHom A' R R') s = s' := by
-  have hsurj : Surjective ((BigFppfOver.toScheme B S hS).map
+  have hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map
       (specOverHom B S hS s₀ hR.out hR'.out (IsScalarTower.toAlgHom A' R R'))) := by
-    change Surjective (Spec.map (CommRingCat.ofHom (algebraMap R R')))
-    rw [surjective_iff]
+    change AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')))
+    rw [AlgebraicGeometry.surjective_iff]
     exact PrimeSpectrum.comap_surjective_of_faithfullyFlat
-  have het : Etale ((BigFppfOver.toScheme B S hS).map
+  have het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (specOverHom B S hS s₀ hR.out hR'.out (IsScalarTower.toAlgHom A' R R'))) := by
-    change Etale (Spec.map (CommRingCat.ofHom (algebraMap R R')))
-    rw [HasRingHomProperty.Spec_iff (P := @Etale), CommRingCat.hom_ofHom, RingHom.etale_algebraMap]
+    change AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')))
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale), CommRingCat.hom_ofHom, RingHom.etale_algebraMap]
     infer_instance
   have hbij := BigFppfOver.bijective_mapToEqualizer_of_isSheaf_of_etale B S hS X hX.isSheaf _ _ _
     (isPullback_specOverHom_tensor (R := R) (R' := R')) hsurj het
@@ -229,3 +231,4 @@ end RelSec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,15 +53,17 @@ descent applied with the property of being étale. No algebraicity of `Y'` is ne
 * [Stacks Project, Tag 03FR](https://stacks.math.columbia.edu/tag/03FR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Represented base changes and the chosen pullback -/
 
@@ -79,7 +81,7 @@ theorem relativelyRepresentable_pullback_snd_of_isPullback
 /-- The relatively representable form of a property for the chosen base change gives the
 property for every represented base change; the converse is
 `AlgebraicGeometry.Space.presheaf_pullback_snd_of_isPullback`. -/
-theorem of_presheaf_pullback_snd_of_isPullback {Q : MorphismProperty Scheme.{u}}
+theorem of_presheaf_pullback_snd_of_isPullback {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {a b : BigFppfOver B S hS}
     {g : yoneda.obj a ⟶ Y} {fst : yoneda.obj b ⟶ X} {s : b ⟶ a}
     (sq : IsPullback fst (yoneda.map s) f g)
@@ -98,13 +100,13 @@ points of `Y`, and let `Q` be a property of morphisms of schemes which is Zarisk
 target and descends along the surjective flat morphisms locally of finite presentation. If the
 base change of `f : X ⟶ Y` along every composite `h_b ⟶ h_{U_i} ⟶ Y` is representable with `Q`,
 then so is its base change along any `ζ : h_W ⟶ Y` for which it is representable at all. -/
-theorem presheaf_pullback_snd_of_forall_point {Q : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtTarget Q]
-    [Q.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+theorem presheaf_pullback_snd_of_forall_point {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtTarget Q]
+    [Q.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {I : Type (u + 1)} {U : I → BigFppfOver B S hS}
     (ξ : ∀ i, yoneda.obj (U i) ⟶ Y)
     (hξ : ∀ i, (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (ξ i))
     (hcov : ∀ y : points B S hS Y, ∃ i, y ∈ Set.range (pointsMap B S hS (yoneda.obj (U i)) (ξ i)))
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
@@ -147,7 +149,7 @@ theorem isFinite_and_isEtale_of_forall_point
     (π : Y' ⟶ Y) (hπ : IsAffineHom B S hS π)
     (h : ∀ y : points B S hS Y, ∃ (U : BigFppfOver B S hS) (ξ : yoneda.obj U ⟶ Y)
         (V : BigFppfOver B S hS) (p : V ⟶ U) (i : yoneda.obj V ⟶ Y'),
-        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf ξ ∧
         y ∈ Set.range (pointsMap B S hS (yoneda.obj U) ξ) ∧
         IsPullback i (yoneda.map p) π ξ ∧
@@ -162,7 +164,7 @@ theorem isFinite_and_isEtale_of_forall_point
       IsPullback (yoneda.map (pullback.fst (p y) r) ≫ i y)
         (yoneda.map (pullback.snd (p y) r)) π (yoneda.map r ≫ ξ y) :=
     fun y _ r ↦ ((IsPullback.of_hasPullback (p y) r).map yoneda).paste_horiz (hsq y)
-  have hbc : ∀ (Q : MorphismProperty Scheme.{u}) [Q.IsStableUnderBaseChange]
+  have hbc : ∀ (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsStableUnderBaseChange]
       (y : points B S hS Y) {b : BigFppfOver B S hS} (r : b ⟶ U y),
       Q ((BigFppfOver.toScheme B S hS).map (p y)) →
         Q ((BigFppfOver.toScheme B S hS).map (pullback.snd (p y) r)) := by
@@ -174,19 +176,19 @@ theorem isFinite_and_isEtale_of_forall_point
   · -- Finiteness, tested over an affine object of the site.
     have := isFinite_inf_etale_isZariskiLocalAtTarget.{u}
     have := isFinite_inf_etale_descendsAlong_fppf.{u}
-    have : (@_root_.AlgebraicGeometry.IsFinite.{u} ⊓ @Etale.{u} :
-        MorphismProperty Scheme.{u}).IsStableUnderBaseChange :=
+    have : (@_root_.AlgebraicGeometry.IsFinite.{u} ⊓ @AlgebraicGeometry.Etale.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}).IsStableUnderBaseChange :=
       MorphismProperty.IsStableUnderBaseChange.inf
     obtain ⟨W', j, q, hpb⟩ := hπ ⟨W, hW⟩ ζ
     have hkey := presheaf_pullback_snd_of_forall_point B S hS
-      (Q := (@_root_.AlgebraicGeometry.IsFinite.{u} ⊓ @Etale.{u} : MorphismProperty Scheme.{u}))
+      (Q := (@_root_.AlgebraicGeometry.IsFinite.{u} ⊓ @AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       ξ hξ hcov π (fun y _ r ↦ presheaf_pullback_snd_of_isPullback (sq y r)
         (hbc _ y r ⟨hfin y, het y⟩)) ζ
       (relativelyRepresentable_pullback_snd_of_isPullback B S hS hpb)
     exact ⟨_, q, j, W'.property, (of_presheaf_pullback_snd_of_isPullback B S hS hpb hkey).1, hpb⟩
   · -- Étaleness: every base change of `φ ≫ π` along a morphism from a representable.
-    have hE : IsZariskiLocalAtTarget (@Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+    have hE : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
     have := etale_descendsAlong_surjective_inf_flat_inf_locallyOfFinitePresentation.{u}
     have hrep₀ : yoneda.relativelyRepresentable (φ ≫ π) :=
       (Functor.relativelyRepresentable.diag_iff (F := yoneda) (X := Y)).1
@@ -206,3 +208,4 @@ theorem isFinite_and_isEtale_of_forall_point
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

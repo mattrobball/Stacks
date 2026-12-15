@@ -4,6 +4,7 @@ public import Mathlib.Topology.Algebra.FilterBasis
 public import Mathlib.Topology.Algebra.LinearTopology
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -105,3 +106,4 @@ theorem continuousSMul_iff_forall_exists_coset_smul_coset
 end TopologicalModule
 
 end
+end Stacks

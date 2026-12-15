@@ -64,9 +64,11 @@ inductive construction of a commutative ladder of resolutions of the canonical t
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v u
 
@@ -74,7 +76,7 @@ universe v u
 
 section TruncLE
 
-open Category Preadditive Pretriangulated HomologicalComplex
+open Category Preadditive Pretriangulated _root_.HomologicalComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -82,32 +84,32 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Glue
 
-variable {Q R L : CochainComplex A ℤ} (h : Q ⟶ L) (u : R ⟶ mappingCone h)
+variable {Q R L : CochainComplex A ℤ} (h : Q ⟶ L) (u : R ⟶ _root_.CochainComplex.mappingCone h)
 
 /-- The `(p, p + 1)` entry of the twisting cochain: the first component of `u`. -/
 public noncomputable def ent (p q : ℤ) : R.X p ⟶ Q.X q :=
-  if hpq : p + 1 = q then u.f p ≫ (mappingCone.fst h).val.v p q hpq else 0
+  if hpq : p + 1 = q then u.f p ≫ (_root_.CochainComplex.mappingCone.fst h).val.v p q hpq else 0
 
 public lemma ent_eq (p q : ℤ) (hpq : p + 1 = q) :
-    ent h u p q = u.f p ≫ (mappingCone.fst h).val.v p q hpq := dite_eq_left hpq
+    ent h u p q = u.f p ≫ (_root_.CochainComplex.mappingCone.fst h).val.v p q hpq := dite_eq_left hpq
 
 public lemma ent_eq_zero (p q : ℤ) (hpq : ¬ p + 1 = q) : ent h u p q = 0 := dite_eq_right hpq
 
 /-- The second component of `u`. -/
 public noncomputable def bet (p : ℤ) : R.X p ⟶ L.X p :=
-  u.f p ≫ (mappingCone.snd h).v p p (add_zero p)
+  u.f p ≫ (_root_.CochainComplex.mappingCone.snd h).v p p (add_zero p)
 
 public lemma d_ent (p q r : ℤ) (hpq : p + 1 = q) (hqr : q + 1 = r) :
     R.d p q ≫ ent h u q r + ent h u p q ≫ Q.d q r = 0 := by
   rw [ent_eq _ _ _ _ hpq, ent_eq _ _ _ _ hqr, ← assoc, ← u.comm p q, assoc,
-    mappingCone.d_fst_v h p q r hpq hqr]
+    _root_.CochainComplex.mappingCone.d_fst_v h p q r hpq hqr]
   simp
 
 public lemma d_bet (p q : ℤ) (hpq : p + 1 = q) :
     R.d p q ≫ bet h u q = ent h u p q ≫ h.f q + bet h u p ≫ L.d p q := by
   rw [ent_eq _ _ _ _ hpq]
   simp only [bet]
-  rw [← assoc, ← u.comm p q, assoc, mappingCone.d_snd_v h p q hpq]
+  rw [← assoc, ← u.comm p q, assoc, _root_.CochainComplex.mappingCone.d_snd_v h p q hpq]
   simp
 
 /-- The differential of the twisted extension in degrees `p, q`: the differential of the
@@ -190,8 +192,8 @@ public lemma glueIn_glueDesc : glueIn h u ≫ glueDesc h u = h := by
   ext p
   exact biprod.inl_desc (h.f p) (bet h u p)
 
-public lemma epi_snd_v (p : ℤ) : Epi ((mappingCone.snd h).v p p (add_zero p)) :=
-  epi_of_epi_fac (mappingCone.inr_f_snd_v h p)
+public lemma epi_snd_v (p : ℤ) : Epi ((_root_.CochainComplex.mappingCone.snd h).v p p (add_zero p)) :=
+  epi_of_epi_fac (_root_.CochainComplex.mappingCone.inr_f_snd_v h p)
 
 public lemma epi_glueDesc_f (hu : ∀ p, Epi (u.f p)) (p : ℤ) : Epi ((glueDesc h u).f p) := by
   have : Epi (bet h u p) := by
@@ -213,30 +215,30 @@ public noncomputable def glueSplitting (p : ℤ) :
   id := biprod.total
 
 public lemma tri_mor₃_f (p q : ℤ) (hpq : p + 1 = q) :
-    (mappingCone.triangle h).mor₃.f p =
-      -((mappingCone.fst h).val.v p q hpq ≫ (Q.shiftFunctorObjXIso 1 p q hpq.symm).inv) := by
+    (_root_.CochainComplex.mappingCone.triangle h).mor₃.f p =
+      -((_root_.CochainComplex.mappingCone.fst h).val.v p q hpq ≫ (Q.shiftFunctorObjXIso 1 p q hpq.symm).inv) := by
   subst hpq
-  dsimp [mappingCone.triangle]
-  simp [HomComplex.Cochain.rightShift_v _ 1 0 (zero_add 1) p p (add_zero p) (p + 1) (by omega)]
+  dsimp [_root_.CochainComplex.mappingCone.triangle]
+  simp [_root_.CochainComplex.HomComplex.Cochain.rightShift_v _ 1 0 (zero_add 1) p p (add_zero p) (p + 1) (by omega)]
 
 /-- The homotopy identity underlying `glueHomotopy`, in degree `i`. -/
 public lemma glue_homotopy_comm (i : ℤ) :
-    biprod.desc (h.f i) (bet h u i) ≫ (mappingCone.inr h).f i =
-      glueD h u i (i + 1) ≫ biprod.fst ≫ (mappingCone.inl h).v (i + 1) i (by omega) +
+    biprod.desc (h.f i) (bet h u i) ≫ (_root_.CochainComplex.mappingCone.inr h).f i =
+      glueD h u i (i + 1) ≫ biprod.fst ≫ (_root_.CochainComplex.mappingCone.inl h).v (i + 1) i (by omega) +
         ((biprod.fst : Q.X i ⊞ R.X i ⟶ Q.X i) ≫
-            (mappingCone.inl h).v i (i - 1) (by omega)) ≫ (mappingCone h).d (i - 1) i +
+            (_root_.CochainComplex.mappingCone.inl h).v i (i - 1) (by omega)) ≫ (_root_.CochainComplex.mappingCone h).d (i - 1) i +
         (biprod.snd : Q.X i ⊞ R.X i ⟶ R.X i) ≫ u.f i := by
   refine biprod.hom_ext' _ _ ?_ ?_ <;>
-    refine (mappingCone.ext_to_iff h i (i + 1) rfl _ _).2 ⟨?_, ?_⟩ <;>
+    refine (_root_.CochainComplex.mappingCone.ext_to_iff h i (i + 1) rfl _ _).2 ⟨?_, ?_⟩ <;>
     simp [glueD, bet, ent_eq h u i (i + 1) rfl,
-      mappingCone.d_fst_v h (i - 1) i (i + 1) (by omega) (by omega),
-      mappingCone.d_snd_v h (i - 1) i (by omega)]
+      _root_.CochainComplex.mappingCone.d_fst_v h (i - 1) i (i + 1) (by omega) (by omega),
+      _root_.CochainComplex.mappingCone.d_snd_v h (i - 1) i (by omega)]
 
 /-- The square `glue h u ⟶ L ⟶ mappingCone h` versus `glue h u ⟶ R ⟶ mappingCone h`
 commutes up to the homotopy given by the first component. -/
 public noncomputable def glueHomotopy :
-    Homotopy (glueDesc h u ≫ mappingCone.inr h) (gluePr h u ≫ u) where
-  hom i j := if hij : j + 1 = i then biprod.fst ≫ (mappingCone.inl h).v i j (by omega) else 0
+    Homotopy (glueDesc h u ≫ _root_.CochainComplex.mappingCone.inr h) (gluePr h u ≫ u) where
+  hom i j := if hij : j + 1 = i then biprod.fst ≫ (_root_.CochainComplex.mappingCone.inl h).v i j (by omega) else 0
   zero i j hij := dite_eq_right (by simpa using hij)
   comm i := by
     rw [dNext_eq _ (show (ComplexShape.up ℤ).Rel i (i + 1) from rfl),
@@ -246,17 +248,17 @@ public noncomputable def glueHomotopy :
 
 public lemma homOfDegreewiseSplit_glueSC :
     CochainComplex.homOfDegreewiseSplit (glueSC h u) (glueSplitting h u) =
-      u ≫ (mappingCone.triangle h).mor₃ := by
+      u ≫ (_root_.CochainComplex.mappingCone.triangle h).mor₃ := by
   ext n
   change (CochainComplex.homOfDegreewiseSplit (glueSC h u) (glueSplitting h u)).f n
-      = u.f n ≫ (mappingCone.triangle h).mor₃.f n
+      = u.f n ≫ (_root_.CochainComplex.mappingCone.triangle h).mor₃.f n
   rw [CochainComplex.homOfDegreewiseSplit_f, tri_mor₃_f h n (n + 1) rfl]
   simp only [CochainComplex.cocycleOfDegreewiseSplit, glueSC, glueSplitting,
-    HomComplex.Cocycle.mk_coe, HomComplex.Cochain.mk_v, ShortComplex.map_X₂,
+    _root_.CochainComplex.HomComplex.Cocycle.mk_coe, _root_.CochainComplex.HomComplex.Cochain.mk_v, ShortComplex.map_X₂,
     HomologicalComplex.eval_obj]
   rw [glue_d]
   have key : (biprod.inr : R.X n ⟶ Q.X n ⊞ R.X n) ≫ glueD h u n (n + 1) ≫ biprod.fst
-      = u.f n ≫ (-((mappingCone.fst h).val.v n (n + 1) rfl ≫
+      = u.f n ≫ (-((_root_.CochainComplex.mappingCone.fst h).val.v n (n + 1) rfl ≫
           (Q.shiftFunctorObjXIso 1 n (n + 1) rfl).inv)) := by
     rw [glueD_fst, ent_eq h u n (n + 1) rfl]
     simp
@@ -265,7 +267,7 @@ public lemma homOfDegreewiseSplit_glueSC :
 /-- The connecting morphism `mappingCone h ⟶ Q⟦1⟧` of the standard triangle of `h`, named so
 that its source is spelled `mappingCone h`. -/
 @[sga "4½ Etat_0 1.2.1" "special case"]
-public noncomputable def coneδ : mappingCone h ⟶ Q⟦(1 : ℤ)⟧ := (mappingCone.triangle h).mor₃
+public noncomputable def coneδ : _root_.CochainComplex.mappingCone h ⟶ Q⟦(1 : ℤ)⟧ := (_root_.CochainComplex.mappingCone.triangle h).mor₃
 
 public lemma homOfDegreewiseSplit_glueSC' :
     CochainComplex.homOfDegreewiseSplit (glueSC h u) (glueSplitting h u) = u ≫ coneδ h :=
@@ -291,7 +293,7 @@ public lemma isIso_Qh_map_of_quasiIso {X Y : CochainComplex A ℤ} (f : X ⟶ Y)
 short exact sequence `0 ⟶ Q ⟶ glue h u ⟶ R ⟶ 0` to the triangle of the mapping cone of `h`,
 with components the identity of `Q`, the map `glueDesc h u` and `u`. -/
 public noncomputable def glueTriangleMap :
-    trianglehOfDegreewiseSplit (glueSC h u) (glueSplitting h u) ⟶ mappingCone.triangleh h where
+    _root_.CochainComplex.trianglehOfDegreewiseSplit (glueSC h u) (glueSplitting h u) ⟶ _root_.CochainComplex.mappingCone.triangleh h where
   hom₁ := 𝟙 _
   hom₂ := (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map (glueDesc h u)
   hom₃ := (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map u
@@ -306,7 +308,7 @@ public noncomputable def glueTriangleMap :
     have key : (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map (gluePr h u) ≫
         (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map u
         = (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map (glueDesc h u) ≫
-          (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map (mappingCone.inr h) := by
+          (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map (_root_.CochainComplex.mappingCone.inr h) := by
       rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
       exact (HomotopyCategory.eq_of_homotopy _ _ (glueHomotopy h u)).symm
     exact key
@@ -389,14 +391,14 @@ private lemma nonempty_ext [P.ContainsZero]
   have hh : h ≫ K.ιTruncLE ((n + 1 : ℕ) : ℤ) = s.f ≫ K.ιTruncLE ((n : ℕ) : ℤ) := by
     rw [hdef, assoc, CochainComplex.ιTruncLE_naturality, IsIso.inv_hom_id_assoc]
   -- the cone of `h` is strictly bounded above by `n + 1`
-  have : (mappingCone h).IsStrictlyLE ((n + 1 : ℕ) : ℤ) := by
+  have : (_root_.CochainComplex.mappingCone h).IsStrictlyLE ((n + 1 : ℕ) : ℤ) := by
     rw [CochainComplex.isStrictlyLE_iff]
     intro i hi
-    rw [mappingCone.isZero_X_iff]
+    rw [_root_.CochainComplex.mappingCone.isZero_X_iff]
     exact ⟨s.Q.isZero_of_isStrictlyLE ((n + 1 : ℕ) : ℤ) (i + 1) (by omega),
       (K.truncLE ((n + 1 : ℕ) : ℤ)).isZero_of_isStrictlyLE ((n + 1 : ℕ) : ℤ) i hi⟩
   obtain ⟨R, uu, hepi, hqis, hPR, hRLE⟩ :=
-    (CochainComplex.exists_quasiIso_prop P hP ((n + 1 : ℕ) : ℤ)).1 (mappingCone h)
+    (CochainComplex.exists_quasiIso_prop P hP ((n + 1 : ℕ) : ℤ)).1 (_root_.CochainComplex.mappingCone h)
   refine ⟨{ next := { Q := glue h uu
                       f := glueDesc h uu
                       quasiIso := quasiIso_glueDesc h uu hqis
@@ -464,3 +466,4 @@ public theorem exists_sequence_quasiIso_truncLE (P : ObjectProperty A) [P.Contai
 end TruncLE
 
 end CochainComplex
+end Stacks

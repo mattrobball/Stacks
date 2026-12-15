@@ -47,9 +47,10 @@ the index category to be anything other than the lifted copy of `ℕᵒᵖ` used
 * [Stacks Project, Tag 05PX](https://stacks.math.columbia.edu/tag/05PX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -156,3 +157,4 @@ end ProSeq
 end CategoryTheory
 
 end
+end Stacks

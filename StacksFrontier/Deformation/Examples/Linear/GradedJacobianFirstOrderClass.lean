@@ -74,9 +74,10 @@ and the two gradings have the same members.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace GradedDeformation
 
@@ -175,7 +176,7 @@ degree of the relation. -/
 theorem aeval_relation_mem (hyd : ∀ i, yl i ∈ 𝒬 (pres.varDegree i)) (j : σ) :
     aeval yl (pres.relation j) ∈ 𝒬 (pres.relDegree j) := by
   have := gradedMonoid_restrictScalars (k := k) 𝒬
-  exact aeval_mem_of_isWeightedHomogeneous (fun d ↦ (𝒬 d).restrictScalars k) yl
+  exact MvPolynomial.aeval_mem_of_isWeightedHomogeneous (fun d ↦ (𝒬 d).restrictScalars k) yl
     pres.varDegree hyd (pres.relation_isWeightedHomogeneous j)
 
 omit [GradedAlgebra 𝒜] [∀ d, Module.Flat A ↥(𝒬 d)] in
@@ -438,3 +439,4 @@ end Transport
 end GradedDeformation
 
 end
+end Stacks

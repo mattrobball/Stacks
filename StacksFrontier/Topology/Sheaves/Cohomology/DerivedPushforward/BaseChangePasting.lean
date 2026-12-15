@@ -117,7 +117,7 @@ the chase then runs on objects, where the comparison is immediate.
 
 open AlgebraicGeometry CategoryTheory
 open CategoryTheory.TwoSquare
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedPushforwardAssociativity

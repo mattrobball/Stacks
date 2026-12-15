@@ -35,9 +35,10 @@ versality at a point and its invariance under change of residue field, and the c
 that lifting property with smoothness of the associated morphism of a formal object.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -83,7 +84,7 @@ schemes in the slice over `S`. -/
 public theorem factor_through_cartesian_schemeMap
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {y z x : F} {Y Z X : Over S}
     (hy : (p ⋙ Over.post B.inclusion).obj y = Y)
     (hz : (p ⋙ Over.post B.inclusion).obj z = Z)
@@ -210,7 +211,7 @@ and after composing with the arrow are equal. -/
 private theorem schemeMap_cartesian_ext
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {y z x : F} {Y Z : Over S}
     (hy : (p ⋙ Over.post B.inclusion).obj y = Y)
     (hz : (p ⋙ Over.post B.inclusion).obj z = Z)
@@ -256,7 +257,7 @@ public theorem deformationObject_residueMap
 public theorem schemeMap_id_isIso
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {y z : F} {Y : Over S}
     (hy : (p ⋙ Over.post B.inclusion).obj y = Y)
     (hz : (p ⋙ Over.post B.inclusion).obj z = Y)
@@ -496,7 +497,7 @@ arrow, a value of the associated morphism compatible with the induced cone. -/
 public theorem restriction_lifts_deformationObject
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {iΛ : Spec (.of Λ) ⟶ S} {x₀ : F}
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
@@ -556,7 +557,7 @@ cone comes from a morphism of Artinian points. -/
 private theorem restriction_lifts_deformationMorphism
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {iΛ : Spec (.of Λ) ⟶ S} {x₀ : F}
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
@@ -616,7 +617,7 @@ problems for the induced cone. -/
 private theorem isSmooth_iff_restriction_lifts
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {iΛ : Spec (.of Λ) ⟶ S} {x₀ : F}
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
@@ -674,7 +675,7 @@ morphism. -/
 theorem isSmooth_of_liftsAtResiduePoint
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {iΛ : Spec (.of Λ) ⟶ S} {x₀ : F}
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
@@ -723,7 +724,7 @@ point. -/
 public theorem liftsAtResiduePoint_of_isSmooth
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
     {iΛ : Spec (.of Λ) ⟶ S} {x₀ : F}
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk
@@ -796,3 +797,4 @@ public theorem liftsAtResiduePoint_of_isSmooth
 end Deformation.Artin
 
 end
+end Stacks

@@ -54,15 +54,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The value of a global section of a module on the small étale site at an object of the
 site.**  See the implementation notes of this file for why this is a definition. -/
@@ -97,9 +99,10 @@ theorem moduleSectionValue_sectionsMap {Y Z : AlgebraicSpaces B S hS} (f : Y ⟶
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
   {U₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
@@ -135,9 +138,10 @@ theorem moduleSectionValue_stageProjection (LC : AffineChartSystem.LimitBridge C
 end AlgebraicGeometry.Space.LimitSituation
 
 namespace AlgebraicGeometry.Space.LimitSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
   {U₀ R₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
@@ -231,3 +235,4 @@ theorem isSectionsColimit_of_chartColimits
 end AlgebraicGeometry.Space.LimitSituation
 
 end
+end Stacks

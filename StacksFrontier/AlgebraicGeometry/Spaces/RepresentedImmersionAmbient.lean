@@ -54,9 +54,10 @@ agree definitionally, so the last statement is the second one restated.
 * [Stacks Project, Tag 01R2](https://stacks.math.columbia.edu/tag/01R2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -68,10 +69,11 @@ theorem Homeomorph.preimage_coborder {α β : Type*} [TopologicalSpace α] [Topo
   rw [Set.preimage_compl, Set.preimage_sdiff, h.preimage_closure]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {R V : BigFppfOver B S hS}
 
 /-- **The point set of a represented morphism, as a preimage.**  The lemma
@@ -129,7 +131,7 @@ theorem range_pointsMap_ι_immersionAmbient_yoneda_map (j : R ⟶ V)
         (immersionAmbient B S hS (isAlgebraicSpace_yoneda B S hS V)
             (isAlgebraicSpace_yoneda B S hS R) (yoneda.map j)
             ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-              (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) j).2 hj)).obj
+              (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) j).2 hj)).obj
         (boundaryComplement B S hS (yoneda.obj V)
           (Set.range (pointsMap B S hS (yoneda.obj R) (yoneda.map j)))).ι) =
       schemePointsHomeomorph B S hS V ⁻¹'
@@ -139,3 +141,4 @@ theorem range_pointsMap_ι_immersionAmbient_yoneda_map (j : R ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

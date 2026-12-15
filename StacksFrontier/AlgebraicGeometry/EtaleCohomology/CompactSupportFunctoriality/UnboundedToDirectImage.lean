@@ -106,13 +106,13 @@ Rf_! = Rf̄_* ∘ Rj_! ⟶ Rf̄_* ∘ Rj_* ≅ R(j ≫ f̄)_* = Rf_*,
 images. It is natural in `K`. -/
 @[stacks 0H6X "the map Rf_! ⟶ Rf_*, functorial in K, on D(X_étale, Λ)"]
 def derivedLowerShriekUnboundedToDirectImage {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (j : CompactificationOf (Over.mk f)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     derivedLowerShriekUnbounded.{u, r} f j Λ ⟶ etaleModuleDerivedDirectImageUnbounded.{u, r} Λ f :=
   Functor.whiskerRight
       (etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ j.immersion)
       (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j.toBase) ≫
     (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ j.immersion j.toBase f
-      (CompactificationOf.immersion_toBase j).symm).inv
+      (AlgebraicGeometry.CompactificationOf.immersion_toBase j).symm).inv
 
 /-! ### Associativity of the unbounded Leray isomorphisms -/
 
@@ -207,14 +207,14 @@ end Leray
 
 section Independence
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} {j k : CompactificationOf (Over.mk f)} (g : j ⟶ k)
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} {j k : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ k)
 
 /-- The composition comparison `R(j̄)_* ⟶ Rḡ_* ⋙ R(k̄)_*` of unbounded derived direct images
 attached to a morphism of compactifications is the Leray isomorphism. -/
 theorem derivedBaseComparisonUnboundedUniv_eq_lerayIso_hom :
     derivedBaseComparisonUnboundedUniv.{u, r} Λ g =
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ (CompactificationOf.Hom.map g)
-        k.toBase j.toBase (CompactificationOf.map_comp_toBase g).symm).hom :=
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)
+        k.toBase j.toBase (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm).hom :=
   (etaleModuleDerivedDirectImageUnboundedLerayIso_hom_eq_compComparison Λ _ _ _ _).symm
 
 /-- **The map `Rk_! ⟶ Rḡ_* ∘ Rj_!` of [Stacks, Tag 0F7G] is compatible with the maps
@@ -224,32 +224,32 @@ theorem derivedRefinementComparisonUnboundedUniv_comp_toDirectImage :
     derivedRefinementComparisonUnboundedUniv.{u, r} Λ g ≫
         Functor.whiskerRight
           (etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ j.immersion)
-          (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (CompactificationOf.Hom.map g)) =
+          (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)) =
       etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ k.immersion ≫
         (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ j.immersion
-          (CompactificationOf.Hom.map g) k.immersion
-          (CompactificationOf.immersion_comp_map g).symm).hom := by
+          (AlgebraicGeometry.CompactificationOf.Hom.map g) k.immersion
+          (AlgebraicGeometry.CompactificationOf.immersion_comp_map g).symm).hom := by
   refine Functor.rightDerived_ext _
     (etaleModuleDerivedExtensionByZeroUnboundedUnit.{u, r} Λ k.immersion)
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) _ _ _ (NatTrans.ext (funext fun K => ?_))
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
   have hdeg : (Functor.mapHomologicalComplexCompIso (refinementIsoUniv.{u, r} Λ g).symm
         (ComplexShape.up ℤ)).inv.app K ≫
-      ((etaleModuleDirectImage.{u, r} Λ (CompactificationOf.Hom.map g)).mapHomologicalComplex
+      ((etaleModuleDirectImage.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)).mapHomologicalComplex
         (ComplexShape.up ℤ)).map ((NatTrans.mapHomologicalComplex
           (etaleModuleExtensionByZeroToDirectImage.{u, r} Λ j.immersion)
           (ComplexShape.up ℤ)).app K) =
       (NatTrans.mapHomologicalComplex (etaleModuleExtensionByZeroToDirectImage.{u, r} Λ k.immersion)
           (ComplexShape.up ℤ)).app K ≫
         (Functor.mapHomologicalComplexCompIso (etaleModuleDirectImageComp.{u, r} Λ j.immersion
-          (CompactificationOf.Hom.map g) k.immersion
-          (CompactificationOf.immersion_comp_map g).symm) (ComplexShape.up ℤ)).inv.app K := by
+          (AlgebraicGeometry.CompactificationOf.Hom.map g) k.immersion
+          (AlgebraicGeometry.CompactificationOf.immersion_comp_map g).symm) (ComplexShape.up ℤ)).inv.app K := by
     refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
     simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplexCompIso_inv_app_f,
       Functor.mapHomologicalComplex_map_f, NatTrans.mapHomologicalComplex_app_f, Iso.symm_inv]
-    exact etaleModuleRefinementComparison_comp_map Λ (CompactificationOf.immersion_comp_map g) _
+    exact etaleModuleRefinementComparison_comp_map Λ (AlgebraicGeometry.CompactificationOf.immersion_comp_map g) _
   have nu :=
-    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (CompactificationOf.Hom.map g)).naturality
+    (etaleModuleDerivedDirectImageUnboundedUnit.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)).naturality
       ((NatTrans.mapHomologicalComplex
         (etaleModuleExtensionByZeroToDirectImage.{u, r} Λ j.immersion) (ComplexShape.up ℤ)).app K)
   simp only [Functor.comp_map] at nu
@@ -276,19 +276,19 @@ theorem derivedLowerShriekUnboundedHomUniv_comp_toDirectImage :
   refine NatTrans.ext (funext fun K => ?_)
   have hA := NatTrans.congr_app (derivedRefinementComparisonUnboundedUniv_comp_toDirectImage Λ g) K
   have hB := etaleModuleDerivedDirectImageUnboundedLerayIso_assoc_app Λ j.immersion
-    (CompactificationOf.Hom.map g) k.toBase k.immersion
-    (CompactificationOf.immersion_comp_map g).symm j.toBase
-    (CompactificationOf.map_comp_toBase g).symm f (CompactificationOf.immersion_toBase k).symm
-    (CompactificationOf.immersion_toBase j).symm K
+    (AlgebraicGeometry.CompactificationOf.Hom.map g) k.toBase k.immersion
+    (AlgebraicGeometry.CompactificationOf.immersion_comp_map g).symm j.toBase
+    (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm f (AlgebraicGeometry.CompactificationOf.immersion_toBase k).symm
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase j).symm K
   have hinv : inv (derivedBaseComparisonUnboundedUniv.{u, r} Λ g) =
-      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ (CompactificationOf.Hom.map g)
-        k.toBase j.toBase (CompactificationOf.map_comp_toBase g).symm).inv :=
+      (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map g)
+        k.toBase j.toBase (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm).inv :=
     IsIso.inv_eq_of_hom_inv_id (by rw [derivedBaseComparisonUnboundedUniv_eq_lerayIso_hom,
       Iso.hom_inv_id])
   simp only [NatTrans.comp_app, Functor.whiskerRight_app] at hA
   have nb := (etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ
-    (CompactificationOf.Hom.map g) k.toBase j.toBase
-      (CompactificationOf.map_comp_toBase g).symm).inv.naturality
+    (AlgebraicGeometry.CompactificationOf.Hom.map g) k.toBase j.toBase
+      (AlgebraicGeometry.CompactificationOf.map_comp_toBase g).symm).inv.naturality
       ((etaleModuleDerivedExtensionByZeroToDirectImageUnbounded.{u, r} Λ j.immersion).app K)
   simp only [Functor.comp_map] at nb
   simp only [NatTrans.comp_app, derivedLowerShriekUnboundedHomUniv_app, hinv,
@@ -296,7 +296,7 @@ theorem derivedLowerShriekUnboundedHomUniv_comp_toDirectImage :
   rw [← reassoc_of% nb, ← Functor.map_comp_assoc, hA, Functor.map_comp_assoc]
   congr 1
   rw [← cancel_epi ((etaleModuleDerivedDirectImageUnboundedLerayIso.{u, r} Λ k.immersion k.toBase
-    f (CompactificationOf.immersion_toBase k).symm).hom.app K), reassoc_of% hB]
+    f (AlgebraicGeometry.CompactificationOf.immersion_toBase k).symm).hom.app K), reassoc_of% hB]
   simp
 
 end Independence
@@ -309,12 +309,12 @@ compactification dominating both, followed by the map `Rf_!^{j₂} ⟶ Rf_*` is 
 @[stacks 0H6X "independence of the compactification, on D(X_étale, Λ), Λ torsion"]
 theorem derivedLowerShriekUnboundedCompactificationIsoUniv_hom_comp_toDirectImage
     {X Y : Scheme.{u}} (f : X ⟶ Y) [CompactSpace Y] [QuasiSeparatedSpace Y] [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] (j₁ j₂ : CompactificationOf (Over.mk f))
+    [LocallyOfFiniteType f] [QuasiCompact f] (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) :
     (derivedLowerShriekUnboundedCompactificationIsoUniv f j₁ j₂ Λ hΛ).hom ≫
         derivedLowerShriekUnboundedToDirectImage.{u, r} Λ f j₂ =
       derivedLowerShriekUnboundedToDirectImage.{u, r} Λ f j₁ :=
-  IsCofiltered.isoSystemComparison_hom_comp _
+  CategoryTheory.IsCofiltered.isoSystemComparison_hom_comp _
     (fun j => derivedLowerShriekUnboundedToDirectImage.{u, r} Λ f j)
     (fun g => derivedLowerShriekUnboundedHomUniv_comp_toDirectImage Λ g) j₁ j₂
 

@@ -59,13 +59,15 @@ is not proved here.
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -86,8 +88,8 @@ def IsRelativeDualizingSheaf (X : CurveFamily B hZ)
       (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject)
       (q : yoneda.obj V ⟶ X.total.obj),
       IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm p.value) →
-        ∃ hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v),
-          letI : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hproper
+        ∃ hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v),
+          letI : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := hproper
           Nonempty (Space.baseChangeModule B integerBase hZ ω V q ≅
             Stacks.Duality.dualizingSheafOverField
               ((BigFppfOver.toScheme B integerBase hZ).map v))
@@ -126,3 +128,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

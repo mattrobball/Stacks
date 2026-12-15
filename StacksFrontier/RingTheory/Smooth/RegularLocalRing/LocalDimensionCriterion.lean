@@ -81,7 +81,7 @@ a private lemma of the proof of 0C22).
 
 namespace Stacks.Smooth.LocalDimensionCriterion
 
-open TensorProduct TopologicalSpace
+open _root_.TensorProduct _root_.TopologicalSpace
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -100,7 +100,7 @@ point `y` of `Spec T` whose prime is maximal, the dimension of `Spec T` at `y` i
 dimension of `T_y`. This is Lemma 00OT (2): the only maximal ideal containing `y` is `y`. -/
 private lemma localKrullDim_eq_ringKrullDim_atPrime (K : Type*) [Field K] {T : Type*} [CommRing T]
     [Algebra K T] [Algebra.FiniteType K T] (y : PrimeSpectrum T) (hy : y.asIdeal.IsMaximal) :
-    localKrullDim (PrimeSpectrum T) y = ringKrullDim (Localization.AtPrime y.asIdeal) := by
+    TopologicalSpace.localKrullDim (PrimeSpectrum T) y = ringKrullDim (Localization.AtPrime y.asIdeal) := by
   have hset : {I : Ideal T | I.IsMaximal ∧ y.asIdeal ≤ I} = {y.asIdeal} :=
     Set.eq_singleton_iff_unique_mem.mpr
       ⟨⟨hy, le_rfl⟩, fun _ h => (hy.eq_of_le h.1.ne_top h.2).symm⟩
@@ -122,7 +122,7 @@ private lemma isRegularLocalRing_of_flat_of_liesOver {S T : Type*} [CommRing S] 
   have : IsNoetherianRing (Localization.AtPrime 𝔮) :=
     IsLocalization.isNoetherianRing 𝔮.primeCompl _ ‹_›
   have : IsRegularLocalRing (Localization.AtPrime 𝔮) :=
-    .of_flat_of_isLocalHom (Localization.AtPrime 𝔪)
+    Stacks.IsRegularLocalRing.of_flat_of_isLocalHom (Localization.AtPrime 𝔪)
   exact .of_ringEquiv (IsLocalization.algEquiv 𝔮.primeCompl (Localization.AtPrime 𝔮) Sq).toRingEquiv
 
 /-- **The fibre of the differentials is unchanged by a base change realizing it.** Let `k → K`,
@@ -177,16 +177,16 @@ private lemma key_of_pushout (k S K T : Type*) [Field k] [CommRing S] [Algebra k
     List.TFAE
       [Algebra.IsSmoothAt k x.asIdeal,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) ≤
-         localKrullDim (PrimeSpectrum S) x,
+         TopologicalSpace.localKrullDim (PrimeSpectrum S) x,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) =
-         localKrullDim (PrimeSpectrum S) x] ∧
+         TopologicalSpace.localKrullDim (PrimeSpectrum S) x] ∧
       (Algebra.IsSmoothAt k x.asIdeal → IsRegularLocalRing Sq) := by
   have : Algebra.FinitePresentation k S := Algebra.FinitePresentation.of_finiteType.mp ‹_›
   have : Algebra.IsPushout k S K T := Algebra.IsPushout.symm ‹_›
   have : Module.Flat S T := flat_of_isPushout k K S T
   have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   -- the local dimension of `Spec S` at `x` is the Krull dimension of `T_𝔪`
-  have hdim : localKrullDim (PrimeSpectrum S) x = ringKrullDim (Localization.AtPrime 𝔪) := by
+  have hdim : TopologicalSpace.localKrullDim (PrimeSpectrum S) x = ringKrullDim (Localization.AtPrime 𝔪) := by
     rw [show x = PrimeSpectrum.comap (algebraMap S T) ⟨𝔪, h𝔪.isPrime⟩ from
         PrimeSpectrum.ext (𝔪.over_def x.asIdeal), Algebra.IsPushout.localKrullDim_comap_eq k K S T]
     exact localKrullDim_eq_ringKrullDim_atPrime K _ h𝔪
@@ -211,9 +211,9 @@ private lemma key_of_algClosed (k S K : Type*) [Field k] [CommRing S] [Algebra k
     List.TFAE
       [Algebra.IsSmoothAt k x.asIdeal,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) ≤
-         localKrullDim (PrimeSpectrum S) x,
+         TopologicalSpace.localKrullDim (PrimeSpectrum S) x,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) =
-         localKrullDim (PrimeSpectrum S) x] ∧
+         TopologicalSpace.localKrullDim (PrimeSpectrum S) x] ∧
       (Algebra.IsSmoothAt k x.asIdeal → IsRegularLocalRing Sq) := by
   set φ : (K ⊗[k] S) →ₐ[K] K :=
     Algebra.TensorProduct.lift (AlgHom.id K K)
@@ -248,9 +248,9 @@ public theorem solution
     List.TFAE
       [Algebra.IsSmoothAt k x.asIdeal,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) ≤
-         localKrullDim (PrimeSpectrum S) x,
+         TopologicalSpace.localKrullDim (PrimeSpectrum S) x,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) =
-         localKrullDim (PrimeSpectrum S) x] ∧
+         TopologicalSpace.localKrullDim (PrimeSpectrum S) x] ∧
       (Algebra.IsSmoothAt k x.asIdeal → IsRegularLocalRing Sq) :=
   key_of_algClosed k S (AlgebraicClosure x.asIdeal.ResidueField) x
     (IsScalarTower.toAlgHom k x.asIdeal.ResidueField
@@ -376,16 +376,16 @@ final conjunct and not a fourth equivalent item, regularity being strictly weake
 over a nonperfect field. See the module docstring.",
   sga "1 II 5.3" "first assertion",
   ega "IV 17.15.5" "affine case", sga "1 II 5.5" "affine (i)<=>(ii bis)"]
-public theorem Algebra.isSmoothAt_tfae_localKrullDim_and_isRegularLocalRing
+public theorem _root_.Stacks.Algebra.isSmoothAt_tfae_localKrullDim_and_isRegularLocalRing
     {k S : Type*} [Field k] [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (x : PrimeSpectrum S) (Sq : Type*) [CommRing Sq] [Algebra S Sq]
     [IsLocalization.AtPrime Sq x.asIdeal] :
     List.TFAE
       [Algebra.IsSmoothAt k x.asIdeal,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) ≤
-         localKrullDim (PrimeSpectrum S) x,
+         Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) x,
        (Module.finrank x.asIdeal.ResidueField (x.asIdeal.ResidueField ⊗[S] Ω[S⁄k]) : WithBot ℕ∞) =
-         localKrullDim (PrimeSpectrum S) x] ∧
+         Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S) x] ∧
       (Algebra.IsSmoothAt k x.asIdeal → IsRegularLocalRing Sq) :=
     by apply Stacks.Smooth.LocalDimensionCriterion.solution
 

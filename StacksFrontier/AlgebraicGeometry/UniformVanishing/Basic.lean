@@ -100,7 +100,7 @@ inverse image of `F`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RelativeMayerVietoris
 
 universe u
@@ -223,13 +223,13 @@ its functor only through a `Prop`-valued class, and by
 `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
 theorem isZero_nested {Y Z : Scheme.{u}} (f : X ⟶ S) (j : Y ⟶ X) (i : Z ⟶ Y)
     (F : X.Modules) (n : ℤ)
-    (h : IsZero (((Scheme.Modules.pushforward ((i ≫ j) ≫ f)).rightDerivedPlus n).obj
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward ((i ≫ j) ≫ f)) n)).obj
       ((Scheme.Modules.pullback (i ≫ j)).obj F))) :
-    IsZero (((Scheme.Modules.pushforward (i ≫ j ≫ f)).rightDerivedPlus n).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (i ≫ j ≫ f)) n)).obj
       ((Scheme.Modules.pullback i).obj ((Scheme.Modules.pullback j).obj F))) := by
   simp only [Category.assoc] at h
   exact IsZero.of_iso h
-    (((Scheme.Modules.pushforward (i ≫ j ≫ f)).rightDerivedPlus n).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (i ≫ j ≫ f)) n)).mapIso
       ((Scheme.Modules.pullbackComp i j).app F))
 
 section Step
@@ -246,13 +246,13 @@ Because `A` and `B` cover the *whole* of the source, the relative Mayer–Vietor
 `Set.range iU ∪ Set.range iV = Set.univ`. -/
 theorem isZero_succ_of_cover (f : X ⟶ S) (F : X.Modules) {Y : Scheme.{u}} (j : Y ⟶ X)
     (A B : Y.Opens) (hcover : A ⊔ B = ⊤) (m : ℤ)
-    (hA : IsZero (((Scheme.Modules.pushforward (A.ι ≫ j ≫ f)).rightDerivedPlus (m + 1)).obj
+    (hA : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (A.ι ≫ j ≫ f)) (m + 1))).obj
       ((Scheme.Modules.pullback A.ι).obj ((Scheme.Modules.pullback j).obj F))))
-    (hB : IsZero (((Scheme.Modules.pushforward (B.ι ≫ j ≫ f)).rightDerivedPlus (m + 1)).obj
+    (hB : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (B.ι ≫ j ≫ f)) (m + 1))).obj
       ((Scheme.Modules.pullback B.ι).obj ((Scheme.Modules.pullback j).obj F))))
-    (hI : IsZero (((Scheme.Modules.pushforward ((A ⊓ B).ι ≫ j ≫ f)).rightDerivedPlus m).obj
+    (hI : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward ((A ⊓ B).ι ≫ j ≫ f)) m)).obj
       ((Scheme.Modules.pullback (A ⊓ B).ι).obj ((Scheme.Modules.pullback j).obj F)))) :
-    IsZero (((Scheme.Modules.pushforward (j ≫ f)).rightDerivedPlus (m + 1)).obj
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (j ≫ f)) (m + 1))).obj
       ((Scheme.Modules.pullback j).obj F)) := by
   have hcov : Set.range (A.ι.toLRSHom.toShHom).hom.base ∪
       Set.range (B.ι.toLRSHom.toShHom).hom.base = Set.univ := by
@@ -285,7 +285,7 @@ quantifier over `F` is inside the existential, so that the bound is uniform in `
 def VanishImage (f : X ⟶ S) (U : X.Opens) : Prop :=
   ∃ n : ℤ, ∀ ⦃Y : Scheme.{u}⦄ (j : Y ⟶ X), IsOpenImmersion j → Set.range j.base = U →
     ∀ F : X.Modules, F.IsQuasicoherent → ∀ p : ℤ, n ≤ p →
-      IsZero (((Scheme.Modules.pushforward (j ≫ f)).rightDerivedPlus p).obj
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (j ≫ f)) p)).obj
         ((Scheme.Modules.pullback j).obj F))
 
 /-- **The base case, with bound `1`.** Over an affine base, an open immersion whose image is an
@@ -357,13 +357,13 @@ identity open immersion `𝟙 X`, whose image is all of `X`. -/
 theorem exists_isZero_rightDerived_pushforward_of_isAffine (f : X ⟶ S) [IsAffine S] [QuasiCompact f]
     [QuasiSeparated f] :
     ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ F : X.Modules, F.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   obtain ⟨n, hn⟩ := vanishImage_top f
   refine ⟨n, fun p hp F hF => ?_⟩
   have h := hn (𝟙 X) inferInstance (by simp) F hF p hp
   simp only [Category.id_comp] at h
   exact IsZero.of_iso h
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).mapIso
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).mapIso
       ((Scheme.Modules.pullbackId X).app F).symm)
 
 /-- **Stacks Project, Tag 01XJ (uniform_vanishing).** Let `f : X ⟶ S` be a quasi-compact and
@@ -383,12 +383,12 @@ depending only on `f`, such that `R ᵖ f_* F = 0` for every `p ≥ n` and every
 theorem exists_isZero_rightDerived_pushforward (f : X ⟶ S) [QuasiCompact f] [QuasiSeparated f]
     [CompactSpace S] :
     ∃ n : ℤ, ∀ (p : ℤ), n ≤ p → ∀ (F : X.Modules) [F.IsQuasicoherent],
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) := by
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) := by
   classical
   obtain ⟨m, B, hBaff, hBcover⟩ := exists_fin_affineOpen_cover S
   have hbound : ∀ j : Fin m, ∃ n : ℤ, ∀ p : ℤ, n ≤ p →
       ∀ G : (f ⁻¹ᵁ B j : X.Opens).toScheme.Modules, G.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward (f ∣_ B j)).rightDerivedPlus p).obj G) := by
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ B j)) p)).obj G) := by
     intro j
     have : IsAffine (B j).toScheme := hBaff j
     exact exists_isZero_rightDerived_pushforward_of_isAffine (f ∣_ B j)

@@ -53,7 +53,8 @@ differential graded modules, handled through the `eqToHom` identities of
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -574,3 +575,4 @@ theorem octahedron_of_isAdmissibleMono {K L M : DifferentialGradedModule A}
       ← Functor.map_comp, hproj₂, Functor.map_comp, Category.assoc]
 
 end DifferentialGradedModule
+end Stacks

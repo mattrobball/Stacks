@@ -40,13 +40,15 @@ top of the `AlgebraicGeometry` namespace.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big Zariski category of `S` is the slice of the chosen big category. -/
 @[stacks 020T "part (1), category"]
@@ -58,7 +60,7 @@ namespace BigZariskiOver
 public abbrev inclusion : BigZariskiOver B S hS ⥤ B.Schemes := Over.forget _
 
 /-- The functor sending an object of the big Zariski category of `S` to its scheme. -/
-public abbrev toScheme : BigZariskiOver B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigZariskiOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ B.inclusion
 
 /-- A family over `S` covers when its underlying family covers in the chosen big site. -/
@@ -88,7 +90,7 @@ end BigZariskiOver
 /-- An object of the big Zariski category of `S` is open over `S` when its structure morphism
 is an open immersion. -/
 public abbrev IsOpenOver : ObjectProperty (BigZariskiOver B S hS) :=
-  fun X ↦ IsOpenImmersion (B.inclusion.map X.hom)
+  fun X ↦ AlgebraicGeometry.IsOpenImmersion (B.inclusion.map X.hom)
 
 /-- The small Zariski category consists of schemes open in `S`. -/
 @[stacks 020T "part (2), category"]
@@ -100,12 +102,12 @@ namespace SmallZariski
 public abbrev inclusion : SmallZariski B S hS ⥤ BigZariskiOver B S hS := (IsOpenOver B S hS).ι
 
 /-- The functor sending an object of the small Zariski category of `S` to its scheme. -/
-public abbrev toScheme : SmallZariski B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : SmallZariski B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigZariskiOver.toScheme B S hS
 
 /-- The structure morphism of an object of the small Zariski category is an open immersion. -/
 public instance isOpenImmersion_structureMorphism (X : SmallZariski B S hS) :
-    IsOpenImmersion (B.inclusion.map X.obj.hom) := X.property
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map X.obj.hom) := X.property
 
 /-- Small-site coverings are precisely big-site coverings of small-site objects. -/
 @[stacks 020T "part (2), coverings"]
@@ -133,18 +135,18 @@ end SmallZariski
 /-- An object of the big Zariski category of `S` is affine over `S` when its scheme is
 affine. -/
 public abbrev BigZariskiOver.IsAffineOver : ObjectProperty (BigZariskiOver B S hS) :=
-  fun X ↦ IsAffine ((BigZariskiOver.toScheme B S hS).obj X)
+  fun X ↦ AlgebraicGeometry.IsAffine ((BigZariskiOver.toScheme B S hS).obj X)
 
 /-- A covering is standard Zariski when its image in schemes is a standard Zariski
 covering in the sense of Stacks 020R. -/
 public abbrev BigZariskiOver.IsStandardZariskiCovering (E : Covering (BigZariskiOver B S hS))
-    [IsAffine ((BigZariskiOver.toScheme B S hS).obj E.1)] : Prop :=
+    [AlgebraicGeometry.IsAffine ((BigZariskiOver.toScheme B S hS).obj E.1)] : Prop :=
   BigZariskiOver.IsCovering B S hS E ∧
     ∃ h : (E.2.map (BigZariskiOver.toScheme B S hS)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((BigZariskiOver.toScheme B S hS).obj E.1),
+      AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigZariskiOver.toScheme B S hS).obj E.1),
       AlgebraicGeometry.IsStandardZariskiCovering
         (⟨E.2.map (BigZariskiOver.toScheme B S hS), h⟩ :
-          ((BigZariskiOver.toScheme B S hS).obj E.1).Cover.{u + 1} Scheme.zariskiPrecoverage)
+          ((BigZariskiOver.toScheme B S hS).obj E.1).Cover.{u + 1} AlgebraicGeometry.Scheme.zariskiPrecoverage)
 
 /-- The big affine Zariski category consists of affine schemes over `S`. -/
 @[stacks 020T "part (3), category"]
@@ -157,17 +159,17 @@ public abbrev inclusion : BigAffineZariski B S hS ⥤ BigZariskiOver B S hS :=
   (BigZariskiOver.IsAffineOver B S hS).ι
 
 /-- The functor sending an object of the big affine Zariski category of `S` to its scheme. -/
-public abbrev toScheme : BigAffineZariski B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : BigAffineZariski B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ BigZariskiOver.toScheme B S hS
 
 /-- The scheme of an object of the big affine Zariski category is affine. -/
 public instance isAffine_toScheme_obj (X : BigAffineZariski B S hS) :
-    IsAffine ((toScheme B S hS).obj X) := X.property
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) := X.property
 
 /-- Big affine coverings are standard Zariski coverings. -/
 @[stacks 020T "part (3), coverings"]
 public abbrev IsCovering (E : Covering (BigAffineZariski B S hS)) : Prop :=
-  letI : IsAffine ((BigZariskiOver.toScheme B S hS).obj ((inclusion B S hS).obj E.1)) :=
+  letI : AlgebraicGeometry.IsAffine ((BigZariskiOver.toScheme B S hS).obj ((inclusion B S hS).obj E.1)) :=
     E.1.property
   BigZariskiOver.IsStandardZariskiCovering B S hS
     ⟨(inclusion B S hS).obj E.1, E.2.map (inclusion B S hS)⟩
@@ -208,17 +210,17 @@ public abbrev inclusion : SmallAffineZariski B S hS ⥤ SmallZariski B S hS :=
 
 /-- The functor sending an object of the small affine Zariski category of `S` to its
 scheme. -/
-public abbrev toScheme : SmallAffineZariski B S hS ⥤ Scheme.{u} :=
+public abbrev toScheme : SmallAffineZariski B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   inclusion B S hS ⋙ SmallZariski.toScheme B S hS
 
 /-- The scheme of an object of the small affine Zariski category is affine. -/
 public instance isAffine_toScheme_obj (X : SmallAffineZariski B S hS) :
-    IsAffine ((toScheme B S hS).obj X) := X.property
+    AlgebraicGeometry.IsAffine ((toScheme B S hS).obj X) := X.property
 
 /-- Small affine coverings are the standard Zariski coverings inherited from the small site. -/
 @[stacks 020T "part (4), coverings"]
 public abbrev IsCovering (E : Covering (SmallAffineZariski B S hS)) : Prop :=
-  letI : IsAffine ((BigZariskiOver.toScheme B S hS).obj
+  letI : AlgebraicGeometry.IsAffine ((BigZariskiOver.toScheme B S hS).obj
       ((SmallZariski.inclusion B S hS).obj ((inclusion B S hS).obj E.1))) := E.1.property
   BigZariskiOver.IsStandardZariskiCovering B S hS
     ⟨(SmallZariski.inclusion B S hS).obj ((inclusion B S hS).obj E.1),
@@ -244,3 +246,4 @@ public abbrev topology : GrothendieckTopology (SmallAffineZariski B S hS) :=
 end SmallAffineZariski
 
 end AlgebraicGeometry
+end Stacks

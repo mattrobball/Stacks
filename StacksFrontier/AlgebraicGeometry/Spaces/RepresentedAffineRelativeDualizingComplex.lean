@@ -54,6 +54,7 @@ those of the schemes at the locally small model, the model of
 * [Stacks Project, Tag 0E6Q](https://stacks.math.columbia.edu/tag/0E6Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.additive_representedZariskiModulePullback
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -71,7 +72,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -115,8 +116,9 @@ def mapDerivedCategorySingleObjIso {C₁ C₂ : Type*} [Category* C₁] [Categor
 end StacksDraft.DerivedModel
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Homology
 
@@ -209,8 +211,8 @@ end Homology
 
 section Represented
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {V T : BigFppfOver B S hS} (φ : V ⟶ T)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {V T : BigFppfOver B S hS} (φ : V ⟶ T)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   [AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map φ)]
   (hfp : IsFinitePresentation B S hS (schemeSpaceMap φ).hom)
 
@@ -292,3 +294,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

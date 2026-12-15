@@ -73,15 +73,17 @@ the same argument.
 * [Stacks Project, Tag 05W6](https://stacks.math.columbia.edu/tag/05W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-- **Construction A of the category fibred in groupoids represented by a scheme over `S` is
@@ -107,7 +109,7 @@ theorem isRepresentableByAlgebraicSpace_changeBase_scheme (V : BigFppfOver B S h
 
 namespace AlgebraicStacks
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The algebraic stack of the base scheme is Deligne–Mumford**, in the absolute sense of
 Stacks 050D part (5).
@@ -119,15 +121,15 @@ algebraic stack is representable by algebraic spaces (Stacks 02ZZ, through Stack
 locally of finite type and so unramified by Stacks 05W6. -/
 theorem isAbsolutelyDM_schemeStack_id :
     IsAbsolutelyDM.{u, w} B S hS hZ (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))) :=
-  isUnramified_relativeDiagonal_of_isRepresentableByAlgebraicSpaces.{u, w} B (⊤_ Scheme.{u}) hZ
-    (Stack.structureMorphism B (⊤_ Scheme.{u}) hZ
+  isUnramified_relativeDiagonal_of_isRepresentableByAlgebraicSpaces.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+    (Stack.structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (viewOverIntegers.{u, w} B S hS hZ
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS))))))
-    (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B (⊤_ Scheme.{u}) hZ
-      (schemeStack.{u, w} B (⊤_ Scheme.{u}) hZ (Over.mk (𝟙 (B.obj hZ)))).property
-      (isRepresentableByAlgebraicSpace_changeBase_scheme B S (⊤_ Scheme.{u}) hS hZ
+    (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (schemeStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Over.mk (𝟙 (B.obj hZ)))).property
+      (isRepresentableByAlgebraicSpace_changeBase_scheme B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) (Over.mk (𝟙 (B.obj hS))))
-      (Stack.structureMorphism B (⊤_ Scheme.{u}) hZ
+      (Stack.structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
         (viewOverIntegers.{u, w} B S hS hZ
           (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))))).hom)
 
@@ -135,7 +137,7 @@ theorem isAbsolutelyDM_schemeStack_id :
 part (6): it is DM, and a DM 1-morphism is quasi-DM by Stacks 050E. -/
 theorem isAbsolutelyQuasiDM_schemeStack_id :
     IsAbsolutelyQuasiDM.{u, w} B S hS hZ (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))) :=
-  isQuasiDM_of_isDM B (⊤_ Scheme.{u}) hZ (isAbsolutelyDM_schemeStack_id.{u, w} B S hS hZ)
+  isQuasiDM_of_isDM B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (isAbsolutelyDM_schemeStack_id.{u, w} B S hS hZ)
 
 /-- **An algebraic stack Deligne–Mumford over its base scheme is Deligne–Mumford**, the converse
 of `AlgebraicGeometry.Stack.AlgebraicStacks.isDMOver_of_isAbsolutelyDM` and the backward
@@ -180,3 +182,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

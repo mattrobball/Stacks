@@ -60,6 +60,7 @@ small étale site of `Y` to the slice at an arbitrary chart.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedSmallEtaleModuleEquivalence_functor
@@ -79,12 +80,13 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (Y : AlgebraicSpaces B S hS) (W : SmallEtale B S hS Y.obj)
 
@@ -92,7 +94,7 @@ variable (Y : AlgebraicSpaces B S hS) (W : SmallEtale B S hS Y.obj)
 left exact: it is the direct image along a continuous functor. -/
 theorem preservesFiniteLimits_chartSmallEtaleRestrictionFunctor :
     PreservesFiniteLimits (chartSmallEtaleRestrictionFunctor Y W) :=
-  @SheafOfModules.preservesFiniteLimits_pushforward _ _ _ _
+  @Root.SheafOfModules.preservesFiniteLimits_pushforward _ _ _ _
     (SmallEtale.chartLocalizationEquivalence B S hS Y.obj W).functor _ _
     (isContinuous_chartLocalization_chartSpace B S hS Y W) _ _ _
 
@@ -133,7 +135,8 @@ noncomputable def chartSmallEtaleRestrictionComplexIso
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 /- The standard model of the derived category is forced by
 `AlgebraicGeometry.Space.smallEtaleDerivedModulePullback`. -/
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -196,7 +199,7 @@ noncomputable def representedSmallEtaleModuleEquivalenceFunctorUnitIso (T : BigF
 
 /-- An exact additive functor carries a quasi-isomorphism of cochain complexes to a
 quasi-isomorphism: it preserves homology. -/
-theorem _root_.CategoryTheory.Functor.quasiIso_map_of_exact {A A' : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.quasiIso_map_of_exact {A A' : Type*}
     [Category A] [Abelian A] [Category A'] [Abelian A'] (F : A ⥤ A') [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] {P Q : CochainComplex A ℤ}
     (φ : P ⟶ Q) (h : QuasiIso φ) :
@@ -240,7 +243,7 @@ theorem exists_isPerfect_iso_derivedPullback_chartToSpace
   have hP₁ : IsStrictlyPerfect (representedStructureRingSheaf B S hS T) P₁ :=
     SheafOfModules.isStrictlyPerfect_map (chartSmallEtaleRestrictionFunctor Y W)
       (chartSmallEtaleRestrictionFunctorUnitIso Y W) hP
-  have := Functor.quasiIso_map_of_exact (chartSmallEtaleRestrictionFunctor Y W) q hq
+  have := CategoryTheory.Functor.quasiIso_map_of_exact (chartSmallEtaleRestrictionFunctor Y W) q hq
   obtain ⟨e₂⟩ := nonempty_derivedPullback_iso_etaleModulePullback B S hS (chartToSpace B S hS Y W)
     (isEtale_chartToSpace B S hS Y W) E
   let eM : (smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS Y W)).obj
@@ -260,10 +263,10 @@ theorem exists_isPerfect_iso_derivedPullback_chartToSpace
   refine ⟨ω, ?_, ⟨eω⟩⟩
   let X := (BigFppfOver.toScheme B S hS).obj T
   let eqv := representedSmallEtaleModuleEquivalence B S hS T
-  let εs := _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B) X
+  let εs := SmallEtale.associatedModule (associatedBigEtaleSite B) X
     T.left.property
   have : PreservesFiniteLimits εs :=
-    _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule _ _ _
+    SmallEtale.preservesFiniteLimits_associatedModule _ _ _
   have : (εs ⋙ eqv.functor).Additive :=
     additive_representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
   have : PreservesFiniteLimits (εs ⋙ eqv.functor) :=
@@ -284,19 +287,19 @@ theorem exists_isPerfect_iso_derivedPullback_chartToSpace
   let e₃ : εs.mapDerivedCategory.obj ω ≅ DerivedCategory.Q.obj P₂ :=
     (c.app ω).symm ≪≫ eqv.inverse.mapDerivedCategory.mapIso (eω ≪≫ eM) ≪≫
       eqv.inverse.mapDerivedCategoryFactors.app P₁
-  have hEt : (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) X
+  have hEt : (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) X
       T.left.property).IsPerfect (εs.mapDerivedCategory.obj ω) :=
     let ⟨E', hE', ⟨i⟩⟩ := RingedSite.isPerfect_Q_obj_of_isStrictlyPerfect
-      (_root_.AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) X
+      (AlgebraicGeometry.smallEtaleRingedSite (associatedBigEtaleSite B) X
         T.left.property) P₂ hP₂
     ⟨E', hE', ⟨i ≪≫ e₃.symm⟩⟩
   exact Stacks.Cohomology.PerfectComplexes.isPerfect_of_ringedSite X.toRingedSpace ω
-    (_root_.AlgebraicGeometry.SmallEtale.isPerfectZariski_of_isPerfectSmallEtale
+    (SmallEtale.isPerfectZariski_of_isPerfectSmallEtale
       (associatedBigEtaleSite B) X T.left.property ω hEt)
 
 attribute [local instance] pointTopology
 
-open _root_.AlgebraicGeometry.Space.Topology
+open _root_.Stacks.AlgebraicGeometry.Space.Topology
 
 /-- **Stacks 0D1Z.**  Let `Y` be an algebraic space and `K` a perfect object of `D(𝒪_Y)`.  The
 derived-fibre Euler characteristic `y ↦ ∑ (-1)^n dim_k H^n(K ⊗^𝐋 k)` is locally constant on
@@ -364,3 +367,4 @@ theorem isLocallyConstant_derivedFibreEuler (Y : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

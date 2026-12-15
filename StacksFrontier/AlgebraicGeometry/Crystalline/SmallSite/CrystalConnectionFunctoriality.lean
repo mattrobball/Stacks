@@ -28,6 +28,7 @@ family (`...SmallSite.eq_crystalTensorTransition`); and proves `τ_g ∘ ∇_A =
 * [Stacks Project, Tag 07J2](https://stacks.math.columbia.edu/tag/07J2)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,8 +38,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory Opposite
+open _root_.TopologicalSpace
 
 universe u
 
@@ -411,3 +412,4 @@ end Crystalline
 end
 
 end
+end Stacks

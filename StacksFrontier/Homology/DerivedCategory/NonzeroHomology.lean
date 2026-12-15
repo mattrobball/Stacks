@@ -37,6 +37,7 @@ small model — where `D_QCoh(𝒪_X)` and [Stacks, Tag 08DB] live — and
 * [Stacks Project, Tag 0BQR](https://stacks.math.columbia.edu/tag/0BQR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -83,3 +84,4 @@ end Derived
 end StacksDraft.DerivedCategoryHomology
 
 end
+end Stacks

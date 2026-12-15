@@ -36,11 +36,13 @@ kernel the inverse image of `J(M^•, f)` in `A`: the coordinate ring of `T ∩ 
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {S : ComplexAndDivisorSituation.{u, d}} (hS : S.IsGoodTriple)
 
@@ -57,7 +59,7 @@ variable (C : AffineChart S)
 /-- The affine open `T ∩ U` of the closed subscheme of Tag 0GTZ over an affine chart. -/
 def subschemeChartOpen : (S.goodChartSubscheme hS).subscheme.affineOpens :=
   ⟨(S.goodChartSubscheme hS).subschemeι ⁻¹ᵁ (C.divisorAffineOpen : S.D.subscheme.Opens),
-    (S.goodChartSubscheme hS).isAffineOpen_preimage_subschemeι C.divisorAffineOpen⟩
+    (Scheme.IdealSheafData.isAffineOpen_preimage_subschemeι (S.goodChartSubscheme hS) C.divisorAffineOpen)⟩
 
 /-- The open `T ∩ U` of `T` is contained in the inverse image of `U` under `T ⟶ X`. -/
 theorem subschemeChartOpen_le :
@@ -76,10 +78,10 @@ theorem subschemeSectionMap_eq :
     C.subschemeSectionMap hS =
       ((S.goodChartSubscheme hS).subschemeι.app (C.divisorAffineOpen :
         S.D.subscheme.Opens)).hom.comp (S.D.subschemeι.app (C.U : S.X.Opens)).hom := by
-  rw [subschemeSectionMap, Scheme.Hom.comp_appLE, CommRingCat.hom_comp]
+  rw [subschemeSectionMap, AlgebraicGeometry.Scheme.Hom.comp_appLE, CommRingCat.hom_comp]
   congr 1
   exact congrArg CommRingCat.Hom.hom
-    (Scheme.Hom.appLE_eq_app (S.goodChartSubscheme hS).subschemeι
+    (AlgebraicGeometry.Scheme.Hom.appLE_eq_app (S.goodChartSubscheme hS).subschemeι
       (U := (C.divisorAffineOpen : S.D.subscheme.Opens)))
 
 /-- The restriction map `Γ(X, U) → Γ(T, T ∩ U)` is surjective. -/
@@ -128,3 +130,4 @@ theorem ker_subschemeSectionMap_of_le_locallyFreeLocus
 end AffineChart
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
+end Stacks

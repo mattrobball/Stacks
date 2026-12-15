@@ -42,9 +42,10 @@ so it is taken here as an explicit hypothesis, stated for the proper branch of t
 * [Stacks Project, Tag 0GF0](https://stacks.math.columbia.edu/tag/0GF0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 universe u
 
@@ -112,3 +113,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_pullback_snd_of_surje
 end AlgebraicGeometry
 
 end
+end Stacks

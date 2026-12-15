@@ -186,7 +186,7 @@ public theorem bijective_localizedModuleMap (h : IsAwayDegreewise φ g)
 /-- The comparison of module fibres at a point of `Proj ℬ` is the comparison of localized modules
 at the homogeneous prime there and the homogeneous prime below it. -/
 public theorem fibreMap_eq_localizedModuleMap (hφ : ℬ₊ ≤ 𝒜₊.map φ) (y : ProjectiveSpectrum ℬ)
-    (z : ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := M) 𝒜 (ProjectiveSpectrum.comapFun φ hφ y)) :
     fibreMap φ hφ f y z =
       localizedModuleMap φ f (ProjectiveSpectrum.comapFun φ hφ y).asHomogeneousIdeal.toIdeal
         y.asHomogeneousIdeal.toIdeal (comapFun_toIdeal φ hφ y) z := rfl

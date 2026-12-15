@@ -27,9 +27,10 @@ values, which gives injectivity through the uniqueness half of the universal pro
 surjectivity is the existence half.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -96,3 +97,4 @@ public theorem finrank_tangentSpaceArtinian_of_isPowerSeriesOver [Module.Finite 
 end Deformation
 
 end
+end Stacks

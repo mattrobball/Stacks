@@ -92,7 +92,7 @@ for is **commutativity**, which is not formal: see that file's implementation no
 @[expose] public section
 
 open CategoryTheory MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 

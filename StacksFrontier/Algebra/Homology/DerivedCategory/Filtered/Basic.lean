@@ -226,11 +226,12 @@ conjunction of the first two: it asserts in addition that the two replacements f
 * [Stacks, Tag 0127](https://stacks.math.columbia.edu/tag/0127)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
@@ -258,7 +259,7 @@ lemma isIso_ι_f_of_le (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) 
     (hpq : p ≤ q) (hq : IsIso ((X.filtration.ι.app (op q)).f n)) :
     IsIso ((X.filtration.ι.app (op p)).f n) := by
   have hfac : X.filtration.diagram.map (homOfLE hpq : p ⟶ q).op ≫ X.filtration.ι.app (op p) =
-      X.filtration.ι.app (op q) := X.filtration.diagram_map_comp_ι_app _
+      X.filtration.ι.app (op q) := (CategoryTheory.Filtration.diagram_map_comp_ι_app X.filtration _)
   have : Mono ((X.filtration.ι.app (op p)).f n) := inferInstance
   have : Epi ((X.filtration.ι.app (op p)).f n) :=
     epi_of_epi_fac (f := (X.filtration.diagram.map (homOfLE hpq : p ⟶ q).op).f n)
@@ -276,7 +277,7 @@ private lemma shortExact_filIncl (X : FilteredObject (CochainComplex 𝒜 ℤ) �
 /-- The filtration steps of a filtered complex with degreewise finite filtration vanish in each
 degree at a late enough step. -/
 private lemma exists_isZero_fil_X (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hX : X.filtration.IsDegreewiseFinite) (n : ℤ) : ∃ q : ℤ, IsZero ((fil X q).X n) := by
+    (hX : (CategoryTheory.Filtration.IsDegreewiseFinite X.filtration)) (n : ℤ) : ∃ q : ℤ, IsZero ((fil X q).X n) := by
   obtain ⟨-, q, -, hq⟩ := hX n
   exact ⟨q, hq⟩
 
@@ -340,7 +341,7 @@ private lemma isIso_homologyMap_of_isIso_f {K L : CochainComplex 𝒜 ℤ} (φ :
 
 section MappingCone
 
-open CochainComplex
+open _root_.CochainComplex
 
 /-- **The biproduct of two short exact sequences is short exact.** The identity of the biproduct
 splits as the sum of the two idempotents cutting out the summands, and homology is an additive
@@ -511,13 +512,13 @@ private lemma isZero_homology_mappingCone_natTrans_app
   -- the tower `C(α_r)` of mapping cones and its graded pieces `C(gr^r α)`
   let M : ℤ → CochainComplex 𝒜 ℤ := fun r => mappingCone (α.natTrans.app (op r))
   let N : ℤ → CochainComplex 𝒜 ℤ :=
-    fun r => mappingCone ((FilteredObject.gr r).map α)
+    fun r => mappingCone ((CategoryTheory.FilteredObject.gr r).map α)
   have commIncl : ∀ r : ℤ, α.natTrans.app (op (r + 1)) ≫ filIncl L r =
       filIncl K r ≫ α.natTrans.app (op r) := fun r =>
     (α.natTrans.naturality (homOfLE (Int.le_add_one le_rfl) : (r : ℤ) ⟶ r + 1).op).symm
   have commπ : ∀ r : ℤ, α.natTrans.app (op r) ≫ cokernel.π (filIncl L r) =
       cokernel.π (filIncl K r) ≫
-        (FilteredObject.gr r).map α := fun r =>
+        (CategoryTheory.FilteredObject.gr r).map α := fun r =>
     (cokernel.π_desc _ _ _).symm
   let u : ∀ r : ℤ, M (r + 1) ⟶ M r := fun r =>
     mappingCone.map _ _ (filIncl K r) (filIncl L r) (commIncl r)
@@ -526,7 +527,7 @@ private lemma isZero_homology_mappingCone_natTrans_app
   have w : ∀ r : ℤ, u r ≫ v r = 0 := by
     intro r
     have h := mappingCone.map_comp (α.natTrans.app (op (r + 1))) (α.natTrans.app (op r))
-      ((FilteredObject.gr r).map α) (filIncl K r) (filIncl L r)
+      ((CategoryTheory.FilteredObject.gr r).map α) (filIncl K r) (filIncl L r)
       (commIncl r) (cokernel.π (filIncl K r)) (cokernel.π (filIncl L r)) (commπ r)
     rw [← h]
     exact mappingCone_map_eq_zero _ (cokernel.condition _) (cokernel.condition _)
@@ -553,8 +554,8 @@ objects is acyclic. This is the content of [Stacks, Tag 05S3] for `(forget F)`. 
 private lemma isZero_homology_mappingCone
     {K L : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} (α : K ⟶ L)
     (hα : CochainComplex.filteredQuasiIso 𝒜 α)
-    (hK : K.filtration.IsDegreewiseFinite)
-    (hL : L.filtration.IsDegreewiseFinite)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration))
+    (hL : (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration))
     (n : ℤ) : IsZero ((mappingCone α.hom).homology n) := by
   -- the degrees `n - 1, n, n + 1, n + 2` are the only ones homology in degree `n` sees, so
   -- finitely many bounds suffice: `p₀` is a step where both filtrations exhaust in all four
@@ -607,14 +608,14 @@ public theorem isIso_Q_map_gradedPiece_and_forget_of_filteredQuasiIso {A : Type 
     {K L : FilteredObject (CochainComplex A ℤ) ℤᵒᵖ} (α : K ⟶ L)
     (hα : CochainComplex.filteredQuasiIso A α) :
     (∀ p : ℤ, IsIso (DerivedCategory.Q.map
-        ((FilteredObject.gr p).map α))) ∧
+        ((CategoryTheory.FilteredObject.gr p).map α))) ∧
       ((∀ n : ℤ, ∃ p q : ℤ, IsIso ((K.filtration.ι.app (op p)).f n) ∧
           IsZero ((K.filtration.obj (op q)).X n)) →
         (∀ n : ℤ, ∃ p q : ℤ, IsIso ((L.filtration.ι.app (op p)).f n) ∧
           IsZero ((L.filtration.obj (op q)).X n)) →
         IsIso (DerivedCategory.Q.map (FilteredObject.forget.map α))) := by
   refine ⟨fun p => (DerivedCategory.isIso_Q_map_iff_quasiIso _
-      ((FilteredObject.gr p).map α)).2 (hα p), fun hK hL => ?_⟩
+      ((CategoryTheory.FilteredObject.gr p).map α)).2 (hα p), fun hK hL => ?_⟩
   refine (DerivedCategory.isIso_Q_map_iff_quasiIso _ (FilteredObject.forget.map α)).2 ?_
   exact quasiIso_of_isZero_homology_mappingCone α.hom (isZero_homology_mappingCone α hα hK hL)
 
@@ -634,7 +635,7 @@ quasi-isomorphism unless `K^•` is acyclic. -/
 public theorem quasiIso_hom_of_filteredQuasiIso
     {K L : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} (α : K ⟶ L)
     (hα : CochainComplex.filteredQuasiIso 𝒜 α)
-    (hK : K.filtration.IsDegreewiseFinite) (hL : L.filtration.IsDegreewiseFinite) :
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (hL : (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration)) :
     QuasiIso α.hom :=
   quasiIso_of_isZero_homology_mappingCone α.hom (isZero_homology_mappingCone α hα hK hL)
 
@@ -650,7 +651,7 @@ truncation, is shown to be a filtered quasi-isomorphism step by step. -/
 public theorem quasiIso_natTrans_app_of_filteredQuasiIso
     {K L : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ} (α : K ⟶ L)
     (hα : CochainComplex.filteredQuasiIso 𝒜 α)
-    (hK : K.filtration.IsDegreewiseFinite) (hL : L.filtration.IsDegreewiseFinite)
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (hL : (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration))
     (p : ℤᵒᵖ) : QuasiIso (α.natTrans.app p) :=
   quasiIso_of_isZero_homology_mappingCone _
     (isZero_homology_mappingCone_natTrans_app α hα (exists_isZero_fil_X K hK)
@@ -672,7 +673,7 @@ filtration are exact in degree `n`, then so is every step of its filtration. Thi
 taken here by the descending induction of Homology, Lemma 05QH. -/
 private lemma exactAt_fil (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (hX : ∀ n : ℤ, ∃ q : ℤ, IsZero ((fil X q).X n)) (n : ℤ)
-    (h : ∀ p : ℤ, ((FilteredObject.gr p).obj X).ExactAt n)
+    (h : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).ExactAt n)
     (p : ℤ) : (fil X p).ExactAt n := by
   obtain ⟨q, hq⟩ := hX n
   by_cases hpq : q ≤ p
@@ -688,7 +689,7 @@ private lemma exactAt_fil (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒ�
 cohomologically `≥ a`, then so is every step of its filtration. -/
 private lemma isGE_fil (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (hX : ∀ n : ℤ, ∃ q : ℤ, IsZero ((fil X q).X n)) (a : ℤ)
-    (h : ∀ p : ℤ, ((FilteredObject.gr p).obj X).IsGE a)
+    (h : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).IsGE a)
     (p : ℤ) : (fil X p).IsGE a := by
   rw [CochainComplex.isGE_iff]
   intro i hi
@@ -700,7 +701,7 @@ private lemma isGE_fil (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
 cohomologically `≤ b`, then so is every step of its filtration. -/
 private lemma isLE_fil (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (hX : ∀ n : ℤ, ∃ q : ℤ, IsZero ((fil X q).X n)) (b : ℤ)
-    (h : ∀ p : ℤ, ((FilteredObject.gr p).obj X).IsLE b)
+    (h : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).IsLE b)
     (p : ℤ) : (fil X p).IsLE b := by
   rw [CochainComplex.isLE_iff]
   intro i hi
@@ -719,9 +720,9 @@ quasi-isomorphisms. -/
 public lemma filteredQuasiIso_of_natTrans {X Y : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ}
     (α : X ⟶ Y) (h : ∀ p : ℤ, QuasiIso (α.natTrans.app (op p))) :
     CochainComplex.filteredQuasiIso 𝒜 α := fun p =>
-  HomologySequence.quasiIso_τ₃ (FilteredObject.stepShortComplexMap _ α)
-    (FilteredObject.stepShortComplex_shortExact _ X)
-    (FilteredObject.stepShortComplex_shortExact _ Y)
+  HomologySequence.quasiIso_τ₃ (CategoryTheory.FilteredObject.stepShortComplexMap _ α)
+    (CategoryTheory.FilteredObject.stepShortComplex_shortExact _ X)
+    (CategoryTheory.FilteredObject.stepShortComplex_shortExact _ Y)
     (h (p + 1)) (h p)
 
 end Graded
@@ -901,7 +902,7 @@ public noncomputable def filteredTruncGE
   X := X.X.truncGE a
   filtration :=
     haveI : ∀ p : ℤᵒᵖ, Mono ((truncGEι X a).app p) := hm
-    Filtration.ofDiagram (truncGEDiagram X a) (truncGEι X a)
+    CategoryTheory.Filtration.ofDiagram (truncGEDiagram X a) (truncGEι X a)
 
 /-- The canonical morphism `X^• ⟶ τ_{≥ a} X^•` of filtered complexes. -/
 public noncomputable def πFilteredTruncGE
@@ -958,7 +959,7 @@ public noncomputable def filteredTruncLE : FilteredObject (CochainComplex 𝒜 �
   X := X.X.truncLE b
   filtration :=
     haveI : ∀ p : ℤᵒᵖ, Mono ((truncLEι X b).app p) := mono_truncLEι_app X b
-    Filtration.ofDiagram (truncLEDiagram X b) (truncLEι X b)
+    CategoryTheory.Filtration.ofDiagram (truncLEDiagram X b) (truncLEι X b)
 
 /-- The canonical morphism `τ_{≤ b} X^• ⟶ X^•` of filtered complexes. -/
 public noncomputable def ιFilteredTruncLE : filteredTruncLE X b ⟶ X :=
@@ -974,10 +975,10 @@ injective on the homology in degree `a`: that map is the second one of the exact
 `H^{a - 1}(gr^p X^•) ⟶ H^a(F^{p + 1}X^•) ⟶ H^a(F^p X^•)` of the short exact sequence
 `0 ⟶ F^{p + 1}X^• ⟶ F^p X^• ⟶ gr^p X^• ⟶ 0`. -/
 private lemma mono_homologyMap_filIncl (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (a p : ℤ)
-    (h : ((FilteredObject.gr p).obj X).IsGE a) :
+    (h : ((CategoryTheory.FilteredObject.gr p).obj X).IsGE a) :
     Mono (homologyMap (filIncl X p) a) := by
   have hz : IsZero
-      (((FilteredObject.gr p).obj X).homology (a - 1)) :=
+      (((CategoryTheory.FilteredObject.gr p).obj X).homology (a - 1)) :=
     (HomologicalComplex.exactAt_iff_isZero_homology _ _).1
       (CochainComplex.exactAt_of_isGE _ a (a - 1) (by omega))
   exact ((shortExact_filIncl X p).homology_exact₁ (a - 1) a (by simp)).mono_g
@@ -986,7 +987,7 @@ private lemma mono_homologyMap_filIncl (X : FilteredObject (CochainComplex 𝒜 
 /-- Every transition map `F^q X^• ⟶ F^p X^•` of the filtration is injective on the homology in
 degree `a`, by induction along the filtration from `mono_homologyMap_filIncl`. -/
 private lemma mono_homologyMap_diagram_map (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (a : ℤ)
-    (h : ∀ p : ℤ, ((FilteredObject.gr p).obj X).IsGE a) (p q : ℤ)
+    (h : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).IsGE a) (p q : ℤ)
     (f : (op q : ℤᵒᵖ) ⟶ op p) : Mono (homologyMap (X.filtration.diagram.map f) a) := by
   suffices H : ∀ r, p ≤ r → ∀ g : (op r : ℤᵒᵖ) ⟶ op p,
       Mono (homologyMap (X.filtration.diagram.map g) a) from H q (leOfHom f.unop) f
@@ -1006,8 +1007,8 @@ the filtration from `H^{a - 1}(gr^p X^•) = 0` by `mono_homologyMap_diagram_map
 base case being a step `p₀` at which `F^{p₀} X^•` already agrees with `X^•` in the degrees
 `a - 1, a, a + 1`, where the map is an isomorphism (`isIso_homologyMap`). -/
 private lemma mono_homologyMap_filtration_ι (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hX : X.filtration.IsDegreewiseFinite) (a : ℤ)
-    (h : ∀ p : ℤ, ((FilteredObject.gr p).obj X).IsGE a)
+    (hX : (CategoryTheory.Filtration.IsDegreewiseFinite X.filtration)) (a : ℤ)
+    (h : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).IsGE a)
     (p : ℤ) : Mono (homologyMap (X.filtration.ι.app (op p)) a) := by
   obtain ⟨p₁, -, hp₁, -⟩ := hX (a - 1)
   obtain ⟨p₂, -, hp₂, -⟩ := hX a
@@ -1019,7 +1020,7 @@ private lemma mono_homologyMap_filtration_ι (X : FilteredObject (CochainComplex
       (isIso_ι_f_of_le X hle₂ hp₂) (isIso_ι_f_of_le X hle₃ hp₃)
   have hfac : X.filtration.diagram.map (homOfLE hle : p₀ ⟶ p).op ≫
       X.filtration.ι.app (op p₀) = X.filtration.ι.app (op p) :=
-    X.filtration.diagram_map_comp_ι_app _
+    (CategoryTheory.Filtration.diagram_map_comp_ι_app X.filtration _)
   rw [← hfac, homologyMap_comp]
   have h₂ := mono_homologyMap_diagram_map X a h p₀ p (homOfLE hle).op
   exact mono_comp _ _
@@ -1032,8 +1033,8 @@ injectivity of `F^p X^a / Im(d^{a - 1}) ⟶ X^a / Im(d^{a - 1})`, which the four
 `mono_opcyclesMap_of_mono_homologyMap` reduces to the injectivity of
 `H^a(F^p X^•) ⟶ H^a(X^•)`. -/
 private lemma mono_truncGEMap_filtration_ι (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hX : X.filtration.IsDegreewiseFinite) (a : ℤ)
-    (h : ∀ p : ℤ, ((FilteredObject.gr p).obj X).IsGE a)
+    (hX : (CategoryTheory.Filtration.IsDegreewiseFinite X.filtration)) (a : ℤ)
+    (h : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).IsGE a)
     (p : ℤᵒᵖ) : Mono (CochainComplex.truncGEMap (X.filtration.ι.app p) a) := by
   obtain ⟨p⟩ := p
   have hm : Mono (X.filtration.ι.app (op p)) := inferInstance
@@ -1047,7 +1048,7 @@ quasi-isomorphism as soon as the graded pieces of `X^•` are cohomologically `�
 `≥ a` by `isGE_fil`. -/
 private lemma filteredQuasiIso_πFilteredTruncGE (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (hX : ∀ n : ℤ, ∃ q : ℤ, IsZero ((fil X q).X n)) (a : ℤ)
-    (ha : ∀ p : ℤ, ((FilteredObject.gr p).obj X).IsGE a)
+    (ha : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).IsGE a)
     (hm : ∀ p : ℤᵒᵖ, Mono (CochainComplex.truncGEMap (X.filtration.ι.app p) a)) :
     CochainComplex.filteredQuasiIso 𝒜 (πFilteredTruncGE X a hm) := by
   refine filteredQuasiIso_of_natTrans _ fun p => ?_
@@ -1060,9 +1061,9 @@ filtration of `X^n` is already all of `X^n` the map of truncations is both a mon
 epimorphism in degree `n`, and a step where `X^n` vanishes is a step where `(τ_{≥ a} X)^n`
 vanishes. -/
 private lemma finite_filteredTruncGE (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hX : X.filtration.IsDegreewiseFinite) (a : ℤ)
+    (hX : (CategoryTheory.Filtration.IsDegreewiseFinite X.filtration)) (a : ℤ)
     (hm : ∀ p : ℤᵒᵖ, Mono (CochainComplex.truncGEMap (X.filtration.ι.app p) a)) :
-    (filteredTruncGE X a hm).filtration.IsDegreewiseFinite := by
+    (CategoryTheory.Filtration.IsDegreewiseFinite (filteredTruncGE X a hm).filtration) := by
   intro n
   obtain ⟨p, q, hp, hq⟩ := hX n
   refine ⟨p, q, ?_, isZero_truncGE_X _ a n hq⟩
@@ -1079,7 +1080,7 @@ quasi-isomorphism as soon as the graded pieces of `X^•` are cohomologically `�
 `≤ b` by `isLE_fil`. -/
 public lemma filteredQuasiIso_ιFilteredTruncLE (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (hX : ∀ n : ℤ, ∃ q : ℤ, IsZero ((fil X q).X n)) (b : ℤ)
-    (hb : ∀ p : ℤ, ((FilteredObject.gr p).obj X).IsLE b) :
+    (hb : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj X).IsLE b) :
     CochainComplex.filteredQuasiIso 𝒜 (ιFilteredTruncLE X b) := by
   refine filteredQuasiIso_of_natTrans _ fun p => ?_
   change QuasiIso ((fil X p).ιTruncLE b)
@@ -1090,8 +1091,8 @@ public lemma filteredQuasiIso_ιFilteredTruncLE (X : FilteredObject (CochainComp
 degrees `n - 1, n, n + 1` around `n`, where the filtration of `X^•` is already all of `X^•` at a
 common step, and a step where `X^n` vanishes is a step where `(τ_{≤ b} X)^n` vanishes. -/
 public lemma finite_filteredTruncLE (X : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hX : X.filtration.IsDegreewiseFinite) (b : ℤ) :
-    (filteredTruncLE X b).filtration.IsDegreewiseFinite := by
+    (hX : (CategoryTheory.Filtration.IsDegreewiseFinite X.filtration)) (b : ℤ) :
+    (CategoryTheory.Filtration.IsDegreewiseFinite (filteredTruncLE X b).filtration) := by
   intro n
   obtain ⟨p, q, hp, hq⟩ := hX n
   obtain ⟨p', -, hp', -⟩ := hX (n + 1)
@@ -1106,11 +1107,11 @@ public lemma finite_filteredTruncLE (X : FilteredObject (CochainComplex 𝒜 ℤ
 `τ_{≥ a} K^•`, filtered by the truncations of the steps of the filtration of `K^•`. -/
 private lemma exists_filteredQuasiIso_isStrictlyGE_of_isGE_gradedPiece
     (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hK : K.filtration.IsDegreewiseFinite) (a : ℤ)
-    (ha : ∀ p : ℤ, ((FilteredObject.gr p).obj K).IsGE a) :
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (a : ℤ)
+    (ha : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsGE a) :
     ∃ (L : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : K ⟶ L)
       (_ : CochainComplex.filteredQuasiIso 𝒜 α)
-      (_ : L.X.IsStrictlyGE a), L.filtration.IsDegreewiseFinite := by
+      (_ : L.X.IsStrictlyGE a), (CategoryTheory.Filtration.IsDegreewiseFinite L.filtration) := by
   have hm := mono_truncGEMap_filtration_ι K hK a ha
   exact ⟨filteredTruncGE K a hm, πFilteredTruncGE K a hm,
     filteredQuasiIso_πFilteredTruncGE K (exists_isZero_fil_X K hK) a ha hm,
@@ -1121,11 +1122,11 @@ private lemma exists_filteredQuasiIso_isStrictlyGE_of_isGE_gradedPiece
 `τ_{≤ b} K^•`, filtered by the truncations of the steps of the filtration of `K^•`. -/
 private lemma exists_filteredQuasiIso_isStrictlyLE_of_isLE_gradedPiece
     (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hK : K.filtration.IsDegreewiseFinite) (b : ℤ)
-    (hb : ∀ p : ℤ, ((FilteredObject.gr p).obj K).IsLE b) :
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (b : ℤ)
+    (hb : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsLE b) :
     ∃ (M : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : M ⟶ K)
       (_ : CochainComplex.filteredQuasiIso 𝒜 α)
-      (_ : M.X.IsStrictlyLE b), M.filtration.IsDegreewiseFinite :=
+      (_ : M.X.IsStrictlyLE b), (CategoryTheory.Filtration.IsDegreewiseFinite M.filtration) :=
   ⟨filteredTruncLE K b, ιFilteredTruncLE K b,
     filteredQuasiIso_ιFilteredTruncLE K (exists_isZero_fil_X K hK) b hb,
     (by change (K.X.truncLE b).IsStrictlyLE b; infer_instance),
@@ -1141,27 +1142,27 @@ and the fourth arrow is a filtered quasi-isomorphism because the other three are
 functor. -/
 private lemma exists_commSq_filteredQuasiIso_of_isGE_of_isLE_gradedPiece
     (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
-    (hK : K.filtration.IsDegreewiseFinite) (a b : ℤ)
-    (ha : ∀ p : ℤ, ((FilteredObject.gr p).obj K).IsGE a)
-    (hb : ∀ p : ℤ, ((FilteredObject.gr p).obj K).IsLE b) :
+    (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration)) (a b : ℤ)
+    (ha : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsGE a)
+    (hb : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsLE b) :
     ∃ (L M N : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (f : M ⟶ K) (g : M ⟶ N) (h : K ⟶ L)
       (i : N ⟶ L) (_ : CommSq f g h i) (_ : CochainComplex.filteredQuasiIso 𝒜 f)
       (_ : CochainComplex.filteredQuasiIso 𝒜 g) (_ : CochainComplex.filteredQuasiIso 𝒜 h)
       (_ : CochainComplex.filteredQuasiIso 𝒜 i) (_ : L.X.IsStrictlyGE a)
       (_ : M.X.IsStrictlyLE b) (_ : N.X.IsStrictlyGE a) (_ : N.X.IsStrictlyLE b),
-      (L.filtration.IsDegreewiseFinite) ∧
-        (M.filtration.IsDegreewiseFinite) ∧
-        (N.filtration.IsDegreewiseFinite) := by
+      ((CategoryTheory.Filtration.IsDegreewiseFinite L.filtration)) ∧
+        ((CategoryTheory.Filtration.IsDegreewiseFinite M.filtration)) ∧
+        ((CategoryTheory.Filtration.IsDegreewiseFinite N.filtration)) := by
   have hfM : CochainComplex.filteredQuasiIso 𝒜 (ιFilteredTruncLE K b) :=
     filteredQuasiIso_ιFilteredTruncLE K (exists_isZero_fil_X K hK) b hb
   have hKM := finite_filteredTruncLE K hK b
-  have haM : ∀ p : ℤ, ((FilteredObject.gr p).obj
+  have haM : ∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj
       (filteredTruncLE K b)).IsGE a := by
     intro p
     have := hfM p
     have := ha p
     exact isGE_of_quasiIso
-      ((FilteredObject.gr p).map (ιFilteredTruncLE K b)) a
+      ((CategoryTheory.FilteredObject.gr p).map (ιFilteredTruncLE K b)) a
   have hmK := mono_truncGEMap_filtration_ι K hK a ha
   have hmM := mono_truncGEMap_filtration_ι (filteredTruncLE K b) hKM a haM
   have hhK : CochainComplex.filteredQuasiIso 𝒜 (πFilteredTruncGE K a hmK) :=
@@ -1180,15 +1181,15 @@ private lemma exists_commSq_filteredQuasiIso_of_isGE_of_isLE_gradedPiece
       (truncGEFilteredMap (ιFilteredTruncLE K b) a hmM hmK) := by
     intro p
     have := hgM p
-    have : QuasiIso ((FilteredObject.gr p).map
+    have : QuasiIso ((CategoryTheory.FilteredObject.gr p).map
         (πFilteredTruncGE (filteredTruncLE K b) a hmM) ≫
-          (FilteredObject.gr p).map
+          (CategoryTheory.FilteredObject.gr p).map
             (truncGEFilteredMap (ιFilteredTruncLE K b) a hmM hmK)) := by
       rw [← CategoryTheory.Functor.map_comp, ← hsq, CategoryTheory.Functor.map_comp]
       have := hfM p
       have := hhK p
       infer_instance
-    exact quasiIso_of_comp_left ((FilteredObject.gr p).map
+    exact quasiIso_of_comp_left ((CategoryTheory.FilteredObject.gr p).map
       (πFilteredTruncGE (filteredTruncLE K b) a hmM)) _
   exact ⟨filteredTruncGE K a hmK, filteredTruncLE K b,
     filteredTruncGE (filteredTruncLE K b) a hmM, ιFilteredTruncLE K b,
@@ -1205,6 +1206,7 @@ private lemma exists_commSq_filteredQuasiIso_of_isGE_of_isLE_gradedPiece
     finite_filteredTruncGE (filteredTruncLE K b) hKM a hmM⟩
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **Stacks 05S5.** Let `𝒜` be an abelian category and let `K^•` be a filtered cochain complex
 of `𝒜` whose filtration is finite in each degree, i.e. an object of `K(Fil^f(𝒜))`. Then, writing
@@ -1234,18 +1236,18 @@ public theorem exists_filteredQuasiIso_bounded_of_isGE_of_isLE_gradedPiece
     (K : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ)
     (hK : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((K.filtration.ι.app (op p)).f n) ∧
       IsZero ((K.filtration.obj (op q)).X n)) :
-    (∀ a : ℤ, (∀ p : ℤ, ((FilteredObject.gr p).obj K).IsGE a) →
+    (∀ a : ℤ, (∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsGE a) →
         ∃ (L : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : K ⟶ L)
           (_ : CochainComplex.filteredQuasiIso 𝒜 α) (_ : L.X.IsStrictlyGE a),
           ∀ n : ℤ, ∃ p q : ℤ, IsIso ((L.filtration.ι.app (op p)).f n) ∧
             IsZero ((L.filtration.obj (op q)).X n)) ∧
-      (∀ b : ℤ, (∀ p : ℤ, ((FilteredObject.gr p).obj K).IsLE b) →
+      (∀ b : ℤ, (∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsLE b) →
         ∃ (M : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (α : M ⟶ K)
           (_ : CochainComplex.filteredQuasiIso 𝒜 α) (_ : M.X.IsStrictlyLE b),
           ∀ n : ℤ, ∃ p q : ℤ, IsIso ((M.filtration.ι.app (op p)).f n) ∧
             IsZero ((M.filtration.obj (op q)).X n)) ∧
-      (∀ a b : ℤ, (∀ p : ℤ, ((FilteredObject.gr p).obj K).IsGE a) →
-        (∀ p : ℤ, ((FilteredObject.gr p).obj K).IsLE b) →
+      (∀ a b : ℤ, (∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsGE a) →
+        (∀ p : ℤ, ((CategoryTheory.FilteredObject.gr p).obj K).IsLE b) →
         ∃ (L M N : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (f : M ⟶ K) (g : M ⟶ N) (h : K ⟶ L)
           (i : N ⟶ L) (_ : CommSq f g h i) (_ : CochainComplex.filteredQuasiIso 𝒜 f)
           (_ : CochainComplex.filteredQuasiIso 𝒜 g) (_ : CochainComplex.filteredQuasiIso 𝒜 h)
@@ -1266,3 +1268,4 @@ end CochainComplex
 end Bounded
 
 end
+end Stacks

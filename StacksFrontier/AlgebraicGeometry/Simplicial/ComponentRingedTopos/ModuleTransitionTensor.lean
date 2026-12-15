@@ -175,9 +175,10 @@ no bookkeeping step sits between two mathematical ones.
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor
 open Stacks.Sheaves.RingedToposModules
 
@@ -573,3 +574,4 @@ theorem transitionPullbackModules_map_componentModuleProjectionAdjunct_comp
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

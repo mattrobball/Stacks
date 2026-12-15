@@ -82,8 +82,8 @@ This is the dévissage of Stacks 08FL: the property is stable under isomorphisms
 finite direct sums and extensions because `- ⊗^𝐋_{O₂} N` and restriction of scalars are exact,
 and at `O₂[i]` it is the Tor amplitude of a shift of `N`. -/
 theorem hasTorAmplitude_restrictScalars_tensor_of_isStrictlyPerfect
-    (T₁ : DerivedTensorProduct.{u + 1, u, u, d₁} (RingedSite.mk C J O₁))
-    (T₂ : DerivedTensorProduct.{u + 1, u, u, d₂} (RingedSite.mk C J O₂))
+    (T₁ : DerivedTensorProduct.{u + 1, u, u, d₁} (AlgebraicGeometry.RingedSite.mk C J O₁))
+    (T₂ : DerivedTensorProduct.{u + 1, u, u, d₂} (AlgebraicGeometry.RingedSite.mk C J O₂))
     (N : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O₂)))
     (c e : ℤ)
     (hN : HasTorAmplitude T₁ ((SheafOfModules.restrictScalars.{u} ψ).mapDerivedCategory.obj N)

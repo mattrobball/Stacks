@@ -104,9 +104,10 @@ lifts of `f`.
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open AlgebraicGeometry.RingedSpaceThickening
 open Stacks.Thickenings (immersionConormalSheaf liftsOverBase)
 
@@ -217,3 +218,4 @@ end Factorization
 end Deformation.Examples
 
 end
+end Stacks

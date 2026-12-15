@@ -34,8 +34,8 @@ is transported to Mathlib's small étale site along `AlgebraicGeometry.SmallEtal
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -80,59 +80,59 @@ theorem isFiniteLocallyConstant_forget₂ [Finite Λ] {C : Type (u + 1)} [Catego
         (sheafCompose (J.over (V i))
           (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).mapIso e⟩⟩
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- Pushforward of sheaves of `Λ`-modules along small étale base change is a right adjoint, at the
 coefficient universe `u + 1`. -/
 local instance isRightAdjoint_pushforward_moduleCat (S T : B.Scheme) (f : T ⟶ S) :
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-  SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1} B Λ f
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+  AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1} B Λ f
 
 /-- Weak sheafification of presheaves of `Λ`-modules on a localization of the small étale site,
 at the coefficient universe `u + 1`. -/
 local instance hasWeakSheafify_over_moduleCat (T : B.Scheme)
-    (V : SmallEtale B T.obj T.property) :
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ) :=
-  SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1} B Λ T V
+    (V : AlgebraicGeometry.SmallEtale B T.obj T.property) :
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ) :=
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1} B Λ T V
 
 /-- Inverse image along small étale base change commutes with forgetting a module structure. -/
 theorem nonempty_sheafPullback_forget₂_iso {X T : B.Scheme} (g : T ⟶ X)
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
-    Nonempty ((sheafCompose (SmallEtale.topology B T.obj T.property)
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :
+    Nonempty ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj
           (((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback (ModuleCat.{u + 1} Λ)
-            (SmallEtale.topology B X.obj X.property)
-            (SmallEtale.topology B T.obj T.property)).obj M) ≅
+            (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+            (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj M) ≅
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPullback AddCommGrpCat.{u + 1}
-          (SmallEtale.topology B X.obj X.property)
-          (SmallEtale.topology B T.obj T.property)).obj
-        ((sheafCompose (SmallEtale.topology B X.obj X.property)
+          (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+          (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj
+        ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj M)) := by
   let Φ := AlgebraicGeometry.smallEtaleBaseChange B g
-  let _ : ∀ P : (SmallEtale B X.obj X.property)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ,
+  let _ : ∀ P : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ ⥤ ModuleCat.{u + 1} Λ,
       Φ.op.HasPointwiseLeftKanExtension P := fun _ Y => by
     let _ := hasColimitsOfShape_of_essentiallySmall.{u + 1}
       (CostructuredArrow Φ.op Y) (ModuleCat.{u + 1} Λ)
     infer_instance
-  let _ : ∀ P : (SmallEtale B X.obj X.property)ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
+  let _ : ∀ P : (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ ⥤ AddCommGrpCat.{u + 1},
       Φ.op.HasPointwiseLeftKanExtension P := fun _ Y => by
     let _ := hasColimitsOfShape_of_essentiallySmall.{u + 1}
       (CostructuredArrow Φ.op Y) AddCommGrpCat.{u + 1}
     infer_instance
-  let _ : ∀ Y : (SmallEtale B T.obj T.property)ᵒᵖ,
+  let _ : ∀ Y : (AlgebraicGeometry.SmallEtale B T.obj T.property)ᵒᵖ,
       PreservesColimitsOfShape (CostructuredArrow Φ.op Y)
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) := fun Y => inferInstance
-  exact ⟨(Φ.sheafPullbackSheafComposeIso (ModuleCat.{u + 1} Λ)
-    (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B T.obj T.property)
-    (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) M).symm⟩
+  exact ⟨((CategoryTheory.Functor.sheafPullbackSheafComposeIso Φ (ModuleCat.{u + 1} Λ)
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
+    (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) M)).symm⟩
 
 /-- **A constructible sheaf of modules over a finite ring is a constructible abelian sheaf.** -/
 theorem isConstructibleAbelianSheaf_forget₂ [Finite Λ] [IsNoetherianRing Λ] (X : B.Scheme)
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hM : IsConstructibleModuleSheaf B X Λ M) :
-    IsConstructibleAbelianSheaf B X ((sheafCompose (SmallEtale.topology B X.obj X.property)
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hM : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ M) :
+    AlgebraicGeometry.IsConstructibleAbelianSheaf B X ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).obj M) := by
   intro U
   obtain ⟨s, hs⟩ := hM U
@@ -182,30 +182,30 @@ theorem exists_isColimit_isConstructibleEtaleSheaf_of_nsmul_id_eq_zero (X : Sche
       (D : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (c : Cocone D),
       Nonempty (IsColimit c) ∧ Nonempty (c.pt ≅ G) ∧
         ∀ i, IsConstructibleSmallEtaleSheaf (D.obj i) ∧ ℓ • 𝟙 (D.obj i) = 0 := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   let XB : B.Scheme := B.obj X hX
   have : CompactSpace XB.obj := ‹CompactSpace X›
   have : QuasiSeparatedSpace XB.obj := ‹QuasiSeparatedSpace X›
   let Λ := ULift.{u + 1} (ZMod ℓ)
   let GB := (toBoundedSiteAb B hX).obj G
-  let eqv := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  let eqv := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   have : eqv.functor.Additive := Functor.additive_of_preserves_binary_products _
   have : eqv.inverse.Additive := Functor.additive_of_preserves_binary_products _
   have hGB : ℓ • 𝟙 GB = 0 := by
     change ℓ • 𝟙 (eqv.inverse.obj G) = 0
     rw [← CategoryTheory.Functor.map_id, ← CategoryTheory.Functor.map_nsmul, hG, Functor.map_zero]
-  let M := Stacks.ModuleCatLift.sheafOfEndAction Λ (SmallEtale.topology B X hX) GB
+  let M := Stacks.ModuleCatLift.sheafOfEndAction Λ (AlgebraicGeometry.SmallEtale.topology B X hX) GB
     (uliftZModEndRingHom ℓ GB hGB)
-  let F₁ := sheafCompose (SmallEtale.topology B X hX)
+  let F₁ := sheafCompose (AlgebraicGeometry.SmallEtale.topology B X hX)
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})
   obtain ⟨I, hI, hf, D, ι, ⟨hcol⟩, hD⟩ :=
-    exists_isFilteredColimit_isConstructibleModuleSheaf_of_qcqs B XB Λ M
-  have : PreservesColimitsOfShape I F₁ := preservesColimitsOfShape_sheafCompose _ _ I
+    AlgebraicGeometry.exists_isFilteredColimit_isConstructibleModuleSheaf_of_qcqs B XB Λ M
+  have : PreservesColimitsOfShape I F₁ := CategoryTheory.preservesColimitsOfShape_sheafCompose _ _ I
   refine ⟨I, hI, hf, D ⋙ F₁ ⋙ eqv.functor, (F₁ ⋙ eqv.functor).mapCocone (Cocone.mk M ι),
     ⟨isColimitOfPreserves _ hcol⟩, ⟨eqv.functor.mapIso (Iso.refl GB) ≪≫ eqv.counitIso.app G⟩,
     fun i => ⟨⟨B, hX, ?_⟩, ?_⟩⟩
-  · exact isConstructibleAbelianSheaf_congr B XB (eqv.unitIso.app (F₁.obj (D.obj i)))
+  · exact AlgebraicGeometry.isConstructibleAbelianSheaf_congr B XB (eqv.unitIso.app (F₁.obj (D.obj i)))
       (isConstructibleAbelianSheaf_forget₂ Λ B XB _ (hD i))
   · change ℓ • 𝟙 (eqv.functor.obj (F₁.obj (D.obj i))) = 0
     rw [← CategoryTheory.Functor.map_id, ← CategoryTheory.Functor.map_nsmul,
@@ -234,9 +234,9 @@ theorem locallyKilledBy_of_nsmul_id_eq_zero {P : ℕ → Prop} {ℓ : ℕ} (hℓ
 theorem isZero_of_locallyKilledBy_of_nsmul_id_eq_zero {P : ℕ → Prop} {ℓ : ℕ}
     (hP : ∀ n, P n → Nat.Coprime n ℓ) {G : Sheaf J AddCommGrpCat.{u + 1}}
     (hG : Stacks.Torsion.LocallyKilledBy J P G) (hℓ : ℓ • 𝟙 G = 0) : IsZero G := by
-  have hsep : Presieve.IsSeparated J (G.obj ⋙ forget AddCommGrpCat.{u + 1}) :=
+  have hsep : Presieve.IsSeparated J (G.obj ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     ((isSheaf_iff_isSheaf_of_type J _).1
-      ((sheafCompose J (forget AddCommGrpCat.{u + 1})).obj G).property).isSeparated
+      ((sheafCompose J (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj G).property).isSeparated
   rw [IsZero.iff_id_eq_zero]
   apply Sheaf.hom_ext
   ext U x

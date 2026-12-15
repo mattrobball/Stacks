@@ -94,21 +94,23 @@ coherence of a finite locally free module.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 open Stacks.SheafOfModules.Invertible (tensorPowerModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`(ω ⊗ ℒ) ⊗ ℒ^{⊗ -1} ≅ ω`** for an invertible `𝒪_X`-module `ℒ`: regroup, contract
 `ℒ ⊗ ℒ^{⊗ -1}` to `𝒪_X`, and remove the trivial factor. -/
-public def tensorSheafMulNegOneIso {X : Scheme.{u}} (ω L : X.Modules)
+public def tensorSheafMulNegOneIso {X : AlgebraicGeometry.Scheme.{u}} (ω L : X.Modules)
     [IsInvertible X.presheaf X.ringCatSheaf.property L] :
     (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf)
@@ -126,7 +128,7 @@ public def tensorSheafMulNegOneIso {X : Scheme.{u}} (ω L : X.Modules)
 /-- **Finite type descends along an invertible twist.** If `ω ⊗ ℒ` and `ℒ^{⊗ -1}` are of finite
 type and `ℒ` is invertible, then `ω` is of finite type, being isomorphic to
 `(ω ⊗ ℒ) ⊗ ℒ^{⊗ -1}`. -/
-public theorem isFiniteType_of_isFiniteType_tensorSheaf_of_isInvertible {X : Scheme.{u}}
+public theorem isFiniteType_of_isFiniteType_tensorSheaf_of_isInvertible {X : AlgebraicGeometry.Scheme.{u}}
     (ω L : X.Modules) [IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hN : (tensorPowerModule L (-1)).IsFiniteType)
     (hF : ((((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -155,10 +157,10 @@ private theorem isFiniteType_of_isInvertible_aux (L : S.X.Modules)
     [hL : IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] : L.IsFiniteType :=
   have hfree : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     @SheafOfModules.isFiniteLocallyFreeOfRank_one_of_isInvertible S.X _ hL
-  have : L.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent L) :=
     @Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_of_isFiniteLocallyFreeOfRank
       S.k _ S.X S.f _ _ 1 hfree
-  SheafOfModules.IsCoherent.isFiniteType
+  Root.SheafOfModules.IsCoherent.isFiniteType
 
 /-- **The inverse of an invertible module on the curve of Situation [Stacks, Tag 0B5D] is of
 finite type.** It is invertible ([Stacks, Tag 01CU]), hence finite locally free of rank one
@@ -205,11 +207,11 @@ public theorem isCoherent_tensorSheaf_dualizingSheafOverField_of_isFiniteType (L
         ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
           (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj
         ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).IsFiniteType) :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor
+    (Root.SheafOfModules.IsCoherent ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
           (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj
-        ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).IsCoherent :=
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+        ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L)))) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType
     S.X _ _ (S.isQuasicoherent_tensorSheaf_dualizingSheafOverField L) hFft
 
@@ -225,8 +227,8 @@ public theorem isCoherent_dualizingSheafOverField_of_isFiniteType_tensorSheaf (L
         ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
           (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj
         ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).IsFiniteType) :
-    (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent :=
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+    (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType
     S.X _ _ (Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f)
     (isFiniteType_of_isFiniteType_tensorSheaf_of_isInvertible
@@ -250,14 +252,14 @@ applied to the coherent `ω_X` and the invertible `ℒ`, and it is the converse 
 `.isCoherent_dualizingSheafOverField_of_isFiniteType_tensorSheaf`. -/
 public theorem isFiniteType_tensorSheaf_dualizingSheafOverField_of_isCoherent (L : S.X.Modules)
     [IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
-    (hω : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent) :
+    (hω : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f))) :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
           (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj
         ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).IsFiniteType :=
   have hft : (Stacks.Duality.dualizingSheafOverField S.f).IsFiniteType :=
     have := hω
-    SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   @AlgebraicGeometry.SheafOfModules.tensorSheaf_isFiniteType S.X.toRingedSpace _ _ hft
     (S.isFiniteType_of_isInvertible L)
 
@@ -277,7 +279,7 @@ public theorem isFiniteType_tensorSheaf_dualizingSheafOverField_iff_isCoherent (
         ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
           (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj
         ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).IsFiniteType ↔
-      (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent :=
+      (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)) :=
   ⟨S.isCoherent_dualizingSheafOverField_of_isFiniteType_tensorSheaf L,
     S.isFiniteType_tensorSheaf_dualizingSheafOverField_of_isCoherent L⟩
 
@@ -291,13 +293,13 @@ documentation for why the hypothesis below cannot be supplied in this developmen
 nothing here is tagged. -/
 public theorem isFiniteType_tensorSheaf_dualizingSheafOverField_of_isDualizingComplex
     (L : S.X.Modules) [IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
-    (hω : letI : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+    (hω : letI : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
       Stacks.Duality.IsDualizingComplex (Stacks.Duality.dualizingComplexOverField S.f).obj) :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨S.X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (S.X.presheaf)
           (forget₂ CommRingCat RingCat) (S.X.ringCatSheaf.property)⟩).obj
         ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).IsFiniteType :=
-  let : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  let : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   S.isFiniteType_tensorSheaf_dualizingSheafOverField_of_isCoherent L
     (Stacks.Duality.isCoherent_homology_of_isDualizingComplex hω (-1))
 
@@ -306,3 +308,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

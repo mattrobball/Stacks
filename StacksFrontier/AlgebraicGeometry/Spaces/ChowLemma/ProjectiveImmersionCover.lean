@@ -64,77 +64,79 @@ the conclusion, as is the integer `n`. "Separated" for `Y` is the absolute notio
 * [Stacks Project, Tag 0202](https://stacks.math.columbia.edu/tag/0202)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ v₂ u₁ u₂
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 include hS in
 /-- The fibre product `S ×_ℤ V` of the base with a scheme `V` contained in the site is
 contained in the site. -/
-private theorem contains_pullback_terminal {V : Scheme.{u}} (hV : B.Contains V) :
-    B.Contains (pullback (terminal.from S) (terminal.from V)) :=
+private theorem contains_pullback_terminal {V : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V) :
+    B.Contains (Limits.pullback (terminal.from S) (terminal.from V)) :=
   B.contains_of_mono
     (Over.prodLeftIsoPullback (Over.mk (terminal.from S)) (Over.mk (terminal.from V))).inv
     (B.contains_prod_left _ _ hS hV)
 
 /-- The base change `S ×_ℤ V` of a scheme `V` contained in the site, as an object of the big
 fppf site of `S`. -/
-private def intBaseChangeObj (V : Scheme.{u}) (hV : B.Contains V) : BigFppfOver B S hS :=
+private def intBaseChangeObj (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) : BigFppfOver B S hS :=
   BigFppfOver.mk B S hS (contains_pullback_terminal B S hS hV) (pullback.fst _ _)
 
 /-- The base change `S ×_ℤ V ⟶ S ×_ℤ W` of a morphism of schemes. -/
-private abbrev intBaseChangeMap {V W : Scheme.{u}} (g : V ⟶ W) :
-    pullback (terminal.from S) (terminal.from V) ⟶ pullback (terminal.from S) (terminal.from W) :=
+private abbrev intBaseChangeMap {V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ W) :
+    Limits.pullback (terminal.from S) (terminal.from V) ⟶ Limits.pullback (terminal.from S) (terminal.from W) :=
   pullback.map (terminal.from S) (terminal.from V) (terminal.from S) (terminal.from W)
     (𝟙 S) g (𝟙 _) (by simp) (terminal.hom_ext _ _)
 
 /-- A multiplicative, base-change-stable property of morphisms of schemes is preserved by the base
 change `S ×_ℤ V ⟶ S ×_ℤ W` of a morphism with this property. -/
-private theorem intBaseChangeMap_mem (P : MorphismProperty Scheme.{u}) [P.IsMultiplicative]
-    [P.IsStableUnderBaseChange] {V W : Scheme.{u}} {g : V ⟶ W} (hg : P g) :
+private theorem intBaseChangeMap_mem (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsMultiplicative]
+    [P.IsStableUnderBaseChange] {V W : AlgebraicGeometry.Scheme.{u}} {g : V ⟶ W} (hg : P g) :
     P (intBaseChangeMap S g) :=
   have := MorphismProperty.IsMultiplicative.toIsStableUnderComposition (W := P)
   MorphismProperty.pullbackMap (P.id_mem S) hg (by simp) (terminal.hom_ext _ _)
 
 /-- The base change of a morphism of schemes lies over `S`. -/
-private theorem intBaseChangeMap_fst {V W : Scheme.{u}} (g : V ⟶ W) :
+private theorem intBaseChangeMap_fst {V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ W) :
     intBaseChangeMap S g ≫ pullback.fst _ _ = pullback.fst _ _ := by
   simp
 
 /-- The second coordinate of the base change of `g` is `g`. -/
-private theorem intBaseChangeMap_snd {V W : Scheme.{u}} (g : V ⟶ W) :
+private theorem intBaseChangeMap_snd {V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ W) :
     intBaseChangeMap S g ≫ pullback.snd _ _ = pullback.snd _ _ ≫ g := by
   simp
 
 /-- Base change preserves identities. -/
-private theorem intBaseChangeMap_id (V : Scheme.{u}) : intBaseChangeMap S (𝟙 V) = 𝟙 _ :=
+private theorem intBaseChangeMap_id (V : AlgebraicGeometry.Scheme.{u}) : intBaseChangeMap S (𝟙 V) = 𝟙 _ :=
   pullback.hom_ext (by simp) (by simp)
 
 /-- Base change preserves composition. -/
-private theorem intBaseChangeMap_comp {V W Z : Scheme.{u}} (g : V ⟶ W) (h : W ⟶ Z) :
+private theorem intBaseChangeMap_comp {V W Z : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ W) (h : W ⟶ Z) :
     intBaseChangeMap S (g ≫ h) = intBaseChangeMap S g ≫ intBaseChangeMap S h :=
   pullback.hom_ext (by simp) (by simp)
 
 /-- The base change `S ×_ℤ V ⟶ S ×_ℤ W` of a morphism of schemes, as a morphism of the big fppf
 site of `S`. -/
-private def intBaseChangeHom {V W : Scheme.{u}} (hV : B.Contains V) (hW : B.Contains W)
+private def intBaseChangeHom {V W : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V) (hW : B.Contains W)
     (g : V ⟶ W) : intBaseChangeObj B S hS V hV ⟶ intBaseChangeObj B S hS W hW :=
   BigFppfOver.homMk B S hS _ _ (intBaseChangeMap S g) (intBaseChangeMap_fst S g)
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.intBaseChangeHom`. -/
-private theorem toScheme_map_intBaseChangeHom {V W : Scheme.{u}} (hV : B.Contains V)
+private theorem toScheme_map_intBaseChangeHom {V W : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V)
     (hW : B.Contains W) (g : V ⟶ W) :
     (BigFppfOver.toScheme B S hS).map (intBaseChangeHom B S hS hV hW g) = intBaseChangeMap S g :=
   rfl
 
 /-- The base change of an identity is an identity of the site. -/
-private theorem intBaseChangeHom_id {V : Scheme.{u}} (hV : B.Contains V) :
+private theorem intBaseChangeHom_id {V : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V) :
     intBaseChangeHom B S hS hV hV (𝟙 V) = 𝟙 _ := by
   refine BigFppfOver.map_toScheme_injective B S hS ?_
   dsimp only
@@ -142,7 +144,7 @@ private theorem intBaseChangeHom_id {V : Scheme.{u}} (hV : B.Contains V) :
   exact intBaseChangeMap_id S V
 
 /-- The base change of a composite is the composite in the site. -/
-private theorem intBaseChangeHom_comp {V W Z : Scheme.{u}} (hV : B.Contains V) (hW : B.Contains W)
+private theorem intBaseChangeHom_comp {V W Z : AlgebraicGeometry.Scheme.{u}} (hV : B.Contains V) (hW : B.Contains W)
     (hZ : B.Contains Z) (g : V ⟶ W) (h : W ⟶ Z) :
     intBaseChangeHom B S hS hV hZ (g ≫ h) =
       intBaseChangeHom B S hS hV hW g ≫ intBaseChangeHom B S hS hW hZ h := by
@@ -153,7 +155,7 @@ private theorem intBaseChangeHom_comp {V W Z : Scheme.{u}} (hV : B.Contains V) (
 
 /-- The base change `S ×_ℤ -` of a diagram of schemes contained in the site, as a diagram in the
 big fppf site of `S`. -/
-private def intBaseChangeDiagram {J : Type u} [Category.{u} J] (D : J ⥤ Scheme.{u})
+private def intBaseChangeDiagram {J : Type u} [Category.{u} J] (D : J ⥤ AlgebraicGeometry.Scheme.{u})
     (hD : ∀ j, B.Contains (D.obj j)) : J ⥤ BigFppfOver B S hS where
   obj j := intBaseChangeObj B S hS (D.obj j) (hD j)
   map g := intBaseChangeHom B S hS (hD _) (hD _) (D.map g)
@@ -165,7 +167,7 @@ private def intBaseChangeDiagram {J : Type u} [Category.{u} J] (D : J ⥤ Scheme
     exact intBaseChangeHom_comp B S hS _ _ _ _ _
 
 /-- The base change `S ×_ℤ -` of a cone of schemes contained in the site. -/
-private def intBaseChangeCone {J : Type u} [Category.{u} J] {D : J ⥤ Scheme.{u}}
+private def intBaseChangeCone {J : Type u} [Category.{u} J] {D : J ⥤ AlgebraicGeometry.Scheme.{u}}
     (hD : ∀ j, B.Contains (D.obj j)) (c : Cone D) (hc : B.Contains c.pt) :
     Cone (intBaseChangeDiagram B S hS D hD) where
   pt := intBaseChangeObj B S hS c.pt hc
@@ -178,8 +180,8 @@ private def intBaseChangeCone {J : Type u} [Category.{u} J] {D : J ⥤ Scheme.{u
 
 /-- The base change along `S ⟶ Spec ℤ` of a limit cone of schemes over a connected index
 category is a limit cone of schemes. -/
-private def isLimitToSchemeMapIntBaseChangeCone {J : Type u} [Category.{u} J] [IsConnected J]
-    {D : J ⥤ Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j)) (c : Cone D) (hc : IsLimit c)
+private def isLimitToSchemeMapIntBaseChangeCone {J : Type u} [Category.{u} J] [CategoryTheory.IsConnected J]
+    {D : J ⥤ AlgebraicGeometry.Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j)) (c : Cone D) (hc : IsLimit c)
     (hcpt : B.Contains c.pt) :
     IsLimit ((BigFppfOver.toScheme B S hS).mapCone (intBaseChangeCone B S hS hD c hcpt)) := by
   classical
@@ -238,7 +240,7 @@ private def isLimitToSchemeMapIntBaseChangeCone {J : Type u} [Category.{u} J] [I
         (Category.assoc _ _ _).symm.trans (congrArg (· ≫ sndK j) (hm j))
 
 /-- The functor from the big fppf site of `S` to schemes reflects connected limits. -/
-private theorem reflectsLimitsOfShape_toScheme (J : Type u) [Category.{u} J] [IsConnected J] :
+private theorem reflectsLimitsOfShape_toScheme (J : Type u) [Category.{u} J] [CategoryTheory.IsConnected J] :
     ReflectsLimitsOfShape J (BigFppfOver.toScheme B S hS) := by
   have : ReflectsLimitsOfShape J (Over.forget (B.obj hS)) :=
     inferInstanceAs (ReflectsLimitsOfShape J (CostructuredArrow.proj (𝟭 _) _))
@@ -246,8 +248,8 @@ private theorem reflectsLimitsOfShape_toScheme (J : Type u) [Category.{u} J] [Is
 
 /-- The base change along `S ⟶ Spec ℤ` of a limit cone of schemes over a connected index
 category is a limit cone in the big fppf site of `S`. -/
-private def isLimitIntBaseChangeCone {J : Type u} [Category.{u} J] [IsConnected J]
-    {D : J ⥤ Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j)) (c : Cone D) (hc : IsLimit c)
+private def isLimitIntBaseChangeCone {J : Type u} [Category.{u} J] [CategoryTheory.IsConnected J]
+    {D : J ⥤ AlgebraicGeometry.Scheme.{u}} (hD : ∀ j, B.Contains (D.obj j)) (c : Cone D) (hc : IsLimit c)
     (hcpt : B.Contains c.pt) : IsLimit (intBaseChangeCone B S hS hD c hcpt) :=
   have := reflectsLimitsOfShape_toScheme B S hS J
   isLimitOfReflects (BigFppfOver.toScheme B S hS)
@@ -257,7 +259,7 @@ private def isLimitIntBaseChangeCone {J : Type u} [Category.{u} J] [IsConnected 
 limit cone. This is `CategoryTheory.Limits.prod_preservesConnectedLimits` without its smallness
 condition on the index. -/
 private def isLimitProdFunctorMapCone {C : Type u₁} [Category.{v₁} C] [HasBinaryProducts C]
-    {J : Type u₂} [Category.{v₂} J] [IsConnected J] (X : C) {K : J ⥤ C} {c : Cone K}
+    {J : Type u₂} [Category.{v₂} J] [CategoryTheory.IsConnected J] (X : C) {K : J ⥤ C} {c : Cone K}
     (hc : IsLimit c) :
     IsLimit ((prod.functor.obj X).mapCone c) := by
   classical
@@ -334,7 +336,7 @@ private theorem exists_of_isImmersion_prod
     (n : ℕ) (hP : B.Contains (projectiveSpaceOver n S)) (T : BigFppfOver B S hS) (ρ : T ⟶ W)
     (ι : T ⟶ projectiveSpaceSiteObj B S hS n hP)
     (hρ : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map ρ))
-    (hρs : Surjective ((BigFppfOver.toScheme B S hS).map ρ))
+    (hρs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρ))
     (hι : _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map ι)) :
     ∃ (X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS X') (q : X' ⟶ X)
       (i : X' ⟶ Y ⨯ yoneda.obj (projectiveSpaceSiteObj B S hS n hP)),
@@ -359,7 +361,7 @@ private theorem exists_of_isImmersion_prod
     isImmersion_prod_map_yoneda_map B S hS Y ι hι
   have hsq := IsPullback.of_hasPullback F a
   have hXp := isAlgebraicSpace_pullback B S hS F a hX₂ hYT hYW
-  refine ⟨pullback F a, hXp, pullback.fst F a ≫ c, pullback.snd F a ≫ b, ?_, ?_, ?_, ?_⟩
+  refine ⟨Limits.pullback F a, hXp, pullback.fst F a ≫ c, pullback.snd F a ≫ b, ?_, ?_, ?_, ?_⟩
   · exact isProper_comp B S hS hXp hX₂ hX _ _
       (isProper_of_isPullback' hXp hYT hX₂ hYW hsq.flip ha) hcp
   · exact isSurjective_comp B S hS
@@ -375,24 +377,24 @@ private theorem exists_of_isImmersion_prod
 over `Spec ℤ` there are a proper surjective morphism `T ⟶ S ×_ℤ V` of the site and an immersion
 `T ⟶ ℙⁿ_S`: the base changes along `S ⟶ Spec ℤ` of the proper surjective `T₀ ⟶ V` and the
 immersion `T₀ ⟶ ℙⁿ_ℤ` of Chow's lemma for schemes, [Stacks, Tag 0202]. -/
-private theorem exists_chow_intBaseChange (V : Scheme.{u}) (hV : B.Contains V) [V.IsSeparated]
-    [LocallyOfFiniteType (terminal.from V)] [QuasiCompact (terminal.from V)] :
+private theorem exists_chow_intBaseChange (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) [V.IsSeparated]
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from V)] [AlgebraicGeometry.QuasiCompact (terminal.from V)] :
     ∃ (n : ℕ) (hP : B.Contains (projectiveSpaceOver n S)) (T : BigFppfOver B S hS)
       (ρ : T ⟶ intBaseChangeObj B S hS V hV) (ι : T ⟶ projectiveSpaceSiteObj B S hS n hP),
       _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map ρ) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map ρ) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map ρ) ∧
         _root_.AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map ι) := by
-  have : _root_.AlgebraicGeometry.IsSeparated (terminal.from V) := (Scheme.isSeparated_iff V).1 ‹_›
+  have : _root_.AlgebraicGeometry.IsSeparated (terminal.from V) := (AlgebraicGeometry.Scheme.isSeparated_iff V).1 ‹_›
   obtain ⟨n, T₀, ρ₀, i₀, hρ₀, hρ₀s, hi₀, -⟩ :=
     hasChowModification_of_compactSpace_quasiSeparatedSpace (terminal.from V)
   have := hρ₀
   have := hi₀
   have hT₀ : B.Contains T₀ := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact ρ₀ hV
   let ι₀ : T₀ ⟶ projectiveSpaceAtUniverse.{u} n :=
-    i₀ ≫ pullback.snd (terminal.from (⊤_ Scheme.{u})) (terminal.from (ProjectiveSpaceZ.{u} n))
+    i₀ ≫ pullback.snd (terminal.from (⊤_ AlgebraicGeometry.Scheme.{u})) (terminal.from (ProjectiveSpaceZ.{u} n))
   have hsnd : _root_.AlgebraicGeometry.IsImmersion
-      (pullback.snd (terminal.from (⊤_ Scheme.{u})) (terminal.from (ProjectiveSpaceZ.{u} n))) := by
-    have : IsIso (terminal.from (⊤_ Scheme.{u})) :=
+      (pullback.snd (terminal.from (⊤_ AlgebraicGeometry.Scheme.{u})) (terminal.from (ProjectiveSpaceZ.{u} n))) := by
+    have : IsIso (terminal.from (⊤_ AlgebraicGeometry.Scheme.{u})) :=
       ⟨⟨𝟙 _, terminal.hom_ext _ _, terminal.hom_ext _ _⟩⟩
     infer_instance
   have hι₀ : _root_.AlgebraicGeometry.IsImmersion ι₀ :=
@@ -400,7 +402,7 @@ private theorem exists_chow_intBaseChange (V : Scheme.{u}) (hV : B.Contains V) [
       (W := @_root_.AlgebraicGeometry.IsImmersion.{u})
     MorphismProperty.comp_mem (@_root_.AlgebraicGeometry.IsImmersion.{u}) _ _ hi₀ hsnd
   have hP := contains_projectiveSpaceOver B S hS n
-  let m : pullback (terminal.from S) (terminal.from T₀) ⟶ projectiveSpaceOver n S :=
+  let m : Limits.pullback (terminal.from S) (terminal.from T₀) ⟶ projectiveSpaceOver n S :=
     pullback.map (terminal.from S) (terminal.from T₀) (terminal.from S)
       (terminal.from (projectiveSpaceAtUniverse.{u} n)) (𝟙 S) ι₀ (𝟙 _) (by simp)
       (terminal.hom_ext _ _)
@@ -412,7 +414,7 @@ private theorem exists_chow_intBaseChange (V : Scheme.{u}) (hV : B.Contains V) [
       change m ≫ pullback.fst _ _ = pullback.fst _ _
       simp [m]), ?_, ?_, hm⟩
   · exact intBaseChangeMap_mem S (@_root_.AlgebraicGeometry.IsProper.{u}) hρ₀
-  · exact intBaseChangeMap_mem S (@Surjective.{u}) hρ₀s
+  · exact intBaseChangeMap_mem S (@AlgebraicGeometry.Surjective.{u}) hρ₀s
 
 /-! ### Immersing a scheme cover over `Y` into the product with a stage of an approximation -/
 
@@ -420,15 +422,15 @@ private theorem exists_chow_intBaseChange (V : Scheme.{u}) (hV : B.Contains V) [
 `k : X₂ ⟶ Y` locally of finite type to a separated algebraic space. Then there is a separated
 scheme `V` of finite type over `Spec ℤ` such that `k` factors through an immersion
 `X₂ ⟶ Y ⨯ (S ×_ℤ V)` followed by the first projection. -/
-private theorem exists_isImmersion_prod_intBaseChange (hZ : B.Contains (⊤_ Scheme.{u}))
+private theorem exists_isImmersion_prod_intBaseChange (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYsep : IsAbsolutelySeparated B S hS hZ Y)
     (X₂ : BigFppfOver B S hS) (k : yoneda.obj X₂ ⟶ Y) (hk : IsLocallyOfFiniteType B S hS k)
     (hX₂qc : IsQuasiCompactSpace B S hS (yoneda.obj X₂))
     (hX₂c : CompactSpace ((BigFppfOver.toScheme B S hS).obj X₂))
     (hX₂s : ((BigFppfOver.toScheme B S hS).obj X₂).IsSeparated) :
-    ∃ (V : Scheme.{u}) (hV : B.Contains V) (_ : V.IsSeparated)
-      (_ : LocallyOfFiniteType (terminal.from V)) (_ : QuasiCompact (terminal.from V))
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (_ : V.IsSeparated)
+      (_ : AlgebraicGeometry.LocallyOfFiniteType (terminal.from V)) (_ : AlgebraicGeometry.QuasiCompact (terminal.from V))
       (F : yoneda.obj X₂ ⟶ Y ⨯ yoneda.obj (intBaseChangeObj B S hS V hV)),
       IsImmersion B S hS F ∧ F ≫ prod.fst = k := by
   classical
@@ -441,7 +443,7 @@ private theorem exists_isImmersion_prod_intBaseChange (hZ : B.Contains (⊤_ Sch
     have := hqc j
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (terminal.from (D.obj j)) hZ
   have hcpt : B.Contains c₀.pt := hpt ▸ hX₂
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected _
   let E := intBaseChangeDiagram B S hS D hD
   let cE := intBaseChangeCone B S hS hD c₀ hcpt
   let cP := (prod.functor.obj Y).mapCone (yoneda.mapCone cE)
@@ -459,7 +461,7 @@ private theorem exists_isImmersion_prod_intBaseChange (hZ : B.Contains (⊤_ Sch
   have hYsepS : IsSeparated B S hS (hT.from Y) :=
     isSeparated_of_isSeparatedOver B S hS
       (isSeparatedOver_of_isAbsolutelySeparated B S hS hZ hY hYsep) _
-  let γs : X₂s ⟶ pullback (terminal.from S) (terminal.from c₀.pt) :=
+  let γs : X₂s ⟶ Limits.pullback (terminal.from S) (terminal.from c₀.pt) :=
     pullback.lift (B.inclusion.map X₂.hom) (eqToHom hpt.symm) (terminal.hom_ext _ _)
   let γ : X₂ ⟶ intBaseChangeObj B S hS c₀.pt hcpt :=
     BigFppfOver.homMk B S hS _ _ γs (pullback.lift_fst _ _ _)
@@ -497,10 +499,10 @@ private theorem exists_isImmersion_prod_intBaseChange (hZ : B.Contains (⊤_ Sch
   have hqsD' : ∀ i : I, IsAbsolutelyQuasiSeparated B S hS B.contains_terminal (D'.obj (op i)) := by
     intro i
     let φ : E.obj (op i) ⟶ Over.mk (𝟙 (B.obj hS)) := Over.homMk (E.obj (op i)).hom (by simp)
-    have hφs : QuasiSeparated ((BigFppfOver.toScheme B S hS).map φ) := by
-      have : QuasiSeparated (terminal.from (D.obj (op i))) :=
-        (quasiSeparatedSpace_iff_quasiSeparated _).1 (hqsD _)
-      change QuasiSeparated (pullback.fst (terminal.from S) (terminal.from (D.obj (op i))))
+    have hφs : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map φ) := by
+      have : AlgebraicGeometry.QuasiSeparated (terminal.from (D.obj (op i))) :=
+        (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated _).1 (hqsD _)
+      change AlgebraicGeometry.QuasiSeparated (pullback.fst (terminal.from S) (terminal.from (D.obj (op i))))
       infer_instance
     have hφ : IsQuasiSeparated B S hS (hT.from (yoneda.obj (E.obj (op i)))) := by
       rw [hT.hom_ext (hT.from _) (yoneda.map φ)]
@@ -520,9 +522,9 @@ private theorem exists_isImmersion_prod_intBaseChange (hZ : B.Contains (⊤_ Sch
   obtain ⟨i, hi, hij⟩ := (hev.and (Filter.eventually_ge_atTop j₁.unop)).exists
   have hsep : (D.obj (op i)).IsSeparated := by
     let g : op i ⟶ j₁ := (homOfLE hij).op
-    refine (Scheme.isSeparated_iff _).2 ?_
+    refine (AlgebraicGeometry.Scheme.isSeparated_iff _).2 ?_
     have : _root_.AlgebraicGeometry.IsSeparated (terminal.from (D.obj j₁)) :=
-      (Scheme.isSeparated_iff _).1 hj₁
+      (AlgebraicGeometry.Scheme.isSeparated_iff _).1 hj₁
     have : _root_.AlgebraicGeometry.IsSeparated (D.map g ≫ terminal.from (D.obj j₁)) :=
       inferInstance
     rwa [terminal.comp_from] at this
@@ -543,13 +545,13 @@ of the site; `ℙⁿ_Y ⟶ Y` is the first projection. "Separated" for `Y` is th
 [Stacks, Tag 03BS]. -/
 @[stacks 089M]
 theorem exists_isProper_isSurjective_isImmersion_projectiveSpace
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hfsep : IsSeparated B S hS f) (hfft : IsFiniteType B S hS f)
     (hYsep : IsAbsolutelySeparated B S hS hZ Y) (hYqc : IsQuasiCompactSpace B S hS Y) :
     ∃ (n : ℕ) (hP : B.Contains (projectiveSpaceOver n S))
       (X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS X') (q : X' ⟶ X)
-      (i : X' ⟶ pullback ((isTerminal_yoneda_obj_base B S hS).from Y)
+      (i : X' ⟶ Limits.pullback ((isTerminal_yoneda_obj_base B S hS).from Y)
         ((isTerminal_yoneda_obj_base B S hS).from
           (yoneda.obj (projectiveSpaceSiteObj B S hS n hP)))),
       IsProper B S hS q ∧ IsSurjective B S hS q ∧ IsImmersion B S hS i ∧
@@ -570,19 +572,19 @@ theorem exists_isProper_isSurjective_isImmersion_projectiveSpace
     isAbsolutelySeparated_of_isSeparated B S hS hZ hXsep hcp.1
   have hX₂s : ((BigFppfOver.toScheme B S hS).obj X₂).IsSeparated := by
     let γ : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-    let V : BigFppfOver B (⊤_ Scheme.{u}) hZ := (Over.map γ).obj X₂
-    have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ Scheme.{u}) hZ) :=
+    let V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := (Over.map γ).obj X₂
+    have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ)) : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) :=
       Over.mkIdTerminal
     have hterm' := hterm.isTerminalObj yoneda _
-    let e := (OverShriek.relocalizeYonedaIso γ).app X₂
-    have h1 : IsSeparated B (⊤_ Scheme.{u}) hZ (e.hom ≫ yoneda.map (hterm.from V)) :=
-      (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ Scheme.{u}) hZ hterm' _).1 hX₂sepA
-    have h2 : IsSeparated B (⊤_ Scheme.{u}) hZ (yoneda.map (hterm.from V)) := by
-      have h := isSeparated_comp B (⊤_ Scheme.{u}) hZ e.inv _
-        (isSeparated_of_isIso B (⊤_ Scheme.{u}) hZ e.inv) h1
+    let e := (CategoryTheory.OverShriek.relocalizeYonedaIso γ).app X₂
+    have h1 : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (e.hom ≫ yoneda.map (hterm.from V)) :=
+      (isSeparatedOver_iff_isSeparated_of_isTerminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hterm' _).1 hX₂sepA
+    have h2 : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (yoneda.map (hterm.from V)) := by
+      have h := isSeparated_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e.inv _
+        (isSeparated_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ e.inv) h1
       rwa [Iso.inv_hom_id_assoc] at h
-    have h3 := (isSeparated_yoneda_map_iff B (⊤_ Scheme.{u}) hZ (hterm.from V)).1 h2
-    have hm : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (hterm.from V) =
+    have h3 := (isSeparated_yoneda_map_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hterm.from V)).1 h2
+    have hm : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (hterm.from V) =
         terminal.from _ := terminal.hom_ext _ _
     exact ⟨hm ▸ h3⟩
   have hk : IsLocallyOfFiniteType B S hS (c ≫ f) :=
@@ -597,10 +599,10 @@ theorem exists_isProper_isSurjective_isImmersion_projectiveSpace
     (isTerminal_yoneda_obj_base B S hS)
   have := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).RespectsIso :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact ⟨n, hP, X', hX', q, i ≫ hpb.isoPullback.hom, hqp, hqs,
@@ -611,3 +613,4 @@ theorem exists_isProper_isSurjective_isImmersion_projectiveSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

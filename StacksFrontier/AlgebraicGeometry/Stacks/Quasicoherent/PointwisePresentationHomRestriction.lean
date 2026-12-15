@@ -40,23 +40,25 @@ flat base change property and is not quasi-coherent.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The coefficient homomorphism of `AlgebraicGeometry.Space.etaleChartStructureHom` is
 surjective on sections over an étale chart: it is induced by an equality of objects. -/
 theorem etaleChartStructureHom_app_surjective {U : AlgebraicSpaces B S hS}
     {𝒰 : Type*} [Category 𝒰] {𝒳 : Type*} [Category 𝒳]
     (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) (W : SmallEtale B S hS U.obj)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f)) (W : SmallEtale B S hS U.obj)
     (c : FibredSite.objRing B S hS r ((etaleChartToFibred B S hS p eU f).obj W)) :
     ∃ c₀, (etaleChartStructureHom B S hS p r hp hr eU f hf).hom.app (op W) c₀ = c := by
   have e := Functor.congr_obj (etaleChartToFibred_comp B S hS p r eU f hf) W
@@ -71,15 +73,16 @@ theorem etaleChartStructureHom_app_surjective {U : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
   {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS}
 
 section Points
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
 
 include hF in
 /-- The object of the site under the image of a point is the base of the point. -/
@@ -90,9 +93,9 @@ include hF in
 /-- The image of an arrow of the pointwise groupoid fibration lies over its base. -/
 theorem isHomLift_presentation_map {w w' : PointwiseFibration G} (m : w ⟶ w') :
     p.IsHomLift m.base (F.map m) := by
-  have : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
+  have : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsHomLift
       m.base m := IsHomLift.map _ m
-  exact Functor.isHomLift_map_of_comp_eq hF m.base m
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq hF m.base m
 
 /-- The charted points, through the pointwise presentation. -/
 abbrev presentationChartedPointFunctor : ChartedPointCat G ⥤ 𝒳 :=
@@ -106,14 +109,14 @@ instance [F.Full] : (presentationChartedPointFunctor F).Full :=
 instance [F.Faithful] : (presentationChartedPointFunctor F).Faithful :=
   inferInstanceAs (inducedFunctor _ ⋙ F).Faithful
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hF hp in
 /-- **The charted points cover the image of a point.** -/
 theorem coverByImage_presentationChartedPointFunctor_mem (w : PointwiseFibration G) :
     Sieve.coverByImage (presentationChartedPointFunctor F) (F.obj w) ∈
       BigFppfOver.associatedTopology C S hS p .fppf (F.obj w) := by
-  rw [Functor.mem_inheritedTopology_iff_functorPushforward p
+  rw [CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward p
     (BigFppfOver.baseOverTopology C S hS .fppf) hp]
   change _ ∈ BigFppfOver.topology C S hS _
   have hw := presentation_obj_eq F hF w
@@ -166,8 +169,8 @@ end Points
 section Data
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  {hp : p.IsFiberedInGroupoids}
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- **`ℱ ↦ x^*ℱ|_{U_étale}`** on modules on the fppf site of `𝒳`. -/
 abbrev presentationObjectRestriction
@@ -222,8 +225,8 @@ end Data
 section Sections
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  {hp : p.IsFiberedInGroupoids}
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 include hF in
 /-- An object over an affine base has affine image. -/
@@ -244,10 +247,10 @@ theorem presentationSections_ext
     σ = τ := by
   have hw := presentation_obj_eq F hF w
   let : p.IsFibered := hp.isFibered
-  have hS := Functor.functorPullback_mem_inheritedTopology p
+  have hS := CategoryTheory.Functor.functorPullback_mem_inheritedTopology p
     (BigFppfOver.baseOverTopology C S hS .fppf) (F.obj w)
     ((BigFppfOver.topology C S hS).pullback_stable (eqToHom hw) hP)
-  refine (H.isSheaf_sections.isSheafFor _ hS).isSeparatedFor.ext ?_
+  refine ((Stacks.SheafOfModules.isSheaf_sections H).isSheafFor _ hS).isSeparatedFor.ext ?_
   rintro z f ⟨V, e, k, hk, hfac⟩
   let m := F.map (pointwiseSpecial G k w.fiber)
   have hm : p.IsHomLift k m := isHomLift_presentation_map F hF (pointwiseSpecial G k w.fiber)
@@ -268,8 +271,8 @@ end Sections
 section Charts
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  (hp : p.IsFiberedInGroupoids)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The comparison morphism of the triangle through the source**, on a commutative square of
 charts over `s`, is the image of the arrow of the pointwise fibration underlying it. -/
@@ -315,8 +318,8 @@ end Charts
 section PtExt
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  {hp : p.IsFiberedInGroupoids}
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 
 attribute [local instance] FibredSite.objModule
@@ -324,7 +327,7 @@ attribute [local instance] FibredSite.objModule
 variable {M H : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS p hp .fppf)}
   (φ : presentationObjectRestriction F hF M ⟶ presentationObjectRestriction F hF H)
   (χ : presentationArrowRestriction F hF M ⟶ presentationArrowRestriction F hF H)
-  (hM : M.IsQuasicoherentOnSite)
+  (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
 
 /-- The value of `φ : x^*ℱ|_{U_étale} ⟶ x^*ℋ|_{U_étale}` on sections over an étale chart `W` of
 `U`, as a map of sections of `ℱ` and `ℋ` over `x(u_U W)`. -/
@@ -679,14 +682,14 @@ section PtGlue
 attribute [local instance] FibredSite.objModule
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  {hp : p.IsFiberedInGroupoids}
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 variable {M H : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS p hp .fppf)}
   (φ : presentationObjectRestriction F hF M ⟶
     presentationObjectRestriction F hF H) (χ : presentationArrowRestriction F hF M ⟶
         presentationArrowRestriction F hF H)
-  (hM : M.IsQuasicoherentOnSite)
+  (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
 
 /-- **The extensions over charted points are natural** for every arrow of `𝒳` between charted
 points.  Both sides are semilinear and agree on restrictions of sections over the chart of the
@@ -763,7 +766,7 @@ include hF hloc
 noncomputable abbrev presentationSectionsSheaf
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS p hp .fppf)) : Sheaf
     (BigFppfOver.associatedTopology C S hS p .fppf) (Type u) :=
-  ⟨M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u}, M.isSheaf_sections⟩
+  ⟨M.val.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u}, (Stacks.SheafOfModules.isSheaf_sections M)⟩
 
 omit [F.Full] [F.Faithful] in
 /-- A section of a module on `𝒳` is determined by its restrictions to charted points. -/
@@ -931,10 +934,10 @@ section PtRestriction
 attribute [local instance] FibredSite.objModule
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  {hp : p.IsFiberedInGroupoids}
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
   {M H : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS p hp .fppf)}
-  (hM : M.IsQuasicoherentOnSite)
+  (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
 
 /-- A morphism of modules is, over a charted point, the extension of its restriction to `U`. -/
 theorem presentationApp_eq_chartedExtension (ψ : M ⟶ H) (c : ChartedPoint G)
@@ -980,8 +983,8 @@ end PtRestriction
 section PtSquares
 
 variable (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  {hp : p.IsFiberedInGroupoids}
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- The square through the source commutes for the restriction of a morphism of modules: the
 comparison map of equation 076R is natural in the module. -/
@@ -1017,7 +1020,7 @@ image consists of exactly those `φ` for which some `χ` makes both squares thro
 maps of equation 076R commute. -/
 theorem presentationObjectRestrictionMap_injective_and_range
     {M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS p hp .fppf)}
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (H : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS p hp .fppf)) :
     Function.Injective (fun ψ : M ⟶ H => presentationObjectRestrictionMap F hF ψ) ∧
       ∀ φ : presentationObjectRestriction F hF M ⟶ presentationObjectRestriction F hF H,
@@ -1043,3 +1046,4 @@ end PtSquares
 
 end AlgebraicGeometry.Stack
 
+end Stacks

@@ -44,6 +44,7 @@ and `Hᵐ(α)` surjective.
   with the homology of the cochain complex `E`.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace StacksDraft.PseudoCoherence
@@ -237,3 +238,4 @@ theorem IsPseudoCoherentFrom.ofIso {K K' : DerivedCategory (ModuleCat.{v} R)} {m
     exact epi_comp_of_isIso_right _ _
 
 end StacksDraft.PseudoCoherence
+end Stacks

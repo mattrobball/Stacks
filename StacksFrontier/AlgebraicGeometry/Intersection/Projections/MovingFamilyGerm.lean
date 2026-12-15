@@ -65,12 +65,13 @@ image in the local ring, so the determinant is nonzero exactly when the germ esc
 * [Stacks Project, Tag 01M7](https://stacks.math.columbia.edu/tag/01M7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -95,7 +96,7 @@ private def constTop {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) (r : k) :
 local ring there. -/
 private def constGerm {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) (t : T) :
     k →+* ringStalk T.toRingedSpace t :=
-  (ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t)).comp
+  (TensorStalkRingedSpace.ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t)).comp
     ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ g.appTop).hom
 
 /-- A nonzero constant has unit germ: a nonzero element of a field has unit image under any ring
@@ -106,7 +107,7 @@ private theorem isUnit_constGerm {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) (t : 
 
 /-- The germ of the constant function `r` is the value at `r` of the germ homomorphism. -/
 private theorem ringGerm_constTop {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) (t : T) (r : k) :
-    ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t) (constTop k g r) = constGerm k g t r := rfl
+    TensorStalkRingedSpace.ringGerm T.toRingedSpace t ⊤ (Opens.mem_top t) (constTop k g r) = constGerm k g t r := rfl
 
 /-- Constants are compatible with pullback: the pullback of the constant `r` along a morphism of
 schemes over `Spec k` is the constant `r`. -/
@@ -129,39 +130,39 @@ omit [GradedRing 𝒮] in
 /-- A homogeneous element of degree `n` lies in the degree-zero piece of the `n`-th shift of the
 regular graded module. -/
 private theorem mem_twistGrading_zero' {n : ℕ} {x : S} (hx : x ∈ 𝒮 n) :
-    x ∈ twistGrading (S := S) 𝒮 (n : ℤ) 0 := by
-  simp [twistGrading, integerGrading, homogeneousSubmodule, hx]
+    x ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ) 0 := by
+  simp [ProjectiveSpectrum.Proj.twistGrading, ProjectiveSpectrum.Proj.integerGrading, ProjectiveSpectrum.Proj.homogeneousSubmodule, hx]
 
 /-- **The degree-`n` section map is additive.** -/
 private theorem degreeSection_add_of_gradedRing (n : ℕ) (a b : 𝒮 n) :
-    degreeSection 𝒮 n (a + b) = degreeSection 𝒮 n a + degreeSection 𝒮 n b := by
-  change degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))
+    ProjectiveSpectrum.Proj.degreeSection 𝒮 n (a + b) = ProjectiveSpectrum.Proj.degreeSection 𝒮 n a + ProjectiveSpectrum.Proj.degreeSection 𝒮 n b := by
+  change degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))
       ⟨((a + b : 𝒮 n) : S), mem_twistGrading_zero' 𝒮 (a + b).property⟩ = _
   rw [show (⟨((a + b : 𝒮 n) : S), mem_twistGrading_zero' 𝒮 (a + b).property⟩ :
-        twistGrading (S := S) 𝒮 (n : ℤ) 0) =
+        ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ) 0) =
       ⟨(a : S), mem_twistGrading_zero' 𝒮 a.property⟩ +
           ⟨(b : S), mem_twistGrading_zero' 𝒮 b.property⟩ from rfl]
-  exact map_add (degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))) _ _
+  exact map_add (degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))) _ _
 
 /-- **The degree-`n` section map is homogeneous for the degree-zero part.** Multiplying a
 homogeneous element of degree `n` by a degree-zero element multiplies its section by the global
 function that degree-zero element names. -/
 private theorem degreeSection_mul_zero (n : ℕ) (z : 𝒮 0) (a b : 𝒮 n)
     (hb : (b : S) = (z : S) * (a : S)) :
-    degreeSection 𝒮 n b = degreeZeroRingToGlobalSections 𝒮 z • degreeSection 𝒮 n a := by
-  let : Module ↥(𝒮 0) (twistGlobalSections 𝒮 n) :=
+    ProjectiveSpectrum.Proj.degreeSection 𝒮 n b = degreeZeroRingToGlobalSections 𝒮 z • ProjectiveSpectrum.Proj.degreeSection 𝒮 n a := by
+  let : Module ↥(𝒮 0) (ProjectiveSpectrum.Proj.twistGlobalSections 𝒮 n) :=
     Module.compHom _ (degreeZeroRingToGlobalSections 𝒮)
   have key : (⟨(b : S), mem_twistGrading_zero' 𝒮 b.property⟩ :
-        twistGrading (S := S) 𝒮 (n : ℤ) 0) = z • ⟨(a : S),
+        ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ) 0) = z • ⟨(a : S),
             mem_twistGrading_zero' 𝒮 a.property⟩ := by
     refine Subtype.ext ?_
     change (b : S) = (z : S) • (a : S)
     rw [hb, smul_eq_mul]
-  change degreeZeroToGlobalSections 𝒮 (twistGrading (S := S) 𝒮 (n : ℤ))
+  change degreeZeroToGlobalSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))
       ⟨(b : S), mem_twistGrading_zero' 𝒮 b.property⟩ = _
   rw [key]
   exact LinearMap.map_smul (degreeZeroToGlobalSections 𝒮
-    (twistGrading (S := S) 𝒮 (n : ℤ))) z ⟨(a : S), mem_twistGrading_zero' 𝒮 a.property⟩
+    (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (n : ℤ))) z ⟨(a : S), mem_twistGrading_zero' 𝒮 a.property⟩
 
 /-- The value at a point of the global function named by a degree-zero element is the fraction
 `z / 1`. -/
@@ -216,7 +217,7 @@ private theorem constTop_projectiveSpaceOfModuleToSpec (r : k) :
 section named by that vector. -/
 private theorem tautologicalSection_evalOp_top (v : M) :
     (tautologicalSection k M v).eval (op ⊤) =
-      degreeSection (symmetricGrading k M) 1
+      ProjectiveSpectrum.Proj.degreeSection (symmetricGrading k M) 1
         ⟨SymmetricAlgebra.ι k M v, ι_mem_symmetricPower_one k M v⟩ :=
   Stacks.SheafOfModules.sectionsOfTop_eval_top _ _
 
@@ -296,8 +297,8 @@ variable {X : RingedSpace.{u, u}} (F G : _root_.SheafOfModules.{u} (structureShe
 /-- The canonical map from the presheaf tensor product into the sheafified one is additive. -/
 private theorem toTensorSheafSection_add (U : (Opens X.carrier)ᵒᵖ)
     (x y : TensorProduct (X.presheaf.obj U) (F.val.obj U) (G.val.obj U)) :
-    toTensorSheafSection X F G U (x + y) =
-      toTensorSheafSection X F G U x + toTensorSheafSection X F G U y :=
+    TensorStalkRingedSpace.toTensorSheafSection X F G U (x + y) =
+      TensorStalkRingedSpace.toTensorSheafSection X F G U x + TensorStalkRingedSpace.toTensorSheafSection X F G U y :=
   map_add (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
     ⟨X.presheaf, X.IsSheaf⟩).unit.app
       (PresheafOfModules.tensorObj (O := X.presheaf) F.val G.val)).app U).hom x y
@@ -306,9 +307,9 @@ private theorem toTensorSheafSection_add (U : (Opens X.carrier)ᵒᵖ)
 `𝒪(U)`-linear. -/
 private theorem toTensorSheafSection_smul (U : (Opens X.carrier)ᵒᵖ) (r : X.presheaf.obj U)
     (x : TensorProduct (X.presheaf.obj U) (F.val.obj U) (G.val.obj U)) :
-    toTensorSheafSection X F G U (r • x) =
+    TensorStalkRingedSpace.toTensorSheafSection X F G U (r • x) =
       @SMul.smul ((Stacks.SheafOfModules.Tensor.ringSheaf ⟨X.presheaf, X.IsSheaf⟩).obj.obj U)
-          _ _ r (toTensorSheafSection X F G U x) :=
+          _ _ r (TensorStalkRingedSpace.toTensorSheafSection X F G U x) :=
   (((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
     ⟨X.presheaf, X.IsSheaf⟩).unit.app
       (PresheafOfModules.tensorObj (O := X.presheaf) F.val G.val)).app U).hom.map_smul r x
@@ -846,3 +847,4 @@ end Main
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

@@ -213,7 +213,7 @@ theorem exists_noetherianModel
   have _ : IsProper Xⱼ.hom := hprⱼ
   -- `X` is the base change of `Xⱼ` to the limit, so it is the limit of the base changes of `Xⱼ`
   -- to the later stages.
-  let ι : X ≅ pullback ((affineStageCone Y).π.app j) Xⱼ.hom := hpbⱼ.flip.isoPullback
+  let ι : X ≅ Limits.pullback ((affineStageCone Y).π.app j) Xⱼ.hom := hpbⱼ.flip.isoPullback
   let cE : Cone (baseChangeDiagram (specAdjoinFinsetDiagram Γ(Y, ⊤)) j Xⱼ) :=
     (baseChangeCone (specAdjoinFinsetDiagram Γ(Y, ⊤)) (affineStageCone Y) j Xⱼ).extend ι.hom
   have hcE : IsLimit cE :=
@@ -241,8 +241,8 @@ theorem exists_noetherianModel
     (IsPullback.of_hasPullback _ _).flip
   -- The leg of the cone at the chosen stage, with the source of its type written out: the source
   -- Lean records is `((Functor.const _).obj _).obj a`, which nothing may be composed into.
-  let leg : pullback ((affineStageCone Y).π.app j) Xⱼ.hom ⟶
-      pullback ((specAdjoinFinsetDiagram Γ(Y, ⊤)).map a.hom) Xⱼ.hom :=
+  let leg : Limits.pullback ((affineStageCone Y).π.app j) Xⱼ.hom ⟶
+      Limits.pullback ((specAdjoinFinsetDiagram Γ(Y, ⊤)).map a.hom) Xⱼ.hom :=
     (baseChangeCone (specAdjoinFinsetDiagram Γ(Y, ⊤)) (affineStageCone Y) j Xⱼ).π.app a
   have hlegfst : leg ≫ pullback.fst ((specAdjoinFinsetDiagram Γ(Y, ⊤)).map a.hom) Xⱼ.hom =
       pullback.fst ((affineStageCone Y).π.app j) Xⱼ.hom ≫ (affineStageCone Y).π.app a.left :=
@@ -262,7 +262,7 @@ theorem exists_noetherianModel
     rw [hlegsnd, (affineStageCone Y).w a.hom]
     exact (IsPullback.of_hasPullback _ _).flip
   exact ⟨(specAdjoinFinsetDiagram Γ(Y, ⊤)).obj a.left,
-    pullback ((specAdjoinFinsetDiagram Γ(Y, ⊤)).map a.hom) Xⱼ.hom,
+    Limits.pullback ((specAdjoinFinsetDiagram Γ(Y, ⊤)).map a.hom) Xⱼ.hom,
     pullback.fst ((specAdjoinFinsetDiagram Γ(Y, ⊤)).map a.hom) Xⱼ.hom,
     (affineStageCone Y).π.app a.left, ι.hom ≫ leg, F₀,
     inferInstance, inferInstance,

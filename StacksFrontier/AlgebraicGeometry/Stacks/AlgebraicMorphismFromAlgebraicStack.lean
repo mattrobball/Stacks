@@ -51,18 +51,20 @@ Stacks 04TF consumes the sieve-indexed one.
 * [Stacks Project, Tag 06CG](https://stacks.math.columbia.edu/tag/06CG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 /-- **The relocalization of the big fppf site of `S` at an object `U` is an algebraic stack.**
 It is equivalent over the site, by the iterated-slice equivalence, to the category represented
 by `U`, which is an algebraic stack. -/
-theorem isAlgebraicStack_overMap (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isAlgebraicStack_overMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) :
     IsAlgebraicStack.{u, w} B S hS
       (BasedCategory.ofFunctor.{u, u + 1, u, u + 1} (Over.map U.hom)) :=
@@ -70,7 +72,7 @@ theorem isAlgebraicStack_overMap (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
       (𝒳 := BasedCategory.ofFunctor.{u, u + 1, u, u + 1} (Over.map U.hom))
       (𝒴 := (schemeFibredCategory B S hS U).val)
       ⟨Over.iteratedSliceBackward U, rfl⟩
-      (Functor.IsFiberedInGroupoids.over_map U.hom)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom)
       (schemeFibredCategory B S hS U).isFiberedInGroupoids
       (inferInstanceAs (Functor.IsEquivalence (Over.iteratedSliceEquiv U).inverse))).mpr
     (isAlgebraicStack_schemeFibredCategory.{u, w} B S hS U)
@@ -80,14 +82,14 @@ site of `S`. If `𝒳` is an algebraic stack and the diagonal of `𝒴` is repre
 spaces, then `F` is algebraic in the sense of Stacks 06CF. -/
 @[stacks 06CG]
 theorem isAlgebraicMorphism_of_isAlgebraicStack
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1}
       (BigFppfOver B S hS) (BigFppfOver.topology B S hS)}
     (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : 𝒴.toBasedCategory.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS)))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.toBasedCategory)
     (hΔ : HasRepresentableDiagonal B S hS
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory
         𝒴.isStackInGroupoids.isFiberedInGroupoids)) :
     IsAlgebraicMorphism.{u, w, w, w} B S hS (𝒳 := 𝒳) (𝒴 := 𝒴) f.hom := by
   intro U y hy
@@ -99,3 +101,4 @@ theorem isAlgebraicMorphism_of_isAlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

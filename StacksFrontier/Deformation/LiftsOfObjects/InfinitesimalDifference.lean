@@ -46,12 +46,13 @@ The target of the map is the Artinian square-zero extension `k[I]` of
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Finite-dimensionality of the kernel -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -97,7 +98,7 @@ end
 /-! ### The infinitesimal difference map -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -295,3 +296,4 @@ public noncomputable def infinitesimalDifferenceMap
 end
 
 end Deformation
+end Stacks

@@ -448,7 +448,7 @@ private noncomputable def resolvedDerivedIso
   let R := Stacks.Injectives.kInjectiveResolutionFunctor A
   let β := Functor.whiskerLeft (R ⋙ q) α
   have hβ (K : CochainComplex A ℤ) : IsIso (β.app K) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       _ (exists_quasiIso_isKInjective A)).2 DerivedCategory.Qh RF α (R.obj K) inferInstance
   have : IsIso β := NatIso.isIso_of_isIso_app β
   exact Functor.isoWhiskerLeft R
@@ -467,7 +467,7 @@ private lemma compact_of_preservesCoyoneda
     {D : Type u'} [Category.{max w v'} D] [Preadditive D]
     (M : D) (h : ∀ I : Type w,
       PreservesColimitsOfShape (Discrete I) (preadditiveCoyoneda.obj (op M))) :
-    IsCompactObject.{w} M := by
+    CategoryTheory.IsCompactObject.{w} M := by
   classical
   constructor
   intro I _ E _
@@ -550,11 +550,11 @@ private lemma compact_single_of_finiteCohomologicalDimension
     (e : preadditiveCoyoneda.obj (op M) ≅ F ⋙ G)
     (d : ℤ) (hvanish : ∀ (p : ℕ) (N : A), d < (p : ℤ) → IsZero ((F.rightDerived p).obj N))
     (hsums : ∀ (p : ℕ) (I : Type u), PreservesColimitsOfShape (Discrete I) (F.rightDerived p)) :
-    IsCompactObject.{u} ((DerivedCategory.singleFunctor A 0).obj M) := by
+    CategoryTheory.IsCompactObject.{u} ((DerivedCategory.singleFunctor A 0).obj M) := by
   let T := F.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh
   let W := HomotopyCategory.quasiIso A (.up ℤ)
   have : T.HasPointwiseRightDerivedFunctor W :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, u + 1, u + 1, u + 1, u + 1, u + 1} T (exists_quasiIso_isKInjective A)).1
   let RF := T.totalRightDerived DerivedCategory.Qh W
   let α := T.totalRightDerivedUnit DerivedCategory.Qh W
@@ -582,7 +582,7 @@ public theorem isCompactObject_jShriek_structureSheaf
     (hsums : ∀ (p : ℕ) (I : Type u),
       PreservesColimitsOfShape (Discrete I)
         ((SheafOfModules.evaluation (OXSh X) (op U)).rightDerived p)) :
-    IsCompactObject.{u}
+    CategoryTheory.IsCompactObject.{u}
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} (OXSh X)) 0).obj
         ((jShriek00A7 X U).obj (SheafOfModules.unit (OUSh X U)))) := by
   let F := SheafOfModules.evaluation (OXSh X) (op U)

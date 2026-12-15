@@ -177,10 +177,10 @@ coherent modules whose third term satisfies the hypotheses of Stacks 0EIF *with 
 in the form (3)(a)* — the third term has a single associated point off `V(I)`, so it is `(S₁)`
 there — and whose first term has fewer associated points off `V(I)`. -/
 public theorem exists_shortExact_serreOne_of_nonempty [IsNoetherianRing A]
-    (F : (complementZeroLocus A a : Scheme).Modules) (hFc : F.IsCoherent)
+    (F : (complementZeroLocus A a : Scheme).Modules) (hFc : (Root.SheafOfModules.IsCoherent F))
     (hF : BootstrapHypotheses A I a F) (hne : (associatedPointsOffVanishing A I a F).Nonempty) :
     ∃ (F' F'' : (complementZeroLocus A a : Scheme).Modules) (f : F' ⟶ F) (g : F ⟶ F'')
-      (w : f ≫ g = 0), (ShortComplex.mk f g w).ShortExact ∧ F'.IsCoherent ∧ F''.IsCoherent ∧
+      (w : f ≫ g = 0), (ShortComplex.mk f g w).ShortExact ∧ (Root.SheafOfModules.IsCoherent F') ∧ (Root.SheafOfModules.IsCoherent F'') ∧
         FormalSectionsHypotheses A I a F'' ∧ IsSerreOneOffVanishing A I a F'' ∧
         associatedRank A I a F' < associatedRank A I a F := by
   obtain ⟨x₀, hx₀S, hx₀min⟩ :=
@@ -204,7 +204,7 @@ public theorem exists_shortExact_serreOne_of_nonempty [IsNoetherianRing A]
     (splittingLocus A I a (associatedPointsOffVanishing A I a F) x₀) hT F
   set g : F ⟶ G := AlgebraicGeometry.toDepthOneQuotient (complementZeroLocus A a : Scheme)
     (splittingLocus A I a (associatedPointsOffVanishing A I a F) x₀) hT F
-  have hGc : G.IsCoherent := hspec.1
+  have hGc : (Root.SheafOfModules.IsCoherent G) := hspec.1
   have _ : Epi g := hspec.2.1
   have _ : G.IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G).2
@@ -234,7 +234,7 @@ public theorem exists_shortExact_serreOne_of_nonempty [IsNoetherianRing A]
     exact hxT ((mem_splittingLocus A I a).2 (Or.inr ⟨x, ⟨hxF, hxI⟩, hxne, le_rfl⟩))
   -- condition (3)(a) of Stacks 0EIF for the quotient
   have hS1 : IsSerreOneOffVanishing A I a G := by
-    have _ : ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj G).IsCoherent :=
+    have _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (opensOffVanishing A I a).ι).obj G)) :=
       isCoherent_restrict_of_isOpenImmersion _ G
     have key : ∀ y : (opensOffVanishing A I a).toScheme,
         Stacks.Divisors.IsAssociatedPoint
@@ -252,7 +252,7 @@ public theorem exists_shortExact_serreOne_of_nonempty [IsNoetherianRing A]
     intro x hxG hxI hclos z hz₁ hz₂
     exact hF.associatedPointsDimension x (hGassOff x hxG hxI ▸ hx₀S.1) hxI hclos z hz₁ hz₂
   -- the kernel, whose stalk at `x₀` vanishes
-  have hF'c : (kernel g).IsCoherent := AlgebraicGeometry.isCoherent_kernel g
+  have hF'c : (Root.SheafOfModules.IsCoherent (kernel g)) := AlgebraicGeometry.isCoherent_kernel g
   have hx₀F' : x₀ ∉ Stacks.Divisors.associatedPoints (kernel g) := by
     have _ : IsIso ((stalkAb (complementZeroLocus A a : Scheme) x₀).map g) :=
       hspec.2.2.1 x₀ hx₀T

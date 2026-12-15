@@ -132,12 +132,14 @@ than add.
 
 @[expose] public section
 
+namespace Stacks
 universe v u w
 
-open CategoryTheory MonoidalCategory Limits Stacks.SheafOfModules.TensorSheafification
+open _root_.CategoryTheory MonoidalCategory Limits Stacks.SheafOfModules.TensorSheafification
   Stacks.TensorPowers
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 section Powers
 
@@ -317,3 +319,4 @@ noncomputable def tensorPowNegOneIsoIhomUnit [IsInvertible 𝒪 h𝒪 L] :
 end Dual
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

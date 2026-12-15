@@ -58,15 +58,17 @@ quasi-coherent `𝒢`, and similarly on `X`.
 * [Stacks Project, Tag 01PG](https://stacks.math.columbia.edu/tag/01PG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.Cohomology.AffineComparison
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -75,19 +77,19 @@ variable (S : CohenMacaulayCurveSituation.{u}) (K : Type u) [Field K] [Algebra S
 /-! ### The base change square and its standing hypotheses -/
 
 /-- The spectrum of the extension field, spelled through the base-changed situation. -/
-abbrev bcT : Scheme.{u} := Spec (.of (S.baseChange K).k)
+abbrev bcT : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (S.baseChange K).k)
 
 /-- The morphism `Spec K ⟶ Spec k`. -/
-abbrev bcq : S.bcT K ⟶ Spec (.of S.k) := Spec.map (CommRingCat.ofHom (algebraMap S.k K))
+abbrev bcq : S.bcT K ⟶ AlgebraicGeometry.Spec (.of S.k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap S.k K))
 
 /-- The cartesian square of the base change `X_K ⟶ X` over `Spec K ⟶ Spec k`. -/
 abbrev bcSquare : IsPullback (S.baseChangeProj K) (S.baseChange K).f S.f (S.bcq K) :=
   IsPullback.of_hasPullback _ _
 
 /-- The ring of global functions of the spectrum of a field is a field. -/
-theorem isField_Γ_Spec (k : Type u) [Field k] : IsField Γ(Spec (.of k), ⊤) :=
+theorem isField_Γ_Spec (k : Type u) [Field k] : IsField Γ(AlgebraicGeometry.Spec (.of k), ⊤) :=
   MulEquiv.isField (Field.toIsField k)
-    (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.toMulEquiv
 
 /-- `Γ(Spec k, ⊤) ⟶ Γ(Spec K, ⊤)` is flat. -/
 theorem flat_bcSquare :
@@ -105,14 +107,14 @@ attribute [local instance] isAffineHom_baseChangeProj
 /-- The trace `p_* p^* F ⟶ F` of a `Γ(Spec k, ⊤)`-linear functional on `Γ(Spec K, ⊤)`. -/
 abbrev bcTrace (F : S.X.Modules) [F.IsQuasicoherent]
     (f : letI := baseAlgebra (S.bcq K);
-      Γ(S.bcT K, ⊤) →ₗ[Γ(Spec (.of S.k), ⊤)] Γ(Spec (.of S.k), ⊤)) :
-    (Scheme.Modules.pushforward (S.baseChangeProj K)).obj
-        ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F) ⟶ F :=
+      Γ(S.bcT K, ⊤) →ₗ[Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)] Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)) :
+    (AlgebraicGeometry.Scheme.Modules.pushforward (S.baseChangeProj K)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F) ⟶ F :=
   Stacks.FlatTrace.trace (S.bcSquare K) (S.flat_bcSquare K) S.isCompact_opens F f
 
 /-- Cohomology over a field acts on elements as the underlying right derived functor. -/
-theorem cohomologyOverFieldMap_hom_apply {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G) (n : ℕ)
+theorem cohomologyOverFieldMap_hom_apply {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {F G : X.Modules} (φ : F ⟶ G) (n : ℕ)
     (x : cohomologyOverField k f F n) :
     (cohomologyOverFieldMap k f φ n).hom x =
       (((moduleGlobalSections X).rightDerived n).map φ).hom x := by
@@ -120,8 +122,8 @@ theorem cohomologyOverFieldMap_hom_apply {k : Type u} [Field k] {X : Scheme.{u}}
   rfl
 
 /-- Cohomology over a field sends the zero morphism to zero. -/
-theorem cohomologyOverFieldMap_zero' {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F G : X.Modules) (n : ℕ) :
+theorem cohomologyOverFieldMap_zero' {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F G : X.Modules) (n : ℕ) :
     cohomologyOverFieldMap k f (0 : F ⟶ G) n = 0 := by
   ext x
   rw [cohomologyOverFieldMap_hom_apply, Functor.map_zero]
@@ -134,7 +136,7 @@ abbrev omega : S.X.Modules := Stacks.Duality.dualizingSheafOverField S.f
 
 /-- The pullback `p^*ω_X` of the dualizing sheaf to the base change. -/
 abbrev omegaPullback : (S.baseChange K).X.Modules :=
-  (Scheme.Modules.pullback (S.baseChangeProj K)).obj S.omega
+  (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj S.omega
 
 /-- The dualizing sheaf `ω_X` is quasi-coherent. -/
 instance isQuasicoherent_omega : S.omega.IsQuasicoherent :=
@@ -145,7 +147,7 @@ instance isQuasicoherent_omegaPullback : (S.omegaPullback K).IsQuasicoherent :=
   Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _
 
 /-- The structure morphism `X ⟶ Spec k` of the curve is proper. -/
-instance isProper_f : IsProper S.f := S.proper
+instance isProper_f : AlgebraicGeometry.IsProper S.f := S.proper
 
 /-- `H¹(X_K, p^*ω_X)` is one-dimensional over `K`. -/
 theorem finrank_cohomologyOverField_one_omegaPullback :
@@ -249,23 +251,23 @@ theorem isZero_of_mono_omegaPullback (N : (S.baseChange K).X.Modules) [N.IsQuasi
     rw [h] at hx
     exact hx.symm
   have hpush : ((moduleGlobalSections S.X).rightDerived 1).map
-      ((Scheme.Modules.pushforward p).map ι) = 0 := by
+      ((AlgebraicGeometry.Scheme.Modules.pushforward p).map ι) = 0 := by
     have hnat := Stacks.Tag0CKW.cohomologyIsoPushforward_hom_naturality p ι 1
     rw [hR, Functor.map_zero, zero_comp] at hnat
     exact (cancel_epi (cohomologyIsoPushforward p N 1).hom).mp (by rw [← hnat, comp_zero])
-  have hNq : ((Scheme.Modules.pushforward p).obj N).IsQuasicoherent :=
+  have hNq : ((AlgebraicGeometry.Scheme.Modules.pushforward p).obj N).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom p N inferInstance
-  have hH : cohomologyOverFieldMap S.k S.f ((Scheme.Modules.pushforward p).map ι) 1 = 0 := by
+  have hH : cohomologyOverFieldMap S.k S.f ((AlgebraicGeometry.Scheme.Modules.pushforward p).map ι) 1 = 0 := by
     ext x
     rw [cohomologyOverFieldMap_hom_apply, hpush]
     rfl
-  have htr : ∀ f, (Scheme.Modules.pushforward p).map ι ≫ S.bcTrace K S.omega f = 0 := by
+  have htr : ∀ f, (AlgebraicGeometry.Scheme.Modules.pushforward p).map ι ≫ S.bcTrace K S.omega f = 0 := by
     intro f
     refine ((firstCohomologyDuality_dualizingSheafOverField S).dual _ hNq).injective ?_
     rw [(firstCohomologyDuality_dualizingSheafOverField S).dual_comp _ _ hNq
       (Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom p _ inferInstance), hH,
       ModuleCat.hom_zero, LinearMap.comp_zero, map_zero]
-  have hp0 : (Scheme.Modules.pushforward p).map ι = 0 :=
+  have hp0 : (AlgebraicGeometry.Scheme.Modules.pushforward p).map ι = 0 :=
     Stacks.FlatTrace.eq_zero_of_forall_comp_trace_eq_zero (S.bcSquare K) (S.flat_bcSquare K)
       S.isCompact_opens S.omega (isField_Γ_Spec S.k) _ htr
   have hι0 : ι = 0 :=
@@ -292,41 +294,41 @@ theorem mono_omegaComparison : Mono (S.omegaComparison K) := by
 /-- The trace of `f` on first cohomology, `H¹(X_K, p^*F) = H¹(X, p_*p^*F) ⟶ H¹(X, F)`. -/
 def bcTraceCohomology (F : S.X.Modules) [F.IsQuasicoherent]
     (f : letI := baseAlgebra (S.bcq K);
-      Γ(S.bcT K, ⊤) →ₗ[Γ(Spec (.of S.k), ⊤)] Γ(Spec (.of S.k), ⊤)) :
+      Γ(S.bcT K, ⊤) →ₗ[Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)] Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)) :
     ((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj
-        ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F) →+
+        ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F) →+
       ((moduleGlobalSections S.X).rightDerived 1).obj F :=
   let ν : ((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj
-        ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F) →+
+        ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F) →+
       (ModuleCat.restrictScalars (S.baseChangeProj K).appTop.hom).obj
         (((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj
-          ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F)) :=
     { toFun := fun y => y, map_zero' := rfl, map_add' := fun _ _ => rfl }
   (((moduleGlobalSections S.X).rightDerived 1).map (S.bcTrace K F f)).hom.toAddMonoidHom.comp
     ((cohomologyIsoPushforward (S.baseChangeProj K)
-      ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F) 1).hom.hom.toAddMonoidHom.comp ν)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F) 1).hom.hom.toAddMonoidHom.comp ν)
 
 /-- **The trace of `f` against a pulled back class multiplied by `b`** is `f(b)` times the class:
 `H¹(tr_f)(b • p^* x) = f(b) • x`. This is `H¹` of `u_b ≫ tr_f = f(b) • 𝟙`. -/
 theorem bcTraceCohomology_smul_cohomologyPullback (F : S.X.Modules) [F.IsQuasicoherent]
     (f : letI := baseAlgebra (S.bcq K);
-      Γ(S.bcT K, ⊤) →ₗ[Γ(Spec (.of S.k), ⊤)] Γ(Spec (.of S.k), ⊤))
+      Γ(S.bcT K, ⊤) →ₗ[Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)] Γ(AlgebraicGeometry.Spec (.of S.k), ⊤))
     (b : Γ(S.bcT K, ⊤)) (x : ((moduleGlobalSections S.X).rightDerived 1).obj F) :
     S.bcTraceCohomology K F f
         (((S.baseChange K).f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom b •
           (Stacks.Tag0CKW.cohomologyPullback (S.bcSquare K) F 1).hom x :
           ((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj
-            ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F)) =
+            ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F)) =
       ((S.f.appLE ⊤ ⊤ (le_preimage_top S.f ⊤)).hom (f b) • x :
         ((moduleGlobalSections S.X).rightDerived 1).obj F) := by
   change (((moduleGlobalSections S.X).rightDerived 1).map (S.bcTrace K F f)).hom
       ((cohomologyIsoPushforward (S.baseChangeProj K)
-        ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F) 1).hom.hom
+        ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F) 1).hom.hom
         (Stacks.Tag0CKW.restrictScalarsMk (S.baseChangeProj K).appTop.hom
           (((S.baseChange K).f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom b •
             (Stacks.Tag0CKW.cohomologyPullback (S.bcSquare K) F 1).hom x :
             ((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj
-              ((Scheme.Modules.pullback (S.baseChangeProj K)).obj F)))) = _
+              ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj F)))) = _
   rw [Stacks.Tag0CKW.smul_cohomologyPullback, Stacks.Tag0CKW.hom_restrictScalarsMk_inv,
     ← ModuleCat.comp_apply, ← Functor.map_comp, bcTrace, Stacks.FlatTrace.twistedUnit_comp_trace]
   exact Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply S.X _ 1 F x
@@ -364,35 +366,35 @@ abbrev bcSmul (G : (S.baseChange K).X.Modules) (b : Γ(S.bcT K, ⊤)) : G ⟶ G 
     (((S.baseChange K).f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom b)).asHom.app G
 
 /-- Multiplication by a function `c` on `Spec k`, on a module on `X`. -/
-abbrev baseSmul (G : S.X.Modules) (c : Γ(Spec (.of S.k), ⊤)) : G ⟶ G :=
+abbrev baseSmul (G : S.X.Modules) (c : Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)) : G ⟶ G :=
   (Scheme.smulEnd S.X ((S.f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom c)).asHom.app G
 
 /-- Transporting a function on `Spec R` along `ΓSpecIso` and back does not change its image under
 `f.appLE`. -/
-private theorem ΓSpecIso_inv_comp_appLE_apply {R : CommRingCat.{u}} {X : Scheme.{u}}
-    (f : X ⟶ Spec R) (r : Γ(Spec R, ⊤)) :
-    ((Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
-        ((Scheme.ΓSpecIso R).hom r) = (f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom r := by
+private theorem ΓSpecIso_inv_comp_appLE_apply {R : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec R) (r : Γ(AlgebraicGeometry.Spec R, ⊤)) :
+    ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom r) = (f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom r := by
   rw [CommRingCat.comp_apply, Iso.hom_inv_id_apply]
 
 /-- The action of `Γ(Spec k, ⊤)` on cohomology through `f.appLE` is the action of `k`. -/
-private theorem appLE_smul_eq_ΓSpecIso_smul {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (G : X.Modules) (n : ℕ) (r : Γ(Spec (.of k), ⊤))
+private theorem appLE_smul_eq_ΓSpecIso_smul {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (G : X.Modules) (n : ℕ) (r : Γ(AlgebraicGeometry.Spec (.of k), ⊤))
     (v : ((moduleGlobalSections X).rightDerived n).obj G) :
     ((f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom r • v :
         ((moduleGlobalSections X).rightDerived n).obj G) =
-      (Scheme.ΓSpecIso (.of k)).hom r • (show cohomologyOverField k f G n from v) := by
-  change _ = ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
-        ((Scheme.ΓSpecIso (.of k)).hom r) • v
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom r • (show cohomologyOverField k f G n from v) := by
+  change _ = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom r) • v
   rw [ΓSpecIso_inv_comp_appLE_apply f r]
 
 /-- `H¹(X, r •)` is multiplication by the corresponding element of `k`. -/
-private theorem cohomologyOverFieldMap_smulEnd_apply {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (G : X.Modules) (r : Γ(Spec (.of k), ⊤))
+private theorem cohomologyOverFieldMap_smulEnd_apply {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (G : X.Modules) (r : Γ(AlgebraicGeometry.Spec (.of k), ⊤))
     (x : cohomologyOverField k f G 1) :
     (cohomologyOverFieldMap k f
         ((Scheme.smulEnd X ((f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom r)).asHom.app G) 1).hom x =
-      (Scheme.ΓSpecIso (.of k)).hom r • x := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom r • x := by
   refine (cohomologyOverFieldMap_hom_apply f _ 1 x).trans ?_
   exact (Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply X _ 1 G x).trans
     (appLE_smul_eq_ΓSpecIso_smul f G 1 r x)
@@ -402,23 +404,23 @@ theorem cohomologyOverFieldMap_bcSmul_apply (G : (S.baseChange K).X.Modules)
     (b : Γ(S.bcT K, ⊤))
     (x : cohomologyOverField (S.baseChange K).k (S.baseChange K).f G 1) :
     (cohomologyOverFieldMap (S.baseChange K).k (S.baseChange K).f (S.bcSmul K G b) 1).hom x =
-      (Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom b • x :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom b • x :=
   cohomologyOverFieldMap_smulEnd_apply (S.baseChange K).f G b x
 
 /-- `H¹(X, c •)` is multiplication by the corresponding element of `k`. -/
-theorem cohomologyOverFieldMap_baseSmul_apply (G : S.X.Modules) (c : Γ(Spec (.of S.k), ⊤))
+theorem cohomologyOverFieldMap_baseSmul_apply (G : S.X.Modules) (c : Γ(AlgebraicGeometry.Spec (.of S.k), ⊤))
     (x : cohomologyOverField S.k S.f G 1) :
     (cohomologyOverFieldMap S.k S.f (S.baseSmul G c) 1).hom x =
-      (Scheme.ΓSpecIso (.of S.k)).hom c • x :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).hom c • x :=
   cohomologyOverFieldMap_smulEnd_apply S.f G c x
 
 /-- Clause (5) for the dualizing sheaf of `T` turns multiplication by `r` into multiplication
 by `r`. -/
 private theorem dual_smulEnd_comp (T : CohenMacaulayCurveSituation.{u}) {G : T.X.Modules}
-    (hG : G.IsQuasicoherent) (ψ : G ⟶ T.omega) (r : Γ(Spec (.of T.k), ⊤)) :
+    (hG : G.IsQuasicoherent) (ψ : G ⟶ T.omega) (r : Γ(AlgebraicGeometry.Spec (.of T.k), ⊤)) :
     (firstCohomologyDuality_dualizingSheafOverField T).dual G hG
         ((Scheme.smulEnd T.X ((T.f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom r)).asHom.app G ≫ ψ) =
-      (Scheme.ΓSpecIso (.of T.k)).hom r •
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of T.k)).hom r •
         (firstCohomologyDuality_dualizingSheafOverField T).dual G hG ψ := by
   refine ((firstCohomologyDuality_dualizingSheafOverField T).dual_comp G G hG hG _ ψ).trans ?_
   ext x
@@ -429,14 +431,14 @@ private theorem dual_smulEnd_comp (T : CohenMacaulayCurveSituation.{u}) {G : T.X
 theorem dualK_comp_bcSmul {G : (S.baseChange K).X.Modules} (hG : G.IsQuasicoherent)
     (ψ : G ⟶ (S.baseChange K).omega) (b : Γ(S.bcT K, ⊤)) :
     (S.dualK K).dual G hG (S.bcSmul K G b ≫ ψ) =
-      (Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom b • (S.dualK K).dual G hG ψ :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom b • (S.dualK K).dual G hG ψ :=
   dual_smulEnd_comp (S.baseChange K) hG ψ b
 
 /-- Clause (5) for `ω_X` turns multiplication by `c` into multiplication by `c`. -/
 theorem dual_comp_baseSmul {G : S.X.Modules} (hG : G.IsQuasicoherent)
-    (φ : G ⟶ S.omega) (c : Γ(Spec (.of S.k), ⊤)) :
+    (φ : G ⟶ S.omega) (c : Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)) :
     (firstCohomologyDuality_dualizingSheafOverField S).dual G hG (S.baseSmul G c ≫ φ) =
-      (Scheme.ΓSpecIso (.of S.k)).hom c •
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).hom c •
         (firstCohomologyDuality_dualizingSheafOverField S).dual G hG φ :=
   dual_smulEnd_comp S hG φ c
 
@@ -448,51 +450,51 @@ theorem map_appLE_smul {M : Type*} [AddCommGroup M] [Module (S.baseChange K).k M
     (v : ((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj G) :
     μ (((S.baseChange K).f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom b • v :
         ((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj G) =
-      (Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom b • μ v := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom b • μ v := by
   exact (congrArg μ (appLE_smul_eq_ΓSpecIso_smul (S.baseChange K).f G 1 b v)).trans
     (map_smul μ _ _)
 
 /-- The rank of cohomology over `Γ(Spec k, ⊤)` is its rank over `k`. -/
-theorem rank_baseRestrictScalars_rightDerived (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (F : X.Modules) (n : ℕ) :
-    Module.rank Γ(Spec (.of k), ⊤)
+theorem rank_baseRestrictScalars_rightDerived (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (n : ℕ) :
+    Module.rank Γ(AlgebraicGeometry.Spec (.of k), ⊤)
         ((baseRestrictScalars f).obj (((moduleGlobalSections X).rightDerived n).obj F)) =
       Module.rank k (cohomologyOverField k f F n) := by
-  refine rank_eq_of_equiv_equiv (Scheme.ΓSpecIso (.of k)).hom (AddEquiv.refl _)
-    (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.bijective fun r m => ?_
+  refine rank_eq_of_equiv_equiv (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom (AddEquiv.refl _)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.bijective fun r m => ?_
   exact appLE_smul_eq_ΓSpecIso_smul f F n r m
 
 /-- `H¹(X_K, p^*ℰ)` is finite dimensional over `K` for a coherent `ℰ`. -/
 private theorem finiteDimensional_cohomologyOverField_pullback (E : S.X.Modules)
-    [E.IsQuasicoherent] [E.IsCoherent] :
+    [E.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent E)] :
     FiniteDimensional (S.baseChange K).k (cohomologyOverField (S.baseChange K).k
-      (S.baseChange K).f ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1) :=
+      (S.baseChange K).f ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1) :=
   have := S.isCoherent_pullback_baseChangeProj K E ‹_›
-  have : IsProper (S.baseChange K).f := (S.baseChange K).proper
+  have : AlgebraicGeometry.IsProper (S.baseChange K).f := (S.baseChange K).proper
   forall_finiteDimensional_cohomologyOverField_of_isProper _ _ _ ‹_› 1
 
 /-- **The canonical map `Γ(Spec K) ⊗ H¹(X, ℰ) ⟶ H¹(X_K, p^*ℰ)` is surjective for a coherent
 `ℰ`**: it is injective, and both sides have the same finite dimension
 ([Stacks, Tag 02KH]). -/
 theorem surjective_cohomologyBaseChangeLinearMap (E : S.X.Modules) [E.IsQuasicoherent]
-    [E.IsCoherent] :
+    [(Root.SheafOfModules.IsCoherent E)] :
     Function.Surjective (Stacks.Tag0CKW.cohomologyBaseChangeLinearMap (S.bcSquare K) E 1) := by
   let := baseAlgebra (S.bcq K)
-  let : Field Γ(Spec (.of S.k), ⊤) := (isField_Γ_Spec S.k).toField
+  let : Field Γ(AlgebraicGeometry.Spec (.of S.k), ⊤) := (isField_Γ_Spec S.k).toField
   let : Field Γ(S.bcT K, ⊤) := (isField_Γ_Spec _).toField
   have hfinE : FiniteDimensional S.k (cohomologyOverField S.k S.f E 1) :=
     forall_finiteDimensional_cohomologyOverField_of_isProper S.k S.f E ‹_› 1
   have hfinE' := S.finiteDimensional_cohomologyOverField_pullback K E
   have hr1 := rank_baseRestrictScalars_rightDerived S.k S.f E 1
   have hr2 := rank_baseRestrictScalars_rightDerived (S.baseChange K).k (S.baseChange K).f
-    ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1
-  have hM : Module.Finite Γ(Spec (.of S.k), ⊤)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1
+  have hM : Module.Finite Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)
       ((baseRestrictScalars S.f).obj (((moduleGlobalSections S.X).rightDerived 1).obj E)) :=
     Module.rank_lt_aleph0_iff.mp (hr1 ▸ Module.rank_lt_aleph0_iff.mpr hfinE)
   have hN : Module.Finite Γ(S.bcT K, ⊤)
       ((baseRestrictScalars (S.baseChange K).f).obj
         (((moduleGlobalSections (S.baseChange K).X).rightDerived 1).obj
-          ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E))) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E))) :=
     Module.rank_lt_aleph0_iff.mp (hr2 ▸ Module.rank_lt_aleph0_iff.mpr hfinE')
   refine (LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).mp
     (S.injective_cohomologyBaseChangeLinearMap K E)
@@ -506,9 +508,9 @@ theorem surjective_cohomologyBaseChangeLinearMap (E : S.X.Modules) [E.IsQuasicoh
 
 /-- **Two `K`-linear forms on `H¹(X_K, p^*ℰ)` agreeing on the pulled back classes are equal**, for
 a coherent `ℰ`: the pulled back classes span. -/
-theorem dual_ext_of_cohomologyPullback (E : S.X.Modules) [E.IsQuasicoherent] [E.IsCoherent]
+theorem dual_ext_of_cohomologyPullback (E : S.X.Modules) [E.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent E)]
     (μ₁ μ₂ : cohomologyOverField (S.baseChange K).k (S.baseChange K).f
-      ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1 →ₗ[(S.baseChange K).k]
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1 →ₗ[(S.baseChange K).k]
         (S.baseChange K).k)
     (h : ∀ x : ((moduleGlobalSections S.X).rightDerived 1).obj E,
       μ₁ ((Stacks.Tag0CKW.cohomologyPullback (S.bcSquare K) E 1).hom x) =
@@ -530,20 +532,20 @@ theorem dual_ext_of_cohomologyPullback (E : S.X.Modules) [E.IsQuasicoherent] [E.
 /-- Clause (5) for `ω_{X_K}` on a sum of pulled back morphisms twisted by functions on `Spec K`. -/
 theorem dualK_sum_comp {E : S.X.Modules} {ι : Type*} (s : Finset ι) (φ : ι → (E ⟶ S.omega))
     (b : ι → Γ(S.bcT K, ⊤))
-    (hq : ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent) :
-    (S.dualK K).dual _ hq ((∑ l ∈ s, (Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
+    (hq : ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent) :
+    (S.dualK K).dual _ hq ((∑ l ∈ s, (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
         S.bcSmul K (S.omegaPullback K) (b l)) ≫ S.omegaComparison K) =
-      ∑ l ∈ s, (Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom (b l) •
+      ∑ l ∈ s, (AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom (b l) •
         (S.dualK K).dual _ hq
-          ((Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K) := by
   rw [Preadditive.sum_comp, map_sum]
   refine Finset.sum_congr rfl fun l _ => ?_
-  have hnat : (Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
+  have hnat : (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
       S.bcSmul K (S.omegaPullback K) (b l) =
-      S.bcSmul K _ (b l) ≫ (Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) :=
+      S.bcSmul K _ (b l) ≫ (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) :=
     (Scheme.smulEnd (S.baseChange K).X
       (((S.baseChange K).f.appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom (b l))).asHom.naturality
-        ((Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l))
   rw [Category.assoc, ← Category.assoc _ (S.bcSmul K _ _), hnat, Category.assoc,
     S.dualK_comp_bcSmul K hq]
 
@@ -552,20 +554,20 @@ sums on `X` after every trace.** Push the relation forward along the unit of `p^
 the trace of `f`, which takes the twisted unit `x ↦ b • p^*x` to multiplication by `f(b)`. -/
 theorem sum_baseSmul_comp_eq_zero {E : S.X.Modules} {ι : Type*} (s : Finset ι)
     (φ : ι → (E ⟶ S.omega)) (b : ι → Γ(S.bcT K, ⊤))
-    (h : ∑ l ∈ s, (Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
+    (h : ∑ l ∈ s, (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
         S.bcSmul K (S.omegaPullback K) (b l) = 0)
     (f : letI := baseAlgebra (S.bcq K);
-      Γ(S.bcT K, ⊤) →ₗ[Γ(Spec (.of S.k), ⊤)] Γ(Spec (.of S.k), ⊤)) :
+      Γ(S.bcT K, ⊤) →ₗ[Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)] Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)) :
     ∑ l ∈ s, S.baseSmul E (f (b l)) ≫ φ l = 0 := by
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction (S.baseChangeProj K)
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.baseChangeProj K)
   have h1 := congrArg (fun g => adj.unit.app E ≫
-    (Scheme.Modules.pushforward (S.baseChangeProj K)).map g ≫ S.bcTrace K S.omega f) h
+    (AlgebraicGeometry.Scheme.Modules.pushforward (S.baseChangeProj K)).map g ≫ S.bcTrace K S.omega f) h
   simp only [Functor.map_sum, Functor.map_zero, zero_comp, comp_zero, Preadditive.sum_comp,
     Preadditive.comp_sum] at h1
   refine Eq.trans (Finset.sum_congr rfl fun l _ => ?_) h1
   have hu := adj.unit.naturality (φ l)
   simp only [Functor.id_map, Functor.comp_map] at hu
-  have htw : adj.unit.app S.omega ≫ (Scheme.Modules.pushforward (S.baseChangeProj K)).map
+  have htw : adj.unit.app S.omega ≫ (AlgebraicGeometry.Scheme.Modules.pushforward (S.baseChangeProj K)).map
       (S.bcSmul K (S.omegaPullback K) (b l)) ≫ S.bcTrace K S.omega f =
       S.baseSmul S.omega (f (b l)) := by
     rw [← Category.assoc]
@@ -583,38 +585,38 @@ forms on `H¹(X, ℰ)` given by `φ_l : ℰ ⟶ ω_X` under clause (5) of [Stack
 `p^*φ_l ≫ θ`. -/
 theorem linearIndependent_dualK_pullback_comp_omegaComparison (E : S.X.Modules)
     [E.IsQuasicoherent]
-    (hq : ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent) {n : ℕ}
+    (hq : ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent) {n : ℕ}
     (φ : Fin n → (E ⟶ S.omega))
     (hφ : LinearIndependent S.k fun l =>
       (firstCohomologyDuality_dualizingSheafOverField S).dual E inferInstance (φ l)) :
     LinearIndependent (S.baseChange K).k fun l => (S.dualK K).dual _ hq
-      ((Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K) := by
   let := baseAlgebra (S.bcq K)
-  let : Field Γ(Spec (.of S.k), ⊤) := (isField_Γ_Spec S.k).toField
+  let : Field Γ(AlgebraicGeometry.Spec (.of S.k), ⊤) := (isField_Γ_Spec S.k).toField
   have := S.mono_omegaComparison K
   rw [Fintype.linearIndependent_iff]
   intro a ha i
-  let b : Fin n → Γ(S.bcT K, ⊤) := fun l => (Scheme.ΓSpecIso (.of (S.baseChange K).k)).inv (a l)
-  have hb : ∀ l, (Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom (b l) = a l := fun l =>
+  let b : Fin n → Γ(S.bcT K, ⊤) := fun l => (AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.baseChange K).k)).inv (a l)
+  have hb : ∀ l, (AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.baseChange K).k)).hom (b l) = a l := fun l =>
     Iso.inv_hom_id_apply _ _
-  have hsum : ∑ l, (Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
+  have hsum : ∑ l, (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
       S.bcSmul K (S.omegaPullback K) (b l) = 0 := by
     refine (cancel_mono (S.omegaComparison K)).mp ?_
     refine ((S.dualK K).dual _ hq).injective ?_
     rw [zero_comp, map_zero, S.dualK_sum_comp K _ φ b hq]
     refine (Finset.sum_congr rfl fun l _ => ?_).trans ha
     exact congrArg (· • (S.dualK K).dual _ hq
-      ((Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K)) (hb l)
-  have hf : ∀ f : Γ(S.bcT K, ⊤) →ₗ[Γ(Spec (.of S.k), ⊤)] Γ(Spec (.of S.k), ⊤), f (b i) = 0 := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K)) (hb l)
+  have hf : ∀ f : Γ(S.bcT K, ⊤) →ₗ[Γ(AlgebraicGeometry.Spec (.of S.k), ⊤)] Γ(AlgebraicGeometry.Spec (.of S.k), ⊤), f (b i) = 0 := by
     intro f
     have h1 := congrArg ((firstCohomologyDuality_dualizingSheafOverField S).dual E inferInstance)
       (S.sum_baseSmul_comp_eq_zero K _ φ b hsum f)
     rw [map_sum, map_zero] at h1
-    have h1' : ∑ l, (Scheme.ΓSpecIso (.of S.k)).hom (f (b l)) •
+    have h1' : ∑ l, (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).hom (f (b l)) •
         (firstCohomologyDuality_dualizingSheafOverField S).dual E inferInstance (φ l) = 0 :=
       Eq.trans (Finset.sum_congr rfl fun l _ =>
         (S.dual_comp_baseSmul inferInstance (φ l) (f (b l))).symm) h1
-    exact (Scheme.ΓSpecIso (.of S.k)).commRingCatIsoToRingEquiv.injective
+    exact (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).commRingCatIsoToRingEquiv.injective
       ((Fintype.linearIndependent_iff.mp hφ _ h1' i).trans (map_zero _).symm)
   rw [← hb i, (Module.forall_dual_apply_eq_zero_iff _ (b i)).mp hf, map_zero]
 
@@ -628,12 +630,12 @@ The forms `λ_l` of a basis of the dual of `H¹(X, ℰ)` are, by clause (5) on `
 `∑ a_l • p^*φ_l = 0`, and the traces of all functionals on `K` turn it into the relations
 `∑ f(a_l) λ_l = 0`, so `f(a_l) = 0` for every `f`. There are `dim_k H¹(X, ℰ) = dim_K H¹(X_K, p^*ℰ)`
 of them ([Stacks, Tag 02KH]), so they are a basis. -/
-theorem exists_comp_omegaComparison_eq (E : S.X.Modules) [E.IsQuasicoherent] [E.IsCoherent]
-    (hq : ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent)
+theorem exists_comp_omegaComparison_eq (E : S.X.Modules) [E.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent E)]
+    (hq : ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent)
     (μ : cohomologyOverField (S.baseChange K).k (S.baseChange K).f
-      ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1 →ₗ[(S.baseChange K).k]
+      ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1 →ₗ[(S.baseChange K).k]
         (S.baseChange K).k) :
-    ∃ ψ : (Scheme.Modules.pullback (S.baseChangeProj K)).obj E ⟶ S.omegaPullback K,
+    ∃ ψ : (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E ⟶ S.omegaPullback K,
       (S.dualK K).dual _ hq (ψ ≫ S.omegaComparison K) = μ := by
   classical
   let D := firstCohomologyDuality_dualizingSheafOverField S
@@ -644,14 +646,14 @@ theorem exists_comp_omegaComparison_eq (E : S.X.Modules) [E.IsQuasicoherent] [E.
   let lam := Module.finBasis S.k (Module.Dual S.k (cohomologyOverField S.k S.f E 1))
   let φ : Fin n → (E ⟶ S.omega) := fun l => (D.dual E inferInstance).symm (lam l)
   let μv : Fin n → _ := fun l => (S.dualK K).dual _ hq
-    ((Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫ S.omegaComparison K)
   have hli : LinearIndependent (S.baseChange K).k μv :=
     S.linearIndependent_dualK_pullback_comp_omegaComparison K E hq φ (by
       convert lam.linearIndependent using 1
       exact funext fun l => (D.dual E inferInstance).apply_symm_apply _)
   have hcard : Fintype.card (Fin n) = Module.finrank (S.baseChange K).k
       (Module.Dual (S.baseChange K).k (cohomologyOverField (S.baseChange K).k
-        (S.baseChange K).f ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1)) := by
+        (S.baseChange K).f ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E) 1)) := by
     rw [Fintype.card_fin, Subspace.dual_finrank_eq]
     change Module.finrank S.k (Module.Dual S.k _) = _
     rw [Subspace.dual_finrank_eq]
@@ -659,8 +661,8 @@ theorem exists_comp_omegaComparison_eq (E : S.X.Modules) [E.IsQuasicoherent] [E.
       (S.baseChange K).f S.f (S.bcSquare K) E 1).symm
   let B := basisOfLinearIndependentOfCardEqFinrank' μv hli hcard
   let b : Fin n → Γ(S.bcT K, ⊤) := fun l =>
-    (Scheme.ΓSpecIso (.of (S.baseChange K).k)).inv (B.repr μ l)
-  refine ⟨∑ l, (Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (S.baseChange K).k)).inv (B.repr μ l)
+  refine ⟨∑ l, (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map (φ l) ≫
     S.bcSmul K (S.omegaPullback K) (b l), ?_⟩
   rw [S.dualK_sum_comp K _ φ b hq]
   conv_rhs => rw [← B.sum_repr μ]
@@ -676,33 +678,33 @@ some coherent module on `X`.** The counit `p^*p_*𝒢 ⟶ 𝒢` is an epimorphis
 preserves. -/
 theorem exists_pullback_coherent_comp_ne_zero {G T : (S.baseChange K).X.Modules}
     [G.IsQuasicoherent] (φ : G ⟶ T) (hφ : φ ≠ 0) :
-    ∃ (E : S.X.Modules) (_ : E.IsQuasicoherent) (_ : E.IsCoherent)
-      (ψ : (Scheme.Modules.pullback (S.baseChangeProj K)).obj E ⟶ G), ψ ≫ φ ≠ 0 := by
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction (S.baseChangeProj K)
+    ∃ (E : S.X.Modules) (_ : E.IsQuasicoherent) (_ : (Root.SheafOfModules.IsCoherent E))
+      (ψ : (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E ⟶ G), ψ ≫ φ ≠ 0 := by
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.baseChangeProj K)
   have hepi : Epi (adj.counit.app G) :=
     Stacks.AlgebraicGeometry.ModuleLimits.affineCounitEpi (S.baseChangeProj K) G inferInstance
   have hne : adj.counit.app G ≫ φ ≠ 0 := fun h => hφ ((cancel_epi (adj.counit.app G)).mp
     (by rw [h, comp_zero]))
-  have hq : ((Scheme.Modules.pushforward (S.baseChangeProj K)).obj G).IsQuasicoherent :=
+  have hq : ((AlgebraicGeometry.Scheme.Modules.pushforward (S.baseChangeProj K)).obj G).IsQuasicoherent :=
     Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom _ G inferInstance
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
   have : QuasiSeparatedSpace S.X := inferInstance
   let hc := isColimit_finiteTypeQuasicoherentSubobjectCocone
-    ((Scheme.Modules.pushforward (S.baseChangeProj K)).obj G)
-  let hc' := isColimitOfPreserves (Scheme.Modules.pullback (S.baseChangeProj K)) hc
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (S.baseChangeProj K)).obj G)
+  let hc' := isColimitOfPreserves (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)) hc
   by_contra hall
   push Not at hall
   refine hne ?_
-  have hg : (adj.counit.app G ≫ φ : (Scheme.Modules.pullback (S.baseChangeProj K)).obj
-      ((Scheme.Modules.pushforward (S.baseChangeProj K)).obj G) ⟶ T) = 0 := by
+  have hg : (adj.counit.app G ≫ φ : (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (S.baseChangeProj K)).obj G) ⟶ T) = 0 := by
     refine hc'.hom_ext fun j => ?_
     have hj := j.property
     have : (j.obj : S.X.Modules).IsQuasicoherent := hj.1
     have : (j.obj : S.X.Modules).IsFiniteType := hj.2
-    have : (j.obj : S.X.Modules).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (j.obj : S.X.Modules)) :=
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
-    calc _ = ((Scheme.Modules.pullback (S.baseChangeProj K)).map j.obj.arrow ≫
+    calc _ = ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).map j.obj.arrow ≫
           adj.counit.app G) ≫ φ := (Category.assoc _ _ _).symm
       _ = 0 := hall _ inferInstance inferInstance _
       _ = _ := comp_zero.symm
@@ -715,7 +717,7 @@ theorem epi_omegaComparison : Epi (S.omegaComparison K) := by
   by_contra hne
   obtain ⟨E, hEq, hEc, ψ, hψ⟩ := S.exists_pullback_coherent_comp_ne_zero K
     (cokernel.π (S.omegaComparison K)) hne
-  have hq : ((Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent :=
+  have hq : ((AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj E).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _
   obtain ⟨ψ₀, hψ₀⟩ := S.exists_comp_omegaComparison_eq K E hq ((S.dualK K).dual _ hq ψ)
   have : ψ = ψ₀ ≫ S.omegaComparison K := ((S.dualK K).dual _ hq).injective hψ₀.symm
@@ -732,7 +734,7 @@ The isomorphism is `θ`, the morphism corresponding to a nonzero form on the one
 `H¹(X_K, p^*ω_X)` under clause (5) of [Stacks, Tag 0BS2] for `ω_{X_K}`; it is a monomorphism and
 an epimorphism, see the module documentation. -/
 def dualizingSheafPullbackIso :
-    (Scheme.Modules.pullback (S.baseChangeProj K)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (S.baseChangeProj K)).obj
         (Stacks.Duality.dualizingSheafOverField S.f) ≅
       Stacks.Duality.dualizingSheafOverField (S.baseChange K).f :=
   have := S.mono_omegaComparison K
@@ -745,3 +747,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

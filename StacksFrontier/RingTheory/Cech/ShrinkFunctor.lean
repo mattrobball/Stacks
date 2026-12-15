@@ -38,6 +38,7 @@ compatibility is inherited from the unshrunk complex rather than reproved.
 * [Stacks Project, Tag 0G6K](https://stacks.math.columbia.edu/tag/0G6K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -116,7 +117,7 @@ theorem cechι_cechModMap (g : M →ₗ[R] N) {s t : Finset (Fin r)} (hst : s �
 
 /-- The map induced by `g` on the degree-`p` term of the extended alternating Čech complex: `g`
 acts on each localized summand. -/
-def cechTermMap (g : M →ₗ[R] N) (p : ℕ) : cechTerm f M p →ₗ[R] cechTerm f N p :=
+def cechTermMap (g : M →ₗ[R] N) (p : ℕ) : Root.Cech.cechTerm f M p →ₗ[R] Root.Cech.cechTerm f N p :=
   DirectSum.toModule R _ _ fun s =>
     (DirectSum.lof R {t : Finset (Fin r) // t.card = p}
       (fun t => cechMod f N t.val) s).comp (cechModMap f g s.val)
@@ -286,3 +287,4 @@ end Functor
 end Cech
 
 end
+end Stacks

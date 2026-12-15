@@ -59,7 +59,7 @@ the isomorphism type.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory IsLocalRing
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 universe u
 
@@ -85,11 +85,11 @@ is r restricted to E, such that O_X(E) = O_X(-1) = r^* O_{P^1_S}(-1), C_{E/X} = 
 rho^* O_{P^1_kappa}(1) and N_{E/X} = rho^* O_{P^1_kappa}(-1)"]
 theorem exists_isClosedImmersion_blowUpSpec_maximalIdeal_exceptional_projectiveLine
     (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    ∃ r : blowUpSpec (maximalIdeal A) ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 2) A),
+    ∃ r : blowUpSpec (maximalIdeal A) ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) A),
       IsClosedImmersion r ∧
       r ≫ projSpaceToSpec A 2 = toSpec (maximalIdeal A) ∧
       ∃ ρ : (exceptionalIdealData (maximalIdeal A)).subscheme ≅
-          Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ maximalIdeal A)),
+          AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) (A ⧸ maximalIdeal A)),
         (exceptionalIdealData (maximalIdeal A)).subschemeι ≫ r =
           ρ.hom ≫ Proj.map
             (Stacks.ProjectiveCohomology.polyGradedMap (Fin 2)

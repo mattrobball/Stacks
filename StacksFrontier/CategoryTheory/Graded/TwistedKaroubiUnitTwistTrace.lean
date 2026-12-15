@@ -27,9 +27,10 @@ this is the multiplicativity of the trace maps, axiom (B)(b).
 * `CategoryTheory.GradedCategory.TwistedKaroubi.unitTwistTrace_tensor`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Category
+open _root_.CategoryTheory MonoidalCategory Category
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -109,3 +110,4 @@ end Braided
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
 end
+end Stacks

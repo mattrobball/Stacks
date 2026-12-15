@@ -89,15 +89,15 @@ theorem kunnethMap_tmul {V V' P : (SmoothProjective k).FullSubcategory} (p : P �
         ExternallyGradedAlgebra.lof_mul_lof]
 
 /-- The classical Künneth map at the component `E` of `X × Y`. -/
-abbrev kunnethAt (X Y : (SmoothProjectiveScheme k).FullSubcategory) (E : Idx (prod X Y)) :
+abbrev kunnethAt (X Y : (SmoothProjectiveScheme k).FullSubcategory) (E : Idx (WeilCohomology.SmoothProjectiveScheme.prod X Y)) :
     T.totalH (compAt X (idxMap (fst X Y) E)) ⊗[F] T.totalH (compAt Y (idxMap (snd X Y) E)) →ₗ[F]
-      T.totalH (compAt (prod X Y) E) :=
+      T.totalH (compAt (WeilCohomology.SmoothProjectiveScheme.prod X Y) E) :=
   kunnethMap (T.H _) (T.H _) (T.H _) (fun i ↦ T.pullback (resIdx (fst X Y) E) i)
     (fun j ↦ T.pullback (resIdx (snd X Y) E) j)
 
 /-- The classical Künneth map at each component of `X × Y` is bijective. -/
 theorem bijective_kunnethAt (X Y : (SmoothProjectiveScheme k).FullSubcategory)
-    (E : Idx (prod X Y)) :
+    (E : Idx (WeilCohomology.SmoothProjectiveScheme.prod X Y)) :
     Function.Bijective (T.kunnethAt X Y E) :=
   T.kunneth _ _ _ _ _ (isPullback_resIdx_fst_snd X Y E)
 
@@ -118,7 +118,7 @@ theorem kunnethIsomorphism : T.toWeilData.KunnethIsomorphism := by
       (LinearMap.proj (R := F) (φ := fun c ↦ ∀ d, φ (c, d)) p.1)
   let L₃ : (∀ p, φ p) ≃ₗ[F] ∀ E, φ (idxProdEquiv X Y E) :=
     (LinearEquiv.piCongrLeft F φ (idxProdEquiv X Y)).symm
-  let L₄ : (∀ E, φ (idxProdEquiv X Y E)) →ₗ[F] T.extH (prod X Y) :=
+  let L₄ : (∀ E, φ (idxProdEquiv X Y E)) →ₗ[F] T.extH (WeilCohomology.SmoothProjectiveScheme.prod X Y) :=
     LinearMap.pi fun E ↦ (T.kunnethAt X Y E).comp (LinearMap.proj E)
   have hL₂ : Function.Bijective L₂ := by
     refine ⟨fun u u' h ↦ funext fun c ↦ funext fun d ↦ congrFun h (c, d), fun v ↦
@@ -164,8 +164,8 @@ theorem extTraceUntw_apply' (X : (SmoothProjectiveScheme k).FullSubcategory) {d 
 outside the top degrees. -/
 theorem extTraceUntw_prod {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hXY : IsNonemptyEquidimensional (prod X Y) (d + e)) (x : T.extH X) (y : T.extH Y) :
-    T.extTraceUntw (prod X Y) hXY (T.extPull (fst X Y) x * T.extPull (snd X Y) y) =
+    (hXY : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e)) (x : T.extH X) (y : T.extH Y) :
+    T.extTraceUntw (WeilCohomology.SmoothProjectiveScheme.prod X Y) hXY (T.extPull (fst X Y) x * T.extPull (snd X Y) y) =
       T.extTraceUntw X hX x * T.extTraceUntw Y hY y := by
   rw [extTraceUntw_apply', extTraceUntw_apply', extTraceUntw_apply', Finset.sum_mul_sum,
     ← Fintype.sum_prod_type', ← Equiv.sum_comp (idxProdEquiv X Y)]

@@ -35,7 +35,7 @@ the étale square at `A = k` gives the claim ([Stacks, Tag 0EZS]).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open AlgebraicGeometry.FieldExtensionDescent
+open _root_.Stacks.AlgebraicGeometry.FieldExtensionDescent
 
 universe u
 
@@ -84,7 +84,7 @@ section Square
 variable {k} {X T S' : Scheme.{u}} (πX : X ⟶ Spec (.of k)) (j : T ⟶ X)
 
 /-- The base change `T ×_k S' ⟶ X ×_k S'` of `j` along `S' ⟶ Spec k`. -/
-abbrev baseChangeMap (s : S' ⟶ Spec (.of k)) : pullback s (j ≫ πX) ⟶ pullback s πX :=
+abbrev baseChangeMap (s : S' ⟶ Spec (.of k)) : Limits.pullback s (j ≫ πX) ⟶ Limits.pullback s πX :=
   pullback.map s (j ≫ πX) s πX (𝟙 _) j (𝟙 _) (by simp) (by simp)
 
 /-- **The base change of `j` along `S' ⟶ Spec k` is a base change along `X ×_k S' ⟶ X`.** -/
@@ -116,7 +116,7 @@ section System
 
 variable {X T : Scheme.{u}} (πX : X ⟶ Spec (.of k)) (j : T ⟶ X)
 
-local notation "𝔇" => FieldExtensionDescent.baseChangeDiagram k K
+local notation "𝔇" => baseChangeDiagram k K
 
 /-- The projection `X_A ⟶ X` of a stage. -/
 def stageSnd {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) (i : (FGSubalgebra k K)ᵒᵖ) :
@@ -147,7 +147,7 @@ omit [Algebra.IsSeparable k K] in
 theorem map_stageFst {Y : Scheme.{u}} (π : Y ⟶ Spec (.of k)) {i i' : (FGSubalgebra k K)ᵒᵖ}
     (a : i ⟶ i') : (𝔇 π).map a ≫ stageFst k K π i' =
       stageFst k K π i ≫ ((specDiagram k K).map a).left := by
-  simp only [FieldExtensionDescent.baseChangeDiagram, Functor.comp_map, Over.forget_map,
+  simp only [baseChangeDiagram, Functor.comp_map, Over.forget_map,
     Over.pullback_map_left, stageFst]
   exact pullback.lift_fst _ _ _
 
@@ -303,8 +303,8 @@ section Main
 
 variable {X T : Scheme.{u}} (πX : X ⟶ Spec (.of k)) (j : T ⟶ X)
 
-local notation "𝔇" => FieldExtensionDescent.baseChangeDiagram k K
-local notation "𝔏" => FieldExtensionDescent.baseChangeLimitCone k K
+local notation "𝔇" => baseChangeDiagram k K
+local notation "𝔏" => baseChangeLimitCone k K
 
 omit [Algebra.IsSeparable k K] in
 /-- The projections of the limit `X_K` to the stages lie over `X`. -/

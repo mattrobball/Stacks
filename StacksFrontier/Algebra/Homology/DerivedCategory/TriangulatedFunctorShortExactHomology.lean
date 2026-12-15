@@ -26,6 +26,7 @@ This is the form in which a statement "`F(M) ⟶ F(N)` is an isomorphism on coho
 * `CategoryTheory.ShortComplex.ShortExact.isZero_homologyFunctor_obj_X₁_of_isIso`
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -33,6 +34,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe w w' v v' u u'
 
 namespace CategoryTheory.ShortComplex.ShortExact
+open scoped _root_.CategoryTheory.ShortComplex _root_.CategoryTheory.ShortComplex.ShortExact
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory.{w'} D]
@@ -102,3 +104,4 @@ theorem isZero_homologyFunctor_obj_X₁_of_isIso
 end CategoryTheory.ShortComplex.ShortExact
 
 end
+end Stacks

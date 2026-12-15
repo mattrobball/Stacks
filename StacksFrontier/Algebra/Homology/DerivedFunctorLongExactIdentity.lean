@@ -39,39 +39,41 @@ derived functors of the identity vanishing, and gives, for every object `X`,
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe v u v' u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits
 
-variable {A : Type u} [Category.{v} A] [Abelian A] [HasInjectiveResolutions A]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] [CategoryTheory.HasInjectiveResolutions A]
   {F H : A ⥤ A} [F.Additive] [H.Additive] [PreservesFiniteLimits H]
   (i : F ⟶ 𝟭 A) (q : 𝟭 A ⟶ H) (hiq : i ≫ q = 0)
-  (hinj : ∀ X : A, Injective X → (NatTrans.appShortComplex i q hiq X).ShortExact)
+  (hinj : ∀ X : A, CategoryTheory.Injective X → (NatTrans.appShortComplex i q hiq X).ShortExact)
 
 /-- The degree-zero part of `q` on right derived functors is `q` itself, up to the canonical
 identifications `X ≅ R⁰𝟭(X)` and `H(X) ≅ R⁰H(X)`. -/
 def rightDerivedZeroArrowIso (X : A) :
-    Arrow.mk ((NatTrans.rightDerived q 0).app X) ≅ Arrow.mk (q.app X) :=
-  Arrow.isoMk (asIso ((𝟭 A).toRightDerivedZero.app X)).symm
-    (asIso (H.toRightDerivedZero.app X)).symm (by
+    CategoryTheory.Arrow.mk ((CategoryTheory.NatTrans.rightDerived q 0).app X) ≅ CategoryTheory.Arrow.mk (q.app X) :=
+  CategoryTheory.Arrow.isoMk (CategoryTheory.asIso ((𝟭 A).toRightDerivedZero.app X)).symm
+    (CategoryTheory.asIso (H.toRightDerivedZero.app X)).symm (by
       dsimp
-      rw [IsIso.inv_comp_eq, ← Category.assoc, Functor.toRightDerivedZero_naturality_app,
-        Category.assoc, IsIso.hom_inv_id, Category.comp_id])
+      rw [CategoryTheory.IsIso.inv_comp_eq, ← assoc, Functor.toRightDerivedZero_naturality_app,
+        assoc, CategoryTheory.IsIso.hom_inv_id, comp_id])
 
 include hinj in
 /-- **`R⁰F(X) = ker(X ⟶ H(X))`** for a short complex `F ⟶ 𝟭 ⟶ H` short exact on injectives
 with `H` left exact. -/
 def rightDerivedZeroIsoKernelOfShortExactOnInjectives (X : A) :
     (F.rightDerived 0).obj X ≅ kernel (q.app X) := by
-  have h := exact_rightDerived_composableArrows₅ i q hiq hinj (injectiveResolution X) 0
-  have hS : (ShortComplex.mk ((NatTrans.rightDerived i 0).app X)
-      ((NatTrans.rightDerived q 0).app X) (h.toIsComplex.zero' 0 1 2)).Exact := h.exact 0
-  haveI : Mono ((NatTrans.rightDerived i 0).app X) := mono_rightDerived_zero_app i q hiq hinj X
+  have h := exact_rightDerived_composableArrows₅ i q hiq hinj (CategoryTheory.injectiveResolution X) 0
+  have hS : (CategoryTheory.ShortComplex.mk ((CategoryTheory.NatTrans.rightDerived i 0).app X)
+      ((CategoryTheory.NatTrans.rightDerived q 0).app X) (h.toIsComplex.zero' 0 1 2)).Exact := h.exact 0
+  haveI : CategoryTheory.Mono ((CategoryTheory.NatTrans.rightDerived i 0).app X) := mono_rightDerived_zero_app i q hiq hinj X
   exact IsLimit.conePointUniqueUpToIso hS.fIsKernel (kernelIsKernel _) ≪≫
-    kernel.mapIso _ _ (Arrow.leftFunc.mapIso (rightDerivedZeroArrowIso q X))
-      (Arrow.rightFunc.mapIso (rightDerivedZeroArrowIso q X))
+    kernel.mapIso _ _ (CategoryTheory.Arrow.leftFunc.mapIso (rightDerivedZeroArrowIso q X))
+      (CategoryTheory.Arrow.rightFunc.mapIso (rightDerivedZeroArrowIso q X))
       (rightDerivedZeroArrowIso q X).hom.w.symm
 
 include hinj in
@@ -79,19 +81,19 @@ include hinj in
 with `H` left exact. -/
 def rightDerivedOneIsoCokernelOfShortExactOnInjectives (X : A) :
     (F.rightDerived 1).obj X ≅ cokernel (q.app X) := by
-  have h := exact_rightDerived_composableArrows₅ i q hiq hinj (injectiveResolution X) 0
-  have hS : (ShortComplex.mk ((NatTrans.rightDerived q 0).app X)
-      (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) 0)
+  have h := exact_rightDerived_composableArrows₅ i q hiq hinj (CategoryTheory.injectiveResolution X) 0
+  have hS : (CategoryTheory.ShortComplex.mk ((CategoryTheory.NatTrans.rightDerived q 0).app X)
+      (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) 0)
       (h.toIsComplex.zero' 1 2 3)).Exact := h.exact 1
-  have hd : (ShortComplex.mk
-      (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) 0)
-      ((NatTrans.rightDerived i 1).app X) (h.toIsComplex.zero' 2 3 4)).Exact := h.exact 2
-  haveI : Epi (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) 0) :=
-    (ShortComplex.exact_iff_epi _
+  have hd : (CategoryTheory.ShortComplex.mk
+      (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) 0)
+      ((CategoryTheory.NatTrans.rightDerived i 1).app X) (h.toIsComplex.zero' 2 3 4)).Exact := h.exact 2
+  haveI : CategoryTheory.Epi (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) 0) :=
+    (CategoryTheory.ShortComplex.exact_iff_epi _
       ((Functor.isZero_rightDerived_of_exact (𝟭 A) X 1 Nat.one_pos).eq_of_tgt _ 0)).1 hd
   exact (IsColimit.coconePointUniqueUpToIso hS.gIsCokernel (cokernelIsCokernel _) ≪≫
-    cokernel.mapIso _ _ (Arrow.leftFunc.mapIso (rightDerivedZeroArrowIso q X))
-      (Arrow.rightFunc.mapIso (rightDerivedZeroArrowIso q X))
+    cokernel.mapIso _ _ (CategoryTheory.Arrow.leftFunc.mapIso (rightDerivedZeroArrowIso q X))
+      (CategoryTheory.Arrow.rightFunc.mapIso (rightDerivedZeroArrowIso q X))
       (rightDerivedZeroArrowIso q X).hom.w.symm)
 
 include hinj in
@@ -99,31 +101,31 @@ include hinj in
 long exact sequence of right derived functors. -/
 def rightDerivedSuccIsoOfShortExactOnInjectives (X : A) (n : ℕ) (hn : 0 < n) :
     (H.rightDerived n).obj X ≅ (F.rightDerived (n + 1)).obj X := by
-  have h := exact_rightDerived_composableArrows₅ i q hiq hinj (injectiveResolution X) n
-  have hb : (ShortComplex.mk ((NatTrans.rightDerived q n).app X)
-      (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) n)
+  have h := exact_rightDerived_composableArrows₅ i q hiq hinj (CategoryTheory.injectiveResolution X) n
+  have hb : (CategoryTheory.ShortComplex.mk ((CategoryTheory.NatTrans.rightDerived q n).app X)
+      (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) n)
       (h.toIsComplex.zero' 1 2 3)).Exact := h.exact 1
-  have hd : (ShortComplex.mk
-      (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) n)
-      ((NatTrans.rightDerived i (n + 1)).app X) (h.toIsComplex.zero' 2 3 4)).Exact := h.exact 2
-  haveI : Mono (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) n) :=
-    (ShortComplex.exact_iff_mono _
+  have hd : (CategoryTheory.ShortComplex.mk
+      (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) n)
+      ((CategoryTheory.NatTrans.rightDerived i (n + 1)).app X) (h.toIsComplex.zero' 2 3 4)).Exact := h.exact 2
+  haveI : CategoryTheory.Mono (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) n) :=
+    (CategoryTheory.ShortComplex.exact_iff_mono _
       ((Functor.isZero_rightDerived_of_exact (𝟭 A) X n hn).eq_of_src _ 0)).1 hb
-  haveI : Epi (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) n) :=
-    (ShortComplex.exact_iff_epi _
+  haveI : CategoryTheory.Epi (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) n) :=
+    (CategoryTheory.ShortComplex.exact_iff_epi _
       ((Functor.isZero_rightDerived_of_exact (𝟭 A) X (n + 1) (by omega)).eq_of_tgt _ 0)).1 hd
-  haveI := isIso_of_mono_of_epi
-    (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) n)
-  exact asIso (InjectiveResolution.rightDerivedDelta i q hiq hinj (injectiveResolution X) n)
+  haveI := CategoryTheory.isIso_of_mono_of_epi
+    (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) n)
+  exact CategoryTheory.asIso (InjectiveResolution.rightDerivedDelta i q hiq hinj (CategoryTheory.injectiveResolution X) n)
 
 section Transfer
 
 /-! ### Transfer along an exact functor -/
 
-variable {A' : Type u'} [Category.{v'} A'] [Abelian A'] [HasInjectiveResolutions A']
+variable {A' : Type u'} [CategoryTheory.Category.{v'} A'] [CategoryTheory.Abelian A'] [CategoryTheory.HasInjectiveResolutions A']
   {F' H' : A' ⥤ A'} [F'.Additive] [H'.Additive] [PreservesFiniteLimits H']
   (i' : F' ⟶ 𝟭 A') (q' : 𝟭 A' ⟶ H') (hiq' : i' ≫ q' = 0)
-  (hinj' : ∀ X : A', Injective X → (NatTrans.appShortComplex i' q' hiq' X).ShortExact)
+  (hinj' : ∀ X : A', CategoryTheory.Injective X → (NatTrans.appShortComplex i' q' hiq' X).ShortExact)
   (Φ : A ⥤ A') [Φ.PreservesZeroMorphisms]
 
 include hinj hinj' in
@@ -135,7 +137,7 @@ def mapRightDerivedZeroIsoOfShortExactOnInjectives [PreservesFiniteLimits Φ] (X
     Φ.obj ((F.rightDerived 0).obj X) ≅ (F'.rightDerived 0).obj (Φ.obj X) :=
   Φ.mapIso (rightDerivedZeroIsoKernelOfShortExactOnInjectives i q hiq hinj X) ≪≫
     PreservesKernel.iso Φ (q.app X) ≪≫
-    kernel.mapIso _ _ (Iso.refl _) e₀ (by simp [hw]) ≪≫
+    kernel.mapIso _ _ (CategoryTheory.Iso.refl _) e₀ (by simp [hw]) ≪≫
     (rightDerivedZeroIsoKernelOfShortExactOnInjectives i' q' hiq' hinj' (Φ.obj X)).symm
 
 include hinj hinj' in
@@ -147,7 +149,7 @@ def mapRightDerivedOneIsoOfShortExactOnInjectives [PreservesFiniteColimits Φ] (
     Φ.obj ((F.rightDerived 1).obj X) ≅ (F'.rightDerived 1).obj (Φ.obj X) :=
   Φ.mapIso (rightDerivedOneIsoCokernelOfShortExactOnInjectives i q hiq hinj X) ≪≫
     PreservesCokernel.iso Φ (q.app X) ≪≫
-    cokernel.mapIso _ _ (Iso.refl _) e₀ (by simp [hw]) ≪≫
+    cokernel.mapIso _ _ (CategoryTheory.Iso.refl _) e₀ (by simp [hw]) ≪≫
     (rightDerivedOneIsoCokernelOfShortExactOnInjectives i' q' hiq' hinj' (Φ.obj X)).symm
 
 include hinj hinj' in
@@ -175,3 +177,4 @@ def mapRightDerivedIsoOfShortExactOnInjectives [PreservesFiniteLimits Φ]
 end Transfer
 
 end CategoryTheory
+end Stacks

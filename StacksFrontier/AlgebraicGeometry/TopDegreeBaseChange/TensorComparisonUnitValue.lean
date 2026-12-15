@@ -111,7 +111,7 @@ restriction of one morphism of sheaves on `Y`**: the `n`-th higher direct image 
 theorem higherDirectImageTensorSection_globalRestrict (s : Γ(G, ⊤)) (V : Y.Opens) :
     higherDirectImageTensorSection f F G n V (globalRestrict G s V) =
       (Scheme.Modules.restrictFunctor V.ι).map
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
           (tensorGlobalSection F ((Scheme.Modules.pullback f).obj G)
             (unitGlobalSection f G s))) := by
   have hloc : tensorLocalSection X F ((Scheme.Modules.pullback f).obj G) (f ⁻¹ᵁ V)
@@ -143,7 +143,7 @@ theorem tensorTopSection_globalRestrict (s : Γ(G, ⊤)) (V : Y.Opens)
     (a : Γ(topDirectImage f F n, V)) :
     tensorTopSection f F G n V (globalRestrict G s V) a =
       Scheme.Modules.Hom.app
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
           (tensorGlobalSection F ((Scheme.Modules.pullback f).obj G)
             (unitGlobalSection f G s))) V a := by
   rw [tensorTopSection, higherDirectImageTensorSection_globalRestrict f F G n s V,
@@ -164,7 +164,7 @@ theorem smul_globalRestrict_one (U : Y.Opens) (t : Γ(Scheme.unitModule Y, U)) :
 /-- Abbreviation for the morphism `R^n f_* F ⟶ R^n f_*(F ⊗ f^* 𝒪_Y)` whose sections the value of
 the canonical map at the structure sheaf is. -/
 abbrev unitValueMap : topDirectImage f F n ⟶ topDirectImageTensor f F (Scheme.unitModule Y) n :=
-  ((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).map
+  ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).map
     (tensorGlobalSection F ((Scheme.Modules.pullback f).obj (Scheme.unitModule Y))
       (unitGlobalSection f (Scheme.unitModule Y) (1 : ↑(Y.presheaf.obj (op ⊤)))))
 

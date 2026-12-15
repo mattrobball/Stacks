@@ -20,6 +20,7 @@ coboundary of `ι₀⁻¹ d`; faithful flatness then brings the conclusion back 
 * `TensorProduct.mem_range_of_lTensor_square`: the descent step.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -56,3 +57,4 @@ theorem mem_range_of_lTensor_square (φ : M₀ →ₗ[C] M₁) (ψ : M₁ →ₗ
 end TensorProduct
 
 end
+end Stacks

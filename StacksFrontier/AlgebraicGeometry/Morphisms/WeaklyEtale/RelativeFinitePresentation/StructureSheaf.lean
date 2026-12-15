@@ -30,8 +30,9 @@ finite presentation is `AlgebraicGeometry.IsFinitelyPresentedRelative`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,17 +56,17 @@ private theorem algebra_finitePresentation_iff_self_relative
     exact Algebra.FinitePresentation.of_surjective (f := α) hα hker
 
 private theorem appLE_finitePresentation_iff_unit_relative
-    {X S : Scheme.{u}} {M : X.Modules}
+    {X S : AlgebraicGeometry.Scheme.{u}} {M : X.Modules}
     (hM : M = SheafOfModules.unit X.ringCatSheaf)
     (f : X ⟶ S) (V : S.Opens) (U : X.Opens)
-    (hUV : U ≤ f ⁻¹ᵁ V) [IsAffine V] [IsAffine U] :
+    (hUV : U ≤ f ⁻¹ᵁ V) [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine U] :
     (f.appLE V U hUV).hom.FinitePresentation ↔
       (letI : Algebra (S.presheaf.obj (Opposite.op V))
           (X.presheaf.obj (Opposite.op U)) :=
           (f.appLE V U hUV).hom.toAlgebra
        Module.FinitePresentationRel (S.presheaf.obj (Opposite.op V))
          (X.presheaf.obj (Opposite.op U))
-         ((Scheme.Modules.presheaf M).obj (Opposite.op U))) := by
+         ((AlgebraicGeometry.Scheme.Modules.presheaf M).obj (Opposite.op U))) := by
   subst M
   let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
   change RingHom.FinitePresentation (algebraMap Γ(S, V) Γ(X, U)) ↔
@@ -77,12 +78,12 @@ private theorem appLE_finitePresentation_iff_unit_relative
 presentation if and only if its structure sheaf is finitely presented relative to the base. -/
 @[stacks 09T8 "morphism_iff_structure_sheaf_relative"]
 theorem locallyOfFinitePresentation_iff_structureSheaf_finitelyPresentedRelative
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] :
-    LocallyOfFinitePresentation f ↔
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.LocallyOfFinitePresentation f ↔
       IsFinitelyPresentedRelative f (SheafOfModules.unit X.ringCatSheaf) := by
   constructor
   · intro hf
-    refine ⟨S.affineOpens, fun V => V.val, iSup_affineOpens_eq_top S, fun V => V.property,
+    refine ⟨S.affineOpens, fun V => V.val, AlgebraicGeometry.iSup_affineOpens_eq_top S, fun V => V.property,
         fun V => ?_⟩
     let I : Type u := {U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V.val}
     let U : I → X.Opens := fun i => i.val.val
@@ -92,12 +93,12 @@ theorem locallyOfFinitePresentation_iff_structureSheaf_finitelyPresentedRelative
       exact le_iSup U ⟨⟨W, hW⟩, hWle⟩ hxW
     refine ⟨I, U, hU, fun i => i.val.property, fun i => ?_⟩
     let : Algebra Γ(S, V.val) Γ(X, U i) := (f.appLE V.val (U i) i.property).hom.toAlgebra
-    have : IsAffine V.val := V.property
-    have : IsAffine (U i) := i.val.property
+    have : AlgebraicGeometry.IsAffine V.val := V.property
+    have : AlgebraicGeometry.IsAffine (U i) := i.val.property
     exact (appLE_finitePresentation_iff_unit_relative rfl f V.val (U i) i.property).mp
       (hf.finitePresentation_appLE V.property i.val.property i.property)
   · rintro ⟨J, V, hV, hVa, hU⟩
-    apply (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFinitePresentation)
+    apply (AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
       (Q := RingHom.FinitePresentation)
       (RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
         RingHom.finitePresentation_holdsForLocalizationAway).left).2
@@ -106,9 +107,10 @@ theorem locallyOfFinitePresentation_iff_structureSheaf_finitelyPresentedRelative
     obtain ⟨I, U, hUeq, hUa, hRel⟩ := hU j
     obtain ⟨i, hi⟩ : ∃ i, x ∈ U i := by simpa using (show x ∈ ⨆ i, U i by rwa [hUeq])
     have e : U i ≤ f ⁻¹ᵁ V j := (le_iSup U i).trans hUeq.le
-    have : IsAffine (V j) := hVa j
-    have : IsAffine (U i) := hUa i
+    have : AlgebraicGeometry.IsAffine (V j) := hVa j
+    have : AlgebraicGeometry.IsAffine (U i) := hUa i
     exact ⟨⟨V j, hVa j⟩, ⟨U i, hUa i⟩, hi, e,
       (appLE_finitePresentation_iff_unit_relative rfl f (V j) (U i) e).mpr (hRel i)⟩
 
 end AlgebraicGeometry
+end Stacks

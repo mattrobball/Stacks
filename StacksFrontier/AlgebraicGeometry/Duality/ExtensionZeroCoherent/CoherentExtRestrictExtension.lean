@@ -72,20 +72,20 @@ This is [Stacks, Tag 01PI] on a Noetherian scheme, where its quasi-compactness a
 quasi-separatedness hypotheses are automatic and finite presentation is coherence. It is the
 step of the surjectivity chase of [Stacks, Tag 0G2H] at which the effacement produced on `U`
 returns to `X`. -/
-public theorem exists_isCoherent_extension_epi_restrict [IsNoetherian X] (U : X.Opens)
-    (F : X.Modules) [F.IsCoherent] (H : U.toScheme.Modules) [H.IsCoherent]
+public theorem exists_isCoherent_extension_epi_restrict [AlgebraicGeometry.IsNoetherian X] (U : X.Opens)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (H : U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent H)]
     (φ : H ⟶ (Scheme.Modules.restrictFunctor U.ι).obj F) (hφ : Epi φ) :
-    ∃ (E : X.Modules) (_ : E.IsCoherent) (ψ : E ⟶ F)
+    ∃ (E : X.Modules) (_ : (Root.SheafOfModules.IsCoherent E)) (ψ : E ⟶ F)
       (e : (Scheme.Modules.restrictFunctor U.ι).obj E ≅ H),
       e.hom ≫ φ = (Scheme.Modules.restrictFunctor U.ι).map ψ ∧
         Epi ((Scheme.Modules.restrictFunctor U.ι).map ψ) := by
   have := hφ
   have : QuasiSeparatedSpace X := NoetherianSpace.to_quasiSeparatedSpace
   have hU : IsCompact U.carrier := NoetherianSpace.isCompact _
-  have : F.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F
+  have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : H.IsFinitePresentation :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isFinitePresentation_of_isCoherent' H
-  obtain ⟨E, hE, ψ, e, he⟩ := exists_finitePresentation_extension_of_hom F U hU H φ
+  obtain ⟨E, hE, ψ, e, he⟩ := AlgebraicGeometry.exists_finitePresentation_extension_of_hom F U hU H φ
   refine ⟨E, Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation E hE,
     ψ, e, he, ?_⟩
   rw [← he]
@@ -103,17 +103,17 @@ is [Stacks, Tag 01Y9] read on submodules of `𝓕`: the effacement produced on `
 to `X`, where it is surjective only after `𝓕` is replaced by a deep enough member of its
 ideal-power filtration. -/
 public theorem exists_isCoherent_extension_idealPowerMultiple_le_imageSubmodule
-    [IsNoetherian X] (I : X.IdealSheafData) (U : X.Opens) (hU : U = I.support.compl)
-    (F : X.Modules) [F.IsCoherent] (H : U.toScheme.Modules) [H.IsCoherent]
+    [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (U : X.Opens) (hU : U = I.support.compl)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (H : U.toScheme.Modules) [(Root.SheafOfModules.IsCoherent H)]
     (φ : H ⟶ (Scheme.Modules.restrictFunctor U.ι).obj F) (hφ : Epi φ) :
-    ∃ (E : X.Modules) (_ : E.IsCoherent) (ψ : E ⟶ F)
+    ∃ (E : X.Modules) (_ : (Root.SheafOfModules.IsCoherent E)) (ψ : E ⟶ F)
       (e : (Scheme.Modules.restrictFunctor U.ι).obj E ≅ H) (m : ℕ),
       e.hom ≫ φ = (Scheme.Modules.restrictFunctor U.ι).map ψ ∧
         Stacks.Algebraization.idealPowerMultiple I m F ≤
-          _root_.AlgebraicGeometry.imageSubmodule ψ := by
+          AlgebraicGeometry.imageSubmodule ψ := by
   obtain ⟨E, hE, ψ, e, he, hepi⟩ := exists_isCoherent_extension_epi_restrict U F H φ hφ
   have := hE
-  have : E.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent E
+  have : E.IsQuasicoherent := isQuasicoherent_of_isCoherent E
   obtain ⟨m, hm⟩ :=
     Stacks.AlgebraicGeometry.IdealPowerColimit.exists_idealPowerMultiple_le_imageSubmodule
       I U hU ψ hepi

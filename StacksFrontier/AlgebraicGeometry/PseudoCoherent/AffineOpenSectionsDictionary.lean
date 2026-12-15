@@ -92,15 +92,17 @@ Stacks 09VA, and the bare attributes for all three sit on their own statements.
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 08E7 across an isomorphism with a spectrum.**  Let `k : Spec R ⟶ Y` be an
 isomorphism of schemes and let `K` be an object of `D(R)`.  Then `k_*(K^~)` is pseudo-coherent on
@@ -110,14 +112,14 @@ Pushforward along an isomorphism neither creates nor destroys pseudo-coherence
 (`AlgebraicGeometry.Scheme.Modules.isPseudoCoherent_pushforward_isIso_iff`, Stacks 09VA at an
 isomorphism), and on `Spec R` the condition on `K^~` is Stacks 08E7,
 `AlgebraicGeometry.RingedSpace.isPseudoCoherent_derivedTilde_iff`. -/
-public theorem isPseudoCoherent_pushforwardTilde_iff {Y : Scheme.{u}} {R : CommRingCat.{u}}
-    (k : Spec R ⟶ Y) [IsIso k] (K : DerivedCategory (ModuleCat.{u} R)) :
+public theorem isPseudoCoherent_pushforwardTilde_iff {Y : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (k : AlgebraicGeometry.Spec R ⟶ Y) [IsIso k] (K : DerivedCategory (ModuleCat.{u} R)) :
     RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
-        ((Scheme.Modules.pushforward k).mapDerivedCategory.obj
-          ((tilde.functor R).mapDerivedCategory.obj K)) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pushforward k).mapDerivedCategory.obj
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K)) ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherent K :=
   (Scheme.Modules.isPseudoCoherent_pushforward_isIso_iff k
-      ((tilde.functor R).mapDerivedCategory.obj K)).trans
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K)).trans
     (RingedSpace.isPseudoCoherent_derivedTilde_iff R K)
 
 /-- **Stacks 08E7 at an affine open.**  Let `E` be an object of the derived category of
@@ -127,12 +129,12 @@ of `X`.  Then `E|_U` is pseudo-coherent on the ringed space `U` if and only if t
 
 See "How it is proved" in the module documentation for the inputs; the only
 quasi-coherence used is the hypothesis `hE`, which is what Stacks 06Z0 consumes. -/
-public theorem isPseudoCoherent_restrictFunctor_iff_derivedSectionsUnbounded {X : Scheme.{u}}
+public theorem isPseudoCoherent_restrictFunctor_iff_derivedSectionsUnbounded {X : AlgebraicGeometry.Scheme.{u}}
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     RingedSpace.IsPseudoCoherent (X := U.toScheme.toRingedSpace)
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) ↔
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedSectionsUnbounded X U).obj E) := by
   obtain ⟨K, ⟨hEK⟩, ⟨hKΓ⟩⟩ := affineDerivedSectionsPresentation E hE U hU
   refine Iff.trans
@@ -145,3 +147,4 @@ public theorem isPseudoCoherent_restrictFunctor_iff_derivedSectionsUnbounded {X 
 end AlgebraicGeometry
 
 end
+end Stacks

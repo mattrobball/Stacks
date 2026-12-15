@@ -78,9 +78,9 @@ namespace SmoothProjective
 `d` over `k`: it is irreducible, so its structure morphism, being smooth, has pure relative
 dimension, which is then the dimension of the space. -/
 theorem relativeDimension_hom (X : (SmoothProjective k).FullSubcategory) {d : ℕ}
-    (hd : topologicalKrullDim X.obj.left = (d : WithBot ℕ∞)) : RelativeDimension X.obj.hom d := by
-  obtain ⟨d', hd'⟩ := exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom
-  have h := topologicalKrullDim_eq_of_relativeDimension X.obj.hom hd'
+    (hd : topologicalKrullDim X.obj.left = (d : WithBot ℕ∞)) : AlgebraicGeometry.RelativeDimension X.obj.hom d := by
+  obtain ⟨d', hd'⟩ := AlgebraicGeometry.exists_relativeDimension_of_smooth_of_preconnectedSpace X.obj.hom
+  have h := AlgebraicGeometry.topologicalKrullDim_eq_of_relativeDimension X.obj.hom hd'
   rw [hd] at h
   obtain rfl : d = d' := by exact_mod_cast h
   exact hd'
@@ -185,8 +185,8 @@ theorem gysin_pushforward_point {dZ dX dY dP : ℕ}
     inferInstanceAs (IsClosedImmersion (fibreSection hP x).hom.left)
   have : Flat p.hom.left := MorphismProperty.of_isPullback hP.flip inferInstance
   have : LocallyOfFiniteType p.hom.left := MorphismProperty.of_isPullback hP.flip inferInstance
-  have hrel : RelativeDimension p.hom.left dY :=
-    RelativeDimension.of_isPullback hP.flip hY.relativeDimension
+  have hrel : AlgebraicGeometry.RelativeDimension p.hom.left dY :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback hP.flip hY.relativeDimension
   rw [chowCycleData_gysin, chowCycleData_pushforward, chowCycleData_pushforward,
     chowCycleData_fundamental, chowCycleData_fundamental,
     equidimensionalPushforward_fundamentalClass _ hpt hX,

@@ -50,19 +50,21 @@ inverse image of `E` under `φ⁻¹ ∘ pr₁`.
 * [Stacks Project, Tag 041Z](https://stacks.math.columbia.edu/tag/041Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-- **The two comparison legs agree on the image of an invariant open.**  For a flat morphism `f`
 of affine schemes and a descent datum `D` relative to `f` whose scheme is ind-quasi-affine over
@@ -75,20 +77,20 @@ image of `W` under the canonical embedding of
 This is the obligation `hlegs` of
 `AlgebraicGeometry.DescentDatum.isEffective_of_legs_of_restrictOpen` and, character for
 character, of `AlgebraicGeometry.IsAlgebraicSpace.isSheaf_fpqc_of_legs_of_restrictOpen`. -/
-theorem preimage_specMap_legs_subsetΓSpecImage [IsAffine S] [IsAffine X] [Flat f]
+theorem preimage_specMap_legs_subsetΓSpecImage [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f]
     [IsIndQuasiAffineHom D.over.hom]
     (E : Set D.over.left) {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
     (hU : ∀ i, IsCompact (U i : Set D.over.left))
     (hE : E = ⋂ i, (U i : Set D.over.left)) (hEinv : D.IsTransitionInvariantSet E)
     (W : D.over.left.Opens) (hWinv : D.IsTransitionInvariant W)
     (hWE : (W : Set D.over.left) ⊆ E) :
-    (Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
+    (AlgebraicGeometry.Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
           (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) (Set.Subset.refl _) ≫
         (D.transitionSectionsIso E
           (D.subset_preimage_transitionPullbackIso_hom_of_invariantSet E hEinv)
           (D.subset_preimage_transitionPullbackIso_inv_of_invariantSet E hEinv)).hom)).base ⁻¹'
         subsetΓSpecImage D.over.left E (W : Set D.over.left) =
-      (Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
+      (AlgebraicGeometry.Spec.map (Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
           (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _))).base ⁻¹'
         subsetΓSpecImage D.over.left E (W : Set D.over.left) := by
   have hV : IsIndQuasiAffine D.over.left := isIndQuasiAffine_of_isIndQuasiAffineHom_hom D.over
@@ -101,12 +103,12 @@ theorem preimage_specMap_legs_subsetΓSpecImage [IsAffine S] [IsAffine X] [Flat 
       ⇑(D.transitionPullbackIso.inv ≫ pullback.fst (D.over.hom ≫ f) f) ⁻¹' E := by
     refine Set.Subset.antisymm hq fun z hz ↦ ?_
     have hzz : D.transitionPullbackIso.hom (D.transitionPullbackIso.inv z) = z :=
-      (Scheme.homeoOfIso D.transitionPullbackIso).apply_symm_apply z
+      (AlgebraicGeometry.Scheme.homeoOfIso D.transitionPullbackIso).apply_symm_apply z
     have hmem : (pullback.snd f (D.over.hom ≫ f))
         (D.transitionPullbackIso.hom (D.transitionPullbackIso.inv z)) ∈ E := h₁ hz
     rw [hzz] at hmem
     exact hmem
-  have hpre : ∀ {P : Scheme.{u}} (q : P ⟶ D.over.left),
+  have hpre : ∀ {P : AlgebraicGeometry.Scheme.{u}} (q : P ⟶ D.over.left),
       ⇑q ⁻¹' E = ⋂ i, ((q ⁻¹ᵁ U i : P.Opens) : Set P) := by
     intro P q
     rw [hE, Set.preimage_iInter]
@@ -141,7 +143,7 @@ theorem preimage_specMap_legs_subsetΓSpecImage [IsAffine S] [IsAffine X] [Flat 
     refine Set.Subset.antisymm (fun z hz ↦ ?_)
       fun z hz ↦ D.mem_of_isTransitionInvariant' W hWinv z hz
     have hzz : D.transitionPullbackIso.hom (D.transitionPullbackIso.inv z) = z :=
-      (Scheme.homeoOfIso D.transitionPullbackIso).apply_symm_apply z
+      (AlgebraicGeometry.Scheme.homeoOfIso D.transitionPullbackIso).apply_symm_apply z
     have hw : (pullback.snd f (D.over.hom ≫ f))
         (D.transitionPullbackIso.hom (D.transitionPullbackIso.inv z)) ∈ W :=
       D.mem_of_isTransitionInvariant W hWinv (D.transitionPullbackIso.inv z) hz
@@ -156,3 +158,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

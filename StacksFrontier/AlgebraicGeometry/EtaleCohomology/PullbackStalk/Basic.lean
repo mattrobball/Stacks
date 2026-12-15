@@ -42,13 +42,15 @@ with the invariance of the elements-colimit under an isomorphism of fibre functo
 * [Stacks Project, Tag 03Q1](https://stacks.math.columbia.edu/tag/03Q1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology
 
 universe u v w r
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology.Point
 
 open Opposite
 
@@ -67,8 +69,8 @@ public def toSheafFiber (Φ : Point.{w} J) (F : Sheaf J A) (X : C) (x : Φ.fiber
 @[reassoc]
 public lemma toSheafFiber_naturality (Φ : Point.{w} J) {F G : Sheaf J A} (φ : F ⟶ G)
     (X : C) (x : Φ.fiber.obj X) :
-    Φ.toSheafFiber F X x ≫ Φ.sheafFiber.map φ =
-      φ.hom.app (op X) ≫ Φ.toSheafFiber G X x :=
+    (CategoryTheory.GrothendieckTopology.Point.toSheafFiber Φ F X x) ≫ Φ.sheafFiber.map φ =
+      φ.hom.app (op X) ≫ (CategoryTheory.GrothendieckTopology.Point.toSheafFiber Φ G X x) :=
   Φ.toPresheafFiber_naturality φ.hom X x
 
 end
@@ -81,7 +83,7 @@ variable {C : Type*} [Category* C] {J : GrothendieckTopology C}
 /-- On a skyscraper sheaf, the canonical map into the stalk followed by the counit of the
 skyscraper adjunction is the projection to the factor indexed by `x`. -/
 public lemma toSheafFiber_skyscraper (Φ : Point.{w} J) (M : A) (X : C) (x : Φ.fiber.obj X) :
-    Φ.toSheafFiber (Φ.skyscraperSheafFunctor.obj M) X x ≫
+    (CategoryTheory.GrothendieckTopology.Point.toSheafFiber Φ (Φ.skyscraperSheafFunctor.obj M) X x) ≫
       Φ.skyscraperSheafAdjunction.counit.app M = Pi.π _ x := by
   rw [← Adjunction.homEquiv_symm_id]
   simp only [Point.skyscraperSheafAdjunction, Functor.FullyFaithful.homEquiv, toSheafFiber,
@@ -93,7 +95,7 @@ public lemma toSheafFiber_skyscraper (Φ : Point.{w} J) (M : A) (X : C) (x : Φ.
 `x`, is the canonical map into the stalk at `x`. -/
 public lemma unit_app_app_π (Φ : Point.{w} J) (F : Sheaf J A) (X : C) (x : Φ.fiber.obj X) :
     (Φ.skyscraperSheafAdjunction.unit.app F).hom.app (op X) ≫ Pi.π _ x =
-      Φ.toSheafFiber F X x := by
+      (CategoryTheory.GrothendieckTopology.Point.toSheafFiber Φ F X x) := by
   rw [← Adjunction.homEquiv_id]
   simp only [Point.skyscraperSheafAdjunction, Functor.FullyFaithful.homEquiv, toSheafFiber,
     Adjunction.mkOfHomEquiv_homEquiv, Functor.id_obj, Functor.comp_obj, Functor.op_obj]
@@ -117,9 +119,9 @@ sections over `V` into the stalk at the comap point, followed by the identificat
 adjunction unit followed by the map into the stalk of the inverse image. -/
 public lemma toSheafFiber_sheafFiberComapIso_hom (F : Sheaf J A) (V : C)
     (x : (q.comap u hu).fiber.obj V) :
-    (q.comap u hu).toSheafFiber F V x ≫ (q.sheafFiberComapIso u hu A).hom.app F =
+    (CategoryTheory.GrothendieckTopology.Point.toSheafFiber (q.comap u hu) F V x) ≫ (q.sheafFiberComapIso u hu A).hom.app F =
       ((u.sheafAdjunctionContinuous A J K).unit.app F).hom.app (op V) ≫
-        q.toSheafFiber ((u.sheafPullback A J K).obj F) (u.obj V) x := by
+        (CategoryTheory.GrothendieckTopology.Point.toSheafFiber q ((u.sheafPullback A J K).obj F) (u.obj V) x) := by
   rw [Point.sheafFiberComapIso_hom_app]
   simp only [toSheafFiber_naturality_assoc]
   rw [toSheafFiber_skyscraper]
@@ -134,6 +136,7 @@ public lemma toSheafFiber_sheafFiberComapIso_hom (F : Sheaf J A) (V : C)
 end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pull a section over `V` back to an étale neighborhood `U` mapping to the base change
 of `V`. -/
@@ -171,7 +174,7 @@ public def smallEtalePullbackStalkIso (B : BigEtaleSite.{u})
   let p := geometricPointSitePoint B S.obj S.property (x.map (B.inclusion.map f))
   let q := geometricPointSitePoint B T.obj T.property x
   haveI : PreservesLimitsOfShape (Discrete PEmpty.{1}) u :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal u
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal u
       (SmallEtale.finalIsTerminal B S.obj S.property)
       ((SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj u)
   letI : HasFiniteLimits (SmallEtale B S.obj S.property) :=
@@ -182,7 +185,7 @@ public def smallEtalePullbackStalkIso (B : BigEtaleSite.{u})
   let eFiber : geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)) ≅
       u ⋙ geometricPointFiber B T.obj T.property x :=
     geometricPointFiberBaseChangeIso B f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso
     (C := SmallEtale B S.obj S.property)
     (P := geometricPointFiber B S.obj S.property (x.map (B.inclusion.map f)))
     (Q := u ⋙ geometricPointFiber B T.obj T.property x) eFiber
@@ -201,7 +204,7 @@ public def smallEtalePullbackStalkIso (B : BigEtaleSite.{u})
   letI : HasColimitsOfShape
       (u ⋙ geometricPointFiber B T.obj T.property x).Elementsᵒᵖ (Type (u + 1)) :=
     hasColimitsOfShape_of_finallySmall _ _
-  let eStalk := CategoryOfElements.sheafColimIsoOfNatIso J eFiber
+  let eStalk := CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIso J eFiber
   let eComap := q.sheafFiberComapIso u hcover (Type (u + 1))
   change (u.sheafPullback (Type (u + 1)) J K ⋙ q.sheafFiber) ≅ p.sheafFiber
   exact eComap.symm ≪≫ eStalk.symm
@@ -238,7 +241,7 @@ public theorem smallEtalePullbackStalkIso_germ (B : BigEtaleSite.{u})
   have : RepresentablyFlat u := representablyFlat_smallEtaleBaseChange B f
   let hcover : CoverPreserving J K u := CoverPreserving.of_isContinuous u J K
   let eFiber : p.fiber ≅ u ⋙ q.fiber := geometricPointFiberBaseChangeIso B f x
-  let eElements := CategoryOfElements.equivalenceOfNatIso eFiber
+  let eElements := CategoryTheory.CategoryOfElements.equivalenceOfNatIso eFiber
   have : InitiallySmall.{u} (u ⋙ q.fiber).Elements := by
     have hModel : Functor.Initial (fromInitialModel.{u} p.fiber.Elements) := inferInstance
     have hEquiv : eElements.functor.IsEquivalence := eElements.isEquivalence_functor
@@ -249,7 +252,7 @@ public theorem smallEtalePullbackStalkIso_germ (B : BigEtaleSite.{u})
   have : HasColimitsOfShape (u ⋙ q.fiber).Elementsᵒᵖ (Type (u + 1)) :=
     hasColimitsOfShape_of_finallySmall _ _
   let eComap := q.sheafFiberComapIso u hcover (Type (u + 1))
-  let eStalk := CategoryOfElements.sheafColimIsoOfNatIso J eFiber
+  let eStalk := CategoryTheory.CategoryOfElements.sheafColimIsoOfNatIso J eFiber
   change ((eComap.symm ≪≫ eStalk.symm).hom.app F)
       (colimit.ι ((Functor.Elements.π q.fiber).op ⋙
         ((u.sheafPullback (Type (u + 1)) J K).obj F).obj)
@@ -269,8 +272,8 @@ public theorem smallEtalePullbackStalkIso_germ (B : BigEtaleSite.{u})
   let G := (u.sheafPullback (Type (u + 1)) J K).obj F
   let η := ((u.sheafAdjunctionContinuous (Type (u + 1)) J K).unit.app F).hom.app
     (Opposite.op V.obj)
-  have hstalk := CategoryOfElements.ι_sheafColimIsoOfNatIso_hom J eFiber F V
-  have hcomap := Point.toSheafFiber_sheafFiberComapIso_hom q u hcover F V.obj
+  have hstalk := CategoryTheory.CategoryOfElements.ι_sheafColimIsoOfNatIso_hom J eFiber F V
+  have hcomap := CategoryTheory.GrothendieckTopology.Point.toSheafFiber_sheafFiberComapIso_hom q u hcover F V.obj
     (eFiber.hom.app V.obj V.val)
   have hw := q.toPresheafFiber_w a U.val G.obj
   rw [hpoint] at hw
@@ -323,3 +326,4 @@ public theorem preservesFilteredColimitsOfSize_forget_moduleCatMax (Λ : Type r)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,7 +50,7 @@ variable (Λ : Type) [Ring Λ] {S X : Scheme.{u}} (f : X ⟶ S)
 def etaleModuleDerivedDirectImagePlusIso :
     etaleModuleDerivedDirectImage.{u, 0} Λ f ⋙ DerivedCategory.Plus.ι ≅
       DerivedCategory.Plus.ι ⋙ etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ f :=
-  Functor.boundedDerivedIso (etaleModuleDirectImage.{u, 0} Λ f)
+  CategoryTheory.Functor.boundedDerivedIso (etaleModuleDirectImage.{u, 0} Λ f)
     (etaleModuleDerivedDirectImageUnbounded.{u, 0} Λ f)
     (etaleModuleDerivedDirectImageUnboundedUnitH.{u, 0} Λ f)
     (fun K => Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian _ K)

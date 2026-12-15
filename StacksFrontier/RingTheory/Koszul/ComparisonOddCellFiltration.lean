@@ -75,10 +75,11 @@ two sides are the same and therefore cancel without being mentioned.
   acyclic modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped ExteriorAlgebra
+open _root_.CategoryTheory
+open scoped _root_.ExteriorAlgebra
 
 universe u
 
@@ -332,3 +333,4 @@ theorem leftOrthogonal_acyclic_shift_comparisonOddRestrictedModule (f : R) (N t 
 end Koszul
 
 end
+end Stacks

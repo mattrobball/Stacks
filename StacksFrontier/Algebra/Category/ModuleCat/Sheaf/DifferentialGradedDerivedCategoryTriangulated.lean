@@ -45,13 +45,15 @@ Pre-triangulatedness itself is data, not a proposition, so it is not stated as a
 * [Stacks Project, Tag 0FT3](https://stacks.math.columbia.edu/tag/0FT3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -103,3 +105,4 @@ add_to_sga "4½ Etat_0 Problem2" "exactness of Q, partial"
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

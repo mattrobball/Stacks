@@ -362,7 +362,7 @@ private noncomputable def presentationMatrix {M : _root_.SheafOfModules.{w} R}
     P.relations.I → P.generators.I →
       (_root_.SheafOfModules.unit R ⟶ _root_.SheafOfModules.unit R) :=
   fun j i ↦ ((kernel P.generators.π).unitHomEquiv.symm (P.relations.s j) ≫
-    kernel.ι P.generators.π) ≫ _root_.SheafOfModules.freeProjection (R := R) i
+    kernel.ι P.generators.π) ≫ freeProjection (R := R) i
 
 /-- The relation map of a finite presentation is the morphism given by its matrix. -/
 private lemma presentation_relations_eq_freeMatrix {M : _root_.SheafOfModules.{w} R}
@@ -377,7 +377,7 @@ private lemma presentation_relations_eq_freeMatrix {M : _root_.SheafOfModules.{w
       simp [_root_.SheafOfModules.GeneratingSections.π]
     _ = _ := by
       simpa [presentationMatrix] using
-        _root_.SheafOfModules.eq_sum_comp_freeProjection_comp_ιFree (R := R)
+        eq_sum_comp_freeProjection_comp_ιFree (R := R)
           ((_root_.SheafOfModules.unitHomEquiv (kernel P.generators.π)).symm
             (P.relations.s j) ≫ kernel.ι P.generators.π)
 

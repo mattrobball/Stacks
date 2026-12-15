@@ -125,9 +125,10 @@ elaborating in reasonable time.
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -280,7 +281,7 @@ def solutionClassToExtensionClass {t : S ⟶ S'} (ht : IsFirstOrderThickening t)
     {G : SheafOfModules.{u} (structureSheafRing X)}
     (c : (modulePullback f).obj (baseIdealOnReduction t) ⟶ G)
     (r : Setoid (ExtensionOverBase f t G)) :
-    Quotient (solutionSetoid ht c r) → Quotient r :=
+    _root_.Quotient (solutionSetoid ht c r) → _root_.Quotient r :=
   Quotient.lift (fun Q => Quotient.mk r (toExtensionOverBase Q)) fun _ _ h => Quotient.sound h
 
 /-- A class of extensions of `f^{-1}𝒪_{S'}`-algebras is a class of solutions of **Stacks 08U7**
@@ -290,7 +291,7 @@ when some extension in it underlies a solution — equivalently, by `toExtension
 def ExtensionOverBase.IsSolutionClass {t : S ⟶ S'} (ht : IsFirstOrderThickening t) {f : X ⟶ S}
     {G : SheafOfModules.{u} (structureSheafRing X)}
     (c : (modulePullback f).obj (baseIdealOnReduction t) ⟶ G)
-    (r : Setoid (ExtensionOverBase f t G)) (p : Quotient r) : Prop :=
+    (r : Setoid (ExtensionOverBase f t G)) (p : _root_.Quotient r) : Prop :=
   ∃ Q : DeformationSolution t ht f G c, Quotient.mk r (toExtensionOverBase Q) = p
 
 section Main
@@ -299,7 +300,7 @@ variable {t : S ⟶ S'} (ht : IsFirstOrderThickening t) {f : X ⟶ S}
   {G : SheafOfModules.{u} (structureSheafRing X)}
   (c : (modulePullback f).obj (baseIdealOnReduction t) ⟶ G)
   {T₁ T₂ : Type*} (rho : T₁ → T₂) (eps : T₂)
-  (r : Setoid (ExtensionOverBase f t G)) (E : Quotient r ≃ T₁)
+  (r : Setoid (ExtensionOverBase f t G)) (E : _root_.Quotient r ≃ T₁)
 
 /-- When the carried relation `r` is the library's geometric isomorphism relation on
 square-zero extensions of `f^{-1}𝒪_{S'}`-algebras, the relation on solutions whose classes are
@@ -314,7 +315,7 @@ theorem solutionSetoid_iff_isomorphic
 /-- The class of a solution of **Stacks 08U7**: the class of its underlying extension of
 `f^{-1}𝒪_{S'}`-algebras, read through `E`.  At `T₁ = Ext¹_{𝒪_X}(NL_{X/S'}, 𝒢)` and `E` the
 bijection of **Stacks 0GPZ** this is the class `ζ` of the source. -/
-def solutionClassToExtClass : Quotient (solutionSetoid ht c r) → T₁ :=
+def solutionClassToExtClass : _root_.Quotient (solutionSetoid ht c r) → T₁ :=
   fun s => E (solutionClassToExtensionClass ht c r s)
 
 /-- The class of the solution `Q` is the image under `E` of the class of its underlying
@@ -349,8 +350,8 @@ criterion of **Stacks 0GQ1** this is the bijection of **Stacks 0GQ3**.  That spe
 `solutionsEquivDerivedExtFibre`, and it is where the tag sits; the attribute stays off this
 declaration because here `hcrit` is a hypothesis.  See the note at the top of this file. -/
 def solutionsEquivExtFibre
-    (hcrit : ∀ p : Quotient r, ExtensionOverBase.IsSolutionClass ht c r p ↔ rho (E p) = eps) :
-    Quotient (solutionSetoid ht c r) ≃ { z : T₁ // rho z = eps } :=
+    (hcrit : ∀ p : _root_.Quotient r, ExtensionOverBase.IsSolutionClass ht c r p ↔ rho (E p) = eps) :
+    _root_.Quotient (solutionSetoid ht c r) ≃ { z : T₁ // rho z = eps } :=
   Equiv.ofBijective
     (fun s => ⟨solutionClassToExtClass ht c r E s, by
       obtain ⟨Q, rfl⟩ := Quotient.exists_rep s
@@ -367,8 +368,8 @@ def solutionsEquivExtFibre
 
 /-- The bijection is the constructed map, not an arbitrary one. -/
 theorem solutionsEquivExtFibre_apply
-    (hcrit : ∀ p : Quotient r, ExtensionOverBase.IsSolutionClass ht c r p ↔ rho (E p) = eps)
-    (s : Quotient (solutionSetoid ht c r)) :
+    (hcrit : ∀ p : _root_.Quotient r, ExtensionOverBase.IsSolutionClass ht c r p ↔ rho (E p) = eps)
+    (s : _root_.Quotient (solutionSetoid ht c r)) :
     (solutionsEquivExtFibre ht c rho eps r E hcrit s).val =
       solutionClassToExtClass ht c r E s :=
   rfl
@@ -376,7 +377,7 @@ theorem solutionsEquivExtFibre_apply
 /-- The target subtype is nonempty as soon as a solution exists.  This is the source's own
 hypothesis in **Stacks 08UC**, and it says the bijection is not a bijection of empty sets. -/
 theorem nonempty_extFibre_of_nonempty
-    (hcrit : ∀ p : Quotient r, ExtensionOverBase.IsSolutionClass ht c r p ↔ rho (E p) = eps)
+    (hcrit : ∀ p : _root_.Quotient r, ExtensionOverBase.IsSolutionClass ht c r p ↔ rho (E p) = eps)
     (hne : Nonempty (DeformationSolution t ht f G c)) :
     Nonempty { z : T₁ // rho z = eps } :=
   hne.map fun Q =>
@@ -387,3 +388,4 @@ end Main
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

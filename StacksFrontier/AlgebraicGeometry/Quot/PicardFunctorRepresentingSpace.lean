@@ -39,15 +39,17 @@ and through Stacks 0DNJ.
 * [Stacks Project, Tag 0DMD](https://stacks.math.columbia.edu/tag/0DMD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PicardSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {s : PicardSituation B S hS}
   {H : AlgebraicSpaces B S hS} {p : H ⟶ s.base}
 
 /-- Let `f : X ⟶ B` be a flat, proper morphism of finite presentation of algebraic spaces, and
@@ -87,3 +89,4 @@ theorem isSeparated_of_represents_picardFunctor_of_hasIntegralGeometricFibres
 end AlgebraicGeometry.Space.PicardSituation
 
 end
+end Stacks

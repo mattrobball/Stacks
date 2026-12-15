@@ -36,18 +36,20 @@ hypothesis the source offers.
 * [Stacks Project, Tag 0891](https://stacks.math.columbia.edu/tag/0891)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Ample (unitModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0F88**, the quasi-affine case: the source of a quasi-affine morphism onto a
 quasi-compact, quasi-separated scheme with the resolution property has the resolution property. -/
-theorem hasResolutionProperty_of_isQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem hasResolutionProperty_of_isQuasiAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IsQuasiAffineHom f] [CompactSpace Y] [QuasiSeparatedSpace Y] [HasResolutionProperty Y] :
     HasResolutionProperty X :=
   hasResolutionProperty_of_isRelativelyAmple f (unitModule X)
@@ -57,8 +59,8 @@ theorem hasResolutionProperty_of_isQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ 
 /-- **Stacks 0F88**. Let `f : X ⟶ Y` be an affine or quasi-affine morphism of schemes with `Y`
 quasi-compact and quasi-separated. If `Y` has the resolution property, so does `X`. -/
 @[stacks 0F88 "affine or quasi-affine f; the whole statement"]
-theorem hasResolutionProperty_of_isAffineHom_or_isQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : IsAffineHom f ∨ IsQuasiAffineHom f) [CompactSpace Y] [QuasiSeparatedSpace Y]
+theorem hasResolutionProperty_of_isAffineHom_or_isQuasiAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : AlgebraicGeometry.IsAffineHom f ∨ IsQuasiAffineHom f) [CompactSpace Y] [QuasiSeparatedSpace Y]
     [HasResolutionProperty Y] : HasResolutionProperty X :=
   have : IsQuasiAffineHom f :=
     hf.elim (fun h => @Stacks.QuasiAffineSource.isQuasiAffineHom_of_isAffineHom X Y f h) id
@@ -67,3 +69,4 @@ theorem hasResolutionProperty_of_isAffineHom_or_isQuasiAffineHom {X Y : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

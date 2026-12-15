@@ -87,7 +87,7 @@ open MonoidalCategory
 universe u
 
 namespace Stacks.AlgebraicGeometry.ProjectiveDeformation
-open SectionRingBaseChange PolarizedFamily PolarizedFamily.AdmissibleDeformation
+open SectionRingBaseChange PolarizedFamily _root_.Stacks.AlgebraicGeometry.PolarizedFamily PolarizedFamily.AdmissibleDeformation
 
 -- `CategoryTheory.catToReflQuiver` offers a second route from `Category` to `Quiver`; see
 -- `Stacks.AlgebraicGeometry.ProjectiveDeformation.TwistSections`.
@@ -106,7 +106,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 /-- The polarized family `(f, ℒ)` over a quasi-compact base, assembled from its hypotheses. -/
 abbrev PolarizedFamily.ofMorphism {S X : Scheme.{u}} (f : X ⟶ S) (L : X.Modules) [IsProper f]
     [Flat f] [Stacks.Ample.IsInvertibleModule X L] [CompactSpace S]
-    (hfp : _root_.AlgebraicGeometry.FinitePresentation f)
+    (hfp : FinitePresentation f)
     (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) : PolarizedFamily.{u} where
   X := X
   S := S
@@ -143,7 +143,7 @@ end PolarizedIsoOver
 an isomorphism `φ` of polarized families from `(P.f, P.L)` to `(g, ℳ)` over `S`, the trivial
 thickening `𝟙 S` together with the cartesian square of `φ` and the lifted polarization `ℳ`. -/
 abbrev PolarizedFamily.deformationOfIsoOver (P : PolarizedFamily.{u}) {Y : Scheme.{u}}
-    {g : Y ⟶ P.S} [IsProper g] [Flat g] (hfp : _root_.AlgebraicGeometry.FinitePresentation g)
+    {g : Y ⟶ P.S} [IsProper g] [Flat g] (hfp : FinitePresentation g)
     {M : Y.Modules} [Stacks.Ample.IsInvertibleModule Y M] (φ : PolarizedIsoOver P.f g P.L M) :
     P.AdmissibleDeformation where
   S' := P.S
@@ -167,9 +167,9 @@ abbrev PolarizedFamily.trivialDeformation (P : PolarizedFamily.{u}) : P.Admissib
 /-- **An isomorphism of polarized families over `S` as a morphism of deformations** from the
 trivial deformation of `P` to the deformation along it, over `𝟙 S`. -/
 abbrev PolarizedFamily.homOfIsoOver (P : PolarizedFamily.{u}) {Y : Scheme.{u}} {g : Y ⟶ P.S}
-    [IsProper g] [Flat g] (hfp : _root_.AlgebraicGeometry.FinitePresentation g) {M : Y.Modules}
+    [IsProper g] [Flat g] (hfp : FinitePresentation g) {M : Y.Modules}
     [Stacks.Ample.IsInvertibleModule Y M] (φ : PolarizedIsoOver P.f g P.L M) :
-    Hom P.trivialDeformation (P.deformationOfIsoOver hfp φ) where
+    AdmissibleDeformation.Hom P.trivialDeformation (P.deformationOfIsoOver hfp φ) where
   base := 𝟙 P.S
   total := φ.iso.hom
   isPullback := φ.isPullback
@@ -201,7 +201,7 @@ theorem bijective_sectionPull_of_isIso (n : ℤ) (W : Y.Opens) (V' : Y'.Opens)
   have h1 := bijective_pullbackUnit_of_isOpenImmersion q
     (tensorPower Y.toRingedSpace.presheaf (isSheafStructure Y.toRingedSpace) M n) W hW
   have h2 := bijective_iso_hom_app (pullbackIntPowIso q.toLRSHom.toShHom M n)
-    ((opensMap q.toLRSHom.toShHom).op.obj (op W))
+    ((Stacks.RingedSpaceModuleAdjunction.opensMap q.toLRSHom.toShHom).op.obj (op W))
   have h3 := bijective_map_homOfLE_of_eq (tensorPower Y'.toRingedSpace.presheaf
     (isSheafStructure Y'.toRingedSpace) ((pullbackFunctor q.toLRSHom.toShHom).obj M) n) h h'
   have h4 := bijective_iso_hom_app
@@ -330,7 +330,7 @@ section Family
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) (L : X.Modules) [IsProper f] [Flat f] [QuasiCompact f]
   [QuasiSeparated f] [Stacks.Ample.IsInvertibleModule X L] [CompactSpace S]
-  (hf : _root_.AlgebraicGeometry.FinitePresentation f)
+  (hf : FinitePresentation f)
   (hL : Stacks.RelativeAmple.IsRelativelyAmple f L) (d₀ : ℕ) (hd₀ : 0 < d₀)
 
 /-- `r'` of [Stacks, Tag 0D4F] for the polarized family `(f, ℒ)` itself (its trivial deformation),
@@ -486,7 +486,7 @@ theorem projMapOfEventuallyIso_comp_baseChangeHom_of_heq {S₁ S₂ T₁ T₂ : 
 factorization `r'₁ ≫ M = φ.total ≫ r'₂`**, by `canonicalTwistMap_comp_polarization`, all data being
 allowed to differ from the canonical ones up to equalities. -/
 theorem heq_polarizationOfFactorization_polarization {P : PolarizedFamily.{u}}
-    {D₁ D₂ : P.AdmissibleDeformation} (φ : Hom D₁ D₂) (d₀ : ℕ) (hd₀ : 0 < d₀)
+    {D₁ D₂ : P.AdmissibleDeformation} (φ : AdmissibleDeformation.Hom D₁ D₂) (d₀ : ℕ) (hd₀ : 0 < d₀)
     (hiso : ∀ n : ℤ, IsIso ((algebraPullbackHom φ d₀ hd₀).app n))
     {t : D₁.X' ⟶ D₂.X'} (ht : t = φ.total)
     {r₁ : D₁.X' ⟶ (relativeProj (D₁.truncatedSectionAlgebra d₀ hd₀)).scheme}
@@ -538,7 +538,7 @@ theorem pullback_map_comp_eq_of_heq_polarizationOfFactorization {X₁ X₂ P₁ 
 /-- **If the polarization of a morphism of deformations is a `polarizationOfFactorization` along an
 algebra map `γ`, it satisfies the equation of `canonicalTwistMap_comp_polarization` for `γ`.** -/
 theorem pullback_map_comp_polarization_of_heq_polarizationOfFactorization
-    {P : PolarizedFamily.{u}} {D₁ D₂ : P.AdmissibleDeformation} (φ : Hom D₁ D₂) (d₀ : ℕ)
+    {P : PolarizedFamily.{u}} {D₁ D₂ : P.AdmissibleDeformation} (φ : AdmissibleDeformation.Hom D₁ D₂) (d₀ : ℕ)
     (hd₀ : 0 < d₀)
     (γ : SheafGradedAlgebraHom ((D₂.truncatedSectionAlgebra d₀ hd₀).pullback φ.base)
       (D₁.truncatedSectionAlgebra d₀ hd₀))
@@ -635,7 +635,7 @@ theorem isIso_canonicalTwistPow_one {P : PolarizedFamily.{u}} (D : P.AdmissibleD
 
 section RoundTrip
 
-variable {P : PolarizedFamily.{u}} {D₁ D₂ : P.AdmissibleDeformation} (φ : Hom D₁ D₂) (d₀ : ℕ)
+variable {P : PolarizedFamily.{u}} {D₁ D₂ : P.AdmissibleDeformation} (φ : AdmissibleDeformation.Hom D₁ D₂) (d₀ : ℕ)
   (hd₀ : 0 < d₀)
   (γ : SheafGradedAlgebraHom ((D₂.truncatedSectionAlgebra d₀ hd₀).pullback φ.base)
     (D₁.truncatedSectionAlgebra d₀ hd₀))
@@ -880,8 +880,8 @@ variable {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} {L : X.Modules} {M : Y
     [IsProper f] [Flat f] [QuasiCompact f] [QuasiSeparated f]
     [IsProper g] [Flat g] [QuasiCompact g] [QuasiSeparated g]
     [Stacks.Ample.IsInvertibleModule X L] [Stacks.Ample.IsInvertibleModule Y M] [CompactSpace S]
-    (hf : _root_.AlgebraicGeometry.FinitePresentation f)
-    (hg : _root_.AlgebraicGeometry.FinitePresentation g)
+    (hf : FinitePresentation f)
+    (hg : FinitePresentation g)
     (hL : Stacks.RelativeAmple.IsRelativelyAmple f L)
     (hM : Stacks.RelativeAmple.IsRelativelyAmple g M)
     (d₀ : ℕ) (hd₀ : 0 < d₀) (φ : PolarizedIsoOver f g L M)
@@ -947,8 +947,8 @@ variable {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} {L : X.Modules} {M : Y
     [IsProper f] [Flat f] [QuasiCompact f] [QuasiSeparated f]
     [IsProper g] [Flat g] [QuasiCompact g] [QuasiSeparated g]
     [Stacks.Ample.IsInvertibleModule X L] [Stacks.Ample.IsInvertibleModule Y M] [IsAffine S]
-    (hf : _root_.AlgebraicGeometry.FinitePresentation f)
-    (hg : _root_.AlgebraicGeometry.FinitePresentation g)
+    (hf : FinitePresentation f)
+    (hg : FinitePresentation g)
     (hL : Stacks.RelativeAmple.IsRelativelyAmple f L)
     (hM : Stacks.RelativeAmple.IsRelativelyAmple g M)
     (d₀ : ℕ) (hd₀ : 0 < d₀)
@@ -1320,8 +1320,8 @@ def sectionsEquiv {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} {L : X.Module
     [IsProper f] [Flat f] [QuasiCompact f] [QuasiSeparated f]
     [IsProper g] [Flat g] [QuasiCompact g] [QuasiSeparated g]
     [Stacks.Ample.IsInvertibleModule X L] [Stacks.Ample.IsInvertibleModule Y M] [IsAffine S]
-    (hf : _root_.AlgebraicGeometry.FinitePresentation f)
-    (hg : _root_.AlgebraicGeometry.FinitePresentation g)
+    (hf : FinitePresentation f)
+    (hg : FinitePresentation g)
     (hL : Stacks.RelativeAmple.IsRelativelyAmple f L)
     (hM : Stacks.RelativeAmple.IsRelativelyAmple g M) (d₀ : ℕ) (hd₀ : 0 < d₀) :
     PolarizedIsoOver f g L M ≃ GradedMulDatum.Iso (tailAlgebra g M d₀ hd₀).globalDatum

@@ -66,13 +66,15 @@ hypothesis is exactly the content that remains: it says that the identification 
 adjoints induced by `c` and `e` is the one the two units already agree on.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **The transpose, under the outer adjunction, of the comparison of a composite left adjoint
 with a left adjoint of an isomorphic functor.**
@@ -92,13 +94,13 @@ theorem homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp {C : Type u₁}
     (adj₁ : F ⊣ G) (adj₂ : H ⊣ I) (e : I ⋙ G ≅ G') (adj' : F' ⊣ G') (X : C) {Y : E}
     (g : F'.obj X ⟶ Y) :
     adj₂.homEquiv (F.obj X) Y
-        ((leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X ≫ g) =
+        ((Adjunction.leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X ≫ g) =
       (adj₁.homEquiv X (I.obj Y)).symm (adj'.homEquiv X Y g ≫ e.inv.app Y) := by
   have h := homEquiv_leftAdjointUniq_hom_app_comp
     ((adj₁.comp adj₂).ofNatIsoRight e) adj' g
-  rw [homEquiv_ofNatIsoRight_apply] at h
+  rw [Adjunction.homEquiv_ofNatIsoRight_apply] at h
   refine (Equiv.eq_symm_apply _).mpr ?_
-  rw [← h, Category.assoc, Iso.hom_inv_id_app, Category.comp_id, comp_homEquiv,
+  rw [← h, Category.assoc, Iso.hom_inv_id_app, Category.comp_id, Adjunction.comp_homEquiv,
     Equiv.trans_apply]
 
 /-- **The transpose, under the outer adjunction, of the comparison of a composite left adjoint
@@ -119,7 +121,7 @@ theorem homEquiv_leftAdjointUniq_comp_hom_app_comp {C : Type u₁} [Category.{v�
     {F : C ⥤ D} {G : D ⥤ C} {H : D ⥤ E} {I : E ⥤ D} {F' : C ⥤ E}
     (adj₁ : F ⊣ G) (adj₂ : H ⊣ I) (adj' : F' ⊣ I ⋙ G) (X : C) {Y : E} (g : F'.obj X ⟶ Y) :
     adj₂.homEquiv (F.obj X) Y
-        ((leftAdjointUniq (adj₁.comp adj₂) adj').hom.app X ≫ g) =
+        ((Adjunction.leftAdjointUniq (adj₁.comp adj₂) adj').hom.app X ≫ g) =
       (adj₁.homEquiv X (I.obj Y)).symm (adj'.homEquiv X Y g) := by
   have h := homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp adj₁ adj₂
     (Iso.refl (I ⋙ G)) adj' X g
@@ -148,11 +150,11 @@ theorem homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp_of_unit {C : Ty
       adj'.unit.app X)
     (X : C) {Y : E} (g : F'.obj X ⟶ Y) :
     adj₂.homEquiv (F.obj X) Y
-        ((leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X ≫ g) =
+        ((Adjunction.leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X ≫ g) =
       c.app X ≫ I.map g := by
   rw [homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp]
   refine (Equiv.symm_apply_eq _).mpr ?_
-  rw [homEquiv_unit, homEquiv_unit, ← hc X]
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, ← hc X]
   have hnat : G'.map g ≫ e.inv.app Y = e.inv.app (F'.obj X) ≫ (I ⋙ G).map g :=
     e.inv.naturality g
   rw [Category.assoc, Category.assoc, hnat]
@@ -176,15 +178,15 @@ theorem leftAdjointUniq_comp_ofNatIsoRight_hom_app_of_unit {C : Type u₁}
     (hc : ∀ X : C, adj₁.unit.app X ≫ G.map (c.app X) ≫ e.hom.app (F'.obj X) =
       adj'.unit.app X)
     (X : C) :
-    (leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X =
+    (Adjunction.leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X =
       H.map (c.app X) ≫ adj₂.counit.app (F'.obj X) := by
   refine (adj₂.homEquiv (F.obj X) (F'.obj X)).injective ?_
   rw [show H.map (c.app X) ≫ adj₂.counit.app (F'.obj X) =
         (adj₂.homEquiv (F.obj X) (F'.obj X)).symm (c.app X) from
-      (homEquiv_counit adj₂ (F.obj X) (F'.obj X) (c.app X)).symm,
+      (Adjunction.homEquiv_counit adj₂ (F.obj X) (F'.obj X) (c.app X)).symm,
     Equiv.apply_symm_apply,
-    show (leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X =
-        (leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X ≫
+    show (Adjunction.leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X =
+        (Adjunction.leftAdjointUniq ((adj₁.comp adj₂).ofNatIsoRight e) adj').hom.app X ≫
           𝟙 (F'.obj X) from (Category.comp_id _).symm,
     homEquiv_leftAdjointUniq_comp_ofNatIsoRight_hom_app_comp_of_unit adj₁ adj₂ e adj' c hc X]
   simp
@@ -192,3 +194,4 @@ theorem leftAdjointUniq_comp_ofNatIsoRight_hom_app_of_unit {C : Type u₁}
 end CategoryTheory.Adjunction
 
 end
+end Stacks

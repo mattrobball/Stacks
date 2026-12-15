@@ -52,16 +52,17 @@ extended-residue-field henselization hypothesis in all three statements.
 * [Stacks Project, Tag 0DK0](https://stacks.math.columbia.edu/tag/0DK0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u uh ush v w x z m n
 
 attribute [local instance] HasDerivedCategory.standard
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-  HomologicalComplex StacksDraft.TorAmplitude CochainComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+  _root_.HomologicalComplex StacksDraft.TorAmplitude _root_.CochainComplex
 
 /-- Tor amplitude in `[a, b]` depends only on the quasi-isomorphism class of a complex, because
 the comparison is computed against a projective resolution, which is K-flat. -/
@@ -808,9 +809,9 @@ alias hasTorAmplitudeCanonical_restrictScalars_iff_of_flat_iff := canonical_rest
 variable {R : Type u} {Rh : Type uh} {Rsh : Type ush} [CommRing R] [IsLocalRing R]
   [CommRing Rh] [IsLocalRing Rh] [CommRing Rsh] [IsLocalRing Rsh]
   [Algebra R Rh] [Algebra Rh Rsh] [Algebra R Rsh] [IsScalarTower R Rh Rsh]
-  [IsHenselization R (ResidueField R) Rh]
+  [IsLocalRing.IsHenselization R (ResidueField R) Rh]
   {K : Type v} [Field K] [Algebra (ResidueField R) K]
-  [IsHenselization R K Rsh]
+  [IsLocalRing.IsHenselization R K Rsh]
 
 include K R Rsh
 
@@ -818,14 +819,14 @@ include K R Rsh
 faithfully flat: it is flat by `Module.Flat.of_isHenselization` and local because both maximal
 ideals are extended from the maximal ideal of `R`. -/
 private lemma henselizationTower_faithfullyFlat : Module.FaithfullyFlat Rh Rsh := by
-  let : Module.Flat R Rsh := IsHenselization.flat (L := K)
+  let : Module.Flat R Rsh := IsLocalRing.IsHenselization.flat (L := K)
   let : Module.Flat Rh Rsh :=
     Module.Flat.of_isHenselization (R := R) (Rh := Rh) (ResidueField R) Rsh
   let : IsLocalHom (algebraMap Rh Rsh) := by
     apply ((local_hom_tfae (algebraMap Rh Rsh)).out 3 1).mp
-    rw [← IsHenselization.map_maximalIdeal (R := R) (L := ResidueField R) (Rh := Rh),
+    rw [← IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := ResidueField R) (Rh := Rh),
       Ideal.map_map, ← IsScalarTower.algebraMap_eq R Rh Rsh,
-      IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := Rsh)]
+      IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := Rsh)]
   exact Module.FaithfullyFlat.of_flat_of_isLocalHom
 
 /-- The flatness comparison of `flat_tfae_baseChange_henselization`, transported to the
@@ -1042,11 +1043,11 @@ public theorem torAmplitude_tfae_baseChange_henselization
   dsimp only
   let Msh := (CochainComplex.extendScalarsLarge.{max u w, uh, ush}
     (algebraMap Rh Rsh)).obj Mh
-  let : Module.Flat R Rh := IsHenselization.flat (L := ResidueField R)
+  let : Module.Flat R Rh := IsLocalRing.IsHenselization.flat (L := ResidueField R)
   let : Module.FaithfullyFlat R Rh :=
-    IsHenselization.faithfullyFlat (L := ResidueField R)
-  let : Module.Flat R Rsh := IsHenselization.flat (L := K)
-  let : Module.FaithfullyFlat R Rsh := IsHenselization.faithfullyFlat (L := K)
+    IsLocalRing.IsHenselization.faithfullyFlat (L := ResidueField R)
+  let : Module.Flat R Rsh := IsLocalRing.IsHenselization.flat (L := K)
+  let : Module.FaithfullyFlat R Rsh := IsLocalRing.IsHenselization.faithfullyFlat (L := K)
   let : Module.Flat Rh Rsh :=
     Module.Flat.of_isHenselization (R := R) (Rh := Rh) (ResidueField R) Rsh
   let : Module.FaithfullyFlat Rh Rsh :=
@@ -1112,11 +1113,11 @@ public theorem torAmplitude_tfae_iteratedBaseChange_henselization
   dsimp only
   let Mh := (CochainComplex.extendScalarsLarge.{max ush w, u, uh}
     (algebraMap R Rh)).obj M
-  let : Module.Flat R Rh := IsHenselization.flat (L := ResidueField R)
+  let : Module.Flat R Rh := IsLocalRing.IsHenselization.flat (L := ResidueField R)
   let : Module.FaithfullyFlat R Rh :=
-    IsHenselization.faithfullyFlat (L := ResidueField R)
-  let : Module.Flat R Rsh := IsHenselization.flat (L := K)
-  let : Module.FaithfullyFlat R Rsh := IsHenselization.faithfullyFlat (L := K)
+    IsLocalRing.IsHenselization.faithfullyFlat (L := ResidueField R)
+  let : Module.Flat R Rsh := IsLocalRing.IsHenselization.flat (L := K)
+  let : Module.FaithfullyFlat R Rsh := IsLocalRing.IsHenselization.faithfullyFlat (L := K)
   let : Module.Flat Rh Rsh :=
     Module.Flat.of_isHenselization (R := R) (Rh := Rh) (ResidueField R) Rsh
   let : Module.FaithfullyFlat Rh Rsh :=
@@ -1146,3 +1147,4 @@ public theorem torAmplitude_tfae_iteratedBaseChange_henselization
 
 end
 
+end Stacks

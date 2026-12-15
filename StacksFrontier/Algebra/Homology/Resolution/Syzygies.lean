@@ -75,6 +75,7 @@ statement about `M` may be fed to a statement about `syzygy 0` directly.
 resolution, syzygy, short exact sequence, dimension shifting
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -225,3 +226,4 @@ theorem finite_syzygy [IsNoetherianRing R] [Module.Finite R M] (hfin : P.IsFinit
 end FreeResolutionData
 
 end
+end Stacks

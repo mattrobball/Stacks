@@ -103,18 +103,20 @@ and what has to be bounded is the sections of `C ⨿ D`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Quasi-coherence of the image of a morphism of modules -/
@@ -129,8 +131,8 @@ small étale site, and read on the `CategoryTheory.image` spelling rather than t
 properties are supplied to the library lemma and its conclusion is transported along
 `imageSubobjectIso`. -/
 theorem isQuasicoherentOnSite_image_unconditional {M N : Modules.{u, u} B S hS F hF}
-    (f : M ⟶ N) (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
-    (image f).IsQuasicoherentOnSite :=
+    (f : M ⟶ N) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
+    (SheafOfModules.IsQuasicoherentOnSite (image f)) :=
   ObjectProperty.prop_of_iso _ (imageSubobjectIso f)
     (isQuasicoherentOnSite_image B S hS F hF
       (isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS F hF)
@@ -506,3 +508,4 @@ theorem nonempty_finiteTypeSubalgebra_integralClosureSheaf_unitAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

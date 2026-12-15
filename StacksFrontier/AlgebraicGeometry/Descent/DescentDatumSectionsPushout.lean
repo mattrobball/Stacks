@@ -56,19 +56,21 @@ invariance of `E`.
 * [Stacks Project, Tag 023N](https://stacks.math.columbia.edu/tag/023N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-! ### The gluing isomorphism lies over `X ×_S X` -/
 
@@ -145,10 +147,10 @@ def transitionSectionsIso
       ⇑D.transitionPullbackIso.hom ⁻¹' (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))
     (h₂ : (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⊆
       ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) :
-    (pullback (D.over.hom ≫ f) f).sectionsRingOnSubset
-        (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) ≅
-      (pullback f (D.over.hom ≫ f)).sectionsRingOnSubset
-        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) where
+    (AlgebraicGeometry.Scheme.sectionsRingOnSubset (pullback (D.over.hom ≫ f) f)
+        (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) ≅
+      (AlgebraicGeometry.Scheme.sectionsRingOnSubset (pullback f (D.over.hom ≫ f))
+        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) where
   hom := Scheme.sectionsRingOnSubsetMap D.transitionPullbackIso.inv _ _ h₂
   inv := Scheme.sectionsRingOnSubsetMap D.transitionPullbackIso.hom _ _ h₁
   hom_inv_id :=
@@ -202,10 +204,10 @@ lemma subset_preimage_transitionPullbackIso_inv (hE : D.IsTransitionInvariantSet
 /-- `Φ` for a set-theoretically invariant `E`: the two containments
 `AlgebraicGeometry.DescentDatum.transitionSectionsIso` asks for are supplied by invariance. -/
 def transitionSectionsIsoOfInvariant (hE : D.IsTransitionInvariantSet E) :
-    (pullback (D.over.hom ≫ f) f).sectionsRingOnSubset
-        (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) ≅
-      (pullback f (D.over.hom ≫ f)).sectionsRingOnSubset
-        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) :=
+    (AlgebraicGeometry.Scheme.sectionsRingOnSubset (pullback (D.over.hom ≫ f) f)
+        (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) ≅
+      (AlgebraicGeometry.Scheme.sectionsRingOnSubset (pullback f (D.over.hom ≫ f))
+        (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) :=
   D.transitionSectionsIso E (D.subset_preimage_transitionPullbackIso_hom E hE)
     (D.subset_preimage_transitionPullbackIso_inv E hE)
 
@@ -221,17 +223,17 @@ theorem structureMap_comp_transitionSectionsIso_hom (E : Set D.over.left)
       ⇑D.transitionPullbackIso.hom ⁻¹' (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))
     (h₂ : (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⊆
       ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) :
-    (D.over.hom.appTop ≫ D.over.left.topToSubset E) ≫
+    (D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E)) ≫
         Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
             (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) (Set.Subset.refl _) ≫
           (D.transitionSectionsIso E h₁ h₂).hom =
       (pullback.fst f (D.over.hom ≫ f)).appTop ≫
-        (pullback f (D.over.hom ≫ f)).topToSubset
-          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) := by
+        (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) := by
   rw [transitionSectionsIso_hom, Category.assoc,
     Scheme.topToSubset_comp_sectionsRingOnSubsetMap_assoc,
     Scheme.topToSubset_comp_sectionsRingOnSubsetMap, ← Category.assoc, ← Category.assoc,
-    ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop,
+    ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
     D.transitionPullbackIso_inv_comp_pullbackFst]
 
 /-- `Φ` carries the `Γ(X)`-leg of the first square to the `Γ(E)`-leg of the second: the
@@ -245,21 +247,21 @@ theorem base_comp_transitionSectionsIso_hom (E : Set D.over.left)
     (h₂ : (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) ⊆
       ⇑D.transitionPullbackIso.inv ⁻¹' (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) :
     ((pullback.snd (D.over.hom ≫ f) f).appTop ≫
-          (pullback (D.over.hom ≫ f) f).topToSubset
-            (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) ≫
+          (AlgebraicGeometry.Scheme.topToSubset (pullback (D.over.hom ≫ f) f)
+            (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E))) ≫
         (D.transitionSectionsIso E h₁ h₂).hom =
-      (D.over.hom.appTop ≫ D.over.left.topToSubset E) ≫
+      (D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E)) ≫
         Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
           (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _) := by
   rw [transitionSectionsIso_hom, Category.assoc, Category.assoc,
     Scheme.topToSubset_comp_sectionsRingOnSubsetMap,
     Scheme.topToSubset_comp_sectionsRingOnSubsetMap, ← Category.assoc, ← Category.assoc,
-    ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop,
+    ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
     D.transitionPullbackIso_inv_comp_pullbackSnd]
 
 /-! ### `Γ(E ×_S X)` and `Γ(X ×_S E)` as pushouts -/
 
-variable [IsAffine S] [IsAffine X] [Flat f] [QuasiSeparatedSpace D.over.left]
+variable [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [QuasiSeparatedSpace D.over.left]
 
 /-- For `f : X ⟶ S` a flat morphism of affine schemes and `E` an intersection of a nonempty
 family of quasi-compact opens of the quasi-separated scheme `V` underlying a descent datum,
@@ -271,12 +273,12 @@ as a pushout square of rings with comparison morphism
 theorem isPushout_sectionsRingOnSubset_transitionSource {I : Type u} [Nonempty I]
     (U : I → D.over.left.Opens) (hU : ∀ i, IsCompact (U i : Set D.over.left))
     (E : Set D.over.left) (hE : E = ⋂ i, (U i : Set D.over.left)) :
-    IsPushout ((D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E) f.appTop
+    IsPushout ((D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E)) f.appTop
       (Scheme.sectionsRingOnSubsetMap (pullback.fst (D.over.hom ≫ f) f) E
         (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E) (Set.Subset.refl _))
       ((pullback.snd (D.over.hom ≫ f) f).appTop ≫
-        (pullback (D.over.hom ≫ f) f).topToSubset
-          (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E)) :=
+        (AlgebraicGeometry.Scheme.topToSubset (pullback (D.over.hom ≫ f) f)
+          (⇑(pullback.fst (D.over.hom ≫ f) f) ⁻¹' E))) :=
   isPushout_sectionsRingOnSubsetMap_of_flat_of_isAffine
     (IsPullback.of_hasPullback (D.over.hom ≫ f) f) U hU E hE
 
@@ -291,12 +293,12 @@ projection `X ×_S V ⟶ V`. -/
 theorem isPushout_sectionsRingOnSubset_transitionTarget {I : Type u} [Nonempty I]
     (U : I → D.over.left.Opens) (hU : ∀ i, IsCompact (U i : Set D.over.left))
     (E : Set D.over.left) (hE : E = ⋂ i, (U i : Set D.over.left)) :
-    IsPushout ((D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E) f.appTop
+    IsPushout ((D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E)) f.appTop
       (Scheme.sectionsRingOnSubsetMap (pullback.snd f (D.over.hom ≫ f)) E
         (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E) (Set.Subset.refl _))
       ((pullback.fst f (D.over.hom ≫ f)).appTop ≫
-        (pullback f (D.over.hom ≫ f)).topToSubset
-          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E)) :=
+        (AlgebraicGeometry.Scheme.topToSubset (pullback f (D.over.hom ≫ f))
+          (⇑(pullback.snd f (D.over.hom ≫ f)) ⁻¹' E))) :=
   isPushout_sectionsRingOnSubsetMap_of_flat_of_isAffine
     (IsPullback.of_hasPullback f (D.over.hom ≫ f)).flip U hU E hE
 
@@ -307,3 +309,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

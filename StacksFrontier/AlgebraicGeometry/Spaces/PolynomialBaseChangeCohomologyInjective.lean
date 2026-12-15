@@ -33,12 +33,13 @@ is injective.
   for a basis `(bₖ)` of `Γ(Y', 𝒪)` over `Γ(Y, 𝒪)` in a general square of Stacks 073J.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Polynomial
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open ChangeOfRings
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
@@ -46,15 +47,16 @@ open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 universe v w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
 
 /-- **The cartesian square of Stacks 073J for the base change to the affine line**, with the
 coefficient `𝓕`. -/
 abbrev polynomialBaseChangeDiagram (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) : BaseChangeDiagram B S hS where
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) : BaseChangeDiagram B S hS where
   X' := algebraBaseChange B S hS T f (Polynomial Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
   X := X
   Y' := schemeSpace
@@ -73,11 +75,11 @@ theorem isFlat_polynomialSpectrumSiteHom :
     IsFlat B S hS (schemeSpaceMap (algebraSpectrumSiteHom B S hS T
       (Polynomial Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)))).hom := by
   refine isFlat_yoneda_map B S hS _ ?_
-  change Flat (algebraSpectrumMap B S hS T _)
+  change AlgebraicGeometry.Flat (algebraSpectrumMap B S hS T _)
   unfold algebraSpectrumMap
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
       (Polynomial Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @Flat)]
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)]
     exact (RingHom.flat_algebraMap_iff).2 inferInstance
   infer_instance
 
@@ -203,7 +205,7 @@ theorem ModuleCat.eq_zero_of_sum_extendScalars_tmul {R₀ S₀ : Type v} [CommRi
 If `∑ₖ tᵏ · π'^*(yₖ) = 0` in `H^i(X', π'^*𝓕)` then all `yₖ = 0`. -/
 theorem eq_zero_of_sum_smul_affineCohomologyPullbackOverBase (F : Modules.{u, u} B S hS X.obj
     X.property)
-    (hF : F.IsQuasicoherentOnSite) (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom) (i : ℕ)
     (hY : IsAffineSpace B S hS (schemeSpace T).obj)
     (hY' : IsAffineSpace B S hS
@@ -221,15 +223,15 @@ theorem eq_zero_of_sum_smul_affineCohomologyPullbackOverBase (F : Modules.{u, u}
     (idEtaleChart B S hS (algebraSpectrumOver B S hS T (basePolynomialRing B S hS T)))
     (IsIso.id (yoneda.obj (algebraSpectrumOver B S hS T (basePolynomialRing B S hS T)))) hZ
     (isFlat_polynomialSpectrumSiteHom B S hS T) hqc hqs
-    (inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj T)))
-    (inferInstanceAs (IsAffine (Spec (.of (basePolynomialRing B S hS T))))) i
+    (inferInstanceAs (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (basePolynomialRing B S hS T))))) i
   exact ModuleCat.eq_zero_of_sum_extendScalars_tmul _
     ((polynomialBaseChangeDiagram B S hS T f F hF).affineCohomologyBaseChangeMap
       (isFlat_polynomialSpectrumSiteHom B S hS T) hY hY' i)
     ((ConcreteCategory.isIso_iff_bijective _).1 hiso).1
     (polynomialSpectrumGlobalSectionsBasis B S hS T) v hv
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- The pullback map of Stacks 073K read over the base is the pullback map on elements. -/
 theorem BaseChangeDiagram.affineCohomologyPullbackOverBase_hom_apply_eq
     (D : BaseChangeDiagram B S hS) (hg : IsFlat B S hS D.g.hom)
@@ -244,14 +246,14 @@ theorem BaseChangeDiagram.affineCohomologyPullbackOverBase_hom_apply_eq
         D.isQuasicoherent i).hom h :=
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] in
 /-- **Stacks 073K, part (2): a basis of `Γ(Y')` over `Γ(Y)` stays independent in cohomology.**
 For a basis `(bₖ)` of `B = Γ(Y', 𝒪)` over `A = Γ(Y, 𝒪)`, if `∑ₖ bₖ · g'^*(yₖ) = 0` in
 `H^i(X', 𝓕')` (with `bₖ` read on `X'` through `f'`) then all `yₖ = 0`. -/
 theorem BaseChangeDiagram.eq_zero_of_sum_smul_cohomologyPullbackMap (D : BaseChangeDiagram B S hS)
     (V₀ : SmallEtale B S hS D.Y.obj) [IsIso V₀.obj.hom] (V₀' : SmallEtale B S hS D.Y'.obj)
-    [IsIso V₀'.obj.hom] [IsAffine (chartScheme V₀)] [IsAffine (chartScheme V₀')]
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hg : IsFlat B S hS D.g.hom)
+    [IsIso V₀'.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀)] [AlgebraicGeometry.IsAffine (chartScheme V₀')]
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hg : IsFlat B S hS D.g.hom)
     (hqc : IsQuasiCompact B S hS D.f.hom) (hqs : IsQuasiSeparated B S hS D.f.hom) (i : ℕ)
     (b : Module.Basis ℕ (RingCat.sectionsSubring
         (ringSheaf (smallEtaleRingedSite B S hS D.Y.obj D.Y.property).O).obj)
@@ -279,3 +281,4 @@ theorem BaseChangeDiagram.eq_zero_of_sum_smul_cohomologyPullbackMap (D : BaseCha
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -89,7 +89,7 @@ theorem projectionFormulaMap_comp
       ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).map
           ((derivedPushforwardCompIso j i).hom.app E)).app K ≫
         projectionFormulaMap (j ≫ i) E K := by
-  have h := adjunctionTensorMap_comp_ofNatIso (derivedAdjunction i) (derivedAdjunction j)
+  have h := CategoryTheory.adjunctionTensorMap_comp_ofNatIso (derivedAdjunction i) (derivedAdjunction j)
     (derivedAdjunction (j ≫ i))
     (Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical j i)
     (derivedPushforwardCompIso j i)

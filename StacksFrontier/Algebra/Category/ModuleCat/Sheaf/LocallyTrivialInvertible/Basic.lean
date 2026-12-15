@@ -221,7 +221,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.RingedSpace
 
-open AlgebraicGeometry TopologicalSpace
+open _root_.AlgebraicGeometry TopologicalSpace
 
 /-- A sheaf of modules on a ringed space that is finite locally free of rank one is
 invertible. -/

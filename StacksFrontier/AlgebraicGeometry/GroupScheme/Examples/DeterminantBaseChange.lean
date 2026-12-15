@@ -38,56 +38,58 @@ claims include `n = 0`, where the determinant is one.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The multiplicative group over the universe-lifted integers, as a scheme over that base. -/
 noncomputable abbrev multiplicativeGroupOverIntegers :
-    Over (Spec (.of (ULift.{u} ℤ))) :=
-  multiplicativeGroupULift.asOver (Spec (.of (ULift.{u} ℤ)))
+    Over (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) :=
+  multiplicativeGroupULift.asOver (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
 
 /-- Pulling a global section of an affine scheme back along a morphism into it. -/
-noncomputable def specPullback {R : CommRingCat.{u}} {X : Scheme.{u}} (f : X ⟶ Spec R) :
-    R →+* Scheme.Γ.obj (Opposite.op X) :=
-  ((Scheme.ΓSpecIso R).inv ≫ Scheme.Γ.map f.op).hom
+noncomputable def specPullback {R : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) :
+    R →+* AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ AlgebraicGeometry.Scheme.Γ.map f.op).hom
 
-private lemma specPullback_comp {R : CommRingCat.{u}} {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ Spec R) :
-    specPullback (f ≫ g) = (Scheme.Γ.map f.op).hom.comp (specPullback g) := by
+private lemma specPullback_comp {R : CommRingCat.{u}} {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec R) :
+    specPullback (f ≫ g) = (AlgebraicGeometry.Scheme.Γ.map f.op).hom.comp (specPullback g) := by
   unfold specPullback
   rw [op_comp, Functor.map_comp]
   rfl
 
-private lemma specPullback_specMap {R A : CommRingCat.{u}} {X : Scheme.{u}}
-    (f : X ⟶ Spec A) (g : R ⟶ A) :
-    specPullback (f ≫ Spec.map g) = (specPullback f).comp g.hom := by
+private lemma specPullback_specMap {R A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec A) (g : R ⟶ A) :
+    specPullback (f ≫ AlgebraicGeometry.Spec.map g) = (specPullback f).comp g.hom := by
   unfold specPullback
-  dsimp only [Scheme.Γ_obj_op, Scheme.Γ_map_op]
-  rw [Scheme.Hom.comp_appTop, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality,
+  dsimp only [AlgebraicGeometry.Scheme.Γ_obj_op, AlgebraicGeometry.Scheme.Γ_map_op]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality,
     Category.assoc]
   rfl
 
-private lemma pointUnit_val {X : Scheme.{u}} (f : X ⟶ multiplicativeGroupULift) :
+private lemma pointUnit_val {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ multiplicativeGroupULift) :
     (multiplicativeGroupPointUnit f).val = specPullback f (LaurentPolynomial.T 1) := rfl
 
 /-- Pulling back a point of the multiplicative group pulls back its unit. -/
-lemma pointUnit_comp {X Y : Scheme.{u}} (f : X ⟶ Y)
+lemma pointUnit_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ multiplicativeGroupULift) :
     multiplicativeGroupPointUnit (f ≫ g) =
-      Units.map (Scheme.Γ.map f.op).hom (multiplicativeGroupPointUnit g) :=
+      Units.map (AlgebraicGeometry.Scheme.Γ.map f.op).hom (multiplicativeGroupPointUnit g) :=
   Units.ext (congrArg (fun h => h (LaurentPolynomial.T 1)) (specPullback_comp f g))
 
 /-- Points of the integral multiplicative group are exactly units in global sections. -/
-lemma pointUnit_bijective (X : Scheme.{u}) :
+lemma pointUnit_bijective (X : AlgebraicGeometry.Scheme.{u}) :
     Function.Bijective (multiplicativeGroupPointUnit (T := X)) := by
   let T : Over X := Over.mk (𝟙 X)
   let e := ((baseChangePointsIsoMultiplicativeGroupPoints X).app (Opposite.op T)).toEquiv
   let d := (baseChangePointsIsoGlobalUnits X).app (Opposite.op T)
-  have he (f : T ⟶ Scheme.asOver (multiplicativeGroupBaseChange X) X) :
+  have he (f : T ⟶ AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange X) X) :
       multiplicativeGroupPointUnit (e f) = d.hom f := by
     change multiplicativeGroupPointUnit (e f) =
       (baseChangePointsIsoGlobalUnits X).hom.app (Opposite.op T) f
@@ -102,7 +104,7 @@ lemma pointUnit_bijective (X : Scheme.{u}) :
   exact (ConcreteCategory.bijective_of_isIso d.hom).comp e.symm.bijective
 
 /-- The unit attached to a product of points is the product of their units. -/
-lemma pointUnit_mul {X : Over (Spec (.of (ULift.{u} ℤ)))}
+lemma pointUnit_mul {X : Over (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))}
     (f g : X ⟶ multiplicativeGroupOverIntegers) :
     multiplicativeGroupPointUnit (f * g).left =
       multiplicativeGroupPointUnit f.left * multiplicativeGroupPointUnit g.left := by
@@ -111,27 +113,27 @@ lemma pointUnit_mul {X : Over (Spec (.of (ULift.{u} ℤ)))}
   let gl : X.left ⟶ multiplicativeGroupULift := g.left
   let fgl : X.left ⟶ multiplicativeGroupULift := (f * g).left
   let liftLeft : X.left ⟶ pullback
-      (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) L)))
-      (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) L))) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) L)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) L))) :=
     (CartesianMonoidalCategory.lift f g).left
-  let h : X.left ⟶ Spec (.of (TensorProduct (ULift.{u} ℤ) L L)) :=
-    liftLeft ≫ (pullbackSpecIso (ULift.{u} ℤ) L L).hom
+  let h : X.left ⟶ AlgebraicGeometry.Spec (.of (TensorProduct (ULift.{u} ℤ) L L)) :=
+    liftLeft ≫ (AlgebraicGeometry.pullbackSpecIso (ULift.{u} ℤ) L L).hom
   have hmul : fgl = h ≫
-      Spec.map (CommRingCat.ofHom (Bialgebra.comulAlgHom (ULift.{u} ℤ) L)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Bialgebra.comulAlgHom (ULift.{u} ℤ) L)) := by
     dsimp only [fgl, h, liftLeft]
-    simp only [CategoryTheory.Hom.mul_def, Over.comp_left, mul_spec_asOver_spec_left]
+    simp only [CategoryTheory.Hom.mul_def, Over.comp_left, AlgebraicGeometry.mul_spec_asOver_spec_left]
     exact (Category.assoc _ _ _).symm
-  have hf : h ≫ Spec.map (CommRingCat.ofHom
+  have hf : h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom : L →+* TensorProduct (ULift.{u} ℤ) L L)) =
       fl := by
     dsimp only [h]
-    rw [Category.assoc, pullbackSpecIso_hom_fst]
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_fst]
     exact congrArg Over.Hom.left (CartesianMonoidalCategory.lift_fst f g)
-  have hg : h ≫ Spec.map (CommRingCat.ofHom
+  have hg : h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight :
         L →ₐ[ULift.{u} ℤ] TensorProduct (ULift.{u} ℤ) L L))) = gl := by
     dsimp only [h]
-    rw [Category.assoc, pullbackSpecIso_hom_snd]
+    rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_snd]
     exact congrArg Over.Hom.left (CartesianMonoidalCategory.lift_snd f g)
   apply Units.ext
   rw [Units.val_mul]
@@ -149,10 +151,10 @@ lemma pointUnit_mul {X : Over (Spec (.of (ULift.{u} ℤ)))}
 the units in global sections. -/
 noncomputable def multiplicativeGroupPointsIso :
     yonedaGrpObj multiplicativeGroupOverIntegers.{u} ≅
-      globalUnits (Spec (.of (ULift.{u} ℤ))) := by
-  let e (X : (Over (Spec (.of (ULift.{u} ℤ))))ᵒᵖ) :
+      globalUnits (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) := by
+  let e (X : (Over (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))ᵒᵖ) :
       (X.unop ⟶ multiplicativeGroupOverIntegers) ≃*
-        (Scheme.Γ.obj (Opposite.op X.unop.left))ˣ :=
+        (AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X.unop.left))ˣ :=
     MulEquiv.ofBijective
       (MonoidHom.mk' (fun f : X.unop ⟶ multiplicativeGroupOverIntegers =>
         multiplicativeGroupPointUnit f.left) (fun f g => pointUnit_mul f g))
@@ -160,14 +162,14 @@ noncomputable def multiplicativeGroupPointsIso :
         (show Function.Bijective
             (fun f : X.unop ⟶ multiplicativeGroupOverIntegers => f.left) from
           ⟨fun _ _ h => Over.OverMorphism.ext h,
-            fun f => ⟨Over.homMk f (specULiftZIsTerminal.hom_ext _ _), rfl⟩⟩))
+            fun f => ⟨Over.homMk f (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _), rfl⟩⟩))
   refine NatIso.ofComponents (fun X => (e X).toGrpIso) fun f => ?_
   ext g
   exact pointUnit_comp f.unop.left g.left
 
 /-- The determinant, as a natural transformation from invertible matrices over global sections
 to global units. -/
-noncomputable def determinantNaturalTransformation (n : ℕ) (S : Scheme.{u}) :
+noncomputable def determinantNaturalTransformation (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     generalLinearGroupOverFunctor n S ⟶ globalUnits S where
   app T := GrpCat.ofHom Matrix.GeneralLinearGroup.det
   naturality X Y f := by
@@ -178,25 +180,25 @@ noncomputable def determinantNaturalTransformation (n : ℕ) (S : Scheme.{u}) :
 global sections. -/
 noncomputable def generalLinearPointsIso (n : ℕ) :
     yonedaGrpObj (Over.mk (generalLinearStructureMorphism.{u} n)) ≅
-      generalLinearGroupOverFunctor n (Spec (.of (ULift.{u} ℤ))) :=
+      generalLinearGroupOverFunctor n (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) :=
   yonedaGrpObjIsoOfRepresentableBy _ _ (generalLinearOverRepresentableBy n)
 
-private lemma schemeHomRingHomEquiv_eq_specPullback (n : ℕ) {X : Scheme.{u}}
+private lemma schemeHomRingHomEquiv_eq_specPullback (n : ℕ) {X : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ generalLinearScheme n) :
     schemeHomRingHomEquiv n f = specPullback f := by
-  let e := ΓSpec.adjunction.homEquiv X
+  let e := AlgebraicGeometry.ΓSpec.adjunction.homEquiv X
     (Opposite.op (CommRingCat.of (generalLinearCoordinateRing.{u} n)))
-  have h := ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (e.symm f).unop
+  have h := AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (e.symm f).unop
   have he : e (e.symm f).unop.op = f := e.apply_symm_apply f
-  change (Scheme.ΓSpecIso _).inv ≫ (e (e.symm f).unop.op).appTop = (e.symm f).unop at h
+  change (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ (e (e.symm f).unop.op).appTop = (e.symm f).unop at h
   rw [he] at h
   exact (congrArg CommRingCat.Hom.hom h).symm
 
 private lemma generalLinearPointsIso_entry (n : ℕ)
-    (X : (Over (Spec (.of (ULift.{u} ℤ))))ᵒᵖ)
+    (X : (Over (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))ᵒᵖ)
     (f : X.unop ⟶ Over.mk (generalLinearStructureMorphism n)) (i j : Fin n) :
     ((generalLinearPointsIso n).hom.app X f).val i j =
-      (Scheme.Γ.map f.left.op).hom (generalLinearCoordinateSection n i j) := by
+      (AlgebraicGeometry.Scheme.Γ.map f.left.op).hom (generalLinearCoordinateSection n i j) := by
   change (localizedPolynomialHomEquiv n _ (schemeHomRingHomEquiv n f.left)).val i j = _
   rw [schemeHomRingHomEquiv_eq_specPullback]
   simp only [localizedPolynomialHomEquiv, generalLinearOfLocalizedPolynomialHom]
@@ -206,10 +208,10 @@ private lemma generalLinearPointsIso_entry (n : ℕ)
 @[stacks 022X "det_after_base_change"]
 noncomputable def determinantGroupSchemeMorphismOverULiftIntegers (n : ℕ) :
     Grp.mk (Over.mk (generalLinearStructureMorphism.{u} n)) ⟶
-      Grp.mk (multiplicativeGroupULift.asOver (Spec (.of (ULift.{u} ℤ)))) :=
+      Grp.mk (multiplicativeGroupULift.asOver (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) :=
   yonedaGrpFullyFaithful.preimage
     ((generalLinearPointsIso n).hom ≫
-      determinantNaturalTransformation n (Spec (.of (ULift.{u} ℤ))) ≫
+      determinantNaturalTransformation n (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) ≫
       multiplicativeGroupPointsIso.inv)
 
 /-- A natural isomorphism of group-valued functors is a section on each component. -/
@@ -218,14 +220,14 @@ private lemma hom_app_inv_app_apply {C : Type*} [Category C] {F G : Cᵒᵖ ⥤ 
   ConcreteCategory.congr_hom (Iso.inv_hom_id (e.app X)) x
 
 private lemma determinantOverIntegers_pointUnit (n : ℕ)
-    (X : (Over (Spec (.of (ULift.{u} ℤ))))ᵒᵖ)
+    (X : (Over (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))))ᵒᵖ)
     (f : X.unop ⟶ Over.mk (generalLinearStructureMorphism n)) :
     multiplicativeGroupPointUnit
         (f.left ≫ (determinantGroupSchemeMorphismOverULiftIntegers n).hom.hom.left) =
       Matrix.GeneralLinearGroup.det ((generalLinearPointsIso n).hom.app X f) := by
   let G := Over.mk (generalLinearStructureMorphism.{u} n)
   let α := (generalLinearPointsIso n).hom ≫
-    determinantNaturalTransformation n (Spec (.of (ULift.{u} ℤ))) ≫
+    determinantNaturalTransformation n (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) ≫
     multiplicativeGroupPointsIso.inv
   have hpre : (determinantGroupSchemeMorphismOverULiftIntegers n).hom.hom =
       α.app (Opposite.op G) (𝟙 G) := rfl
@@ -236,20 +238,20 @@ private lemma determinantOverIntegers_pointUnit (n : ℕ)
     ((f ≫ (determinantGroupSchemeMorphismOverULiftIntegers n).hom.hom).left) = _
   rw [hpre, ← hnat]
   exact hom_app_inv_app_apply multiplicativeGroupPointsIso X
-    (Matrix.GeneralLinearGroup.det (R := Scheme.Γ.obj (Opposite.op X.unop.left))
+    (Matrix.GeneralLinearGroup.det (R := AlgebraicGeometry.Scheme.Γ.obj (Opposite.op X.unop.left))
       ((generalLinearPointsIso n).hom.app X f))
 
 /-- The determinant morphism from the base-changed general linear group scheme to the
 base-changed multiplicative group scheme. -/
 @[stacks 022X "det_after_base_change"]
-noncomputable def determinantGroupSchemeMorphism (n : ℕ) (S : Scheme.{u}) :
+noncomputable def determinantGroupSchemeMorphism (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     Grp.mk (generalLinearBaseChange n S) ⟶
-      Grp.mk (Scheme.asOver (multiplicativeGroupBaseChange S) S) :=
+      Grp.mk (AlgebraicGeometry.Scheme.asOver (multiplicativeGroupBaseChange S) S) :=
   yonedaGrpFullyFaithful.preimage
     ((baseChangeGroupPointsIso n S).hom ≫ determinantNaturalTransformation n S ≫
       (baseChangePointsIsoGlobalUnits S).inv)
 
-private theorem determinantMorphism_apply (n : ℕ) (S : Scheme.{u})
+private theorem determinantMorphism_apply (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
     (T : (Over S)ᵒᵖ) (f : T.unop ⟶ generalLinearBaseChange n S) :
     (baseChangePointsIsoGlobalUnits S).hom.app T
         (((yonedaGrp.map (determinantGroupSchemeMorphism n S)).app T) f) =
@@ -261,14 +263,14 @@ private theorem determinantMorphism_apply (n : ℕ) (S : Scheme.{u})
     exact yonedaGrpFullyFaithful.map_preimage _
   rw [hm]
   exact hom_app_inv_app_apply (baseChangePointsIsoGlobalUnits S) T
-    (Matrix.GeneralLinearGroup.det (R := Scheme.Γ.obj (Opposite.op T.unop.left))
+    (Matrix.GeneralLinearGroup.det (R := AlgebraicGeometry.Scheme.Γ.obj (Opposite.op T.unop.left))
       ((baseChangeGroupPointsIso n S).hom.app T f))
 
-private lemma determinantMorphism_pointUnit (n : ℕ) (S : Scheme.{u}) :
+private lemma determinantMorphism_pointUnit (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     multiplicativeGroupPointUnit
       ((determinantGroupSchemeMorphism n S).hom.hom.left ≫
-        pullback.fst (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-          (specULiftZIsTerminal.from S)) =
+        pullback.fst (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S)) =
       Matrix.GeneralLinearGroup.det
         ((baseChangeGroupPointsIso n S).hom.app (Opposite.op (generalLinearBaseChange n S))
           (𝟙 _)) := by
@@ -280,15 +282,15 @@ private lemma determinantMorphism_pointUnit (n : ℕ) (S : Scheme.{u}) :
 /-- The underlying scheme morphism is the pullback of the universal determinant
 over the universe-lifted integers, for every base scheme in that universe. -/
 @[stacks 022X "det_after_base_change"]
-theorem determinantGroupSchemeMorphism_isBaseChange (n : ℕ) (S : Scheme.{u}) :
+theorem determinantGroupSchemeMorphism_isBaseChange (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     (determinantGroupSchemeMorphism n S).hom.hom =
-      (Over.pullback (specULiftZIsTerminal.from S)).map
+      (Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S)).map
         (determinantGroupSchemeMorphismOverULiftIntegers n).hom.hom := by
   let X := generalLinearBaseChange n S
-  let f : Over.mk (specULiftZIsTerminal.from X.left) ⟶
+  let f : Over.mk (AlgebraicGeometry.specULiftZIsTerminal.from X.left) ⟶
       Over.mk (generalLinearStructureMorphism n) :=
     Over.homMk (pullback.fst (generalLinearStructureMorphism n)
-      (specULiftZIsTerminal.from S)) (specULiftZIsTerminal.hom_ext _ _)
+      (AlgebraicGeometry.specULiftZIsTerminal.from S)) (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   have hmatrix : (generalLinearPointsIso n).hom.app _ f =
       (baseChangeGroupPointsIso n S).hom.app (Opposite.op X) (𝟙 _) := by
     apply Units.ext
@@ -299,10 +301,10 @@ theorem determinantGroupSchemeMorphism_isBaseChange (n : ℕ) (S : Scheme.{u}) :
   apply pullback.hom_ext
   · apply (pointUnit_bijective X.left).injective
     have hmap :
-        ((Over.pullback (specULiftZIsTerminal.from S)).map
+        ((Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S)).map
           (determinantGroupSchemeMorphismOverULiftIntegers n).hom.hom).left ≫
-          pullback.fst (multiplicativeGroupULift ↘ Spec (.of (ULift.{u} ℤ)))
-            (specULiftZIsTerminal.from S) =
+          pullback.fst (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
+            (AlgebraicGeometry.specULiftZIsTerminal.from S) =
         f.left ≫ (determinantGroupSchemeMorphismOverULiftIntegers n).hom.hom.left :=
       pullback.lift_fst _ _ _
     exact (determinantMorphism_pointUnit n S).trans
@@ -310,28 +312,28 @@ theorem determinantGroupSchemeMorphism_isBaseChange (n : ℕ) (S : Scheme.{u}) :
         (congrArg Matrix.GeneralLinearGroup.det hmatrix)).symm.trans
           (congrArg multiplicativeGroupPointUnit hmap.symm))
   · exact (Over.w (determinantGroupSchemeMorphism n S).hom.hom).trans
-      (Over.w ((Over.pullback (specULiftZIsTerminal.from S)).map
+      (Over.w ((Over.pullback (AlgebraicGeometry.specULiftZIsTerminal.from S)).map
         (determinantGroupSchemeMorphismOverULiftIntegers n).hom.hom)).symm
 
 /-- The base-changed determinant sends an invertible matrix over the global sections of
 an `S`-scheme to its determinant, viewed as a global unit. -/
 @[stacks 022X "det_after_base_change"]
-theorem determinantGroupSchemeMorphism_apply (n : ℕ) (S : Scheme.{u})
+theorem determinantGroupSchemeMorphism_apply (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
     (T : (Over S)ᵒᵖ) (f : T.unop ⟶ generalLinearBaseChange n S) :
     (baseChangePointsIsoGlobalUnits S).hom.app T
         (((yonedaGrp.map (determinantGroupSchemeMorphism n S)).app T) f) =
       Matrix.GeneralLinearGroup.det ((baseChangeGroupPointsIso n S).hom.app T f) :=
   determinantMorphism_apply n S T f
 
-private lemma integralPoint_ext {X : Scheme.{0}} (f g : X ⟶ multiplicativeGroup)
+private lemma integralPoint_ext {X : AlgebraicGeometry.Scheme.{0}} (f g : X ⟶ multiplicativeGroup)
     (h : specPullback f (LaurentPolynomial.T 1) =
       specPullback g (LaurentPolynomial.T 1)) : f = g := by
   let e : CommRingCat.of (LaurentPolynomial (ULift.{0} ℤ)) ≅
       CommRingCat.of (LaurentPolynomial ℤ) :=
     (AddMonoidAlgebra.mapRingEquiv ℤ (ULift.ringEquiv : ULift.{0} ℤ ≃+* ℤ)).toCommRingCatIso
-  let k : multiplicativeGroup ⟶ multiplicativeGroupULift.{0} := Spec.map e.hom
+  let k : multiplicativeGroup ⟶ multiplicativeGroupULift.{0} := AlgebraicGeometry.Spec.map e.hom
   have : IsIso k := by
-    change IsIso (Scheme.Spec.map e.hom.op)
+    change IsIso (AlgebraicGeometry.Scheme.Spec.map e.hom.op)
     infer_instance
   apply (cancel_mono k).mp
   apply (pointUnit_bijective X).injective
@@ -344,16 +346,16 @@ private lemma integralPoint_ext {X : Scheme.{0}} (f g : X ⟶ multiplicativeGrou
     AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapRingEquiv_single,
     RingEquiv.coe_toRingHom, map_one] using h
 
-private lemma baseChangeDeterminant_val (n : ℕ) (S : Scheme.{u}) :
+private lemma baseChangeDeterminant_val (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
     (Matrix.GeneralLinearGroup.det
       ((baseChangeGroupPointsIso n S).hom.app (Opposite.op (generalLinearBaseChange n S))
         (𝟙 _))).val =
       specPullback (pullback.fst (generalLinearStructureMorphism n)
-        (specULiftZIsTerminal.from S))
+        (AlgebraicGeometry.specULiftZIsTerminal.from S))
         (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
           (generalLinearCoordinateRing n) (generalLinearDeterminant n)) := by
   let φ := (specPullback (pullback.fst (generalLinearStructureMorphism n)
-    (specULiftZIsTerminal.from S))).comp
+    (AlgebraicGeometry.specULiftZIsTerminal.from S))).comp
     (algebraMap (MvPolynomial (Fin n × Fin n) (ULift.{u} ℤ))
       (generalLinearCoordinateRing n))
   have hm : ((baseChangeGroupPointsIso n S).hom.app
@@ -370,36 +372,36 @@ private lemma baseChangeDeterminant_val (n : ℕ) (S : Scheme.{u}) :
 /-- After projecting the base-changed morphism to the integral models, it is the
 integral determinant morphism. The coefficient map compares `ℤ` with `ULift ℤ`. -/
 @[stacks 022X "det_after_base_change"]
-theorem determinantGroupSchemeMorphism_baseChange (n : ℕ) (S : Scheme.{0}) :
+theorem determinantGroupSchemeMorphism_baseChange (n : ℕ) (S : AlgebraicGeometry.Scheme.{0}) :
     (determinantGroupSchemeMorphism n S).hom.hom.left ≫
-        pullback.fst (multiplicativeGroupULift ↘ Spec (.of (ULift.{0} ℤ)))
-          (specULiftZIsTerminal.from S) ≫
-        Spec.map (CommRingCat.ofHom
+        pullback.fst (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{0} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (AddMonoidAlgebra.mapRingHom ℤ
             (ULift.ringEquiv.{0, 0}.symm.toRingHom : ℤ →+* ULift.{0} ℤ))) =
-      pullback.fst (generalLinearStructureMorphism.{0} n) (specULiftZIsTerminal.from S) ≫
+      pullback.fst (generalLinearStructureMorphism.{0} n) (AlgebraicGeometry.specULiftZIsTerminal.from S) ≫
         (determinantGroupSchemeMorphismOverIntegers n).hom.hom.left := by
   obtain ⟨g, hg, hT⟩ := determinantGroupSchemeMorphismOverIntegers_spec n
-  let d : pullback (generalLinearStructureMorphism.{0} n) (specULiftZIsTerminal.from S) ⟶
-      pullback (multiplicativeGroupULift ↘ Spec (.of (ULift.{0} ℤ)))
-        (specULiftZIsTerminal.from S) :=
+  let d : pullback (generalLinearStructureMorphism.{0} n) (AlgebraicGeometry.specULiftZIsTerminal.from S) ⟶
+      pullback (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{0} ℤ)))
+        (AlgebraicGeometry.specULiftZIsTerminal.from S) :=
     (determinantGroupSchemeMorphism n S).hom.hom.left
   let dZ : generalLinearScheme.{0} n ⟶ multiplicativeGroup :=
     (determinantGroupSchemeMorphismOverIntegers n).hom.hom.left
-  have hgz : dZ = Spec.map (CommRingCat.ofHom g) := hg
+  have hgz : dZ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) := hg
   have hpt : multiplicativeGroupPointUnit (d ≫ pullback.fst
-        (multiplicativeGroupULift ↘ Spec (.of (ULift.{0} ℤ)))
-          (specULiftZIsTerminal.from S)) =
+        (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{0} ℤ)))
+          (AlgebraicGeometry.specULiftZIsTerminal.from S)) =
       Matrix.GeneralLinearGroup.det
         ((baseChangeGroupPointsIso n S).hom.app
           (Opposite.op (generalLinearBaseChange n S)) (𝟙 _)) :=
     determinantMorphism_pointUnit n S
-  change d ≫ pullback.fst (multiplicativeGroupULift ↘ Spec (.of (ULift.{0} ℤ)))
-        (specULiftZIsTerminal.from S) ≫
-      Spec.map (CommRingCat.ofHom
+  change d ≫ pullback.fst (multiplicativeGroupULift ↘ AlgebraicGeometry.Spec (.of (ULift.{0} ℤ)))
+        (AlgebraicGeometry.specULiftZIsTerminal.from S) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (AddMonoidAlgebra.mapRingHom ℤ
           (ULift.ringEquiv.{0, 0}.symm.toRingHom : ℤ →+* ULift.{0} ℤ))) =
-    pullback.fst (generalLinearStructureMorphism.{0} n) (specULiftZIsTerminal.from S) ≫ dZ
+    pullback.fst (generalLinearStructureMorphism.{0} n) (AlgebraicGeometry.specULiftZIsTerminal.from S) ≫ dZ
   apply integralPoint_ext
   have hL : (AddMonoidAlgebra.mapRingHom ℤ
         (ULift.ringEquiv.{0, 0}.symm.toRingHom : ℤ →+* ULift.{0} ℤ))
@@ -410,3 +412,4 @@ theorem determinantGroupSchemeMorphism_baseChange (n : ℕ) (S : Scheme.{0}) :
   rw [hL, hT, ← pointUnit_val, hpt, baseChangeDeterminant_val]
 
 end AlgebraicGeometry
+end Stacks

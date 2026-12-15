@@ -46,6 +46,7 @@ universe.
 * [Stacks Project, Tag 05YM](https://stacks.math.columbia.edu/tag/05YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -249,3 +250,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

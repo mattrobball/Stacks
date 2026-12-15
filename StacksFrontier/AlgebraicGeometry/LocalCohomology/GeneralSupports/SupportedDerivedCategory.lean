@@ -42,12 +42,14 @@ condition that comparison needs follows by extending morphisms into those inject
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.LocalCohomology
 
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -55,13 +57,13 @@ attribute [local instance] HasDerivedCategory.standard
 local instance (A : Type u) [CommRing A] (T : Set (PrimeSpectrum A)) :
     PreservesFiniteLimits (supportModuleProperty A T :
       ObjectProperty (ModuleCat.{v} A)).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the modules supported in `T` preserves finite colimits. -/
 local instance (A : Type u) [CommRing A] (T : Set (PrimeSpectrum A)) :
     PreservesFiniteColimits (supportModuleProperty A T :
       ObjectProperty (ModuleCat.{v} A)).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- The opposite of the property of being supported in `T` is a Serre class of the opposite
 category of modules. -/
@@ -98,7 +100,7 @@ public instance supportProperty_op_preservesFiniteLimits
     {R : Type u} [CommRing R] (T : Set (PrimeSpectrum R)) :
     PreservesFiniteLimits
       ((supportModuleProperty.{u, v} R T).op.ι) :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of the opposite of the modules supported in `T` preserves finite
 colimits. -/
@@ -106,7 +108,7 @@ public instance supportProperty_op_preservesFiniteColimits
     {R : Type u} [CommRing R] (T : Set (PrimeSpectrum R)) :
     PreservesFiniteColimits
       ((supportModuleProperty.{u, v} R T).op.ι) :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- For `T` stable under specialization over a Noetherian ring, every epimorphism in the
 opposite category of modules onto an object supported in `T` is covered by a morphism from an
@@ -183,7 +185,7 @@ public noncomputable def supportedPlusOpEquivalence
     supportModuleProperty.{u, v} R T
   let Pop : ObjectProperty ((ModuleCat.{v} R)ᵒᵖ) := P.op
   letI : Pop.IsSerreClass := supportProperty_op_isSerre T
-  letI : Pop.IsWeakSerreClass := inferInstance
+  letI : (CategoryTheory.ObjectProperty.IsWeakSerreClass Pop) := inferInstance
   letI : Pop.IsClosedUnderFiniteProducts :=
     supportProperty_op_isClosedUnderFiniteProducts.{u, v} T
   letI : Abelian Pop.FullSubcategory := inferInstance
@@ -212,9 +214,9 @@ public noncomputable def supportedPlusOpEquivalence
       change (Ecat.functor.mapDerivedCategory.obj (EderivedOp.functor.obj X)).IsLE n at hn
       exact ⟨-n, (DerivedCategory.isLE_derivedOpEquivalence_functor_obj_iff
         (C := P.FullSubcategory) X.unop (-n)).1 (by simpa using
-          (Functor.isLE_mapDerivedCategory_obj_iff Ecat (EderivedOp.functor.obj X) n).1 hn)⟩
+          (CategoryTheory.Functor.isLE_mapDerivedCategory_obj_iff Ecat (EderivedOp.functor.obj X) n).1 hn)⟩
     · rintro ⟨n, hn⟩
-      exact ⟨-n, (Functor.isLE_mapDerivedCategory_obj_iff Ecat (EderivedOp.functor.obj X) (-n)).2
+      exact ⟨-n, (CategoryTheory.Functor.isLE_mapDerivedCategory_obj_iff Ecat (EderivedOp.functor.obj X) (-n)).2
         ((DerivedCategory.isLE_derivedOpEquivalence_functor_obj_iff
           (C := P.FullSubcategory) X.unop n).2 (by simpa using hn))⟩
   exact (ObjectProperty.opEquivalence PlusP).symm.trans
@@ -246,10 +248,10 @@ public noncomputable def supportedDerivedPlusOpEquivalence
     DerivedCategoryB.derivedCategoryBMinus P.op
   letI : P.IsSerreClass := supportModuleProperty_isSerreClass R T
   letI : P.op.IsSerreClass := supportProperty_op_isSerre T
-  letI : P.op.IsWeakSerreClass := inferInstance
+  letI : (CategoryTheory.ObjectProperty.IsWeakSerreClass P.op) := inferInstance
   have hWeak : WeakSerre.IsWeakSerre P.op :=
-    ⟨inferInstance, P.op.exists_prop_of_isWeakSerreClass, fun E h₀ h₁ h₃ h₄ =>
-      ObjectProperty.prop_mid_of_exact₄ P.op.prop_obj₂_of_exact
+    ⟨inferInstance, (CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass P.op), fun E h₀ h₁ h₃ h₄ =>
+      CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P.op)
         E.zero₀ E.zero₁ E.zero₂ E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄⟩
   letI : MinusPop.IsClosedUnderIsomorphisms :=
     DerivedCategoryB.derivedCategoryBMinus_isClosedUnderIsomorphisms P.op hWeak
@@ -302,7 +304,7 @@ public lemma supportProperty_op_minusComparison
         ((∃ n : ℤ, X.IsLE n) ∧ ∀ i : ℤ,
           (supportModuleProperty.{u, v} R T).op
             ((DerivedCategory.homologyFunctor ((ModuleCat.{v} R)ᵒᵖ) i).obj X)) :=
-  ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory _
+  CategoryTheory.ObjectProperty.full_faithful_essImage_minus_mapDerivedCategory _
     (supportProperty_op_coversEpis T hT)
 
 /-- For `T` stable under specialization over a Noetherian ring, the bounded-above derived
@@ -407,3 +409,4 @@ public theorem exists_supportedModulesDerivedPlusEquivalence
   exact NatIso.unop (Functor.fullyFaithfulCancelRight D h).symm
 
 end Module
+end Stacks

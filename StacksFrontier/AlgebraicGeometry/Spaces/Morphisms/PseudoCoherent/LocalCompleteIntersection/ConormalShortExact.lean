@@ -90,16 +90,18 @@ Stacks 060A at the square of `AlgebraicGeometry.Space.universalThickeningComp_sq
 * [Stacks Project, Tag 0606](https://stacks.math.columbia.edu/tag/0606)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Injectivity of a map of modules is étale local -/
 
@@ -112,10 +114,10 @@ public theorem mono_modulePullback_schemeChart_iff {X : AlgebraicSpaces B S hS}
     {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X.obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     Mono ((modulePullback B S hS
         (ObjectProperty.homMk a : schemeSpace U ⟶ X)).map φ) ↔ Mono φ := by
@@ -197,10 +199,10 @@ public theorem mono_universalThickeningCompConormalLeftMap_of_chart
     (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ (universalThickeningCompConormalBase B S hS i hZ hY hfac).obj)
     (haEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hm : Mono ((modulePullback B S hS (ObjectProperty.homMk a :
         schemeSpace U ⟶ universalThickeningCompConormalBase B S hS i hZ hY hfac)).map
@@ -237,3 +239,4 @@ public theorem shortExact_iff_mono_universalThickeningCompConormalLeftMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

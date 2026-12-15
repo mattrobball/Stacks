@@ -40,15 +40,17 @@ when it holds.
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The homogeneous sections of the symmetric algebra of `ℰ` are bounded by the size cutoff of
 the big fppf site, as Situation 0849 requires of its graded algebra. -/
@@ -59,7 +61,7 @@ def SymmetricAlgebraBounded (X : AlgebraicSpaces B S hS)
 
 /-- **Situation 0849 for the symmetric algebra** of a quasi-coherent `𝒪_X`-module `ℰ`. -/
 def projectiveBundleSituation (X : AlgebraicSpaces B S hS)
-    (E : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hE : E.IsQuasicoherentOnSite)
+    (E : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E))
     (hb : SymmetricAlgebraBounded X E) : RelativeProjSituation.{u, u} where
   site := B
   base := S
@@ -75,18 +77,18 @@ def projectiveBundleSituation (X : AlgebraicSpaces B S hS)
 /-- **The projective bundle `𝐏(ℰ) = Proj_X(Sym(ℰ))`** of a quasi-coherent `𝒪_X`-module on an
 algebraic space, the relative Proj of Stacks 084C of its symmetric algebra. -/
 abbrev relativeProjSymmetricAlgebra (X : AlgebraicSpaces B S hS)
-    (E : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hE : E.IsQuasicoherentOnSite)
+    (E : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E))
     (hb : SymmetricAlgebraBounded X E) : AlgebraicSpaces B S hS :=
   (projectiveBundleSituation X E hE hb).Proj
 
 /-- **The projection `π : 𝐏(ℰ) ⟶ X`** of the projective bundle. -/
 abbrev projectiveBundleπ (X : AlgebraicSpaces B S hS)
-    (E : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hE : E.IsQuasicoherentOnSite)
+    (E : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E))
     (hb : SymmetricAlgebraBounded X E) : relativeProjSymmetricAlgebra X E hE hb ⟶ X :=
   (projectiveBundleSituation X E hE hb).π
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (hb : SymmetricAlgebraBounded X E)
+  (hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E)) (hb : SymmetricAlgebraBounded X E)
 
 /-- The projection of a projective bundle is separated (Stacks 084E). -/
 theorem isSeparated_projectiveBundleπ :
@@ -104,3 +106,4 @@ theorem isClosedImmersion_of_section_projectiveBundleπ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

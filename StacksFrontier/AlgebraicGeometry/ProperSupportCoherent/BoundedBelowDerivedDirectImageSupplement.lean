@@ -33,10 +33,10 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 degrees `≤ n` these are the cohomology sheaves of `E`, where it is
 `hasCoherentBoundedDirectImages_of_isProperOver_supp_unconditional`; in degrees `> n` they
 vanish. -/
-theorem hasCoherentBoundedDirectImages_homology_truncLE_unconditional [IsNoetherian S]
+theorem hasCoherentBoundedDirectImages_homology_truncLE_unconditional [AlgebraicGeometry.IsNoetherian S]
     [LocallyOfFiniteType f]
     (E : DerivedCategory X.Modules)
-    (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent)
+    (hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E)))
     (hsupp : ∀ j : ℤ, IsProperOver f
       ⟨SheafOfModules.supp ((DerivedCategory.homologyFunctor X.Modules j).obj E),
         @SheafOfModules.isClosed_supp _ _ _ (hcoh j).isFiniteType⟩)

@@ -21,6 +21,7 @@ duals `K^∨`.
   `(Rf_* RSheafHom(E, 𝒢^•))^∨ ≅ (Rf_*(E^∨ ⊗^L 𝒢^•))^∨`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,15 +33,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **`Rf_*(E^∨ ⊗^L 𝒢^•) ≅ Rf_* RSheafHom(E, 𝒢^•)` for a perfect `E`**, the first `Rf_*` being the
 derived direct image of the morphism of small étale ringed topoi. -/
@@ -71,3 +73,4 @@ def extPerfectDualObjIsoDualPushforwardTensor (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

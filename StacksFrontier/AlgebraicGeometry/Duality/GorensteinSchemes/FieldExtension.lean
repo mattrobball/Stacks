@@ -51,20 +51,22 @@ it is `κ(y')`, because `K / k` is finitely generated, and for the second it is 
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of `Spec k` at its unique point is `k`. -/
 private noncomputable def fieldResidueEquiv (k : Type u) [Field k] :
-    k ≃+* (Spec (.of k)).residueField
+    k ≃+* (AlgebraicGeometry.Spec (.of k)).residueField
       (IsLocalRing.closedPoint (CommRingCat.of k)) := by
-  let cp : Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
-  let R := (Spec (.of k)).presheaf.stalk cp
-  letI : IsLocalRing R := (Spec (.of k)).isLocalRing cp
+  let cp : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk cp
+  letI : IsLocalRing R := (AlgebraicGeometry.Spec (.of k)).isLocalRing cp
   let e :=
     (AlgebraicGeometry.stalkClosedPointIso (.of k)).commRingCatIsoToRingEquiv
   let q : IsLocalRing.ResidueField k ≃+* k :=
@@ -76,13 +78,13 @@ private noncomputable def fieldResidueEquiv (k : Type u) [Field k] :
 with the canonical map from `k` to the stalk. -/
 private theorem fieldResidueEquiv_apply (k : Type u) [Field k] (z : k) :
     fieldResidueEquiv k z =
-      (Spec (.of k)).residue
-        (IsLocalRing.closedPoint (CommRingCat.of k) : Spec (.of k))
-        (StructureSheaf.toStalk k
-          (IsLocalRing.closedPoint (CommRingCat.of k) : Spec (.of k)) z) := by
-  let cp : Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
-  let R := (Spec (.of k)).presheaf.stalk cp
-  let : IsLocalRing R := (Spec (.of k)).isLocalRing cp
+      (AlgebraicGeometry.Spec (.of k)).residue
+        (IsLocalRing.closedPoint (CommRingCat.of k) : AlgebraicGeometry.Spec (.of k))
+        (AlgebraicGeometry.StructureSheaf.toStalk k
+          (IsLocalRing.closedPoint (CommRingCat.of k) : AlgebraicGeometry.Spec (.of k)) z) := by
+  let cp : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk cp
+  let : IsLocalRing R := (AlgebraicGeometry.Spec (.of k)).isLocalRing cp
   let e :=
     (AlgebraicGeometry.stalkClosedPointIso (.of k)).commRingCatIsoToRingEquiv
   let q : IsLocalRing.ResidueField k ≃+* k :=
@@ -102,7 +104,7 @@ private theorem fieldResidueEquiv_apply (k : Type u) [Field k] (z : k) :
       (IsLocalRing.maximalIdeal_eq_bot (R := k)) z).symm
   rw [hq, IsLocalRing.ResidueField.mapEquiv.symm]
   change IsLocalRing.residue R ((e.symm : k →+* R) z) = _
-  have he : (e.symm : k →+* R) = (StructureSheaf.toStalk k cp).hom :=
+  have he : (e.symm : k →+* R) = (AlgebraicGeometry.StructureSheaf.toStalk k cp).hom :=
     congrArg CommRingCat.Hom.hom (AlgebraicGeometry.stalkClosedPointIso_inv (.of k))
   rw [he]
   rfl
@@ -112,57 +114,57 @@ the map on residue fields induced by `Spec K ⟶ Spec k` is the structure map `k
 private theorem residueFieldMap_spec_field
     (k K : Type u) [Field k] [Field K] [Algebra k K] :
     let f : CommRingCat.of k ⟶ CommRingCat.of K := CommRingCat.ofHom (algebraMap k K)
-    let y : Spec (.of K) := IsLocalRing.closedPoint (CommRingCat.of K)
-    let x : Spec (.of k) := (Spec.map f).base y
-    let cp : Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
+    let y : AlgebraicGeometry.Spec (.of K) := IsLocalRing.closedPoint (CommRingCat.of K)
+    let x : AlgebraicGeometry.Spec (.of k) := (AlgebraicGeometry.Spec.map f).base y
+    let cp : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
     let hxy : x = cp := Subsingleton.elim _ _
-    ((Spec.map f).residueFieldMap y).hom.comp
+    ((AlgebraicGeometry.Spec.map f).residueFieldMap y).hom.comp
       ((fieldResidueEquiv k).trans
-        ((Scheme.residueFieldCongr hxy).symm.commRingCatIsoToRingEquiv) :
-          k →+* (Spec (.of k)).residueField x) =
-      (fieldResidueEquiv K : K →+* (Spec (.of K)).residueField y).comp
+        ((AlgebraicGeometry.Scheme.residueFieldCongr hxy).symm.commRingCatIsoToRingEquiv) :
+          k →+* (AlgebraicGeometry.Spec (.of k)).residueField x) =
+      (fieldResidueEquiv K : K →+* (AlgebraicGeometry.Spec (.of K)).residueField y).comp
         (algebraMap k K) := by
   intro f y x cp hxy
   have hcat :
-      StructureSheaf.toStalk k x ≫ (Spec.map f).stalkMap y =
-        f ≫ StructureSheaf.toStalk K y :=
-    stalkMap_toStalk f y
+      AlgebraicGeometry.StructureSheaf.toStalk k x ≫ (AlgebraicGeometry.Spec.map f).stalkMap y =
+        f ≫ AlgebraicGeometry.StructureSheaf.toStalk K y :=
+    AlgebraicGeometry.stalkMap_toStalk f y
   ext z
-  change ((Spec.map f).residueFieldMap y).hom
+  change ((AlgebraicGeometry.Spec.map f).residueFieldMap y).hom
       ((fieldResidueEquiv k).trans
-        ((Scheme.residueFieldCongr hxy).symm.commRingCatIsoToRingEquiv) z) =
+        ((AlgebraicGeometry.Scheme.residueFieldCongr hxy).symm.commRingCatIsoToRingEquiv) z) =
     (fieldResidueEquiv K) ((algebraMap k K) z)
-  have hxyTop : (x : PrimeSpectrum.Top k) = (cp : PrimeSpectrum.Top k) := hxy
-  let ic := (structurePresheafInCommRingCat k).stalkCongr (.of_eq hxyTop)
-  have hst : StructureSheaf.toStalk k x ≫ ic.hom = StructureSheaf.toStalk k cp :=
-    StructureSheaf.toStalk_stalkSpecializes (Inseparable.of_eq hxyTop).ge
+  have hxyTop : (x : AlgebraicGeometry.PrimeSpectrum.Top k) = (cp : AlgebraicGeometry.PrimeSpectrum.Top k) := hxy
+  let ic := (AlgebraicGeometry.structurePresheafInCommRingCat k).stalkCongr (.of_eq hxyTop)
+  have hst : AlgebraicGeometry.StructureSheaf.toStalk k x ≫ ic.hom = AlgebraicGeometry.StructureSheaf.toStalk k cp :=
+    AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes (Inseparable.of_eq hxyTop).ge
   have hbase :
-      (Scheme.residueFieldCongr hxy).symm.hom (fieldResidueEquiv k z) =
-        (Spec (.of k)).residue x (StructureSheaf.toStalk k x z) := by
+      (AlgebraicGeometry.Scheme.residueFieldCongr hxy).symm.hom (fieldResidueEquiv k z) =
+        (AlgebraicGeometry.Spec (.of k)).residue x (AlgebraicGeometry.StructureSheaf.toStalk k x z) := by
     rw [fieldResidueEquiv_apply k z]
-    have hr := Scheme.residue_residueFieldCongr (Spec (.of k)) hxy
+    have hr := AlgebraicGeometry.Scheme.residue_residueFieldCongr (AlgebraicGeometry.Spec (.of k)) hxy
     have hrz := congrArg (fun q : CommRingCat.Hom
-        ((Spec (.of k)).presheaf.stalk x) ((Spec (.of k)).residueField cp) =>
-          q.hom (StructureSheaf.toStalk k x z)) hr
-    have hstz : ic.hom (StructureSheaf.toStalk k x z) =
-        StructureSheaf.toStalk k cp z := by
+        ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk x) ((AlgebraicGeometry.Spec (.of k)).residueField cp) =>
+          q.hom (AlgebraicGeometry.StructureSheaf.toStalk k x z)) hr
+    have hstz : ic.hom (AlgebraicGeometry.StructureSheaf.toStalk k x z) =
+        AlgebraicGeometry.StructureSheaf.toStalk k cp z := by
       simpa using congrArg (fun q : _ →+* _ => q z)
         (CommRingCat.hom_ext_iff.mp hst)
-    change (Scheme.residueFieldCongr hxy).hom
-        ((Spec (.of k)).residue x (StructureSheaf.toStalk k x z)) =
-      (Spec (.of k)).residue cp (ic.hom (StructureSheaf.toStalk k x z)) at hrz
+    change (AlgebraicGeometry.Scheme.residueFieldCongr hxy).hom
+        ((AlgebraicGeometry.Spec (.of k)).residue x (AlgebraicGeometry.StructureSheaf.toStalk k x z)) =
+      (AlgebraicGeometry.Spec (.of k)).residue cp (ic.hom (AlgebraicGeometry.StructureSheaf.toStalk k x z)) at hrz
     rw [hstz] at hrz
     simpa [cp] using
-      congrArg (fun t => (Scheme.residueFieldCongr hxy).symm.hom t) hrz.symm
-  calc ((Spec.map f).residueFieldMap y).hom
-        ((Scheme.residueFieldCongr hxy).symm.hom (fieldResidueEquiv k z))
-      = ((Spec.map f).residueFieldMap y).hom
-          ((Spec (.of k)).residue x (StructureSheaf.toStalk k x z)) :=
-        congrArg (fun t => ((Spec.map f).residueFieldMap y).hom t) hbase
-    _ = (Spec (.of K)).residue y
-          (((Spec.map f).stalkMap y).hom (StructureSheaf.toStalk k x z)) := rfl
-    _ = (Spec (.of K)).residue y (StructureSheaf.toStalk K y (algebraMap k K z)) :=
-        congrArg (fun t => (Spec (.of K)).residue y t)
+      congrArg (fun t => (AlgebraicGeometry.Scheme.residueFieldCongr hxy).symm.hom t) hrz.symm
+  calc ((AlgebraicGeometry.Spec.map f).residueFieldMap y).hom
+        ((AlgebraicGeometry.Scheme.residueFieldCongr hxy).symm.hom (fieldResidueEquiv k z))
+      = ((AlgebraicGeometry.Spec.map f).residueFieldMap y).hom
+          ((AlgebraicGeometry.Spec (.of k)).residue x (AlgebraicGeometry.StructureSheaf.toStalk k x z)) :=
+        congrArg (fun t => ((AlgebraicGeometry.Spec.map f).residueFieldMap y).hom t) hbase
+    _ = (AlgebraicGeometry.Spec (.of K)).residue y
+          (((AlgebraicGeometry.Spec.map f).stalkMap y).hom (AlgebraicGeometry.StructureSheaf.toStalk k x z)) := rfl
+    _ = (AlgebraicGeometry.Spec (.of K)).residue y (AlgebraicGeometry.StructureSheaf.toStalk K y (algebraMap k K z)) :=
+        congrArg (fun t => (AlgebraicGeometry.Spec (.of K)).residue y t)
           (congrArg (fun q : CommRingCat.Hom _ _ => q.hom z) hcat)
     _ = (fieldResidueEquiv K) ((algebraMap k K) z) :=
         (fieldResidueEquiv_apply K (algebraMap k K z)).symm
@@ -192,8 +194,8 @@ fields over the residue field of the base is Noetherian and Gorenstein, provided
 on one of the two factors is finitely generated. -/
 @[ega "IV 6.7.1.1" "more general"]
 private theorem isGorensteinRing_pullbackTensor
-    {X S Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (T : Scheme.Pullback.Triplet f g)
+    {X S Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g)
     (h : (letI := ((S.residueFieldCongr T.hx).inv ≫ f.residueFieldMap T.x).hom.toAlgebra
       Algebra.EssFiniteType (S.residueField T.s) (X.residueField T.x)) ∨
       (letI := ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y).hom.toAlgebra
@@ -218,8 +220,8 @@ private theorem isGorensteinRing_pullbackTensor
   have hp0 : IsPushout (CommRingCat.ofHom a) (CommRingCat.ofHom b)
       T.tensorInl T.tensorInr := by
     simpa [F, A, B, C, a, b,
-      Scheme.Pullback.Triplet.tensor, Scheme.Pullback.Triplet.tensorInl,
-      Scheme.Pullback.Triplet.tensorInr, CommRingCat.of_carrier] using
+      AlgebraicGeometry.Scheme.Pullback.Triplet.tensor, AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInl,
+      AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInr, CommRingCat.of_carrier] using
       (IsPushout.of_hasPushout
         (CommRingCat.ofHom a) (CommRingCat.ofHom b))
   have : IsScalarTower F B C := IsScalarTower.of_algebraMap_eq' (by
@@ -255,28 +257,28 @@ Gorenstein. -/
 @[ega "IV 6.7.1.1" "more general"]
 private theorem isGorensteinLocalRing_stalk_iff_of_isGorensteinRing_tensor
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsLocallyNoetherian X]
-    (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
-    [IsLocallyNoetherian
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u})]
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsLocallyNoetherian X]
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
+    [AlgebraicGeometry.IsLocallyNoetherian
+      (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u})]
     (hT : ∃ hC : IsNoetherianRing
-        (Scheme.Pullback.Triplet.ofPoint (f := f)
-          (g := Spec.map (CommRingCat.ofHom (algebraMap k K))) x').tensor,
+        (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint (f := f)
+          (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) x').tensor,
       letI : IsNoetherianRing
-        (Scheme.Pullback.Triplet.ofPoint (f := f)
-          (g := Spec.map (CommRingCat.ofHom (algebraMap k K))) x').tensor := hC
+        (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint (f := f)
+          (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) x').tensor := hC
       Dualizing.IsGorensteinRing
-        (Scheme.Pullback.Triplet.ofPoint (f := f)
-          (g := Spec.map (CommRingCat.ofHom (algebraMap k K))) x').tensor) :
+        (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint (f := f)
+          (g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) x').tensor) :
     Dualizing.IsGorensteinLocalRing
-        (X.presheaf.stalk ((pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base
+        (X.presheaf.stalk ((pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base
           x')) ↔
       Dualizing.IsGorensteinLocalRing
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk
           x') := by
-  let g := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let g := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let A := X.presheaf.stalk (g.base x')
-  let B := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x'
+  let B := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x'
   let φ := (g.stalkMap x').hom
   obtain ⟨_, hTensor⟩ := hT
   have : IsNoetherianRing A := inferInstance
@@ -292,7 +294,7 @@ private theorem isGorensteinLocalRing_stalk_iff_of_isGorensteinRing_tensor
   have : IsLocalHom (Ideal.Quotient.mk I) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
   have : IsLocalRing (B ⧸ I) := IsLocalRing.of_surjective _ Ideal.Quotient.mk_surjective
-  let p := RingHom.ker (Scheme.Pullback.ofPointTensor x').hom
+  let p := RingHom.ker (AlgebraicGeometry.Scheme.Pullback.ofPointTensor x').hom
   have : p.IsPrime := RingHom.ker_isPrime _
   have hQ : Dualizing.IsGorensteinLocalRing (B ⧸ I) :=
     Dualizing.isGorensteinLocalRing_of_ringEquiv
@@ -305,55 +307,55 @@ generated extension of the ground field of a locally Noetherian scheme. -/
 @[stacks 0C03 "finitely generated field extension"]
 public theorem isGorensteinLocalRing_stalk_iff_of_essFiniteType_fieldExtension
     (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.EssFiniteType k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsLocallyNoetherian X] (x : X)
-    (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
-    (hx' : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
-    letI : IsLocallyNoetherian
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) :=
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
+    (hx' : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
+    letI : AlgebraicGeometry.IsLocallyNoetherian
+        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}) :=
       (AlgebraicGeometry.isLocallyNoetherian_baseChange_iff k K X f).mp inferInstance
     Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) ↔
       Dualizing.IsGorensteinLocalRing
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk
           x') := by
   subst x
-  let Y := pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  let : IsLocallyNoetherian Y :=
+  let Y := pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let : AlgebraicGeometry.IsLocallyNoetherian Y :=
     (AlgebraicGeometry.isLocallyNoetherian_baseChange_iff k K X f).mp inferInstance
-  let qSpec := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let T := Scheme.Pullback.Triplet.ofPoint x'
-  let F := (Spec (.of k)).residueField T.s
-  let L := (Spec (.of K)).residueField T.y
-  have hs : T.s = (IsLocalRing.closedPoint (CommRingCat.of k) : Spec (.of k)) :=
+  let qSpec := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint x'
+  let F := (AlgebraicGeometry.Spec (.of k)).residueField T.s
+  let L := (AlgebraicGeometry.Spec (.of K)).residueField T.y
+  have hs : T.s = (IsLocalRing.closedPoint (CommRingCat.of k) : AlgebraicGeometry.Spec (.of k)) :=
     Subsingleton.elim _ _
-  have hy : T.y = (IsLocalRing.closedPoint (CommRingCat.of K) : Spec (.of K)) :=
+  have hy : T.y = (IsLocalRing.closedPoint (CommRingCat.of K) : AlgebraicGeometry.Spec (.of K)) :=
     Subsingleton.elim _ _
   let e : k ≃+* F := (fieldResidueEquiv k).trans
-    ((Scheme.residueFieldCongr hs.symm).commRingCatIsoToRingEquiv)
+    ((AlgebraicGeometry.Scheme.residueFieldCongr hs.symm).commRingCatIsoToRingEquiv)
   let q : K ≃+* L := (fieldResidueEquiv K).trans
-    ((Scheme.residueFieldCongr hy.symm).commRingCatIsoToRingEquiv)
+    ((AlgebraicGeometry.Scheme.residueFieldCongr hy.symm).commRingCatIsoToRingEquiv)
   let b : F →+* L :=
-    ((Scheme.residueFieldCongr T.hy).inv ≫ qSpec.residueFieldMap T.y).hom
+    ((AlgebraicGeometry.Scheme.residueFieldCongr T.hy).inv ≫ qSpec.residueFieldMap T.y).hom
   have he : b.comp (e : k →+* F) = q.toRingHom.comp (algebraMap k K) := by
-    let x₀ : Spec (.of k) :=
+    let x₀ : AlgebraicGeometry.Spec (.of k) :=
       qSpec.base (IsLocalRing.closedPoint (CommRingCat.of K))
-    let c₀ : Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
+    let c₀ : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint (CommRingCat.of k)
     have h₀ : x₀ = c₀ := Subsingleton.elim _ _
-    let α := ((Spec (.of k)).residueFieldCongr hs.symm).hom
-    let β := ((Spec (.of k)).residueFieldCongr T.hy.symm).hom
-    let γ := ((Spec (.of k)).residueFieldCongr h₀.symm).hom
-    let δ := (Scheme.residueFieldCongr (congrArg qSpec hy.symm)).hom
-    let τ := ((Spec (.of K)).residueFieldCongr hy.symm).hom
+    let α := ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr hs.symm).hom
+    let β := ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr T.hy.symm).hom
+    let γ := ((AlgebraicGeometry.Spec (.of k)).residueFieldCongr h₀.symm).hom
+    let δ := (AlgebraicGeometry.Scheme.residueFieldCongr (congrArg qSpec hy.symm)).hom
+    let τ := ((AlgebraicGeometry.Spec (.of K)).residueFieldCongr hy.symm).hom
     let r₀ := qSpec.residueFieldMap (IsLocalRing.closedPoint (CommRingCat.of K))
     let rT := qSpec.residueFieldMap T.y
     have hsrc : α ≫ β = γ ≫ δ :=
-      (Scheme.residueFieldCongr_trans_hom (Spec (.of k)) hs.symm T.hy.symm).trans
-        (Scheme.residueFieldCongr_trans_hom (Spec (.of k)) h₀.symm (congrArg qSpec hy.symm)).symm
+      (AlgebraicGeometry.Scheme.residueFieldCongr_trans_hom (AlgebraicGeometry.Spec (.of k)) hs.symm T.hy.symm).trans
+        (AlgebraicGeometry.Scheme.residueFieldCongr_trans_hom (AlgebraicGeometry.Spec (.of k)) h₀.symm (congrArg qSpec hy.symm)).symm
     have hnat := qSpec.residueFieldMap_congr' hy.symm
     have hcan' : r₀.hom.comp
         (((fieldResidueEquiv k).trans
-          ((Scheme.residueFieldCongr h₀).symm.commRingCatIsoToRingEquiv) :
-            k →+* (Spec (.of k)).residueField x₀)) =
-          ((fieldResidueEquiv K : K →+* (Spec (.of K)).residueField
+          ((AlgebraicGeometry.Scheme.residueFieldCongr h₀).symm.commRingCatIsoToRingEquiv) :
+            k →+* (AlgebraicGeometry.Spec (.of k)).residueField x₀)) =
+          ((fieldResidueEquiv K : K →+* (AlgebraicGeometry.Spec (.of K)).residueField
             (IsLocalRing.closedPoint (CommRingCat.of K))).comp (algebraMap k K)) :=
       residueFieldMap_spec_field k K
     ext z
@@ -388,36 +390,36 @@ extension of the ground field when the scheme is locally of finite type over tha
 @[stacks 0C03 "arbitrary field extension for a locally finite type scheme"]
 public theorem isGorensteinLocalRing_stalk_iff_of_locallyOfFiniteType
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X)
-    (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}))
-    (hx' : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}))
+    (hx' : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
     Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) ↔
       Dualizing.IsGorensteinLocalRing
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}).presheaf.stalk
           x') := by
   subst x
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let Y := pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  let : IsLocallyNoetherian Y :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (Spec.map
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let Y := pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
+  let : AlgebraicGeometry.IsLocallyNoetherian Y :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (algebraMap k K))))
-  let qSpec := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let T := Scheme.Pullback.Triplet.ofPoint x'
-  let F := (Spec (.of k)).residueField T.s
+  let qSpec := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint x'
+  let F := (AlgebraicGeometry.Spec (.of k)).residueField T.s
   let Ares := X.residueField T.x
-  let e : (Spec (.of k)).residueField (f.base T.x) ≃+* F :=
-    (Spec (.of k)).residueFieldCongr T.hx |>.commRingCatIsoToRingEquiv
+  let e : (AlgebraicGeometry.Spec (.of k)).residueField (f.base T.x) ≃+* F :=
+    (AlgebraicGeometry.Spec (.of k)).residueFieldCongr T.hx |>.commRingCatIsoToRingEquiv
   let a : F →+* Ares :=
     (f.residueFieldMap T.x).hom.comp (e.symm : _ →+* _)
-  let : Algebra ((Spec (.of k)).residueField (f.base T.x)) Ares :=
+  let : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f.base T.x)) Ares :=
     (f.residueFieldMap T.x).hom.toAlgebra
   have he : a.comp (e : _ →+* F) = (f.residueFieldMap T.x).hom := by
     ext z
     simp [a]
-  have hfin : (let : Algebra ((Spec (.of k)).residueField (f.base T.x)) Ares :=
+  have hfin : (let : Algebra ((AlgebraicGeometry.Spec (.of k)).residueField (f.base T.x)) Ares :=
       (f.residueFieldMap T.x).hom.toAlgebra
-      Algebra.EssFiniteType ((Spec (.of k)).residueField (f.base T.x)) Ares) :=
+      Algebra.EssFiniteType ((AlgebraicGeometry.Spec (.of k)).residueField (f.base T.x)) Ares) :=
     residueField_essFiniteType_of_locallyOfFiniteType f T.x
   have hExt : (let : Algebra F Ares := a.toAlgebra; Algebra.EssFiniteType F Ares) :=
     essFiniteType_of_fieldEquivs e (RingEquiv.refl Ares) hfin a he
@@ -425,3 +427,4 @@ public theorem isGorensteinLocalRing_stalk_iff_of_locallyOfFiniteType
   exact isGorensteinLocalRing_stalk_iff_of_isGorensteinRing_tensor k K X f x' hT
 
 end AlgebraicGeometry
+end Stacks

@@ -33,6 +33,7 @@ homology sequence.
 
 @[expose] public section
 
+namespace Stacks
 section
 
 /-!
@@ -406,3 +407,4 @@ end ShortExactSequence
 end StacksDifferentialObject
 
 end
+end Stacks

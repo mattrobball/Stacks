@@ -67,7 +67,7 @@ All of this lives in the namespace `Stacks.CechSite.FinalCover`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite ComplexShape
-open Stacks.Cohomology.SiteModules StacksDraft.TotalComplexQuasiIso
+open Stacks.Cohomology.SiteModules _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe w v u r uA
 
@@ -333,14 +333,14 @@ lemma totalAugmentation_f (hD : J.CoversTop D)
 complex of the inclusion `N ⟶ I^0`, landing in the column of resolution degree zero. -/
 def cechToTotal {N : SheafOfModules.{max u v w} R} (I : InjectiveResolution N) :
     (cechIntFunctor R φ D).obj N ⟶ (cechBicomplex R φ D I.cochainComplex).total (up ℤ) where
-  f p := ((cechIntFunctor R φ D).map I.inclusionZero).f p ≫
+  f p := ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f p ≫
     (cechBicomplex R φ D I.cochainComplex).ιTotal (up ℤ) 0 p p (by simp)
   comm' p p' hpp' := by
     obtain rfl : p + 1 = p' := hpp'
-    have h : (cechIntFunctor R φ D).map I.inclusionZero ≫
+    have h : (cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I) ≫
         (cechIntFunctor R φ D).map (I.cochainComplex.d 0 1) = 0 := by
-      rw [← Functor.map_comp, InjectiveResolution.inclusionZero_comp_d, Functor.map_zero]
-    have hz : ((cechIntFunctor R φ D).map I.inclusionZero).f p ≫
+      rw [← Functor.map_comp, CategoryTheory.InjectiveResolution.inclusionZero_comp_d, Functor.map_zero]
+    have hz : ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f p ≫
         ((cechBicomplex R φ D I.cochainComplex).d 0 (0 + 1)).f p = 0 := by
       rw [show (0 : ℤ) + 1 = 1 by norm_num]
       have hd : (cechBicomplex R φ D I.cochainComplex).d 0 1 =
@@ -351,13 +351,13 @@ def cechToTotal {N : SheafOfModules.{max u v w} R} (I : InjectiveResolution N) :
       Preadditive.comp_add, ← Category.assoc, hz, zero_comp, zero_add,
       Int.negOnePow_zero, one_smul, ← Category.assoc, ← Category.assoc]
     congr 1
-    exact ((cechIntFunctor R φ D).map I.inclusionZero).comm p (p + 1)
+    exact ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).comm p (p + 1)
 
 /-- **The map `β`, as a map into the zeroth row of the flipped Čech double complex**. -/
 def betaRow {N : SheafOfModules.{max u v w} R} (I : InjectiveResolution N) :
     (cechIntFunctor R φ D).obj N ⟶ rowZero (cechBicomplex R φ D I.cochainComplex).flip where
-  f p := ((cechIntFunctor R φ D).map I.inclusionZero).f p
-  comm' p p' _ := ((cechIntFunctor R φ D).map I.inclusionZero).comm p p'
+  f p := ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f p
+  comm' p p' _ := ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).comm p p'
 
 /-- The rows of the Čech double complex of an injective resolution are exact away from
 resolution degree zero, for a sheaf of modules acyclic on every `D_x`. -/
@@ -384,39 +384,39 @@ lemma inducesIsoKernel_betaRow [EnoughInjectives (SheafOfModules.{max u v w} R)]
         ((cechBicomplex R φ D I.cochainComplex).flip.X p).d 0 1 = 0,
       IsIso (kernel.lift (((cechBicomplex R φ D I.cochainComplex).flip.X p).d 0 1)
         ((betaRow R φ D I).f p) hβ) := by
-  have hz := InjectiveResolution.inclusionZero_comp_d I
+  have hz := CategoryTheory.InjectiveResolution.inclusionZero_comp_d I
   have hβ : (betaRow R φ D I).f p ≫
       ((cechBicomplex R φ D I.cochainComplex).flip.X p).d 0 1 = 0 := by
-    change ((cechIntFunctor R φ D).map I.inclusionZero).f p ≫
+    change ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f p ≫
       ((cechIntFunctor R φ D).map (I.cochainComplex.d 0 1)).f p = 0
     rw [← HomologicalComplex.comp_f, ← Functor.map_comp, hz, Functor.map_zero,
       HomologicalComplex.zero_f]
   refine ⟨hβ, ?_⟩
   let := HasDerivedCategory.standard (SheafOfModules.{max u v w} R)
-  have hmonoξ : Mono I.inclusionZero := Stacks.CechSite.Acyclic.mono_inclusionZero I
+  have hmonoξ : Mono (CategoryTheory.InjectiveResolution.inclusionZero I) := Stacks.CechSite.Acyclic.mono_inclusionZero I
   rcases lt_or_ge p 0 with hp | hp
   · refine isIso_of_isZero _ (isZero_cechIntFunctor_X R φ D N p hp) ?_
     exact IsZero.of_mono (kernel.ι _)
       (isZero_cechBicomplex_X_X R φ D I.cochainComplex 0 p (Or.inr hp))
   · obtain ⟨i, rfl⟩ : ∃ i : ℕ, (i : ℤ) = p := ⟨p.toNat, by omega⟩
-    have hS : (ShortComplex.mk I.inclusionZero (I.cochainComplex.d 0 1) hz).Exact :=
+    have hS : (ShortComplex.mk (CategoryTheory.InjectiveResolution.inclusionZero I) (I.cochainComplex.d 0 1) hz).Exact :=
       Stacks.CechSite.Acyclic.exact_inclusionZero I
     have hexT := hS.map_of_mono_of_preservesKernel (cechTermFunctor R φ D i) hmonoξ
       inferInstance
     have hmono : Mono ((betaRow R φ D I).f (i : ℤ)) := by
-      have : Mono (((cechFunctor R φ D).map I.inclusionZero).f i) :=
-        (inferInstance : Mono ((cechTermFunctor R φ D i).map I.inclusionZero))
-      change Mono (((cechIntFunctor R φ D).map I.inclusionZero).f (i : ℤ))
-      rw [cechIntFunctor_map_f R φ D I.inclusionZero i i rfl]
+      have : Mono (((cechFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f i) :=
+        (inferInstance : Mono ((cechTermFunctor R φ D i).map (CategoryTheory.InjectiveResolution.inclusionZero I)))
+      change Mono (((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f (i : ℤ))
+      rw [cechIntFunctor_map_f R φ D (CategoryTheory.InjectiveResolution.inclusionZero I) i i rfl]
       infer_instance
-    have eiso : (ShortComplex.mk I.inclusionZero (I.cochainComplex.d 0 1) hz).map
+    have eiso : (ShortComplex.mk (CategoryTheory.InjectiveResolution.inclusionZero I) (I.cochainComplex.d 0 1) hz).map
           (cechTermFunctor R φ D i) ≅
         ShortComplex.mk ((betaRow R φ D I).f (i : ℤ))
           (((cechBicomplex R φ D I.cochainComplex).flip.X (i : ℤ)).d 0 1) hβ :=
       ShortComplex.isoMk ((cechEvalIso R φ D i).app N).symm
         ((cechEvalIso R φ D i).app (I.cochainComplex.X 0)).symm
         ((cechEvalIso R φ D i).app (I.cochainComplex.X 1)).symm
-        ((cechEvalIso R φ D i).inv.naturality I.inclusionZero).symm
+        ((cechEvalIso R φ D i).inv.naturality (CategoryTheory.InjectiveResolution.inclusionZero I)).symm
         ((cechEvalIso R φ D i).inv.naturality (I.cochainComplex.d 0 1)).symm
     exact @Stacks.Cohomology.CechTotalComparison.isIso_kernelLift_of_mono_of_exact
       _ _ _ _ _ _ _ _ _ hmono (ShortComplex.exact_of_iso eiso hexT)
@@ -488,12 +488,12 @@ lemma cechToTotal_naturality {N N' : SheafOfModules.{max u v w} R} {g : N ⟶ N'
     cechToTotal R φ D I ≫ HomologicalComplex₂.total.map (cechBicomplexMap R φ D ψ.hom') (up ℤ) =
       (cechIntFunctor R φ D).map g ≫ cechToTotal R φ D I' := by
   refine HomologicalComplex.hom_ext _ _ (fun p ↦ ?_)
-  have key : ((cechIntFunctor R φ D).map I.inclusionZero).f p ≫
+  have key : ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I)).f p ≫
       ((cechIntFunctor R φ D).map (ψ.hom'.f 0)).f p =
       ((cechIntFunctor R φ D).map g).f p ≫
-      ((cechIntFunctor R φ D).map I'.inclusionZero).f p := by
+      ((cechIntFunctor R φ D).map (CategoryTheory.InjectiveResolution.inclusionZero I')).f p := by
     rw [← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, ← Functor.map_comp,
-      ← Functor.map_comp, InjectiveResolution.inclusionZero_comp_hom'_f_zero]
+      ← Functor.map_comp, CategoryTheory.InjectiveResolution.inclusionZero_comp_hom'_f_zero]
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f]
   dsimp only [cechToTotal]
   rw [Category.assoc, HomologicalComplex₂.ιTotal_map, ← Category.assoc]
@@ -565,7 +565,7 @@ def cechComparison (hD : J.CoversTop D) (N : SheafOfModules.{max u v w} R)
   DerivedCategory.Plus.Q.map (cechToTotalPlus R φ D I) ≫
     inv (DerivedCategory.Plus.Q.map (totalAugmentationPlus R φ D hD I)) ≫
     (DerivedCategory.Plus.qhQIso (sectionsPlus R φ I)).inv ≫
-    I.toRightDerivedPlus (baseGlobalSections R φ)
+    (CategoryTheory.InjectiveResolution.toRightDerivedPlus (J := I) (baseGlobalSections R φ))
 
 omit [HasDerivedCategory (SheafOfModules.{max u v w} R)]
   [HasDerivedCategory (ModuleCat.{max u v w} A)] in
@@ -629,7 +629,7 @@ lemma cechComparison_naturality (hD : J.CoversTop D)
       (cechDerivedFunctor R φ D).map g ≫ cechComparison R φ D hD N' I' := by
   have := isIso_Q_map_totalAugmentationPlus R φ D hD I
   have := isIso_Q_map_totalAugmentationPlus R φ D hD I'
-  have h1 := InjectiveResolution.toRightDerivedPlus_naturality (baseGlobalSections R φ) ψ
+  have h1 := CategoryTheory.InjectiveResolution.toRightDerivedPlus_naturality (baseGlobalSections R φ) ψ
   have h2 := DerivedCategory.Plus.qhQIso_naturality
     (ObjectProperty.homMk (((baseGlobalSections R φ).mapHomologicalComplex (up ℤ)).map ψ.hom') :
       sectionsPlus R φ I ⟶ sectionsPlus R φ I')
@@ -643,7 +643,7 @@ lemma cechComparison_eq (hD : J.CoversTop D) (N : SheafOfModules.{max u v w} R)
     (I : InjectiveResolution N) :
     cechComparison R φ D hD N (InjectiveResolution.of N) = cechComparison R φ D hD N I := by
   simpa using cechComparison_naturality R φ D hD
-    (InjectiveResolution.homOfDesc (𝟙 N) (InjectiveResolution.of N) I)
+    (CategoryTheory.InjectiveResolution.homOfDesc (𝟙 N) (InjectiveResolution.of N) I)
 
 /-- **The comparison `Č(D, -) ⟶ RΓ(C, -)`** of functors from sheaves of modules to `D⁺(A)`, for a
 family `D` covering the final object: at `N` it is `Q(β) ≫ Q(α)⁻¹` followed by the identification
@@ -652,7 +652,7 @@ def cechToDerivedGlobalSections (hD : J.CoversTop D) :
     cechDerivedFunctor R φ D ⟶ derivedGlobalSectionsFunctor R φ where
   app N := cechComparison R φ D hD N (InjectiveResolution.of N)
   naturality N N' g := (cechComparison_naturality R φ D hD
-    (InjectiveResolution.homOfDesc g (InjectiveResolution.of N)
+    (CategoryTheory.InjectiveResolution.homOfDesc g (InjectiveResolution.of N)
       (InjectiveResolution.of N'))).symm
 
 /-- The component of the comparison at `N` is computed by any injective resolution of `N`. -/
@@ -675,7 +675,7 @@ theorem isIso_cechToDerivedGlobalSections_app (hD : J.CoversTop D)
   have := isIso_Q_map_totalAugmentationPlus R φ D hD (InjectiveResolution.of N)
   have := isIso_Q_map_of_quasiIso (cechToTotalPlus R φ D (InjectiveResolution.of N))
     (quasiIso_cechToTotal R φ D (InjectiveResolution.of N) hac)
-  have hT := InjectiveResolution.isIso_toRightDerivedPlus (baseGlobalSections R φ)
+  have hT := CategoryTheory.InjectiveResolution.isIso_toRightDerivedPlus (baseGlobalSections R φ)
     (InjectiveResolution.of N)
   dsimp only [cechToDerivedGlobalSections, cechComparison]
   exact IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' inferInstance

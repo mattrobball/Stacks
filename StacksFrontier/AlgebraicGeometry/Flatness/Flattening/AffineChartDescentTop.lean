@@ -61,9 +61,10 @@ asked without that hypothesis, is not weaker.
 * [Stacks Project, Tag 05B9](https://stacks.math.columbia.edu/tag/05B9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -158,3 +159,4 @@ theorem affineChartFlatteningCentre_top_iff {S X : Scheme.{u}} (f : X ⟶ S) (F 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,6 +30,7 @@ isomorphisms on sections, against the counits of the right Kan extensions.
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -42,7 +43,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -83,15 +84,15 @@ theorem crisZariskiLeftRanIso_hom_app_app_comp_ranCounitCoeff
   have hexp : ((crisZariskiLeftRanIso S S' fS fX hf E).hom.app P).app
         ((dominationToOpens S S' fS fX hf).obj d) =
       ((forgetToOpens S').op.ran.map (Functor.whiskerLeft (CrystallineThickening.ι S').op
-          ((Functor.ranCompIsoOfAdjunctions E
+          ((CategoryTheory.Functor.ranCompIsoOfAdjunctions E
             (CrystallineThickening.ι S).op
             (changeBase S S' fS fX hf).op).inv.app P))).app
           ((dominationToOpens S S' fS fX hf).obj d) ≫
         ((forgetToOpens S').op.ran.map
-            ((TwoSquare.ranCommaIso (H := E)
+            ((CategoryTheory.TwoSquare.ranCommaIso (H := E)
               (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf)).hom.app P)).app
             ((dominationToOpens S S' fS fX hf).obj d) ≫
-          ((Functor.ranCompIsoOfAdjunctions E
+          ((CategoryTheory.Functor.ranCompIsoOfAdjunctions E
             (Comma.fst (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf))
             (forgetToOpens S').op).inv.app
               (Comma.snd (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf) ⋙
@@ -102,31 +103,31 @@ theorem crisZariskiLeftRanIso_hom_app_app_comp_ranCounitCoeff
       Functor.associator_inv_app, Category.id_comp, Iso.symm_hom, Functor.isoWhiskerLeft_hom,
       Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app, Functor.whiskerRight_app,
       Functor.whiskeringLeft_obj_obj, Functor.comp_map, Functor.whiskeringLeft_obj_map]
-  have hA := Functor.ranCompIso_inv_app_app_comp_ranCounit E
+  have hA := CategoryTheory.Functor.ranCompIso_inv_app_app_comp_ranCounit E
     (Comma.fst (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf))
     (forgetToOpens S').op
     (Comma.snd (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf) ⋙ P) d
-  have hD := TwoSquare.ranBaseChange_app_app_ranCounit (D := E)
-    (TwoSquare.commaSquare (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf)) P d
-  have hF := Functor.ranCompIso_inv_app_app_comp_ranCounit E
+  have hD := CategoryTheory.TwoSquare.ranBaseChange_app_app_ranCounit (D := E)
+    (CategoryTheory.TwoSquare.commaSquare (CrystallineThickening.ι S').op (crisToBigOp S S' fS fX hf)) P d
+  have hF := CategoryTheory.Functor.ranCompIso_inv_app_app_comp_ranCounit E
     (CrystallineThickening.ι S).op (changeBase S S' fS fX hf).op P d.right
   have hB := congrArg (fun t ↦ NatTrans.app t d.left)
     ((forgetToOpens S').op.ranCounit.naturality
-      ((TwoSquare.ranCommaIso (H := E) (CrystallineThickening.ι S').op
+      ((CategoryTheory.TwoSquare.ranCommaIso (H := E) (CrystallineThickening.ι S').op
         (crisToBigOp S S' fS fX hf)).hom.app P))
   have hC := congrArg (fun t ↦ NatTrans.app t d.left)
     ((forgetToOpens S').op.ranCounit.naturality
       (Functor.whiskerLeft (CrystallineThickening.ι S').op
-        ((Functor.ranCompIsoOfAdjunctions E (CrystallineThickening.ι S).op
+        ((CategoryTheory.Functor.ranCompIsoOfAdjunctions E (CrystallineThickening.ι S).op
           (changeBase S S' fS fX hf).op).inv.app P)))
-  have hE := ((Functor.ranCompIsoOfAdjunctions E
+  have hE := ((CategoryTheory.Functor.ranCompIsoOfAdjunctions E
     (CrystallineThickening.ι S).op (changeBase S S' fS fX hf).op).inv.app P).naturality d.hom
   rw [hexp]
   dsimp only [dominationRan, dominationToOpens]
   simp only [NatTrans.comp_app, Functor.comp_obj, Functor.comp_map,
     Functor.whiskeringLeft_obj_obj, Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app,
-    Functor.id_map, Comma.fst_obj, Comma.snd_obj, TwoSquare.commaSquare_app,
-    TwoSquare.ranCommaIso, asIso_hom, Category.assoc] at hA hB hC hD hE hF ⊢
+    Functor.id_map, Comma.fst_obj, Comma.snd_obj, CategoryTheory.TwoSquare.commaSquare_app,
+    CategoryTheory.TwoSquare.ranCommaIso, asIso_hom, Category.assoc] at hA hB hC hD hE hF ⊢
   rw [hA, reassoc_of% hB, hD, reassoc_of% hC, reassoc_of% hE.symm, hF]
 
 /-- **The flattening, read against the counits.** At the open of `X'` a dominating pair `(A, C, k)`
@@ -353,3 +354,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

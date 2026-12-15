@@ -75,17 +75,19 @@ gives `HasExt.{u + 1}` and is declared later, so it otherwise wins the search fo
 * [Stacks Project, Tag 0A3K](https://stacks.math.columbia.edu/tag/0A3K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] CategoryTheory.IsGrothendieckAbelian.hasExt
 
-variable (X : Scheme.{u}) (F : X.Modules) [F.IsQuasicoherent]
+variable (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules) [F.IsQuasicoherent]
   [HasExt.{u} (Sheaf (Opens.grothendieckTopology (X : Type u)) AddCommGrpCat.{u})]
 
 /-- **Zariski cohomology of a quasi-coherent module is global small étale cohomology of its
@@ -107,7 +109,7 @@ def hgroupIsoSmallEtaleGlobalCohomology (n : ℕ) :
       AddCommGrpCat.of (Sheaf.H.{u, u} (smallEtaleAssociatedSheaf X F) (n + 1)) :=
   hgroupIsoSheafCohomology F ⊤ n ≪≫
     smallEtaleQuasiCoherentGlobalCohomologyIso X F (n + 1) ≪≫
-      Stacks.Cohomology.TerminalCohomology.h'IsoH (Scheme.smallEtaleTopology X)
+      Stacks.Cohomology.TerminalCohomology.h'IsoH (AlgebraicGeometry.Scheme.smallEtaleTopology X)
         (smallEtaleAssociatedSheaf X F) (n + 1) _ (isTerminal_opensToEtale_top X)
 
 /-- **Vanishing of the Zariski cohomology of a quasi-coherent module is vanishing of the global
@@ -137,3 +139,4 @@ theorem subsingleton_sheafH_smallEtaleAssociatedSheaf_of_isZero_hgroup (i : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

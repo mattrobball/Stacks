@@ -86,7 +86,7 @@ is the locally small one, which is the model the chart statements of
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -98,7 +98,7 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-- **The affine-chart description of `f^!𝒪_Y`.** The object `ω` of `D(𝒪_X)` restricts, on an
 affine open `U ⊆ X` lying over an affine open `V ⊆ Y`, to the associated sheaf of the algebraic
@@ -144,7 +144,7 @@ theorem derivedCategoryBBounded_upperShriekFunctor_structureModel
   have hUn : IsNoetherianRing Γ(X.left, U) :=
     IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   exact Dualizing.upperShriekFunctor_derivedCategoryBBounded_of_perfect.{u, u} p
-    (HasRingHomProperty.appLE @Perfect f.left inferInstance ⟨V, hV⟩ ⟨U, hU⟩ hUV)
+    (HasRingHomProperty.appLE @AlgebraicGeometry.Perfect f.left inferInstance ⟨V, hV⟩ ⟨U, hU⟩ hUV)
     (derivedCategoryBBounded_structureModel (Y := Y) V)
 
 /-- **Pseudo-coherence from the chart description.** In Situation 48.16.1, let `f : X ⟶ Y` be a
@@ -162,20 +162,20 @@ theorem isPseudoCoherent_of_isShriekOfStructureSheafOnCharts
     [Flat f.left] [LocallyOfFinitePresentation f.left]
     (ω : quasiCoherentDerivedCategory.{u + 1, u} X.left)
     (hw : IsShriekOfStructureSheafOnCharts f ω.obj) :
-    RingedSpace.IsPseudoCoherent (X := X.left.toRingedSpace) ω.obj := by
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.left.toRingedSpace) ω.obj := by
   have hXn := isLocallyNoetherian_left X
   have hXc : CompactSpace X.left := by
     have : CompactSpace ((Functor.fromPUnit S).obj X.right) :=
       inferInstanceAs (CompactSpace S)
     exact QuasiCompact.compactSpace_of_compactSpace X.hom
-  have hXN : IsNoetherian X.left := ⟨⟩
+  have hXN : AlgebraicGeometry.IsNoetherian X.left := ⟨⟩
   have hmodels : ∀ x : X.left, HasTildeModelAt.{u, u + 1} ω.obj x := by
     intro x
     obtain ⟨U, hU, V, hV, hUV, hxU, p, he⟩ := hw x
     exact ⟨U, hU, hxU, _,
       derivedCategoryBBounded_upperShriekFunctor_structureModel f hU hV hUV p, he⟩
   have hbdd : DerivedCategoryB.derivedCategoryBBounded
-      (fun M : X.left.Modules => _root_.SheafOfModules.IsCoherent M) ω.obj :=
+      (fun M : X.left.Modules => Root.SheafOfModules.IsCoherent M) ω.obj :=
     ⟨isBounded_of_tildeModels hmodels, fun i => isCoherent_homology_of_tildeModels hmodels i⟩
   exact ((AlgebraicGeometry.isBounded_and_isPseudoCoherent_iff_boundedCoherent X.left
     ω.obj).2 hbdd).2
@@ -190,16 +190,16 @@ The first assertion of [Stacks, Tag 0E9T] itself is proved in
 theorem isPerfectRelativeTo_iff_locallyHasFiniteTorDimension
     [Flat f.left] [LocallyOfFinitePresentation f.left]
     (D : ∀ U : Opens
-        (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base).carrier,
-      RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage Y.left.toRingedSpace f.left.base).restrict
+        (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base).carrier,
+      AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
+        ((AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base).restrict
           U.isOpenEmbedding))
     (ω : quasiCoherentDerivedCategory.{u + 1, u} X.left)
     (hw : IsShriekOfStructureSheafOnCharts f ω.obj) :
-    f.left.IsPerfectRelativeTo D ω.obj ↔
-      RingedSpace.LocallyHasFiniteTorDimension
-        (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base) D
-        ((Scheme.Hom.derivedScalarRestriction f.left).obj ω.obj) :=
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f.left D ω.obj) ↔
+      AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension
+        (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base) D
+        ((AlgebraicGeometry.Scheme.Hom.derivedScalarRestriction f.left).obj ω.obj) :=
   ⟨fun h => h.2,
     fun h => ⟨isPseudoCoherent_of_isShriekOfStructureSheafOnCharts f ω hw, h⟩⟩
 

@@ -82,7 +82,7 @@ variable (C : ChowSituation.{u}) (G : GysinSystem C) {X Y Y' : Scheme.{u}}
   (hgys : G.IsNaturalUnderBaseChangeIso)
   (hres : envelopeDescentRes₁ C G sX sY f hf g p hgys c' =
     envelopeDescentRes₂ C G sX sY f hf g p hgys c')
-  (hgE : IsEnvelope g)
+  (hgE : AlgebraicGeometry.IsEnvelope g)
 
 /-- **Stacks 0B76 (3) for the descended cap operation**, for a Gysin system natural under proper
 pushforward (Stacks 02TA) and under the comparison of iterated pullbacks. -/
@@ -90,15 +90,15 @@ theorem envelopeDescentCap_gysin_naturality (hprop : G.IsNaturalUnderProperPushf
     (hcomp : G.IsNaturalUnderPullbackCompPushforward) {T : Scheme.{u}} (t : T ⟶ Y)
     [LocallyOfFiniteType t] (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback f t).sheaf.obj
-      (pullback f t).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback f t).sheaf.obj
+      (Limits.pullback f t).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd f t)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd f t)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd f t) L s
-    let E := Stacks.Divisors.zeroScheme (pullback f t) L' s'
-    ∀ (e : pullback f (D.subschemeι ≫ t) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback f t) L' s'
+    ∀ (e : Limits.pullback f (D.subschemeι ≫ t) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap f t D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst f t ≫ sX) =
         pullback.fst f (D.subschemeι ≫ t) ≫ sX)
@@ -120,7 +120,7 @@ theorem envelopeDescentCap_gysin_naturality (hprop : G.IsNaturalUnderProperPushf
   set t₁ := pullback.fst g t with ht₁
   set L₁ := (Scheme.Modules.pullback g₁).obj L with hL₁
   set s₁ := AlgebraicGeometry.pullbackGlobalSections g₁ L s with hs₁
-  set D₁ := Stacks.Divisors.zeroScheme (pullback g t) L₁ s₁ with hD₁
+  set D₁ := Stacks.Divisors.zeroScheme (Limits.pullback g t) L₁ s₁ with hD₁
   set j₂ := zeroSchemePullbackHom g₁ L s with hj₂def
   have hj₂ : j₂ ≫ D.subschemeι = D₁.subschemeι ≫ g₁ := zeroSchemePullbackHom_subschemeι g₁ L s
   have hm₀ : (D₁.subschemeι ≫ t₁) ≫ g = j₂ ≫ (D.subschemeι ≫ t) := by
@@ -130,10 +130,10 @@ theorem envelopeDescentCap_gysin_naturality (hprop : G.IsNaturalUnderProperPushf
   set snd' := pullback.snd (pullback.snd f g) t₁ with hsnd'
   have hq : H ≫ pullback.snd f t = snd' ≫ g₁ := envelopeDescentMap_snd f g t g₁ t₁ _
   set ZA := pullbackZeroScheme H L' s' with hZAdef
-  set ZB := Stacks.Divisors.zeroScheme (pullback (pullback.snd f g) t₁)
+  set ZB := Stacks.Divisors.zeroScheme (Limits.pullback (pullback.snd f g) t₁)
     ((Scheme.Modules.pullback snd').obj L₁)
     (AlgebraicGeometry.pullbackGlobalSections snd' L₁ s₁) with hZBdef
-  set ZQ := Stacks.Divisors.zeroScheme (pullback (pullback.snd f g) t₁)
+  set ZQ := Stacks.Divisors.zeroScheme (Limits.pullback (pullback.snd f g) t₁)
     ((Scheme.Modules.pullback (snd' ≫ g₁)).obj L)
     (AlgebraicGeometry.pullbackGlobalSections (snd' ≫ g₁) L s) with hZQdef
   have hZA : ZA = ZQ := Stacks.Divisors.zeroScheme_pullback_comp_eq H (pullback.snd f t)

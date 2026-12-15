@@ -57,9 +57,10 @@ class `WAdm^{adic*}`.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -112,8 +113,9 @@ theorem adicStarPropertyIsStableUnderComposition_iff
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GBE, second half: the variant of Lemma 0GBD for locally adic\* formal algebraic
 spaces.** Let `P` be a local property of morphisms of `WAdm^{adic*}` (Remark 0ANH), invariant
@@ -141,7 +143,7 @@ theorem pullback_snd_hasProperty_of_isLocallyAdicStar
     (hX : IsLocallyAdicStar B S hS X) (hY : IsLocallyAdicStar B S hS Y)
     (hZ : IsLocallyAdicStar B S hS Z)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsAdicStar P f) :
-    IsLocallyAdicStar B S hS (pullback f g) ∧
+    IsLocallyAdicStar B S hS (Limits.pullback f g) ∧
       HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsAdicStar P
         (pullback.snd f g) ∧
       HasPropertyAfterTargetCover B S hS TopologicalRing.IsAdicStar P (pullback.snd f g) ∧
@@ -164,3 +166,4 @@ theorem pullback_snd_hasProperty_of_isLocallyAdicStar
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

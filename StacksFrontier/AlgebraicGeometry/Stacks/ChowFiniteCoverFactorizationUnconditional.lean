@@ -29,15 +29,17 @@ that existence is the finite-surjective part of [Stacks, Proposition 09YC],
 * [Stacks Project, Tag 09YC](https://stacks.math.columbia.edu/tag/09YC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **[Stacks, Tag 0CQ6].** Let `Y` be a quasi-compact and quasi-separated algebraic space over
 `S`, let `V ⊆ Y` be a quasi-compact open subspace and let `f : 𝒳 ⟶ V` be a surjective and flat
@@ -87,3 +89,4 @@ theorem exists_finite_surjective_zariskiLocal_factorization
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -40,6 +40,7 @@ terms of the open subschemes `f⁻¹(U)` is deduced from it through
 
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -47,22 +48,23 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {S T Y : Scheme.{u}}
+variable {S T Y : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The preimage of an open as a fibre product -/
 
 /-- The preimage of an open `U` of `S` along `f : T ⟶ S`, as the fibre product `T ×_S U`. -/
 noncomputable def preimageIsoPullback (f : T ⟶ S) (U : S.Opens) :
     (f ⁻¹ᵁ U).toScheme ≅ pullback f U.ι :=
-  (isPullback_morphismRestrict f U).flip.isoPullback
+  (AlgebraicGeometry.isPullback_morphismRestrict f U).flip.isoPullback
 
 /-- Composed with the first projection `T ×_S U ⟶ T`, the identification `f⁻¹(U) ≅ T ×_S U` is
 the inclusion of `f⁻¹(U)` in `T`. -/
 @[reassoc]
 lemma preimageIsoPullback_hom_fst (f : T ⟶ S) (U : S.Opens) :
     (preimageIsoPullback f U).hom ≫ pullback.fst f U.ι = (f ⁻¹ᵁ U).ι :=
-  (isPullback_morphismRestrict f U).flip.isoPullback_hom_fst
+  (AlgebraicGeometry.isPullback_morphismRestrict f U).flip.isoPullback_hom_fst
 
 /-- Composed with the inclusion of `f⁻¹(U)` in `T`, the inverse of the identification
 `f⁻¹(U) ≅ T ×_S U` is the first projection `T ×_S U ⟶ T`. -/
@@ -79,7 +81,7 @@ lemma map_comp_preimageIsoPullback_inv (f : T ⟶ S) {U V : S.Opens} (h : U ≤ 
         (preimageIsoPullback f V).inv =
       (preimageIsoPullback f U).inv ≫ T.homOfLE (f.preimage_mono h) := by
   apply (cancel_mono (f ⁻¹ᵁ V).ι).mp
-  simp only [Category.assoc, preimageIsoPullback_inv_comp_ι, Scheme.homOfLE_ι]
+  simp only [Category.assoc, preimageIsoPullback_inv_comp_ι, AlgebraicGeometry.Scheme.homOfLE_ι]
   rw [pullback.lift_fst, Category.comp_id]
 
 /-! ### Gluing over the fibre products -/
@@ -95,7 +97,7 @@ include hg
 /-- A morphism out of `T` assembled from morphisms on the fibre products `T ×_S U`, for `U` an
 affine open of `S`, that are compatible with the canonical maps between them. -/
 noncomputable def glueOverAffinePullbacks : T ⟶ Y :=
-  Scheme.OpenCover.glueMorphismsOfLocallyDirected
+  AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected
     (S.directedAffineCover.pullback₁ f : T.OpenCover) g
     fun {i j} hij => hg i j (leOfHom hij)
 
@@ -104,7 +106,7 @@ noncomputable def glueOverAffinePullbacks : T ⟶ Y :=
 @[reassoc]
 lemma fst_comp_glueOverAffinePullbacks (U : S.affineOpens) :
     pullback.fst f U.val.ι ≫ glueOverAffinePullbacks f g hg = g U :=
-  Scheme.OpenCover.map_glueMorphismsOfLocallyDirected
+  AlgebraicGeometry.Scheme.OpenCover.map_glueMorphismsOfLocallyDirected
     (S.directedAffineCover.pullback₁ f : T.OpenCover) g
     (fun {i j} hij => hg i j (leOfHom hij)) U
 
@@ -114,7 +116,7 @@ end
 `U` of `S` are equal. -/
 lemma hom_ext_of_affinePullbacks (f : T ⟶ S) {a b : T ⟶ Y}
     (h : ∀ U : S.affineOpens, pullback.fst f U.val.ι ≫ a = pullback.fst f U.val.ι ≫ b) : a = b :=
-  Scheme.Cover.hom_ext (S.directedAffineCover.pullback₁ f : T.OpenCover) a b h
+  AlgebraicGeometry.Scheme.Cover.hom_ext (S.directedAffineCover.pullback₁ f : T.OpenCover) a b h
 
 /-! ### Gluing over the preimages -/
 
@@ -151,3 +153,4 @@ lemma hom_ext_of_affinePreimages (f : T ⟶ S) {a b : T ⟶ Y}
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

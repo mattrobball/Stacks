@@ -35,6 +35,7 @@ faithful, and base change on finite étale covers is, after that inclusion, base
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -42,8 +43,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Base change of finite étale covers along a universal homeomorphism is full.** Let
 `f : X ⟶ Y` be a universal homeomorphism and let `V₁`, `V₂` be finite étale covers of `Y`. Every
@@ -56,11 +58,11 @@ Tag 0BTY (`Stacks.Etale.etalePullback_full_of_universalHomeomorphism`). -/
 theorem full_finiteEtaleBaseChange_of_universalHomeomorphism (f : X ⟶ Y)
     [UniversalHomeomorphism f] : (finiteEtaleBaseChange f).Full := by
   have hpb : MorphismProperty.HasPullbacksAlong
-      (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
   have hbc : MorphismProperty.IsStableUnderBaseChangeAlong
-      (@Etale : MorphismProperty Scheme.{u}) f :=
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
     ⟨fun pb hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback pb hg⟩
-  let E : Y.Etale ⥤ X.Etale := MorphismProperty.Over.pullback (@Etale) ⊤ f
+  let E : Y.Etale ⥤ X.Etale := MorphismProperty.Over.pullback (@AlgebraicGeometry.Etale) ⊤ f
   have _ : E.Full := Stacks.Etale.etalePullback_full_of_universalHomeomorphism f
   let F := finiteEtaleBaseChange f
   let G := finiteEtaleToEtale X
@@ -85,3 +87,4 @@ def fullyFaithfulFiniteEtaleBaseChangeOfUniversalHomeomorphism (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -110,15 +110,17 @@ missing comparison as Descent, Proposition 03DX (2).
 * [Stacks Project, Tag 08LY](https://stacks.math.columbia.edu/tag/08LY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **Membership of the essential image of `i_*` is invertibility of the unit.** For a closed
@@ -157,3 +159,4 @@ theorem annihilatedByKerIdeal_of_isIso_modulePullbackAdjunction_unit (i : Z ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,28 +48,30 @@ Stacks 0AN0 (`AlgebraicGeometry.FormalSpace.existsUnique_continuousHom_formalSpe
 * [Stacks Project, Tag 0AN0](https://stacks.math.columbia.edu/tag/0AN0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.FormalDictionary
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The `I`-adic topology on the `I`-adic completion `AdicCompletion I A`. -/
 local instance instTopologicalSpaceAdicCompletion {A : Type u} [CommRing A] (I : Ideal A) :
     TopologicalSpace (AdicCompletion I A) :=
   I.adicModuleTopology (AdicCompletion I A)
 
-variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
 
 /-- The structure morphism `Spec Γ(V) ≅ V ⟶ S` of the spectrum of the ring of global sections of
 an affine object `V` of the site. -/
-noncomputable abbrev specStructure : Spec (.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) ⟶ S :=
+noncomputable abbrev specStructure : AlgebraicGeometry.Spec (.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) ⟶ S :=
   ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ≫ V.hom.hom
 
 /-- The spectrum `Spec Γ(V)` of an affine object `V`, as the object
@@ -121,7 +123,7 @@ theorem preimage_eq_zeroLocusPoints :
   change Space.pointsMap B S hS _ (yoneda.map (affineModelHom V)) x ∈ Z ↔
     Space.pointsToScheme B S hS (affineModel V) x ∈ PrimeSpectrum.zeroLocus _
   rw [hZI, Space.pointsToScheme_pointsMap_yoneda, toScheme_map_affineModelHom,
-    ← Scheme.isoSpec_inv_preimage_zeroLocus]
+    ← AlgebraicGeometry.Scheme.isoSpec_inv_preimage_zeroLocus]
   rfl
 
 /-- The comparison `Spf A^∧ ⟶ Spec A_{/V(I)} ⟶ V_{/Z}` of Stacks 0GBA (2). -/
@@ -211,7 +213,7 @@ noncomputable def powStageToV (n : ℕ) : powStage V I n ⟶ V :=
 variable (V I) in
 /-- The inclusion of the quotient stage `Spec (A^∧ ⧸ I ^ (n + 1) A^∧)` into `Spf A^∧`. -/
 noncomputable def powStageIncl (n : ℕ) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (powStage V I n) ⟶
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (powStage V I n) ⟶
       FormalSpace.formalSpectrum (completionQuotientSystem V I) :=
   FormalSpace.formalSpectrumInclusion (completionQuotientSystem V I)
     (OrderDual.toDual (FormalSpace.adicCompletionPowStageIdeal I I.fg_of_isNoetherianRing n))
@@ -232,7 +234,7 @@ private theorem yonedaEquiv_symm_eq_yoneda_map {M M' : BigFppfOver B S hS} (s : 
   ext
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 /-- A morphism `t : N ⟶ V` with image in `Z` precomposed with `g : N' ⟶ N` has image in `Z`. -/
 theorem hasImageIn_comp {N N' : BigFppfOver B S hS} (t : N ⟶ V)
@@ -287,7 +289,7 @@ include hZI in
 `Spec (A^∧ ⧸ I ^ (n + 1) A^∧) ⟶ V`. -/
 theorem completionIsoFormalSpectrum_inv_app_powStageIncl (n : ℕ) :
     (completionIsoFormalSpectrum hZI).inv.hom.app (op (powStage V I n))
-        (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
+        (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)
           (X := powStage V I n) (F := FormalSpace.formalSpectrum (completionQuotientSystem V I))
           (powStageIncl V I n)) =
       FormalSpace.presheafSection B S hS (F := yoneda.obj V) (T := Z) (U := powStage V I n)
@@ -309,16 +311,16 @@ theorem completionIsoFormalSpectrum_inv_app_powStageIncl (n : ℕ) :
   let x₀ : (Space.completionSheaf B S hS (yoneda.obj (affineModel V))
       (FormalSpace.zeroLocusPoints B S hS hA (specStructure V) I)).obj.obj (op (powStage V I n)) :=
     FormalSpace.presheafSection B S hS (U := powStage V I n) (powStageToAffine V I n) hQ
-  let qs : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (powStage V I n) ⟶
+  let qs : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (powStage V I n) ⟶
       Space.completionSheaf B S hS (yoneda.obj (affineModel V))
         (FormalSpace.zeroLocusPoints B S hS hA (specStructure V) I) :=
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm x₀
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm x₀
   have hstage : powStageIncl V I n ≫ c = qs :=
     FormalSpace.completionComparison_stage B S hS hA (specStructure V) I
       (completionQuotientSystem V I) hD K
   have hinv : (completionIsoFormalSpectrum hZI).inv = c ≫ r := rfl
-  rw [← Sheaf.sectionEquiv_comp, hinv, ← Category.assoc, hstage, Sheaf.sectionEquiv_comp]
-  have hqs : Sheaf.sectionEquiv (BigFppfOver.topology B S hS) qs = x₀ :=
+  rw [← CategoryTheory.Sheaf.sectionEquiv_comp, hinv, ← Category.assoc, hstage, CategoryTheory.Sheaf.sectionEquiv_comp]
+  have hqs : CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) qs = x₀ :=
     Equiv.apply_symm_apply _ _
   refine (congrArg (fun z => r.hom.app (op (powStage V I n)) z) hqs).trans ?_
   exact completionSheafRestrict_affineModelHom_presheafSection hZI (powStageToAffine V I n) hQ
@@ -331,13 +333,13 @@ sent to the section of `Spf A^∧` given by `v'`. -/
 theorem sectionEquiv_symm_presheafSection_comp_completionIsoFormalSpectrum_hom
     {N : BigFppfOver B S hS} (t : N ⟶ V) (ht : Space.HasImageIn B S hS (yoneda.obj V) Z N t)
     (n : ℕ) (v' : N ⟶ powStage V I n) (hv' : v' ≫ powStageToV V I n = t) :
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (FormalSpace.presheafSection B S hS t ht) ≫ (completionIsoFormalSpectrum hZI).hom =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map v' ≫ powStageIncl V I n := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map v' ≫ powStageIncl V I n := by
   subst hv'
   refine (Iso.eq_comp_inv _).1 ?_
-  apply (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
-  rw [Equiv.apply_symm_apply, Sheaf.sectionEquiv_comp, Sheaf.sectionEquiv_map_comp,
+  apply (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
+  rw [Equiv.apply_symm_apply, CategoryTheory.Sheaf.sectionEquiv_comp, CategoryTheory.Sheaf.sectionEquiv_map_comp,
     NatTrans.naturality_apply, completionIsoFormalSpectrum_inv_app_powStageIncl,
     FormalSpace.presheafSection_map B S hS v' _ _ ht]
   rfl
@@ -346,14 +348,14 @@ include hZI in
 /-- The inverse of `V_{/Z} ≅ Spf A^∧` on a quotient stage, in morphism form. -/
 theorem powStageIncl_comp_completionIsoFormalSpectrum_inv (n : ℕ) :
     powStageIncl V I n ≫ (completionIsoFormalSpectrum hZI).inv =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (FormalSpace.presheafSection B S hS (F := yoneda.obj V) (T := Z) (U := powStage V I n)
           (powStageToV V I n) (hasImageIn_powStageToV hZI n)) := by
-  apply (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
-  rw [Equiv.apply_symm_apply, Sheaf.sectionEquiv_comp]
+  apply (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
+  rw [Equiv.apply_symm_apply, CategoryTheory.Sheaf.sectionEquiv_comp]
   exact completionIsoFormalSpectrum_inv_app_powStageIncl hZI n
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- Every weak ideal of definition of the `I`-adic completion contains some `I ^ (n + 1) A^∧`. -/
 theorem exists_adicCompletionPowStageIdeal_le
     (J : { K : Ideal (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) //
@@ -376,10 +378,10 @@ include hZI in
 `Spec (A^∧ ⧸ I^{n+1} A^∧) ⟶ V`. -/
 theorem completionSheaf_hom_ext_powStage {G : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     {φ ψ : Space.completionSheaf B S hS (yoneda.obj V) Z ⟶ G}
-    (h : ∀ n : ℕ, (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+    (h : ∀ n : ℕ, (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (FormalSpace.presheafSection B S hS (F := yoneda.obj V) (T := Z) (U := powStage V I n)
           (powStageToV V I n) (hasImageIn_powStageToV hZI n)) ≫ φ =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (FormalSpace.presheafSection B S hS (F := yoneda.obj V) (T := Z) (U := powStage V I n)
           (powStageToV V I n) (hasImageIn_powStageToV hZI n)) ≫ ψ) :
     φ = ψ := by
@@ -402,7 +404,7 @@ theorem completionSheaf_hom_ext_powStage {G : Sheaf (BigFppfOver.topology B S hS
   refine (Category.assoc _ _ _).symm.trans ?_
   exact congrArg (· ≫ (completionIsoFormalSpectrum hZI).inv ≫ ψ) hw
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 /-- Restriction along `g : V ⟶ V''` sends the section of `V_{/Z}` given by `x : U ⟶ V` to the
 section of `V''_{/Z''}` given by `x ≫ g`. -/
@@ -420,7 +422,7 @@ theorem completionSheafRestrict_yoneda_presheafSection {V'' : BigFppfOver B S hS
 
 section Naturality
 
-variable {V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)]
   {I' : Ideal Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)}
   {Z' : Set (Space.points B S hS (yoneda.obj V'))}
@@ -430,8 +432,8 @@ variable {V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj 
   (f : V ⟶ V')
   (hII : I'.map ((BigFppfOver.toScheme B S hS).map f).appTop.hom ≤ I)
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
 include hII in
 /-- The map `A'^∧ ⟶ A^∧` induced by `f` sends `I'^{n+1} A'^∧` into `I^{n+1} A^∧`. -/
 theorem map_adicCompletionPowStageIdeal_le (n : ℕ) :
@@ -459,8 +461,8 @@ noncomputable def powStageRingHom (n : ℕ) :
   Ideal.quotientMap _ (completionRingHom ((BigFppfOver.toScheme B S hS).map f).appTop.hom hII)
     (Ideal.map_le_iff_le_comap.mp (map_adicCompletionPowStageIdeal_le f hII n))
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] in
 /-- The ring map `A'^∧ ⧸ I'^{n+1} ⟶ A^∧ ⧸ I^{n+1}` is compatible with `f^♯ : A' ⟶ A`. -/
 theorem powStageRingHom_comp (n : ℕ) :
     (powStageRingHom f hII n).comp ((Ideal.Quotient.mk _).comp
@@ -477,30 +479,30 @@ theorem powStageRingHom_comp (n : ℕ) :
 /-- The morphism `Spec (A^∧ ⧸ I^{n+1}) ⟶ Spec (A'^∧ ⧸ I'^{n+1})` is compatible with `f`, as
 morphisms of schemes into `V'`. -/
 theorem spec_powStageRingHom_comp (n : ℕ) :
-    Spec.map (CommRingCat.ofHom (powStageRingHom f hII n)) ≫
-        Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (powStageRingHom f hII n)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
           (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)
             (AdicCompletion I' Γ((BigFppfOver.toScheme B S hS).obj V', ⊤))))) ≫
           ((BigFppfOver.toScheme B S hS).obj V').isoSpec.inv =
-      Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
           (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
             (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))) ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ≫
           (BigFppfOver.toScheme B S hS).map f := by
-  rw [← Scheme.isoSpec_inv_naturality, ← Category.assoc, ← Spec.map_comp, ← Category.assoc,
-    ← Spec.map_comp]
+  rw [← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← Category.assoc,
+    ← AlgebraicGeometry.Spec.map_comp]
   congr 2
 
 /-- The morphism `Spec (A^∧ ⧸ I^{n+1}) ⟶ Spec (A'^∧ ⧸ I'^{n+1})` of quotient stages induced by
 `f`. -/
 noncomputable def powStageMap (n : ℕ) : powStage V I n ⟶ powStage V' I' n :=
-  FormalSpace.siteHom B S hS (Spec.map (CommRingCat.ofHom (powStageRingHom f hII n))) (by
-    change Spec.map (CommRingCat.ofHom (powStageRingHom f hII n)) ≫
-        Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
+  FormalSpace.siteHom B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (powStageRingHom f hII n))) (by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (powStageRingHom f hII n)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
           (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V', ⊤)
             (AdicCompletion I' Γ((BigFppfOver.toScheme B S hS).obj V', ⊤))))) ≫
           ((BigFppfOver.toScheme B S hS).obj V').isoSpec.inv ≫ V'.hom.hom =
-      Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk _).comp
           (algebraMap Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
             (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))))) ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ≫ V.hom.hom
@@ -542,7 +544,7 @@ theorem completionSheafRestrict_comp_continuousHomEquiv
     FormalSpace.adicCompletion_isAdic_of_fg I' I'.fg_of_isNoetherianRing
   apply completionSheaf_hom_ext_powStage hZI
   intro n
-  let Y := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Y := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let K := FormalSpace.adicCompletionPowStageIdeal I I.fg_of_isNoetherianRing n
   let K' := FormalSpace.adicCompletionPowStageIdeal I' I'.fg_of_isNoetherianRing n
   have ht : Space.HasImageIn B S hS (yoneda.obj V') Z' (powStage V I n)
@@ -550,14 +552,14 @@ theorem completionSheafRestrict_comp_continuousHomEquiv
     rw [← powStageMap_comp_powStageToV f hII n]
     exact hasImageIn_comp (powStageToV V' I' n) (hasImageIn_powStageToV hZ'I' n)
       (powStageMap f hII n)
-  have h1 : (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+  have h1 : (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
       (FormalSpace.presheafSection B S hS (F := yoneda.obj V) (T := Z) (U := powStage V I n)
         (powStageToV V I n) (hasImageIn_powStageToV hZI n)) ≫
         Space.completionSheafRestrict B S hS (yoneda.map f) Z Z' hZZ =
-      (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
+      (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm
         (FormalSpace.presheafSection B S hS (F := yoneda.obj V') (T := Z') (U := powStage V I n)
           (powStageToV V I n ≫ f) ht) := by
-    rw [← Sheaf.sectionEquiv_symm_comp]
+    rw [← CategoryTheory.Sheaf.sectionEquiv_symm_comp]
     congr 1
     exact completionSheafRestrict_yoneda_presheafSection f hZZ (powStageToV V I n) _ ht
   have h2 := sectionEquiv_symm_presheafSection_comp_completionIsoFormalSpectrum_hom hZ'I'
@@ -580,10 +582,10 @@ theorem completionSheafRestrict_comp_continuousHomEquiv
     FormalSpace.formalSpectrumMap_spec hB φ J K hJ
   have hst : powStageMap f hII n ≫ a' = a :=
     BigFppfOver.map_toScheme_injective B S hS (by
-      change Spec.map (CommRingCat.ofHom (powStageRingHom f hII n)) ≫
-          Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val φ'.toRingHom hJ')) =
-        Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJ))
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (powStageRingHom f hII n)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val φ'.toRingHom hJ')) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val φ.toRingHom hJ))
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 2
       ext x
       simp only [RingHom.comp_apply, Ideal.quotientMap_mk, powStageRingHom, hφ]
@@ -594,7 +596,7 @@ theorem completionSheafRestrict_comp_continuousHomEquiv
 
 end Naturality
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 /-- A Noetherian affine formal algebraic space is the formal spectrum of a Noetherian adic
 weakly admissible topological ring over `S` (Stacks 0AIC). -/
@@ -611,3 +613,4 @@ theorem exists_iso_formalSpectrum_of_isNoetherian {W₀ : FormalSpace.FppfSheaf 
 end AlgebraicGeometry.Artin.FormalDictionary
 
 end
+end Stacks

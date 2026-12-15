@@ -50,18 +50,20 @@ bounds the Tor amplitude of the local rings over the local rings of the base. Fo
 * [Stacks Project, Lemma 15.68.19 (Tag 0B67)](https://stacks.math.columbia.edu/tag/0B67)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- For a family of certificates pinned to the genuine tensor product of sheaves of modules,
 `𝒪_X` locally has finite Tor dimension as a sheaf of `f^{-1}𝒪_S`-modules exactly when `X` has an
@@ -148,7 +150,7 @@ amplitude of `𝒪_{X, y}` over `𝒪_{S, f y}` for every point `y` of `U`, then
 finite Tor dimension as a sheaf of `f^{-1}𝒪_S`-modules, for every family of certificates pinned
 to the genuine tensor product. -/
 theorem locallyHasFiniteRelativeTorDimension_of_forall_affineOpen
-    (hchart : ∀ (U : X.Opens), IsAffineOpen U → ∀ (V : S.Opens), IsAffineOpen V → U ≤ f ⁻¹ᵁ V →
+    (hchart : ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V → U ≤ f ⁻¹ᵁ V →
       ∃ a b : ℤ, ∀ y : X, y ∈ U →
         letI : Algebra (ToType (S.presheaf.stalk (f.base y))) (ToType (X.presheaf.stalk y)) :=
           (f.stalkMap y).hom.toAlgebra
@@ -215,8 +217,9 @@ theorem locallyHasFiniteRelativeTorDimension_canonical_iff :
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Hom
+open Scheme.Hom _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -228,7 +231,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 3. for every `x ∈ X` the local ring `𝒪_{X, x}` has finite Tor dimension as an
    `𝒪_{S, f x}`-module through the stalk map of `f`. -/
 @[stacks 069C]
-theorem perfect_tfae {X S : Scheme.{u}} (f : X ⟶ S) [PseudoCoherent f] :
+theorem perfect_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [PseudoCoherent f] :
     List.TFAE
       [Perfect f,
         Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension
@@ -255,3 +258,4 @@ theorem perfect_tfae {X S : Scheme.{u}} (f : X ⟶ S) [PseudoCoherent f] :
 end AlgebraicGeometry
 
 end
+end Stacks

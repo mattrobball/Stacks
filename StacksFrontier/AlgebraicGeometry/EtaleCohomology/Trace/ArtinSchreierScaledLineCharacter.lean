@@ -83,26 +83,26 @@ theorem connectedSpace_cover_scaledLine (a : Ω) (ha : a ≠ 0) :
 /-- **The Artin–Schreier character of `a t`, `a ≠ 0`, is surjective**: the cover is connected, so
 `π₁(𝔸¹_Ω, ȳ)` acts transitively on its fibre at `ȳ`, which is a `k`-torsor. -/
 theorem surjective_torsorCover_character_scaledLine (a : Ω) (ha : a ≠ 0)
-    (y : GeometricPoint (Spec (.of (Polynomial Ω))))
-    (p : (finiteEtaleFiberFunctor y).obj (cover k (Polynomial Ω) (C a * Polynomial.X))) :
+    (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial Ω))))
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k (Polynomial Ω) (C a * Polynomial.X))) :
     Function.Surjective ((torsorCover k (Polynomial Ω) (C a * Polynomial.X)).character y p) := by
   intro c
   have : PreGaloisCategory.IsConnected (cover k (Polynomial Ω) (C a * Polynomial.X)) :=
-    (isConnected_iff_connectedSpace_left _).2 (connectedSpace_cover_scaledLine k a ha)
-  let : IsGaloisCategory (setValuedFiberFunctor
-      (finiteEtaleFiberFintypeFunctor (Spec (.of (Polynomial Ω))) y)) :=
+    (AlgebraicGeometry.isConnected_iff_connectedSpace_left _).2 (connectedSpace_cover_scaledLine k a ha)
+  let : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor
+      (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor (Spec (.of (Polynomial Ω))) y)) :=
     Stacks.FundamentalGroup.isGaloisCategory_finiteEtaleFiberFunctor y
   obtain ⟨g, hg⟩ := (Stacks.FundamentalGroup.isPretransitive_fiber_of_isConnected
-    (finiteEtaleFiberFintypeFunctor (Spec (.of (Polynomial Ω))) y)
+    (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor (Spec (.of (Polynomial Ω))) y)
     (cover k (Polynomial Ω) (C a * Polynomial.X))).exists_smul_eq p
-    ((finiteEtaleFiberFunctor y).map ((torsorCover k (Polynomial Ω) (C a * Polynomial.X)).τ
+    ((AlgebraicGeometry.finiteEtaleFiberFunctor y).map ((torsorCover k (Polynomial Ω) (C a * Polynomial.X)).τ
       (Multiplicative.toAdd c)) p)
-  exact ⟨autMulEquivEtaleFundamentalGroup _ y g, Multiplicative.toAdd.injective <|
+  exact ⟨AlgebraicGeometry.autMulEquivEtaleFundamentalGroup _ y g, Multiplicative.toAdd.injective <|
     (torsorCover k (Polynomial Ω) (C a * Polynomial.X)).character_eq_of_smul y p _ p hg⟩
 
 /-- **The Artin–Schreier character of `0 · t` is trivial**: the cover has the section `T ↦ 0`. -/
-theorem torsorCover_character_scaledLine_zero (y : GeometricPoint (Spec (.of (Polynomial Ω))))
-    (p : (finiteEtaleFiberFunctor y).obj (cover k (Polynomial Ω) (C 0 * Polynomial.X))) :
+theorem torsorCover_character_scaledLine_zero (y : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial Ω))))
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor y).obj (cover k (Polynomial Ω) (C 0 * Polynomial.X))) :
     (torsorCover k (Polynomial Ω) (C 0 * Polynomial.X)).character y p = 1 :=
   (torsorCover k (Polynomial Ω) (C 0 * Polynomial.X)).character_eq_one_of_hom_terminalCover
     (coverSection k (Polynomial Ω) (C 0 * Polynomial.X) 0 (by

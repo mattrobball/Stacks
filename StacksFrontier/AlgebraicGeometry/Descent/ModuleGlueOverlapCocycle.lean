@@ -86,48 +86,48 @@ variable {X : Scheme.{u}} {A B C : X.Modules}
 the sections map of its restriction to `V`.** This is
 `AlgebraicGeometry.localApp_restrictLocal`, which is the case `V' = V`, for an arbitrary
 `V' ≤ V ≤ W`; it is what makes the sections map independent of the ambient open. -/
-lemma localApp_restrictLocal_le {V' V W : X.Opens}
+lemma _root_.Stacks.AlgebraicGeometry.localApp_restrictLocal_le {V' V W : X.Opens}
     (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι) (hV : V ≤ W)
     (hV' : V' ≤ V) :
-    localApp φ V' (hV'.trans hV) = localApp (restrictLocal φ hV) V' hV' := by
+    Stacks.AlgebraicGeometry.localApp φ V' (hV'.trans hV) = Stacks.AlgebraicGeometry.localApp (Stacks.AlgebraicGeometry.restrictLocal φ hV) V' hV' := by
   have himg : W.ι ''ᵁ (X.homOfLE hV ''ᵁ (V.ι ⁻¹ᵁ V')) = V.ι ''ᵁ (V.ι ⁻¹ᵁ V') := by
     rw [← Scheme.Hom.comp_image]
     simp only [Scheme.homOfLE_ι]
-  rw [localApp, localApp, restrictLocal_app φ hV (V.ι ⁻¹ᵁ V') (eqToHom himg).op
+  rw [Stacks.AlgebraicGeometry.localApp, Stacks.AlgebraicGeometry.localApp, Stacks.AlgebraicGeometry.restrictLocal_app φ hV (V.ι ⁻¹ᵁ V') (eqToHom himg).op
     (eqToHom himg.symm).op]
   have hU : W.ι ⁻¹ᵁ V' = X.homOfLE hV ''ᵁ (V.ι ⁻¹ᵁ V') :=
     Scheme.Hom.image_injective W.ι (by
       change W.ι ''ᵁ (W.ι ⁻¹ᵁ V') = W.ι ''ᵁ (X.homOfLE hV ''ᵁ (V.ι ⁻¹ᵁ V'))
       rw [himg, Stacks.AlgebraicGeometry.ModuleLimits.image_preimage_of_le (hV'.trans hV),
         Stacks.AlgebraicGeometry.ModuleLimits.image_preimage_of_le hV'])
-  exact (conj_app_eq₃ φ (homOfLE (le_of_eq hU)) _ _ _ _ _ _).symm
+  exact (Stacks.AlgebraicGeometry.conj_app_eq₃ φ (homOfLE (le_of_eq hU)) _ _ _ _ _ _).symm
 
 /-- `AlgebraicGeometry.localAppFun` over an open contained in `V` is the one of the restriction
 to `V`. -/
-lemma localAppFun_restrictLocal_le {V' V W : X.Opens}
+lemma _root_.Stacks.AlgebraicGeometry.localAppFun_restrictLocal_le {V' V W : X.Opens}
     (φ : Scheme.Modules.restrict A W.ι ⟶ Scheme.Modules.restrict B W.ι) (hV : V ≤ W)
     (hV' : V' ≤ V) (s : ToType (A.val.obj (op V'))) :
-    localAppFun φ V' (hV'.trans hV) s = localAppFun (restrictLocal φ hV) V' hV' s :=
-  ConcreteCategory.congr_hom (localApp_restrictLocal_le φ hV hV') s
+    Stacks.AlgebraicGeometry.localAppFun φ V' (hV'.trans hV) s = Stacks.AlgebraicGeometry.localAppFun (Stacks.AlgebraicGeometry.restrictLocal φ hV) V' hV' s :=
+  ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.localApp_restrictLocal_le φ hV hV') s
 
 /-- **The sections map does not depend on the ambient open.** Two morphisms of the restrictions
 to two opens `W₁` and `W₂`, both containing an open `W`, have the same sections map over every
 `V ≤ W` as soon as their restrictions to `W` agree. -/
-lemma localApp_eq_of_restrictLocal_eq {V W W₁ W₂ : X.Opens}
+lemma _root_.Stacks.AlgebraicGeometry.localApp_eq_of_restrictLocal_eq {V W W₁ W₂ : X.Opens}
     (φ : Scheme.Modules.restrict A W₁.ι ⟶ Scheme.Modules.restrict B W₁.ι)
     (ψ : Scheme.Modules.restrict A W₂.ι ⟶ Scheme.Modules.restrict B W₂.ι)
-    (h₁ : W ≤ W₁) (h₂ : W ≤ W₂) (h : restrictLocal φ h₁ = restrictLocal ψ h₂) (hV : V ≤ W) :
-    localApp φ V (hV.trans h₁) = localApp ψ V (hV.trans h₂) := by
-  rw [localApp_restrictLocal_le φ h₁ hV, localApp_restrictLocal_le ψ h₂ hV, h]
+    (h₁ : W ≤ W₁) (h₂ : W ≤ W₂) (h : Stacks.AlgebraicGeometry.restrictLocal φ h₁ = Stacks.AlgebraicGeometry.restrictLocal ψ h₂) (hV : V ≤ W) :
+    Stacks.AlgebraicGeometry.localApp φ V (hV.trans h₁) = Stacks.AlgebraicGeometry.localApp ψ V (hV.trans h₂) := by
+  rw [Stacks.AlgebraicGeometry.localApp_restrictLocal_le φ h₁ hV, Stacks.AlgebraicGeometry.localApp_restrictLocal_le ψ h₂ hV, h]
 
 /-- **`AlgebraicGeometry.localAppFun` does not depend on the ambient open.** -/
-lemma localAppFun_eq_of_restrictLocal_eq {V W W₁ W₂ : X.Opens}
+lemma _root_.Stacks.AlgebraicGeometry.localAppFun_eq_of_restrictLocal_eq {V W W₁ W₂ : X.Opens}
     (φ : Scheme.Modules.restrict A W₁.ι ⟶ Scheme.Modules.restrict B W₁.ι)
     (ψ : Scheme.Modules.restrict A W₂.ι ⟶ Scheme.Modules.restrict B W₂.ι)
-    (h₁ : W ≤ W₁) (h₂ : W ≤ W₂) (h : restrictLocal φ h₁ = restrictLocal ψ h₂) (hV : V ≤ W)
+    (h₁ : W ≤ W₁) (h₂ : W ≤ W₂) (h : Stacks.AlgebraicGeometry.restrictLocal φ h₁ = Stacks.AlgebraicGeometry.restrictLocal ψ h₂) (hV : V ≤ W)
     (s : ToType (A.val.obj (op V))) :
-    localAppFun φ V (hV.trans h₁) s = localAppFun ψ V (hV.trans h₂) s :=
-  ConcreteCategory.congr_hom (localApp_eq_of_restrictLocal_eq φ ψ h₁ h₂ h hV) s
+    Stacks.AlgebraicGeometry.localAppFun φ V (hV.trans h₁) s = Stacks.AlgebraicGeometry.localAppFun ψ V (hV.trans h₂) s :=
+  ConcreteCategory.congr_hom (Stacks.AlgebraicGeometry.localApp_eq_of_restrictLocal_eq φ ψ h₁ h₂ h hV) s
 
 /-- **Sections maps taken at three different ambient opens compose.** Let `φ`, `ψ` and `χ` be
 morphisms of the restrictions to three opens `W₁`, `W₂` and `W₃` of the base, each containing an
@@ -137,37 +137,37 @@ every `V ≤ W` compose, even though the three are taken at three different ambi
 This is the step `AlgebraicGeometry.localApp_comp` cannot take: it composes two sections maps at
 one *fixed* ambient open, and the three comparisons of a cocycle triangle of a glueing datum live
 over three different overlaps. -/
-lemma localApp_comp_of_restrictLocal_comp {V W W₁ W₂ W₃ : X.Opens}
+lemma _root_.Stacks.AlgebraicGeometry.localApp_comp_of_restrictLocal_comp {V W W₁ W₂ W₃ : X.Opens}
     (φ : Scheme.Modules.restrict A W₁.ι ⟶ Scheme.Modules.restrict B W₁.ι)
     (ψ : Scheme.Modules.restrict B W₂.ι ⟶ Scheme.Modules.restrict C W₂.ι)
     (χ : Scheme.Modules.restrict A W₃.ι ⟶ Scheme.Modules.restrict C W₃.ι)
     (h₁ : W ≤ W₁) (h₂ : W ≤ W₂) (h₃ : W ≤ W₃)
-    (hcoc : restrictLocal φ h₁ ≫ restrictLocal ψ h₂ = restrictLocal χ h₃) (hV : V ≤ W) :
-    localApp φ V (hV.trans h₁) ≫ localApp ψ V (hV.trans h₂) = localApp χ V (hV.trans h₃) := by
-  rw [localApp_restrictLocal_le φ h₁ hV, localApp_restrictLocal_le ψ h₂ hV,
-    localApp_restrictLocal_le χ h₃ hV, ← localApp_comp, hcoc]
+    (hcoc : Stacks.AlgebraicGeometry.restrictLocal φ h₁ ≫ Stacks.AlgebraicGeometry.restrictLocal ψ h₂ = Stacks.AlgebraicGeometry.restrictLocal χ h₃) (hV : V ≤ W) :
+    Stacks.AlgebraicGeometry.localApp φ V (hV.trans h₁) ≫ Stacks.AlgebraicGeometry.localApp ψ V (hV.trans h₂) = Stacks.AlgebraicGeometry.localApp χ V (hV.trans h₃) := by
+  rw [Stacks.AlgebraicGeometry.localApp_restrictLocal_le φ h₁ hV, Stacks.AlgebraicGeometry.localApp_restrictLocal_le ψ h₂ hV,
+    Stacks.AlgebraicGeometry.localApp_restrictLocal_le χ h₃ hV, ← Stacks.AlgebraicGeometry.localApp_comp, hcoc]
 
 /-- **`AlgebraicGeometry.localAppFun` taken at three different ambient opens composes**, as soon
 as the restrictions of the three morphisms to a common open compose. This is the form in which
 the cocycle condition of `Stacks.SheafOfModules.ModulesGlueData.ofOverlapIso` is asked for. -/
-lemma localAppFun_comp_of_restrictLocal_comp {V W W₁ W₂ W₃ : X.Opens}
+lemma _root_.Stacks.AlgebraicGeometry.localAppFun_comp_of_restrictLocal_comp {V W W₁ W₂ W₃ : X.Opens}
     (φ : Scheme.Modules.restrict A W₁.ι ⟶ Scheme.Modules.restrict B W₁.ι)
     (ψ : Scheme.Modules.restrict B W₂.ι ⟶ Scheme.Modules.restrict C W₂.ι)
     (χ : Scheme.Modules.restrict A W₃.ι ⟶ Scheme.Modules.restrict C W₃.ι)
     (h₁ : W ≤ W₁) (h₂ : W ≤ W₂) (h₃ : W ≤ W₃)
-    (hcoc : restrictLocal φ h₁ ≫ restrictLocal ψ h₂ = restrictLocal χ h₃) (hV : V ≤ W)
+    (hcoc : Stacks.AlgebraicGeometry.restrictLocal φ h₁ ≫ Stacks.AlgebraicGeometry.restrictLocal ψ h₂ = Stacks.AlgebraicGeometry.restrictLocal χ h₃) (hV : V ≤ W)
     (s : ToType (A.val.obj (op V))) :
-    localAppFun ψ V (hV.trans h₂) (localAppFun φ V (hV.trans h₁) s) =
-      localAppFun χ V (hV.trans h₃) s :=
+    Stacks.AlgebraicGeometry.localAppFun ψ V (hV.trans h₂) (Stacks.AlgebraicGeometry.localAppFun φ V (hV.trans h₁) s) =
+      Stacks.AlgebraicGeometry.localAppFun χ V (hV.trans h₃) s :=
   congrFun (congrArg (fun g ↦ (ConcreteCategory.hom g : _ → _))
-    (localApp_comp_of_restrictLocal_comp φ ψ χ h₁ h₂ h₃ hcoc hV)) s
+    (Stacks.AlgebraicGeometry.localApp_comp_of_restrictLocal_comp φ ψ χ h₁ h₂ h₃ hcoc hV)) s
 
 /-! `AlgebraicGeometry.restrictLocal_comp` and `AlgebraicGeometry.restrictLocal_id`, the
 multiplicativity and unitality of `AlgebraicGeometry.restrictLocal`, are the ones of
 `StacksFrontier.AlgebraicGeometry.Descent.ModuleGlueRestrictIso`; the unit law is a `simp` lemma
 from here on, as it was when this file carried its own copy. -/
 
-attribute [simp] restrictLocal_id
+attribute [simp] Stacks.AlgebraicGeometry.restrictLocal_id
 
 end AlgebraicGeometry
 
@@ -207,14 +207,14 @@ theorem ofOverlapIso_cocycle_of_restrictLocal
     (e : ∀ i j : ι, Scheme.Modules.restrict (pushforwardChart f mod i) (chartOverlap f i j).ι ≅
       Scheme.Modules.restrict (pushforwardChart f mod j) (chartOverlap f i j).ι)
     (hcoc : ∀ i j k : ι,
-      restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
-          restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
-        restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k))
+      AlgebraicGeometry.restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
+          AlgebraicGeometry.restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
+        AlgebraicGeometry.restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k))
     (i j k : ι) (V : S.Opens) (hi : V ≤ (f i).opensRange) (hj : V ≤ (f j).opensRange)
     (hk : V ≤ (f k).opensRange) (s : ToType (openSections (f i) (mod i) V)) :
-    localAppFun (e j k).hom V (le_inf hj hk) (localAppFun (e i j).hom V (le_inf hi hj) s) =
-      localAppFun (e i k).hom V (le_inf hi hk) s :=
-  localAppFun_comp_of_restrictLocal_comp (e i j).hom (e j k).hom (e i k).hom
+    AlgebraicGeometry.localAppFun (e j k).hom V (le_inf hj hk) (AlgebraicGeometry.localAppFun (e i j).hom V (le_inf hi hj) s) =
+      AlgebraicGeometry.localAppFun (e i k).hom V (le_inf hi hk) s :=
+  AlgebraicGeometry.localAppFun_comp_of_restrictLocal_comp (e i j).hom (e j k).hom (e i k).hom
     (chartTripleOverlap_le_fst f i j k) (chartTripleOverlap_le_snd f i j k)
     (chartTripleOverlap_le_out f i j k) (hcoc i j k) (le_inf (le_inf hi hj) hk) s
 
@@ -228,9 +228,9 @@ def ofOverlapIsoOfCocycle
     (e : ∀ i j : ι, Scheme.Modules.restrict (pushforwardChart f mod i) (chartOverlap f i j).ι ≅
       Scheme.Modules.restrict (pushforwardChart f mod j) (chartOverlap f i j).ι)
     (hcoc : ∀ i j k : ι,
-      restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
-          restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
-        restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k)) :
+      AlgebraicGeometry.restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
+          AlgebraicGeometry.restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
+        AlgebraicGeometry.restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k)) :
     ModulesGlueData S f :=
   ofOverlapIso f mod e (ofOverlapIso_cocycle_of_restrictLocal f mod e hcoc)
 
@@ -240,9 +240,9 @@ modules. -/
     (e : ∀ i j : ι, Scheme.Modules.restrict (pushforwardChart f mod i) (chartOverlap f i j).ι ≅
       Scheme.Modules.restrict (pushforwardChart f mod j) (chartOverlap f i j).ι)
     (hcoc : ∀ i j k : ι,
-      restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
-          restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
-        restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k)) :
+      AlgebraicGeometry.restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
+          AlgebraicGeometry.restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
+        AlgebraicGeometry.restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k)) :
     (ofOverlapIsoOfCocycle f mod e hcoc).mod = mod := rfl
 
 /-- The transition of `Stacks.SheafOfModules.ModulesGlueData.ofOverlapIsoOfCocycle` is the
@@ -251,13 +251,13 @@ sections map of the given isomorphism. -/
     (e : ∀ i j : ι, Scheme.Modules.restrict (pushforwardChart f mod i) (chartOverlap f i j).ι ≅
       Scheme.Modules.restrict (pushforwardChart f mod j) (chartOverlap f i j).ι)
     (hcoc : ∀ i j k : ι,
-      restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
-          restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
-        restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k))
+      AlgebraicGeometry.restrictLocal (e i j).hom (chartTripleOverlap_le_fst f i j k) ≫
+          AlgebraicGeometry.restrictLocal (e j k).hom (chartTripleOverlap_le_snd f i j k) =
+        AlgebraicGeometry.restrictLocal (e i k).hom (chartTripleOverlap_le_out f i j k))
     (i j : ι) {V : S.Opens} (hi : V ≤ (f i).opensRange) (hj : V ≤ (f j).opensRange)
     (s : ToType (openSections (f i) (mod i) V)) :
     (ofOverlapIsoOfCocycle f mod e hcoc).trans i j hi hj s =
-      localAppFun (e i j).hom V (le_inf hi hj) s := rfl
+      AlgebraicGeometry.localAppFun (e i j).hom V (le_inf hi hj) s := rfl
 
 end ModulesGlueData
 

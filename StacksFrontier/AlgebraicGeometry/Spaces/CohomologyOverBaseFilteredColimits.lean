@@ -47,12 +47,13 @@ Stacks 073K they follow from `f` being quasi-compact and quasi-separated over an
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -61,8 +62,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction of scalars along the comparison of global function rings preserves colimits.**
 It is the left adjoint of coextension of scalars. -/
@@ -80,7 +82,7 @@ preserves filtered colimits.
 This is the form in which the proof of **Stacks 073K**, part (2) uses Stacks 073E: the left hand
 side of part (2) is cohomology on `X` read over `Γ(Y, 𝒪_Y)`, and the dévissage along Lazard's
 theorem needs that functor to commute with the filtered colimit of free finite modules. -/
-theorem preservesColimit_cohomologyOverBase (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem preservesColimit_cohomologyOverBase (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
@@ -101,3 +103,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

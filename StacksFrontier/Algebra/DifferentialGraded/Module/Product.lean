@@ -87,6 +87,7 @@ docstring.
   products of its homotopy category.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -487,3 +488,4 @@ end UliftProduct
 end DifferentialGradedModule
 
 end
+end Stacks

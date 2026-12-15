@@ -101,7 +101,7 @@ nothing forces it.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open TopologicalSpace
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedProjectionFormula
 open Stacks.Cohomology.ProjectionFormulaPerfect

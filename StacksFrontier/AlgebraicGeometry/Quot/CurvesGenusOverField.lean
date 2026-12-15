@@ -30,13 +30,15 @@ genus of `X` is `g`. This file states it for the family of curves of such a sche
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -48,8 +50,8 @@ of the family of curves `AlgebraicGeometry.curveFamilyOverFieldOfProper` is fini
 rank the genus of `T`. -/
 theorem isFiniteLocallyFreeOfRank_firstDirectImage_curveFamilyOverFieldOfProper_genus
     (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+    (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) :
     RingedSite.IsFiniteLocallyFreeOfRank
       (Space.smallEtaleRingedSite B integerBase hZ
@@ -74,10 +76,10 @@ variable
       HasUniversallyBijectiveGlobalFunctions B hZ X)
   {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W)
   (k : Type u) [Field k]
-  (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-  (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-  (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+  (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+  (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
   (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
   (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
   (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -107,3 +109,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

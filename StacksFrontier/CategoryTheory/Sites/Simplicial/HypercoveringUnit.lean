@@ -126,7 +126,7 @@ universe u
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-open SemiRepresentable
+open _root_.Stacks.CategoryTheory.SemiRepresentable
 
 variable {C : Type u} [SmallCategory C] [HasEqualizers C] [HasPullbacks C]
   (P : Pretopology C) (H : HypercoveringOfTerminal.{u, u, u} P)
@@ -157,17 +157,17 @@ of its left adjoint, that is invariant under isomorphism of functors, and the tw
 identified by `totalInverseImageIso` (Stacks 0D8B) followed by
 `CategoryTheory.CocontinuousSimplicialSite.Augmentation.totalInverseImageIso` (uniqueness of
 adjoints, Stacks 0D70 (3)). -/
-theorem isIso_situationTotalAdjunctionUnit_of_isIso_unit
-    (h : IsIso (totalLocalizationMorphism J K).adj.unit) :
-    IsIso (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (situation J K)
-      (Cat.of C) J (situationAugmentation J K)).adj.unit := by
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationTotalAdjunctionUnit_of_isIso_unit
+    (h : IsIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalLocalizationMorphism J K).adj.unit) :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+      (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).adj.unit := by
   have := h
   have hff := ((Adjunction.fullyFaithfulLOfIsIsoUnit
-    (totalLocalizationMorphism J K).adj).ofIso (totalInverseImageIso J K).symm).ofIso
-      (CocontinuousSimplicialSite.Augmentation.totalInverseImageIso (augmentation J K)).symm
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalLocalizationMorphism J K).adj).ofIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalInverseImageIso J K).symm).ofIso
+      (Stacks.CategoryTheory.CocontinuousSimplicialSite.Augmentation.totalInverseImageIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentation J K)).symm
   exact @Adjunction.unit_isIso_of_L_fully_faithful _ _ _ _ _ _
-    (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (situation J K)
-      (Cat.of C) J (situationAugmentation J K)).adj hff.full hff.faithful
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+      (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).adj hff.full hff.faithful
 
 /-- **The abelian unit of the augmentation adjunction of Stacks 0D70 is invertible as soon as the
 geometric unit of restriction along `j_total` is**, for an arbitrary simplicial semi-representable
@@ -178,22 +178,22 @@ This is `isIso_situationTotalAdjunctionUnit_of_isIso_unit` read at abelian coeff
 abelian unit with the geometric one after forgetting the group operations, and forgetting the
 group operations on abelian sheaves reflects isomorphisms. No abelian hypothesis is needed,
 because the geometric statement is one about the site. -/
-theorem isIso_situationAbelianTotalAdjunctionUnit_of_isIso_unit
-    (h : IsIso (totalLocalizationMorphism J K).adj.unit) :
-    IsIso (SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (situation J K)
-      (Cat.of C) J (situationAugmentation J K)).unit := by
-  have := isIso_situationTotalAdjunctionUnit_of_isIso_unit J K h
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationAbelianTotalAdjunctionUnit_of_isIso_unit
+    (h : IsIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalLocalizationMorphism J K).adj.unit) :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+      (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).unit := by
+  have := Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationTotalAdjunctionUnit_of_isIso_unit J K h
   refine (NatTrans.isIso_iff_isIso_app _).mpr fun G => ?_
   have hforget : (sheafCompose J (forget AddCommGrpCat.{u})).map
-        ((SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (situation J K)
-          (Cat.of C) J (situationAugmentation J K)).unit.app G) =
-      (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (situation J K)
-          (Cat.of C) J (situationAugmentation J K)).adj.unit.app
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+          (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).unit.app G) =
+      (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+          (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).adj.unit.app
         ((sheafCompose J (forget AddCommGrpCat.{u})).obj G) :=
     Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward_unit_forget _ _ G
   have : IsIso ((sheafCompose J (forget AddCommGrpCat.{u})).map
-      ((SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (situation J K)
-        (Cat.of C) J (situationAugmentation J K)).unit.app G)) := by
+      ((Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation J K)
+        (Cat.of C) J (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation J K)).unit.app G)) := by
     rw [hforget]
     exact NatIso.isIso_app_of_isIso _ _
   exact isIso_of_reflects_iso _ (sheafCompose J (forget AddCommGrpCat.{u}))
@@ -209,86 +209,86 @@ The localization functor `j_total` is cover dense by `isCoverDense_totalForget` 
 by `isLocallyFull_totalForget`, and restriction along a continuous functor which is both is
 full. -/
 @[stacks 0D8E "part (1): a^{-1} on sheaves of sets is full"]
-theorem full_inverseImage' :
-    (totalLocalizationMorphism P.toGrothendieck H.toSimplicialObject).inverseImage.Full :=
-  full_inverseImage_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
-    (isCoverDense_totalForget P H) (isLocallyFull_totalForget P H)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.full_inverseImage' :
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalLocalizationMorphism P.toGrothendieck H.toSimplicialObject).inverseImage.Full :=
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.full_inverseImage_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isCoverDense_totalForget P H) (Stacks.CategoryTheory.SimplicialSemiRepresentable.isLocallyFull_totalForget P H)
 
 /-- **Stacks 0D8E (1), full faithfulness.** For a hypercovering `K` the inverse image
 `a^{-1} : Sh(C) ⥤ Sh((C/K)_total)` of the augmentation is fully faithful: it is faithful by
 `faithful_inverseImage_of_isCoverDense` and full by `full_inverseImage'`. -/
 @[stacks 0D8E "part (1): a^{-1} on sheaves of sets is fully faithful"]
-def fullyFaithfulInverseImageHypercovering' :
-    (totalLocalizationMorphism P.toGrothendieck
+def _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.fullyFaithfulInverseImageHypercovering' :
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalLocalizationMorphism P.toGrothendieck
       H.toSimplicialObject).inverseImage.FullyFaithful :=
-  fullyFaithfulInverseImage P.toGrothendieck H.toSimplicialObject
-    (isCoverDense_totalForget P H) (isLocallyFull_totalForget P H)
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.fullyFaithfulInverseImage P.toGrothendieck H.toSimplicialObject
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isCoverDense_totalForget P H) (Stacks.CategoryTheory.SimplicialSemiRepresentable.isLocallyFull_totalForget P H)
 
 /-- **Stacks 0D8E (1), `E = a_* a^{-1} E`.** For every sheaf of sets `E` on `C` the canonical
 map `E ⟶ a_* a^{-1} E` is an isomorphism, `a^{-1}` being restriction along `j_total`. This is the
 half of "`a_*` is a quasi-inverse" that holds on all of `Sh(C)`: the unit of an adjunction with
 fully faithful left adjoint is invertible. -/
 @[stacks 0D8E "part (1): E = a_* a^{-1} E on sheaves of sets"]
-theorem isIso_unit_hypercovering' :
-    IsIso (totalLocalizationMorphism P.toGrothendieck H.toSimplicialObject).adj.unit :=
-  isIso_unit_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
-    (isCoverDense_totalForget P H) (isLocallyFull_totalForget P H)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_unit_hypercovering' :
+    IsIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalLocalizationMorphism P.toGrothendieck H.toSimplicialObject).adj.unit :=
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_unit_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isCoverDense_totalForget P H) (Stacks.CategoryTheory.SimplicialSemiRepresentable.isLocallyFull_totalForget P H)
 
 /-- **Stacks 0D8E (2), fullness.** For a hypercovering `K` the inverse image
 `a^{-1} : Ab(C) ⥤ Ab((C/K)_total)` of the augmentation is full. Cover density and local fullness
 of `j_total` are conditions on the site, so the same input serves at abelian coefficients. -/
 @[stacks 0D8E "part (2): a^{-1} on abelian sheaves is full"]
-theorem full_abelianInverseImage' :
-    ((totalForget H.toSimplicialObject).sheafPushforwardContinuous Ab.{u}
-      ((situation P.toGrothendieck H.toSimplicialObject).totalTopology)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.full_abelianInverseImage' :
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalForget H.toSimplicialObject).sheafPushforwardContinuous Ab.{u}
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject).totalTopology)
       P.toGrothendieck).Full :=
-  full_abelianInverseImage_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
-    (isCoverDense_totalForget P H) (isLocallyFull_totalForget P H)
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.full_abelianInverseImage_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isCoverDense_totalForget P H) (Stacks.CategoryTheory.SimplicialSemiRepresentable.isLocallyFull_totalForget P H)
 
 /-- **Stacks 0D8E (2), full faithfulness.** For a hypercovering `K` the inverse image
 `a^{-1} : Ab(C) ⥤ Ab((C/K)_total)` of the augmentation is fully faithful. -/
 @[stacks 0D8E "part (2): a^{-1} on abelian sheaves is fully faithful"]
-def fullyFaithfulAbelianInverseImageHypercovering' :
-    ((totalForget H.toSimplicialObject).sheafPushforwardContinuous Ab.{u}
-      ((situation P.toGrothendieck H.toSimplicialObject).totalTopology)
+def _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.fullyFaithfulAbelianInverseImageHypercovering' :
+    ((Stacks.CategoryTheory.SimplicialSemiRepresentable.totalForget H.toSimplicialObject).sheafPushforwardContinuous Ab.{u}
+      ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject).totalTopology)
       P.toGrothendieck).FullyFaithful :=
-  fullyFaithfulAbelianInverseImage P.toGrothendieck H.toSimplicialObject
-    (isCoverDense_totalForget P H) (isLocallyFull_totalForget P H)
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.fullyFaithfulAbelianInverseImage P.toGrothendieck H.toSimplicialObject
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isCoverDense_totalForget P H) (Stacks.CategoryTheory.SimplicialSemiRepresentable.isLocallyFull_totalForget P H)
 
 /-- **Stacks 0D8E (2), `E = a_* a^{-1} E`.** For every sheaf of abelian groups `E` on `C` the
 canonical map `E ⟶ a_* a^{-1} E` is an isomorphism, `a^{-1}` being restriction along
 `j_total`. -/
 @[stacks 0D8E "part (2): E = a_* a^{-1} E on abelian sheaves"]
-theorem isIso_abelianUnit_hypercovering' :
-    IsIso (abelianTotalAdjunction P.toGrothendieck H.toSimplicialObject).unit :=
-  isIso_abelianUnit_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
-    (isCoverDense_totalForget P H) (isLocallyFull_totalForget P H)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_abelianUnit_hypercovering' :
+    IsIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.abelianTotalAdjunction P.toGrothendieck H.toSimplicialObject).unit :=
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_abelianUnit_of_isLocallyFull P.toGrothendieck H.toSimplicialObject
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isCoverDense_totalForget P H) (Stacks.CategoryTheory.SimplicialSemiRepresentable.isLocallyFull_totalForget P H)
 
 /-! ### The unit of the adjunction of the morphism of topoi of Stacks 0D70 -/
 
 /-- **Stacks 0D8E (1), fullness**, for the inverse image of the morphism of topoi which
 Stacks 0D70 attaches to the augmentation. By Stacks 0D8B that functor is isomorphic to
 restriction along `j_total`, and fullness is invariant under isomorphism of functors. -/
-theorem full_totalInverseImage :
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.full_totalInverseImage :
     Functor.Full
-      (augmentation P.toGrothendieck H.toSimplicialObject).totalMorphismOfTopoi.inverseImage :=
-  @Functor.Full.of_iso _ _ _ _ _ _ (full_inverseImage' P H)
-    (totalInverseImageIso P.toGrothendieck H.toSimplicialObject).symm
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentation P.toGrothendieck H.toSimplicialObject).totalMorphismOfTopoi.inverseImage :=
+  @Functor.Full.of_iso _ _ _ _ _ _ (Stacks.CategoryTheory.SimplicialSemiRepresentable.full_inverseImage' P H)
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.totalInverseImageIso P.toGrothendieck H.toSimplicialObject).symm
 
 /-- **The unit `E ⟶ a_* a^{-1} E` of Stacks 0D70 is invertible on sheaves of sets.** -/
-theorem isIso_totalAdjunctionUnit :
-    IsIso (augmentation P.toGrothendieck H.toSimplicialObject).totalMorphismOfTopoi.adj.unit :=
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_totalAdjunctionUnit :
+    IsIso (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentation P.toGrothendieck H.toSimplicialObject).totalMorphismOfTopoi.adj.unit :=
   @Adjunction.unit_isIso_of_L_fully_faithful _ _ _ _ _ _
-    (augmentation P.toGrothendieck H.toSimplicialObject).totalMorphismOfTopoi.adj
-    (full_totalInverseImage P H) (faithful_totalInverseImage P H)
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentation P.toGrothendieck H.toSimplicialObject).totalMorphismOfTopoi.adj
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.full_totalInverseImage P H) (Stacks.CategoryTheory.SimplicialSemiRepresentable.faithful_totalInverseImage P H)
 
 /-- The abelian adjunction `a^{-1} ⊣ a_*` of the total augmentation is, by definition, the
 abelian adjunction of the morphism of topoi which Stacks 0D70 attaches to it. -/
-theorem abelianTotalAdjunction_def (S : SimplicialSiteSituation.{u}) (D : Cat.{u, u})
-    (K : GrothendieckTopology D) (a : SimplicialSiteSituation.Augmentation S D K) :
-    SimplicialSiteSituation.Augmentation.abelianTotalAdjunction S D K a =
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.abelianTotalAdjunction_def (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (D : Cat.{u, u})
+    (K : GrothendieckTopology D) (a : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation S D K) :
+    Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction S D K a =
       Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward S.totalTopology
-        (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi S D K a) :=
+        (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi S D K a) :=
   rfl
 
 /-- **Stacks 0D8E (2), the faithfulness half**, for the inverse image of abelian sheaves along
@@ -299,25 +299,25 @@ Forgetting the abelian-group operations is restriction of the geometric inverse 
 `Stacks.Topos.AbelianInverseImage.abelianInverseImage_forgetIso`, and that geometric inverse
 image is faithful by `faithful_situationTotalInverseImage`; a functor whose composite with
 another is faithful is itself faithful. -/
-theorem faithful_situationTotalInverseImageAb :
-    (SimplicialSiteSituation.Augmentation.totalInverseImageAb
-      (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
-      (situationAugmentation P.toGrothendieck H.toSimplicialObject)).Faithful :=
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.faithful_situationTotalInverseImageAb :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation P.toGrothendieck H.toSimplicialObject)).Faithful :=
   have h₁ : (sheafCompose P.toGrothendieck (forget AddCommGrpCat.{u}) ⋙
-      (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
-        (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
-        (situationAugmentation P.toGrothendieck H.toSimplicialObject)).inverseImage).Faithful :=
-    @Functor.Faithful.comp _ _ _ _ _ _ _ _ inferInstance (faithful_situationTotalInverseImage P H)
-  have : (SimplicialSiteSituation.Augmentation.totalInverseImageAb
-      (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
-      (situationAugmentation P.toGrothendieck H.toSimplicialObject) ⋙
-        sheafCompose ((situation P.toGrothendieck H.toSimplicialObject).totalTopology)
+      (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
+        (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation P.toGrothendieck H.toSimplicialObject)).inverseImage).Faithful :=
+    @Functor.Faithful.comp _ _ _ _ _ _ _ _ inferInstance (Stacks.CategoryTheory.SimplicialSemiRepresentable.faithful_situationTotalInverseImage P H)
+  have : (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation P.toGrothendieck H.toSimplicialObject) ⋙
+        sheafCompose ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject).totalTopology)
           (forget AddCommGrpCat.{u})).Faithful := h₁
   Functor.Faithful.of_comp
-    (SimplicialSiteSituation.Augmentation.totalInverseImageAb
-      (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
-      (situationAugmentation P.toGrothendieck H.toSimplicialObject))
-    (sheafCompose ((situation P.toGrothendieck H.toSimplicialObject).totalTopology)
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalInverseImageAb
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation P.toGrothendieck H.toSimplicialObject))
+    (sheafCompose ((Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject).totalTopology)
       (forget AddCommGrpCat.{u}))
 
 /-! ### The unit of the adjunction of the morphism of topoi of the simplicial-site situation -/
@@ -329,13 +329,13 @@ That inverse image is the descent of the inverse images of the simplicial degree
 `CategoryTheory.CocontinuousSimplicialSite.Augmentation.totalInverseImageIso` identifies it with
 the inverse image along the cocontinuous functor `j_total` out of the total category, which is
 full by `full_totalInverseImage`; fullness is invariant under isomorphism of functors. -/
-theorem full_situationTotalInverseImage :
-    (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
-      (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
-      (situationAugmentation P.toGrothendieck H.toSimplicialObject)).inverseImage.Full :=
-  @Functor.Full.of_iso _ _ _ _ _ _ (full_totalInverseImage P H)
-    (CocontinuousSimplicialSite.Augmentation.totalInverseImageIso
-      (augmentation P.toGrothendieck H.toSimplicialObject)).symm
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.full_situationTotalInverseImage :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation P.toGrothendieck H.toSimplicialObject)).inverseImage.Full :=
+  @Functor.Full.of_iso _ _ _ _ _ _ (Stacks.CategoryTheory.SimplicialSemiRepresentable.full_totalInverseImage P H)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.Augmentation.totalInverseImageIso
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.augmentation P.toGrothendieck H.toSimplicialObject)).symm
 
 /-- **Stacks 0D8E (1), the unit is invertible**, with no condition carried, for the morphism of
 topoi which Stacks 0D70 attaches to the *simplicial-site situation* of a hypercovering: for every
@@ -343,12 +343,12 @@ sheaf of sets `E` on `C` the canonical map `E ⟶ a_* a^{-1} E` is an isomorphis
 
 This is `isIso_situationTotalAdjunctionUnit_of_isIso_unit` at the unit of restriction along
 `j_total`, which is invertible by `isIso_unit_hypercovering'`. -/
-theorem isIso_situationTotalAdjunctionUnit :
-    IsIso (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
-      (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
-      (situationAugmentation P.toGrothendieck H.toSimplicialObject)).adj.unit :=
-  isIso_situationTotalAdjunctionUnit_of_isIso_unit P.toGrothendieck H.toSimplicialObject
-    (isIso_unit_hypercovering' P H)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationTotalAdjunctionUnit :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation P.toGrothendieck H.toSimplicialObject)).adj.unit :=
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationTotalAdjunctionUnit_of_isIso_unit P.toGrothendieck H.toSimplicialObject
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_unit_hypercovering' P H)
 
 /-- **Stacks 0D8E (2), the unit is invertible**, with no condition carried, for the morphism of
 topoi which Stacks 0D70 attaches to the *simplicial-site situation* of a hypercovering: for every
@@ -356,12 +356,12 @@ sheaf of abelian groups `E` on `C` the canonical map `E ⟶ a_* a^{-1} E` is an 
 
 This is `isIso_situationAbelianTotalAdjunctionUnit_of_isIso_unit` at the unit of restriction
 along `j_total`, which is invertible by `isIso_unit_hypercovering'`. -/
-theorem isIso_situationAbelianTotalAdjunctionUnit :
-    IsIso (SimplicialSiteSituation.Augmentation.abelianTotalAdjunction
-      (situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
-      (situationAugmentation P.toGrothendieck H.toSimplicialObject)).unit :=
-  isIso_situationAbelianTotalAdjunctionUnit_of_isIso_unit P.toGrothendieck
-    H.toSimplicialObject (isIso_unit_hypercovering' P H)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationAbelianTotalAdjunctionUnit :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation P.toGrothendieck H.toSimplicialObject) (Cat.of C) P.toGrothendieck
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation P.toGrothendieck H.toSimplicialObject)).unit :=
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationAbelianTotalAdjunctionUnit_of_isIso_unit P.toGrothendieck
+    H.toSimplicialObject (Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_unit_hypercovering' P H)
 
 /-! ### The unit for a hypercovering of an object -/
 
@@ -380,12 +380,12 @@ This is the comparison `isIso_situationTotalAdjunctionUnit_of_isIso_unit` at the
 applied to `isIso_unit_over`. -/
 @[stacks 0D8K "part (1): the unit E = a_*a⁻¹E of the morphism of topoi of Stacks 0D70 on sheaves \
 of sets is an isomorphism"]
-theorem isIso_situationTotalAdjunctionUnit_over (hK : IsHypercovering P K) :
-    IsIso (SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
-      (situation (P.toGrothendieck.over X) K) (Cat.of (Over X)) (P.toGrothendieck.over X)
-      (situationAugmentation (P.toGrothendieck.over X) K)).adj.unit :=
-  isIso_situationTotalAdjunctionUnit_of_isIso_unit (P.toGrothendieck.over X) K
-    (isIso_unit_over P K hK)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationTotalAdjunctionUnit_over (hK : IsHypercovering P K) :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.totalMorphismOfTopoi
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation (P.toGrothendieck.over X) K) (Cat.of (Over X)) (P.toGrothendieck.over X)
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation (P.toGrothendieck.over X) K)).adj.unit :=
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationTotalAdjunctionUnit_of_isIso_unit (P.toGrothendieck.over X) K
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_unit_over P K hK)
 
 /-- **Stacks 0D8K (2), the degree-zero identification `M = a_* a^{-1} M`** on sheaves of abelian
 groups, for the morphism of topoi which Stacks 0D70 attaches to the *simplicial-site situation*
@@ -397,12 +397,12 @@ This is the spelling of the unit which the derived statements of Stacks 0D8L con
 discharges the clause those statements would otherwise carry as a hypothesis. -/
 @[stacks 0D8K "part (2): the unit M = a_*a⁻¹M of the morphism of topoi of Stacks 0D70 on abelian \
 sheaves is an isomorphism"]
-theorem isIso_situationAbelianTotalAdjunctionUnit_over (hK : IsHypercovering P K) :
-    IsIso (SimplicialSiteSituation.Augmentation.abelianTotalAdjunction
-      (situation (P.toGrothendieck.over X) K) (Cat.of (Over X)) (P.toGrothendieck.over X)
-      (situationAugmentation (P.toGrothendieck.over X) K)).unit :=
-  isIso_situationAbelianTotalAdjunctionUnit_of_isIso_unit (P.toGrothendieck.over X) K
-    (isIso_unit_over P K hK)
+theorem _root_.Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationAbelianTotalAdjunctionUnit_over (hK : IsHypercovering P K) :
+    IsIso (Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation.abelianTotalAdjunction
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situation (P.toGrothendieck.over X) K) (Cat.of (Over X)) (P.toGrothendieck.over X)
+      (Stacks.CategoryTheory.SimplicialSemiRepresentable.situationAugmentation (P.toGrothendieck.over X) K)).unit :=
+  Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_situationAbelianTotalAdjunctionUnit_of_isIso_unit (P.toGrothendieck.over X) K
+    (Stacks.CategoryTheory.SimplicialSemiRepresentable.isIso_unit_over P K hK)
 
 end Over
 
@@ -410,7 +410,7 @@ end CategoryTheory.SimplicialSemiRepresentable
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory CategoryTheory.SimplicialSemiRepresentable
+open CategoryTheory _root_.CategoryTheory.SimplicialSemiRepresentable
 open CategoryTheory.SimplicialSiteSituation
 
 attribute [local instance] HasDerivedCategory.standard

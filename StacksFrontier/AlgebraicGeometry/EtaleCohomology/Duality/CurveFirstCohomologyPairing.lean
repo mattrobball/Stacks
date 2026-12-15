@@ -63,8 +63,8 @@ def freeTorsorIsoDirectImage :
 
 /-- `Hⁿ(X, Λ[P]) ≃ Hⁿ(V, Λ)`. -/
 def extFreeTorsorEquiv (n : ℕ) :
-    Ext (unitSheaf (X := X) ℓ) (freeTorsor (i := i) (ε := ε) (w := w)) n ≃
-      Ext (unitSheaf (X := V.left) ℓ) (unitSheaf (X := V.left) ℓ) n :=
+    Abelian.Ext (unitSheaf (X := X) ℓ) (freeTorsor (i := i) (ε := ε) (w := w)) n ≃
+      Abelian.Ext (unitSheaf (X := V.left) ℓ) (unitSheaf (X := V.left) ℓ) n :=
   letI : Etale V.hom := V.prop
   ((extFunctorObj (unitSheaf (X := X) ℓ) n).mapIso
     (freeTorsorIsoDirectImage e)).addCommGroupIsoToAddEquiv.toEquiv.trans
@@ -134,34 +134,34 @@ theorem connectedSpace_of_extClass_ne_zero [ConnectedSpace X] (hne : hS.extClass
 
 section Curve
 
-variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
+variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
 
 /-- **A connected finite étale cover of a smooth proper curve is a curve**: it is integral, being
 connected and smooth over `k`; an étale map does not raise the dimension and a finite surjective
 one does not lower it. -/
 theorem isCurve_comp_of_isFinite {V : X.Etale} [IsFinite V.hom] [ConnectedSpace V.left] :
-    IsCurve k (V.hom ≫ f) := by
+    AlgebraicGeometry.IsCurve k (V.hom ≫ f) := by
   have : Etale V.hom := V.prop
-  have : IsIntegral V.left := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (V.hom ≫ f)
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral V.left := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (V.hom ≫ f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have : ConnectedSpace X := inferInstanceAs (ConnectedSpace X)
   have : Nonempty V.left := ConnectedSpace.toNonempty
-  have hdimX : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one f
-  let Y : FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ V.hom ⟨inferInstance, inferInstance⟩
+  have hdimX : topologicalKrullDim X = 1 := AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one f
+  let Y : AlgebraicGeometry.FiniteEtaleOver X := MorphismProperty.Over.mk ⊤ V.hom ⟨inferInstance, inferInstance⟩
   have : Nonempty Y.left := inferInstanceAs (Nonempty V.left)
-  have hle : topologicalKrullDim V.left ≤ 1 := hdimX ▸ topologicalKrullDim_le_of_etale V.hom
+  have hle : topologicalKrullDim V.left ≤ 1 := hdimX ▸ AlgebraicGeometry.topologicalKrullDim_le_of_etale V.hom
   have hge : 1 ≤ topologicalKrullDim V.left := hdimX ▸
-    topologicalKrullDim_le_of_surjective_of_isClosedMap V.hom (surjective_of_finiteEtale Y)
+    AlgebraicGeometry.topologicalKrullDim_le_of_surjective_of_isClosedMap V.hom (AlgebraicGeometry.surjective_of_finiteEtale Y)
       V.hom.isClosedMap
-  have : IsIntegral ((𝟭 Scheme).obj V.left) := ‹IsIntegral V.left›
-  exact (isCurve_iff k _).2 ⟨IsVariety.mk, le_antisymm hle hge⟩
+  have : AlgebraicGeometry.IsIntegral ((𝟭 Scheme).obj V.left) := ‹AlgebraicGeometry.IsIntegral V.left›
+  exact (AlgebraicGeometry.isCurve_iff k _).2 ⟨AlgebraicGeometry.IsVariety.mk, le_antisymm hle hge⟩
 
 end Curve
 
 /-- `#H²(X, ℤ/ℓ) = ℓ` for a smooth proper curve over an algebraically closed field. -/
 private theorem natCard_ext_two_unitSheaf {k : Type u} [Field k] [IsAlgClosed k]
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k)) :
-    Nat.card (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) = ℓ :=
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k)) :
+    Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) = ℓ :=
   Stacks.Kummer.natCard_ext_two_constantModuleSheaf_of_smoothProperCurve f hℓ
     (Stacks.Picard.exists_nsmul_eq_of_picardDegree_eq_zero f _ hℓ)
 
@@ -174,14 +174,14 @@ smooth proper curve over an algebraically closed field `k` and `ℓ` a prime inv
 For every nonzero `a ∈ H¹(X, ℤ/ℓ) = Ext¹(ℤ/ℓ_X, ℤ/ℓ_X)` there is `x ∈ H¹(X, ℤ/ℓ)` with
 `x ∪ a = x ∘ a ≠ 0` in `H²(X, ℤ/ℓ)`. -/
 theorem exists_comp_ne_zero_of_ne_zero {k : Type u} [Field k] [IsAlgClosed k]
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k))
-    (a : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1) (ha : a ≠ 0) :
-    ∃ x : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1, x.comp a (by norm_num : 1 + 1 = 2) ≠ 0 := by
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k))
+    (a : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1) (ha : a ≠ 0) :
+    ∃ x : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1, x.comp a (by norm_num : 1 + 1 = 2) ≠ 0 := by
   have hp : ℓ.Prime := Fact.out
   have : NeZero ℓ := ⟨hp.ne_zero⟩
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have : ConnectedSpace X := inferInstanceAs (ConnectedSpace X)
-  obtain ⟨E, i, ε, w, hS, rfl⟩ := (Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 a
+  obtain ⟨E, i, ε, w, hS, rfl⟩ := (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum _ _ _).1 a
   have := isFiniteLocallyConstant_torsor hS
   obtain ⟨V, hV, ⟨e⟩⟩ := exists_isFinite_iso_uliftYoneda_of_isFiniteLocallyConstant (torsor i ε w)
   have := hV
@@ -189,33 +189,33 @@ theorem exists_comp_ne_zero_of_ne_zero {k : Type u} [Field k] [IsAlgClosed k]
   have := connectedSpace_of_extClass_ne_zero hS ha e
   have := isCurve_comp_of_isFinite f (V := V)
   have hX2 := natCard_ext_two_unitSheaf f hℓ
-  have hP2 : Nat.card (Ext (unitSheaf (X := X) ℓ) (freeTorsor (i := i) (ε := ε) (w := w)) 2) = ℓ :=
+  have hP2 : Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) (freeTorsor (i := i) (ε := ε) (w := w)) 2) = ℓ :=
     (Nat.card_congr (extFreeTorsorEquiv e 2)).trans (natCard_ext_two_unitSheaf (V.hom ≫ f) hℓ)
   have := finite_of_natCard_eq_prime hP2
-  have h3 : Subsingleton (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 3) :=
+  have h3 : Subsingleton (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 3) :=
     Stacks.Kummer.subsingleton_ext_constantModuleSheaf_of_smoothCurve f hℓ 3 le_rfl
-  have h3' : Subsingleton (Ext (unitSheaf (X := X) ℓ) (cokernel (shift hS).asHom) 3) :=
+  have h3' : Subsingleton (Abelian.Ext (unitSheaf (X := X) ℓ) (cokernel (shift hS).asHom) 3) :=
     (Equiv.ofBijective _ (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
       (cokernelShiftIso hS).hom (X := unitSheaf ℓ) 3)).subsingleton
   obtain ⟨hfin2, hle2⟩ := Stacks.Abelian.natCard_ext_two_cokernel_pow_le (shift hS)
     (unitSheaf ℓ) (shift_pow_self hS)
     (fun j _ hj => cokernelPowShortComplex_shift_shortExact hS hj) h3' 2 (by norm_num) hp.two_le
-  let eE : Ext (unitSheaf (X := X) ℓ) (cokernel (shift hS ^ 2).asHom) 2 ≃
-      Ext (unitSheaf (X := X) ℓ) E 2 :=
+  let eE : Abelian.Ext (unitSheaf (X := X) ℓ) (cokernel (shift hS ^ 2).asHom) 2 ≃
+      Abelian.Ext (unitSheaf (X := X) ℓ) E 2 :=
     Equiv.ofBijective _ (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
       (cokernelShiftSqIso hS).hom (X := unitSheaf ℓ) 2)
-  have : Finite (Ext (unitSheaf (X := X) ℓ) E 2) := Finite.of_equiv _ eE
-  have hcard : Nat.card (Ext (unitSheaf (X := X) ℓ) E 2) ≤
-      Nat.card (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) := by
+  have : Finite (Abelian.Ext (unitSheaf (X := X) ℓ) E 2) := Finite.of_equiv _ eE
+  have hcard : Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) E 2) ≤
+      Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) := by
     rw [← Nat.card_congr eE, hX2]
     exact hle2.trans hP2.le
   have hsurj := CategoryTheory.Abelian.Ext.surjective_comp_extClass_of_natCard_le hS
     (unitSheaf ℓ) 1 h3 hcard
   have := finite_of_natCard_eq_prime hX2
-  have : Nontrivial (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) := by
+  have : Nontrivial (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) := by
     rw [← Finite.one_lt_card_iff_nontrivial, hX2]
     exact hp.one_lt
-  obtain ⟨y, hy⟩ := exists_ne (0 : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2)
+  obtain ⟨y, hy⟩ := exists_ne (0 : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2)
   obtain ⟨x, hx⟩ := hsurj y
   exact ⟨x, fun h => hy (hx.symm.trans h)⟩
 
@@ -247,9 +247,9 @@ theorem bijective_of_injective_addMonoidHom_of_natCard_eq {ℓ : ℕ} [Fact ℓ.
 `a ↦ (x ↦ x ∘ a)` is a bijection `H¹(X, ℤ/ℓ) ≅ Hom(H¹(X, ℤ/ℓ), H²(X, ℤ/ℓ))`, `H²(X, ℤ/ℓ)`
 having `ℓ` elements, given that `H¹(X, ℤ/ℓ)` is finite. -/
 theorem bijective_bilinearComp_flip {k : Type u} [Field k] [IsAlgClosed k]
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k))
-    [Finite (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1)] :
-    Function.Bijective (fun a : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1 =>
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (hℓ : IsUnit (ℓ : k))
+    [Finite (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1)] :
+    Function.Bijective (fun a : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1 =>
       (Ext.bilinearComp (unitSheaf (X := X) ℓ) (unitSheaf ℓ) (unitSheaf ℓ) 1 1 2 rfl).flip a) := by
   refine bijective_of_injective_addMonoidHom_of_natCard_eq (ℓ := ℓ) (natCard_ext_two_unitSheaf f hℓ)
     _ ?_

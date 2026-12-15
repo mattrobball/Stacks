@@ -106,6 +106,7 @@ Annihilation is recorded as an inclusion of ideals into `Submodule.annihilator` 
 * [Stacks Project, Tag 031B](https://stacks.math.columbia.edu/tag/031B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
@@ -409,3 +410,4 @@ end CompletedNaiveCotangentComplex
 end Rig
 
 end
+end Stacks

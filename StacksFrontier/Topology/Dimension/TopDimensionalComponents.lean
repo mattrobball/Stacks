@@ -31,6 +31,7 @@ components, in particular about the components of `T` of the largest dimension `
 
 @[expose] public section
 
+namespace Stacks
 open Set TopologicalSpace
 
 variable {X : Type*} [TopologicalSpace X] {T : Set X}
@@ -132,3 +133,4 @@ theorem topologicalKrullDim_lt_of_forall_ne {n : ℕ} (hT : topologicalKrullDim 
   · exact (topologicalKrullDim_le_of_subset hWC').trans_lt hlt
   exact topologicalKrullDim_lt_of_ssubset (isIrreducible_image_val hC.1) hWcl hWC' hW.nonempty
     (fun h => hne C hC heq (Subset.antisymm hWC' h)) heq
+end Stacks

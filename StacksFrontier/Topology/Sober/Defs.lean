@@ -65,6 +65,7 @@ with `QuasiSober X`; `sober_iff_t0Space_and_quasiSober` is the bridge to Stacks 
 
 @[expose] public section
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A point `ξ` lies in `Z` with `Z = closure {ξ}` exactly when `ξ` is a generic point of `Z`. -/
@@ -120,3 +121,4 @@ theorem sober_iff_t0Space_and_quasiSober :
     rintro y ⟨_, hyZ⟩
     exact (inseparable_iff_closure_eq.mpr (by rw [← hyZ, hξ])).eq
 
+end Stacks

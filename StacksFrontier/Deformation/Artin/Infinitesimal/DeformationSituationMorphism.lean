@@ -69,7 +69,8 @@ here and in `StacksFrontier.Deformation.Artin.Infinitesimal.BaseChangeLinear`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] Deformation.Artin.squareZeroRing
   CategoryTheory.Functor.Fiber
@@ -85,16 +86,16 @@ namespace Deformation.Artin
 section InfBaseChange
 
 variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
   (toSC : Spec (.of C) ⟶ S) (hC : B.Contains (Spec (.of C)))
   (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toSC)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x y : X)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x y : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hy : p.obj y = algebraOver C B S hS toSC hC)
   (φ₀ : y ⟶ x)
   (hφ₀ : p.IsHomLift (algebraOverMapOfRingHom f B S hS toS toSC hA hC hf) φ₀)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hf in
 /-- The morphism `Spec C[N] ⟶ Spec A[M]` of Stacks 07YA is compatible with the two
@@ -473,17 +474,17 @@ end KernelBaseChange
 section Remark
 
 variable {A C : Type u} [CommRing A] [CommRing C] (f : A →+* C)
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
   (toSC : Spec (.of C) ⟶ S) (hC : B.Contains (Spec (.of C)))
   {A' C' : Type u} [CommRing A'] [CommRing C']
   (hA' : B.Contains (Spec (.of A'))) (toS' : B.obj hA' ⟶ B.obj hS)
   (q : A' →+* A) (hq : Function.Surjective q) (hsq : RingHom.ker q ^ 2 = ⊥)
-  (gA : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+  (gA : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
   (hgA : B.inclusion.map gA.left = Spec.map (CommRingCat.ofHom q))
   (hC' : B.Contains (Spec (.of C'))) (toSC' : B.obj hC' ⟶ B.obj hS)
   (qC : C' →+* C) (hqC : Function.Surjective qC) (hsqC : RingHom.ker qC ^ 2 = ⊥)
-  (gC : algebraOver C B S hS toSC hC ⟶ (Over.mk toSC' : BigFppfOver B S hS))
+  (gC : algebraOver C B S hS toSC hC ⟶ (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS))
   (hgC : B.inclusion.map gC.left = Spec.map (CommRingCat.ofHom qC))
   (f' : A' →+* C') (hff : qC.comp f' = f.comp q)
   (hf' : Spec.map (CommRingCat.ofHom f') ≫ B.inclusion.map toS' = B.inclusion.map toSC')
@@ -518,7 +519,7 @@ include hf' in
 /-- The morphism `Spec C' ⟶ Spec A'` of objects of the site over `S` of a morphism of
 deformation situations. -/
 public def deformationSituationMap :
-    (Over.mk toSC' : BigFppfOver B S hS) ⟶ Over.mk toS' :=
+    (Over.mk toSC' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toS' :=
   Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom f'))) (ObjectProperty.hom_ext _ hf')
 
 include hgA hgC hff in
@@ -537,14 +538,14 @@ public theorem algebraOverMap_comp_deformationSituation :
   refine (Spec.map_comp _ _).symm.trans (Eq.trans ?_ (Spec.map_comp _ _))
   exact congrArg Spec.map (CommRingCat.hom_ext hff.symm)
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x y : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x y : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hy : p.obj y = algebraOver C B S hS toSC hC)
   (φ₀ : y ⟶ x)
   (hφ₀ : p.IsHomLift (algebraOverMapOfRingHom f B S hS toS toSC hA hC
     (specMap_comp_eq_of_deformationSituation f B S hS toS hA toSC hC hA' toS' q gA hgA hC'
       toSC' qC gC hgC f' hff hf')) φ₀)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hφ₀ in
 /-- **Stacks 07YA, the square of `Inf`.** Let `(y, C' → C) ⟶ (x, A' → A)` be a morphism of
@@ -753,3 +754,4 @@ public theorem infComparison_restrict_and_action_restrict (hRS : SatisfiesRSStar
 end Remark
 
 end Deformation.Artin
+end Stacks

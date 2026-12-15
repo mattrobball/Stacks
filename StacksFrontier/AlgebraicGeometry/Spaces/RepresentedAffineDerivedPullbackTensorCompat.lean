@@ -26,8 +26,8 @@ representables.
   representables.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -182,47 +182,47 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- **Stacks 068I on K-flat complexes, inverted**: the inverse of the derived tensor base-change
 isomorphism, read through the comparisons of derived extension of scalars, is the inverse of the
 monoidality of degreewise extension of scalars. -/
-theorem extensionTensorIso_inv_app_comparison {A A' : Type u} [CommRing A] [CommRing A']
-    (φ : A →+* A') (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) (hN : N.KFlat)
-    [IsIso ((extensionComparison φ).app P)] [IsIso ((extensionComparison φ).app N)]
-    [IsIso ((extensionComparison φ).app (P ⊗ N))] :
-    (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} φ).functor.map
-        ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).comparison P N hP hN).inv ≫
-      (extensionTensorIso φ).iso.inv.app (DerivedCategory.Q.obj P, DerivedCategory.Q.obj N) ≫
-      (((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').tensor.map
-          ((extensionComparison φ).app P)).app
-          ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+theorem _root_.Stacks.RingTheory.TorIndependence.extensionTensorIso_inv_app_comparison {A A' : Type u} [CommRing A] [CommRing A']
+    (φ : A →+* A') (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N))
+    [IsIso ((Stacks.RingTheory.TorIndependence.extensionComparison φ).app P)] [IsIso ((Stacks.RingTheory.TorIndependence.extensionComparison φ).app N)]
+    [IsIso ((Stacks.RingTheory.TorIndependence.extensionComparison φ).app (P ⊗ N))] :
+    (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} φ).functor.map
+        ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).comparison P N hP hN).inv ≫
+      (Stacks.RingTheory.TorIndependence.extensionTensorIso φ).iso.inv.app (DerivedCategory.Q.obj P, DerivedCategory.Q.obj N) ≫
+      (((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').tensor.map
+          ((Stacks.RingTheory.TorIndependence.extensionComparison φ).app P)).app
+          ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
               φ).functor.obj
             (DerivedCategory.Q.obj N)) ≫
-        ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').tensor.obj
+        ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').tensor.obj
           (DerivedCategory.Q.obj (((ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex
-            (ComplexShape.up ℤ)).obj P))).map ((extensionComparison φ).app N)) =
-      (extensionComparison φ).app (P ⊗ N) ≫
-        DerivedCategory.Q.map (CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv ≫
-        ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').comparison _ _
-          (kFlat_mapCochainComplex φ P hP) (kFlat_mapCochainComplex φ N hN)).inv := by
-  obtain ⟨hFK, hFL, e, he, heq⟩ := (extensionTensorIso φ).comparison P N hP hN
-  have heμ := CochainComplex.DerivedTensor.IsTensorBaseChangeIso.hom_eq_extendScalarsMonoidalIso_hom
+            (ComplexShape.up ℤ)).obj P))).map ((Stacks.RingTheory.TorIndependence.extensionComparison φ).app N)) =
+      (Stacks.RingTheory.TorIndependence.extensionComparison φ).app (P ⊗ N) ≫
+        DerivedCategory.Q.map (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv ≫
+        ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').comparison _ _
+          (Stacks.RingTheory.TorIndependence.kFlat_mapCochainComplex φ P hP) (Stacks.RingTheory.TorIndependence.kFlat_mapCochainComplex φ N hN)).inv := by
+  obtain ⟨hFK, hFL, e, he, heq⟩ := (Stacks.RingTheory.TorIndependence.extensionTensorIso φ).comparison P N hP hN
+  have heμ := Stacks.CochainComplex.DerivedTensor.IsTensorBaseChangeIso.hom_eq_extendScalarsMonoidalIso_hom
     φ P N he
-  have t1 : ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').toGeneral.comparison
+  have t1 : ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').toGeneral.comparison
       _ _ hFK hFL).hom =
-      ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').comparison _ _
-        (kFlat_mapCochainComplex φ P hP) (kFlat_mapCochainComplex φ N hN)).hom := rfl
+      ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').comparison _ _
+        (Stacks.RingTheory.TorIndependence.kFlat_mapCochainComplex φ P hP) (Stacks.RingTheory.TorIndependence.kFlat_mapCochainComplex φ N hN)).hom := rfl
   have t3 : DerivedCategory.Q.map e.hom =
-      (DerivedCategory.Q.mapIso (CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P
+      (DerivedCategory.Q.mapIso (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P
           N)).hom := by
     rw [heμ]
     rfl
   rw [t1, t3] at heq
   exact Stacks.Generic.inv_inv_comp_eq_of_comp_eq
-    ((extensionTensorIso φ).iso.app (DerivedCategory.Q.obj P, DerivedCategory.Q.obj N))
-    ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+    ((Stacks.RingTheory.TorIndependence.extensionTensorIso φ).iso.app (DerivedCategory.Q.obj P, DerivedCategory.Q.obj N))
+    ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         φ).functor.mapIso
-      ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).comparison P N hP hN))
-    ((extensionComparison φ).app (P ⊗ N)) _
-    ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').comparison _ _
-      (kFlat_mapCochainComplex φ P hP) (kFlat_mapCochainComplex φ N hN))
-    (DerivedCategory.Q.mapIso (CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N))
+      ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).comparison P N hP hN))
+    ((Stacks.RingTheory.TorIndependence.extensionComparison φ).app (P ⊗ N)) _
+    ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').comparison _ _
+      (Stacks.RingTheory.TorIndependence.kFlat_mapCochainComplex φ P hP) (Stacks.RingTheory.TorIndependence.kFlat_mapCochainComplex φ N hN))
+    (DerivedCategory.Q.mapIso (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N))
     ((Category.assoc _ _ _).trans heq)
 
 end RingTheory.TorIndependence
@@ -511,7 +511,7 @@ variable {A A' : Type u} [CommRing A] [CommRing A'] (φ : A →+* A')
         ≅ HomologicalComplex.mapBifunctor ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)
         (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) (ComplexShape.up ℤ))
-  (hGk : ∀ P : CochainComplex (ModuleCat.{u} A) ℤ, P.KFlat →
+  (hGk : ∀ P : CochainComplex (ModuleCat.{u} A) ℤ, (Stacks.CochainComplex.KFlat P) →
     Stacks.SheafOfModules.IsKFlat Y.O ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
 
 omit [HasSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat]
@@ -594,7 +594,7 @@ theorem derivedPullbackTensorCompat_left
           DerivedCategory.Qh.map ((Stacks.Homology.homotopyEdgeIso r).hom.app K) ≫
           fac'.inv.app (((ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K))
-    (hB1 : ∀ (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) (hN : N.KFlat),
+    (hB1 : ∀ (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N)),
       (B1.hom.app (DerivedCategory.Q.obj P)).app (DerivedCategory.Q.obj N) =
         (TY.tensor.map ((compQFactors fac).hom.app P)).app (Φ.obj (DerivedCategory.Q.obj N)) ≫
         (TY.tensor.obj (DerivedCategory.Q.obj
@@ -607,7 +607,7 @@ theorem derivedPullbackTensorCompat_left
                 (ComplexShape.up ℤ)) ≫
         Φ.map ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).comparison P
             N hP hN).inv)
-    (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) (hN : N.KFlat)
+    (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N))
     (hT : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
         (HomologicalComplex.mapBifunctor ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
             ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)
@@ -660,7 +660,7 @@ theorem derivedPullbackTensorCompat_left
   rw [hB1 P N hP hN]
   simp only [CategoryTheory.Functor.map_comp, Category.assoc]
   refine congrArg (_ ≫ ·) (congrArg (_ ≫ ·) (congrArg (_ ≫ ·) ?_))
-  have hPN : (P ⊗ N).KFlat := CochainComplex.DerivedTensor.isKFlat_tensor.{u, u} P N hP hN
+  have hPN : (Stacks.CochainComplex.KFlat (P ⊗ N)) := CochainComplex.DerivedTensor.isKFlat_tensor.{u, u} P N hP hN
   have := RingTheory.TorIndependence.isIso_extensionComparison_app φ P hP
   have := RingTheory.TorIndependence.isIso_extensionComparison_app φ N hN
   have := RingTheory.TorIndependence.isIso_extensionComparison_app φ (P ⊗ N) hPN
@@ -821,9 +821,9 @@ theorem derivedPullbackTensorCompat_right
         HomologicalComplex.mapBifunctor ((G'.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           ((G'.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)
               (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))
-    (hGk' : ∀ P : CochainComplex (ModuleCat.{u} A') ℤ, P.KFlat →
+    (hGk' : ∀ P : CochainComplex (ModuleCat.{u} A') ℤ, (Stacks.CochainComplex.KFlat P) →
       Stacks.SheafOfModules.IsKFlat X.O ((G'.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
-    (hB1' : ∀ (P N : CochainComplex (ModuleCat.{u} A') ℤ) (hP : P.KFlat) (hN : N.KFlat),
+    (hB1' : ∀ (P N : CochainComplex (ModuleCat.{u} A') ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N)),
       (B1'.hom.app (DerivedCategory.Q.obj P)).app (DerivedCategory.Q.obj N) =
         (TX.tensor.map ((compQFactors fac').hom.app P)).app (Φ'.obj (DerivedCategory.Q.obj N)) ≫
         (TX.tensor.obj (DerivedCategory.Q.obj
@@ -837,7 +837,7 @@ theorem derivedPullbackTensorCompat_right
                 (ComplexShape.up ℤ)) ≫
         Φ'.map ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A').comparison P
             N hP hN).inv)
-    (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) (hN : N.KFlat)
+    (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N))
     (hPk : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
     (hPf : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O)
@@ -971,7 +971,7 @@ theorem exists_derivedPullbackTensorCompat
           DerivedCategory.Qh.map ((Stacks.Homology.homotopyEdgeIso r).hom.app K) ≫
           fac'.inv.app (((ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K))
-    (hB1 : ∀ (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) (hN : N.KFlat),
+    (hB1 : ∀ (P N : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N)),
       (B1.hom.app (DerivedCategory.Q.obj P)).app (DerivedCategory.Q.obj N) =
         (TY.tensor.map ((compQFactors fac).hom.app P)).app (Φ.obj (DerivedCategory.Q.obj N)) ≫
         (TY.tensor.obj (DerivedCategory.Q.obj
@@ -994,9 +994,9 @@ theorem exists_derivedPullbackTensorCompat
         HomologicalComplex.mapBifunctor ((G'.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
           ((G'.mapHomologicalComplex (ComplexShape.up ℤ)).obj N)
               (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))
-    (hGk' : ∀ P : CochainComplex (ModuleCat.{u} A') ℤ, P.KFlat →
+    (hGk' : ∀ P : CochainComplex (ModuleCat.{u} A') ℤ, (Stacks.CochainComplex.KFlat P) →
       Stacks.SheafOfModules.IsKFlat X.O ((G'.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))
-    (hB1' : ∀ (P N : CochainComplex (ModuleCat.{u} A') ℤ) (hP : P.KFlat) (hN : N.KFlat),
+    (hB1' : ∀ (P N : CochainComplex (ModuleCat.{u} A') ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N)),
       (B1'.hom.app (DerivedCategory.Q.obj P)).app (DerivedCategory.Q.obj N) =
         (TX.tensor.map ((compQFactors fac').hom.app P)).app (Φ'.obj (DerivedCategory.Q.obj N)) ≫
         (TX.tensor.obj (DerivedCategory.Q.obj
@@ -1053,12 +1053,12 @@ theorem exists_derivedPullbackTensorCompat
                 (((ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj N)) (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
                         (ComplexShape.up ℤ) p q n h)
-    (hGkf : ∀ P : CochainComplex (ModuleCat.{u} A) ℤ, P.KFlat → (∀ n, Module.Flat A (P.X n)) →
+    (hGkf : ∀ P : CochainComplex (ModuleCat.{u} A) ℤ, (Stacks.CochainComplex.KFlat P) → (∀ n, Module.Flat A (P.X n)) →
       CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
           ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ∧
         ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O)
             (((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P).X i)) :
-    ∃ c : A', IsUnit c ∧ ∀ (P N : CochainComplex (ModuleCat.{u} A) ℤ) (_ : P.KFlat) (_ : N.KFlat)
+    ∃ c : A', IsUnit c ∧ ∀ (P N : CochainComplex (ModuleCat.{u} A) ℤ) (_ : (Stacks.CochainComplex.KFlat P)) (_ : (Stacks.CochainComplex.KFlat N))
       (_ : ∀ n, Module.Flat A (P.X n)) (_ : ∀ n, Module.Flat A (N.X n)),
       (Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback f).map
           ((B1.hom.app (DerivedCategory.Q.obj P)).app (DerivedCategory.Q.obj N)) ≫
@@ -1146,50 +1146,50 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Concrete
 
-variable (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS) [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
 
 /-- `AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso` at a pair of K-flat
 complexes, as the explicit composite of the comparisons. -/
-theorem representedAffineDerivedTensorBifunctorIso_hom_app_app_eq
-    (P N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-        (hP : P.KFlat) (hN : N.KFlat) :
-    ((representedAffineDerivedTensorBifunctorIso B S hS U).hom.app (DerivedCategory.Q.obj P)).app
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso_hom_app_app_eq
+    (P N : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
+        (hP : (Stacks.CochainComplex.KFlat P)) (hN : (Stacks.CochainComplex.KFlat N)) :
+    ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso B S hS U).hom.app (DerivedCategory.Q.obj P)).app
         (DerivedCategory.Q.obj N) =
-      ((smallEtaleDerivedTensorProduct B S hS
-          ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).tensor.map
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS
+          ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).tensor.map
               ((Stacks.Sheaves.DerivedPullback.compQFactors
-                  (representedAffineToposDerivedFactors B S hS U)).hom.app P)).app
-          ((representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj N)) ≫
-        ((smallEtaleDerivedTensorProduct B S hS
-            ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).tensor.obj
-                (DerivedCategory.Q.obj (((representedAffineToposAssociated B S hS
+                  (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedFactors B S hS U)).hom.app P)).app
+          ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj N)) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS
+            ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).tensor.obj
+                (DerivedCategory.Q.obj (((Stacks.AlgebraicGeometry.Space.representedAffineToposAssociated B S hS
                     U).mapHomologicalComplex (ComplexShape.up ℤ)).obj P))).map
                         ((Stacks.Sheaves.DerivedPullback.compQFactors
-                            (representedAffineToposDerivedFactors B S hS U)).hom.app N) ≫
-        ((smallEtaleDerivedTensorProduct B S hS
-            ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).comparison
-                (((representedAffineToposAssociated B S hS U).mapHomologicalComplex
+                            (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedFactors B S hS U)).hom.app N) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS
+            ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).comparison
+                (((Stacks.AlgebraicGeometry.Space.representedAffineToposAssociated B S hS U).mapHomologicalComplex
                     (ComplexShape.up ℤ)).obj P)
-                        (((representedAffineToposAssociated B S hS U).mapHomologicalComplex
+                        (((Stacks.AlgebraicGeometry.Space.representedAffineToposAssociated B S hS U).mapHomologicalComplex
                             (ComplexShape.up ℤ)).obj N)
-                                (isKFlat_representedAffineToposAssociated B S hS U P hP)
-          (isKFlat_representedAffineToposAssociated B S hS U N hN)).hom ≫
-        DerivedCategory.Q.map (representedAffineToposTensorComplexIso B S hS U P N).inv ≫
+                                (Stacks.AlgebraicGeometry.Space.isKFlat_representedAffineToposAssociated B S hS U P hP)
+          (Stacks.AlgebraicGeometry.Space.isKFlat_representedAffineToposAssociated B S hS U N hN)).hom ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorComplexIso B S hS U P N).inv ≫
         (Stacks.Sheaves.DerivedPullback.compQFactors
-            (representedAffineToposDerivedFactors B S hS U)).inv.app
+            (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedFactors B S hS U)).inv.app
                 (HomologicalComplex.mapBifunctor P N
-                    (curriedTensor (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)))
+                    (curriedTensor (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)))
                     (ComplexShape.up ℤ)) ≫
-        (representedAffineToposDerivedAssociated B S hS U).map
-            ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-                Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).comparison P N hP hN).inv :=
-  (representedAffineDerivedTensorBifunctorIso_hom_app_app B S hS U ⟨P, hP⟩ ⟨N, hN⟩).trans
+        (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U).map
+            ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+                Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)).comparison P N hP hN).inv :=
+  (Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso_hom_app_app B S hS U ⟨P, hP⟩ ⟨N, hN⟩).trans
     (Stacks.Generic.assoc_two_four _ _ _ _ _ _)
 
 end Concrete
@@ -1197,86 +1197,86 @@ end Concrete
 
 section ConcreteCompat
 
-attribute [local instance] additive_extendScalars_representedAffineRingHom
-  additive_pullbackModules_representedSpaceMap
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_extendScalars_representedAffineRingHom
+  Stacks.AlgebraicGeometry.Space.additive_pullbackModules_representedSpaceMap
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
+variable {U' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
 
 /-- **Stacks 07A4 on affine representables, against the base change isomorphism, up to a
 unit.** There is a unit `c : A'` such that, at all K-flat complexes `P`, `N` of `A`-modules with
 flat terms, `Lg^*(Φ P ⊗ Φ N) ≅ Lg^*Φ(P ⊗ N) ≅ Φ'((P ⊗ N) ⊗ᴸ A') ≅ Φ'((P ⊗ᴸ A') ⊗ (N ⊗ᴸ A'))`
 followed by `c` is `Lg^*(Φ P ⊗ Φ N) ≅ Lg^*Φ P ⊗ Lg^*Φ N ≅ Φ'(P ⊗ᴸ A') ⊗ Φ'(N ⊗ᴸ A')
 ≅ Φ'((P ⊗ᴸ A') ⊗ (N ⊗ᴸ A'))`. -/
-theorem exists_representedAffineDerivedPullbackTensorCompat :
-    ∃ c : Γ((BigFppfOver.toScheme B S hS).obj U', ⊤), IsUnit c ∧
-      ∀ (P N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
-        (_ : P.KFlat) (_ : N.KFlat)
-        (_ : ∀ n, Module.Flat Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) (P.X n))
-        (_ : ∀ n, Module.Flat Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) (N.X n)),
-      (smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀)).map
-          (((representedAffineDerivedTensorBifunctorIso B S hS U).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_representedAffineDerivedPullbackTensorCompat :
+    ∃ c : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤), IsUnit c ∧
+      ∀ (P N : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ)
+        (_ : (Stacks.CochainComplex.KFlat P)) (_ : (Stacks.CochainComplex.KFlat N))
+        (_ : ∀ n, Module.Flat Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) (P.X n))
+        (_ : ∀ n, Module.Flat Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤) (N.X n)),
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀)).map
+          (((Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso B S hS U).hom.app
               (DerivedCategory.Q.obj P)).app
           (DerivedCategory.Q.obj N)) ≫
-        (representedAffineToposDerivedBaseChangeIso B S hS g₀).hom.app
-            (((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
-                Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).tensor.obj (DerivedCategory.Q.obj P)).obj
+        (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChangeIso B S hS g₀).hom.app
+            (((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct
+                Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)).tensor.obj (DerivedCategory.Q.obj P)).obj
                     (DerivedCategory.Q.obj N)) ≫
-        (representedAffineToposDerivedAssociated B S hS U').map
-            ((RingTheory.TorIndependence.extensionTensorIso
-          (representedAffineCommRingCatHom B S hS g₀).hom).iso.inv.app
+        (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U').map
+            ((Stacks.RingTheory.TorIndependence.extensionTensorIso
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).iso.inv.app
               (DerivedCategory.Q.obj P, DerivedCategory.Q.obj N)) ≫
-        (representedAffineToposDerivedAssociated B S hS U').map (c • 𝟙 _) =
-      (smallEtaleDerivedPullbackTensorIso (representedSpaceMap B S hS g₀)).hom.app
-          ((representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj P),
-              (representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj N)) ≫
-        ((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩).map
-          ((representedAffineToposDerivedBaseChangeIso B S hS g₀).hom.app
+        (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U').map (c • 𝟙 _) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDerivedPullbackTensorIso (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀)).hom.app
+          ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj P),
+              (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj N)) ≫
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩).map
+          ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChangeIso B S hS g₀).hom.app
               (DerivedCategory.Q.obj P))).app
-                  ((smallEtaleDerivedModulePullback B S hS (representedSpaceMap B S hS g₀)).obj
-                      ((representedAffineToposDerivedAssociated B S hS U).obj
+                  ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedModulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀)).obj
+                      ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U).obj
                           (DerivedCategory.Q.obj N))) ≫
-        ((smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩).obj
-          ((representedAffineToposDerivedAssociated B S hS U').obj
-              ((representedAffineDerivedExtension B S hS g₀).functor.obj
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensor B S hS ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩).obj
+          ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedAssociated B S hS U').obj
+              ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).functor.obj
                   (DerivedCategory.Q.obj P)))).map
-                      ((representedAffineToposDerivedBaseChangeIso B S hS g₀).hom.app
+                      ((Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChangeIso B S hS g₀).hom.app
                           (DerivedCategory.Q.obj N)) ≫
-        ((representedAffineDerivedTensorBifunctorIso B S hS U').hom.app
-            ((representedAffineDerivedExtension B S hS g₀).functor.obj
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso B S hS U').hom.app
+            ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).functor.obj
                 (DerivedCategory.Q.obj P))).app
-          ((representedAffineDerivedExtension B S hS g₀).functor.obj (DerivedCategory.Q.obj N)) :=
+          ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).functor.obj (DerivedCategory.Q.obj N)) :=
   Stacks.Sheaves.DerivedPullback.exists_derivedPullbackTensorCompat.{u, u + 1, u + 1}
-      (f := (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g₀)))
-    (φ := (representedAffineCommRingCatHom B S hS g₀).hom)
-    (fac := representedAffineToposDerivedFactors B S hS U)
-    (fac' := representedAffineToposDerivedFactors B S hS U')
-    (r := representedAffineToposPullbackIso B S hS g₀)
-        (β := (representedAffineToposDerivedBaseChangeIso B S hS g₀))
-    (TX := smallEtaleDerivedTensorProduct B S hS ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩)
-    (TY := smallEtaleDerivedTensorProduct B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-    (B1 := representedAffineDerivedTensorBifunctorIso B S hS U)
-    (t := representedAffineToposTensorComplexIso B S hS U)
-    (hGk := isKFlat_representedAffineToposAssociated B S hS U)
-    (representedAffineToposDerivedBaseChangeIso_hom_app_comparison B S hS g₀)
-    (representedAffineDerivedTensorBifunctorIso_hom_app_app_eq B S hS U)
-    (representedAffineDerivedTensorBifunctorIso B S hS U')
-    (representedAffineToposTensorComplexIso B S hS U')
-    (isKFlat_representedAffineToposAssociated B S hS U')
-    (representedAffineDerivedTensorBifunctorIso_hom_app_app_eq B S hS U')
-    (representedAffineToposTensorIso B S hS U)
-    (fun M _ _ g => representedAffineToposTensorIso_hom_naturality_right B S hS U M g)
-    (fun g N => representedAffineToposTensorIso_hom_naturality_left B S hS U g N)
-    (representedAffineToposTensorIso B S hS U')
-    (fun M _ _ g => representedAffineToposTensorIso_hom_naturality_right B S hS U' M g)
-    (fun g N => representedAffineToposTensorIso_hom_naturality_left B S hS U' g N)
-    (representedAffineToposAssociatedFullyFaithful B S hS U')
-    (fun _ _ p q n h => CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _
+      (f := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀)))
+    (φ := (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom)
+    (fac := Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedFactors B S hS U)
+    (fac' := Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedFactors B S hS U')
+    (r := Stacks.AlgebraicGeometry.Space.representedAffineToposPullbackIso B S hS g₀)
+        (β := (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChangeIso B S hS g₀))
+    (TX := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS ⟨yoneda.obj U', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U'⟩)
+    (TY := Stacks.AlgebraicGeometry.Space.smallEtaleDerivedTensorProduct B S hS ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+    (B1 := Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso B S hS U)
+    (t := Stacks.AlgebraicGeometry.Space.representedAffineToposTensorComplexIso B S hS U)
+    (hGk := Stacks.AlgebraicGeometry.Space.isKFlat_representedAffineToposAssociated B S hS U)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposDerivedBaseChangeIso_hom_app_comparison B S hS g₀)
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso_hom_app_app_eq B S hS U)
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso B S hS U')
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorComplexIso B S hS U')
+    (Stacks.AlgebraicGeometry.Space.isKFlat_representedAffineToposAssociated B S hS U')
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedTensorBifunctorIso_hom_app_app_eq B S hS U')
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso B S hS U)
+    (fun M _ _ g => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_right B S hS U M g)
+    (fun g N => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_left B S hS U g N)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso B S hS U')
+    (fun M _ _ g => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_right B S hS U' M g)
+    (fun g N => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_left B S hS U' g N)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposAssociatedFullyFaithful B S hS U')
+    (fun _ _ p q n h => Stacks.CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _
         _ _ _ p q n h)
-    (fun _ _ p q n h => CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _
+    (fun _ _ p q n h => Stacks.CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _
         _ _ _ p q n h)
-    (fun P hP hPf => ⟨isKFlat_representedAffineToposAssociated B S hS U P hP,
-      fun i => have := hPf i; isFlat_representedAffineAssociated_obj B S hS U (P.X i)⟩)
+    (fun P hP hPf => ⟨Stacks.AlgebraicGeometry.Space.isKFlat_representedAffineToposAssociated B S hS U P hP,
+      fun i => have := hPf i; Stacks.AlgebraicGeometry.Space.isFlat_representedAffineAssociated_obj B S hS U (P.X i)⟩)
 
 end ConcreteCompat
 

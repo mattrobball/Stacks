@@ -67,9 +67,10 @@ rest on different pretriangulated structures on `K(A, d)`; see the naming note i
   [Tag 09LI](https://stacks.math.columbia.edu/tag/09LI).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -84,13 +85,13 @@ variable {R : Type u} [CommRing R] (A : DifferentialGradedAlgebra R)
 /-- The quasi-isomorphisms of `K(A)` are multiplicative and satisfy axiom MS4. This is the
 form of saturation that Stacks 06XN consumes. -/
 theorem quasiIsomorphisms_isSaturatedMultiplicative' :
-    (quasiIsomorphisms' A).IsSaturatedMultiplicative :=
+    (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative (quasiIsomorphisms' A)) :=
   (quasiIsomorphisms_isSaturated' A).isSaturatedMultiplicative
 
 /-- The quasi-isomorphisms, viewed as the multiplicative system attached to the triangulated
 subcategory of acyclic modules, are multiplicative and satisfy axiom MS4. -/
 theorem acyclic_trW_isSaturatedMultiplicative :
-    (acyclic' A).trW.IsSaturatedMultiplicative := by
+    (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative (acyclic' A).trW) := by
   rw [acyclic_trW_eq_quasiIsomorphisms']
   exact quasiIsomorphisms_isSaturatedMultiplicative' A
 
@@ -136,11 +137,11 @@ theorem isLeftDerivable_of_exists_quasiIso_leftOrthogonal (F : HomotopyCategory 
     (hres : ∀ M : DifferentialGradedModule A, ∃ (P : DifferentialGradedModule A) (f : P ⟶ M),
       QuasiIso ((forgetToCochainComplex A).map f) ∧
         (acyclic' A).leftOrthogonal ((toHomotopyCategory A).obj P)) :
-    F.IsLeftDerivable (quasiIsomorphisms' A) := by
+    (CategoryTheory.Functor.IsLeftDerivable F (quasiIsomorphisms' A)) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms']
-  exact (acyclic' A).isLeftDerivable_of_leftOrthogonal_resolutions F
+  exact (CategoryTheory.ObjectProperty.isLeftDerivable_of_leftOrthogonal_resolutions (acyclic' A) F
     (exists_trW_leftOrthogonal_of_exists_quasiIso_leftOrthogonal A hres)
-    (acyclic_trW_isSaturatedMultiplicative A)
+    (acyclic_trW_isSaturatedMultiplicative A))
 
 /-- **Stacks 06XN(1)** on `K(A)`. If every differential graded `A`-module admits a
 quasi-isomorphism into a module whose class in `K(A)` is orthogonal on the right to the acyclic
@@ -150,11 +151,11 @@ theorem isRightDerivable_of_exists_quasiIso_rightOrthogonal (F : HomotopyCategor
     (hres : ∀ M : DifferentialGradedModule A, ∃ (I : DifferentialGradedModule A) (f : M ⟶ I),
       QuasiIso ((forgetToCochainComplex A).map f) ∧
         (acyclic' A).rightOrthogonal ((toHomotopyCategory A).obj I)) :
-    F.IsRightDerivable (quasiIsomorphisms' A) := by
+    (CategoryTheory.Functor.IsRightDerivable F (quasiIsomorphisms' A)) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms']
-  exact (acyclic' A).isRightDerivable_of_rightOrthogonal_resolutions F
+  exact (CategoryTheory.ObjectProperty.isRightDerivable_of_rightOrthogonal_resolutions (acyclic' A) F
     (exists_trW_rightOrthogonal_of_exists_quasiIso_rightOrthogonal A hres)
-    (acyclic_trW_isSaturatedMultiplicative A)
+    (acyclic_trW_isSaturatedMultiplicative A))
 
 /-- Under the same resolution hypothesis, any `F : K(A) ⥤ ℋ` has a left derived functor in
 Mathlib's sense: a right Kan extension along a localization functor for the
@@ -165,8 +166,8 @@ theorem hasLeftDerivedFunctor_of_exists_quasiIso_leftOrthogonal (F : HomotopyCat
         (acyclic' A).leftOrthogonal ((toHomotopyCategory A).obj P)) :
     F.HasLeftDerivedFunctor (quasiIsomorphisms' A) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms']
-  exact (acyclic' A).hasLeftDerivedFunctor_of_leftOrthogonal_resolutions F
-    (exists_trW_leftOrthogonal_of_exists_quasiIso_leftOrthogonal A hres)
+  exact (CategoryTheory.ObjectProperty.hasLeftDerivedFunctor_of_leftOrthogonal_resolutions (acyclic' A) F
+    (exists_trW_leftOrthogonal_of_exists_quasiIso_leftOrthogonal A hres))
 
 /-- Under the same resolution hypothesis, any `F : K(A) ⥤ ℋ` has a right derived functor in
 Mathlib's sense: a left Kan extension along a localization functor for the
@@ -177,11 +178,12 @@ theorem hasRightDerivedFunctor_of_exists_quasiIso_rightOrthogonal (F : HomotopyC
         (acyclic' A).rightOrthogonal ((toHomotopyCategory A).obj I)) :
     F.HasRightDerivedFunctor (quasiIsomorphisms' A) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms']
-  exact (acyclic' A).hasRightDerivedFunctor_of_rightOrthogonal_resolutions F
-    (exists_trW_rightOrthogonal_of_exists_quasiIso_rightOrthogonal A hres)
+  exact (CategoryTheory.ObjectProperty.hasRightDerivedFunctor_of_rightOrthogonal_resolutions (acyclic' A) F
+    (exists_trW_rightOrthogonal_of_exists_quasiIso_rightOrthogonal A hres))
 
 end Resolutions
 
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -59,9 +59,11 @@ supplied for those two functors only, as Mathlib recommends, rather than globall
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Sites
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.CartesianMonoidalCategory
 
 universe v u v' u' w w'
@@ -461,3 +463,4 @@ instance abelianInverseImage_preservesFiniteColimits :
   (abelianInverseImage_exact f).2
 
 end CategoryTheory.Sites
+end Stacks

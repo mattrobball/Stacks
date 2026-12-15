@@ -71,7 +71,7 @@ theorem unit_comp_derivedPushforward_map_derivedPullbackTensorIso
         ((derivedAdjunction f).unit.app G)).app E ≫
       projectionFormulaMap f ((derivedPullback f).obj G) E := by
   refine (Adjunction.homEquiv_unit _ _ _ _).symm.trans
-    ((adjunctionTensorMap_unit (derivedAdjunction f)
+    ((CategoryTheory.adjunctionTensorMap_unit (derivedAdjunction f)
       (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf))
       (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf))
       (pullbackTensorComparison f) G E).symm.trans ?_)

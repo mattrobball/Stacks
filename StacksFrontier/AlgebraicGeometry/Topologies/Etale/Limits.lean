@@ -53,13 +53,15 @@ site constructions use.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private noncomputable instance createsPullbacks_bigEtaleSite :
     CreatesLimitsOfShape WalkingCospan B.inclusion where
@@ -76,22 +78,22 @@ public instance hasPullbacks_bigEtaleSite : HasPullbacks B.Scheme :=
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape B.inclusion
 
 private abbrev EtaleInBigSite (B : AlgebraicGeometry.BigEtaleSite.{u}) :
-    MorphismProperty B.Scheme := MorphismProperty.inverseImage (@Etale) B.inclusion
+    MorphismProperty B.Scheme := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale) B.inclusion
 
 private instance : (EtaleInBigSite B).IsStableUnderComposition where
   comp_mem f g hf hg := by
     simpa only [EtaleInBigSite, MorphismProperty.inverseImage, Functor.map_comp] using
-      (@Etale.etale_comp _ _ (B.inclusion.map f) _ (B.inclusion.map g) hf hg)
+      (@AlgebraicGeometry.Etale.etale_comp _ _ (B.inclusion.map f) _ (B.inclusion.map g) hf hg)
 
 private instance : (EtaleInBigSite B).IsStableUnderBaseChange where
   of_isPullback h hg := by
-    change Etale _ at hg ⊢
-    exact MorphismProperty.of_isPullback (P := @Etale) (h.map B.inclusion) hg
+    change AlgebraicGeometry.Etale _ at hg ⊢
+    exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Etale) (h.map B.inclusion) hg
 
 private instance : (EtaleInBigSite B).HasOfPostcompProperty (EtaleInBigSite B) where
   of_postcomp f g hg hfg := by
-    change Etale (B.inclusion.map (f ≫ g)) at hfg
-    apply MorphismProperty.of_postcomp @Etale (B.inclusion.map f) (B.inclusion.map g) hg
+    change AlgebraicGeometry.Etale (B.inclusion.map (f ≫ g)) at hfg
+    apply MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (B.inclusion.map f) (B.inclusion.map g) hg
     simpa only [Functor.map_comp] using hfg
 
 add_to_stacks 021D "fibre products in the big étale slice"
@@ -210,3 +212,4 @@ public instance smallEtaleInclusion_preservesTerminal :
     ht.uniqueUpToIso (terminalIsTerminal (C := BigEtaleOver B S hS))
 
 end AlgebraicGeometry
+end Stacks

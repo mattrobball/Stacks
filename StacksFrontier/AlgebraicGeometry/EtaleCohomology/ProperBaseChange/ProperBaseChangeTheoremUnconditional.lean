@@ -39,8 +39,8 @@ consumes.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -133,7 +133,7 @@ theorem cohomologyCommutesWithBaseChange_of_isProper {X Y : Scheme.{u}} (f : X �
     [IsProper f] : CohomologyCommutesWithBaseChange.{u, 0} f :=
   cohomologyCommutesWithBaseChange_of_isProper_of_algClosed
     (fun _ Y f _ _ s G ↦ isIso_derivedPushforwardStalkToStrictHenselizationSections_single
-      (BigEtaleSite.containing Y) (BigEtaleSite.contains_containing Y) f s G)
+      (AlgebraicGeometry.BigEtaleSite.containing Y) (AlgebraicGeometry.BigEtaleSite.contains_containing Y) f s G)
     properBaseChangeOverAlgClosed f
 
 /-- **Tag 095U, as the statement `ProperDirectImageVanishingStatement`.** Let `f : X ⟶ Y` be a
@@ -153,7 +153,7 @@ This is `properDirectImageVanishingStatement_of_algClosed`. Its three inputs are
 theorem properDirectImageVanishingStatement : ProperDirectImageVanishingStatement.{u} :=
   properDirectImageVanishingStatement_of_algClosed
     (fun _ Y f _ _ s G ↦ isIso_derivedPushforwardStalkToStrictHenselizationSections_single
-      (BigEtaleSite.containing Y) (BigEtaleSite.contains_containing Y) f s G)
+      (AlgebraicGeometry.BigEtaleSite.containing Y) (AlgebraicGeometry.BigEtaleSite.contains_containing Y) f s G)
     properBaseChangeOverAlgClosed
     (fun k _ _ X π _ hdim G hG q hq ↦
       subsingleton_sheafH_of_isProper_of_topologicalKrullDim_le_one k X π hdim G hG q hq)

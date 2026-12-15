@@ -40,29 +40,31 @@ projective. Projectivity then descends along the faithfully flat extension.
 * [Stacks Project, Tag 05JZ](https://stacks.math.columbia.edu/tag/05JZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped DirectSum TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.DirectSum TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-compact fpqc family refines an affine open of the base by finitely many affine
 opens of its members. -/
-private lemma fpqc_affine_refinement {X : Scheme.{u}} {I : Type v}
-    (X' : I → Scheme.{u}) (f : ∀ i, X' i ⟶ X)
-    (hfpqc : Presieve.ofArrows X' f ∈ Scheme.fpqcPrecoverage X)
-    (U : X.Opens) (hU : IsAffineOpen U) :
+private lemma fpqc_affine_refinement {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (X' : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X' i ⟶ X)
+    (hfpqc : Presieve.ofArrows X' f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     ∃ (n : ℕ) (idx : Fin n → I) (V : ∀ j, (X' (idx j)).Opens),
-      (∀ j, IsAffineOpen (V j)) ∧
+      (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
       (⋃ j, f (idx j) '' (V j : Set (X' (idx j)))) = U := by
   let 𝒰 : PreZeroHypercover X := ⟨I, X', f⟩
-  have hqc : QuasiCompactCover 𝒰 := by
-    change (Presieve.ofArrows X' f ∈ Scheme.qcPrecoverage X) ∧ _ at hfpqc
-    exact Scheme.presieve₀_mem_qcPrecoverage_iff.mp hfpqc.1
-  exact QuasiCompactCover.exists_isAffineOpen_of_isCompact 𝒰 hU.isCompact
+  have hqc : AlgebraicGeometry.QuasiCompactCover 𝒰 := by
+    change (Presieve.ofArrows X' f ∈ AlgebraicGeometry.Scheme.qcPrecoverage X) ∧ _ at hfpqc
+    exact AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hfpqc.1
+  exact AlgebraicGeometry.QuasiCompactCover.exists_isAffineOpen_of_isCompact 𝒰 hU.isCompact
 
 /-- A finite product of flat algebras over `R` in which every prime of `R` is in the image of
 some factor is faithfully flat over `R`. -/
@@ -151,16 +153,16 @@ private theorem projective_tensorProduct_pi {R : Type*} [CommRing R] {ι : Type*
 
 /-- Every prime of the ring of functions on an affine open lifts to one of finitely many
 affine opens of a covering family whose images cover it. -/
-private lemma affineRefinement_prime_lifts {X : Scheme.{u}} {I : Type v}
-    (X' : I → Scheme.{u}) (f : ∀ i, X' i ⟶ X) (U : X.Opens)
-    (hU : IsAffineOpen U) (n : ℕ) (idx : Fin n → I)
-    (V : ∀ j, (X' (idx j)).Opens) (hV : ∀ j, IsAffineOpen (V j))
+private lemma affineRefinement_prime_lifts {X : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (X' : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X' i ⟶ X) (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (n : ℕ) (idx : Fin n → I)
+    (V : ∀ j, (X' (idx j)).Opens) (hV : ∀ j, AlgebraicGeometry.IsAffineOpen (V j))
     (hVU : ∀ j, V j ≤ (f (idx j)) ⁻¹ᵁ U)
     (hcover : (⋃ j, f (idx j) '' (V j : Set (X' (idx j)))) = U) :
     ∀ p : PrimeSpectrum Γ(X, U), ∃ j, ∃ q : PrimeSpectrum Γ(X' (idx j), V j),
     PrimeSpectrum.comap ((f (idx j)).appLE U (V j) (hVU j)).hom q = p := by
   intro p
-  let p' : ↥(Spec Γ(X, U)) := p
+  let p' : ↥(AlgebraicGeometry.Spec Γ(X, U)) := p
   have hxU : hU.fromSpec p' ∈ U := by
     change hU.fromSpec p' ∈ (U : Set X)
     rw [← hU.range_fromSpec]
@@ -171,27 +173,27 @@ private lemma affineRefinement_prime_lifts {X : Scheme.{u}} {I : Type v}
   obtain ⟨y, hyV, hyf⟩ := (Set.mem_image _ _ _).mp hxj
   let α := (f (idx j)).appLE U (V j) (hVU j)
   obtain ⟨q', hq⟩ : y ∈ Set.range (hV j).fromSpec := by rwa [(hV j).range_fromSpec]
-  let q : ↥(Spec Γ(X' (idx j), V j)) := q'
-  have hpoint : hU.fromSpec.base ((Spec.map α).base q) = hU.fromSpec.base p := by
+  let q : ↥(AlgebraicGeometry.Spec Γ(X' (idx j), V j)) := q'
+  have hpoint : hU.fromSpec.base ((AlgebraicGeometry.Spec.map α).base q) = hU.fromSpec.base p := by
     calc
-      hU.fromSpec.base ((Spec.map α).base q) =
+      hU.fromSpec.base ((AlgebraicGeometry.Spec.map α).base q) =
           (f (idx j)).base ((hV j).fromSpec.base q) :=
-        congrArg (fun g : Scheme.Hom _ X => g.base q)
-          (IsAffineOpen.SpecMap_appLE_fromSpec (f (idx j)) hU (hV j) (hVU j))
+        congrArg (fun g : AlgebraicGeometry.Scheme.Hom _ X => g.base q)
+          (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec (f (idx j)) hU (hV j) (hVU j))
       _ = hU.fromSpec.base p := by rwa [hq]
   refine ⟨j, q, ?_⟩
-  change (Spec.map α) q = p
-  rw [Spec.map_apply]
+  change (AlgebraicGeometry.Spec.map α) q = p
+  rw [AlgebraicGeometry.Spec.map_apply]
   exact hU.fromSpec.isOpenEmbedding.injective hpoint
 
 /-- **Stacks Project, Tag 05JZ.** Local projectivity of a quasi-coherent module descends
 along an fpqc covering. -/
 @[stacks 05JZ]
-theorem isLocallyProjective_of_pullback_fpqc {X : Scheme.{u}} (F : X.Modules)
-    (hF : F.IsQuasicoherent) {I : Type v} (X' : I → Scheme.{u}) (f : ∀ i, X' i ⟶ X)
-    (hfpqc : Presieve.ofArrows X' f ∈ Scheme.fpqcPrecoverage X)
+theorem isLocallyProjective_of_pullback_fpqc {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    (hF : F.IsQuasicoherent) {I : Type v} (X' : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X' i ⟶ X)
+    (hfpqc : Presieve.ofArrows X' f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X)
     (hprojective : ∀ i,
-      Scheme.Modules.IsLocallyProjective ((Scheme.Modules.pullback (f i)).obj F)) :
+      Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.Modules.pullback (f i)).obj F)) :
     Scheme.Modules.IsLocallyProjective F := by
   classical
   intro U hU
@@ -207,11 +209,11 @@ theorem isLocallyProjective_of_pullback_fpqc {X : Scheme.{u}} (F : X.Modules)
   let α (j : Fin n) : CommRingCat.of R ⟶ CommRingCat.of (S j) :=
     (f (idx j)).appLE U (V j) (hVU j)
   let : ∀ j, Algebra R (S j) := fun j => (α j).hom.toAlgebra
-  have hflatFamily : ∀ i, Flat (f i) :=
-    ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp
-      (Scheme.propQCPrecoverage_le_precoverage X hfpqc)).2
+  have hflatFamily : ∀ i, AlgebraicGeometry.Flat (f i) :=
+    ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mp
+      (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage X hfpqc)).2
   have hflat (j : Fin n) : Module.Flat R (S j) := by
-    have _hf : Flat (f (idx j)) := hflatFamily (idx j)
+    have _hf : AlgebraicGeometry.Flat (f (idx j)) := hflatFamily (idx j)
     exact RingHom.flat_algebraMap_iff.mp
       ((f (idx j)).flat_appLE hU (hVaff j) (hVU j))
   let : Algebra R (∀ j, S j) := Pi.algebra (ι := Fin n) (R := R) S
@@ -220,7 +222,7 @@ theorem isLocallyProjective_of_pullback_fpqc {X : Scheme.{u}} (F : X.Modules)
       (affineRefinement_prime_lifts X' f U hU n idx V hVaff hVU hcover)
   have hcomponents (j : Fin n) : Module.Projective (S j) (S j ⊗[R] M) := by
     have : Module.Projective (S j)
-        Γ(((Scheme.Modules.pullback (f (idx j))).obj F), V j) :=
+        Γ(((AlgebraicGeometry.Scheme.Modules.pullback (f (idx j))).obj F), V j) :=
       hprojective (idx j) (V j) (hVaff j)
     exact Module.Projective.of_equiv'
       (affinePullbackSectionsBaseChangeIso (f (idx j)) F hU
@@ -233,3 +235,4 @@ theorem isLocallyProjective_of_pullback_fpqc {X : Scheme.{u}} (F : X.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

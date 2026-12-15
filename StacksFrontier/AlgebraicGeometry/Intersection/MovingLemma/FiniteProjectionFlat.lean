@@ -32,22 +32,24 @@ makes the flat pullback `π^*` of chapter 42 available along `π`.
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Chow
+open _root_.CategoryTheory Stacks.Chow
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X Y : Scheme.{u}}
+variable (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
   (sX : X ⟶ (fieldChowSituation k).S) (sY : Y ⟶ (fieldChowSituation k).S)
 
 /-- **A locally quasi-finite morphism over the base does not change the relative dimension of a
 point.** Its fibres have dimension zero, so the residue-field extensions have transcendence degree
 zero. -/
-public theorem relativeDimension_eq_of_locallyQuasiFinite [LocallyOfFiniteType sY] (π : X ⟶ Y)
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] (x : X) :
+public theorem relativeDimension_eq_of_locallyQuasiFinite [AlgebraicGeometry.LocallyOfFiniteType sY] (π : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] (x : X) :
     relativeDimension (fieldChowSituation k).dimensionFunction (π ≫ sY) x =
       relativeDimension (fieldChowSituation k).dimensionFunction sY (π.base x) := by
   have h0 : Cardinal.toNat (residueTrdeg π x) ≤ 0 :=
@@ -60,15 +62,15 @@ public theorem relativeDimension_eq_of_locallyQuasiFinite [LocallyOfFiniteType s
 the stalk map is a quasi-finite local homomorphism of regular local rings, and the two local rings
 have the same dimension (`AlgebraicGeometry.ringKrullDim_stalk_eq_of_locallyQuasiFinite`, the
 target being universally catenary), so it is flat by miracle flatness (Tag 00R4). -/
-public theorem flat_of_locallyQuasiFinite_of_isRegular [LocallyOfFiniteType sY] [IsIntegral X]
-    [IsIntegral Y] (π : X ⟶ Y) [LocallyOfFiniteType π] [LocallyQuasiFinite π] [IsDominant π]
-    (hX : IsRegular X) (hY : IsRegular Y) : Flat π := by
-  have hYn : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
+public theorem flat_of_locallyQuasiFinite_of_isRegular [AlgebraicGeometry.LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] (π : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] [AlgebraicGeometry.IsDominant π]
+    (hX : IsRegular X) (hY : IsRegular Y) : AlgebraicGeometry.Flat π := by
+  have hYn : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian sY
   have hcat := Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_field k sY
-  refine Flat.of_stalkMap (f := π) fun x ↦ ?_
-  have hXs : IsLocallyNoetherian X ∧ ∀ z : X, IsRegularLocalRing (X.presheaf.stalk z) :=
+  refine AlgebraicGeometry.Flat.of_stalkMap (f := π) fun x ↦ ?_
+  have hXs : AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ z : X, IsRegularLocalRing (X.presheaf.stalk z) :=
     ((isRegular_tfae X).out 1 2).mp hX
-  have hYs : IsLocallyNoetherian Y ∧ ∀ z : Y, IsRegularLocalRing (Y.presheaf.stalk z) :=
+  have hYs : AlgebraicGeometry.IsLocallyNoetherian Y ∧ ∀ z : Y, IsRegularLocalRing (Y.presheaf.stalk z) :=
     ((isRegular_tfae Y).out 1 2).mp hY
   have := hXs.2 x
   have := hYs.2 (π.base x)
@@ -78,3 +80,4 @@ public theorem flat_of_locallyQuasiFinite_of_isRegular [LocallyOfFiniteType sY] 
 end AlgebraicGeometry
 
 end
+end Stacks

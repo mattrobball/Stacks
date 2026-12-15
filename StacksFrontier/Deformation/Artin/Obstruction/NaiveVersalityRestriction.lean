@@ -87,7 +87,8 @@ needs no algebra instance relating `A` and `C`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -98,17 +99,17 @@ universe u v w
 section Restriction
 
 variable {A C : Type u} [CommRing A] [CommRing C] (φ : A →+* C)
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (toSC : Spec (.of C) ⟶ S)
   (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C)))
   (hφ : Spec.map (CommRingCat.ofHom φ) ≫ toS = toSC)
-variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS) [p.IsFibered]
+variable {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) [p.IsFibered]
   (x : Y) (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- The morphism of schemes underlying `Deformation.Artin.algebraOverMapOfRingHom` is the
 spectrum of the ring map it is built from. -/
 public theorem toScheme_map_algebraOverMapOfRingHom :
-    (BigFppfOver.toScheme B S hS).map
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
         (algebraOverMapOfRingHom φ B S hS toS toSC hA hC hφ) =
       Spec.map (CommRingCat.ofHom φ) := rfl
 
@@ -116,19 +117,19 @@ public theorem toScheme_map_algebraOverMapOfRingHom :
 structure morphisms, this is the chosen pullback of `x` along the morphism
 `Spec C ⟶ Spec A` of the site that `φ` determines. -/
 public def restrictAlong : Y :=
-  ((Functor.chosenPullbacks p).obj
+  ((CategoryTheory.Functor.chosenPullbacks p).obj
     (algebraOverMapOfRingHom φ B S hS toS toSC hA hC hφ) ⟨x, hx⟩).val
 
 /-- The restriction lies over `Spec C`. -/
 public theorem restrictAlong_obj :
     p.obj (restrictAlong φ B S hS toS toSC hA hC hφ p x hx) =
       algebraOver C B S hS toSC hC :=
-  ((Functor.chosenPullbacks p).obj
+  ((CategoryTheory.Functor.chosenPullbacks p).obj
     (algebraOverMapOfRingHom φ B S hS toS toSC hA hC hφ) ⟨x, hx⟩).property
 
 /-- The structure arrow of the restriction: the chosen cartesian lift of `Spec φ` at `x`. -/
 public def restrictAlongArrow : restrictAlong φ B S hS toS toSC hA hC hφ p x hx ⟶ x :=
-  (Functor.chosenPullbacks p).map
+  (CategoryTheory.Functor.chosenPullbacks p).map
     (algebraOverMapOfRingHom φ B S hS toS toSC hA hC hφ) ⟨x, hx⟩
 
 /-- The structure arrow of the restriction is strongly cartesian over the morphism of the
@@ -136,7 +137,7 @@ site that `φ` determines. -/
 public instance isStronglyCartesian_restrictAlongArrow :
     p.IsStronglyCartesian (algebraOverMapOfRingHom φ B S hS toS toSC hA hC hφ)
       (restrictAlongArrow φ B S hS toS toSC hA hC hφ p x hx) :=
-  (Functor.chosenPullbacks p).isStronglyCartesian
+  (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian
     (algebraOverMapOfRingHom φ B S hS toS toSC hA hC hφ) ⟨x, hx⟩
 
 /-- **The morphism of schemes underlying the structure arrow of the restriction is
@@ -195,9 +196,9 @@ the structure morphisms, which is the only hypothesis
 `Deformation.Artin.restrictAlong` takes, is `AlgHom.commutes`. -/
 example {Λ : Type u} [CommRing Λ] {A C : Type u} [CommRing A] [CommRing C]
     [Algebra Λ A] [Algebra Λ C] (ψ : A →ₐ[Λ] C)
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (iΛ : Spec (.of Λ) ⟶ S)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (iΛ : Spec (.of Λ) ⟶ S)
     (hA : B.Contains (Spec (.of A))) (hC : B.Contains (Spec (.of C)))
-    {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS) [p.IsFibered] (x : Y)
+    {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS) [p.IsFibered] (x : Y)
     (hx : p.obj x = algebraOver A B S hS
       (Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ iΛ) hA) :
     ∃ (y : Y) (hy : (p ⋙ Over.post B.inclusion).obj y =
@@ -229,9 +230,9 @@ end Restriction
 
 section Square
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- **The arrow of a commuting square.** Let `a : y ⟶ x'` be any arrow and let `r : z ⟶ x'` be
@@ -263,9 +264,9 @@ end Square
 
 section Unpack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS)
-  {x : Y} {U W : BigFppfOver B S hS} (hx : p.obj x = U) (ν : U ⟶ W)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
+  {x : Y} {U W : AlgebraicGeometry.BigFppfOver B S hS} (hx : p.obj x = U) (ν : U ⟶ W)
   (w : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ ν)))
 
 /-- **The object a lift lies over.** Condition (iii) of [Stacks, Tag 07YX] asserts the
@@ -302,10 +303,10 @@ that it can be used at whichever presentation over `S` the consumer carries. -/
 public theorem schemeMap_lift_hom {Z W' : Over S}
     (hz : (p ⋙ Over.post B.inclusion).obj x = Z)
     (hw : (p ⋙ Over.post B.inclusion).obj w.val.right = W')
-    (eZ : Z.left = (BigFppfOver.toScheme B S hS).obj U)
-    (eW : (BigFppfOver.toScheme B S hS).obj W = W'.left) :
+    (eZ : Z.left = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)
+    (eW : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W = W'.left) :
     schemeMap (p ⋙ Over.post B.inclusion) hz hw w.val.hom =
-      eqToHom eZ ≫ (BigFppfOver.toScheme B S hS).map ν ≫ eqToHom eW :=
+      eqToHom eZ ≫ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν ≫ eqToHom eW :=
   schemeMap_eq_of_isHomLift B S hS p ν w.val.hom hz hw eZ eW
 
 end Unpack
@@ -405,8 +406,8 @@ off. -/
     Spec.map (CommRingCat.ofHom (algHom_of_schemeMap_over iΛ g hg).toRingHom) = g :=
   specMap_ringHom_of_schemeMap g
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains S)
-  {Y : Type v} [Category.{w} Y] (p : Y ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains S)
+  {Y : Type v} [Category.{w} Y] (p : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- A sanity check that the reader fits the arrow versality supplies. An arrow `b : z ⟶ x` of
 the total category whose source lies over `Spec C` and whose target lies over `Spec A`, both
@@ -429,3 +430,4 @@ example {z x : Y}
 end ReadOffArrow
 
 end Deformation.Artin
+end Stacks

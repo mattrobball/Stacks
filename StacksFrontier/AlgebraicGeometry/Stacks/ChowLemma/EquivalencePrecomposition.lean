@@ -32,29 +32,31 @@ local finite presentation does in
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒵 𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Stacks 003Z, part (2), in the 2-category of algebraic stacks.** A 1-morphism whose
 underlying functor is an equivalence has a quasi-inverse 1-morphism, whose underlying functor is
 again an equivalence, with a 2-isomorphism `e ≫ k ≅ 𝟙`. -/
 theorem exists_quasiInverse_of_isEquivalence (k : 𝒵 ⟶ 𝒳)
-    (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom)) :
-    ∃ e : 𝒳 ⟶ 𝒵, Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom) ∧
+    (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)) :
+    ∃ e : 𝒳 ⟶ 𝒵, Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) ∧
       Nonempty (e ≫ k ≅ 𝟙 𝒳) := by
   obtain ⟨F, hF, η, ε, -, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒵.val.val.p 𝒳.val.val.p
       𝒵.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor k.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p k.hom) hk
   have he : Functor.IsEquivalence F :=
-    (CategoryTheory.Equivalence.mk F (CatFiberedInGroupoids.homFunctor k.hom) ε.symm
+    (CategoryTheory.Equivalence.mk F (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom) ε.symm
       η).isEquivalence_functor
   refine ⟨Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩),
     he, ⟨Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
@@ -62,7 +64,7 @@ theorem exists_quasiInverse_of_isEquivalence (k : 𝒵 ⟶ 𝒳)
         (G := BasedFunctor.id 𝒳.val.val) ε hε))⟩⟩
 
 variable (k : 𝒵 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-  (hk : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor k.hom))
+  (hk : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor k.hom))
 include hk
 
 /-- If `e ≫ k ≅ 𝟙`, then `e ≫ (k ≫ f) ≅ f`. -/
@@ -91,7 +93,7 @@ theorem isLocallyOfFiniteType_comp_of_isEquivalence (hf : IsLocallyOfFiniteType 
         (Space.isSmoothLocalOnSourceAndTarget_locallyOfFiniteType B S hS)
         𝒳.property 𝒴.property f.hom).1 hf))
   exact (quasiInverse_comp_comp_iso e.hom k.hom f.hom
-    (Bicategory.InducedBicategory.isoHom hiso)).symm
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom hiso)).symm
 
 
 /-- Quasi-compactness (Stacks 050U) is unchanged by precomposition with an equivalence: with a
@@ -126,3 +128,4 @@ theorem isProper_comp_of_isEquivalence (hf : IsProper B S hS f) :
     universallyClosed_comp_of_isEquivalence B S hS k f hk hf.2.2⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

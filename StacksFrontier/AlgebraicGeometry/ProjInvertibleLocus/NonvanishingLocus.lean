@@ -235,7 +235,7 @@ theorem degreeZeroModuleAt_eq_span_ratioFiber (hp : p ∈ 𝒮 (e + d)) (hq : q 
       Module.compHom _ (algebraMap
         (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
         (Localization x.asHomogeneousIdeal.toIdeal.primeCompl))
-    degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x =
+    degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x =
       Submodule.span (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
         {ratioFiber 𝒮 n hx} := by
   let _ : Module (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
@@ -248,16 +248,16 @@ theorem degreeZeroModuleAt_eq_span_ratioFiber (hp : p ∈ 𝒮 (e + d)) (hq : q 
   have hqpow : (p * q) ^ n ∈ x.asHomogeneousIdeal.toIdeal.primeCompl :=
     x.asHomogeneousIdeal.toIdeal.primeCompl.pow_mem hx n
   have hv : ratioFiber 𝒮 n hx ∈
-      degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x := by
+      degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x := by
     refine Submodule.subset_span ⟨n * (2 * e + d), p ^ (2 * n), ⟨(p * q) ^ n, hqpow⟩, ?_, ?_, rfl⟩
     · have hpow : p ^ (2 * n) ∈ 𝒮 (2 * n * (e + d)) := by
         simpa [nsmul_eq_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using
           SetLike.pow_mem_graded (A := 𝒮) (2 * n) hp
       change p ^ (2 * n) ∈
-        integerGrading 𝒮 (((n * (2 * e + d) : ℕ) : ℤ) + ((n * d : ℕ) : ℤ))
+        ProjectiveSpectrum.Proj.integerGrading 𝒮 (((n * (2 * e + d) : ℕ) : ℤ) + ((n * d : ℕ) : ℤ))
       rw [show (((n * (2 * e + d) : ℕ) : ℤ) + ((n * d : ℕ) : ℤ)) = ((2 * n * (e + d) : ℕ) : ℤ)
-        by push_cast; ring, integerGrading_natCast]
-      simpa only [mem_homogeneousSubmodule] using hpow
+        by push_cast; ring, ProjectiveSpectrum.Proj.integerGrading_natCast]
+      simpa only [ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] using hpow
     · have hpq : p * q ∈ 𝒮 (2 * e + d) := by
         have h := SetLike.mul_mem_graded hp hq
         rwa [show e + d + e = 2 * e + d by omega] at h
@@ -267,7 +267,7 @@ theorem degreeZeroModuleAt_eq_span_ratioFiber (hp : p ∈ 𝒮 (e + d)) (hq : q 
     (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hv))
   change z ∈ Submodule.span (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
     {z | ∃ (j : ℕ) (m : S) (s : x.asHomogeneousIdeal.toIdeal.primeCompl),
-      m ∈ twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ) (j : ℤ) ∧
+      m ∈ ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ) (j : ℤ) ∧
         (s : S) ∈ 𝒮 j ∧ z = LocalizedModule.mk m s} at hz
   refine Submodule.span_induction
     (p := fun y _ => y ∈ Submodule.span
@@ -277,10 +277,10 @@ theorem degreeZeroModuleAt_eq_span_ratioFiber (hp : p ∈ 𝒮 (e + d)) (hq : q 
     (fun r _ _ iy => Submodule.smul_mem _ r iy) hz
   rintro y ⟨j, m, s, hm, hs, rfl⟩
   have hmS : m ∈ 𝒮 (j + n * d) := by
-    change m ∈ integerGrading 𝒮 ((j : ℤ) + ((n * d : ℕ) : ℤ)) at hm
+    change m ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 ((j : ℤ) + ((n * d : ℕ) : ℤ)) at hm
     rw [show ((j : ℤ) + ((n * d : ℕ) : ℤ)) = ((j + n * d : ℕ) : ℤ) by push_cast; ring,
-      integerGrading_natCast] at hm
-    simpa only [mem_homogeneousSubmodule] using hm
+      ProjectiveSpectrum.Proj.integerGrading_natCast] at hm
+    simpa only [ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] using hm
   have hnum : m * q ^ n ∈ 𝒮 (j + n * (e + d)) := by
     have h := SetLike.mul_mem_graded hmS (SetLike.pow_mem_graded n hq)
     rwa [smul_eq_mul, show j + n * d + n * e = j + n * (e + d) by ring] at h
@@ -372,7 +372,7 @@ theorem mk_mem_maximalIdeal_smul_degreeZeroModuleAt_iff (hp : p ∈ 𝒮 (e + d)
         ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) ∈
       IsLocalRing.maximalIdeal
           (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal) •
-        degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x ↔
+        degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x ↔
       (f : S) ∈ x.asHomogeneousIdeal.toIdeal := by
   let _ : Module (HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
       (ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) :=
@@ -409,23 +409,23 @@ theorem mem_nonvanishingLocus_degreeSection_iff_of_mem_basicOpen_mul
     {x : ProjectiveSpectrum.top 𝒮} (hx : p * q ∉ x.asHomogeneousIdeal.toIdeal) :
     x ∈ Stacks.SheafOfModules.nonvanishingLocus
         (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace)
-        (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
-        (sectionsOfTop _ (degreeSection 𝒮 (n * d) f)) ↔
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
+        (sectionsOfTop _ (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f)) ↔
       x ∈ AlgebraicGeometry.Proj.basicOpen 𝒮 (f : S) := by
   let _ : Module
       (ringStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace x)
       (grpStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-        (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x) :=
     stalkModule (AlgebraicGeometry.Proj 𝒮).toRingedSpace _ x
   have hsemi : ∀ (a : ringStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace x)
       (z : grpStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-        (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x),
-      associatedModuleSheafStalkEquiv 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x (a • z) =
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x),
+      associatedModuleSheafStalkEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x (a • z) =
         AlgebraicGeometry.Proj.stalkIso' 𝒮 x a •
-          associatedModuleSheafStalkEquiv 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x z := by
+          associatedModuleSheafStalkEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x z := by
     intro a z
     obtain ⟨U, hxU, s, rfl⟩ := exists_grpGerm_eq (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-      (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x z
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x z
     obtain ⟨V, hxV, r, hr⟩ :=
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.exists_germ_eq a
     have hxW : x ∈ U ⊓ V := ⟨hxU, hxV⟩
@@ -435,69 +435,69 @@ theorem mem_nonvanishingLocus_degreeSection_iff_of_mem_basicOpen_mul
       (TopCat.Presheaf.germ_res_apply (ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf
         (homOfLE (inf_le_right : U ⊓ V ≤ V)) x hxW r).trans hr
     have h2 := TopCat.Presheaf.germ_res_apply (C := AddCommGrpCat.{u})
-      (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.presheaf
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.presheaf
       (homOfLE (inf_le_left : U ⊓ V ≤ U)) x hxW s
     have hcombine :
         a • grpGerm (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-              (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x U hxU s =
+              (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x U hxU s =
           grpGerm (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-            (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW
             (((ProjectiveSpectrum.Proj.structureSheaf 𝒮).presheaf.map
                 (homOfLE (inf_le_right : U ⊓ V ≤ V)).op r) •
-              ((twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map
+              ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map
                 (homOfLE (inf_le_left : U ⊓ V ≤ U)).op s)) :=
       ((congrArg (fun uu : ringStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace x =>
             uu • grpGerm (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-              (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW
-              ((twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map
+              (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW
+              ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map
                 (homOfLE (inf_le_left : U ⊓ V ≤ U)).op s)) h1).trans
         (congrArg (fun vv : grpStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-            (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x => a • vv) h2)).symm.trans
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x => a • vv) h2)).symm.trans
         (stalkModule_germ_smul (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW _ _).symm
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW _ _).symm
     refine ((congrArg (fun ww => associatedModuleSheafStalkEquiv 𝒮
-        (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x ww) hcombine).trans
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x ww) hcombine).trans
       (associatedModuleSheafStalkEquiv_germ_smul 𝒮
-        (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x (U ⊓ V) hxW _ _)).trans ?_
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x (U ⊓ V) hxW _ _)).trans ?_
     exact (congrArg (fun uu : HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal =>
         uu • associatedModuleSheafStalkEquiv 𝒮
-          (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x
           (grpGerm (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-            (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW
-            ((twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x (U ⊓ V) hxW
+            ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map
               (homOfLE (inf_le_left : U ⊓ V ≤ U)).op s)))
       (congrArg (AlgebraicGeometry.Proj.stalkIso' 𝒮 x) h1)).trans
       (congrArg (fun ww => AlgebraicGeometry.Proj.stalkIso' 𝒮 x a •
         associatedModuleSheafStalkEquiv 𝒮
-          (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x ww) h2)
+          (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x ww) h2)
   have hvalue : ((associatedModuleSheafStalkEquiv 𝒮
-        (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x
+        (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x
         (grpGerm (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-          (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x ⊤ (Opens.mem_top x)
-          (degreeSection 𝒮 (n * d) f)) :
-          degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x) :
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x ⊤ (Opens.mem_top x)
+          (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f)) :
+          degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x) :
         ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x) =
       LocalizedModule.mk (f : S) (1 : x.asHomogeneousIdeal.toIdeal.primeCompl) :=
     degreeSection_stalk 𝒮 (n * d) f x
   refine Iff.trans (mem_nonvanishingLocus_sectionsOfTop_iff
-    (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace) (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
-    (degreeSection 𝒮 (n * d) f) x) ?_
+    (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
+    (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f) x) ?_
   refine Iff.trans ?_ (AlgebraicGeometry.Proj.mem_basicOpen 𝒮 (f : S) x).symm
   refine not_congr (Iff.trans (mem_maximalIdeal_smul_top_iff_of_semilinear
     (A := ringStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace x)
     (instA := (AlgebraicGeometry.Proj 𝒮).isLocalRing x)
     (B := HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal)
     (M := grpStalk (AlgebraicGeometry.Proj 𝒮).toRingedSpace
-      (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x)
-    (N := degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x)
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val x)
+    (N := degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x)
     (AlgebraicGeometry.Proj.stalkIso' 𝒮 x)
-    (associatedModuleSheafStalkEquiv 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x)
+    (associatedModuleSheafStalkEquiv 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x)
     hsemi _) ?_)
   refine Iff.trans (Submodule.mem_smul_top_iff _ _ _) (Iff.trans (Iff.of_eq (congrArg
     (fun ww : ProjectiveSpectrum.Proj.ModuleFiber (M := S) 𝒮 x => ww ∈
       IsLocalRing.maximalIdeal (HomogeneousLocalization.AtPrime 𝒮
           x.asHomogeneousIdeal.toIdeal) •
-        degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x) hvalue))
+        degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n * d : ℕ) : ℤ)) x) hvalue))
     (mk_mem_maximalIdeal_smul_degreeZeroModuleAt_iff 𝒮 hp hq f hx))
 
 /-- **Stacks Tag 01MV, pointwise.** At a point of the invertible locus `W_d`, the global section
@@ -507,8 +507,8 @@ theorem mem_nonvanishingLocus_degreeSection_iff (d n : ℕ) (f : 𝒮 (n * d))
     {x : ProjectiveSpectrum.top 𝒮} (hx : x ∈ whereInvertible 𝒮 d) :
     x ∈ Stacks.SheafOfModules.nonvanishingLocus
         (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace)
-        (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
-        (sectionsOfTop _ (degreeSection 𝒮 (n * d) f)) ↔
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
+        (sectionsOfTop _ (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f)) ↔
       x ∈ AlgebraicGeometry.Proj.basicOpen 𝒮 (f : S) := by
   rw [GoodOpenClose.whereInvertible_eq_iSup_basicOpen_mul 𝒮 d] at hx
   obtain ⟨k, hk⟩ := Opens.mem_iSup.mp hx
@@ -531,8 +531,8 @@ than the form of the source: the statement there is the image of this one under
 theorem nonvanishingLocus_degreeSection_inter (d n : ℕ) (f : 𝒮 (n * d)) :
     Stacks.SheafOfModules.nonvanishingLocus
           (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace)
-          (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
-          (sectionsOfTop _ (degreeSection 𝒮 (n * d) f)) ∩
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
+          (sectionsOfTop _ (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) f)) ∩
         (whereInvertible 𝒮 d : Set ↥(AlgebraicGeometry.Proj 𝒮)) =
       (AlgebraicGeometry.Proj.basicOpen 𝒮 (f : S) : Set ↥(AlgebraicGeometry.Proj 𝒮)) ∩
         (whereInvertible 𝒮 d : Set ↥(AlgebraicGeometry.Proj 𝒮)) := by
@@ -552,8 +552,8 @@ theorem nonvanishingLocus_degreeSection_inter_of_commonDegreeCover
     (C : AlgebraicGeometry.Proj.CommonDegreeCover 𝒮 Y) (n : ℕ) (f : 𝒮 (n * C.degree)) :
     Stacks.SheafOfModules.nonvanishingLocus
           (X := (AlgebraicGeometry.Proj 𝒮).toRingedSpace)
-          (twistingSheaf 𝒮 ((n * C.degree : ℕ) : ℤ))
-          (sectionsOfTop _ (degreeSection 𝒮 (n * C.degree) f)) ∩
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * C.degree : ℕ) : ℤ))
+          (sectionsOfTop _ (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * C.degree) f)) ∩
         (Y : Set ↥(AlgebraicGeometry.Proj 𝒮)) =
       (AlgebraicGeometry.Proj.basicOpen 𝒮 (f : S) : Set ↥(AlgebraicGeometry.Proj 𝒮)) ∩
         (Y : Set ↥(AlgebraicGeometry.Proj 𝒮)) := by

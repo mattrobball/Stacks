@@ -95,9 +95,9 @@ omit [IsClosedImmersion i] in
 the rank of the conormal sheaf. -/
 theorem isFiniteLocallyFreeOfRank_conormalModule_morphismRestrict {Z' Y : Scheme.{u}}
     (i' : Z' ⟶ Y) [IsImmersion i'] (V : Y.Opens) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule (i' ∣_ V)) r :=
-  SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule (i' ∣_ V)) r :=
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     (conormalModuleMorphismRestrictIso i' V)
     (isFiniteLocallyFreeOfRank_modulePullback _ (conormalModule i') r inferInstance)
 
@@ -105,7 +105,7 @@ theorem isFiniteLocallyFreeOfRank_conormalModule_morphismRestrict {Z' Y : Scheme
 cartesian square over a connected component `Z_a` of `Z` is the pullback to `Z'_a` of the excess
 normal sheaf of `𝒩|_{Z'}`. -/
 def pieceExcessNormalSheafIso [IsImmersion i'] (𝒩 : VirtualNormalBundle i)
-    (hC : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (conormalModule i')) :
+    (hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (conormalModule i')) :
     ((𝒩.toComponent i a).baseChange (componentRestriction i a)
         (i' ∣_ (g ⁻¹ᵁ componentNeighbourhood i a)) (pieceProjection sq a)
         (g ∣_ componentNeighbourhood i a) (isPullback_pieceProjection sq a)).excessNormalSheaf ≅
@@ -129,12 +129,12 @@ end Piece
 `j` has rank `r` and `W` has a point, then `r ≤ m`. -/
 theorem VirtualNormalBundle.le_of_isFiniteLocallyFreeOfRank {W V : Scheme.{u}} {j : W ⟶ V}
     [IsImmersion j] (N : VirtualNormalBundle j) (m r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle m]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule j) r] (x : W) :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N.bundle m]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule j) r] (x : W) :
     r ≤ m := by
   have hfl := Stacks.ProjectiveBundleSplitting.isFiniteLocallyFree_kernel_of_epi
     N.conormalSurjection inferInstance N.isFiniteLocallyFree_dualSheaf
-    (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
+    (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
   obtain ⟨U, hx, e, he⟩ :=
     Stacks.ProjectiveBundleSplitting.exists_isFiniteLocallyFreeOfRank_restrict _ hfl x
   have := Stacks.ProjectiveBundleSplitting.rank_restrict_kernel_add_eq N.conormalSurjection
@@ -156,9 +156,9 @@ variable (C : ChowSituation.{u}) {Z X Z' Y : Scheme.{u}} (sZ : Z ⟶ C.S) [Local
 piece over it. If `dim_δ(Y) ≤ n`, the restriction to `Z'_a` of the degree-`(r + e)` part of
 `c(Z ⟶ X, 𝒩) ∩ [Y]_n` is `c_e(ℰ|_{Z'_a}) ∩ [Z'_a]_{n - r}`. -/
 theorem chowGroupRestrict_completedVirtualNormalGysinCap_piece (hreg : IsRegularImmersion i')
-    (r e : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
+    (r e : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
     (hm : componentRank 𝒩.bundle a = r + e)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι).obj
         (𝒩.baseChange i i' g' g sq).excessNormalSheaf) e]
     (n : ℤ) (hY : schemeDeltaDimension C (g ≫ sX) ≤ (n : EInt)) :
@@ -178,7 +178,7 @@ theorem chowGroupRestrict_completedVirtualNormalGysinCap_piece (hreg : IsRegular
           (fundamentalChowClass C ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ')
             (n - (r : ℤ)))) := by
   have hg' : g' ≫ sZ = sZ' := by rw [← hi, ← Category.assoc, ← sq.w, Category.assoc, hi']
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (𝒩.toComponent i a).bundle
       (r + e) := hm ▸ 𝒩.isFiniteLocallyFreeOfRank_toComponent i a
   have := isFiniteLocallyFreeOfRank_conormalModule_morphismRestrict i'
     (g ⁻¹ᵁ componentNeighbourhood i a) r
@@ -196,7 +196,7 @@ theorem chowGroupRestrict_completedVirtualNormalGysinCap_piece (hreg : IsRegular
     rw [← Category.assoc (g ∣_ _), hgU, Category.assoc, ← Category.assoc, morphismRestrict_ι,
       Category.assoc, hi']
   have hK := virtualNormalBundleClass_cap_fundamentalChowClass_excess C
-    ((Z.connectedComponentOpens a).ι ≫ sZ) ((componentNeighbourhood i a).ι ≫ sX)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ) ((componentNeighbourhood i a).ι ≫ sX)
     (componentRestriction i a) (componentRestriction_comp_structureMorphism C sZ sX i hi a)
     (𝒩.toComponent i a) r e
     (isVirtualNormalBundleClass_virtualNormalBundleClass C _ _ _
@@ -230,7 +230,7 @@ theorem chowGroupRestrict_completedVirtualNormalGysinCap_piece (hreg : IsRegular
     apply pullback.hom_ext
     · simp
     · simp [morphismRestrict_ι]
-  have hθ := isoPullback_hom_comp_structureMorphism C ((Z.connectedComponentOpens a).ι ≫ sZ)
+  have hθ := isoPullback_hom_comp_structureMorphism C (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ)
     ((componentNeighbourhood i a).ι ≫ sX) (isPullback_pieceProjection sq a)
     (componentRestriction_comp_structureMorphism C sZ sX i hi a)
     ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ') hi'a
@@ -239,7 +239,7 @@ theorem chowGroupRestrict_completedVirtualNormalGysinCap_piece (hreg : IsRegular
       baseChangeMapOfEq i g (g ⁻¹ᵁ componentNeighbourhood i a).ι _ rfl) ≫
         (pullback.fst i g ≫ sZ) =
       pullback.fst (componentRestriction i a) (g ∣_ componentNeighbourhood i a) ≫
-        ((Z.connectedComponentOpens a).ι ≫ sZ) := by
+        (((AlgebraicGeometry.Scheme.connectedComponentOpens Z a)).ι ≫ sZ) := by
     rw [Category.assoc, baseChangeMapOfEq_comp_structure, componentTestIso_hom_fst_assoc]
   rw [← chowGroupRestrict_congr C (pullback.fst i g ≫ sZ)
       ((i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι ≫ sZ') _
@@ -250,7 +250,7 @@ theorem chowGroupRestrict_completedVirtualNormalGysinCap_piece (hreg : IsRegular
       (baseChangeMapOfEq_comp_structure sZ i g _ _ rfl) _ _ _
       (by rw [componentTestIso_hom_fst_assoc]),
     h1, hC, chowGroupRestrict_chowPushforwardOfIso]
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((𝒩.toComponent i a).baseChange (componentRestriction i a)
         (i' ∣_ (g ⁻¹ᵁ componentNeighbourhood i a)) (pieceProjection sq a)
         (g ∣_ componentNeighbourhood i a) (isPullback_pieceProjection sq a)).bundle (r + e) :=
@@ -260,15 +260,15 @@ theorem chowGroupRestrict_completedVirtualNormalGysinCap_piece (hreg : IsRegular
     (g ∣_ componentNeighbourhood i a)
     (isPullback_pieceProjection sq a)).isFiniteLocallyFreeOfRank_excessNormalSheaf_of_add r e
   rw [GenuineChern.chernCap_congr C _ e (pieceExcessNormalSheafIso sq a 𝒩
-    (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r))]
+    (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r))]
 
 /-- If the excess normal sheaf `ℰ` has rank `e` on the piece `Z'_a` and `dim_δ(Y) ≤ n`, the
 restriction of `c_top(ℰ) ∩ [Z']_{n - r}` in degree `e` to `Z'_a` is
 `c_e(ℰ|_{Z'_a}) ∩ [Z'_a]_{n - r}`. -/
 theorem chowGroupRestrict_topChernCap_piece (hreg : IsRegularImmersion i') (r e : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} (𝒩.baseChange i i' g' g sq).excessNormalSheaf]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (𝒩.baseChange i i' g' g sq).excessNormalSheaf]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι).obj
         (𝒩.baseChange i i' g' g sq).excessNormalSheaf) e]
     (n : ℤ) (hY : schemeDeltaDimension C (g ≫ sX) ≤ (n : EInt)) :
@@ -299,7 +299,7 @@ omit [LocallyOfFiniteType sX] in
 /-- If the excess normal sheaf `ℰ` has rank `s` on the piece `Z'_a` and `e ≠ s`, the restriction
 of `c_top(ℰ) ∩ [Z']_{n - r}` in degree `e` to `Z'_a` vanishes. -/
 theorem chowGroupRestrict_topChernCap_piece_of_ne (r e s : ℕ)
-    [SheafOfModules.IsFiniteLocallyFree.{u, u, u} (𝒩.baseChange i i' g' g sq).excessNormalSheaf]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (𝒩.baseChange i i' g' g sq).excessNormalSheaf]
     (hs : i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a) ≤
       rankLocus (𝒩.baseChange i i' g' g sq).excessNormalSheaf s) (he : e ≠ s) (n : ℤ) :
     chowGroupRestrict C (pullback.fst i g ≫ sZ)
@@ -347,14 +347,14 @@ normal sheaf of arbitrary rank, c(Z → X, N) ∈ A^*(Z → X)^∧, Z ×_X Y →
 sheaf of constant rank r, E the excess normal sheaf, and dim_δ(Y) ≤ n; stated degree by degree"]
 theorem completedVirtualNormalGysinCap_fundamentalChowClass_excess
     (hreg : IsRegularImmersion i') (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule i') r]
     (n : ℤ) (hY : schemeDeltaDimension C (g ≫ sX) ≤ (n : EInt)) :
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    haveI : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (𝒩.baseChange i i' g' g sq).excessNormalSheaf :=
       (𝒩.baseChange i i' g' g sq).isFiniteLocallyFree_excessNormalSheaf
-        (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
+        (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r)
     (∀ e : ℕ, (completedBivariantSequenceOfInvertible C sZ sX i hi
         (completedVirtualNormalGysinClass C sZ sX i hi 𝒩) ((r + e : ℕ) : ℤ)).cap g n
           (fundamentalChowClass C (g ≫ sX) n) =
@@ -368,21 +368,21 @@ theorem completedVirtualNormalGysinCap_fundamentalChowClass_excess
           (fundamentalChowClass C (g ≫ sX) n) = 0 := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  have hC : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (conormalModule i') :=
-    SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r
-  have : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  have hC : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (conormalModule i') :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ r
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (𝒩.baseChange i i' g' g sq).excessNormalSheaf :=
     (𝒩.baseChange i i' g' g sq).isFiniteLocallyFree_excessNormalSheaf hC
   have hpiece : ∀ a : _root_.ConnectedComponents Z,
       (i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a) : Scheme.{u}) →
       r ≤ componentRank 𝒩.bundle a ∧
-        SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι).obj
             (𝒩.baseChange i i' g' g sq).excessNormalSheaf) (componentRank 𝒩.bundle a - r) := by
     intro a z
     have := isFiniteLocallyFreeOfRank_conormalModule_morphismRestrict i'
       (g ⁻¹ᵁ componentNeighbourhood i a) r
-    have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((𝒩.toComponent i a).baseChange (componentRestriction i a)
           (i' ∣_ (g ⁻¹ᵁ componentNeighbourhood i a)) (pieceProjection sq a)
           (g ∣_ componentNeighbourhood i a) (isPullback_pieceProjection sq a)).bundle
@@ -393,7 +393,7 @@ theorem completedVirtualNormalGysinCap_fundamentalChowClass_excess
           (i' ∣_ (g ⁻¹ᵁ componentNeighbourhood i a)) (pieceProjection sq a)
           (g ∣_ componentNeighbourhood i a) (isPullback_pieceProjection sq a))
         (componentRank 𝒩.bundle a) r z,
-      SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
         (pieceExcessNormalSheafIso sq a 𝒩 hC)
         (VirtualNormalBundle.isFiniteLocallyFreeOfRank_excessNormalSheaf _
           (componentRank 𝒩.bundle a) r)⟩
@@ -406,7 +406,7 @@ theorem completedVirtualNormalGysinCap_fundamentalChowClass_excess
     obtain ⟨z⟩ := not_isEmpty_iff.mp hE
     obtain ⟨hrm, hrank⟩ := hpiece a z
     by_cases hme : componentRank 𝒩.bundle a = r + e
-    · have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    · have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
           ((Scheme.Modules.pullback (i' ⁻¹ᵁ (g ⁻¹ᵁ componentNeighbourhood i a)).ι).obj
             (𝒩.baseChange i i' g' g sq).excessNormalSheaf) e := by
         rw [hme, Nat.add_sub_cancel_left] at hrank

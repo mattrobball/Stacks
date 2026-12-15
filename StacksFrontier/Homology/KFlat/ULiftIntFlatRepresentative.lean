@@ -38,13 +38,15 @@ torsion. Two consequences are recorded here.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t w
 
 namespace CochainComplex.ULiftInt
+open scoped _root_.CochainComplex
 
 /-- **A submodule of a flat module over a universe-lifted copy of `ℤ` is flat.** The lifted
 integers are a Dedekind domain, over which flatness is the vanishing of the torsion submodule,
@@ -111,3 +113,4 @@ theorem exists_flat_isStrictlyGE_iso (K : DerivedCategory (ModuleCat.{w} (ULift.
 end CochainComplex.ULiftInt
 
 end
+end Stacks

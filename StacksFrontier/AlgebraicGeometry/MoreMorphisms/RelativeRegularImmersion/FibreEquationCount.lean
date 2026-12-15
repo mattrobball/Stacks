@@ -62,7 +62,7 @@ theorem isRegular_of_span_eq_stalkIdeal_fiber_of_dim_eq (f : X ⟶ S) [LocallyOf
         + (c : WithBot ℕ∞) = topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x))
     (g : Fin c → (f.fiber (f x)).presheaf.stalk (f.asFiber x))
     (hg : stalkIdeal (T.comap (f.fiberι (f x))) (f.asFiber x) hxs = Ideal.span (Set.range g)) :
-    IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) (List.ofFn g) := by
+    RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) (List.ofFn g) := by
   classical
   set D : (f.fiber (f x)).IdealSheafData := T.comap (f.fiberι (f x))
   set z : D.subscheme := ⟨f.asFiber x, hxs⟩
@@ -85,8 +85,8 @@ theorem isRegular_of_span_eq_stalkIdeal_fiber_of_dim_eq (f : X ⟶ S) [LocallyOf
     refine IsLocalRing.le_maximalIdeal (stalkIdeal_ne_top D _ hxs) ?_
     rw [hdspan]
     exact Ideal.subset_span ⟨i, rfl⟩
-  have hdreg : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) (List.ofFn d) :=
-    IsRegular.of_isQuasiRegular_of_mem_maximalIdeal hdmem hdqr
+  have hdreg : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) (List.ofFn d) :=
+    RingTheory.Sequence.IsRegular.of_isQuasiRegular_of_mem_maximalIdeal hdmem hdqr
   -- the ideal cut out in the local ring, in the spelling the dimension lemma uses
   have hstalk : IdealSheafData.stalk D (D.subschemeι z) = Ideal.ofList (List.ofFn d) := by
     rw [Ideal.ofList_ofFn, ← hdspan, ← IdealSheafData.ker_stalkMap_subschemeι D z]

@@ -74,13 +74,15 @@ That form is what lets a finite covering be handled at a single stage, by direct
 * [Stacks Project, Tag 0EYL](https://stacks.math.columbia.edu/tag/0EYL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w t v u iu r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Coverings
 
@@ -179,7 +181,7 @@ public instance hasWeakSheafify_smallEtale_of_scheme (X : B.Scheme) :
 together with a proof that the site contains it. Instance search cannot match this spelling
 against the one for an object of the site, since that would require solving `?X.obj ≡ S` for a
 metavariable `?X`; a cone over a diagram of schemes presents its vertex in this second way. -/
-public instance hasWeakSheafify_over_of_contains {S : Scheme.{u}} (hS : B.Contains S)
+public instance hasWeakSheafify_over_of_contains {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
     (V : SmallEtale B S hS) :
     HasWeakSheafify ((SmallEtale.topology B S hS).over V) A :=
   (inferInstance : HasWeakSheafify
@@ -494,3 +496,4 @@ end ModuleClause
 end AlgebraicGeometry
 
 end
+end Stacks

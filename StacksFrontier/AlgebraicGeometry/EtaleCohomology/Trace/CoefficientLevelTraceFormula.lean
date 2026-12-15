@@ -39,8 +39,8 @@ derived category, which is therefore a local instance here.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived AlgebraicGeometry
-  AlgebraicGeometry.SmallEtale Stacks.ConstantSheaf Stacks.Frobenius
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived AlgebraicGeometry
+  _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.ConstantSheaf Stacks.Frobenius
 
 open scoped Matrix
 
@@ -72,35 +72,35 @@ end Single
 
 section Levels
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- A morphism of ℓ-adic sheaves, on the complexes concentrated in degree `0` of the `n`-th
 levels. -/
 public def LAdicSheaf.levelComplexMap {F G : LAdicSheaf.{u, u + 1} B X ℓ} (φ : F ⟶ G) (n : ℕ) :
     LAdicSheaf.levelComplex B X ℓ F n ⟶ LAdicSheaf.levelComplex B X ℓ G n :=
   ObjectProperty.homMk ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
-    ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.map
+    ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.map
       (φ.app n)))
 
 end Levels
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] {d : ℕ}
   (b : Module.Basis (Fin d) ℤ_[ℓ] O) {m : ℕ}
-  (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
-  (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
+  (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
+  (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
   (hρ : Continuous ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ))
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 local notation "e₀" => canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x
 
@@ -155,8 +155,8 @@ public theorem coeffLevelComplexRestrictIso_smul (n : ℕ) (c : O) :
 omit [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **The `Λ'`-sheaf `G`, placed in degree `0`, lies in `D_ctf(X, Λ')`.** -/
 public theorem isCtf_coeffLevelComplex [Module.Finite ℤ_[ℓ] O] (n : ℕ) :
@@ -173,7 +173,7 @@ public theorem isCtf_coeffLevelComplex [Module.Finite ℤ_[ℓ] O] (n : ℕ) :
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ i hi)
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  [QuasiCompact f] [IsSeparated f] (J : CompactificationOf (Over.mk f)) (kbar : Type u)
+  [QuasiCompact f] [IsSeparated f] (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u)
   [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] [Algebra.IsAlgebraic k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 

@@ -59,10 +59,10 @@ form.
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
-attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -74,43 +74,43 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X}
 
 /-- The ring of global functions on `X`: compatible families of sections of `𝒪_X`. -/
 local notation "globalRing" hX:max =>
   Stacks.Cohomology.SiteModules.GlobalSectionRing
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (AlgebraicGeometry.RingedSite.O (smallEtaleRingedSite _ _ _ _ hX)))
+      (Stacks.AlgebraicGeometry.RingedSite.O (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite _ _ _ _ hX)))
 
-attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
-  enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasProductsOfShape_nat_modules_ringUniverse
+  Stacks.AlgebraicGeometry.Space.enoughInjectives_modules_ringUniverse Stacks.AlgebraicGeometry.Space.isGrothendieckAbelian_modules_ringUniverse
 
-attribute [local instance] DerivedCategory.homologyFunctor_linear
+attribute [local instance] Stacks.DerivedCategory.homologyFunctor_linear
 
 /-! ### Scalars on objects and on sections -/
 
 /-- A global function acts on the sections of a sheaf of modules over a chart through its value
 on that chart. -/
-theorem globalRing_smul_val_app (a : globalRing hX) {M N : Modules.{u, u} B S hS X hX} (g : M ⟶ N)
-    (U : SmallEtale B S hS X) (x : M.val.obj (op U)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.globalRing_smul_val_app (a : globalRing hX) {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX} (g : M ⟶ N)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (x : M.val.obj (op U)) :
     (a • g).val.app (op U) x = a.val (op U) • g.val.app (op U) x :=
   (g.val.app (op U)).hom.map_smul _ x
 
 /-- If `a • 𝟙` vanishes on an object `P` of `D(𝒪_X)` and `a` becomes a unit on a chart `U`, then
 the cohomology sheaves of `P` have no nonzero section over `U`. -/
-theorem subsingleton_homology_sections_of_smul_id_eq_zero (a : globalRing hX)
-    (P : DerivedCategory (Modules.{u, u} B S hS X hX)) (N : ℕ) (hN : a ^ N • 𝟙 P = 0)
-    (U : SmallEtale B S hS X) (hU : IsUnit (a.val (op U))) (q : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_homology_sections_of_smul_id_eq_zero (a : globalRing hX)
+    (P : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (N : ℕ) (hN : a ^ N • 𝟙 P = 0)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hU : IsUnit (a.val (op U))) (q : ℤ) :
     Subsingleton (((DerivedCategory.homologyFunctor _ q).obj P).val.obj (op U)) := by
   refine ⟨fun s t => ?_⟩
   have h0 : ∀ x : ((DerivedCategory.homologyFunctor _ q).obj P).val.obj (op U),
       (a ^ N).val (op U) • x = 0 := by
     intro x
     have h := congrArg (fun k => k.val.app (op U) x)
-      (congrArg (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) q).map hN)
+      (congrArg (DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) q).map hN)
     simp only [Functor.map_smul, CategoryTheory.Functor.map_id, Functor.map_zero] at h
-    rw [globalRing_smul_val_app] at h
+    rw [Stacks.AlgebraicGeometry.Space.globalRing_smul_val_app] at h
     exact h.trans rfl
   have hu : IsUnit ((a ^ N).val (op U)) := by
     rw [SubmonoidClass.coe_pow, Pi.pow_apply]
@@ -118,13 +118,13 @@ theorem subsingleton_homology_sections_of_smul_id_eq_zero (a : globalRing hX)
   obtain ⟨v, hv⟩ := hu
   have hz : ∀ x : ((DerivedCategory.homologyFunctor _ q).obj P).val.obj (op U), x = 0 := by
     intro x
-    rw [← one_smul (chartRing B S hS X hX U) x, ← Units.inv_mul v, mul_smul, hv, h0, smul_zero]
+    rw [← one_smul (Stacks.AlgebraicGeometry.Space.chartRing B S hS X hX U) x, ← Units.inv_mul v, mul_smul, hv, h0, smul_zero]
   rw [hz s, hz t]
 
 /-- **Scalars on the cone of a distinguished triangle.** If a scalar `c` kills the composite
 `P ⟶ Z ⟶ Z` and the composite `Z ⟶ P⟦1⟧ ⟶ P⟦1⟧` through `c • 𝟙`, then `c * c` kills `Z`. -/
-theorem mul_self_smul_id_eq_zero_of_distTriang (c : globalRing hX)
-    (T : Triangle (DerivedCategory (Modules.{u, u} B S hS X hX))) (hT : T ∈ distTriang _)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mul_self_smul_id_eq_zero_of_distTriang (c : globalRing hX)
+    (T : Triangle (DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX))) (hT : T ∈ distTriang _)
     (h₂ : T.mor₂ ≫ (c • 𝟙 T.obj₃) = 0) (h₃ : T.mor₃ ≫ (c • 𝟙 (T.obj₁⟦(1 : ℤ)⟧)) = 0) :
     (c * c) • 𝟙 T.obj₃ = 0 := by
   obtain ⟨ψ, hψ⟩ := Triangle.yoneda_exact₃ _ hT (c • 𝟙 T.obj₃) h₂
@@ -140,12 +140,12 @@ theorem mul_self_smul_id_eq_zero_of_distTriang (c : globalRing hX)
 
 /-- If `a ^ N` kills `P`, then `a ^ (2 * N)` kills the third vertex of a distinguished triangle
 `P ⟶ P ⟶ Z ⟶ P⟦1⟧`. -/
-theorem pow_smul_id_eq_zero_of_distTriang (a : globalRing hX)
-    (T : Triangle (DerivedCategory (Modules.{u, u} B S hS X hX))) (hT : T ∈ distTriang _)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pow_smul_id_eq_zero_of_distTriang (a : globalRing hX)
+    (T : Triangle (DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX))) (hT : T ∈ distTriang _)
     (h₁₂ : T.obj₁ = T.obj₂) (N : ℕ) (hN : a ^ N • 𝟙 T.obj₁ = 0) :
     a ^ (2 * N) • 𝟙 T.obj₃ = 0 := by
   rw [two_mul, pow_add]
-  refine mul_self_smul_id_eq_zero_of_distTriang _ T hT ?_ ?_
+  refine Stacks.AlgebraicGeometry.Space.mul_self_smul_id_eq_zero_of_distTriang _ T hT ?_ ?_
   · have hN₂ : a ^ N • 𝟙 T.obj₂ = 0 := h₁₂ ▸ hN
     rw [Linear.comp_smul, Category.comp_id, ← Category.id_comp T.mor₂, ← Linear.smul_comp, hN₂,
       zero_comp]
@@ -154,11 +154,11 @@ theorem pow_smul_id_eq_zero_of_distTriang (a : globalRing hX)
     rw [this, hN, Functor.map_zero, comp_zero]
 
 /-- The square of the scalar defining a triangle `P ⟶ P ⟶ Z ⟶ P⟦1⟧` kills its third vertex. -/
-theorem sq_smul_id_eq_zero_of_distTriang (a : globalRing hX)
-    {P Z : DerivedCategory (Modules.{u, u} B S hS X hX)} (g : P ⟶ Z) (h : Z ⟶ P⟦(1 : ℤ)⟧)
+theorem _root_.Stacks.AlgebraicGeometry.Space.sq_smul_id_eq_zero_of_distTriang (a : globalRing hX)
+    {P Z : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)} (g : P ⟶ Z) (h : Z ⟶ P⟦(1 : ℤ)⟧)
     (hT : Triangle.mk (a • 𝟙 P) g h ∈ distTriang _) :
     (a * a) • 𝟙 Z = 0 := by
-  refine mul_self_smul_id_eq_zero_of_distTriang a _ hT ?_ ?_
+  refine Stacks.AlgebraicGeometry.Space.mul_self_smul_id_eq_zero_of_distTriang a _ hT ?_ ?_
   · dsimp only [Triangle.mk_mor₂, Triangle.mk_obj₃]
     rw [Linear.comp_smul, Category.comp_id, ← Category.id_comp g, ← Linear.smul_comp]
     exact comp_distTriang_mor_zero₁₂ _ hT
@@ -173,72 +173,72 @@ theorem sq_smul_id_eq_zero_of_distTriang (a : globalRing hX)
 variable (hX) in
 /-- The Koszul object of a list of global functions: `𝒪_X[0]` for the empty list, and a cone of
 multiplication by `a` on the Koszul object of `l` for `a :: l`. -/
-def koszul : List (globalRing hX) → DerivedCategory (Modules.{u, u} B S hS X hX)
-  | [] => (DerivedCategory.singleFunctor _ 0).obj (structureModule ⟨X, hX⟩)
-  | a :: l => (distinguished_cocone_triangle (a • 𝟙 (koszul l))).choose
+def _root_.Stacks.AlgebraicGeometry.Space.koszul : List (globalRing hX) → DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)
+  | [] => (DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.structureModule ⟨X, hX⟩)
+  | a :: l => (distinguished_cocone_triangle (a • 𝟙 (Stacks.AlgebraicGeometry.Space.koszul l))).choose
 
 /-- The Koszul object of the empty list is `𝒪_X[0]`. -/
-theorem koszul_nil :
-    koszul hX [] = (DerivedCategory.singleFunctor _ 0).obj (structureModule ⟨X, hX⟩) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.koszul_nil :
+    Stacks.AlgebraicGeometry.Space.koszul hX [] = (DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.structureModule ⟨X, hX⟩) := rfl
 
 /-- The distinguished triangle `K(l) ⟶ K(l) ⟶ K(a :: l) ⟶ K(l)⟦1⟧` defining a Koszul object. -/
-theorem exists_distTriang_koszul_cons (a : globalRing hX) (l : List (globalRing hX)) :
-    ∃ (g : koszul hX l ⟶ koszul hX (a :: l)) (h : koszul hX (a :: l) ⟶ (koszul hX l)⟦(1 : ℤ)⟧),
-      Triangle.mk (a • 𝟙 (koszul hX l)) g h ∈ distTriang _ :=
-  (distinguished_cocone_triangle (a • 𝟙 (koszul hX l))).choose_spec
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_distTriang_koszul_cons (a : globalRing hX) (l : List (globalRing hX)) :
+    ∃ (g : Stacks.AlgebraicGeometry.Space.koszul hX l ⟶ Stacks.AlgebraicGeometry.Space.koszul hX (a :: l)) (h : Stacks.AlgebraicGeometry.Space.koszul hX (a :: l) ⟶ (Stacks.AlgebraicGeometry.Space.koszul hX l)⟦(1 : ℤ)⟧),
+      Triangle.mk (a • 𝟙 (Stacks.AlgebraicGeometry.Space.koszul hX l)) g h ∈ distTriang _ :=
+  (distinguished_cocone_triangle (a • 𝟙 (Stacks.AlgebraicGeometry.Space.koszul hX l))).choose_spec
 
 /-- Every member of the list kills a power of the Koszul object. -/
-theorem exists_pow_smul_id_koszul_eq_zero :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_pow_smul_id_koszul_eq_zero :
     ∀ (l : List (globalRing hX)) (b : globalRing hX), b ∈ l →
-      ∃ N : ℕ, b ^ N • 𝟙 (koszul hX l) = 0
+      ∃ N : ℕ, b ^ N • 𝟙 (Stacks.AlgebraicGeometry.Space.koszul hX l) = 0
   | [], _, hb => absurd hb List.not_mem_nil
   | a :: l, b, hb => by
-    obtain ⟨g, h, hT⟩ := exists_distTriang_koszul_cons a l
+    obtain ⟨g, h, hT⟩ := Stacks.AlgebraicGeometry.Space.exists_distTriang_koszul_cons a l
     rcases List.mem_cons.1 hb with rfl | hb
-    · exact ⟨2, by simpa only [pow_two] using sq_smul_id_eq_zero_of_distTriang b g h hT⟩
-    · obtain ⟨N, hN⟩ := exists_pow_smul_id_koszul_eq_zero l b hb
-      exact ⟨2 * N, pow_smul_id_eq_zero_of_distTriang b _ hT rfl N hN⟩
+    · exact ⟨2, by simpa only [pow_two] using Stacks.AlgebraicGeometry.Space.sq_smul_id_eq_zero_of_distTriang b g h hT⟩
+    · obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.Space.exists_pow_smul_id_koszul_eq_zero l b hb
+      exact ⟨2 * N, Stacks.AlgebraicGeometry.Space.pow_smul_id_eq_zero_of_distTriang b _ hT rfl N hN⟩
 
 /-- **The Koszul object vanishes where one of its functions is invertible**: its cohomology
 sheaves have no nonzero section over a chart on which a member of the list becomes a unit. -/
-theorem subsingleton_homology_koszul_sections (l : List (globalRing hX))
-    (U : SmallEtale B S hS X) (hU : ∃ b ∈ l, IsUnit (b.val (op U))) (q : ℤ) :
-    Subsingleton (((DerivedCategory.homologyFunctor _ q).obj (koszul hX l)).val.obj (op U)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_homology_koszul_sections (l : List (globalRing hX))
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hU : ∃ b ∈ l, IsUnit (b.val (op U))) (q : ℤ) :
+    Subsingleton (((DerivedCategory.homologyFunctor _ q).obj (Stacks.AlgebraicGeometry.Space.koszul hX l)).val.obj (op U)) := by
   obtain ⟨b, hb, hu⟩ := hU
-  obtain ⟨N, hN⟩ := exists_pow_smul_id_koszul_eq_zero l b hb
-  exact subsingleton_homology_sections_of_smul_id_eq_zero b _ N hN U hu q
+  obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.Space.exists_pow_smul_id_koszul_eq_zero l b hb
+  exact Stacks.AlgebraicGeometry.Space.subsingleton_homology_sections_of_smul_id_eq_zero b _ N hN U hu q
 
 /-- Koszul objects have quasi-coherent cohomology. -/
-theorem qcohDerived_koszul : ∀ l : List (globalRing hX), QcohDerived B S hS ⟨X, hX⟩ (koszul hX l)
-  | [] => qcohDerived_singleFunctor_structureModule
+theorem _root_.Stacks.AlgebraicGeometry.Space.qcohDerived_koszul : ∀ l : List (globalRing hX), Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩ (Stacks.AlgebraicGeometry.Space.koszul hX l)
+  | [] => Stacks.AlgebraicGeometry.Space.qcohDerived_singleFunctor_structureModule
   | a :: l => by
-    obtain ⟨g, h, hT⟩ := exists_distTriang_koszul_cons a l
-    exact (QcohDerived B S hS ⟨X, hX⟩).ext_of_isTriangulatedClosed₃ _ hT (qcohDerived_koszul l)
-      (qcohDerived_koszul l)
+    obtain ⟨g, h, hT⟩ := Stacks.AlgebraicGeometry.Space.exists_distTriang_koszul_cons a l
+    exact (Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩).ext_of_isTriangulatedClosed₃ _ hT (Stacks.AlgebraicGeometry.Space.qcohDerived_koszul l)
+      (Stacks.AlgebraicGeometry.Space.qcohDerived_koszul l)
 
 variable (hX) in
 /-- The Koszul object of a list of global functions, as an object of `D_QCoh(𝒪_X)`. -/
-def koszulQuasicoherent (l : List (globalRing hX)) :
-    QuasicoherentDerivedCategory.{u, u} B S hS X hX :=
-  ⟨koszul hX l, qcohDerived_koszul l⟩
+def _root_.Stacks.AlgebraicGeometry.Space.koszulQuasicoherent (l : List (globalRing hX)) :
+    Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS X hX :=
+  ⟨Stacks.AlgebraicGeometry.Space.koszul hX l, Stacks.AlgebraicGeometry.Space.qcohDerived_koszul l⟩
 
 /-- **Koszul objects are compact in `D_QCoh(𝒪_X)`** when the small étale site has a final object
 with affine underlying scheme: they are built from `𝒪_X[0]` by cones. -/
-theorem isCompactObject_koszulQuasicoherent (T : SmallEtale B S hS X) (hT : IsTerminal T)
-    (hTa : IsAffineChart B S hS X T) :
-    ∀ l : List (globalRing hX), IsCompactObject.{u} (koszulQuasicoherent hX l)
-  | [] => isCompactObject_unitQuasicoherent T hT hTa
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCompactObject_koszulQuasicoherent (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hT : IsTerminal T)
+    (hTa : Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS X T) :
+    ∀ l : List (globalRing hX), Stacks.CategoryTheory.IsCompactObject.{u} (Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX l)
+  | [] => Stacks.AlgebraicGeometry.Space.isCompactObject_unitQuasicoherent T hT hTa
   | a :: l => by
-    obtain ⟨g, h, hT'⟩ := exists_distTriang_koszul_cons a l
-    let P := QcohDerived B S hS ⟨X, hX⟩
-    let TQ : Triangle (QuasicoherentDerivedCategory.{u, u} B S hS X hX) :=
-      Triangle.mk (P.fullyFaithfulι.preimage (X := koszulQuasicoherent hX l)
-          (Y := koszulQuasicoherent hX l) (a • 𝟙 (koszul hX l)))
-        (P.fullyFaithfulι.preimage (X := koszulQuasicoherent hX l)
-          (Y := koszulQuasicoherent hX (a :: l)) g)
-        (P.fullyFaithfulι.preimage (X := koszulQuasicoherent hX (a :: l))
-          (Y := (koszulQuasicoherent hX l)⟦(1 : ℤ)⟧)
-          (h ≫ (P.ι.commShiftIso (1 : ℤ)).inv.app (koszulQuasicoherent hX l)))
+    obtain ⟨g, h, hT'⟩ := Stacks.AlgebraicGeometry.Space.exists_distTriang_koszul_cons a l
+    let P := Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩
+    let TQ : Triangle (Stacks.AlgebraicGeometry.Space.QuasicoherentDerivedCategory.{u, u} B S hS X hX) :=
+      Triangle.mk (P.fullyFaithfulι.preimage (X := Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX l)
+          (Y := Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX l) (a • 𝟙 (Stacks.AlgebraicGeometry.Space.koszul hX l)))
+        (P.fullyFaithfulι.preimage (X := Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX l)
+          (Y := Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX (a :: l)) g)
+        (P.fullyFaithfulι.preimage (X := Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX (a :: l))
+          (Y := (Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX l)⟦(1 : ℤ)⟧)
+          (h ≫ (P.ι.commShiftIso (1 : ℤ)).inv.app (Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX l)))
     have hTQ : TQ ∈ distTriang _ := by
       refine isomorphic_distinguished _ hT' _ (Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _)
         (Iso.refl _) ?_ ?_ ?_)
@@ -246,89 +246,89 @@ theorem isCompactObject_koszulQuasicoherent (T : SmallEtale B S hS X) (hT : IsTe
       · exact (Category.comp_id _).trans (Category.id_comp _).symm
       · have e : (P.ι.mapTriangle.obj TQ).mor₃ = h :=
           (Category.assoc _ _ _).trans ((congrArg (h ≫ ·)
-            ((P.ι.commShiftIso (1 : ℤ)).inv_hom_id_app (koszulQuasicoherent hX l))).trans
+            ((P.ι.commShiftIso (1 : ℤ)).inv_hom_id_app (Stacks.AlgebraicGeometry.Space.koszulQuasicoherent hX l))).trans
               (Category.comp_id h))
         exact ((congrArg _ (CategoryTheory.Functor.map_id _ _)).trans (Category.comp_id _)).trans
           (e.trans (Category.id_comp h).symm)
-    have hl := isCompactObject_koszulQuasicoherent T hT hTa l
-    have := hasCoproducts_quasicoherentDerivedCategory_ringUniverse B S hS X hX
-    exact isCompactObject_obj₃ TQ hTQ hl hl
+    have hl := Stacks.AlgebraicGeometry.Space.isCompactObject_koszulQuasicoherent T hT hTa l
+    have := Stacks.AlgebraicGeometry.Space.hasCoproducts_quasicoherentDerivedCategory_ringUniverse B S hS X hX
+    exact Stacks.CategoryTheory.isCompactObject_obj₃ TQ hTQ hl hl
 
 /-! ### Detection -/
 
 /-- The comparison `homFromUnitSections` is linear over the global functions. -/
-theorem homFromUnitSections_smul (T : SmallEtale B S hS X) (hT : IsTerminal T)
-    (E : DerivedCategory (Modules.{u, u} B S hS X hX)) (a : globalRing hX)
-    (x : (DerivedCategory.singleFunctor _ 0).obj (structureModule ⟨X, hX⟩) ⟶ E) :
-    homFromUnitSections T hT E (a • x) = a.val (op T) • homFromUnitSections T hT E x := by
-  have key : ∀ y : (DerivedCategory.singleFunctor _ 0).obj (structureModule ⟨X, hX⟩) ⟶ E,
-      homFromUnitSections T hT E y = ((homologyUnitIso (hX := hX)).inv ≫
-        (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) 0).map y).val.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.homFromUnitSections_smul (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hT : IsTerminal T)
+    (E : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (a : globalRing hX)
+    (x : (DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.structureModule ⟨X, hX⟩) ⟶ E) :
+    Stacks.AlgebraicGeometry.Space.homFromUnitSections T hT E (a • x) = a.val (op T) • Stacks.AlgebraicGeometry.Space.homFromUnitSections T hT E x := by
+  have key : ∀ y : (DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.structureModule ⟨X, hX⟩) ⟶ E,
+      Stacks.AlgebraicGeometry.Space.homFromUnitSections T hT E y = ((Stacks.AlgebraicGeometry.Space.homologyUnitIso (hX := hX)).inv ≫
+        (DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) 0).map y).val.app
           (op T) (1 : ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B S hS X hX).O)).obj.obj (op T)) :=
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X hX).O)).obj.obj (op T)) :=
     fun _ => rfl
   rw [key, key, Functor.map_smul, Linear.comp_smul]
-  exact globalRing_smul_val_app a _ T _
+  exact Stacks.AlgebraicGeometry.Space.globalRing_smul_val_app a _ T _
 
 /-- Local vanishing of `M` along a global function `a`: on every chart where `a` becomes a unit,
 every cohomology sheaf of `M` has no nonzero section. -/
-def VanishesWhereUnit (a : globalRing hX) (M : DerivedCategory (Modules.{u, u} B S hS X hX)) :
+def _root_.Stacks.AlgebraicGeometry.Space.VanishesWhereUnit (a : globalRing hX) (M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) :
     Prop :=
-  ∀ (U : SmallEtale B S hS X), IsUnit (a.val (op U)) → ∀ q : ℤ,
+  ∀ (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X), IsUnit (a.val (op U)) → ∀ q : ℤ,
     Subsingleton (((DerivedCategory.homologyFunctor _ q).obj M).val.obj (op U))
 
 /-- Vanishing where `a` is a unit is preserved by every shift `M ↦ M⟦n⟧`. -/
-theorem VanishesWhereUnit.shift {a : globalRing hX}
-    {M : DerivedCategory (Modules.{u, u} B S hS X hX)}
-    (hM : VanishesWhereUnit a M) (n : ℤ) : VanishesWhereUnit a (M⟦n⟧) := fun U hU q =>
-  let e := (((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) 0).shiftIso n q
+theorem _root_.Stacks.AlgebraicGeometry.Space.VanishesWhereUnit.shift {a : globalRing hX}
+    {M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)}
+    (hM : Stacks.AlgebraicGeometry.Space.VanishesWhereUnit a M) (n : ℤ) : Stacks.AlgebraicGeometry.Space.VanishesWhereUnit a (M⟦n⟧) := fun U hU q =>
+  let e := (((DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) 0).shiftIso n q
     (n + q) rfl).app M)
   ⟨fun _ _ => (Iso.toLinearEquiv ((SheafOfModules.evaluation _ (op U)).mapIso e)).injective
     ((hM U hU (n + q)).elim _ _)⟩
 
 /-- **Base case of torsion**: a morphism `𝒪_X[0] ⟶ M` into an object of `D_QCoh(𝒪_X)` vanishing
 where `a` is a unit is killed by a power of `a`. -/
-theorem exists_pow_smul_eq_zero_of_unit (T : SmallEtale B S hS X) (hT : IsTerminal T)
-    (hTa : IsAffineChart B S hS X T) (a : globalRing hX)
-    (M : DerivedCategory (Modules.{u, u} B S hS X hX)) (hM : QcohDerived B S hS ⟨X, hX⟩ M)
-    (hloc : VanishesWhereUnit a M)
-    (x : (DerivedCategory.singleFunctor _ 0).obj (structureModule ⟨X, hX⟩) ⟶ M) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_unit (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hT : IsTerminal T)
+    (hTa : Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS X T) (a : globalRing hX)
+    (M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (hM : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩ M)
+    (hloc : Stacks.AlgebraicGeometry.Space.VanishesWhereUnit a M)
+    (x : (DerivedCategory.singleFunctor _ 0).obj (Stacks.AlgebraicGeometry.Space.structureModule ⟨X, hX⟩) ⟶ M) :
     ∃ N : ℕ, a ^ N • x = 0 := by
-  set H := (DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) 0).obj M
-  have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX H (hM 0)
+  set H := (DerivedCategory.homologyFunctor (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX) 0).obj M
+  have hcart := Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX H (hM 0)
   set g := a.val (op T)
-  let V := openChart B S hS X T ((chartScheme T).basicOpen g)
-  let ι := openChartInclusion B S hS X T ((chartScheme T).basicOpen g)
-  have haV : a.val (op V) = chartRestrict (hF := hX) ι g := (a.property ι.op).symm
+  let V := Stacks.AlgebraicGeometry.Space.openChart B S hS X T ((Stacks.AlgebraicGeometry.Space.chartScheme T).basicOpen g)
+  let ι := Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS X T ((Stacks.AlgebraicGeometry.Space.chartScheme T).basicOpen g)
+  have haV : a.val (op V) = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hX) ι g := (a.property ι.op).symm
   have hunit : IsUnit (a.val (op V)) := by
     rw [haV]
-    exact isUnit_chartRestrict_openChartInclusion_basicOpen B S hS hX T hTa g
-  obtain ⟨k, hk⟩ := (chartRestrictLinear_openChart_basicOpen_eq_zero_iff B S hS hX H hcart T hTa
-    g (homFromUnitSections T hT M x)).1 ((hloc V hunit 0).elim _ _)
-  refine ⟨k, (bijective_homFromUnitSections T hT hTa M hM).1 ?_⟩
-  rwa [homFromUnitSections_smul, map_zero, SubmonoidClass.coe_pow, Pi.pow_apply]
+    exact Stacks.AlgebraicGeometry.Space.isUnit_chartRestrict_openChartInclusion_basicOpen B S hS hX T hTa g
+  obtain ⟨k, hk⟩ := (Stacks.AlgebraicGeometry.Space.chartRestrictLinear_openChart_basicOpen_eq_zero_iff B S hS hX H hcart T hTa
+    g (Stacks.AlgebraicGeometry.Space.homFromUnitSections T hT M x)).1 ((hloc V hunit 0).elim _ _)
+  refine ⟨k, (Stacks.AlgebraicGeometry.Space.bijective_homFromUnitSections T hT hTa M hM).1 ?_⟩
+  rwa [Stacks.AlgebraicGeometry.Space.homFromUnitSections_smul, map_zero, SubmonoidClass.coe_pow, Pi.pow_apply]
 
 /-- **Torsion**: every morphism from a Koszul object into an object of `D_QCoh(𝒪_X)` vanishing
 where `a` is a unit is killed by a power of `a`. -/
-theorem exists_pow_smul_eq_zero_of_koszul (T : SmallEtale B S hS X) (hT : IsTerminal T)
-    (hTa : IsAffineChart B S hS X T) (a : globalRing hX) :
-    ∀ (l : List (globalRing hX)) (M : DerivedCategory (Modules.{u, u} B S hS X hX)),
-      QcohDerived B S hS ⟨X, hX⟩ M → VanishesWhereUnit a M →
-      ∀ x : koszul hX l ⟶ M, ∃ N : ℕ, a ^ N • x = 0
-  | [], M, hM, hloc, x => exists_pow_smul_eq_zero_of_unit T hT hTa a M hM hloc x
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_koszul (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hT : IsTerminal T)
+    (hTa : Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS X T) (a : globalRing hX) :
+    ∀ (l : List (globalRing hX)) (M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)),
+      Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩ M → Stacks.AlgebraicGeometry.Space.VanishesWhereUnit a M →
+      ∀ x : Stacks.AlgebraicGeometry.Space.koszul hX l ⟶ M, ∃ N : ℕ, a ^ N • x = 0
+  | [], M, hM, hloc, x => Stacks.AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_unit T hT hTa a M hM hloc x
   | b :: l, M, hM, hloc, x => by
-    obtain ⟨g, h, hT'⟩ := exists_distTriang_koszul_cons b l
-    obtain ⟨N, hN⟩ := exists_pow_smul_eq_zero_of_koszul T hT hTa a l M hM hloc (g ≫ x)
+    obtain ⟨g, h, hT'⟩ := Stacks.AlgebraicGeometry.Space.exists_distTriang_koszul_cons b l
+    obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_koszul T hT hTa a l M hM hloc (g ≫ x)
     rw [← Linear.comp_smul] at hN
-    obtain ⟨z, hz⟩ : ∃ z : (koszul hX l)⟦(1 : ℤ)⟧ ⟶ M, a ^ N • x = h ≫ z :=
+    obtain ⟨z, hz⟩ : ∃ z : (Stacks.AlgebraicGeometry.Space.koszul hX l)⟦(1 : ℤ)⟧ ⟶ M, a ^ N • x = h ≫ z :=
       Triangle.yoneda_exact₃ _ hT' (a ^ N • x) hN
-    let e := (shiftFunctorCompIsoId (DerivedCategory (Modules.{u, u} B S hS X hX)) (1 : ℤ) (-1)
-      (by omega)).app (koszul hX l)
-    obtain ⟨N', hN'⟩ := exists_pow_smul_eq_zero_of_koszul T hT hTa a l (M⟦(-1 : ℤ)⟧)
-      (qcohDerived_shift M (-1) hM) (hloc.shift (-1))
+    let e := (shiftFunctorCompIsoId (DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (1 : ℤ) (-1)
+      (by omega)).app (Stacks.AlgebraicGeometry.Space.koszul hX l)
+    obtain ⟨N', hN'⟩ := Stacks.AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_koszul T hT hTa a l (M⟦(-1 : ℤ)⟧)
+      (Stacks.AlgebraicGeometry.Space.qcohDerived_shift M (-1) hM) (hloc.shift (-1))
       (e.inv ≫ (shiftFunctor _ (-1 : ℤ)).map z)
     have hz' : a ^ N' • z = 0 := by
-      apply (shiftFunctor (DerivedCategory (Modules.{u, u} B S hS X hX)) (-1 : ℤ)).map_injective
+      apply (shiftFunctor (DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (-1 : ℤ)).map_injective
       rw [Functor.map_smul, Functor.map_zero]
       rw [← Linear.comp_smul] at hN'
       exact (cancel_epi e.inv).1 (hN'.trans comp_zero.symm)
@@ -338,8 +338,8 @@ theorem exists_pow_smul_eq_zero_of_koszul (T : SmallEtale B S hS X) (hT : IsTerm
 /-- If `b ^ N • x = 0` for a morphism `x` out of the first vertex of a triangle
 `P ⟶ P ⟶ Z ⟶ P⟦1⟧` defining `Z` as a cone of `b`, and every morphism out of `Z` vanishes,
 then `x = 0`. -/
-private theorem eq_zero_of_pow_smul_eq_zero_of_distTriang (b : globalRing hX)
-    {P Z M : DerivedCategory (Modules.{u, u} B S hS X hX)} (g : P ⟶ Z) (h : Z ⟶ P⟦(1 : ℤ)⟧)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eq_zero_of_pow_smul_eq_zero_of_distTriang (b : globalRing hX)
+    {P Z M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)} (g : P ⟶ Z) (h : Z ⟶ P⟦(1 : ℤ)⟧)
     (hT : Triangle.mk (b • 𝟙 P) g h ∈ distTriang _) (horth : ∀ w : Z ⟶ M, w = 0) (N : ℕ)
     (x : P ⟶ M) (hN : b ^ N • x = 0) : x = 0 := by
   induction N generalizing x with
@@ -356,44 +356,44 @@ private theorem eq_zero_of_pow_smul_eq_zero_of_distTriang (b : globalRing hX)
 `X` has a final object with affine underlying scheme, and let `l` be a list of global functions.
 If the cohomology sheaves of `M` have no nonzero section over any chart on which a member of `l`
 becomes a unit, and every morphism `K(l) ⟶ M⟦n⟧` vanishes, then `M` is zero. -/
-theorem isZero_of_hom_koszul_eq_zero (T : SmallEtale B S hS X) (hT : IsTerminal T)
-    (hTa : IsAffineChart B S hS X T) :
-    ∀ (l : List (globalRing hX)) (M : DerivedCategory (Modules.{u, u} B S hS X hX)),
-      QcohDerived B S hS ⟨X, hX⟩ M → (∀ a ∈ l, VanishesWhereUnit a M) →
-      (∀ (n : ℤ) (x : koszul hX l ⟶ M⟦n⟧), x = 0) → IsZero M
-  | [], M, hM, _, horth => isZero_of_forall_homFromUnit_eq_zero T hT hTa M hM horth
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_of_hom_koszul_eq_zero (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hT : IsTerminal T)
+    (hTa : Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS X T) :
+    ∀ (l : List (globalRing hX)) (M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)),
+      Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩ M → (∀ a ∈ l, Stacks.AlgebraicGeometry.Space.VanishesWhereUnit a M) →
+      (∀ (n : ℤ) (x : Stacks.AlgebraicGeometry.Space.koszul hX l ⟶ M⟦n⟧), x = 0) → IsZero M
+  | [], M, hM, _, horth => Stacks.AlgebraicGeometry.Space.isZero_of_forall_homFromUnit_eq_zero T hT hTa M hM horth
   | b :: l, M, hM, hloc, horth => by
-    obtain ⟨g, h, hT'⟩ := exists_distTriang_koszul_cons b l
-    refine isZero_of_hom_koszul_eq_zero T hT hTa l M hM
+    obtain ⟨g, h, hT'⟩ := Stacks.AlgebraicGeometry.Space.exists_distTriang_koszul_cons b l
+    refine Stacks.AlgebraicGeometry.Space.isZero_of_hom_koszul_eq_zero T hT hTa l M hM
       (fun a ha => hloc a (List.mem_cons_of_mem b ha)) fun n x => ?_
-    obtain ⟨N, hN⟩ := exists_pow_smul_eq_zero_of_koszul T hT hTa b l (M⟦n⟧)
-      (qcohDerived_shift M n hM) ((hloc b List.mem_cons_self).shift n) x
-    exact eq_zero_of_pow_smul_eq_zero_of_distTriang b g h hT' (horth n) N x hN
+    obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_koszul T hT hTa b l (M⟦n⟧)
+      (Stacks.AlgebraicGeometry.Space.qcohDerived_shift M n hM) ((hloc b List.mem_cons_self).shift n) x
+    exact Stacks.AlgebraicGeometry.Space.eq_zero_of_pow_smul_eq_zero_of_distTriang b g h hT' (horth n) N x hN
 
 /-- **Graded Koszul detection.** Let `M` be an object of `D_QCoh(𝒪_X)`, where the small étale site
 of `X` has a final object with affine underlying scheme, and let `l` be a list of global
 functions. If the cohomology sheaves of `M` have no nonzero section over any chart on which a
 member of `l` becomes a unit, and every morphism `K(l) ⟶ M⟦n⟧` with `n` in a set `D` of degrees
 vanishes, then `H^q(M) = 0` for every `q ∈ D`. -/
-theorem isZero_homology_of_hom_koszul_eq_zero (T : SmallEtale B S hS X) (hT : IsTerminal T)
-    (hTa : IsAffineChart B S hS X T) (D : ℤ → Prop) :
-    ∀ (l : List (globalRing hX)) (M : DerivedCategory (Modules.{u, u} B S hS X hX)),
-      QcohDerived B S hS ⟨X, hX⟩ M → (∀ b ∈ l, VanishesWhereUnit b M) →
-      (∀ n : ℤ, D n → ∀ x : koszul hX l ⟶ M⟦n⟧, x = 0) →
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_homology_of_hom_koszul_eq_zero (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hT : IsTerminal T)
+    (hTa : Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS X T) (D : ℤ → Prop) :
+    ∀ (l : List (globalRing hX)) (M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)),
+      Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩ M → (∀ b ∈ l, Stacks.AlgebraicGeometry.Space.VanishesWhereUnit b M) →
+      (∀ n : ℤ, D n → ∀ x : Stacks.AlgebraicGeometry.Space.koszul hX l ⟶ M⟦n⟧, x = 0) →
       ∀ q : ℤ, D q → IsZero ((DerivedCategory.homologyFunctor _ q).obj M)
   | [], M, hM, _, horth, q, hq =>
-    isZero_homology_of_forall_homFromUnit_eq_zero T hT hTa M hM q (horth q hq)
+    Stacks.AlgebraicGeometry.Space.isZero_homology_of_forall_homFromUnit_eq_zero T hT hTa M hM q (horth q hq)
   | b :: l, M, hM, hloc, horth, q, hq => by
-    obtain ⟨g, h, hT'⟩ := exists_distTriang_koszul_cons b l
-    refine isZero_homology_of_hom_koszul_eq_zero T hT hTa D l M hM
+    obtain ⟨g, h, hT'⟩ := Stacks.AlgebraicGeometry.Space.exists_distTriang_koszul_cons b l
+    refine Stacks.AlgebraicGeometry.Space.isZero_homology_of_hom_koszul_eq_zero T hT hTa D l M hM
       (fun c hc => hloc c (List.mem_cons_of_mem b hc)) (fun n hn x => ?_) q hq
-    have hinj : ∀ y : koszul hX l ⟶ M⟦n⟧, b • y = 0 → y = 0 := by
+    have hinj : ∀ y : Stacks.AlgebraicGeometry.Space.koszul hX l ⟶ M⟦n⟧, b • y = 0 → y = 0 := by
       intro y hy
-      have h1 : (b • 𝟙 (koszul hX l)) ≫ y = 0 := by rw [Linear.smul_comp, Category.id_comp, hy]
+      have h1 : (b • 𝟙 (Stacks.AlgebraicGeometry.Space.koszul hX l)) ≫ y = 0 := by rw [Linear.smul_comp, Category.id_comp, hy]
       obtain ⟨w, hw⟩ := Triangle.yoneda_exact₂ _ hT' y h1
       rw [hw, horth n hn w, comp_zero]
-    obtain ⟨N, hN⟩ := exists_pow_smul_eq_zero_of_koszul T hT hTa b l (M⟦n⟧)
-      (qcohDerived_shift M n hM) ((hloc b List.mem_cons_self).shift n) x
+    obtain ⟨N, hN⟩ := Stacks.AlgebraicGeometry.Space.exists_pow_smul_eq_zero_of_koszul T hT hTa b l (M⟦n⟧)
+      (Stacks.AlgebraicGeometry.Space.qcohDerived_shift M n hM) ((hloc b List.mem_cons_self).shift n) x
     clear hT'
     induction N generalizing x with
     | zero => simpa using hN
@@ -404,18 +404,18 @@ theorem isZero_homology_of_hom_koszul_eq_zero (T : SmallEtale B S hS X) (hT : Is
 every shift of `K(l)`, whose cohomology sheaves vanish on every chart where a member of `l` is a
 unit, is zero. This is the detection hypothesis of
 `CategoryTheory.ObjectProperty.isZero_of_rightOrthogonal_shiftClosure_singleton_of_isZero_map`. -/
-theorem isZero_of_rightOrthogonal_koszul (T : SmallEtale B S hS X) (hT : IsTerminal T)
-    (hTa : IsAffineChart B S hS X T) (l : List (globalRing hX))
-    (M : DerivedCategory (Modules.{u, u} B S hS X hX)) (hM : QcohDerived B S hS ⟨X, hX⟩ M)
-    (hloc : ∀ a ∈ l, VanishesWhereUnit a M)
-    (horth : ((ObjectProperty.singleton (koszul hX l)).shiftClosure ℤ).rightOrthogonal M) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_of_rightOrthogonal_koszul (T : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X) (hT : IsTerminal T)
+    (hTa : Stacks.AlgebraicGeometry.Space.IsAffineChart B S hS X T) (l : List (globalRing hX))
+    (M : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (hM : Stacks.AlgebraicGeometry.Space.QcohDerived B S hS ⟨X, hX⟩ M)
+    (hloc : ∀ a ∈ l, Stacks.AlgebraicGeometry.Space.VanishesWhereUnit a M)
+    (horth : ((ObjectProperty.singleton (Stacks.AlgebraicGeometry.Space.koszul hX l)).shiftClosure ℤ).rightOrthogonal M) :
     IsZero M := by
-  refine isZero_of_hom_koszul_eq_zero T hT hTa l M hM hloc fun n y => ?_
-  let e := (shiftFunctorCompIsoId (DerivedCategory (Modules.{u, u} B S hS X hX)) n (-n)
+  refine Stacks.AlgebraicGeometry.Space.isZero_of_hom_koszul_eq_zero T hT hTa l M hM hloc fun n y => ?_
+  let e := (shiftFunctorCompIsoId (DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) n (-n)
     (add_neg_cancel n)).app M
   have h0 : (shiftFunctor _ (-n)).map y ≫ e.hom = 0 :=
-    horth _ ⟨koszul hX l, -n, Iso.refl _, (ObjectProperty.singleton_iff _ _).2 rfl⟩
-  apply (shiftFunctor (DerivedCategory (Modules.{u, u} B S hS X hX)) (-n)).map_injective
+    horth _ ⟨Stacks.AlgebraicGeometry.Space.koszul hX l, -n, Iso.refl _, (ObjectProperty.singleton_iff _ _).2 rfl⟩
+  apply (shiftFunctor (DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X hX)) (-n)).map_injective
   rw [Functor.map_zero]
   simpa using congrArg (· ≫ e.inv) h0
 

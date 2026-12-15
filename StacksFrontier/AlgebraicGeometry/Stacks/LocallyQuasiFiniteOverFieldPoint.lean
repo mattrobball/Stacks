@@ -85,18 +85,20 @@ the topologies explicitly, and the proofs make them local instances.
 * [Stacks Project, Tag 06UC](https://stacks.math.columbia.edu/tag/06UC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
   AlgebraicGeometry.Stack.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of representing presheaves of a 1-morphism of represented algebraic stacks is
 the Yoneda image of the morphism of the site underlying it.** The morphism of representing
@@ -139,9 +141,9 @@ morphisms carrying one point of `W` to `x` and to `y`, the second locally quasi-
 agree after composing with `m` because `yoneda` is faithful. This is
 `AlgebraicGeometry.eq_of_specialization_of_common_lift_over_field`. -/
 theorem eq_of_specializes_of_isLocallyQuasiFinite_pair_fieldPoint
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (U : BigFppfOver B S hS) (m : U ⟶ Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS))
-    (hm : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
+    (hm : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (s t : F ⟶ yoneda.obj U)
     (hst : s ≫ yoneda.map m = t ≫ yoneda.map m)
@@ -178,7 +180,7 @@ theorem eq_of_specializes_of_isLocallyQuasiFinite_pair_fieldPoint
     refine congrArg (BigFppfOver.toScheme B S hS).map (yoneda.map_injective ?_)
     rw [Functor.map_comp, Functor.map_comp, yoneda.map_preimage, yoneda.map_preimage,
       Category.assoc, Category.assoc, hst]
-  have _ : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
+  have _ : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map
     (yoneda.preimage (c ≫ t))) := hqm.2
   have hres := AlgebraicGeometry.eq_of_specialization_of_common_lift_over_field (k := k)
     ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (c ≫ s)))
@@ -202,11 +204,11 @@ presheaves agree after composing with the Yoneda image of `W ⟶ Spec(k)`. That 
 hypothesis of
 `AlgebraicGeometry.Stack.eq_of_specializes_of_isLocallyQuasiFinite_pair_fieldPoint`. -/
 theorem eq_of_specializes_of_isLocallyQuasiFinite_fieldPoint
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {𝒴₀ : Stack.AlgebraicStacks.{u, w} B S hS} (W : BigFppfOver B S hS)
     (q : 𝒴₀ ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (c : Stack.schemeStack.{u, w} B S hS W ⟶ 𝒴₀)
-    (hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))))
+    (hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))))
     (hcrep : Stack.IsRepresentableByAlgebraicSpaces B S hS c.hom.hom)
     (hclqf : Stack.IsLocallyQuasiFinite B S hS c.hom)
     (hX : @DiscreteTopology (Stack.points B S hS 𝒴₀.val.val 𝒴₀.val.property)
@@ -243,7 +245,7 @@ theorem eq_of_specializes_of_isLocallyQuasiFinite_fieldPoint
     (Space.locallyQuasiFiniteProperty B S hS) c.hom hcrep hclqf
     (Stack.schemeFibredCategory B S hS W) c.hom
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS c c).underlying.swap
-    (Bicategory.isTwoFibreProduct_swap hQ)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ)
     F (yoneda.obj W) hF (isAlgebraicSpace_yoneda B S hS W) eF
     (Stack.representedChart B S hS W)
   have hrc : ∀ z, Stack.representedChartPointMap B S hS W z =
@@ -316,18 +318,18 @@ reduces local quasi-finiteness to triviality of the specialization relation on `
 `c` in the sense of **Stacks 04XB**, which is the hypothesis here, and discreteness of `|𝒴₀|`,
 which is `discreteTopology_points_of_isLocallyQuasiFinite`. -/
 theorem locallyQuasiFinite_siteMap_of_isLocallyQuasiFinite_fieldPoint
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {𝒴₀ : Stack.AlgebraicStacks.{u, w} B S hS} (W : BigFppfOver B S hS)
     (q : 𝒴₀ ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (c : Stack.schemeStack.{u, w} B S hS W ⟶ 𝒴₀)
     (hq : IsLocallyQuasiFinite B S hS q) (hc : Stack.IsLocallyQuasiFinite B S hS c.hom) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) ∧
-      LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) := by
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) ∧
+      AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) := by
   classical
   have hcrep : Stack.IsRepresentableByAlgebraicSpaces B S hS c.hom.hom :=
     Stack.isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒴₀.property
       (Stack.isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS W) c.hom
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map
       (siteMap B S hS (c ≫ q))) :=
     Stack.locallyOfFiniteType_siteMap_of_isLocallyOfFiniteType B S hS (c ≫ q)
       (isLocallyOfFiniteType_comp B S hS c q
@@ -349,13 +351,13 @@ the **Stacks 04XB** notion by **Stacks 06UA**, since `c` is representable by alg
 spaces. -/
 @[stacks 06UC "at a field-valued point of a general base scheme"]
 theorem locallyQuasiFinite_of_isLocallyQuasiFinite_over_fieldPoint
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
     {𝒴₀ : Stack.AlgebraicStacks.{u, w} B S hS} (W : BigFppfOver B S hS)
     (q : 𝒴₀ ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
     (c : Stack.schemeStack.{u, w} B S hS W ⟶ 𝒴₀)
     (hq : IsLocallyQuasiFinite B S hS q) (hc : IsLocallyQuasiFinite B S hS c) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) ∧
-      LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) :=
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) ∧
+      AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map (siteMap B S hS (c ≫ q))) :=
   locallyQuasiFinite_siteMap_of_isLocallyQuasiFinite_fieldPoint B S hS k hk toBase W q c hq
     (Stack.isLocallyQuasiFinite_of_isLocallyOfFiniteType_of_discreteTopology B S hS c
       (Stack.isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒴₀.property
@@ -372,7 +374,7 @@ underlying space of its scheme (`AlgebraicGeometry.Stack.pointsHomeomorphScheme`
 Local quasi-finiteness of the chart is taken in the sense of **Stacks 04XB**, which is the shape
 in which **Stacks 06UD** supplies it. -/
 theorem discretePointsOfChartOverField :
-    ∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+    ∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
       (𝒴₀ : Stack.AlgebraicStacks.{u, w} B S hS)
       (q : 𝒴₀ ⟶ Stack.schemeStack.{u, w} B S hS (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS)))
       (W : BigFppfOver B S hS) (c : Stack.schemeStack.{u, w} B S hS W ⟶ 𝒴₀),
@@ -385,7 +387,7 @@ theorem discretePointsOfChartOverField :
   intro k _ hk toBase 𝒴₀ q W c hq hc
   let : Subsingleton ((BigFppfOver.toScheme B S hS).obj
       (Over.mk (⟨toBase⟩ : B.obj hk ⟶ B.obj hS))) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of k)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of k)))
   let := Stack.pointTopology B S hS (Stack.schemeStack.{u, w} B S hS W).val
   obtain ⟨hft, hlqf⟩ := locallyQuasiFinite_siteMap_of_isLocallyQuasiFinite_fieldPoint
     B S hS k hk toBase W q c hq hc
@@ -400,3 +402,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -61,9 +61,10 @@ is an isomorphism exactly when the counit of `g^{-1} ⊣ g_*` is.
 
 /-! ### `g_!` commutes with finite connected limits -/
 
+namespace Stacks
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe w t v₁ v₂ u₁ u₂
 
@@ -80,7 +81,7 @@ public theorem comp_counitInv_app_map_assoc.{s₁, s₂, x₁, x₂}
 category `B` equivalent to `A`. -/
 public theorem hasSpanCocone_of_equivalence.{s₁, s₂, x₁, x₂}
     {A : Type x₁} [Category.{s₁} A] {B : Type x₂} [Category.{s₂} B]
-    (e : A ≌ B) (h : HasSpanCocone A) : HasSpanCocone B := by
+    (e : A ≌ B) (h : CategoryTheory.HasSpanCocone A) : CategoryTheory.HasSpanCocone B := by
   intro x y z f g
   obtain ⟨W, a, b, hab⟩ := h (e.inverse.map f) (e.inverse.map g)
   exact ⟨e.functor.obj W, e.counitInv.app y ≫ e.functor.map a,
@@ -91,7 +92,7 @@ public theorem hasSpanCocone_of_equivalence.{s₁, s₂, x₁, x₂}
 category `B` equivalent to `A`. -/
 public theorem hasCoequalizingHom_of_equivalence.{s₁, s₂, x₁, x₂}
     {A : Type x₁} [Category.{s₁} A] {B : Type x₂} [Category.{s₂} B]
-    (e : A ≌ B) (h : HasCoequalizingHom A) : HasCoequalizingHom B := by
+    (e : A ≌ B) (h : CategoryTheory.HasCoequalizingHom A) : CategoryTheory.HasCoequalizingHom B := by
   intro x y a b
   obtain ⟨W, c, hc⟩ := h (e.inverse.map a) (e.inverse.map b)
   exact ⟨e.functor.obj W, e.counitInv.app y ≫ e.functor.map c, by
@@ -105,10 +106,10 @@ private theorem isAlmostDirected_costructuredArrow
     {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
     [HasPullbacks C] [HasEqualizers C]
     [PreservesLimitsOfShape WalkingCospan u] [PreservesLimitsOfShape WalkingParallelPair u]
-    (Y : Dᵒᵖ) : IsAlmostDirected (CostructuredArrow u.op Y) := by
-  obtain ⟨hspan, hcoeq⟩ := structuredArrow_op_span_and_parallelPair_completion u Y.unop
+    (Y : Dᵒᵖ) : CategoryTheory.Limits.IsAlmostDirected (CostructuredArrow u.op Y) := by
+  obtain ⟨hspan, hcoeq⟩ := CategoryTheory.structuredArrow_op_span_and_parallelPair_completion u Y.unop
   have e := structuredArrowOpEquivalence u Y.unop
-  exact ⟨isFiltered_component_of_cocone_and_coequaliser
+  exact ⟨CategoryTheory.isFiltered_component_of_cocone_and_coequaliser
     (hasSpanCocone_of_equivalence e hspan) (hasCoequalizingHom_of_equivalence e hcoeq)⟩
 
 set_option backward.isDefEq.respectTransparency false in
@@ -138,6 +139,7 @@ private noncomputable def lanCompEvaluationIsoColim.{s₁, s₂, s₃, x₁, x�
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- Let `u : C ⥤ D` be a continuous functor of sites such that `C` has fibre products and
 equalizers and `u` preserves them. Then `g_! = u.sheafPullback` preserves limits of every finite
@@ -151,12 +153,12 @@ public theorem preservesLimitsOfShape_sheafPullback
     [u.IsContinuous J K] [HasPullbacks C] [HasEqualizers C]
     [PreservesLimitsOfShape WalkingCospan u] [PreservesLimitsOfShape WalkingParallelPair u]
     [HasSheafify K (Type w)] [∀ Y : Dᵒᵖ, Small.{w} (CostructuredArrow u.op Y)]
-    (I : Type t) [SmallCategory I] [FinCategory I] [IsConnected I] :
+    (I : Type t) [SmallCategory I] [FinCategory I] [CategoryTheory.IsConnected I] :
     PreservesLimitsOfShape I (u.sheafPullback (Type w) J K) := by
   have : PreservesLimitsOfShape I (u.op.lan : (Cᵒᵖ ⥤ Type w) ⥤ (Dᵒᵖ ⥤ Type w)) :=
     preservesLimitsOfShape_of_evaluation _ I fun Y =>
       have := isAlmostDirected_costructuredArrow u Y
-      have := preservesLimitsOfShape_colim_of_isConnected (CostructuredArrow u.op Y) I
+      have := Limits.preservesLimitsOfShape_colim_of_isConnected (CostructuredArrow u.op Y) I
       preservesLimitsOfShape_of_natIso (lanCompEvaluationIsoColim (Type w) u.op Y).symm
   have : PreservesLimitsOfShape I
       (Functor.sheafPullbackConstruction.sheafPullback u (Type w) J K) :=
@@ -175,7 +177,7 @@ end
 
 section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v₁ v₂ w w' u₁ u₂
 
@@ -191,6 +193,7 @@ private lemma isIso_iff_isIso_hom_app.{s₁, s₂, x₁, x₂} {E : Type x₁} [
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- If `u : C ⥤ D` is cocontinuous, continuous and fully faithful, the counit
 `g^{-1}g_*F ⟶ F` of `g^{-1} ⊣ g_*` is an isomorphism; equivalently `g_*` is fully faithful. -/
@@ -249,3 +252,4 @@ end CategoryTheory.Functor
 end
 
 end
+end Stacks

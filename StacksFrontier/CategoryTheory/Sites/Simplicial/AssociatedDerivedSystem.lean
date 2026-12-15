@@ -91,9 +91,10 @@ unqualified name can resolve to the monad law, and it is a structure FIELD, so n
 * [Stacks Project, Tag 07TF](https://stacks.math.columbia.edu/tag/07TF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Sites
 
 namespace CategoryTheory.SimplicialSiteSituation
 
@@ -487,3 +488,4 @@ end Derived
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

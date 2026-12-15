@@ -36,8 +36,9 @@ of `𝒪_{Spec k}[0]` because `𝓕 ⊗ ℰᵢ` is supported at a point.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
@@ -45,12 +46,13 @@ open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 section Naturality
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **Naturality of the transform of a derived external product in both factors.** -/
 theorem boxTransformMap_naturality (𝓕 : DerivedCategory X.Modules)
@@ -74,10 +76,10 @@ end Naturality
 
 /-- The objects of a sequential Postnikov system lie in a triangulated subcategory containing
 its terms. -/
-theorem _root_.CategoryTheory.Triangulated.SequentialPostnikovSystem.prop_obj {D : Type*}
+theorem _root_.Stacks.CategoryTheory.Triangulated.SequentialPostnikovSystem.prop_obj {D : Type*}
     [Category D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ t : ℤ, (shiftFunctor D t).Additive] [Pretriangulated D] {X : ℕ → D}
-    {d : ∀ n, X (n + 1) ⟶ X n} (P : Triangulated.SequentialPostnikovSystem X d)
+    {d : ∀ n, X (n + 1) ⟶ X n} (P : CategoryTheory.Triangulated.SequentialPostnikovSystem X d)
     (S : ObjectProperty D) [S.IsTriangulated] (hS : ∀ {K L : D}, (K ≅ L) → S K → S L)
     (hX : ∀ n, S (X n)) (n : ℕ) : S (P.obj n) := by
   induction n with
@@ -91,7 +93,7 @@ theorem _root_.CategoryTheory.Triangulated.SequentialPostnikovSystem.prop_obj {D
 
 /-- **A fully faithful exact functor has no negative `Ext` between the images of heart objects**,
 read in the ambient derived category. -/
-theorem hom_shift_obj_eq_zero_of_fullyFaithful {X Y : Scheme.{u}}
+theorem hom_shift_obj_eq_zero_of_fullyFaithful {X Y : AlgebraicGeometry.Scheme.{u}}
     (F : PerfectDerivedCategory X ⥤ PerfectDerivedCategory Y) (hFF : F.FullyFaithful)
     [F.CommShift ℤ] [F.IsTriangulated] (X₁ X₂ : PerfectDerivedCategory X) (h₁ : X₁.obj.IsLE 0)
     (h₂ : X₂.obj.IsGE 0) (s : ℤ) (hs : 0 < s) (c : (F.obj X₁).obj⟦s⟧ ⟶ (F.obj X₂).obj) :
@@ -105,15 +107,15 @@ theorem hom_shift_obj_eq_zero_of_fullyFaithful {X Y : Scheme.{u}}
 
 section Comparison
 
-variable {k : Type u} [Field k] {A : Over (Spec (.of k))} (B : Over (Spec (.of k)))
-  [Smooth A.hom] [IsProper A.hom] (R : DiagonalResolution A.hom)
+variable {k : Type u} [Field k] {A : Over (AlgebraicGeometry.Spec (.of k))} (B : Over (AlgebraicGeometry.Spec (.of k)))
+  [AlgebraicGeometry.Smooth A.hom] [AlgebraicGeometry.IsProper A.hom] (R : DiagonalResolution A.hom)
   (𝓕 : A.left.Modules) (h𝓕 : IsPerfect (X := A.left.toRingedSpace)
     ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕))
 
 namespace DiagonalResolution
 
 /-- `V = Rf_*(𝓕 ⊗ ℰₙ)`, as a perfect object of `D(𝒪_{Spec k})`. -/
-def twistCoefficient (n : ℕ) : PerfectDerivedCategory (Spec (.of k)) :=
+def twistCoefficient (n : ℕ) : PerfectDerivedCategory (AlgebraicGeometry.Spec (.of k)) :=
   ⟨(dpush A.hom).obj (((derivedTensorProductFunctor A.left.toRingedSpace.sheaf).obj
       ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)).obj
       ((DerivedCategory.singleFunctor A.left.Modules 0).obj (R.left n))),
@@ -139,9 +141,9 @@ theorem isGE_twistCoefficient (n : ℕ) : (R.twistCoefficient 𝓕 h𝓕 n).obj.
 /-- For `𝓕` supported on a closed subset of an affine open, `Rf_*(𝓕 ⊗ ℰₙ)` lies in degrees
 `≤ 0`. -/
 theorem isLE_twistCoefficient (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens}
-    (hU : IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
     (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) (n : ℕ) : (R.twistCoefficient 𝓕 h𝓕 n).obj.IsLE 0 := by
-  have : IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
   have hE := isPerfect_singleFunctor_of_isFiniteLocallyFree A.left (R.left n)
     (R.left_finiteLocallyFree n)
   exact (DerivedCategory.isLE_iff _ 0).2
@@ -152,15 +154,15 @@ theorem isLE_twistCoefficient (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens
 /-- **For `𝓕` supported at a closed point of an affine open, `Rf_*(𝓕 ⊗ ℰₙ)` is a finite sum of
 copies of `𝒪_{Spec k}[0]`.** -/
 theorem exists_iso_twistCoefficient (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens}
-    (hU : IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
     (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) (n : ℕ) :
     ∃ r : ℕ, Nonempty (R.twistCoefficient 𝓕 h𝓕 n ≅
       ⨁ fun _ : Fin r => (perfectUnitSpecField (k := k))) := by
   have := R.isGE_twistCoefficient 𝓕 h𝓕 n
   have := R.isLE_twistCoefficient 𝓕 h𝓕 h𝓕qc hU hZ hZU hsupp n
-  have := isCoherent_homology_of_isPerfect' (Spec (.of k)) _ (R.twistCoefficient 𝓕 h𝓕 n).property 0
+  have := isCoherent_homology_of_isPerfect' (AlgebraicGeometry.Spec (.of k)) _ (R.twistCoefficient 𝓕 h𝓕 n).property 0
   obtain ⟨_, _⟩ := Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
-    ((DerivedCategory.homologyFunctor (Spec (.of k)).Modules 0).obj
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (.of k)).Modules 0).obj
       (R.twistCoefficient 𝓕 h𝓕 n).obj)
   exact exists_iso_biproduct_perfectUnitSpecField _
 
@@ -257,7 +259,7 @@ def imgComparisonHom (n : ℕ) :
         ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)).obj
         (AlgebraicGeometry.transformedTerm A B R F R.isPerfect_single_right n) :=
   (F.map (ObjectProperty.isoMk _ (R.origTransformIso 𝓕 h𝓕 n)).hom).hom ≫
-    (Linear.scalarBiproductIso (twistThenApply A.hom F) (applyThenTwist B.hom F)
+    (CategoryTheory.Linear.scalarBiproductIso (twistThenApply A.hom F) (applyThenTwist B.hom F)
       (twistApplyUnitIso A.hom B.hom F) (eV n)).hom.app
         (rightPerfect A R R.isPerfect_single_right n) ≫
     boxTransformMap A.hom B.hom _ _ (imageOfRight A B R F R.isPerfect_single_right n)
@@ -273,7 +275,7 @@ theorem isIso_imgComparisonHom (n : ℕ) : IsIso (R.imgComparisonHom B 𝓕 h�
     ObjectProperty.isoMk _ (R.origTransformIso 𝓕 h𝓕 n)
   have h₁ : IsIso (F.map ι₀.hom).hom :=
     Iso.isIso_hom ((ObjectProperty.ι _).mapIso (F.mapIso ι₀))
-  exact IsIso.comp_isIso' h₁ (IsIso.comp_isIso' (Iso.isIso_hom ((Linear.scalarBiproductIso
+  exact IsIso.comp_isIso' h₁ (IsIso.comp_isIso' (Iso.isIso_hom ((CategoryTheory.Linear.scalarBiproductIso
     (twistThenApply A.hom F) (applyThenTwist B.hom F) (twistApplyUnitIso A.hom B.hom F) (eV n)).app
       (rightPerfect A R R.isPerfect_single_right n))) hb)
 
@@ -285,7 +287,7 @@ def imgComparison (n : ℕ) :
         (AlgebraicGeometry.transformedTerm A B R F R.isPerfect_single_right n) :=
   @asIso _ _ _ _ _ (R.isIso_imgComparisonHom B 𝓕 h𝓕 F r eV n)
 
-omit [IsProper A.hom] [Smooth A.hom] in
+omit [AlgebraicGeometry.IsProper A.hom] [AlgebraicGeometry.Smooth A.hom] in
 /-- The pasting of the four squares behind `imgComparison_naturality`. -/
 theorem comparison_paste {C : Type*} [Category C]
     {P Q T₁ T₂ T₃ U₁ U₂ U₃ W₁ W₂ : C} (h₁ : P ⟶ Q) (i : Q ⟶ T₃) (i' : P ⟶ T₁) (Lt : T₁ ⟶ T₂)
@@ -312,7 +314,7 @@ theorem imgComparison_naturality {n : ℕ} (a : R.left (n + 1) ⟶ R.left n)
         ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)).map
         (derivedBoxMap A.hom B.hom ((DerivedCategory.singleFunctor A.left.Modules 0).map a)
           (imageOfRightMap A B R F R.isPerfect_single_right b)) := by
-  let : Linear k (Spec (.of k)).Modules := modulesLinear k (specFieldOver k)
+  let : Linear k (AlgebraicGeometry.Spec (.of k)).Modules := modulesLinear k (specFieldOver k)
   let : Linear k B.left.Modules := modulesLinear k B
   have := twistThenApply_linear A B F hF
   have := applyThenTwist_linear A B F
@@ -344,7 +346,7 @@ theorem imgComparison_naturality {n : ℕ} (a : R.left (n + 1) ⟶ R.left n)
     simp only [Functor.map_comp] at this
     exact this
   have hV := NatTrans.congr_app (twistApply_comm A B F hF (eV (n + 1)) (eV n) φa) G'
-  have hG := (Linear.scalarBiproductIso (twistThenApply A.hom F) (applyThenTwist B.hom F)
+  have hG := (CategoryTheory.Linear.scalarBiproductIso (twistThenApply A.hom F) (applyThenTwist B.hom F)
       (twistApplyUnitIso A.hom B.hom F) (eV n)).hom.naturality β
   have hT := boxTransformMap_naturality A.hom B.hom
     ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)
@@ -360,8 +362,8 @@ theorem imgComparison_kappa (n : ℕ)
       (R.left (n + 1) ⟶ R.left n) ⊗[k] (R.right (n + 1) ⟶ R.right n)) :
     letI := modulesLinear k A
     letI := modulesLinear k B
-    letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
-    letI : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+    letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
+    letI : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
     (F.map (ObjectProperty.homMk ((kernelIntegralTransform A.hom A.hom
         ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)).map
         ((transformedBoxPairing A A R (𝟭 _) R.isPerfect_single_right
@@ -376,12 +378,12 @@ theorem imgComparison_kappa (n : ℕ)
   induction t using TensorProduct.inductionOn with
   | tmul a b =>
     have e₁ := by
-      let : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
+      let : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
       exact (transformedBoxPairing A A R (𝟭 _) R.isPerfect_single_right
         (id_linear (A := A))).κ_tmul (n + 1) n a b
     have e₂ := by
       let := modulesLinear k B
-      let : Linear k (pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
+      let : Linear k (Limits.pullback A.hom B.hom).Modules := modulesLinear k (overPullback k A B)
       exact (transformedBoxPairing A B R F R.isPerfect_single_right hF).κ_tmul (n + 1) n a b
     rw [e₁, e₂]
     exact R.imgComparison_naturality B 𝓕 h𝓕 F hF r eV a b
@@ -416,7 +418,7 @@ include h𝓕 in
 /-- For `𝓕` supported on a closed subset of an affine open, the transforms `Ψ'(ℰₙ ⊠ 𝒢ₙ)` lie
 in degrees `≤ 0`. -/
 theorem isLE_origTransform (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens}
-    (hU : IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
+    (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
     (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) (n : ℕ) :
     ((kernelIntegralTransform A.hom A.hom
       ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)).obj (R.origTerm n)).IsLE 0 := by
@@ -432,7 +434,7 @@ theorem isLE_origTransform (h𝓕qc : 𝓕.IsQuasicoherent) {U : A.left.Opens}
   exact DerivedCategory.TStructure.t.isLE_of_iso (R.origTransformIso 𝓕 h𝓕 n).symm 0
 
 /-- **The Postnikov system `Ψ'(M₀), Ψ'(M₁), …`**, read in `D_perf(𝒪_X)`. -/
-def origLift : Triangulated.SequentialPostnikovSystem (fun n => R.origTransformPerfect 𝓕 h𝓕 n)
+def origLift : CategoryTheory.Triangulated.SequentialPostnikovSystem (fun n => R.origTransformPerfect 𝓕 h𝓕 n)
     (fun n => ObjectProperty.homMk ((kernelIntegralTransform A.hom A.hom
       ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)).map (R.origDiff n))) :=
   (R.origPostnikov.map (kernelIntegralTransform A.hom A.hom
@@ -451,12 +453,12 @@ uniqueness of Postnikov systems ([Stacks, Tag 0D83]) applied to the images of th
 systems, whose terms are identified by `imgComparison`, compatibly with the differentials, and
 have no negative `Ext` because `F` is fully faithful. -/
 theorem nonempty_sequence_iso (hFF : F.FullyFaithful) (h𝓕qc : 𝓕.IsQuasicoherent)
-    {U : A.left.Opens} (hU : IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
+    {U : A.left.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {Z : Set A.left} (hZ : IsClosed Z) (hZU : Z ⊆ U)
     (hsupp : SheafOfModules.supp 𝓕 ⊆ Z) :
     Nonempty ((R.origLift 𝓕 h𝓕).sequence ⋙ (F ⋙ ObjectProperty.ι _) ≅
       (R.imgPostnikov B F hF hFF).sequence ⋙ kernelIntegralTransform A.hom B.hom
         ((DerivedCategory.singleFunctor A.left.Modules 0).obj 𝓕)) := by
-  refine Triangulated.SequentialPostnikovSystem.nonempty_sequence_comp_iso _ _ _ _
+  refine CategoryTheory.Triangulated.SequentialPostnikovSystem.nonempty_sequence_comp_iso _ _ _ _
     (fun n => R.imgComparison B 𝓕 h𝓕 F r eV n) (fun n => ?_) (fun i j t ht c => ?_)
   · exact R.imgComparison_kappa B 𝓕 h𝓕 F hF r eV n (resolutionTensor A R n)
   · have h₀ := hom_shift_obj_eq_zero_of_fullyFaithful F hFF (R.origTransformPerfect 𝓕 h𝓕 i)
@@ -469,3 +471,4 @@ end DiagonalResolution
 end Comparison
 
 end AlgebraicGeometry
+end Stacks

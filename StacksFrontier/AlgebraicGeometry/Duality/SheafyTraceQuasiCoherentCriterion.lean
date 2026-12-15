@@ -216,18 +216,18 @@ in `D_QCoh(𝒪_Y)`, and the quasi-coherence criterion applies. No hypothesis on
 quasi-coherence of its cohomology is needed. -/
 theorem isIso_sheafyTrace_of_isPerfect
     (h0A6HX : ∀ (M N : DerivedCategory X.Modules),
-      RingedSpace.IsPerfect (X := X.toRingedSpace) M →
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) M →
       DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf) N →
       DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent X.ringCatSheaf)
         (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op M)).obj N))
     (h0A6HY : ∀ (M N : DerivedCategory Y.Modules),
-      RingedSpace.IsPerfect (X := Y.toRingedSpace) M →
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := Y.toRingedSpace) M →
       DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent Y.ringCatSheaf) N →
       DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent Y.ringCatSheaf)
         (((Stacks.SheafOfModules.derivedSheafHom Y.sheaf).obj (op M)).obj N))
     (h0A9Q : IsIso (DQY.map (sheafyTrace f DX DY hpush adj L K))) :
-    RingedSpace.IsPerfect (X := X.toRingedSpace) L.obj →
-    RingedSpace.IsPerfect (X := Y.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) L.obj →
+    AlgebraicGeometry.RingedSpace.IsPerfect (X := Y.toRingedSpace)
       ((quasiCoherentDerivedPushforward f hpush).obj L).obj →
     IsIso (sheafyTrace f DX DY hpush adj L K) := fun hL hRL =>
   isIso_sheafyTrace_of_derivedCategoryB f DX DY hpush adj adjY L K
@@ -252,8 +252,8 @@ theorem isIso_sheafyTrace_of_isPseudoCoherent
       DerivedCategoryB.IsBoundedBelow (a.obj K).obj)
     (h0A9Q : IsIso (DQY.map (sheafyTrace f DX DY hpush adj L K))) :
     DerivedCategoryB.IsBoundedBelow K.obj →
-    RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.obj →
-    RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.obj →
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
       ((quasiCoherentDerivedPushforward f hpush).obj L).obj →
     IsIso (sheafyTrace f DX DY hpush adj L K) := fun hK hL hRL =>
   isIso_sheafyTrace_of_derivedCategoryB f DX DY hpush adj adjY L K

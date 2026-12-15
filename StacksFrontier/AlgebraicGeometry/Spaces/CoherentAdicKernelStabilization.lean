@@ -23,15 +23,17 @@ stabilize: for each level `m` there is a constant `c` beyond which the image in 
 * [Stacks Project, Tag 00IN](https://stacks.math.columbia.edu/tag/00IN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -52,7 +54,7 @@ def chartCompletedLevel (E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF) {V : Smal
 /-- The projection of the completed module onto the sections at a level is surjective. -/
 theorem surjective_chartCompletedLevel
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V))
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hM : IsAdicComplete (chartSectionIdeal B S hS F hF 𝓘 V)
       (chartSectionsLimit B S hS F hF E V)) (n : ℕ) :
     Function.Surjective (chartCompletedLevel B S hS F hF 𝓘 E hM n) :=
@@ -175,3 +177,4 @@ theorem exists_chartSectionsKernelImage_eventuallyConstant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

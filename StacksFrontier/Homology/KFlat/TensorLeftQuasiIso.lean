@@ -32,14 +32,16 @@ and the `k`-th is obtained from it by tensoring with `Ω^k_{A/R}`.
 * [Stacks Project, Tag 0FUM](https://stacks.math.columbia.edu/tag/0FUM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory HomologicalComplex
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open TotalTensorComplex.SingleTensor
 
 universe u
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-- **Tensoring a quasi-isomorphism of K-flat complexes with a module gives a
 quasi-isomorphism.** -/
@@ -68,3 +70,4 @@ theorem quasiIso_tensorLeft_map_of_flat {R : Type u} [CommRing R] (N : ModuleCat
 end CochainComplex.KFlat
 
 end
+end Stacks

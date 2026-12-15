@@ -68,9 +68,10 @@ roles of the two rings. Only the source ring of the maps needs to be versal, as 
 * [Stacks Project, Tag 0DR1](https://stacks.math.columbia.edu/tag/0DR1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation
 
@@ -140,9 +141,9 @@ end ArrowBase
 
 section Pointing
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
-  {F : Type v} [Category.{w} F] {p : F ⥤ BigFppfOver B S hS}
+  {F : Type v} [Category.{w} F] {p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS}
   {x₀ : F} {hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ =
     Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   {hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
@@ -196,15 +197,15 @@ the inclusions of the infinitesimal thickenings `Spec (A / m_A ^ (n + 1)) ⟶ Sp
 private theorem spec_map_truncation_comp_adicThickeningι {A A' : CompleteLocalAlgCat.{u, u, u} Λ k}
     (f : A' ⟶ A) (n : ℕ) :
     Spec.map (CommRingCat.ofHom ((AdicTruncation.functor n).map f).hom.toRingHom) ≫
-        adicThickeningι A' (maximalIdeal A') n =
-      adicThickeningι A (maximalIdeal A) n ≫ Spec.map (CommRingCat.ofHom f.hom.toRingHom) := by
+        AlgebraicGeometry.adicThickeningι A' (maximalIdeal A') n =
+      AlgebraicGeometry.adicThickeningι A (maximalIdeal A) n ≫ Spec.map (CommRingCat.ofHom f.hom.toRingHom) := by
   have e₁ := Spec.map_comp
     (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A' ^ (n + 1))) :
       CommRingCat.of A' ⟶ CommRingCat.of ((AdicTruncation.functor n).obj A'))
     (CommRingCat.ofHom ((AdicTruncation.functor n).map f).hom.toRingHom)
   have e₂ := Spec.map_comp (CommRingCat.ofHom f.hom.toRingHom)
     (CommRingCat.ofHom (Ideal.Quotient.mk (maximalIdeal A ^ (n + 1))))
-  rw [adicThickeningι, adicThickeningι]
+  rw [AlgebraicGeometry.adicThickeningι, AlgebraicGeometry.adicThickeningι]
   refine e₁.symm.trans (Eq.trans ?_ e₂)
   congr 1
 
@@ -221,7 +222,7 @@ private theorem spec_map_comp_algebraMap_comp {A A' : CompleteLocalAlgCat.{u, u,
 
 /-- Over a category fibred in groupoids, the arrows `ζ_n ⟶ y` of a realization are
 monomorphisms. -/
-private theorem FormalObject.Realization.mono_r (hp : p.IsFiberedInGroupoids)
+private theorem FormalObject.Realization.mono_r (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {ζ : FormalObject B S hS p} {hA : B.Contains (Spec (.of ζ.base.R))} {y : F}
     {hy : p.obj y = baseOver B S hS ζ.base hA} (R : ζ.Realization hA y hy) (n : ℕ) :
     Mono (R.r n) := by
@@ -239,7 +240,7 @@ private theorem FormalObject.Realization.mono_r (hp : p.IsFiberedInGroupoids)
 /-- A morphism `m : y ⟶ y'` of realizing objects lying over `Spec f` lifts, level by level, to
 arrows `ζ_n ⟶ ζ'_n` lying over the maps of the infinitesimal thickenings induced by `f` and
 compatible with `m` through the arrows of the realizations. -/
-private theorem exists_lift_of_realization_hom (hp : p.IsFiberedInGroupoids)
+private theorem exists_lift_of_realization_hom (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {ξ ξ' : Deformation.FormalObject
       (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection}
     {hA : B.Contains (Spec (.of (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite
@@ -253,7 +254,7 @@ private theorem exists_lift_of_realization_hom (hp : p.IsFiberedInGroupoids)
     (R : (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite ξ).Realization hA y hy)
     (R' : (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite ξ').Realization hA' y' hy')
     (f : ξ'.base ⟶ ξ.base) (m : y ⟶ y')
-    (hm : (BigFppfOver.toScheme B S hS).map (eqToHom hy.symm ≫ p.map m ≫ eqToHom hy') =
+    (hm : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hy.symm ≫ p.map m ≫ eqToHom hy') =
       Spec.map (CommRingCat.ofHom f.hom.toRingHom)) :
     ∃ ψ : ∀ n, (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite ξ).level n ⟶
         (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite ξ').level n,
@@ -273,9 +274,9 @@ private theorem exists_lift_of_realization_hom (hp : p.IsFiberedInGroupoids)
       (Spec.map (CommRingCat.ofHom ((AdicTruncation.functor n).map f).hom.toRingHom))) (by
         apply ObjectProperty.hom_ext
         change Spec.map (CommRingCat.ofHom ((AdicTruncation.functor n).map f).hom.toRingHom) ≫
-            adicThickeningι ξ'.base (maximalIdeal ξ'.base) n ≫
+            AlgebraicGeometry.adicThickeningι ξ'.base (maximalIdeal ξ'.base) n ≫
               Spec.map (CommRingCat.ofHom (algebraMap Λ ξ'.base)) ≫ iΛ =
-          adicThickeningι ξ.base (maximalIdeal ξ.base) n ≫
+          AlgebraicGeometry.adicThickeningι ξ.base (maximalIdeal ξ.base) n ≫
             Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base)) ≫ iΛ
         exact (Category.assoc _ _ _).symm.trans
           ((congrArg (· ≫ _) (spec_map_truncation_comp_adicThickeningι f n)).trans
@@ -285,7 +286,7 @@ private theorem exists_lift_of_realization_hom (hp : p.IsFiberedInGroupoids)
       restrictionToBase B S hS ζ.base hA ζ.contains n ≫
         (eqToHom hy.symm ≫ p.map m ≫ eqToHom hy') := by
     intro n
-    apply (BigFppfOver.toScheme B S hS).map_injective
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, Functor.map_comp, restrictionToBase_toScheme,
       restrictionToBase_toScheme, hm]
     exact spec_map_truncation_comp_adicThickeningι f n
@@ -319,7 +320,7 @@ private theorem exists_lift_of_realization_hom (hp : p.IsFiberedInGroupoids)
 /-- Arrows `ζ_n ⟶ ζ'_n` between the levels of realized formal objects, compatible with the arrows
 out of `x₀`, lying over the maps of the thickenings induced by `f` and compatible with a morphism
 `m` of the realizing objects, form a morphism of formal objects `ξ' ⟶ ξ` with base map `f`. -/
-private theorem exists_hom_of_lifts (hp : p.IsFiberedInGroupoids)
+private theorem exists_hom_of_lifts (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {ξ ξ' : Deformation.FormalObject
       (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection}
     {hA : B.Contains (Spec (.of (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite
@@ -399,7 +400,7 @@ objects of the predeformation category.** Let `y`, `y'` realize formal objects `
 `𝓕_{𝒳,k,x₀}` and let `f : A' ⟶ A` be a map of their complete local bases. A morphism `m : y ⟶ y'`
 lying over `Spec f` and compatible with the arrows out of `x₀` restricts to a morphism of formal
 objects `ξ' ⟶ ξ` of the predeformation category with base map `f`: an isomorphism `f_*ξ' ≅ ξ`. -/
-theorem exists_hom_of_realization_hom (hp : p.IsFiberedInGroupoids)
+theorem exists_hom_of_realization_hom (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     {ξ ξ' : Deformation.FormalObject
       (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection}
     {hA : B.Contains (Spec (.of (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite
@@ -413,7 +414,7 @@ theorem exists_hom_of_realization_hom (hp : p.IsFiberedInGroupoids)
     (R : (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite ξ).Realization hA y hy)
     (R' : (FormalObject.ofPredeformation B S hS iΛ p x₀ hx₀ hfinite ξ').Realization hA' y' hy')
     (f : ξ'.base ⟶ ξ.base) (m : y ⟶ y')
-    (hm : (BigFppfOver.toScheme B S hS).map (eqToHom hy.symm ≫ p.map m ≫ eqToHom hy') =
+    (hm : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (eqToHom hy.symm ≫ p.map m ≫ eqToHom hy') =
       Spec.map (CommRingCat.ofHom f.hom.toRingHom))
     (hpt : realizationPointArrow R ≫ m = realizationPointArrow R') :
     ∃ a : ξ' ⟶ ξ, a.base = f := by
@@ -596,3 +597,4 @@ theorem formallyHomotopic_of_realization_compatible
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

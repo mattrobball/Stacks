@@ -21,6 +21,7 @@ multiplication is induced by tensor product.
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 074K "part i" IsBrauerEquivalent
 
 universe w u v
@@ -28,7 +29,7 @@ universe w u v
 variable {k : Type u} {A B : Type v} [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A]
   [Ring B] [Algebra k B] [FiniteDimensional k B]
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 section mul_inv
 
@@ -232,3 +233,4 @@ lemma map_mk (L : Type*) [Field L] [Algebra k L] (h : ∀ (A B : CSA k),
     BrauerGroup.map L h (BrauerGroup.mk k A) = BrauerGroup.mk L (L ⊗[k] A) := rfl
 
 end BrauerGroup
+end Stacks

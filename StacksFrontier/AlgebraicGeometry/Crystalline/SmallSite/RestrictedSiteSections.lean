@@ -75,6 +75,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -87,7 +88,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u
 
@@ -126,7 +127,7 @@ theorem exactFunctor_smallExtendAbelianRestriction :
     exactFunctor (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
       (Sheaf (smallTopology (restrict S W V hVW)) AddCommGrpCat.{u + 1})
       (smallExtendAbelianRestriction S W V hVW) :=
-  Functor.exactFunctor_sheafPushforwardContinuous_of_isCocontinuous _ _
+  CategoryTheory.Functor.exactFunctor_sheafPushforwardContinuous_of_isCocontinuous _ _
     (smallChangeBase (restrict S W V hVW) S (restrictSι S W V hVW) (restrictXι S W V hVW)
       (restrict_changeBase_condition' S W V hVW))
 
@@ -251,7 +252,7 @@ def zariskiDirectImageSectionsIsoLim :
       ((evaluation (S.X.Opens)ᵒᵖ AddCommGrpCat.{u + 1}).obj (op V)) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
-      (Functor.ranObjNatIsoLimit AddCommGrpCat.{u + 1} (forgetToOpens S).op (op V))
+      (CategoryTheory.Functor.ranObjNatIsoLimit AddCommGrpCat.{u + 1} (forgetToOpens S).op (op V))
 
 /-- **The limit over the objects of `Cris(X/S)` lying in `V` is the limit over
 `Cris(V/S|_W)`.**  The index functor `smallExtendStructuredArrow` is an equivalence, hence
@@ -313,11 +314,11 @@ theorem isZero_rightDerived_zariskiDirectImageSections_of_isZero
       IsZero (((smallExtendAbelianRestriction S W V hVW).rightDerived n).obj G) :=
     (Stacks.RightDerivedComp.rightAcyclic_iff_acyclic
       (smallExtendAbelianRestriction S W V hVW) G).1
-      (Functor.rightAcyclic_of_exact (smallExtendAbelianRestriction S W V hVW) G)
+      (CategoryTheory.Functor.rightAcyclic_of_exact (smallExtendAbelianRestriction S W V hVW) G)
   refine IsZero.of_iso (IsZero.of_iso h
     (Stacks.RightDerivedComp.objIso (smallExtendAbelianRestriction S W V hVW)
       (injectiveResolution G) hA (globalSections (restrict S W V hVW)) p)) ?_
-  exact (Functor.rightDerivedIsoOfNatIso (zariskiDirectImageSectionsIso S W V hVW) p).app G
+  exact (CategoryTheory.Functor.rightDerivedIsoOfNatIso (zariskiDirectImageSectionsIso S W V hVW) p).app G
 
 end SmallSite
 
@@ -326,3 +327,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

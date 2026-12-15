@@ -73,12 +73,12 @@ theorem smul_resCompleted (Y : FiniteTypeContinuousModule.{0, w, w} Λ Q)
     (a : CompletedGroupAlgebra (ULift.{w} Λ) G) (y : Y.obj.obj.obj.V) :
     (show (resCompleted (ContinuousMonoidHom.id Q)).obj Y from
         (a • (show (resCompleted π).obj Y from y))) =
-      map (π : G →* Q) π.continuous a •
+      GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous a •
         (show (resCompleted (ContinuousMonoidHom.id Q)).obj Y from y) := by
-  have h5 : map ((ContinuousMonoidHom.id Q : Q →ₜ* Q) : Q →* Q)
-      (ContinuousMonoidHom.id Q).continuous (map (π : G →* Q) π.continuous a) =
-      map (π : G →* Q) π.continuous a :=
-    (map_congr _ continuous_id rfl _).trans (map_id _)
+  have h5 : GroupHomology.CompletedGroupAlgebra.map ((ContinuousMonoidHom.id Q : Q →ₜ* Q) : Q →* Q)
+      (ContinuousMonoidHom.id Q).continuous (GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous a) =
+      GroupHomology.CompletedGroupAlgebra.map (π : G →* Q) π.continuous a :=
+    (GroupHomology.CompletedGroupAlgebra.map_congr _ continuous_id rfl _).trans (GroupHomology.CompletedGroupAlgebra.map_id _)
   exact (finiteTypeCompletedAction_res π Y a y).trans
     ((congrArg (fun b => finiteTypeCompletedAction Y b y) h5.symm).trans
       (finiteTypeCompletedAction_res (ContinuousMonoidHom.id Q) Y _ y).symm)
@@ -219,22 +219,22 @@ variable [Finite R] [CompactSpace G]
 `Λ[[G/U]]` lies in its `I²` exactly when the image of `y` in `Λ[G/U]` lies in `I_U²`. -/
 theorem map_quotientMk_mem_augmentationIdealSq_iff (U : OpenNormalSubgroup G)
     (y : CompletedGroupAlgebra R G) :
-    map (quotientMk U : G →* G ⧸ (U : Subgroup G)) (quotientMk U).continuous y ∈
+    GroupHomology.CompletedGroupAlgebra.map (quotientMk U : G →* G ⧸ (U : Subgroup G)) (quotientMk U).continuous y ∈
         augmentationIdealSq R (G ⧸ (U : Subgroup G)) ↔
-      eval U y ∈ finiteAugmentationIdealSq R (G ⧸ (U : Subgroup G)) := by
+      GroupHomology.CompletedGroupAlgebra.eval U y ∈ finiteAugmentationIdealSq R (G ⧸ (U : Subgroup G)) := by
   have hU : ∀ g ∈ U, (quotientMk U : G →* G ⧸ (U : Subgroup G)) g ∈
       botOpenNormalSubgroup (G ⧸ (U : Subgroup G)) :=
     fun g hg => Subgroup.mem_bot.2 ((QuotientGroup.eq_one_iff g).2 hg)
   constructor
   · intro hy
     have h1 := eval_mem_finiteAugmentationIdealSq (botOpenNormalSubgroup _) hy
-    have e := eval_map (Λ := R) (quotientMk U : G →* G ⧸ (U : Subgroup G))
+    have e := GroupHomology.CompletedGroupAlgebra.eval_map (Λ := R) (quotientMk U : G →* G ⧸ (U : Subgroup G))
       (quotientMk U).continuous hU y
-    have h2 : quotientMapAlgebra (quotientMk U : G →* G ⧸ (U : Subgroup G)) hU (eval U y) ∈
+    have h2 : quotientMapAlgebra (quotientMk U : G →* G ⧸ (U : Subgroup G)) hU (GroupHomology.CompletedGroupAlgebra.eval U y) ∈
         finiteAugmentationIdealSq R _ := by
       rw [← e]
       exact h1
-    rw [← mapDomainRingHom_quotientMapAlgebra_quotientMk U hU (eval U y)]
+    rw [← mapDomainRingHom_quotientMapAlgebra_quotientMk U hU (GroupHomology.CompletedGroupAlgebra.eval U y)]
     exact map_mem_sq_ker _ (fun z => finiteAugmentation_mapDomainRingHom _ z) h2
   · intro hy
     refine (mem_augmentationIdealSq_iff_forall_eval_mem (ι := G ⧸ (U : Subgroup G)) (g := id)
@@ -250,10 +250,10 @@ theorem map_quotientMk_mem_augmentationIdealSq_iff (U : OpenNormalSubgroup G)
         change (quotientMk U : G →* G ⧸ (U : Subgroup G)) g ∈ V
         rw [h1]
         exact one_mem V
-      have e := eval_map (Λ := R) (quotientMk U : G →* G ⧸ (U : Subgroup G))
+      have e := GroupHomology.CompletedGroupAlgebra.eval_map (Λ := R) (quotientMk U : G →* G ⧸ (U : Subgroup G))
         (quotientMk U).continuous hV y
       have h2 : quotientMapAlgebra (quotientMk U : G →* G ⧸ (U : Subgroup G)) hV
-          (eval (comapSubgroup (quotientMk U : G →* G ⧸ (U : Subgroup G))
+          (GroupHomology.CompletedGroupAlgebra.eval (comapSubgroup (quotientMk U : G →* G ⧸ (U : Subgroup G))
             (quotientMk U).continuous V) y) ∈ finiteAugmentationIdealSq R _ := by
         rw [← quotientAlgebraMap_eval hUV]
         exact map_mem_sq_ker _ (fun z => finiteAugmentation_mapDomainRingHom _ z)
@@ -265,15 +265,15 @@ omit [Finite R] in
 /-- `Λ[[G]] → Λ[[G/U]]` is surjective. -/
 theorem exists_map_quotientMk_eq (U : OpenNormalSubgroup G)
     (z : CompletedGroupAlgebra R (G ⧸ (U : Subgroup G))) :
-    ∃ y, map (quotientMk U : G →* G ⧸ (U : Subgroup G)) (quotientMk U).continuous y = z := by
+    ∃ y, GroupHomology.CompletedGroupAlgebra.map (quotientMk U : G →* G ⧸ (U : Subgroup G)) (quotientMk U).continuous y = z := by
   classical
   let := Fintype.ofFinite (G ⧸ (U : Subgroup G))
-  refine ⟨∑ q : G ⧸ (U : Subgroup G), const (coeffAt z q) * of q.out, ?_⟩
+  refine ⟨∑ q : G ⧸ (U : Subgroup G), const (coeffAt z q) * GroupHomology.CompletedGroupAlgebra.of q.out, ?_⟩
   rw [map_sum]
   conv_rhs => rw [eq_sum_const_mul_of z]
   exact Finset.sum_congr rfl fun q _ => (map_mul _ _ _).trans
     (congrArg₂ (· * ·) (CompletedGroupAlgebra.map_const _ _ _)
-      ((CompletedGroupAlgebra.map_of _ _ _).trans (congrArg of (QuotientGroup.out_eq' q))))
+      ((CompletedGroupAlgebra.map_of _ _ _).trans (congrArg GroupHomology.CompletedGroupAlgebra.of (QuotientGroup.out_eq' q))))
 
 end Squares
 
@@ -283,16 +283,16 @@ variable {R S : Type*} [Ring R] [Ring S] {G : Type*} [Group G] [TopologicalSpace
 
 /-- **Change of coefficients** `R[[G]] → S[[G]]` along a ring map `φ : R → S`, levelwise. -/
 def mapCoeff (φ : R →+* S) : CompletedGroupAlgebra R G →+* CompletedGroupAlgebra S G :=
-  (RingHom.pi fun U => (MonoidAlgebra.mapRingHom _ φ).comp (eval U)).codRestrict _
+  (RingHom.pi fun U => (MonoidAlgebra.mapRingHom _ φ).comp (GroupHomology.CompletedGroupAlgebra.eval U)).codRestrict _
     fun x U V h => by
-      change quotientAlgebraMap S h (MonoidAlgebra.mapRingHom _ φ (eval U x)) =
-        MonoidAlgebra.mapRingHom _ φ (eval V x)
+      change quotientAlgebraMap S h (MonoidAlgebra.mapRingHom _ φ (GroupHomology.CompletedGroupAlgebra.eval U x)) =
+        MonoidAlgebra.mapRingHom _ φ (GroupHomology.CompletedGroupAlgebra.eval V x)
       rw [← quotientAlgebraMap_eval h x]
-      exact DFunLike.congr_fun (MonoidAlgebra.mapRingHom_comp_mapDomainRingHom φ _).symm (eval U x)
+      exact DFunLike.congr_fun (MonoidAlgebra.mapRingHom_comp_mapDomainRingHom φ _).symm (GroupHomology.CompletedGroupAlgebra.eval U x)
 
 /-- The components of `mapCoeff φ x` are the images of those of `x`. -/
 theorem eval_mapCoeff (φ : R →+* S) (U : OpenNormalSubgroup G) (x : CompletedGroupAlgebra R G) :
-    eval U (mapCoeff φ x) = MonoidAlgebra.mapRingHom _ φ (eval U x) :=
+    GroupHomology.CompletedGroupAlgebra.eval U (mapCoeff φ x) = MonoidAlgebra.mapRingHom _ φ (GroupHomology.CompletedGroupAlgebra.eval U x) :=
   rfl
 
 omit [TopologicalSpace G] in
@@ -319,7 +319,7 @@ theorem map_mem_sq_ker_of_map_mem_ker {T T' : Type*} [Ring T] [Ring T'] {ε : R 
 /-- Change of coefficients twice along mutually inverse maps is the identity. -/
 theorem mapCoeff_mapCoeff (φ : R →+* S) (ψ : S →+* R) (h : ∀ a, ψ (φ a) = a)
     (x : CompletedGroupAlgebra R G) : mapCoeff ψ (mapCoeff φ x) = x := by
-  refine ext fun U => ?_
+  refine GroupHomology.CompletedGroupAlgebra.ext fun U => ?_
   have hc : ψ.comp φ = RingHom.id R := RingHom.ext h
   rw [eval_mapCoeff, eval_mapCoeff, ← RingHom.comp_apply, ← MonoidAlgebra.mapRingHom_comp, hc,
     MonoidAlgebra.mapRingHom_id, RingHom.id_apply]
@@ -447,7 +447,7 @@ theorem augmentationIdealMap_quotientMap_augmentationIdealMap {U V : OpenNormalS
     (h : V ≤ U) (x : augmentationIdealModule (ULift.{w} Λ) G) :
     augmentationIdealMap (quotientMap h) (augmentationIdealMap (quotientMk V) x) =
       augmentationIdealMap (quotientMk U) x :=
-  Subtype.ext ((map_map _ _ _ _ _).trans (map_congr _ _ (MonoidHom.ext fun _ => rfl) _))
+  Subtype.ext ((GroupHomology.CompletedGroupAlgebra.map_map _ _ _ _ _).trans (GroupHomology.CompletedGroupAlgebra.map_congr _ _ (MonoidHom.ext fun _ => rfl) _))
 
 /-- **The transition maps of the completed `Tor` diagram are `I_V/I_V² → I_U/I_U²`.** -/
 theorem torDiagram_map_torOneLevelMk {V U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G)}
@@ -522,7 +522,7 @@ theorem torOneLeg_torOneTrivialMk_eq_zero_iff
     (U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G))
     (x : augmentationIdealModule (ULift.{w} Λ) G) :
     (torOneLeg U).hom (torOneTrivialMk x) = 0 ↔
-      eval U.val (x : CompletedGroupAlgebra (ULift.{w} Λ) G) ∈
+      GroupHomology.CompletedGroupAlgebra.eval U.val (x : CompletedGroupAlgebra (ULift.{w} Λ) G) ∈
         finiteAugmentationIdealSq (ULift.{w} Λ) (G ⧸ (U.val : Subgroup G)) := by
   rw [torOneLeg_torOneTrivialMk]
   exact (torOneMk_eq_zero_iff _ _ _ _).trans (map_quotientMk_mem_augmentationIdealSq_iff U.val _)
@@ -566,8 +566,8 @@ theorem torOneLimitMap_surjective : Function.Surjective (torOneLimitMap Λ G).ho
   choose y hy using hrep
   have hcompat : ∀ ⦃U V : OpenNormalSubgroup G⦄ (h : U ≤ V),
       quotientAlgebraMap (ULift.{w} Λ) h
-          (eval U (y (trivialSubgroupOf U) : CompletedGroupAlgebra (ULift.{w} Λ) G)) -
-        eval V (y (trivialSubgroupOf V) : CompletedGroupAlgebra (ULift.{w} Λ) G) ∈
+          (GroupHomology.CompletedGroupAlgebra.eval U (y (trivialSubgroupOf U) : CompletedGroupAlgebra (ULift.{w} Λ) G)) -
+        GroupHomology.CompletedGroupAlgebra.eval V (y (trivialSubgroupOf V) : CompletedGroupAlgebra (ULift.{w} Λ) G) ∈
           finiteAugmentationIdealSq (ULift.{w} Λ) (G ⧸ (V : Subgroup G)) := by
     intro U V h
     have e1 := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom
@@ -587,7 +587,7 @@ theorem torOneLimitMap_surjective : Function.Surjective (torOneLimitMap Λ G).ho
     rw [quotientAlgebraMap_eval h, ← map_sub]
     exact e5
   obtain ⟨x, hx0, hx⟩ := exists_mem_ker_augmentation_eval_sub_mem
-    (fun U => eval U (y (trivialSubgroupOf U) : CompletedGroupAlgebra (ULift.{w} Λ) G))
+    (fun U => GroupHomology.CompletedGroupAlgebra.eval U (y (trivialSubgroupOf U) : CompletedGroupAlgebra (ULift.{w} Λ) G))
     (fun U => (augmentation_eq U _).symm.trans (y (trivialSubgroupOf U)).property) hcompat
   refine ⟨torOneTrivialMk ⟨x, hx0⟩, Concrete.limit_ext _ _ _ fun U => ?_⟩
   refine (torOneLimitMap_π U _).trans ((sub_eq_zero.1 ?_).trans (hy U))

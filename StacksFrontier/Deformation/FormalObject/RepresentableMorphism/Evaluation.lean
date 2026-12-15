@@ -37,9 +37,10 @@ cofibered set is the category of elements.
 * [Stacks Project, Tag 06SK](https://stacks.math.columbia.edu/tag/06SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w uF vF
 
@@ -443,7 +444,7 @@ public theorem cofibered_exists_strong_lift
     {X : G} {R S : CompleteLocalAlgCat.{u, v, w} Λ k}
     (hX : p.obj X = R) (f : R ⟶ S) :
     ∃ (Y : G) (g : X ⟶ Y), p.IsStronglyCocartesian f g := by
-  let : p.op.IsFiberedInGroupoids := hp
+  let : (CategoryTheory.Functor.IsFiberedInGroupoids p.op) := hp
   obtain ⟨Y, g, hg⟩ := hp.exists_lift f.op (Opposite.op X) (congrArg Opposite.op hX)
   let Y' := Opposite.unop Y
   let g' := Quiver.Hom.unop g
@@ -656,3 +657,4 @@ public noncomputable def evaluationEquivalence
 
 end Deformation
 end
+end Stacks

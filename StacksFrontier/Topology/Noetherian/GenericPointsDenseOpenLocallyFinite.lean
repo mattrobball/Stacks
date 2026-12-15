@@ -26,6 +26,7 @@ collection of irreducible components relaxed to local finiteness.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 namespace TopologicalSpace
@@ -69,3 +70,4 @@ theorem mem_of_mem_genericPoints_of_dense_of_locallyFinite {T : Type*} [Topologi
   exact hne (Set.Subset.antisymm (hxc.2 C.property.1 hle) hle)
 
 end TopologicalSpace
+end Stacks

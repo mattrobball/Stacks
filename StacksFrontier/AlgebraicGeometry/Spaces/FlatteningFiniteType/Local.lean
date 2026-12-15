@@ -30,15 +30,17 @@ Two local tools for the proof of Stacks 087E by the induction principle of Stack
 * [Stacks Project, Tag 041W](https://stacks.math.columbia.edu/tag/041W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -126,17 +128,18 @@ theorem exists_isPullback_strictTransformSpaceToBlowUp_of_isEtale
   have hcan : IsPullback can.hom (pullback.snd w.hom v'.hom) (pullback.snd f.hom b.hom) m.hom :=
     IsPullback.of_right houter hcanB' (IsPullback.of_hasPullback f.hom b.hom)
   -- the strict transform of the chart is the preimage of the strict transform
-  have key : ∀ T : Subfunctor (pullback w.hom v'.hom), T =
+  have key : ∀ T : Subfunctor (Limits.pullback w.hom v'.hom), T =
       (strictTransformSubfunctor B S hS f b (preimageClosedSubspace b Z).val).preimage can.hom →
       ∃ a : T.toFunctor ⟶ (strictTransformSubfunctor B S hS f b (Z.val.preimage b.hom)).toFunctor,
         IsPullback a (T.ι ≫ pullback.snd w.hom v'.hom)
           ((strictTransformSubfunctor B S hS f b (Z.val.preimage b.hom)).ι ≫
             pullback.snd f.hom b.hom) m.hom := by
     rintro T rfl
-    exact ⟨_, (Subfunctor.isPullback_preimage can.hom _).paste_vert hcan⟩
+    exact ⟨_, (CategoryTheory.Subfunctor.isPullback_preimage can.hom _).paste_vert hcan⟩
   obtain ⟨a, ha⟩ := key _ hpre
   exact ⟨a, sqm, ha⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

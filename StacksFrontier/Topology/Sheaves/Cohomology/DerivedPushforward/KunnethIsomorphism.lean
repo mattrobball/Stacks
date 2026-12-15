@@ -88,7 +88,7 @@ to `p ≫ a`, which is the source's situation and removes the transport along `h
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedProjectionFormula

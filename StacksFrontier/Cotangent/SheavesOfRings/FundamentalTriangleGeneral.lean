@@ -38,6 +38,7 @@ extensions of scalars. The product `B × D` is written `prodObj J B D` in the co
 * [Stacks Project, Tag 08SY](https://stacks.math.columbia.edu/tag/08SY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -48,9 +49,10 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w t
 
@@ -625,13 +627,14 @@ theorem exists_distTriang_towerCotangent
       (Φ.obj (DerivedCategory.Q.obj (baseChangedCotangentComplex.{u, v, w} J g
         (prodGraph J h))))⟦(1 : ℤ)⟧ := (Φ.mapTriangle.obj T').mor₃
   refine ⟨i₃.inv ≫ δ₀ ≫ i₁.hom⟦(1 : ℤ)⟧',
-    isomorphic_distinguished _ hΦ _ (Triangle.isoMk _ _ i₁.symm i₂.symm i₃.symm ?_ ?_ ?_)⟩
+    Pretriangulated.isomorphic_distinguished _ hΦ _ (Triangle.isoMk _ _ i₁.symm i₂.symm i₃.symm ?_ ?_ ?_)⟩
   · exact (CommSq.vert_inv (g := i₁) (h := i₂) ⟨c₁⟩).w
   · exact (CommSq.vert_inv (g := i₂) (h := i₃) ⟨c₂⟩).w
   · change (i₃.inv ≫ δ₀ ≫ i₁.hom⟦(1 : ℤ)⟧') ≫ i₁.inv⟦(1 : ℤ)⟧' = i₃.inv ≫ δ₀
-    simp only [Category.assoc, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id,
+    simp only [Category.assoc, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id,
       Category.comp_id]
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

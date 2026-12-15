@@ -27,8 +27,8 @@ This is the duality step of the proof of [Stacks, Tag 0G8E]: by part (5) of
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -48,7 +48,7 @@ local notation "ωX" =>
 /-- **`H^0(X, ℱ[0]) ≅ Γ(X, ℱ)`**, as `k`-vector spaces and naturally in the module `ℱ`, the degree
 being written `-0` as in part (5) of [Stacks, Tag 0FVV]. -/
 def hypercohomologyZeroIsoGlobalSections :
-    DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+    DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
         DerivedCategory.homologyFunctor (ModuleCat k) (-(-((0 : ℕ) : ℤ))) ≅
       _root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤) ⋙
         ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom :=
@@ -69,33 +69,33 @@ theorem singleFunctor_map_comp_ne_zero (A : X.Modules) [A.IsQuasicoherent]
     (hα : α ≠ 0) :
     (DerivedCategory.singleFunctor X.Modules 0).map s ≫ α ≠ 0 := by
   intro h
-  let := Scheme.linearOver f
+  let := AlgebraicGeometry.Scheme.linearOver f
   let KA := singleQuasiCoherentDegreeZero A
   let KO := singleQuasiCoherentDegreeZero (_root_.SheafOfModules.unit X.ringCatSheaf)
   let lamA := dualityEquiv f KA 0 α
   have hlam : lamA ≠ 0 := fun h' => hα ((dualityEquiv f KA 0).map_eq_zero_iff.1 h')
   let gD := (DerivedCategory.singleFunctor X.Modules 0).map s
   have hcomp : ∀ x, lamA ((DerivedCategory.homologyFunctor (ModuleCat k) (-0)).map
-      ((derivedGlobalSectionsOver f).map gD) x) = 0 := fun x =>
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).map gD) x) = 0 := fun x =>
     (dualityEquiv_comp f KO KA 0 gD α x).symm.trans
       ((congrArg (fun β => dualityEquiv f KO 0 β x) h).trans
         ((congrArg (fun φ => φ x) (dualityEquiv f KO 0).map_zero).trans (LinearMap.zero_apply x)))
   let e := hypercohomologyZeroIsoGlobalSections f
   have hV : Module.finrank k ((DerivedCategory.homologyFunctor (ModuleCat k) (-0)).obj
-      ((derivedGlobalSectionsOver f).obj KA.obj)) = 1 :=
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj KA.obj)) = 1 :=
     (e.app A).toLinearEquiv.finrank_eq.trans hA
   let one : (_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤) ⋙ ModuleCat.restrictScalars
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom).obj
         (_root_.SheafOfModules.unit X.ringCatSheaf) :=
     ((_root_.SheafOfModules.unit X.ringCatSheaf).unitHomEquiv (𝟙 _)).val (op ⊤)
   let v := (DerivedCategory.homologyFunctor (ModuleCat k) (-0)).map
-    ((derivedGlobalSectionsOver f).map gD) ((e.app _).inv one)
+    ((AlgebraicGeometry.derivedGlobalSectionsOver f).map gD) ((e.app _).inv one)
   have hv : v ≠ 0 := by
     intro hv0
     apply hs
     have h2 : (e.app A).hom v = (A.unitHomEquiv s).val (op ⊤) := by
       change (e.app A).hom (((e.inv.app _) ≫ (DerivedCategory.singleFunctor X.Modules 0 ⋙
-        derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat k)
+        AlgebraicGeometry.derivedGlobalSectionsOver f ⋙ DerivedCategory.homologyFunctor (ModuleCat k)
           (-(-((0 : ℕ) : ℤ)))).map s) one) = _
       rw [← e.inv.naturality s]
       change (e.inv.app A ≫ e.hom.app A) _ = _

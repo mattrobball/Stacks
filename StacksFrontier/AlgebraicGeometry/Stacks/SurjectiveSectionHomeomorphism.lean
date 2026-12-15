@@ -52,15 +52,17 @@ algebraic spaces — part (3) of **Stacks 04YQ**,
 * [Stacks Project, Tag 0CPQ](https://stacks.math.columbia.edu/tag/0CPQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- The map on points of a retraction undoes the map on points of the 1-morphism it retracts. -/
@@ -127,3 +129,4 @@ theorem isClosed_relativeDiagonal_of_universallyInjective (f : 𝒳 ⟶ 𝒴)
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

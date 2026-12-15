@@ -23,13 +23,15 @@ localization of the principal ideal domain `𝔽_{m!}[X]` is integrally closed, 
   of `𝔽_{m!}(t_m)` integral over the image of the base point lies in that image.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial IntermediateField
+open _root_.Polynomial _root_.IntermediateField
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] [Fintype k]
 
@@ -87,3 +89,4 @@ theorem mem_range_towerPoint_of_isIntegralElem (m : ℕ) {z : Omega k}
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

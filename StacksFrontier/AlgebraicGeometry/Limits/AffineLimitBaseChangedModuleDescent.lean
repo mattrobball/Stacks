@@ -57,9 +57,11 @@ base.
 * [Stacks Project, Tag 083J](https://stacks.math.columbia.edu/tag/083J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
@@ -68,7 +70,7 @@ open scoped TensorProduct
 universe u t
 
 variable {α : Type u} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α]
-  (E : αᵒᵖ ⥤ Scheme.{u}) (c : Cone E) (hc : IsLimit c) [∀ a, IsAffine (E.obj a)]
+  (E : αᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone E) (hc : IsLimit c) [∀ a, AlgebraicGeometry.IsAffine (E.obj a)]
   {Rv : Type u} [CommRing Rv]
   [∀ a : α, Algebra Rv (Γ(E.obj (op a), ⊤) : Type u)] [Algebra Rv (Γ(c.pt, ⊤) : Type u)]
 
@@ -143,3 +145,4 @@ theorem exists_baseChange_eq_zero_of_isAffine_of_isLimit_of_directed
 end AlgebraicGeometry
 
 end
+end Stacks

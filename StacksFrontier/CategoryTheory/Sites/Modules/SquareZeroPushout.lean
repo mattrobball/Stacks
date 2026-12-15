@@ -156,45 +156,45 @@ variable (ψ : PushoutData π N)
 /-- The antidiagonal local section `(g, -ψ g)` of `R ⋉ 𝒢` attached to a local section `g` of
 the kernel ideal `ℐ'`. These span the ideal by which the pushout is formed. -/
 noncomputable def graphSection (X : Cᵒᵖ) (g : ↥(kernelIdeal π.hom X)) :
-    ↥((modules N).sqZeroExtObj X) :=
-  sqZeroExtMk (g : ↥(R.obj.obj X)) (-(ψ.app X g))
+    ↥((PresheafOfModules.sqZeroExtObj (modules N) X)) :=
+  PresheafOfModules.sqZeroExtMk (g : ↥(R.obj.obj X)) (-(ψ.app X g))
 
 /-- The first component of an antidiagonal section is the section of `ℐ'` it comes from. -/
 @[simp] theorem graphSection_fst (X : Cᵒᵖ) (g : ↥(kernelIdeal π.hom X)) :
-    sqZeroExtFst (graphSection π N ψ X g) = (g : ↥(R.obj.obj X)) := by
+    PresheafOfModules.sqZeroExtFst (graphSection π N ψ X g) = (g : ↥(R.obj.obj X)) := by
   simp [graphSection]
 
 /-- The second component of an antidiagonal section is minus its image under `ψ`. -/
 @[simp] theorem graphSection_snd (X : Cᵒᵖ) (g : ↥(kernelIdeal π.hom X)) :
-    sqZeroExtSnd (graphSection π N ψ X g) = -(ψ.app X g) := by
+    PresheafOfModules.sqZeroExtSnd (graphSection π N ψ X g) = -(ψ.app X g) := by
   simp [graphSection]
 
 /-- **The antidiagonal sections form an ideal `J` of `R ⋉ 𝒢`.** Multiplying `(g, -ψ g)` by a
 local section `w` gives the antidiagonal section of `w₁ g`: the cross term `g · w₂` vanishes
 because `g` lies in `ℐ' = Ker π` and `ℐ'` annihilates `𝒢`. -/
-noncomputable def graphIdeal (X : Cᵒᵖ) : Ideal ↥((modules N).sqZeroExtObj X) where
+noncomputable def graphIdeal (X : Cᵒᵖ) : Ideal ↥((PresheafOfModules.sqZeroExtObj (modules N) X)) where
   carrier := Set.range (graphSection π N ψ X)
   add_mem' := by
     rintro _ _ ⟨g, rfl⟩ ⟨g', rfl⟩
-    refine ⟨g + g', sqZeroExt_ext ?_ ?_⟩
-    · rw [graphSection_fst, sqZeroExtFst_add, graphSection_fst, graphSection_fst]
+    refine ⟨g + g', PresheafOfModules.sqZeroExt_ext ?_ ?_⟩
+    · rw [graphSection_fst, PresheafOfModules.sqZeroExtFst_add, graphSection_fst, graphSection_fst]
       rfl
-    · rw [graphSection_snd, sqZeroExtSnd_add, graphSection_snd, graphSection_snd,
+    · rw [graphSection_snd, PresheafOfModules.sqZeroExtSnd_add, graphSection_snd, graphSection_snd,
         map_add, neg_add]
   zero_mem' := by
-    refine ⟨0, sqZeroExt_ext ?_ ?_⟩
-    · rw [graphSection_fst, sqZeroExtFst_zero]; rfl
-    · rw [graphSection_snd, sqZeroExtSnd_zero, map_zero, neg_zero]
+    refine ⟨0, PresheafOfModules.sqZeroExt_ext ?_ ?_⟩
+    · rw [graphSection_fst, PresheafOfModules.sqZeroExtFst_zero]; rfl
+    · rw [graphSection_snd, PresheafOfModules.sqZeroExtSnd_zero, map_zero, neg_zero]
   smul_mem' := by
     rintro w _ ⟨g, rfl⟩
-    refine ⟨sqZeroExtFst w • g, sqZeroExt_ext ?_ ?_⟩
-    · rw [smul_eq_mul, graphSection_fst, sqZeroExtFst_mul, graphSection_fst,
+    refine ⟨PresheafOfModules.sqZeroExtFst w • g, PresheafOfModules.sqZeroExt_ext ?_ ?_⟩
+    · rw [smul_eq_mul, graphSection_fst, PresheafOfModules.sqZeroExtFst_mul, graphSection_fst,
         Submodule.coe_smul_of_tower, smul_eq_mul]
-    · rw [smul_eq_mul, graphSection_snd, sqZeroExtSnd_mul, graphSection_fst, graphSection_snd,
+    · rw [smul_eq_mul, graphSection_snd, PresheafOfModules.sqZeroExtSnd_mul, graphSection_fst, graphSection_snd,
         ψ.smul_eq_zero X g, add_zero, ψ.app_smul, smul_neg]
 
 /-- Membership in the ideal `J` is being an antidiagonal section. -/
-theorem mem_graphIdeal_iff (X : Cᵒᵖ) (w : ↥((modules N).sqZeroExtObj X)) :
+theorem mem_graphIdeal_iff (X : Cᵒᵖ) (w : ↥((PresheafOfModules.sqZeroExtObj (modules N) X))) :
     w ∈ graphIdeal π N ψ X ↔ ∃ g : ↥(kernelIdeal π.hom X), graphSection π N ψ X g = w :=
   Iff.rfl
 
@@ -223,62 +223,62 @@ theorem eq_of_locally_eq {P : Cᵒᵖ ⥤ Type u} (hP : Presieve.IsSheaf K P) {X
 /-- Restriction carries the antidiagonal section of `g` to the antidiagonal section of the
 restriction of `g`. -/
 theorem sqZeroExtMap_graphSection {X Y : Cᵒᵖ} (f : X ⟶ Y) (g : ↥(kernelIdeal π.hom X)) :
-    ((modules N).sqZeroExtMap f).hom (graphSection π N ψ X g) =
+    ((PresheafOfModules.sqZeroExtMap (modules N) f)).hom (graphSection π N ψ X g) =
       graphSection π N ψ Y ⟨(R.obj.map f).hom (g : ↥(R.obj.obj X)),
         Conormal.map_kernel π.hom f g.property⟩ := by
-  refine sqZeroExt_ext ?_ ?_
-  · rw [sqZeroExtFst_map, graphSection_fst, graphSection_fst]
-  · rw [sqZeroExtSnd_map, graphSection_snd, graphSection_snd, map_neg, ψ.app_map]
+  refine PresheafOfModules.sqZeroExt_ext ?_ ?_
+  · rw [PresheafOfModules.sqZeroExtFst_map, graphSection_fst, graphSection_fst]
+  · rw [PresheafOfModules.sqZeroExtSnd_map, graphSection_snd, graphSection_snd, map_neg, ψ.app_map]
     rfl
 
 /-- The pure-`𝒢` local section `(0, n)` of the trivial square-zero extension. -/
 noncomputable def inrSection (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
-    ↥((modules N).sqZeroExtObj X) :=
-  sqZeroExtMk 0 n
+    ↥((PresheafOfModules.sqZeroExtObj (modules N) X)) :=
+  PresheafOfModules.sqZeroExtMk 0 n
 
 /-- A pure-`𝒢` section has vanishing first component. -/
 @[simp] theorem inrSection_fst (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
-    sqZeroExtFst (inrSection N X n) = 0 := by
-  rw [inrSection, sqZeroExtFst_mk]
+    PresheafOfModules.sqZeroExtFst (inrSection N X n) = 0 := by
+  rw [inrSection, PresheafOfModules.sqZeroExtFst_mk]
 
 /-- The second component of a pure-`𝒢` section is the section of `𝒢` it comes from. -/
 @[simp] theorem inrSection_snd (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
-    sqZeroExtSnd (inrSection N X n) = n := by
-  rw [inrSection, sqZeroExtSnd_mk]
+    PresheafOfModules.sqZeroExtSnd (inrSection N X n) = n := by
+  rw [inrSection, PresheafOfModules.sqZeroExtSnd_mk]
 
 /-- The pure-`𝒢` sections are additive in the section of `𝒢`. -/
 theorem inrSection_add (X : Cᵒᵖ) (n m : ↥((modules N).obj X)) :
     inrSection N X (n + m) = inrSection N X n + inrSection N X m :=
-  sqZeroExt_ext (by rw [inrSection_fst, sqZeroExtFst_add, inrSection_fst, inrSection_fst,
-    add_zero]) (by rw [inrSection_snd, sqZeroExtSnd_add, inrSection_snd, inrSection_snd])
+  PresheafOfModules.sqZeroExt_ext (by rw [inrSection_fst, PresheafOfModules.sqZeroExtFst_add, inrSection_fst, inrSection_fst,
+    add_zero]) (by rw [inrSection_snd, PresheafOfModules.sqZeroExtSnd_add, inrSection_snd, inrSection_snd])
 
 /-- The pure-`𝒢` section of the zero section is zero. -/
 theorem inrSection_zero (X : Cᵒᵖ) : inrSection N X 0 = 0 :=
-  sqZeroExt_ext (by rw [inrSection_fst, sqZeroExtFst_zero])
-    (by rw [inrSection_snd, sqZeroExtSnd_zero])
+  PresheafOfModules.sqZeroExt_ext (by rw [inrSection_fst, PresheafOfModules.sqZeroExtFst_zero])
+    (by rw [inrSection_snd, PresheafOfModules.sqZeroExtSnd_zero])
 
 /-- Two pure-`𝒢` sections multiply to zero in `R ⋉ 𝒢`. -/
 theorem inrSection_mul_inrSection (X : Cᵒᵖ) (n m : ↥((modules N).obj X)) :
     inrSection N X n * inrSection N X m = 0 :=
-  sqZeroExt_ext
-    (by rw [sqZeroExtFst_mul, inrSection_fst, sqZeroExtFst_zero, zero_mul])
-    (by rw [sqZeroExtSnd_mul, inrSection_fst, inrSection_fst, zero_smul, zero_smul, add_zero,
-      sqZeroExtSnd_zero])
+  PresheafOfModules.sqZeroExt_ext
+    (by rw [PresheafOfModules.sqZeroExtFst_mul, inrSection_fst, PresheafOfModules.sqZeroExtFst_zero, zero_mul])
+    (by rw [PresheafOfModules.sqZeroExtSnd_mul, inrSection_fst, inrSection_fst, zero_smul, zero_smul, add_zero,
+      PresheafOfModules.sqZeroExtSnd_zero])
 
 /-- Restriction is computed componentwise on pure-`𝒢` sections. -/
 theorem sqZeroExtMap_inrSection {X Y : Cᵒᵖ} (f : X ⟶ Y) (n : ↥((modules N).obj X)) :
-    ((modules N).sqZeroExtMap f).hom (inrSection N X n) =
+    ((PresheafOfModules.sqZeroExtMap (modules N) f)).hom (inrSection N X n) =
       inrSection N Y ((modules N).map f n) := by
-  refine sqZeroExt_ext ?_ ?_
-  · rw [sqZeroExtFst_map, inrSection_fst, map_zero]
+  refine PresheafOfModules.sqZeroExt_ext ?_ ?_
+  · rw [PresheafOfModules.sqZeroExtFst_map, inrSection_fst, map_zero]
     exact (inrSection_fst N Y _).symm
-  · rw [sqZeroExtSnd_map, inrSection_snd]
+  · rw [PresheafOfModules.sqZeroExtSnd_map, inrSection_snd]
     exact (inrSection_snd N Y _).symm
 
 /-- Restriction carries the ideal `J` into the ideal `J` over the smaller object. -/
-theorem map_mem_graphIdeal {X Y : Cᵒᵖ} (f : X ⟶ Y) {w : ↥((modules N).sqZeroExtObj X)}
+theorem map_mem_graphIdeal {X Y : Cᵒᵖ} (f : X ⟶ Y) {w : ↥((PresheafOfModules.sqZeroExtObj (modules N) X))}
     (hw : w ∈ graphIdeal π N ψ X) :
-    ((modules N).sqZeroExtMap f).hom w ∈ graphIdeal π N ψ Y := by
+    ((PresheafOfModules.sqZeroExtMap (modules N) f)).hom w ∈ graphIdeal π N ψ Y := by
   obtain ⟨g, rfl⟩ := hw
   exact ⟨_, (sqZeroExtMap_graphSection π N ψ f g).symm⟩
 
@@ -293,28 +293,28 @@ theorem naturality_app {X Y : Cᵒᵖ} (f : X ⟶ Y) (r : ↥(R.obj.obj X)) :
 restriction along every arrow of a covering sieve already lies in `J`: its first component lies
 in `ℐ'` because `ℬ` is a sheaf, and its second component is then minus the image of that
 component under `ψ` because `𝒢` is a sheaf. -/
-theorem mem_graphIdeal_of_locally_mem {X : Cᵒᵖ} (s : ↥((modules N).sqZeroExtObj X))
+theorem mem_graphIdeal_of_locally_mem {X : Cᵒᵖ} (s : ↥((PresheafOfModules.sqZeroExtObj (modules N) X)))
     {S : Sieve X.unop} (hS : S ∈ K X.unop)
     (hs : ∀ ⦃Y : C⦄ (f : Y ⟶ X.unop), S f →
-      ((modules N).sqZeroExtMap f.op).hom s ∈ graphIdeal π N ψ (op Y)) :
+      ((PresheafOfModules.sqZeroExtMap (modules N) f.op)).hom s ∈ graphIdeal π N ψ (op Y)) :
     s ∈ graphIdeal π N ψ X := by
-  have hfst : π.hom.app X (sqZeroExtFst s) = 0 := by
+  have hfst : π.hom.app X (PresheafOfModules.sqZeroExtFst s) = 0 := by
     refine eq_of_locally_eq (isSheaf_forgetCommRing B) hS _ _ fun Y f hf => ?_
     obtain ⟨g, hg⟩ := hs f hf
-    change (B.obj.map f.op).hom (π.hom.app X (sqZeroExtFst s)) = (B.obj.map f.op).hom 0
-    rw [naturality_app, map_zero, ← sqZeroExtFst_map, ← hg, graphSection_fst]
+    change (B.obj.map f.op).hom (π.hom.app X (PresheafOfModules.sqZeroExtFst s)) = (B.obj.map f.op).hom 0
+    rw [naturality_app, map_zero, ← PresheafOfModules.sqZeroExtFst_map, ← hg, graphSection_fst]
     exact g.property
-  refine ⟨⟨sqZeroExtFst s, hfst⟩, sqZeroExt_ext (graphSection_fst π N ψ X _) ?_⟩
+  refine ⟨⟨PresheafOfModules.sqZeroExtFst s, hfst⟩, PresheafOfModules.sqZeroExt_ext (graphSection_fst π N ψ X _) ?_⟩
   rw [graphSection_snd, neg_eq_iff_add_eq_zero]
   refine eq_of_locally_eq (Stacks.SheafOfModules.isSheaf_forget N) hS _ _ fun Y f hf => ?_
   obtain ⟨g, hg⟩ := hs f hf
-  have hg' : g = ⟨(R.obj.map f.op).hom (sqZeroExtFst s),
+  have hg' : g = ⟨(R.obj.map f.op).hom (PresheafOfModules.sqZeroExtFst s),
       Conormal.map_kernel π.hom f.op hfst⟩ := by
     refine Subtype.ext ?_
-    rw [← graphSection_fst π N ψ (op Y) g, hg, sqZeroExtFst_map]
-  change (modules N).map f.op ((ψ.app X) ⟨sqZeroExtFst s, hfst⟩ + sqZeroExtSnd s)
+    rw [← graphSection_fst π N ψ (op Y) g, hg, PresheafOfModules.sqZeroExtFst_map]
+  change (modules N).map f.op ((ψ.app X) ⟨PresheafOfModules.sqZeroExtFst s, hfst⟩ + PresheafOfModules.sqZeroExtSnd s)
       = (modules N).map f.op 0
-  rw [map_zero, map_add, ← ψ.app_map, ← sqZeroExtSnd_map, ← hg, graphSection_snd, hg']
+  rw [map_zero, map_add, ← ψ.app_map, ← PresheafOfModules.sqZeroExtSnd_map, ← hg, graphSection_snd, hg']
   exact add_neg_cancel _
 
 /-- **The graph ideal `J`, as a sheaf of ideals of `R ⋉ 𝒢`.** -/
@@ -343,17 +343,17 @@ the first component of an antidiagonal section lies in `Ker π`. -/
 noncomputable def quotientToTarget :
     Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ) ⟶ B.obj where
   app X := CommRingCat.ofHom (Ideal.Quotient.lift (Stacks.Sites.sectionIdeal _ X)
-    ((π.hom.app X).hom.comp ((sqZeroExtProj (modules N)).app X).hom) (by
+    ((π.hom.app X).hom.comp ((PresheafOfModules.sqZeroExtProj (modules N)).app X).hom) (by
       rintro _ ⟨g, rfl⟩
-      change π.hom.app X (sqZeroExtFst (graphSection π N ψ X g)) = 0
+      change π.hom.app X (PresheafOfModules.sqZeroExtFst (graphSection π N ψ X g)) = 0
       rw [graphSection_fst]
       exact g.property))
   naturality {X Y} f := by
     refine CommRingCat.hom_ext (Ideal.Quotient.ringHom_ext (RingHom.ext fun w ↦ ?_))
-    change π.hom.app Y (sqZeroExtFst (((modules N).sqZeroExtMap f).hom w)) =
-      (B.obj.map f).hom (π.hom.app X (sqZeroExtFst w))
+    change π.hom.app Y (PresheafOfModules.sqZeroExtFst (((PresheafOfModules.sqZeroExtMap (modules N) f)).hom w)) =
+      (B.obj.map f).hom (π.hom.app X (PresheafOfModules.sqZeroExtFst w))
     rw [naturality_app]
-    exact congrArg _ (sqZeroExtFst_map (M := modules N) f w)
+    exact congrArg _ (PresheafOfModules.sqZeroExtFst_map (M := modules N) f w)
 
 /-- **The projection `(R ⋉ 𝒢)/J ⟶ ℬ`**, obtained from the objectwise map by the universal
 property of sheafification. -/
@@ -366,16 +366,16 @@ theorem pushoutMk_comp_pushoutProj :
     pushoutMk π N ψ ≫ pushoutProj π N ψ = sqZeroExtSheafProj R N ≫ π := by
   apply Sheaf.hom_ext
   change (Stacks.Sites.toQuotientPresheaf (graphIdealSubsheaf π N ψ) ≫
-      toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))) ≫
+      CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))) ≫
       sheafifyLift K (quotientToTarget π N ψ) B.property =
-    sqZeroExtProj (modules N) ≫ π.hom
+    PresheafOfModules.sqZeroExtProj (modules N) ≫ π.hom
   rw [Category.assoc, toSheafify_sheafifyLift]
   rfl
 
 /-- `Stacks.Sites.SqZeroPushout.pushoutMk_comp_pushoutProj` on underlying presheaves. -/
 theorem pushoutMk_comp_pushoutProj_hom :
     (pushoutMk π N ψ).hom ≫ (pushoutProj π N ψ).hom =
-      sqZeroExtProj (modules N) ≫ π.hom :=
+      PresheafOfModules.sqZeroExtProj (modules N) ≫ π.hom :=
   Conormal.hom_of_comp_eq (pushoutMk_comp_pushoutProj π N ψ)
 
 /-- The objectwise map onto `ℬ` is locally surjective when `π` is: a local section of `ℬ` that
@@ -385,12 +385,12 @@ instance isLocallySurjective_quotientToTarget [Presheaf.IsLocallySurjective K π
   imageSieve_mem {X} b := by
     refine K.superset_covering (fun Y f hf => ?_) (Presheaf.imageSieve_mem K π.hom b)
     obtain ⟨r, hr⟩ := hf
-    refine ⟨Ideal.Quotient.mk _ (sqZeroExtMk (M := modules N) r
+    refine ⟨Ideal.Quotient.mk _ (PresheafOfModules.sqZeroExtMk (M := modules N) r
       (0 : ↥((modules N).obj (op Y)))), ?_⟩
     refine Eq.trans ?_ hr
-    change π.hom.app (op Y) (sqZeroExtFst (sqZeroExtMk (M := modules N) r
+    change π.hom.app (op Y) (PresheafOfModules.sqZeroExtFst (PresheafOfModules.sqZeroExtMk (M := modules N) r
       (0 : ↥((modules N).obj (op Y))))) = π.hom.app (op Y) r
-    rw [sqZeroExtFst_mk]
+    rw [PresheafOfModules.sqZeroExtFst_mk]
 
 /-- **Right exactness.** The projection `(R ⋉ 𝒢)/J ⟶ ℬ` is locally surjective whenever `π` is.
 -/
@@ -407,7 +407,7 @@ noncomputable def pushoutInr (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
 /-- The inclusion of `𝒢` is the sheafification unit applied to the class of `(0, n)`. -/
 theorem pushoutInr_eq_toSheafify (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
     pushoutInr π N ψ X n =
-      (toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app X
+      (CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app X
         (Ideal.Quotient.mk (Stacks.Sites.sectionIdeal (graphIdealSubsheaf π N ψ) X)
           (inrSection N X n)) :=
   rfl
@@ -432,7 +432,7 @@ theorem pushoutInr_map {X Y : Cᵒᵖ} (f : X ⟶ Y) (n : ↥((modules N).obj X)
   change ((pushoutSheaf π N ψ).obj.map f).hom
     ((pushoutMk π N ψ).hom.app X (inrSection N X n)) = _
   rw [← NatTrans.naturality_apply (pushoutMk π N ψ).hom f (inrSection N X n)]
-  change ((pushoutMk π N ψ).hom.app Y).hom (((modules N).sqZeroExtMap f).hom
+  change ((pushoutMk π N ψ).hom.app Y).hom (((PresheafOfModules.sqZeroExtMap (modules N) f)).hom
     (inrSection N X n)) = _
   rw [sqZeroExtMap_inrSection]
   rfl
@@ -450,24 +450,24 @@ theorem pushoutInr_mul_pushoutInr (X : Cᵒᵖ) (n m : ↥((modules N).obj X)) :
 /-- **The image of `𝒢` is an ideal of the pushout, acted on through `ℬ`.** The class of a local
 section `w` of `R ⋉ 𝒢` multiplies `[(0, n)]` to `[(0, w₁ n)]`, where `w₁` is the first component
 of `w`; as `w₁` and the image of `[w]` in `ℬ` correspond under `π`, this is the action of `ℬ`. -/
-theorem pushoutMk_mul_pushoutInr (X : Cᵒᵖ) (w : ↥((modules N).sqZeroExtObj X))
+theorem pushoutMk_mul_pushoutInr (X : Cᵒᵖ) (w : ↥((PresheafOfModules.sqZeroExtObj (modules N) X)))
     (n : ↥((modules N).obj X)) :
     (pushoutMk π N ψ).hom.app X w * pushoutInr π N ψ X n =
-      pushoutInr π N ψ X (sqZeroExtFst w • n) := by
+      pushoutInr π N ψ X (PresheafOfModules.sqZeroExtFst w • n) := by
   calc (pushoutMk π N ψ).hom.app X w * pushoutInr π N ψ X n
       = ((pushoutMk π N ψ).hom.app X).hom (w * inrSection N X n) :=
         (map_mul ((pushoutMk π N ψ).hom.app X).hom _ _).symm
-    _ = pushoutInr π N ψ X (sqZeroExtFst w • n) :=
+    _ = pushoutInr π N ψ X (PresheafOfModules.sqZeroExtFst w • n) :=
         congrArg ((pushoutMk π N ψ).hom.app X).hom <|
-          sqZeroExt_ext (by simp only [sqZeroExtFst_mul, inrSection_fst, mul_zero])
-            (by simp only [sqZeroExtSnd_mul, inrSection_fst, inrSection_snd, zero_smul, add_zero])
+          PresheafOfModules.sqZeroExt_ext (by simp only [PresheafOfModules.sqZeroExtFst_mul, inrSection_fst, mul_zero])
+            (by simp only [PresheafOfModules.sqZeroExtSnd_mul, inrSection_fst, inrSection_snd, zero_smul, add_zero])
 
 /-- The composite `𝒢 ⟶ (R ⋉ 𝒢)/J ⟶ ℬ` is zero. -/
 theorem pushoutProj_pushoutInr (X : Cᵒᵖ) (n : ↥((modules N).obj X)) :
     (pushoutProj π N ψ).hom.app X (pushoutInr π N ψ X n) = 0 := by
   change ((pushoutMk π N ψ).hom.app X ≫ (pushoutProj π N ψ).hom.app X) (inrSection N X n) = 0
   rw [← NatTrans.comp_app, pushoutMk_comp_pushoutProj_hom]
-  change π.hom.app X (sqZeroExtFst (inrSection N X n)) = 0
+  change π.hom.app X (PresheafOfModules.sqZeroExtFst (inrSection N X n)) = 0
   rw [inrSection_fst, map_zero]
 
 /-- The inclusion of `𝒢` into the pushout, as a homomorphism of the additive groups of local
@@ -499,14 +499,14 @@ so `n` vanishes locally and hence vanishes. -/
 theorem eq_zero_of_pushoutInr_eq_zero {X : Cᵒᵖ} {n : ↥((modules N).obj X)}
     (h : pushoutInr π N ψ X n = 0) : n = 0 := by
   have hS := Presheaf.equalizerSieve_mem K
-    (toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ)))
+    (CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ)))
     (Ideal.Quotient.mk (Stacks.Sites.sectionIdeal (graphIdealSubsheaf π N ψ) X)
       (inrSection N X n)) 0
     (h.trans (map_zero
-      (((toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app X).hom)).symm)
+      (((CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app X).hom)).symm)
   refine eq_zero_of_locally_zero N hS n fun Y f hf => ?_
   have hf' : Ideal.Quotient.mk (Stacks.Sites.sectionIdeal (graphIdealSubsheaf π N ψ) (op Y))
-      (((modules N).sqZeroExtMap f.op).hom (inrSection N X n)) = 0 := by
+      (((PresheafOfModules.sqZeroExtMap (modules N) f.op)).hom (inrSection N X n)) = 0 := by
     refine hf.trans ?_
     exact map_zero ((Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ)).map f.op).hom
   rw [sqZeroExtMap_inrSection] at hf'
@@ -567,15 +567,15 @@ theorem pushoutProj_app_eq_zero_iff (X : Cᵒᵖ)
   refine ⟨fun h => ?_, fun ⟨n, hn⟩ => hn ▸ pushoutProj_pushoutInr π N ψ X n⟩
   refine exists_pushoutInr_of_locally π N ψ s
     (Presheaf.imageSieve_mem K
-      (toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))) s)
+      (CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))) s)
     fun Y f hf => ?_
   obtain ⟨t, hts⟩ := hf
   obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective t
-  have hw : π.hom.app (op Y) (sqZeroExtFst w) = 0 := by
+  have hw : π.hom.app (op Y) (PresheafOfModules.sqZeroExtFst w) = 0 := by
     have e1 : (quotientToTarget π N ψ).app (op Y)
         (Ideal.Quotient.mk (Stacks.Sites.sectionIdeal (graphIdealSubsheaf π N ψ) (op Y)) w) =
         (pushoutProj π N ψ).hom.app (op Y)
-          ((toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app (op Y)
+          ((CategoryTheory.toSheafify K (Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ))).app (op Y)
             (Ideal.Quotient.mk _ w)) :=
       (congrArg (fun α : Stacks.Sites.quotientPresheaf (graphIdealSubsheaf π N ψ) ⟶ B.obj =>
         α.app (op Y) (Ideal.Quotient.mk _ w))
@@ -587,12 +587,12 @@ theorem pushoutProj_app_eq_zero_iff (X : Cᵒᵖ)
     rw [hts] at e1
     refine e1.trans (e2.trans ?_)
     rw [h, map_zero]
-  refine ⟨sqZeroExtSnd w + ψ.app (op Y) ⟨sqZeroExtFst w, hw⟩, ?_⟩
+  refine ⟨PresheafOfModules.sqZeroExtSnd w + ψ.app (op Y) ⟨PresheafOfModules.sqZeroExtFst w, hw⟩, ?_⟩
   refine Eq.trans ?_ hts
-  have hwe : inrSection N (op Y) (sqZeroExtSnd w + ψ.app (op Y) ⟨sqZeroExtFst w, hw⟩) +
-      graphSection π N ψ (op Y) ⟨sqZeroExtFst w, hw⟩ = w :=
-    sqZeroExt_ext (by rw [sqZeroExtFst_add, inrSection_fst, graphSection_fst, zero_add])
-      (by rw [sqZeroExtSnd_add, inrSection_snd, graphSection_snd]; abel)
+  have hwe : inrSection N (op Y) (PresheafOfModules.sqZeroExtSnd w + ψ.app (op Y) ⟨PresheafOfModules.sqZeroExtFst w, hw⟩) +
+      graphSection π N ψ (op Y) ⟨PresheafOfModules.sqZeroExtFst w, hw⟩ = w :=
+    PresheafOfModules.sqZeroExt_ext (by rw [PresheafOfModules.sqZeroExtFst_add, inrSection_fst, graphSection_fst, zero_add])
+      (by rw [PresheafOfModules.sqZeroExtSnd_add, inrSection_snd, graphSection_snd]; abel)
   refine (pushoutInr_eq_toSheafify π N ψ _ _).trans (congrArg _ (Ideal.Quotient.eq.2 ?_).symm)
   exact ⟨_, (sub_eq_of_eq_add' hwe.symm).symm⟩
 

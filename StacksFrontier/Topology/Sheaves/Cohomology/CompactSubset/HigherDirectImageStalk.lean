@@ -168,13 +168,13 @@ noncomputable section DegreeZero
 /-- Pushforward of abelian sheaves along `f`, in the spelling of the category of abelian sheaves
 in which cohomology is taken. -/
 abbrev pushforwardSheafFunctor (f : X ⟶ Y) :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
-      Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤
+      CategoryTheory.Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u} :=
   TopCat.Sheaf.pushforward AddCommGrpCat.{u} f
 
 /-- The stalk at `y` of an abelian sheaf on `Y`, as a functor. -/
 abbrev sheafStalkFunctor (y : Y) :
-    Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
   sheafToPresheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u} ⋙
     TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y
 
@@ -183,7 +183,7 @@ variable (f : X ⟶ Y) (y : Y)
 /-- Restriction of an abelian sheaf on `X` to the specialization fibre, followed by global
 sections: the degree-zero cohomology of the restriction, as a functor. -/
 abbrev fiberSectionsFunctor :
-    Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
+    CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
   restrictionFunctor X (specializationFiber f y) ⋙
     sectionsFunctor (TopCat.of (specializationFiber f y))
 
@@ -197,7 +197,7 @@ theorem top_le_map_preimage (V : OpenNhds y) :
   fun z _ ↦ (mem_specializationFiber.1 z.property).mem_open V.val.is_open' V.property
 
 /-- The presheaf underlying the pushforward of `F` along `f`. -/
-abbrev pushforwardPresheaf (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
+abbrev pushforwardPresheaf (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     Y.Presheaf AddCommGrpCat.{u} :=
   (sheafToPresheaf (Opens.grothendieckTopology Y) AddCommGrpCat.{u}).obj
     ((pushforwardSheafFunctor f).obj F)
@@ -206,7 +206,7 @@ omit [SpectralSpace X] [SpectralSpace Y] in
 /-- The stalk diagram of `f_* F` at `y` is the diagram of sections of `F` over the inverse
 images of the open neighbourhoods of `y`. -/
 theorem preimageOpenNhds_comp_neighborhoodSections
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     (preimageOpenNhds f y).op ⋙ neighborhoodSections F (specializationFiber f y) =
       (OpenNhds.inclusion y).op ⋙ pushforwardPresheaf f F :=
   rfl
@@ -217,7 +217,7 @@ global sections of the restriction of `F` to the specialization fibre. It is the
 comparison `Stacks.Topology.subsetSectionsMap` of [Stacks, Tag 09V3] along the specialization
 fibre, precomposed with the passage from the colimit over the inverse images of the open
 neighbourhoods of `y` to the colimit over all open neighbourhoods of the fibre. -/
-def fiberSectionsOfStalkApp (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
+def fiberSectionsOfStalkApp (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     (pushforwardSheafFunctor f ⋙ sheafStalkFunctor y).obj F ⟶ (fiberSectionsFunctor f y).obj F :=
   colimit.pre (neighborhoodSections F (specializationFiber f y)) (preimageOpenNhds f y).op ≫
     subsetSectionsMap F (specializationFiber f y)
@@ -226,7 +226,7 @@ omit [SpectralSpace X] [SpectralSpace Y] in
 /-- The degree-zero comparison carries the germ at `y` of a section of `F` on `f⁻¹(V)` to the
 section it induces on the specialization fibre. -/
 theorem fiberSectionsOfStalkApp_germ
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (V : Opens Y) (hy : y ∈ V)
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (V : Opens Y) (hy : y ∈ V)
     (s : ToType ((pushforwardPresheaf f F).obj (op V))) :
     fiberSectionsOfStalkApp f y F ((pushforwardPresheaf f F).germ V y hy s) =
       ambientSection (Stacks.subsetInclusion X (specializationFiber f y)) F
@@ -269,7 +269,7 @@ def fiberSectionsOfStalk :
 /-- **The degree-zero comparison is an isomorphism.** The stalk at `y` of `f_* F` is the group
 of global sections of the restriction of `F` to the specialization fibre. -/
 theorem isIso_fiberSectionsOfStalkApp (hf : IsSpectralMap f)
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     IsIso (fiberSectionsOfStalkApp f y F) := by
   have hinit : (preimageOpenNhds f y).Initial := initial_preimageOpenNhds hf y
   have hσ : IsIso (subsetSectionsMap F (specializationFiber f y)) := by
@@ -342,12 +342,12 @@ variable (f : X ⟶ Y) (y : Y)
 /-- **The restriction of an injective abelian sheaf to the specialization fibre is acyclic for
 global sections.** -/
 theorem rightAcyclic_globalSections_restriction (hf : IsSpectralMap f)
-    (I : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) [Injective I] :
-    (sectionsFunctor (TopCat.of (specializationFiber f y))).rightAcyclic
-      ((restrictionFunctor X (specializationFiber f y)).obj I) := by
+    (I : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) [Injective I] :
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctor (TopCat.of (specializationFiber f y)))
+      ((restrictionFunctor X (specializationFiber f y)).obj I)) := by
   rw [Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
-  let : HasExt.{u} (Sheaf (Opens.grothendieckTopology
+  let : HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology
       (TopCat.of (specializationFiber f y))) AddCommGrpCat.{u}) := hasExt_of_enoughInjectives _
   have hinj : Injective (C := TopCat.Sheaf AddCommGrpCat.{u} X) I := ‹Injective I›
   exact IsZero.of_iso (isZero_cohomologyPresheaf_pullback_of_injective_of_isStableCompact I
@@ -367,7 +367,7 @@ Here `f⁻¹(E)` is `Stacks.Topology.specializationFiber f y`, the set of points
 specializes to `y`, and cohomology is the right derived functor of global sections. -/
 @[stacks 0A3E]
 def higherDirectImageStalkIso (hf : IsSpectralMap f) (p : ℕ)
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :
     ((pushforwardSheafFunctor f).rightDerived p ⋙ sheafStalkFunctor y).obj F ≅
       ((sectionsFunctor (TopCat.of (specializationFiber f y))).rightDerived p).obj
         ((restrictionFunctor X (specializationFiber f y)).obj F) :=
@@ -379,15 +379,15 @@ def higherDirectImageStalkIso (hf : IsSpectralMap f) (p : ℕ)
       (restrictionFunctor X (specializationFiber f y))
       (sectionsFunctor (TopCat.of (specializationFiber f y)))
       (fun I _ ↦ rightAcyclic_globalSections_restriction f y hf I) F
-      (Functor.rightAcyclic_of_exact _ _) p
+      (CategoryTheory.Functor.rightAcyclic_of_exact _ _) p
 
 /-- **Stacks 0A3E in the `Ext`-model of cohomology.** The stalk at `y` of the `p`-th higher
 direct image of `F` is isomorphic to the degree-`p` cohomology of the restriction of `F` to the
 specialization fibre in the model `CategoryTheory.Sheaf.cohomologyPresheaf` — the `Ext`-group out
 of the free abelian sheaf — which is the model [Stacks, Tag 0A3D] is stated in. -/
 theorem nonempty_higherDirectImageStalkIso_cohomologyPresheaf (hf : IsSpectralMap f) (p : ℕ)
-    (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
-    [HasExt.{u} (Sheaf (Opens.grothendieckTopology
+    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
+    [HasExt.{u} (CategoryTheory.Sheaf (Opens.grothendieckTopology
       (TopCat.of (specializationFiber f y))) AddCommGrpCat.{u})] :
     Nonempty (((pushforwardSheafFunctor f).rightDerived p ⋙ sheafStalkFunctor y).obj F ≅
       ((((restrictionFunctor X (specializationFiber f y)).obj F).cohomologyPresheaf p).obj

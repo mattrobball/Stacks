@@ -48,15 +48,17 @@ map of the proof of [Stacks Project, Tag 04CP] (`g^{-1}𝓘' ⟶ 𝓘` read on c
   [Tag 0619](https://stacks.math.columbia.edu/tag/0619), the difference of two lifts.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ v₂ u₁ u₂
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Cancelling an isomorphism and a comparison isomorphism in a composite. -/
 theorem map_comp_map_inv_comp_cancel {D E : Type*} [Category D] [Category E] (F : D ⥤ E)
@@ -489,3 +491,4 @@ end Localization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

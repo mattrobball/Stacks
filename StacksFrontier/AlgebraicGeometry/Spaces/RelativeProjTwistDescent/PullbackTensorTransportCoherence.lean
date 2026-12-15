@@ -46,7 +46,7 @@ open CategoryTheory MonoidalCategory
 /-! ### Transport of the coherences along an isomorphism of functors -/
 
 /-- A map relation for `F` transports to `L` by conjugating with the components of `α`. -/
-private theorem map_eq_conj_of_map_eq {C D : Type*} [Category C] [Category D] {F L : C ⥤ D}
+private theorem _root_.Stacks.map_eq_conj_of_map_eq {C D : Type*} [Category C] [Category D] {F L : C ⥤ D}
     (α : F ≅ L) {X Y : C} {φ : X ⟶ Y} {ψ : F.obj X ⟶ F.obj Y} (h : F.map φ = ψ) :
     L.map φ = α.inv.app X ≫ ψ ≫ α.hom.app Y := by
   rw [← h]; simp
@@ -61,7 +61,7 @@ variable {C D : Type*} [Category C] [MonoidalCategory C] [Category D] [MonoidalC
 include hδ
 
 /-- **Associativity transports along an isomorphism of functors.** -/
-private theorem transport_associativity (A B E : C)
+private theorem _root_.Stacks.transport_associativity (A B E : C)
     (h : F.map (α_ A B E).hom ≫ (δ A (B ⊗ E)).hom ≫ (F.obj A ◁ (δ B E).hom) =
       (δ (A ⊗ B) E).hom ≫ ((δ A B).hom ▷ F.obj E) ≫ (α_ (F.obj A) (F.obj B) (F.obj E)).hom) :
     L.map (α_ A B E).hom ≫ (δ' A (B ⊗ E)).hom ≫ (L.obj A ◁ (δ' B E).hom) =
@@ -79,7 +79,7 @@ private theorem transport_associativity (A B E : C)
           Iso.hom_inv_id_app_assoc]
 
 /-- **The braiding transports along an isomorphism of functors.** -/
-private theorem transport_braiding [BraidedCategory C] [BraidedCategory D] (A B : C)
+private theorem _root_.Stacks.transport_braiding [BraidedCategory C] [BraidedCategory D] (A B : C)
     (h : F.map (β_ A B).hom ≫ (δ B A).hom = (δ A B).hom ≫ (β_ (F.obj A) (F.obj B)).hom) :
     L.map (β_ A B).hom ≫ (δ' B A).hom = (δ' A B).hom ≫ (β_ (L.obj A) (L.obj B)).hom := by
   rw [hδ, hδ, NatTrans.naturality_assoc, reassoc_of% h, Category.assoc, Category.assoc,
@@ -90,19 +90,19 @@ variable {u : F.obj (𝟙_ C) ⟶ 𝟙_ D} {u' : L.obj (𝟙_ C) ⟶ 𝟙_ D}
 include hu
 
 /-- **The left unitor transports along an isomorphism of functors.** -/
-private theorem transport_leftUnitality (A : C)
+private theorem _root_.Stacks.transport_leftUnitality (A : C)
     (h : F.map (λ_ A).hom = (δ (𝟙_ C) A).hom ≫ (u ▷ F.obj A) ≫ (λ_ (F.obj A)).hom) :
     L.map (λ_ A).hom = (δ' (𝟙_ C) A).hom ≫ (u' ▷ L.obj A) ≫ (λ_ (L.obj A)).hom := by
-  rw [map_eq_conj_of_map_eq α h]
+  rw [Stacks.map_eq_conj_of_map_eq α h]
   simp only [hδ, hu, Category.assoc, ← leftUnitor_naturality, ← id_tensorHom,
     ← tensorHom_id, tensorHom_comp_tensorHom_assoc, Category.id_comp, Category.comp_id,
     Iso.hom_inv_id_app_assoc]
 
 /-- **The right unitor transports along an isomorphism of functors.** -/
-private theorem transport_rightUnitality (A : C)
+private theorem _root_.Stacks.transport_rightUnitality (A : C)
     (h : F.map (ρ_ A).hom = (δ A (𝟙_ C)).hom ≫ (F.obj A ◁ u) ≫ (ρ_ (F.obj A)).hom) :
     L.map (ρ_ A).hom = (δ' A (𝟙_ C)).hom ≫ (L.obj A ◁ u') ≫ (ρ_ (L.obj A)).hom := by
-  rw [map_eq_conj_of_map_eq α h]
+  rw [Stacks.map_eq_conj_of_map_eq α h]
   simp only [hδ, hu, Category.assoc, ← rightUnitor_naturality, ← id_tensorHom,
     ← tensorHom_id, tensorHom_comp_tensorHom_assoc, Category.id_comp, Category.comp_id,
     Iso.hom_inv_id_app_assoc]

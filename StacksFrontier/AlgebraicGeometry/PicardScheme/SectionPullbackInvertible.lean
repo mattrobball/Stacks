@@ -54,7 +54,7 @@ invertible module.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -437,14 +437,14 @@ theorem bijective_pullHom_section {Y Z₁ Z₂ V : Scheme.{u}} (p : Y ⟶ Z₁) 
     (e : (Scheme.Modules.pullback p).obj L₁ ≅ (Scheme.Modules.pullback q).obj L₂) :
     Function.Bijective (fun a : (Scheme.Modules.pullback p).obj L₁ ⟶
       (Scheme.Modules.pullback q).obj L₂ =>
-        pullHom (F := modulePullbackPseudofunctor) a σ (σ ≫ p) (σ ≫ q) rfl rfl) := by
+        pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) a σ (σ ≫ p) (σ ≫ q) rfl rfl) := by
   have h1 : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-      ((modulePullbackPseudofunctor.map p.op.toLoc).toFunctor.obj L₁) :=
+      ((AlgebraicGeometry.modulePullbackPseudofunctor.map p.op.toLoc).toFunctor.obj L₁) :=
     Stacks.RingedSpace.modulePullback_isInvertible p.toLRSHom.toShHom L₁
   have h2 : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
-      ((modulePullbackPseudofunctor.map q.op.toLoc).toFunctor.obj L₂) :=
+      ((AlgebraicGeometry.modulePullbackPseudofunctor.map q.op.toLoc).toFunctor.obj L₂) :=
     Stacks.RingedSpace.modulePullback_isInvertible q.toLRSHom.toShHom L₂
-  exact bijective_pullHom (F := modulePullbackPseudofunctor) (M₁ := L₁) (M₂ := L₂)
+  exact bijective_pullHom (F := AlgebraicGeometry.modulePullbackPseudofunctor) (M₁ := L₁) (M₂ := L₂)
     (f₁ := p) (f₂ := q) σ (σ ≫ p) (σ ≫ q) rfl rfl
     (bijective_sectionPullback_map f σ hσ _ _ e)
 

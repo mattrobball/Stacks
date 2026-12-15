@@ -45,28 +45,30 @@ smooth over a field the ring of sections is smooth over that field, hence regula
 * [Stacks Project, Tag 07NF](https://stacks.math.columbia.edu/tag/07NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme smooth over a field is Cohen-Macaulay: on an affine chart its ring of sections is a
 smooth algebra over the field, hence regular, and a regular local ring is Cohen-Macaulay. -/
 @[ega "IV 17.5.8" "(ii), special case"]
-private theorem isCohenMacaulay_of_smooth_over_field {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [Smooth p] : IsCohenMacaulay X := by
+private theorem isCohenMacaulay_of_smooth_over_field {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Smooth p] : IsCohenMacaulay X := by
   rw [isCohenMacaulay_iff]
   intro x
-  obtain ⟨U, hU, hx, -⟩ := exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
-  let A := Γ(Spec (.of k), ⊤)
+  obtain ⟨U, hU, hx, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (Opens.mem_top x)
+  let A := Γ(AlgebraicGeometry.Spec (.of k), ⊤)
   let B := Γ(X, U)
-  let e : A ≃+* k := (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv
+  let e : A ≃+* k := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv
   let : IsRegularRing A := IsRegularRing.of_ringEquiv e.symm
   let : Algebra A B := (p.appLE ⊤ U le_top).hom.toAlgebra
-  let : Algebra.Smooth A B := p.smooth_appLE (isAffineOpen_top _) hU le_top
+  let : Algebra.Smooth A B := p.smooth_appLE (AlgebraicGeometry.isAffineOpen_top _) hU le_top
   let : IsRegularRing B := Algebra.isRegularRing_of_smooth A B
   refine ⟨⟨U, hU⟩, hx, inferInstance, ?_⟩
   rw [isCohenMacaulayRing_iff]
@@ -85,10 +87,10 @@ private theorem isCohenMacaulay_of_smooth_over_field {k : Type u} [Field k] {X :
 
 /-- Every scheme-theoretic fibre of a smooth morphism is Cohen-Macaulay, being smooth over the
 residue field of its base point. -/
-public theorem isCohenMacaulay_fiber_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
+public theorem isCohenMacaulay_fiber_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
     (y : Y) : IsCohenMacaulay (f.fiber y) :=
-  have hf : Smooth (f.fiberToSpecResidueField y) :=
-    inferInstanceAs (Smooth (pullback.snd f (Y.fromSpecResidueField y)))
+  have hf : AlgebraicGeometry.Smooth (f.fiberToSpecResidueField y) :=
+    inferInstanceAs (AlgebraicGeometry.Smooth (pullback.snd f (Y.fromSpecResidueField y)))
   @isCohenMacaulay_of_smooth_over_field (Y.residueField y) _ (f.fiber y)
     (f.fiberToSpecResidueField y) hf
 
@@ -97,7 +99,7 @@ dimension of the source at a point is the dimension of the target at its image p
 of the fibre at that point. -/
 @[stacks 0AFF]
 public theorem topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber_of_smooth
-    {X Y : Scheme.{u}} [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [Smooth f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
     (x : X) :
     topologicalKrullDimAt X x =
       topologicalKrullDimAt Y (f x) +
@@ -111,3 +113,4 @@ public theorem topologicalKrullDimAt_eq_add_topologicalKrullDimAt_fiber_of_smoot
 end AlgebraicGeometry
 
 end
+end Stacks

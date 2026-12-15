@@ -21,19 +21,21 @@ perfect objects to objects with a strictly perfect model:
   `D_QCoh`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w d
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 section Model
 
@@ -43,13 +45,13 @@ attribute [-instance] Stacks.ModulesOnACategory.QuasiCoherentEquivalence.derived
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 attribute [local instance] HasDerivedCategory.standard
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- A retract of a finite biproduct of copies of the structure sheaf is a direct summand of a
 finite free module, in the spelling of `AlgebraicGeometry.Space.HasStrictlyPerfectModel`. -/
 private theorem isDirectSummandOfFiniteFree_of_isRetractOfFiniteFree_aux
     (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩))
-    (hM : IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
+    (hM : CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)) M) :
     IsDirectSummandOfFiniteFree (ringedToposStructureRingSheaf B S hS
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) M := by
@@ -64,7 +66,7 @@ private theorem isDirectSummandOfFiniteFree_of_isRetractOfFiniteFree_aux
   exact (isDirectSummandOfFiniteFree_iff_free _ _).2
     ⟨n, i ≫ eb.inv, eb.hom ≫ r, by simp [hir]⟩
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
 /-- A strictly perfect model in the spelling of `AlgebraicGeometry.Space.HasStrictlyPerfectModel`
 is a strictly perfect complex. -/
 private theorem exists_isStrictlyPerfect_of_hasStrictlyPerfectModel_aux
@@ -112,3 +114,4 @@ end Model
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,7 +55,7 @@ universe u c c' c''
 
 attribute [local instance 2000] CategoryTheory.Abelian.hasBinaryBiproducts
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}} {Z : RingedSite.{c'', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}} {Z : AlgebraicGeometry.RingedSite.{c'', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -67,7 +67,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}} {Z : RingedSite.
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] [HasSheafify Z.J (Type u)]
-  (f : RingedToposHom X Y) (g : RingedToposHom Y Z)
+  (f : AlgebraicGeometry.RingedToposHom X Y) (g : AlgebraicGeometry.RingedToposHom Y Z)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -405,8 +405,8 @@ open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 universe d d' e e'
 
-variable {X' : RingedSite.{d, u, u}} {X₁ : RingedSite.{d', u, u}} {Y' : RingedSite.{e, u, u}}
-  {Y₁ : RingedSite.{e', u, u}}
+variable {X' : AlgebraicGeometry.RingedSite.{d, u, u}} {X₁ : AlgebraicGeometry.RingedSite.{d', u, u}} {Y' : AlgebraicGeometry.RingedSite.{e, u, u}}
+  {Y₁ : AlgebraicGeometry.RingedSite.{e', u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X₁.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y₁.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -423,8 +423,8 @@ variable {X' : RingedSite.{d, u, u}} {X₁ : RingedSite.{d', u, u}} {Y' : Ringed
   [HasSheafify Y₁.J AddCommGrpCat.{u}] [Y₁.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X₁.J (Type u)] [HasSheafify Y'.J (Type u)]
   [HasSheafify Y₁.J (Type u)]
-  (f : RingedToposHom X₁ Y₁) (g' : RingedToposHom X' X₁) (f' : RingedToposHom X' Y')
-  (g : RingedToposHom Y' Y₁) (h : g.comp f' = f.comp g')
+  (f : AlgebraicGeometry.RingedToposHom X₁ Y₁) (g' : AlgebraicGeometry.RingedToposHom X' X₁) (f' : AlgebraicGeometry.RingedToposHom X' Y')
+  (g : AlgebraicGeometry.RingedToposHom Y' Y₁) (h : g.comp f' = f.comp g')
   (TX' : Stacks.SheafOfModules.DerivedTensorProduct.{d, u, u} X')
   (TX : Stacks.SheafOfModules.DerivedTensorProduct.{d', u, u} X₁)
   (TY' : Stacks.SheafOfModules.DerivedTensorProduct.{e, u, u} Y')
@@ -450,7 +450,7 @@ theorem tensorComparisonCompatible_derivedPullbackTensorIso
   Stacks.Cohomology.DerivedProjectionFormula.tensorComparisonCompatible_of_comparisonSquare
     _ _ _ _ _ _ _ _
     (Stacks.Cohomology.DerivedRelativeCupProduct.comparisonCompatibleWithSquare_of_composition_laws
-      _ _ _ _ _ _ _ _ (fun m : RingedToposHom X' Y₁ ↦ derivedPullback m)
+      _ _ _ _ _ _ _ _ (fun m : AlgebraicGeometry.RingedToposHom X' Y₁ ↦ derivedPullback m)
       (fun m ↦ (derivedPullbackTensorIso m TX' TY).hom) h (derivedPullbackCompIso f' g)
       (derivedPullbackCompIso g' f) _ rfl
       (derivedPullbackTensorIso_comp f' g TX' TY' TY)

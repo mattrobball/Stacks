@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Homology.DerivedComplete.CechCompletion
 public import StacksFrontier.Homology.HomComplex.DerivedAdjunction
 
+namespace Stacks
 section
 
 
@@ -30,7 +31,7 @@ complete target.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -43,7 +44,7 @@ end
 section
 
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -258,7 +259,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -303,3 +304,4 @@ end
 
 
 end
+end Stacks

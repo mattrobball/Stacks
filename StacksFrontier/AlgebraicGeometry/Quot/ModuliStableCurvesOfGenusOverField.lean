@@ -90,13 +90,15 @@ or bridges).
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global functions of a proper scheme over a field after base change -/
 
@@ -107,10 +109,10 @@ be quasi-compact and quasi-separated over a field `k` with `k = H⁰(X, 𝒪_X)`
 ([Stacks, Tag 02KH] in degree zero). -/
 @[sga "3 VIB 12.2" "special case"]
 theorem isIso_appTop_pullback_snd_of_isIso_globalSections (k : Type u) [Field k]
-    {X T : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] [QuasiSeparated f]
-    (hf : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) (t : T ⟶ Spec (.of k)) :
+    {X T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (hf : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)) (t : T ⟶ AlgebraicGeometry.Spec (.of k)) :
     IsIso (pullback.snd f t).appTop := by
-  have : IsIso f.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv f.appTop
+  have : IsIso f.appTop := IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv f.appTop
   have hc : IsIso f.c :=
     (Stacks.AlgebraicGeometry.ProperFlatFamilyUnit.isIso_c_iff_bijective_appTop f).2
       (ConcreteCategory.bijective_of_isIso f.appTop)
@@ -153,17 +155,17 @@ theorem CurveFamily.hasUniversallyBijectiveGlobalFunctions_of_forall_schemeSpace
 of curves of a proper scheme `X` of dimension at most one over a field `k` has
 `f_*𝒪_X = 𝒪_S` universally exactly when `k = H⁰(X, 𝒪_X)`. -/
 theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) :
     HasUniversallyBijectiveGlobalFunctions B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
   have hX : B.Contains X.left :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk
   constructor
   · intro hF
     let p₀ : Space.FieldValuedPoint B integerBase hZ
         (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj :=
-      ⟨k, hk, specULiftZIsTerminal.from _, 𝟙 _⟩
+      ⟨k, hk, AlgebraicGeometry.specULiftZIsTerminal.from _, 𝟙 _⟩
     have h1 : schemeSpaceMap (𝟙 (integerSiteObject B hZ hk)) = 𝟙 _ :=
       (schemeSpaceFunctor B integerBase hZ).map_id _
     have hsq : IsPullback (𝟙 _) (schemeSpaceMap (integerSiteMap B hZ hX hk X.hom))
@@ -177,17 +179,17 @@ theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff {k : Type
       (V := integerSiteObject B hZ hX) (v := integerSiteMap B hZ hX hk X.hom) (q := 𝟙 _) hF hsq
   · intro hH0
     refine CurveFamily.hasUniversallyBijectiveGlobalFunctions_of_forall_schemeSpace fun T t => ?_
-    obtain ⟨T, hT, rfl⟩ : ∃ (T' : Scheme.{u}) (hT : B.Contains T'),
+    obtain ⟨T, hT, rfl⟩ : ∃ (T' : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T'),
         T = integerSiteObject B hZ hT := by
       obtain ⟨⟨T', hT⟩, ⟨⟨⟩⟩, tHom⟩ := T
-      exact ⟨T', hT, congrArg Over.mk (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))⟩
+      exact ⟨T', hT, congrArg Over.mk (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))⟩
     obtain ⟨t₀, rfl⟩ : ∃ t₀ : integerSiteObject B hZ hT ⟶ (curveFamilyOfScheme X B hZ hk hdim).base,
         schemeSpaceMap t₀ = t :=
       ⟨(schemeSpaceFunctorFullyFaithful _ _).preimage t,
         (schemeSpaceFunctorFullyFaithful _ _).map_preimage t⟩
-    set φ : T ⟶ Spec (.of k) := (BigFppfOver.toScheme B integerBase hZ).map t₀ with hφ
+    set φ : T ⟶ AlgebraicGeometry.Spec (.of k) := (BigFppfOver.toScheme B integerBase hZ).map t₀ with hφ
     have ht₀ : integerSiteMap B hZ hT hk φ = t₀ := integerSiteMap_toScheme_map (hT' := hk) t₀
-    have hP : B.Contains (pullback X.hom φ) :=
+    have hP : B.Contains (Limits.pullback X.hom φ) :=
       Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.snd X.hom φ) hT
     have hsq := isPullback_schemeSpaceMap_integerSiteMap (B := B) (hZ := hZ) (hP := hP)
       (hQ := hX) (hR := hT) (hW := hk) (IsPullback.of_hasPullback X.hom φ)
@@ -199,10 +201,10 @@ theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff {k : Type
     refine bijective_globalFunctionsMap_of_iso_comp e he ?_
     have := isIso_appTop_pullback_snd_of_isIso_globalSections k X.hom hH0 φ
     have hΓ : Function.Bijective
-        (Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
           (integerSiteMap B hZ hP hT (pullback.snd X.hom φ))).op).hom :=
       ConcreteCategory.bijective_of_isIso (pullback.snd X.hom φ).appTop
-    have hcomm : ⇑(Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
+    have hcomm : ⇑(AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B integerBase hZ).map
           (integerSiteMap B hZ hP hT (pullback.snd X.hom φ))).op).hom ∘
           ⇑(Space.globalFunctionsYonedaRingEquiv B integerBase hZ (integerSiteObject B hZ hT)) =
         ⇑(Space.globalFunctionsYonedaRingEquiv B integerBase hZ (integerSiteObject B hZ hP)) ∘
@@ -223,35 +225,35 @@ when it is equidimensional of dimension one with at-worst-nodal singularities: b
 [Stacks, Tag 0C59] this is the condition on the only fibre, which is `X` over the residue field
 `κ = k` of the only point of `Spec k`. -/
 theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_field (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFinitePresentation f] [Nonempty X] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFinitePresentation f] [Nonempty X] :
     IsAtWorstNodalOfRelativeDimensionOne f ↔
       TopologicalSpace.Equidimensional X ∧ topologicalKrullDim X = 1 ∧
-        (letI : X.Over (Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X) := by
+        (letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩; Stacks.Curves.HasAtWorstNodalSingularities k X) := by
   rw [← Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff]
-  obtain ⟨s⟩ : Nonempty (Spec (.of k)) := ⟨f (Classical.arbitrary X)⟩
-  have hs : ∀ s' : Spec (.of k), s' = s := fun _ => Subsingleton.elim _ _
-  have : IsIso ((Spec (.of k)).fromSpecResidueField s) := isIso_fromSpecResidueField_of_field k s
+  obtain ⟨s⟩ : Nonempty (AlgebraicGeometry.Spec (.of k)) := ⟨f (Classical.arbitrary X)⟩
+  have hs : ∀ s' : AlgebraicGeometry.Spec (.of k), s' = s := fun _ => Subsingleton.elim _ _
+  have : IsIso ((AlgebraicGeometry.Spec (.of k)).fromSpecResidueField s) := isIso_fromSpecResidueField_of_field k s
   have : IsIso (f.fiberι s) := isIso_fiberι_of_isIso_fromSpecResidueField f s inferInstance
-  let e : f.fiber s ≃ₜ X := Scheme.homeoOfIso (asIso (f.fiberι s))
+  let e : f.fiber s ≃ₜ X := AlgebraicGeometry.Scheme.homeoOfIso (asIso (f.fiberι s))
   have hdimeq : topologicalKrullDim (f.fiber s) = topologicalKrullDim X :=
     IsHomeomorph.topologicalKrullDim_eq _ e.isHomeomorph
   have hne : Nonempty (f.fiber s) := ⟨e.symm (Classical.arbitrary X)⟩
-  set ψ := (Spec (.of k)).fromSpecResidueField s with hψ
-  let φ : CommRingCat.of k ⟶ CommRingCat.of ((Spec (.of k)).residueField s) := Spec.preimage ψ
-  have hφ : Spec.map φ = ψ := Spec.map_preimage ψ
+  set ψ := (AlgebraicGeometry.Spec (.of k)).fromSpecResidueField s with hψ
+  let φ : CommRingCat.of k ⟶ CommRingCat.of ((AlgebraicGeometry.Spec (.of k)).residueField s) := AlgebraicGeometry.Spec.preimage ψ
+  have hφ : AlgebraicGeometry.Spec.map φ = ψ := AlgebraicGeometry.Spec.map_preimage ψ
   have : IsIso φ := by
-    have : IsIso (Spec.map φ) := by rw [hφ]; infer_instance
-    exact (ConcreteCategory.isIso_iff_bijective φ).2 (isIso_SpecMap_iff.1 this)
-  have he₁ : inv (f.fiberι s) ≫ f.fiberToSpecResidueField s ≫ Spec.map φ = f := by
-    rw [hφ, hψ, ← Scheme.Hom.fiber_fac, IsIso.inv_hom_id_assoc]
-  let φinv : CommRingCat.of ((Spec (.of k)).residueField s) ⟶ CommRingCat.of k := inv φ
+    have : IsIso (AlgebraicGeometry.Spec.map φ) := by rw [hφ]; infer_instance
+    exact (ConcreteCategory.isIso_iff_bijective φ).2 (AlgebraicGeometry.isIso_SpecMap_iff.1 this)
+  have he₁ : inv (f.fiberι s) ≫ f.fiberToSpecResidueField s ≫ AlgebraicGeometry.Spec.map φ = f := by
+    rw [hφ, hψ, ← AlgebraicGeometry.Scheme.Hom.fiber_fac, IsIso.inv_hom_id_assoc]
+  let φinv : CommRingCat.of ((AlgebraicGeometry.Spec (.of k)).residueField s) ⟶ CommRingCat.of k := inv φ
   have hφinv : IsIso φinv := by dsimp only [φinv]; infer_instance
-  have hinvφ : ψ ≫ Spec.map φinv = 𝟙 _ := by
-    change ψ ≫ Spec.map (inv φ) = _
-    rw [← hφ, ← Spec.map_comp, IsIso.inv_hom_id, Spec.map_id]
+  have hinvφ : ψ ≫ AlgebraicGeometry.Spec.map φinv = 𝟙 _ := by
+    change ψ ≫ AlgebraicGeometry.Spec.map (inv φ) = _
+    rw [← hφ, ← AlgebraicGeometry.Spec.map_comp, IsIso.inv_hom_id, AlgebraicGeometry.Spec.map_id]
     rfl
-  have he₂ : f.fiberι s ≫ f ≫ Spec.map φinv = f.fiberToSpecResidueField s := by
-    rw [Scheme.Hom.fiber_fac_assoc, ← hψ, hinvφ, Category.comp_id]
+  have he₂ : f.fiberι s ≫ f ≫ AlgebraicGeometry.Spec.map φinv = f.fiberToSpecResidueField s := by
+    rw [AlgebraicGeometry.Scheme.Hom.fiber_fac_assoc, ← hψ, hinvφ, Category.comp_id]
   constructor
   · rintro ⟨-, -, hfib⟩
     obtain ⟨hequi, hdim, hnod⟩ := hfib s hne
@@ -270,35 +272,35 @@ theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_field (k : Type u) [Field k]
 /-- **At-worst-nodal singularities pass to an extension of the ground field**, for any cartesian
 square over `Spec K ⟶ Spec k`. -/
 theorem hasAtWorstNodalSingularities_of_isPullback (k K : Type u) [Field k] [Field K]
-    [Algebra k K] {X' X : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ Spec (.of K)}
-    {f : X ⟶ Spec (.of k)} (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    [LocallyOfFiniteType f] (hequi : TopologicalSpace.Equidimensional X)
+    [Algebra k K] {X' X : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ AlgebraicGeometry.Spec (.of K)}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of k)} (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hequi : TopologicalSpace.Equidimensional X)
     (hdim : topologicalKrullDim X = 1)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X) :
-    letI : X'.Over (Spec (.of K)) := ⟨f'⟩
+    letI : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩
     Stacks.Curves.HasAtWorstNodalSingularities K X' := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  have : LocallyOfFiniteType (X ↘ Spec (.of k)) := ‹LocallyOfFiniteType f›
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  have : AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) := ‹AlgebraicGeometry.LocallyOfFiniteType f›
   have hP := Stacks.Curves.hasAtWorstNodalSingularities_baseChange k K X hequi hdim hnodal
   have hdimP : topologicalKrullDim
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) = 1 :=
+      (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme.{u}) = 1 :=
     (topologicalKrullDim_baseChange k K _ _ f (IsPullback.of_hasPullback _ _)).trans hdim
   exact Stacks.Curves.hasAtWorstNodalSingularities_of_isIso
-    (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) f' hdimP h.isoPullback.hom
-    (𝟙 _) (by rw [Spec.map_id, Category.comp_id, h.isoPullback_hom_snd]) hP
+    (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) f' hdimP h.isoPullback.hom
+    (𝟙 _) (by rw [AlgebraicGeometry.Spec.map_id, Category.comp_id, h.isoPullback_hom_snd]) hP
 
 /-! ### Prestable families over a field -/
 
 /-- **The family of a proper scheme over a field is prestable** exactly when the scheme is
 at-worst-nodal, of dimension one, with `k = H⁰(X, 𝒪_X)`. -/
 theorem isPrestableCurveFamily_curveFamilyOfScheme_iff {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) :
     IsPrestableCurveFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
-      (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+      (letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
         Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
-        topologicalKrullDim X.left = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
+        topologicalKrullDim X.left = 1 ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
   have hX : B.Contains X.left :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk
   have hnod : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ
@@ -307,7 +309,7 @@ theorem isPrestableCurveFamily_curveFamilyOfScheme_iff {k : Type u} [Field k]
     Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
       isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget
       (integerSiteMap B hZ hX hk X.hom)
-  have : LocallyOfFinitePresentation X.hom := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := inferInstance
   unfold IsPrestableCurveFamily
   rw [hnod, hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff]
   constructor
@@ -317,7 +319,7 @@ theorem isPrestableCurveFamily_curveFamilyOfScheme_iff {k : Type u} [Field k]
       rw [not_nonempty_iff] at hempty
       have : Subsingleton Γ(X.left, ⊤) := inferInstance
       have hinj := (ConcreteCategory.bijective_of_isIso
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)).1
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)).1
       exact zero_ne_one (hinj (Subsingleton.elim _ _) : (0 : k) = 1)
     obtain ⟨-, hdim1, hnodal⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_of_field k X.hom).1 hn
     exact ⟨hnodal, hdim1, hH0⟩
@@ -343,22 +345,22 @@ least two and no rational tails or bridges. By
 rational tails and bridges is ampleness of the dualizing sheaf; `ω_{X'}` is the pullback of `ω_X`
 ([Stacks, Tag 0E32]) along the affine morphism `X' ⟶ X`, hence ample. -/
 theorem HasGenusTwoNoRationalTailNoRationalBridge.of_isPullback (k K : Type u) [Field k]
-    [Field K] [Algebra k K] {X' X : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ Spec (.of K)}
-    {f : X ⟶ Spec (.of k)} (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-    [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    [Field K] [Algebra k K] {X' X : AlgebraicGeometry.Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ AlgebraicGeometry.Spec (.of K)}
+    {f : X ⟶ AlgebraicGeometry.Spec (.of k)} (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hdim : topologicalKrullDim X = 1)
-    (hnodal : letI : X.Over (Spec (.of k)) := ⟨f⟩
+    (hnodal : letI : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
       Stacks.Curves.HasAtWorstNodalSingularities k X)
     (hX : HasGenusTwoNoRationalTailNoRationalBridge k f) :
     HasGenusTwoNoRationalTailNoRationalBridge K f' := by
-  let : X.Over (Spec (.of k)) := ⟨f⟩
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
+  let : X.Over (AlgebraicGeometry.Spec (.of k)) := ⟨f⟩
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop))
   obtain ⟨hg, htail, _, hbridge⟩ := hX
   have hω := (forall_not_isRationalTail_and_isRationalBridge_iff_isAmple hdim hnodal hg).1
     ⟨htail, hbridge⟩
-  have : IsProper f' := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop) :=
+  have : AlgebraicGeometry.IsProper f' := isProper_of_isPullback_specMapAlgebraMap k K g' f' f h
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop) :=
     isIso_globalSections_baseChange k K g' f' f h
   have hdim' : topologicalKrullDim X' = 1 :=
     (topologicalKrullDim_baseChange k K g' f' f h).trans hdim
@@ -366,12 +368,12 @@ theorem HasGenusTwoNoRationalTailNoRationalBridge.of_isPullback (k K : Type u) [
     equidimensional_of_isIso_globalSections_of_dimension_one k f hdim
   have hnodal' := hasAtWorstNodalSingularities_of_isPullback k K h hequi hdim hnodal
   have hg' : 2 ≤ genus f' := (genus_baseChange k K g' f' f h).symm ▸ hg
-  let : X'.Over (Spec (.of K)) := ⟨f'⟩
-  have : IsProper (X' ↘ Spec (.of K)) := inferInstanceAs (IsProper f')
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (X' ↘ Spec (.of K)).appTop) :=
-    inferInstanceAs (IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop))
-  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ Spec (.of k))
-  have : ConnectedSpace X' := connectedSpace_of_isIso_globalSections K (X' ↘ Spec (.of K))
+  let : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩
+  have : AlgebraicGeometry.IsProper (X' ↘ AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (AlgebraicGeometry.IsProper f')
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (X' ↘ AlgebraicGeometry.Spec (.of K)).appTop) :=
+    inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ f'.appTop))
+  have : ConnectedSpace X := connectedSpace_of_isIso_globalSections k (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : ConnectedSpace X' := connectedSpace_of_isIso_globalSections K (X' ↘ AlgebraicGeometry.Spec (.of K))
   have hωX : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f) :=
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X hdim hnodal
@@ -379,10 +381,10 @@ theorem HasGenusTwoNoRationalTailNoRationalBridge.of_isPullback (k K : Type u) [
       (Stacks.Duality.dualizingSheafOverField f') :=
     isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K X' hdim' hnodal'
   let : AlgebraicGeometry.SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
-      ((Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback g').obj (Stacks.Duality.dualizingSheafOverField f)) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback g' _ hωX
-  have : IsAffineHom g' := MorphismProperty.of_isPullback h.flip inferInstance
-  have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
+  have : AlgebraicGeometry.IsAffineHom g' := MorphismProperty.of_isPullback h.flip inferInstance
+  have : CompactSpace X' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f'
   have hω' : Scheme.Modules.IsAmple X' (Stacks.Duality.dualizingSheafOverField f') :=
     Scheme.Modules.isAmple_of_iso (Stacks.Duality.dualizingSheafOverFieldBaseChangeIso f g' f' h)
       (Scheme.Modules.isAmple_pullback_of_isAffineHom g' _ hω)
@@ -419,19 +421,19 @@ a field-valued point `Spec K ⟶ Spec k` is a base change of `X` along `K/k`, to
 fibre `V` over the identity point is isomorphic to `X`, which is then the base change of `V` along
 the identity of `k`. -/
 theorem isStableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff {g : ℕ} (hg : 2 ≤ g)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k)))
-    [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
     IsStableCurveFamilyOfFibreGenus B hZ g (curveFamilyOfScheme X B hZ hk hdim) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-      haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+      haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
       Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
         (∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C) ∧
         ∀ C : X.left.IdealSheafData, ¬ IsRationalBridge k X.left C := by
   have hX : B.Contains X.left :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk
-  have hid : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) := by
-    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
+  have hid : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) := by
+    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   have hfibsq : ∀ (p : Space.FieldValuedPoint B integerBase hZ
       (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj)
       (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject)
@@ -439,7 +441,7 @@ theorem isStableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff {g : ℕ} (hg : 
       IsPullback q (yoneda.map v) (curveFamilyOfScheme X B hZ hk hdim).toBase.hom
         (yonedaEquiv.symm p.value) →
       ∃ a : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ X.left,
-        @IsPullback Scheme.{u} _ _ _ (Spec (.of p.carrier)) (Spec (.of k)) a
+        @IsPullback AlgebraicGeometry.Scheme.{u} _ _ _ (AlgebraicGeometry.Spec (.of p.carrier)) (AlgebraicGeometry.Spec (.of k)) a
           ((BigFppfOver.toScheme B integerBase hZ).map v) X.hom
           ((BigFppfOver.toScheme B integerBase hZ).map p.value) := by
     intro p V v q hq
@@ -456,9 +458,9 @@ theorem isStableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff {g : ℕ} (hg : 
       equidimensional_of_isIso_globalSections_of_dimension_one k X.hom hdim1
     let p₀ : Space.FieldValuedPoint B integerBase hZ
         (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj :=
-      ⟨k, hk, specULiftZIsTerminal.from _, 𝟙 _⟩
+      ⟨k, hk, AlgebraicGeometry.specULiftZIsTerminal.from _, 𝟙 _⟩
     have hp₀ : (BigFppfOver.toScheme B integerBase hZ).map p₀.value =
-        Spec.map (CommRingCat.ofHom (algebraMap k k)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) := by
       rw [hid]
       exact (BigFppfOver.toScheme B integerBase hZ).map_id _
     obtain ⟨V, v, q, hq, hgV⟩ := hfib p₀
@@ -468,19 +470,19 @@ theorem isStableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff {g : ℕ} (hg : 
     obtain ⟨V', v', q', hq', hV'⟩ := hst p₀
     obtain ⟨a', ha'⟩ := hfibsq p₀ V' v' q' hq'
     rw [hp₀] at ha'
-    have ha'' : @IsPullback Scheme.{u} _ _ _ (Spec (.of k)) (Spec (.of k)) a'
-        ((BigFppfOver.toScheme B integerBase hZ).map v') X.hom (𝟙 (Spec (.of k))) := by
+    have ha'' : @IsPullback AlgebraicGeometry.Scheme.{u} _ _ _ (AlgebraicGeometry.Spec (.of k)) (AlgebraicGeometry.Spec (.of k)) a'
+        ((BigFppfOver.toScheme B integerBase hZ).map v') X.hom (𝟙 (AlgebraicGeometry.Spec (.of k))) := by
       rwa [hid] at ha'
     have : IsIso a' := ha''.isIso_fst_of_isIso
-    have hinv : @IsPullback Scheme.{u} _ _ _ (Spec (.of k)) (Spec (.of k)) (inv a') X.hom
+    have hinv : @IsPullback AlgebraicGeometry.Scheme.{u} _ _ _ (AlgebraicGeometry.Spec (.of k)) (AlgebraicGeometry.Spec (.of k)) (inv a') X.hom
         ((BigFppfOver.toScheme B integerBase hZ).map v')
-        (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
       rw [hid]
       refine IsPullback.of_horiz_isIso ⟨?_⟩
       rw [Category.comp_id, IsIso.inv_comp_eq, ha''.w, Category.comp_id]
-    have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v') :=
+    have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v') :=
       isProper_of_isPullback_specMapAlgebraMap k k a' _ X.hom ha'
-    have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         ((BigFppfOver.toScheme B integerBase hZ).map v').appTop) :=
       isIso_globalSections_baseChange k k a' _ X.hom ha'
     have hXst := HasGenusTwoNoRationalTailNoRationalBridge.of_isPullback k k hinv
@@ -493,7 +495,7 @@ theorem isStableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff {g : ℕ} (hg : 
     have hpre : IsPrestableCurveFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) :=
       (isPrestableCurveFamily_curveFamilyOfScheme_iff hk X hdim).2 ⟨hnodal, hdim1, hH0⟩
     have hXst : HasGenusTwoNoRationalTailNoRationalBridge k X.hom :=
-      ⟨hgen ▸ hg, htail, inferInstanceAs (IsProper X.hom), hbridge⟩
+      ⟨hgen ▸ hg, htail, inferInstanceAs (AlgebraicGeometry.IsProper X.hom), hbridge⟩
     have key : ∀ p : Space.FieldValuedPoint B integerBase hZ
         (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj,
         ∃ (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject)
@@ -511,8 +513,8 @@ theorem isStableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff {g : ℕ} (hg : 
         AlgebraicSpaces.isPullback_hom B integerBase hZ hsq
       obtain ⟨a, ha⟩ := hfibsq p V v q.hom hsq'
       set φ := (BigFppfOver.toScheme B integerBase hZ).map p.value
-      let : Algebra k p.carrier := (Spec.preimage φ).hom.toAlgebra
-      have hφ : Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = φ := Spec.map_preimage φ
+      let : Algebra k p.carrier := (AlgebraicGeometry.Spec.preimage φ).hom.toAlgebra
+      have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k p.carrier)) = φ := AlgebraicGeometry.Spec.map_preimage φ
       rw [← hφ] at ha
       refine ⟨V, v, q.hom, hsq', ?_, ?_⟩
       · exact HasGenusTwoNoRationalTailNoRationalBridge.of_isPullback k p.carrier ha hdim1
@@ -542,8 +544,8 @@ base changes. (b) ⟺ (c) is
 `AlgebraicGeometry.forall_not_isRationalTail_and_isRationalBridge_iff_isAmple`. -/
 @[sga "7 I 5.1" "special case"]
 theorem factors_moduliStableCurvesOfGenus_over_field_iff {g : ℕ} (hg : 2 ≤ g)
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k)))
-    [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k)))
+    [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
     (∀ (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -551,30 +553,30 @@ theorem factors_moduliStableCurvesOfGenus_over_field_iff {g : ℕ} (hg : 2 ≤ g
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsStableCurveFamilyOfFibreGenus B hZ g),
           z ⋙ ObjectProperty.ι (IsStableCurveFamilyOfFibreGenus B hZ g) = y) ↔
-        letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-        haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+        letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+        haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
         Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
           (∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C) ∧
           ∀ C : X.left.IdealSheafData, ¬ IsRationalBridge k X.left C)) ∧
-    ((letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-      haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+    ((letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+      haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
       Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
         (∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C) ∧
         ∀ C : X.left.IdealSheafData, ¬ IsRationalBridge k X.left C) ↔
-      letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-      haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+      letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+      haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
       ∃ (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X.left)
         (hdim1 : topologicalKrullDim X.left = 1)
-        (hH0 : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop)),
+        (hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop)),
         genus X.hom = g ∧
           haveI := hH0
-          haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ Spec (.of k))
+          haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ AlgebraicGeometry.Spec (.of k))
           letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X.left
             hdim1 hnodal
           Scheme.Modules.IsAmple X.left
-            (Stacks.Duality.dualizingSheafOverField (X.left ↘ Spec (.of k)))) := by
+            (Stacks.Duality.dualizingSheafOverField (X.left ↘ AlgebraicGeometry.Spec (.of k)))) := by
   refine ⟨fun U y hy e => ?_, ?_⟩
   · rw [← isStableCurveFamilyOfFibreGenus_curveFamilyOfScheme_iff (hZ := hZ) hg hk X hdim]
     constructor
@@ -585,16 +587,16 @@ theorem factors_moduliStableCurvesOfGenus_over_field_iff {g : ℕ} (hg : 2 ≤ g
         CurveFamily.isStableCurveFamilyOfFibreGenus_of_hom B hZ
           (y.map (Over.homMk T.hom (by simp)) ≫ e.hom) h
       exact ⟨ObjectProperty.lift (IsStableCurveFamilyOfFibreGenus B hZ g) y hall, rfl⟩
-  · let : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-    have : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+  · let : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+    have : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
     constructor
     · rintro ⟨hnodal, hdim1, hH0, hgen, htail, hbridge⟩
-      have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hH0
+      have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hH0
       exact ⟨hnodal, hdim1, hH0, hgen,
         (forall_not_isRationalTail_and_isRationalBridge_iff_isAmple hdim1 hnodal
           (hgen ▸ hg)).1 ⟨htail, hbridge⟩⟩
     · rintro ⟨hnodal, hdim1, hH0, hgen, hω⟩
-      have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop) := hH0
+      have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop) := hH0
       obtain ⟨htail, hbridge⟩ :=
         (forall_not_isRationalTail_and_isRationalBridge_iff_isAmple hdim1 hnodal
           (hgen ▸ hg)).2 hω
@@ -603,3 +605,4 @@ theorem factors_moduliStableCurvesOfGenus_over_field_iff {g : ℕ} (hg : 2 ≤ g
 end AlgebraicGeometry
 
 end
+end Stacks

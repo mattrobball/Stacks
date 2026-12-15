@@ -44,16 +44,18 @@ covering `U ×_F T ⟶ T`, and the values are compatible by
 `AlgebraicGeometry.Space.atlas_extension_gamma_compatible`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The extension to all scheme charts of the restriction of an all-chart family to the étale
@@ -66,9 +68,9 @@ theorem globalFunctionsChartEquiv_chartFunctionsToSmall (t : chartFunctions B S 
 section Equalizer
 
 variable {U R : BigFppfOver B S hS} (p : yoneda.obj U ⟶ F)
-  (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf p)
-  (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf p)
   (r₁ r₂ : R ⟶ U) (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) p p)
 
@@ -110,18 +112,18 @@ theorem exists_globalFunctionsToChart_eq_iff (c : Γ((BigFppfOver.toScheme B S h
   have hex : ∀ j : CostructuredArrow yoneda F, ∃ (P : BigFppfOver B S hS) (α : P ⟶ j.left)
       (pHom : P ⟶ U) (v : Γ((BigFppfOver.toScheme B S hS).obj j.left, ⊤)),
       IsPullback (yoneda.map pHom) (yoneda.map α) p j.hom ∧
-        Etale ((BigFppfOver.toScheme B S hS).map α) ∧
-        Surjective ((BigFppfOver.toScheme B S hS).map α) ∧
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom v =
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom c := by
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map α) ∧
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map α).op).hom v =
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom c := by
     intro j
     obtain ⟨P, α, q, hpb⟩ := hpe.1 j.hom
-    have hαE : Etale ((BigFppfOver.toScheme B S hS).map α) := hpe.2 j.hom q α hpb
-    have hαS : Surjective ((BigFppfOver.toScheme B S hS).map α) := hps.2 j.hom q α hpb
+    have hαE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α) := hpe.2 j.hom q α hpb
+    have hαS : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map α) := hps.2 j.hom q α hpb
     let pHom := Yoneda.fullyFaithful.preimage q
     have hpHom : yoneda.map pHom = q := Yoneda.fullyFaithful.map_preimage q
     obtain ⟨v, hv, -⟩ := existsUnique_gamma_of_etale_surjection B S hS α hαS hαE
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom c) (by
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pHom).op).hom c) (by
         intro Z g₁ g₂ hg
         rw [gamma_map_comp, gamma_map_comp, ← Functor.map_comp, ← Functor.map_comp]
         exact gamma_eq_of_isPullback_kernelPair B S hS F p r₁ r₂ hR c hc _ _ (by
@@ -171,22 +173,22 @@ end Equalizer
 over `Spec A`, an `A`-algebra `A'` and `P = X ×_{Spec A} Spec A'`, the functions on `P` are
 `A' ⊗_A Γ(X)`, an elementary tensor `a ⊗ c` being the product of the pullbacks of `a` and `c`. -/
 theorem exists_addEquiv_tensor_of_isPullback_spec {A A' : Type u} [CommRing A] [CommRing A']
-    [Algebra A A'] {X P : Scheme.{u}} [IsAffine X] {f : X ⟶ Spec (.of A)} {fst : P ⟶ X}
-    {snd : P ⟶ Spec (.of A')}
-    (h : IsPullback fst snd f (Spec.map (CommRingCat.ofHom (algebraMap A A')))) :
-    letI : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+    [Algebra A A'] {X P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {f : X ⟶ AlgebraicGeometry.Spec (.of A)} {fst : P ⟶ X}
+    {snd : P ⟶ AlgebraicGeometry.Spec (.of A')}
+    (h : IsPullback fst snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A')))) :
+    letI : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
     ∃ e : A' ⊗[A] Γ(X, ⊤) ≃+ Γ(P, ⊤), ∀ a c,
-      e (a ⊗ₜ c) = ((Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop) a * fst.appTop c := by
-  have hpo' : IsPushout ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)
+      e (a ⊗ₜ c) = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop) a * fst.appTop c := by
+  have hpo' : IsPushout ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop)
       (CommRingCat.ofHom (algebraMap A A')) fst.appTop
-      ((Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop) :=
-    (isPushout_appTop_of_isPullback h).of_iso (Scheme.ΓSpecIso (.of A)) (Iso.refl _)
-      (Scheme.ΓSpecIso (.of A')) (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
-  let : Algebra A Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop) :=
+    (AlgebraicGeometry.isPushout_appTop_of_isPullback h).of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)) (Iso.refl _)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')) (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
+  let : Algebra A Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom.toAlgebra
   let : Algebra Γ(X, ⊤) Γ(P, ⊤) := fst.appTop.hom.toAlgebra
-  let : Algebra A' Γ(P, ⊤) := ((Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop).hom.toAlgebra
+  let : Algebra A' Γ(P, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop).hom.toAlgebra
   let : Algebra A Γ(P, ⊤) := (CommRingCat.ofHom (algebraMap A A') ≫
-    (Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop).hom.toAlgebra
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ snd.appTop).hom.toAlgebra
   have : IsScalarTower A A' Γ(P, ⊤) := IsScalarTower.of_algebraMap_eq' rfl
   have : IsScalarTower A Γ(X, ⊤) Γ(P, ⊤) := IsScalarTower.of_algebraMap_eq'
     (congrArg CommRingCat.Hom.hom hpo'.w).symm
@@ -197,43 +199,43 @@ theorem exists_addEquiv_tensor_of_isPullback_spec {A A' : Type u} [CommRing A] [
 
 section BaseChangeChart
 
-variable {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'} (g : B.obj hS ⟶ B.obj hS')
+variable {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'} (g : B.obj hS ⟶ B.obj hS')
   {X : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u} {U R : BigFppfOver B S' hS'} (p : yoneda.obj U ⟶ X)
 
 /-- The base change along `g : S ⟶ S'` of a chart `p : U ⟶ X`: the chart `U ×_{S'} S ⟶ X_S`. -/
 noncomputable abbrev chartRelocalizeRestrict :
-    yoneda.obj ((Over.pullback g).obj U) ⟶ (OverShriek.relocalizeRestrict g).obj X :=
-  (OverShriek.restrictYonedaIso g U).hom ≫ (OverShriek.relocalizeRestrict g).map p
+    yoneda.obj ((Over.pullback g).obj U) ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj X :=
+  (CategoryTheory.OverShriek.restrictYonedaIso g U).hom ≫ (CategoryTheory.OverShriek.relocalizeRestrict g).map p
 
 /-- The base change of a chart which is `Q` after every representable base change is again so,
 for a morphism property `Q` of schemes respecting isomorphisms. -/
 private theorem presheaf_chartRelocalizeRestrict_of_respectsIso
-    (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     (hp : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S' hS')).presheaf p) :
     (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
       (chartRelocalizeRestrict B g p) := by
   have _ : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact MorphismProperty.RespectsIso.precomp _ _ _
-    (OverShriek.relative_relocalizeRestrict_map g
+    (CategoryTheory.OverShriek.relative_relocalizeRestrict_map g
       (inverseImage_restrictReindexSnd B S S' hS hS' g Q) hp)
 
 /-- The base change of a chart which is surjective after every representable base change is
 again so. -/
 theorem presheaf_surjective_chartRelocalizeRestrict
-    (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf p) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (chartRelocalizeRestrict B g p) :=
   presheaf_chartRelocalizeRestrict_of_respectsIso B g p _ hps
 
 /-- The base change of an étale chart is an étale chart. -/
 theorem presheaf_etale_chartRelocalizeRestrict
-    (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf p) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (chartRelocalizeRestrict B g p) :=
-  have _ : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   presheaf_chartRelocalizeRestrict_of_respectsIso B g p _ hpe
 
@@ -242,11 +244,11 @@ theorem isPullback_chartRelocalizeRestrict (r₁ r₂ : R ⟶ U)
     (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) p p) :
     IsPullback (yoneda.map ((Over.pullback g).map r₁)) (yoneda.map ((Over.pullback g).map r₂))
       (chartRelocalizeRestrict B g p) (chartRelocalizeRestrict B g p) := by
-  apply (hR.map (OverShriek.relocalizeRestrict g)).of_iso'
-    (OverShriek.restrictYonedaIso g R) (OverShriek.restrictYonedaIso g U)
-    (OverShriek.restrictYonedaIso g U) (Iso.refl _)
-  · exact (OverShriek.restrictYonedaIso_naturality g r₁).symm
-  · exact (OverShriek.restrictYonedaIso_naturality g r₂).symm
+  apply (hR.map (CategoryTheory.OverShriek.relocalizeRestrict g)).of_iso'
+    (CategoryTheory.OverShriek.restrictYonedaIso g R) (CategoryTheory.OverShriek.restrictYonedaIso g U)
+    (CategoryTheory.OverShriek.restrictYonedaIso g U) (Iso.refl _)
+  · exact (CategoryTheory.OverShriek.restrictYonedaIso_naturality g r₁).symm
+  · exact (CategoryTheory.OverShriek.restrictYonedaIso_naturality g r₂).symm
   · simp
   · simp
 
@@ -276,29 +278,29 @@ theorem bijective_iff_of_isEqualizer {A' G V W M N : Type*} (φ : A' → G) (ψ 
 
 section BaseChangeIff
 
-variable {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A A'] {hA : B.Contains (Spec (.of A))}
-  {hA' : B.Contains (Spec (.of A'))}
+variable {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A A'] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))}
 
 variable (A) in
 /-- The `A`-algebra structure on the functions of a scheme over `Spec A` of the big fppf site,
 given by its structure morphism. -/
-noncomputable abbrev siteObjectAlgebra (T : BigFppfOver B (Spec (.of A)) hA) :
-    Algebra A Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj T, ⊤) :=
-  ((Scheme.ΓSpecIso (.of A)).inv ≫ (B.inclusion.map T.hom).appTop).hom.toAlgebra
+noncomputable abbrev siteObjectAlgebra (T : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) :
+    Algebra A Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj T, ⊤) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ (B.inclusion.map T.hom).appTop).hom.toAlgebra
 
 /-- Pullback of functions along a morphism of schemes over `Spec A` is a map of `A`-algebras. -/
-noncomputable def siteObjectAlgHom {T T' : BigFppfOver B (Spec (.of A)) hA} (r : T ⟶ T') :
+noncomputable def siteObjectAlgHom {T T' : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA} (r : T ⟶ T') :
     letI := siteObjectAlgebra B A T
     letI := siteObjectAlgebra B A T'
-    Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj T', ⊤) →ₐ[A]
-      Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj T, ⊤) :=
+    Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj T', ⊤) →ₐ[A]
+      Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj T, ⊤) :=
   letI := siteObjectAlgebra B A T
   letI := siteObjectAlgebra B A T'
-  { ((BigFppfOver.toScheme B (Spec (.of A)) hA).map r).appTop.hom with
+  { ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map r).appTop.hom with
     commutes' := fun a => by
-      change (((Scheme.ΓSpecIso (.of A)).inv ≫ (B.inclusion.map T'.hom).appTop) ≫
+      change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ (B.inclusion.map T'.hom).appTop) ≫
         (B.inclusion.map r.left).appTop).hom a = _
-      rw [Category.assoc, ← Scheme.Hom.comp_appTop, ← Functor.map_comp, Over.w r]
+      rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp, Over.w r]
       rfl }
 
 /-- **Global functions of a base change along a ring map, through an affine presentation.** Let
@@ -310,58 +312,58 @@ pullbacks) is exact. Indeed `U_{A'} ⟶ X_{A'}` is again a surjective étale atl
 `R_{A'}`, its functions are `A' ⊗_A Γ(U)`, and global functions are the functions on an atlas
 equalized by its kernel pair. -/
 theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_iff
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    {U R : BigFppfOver B (Spec (.of A)) hA} (p : yoneda.obj U ⟶ X)
-    (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p)
-    (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p)
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    {U R : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA} (p : yoneda.obj U ⟶ X)
+    (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p)
+    (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p)
     (r₁ r₂ : R ⟶ U) (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) p p)
-    (hU : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U))
-    (hRa : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj R))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U))
+    (hRa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj R))
     (g : B.obj hA' ⟶ B.obj hA)
-    (hg : B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap A A'))) :
+    (hg : B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A'))) :
     letI := siteObjectAlgebra B A U
     letI := siteObjectAlgebra B A R
     Function.Bijective (algebraMap A'
-        (globalFunctions B (Spec (.of A')) hA' ((OverShriek.relocalizeRestrict g).obj X))) ↔
+        (globalFunctions B (AlgebraicGeometry.Spec (.of A')) hA' ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X))) ↔
       AlgHom.EqualizerTensorExact (siteObjectAlgHom B r₁) (siteObjectAlgHom B r₂) A' := by
   let := siteObjectAlgebra B A U
   let := siteObjectAlgebra B A R
   rw [AlgHom.equalizerTensorExact_iff_tmulOne]
-  let X' := (OverShriek.relocalizeRestrict g).obj X
-  have hX' : IsAlgebraicSpace B (Spec (.of A')) hA' X' :=
-    isAlgebraicSpace_relocalizeRestrict B (Spec (.of A')) (Spec (.of A)) hA' hA g X hX
+  let X' := (CategoryTheory.OverShriek.relocalizeRestrict g).obj X
+  have hX' : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A')) hA' X' :=
+    isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of A')) (AlgebraicGeometry.Spec (.of A)) hA' hA g X hX
   let p' := chartRelocalizeRestrict B g p
   have hps' := presheaf_surjective_chartRelocalizeRestrict B g p hps
   have hpe' := presheaf_etale_chartRelocalizeRestrict B g p hpe
   let U' := (Over.pullback g).obj U
   let R' := (Over.pullback g).obj R
-  let σ : A' → Γ((BigFppfOver.toScheme B (Spec (.of A')) hA').obj U', ⊤) := fun a =>
-    ((Scheme.ΓSpecIso (.of A')).inv ≫ (B.inclusion.map U'.hom).appTop) a
-  have hpb (T : BigFppfOver B (Spec (.of A)) hA) : IsPullback
+  let σ : A' → Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A')) hA').obj U', ⊤) := fun a =>
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ (B.inclusion.map U'.hom).appTop) a
+  have hpb (T : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) : IsPullback
       (B.inclusion.map (pullback.fst T.hom g)) (B.inclusion.map (pullback.snd T.hom g))
-      (B.inclusion.map T.hom) (Spec.map (CommRingCat.ofHom (algebraMap A A'))) :=
+      (B.inclusion.map T.hom) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A'))) :=
     hg ▸ (IsPullback.of_hasPullback T.hom g).map B.inclusion
-  have : IsAffine (B.inclusion.obj U.left) := hU
-  have : IsAffine (B.inclusion.obj R.left) := hRa
-  obtain ⟨eU, heU⟩ : ∃ e : A' ⊗[A] Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U, ⊤) ≃+
-      Γ((BigFppfOver.toScheme B (Spec (.of A')) hA').obj U', ⊤), ∀ a c,
-      e (a ⊗ₜ c) = ((Scheme.ΓSpecIso (.of A')).inv ≫
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj U.left) := hU
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj R.left) := hRa
+  obtain ⟨eU, heU⟩ : ∃ e : A' ⊗[A] Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U, ⊤) ≃+
+      Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A')) hA').obj U', ⊤), ∀ a c,
+      e (a ⊗ₜ c) = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫
         (B.inclusion.map (pullback.snd U.hom g)).appTop) a *
           (B.inclusion.map (pullback.fst U.hom g)).appTop c :=
     exists_addEquiv_tensor_of_isPullback_spec (hpb U)
-  obtain ⟨eR, heR⟩ : ∃ e : A' ⊗[A] Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj R, ⊤) ≃+
-      Γ((BigFppfOver.toScheme B (Spec (.of A')) hA').obj R', ⊤), ∀ a c,
-      e (a ⊗ₜ c) = ((Scheme.ΓSpecIso (.of A')).inv ≫
+  obtain ⟨eR, heR⟩ : ∃ e : A' ⊗[A] Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj R, ⊤) ≃+
+      Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A')) hA').obj R', ⊤), ∀ a c,
+      e (a ⊗ₜ c) = ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫
         (B.inclusion.map (pullback.snd R.hom g)).appTop) a *
           (B.inclusion.map (pullback.fst R.hom g)).appTop c :=
     exists_addEquiv_tensor_of_isPullback_spec (hpb R)
   have hF1 (a : A') : eU (AlgHom.tmulOne A _ A' a) = σ a := by
     rw [AlgHom.tmulOne_apply, heU, map_one, mul_one]
     rfl
-  have hF2 (r : R ⟶ U) (x : A' ⊗[A] Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U, ⊤)) :
-      ((BigFppfOver.toScheme B (Spec (.of A')) hA').map ((Over.pullback g).map r)).appTop
+  have hF2 (r : R ⟶ U) (x : A' ⊗[A] Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U, ⊤)) :
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A')) hA').map ((Over.pullback g).map r)).appTop
           (eU x) = eR ((siteObjectAlgHom B r).toLinearMap.lTensor A' x) := by
     induction x with
     | add x y hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
@@ -377,14 +379,14 @@ theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_iff
         rw [← Functor.map_comp, ← Functor.map_comp]
         exact congrArg B.inclusion.map (pullback.lift_fst _ _ _)
       congr 1
-      · change ((Scheme.ΓSpecIso (.of A')).inv ≫ (B.inclusion.map (pullback.snd U.hom g)).appTop ≫
+      · change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A')).inv ≫ (B.inclusion.map (pullback.snd U.hom g)).appTop ≫
           (B.inclusion.map ((Over.pullback g).map r).left).appTop) a = _
-        rw [← Scheme.Hom.comp_appTop, h1]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, h1]
       · change ((B.inclusion.map (pullback.fst U.hom g)).appTop ≫
           (B.inclusion.map ((Over.pullback g).map r).left).appTop) c =
             ((B.inclusion.map r.left).appTop ≫
               (B.inclusion.map (pullback.fst R.hom g)).appTop) c
-        rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, h2]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, h2]
   simp only [LinearMap.lTensor_sub, LinearMap.sub_apply, sub_eq_zero]
   exact bijective_iff_of_isEqualizer _ _
     (injective_globalFunctionsToChart_of_atlas B _ hA' X' hX' p' hps' hpe') _ _
@@ -399,23 +401,23 @@ theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_iff
 functions of `X` are `A` exactly when `0 → A → Γ(U) → Γ(R)` is exact, the last map being the
 difference of the two pullbacks. No affineness is needed. -/
 theorem bijective_algebraMap_globalFunctions_iff
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    {U R : BigFppfOver B (Spec (.of A)) hA} (p : yoneda.obj U ⟶ X)
-    (hps : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p)
-    (hpe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p)
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    {U R : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA} (p : yoneda.obj U ⟶ X)
+    (hps : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p)
+    (hpe : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p)
     (r₁ r₂ : R ⟶ U) (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) p p) :
     letI := siteObjectAlgebra B A U
     letI := siteObjectAlgebra B A R
-    Function.Bijective (algebraMap A (globalFunctions B (Spec (.of A)) hA X)) ↔
+    Function.Bijective (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X)) ↔
       AlgHom.EqualizerTensorExact (siteObjectAlgHom B r₁) (siteObjectAlgHom B r₂) A := by
   let := siteObjectAlgebra B A U
   let := siteObjectAlgebra B A R
   rw [AlgHom.equalizerTensorExact_iff_tmulOne]
   simp only [LinearMap.lTensor_sub, LinearMap.sub_apply, sub_eq_zero]
-  have hF2 (r : R ⟶ U) (x : A ⊗[A] Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U, ⊤)) :
-      ((BigFppfOver.toScheme B (Spec (.of A)) hA).map r).appTop (TensorProduct.lid A _ x) =
+  have hF2 (r : R ⟶ U) (x : A ⊗[A] Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U, ⊤)) :
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).map r).appTop (TensorProduct.lid A _ x) =
         TensorProduct.lid A _ ((siteObjectAlgHom B r).toLinearMap.lTensor A x) := by
     induction x with
     | add x y hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
@@ -437,3 +439,4 @@ end BaseChangeIff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

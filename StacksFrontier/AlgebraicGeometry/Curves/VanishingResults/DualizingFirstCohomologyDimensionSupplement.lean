@@ -23,12 +23,13 @@ need imports beyond those of that module.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite AlgebraicGeometry
-  TopologicalSpace CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
+  _root_.TopologicalSpace _root_.CategoryTheory.Triangulated
 
 universe u
 
@@ -57,3 +58,4 @@ instance isLE_unitQuasiCoherent_obj :
 end AlgebraicGeometry.CohenMacaulayCurveSituation
 
 end
+end Stacks

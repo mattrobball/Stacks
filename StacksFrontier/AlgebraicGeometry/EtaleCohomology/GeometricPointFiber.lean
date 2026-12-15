@@ -53,15 +53,17 @@ colimit-existence assumption.
 * [Stacks Project, Tag 04FM](https://stacks.math.columbia.edu/tag/04FM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- A morphism of the small étale site of `S` commutes with the structure morphisms to `S`. -/
 public theorem SmallEtale.toScheme_map_comp {U V : SmallEtale B S hS} (f : U ⟶ V) :
@@ -88,7 +90,7 @@ public def geometricPointFiber : SmallEtale B S hS ⥤ Type u where
 
 /-- Forget the size cutoff on an étale neighborhood. -/
 private def neighborhoodInclusion : (geometricPointFiber B S hS s).Elements ⥤
-    (Scheme.pointSmallEtale s.hom).fiber.Elements where
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements where
   obj U := .mk (obj := MorphismProperty.Over.mk _ (B.inclusion.map U.obj.obj.hom) U.obj.property)
     (Over.homMk U.val.val U.val.property)
   map {U V} f := Functor.Elements.homMk
@@ -108,26 +110,26 @@ private instance : (neighborhoodInclusion B S hS s).Full where
 
 /-- Every neighborhood has an affine refinement inside the chosen size cutoff. -/
 private theorem exists_neighborhood_refinement
-    (U : (Scheme.pointSmallEtale s.hom).fiber.Elements) :
-    ∃ V, IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧
+    (U : (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements) :
+    ∃ V, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧
       Nonempty ((neighborhoodInclusion B S hS s).obj V ⟶ U) := by
   let p : s.source ⟶ U.obj.left := U.val.left
-  obtain ⟨R, j, hj, y, hy⟩ : ∃ (R : CommRingCat.{u}) (j : Spec R ⟶ U.obj.left)
-      (_ : IsOpenImmersion j) (y : s.source ⟶ Spec R), y ≫ j = U.val.left := by
-    obtain ⟨R, j, _, hj, _⟩ := Scheme.exists_affine_mem_range_and_range_subset
+  obtain ⟨R, j, hj, y, hy⟩ : ∃ (R : CommRingCat.{u}) (j : AlgebraicGeometry.Spec R ⟶ U.obj.left)
+      (_ : AlgebraicGeometry.IsOpenImmersion j) (y : s.source ⟶ AlgebraicGeometry.Spec R), y ≫ j = U.val.left := by
+    obtain ⟨R, j, _, hj, _⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
       (x := p.base (default : s.source)) (U := ⊤) (by simp)
-    refine ⟨R, j, inferInstance, _, IsOpenImmersion.lift_fac j p ?_⟩
+    refine ⟨R, j, inferInstance, _, AlgebraicGeometry.IsOpenImmersion.lift_fac j p ?_⟩
     rintro _ ⟨a, rfl⟩
     rwa [Subsingleton.elim a default]
-  have hjf : Etale (j ≫ U.obj.hom) := inferInstance
-  have hR : B.Contains (Spec R) :=
+  have hjf : AlgebraicGeometry.Etale (j ≫ U.obj.hom) := inferInstance
+  have hR : B.Contains (AlgebraicGeometry.Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType (j ≫ U.obj.hom)).trans_lt hS
   let V : SmallEtale B S hS :=
-    ⟨Over.mk (ObjectProperty.homMk (j ≫ U.obj.hom) : B.obj (Spec R) hR ⟶ B.obj S hS), hjf⟩
+    ⟨Over.mk (ObjectProperty.homMk (j ≫ U.obj.hom) : B.obj (AlgebraicGeometry.Spec R) hR ⟶ B.obj S hS), hjf⟩
   have hyS : y ≫ (j ≫ U.obj.hom) = s.hom := by
     rw [← Category.assoc, hy]
     exact Over.w U.val
-  refine ⟨.mk (obj := V) ⟨y, hyS⟩, inferInstanceAs (IsAffine (Spec R)),
+  refine ⟨.mk (obj := V) ⟨y, hyS⟩, inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R)),
     ⟨Functor.Elements.homMk (MorphismProperty.Over.homMk j rfl (by trivial))
       (Over.OverMorphism.ext hy)⟩⟩
 
@@ -136,7 +138,7 @@ affine one. -/
 public theorem exists_isAffine_refinement_geometricPointFiber
     (a : (geometricPointFiber B S hS s).Elements) :
     ∃ b : (geometricPointFiber B S hS s).Elements,
-      IsAffine ((SmallEtale.toScheme B S hS).obj b.obj) ∧ Nonempty (b ⟶ a) := by
+      AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj b.obj) ∧ Nonempty (b ⟶ a) := by
   obtain ⟨V, hV, ⟨f⟩⟩ :=
     exists_neighborhood_refinement B S hS s ((neighborhoodInclusion B S hS s).obj a)
   exact ⟨V, hV, ⟨(neighborhoodInclusion B S hS s).preimage f⟩⟩
@@ -157,7 +159,7 @@ public instance geometricPointFiber_initiallySmall :
     InitiallySmall.{u} (geometricPointFiber B S hS s).Elements := by
   let G := neighborhoodInclusion B S hS s
   obtain ⟨T, hT, h⟩ := InitiallySmall.exists_small_weakly_initial_set.{u}
-    (Scheme.pointSmallEtale s.hom).fiber.Elements
+    (AlgebraicGeometry.Scheme.pointSmallEtale s.hom).fiber.Elements
   choose V _hVaff hV using fun t : T => exists_neighborhood_refinement B S hS s t.val
   have : Small.{u} T := hT
   apply initiallySmall_of_small_weakly_initial_set (Set.range V)
@@ -182,3 +184,4 @@ public def etaleStalk {A : Type v} [Category.{w} A] (F : (SmallEtale B S hS)ᵒ�
 end AlgebraicGeometry
 
 end
+end Stacks

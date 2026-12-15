@@ -29,8 +29,8 @@ by `c`, `e(g^* a, g^* b) = (w c) e(a, b)`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -50,7 +50,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {N : �
 
 /-- `Hⁱ(X, ℤ/N) ≃+ Hⁱ(X, μ_N)`: through the forgetful functor and `UΛ_X ≅ μ_N`, `1 ↦ ζ`. -/
 def extRootsOfUnityAddEquiv (i : ℕ) :
-    Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
+    Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology) i ≃+
       Sheaf.H.{u + 1, u + 1} (Stacks.Kummer.rootsOfUnitySheaf.{u, u + 1} X N) i :=
   (extForgetSheafHAddEquiv (ZMod N) X _ i).trans
@@ -59,7 +59,7 @@ def extRootsOfUnityAddEquiv (i : ℕ) :
 
 /-- `extRootsOfUnityAddEquiv` is the map induced by `UΛ_X ≅ μ_N` on `extForgetSheafH`. -/
 theorem extRootsOfUnityAddEquiv_apply {i : ℕ}
-    (e : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
+    (e : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology)
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N) X.smallEtaleTopology) i) :
     extRootsOfUnityAddEquiv f hζ hN i e =
       Sheaf.H.map (Stacks.Kummer.etaleModuleConstantUnderlyingIso f hζ hN).hom i
@@ -72,12 +72,12 @@ smooth proper curve over an algebraically closed field `k`, `ℓ` a prime invert
 whose pullback multiplies degrees by `c`. Then for every `n` there is a pairing
 `e : Pic(X)[ℓⁿ] × Pic(X)[ℓⁿ] → ℤ/ℓⁿ`, left nondegenerate, with `e(g^* a, g^* b) = (w c) e(a, b)`.
 -/
-theorem exists_weilPairing_of_twist [IsAlgClosed k] [IsCurve k f] [Smooth f] [IsProper f]
+theorem exists_weilPairing_of_twist [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) (g : X ⟶ X) (τ : k →+* k) (w : ℕ)
     (hg : g ≫ f = f ≫ Spec.map (CommRingCat.ofHom τ)) (hτ : ∀ x : k, τ x = x ^ w) (c : ℤ)
     (hdeg : ∀ L : ofScheme X,
-      picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le (schemePullbackClassHom g L) =
-        c * picardDegree f (IsCurve.topologicalKrullDim_eq_one (f := f)).le L) (n : ℕ) :
+      picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le (schemePullbackClassHom g L) =
+        c * picardDegree f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le L) (n : ℕ) :
     ∃ e : Submodule.torsionBy ℤ (ofScheme X) ((ℓ : ℤ) ^ n) →+
         Submodule.torsionBy ℤ (ofScheme X) ((ℓ : ℤ) ^ n) →+ ZMod (ℓ ^ n),
       (∀ a, (∀ b, e a b = 0) → a = 0) ∧
@@ -91,7 +91,7 @@ theorem exists_weilPairing_of_twist [IsAlgClosed k] [IsCurve k f] [Smooth f] [Is
   have hNk : IsUnit (N : k) := by rw [hNdef, Nat.cast_pow]; exact hℓ.pow n
   have : NeZero (N : k) := ⟨hNk.ne_zero⟩
   obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k N
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have hX : IsUnit ((N : ℕ) : Γ(X, ⊤)) := Stacks.Kummer.isUnit_globalSections f hNk
   have hsurj := Stacks.Kummer.surjective_sheafH_map_powMap_zero.{u + 1, u, u + 1} X (n := N)
     (Stacks.Kummer.exists_pow_eq_globalUnit.{u} X N f (Nat.pos_of_ne_zero hN0))
@@ -104,7 +104,7 @@ theorem exists_weilPairing_of_twist [IsAlgClosed k] [IsCurve k f] [Smooth f] [Is
   have hκ : ∀ y, ((κ y : Submodule.torsionBy ℤ (ofScheme X) ((ℓ : ℤ) ^ n)) : ofScheme X) =
       Stacks.Kummer.h1RootsOfUnityAddEquivPicardTorsion.{u + 1, u + 1, u} X N hN0 hX hsurj
         (extRootsOfUnityAddEquiv f hζ hN0 1 y) := fun y => rfl
-  have htw : ∀ {i : ℕ} (y : Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
+  have htw : ∀ {i : ℕ} (y : Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
       X.smallEtaleTopology) (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod N)
         X.smallEtaleTopology) i),
       Stacks.EtaleCohomology.rootsOfUnityPullbackMap.{u, u + 1, u + 1} g N i

@@ -27,13 +27,15 @@ affine and trivializes `ℒ` every trivialization of `x^*ℒ` is induced by a po
 * [Stacks Project, Tag 0EQG](https://stacks.math.columbia.edu/tag/0EQG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u}
@@ -45,7 +47,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
 
 section Generator
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A A' : AlgebraicSpaces B S hS} (f : A ⟶ A') (M : Modules.{u, u} B S hS A'.obj A'.property)
     (hM : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS A')
       (structureRingSheaf B S hS A').property M)
@@ -133,7 +135,7 @@ theorem isUnit_iso_hom_modulePullbackChartGenerator
 /-- **A point of a relative spectrum over an affine chart is determined by its chart reading.** -/
 theorem relativeSpecPoint_eq_of_chartEval {Xs : AlgebraicSpaces B S hS}
     {Al : AlgebraSheaf.{u, u} B S hS Xs.obj Xs.property} (hAq : Al.IsQuasicoherent)
-    (V : SmallEtale B S hS Xs.obj) [IsAffine (chartScheme V)] {T : BigFppfOver B S hS}
+    (V : SmallEtale B S hS Xs.obj) [AlgebraicGeometry.IsAffine (chartScheme V)] {T : BigFppfOver B S hS}
     (v : T ⟶ V.obj.left) (P P' : RelativeSpecPoint B S hS Al T) (hpt : P.pt = P'.pt)
     (h : yonedaEquiv.symm P.pt = yoneda.map v ≫ V.obj.hom)
     (h' : yonedaEquiv.symm P'.pt = yoneda.map v ≫ V.obj.hom)
@@ -220,7 +222,7 @@ theorem exists_trivial_affine_chartDiagram_at_point {Z : AlgebraicSpaces D.site 
     (f : Z ⟶ (⟨X, hp.1⟩ : AlgebraicSpaces D.site D.base D.base_mem))
     (U₀ : SmallEtale D.site D.base D.base_mem Z.obj) (z : chartScheme U₀) :
     ∃ (d : ChartDiagram D.site D.base D.base_mem Z.obj X f.hom) (k : d.U ⟶ U₀),
-      IsAffine (chartScheme d.V) ∧
+      AlgebraicGeometry.IsAffine (chartScheme d.V) ∧
       Nonempty (L.over d.V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over d.V)) ∧
         z ∈ Set.range ((BigFppfOver.toScheme D.site D.base D.base_mem).map
           ((SmallEtale.toOver D.site D.base D.base_mem _).map k)) := by
@@ -249,8 +251,8 @@ section Local
 
 variable {V : SmallEtale D.site D.base D.base_mem X}
     (e : L.over V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over V))
-    (hV : (SmallEtale.topology D.site D.base D.base_mem X).IsQuasiCompactObject V)
-    [IsAffine (chartScheme V)]
+    (hV : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (SmallEtale.topology D.site D.base D.base_mem X) V))
+    [AlgebraicGeometry.IsAffine (chartScheme V)]
 
 /-- The free generating family of `ℒ^{⊗ 1}` over the charts over `V` given by a trivialization of
 `ℒ` over `V`. -/
@@ -258,7 +260,7 @@ def laurentPieceOneGeneratorFamily (W : SmallEtale D.site D.base D.base_mem X) (
     (laurentPieceOne D p hp L hL).val.obj (op W) :=
   (laurentPieceOne D p hp L hL).val.map k.op (laurentChartGenerator D p hp L hL e 1)
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- Each member of `laurentPieceOneGeneratorFamily` freely generates `ℒ^{⊗ 1}` over its chart:
 `r ↦ r • e` is bijective. -/
 theorem bijective_smul_laurentPieceOneGeneratorFamily (W : SmallEtale D.site D.base D.base_mem X)
@@ -280,7 +282,7 @@ def laurentGeneratorFamily (W : SmallEtale D.site D.base D.base_mem X) (k : W �
   (laurentPieceOneIso D p hp L hL).inv.val.app (op W)
     (laurentPieceOneGeneratorFamily D p hp L hL e W k)
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The family `laurentGeneratorFamily` is compatible with restriction along morphisms of
 charts. -/
 theorem laurentGeneratorFamily_compat (W W' : SmallEtale D.site D.base D.base_mem X)
@@ -300,7 +302,7 @@ theorem laurentGeneratorFamily_compat (W W' : SmallEtale D.site D.base D.base_me
   exact h1.symm.trans (congrArg (fun z => (laurentPieceOneIso D p hp L hL).inv.val.app (op W') z)
     hpiece)
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- Each member of `laurentGeneratorFamily` freely generates `ℒ` over its chart: `r ↦ r • e` is
 bijective. -/
 theorem bijective_smul_laurentGeneratorFamily (W : SmallEtale D.site D.base D.base_mem X)
@@ -318,7 +320,7 @@ theorem bijective_smul_laurentGeneratorFamily (W : SmallEtale D.site D.base D.ba
   rw [hcomp]
   exact hτ.comp hb
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- Over `V` itself, `laurentPieceOneIso` sends the generator of `ℒ` to the degree-one generator
 `laurentChartGenerator`. -/
 theorem laurentPieceOneIso_hom_laurentGeneratorFamily :
@@ -331,7 +333,7 @@ theorem laurentPieceOneIso_hom_laurentGeneratorFamily :
   exact congrArg (fun φ => (ConcreteCategory.hom φ : _ → _) (laurentChartGenerator D p hp L hL e 1))
     ((laurentPieceOne D p hp L hL).val.map_id (op V))
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The Laurent coordinate is the degree-one generator. -/
 theorem laurentChartRingEquiv_T :
     laurentChartRingEquiv D p hp L hL e hV (LaurentPolynomial.T 1) =
@@ -352,7 +354,7 @@ def localTorsorRingMap (w : (Γ((BigFppfOver.toScheme D.site D.base D.base_mem).
     ((BigFppfOver.toScheme D.site D.base D.base_mem).map v).appTop.hom w).comp
       (laurentChartRingEquiv D p hp L hL e hV).symm.toRingHom)
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The ring map `localTorsorRingMap` restricts along the structure map `𝒪(V) ⟶ 𝒜(V)` to the
 ring map `𝒪(V) ⟶ Γ(U)` induced by `v`. -/
 theorem localTorsorRingMap_comm
@@ -368,7 +370,7 @@ theorem localTorsorRingMap_comm
     (RingEquiv.symm_apply_eq _).2 (laurentChartRingEquiv_C D p hp L hL e hV r).symm
   exact (congrArg (LaurentPolynomial.eval₂ _ w) h1).trans (LaurentPolynomial.eval₂_C _ _ _)
 
-omit [IsAffine (chartScheme V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme V)] in
 /-- The ring map `localTorsorRingMap` sends the degree-one generator to `w`. -/
 theorem localTorsorRingMap_generator
     (w : (Γ((BigFppfOver.toScheme D.site D.base D.base_mem).obj U, ⊤))ˣ) :
@@ -394,7 +396,7 @@ variable {U : BigFppfOver D.site D.base D.base_mem}
 /-- **The chart reading of a point of `T` over a chart trivializing `ℒ` is determined by the
 value of the degree-one generator.** -/
 theorem chartEval_eq_of_generator {V : SmallEtale D.site D.base D.base_mem X}
-    [IsAffine (chartScheme V)]
+    [AlgebraicGeometry.IsAffine (chartScheme V)]
     (e : L.over V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over V))
     {W : BigFppfOver D.site D.base D.base_mem} (v : W ⟶ V.obj.left)
     (P P' : RelativeSpecPoint D.site D.base D.base_mem (X := ⟨X, hp.1⟩)
@@ -407,7 +409,7 @@ theorem chartEval_eq_of_generator {V : SmallEtale D.site D.base D.base_mem X}
         (laurentPieceOneIncl D p hp L hL V (laurentChartGenerator D p hp L hL e 1))) :
     P.chartEval D.site D.base D.base_mem V v h = P'.chartEval D.site D.base D.base_mem V v h' := by
   have hqc := isQuasiCompactObject_of_isAffine D.site D.base D.base_mem X V
-    (inferInstance : IsAffine (chartScheme V))
+    (inferInstance : AlgebraicGeometry.IsAffine (chartScheme V))
   set φ := (P.chartEval D.site D.base D.base_mem V v h).hom
   set ψ := (P'.chartEval D.site D.base D.base_mem V v h').hom
   set ε := laurentChartRingEquiv D p hp L hL e hqc
@@ -434,7 +436,7 @@ theorem torsorPointAt_eq_of_generator {Z : AlgebraicSpaces D.site D.base D.base_
     (hq : t ≫ torsorOfInvertibleProjection D p hp L hL =
       t' ≫ torsorOfInvertibleProjection D p hp L hL)
     (d : ChartDiagram D.site D.base D.base_mem Z.obj X
-      (t ≫ torsorOfInvertibleProjection D p hp L hL).hom) [IsAffine (chartScheme d.V)]
+      (t ≫ torsorOfInvertibleProjection D p hp L hL).hom) [AlgebraicGeometry.IsAffine (chartScheme d.V)]
     (e : L.over d.V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over d.V))
     (h : (torsorPointAt D p hp L hL t d.U).chartEval D.site D.base D.base_mem d.V d.g
         (torsorPointAt_pt D p hp L hL t d)
@@ -461,7 +463,7 @@ theorem torsorHom_eq_of_chartEval (t t' : representedAlgebraicSpace D.site D.bas
     (hq : t ≫ torsorOfInvertibleProjection D p hp L hL =
       t' ≫ torsorOfInvertibleProjection D p hp L hL)
     (h : ∀ (d : ChartDiagram D.site D.base D.base_mem (yoneda.obj U) X
-        (t ≫ torsorOfInvertibleProjection D p hp L hL).hom), IsAffine (chartScheme d.V) →
+        (t ≫ torsorOfInvertibleProjection D p hp L hL).hom), AlgebraicGeometry.IsAffine (chartScheme d.V) →
       ∀ s : (laurentPieceOne D p hp L hL).val.obj (op d.V),
         (torsorPointAt D p hp L hL t d.U).chartEval D.site D.base D.base_mem d.V d.g
           (torsorPointAt_pt D p hp L hL t d) (laurentPieceOneIncl D p hp L hL d.V s) =
@@ -492,9 +494,9 @@ theorem torsorHom_eq_of_chartEval (t t' : representedAlgebraicSpace D.site D.bas
   have hcov : Sieve.generate (Presieve.ofArrows (fun z => (d z).U.obj.left) f) ∈
       BigFppfOver.topology D.site D.base D.base_mem U :=
     BigFppfOver.sieve_generate_ofArrows_mem_topology _ f
-      ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
+      ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
         ⟨fun x => ⟨x, hz x⟩, fun z => by
-          have : Etale ((BigFppfOver.toScheme D.site D.base D.base_mem).map (f z)) :=
+          have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme D.site D.base D.base_mem).map (f z)) :=
             etale_toScheme_toOver_map D.site D.base D.base_mem _ (k z)
           exact ⟨inferInstance, inferInstance⟩⟩)
   have hsep := ((isSheaf_iff_isSheaf_of_type _ _).1
@@ -586,7 +588,7 @@ abbrev chartDiagramSelfPostcomp : ChartDiagram D.site D.base D.base_mem
   ChartDiagram.postcompSource D.site D.base D.base_mem (chartDiagramSourceInclusion D p hp x d) x
     (isEtale_chartDiagramSourceInclusion D p hp x d) _ rfl (chartDiagramSelf D p hp x d)
 
-variable [IsAffine (chartScheme d.V)]
+variable [AlgebraicGeometry.IsAffine (chartScheme d.V)]
     (e : L.over d.V ≅ SheafOfModules.unit ((tensorStructureSheaf D p hp).over d.V))
 
 /-- **The restriction of `β` to the source chart of `d`**: the trivialization of `(ι ≫ x)^*ℒ`
@@ -598,7 +600,7 @@ def restrictedTrivialization :
           (representedAlgebraicSpace D.site D.base D.base_mem d.U.obj.left).property).O) :=
   modulePullbackRestrictIso D.site D.base D.base_mem (chartDiagramSourceInclusion D p hp x d) x L β
 
-omit [IsAffine (chartScheme d.V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme d.V)] in
 /-- `restrictedTrivialization` is the restriction `modulePullbackRestrictIso` of `β` along the
 inclusion of the source chart. -/
 theorem restrictedTrivialization_eq :
@@ -615,7 +617,7 @@ def trivializationValue :=
     (restrictedTrivialization D p hp L x β d).hom
 
 include hL in
-omit [IsAffine (chartScheme d.V)] in
+omit [AlgebraicGeometry.IsAffine (chartScheme d.V)] in
 /-- The value `trivializationValue` of the restriction of `β` on the generator is a unit. -/
 theorem isUnit_trivializationValue : IsUnit (trivializationValue D p hp L hL x β d e) :=
   isUnit_modulePullbackGeneratorValue D.site D.base D.base_mem
@@ -637,7 +639,7 @@ def localTorsorRelativePoint : RelativeSpecPoint D.site D.base D.base_mem (X := 
       (isQuasicoherent_laurentAlgebraSheaf D p hp L hL) d.V d.g _ (Equiv.symm_apply_apply _ _)
       (localTorsorRingMap D p hp L hL e
         (isQuasiCompactObject_of_isAffine D.site D.base D.base_mem X d.V
-          (inferInstance : IsAffine (chartScheme d.V))) d.g
+          (inferInstance : AlgebraicGeometry.IsAffine (chartScheme d.V))) d.g
         (trivializationUnit D p hp L hL x β d e))
       (localTorsorRingMap_comm D p hp L hL e _ d.g _)).choose⟩
 
@@ -648,13 +650,13 @@ theorem localTorsorRelativePoint_chartEval :
         (Equiv.symm_apply_apply _ _) =
       localTorsorRingMap D p hp L hL e
         (isQuasiCompactObject_of_isAffine D.site D.base D.base_mem X d.V
-          (inferInstance : IsAffine (chartScheme d.V))) d.g
+          (inferInstance : AlgebraicGeometry.IsAffine (chartScheme d.V))) d.g
         (trivializationUnit D p hp L hL x β d e) :=
   (exists_chartEval_eq D.site D.base D.base_mem (X := ⟨X, hp.1⟩) _
       (isQuasicoherent_laurentAlgebraSheaf D p hp L hL) d.V d.g _ (Equiv.symm_apply_apply _ _)
       (localTorsorRingMap D p hp L hL e
         (isQuasiCompactObject_of_isAffine D.site D.base D.base_mem X d.V
-          (inferInstance : IsAffine (chartScheme d.V))) d.g
+          (inferInstance : AlgebraicGeometry.IsAffine (chartScheme d.V))) d.g
         (trivializationUnit D p hp L hL x β d e))
       (localTorsorRingMap_comm D p hp L hL e _ d.g _)).choose_spec
 
@@ -702,7 +704,7 @@ theorem localTorsorHom_chartEval :
         (chartDiagramSelf D p hp x d)) =
       localTorsorRingMap D p hp L hL e
         (isQuasiCompactObject_of_isAffine D.site D.base D.base_mem X d.V
-          (inferInstance : IsAffine (chartScheme d.V))) d.g
+          (inferInstance : AlgebraicGeometry.IsAffine (chartScheme d.V))) d.g
         (trivializationUnit D p hp L hL x β d e) :=
   (RelativeSpecPoint.chartEval_congr D.site D.base D.base_mem (X := ⟨X, hp.1⟩) d.V
     (rfl : d.g = d.g) (torsorPointAt_localTorsorHom D p hp L hL x β d e)
@@ -725,7 +727,7 @@ theorem localTorsorHom_chartEval_generator :
   have e0 := laurentPieceOneIso_hom_laurentGeneratorFamily D p hp L hL e
   have e3 := localTorsorRingMap_generator D p hp L hL e
     (isQuasiCompactObject_of_isAffine D.site D.base D.base_mem X d.V
-      (inferInstance : IsAffine (chartScheme d.V))) d.g (trivializationUnit D p hp L hL x β d e)
+      (inferInstance : AlgebraicGeometry.IsAffine (chartScheme d.V))) d.g (trivializationUnit D p hp L hL x β d e)
   have e1 := localTorsorHom_chartEval D p hp L hL x β d e
   change ((torsorPointAt D p hp L hL (localTorsorHom D p hp L hL x β d e)
       (chartDiagramSelf D p hp x d).U).chartEval D.site D.base D.base_mem d.V d.g
@@ -784,3 +786,4 @@ end ExistenceLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

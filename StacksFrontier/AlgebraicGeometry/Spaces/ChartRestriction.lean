@@ -57,9 +57,10 @@ of two independent universes, and leaving instance search to recover the categor
 functor over-constrains it; naming them determines both from the presheaves themselves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
@@ -210,3 +211,4 @@ noncomputable def restrictToChart (G : Modules.{u, m} B S hS X hX)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

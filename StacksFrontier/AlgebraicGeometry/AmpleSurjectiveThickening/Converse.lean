@@ -47,7 +47,7 @@ affine by [Stacks, Tag 01YQ].
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
 universe u
@@ -125,7 +125,7 @@ theorem isAmple_of_isAmple_modulePullback_of_surjective [IsClosedImmersion i] [S
 homeomorphism of underlying topological spaces — that is, a closed immersion surjective on points
 — and let `L` be an invertible `𝒪_X`-module. Then `i^* L` is ample on `Z` if and only if `L` is
 ample on `X`. -/
-theorem isAmple_modulePullback_iff_isAmple [IsClosedImmersion i] [Surjective i] [IsNoetherian X] :
+theorem isAmple_modulePullback_iff_isAmple [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X] :
     Stacks.Ample.IsAmple Z ((modulePullback i.toLRSHom.toShHom).obj L) ↔
       Stacks.Ample.IsAmple X L :=
   ⟨isAmple_of_isAmple_modulePullback_of_surjective i L,

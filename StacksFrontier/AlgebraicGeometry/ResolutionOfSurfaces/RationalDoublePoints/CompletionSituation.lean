@@ -40,13 +40,15 @@ regular because regularity can be read off the completion ([Stacks, Tag 07NY]).
 * [Stacks Project, Tag 07NY](https://stacks.math.columbia.edu/tag/07NY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The completion of a Noetherian local ring is complete for its own maximal ideal. -/
 theorem isAdicComplete_maximalIdeal_adicCompletion (A : Type u) [CommRing A] [IsLocalRing A]
@@ -64,7 +66,7 @@ def completion (S : RationalDoublePointSituation.{u}) : RationalDoublePointSitua
   normalDomain := S.completion_normalDomain
   nagata := IsLocalRing.isNagataRing_adicCompletion_maximalIdeal
   dimension_two :=
-    (_root_.ringKrullDim_adicCompletion_maximalIdeal (A := S.A)).symm.trans S.dimension_two
+    (ringKrullDim_adicCompletion_maximalIdeal (A := S.A)).symm.trans S.dimension_two
   definesRationalSingularity :=
     letI := S.completion_normalDomain
     (definesRationalSingularity_adicCompletion_and_isNormalDomain_stalk_blowUp S.A S.nagata
@@ -116,3 +118,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

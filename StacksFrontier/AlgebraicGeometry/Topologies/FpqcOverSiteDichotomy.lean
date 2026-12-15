@@ -169,10 +169,10 @@ lemma baseChangeSectionsIso_hom (A : Over X.left) :
 
 /-- `AlgebraicGeometry.pullbackSectionsMap` is an instance of `Stacks.Sites.topUnitMap`. -/
 lemma pullbackSectionsMap_eq_topUnitMap {A B : Over S} (g : A ⟶ B) :
-    pullbackSectionsMap F g =
+    AlgebraicGeometry.pullbackSectionsMap F g =
       topUnitMap g.left ((Scheme.Modules.pullbackComp g.left B.hom).hom.app F ≫
         (Scheme.Modules.pullbackCongr (Over.w g)).hom.app F) := by
-  rw [topUnitMap, pullbackSectionsMap]
+  rw [topUnitMap, AlgebraicGeometry.pullbackSectionsMap]
   exact (congrArg (_ ≫ ·) (((Scheme.Modules.pullback A.hom).obj F).presheaf.map_id _)).trans
     (Category.comp_id _)
 
@@ -183,11 +183,11 @@ two comparison isomorphisms and the two pullback maps on sections commutes.  Sta
 source is a variable and can be eliminated. -/
 lemma pullbackSectionsMap_baseChange_mk {A₀ B₀ : Scheme.{u}} (j : A₀ ⟶ B₀) (h₂ : B₀ ⟶ X.left)
     (h₁ : A₀ ⟶ X.left) (hw : j ≫ h₂ = h₁) :
-    pullbackSectionsMap F ((Over.map X.hom).map
+    AlgebraicGeometry.pullbackSectionsMap F ((Over.map X.hom).map
           (Over.homMk j hw : Over.mk h₁ ⟶ Over.mk h₂)) ≫
         (baseChangeSectionsIso F X (Over.mk h₁)).hom =
       (baseChangeSectionsIso F X (Over.mk h₂)).hom ≫
-        pullbackSectionsMap ((Scheme.Modules.pullback X.hom).obj F)
+        AlgebraicGeometry.pullbackSectionsMap ((Scheme.Modules.pullback X.hom).obj F)
           (Over.homMk j hw : Over.mk h₁ ⟶ Over.mk h₂) := by
   subst hw
   rw [pullbackSectionsMap_eq_topUnitMap, pullbackSectionsMap_eq_topUnitMap,
@@ -208,25 +208,25 @@ lemma pullbackSectionsMap_baseChange_mk {A₀ B₀ : Scheme.{u}} (j : A₀ ⟶ B
 /-- The base-change comparison is compatible with the maps of the Tag 03DS presheaf, for an
 arbitrary morphism of schemes over `X.left`. -/
 lemma pullbackSectionsMap_baseChange {A B : Over X.left} (n : A ⟶ B) :
-    pullbackSectionsMap F ((Over.map X.hom).map n) ≫ (baseChangeSectionsIso F X A).hom =
+    AlgebraicGeometry.pullbackSectionsMap F ((Over.map X.hom).map n) ≫ (baseChangeSectionsIso F X A).hom =
       (baseChangeSectionsIso F X B).hom ≫
-        pullbackSectionsMap ((Scheme.Modules.pullback X.hom).obj F) n :=
+        AlgebraicGeometry.pullbackSectionsMap ((Scheme.Modules.pullback X.hom).obj F) n :=
   pullbackSectionsMap_baseChange_mk F X n.left B.hom A.hom (Over.w n)
 
 /-- The maps of a `AlgebraicGeometry.PullbackSectionsPresheaf`, read off from its identifications
 with groups of global sections. -/
-lemma PullbackSectionsPresheaf.functor_map (P : PullbackSectionsPresheaf S F)
+lemma PullbackSectionsPresheaf.functor_map (P : AlgebraicGeometry.PullbackSectionsPresheaf S F)
     {A B : (Over S)ᵒᵖ} (g : A ⟶ B) :
     P.functor.map g =
-      (P.objIso A).hom ≫ pullbackSectionsMap F g.unop ≫ (P.objIso B).inv := by
+      (P.objIso A).hom ≫ AlgebraicGeometry.pullbackSectionsMap F g.unop ≫ (P.objIso B).inv := by
   rw [← P.map_objIso g]
   simp
 
 /-- **Base change for the presheaf of Tag 03DS.**  The restriction along
 `CategoryTheory.Over.map X.hom` of the presheaf `(T ⟶ S) ↦ Γ(T, T.hom⁺ F)` on the schemes over
 `S` is the presheaf `(A ⟶ X.left) ↦ Γ(A, A.hom⁺ (X.hom⁺ F))` on the schemes over `X.left`. -/
-noncomputable def pullbackSectionsBaseChangeIso (P : PullbackSectionsPresheaf S F)
-    (Q : PullbackSectionsPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F)) :
+noncomputable def pullbackSectionsBaseChangeIso (P : AlgebraicGeometry.PullbackSectionsPresheaf S F)
+    (Q : AlgebraicGeometry.PullbackSectionsPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F)) :
     (Over.map X.hom).op ⋙ P.functor ≅ Q.functor :=
   NatIso.ofComponents
     (fun A => P.objIso (op ((Over.map X.hom).obj A.unop)) ≪≫
@@ -253,8 +253,8 @@ of `F` on the schemes over `S`, for the sieve obtained from `R` by pushing forwa
 
 Together with Stacks 01BG, which says that `X.hom⁺ F` is again quasi-coherent, this is the
 reduction of Tag 03DT to covering families of the base. -/
-theorem isSheafFor_baseChange_iff (P : PullbackSectionsPresheaf S F)
-    (Q : PullbackSectionsPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F))
+theorem isSheafFor_baseChange_iff (P : AlgebraicGeometry.PullbackSectionsPresheaf S F)
+    (Q : AlgebraicGeometry.PullbackSectionsPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F))
     (R : Sieve (Over.mk (𝟙 X.left) : Over X.left)) {X' : Over S}
     (e : (Over.map X.hom).obj (Over.mk (𝟙 X.left)) ≅ X') :
     Presieve.IsSheafFor (Q.functor ⋙ CategoryTheory.forget AddCommGrpCat) R.arrows ↔
@@ -282,8 +282,8 @@ lemma pullback_overEquiv_symm_over_map (T : Sieve X.left) :
 form used downstream: for a sieve `T` of `X.left`, the sheaf condition for the Tag 03DS presheaf
 of the base change `X.hom⁺ F` and the sieve of `Over X.left` corresponding to `T` is the sheaf
 condition for the Tag 03DS presheaf of `F` and the sieve of `Over S` corresponding to `T`. -/
-theorem isSheafFor_overEquiv_symm_baseChange_iff (P : PullbackSectionsPresheaf S F)
-    (Q : PullbackSectionsPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F))
+theorem isSheafFor_overEquiv_symm_baseChange_iff (P : AlgebraicGeometry.PullbackSectionsPresheaf S F)
+    (Q : AlgebraicGeometry.PullbackSectionsPresheaf X.left ((Scheme.Modules.pullback X.hom).obj F))
     (T : Sieve X.left) :
     Presieve.IsSheafFor (Q.functor ⋙ CategoryTheory.forget AddCommGrpCat)
         ((Sieve.overEquiv (Over.mk (𝟙 X.left) : Over X.left)).symm T).arrows ↔

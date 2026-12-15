@@ -37,7 +37,7 @@ open _root_.Stacks.ProjectiveExtension.C1573
 /-- **Stacks 01RH, absolute form.** Two morphisms into a separated scheme which agree on a
 scheme-theoretically dense open subscheme of the source are equal. -/
 theorem C1573.eq_of_isSchemeTheoreticallyDense {T Y : Scheme.{u}} [IsSeparated (terminal.from Y)]
-    (g₁ g₂ : T ⟶ Y) (U : T.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
+    (g₁ g₂ : T ⟶ Y) (U : T.Opens) (hU : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U)
     (h : U.ι ≫ g₁ = U.ι ≫ g₂) : g₁ = g₂ :=
   Stacks.Blowup.eq_of_eq_restrict (terminal.from Y) g₁ g₂ (f := terminal.from T)
     (terminal.hom_ext _ _) (terminal.hom_ext _ _) U hU h
@@ -45,8 +45,8 @@ theorem C1573.eq_of_isSchemeTheoreticallyDense {T Y : Scheme.{u}} [IsSeparated (
 /-- An open subscheme `W ⊆ Q` which is scheme-theoretically dense stays so in every open
 `O ⊆ Q`. -/
 theorem C1573.isSchemeTheoreticallyDense_preimage {Q : Scheme.{u}} (W : Q.Opens)
-    (hW : Scheme.Opens.IsSchemeTheoreticallyDense W) (O : Q.Opens) :
-    Scheme.Opens.IsSchemeTheoreticallyDense (O.ι ⁻¹ᵁ W) :=
+    (hW : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense W) (O : Q.Opens) :
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (O.ι ⁻¹ᵁ W) :=
   AlgebraicGeometry.Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion W hW O.ι
 
 /-- **Glueing local extensions across a scheme-theoretically dense open.** Let `W ⊆ Q` be a
@@ -55,7 +55,7 @@ point of `Q` has an open neighbourhood `O` on which `φ` extends, in the sense t
 `f : O ⟶ Y` agrees with `φ` on every test scheme mapping to both `O` and `W` compatibly, then
 `φ` extends to all of `Q`. -/
 theorem C1573.exists_hom_of_local {Q Y : Scheme.{u}} [IsSeparated (terminal.from Y)] (W : Q.Opens)
-    (hW : Scheme.Opens.IsSchemeTheoreticallyDense W) (φ : W.toScheme ⟶ Y)
+    (hW : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense W) (φ : W.toScheme ⟶ Y)
     (hloc : ∀ x : Q, ∃ O : Q.Opens, x ∈ O ∧ ∃ f : O.toScheme ⟶ Y,
       ∀ {T : Scheme.{u}} (a : T ⟶ O.toScheme) (b : T ⟶ W.toScheme), a ≫ O.ι = b ≫ W.ι →
         a ≫ f = b ≫ φ) :
@@ -66,9 +66,9 @@ theorem C1573.exists_hom_of_local {Q Y : Scheme.{u}} [IsSeparated (terminal.from
   have key : ∀ x y : Q, pullback.fst (O x).ι (O y).ι ≫ f x =
       pullback.snd (O x).ι (O y).ι ≫ f y := by
     intro x y
-    set U : (pullback (O x).ι (O y).ι).Opens :=
+    set U : (Limits.pullback (O x).ι (O y).ι).Opens :=
       (pullback.fst (O x).ι (O y).ι ≫ (O x).ι) ⁻¹ᵁ W
-    have hU : Scheme.Opens.IsSchemeTheoreticallyDense U :=
+    have hU : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U :=
       AlgebraicGeometry.Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion W hW
         (pullback.fst (O x).ι (O y).ι ≫ (O x).ι)
     refine eq_of_isSchemeTheoreticallyDense _ _ U hU ?_
@@ -111,14 +111,14 @@ open neighbourhood `O` and an index `i` such that every ratio `gⱼ / gᵢ` is, 
 restriction of a regular function `rⱼ` on `O`, with `rᵢ = 1`. Then `[g₀ : ⋯ : gₙ]` extends to a
 morphism `Q ⟶ ℙⁿ`. -/
 theorem C1573.exists_hom_projectiveSpace_of_local {Q : Scheme.{u}} (W : Q.Opens)
-    (hW : Scheme.Opens.IsSchemeTheoreticallyDense W) {n : ℕ}
+    (hW : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense W) {n : ℕ}
     (g : Fin (n + 1) → Γ(W.toScheme, ⊤)) (hg : Ideal.span (Set.range g) = ⊤)
     (hloc : ∀ x : Q, ∃ O : Q.Opens, x ∈ O ∧ ∃ (i : Fin (n + 1))
       (r : Fin (n + 1) → Γ(O.toScheme, ⊤)), r i = 1 ∧
       ∀ j, (Q.homOfLE (inf_le_left : O ⊓ W ≤ O)).appTop (r j) *
           (Q.homOfLE (inf_le_right : O ⊓ W ≤ W)).appTop (g i) =
         (Q.homOfLE (inf_le_right : O ⊓ W ≤ W)).appTop (g j)) :
-    ∃ f : Q ⟶ projectiveSpaceAtUniverse.{u} n, W.ι ≫ f = toProjectiveSpaceAtUniverse g hg := by
+    ∃ f : Q ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n, W.ι ≫ f = toProjectiveSpaceAtUniverse g hg := by
   refine exists_hom_of_local W hW _ fun x => ?_
   obtain ⟨O, hxO, i, r, hri, hr⟩ := hloc x
   have hrspan : Ideal.span (Set.range r) = ⊤ :=
@@ -164,14 +164,14 @@ open Stacks.SectionsToProjectiveSpace in
 /-- `Stacks.ProjectiveExtension.C1573.exists_hom_projectiveSpace_of_local`, with the regular
 functions taken as sections of the structure sheaf of `Q` over the opens `W` and `O`. -/
 theorem C1573.exists_hom_projectiveSpace_of_local' {Q : Scheme.{u}} (W : Q.Opens)
-    (hW : Scheme.Opens.IsSchemeTheoreticallyDense W) {n : ℕ}
+    (hW : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense W) {n : ℕ}
     (g : Fin (n + 1) → Γ(Q, W)) (hg : Ideal.span (Set.range fun j => W.topIso.inv (g j)) = ⊤)
     (hloc : ∀ x : Q, ∃ O : Q.Opens, x ∈ O ∧ ∃ (i : Fin (n + 1))
       (r : Fin (n + 1) → Γ(Q, O)), r i = 1 ∧
       ∀ j, Q.presheaf.map (homOfLE (inf_le_left : O ⊓ W ≤ O)).op (r j) *
           Q.presheaf.map (homOfLE (inf_le_right : O ⊓ W ≤ W)).op (g i) =
         Q.presheaf.map (homOfLE (inf_le_right : O ⊓ W ≤ W)).op (g j)) :
-    ∃ f : Q ⟶ projectiveSpaceAtUniverse.{u} n,
+    ∃ f : Q ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n,
       W.ι ≫ f = toProjectiveSpaceAtUniverse (fun j => W.topIso.inv (g j)) hg := by
   refine exists_hom_projectiveSpace_of_local W hW _ hg fun x => ?_
   obtain ⟨O, hxO, i, r, hri, hr⟩ := hloc x

@@ -41,56 +41,58 @@ arbitrary morphisms from `Spec k`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Evaluation of a section of the structure sheaf at a rational point. -/
-noncomputable def sectionAt {k : Type u} [Field k] {X : Scheme.{u}}
-    (a : Spec (.of k) ⟶ X) (U : X.Opens)
+noncomputable def sectionAt {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (a : AlgebraicGeometry.Spec (.of k) ⟶ X) (U : X.Opens)
     (ha : a.base (IsLocalRing.closedPoint k) ∈ U) (s : Γ(X, U)) : k :=
-  (X.presheaf.germ U _ ha ≫ Scheme.stalkClosedPointTo a).hom s
+  (X.presheaf.germ U _ ha ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom s
 
 /-- Evaluation of a section at a rational point, as a ring homomorphism to the residue field:
 the germ at the point followed by the map out of the stalk. -/
-noncomputable def sectionAtHom {k : Type u} [Field k] {X : Scheme.{u}}
-    (a : Spec (.of k) ⟶ X) (U : X.Opens)
+noncomputable def sectionAtHom {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (a : AlgebraicGeometry.Spec (.of k) ⟶ X) (U : X.Opens)
     (ha : a.base (IsLocalRing.closedPoint k) ∈ U) : Γ(X, U) →+* k :=
-  (X.presheaf.germ U _ ha ≫ Scheme.stalkClosedPointTo a).hom
+  (X.presheaf.germ U _ ha ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom
 
 /-- `sectionAtHom` computes `AlgebraicGeometry.sectionAt`. -/
-theorem sectionAtHom_apply {k : Type u} [Field k] {X : Scheme.{u}}
-    (a : Spec (.of k) ⟶ X) (U : X.Opens)
+theorem sectionAtHom_apply {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (a : AlgebraicGeometry.Spec (.of k) ⟶ X) (U : X.Opens)
     (ha : a.base (IsLocalRing.closedPoint k) ∈ U) (s : Γ(X, U)) :
     sectionAtHom a U ha s = AlgebraicGeometry.sectionAt a U ha s := rfl
 
 /-- Evaluation at a rational point is unchanged by restricting a section to a smaller open which
 still contains the point. -/
-theorem sectionAt_map {k : Type u} [Field k] {X : Scheme.{u}}
-    (a : Spec (.of k) ⟶ X) {U V : X.Opens} (i : U ⟶ V)
+theorem sectionAt_map {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (a : AlgebraicGeometry.Spec (.of k) ⟶ X) {U V : X.Opens} (i : U ⟶ V)
     (ha : a.base (IsLocalRing.closedPoint k) ∈ U) (s : Γ(X, V)) :
     AlgebraicGeometry.sectionAt a U ha (X.presheaf.map i.op s) =
       AlgebraicGeometry.sectionAt a V (i.le ha) s := by
-  change (Scheme.stalkClosedPointTo a).hom (X.presheaf.germ U _ ha (X.presheaf.map i.op s)) =
-    (Scheme.stalkClosedPointTo a).hom (X.presheaf.germ V _ (i.le ha) s)
+  change (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom (X.presheaf.germ U _ ha (X.presheaf.map i.op s)) =
+    (AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom (X.presheaf.germ V _ (i.le ha) s)
   rw [X.presheaf.germ_res_apply i _ ha s]
 
 /-- The constant sections over an open of a scheme over `k`: the image of `k` under the
 structure morphism, as a ring homomorphism. -/
-noncomputable def constHom {k : Type u} [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    (U : X.Opens) (hU : U ≤ (X ↘ Spec (.of k)) ⁻¹ᵁ ⊤) : k →+* Γ(X, U) :=
-  ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appLE ⊤ U hU).hom
+noncomputable def constHom {k : Type u} [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    (U : X.Opens) (hU : U ≤ (X ↘ AlgebraicGeometry.Spec (.of k)) ⁻¹ᵁ ⊤) : k →+* Γ(X, U) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appLE ⊤ U hU).hom
 
 /-- A morphism `Spec R ⟶ Spec R` equal to the identity acts as the identity on global
 sections. -/
 theorem appLE_eq_id_of_eq_id {R : CommRingCat.{u}}
-    (g : Spec R ⟶ Spec R) (hg : g = 𝟙 (Spec R))
-    (e : (⊤ : (Spec R).Opens) ≤ g ⁻¹ᵁ ⊤) :
-    g.appLE ⊤ ⊤ e = 𝟙 Γ(Spec R, ⊤) := by
+    (g : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec R) (hg : g = 𝟙 (AlgebraicGeometry.Spec R))
+    (e : (⊤ : (AlgebraicGeometry.Spec R).Opens) ≤ g ⁻¹ᵁ ⊤) :
+    g.appLE ⊤ ⊤ e = 𝟙 Γ(AlgebraicGeometry.Spec R, ⊤) := by
   subst hg
-  exact (Scheme.Hom.appLE_eq_app (𝟙 (Spec R))).trans (Scheme.Hom.id_app ⊤)
+  exact (AlgebraicGeometry.Scheme.Hom.appLE_eq_app (𝟙 (AlgebraicGeometry.Spec R))).trans (AlgebraicGeometry.Scheme.Hom.id_app ⊤)
 
 /-- The germ at a point with values in a local ring, followed by the induced map to that ring,
 written as the restriction of sections to the preimage of the open followed by the global
@@ -99,38 +101,38 @@ sections isomorphism.
 Stated for an arbitrary local ring `R` rather than only for a field: with `R = DualNumber k` it
 is what computes the `ε`-coefficient of `AlgebraicGeometry.epsilonCoefficientAt` at a tangent
 vector, exactly as it computes `AlgebraicGeometry.sectionAt` at a rational point for `R = k`. -/
-theorem germ_stalkClosedPointTo_appLE {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}}
-    (a : Spec (.of R) ⟶ X) (U : X.Opens)
+theorem germ_stalkClosedPointTo_appLE {R : Type u} [CommRing R] [IsLocalRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (a : AlgebraicGeometry.Spec (.of R) ⟶ X) (U : X.Opens)
     (ha : a.base (IsLocalRing.closedPoint R) ∈ U) :
-    X.presheaf.germ U _ ha ≫ Scheme.stalkClosedPointTo a =
-      a.appLE U ⊤ (Scheme.preimage_eq_top_of_closedPoint_mem a ha).ge ≫
-        (Scheme.ΓSpecIso (.of R)).hom := by
-  rw [Scheme.germ_stalkClosedPointTo (f := a) U ha, Iso.trans_hom, Functor.mapIso_hom,
-    Scheme.Hom.appLE, Category.assoc,
+    X.presheaf.germ U _ ha ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo a =
+      a.appLE U ⊤ (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem a ha).ge ≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).hom := by
+  rw [AlgebraicGeometry.Scheme.germ_stalkClosedPointTo (f := a) U ha, Iso.trans_hom, Functor.mapIso_hom,
+    AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc,
     Subsingleton.elim (homOfLE
-      (Scheme.preimage_eq_top_of_closedPoint_mem a ha).ge).op (eqToIso
-        (Scheme.preimage_eq_top_of_closedPoint_mem a ha).symm).op.hom]
+      (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem a ha).ge).op (eqToIso
+        (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem a ha).symm).op.hom]
 
 /-- **The value of a constant section at a rational point is that constant.** This is where
 the hypothesis that `a` is a section of the structure morphism enters. -/
-theorem sectionAt_constHom {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] (a : Spec (.of k) ⟶ X) (ha : a.IsOver (Spec (.of k)))
+theorem sectionAt_constHom {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [X.Over (AlgebraicGeometry.Spec (.of k))] (a : AlgebraicGeometry.Spec (.of k) ⟶ X) (ha : a.IsOver (AlgebraicGeometry.Spec (.of k)))
     (U : X.Opens) (hU : a.base (IsLocalRing.closedPoint k) ∈ U)
-    (hUle : U ≤ (X ↘ Spec (.of k)) ⁻¹ᵁ ⊤) (c : k) :
+    (hUle : U ≤ (X ↘ AlgebraicGeometry.Spec (.of k)) ⁻¹ᵁ ⊤) (c : k) :
     AlgebraicGeometry.sectionAt a U hU (constHom X U hUle c) = c := by
-  have hid : a ≫ (X ↘ Spec (.of k)) = 𝟙 (Spec (.of k)) := ha.comp_over
-  have hcomp : (X ↘ Spec (.of k)).appLE ⊤ U hUle ≫
-      a.appLE U ⊤ (Scheme.preimage_eq_top_of_closedPoint_mem a hU).ge =
-      𝟙 Γ(Spec (.of k), ⊤) := by
-    rw [Scheme.Hom.appLE_comp_appLE]
+  have hid : a ≫ (X ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) := ha.comp_over
+  have hcomp : (X ↘ AlgebraicGeometry.Spec (.of k)).appLE ⊤ U hUle ≫
+      a.appLE U ⊤ (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem a hU).ge =
+      𝟙 Γ(AlgebraicGeometry.Spec (.of k), ⊤) := by
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
     exact appLE_eq_id_of_eq_id _ hid _
-  change ((X.presheaf.germ U _ hU ≫ Scheme.stalkClosedPointTo a).hom)
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appLE ⊤ U hUle).hom c) = c
+  change ((X.presheaf.germ U _ hU ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo a).hom)
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appLE ⊤ U hUle).hom c) = c
   rw [germ_stalkClosedPointTo_appLE a U hU]
-  change (((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appLE ⊤ U hUle ≫
-    a.appLE U ⊤ (Scheme.preimage_eq_top_of_closedPoint_mem a hU).ge ≫
-      (Scheme.ΓSpecIso (.of k)).hom).hom) c = c
-  rw [← Category.assoc ((X ↘ Spec (.of k)).appLE ⊤ U hUle), hcomp, Category.id_comp,
+  change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appLE ⊤ U hUle ≫
+    a.appLE U ⊤ (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem a hU).ge ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).hom).hom) c = c
+  rw [← Category.assoc ((X ↘ AlgebraicGeometry.Spec (.of k)).appLE ⊤ U hUle), hcomp, Category.id_comp,
     Iso.inv_hom_id]
   rfl
 
@@ -140,15 +142,15 @@ the additive difference of evaluation at `a` and `b` gives the skyscraper quotie
 pushforward structure sheaf. -/
 @[stacks 0C1J "glueing_two_points"]
 def IsGlueingTwoPoints {k : Type u} [Field k] [IsAlgClosed k]
-    {X' X : Scheme.{u}} [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
-    (f : X' ⟶ X) (a b : Spec (.of k) ⟶ X') : Prop :=
-  let p : Spec (.of k) := IsLocalRing.closedPoint k
+    {X' X : AlgebraicGeometry.Scheme.{u}} [X'.Over (AlgebraicGeometry.Spec (.of k))] [X.Over (AlgebraicGeometry.Spec (.of k))]
+    (f : X' ⟶ X) (a b : AlgebraicGeometry.Spec (.of k) ⟶ X') : Prop :=
+  let p : AlgebraicGeometry.Spec (.of k) := IsLocalRing.closedPoint k
   let x : X := (a ≫ f).base p
-  a.IsOver (Spec (.of k)) ∧ b.IsOver (Spec (.of k)) ∧
-    a ≠ b ∧ f.IsOver (Spec (.of k)) ∧
-    LocallyOfFiniteType (X' ↘ Spec (.of k)) ∧ QuasiCompact (X' ↘ Spec (.of k)) ∧
-    LocallyOfFiniteType (X ↘ Spec (.of k)) ∧ QuasiCompact (X ↘ Spec (.of k)) ∧
-    ∃ hab : a ≫ f = b ≫ f, IsFinite f ∧
+  a.IsOver (AlgebraicGeometry.Spec (.of k)) ∧ b.IsOver (AlgebraicGeometry.Spec (.of k)) ∧
+    a ≠ b ∧ f.IsOver (AlgebraicGeometry.Spec (.of k)) ∧
+    AlgebraicGeometry.LocallyOfFiniteType (X' ↘ AlgebraicGeometry.Spec (.of k)) ∧ AlgebraicGeometry.QuasiCompact (X' ↘ AlgebraicGeometry.Spec (.of k)) ∧
+    AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) ∧ AlgebraicGeometry.QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k)) ∧
+    ∃ hab : a ≫ f = b ≫ f, AlgebraicGeometry.IsFinite f ∧
     (∃ U : X.Opens, (U : Set X) = {x}ᶜ ∧ IsIso (f ∣_ U)) ∧
     (∀ (U : X.Opens) (hx : x ∈ U) (s : Γ(X, U)),
       (∃ (V : X.Opens) (hVU : V ≤ U) (hxV : x ∈ V),
@@ -160,7 +162,7 @@ def IsGlueingTwoPoints {k : Type u} [Field k] [IsAlgClosed k]
       sectionAt a (f ⁻¹ᵁ U) (by change f (a p) ∈ U; exact hx) s -
           sectionAt b (f ⁻¹ᵁ U) (by
             change f (b p) ∈ U
-            have h := congrArg (fun g : Spec (.of k) ⟶ X ↦ g.base p) hab
+            have h := congrArg (fun g : AlgebraicGeometry.Spec (.of k) ⟶ X ↦ g.base p) hab
             change f (a p) = f (b p) at h; rw [← h]; exact hx) s = 0 →
       ∃ (V : X.Opens) (hVU : V ≤ U) (_hxV : x ∈ V) (t : Γ(X, V)),
         X'.presheaf.map
@@ -169,7 +171,8 @@ def IsGlueingTwoPoints {k : Type u} [Field k] [IsAlgClosed k]
       sectionAt a (f ⁻¹ᵁ U) (by change f (a p) ∈ U; exact hx) s -
         sectionAt b (f ⁻¹ᵁ U) (by
           change f (b p) ∈ U
-          have h := congrArg (fun g : Spec (.of k) ⟶ X ↦ g.base p) hab
+          have h := congrArg (fun g : AlgebraicGeometry.Spec (.of k) ⟶ X ↦ g.base p) hab
           change f (a p) = f (b p) at h; rw [← h]; exact hx) s = c
 
 end AlgebraicGeometry
+end Stacks

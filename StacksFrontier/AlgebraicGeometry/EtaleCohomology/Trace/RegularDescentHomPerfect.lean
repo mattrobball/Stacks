@@ -49,7 +49,7 @@ The statements involve `Stacks.EtaleCohomology.canonicalCompactSupportFrobenius`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -64,7 +64,7 @@ theorem module_finite_homology_of_isPerfect {A : Type} [Ring A] [IsNoetherianRin
     {K : DerivedCategory (ModuleCat.{u + 1} A)} (hK : StacksDraft.Perfect.IsPerfect K) (i : ℤ) :
     Module.Finite A ((DerivedCategory.homologyFunctor (ModuleCat.{u + 1} A) i).obj K) := by
   obtain ⟨P, -, -, -, -, hfin, -, ⟨e⟩⟩ := hK
-  have : IsNoetherian A (P.X i) := isNoetherian_of_isNoetherianRing_of_finite A (P.X i)
+  have : _root_.IsNoetherian A (P.X i) := isNoetherian_of_isNoetherianRing_of_finite A (P.X i)
   have : Module.Finite A (P.cycles i) :=
     Module.Finite.of_injective (P.iCycles i).hom ((ModuleCat.mono_iff_injective _).1 inferInstance)
   have : Module.Finite A (P.homology i) :=
@@ -111,7 +111,7 @@ end Regular
 section Curve
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  [IsCurve k pU] [Smooth pU] (J : CompactificationOf (Over.mk pU)) (kbar : Type u) [Field kbar]
+  [AlgebraicGeometry.IsCurve k pU] [Smooth pU] (J : AlgebraicGeometry.CompactificationOf (Over.mk pU)) (kbar : Type u) [Field kbar]
   [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q) {m : ℕ} [NeZero m] {R : Type} [Ring R]
   [Algebra (ZMod m) R] [IsNoetherianRing R] {D : EtaleModules.{u, 0} R U}
@@ -136,7 +136,7 @@ theorem isZero_homology_map_homFunctor_of_two_lt
     (fun a => rfl) hD Rs
   have hz := isZero_compactSupportFrobeniusCohomologyGroup_single_of_topologicalKrullDim_le pU J
     kbar m ((etaleModuleHom M (centralScalars (A := ZMod m) M) U).obj D) 1
-    (IsCurve.topologicalKrullDim_eq_one pU).le i (by omega)
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one pU).le i (by omega)
   exact hz.of_iso
     (((DerivedCategory.homologyFunctorFactors (ModuleCat.{u + 1} (ZMod m)) i).app _).symm ≪≫
     (DerivedCategory.homologyFunctor _ i).mapIso E.symm ≪≫
@@ -150,7 +150,7 @@ end Curve
 /-- The terms of `Γ(Spec k̄, g_* T)` are injective when those of `T` are. -/
 private theorem injective_X_globalSections_directImage
     {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-    (J : CompactificationOf (Over.mk pU)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk pU)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q) {R : Type} [Ring R]
     {D : EtaleModules.{u, 0} R U}
     (Rs : CompactSupportTwistResolution J kbar p q hcard D) (i : ℤ) :
@@ -167,7 +167,7 @@ private theorem injective_X_globalSections_directImage
 /-- The complex `Γ(Spec k̄, g_* T)` is concentrated in nonnegative degrees. -/
 private theorem isStrictlyGE_globalSections_directImage
     {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-    (J : CompactificationOf (Over.mk pU)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk pU)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q) {R : Type} [Ring R]
     {D : EtaleModules.{u, 0} R U}
     (Rs : CompactSupportTwistResolution J kbar p q hcard D) :
@@ -180,9 +180,9 @@ private theorem isStrictlyGE_globalSections_directImage
 section RegularDescent
 
 variable {k : Type u} [Field k] [PerfectField k] {U : Scheme.{u}} {H : Type} [Group H]
-  [Finite H] {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU]
-  (J : CompactificationOf (Over.mk pU))
-  (G : EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
+  [Finite H] {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU]
+  (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
+  (G : AlgebraicGeometry.EtaleGaloisCovering U H) [IsFinite (G.cover.hom : G.cover.left ⟶ U)]
   [ConnectedSpace ((𝟭 Scheme).obj G.cover.left)]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (ℓ n : ℕ) [Fact ℓ.Prime]
 
@@ -199,12 +199,12 @@ theorem isPerfect_compactSupportFrobeniusCohomology_restrictScalars_regularDesce
   have : NeZero n := ⟨by omega⟩
   have := Fintype.ofFinite H
   have : IsProper (Over.mk J.toBase).hom := inferInstanceAs (IsProper J.toBase)
-  obtain ⟨C⟩ := nonempty_coverCompactification k pU (Over.mk J.toBase).hom J.immersion
+  obtain ⟨C⟩ := AlgebraicGeometry.nonempty_coverCompactification k pU (Over.mk J.toBase).hom J.immersion
     (show J.immersion ≫ (Over.mk J.toBase).hom = pU from Over.w J.obj.hom)
     (G.cover.hom : G.cover.left ⟶ U)
   have : IsProper C.toOver.hom := C.isProper
   have hZ := isPerfect_extensionByZeroConstantComplex_zmod ℓ n C.toOver
-    (IsCurve.topologicalKrullDim_eq_one C.q).le C.j kbar
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one C.q).le C.j kbar
   have : IsIntegralHom (Over.homMk (U := C.toOver) (V := Over.mk J.toBase) C.fb C.hq).left :=
     inferInstanceAs (IsIntegralHom C.fb)
   have : Etale (G.cover.hom : G.cover.left ⟶ U) := G.cover.prop
@@ -320,7 +320,7 @@ theorem isPerfect_compactSupportFrobeniusCohomology_regularDescentSheaf [Finite 
   obtain ⟨Rs⟩ := CompactSupportTwistResolution.nonempty J kbar (ringChar k) q hcard
     (G.regularDescentSheaf (A := ZMod (ℓ ^ n)))
   exact StacksDraft.Perfect.isPerfect_of_iso
-    (Functor.twistResolutionIso
+    (CategoryTheory.Functor.twistResolutionIso
       (etaleModuleDirectImage.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H)
         (pullback.snd (Over.mk J.toBase).hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) (Spec (.of kbar)))
@@ -430,11 +430,11 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_etaleModuleHom_regu
       (compactSupportFrobeniusCohomology.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) pU J kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
           (G.regularDescentSheaf (A := ZMod (ℓ ^ n))))) ≅ DerivedCategory.Q.obj Jc :=
-    Functor.twistResolutionIso (etaleModuleDirectImage.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H)
+    CategoryTheory.Functor.twistResolutionIso (etaleModuleDirectImage.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H)
         (pullback.snd (Over.mk J.toBase).hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H) (Spec (.of kbar)))
       Rs.ψ Rs.injective
-  have hER := Functor.twistResolutionIso_hom_comp
+  have hER := CategoryTheory.Functor.twistResolutionIso_hom_comp
     (etaleModuleDirectImage.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H)
       (geometricFrobeniusBaseChange (Over.mk J.toBase) kbar p q hcard))
     (etaleModuleDirectImage.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ n)) H)

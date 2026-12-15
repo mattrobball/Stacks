@@ -55,7 +55,8 @@ is the restriction of a quasi-compact open of `X`), quasi-separatedness, and qua
 
 @[expose] public section
 
-open TopologicalSpace Topology Set
+namespace Stacks
+open TopologicalSpace _root_.Topology Set
 
 
 /-- Compactness transfers from a finer topology to a coarser one. -/
@@ -78,7 +79,7 @@ lemma compactSpace_E_constructible
     @CompactSpace E
       (TopologicalSpace.induced (Subtype.val : E → X) (constructibleTopology X)) :=
   (@isCompact_iff_compactSpace X (constructibleTopology X) E).mp
-    hE.isCompact_constructibleTopology
+    (Stacks.IsClosed.isCompact_constructibleTopology hE)
 
 /-- `E` is compact in the subspace topology from `X`. -/
 lemma compactSpace_E
@@ -98,8 +99,8 @@ lemma isCompact_inter_of_isClosed_constructibleTopology
     IsCompact (E ∩ U) :=
   -- `U` is constructible-clopen, so `E ∩ U` is constructible-closed, hence
   -- constructible-compact; the constructible topology is the finer one.
-  (@IsClosed.inter X E U (constructibleTopology X) hE
-    (hUc.isClopen_constructibleTopology_of_isOpen hUo).1).isCompact_of_constructibleTopology
+  (Stacks.IsClosed.isCompact_of_constructibleTopology (@IsClosed.inter X E U (constructibleTopology X) hE
+    (hUc.isClopen_constructibleTopology_of_isOpen hUo).1))
 
 /-- For a compact open `U ⊆ X`, the preimage `Subtype.val ⁻¹' U` is compact in `E`. -/
 lemma isCompact_E_inter_of_isCompact_isOpen
@@ -295,3 +296,4 @@ theorem spectralSpace_of_isClosed_constructibleTopology
     (prespectralSpace_E E hE)
 
 
+end Stacks

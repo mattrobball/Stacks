@@ -72,16 +72,16 @@ def extensionByZeroIsoDirectImage {V P : Scheme.{u}} (c : V ⟶ P) [IsOpenImmers
 and the reduction of the source). Let `X` be Noetherian, `j : U ⟶ X` an open immersion and
 `f : V ⟶ U` finite with `V` reduced. Then there are a reduced scheme `Y`, a finite `f̄ : Y ⟶ X`
 and an open immersion `j' : V ⟶ Y` with `j' ≫ f̄ = f ≫ j`. -/
-theorem exists_isFinite_isOpenImmersion_isReduced_comp_eq {X U V : Scheme.{u}} [IsNoetherian X]
-    (j : U ⟶ X) [IsOpenImmersion j] (f : V ⟶ U) [IsFinite f] [IsReduced V] :
+theorem exists_isFinite_isOpenImmersion_isReduced_comp_eq {X U V : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (j : U ⟶ X) [IsOpenImmersion j] (f : V ⟶ U) [IsFinite f] [AlgebraicGeometry.IsReduced V] :
     ∃ (Y : Scheme.{u}) (fbar : Y ⟶ X) (j' : V ⟶ Y) (_ : IsFinite fbar) (_ : IsOpenImmersion j'),
-      IsReduced Y ∧ j' ≫ fbar = f ≫ j := by
+      AlgebraicGeometry.IsReduced Y ∧ j' ≫ fbar = f ≫ j := by
   obtain ⟨T, j₁, π, hj₁, -, hπ, hfac⟩ :=
     Stacks.FiniteFactorization.exists_isOpenImmersion_isFinite_factorization (f ≫ j)
-  have : Surjective T.reductionι := ⟨T.surjective_reductionι⟩
-  have : IsIso (pullback.fst j₁ T.reductionι) := isIso_of_isClosedImmersion_of_surjective _
-  refine ⟨T.reduction, T.reductionι ≫ π, inv (pullback.fst j₁ T.reductionι) ≫
-    pullback.snd j₁ T.reductionι, inferInstance, inferInstance, inferInstance, ?_⟩
+  have : Surjective (AlgebraicGeometry.Scheme.reductionι T) := ⟨(AlgebraicGeometry.Scheme.surjective_reductionι T)⟩
+  have : IsIso (pullback.fst j₁ (AlgebraicGeometry.Scheme.reductionι T)) := isIso_of_isClosedImmersion_of_surjective _
+  refine ⟨(AlgebraicGeometry.Scheme.reduction T), (AlgebraicGeometry.Scheme.reductionι T) ≫ π, inv (pullback.fst j₁ (AlgebraicGeometry.Scheme.reductionι T)) ≫
+    pullback.snd j₁ (AlgebraicGeometry.Scheme.reductionι T), inferInstance, inferInstance, inferInstance, ?_⟩
   rw [Category.assoc, ← Category.assoc (pullback.snd _ _), ← pullback.condition,
     Category.assoc, IsIso.inv_hom_id_assoc, hfac]
 
@@ -92,14 +92,14 @@ open immersion `j' : V ⟶ Y` with `j' ≫ f̄ = f ≫ j` and `f_* ⋙ j_! ≅ j
 
 The open immersion `V ⟶ U ×_X Y` is finite, hence open and closed, so its extension by zero is
 its direct image; Tag 0GJ1 for the cartesian square `U ×_X Y` does the rest. -/
-theorem exists_isFinite_extensionByZero_directImage_iso {X U V : Scheme.{u}} [IsNoetherian X]
-    (j : U ⟶ X) [IsOpenImmersion j] (f : V ⟶ U) [IsFinite f] [IsReduced V] :
+theorem exists_isFinite_extensionByZero_directImage_iso {X U V : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (j : U ⟶ X) [IsOpenImmersion j] (f : V ⟶ U) [IsFinite f] [AlgebraicGeometry.IsReduced V] :
     ∃ (Y : Scheme.{u}) (fbar : Y ⟶ X) (j' : V ⟶ Y) (_ : IsFinite fbar) (_ : IsOpenImmersion j'),
-      IsReduced Y ∧ j' ≫ fbar = f ≫ j ∧
+      AlgebraicGeometry.IsReduced Y ∧ j' ≫ fbar = f ≫ j ∧
         Nonempty (etaleAbelianDirectImage.{u, 0} f ⋙ extensionByZero.{u, 0} j ≅
           extensionByZero.{u, 0} j' ⋙ etaleAbelianDirectImage.{u, 0} fbar) := by
   obtain ⟨Y, fb, j₀, _, _, hY, hw⟩ := exists_isFinite_isOpenImmersion_isReduced_comp_eq j f
-  let c : V ⟶ pullback j fb := pullback.lift f j₀ hw.symm
+  let c : V ⟶ Limits.pullback j fb := pullback.lift f j₀ hw.symm
   have : IsOpenImmersion (c ≫ pullback.snd j fb) := by
     rw [pullback.lift_snd]; infer_instance
   have : IsOpenImmersion c := IsOpenImmersion.of_comp c (pullback.snd j fb)
@@ -127,9 +127,9 @@ theorem IsConstructibleOnEveryBigSite.of_shortExact {S : Scheme.{u}}
   -- instance search for `PreservesZeroMorphisms` of an equivalence's inverse now goes slowly
   -- through the initial object (to_dual reordered Mathlib's instances): give it through `Full`
   have := Functor.preservesZeroMorphisms_of_full
-    (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse
-  isConstructibleAbelianSheaf_of_shortExact B (B.obj S hS)
-    (hT.map_of_exact (SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse)
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse
+  AlgebraicGeometry.isConstructibleAbelianSheaf_of_shortExact B (B.obj S hS)
+    (hT.map_of_exact (AlgebraicGeometry.SmallEtale.sheafEquiv B S hS AddCommGrpCat.{u + 1}).inverse)
     (h₁ B hS) (h₃ B hS)
 
 /-- **Extension by zero of a sheaf with a finite filtration by a finite constant sheaf is
@@ -137,7 +137,7 @@ constructible**, on a Noetherian scheme: by induction along the filtration, exte
 being exact (Tag 03S5), constructible sheaves closed under extensions, and the extension by zero
 of a finite constant sheaf constructible. -/
 theorem isConstructibleOnEveryBigSite_extensionByZero_of_hasConstantFiltration {S V : Scheme.{u}}
-    [IsNoetherian S] (j : V ⟶ S) [IsOpenImmersion j] (E : AddCommGrpCat.{u + 1}) [Finite E] :
+    [AlgebraicGeometry.IsNoetherian S] (j : V ⟶ S) [IsOpenImmersion j] (E : AddCommGrpCat.{u + 1}) [Finite E] :
     ∀ (n : ℕ) (K : Sheaf V.smallEtaleTopology AddCommGrpCat.{u + 1}),
       HasConstantFiltration E n K →
         IsConstructibleOnEveryBigSite ((extensionByZero.{u, 0} j).obj K) := by
@@ -164,7 +164,7 @@ equality `c_! = c_*` for open and closed immersions). For an open immersion `j :
 decomposition of `W` into complementary opens `A` and `B`, every abelian sheaf `G` on `W` gives a
 short exact sequence `0 → (j|_A)_! G|_A → j_! G → (j|_B)_! G|_B → 0`, with the outer terms
 identified up to isomorphism. -/
-theorem exists_shortExact_extensionByZero_of_isCompl {W X : Scheme.{u}} [IsNoetherian W]
+theorem exists_shortExact_extensionByZero_of_isCompl {W X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian W]
     (j : W ⟶ X) [IsOpenImmersion j] {A B : W.Opens} (hAB : IsCompl A B)
     (G : Sheaf W.smallEtaleTopology AddCommGrpCat.{u + 1}) :
     ∃ T : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}), T.ShortExact ∧

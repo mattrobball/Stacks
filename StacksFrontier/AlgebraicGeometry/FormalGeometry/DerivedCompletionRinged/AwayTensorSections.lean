@@ -55,17 +55,19 @@ are definitionally equal and cross freely, it is only synthesis that stops.
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
-  (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat] [X.J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify X.J AddCommGrpCat] in
@@ -108,3 +110,4 @@ def awayTensorSectionIso (U : X.Cᵒᵖ) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

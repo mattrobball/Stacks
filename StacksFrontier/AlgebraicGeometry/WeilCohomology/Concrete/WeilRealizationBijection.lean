@@ -27,7 +27,7 @@ so `G` realizes its data (`Stacks.WeilCohomology.WeilRealization.realizes`), and
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.GradedCategory
+open CategoryTheory _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 
@@ -54,7 +54,7 @@ of Stacks 0FHL (`Stacks.WeilCohomology.WeilDataAxioms.toWeilRealization`), and i
 (A), (B), (C) correspond 1-to-1 (up to isomorphism) to Q-linear symmetric monoidal functors
 G : M_k -> graded F-vector spaces with G(1(1)) nonzero only in degree -2"]
 theorem exists_isoClassEquiv :
-    ∃ e : Quotient (WeilDataAxioms.isoSetoid k F) ≃ Quotient (isoSetoid k F),
+    ∃ e : _root_.Quotient (WeilDataAxioms.isoSetoid k F) ≃ _root_.Quotient (isoSetoid k F),
       (∀ T, e ⟦T⟧ = ⟦T.toWeilRealization⟧) ∧ ∀ G, e.symm ⟦G⟧ = ⟦G.toWeilDataAxioms⟧ :=
   WeilDataAxioms.exists_quotientEquiv toWeilDataAxioms fun G ↦
     G.realizes G.poincareDuality G.kunneth G.cycleClassAxiom

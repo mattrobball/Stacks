@@ -22,13 +22,15 @@ model map of `N`, through the projection formula
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section BaseChangeTensor
 
@@ -388,6 +390,7 @@ end Projection
 end RingTheory.TorIndependence
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 section TensorModel
 
@@ -775,3 +778,4 @@ theorem modelMapX_tensor (P N : CochainComplex (ModuleCat.{u} A) ℤ) :
 end TensorModel
 
 end RingTheory.TorIndependence
+end Stacks

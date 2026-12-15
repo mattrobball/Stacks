@@ -110,7 +110,7 @@ noncomputable abbrev subMod {M : X.Modules} (N : M.Submodule) : X.Modules :=
 /-- The inclusion of one subsheaf of a sheaf of modules into a larger one. -/
 noncomputable abbrev subInclusion {M : X.Modules} {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
     subMod N₁ ⟶ subMod N₂ :=
-  SheafOfModules.Submodule.homOfLE hle
+  Root.SheafOfModules.Submodule.homOfLE hle
 
 /-- An inclusion of subsheaves does not change the value of a section. -/
 theorem val_subInclusion_app {M : X.Modules} {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂)

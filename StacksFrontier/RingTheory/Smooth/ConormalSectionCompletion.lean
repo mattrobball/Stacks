@@ -28,6 +28,7 @@ This is part (2) of [Stacks, Tag 05D5], together with the compatibility with the
 
 @[expose] public section
 
+namespace Stacks
 open MvPolynomial
 
 /-- Evaluating polynomials at elements of an ideal `I` carries the `n`-th power of the ideal of
@@ -168,7 +169,7 @@ theorem mem_idealOfVars_sq_of_aeval_mem_ker_sq
   have hσ : ∀ q : MvPolynomial ι R, σ (aeval t q) = constantCoeff q := by
     intro q
     rw [← AlgHom.comp_apply, MvPolynomial.comp_aeval]
-    have : (fun i => σ (t i)) = 0 := funext fun i => hti i
+    have : (fun i => σ (t i)) = 0 := _root_.funext fun i => hti i
     rw [this, aeval_zero, Algebra.algebraMap_self, RingHom.id_apply]
   have hp0 : constantCoeff p = 0 := by
     rw [← hσ]
@@ -557,3 +558,4 @@ theorem exists_adicCompletion_algEquiv_mvPowerSeries_constantCoeff (h : Algebra.
 
 
 end
+end Stacks

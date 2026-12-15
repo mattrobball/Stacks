@@ -55,15 +55,17 @@ restricted descent data `AlgebraicGeometry.DescentDatum.restrictOpen`.
 * [Stacks Project, Tag 0AP4](https://stacks.math.columbia.edu/tag/0AP4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.DescentDatum
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (W : D.over.left.Opens)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (W : D.over.left.Opens)
 
 /-! ### An open of `V` base changed along `f` -/
 
@@ -112,7 +114,7 @@ lemma opensTargetMap_comp_snd :
 
 /-! ### Two complementary opens, read as sets -/
 
-variable {T : Scheme.{u}}
+variable {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- Two complementary opens cover the space. -/
 lemma union_coe_eq_univ_of_isCompl {U U' : T.Opens} (h : IsCompl U U') :
@@ -143,7 +145,7 @@ private lemma false_of_mem_of_mem_of_isCompl {U U' : T.Opens} (h : IsCompl U U')
   (inter_coe_eq_empty_of_isCompl h).subset ⟨hx, hx'⟩
 
 /-- The preimages of two complementary opens along a morphism are complementary. -/
-lemma isCompl_preimage {Y : Scheme.{u}} (g : Y ⟶ T) {U U' : T.Opens} (h : IsCompl U U') :
+lemma isCompl_preimage {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T) {U U' : T.Opens} (h : IsCompl U U') :
     IsCompl (g ⁻¹ᵁ U) (g ⁻¹ᵁ U') := by
   refine isCompl_of_union_coe_of_inter_coe (Set.eq_univ_of_forall fun x ↦ ?_)
     (Set.eq_empty_iff_forall_notMem.mpr fun x hx ↦ ?_)
@@ -151,8 +153,8 @@ lemma isCompl_preimage {Y : Scheme.{u}} (g : Y ⟶ T) {U U' : T.Opens} (h : IsCo
   · exact false_of_mem_of_mem_of_isCompl h hx.1 hx.2
 
 /-- Two open immersions whose images are complementary opens have complementary images. -/
-lemma isCompl_opensRange_of_range {Y Y' : Scheme.{u}} (a : Y ⟶ T) (b : Y' ⟶ T)
-    [IsOpenImmersion a] [IsOpenImmersion b] {U U' : T.Opens}
+lemma isCompl_opensRange_of_range {Y Y' : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ T) (b : Y' ⟶ T)
+    [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b] {U U' : T.Opens}
     (ha : Set.range a.base = (U : Set T)) (hb : Set.range b.base = (U' : Set T))
     (h : IsCompl U U') : IsCompl a.opensRange b.opensRange := by
   have ea : a.opensRange = U := TopologicalSpace.Opens.ext ha
@@ -161,17 +163,17 @@ lemma isCompl_opensRange_of_range {Y Y' : Scheme.{u}} (a : Y ⟶ T) (b : Y' ⟶ 
 
 /-- **Two open immersions exhibiting their common target as a binary coproduct have
 complementary open images.** -/
-lemma isCompl_opensRange_of_isIso_coprodDesc {Y Y' : Scheme.{u}} (a : Y ⟶ T) (b : Y' ⟶ T)
-    [IsOpenImmersion a] [IsOpenImmersion b] [IsIso (coprod.desc a b)] :
+lemma isCompl_opensRange_of_isIso_coprodDesc {Y Y' : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ T) (b : Y' ⟶ T)
+    [AlgebraicGeometry.IsOpenImmersion a] [AlgebraicGeometry.IsOpenImmersion b] [IsIso (coprod.desc a b)] :
     IsCompl a.opensRange b.opensRange := by
   refine isCompl_of_union_coe_of_inter_coe
     (Stacks.Etale.union_range_eq_univ_of_isIso_coprodDesc a b)
     (Set.eq_empty_iff_forall_notMem.mpr ?_)
   rintro x ⟨⟨y, hy⟩, ⟨z, hz⟩⟩
-  refine inl_ne_inr Y Y' y z ((Scheme.homeoOfIso (asIso (coprod.desc a b))).injective ?_)
+  refine AlgebraicGeometry.inl_ne_inr Y Y' y z ((AlgebraicGeometry.Scheme.homeoOfIso (asIso (coprod.desc a b))).injective ?_)
   change (coprod.desc a b) ((coprod.inl : Y ⟶ Y ⨿ Y') y) =
     (coprod.desc a b) ((coprod.inr : Y' ⟶ Y ⨿ Y') z)
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, coprod.inl_desc, coprod.inr_desc,
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc, coprod.inr_desc,
     hy, hz]
 
 /-! ### The complement of an invariant open is invariant -/
@@ -185,11 +187,11 @@ theorem isTransitionInvariant_of_isCompl (W' : D.over.left.Opens) (hWW' : IsComp
     rcases mem_or_mem_of_isCompl hWW'
         (pullback.snd f (D.over.hom ≫ f) (D.transitionPullbackIso.hom z)) with h | h
     · refine absurd ?_ (false_of_mem_of_mem_of_isCompl hWW' · hz)
-      have e := Scheme.hom_inv_apply D.transitionPullbackIso z
+      have e := AlgebraicGeometry.Scheme.hom_inv_apply D.transitionPullbackIso z
       have h₂ := D.mem_of_isTransitionInvariant' W hW _ h
       rwa [e] at h₂
     · exact h
-  · have e := Scheme.inv_hom_apply D.transitionPullbackIso y
+  · have e := AlgebraicGeometry.Scheme.inv_hom_apply D.transitionPullbackIso y
     refine ⟨D.transitionPullbackIso.inv y, ?_, e⟩
     change pullback.fst (D.over.hom ≫ f) f (D.transitionPullbackIso.inv y) ∈ W'
     rcases mem_or_mem_of_isCompl hWW'
@@ -203,8 +205,8 @@ theorem isTransitionInvariant_of_isCompl (W' : D.over.left.Opens) (hWW' : IsComp
 
 section Henselian
 
-variable {A : Type u} [CommRing A] {I : Ideal A} {X : Scheme.{u}}
-  {f : X ⟶ Spec (CommRingCat.of A)}
+variable {A : Type u} [CommRing A] {I : Ideal A} {X : AlgebraicGeometry.Scheme.{u}}
+  {f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)}
 
 /-- **The gluing isomorphism of a descent datum preserves the finite part of a splitting over a
 henselian pair.** Let `(V, φ)` be a descent datum relative to a finite morphism
@@ -212,18 +214,18 @@ henselian pair.** Let `(V, φ)` be a descent datum relative to a finite morphism
 of `V` into two complementary opens with `W` finite over `Spec A` and `W'` carrying no point
 over `Spec (A ⧸ I)`. Then `W` is invariant under `φ`. -/
 theorem isTransitionInvariant_of_isFinite_of_isEmpty_closedFiber
-    (hI : I ≤ Ring.jacobson A) (hf : IsFinite f) (D : DescentDatum f)
+    (hI : I ≤ Ring.jacobson A) (hf : AlgebraicGeometry.IsFinite f) (D : DescentDatum f)
     (W W' : D.over.left.Opens) (hWW' : IsCompl W W')
-    (hfin : IsFinite ((W.ι ≫ D.over.hom) ≫ f))
+    (hfin : AlgebraicGeometry.IsFinite ((W.ι ≫ D.over.hom) ≫ f))
     (hempty : IsEmpty (pullback ((W'.ι ≫ D.over.hom) ≫ f)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : Scheme.{u})) :
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : AlgebraicGeometry.Scheme.{u})) :
     D.IsTransitionInvariant W := by
   have := hf
   have := hfin
   have hjf : D.opensSourceMap W ≫ (pullback.snd (D.over.hom ≫ f) f ≫ f) =
       pullback.snd ((W.ι ≫ D.over.hom) ≫ f) f ≫ f := by
     rw [D.opensSourceMap_comp_snd_assoc]
-  have hjfq : IsFinite (D.opensSourceMap W ≫ (pullback.snd (D.over.hom ≫ f) f ≫ f)) := by
+  have hjfq : AlgebraicGeometry.IsFinite (D.opensSourceMap W ≫ (pullback.snd (D.over.hom ≫ f) f ≫ f)) := by
     rw [hjf]; infer_instance
   have hcov' : Set.range (D.opensTargetMap W ≫ D.transitionPullbackIso.inv).base ∪
       Set.range (D.opensTargetMap W' ≫ D.transitionPullbackIso.inv).base = Set.univ := by
@@ -236,9 +238,9 @@ theorem isTransitionInvariant_of_isFinite_of_isEmpty_closedFiber
           Set.range (D.opensTargetMap U).base := by
         rw [D.range_opensTargetMap U]; exact hU
       refine ⟨t, ?_⟩
-      rw [Scheme.Hom.comp_base]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_base]
       change D.transitionPullbackIso.inv (D.opensTargetMap U t) = y
-      rw [ht, Scheme.hom_inv_apply]
+      rw [ht, AlgebraicGeometry.Scheme.hom_inv_apply]
     rcases mem_or_mem_of_isCompl hWW'
         (pullback.snd f (D.over.hom ≫ f) (D.transitionPullbackIso.hom y)) with h | h
     · exact Or.inl (hback W h)
@@ -252,12 +254,12 @@ theorem isTransitionInvariant_of_isFinite_of_isEmpty_closedFiber
     simp
   have hfib' : IsEmpty (pullback ((D.opensTargetMap W' ≫ D.transitionPullbackIso.inv) ≫
         (pullback.snd (D.over.hom ≫ f) f ≫ f))
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : Scheme.{u}) :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun x ↦ hempty.elim (pullback.map
       ((D.opensTargetMap W' ≫ D.transitionPullbackIso.inv) ≫
         (pullback.snd (D.over.hom ≫ f) f ≫ f))
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-      ((W'.ι ≫ D.over.hom) ≫ f) (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+      ((W'.ι ≫ D.over.hom) ≫ f) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
       (pullback.snd f ((W'.ι ≫ D.over.hom) ≫ f)) (𝟙 _) (𝟙 _)
       ((Category.comp_id _).trans haway) (by simp) x)⟩
   have hsub := Stacks.Etale.range_subset_range_of_isFinite hI
@@ -270,9 +272,9 @@ theorem isTransitionInvariant_of_isFinite_of_isEmpty_closedFiber
     rw [D.range_opensSourceMap W]; exact hz
   obtain ⟨t, ht⟩ := hsub hzmem
   have ht' : D.transitionPullbackIso.hom z = D.opensTargetMap W t := by
-    rw [Scheme.Hom.comp_base] at ht
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base] at ht
     change D.transitionPullbackIso.inv (D.opensTargetMap W t) = z at ht
-    rw [← ht, Scheme.inv_hom_apply]
+    rw [← ht, AlgebraicGeometry.Scheme.inv_hom_apply]
   change pullback.snd f (D.over.hom ≫ f) (D.transitionPullbackIso.hom z) ∈ W
   rw [ht']
   have : D.opensTargetMap W t ∈ Set.range (D.opensTargetMap W).base := ⟨t, rfl⟩
@@ -293,10 +295,10 @@ private lemma mem_zeroLocus_comap_iff {B : Type u} [CommRing B] (b : A →+* B)
 /-- A point of `Spec B` lies over the closed fibre of `Spec A` exactly when it lies in the
 closed fibre of `Spec B`. -/
 private lemma mem_range_specMap_quotientMk_comap_iff {B : Type u} [CommRing B] (b : A →+* B)
-    (w : Spec (CommRingCat.of B)) :
-    Spec.map (CommRingCat.ofHom b) w ∈
-        Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ↔
-      w ∈ Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map b)))) :=
+    (w : AlgebraicGeometry.Spec (CommRingCat.of B)) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) w ∈
+        Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) ↔
+      w ∈ Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map b)))) :=
   (Set.ext_iff.mp (range_spec_map_quotient_mk I) _).trans
     ((mem_zeroLocus_comap_iff b w).trans
       (Set.ext_iff.mp (range_spec_map_quotient_mk (I.map b)) w).symm)
@@ -310,25 +312,25 @@ The affine scheme `X` is presented by an isomorphism `e : X ≅ Spec B` together
 over `Spec (B ⧸ IB)` is finite. The two conclusions about the pieces are stated relative to the
 base `Spec A`. -/
 theorem exists_isCompl_isTransitionInvariant_of_henselianPair
-    (hI : I ≤ Ring.jacobson A) (hf : IsFinite f) (D : DescentDatum f) (hD : Etale D.over.hom)
-    (hqc : QuasiCompact D.over.hom) (hsep : IsSeparated D.over.hom)
+    (hI : I ≤ Ring.jacobson A) (hf : AlgebraicGeometry.IsFinite f) (D : DescentDatum f) (hD : AlgebraicGeometry.Etale D.over.hom)
+    (hqc : AlgebraicGeometry.QuasiCompact D.over.hom) (hsep : AlgebraicGeometry.IsSeparated D.over.hom)
     {B : Type u} [CommRing B] (b : A →+* B) (hB : HenselianPair B (I.map b))
-    (e : X ≅ Spec (CommRingCat.of B))
-    (he : e.hom ≫ Spec.map (CommRingCat.ofHom b) = f)
-    (hclosed : IsFinite (pullback.snd (D.over.hom ≫ e.hom)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map b)))))) :
+    (e : X ≅ AlgebraicGeometry.Spec (CommRingCat.of B))
+    (he : e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) = f)
+    (hclosed : AlgebraicGeometry.IsFinite (pullback.snd (D.over.hom ≫ e.hom)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map b)))))) :
     ∃ W W' : D.over.left.Opens, IsCompl W W' ∧
       D.IsTransitionInvariant W ∧ D.IsTransitionInvariant W' ∧
-      IsFinite ((W.ι ≫ D.over.hom) ≫ f) ∧
+      AlgebraicGeometry.IsFinite ((W.ι ≫ D.over.hom) ≫ f) ∧
       IsEmpty (pullback ((W'.ι ≫ D.over.hom) ≫ f)
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : Scheme.{u}) := by
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : AlgebraicGeometry.Scheme.{u}) := by
   have := hf
   have := hD
   have := hqc
   have := hsep
   have := hclosed
-  have hbfin : IsFinite (Spec.map (CommRingCat.ofHom b)) := by
-    rw [show Spec.map (CommRingCat.ofHom b) = e.inv ≫ f by rw [← he, Iso.inv_hom_id_assoc]]
+  have hbfin : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom b)) := by
+    rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) = e.inv ≫ f by rw [← he, Iso.inv_hom_id_assoc]]
     infer_instance
   obtain ⟨Vfin, Vaway, iFin, iAway, hiso, hfinB, hemptyB, hoFin, hoAway, -⟩ :=
     Stacks.Etale.exists_coprod_isOpenImmersion_isFinite_etale_and_isEmpty_closedFiber
@@ -337,35 +339,35 @@ theorem exists_isCompl_isTransitionInvariant_of_henselianPair
   have := hoAway
   have hcompl : IsCompl iFin.opensRange iAway.opensRange :=
     isCompl_opensRange_of_isIso_coprodDesc iFin iAway
-  have hcomp : (D.over.hom ≫ e.hom) ≫ Spec.map (CommRingCat.ofHom b) = D.over.hom ≫ f := by
+  have hcomp : (D.over.hom ≫ e.hom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) = D.over.hom ≫ f := by
     rw [Category.assoc, he]
-  have hfinA : IsFinite ((iFin.opensRange.ι ≫ D.over.hom) ≫ f) := by
+  have hfinA : AlgebraicGeometry.IsFinite ((iFin.opensRange.ι ≫ D.over.hom) ≫ f) := by
     have hfac : iFin.isoOpensRange.hom ≫ iFin.opensRange.ι ≫ (D.over.hom ≫ e.hom) =
         iFin ≫ (D.over.hom ≫ e.hom) := by
-      rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
-    have hpiece : IsFinite (iFin.opensRange.ι ≫ (D.over.hom ≫ e.hom)) := by
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
+    have hpiece : AlgebraicGeometry.IsFinite (iFin.opensRange.ι ≫ (D.over.hom ≫ e.hom)) := by
       rw [show iFin.opensRange.ι ≫ (D.over.hom ≫ e.hom) =
           iFin.isoOpensRange.inv ≫ iFin ≫ (D.over.hom ≫ e.hom) by
         rw [← hfac, Iso.inv_hom_id_assoc]]
       have := hfinB
       infer_instance
     rw [show (iFin.opensRange.ι ≫ D.over.hom) ≫ f =
-        (iFin.opensRange.ι ≫ (D.over.hom ≫ e.hom)) ≫ Spec.map (CommRingCat.ofHom b) by
+        (iFin.opensRange.ι ≫ (D.over.hom ≫ e.hom)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom b) by
       rw [Category.assoc, Category.assoc, hcomp]]
     infer_instance
   have hemptyA : IsEmpty (pullback ((iAway.opensRange.ι ≫ D.over.hom) ≫ f)
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : Scheme.{u}) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) : AlgebraicGeometry.Scheme.{u}) := by
     have hran : Set.range ((iAway.opensRange.ι ≫ D.over.hom) ≫ f) =
-        Set.range (iAway ≫ ((D.over.hom ≫ e.hom) ≫ Spec.map (CommRingCat.ofHom b))) := by
-      rw [hcomp, ← range_eq_range_of_surjective _ _ iAway.isoOpensRange.hom]
-      · rw [← Category.assoc, ← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, Category.assoc]
-    have hdisjB := Scheme.isEmpty_pullback_iff.mp hemptyB
+        Set.range (iAway ≫ ((D.over.hom ≫ e.hom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom b))) := by
+      rw [hcomp, ← AlgebraicGeometry.range_eq_range_of_surjective _ _ iAway.isoOpensRange.hom]
+      · rw [← Category.assoc, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι, Category.assoc]
+    have hdisjB := AlgebraicGeometry.Scheme.isEmpty_pullback_iff.mp hemptyB
     rw [Set.disjoint_left] at hdisjB
-    rw [Scheme.isEmpty_pullback_iff, hran, Set.disjoint_left]
+    rw [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, hran, Set.disjoint_left]
     rintro p ⟨y₀, rfl⟩ hp
     refine hdisjB (Set.mem_range_self y₀) ?_
     rw [← mem_range_specMap_quotientMk_comap_iff (I := I) b]
-    simp only [Scheme.Hom.comp_apply] at hp ⊢
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hp ⊢
     exact hp
   have hinvFin : D.IsTransitionInvariant iFin.opensRange :=
     D.isTransitionInvariant_of_isFinite_of_isEmpty_closedFiber hI hf iFin.opensRange
@@ -381,13 +383,13 @@ end Henselian
 /-- **`V` is the coproduct of two complementary opens.** -/
 def isColimitBinaryCofanOpens (W' : D.over.left.Opens) (hWW' : IsCompl W W') :
     IsColimit (BinaryCofan.mk W.ι W'.ι) :=
-  (nonempty_isColimit_binaryCofanMk_of_isCompl W.ι W'.ι
+  (AlgebraicGeometry.nonempty_isColimit_binaryCofanMk_of_isCompl W.ι W'.ι
     (isCompl_opensRange_of_range W.ι W'.ι W.range_ι W'.range_ι hWW')).some
 
 /-- **`V ×_S X` is the coproduct of the base changes of two complementary opens.** -/
 def isColimitBinaryCofanOpensSourceMap (W' : D.over.left.Opens) (hWW' : IsCompl W W') :
     IsColimit (BinaryCofan.mk (D.opensSourceMap W) (D.opensSourceMap W')) :=
-  (nonempty_isColimit_binaryCofanMk_of_isCompl _ _
+  (AlgebraicGeometry.nonempty_isColimit_binaryCofanMk_of_isCompl _ _
     (isCompl_opensRange_of_range _ _ (D.range_opensSourceMap W) (D.range_opensSourceMap W')
       (isCompl_preimage (pullback.fst (D.over.hom ≫ f) f) hWW'))).some
 
@@ -547,45 +549,45 @@ def isColimitBinaryCofanRestrictOpenHom (W' : D.over.left.Opens) (hWW' : IsCompl
 /-! ### The two pieces in the étale, quasi-compact and separated subcategories -/
 
 /-- The restriction of an étale descent datum to an invariant open is étale over `X`. -/
-lemma etale_restrictOpen_over_hom (hW : D.IsTransitionInvariant W) [Etale D.over.hom] :
-    Etale (D.restrictOpen W hW).over.hom := by
-  change Etale (W.ι ≫ D.over.hom)
+lemma etale_restrictOpen_over_hom (hW : D.IsTransitionInvariant W) [AlgebraicGeometry.Etale D.over.hom] :
+    AlgebraicGeometry.Etale (D.restrictOpen W hW).over.hom := by
+  change AlgebraicGeometry.Etale (W.ι ≫ D.over.hom)
   infer_instance
 
 /-- The restriction of a separated descent datum to an invariant open is separated over `X`. -/
 lemma isSeparated_restrictOpen_over_hom (hW : D.IsTransitionInvariant W)
-    [IsSeparated D.over.hom] : IsSeparated (D.restrictOpen W hW).over.hom := by
-  change IsSeparated (W.ι ≫ D.over.hom)
+    [AlgebraicGeometry.IsSeparated D.over.hom] : AlgebraicGeometry.IsSeparated (D.restrictOpen W hW).over.hom := by
+  change AlgebraicGeometry.IsSeparated (W.ι ≫ D.over.hom)
   infer_instance
 
 /-- The restriction of a quasi-compact descent datum to an invariant open with open complement
 is quasi-compact over `X`. -/
 lemma quasiCompact_restrictOpen_over_hom (W' : D.over.left.Opens) (hWW' : IsCompl W W')
-    (hW : D.IsTransitionInvariant W) [QuasiCompact D.over.hom] :
-    QuasiCompact (D.restrictOpen W hW).over.hom := by
+    (hW : D.IsTransitionInvariant W) [AlgebraicGeometry.QuasiCompact D.over.hom] :
+    AlgebraicGeometry.QuasiCompact (D.restrictOpen W hW).over.hom := by
   have hset : (W : Set D.over.left) = ((W' : Set D.over.left))ᶜ := by
     exact Set.ext fun x ↦ ⟨fun hx hx' ↦ false_of_mem_of_mem_of_isCompl hWW' hx hx',
       fun hx ↦ (mem_or_mem_of_isCompl hWW' x).resolve_right hx⟩
-  have hclosed : IsClosedImmersion W.ι := by
-    refine IsClosedImmersion.of_isPreimmersion W.ι ?_
-    rw [Scheme.Opens.range_ι, hset]
+  have hclosed : AlgebraicGeometry.IsClosedImmersion W.ι := by
+    refine AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion W.ι ?_
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, hset]
     exact W'.isOpen.isClosed_compl
-  change QuasiCompact (W.ι ≫ D.over.hom)
+  change AlgebraicGeometry.QuasiCompact (W.ι ≫ D.over.hom)
   infer_instance
 
 /-- An étale descent datum, as an object of `AlgebraicGeometry.EtaleDescentData`. -/
-abbrev toEtaleDescentData [Etale D.over.hom] : EtaleDescentData f := ⟨D, inferInstance⟩
+abbrev toEtaleDescentData [AlgebraicGeometry.Etale D.over.hom] : EtaleDescentData f := ⟨D, inferInstance⟩
 
 /-- The restriction of an étale descent datum to an invariant open, as an object of
 `AlgebraicGeometry.EtaleDescentData`. -/
-abbrev etaleRestrictOpen (hW : D.IsTransitionInvariant W) [Etale D.over.hom] :
+abbrev etaleRestrictOpen (hW : D.IsTransitionInvariant W) [AlgebraicGeometry.Etale D.over.hom] :
     EtaleDescentData f :=
   ⟨D.restrictOpen W hW, D.etale_restrictOpen_over_hom W hW⟩
 
 /-- **The splitting of an étale descent datum along two complementary invariant opens, in the
 category of étale descent data relative to `f`.** -/
 def isColimitBinaryCofanEtaleRestrictOpen (W' : D.over.left.Opens) (hWW' : IsCompl W W')
-    (hW : D.IsTransitionInvariant W) (hW' : D.IsTransitionInvariant W') [Etale D.over.hom] :
+    (hW : D.IsTransitionInvariant W) (hW' : D.IsTransitionInvariant W') [AlgebraicGeometry.Etale D.over.hom] :
     IsColimit (BinaryCofan.mk
       (ObjectProperty.homMk (D.restrictOpenHom W hW) :
         D.etaleRestrictOpen W hW ⟶ D.toEtaleDescentData)
@@ -596,16 +598,16 @@ def isColimitBinaryCofanEtaleRestrictOpen (W' : D.over.left.Opens) (hWW' : IsCom
 
 /-- A quasi-compact separated étale descent datum, as an object of
 `AlgebraicGeometry.QuasiCompactSeparatedEtaleDescentData`. -/
-abbrev toQcSepEtaleDescentData [Etale D.over.hom] [QuasiCompact D.over.hom]
-    [IsSeparated D.over.hom] : QuasiCompactSeparatedEtaleDescentData f :=
+abbrev toQcSepEtaleDescentData [AlgebraicGeometry.Etale D.over.hom] [AlgebraicGeometry.QuasiCompact D.over.hom]
+    [AlgebraicGeometry.IsSeparated D.over.hom] : QuasiCompactSeparatedEtaleDescentData f :=
   ⟨D.toEtaleDescentData, inferInstance, inferInstance⟩
 
 /-- The restriction of a quasi-compact separated étale descent datum to an invariant open with
 open complement, as an object of
 `AlgebraicGeometry.QuasiCompactSeparatedEtaleDescentData`. -/
 abbrev qcSepEtaleRestrictOpen (W' : D.over.left.Opens) (hWW' : IsCompl W W')
-    (hW : D.IsTransitionInvariant W) [Etale D.over.hom] [QuasiCompact D.over.hom]
-    [IsSeparated D.over.hom] : QuasiCompactSeparatedEtaleDescentData f :=
+    (hW : D.IsTransitionInvariant W) [AlgebraicGeometry.Etale D.over.hom] [AlgebraicGeometry.QuasiCompact D.over.hom]
+    [AlgebraicGeometry.IsSeparated D.over.hom] : QuasiCompactSeparatedEtaleDescentData f :=
   ⟨D.etaleRestrictOpen W hW, D.quasiCompact_restrictOpen_over_hom W W' hWW' hW,
     D.isSeparated_restrictOpen_over_hom W hW⟩
 
@@ -613,8 +615,8 @@ abbrev qcSepEtaleRestrictOpen (W' : D.over.left.Opens) (hWW' : IsCompl W W')
 invariant opens, in the category of quasi-compact separated étale descent data relative to
 `f`.** -/
 def isColimitBinaryCofanQcSepEtaleRestrictOpen (W' : D.over.left.Opens) (hWW' : IsCompl W W')
-    (hW : D.IsTransitionInvariant W) (hW' : D.IsTransitionInvariant W') [Etale D.over.hom]
-    [QuasiCompact D.over.hom] [IsSeparated D.over.hom] :
+    (hW : D.IsTransitionInvariant W) (hW' : D.IsTransitionInvariant W') [AlgebraicGeometry.Etale D.over.hom]
+    [AlgebraicGeometry.QuasiCompact D.over.hom] [AlgebraicGeometry.IsSeparated D.over.hom] :
     IsColimit (BinaryCofan.mk
       (ObjectProperty.homMk (ObjectProperty.homMk (D.restrictOpenHom W hW)) :
         D.qcSepEtaleRestrictOpen W W' hWW' hW ⟶ D.toQcSepEtaleDescentData)
@@ -627,3 +629,4 @@ def isColimitBinaryCofanQcSepEtaleRestrictOpen (W' : D.over.left.Opens) (hWW' : 
 end AlgebraicGeometry.DescentDatum
 
 end
+end Stacks

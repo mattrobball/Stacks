@@ -73,7 +73,7 @@ universe s
 /-- Morphisms out of the free module on a type are the maps out of the type: a morphism is
 determined by the images of the generators. -/
 def freeModuleOfTypeHomEquiv {S : Type (max s r)} {M : ModuleCat.{max s r} Λ} :
-    ((freeModuleOfType.{r, max s r} Λ).obj S ⟶ M) ≃ (S ⟶ (forget (ModuleCat.{max s r} Λ)).obj M)
+    ((freeModuleOfType.{r, max s r} Λ).obj S ⟶ M) ≃ (S ⟶ (CategoryTheory.forget (ModuleCat.{max s r} Λ)).obj M)
     where
   toFun φ := ↾fun x ↦ φ (Finsupp.single x 1)
   invFun ψ := ModuleCat.ofHom (Finsupp.linearCombination Λ ψ)
@@ -89,7 +89,7 @@ def freeModuleOfTypeHomEquiv {S : Type (max s r)} {M : ModuleCat.{max s r} Λ} :
 variable (Λ) in
 /-- The free module functor on types is left adjoint to the forgetful functor. -/
 def freeModuleOfTypeAdj :
-    freeModuleOfType.{r, max s r} Λ ⊣ forget (ModuleCat.{max s r} Λ) :=
+    freeModuleOfType.{r, max s r} Λ ⊣ CategoryTheory.forget (ModuleCat.{max s r} Λ) :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun _ _ ↦ freeModuleOfTypeHomEquiv
       homEquiv_naturality_left_symm := fun {S T M} f g ↦ ModuleCat.hom_ext
@@ -169,9 +169,9 @@ instance etaleModules_wEqualsLocallyBijective :
   have : HasSheafify K (ModuleCat.{max (u + 1) r} Λ) := moduleCat_hasSheafify Λ K
   let : PreservesColimits (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{max (u + 1) r, r, max (u + 1) r, max (u + 1) r} Λ
-  have : PreservesFilteredColimits (forget (ModuleCat.{max (u + 1) r} Λ)) :=
+  have : PreservesFilteredColimits (CategoryTheory.forget (ModuleCat.{max (u + 1) r} Λ)) :=
     comp_preservesFilteredColimits
-      (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat) (forget AddCommGrpCat)
+      (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat) (CategoryTheory.forget AddCommGrpCat)
   have : K.WEqualsLocallyBijective (ModuleCat.{max (u + 1) r} Λ) := inferInstance
   exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
 
@@ -367,7 +367,7 @@ instance isIso_presheafToSheaf_map_affineEtaleHomPresheafToHomology
     IsIso ((presheafToSheaf (AffineEtale.topology X) AddCommGrpCat.{max (u + 1) r + 1}).map
       (affineEtaleHomPresheafToHomology M n)) := by
   have := affineEtale_wEqualsLocallyBijective.{u, r} X
-  have : (AffineEtale.topology X).HasSheafCompose (forget AddCommGrpCat.{max (u + 1) r + 1}) :=
+  have : (AffineEtale.topology X).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max (u + 1) r + 1}) :=
     ⟨fun _ hP ↦ Presheaf.isSheaf_comp_of_isSheaf _ _ _ hP⟩
   exact (Sheaf.isLocallyBijective_iff_isIso (A := AddCommGrpCat.{max (u + 1) r + 1}) _).1
     ⟨(Presheaf.isLocallyInjective_presheafToSheaf_map_iff _ _).2 inferInstance,

@@ -30,15 +30,17 @@ This is the shape of the proof of **Stacks 0H16**, where `Q` is the image `Q_�
 * [Stacks Project, Tag 0H16](https://stacks.math.columbia.edu/tag/0H16)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 namespace DerivedCategory.KernelColocalization
+open scoped _root_.DerivedCategory
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A] (𝓟 𝓛 : ObjectProperty A)
-  [𝓟.IsWeakSerreClass] [𝓛.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓟)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝓛)]
   {D' : Type*} [Category D'] [HasZeroObject D'] [HasShift D' ℤ] [Preadditive D']
   [∀ n : ℤ, (shiftFunctor D' n).Additive] [Pretriangulated D']
   {G : DerivedCategory A ⥤ D'} [G.CommShift ℤ] [G.IsTriangulated]
@@ -52,7 +54,7 @@ For `K` in `Q` or in `𝒜`, the cone `P` of the counit `L G K ⟶ K` lies in `D
 an object of `𝒜` lying in `D_{𝓟 ∩ 𝓛}(A)` is zero, as is one of `Q` by hypothesis. So the counit
 is an isomorphism and `K ≅ L G K`, which lies in both. -/
 theorem eq_interLeftOrthogonal_of_isZero_of_derivedInter
-    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((homologyFunctor A n).obj K))
+    (hG : ∀ K, IsZero (G.obj K) ↔ ∀ n : ℤ, 𝓟 ((_root_.DerivedCategory.homologyFunctor A n).obj K))
     (hunit : IsIso adj.unit)
     (hshriek : ∀ K, DerivedCategoryB.derivedCategoryB 𝓛 K →
       DerivedCategoryB.derivedCategoryB 𝓛 (Lsh.obj (G.obj K)))
@@ -89,3 +91,4 @@ theorem eq_interLeftOrthogonal_of_isZero_of_derivedInter
 end DerivedCategory.KernelColocalization
 
 end
+end Stacks

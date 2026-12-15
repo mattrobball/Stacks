@@ -58,13 +58,15 @@ statement; see the module documentation of `RelativeEmbeddingDimension.lean`.
 * [Stacks Project, Tag 07MR](https://stacks.math.columbia.edu/tag/07MR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The relative differential `m`-forms of a morphism smooth of relative dimension `e` vanish
 for `m > e`.**  The sheaf of relative differentials is finite locally free of rank `e`, so its
@@ -77,7 +79,7 @@ is the numerical content that
 `Scheme.Hom.exists_closedImmersion_isZero_relativeDifferentialForms` below. -/
 @[sga "1 III 5.2" "special case"]
 theorem Scheme.Hom.isZero_relativeDifferentialForms_of_smoothOfRelativeDimension
-    {Y S : Scheme.{u}} (g : Y ⟶ S) (e : ℕ) [SmoothOfRelativeDimension e g] (m : ℕ) (hm : e < m) :
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (e : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension e g] (m : ℕ) (hm : e < m) :
     IsZero (Scheme.Hom.relativeDifferentialForms g (m : ℤ)) := by
   have := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials g e
   change IsZero (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials g) (m : ℤ))
@@ -95,10 +97,10 @@ The data returned is that of `AlgebraicGeometry.Scheme.Hom.HasEmbeddingDimension
 the vanishing appended; so this is that predicate together with the only numerical fact the
 source's local computation of crystalline cohomology asks of it, namely that the de Rham complex
 of the ambient smooth scheme stops in degree `e`. -/
-theorem Scheme.Hom.exists_closedImmersion_isZero_relativeDifferentialForms {X S : Scheme.{u}}
-    (f : X ⟶ S) (e : ℕ) (hf : f.HasEmbeddingDimensionLE e) (x : X) :
-    ∃ (U : X.Opens) (_ : x ∈ U) (Y : Scheme.{u}) (i : U.toScheme ⟶ Y) (g : Y ⟶ S),
-      IsClosedImmersion i ∧ SmoothOfRelativeDimension e g ∧ i ≫ g = U.ι ≫ f ∧
+theorem Scheme.Hom.exists_closedImmersion_isZero_relativeDifferentialForms {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (e : ℕ) (hf : (HasEmbeddingDimensionLE f e)) (x : X) :
+    ∃ (U : X.Opens) (_ : x ∈ U) (Y : AlgebraicGeometry.Scheme.{u}) (i : U.toScheme ⟶ Y) (g : Y ⟶ S),
+      AlgebraicGeometry.IsClosedImmersion i ∧ AlgebraicGeometry.SmoothOfRelativeDimension e g ∧ i ≫ g = U.ι ≫ f ∧
         ∀ m : ℕ, e < m → IsZero (Scheme.Hom.relativeDifferentialForms g (m : ℤ)) := by
   obtain ⟨U, hxU, Y, i, g, hi, hg, hig⟩ := hf x
   refine ⟨U, hxU, Y, i, g, hi, hg, hig, fun m hm => ?_⟩
@@ -114,12 +116,12 @@ free on `Fin e`, and `Stacks.Tag01V9NumericalCriterion.finrank_relativeCotangent
 reads the cotangent space at the point off that chart as the residue-field base change of them,
 which a basis transports. -/
 theorem Scheme.Hom.finrank_relativeCotangentSpace_of_smoothOfRelativeDimension
-    {Y S : Scheme.{u}} (g : Y ⟶ S) (e : ℕ) [SmoothOfRelativeDimension e g] (y : Y) :
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (e : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension e g] (y : Y) :
     Module.finrank (Y.residueField y)
       (Stacks.SmoothAtJacobian.relativeCotangentSpace g y) = e := by
   classical
   obtain ⟨W, hW, hyW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := S) (x := g.base y) (U := ⊤)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := g.base y) (U := ⊤)
       (TopologicalSpace.Opens.mem_top _)
   obtain ⟨U, hU, hyU, hUW, hb⟩ :=
     Stacks.Discriminant.exists_isAffineOpen_basis_kaehlerDifferential (n := e) g y hW
@@ -142,7 +144,7 @@ itself is the transport of the dimension along the closed immersion of
 target tangent spaces sit over the two residue fields of a closed immersion rather than over one
 field, and the invariance of the tangent space under restriction to an open. -/
 theorem Scheme.Hom.finrank_dottedTangentArrow_of_smoothOfRelativeDimension
-    {Y S : Scheme.{u}} (g : Y ⟶ S) (e : ℕ) [SmoothOfRelativeDimension e g] (y : Y) :
+    {Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ S) (e : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension e g] (y : Y) :
     Module.finrank (Y.residueField y) (DottedTangentArrow g y) = e :=
   (finrank_relativeCotangentSpace_eq_finrank_dottedTangentArrow g y).symm.trans
     (Scheme.Hom.finrank_relativeCotangentSpace_of_smoothOfRelativeDimension g e y)
@@ -150,3 +152,4 @@ theorem Scheme.Hom.finrank_dottedTangentArrow_of_smoothOfRelativeDimension
 end AlgebraicGeometry
 
 end
+end Stacks

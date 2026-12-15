@@ -61,6 +61,7 @@ and `k ⊗[k] S` is reduced whenever the `k`-algebra `S` is reduced.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 variable {k R S : Type*} [Field k] [CommRing R] [CommRing S]
@@ -190,3 +191,4 @@ theorem isReduced_tensorProduct_baseField_left (k : Type*) [Field k] (S : Type*)
     (Algebra.TensorProduct.lid k S).toAlgHom.toRingHom
     (Algebra.TensorProduct.lid k S).injective
 
+end Stacks

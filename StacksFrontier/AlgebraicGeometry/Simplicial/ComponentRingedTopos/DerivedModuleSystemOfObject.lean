@@ -102,13 +102,14 @@ the shape 06YY supplies it; see the implementation notes of
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Sheaves.RingedToposModules
 open Stacks.SheafOfModules.PushforwardRightExact
@@ -143,7 +144,7 @@ attribute [local instance]
 image of sheaves of modules and hence a right adjoint. -/
 theorem componentModulesRestriction_preservesFiniteLimits (n : SimplexCategory) :
     PreservesFiniteLimits (S.componentModulesRestriction O n) :=
-  SheafOfModules.preservesFiniteLimits_pushforward
+  Root.SheafOfModules.preservesFiniteLimits_pushforward
     (𝟙 (S.componentRingSheaf (S.totalRingSheaf O) n))
 
 attribute [local instance]
@@ -348,3 +349,4 @@ end Derived
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

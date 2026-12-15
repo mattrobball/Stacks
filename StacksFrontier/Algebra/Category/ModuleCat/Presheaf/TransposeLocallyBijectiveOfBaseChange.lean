@@ -54,13 +54,15 @@ change maps are those of quasi-coherent modules.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v v₁ v₂ u₁ u₂ u
 
 namespace PresheafOfModules.TransposeLocalization
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {F : C ⥤ D}
   {R : Dᵒᵖ ⥤ CommRingCat.{u}} {S : Cᵒᵖ ⥤ CommRingCat.{u}}
@@ -78,7 +80,7 @@ theorem pairRingHom_apply {W : D} {V : C} (a : W ⟶ F.obj V) (s : S.obj (op V))
 
 variable {P : PresheafOfModules.{max v u} (S ⋙ forget₂ CommRingCat RingCat)}
   {Q : PresheafOfModules.{max v u} (R ⋙ forget₂ CommRingCat RingCat)}
-  (ψ : P ⟶ (pushforward.{max v u} φ).obj Q)
+  (ψ : P ⟶ (PresheafOfModules.pushforward.{max v u} φ).obj Q)
 
 /-- The component of `ψ` at `V`, with values read in the sections of `Q` over `F(V)`. -/
 abbrev comp (V : C) (m : P.obj (op V)) : Q.obj (op (F.obj V)) :=
@@ -155,7 +157,7 @@ def pairBaseChange {W : D} {V : C} (a : W ⟶ F.obj V) :
       (Q.obj (op W) : ModuleCat (R.obj (op W))) :=
   ((ModuleCat.extendRestrictScalarsAdj (pairRingHom φ a)).homEquiv _ _).symm (pairGenerator φ ψ a)
 
-open scoped ChangeOfRings in
+open scoped _root_.ChangeOfRings in
 /-- The base change map on a pure tensor. -/
 theorem pairBaseChange_tmul {W : D} {V : C} (a : W ⟶ F.obj V) (o : R.obj (op W))
     (m : P.obj (op V)) :
@@ -171,7 +173,7 @@ theorem pairBaseChange_tmul {W : D} {V : C} (a : W ⟶ F.obj V) (o : R.obj (op W
       (c ⊗ₜ[S.obj (op V), pairRingHom φ a] m)) (mul_one o).symm).trans
     (hsm.trans (congrArg (fun z => o • z) hone))
 
-open scoped ChangeOfRings in
+open scoped _root_.ChangeOfRings in
 /-- The image of the base change map is the `R(W)`-submodule spanned by the restrictions along
 `a` of the image of `ψ`. -/
 theorem range_pairBaseChange {W : D} {V : C} (a : W ⟶ F.obj V) :
@@ -230,21 +232,21 @@ theorem res_mem_range_pairBaseChange {W W' : D} {V V' : C} (a : W ⟶ F.obj V)
 
 section Transpose
 
-variable [(pushforward.{max v u} φ).IsRightAdjoint]
+variable [(PresheafOfModules.pushforward.{max v u} φ).IsRightAdjoint]
 
 /-- The transpose `ψ^♯ : (pullback φ).obj P ⟶ Q` of `ψ`. -/
-abbrev transpose : (pullback.{max v u} φ).obj P ⟶ Q :=
-  ((pullbackPushforwardAdjunction.{max v u} φ).homEquiv P Q).symm ψ
+abbrev transpose : (PresheafOfModules.pullback.{max v u} φ).obj P ⟶ Q :=
+  ((PresheafOfModules.pullbackPushforwardAdjunction.{max v u} φ).homEquiv P Q).symm ψ
 
 variable (P) in
 /-- The unit `P ⟶ (pushforward φ).obj ((pullback φ).obj P)` of the pullback. -/
-abbrev unitPullback : P ⟶ (pushforward.{max v u} φ).obj ((pullback.{max v u} φ).obj P) :=
-  (pullbackPushforwardAdjunction.{max v u} φ).unit.app P
+abbrev unitPullback : P ⟶ (PresheafOfModules.pushforward.{max v u} φ).obj ((PresheafOfModules.pullback.{max v u} φ).obj P) :=
+  (PresheafOfModules.pullbackPushforwardAdjunction.{max v u} φ).unit.app P
 
 /-- The transpose sends the image of the unit to the image of `ψ`. -/
 theorem transpose_comp_unitPullback (V : C) (m : P.obj (op V)) :
     (transpose φ ψ).app (op (F.obj V)) (comp φ (unitPullback φ P) V m) = comp φ ψ V m := by
-  have h := (pullbackPushforwardAdjunction.{max v u} φ).homEquiv_unit (X := P) (Y := Q)
+  have h := (PresheafOfModules.pullbackPushforwardAdjunction.{max v u} φ).homEquiv_unit (X := P) (Y := Q)
     (f := transpose φ ψ)
   rw [Equiv.apply_symm_apply] at h
   exact (congrArg (fun g => (ConcreteCategory.hom (g.app (op V))) m) h).symm
@@ -274,7 +276,7 @@ end Transpose
 
 section RingSquare
 
-open scoped ChangeOfRings
+open scoped _root_.ChangeOfRings
 
 /-- **Base change maps along a square of rings with invertible vertical maps.** Let
 `a : A ⟶ A'` and `b : B ⟶ B'` be ring maps and `α : A ≃ B`, `β : A' ≃ B'` ring isomorphisms with
@@ -368,7 +370,7 @@ end Covering
 
 section Local
 
-variable [(pushforward.{max v u} φ).IsRightAdjoint] (J : GrothendieckTopology D)
+variable [(PresheafOfModules.pushforward.{max v u} φ).IsRightAdjoint] (J : GrothendieckTopology D)
   (Aff : D → Prop) (Good : ∀ {W : D} {V : C}, (W ⟶ F.obj V) → Prop)
 
 /-- **The hypotheses on the good arrows.** `Aff` is a class of objects of `D` covering every
@@ -399,7 +401,7 @@ variable (P) in
 /-- A section of the pullback **lies locally in the image of good base change maps** when the
 arrows along which its restriction lies in the image of the base change map of the unit along a
 good arrow generate a covering sieve. -/
-def IsLocallyGood {W : D} (s : ((pullback.{max v u} φ).obj P).obj (op W)) : Prop :=
+def IsLocallyGood {W : D} (s : ((PresheafOfModules.pullback.{max v u} φ).obj P).obj (op W)) : Prop :=
   Sieve.generate (fun (W₀ : D) (t : W₀ ⟶ W) => ∃ (V₀ : C) (a₀ : W₀ ⟶ F.obj V₀), Good a₀ ∧
     res t s ∈ LinearMap.range (pairBaseChange φ (unitPullback φ P) a₀).hom) ∈ J W
 
@@ -408,7 +410,7 @@ variable {J Aff Good}
 /-- Restriction of a good image along an arrow from an object of `Aff`. -/
 theorem res_mem_range_of_good (hG : GoodArrows J Aff Good) {W W' : D} {V : C}
     (a : W ⟶ F.obj V) (ha : Good a) (g : W' ⟶ W) (hW' : Aff W')
-    {y : ((pullback.{max v u} φ).obj P).obj (op W)}
+    {y : ((PresheafOfModules.pullback.{max v u} φ).obj P).obj (op W)}
     (hy : y ∈ LinearMap.range (pairBaseChange φ (unitPullback φ P) a).hom) :
     ∃ (V₀ : C) (a₀ : W' ⟶ F.obj V₀), Good a₀ ∧
       res g y ∈ LinearMap.range (pairBaseChange φ (unitPullback φ P) a₀).hom :=
@@ -419,7 +421,7 @@ theorem res_mem_range_of_good (hG : GoodArrows J Aff Good) {W W' : D} {V : C}
 variable (P J Aff Good) in
 /-- **The sections lying locally in the image of good base change maps**, as a sub-presheaf of
 modules of the pullback. -/
-def goodSubmodule (hG : GoodArrows J Aff Good) : ((pullback.{max v u} φ).obj P).Submodule where
+def goodSubmodule (hG : GoodArrows J Aff Good) : ((PresheafOfModules.pullback.{max v u} φ).obj P).Submodule where
   obj X :=
     { carrier := {s | IsLocallyGood φ P J Good (W := X.unop) s}
       add_mem' := by
@@ -449,7 +451,7 @@ def goodSubmodule (hG : GoodArrows J Aff Good) : ((pullback.{max v u} φ).obj P)
         refine J.superset_covering ?_ (hG.cover X.unop)
         rintro W₀ _ ⟨W₁, e, t, ⟨V₀, a₀, hga₀⟩, rfl⟩
         exact ⟨W₁, e, t, ⟨V₀, a₀, hga₀,
-          (congrArg (· ∈ _) (map_zero (((pullback.{max v u} φ).obj P).map t.op).hom)).mpr
+          (congrArg (· ∈ _) (map_zero (((PresheafOfModules.pullback.{max v u} φ).obj P).map t.op).hom)).mpr
             (Submodule.zero_mem _)⟩, rfl⟩
       smul_mem' := by
         intro r s hs
@@ -475,7 +477,7 @@ as the good arrows satisfy `PresheafOfModules.TransposeLocalization.GoodArrows`.
 sections form a sub-presheaf of modules containing the image of the unit, and the pullback is
 generated by that image (`PresheafOfModules.generatedSubmodule_unit_eq_top`). -/
 theorem isLocallyGood (hG : GoodArrows J Aff Good) {W : D}
-    (s : ((pullback.{max v u} φ).obj P).obj (op W)) :
+    (s : ((PresheafOfModules.pullback.{max v u} φ).obj P).obj (op W)) :
     IsLocallyGood φ P J Good s := by
   have hle : generatedSubmodule φ (unitPullback φ P) ≤ goodSubmodule φ P J Aff Good hG := by
     refine generatedSubmodule_le φ (unitPullback φ P) fun X m => ?_
@@ -498,7 +500,7 @@ theorem isLocallyInjective_transpose (hG : GoodArrows J Aff Good)
       Function.Injective (pairBaseChange φ ψ a).hom) :
     Presheaf.IsLocallyInjective J ((PresheafOfModules.toPresheaf _).map (transpose φ ψ)) := by
   refine ⟨fun {X} x y hxy => ?_⟩
-  let M := ((pullback.{max v u} φ).obj P).obj (op X.unop)
+  let M := ((PresheafOfModules.pullback.{max v u} φ).obj P).obj (op X.unop)
   let x' : M := x
   let y' : M := y
   let s : M := x' - y'
@@ -540,3 +542,4 @@ end Local
 end PresheafOfModules.TransposeLocalization
 
 end
+end Stacks

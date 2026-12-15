@@ -105,8 +105,8 @@ lemma rightAcyclic_iff_isZero_rightDerived
     (F : A ⥤ B) [F.Additive] [PreservesFiniteLimits F]
     [(F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso A)] (M : A) :
-    F.rightAcyclic M ↔ ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj M) := by
-  rw [(F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus M).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic F M) ↔ ∀ p : ℕ, 0 < p → IsZero ((F.rightDerived p).obj M) := by
+  rw [((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M)).2 inferInstance]
   refine ⟨fun h p hp => ?_, fun h i hi => ?_⟩
   · exact (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff F p M).2
       (h (p : ℤ) (by exact_mod_cast hp))
@@ -260,13 +260,13 @@ theorem subsingleton_ext_constantSheaf_of_isTotallyAcyclic [HasExt.{u} (Sheaf J 
       (AddCommGrpCat.of (ULift.{u} ℤ))) F (n + 1)) := by
   let Kpre : Cᵒᵖ ⥤ Type u := (Functor.const Cᵒᵖ).obj PUnit.{u + 1}
   let K := (presheafToSheaf J (Type u)).obj Kpre
-  let X := (Presheaf.freeAbelianSheaf J).obj Kpre
-  let Xsh := (Presheaf.freeAbelianSheaf J).obj K.obj
+  let X := (CategoryTheory.Presheaf.freeAbelianSheaf J).obj Kpre
+  let Xsh := (CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj
   -- The sheafification unit is a local isomorphism and the free abelian sheaf functor inverts
   -- those, so the free abelian sheaf on the final presheaf is the one on the final sheaf.
-  have hiso : IsIso ((Presheaf.freeAbelianSheaf J).map (toSheafify J Kpre)) :=
-    Presheaf.isIso_freeAbelianSheaf_map_of_W J _ (J.W_toSheafify Kpre)
-  let ex : X ≅ Xsh := asIso ((Presheaf.freeAbelianSheaf J).map (toSheafify J Kpre))
+  have hiso : IsIso ((CategoryTheory.Presheaf.freeAbelianSheaf J).map (toSheafify J Kpre)) :=
+    CategoryTheory.Presheaf.isIso_freeAbelianSheaf_map_of_W J _ (J.W_toSheafify Kpre)
+  let ex : X ≅ Xsh := asIso ((CategoryTheory.Presheaf.freeAbelianSheaf J).map (toSheafify J Kpre))
   -- Total acyclicity at the final object of the topos.
   have hExtSh : Subsingleton (Ext.{u} Xsh F (n + 1)) := by
     have : Subsingleton (Ext.{x} Xsh F (n + 1)) := hF K (n + 1) (by omega)
@@ -328,7 +328,7 @@ theorem isTotallyAcyclic_rightAcyclic_moduleGlobalSections
     [(Sheaf.Γ J AddCommGrpCat.{u}).Additive]
     (hM : IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj M))
     [HasDerivedCategory (SheafOfModules.{u} R)] [HasDerivedCategory AddCommGrpCat.{u}] :
-    (SheafOfModules.toSheaf R ⋙ Sheaf.Γ J AddCommGrpCat.{u}).rightAcyclic M := by
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.toSheaf R ⋙ Sheaf.Γ J AddCommGrpCat.{u}) M) := by
   apply (rightAcyclic_iff_isZero_rightDerived _ M).2
   intro p hp
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : p ≠ 0)
@@ -341,7 +341,7 @@ theorem isTotallyAcyclic_rightAcyclic_globalSections
     (hM : IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj M))
     [HasDerivedCategory.{u} (SheafOfModules.{u} R)]
     [HasDerivedCategory.{u} (ModuleCat.{u} (RingCat.sectionsSubring R.obj))] :
-    (SiteModules.globalSectionsFunctor R).rightAcyclic M := by
+    (CategoryTheory.Functor.rightAcyclic (SiteModules.globalSectionsFunctor R) M) := by
   let E := SiteModules.globalSectionsFunctor R
   let G := forget₂ (ModuleCat.{u} (RingCat.sectionsSubring R.obj)) AddCommGrpCat.{u}
   let eSections := (globalSectionsUnderlyingIso R).symm

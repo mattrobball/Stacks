@@ -45,24 +45,26 @@ lemma `AlgebraicGeometry.Space.exists_chartDiagram_comparisonChartHom_factor`.
 * [Stacks Project, Tag 06W6](https://stacks.math.columbia.edu/tag/06W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver q
-    (presheafOfCategories (G ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (f : 𝒳 ⥤ 𝒴)
   (fSpace : (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G, hG⟩)
   (ha : schemeChartFunctor B S hS F p eF ⋙ f ≅
@@ -260,3 +262,4 @@ theorem glueSection_chart (W : SmallEtale B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

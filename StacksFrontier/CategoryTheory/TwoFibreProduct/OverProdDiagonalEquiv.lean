@@ -60,9 +60,10 @@ The comparison isomorphism of an object of a *product* over `𝒞` is forced to 
 components has to be supplied when a morphism of the product is built by hand.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -307,7 +308,7 @@ noncomputable def prodDiagComparisonToProductIsoApp (w : ProdDiag F G hF hG) :
   isoMkVertical (U := w.base) (Iso.refl w.x.x) (Iso.refl w.x.y)
     (IsHomLift.id (w.x.hx.trans w.hx)) (IsHomLift.id (w.x.hy.trans w.hx))
     (by
-      simp only [toProduct_obj_x, prodDiagComparison_obj_x, Iso.refl_hom, Functor.map_id,
+      simp only [toProduct_obj_x, prodDiagComparison_obj_x, Iso.refl_hom, CategoryTheory.Functor.map_id,
         Category.id_comp, toProduct_obj_y, prodDiagComparison_obj_y, toProduct_obj_iso,
         Category.comp_id]
       exact prodOver_iso_hom _)
@@ -339,3 +340,4 @@ lemma isHomLift_prodDiagComparisonToProductIso_hom_app (w : ProdDiag F G hF hG) 
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

@@ -58,11 +58,13 @@ the point.
 * [Stacks Project, Tag 0BJL](https://stacks.math.columbia.edu/tag/0BJL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 open MorphismOfGerms
 
 universe u
@@ -95,7 +97,7 @@ private lemma noetherianGorenstein_iff_of_ringEquiv {R S : Type u} [CommRing R] 
 /-- Along an étale morphism of schemes, the stalk at a point of the source is Noetherian and
 Gorenstein if and only if the stalk at its image is. -/
 public lemma noetherianGorenstein_iff_of_etale
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] (x : X) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] (x : X) :
     (∃ hX : IsNoetherianRing (X.presheaf.stalk x),
       @Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) _ hX _) ↔
     (∃ hY : IsNoetherianRing (Y.presheaf.stalk (f x)),
@@ -112,7 +114,7 @@ public lemma noetherianGorenstein_iff_of_etale
   let : Algebra A B := φ.toAlgebra
   have hqp : q.comap (algebraMap A B) = p := by
     exact congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU)
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU)
   let : q.LiesOver p := ⟨hqp.symm⟩
   let : Algebra.Etale A B := hEtale.toAlgebra
   let : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
@@ -175,8 +177,8 @@ public lemma noetherianGorenstein_iff_of_etale
     (noetherianGorenstein_iff_of_ringEquiv eY)
 
 private lemma noetherianGorenstein_fiber_iff_of_etale_square
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
-    (h' : U' ⟶ V') (h : U ⟶ V) [Etale a] [Etale b]
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
+    (h' : U' ⟶ V') (h : U ⟶ V) [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b]
     (hcomm : a ≫ h = h' ≫ b) (x' : U') :
     (∃ hN : IsNoetherianRing
         ((h'.fiber (h' x')).presheaf.stalk (h'.asFiber x')),
@@ -192,7 +194,7 @@ private lemma noetherianGorenstein_fiber_iff_of_etale_square
   exact noetherianGorenstein_iff_of_etale (fiberMap h' a b h hcomm (h' x')) (h'.asFiber x')
 
 private lemma noetherianGorenstein_fiber_iff_of_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
     (h : f x = y) :
     (∃ hN : IsNoetherianRing
         ((f.fiber (f x)).presheaf.stalk (f.asFiber x)),
@@ -204,17 +206,17 @@ private lemma noetherianGorenstein_fiber_iff_of_eq
       @Dualizing.IsGorensteinLocalRing
         ((f.fiber y).presheaf.stalk
           ((f.fiberHomeo y).symm ⟨x, h⟩)) _ hN _) := by
-  let σIso := Scheme.Spec.mapIso (Scheme.residueFieldCongr h.symm).op
+  let σIso := AlgebraicGeometry.Scheme.Spec.mapIso (AlgebraicGeometry.Scheme.residueFieldCongr h.symm).op
   let σ := σIso.hom
   let m : f.fiber (f x) ⟶ f.fiber y :=
     CategoryTheory.Limits.pullback.map f (Y.fromSpecResidueField (f x))
       f (Y.fromSpecResidueField y) (𝟙 X) σ (𝟙 Y) (by simp) (by
         change Y.fromSpecResidueField (f x) =
-          Spec.map (Scheme.residueFieldCongr h.symm).hom ≫
+          AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.residueFieldCongr h.symm).hom ≫
             Y.fromSpecResidueField y
         exact (Y.residueFieldCongr_fromSpecResidueField h.symm).symm)
   have hm : IsIso m := by
-    dsimp [m, σ, Scheme.Hom.fiber]
+    dsimp [m, σ, AlgebraicGeometry.Scheme.Hom.fiber]
     infer_instance
   have hfst : m ≫ f.fiberι y = f.fiberι (f x) := by
     change (CategoryTheory.Limits.pullback.map f (Y.fromSpecResidueField (f x))
@@ -227,15 +229,15 @@ private lemma noetherianGorenstein_fiber_iff_of_eq
   have hpoint : m (f.asFiber x) = (f.fiberHomeo y).symm ⟨x, h⟩ := by
     apply (f.fiberι y).isEmbedding.injective
     have hp := congrArg (fun k : f.fiber (f x) ⟶ X => k (f.asFiber x)) hfst
-    simpa only [Scheme.Hom.comp_apply, Scheme.Hom.fiberι_asFiber,
-      Scheme.Hom.fiberι_fiberHomeo_symm] using hp
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber,
+      AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using hp
   have hlocal := noetherianGorenstein_iff_of_etale m (f.asFiber x)
   rwa [hpoint] at hlocal
 
 /-- The morphism of fibres in a commutative square sends the canonical point of the fibre
 of `h'` at `x'` to the point of the fibre of `h` given by `a x'`. -/
 private lemma fiberMap_asFiber
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
     (h' : U' ⟶ V') (h : U ⟶ V) (hcomm : a ≫ h = h' ≫ b) (x' : U')
     (hy : h (a x') = b (h' x')) :
     fiberMap h' a b h hcomm (h' x') (h'.asFiber x') =
@@ -243,12 +245,12 @@ private lemma fiberMap_asFiber
   let y := b (h' x')
   let f := fiberMap h' a b h hcomm (h' x')
   have hsecond : V'.fromSpecResidueField (h' x') ≫ b =
-      Spec.map (b.residueFieldMap (h' x')) ≫ V.fromSpecResidueField y :=
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField b (h' x')).symm
+      AlgebraicGeometry.Spec.map (b.residueFieldMap (h' x')) ≫ V.fromSpecResidueField y :=
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField b (h' x')).symm
   have hfst : f ≫ h.fiberι y = h'.fiberι (h' x') ≫ a := by
     change (CategoryTheory.Limits.pullback.map h'
       (V'.fromSpecResidueField (h' x')) h (V.fromSpecResidueField y)
-      a (Spec.map (b.residueFieldMap (h' x'))) b hcomm.symm hsecond :
+      a (AlgebraicGeometry.Spec.map (b.residueFieldMap (h' x'))) b hcomm.symm hsecond :
         h'.fiber (h' x') ⟶ h.fiber y) ≫
         CategoryTheory.Limits.pullback.fst h (V.fromSpecResidueField y) =
       CategoryTheory.Limits.pullback.fst h' (V'.fromSpecResidueField (h' x')) ≫ a
@@ -258,16 +260,16 @@ private lemma fiberMap_asFiber
   calc
     (h.fiberι y) (f (h'.asFiber x')) =
         (f ≫ h.fiberι y) (h'.asFiber x') :=
-          (Scheme.Hom.comp_apply _ _ _).symm
+          (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm
     _ = (h'.fiberι (h' x') ≫ a) (h'.asFiber x') :=
           congrArg (fun k : h'.fiber (h' x') ⟶ U => k (h'.asFiber x')) hfst
-    _ = a x' := by simp [Scheme.Hom.fiberι_asFiber]
+    _ = a x' := by simp [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     _ = (h.fiberι y) ((h.fiberHomeo y).symm ⟨a x', hy⟩) := by
-          rw [Scheme.Hom.fiberι_fiberHomeo_symm]
+          rw [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
 
 private lemma noetherianGorenstein_fiber_iff_of_etale_square_at
-    {U' U V' V : Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
-    (h' : U' ⟶ V') (h : U ⟶ V) [Etale a] [Etale b]
+    {U' U V' V : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ U) (b : V' ⟶ V)
+    (h' : U' ⟶ V') (h : U ⟶ V) [AlgebraicGeometry.Etale a] [AlgebraicGeometry.Etale b]
     (hcomm : a ≫ h = h' ≫ b) (x' : U') (x : U) (hx : a x' = x) :
     (∃ hN : IsNoetherianRing
         ((h'.fiber (h' x')).presheaf.stalk (h'.asFiber x')),
@@ -279,9 +281,9 @@ private lemma noetherianGorenstein_fiber_iff_of_etale_square_at
         ((h.fiber (h x)).presheaf.stalk (h.asFiber x)) _ hN _) := by
   have hy' : h (a x') = b (h' x') := by
     calc
-      h (a x') = (a ≫ h) x' := (Scheme.Hom.comp_apply a h x').symm
+      h (a x') = (a ≫ h) x' := (AlgebraicGeometry.Scheme.Hom.comp_apply a h x').symm
       _ = (h' ≫ b) x' := by rw [hcomm]
-      _ = b (h' x') := Scheme.Hom.comp_apply h' b x'
+      _ = b (h' x') := AlgebraicGeometry.Scheme.Hom.comp_apply h' b x'
   have hy : h x = b (h' x') := by rwa [← hx]
   let y := b (h' x')
   let z := (h.fiberHomeo y).symm ⟨a x', hy'⟩
@@ -306,7 +308,7 @@ private lemma noetherianGorenstein_fiber_iff_of_etale_square_at
     simpa [zbase] using hbase
   have hzbase : z = zbase := by
     apply (h.fiberι y).isEmbedding.injective
-    simp [z, zbase, Scheme.Hom.fiberι_fiberHomeo_symm, hx]
+    simp [z, zbase, AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, hx]
   rw [hzbase] at hlocal'
   exact hlocal'.trans hbase'.symm
 
@@ -366,25 +368,25 @@ private lemma hasGorensteinFiberLocalRing_iff_rep
 private lemma representativeHasGorenstein_iff_comp_precomp
     {X Y Z : GermOfScheme.{u}}
     (f : MorphismOfGerms.Representative X Y)
-    (g : MorphismOfGerms.Representative Y Z) (hf : Etale f.hom) :
+    (g : MorphismOfGerms.Representative Y Z) (hf : AlgebraicGeometry.Etale f.hom) :
     representativeHasGorenstein (MorphismOfGerms.compRepresentative f g) ↔
       representativeHasGorenstein g := by
   let c := MorphismOfGerms.compRepresentative f g
   let a := (f.source.ι.isoImage _).inv ≫ f.hom ∣_ g.source
   have hcomm : a ≫ g.hom = c.hom ≫ 𝟙 Z.scheme := by
     simp [a, c, MorphismOfGerms.compRepresentative, Category.assoc]
-  have ha : Etale a := by
-    let : Etale f.hom := hf
+  have ha : AlgebraicGeometry.Etale a := by
+    let : AlgebraicGeometry.Etale f.hom := hf
     dsimp [a, c, MorphismOfGerms.compRepresentative]
     infer_instance
   have hx : a ⟨X.point, c.mem_source⟩ = ⟨Y.point, g.mem_source⟩ := by
     apply Subtype.ext
     change g.source.ι ((f.hom ∣_ g.source)
       ((f.source.ι.isoImage _).inv ⟨X.point, c.mem_source⟩)) = Y.point
-    rw [← f.map_point, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
+    rw [← f.map_point, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
     change (((f.source.ι.isoImage _).inv ≫
       (f.hom ⁻¹ᵁ g.source).ι ≫ f.hom) ⟨X.point, c.mem_source⟩) = _
-    rw [← Category.assoc, Scheme.Opens.isoImage_ι_inv_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι]
     change f.hom (X.scheme.homOfLE _ ⟨X.point, _⟩) =
       f.hom ⟨X.point, f.mem_source⟩
     apply congrArg (fun p : f.source.toScheme ↦ f.hom p)
@@ -400,7 +402,7 @@ private lemma representativeHasGorenstein_iff_comp_precomp
 private lemma representativeHasGorenstein_iff_comp_postcomp
     {X Y Z : GermOfScheme.{u}}
     (f : MorphismOfGerms.Representative X Y)
-    (g : MorphismOfGerms.Representative Y Z) (hg : Etale g.hom) :
+    (g : MorphismOfGerms.Representative Y Z) (hg : AlgebraicGeometry.Etale g.hom) :
     representativeHasGorenstein (MorphismOfGerms.compRepresentative f g) ↔
       representativeHasGorenstein f := by
   let c := MorphismOfGerms.compRepresentative f g
@@ -415,7 +417,7 @@ private lemma representativeHasGorenstein_iff_comp_postcomp
   let r := MorphismOfGerms.restrictRepresentative f c.source c.mem_source hWf
   have hinc :
       (X.scheme.homOfLE hcsource.le ≫ inc) ≫ V.ι = X.scheme.homOfLE hWf := by
-    rw [Category.assoc, Scheme.Opens.isoImage_ι_inv_ι, Scheme.homOfLE_homOfLE]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.isoImage_ι_inv_ι, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   have hcomm₁ : (𝟙 c.source.toScheme) ≫ h0 = h' ≫ g.source.ι := by
     rw [Category.id_comp]
     dsimp [h0, h']
@@ -425,7 +427,7 @@ private lemma representativeHasGorenstein_iff_comp_postcomp
       _ = (X.scheme.homOfLE hcsource.le ≫ inc) ≫ (V.ι ≫ f.hom) :=
         Category.assoc _ _ _
       _ = (X.scheme.homOfLE hcsource.le ≫ inc) ≫
-          ((f.hom ∣_ g.source) ≫ g.source.ι) := by rw [morphismRestrict_ι]
+          ((f.hom ∣_ g.source) ≫ g.source.ι) := by rw [AlgebraicGeometry.morphismRestrict_ι]
       _ = _ := (Category.assoc _ _ _).symm
   have hcomm₂ : (𝟙 c.source.toScheme) ≫ c.hom = h' ≫ g.hom := by
     simp [c, h', inc, V, MorphismOfGerms.compRepresentative, Category.assoc]
@@ -490,7 +492,7 @@ public theorem hasGorensteinFiberLocalRing_isEtaleLocalOnSourceAndTarget :
 /-- For the germ morphism induced by a morphism of schemes at a point of its source, the
 property of the fibre local ring is the corresponding property of the stalk of the fibre
 at that point. -/
-public theorem hasGorensteinFiberLocalRing_ofSchemeHom_iff {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem hasGorensteinFiberLocalRing_ofSchemeHom_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (x : X) :
     HasGorensteinFiberLocalRing (MorphismOfGerms.ofSchemeHom f x) ↔
       ∃ hN : IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)),
@@ -507,7 +509,7 @@ public theorem hasGorensteinFiberLocalRing_ofSchemeHom_iff {X Y : Scheme.{u}} (f
 /-- With the stalk of the fibre already known to be Noetherian, the fibre local ring
 property of the induced germ morphism is Gorensteinness of that stalk. -/
 public theorem hasGorensteinFiberLocalRing_ofSchemeHom_iff_of_isNoetherianRing
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     [IsNoetherianRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x))] :
     HasGorensteinFiberLocalRing (MorphismOfGerms.ofSchemeHom f x) ↔
       Dualizing.IsGorensteinLocalRing ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
@@ -517,3 +519,4 @@ public theorem hasGorensteinFiberLocalRing_ofSchemeHom_iff_of_isNoetherianRing
 end AlgebraicGeometry
 
 end
+end Stacks

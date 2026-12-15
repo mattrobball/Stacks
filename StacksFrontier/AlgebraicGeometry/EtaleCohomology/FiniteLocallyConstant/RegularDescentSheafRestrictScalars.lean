@@ -34,16 +34,18 @@ Under this identification, multiplication by `g⁻¹ ∈ H` on `D(A[H])` (an `A`
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {A : Type} [CommRing A] {H : Type} [Group H] [Fintype H]
+variable {X : AlgebraicGeometry.Scheme.{u}} {A : Type} [CommRing A] {H : Type} [Group H] [Fintype H]
   (G : EtaleGaloisCovering X H)
 
 /-- The restriction of scalars along `A → A[H]` of the descent sheaf of `A[H]`. -/
@@ -94,7 +96,7 @@ theorem regularSectionOf_mem {W : X.Etale} (t : LocallyConstant (G.fiberProd W) 
   change ((G.regularSectionOf t ((G.pullbackAct W h).base z)).down).coeff k =
     ((G.regularSectionOf t z).down * MonoidAlgebra.single h⁻¹ 1).coeff k
   rw [MonoidAlgebra.coeff_mul_single_apply, inv_inv, mul_one, regularSectionOf_apply,
-    regularSectionOf_apply, ← Scheme.Hom.comp_apply, ← G.pullbackAct_mul]
+    regularSectionOf_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← G.pullbackAct_mul]
 
 omit [Fintype H] in
 /-- The value `s(z)(k)` of an equivariant section is the value `s(k · z)(1)`. -/
@@ -207,3 +209,4 @@ theorem regularDescentRestrictScalarsHom_groupElementAction [Finite H] (g : H) :
 end AlgebraicGeometry.EtaleGaloisCovering
 
 end
+end Stacks

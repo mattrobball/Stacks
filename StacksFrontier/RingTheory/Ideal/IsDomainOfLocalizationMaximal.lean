@@ -25,9 +25,11 @@ with `a ∈ 𝔭` and `b ∈ Q` makes `a` an idempotent, which cannot be `1`; so
   domain.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R]
 
@@ -111,3 +113,4 @@ theorem isDomain_of_isDomain_localization_of_isIdempotentElem [IsNoetherianRing 
 end Ideal
 
 end
+end Stacks

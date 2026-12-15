@@ -53,9 +53,10 @@ its functors, which is Stacks 0D85.
 * [Stacks Project, Tag 03L5](https://stacks.math.columbia.edu/tag/03L5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -242,3 +243,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

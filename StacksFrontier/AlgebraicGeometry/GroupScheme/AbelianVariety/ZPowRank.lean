@@ -82,9 +82,9 @@ theorem isInvertible_symmetrize_ag (L : A.left.Modules)
 theorem isAmple_symmetrize (L : A.left.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible A.left.toRingedSpace.presheaf
       (structureSheafRing A.left.toRingedSpace).property L]
-    (hamp : Scheme.Modules.IsAmple A.left L) :
+    (hamp : AlgebraicGeometry.Scheme.Modules.IsAmple A.left L) :
     letI := isInvertible_symmetrize_ag A L
-    Scheme.Modules.IsAmple A.left (symmetrize A L) := by
+    AlgebraicGeometry.Scheme.Modules.IsAmple A.left (symmetrize A L) := by
   have hLs := Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hL
   have hM : AlgebraicGeometry.SheafOfModules.IsInvertible A.left.toRingedSpace.presheaf
       (structureSheafRing A.left.toRingedSpace).property
@@ -92,9 +92,9 @@ theorem isAmple_symmetrize (L : A.left.Modules)
     (isInvertible_pullbackOver (ι : A ⟶ A) L hLs).toAlgebraicGeometry
   have : IsIso (ι : A ⟶ A).left :=
     ⟨⟨(ι : A ⟶ A).left, inv_left_comp_inv_left A, inv_left_comp_inv_left A⟩⟩
-  have hMamp : Scheme.Modules.IsAmple A.left ((Scheme.Modules.pullback (ι : A ⟶ A).left).obj L) :=
-    Scheme.Modules.isAmple_pullback_of_isIso _ L hamp
-  exact Scheme.Modules.isAmple_tensor_of_power_sections_cover A.left L _ hamp fun x => by
+  have hMamp : AlgebraicGeometry.Scheme.Modules.IsAmple A.left ((Scheme.Modules.pullback (ι : A ⟶ A).left).obj L) :=
+    AlgebraicGeometry.Scheme.Modules.isAmple_pullback_of_isIso _ L hamp
+  exact AlgebraicGeometry.Scheme.Modules.isAmple_tensor_of_power_sections_cover A.left L _ hamp fun x => by
     obtain ⟨m, hm, t, hx, -⟩ := hMamp.exists_affine_nonvanishingLocus x
     exact ⟨m, hm, t, hx⟩
 
@@ -104,7 +104,7 @@ theorem isFinite_zpow_id_left_of_isAmple [AlgebraicGeometry.IsAbelianVariety k A
     (hcube : HasTheoremOfTheCube A) (d : ℤ) (hd : d ≠ 0) (L : A.left.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible A.left.toRingedSpace.presheaf
       (structureSheafRing A.left.toRingedSpace).property L]
-    (hamp : Scheme.Modules.IsAmple A.left L) : IsFinite ((𝟙 A : A ⟶ A) ^ d).left := by
+    (hamp : AlgebraicGeometry.Scheme.Modules.IsAmple A.left L) : IsFinite ((𝟙 A : A ⟶ A) ^ d).left := by
   have hLs := Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hL
   have hN := isInvertible_symmetrize_ag A L
   have := isProper_zpow_id_left A d
@@ -114,7 +114,7 @@ theorem isFinite_zpow_id_left_of_isAmple [AlgebraicGeometry.IsAbelianVariety k A
     push_cast; rw [← abs_mul, abs_of_nonneg (mul_self_nonneg d)]
   have hm1 : 1 ≤ d.natAbs * d.natAbs :=
     Nat.one_le_iff_ne_zero.mpr (mul_ne_zero (Int.natAbs_ne_zero.mpr hd) (Int.natAbs_ne_zero.mpr hd))
-  exact isFinite_of_isAmple_tensorPowModule ((𝟙 A : A ⟶ A) ^ d).left (symmetrize A L)
+  exact AlgebraicGeometry.isFinite_of_isAmple_tensorPowModule ((𝟙 A : A ⟶ A) ^ d).left (symmetrize A L)
     ((Stacks.AmpleBridge.isAmple_iff_isAmple _ _).mpr (isAmple_symmetrize A L hamp))
     (symmetrize A L)
     (d.natAbs * d.natAbs) hm1
@@ -127,11 +127,11 @@ theorem flat_zpow_id_left_of_isAmple [AlgebraicGeometry.IsAbelianVariety k A]
     (hcube : HasTheoremOfTheCube A) (d : ℤ) (hd : d ≠ 0) (L : A.left.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible A.left.toRingedSpace.presheaf
       (structureSheafRing A.left.toRingedSpace).property L]
-    (hamp : Scheme.Modules.IsAmple A.left L) : Flat ((𝟙 A : A ⟶ A) ^ d).left := by
+    (hamp : AlgebraicGeometry.Scheme.Modules.IsAmple A.left L) : Flat ((𝟙 A : A ⟶ A) ^ d).left := by
   have := isFinite_zpow_id_left_of_isAmple A hcube d hd L hamp
   have : Smooth A.hom := smooth_hom A
-  exact flat_of_isFinite_of_isRegularLocalRing k A.hom
-    (fun x => isRegularLocalRing_stalk_of_smooth_over_field A.hom x) _
+  exact AlgebraicGeometry.flat_of_isFinite_of_isRegularLocalRing k A.hom
+    (fun x => Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom x) _
 
 /-- For every nonzero integer `d`, multiplication by `d` on an abelian variety `A` over a field
 `k` is finite locally free of degree `|d| ^ {2 dim A}`, given an ample invertible module `L` on `A`
@@ -141,7 +141,7 @@ theorem isFiniteLocallyFreeOfRank_zpow_id_left_of_isAmple_of_ne_zero
     (L : A.left.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible A.left.toRingedSpace.presheaf
       (structureSheafRing A.left.toRingedSpace).property L]
-    (hamp : Scheme.Modules.IsAmple A.left L) :
+    (hamp : AlgebraicGeometry.Scheme.Modules.IsAmple A.left L) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((𝟙 A : A ⟶ A) ^ d).left
       (d.natAbs ^ (2 * abelianVarietyDimension A)) := by
   have := isFinite_zpow_id_left_of_isAmple A hcube d hd L hamp
@@ -153,9 +153,9 @@ theorem isFiniteLocallyFreeOfRank_zpow_id_left_of_isAmple_of_ne_zero
   obtain ⟨e⟩ := nonempty_zpowId_pullback_symmetrize_iso A L hLs hcube d
   have hm : ((d.natAbs * d.natAbs : ℕ) : ℤ) = d * d := by
     push_cast; rw [← abs_mul, abs_of_nonneg (mul_self_nonneg d)]
-  have hdeg : degreeOver ((𝟙 A : A ⟶ A) ^ d).left =
+  have hdeg : AlgebraicGeometry.degreeOver ((𝟙 A : A ⟶ A) ^ d).left =
       (d.natAbs * d.natAbs) ^ abelianVarietyDimension A :=
-    degreeOver_eq_pow_of_pullback_iso_tensorPower k A.hom ((𝟙 A : A ⟶ A) ^ d).left
+    AlgebraicGeometry.degreeOver_eq_pow_of_pullback_iso_tensorPower k A.hom ((𝟙 A : A ⟶ A) ^ d).left
       (Over.w _) (abelianVarietyDimension A) (topologicalKrullDim_eq_abelianVarietyDimension A)
       (symmetrize A L) (isAmple_symmetrize A L hamp) (d.natAbs * d.natAbs)
       (e ≪≫ eqToIso (by rw [hm]; rfl))
@@ -166,11 +166,11 @@ theorem isFiniteLocallyFreeOfRank_zpow_id_left_of_isAmple_of_ne_zero
 theorem exists_isAmple_modules_of_isAbelianVariety [AlgebraicGeometry.IsAbelianVariety k A] :
     ∃ L : A.left.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
         A.left.toRingedSpace.presheaf (structureSheafRing A.left.toRingedSpace).property L,
-      Scheme.Modules.IsAmple A.left L := by
+      AlgebraicGeometry.Scheme.Modules.IsAmple A.left L := by
   have : LocallyOfFiniteType (Grp.mk A).X.hom := inferInstanceAs (LocallyOfFiniteType A.hom)
   have : QuasiCompact (Grp.mk A).X.hom := inferInstanceAs (QuasiCompact A.hom)
-  exact (isQuasiProjective_groupScheme_iff_exists_isAmple (Grp.mk A)).mp
-    (isQuasiProjective_of_groupScheme_over_field (Grp.mk A))
+  exact (AlgebraicGeometry.isQuasiProjective_groupScheme_iff_exists_isAmple (Grp.mk A)).mp
+    (AlgebraicGeometry.isQuasiProjective_of_groupScheme_over_field (Grp.mk A))
 
 variable [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k A]
 
@@ -188,7 +188,7 @@ theorem isFiniteLocallyFreeOfRank_zpow_id_left_of_isAmple (hcube : HasTheoremOfT
     (n : ℕ) (hn : IsUnit (n : k)) (L : A.left.Modules)
     [hL : AlgebraicGeometry.SheafOfModules.IsInvertible A.left.toRingedSpace.presheaf
       (structureSheafRing A.left.toRingedSpace).property L]
-    (hamp : Scheme.Modules.IsAmple A.left L) :
+    (hamp : AlgebraicGeometry.Scheme.Modules.IsAmple A.left L) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((𝟙 A : A ⟶ A) ^ (n : ℤ)).left
       (n ^ (2 * abelianVarietyDimension A)) := by
   have hn0 : (n : ℤ) ≠ 0 := by rintro h; simp_all
@@ -200,7 +200,7 @@ theorem nonempty_torsionBy_addEquiv_of_isAmple (hcube : HasTheoremOfTheCube A)
     (n : ℕ) (hn : IsUnit (n : k)) (L : A.left.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible A.left.toRingedSpace.presheaf
       (structureSheafRing A.left.toRingedSpace).property L]
-    (hamp : Scheme.Modules.IsAmple A.left L) :
+    (hamp : AlgebraicGeometry.Scheme.Modules.IsAmple A.left L) :
     letI : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
     Nonempty (AddSubgroup.torsionBy (Additive (𝟙_ (Over (Spec (.of k))) ⟶ A)) (n : ℤ) ≃+
       (Fin (2 * abelianVarietyDimension A) → ZMod n)) :=

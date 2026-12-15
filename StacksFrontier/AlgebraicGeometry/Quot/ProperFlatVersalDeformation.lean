@@ -35,21 +35,23 @@ the proof of Stacks 0D1R.
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin
+open _root_.CategoryTheory Deformation Deformation.Artin
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CartesianProperFlatSpaces B S hS)
   (hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-  (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
-    QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+  (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) ∧
+    AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 attribute [local instance] PredeformationConstruction.category
 
@@ -98,3 +100,4 @@ theorem exists_formalObject_powerSeries_of_obstructionGroupsVanish (hΛ : IsClas
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

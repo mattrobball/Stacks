@@ -87,7 +87,7 @@ hypercohomology edge morphism does.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 namespace Stacks.Cohomology.DerivedLimitAcyclic
 
@@ -463,7 +463,7 @@ theorem isIso_sheafification_map_limitComparisonPresheaf
             K.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hedge : ∀ U, B U → ∀ (m : ℤ) (n : ℕ),
       IsIso ((hypercohomologyEdge (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U m).app
         (K.obj ⟨n⟩)))
@@ -503,7 +503,7 @@ theorem isIso_cohomologyLimitComparison
             K.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (B : ObjectProperty X.C) (hB : X.J.HasEnoughObjects B)
+    (B : ObjectProperty X.C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hedge : ∀ U, B U → ∀ (m : ℤ) (n : ℕ),
       IsIso ((hypercohomologyEdge (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U m).app
         (K.obj ⟨n⟩)))
@@ -583,9 +583,9 @@ theorem cohomology_isLimit_of_isDerivedLimit_of_acyclic_cover
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
-    (hL : IsDerivedLimit K L)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L)
     (B : ObjectProperty X.C)
-    (hB : X.J.HasEnoughObjects B)
+    (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects X.J B))
     (hacyclic : ∀ U, B U → ∀ q : ℤ, ∀ n : ℕ, ∀ r : ℕ, 0 < r →
       IsZero (((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         (op U)).rightDerived r).obj

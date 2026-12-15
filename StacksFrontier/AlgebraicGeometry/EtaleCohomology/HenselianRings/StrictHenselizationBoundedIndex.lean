@@ -52,15 +52,17 @@ ordinary point.
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (E : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : E.Contains S) (s : GeometricPoint S)
+variable (E : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : E.Contains S) (s : GeometricPoint S)
   {R : CommRingCat.{u}}
 
 /-! ### Presented algebras over the affine base -/
@@ -69,11 +71,11 @@ variable (E : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : E.Contains S) (s : Geomet
 abbrev boundedPresRing (T : FGAlgCatSkeleton (R : Type u)) : CommRingCat.{u} :=
   CommRingCat.of (T.eval.obj : Type u)
 
-variable {S} (ι₀ : Spec R ⟶ S) [IsOpenImmersion ι₀]
+variable {S} (ι₀ : AlgebraicGeometry.Spec R ⟶ S) [AlgebraicGeometry.IsOpenImmersion ι₀]
 
 /-- The morphism `Spec A ⟶ Spec R ⟶ S` from the spectrum of a presented algebra. -/
-def boundedPresMap (T : FGAlgCatSkeleton (R : Type u)) : Spec (boundedPresRing T) ⟶ S :=
-  Spec.map (CommRingCat.ofHom (algebraMap (R : Type u) (T.eval.obj : Type u))) ≫ ι₀
+def boundedPresMap (T : FGAlgCatSkeleton (R : Type u)) : AlgebraicGeometry.Spec (boundedPresRing T) ⟶ S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (R : Type u) (T.eval.obj : Type u))) ≫ ι₀
 
 /-- The cardinality of a presented algebra is at most `max ℵ₀ #R`. -/
 theorem mk_boundedPresRing_le (T : FGAlgCatSkeleton (R : Type u)) :
@@ -84,12 +86,12 @@ theorem mk_boundedPresRing_le (T : FGAlgCatSkeleton (R : Type u)) :
 include ι₀ in
 /-- The spectrum of a presented algebra is no larger than `S`. -/
 theorem size_spec_boundedPresRing_le (T : FGAlgCatSkeleton (R : Type u)) :
-    (Spec (boundedPresRing T)).size ≤ S.size := by
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (boundedPresRing T))) ≤ (AlgebraicGeometry.Scheme.size S) := by
   refine le_trans ?_ (Scheme.size_le_of_isOpenImmersion ι₀)
   rw [Scheme.size_Spec, Scheme.size_Spec]
   exact max_le (le_max_left _ _) (mk_boundedPresRing_le T)
 
-omit [IsOpenImmersion ι₀] in
+omit [AlgebraicGeometry.IsOpenImmersion ι₀] in
 /-- There are at most `2 ^ max ℵ₀ #R` presentations of finitely generated `R`-algebras. -/
 theorem mk_fgAlgCatSkeleton_le' (R : CommRingCat.{u}) :
     #(FGAlgCatSkeleton (R : Type u)) ≤ 2 ^ max ℵ₀ #R := by
@@ -133,40 +135,40 @@ private theorem mk_commRingCat_hom_le (A B : CommRingCat.{u}) : #(A ⟶ B) ≤ #
 the geometric point to `Spec A`, such that `Spec A ⟶ Spec R ⟶ S` is étale and carries the lift
 to the geometric point. -/
 def EtaleNeighborhoodBoundedIndex : Type u :=
-  {d : Σ T : FGAlgCatSkeleton (R : Type u), (s.source ⟶ Spec (boundedPresRing T)) //
-    Etale (boundedPresMap ι₀ d.1) ∧ d.2 ≫ boundedPresMap ι₀ d.1 = s.hom}
+  {d : Σ T : FGAlgCatSkeleton (R : Type u), (s.source ⟶ AlgebraicGeometry.Spec (boundedPresRing T)) //
+    AlgebraicGeometry.Etale (boundedPresMap ι₀ d.1) ∧ d.2 ≫ boundedPresMap ι₀ d.1 = s.hom}
 
 /-- The étale neighbourhood of the geometric point presented by a member of the bounded
 index. -/
 def etaleNeighborhoodBoundedStage (d : EtaleNeighborhoodBoundedIndex s ι₀) :
     (geometricPointFiber E S hS s).Elements :=
-  have hc : E.Contains (Spec (boundedPresRing d.val.1)) :=
+  have hc : E.Contains (AlgebraicGeometry.Spec (boundedPresRing d.val.1)) :=
     (size_spec_boundedPresRing_le ι₀ d.val.1).trans_lt hS
   have := d.property.1
   (geometricPointFiber E S hS s).elementsMk
     ⟨Over.mk (ObjectProperty.homMk (boundedPresMap ι₀ d.val.1) :
-      E.obj (Spec (boundedPresRing d.val.1)) hc ⟶ E.obj S hS),
-    (inferInstanceAs (Etale (boundedPresMap ι₀ d.val.1)))⟩ ⟨d.val.2, d.property.2⟩
+      E.obj (AlgebraicGeometry.Spec (boundedPresRing d.val.1)) hc ⟶ E.obj S hS),
+    (inferInstanceAs (AlgebraicGeometry.Etale (boundedPresMap ι₀ d.val.1)))⟩ ⟨d.val.2, d.property.2⟩
 
 /-- The scheme underlying a stage of the bounded family is the spectrum of the presented
 algebra. -/
 theorem etaleNeighborhoodDiagram_obj_boundedStage (d : EtaleNeighborhoodBoundedIndex s ι₀) :
     (etaleNeighborhoodDiagram E S hS s).obj (etaleNeighborhoodBoundedStage E hS s ι₀ d) =
-      Spec (boundedPresRing d.val.1) := rfl
+      AlgebraicGeometry.Spec (boundedPresRing d.val.1) := rfl
 
 /-- The stages of the bounded family are affine. -/
 instance isAffine_etaleNeighborhoodBoundedStage (d : EtaleNeighborhoodBoundedIndex s ι₀) :
-    IsAffine ((etaleNeighborhoodDiagram E S hS s).obj
+    AlgebraicGeometry.IsAffine ((etaleNeighborhoodDiagram E S hS s).obj
       (etaleNeighborhoodBoundedStage E hS s ι₀ d)) :=
-  inferInstanceAs (IsAffine (Spec (boundedPresRing d.val.1)))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (boundedPresRing d.val.1)))
 
 /-- **The stages of the bounded family have size at most `size S`.** -/
 theorem size_etaleNeighborhoodBoundedStage_le (d : EtaleNeighborhoodBoundedIndex s ι₀) :
-    ((etaleNeighborhoodDiagram E S hS s).obj
-      (etaleNeighborhoodBoundedStage E hS s ι₀ d)).size ≤ S.size :=
+    (AlgebraicGeometry.Scheme.size ((etaleNeighborhoodDiagram E S hS s).obj
+      (etaleNeighborhoodBoundedStage E hS s ι₀ d))) ≤ (AlgebraicGeometry.Scheme.size S) :=
   size_spec_boundedPresRing_le ι₀ d.val.1
 
-omit [IsOpenImmersion ι₀] in
+omit [AlgebraicGeometry.IsOpenImmersion ι₀] in
 /-- **The bounded index has at most `2 ^ max ℵ₀ #R * #k ^ max ℵ₀ #R` members**, `k` being the
 field of the geometric point: there are at most `2 ^ max ℵ₀ #R` presentations, and a lift of the
 geometric point to `Spec A` is a ring homomorphism `A ⟶ k`. -/
@@ -174,16 +176,16 @@ theorem mk_etaleNeighborhoodBoundedIndex_le :
     #(EtaleNeighborhoodBoundedIndex s ι₀) ≤
       2 ^ max ℵ₀ #R * #s.residueField ^ max ℵ₀ #R := by
   calc #(EtaleNeighborhoodBoundedIndex s ι₀)
-      ≤ #(Σ T : FGAlgCatSkeleton (R : Type u), (s.source ⟶ Spec (boundedPresRing T))) :=
+      ≤ #(Σ T : FGAlgCatSkeleton (R : Type u), (s.source ⟶ AlgebraicGeometry.Spec (boundedPresRing T))) :=
         Cardinal.mk_subtype_le _
     _ = Cardinal.sum (fun T : FGAlgCatSkeleton (R : Type u) =>
-          #(s.source ⟶ Spec (boundedPresRing T))) := Cardinal.mk_sigma _
+          #(s.source ⟶ AlgebraicGeometry.Spec (boundedPresRing T))) := Cardinal.mk_sigma _
     _ ≤ Cardinal.sum (fun _ : FGAlgCatSkeleton (R : Type u) =>
           #s.residueField ^ max ℵ₀ #R) := by
         refine Cardinal.sum_le_sum _ _ (fun T => ?_)
-        calc #(s.source ⟶ Spec (boundedPresRing T))
+        calc #(s.source ⟶ AlgebraicGeometry.Spec (boundedPresRing T))
             = #(boundedPresRing T ⟶ CommRingCat.of s.residueField) :=
-              Cardinal.mk_congr Spec.homEquiv
+              Cardinal.mk_congr AlgebraicGeometry.Spec.homEquiv
           _ ≤ #s.residueField ^ #(boundedPresRing T) := mk_commRingCat_hom_le _ _
           _ ≤ #s.residueField ^ max ℵ₀ #R :=
               Cardinal.power_le_power_left (Cardinal.mk_ne_zero _) (mk_boundedPresRing_le T)
@@ -196,7 +198,7 @@ theorem mk_etaleNeighborhoodBoundedIndex_le :
 family.** Choose an affine open of the neighbourhood through which the point factors and which
 maps into `Spec R`. The morphism from it to `Spec R` is étale, hence of finite type on rings, and
 a presentation of its ring identifies it with a stage of the family. -/
-theorem etaleNeighborhoodBoundedIndex_weaklyInitial (s₀ : s.source ⟶ Spec R)
+theorem etaleNeighborhoodBoundedIndex_weaklyInitial (s₀ : s.source ⟶ AlgebraicGeometry.Spec R)
     (hs₀ : s₀ ≫ ι₀ = s.hom) (U : (geometricPointFiber E S hS s).Elements) :
     ∃ d : EtaleNeighborhoodBoundedIndex s ι₀,
       Nonempty (etaleNeighborhoodBoundedStage E hS s ι₀ d ⟶ U) := by
@@ -208,49 +210,49 @@ theorem etaleNeighborhoodBoundedIndex_weaklyInitial (s₀ : s.source ⟶ Spec R)
   have hmem : p (default : s.source) ∈ f ⁻¹ᵁ ι₀.opensRange := by
     change f (p default) ∈ Set.range ι₀
     refine ⟨s₀ default, ?_⟩
-    rw [← Scheme.Hom.comp_apply, hs₀, ← hp, Scheme.Hom.comp_apply]
-  obtain ⟨R', j, hj, hjmem, hjsub⟩ := Scheme.exists_affine_mem_range_and_range_subset hmem
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hs₀, ← hp, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  obtain ⟨R', j, hj, hjmem, hjsub⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset hmem
   have hpj : Set.range p ⊆ Set.range j := by
     rintro _ ⟨a, rfl⟩
     rwa [Subsingleton.elim a default]
-  let p' : s.source ⟶ Spec R' := IsOpenImmersion.lift j p hpj
-  have hp' : p' ≫ j = p := IsOpenImmersion.lift_fac j p hpj
+  let p' : s.source ⟶ AlgebraicGeometry.Spec R' := AlgebraicGeometry.IsOpenImmersion.lift j p hpj
+  have hp' : p' ≫ j = p := AlgebraicGeometry.IsOpenImmersion.lift_fac j p hpj
   have hgsub : Set.range (j ≫ f) ⊆ Set.range ι₀ := by
     rintro _ ⟨a, rfl⟩
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hjsub ⟨a, rfl⟩
-  let g : Spec R' ⟶ Spec R := IsOpenImmersion.lift ι₀ (j ≫ f) hgsub
-  have hg : g ≫ ι₀ = j ≫ f := IsOpenImmersion.lift_fac ι₀ (j ≫ f) hgsub
-  have hjfEt : Etale (j ≫ f) := inferInstance
-  have hgEt : Etale (g ≫ ι₀) := by rw [hg]; exact hjfEt
-  have hgEt' : Etale g := Etale.of_comp g ι₀
+  let g : AlgebraicGeometry.Spec R' ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.IsOpenImmersion.lift ι₀ (j ≫ f) hgsub
+  have hg : g ≫ ι₀ = j ≫ f := AlgebraicGeometry.IsOpenImmersion.lift_fac ι₀ (j ≫ f) hgsub
+  have hjfEt : AlgebraicGeometry.Etale (j ≫ f) := inferInstance
+  have hgEt : AlgebraicGeometry.Etale (g ≫ ι₀) := by rw [hg]; exact hjfEt
+  have hgEt' : AlgebraicGeometry.Etale g := AlgebraicGeometry.Etale.of_comp g ι₀
   -- a presentation of the ring of the affine open over `R`
-  let φ : R ⟶ R' := Spec.preimage g
-  have hφ : Spec.map φ = g := Spec.map_preimage g
+  let φ : R ⟶ R' := AlgebraicGeometry.Spec.preimage g
+  have hφ : AlgebraicGeometry.Spec.map φ = g := AlgebraicGeometry.Spec.map_preimage g
   have hft : φ.hom.FiniteType := by
-    have : LocallyOfFiniteType (Spec.map φ) := by rw [hφ]; infer_instance
-    exact (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).1 this
+    have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) := by rw [hφ]; infer_instance
+    exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).1 this
   obtain ⟨T, e, hcompat⟩ := hft.exists_smallRepr
   -- the identification of the presented spectrum with the affine open, over `Spec R`
-  let α : Spec (boundedPresRing T) ⟶ Spec R' := Spec.map (CommRingCat.ofHom e.symm.toRingHom)
+  let α : AlgebraicGeometry.Spec (boundedPresRing T) ⟶ AlgebraicGeometry.Spec R' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom)
   have hαiso : IsIso α :=
-    (Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso e.symm).op).isIso_hom
+    (AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso e.symm).op).isIso_hom
   have hring : φ ≫ CommRingCat.ofHom e.symm.toRingHom =
       CommRingCat.ofHom (algebraMap (R : Type u) (T.eval.obj : Type u)) := by
     ext z
     change e.symm (φ.hom z) = _
     rw [hcompat]
     exact e.symm_apply_apply _
-  have hαg : α ≫ g = Spec.map (CommRingCat.ofHom (algebraMap (R : Type u)
+  have hαg : α ≫ g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (R : Type u)
       (T.eval.obj : Type u))) := by
-    rw [← hφ, ← Spec.map_comp, hring]
+    rw [← hφ, ← AlgebraicGeometry.Spec.map_comp, hring]
   have hmap : α ≫ j ≫ f = boundedPresMap ι₀ T := by
     rw [← hg, ← Category.assoc, hαg]
     rfl
-  let q : s.source ⟶ Spec (boundedPresRing T) := p' ≫ inv α
+  let q : s.source ⟶ AlgebraicGeometry.Spec (boundedPresRing T) := p' ≫ inv α
   have hq : q ≫ α ≫ j = p := by
     simp only [q, Category.assoc, IsIso.inv_hom_id_assoc, hp']
-  have hEt : Etale (boundedPresMap ι₀ T) := by
+  have hEt : AlgebraicGeometry.Etale (boundedPresMap ι₀ T) := by
     rw [← hmap]
     infer_instance
   have hqS : q ≫ boundedPresMap ι₀ T = s.hom := by
@@ -290,15 +292,15 @@ theorem mk_hom_etaleNeighborhoodBounded_le (d d' : EtaleNeighborhoodBounded E hS
     apply ObjectProperty.hom_ext
     exact h
   refine (Cardinal.mk_le_of_injective hinj).trans ?_
-  calc #(Spec (boundedPresRing d.val.1) ⟶ Spec (boundedPresRing d'.val.1))
-      = #(boundedPresRing d'.val.1 ⟶ boundedPresRing d.val.1) := Cardinal.mk_congr Spec.homEquiv
+  calc #(AlgebraicGeometry.Spec (boundedPresRing d.val.1) ⟶ AlgebraicGeometry.Spec (boundedPresRing d'.val.1))
+      = #(boundedPresRing d'.val.1 ⟶ boundedPresRing d.val.1) := Cardinal.mk_congr AlgebraicGeometry.Spec.homEquiv
     _ ≤ #(boundedPresRing d.val.1) ^ #(boundedPresRing d'.val.1) := mk_commRingCat_hom_le _ _
     _ ≤ max ℵ₀ #R ^ max ℵ₀ #R := by
         refine (Cardinal.power_le_power_right (mk_boundedPresRing_le d.val.1)).trans ?_
         exact Cardinal.power_le_power_left (ne_of_gt (lt_of_lt_of_le Cardinal.aleph0_pos
           (le_max_left _ _))) (mk_boundedPresRing_le d'.val.1)
 
-variable {s ι₀} (s₀ : s.source ⟶ Spec R) (hs₀ : s₀ ≫ ι₀ = s.hom)
+variable {s ι₀} (s₀ : s.source ⟶ AlgebraicGeometry.Spec R) (hs₀ : s₀ ≫ ι₀ = s.hom)
 
 include hs₀ in
 /-- The bounded family is cofiltered. -/
@@ -334,3 +336,4 @@ def strictHenselizationBoundedConeIsLimit :
 end AlgebraicGeometry
 
 end
+end Stacks

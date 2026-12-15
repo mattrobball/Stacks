@@ -83,8 +83,8 @@ variable {S σ : Type u} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S] (�
 
 /-- The two `rfl`-equal spellings of the homogeneous ideal of equations of a closed subscheme of
 `Proj 𝒮` agree: they are the same span of the same set of homogeneous elements. -/
-theorem idealOfClosedSubscheme_eq {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
-    idealOfClosedSubscheme 𝒮 i =
+theorem idealOfClosedSubscheme_eq {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme 𝒮 i =
       Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.idealOfClosedSubscheme 𝒮 i :=
   rfl
 
@@ -98,7 +98,7 @@ theorem exists_equalDegree_finite_cover [CompactSpace (AlgebraicGeometry.Proj �
     ∃ (D : ℕ) (t : Finset S), 0 < D ∧ (∀ g ∈ t, g ∈ 𝒮 D) ∧
       ⨆ j : {x : S // x ∈ t}, Proj.basicOpen 𝒮 (j : S) = ⊤ := by
   obtain ⟨D, hD, t, ht, hcov⟩ :=
-    _root_.AlgebraicGeometry.Proj.exists_common_degree_finite_basicOpen_cover 𝒮 ⊤
+    AlgebraicGeometry.Proj.exists_common_degree_finite_basicOpen_cover 𝒮 ⊤
       (by rw [TopologicalSpace.Opens.coe_top]; exact isCompact_univ)
   refine ⟨D, t, hD, ht, ?_⟩
   have hrw : ⨆ j : {x : S // x ∈ t}, Proj.basicOpen 𝒮 (j : S)
@@ -119,22 +119,22 @@ The forward implication is the saturation step and the backward one the vanishin
 section of `f ^ k · a` on `Z`. -/
 theorem app_awayMk_eq_zero_iff {d : ℕ} (hd : 0 < d) {ι : Type*} [Finite ι] (fam : ι → S)
     (hfam : ∀ j, fam j ∈ 𝒮 d) (hcov : ⨆ j, Proj.basicOpen 𝒮 (fam j) = ⊤)
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] {f : S} (hf : f ∈ 𝒮 d)
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] {f : S} (hf : f ∈ 𝒮 d)
     (n : ℕ) (a : S) (ha : a ∈ 𝒮 (n • d)) :
     (i.app (Proj.basicOpen 𝒮 f)).hom
         ((Proj.awayToSection 𝒮 f).hom (HomogeneousLocalization.Away.mk 𝒮 hf n a ha)) = 0 ↔
       ∃ k : ℕ, f ^ k * a ∈
         Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.idealOfClosedSubscheme 𝒮 i := by
-  refine ⟨fun h => exists_pow_mul_mem_idealOfClosedSubscheme 𝒮 hd fam hfam hcov hf i n
+  refine ⟨fun h => AlgebraicGeometry.ProjectiveSpectrum.Proj.exists_pow_mul_mem_idealOfClosedSubscheme 𝒮 hd fam hfam hcov hf i n
     ⟨a, ha⟩ (RingHom.mem_ker.mpr h), ?_⟩
   rintro ⟨k, hk⟩
   have hmem : f ^ k * a ∈ 𝒮 ((k + n) • d) := by
     have hp := SetLike.mul_mem_graded (SetLike.pow_mem_graded (A := 𝒮) k hf) ha
     rwa [← add_smul] at hp
-  have := algebraicGeometry_isInvertible_twistingSheaf_of_cover 𝒮 fam d hfam hcov (k + n)
-  have h1 := chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf hd i
+  have := AlgebraicGeometry.ProjectiveSpectrum.Proj.algebraicGeometry_isInvertible_twistingSheaf_of_cover 𝒮 fam d hfam hcov (k + n)
+  have h1 := AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_mem_ker_app_of_mem_idealOfClosedSubscheme 𝒮 hf hd i
     (k + n) ⟨f ^ k * a, hmem⟩ hk
-  rw [chartFraction_pow_mul_left 𝒮 hf k n ⟨a, ha⟩ ⟨f ^ k * a, hmem⟩ rfl] at h1
+  rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.chartFraction_pow_mul_left 𝒮 hf k n ⟨a, ha⟩ ⟨f ^ k * a, hmem⟩ rfl] at h1
   exact RingHom.mem_ker.mp h1
 
 /-! ### The identification -/
@@ -156,7 +156,7 @@ above computes the one belonging to `Z` and
 `Stacks.ProjQuotientChartIdeal.awayToSection_mem_ker_app_projMap_iff` with
 `Stacks.AlgebraicGeometry.HomogeneousAwayMap.awayMk_mem_ker_awayMap_iff` computes the other. -/
 theorem ker_eq_ker_projMap_quotientMk [CompactSpace (AlgebraicGeometry.Proj 𝒮)]
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] (I : HomogeneousIdeal 𝒮)
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] (I : HomogeneousIdeal 𝒮)
     (hI : I.toIdeal =
       Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.idealOfClosedSubscheme 𝒮 i)
     (hq : HomogeneousIdeal.irrelevant (quotientGrading I) ≤

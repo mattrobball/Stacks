@@ -58,12 +58,13 @@ which `IsPullback.hom_ext` then settles from the two projections.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Surjectivity of the canonical morphism to the residue-field object -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w
 
 /-- The canonical morphism of `𝒞_Λ` into the residue-field object is surjective: the residue
@@ -88,7 +89,7 @@ end
 /-! ### Morphisms into the special fibre -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF
 
 /-- In a predeformation category, the special fibre over the residue-field object is thin. -/
@@ -151,7 +152,7 @@ end
 /-! ### Lifts and the fibre over the source -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v uF vF
 
 /-- A lift of `x` along `r : A ⟶ B`, read as an object of the fibre of `p` over `A`. -/
@@ -170,7 +171,7 @@ end
 /-! ### Classes in a fibre and the associated functor -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v uF vF
 
 /-- The thin skeleton of a fibre is the value of the associated functor of isomorphism
@@ -212,7 +213,7 @@ end
 /-! ### Lifts of an object of the special fibre -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF
 
 /-- For an object `x₀` of the special fibre of a predeformation category and any morphism
@@ -310,7 +311,7 @@ end
 /-! ### Recognizing a lift from the projections of a fibre square -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 universe u v uF vF
 
 /-- A morphism whose composites with the two projection arrows of a fibre square lie over the
@@ -341,3 +342,4 @@ public lemma isHomLift_of_pullback_projections
 end
 
 end Deformation
+end Stacks

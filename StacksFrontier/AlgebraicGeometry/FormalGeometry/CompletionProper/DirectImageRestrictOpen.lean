@@ -347,7 +347,7 @@ end DeltaRestrict
 
 section GammaRestrict
 
-variable {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y] (f : X ⟶ Y) (U : Y.Opens)
+variable {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) (U : Y.Opens)
   (J : Y.IdealSheafData) (G : CoherentAdicSystems J)
   (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
   (β : (coherentAdicPullback f J).obj G ≅ (completionFunctor X (J.comap f)).obj F)

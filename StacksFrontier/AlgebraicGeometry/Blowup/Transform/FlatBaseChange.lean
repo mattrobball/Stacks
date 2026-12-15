@@ -32,16 +32,18 @@ object of the same category, and terminality identifies it with `X₁'`.
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms into a terminal object of `CartierOver I` over the same base agree. -/
-private theorem left_ext_of_isTerminal {X : Scheme.{u}} {I : X.IdealSheafData}
+private theorem left_ext_of_isTerminal {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     {T : Stacks.Blowup.CartierOver I} (t : IsTerminal T) {Y : Stacks.Blowup.CartierOver I}
     (u v : Y.obj.left ⟶ T.obj.left) (hu : u ≫ T.obj.hom = Y.obj.hom)
     (hv : v ≫ T.obj.hom = Y.obj.hom) : u = v :=
@@ -52,7 +54,7 @@ private theorem left_ext_of_isTerminal {X : Scheme.{u}} {I : X.IdealSheafData}
 `g : X₁ ⟶ X₂` and a quasi-coherent ideal `I` on `X₂`, the blowup of `X₁` in the inverse image
 of `I` sits in a cartesian square over the blowup of `X₂` in `I`. -/
 @[stacks 0805]
-theorem exists_isPullback_blowUpToBase_comap {X₁ X₂ : Scheme.{u}} (g : X₁ ⟶ X₂) [Flat g]
+theorem exists_isPullback_blowUpToBase_comap {X₁ X₂ : AlgebraicGeometry.Scheme.{u}} (g : X₁ ⟶ X₂) [AlgebraicGeometry.Flat g]
     (I : X₂.IdealSheafData) :
     ∃ h : blowUp (I.comap g) ⟶ blowUp I,
       IsPullback (blowUpToBase (I.comap g)) h g (blowUpToBase I) := by
@@ -63,19 +65,19 @@ theorem exists_isPullback_blowUpToBase_comap {X₁ X₂ : Scheme.{u}} (g : X₁ 
   let o₁ : Stacks.Blowup.CartierOver (I.comap g) := ⟨Over.mk b₁, h₁⟩
   have h₁₂ : Stacks.Blowup.IsCartierOver I (Over.mk (b₁ ≫ g)) := by
     change Stacks.Divisors.IsEffectiveCartierDivisor (I.comap (b₁ ≫ g))
-    rwa [Scheme.IdealSheafData.comap_comp]
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   let f : blowUp (I.comap g) ⟶ blowUp I := (t₂.from ⟨Over.mk (b₁ ≫ g), h₁₂⟩).hom.left
   have hf : f ≫ b₂ = b₁ ≫ g := Over.w (t₂.from ⟨Over.mk (b₁ ≫ g), h₁₂⟩).hom
   let p₁ := pullback.fst g b₂
   let p₂ := pullback.snd g b₂
   have hP2 : Stacks.Divisors.IsEffectiveCartierDivisor (I.comap (p₂ ≫ b₂)) := by
-    rw [Scheme.IdealSheafData.comap_comp]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact Stacks.Divisors.isPullbackDefined_of_flat p₂ (I.comap b₂) h₂
   have hP : Stacks.Divisors.IsEffectiveCartierDivisor ((I.comap g).comap p₁) := by
-    rwa [← Scheme.IdealSheafData.comap_comp, pullback.condition]
-  let k : pullback g b₂ ⟶ blowUp (I.comap g) := (t₁.from ⟨Over.mk p₁, hP⟩).hom.left
+    rwa [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, pullback.condition]
+  let k : Limits.pullback g b₂ ⟶ blowUp (I.comap g) := (t₁.from ⟨Over.mk p₁, hP⟩).hom.left
   have hk : k ≫ b₁ = p₁ := Over.w (t₁.from ⟨Over.mk p₁, hP⟩).hom
-  let h : blowUp (I.comap g) ⟶ pullback g b₂ := pullback.lift b₁ f hf.symm
+  let h : blowUp (I.comap g) ⟶ Limits.pullback g b₂ := pullback.lift b₁ f hf.symm
   have hfst : h ≫ p₁ = b₁ := pullback.lift_fst b₁ f hf.symm
   have hsnd : h ≫ p₂ = f := pullback.lift_snd b₁ f hf.symm
   let oP₂ : Stacks.Blowup.CartierOver I := ⟨Over.mk (p₂ ≫ b₂), hP2⟩
@@ -108,7 +110,7 @@ open immersion `W.ι`, which is flat, read against
 base change; the two cartesian squares have the same cospan, so their upper left corners agree.
 The clause on the exceptional ideal is then formal, both sides being the inverse image of `I`
 along the two equal composites to `S`. -/
-theorem exists_iso_blowUp_comap_opens_exceptionalIdeal {S : Scheme.{u}} (I : S.IdealSheafData)
+theorem exists_iso_blowUp_comap_opens_exceptionalIdeal {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData)
     (W : S.Opens) :
     ∃ e : blowUp (I.comap W.ι) ≅ (blowUpToBase I ⁻¹ᵁ W : (blowUp I).Opens).toScheme,
       e.hom ≫ blowUpToBase I ∣_ W = blowUpToBase (I.comap W.ι) ∧
@@ -118,15 +120,16 @@ theorem exists_iso_blowUp_comap_opens_exceptionalIdeal {S : Scheme.{u}} (I : S.I
           (exceptionalIdeal I).comap
             (e.hom ≫ (blowUpToBase I ⁻¹ᵁ W : (blowUp I).Opens).ι) := by
   obtain ⟨c, hP⟩ := exists_isPullback_blowUpToBase_comap W.ι I
-  have hR := isPullback_morphismRestrict (blowUpToBase I) W
+  have hR := AlgebraicGeometry.isPullback_morphismRestrict (blowUpToBase I) W
   refine ⟨hP.isoIsPullback _ _ hR, hP.isoIsPullback_hom_fst _ _ hR, ?_, ?_⟩
-  · rw [← morphismRestrict_ι (blowUpToBase I) W, ← Category.assoc,
+  · rw [← AlgebraicGeometry.morphismRestrict_ι (blowUpToBase I) W, ← Category.assoc,
       hP.isoIsPullback_hom_fst _ _ hR]
-  · rw [exceptionalIdeal, exceptionalIdeal, ← Scheme.IdealSheafData.comap_comp,
-      ← Scheme.IdealSheafData.comap_comp, Category.assoc,
-      ← morphismRestrict_ι (blowUpToBase I) W, ← Category.assoc,
+  · rw [exceptionalIdeal, exceptionalIdeal, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
+      ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, Category.assoc,
+      ← AlgebraicGeometry.morphismRestrict_ι (blowUpToBase I) W, ← Category.assoc,
       hP.isoIsPullback_hom_fst _ _ hR]
 
 end AlgebraicGeometry
 
 end
+end Stacks

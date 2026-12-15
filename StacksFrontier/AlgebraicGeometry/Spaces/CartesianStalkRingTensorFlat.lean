@@ -39,16 +39,18 @@ This file transports the statement to the stalk rings at the universe of the sch
 * [Stacks Project, Tag 0DKD](https://stacks.math.columbia.edu/tag/0DKD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The stalk of the structure sheaf of an algebraic space at the point of its small étale site
 determined by a geometric point. -/
@@ -254,3 +256,4 @@ theorem cartesian_stalkRing_tensor_flat {X' X Y' Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,13 +55,15 @@ further definitional comparison is asked for.
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.AlgebraicGeometry.SectionsColimit
+open _root_.CategoryTheory Stacks.AlgebraicGeometry.SectionsColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R S T : CommRingCat.{u}}
 
@@ -77,18 +79,18 @@ lemma moduleGlueing_extendScalarsComp_eq (φ : R ⟶ S) (ψ : S ⟶ T) :
 /-- **The affine base-change isomorphism is compatible with composition of ring maps**, with the
 restriction along the composite taken along a morphism of schemes given only up to equality. -/
 theorem tildePullbackIso_comp_app_of (φ : R ⟶ S) (ψ : S ⟶ T) (M : ModuleCat.{u} R)
-    {k : Spec T ⟶ Spec R} (hk : k = Spec.map (φ ≫ ψ))
-    (hk' : k = Spec.map ψ ≫ Spec.map φ) :
-    ((Scheme.Modules.pullbackCongr hk').hom.app ((tilde.functor R).obj M) ≫
-          (Scheme.Modules.pullbackComp (Spec.map ψ) (Spec.map φ)).inv.app
-            ((tilde.functor R).obj M)) ≫
-        (Scheme.Modules.pullback (Spec.map ψ)).map ((tildePullbackIso φ).hom.app M) ≫
+    {k : AlgebraicGeometry.Spec T ⟶ AlgebraicGeometry.Spec R} (hk : k = AlgebraicGeometry.Spec.map (φ ≫ ψ))
+    (hk' : k = AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Spec.map φ) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hk').hom.app ((AlgebraicGeometry.tilde.functor R).obj M) ≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map ψ) (AlgebraicGeometry.Spec.map φ)).inv.app
+            ((AlgebraicGeometry.tilde.functor R).obj M)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map ψ)).map ((tildePullbackIso φ).hom.app M) ≫
           (tildePullbackIso ψ).hom.app ((ModuleCat.extendScalars φ.hom).obj M) =
-      (Scheme.Modules.pullbackCongr hk).hom.app ((tilde.functor R).obj M) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hk).hom.app ((AlgebraicGeometry.tilde.functor R).obj M) ≫
         (tildePullbackIso (φ ≫ ψ)).hom.app M ≫
-          (tilde.functor T).map ((ModuleCat.extendScalarsComp φ.hom ψ.hom).hom.app M) := by
+          (AlgebraicGeometry.tilde.functor T).map ((ModuleCat.extendScalarsComp φ.hom ψ.hom).hom.app M) := by
   subst hk
-  obtain rfl : hk' = Spec.map_comp φ ψ := rfl
+  obtain rfl : hk' = AlgebraicGeometry.Spec.map_comp φ ψ := rfl
   rw [modulesPullbackCongr_refl_hom_app, Category.id_comp]
   exact tildePullbackIso_comp_app φ ψ M
 
@@ -100,11 +102,11 @@ step and splitting `T ⊗_R L` as `T ⊗_S (S ⊗_R L)`.
 The restriction along the composite is taken along a morphism `k` of schemes given only up to
 equality; see the implementation notes for why. -/
 theorem tildeVectPullbackIso_comp_app (φ : R ⟶ S) (ψ : S ⟶ T) (L : FinProj R)
-    {k : Spec T ⟶ Spec R} (hk : k = Spec.map (φ ≫ ψ))
-    (hk' : k = Spec.map ψ ≫ Spec.map φ) :
+    {k : AlgebraicGeometry.Spec T ⟶ AlgebraicGeometry.Spec R} (hk : k = AlgebraicGeometry.Spec.map (φ ≫ ψ))
+    (hk' : k = AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Spec.map φ) :
     ((Scheme.Vect.pullbackCongr hk').hom.app ((tildeVect R).obj L) ≫
-          (Scheme.Vect.pullbackComp (Spec.map ψ) (Spec.map φ)).inv.app ((tildeVect R).obj L)) ≫
-        (Scheme.Vect.pullback (Spec.map ψ)).map ((tildeVectPullbackIso φ).hom.app L) ≫
+          (Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map ψ) (AlgebraicGeometry.Spec.map φ)).inv.app ((tildeVect R).obj L)) ≫
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ψ)).map ((tildeVectPullbackIso φ).hom.app L) ≫
           (tildeVectPullbackIso ψ).hom.app ((FinProj.extendScalars φ).obj L) =
       (Scheme.Vect.pullbackCongr hk).hom.app ((tildeVect R).obj L) ≫
         (tildeVectPullbackIso (φ ≫ ψ)).hom.app L ≫
@@ -167,11 +169,11 @@ lemma extendScalarsCompOf_rfl_hom_app (φ : R ⟶ S) (ψ : S ⟶ T) (L : FinProj
 the composite ring map given only up to equality, and the restriction along it taken along a
 morphism of schemes given only up to equality. -/
 theorem tildeVectPullbackIso_comp_app_of (φ : R ⟶ S) (ψ : S ⟶ T) (χ : R ⟶ T) (hχ : φ ≫ ψ = χ)
-    (L : FinProj R) {k : Spec T ⟶ Spec R} (hk : k = Spec.map χ)
-    (hk' : k = Spec.map ψ ≫ Spec.map φ) :
+    (L : FinProj R) {k : AlgebraicGeometry.Spec T ⟶ AlgebraicGeometry.Spec R} (hk : k = AlgebraicGeometry.Spec.map χ)
+    (hk' : k = AlgebraicGeometry.Spec.map ψ ≫ AlgebraicGeometry.Spec.map φ) :
     ((Scheme.Vect.pullbackCongr hk').hom.app ((tildeVect R).obj L) ≫
-          (Scheme.Vect.pullbackComp (Spec.map ψ) (Spec.map φ)).inv.app ((tildeVect R).obj L)) ≫
-        (Scheme.Vect.pullback (Spec.map ψ)).map ((tildeVectPullbackIso φ).hom.app L) ≫
+          (Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map ψ) (AlgebraicGeometry.Spec.map φ)).inv.app ((tildeVect R).obj L)) ≫
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ψ)).map ((tildeVectPullbackIso φ).hom.app L) ≫
           (tildeVectPullbackIso ψ).hom.app ((FinProj.extendScalars φ).obj L) =
       (Scheme.Vect.pullbackCongr hk).hom.app ((tildeVect R).obj L) ≫
         (tildeVectPullbackIso χ).hom.app L ≫
@@ -199,25 +201,25 @@ theorem tildeVectPullbackIso_corner {S₁ S₂ : CommRingCat.{u}} (r₁ : R ⟶ 
       (FinProj.extendScalars r₁ ⋙ FinProj.extendScalars ε₁).obj L)
     (hκ : (FinProj.extendScalarsCompOf r₂ ε₂ q hq₂).hom.app L ≫ κ =
       (FinProj.extendScalarsCompOf r₁ ε₁ q hq₁).hom.app L)
-    (hv : Spec.map ε₁ ≫ Spec.map r₁ = Spec.map ε₂ ≫ Spec.map r₂) :
-    (Scheme.Vect.pullback (Spec.map ε₁)).map ((tildeVectPullbackIso r₁).hom.app L) ≫
+    (hv : AlgebraicGeometry.Spec.map ε₁ ≫ AlgebraicGeometry.Spec.map r₁ = AlgebraicGeometry.Spec.map ε₂ ≫ AlgebraicGeometry.Spec.map r₂) :
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ε₁)).map ((tildeVectPullbackIso r₁).hom.app L) ≫
         (tildeVectPullbackIso ε₁).hom.app ((FinProj.extendScalars r₁).obj L) =
-      ((Scheme.Vect.pullbackComp (Spec.map ε₁) (Spec.map r₁)).hom.app ((tildeVect R).obj L) ≫
+      ((Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map ε₁) (AlgebraicGeometry.Spec.map r₁)).hom.app ((tildeVect R).obj L) ≫
           (Scheme.Vect.pullbackCongr hv).hom.app ((tildeVect R).obj L) ≫
-            (Scheme.Vect.pullbackComp (Spec.map ε₂) (Spec.map r₂)).inv.app
+            (Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map ε₂) (AlgebraicGeometry.Spec.map r₂)).inv.app
               ((tildeVect R).obj L)) ≫
-        (Scheme.Vect.pullback (Spec.map ε₂)).map ((tildeVectPullbackIso r₂).hom.app L) ≫
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map ε₂)).map ((tildeVectPullbackIso r₂).hom.app L) ≫
           (tildeVectPullbackIso ε₂).hom.app ((FinProj.extendScalars r₂).obj L) ≫
             (tildeVect T).map κ := by
-  have hk'c : Spec.map q = Spec.map ε₁ ≫ Spec.map r₁ :=
-    (congrArg Spec.map hq₁.symm).trans (Spec.map_comp r₁ ε₁)
-  have hk'm : Spec.map q = Spec.map ε₂ ≫ Spec.map r₂ :=
-    (congrArg Spec.map hq₂.symm).trans (Spec.map_comp r₂ ε₂)
-  have hc := tildeVectPullbackIso_comp_app_of r₁ ε₁ q hq₁ L (rfl : Spec.map q = Spec.map q) hk'c
-  have hm := tildeVectPullbackIso_comp_app_of r₂ ε₂ q hq₂ L (rfl : Spec.map q = Spec.map q) hk'm
+  have hk'c : AlgebraicGeometry.Spec.map q = AlgebraicGeometry.Spec.map ε₁ ≫ AlgebraicGeometry.Spec.map r₁ :=
+    (congrArg AlgebraicGeometry.Spec.map hq₁.symm).trans (AlgebraicGeometry.Spec.map_comp r₁ ε₁)
+  have hk'm : AlgebraicGeometry.Spec.map q = AlgebraicGeometry.Spec.map ε₂ ≫ AlgebraicGeometry.Spec.map r₂ :=
+    (congrArg AlgebraicGeometry.Spec.map hq₂.symm).trans (AlgebraicGeometry.Spec.map_comp r₂ ε₂)
+  have hc := tildeVectPullbackIso_comp_app_of r₁ ε₁ q hq₁ L (rfl : AlgebraicGeometry.Spec.map q = AlgebraicGeometry.Spec.map q) hk'c
+  have hm := tildeVectPullbackIso_comp_app_of r₂ ε₂ q hq₂ L (rfl : AlgebraicGeometry.Spec.map q = AlgebraicGeometry.Spec.map q) hk'm
   rw [vectPullbackCongr_refl_hom_app, Category.id_comp] at hc hm
   rw [← cancel_epi ((Scheme.Vect.pullbackCongr hk'c).hom.app ((tildeVect R).obj L) ≫
-      (Scheme.Vect.pullbackComp (Spec.map ε₁) (Spec.map r₁)).inv.app ((tildeVect R).obj L)), hc]
+      (Scheme.Vect.pullbackComp (AlgebraicGeometry.Spec.map ε₁) (AlgebraicGeometry.Spec.map r₁)).inv.app ((tildeVect R).obj L)), hc]
   simp only [Category.assoc] at hm ⊢
   rw [Iso.inv_hom_id_app_assoc,
     reassoc_of% (vectPullbackCongr_trans_hom_app hk'c hv hk'm ((tildeVect R).obj L)),
@@ -229,7 +231,7 @@ section Frobenius
 
 open Stacks.Frobenius
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The inverses of a commuting square of isomorphisms commute**, as a statement of pure
 category theory with the four inverses and the inverse laws it needs given as data. -/
@@ -249,10 +251,10 @@ substitution. -/
 lemma squareIter_inv_congr_aux (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
     (hY : IsInCharacteristic Y p) (g : X ⟶ Y) (N : ℕ) {Pa : X ⟶ X} {Pb : Y ⟶ Y}
     (ePa : absoluteFrobeniusPow X p hX N = Pa) (ePb : absoluteFrobeniusPow Y p hY N = Pb)
-    (hF : g ≫ Pb = Pa ≫ g) (E : Y.Vect) :
+    (hF : g ≫ Pb = Pa ≫ g) (E : (Scheme.Vect Y)) :
     (Scheme.Vect.pullback g).map ((Scheme.Vect.pullbackCongr ePb).inv.app E ≫
           (frobeniusPullbackIterIso Y p hY N).inv.app E) ≫
-        (EndoColim.squareIter (frobeniusPullback Y p hY) (frobeniusPullback X p hX)
+        (CategoryTheory.EndoColim.squareIter (frobeniusPullback Y p hY) (frobeniusPullback X p hX)
           (Scheme.Vect.pullback g) (frobeniusVectPullbackIso g p hX hY) N E).inv =
       (vectPullbackSquareIso hF).hom.app E ≫
         (Scheme.Vect.pullbackCongr ePa).inv.app ((Scheme.Vect.pullback g).obj E) ≫
@@ -266,9 +268,9 @@ lemma squareIter_inv_congr_aux (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic
   have hG : (Scheme.Vect.pullback g).map ((frobeniusPullbackIterIso Y p hY N).hom.app E) ≫
       (Scheme.Vect.pullback g).map ((frobeniusPullbackIterIso Y p hY N).inv.app E) = 𝟙 _ := by
     rw [← CategoryTheory.Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id]
-  have hS : (EndoColim.squareIter (frobeniusPullback Y p hY) (frobeniusPullback X p hX)
+  have hS : (CategoryTheory.EndoColim.squareIter (frobeniusPullback Y p hY) (frobeniusPullback X p hX)
           (Scheme.Vect.pullback g) (frobeniusVectPullbackIso g p hX hY) N E).hom ≫
-        (EndoColim.squareIter (frobeniusPullback Y p hY) (frobeniusPullback X p hX)
+        (CategoryTheory.EndoColim.squareIter (frobeniusPullback Y p hY) (frobeniusPullback X p hX)
           (Scheme.Vect.pullback g) (frobeniusVectPullbackIso g p hX hY) N E).inv = 𝟙 _ :=
     Iso.hom_inv_id _
   have hFi : (frobeniusPullbackIterIso X p hX N).inv.app ((Scheme.Vect.pullback g).obj E) ≫
@@ -282,13 +284,13 @@ lemma squareIter_inv_congr_aux (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic
 transport along `AlgebraicGeometry.specMap_eq_absoluteFrobeniusPow` and the inverse of
 `AlgebraicGeometry.frobeniusPullbackIterIso`. -/
 lemma frobeniusPullbackIterSpecIso_inv_app (A : Type u) [CommRing A] (p : ℕ) [Fact p.Prime]
-    (hp : (p : A) = 0) (N : ℕ) (M : (Spec (CommRingCat.of A)).Vect) :
+    (hp : (p : A) = 0) (N : ℕ) (M : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))) :
     (frobeniusPullbackIterSpecIso A p hp N).inv.app M =
       (Scheme.Vect.pullbackCongr (specMap_eq_absoluteFrobeniusPow
             (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N) p N
             (isInCharacteristic_spec A p hp)
             (MilnorPatching.OneGeneratorFrobenius.frobeniusPow_apply A p hp N)).symm).inv.app M ≫
-        (frobeniusPullbackIterIso (Spec (CommRingCat.of A)) p
+        (frobeniusPullbackIterIso (AlgebraicGeometry.Spec (CommRingCat.of A)) p
           (isInCharacteristic_spec A p hp) N).inv.app M :=
   rfl
 
@@ -305,12 +307,12 @@ lemma frobeniusPow_naturality {R₁ R₂ : Type u} [CommRing R₁] [CommRing R�
 lemma specMap_frobeniusPow_square {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂] (p : ℕ)
     [Fact p.Prime] (h₁ : (p : R₁) = 0) (h₂ : (p : R₂) = 0)
     (φ : CommRingCat.of R₂ ⟶ CommRingCat.of R₁) (N : ℕ) :
-    Spec.map φ ≫ Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow R₂ p h₂ N)) =
-      Spec.map (CommRingCat.ofHom
-          (MilnorPatching.OneGeneratorFrobenius.frobeniusPow R₁ p h₁ N)) ≫ Spec.map φ := by
-  rw [← Spec.map_comp, ← Spec.map_comp]
-  exact congrArg Spec.map (CommRingCat.hom_ext (frobeniusPow_naturality p h₂ h₁ φ.hom N))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+          (MilnorPatching.OneGeneratorFrobenius.frobeniusPow R₁ p h₁ N)) ≫ AlgebraicGeometry.Spec.map φ := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+  exact congrArg AlgebraicGeometry.Spec.map (CommRingCat.hom_ext (frobeniusPow_naturality p h₂ h₁ φ.hom N))
 
 /-- **The inverse iterated Frobenius comparison on an affine leg is the comparison attached to
 the square of the two `p ^ N`-power morphisms.** This is the form the compatibility over the
@@ -319,16 +321,16 @@ exceptional corner consumes: it replaces the comparison
 `AlgebraicGeometry.vectPullbackSquareIso` of a square of morphisms of affine schemes. -/
 lemma specIter_squareIter_inv (R₁ R₂ : Type u) [CommRing R₁] [CommRing R₂] (p : ℕ)
     [Fact p.Prime] (h₁ : (p : R₁) = 0) (h₂ : (p : R₂) = 0)
-    (g : Spec (CommRingCat.of R₁) ⟶ Spec (CommRingCat.of R₂)) (N : ℕ)
-    (hF : g ≫ Spec.map (CommRingCat.ofHom
+    (g : AlgebraicGeometry.Spec (CommRingCat.of R₁) ⟶ AlgebraicGeometry.Spec (CommRingCat.of R₂)) (N : ℕ)
+    (hF : g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow R₂ p h₂ N)) =
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow R₁ p h₁ N)) ≫ g)
-    (E : (Spec (CommRingCat.of R₂)).Vect) :
+    (E : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of R₂)))) :
     (Scheme.Vect.pullback g).map ((frobeniusPullbackIterSpecIso R₂ p h₂ N).inv.app E) ≫
-        (EndoColim.squareIter
-            (frobeniusPullback (Spec (CommRingCat.of R₂)) p (isInCharacteristic_spec R₂ p h₂))
-            (frobeniusPullback (Spec (CommRingCat.of R₁)) p (isInCharacteristic_spec R₁ p h₁))
+        (CategoryTheory.EndoColim.squareIter
+            (frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of R₂)) p (isInCharacteristic_spec R₂ p h₂))
+            (frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of R₁)) p (isInCharacteristic_spec R₁ p h₁))
             (Scheme.Vect.pullback g)
             (frobeniusVectPullbackIso g p
               (isInCharacteristic_spec R₁ p h₁) (isInCharacteristic_spec R₂ p h₂)) N E).inv =
@@ -368,3 +370,4 @@ end Corner
 end AlgebraicGeometry
 
 end
+end Stacks

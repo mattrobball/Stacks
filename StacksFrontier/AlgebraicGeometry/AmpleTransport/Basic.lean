@@ -127,33 +127,33 @@ end Stacks.SheafOfModules.Invertible
 namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Modules)
-  [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property L]
-  [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property ((Scheme.Modules.pullback f).obj L)]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+    (Stacks.structureSheafRing Y.toRingedSpace).property L]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+    (Stacks.structureSheafRing X.toRingedSpace).property ((Scheme.Modules.pullback f).obj L)]
 
 /-- The pullback of the `n`th tensor power of an invertible sheaf of modules is the `n`th tensor
 power of its pullback, for every `n : ℕ`. The zeroth powers are the two structure sheaves, and
 the successor step is [Stacks, Tag 01CD] for a morphism of schemes. -/
-public def pullbackTensorPowerIso : ∀ n : ℕ,
+public def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso : ∀ n : ℕ,
     (Scheme.Modules.pullback f).obj
         (tensorPower Y.toRingedSpace.presheaf
-          (structureSheafRing Y.toRingedSpace).property L (n : ℤ)) ≅
-      tensorPower X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property
+          (Stacks.structureSheafRing Y.toRingedSpace).property L (n : ℤ)) ≅
+      tensorPower X.toRingedSpace.presheaf (Stacks.structureSheafRing X.toRingedSpace).property
         ((Scheme.Modules.pullback f).obj L) (n : ℤ)
-  | 0 => AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f
+  | 0 => Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso f
   | (n + 1) =>
       (Scheme.Modules.pullback f).mapIso
           (tensorPowerSuccIso Y.toRingedSpace.presheaf
-            (structureSheafRing Y.toRingedSpace).property L (n : ℤ)).symm ≪≫
+            (Stacks.structureSheafRing Y.toRingedSpace).property L (n : ℤ)).symm ≪≫
         Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso f _ L ≪≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X.toRingedSpace.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
               X.toRingedSpace.presheaf (forget₂ CommRingCat RingCat)
-              (structureSheafRing X.toRingedSpace).property⟩).flip.obj
-          ((Scheme.Modules.pullback f).obj L)).mapIso (pullbackTensorPowerIso n) ≪≫
+              (Stacks.structureSheafRing X.toRingedSpace).property⟩).flip.obj
+          ((Scheme.Modules.pullback f).obj L)).mapIso (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso n) ≪≫
         tensorPowerSuccIso X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property
+          (Stacks.structureSheafRing X.toRingedSpace).property
           ((Scheme.Modules.pullback f).obj L) (n : ℤ)
 
 /-- **The nonvanishing locus of a pulled-back section is the preimage of the nonvanishing
@@ -164,20 +164,20 @@ nonvanishing locus; what remains is
 
 The morphism is arbitrary: nothing here needs it to be an isomorphism, an immersion or affine. -/
 @[ega "II 4.6.13.1" "(i)"]
-public theorem nonvanishingOpen_pullbackTensorPowerIso (n : ℕ)
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_pullbackTensorPowerIso (n : ℕ)
     (s : (tensorPower Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections) :
+      (Stacks.structureSheafRing Y.toRingedSpace).property L (n : ℤ)).sections) :
     Stacks.SheafOfModules.nonvanishingOpen
         (tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property
+          (Stacks.structureSheafRing X.toRingedSpace).property
           ((Scheme.Modules.pullback f).obj L) (n : ℤ))
-        (SheafOfModules.sectionsMap (pullbackTensorPowerIso f L n).hom
+        (SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso f L n).hom
           (Stacks.SheafOfModules.modulePullbackSection f.toLRSHom _ s)) =
       f ⁻¹ᵁ Stacks.SheafOfModules.nonvanishingOpen
         (tensorPower Y.toRingedSpace.presheaf
-          (structureSheafRing Y.toRingedSpace).property L (n : ℤ)) s :=
+          (Stacks.structureSheafRing Y.toRingedSpace).property L (n : ℤ)) s :=
   (TopologicalSpace.Opens.ext (Stacks.SheafOfModules.nonvanishingLocus_sectionsMap
-    X.toRingedSpace (pullbackTensorPowerIso f L n) _)).trans
+    X.toRingedSpace (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso f L n) _)).trans
       (Stacks.SheafOfModules.preimage_nonvanishingOpen f _ s).symm
 
 /-- The pullback of an ample invertible sheaf of modules along an isomorphism of schemes is
@@ -186,35 +186,35 @@ ample. Each witnessing section is pulled back and carried across
 the preimage of the original one
 (`AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_pullbackTensorPowerIso`), and the preimage of
 an affine open along an isomorphism is affine. -/
-public theorem isAmple_pullback_of_isIso [IsIso f] (h : IsAmple Y L) :
-    IsAmple X ((Scheme.Modules.pullback f).obj L) := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_pullback_of_isIso [IsIso f] (h : Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y L) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X ((Scheme.Modules.pullback f).obj L) := by
   refine ⟨?_, fun x => ?_⟩
   · have : CompactSpace Y := h.compactSpace
     exact (Scheme.Hom.homeomorph f).symm.compactSpace
   · obtain ⟨n, hn, s, hxs, haff⟩ := h.exists_affine_nonvanishingLocus (f.base x)
-    have key := nonvanishingOpen_pullbackTensorPowerIso f L n s
-    exact ⟨n, hn, SheafOfModules.sectionsMap (pullbackTensorPowerIso f L n).hom
+    have key := Stacks.AlgebraicGeometry.Scheme.Modules.nonvanishingOpen_pullbackTensorPowerIso f L n s
+    exact ⟨n, hn, SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackTensorPowerIso f L n).hom
       (Stacks.SheafOfModules.modulePullbackSection f.toLRSHom _ s), key.ge hxs,
       key ▸ haff.preimage_of_isIso f⟩
 
 /-- Ampleness of an invertible sheaf of modules depends only on its isomorphism class. -/
-public theorem isAmple_of_iso {Z : Scheme.{u}} {L M : Z.Modules}
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
-      (structureSheafRing Z.toRingedSpace).property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
-      (structureSheafRing Z.toRingedSpace).property M]
-    (e : L ≅ M) (h : IsAmple Z L) : IsAmple Z M := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_of_iso {Z : Scheme.{u}} {L M : Z.Modules}
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Z.toRingedSpace).property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Z.toRingedSpace).property M]
+    (e : L ≅ M) (h : Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Z L) : Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Z M := by
   refine ⟨h.compactSpace, fun x => ?_⟩
   obtain ⟨n, hn, s, hxs, haff⟩ := h.exists_affine_nonvanishingLocus x
   have ep := Stacks.SheafOfModules.Invertible.tensorPowerCongr
-    Z.toRingedSpace.presheaf (structureSheafRing Z.toRingedSpace).property L M e n
+    Z.toRingedSpace.presheaf (Stacks.structureSheafRing Z.toRingedSpace).property L M e n
   have key : Stacks.SheafOfModules.nonvanishingOpen
         (tensorPower Z.toRingedSpace.presheaf
-          (structureSheafRing Z.toRingedSpace).property M (n : ℤ))
+          (Stacks.structureSheafRing Z.toRingedSpace).property M (n : ℤ))
         (SheafOfModules.sectionsMap ep.hom s) =
       Stacks.SheafOfModules.nonvanishingOpen
         (tensorPower Z.toRingedSpace.presheaf
-          (structureSheafRing Z.toRingedSpace).property L (n : ℤ)) s :=
+          (Stacks.structureSheafRing Z.toRingedSpace).property L (n : ℤ)) s :=
     TopologicalSpace.Opens.ext
       (Stacks.SheafOfModules.nonvanishingLocus_sectionsMap Z.toRingedSpace ep s)
   exact ⟨n, hn, SheafOfModules.sectionsMap ep.hom s, key.ge hxs, key ▸ haff⟩
@@ -231,18 +231,18 @@ is stated separately because the invertibility of the pullback is not found by i
 it is `Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback` of [Stacks, Tag 0B8L],
 supplied here by hand — so a consumer holding only an existential statement cannot write the
 conclusion of the non-existential form down without first discharging that instance. -/
-public theorem exists_isAmple_of_isIso {X Y : Scheme.{u}} (g : X ⟶ Y) [IsIso g]
-    (h : ∃ L : Y.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
-        Y.toRingedSpace.presheaf (structureSheafRing Y.toRingedSpace).property L,
-      IsAmple Y L) :
-    ∃ M : X.Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
-        X.toRingedSpace.presheaf (structureSheafRing X.toRingedSpace).property M,
-      IsAmple X M := by
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_isIso {X Y : Scheme.{u}} (g : X ⟶ Y) [IsIso g]
+    (h : ∃ L : Y.Modules, ∃ _ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible
+        Y.toRingedSpace.presheaf (Stacks.structureSheafRing Y.toRingedSpace).property L,
+      Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple Y L) :
+    ∃ M : X.Modules, ∃ _ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible
+        X.toRingedSpace.presheaf (Stacks.structureSheafRing X.toRingedSpace).property M,
+      Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X M := by
   obtain ⟨L, hL, hamp⟩ := h
-  have i : AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property ((Scheme.Modules.pullback g).obj L) :=
+  have i : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property ((Scheme.Modules.pullback g).obj L) :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback g.toLRSHom.toShHom L
-  exact ⟨_, i, isAmple_pullback_of_isIso g L hamp⟩
+  exact ⟨_, i, Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_pullback_of_isIso g L hamp⟩
 
 /-- The two factors of a fibre product may be written in either order without affecting whether
 the fibre product carries an ample invertible sheaf. The two schemes are identified by
@@ -253,17 +253,17 @@ The statement is needed because the base change of a scheme along a morphism has
 natural spellings, and a result proved at one of them does not apply at the other: ampleness is
 not a property of a morphism but of a sheaf on its source, so there is no base-change formalism
 to appeal to. -/
-public theorem exists_isAmple_pullback_comm {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) :
-    (∃ L : (Limits.pullback f g).Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_pullback_comm {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    (∃ L : (Limits.pullback f g).Modules, ∃ _ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible
         (Limits.pullback f g).toRingedSpace.presheaf
-        (structureSheafRing (Limits.pullback f g).toRingedSpace).property L,
-      IsAmple (Limits.pullback f g) L) ↔
-    (∃ M : (Limits.pullback g f).Modules, ∃ _ : AlgebraicGeometry.SheafOfModules.IsInvertible
+        (Stacks.structureSheafRing (Limits.pullback f g).toRingedSpace).property L,
+      Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple (Limits.pullback f g) L) ↔
+    (∃ M : (Limits.pullback g f).Modules, ∃ _ : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible
         (Limits.pullback g f).toRingedSpace.presheaf
-        (structureSheafRing (Limits.pullback g f).toRingedSpace).property M,
-      IsAmple (Limits.pullback g f) M) :=
-  ⟨exists_isAmple_of_isIso (Limits.pullbackSymmetry f g).inv,
-    exists_isAmple_of_isIso (Limits.pullbackSymmetry f g).hom⟩
+        (Stacks.structureSheafRing (Limits.pullback g f).toRingedSpace).property M,
+      Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple (Limits.pullback g f) M) :=
+  ⟨Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_isIso (Limits.pullbackSymmetry f g).inv,
+    Stacks.AlgebraicGeometry.Scheme.Modules.exists_isAmple_of_isIso (Limits.pullbackSymmetry f g).hom⟩
 
 end AlgebraicGeometry.Scheme.Modules
 

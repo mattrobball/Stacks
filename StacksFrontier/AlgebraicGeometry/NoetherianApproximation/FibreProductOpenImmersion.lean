@@ -35,11 +35,13 @@ morphism associated to the lower horizontal ring map.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In a cartesian square of commutative rings, the square commutes elementwise. -/
 private lemma apply_eq_apply_of_isPullback_commRingCat
@@ -80,7 +82,7 @@ private lemma isOpenImmersion_SpecMap_restrict_basicOpen_of_isPullback
     (hcart : IsPullback (CommRingCat.ofHom p) (CommRingCat.ofHom r)
       (CommRingCat.ofHom s) (CommRingCat.ofHom t))
     (q : B') (hloc : Function.Bijective (Localization.awayMap s (p q))) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom r) ∣_ PrimeSpectrum.basicOpen q) := by
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) ∣_ PrimeSpectrum.basicOpen q) := by
   have hlocPB := RingFibreProduct.isPullback_localization_away s t p r hcart
     q (p q) (r q) rfl rfl (apply_eq_apply_of_isPullback_commRingCat hcart q)
   have : IsIso (CommRingCat.ofHom (Localization.awayMap s (p q))) :=
@@ -94,8 +96,8 @@ private lemma isOpenImmersion_SpecMap_restrict_basicOpen_of_isPullback
     simp [Localization.awayMap, IsLocalization.Away.map, Localization.awayLift]
   have : IsIso (CommRingCat.ofHom (Localization.awayMap r q)) := by
     simpa only [hmap] using hlocPB.isIso_snd_of_isIso
-  exact (MorphismProperty.arrow_mk_iso_iff @IsOpenImmersion
-    (SpecMapRestrictBasicOpenIso (CommRingCat.ofHom r) q)).mpr (IsOpenImmersion.of_isIso _)
+  exact (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.IsOpenImmersion
+    (AlgebraicGeometry.SpecMapRestrictBasicOpenIso (CommRingCat.ofHom r) q)).mpr (AlgebraicGeometry.IsOpenImmersion.of_isIso _)
 
 /-- In a cartesian square of rings, a finite union of standard opens which descend from the
 other side of the square and on which that side becomes an isomorphism maps by an open
@@ -109,14 +111,14 @@ lemma isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback
     {n : ℕ} (f : Fin n → R') (g : Fin n → B)
     (hfg : ∀ i, t (f i) = s (g i))
     (hloc : ∀ i, Function.Bijective (Localization.awayMap s (g i))) :
-    IsOpenImmersion
-      ((⨆ i, PrimeSpectrum.basicOpen (f i) : (Spec (.of R')).Opens).ι ≫
-        Spec.map (CommRingCat.ofHom r)) := by
+    AlgebraicGeometry.IsOpenImmersion
+      ((⨆ i, PrimeSpectrum.basicOpen (f i) : (AlgebraicGeometry.Spec (.of R')).Opens).ι ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom r)) := by
   choose q hqB hqR using fun i ↦ exists_eq_and_eq_of_isPullback_commRingCat hcart (hfg i)
-  let U : (Spec (.of R')).Opens := ⨆ i, PrimeSpectrum.basicOpen (f i)
-  let V (i : Fin n) : (Spec (.of B')).Opens := PrimeSpectrum.basicOpen (q i)
-  apply IsZariskiLocalAtTarget.of_range_subset_iSup
-    (P := @IsOpenImmersion) (f := U.ι ≫ Spec.map (CommRingCat.ofHom r)) V ?_ ?_
+  let U : (AlgebraicGeometry.Spec (.of R')).Opens := ⨆ i, PrimeSpectrum.basicOpen (f i)
+  let V (i : Fin n) : (AlgebraicGeometry.Spec (.of B')).Opens := PrimeSpectrum.basicOpen (q i)
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_range_subset_iSup
+    (P := @AlgebraicGeometry.IsOpenImmersion) (f := U.ι ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom r)) V ?_ ?_
   · rintro x ⟨y, rfl⟩
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp
       (show y.val ∈ ⨆ i, PrimeSpectrum.basicOpen (f i) from y.property)
@@ -124,11 +126,12 @@ lemma isOpenImmersion_iSup_basicOpen_comp_SpecMap_of_isPullback
     change r (q i) ∉ y.val.asIdeal
     simpa only [hqR i] using (PrimeSpectrum.mem_basicOpen (f i) y.val).mp hi
   · intro i
-    have h₂ : IsOpenImmersion (Spec.map (CommRingCat.ofHom r) ∣_ V i) :=
+    have h₂ : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) ∣_ V i) :=
       isOpenImmersion_SpecMap_restrict_basicOpen_of_isPullback hcart (q i) (hqB i ▸ hloc i)
-    rw [morphismRestrict_comp]
-    have h₁ : IsOpenImmersion (U.ι ∣_ Spec.map (CommRingCat.ofHom r) ⁻¹ᵁ V i) :=
-      IsZariskiLocalAtTarget.restrict (P := @IsOpenImmersion) inferInstance _
-    exact MorphismProperty.comp_mem @IsOpenImmersion _ _ h₁ h₂
+    rw [AlgebraicGeometry.morphismRestrict_comp]
+    have h₁ : AlgebraicGeometry.IsOpenImmersion (U.ι ∣_ AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) ⁻¹ᵁ V i) :=
+      AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsOpenImmersion) inferInstance _
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.IsOpenImmersion _ _ h₁ h₂
 
 end AlgebraicGeometry
+end Stacks

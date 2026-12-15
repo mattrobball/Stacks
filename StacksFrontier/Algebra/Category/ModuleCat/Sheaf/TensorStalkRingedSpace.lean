@@ -44,7 +44,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 @[expose] public section
 
 attribute [local implicit_reducible] PresheafOfModules.presheaf
-  PresheafOfModules.tensorObj PresheafOfModules.tensorHom
+  Stacks.PresheafOfModules.tensorObj Stacks.PresheafOfModules.tensorHom
   PresheafOfModules.ofPresheaf ModuleCat.restrictScalars
   TopologicalSpace.OpenNhds TopologicalSpace.OpenNhds.inclusion
 

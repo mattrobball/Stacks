@@ -41,6 +41,7 @@ coordinates on it.
 * [Stacks Project, Tag 07MV](https://stacks.math.columbia.edu/tag/07MV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -53,9 +54,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
+open _root_.TopologicalSpace
 
 universe u
 
@@ -240,3 +241,5 @@ theorem exists_finite_smoothLift_etaleCoordinates [IsAffine S.S.scheme] [Compact
   exact Set.mem_iUnion.2 ⟨⟨y, hy⟩, hxy⟩
 
 end Crystalline.GlobalCrystallineSituation.CechEnvelope
+end
+end Stacks

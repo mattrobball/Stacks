@@ -39,6 +39,7 @@ file records, in this abstract setting, the two formal steps of Stacks, Remark 0
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory
@@ -144,3 +145,4 @@ theorem subfunctor_baseChange_paste_app
 end Paste
 
 end CategoryTheory
+end Stacks

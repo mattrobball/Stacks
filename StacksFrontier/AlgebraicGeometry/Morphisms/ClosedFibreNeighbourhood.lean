@@ -24,16 +24,18 @@ Zariski locally on its base.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `f : X ⟶ S` is universally closed with `S` affine and the open `V ⊆ X` contains the fibre
 of `f` over `x`, then a standard open `D(r)` of `S` containing `x` has its preimage in `V`. -/
-theorem exists_mem_basicOpen_preimage_le {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyClosed f]
-    [IsAffine S] (V : X.Opens) (x : S) (hx : ∀ y : X, f.base y = x → y ∈ V) :
+theorem exists_mem_basicOpen_preimage_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.UniversallyClosed f]
+    [AlgebraicGeometry.IsAffine S] (V : X.Opens) (x : S) (hx : ∀ y : X, f.base y = x → y ∈ V) :
     ∃ r : Γ(S, ⊤), x ∈ S.basicOpen r ∧ f ⁻¹ᵁ S.basicOpen r ≤ V := by
   have hclosed : IsClosed (f.base '' (V : Set X)ᶜ) :=
     f.isClosedMap _ V.isOpen.isClosed_compl
@@ -42,9 +44,10 @@ theorem exists_mem_basicOpen_preimage_le {X S : Scheme.{u}} (f : X ⟶ S) [Unive
     exact hy (hx y rfl)
   have hxU : x ∈ (⟨_, hclosed.isOpen_compl⟩ : S.Opens) := hxZ
   obtain ⟨_, ⟨r, rfl⟩, hxr, hr⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-    (isBasis_basicOpen S) hxU
+    (AlgebraicGeometry.isBasis_basicOpen S) hxU
   refine ⟨r, hxr, fun y hy => ?_⟩
   by_contra hyV
   exact hr hy ⟨y, hyV, rfl⟩
 
 end AlgebraicGeometry
+end Stacks

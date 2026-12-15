@@ -58,17 +58,19 @@ hypotheses are recorded in
 * [Stacks Project, Tag 0GNB](https://stacks.math.columbia.edu/tag/0GNB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Module sheaves over the structure sheaf of the associated fppf site of a category fibred in
 groupoids have all colimits at section universe `max u v w m`. Unlike
@@ -125,3 +127,4 @@ public theorem preservesColimits_quasicoherentInclusion
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

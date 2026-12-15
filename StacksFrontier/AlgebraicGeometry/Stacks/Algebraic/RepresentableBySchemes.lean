@@ -36,7 +36,7 @@ tag.
 -/
 
 add_to_stacks 04SR "equivalence of morphisms modulo two-isomorphism"
-  CategoryTheory.Functor.twoIsoQuotientEquivHomOfRepresentableBy
+  Stacks.CategoryTheory.Functor.twoIsoQuotientEquivHomOfRepresentableBy
 
 add_to_stacks 04SR "induced morphism and uniqueness up to unique two-isomorphism"
-  CategoryTheory.Functor.exists_oneMorphism_inducing_hom
+  Stacks.CategoryTheory.Functor.exists_oneMorphism_inducing_hom

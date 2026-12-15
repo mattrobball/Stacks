@@ -65,7 +65,7 @@ underlying map is the mate of the identity, which is what that lemma asks for.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -83,7 +83,7 @@ variable {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄}
 post-composes the mate.** For `adj₁ : L₁ ⊣ R₁`, `adj₂ : L₂ ⊣ R₂` and `e : R₂ ≅ R₂'`, the mate of
 a two-square taken with `adj₂` read through `e` is its mate taken with `adj₂`, followed by `e`
 whiskered by `H`. -/
-theorem mateEquiv_ofNatIsoRight_bot (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (e : R₂ ≅ R₂')
+theorem _root_.Stacks.CategoryTheory.mateEquiv_ofNatIsoRight_bot (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (e : R₂ ≅ R₂')
     (α : TwoSquare G L₁ L₂ H) :
     mateEquiv adj₁ (adj₂.ofNatIsoRight e) α =
       TwoSquare.mk _ _ _ _
@@ -95,7 +95,7 @@ theorem mateEquiv_ofNatIsoRight_bot (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ 
 pre-composes the mate.** For `adj₁ : L₁ ⊣ R₁`, `adj₂ : L₂ ⊣ R₂` and `e : R₁ ≅ R₁'`, the mate of a
 two-square taken with `adj₁` read through `e` is `e.inv` whiskered by `G`, followed by its mate
 taken with `adj₁`. -/
-theorem mateEquiv_ofNatIsoRight_top (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (e : R₁ ≅ R₁')
+theorem _root_.Stacks.CategoryTheory.mateEquiv_ofNatIsoRight_top (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (e : R₁ ≅ R₁')
     (α : TwoSquare G L₁ L₂ H) :
     mateEquiv (adj₁.ofNatIsoRight e) adj₂ α =
       TwoSquare.mk _ _ _ _
@@ -147,7 +147,7 @@ theorem twistedInverseImageAdjunction_eq_ofNatIsoRight :
     twistedInverseImageAdjunction (f ≫ g) hpushfg =
       (twistedInverseImageCompAdjunction f g hpushf hpushg hpushfg).ofNatIsoRight
         (twistedInverseImageCompIso f g hpushf hpushg hpushfg).symm :=
-  Adjunction.eq_ofNatIsoRight_of_conjugateEquiv_id
+  CategoryTheory.Adjunction.eq_ofNatIsoRight_of_conjugateEquiv_id
     (twistedInverseImageCompAdjunction f g hpushf hpushg hpushfg)
     (twistedInverseImageAdjunction (f ≫ g) hpushfg)
     (twistedInverseImageCompIso f g hpushf hpushg hpushfg).symm rfl

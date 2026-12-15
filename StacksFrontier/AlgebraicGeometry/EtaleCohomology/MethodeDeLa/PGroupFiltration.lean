@@ -46,6 +46,7 @@ The statement is placed in the `Module` namespace: nothing geometric enters it.
 @[expose] public section
 
 
+namespace Stacks
 private noncomputable def pGroupModuleActionHom {R H V : Type*}
     [Semiring R] [Group H] [AddCommMonoid V] [Module (MonoidAlgebra R H) V] :
     H →* Function.End V where
@@ -401,3 +402,4 @@ theorem Module.exists_relSeries_trivial_action_subquotient
     (b := MonoidAlgebra.single g (1 : Λ) - 1) (Ideal.subset_span ⟨g, rfl⟩) hx
   rwa [sub_smul, one_smul] at h
 
+end Stacks

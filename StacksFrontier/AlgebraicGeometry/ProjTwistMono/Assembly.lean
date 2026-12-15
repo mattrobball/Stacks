@@ -76,13 +76,13 @@ trivialization `(p/q)^n` of `𝒪(n)` (`GoodOpenClose.ratioTriv`). -/
 noncomputable def pullbackTwistIsoUnit {p q : C} {e : ℕ} (hp : p ∈ 𝒞 (e + 1)) (hq : q ∈ 𝒞 e)
     (n : ℤ) :
     (Scheme.Modules.pullback (AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q)).ι).obj
-        (twistingSheaf 𝒞 n) ≅
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) ≅
       SheafOfModules.unit
         (AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q)).toScheme.ringCatSheaf :=
   ((Scheme.Modules.restrictFunctorIsoPullback
-      (AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q)).ι).app (twistingSheaf 𝒞 n)).symm ≪≫
+      (AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q)).ι).app (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n)).symm ≪≫
     isoUnitOfTriv ((GoodOpenClose.trivRestrict (AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q))
-      (twistingSheaf 𝒞 n)
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n)
       (GoodOpenClose.ratioTriv 𝒞 hp hq (n := n) (c := n)
         (by rw [Nat.cast_one, mul_one]))).comp
         (homOfLE (Scheme.Opens.ι_preimage_self
@@ -106,9 +106,9 @@ private noncomputable def restrictPullbackTwistIsoUnit {C : Type u} {ρ : Type w
     [SetLike ρ C] [AddSubgroupClass ρ C] (𝒞 : ℕ → ρ) [GradedRing 𝒞] {X : Scheme.{u}}
     (f : X ⟶ AlgebraicGeometry.Proj 𝒞) {p q : C} {e : ℕ} (hp : p ∈ 𝒞 (e + 1)) (hq : q ∈ 𝒞 e)
     (n : ℤ) {W : X.Opens} (hW : W ≤ f ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q)) :
-    (Scheme.Modules.restrictFunctor W.ι).obj ((Scheme.Modules.pullback f).obj (twistingSheaf 𝒞 n))
+    (Scheme.Modules.restrictFunctor W.ι).obj ((Scheme.Modules.pullback f).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n))
       ≅ SheafOfModules.unit W.toScheme.ringCatSheaf :=
-  restrictPullbackIsoUnit f W (twistingSheaf 𝒞 n) (AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q))
+  restrictPullbackIsoUnit f W (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) (AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q))
     (X.homOfLE hW ≫ (f ∣_ AlgebraicGeometry.Proj.basicOpen 𝒞 (p * q)))
     (by rw [Category.assoc, morphismRestrict_ι, ← Category.assoc, Scheme.homOfLE_ι])
     (pullbackTwistIsoUnit 𝒞 hp hq n)

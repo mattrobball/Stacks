@@ -31,11 +31,13 @@ contains every finite étale cover of `S` as well.
 * [Stacks Project, Tag 0DV6](https://stacks.math.columbia.edu/tag/0DV6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -44,8 +46,8 @@ variable (B : BigEtaleSite.{u})
 Stacks 000R (5), `AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact`. -/
 theorem contains_of_finiteEtale {T S : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
     (hf : finiteEtale f) (hS : B.Contains S) : B.Contains T :=
-  have : IsFinite f := hf.1
-  have : Etale f := hf.2
+  have : AlgebraicGeometry.IsFinite f := hf.1
+  have : AlgebraicGeometry.Etale f := hf.2
   AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS
 
 /-- **A finite étale cover of a scheme of a big étale site belongs to that big étale site.** -/
@@ -61,3 +63,4 @@ noncomputable def schemeOfFiniteEtaleOver {S : AlgebraicGeometry.Scheme.{u}} (T 
 end AlgebraicGeometry.BigEtaleSite
 
 end
+end Stacks

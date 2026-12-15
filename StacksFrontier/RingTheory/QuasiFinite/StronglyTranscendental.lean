@@ -196,7 +196,7 @@ at any prime `q` of `S`. -/
 `¬ Algebra.QuasiFiniteAt R q` for an arbitrary prime `q` of `S`. The contrapositive is Mathlib's
 `Algebra.not_isStronglyTranscendental_of_quasiFiniteAt`, which drops `[IsReduced R]` and
 `[FaithfulSMul R S]`. See the module docstring."]
-public theorem not_quasiFiniteAt_of_isStronglyTranscendental {R S : Type*} [CommRing R]
+public theorem _root_.Stacks.Algebra.not_quasiFiniteAt_of_isStronglyTranscendental {R S : Type*} [CommRing R]
     [CommRing S] [IsReduced R] [IsReduced S] [Algebra R S] [FaithfulSMul R S] {x : S}
     (hx : IsStronglyTranscendental R x) (hx' : (Polynomial.aeval (R := R) x).toRingHom.Finite)
     (q : Ideal S) [q.IsPrime] : ¬ QuasiFiniteAt R q :=
@@ -220,7 +220,7 @@ forces `u * (algebraMap R S) (p.coeff i) = 0` for every coefficient index `i`. M
 the same condition read coefficient by coefficient. -/
 @[stacks 00PZ "the source's coefficientwise condition, as an iff for Mathlib's
 `IsStronglyTranscendental`"]
-lemma isStronglyTranscendental_iff_forall_mul_coeff_eq_zero
+lemma _root_.Stacks.isStronglyTranscendental_iff_forall_mul_coeff_eq_zero
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (x : S) :
     IsStronglyTranscendental R x ↔
       ∀ (u : S) (p : R[X]), u * aeval x p = 0 → ∀ i, u * algebraMap R S (p.coeff i) = 0 := by
@@ -234,7 +234,7 @@ integral domain, and let `x ∈ S`. Let `K = Frac(R)` and `L = Frac(S)` be the
 fraction fields, arranged into a compatible tower `R → S → L` and `R → K → L`.
 Then `x` is strongly transcendental over `R` if and only if the image of `x`
 in `L` is transcendental over `K`. -/
-theorem isStronglyTranscendental_iff_transcendental_frac
+theorem _root_.Stacks.isStronglyTranscendental_iff_transcendental_frac
     (R S : Type*) [CommRing R] [CommRing S] [IsDomain S]
     [Algebra R S] [FaithfulSMul R S]
     (K L : Type*) [Field K] [Field L]
@@ -336,7 +336,7 @@ Strong transcendence with `u = 1` and injectivity of `algebraMap R S` give
 `R`-independent. Base change along the flat localization map `R → K` preserves this
 independence, giving an injection `K[X] ↪ K ⊗[R] R[x]` whose source is
 infinite-dimensional over `K`; hence so is the target. -/
-theorem bot_fiber_aux_transcendental_free
+theorem _root_.Stacks.bot_fiber_aux_transcendental_free
     {R S : Type*} [CommRing R] [CommRing S] [IsDomain R] [IsDomain S]
     [Algebra R S] (hinj : Function.Injective (algebraMap R S))
     (x : S) (hx : IsStronglyTranscendental R x) :
@@ -362,7 +362,7 @@ theorem bot_fiber_aux_transcendental_free
 /-- The composite `Algebra.adjoin R {x} ↪ S → Localization.AtPrime q` is
 injective: the first map is the subalgebra inclusion, and the second is injective
 because a domain injects into any of its localizations at a prime. -/
-theorem bot_fiber_aux_adjoin_localization_injective
+theorem _root_.Stacks.bot_fiber_aux_adjoin_localization_injective
     {R S : Type*} [CommRing R] [CommRing S] [IsDomain R] [IsDomain S]
     [Algebra R S] (x : S) (q : Ideal S) [q.IsPrime] :
     Function.Injective
@@ -377,7 +377,7 @@ injection `R[x] ↪ S_q` base-changes to an injection
 `K ⊗[R] R[x] → K ⊗[R] S_q = (⊥).Fiber S_q`. An infinite-dimensional `K`-space
 cannot inject into a finite-dimensional one, so the fibre is not `Module.Finite`
 over `K`. -/
-theorem bot_fiber_not_finite
+theorem _root_.Stacks.bot_fiber_not_finite
     {R S : Type*} [CommRing R] [CommRing S] [IsDomain R] [IsDomain S]
     [Algebra R S] (hinj : Function.Injective (algebraMap R S))
     (x : S) (hx : IsStronglyTranscendental R x)
@@ -389,16 +389,16 @@ theorem bot_fiber_not_finite
   -- R-linear map adjoin → S_q
   let g : Algebra.adjoin R {x} →ₗ[R] Localization.AtPrime q :=
     ((Algebra.linearMap S _).restrictScalars R).comp (Algebra.adjoin R {x}).val.toLinearMap
-  exact fun _ => bot_fiber_aux_transcendental_free hinj x hx
+  exact fun _ => Stacks.bot_fiber_aux_transcendental_free hinj x hx
     (Module.Finite.of_injective (g.baseChange (⊥ : Ideal R).ResidueField)
       (Module.Flat.lTensor_preserves_injective_linearMap g
-        (bot_fiber_aux_adjoin_localization_injective x q)))
+        (Stacks.bot_fiber_aux_adjoin_localization_injective x q)))
 
 /-- Stacks tag 00Q1 (Lemma 10.123.9). If `R ⊆ S` is an inclusion of integral
 domains, `x ∈ S` is strongly transcendental over `R`, and `S` is finite as a
 module over the subring `R[x] = Algebra.adjoin R {x}`, then `R → S` is not
 quasi-finite at any prime `q` of `S`. -/
-theorem stronglyTranscendental_finite_not_quasiFiniteAt
+theorem _root_.Stacks.stronglyTranscendental_finite_not_quasiFiniteAt
     {R S : Type*} [CommRing R] [CommRing S] [IsDomain R] [IsDomain S]
     [Algebra R S] (hinj : Function.Injective (algebraMap R S))
     (x : S)
@@ -409,6 +409,6 @@ theorem stronglyTranscendental_finite_not_quasiFiniteAt
   -- point `P = ⊥` (prime since `R` is a domain).
   -- ... but the generic fiber is infinite-dimensional (the transcendental `R[x]`
   -- survives base change to `K = Frac R`). Contradiction.
-  exact bot_fiber_not_finite hinj x hx q (hqf.finite_fiber (P := ⊥))
+  exact Stacks.bot_fiber_not_finite hinj x hx q (hqf.finite_fiber (P := ⊥))
 
 end

@@ -69,22 +69,24 @@ content of the source's "or equivalently", and it is deduced from part (1).
 * [Stacks Project, Tag 0BQA](https://stacks.math.columbia.edu/tag/0BQA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Clopen subsets as subobjects of the terminal finite étale cover -/
 
 /-- The terminal finite étale cover `X ⟶ X` of a scheme. -/
-private abbrev finiteEtaleTerminal (Y : Scheme.{u}) : FiniteEtaleOver Y :=
+private abbrev finiteEtaleTerminal (Y : AlgebraicGeometry.Scheme.{u}) : FiniteEtaleOver Y :=
   MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) (𝟙 Y) ⟨inferInstance, inferInstance⟩
 
 /-- The structure morphism of a finite étale cover, read as a morphism to the terminal cover. -/
-private abbrev finiteEtaleToTerminal {Y : Scheme.{u}} (V : FiniteEtaleOver Y) :
+private abbrev finiteEtaleToTerminal {Y : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver Y) :
     V ⟶ finiteEtaleTerminal Y :=
   MorphismProperty.Over.homMk (P := finiteEtale) (Q := ⊤) V.hom
     (by change V.hom ≫ 𝟙 Y = V.hom; simp)
@@ -92,16 +94,16 @@ private abbrev finiteEtaleToTerminal {Y : Scheme.{u}} (V : FiniteEtaleOver Y) :
 /-- A finite étale cover which is a subobject of the terminal cover has monomorphic structure
 morphism: the two projections of its self-fibre product are again morphisms of finite étale
 covers, and they are identified by the assumed monomorphism. -/
-private theorem mono_hom_of_mono_finiteEtaleToTerminal {Y : Scheme.{u}} (V : FiniteEtaleOver Y)
+private theorem mono_hom_of_mono_finiteEtaleToTerminal {Y : AlgebraicGeometry.Scheme.{u}} (V : FiniteEtaleOver Y)
     (hV : Mono (finiteEtaleToTerminal V)) : Mono V.hom := by
   let g := V.hom
   have hfst : finiteEtale (pullback.fst g g) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback g g).flip V.prop
-  have _ : IsFinite (pullback.fst g g) := hfst.1
-  have _ : Etale (pullback.fst g g) := hfst.2
-  have _ : IsFinite g := V.prop.1
-  have _ : Etale g := V.prop.2
+  have _ : AlgebraicGeometry.IsFinite (pullback.fst g g) := hfst.1
+  have _ : AlgebraicGeometry.Etale (pullback.fst g g) := hfst.2
+  have _ : AlgebraicGeometry.IsFinite g := V.prop.1
+  have _ : AlgebraicGeometry.Etale g := V.prop.2
   let D : FiniteEtaleOver Y := MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤)
     (pullback.fst g g ≫ g) ⟨inferInstance, inferInstance⟩
   let p₁ : D ⟶ V := MorphismProperty.Over.homMk (P := finiteEtale) (Q := ⊤) (pullback.fst g g) rfl
@@ -113,32 +115,32 @@ private theorem mono_hom_of_mono_finiteEtaleToTerminal {Y : Scheme.{u}} (V : Fin
 
 /-- The inclusion of a clopen open subscheme is finite étale: it is an open immersion, and it is
 a closed immersion because its range is closed. -/
-private theorem finiteEtale_ι_of_isClosed {Y : Scheme.{u}} (U : Y.Opens)
+private theorem finiteEtale_ι_of_isClosed {Y : AlgebraicGeometry.Scheme.{u}} (U : Y.Opens)
     (hU : IsClosed (U : Set Y)) : finiteEtale U.ι := by
-  have _ : IsClosedImmersion U.ι :=
-    IsClosedImmersion.of_isPreimmersion U.ι (by simpa [Scheme.Opens.range_ι] using hU)
+  have _ : AlgebraicGeometry.IsClosedImmersion U.ι :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion U.ι (by simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using hU)
   exact ⟨inferInstance, inferInstance⟩
 
 /-- Conversely, a subobject of the terminal finite étale cover has clopen range: its structure
 morphism is a monomorphism, hence an open immersion by flatness and a closed immersion by
 finiteness. -/
-private theorem isClopen_range_of_mono_finiteEtaleToTerminal {Y : Scheme.{u}}
+private theorem isClopen_range_of_mono_finiteEtaleToTerminal {Y : AlgebraicGeometry.Scheme.{u}}
     (V : FiniteEtaleOver Y) (hV : Mono (finiteEtaleToTerminal V)) :
     IsClopen (Set.range V.hom) := by
   have hmono : Mono V.hom := mono_hom_of_mono_finiteEtaleToTerminal V hV
   have hprops := (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified).mp V.prop.2
-  have _ : Flat V.hom := hprops.1
-  have _ : LocallyOfFinitePresentation V.hom := hprops.2.2
-  have hopen : IsOpenImmersion V.hom := IsOpenImmersion.of_flat_of_mono V.hom
-  have hclosed : IsClosedImmersion V.hom :=
-    (IsClosedImmersion.iff_isFinite_and_mono V.hom).2 ⟨V.prop.1, hmono⟩
+  have _ : AlgebraicGeometry.Flat V.hom := hprops.1
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation V.hom := hprops.2.2
+  have hopen : AlgebraicGeometry.IsOpenImmersion V.hom := AlgebraicGeometry.IsOpenImmersion.of_flat_of_mono V.hom
+  have hclosed : AlgebraicGeometry.IsClosedImmersion V.hom :=
+    (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono V.hom).2 ⟨V.prop.1, hmono⟩
   exact ⟨hclosed.isClosedEmbedding.isClosed_range, hopen.isOpen_range⟩
 
 /-- Every clopen subset of `X` is the preimage of a clopen subset of `Y`. The clopen is a finite
 étale cover of `X` which is a subobject of the terminal cover; an essential preimage of it under
 the equivalence is a subobject of the terminal cover of `Y`, hence a clopen subset of `Y`, and
 base change computes its preimage. -/
-private theorem exists_isClosed_preimage_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem exists_isClosed_preimage_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : (finiteEtaleBaseChange f).IsEquivalence) (U : X.Opens) (hU : IsClosed (U : Set X)) :
     ∃ V : Y.Opens, IsClosed (V : Set Y) ∧ f ⁻¹ᵁ V = U := by
   let F := finiteEtaleBaseChange f
@@ -157,25 +159,25 @@ private theorem exists_isClosed_preimage_eq {X Y : Scheme.{u}} (f : X ⟶ Y)
   let V' : Y.Opens := ⟨Set.range V.hom, hrangeClopen.2⟩
   have hrangePull : Set.range (F.obj V).hom = f ⁻¹' Set.range V.hom := by
     change Set.range (pullback.snd V.hom f) = f ⁻¹' Set.range V.hom
-    simpa using Scheme.image_preimage_eq_of_isPullback (IsPullback.of_hasPullback V.hom f)
+    simpa using AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback (IsPullback.of_hasPullback V.hom f)
       (Set.univ : Set V.left)
   have hrangeU : Set.range (F.obj V).hom = (U : Set X) := by
     have he : e.hom.left ≫ W.hom = (F.obj V).hom := MorphismProperty.Over.w e.hom
     rw [← he]
-    exact (e.hom.left.surjective.range_comp W.hom).trans (Scheme.Opens.range_ι U)
+    exact (e.hom.left.surjective.range_comp W.hom).trans (AlgebraicGeometry.Scheme.Opens.range_ι U)
   have hset : f ⁻¹' (V' : Set Y) = (U : Set X) := by
     simpa [V'] using hrangePull.symm.trans hrangeU
   refine ⟨V', hrangeClopen.1, ?_⟩
   ext x
   change x ∈ (TopologicalSpace.Opens.map f.base).obj V' ↔ x ∈ U
-  rw [Scheme.Hom.mem_preimage]
+  rw [AlgebraicGeometry.Scheme.Hom.mem_preimage]
   simpa using (Set.ext_iff.mp hset x)
 
 /-- The image of `f` meets every nonempty clopen subset of `Y`. Otherwise the complementary
 clopen subset `W` is a finite étale cover of `Y` whose structure morphism is not an isomorphism,
 while its base change to `X` is all of `X`, hence an isomorphism; an equivalence reflects
 isomorphisms. -/
-private theorem exists_mem_of_isClosed_of_nonempty {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem exists_mem_of_isClosed_of_nonempty {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : (finiteEtaleBaseChange f).IsEquivalence) (U : Y.Opens)
     (hUclosed : IsClosed (U : Set Y)) (hUne : (U : Set Y).Nonempty) : ∃ x : X, f x ∈ U := by
   by_contra hmiss
@@ -195,11 +197,11 @@ private theorem exists_mem_of_isClosed_of_nonempty {X Y : Scheme.{u}} (f : X ⟶
     change IsIso (pullback.snd W.ι f)
     have hpreι : IsIso (f ⁻¹ᵁ W).ι := by
       rw [hpre]
-      have _ : IsIso ((⊤ : X.Opens).ι) := (Scheme.topIso X).isIso_hom
+      have _ : IsIso ((⊤ : X.Opens).ι) := (AlgebraicGeometry.Scheme.topIso X).isIso_hom
       infer_instance
-    have hc : IsIso ((isPullback_morphismRestrict f W).isoPullback.inv ≫ (f ⁻¹ᵁ W).ι) :=
+    have hc : IsIso ((AlgebraicGeometry.isPullback_morphismRestrict f W).isoPullback.inv ≫ (f ⁻¹ᵁ W).ι) :=
       inferInstance
-    rwa [IsPullback.isoPullback_inv_snd (isPullback_morphismRestrict f W)] at hc
+    rwa [IsPullback.isoPullback_inv_snd (AlgebraicGeometry.isPullback_morphismRestrict f W)] at hc
   have htarget : IsIso (F.obj (finiteEtaleTerminal Y)).hom := by
     change IsIso (pullback.snd (𝟙 Y) f)
     infer_instance
@@ -216,7 +218,7 @@ private theorem exists_mem_of_isClosed_of_nonempty {X Y : Scheme.{u}} (f : X ⟶
   have _ : IsIso W.ι := by change IsIso q.left; infer_instance
   obtain ⟨y, hy⟩ := hUne
   obtain ⟨w, hw⟩ := W.ι.surjective y
-  exact (Scheme.Opens.range_ι W ▸ ⟨w, hw⟩ : y ∈ (W : Set Y)) hy
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι W ▸ ⟨w, hw⟩ : y ∈ (W : Set Y)) hy
 
 /-! ### The topology of the space of connected components -/
 
@@ -231,7 +233,7 @@ private theorem connectedComponent_eq_iInter_isClopen_prespectral {X : Type u}
 
 /-- The same statement in the shape taken by Stacks 0900: every connected component is the
 intersection of the clopen subsets containing it. -/
-private theorem connectedComponent_eq_sInter_isClopen_scheme {X : Scheme.{u}} [CompactSpace X]
+private theorem connectedComponent_eq_sInter_isClopen_scheme {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (x : X) :
     connectedComponent x = ⋂₀ { U : Set X | IsClopen U ∧ connectedComponent x ⊆ U } := by
   rw [connectedComponent_eq_iInter_isClopen_prespectral]
@@ -269,7 +271,7 @@ The equivalence identifies the clopen subsets of `Y` with those of `X` by taking
 in a spectral space that lattice determines the connected components; both spaces of connected
 components are profinite, so a continuous bijection between them is a homeomorphism. -/
 @[stacks 0BQA "part (1)"]
-theorem isHomeomorph_connectedComponentsMap_of_finiteEtaleBaseChange {X Y : Scheme.{u}}
+theorem isHomeomorph_connectedComponentsMap_of_finiteEtaleBaseChange {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (hf : (finiteEtaleBaseChange f).IsEquivalence) :
     IsHomeomorph f.continuous.connectedComponentsMap := by
@@ -296,10 +298,10 @@ theorem isHomeomorph_connectedComponentsMap_of_finiteEtaleBaseChange {X Y : Sche
     obtain ⟨V, hVclosed, hpre⟩ :=
       exists_isClosed_preimage_eq f hf ⟨U, hUcl.isOpen⟩ hUcl.isClosed
     have hVcl : IsClopen (V : Set Y) := ⟨hVclosed, V.is_open'⟩
-    have hxV : f x ∈ (V : Set Y) := (Scheme.Hom.mem_preimage f).1 (hpre ▸ hxU)
+    have hxV : f x ∈ (V : Set Y) := (AlgebraicGeometry.Scheme.Hom.mem_preimage f).1 (hpre ▸ hxU)
     have hyV : f y ∈ (V : Set Y) :=
       hVcl.connectedComponent_subset hxV (hcomp ▸ mem_connectedComponent)
-    have hy : y ∈ f ⁻¹ᵁ V := (Scheme.Hom.mem_preimage f).2 hyV
+    have hy : y ∈ f ⁻¹ᵁ V := (AlgebraicGeometry.Scheme.Hom.mem_preimage f).2 hyV
     rw [hpre] at hy
     exact hy
   · intro c
@@ -344,7 +346,7 @@ connected components in bijection, and a space is connected exactly when its spa
 components is a single point. -/
 @[stacks 0BQA "part (2), the source is connected iff the target is",
   sga "4 XII 6.5" "(ii) b')⇒b'') π₀"]
-theorem connectedSpace_iff_of_finiteEtaleBaseChange {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem connectedSpace_iff_of_finiteEtaleBaseChange {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     (hf : (finiteEtaleBaseChange f).IsEquivalence) : ConnectedSpace X ↔ ConnectedSpace Y := by
   have e := Equiv.ofBijective _
@@ -358,7 +360,7 @@ theorem connectedSpace_iff_of_finiteEtaleBaseChange {X Y : Scheme.{u}} (f : X �
 finite étale covers is an equivalence: precomposition with an equivalence is an equivalence of
 functor categories, hence identifies the automorphism group of the fibre functor of `X` with that
 of its restriction along base change, which is the fibre functor of `Y`. -/
-def etaleFundamentalGroupMulEquivOfFiniteEtaleBaseChange {X Y : Scheme.{u}} (f : X ⟶ Y)
+def etaleFundamentalGroupMulEquivOfFiniteEtaleBaseChange {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [ConnectedSpace X] [ConnectedSpace Y] [(finiteEtaleBaseChange f).IsEquivalence]
     (x : GeometricPoint X) :
     EtaleFundamentalGroup X x ≃* EtaleFundamentalGroup Y (x.map f) :=
@@ -368,7 +370,7 @@ def etaleFundamentalGroupMulEquivOfFiniteEtaleBaseChange {X Y : Scheme.{u}} (f :
     (finiteEtaleFiberFunctor x)).trans (finiteEtaleFiberProjectionIso f x).conjAut
 
 /-- The group isomorphism is the canonical induced map on fundamental groups. -/
-theorem etaleFundamentalGroupMulEquivOfFiniteEtaleBaseChange_apply {X Y : Scheme.{u}}
+theorem etaleFundamentalGroupMulEquivOfFiniteEtaleBaseChange_apply {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) [ConnectedSpace X] [ConnectedSpace Y]
     [(finiteEtaleBaseChange f).IsEquivalence] (x : GeometricPoint X)
     (σ : EtaleFundamentalGroup X x) :
@@ -388,7 +390,7 @@ quasi-compact and quasi-separated, by
 identification of the underlying map says that the isomorphism intertwines the actions of the two
 fundamental groups on the geometric fibre of every finite étale cover of `Y`. -/
 @[stacks 0BQA "part (2)", sga "4 XII 6.5" "(ii) b')⇒b'') π₁", sga "1 V 6.10" "special case"]
-def fundamentalGroupContinuousMulEquivOfFiniteEtaleBaseChange {X Y : Scheme.{u}} (f : X ⟶ Y)
+def fundamentalGroupContinuousMulEquivOfFiniteEtaleBaseChange {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [ConnectedSpace X] [ConnectedSpace Y]
     (hf : (finiteEtaleBaseChange f).IsEquivalence) (x : GeometricPoint X) :
     { e : EtaleFundamentalGroup X x ≃ₜ* EtaleFundamentalGroup Y (x.map f) //
@@ -410,3 +412,4 @@ def fundamentalGroupContinuousMulEquivOfFiniteEtaleBaseChange {X Y : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

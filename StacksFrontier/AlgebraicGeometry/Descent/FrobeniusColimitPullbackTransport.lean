@@ -70,14 +70,16 @@ equivalence.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -89,7 +91,7 @@ functor.**
 This is `AlgebraicGeometry.frobeniusColimitPullbackTriangleIso`, which absorbs the equation
 `g ≫ f = 𝟙 Y` into the comparison, followed by
 `AlgebraicGeometry.frobeniusColimitPullbackId`. -/
-noncomputable def frobeniusColimitPullbackCompIsoId {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
+noncomputable def frobeniusColimitPullbackCompIsoId {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) (h : g ≫ f = 𝟙 Y) :
     _root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p f hX hY) ⋙
         _root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p g hY hX) ≅
@@ -103,7 +105,7 @@ This is the Frobenius-colimit analogue of `AlgebraicGeometry.Scheme.Modules.pull
 and it is what lets the two-generator square over a localisation `A_g` be compared with the
 restriction of the square over `A` to the basic open `D(g)`: the two corners are isomorphic
 schemes, not equal ones. -/
-noncomputable def frobeniusColimitPullbackEquivOfIso {X Y : Scheme.{u}} (e : X ≅ Y)
+noncomputable def frobeniusColimitPullbackEquivOfIso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
     _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf Y p hY) ≌
       _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX) :=
@@ -115,7 +117,7 @@ noncomputable def frobeniusColimitPullbackEquivOfIso {X Y : Scheme.{u}} (e : X �
 
 /-- **The transition functor along an isomorphism of schemes is an equivalence**, as an
 instance. -/
-instance isEquivalence_frobeniusColimitPullback_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+instance isEquivalence_frobeniusColimitPullback_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
     (_root_.SheafOfModules.pullback.{u}
       (frobeniusColimitStructureSheafHom p f hX hY)).IsEquivalence :=
@@ -131,9 +133,9 @@ be an open immersion. The proof is
 `AlgebraicGeometry.frobeniusColimitPullbackObjFreeOfIso` over `V` followed by Mathlib's
 `CategoryTheory.SheafOfModules.pullbackObjFreeIso`, which says that the transition of a free
 module is free — so no equivalence and no inverse functor are needed here. -/
-noncomputable def frobeniusColimitPullbackObjFreeOfFactor (X : Scheme.{u})
+noncomputable def frobeniusColimitPullbackObjFreeOfFactor (X : AlgebraicGeometry.Scheme.{u})
     (hX : IsInCharacteristic X p) (V : X.Opens) (hV : IsInCharacteristic V.toScheme p)
-    {Y : Scheme.{u}} (j : Y ⟶ X) (hY : IsInCharacteristic Y p)
+    {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) (hY : IsInCharacteristic Y p)
     (θ : Y ⟶ V.toScheme) (hθ : θ ≫ V.ι = j)
     (M : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) (I : Type u)
     (e : M.over V ≅ _root_.SheafOfModules.free I) :
@@ -151,8 +153,8 @@ the transition functor of `j`.**
 This is `AlgebraicGeometry.frobeniusColimitPullbackObjFreeOfFactor` at the canonical
 factorisation of an open immersion through its own image,
 `AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq`. -/
-noncomputable def frobeniusColimitPullbackObjFreeOfOpenImmersion (X : Scheme.{u})
-    (hX : IsInCharacteristic X p) {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j]
+noncomputable def frobeniusColimitPullbackObjFreeOfOpenImmersion (X : AlgebraicGeometry.Scheme.{u})
+    (hX : IsInCharacteristic X p) {Y : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (hY : IsInCharacteristic Y p)
     (M : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)) (I : Type u)
     (e : M.over j.opensRange ≅ _root_.SheafOfModules.free I) :
@@ -161,8 +163,8 @@ noncomputable def frobeniusColimitPullbackObjFreeOfOpenImmersion (X : Scheme.{u}
       _root_.SheafOfModules.free (R := frobeniusColimitRingSheaf Y p hY) I :=
   frobeniusColimitPullbackObjFreeOfFactor p X hX j.opensRange
     (isInCharacteristic_toScheme hX _) j hY
-    (IsOpenImmersion.isoOfRangeEq j j.opensRange.ι (by simp)).hom
-    (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) M I e
+    (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j j.opensRange.ι (by simp)).hom
+    (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) M I e
 
 /-! ### Separatedness in the transition-functor spelling -/
 
@@ -185,7 +187,7 @@ The passage is by conjugation with
 morphisms, then cancellation of the isomorphism — followed by faithfulness of
 `AlgebraicGeometry.frobeniusColimitModuleOpenEquiv`. No rewriting under a functor occurs, which
 is why no motive has to be built. -/
-theorem frobeniusColimitPullback_map_injective (X : Scheme.{u})
+theorem frobeniusColimitPullback_map_injective (X : AlgebraicGeometry.Scheme.{u})
     (hX : IsInCharacteristic X p) {ι : Type*} (V : ι → X.Opens) (hV : ⨆ i, V i = ⊤)
     {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)} (f₁ f₂ : M ⟶ N)
     (h : ∀ i, (_root_.SheafOfModules.pullback.{u} (frobeniusColimitStructureSheafHom p (V i).ι
@@ -208,9 +210,9 @@ The family the trivialising-cover argument for [Stacks, Tag 0EXD] actually prese
 it. Reflecting an equation across that isomorphism is where
 `AlgebraicGeometry.isEquivalence_frobeniusColimitPullback_of_isIso` is needed: the transition of
 `θ i` is faithful because it is an equivalence. -/
-theorem frobeniusColimitPullback_map_injective_of_factor (X : Scheme.{u})
+theorem frobeniusColimitPullback_map_injective_of_factor (X : AlgebraicGeometry.Scheme.{u})
     (hX : IsInCharacteristic X p) {ι : Type*} (V : ι → X.Opens) (hV : ⨆ i, V i = ⊤)
-    {Y : ι → Scheme.{u}} (j : ∀ i, Y i ⟶ X) (hY : ∀ i, IsInCharacteristic (Y i) p)
+    {Y : ι → AlgebraicGeometry.Scheme.{u}} (j : ∀ i, Y i ⟶ X) (hY : ∀ i, IsInCharacteristic (Y i) p)
     (θ : ∀ i, Y i ⟶ (V i).toScheme) [∀ i, IsIso (θ i)]
     (hθ : ∀ i, θ i ≫ (V i).ι = j i)
     {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)} (f₁ f₂ : M ⟶ N)
@@ -233,9 +235,9 @@ of open immersions whose images cover `X` are equal.**
 This is `AlgebraicGeometry.frobeniusColimitPullback_map_injective_of_factor` at the canonical
 factorisation of each open immersion through its own image, and it is the form in which the
 cover of `Spec A` by the spectra of the localisations `A_g` is given. -/
-theorem frobeniusColimitPullback_map_injective_of_openImmersion (X : Scheme.{u})
-    (hX : IsInCharacteristic X p) {ι : Type*} {Y : ι → Scheme.{u}} (j : ∀ i, Y i ⟶ X)
-    [∀ i, IsOpenImmersion (j i)] (hY : ∀ i, IsInCharacteristic (Y i) p)
+theorem frobeniusColimitPullback_map_injective_of_openImmersion (X : AlgebraicGeometry.Scheme.{u})
+    (hX : IsInCharacteristic X p) {ι : Type*} {Y : ι → AlgebraicGeometry.Scheme.{u}} (j : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (j i)] (hY : ∀ i, IsInCharacteristic (Y i) p)
     (hcov : ⨆ i, (j i).opensRange = ⊤)
     {M N : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX)} (f₁ f₂ : M ⟶ N)
     (h : ∀ i, (_root_.SheafOfModules.pullback.{u}
@@ -244,9 +246,10 @@ theorem frobeniusColimitPullback_map_injective_of_openImmersion (X : Scheme.{u})
         (frobeniusColimitStructureSheafHom p (j i) (hY i) hX)).map f₂) :
     f₁ = f₂ :=
   frobeniusColimitPullback_map_injective_of_factor p X hX (fun i => (j i).opensRange) hcov j hY
-    (fun i => (IsOpenImmersion.isoOfRangeEq (j i) (j i).opensRange.ι (by simp)).hom)
-    (fun i => IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) f₁ f₂ h
+    (fun i => (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (j i) (j i).opensRange.ι (by simp)).hom)
+    (fun i => AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _) f₁ f₂ h
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -6,11 +6,15 @@ public import StacksFrontier.CategoryTheory.Sites.Modules.LocallyBijective
 public import StacksFrontier.RingTheory.C1573Port.IsBaseChangeRingEquiv
 import StacksFrontier.Algebra.Category.ModuleCat.ExtendScalarsBaseRing
 
+namespace Stacks
 namespace AlgebraicGeometry.ModuleCat.ExtendScalars.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.ModuleCat.ExtendScalars.C1573
 namespace AlgebraicGeometry.Scheme.Modules.C1573
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 end AlgebraicGeometry.Scheme.Modules.C1573
 namespace AlgebraicGeometry.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.C1573
 
 /-!
@@ -39,14 +43,15 @@ affine open is an isomorphism, the affine opens forming a basis.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573
 /-- Induction on the elements of an extension of scalars: a property holding at the pure
 tensors and stable under sums holds everywhere. -/
 theorem ModuleCat.ExtendScalars.C1573.induction_on {R S : Type u} [CommRing R] [CommRing S]
@@ -74,15 +79,16 @@ theorem ModuleCat.ExtendScalars.C1573.bijective_of_isBaseChange {R S : CommRingC
     (ψ.hom : TensorProduct R S M →ₗ[S] N) fun m => (hξ m).symm
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-open _root_.AlgebraicGeometry.Scheme.Modules.C1573
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules.C1573
 /-- **A morphism of `𝒪_X`-modules which is bijective on the sections over every affine open is an
 isomorphism.**  The affine opens contained in an open `U` cover it, so the morphism is locally
 injective and locally surjective. -/
-theorem C1573.isIso_of_bijective_app_affineOpens {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
+theorem C1573.isIso_of_bijective_app_affineOpens {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N)
     (h : ∀ U : X.affineOpens, Function.Bijective (φ.app U.val)) : IsIso φ := by
   have hcov : ∀ (U : X.Opens) (S : Sieve U),
-      (∀ (W : X.Opens) (i : W ⟶ U), IsAffineOpen W → S i) →
+      (∀ (W : X.Opens) (i : W ⟶ U), AlgebraicGeometry.IsAffineOpen W → S i) →
         S ∈ Opens.grothendieckTopology X U := by
     intro U S hS x hx
     obtain ⟨W, hW, hxW, hWU⟩ :=
@@ -122,22 +128,22 @@ private theorem ModuleCat.C1573.bijective_of_bijective_iso_hom_comp {R : Type u}
 
 /-- Over an affine open `W`, the adjoint of `γ : F ⟶ f_*N` sends `1 ⊗ s` in the base change of
 the global sections of `F` to the restriction `γ(s)|_W`. -/
-private theorem C1573.affinePullbackSectionsBaseChangeIso_hom_comp_one_tmul {X T : Scheme.{u}}
-    [IsAffine T] (f : X ⟶ T) (F : T.Modules) [F.IsQuasicoherent] (N : X.Modules)
-    (γ : F ⟶ (Scheme.Modules.pushforward f).obj N) (W : X.affineOpens) (s : Γ(F, ⊤)) :
-    ((affinePullbackSectionsBaseChangeIso f F (isAffineOpen_top T) W.property
+private theorem C1573.affinePullbackSectionsBaseChangeIso_hom_comp_one_tmul {X T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] (f : X ⟶ T) (F : T.Modules) [F.IsQuasicoherent] (N : X.Modules)
+    (γ : F ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N) (W : X.affineOpens) (s : Γ(F, ⊤)) :
+    ((affinePullbackSectionsBaseChangeIso f F (AlgebraicGeometry.isAffineOpen_top T) W.property
         (le_top : W.val ≤ f ⁻¹ᵁ ⊤)).hom ≫ ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap
-          (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) W.val))
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) W.val))
       ((1 : Γ(X, W.val)) ⊗ₜ[Γ(T, ⊤), (f.appLE ⊤ W.val le_top).hom] s) =
       N.presheaf.map (homOfLE (le_top : W.val ≤ f ⁻¹ᵁ ⊤)).op (γ.app ⊤ s) := by
-  set ψ := ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ with hψ
-  have hγ : γ = (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app _ ≫
-      (Scheme.Modules.pushforward f).map ψ := by
-    have h := (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv_unit F N ψ
+  set ψ := ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ with hψ
+  have hγ : γ = (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app _ ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map ψ := by
+    have h := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv_unit F N ψ
     rwa [hψ, Equiv.apply_symm_apply] at h
   refine (ConcreteCategory.comp_apply _ _ _).trans ?_
   refine (congrArg (ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap ψ W.val))
-    (affinePullbackSectionsBaseChangeIso_one_tmul f F (isAffineOpen_top T) W.property
+    (affinePullbackSectionsBaseChangeIso_one_tmul f F (AlgebraicGeometry.isAffineOpen_top T) W.property
       (le_top : W.val ≤ f ⁻¹ᵁ ⊤) s)).trans ?_
   change ψ.app W.val _ = _
   rw [hγ]
@@ -145,16 +151,16 @@ private theorem C1573.affinePullbackSectionsBaseChangeIso_hom_comp_one_tmul {X T
 
 /-- The adjoint of `γ : M̃ ⟶ f_*N` is an isomorphism as soon as, over every affine open `W`, the
 adjoint section map precomposed with the base change isomorphism is bijective. -/
-private theorem C1573.isIso_homEquiv_symm_of_bijective_comp {X T : Scheme.{u}} [IsAffine T]
+private theorem C1573.isIso_homEquiv_symm_of_bijective_comp {X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (f : X ⟶ T) (M : ModuleCat.{u} Γ(T, ⊤)) (N : X.Modules)
     [((Stacks.Coherent.affineTilde T).obj M).IsQuasicoherent]
-    (γ : (Stacks.Coherent.affineTilde T).obj M ⟶ (Scheme.Modules.pushforward f).obj N)
+    (γ : (Stacks.Coherent.affineTilde T).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (h : ∀ W : X.affineOpens, Function.Bijective
       ((affinePullbackSectionsBaseChangeIso f ((Stacks.Coherent.affineTilde T).obj M)
-        (isAffineOpen_top T) W.property (le_top : W.val ≤ f ⁻¹ᵁ ⊤)).hom ≫
+        (AlgebraicGeometry.isAffineOpen_top T) W.property (le_top : W.val ≤ f ⁻¹ᵁ ⊤)).hom ≫
         ModuleCat.ofHom (Scheme.Modules.sectionsLinearMap
-          (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) W.val))) :
-    IsIso (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) :=
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) W.val))) :
+    IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) :=
   Scheme.Modules.C1573.isIso_of_bijective_app_affineOpens _ fun W =>
     ModuleCat.C1573.bijective_of_bijective_iso_hom_comp _ _ (h W)
 
@@ -163,9 +169,9 @@ is so on the base change of sections over every affine open.**  Let `f : X ⟶ T
 `M` a `Γ(T, ⊤)`-module and `γ : M̃ ⟶ f_*N`.  Suppose that for every affine open `W` of `X` some
 `Γ(X, W)`-linear map `Θ_W : Γ(X, W) ⊗ Γ(M̃, ⊤) ⟶ N(W)` sending `1 ⊗ s` to `γ(s)|_W` is bijective.
 Then the adjoint `f^*M̃ ⟶ N` of `γ` is an isomorphism. -/
-theorem C1573.isIso_homEquiv_symm_of_bijective_affineOpens {X T : Scheme.{u}} [IsAffine T]
+theorem C1573.isIso_homEquiv_symm_of_bijective_affineOpens {X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (f : X ⟶ T) (M : ModuleCat.{u} Γ(T, ⊤)) (N : X.Modules)
-    (γ : (Stacks.Coherent.affineTilde T).obj M ⟶ (Scheme.Modules.pushforward f).obj N)
+    (γ : (Stacks.Coherent.affineTilde T).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (Θ : ∀ W : X.affineOpens, (ModuleCat.extendScalars (f.appLE ⊤ W.val le_top).hom).obj
         (ModuleCat.of Γ(T, ⊤) Γ((Stacks.Coherent.affineTilde T).obj M, ⊤)) ⟶
       ModuleCat.of Γ(X, W.val) Γ(N, W.val))
@@ -173,7 +179,7 @@ theorem C1573.isIso_homEquiv_symm_of_bijective_affineOpens {X T : Scheme.{u}} [I
       Θ W ((1 : Γ(X, W.val)) ⊗ₜ[Γ(T, ⊤), (f.appLE ⊤ W.val le_top).hom] s) =
         N.presheaf.map (homOfLE (le_top : W.val ≤ f ⁻¹ᵁ ⊤)).op (γ.app ⊤ s))
     (hbij : ∀ W, Function.Bijective (Θ W)) :
-    IsIso (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) := by
+    IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) := by
   have := Stacks.Coherent.affineTilde_quasicoherent T M
   refine C1573.isIso_homEquiv_symm_of_bijective_comp f M N γ fun W => ?_
   convert hbij W using 3
@@ -186,9 +192,9 @@ restrictions to the affine opens are base changes.**  Let `f : X ⟶ T` with `T`
 `Γ(T, ⊤)`-module and `γ : M̃ ⟶ f_*N`.  Suppose that for every affine open `W` of `X` the map
 `Γ(M̃, ⊤) ⟶ N(W)`, `s ↦ γ(s)|_W`, exhibits `N(W)` as the base change of `Γ(M̃, ⊤)` along
 `f^♯ : Γ(T, ⊤) ⟶ Γ(X, W)`.  Then the adjoint `f^*M̃ ⟶ N` of `γ` is an isomorphism. -/
-theorem C1573.isIso_homEquiv_symm_of_isBaseChange {X T : Scheme.{u}} [IsAffine T]
+theorem C1573.isIso_homEquiv_symm_of_isBaseChange {X T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (f : X ⟶ T) (M : ModuleCat.{u} Γ(T, ⊤)) (N : X.Modules)
-    (γ : (Stacks.Coherent.affineTilde T).obj M ⟶ (Scheme.Modules.pushforward f).obj N)
+    (γ : (Stacks.Coherent.affineTilde T).obj M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     (h : ∀ W : X.affineOpens,
       letI := (f.appLE ⊤ W.val le_top).hom.toAlgebra
       letI : Module Γ(T, ⊤) (ModuleCat.of Γ(X, W.val) Γ(N, W.val)) :=
@@ -199,7 +205,7 @@ theorem C1573.isIso_homEquiv_symm_of_isBaseChange {X T : Scheme.{u}} [IsAffine T
           ModuleCat.of Γ(X, W.val) Γ(N, W.val),
         (∀ s, ξ s = N.presheaf.map (homOfLE (le_top : W.val ≤ f ⁻¹ᵁ ⊤)).op (γ.app ⊤ s)) ∧
         IsBaseChange Γ(X, W.val) ξ) :
-    IsIso (((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) := by
+    IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm γ) := by
   have := Stacks.Coherent.affineTilde_quasicoherent T M
   refine C1573.isIso_homEquiv_symm_of_bijective_comp f M N γ fun W => ?_
   refine ModuleCat.ExtendScalars.C1573.bijective_of_isBaseChange (f.appLE ⊤ W.val le_top) _ ?_
@@ -211,3 +217,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

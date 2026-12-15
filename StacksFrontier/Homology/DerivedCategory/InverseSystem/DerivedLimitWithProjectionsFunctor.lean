@@ -58,9 +58,10 @@ components alone produces `fun n ↦ G.obj (F.obj ⟨n⟩)` where the goal carri
 therefore given explicitly with `(f := …)` throughout.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe v₁ v₂ u₁ u₂
 
@@ -148,7 +149,7 @@ theorem IsDerivedLimitWithProjections.map
   obtain ⟨δ, hT⟩ := h
   refine ⟨(productOverIso G (F := F)).inv ≫ G.map δ ≫
     (G.commShiftIso (1 : ℤ)).hom.app K, ?_⟩
-  refine isomorphic_distinguished _ (G.map_distinguished _ hT) _
+  refine Pretriangulated.isomorphic_distinguished _ (G.map_distinguished _ hT) _
     (Triangle.isoMk _ _ (Iso.refl _)
       (productOverIso G (F := F)).symm (productOverIso G (F := F)).symm ?_ ?_ ?_)
   all_goals dsimp [Functor.mapTriangle]
@@ -205,7 +206,7 @@ theorem IsDerivedLimitWithProjections.map_of_exists_distinguished
     productOverIso_hom_comp_π G n
   obtain ⟨δ, hT⟩ := h
   obtain ⟨δ', hT'⟩ := hG _ hT
-  refine ⟨(productOverIso G).inv ≫ δ', isomorphic_distinguished _ hT' _
+  refine ⟨(productOverIso G).inv ≫ δ', Pretriangulated.isomorphic_distinguished _ hT' _
     (Triangle.isoMk _ _ (Iso.refl _) (productOverIso G).symm (productOverIso G).symm ?_ ?_ ?_)⟩
   all_goals dsimp
   · rw [Iso.comp_inv_eq, Category.id_comp, map_pi_lift_comp_productOverIso_hom]
@@ -221,3 +222,4 @@ end ExistsDistinguished
 end NoetherianAdicCompletion
 
 end
+end Stacks

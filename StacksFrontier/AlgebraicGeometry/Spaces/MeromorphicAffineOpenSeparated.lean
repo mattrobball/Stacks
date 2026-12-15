@@ -76,19 +76,21 @@ inside that statement, so a caller must reintroduce the same `letI`; with it in 
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Separatedness for the affine opens of a chart -/
 
 section Separated
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **A sheaf of types on the small étale site is separated for the affine opens of a chart.**
@@ -97,13 +99,13 @@ open of the scheme underlying `U` agree are equal. -/
 theorem eq_of_openChart_restriction_eq (G : (SmallEtale B S hS F)ᵒᵖ ⥤ Type v)
     (hG : Presieve.IsSheaf (SmallEtale.topology B S hS F) G) (U : SmallEtale B S hS F)
     {a b : G.obj (op U)}
-    (h : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (h : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       G.map (openChartInclusion B S hS F U O).op a =
         G.map (openChartInclusion B S hS F U O).op b) :
     a = b := by
   refine (hG _ (ofArrows_openChartInclusion_mem_topology B S hS F U
     (fun O : (chartScheme U).affineOpens ↦ (O : (chartScheme U).Opens))
-    (iSup_affineOpens_eq_top _))).isSeparatedFor.ext ?_
+    (AlgebraicGeometry.iSup_affineOpens_eq_top _))).isSeparatedFor.ext ?_
   intro V f hf
   obtain ⟨O, g, rfl⟩ := Sieve.ofArrows.exists hf
   simp only [op_comp, G.map_comp, types_comp_apply, h O.val O.property]
@@ -115,13 +117,13 @@ theorem eq_of_openChart_restriction_eq_commRingCat
     (G : (SmallEtale B S hS F)ᵒᵖ ⥤ CommRingCat.{v})
     (hG : Presheaf.IsSheaf (SmallEtale.topology B S hS F) G) (U : SmallEtale B S hS F)
     {a b : G.obj (op U)}
-    (h : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (h : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       (G.map (openChartInclusion B S hS F U O).op).hom a =
         (G.map (openChartInclusion B S hS F U O).op).hom b) :
     a = b := by
   refine hG.isSeparated U _ (ofArrows_openChartInclusion_mem_topology B S hS F U
     (fun O : (chartScheme U).affineOpens ↦ (O : (chartScheme U).Opens))
-    (iSup_affineOpens_eq_top _)) a b ?_
+    (AlgebraicGeometry.iSup_affineOpens_eq_top _)) a b ?_
   intro V f hf
   obtain ⟨O, g, rfl⟩ := Sieve.ofArrows.exists hf
   simp only [op_comp, G.map_comp, CommRingCat.comp_apply, h O.val O.property]
@@ -132,7 +134,7 @@ end Separated
 
 section Injective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Over an affine chart, regular functions inject into meromorphic functions.**  Under the two
 standing hypotheses of Stacks 0EN6, the ring `𝒦_X(U)` of meromorphic functions over an affine
@@ -141,7 +143,7 @@ localization map of a total ring of fractions is injective. -/
 theorem injective_toMeromorphicFunctionSheaf_app_of_isAffine
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U)) :
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     Function.Injective (((toMeromorphicFunctionSheaf B S hS X.obj X.property).hom.app
         (op U)).hom) := by
   let : Algebra ((structurePresheaf B S hS X.obj).obj (op U))
@@ -160,7 +162,7 @@ equal.**  This is `AlgebraicGeometry.Space.eq_of_openChart_restriction_eq_commRi
 sheaf of meromorphic functions. -/
 theorem eq_of_openChart_restriction_eq_meromorphic (U : SmallEtale B S hS X.obj)
     {a b : (meromorphicFunctionSheaf B S hS X.obj X.property).obj.obj (op U)}
-    (h : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (h : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.map
           (openChartInclusion B S hS X.obj U O).op).hom a =
         ((meromorphicFunctionSheaf B S hS X.obj X.property).obj.map
@@ -206,3 +208,4 @@ end Injective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

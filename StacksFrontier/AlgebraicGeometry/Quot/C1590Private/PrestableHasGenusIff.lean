@@ -51,19 +51,21 @@ on the rank loci, whose formation commutes with base change.
 * [Stacks Project, Tag 060X](https://stacks.math.columbia.edu/tag/060X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -80,7 +82,7 @@ theorem isFiniteLocallyFreeOfRank_representedAssociatedModule_iff (U : BigFppfOv
     ((SmallEtale.isFiniteLocallyFreeOfRank_associatedModule_iff (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B integerBase hZ).obj U) U.left.property M r).trans
       ((RingedSite.isFiniteLocallyFreeOfRank_iff_sheafOfModules
-        ((BigFppfOver.toScheme B integerBase hZ).obj U).zariskiRingedSite M r).trans
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B integerBase hZ).obj U)) M r).trans
         (Scheme.Modules.isFiniteLocallyFreeOfRank_iff M r).symm))
 
 section Chart
@@ -91,7 +93,7 @@ variable (X : CurveFamily B hZ) {U Z : BigFppfOver B integerBase hZ} {φ : U ⟶
 
 /-- The morphism of algebraic spaces of an étale morphism of schemes of the site is étale. -/
 theorem isEtale_schemeSpaceMap_of_etale {V W : BigFppfOver B integerBase hZ} (φ : V ⟶ W)
-    (hφ : Etale ((BigFppfOver.toScheme B integerBase hZ).map φ)) :
+    (hφ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ)) :
     Space.IsEtale B integerBase hZ (schemeSpaceMap φ).hom :=
   Space.isEtale_of_presheaf_etale B integerBase hZ
     ((Space.presheaf_yoneda_map_etale_iff B integerBase hZ φ).2 hφ)
@@ -116,7 +118,7 @@ theorem nonempty_firstDirectImage_curveFamilyOfIsPullback_iso :
     Nonempty ((curveFamilyOfIsPullback X φ p (schemeSpaceMap q) sq).firstDirectImage B hZ ≅
       (Space.representedAssociatedModule B integerBase hZ U
           (isAlgebraicSpace_yoneda B integerBase hZ U)).obj
-        (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map q)).rightDerived
+        (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B integerBase hZ).map q)).rightDerived
           1).obj
           (SheafOfModules.unit ((BigFppfOver.toScheme B integerBase hZ).obj Z).ringCatSheaf))) := by
   have := CurveFamily.isProper_toScheme_map_of_isPullback_schemeSpaceMap X sq
@@ -154,9 +156,9 @@ theorem isFiniteLocallyFreeOfRank_etaleModulePullback_iff (hX : IsPrestableCurve
       (curveFamilyOfIsPullbackHom X φ p (schemeSpaceMap q) sq) hX
   obtain ⟨e⟩ := nonempty_firstDirectImage_curveFamilyOfIsPullback_iso X sq
   -- the fibres of the chart, as fibres of the scheme morphism `T.map q`
-  have fibre : ∀ u : T.obj U, ∃ (K : Type u) (_ : Field K) (p' : Spec (.of K) ⟶ T.obj U)
-      (Y : Scheme.{u}) (a : Y ⟶ T.obj Z) (g : Y ⟶ Spec (.of K)) (_ : IsPullback a g (T.map q) p')
-      (pt : Spec (.of K)), p'.base pt = u ∧ topologicalKrullDim Y ≤ 1 ∧
+  have fibre : ∀ u : T.obj U, ∃ (K : Type u) (_ : Field K) (p' : AlgebraicGeometry.Spec (.of K) ⟶ T.obj U)
+      (Y : AlgebraicGeometry.Scheme.{u}) (a : Y ⟶ T.obj Z) (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (_ : IsPullback a g (T.map q) p')
+      (pt : AlgebraicGeometry.Spec (.of K)), p'.base pt = u ∧ topologicalKrullDim Y ≤ 1 ∧
         Function.Bijective g.appTop ∧ (genus g = r ↔ XU.HasGenusAt (XU.residueFieldPoint u) r) :=
     fun u => by
     obtain ⟨V, v, r₀, hV⟩ := exists_isPullback_yoneda_fieldValuedPoint B hZ XU
@@ -170,7 +172,7 @@ theorem isFiniteLocallyFreeOfRank_etaleModulePullback_iff (hX : IsPrestableCurve
   have hΓ : HasFieldGlobalFunctionsFibres (T.map q) := fun u => by
     obtain ⟨K, _, p', Y, a, g, hsq, pt, hpt, -, hb, -⟩ := fibre u
     exact ⟨K, inferInstance, p', Y, a, g, hsq, pt, hpt, hb⟩
-  set R1 := ((Scheme.Modules.pushforward (T.map q)).rightDerived 1).obj
+  set R1 := ((AlgebraicGeometry.Scheme.Modules.pushforward (T.map q)).rightDerived 1).obj
     (SheafOfModules.unit (T.obj Z).ringCatSheaf)
   have : (SheafOfModules.unit (T.obj Z).ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _
@@ -225,9 +227,9 @@ theorem hasGenus_iff_hasFibresOfGenus_of (h0E6F : HasEtaleLocalSchemeCharts B hZ
       RingedSite.IsFiniteLocallyFreeOfRank.of_iso _ _
         ((Space.modulePullbackIsoEtaleModulePullback B integerBase hZ _ (hφ' s)).app M).symm
         ((hchart s).2 (by rw [hpre s, hG]; exact Set.preimage_univ))
-    have hM : M.IsQuasicoherentOnSite := by
-      have : (Space.structureSheafModule B integerBase hZ X.total).IsQuasicoherentOnSite :=
-        SheafOfModules.isQuasicoherentOnSite_unit _
+    have hM : (SheafOfModules.IsQuasicoherentOnSite M) := by
+      have : (SheafOfModules.IsQuasicoherentOnSite (Space.structureSheafModule B integerBase hZ X.total)) :=
+        Root.SheafOfModules.isQuasicoherentOnSite_unit _
       exact Space.isQuasicoherentOnSite_rightDerived_modulePushforward' B integerBase hZ X.toBase
         X.finitePresentation.2.1 X.finitePresentation.2.2 _ 1
     have hlf : SheafOfModules.IsFiniteLocallyFreeOnSite M :=
@@ -256,3 +258,4 @@ theorem prestableHasGenusIff_of (h0E6F : HasEtaleLocalSchemeCharts B hZ) :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

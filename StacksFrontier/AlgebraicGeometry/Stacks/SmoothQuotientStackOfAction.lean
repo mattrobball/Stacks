@@ -55,16 +55,18 @@ claim. The atlas properties of Stacks 06FH on the model are
 * [Stacks Project, Tag 0DLS](https://stacks.math.columbia.edu/tag/0DLS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **The structure maps of an action groupoid inherit the properties of the group.** Let `P` be
 a property of morphisms of schemes which is étale local on the source and the target and stable
@@ -74,7 +76,7 @@ the target of the action groupoid of Stacks 0444.
 
 The source is the second projection of `G ×_B X`, the base change of `G ⟶ B` along `X ⟶ B`, and
 the target is the source precomposed with the inversion involution `(g, x) ↦ (g⁻¹, g · x)`. -/
-theorem holdsOnEveryEtaleChart_actionGroupoid (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_actionGroupoid (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P) [P.IsStableUnderBaseChange]
     (B : AlgebraicSpaces C S hS) (G X : Over B.obj) [GrpObj G] [ModObj G X]
     (hG : IsAlgebraicSpace C S hS G.left) (hX : IsAlgebraicSpace C S hS X.left)
@@ -105,15 +107,16 @@ theorem holdsOnEveryEtaleChart_actionGroupoid (P : MorphismProperty Scheme.{u})
     rwa [eq_of_heq hfg]
   have hobj : X.left = A.groupoid.objects.obj :=
     (congrArg (fun Z : AlgebraicSpaces C S hS => Z.obj) A.objects_eq).symm
-  have hars : pullback G.hom X.hom = A.groupoid.arrows.obj :=
+  have hars : Limits.pullback G.hom X.hom = A.groupoid.arrows.obj :=
     (congrArg (fun Z : AlgebraicSpaces C S hS => Z.obj) A.arrows_eq).symm
   exact ⟨transport _ _ hars hobj A.source_eq hsnd, transport _ _ hars hobj A.target_eq htgt⟩
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The quotient stack of a flat group action is smooth over the base, for any construction of
 the action groupoid.** Let `X ⟶ Y` be a smooth morphism of algebraic spaces over `S`, let `G` be
@@ -170,3 +173,4 @@ theorem isSmooth_quotientStackModelToBase
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

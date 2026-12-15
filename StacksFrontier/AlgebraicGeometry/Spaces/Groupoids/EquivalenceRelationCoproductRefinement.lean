@@ -86,7 +86,7 @@ the big fppf site over `S` presented by `CategoryTheory.Over.post`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GroupoidScheme
+open _root_.Stacks.AlgebraicGeometry.GroupoidScheme
 
 universe u v w t
 
@@ -128,7 +128,7 @@ structure CoproductRefinement (J : GrothendieckTopology C) (F : C ⥤ Over S)
   The reach maps are then jointly surjective, by
   `AlgebraicGeometry.jointlySurjective_of_isFiniteTypePoint`, because they are flat and locally
   of finite presentation and hence have open images. -/
-  reach_mem_range_of_isFiniteTypePoint : ∀ y : G.objects.left, IsFiniteTypePoint y →
+  reach_mem_range_of_isFiniteTypePoint : ∀ y : G.objects.left, AlgebraicGeometry.IsFiniteTypePoint y →
     ∃ i, y ∈ Set.range (restrictionReachMap G (sliceMap i)).left
   /-- An object of the site presenting the object scheme `U`. -/
   siteTarget : C
@@ -172,7 +172,7 @@ lemma siteSourceι_cover (i : ι) : D.siteSourceι i ≫ D.cover = D.siteReach i
 /-- The identification of `siteSource` with the source of the reach map of the coproduct: both
 are coproducts of the sources of the reach maps of the members. -/
 noncomputable def siteSourceIso :
-    F.obj D.siteSource ≅ pullback (sigmaOverDesc D.sliceMap) G.target :=
+    F.obj D.siteSource ≅ pullback (AlgebraicGeometry.sigmaOverDesc D.sliceMap) G.target :=
   D.siteSource_mapIsColimit.coconePointUniqueUpToIso
     (nonempty_isColimit_cofanMk_sigmaRestrictionReachι G D.sliceMap).some
 
@@ -187,14 +187,14 @@ lemma inj_siteSourceIso_hom (i : ι) :
 /-- The morphism of the site is the reach map of the coproduct under the two
 identifications. -/
 theorem cover_spec : F.map D.cover ≫ D.siteTargetIso.hom =
-    D.siteSourceIso.hom ≫ restrictionReachMap G (sigmaOverDesc D.sliceMap) := by
+    D.siteSourceIso.hom ≫ restrictionReachMap G (AlgebraicGeometry.sigmaOverDesc D.sliceMap) := by
   refine D.siteSource_mapIsColimit.hom_ext fun ⟨i⟩ => ?_
   have hL : ((D.sliceReachSourceIso i).inv ≫ F.map (D.siteSourceι i)) ≫
       F.map D.cover ≫ D.siteTargetIso.hom = restrictionReachMap G (D.sliceMap i) := by
     rw [Category.assoc, ← Category.assoc (F.map (D.siteSourceι i)), ← F.map_comp,
       D.siteSourceι_cover i, D.siteReach_spec i, Iso.inv_hom_id_assoc]
   have hR : ((D.sliceReachSourceIso i).inv ≫ F.map (D.siteSourceι i)) ≫
-      D.siteSourceIso.hom ≫ restrictionReachMap G (sigmaOverDesc D.sliceMap) =
+      D.siteSourceIso.hom ≫ restrictionReachMap G (AlgebraicGeometry.sigmaOverDesc D.sliceMap) =
       restrictionReachMap G (D.sliceMap i) := by
     rw [← Category.assoc, D.inj_siteSourceIso_hom i, sigmaRestrictionReachι_comp_reach]
   exact hL.trans hR.symm
@@ -202,7 +202,7 @@ theorem cover_spec : F.map D.cover ≫ D.siteTargetIso.hom =
 /-- The morphism of the site, read as a morphism of `S`-schemes, is the reach map of the
 coproduct conjugated by the two identifications. -/
 theorem map_cover_eq : F.map D.cover =
-    D.siteSourceIso.hom ≫ restrictionReachMap G (sigmaOverDesc D.sliceMap) ≫
+    D.siteSourceIso.hom ≫ restrictionReachMap G (AlgebraicGeometry.sigmaOverDesc D.sliceMap) ≫
       D.siteTargetIso.inv := by
   rw [← Category.assoc, ← D.cover_spec, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
@@ -210,7 +210,7 @@ theorem map_cover_eq : F.map D.cover =
 isomorphisms, and holds for the reach map of the coproduct holds for the covering morphism of
 the site. -/
 theorem map_cover_mem {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    (h : P (restrictionReachMap G (sigmaOverDesc D.sliceMap)).left) : P (F.map D.cover).left := by
+    (h : P (restrictionReachMap G (AlgebraicGeometry.sigmaOverDesc D.sliceMap)).left) : P (F.map D.cover).left := by
   have : IsIso D.siteSourceIso.hom.left :=
     inferInstanceAs (IsIso ((Over.forget S).map D.siteSourceIso.hom))
   have : IsIso D.siteTargetIso.inv.left :=
@@ -252,8 +252,8 @@ noncomputable def quasiFiniteRefinement
       LocallyOfFinitePresentation (F.map a).left → Surjective (F.map a).left →
       Sieve.generate (Presieve.singleton a) ∈ J B) :
     QuasiFiniteRefinement J F G where
-  objects := sigmaOver D.slice
-  projection := sigmaOverDesc D.sliceMap
+  objects := AlgebraicGeometry.sigmaOver D.slice
+  projection := AlgebraicGeometry.sigmaOverDesc D.sliceMap
   reach_flat := reach_sigmaOverDesc_flat G D.sliceMap D.reach_flat
   reach_locallyOfFinitePresentation :=
     reach_sigmaOverDesc_locallyOfFinitePresentation G D.sliceMap
@@ -280,12 +280,12 @@ and surjective as a morphism of schemes generates a covering sieve.
 This is the hypothesis `hJ` of
 `Stacks.Groupoids.GroupoidScheme.CoproductRefinement.quasiFiniteRefinement`, so that hypothesis
 is a property the topology of interest has, not an extra assumption on the refinement. -/
-theorem bigFppfOver_generate_singleton_mem_topology (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {A A' : BigFppfOver B S hS} (a : A ⟶ A')
+theorem bigFppfOver_generate_singleton_mem_topology (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {A A' : AlgebraicGeometry.BigFppfOver B S hS} (a : A ⟶ A')
     (hflat : Flat ((Over.post B.inclusion).map a).left)
     (hfp : LocallyOfFinitePresentation ((Over.post B.inclusion).map a).left)
     (hsurj : Surjective ((Over.post B.inclusion).map a).left) :
-    Sieve.generate (Presieve.singleton a) ∈ BigFppfOver.topology B S hS A' :=
+    Sieve.generate (Presieve.singleton a) ∈ AlgebraicGeometry.BigFppfOver.topology B S hS A' :=
   AlgebraicGeometry.Space.sieve_generate_singleton_mem_topology_over_of_flat B S hS a hsurj
     hflat hfp
 

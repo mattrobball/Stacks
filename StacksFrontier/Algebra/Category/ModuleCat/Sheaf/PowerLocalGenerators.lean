@@ -85,7 +85,7 @@ classically, so neither appears in a statement.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf AlgebraicGeometry
-  TopologicalSpace RingedSpaceModuleAdjunction
+  TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -103,23 +103,23 @@ an index type. This is `SheafOfModules.algebras` at the site of opens of a space
 reducible transparency. -/
 noncomputable abbrev freePowerAlgebras (Osharp : Sheaf (Opens.grothendieckTopology ↥X)
       CommRingCat.{u}) (I : Type u) :
-    _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+    TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
       (_root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) I) :=
-  _root_.SheafOfModules.algebras (Opens.grothendieckTopology ↥X)
-    (_root_.SheafOfModules.free (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) I)
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) I) :=
+  algebras (Opens.grothendieckTopology ↥X)
+    (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) I)
 
-variable {M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- An epimorphism out of a sheaf of modules isomorphic to a free one gives an epimorphism from a
 free sheaf of modules, with finite index type whenever the free sheaf is on a finite one. -/
 private theorem exists_epi_free_of_iso_epi {I K : Type u}
-    {T : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {T : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : T ≅ _root_.SheafOfModules.free
-      (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) K) (f : T ⟶ M) [Epi f]
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) K) (f : T ⟶ M) [Epi f]
     (hK : Finite I → Finite K) :
     ∃ (K : Type u) (g : _root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) K ⟶ M),
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) K ⟶ M),
       Epi g ∧ (Finite I → Finite K) :=
   ⟨K, e.inv ≫ f, inferInstance, hK⟩
 
@@ -131,22 +131,22 @@ free sheaf of modules on an arbitrary index type,
 `Stacks.SheafOfModules.symmetricPowerFreeIsoAnyIndex`. -/
 theorem exists_epi_free_symmetricPower (I : Type u)
     {p : _root_.SheafOfModules.free
-      (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) I ⟶ M} (hp : Epi p)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) I ⟶ M} (hp : Epi p)
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) M) (n : ℕ) :
     ∃ (K : Type u) (g : _root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) K ⟶ A.symmetricPower n),
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) K ⟶ A.symmetricPower n),
       Epi g ∧ (Finite I → Finite K) := by
   classical
   have := hp
-  have := _root_.SheafOfModules.SymPresentation.epi_symDesc_app
+  have := SymPresentation.epi_symDesc_app
     (freePowerAlgebras Osharp I).symmetricGenerator A.symmetricGenerator
     (freePowerAlgebras Osharp I).symmetric_isSymmetricAlgebra
     A.symmetric_isSymmetricAlgebra p n
   exact exists_epi_free_of_iso_epi (K := {d : I →₀ ℕ | d.degree = n})
     (symmetricPowerFreeIsoAnyIndex (Opens.grothendieckTopology ↥X) I n
       (freePowerAlgebras Osharp I))
-    ((_root_.SheafOfModules.SymPresentation.symDesc
+    ((SymPresentation.symDesc
       (freePowerAlgebras Osharp I).symmetricGenerator A.symmetricGenerator
       (freePowerAlgebras Osharp I).symmetric_isSymmetricAlgebra
       A.symmetric_isSymmetricAlgebra p).app (n : ℤ)) fun _ => inferInstance
@@ -157,23 +157,23 @@ exterior half of `Stacks.SheafOfModules.exists_epi_free_symmetricPower`; the lin
 Mathlib's exterior basis needs is supplied by well-ordering the index type. -/
 theorem exists_epi_free_exteriorPower (I : Type u)
     {p : _root_.SheafOfModules.free
-      (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) I ⟶ M} (hp : Epi p)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) I ⟶ M} (hp : Epi p)
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) M) (n : ℕ) :
     ∃ (K : Type u) (g : _root_.SheafOfModules.free
-        (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) K ⟶ A.exteriorPower n),
+        (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) K ⟶ A.exteriorPower n),
       Epi g ∧ (Finite I → Finite K) := by
   classical
   have := hp
   let _ : LinearOrder I := IsWellOrder.linearOrder WellOrderingRel
-  have := _root_.SheafOfModules.ExtPresentation.epi_extDesc_app
+  have := ExtPresentation.epi_extDesc_app
     (freePowerAlgebras Osharp I).exteriorGenerator A.exteriorGenerator
     (freePowerAlgebras Osharp I).exterior_isExteriorAlgebra
     A.exterior_isExteriorAlgebra p n
   exact exists_epi_free_of_iso_epi (K := Set.powersetCard I n)
     (exteriorPowerFreeIsoAnyIndex (Opens.grothendieckTopology ↥X) I n
       (freePowerAlgebras Osharp I))
-    ((_root_.SheafOfModules.ExtPresentation.extDesc
+    ((ExtPresentation.extDesc
       (freePowerAlgebras Osharp I).exteriorGenerator A.exteriorGenerator
       (freePowerAlgebras Osharp I).exterior_isExteriorAlgebra
       A.exterior_isExteriorAlgebra p).app (n : ℤ)) fun _ => inferInstance
@@ -181,7 +181,7 @@ theorem exists_epi_free_exteriorPower (I : Type u)
 /-- **Generating sections of `M` give generating sections of every symmetric power of `M`**,
 finitely many when the given ones are finitely many. -/
 theorem exists_generatingSections_symmetricPower (σ : M.GeneratingSections)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) M) (n : ℕ) :
     ∃ τ : (A.symmetricPower n).GeneratingSections, (Finite σ.I → Finite τ.I) := by
   obtain ⟨K, g, hg, hK⟩ := exists_epi_free_symmetricPower σ.I (p := σ.π) inferInstance A n
@@ -191,7 +191,7 @@ theorem exists_generatingSections_symmetricPower (σ : M.GeneratingSections)
 /-- **Generating sections of `M` give generating sections of every exterior power of `M`**,
 finitely many when the given ones are finitely many. -/
 theorem exists_generatingSections_exteriorPower (σ : M.GeneratingSections)
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) M) (n : ℕ) :
     ∃ τ : (A.exteriorPower n).GeneratingSections, (Finite σ.I → Finite τ.I) := by
   obtain ⟨K, g, hg, hK⟩ := exists_epi_free_exteriorPower σ.I (p := σ.π) inferInstance A n
@@ -223,7 +223,7 @@ noncomputable def generatingSectionsOfOpenSubspaceIso
       (U.sheafOfModulesEquivOverInverseUnit (structureSheafRing X)).symm)
 
 variable (F : _root_.SheafOfModules.{u} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **Generating sections of `F` over an open give generating sections of every symmetric power of
@@ -233,7 +233,7 @@ matters: one open serves every degree, with no further shrinking. -/
 theorem exists_generatingSections_symmetricPower_over
     (σ : (F.over U).GeneratingSections) (n : ℕ) :
     ∃ τ : ((A.symmetricPower n).over U).GeneratingSections, (Finite σ.I → Finite τ.I) := by
-  have hB := _root_.SheafOfModules.isSymmetricAlgebra_sectionwiseSymmetricAlgebra_val
+  have hB := isSymmetricAlgebra_sectionwiseSymmetricAlgebra_val
     (J := (Opens.grothendieckTopology X.carrier).over U) (Osharp := X.sheaf.over U) (F.over U)
   obtain ⟨τ, hτ⟩ := exists_generatingSections_symmetricPower
     (σ.map (openSubspaceEquiv U).functor
@@ -254,7 +254,7 @@ theorem exists_generatingSections_symmetricPower_over
 theorem exists_generatingSections_exteriorPower_over
     (σ : (F.over U).GeneratingSections) (n : ℕ) :
     ∃ τ : ((A.exteriorPower n).over U).GeneratingSections, (Finite σ.I → Finite τ.I) := by
-  have hB := _root_.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra_val
+  have hB := isExteriorAlgebra_sectionwiseExteriorAlgebra_val
     (J := (Opens.grothendieckTopology X.carrier).over U) (Osharp := X.sheaf.over U) (F.over U)
   obtain ⟨τ, hτ⟩ := exists_generatingSections_exteriorPower
     (σ.map (openSubspaceEquiv U).functor
@@ -277,7 +277,7 @@ end Over
 section Conclusions
 
 variable {X : RingedSpace.{u, u}} (F : _root_.SheafOfModules.{u} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- The local generators of `Symⁿ F` built from local generators of `F`: the same covering, with

@@ -83,7 +83,7 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 sheaf of rings underlying the algebra sheaf of the cone projection. -/
 abbrev conePushforwardRingSheaf :
     Sheaf (Opens.grothendieckTopology ↥(AlgebraicGeometry.Proj 𝒜)) RingCat.{u} :=
-  Stacks.RelativeSpec.AlgebraSheaf.ringSheaf (pushforwardAlgebra (pi 𝒜))
+  Stacks.RelativeSpec.AlgebraSheaf.ringSheaf (pushforwardAlgebra (ProjAndSpecTruncation.pi 𝒜))
 
 /-- **The degreewise inclusions as a morphism of presheaves of rings** from the ungraded
 realization of the algebra of nonnegative twists into `π_* 𝒪_L`. Over an open of `P` it is the

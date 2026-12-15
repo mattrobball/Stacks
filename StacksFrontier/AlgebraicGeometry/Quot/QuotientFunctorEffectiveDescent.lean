@@ -34,6 +34,7 @@ bijection of Stacks 08IU that the descent of quasi-coherent modules of Stacks 04
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -41,15 +42,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 open QuasiCoherentDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Inverse image of `𝒪`-modules preserves zero morphisms, being a left adjoint by the adjunction
 half of Stacks 03LU. -/
@@ -112,7 +114,7 @@ theorem transitionOn_hom_naturality {I : Type v} {X : AlgebraicSpaces B S hS}
     (a : ∀ i, F i ⟶ F' i)
     (ha : ∀ i j, (modulePullback B S hS (pairFst B S hS Y f i j)).map (a i) ≫ (φ' i j).hom =
       (φ i j).hom ≫ (modulePullback B S hS (pairSnd B S hS Y f i j)).map (a j))
-    {T : AlgebraicSpaces B S hS} (i j : I) (w : T ⟶ pair B S hS Y f i j)
+    {T : AlgebraicSpaces B S hS} (i j : I) (w : T ⟶ QuasiCoherentDescent.pair B S hS Y f i j)
     (wi : T ⟶ Y i) (wj : T ⟶ Y j) (hi : w ≫ pairFst B S hS Y f i j = wi)
     (hj : w ≫ pairSnd B S hS Y f i j = wj) :
     (modulePullback B S hS wi).map (a i) ≫
@@ -159,8 +161,8 @@ theorem transitionOn_cocycle_of_epi_of_cocycle {I : Type v} {X : AlgebraicSpaces
       (φ i j).hom ≫ (modulePullback B S hS (pairSnd B S hS Y f i j)).map (π j))
     (i j k : I) (T : AlgebraicSpaces B S hS)
     (vi : T ⟶ Y i) (vj : T ⟶ Y j) (vk : T ⟶ Y k)
-    (vij : T ⟶ pair B S hS Y f i j) (vjk : T ⟶ pair B S hS Y f j k)
-    (vik : T ⟶ pair B S hS Y f i k)
+    (vij : T ⟶ QuasiCoherentDescent.pair B S hS Y f i j) (vjk : T ⟶ QuasiCoherentDescent.pair B S hS Y f j k)
+    (vik : T ⟶ QuasiCoherentDescent.pair B S hS Y f i k)
     (hij₀ : vij ≫ pairFst B S hS Y f i j = vi) (hij₁ : vij ≫ pairSnd B S hS Y f i j = vj)
     (hjk₀ : vjk ≫ pairFst B S hS Y f j k = vj) (hjk₁ : vjk ≫ pairSnd B S hS Y f j k = vk)
     (hik₀ : vik ≫ pairFst B S hS Y f i k = vi) (hik₁ : vik ≫ pairSnd B S hS Y f i k = vk)
@@ -183,9 +185,9 @@ theorem transitionOn_cocycle_of_epi_of_cocycle {I : Type v} {X : AlgebraicSpaces
 /-- The descent datum of a family of quotients of the inverse images of a quasi-coherent module
 which agree on the pairwise fibre products.  The cocycle condition is the one of the canonical
 descent datum of the module, transported along the projections, which are epimorphisms. -/
-def quotientDescentDatum (M : Modules.{u, u} B S hS W.obj W.property) (hM : M.IsQuasicoherentOnSite)
+def quotientDescentDatum (M : Modules.{u, u} B S hS W.obj W.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (G : ∀ i, Modules.{u, u} B S hS (Z i).obj (Z i).property) (hG : ∀ i,
-        (G i).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite (G i)))
     (π : ∀ i, (modulePullback B S hS (p i)).obj M ⟶ G i) (hπ : ∀ i, Epi (π i))
     (τ : ∀ i j, (modulePullback B S hS (pairFst B S hS Z p i j)).obj (G i) ≅
       (modulePullback B S hS (pairSnd B S hS Z p i j)).obj (G j))
@@ -211,16 +213,16 @@ the other, read through the canonical comparison of the two inverse images of `M
 family of inverse images of an epimorphism `φ : M ⟶ N` onto a quasi-coherent module. -/
 @[sga "1 VIII 1.8" "partial"]
 theorem exists_epi_of_isFpqcCovering (hp : IsFpqcCovering B S hS fun i => (p i).hom)
-    (M : Modules.{u, u} B S hS W.obj W.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS W.obj W.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (G : ∀ i, Modules.{u, u} B S hS (Z i).obj (Z i).property) (hG : ∀ i,
-        (G i).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite (G i)))
     (π : ∀ i, (modulePullback B S hS (p i)).obj M ⟶ G i) (hπ : ∀ i, Epi (π i))
     (τ : ∀ i j, (modulePullback B S hS (pairFst B S hS Z p i j)).obj (G i) ≅
       (modulePullback B S hS (pairSnd B S hS Z p i j)).obj (G j))
     (hτ : ∀ i j, (modulePullback B S hS (pairFst B S hS Z p i j)).map (π i) ≫ (τ i j).hom =
       (pairComparison B S hS Z p M i j).hom ≫
         (modulePullback B S hS (pairSnd B S hS Z p i j)).map (π j)) :
-    ∃ (N : Modules.{u, u} B S hS W.obj W.property) (_ : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    ∃ (N : Modules.{u, u} B S hS W.obj W.property) (_ : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
       (e : ∀ i, (modulePullback B S hS (p i)).obj N ≅ G i),
       Epi φ ∧ ∀ i, (modulePullback B S hS (p i)).map φ ≫ (e i).hom = π i := by
   obtain ⟨N, hN, ⟨e⟩⟩ := forall_isEffective_of_isFpqcCovering B S hS Z p hp
@@ -248,3 +250,4 @@ end Effectivity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

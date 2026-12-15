@@ -33,11 +33,13 @@ exact sequence `0 → 𝔽(M₁) → 𝔽(M₂) → 𝔽(M₃) → 0` of complex
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.ShiftedHom
+open scoped _root_.CategoryTheory.ShiftedHom
 
 variable {C : Type*} [Category C] [Preadditive C] [HasShift C ℤ]
 
@@ -46,7 +48,7 @@ omit [Preadditive C] in
 theorem comp_comp_shift {W A B B' : C} {a c : ℤ} (x : ShiftedHom W A a) (b : ShiftedHom A B 1)
     (κ : B ⟶ B') (h : 1 + a = c) :
     ShiftedHom.comp x b h ≫ κ⟦c⟧' = ShiftedHom.comp x (b ≫ κ⟦(1 : ℤ)⟧') h := by
-  simp only [comp, Category.assoc, Functor.map_comp]
+  simp only [CategoryTheory.ShiftedHom.comp, Category.assoc, Functor.map_comp]
   congr 2
   exact ((shiftFunctorAdd' C 1 a c h).inv.naturality κ).symm
 
@@ -55,14 +57,14 @@ omit [Preadditive C] in
 theorem shift_comp_comp {W A A' B : C} {a c : ℤ} (x : ShiftedHom W A a) (κ : A ⟶ A')
     (b : ShiftedHom A' B 1) (h : 1 + a = c) :
     ShiftedHom.comp (x ≫ κ⟦a⟧') b h = ShiftedHom.comp x (κ ≫ b) h := by
-  simp only [comp, Category.assoc, Functor.map_comp]
+  simp only [CategoryTheory.ShiftedHom.comp, Category.assoc, Functor.map_comp]
 
 omit [Preadditive C] in
 /-- Precomposing a composite of shifted morphisms with a morphism. -/
 theorem comp_comp_assoc {V W A B : C} {a c : ℤ} (f : V ⟶ W) (x : ShiftedHom W A a)
     (b : ShiftedHom A B 1) (h : 1 + a = c) :
     f ≫ ShiftedHom.comp x b h = ShiftedHom.comp (f ≫ x) b h := by
-  simp only [comp, Category.assoc]
+  simp only [CategoryTheory.ShiftedHom.comp, Category.assoc]
 
 variable {𝒳 𝒴 𝒞 : Type*} [Category 𝒳] [Category 𝒴] [Category 𝒞] [Abelian 𝒳] [Abelian 𝒴]
   [HasDerivedCategory 𝒳] [HasDerivedCategory 𝒴] (G : 𝒳 ⥤ 𝒴) [G.Additive] [G.IsEquivalence]
@@ -178,3 +180,4 @@ theorem coefficientAddEquiv_comp_triangleOfSESδ [HasZeroMorphisms 𝒞] [𝔽.P
 end CategoryTheory.ShiftedHom
 
 end
+end Stacks

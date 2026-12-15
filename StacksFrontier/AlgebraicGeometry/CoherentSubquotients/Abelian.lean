@@ -49,55 +49,58 @@ quantifies over all extensions of `S.X₃` by `S.X₁` rather than over a choice
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The coherent modules on a scheme are a weak Serre subcategory of `X.Modules`.** This is
 `SheafOfModules.coherentModules_isWeakSerreClass` with the category of `X.Modules` pinned: the
 two categories are definitionally equal but carry different instance paths, so the transport is
 spelled out. -/
-theorem isWeakSerreClass_coherentModules (X : Scheme.{u}) :
-    @ObjectProperty.IsWeakSerreClass X.Modules _ _ (fun F => F.IsCoherent) :=
-  SheafOfModules.coherentModules_isWeakSerreClass (R := X.ringCatSheaf)
+theorem isWeakSerreClass_coherentModules (X : AlgebraicGeometry.Scheme.{u}) :
+    @CategoryTheory.ObjectProperty.IsWeakSerreClass X.Modules _ _ (fun F => (Root.SheafOfModules.IsCoherent F)) :=
+  Root.SheafOfModules.coherentModules_isWeakSerreClass (R := X.ringCatSheaf)
 
 /-- **[Stacks, Tag 01Y0].** The kernel of a map of coherent modules on a locally Noetherian
 scheme is coherent. -/
 @[stacks 01Y0 "kernel"]
-theorem isCoherent_kernel {X : Scheme.{u}} [IsLocallyNoetherian X] {F G : X.Modules}
-    [F.IsCoherent] [G.IsCoherent] (φ : F ⟶ G) : (kernel φ).IsCoherent :=
+theorem isCoherent_kernel {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {F G : X.Modules}
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (φ : F ⟶ G) : (Root.SheafOfModules.IsCoherent (kernel φ)) :=
   SheafOfModules.kernel_isCoherent φ
 
 /-- **[Stacks, Tag 01Y0].** The cokernel of a map of coherent modules on a locally Noetherian
 scheme is coherent. -/
 @[stacks 01Y0 "cokernel"]
-theorem isCoherent_cokernel {X : Scheme.{u}} [IsLocallyNoetherian X] {F G : X.Modules}
-    [F.IsCoherent] [G.IsCoherent] (φ : F ⟶ G) : (cokernel φ).IsCoherent :=
+theorem isCoherent_cokernel {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] {F G : X.Modules}
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] (φ : F ⟶ G) : (Root.SheafOfModules.IsCoherent (cokernel φ)) :=
   SheafOfModules.cokernel_isCoherent φ
 
 /-- **[Stacks, Tag 01Y0].** An extension of coherent modules on a locally Noetherian scheme is
 coherent: the middle term of a short exact sequence of `𝒪_X`-modules whose outer terms are
 coherent is coherent. -/
 @[stacks 01Y0 "extensions"]
-theorem isCoherent_X₂_of_shortExact {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem isCoherent_X₂_of_shortExact {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (h₁ : S.X₁.IsCoherent) (h₃ : S.X₃.IsCoherent) : S.X₂.IsCoherent :=
+    (h₁ : (Root.SheafOfModules.IsCoherent S.X₁)) (h₃ : (Root.SheafOfModules.IsCoherent S.X₃)) : (Root.SheafOfModules.IsCoherent S.X₂) :=
   let := isWeakSerreClass_coherentModules X
-  ObjectProperty.prop_X₂_of_shortExact (P := fun F : X.Modules => F.IsCoherent) hS h₁ h₃
+  ObjectProperty.prop_X₂_of_shortExact (P := fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) hS h₁ h₃
 
 /-- **[Stacks, Tag 01Y0].** The category of coherent `𝒪_X`-modules on a locally Noetherian
 scheme is abelian. The abelian structure is the one a weak Serre subcategory of an abelian
 category carries, by [Stacks, Tag 0754]. -/
 @[stacks 01Y0 "abelian category"]
-theorem nonempty_abelian_coherentModules (X : Scheme.{u}) [IsLocallyNoetherian X] :
-    Nonempty (Abelian (ObjectProperty.FullSubcategory (fun F : X.Modules => F.IsCoherent))) :=
+theorem nonempty_abelian_coherentModules (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
+    Nonempty (Abelian (ObjectProperty.FullSubcategory (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)))) :=
   let := isWeakSerreClass_coherentModules X
-  ObjectProperty.abelian_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.abelian_of_isWeakSerreClass _
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -57,13 +57,15 @@ cone on the nose.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descent along the presentation of `Spec R` -/
 
@@ -76,7 +78,7 @@ theorem exists_isFinitePresentation_pullback_specAdjoinFinsetDiagram (R : Type u
     (F : (specAdjoinFinsetCone R).pt.Modules) [F.IsFinitePresentation] :
     ∃ (i : (Finset R)ᵒᵖ) (G : ((specAdjoinFinsetDiagram R).obj i).Modules),
       G.IsFinitePresentation ∧
-        Nonempty (F ≅ (Scheme.Modules.pullback ((specAdjoinFinsetCone R).π.app i)).obj G) :=
+        Nonempty (F ≅ (AlgebraicGeometry.Scheme.Modules.pullback ((specAdjoinFinsetCone R).π.app i)).obj G) :=
   Stacks.AlgebraicGeometry.ModuleLimits.exists_isFinitePresentation_pullback_iso_of_qcqs
     (specAdjoinFinsetDiagram R) (specAdjoinFinsetCone R) (isLimit_specAdjoinFinsetCone R) F
 
@@ -95,7 +97,7 @@ theorem exists_finitePresentation_baseChange_specAdjoinFinsetDiagram (R : Type u
 
 /-! ### Descent along the presentation of an arbitrary affine scheme -/
 
-variable (S : Scheme.{u}) [IsAffine S]
+variable (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
 
 /-- **The Noetherian presentation of an affine scheme, with vertex `S`.** The cone of
 `AlgebraicGeometry.specAdjoinFinsetCone` at `Γ(S, ⊤)`, extended along
@@ -121,9 +123,9 @@ pullback is the given one.
 This is Tag 01ZR (1) at `AlgebraicGeometry.affineStageCone`; the stage data is the one recorded
 by `AlgebraicGeometry.exists_limitNoetherianSituation_of_isAffine`. -/
 theorem exists_isFinitePresentation_pullback_of_isAffine (F : S.Modules) [F.IsFinitePresentation] :
-    ∃ (T : Scheme.{u}) (q : S ⟶ T) (G : T.Modules),
-      IsAffine T ∧ IsNoetherian T ∧ LocallyOfFiniteType (terminal.from T) ∧
-        G.IsFinitePresentation ∧ Nonempty (F ≅ (Scheme.Modules.pullback q).obj G) := by
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (q : S ⟶ T) (G : T.Modules),
+      AlgebraicGeometry.IsAffine T ∧ AlgebraicGeometry.IsNoetherian T ∧ AlgebraicGeometry.LocallyOfFiniteType (terminal.from T) ∧
+        G.IsFinitePresentation ∧ Nonempty (F ≅ (AlgebraicGeometry.Scheme.Modules.pullback q).obj G) := by
   have : (show (affineStageCone S).pt.Modules from F).IsFinitePresentation :=
     inferInstanceAs F.IsFinitePresentation
   obtain ⟨i, G, hG, hiso⟩ :=
@@ -142,8 +144,8 @@ is the given one.
 This is Tag 01ZM (1) at `AlgebraicGeometry.affineStageCone`. -/
 theorem exists_finitePresentation_baseChange_of_isAffine (X : Over S)
     (hX : FinitePresentation X.hom) :
-    ∃ (T : Scheme.{u}) (q : S ⟶ T) (XT : Over T),
-      IsAffine T ∧ IsNoetherian T ∧ LocallyOfFiniteType (terminal.from T) ∧
+    ∃ (T : AlgebraicGeometry.Scheme.{u}) (q : S ⟶ T) (XT : Over T),
+      AlgebraicGeometry.IsAffine T ∧ AlgebraicGeometry.IsNoetherian T ∧ AlgebraicGeometry.LocallyOfFiniteType (terminal.from T) ∧
         FinitePresentation XT.hom ∧ Nonempty (X ≅ (Over.pullback q).obj XT) := by
   obtain ⟨i, Xᵢ, hXᵢ, hiso⟩ :=
     LimitDescent.exists_model_of_finitePresentation_of_essentiallySmall
@@ -155,3 +157,4 @@ theorem exists_finitePresentation_baseChange_of_isAffine (X : Over S)
 end AlgebraicGeometry
 
 end
+end Stacks

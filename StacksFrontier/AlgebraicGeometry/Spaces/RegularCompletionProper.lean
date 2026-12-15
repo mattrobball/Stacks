@@ -64,19 +64,21 @@ whose map on points is closed because it is an isomorphism.
 * [Stacks Project, Tag 0BHQ](https://stacks.math.columbia.edu/tag/0BHQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local ring at a generalization of a regular point is regular.** If `y ⤳ x` and the
 local ring of a scheme at `x` is a regular local ring, then so is its local ring at `y`: the
 latter is a localization of the former at a prime, and all localizations of a regular local
 ring at primes are regular. -/
-theorem isRegularLocalRing_stalk_of_specializes {X : Scheme.{u}} {x y : X} (h : y ⤳ x)
+theorem isRegularLocalRing_stalk_of_specializes {X : AlgebraicGeometry.Scheme.{u}} {x y : X} (h : y ⤳ x)
     (hx : IsRegularLocalRing (X.presheaf.stalk x)) :
     IsRegularLocalRing (X.presheaf.stalk y) := by
   let : Algebra (X.presheaf.stalk x) (X.presheaf.stalk y) :=
@@ -94,7 +96,7 @@ attribute [local instance] pointTopology
 
 /-! ### Regularity at the generalizations of a point -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Regularity propagates to generalizations.** If a decent algebraic space is regular at a
 point `x` and `x' ⤳ x`, then it is regular at `x'`. The specialization lifts to an étale
@@ -123,15 +125,15 @@ its étale scheme charts, and for a locally Noetherian scheme that property is r
 all of its local rings. -/
 theorem hasEtaleLocalProperty_isRegular_iff_forall_isRegularAt
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
-    (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :
-    HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} ↦ IsRegular T) ↔
+    (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T)) :
+    HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} ↦ IsRegular T) ↔
       ∀ x : points B S hS F, IsRegularAt B S hS F x := by
   constructor
   · intro h x U a haE p hp
     have hU : IsRegular ((BigFppfOver.toScheme B S hS).obj U) :=
       (exists_atlas_iff_forall_etale B S hS F
-        (fun T : Scheme.{u} ↦ IsRegular T) hF).mp h U a haE
-    have hstalk : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) ∧
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ IsRegular T) hF).mp h U a haE
+    have hstalk : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) ∧
         ∀ z : (BigFppfOver.toScheme B S hS).obj U,
           IsRegularLocalRing (((BigFppfOver.toScheme B S hS).obj U).presheaf.stalk z) :=
       ((isRegular_tfae ((BigFppfOver.toScheme B S hS).obj U)).out 1 2).mp hU
@@ -148,13 +150,14 @@ end Space
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on a big fppf site over a scheme (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_RegularCompletionProper
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -162,9 +165,9 @@ local instance (priority := high) hasPullback_presheaf_RegularCompletionProper
 /-! ### The closed fibre of the completed base change -/
 
 variable (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-variable (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-variable (hAc : B.Contains (Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
-variable {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+variable (hAc : B.Contains (AlgebraicGeometry.Spec (.of (AdicCompletion (IsLocalRing.maximalIdeal A) A))))
+variable {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 variable (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
 
 omit [IsNoetherianRing A] in
@@ -172,13 +175,13 @@ omit [IsNoetherianRing A] in
 is the base change of `X ⟶ Spec A` along `Spec A^ ⟶ Spec A`, up to the pullback symmetry,
 whose map on points is a closed map because it is an isomorphism. -/
 theorem isClosedMorphism_completionSpace_snd_of_isProper
-    (hproper : IsProper B (Spec (.of A)) hA f) :
-    IsClosedMorphism B (Spec (.of A)) hA
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    IsClosedMorphism B (AlgebraicGeometry.Spec (.of A)) hA
       (pullback.snd f (completionBaseMap A B hA hAc)) := by
   have hbase := hproper.2.2 (yoneda.obj (completionBase A B hA hAc))
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hA (completionBase A B hA hAc))
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (completionBase A B hA hAc))
     (completionBaseMap A B hA hAc)
-  have hcomp := IsClosedMap.comp hbase (isClosedMap_pointsMap_of_isIso B (Spec (.of A)) hA
+  have hcomp := IsClosedMap.comp hbase (isClosedMap_pointsMap_of_isIso B (AlgebraicGeometry.Spec (.of A)) hA
     (pullbackSymmetry f (completionBaseMap A B hA hAc)).hom)
   rwa [← pointsMap_comp, pullbackSymmetry_hom_comp_fst] at hcomp
 
@@ -187,18 +190,18 @@ fibre.** Properness makes the image in `|Spec A^|` of the closure of a point `y`
 every point of `|Spec A^|` specializes to the closed point, so that closure contains a point
 lying over the closed point of `Spec A^`. -/
 theorem exists_specializes_mem_closedFibre_of_isProper
-    (hproper : IsProper B (Spec (.of A)) hA f)
-    (y : points B (Spec (.of A)) hA (completionSpace A B hA hAc f)) :
-    ∃ y₀ : points B (Spec (.of A)) hA (completionSpace A B hA hAc f), y ⤳ y₀ ∧
-      pointsToScheme B (Spec (.of A)) hA (completionBase A B hA hAc)
-          (pointsMap B (Spec (.of A)) hA (completionSpace A B hA hAc f)
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (y : points B (AlgebraicGeometry.Spec (.of A)) hA (completionSpace A B hA hAc f)) :
+    ∃ y₀ : points B (AlgebraicGeometry.Spec (.of A)) hA (completionSpace A B hA hAc f), y ⤳ y₀ ∧
+      pointsToScheme B (AlgebraicGeometry.Spec (.of A)) hA (completionBase A B hA hAc)
+          (pointsMap B (AlgebraicGeometry.Spec (.of A)) hA (completionSpace A B hA hAc f)
             (pullback.snd f (completionBaseMap A B hA hAc)) y₀) =
         (⟨IsLocalRing.maximalIdeal (AdicCompletion (IsLocalRing.maximalIdeal A) A),
           inferInstance⟩ :
           PrimeSpectrum (AdicCompletion (IsLocalRing.maximalIdeal A) A)) := by
-  set φ := pointsMap B (Spec (.of A)) hA (completionSpace A B hA hAc f)
+  set φ := pointsMap B (AlgebraicGeometry.Spec (.of A)) hA (completionSpace A B hA hAc f)
     (pullback.snd f (completionBaseMap A B hA hAc))
-  set e := schemePointsHomeomorph B (Spec (.of A)) hA (completionBase A B hA hAc)
+  set e := schemePointsHomeomorph B (AlgebraicGeometry.Spec (.of A)) hA (completionBase A B hA hAc)
   set c : PrimeSpectrum (AdicCompletion (IsLocalRing.maximalIdeal A) A) :=
     ⟨IsLocalRing.maximalIdeal (AdicCompletion (IsLocalRing.maximalIdeal A) A), inferInstance⟩
   have hspec : φ y ⤳ e.symm c := by
@@ -218,23 +221,23 @@ algebraic space proper over `Spec A`. Then `X` is regular if and only if its bas
 `Y = X ×_{Spec A} Spec A^` to the `𝔪`-adic completion of `A` is regular. -/
 @[stacks 0BHQ "part (3)"]
 theorem hasEtaleLocalProperty_isRegular_completionSpace_iff_of_isProper
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
-    (hXdec : IsDecentSpace B (Spec (.of A)) hA X)
-    (hproper : IsProper B (Spec (.of A)) hA f) :
-    HasEtaleLocalProperty B (Spec (.of A)) hA X (fun T : Scheme.{u} ↦ IsRegular T) ↔
-      HasEtaleLocalProperty B (Spec (.of A)) hA (completionSpace A B hA hAc f)
-        (fun T : Scheme.{u} ↦ IsRegular T) := by
-  have hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f := hproper.2.1.1
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hXdec : IsDecentSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hproper : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA X (fun T : AlgebraicGeometry.Scheme.{u} ↦ IsRegular T) ↔
+      HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA (completionSpace A B hA hAc f)
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ IsRegular T) := by
+  have hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f := hproper.2.1.1
   have hNX := hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType_base
     A B hA f hX hf
   have hNY := hasEtaleLocalProperty_isLocallyNoetherian_completionSpace A B hA hAc f hX hf
-  rw [hasEtaleLocalProperty_isRegular_iff_forall_isRegularAt B (Spec (.of A)) hA hX hNX,
-    hasEtaleLocalProperty_isRegular_iff_forall_isRegularAt B (Spec (.of A)) hA
+  rw [hasEtaleLocalProperty_isRegular_iff_forall_isRegularAt B (AlgebraicGeometry.Spec (.of A)) hA hX hNX,
+    hasEtaleLocalProperty_isRegular_iff_forall_isRegularAt B (AlgebraicGeometry.Spec (.of A)) hA
       (isAlgebraicSpace_completionSpace A B hA hAc f hX) hNY]
   refine ⟨fun h y ↦ ?_, fun h x ↦ ?_⟩
   · obtain ⟨y₀, hspec, hy₀⟩ :=
       exists_specializes_mem_closedFibre_of_isProper A B hA hAc f hproper y
-    exact isRegularAt_of_specializes B (Spec (.of A)) hA
+    exact isRegularAt_of_specializes B (AlgebraicGeometry.Spec (.of A)) hA
       (isAlgebraicSpace_completionSpace A B hA hAc f hX)
       (isDecentSpace_completionSpace A B hA hAc f hX hXdec) hspec
       ((isRegularAt_completionSpace_iff_of_mem_closedFibre A B hA hAc f hX hf y₀ hy₀).mpr
@@ -245,3 +248,4 @@ theorem hasEtaleLocalProperty_isRegular_completionSpace_iff_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

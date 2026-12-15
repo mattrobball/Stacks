@@ -30,25 +30,28 @@ then compared with it argument by argument, never as a composite with other spel
 would unfold the composition of a concrete Grothendieck construction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Two composites of identifications of objects with the same ends are equal. -/
-theorem eqToHom_comp_eqToHom_comp_eqToHom_eq_comp {C : Type*} [Category C] {X Y Z W Y' : C}
+theorem eqToHom_comp_eqToHom_comp_eqToHom_eq_comp {C : Type*} [CategoryTheory.Category C] {X Y Z W Y' : C}
     (p : X = Y) (q : Y = Z) (r : Z = W) (s : X = Y') (t : Y' = W) :
-    eqToHom p ≫ eqToHom q ≫ eqToHom r = eqToHom s ≫ eqToHom t := by
+    CategoryTheory.eqToHom p ≫ CategoryTheory.eqToHom q ≫ CategoryTheory.eqToHom r = CategoryTheory.eqToHom s ≫ CategoryTheory.eqToHom t := by
   subst p q r t
   simp
 
 end CategoryTheory
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatTrans
 
 /-- **A natural transformation along a faithful functor**: if the components of `θ : A ⋙ I ⟶ B ⋙ I`
 are the images under the faithful functor `I` of morphisms `φ c : A c ⟶ B c`, then the `φ c` are
 natural. -/
-def liftOfFaithful {C D E : Type*} [Category C] [Category D] [Category E] {A B : C ⥤ D}
+def liftOfFaithful {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E] {A B : C ⥤ D}
     (I : D ⥤ E) [hI : I.Faithful] (θ : A ⋙ I ⟶ B ⋙ I) (φ : ∀ c, A.obj c ⟶ B.obj c)
     (hφ : ∀ c, I.map (φ c) = θ.app c) : A ⟶ B where
   app := φ
@@ -57,13 +60,13 @@ def liftOfFaithful {C D E : Type*} [Category C] [Category D] [Category E] {A B :
     exact θ.naturality u)
 
 /-- The component of `liftOfFaithful` at `c` is `φ c`. -/
-theorem liftOfFaithful_app {C D E : Type*} [Category C] [Category D] [Category E] {A B : C ⥤ D}
+theorem liftOfFaithful_app {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E] {A B : C ⥤ D}
     (I : D ⥤ E) [hI : I.Faithful] (θ : A ⋙ I ⟶ B ⋙ I) (φ : ∀ c, A.obj c ⟶ B.obj c)
     (hφ : ∀ c, I.map (φ c) = θ.app c) (c : C) : (liftOfFaithful (hI := hI) I θ φ hφ).app c = φ c :=
   rfl
 
 /-- The image under `I` of a component of `liftOfFaithful` is the component of `θ`. -/
-theorem map_liftOfFaithful_app {C D E : Type*} [Category C] [Category D] [Category E]
+theorem map_liftOfFaithful_app {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E]
     {A B : C ⥤ D} (I : D ⥤ E) [hI : I.Faithful] (θ : A ⋙ I ⟶ B ⋙ I) (φ : ∀ c, A.obj c ⟶ B.obj c)
     (hφ : ∀ c, I.map (φ c) = θ.app c) (c : C) :
     I.map ((liftOfFaithful (hI := hI) I θ φ hφ).app c) = θ.app c :=
@@ -71,26 +74,27 @@ theorem map_liftOfFaithful_app {C D E : Type*} [Category C] [Category D] [Catego
 
 /-- The image under a functor of a component of a transported natural transformation is the
 image of the component, up to the identifications of the objects. -/
-theorem map_transportOfEq_app {C D E : Type*} [Category C] [Category D] [Category E]
+theorem map_transportOfEq_app {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E]
     {K K' L L' : C ⥤ D} (h : K = L) (h' : K' = L') (θ : K ⟶ K') (P : D ⥤ E) (X : C) :
     P.map ((transportOfEq h h' θ).app X) =
-      eqToHom (congrArg P.obj (Functor.congr_obj h X).symm) ≫ P.map (θ.app X) ≫
-        eqToHom (congrArg P.obj (Functor.congr_obj h' X)) := by
+      CategoryTheory.eqToHom (congrArg P.obj (CategoryTheory.Functor.congr_obj h X).symm) ≫ P.map (θ.app X) ≫
+        CategoryTheory.eqToHom (congrArg P.obj (CategoryTheory.Functor.congr_obj h' X)) := by
   subst h h'
   simp [transportOfEq]
 
 end CategoryTheory.NatTrans
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
-open Opposite Bicategory
+open Opposite _root_.CategoryTheory.Bicategory
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄
 
 section Square
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒟 : Type u₃} [Category.{v₃} 𝒟]
-  {F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂}} {G : 𝒟 ⥤ 𝒮}
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒟 : Type u₃} [CategoryTheory.Category.{v₃} 𝒟]
+  {F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) CategoryTheory.Cat.{v₂, u₂}} {G : 𝒟 ⥤ 𝒮}
 
 /-- **The naturality square of fibre morphisms into inverse images**: for a morphism `m : P ⟶ Q` of
 `∫ᶜ (F ∘ G)`, an object `Y = (X, L)` of `∫ᶜ F`, morphisms `s_P, s_Q` to `X` with
@@ -109,16 +113,16 @@ end Square
 
 section LiftConst
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒟 : Type u₃} [Category.{v₃} 𝒟]
-  {F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat.{v₂, u₂}} {G : 𝒟 ⥤ 𝒮}
-  {J : Type u₄} [Category.{v₄} J] (𝒢 : J ⥤ ∫ᶜ (G.op.toPseudofunctor.comp F)) (Y : ∫ᶜ F)
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒟 : Type u₃} [CategoryTheory.Category.{v₃} 𝒟]
+  {F : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete 𝒮ᵒᵖ) CategoryTheory.Cat.{v₂, u₂}} {G : 𝒟 ⥤ 𝒮}
+  {J : Type u₄} [CategoryTheory.Category.{v₄} J] (𝒢 : J ⥤ ∫ᶜ (G.op.toPseudofunctor.comp F)) (Y : ∫ᶜ F)
   (s : ∀ j, G.obj (𝒢.obj j).base ⟶ Y.base)
   (hs : ∀ {j' j : J} (u : j' ⟶ j), G.map (𝒢.map u).base ≫ s j = s j')
   (σ : ∀ j, (𝒢.obj j).fiber ⟶ (F.map (s j).op.toLoc).toFunctor.obj Y.fiber)
 
 /-- The family `j ↦ ((𝒢 j).base, Y, s j)` of triples with constant right-hand side. -/
-abbrev liftConstComma : J ⥤ Comma G (forget F) :=
-  Comma.liftConst (R := forget F) (𝒢 ⋙ forget _) Y s hs
+abbrev liftConstComma : J ⥤ CategoryTheory.Comma G (CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) :=
+  Comma.liftConst (R := CategoryTheory.Pseudofunctor.CoGrothendieck.forget F) (𝒢 ⋙ CategoryTheory.Pseudofunctor.CoGrothendieck.forget _) Y s hs
 
 /-- **The morphisms `(𝟙, σ j)` from `𝒢` to the inverse images `((𝒢 j).base, s j^* L)`**, natural
 in `j` when the `σ j` are compatible with the transition morphisms of `𝒢` and the comparisons of
@@ -127,7 +131,7 @@ def liftConstNatTrans
     (hσ : ∀ {j' j : J} (u : j' ⟶ j),
       LiftConstSquare (F := F) (G := G) (𝒢.map u) Y (s j') (s j) (hs u) (σ j') (σ j)) :
     𝒢 ⟶ liftConstComma 𝒢 Y s hs ⋙ inverseImage F G where
-  app j := (ι (G.op.toPseudofunctor.comp F) (𝒢.obj j).base).map (σ j)
+  app j := (CategoryTheory.Pseudofunctor.CoGrothendieck.ι (G.op.toPseudofunctor.comp F) (𝒢.obj j).base).map (σ j)
   naturality {j' j} u := by
     refine (comp_ι_map_eq (F := G.op.toPseudofunctor.comp F) (b := (𝒢.obj j).base)
       (M := (𝒢.obj j).fiber) (σ j) (𝒢.map u)).trans (Eq.trans ?_
@@ -135,10 +139,10 @@ def liftConstNatTrans
           (M := (𝒢.obj j').fiber) (σ j') ((inverseImage F G).map
             ((liftConstComma 𝒢 Y s hs).map u))).symm)
     exact congrArg (fun φ => (⟨(𝒢.map u).base, φ⟩ :
-        (ι (G.op.toPseudofunctor.comp F) (𝒢.obj j').base).obj (𝒢.obj j').fiber ⟶
+        (CategoryTheory.Pseudofunctor.CoGrothendieck.ι (G.op.toPseudofunctor.comp F) (𝒢.obj j').base).obj (𝒢.obj j').fiber ⟶
           (liftConstComma 𝒢 Y s hs ⋙ inverseImage F G).obj j))
       (Eq.trans (hσ u) (congrArg (σ j' ≫ ·)
-        (inverseImage_map_liftConst_fiber (F := F) (G := G) (A := 𝒢 ⋙ forget _) (Y := Y)
+        (inverseImage_map_liftConst_fiber (F := F) (G := G) (A := 𝒢 ⋙ CategoryTheory.Pseudofunctor.CoGrothendieck.forget _) (Y := Y)
           (s := s) (hs := hs) u).symm))
 
 /-- The component of `liftConstNatTrans` at `j` is the image of `σ j` under the inclusion of the
@@ -147,19 +151,20 @@ theorem liftConstNatTrans_app
     (hσ : ∀ {j' j : J} (u : j' ⟶ j),
       LiftConstSquare (F := F) (G := G) (𝒢.map u) Y (s j') (s j) (hs u) (σ j') (σ j)) (j : J) :
     (liftConstNatTrans 𝒢 Y s hs σ hσ).app j =
-      (ι (G.op.toPseudofunctor.comp F) (𝒢.obj j).base).map (σ j) :=
+      (CategoryTheory.Pseudofunctor.CoGrothendieck.ι (G.op.toPseudofunctor.comp F) (𝒢.obj j).base).map (σ j) :=
   rfl
 
 /-- The components of `liftConstNatTrans` are invertible when the `σ j` are. -/
 theorem isIso_liftConstNatTrans_app
     (hσ : ∀ {j' j : J} (u : j' ⟶ j),
       LiftConstSquare (F := F) (G := G) (𝒢.map u) Y (s j') (s j) (hs u) (σ j') (σ j))
-    (j : J) (h : IsIso (σ j)) :
-    IsIso ((liftConstNatTrans 𝒢 Y s hs σ hσ).app j) :=
-  Functor.map_isIso (ι (G.op.toPseudofunctor.comp F) (𝒢.obj j).base) (σ j)
+    (j : J) (h : CategoryTheory.IsIso (σ j)) :
+    CategoryTheory.IsIso ((liftConstNatTrans 𝒢 Y s hs σ hσ).app j) :=
+  CategoryTheory.Functor.map_isIso (CategoryTheory.Pseudofunctor.CoGrothendieck.ι (G.op.toPseudofunctor.comp F) (𝒢.obj j).base) (σ j)
 
 end LiftConst
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

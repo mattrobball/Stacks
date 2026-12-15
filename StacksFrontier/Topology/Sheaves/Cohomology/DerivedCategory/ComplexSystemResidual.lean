@@ -33,7 +33,7 @@ recursion of the source.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open scoped ZeroObject
 
 namespace Stacks.DerivedGlueing

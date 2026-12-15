@@ -163,15 +163,17 @@ read as a `𝒦_X`-module through a universe lift rather than as `SheafOfModules
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The sheaf of meromorphic functions as a module over itself -/
@@ -226,7 +228,7 @@ theorem exists_isRegularMeromorphicSection_of_nonempty_iso (L : Modules.{u, u} B
   intro r₁ r₂ hr
   refine injective_smul_meromorphicUnitSection B S hS F hF V ?_
   refine (ConcreteCategory.bijective_of_isIso
-    ((SheafOfModules.evaluation
+    ((_root_.SheafOfModules.evaluation
         (Stacks.SheafOfModules.Tensor.ringSheaf (meromorphicRingedSite B S hS F hF).O)
         (op V)).map e.hom)).injective ?_
   have hlin := fun r => (PresheafOfModules.Hom.app e.hom.val (op V)).hom.map_smul r
@@ -331,3 +333,4 @@ theorem exists_isRegularMeromorphicSection_of_isTrivialAtCodimensionZeroPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

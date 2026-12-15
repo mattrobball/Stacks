@@ -35,16 +35,17 @@ This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 variable (B S hS p hp) in
 /-- **Assumption (5)(a) of Stacks 0CYF over bases of finite type.** For every object `x` over the
@@ -191,7 +192,7 @@ theorem isSquareZeroTowerEffectiveOnClassesOfFiniteType_of_hasLift
 
 section Tower
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A cocone over a tower of first-order thickenings of a scheme of finite type, from lift
 classes.** -/
@@ -235,7 +236,7 @@ theorem exists_cocone_of_isSquareZeroTowerEffectiveOnClassesOfFiniteType
     rw [htoBase]
     exact ker_appTop_sq_of_isFirstOrderThickening _ (hthick m)
   have hR : ∀ m, B.Contains (Spec (.of (R m))) := fun m =>
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y
         m).left.property
   -- the structure morphisms factor through `W`
   have hYS : ∀ {m n : ℕ} (g : obj m ⟶ obj n),
@@ -256,9 +257,9 @@ theorem exists_cocone_of_isSquareZeroTowerEffectiveOnClassesOfFiniteType
     rw [← cancel_mono W.ι, Category.assoc, hτ, hτ]
     exact hYS (a m)
   have : IsAffine W := hWaff
-  have hWc : B.Contains W := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) hS
+  have hWc : B.Contains W := lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion W.ι) hS
   have hΛc : B.Contains (Spec Γ(W, ⊤)) :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
   let toS : Spec (.of (R 0)) ⟶ S := (VS.obj (Y 0)).isoSpec.inv ≫ B.inclusion.map (Y 0).hom
   let β : ∀ m, Γ(W, ⊤) →+* R m := fun m => (τ m).appTop.hom
   have hspec : ∀ m, Spec.map (CommRingCat.ofHom (β m)) ≫ (W : Scheme.{u}).isoSpec.inv ≫ W.ι =
@@ -305,7 +306,7 @@ theorem exists_cocone_of_isSquareZeroTowerEffectiveOnClassesOfFiniteType
       Spec.map (CommRingCat.ofHom (SquareZeroTower.toBase fm m)) ≫ (VS.obj (Y m)).isoSpec.inv
     rw [htoBase, CommRingCat.ofHom_hom, Scheme.isoSpec_inv_naturality]
   -- an isomorphism of the base lifts to an isomorphism of `X`
-  have hlift : ∀ (z : X) (A : BigFppfOver B S hS) (e : A ⟶ p.obj z) [IsIso e],
+  have hlift : ∀ (z : X) (A : AlgebraicGeometry.BigFppfOver B S hS) (e : A ⟶ p.obj z) [IsIso e],
       ∃ (y : X) (ψ : y ⟶ z) (h : p.obj y = A), IsIso ψ ∧ p.map ψ = eqToHom h ≫ e := by
     intro z A e _
     obtain ⟨y, ψ, hψ⟩ := hp.exists_lift e z rfl
@@ -420,7 +421,7 @@ finite type commute with countable products, and whose objects over bases of fin
 across a deformation situation whose kernel is the product of the kernels of deformation
 situations they lift across. Then `𝒳` satisfies openness of versality. -/
 theorem isOpenVersality_of_hasLiftOfCountableProductsOfFiniteType [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (hΔ : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (hRS : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
@@ -429,10 +430,10 @@ theorem isOpenVersality_of_hasLiftOfCountableProductsOfFiniteType [IsLocallyNoet
     (hL : HasLiftOfCountableProductsOfFiniteType B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_hasLocalRetractions B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids hRS
     (hasLocalRetractions_of_hasRepresentableDiagonal B S hS 𝒳 hΔ
@@ -453,3 +454,4 @@ theorem isOpenVersality_of_hasLiftOfCountableProductsOfFiniteType [IsLocallyNoet
 end Deformation.Artin
 
 end
+end Stacks

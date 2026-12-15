@@ -82,15 +82,17 @@ chart of a comparison of two readings of one direct image is a clause of no tag,
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The restriction comparison along a restricted morphism followed by a shrinking -/
 
@@ -105,23 +107,23 @@ and the definition of `AlgebraicGeometry.Scheme.Hom.appLE`.
 It is stated and proved at variables: see the implementation notes for why the same `rw` chain at
 the instance this file needs runs out of heartbeats. -/
 theorem Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_homOfLE_morphismRestrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (O : Y.Opens) (W : X.Opens) (hW : W ≤ f ⁻¹ᵁ O) :
-    (Scheme.restrictFunctorΓ (X := Y)).inv.app (op O) ≫
-        Scheme.Γ.map (X.homOfLE hW ≫ (f ∣_ O)).op =
-      f.appLE O W hW ≫ (Scheme.restrictFunctorΓ (X := X)).inv.app (op W) := by
-  refine (congrArg (fun m => (Scheme.restrictFunctorΓ (X := Y)).inv.app (op O) ≫ m)
-    (Scheme.Γ.map_comp (f ∣_ O).op (X.homOfLE hW).op)).trans ?_
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (O : Y.Opens) (W : X.Opens) (hW : W ≤ f ⁻¹ᵁ O) :
+    (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := Y)).inv.app (op O) ≫
+        AlgebraicGeometry.Scheme.Γ.map (X.homOfLE hW ≫ (f ∣_ O)).op =
+      f.appLE O W hW ≫ (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := X)).inv.app (op W) := by
+  refine (congrArg (fun m => (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := Y)).inv.app (op O) ≫ m)
+    (AlgebraicGeometry.Scheme.Γ.map_comp (f ∣_ O).op (X.homOfLE hW).op)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (congrArg (fun m => m ≫ Scheme.Γ.map (X.homOfLE hW).op)
+  refine (congrArg (fun m => m ≫ AlgebraicGeometry.Scheme.Γ.map (X.homOfLE hW).op)
     (Scheme.restrictFunctorΓ_inv_app_comp_Γ_map_morphismRestrict f O)).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun m => f.app O ≫ m)
-    ((Scheme.restrictFunctorΓ (X := X)).inv.naturality (homOfLE hW).op).symm).trans ?_
+    ((AlgebraicGeometry.Scheme.restrictFunctorΓ (X := X)).inv.naturality (homOfLE hW).op).symm).trans ?_
   exact (Category.assoc _ _ _).symm
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS} (p : Z ⟶ X)
     (hp : yoneda.relativelyRepresentable p.hom) {V₁ V₂ : SmallEtale B S hS X.obj} (h : V₁ ⟶ V₂)
 
@@ -190,8 +192,8 @@ theorem smallBaseChangeChartOpenHom_comp_projection :
     (smallBaseChangeSchemeProjection B S hS p hp V₁ ∣_ (chartSchemeMap h ⁻¹ᵁ O)) ≫
       (chartSchemeMap h ∣_ O)
   rw [← cancel_mono O.ι]
-  simp only [Category.assoc, morphismRestrict_ι, morphismRestrict_ι_assoc,
-    Scheme.homOfLE_ι_assoc]
+  simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.morphismRestrict_ι_assoc,
+    AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
   rw [chartSchemeMap_smallBaseChange_map_comp_projection]
 
 /-- The two sides of the chart naturality of the interchange agree after the cartesian projection
@@ -280,7 +282,7 @@ uses: the shrinking of the open followed by the restriction of the chart map. -/
 theorem structurePresheaf_map_smallBaseChangeChartOpenHom :
     (structurePresheaf B S hS Z.obj).map
         (smallBaseChangeChartOpenHom B S hS p hp h O).op =
-      Scheme.Γ.map ((chartScheme ((smallBaseChange B S hS p hp).obj V₁)).homOfLE
+      AlgebraicGeometry.Scheme.Γ.map ((chartScheme ((smallBaseChange B S hS p hp).obj V₁)).homOfLE
           (smallBaseChangeSchemeProjection_preimage_chart_le B S hS p hp h O) ≫
         (chartSchemeMap ((smallBaseChange B S hS p hp).map h) ∣_
           (smallBaseChangeSchemeProjection B S hS p hp V₂ ⁻¹ᵁ O))).op :=
@@ -294,17 +296,17 @@ It is
 chart map of the base-changed charts, together with
 `Stacks.AffineAlgebraEquivalence.pushforwardAlgebraMap_app`. -/
 theorem restrictFunctorΓ_inv_app_comp_smallBaseChangeChartOpenHom :
-    (Scheme.restrictFunctorΓ
+    (AlgebraicGeometry.Scheme.restrictFunctorΓ
             (X := chartScheme ((smallBaseChange B S hS p hp).obj V₂))).inv.app
           (op (smallBaseChangeSchemeProjection B S hS p hp V₂ ⁻¹ᵁ O)) ≫
         (structurePresheaf B S hS Z.obj).map
           (smallBaseChangeChartOpenHom B S hS p hp h O).op =
       (smallBaseChangeChartPushforwardMap B S hS p hp h).right.hom.app (op O) ≫
-        (Scheme.restrictFunctorΓ
+        (AlgebraicGeometry.Scheme.restrictFunctorΓ
               (X := chartScheme ((smallBaseChange B S hS p hp).obj V₁))).inv.app
             (op (smallBaseChangeSchemeProjection B S hS p hp V₁ ⁻¹ᵁ
               (chartSchemeMap h ⁻¹ᵁ O))) :=
-  (congrArg (fun m => (Scheme.restrictFunctorΓ
+  (congrArg (fun m => (AlgebraicGeometry.Scheme.restrictFunctorΓ
           (X := chartScheme ((smallBaseChange B S hS p hp).obj V₂))).inv.app
         (op (smallBaseChangeSchemeProjection B S hS p hp V₂ ⁻¹ᵁ O)) ≫ m)
       (structurePresheaf_map_smallBaseChangeChartOpenHom B S hS p hp h O)).trans
@@ -313,7 +315,7 @@ theorem restrictFunctorΓ_inv_app_comp_smallBaseChangeChartOpenHom :
         (smallBaseChangeSchemeProjection B S hS p hp V₂ ⁻¹ᵁ O)
         (smallBaseChangeSchemeProjection B S hS p hp V₁ ⁻¹ᵁ (chartSchemeMap h ⁻¹ᵁ O))
         (smallBaseChangeSchemeProjection_preimage_chart_le B S hS p hp h O)).trans
-      (congrArg (fun m => m ≫ (Scheme.restrictFunctorΓ
+      (congrArg (fun m => m ≫ (AlgebraicGeometry.Scheme.restrictFunctorΓ
             (X := chartScheme ((smallBaseChange B S hS p hp).obj V₁))).inv.app
           (op (smallBaseChangeSchemeProjection B S hS p hp V₁ ⁻¹ᵁ (chartSchemeMap h ⁻¹ᵁ O))))
         (Stacks.AffineAlgebraEquivalence.pushforwardAlgebraMap_app
@@ -337,7 +339,7 @@ comparison. -/
 theorem chartBaseChangeAlgebraPushforwardRingIso_inv_app (V : SmallEtale B S hS X.obj)
     (O' : (chartScheme V).Opens) :
     (chartBaseChangeAlgebraPushforwardRingIso B S hS p hp V).inv.hom.app (op O') =
-      (Scheme.restrictFunctorΓ
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ
             (X := chartScheme ((smallBaseChange B S hS p hp).obj V))).inv.app
           (op (smallBaseChangeSchemeProjection B S hS p hp V ⁻¹ᵁ O')) ≫
         (structurePresheaf B S hS Z.obj).map
@@ -372,7 +374,7 @@ theorem chartBaseChangeAlgebraPushforwardRingIso_inv_app_chart_naturality :
   rw [chartBaseChangeAlgebraPushforwardRingIso_inv_app,
     chartBaseChangeAlgebraPushforwardRingIso_inv_app]
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (fun m => (Scheme.restrictFunctorΓ
+  refine (congrArg (fun m => (AlgebraicGeometry.Scheme.restrictFunctorΓ
         (X := chartScheme ((smallBaseChange B S hS p hp).obj V₂))).inv.app
       (op (smallBaseChangeSchemeProjection B S hS p hp V₂ ⁻¹ᵁ O)) ≫ m) key).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -523,3 +525,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

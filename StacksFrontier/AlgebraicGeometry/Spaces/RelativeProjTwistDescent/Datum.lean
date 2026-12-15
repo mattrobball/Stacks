@@ -64,11 +64,12 @@ variable points of the base: instantiating the presentation-specific morphisms (
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist
@@ -1029,3 +1030,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

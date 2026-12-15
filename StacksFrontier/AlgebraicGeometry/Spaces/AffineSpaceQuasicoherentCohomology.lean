@@ -49,20 +49,22 @@ ringed site of `X`, at the module universe of the structure rings.
 * [Stacks Project, Tag 0733](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Global sections over a final chart -/
 
@@ -77,7 +79,7 @@ def globalSectionsForgetIsoEvaluation :
         ((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS X.obj X.property).O)) ⋙
       forget₂ _ AddCommGrpCat.{u + 1} ≅
-    SheafOfModules.evaluation
+    _root_.SheafOfModules.evaluation
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
         (op c) ⋙ forget₂ (ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op c))) AddCommGrpCat.{u} ⋙
@@ -96,7 +98,7 @@ cohomology of a quasi-coherent `𝒪_X`-module vanishes.**  Global sections are 
 vanish on quasi-coherent modules over an affine chart. -/
 theorem isZero_rightDerived_globalSections_of_isTerminal (hca : IsAffineChart B S hS X.obj c)
     (M : Modules.{u, u} B S hS X.obj
-        X.property) (hM : M.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
+        X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (p : ℕ) (hp : 0 < p) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -107,15 +109,15 @@ theorem isZero_rightDerived_globalSections_of_isTerminal (hca : IsAffineChart B 
   have hfu : (forget₂ (ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op c))) AddCommGrpCat.{u} ⋙
       AddCommGrpCat.uliftFunctor.{u + 1, u}).PreservesHomology := inferInstance
-  have e₁ := (Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
+  have e₁ := (CategoryTheory.Functor.rightDerivedCompIso (globalSectionsFunctor.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)))
     (forget₂ (ModuleCat.{u + 1} (RingCat.sectionsSubring
       (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O).obj))
       AddCommGrpCat.{u + 1}) p).app M
-  have e₂ := (Functor.rightDerivedIsoOfNatIso
+  have e₂ := (CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (globalSectionsForgetIsoEvaluation B S hS hc) p).app M
-  have e₃ := (Functor.rightDerivedCompIso (SheafOfModules.evaluation
+  have e₃ := (CategoryTheory.Functor.rightDerivedCompIso (_root_.SheafOfModules.evaluation
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
       (op c)) (forget₂ (ModuleCat.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj (op c))) AddCommGrpCat.{u} ⋙
@@ -150,7 +152,7 @@ theorem isZero_rightDerived_comp_restrictScalars_iff {A : Type*} [Category* A] [
   have : (ModuleCat.restrictScalars.{v} φ).PreservesHomology :=
     ((Functor.exact_tfae (ModuleCat.restrictScalars.{v} φ)).out 2 3).mp fun T hT ↦ by
       rw [ShortComplex.ShortExact.moduleCat_exact_iff_function_exact] at hT ⊢; assumption
-  rw [((Functor.rightDerivedCompIso F (ModuleCat.restrictScalars.{v} φ) p).app M).isZero_iff,
+  rw [((CategoryTheory.Functor.rightDerivedCompIso F (ModuleCat.restrictScalars.{v} φ) p).app M).isZero_iff,
     ModuleCat.isZero_iff_subsingleton, ModuleCat.isZero_iff_subsingleton]
   rfl
 
@@ -178,7 +180,7 @@ theorem isZero_rightDerived_comp_modulePushforward_iff {W X : AlgebraicSpaces B 
             (smallEtaleRingedSite B S hS X.obj X.property).O))) ≪≫
     globalSectionsPushforwardIso (smallEtaleRingedToposModulesHom B S hS g)
   have := Functor.additive_of_iso e
-  have e' := (Functor.rightDerivedIsoOfNatIso e p).app M
+  have e' := (CategoryTheory.Functor.rightDerivedIsoOfNatIso e p).app M
   exact e'.isZero_iff.trans (isZero_rightDerived_comp_restrictScalars_iff _
     (globalSectionsFunctor_additive _) _ p M)
 
@@ -194,7 +196,7 @@ because `W` is affine. -/
 theorem isZero_rightDerived_globalSections_modulePushforward_of_isAffineHom
     {W X : AlgebraicSpaces B S hS} (g : W ⟶ X) (hg : IsAffineHom B S hS g.hom)
     (hW : IsAffineSpace B S hS W.obj) (J : Modules.{u, u} B S hS W.obj W.property)
-    (hJ : J.IsQuasicoherentOnSite) (p : ℕ) (hp : 0 < p) :
+    (hJ : (SheafOfModules.IsQuasicoherentOnSite J)) (p : ℕ) (hp : 0 < p) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -218,3 +220,4 @@ theorem isAffineSpace_of_isAffineHom_of_algebraicSpaces {W X : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

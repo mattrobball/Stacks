@@ -26,7 +26,8 @@ occur.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits AlgebraicGeometry.RingedToposHom
 
 universe u
 
@@ -56,8 +57,9 @@ theorem componentModulesTransition_app_eq_pullbackModulesMap (S : SimplicialSite
 end CategoryTheory.SimplicialSiteSituation
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : SimplicialObject (AlgebraicSpaces B S hS)} {Z : AlgebraicSpaces B S hS}
   (a : X ‚ü∂ (Functor.const _).obj Z)
 
@@ -114,3 +116,4 @@ theorem strictTransitionSheafIdentity_of_setsIdentity {m n : SimplexCategory} (œ
   exact eq_of_heq (HEq.trans (by heq_congr) (HEq.trans (heq_of_eq key) (by heq_congr)))
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

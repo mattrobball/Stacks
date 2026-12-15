@@ -155,10 +155,11 @@ the pointwise round-trip identity that the comparison lemma asks for is
 * [Stacks Project, Tag 01X9](https://stacks.math.columbia.edu/tag/01X9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -203,8 +204,8 @@ quasi-coherence of a restriction `F_T` over this sheaf of rings and not over `�
 form in which the two factors of the coefficient sheaf of [Stacks, Tag 07LF] can be handed
 together to [Stacks, Tag 05NA] and [Stacks, Tag 03L6]. -/
 theorem isQuasicoherentOnSite_crysDifferentialFormsRestriction (A : Thickening S) (i : ℕ) :
-    ((PresheafOfModules.sheafification (𝟙 A.ringRestrictionSheaf.obj)).obj
-      (crysDifferentialFormsRestriction S A i)).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((PresheafOfModules.sheafification (𝟙 A.ringRestrictionSheaf.obj)).obj
+      (crysDifferentialFormsRestriction S A i))) := by
   let e : A.ringRestrictionSheaf ≅ A.thickening.target.scheme.ringCatSheaf :=
     { hom := ⟨restrictOpenRingHomInv S A⟩
       inv := ⟨Thickening.restrictOpenRingHom A⟩
@@ -225,3 +226,4 @@ theorem isQuasicoherentOnSite_crysDifferentialFormsRestriction (A : Thickening S
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

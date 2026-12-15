@@ -43,15 +43,17 @@ the descent functor of the identity presentation composed with the inverse image
 * [Stacks Project, Tag 06WR](https://stacks.math.columbia.edu/tag/06WR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inverse image of fppf modules, read on the inherited étale sites -/
 
@@ -61,8 +63,8 @@ universe v' w'
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (r : 𝒳 ⥤ BigFppfOver B S hS) (r' : 𝒴 ⥤ BigFppfOver B S hS)
-  (hr : r.IsFiberedInGroupoids) (hr' : r'.IsFiberedInGroupoids)
-  (K : 𝒳 ⥤ 𝒴) (hK : r.IsFibredOneMorphism r' K) (hK' : K ⋙ r' = r)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) (hr' : (CategoryTheory.Functor.IsFiberedInGroupoids r'))
+  (K : 𝒳 ⥤ 𝒴) (hK : (CategoryTheory.Functor.IsFibredOneMorphism r r' K)) (hK' : K ⋙ r' = r)
 
 /-- The scalar identification of `AlgebraicGeometry.Stack.modulePullback` is that of
 `AlgebraicGeometry.Space.inheritedEtaleStructureHom`. -/
@@ -94,7 +96,7 @@ theorem modulePullbackEtaleStructureHom_eq :
 
 /-- `M ↦ M|_{ét}` on fppf modules over `AlgebraicGeometry.Stack.ringStructureSheafCore`. -/
 abbrev stackEtale {𝒵 : Type v} [Category.{w} 𝒵] (t : 𝒵 ⥤ BigFppfOver B S hS)
-    (ht : t.IsFiberedInGroupoids)
+    (ht : (CategoryTheory.Functor.IsFiberedInGroupoids t))
     (M : SheafOfModules.{u} (Stack.ringStructureSheafCore B S hS t ht B.topology le_rfl)) :
     inheritedEtaleModules.{u} B S hS t ht :=
   (Stacks.Sites.CoarserTopology.modulePushforward
@@ -134,8 +136,9 @@ end FppfPullback
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-! ### Full faithfulness, for a full faithful pointwise presentation covering its target -/
 
@@ -144,8 +147,8 @@ section FullyFaithful
 variable {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
   {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS}
   (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  (hp : p.IsFiberedInGroupoids)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- On morphisms, `Φ_F` restricts a morphism of modules to the object space of the groupoid. -/
 theorem pointwiseQuasicoherentDescentFunctor_map_hom
@@ -207,28 +210,28 @@ section PullbackGeneral
 universe v' w' v₁ w₁ v₂ w₂
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS}
-  {𝒴 : Type v'} [Category.{w'} 𝒴] (r' : 𝒴 ⥤ BigFppfOver C S hS) (hr' : r'.IsFiberedInGroupoids)
-  (K : 𝒴 ⥤ 𝒳) (hK : K ⋙ p = r') (hp : p.IsFiberedInGroupoids)
+  {𝒴 : Type v'} [Category.{w'} 𝒴] (r' : 𝒴 ⥤ BigFppfOver C S hS) (hr' : (CategoryTheory.Functor.IsFiberedInGroupoids r'))
+  (K : 𝒴 ⥤ 𝒳) (hK : K ⋙ p = r') (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hK hp in
 /-- A functor `K` with `K ⋙ p = r'` into a category fibred in groupoids is a fibred
 1-morphism. -/
 theorem isFibredOneMorphism_pullbackFunctor :
-    r'.IsFibredOneMorphism p K :=
+    (CategoryTheory.Functor.IsFibredOneMorphism r' p K) :=
   hp.isFibredOneMorphism hK
 
 variable {U : AlgebraicSpaces C S hS} {𝒰 : Type v₁} [Category.{w₁} 𝒰]
-  (p𝒰 : 𝒰 ⥤ BigFppfOver C S hS) (hp𝒰 : p𝒰.IsFiberedInGroupoids)
+  (p𝒰 : 𝒰 ⥤ BigFppfOver C S hS) (hp𝒰 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒰))
   (eU : StacksRepresentableCFG.EquivalenceOver p𝒰
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
 
 /-- **`f^*(F^*ℱ)|_{U_étale} ≅ (f ⋙ K)^*ℱ|_{U_étale}`**, with identity components, for a
 1-morphism `f` into the pointwise groupoid fibration. -/
 def pullbackRestrictionIso
     (f : 𝒰 ⥤ 𝒴)
-    (hf : p𝒰.IsFibredOneMorphism
-      r' f)
-    (hfK : p𝒰.IsFibredOneMorphism p (f ⋙ K))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰
+      r' f))
+    (hfK : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 p (f ⋙ K)))
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl)) :
     Space.etaleRestrictedModuleInverseImage C S hS p𝒰 _ hp𝒰
         hr' eU f hf
@@ -251,9 +254,9 @@ def pullbackRestrictionIso
 `AlgebraicGeometry.Space.etaleRestrictedModuleInverseImagePullbackIso`. -/
 theorem pullbackRestrictionIso_hom
     (f : 𝒰 ⥤ 𝒴)
-    (hf : p𝒰.IsFibredOneMorphism
-      r' f)
-    (hfK : p𝒰.IsFibredOneMorphism p (f ⋙ K))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰
+      r' f))
+    (hfK : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 p (f ⋙ K)))
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl)) :
     (pullbackRestrictionIso r' hr' K hK hp p𝒰 hp𝒰 eU f hf hfK ℱ).hom =
       Space.etaleRestrictedModuleInverseImageMap C S hS p𝒰 _ hp𝒰
@@ -266,9 +269,9 @@ theorem pullbackRestrictionIso_hom
           (Space.stackEtale C S hS p hp ℱ)).hom := rfl
 
 variable {V : AlgebraicSpaces C S hS} {𝒱 : Type v₂} [Category.{w₂} 𝒱]
-  (q𝒱 : 𝒱 ⥤ BigFppfOver C S hS) (hq𝒱 : q𝒱.IsFiberedInGroupoids)
+  (q𝒱 : 𝒱 ⥤ BigFppfOver C S hS) (hq𝒱 : (CategoryTheory.Functor.IsFiberedInGroupoids q𝒱))
   (eV : StacksRepresentableCFG.EquivalenceOver q𝒱
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
 
 /-- **The comparison maps of equation 076R for `F^*ℱ` on the pointwise groupoid fibration are
 those of `ℱ` on `𝒳`.**  For a 2-commutative triangle `φ : a ⋙ g ≅ f` into the pointwise groupoid
@@ -276,11 +279,11 @@ fibration, the comparison map of `φ` for `F^*ℱ` is the comparison map of `F �
 the identifications of `AlgebraicGeometry.Stack.pullbackRestrictionIso`. -/
 theorem comparisonAlgebraicSpacesModules_pullbackFunctor
     (a : 𝒰 ⥤ 𝒱) (f : 𝒰 ⥤ 𝒴) (g : 𝒱 ⥤ 𝒴)
-    (hf : p𝒰.IsFibredOneMorphism
-      r' f)
-    (hg : q𝒱.IsFibredOneMorphism
-      r' g)
-    (hfK : p𝒰.IsFibredOneMorphism p (f ⋙ K)) (hgK : q𝒱.IsFibredOneMorphism p (g ⋙ K))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰
+      r' f))
+    (hg : (CategoryTheory.Functor.IsFibredOneMorphism q𝒱
+      r' g))
+    (hfK : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 p (f ⋙ K))) (hgK : (CategoryTheory.Functor.IsFibredOneMorphism q𝒱 p (g ⋙ K)))
     (φ : a ⋙ g ≅ f) (aSpace : U ⟶ V)
     (ha : Space.schemeChartFunctor C S hS U.obj p𝒰 eU ⋙ a ≅
       CostructuredArrow.map aSpace.hom ⋙ Space.schemeChartFunctor C S hS V.obj q𝒱 eV)
@@ -325,8 +328,8 @@ universe v₁ w₁ v₂ w₂
 variable {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
   {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS}
   (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  (hp : p.IsFiberedInGroupoids)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A quasi-coherent module on a groupoid is determined up to isomorphism by an isomorphism of
 the underlying modules compatible with the transitions. -/
@@ -344,37 +347,37 @@ include hF hp in
 /-- A pointwise presentation `F` with `F ⋙ p` the structure functor of the pointwise groupoid
 fibration is a fibred 1-morphism. -/
 theorem isFibredOneMorphism_presentation :
-    (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p.IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
       p F :=
   hp.isFibredOneMorphism hF
 
 variable {U : AlgebraicSpaces C S hS} {𝒰 : Type v₁} [Category.{w₁} 𝒰]
-  (p𝒰 : 𝒰 ⥤ BigFppfOver C S hS) (hp𝒰 : p𝒰.IsFiberedInGroupoids)
+  (p𝒰 : 𝒰 ⥤ BigFppfOver C S hS) (hp𝒰 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒰))
   (eU : StacksRepresentableCFG.EquivalenceOver p𝒰
-    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
 
 /-- **`f^*(F^*ℱ)|_{U_étale} ≅ (f ⋙ F)^*ℱ|_{U_étale}`**, with identity components, for a
 1-morphism `f` into the pointwise groupoid fibration. -/
 def presentationPullbackRestrictionIso
     (f : 𝒰 ⥤ PointwiseFibration G)
-    (hf : p𝒰.IsFibredOneMorphism
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p f)
-    (hfF : p𝒰.IsFibredOneMorphism p (f ⋙ F))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p f))
+    (hfF : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 p (f ⋙ F)))
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl)) :
     Space.etaleRestrictedModuleInverseImage C S hS p𝒰 _ hp𝒰
-        (isFiberedInGroupoids_presheafOfGroupoids _) eU f hf
-        (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) eU f hf
+        (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≅
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≅
       Space.etaleRestrictedModuleInverseImage C S hS p𝒰 p hp𝒰 hp eU (f ⋙ F) hfF
         (Space.stackEtale C S hS p hp ℱ) :=
   haveI := Space.etaleChartToFibred_isContinuous C S hS p𝒰 _ hp𝒰 eU f hf
   (SheafOfModules.pushforward (Space.etaleChartStructureHom C S hS p𝒰 _ hp𝒰
-      (isFiberedInGroupoids_presheafOfGroupoids _) eU f hf)).mapIso
-    (Space.modulePullbackEtaleIso C S hS _ p (isFiberedInGroupoids_presheafOfGroupoids _) hp F
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) eU f hf)).mapIso
+    (Space.modulePullbackEtaleIso C S hS _ p (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F
       (isFibredOneMorphism_presentation F hF hp) hF ℱ) ≪≫
   Space.etaleRestrictedModuleInverseImagePullbackIso C S hS _ p
-    (isFiberedInGroupoids_presheafOfGroupoids _) hp F (isFibredOneMorphism_presentation F hF hp)
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F (isFibredOneMorphism_presentation F hF hp)
     p𝒰 hp𝒰 eU f hf hfF (Space.stackEtale C S hS p hp ℱ)
 
 /-- The hom of `presentationPullbackRestrictionIso` is the inverse image of the hom of
@@ -382,24 +385,24 @@ def presentationPullbackRestrictionIso
 `AlgebraicGeometry.Space.etaleRestrictedModuleInverseImagePullbackIso`. -/
 theorem presentationPullbackRestrictionIso_hom
     (f : 𝒰 ⥤ PointwiseFibration G)
-    (hf : p𝒰.IsFibredOneMorphism
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p f)
-    (hfF : p𝒰.IsFibredOneMorphism p (f ⋙ F))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p f))
+    (hfF : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 p (f ⋙ F)))
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl)) :
     (presentationPullbackRestrictionIso F hF hp p𝒰 hp𝒰 eU f hf hfF ℱ).hom =
       Space.etaleRestrictedModuleInverseImageMap C S hS p𝒰 _ hp𝒰
-          (isFiberedInGroupoids_presheafOfGroupoids _) eU f hf
-          (Space.modulePullbackEtaleIso C S hS _ p (isFiberedInGroupoids_presheafOfGroupoids _) hp
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) eU f hf
+          (Space.modulePullbackEtaleIso C S hS _ p (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp
             F (isFibredOneMorphism_presentation F hF hp) hF ℱ).hom ≫
         (Space.etaleRestrictedModuleInverseImagePullbackIso C S hS _ p
-          (isFiberedInGroupoids_presheafOfGroupoids _) hp F
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F
           (isFibredOneMorphism_presentation F hF hp) p𝒰 hp𝒰 eU f hf hfF
           (Space.stackEtale C S hS p hp ℱ)).hom := rfl
 
 variable {V : AlgebraicSpaces C S hS} {𝒱 : Type v₂} [Category.{w₂} 𝒱]
-  (q𝒱 : 𝒱 ⥤ BigFppfOver C S hS) (hq𝒱 : q𝒱.IsFiberedInGroupoids)
+  (q𝒱 : 𝒱 ⥤ BigFppfOver C S hS) (hq𝒱 : (CategoryTheory.Functor.IsFiberedInGroupoids q𝒱))
   (eV : StacksRepresentableCFG.EquivalenceOver q𝒱
-    (presheafOfCategories (V.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (V.obj ⋙ typeToCat)).p)
 
 /-- **The comparison maps of equation 076R for `F^*ℱ` on the pointwise groupoid fibration are
 those of `ℱ` on `𝒳`.**  For a 2-commutative triangle `φ : a ⋙ g ≅ f` into the pointwise groupoid
@@ -407,15 +410,15 @@ fibration, the comparison map of `φ` for `F^*ℱ` is the comparison map of `F �
 the identifications of `AlgebraicGeometry.Stack.presentationPullbackRestrictionIso`. -/
 theorem comparisonAlgebraicSpacesModules_presentationPullback
     (a : 𝒰 ⥤ 𝒱) (f : 𝒰 ⥤ PointwiseFibration G) (g : 𝒱 ⥤ PointwiseFibration G)
-    (hf : p𝒰.IsFibredOneMorphism
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p f)
-    (hg : q𝒱.IsFibredOneMorphism
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p g)
-    (hfF : p𝒰.IsFibredOneMorphism p (f ⋙ F)) (hgF : q𝒱.IsFibredOneMorphism p (g ⋙ F))
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p f))
+    (hg : (CategoryTheory.Functor.IsFibredOneMorphism q𝒱
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p g))
+    (hfF : (CategoryTheory.Functor.IsFibredOneMorphism p𝒰 p (f ⋙ F))) (hgF : (CategoryTheory.Functor.IsFibredOneMorphism q𝒱 p (g ⋙ F)))
     (φ : a ⋙ g ≅ f) (aSpace : U ⟶ V)
     (ha : Space.schemeChartFunctor C S hS U.obj p𝒰 eU ⋙ a ≅
       CostructuredArrow.map aSpace.hom ⋙ Space.schemeChartFunctor C S hS V.obj q𝒱 eV)
-    (hφ : ∀ X : 𝒰, (presheafOfGroupoids (evaluationGroupoidFunctor
+    (hφ : ∀ X : 𝒰, (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor
       G.toGroupoidInFunctors)).p.IsHomLift (𝟙 _) (φ.inv.app X))
     (hab : ∀ Z : CostructuredArrow yoneda U.obj,
       q𝒱.IsHomLift (𝟙 (q𝒱.obj (a.obj ((Space.schemeChartFunctor C S hS U.obj p𝒰 eU).obj Z))))
@@ -424,10 +427,10 @@ theorem comparisonAlgebraicSpacesModules_presentationPullback
       ((Space.whiskerTriangleIso F f a g φ).inv.app X))
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl)) :
     Space.comparisonAlgebraicSpacesModules C S hS p𝒰 q𝒱 _ hp𝒰 hq𝒱 eU eV a f g hf hg φ aSpace ha
-        (isFiberedInGroupoids_presheafOfGroupoids _) hφ hab
-        (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hφ hab
+        (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
       (presentationPullbackRestrictionIso F hF hp p𝒰 hp𝒰 eU f hf hfF ℱ).hom =
     (Space.modulePullback C S hS aSpace).map
         (presentationPullbackRestrictionIso F hF hp q𝒱 hq𝒱 eV g hg hgF ℱ).hom ≫
@@ -446,37 +449,37 @@ section ReductionIso
 variable {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
   {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver C S hS}
   (F : PointwiseFibration G ⥤ 𝒳)
-  (hF : F ⋙ p = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-  (hp : p.IsFiberedInGroupoids)
+  (hF : F ⋙ p = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 variable (G) in
 /-- The identity of the pointwise groupoid fibration is a pointwise presentation. -/
 theorem pointwiseFibration_id_comp :
     𝟭 (PointwiseFibration G) ⋙
-        (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p :=
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p =
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p :=
   Functor.id_comp _
 
 /-- The comparison map through the source of `F^*ℱ` is that of `ℱ`. -/
 theorem presentationSourceComparison_pullback
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl)) :
     pointwisePresentationSourceComparison (𝟭 (PointwiseFibration G)) (pointwiseFibration_id_comp G)
-        (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+        (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
       (presentationPullbackRestrictionIso F hF hp (spaceProj G.arrows)
         (isFiberedInGroupoids_arrows G)
         (spacePresentation G.arrows) (pointwisePresentationSource (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationSource (𝟭 (PointwiseFibration G))
           (pointwiseFibration_id_comp G)
-          (isFiberedInGroupoids_presheafOfGroupoids _))
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationSource F hF hp) ℱ).hom =
     (Space.modulePullback C S hS G.source).map (presentationPullbackRestrictionIso F hF hp
         (spaceProj G.objects) (isFiberedInGroupoids_objects G)
         (spacePresentation G.objects) (pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationObject (𝟭 (PointwiseFibration G))
           (pointwiseFibration_id_comp G)
-          (isFiberedInGroupoids_presheafOfGroupoids _))
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ).hom ≫
       pointwisePresentationSourceComparison F hF (Space.stackEtale C S hS p hp ℱ) := by
   have h1 := comparisonAlgebraicSpacesModules_presentationPullback F hF hp (spaceProj G.arrows)
@@ -484,9 +487,9 @@ theorem presentationSourceComparison_pullback
     (isFiberedInGroupoids_objects G) (spacePresentation G.objects)
     (spaceFunctor G.source) (pointwisePresentationSource (𝟭 _)) (pointwisePresentationObject (𝟭 _))
     (isFibredOneMorphism_pointwisePresentationSource (𝟭 _) (pointwiseFibration_id_comp G)
-      (isFiberedInGroupoids_presheafOfGroupoids _))
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
     (isFibredOneMorphism_pointwisePresentationObject (𝟭 _) (pointwiseFibration_id_comp G)
-      (isFiberedInGroupoids_presheafOfGroupoids _))
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
     (isFibredOneMorphism_pointwisePresentationSource F hF hp)
     (isFibredOneMorphism_pointwisePresentationObject F hF hp) (Iso.refl _) G.source
       (spaceFunctorChartIso G.source)
@@ -515,22 +518,22 @@ theorem presentationSourceComparison_pullback
 theorem presentationTargetComparison_pullback
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl)) :
     pointwisePresentationTargetComparison (𝟭 (PointwiseFibration G)) (pointwiseFibration_id_comp G)
-        (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+        (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
       (presentationPullbackRestrictionIso F hF hp (spaceProj G.arrows)
         (isFiberedInGroupoids_arrows G)
         (spacePresentation G.arrows) (pointwisePresentationSource (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationSource (𝟭 (PointwiseFibration G))
           (pointwiseFibration_id_comp G)
-          (isFiberedInGroupoids_presheafOfGroupoids _))
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationSource F hF hp) ℱ).hom =
     (Space.modulePullback C S hS G.target).map (presentationPullbackRestrictionIso F hF hp
         (spaceProj G.objects) (isFiberedInGroupoids_objects G)
         (spacePresentation G.objects) (pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationObject (𝟭 (PointwiseFibration G))
           (pointwiseFibration_id_comp G)
-          (isFiberedInGroupoids_presheafOfGroupoids _))
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ).hom ≫
       pointwisePresentationTargetComparison F hF (Space.stackEtale C S hS p hp ℱ) := by
   have h1 := comparisonAlgebraicSpacesModules_presentationPullback F hF hp (spaceProj G.arrows)
@@ -538,9 +541,9 @@ theorem presentationTargetComparison_pullback
     (isFiberedInGroupoids_objects G) (spacePresentation G.objects)
     (spaceFunctor G.target) (pointwisePresentationSource (𝟭 _)) (pointwisePresentationObject (𝟭 _))
     (isFibredOneMorphism_pointwisePresentationSource (𝟭 _) (pointwiseFibration_id_comp G)
-      (isFiberedInGroupoids_presheafOfGroupoids _))
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
     (isFibredOneMorphism_pointwisePresentationObject (𝟭 _) (pointwiseFibration_id_comp G)
-      (isFiberedInGroupoids_presheafOfGroupoids _))
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
     (isFibredOneMorphism_pointwisePresentationSource F hF hp)
     (isFibredOneMorphism_pointwisePresentationObject F hF hp)
     (pointwisePresentationTwoIso (𝟭 _)) G.target (spaceFunctorChartIso G.target)
@@ -571,8 +574,8 @@ of `M`. -/
 theorem pointwiseQuasicoherentDescentFunctor_obj_alpha_transition
     {𝒴 : Type v} [Category.{w} 𝒴] {q : 𝒴 ⥤ BigFppfOver C S hS}
     (K : PointwiseFibration G ⥤ 𝒴)
-    (hK : K ⋙ q = (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
-    (hq : q.IsFiberedInGroupoids)
+    (hK : K ⋙ q = (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (M : FibredSite.quasicoherentModules.{u, v, w, u} C S hS q hq) :
     haveI : IsIso (pointwisePresentationSourceComparison K hK
         ((Stacks.Sites.CoarserTopology.modulePushforward
@@ -588,25 +591,25 @@ theorem pointwisePresentationTransition_pullback
     (ℱ : SheafOfModules.{u} (Stack.ringStructureSheafCore C S hS p hp C.topology le_rfl))
     [IsIso (pointwisePresentationSourceComparison (𝟭 (PointwiseFibration G))
       (pointwiseFibration_id_comp G) (Space.stackEtale C S hS _
-          (isFiberedInGroupoids_presheafOfGroupoids _)
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)))]
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)))]
     [IsIso (pointwisePresentationSourceComparison F hF (Space.stackEtale C S hS p hp ℱ))] :
     pointwisePresentationTransition (𝟭 (PointwiseFibration G)) (pointwiseFibration_id_comp G)
-        (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+        (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ)) ≫
       (Space.modulePullback C S hS G.source).map (presentationPullbackRestrictionIso F hF hp
         (spaceProj G.objects) (isFiberedInGroupoids_objects G)
         (spacePresentation G.objects) (pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationObject (𝟭 (PointwiseFibration G))
-          (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _))
+          (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ).hom =
     (Space.modulePullback C S hS G.target).map (presentationPullbackRestrictionIso F hF hp
         (spaceProj G.objects) (isFiberedInGroupoids_objects G)
         (spacePresentation G.objects) (pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationObject (𝟭 (PointwiseFibration G))
-          (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _))
+          (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ).hom ≫
       pointwisePresentationTransition F hF (Space.stackEtale C S hS p hp ℱ) :=
   Space.comp_inv_naturality _ _ _ _ _ _ _ (presentationSourceComparison_pullback F hF hp ℱ)
@@ -616,12 +619,12 @@ theorem pointwisePresentationTransition_pullback
 `AlgebraicGeometry.Stack.modulePullback` of `ℱ`. -/
 def presentationPullbackObj (ℱ : FibredSite.quasicoherentModules.{u, v, w, u} C S hS p hp) :
     FibredSite.quasicoherentModules.{u, u + 1, u, u} C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-      (isFiberedInGroupoids_presheafOfGroupoids _) :=
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) :=
   ⟨(Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-      (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj,
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj,
     ((quasicoherentPullback'.{u, u + 1, u, u, v, w} C S hS _ p
-      (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF).obj ℱ).property⟩
+      (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF).obj ℱ).property⟩
 
 /-- The transition of `Φ_𝟭(F^*ℱ)` is `pointwisePresentationTransition` of the étale restriction
 of `F^*ℱ`. -/
@@ -629,18 +632,18 @@ theorem presentationPullbackObj_alpha
     (ℱ : FibredSite.quasicoherentModules.{u, v, w, u} C S hS p hp) :
     haveI : IsIso (pointwisePresentationSourceComparison (𝟭 (PointwiseFibration G))
         (pointwiseFibration_id_comp G) (Space.stackEtale C S hS _
-          (isFiberedInGroupoids_presheafOfGroupoids _)
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj))) :=
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj))) :=
       (isPointwiseDescentAdmissible_of_quasicoherent (𝟭 (PointwiseFibration G))
         (pointwiseFibration_id_comp G) (presentationPullbackObj F hF hp ℱ)).2.1
     ((pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G))
-        (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _)).obj
+        (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)).obj
           (presentationPullbackObj F hF hp ℱ)).alpha =
       pointwisePresentationTransition (𝟭 (PointwiseFibration G)) (pointwiseFibration_id_comp G)
-        (Space.stackEtale C S hS _ (isFiberedInGroupoids_presheafOfGroupoids _)
+        (Space.stackEtale C S hS _ (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj)) :=
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj)) :=
   rfl
 
 /-- The transition of `Φ_F(ℱ)` is `pointwisePresentationTransition` of the étale restriction
@@ -657,26 +660,26 @@ the transitions of `Φ_𝟭(F^*ℱ)` and `Φ_F(ℱ)`. -/
 theorem presentationPullbackObj_comm
     (ℱ : FibredSite.quasicoherentModules.{u, v, w, u} C S hS p hp) :
     ((pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G))
-        (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _)).obj
+        (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)).obj
           (presentationPullbackObj F hF hp ℱ)).alpha ≫
       (Space.modulePullback C S hS G.source).map (presentationPullbackRestrictionIso F hF hp
         (spaceProj G.objects) (isFiberedInGroupoids_objects G)
         (spacePresentation G.objects) (pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationObject (𝟭 (PointwiseFibration G))
-          (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _))
+          (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ.obj).hom =
     (Space.modulePullback C S hS G.target).map (presentationPullbackRestrictionIso F hF hp
         (spaceProj G.objects) (isFiberedInGroupoids_objects G)
         (spacePresentation G.objects) (pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationObject (𝟭 (PointwiseFibration G))
-          (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _))
+          (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ.obj).hom ≫
       ((pointwiseQuasicoherentDescentFunctor F hF hp).obj ℱ).alpha := by
   have : IsIso (pointwisePresentationSourceComparison (𝟭 (PointwiseFibration G))
       (pointwiseFibration_id_comp G) (Space.stackEtale C S hS _
-          (isFiberedInGroupoids_presheafOfGroupoids _)
+          (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)
           ((Stack.modulePullback.{u, u + 1, u, u, v, w} C S hS _ p
-            (isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj))) :=
+            (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) hp F hF C.topology le_rfl).obj ℱ.obj))) :=
     (isPointwiseDescentAdmissible_of_quasicoherent (𝟭 (PointwiseFibration G))
       (pointwiseFibration_id_comp G) (presentationPullbackObj F hF hp ℱ)).2.1
   have : IsIso (pointwisePresentationSourceComparison F hF (Space.stackEtale C S hS p hp ℱ.obj)) :=
@@ -689,13 +692,13 @@ presentation `F` is that of its inverse image along `F` on the pointwise groupoi
 def pointwiseQuasicoherentDescentFunctorPullbackIso
     (ℱ : FibredSite.quasicoherentModules.{u, v, w, u} C S hS p hp) :
     (pointwiseQuasicoherentDescentFunctor (𝟭 (PointwiseFibration G)) (pointwiseFibration_id_comp G)
-        (isFiberedInGroupoids_presheafOfGroupoids _)).obj (presentationPullbackObj F hF hp ℱ) ≅
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _)).obj (presentationPullbackObj F hF hp ℱ) ≅
       (pointwiseQuasicoherentDescentFunctor F hF hp).obj ℱ :=
   quasicoherentModuleIsoMk ⟨(presentationPullbackRestrictionIso F hF hp (spaceProj G.objects)
         (isFiberedInGroupoids_objects G)
         (spacePresentation G.objects) (pointwisePresentationObject (𝟭 (PointwiseFibration G)))
         (isFibredOneMorphism_pointwisePresentationObject (𝟭 (PointwiseFibration G))
-          (pointwiseFibration_id_comp G) (isFiberedInGroupoids_presheafOfGroupoids _))
+          (pointwiseFibration_id_comp G) (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _))
         (isFibredOneMorphism_pointwisePresentationObject F hF hp) ℱ.obj).hom,
           presentationPullbackObj_comm F hF hp ℱ⟩ (Iso.isIso_hom _)
 
@@ -704,3 +707,4 @@ end ReductionIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -27,6 +27,7 @@ and friends never cancel. Tags 011B to 011F build on this instance.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory HomologicalComplex
 
 universe v u
@@ -53,6 +54,7 @@ types."
   CochainComplex.shiftFunctor_map_f
 
 namespace ChainComplex
+open scoped _root_.ChainComplex
 
 variable (C : Type u) [Category.{v} C] [Preadditive C]
 
@@ -120,12 +122,12 @@ def shiftFunctorAdd' (n₁ n₂ n₁₂ : ℤ) (h : n₁ + n₂ = n₁₂) :
     shiftFunctor C n₁₂ ≅ shiftFunctor C n₁ ⋙ shiftFunctor C n₂ where
   hom :=
   { app K :=
-    { f i := (K.shiftFunctorObjXIso n₁₂ i (i + n₂ + n₁) (by rw [← h, add_assoc, add_comm n₁])).hom
+    { f i := ((Stacks.ChainComplex.shiftFunctorObjXIso K n₁₂ i (i + n₂ + n₁) (by rw [← h, add_assoc, add_comm n₁]))).hom
       comm' i j hij := by simp [smul_smul, ← h, Int.negOnePow_add, mul_comm]}
     naturality {K L} f := by ext; simp [XIsoOfEq_hom_naturality] }
   inv := {
     app K :=
-    { f i := (K.shiftFunctorObjXIso n₁₂ i (i + n₂ + n₁) (by rw [← h, add_assoc, add_comm n₁])).inv
+    { f i := ((Stacks.ChainComplex.shiftFunctorObjXIso K n₁₂ i (i + n₂ + n₁) (by rw [← h, add_assoc, add_comm n₁]))).inv
       comm' i j hij := by simp [smul_smul, ← h, Int.negOnePow_add, mul_comm] }
     naturality {K L} f := by ext; simp [XIsoOfEq_inv_naturality] }
 
@@ -258,7 +260,7 @@ noncomputable def shiftShortComplexFunctorIso (n i i' : ℤ) (hi : i + n = i') :
     CategoryTheory.shiftFunctor (ChainComplex C ℤ) n ⋙ shortComplexFunctor C _ i ≅
       shortComplexFunctor C _ i' :=
   shiftShortComplexFunctor' C n _ i _ _ i' _
-    (by simp only [prev]; lia) hi (by simp only [next]; lia)
+    (by simp only [_root_.ChainComplex.prev]; lia) hi (by simp only [_root_.ChainComplex.next]; lia)
 
 variable [CategoryWithHomology C]
 
@@ -305,7 +307,7 @@ omit [CategoryWithHomology C] in
 subquotient cut out by `τ₂`. -/
 @[simp]
 lemma shiftScHom_τ₂ (K : ChainComplex C ℤ) (n i i' : ℤ) (hi : i + n = i') :
-    (K.shiftScHom n i i' hi).τ₂ = (K.XIsoOfEq hi).hom :=
+    ((Stacks.ChainComplex.shiftScHom K n i i' hi)).τ₂ = (K.XIsoOfEq hi).hom :=
   shiftShortComplexFunctorIso_hom_app_τ₂ C n i i' hi K
 
 /-- The identification `H_i(K[n]) ≅ H_{i+n}(K)` of 011B, at a fixed complex.
@@ -320,8 +322,8 @@ noncomputable def homologyShiftIso (K : ChainComplex C ℤ) (n a a' : ℤ) (ha' 
   (shiftIso C n a a' ha').app K
 
 lemma homologyShiftIso_hom (K : ChainComplex C ℤ) (n a a' : ℤ) (ha' : a + n = a') :
-    (K.homologyShiftIso n a a' ha').hom =
-      ShortComplex.homologyMap (K.shiftScHom n a a' ha') := by
+    ((Stacks.ChainComplex.homologyShiftIso K n a a' ha')).hom =
+      ShortComplex.homologyMap ((Stacks.ChainComplex.shiftScHom K n a a' ha')) := by
   simp only [homologyShiftIso, shiftScHom, shiftIso, Iso.app_hom, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
     Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.associator_inv_app,
@@ -346,8 +348,8 @@ lemma liftCycles_homologyπ_homologyShiftIso (K : ChainComplex C ℤ) {A : C} {n
     (f : A ⟶ (K⟦n⟧).X i) (j : ℤ) (hj : (ComplexShape.down ℤ).next i = j)
     (hf : f ≫ (K⟦n⟧).d i j = 0) (i' : ℤ) (hi' : i + n = i') (j' : ℤ)
     (hj' : (ComplexShape.down ℤ).next i' = j') :
-    (K⟦n⟧).liftCycles f j hj hf ≫ (K⟦n⟧).homologyπ i ≫ (K.homologyShiftIso n i i' hi').hom =
-      K.liftCycles (f ≫ (K.shiftFunctorObjXIso n i i' hi'.symm).hom) j' hj' (by
+    (K⟦n⟧).liftCycles f j hj hf ≫ (K⟦n⟧).homologyπ i ≫ ((Stacks.ChainComplex.homologyShiftIso K n i i' hi')).hom =
+      K.liftCycles (f ≫ ((Stacks.ChainComplex.shiftFunctorObjXIso K n i i' hi'.symm)).hom) j' hj' (by
         simp only [ChainComplex.next] at hj hj'
         obtain rfl : i' = i + n := hi'.symm
         obtain rfl : j = i - 1 := hj.symm
@@ -361,3 +363,4 @@ lemma liftCycles_homologyπ_homologyShiftIso (K : ChainComplex C ℤ) {A : C} {n
 end HomologyShift
 
 end ChainComplex
+end Stacks

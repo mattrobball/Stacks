@@ -53,19 +53,21 @@ localization of it, so the composite is essentially of finite presentation by
 * [Stacks Project, Tag 07DS](https://stacks.math.columbia.edu/tag/07DS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Precomposing a ring map essentially of finite presentation with a ring isomorphism gives a
 ring map essentially of finite presentation. -/
 theorem EssentiallyOfFinitePresentation.comp_ringEquiv_source {R R₂ S : Type u} [CommRing R]
-    [CommRing R₂] [CommRing S] {f : R →+* S} (hf : f.EssentiallyOfFinitePresentation)
-    (e : R₂ ≃+* R) : (f.comp (e : R₂ →+* R)).EssentiallyOfFinitePresentation := by
+    [CommRing R₂] [CommRing S] {f : R →+* S} (hf : (EssentiallyOfFinitePresentation f))
+    (e : R₂ ≃+* R) : (EssentiallyOfFinitePresentation (f.comp (e : R₂ →+* R))) := by
   let := f.toAlgebra
   obtain ⟨A, _, _, _, _, _, T, hloc⟩ := hf
   let := (f.comp (e : R₂ →+* R)).toAlgebra
@@ -85,7 +87,7 @@ of the target. -/
 theorem essentiallyOfFinitePresentation_respectsIso :
     RingHom.RespectsIso
       (fun {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) =>
-        f.EssentiallyOfFinitePresentation) :=
+        (EssentiallyOfFinitePresentation f)) :=
   ⟨fun _ e hf => hf.comp_ringEquiv e, fun _ e hf => hf.comp_ringEquiv_source e⟩
 
 /-- If `f : R →+* S` is of finite presentation and `q ⊆ S` is a prime ideal, then the induced
@@ -94,7 +96,7 @@ map of local rings `R_{f^{-1}q} → S_q` is essentially of finite presentation. 
 theorem EssentiallyOfFinitePresentation.localRingHom_of_finitePresentation {R S : Type u}
     [CommRing R] [CommRing S] (f : R →+* S) (hf : f.FinitePresentation) (q : Ideal S)
     [q.IsPrime] :
-    (Localization.localRingHom (q.comap f) q f rfl).EssentiallyOfFinitePresentation := by
+    (EssentiallyOfFinitePresentation (Localization.localRingHom (q.comap f) q f rfl)) := by
   set p := q.comap f with hp
   have hple : p.primeCompl ≤ Submonoid.comap f q.primeCompl := fun _ hx => hx
   have hle : p.primeCompl.map f ≤ q.primeCompl := by
@@ -129,7 +131,7 @@ theorem EssentiallyOfFinitePresentation.localRingHom_of_finitePresentation {R S 
 of finite presentation in the sense of `RingHom.EssentiallyOfFinitePresentation` satisfies
 `IsEssentiallyOfFinitePresentation`. -/
 theorem EssentiallyOfFinitePresentation.isEssentiallyOfFinitePresentation {R S : Type u}
-    [CommRing R] [CommRing S] {f : R →+* S} (hf : f.EssentiallyOfFinitePresentation) :
+    [CommRing R] [CommRing S] {f : R →+* S} (hf : (EssentiallyOfFinitePresentation f)) :
     IsEssentiallyOfFinitePresentation R S f := by
   obtain ⟨A, _, _, _, _, _, T, hloc⟩ := hf
   exact ⟨A, inferInstance, inferInstance, inferInstance, T, inferInstance,
@@ -138,14 +140,15 @@ theorem EssentiallyOfFinitePresentation.isEssentiallyOfFinitePresentation {R S :
 end RingHom
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every stalk map of a morphism of schemes locally of finite presentation is essentially of
 finite presentation. This is the finite-presentation analogue of
 `AlgebraicGeometry.LocallyOfFiniteType.stalkMap`. -/
-theorem LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFinitePresentation f] (x : X) :
-    (f.stalkMap x).hom.EssentiallyOfFinitePresentation :=
-  HasRingHomProperty.stalkMap_of_respectsIso (P := @LocallyOfFinitePresentation)
+theorem LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFinitePresentation f] (x : X) :
+    (RingHom.EssentiallyOfFinitePresentation (f.stalkMap x).hom) :=
+  AlgebraicGeometry.HasRingHomProperty.stalkMap_of_respectsIso (P := @AlgebraicGeometry.LocallyOfFinitePresentation)
     RingHom.essentiallyOfFinitePresentation_respectsIso
     (fun f hf J _ =>
       RingHom.EssentiallyOfFinitePresentation.localRingHom_of_finitePresentation f hf J)
@@ -154,3 +157,4 @@ theorem LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap {X 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -201,17 +201,17 @@ public theorem notMem_of_notMem (ψ : 𝒜 →+*ᵍ ℬ) {k : ℕ} {s : A} (hs :
 omit [GradedRing 𝒜] [GradedRing ℬ] in
 /-- A graded ring homomorphism preserves the grading extended to `ℤ` by zero. -/
 public theorem map_mem_integerGrading (ψ : 𝒜 →+*ᵍ ℬ) (i : ℤ) {m : A}
-    (hm : m ∈ integerGrading (S := A) 𝒜 i) : ψ m ∈ integerGrading (S := B) ℬ i := by
+    (hm : m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 i) : ψ m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := B) ℬ i := by
   by_cases hi : 0 ≤ i
-  · have hA : integerGrading (S := A) 𝒜 i = homogeneousSubmodule (S := A) 𝒜 i.toNat := by
-      simp [integerGrading, hi]
-    have hB : integerGrading (S := B) ℬ i = homogeneousSubmodule (S := B) ℬ i.toNat := by
-      simp [integerGrading, hi]
-    rw [hA, mem_homogeneousSubmodule] at hm
-    rw [hB, mem_homogeneousSubmodule]
+  · have hA : AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 i = AlgebraicGeometry.ProjectiveSpectrum.Proj.homogeneousSubmodule (S := A) 𝒜 i.toNat := by
+      simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi]
+    have hB : AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := B) ℬ i = AlgebraicGeometry.ProjectiveSpectrum.Proj.homogeneousSubmodule (S := B) ℬ i.toNat := by
+      simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi]
+    rw [hA, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hm
+    rw [hB, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule]
     exact ψ.map_mem hm
-  · have hA : integerGrading (S := A) 𝒜 i = ⊥ := by simp [integerGrading, hi]
-    have hB : integerGrading (S := B) ℬ i = ⊥ := by simp [integerGrading, hi]
+  · have hA : AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 i = ⊥ := by simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi]
+    have hB : AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := B) ℬ i = ⊥ := by simp [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hi]
     rw [hA, Submodule.mem_bot] at hm
     rw [hB, Submodule.mem_bot, hm, map_zero]
 
@@ -219,7 +219,7 @@ omit [GradedRing 𝒜] [GradedRing ℬ] in
 /-- A graded ring homomorphism preserves every shift of the grading: a homogeneous numerator
 for `𝒪_{Proj 𝒜}(n)` goes to one for `𝒪_{Proj ℬ}(n)`. -/
 public theorem map_mem_twistGrading (ψ : 𝒜 →+*ᵍ ℬ) (n i : ℤ) {m : A}
-    (hm : m ∈ twistGrading (S := A) 𝒜 n i) : ψ m ∈ twistGrading (S := B) ℬ n i :=
+    (hm : m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n i) : ψ m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n i :=
   map_mem_integerGrading 𝒜 ℬ ψ (i + n) hm
 
 /-! ### The comparison map on fibres -/
@@ -240,7 +240,7 @@ public def homogeneousFibreMap :
 underlying module of every twist of `𝒜` is `A` itself, so the fibre is the ordinary
 localization of `A` and the map is `Localization.localRingHom`. -/
 public def fibreMap :
-    ModuleFiber (M := A) 𝒜 x →+* ModuleFiber (M := B) ℬ y :=
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 x →+* AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := B) ℬ y :=
   Localization.localRingHom _ _ (ψ : A →+* B) (congrArg HomogeneousIdeal.toIdeal h)
 
 /-- The comparison map on fibres sends `a / s` to `ψ a / ψ s`. -/

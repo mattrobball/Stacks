@@ -29,37 +29,39 @@ satisfies `AlgebraicGeometry.Space.SiteContainsBaseChangeLimits`.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- `X` has a Noetherian approximation over `Spec ℤ` whose inverse system satisfies
 `AlgebraicGeometry.Space.SiteContainsBaseChangeLimits`. -/
 def HasConventionalNoetherianApproximation
-    (X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) : Prop :=
-  ∃ A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X,
+    (X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) : Prop :=
+  ∃ A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X,
     letI := A.preorder; letI := A.nonempty; letI := A.isDirected
-    SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ A.diagram
+    SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram
 
 variable {B hZ}
 
 /-- A conventional Noetherian approximation is a Noetherian approximation. -/
 theorem HasConventionalNoetherianApproximation.hasNoetherianApproximation
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (h : HasConventionalNoetherianApproximation B hZ X) :
-    HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X :=
+    HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X :=
   let ⟨A, _⟩ := h; ⟨A⟩
 
 /-- A conventional Noetherian approximation transports along an isomorphism; the inverse system
 is unchanged. -/
 theorem HasConventionalNoetherianApproximation.ofIso
-    {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (h : HasConventionalNoetherianApproximation B hZ X) (e : X ≅ Y) :
     HasConventionalNoetherianApproximation B hZ Y :=
   let ⟨A, hA⟩ := h; ⟨A.ofIso e, hA⟩
@@ -67,3 +69,4 @@ theorem HasConventionalNoetherianApproximation.ofIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

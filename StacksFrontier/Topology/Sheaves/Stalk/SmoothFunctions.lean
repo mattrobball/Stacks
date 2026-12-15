@@ -56,6 +56,7 @@ The sheaf condition for `C^∞_{ℝ^n}`, and its `ℝ`-vector space structure, a
 @[expose] public section
 
 
+namespace Stacks
 open Topology Filter TopologicalSpace CategoryTheory Opposite ContDiff
 open CategoryTheory.Limits
 
@@ -310,3 +311,4 @@ theorem smoothGerm_eq_iff (n : ℕ) (x : RealN n) (f₁ f₂ : RealN n → ℝ) 
     (f₁ : Filter.Germ (𝓝 x) ℝ) = (f₂ : Filter.Germ (𝓝 x) ℝ) ↔ f₁ =ᶠ[𝓝 x] f₂ :=
   Filter.Germ.coe_eq
 
+end Stacks

@@ -55,15 +55,17 @@ with the quotient projections rather than named, so that no choice of fibre prod
 * [Stacks Project, Tag 0DTF](https://stacks.math.columbia.edu/tag/0DTF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
   {X : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u}
   [HasSheafify (BigFppfOver.topology site S hS) (Type u)]
@@ -397,3 +399,4 @@ theorem quotientSheaf_isPullback_baseChange (j : PreRelation R U)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

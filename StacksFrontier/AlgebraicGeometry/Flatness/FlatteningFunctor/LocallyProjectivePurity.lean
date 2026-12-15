@@ -52,7 +52,8 @@ lemmas as the hypothesis `bc` they take.
 * [Stacks Project, Tag 05K6](https://stacks.math.columbia.edu/tag/05K6)
 -/
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 private lemma relativeAssassin_mem_of_iso {Y T : Scheme.{u}} (f : Y ⟶ T)
     {M N : Y.Modules} (e : M ≅ N) {x : Y}
@@ -837,3 +838,4 @@ public theorem isUniversallyPureRelative_of_pushforward_isLocallyProjective
 end AlgebraicGeometry
 
 end
+end Stacks

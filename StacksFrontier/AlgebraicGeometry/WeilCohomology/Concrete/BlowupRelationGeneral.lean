@@ -216,12 +216,12 @@ private theorem chowGroup_exceptionalPiece_eq_of_isEmpty {d : ℕ} [IsEmpty (exc
 include hr in
 /-- `E_d ⟶ Z ∩ X_d` has relative dimension `r - 1`, as `π` does. -/
 theorem relativeDimension_exceptionalPieceToCentre (hr0 : 0 < r) (d : ℕ) :
-    RelativeDimension (exceptionalPieceToCentre i d) (r - 1) := by
+    AlgebraicGeometry.RelativeDimension (exceptionalPieceToCentre i d) (r - 1) := by
   have h := AlgebraicGeometry.RelativeDimension.comp_of_flat (exceptionalPieceι i d)
     (exceptionalProj i).hom.left (relativeDimension_of_isOpenImmersion _)
     (relativeDimension_exceptionalProj_of_codimension i hr hr0)
   rw [zero_add] at h
-  exact RelativeDimension.of_isPullback (isPullback_exceptionalPieceToCentre i d) h
+  exact AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_exceptionalPieceToCentre i d) h
 
 include hr in
 /-- **The restriction of `π^*[Z]_m` to `E_d` is the flat pullback of `[Z ∩ X_d]_m` along
@@ -322,9 +322,9 @@ theorem chowGroupRestrict_flatPullbackChow_fundamentalChowClass_of_ne (hr0 : 0 <
   by_cases hrd : r ≤ d
   · have h0 : fundamentalChowClass (fieldChowSituation k) ((centrePart i d).ι ≫ Z.obj.hom) m =
         0 := by
-      have hY : RelativeDimension (𝟙 _ ≫ (centrePart i d).ι ≫ Z.obj.hom) (d - r) := by
+      have hY : AlgebraicGeometry.RelativeDimension (𝟙 _ ≫ (centrePart i d).ι ≫ Z.obj.hom) (d - r) := by
         have key : ∀ (q : (centrePart i d).toScheme ⟶ Spec (.of k)) [LocallyOfFiniteType q],
-            q = (centrePart i d).ι ≫ Z.obj.hom → RelativeDimension q (d - r) := by
+            q = (centrePart i d).ι ≫ Z.obj.hom → AlgebraicGeometry.RelativeDimension q (d - r) := by
           rintro q _ rfl; exact relativeDimension_centrePart i hr d
         exact key _ (Category.id_comp _)
       rw [fundamentalChowClass, fundamentalCycle,
@@ -449,8 +449,8 @@ theorem properChowPushforward_chowCohomologyCap_flatPullbackChow (hr0 : 0 < r) (
 open AlgebraicGeometry.VectorBundleKZero in
 /-- **`c_{r-1}(b^*α^∨ - [𝒪_{X'}(E)])` restricts to `c_{r-1}(𝓕^∨)` on `E_d`**, for `α` restricting
 to `[𝒞_{Z/X}]` (`pullback_blowupKClass`). -/
-theorem res_totalChernKClass_blowupKClass_heq (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (d : ℕ) :
+theorem res_totalChernKClass_blowupKClass_heq (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (d : ℕ) :
     TotalChowClass.res (exceptionalPieceι i d ≫ (exceptionalHom i).hom.left)
         (Category.assoc _ _ _)
         (totalChernKClass (fieldChowSituation k) (blowupObj i).obj.hom (blowupKClass i α))
@@ -502,15 +502,15 @@ open AlgebraicGeometry.VectorBundleKZero in
 /-- **`j^!θ` on the part `E_d` is `γ_{d-r}|_{E_d} = c_{r-1}(𝓕^∨)|_{E_d} ∩ [E_d]`** (the Gysin
 map of the regular immersion `j` on the part `X'_d`, Stacks 0FF6 and 0FF7, the piece `E_d` having
 dimension `d - 1`). -/
-theorem regularImmersionPartGysin_blowupTheta_heq (hr0 : 0 < r) (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (e : ℕ) :
+theorem regularImmersionPartGysin_blowupTheta_heq (hr0 : 0 < r) (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (e : ℕ) :
     regularImmersionPartGysin (blowupObj i).obj.hom (exceptionalHom i).hom.left
         (isRegularImmersion_of_isClosedImmersion (exceptionalHom i)) e (e + 1) ((r - 1 : ℕ) : ℤ)
         (blowupTheta i α r (e + 1)) ≍
       chowGroupRestrict (fieldChowSituation k) (exceptionalObj i).obj.hom
         (exceptionalPieceι i (e + 1) ≫ (exceptionalObj i).obj.hom) (exceptionalPieceι i (e + 1))
         rfl _ (excessPullbackCap i hr hr0 ((e : ℤ) - ((r - 1 : ℕ) : ℤ))) := by
-  have hP : RelativeDimension (exceptionalPieceι i (e + 1) ≫ (exceptionalHom i).hom.left ≫
+  have hP : AlgebraicGeometry.RelativeDimension (exceptionalPieceι i (e + 1) ≫ (exceptionalHom i).hom.left ≫
       (blowupObj i).obj.hom) e := by
     have h := relativeDimension_exceptionalPiece i (e + 1)
     rwa [Nat.add_sub_cancel] at h
@@ -541,8 +541,8 @@ Gysin map of the regular immersion `j : E ⟶ X'` on the part `X'_{e+1}` of `X'`
 `CH_{e-(r-1)}(E_{e+1})`, `E_{e+1} = E ×_{X'} X'_{e+1}`, whose pushforward to `Z` is the
 fundamental class `[Z]_{e-(r-1)}`, the sum of the components of `Z` of dimension `e - (r - 1)`. -/
 theorem properChowPushforward_regularImmersionPartGysin_blowupTheta (hr0 : 0 < r)
-    (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (e : ℕ) :
+    (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (e : ℕ) :
     properChowPushforward (fieldChowSituation k)
         (exceptionalPieceι i (e + 1) ≫ (exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom)
         Z.obj.hom (exceptionalPieceι i (e + 1) ≫ (exceptionalProj i).hom.left)
@@ -733,8 +733,8 @@ open AlgebraicGeometry.VectorBundleKZero in
 `[E] · θ = [E_d] · θ = (E_d ⟶ X')_*(c_{r-1}|_{E_d} ∩ [E_d])` by Tag 0FFE and 0FF7 for the
 regular immersion `E_d ⟶ X'`, and `γ_{d-r}` is the pushforward of `c_{r-1}|_{E_d} ∩ [E_d]`. -/
 theorem codimensionIntersectionProduct_exceptional_blowupTheta_apply_heq (hr0 : 0 < r)
-    (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (d : ℕ)
+    (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) (d : ℕ)
     (hd : r ≤ d) :
     codimensionIntersectionProduct k (blowupObj i).obj.hom 1 ((r - 1 : ℕ) : ℤ)
         (closedSubschemeClass (blowupObj i).obj.hom (exceptionalHom i).hom.left 1)
@@ -749,10 +749,10 @@ theorem codimensionIntersectionProduct_exceptional_blowupTheta_apply_heq (hr0 : 
   set jd := exceptionalPieceι i d ≫ (exceptionalHom i).hom.left
   have : Smooth (jd ≫ (blowupObj i).obj.hom) := by
     rw [Category.assoc, Over.w (exceptionalHom i).hom]; infer_instance
-  have hY : RelativeDimension (jd ≫ (blowupObj i).obj.hom) (d - 1) := by
+  have hY : AlgebraicGeometry.RelativeDimension (jd ≫ (blowupObj i).obj.hom) (d - 1) := by
     have key : ∀ (q : exceptionalPiece i d ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType q],
         q = exceptionalPieceι i d ≫ (exceptionalHom i).hom.left ≫ (blowupObj i).obj.hom →
-        RelativeDimension q (d - 1) := by
+        AlgebraicGeometry.RelativeDimension q (d - 1) := by
       rintro q _ rfl; exact relativeDimension_exceptionalPiece i d
     exact key _ (Category.assoc _ _ _)
   -- `[E] · θ = [E_d] · θ` on `X'_d`
@@ -810,8 +810,8 @@ open AlgebraicGeometry.VectorBundleKZero in
 and `CH^{1+(r-1)}(X')`, for `X` not necessarily equidimensional: on the part `X'_d` both are the
 restriction of `j_*(c_{r-1}(𝓕^∨) ∩ π^*[Z]_{d-r})`. -/
 theorem codimensionGysin_closedSubschemeClass_heq_blowupTheta_of_codimension (hr0 : 0 < r)
-    (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
+    (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
     codimensionGysin (blowupObj i).obj.hom X.obj.hom (Over.w (blowupHom i).hom) (r : ℤ)
         (closedSubschemeClass X.obj.hom i.hom.left (r : ℤ)) ≍
       codimensionIntersectionProduct k (blowupObj i).obj.hom 1 ((r - 1 : ℕ) : ℤ)
@@ -856,8 +856,8 @@ The cycle is `θ = c_{r-1}(b^*α^∨ - [𝒪_{X'}(E)]) ∩ [X']`
 theorem exists_blowup_relations {r : ℕ} (hr0 : 0 < r)
     (hr : ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = r)
-    (hK : ∃ α : VectorBundleKZero X.obj.left,
-      VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
+    (hK : ∃ α : AlgebraicGeometry.VectorBundleKZero X.obj.left,
+      AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
     ∃ θ : codimensionChowGroup k (blowupObj i).obj.hom ((r - 1 : ℕ) : ℤ),
       codimensionGysin (blowupObj i).obj.hom X.obj.hom (Over.w (blowupHom i).hom) (r : ℤ)
           (closedSubschemeClass X.obj.hom i.hom.left (r : ℤ)) ≍

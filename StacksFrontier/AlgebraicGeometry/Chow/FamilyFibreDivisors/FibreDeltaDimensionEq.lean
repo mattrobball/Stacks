@@ -53,7 +53,7 @@ Every irreducible component of an effective Cartier divisor on an integral schem
 delta-dimension one less than the scheme (Tag 02RK), and the delta-dimension of the divisor is the
 supremum over its components. -/
 theorem schemeDeltaDimension_isEffectiveCartierDivisor_eq {Y : Scheme.{u}} (p : Y ⟶ C.S)
-    [LocallyOfFiniteType p] [IsIntegral Y] (D : Y.IdealSheafData)
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y] (D : Y.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (hne : Nonempty (irreducibleComponents D.subscheme)) :
     schemeDeltaDimension C (D.subschemeι ≫ p) = schemeDeltaDimension C p + (-1 : ℤ) := by
@@ -81,7 +81,7 @@ private theorem schemeDeltaDimension_ne_bot_of_nonempty {Y : Scheme.{u}} (p : Y 
 /-- **The delta-dimension of a nonempty zero fibre.** For an integral `W` not contained in the
 image of the zero section and meeting it, the zero fibre of `W` has delta-dimension exactly one
 less than `W`. -/
-theorem schemeDeltaDimension_zeroFiber_eq_add_neg_one [IsIntegral W.subscheme]
+theorem schemeDeltaDimension_zeroFiber_eq_add_neg_one [AlgebraicGeometry.IsIntegral W.subscheme]
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
     (hne : Nonempty (irreducibleComponents (zeroDivisor f W).subscheme)) :
     schemeDeltaDimension C ((zeroFiber f W).subschemeι ≫ f) =
@@ -92,7 +92,7 @@ theorem schemeDeltaDimension_zeroFiber_eq_add_neg_one [IsIntegral W.subscheme]
 
 /-- **The delta-dimension of a nonempty infinity fibre.** The infinity-section twin of
 `Stacks.Chow.schemeDeltaDimension_zeroFiber_eq_add_neg_one`. -/
-theorem schemeDeltaDimension_infinityFiber_eq_add_neg_one [IsIntegral W.subscheme]
+theorem schemeDeltaDimension_infinityFiber_eq_add_neg_one [AlgebraicGeometry.IsIntegral W.subscheme]
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f))
     (hne : Nonempty (irreducibleComponents (infinityDivisor f W).subscheme)) :
     schemeDeltaDimension C ((infinityFiber f W).subschemeι ≫ f) =
@@ -103,7 +103,7 @@ theorem schemeDeltaDimension_infinityFiber_eq_add_neg_one [IsIntegral W.subschem
 
 /-- **A family of relative dimension `k + 1` with a nonempty zero fibre has a zero fibre of
 delta-dimension `k`.** -/
-theorem schemeDeltaDimension_zeroFiber_eq [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_zeroFiber_eq [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
@@ -119,7 +119,7 @@ theorem schemeDeltaDimension_zeroFiber_eq [IsIntegral W.subscheme] {k : ℤ}
 
 /-- **A family of relative dimension `k + 1` with a nonempty infinity fibre has an infinity fibre
 of delta-dimension `k`.** -/
-theorem schemeDeltaDimension_infinityFiber_eq [IsIntegral W.subscheme] {k : ℤ}
+theorem schemeDeltaDimension_infinityFiber_eq [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1)
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f))
@@ -135,7 +135,7 @@ theorem schemeDeltaDimension_infinityFiber_eq [IsIntegral W.subscheme] {k : ℤ}
 
 /-- The relative dimension of the generic point of an integral `W` from its delta-dimension. -/
 private theorem relativeDimension_genericPoints_eq_of_schemeDeltaDimension_familyBase
-    [IsIntegral W.subscheme] {k : ℤ}
+    [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (h : schemeDeltaDimension C (familyBase f W) + (-1 : ℤ) = (k : EInt)) :
     ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase f W) ξ.val = k + 1 := by
@@ -151,7 +151,7 @@ private theorem relativeDimension_genericPoints_eq_of_schemeDeltaDimension_famil
 `W` not contained in the image of the zero section, if the zero fibre of `W` has delta-dimension
 `k` then the generic point of `W` has relative dimension `k + 1` over the base. -/
 theorem relativeDimension_genericPoints_eq_of_schemeDeltaDimension_zeroFiber_eq
-    [IsIntegral W.subscheme] {k : ℤ}
+    [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection f))
     (hk : schemeDeltaDimension C ((zeroFiber f W).subschemeι ≫ f) = (k : EInt)) :
     ∀ ξ : genericPoints W.subscheme,
@@ -168,7 +168,7 @@ theorem relativeDimension_genericPoints_eq_of_schemeDeltaDimension_zeroFiber_eq
 infinity-section twin of
 `Stacks.Chow.relativeDimension_genericPoints_eq_of_schemeDeltaDimension_zeroFiber_eq`. -/
 theorem relativeDimension_genericPoints_eq_of_schemeDeltaDimension_infinityFiber_eq
-    [IsIntegral W.subscheme] {k : ℤ}
+    [AlgebraicGeometry.IsIntegral W.subscheme] {k : ℤ}
     (hInf : ¬ Set.range W.subschemeι ⊆ Set.range (infinitySection f))
     (hk : schemeDeltaDimension C ((infinityFiber f W).subschemeι ≫ f) = (k : EInt)) :
     ∀ ξ : genericPoints W.subscheme,

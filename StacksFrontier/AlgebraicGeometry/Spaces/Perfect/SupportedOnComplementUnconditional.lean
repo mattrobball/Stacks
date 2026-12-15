@@ -51,6 +51,7 @@ companions (`AlgebraicGeometry.Space.shortExact_edsShriekMayerVietoris`) it give
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
@@ -63,13 +64,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -91,7 +93,7 @@ theorem isZero_etaleModulePullback_mapDerivedCategory_of_cohomologySupportedOn
     IsZero ((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategory.obj E) := by
   rw [DerivedCategory.isZero_iff_forall_isZero_homology]
   intro n
-  refine (((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso n).app
+  refine (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) n)).app
     E).isZero_iff.mpr ?_
   refine (supportOfSheaf_eq_empty_iff_isZero B S hS Y _).mp ?_
   rw [Functor.comp_obj, supportOfSheaf_toSheaf_etaleModulePullback]
@@ -230,3 +232,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

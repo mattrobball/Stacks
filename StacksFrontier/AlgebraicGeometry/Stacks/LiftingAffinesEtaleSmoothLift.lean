@@ -50,19 +50,21 @@ part (1)), the definition the library uses throughout.
 * [Stacks Project, Tag 05WT](https://stacks.math.columbia.edu/tag/05WT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `s : F ⟶ G` of algebraic spaces with `s ≫ p` étale for a smooth `p`, followed by a
 smooth `q`, is locally of finite presentation (**Stacks 05WT**). -/
-theorem _root_.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_comp_of_isEtale_comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_comp_of_isEtale_comp
     {F G H K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (hH : IsAlgebraicSpace B S hS H)
     (hK : IsAlgebraicSpace B S hS K) (s : F ⟶ G) (p : G ⟶ H) (q : G ⟶ K)
@@ -90,18 +92,18 @@ theorem exists_local_etaleSmoothLift_of_twoFibreProduct
     {U : AlgebraicSpaces B S hS} (iU : U ⟶ Space.yonedaSpace _ _ _ U') [Mono iU.hom]
     (a : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U ⟶ 𝒳)
     {γ : (algebraicSpaceStackFunctor.{u, w} B S hS).map iU ≫ b ≅ a ≫ ι}
-    (hU : IsTwoFibreProduct (⟨_, _, _, γ⟩ : TwoCommSq b ι))
+    (hU : CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq b ι))
     {V₀ : AlgebraicSpaces B S hS} (p : V₀ ⟶ W) (q : V₀ ⟶ U)
     (γV : (algebraicSpaceStackFunctor.{u, w} B S hS).map p ≫ x ≅
       (algebraicSpaceStackFunctor.{u, w} B S hS).map q ≫ a)
     (hp : Space.IsSmooth B S hS p.hom) (hq : Space.IsSmooth B S hS q.hom)
-    (T : BigFppfOver B S hS) (t : yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
-    (hs : ∃ s : yoneda.obj T ⟶ V₀.obj, s ≫ p.hom = t)
+    (T : BigFppfOver B S hS) (t : CategoryTheory.yoneda.obj T ⟶ W.obj) (ht : Space.IsEtale B S hS t)
+    (hs : ∃ s : CategoryTheory.yoneda.obj T ⟶ V₀.obj, s ≫ p.hom = t)
     (y : (BigFppfOver.toScheme B S hS).obj T) :
-    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (yoneda.map m ≫ t))
+    ∃ (A : BigFppfOver B S hS) (m : A ⟶ T) (hm : Space.IsEtale B S hS (CategoryTheory.yoneda.map m ≫ t))
       (ξ : EtaleSmoothLift B S hS ι hι W x hx),
       y ∈ Set.range ((BigFppfOver.toScheme B S hS).map m) ∧
-      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (yoneda.map m ≫ t) hm := by
+      ξ.base = Space.SpacesEtale.ofRepresentable B S hS W A (CategoryTheory.yoneda.map m ≫ t) hm := by
   obtain ⟨s, hsp⟩ := hs
   let e : Space.yonedaSpace _ _ _ T ⟶ U :=
     (ObjectProperty.homMk s : Space.yonedaSpace _ _ _ T ⟶ V₀) ≫ q
@@ -138,7 +140,7 @@ theorem exists_isEtaleCovering_etaleSmoothLift
   have := hmono
   choose V₀ p q γV hV' hp hpsurj using exists_smooth_surjective_twoFibreProduct x a ha has
   have hq : Space.IsSmooth B S hS q.hom :=
-    isSmooth_fst_of_isTwoFibreProduct_of_isRelativelySmooth (isTwoFibreProduct_swap hV'.some)
+    isSmooth_fst_of_isTwoFibreProduct_of_isRelativelySmooth (CategoryTheory.Bicategory.isTwoFibreProduct_swap hV'.some)
       (isRelativelySmooth_of_isSmooth_space_source x hx)
   exact exists_etaleCovering_etaleSmoothLift_of_local B S hS ι hι W x hx V₀ p hp hpsurj
     (fun T t ht hs y => exists_local_etaleSmoothLift_of_twoFibreProduct B S hS ι hι W x hx b hb iU a
@@ -147,3 +149,4 @@ theorem exists_isEtaleCovering_etaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

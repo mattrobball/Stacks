@@ -42,18 +42,18 @@ public theorem irreducibleSpace_of_isOpenImmersion_affineLine [Nonempty W] : Irr
 
 include eW in
 /-- A nonempty open of `𝔸¹_k` is integral. -/
-public theorem isIntegral_of_isOpenImmersion_affineLine [Nonempty W] : IsIntegral W := by
+public theorem isIntegral_of_isOpenImmersion_affineLine [Nonempty W] : AlgebraicGeometry.IsIntegral W := by
   have := irreducibleSpace_of_isOpenImmersion_affineLine eW
-  have : IsReduced W := isReduced_of_isOpenImmersion eW
+  have : AlgebraicGeometry.IsReduced W := isReduced_of_isOpenImmersion eW
   exact isIntegral_of_irreducibleSpace_of_isReduced W
 
 include eW in
 /-- **A nonempty open of `𝔸¹_k` smooth of relative dimension one is a curve.** -/
 public theorem isCurve_of_isOpenImmersion_affineLine [Nonempty W] [LocallyOfFiniteType fW]
-    [QuasiCompact fW] [IsSeparated fW] [SmoothOfRelativeDimension 1 fW] : IsCurve k fW :=
+    [QuasiCompact fW] [IsSeparated fW] [SmoothOfRelativeDimension 1 fW] : AlgebraicGeometry.IsCurve k fW :=
   have := isIntegral_of_isOpenImmersion_affineLine eW
   { topologicalKrullDim_eq_one := by
-      rw [topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW]
+      rw [AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW]
       rfl }
 
 /-- **A nonempty open of `𝔸¹_k` smooth of relative dimension one is affine**: it is not proper
@@ -65,7 +65,7 @@ public theorem isAffine_of_isOpenImmersion_affineLine [Nonempty W]
   have := irreducibleSpace_of_isOpenImmersion_affineLine eW
   have := isCurve_of_isOpenImmersion_affineLine fW eW
   refine isAffine_of_not_isProper_of_irreducibleSpace fW
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW).le fun hP => ?_
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 fW).le fun hP => ?_
   have : IsProper fW := hP
   have : UniversallyClosed (eW ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))) := by
     rw [heW]
@@ -77,7 +77,7 @@ public theorem isAffine_of_isOpenImmersion_affineLine [Nonempty W]
       (Set.range_nonempty _)
   have : Surjective eW := ⟨Set.range_eq_univ.1 huniv⟩
   have : IsIso eW := (isIso_iff_isOpenImmersion_and_surjective eW).2 ⟨inferInstance, inferInstance⟩
-  exact not_isAffine_of_isCurve k fW (IsAffine.of_isIso eW)
+  exact AlgebraicGeometry.not_isAffine_of_isCurve k fW (IsAffine.of_isIso eW)
 
 end AffineLine
 
@@ -95,8 +95,8 @@ public theorem isFinite_closedComplementι_comp_of_irreducibleSpace [Irreducible
   exact isFinite_closedComplementι_comp jW fW
 
 /-- The reduced closed complement is reduced. -/
-public instance isReduced_closedComplement : IsReduced (closedComplement jW) :=
-  Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+public instance isReduced_closedComplement : AlgebraicGeometry.IsReduced (closedComplement jW) :=
+  AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
 
 /-- A point outside the open lies on the closed complement. -/
 public theorem mem_range_closedComplementι {y : W} (hy : y ∉ Set.range jW.base) :

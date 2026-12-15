@@ -47,11 +47,13 @@ closed immersion.
 * [Stacks Project, Tag 0DPZ](https://stacks.math.columbia.edu/tag/0DPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,22 +66,22 @@ out of an object given by the terminal morphism of schemes. With this unique mor
 `AlgebraicGeometry.schemeOverIntegers` is definitionally the reindexing
 `CategoryTheory.Functor.sliceAtTerminal` along it. -/
 def isTerminal_obj_integerBase : Limits.IsTerminal (B.obj hZ) :=
-  Limits.IsTerminal.ofUniqueHom (fun X ↦ ObjectProperty.homMk (specULiftZIsTerminal.from X.obj))
+  Limits.IsTerminal.ofUniqueHom (fun X ↦ ObjectProperty.homMk (AlgebraicGeometry.specULiftZIsTerminal.from X.obj))
     fun _ _ ↦ by
       apply ObjectProperty.hom_ext
-      exact specULiftZIsTerminal.hom_ext _ _
+      exact AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _
 
 /-- The second assertion of Stacks 0D3Z at the raised morphism universe: polarized families are
 fibred in groupoids over the big fppf site of `Spec(ℤ)`. -/
 theorem isFiberedInGroupoids_polarizedProjectionOver_unconditional :
-    (polarizedProjectionOver B hZ).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedProjectionOver B hZ)) :=
   (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B).uliftHomDown
 
 /-- The stack `𝒫olarized` of polarized proper schemes (Stacks 0D1M) as an object of the
 2-category of categories fibred in groupoids over the big fppf site of `Spec(ℤ)`. -/
 def polarizedFiberedCategoryUnconditional :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
-  CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedProjectionOver B hZ))
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (polarizedProjectionOver B hZ))
     (isFiberedInGroupoids_polarizedProjectionOver_unconditional B hZ)
 
 /-- Forgetting the polarization (Stacks 0D3Y), as a 1-morphism of categories fibred in groupoids
@@ -96,14 +98,14 @@ def polarizedToCartesianProperFlatHomUnconditional :
 is the forgetful 1-morphism of Stacks 0D3Y and the inclusion of Stacks 0D50, and the apex is the
 canonical 2-fibre product of Stacks 0040. -/
 def polarizedCurvesSquareUnconditionalUp :
-    Bicategory.TwoCommSq (polarizedToCartesianProperFlatHomUnconditional B hZ)
+    CategoryTheory.Bicategory.TwoCommSq (polarizedToCartesianProperFlatHomUnconditional B hZ)
       (curvesToCartesianProperFlatHom B hZ) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
 
 /-- *PolarizedCurves*, the 2-fibre product `𝒞urves ×_{𝒮paces'_{fp, flat, proper}} 𝒫olarized`: a
 family of curves together with a relatively ample invertible module on its total space. -/
 def polarizedCurvesFiberedCategoryUnconditional :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   (polarizedCurvesSquareUnconditionalUp B hZ).pt
 
 /-- The projection `PolarizedCurves ⟶ 𝒫olarized`, which forgets the bound on the relative
@@ -117,8 +119,8 @@ def polarizedCurvesToPolarizedUnconditionalUp :
 being the canonical one. Being a 2-fibre product is terminality in the category of 2-commutative
 squares over the cospan, so this is data rather than a proposition. -/
 def isTwoFibreProduct_polarizedCurvesSquareUnconditionalUp :
-    Bicategory.IsTwoFibreProduct (polarizedCurvesSquareUnconditionalUp B hZ) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+    CategoryTheory.Bicategory.IsTwoFibreProduct (polarizedCurvesSquareUnconditionalUp B hZ) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
 
 /-! ### Stacks 0DPZ -/
 
@@ -162,3 +164,4 @@ theorem isClosedImmersion_polarizedCurvesToPolarized_unconditional :
 end AlgebraicGeometry
 
 end
+end Stacks

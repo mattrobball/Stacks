@@ -22,6 +22,7 @@ Stacks 0ES9 in `A^*(X)` (`StacksFrontier.AlgebraicGeometry.Spaces.Chow.ChernClas
 * [Stacks Project, Tag 0ES9](https://stacks.math.columbia.edu/tag/0ES9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -29,11 +30,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.Space.PrivateChern
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry.Space.PrivateChern
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {D : BaseSpaceDimensionSituation.{u}}
 
@@ -61,3 +63,4 @@ theorem totalChernCap_shortExact {X : D.Ambient} {sX : X ⟶ D.space} (hX : D.Is
 end AlgebraicGeometry.Space
 
 end
+end Stacks

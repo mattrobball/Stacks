@@ -31,7 +31,7 @@ namespace Stacks.AlgebraicGeometry.ProperSectionsGeom
 
 /-- **A finite reduced scheme over a perfect field is étale over it.** -/
 theorem etale_of_isFinite_of_isReduced {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsFinite f] [IsReduced X] : Etale f := by
+    (f : X ⟶ Spec (.of k)) [IsFinite f] [AlgebraicGeometry.IsReduced X] : Etale f := by
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   obtain ⟨h, -⟩ := etale_globalSections_of_geometricallyReduced k f
   have : IsAffine X := isAffine_of_isAffineHom f

@@ -39,17 +39,19 @@ This file proves the corrected statement for the relative derived Isom functor o
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y W W' : AlgebraicSpaces B S hS}
 
 /-- Composing test schemes with `j` and then with `ι'` is composing them with `j ≫ ι'`. -/
@@ -86,24 +88,24 @@ theorem isAffineFinitePresentationAlgebraicSpaceOver_restrict_relativeDerivedIso
     IsAffineFinitePresentationAlgebraicSpaceOver W
       ((CostructuredArrow.map ι).op ⋙ relativeDerivedIsomFunctor f M N) := by
   have sq := (smallEtaleDerivedPullbackData B S hS).isPullback_relIsoFunctor
-    (PullbackData.ConeTo.ofOver (baseChangeOver f))
+    (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f))
     (smallEtaleDerivedPullbackData_isCoherent B S hS) M N
   have sq' : IsPullback
       (Functor.whiskerLeft (CostructuredArrow.map ι).op
         ((smallEtaleDerivedPullbackData B S hS).relIsoToPairs
-          (PullbackData.ConeTo.ofOver (baseChangeOver f))
+          (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f))
           (smallEtaleDerivedPullbackData_isCoherent B S hS) M N))
       (Functor.whiskerLeft (CostructuredArrow.map ι).op
         ((smallEtaleDerivedPullbackData B S hS).relIsoToPUnit
-          (PullbackData.ConeTo.ofOver (baseChangeOver f))
+          (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f))
           (smallEtaleDerivedPullbackData_isCoherent B S hS) M N))
       (Functor.whiskerLeft (CostructuredArrow.map ι).op
         ((smallEtaleDerivedPullbackData B S hS).relHomComposition
-          (PullbackData.ConeTo.ofOver (baseChangeOver f))
+          (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f))
           (smallEtaleDerivedPullbackData_isCoherent B S hS) M N))
       (Functor.whiskerLeft (CostructuredArrow.map ι).op
         ((smallEtaleDerivedPullbackData B S hS).relHomIdentities
-          (PullbackData.ConeTo.ofOver (baseChangeOver f))
+          (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver f))
           (smallEtaleDerivedPullbackData_isCoherent B S hS) M N)) :=
     IsPullback.of_forall_isPullback_app fun T => sq.app ((CostructuredArrow.map ι).op.obj T)
   exact IsAffineFinitePresentationAlgebraicSpaceOver.of_isPullback sq'
@@ -223,7 +225,7 @@ theorem complexesIsom_corrected_of_opens
       (relativeDerivedHomFunctor (D.projection A.T) A.E A.E))
     (hE'E' : IsAffineFinitePresentationAlgebraicSpaceOver _
       (relativeDerivedHomFunctor (D.projection A.T) E' E')) :
-    Nonempty ((complexesFunctor D).isomPresheaf ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ ≅
+    Nonempty ((CategoryTheory.Functor.isomPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩) ≅
       (overSchemeTest A.T.left).op ⋙ relativeDerivedIsomFunctor (D.projection A.T) A.E E') ∧
     ∃ (W : AlgebraicSpaces B S hS) (ι : W ⟶ (schemeSpaceFunctor B S hS).obj A.T.left),
       IsOpenImmersion B S hS ι.hom ∧ IsQuasiCompact B S hS ι.hom ∧
@@ -244,3 +246,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

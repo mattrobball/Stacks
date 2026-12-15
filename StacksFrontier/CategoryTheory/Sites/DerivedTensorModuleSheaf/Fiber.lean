@@ -43,7 +43,7 @@ and sections share one universe.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w v u
 
@@ -87,7 +87,7 @@ def sheafFiberTotalComplexIso (K L : CochainComplex (Sheaf J (ModuleCat.{w} Λ))
       totalComplex (curriedTensor _)
         (((moduleSheafFiber Λ Φ).mapHomologicalComplex _).obj K)
         (((moduleSheafFiber Λ Φ).mapHomologicalComplex _).obj L) :=
-  Functor.mapBifunctorTotalIso (curriedTensor _) (curriedTensor _) (moduleSheafFiber Λ Φ)
+  CategoryTheory.Functor.mapBifunctorTotalIso (curriedTensor _) (curriedTensor _) (moduleSheafFiber Λ Φ)
     (moduleSheafFiber Λ Φ) (moduleSheafFiber Λ Φ)
     (fun A B => (Functor.Monoidal.μIso (moduleSheafFiber Λ Φ) A B).symm)
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
@@ -108,11 +108,11 @@ theorem kFlat_sheafFiber {P : CochainComplex (Sheaf J (ModuleCat.{w} Λ)) ℤ}
   have : c.Additive := Functor.additive_of_preserves_binary_products _
   let eM : ((moduleSheafFiber Λ Φ).mapHomologicalComplex _).obj
       ((c.mapHomologicalComplex _).obj M) ≅ M :=
-    (Functor.mapHomologicalComplexCompIso (Sites.constantSheafFiberNatIso Φ) _).app M ≪≫
+    (Functor.mapHomologicalComplexCompIso (CategoryTheory.Sites.constantSheafFiberNatIso Φ) _).app M ≪≫
       (Functor.mapHomologicalComplexIdIso (ModuleCat.{w} Λ) _).app M
   let e := sheafFiberTotalComplexIso Φ ((c.mapHomologicalComplex _).obj M) P ≪≫
     (((curriedTensor _).map₂HomologicalComplex _ _ _).mapIso eM).app _
-  exact fun i => ((hP _ (fun i => (hM i).map c) i).map (moduleSheafFiber Λ Φ)).of_iso e
+  exact fun i => ((HomologicalComplex.ExactAt.map (hP _ (fun i => (HomologicalComplex.ExactAt.map (hM i) c)) i) (moduleSheafFiber Λ Φ))).of_iso e
 
 /-- **The fibre of an extension of scalars is the extension of scalars of the fibre.** For a
 ring homomorphism `f : Λ →+* S`, the fibre at `Φ` of the sheafification of `U ↦ S ⊗_Λ F(U)` is

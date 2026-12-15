@@ -29,7 +29,7 @@ then the identification holds.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Representation
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -37,24 +37,24 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **`Hⁱ_c(X_k̄, Fₙ)` with `ℤ_ℓ`-coefficients is `Hⁱ_c(X_k̄, Fₙ)` with `ℤ/ℓⁿ⁺¹`-coefficients**,
@@ -173,10 +173,10 @@ end Quotient
 
 section Representation
 
-variable [ConnectedSpace X.obj] (x : GeometricPoint X.obj) {r : ℕ}
-  (τ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ)
-  [CompactSpace (EtaleFundamentalGroup X.obj x)]
-  (H : Subgroup (EtaleFundamentalGroup X.obj x)) [H.Normal] (φ : EtaleFundamentalGroup X.obj x)
+variable [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ}
+  (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ)
+  [CompactSpace (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)]
+  (H : Subgroup (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) [H.Normal] (φ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x)
 
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **A level isomorphism with the level coinvariants is one with the quotient of

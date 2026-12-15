@@ -46,11 +46,11 @@ complexes they come from.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.GlobalKunneth Stacks.Cohomology.BoxKunneth
 open Stacks.DerivedTensor.RingedSite
-open RingedSpaceModuleAdjunction AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open scoped CategoryTheory.Prod Stacks.Topology.SheafTensorAdditiveOnOpens
 
 universe u
@@ -113,19 +113,19 @@ theorem pullbackFormsOfEq_eq (h : inverseImageBase f' ⟶ inverseImageBase f)
 inverse-image ringed spaces equal to the one attached to the square. -/
 theorem deRhamCohomologyPullback_eq_homologyPullback_ofEq
     (h : inverseImageBase f' ⟶ inverseImageBase f) (e : inverseImageBaseMap g' f' f g w = h)
-    (m : ℤ) (ξ : Scheme.Hom.deRhamCohomology f m) :
+    (m : ℤ) (ξ : AlgebraicGeometry.Scheme.Hom.deRhamCohomology f m) :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras f')
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f'))
-        m).hom.hom ((Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ) =
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f')
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f'))
+        m).hom.hom ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback g' f f' g w m).hom ξ) =
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing (inverseImageBase f'))) m).map
           ((baseSections (inverseImageBase f')).map (pullbackFormsOfEq g' f' f g w h e))).hom
         (Stacks.Cohomology.HomologyPullback.homologyPullback h
           (DerivedCategory.Q.obj (deRhamComplexInt f)) m
           ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-            (Scheme.Hom.deRhamAlgebras f)
-            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras f))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f)
+            (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f))
             m).hom.hom ξ)) := by
   let := @HasDerivedCategory.standard.{u, u + 1}
   subst e
@@ -150,7 +150,7 @@ theorem snd_comp_eq : pullback.snd a b ≫ b = (pullback.fst a b ≫ a) ≫ 𝟙
 def fstFormsQ :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     (derivedPullback (fstProjection a b)).obj
-        (DerivedCategory.Q.obj (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a))) ⟶
+        (DerivedCategory.Q.obj (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a))) ⟶
       DerivedCategory.Q.obj (deRhamCochainComplex (pullback.fst a b ≫ a)) :=
   letI := @HasDerivedCategory.standard.{u, u + 1}
   (derivedPullback (fstProjection a b)).map
@@ -162,7 +162,7 @@ def fstFormsQ :
 def sndFormsQ :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     (derivedPullback (sndProjection a b)).obj
-        (DerivedCategory.Q.obj (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b))) ⟶
+        (DerivedCategory.Q.obj (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b))) ⟶
       DerivedCategory.Q.obj (deRhamCochainComplex (pullback.fst a b ≫ a)) :=
   letI := @HasDerivedCategory.standard.{u, u + 1}
   (derivedPullback (sndProjection a b)).map
@@ -172,7 +172,7 @@ def sndFormsQ :
 
 /-- The canonical map `p^{-1}Ω^•_{X/S} ⟶ Ω^•_{W/S}` of complexes along the first projection. -/
 def fstFormsChain :
-    leftInverseImageComplex a b (Scheme.Hom.deRhamDiffOpCochainComplex a) ⟶
+    leftInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a) ⟶
       deRhamCochainComplex (pullback.fst a b ≫ a) :=
   ((modulePullback (fstProjection a b)).mapHomologicalComplex (ComplexShape.up ℤ)).map
       (leftComplexDeRhamIso a).hom ≫
@@ -181,7 +181,7 @@ def fstFormsChain :
 
 /-- The canonical map `q^{-1}Ω^•_{Y/S} ⟶ Ω^•_{W/S}` of complexes along the second projection. -/
 def sndFormsChain :
-    rightInverseImageComplex a b (Scheme.Hom.deRhamDiffOpCochainComplex b) ⟶
+    rightInverseImageComplex a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) ⟶
       deRhamCochainComplex (pullback.fst a b ≫ a) :=
   ((modulePullback (sndProjection a b)).mapHomologicalComplex (ComplexShape.up ℤ)).map
       (leftComplexDeRhamIso b).hom ≫
@@ -211,7 +211,7 @@ followed by `Stacks.WeilDeRham.fstFormsChain`.** -/
 theorem fstFormsQ_eq :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     fstFormsQ a b = pullbackComplexComparison (fstProjection a b)
-        (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a)) ≫
+        (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)) ≫
       DerivedCategory.Q.map (fstFormsChain a b) := by
   let := @HasDerivedCategory.standard.{u, u + 1}
   exact derivedPullback_map_comp_eq _ _ _ _ (pullbackFormsOfEq_eq (pullback.fst a b)
@@ -223,7 +223,7 @@ pullback followed by `Stacks.WeilDeRham.sndFormsChain`.** -/
 theorem sndFormsQ_eq :
     letI := @HasDerivedCategory.standard.{u, u + 1}
     sndFormsQ a b = pullbackComplexComparison (sndProjection a b)
-        (rightComplex b (Scheme.Hom.deRhamDiffOpCochainComplex b)) ≫
+        (rightComplex b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b)) ≫
       DerivedCategory.Q.map (sndFormsChain a b) := by
   let := @HasDerivedCategory.standard.{u, u + 1}
   exact derivedPullback_map_comp_eq _ _ _ _ (pullbackFormsOfEq_eq (pullback.snd a b)

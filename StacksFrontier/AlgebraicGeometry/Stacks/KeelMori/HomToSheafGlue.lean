@@ -24,16 +24,18 @@ is the construction of the moduli map in the proof of the Keel–Mori theorem, S
 * `AlgebraicGeometry.Stack.hom_ext_of_liftsLocally`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite PresheafOfCategories
+open _root_.CategoryTheory Opposite _root_.Stacks.CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### 1-morphisms from sections -/
@@ -54,7 +56,7 @@ def homOfSections (σ : ∀ x : 𝒳.val.obj, E.obj (op (𝒳.val.p.obj x)))
       map_comp m₁ m₂ := by
         refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (𝒳.val.p.map_comp m₁ m₂) ?_
         apply Discrete.hom_eq }
-  exact (CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨f, rfl⟩
+  exact (CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm ⟨f, rfl⟩
 
 /-- `homOfSections σ hσ` sends an object `x` over `T` to `(T, σ x)`. -/
 theorem homOfSections_obj (σ : ∀ x : 𝒳.val.obj, E.obj (op (𝒳.val.p.obj x)))
@@ -71,7 +73,7 @@ theorem elementOf_congr {X X' : (fibredCategory B S hS E).val.obj} (h : X = X')
 
 /-! ### Gluing -/
 
-variable {ι : Type*} {𝒴 : ι → CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {ι : Type*} {𝒴 : ι → CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (g : ∀ i, 𝒴 i ⟶ 𝒳)
 
 /-- A family of 1-morphisms into `𝒳` **lifts objects locally** when every object of `𝒳` over `T`
@@ -124,7 +126,7 @@ theorem eq_of_forall_map_eq {T : BigFppfOver B S hS} {R : Sieve T}
 
 /-- The base of the image of an object under a 1-morphism into the category attached to a
 presheaf is the base of the object. -/
-theorem base_obj_eq {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+theorem base_obj_eq {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒜 ⟶ fibredCategory B S hS E) (a : 𝒜.val.obj) :
     (F.hom.obj a).base = 𝒜.val.p.obj a :=
   Functor.congr_obj F.hom.w a
@@ -132,11 +134,11 @@ theorem base_obj_eq {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfO
 /-- A morphism lying over `l` identifies the element named by the image of its source with the
 restriction along `l` of the element named by the image of its target. -/
 private theorem elementOf_eq_map_of_isHomLift
-    {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F : 𝒜 ⟶ fibredCategory B S hS E) {a' a : 𝒜.val.obj} {Z V : BigFppfOver B S hS}
     (l : Z ⟶ V) (n : a' ⟶ a) (hn : 𝒜.val.p.IsHomLift l n) (hX : (F.hom.obj a').base = Z)
     (hY : (F.hom.obj a).base = V) : elementOf E hX = E.map l.op (elementOf E hY) :=
-  elementOf_eq_map _ _ l (F.hom.map n) (Functor.isHomLift_map_of_comp_eq F.hom.w l n)
+  elementOf_eq_map _ _ l (F.hom.map n) (CategoryTheory.Functor.isHomLift_map_of_comp_eq F.hom.w l n)
 
 variable (hg : LiftsLocally g) {φ} (hφ : CompatibleAlong (g := g) φ)
 
@@ -163,7 +165,7 @@ theorem localValue_eq {x : 𝒳.val.obj} {V : BigFppfOver B S hS} {k : V ⟶ �
   elementOf_eq_of_lifts hφ _ m ((hg x).choose_spec.2 hk).choose_spec.choose_spec.choose_spec hm _ _
 
 /-- A lift of an object along an arrow of the base. -/
-theorem exists_lift_obj {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+theorem exists_lift_obj {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (a : 𝒜.val.obj) {Z : BigFppfOver B S hS} (l : Z ⟶ 𝒜.val.p.obj a) :
     ∃ (a' : 𝒜.val.obj) (n : a' ⟶ a), 𝒜.val.p.IsHomLift l n :=
   𝒜.isFiberedInGroupoids.exists_lift l a rfl
@@ -180,7 +182,7 @@ theorem exists_restrict_lift {x : 𝒳.val.obj} {V Z : BigFppfOver B S hS}
   obtain ⟨y', n, hn⟩ := exists_lift_obj y (l ≫ eqToHom hV)
   have hn' : (𝒴 i).val.p.IsHomLift l n := (IsHomLift.lift_comp_eqToHom_iff _ l n hV).mp hn
   have hgn : 𝒳.val.p.IsHomLift l ((g i).hom.map n) :=
-    Functor.isHomLift_map_of_comp_eq (g i).hom.w l n
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (g i).hom.w l n
   exact ⟨y', n, hn', inferInstance⟩
 
 include hφ in
@@ -228,7 +230,7 @@ theorem comp_glueHom (i : ι) : g i ≫ glueHom hE hg hφ = φ i := by
   change (glueHom hE hg hφ).hom.obj ((g i).hom.obj y) = (φ i).hom.obj y
   have hb : ((φ i).hom.obj y).base = 𝒳.val.p.obj ((g i).hom.obj y) :=
     (base_obj_eq (φ i) y).trans (Functor.congr_obj (g i).hom.w y).symm
-  refine PresheafOfCategories.obj_eq_of_elementOf_eq (P := E) rfl hb ?_
+  refine obj_eq_of_elementOf_eq (P := E) rfl hb ?_
   change glueSection hE hg hφ ((g i).hom.obj y) = _
   refine eq_of_forall_map_eq hE (hg ((g i).hom.obj y)).choose_spec.1 fun V k hk => ?_
   obtain ⟨j, y'', m, hm⟩ := (hg ((g i).hom.obj y)).choose_spec.2 hk
@@ -246,7 +248,7 @@ include hE hg in
 theorem hom_ext_of_liftsLocally {F₁ F₂ : 𝒳 ⟶ fibredCategory B S hS E}
     (h : ∀ i, g i ≫ F₁ = g i ≫ F₂) : F₁ = F₂ := by
   refine hom_ext_of_obj B S hS fun x => ?_
-  refine PresheafOfCategories.obj_eq_of_elementOf_eq (P := E) (base_obj_eq F₁ x) (base_obj_eq F₂ x)
+  refine obj_eq_of_elementOf_eq (P := E) (base_obj_eq F₁ x) (base_obj_eq F₂ x)
     (eq_of_forall_map_eq hE (hg x).choose_spec.1 fun V k hk => ?_)
   obtain ⟨i, y, m, hm⟩ := (hg x).choose_spec.2 hk
   have hy (F : 𝒳 ⟶ fibredCategory B S hS E) : (F.hom.obj ((g i).hom.obj y)).base = V :=
@@ -260,3 +262,4 @@ end Glue
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

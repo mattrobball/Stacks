@@ -122,9 +122,9 @@ theorem exists_tensorSheaf_iso_unit (M : X.Modules) [Stacks.Ample.IsInvertibleMo
 
 /-- The right triangle identity of sheafification at Mathlib's unit. -/
 theorem toSheafify_comp_unitIso_hom_val (X : Scheme.{u}) :
-    toSheafify X.presheaf (hStruct X)
+    SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X)
           (_root_.SheafOfModules.unit X.ringCatSheaf).val ≫
-        (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom.val =
+        (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf (hStruct X)).hom.val =
       𝟙 (_root_.SheafOfModules.unit X.ringCatSheaf).val :=
   (sheafifyAdjunction X.presheaf (hStruct X)).right_triangle_components
     (_root_.SheafOfModules.unit X.ringCatSheaf)
@@ -136,9 +136,9 @@ theorem app_monoidalUnitSection_ofUnitHom (M : X.Modules) (s : M.sections) (U : 
     (ofUnitHom (M.unitHomEquiv.symm s)).app U (monoidalUnitSection X U) = s.eval (op U) :=
   have h1 : (ofUnitHom (M.unitHomEquiv.symm s)).app U (monoidalUnitSection X U) =
       (M.unitHomEquiv.symm s).val.app (op U)
-        ((toSheafify X.presheaf (hStruct X)
+        ((SheafOfModules.TensorSheafification.toSheafify X.presheaf (hStruct X)
               (_root_.SheafOfModules.unit X.ringCatSheaf).val ≫
-            (_root_.AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
+            (AlgebraicGeometry.SheafOfModules.unitIso X.presheaf
               (hStruct X)).hom.val).app (op U) (1 : Γ(X, U))) := rfl
   have h2 := congrArg
     (fun α : (_root_.SheafOfModules.unit X.ringCatSheaf).val ⟶

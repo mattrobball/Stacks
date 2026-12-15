@@ -36,15 +36,17 @@ set of points over `z` at which `q` is quasi-finite, which is finite by Stacks 0
 * [Stacks Project, Tag 0ABN](https://stacks.math.columbia.edu/tag/0ABN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0AC6.** In a cartesian square of algebraic spaces as in Stacks 0AC1, the set of
 points of the upper-left corner lying over prescribed points `x` and `z` of the upper-right
@@ -79,3 +81,4 @@ theorem finite_fibrePoints_of_isFiniteType_of_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

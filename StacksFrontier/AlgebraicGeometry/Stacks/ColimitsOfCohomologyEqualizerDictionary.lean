@@ -191,9 +191,10 @@ transport is needed.
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 attribute [local instance] essentiallySmall_join hasSheafify_ab_join enoughInjectives_sheaf_join
@@ -221,11 +222,12 @@ local instance {C : Type u₀} [Category.{v₀} C]
   inferInstance
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **Condition (4) of Stacks 0GN4 for the fppf site, from a factorisation over a single
 morphism.** Let `a, b : x ⟶ x'` be two morphisms of the fppf site of `𝒳` and let `V_i` be a finite
@@ -247,11 +249,11 @@ theorem isLocallySurjective_equalizerLift_fppfTopology_of_exists_singleton_lift
           ∃ (i : Fin m) (r : w ⟶ V i), r ≫ p i = g ≫ α) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
       equalizer.lift
-        (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
-        (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
+        (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
+        (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
           simpa only [Functor.map_comp] using
-            congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) := by
+            congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) := by
   refine isLocallySurjective_equalizerLift_fppfTopology_of_exists_covering B S hS 𝒳 a b V p hp ?_
   intro y α hα
   obtain ⟨w, g, hcov, i, r, hr⟩ := h y α hα
@@ -282,18 +284,18 @@ theorem isLocallySurjective_equalizerLift_fppfTopology_of_exists_base_covering
           ∃ (i : Fin m) (r : w ⟶ V i), r ≫ p i = g ≫ α) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
       equalizer.lift
-        (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
-        (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
+        (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
+        (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
           simpa only [Functor.map_comp] using
-            congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) := by
+            congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) := by
   have : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   refine isLocallySurjective_equalizerLift_fppfTopology_of_exists_singleton_lift
     B S hS 𝒳 a b V p hp ?_
   intro y α hα
   obtain ⟨w, g, R, hR, hfac, hrest⟩ := h y α hα
-  exact ⟨w, g, 𝒳.val.p.generate_singleton_mem_inheritedTopology
-    (BigFppfOver.topology B S hS) g (𝒳.isFiberedInGroupoids.isStronglyCartesian g) hR hfac,
+  exact ⟨w, g, (CategoryTheory.Functor.generate_singleton_mem_inheritedTopology 𝒳.val.p
+    (BigFppfOver.topology B S hS) g (𝒳.isFiberedInGroupoids.isStronglyCartesian g) hR hfac),
     hrest⟩
 
 /-- **Condition (4) of Stacks 0GN4 for the fppf site, from base data alone.** The hypothesis of
@@ -324,16 +326,16 @@ theorem isLocallySurjective_equalizerLift_fppfTopology_of_exists_base_hom
             c ≫ 𝒳.val.p.map (p i) = 𝒳.val.p.map (g ≫ α)) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
       equalizer.lift
-        (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
-        (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
+        (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
+        (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (p i)) (by
           simpa only [Functor.map_comp] using
-            congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) := by
+            congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map (hp i))) := by
   refine isLocallySurjective_equalizerLift_fppfTopology_of_exists_base_covering
     B S hS 𝒳 a b V p hp ?_
   intro y α hα
   obtain ⟨w, g, R, hR, hfac, i, c, hc⟩ := h y α hα
-  have hcart := Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p (p i)
+  have hcart := CategoryTheory.Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p (p i)
     (hk := 𝒳.isFiberedInGroupoids.isStronglyCartesian (p i)) (g ≫ α)
   exact ⟨w, g, R, hR, hfac, i, _, (hcart.symm ⟨c, hc⟩).property⟩
 
@@ -374,13 +376,13 @@ theorem isLocallySurjective_equalizerLift_associatedTopology_of_exists_dominatin
             𝒳.val.p.IsHomLift k g ∧ r ≫ pV = g ≫ α) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun _ : Fin 1 =>
       equalizer.lift
-        (f := (Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map a)
-        (g := (Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map b)
-        ((Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map pV) (by
+        (f := (CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map a)
+        (g := (CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map b)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map pV) (by
           simpa only [Functor.map_comp] using
-            congrArg (Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map hpV)) := by
+            congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (associatedTopology B S hS 𝒳.val.p τ)).map hpV)) := by
   classical
-  refine Sheaf.isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering a b
+  refine CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_equalizerLift_of_exists_covering a b
     (fun _ : Fin 1 => V) (fun _ => pV) (fun _ => hpV) ?_
   intro y α hα
   obtain ⟨R, hR, hlift⟩ := h y α hα
@@ -389,9 +391,9 @@ theorem isLocallySurjective_equalizerLift_associatedTopology_of_exists_dominatin
         𝒳.val.p.IsHomLift i.2.val g ∧ r ≫ pV = g ≫ α := fun i => hlift i.2.property
   choose w g r hg hr using hch
   refine ⟨Sieve.ofArrows w g, ?_, ?_⟩
-  · rw [associatedTopology, Functor.inheritedTopology_eq]
+  · rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒳.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     refine (τ.over (B.obj hS)).superset_covering ?_ hR
@@ -426,11 +428,11 @@ theorem isLocallySurjective_equalizerLift_fppfTopology_of_exists_dominating_base
             𝒳.val.p.IsHomLift k g ∧ r ≫ pV = g ≫ α) :
     Sheaf.IsLocallySurjective (Limits.Sigma.desc fun _ : Fin 1 =>
       equalizer.lift
-        (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
-        (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
-        ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map pV) (by
+        (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map a)
+        (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map b)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map pV) (by
           simpa only [Functor.map_comp] using
-            congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map hpV)) :=
+            congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒳)).map hpV)) :=
   isLocallySurjective_equalizerLift_associatedTopology_of_exists_dominating_base
     B S hS 𝒳 B.topology a b pV hpV h
 
@@ -472,14 +474,14 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_of_dominating
           ∃ (p : ∀ i, V i ⟶ x) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p τ)).map a)
-              (g := (Sheaf.sheafifiedYoneda
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p τ)).map b)
-              ((Sheaf.sheafifiedYoneda
+              ((CategoryTheory.Sheaf.sheafifiedYoneda
                 (associatedTopology B S hS 𝒴.val.val.p τ)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda
                     (associatedTopology B S hS 𝒴.val.val.p τ)).map (hp i))) := by
   intro x x' a b hx hx'
   obtain ⟨V, pV, hVaff, hpV, hdom⟩ := h_affine_dominating a b hx hx'
@@ -515,11 +517,11 @@ theorem exists_fin_affineObjects_isLocallySurjective_equalizerLift_of_exists_aff
           ∃ (p : ∀ i, V i ⟶ x) (hp : ∀ i, p i ≫ a = p i ≫ b),
           Sheaf.IsLocallySurjective (Limits.Sigma.desc fun i =>
             equalizer.lift
-              (f := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map a)
-              (g := (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map b)
-              ((Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (p i)) (by
+              (f := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map a)
+              (g := (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map b)
+              ((CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (p i)) (by
                 simpa only [Functor.map_comp] using
-                  congrArg (Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (hp i))) :=
+                  congrArg (CategoryTheory.Sheaf.sheafifiedYoneda (fppfTopology B S hS 𝒴.val)).map (hp i))) :=
   exists_fin_affineObjects_isLocallySurjective_equalizerLift_of_dominating_of_topology.{u, w}
     B S hS 𝒴 B.topology h_affine_dominating
 
@@ -568,3 +570,4 @@ theorem isIso_colimit_post_rightDerived_globalSections_fppf_of_exists_affine_dom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

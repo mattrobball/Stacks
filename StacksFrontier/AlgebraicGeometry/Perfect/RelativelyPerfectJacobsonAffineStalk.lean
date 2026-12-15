@@ -29,9 +29,10 @@ of `D(𝒪_X)` at `x`, read over the local ring `𝒪_{S, f x}`, is computed her
 * `AlgebraicGeometry.exists_derivedStalkOverBase_tilde_iso`: the affine statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude CochainComplex.DerivedExtensionScalars
 
 universe u
@@ -39,6 +40,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The two spellings of the derived stalk over the base -/
 
@@ -48,7 +50,7 @@ over the local ring `𝒪_{X, x}`, read over `𝒪_{S, f x}` along the stalk map
 `[a, b]` exactly when the derived stalk over the `RingCat`-valued stalk of the structure sheaf,
 read over `𝒪_{S, f x}` along the stalk map and the comparison of the two stalk rings, does. -/
 theorem Scheme.Hom.hasTorAmplitudeCanonical_derivedStalk_iff_structureSheafOfRings
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (a b : ℤ) :
     HasTorAmplitudeCanonical (ToType (S.presheaf.stalk (f.base x)))
         ((ModuleCat.restrictScalars (f.stalkMap x).hom).mapDerivedCategory.obj
@@ -83,8 +85,8 @@ the stalk map of `j ≫ f`, is the derived stalk of `E` at `j y`, read along the
 
 The stalk of a derived pullback is the derived extension of scalars along the stalk map of `j`,
 which is a ring isomorphism, and restricting scalars along it undoes that extension. -/
-def derivedStalkOverBaseDerivedPullbackIso {X S V : Scheme.{u}} (f : X ⟶ S) (j : V ⟶ X)
-    [IsOpenImmersion j] (E : DerivedCategory X.Modules) (y : V) :
+def derivedStalkOverBaseDerivedPullbackIso {X S V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (j : V ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] (E : DerivedCategory X.Modules) (y : V) :
     (ModuleCat.restrictScalars ((j ≫ f).stalkMap y).hom).mapDerivedCategory.obj
         ((derivedStalkFunctor y).obj
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -116,7 +118,7 @@ def tildeDerivedStalkOverBaseIso {R A : Type u} [CommRing R] [CommRing A] [Algeb
       Localization.AtPrime.algebraOfLiesOver (w.asIdeal.under R) w.asIdeal
     (ModuleCat.restrictScalars
         ((AffineRelativeTorAmplitude.specMap R A).stalkMap w).hom).mapDerivedCategory.obj
-        ((derivedStalkFunctor (X := Spec (CommRingCat.of A)) w).obj
+        ((derivedStalkFunctor (X := AlgebraicGeometry.Spec (CommRingCat.of A)) w).obj
           (DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex (R := CommRingCat.of A) M))) ≅
       (ModuleCat.restrictScalars
           (AffineRelativeTorAmplitude.baseStalkRingEquiv R A w).toRingHom).mapDerivedCategory.obj
@@ -141,18 +143,18 @@ morphism of a ring map `R → A`, let `M` be a complex of `A`-modules and `F` an
 read over the local ring of `Spec R` along the stalk map of `g` is, up to an identification of
 that local ring with `R_{q ∩ R}`, the localisation `M_q` read over `R_{q ∩ R}`. -/
 theorem exists_derivedStalkOverBase_tilde_iso {R A : Type u} [CommRing R] [CommRing A]
-    [Algebra R A] (g : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R))
+    [Algebra R A] (g : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hg : g = AffineRelativeTorAmplitude.specMap R A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
-    (F : DerivedCategory (Spec (CommRingCat.of A)).Modules)
+    (F : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
     (eF : DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex (R := CommRingCat.of A) M) ≅ F)
     (w : PrimeSpectrum A) :
     letI : Algebra (Localization.AtPrime (w.asIdeal.under R)) (Localization.AtPrime w.asIdeal) :=
       Localization.AtPrime.algebraOfLiesOver (w.asIdeal.under R) w.asIdeal
-    ∃ ε : (Spec (CommRingCat.of R)).presheaf.stalk (g.base w) ≃+*
+    ∃ ε : (AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g.base w) ≃+*
         Localization.AtPrime (w.asIdeal.under R),
       Nonempty ((ModuleCat.restrictScalars (g.stalkMap w).hom).mapDerivedCategory.obj
-          ((derivedStalkFunctor (X := Spec (CommRingCat.of A)) w).obj F) ≅
+          ((derivedStalkFunctor (X := AlgebraicGeometry.Spec (CommRingCat.of A)) w).obj F) ≅
         (ModuleCat.restrictScalars ε.toRingHom).mapDerivedCategory.obj
           (DerivedCategory.Q.obj
             ((CochainComplex.restrictScalars
@@ -164,15 +166,15 @@ theorem exists_derivedStalkOverBase_tilde_iso {R A : Type u} [CommRing R] [CommR
   exact ⟨AffineRelativeTorAmplitude.baseStalkRingEquiv R A w,
     ⟨(ModuleCat.restrictScalars
         ((AffineRelativeTorAmplitude.specMap R A).stalkMap w).hom).mapDerivedCategory.mapIso
-      ((derivedStalkFunctor (X := Spec (CommRingCat.of A)) w).mapIso eF.symm) ≪≫
+      ((derivedStalkFunctor (X := AlgebraicGeometry.Spec (CommRingCat.of A)) w).mapIso eF.symm) ≪≫
       tildeDerivedStalkOverBaseIso M w⟩⟩
 
 /-! ### Through an affine chart -/
 
 section Chart
 
-variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] {X : Scheme.{u}}
-  (f : X ⟶ Spec (CommRingCat.of R)) (ι : Spec (CommRingCat.of A) ⟶ X) [IsOpenImmersion ι]
+variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) (ι : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ X) [AlgebraicGeometry.IsOpenImmersion ι]
   (hι : ι ≫ f = AffineRelativeTorAmplitude.specMap R A)
   (E : DerivedCategory X.Modules) (M : CochainComplex (ModuleCat.{u} A) ℤ)
   (eF : DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex (R := CommRingCat.of A) M) ≅
@@ -187,7 +189,7 @@ the derived stalk of `E` at `ι q`, read over the local ring of `Spec R`, has To
 theorem hasTorAmplitudeCanonical_derivedStalk_of_hasTorAmplitudeAt (z : X) (w : PrimeSpectrum A)
     (hw : ι.base w = z) (a b : ℤ)
     (h : HasTorAmplitudeAt R M w.asIdeal a b) :
-    HasTorAmplitudeCanonical (ToType ((Spec (CommRingCat.of R)).presheaf.stalk (f.base z)))
+    HasTorAmplitudeCanonical (ToType ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (f.base z)))
       ((ModuleCat.restrictScalars (f.stalkMap z).hom).mapDerivedCategory.obj
         ((derivedStalkFunctor z).obj E)) a b := by
   subst hw
@@ -209,18 +211,18 @@ over that local ring, has Tor amplitude in `[a, b]`, then so has the derived bas
 localisation `M_q`, read over `R_{q ∩ R}`, along `c` precomposed with an identification of
 `R_{q ∩ R}` with the local ring at `s`. -/
 theorem exists_hasTorAmplitudeCanonical_derivedFibre_tilde (z : X) (w : PrimeSpectrum A)
-    (hw : ι.base w = z) {s : Spec (CommRingCat.of R)} (hpt : s = f.base z)
-    {R₀ : Type u} [CommRing R₀] (c : (Spec (CommRingCat.of R)).presheaf.stalk s →+* R₀)
+    (hw : ι.base w = z) {s : AlgebraicGeometry.Spec (CommRingCat.of R)} (hpt : s = f.base z)
+    {R₀ : Type u} [CommRing R₀] (c : (AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk s →+* R₀)
     (a b : ℤ)
     (hFS : HasTorAmplitudeCanonical R₀
       ((totalDerivedExtensionScalars.{u, u, u} c).functor.obj
         ((ModuleCat.restrictScalars
-            (((Spec (CommRingCat.of R)).presheaf.stalkCongr (Inseparable.of_eq hpt)).hom ≫
+            (((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalkCongr (Inseparable.of_eq hpt)).hom ≫
               f.stalkMap z).hom).mapDerivedCategory.obj
           ((derivedStalkFunctor z).obj E))) a b) :
     letI : Algebra (Localization.AtPrime (w.asIdeal.under R)) (Localization.AtPrime w.asIdeal) :=
       Localization.AtPrime.algebraOfLiesOver (w.asIdeal.under R) w.asIdeal
-    ∃ ε : (Spec (CommRingCat.of R)).presheaf.stalk s ≃+* Localization.AtPrime (w.asIdeal.under R),
+    ∃ ε : (AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk s ≃+* Localization.AtPrime (w.asIdeal.under R),
       HasTorAmplitudeCanonical R₀
         ((totalDerivedExtensionScalars.{u, u, u} (c.comp ε.symm.toRingHom)).functor.obj
           ((ModuleCat.restrictScalars
@@ -233,7 +235,7 @@ theorem exists_hasTorAmplitudeCanonical_derivedFibre_tilde (z : X) (w : PrimeSpe
   let : Algebra (Localization.AtPrime (w.asIdeal.under R)) (Localization.AtPrime w.asIdeal) :=
     Localization.AtPrime.algebraOfLiesOver (w.asIdeal.under R) w.asIdeal
   obtain ⟨ε, ⟨e⟩⟩ := exists_derivedStalkOverBase_tilde_iso (ι ≫ f) hι M _ eF w
-  let sc := ((Spec (CommRingCat.of R)).presheaf.stalkCongr (Inseparable.of_eq hpt))
+  let sc := ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalkCongr (Inseparable.of_eq hpt))
   let scE := sc.commRingCatIsoToRingEquiv
   let ε' := scE.trans ε
   let σ := (f.stalkMap (ι.base w)).hom
@@ -268,3 +270,4 @@ end Chart
 end AlgebraicGeometry
 
 end
+end Stacks

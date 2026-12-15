@@ -81,15 +81,17 @@ unconditionally (`SheafOfModules.isFinitePresentationOnSite_unit`), so part (2) 
 * [Stacks Project, Tag 0CWR](https://stacks.math.columbia.edu/tag/0CWR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace FlatnessSituation
 
@@ -183,3 +185,4 @@ theorem hasUniversalFlattening_of_isProper {X Y : AlgebraicSpaces B S hS} (f : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

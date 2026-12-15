@@ -32,13 +32,15 @@ disjoint union by restriction to the summands.
 * `CategoryTheory.Adjunction.isEquivalence_pi'_of_isZero`: the equivalence criterion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {ι : Type w} {C : Type u₁} [Category.{v₁} C] {D : ι → Type u₂}
   [∀ i, Category.{v₂} (D i)] {F : ∀ i, C ⥤ D i} {G : ∀ i, D i ⥤ C} (adj : ∀ i, F i ⊣ G i)
@@ -78,8 +80,8 @@ theorem piProductHomEquiv_naturality (M' M : C) (N : ∀ i, D i) (f : M' ⟶ M)
 
 /-- The functor `Functor.pi' F` is left adjoint to `N ↦ ∏ᵢ G i (N i)`. -/
 def piProduct : Functor.pi' F ⊣
-    rightAdjointOfEquiv (piProductHomEquiv adj) (piProductHomEquiv_naturality adj) :=
-  adjunctionOfEquivRight _ _
+    Adjunction.rightAdjointOfEquiv (piProductHomEquiv adj) (piProductHomEquiv_naturality adj) :=
+  Adjunction.adjunctionOfEquivRight _ _
 
 /-- The counit of `piProduct` at the factor `k` is `F k` of the projection to `G k (N k)`,
 followed by the counit of `F k ⊣ G k`. -/
@@ -88,7 +90,7 @@ theorem piProduct_counit_app_apply (N : ∀ i, D i) (k : ι) :
       (F k).map (Pi.π (fun i => (G i).obj (N i)) k) ≫ (adj k).counit.app (N k) := by
   change ((adj k).homEquiv _ (N k)).symm
     (𝟙 (∏ᶜ fun i => (G i).obj (N i)) ≫ Pi.π (fun i => (G i).obj (N i)) k) = _
-  rw [Category.id_comp, homEquiv_counit]
+  rw [Category.id_comp, Adjunction.homEquiv_counit]
 
 variable [∀ i, HasZeroMorphisms (D i)]
 
@@ -112,7 +114,7 @@ theorem isIso_piProduct_counit_app [∀ k, PreservesLimitsOfShape (Discrete ι) 
 /-- **The equivalence criterion.** If every counit of `F i ⊣ G i` is invertible, every
 `F k ∘ G i` with `i ≠ k` vanishes, the `F k` preserve the products and `Functor.pi' F` is
 faithful out of a balanced category, then `Functor.pi' F : C ⥤ ∀ i, D i` is an equivalence. -/
-theorem isEquivalence_pi'_of_isZero [Balanced C] [(Functor.pi' F).Faithful]
+theorem isEquivalence_pi'_of_isZero [CategoryTheory.Balanced C] [(Functor.pi' F).Faithful]
     [∀ k, PreservesLimitsOfShape (Discrete ι) (F k)]
     (hcounit : ∀ i (N : D i), IsIso ((adj i).counit.app N))
     (hzero : ∀ k i, k ≠ i → ∀ N : D i, IsZero ((F k).obj ((G i).obj N))) :
@@ -131,3 +133,4 @@ theorem isEquivalence_pi'_of_isZero [Balanced C] [(Functor.pi' F).Faithful]
 end CategoryTheory.Adjunction
 
 end
+end Stacks

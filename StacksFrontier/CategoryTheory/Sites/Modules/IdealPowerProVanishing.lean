@@ -396,7 +396,7 @@ def globalSectionDerivedCenter
       CategoryTheory.forget RingCat.{u}).sections) :
     CatCenter
       (DerivedCategory (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))) :=
-  (CatCenter.homologicalComplex (ComplexShape.up ℤ)
+  (CategoryTheory.CatCenter.homologicalComplex (ComplexShape.up ℤ)
     (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf O)
       g)).localization
       DerivedCategory.Q (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ))
@@ -419,7 +419,7 @@ theorem globalSectionDerivedCenter_app_singleFunctor
         (_root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) n).map
           ((Stacks.SheafOfModules.globalSectionToEnd
             (Stacks.SheafOfModules.Tensor.ringSheaf O) g).asHom.app F) := by
-  change ((CatCenter.homologicalComplex (ComplexShape.up ℤ)
+  change ((CategoryTheory.CatCenter.homologicalComplex (ComplexShape.up ℤ)
       (Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf O)
         g)).localization _ _).app
         (DerivedCategory.Q.obj ((HomologicalComplex.single
@@ -430,7 +430,7 @@ theorem globalSectionDerivedCenter_app_singleFunctor
           (ComplexShape.up ℤ) n).map
           ((Stacks.SheafOfModules.globalSectionToEnd
             (Stacks.SheafOfModules.Tensor.ringSheaf O) g).asHom.app F))
-  rw [CatCenter.localization_app, CatCenter.homologicalComplex_app_single]
+  rw [CatCenter.localization_app, CategoryTheory.CatCenter.homologicalComplex_app_single]
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **A global section whose central element kills a sheaf of modules placed in degree zero kills

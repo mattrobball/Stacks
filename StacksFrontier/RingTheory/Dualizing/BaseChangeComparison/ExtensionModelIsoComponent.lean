@@ -35,9 +35,10 @@ syntactically equal, and composing an inverse against the wrong spelling is not 
 `import all` is used to reach the body of `Dualizing.extensionModelIso`, which is not exposed.
 -/
 
+namespace Stacks
 section ExtensionModelComponent
 
-open CategoryTheory StacksDraft.DerivedHom
+open _root_.CategoryTheory StacksDraft.DerivedHom
 
 namespace Dualizing
 
@@ -74,3 +75,4 @@ public theorem extensionModelIso_hom_app_comp_comparison
 end Dualizing
 
 end ExtensionModelComponent
+end Stacks

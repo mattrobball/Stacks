@@ -98,10 +98,11 @@ direct sums, and compactness is tested against those.
   `D(A, d)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -205,7 +206,7 @@ private theorem surjective_cofanMap_of_isFinite (hP : IsFinite P)
     (hD : ∀ M : DifferentialGradedModule.{u, u, u} A, Function.Bijective
       (((quasiIsomorphisms' A).Q).map :
         ((toHomotopyCategory A).obj P ⟶ (toHomotopyCategory A).obj M) → _)) :
-    Function.Surjective (cofanMap ((qDerived A).obj P)
+    Function.Surjective (CategoryTheory.cofanMap ((qDerived A).obj P)
       fun i => (qDerived A).map (directSumInj N i)) := by
   classical
   intro Ψ
@@ -216,7 +217,7 @@ private theorem surjective_cofanMap_of_isFinite (hP : IsFinite P)
   obtain ⟨s, h, hsum⟩ := exists_eq_sum_comp_directSumInj_of_isFinite N hP g
   refine ⟨∑ i ∈ s, DirectSum.of _ i ((qDerived A).map (h i)), ?_⟩
   rw [map_sum]
-  simp only [cofanMap_of, ← Functor.map_comp]
+  simp only [CategoryTheory.cofanMap_of, ← Functor.map_comp]
   rw [← Functor.map_sum, ← hsum]
   exact hψ
 
@@ -227,9 +228,9 @@ private theorem bijective_cofanMap_of_isFinite (hP : IsFinite P)
     (hD : ∀ M : DifferentialGradedModule.{u, u, u} A, Function.Bijective
       (((quasiIsomorphisms' A).Q).map :
         ((toHomotopyCategory A).obj P ⟶ (toHomotopyCategory A).obj M) → _)) :
-    Function.Bijective (cofanMap ((qDerived A).obj P)
+    Function.Bijective (CategoryTheory.cofanMap ((qDerived A).obj P)
       fun i => (qDerived A).map (directSumInj N i)) :=
-  ⟨injective_cofanMap _ _ (isColimitCofanOfDirectSum A N),
+  ⟨CategoryTheory.injective_cofanMap _ _ (isColimitCofanOfDirectSum A N),
     surjective_cofanMap_of_isFinite A N hP hD⟩
 
 /-- The canonical map `⨁ᵢ Hom(P, Fᵢ) → Hom(P, ∐ᵢ Fᵢ)` is bijective for a family of objects of
@@ -242,8 +243,8 @@ private theorem bijective_cofanMap_sigmaι_of_isFinite (hP : IsFinite P)
         ((toHomotopyCategory A).obj P ⟶ (toHomotopyCategory A).obj M) → _))
     (F : ι → derivedCategory' A) [HasCoproduct F]
     (e : ∀ i, (qDerived A).obj (N i) ≅ F i) :
-    Function.Bijective (cofanMap ((qDerived A).obj P) (Limits.Sigma.ι F)) :=
-  bijective_cofanMap_of_iso _ (fun i => (qDerived A).map (directSumInj N i))
+    Function.Bijective (CategoryTheory.cofanMap ((qDerived A).obj P) (Limits.Sigma.ι F)) :=
+  CategoryTheory.bijective_cofanMap_of_iso _ (fun i => (qDerived A).map (directSumInj N i))
     (Limits.Sigma.ι F) e
     ((isColimitCofanOfDirectSum A N).coconePointsIsoOfNatIso (coproductIsCoproduct F)
       (Discrete.natIso fun i => e i.as))
@@ -269,7 +270,7 @@ theorem isCompactObject_q_of_isFinite {P : DifferentialGradedModule.{u, u, u} A}
     (hD : ∀ M : DifferentialGradedModule.{u, u, u} A, Function.Bijective
       (((quasiIsomorphisms' A).Q).map :
         ((toHomotopyCategory A).obj P ⟶ (toHomotopyCategory A).obj M) → _)) :
-    IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P) where
+    CategoryTheory.IsCompactObject.{u} ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P) where
   bijective_toAddMonoid_rightComp_sigmaι F :=
     bijective_cofanMap_sigmaι_of_isFinite A
       (fun i => ((quasiIsomorphisms' A).Q.objPreimage (F i)).as) hP hD F
@@ -306,10 +307,11 @@ theorem isCompactObject_of_exists_finite_projective_representative
         (((quasiIsomorphisms' A).Q).map :
           ((toHomotopyCategory A).obj P ⟶ (toHomotopyCategory A).obj M) → _)) ∧
       Nonempty (E ≅ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P)) :
-    IsCompactObject.{u} E := by
+    CategoryTheory.IsCompactObject.{u} E := by
   obtain ⟨P, hP, _, hD, ⟨e⟩⟩ := hE
-  exact isCompactObject_of_iso e (isCompactObject_q_of_isFinite A hP hD)
+  exact CategoryTheory.isCompactObject_of_iso e (isCompactObject_q_of_isFinite A hP hD)
 
 end DifferentialGradedModule
 
 end
+end Stacks

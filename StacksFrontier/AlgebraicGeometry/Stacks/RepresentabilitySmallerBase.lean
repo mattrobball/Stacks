@@ -36,24 +36,26 @@ fppf site of `S`. The content of this file is that this changes nothing about re
 * [Stacks Project, Tag 00Y1](https://stacks.math.columbia.edu/tag/00Y1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₂ u₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
 
 /-- The restriction to `V` of the presheaf of points of `V` as a scheme over `S` is an algebraic
 space over `V`. -/
 theorem isAlgebraicSpace_relocalizeRestrict_yoneda :
     IsAlgebraicSpace B V.left.obj V.left.property
-      ((OverShriek.relocalizeRestrict V.hom).obj (yoneda.obj V)) := by
+      ((CategoryTheory.OverShriek.relocalizeRestrict V.hom).obj (yoneda.obj V)) := by
   have _ : HasPullbacks B.Schemes := inferInstance
   exact isAlgebraicSpace_of_iso B V.left.obj V.left.property
-    (OverShriek.restrictYonedaIso V.hom V).symm
+    (CategoryTheory.OverShriek.restrictYonedaIso V.hom V).symm
     (isAlgebraicSpace_yoneda B V.left.obj V.left.property ((Over.pullback V.hom).obj V))
 
 variable {𝒟 : Type u₂} [Category.{v₂} 𝒟] (q : 𝒟 ⥤ BigFppfOver B V.left.obj V.left.property)
@@ -69,7 +71,7 @@ theorem exists_isAlgebraicSpace_equivalenceOver_comp_overMap
     ∃ G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS G ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver (q ⋙ Over.map V.hom)
         (discreteProjection G)) :=
-  ⟨(OverShriek.relocalizePresheafFunctor V.hom).obj F,
+  ⟨(CategoryTheory.OverShriek.relocalizePresheafFunctor V.hom).obj F,
     isAlgebraicSpace_viewOver B V.left.obj S V.left.property hS V.hom F hF,
     ⟨(e.compRight (Over.map V.hom)).trans (relocalizeElementsEquivalenceOver V.hom F)⟩⟩
 
@@ -78,7 +80,7 @@ groupoids over the big fppf site of `V`, viewed over the big fppf site of `S`, i
 there to the category of elements of an algebraic space over `S`, then it is equivalent over the
 big fppf site of `V` to the category of elements of an algebraic space over `V`. -/
 theorem exists_isAlgebraicSpace_equivalenceOver_of_comp_overMap
-    (hqf : q.IsFiberedInGroupoids)
+    (hqf : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hG : IsAlgebraicSpace B S hS G)
     (e : StacksRepresentableCFG.EquivalenceOver (q ⋙ Over.map V.hom) (discreteProjection G)) :
     ∃ F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u,
@@ -96,7 +98,7 @@ theorem exists_isAlgebraicSpace_equivalenceOver_of_comp_overMap
 groupoids over the big fppf site of `V` is equivalent there to the category of elements of an
 algebraic space over `V` exactly when, viewed over the big fppf site of `S`, it is equivalent
 there to the category of elements of an algebraic space over `S`. -/
-theorem exists_isAlgebraicSpace_equivalenceOver_comp_overMap_iff (hqf : q.IsFiberedInGroupoids) :
+theorem exists_isAlgebraicSpace_equivalenceOver_comp_overMap_iff (hqf : (CategoryTheory.Functor.IsFiberedInGroupoids q)) :
     (∃ F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u,
         IsAlgebraicSpace B V.left.obj V.left.property F ∧
           Nonempty (StacksRepresentableCFG.EquivalenceOver q (discreteProjection F))) ↔
@@ -112,3 +114,4 @@ theorem exists_isAlgebraicSpace_equivalenceOver_comp_overMap_iff (hqf : q.IsFibe
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

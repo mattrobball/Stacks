@@ -33,14 +33,16 @@ the inclusion `ℐ ⟶ 𝒜`. The algebra structure is transported through the i
 * [Stacks Project, Tag 03FP](https://stacks.math.columbia.edu/tag/03FP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 /-- On any site, and for any universe of sections, the sheaf condition for presheaves of abelian
 groups is preserved by the forgetful functor to sets: the forgetful functor is corepresentable,
@@ -56,7 +58,7 @@ theorem hasSheafCompose_forget_addCommGrpCat.{w, v, u'} {C : Type u'} [Category.
 
 open Space
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : Scheme.{u}}
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : AlgebraicGeometry.Scheme.{u}}
   {hS : B.Contains S} (hS' : B'.Contains S) {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   (E : SquareZeroExtension B S hS f)
 
@@ -176,7 +178,7 @@ def transportIIso : (moduleTransportEquivalence h hS').functor.obj (transportI h
 /-- **The transported kernel is quasi-coherent**: quasi-coherence is intrinsic to the ringed topos,
 in the form of its invariance under restriction along a special cocontinuous functor
 (`Stacks.Sheaves.SpecialCocontinuous.isQuasicoherentOnSite_iff`). -/
-theorem isQuasicoherentOnSite_transportI : (transportI h hS' E).IsQuasicoherentOnSite := by
+theorem isQuasicoherentOnSite_transportI : (SheafOfModules.IsQuasicoherentOnSite (transportI h hS' E)) := by
   have : (chartTransport B B' h S hS X).IsDenseSubsite (Space.SmallEtale.topology B S hS X.obj)
       (Space.SmallEtale.topology B' S hS' ((changeBigSite B B' h S hS).obj X).obj) :=
     chartTransport_isDenseSubsite B B' h S hS X
@@ -601,3 +603,4 @@ def transportExtension :
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

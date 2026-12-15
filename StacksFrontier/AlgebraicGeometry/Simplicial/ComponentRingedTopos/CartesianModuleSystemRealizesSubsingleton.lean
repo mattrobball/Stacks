@@ -26,12 +26,13 @@ when the statement is elaborated; the subsingleton form mentions no zero morphis
 * [Stacks Project, Tag 0DLA](https://stacks.math.columbia.edu/tag/0DLA)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.SimplicialSiteSituation
 
@@ -68,3 +69,4 @@ theorem CartesianModuleSystemRealizes.exists_of_subsingleton {S : SimplicialSite
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

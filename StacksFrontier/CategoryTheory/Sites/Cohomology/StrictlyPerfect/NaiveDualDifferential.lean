@@ -63,11 +63,13 @@ general lemma is instantiated at an explicit section instead of being matched.
 * [Stacks Project, Tag 0A8X](https://stacks.math.columbia.edu/tag/0A8X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -219,3 +221,4 @@ theorem d_comp_homStructureSheafDegreeIso_hom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -96,26 +96,28 @@ here directly. That file also records the leg identity on global functions,
 * [Stacks Project, Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The diagram of étale neighborhoods of a geometric point, sending a neighborhood to its
 underlying scheme. -/
-abbrev etaleNeighborhoodDiagram : (geometricPointFiber B S hS s).Elements ⥤ Scheme.{u} :=
+abbrev etaleNeighborhoodDiagram : (geometricPointFiber B S hS s).Elements ⥤ AlgebraicGeometry.Scheme.{u} :=
   Functor.Elements.π (geometricPointFiber B S hS s) ⋙ SmallEtale.toScheme B S hS
 
 /-- The diagram of rings of global functions on the étale neighborhoods of a geometric point.
 Its colimit is the étale local ring. -/
 abbrev etaleNeighborhoodSections :
     (geometricPointFiber B S hS s).Elementsᵒᵖ ⥤ CommRingCat.{u} :=
-  (etaleNeighborhoodDiagram B S hS s).op ⋙ Scheme.Γ
+  (etaleNeighborhoodDiagram B S hS s).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-! ### The base as the terminal neighborhood -/
 
@@ -123,7 +125,7 @@ abbrev etaleNeighborhoodSections :
 lift, as an étale neighborhood of that point. -/
 def geometricPointBaseNeighborhood : (geometricPointFiber B S hS s).Elements :=
   Functor.elementsMk (geometricPointFiber B S hS s)
-    ⟨Over.mk (𝟙 (B.obj S hS)), (inferInstance : Etale (𝟙 S))⟩ ⟨s.hom, by simp⟩
+    ⟨Over.mk (𝟙 (B.obj S hS)), (inferInstance : AlgebraicGeometry.Etale (𝟙 S))⟩ ⟨s.hom, by simp⟩
 
 /-- The underlying scheme of the base neighborhood is the base. -/
 theorem etaleNeighborhoodDiagram_obj_geometricPointBaseNeighborhood :
@@ -148,25 +150,25 @@ open of the neighborhood through which the point factors, and restrict the struc
 to it. -/
 theorem exists_affine_etaleNeighborhood (U : (geometricPointFiber B S hS s).Elements) :
     ∃ V : (geometricPointFiber B S hS s).Elements,
-      IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧ Nonempty (V ⟶ U) := by
+      AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧ Nonempty (V ⟶ U) := by
   obtain ⟨R, j, hj, y, hy⟩ : ∃ (R : CommRingCat.{u})
-      (j : Spec R ⟶ (SmallEtale.toScheme B S hS).obj U.obj)
-      (_ : IsOpenImmersion j) (y : s.source ⟶ Spec R), y ≫ j = U.val.val := by
-    obtain ⟨R, j, _, hj, _⟩ := Scheme.exists_affine_mem_range_and_range_subset
+      (j : AlgebraicGeometry.Spec R ⟶ (SmallEtale.toScheme B S hS).obj U.obj)
+      (_ : AlgebraicGeometry.IsOpenImmersion j) (y : s.source ⟶ AlgebraicGeometry.Spec R), y ≫ j = U.val.val := by
+    obtain ⟨R, j, _, hj, _⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
       (x := U.val.val.base (default : s.source)) (U := ⊤) (by simp)
-    refine ⟨R, j, inferInstance, _, IsOpenImmersion.lift_fac j U.val.val ?_⟩
+    refine ⟨R, j, inferInstance, _, AlgebraicGeometry.IsOpenImmersion.lift_fac j U.val.val ?_⟩
     rintro _ ⟨a, rfl⟩
     rwa [Subsingleton.elim a default]
-  have hR : B.Contains (Spec R) :=
+  have hR : B.Contains (AlgebraicGeometry.Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType (j ≫ B.inclusion.map U.obj.obj.hom)).trans_lt hS
   let V : SmallEtale B S hS :=
     ⟨Over.mk (ObjectProperty.homMk (j ≫ B.inclusion.map U.obj.obj.hom) :
-      B.obj (Spec R) hR ⟶ B.obj S hS), (inferInstance : Etale (j ≫ B.inclusion.map U.obj.obj.hom))⟩
+      B.obj (AlgebraicGeometry.Spec R) hR ⟶ B.obj S hS), (inferInstance : AlgebraicGeometry.Etale (j ≫ B.inclusion.map U.obj.obj.hom))⟩
   have hyS : y ≫ j ≫ B.inclusion.map U.obj.obj.hom = s.hom := by
     rw [← Category.assoc, hy]
     exact U.val.property
   refine ⟨Functor.elementsMk (geometricPointFiber B S hS s) V ⟨y, hyS⟩,
-    (inferInstance : IsAffine (Spec R)), ⟨⟨ObjectProperty.homMk
+    (inferInstance : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R)), ⟨⟨ObjectProperty.homMk
     (Over.homMk (ObjectProperty.homMk j) ?_), Subtype.ext hy⟩⟩⟩
   apply ObjectProperty.hom_ext
   rfl
@@ -178,13 +180,13 @@ theorem exists_smallAffineEtaleNeighborhoodIndex :
     ∃ (A : Type u) (_ : SmallCategory A) (q : A ⥤ (geometricPointFiber B S hS s).Elements)
       (_ : q.Full) (_ : q.Faithful),
       (∀ U, ∃ a, Nonempty (q.obj a ⟶ U)) ∧
-      ∀ a, IsAffine ((etaleNeighborhoodDiagram B S hS s).obj (q.obj a)) := by
+      ∀ a, AlgebraicGeometry.IsAffine ((etaleNeighborhoodDiagram B S hS s).obj (q.obj a)) := by
   obtain ⟨T, hT, hTw⟩ := InitiallySmall.exists_small_weakly_initial_set.{u}
     (geometricPointFiber B S hS s).Elements
   have : Small.{u} T := hT
   choose V hVa hVm using fun t : T => exists_affine_etaleNeighborhood B S hS s t.val
   let s₀ : Set (geometricPointFiber B S hS s).Elements := Set.range V
-  have haff : ∀ W ∈ s₀, IsAffine ((SmallEtale.toScheme B S hS).obj W.obj) :=
+  have haff : ∀ W ∈ s₀, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj W.obj) :=
     Set.forall_mem_range.2 hVa
   let e := equivSmallModel.{u} (ObjectProperty.FullSubcategory (· ∈ s₀))
   refine ⟨SmallModel.{u} (ObjectProperty.FullSubcategory (· ∈ s₀)), inferInstance,
@@ -230,12 +232,12 @@ theorem etaleNeighborhoodAffineIndex_weaklyInitial
 
 /-- The subdiagram of the neighborhood diagram on the chosen small affine family. -/
 abbrev etaleNeighborhoodAffineDiagram :
-    etaleNeighborhoodAffineIndex B S hS s ⥤ Scheme.{u} :=
+    etaleNeighborhoodAffineIndex B S hS s ⥤ AlgebraicGeometry.Scheme.{u} :=
   etaleNeighborhoodAffineInclusion B S hS s ⋙ etaleNeighborhoodDiagram B S hS s
 
 /-- Every member of the chosen small affine family of étale neighborhoods is an affine scheme. -/
 instance isAffine_etaleNeighborhoodAffineDiagram_obj (a : etaleNeighborhoodAffineIndex B S hS s) :
-    IsAffine ((etaleNeighborhoodAffineDiagram B S hS s).obj a) :=
+    AlgebraicGeometry.IsAffine ((etaleNeighborhoodAffineDiagram B S hS s).obj a) :=
   (exists_smallAffineEtaleNeighborhoodIndex B S hS
     s).choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.2 a
 
@@ -265,11 +267,11 @@ instance hasLimit_etaleNeighborhoodDiagram :
 /-- The limit of the small cofinal family of affine neighborhoods is affine, every limit
 projection of a system with affine transition morphisms being affine. -/
 instance isAffine_limit_etaleNeighborhoodAffineDiagram :
-    IsAffine (limit (etaleNeighborhoodAffineDiagram B S hS s)) := by
+    AlgebraicGeometry.IsAffine (limit (etaleNeighborhoodAffineDiagram B S hS s)) := by
   obtain ⟨a⟩ := IsCofiltered.nonempty (C := etaleNeighborhoodAffineIndex B S hS s)
-  have := isAffineHom_π_app (etaleNeighborhoodAffineDiagram B S hS s)
+  have := AlgebraicGeometry.isAffineHom_π_app (etaleNeighborhoodAffineDiagram B S hS s)
     (limit.cone _) (limit.isLimit _) a
-  exact isAffine_of_isAffineHom
+  exact AlgebraicGeometry.isAffine_of_isAffineHom
     ((limit.cone (etaleNeighborhoodAffineDiagram B S hS s)).π.app a)
 
 /-- Global functions on the limit of the small affine family are the colimit of the global
@@ -277,9 +279,9 @@ functions over all étale neighborhoods. -/
 def etaleNeighborhoodAffineLimitSectionsIso :
     Γ(limit (etaleNeighborhoodAffineDiagram B S hS s), ⊤) ≅
       colimit (etaleNeighborhoodSections B S hS s) :=
-  ((nonempty_isColimit_Γ_mapCocone (etaleNeighborhoodAffineDiagram B S hS s)
+  ((AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone (etaleNeighborhoodAffineDiagram B S hS s)
         (limit.cone _) (limit.isLimit _)).some.coconePointUniqueUpToIso
-      (colimit.isColimit ((etaleNeighborhoodAffineDiagram B S hS s).op ⋙ Scheme.Γ))).trans
+      (colimit.isColimit ((etaleNeighborhoodAffineDiagram B S hS s).op ⋙ AlgebraicGeometry.Scheme.Γ))).trans
     (Functor.Final.colimitIso (etaleNeighborhoodAffineInclusion B S hS s).op
       (etaleNeighborhoodSections B S hS s))
 
@@ -340,11 +342,11 @@ theorem etaleNeighborhoodAffineLimitSectionsIso_π_appTop
   comp_comp_colimitIso_hom_of_comp_eq (etaleNeighborhoodAffineInclusion B S hS s).op
     (etaleNeighborhoodSections B S hS s)
     ((IsColimit.comp_coconePointUniqueUpToIso_hom
-      (nonempty_isColimit_Γ_mapCocone (etaleNeighborhoodAffineDiagram B S hS s)
+      (AlgebraicGeometry.nonempty_isColimit_Γ_mapCocone (etaleNeighborhoodAffineDiagram B S hS s)
         (limit.cone _) (limit.isLimit _)).some
-      (colimit.isColimit ((etaleNeighborhoodAffineDiagram B S hS s).op ⋙ Scheme.Γ)) (op a)).trans
+      (colimit.isColimit ((etaleNeighborhoodAffineDiagram B S hS s).op ⋙ AlgebraicGeometry.Scheme.Γ)) (op a)).trans
       (congrFun (colimit.cocone_ι
-        (F := (etaleNeighborhoodAffineDiagram B S hS s).op ⋙ Scheme.Γ)) (op a)))
+        (F := (etaleNeighborhoodAffineDiagram B S hS s).op ⋙ AlgebraicGeometry.Scheme.Γ)) (op a)))
 
 /-- The identification of the colimit of the sections with the étale local ring carries each
 colimit structure map of commutative rings to the corresponding one of rings. -/
@@ -380,7 +382,7 @@ theorem etaleNeighborhoodAffineLimitSectionsRingCatIso_π_appTop
 neighborhoods. -/
 def strictHenselizationIsoAffineLimit :
     strictHenselization B S hS s ≅ limit (etaleNeighborhoodAffineDiagram B S hS s) :=
-  (Scheme.Spec.mapIso
+  (AlgebraicGeometry.Scheme.Spec.mapIso
       (RingEquiv.toCommRingCatIso (etaleNeighborhoodAffineLimitRingEquiv B S hS s)).op).trans
     (limit (etaleNeighborhoodAffineDiagram B S hS s)).isoSpec.symm
 
@@ -454,3 +456,4 @@ theorem strictHenselizationCone_π_comp_hom (U : (geometricPointFiber B S hS s).
 end AlgebraicGeometry
 
 end
+end Stacks

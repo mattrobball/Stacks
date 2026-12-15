@@ -122,17 +122,19 @@ over `S` live, so its proof does not need `E_W` to be a formal algebraic space.
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A field-valued point of a presheaf on the big fppf site of `S` lies in a set `T` of
 points exactly when its own section has point-set image in `T`.
@@ -299,7 +301,7 @@ namespace Artin
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ContractionSituation
 
@@ -487,7 +489,7 @@ variable {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
 /-! ### The fibre product `V' = V'₁ ×_V V'₂` -/
 
 /-- The fibre product `V' = V'₁ ×_V V'₂` of the two chosen compatibility witnesses. -/
-abbrev fibProd : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := pullback d.w₁.p d.w₂.p
+abbrev fibProd : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u := Limits.pullback d.w₁.p d.w₂.p
 
 /-- `V'` is an algebraic space over `S`, by Stacks 02X2. -/
 theorem isAlgebraicSpace_fibProd : IsAlgebraicSpace B S hS d.fibProd :=
@@ -671,7 +673,7 @@ theorem range_le_offBoth :
   exact fun hmem => hoff (d.range_pointsMap_toBase_inter_union_subset ⟨hrange, hmem⟩)
 
 /-- The comparison morphism `E' ×_V (V ∖ Z) ⟶ V ∖ (Z₁ ∪ Z₂)`. -/
-def offCenterFactor : pullback d.toBase d.offCenter.ι ⟶ d.offBoth.toFunctor :=
+def offCenterFactor : Limits.pullback d.toBase d.offCenter.ι ⟶ d.offBoth.toFunctor :=
   Subfunctor.lift _ d.range_le_offBoth
 
 /-- The composite `E' ×_V (V ∖ Z) ⟶ V ∖ (Z₁ ∪ Z₂) ⟶ V` is the projection to `E'` followed
@@ -779,7 +781,7 @@ through `E' ×_V (V ∖ Z) ⟶ V ∖ (Z₁ ∪ Z₂)`. -/
 theorem exists_lift_offCenterFactor
     {A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (m : A ⟶ d.offBoth.toFunctor)
     (hm : m ≫ d.restrictedMap₁ = m ≫ d.restrictedMap₂) :
-    ∃ l : A ⟶ pullback d.toBase d.offCenter.ι, l ≫ d.offCenterFactor = m := by
+    ∃ l : A ⟶ Limits.pullback d.toBase d.offCenter.ι, l ≫ d.offCenterFactor = m := by
   have hb₁ : Subfunctor.homOfLe d.offBoth_le_fst ≫ d.w₁.j ≫ d.w₁.p = d.offBoth.ι := by
     rw [← d.w₁.isPullback_j.w, Category.id_comp, Subfunctor.homOfLe_ι]
   have hb₂ : Subfunctor.homOfLe d.offBoth_le_snd ≫ d.w₂.j ≫ d.w₂.p = d.offBoth.ι := by
@@ -815,7 +817,7 @@ morphism is a monomorphism, is \
 hypothesis on V beyond its being an object of the big fppf site over S, so the tag's own \
 hypothesis that V be a locally Noetherian scheme over S is a special case"]
 theorem exists_isLimit_fork_offCenter :
-    ∃ e : pullback d.toBase d.offCenter.ι ⟶ d.offBoth.toFunctor,
+    ∃ e : Limits.pullback d.toBase d.offCenter.ι ⟶ d.offBoth.toFunctor,
       e ≫ Subfunctor.homOfLe d.offBoth_le_offCenter =
           pullback.snd d.toBase d.offCenter.ι ∧
         ∃ he : e ≫ d.restrictedMap₁ = e ≫ d.restrictedMap₂,
@@ -842,11 +844,11 @@ private theorem isSeparated_of_isPullback
     (hbottom : Space.IsSeparated B S hS bottom) :
     Space.IsSeparated B S hS top :=
   have _ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))).diagonal.of_isPullback sq.flip hbottom
 
 private theorem isLocallyOfFiniteType_of_isPullback
@@ -999,7 +1001,7 @@ theorem offBothOfPre_comp_homOfLe_offCenter (hU : d.preZ₁ φ ∪ d.preZ₂ φ 
 `E' ×_V (V ∖ Z)`. -/
 def FactorsOffCenter : Prop :=
   ∃ k : (Space.openSubspaceOfPoints B S hS (yoneda.obj A) (d.preZ φ)ᶜ).toFunctor ⟶
-      pullback d.toBase d.offCenter.ι,
+      Limits.pullback d.toBase d.offCenter.ι,
     k ≫ pullback.snd d.toBase d.offCenter.ι =
       Space.openSubspaceOfPointsRestrict B S hS (yoneda.map φ) (d.preZ φ)ᶜ d.Zᶜ
         Set.Subset.rfl
@@ -1191,3 +1193,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

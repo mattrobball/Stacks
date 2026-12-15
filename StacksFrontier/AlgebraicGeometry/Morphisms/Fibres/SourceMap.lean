@@ -56,6 +56,7 @@ universal property.
 * [Stacks Project, Tag 053R](https://stacks.math.columbia.edu/tag/053R)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -63,8 +64,9 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism of scheme-theoretic fibres induced by precomposition: for `i : Z ⟶ X` and
 `f : X ⟶ Y`, a morphism `(i ≫ f).fiber y ⟶ f.fiber y` over `Spec (Y.residueField y)` whose
@@ -78,72 +80,72 @@ public noncomputable def Scheme.Hom.fiberMap (f : X ⟶ Y) (i : Z ⟶ X) (y : Y)
 `i ≫ f` followed by `i`. -/
 @[reassoc (attr := simp)]
 public lemma Scheme.Hom.fiberMap_fiberι (f : X ⟶ Y) (i : Z ⟶ X) (y : Y) :
-    f.fiberMap i y ≫ f.fiberι y = (i ≫ f).fiberι y ≫ i :=
+    (fiberMap f i y) ≫ f.fiberι y = (i ≫ f).fiberι y ≫ i :=
   pullback.lift_fst _ _ _
 
 /-- The comparison morphism of fibres is a morphism over `Spec (Y.residueField y)`. -/
 @[reassoc (attr := simp)]
 public lemma Scheme.Hom.fiberMap_fiberToSpecResidueField (f : X ⟶ Y) (i : Z ⟶ X) (y : Y) :
-    f.fiberMap i y ≫ f.fiberToSpecResidueField y = (i ≫ f).fiberToSpecResidueField y :=
+    (fiberMap f i y) ≫ f.fiberToSpecResidueField y = (i ≫ f).fiberToSpecResidueField y :=
   pullback.lift_snd _ _ _
 
 /-- The comparison morphism of fibres is the base change of `i` along the fibre inclusion. -/
 public theorem Scheme.Hom.isPullback_fiberMap (f : X ⟶ Y) (i : Z ⟶ X) (y : Y) :
-    IsPullback (f.fiberMap i y) ((i ≫ f).fiberι y) (f.fiberι y) i := by
+    IsPullback ((fiberMap f i y)) ((i ≫ f).fiberι y) (f.fiberι y) i := by
   have houter : IsPullback ((i ≫ f).fiberToSpecResidueField y) ((i ≫ f).fiberι y)
       (Y.fromSpecResidueField y) (i ≫ f) :=
     (IsPullback.of_hasPullback (i ≫ f) (Y.fromSpecResidueField y)).flip
-  rw [← f.fiberMap_fiberToSpecResidueField i y] at houter
-  exact IsPullback.of_right houter (f.fiberMap_fiberι i y)
+  rw [← (fiberMap_fiberToSpecResidueField f i y)] at houter
+  exact IsPullback.of_right houter ((fiberMap_fiberι f i y))
     ((IsPullback.of_hasPullback f (Y.fromSpecResidueField y)).flip)
 
 /-- The comparison morphism of fibres induced by a preimmersion is a preimmersion. -/
-public instance Scheme.Hom.isPreimmersion_fiberMap (f : X ⟶ Y) (i : Z ⟶ X) [IsPreimmersion i]
-    (y : Y) : IsPreimmersion (f.fiberMap i y) :=
-  MorphismProperty.of_isPullback (f.isPullback_fiberMap i y).flip inferInstance
+public instance Scheme.Hom.isPreimmersion_fiberMap (f : X ⟶ Y) (i : Z ⟶ X) [AlgebraicGeometry.IsPreimmersion i]
+    (y : Y) : AlgebraicGeometry.IsPreimmersion ((fiberMap f i y)) :=
+  MorphismProperty.of_isPullback ((isPullback_fiberMap f i y)).flip inferInstance
 
 /-- The comparison morphism of fibres induced by a closed immersion is a closed immersion. -/
 public instance Scheme.Hom.isClosedImmersion_fiberMap (f : X ⟶ Y) (i : Z ⟶ X)
-    [IsClosedImmersion i] (y : Y) : IsClosedImmersion (f.fiberMap i y) :=
-  MorphismProperty.of_isPullback (f.isPullback_fiberMap i y).flip inferInstance
+    [AlgebraicGeometry.IsClosedImmersion i] (y : Y) : AlgebraicGeometry.IsClosedImmersion ((fiberMap f i y)) :=
+  MorphismProperty.of_isPullback ((isPullback_fiberMap f i y)).flip inferInstance
 
 /-- The comparison morphism of fibres induced by an open immersion is an open immersion. -/
-public instance Scheme.Hom.isOpenImmersion_fiberMap (f : X ⟶ Y) (i : Z ⟶ X) [IsOpenImmersion i]
-    (y : Y) : IsOpenImmersion (f.fiberMap i y) :=
-  MorphismProperty.of_isPullback (f.isPullback_fiberMap i y).flip inferInstance
+public instance Scheme.Hom.isOpenImmersion_fiberMap (f : X ⟶ Y) (i : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion i]
+    (y : Y) : AlgebraicGeometry.IsOpenImmersion ((fiberMap f i y)) :=
+  MorphismProperty.of_isPullback ((isPullback_fiberMap f i y)).flip inferInstance
 
 /-- Pointwise form of `AlgebraicGeometry.Scheme.Hom.fiberMap_fiberι`. -/
 @[simp]
 public lemma Scheme.Hom.fiberι_fiberMap (f : X ⟶ Y) (i : Z ⟶ X) (y : Y)
-    (z : (i ≫ f).fiber y) : f.fiberι y (f.fiberMap i y z) = i ((i ≫ f).fiberι y z) := by
-  rw [← Scheme.Hom.comp_apply, f.fiberMap_fiberι i y, Scheme.Hom.comp_apply]
+    (z : (i ≫ f).fiber y) : f.fiberι y ((fiberMap f i y z)) = i ((i ≫ f).fiberι y z) := by
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (fiberMap_fiberι f i y), AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The image of the fibre of `i ≫ f` inside the fibre of `f` is the part of the latter that
 lies over the image of `i`. -/
 public theorem Scheme.Hom.range_fiberMap (f : X ⟶ Y) (i : Z ⟶ X) (y : Y) :
-    Set.range (f.fiberMap i y) = f.fiberι y ⁻¹' Set.range i := by
+    Set.range ((fiberMap f i y)) = f.fiberι y ⁻¹' Set.range i := by
   obtain ⟨e, he⟩ : ∃ e : (i ≫ f).fiber y ≅ pullback i (f.fiberι y),
-      e.hom ≫ pullback.snd i (f.fiberι y) = f.fiberMap i y :=
-    ⟨(f.isPullback_fiberMap i y).flip.isoPullback,
-      (f.isPullback_fiberMap i y).flip.isoPullback_hom_snd⟩
-  have hsurj : Function.Surjective ⇑e.hom := (Scheme.homeoOfIso e).surjective
-  have hcoe : ∀ z, f.fiberMap i y z = pullback.snd i (f.fiberι y) (e.hom z) := by
+      e.hom ≫ pullback.snd i (f.fiberι y) = (fiberMap f i y) :=
+    ⟨((isPullback_fiberMap f i y)).flip.isoPullback,
+      ((isPullback_fiberMap f i y)).flip.isoPullback_hom_snd⟩
+  have hsurj : Function.Surjective ⇑e.hom := (AlgebraicGeometry.Scheme.homeoOfIso e).surjective
+  have hcoe : ∀ z, (fiberMap f i y z) = pullback.snd i (f.fiberι y) (e.hom z) := by
     intro z
-    rw [← he, Scheme.Hom.comp_apply]
-  rw [← Scheme.Pullback.range_snd]
+    rw [← he, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Pullback.range_snd]
   ext
   simp only [Set.mem_range, hcoe, hsurj.exists]
 
 /-- For `i` a preimmersion, the fibre of `i ≫ f` over `y` is homeomorphic to the part of the
 fibre of `f` over `y` lying over the image of `i`. -/
-public noncomputable def Scheme.Hom.fiberMapHomeo (f : X ⟶ Y) (i : Z ⟶ X) [IsPreimmersion i]
+public noncomputable def Scheme.Hom.fiberMapHomeo (f : X ⟶ Y) (i : Z ⟶ X) [AlgebraicGeometry.IsPreimmersion i]
     (y : Y) : (i ≫ f).fiber y ≃ₜ f.fiberι y ⁻¹' Set.range i :=
-  .trans (f.fiberMap i y).isEmbedding.toHomeomorph (.setCongr (f.range_fiberMap i y))
+  .trans ((fiberMap f i y)).isEmbedding.toHomeomorph (.setCongr ((range_fiberMap f i y)))
 
 /-- The point underlying `fiberMapHomeo` at `z` is the image of `z` under `fiberMap`. -/
 @[simp]
-public lemma Scheme.Hom.fiberMapHomeo_apply (f : X ⟶ Y) (i : Z ⟶ X) [IsPreimmersion i] (y : Y)
-    (z : (i ≫ f).fiber y) : (f.fiberMapHomeo i y z).val = f.fiberMap i y z := rfl
+public lemma Scheme.Hom.fiberMapHomeo_apply (f : X ⟶ Y) (i : Z ⟶ X) [AlgebraicGeometry.IsPreimmersion i] (y : Y)
+    (z : (i ≫ f).fiber y) : ((fiberMapHomeo f i y z)).val = (fiberMap f i y z) := rfl
 
 /-- Emptiness of the fibre of a composite, in pointwise form. -/
 public theorem Scheme.Hom.isEmpty_fiber_comp_iff (f : X ⟶ Y) (i : Z ⟶ X) (y : Y) :
@@ -152,13 +154,14 @@ public theorem Scheme.Hom.isEmpty_fiber_comp_iff (f : X ⟶ Y) (i : Z ⟶ X) (y 
   · intro h z hz
     have hmem : z ∈ Set.range ((i ≫ f).fiberι y) := by
       rw [(i ≫ f).range_fiberι y]
-      simpa [Scheme.Hom.comp_apply] using hz
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using hz
     exact h.elim hmem.choose
   · intro h
     refine ⟨fun w => h ((i ≫ f).fiberι y w) ?_⟩
-    simpa [Scheme.Hom.comp_apply] using ((i ≫ f).range_fiberι y).le ⟨w, rfl⟩
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using ((i ≫ f).range_fiberι y).le ⟨w, rfl⟩
 
 namespace Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 variable (I : X.IdealSheafData)
 
@@ -166,19 +169,19 @@ variable (I : X.IdealSheafData)
 fibre of `f` over `y` that lies in the support of `I`. -/
 public noncomputable def fiberHomeo (f : X ⟶ Y) (y : Y) :
     (I.subschemeι ≫ f).fiber y ≃ₜ f.fiberι y ⁻¹' (I.support : Set X) :=
-  (f.fiberMapHomeo I.subschemeι y).trans (.setCongr (by rw [I.range_subschemeι]))
+  ((Hom.fiberMapHomeo f I.subschemeι y)).trans (.setCongr (by rw [I.range_subschemeι]))
 
 /-- The point underlying `fiberHomeo` at `z` is the image of `z` under the comparison morphism
 of fibres. -/
 @[simp]
 public lemma fiberHomeo_apply (f : X ⟶ Y) (y : Y) (z : (I.subschemeι ≫ f).fiber y) :
-    (I.fiberHomeo f y z).val = f.fiberMap I.subschemeι y z := rfl
+    ((IdealSheafData.fiberHomeo I f y z)).val = (Hom.fiberMap f I.subschemeι y z) := rfl
 
 /-- The image of the fibre of the closed subscheme is the part of the fibre of `f` lying in the
 support of `I`. -/
 public theorem range_fiberMap_subschemeι (f : X ⟶ Y) (y : Y) :
-    Set.range (f.fiberMap I.subschemeι y) = f.fiberι y ⁻¹' (I.support : Set X) := by
-  rw [f.range_fiberMap I.subschemeι y, I.range_subschemeι]
+    Set.range ((Hom.fiberMap f I.subschemeι y)) = f.fiberι y ⁻¹' (I.support : Set X) := by
+  rw [(Hom.range_fiberMap f I.subschemeι y), I.range_subschemeι]
 
 /-- A closed subscheme misses the fibre over `y` exactly when no point of its support lies
 over `y`. -/
@@ -196,3 +199,4 @@ end Scheme.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

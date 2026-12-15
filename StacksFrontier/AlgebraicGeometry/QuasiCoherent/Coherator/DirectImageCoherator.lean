@@ -80,14 +80,16 @@ property as arguments states the square for every model at once.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -102,8 +104,8 @@ Pushforward along an affine morphism is exact on quasi-coherent modules, so
 (`AlgebraicGeometry.isRightDerivedFunctor_quasicoherentPushforward_mapDerivedCategory`); the
 square for that model is `AlgebraicGeometry.derivedQuasicoherentComparisonSquare`, and
 `CategoryTheory.Functor.rightDerivedUnique` transports it to `Φ`. -/
-def derivedQuasicoherentComparisonSquareOfIsRightDerivedFunctor {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f]
+def derivedQuasicoherentComparisonSquareOfIsRightDerivedFunctor {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f]
     (Φ : DerivedCategory (Scheme.QuasicoherentModules X) ⥤
       DerivedCategory (Scheme.QuasicoherentModules Y))
     (ηΦ : (quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -130,9 +132,9 @@ recorded, without an attribute, as
 `Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen`, so
 `AlgebraicGeometry.derivedQuasicoherentComparisonSquareOfIsRightDerivedFunctor` applies. The
 hypothesis of [Stacks, Tag 09T6] is this square for every affine open of `X`. -/
-def affineOpenDerivedQuasicoherentComparisonSquare (X : Scheme.{u})
-    [IsAffineHom (Limits.pullback.diagonal (Limits.terminal.from X))]
-    (U : X.Opens) (hU : IsAffineOpen U) :
+def affineOpenDerivedQuasicoherentComparisonSquare (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffineHom (Limits.pullback.diagonal (Limits.terminal.from X))]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     haveI := Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen X U hU
     ∀ (Φ : DerivedCategory (Scheme.QuasicoherentModules U.toScheme) ⥤
         DerivedCategory (Scheme.QuasicoherentModules X))
@@ -163,24 +165,24 @@ the unbounded derived category of `S`-modules, by `Stacks.DerivedQCoh.derivedTil
 is not a derived category of the zero category.
 -/
 public def specMapDerivedQuasicoherentComparisonSquare {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    derivedQuasicoherentComparison.{u} (Spec S) ⋙ derivedQuasicoherentPushforward (Spec.map φ) ≅
-      (quasicoherentPushforward (Spec.map φ)).mapDerivedCategory ⋙
-        derivedQuasicoherentComparison.{u} (Spec R) :=
-  derivedQuasicoherentComparisonSquareOfIsRightDerivedFunctor (Spec.map φ)
-    (quasicoherentPushforward (Spec.map φ)).mapDerivedCategory
-    (quasicoherentPushforward (Spec.map φ)).mapDerivedCategoryFactorsh.inv
+    derivedQuasicoherentComparison.{u} (AlgebraicGeometry.Spec S) ⋙ derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ) ≅
+      (quasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).mapDerivedCategory ⋙
+        derivedQuasicoherentComparison.{u} (AlgebraicGeometry.Spec R) :=
+  derivedQuasicoherentComparisonSquareOfIsRightDerivedFunctor (AlgebraicGeometry.Spec.map φ)
+    (quasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).mapDerivedCategory
+    (quasicoherentPushforward (AlgebraicGeometry.Spec.map φ)).mapDerivedCategoryFactorsh.inv
 
 /-! ### The square for an arbitrary morphism -/
 
 section General
 
-open AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
+open _root_.Stacks.AlgebraicGeometry.AnyModel (derivedPushforward derivedPushforwardUnit)
 
 attribute [local instance] quasiSeparatedSpace_of_isAffineHom_diagonal
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [CompactSpace Y]
-  [IsAffineHom (Limits.pullback.diagonal (Limits.terminal.from X))]
-  [IsAffineHom (Limits.pullback.diagonal (Limits.terminal.from Y))] (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [CompactSpace Y]
+  [AlgebraicGeometry.IsAffineHom (Limits.pullback.diagonal (Limits.terminal.from X))]
+  [AlgebraicGeometry.IsAffineHom (Limits.pullback.diagonal (Limits.terminal.from Y))] (f : X ⟶ Y)
 
 /-- **The comparison `f_* ⟶ Rf_*` on `K(QCoh(𝒪_X))`.** For a complex `𝓕^•` of quasi-coherent
 `𝒪_X`-modules, the map `f_*𝓕^• ⟶ Rf_*𝓕^•` in `D(𝒪_Y)`: the derived inclusion of
@@ -267,14 +269,14 @@ because `j_*` has the exact left adjoint `j^*` ([Stacks, Tag 08BJ]), so `Φ` is 
 `AlgebraicGeometry.AnyModel.isIso_derivedPushforwardUnit_app_pushforward_of_isAffineHom`, `j`
 and `j ≫ f` being affine morphisms. -/
 theorem isIso_derivedPushforwardComparison_app_quasicoherentPushforward
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     haveI := Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen X U hU
     ∀ K : CochainComplex (Scheme.QuasicoherentModules U.toScheme) ℤ,
       IsIso ((derivedPushforwardComparison f Φ ηΦ).app (DerivedCategory.Q.obj
         (((quasicoherentPushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj K))) := by
   have := Stacks.Cohomology.QcohDelta.isAffineHom_ι_of_isAffineOpen X U hU
-  have : IsAffine U.toScheme := hU
-  have : IsAffineHom (U.ι ≫ f) := isAffineHom_of_isAffine_of_affineDiagonal (U.ι ≫ f)
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffineHom (U.ι ≫ f) := isAffineHom_of_isAffine_of_affineDiagonal (U.ι ≫ f)
   intro K
   let jC := (quasicoherentPushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ)
   obtain ⟨I, g, hI, hg⟩ := Stacks.DerivedQCoh.exists_quasiIso_isKInjective_quasicoherentModules
@@ -290,7 +292,7 @@ theorem isIso_derivedPushforwardComparison_app_quasicoherentPushforward
   refine ((derivedPushforwardComparison f Φ ηΦ).isIso_app_iff_of_iso
     ((DerivedCategory.quotientCompQhIso _).app (jC.obj I))).1 ?_
   have hηΦ : IsIso (ηΦ.app Kh) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       ((quasicoherentPushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh)
       (Stacks.DerivedQCoh.exists_quasiIso_isKInjective_quasicoherentModules X)).2
@@ -413,3 +415,4 @@ end General
 end AlgebraicGeometry
 
 end
+end Stacks

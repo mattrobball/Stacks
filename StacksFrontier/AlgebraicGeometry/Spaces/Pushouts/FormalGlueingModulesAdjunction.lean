@@ -121,18 +121,20 @@ adjunction are `CategoryTheory.ObjectProperty.lift`s of the two ambient ones.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 section WhiskerToComma
 
@@ -203,6 +205,7 @@ end KernelPullback
 end Limits
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section HomEquivConjugate
 
@@ -238,7 +241,7 @@ theorem homEquiv_left_leg (adjF : F ⊣ F') (adjL : L ⊣ L') (adjN : N ⊣ N')
     (M : E) (t : Comma L R) (a : M ⟶ F'.obj t.left) :
     adjN.homEquiv M (R.obj t.right)
         (cF.inv.app M ≫ L.map ((adjF.homEquiv M t.left).symm a) ≫ t.hom) = a ≫ r.app t := by
-  rw [homEquiv_app_comp (adjF.comp adjL) adjN cF.inv, hpF, comp_homEquiv]
+  rw [homEquiv_app_comp (adjF.comp adjL) adjN cF.inv, hpF, Adjunction.comp_homEquiv]
   rw [hr]
   simp only [Equiv.trans_apply]
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_unit (adj := adjL),
@@ -258,7 +261,7 @@ theorem homEquiv_right_leg (adjG : G ⊣ G') (adjR : R ⊣ R') (adjN : N ⊣ N')
     (M : E) (t : Comma L R) (b : M ⟶ G'.obj t.right) :
     adjN.homEquiv M (R.obj t.right)
         (cG.inv.app M ≫ R.map ((adjG.homEquiv M t.right).symm b)) = b ≫ s.app t := by
-  rw [homEquiv_app_comp (adjG.comp adjR) adjN cG.inv, hpG, comp_homEquiv, hs]
+  rw [homEquiv_app_comp (adjG.comp adjR) adjN cG.inv, hpG, Adjunction.comp_homEquiv, hs]
   simp only [Equiv.trans_apply]
   rw [show R.map ((adjG.homEquiv M t.right).symm b) =
       R.map ((adjG.homEquiv M t.right).symm b) ≫ 𝟙 _ by simp,
@@ -408,8 +411,9 @@ end CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The mate of the transport of inverse images along an equality of morphisms is the transport of
 direct images along the same equality. -/
@@ -562,7 +566,7 @@ pair of a section of `j_*H` and a section of `f_*G` agreeing on the overlap. -/
 theorem isPullback_glueingKernel :
     IsPullback D.glueingKernelFst D.glueingKernelSnd D.restrictionOverlapMap
       D.ambientOverlapMap :=
-  isPullback_kernel_ι_biprod D.glueingKernelMap D.inl_comp_glueingKernelMap
+  CategoryTheory.Limits.isPullback_kernel_ι_biprod D.glueingKernelMap D.inl_comp_glueingKernelMap
     D.inr_comp_glueingKernelMap
 
 end FormalGlueingSituation
@@ -570,3 +574,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

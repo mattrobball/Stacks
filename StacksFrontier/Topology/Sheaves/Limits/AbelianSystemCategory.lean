@@ -80,9 +80,10 @@ a construction of a new system out of old ones has to verify two equations in th
 rather than two equations of sections, and `ofPushSheaf` takes them in that form.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 open AlgebraicGeometry
 
 universe v u
@@ -413,3 +414,4 @@ end SpectralDiagram
 end
 
 end
+end Stacks

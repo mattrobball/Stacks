@@ -128,7 +128,7 @@ theorem chartPullbackExternalTensorIso_hom_externalTensorSection (U : X.Opens) (
         (affineChart a b R A B u v w hu hv ⁻¹ᵁ
           (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V))
         (modulesPullbackUnit (affineChart a b R A B u v w hu hv)
-          (externalTensorProduct a b F G)
+          (AlgebraicGeometry.externalTensorProduct a b F G)
           (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
           (externalTensorSection a b F G s t
             (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V) inf_le_left inf_le_right))
@@ -162,7 +162,7 @@ theorem chartPullbackExternalTensorIso_hom_externalTensorSection (U : X.Opens) (
       ≤ (affineChart a b R A B u v w hu hv ≫ pullback.snd a b) ⁻¹ᵁ V := by
     rw [lift_affineChart]; exact fun _ hz => hz.2
   have stepA := modulesPullbackUnit_pullbackCongr_hom
-    (lift_affineChart a b R A B u v w hu hv).symm (externalTensorProduct a b F G)
+    (lift_affineChart a b R A B u v w hu hv).symm (AlgebraicGeometry.externalTensorProduct a b F G)
     (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
     (externalTensorSection a b F G s t
       (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V) inf_le_left inf_le_right)
@@ -181,7 +181,7 @@ theorem chartPullbackExternalTensorIso_hom_externalTensorSection (U : X.Opens) (
     (modulesPullbackUnit (pullback.lift
         (affineChart a b R A B u v w hu hv ≫ pullback.fst a b)
         (affineChart a b R A B u v w hu hv ≫ pullback.snd a b)
-        (affineChart_comp_comm a b R A B u v w hu hv)) (externalTensorProduct a b F G)
+        (affineChart_comp_comm a b R A B u v w hu hv)) (AlgebraicGeometry.externalTensorProduct a b F G)
       (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
       (externalTensorSection a b F G s t
         (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V) inf_le_left inf_le_right))
@@ -284,7 +284,7 @@ theorem chartPullbackExternalTensorIso_hom_externalTensorSection (U : X.Opens) (
   have inner := modulesHomApp_trans _ _ _ inner1 inner2
   have hx : chartPullbackExternalTensorIso a b R A B u v w hu hv F G =
       (Scheme.Modules.pullbackCongr (lift_affineChart a b R A B u v w hu hv).symm).app
-          (externalTensorProduct a b F G) ≪≫
+          (AlgebraicGeometry.externalTensorProduct a b F G) ≪≫
         pullbackLift_externalTensorProductIso a b
             (affineChart a b R A B u v w hu hv ≫ pullback.fst a b) (affineChart a b R A B u v w hu
               hv ≫ pullback.snd a b)
@@ -296,11 +296,11 @@ theorem chartPullbackExternalTensorIso_hom_externalTensorSection (U : X.Opens) (
               (affineChart_snd a b R A B u v w hu hv).symm G).symm := rfl
   have stepA' := (modulesHomApp_app_hom_apply
           (Scheme.Modules.pullbackCongr (lift_affineChart a b R A B u v w hu hv).symm)
-          (externalTensorProduct a b F G)
+          (AlgebraicGeometry.externalTensorProduct a b F G)
           (affineChart a b R A B u v w hu hv ⁻¹ᵁ
             (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V))
           (modulesPullbackUnit (affineChart a b R A B u v w hu hv)
-            (externalTensorProduct a b F G)
+            (AlgebraicGeometry.externalTensorProduct a b F G)
             (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
             (externalTensorSection a b F G s t
               (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
@@ -310,7 +310,7 @@ theorem chartPullbackExternalTensorIso_hom_externalTensorSection (U : X.Opens) (
       (affineChart a b R A B u v w hu hv ⁻¹ᵁ
         (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V))
       (modulesPullbackUnit (affineChart a b R A B u v w hu hv)
-        (externalTensorProduct a b F G)
+        (AlgebraicGeometry.externalTensorProduct a b F G)
         (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
         (externalTensorSection a b F G s t
           (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
@@ -324,11 +324,11 @@ tensor of the pullbacks of `s` and `t`, pulled back along the chart and read ove
 def chartBoxSectionLocal (U : X.Opens) (V : Y.Opens) (hU : u ⁻¹ᵁ U = ⊤) (hV : v ⁻¹ᵁ V = ⊤)
     (s : Γ(F, U)) (t : Γ(G, V)) :
     Γ((Scheme.Modules.pullback (affineChart a b R A B u v w hu hv)).obj
-        (externalTensorProduct a b F G), ⊤) :=
+        (AlgebraicGeometry.externalTensorProduct a b F G), ⊤) :=
   ((Scheme.Modules.pullback (affineChart a b R A B u v w hu hv)).obj
-      (externalTensorProduct a b F G)).presheaf.map
+      (AlgebraicGeometry.externalTensorProduct a b F G)).presheaf.map
     (homOfLE (preimage_affineChart_inf_eq_top a b R A B u v w hu hv U V hU hV).ge).op
-    (modulesPullbackUnit (affineChart a b R A B u v w hu hv) (externalTensorProduct a b F G)
+    (modulesPullbackUnit (affineChart a b R A B u v w hu hv) (AlgebraicGeometry.externalTensorProduct a b F G)
       (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
       (externalTensorSection a b F G s t (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
         inf_le_left inf_le_right))
@@ -338,9 +338,9 @@ theorem chartBoxSectionLocal_eq (U : X.Opens) (V : Y.Opens) (hU : u ⁻¹ᵁ U =
     (hV : v ⁻¹ᵁ V = ⊤) (s : Γ(F, U)) (t : Γ(G, V)) :
     chartBoxSectionLocal a b R A B u v w hu hv F G U V hU hV s t =
       ((Scheme.Modules.pullback (affineChart a b R A B u v w hu hv)).obj
-          (externalTensorProduct a b F G)).presheaf.map
+          (AlgebraicGeometry.externalTensorProduct a b F G)).presheaf.map
         (homOfLE (preimage_affineChart_inf_eq_top a b R A B u v w hu hv U V hU hV).ge).op
-        (modulesPullbackUnit (affineChart a b R A B u v w hu hv) (externalTensorProduct a b F G)
+        (modulesPullbackUnit (affineChart a b R A B u v w hu hv) (AlgebraicGeometry.externalTensorProduct a b F G)
           (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
           (externalTensorSection a b F G s t (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
             inf_le_left inf_le_right)) := rfl
@@ -382,7 +382,7 @@ theorem chartPullbackExternalTensorIso_hom_chartBoxSectionLocal (U : X.Opens) (V
     (preimage_affineChart_inf_eq_top a b R A B u v w hu hv U V hU hV).ge
   have t1 := homApp_presheaf_map
     (chartPullbackExternalTensorIso a b R A B u v w hu hv F G).hom (homOfLE hTop)
-    (modulesPullbackUnit (affineChart a b R A B u v w hu hv) (externalTensorProduct a b F G)
+    (modulesPullbackUnit (affineChart a b R A B u v w hu hv) (AlgebraicGeometry.externalTensorProduct a b F G)
       (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
       (externalTensorSection a b F G s t (pullback.fst a b ⁻¹ᵁ U ⊓ pullback.snd a b ⁻¹ᵁ V)
         inf_le_left inf_le_right))

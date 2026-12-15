@@ -32,6 +32,7 @@ their tensor factors come in opposite orders, so the comparison picks up the sig
 * [Stacks Project, Tag 02QD](https://stacks.math.columbia.edu/tag/02QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -41,6 +42,7 @@ open Module.FiniteLength
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a field, the tensor of a vector spanning a line with any nonzero vector is nonzero. -/
 private theorem tmul_ne_zero_of_span_eq_top {k : Type u} [Field k] {A B : Type v}
@@ -123,3 +125,4 @@ theorem periodicDeterminant_mul_eq_mul_of_symbol_smul
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,9 +50,10 @@ needed.
 * [Stacks Project, Tag 0BDI](https://stacks.math.columbia.edu/tag/0BDI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
@@ -60,6 +61,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.FibreBetti
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The fibre square -/
 
@@ -70,7 +72,7 @@ along `Spec κ(s) ⟶ S`. -/
   ega "IV 11.2.8" "partial",
   ega "IV 6.15.3",
   ega "IV 9.4.1" "partial"]
-public theorem isPullback_fiberι_fiberToSpecResidueField {X S : Scheme.{u}} (f : X ⟶ S) (s : S) :
+public theorem isPullback_fiberι_fiberToSpecResidueField {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S) :
     IsPullback (f.fiberι s) (f.fiberToSpecResidueField s) f (S.fromSpecResidueField s) :=
   IsPullback.of_hasPullback _ _
 
@@ -78,15 +80,15 @@ public theorem isPullback_fiberι_fiberToSpecResidueField {X S : Scheme.{u}} (f 
 derived pullback of `K` to `Spec κ(s)`, then `β_i(s)` is the value at `s` of the derived-fibre
 Betti function of `K`. Both are the `κ(s)`-dimension of the degree-`i` cohomology of isomorphic
 objects of `D(Spec κ(s))`. -/
-public theorem fibreBetti_apply_eq_derivedFiberBetti_of_iso {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem fibreBetti_apply_eq_derivedFiberBetti_of_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) (i : ℤ) (s : S) (K : DerivedCategory S.Modules)
     (hK : RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) K)
     (e : totalDirectImage (f.fiberToSpecResidueField s)
-        ((Scheme.Modules.pullback (f.fiberι s)).obj F) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) ≅
       (derivedPullback (S.fromSpecResidueField s).toLRSHom.toShHom).obj K) :
     fibreBetti f F i s = DerivedFibreBetti.derivedFiberBetti S K hK i s :=
-  ((moduleSpecΓFunctor (R := S.residueField s)).mapIso
-    ((DerivedCategory.homologyFunctor (Spec (S.residueField s)).Modules i).mapIso
+  ((AlgebraicGeometry.moduleSpecΓFunctor (R := S.residueField s)).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (S.residueField s)).Modules i).mapIso
       e)).toLinearEquiv.finrank_eq
 
 /-! ### The hypotheses are stable under base change -/
@@ -94,9 +96,9 @@ public theorem fibreBetti_apply_eq_derivedFiberBetti_of_iso {X S : Scheme.{u}} (
 /-- **The hypotheses of [Stacks, Tag 0BDN] are stable under base change.** In a cartesian square,
 `f'` is proper and of finite presentation because `f` is, and `(g')^*ℱ` is of finite
 presentation ([Stacks, Tag 01BJ]) and flat over `S'` ([Stacks, Tag 01U8]). -/
-public theorem isFlatFamily_pullback {X S X' S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+public theorem isFlatFamily_pullback {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g) {F : X.Modules}
-    (h : IsFlatFamily f F) : IsFlatFamily f' ((Scheme.Modules.pullback g').obj F) where
+    (h : IsFlatFamily f F) : IsFlatFamily f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) where
   finitePresentation :=
     ⟨MorphismProperty.of_isPullback hsq h.finitePresentation.locallyOfFinitePresentation,
       MorphismProperty.of_isPullback hsq h.finitePresentation.quasiCompact,
@@ -115,7 +117,7 @@ public theorem isFlatFamily_pullback {X S X' S' : Scheme.{u}} {f : X ⟶ S} {g :
 
 /-- **`Rf_*ℱ` is pseudo-coherent.** It is perfect by [Stacks, Tag 0B91], and a perfect object is
 pseudo-coherent. -/
-public theorem isPseudoCoherent_totalDirectImage {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
+public theorem isPseudoCoherent_totalDirectImage {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
     (h : IsFlatFamily f F) :
     RingedSpace.IsPseudoCoherent (X := S.toRingedSpace) (totalDirectImage f F) :=
   DerivedFibreBetti.isPseudoCoherent_of_isPerfect (X := S.toRingedSpace) _
@@ -123,10 +125,10 @@ public theorem isPseudoCoherent_totalDirectImage {X S : Scheme.{u}} {f : X ⟶ S
       h.isFinitePresentation h.isFlatOver)
 
 /-- **`Rf'_*(g')^*ℱ ≅ Lg^*Rf_*ℱ`** for a cartesian square and a flat family `(f, ℱ)`. -/
-private theorem nonempty_totalDirectImage_iso_derivedPullback {X S X' S' : Scheme.{u}}
+private theorem nonempty_totalDirectImage_iso_derivedPullback {X S X' S' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g)
     {F : X.Modules} (h : IsFlatFamily f F) :
-    Nonempty (totalDirectImage f' ((Scheme.Modules.pullback g').obj F) ≅
+    Nonempty (totalDirectImage f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) ≅
       (derivedPullback g.toLRSHom.toShHom).obj (totalDirectImage f F)) :=
   (ProperFlatDirectImage.nonempty_derivedPullback_derivedPushforwardModule_iso f
     h.finitePresentation F h.isFinitePresentation h.isFlatOver g f' g' hsq).map Iso.symm
@@ -135,7 +137,7 @@ private theorem nonempty_totalDirectImage_iso_derivedPullback {X S X' S' : Schem
 derived-fibre Betti function of `Rf_*ℱ`. This is the identification in the source's proof. It
 comes from the base-change half of [Stacks, Tag 0B91], applied to the fibre square over
 `Spec κ(s) ⟶ S`. -/
-public theorem fibreBetti_eq_derivedFiberBetti {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
+public theorem fibreBetti_eq_derivedFiberBetti {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
     (h : IsFlatFamily f F) (i : ℤ) :
     fibreBetti f F i = DerivedFibreBetti.derivedFiberBetti S (totalDirectImage f F)
       (isPseudoCoherent_totalDirectImage h) i := by
@@ -151,10 +153,10 @@ Both sides are derived-fibre Betti functions (`fibreBetti_eq_derivedFiberBetti`,
 the base change by `isFlatFamily_pullback`). The two objects are related by
 `Rf'_*(g')^*ℱ ≅ Lg^*Rf_*ℱ` ([Stacks, Tag 0B91]), and part (1) of [Stacks, Tag 0BDI] does the
 rest. -/
-public theorem fibreBetti_pullback {X S X' S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+public theorem fibreBetti_pullback {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {f' : X' ⟶ S'} {g' : X' ⟶ X} (hsq : IsPullback g' f' f g) {F : X.Modules}
     (h : IsFlatFamily f F) (i : ℤ) :
-    fibreBetti f' ((Scheme.Modules.pullback g').obj F) i = fibreBetti f F i ∘ g.base := by
+    fibreBetti f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) i = fibreBetti f F i ∘ g.base := by
   obtain ⟨e⟩ := nonempty_totalDirectImage_iso_derivedPullback hsq h
   rw [fibreBetti_eq_derivedFiberBetti (isFlatFamily_pullback hsq h) i,
     derivedFiberBetti_eq_of_iso S' _
@@ -180,11 +182,11 @@ the perfect object `Rf_*ℱ` (`fibreBetti_eq_derivedFiberBetti`), so the three p
 (2) and (3) of [Stacks, Tag 0BDI]. -/
 @[stacks 0BDN, sga "6 III 5.7" "(ii), special case"]
 public theorem fibreBetti_baseChange_upperSemicontinuous_isLocallyConstructible
-    {X S : Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) [IsProper f] (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : FinitePresentation f) [AlgebraicGeometry.IsProper f] (F : X.Modules)
     [F.IsFinitePresentation] (hflat : IsFlatOver f.toLRSHom.toShHom F) (i : ℤ) :
-    (∀ {X' S' : Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
+    (∀ {X' S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X),
         IsPullback g' f' f g →
-          fibreBetti f' ((Scheme.Modules.pullback g').obj F) i = fibreBetti f F i ∘ g.base) ∧
+          fibreBetti f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) i = fibreBetti f F i ∘ g.base) ∧
       UpperSemicontinuous (fibreBetti f F i) ∧
       ∀ n : ℕ, IsLocallyConstructible (fibreBetti f F i ⁻¹' {n}) := by
   have h : IsFlatFamily f F := ⟨hf, inferInstance, inferInstance, hflat⟩
@@ -197,3 +199,4 @@ public theorem fibreBetti_baseChange_upperSemicontinuous_isLocallyConstructible
 end AlgebraicGeometry.FibreBetti
 
 end
+end Stacks

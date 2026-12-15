@@ -56,10 +56,11 @@ other.
 * [Stacks Project, Tag 08QA](https://stacks.math.columbia.edu/tag/08QA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 open StacksDraft.DerivedModel
 
 universe uD u u' v' w
@@ -86,7 +87,7 @@ of the objects of `C`, which is what the cell presentation needs; such a model e
 `isIso_of_isIso_app_freeYoneda_anyModel`. -/
 theorem isIso_of_isIso_app_freeYoneda [HasDerivedCategory.{u} (Cᵒᵖ ⥤ D)]
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{u} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     {F G : DerivedCategory (Cᵒᵖ ⥤ D) ⥤ D'}
     [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
@@ -107,7 +108,7 @@ theorem isIso_of_isIso_app_freeYoneda [HasDerivedCategory.{u} (Cᵒᵖ ⥤ D)]
     (fun p : C × ι ↦ (DerivedCategory.singleFunctor (Cᵒᵖ ⥤ D) 0).obj
       (Presheaf.freeYoneda p.1 (S p.2)))
     (fun p ↦ by
-      have := Presheaf.isCompactObject_freeYoneda.{u} p.1 (S p.2) (hcomp p.2)
+      have := CategoryTheory.Presheaf.isCompactObject_freeYoneda.{u} p.1 (S p.2) (hcomp p.2)
       exact StacksDraft.Perfect.isCompactObject_derived_single _ 0)
     (Stacks.Cohomology.isWeakTriangulatedGenerator_single_of_projective_separating _ hsep)
     (fun p ↦ hτ p.1 p.2)
@@ -121,7 +122,7 @@ be: `τ` is invertible exactly when its whiskering by the comparison equivalence
 [Stacks, Tag 079Q] model is, and there the previous statement applies. -/
 theorem isIso_of_isIso_app_freeYoneda_anyModel [h : HasDerivedCategory.{w} (Cᵒᵖ ⥤ D)]
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{u} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     {F G : DerivedCategory (Cᵒᵖ ⥤ D) ⥤ D'}
     [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
@@ -161,7 +162,7 @@ theorem isIso_of_isIso_app_freeYoneda_anyModel [h : HasDerivedCategory.{w} (Cᵒ
 chosen model. -/
 def natIsoOfIsIsoAppFreeYoneda [h : HasDerivedCategory.{w} (Cᵒᵖ ⥤ D)]
     {ι : Type u} (S : ι → D) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{u} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{u} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     {F G : DerivedCategory (Cᵒᵖ ⥤ D) ⥤ D'}
     [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
@@ -178,3 +179,4 @@ end Diagrams
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

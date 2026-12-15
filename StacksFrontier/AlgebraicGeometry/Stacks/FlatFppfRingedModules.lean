@@ -40,13 +40,15 @@ objects.
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -56,7 +58,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   Stacks.hasSheafCompose_forget₂_commRingCat isContinuous_inclusion_topology
   isCocontinuous_inclusion_topology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- Sheafification of `AddCommGrpCat.{u}`-valued presheaves on the flat-fppf site exists. -/
@@ -138,3 +140,4 @@ end Stack.FlatFppf
 end AlgebraicGeometry
 
 end
+end Stacks

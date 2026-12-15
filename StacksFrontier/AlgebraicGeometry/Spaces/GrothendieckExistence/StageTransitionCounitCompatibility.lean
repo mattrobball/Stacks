@@ -24,11 +24,13 @@ Stacks 0A1P.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -55,3 +57,4 @@ theorem stageTransitionCounitCompatible : D.StageTransitionCounitCompatible n :=
 end FlatSheafExistenceSituation
 
 end AlgebraicGeometry.Space
+end Stacks

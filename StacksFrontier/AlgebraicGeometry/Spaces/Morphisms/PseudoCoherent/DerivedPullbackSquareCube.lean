@@ -34,18 +34,20 @@ with their derived pullbacks along a base change of the square.
 * `AlgebraicGeometry.Space.DerivedPullbackComposition.squareIso_cube`: the pasting identity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace DerivedPullbackComposition
 
@@ -171,3 +173,4 @@ end DerivedPullbackComposition
 end AlgebraicGeometry.Space
 
 end
+end Stacks

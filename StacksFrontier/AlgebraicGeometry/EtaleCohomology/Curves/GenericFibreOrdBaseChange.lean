@@ -39,7 +39,7 @@ private theorem appTop_comp_genericFibreToFunctionField_square {X X' U V : Schem
     [IrreducibleSpace X] [IrreducibleSpace X'] [IrreducibleSpace U] [IrreducibleSpace V]
     (gU : U ⟶ X') (gV : V ⟶ X)
     [Flat gU] [Flat gV] (h : U ⟶ V)
-    (m : pullback gU (genericPointInclusion X') ⟶ pullback gV (genericPointInclusion X))
+    (m : Limits.pullback gU (genericPointInclusion X') ⟶ Limits.pullback gV (genericPointInclusion X))
     (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
       pullback.fst gU (genericPointInclusion X') ≫ h)
     (hη : genericPoint V = h.base (genericPoint U)) :
@@ -54,14 +54,14 @@ private theorem appTop_comp_genericFibreToFunctionField_square {X X' U V : Schem
   have hbase : (pullback.fst gV (genericPointInclusion X)).base
         (m.base (genericFibrePoint gU)) =
       h.base ((pullback.fst gU (genericPointInclusion X')).base (genericFibrePoint gU)) :=
-    congrArg (fun φ : pullback gU (genericPointInclusion X') ⟶ V =>
+    congrArg (fun φ : Limits.pullback gU (genericPointInclusion X') ⟶ V =>
       φ.base (genericFibrePoint gU)) hm
   have hwV : (pullback.fst gV (genericPointInclusion X)).base
       (m.base (genericFibrePoint gU)) = genericPoint V :=
     hbase.trans ((congrArg h.base hzU).trans hη.symm)
   have hgerm : m.appTop ≫
-      (pullback gU (genericPointInclusion X')).presheaf.germ ⊤ (genericFibrePoint gU) trivial =
-        (pullback gV (genericPointInclusion X)).presheaf.germ ⊤
+      (Limits.pullback gU (genericPointInclusion X')).presheaf.germ ⊤ (genericFibrePoint gU) trivial =
+        (Limits.pullback gV (genericPointInclusion X)).presheaf.germ ⊤
           (m.base (genericFibrePoint gU)) trivial ≫ m.stalkMap (genericFibrePoint gU) :=
     (Scheme.Hom.germ_stalkMap m ⊤ (genericFibrePoint gU) trivial).symm
   have hsq : (pullback.fst gV (genericPointInclusion X)).stalkMap
@@ -108,18 +108,18 @@ private theorem appTop_comp_genericFibreToFunctionField_square {X X' U V : Schem
     rw [← Category.assoc, hinv, Category.assoc, Category.assoc, hcc hzU hbase hwV]
   calc m.appTop ≫ genericFibreToFunctionField gU
       = (m.appTop ≫
-          (pullback gU (genericPointInclusion X')).presheaf.germ ⊤ (genericFibrePoint gU)
+          (Limits.pullback gU (genericPointInclusion X')).presheaf.germ ⊤ (genericFibrePoint gU)
             trivial) ≫
           (inv ((pullback.fst gU (genericPointInclusion X')).stalkMap (genericFibrePoint gU)) ≫
             (U.presheaf.stalkCongr (Inseparable.of_eq hzU)).hom) := by
         rw [genericFibreToFunctionField_eq_germ_comp gU hzU]
         simp only [Category.assoc]
-    _ = ((pullback gV (genericPointInclusion X)).presheaf.germ ⊤
+    _ = ((Limits.pullback gV (genericPointInclusion X)).presheaf.germ ⊤
             (m.base (genericFibrePoint gU)) trivial ≫
           m.stalkMap (genericFibrePoint gU)) ≫
           (inv ((pullback.fst gU (genericPointInclusion X')).stalkMap (genericFibrePoint gU)) ≫
             (U.presheaf.stalkCongr (Inseparable.of_eq hzU)).hom) := by rw [hgerm]
-    _ = (pullback gV (genericPointInclusion X)).presheaf.germ ⊤
+    _ = (Limits.pullback gV (genericPointInclusion X)).presheaf.germ ⊤
             (m.base (genericFibrePoint gU)) trivial ≫
           (m.stalkMap (genericFibrePoint gU) ≫
             inv ((pullback.fst gU (genericPointInclusion X')).stalkMap (genericFibrePoint gU)) ≫
@@ -136,20 +136,20 @@ function on the generic fibre of `V`, restricted along `m` and read as a rationa
 `U`, is the pullback along `h` of the rational function it defines on `V`. -/
 theorem genericFibreToFunctionField_appTop_of_square {X X' U V : Scheme.{u}} [IrreducibleSpace X]
     [IrreducibleSpace X']
-    [IsIntegral U] [IsIntegral V] (gU : U ⟶ X') (gV : V ⟶ X) [Flat gU] [Flat gV]
+    [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsIntegral V] (gU : U ⟶ X') (gV : V ⟶ X) [Flat gU] [Flat gV]
     (h : U ⟶ V) [IsDominant h]
-    (m : pullback gU (genericPointInclusion X') ⟶ pullback gV (genericPointInclusion X))
+    (m : Limits.pullback gU (genericPointInclusion X') ⟶ Limits.pullback gV (genericPointInclusion X))
     (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
       pullback.fst gU (genericPointInclusion X') ≫ h)
-    (a : Γ(pullback gV (genericPointInclusion X), ⊤)) :
+    (a : Γ(Limits.pullback gV (genericPointInclusion X), ⊤)) :
     genericFibreToFunctionField gU (m.appTop a) =
-      dominantFunctionFieldMap h (genericFibreToFunctionField gV a) := by
+      AlgebraicGeometry.dominantFunctionFieldMap h (genericFibreToFunctionField gV a) := by
   have hη : h.base (genericPoint U) = genericPoint V :=
-    ((tfae_isDominant_of_isIntegral h).out 1 2).mp (inferInstance : IsDominant h)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral h).out 1 2).mp (inferInstance : IsDominant h)
   have key := appTop_comp_genericFibreToFunctionField_square gU gV h m hm hη.symm
   have keyapp := congrArg (fun φ => CommRingCat.Hom.hom φ a) key
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at keyapp
-  have hdffm : dominantFunctionFieldMap h (genericFibreToFunctionField gV a) =
+  have hdffm : AlgebraicGeometry.dominantFunctionFieldMap h (genericFibreToFunctionField gV a) =
       (h.stalkMap (genericPoint U)).hom
         ((eqToHom (congrArg V.presheaf.stalk hη.symm)).hom
           ((genericFibreToFunctionField gV).hom a)) := by
@@ -162,29 +162,29 @@ theorem genericFibreToFunctionField_appTop_of_square {X X' U V : Scheme.{u}} [Ir
 
 /-- The order across a square, as the order of the pullback of a rational function on `V`. -/
 private theorem genericFibreOrd_square_eq_ord_dominantFunctionFieldMap {X X' U V : Scheme.{u}}
-    [IrreducibleSpace X] [IrreducibleSpace X'] [IsIntegral U] [IsIntegral V]
+    [IrreducibleSpace X] [IrreducibleSpace X'] [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsIntegral V]
     [IsLocallyNoetherian U]
     (gU : U ⟶ X') (gV : V ⟶ X) [Flat gU] [Flat gV] (h : U ⟶ V) [IsDominant h]
-    (m : pullback gU (genericPointInclusion X') ⟶ pullback gV (genericPointInclusion X))
+    (m : Limits.pullback gU (genericPointInclusion X') ⟶ Limits.pullback gV (genericPointInclusion X))
     (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
       pullback.fst gU (genericPointInclusion X') ≫ h)
-    (y : U) (a : (Γ(pullback gV (genericPointInclusion X), ⊤))ˣ) :
+    (y : U) (a : (Γ(Limits.pullback gV (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrd gU y (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)) =
-      Scheme.ord (dominantFunctionFieldMap h
-        (genericFibreToFunctionField gV (a : Γ(pullback gV (genericPointInclusion X), ⊤)))) y := by
+      Scheme.ord (AlgebraicGeometry.dominantFunctionFieldMap h
+        (genericFibreToFunctionField gV (a : Γ(Limits.pullback gV (genericPointInclusion X), ⊤)))) y := by
   rw [genericFibreOrd_apply]
   change Scheme.ord (genericFibreToFunctionField gU
-    (m.appTop (a : Γ(pullback gV (genericPointInclusion X), ⊤)))) y = _
+    (m.appTop (a : Γ(Limits.pullback gV (genericPointInclusion X), ⊤)))) y = _
   rw [genericFibreToFunctionField_appTop_of_square gU gV h m hm]
 
 /-! ### Integral schemes -/
 
 section Integral
 
-variable {X X' U V : Scheme.{u}} [IrreducibleSpace X] [IrreducibleSpace X'] [IsIntegral U]
-  [IsIntegral V] [IsLocallyNoetherian U] [IsLocallyNoetherian V] (gU : U ⟶ X') (gV : V ⟶ X)
+variable {X X' U V : Scheme.{u}} [IrreducibleSpace X] [IrreducibleSpace X'] [AlgebraicGeometry.IsIntegral U]
+  [AlgebraicGeometry.IsIntegral V] [IsLocallyNoetherian U] [IsLocallyNoetherian V] (gU : U ⟶ X') (gV : V ⟶ X)
   [Flat gU] [Flat gV] (h : U ⟶ V) [Flat h]
-  (m : pullback gU (genericPointInclusion X') ⟶ pullback gV (genericPointInclusion X))
+  (m : Limits.pullback gU (genericPointInclusion X') ⟶ Limits.pullback gV (genericPointInclusion X))
   (hm : m ≫ pullback.fst gV (genericPointInclusion X) =
     pullback.fst gU (genericPointInclusion X') ≫ h)
 
@@ -195,10 +195,10 @@ theorem genericFibreOrd_appTop_of_square (y : U)
     (hmax : (maximalIdeal (V.presheaf.stalk (h.base y))).map (h.stalkMap y).hom =
       maximalIdeal (U.presheaf.stalk y))
     (hcoh : coheight (h.base y) = coheight y)
-    (a : (Γ(pullback gV (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback gV (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrd gU y (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)) =
       genericFibreOrd gV (h.base y) (Additive.ofMul a) := by
-  have : IsDominant h := ((tfae_isDominant_of_isIntegral h).out 1 2).mpr
+  have : IsDominant h := ((AlgebraicGeometry.tfae_isDominant_of_isIntegral h).out 1 2).mpr
     (base_genericPoint_eq_genericPoint_of_flat h)
   rw [genericFibreOrd_square_eq_ord_dominantFunctionFieldMap gU gV h m hm, genericFibreOrd_apply,
     Stacks.Chow.ord_dominantFunctionFieldMap_of_flat h y hmax hcoh]
@@ -210,9 +210,9 @@ include hm in
 local ring of `V` at `h y` is a field. -/
 theorem genericFibreOrd_appTop_eq_zero_of_square (y : U)
     (hbot : maximalIdeal (V.presheaf.stalk (h.base y)) = ⊥)
-    (a : (Γ(pullback gV (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback gV (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrd gU y (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)) = 0 := by
-  have : IsDominant h := ((tfae_isDominant_of_isIntegral h).out 1 2).mpr
+  have : IsDominant h := ((AlgebraicGeometry.tfae_isDominant_of_isIntegral h).out 1 2).mpr
     (base_genericPoint_eq_genericPoint_of_flat h)
   rw [genericFibreOrd_square_eq_ord_dominantFunctionFieldMap gU gV h m hm]
   exact Stacks.Chow.ord_dominantFunctionFieldMap_eq_zero_of_maximalIdeal_eq_bot h y hbot _
@@ -248,10 +248,10 @@ theorem map_maximalIdeal_stalkMap_of_comp_eq {A B C D : Scheme.{u}} {f : A ⟶ B
 
 section Point
 
-variable {X X' Y Z : Scheme.{u}} [IsIntegral X] [IsNormal X] [IsIntegral X'] [IsNormal X']
+variable {X X' Y Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsIntegral X'] [AlgebraicGeometry.IsNormal X']
   (gY : Y ⟶ X') (gZ : Z ⟶ X) [Etale gY] [Etale gZ] [IsLocallyNoetherian Y]
   [IsLocallyNoetherian Z] (h : Y ⟶ Z) [Flat h]
-  (m : pullback gY (genericPointInclusion X') ⟶ pullback gZ (genericPointInclusion X))
+  (m : Limits.pullback gY (genericPointInclusion X') ⟶ Limits.pullback gZ (genericPointInclusion X))
   (hm : m ≫ pullback.fst gZ (genericPointInclusion X) =
     pullback.fst gY (genericPointInclusion X') ≫ h)
 
@@ -277,8 +277,8 @@ private theorem ι_base_opensRestrict_base {Y Z : Scheme.{u}} (h : Y ⟶ Z) {WY 
 include hm in
 /-- **The morphism of generic fibres restricted to opens** `WY ≤ h⁻¹ WZ`. -/
 def genericFibreSquareOpensMap {WY : Y.Opens} {WZ : Z.Opens} (hle : WY ≤ h ⁻¹ᵁ WZ) :
-    pullback (WY.ι ≫ gY) (genericPointInclusion X') ⟶
-      pullback (WZ.ι ≫ gZ) (genericPointInclusion X) :=
+    Limits.pullback (WY.ι ≫ gY) (genericPointInclusion X') ⟶
+      Limits.pullback (WZ.ι ≫ gZ) (genericPointInclusion X) :=
   pullback.lift (pullback.fst _ _ ≫ opensRestrict h hle)
     (genericFibreOpensMap gY WY ≫ m ≫ pullback.snd _ _) (by
       have h1 := opensRestrict_ι h hle
@@ -286,7 +286,7 @@ def genericFibreSquareOpensMap {WY : Y.Opens} {WZ : Z.Opens} (hle : WY ≤ h ⁻
       rw [← pullback.condition, reassoc_of% hm, reassoc_of% h1, genericFibreOpensMap,
         reassoc_of% (genericFibreMap_comp_fst (gV := gY) WY.ι rfl)])
 
-omit [IsNormal X] [IsNormal X'] [Etale gY] [Etale gZ] [IsLocallyNoetherian Y]
+omit [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal X'] [Etale gY] [Etale gZ] [IsLocallyNoetherian Y]
   [IsLocallyNoetherian Z] [Flat h] in
 /-- The first projection of `genericFibreSquareOpensMap` is the first projection followed by
 `opensRestrict h hle`. -/
@@ -295,7 +295,7 @@ theorem genericFibreSquareOpensMap_fst {WY : Y.Opens} {WZ : Z.Opens} (hle : WY �
       pullback.fst _ _ ≫ opensRestrict h hle :=
   pullback.lift_fst _ _ _
 
-omit [IsNormal X] [IsNormal X'] [Etale gY] [Etale gZ] [IsLocallyNoetherian Y]
+omit [AlgebraicGeometry.IsNormal X] [AlgebraicGeometry.IsNormal X'] [Etale gY] [Etale gZ] [IsLocallyNoetherian Y]
   [IsLocallyNoetherian Z] [Flat h] in
 /-- `genericFibreSquareOpensMap` followed by the generic fibre map of `WZ` equals the generic
 fibre map of `WY` followed by `m`. -/
@@ -322,19 +322,19 @@ include gY gZ in
 /-- Integral opens around a point and its image, the first mapping into the second. -/
 theorem exists_isIntegral_opens_square (y : Y) :
     ∃ (WY : Y.Opens) (WZ : Z.Opens), y ∈ WY ∧ h.base y ∈ WZ ∧ WY ≤ h ⁻¹ᵁ WZ ∧
-      IsIntegral WY.toScheme ∧ IsIntegral WZ.toScheme := by
+      AlgebraicGeometry.IsIntegral WY.toScheme ∧ AlgebraicGeometry.IsIntegral WZ.toScheme := by
   obtain ⟨WZ, hWZ, hWZi⟩ := exists_isIntegral_opens_of_etale gZ (h.base y)
   obtain ⟨W₀, hW₀, hW₀i⟩ := exists_isIntegral_opens_of_etale gY y
   have hmem : y ∈ (W₀ ⊓ h ⁻¹ᵁ WZ : Y.Opens) := ⟨hW₀, hWZ⟩
   have : Nonempty (W₀ ⊓ h ⁻¹ᵁ WZ : Y.Opens).toScheme := ⟨⟨y, hmem⟩⟩
   exact ⟨_, WZ, hmem, hWZ, inf_le_right, isIntegral_inf_opens _, hWZi⟩
 
-omit [IsNormal X] [Etale gZ] [IsLocallyNoetherian Z] [Flat h] in
+omit [AlgebraicGeometry.IsNormal X] [Etale gZ] [IsLocallyNoetherian Z] [Flat h] in
 include hm in
 /-- The order across the square at `y`, computed in integral opens `WY ≤ h⁻¹ WZ`. -/
-theorem genericFibreOrdOfPoint_square_eq {WY : Y.Opens} {WZ : Z.Opens} [IsIntegral WY.toScheme]
-    [IsIntegral WZ.toScheme] (y : Y) (hyWY : y ∈ WY) (hle : WY ≤ h ⁻¹ᵁ WZ)
-    (a : (Γ(pullback gZ (genericPointInclusion X), ⊤))ˣ) :
+theorem genericFibreOrdOfPoint_square_eq {WY : Y.Opens} {WZ : Z.Opens} [AlgebraicGeometry.IsIntegral WY.toScheme]
+    [AlgebraicGeometry.IsIntegral WZ.toScheme] (y : Y) (hyWY : y ∈ WY) (hle : WY ≤ h ⁻¹ᵁ WZ)
+    (a : (Γ(Limits.pullback gZ (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrdOfPoint gY y (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)) =
       genericFibreOrd (WY.ι ≫ gY) ⟨y, hyWY⟩ (Additive.ofMul
         (Units.map (genericFibreSquareOpensMap gY gZ h m hm hle).appTop.hom.toMonoidHom
@@ -343,7 +343,7 @@ theorem genericFibreOrdOfPoint_square_eq {WY : Y.Opens} {WZ : Z.Opens} [IsIntegr
     genericFibreOrdOfOpen_apply_ofMul]
   congr 2
   refine Units.ext ?_
-  change (genericFibreOpensMap gY WY ≫ m).appTop (a : Γ(pullback gZ (genericPointInclusion X), ⊤)) =
+  change (genericFibreOpensMap gY WY ≫ m).appTop (a : Γ(Limits.pullback gZ (genericPointInclusion X), ⊤)) =
     (genericFibreSquareOpensMap gY gZ h m hm hle ≫ genericFibreOpensMap gZ WZ).appTop _
   rw [genericFibreSquareOpensMap_comp]
 
@@ -354,7 +354,7 @@ theorem genericFibreOrdOfPoint_appTop_of_square (y : Y)
     (hmax : (maximalIdeal (Z.presheaf.stalk (h.base y))).map (h.stalkMap y).hom =
       maximalIdeal (Y.presheaf.stalk y))
     (hcoh : coheight (h.base y) = coheight y)
-    (a : (Γ(pullback gZ (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback gZ (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrdOfPoint gY y (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)) =
       genericFibreOrdOfPoint gZ (h.base y) (Additive.ofMul a) := by
   obtain ⟨WY, WZ, hyWY, hWZ, hle, hWY, hWZi⟩ := exists_isIntegral_opens_square gY gZ h y
@@ -365,9 +365,9 @@ theorem genericFibreOrdOfPoint_appTop_of_square (y : Y)
     genericFibreOrdOfPoint_eq_genericFibreOrdOfOpen gZ (W := WZ) ⟨h.base y, hWZ⟩,
     genericFibreOrdOfOpen_apply_ofMul, ← hbase]
   have hmax' := map_maximalIdeal_stalkMap_of_comp_eq h1 ⟨y, hyWY⟩ hmax
-  have hcoh' := (coheight_eq_of_etale WZ.ι ((opensRestrict h hle).base ⟨y, hyWY⟩)).symm.trans
+  have hcoh' := (AlgebraicGeometry.coheight_eq_of_etale WZ.ι ((opensRestrict h hle).base ⟨y, hyWY⟩)).symm.trans
     ((congrArg coheight (ι_base_opensRestrict_base h hle ⟨y, hyWY⟩)).trans
-      (hcoh.trans (coheight_eq_of_etale WY.ι ⟨y, hyWY⟩)))
+      (hcoh.trans (AlgebraicGeometry.coheight_eq_of_etale WY.ι ⟨y, hyWY⟩)))
   exact genericFibreOrd_appTop_of_square (WY.ι ≫ gY) (WZ.ι ≫ gZ) (opensRestrict h hle) _
     (genericFibreSquareOpensMap_fst gY gZ h m hm hle) ⟨y, hyWY⟩ hmax' hcoh' _
 
@@ -377,7 +377,7 @@ include hm in
 image has a field as local ring. -/
 theorem genericFibreOrdOfPoint_appTop_eq_zero_of_square (y : Y)
     (hbot : maximalIdeal (Z.presheaf.stalk (h.base y)) = ⊥)
-    (a : (Γ(pullback gZ (genericPointInclusion X), ⊤))ˣ) :
+    (a : (Γ(Limits.pullback gZ (genericPointInclusion X), ⊤))ˣ) :
     genericFibreOrdOfPoint gY y (Additive.ofMul (Units.map m.appTop.hom.toMonoidHom a)) = 0 := by
   obtain ⟨WY, WZ, hyWY, hWZ, hle, hWY, hWZi⟩ := exists_isIntegral_opens_square gY gZ h y
   have h1 := opensRestrict_ι h hle

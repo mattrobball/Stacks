@@ -48,11 +48,13 @@ hypothesis into a finite subcover and hence into a single ideal of `S`.
 
 @[expose] public section
 
-open Topology
+namespace Stacks
+open _root_.Topology
 
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- **Stacks Project, Tag 0ATA.** A multiplicatively closed collection of finitely generated
 ideals whose zero loci cover every non-generic point of the spectrum of a local domain has
@@ -69,7 +71,7 @@ theorem sInf_eq_bot_of_iUnion_zeroLocus_eq_compl_genericPoint
   refine le_bot_iff.mp fun x hx ↦ ?_
   have hxS : ∀ I ∈ S, x ∈ I := fun I hI ↦ (sInf_le hI) hx
   by_contra hx0
-  have hcov : ∀ q : PrimeSpectrum A, q.asIdeal ≠ ⊥ → q ∈ ⋃ I ∈ S, zeroLocus (I : Set A) :=
+  have hcov : ∀ q : PrimeSpectrum A, q.asIdeal ≠ ⊥ → q ∈ ⋃ I ∈ S, _root_.PrimeSpectrum.zeroLocus (I : Set A) :=
     fun q hq ↦ hcover.symm.subset hq
   let m : PrimeSpectrum A := ⟨IsLocalRing.maximalIdeal A,
     (IsLocalRing.maximalIdeal.isMaximal A).isPrime⟩
@@ -247,3 +249,4 @@ theorem closedPoints_compl_zeroLocus_subset_zeroLocus
   exact Ideal.Quotient.eq_zero_iff_mem.mp (by simpa using hfS)
 
 end PrimeSpectrum
+end Stacks

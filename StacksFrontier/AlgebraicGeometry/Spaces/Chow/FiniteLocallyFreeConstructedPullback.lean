@@ -128,13 +128,15 @@ below are Situation 0EDT, goodness, and finite local freeness of degree `d` itse
 * [Stacks Project, Tag 0EP8](https://stacks.math.columbia.edu/tag/0EP8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -226,7 +228,7 @@ end ConstructedPullback
 
 section BaseChangeLength
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y X' W : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : W ⟶ Y} {f' : X' ⟶ W} {g' : X' ⟶ X}
 
 /-- **`(f')_*𝒪_{X'}` has length `d` at a geometric point of `W` over a generic point**, for a
@@ -330,7 +332,7 @@ theorem geometricLength_closedSubspaceDirectImageStructureSheaf_preimage_eq
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u =>
         IsAlgebraicSpace D.site D.base D.base_mem T))
-      (Subfunctor.isPullback_preimage f.hom W.subspace)
+      (CategoryTheory.Subfunctor.isPullback_preimage f.hom W.subspace)
   have hsq : IsPullback j fW fA i := hpb.flip
   have hG : closedSubspaceDirectImageStructureSheaf D sX hX sY hY f.hom
       (W.subspace.preimage f.hom) hZ =
@@ -471,3 +473,4 @@ end Degree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

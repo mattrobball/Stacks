@@ -18,13 +18,15 @@ inverse of the comparison of modules.
   `AlgebraicGeometry.PolarizedOverSpace.toPolarizedMap`: the object and morphism assignments.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -42,13 +44,13 @@ def toPolarizedObj (X : RepresentedPolarized B) : PolarizedFamily B where
 
 /-- The comparison of polarizations of a morphism of `RepresentedPolarized`. -/
 def toPolarizedLineBundleIso {X Y : RepresentedPolarized B} (f : X ⟶ Y) :
-    (Scheme.Modules.pullback (sch B f.hom.hom.base.left)).obj (zariskiPolarization B Y.obj.obj) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (sch B f.hom.hom.base.left)).obj (zariskiPolarization B Y.obj.obj) ≅
       zariskiPolarization B X.obj.obj :=
   haveI := f.property.2
   Space.representedZariskiModulePullbackIso B integerBase (hZ B) f.hom.hom.base.left
       (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B) f.hom.hom.base.left)
       Y.obj.obj.fiber Y.obj.property.quasicoherent ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B integerBase (hZ B)).obj X.obj.obj.base.left)
         X.obj.obj.base.left.left.property).mapIso
       ((Space.representedSmallEtaleModuleEquivalence B integerBase (hZ B)
@@ -65,3 +67,4 @@ def toPolarizedMap {X Y : RepresentedPolarized B} (f : X ⟶ Y) :
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

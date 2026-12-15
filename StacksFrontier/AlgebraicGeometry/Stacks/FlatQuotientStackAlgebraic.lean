@@ -22,15 +22,17 @@ of finite presentation. Then the quotient stack `[U/R]` is an algebraic stack ov
 * [Stacks Project, Tag 06FI](https://stacks.math.columbia.edu/tag/06FI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- Let `G = (U, R, s, t, c)` be a groupoid in algebraic spaces over an algebraic space `A` over
 a scheme `S` of a big fppf site. If the source and the target of `G` are flat and locally of finite
@@ -72,3 +74,4 @@ theorem forall_isAlgebraicStack_quotientStack_of_flat (A : AlgebraicSpaces C S h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

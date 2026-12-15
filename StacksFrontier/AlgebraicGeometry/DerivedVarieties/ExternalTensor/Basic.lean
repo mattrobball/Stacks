@@ -53,13 +53,15 @@ tensor product of presheaves of modules, which is symmetric, and
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-attribute [local implicit_reducible] Scheme.Modules
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 section RingedSpace
 
@@ -170,13 +172,13 @@ end RingedSpace
 
 section Scheme
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- Pullback of modules along a morphism of schemes is a left adjoint, so it preserves
 epimorphisms. -/
-instance modulesPullback_preservesEpimorphisms {Z W : Scheme.{u}} (h : Z ⟶ W) :
-    (Scheme.Modules.pullback h).PreservesEpimorphisms :=
-  Functor.preservesEpimorphisms_of_adjunction (Scheme.Modules.pullbackPushforwardAdjunction h)
+instance modulesPullback_preservesEpimorphisms {Z W : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ W) :
+    (AlgebraicGeometry.Scheme.Modules.pullback h).PreservesEpimorphisms :=
+  Functor.preservesEpimorphisms_of_adjunction (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction h)
 
 /-- The map of external tensor products induced by a map of `O_X`-modules and a map of
 `O_Y`-modules. -/
@@ -185,16 +187,16 @@ noncomputable abbrev externalTensorProductMap {E E' : X.Modules} {G G' : Y.Modul
     externalTensorProduct f g E G ⟶ externalTensorProduct f g E' G' :=
   (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
     ⟨(pullback f g).toRingedSpace.presheaf, (pullback f g).toRingedSpace.IsSheaf⟩)).map
-      (X := ((Scheme.Modules.pullback (pullback.fst f g)).obj E,
-        (Scheme.Modules.pullback (pullback.snd f g)).obj G))
-      (Y := ((Scheme.Modules.pullback (pullback.fst f g)).obj E',
-        (Scheme.Modules.pullback (pullback.snd f g)).obj G'))
-      (((Scheme.Modules.pullback (pullback.fst f g)).map φ,
-        (Scheme.Modules.pullback (pullback.snd f g)).map ψ) :
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj E,
-          (Scheme.Modules.pullback (pullback.snd f g)).obj G) ⟶
-        ((Scheme.Modules.pullback (pullback.fst f g)).obj E',
-          (Scheme.Modules.pullback (pullback.snd f g)).obj G'))
+      (X := ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E,
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G))
+      (Y := ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E',
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G'))
+      (((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).map φ,
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).map ψ) :
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E,
+          (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G) ⟶
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj E',
+          (AlgebraicGeometry.Scheme.Modules.pullback (pullback.snd f g)).obj G'))
 
 /-- The external tensor product of two epimorphisms is an epimorphism: a quotient of an
 `O_X`-module and a quotient of an `O_Y`-module give a quotient of their external tensor
@@ -209,3 +211,4 @@ theorem externalTensorProductMap_epi {E E' : X.Modules} {G G' : Y.Modules}
 end Scheme
 
 end AlgebraicGeometry
+end Stacks

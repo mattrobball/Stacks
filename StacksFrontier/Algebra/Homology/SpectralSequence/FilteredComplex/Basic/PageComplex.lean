@@ -22,11 +22,12 @@ Finite filtrations and weak Serre classes, filtrations of cohomology by cocycles
 filtered complex with the cokernel side of the page turn.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
 
-open CategoryTheory Limits Preadditive Opposite
+open _root_.CategoryTheory Limits Preadditive Opposite
 
 section Quotients
 
@@ -52,7 +53,7 @@ private lemma ofLE_sup_comp_eq_zero {B Q : A} {X Y V : Subobject B} (hX : X ≤ 
     (g : (V : A) ⟶ Q) (h1 : Subobject.ofLE X V hX ≫ g = 0)
     (h2 : Subobject.ofLE Y V hY ≫ g = 0) :
     Subobject.ofLE (X ⊔ Y) V (sup_le hX hY) ≫ g = 0 := by
-  obtain ⟨T', z, hz, β, γ, fac⟩ := Subobject.exists_refinement_of_factors_sup (X ⊔ Y).arrow
+  obtain ⟨T', z, hz, β, γ, fac⟩ := CategoryTheory.Subobject.exists_refinement_of_factors_sup (X ⊔ Y).arrow
     (Subobject.factors_self _)
   refine zero_of_epi_comp z ?_
   rw [← Category.assoc, show z ≫ Subobject.ofLE (X ⊔ Y) V (sup_le hX hY)
@@ -68,7 +69,7 @@ private lemma nonempty_cokernel_ofLE_iso_of_epi {B Q : A} {W V : Subobject B} (h
     (g : (V : A) ⟶ Q) [Epi g] (h1 : Subobject.ofLE W V h ≫ g = 0)
     (h2 : ∀ {T : A} (t : T ⟶ (V : A)), t ≫ g = 0 → W.Factors (t ≫ V.arrow)) :
     Nonempty (cokernel (Subobject.ofLE W V h) ≅ Q) := by
-  refine ⟨(Subobject.exists_iso_of_epi_of_kernel (cokernel.π (Subobject.ofLE W V h)) g ?_
+  refine ⟨(CategoryTheory.Subobject.exists_iso_of_epi_of_kernel (cokernel.π (Subobject.ofLE W V h)) g ?_
     ?_).choose⟩
   · rw [← cokernel.π_desc _ g h1, ← Category.assoc, kernel.condition, zero_comp]
   · have hfac := h2 (kernel.ι g) (kernel.condition g)
@@ -79,7 +80,7 @@ private lemma nonempty_cokernel_ofLE_iso_of_epi {B Q : A} {W V : Subobject B} (h
 /-- **An object with a finite filtration whose graded pieces satisfy `P` satisfies `P`.** Here `P`
 is a weak Serre class and the filtration is a decreasing family of subobjects of `X` which is `⊤`
 at `a` and `⊥` at `b`. -/
-public lemma prop_of_filtration {X : A} (P : ObjectProperty A) [P.IsWeakSerreClass]
+public lemma prop_of_filtration {X : A} (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (G : ℤ → Subobject X) (hanti : ∀ p : ℤ, G (p + 1) ≤ G p) (a b : ℤ) (hab : a ≤ b)
     (htop : G a = ⊤) (hbot : G b = ⊥)
     (hgr : ∀ p : ℤ, P (cokernel (Subobject.ofLE (G (p + 1)) (G p) (hanti p)))) : P X := by
@@ -108,7 +109,7 @@ section CocycleFiltrations
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
 /-- The homology of a complex whose terms satisfy a weak Serre class property satisfies it too. -/
-private lemma prop_homology (P : ObjectProperty A) [P.IsWeakSerreClass] {ι : Type*}
+private lemma prop_homology (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {ι : Type*}
     {c : ComplexShape ι} (L : HomologicalComplex A c) (j : ι) [L.HasHomology j]
     (hL : ∀ m, P (L.X m)) : P (L.homology j) :=
   P.prop_of_isColimit_cokernelCofork (L.homologyIsCokernel (c.prev j) j rfl) (hL _)
@@ -117,7 +118,7 @@ private lemma prop_homology (P : ObjectProperty A) [P.IsWeakSerreClass] {ι : Ty
 /-- A weak Serre class containing one page of a spectral sequence contains every later page: the
 pages that follow are iterated homology of it. -/
 lemma prop_page_of_le {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
-    (E : SpectralSequence A c r₀) (P : ObjectProperty A) [P.IsWeakSerreClass] {r : ℤ}
+    (E : SpectralSequence A c r₀) (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] {r : ℤ}
     (hr : r₀ ≤ r) (hpage : ∀ pq : ι, P ((E.page r hr).X pq)) :
     ∀ r' : ℤ, r ≤ r' → ∀ (hr' : r₀ ≤ r') (pq : ι), P ((E.page r' hr').X pq) := by
   intro r' hle
@@ -198,14 +199,14 @@ subobject itself. -/
 private lemma exists_iCycles_imageSubobject_toCycles (L : CochainComplex A ℤ) (n : ℤ)
     {V : Subobject (L.X n)} (hV : V.arrow ≫ L.d n (n + 1) = 0) :
     (Subobject.«exists» (L.iCycles n)).obj (imageSubobject (toCycles L n hV)) = V := by
-  rw [← Subobject.imageSubobject_comp_eq_exists, toCycles_comp_iCycles, imageSubobject_mono,
+  rw [← CategoryTheory.Subobject.imageSubobject_comp_eq_exists, toCycles_comp_iCycles, imageSubobject_mono,
       Subobject.mk_arrow]
 
 private lemma imageSubobject_toHomology (L : CochainComplex A ℤ) (n : ℤ)
     {V : Subobject (L.X n)} (hV : V.arrow ≫ L.d n (n + 1) = 0) :
     imageSubobject (toHomology L n hV)
       = (Subobject.«exists» (L.homologyπ n)).obj (imageSubobject (toCycles L n hV)) := by
-  rw [← Subobject.imageSubobject_comp_eq_exists, toCycles_comp_homologyπ]
+  rw [← CategoryTheory.Subobject.imageSubobject_comp_eq_exists, toCycles_comp_homologyπ]
 
 /-- **A coboundary has zero cohomology class.** -/
 private lemma toHomology_eq_zero (L : CochainComplex A ℤ) (n : ℤ) {V : Subobject (L.X n)}
@@ -218,7 +219,7 @@ private lemma toHomology_eq_zero (L : CochainComplex A ℤ) (n : ℤ) {V : Subob
     refine factors_sup_kernelSubobject (L.iCycles n) _ _ ?_
     rw [exists_iCycles_kernelSubobject_homologyπ, toCycles_comp_iCycles]
     exact Subobject.factors_of_le _ h (Subobject.factors_self _)
-  rwa [Subobject.kernelSubobject_eq_bot_of_mono (L.iCycles n), sup_bot_eq] at hk
+  rwa [CategoryTheory.Subobject.kernelSubobject_eq_bot_of_mono (L.iCycles n), sup_bot_eq] at hk
 
 /-- **The cocycles cover `H^n(L)`.** -/
 private lemma imageSubobject_toHomology_eq_top (L : CochainComplex A ℤ) (n : ℤ)
@@ -233,7 +234,7 @@ private lemma imageSubobject_toHomology_eq_top (L : CochainComplex A ℤ) (n : �
   have : IsSplitEpi (toCycles L n hV) := ⟨⟨_, hsplit⟩⟩
   have : Epi (toHomology L n hV) := by
     rw [← toCycles_comp_homologyπ]; exact epi_comp _ _
-  exact Subobject.imageSubobject_eq_top_of_epi _
+  exact CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _
 
 /-- **The graded pieces of the filtration that a filtration by cocycles induces on cohomology.**
 Let `U ≤ V` be subobjects of `L^n` annihilated by `d^n`, and let `Im(U) ≤ Im(V)` be their images in
@@ -283,7 +284,7 @@ of subobjects of `L^n` annihilated by `d^n` which contains every cocycle at `a` 
 `V p / (V (p+1) ⊔ Im(d^{n-1}) ⊓ V p)`, then it contains `H^n(L)`: the images of the `V p` filter
 `H^n(L)` finitely with those graded pieces. -/
 lemma prop_homology_of_prop_gradedPiece (L : CochainComplex A ℤ) (n : ℤ)
-    (P : ObjectProperty A) [P.IsWeakSerreClass] (V : ℤ → Subobject (L.X n))
+    (P : ObjectProperty A) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)] (V : ℤ → Subobject (L.X n))
     (hV : ∀ p, (V p).arrow ≫ L.d n (n + 1) = 0) (hanti : ∀ p, V (p + 1) ≤ V p)
     (a b : ℤ) (hab : a ≤ b) (ha : kernelSubobject (L.d n (n + 1)) ≤ V a) (hb : V b = ⊥)
     (hgr : ∀ p : ℤ, P (cokernel (Subobject.ofLE _ _ (sup_le (hanti p) inf_le_right :
@@ -310,7 +311,7 @@ include hF in
 lemma F_antitone {p p' : ℤ} (hp : p ≤ p') (n : ℤ) : F p' n ≤ F p n := by
   rw [hF p' n, hF p n]
   refine Subobject.mk_le_mk_of_comm ((K.filtration.diagram.map (homOfLE hp).op).f n) ?_
-  rw [← HomologicalComplex.comp_f, K.filtration.diagram_map_comp_ι_app]
+  rw [← HomologicalComplex.comp_f, (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration)]
 
 include hF in
 /-- Each step of the filtration is a subcomplex: `d` carries `F^p K^n` into `F^p K^{n'}`. -/
@@ -328,7 +329,7 @@ include hF in
 lemma F_eq_top_iff (p n : ℤ) : F p n = ⊤ ↔ IsIso ((K.filtration.ι.app (op p)).f n) := by
   rw [hF p n]; exact (Subobject.isIso_iff_mk_eq_top _).symm
 
-variable (hK : K.filtration.IsDegreewiseFinite)
+variable (hK : (CategoryTheory.Filtration.IsDegreewiseFinite K.filtration))
 
 include hF hK in
 /-- Degreewise finiteness, exhaustion half: the filtration of `K^n` is everything far to the
@@ -360,7 +361,7 @@ include hF hZ in
 subcomplexes, so `d^n` already carries `F^p K^n` into `F^{p+r} K^{n+1}`. -/
 lemma Z_eq_F {r : ℤ} (hr : r ≤ 0) (p n : ℤ) : Z r p n = F p n := by
   rw [hZ r p n, inf_eq_left]
-  exact (Subobject.le_pullback_iff _ _ _).mpr (Subobject.factors_of_le _
+  exact (CategoryTheory.Subobject.le_pullback_iff _ _ _).mpr (Subobject.factors_of_le _
     (F_antitone K F hF (by omega : p + r ≤ p) (n + 1)) (factors_F_d K F hF p n (n + 1)))
 
 include hZ in
@@ -372,7 +373,7 @@ include hZ in
 /-- Where the filtration of `K^{n+1}` has vanished, `Z_r^{p,q}` is the cocycles in `F^p K^n`. -/
 lemma Z_eq_kernelSubobject_inf {r p n : ℤ} (h : F (p + r) (n + 1) = ⊥) :
     Z r p n = kernelSubobject (K.X.d n (n + 1)) ⊓ F p n := by
-  rw [hZ r p n, h, Subobject.pullback_bot, inf_comm]
+  rw [hZ r p n, h, CategoryTheory.Subobject.pullback_bot, inf_comm]
 
 include hF hZ hD in
 /-- `D_0^{p,q} = F^{p+1} K^n`: together with `Z_eq_F` this says that the `E_0`-page is the graded
@@ -381,7 +382,7 @@ lemma D_zero_eq_F (p n : ℤ) : D 0 p n = F (p + 1) n := by
   rw [hD 0 p n, show p - (0 : ℤ) + 1 = p + 1 from by ring,
     Z_eq_F K F hF Z hZ (show (0 : ℤ) - 1 ≤ 0 by omega) (p + 1) n,
     Z_eq_F K F hF Z hZ (show (0 : ℤ) - 1 ≤ 0 by omega) (p + 1) (n - 1), sup_eq_left]
-  exact (Subobject.exists_le_iff_le_pullback _ _ _).mpr ((Subobject.le_pullback_iff _ _ _).mpr
+  exact (CategoryTheory.Subobject.exists_le_iff_le_pullback _ _ _).mpr ((CategoryTheory.Subobject.le_pullback_iff _ _ _).mpr
     (factors_F_d K F hF (p + 1) (n - 1) n))
 
 include hZ hD in
@@ -392,8 +393,8 @@ lemma D_eq_sup {r p n : ℤ} (h₁ : F (p + r) (n + 1) = ⊥) (h₂ : F (p - r +
       imageSubobject (K.X.d (n - 1) n) ⊓ F p n := by
   rw [hD r p n, hZ (r - 1) (p + 1) n, hZ (r - 1) (p - r + 1) (n - 1),
     show p + 1 + (r - 1) = p + r from by ring, show n - 1 + 1 = n from by ring,
-    show p - r + 1 + (r - 1) = p from by ring, h₁, h₂, Subobject.pullback_bot, top_inf_eq,
-    Abelian.Subobject.exists_pullback_eq_inf, inf_comm (F (p + 1) n),
+    show p - r + 1 + (r - 1) = p from by ring, h₁, h₂, CategoryTheory.Subobject.pullback_bot, top_inf_eq,
+    CategoryTheory.Abelian.Subobject.exists_pullback_eq_inf, inf_comm (F (p + 1) n),
     inf_comm (F p n)]
 
 variable (E : CohomologicalSpectralSequence A 0)
@@ -401,6 +402,7 @@ variable (E : CohomologicalSpectralSequence A 0)
     cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n)))
 
 namespace CochainComplex.Filtered
+open scoped _root_.CochainComplex
 
 include hE in
 /-- A term of the spectral sequence vanishes as soon as `D_r^{p,q}` is all of `Z_r^{p,q}`. -/
@@ -455,7 +457,7 @@ lemma exists_iso_cokernel_ofLE_of_eq {X S T : A} {V W : Subobject X} (h : V ≤ 
 noncomputable abbrev den (r p n : ℤ) :
     ((boundaries K F r p n ⊓ cycles K F r p n : Subobject (K.X n)) : A) ⟶
       ((cycles K F r p n : Subobject (K.X n)) : A) :=
-  Subobject.ofLE _ _ inf_le_right
+  Subobject.ofLE _ _ _root_.inf_le_right
 
 /-- The denominator inclusion composed with the inclusion of `Z_r^{p, q}` is the inclusion of
 `D_r^{p, q} ⊓ Z_r^{p, q}`. -/
@@ -472,7 +474,7 @@ noncomputable def deltaCycles (r p n : ℤ) :
     ((cycles K F r p n : Subobject (K.X n)) : A) ⟶
       ((cycles K F r (p + r) (n + 1) : Subobject (K.X (n + 1))) : A) :=
   Subobject.factorThru _ ((cycles K F r p n).arrow ≫ K.d n (n + 1))
-    (Subobject.factors_arrow_comp_of_exists_le _ (exists_cycles_le K F r p n))
+    (CategoryTheory.Subobject.factors_arrow_comp_of_exists_le _ (exists_cycles_le K F r p n))
 
 /-- `deltaCycles` followed by the inclusion of `Z_r^{p + r, q - r + 1}` is the inclusion of
 `Z_r^{p, q}` followed by `d^n`. -/
@@ -493,12 +495,12 @@ lemma deltaCycles_comp_deltaCycles (r p n : ℤ) :
 `E_r^{p + r, q - r + 1}`. -/
 lemma den_comp_deltaCycles_comp_π (r p n : ℤ) :
     den K F r p n ≫ deltaCycles K F r p n ≫ cokernel.π (den K F r (p + r) (n + 1)) = 0 := by
-  rw [← Category.assoc, comp_cokernel_π_eq_zero_iff _ (den_arrow K F r (p + r) (n + 1)),
+  rw [← Category.assoc, CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (den_arrow K F r (p + r) (n + 1)),
     Category.assoc, deltaCycles_arrow, ← Category.assoc, den_arrow]
-  refine Subobject.factors_arrow_comp_of_exists_le _ (le_inf ?_ ?_)
-  · exact ((Subobject.exists _).monotone inf_le_left).trans
+  refine CategoryTheory.Subobject.factors_arrow_comp_of_exists_le _ (_root_.le_inf ?_ ?_)
+  · exact ((Subobject.exists _).monotone _root_.inf_le_left).trans
       (exists_boundaries_le K F r p n)
-  · exact ((Subobject.exists _).monotone inf_le_right).trans
+  · exact ((Subobject.exists _).monotone _root_.inf_le_right).trans
       (exists_cycles_le K F r p n)
 
 /-- The differential `E_r^{p, q} ⟶ E_r^{p + r, q - r + 1}`, induced by `d^n`. -/
@@ -593,7 +595,7 @@ noncomputable abbrev pageCycles (hanti : ∀ p p' n : ℤ, p ≤ p' → F p' n �
 monomorphism, the two quotients sharing the denominator `D_r ⊓ Z_r`. -/
 noncomputable abbrev pageCyclesι (hanti : ∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F p n)
     (r p n : ℤ) : pageCycles K F hanti r p n ⟶ pageObj K F r p n :=
-  Subobject.quotientMap (den_le_kernelNumerator K F hanti r p n)
+  CategoryTheory.Subobject.quotientMap (den_le_kernelNumerator K F hanti r p n)
     (kernelNumerator_le_cycles K F r p n)
 
 /-- On the kernel numerator, `pageCyclesι` is induced by the inclusion
@@ -603,7 +605,7 @@ lemma π_comp_pageCyclesι (hanti : ∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F 
         ≫ pageCyclesι K F hanti r p n
       = Subobject.ofLE _ _ (kernelNumerator_le_cycles K F r p n)
         ≫ cokernel.π (den K F r p n) :=
-  Subobject.π_quotientMap _ _
+  CategoryTheory.Subobject.π_quotientMap _ _
 
 /-- The page differential kills the page cycles. -/
 lemma pageCyclesι_comp_pageMap (hanti : ∀ p p' n : ℤ, p ≤ p' → F p' n ≤ F p n)
@@ -611,14 +613,14 @@ lemma pageCyclesι_comp_pageMap (hanti : ∀ p p' n : ℤ, p ≤ p' → F p' n �
   refine zero_of_epi_comp (cokernel.π (Subobject.ofLE _ _
     (den_le_kernelNumerator K F hanti r p n))) ?_
   rw [← Category.assoc, π_comp_pageCyclesι, Category.assoc, π_comp_pageMap, ← Category.assoc]
-  refine (comp_cokernel_π_eq_zero_iff _ (den_arrow K F r (p + r) (n + 1)) _).2 ?_
+  refine (CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (den_arrow K F r (p + r) (n + 1)) _).2 ?_
   rw [Category.assoc, deltaCycles_arrow, ← Category.assoc, Subobject.ofLE_arrow]
   -- the kernel numerator's differential lands in the target denominator, by definition
   have h : kernelNumerator K F r p n
       ≤ (Subobject.pullback (K.d n (n + 1))).obj
         (boundaries K F r (p + r) (n + 1) ⊓ cycles K F r (p + r) (n + 1)) := by
     rw [kernelNumerator]; exact _root_.inf_le_right
-  exact (Subobject.le_pullback_iff _ _ _).1 h
+  exact (CategoryTheory.Subobject.le_pullback_iff _ _ _).1 h
 
 /-- **Anything killed by the page differential comes from the kernel numerator.** Stated as a
 `Factors`, so it may be proved up to a refinement: lift along the epimorphism `Z_r ⟶ E_r`, read off
@@ -631,7 +633,7 @@ lemma factors_pageCyclesι_of_comp_pageMap_eq_zero
   -- lift `g` along the epimorphism `Z_r ⟶ E_r`
   obtain ⟨T', w, hw, z, fac⟩ := surjective_up_to_refinements_of_epi
     (cokernel.π (den K F r p n)) g
-  refine factors_of_epi_comp w g ?_
+  refine CategoryTheory.Subobject.factors_of_epi_comp w g ?_
   rw [fac]
   -- `z` lands in the kernel numerator
   have hzk : (kernelNumerator K F r p n).Factors
@@ -639,7 +641,7 @@ lemma factors_pageCyclesι_of_comp_pageMap_eq_zero
     rw [kernelNumerator]
     refine (Subobject.inf_factors _).2 ⟨Subobject.factors_comp_arrow z, ?_⟩
     rw [pullback_factors_iff, Category.assoc, ← deltaCycles_arrow, ← Category.assoc]
-    refine (comp_cokernel_π_eq_zero_iff _ (den_arrow K F r (p + r) (n + 1)) _).1 ?_
+    refine (CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (den_arrow K F r (p + r) (n + 1)) _).1 ?_
     rw [Category.assoc, ← π_comp_pageMap, ← Category.assoc, ← fac, Category.assoc, hg,
       comp_zero]
   obtain ⟨t, ht⟩ : ∃ t : T' ⟶ (kernelNumerator K F r p n : A),
@@ -703,7 +705,7 @@ lemma exists_refinement_comp_d (r : ℤ) (i pq : ℤ × ℤ) (hi : i + (r, 1 - r
   · rw [pageComplex_d K F r hi, ← Category.assoc, fac, Category.assoc, π_comp_pageMap',
       Category.assoc]
   · rw [Category.assoc, deltaCycles'_arrow]
-    exact Subobject.factors_of_factors_right _ (Subobject.factors_arrow_comp _ _)
+    exact Subobject.factors_of_factors_right _ (CategoryTheory.Subobject.factors_arrow_comp _ _)
 
 /-- **The image of the incoming differential is `V = d(Z_r^{p-r,n-1})`.** The restricted
 differential `deltaCycles` composed with the cycle inclusion is literally
@@ -769,9 +771,9 @@ lemma exists_pageTurn (r p n : ℤ) :
       = (cycles K F (r + 1) p n).arrow := Subobject.ofLE_arrow _
   have hepi : Epi (Subobject.ofLE _ _ (cyclesSucc_le_kernelNumerator K F hanti r p n)
       ≫ cokernel.π (Subobject.ofLE _ _ (denV_le_kernelNumerator K F hanti r p n))) :=
-    Subobject.epi_ofLE_comp_cokernel_π _ (Subobject.ofLE_arrow _) _
+    CategoryTheory.Subobject.epi_ofLE_comp_cokernel_π _ (Subobject.ofLE_arrow _) _
       (cycles_succ_sup_eq_kernelNumerator K F hanti r p n).ge le_rfl
-  obtain ⟨e, he⟩ := Subobject.exists_iso_cokernel_of_factors_iff
+  obtain ⟨e, he⟩ := CategoryTheory.Subobject.exists_iso_cokernel_of_factors_iff
     (Subobject.ofLE _ _ (denV_le_kernelNumerator K F hanti r p n)) (Subobject.ofLE_arrow _)
     (den K F (r + 1) p n) (den_arrow K F (r + 1) p n)
     (Subobject.ofLE _ _ (cyclesSucc_le_kernelNumerator K F hanti r p n)) (𝟙 _)
@@ -788,7 +790,7 @@ lemma exists_pageTurn (r p n : ℤ) :
 incoming differential, then turn the page. -/
 noncomputable def pageπ (r p n : ℤ) :
     pageCycles K F hanti r p n ⟶ pageObj K F (r + 1) p n :=
-  Subobject.enlargeDen _root_.le_sup_left (denV_le_kernelNumerator K F hanti r p n)
+  CategoryTheory.Subobject.enlargeDen _root_.le_sup_left (denV_le_kernelNumerator K F hanti r p n)
     ≫ (exists_pageTurn K F hanti r p n).choose.hom
 
 /-- `pageπ` is an epimorphism. -/
@@ -809,9 +811,9 @@ lemma wπ_aux (r : ℤ) (pq : ℤ × ℤ)
     (hL : L ≫ pageCyclesι K F hanti r pq.1 (pq.1 + pq.2)
       = (pageComplex K F r).d (pq - (r, 1 - r)) pq) :
     L ≫ pageπ K F hanti r pq.1 (pq.1 + pq.2) = 0 := by
-  have key : L ≫ Subobject.enlargeDen _root_.le_sup_left
+  have key : L ≫ CategoryTheory.Subobject.enlargeDen _root_.le_sup_left
       (denV_le_kernelNumerator K F hanti r pq.1 (pq.1 + pq.2)) = 0 := by
-    refine Subobject.comp_enlargeDen_eq_zero_of_factors _ _ L (fun {T'} t w _hw hfac => ?_)
+    refine CategoryTheory.Subobject.comp_enlargeDen_eq_zero_of_factors _ _ L (fun {T'} t w _hw hfac => ?_)
     -- the class of `t` in `E_r` is the class of `w ≫ d`
     have h1 : w ≫ (pageComplex K F r).d (pq - (r, 1 - r)) pq
         = t ≫ Subobject.ofLE _ _
@@ -829,10 +831,10 @@ lemma wπ_aux (r : ℤ) (pq : ℤ × ℤ)
         ((u ≫ t ≫ Subobject.ofLE _ _
             (kernelNumerator_le_cycles K F r pq.1 (pq.1 + pq.2)) - c)
           ≫ (cycles K F r pq.1 (pq.1 + pq.2)).arrow) := by
-      refine (comp_cokernel_π_eq_zero_iff _ (den_arrow K F r pq.1 (pq.1 + pq.2)) _).1 ?_
+      refine (CategoryTheory.Subobject.comp_cokernel_π_eq_zero_iff _ (den_arrow K F r pq.1 (pq.1 + pq.2)) _).1 ?_
       rw [Preadditive.sub_comp, sub_eq_zero]
       simpa only [Category.assoc] using hc
-    refine Subobject.factors_of_epi_comp u _ ?_
+    refine CategoryTheory.Subobject.factors_of_epi_comp u _ ?_
     have hsplit : u ≫ t ≫ (kernelNumerator K F r pq.1 (pq.1 + pq.2)).arrow
         = ((u ≫ t ≫ Subobject.ofLE _ _
               (kernelNumerator_le_cycles K F r pq.1 (pq.1 + pq.2)) - c)
@@ -898,7 +900,7 @@ lemma exists_desc_pageπ (r : ℤ) (pq : ℤ × ℤ)
         (den_le_kernelNumerator K F hanti r pq.1 (pq.1 + pq.2))) ≫ g' = 0 := by
     intro T x hx
     rw [Subobject.exists_eq_imageSubobject] at hx
-    obtain ⟨T₃, z, hz, y, hzy⟩ := (Subobject.imageSubobject_factors_iff _ _).1 hx
+    obtain ⟨T₃, z, hz, y, hzy⟩ := (CategoryTheory.Subobject.imageSubobject_factors_iff _ _).1 hx
     refine zero_of_epi_comp z ?_
     rw [← Category.assoc, ← Category.assoc,
       class_eq_comp_L K F hanti r pq L hL (z ≫ x) y (by rw [Category.assoc]; exact hzy),
@@ -920,7 +922,7 @@ lemma exists_desc_pageπ (r : ℤ) (pq : ℤ × ℤ)
   rw [pageπ, Category.assoc, Iso.hom_inv_id_assoc]
   refine (cancel_epi (cokernel.π (Subobject.ofLE _ _
     (den_le_kernelNumerator K F hanti r pq.1 (pq.1 + pq.2))))).1 ?_
-  rw [Subobject.π_enlargeDen_assoc, cokernel.π_desc]
+  rw [CategoryTheory.Subobject.π_enlargeDen_assoc, cokernel.π_desc]
 
 /-- **`hπ`: `pageπ` exhibits `E_{r + 1}` as the cokernel of the incoming page differential.**  The
 descent is `exists_desc_pageπ`; uniqueness is free because `pageπ` is an epimorphism. -/
@@ -941,3 +943,4 @@ end Generic
 end FilteredComplexSpectralSequence
 
 end
+end Stacks

@@ -37,13 +37,15 @@ are identified with the base change along the composite by
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (a : X ⟶ Y) (b : Y ⟶ Z)
 
@@ -83,12 +85,12 @@ public theorem smallEtaleStructureMapRingHom_app_comp (W : (SmallEtale B Z.obj Z
         ((smallEtaleBaseChange_factoredCompIso B X Y Z a b (a ≫ b) rfl).hom.app W.unop).op
         ((smallEtaleStructureMapRingHom B (a ≫ b)).app W r) := by
   induction W with | op W => ?_
-  have fuse : ∀ {P Q R : Scheme.{u}} (f : P ⟶ Q) (g : Q ⟶ R)
-      (t : ((forget₂ CommRingCat.{u} RingCat.{u}).obj (Scheme.Γ.obj (op R)))),
-      (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map f.op)
-          ((forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map g.op) t) =
-        (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map (f ≫ g).op) t :=
-    fun f g t ↦ by rw [op_comp, Scheme.Γ.map_comp, Functor.map_comp]; rfl
+  have fuse : ∀ {P Q R : AlgebraicGeometry.Scheme.{u}} (f : P ⟶ Q) (g : Q ⟶ R)
+      (t : ((forget₂ CommRingCat.{u} RingCat.{u}).obj (AlgebraicGeometry.Scheme.Γ.obj (op R)))),
+      (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map f.op)
+          ((forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map g.op) t) =
+        (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map (f ≫ g).op) t :=
+    fun f g t ↦ by rw [op_comp, AlgebraicGeometry.Scheme.Γ.map_comp, Functor.map_comp]; rfl
   refine (fuse (B.inclusion.map (Limits.pullback.fst
         ((smallEtaleBaseChange B b).obj W).obj.hom a))
       (B.inclusion.map (Limits.pullback.fst W.obj.hom b)) r).trans
@@ -101,3 +103,4 @@ public theorem smallEtaleStructureMapRingHom_app_comp (W : (SmallEtale B Z.obj Z
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -22,11 +22,13 @@ Stacks 0E00: the morphism `Curves^{nodal} → Spec(ℤ)` is smooth.
 * [Stacks Project, Tag 0E00](https://stacks.math.columbia.edu/tag/0E00)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -42,3 +44,4 @@ theorem isSmoothOverIntegers_nodal_unconditional :
 end AlgebraicGeometry
 
 end
+end Stacks

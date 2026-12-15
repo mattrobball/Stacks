@@ -56,13 +56,15 @@ category of open subspaces because that category is thin.
 * [Stacks Project, Tag 02YZ](https://stacks.math.columbia.edu/tag/02YZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image of a subfunctor `U` along the inclusion of a larger subfunctor `V` is
 the range of the inclusion `U ⟶ V`: a section of `V` lies in `U` exactly when it is the image
@@ -84,7 +86,7 @@ public theorem preimage_eq_range_homOfLe
 of an algebraic space over `S` is again an open subspace: that inverse image is the range of
 the inclusion `U ⟶ V`, which is an open subspace by Tag 02YX. -/
 public theorem isOpenSubspace_preimage_of_le
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U V : Subfunctor F} (h : U ≤ V)
     (hU : IsOpenSubspace B S hS U) :
@@ -128,7 +130,7 @@ private theorem preimageIso_homOfLe
   exact Subfunctor.fromPreimage_ι U V.ι
 
 private theorem exists_sigma_section
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} (A : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (T : BigFppfOver B S hS) (s : (∐ A).obj (op T)) :
     ∃ i t, (Sigma.ι A i).app (op T) t = s := by
@@ -145,7 +147,7 @@ private theorem exists_sigma_section
   simp [e]
 
 private theorem locallySurjective_sigmaFamily
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type u} {K : I → Type u}
     {A : (Σ i, K i) → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {D : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -186,7 +188,7 @@ private theorem locallySurjective_sigmaFamily
 /-- The image of a monomorphism `p : A ⟶ G` from an algebraic space `A` which is an open
 immersion is an open subspace of `G`. -/
 public theorem isOpenSubspace_range_of_open
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (p : A ⟶ G) [Mono p]
     (hA : IsAlgebraicSpace B S hS A)
@@ -201,7 +203,7 @@ public theorem isOpenSubspace_range_of_open
   exact (Q.cancel_left_of_respectsIso e.hom _).1 (by simpa [e] using hp)
 
 private theorem isOpenImmersion_homOfLe
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U V : Subfunctor F} (hV : IsOpenSubspace B S hS V)
     (hVU : V ≤ U) :
@@ -215,7 +217,7 @@ private theorem isOpenImmersion_homOfLe
     (asIso (Subfunctor.toRange (Subfunctor.homOfLe hVU))).hom _).2 R.2
   simpa using this
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The category of open subspaces of an algebraic space, with inclusions as morphisms. -/
@@ -619,3 +621,4 @@ end OpenSubspaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

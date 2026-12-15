@@ -51,15 +51,17 @@ property.
 * [Stacks Project, Tag 0CJ3](https://stacks.math.columbia.edu/tag/0CJ3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CJ3.** A 1-morphism of algebraic stacks over `S` is a *local complete intersection
 morphism*, or *Koszul*, when it passes the universal smooth-diagram test of Stacks 06FM at the
@@ -76,3 +78,4 @@ abbrev IsLocalCompleteIntersection {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

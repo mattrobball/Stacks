@@ -37,6 +37,7 @@ presentation `C = P/J = P/pP`, `P = 𝐙_p[x_1, …, x_r]`, in that situation:
 * [Stacks Project, Tag 07MD](https://stacks.math.columbia.edu/tag/07MD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,7 +47,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory DividedPowers
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.DividedPowers
 open Crystalline.DividedPowerScheme
 
 namespace Crystalline
@@ -190,7 +191,7 @@ theorem algebraMap_polynomial_isDPMorphism :
   IsDPMorphism.comp _ T.polynomialDividedPowers_isDPMorphism T.baseSectionsEquiv_isDPMorphism
 
 /-- Divided powers transported along an equality of ideals keep their morphism property. -/
-theorem _root_.Crystalline.isDPMorphism_cast {R S : Type*} [CommRing R] [CommRing S]
+theorem _root_.Stacks.Crystalline.isDPMorphism_cast {R S : Type*} [CommRing R] [CommRing S]
     {I : Ideal R} {hI : DividedPowers I} {J J' : Ideal S} (h : J = J') (δ : DividedPowers J)
     {f : R →+* S} (hf : IsDPMorphism hI δ f) : IsDPMorphism hI (h ▸ δ) f := by
   subst h
@@ -213,3 +214,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

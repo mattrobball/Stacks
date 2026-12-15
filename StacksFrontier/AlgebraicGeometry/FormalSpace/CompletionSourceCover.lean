@@ -50,9 +50,10 @@ completions (`AlgebraicGeometry.FormalSpace.hasPropertyOnAffineChartMap_completi
 * [Stacks Project, Tag 0AR2](https://stacks.math.columbia.edu/tag/0AR2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -131,7 +132,7 @@ theorem correspondsToNoetherianMapAfterSourceCover_completionSheafMap
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (a i)))
     {Ik : Type (u + 1)} {A' : Ik → Type u} [∀ k, CommRing (A' k)]
     [∀ k, IsNoetherianRing (A' k)] (ι : Ik → Ix) (φ : ∀ k, A (ι k) →+* A' k)
     (hA' : ∀ k, B.Contains (AlgebraicGeometry.Spec (.of (A' k))))
@@ -145,7 +146,7 @@ theorem correspondsToNoetherianMapAfterSourceCover_completionSheafMap
     (hcov' : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun k ↦ Space.sheafifiedULiftMap B S hS (a' k)))
+          (Limits.Sigma.desc fun k ↦ Space.sheafifiedULiftMap B S hS (a' k)))
     (h : ∀ k, affineOver B S hS (hA' k) (Spec.map (CommRingCat.ofHom (φ k)) ≫ str (ι k)) ⟶
       affineOver B S hS (hA (ι k)) (str (ι k)))
     (hh : ∀ k, h k = Space.specSiteObjectMap (φ k) (hA (ι k)) (hA' k) (str (ι k)))
@@ -201,3 +202,4 @@ theorem correspondsToNoetherianMapAfterSourceCover_completionSheafMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

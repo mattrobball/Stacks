@@ -150,14 +150,14 @@ theorem isAmple_of_isOpenImmersion_projHomOfCovers [CompactSpace X]
   have hj' := hj
   refine ⟨‹CompactSpace X›, fun x => ?_⟩
   obtain ⟨d, g, hd, hg, hmem, hle⟩ :=
-    Stacks.AlgebraicGeometry.ProjBasis.exists_pos_basicOpen_le (grading L)
+    Stacks.AlgebraicGeometry.ProjBasis.exists_pos_basicOpen_le (AmpleFiniteAvoidance.grading L)
       (Stacks.SectionRingProjMorphism.projHomOfCovers L h).opensRange
       (x := (Stacks.SectionRingProjMorphism.projHomOfCovers L h).base x) ⟨x, rfl⟩
   obtain ⟨a, rfl⟩ := Stacks.ExternalGrading.mem_summand_iff.mp hg
   have hpre := Stacks.SectionRingProjMorphism.projHomOfCovers_preimage_projBasicOpen L h a hd
   have haff : IsAffineOpen (nvOpen L a) := by
     rw [← hpre]
-    exact (Proj.isAffineOpen_basicOpen (grading L) _ (Stacks.ExternalGrading.of_mem_summand d a)
+    exact (Proj.isAffineOpen_basicOpen (AmpleFiniteAvoidance.grading L) _ (Stacks.ExternalGrading.of_mem_summand d a)
       hd).preimage_of_isOpenImmersion _ hle
   have hx : x ∈ nvOpen L a := by rw [← hpre]; exact hmem
   obtain ⟨s, hs⟩ := exists_tensorPow_nvLocus_eq L d a

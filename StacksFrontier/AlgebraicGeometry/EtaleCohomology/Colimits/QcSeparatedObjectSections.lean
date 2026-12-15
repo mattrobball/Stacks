@@ -67,7 +67,7 @@ universe u
 
 namespace Stacks.EtaleCohomology.QcSeparatedSections
 
-open AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
+open _root_.AlgebraicGeometry Stacks.EtaleCohomology.AffineLimitCohomology
 open Stacks.EtaleCohomology.QcqsLimitCohomology
 open Stacks.WeakSites.ColimitGlobalSections
 

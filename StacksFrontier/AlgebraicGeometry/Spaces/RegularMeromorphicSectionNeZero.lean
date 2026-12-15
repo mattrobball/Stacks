@@ -29,20 +29,22 @@ multiplication by the unit `a` followed by multiplication by `t`.
 * [Stacks Project, Tag 0EPQ](https://stacks.math.columbia.edu/tag/0EPQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt hN in
 /-- **A meromorphic section of an invertible module on a locally Noetherian integral algebraic
@@ -108,7 +110,7 @@ theorem isRegularMeromorphicSection_iff_ne_zero
       intro V r₁ r₂ hr
       refine injective_smul_meromorphicUnitSection B S hS X hX V ?_
       refine (ConcreteCategory.bijective_of_isIso
-        ((SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+        ((_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
           (meromorphicRingedSite B S hS X hX).O) (op V)).map e.hom)).injective ?_
       have hlinV : ∀ r : (Stacks.SheafOfModules.Tensor.ringSheaf
           (meromorphicRingedSite B S hS X hX).O).obj.obj (op V),
@@ -129,3 +131,4 @@ theorem isRegularMeromorphicSection_iff_ne_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -78,9 +78,10 @@ unit of the sheafification that `⊗_O` ends with.
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -337,3 +338,4 @@ lemma tensorComplexOverSection_d (U : X.C) (t r c c' : ℤ) (htr : t + r = c) (h
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

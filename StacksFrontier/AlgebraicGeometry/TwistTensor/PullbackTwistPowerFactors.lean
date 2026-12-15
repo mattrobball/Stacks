@@ -115,7 +115,7 @@ open Stacks.AlgebraicGeometry.ProjTwistTensorPowDegreeOpen (twist)
 open Stacks.AlgebraicGeometry.ThetaMul (thetaInt)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.SheafOfModules.TensorPower (coherentMulIso tensorSheafMapIso tensorPowerCongr)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 universe u
 

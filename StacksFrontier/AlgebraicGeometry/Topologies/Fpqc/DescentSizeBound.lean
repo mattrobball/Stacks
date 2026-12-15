@@ -52,21 +52,23 @@ fibre product of the second projection with itself, again using preservation of 
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
 /-- The target of a flat surjective morphism of schemes whose source is contained in a big fppf
 site is itself contained in that site: the cutoff is a strong prelimit cardinal, and the size of
 the target is bounded by a double exponential of the size of the source. -/
-theorem contains_of_flat_surjective (B : BigFppfSite.{u}) {V W : Scheme.{u}} (g : V ⟶ W)
-    [Flat g] [Surjective g] (hV : B.Contains V) : B.Contains W :=
+theorem contains_of_flat_surjective (B : BigFppfSite.{u}) {V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ W)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.Surjective g] (hV : B.Contains V) : B.Contains W :=
   Scheme.size_lt_of_flat_of_surjective_of_isStrongPrelimit B.cutoff_isStrongPrelimit g hV
 
 end BigFppfSite
@@ -85,16 +87,16 @@ theorem map_pullback_fst_comp_eq_map_pullback_snd_comp {C D : Type*} [Category C
       (by simp) (by simpa using hek.symm) (by simpa using hek.symm)
   rw [← reassoc_of% hmm.isoPullback_hom_fst, ← reassoc_of% hmm.isoPullback_hom_snd, h]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace BigFppfOver
 
 /-- A scheme whose base change along a flat surjective morphism of the site is isomorphic to an
 object of the site is itself contained in the site. -/
 theorem contains_of_iso_pullback {T T' V : BigFppfOver B S hS} (f : T' ⟶ T)
-    (hfs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hff : Flat ((BigFppfOver.toScheme B S hS).map f))
-    {W₀ : Scheme.{u}} {w₀ : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj T}
+    (hfs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    {W₀ : AlgebraicGeometry.Scheme.{u}} {w₀ : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj T}
     (α₀ : pullback ((BigFppfOver.toScheme B S hS).map f) w₀ ≅
       (BigFppfOver.toScheme B S hS).obj V) :
     B.Contains W₀ := by
@@ -110,10 +112,10 @@ compatibly with `p` and with the cocycle equation for `q` — then it is effecti
 site: `W₀` carries the structure of an object of the big fppf category over `S` for which the
 fibre product with `f` is `V` in the site. -/
 theorem exists_descent_of_exists_descent_scheme {T T' U V : BigFppfOver B S hS} (f : T' ⟶ T)
-    (hfs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hff : Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hfs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
     (q : V ⟶ U) (p : V ⟶ T')
-    (h : ∃ (W₀ : Scheme.{u}) (w₀ : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj T)
+    (h : ∃ (W₀ : AlgebraicGeometry.Scheme.{u}) (w₀ : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj T)
       (α₀ : pullback ((BigFppfOver.toScheme B S hS).map f) w₀ ≅
         (BigFppfOver.toScheme B S hS).obj V),
       α₀.hom ≫ (BigFppfOver.toScheme B S hS).map p =
@@ -190,19 +192,19 @@ Stacks 02W3, so Stacks 02W3 lies off the route from here to Stacks 0APL. See the
 notes of `StacksFrontier.AlgebraicGeometry.Topologies.Fpqc.SeparatedAtlas`. -/
 theorem isSheaf_fpqc_of_isEffectiveFpqcDescent_scheme (hF : IsAlgebraicSpace B S hS F)
     (hAPK : ∀ (T T' : BigFppfOver B S hS) (f : T' ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
-      Surjective ((BigFppfOver.toScheme B S hS).map f) →
-      Flat ((BigFppfOver.toScheme B S hS).map f) →
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f) →
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f) →
       ∀ (U V : BigFppfOver B S hS) (u : yoneda.obj U ⟶ F) (q : V ⟶ U) (p : V ⟶ T')
       (c : yoneda.obj T' ⟶ F), IsPullback (yoneda.map q) (yoneda.map p) u c →
-      Surjective ((BigFppfOver.toScheme B S hS).map p) →
-      Etale ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) →
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) →
       IsIndQuasiAffineHom ((BigFppfOver.toScheme B S hS).map p) →
       yoneda.map (pullback.fst f f) ≫ c = yoneda.map (pullback.snd f f) ≫ c →
-      ∃ (W₀ : Scheme.{u}) (w₀ : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj T)
+      ∃ (W₀ : AlgebraicGeometry.Scheme.{u}) (w₀ : W₀ ⟶ (BigFppfOver.toScheme B S hS).obj T)
         (α₀ : pullback ((BigFppfOver.toScheme B S hS).map f) w₀ ≅
           (BigFppfOver.toScheme B S hS).obj V),
         α₀.hom ≫ (BigFppfOver.toScheme B S hS).map p =
@@ -214,7 +216,7 @@ theorem isSheaf_fpqc_of_isEffectiveFpqcDescent_scheme (hF : IsAlgebraicSpace B S
                 (pullback.snd ((BigFppfOver.toScheme B S hS).map f) w₀) ≫
               α₀.hom ≫ (BigFppfOver.toScheme B S hS).map q) :
     Presheaf.IsSheaf
-      ((Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F :=
+      ((AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck) F :=
   hF.isSheaf_fpqc_of_isEffectiveFpqcDescent fun T T' f hTaff hT'aff hfs hff hfqc U V u q p c sq
     hp hpe hpsep hpiqa hcc =>
       BigFppfOver.exists_descent_of_exists_descent_scheme f hfs hff q p
@@ -225,3 +227,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

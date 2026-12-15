@@ -430,7 +430,7 @@ theorem exists_affineOpen_isWeaklyRegular_flat_quotient_ideal_fibre (f : X ⟶ S
             ⟨f.fiberι (f x) ⁻¹ᵁ V, hV.preimage (f.fiberι (f x))⟩
           = Ideal.span (Set.range fun i =>
               ((f.fiberι (f x)).appLE V (f.fiberι (f x) ⁻¹ᵁ V) le_rfl).hom (c i)) ∧
-        IsRegular (X.presheaf.stalk x ⧸ Ideal.map (f.stalkMap x).hom
+        RingTheory.Sequence.IsRegular (X.presheaf.stalk x ⧸ Ideal.map (f.stalkMap x).hom
             (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))))
           (List.ofFn fun i => Ideal.Quotient.mk (Ideal.map (f.stalkMap x).hom
             (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))))

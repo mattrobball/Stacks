@@ -25,9 +25,10 @@ objects `O, Π, R, G` over `a₀` with `ℓ : Π ⟶ O ⊗ Π` and `ev : R ⊗ �
 * [Stacks Project, Tag 08JY](https://stacks.math.columbia.edu/tag/08JY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.PullbackData
 
@@ -97,3 +98,4 @@ theorem relHomTensorPairing_app (hP : P.IsCoherent) (κ : ConeTo π a₀) {O Pm 
 end CategoryTheory.PullbackData
 
 end
+end Stacks

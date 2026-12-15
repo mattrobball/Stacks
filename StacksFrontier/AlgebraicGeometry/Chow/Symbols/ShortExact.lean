@@ -27,7 +27,9 @@ modules, as in the source.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ v₃
 
@@ -225,3 +227,4 @@ theorem moduleSymbol_short_exact
       (isFiniteLength_quotient_mul a b haM'' hbM'' hdimM''))
 
 end AlgebraicGeometry
+end Stacks

@@ -38,15 +38,17 @@ propositionally equal.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 08KT** for the structure sheaf: the structure sheaf of the source of a flat morphism
 of schemes, read as a module over itself, is flat over the target. -/
-theorem isFlatOver_structureSheafModule {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] :
+theorem isFlatOver_structureSheafModule {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] :
     IsFlatOver f.toLRSHom.toShHom (structureSheafModule X) := by
   intro x
   let M : PresheafOfModules.{u} (X.presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u}) :=
@@ -57,7 +59,7 @@ theorem isFlatOver_structureSheafModule {X S : Scheme.{u}} (f : X ⟶ S) [Flat f
       (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x) :=
     Module.compHom _ (f.toLRSHom.toShHom.hom.stalkMap x).hom
   have : Module.Flat (S.presheaf.stalk (f.toLRSHom.toShHom.hom.base x))
-      (X.presheaf.stalk x) := Flat.stalkMap f x
+      (X.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap f x
   let e : (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x)
       ≃ₗ[X.presheaf.stalk x] (X.presheaf.stalk x) := structureSheafStalkLinearEquiv X x
   let e' : (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.presheaf x)
@@ -67,3 +69,4 @@ theorem isFlatOver_structureSheafModule {X S : Scheme.{u}} (f : X ⟶ S) [Flat f
   exact Module.Flat.of_linearEquiv e'
 
 end AlgebraicGeometry
+end Stacks

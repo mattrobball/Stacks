@@ -27,13 +27,15 @@ there is a degree-`d` finite locally free cover of `U` itself restricting to eve
 * [Stacks Project, Tag 02VO](https://stacks.math.columbia.edu/tag/02VO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁ v₁
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Products in a slice category -/
 
@@ -68,18 +70,18 @@ private lemma productTransition_cocycle [HasBinaryProducts C]
     (hn₁ : n ≫ prod.fst = t.hom ≫ prod.fst ≫ prod.fst)
     (hn₂ : n ≫ prod.snd = t.hom ≫ prod.snd)
     (hmn : m ≫ b ≫ prod.snd = n ≫ c ≫ prod.snd) :
-    prod.map a (𝟙 X₃) ≫ prodMapLastTwo b = prodMapFirstThird c := by
+    prod.map a (𝟙 X₃) ≫ CategoryTheory.Limits.prodMapLastTwo b = CategoryTheory.Limits.prodMapFirstThird c := by
   apply (cancel_epi t.hom).mp
   apply prod.hom_ext
   · apply prod.hom_ext
-    · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc, ha, hc]
-    · simp [prodMapLastTwo, prodMapFirstThird, Category.assoc, hb, ha']
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc, ha, hc]
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc, hb, ha']
   · have hm : t.hom ≫ prod.map a (𝟙 X₃) ≫
         prod.lift (prod.fst ≫ prod.snd) prod.snd = m := by
       apply prod.hom_ext <;> simp [hm₁, hm₂]
     have hn : t.hom ≫ prod.lift (prod.fst ≫ prod.fst) prod.snd = n := by
       apply prod.hom_ext <;> simp [hn₁, hn₂]
-    simp only [prodMapLastTwo, prodMapFirstThird, Limits.prod.associator, Limits.prod.braiding,
+    simp only [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Limits.prod.associator, Limits.prod.braiding,
       prod.map_fst_assoc, prod.map_snd_assoc, prod.map_fst, prod.map_snd, prod.lift_fst,
       prod.lift_snd, prod.lift_fst_assoc, prod.lift_snd_assoc, prod.comp_lift, Category.comp_id]
     simpa only [Category.assoc] using
@@ -92,16 +94,16 @@ end Slice
 
 section Descent
 
-variable {T : Scheme.{u}} {I : Type v} {V : I → Scheme.{u}}
+variable {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {V : I → AlgebraicGeometry.Scheme.{u}}
 
 /-- Being finite locally free of a fixed rank descends along an fpqc covering family. -/
 private theorem finiteLocallyFreeOfRank_of_fpqc (f : ∀ i, V i ⟶ T)
-    (hf : Presieve.ofArrows V f ∈ Scheme.fpqcPrecoverage T)
-    {Z : Scheme.{u}} (q : Z ⟶ T) (r : ℕ)
+    (hf : Presieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T)
+    {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ T) (r : ℕ)
     (h : ∀ i, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.snd q (f i)) r) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank q r := by
   let : MorphismProperty.IsLocalAtTarget
-      (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r) Scheme.fpqcPrecoverage :=
+      (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r) AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     Stacks.Morphisms.isFiniteLocallyFreeOfRank_isLocalAtTarget_fpqc r
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
     (P := Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r) hf ?_
@@ -139,7 +141,7 @@ private lemma chart_compat_prod {f : ∀ i, V i ⟶ T} {D : DescentData f} (C : 
 /-- An affine descent datum relative to an fpqc covering family all of whose components are
 finite locally free of rank `r` has a chart whose base is finite locally free of rank `r`. -/
 private lemma exists_chart_of_rank (f : ∀ i, V i ⟶ T)
-    (hf : Presieve.ofArrows V f ∈ Scheme.fpqcPrecoverage T) (D : DescentData f) (r : ℕ)
+    (hf : Presieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) (D : DescentData f) (r : ℕ)
     (hD : ∀ i, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.obj i).hom r) :
     ∃ C : D.Chart, Stacks.Morphisms.IsFiniteLocallyFreeOfRank C.base.hom r := by
   obtain ⟨C⟩ := DescentData.nonempty_chart_of_isFamilyEffective D
@@ -154,7 +156,7 @@ end Descent
 
 /-! ### The diagram of covers as a descent datum -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 
 /-- The source of a cover, viewed as a scheme over the base of a morphism out of that cover. -/
 private abbrev sourceOver {U : BigFppfOver B S hS} (P : FiniteCover B S hS d) (f : P.U ⟶ U) :=
@@ -248,7 +250,7 @@ theorem FiniteCover.exists_descended_of_diagram
     (P : I → FiniteCover B S hS d) (f : ∀ i, (P i).U ⟶ U)
     (hf : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (P i).U)
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj U))
     (R : I → I → FiniteCover B S hS d)
     (a : ∀ i j, R i j ⟶ P i) (b : ∀ i j, R i j ⟶ P j)
     (sq : ∀ i j, IsPullback (a i j).f (b i j).f (f i) (f j))
@@ -261,7 +263,7 @@ theorem FiniteCover.exists_descended_of_diagram
     (h₃ : ∀ i j k, c₂₃ i j k ≫ b j k = c₁₃ i j k ≫ b i k)
     (sq₃ : ∀ i j k, IsPullback (c₁₂ i j k).f ((c₂₃ i j k ≫ b j k).f)
       ((a i j).f ≫ f i) (f k)) :
-    ∃ (Z : Scheme.{u}) (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U),
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (q : Z ⟶ (BigFppfOver.toScheme B S hS).obj U),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank q d ∧
       ∃ g : ∀ i, (BigFppfOver.toScheme B S hS).obj (P i).Z ⟶ Z,
         (∀ i, IsPullback (g i) ((BigFppfOver.toScheme B S hS).map (P i).q) q
@@ -286,7 +288,7 @@ theorem FiniteCover.exists_descended_of_diagram
     simp only [φ, Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.hom_inv_id_assoc]
     exact (hp₂ i j).symm
   have hcocycle (i j k : I) : prod.map (φ i j).hom (𝟙 (X k)) ≫
-      prodMapLastTwo (φ j k).hom = prodMapFirstThird (φ i k).hom := by
+      CategoryTheory.Limits.prodMapLastTwo (φ j k).hom = CategoryTheory.Limits.prodMapFirstThird (φ i k).hom := by
     let uT := (c₁₂ i j k).f ≫ (a i j).f ≫ f i
     have h23 : (c₂₃ i j k).f ≫ ((a j k).f ≫ f j) = uT := by
       change (c₂₃ i j k).f ≫ ((a j k).f ≫ f j) = (c₁₂ i j k).f ≫ (a i j).f ≫ f i
@@ -372,3 +374,4 @@ theorem FiniteCover.exists_descended_of_diagram
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

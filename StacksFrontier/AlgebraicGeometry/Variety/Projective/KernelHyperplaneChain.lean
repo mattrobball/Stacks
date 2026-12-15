@@ -72,15 +72,17 @@ to `g` because restriction intertwines the two multiplications. This is the argu
 * [Stacks Project, Tag 01YS](https://stacks.math.columbia.edu/tag/01YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication (twistSectionMul)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isCoherent_projectiveTwist
 
@@ -89,7 +91,7 @@ attribute [local instance] isCoherent_projectiveTwist
 /-- **An `m`-regular coherent sheaf on `ℙⁿ_k` is `d`-regular for every `d ≥ m`**, by iterating
 [Stacks, Tag 08A6]. -/
 theorem isMRegular_of_le (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] {m d : ℤ}
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] {m d : ℤ}
     (hF : IsMRegular k n F m) (hmd : m ≤ d) : IsMRegular k n F d := by
   obtain ⟨a, rfl⟩ := Int.le.dest hmd
   clear hmd
@@ -107,7 +109,7 @@ For `q ≤ n` this is `(d+q)`-regularity of `ℱ`, which `AlgebraicGeometry.isMR
 supplies; for `q > n` it is the vanishing of cohomology above the dimension,
 [Stacks, Tag 01YS] clause (2), and needs no hypothesis at all. -/
 theorem isZero_projectiveH_of_isMRegular (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] {m d : ℤ} (q : ℕ)
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] {m d : ℤ} (q : ℕ)
     (hF : IsMRegular k n F m) (hq : 0 < q) (hd : m ≤ d + q) :
     IsZero (projectiveH k n (projectiveTwist n F d) q) := by
   refine (isZero_cohomologyOverField_iff_isZero_hgroup k (projectiveSpaceToBase k n)
@@ -211,8 +213,8 @@ passes through the surjectivity of restriction on `H⁰` and
 `AlgebraicGeometry.surjective_resH_succ_of_surjective`. -/
 @[sga "6 XIII 1.4" "partial"]
 def kernelChainDataOfPackage (k : Type u) [Field k] (n : ℕ)
-    (K : (projectiveSpaceOverRing (n + 1) (.of k)).Modules) [K.IsCoherent]
-    (P : HyperplaneRestrictionPackage k n K) [IsClosedImmersion P.j]
+    (K : (projectiveSpaceOverRing (n + 1) (.of k)).Modules) [(Root.SheafOfModules.IsCoherent K)]
+    (P : HyperplaneRestrictionPackage k n K) [AlgebraicGeometry.IsClosedImmersion P.j]
     (hj : P.j ≫ projectiveSpaceToBase k (n + 1) = projectiveSpaceToBase k n)
     (b : ℤ) (hG : @IsMRegular k _ n P.G P.isCoherent b) :
     KernelChainData k (n + 1) K b := by
@@ -220,14 +222,14 @@ def kernelChainDataOfPackage (k : Type u) [Field k] (n : ℕ)
   -- the third term of the restriction sequence is acyclic in the relevant degrees
   have hvan : ∀ (q : ℕ), 0 < q → ∀ e : ℤ, b ≤ e + q →
       IsZero (projectiveH k (n + 1)
-        ((Scheme.Modules.pushforward P.j).obj (projectiveTwist n P.G e)) q) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward P.j).obj (projectiveTwist n P.G e)) q) :=
     fun q hq e he => (isZero_projectiveH_of_isMRegular k n P.G q hG hq he).of_iso
       (projectiveHPushforwardIso k P.j hj (projectiveTwist n P.G e) q).symm
   -- injectivity in the degrees at least two
   have hinjΦ : ∀ (d : ℤ), b ≤ d → ∀ i : ℕ, 2 ≤ i →
       Function.Injective (ConcreteCategory.hom (cohomologyOverFieldMap k
         (projectiveSpaceToBase k (n + 1))
-        (twistSectionMul (n + 1) (Spec (.of k)) K P.s d) i)) := by
+        (twistSectionMul (n + 1) (AlgebraicGeometry.Spec (.of k)) K P.s d) i)) := by
     intro d hd i hi
     obtain ⟨δ, -, -, -, hca⟩ :=
       exists_cohomologyOverField_longExactSequence k (projectiveSpaceToBase k (n + 1))
@@ -242,7 +244,7 @@ def kernelChainDataOfPackage (k : Type u) [Field k] (n : ℕ)
   have hsurjΦ : ∀ (d : ℤ), b ≤ d →
       Function.Surjective (ConcreteCategory.hom (cohomologyOverFieldMap k
         (projectiveSpaceToBase k (n + 1))
-        (twistSectionMul (n + 1) (Spec (.of k)) K P.s d) 1)) := by
+        (twistSectionMul (n + 1) (AlgebraicGeometry.Spec (.of k)) K P.s d) 1)) := by
     intro d hd
     obtain ⟨-, -, hab, -, -⟩ :=
       exists_cohomologyOverField_longExactSequence k (projectiveSpaceToBase k (n + 1))
@@ -256,7 +258,7 @@ def kernelChainDataOfPackage (k : Type u) [Field k] (n : ℕ)
   have hiff : ∀ d : ℤ,
       Function.Injective (ConcreteCategory.hom (cohomologyOverFieldMap k
           (projectiveSpaceToBase k (n + 1))
-          (twistSectionMul (n + 1) (Spec (.of k)) K P.s d) 1)) ↔
+          (twistSectionMul (n + 1) (AlgebraicGeometry.Spec (.of k)) K P.s d) 1)) ↔
         Function.Surjective (ConcreteCategory.hom (P.resH (d + 1))) := by
     intro d
     obtain ⟨δ, -, -, hbc, hca⟩ :=
@@ -291,10 +293,10 @@ def kernelChainDataOfPackage (k : Type u) [Field k] (n : ℕ)
   have hpropΦ : ∀ (d : ℤ), b ≤ d →
       Function.Injective (ConcreteCategory.hom (cohomologyOverFieldMap k
           (projectiveSpaceToBase k (n + 1))
-          (twistSectionMul (n + 1) (Spec (.of k)) K P.s d) 1)) →
+          (twistSectionMul (n + 1) (AlgebraicGeometry.Spec (.of k)) K P.s d) 1)) →
         Function.Injective (ConcreteCategory.hom (cohomologyOverFieldMap k
           (projectiveSpaceToBase k (n + 1))
-          (twistSectionMul (n + 1) (Spec (.of k)) K P.s (d + 1)) 1)) := by
+          (twistSectionMul (n + 1) (AlgebraicGeometry.Spec (.of k)) K P.s (d + 1)) 1)) := by
     intro d hd h
     refine (hiff (d + 1)).mpr ?_
     have hGd : @IsMRegular k _ n P.G P.isCoherent (d + 1) :=
@@ -303,7 +305,7 @@ def kernelChainDataOfPackage (k : Type u) [Field k] (n : ℕ)
   have hdeg : ∀ j : ℕ, b + (j : ℤ) + 1 = b + ((j + 1 : ℕ) : ℤ) := fun j => by push_cast; ring
   refine
     { step := fun i j => cohomologyOverFieldMap k (projectiveSpaceToBase k (n + 1))
-        (twistSectionMul (n + 1) (Spec (.of k)) K P.s (b + (j : ℤ))) i ≫
+        (twistSectionMul (n + 1) (AlgebraicGeometry.Spec (.of k)) K P.s (b + (j : ℤ))) i ≫
           eqToHom (congrArg
             (fun e => projectiveH k (n + 1) (projectiveTwist (n + 1) K e) i) (hdeg j))
       injective_step := fun i hi _ j => ?_
@@ -318,3 +320,4 @@ def kernelChainDataOfPackage (k : Type u) [Field k] (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

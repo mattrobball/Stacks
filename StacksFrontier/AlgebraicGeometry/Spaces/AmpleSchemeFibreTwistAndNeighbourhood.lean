@@ -39,17 +39,19 @@ clauses (1) and (3) of the theorem on formal functions over `Spec 𝒪_{Y,y}`
 * [Stacks Project, Tag 0D3A](https://stacks.math.columbia.edu/tag/0D3A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0D39.**  Let `Y` be a Noetherian scheme of the site, `f : X ⟶ h_Y` a proper morphism
 from an algebraic space, `ℒ` an invertible and `ℱ` a coherent `𝒪_X`-module, and `y ∈ Y` a point
@@ -138,3 +140,4 @@ theorem exists_mem_isRelativelyAmple_openSub_of_forall_isRelativelyAmple_residue
 end AlgebraicGeometry.Space
 
 end
+end Stacks

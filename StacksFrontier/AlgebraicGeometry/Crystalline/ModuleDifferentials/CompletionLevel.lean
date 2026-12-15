@@ -76,6 +76,7 @@ level of [Stacks, Tag 07JN] being already past every cutoff in sight.
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -293,3 +294,4 @@ end Level
 end Crystalline
 
 end
+end Stacks

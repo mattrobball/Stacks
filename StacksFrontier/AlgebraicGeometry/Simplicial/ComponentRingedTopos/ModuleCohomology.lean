@@ -74,9 +74,10 @@ does the preservation of injectives on abelian sheaves of Stacks 09WH that
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.CompositeRightDerived
 
 universe u
@@ -153,3 +154,4 @@ noncomputable def componentModuleDerivedSectionsIso (U : S.component n) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

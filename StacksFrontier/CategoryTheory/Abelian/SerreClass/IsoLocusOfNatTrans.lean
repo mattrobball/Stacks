@@ -30,7 +30,8 @@ result.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂ w
 
@@ -81,9 +82,10 @@ theorem isIso_of_isColimit_cokernelCoforks {X Y X' Y' : C} {f : X ⟶ Y} {f' : X
 end CategoryTheory
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [Abelian 𝒜] {ℬ : Type u₂} [Category.{v₂} ℬ] [Abelian ℬ]
-  (Q : ObjectProperty 𝒜) [Q.IsWeakSerreClass]
+  (Q : ObjectProperty 𝒜) [(IsWeakSerreClass Q)]
 
 section HalfExact
 
@@ -131,7 +133,7 @@ noncomputable def isLimitMapKernelFork {X Y : 𝒜} {f : X ⟶ Y} (hX : Q X) (hY
   have : Mono (S.map T).f := hT k.ι (Q.prop_of_isLimit_kernelFork hk hX hY) hX inferInstance
   exact IsLimit.ofIsoLimit hTS.fIsKernel (Fork.ext (Iso.refl _) (by simp [S]))
 
-omit [Q.IsWeakSerreClass] in
+omit [(IsWeakSerreClass Q)] in
 include hT in
 /-- A right exact functor which preserves monomorphisms between objects of a weak Serre
 subcategory carries a short exact sequence of objects of it to a short exact sequence. -/
@@ -163,7 +165,7 @@ is a weak Serre subcategory.** For each `i`, `R i` is exact, `T i` is right exac
 monomorphisms between objects of the weak Serre subcategory `Q`; the objects of `Q` at which
 every `c i` is an isomorphism are closed under isomorphisms, kernels, cokernels and extensions,
 and contain a zero object. -/
-theorem isWeakSerreClass_isoLocus : (isoLocus Q c).IsWeakSerreClass where
+theorem isWeakSerreClass_isoLocus : (IsWeakSerreClass (isoLocus Q c)) where
   exists_zero := by
     obtain ⟨Z, hZ, hQZ⟩ := Q.exists_prop_of_containsZero
     refine ⟨Z, hZ, hQZ, fun i => ?_⟩
@@ -209,3 +211,4 @@ theorem isWeakSerreClass_isoLocus : (isoLocus Q c).IsWeakSerreClass where
       (hS.map_of_exact (R i))
 
 end CategoryTheory.ObjectProperty
+end Stacks

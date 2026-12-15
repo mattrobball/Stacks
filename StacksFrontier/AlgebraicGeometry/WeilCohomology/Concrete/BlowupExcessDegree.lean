@@ -96,7 +96,7 @@ instance isProper_exceptionalProj : IsProper (exceptionalProj i).hom.left := by
     inferInstanceAs (IsProper (exceptionalObj i).obj.hom)
   exact IsProper.of_comp _ Z.obj.hom
 
-variable {n e : ℕ} (hX : RelativeDimension X.obj.hom n) (hZ : RelativeDimension Z.obj.hom e)
+variable {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e)
 
 /-- A sheaf locally free of rank `n - e` is locally free of rank `n - e - 1 + 1` when `e < n`. -/
 private theorem isFiniteLocallyFreeOfRank_sub_one_add_one {Y : Scheme.{u}} {G : Y.Modules}
@@ -116,13 +116,13 @@ theorem isLocallyProjectiveTower_exceptionalConormal (he : e < n) :
   have : Smooth (i.hom.left.ker.subschemeι ≫ X.obj.hom) := by
     rw [← hinv, Category.assoc]
     infer_instance
-  have hZ' : RelativeDimension (i.hom.left ≫ X.obj.hom) e := by
+  have hZ' : AlgebraicGeometry.RelativeDimension (i.hom.left ≫ X.obj.hom) e := by
     have key : ∀ (q : Z.obj.left ⟶ Spec (.of k)) [LocallyOfFiniteType q], q = Z.obj.hom →
-        RelativeDimension q e := by
+        AlgebraicGeometry.RelativeDimension q e := by
       rintro q _ rfl; exact hZ
     exact key _ (Over.w i.hom)
-  have hZ'' : RelativeDimension (i.hom.left.ker.subschemeι ≫ X.obj.hom) e :=
-    RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso (fst := inv i.hom.left.toImage)
+  have hZ'' : AlgebraicGeometry.RelativeDimension (i.hom.left.ker.subschemeι ≫ X.obj.hom) e :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso (fst := inv i.hom.left.toImage)
       (g := 𝟙 _) ⟨by rw [← hinv]; simp⟩) hZ'
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (Stacks.Conormal.conormalSheafDegreeOne i.hom.left.ker.subschemeι) (n - e - 1 + 1) := by
@@ -153,7 +153,7 @@ theorem properChowPushforward_excessChernCap (he : e < n) :
     exact isFiniteLocallyFreeOfRank_sub_one_add_one he
       (isFiniteLocallyFreeOfRank_centreConormal i hX hZ)
   have hM := isInvertible_exceptionalConormal i
-  have hπ : RelativeDimension (exceptionalProj i).hom.left (n - e - 1) := by
+  have hπ : AlgebraicGeometry.RelativeDimension (exceptionalProj i).hom.left (n - e - 1) := by
     have h := relativeDimension_exceptionalProj i hX hZ
     rwa [show n - 1 - e = n - e - 1 by omega] at h
   have htower := isLocallyProjectiveTower_exceptionalConormal i hX hZ he

@@ -101,15 +101,17 @@ subalgebras already in Mathlib, by `Subalgebra.coe_iSup_of_directed` and
 * [Stacks Project, Tag 082C](https://stacks.math.columbia.edu/tag/082C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
 
@@ -333,3 +335,4 @@ theorem isColimit_finiteSubalgebraCocone_of_isColimit_finiteTypeSubalgebraCocone
 end AlgebraicGeometry.Space
 
 end
+end Stacks

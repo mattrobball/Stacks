@@ -41,6 +41,7 @@ of the evaluation morphism is what makes it an isomorphism of differential grade
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedModule
 
 universe u v
@@ -184,3 +185,4 @@ public noncomputable def evaluationAtOne (φ : A.Hom B) :
   · intro N N' g; ext x; rfl
 
 end DifferentialGradedModule
+end Stacks

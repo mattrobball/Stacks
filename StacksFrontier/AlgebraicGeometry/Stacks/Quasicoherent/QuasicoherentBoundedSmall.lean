@@ -37,19 +37,21 @@ small class.
 * [Stacks Project, Tag 0781](https://stacks.math.columbia.edu/tag/0781)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 open Stack Stack.AffineCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- A set of size at most `μ` is the image of `μ.out`, as soon as it is inhabited. -/
 theorem exists_surjective_out_of_mk_le {A : Type u} [Nonempty A] {μ : Cardinal.{u}}
@@ -122,9 +124,9 @@ theorem exists_epi_boundedUniversalSource (G : quasicoherentModules.{u, u + 1, u
     exists_surjective_out_of_mk_le (hG i)
   let X := fun i : AffineRep B S hS p => (affineRep B S hS p i).unop.obj
   let φ : boundedUniversalSource B S hS p hp ⟶ G.obj :=
-    Sigma.desc fun k => freeYonedaSheafDesc B S hS p hp (G := G.obj) (X := X k.1) (σ k.1 k.2)
+    Limits.Sigma.desc fun k => freeYonedaSheafDesc B S hS p hp (G := G.obj) (X := X k.1) (σ k.1 k.2)
   refine ⟨φ, SheafOfModules.epi_of_surjective_on_covering_objects
-    (fun V => IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj V))) (fun U T hT =>
+    (fun V => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj V))) (fun U T hT =>
       BigFppfOver.associatedTopology_le_fppf B S hS p .etale U
         (mem_etale_of_forall_isAffine B S hS p hp U T hT)) φ fun V hV => ?_⟩
   obtain ⟨i, ⟨e⟩⟩ := exists_affineRep_iso B S hS p (op ⟨V, hV⟩)
@@ -134,7 +136,7 @@ theorem exists_epi_boundedUniversalSource (G : quasicoherentModules.{u, u + 1, u
   refine ⟨(boundedUniversalSource B S hS p hp).val.map e'.inv.op
     ((Sigma.ι _ ⟨i, n⟩ : _ ⟶ boundedUniversalSource B S hS p hp).val.app (op (X i))
       (freeYonedaSheafSection B S hS p hp (X i))), ?_⟩
-  rw [PresheafOfModules.naturality_apply, ← SheafOfModules.comp_val_app_apply, Sigma.ι_comp_desc,
+  rw [PresheafOfModules.naturality_apply, ← Root.SheafOfModules.comp_val_app_apply, Sigma.ι_comp_desc,
     freeYonedaSheafDesc_app, hn, ← PresheafOfModules.map_comp_apply, ← op_comp, e'.inv_hom_id,
     op_id, PresheafOfModules.map_id_apply]
 
@@ -174,3 +176,4 @@ theorem essentiallySmall_isAffineBounded :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -32,8 +32,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
   [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{w}]
 
 /-- **Finite presentation in Mathlib's sense implies finite presentation on the site.** -/
-theorem isFinitePresentationOnSite_of_isFinitePresentation (M : SheafOfModules.{w} R)
-    [h : M.IsFinitePresentation] : M.IsFinitePresentationOnSite := by
+theorem _root_.Stacks.Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (M : SheafOfModules.{w} R)
+    [h : M.IsFinitePresentation] : (Stacks.SheafOfModules.IsFinitePresentationOnSite M) := by
   classical
   obtain ⟨σ, hσ⟩ := h.exists_quasicoherentData
   refine ⟨fun W => ?_⟩
@@ -52,7 +52,7 @@ theorem isFinitePresentationOnSite_of_isFinitePresentation (M : SheafOfModules.{
   · intro a
     obtain ⟨k, ⟨b⟩⟩ := (Sieve.mem_ofObjects_iff σ.X a.val.hom).mp a.property
     exact Stacks.SheafOfModules.FinitePresentationTransport.hasFiniteGlobalPresentation_overMap
-      M b (HasFiniteGlobalPresentation.of_presentation' (σ.presentation k) inferInstance)
+      M b (Stacks.SheafOfModules.HasFiniteGlobalPresentation.of_presentation' (σ.presentation k) inferInstance)
 
 end SheafOfModules
 

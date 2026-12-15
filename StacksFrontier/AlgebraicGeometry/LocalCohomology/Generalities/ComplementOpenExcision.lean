@@ -141,7 +141,7 @@ theorem kernelFunctorι_comp : kernelFunctorι q ≫ q = 0 := by
 /-- The kernel functor sits in a short exact sequence at every object at which `q` is
 surjective. -/
 theorem shortExact_kernelFunctor (G : C) (hq : Function.Surjective (q.app G)) :
-    (NatTrans.appShortComplex (kernelFunctorι q) q (kernelFunctorι_comp q) G).ShortExact := by
+    (CategoryTheory.NatTrans.appShortComplex (kernelFunctorι q) q (kernelFunctorι_comp q) G).ShortExact := by
   refine ShortComplex.ShortExact.mk' ?_ ?_ ?_
   · rw [ShortComplex.ShortExact.moduleCat_exact_iff_function_exact]
     intro y
@@ -270,11 +270,11 @@ theorem isIso_rightDerived_sectionsOnOpenRestriction_of_subsingleton {V W : Y.Op
       Function.Surjective ((sectionsOnOpenRestriction Y.toRingedSpace h).app I) :=
     fun _ _ h I hI =>
       @Stacks.Cohomology.InjectiveRestriction.injective_restriction_surjective _ _ _ I hI _ _ h
-  refine isIso_rightDerived_app_of_isZero (kernelFunctorι q) q (kernelFunctorι_comp q)
+  refine CategoryTheory.isIso_rightDerived_app_of_isZero (kernelFunctorι q) q (kernelFunctorι_comp q)
     (fun I hI => shortExact_kernelFunctor q I (hinj _ _ _ I hI)) G (fun n => ?_) p
   refine IsZero.of_iso ?_ ((Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
     (@asIso _ _ _ _ _ (isIso_kernelFunctorMap_restriction Y.toRingedSpace hVW)) n).app G)
-  exact isZero_rightDerived_of_isZero (kernelFunctorι q') q' (kernelFunctorι_comp q')
+  exact CategoryTheory.isZero_rightDerived_of_isZero (kernelFunctorι q') q' (kernelFunctorι_comp q')
     (fun I hI => shortExact_kernelFunctor q' I (hinj _ _ _ I hI)) G
     (isZero_rightDerived_sectionsOnOpen_of_subsingleton Y G hG)
     (isZero_rightDerived_sectionsOnOpen_of_subsingleton Y G

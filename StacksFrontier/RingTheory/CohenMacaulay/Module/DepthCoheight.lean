@@ -48,6 +48,7 @@ The main theorem on good elements, Stacks 00N4, is
 `StacksFrontier.RingTheory.CohenMacaulay.Module.GoodElement`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A finite module `M` over a Noetherian local ring `R` is *Cohen-Macaulay* if the
@@ -77,7 +78,7 @@ def IsGoodElement {R : Type*} [CommRing R] [IsLocalRing R] (M : Type*) [AddCommG
 
 /-! ### Regularity of a good element -/
 
-open Module in
+open _root_.Module in
 /-- If `S ⊆ Spec R` is closed under specialization (i.e. upward closed under `≤`, equivalently
 under specialization), then for any `P ∈ S` the coheight of `P` is at most `krullDim S`: a chain of
 primes above `P` stays inside `S`. -/
@@ -120,7 +121,7 @@ theorem zeroLocus_specializationClosed {R : Type*} [CommRing R] (I : Ideal R) :
 -- supplies the strict drop of coheight.
 -- ===========================================================================
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- (A, easy half of Stacks 00LF / Rees) `depth(M/xM) + 1 ≤ depth(M)` for an `M`-regular
 `x ∈ m`. Proof: prepend `x` to any `M/xM`-regular sequence (in `m`) to get an
 `M`-regular sequence one longer, via `isRegular_cons_iff`, then take suprema (`ENat.sSup_add`).
@@ -135,7 +136,7 @@ theorem depth_quotient_succ_le_of_isSMulRegular {R : Type*} [CommRing R] [IsLoca
   have hNT : Nontrivial (QuotSMulTop x M) := nontrivial_quotSMulTop_of_mem_maximalIdeal M hx
   set SN :=
     {n : ℕ∞ |
-      ∃ rs : List R, ↑rs.length = n ∧ (∀ r ∈ rs, r ∈ m) ∧ IsRegular (QuotSMulTop x M) rs} with
+      ∃ rs : List R, ↑rs.length = n ∧ (∀ r ∈ rs, r ∈ m) ∧ RingTheory.Sequence.IsRegular (QuotSMulTop x M) rs} with
     hSN
   have hdepthN : Module.depthSup R m (QuotSMulTop x M) = sSup SN := rfl
   rw [hdepthN]
@@ -144,7 +145,7 @@ theorem depth_quotient_succ_le_of_isSMulRegular {R : Type*} [CommRing R] [IsLoca
   rw [ENat.sSup_add hne]
   apply iSup_le; intro a; apply iSup_le; intro ha
   obtain ⟨rs, hlen, hmem, hrsreg⟩ := ha
-  have hcons : IsRegular M (x :: rs) := by
+  have hcons : RingTheory.Sequence.IsRegular M (x :: rs) := by
     rw [isRegular_cons_iff]; exact ⟨hreg, hrsreg⟩
   have hle : ((x :: rs).length : ℕ∞) ≤ Module.depthSup R m M :=
     le_sSup ⟨x :: rs, rfl, List.forall_mem_cons.2 ⟨hx, hmem⟩, hcons⟩
@@ -155,7 +156,7 @@ theorem depth_quotient_succ_le_of_isSMulRegular {R : Type*} [CommRing R] [IsLoca
 -- Infrastructure for the Rees exchange lemma (prime avoidance + strong induction).
 -- ===========================================================================
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- An `N`-regular element `y ∈ m` certifies `m ∉ Ass(N)` (regular elements avoid
 the union of associated primes, `biUnion_associatedPrimes_eq_compl_regular`). -/
 theorem maximalIdeal_notMem_associatedPrimes_of_isSMulRegular {R : Type*} [CommRing R]
@@ -176,7 +177,7 @@ private theorem isSMulRegular_of_forall_notMem_associatedPrimes {R : Type*} [Com
     simpa only [Set.mem_iUnion, not_exists] using h
   rw [biUnion_associatedPrimes_eq_compl_regular] at hz; simpa using hz
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- Simultaneous prime avoidance over three finite modules: if `m ∉ Ass(Nᵢ)` for
 `i = 1,2,3`, there is a single `z ∈ m` regular on all three. The finite union
 `Ass N₁ ∪ Ass N₂ ∪ Ass N₃` cannot cover `m` (each associated prime is `⊊ m`), via
@@ -221,13 +222,13 @@ theorem exists_isSMulRegular_three {R : Type*} [CommRing R] [IsLocalRing R] [IsN
     intro p hp <;> apply znotA p
   exacts [.inl (.inl hp), .inl (.inr hp), .inr hp]
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- The length-2 prefix of an `N`-regular sequence (entries in `m`) is `N`-regular.
 Properness of the truncated quotient is automatic by Nakayama. -/
 theorem isRegular_prefix_two {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     {N : Type*} [AddCommGroup N] [Module R N] [Module.Finite R N] (b c : R) (rest : List R)
-    (hc : c ∈ IsLocalRing.maximalIdeal R) (h : IsRegular N (b :: c :: rest)) :
-    IsRegular N [b, c] := by
+    (hc : c ∈ IsLocalRing.maximalIdeal R) (h : RingTheory.Sequence.IsRegular N (b :: c :: rest)) :
+    RingTheory.Sequence.IsRegular N [b, c] := by
   rw [isRegular_cons_iff] at h ⊢
   obtain ⟨hbreg, hrest⟩ := h
   refine ⟨hbreg, ?_⟩
@@ -240,17 +241,17 @@ theorem isRegular_prefix_two {R : Type*} [CommRing R] [IsLocalRing R] [IsNoether
     nontrivial_quotSMulTop_of_mem_maximalIdeal (QuotSMulTop b N) hc
   exact IsRegular.nil R _
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- A single `N`-regular element `a ∈ m` forms an `N`-regular sequence `[a]`
 (properness of `N/aN` by Nakayama). -/
 theorem isRegular_singleton {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     {N : Type*} [AddCommGroup N] [Module R N] [Module.Finite R N] [Nontrivial N] (a : R)
-    (ha : a ∈ IsLocalRing.maximalIdeal R) (hareg : IsSMulRegular N a) : IsRegular N [a] := by
+    (ha : a ∈ IsLocalRing.maximalIdeal R) (hareg : IsSMulRegular N a) : RingTheory.Sequence.IsRegular N [a] := by
   rw [show ([a] : List R) = a :: [] from rfl, isRegular_cons_iff]
   have : Nontrivial (QuotSMulTop a N) := nontrivial_quotSMulTop_of_mem_maximalIdeal N ha
   exact ⟨hareg, IsRegular.nil R _⟩
 
-open Module RingTheory.Sequence Pointwise in
+open _root_.Module RingTheory.Sequence Pointwise in
 /-- (Base case of the Rees exchange.)
 If `N` admits an `N`-regular sequence `[b, c]` of length 2 in `m` (so `depth N ≥ 2`)
 and `y ∈ m` is `N`-regular, then `N/yN` has positive depth, i.e. `m ∉ Ass(N/yN)`.
@@ -312,7 +313,7 @@ theorem maximalIdeal_notMem_associatedPrimes_quotSMulTop {R : Type*} [CommRing R
   have hηyu : η = y • u := hbreg hbηeq
   exact hηnotin ⟨u, hηyu.symm⟩
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- (Rees exchange engine.) Strong induction on `n`: from an `N`-regular sequence `bs`
 in `m` of length `n+1` and an `N`-regular `y ∈ m`, produce an `N`-regular sequence
 `y :: cs` in `m` of the same length with head `y`. The module `N` is an implicit
@@ -363,7 +364,7 @@ theorem rees_exchange_aux {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherian
             maximalIdeal_notMem_associatedPrimes_of_isSMulRegular y hy hyreg
           have hAssNb : (IsLocalRing.maximalIdeal R) ∉ associatedPrimes R (QuotSMulTop b N) :=
             maximalIdeal_notMem_associatedPrimes_of_isSMulRegular c hcmem hcreg
-          have hbc : IsRegular N [b, c] := isRegular_prefix_two b c rest hcmem hbreg_full
+          have hbc : RingTheory.Sequence.IsRegular N [b, c] := isRegular_prefix_two b c rest hcmem hbreg_full
           have hAssNy : (IsLocalRing.maximalIdeal R) ∉ associatedPrimes R (QuotSMulTop y N) :=
             maximalIdeal_notMem_associatedPrimes_quotSMulTop b c hbc hbmem hcmem y hyreg
           obtain ⟨z, hzm, hzN, hzNb, hzNy⟩ :=
@@ -372,10 +373,10 @@ theorem rees_exchange_aux {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherian
           have hNyNT : Nontrivial (QuotSMulTop y N) :=
             nontrivial_quotSMulTop_of_mem_maximalIdeal N hy
           -- y is (N/zN)-regular (via [y,z] ↦ [z,y])
-          have hyz : IsRegular N [y, z] := by
+          have hyz : RingTheory.Sequence.IsRegular N [y, z] := by
             rw [show ([y, z] : List R) = y :: [z] from rfl, isRegular_cons_iff]
             exact ⟨hyreg, isRegular_singleton (N := QuotSMulTop y N) z hzm hzNy⟩
-          have hzy : IsRegular N [z, y] :=
+          have hzy : RingTheory.Sequence.IsRegular N [z, y] :=
             IsLocalRing.isRegular_of_perm hyz (List.Perm.swap z y [])
           have hyNz : IsSMulRegular (QuotSMulTop z N) y :=
             ((isRegular_cons_iff _ _ _).mp ((isRegular_cons_iff _ _ _).mp hzy).right).left
@@ -386,11 +387,11 @@ theorem rees_exchange_aux {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherian
           obtain ⟨ds, hdslen, hdsmem, hdsreg⟩ :=
             IH (n - 1) hn1 (N := QuotSMulTop b N) z hzm hzNb (c :: rest) hbs'mem hbs'reg hbs'len'
           -- transfer to: N/zN has regular sequence b :: ds (length n)
-          have hbzds : IsRegular N (b :: z :: ds) := by
+          have hbzds : RingTheory.Sequence.IsRegular N (b :: z :: ds) := by
             rw [isRegular_cons_iff]; exact ⟨hbreg, hdsreg⟩
-          have hzbds : IsRegular N (z :: b :: ds) :=
+          have hzbds : RingTheory.Sequence.IsRegular N (z :: b :: ds) :=
             IsLocalRing.isRegular_of_perm hbzds (List.Perm.swap z b ds)
-          have hNzbds : IsRegular (QuotSMulTop z N) (b :: ds) :=
+          have hNzbds : RingTheory.Sequence.IsRegular (QuotSMulTop z N) (b :: ds) :=
             ((isRegular_cons_iff _ _ _).mp hzbds).right
           have hbdslen : (b :: ds).length = (n - 1) + 1 := by simp only [List.length_cons, hdslen]
           -- IH on N/zN with y: produces es (length n-1) with (N/zN)-regular y :: es
@@ -398,15 +399,15 @@ theorem rees_exchange_aux {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherian
             IH (n - 1) hn1 (N := QuotSMulTop z N) y hy hyNz (b :: ds)
               (List.forall_mem_cons.2 ⟨hbmem, hdsmem⟩) hNzbds hbdslen
           -- transfer to N: y :: z :: es is N-regular
-          have hzyes : IsRegular N (z :: y :: es) := by
+          have hzyes : RingTheory.Sequence.IsRegular N (z :: y :: es) := by
             rw [isRegular_cons_iff]; exact ⟨hzN, hesreg⟩
-          have hyzes : IsRegular N (y :: z :: es) :=
+          have hyzes : RingTheory.Sequence.IsRegular N (y :: z :: es) :=
             IsLocalRing.isRegular_of_perm hzyes (List.Perm.swap y z es)
           refine ⟨z :: es, ?_, ?_, hyzes⟩
           · simp only [List.length_cons, heslen]; omega
           · exact List.forall_mem_cons.2 ⟨hzm, hesmem⟩
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- (A-exchange, the Rees exchange property; Bruns–Herzog 1.2.x / Stacks 00LH core.)
 Given an `M`-regular sequence `rs` in `m` of length `≥ 1`, and an `M`-regular element
 `x ∈ m`, there is an `M`-regular sequence `ss` in `m` of the same length whose head is
@@ -419,11 +420,11 @@ because that quotient still has a regular element, i.e. positive depth, so
 theorem exists_isRegular_head_eq_of_isSMulRegular {R : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
     [Nontrivial M] (x : R) (hx : x ∈ IsLocalRing.maximalIdeal R) (hreg : IsSMulRegular M x)
-    (rs : List R) (hrsmem : ∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal R) (hrsreg : IsRegular M rs)
+    (rs : List R) (hrsmem : ∀ r ∈ rs, r ∈ IsLocalRing.maximalIdeal R) (hrsreg : RingTheory.Sequence.IsRegular M rs)
     (hpos : 1 ≤ rs.length) :
     ∃ ss : List R,
       ss.length = rs.length ∧
-        (∀ r ∈ ss, r ∈ IsLocalRing.maximalIdeal R) ∧ IsRegular M ss ∧ ss.head? = some x := by
+        (∀ r ∈ ss, r ∈ IsLocalRing.maximalIdeal R) ∧ RingTheory.Sequence.IsRegular M ss ∧ ss.head? = some x := by
   -- Reduce to the strong-induction engine `rees_exchange_aux`: set `n = rs.length - 1`
   -- so `rs.length = n + 1` (using `hpos`), obtain `cs` with `IsRegular M (x :: cs)`,
   -- then `ss = x :: cs` has the right length, entries in `m`, and head `x`.
@@ -434,7 +435,7 @@ theorem exists_isRegular_head_eq_of_isSMulRegular {R : Type*} [CommRing R] [IsLo
   · simp only [List.length_cons, hcslen]; omega
   · exact List.forall_mem_cons.2 ⟨hx, hcsmem⟩
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- (A, Stacks 00LF / Rees) Depth drops by exactly one along an `M`-regular element:
 for `x ∈ m` that is `M`-regular, `depth(M/xM) + 1 = depth(M)`. Here `QuotSMulTop x M`
 is the canonical `M/xM`. Built from the `sSup`-over-regular-sequences definition of
@@ -482,7 +483,7 @@ theorem depth_quotient_succ_of_isSMulRegular {R : Type*} [CommRing R] [IsLocalRi
     rw [← hlen, hsum]
     gcongr
 
-open Module in
+open _root_.Module in
 /-- (B, Stacks 00LK direction) If `depth(M) > 0` then there is an `M`-regular
 element `x ∈ m`. Equivalently `depth M = 0 ↔ m ∈ Ass M`; here we only need the
 direction giving a regular element. -/
@@ -575,7 +576,7 @@ theorem quotSMulTop_mk_ne_zero_of_mem_torsionBySet {R : Type*} [CommRing R] {M :
   rw [Submodule.mem_smul_pointwise_iff_exists]
   exact ⟨m, hmT, hm⟩
 
-open Module Pointwise in
+open _root_.Module Pointwise in
 /-- (D, the crux associated-prime construction) For `x ∈ m` that is `M`-regular and
 `p ∈ Ass(M)`, there is `q ∈ Ass(M/xM)` with `p ⊊ q` (as primes). Since `x` kills
 `M/xM` we have `x ∈ q`, while `x ∉ p` (an `M`-regular element avoids `Ass M`), so the
@@ -635,7 +636,7 @@ theorem exists_associatedPrime_quotient_gt {R : Type*} [CommRing R] [IsLocalRing
     exact hxin hreg
   exact (lt_of_le_of_ne (hpAnn.trans hqle) fun h => hxnp (h ▸ hxq) : p < q)
 
-open Module in
+open _root_.Module in
 /-- (F) `depth(M)` is finite for a finite module `M` over a Noetherian local ring
 (`depth M ≤ supportDim M < ⊤`). Needed to extract a natural-number bound for the
 induction in `depthSup_le_coheight_of_depthSup_le`. -/
@@ -678,7 +679,7 @@ theorem depth_ne_top {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing 
     rw [← hN]; exact le_trans hle1 hle2
   exact_mod_cast hle3
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- (Induction core of Stacks 0AUJ.) For every natural bound `n`, any finite module
 `M` with `depth(M) ≤ n` and any `p ∈ Ass(M)` satisfies `depth(M) ≤ coheight p`.
 Proved by induction on `n` using (A) depth-drop, (B) existence of a regular element,
@@ -746,7 +747,7 @@ theorem depthSup_le_coheight_of_depthSup_le {R : Type*} [CommRing R] [IsLocalRin
           by gcongr
         _ ≤ _ := hcoh'
 
-open Module in
+open _root_.Module in
 /-- (Stacks 0AUJ.) For a finite module `M` over a Noetherian local ring and
 `p ∈ Ass(M)`, `depth(M) ≤ dim(R/p) = coheight p`. Reduces to
 `depthSup_le_coheight_of_depthSup_le` by
@@ -769,7 +770,7 @@ private theorem depthSup_eq_supportDim_of_isCohenMacaulayModule {R : Type*} [Com
   unfold IsCohenMacaulayModule at hCM
   rw [Module.supportDim]; exact hCM
 
-open Module in
+open _root_.Module in
 /-- (Stacks 0AUJ + Cohen–Macaulay equidimensionality.) For a Cohen–Macaulay finite module `M` over
 a Noetherian local ring, every associated prime `p ∈ Ass(M)` has `supportDim M ≤ coheight p` (in
 fact equality holds, giving equidimensionality). This is the substantive input to conjunct (a) of
@@ -789,7 +790,7 @@ theorem supportDim_le_coheight_of_isCohenMacaulayModule {R : Type*} [CommRing R]
 -- LinearEquiv transport of depth/supportDim/regularity, and quotient algebra.
 -- ===========================================================================
 
-open Module in
+open _root_.Module in
 /-- Abstract form of the conjunct-(a) avoidance argument: if `Q` is Cohen–Macaulay and
 `krullDim(Supp Q ∩ V(g)) < supportDim Q`, then `g` is `Q`-regular. (Specialization-closed
 sets + equidimensionality `supportDim_le_coheight_of_isCohenMacaulayModule`.) -/
@@ -833,7 +834,7 @@ theorem isSMulRegular_of_supportDim_inter_lt {R : Type*} [CommRing R] [IsLocalRi
   have hL2P := supportDim_le_coheight_of_isCohenMacaulayModule hQCM p hp
   exact absurd (lt_of_le_of_lt (le_trans hL2P hcoh) hlt) (lt_irrefl _)
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- The quotient `M ⧸ I•⊤` is functorial in `M` along a linear equivalence. -/
 noncomputable def quotEquivOfEquiv {R : Type*} [CommRing R] {M M' : Type*} [AddCommGroup M]
     [Module R M] [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') (I : Ideal R) :
@@ -841,12 +842,12 @@ noncomputable def quotEquivOfEquiv {R : Type*} [CommRing R] {M M' : Type*} [AddC
   apply Submodule.Quotient.equiv (I • ⊤) (I • ⊤) e
   rw [Submodule.map_smul'', Submodule.map_top, LinearEquiv.range]
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- Regularity of a sequence transports along a linear equivalence. -/
 theorem isRegular_of_linearEquiv {R : Type*} [CommRing R] {M M' : Type*} [AddCommGroup M]
     [Module R M] [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') (rs : List R)
-    (h : IsRegular M rs) : IsRegular M' rs := by
-  rw [isRegular_iff] at h ⊢
+    (h : RingTheory.Sequence.IsRegular M rs) : RingTheory.Sequence.IsRegular M' rs := by
+  rw [RingTheory.Sequence.isRegular_iff] at h ⊢
   obtain ⟨hw, hprop⟩ := h
   refine ⟨⟨fun i hi => ?_⟩, ?_⟩
   · exact
@@ -861,7 +862,7 @@ theorem isRegular_of_linearEquiv {R : Type*} [CommRing R] {M M' : Type*} [AddCom
       hntM' ((quotEquivOfEquiv e (Ideal.ofList rs)).symm.toEquiv.nontrivial)
     rw [Submodule.Quotient.nontrivial_iff] at this; push Not at this; exact this.symm
 
-open Module in
+open _root_.Module in
 /-- Depth is invariant under a linear equivalence. -/
 theorem depth_eq_of_linearEquiv {R : Type*} [CommRing R] {M M' : Type*} [AddCommGroup M]
     [Module R M] [AddCommGroup M'] [Module R M'] (I : Ideal R) (e : M ≃ₗ[R] M') :
@@ -874,7 +875,7 @@ theorem depth_eq_of_linearEquiv {R : Type*} [CommRing R] {M M' : Type*} [AddComm
   · rintro ⟨rs, hlen, hmem, hreg⟩; exact ⟨rs, hlen, hmem, isRegular_of_linearEquiv e rs hreg⟩
   · rintro ⟨rs, hlen, hmem, hreg⟩; exact ⟨rs, hlen, hmem, isRegular_of_linearEquiv e.symm rs hreg⟩
 
-open Module in
+open _root_.Module in
 /-- Support dimension is invariant under a linear equivalence. -/
 theorem supportDim_eq_of_linearEquiv {R : Type*} [CommRing R] {M M' : Type*} [AddCommGroup M]
     [Module R M] [AddCommGroup M'] [Module R M'] [Module.Finite R M] [Module.Finite R M']
@@ -882,7 +883,7 @@ theorem supportDim_eq_of_linearEquiv {R : Type*} [CommRing R] {M M' : Type*} [Ad
   unfold Module.supportDim
   rw [Module.support_eq_zeroLocus, Module.support_eq_zeroLocus, e.annihilator_eq]
 
-open Module in
+open _root_.Module in
 /-- Cohen–Macaulayness transports along a linear equivalence. -/
 theorem isCohenMacaulay_of_linearEquiv {R : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] {M M' : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
@@ -891,10 +892,10 @@ theorem isCohenMacaulay_of_linearEquiv {R : Type*} [CommRing R] [IsLocalRing R]
   unfold IsCohenMacaulayModule at h ⊢
   rw [show Order.krullDim ↑(Module.support R M') = Module.supportDim R M' from rfl, ←
     supportDim_eq_of_linearEquiv e,
-    ← _root_.depth_eq_of_linearEquiv (IsLocalRing.maximalIdeal R) e]
+    ← Stacks.depth_eq_of_linearEquiv (IsLocalRing.maximalIdeal R) e]
   exact h
 
-open Module RingTheory.Sequence in
+open _root_.Module RingTheory.Sequence in
 /-- (Stacks 00N4 inductive step.) The quotient of a Cohen–Macaulay module by a single
 `M`-regular element `x ∈ m` is Cohen–Macaulay: depth and support dimension both drop by one. -/
 @[ega "0 16.4.10" "(i), special case", ega "0 16.5.5", ega "0 16.5.6" "special case"]
@@ -904,7 +905,7 @@ theorem isCohenMacaulay_quotSMulTop_of_isSMulRegular {R : Type*} [CommRing R] [I
     (hreg : IsSMulRegular M x) : IsCohenMacaulayModule R (QuotSMulTop x M) := by
   have heqM := depthSup_eq_supportDim_of_isCohenMacaulayModule hCM
   have hNTQ : Nontrivial (QuotSMulTop x M) := nontrivial_quotSMulTop_of_mem_maximalIdeal M hx
-  have hreg1 : IsRegular M [x] := isRegular_singleton x hx hreg
+  have hreg1 : RingTheory.Sequence.IsRegular M [x] := isRegular_singleton x hx hreg
   have hsdQ : Module.supportDim R (QuotSMulTop x M) + 1 = Module.supportDim R M := by
     have hsd := Module.supportDim_add_length_eq_supportDim_of_isRegular [x] hreg1
     simp only [List.length_singleton, Nat.cast_one] at hsd
@@ -934,3 +935,4 @@ theorem isCohenMacaulay_quotSMulTop_of_isSMulRegular {R : Type*} [CommRing R] [I
   rw [heqM, ← hsdQ] at hdropW
   exact ENat.WithBot.add_natCast_cancel (c := 1).mp hdropW
 end
+end Stacks

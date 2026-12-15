@@ -32,6 +32,7 @@ The curvature of a completed connection `∇ : M → M ⊗̂_D Ω¹` is the comp
 * [Stacks Project, Lemma 60.17.5, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,8 +42,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -84,11 +85,11 @@ public theorem rawDifferential_one_smul_add_wedgeFlip (c : D) (y : M ⊗[D] Om 1
 public theorem differential_one_smul_add_wedgeFlip (c : D) (y : CompletedTensor p D (Om 1) M) :
     differential p D Om wedge deRham M nabla hleib 1 (c • y) =
       c • differential p D Om wedge deRham M nabla hleib 1 y +
-        AdicCompletion.map (pAdicIdeal (A := D) p)
+        AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
           (LinearMap.lTensor M ((wedge 1).flip (dmap c))) y := by
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨y0, hy0⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om 1)) (y.val n)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om 1)) (y.val n)
   have hval : (c • y).val n = Submodule.Quotient.mk (c • y0) := by
     rw [AdicCompletion.val_smul_apply, ← hy0, Submodule.Quotient.mk_smul]
   rw [differential_val, hval, levelDifferential_mk, rawDifferential_one_smul_add_wedgeFlip,
@@ -106,7 +107,7 @@ public theorem differential_one_nabla_smul
     differential p D Om wedge deRham M nabla hleib 1 (nabla (c • x)) =
       c • differential p D Om wedge deRham M nabla hleib 1 (nabla x) := by
   have key : ∀ z : CompletedTensor p D (Om 1) M,
-      AdicCompletion.map (pAdicIdeal (A := D) p)
+      AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
           (LinearMap.lTensor M ((wedge 1).flip (dmap c))) z +
         wedgeMap p D Om wedge M 1 (dmap c) z = 0 := by
     intro z
@@ -114,11 +115,11 @@ public theorem differential_one_nabla_smul
       LinearMap.ext fun η ↦ by
         rw [LinearMap.add_apply, LinearMap.flip_apply, LinearMap.zero_apply]
         exact hanti η (dmap c)
-    change AdicCompletion.map (pAdicIdeal (A := D) p)
+    change AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
           (LinearMap.lTensor M ((wedge 1).flip (dmap c))) z +
-        AdicCompletion.map (pAdicIdeal (A := D) p) (LinearMap.lTensor M (wedge 1 (dmap c))) z =
+        AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p) (LinearMap.lTensor M (wedge 1 (dmap c))) z =
       0
-    rw [← LinearMap.add_apply, ← _root_.map_add (AdicCompletion.map (pAdicIdeal (A := D) p)),
+    rw [← LinearMap.add_apply, ← _root_.map_add (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)),
       ← LinearMap.lTensor_add, hsum, LinearMap.lTensor_zero, _root_.map_zero,
       LinearMap.zero_apply]
   rw [nabla.leibniz c x, map_add, differential_one_smul_add_wedgeFlip, differential_of_tmul,
@@ -166,7 +167,7 @@ public theorem isCurvatureZero_baseChange
   have hlin := differential_one_nabla_smul p D' Om' wedge' deRham'
     (CompletedConnection.baseChangeCarrier p D D' M) nabla' hleib' hanti' hdd'
   have h := CompletedConnection.baseChangeCarrier_ext p D D' M (RingHom.id D')
-    (inferInstance : IsHausdorff (pAdicIdeal (A := D') p)
+    (inferInstance : IsHausdorff (DividedPowers.pAdicIdeal (A := D') p)
       (CompletedTensor p D' (Om' (1 + 1)) (CompletedConnection.baseChangeCarrier p D D' M)))
     (ψ := (differential p D' Om' wedge' deRham' (CompletedConnection.baseChangeCarrier p D D' M)
       nabla' hleib' 1).comp (nablaHom p D' Om' _ nabla'))
@@ -192,7 +193,7 @@ variable (p : ℕ) (D : Type u) [CommRing D] (Om : ℕ → Type v) [∀ i, AddCo
   (nablaN : CompletedConnection p D (Om 1) dmap N)
   (hleib : IsGradedLeibniz D Om wedge deRham dmap)
   (hnabla : ∀ m : M, nablaN (e m) =
-    AdicCompletion.map (pAdicIdeal (A := D) p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Om 1))) (nablaM m))
 
 include hnabla in
@@ -260,10 +261,10 @@ public theorem completedDividedPowerWedgeOnRing_one_add_swap
       completedDividedPowerWedgeOnRing p A hJ 1 ζ η = 0 := by
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨w, hw⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := B) p ^ n • ⊤ :
+    (DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ :
       Submodule B (dividedPowerDifferentialForms (A := A) hJ 1)) (η.val n)
   obtain ⟨e, he⟩ := Submodule.Quotient.mk_surjective
-    (pAdicIdeal (A := B) p ^ n • ⊤ :
+    (DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ :
       Submodule B (dividedPowerDifferentialForms (A := A) hJ 1)) (ζ.val n)
   rw [AdicCompletion.val_add_apply, completedDividedPowerWedgeOnRing_apply,
     completedDividedPowerWedgeOnRing_apply,
@@ -285,3 +286,4 @@ end DividedPower
 end Crystalline
 
 end
+end Stacks

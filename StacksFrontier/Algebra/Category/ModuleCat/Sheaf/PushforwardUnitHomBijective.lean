@@ -53,13 +53,15 @@ canonical generator to the canonical generator. Such a morphism,
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v₁ v₂ u₁ u₂ u t
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -75,11 +77,12 @@ noncomputable def restrictEquivOfIsIso (M : PresheafOfModules.{w} R) {X Y : Cᵒ
 
 /-- `PresheafOfModules.restrictEquivOfIsIso` is the restriction map, by definition. -/
 lemma restrictEquivOfIsIso_apply (M : PresheafOfModules.{w} R) {X Y : Cᵒᵖ} (f : X ⟶ Y)
-    [IsIso f] (x : M.obj X) : M.restrictEquivOfIsIso f x = M.map f x := rfl
+    [IsIso f] (x : M.obj X) : (Stacks.PresheafOfModules.restrictEquivOfIsIso M f x) = M.map f x := rfl
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section
 
@@ -89,9 +92,9 @@ variable {D : Type u₂} [Category.{v₂} D] {K : GrothendieckTopology D} {R : S
 free module of rank one restricts to the image of the generator.** -/
 lemma restrictEquivOfIsIso_uliftUnitHomEquiv {Z : D} (hZ : IsTerminal Z)
     (M : SheafOfModules.{max t u} R)
-    (f : uliftForPresentation.{u₂, v₂, u, u, t} (unit R) ⟶ M) {Y : Dᵒᵖ} (α : op Z ⟶ Y)
+    (f : uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R) ⟶ M) {Y : Dᵒᵖ} (α : op Z ⟶ Y)
     [IsIso α] :
-    M.val.restrictEquivOfIsIso α (uliftUnitHomEquiv.{u₂, v₂, u, t} hZ M f) =
+    (Stacks.PresheafOfModules.restrictEquivOfIsIso M.val α (Root.SheafOfModules.uliftUnitHomEquiv.{u₂, v₂, u, t} hZ M f)) =
       f.val.app Y (uliftUnitGen.{u₂, v₂, u, t} R Y) := by
   have h := PresheafOfModules.naturality_apply f.val α (uliftUnitGen.{u₂, v₂, u, t} R (op Z))
   rw [uliftForPresentation_unit_val_map_uliftUnitGen.{u₂, v₂, u, t} α] at h
@@ -109,32 +112,32 @@ pushforward of the universe lift of the free module of rank one on `D`**, the mo
 (`SheafOfModules.fromUliftUnit`) prescribed by the generator of the lift over `F.obj Z`, which is a
 section of the pushforward over the terminal object `Z`. -/
 noncomputable def uliftUnitPushforward {Z : C} (hZ : IsTerminal Z) :
-    uliftForPresentation.{u₁, v₁, u, u, t} (unit S) ⟶
-      (pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (unit R)) :=
+    uliftForPresentation.{u₁, v₁, u, u, t} (_root_.SheafOfModules.unit S) ⟶
+      (_root_.SheafOfModules.pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R)) :=
   fromUliftUnit.{u₁, v₁, u, t} hZ (uliftUnitGen.{u₂, v₂, u, t} R (op (F.obj Z)))
 
 /-- `SheafOfModules.uliftUnitPushforward` carries the canonical generator to the canonical
 generator. -/
 lemma uliftUnitHomEquiv_uliftUnitPushforward {Z : C} (hZ : IsTerminal Z) :
-    uliftUnitHomEquiv.{u₁, v₁, u, t} hZ
-        ((pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (unit R)))
+    Root.SheafOfModules.uliftUnitHomEquiv.{u₁, v₁, u, t} hZ
+        ((_root_.SheafOfModules.pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R)))
         (uliftUnitPushforward.{v₁, v₂, u₁, u₂, u, t} φ hZ) =
       uliftUnitGen.{u₂, v₂, u, t} R (op (F.obj Z)) :=
-  (uliftUnitHomEquiv.{u₁, v₁, u, t} hZ _).apply_symm_apply _
+  (Root.SheafOfModules.uliftUnitHomEquiv.{u₁, v₁, u, t} hZ _).apply_symm_apply _
 
 /-- **Composing with a generator-preserving `g` and pushing forward is, on sections over the
 terminal objects, restriction along a morphism `F.obj Z_C ⟶ Z_D`.** -/
 lemma uliftUnitHomEquiv_comp_pushforward_map {Z_C : C} (hZC : IsTerminal Z_C)
     {Z_D : D} (hZD : IsTerminal Z_D) (M : SheafOfModules.{max t u} R)
-    (g : uliftForPresentation.{u₁, v₁, u, u, t} (unit S) ⟶
-      (pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (unit R)))
+    (g : uliftForPresentation.{u₁, v₁, u, u, t} (_root_.SheafOfModules.unit S) ⟶
+      (_root_.SheafOfModules.pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R)))
     (hg : g.val.app (op Z_C) (uliftUnitGen.{u₁, v₁, u, t} S (op Z_C)) =
       uliftUnitGen.{u₂, v₂, u, t} R (op (F.obj Z_C)))
     (α : op Z_D ⟶ op (F.obj Z_C)) [IsIso α]
-    (f : uliftForPresentation.{u₂, v₂, u, u, t} (unit R) ⟶ M) :
-    uliftUnitHomEquiv.{u₁, v₁, u, t} hZC ((pushforward.{max t u} φ).obj M)
-        (g ≫ (pushforward.{max t u} φ).map f) =
-      M.val.restrictEquivOfIsIso α (uliftUnitHomEquiv.{u₂, v₂, u, t} hZD M f) := by
+    (f : uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R) ⟶ M) :
+    Root.SheafOfModules.uliftUnitHomEquiv.{u₁, v₁, u, t} hZC ((_root_.SheafOfModules.pushforward.{max t u} φ).obj M)
+        (g ≫ (_root_.SheafOfModules.pushforward.{max t u} φ).map f) =
+      (Stacks.PresheafOfModules.restrictEquivOfIsIso M.val α (Root.SheafOfModules.uliftUnitHomEquiv.{u₂, v₂, u, t} hZD M f)) := by
   rw [restrictEquivOfIsIso_uliftUnitHomEquiv.{v₂, u₂, u, t} hZD M f α]
   exact congrArg (fun x => f.val.app (op (F.obj Z_C)) x) hg
 
@@ -144,11 +147,11 @@ a terminal object — over `Z_D` on the left, over `F.obj Z_C` on the right, the
 changing the sections — and the two are identified by restriction along `F.obj Z_C ≅ Z_D`. -/
 noncomputable def pushforwardUliftUnitHomEquiv {Z_C : C} (hZC : IsTerminal Z_C)
     {Z_D : D} (hZD : IsTerminal Z_D) (e : F.obj Z_C ≅ Z_D) (M : SheafOfModules.{max t u} R) :
-    (uliftForPresentation.{u₂, v₂, u, u, t} (unit R) ⟶ M) ≃
-      (uliftForPresentation.{u₁, v₁, u, u, t} (unit S) ⟶ (pushforward.{max t u} φ).obj M) :=
-  (uliftUnitHomEquiv.{u₂, v₂, u, t} hZD M).trans
-    ((M.val.restrictEquivOfIsIso e.hom.op).trans
-      (uliftUnitHomEquiv.{u₁, v₁, u, t} hZC ((pushforward.{max t u} φ).obj M)).symm)
+    (uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R) ⟶ M) ≃
+      (uliftForPresentation.{u₁, v₁, u, u, t} (_root_.SheafOfModules.unit S) ⟶ (_root_.SheafOfModules.pushforward.{max t u} φ).obj M) :=
+  (Root.SheafOfModules.uliftUnitHomEquiv.{u₂, v₂, u, t} hZD M).trans
+    (((Stacks.PresheafOfModules.restrictEquivOfIsIso M.val e.hom.op)).trans
+      (Root.SheafOfModules.uliftUnitHomEquiv.{u₁, v₁, u, t} hZC ((_root_.SheafOfModules.pushforward.{max t u} φ).obj M)).symm)
 
 /-- **Pushing forward is bijective on morphisms out of the universe-lifted unit.**  Let
 `F : C ⥤ D` be continuous, `φ : S ⟶ (F.sheafPushforwardContinuous RingCat J K).obj R`, let `Z_C`
@@ -162,17 +165,17 @@ is a **bijection** from `uliftForPresentation (unit R) ⟶ M` onto
 `uliftForPresentation (unit S) ⟶ (pushforward φ).obj M`, for every sheaf of `R`-modules `M`. -/
 theorem bijective_comp_pushforward_map {Z_C : C} (hZC : IsTerminal Z_C)
     {Z_D : D} (hZD : IsTerminal Z_D) (e : F.obj Z_C ≅ Z_D) (M : SheafOfModules.{max t u} R)
-    (g : uliftForPresentation.{u₁, v₁, u, u, t} (unit S) ⟶
-      (pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (unit R)))
+    (g : uliftForPresentation.{u₁, v₁, u, u, t} (_root_.SheafOfModules.unit S) ⟶
+      (_root_.SheafOfModules.pushforward.{max t u} φ).obj (uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R)))
     (hg : g.val.app (op Z_C) (uliftUnitGen.{u₁, v₁, u, t} S (op Z_C)) =
       uliftUnitGen.{u₂, v₂, u, t} R (op (F.obj Z_C))) :
-    Function.Bijective (fun f : uliftForPresentation.{u₂, v₂, u, u, t} (unit R) ⟶ M =>
-      g ≫ (pushforward.{max t u} φ).map f) := by
-  have key : (fun f : uliftForPresentation.{u₂, v₂, u, u, t} (unit R) ⟶ M =>
-      g ≫ (pushforward.{max t u} φ).map f) =
+    Function.Bijective (fun f : uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R) ⟶ M =>
+      g ≫ (_root_.SheafOfModules.pushforward.{max t u} φ).map f) := by
+  have key : (fun f : uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R) ⟶ M =>
+      g ≫ (_root_.SheafOfModules.pushforward.{max t u} φ).map f) =
       pushforwardUliftUnitHomEquiv.{v₁, v₂, u₁, u₂, u, t} φ hZC hZD e M := by
     funext f
-    refine (uliftUnitHomEquiv.{u₁, v₁, u, t} hZC ((pushforward.{max t u} φ).obj M)).injective ?_
+    refine (Root.SheafOfModules.uliftUnitHomEquiv.{u₁, v₁, u, t} hZC ((_root_.SheafOfModules.pushforward.{max t u} φ).obj M)).injective ?_
     rw [uliftUnitHomEquiv_comp_pushforward_map.{v₁, v₂, u₁, u₂, u, t} φ hZC hZD M g hg e.hom.op f]
     exact (Equiv.apply_symm_apply _ _).symm
   rw [key]
@@ -183,8 +186,8 @@ universe-lifted unit**, for a continuous functor carrying a terminal object to a
 and *any* morphism of sheaves of rings `φ`. -/
 theorem bijective_uliftUnitPushforward_comp_pushforward_map {Z_C : C} (hZC : IsTerminal Z_C)
     {Z_D : D} (hZD : IsTerminal Z_D) (e : F.obj Z_C ≅ Z_D) (M : SheafOfModules.{max t u} R) :
-    Function.Bijective (fun f : uliftForPresentation.{u₂, v₂, u, u, t} (unit R) ⟶ M =>
-      uliftUnitPushforward.{v₁, v₂, u₁, u₂, u, t} φ hZC ≫ (pushforward.{max t u} φ).map f) :=
+    Function.Bijective (fun f : uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R) ⟶ M =>
+      uliftUnitPushforward.{v₁, v₂, u₁, u₂, u, t} φ hZC ≫ (_root_.SheafOfModules.pushforward.{max t u} φ).map f) :=
   bijective_comp_pushforward_map.{v₁, v₂, u₁, u₂, u, t} φ hZC hZD e M _
     (uliftUnitHomEquiv_uliftUnitPushforward.{v₁, v₂, u₁, u₂, u, t} φ hZC)
 
@@ -192,13 +195,14 @@ theorem bijective_uliftUnitPushforward_comp_pushforward_map {Z_C : C} (hZC : IsT
 of a unique morphism out of the universe-lifted unit of `D`.** -/
 theorem existsUnique_uliftUnitPushforward_comp_pushforward_map {Z_C : C} (hZC : IsTerminal Z_C)
     {Z_D : D} (hZD : IsTerminal Z_D) (e : F.obj Z_C ≅ Z_D) (M : SheafOfModules.{max t u} R)
-    (h : uliftForPresentation.{u₁, v₁, u, u, t} (unit S) ⟶ (pushforward.{max t u} φ).obj M) :
-    ∃! f : uliftForPresentation.{u₂, v₂, u, u, t} (unit R) ⟶ M,
+    (h : uliftForPresentation.{u₁, v₁, u, u, t} (_root_.SheafOfModules.unit S) ⟶ (_root_.SheafOfModules.pushforward.{max t u} φ).obj M) :
+    ∃! f : uliftForPresentation.{u₂, v₂, u, u, t} (_root_.SheafOfModules.unit R) ⟶ M,
       uliftUnitPushforward.{v₁, v₂, u₁, u₂, u, t} φ hZC ≫
-        (pushforward.{max t u} φ).map f = h :=
+        (_root_.SheafOfModules.pushforward.{max t u} φ).map f = h :=
   (bijective_uliftUnitPushforward_comp_pushforward_map.{v₁, v₂, u₁, u₂, u, t}
     φ hZC hZD e M).existsUnique h
 
 end SheafOfModules
 
 end
+end Stacks

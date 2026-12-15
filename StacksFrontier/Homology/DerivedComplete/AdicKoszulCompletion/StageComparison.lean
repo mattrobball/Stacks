@@ -15,9 +15,10 @@ factors. Consequently the coefficient-to-tensor stage comparisons are natural, a
 compatible with the augmentations and with the transition maps of the towers.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -35,7 +36,7 @@ private theorem kFlat_common_cover
     [Epi resolution] [QuasiIso resolution] :
     ∃ (refinement : CochainComplex (ModuleCat.{u} ring) ℤ)
       (left : refinement ⟶ source) (right : refinement ⟶ cover),
-      refinement.KFlat ∧ QuasiIso left ∧ left ≫ morphism = right ≫ resolution := by
+      (Stacks.CochainComplex.KFlat refinement) ∧ QuasiIso left ∧ left ≫ morphism = right ≫ resolution := by
   have := Stacks.KernelQuasiIso.pullback_fst_quasiIso_of_epi morphism resolution
   obtain ⟨refinement, refinementMap, flat, _, quasiIso, _⟩ :=
     CochainComplex.KFlat.exists_kFlat_resolution (pullback morphism resolution)
@@ -57,7 +58,7 @@ private abbrev derivedTensorFunctor
 
 private theorem tensor_quasiIso
     {ring : Type u} [CommRing ring]
-    (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (factorFlat : factor.KFlat)
+    (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (factorFlat : (Stacks.CochainComplex.KFlat factor))
     {source target : CochainComplex (ModuleCat.{u} ring) ℤ}
     (morphism : source ⟶ target) [QuasiIso morphism] : QuasiIso (morphism ⊗ₘ 𝟙 factor) := by
   have transported := CochainComplex.KFlat.kFlat_tright_preserves_quasiIso factor factorFlat
@@ -70,7 +71,7 @@ private theorem tensor_quasiIso
 
 private theorem ordinaryTensorFunctor_map_isIso
     {ring : Type u} [CommRing ring]
-    (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (factorFlat : factor.KFlat)
+    (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (factorFlat : (Stacks.CochainComplex.KFlat factor))
     {source target : CochainComplex (ModuleCat.{u} ring) ℤ}
     (morphism : source ⟶ target) [QuasiIso morphism] :
     IsIso ((ordinaryTensorFunctor factor).map morphism) := by
@@ -82,7 +83,7 @@ private theorem comparison_inverse_naturality
       ring)
     {source target : CochainComplex (ModuleCat.{u} ring) ℤ}
     (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (morphism : source ⟶ target)
-    (sourceFlat : source.KFlat) (targetFlat : target.KFlat) (factorFlat : factor.KFlat) :
+    (sourceFlat : (Stacks.CochainComplex.KFlat source)) (targetFlat : (Stacks.CochainComplex.KFlat target)) (factorFlat : (Stacks.CochainComplex.KFlat factor)) :
     (ordinaryTensorFunctor factor).map morphism ≫
         (tensor.comparison target factor targetFlat factorFlat).inv =
       (tensor.comparison source factor sourceFlat factorFlat).inv ≫
@@ -109,7 +110,7 @@ private theorem tensorComparisonIso_naturality_from_kFlat
       ring)
     {source target : CochainComplex (ModuleCat.{u} ring) ℤ}
     (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (morphism : source ⟶ target)
-    (sourceFlat : source.KFlat) (factorFlat : factor.KFlat) :
+    (sourceFlat : (Stacks.CochainComplex.KFlat source)) (factorFlat : (Stacks.CochainComplex.KFlat factor)) :
     (ordinaryTensorFunctor factor).map morphism ≫
         (KoszulCompletion.tensorComparisonIso tensor target factor factorFlat).hom =
       (tensor.comparison source factor sourceFlat factorFlat).inv ≫
@@ -117,7 +118,7 @@ private theorem tensorComparisonIso_naturality_from_kFlat
   let witness := CochainComplex.KFlat.exists_kFlat_resolution target
   let chosen := witness.choose
   let resolution : chosen ⟶ target := witness.choose_spec.choose
-  have chosenFlat : chosen.KFlat := witness.choose_spec.choose_spec.1
+  have chosenFlat : (Stacks.CochainComplex.KFlat chosen) := witness.choose_spec.choose_spec.1
   let : QuasiIso resolution := witness.choose_spec.choose_spec.2.2.1
   let : Epi resolution := HomologicalComplex.epi_of_epi_f resolution fun degree =>
     (ModuleCat.epi_iff_surjective _).2 (witness.choose_spec.choose_spec.2.2.2 degree)
@@ -164,7 +165,7 @@ private theorem tensorComparisonIso_naturality
       ring)
     {source target : CochainComplex (ModuleCat.{u} ring) ℤ}
     (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (morphism : source ⟶ target)
-    (factorFlat : factor.KFlat) :
+    (factorFlat : (Stacks.CochainComplex.KFlat factor)) :
     (ordinaryTensorFunctor factor).map morphism ≫
         (KoszulCompletion.tensorComparisonIso tensor target factor factorFlat).hom =
       (KoszulCompletion.tensorComparisonIso tensor source factor factorFlat).hom ≫
@@ -201,7 +202,7 @@ private theorem tensorComparisonIso_naturality
 private def tensorComparisonNatIso
     {ring : Type u} [CommRing ring] (tensor : CochainComplex.DerivedTensor.DerivedTensorProduct
       ring)
-    (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (factorFlat : factor.KFlat) :
+    (factor : CochainComplex (ModuleCat.{u} ring) ℤ) (factorFlat : (Stacks.CochainComplex.KFlat factor)) :
     ordinaryTensorFunctor factor ≅ derivedTensorFunctor tensor factor :=
   NatIso.ofComponents
     (fun complex => KoszulCompletion.tensorComparisonIso tensor complex factor factorFlat)
@@ -212,8 +213,8 @@ private theorem comparison_inverse_right_naturality
       ring)
     (coefficient : CochainComplex (ModuleCat.{u} ring) ℤ)
     {source target : CochainComplex (ModuleCat.{u} ring) ℤ}
-    (morphism : source ⟶ target) (coefficientFlat : coefficient.KFlat)
-    (sourceFlat : source.KFlat) (targetFlat : target.KFlat) :
+    (morphism : source ⟶ target) (coefficientFlat : (Stacks.CochainComplex.KFlat coefficient))
+    (sourceFlat : (Stacks.CochainComplex.KFlat source)) (targetFlat : (Stacks.CochainComplex.KFlat target)) :
     DerivedCategory.Q.map (𝟙 coefficient ⊗ₘ morphism) ≫
         (tensor.comparison coefficient target coefficientFlat targetFlat).inv =
       (tensor.comparison coefficient source coefficientFlat sourceFlat).inv ≫
@@ -237,7 +238,7 @@ private theorem tensorComparisonIso_right_naturality
       ring)
     (coefficient : CochainComplex (ModuleCat.{u} ring) ℤ)
     {source target : CochainComplex (ModuleCat.{u} ring) ℤ}
-    (morphism : source ⟶ target) (sourceFlat : source.KFlat) (targetFlat : target.KFlat) :
+    (morphism : source ⟶ target) (sourceFlat : (Stacks.CochainComplex.KFlat source)) (targetFlat : (Stacks.CochainComplex.KFlat target)) :
     DerivedCategory.Q.map (𝟙 coefficient ⊗ₘ morphism) ≫
         (KoszulCompletion.tensorComparisonIso tensor coefficient target targetFlat).hom =
       (KoszulCompletion.tensorComparisonIso tensor coefficient source sourceFlat).hom ≫
@@ -297,7 +298,7 @@ private theorem tensorComparisonIso_rightUnitor_arbitrary
     {ring : Type u} [CommRing ring] (tensor : CochainComplex.DerivedTensor.DerivedTensorProduct
       ring)
     (coefficient : CochainComplex (ModuleCat.{u} ring) ℤ)
-    (unitFlat : (𝟙_ (CochainComplex (ModuleCat.{u} ring) ℤ)).KFlat) :
+    (unitFlat : (Stacks.CochainComplex.KFlat (𝟙_ (CochainComplex (ModuleCat.{u} ring) ℤ)))) :
     (KoszulCompletion.tensorComparisonIso tensor coefficient (𝟙_ _) unitFlat).inv ≫
         DerivedCategory.Q.map (ρ_ coefficient).hom =
       tensor.rightUnitor.hom.app (DerivedCategory.Q.obj coefficient) := by
@@ -318,7 +319,7 @@ private theorem tensorComparisonIso_rightUnitor_arbitrary
   exact (tensor.rightUnitor.hom.naturality (DerivedCategory.Q.map projection)).symm
 
 private theorem tensorUnit_kFlat {ring : Type u} [CommRing ring] :
-    (𝟙_ (CochainComplex (ModuleCat.{u} ring) ℤ)).KFlat := by
+    (Stacks.CochainComplex.KFlat (𝟙_ (CochainComplex (ModuleCat.{u} ring) ℤ))) := by
   let complex := (HomologicalComplex.single (ModuleCat.{u} ring) (ComplexShape.up ℤ) 0).obj
     (ModuleCat.of ring ring)
   let (degree : ℤ) : Projective (complex.X degree) := by
@@ -331,7 +332,7 @@ private theorem tensorComparisonIso_unit_map
     {ring : Type u} [CommRing ring] (tensor : CochainComplex.DerivedTensor.DerivedTensorProduct
       ring)
     (coefficient factor : CochainComplex (ModuleCat.{u} ring) ℤ)
-    (morphism : 𝟙_ _ ⟶ factor) (factorFlat : factor.KFlat) :
+    (morphism : 𝟙_ _ ⟶ factor) (factorFlat : (Stacks.CochainComplex.KFlat factor)) :
     DerivedCategory.Q.map ((ρ_ coefficient).inv ≫ (coefficient ◁ morphism)) ≫
         (KoszulCompletion.tensorComparisonIso tensor coefficient factor factorFlat).hom =
       tensor.rightUnitor.inv.app (DerivedCategory.Q.obj coefficient) ≫
@@ -356,7 +357,7 @@ open scoped ExteriorAlgebra
 
 private theorem standardKoszulStage_flat
     {ring : Type u} [CommRing ring] {rank : ℕ} (family : Fin rank → ring) (power : ℕ) :
-    (standardKoszulStage family none power).KFlat := by
+    Stacks.CochainComplex.KFlat.{u, u} (standardKoszulStage family none power) := by
   let complex := Koszul.seqComplex (fun index => family index ^ (power + 1))
   let (degree : ℕ) : Projective (complex.X degree) := by
     change Projective (ModuleCat.of ring (⋀[ring]^degree (Fin rank → ring)))
@@ -612,3 +613,4 @@ theorem coefficientStageComparisonIso_transition
 end KoszulTensorNaturalityAudit
 
 end
+end Stacks

@@ -30,8 +30,8 @@ instance — this map is an isomorphism.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -43,9 +43,9 @@ universe u v w
 namespace Stacks.EtaleCohomology
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
     HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-  [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+  [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
     HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
 
 /-- The canonical map `H^q(Y, f_* F) → H^q(X, F)`: restriction along `f`, followed by the
@@ -60,7 +60,7 @@ def etaleCohomologyDirectImageMap (F : Sheaf X.smallEtaleTopology AddCommGrpCat.
 /-- The defining formula of `etaleCohomologyDirectImageMap`. -/
 theorem etaleCohomologyDirectImageMap_apply
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (q : ℕ)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       Sheaf.H.{w} ((etaleAbelianDirectImage.{u, v} f).obj F) q) :
     etaleCohomologyDirectImageMap.{u, v, w} f F q x =
       (etaleCohomologyRestrictionMap.{u, v, w} f ((etaleAbelianDirectImage.{u, v} f).obj F) q

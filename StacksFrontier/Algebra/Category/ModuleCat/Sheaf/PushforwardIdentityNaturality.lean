@@ -66,7 +66,7 @@ presheaves of modules out of a family of linear maps natural on sections.  The t
 the two objects and the morphism between them are variables, so that the identification of a
 section of a presheaf of modules with a section of its restriction of scalars is performed here
 rather than at every use. -/
-theorem naturality_of_apply (M₁ M₂ : PresheafOfModules.{w'} R) {Z Z' : Cᵒᵖ} (g : Z ⟶ Z')
+theorem _root_.Stacks.PresheafOfModules.naturality_of_apply (M₁ M₂ : PresheafOfModules.{w'} R) {Z Z' : Cᵒᵖ} (g : Z ⟶ Z')
     (app : M₁.obj Z ⟶ M₂.obj Z) (app' : M₁.obj Z' ⟶ M₂.obj Z')
     (h : ∀ m : M₁.obj Z, app' (M₁.map g m) = M₂.map g (app m)) :
     M₁.map g ≫ (ModuleCat.restrictScalars (R.map g).hom).map app' = app ≫ M₂.map g :=

@@ -48,9 +48,11 @@ Exactness in degree zero is independent of it: it comes from `s₀` generating t
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -157,3 +159,4 @@ public theorem exists_finite_tateResolution_of_spanning (φ : MvPolynomial σ R 
 end DividedPowers.TateResolution
 
 end
+end Stacks

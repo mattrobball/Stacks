@@ -110,7 +110,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `ε_*` commutes with restriction to a slice -/
 
@@ -121,27 +121,27 @@ sending an open `W ≤ V` to the object `ε(W)` of the small étale site.
 
 This is `CategoryTheory.Over.post_comp_forget` at the inclusion, recorded as an isomorphism
 because that is what `SheafOfModules.pushforwardCongr₂` consumes. -/
-public def forgetPostIso (V : S.Opens) :
-    Over.forget V ⋙ opensToSmallEtale B S hS ≅
-      Over.post (opensToSmallEtale B S hS) ⋙
-        Over.forget ((opensToSmallEtale B S hS).obj V) :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.forgetPostIso (V : S.Opens) :
+    Over.forget V ⋙ Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS ≅
+      Over.post (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS) ⋙
+        Over.forget ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V) :=
   Iso.refl _
 
 /-- The route "restrict to the slice over `V`, then include the small Zariski site into the small
 étale site" is continuous: it is a composite of continuous functors. -/
-public instance isContinuous_forget_opensToSmallEtale (V : S.Opens) :
-    (Over.forget V ⋙ opensToSmallEtale B S hS).IsContinuous
-      ((Opens.grothendieckTopology ↥S).over V) (topology B S hS) :=
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_forget_opensToSmallEtale (V : S.Opens) :
+    (Over.forget V ⋙ Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).IsContinuous
+      ((Opens.grothendieckTopology ↥S).over V) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) :=
   Functor.isContinuous_comp _ _ _ (Opens.grothendieckTopology ↥S) _
 
 /-- The route "intersect with `V` inside the small étale site, then forget down to the small
 étale site" is continuous: it is a composite of continuous functors. -/
-public instance isContinuous_post_forget (V : S.Opens) :
-    (Over.post (opensToSmallEtale B S hS) ⋙
-        Over.forget ((opensToSmallEtale B S hS).obj V)).IsContinuous
-      ((Opens.grothendieckTopology ↥S).over V) (topology B S hS) :=
-  Functor.isContinuous_comp _ _ _ ((topology B S hS).over
-    ((opensToSmallEtale B S hS).obj V)) _
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isContinuous_post_forget (V : S.Opens) :
+    (Over.post (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS) ⋙
+        Over.forget ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V)).IsContinuous
+      ((Opens.grothendieckTopology ↥S).over V) (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) :=
+  Functor.isContinuous_comp _ _ _ ((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).over
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V)) _
 
 /-- **`ε_*` commutes with restriction to a slice.**  For an open `V` of `S`, restricting an
 `𝒪`-module on the small étale site of `S` to the slice over `ε(V)` and then pushing forward along
@@ -154,15 +154,15 @@ of modules along the two routes round the square; those routes are equal functor
 (`AlgebraicGeometry.SmallEtale.forgetPostIso`) and the two composite comparisons of structure
 sheaves agree, so `SheafOfModules.pushforwardComp` and `SheafOfModules.pushforwardCongr₂`
 identify them. -/
-public def pushforwardOverIso (V : S.Opens) :
-    SheafOfModules.overFunctor.{u} (structureSheaf B S hS)
-          ((opensToSmallEtale B S hS).obj V) ⋙
-        SheafOfModules.pushforward.{u} (sliceStructureMap B S hS V) ≅
-      SheafOfModules.pushforward.{u} (structureMap B S hS) ⋙
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforwardOverIso (V : S.Opens) :
+    SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)
+          ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V) ⋙
+        SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V) ≅
+      SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS) ⋙
         SheafOfModules.overFunctor.{u} S.ringCatSheaf V :=
-  SheafOfModules.pushforwardComp.{u} (sliceStructureMap B S hS V) (𝟙 _) ≪≫
-    SheafOfModules.pushforwardCongr₂.{u} _ (forgetPostIso B S hS V) (by ext : 2; rfl) ≪≫
-    (SheafOfModules.pushforwardComp.{u} (𝟙 _) (structureMap B S hS)).symm
+  SheafOfModules.pushforwardComp.{u} (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V) (𝟙 _) ≪≫
+    SheafOfModules.pushforwardCongr₂.{u} _ (Stacks.AlgebraicGeometry.SmallEtale.forgetPostIso B S hS V) (by ext : 2; rfl) ≪≫
+    (SheafOfModules.pushforwardComp.{u} (𝟙 _) (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).symm
 
 /-! ### The unit of `ε^* ⊣ ε_*` is a monomorphism -/
 
@@ -173,17 +173,17 @@ monomorphism.
 
 This is strictly stronger than the zero-detection assertion of Stacks 08H8 and is deduced from
 it: zero detection plus left exactness is what makes `ε^*` reflect monomorphisms. -/
-public theorem mono_associatedModuleAdjunction_unit
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.mono_associatedModuleAdjunction_unit
     (𝓕 : SheafOfModules.{u} S.ringCatSheaf) :
-    Mono ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).unit.app 𝓕) := by
-  have hrefl : (SheafOfModules.pullback.{u} (structureMap B S hS)).ReflectsMonomorphisms :=
-    reflectsMonomorphisms_associatedModule B S hS
-  have hsplit : IsSplitMono ((SheafOfModules.pullback.{u} (structureMap B S hS)).map
-      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).unit.app 𝓕)) :=
+    Mono ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).unit.app 𝓕) := by
+  have hrefl : (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).ReflectsMonomorphisms :=
+    Stacks.AlgebraicGeometry.SmallEtale.reflectsMonomorphisms_associatedModule B S hS
+  have hsplit : IsSplitMono ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).map
+      ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).unit.app 𝓕)) :=
     IsSplitMono.mk' ⟨(SheafOfModules.pullbackPushforwardAdjunction.{u}
-        (structureMap B S hS)).counit.app _,
+        (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).counit.app _,
       (SheafOfModules.pullbackPushforwardAdjunction.{u}
-        (structureMap B S hS)).left_triangle_components 𝓕⟩
+        (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).left_triangle_components 𝓕⟩
   exact hrefl.reflects _ (IsSplitMono.mono _)
 
 /-! ### Vanishing descends along `ε` on a slice -/
@@ -197,31 +197,31 @@ Restriction to a slice is exact, so it carries the monomorphism
 `𝓕|_V ⟶ (ε_*ε^*𝓕)|_V`; the square
 `AlgebraicGeometry.SmallEtale.pushforwardOverIso` identifies the target with
 `(ε_V)_*((ε^*𝓕)|_{ε(V)})`, which vanishes with its argument because `(ε_V)_*` is additive. -/
-public theorem isZero_over_of_isZero_over_associatedModule (V : S.Opens)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isZero_over_of_isZero_over_associatedModule (V : S.Opens)
     (𝓕 : SheafOfModules.{u} S.ringCatSheaf)
-    (h : IsZero (((SheafOfModules.pullback.{u} (structureMap B S hS)).obj 𝓕).over
-      ((opensToSmallEtale B S hS).obj V))) :
+    (h : IsZero (((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).obj 𝓕).over
+      ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V))) :
     IsZero (𝓕.over V) := by
-  have hpush : IsZero ((SheafOfModules.pushforward.{u} (sliceStructureMap B S hS V)).obj
-      (((SheafOfModules.pullback.{u} (structureMap B S hS)).obj 𝓕).over
-        ((opensToSmallEtale B S hS).obj V))) :=
-    (SheafOfModules.pushforward.{u} (sliceStructureMap B S hS V)).map_isZero h
-  have htgt : IsZero ((((SheafOfModules.pushforward.{u} (structureMap B S hS)).obj
-      ((SheafOfModules.pullback.{u} (structureMap B S hS)).obj 𝓕))).over V) :=
-    hpush.of_iso ((pushforwardOverIso B S hS V).app
-      ((SheafOfModules.pullback.{u} (structureMap B S hS)).obj 𝓕)).symm
-  let := mono_associatedModuleAdjunction_unit B S hS 𝓕
+  have hpush : IsZero ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V)).obj
+      (((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).obj 𝓕).over
+        ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V))) :=
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.sliceStructureMap B S hS V)).map_isZero h
+  have htgt : IsZero ((((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).obj
+      ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).obj 𝓕))).over V) :=
+    hpush.of_iso ((Stacks.AlgebraicGeometry.SmallEtale.pushforwardOverIso B S hS V).app
+      ((SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).obj 𝓕)).symm
+  let := Stacks.AlgebraicGeometry.SmallEtale.mono_associatedModuleAdjunction_unit B S hS 𝓕
   let : PreservesFiniteLimits (SheafOfModules.overFunctor.{u} S.ringCatSheaf V) :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits V
   let : (SheafOfModules.overFunctor.{u} S.ringCatSheaf V).PreservesMonomorphisms :=
     inferInstance
   exact IsZero.of_mono ((SheafOfModules.overFunctor.{u} S.ringCatSheaf V).map
-    ((SheafOfModules.pullbackPushforwardAdjunction.{u} (structureMap B S hS)).unit.app 𝓕)) htgt
+    ((SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureMap B S hS)).unit.app 𝓕)) htgt
 
 section Derived
 
 variable [HasDerivedCategory.{w} (SheafOfModules.{u} S.ringCatSheaf)]
-  [HasDerivedCategory.{w'} (SheafOfModules.{u} (structureSheaf B S hS))]
+  [HasDerivedCategory.{w'} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))]
 
 /-- **Vanishing of a cohomology sheaf descends along `ε^*_D` on a Zariski slice.**  If the
 restriction of `Hⁿ(ε^*_D E)` to the small étale site of an open `V` of `S` vanishes, then so does
@@ -230,18 +230,18 @@ restriction of `Hⁿ(ε^*_D E)` to the small étale site of an open `V` of `S` v
 This is `AlgebraicGeometry.SmallEtale.isZero_over_of_isZero_over_associatedModule` fed with the
 comparison `AlgebraicGeometry.SmallEtale.associatedModuleDerivedHomologyIso`, which turns
 the hypothesis into vanishing of `(ε^*Hⁿ E)|_{ε(V)}`. -/
-public theorem isZero_homology_over_of_isZero_homology_over_associatedModule (V : S.Opens)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isZero_homology_over_of_isZero_homology_over_associatedModule (V : S.Opens)
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf)) (n : ℤ)
     (h : IsZero (((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} (structureSheaf B S hS)) n).obj
-      ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)).over
-        ((opensToSmallEtale B S hS).obj V))) :
+        (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)) n).obj
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)).over
+        ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V))) :
     IsZero (((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} S.ringCatSheaf) n).obj E).over V) := by
-  refine isZero_over_of_isZero_over_associatedModule B S hS V _ ?_
-  exact h.of_iso ((SheafOfModules.overFunctor.{u} (structureSheaf B S hS)
-    ((opensToSmallEtale B S hS).obj V)).mapIso
-      ((associatedModuleDerivedHomologyIso B S hS n).app E).symm)
+  refine Stacks.AlgebraicGeometry.SmallEtale.isZero_over_of_isZero_over_associatedModule B S hS V _ ?_
+  exact h.of_iso ((SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj V)).mapIso
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleDerivedHomologyIso B S hS n).app E).symm)
 
 end Derived
 

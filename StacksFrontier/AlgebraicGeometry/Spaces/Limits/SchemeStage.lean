@@ -81,7 +81,7 @@ namespace Stacks.SchemeStage
 
 /-- The size hypotheses of Stacks 07SF for the opposite of a directed set below the
 cofinality of the site's size cutoff. -/
-private theorem size_op {B : BigFppfSite.{u}} {I : Type u} [Preorder I]
+private theorem size_op {B : AlgebraicGeometry.BigFppfSite.{u}} {I : Type u} [Preorder I]
     (hI : #I < B.cutoff.ord.cof) :
     #(Iᵒᵖ) < B.cutoff.ord.cof ∧ ∀ a b : Iᵒᵖ, #(a ⟶ b) < B.cutoff.ord.cof := by
   refine ⟨?_, fun a b => ?_⟩
@@ -93,7 +93,7 @@ end Stacks.SchemeStage
 
 namespace AlgebraicGeometry.Space.DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})}
 
 /-- **Stacks 0827, on a descent situation.** In the situation of Stacks 084R, with the index set
@@ -104,31 +104,31 @@ of the chosen limit cone.
 This is `AlgebraicGeometry.Space.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq`, which
 is stated on the limit `limit D` chosen by the category, transported to the chosen limit cone
 `D.limitCone` along the comparison isomorphism. -/
-theorem exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq {I : Type u} [Preorder I]
-    [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I) (hI : #I < B.cutoff.ord.cof)
-    (U : Subfunctor D.limitCone.pt) (hU : IsOpenSubspace B S hS U)
-    (hUqc : IsQuasiCompactSpace B S hS U.toFunctor) :
-    ∃ (i : I) (V : Subfunctor (D.system.obj (Opposite.op i))), IsOpenSubspace B S hS V ∧
-      IsQuasiCompactSpace B S hS V.toFunctor ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq {I : Type u} [Preorder I]
+    [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.Space.DescentSituation B S hS hZ I) (hI : #I < B.cutoff.ord.cof)
+    (U : Subfunctor D.limitCone.pt) (hU : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U)
+    (hUqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS U.toFunctor) :
+    ∃ (i : I) (V : Subfunctor (D.system.obj (Opposite.op i))), Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS V ∧
+      Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS V.toFunctor ∧
         V.preimage (D.limitCone.π.app (Opposite.op i)) = U := by
   have : Nonempty I := ⟨D.base⟩
   obtain ⟨hSizeOp, hHomSizeOp⟩ := Stacks.SchemeStage.size_op (B := B) hI
-  have hAffineOp : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom B S hS (D.system.map g) :=
+  have hAffineOp : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS (D.system.map g) :=
     fun g => D.transition_affine g
   let e := D.isLimit.conePointUniqueUpToIso (limit.isLimit D.system)
   have he (a) : e.hom ≫ limit.π D.system a = D.limitCone.π.app a :=
     D.isLimit.conePointUniqueUpToIso_hom_comp (limit.isLimit D.system) a
-  have hlim : IsAlgebraicSpace B S hS (limit D.system) :=
-    isAlgebraicSpace_of_iso B S hS e D.limitAlgebraicSpace
+  have hlim : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (limit D.system) :=
+    Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_of_iso B S hS e D.limitAlgebraicSpace
   let U' := U.preimage e.inv
-  have hU' : IsOpenSubspace B S hS U' :=
-    isOpenSubspace_preimage B S hS e.inv U D.limitAlgebraicSpace hlim hU
-  have hpb := Subfunctor.isPullback_fromPreimage U e.inv
+  have hU' : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B S hS U' :=
+    Stacks.AlgebraicGeometry.Space.isOpenSubspace_preimage B S hS e.inv U D.limitAlgebraicSpace hlim hU
+  have hpb := Stacks.CategoryTheory.Subfunctor.isPullback_fromPreimage U e.inv
   have : IsIso (U.fromPreimage e.inv) := hpb.isIso_fst_of_isIso
-  have hU'qc : IsQuasiCompactSpace B S hS U'.toFunctor :=
-    isQuasiCompactSpace_of_iso B S hS (asIso (U.fromPreimage e.inv)).symm hUqc
+  have hU'qc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS U'.toFunctor :=
+    Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_iso B S hS (asIso (U.fromPreimage e.inv)).symm hUqc
   obtain ⟨a, V, hV, hVqc, hVpre⟩ :=
-    Space.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq B S hS D.system hSizeOp
+    Stacks.AlgebraicGeometry.Space.exists_isOpenSubspace_isQuasiCompactSpace_preimage_eq B S hS D.system hSizeOp
       hHomSizeOp (fun a => D.algebraicSpace a.unop) hAffineOp U' hU' hU'qc
   refine ⟨a.unop, V, hV, hVqc, ?_⟩
   rw [← he, Subfunctor.preimage_comp, hVpre, ← Subfunctor.preimage_comp, e.hom_inv_id,
@@ -146,7 +146,7 @@ private noncomputable def affineOpenObject
     (U : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X).Opens) :
     AlgebraicGeometry.BigFppfOver B S hS := by
   let Vsite : B.Schemes :=
-    ⟨U.toScheme, (Scheme.size_coe_opens_le _ U).trans_lt X.left.property⟩
+    ⟨U.toScheme, (AlgebraicGeometry.Scheme.size_coe_opens_le _ U).trans_lt X.left.property⟩
   let i : Vsite ⟶ X.left := ObjectProperty.homMk (Scheme.Opens.ι U)
   exact Over.mk (i ≫ X.hom)
 
@@ -156,7 +156,7 @@ private noncomputable def affineOpenInclusion
     (U : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X).Opens) :
     affineOpenObject B S hS X U ⟶ X := by
   let Vsite : B.Schemes :=
-    ⟨U.toScheme, (Scheme.size_coe_opens_le _ U).trans_lt X.left.property⟩
+    ⟨U.toScheme, (AlgebraicGeometry.Scheme.size_coe_opens_le _ U).trans_lt X.left.property⟩
   let i : Vsite ⟶ X.left := ObjectProperty.homMk (Scheme.Opens.ι U)
   exact Over.homMk i (by simp [affineOpenObject, Vsite, i])
 
@@ -174,7 +174,7 @@ private theorem affineOpenInclusion_mono
 
 attribute [local instance]
   AlgebraicGeometry.Space.ReasonableApproximation.schemeCutoff_isClosedUnderIsomorphisms
-  Space.ReasonableApproximation.schemeCutoff_isClosedUnderLimitsOfShape_walkingCospan
+  AlgebraicGeometry.Space.ReasonableApproximation.schemeCutoff_isClosedUnderLimitsOfShape_walkingCospan
   AlgebraicGeometry.Space.ReasonableApproximation.schemeCutoff_hasPullbacks
 
 private local instance preservesPullbacks_bigFppfOverToScheme
@@ -238,14 +238,14 @@ private theorem preimage_schematicLocus_le
       AlgebraicGeometry.Space.schematicLocus B S hS F := by
   let U := AlgebraicGeometry.Space.schematicLocus B S hS G
   have hU :=
-    (Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS hG).1
+    (AlgebraicGeometry.Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS hG).1
   have hV := AlgebraicGeometry.Space.isOpenSubspace_preimage B S hS f U hG hF hU
   have : U.toFunctor.IsRepresentable :=
-    (Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS hG).2
+    (AlgebraicGeometry.Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS hG).2
   exact AlgebraicGeometry.Space.le_schematicLocus B S hS F (U.preimage f) hV
     (isRepresentable_of_isAffineHom B S hS (U.fromPreimage f) hV.1 hU.1
       (AlgebraicGeometry.Space.isAffineHom_of_isPullback
-        (Subfunctor.isPullback_fromPreimage U f).flip hf))
+        (CategoryTheory.Subfunctor.isPullback_fromPreimage U f).flip hf))
 
 private noncomputable def affineOpenSubspace
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -411,19 +411,19 @@ private theorem exists_isRepresentable_preimage
       (U.preimage (D.limitCone.π.app (Opposite.op i))).toFunctor) :
     ∃ (j : I) (hij : i ≤ j),
       (U.preimage (D.system.map (homOfLE hij).op)).toFunctor.IsRepresentable := by
-  have : Nonempty (LimitTail I i) := ⟨⟨i, le_rfl⟩⟩
-  have : IsDirected (LimitTail I i) (· ≤ ·) := by
+  have : Nonempty (AlgebraicGeometry.LimitTail I i) := ⟨⟨i, le_rfl⟩⟩
+  have : IsDirected (AlgebraicGeometry.LimitTail I i) (· ≤ ·) := by
     refine ⟨fun x y => ?_⟩
     obtain ⟨k, hxk, hyk⟩ := IsDirected.directed (r := (· ≤ ·)) x.val y.val
     exact ⟨⟨k, x.property.trans hxk⟩, hxk, hyk⟩
-  let G : (LimitTail I i)ᵒᵖ ⥤ Iᵒᵖ :=
-    (limitTailOverEquiv i).functor ⋙ Over.forget (Opposite.op i)
+  let G : (AlgebraicGeometry.LimitTail I i)ᵒᵖ ⥤ Iᵒᵖ :=
+    (AlgebraicGeometry.limitTailOverEquiv i).functor ⋙ Over.forget (Opposite.op i)
   have : G.Initial := by dsimp only [G]; infer_instance
   let ct : Cone (G ⋙ D.system) := D.limitCone.whisker G
   have hct : IsLimit ct :=
     (Functor.Initial.isLimitWhiskerEquiv G D.limitCone).symm D.isLimit
   let τ : (G ⋙ D.system) ⟶
-      (Functor.const ((LimitTail I i)ᵒᵖ)).obj (D.system.obj (Opposite.op i)) :=
+      (Functor.const ((AlgebraicGeometry.LimitTail I i)ᵒᵖ)).obj (D.system.obj (Opposite.op i)) :=
     { app := fun j => D.system.map (homOfLE j.unop.property).op
       naturality := fun j k φ =>
         ((D.system.map_comp (G.map φ) ((homOfLE k.unop.property).op)).symm.trans
@@ -432,36 +432,36 @@ private theorem exists_isRepresentable_preimage
           (Category.comp_id _).symm }
   have hσ : ∀ j, ct.π.app j ≫ τ.app j = D.limitCone.π.app (Opposite.op i) := fun j =>
     D.limitCone.w (homOfLE j.unop.property).op
-  have hVp : ∀ j : (LimitTail I i)ᵒᵖ,
+  have hVp : ∀ j : (AlgebraicGeometry.LimitTail I i)ᵒᵖ,
       AlgebraicGeometry.Space.IsOpenSubspace B S hS (U.preimage (τ.app j)) :=
     fun j => AlgebraicGeometry.Space.isOpenSubspace_preimage B S hS (τ.app j) U (D.algebraicSpace i)
       (D.algebraicSpace j.unop.val) hU
-  have hqc : ∀ j : LimitTail I i, AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS
-      ((Subfunctor.preimageDiagram τ U).obj (Opposite.op j)) := fun j =>
+  have hqc : ∀ j : AlgebraicGeometry.LimitTail I i, AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS
+      ((CategoryTheory.Subfunctor.preimageDiagram τ U).obj (Opposite.op j)) := fun j =>
     AlgebraicGeometry.PurelyTranscendentalDescent.isQuasiCompact_of_isAffineHom B S hS
       (U.fromPreimage (τ.app (Opposite.op j)))
       (hVp (Opposite.op j)).1 hU.1
       (AlgebraicGeometry.Space.isAffineHom_of_isPullback
-        (Subfunctor.isPullback_fromPreimage U (τ.app (Opposite.op j))).flip
+        (CategoryTheory.Subfunctor.isPullback_fromPreimage U (τ.app (Opposite.op j))).flip
         (D.transition_affine _)) hUqc
-  let d : AlgebraicGeometry.Space.DescentSituation B S hS hZ (LimitTail I i) :=
-    { system := Subfunctor.preimageDiagram τ U
+  let d : AlgebraicGeometry.Space.DescentSituation B S hS hZ (AlgebraicGeometry.LimitTail I i) :=
+    { system := CategoryTheory.Subfunctor.preimageDiagram τ U
       algebraicSpace := fun j => (hVp (Opposite.op j)).1
       transition_affine := fun φ => AlgebraicGeometry.Space.isAffineHom_of_isPullback
-        (Subfunctor.isPullback_preimageDiagram_map τ U φ).flip (D.transition_affine _)
+        (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ U φ).flip (D.transition_affine _)
       quasiCompact := hqc
       quasiSeparated := fun j =>
         AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ
         (hVp (Opposite.op j)).1 (D.quasiSeparated j.val)
         (AlgebraicGeometry.Space.isQuasiSeparated_of_mono B S hS
           (U.preimage (τ.app (Opposite.op j))).ι inferInstance)
-      limitCone := Subfunctor.preimageCone τ U hσ
-      isLimit := Subfunctor.isLimitPreimageCone τ U hσ hct
+      limitCone := CategoryTheory.Subfunctor.preimageCone τ U hσ
+      isLimit := CategoryTheory.Subfunctor.isLimitPreimageCone τ U hσ hct
       limitAlgebraicSpace :=
         (AlgebraicGeometry.Space.isOpenSubspace_preimage B S hS _ U (D.algebraicSpace i)
           D.limitAlgebraicSpace hU).1
       base := ⟨i, le_rfl⟩ }
-  have hItail : #(LimitTail I i) < B.cutoff.ord.cof :=
+  have hItail : #(AlgebraicGeometry.LimitTail I i) < B.cutoff.ord.cof :=
     (Cardinal.mk_subtype_le _).trans_lt hI
   obtain ⟨hSizeOp, hHomSizeOp⟩ := size_op (B := B) hItail
   have hb : AlgebraicGeometry.Space.ChartsBounded B S hS d.system :=
@@ -553,7 +553,7 @@ private theorem pointsMap_mem_preimage
       (ObjectProperty.homMk (U.fromPreimage f) : P ⟶ A)
       (ObjectProperty.homMk f : X ⟶ Y)
       (ObjectProperty.homMk U.ι : A ⟶ Y) :=
-    IsPullback.of_map_of_faithful (ObjectProperty.ι _) (Subfunctor.isPullback_fromPreimage U f).flip
+    IsPullback.of_map_of_faithful (ObjectProperty.ι _) (CategoryTheory.Subfunctor.isPullback_fromPreimage U f).flip
   obtain ⟨z, hz, _⟩ := AlgebraicGeometry.Space.exists_point_of_isPullback B S hS hp x y hy.symm
   exact ⟨z, hz⟩
 
@@ -688,7 +688,7 @@ private theorem exists_isRepresentable_stage
   suffices h : ∃ i : I, K i = ⊤ by
     obtain ⟨i, hi⟩ := h
     have : (K i).toFunctor.IsRepresentable :=
-      (Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS
+      (AlgebraicGeometry.Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS
         (D.algebraicSpace i)).2
     have : IsIso (K i).ι := (Subfunctor.eq_top_iff_isIso (K i)).mp hi
     exact ⟨i, isRepresentable_of_natIso (K i).toFunctor (asIso (K i).ι)⟩
@@ -719,7 +719,7 @@ private theorem exists_isRepresentable_stage
       ← Category.assoc, Subfunctor.homOfLe_ι, ← pointsMap_comp, hq]
     rfl
   exact exists_top_of_covering_limit B S hS hZ D K
-    (fun i => (Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS
+    (fun i => (AlgebraicGeometry.Space.isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS
       (D.algebraicSpace i)).1)
     hmon hI hpoint
 
@@ -727,7 +727,7 @@ end Stacks.SchemeStage
 
 namespace AlgebraicGeometry.Space.DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {hZ : B.Contains (⊤_ Scheme.{u})}
 
 /-- **Stacks 07SR, for an index below the cofinality of the cutoff.** In the situation of
@@ -739,8 +739,8 @@ be taken beyond the distinguished index.
 The size bound is the standing form of Situation 084R in this development; see the
 implementation notes of this module. The source states 07SR with no bound on the index, so this
 theorem is not registered under the tag. -/
-theorem exists_base_le_isRepresentable_system_obj {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : DescentSituation B S hS hZ I) (hI : #I < B.cutoff.ord.cof)
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.exists_base_le_isRepresentable_system_obj {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    (D : Stacks.AlgebraicGeometry.Space.DescentSituation B S hS hZ I) (hI : #I < B.cutoff.ord.cof)
     (hX : D.limitCone.pt.IsRepresentable) :
     ∃ i, D.base ≤ i ∧ (D.system.obj (Opposite.op i)).IsRepresentable := by
   obtain ⟨i, hi⟩ := Stacks.SchemeStage.exists_isRepresentable_stage B S hS hZ I D hI hX

@@ -131,21 +131,23 @@ finiteness of `H¹_T(F')`, i.e. Faltings' criterion, which is where the two hypo
 * [Stacks Project, Tag 0DX3](https://stacks.math.columbia.edu/tag/0DX3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Coherence of the pushforward from the complement of any closed subset of `T` -/
 
 /-- The map to the depth-one quotient is a stalk isomorphism over the local ring away from `T`. -/
-private theorem isIso_stalkMap_toDepthOneQuotient (X : Scheme.{u}) [IsNoetherian X] (T : Set X)
-    (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent] (x : X) (hx : x ∉ T) :
+private theorem isIso_stalkMap_toDepthOneQuotient (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X)
+    (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (x : X) (hx : x ∉ T) :
     IsIso (SheafOfModules.stalkMap X.ringCatSheaf x (toDepthOneQuotient X T hT F)) :=
   isIso_stalkMap_of_isIso_stalkFunctor _ _ ((depthOneQuotient_spec X T hT F).2.2.1 x hx)
 
@@ -164,25 +166,25 @@ That `z` lies in `T`, and `x` splits into two cases: for `x ∉ T` the bound is 
 `F`, moved to `F'` along the stalk isomorphism of `AlgebraicGeometry.depthOneQuotient_spec`, and
 for `x ∈ T` it is the depth-one bound the quotient satisfies at every point of `T`. -/
 public theorem isCoherent_pushforward_restrict_depthOneQuotient_of_compl_subset
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (V : X.Opens) (hVT : (V : Set X)ᶜ ⊆ T) (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (V : X.Opens) (hVT : (V : Set X)ᶜ ⊆ T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x)) :
-    ((Scheme.Modules.pushforward V.ι).obj
-      ((depthOneQuotient X T hT F).restrict V.ι)).IsCoherent := by
-  have hq : (depthOneQuotient X T hT F).IsCoherent := (depthOneQuotient_spec X T hT F).1
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj
+      ((depthOneQuotient X T hT F).restrict V.ι))) := by
+  have hq : (Root.SheafOfModules.IsCoherent (depthOneQuotient X T hT F)) := (depthOneQuotient_spec X T hT F).1
   have := hq
-  have hres : ((depthOneQuotient X T hT F).restrict V.ι).IsCoherent :=
+  have hres : (Root.SheafOfModules.IsCoherent ((depthOneQuotient X T hT F).restrict V.ι)) :=
     Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion V.ι _
   have := hres
   refine isCoherent_pushforward_of_locallyHasDualizingComplex V.ι hdual _ ?_
   intro x z hz himm
   have hzT : z ∈ T := by
     refine hVT ?_
-    rw [← Scheme.Opens.opensRange_ι V]
+    rw [← AlgebraicGeometry.Scheme.Opens.opensRange_ι V]
     exact hz
   rw [Scheme.Modules.depth_stalk_restrict V.ι (depthOneQuotient X T hT F) x]
   by_cases hxT : V.ι.base x ∈ T
@@ -205,8 +207,8 @@ pushforward `j_{Zᶜ,*}(F'|_{Zᶜ})`: for a closed `T` one may take `Z = T`, rec
 `AlgebraicGeometry.exists_isDepthTwoExtension_of_locallyHasDualizingComplex`.  See the module
 documentation for the three clauses and for the status of `Z` itself. -/
 public theorem exists_isDepthTwoExtension_of_isClosed_of_subset
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -225,7 +227,7 @@ public theorem exists_isDepthTwoExtension_of_isClosed_of_subset
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ := by
   set V : X.Opens := ⟨Zᶜ, hZclosed.isOpen_compl⟩ with hVdef
   set F' := depthOneQuotient X T hT F with hF'def
-  have hF'coh : F'.IsCoherent := (depthOneQuotient_spec X T hT F).1
+  have hF'coh : (Root.SheafOfModules.IsCoherent F') := (depthOneQuotient_spec X T hT F).1
   have := hF'coh
   have hVT : (V : Set X)ᶜ ⊆ T := by
     intro y hy
@@ -234,15 +236,15 @@ public theorem exists_isDepthTwoExtension_of_isClosed_of_subset
   have hres := isCoherent_pushforward_restrict_depthOneQuotient_of_compl_subset X T hT V hVT
     F hdual hdepth
   have := hres
-  have e : (Scheme.Modules.pushforward V.ι).obj (F'.restrict V.ι) ≅
-      (Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.pullback V.ι).obj F') :=
-    (Scheme.Modules.pushforward V.ι).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app F')
-  have hcoh : ((Scheme.Modules.pushforward V.ι).obj
-      ((Scheme.Modules.pullback V.ι).obj F')).IsCoherent :=
+  have e : (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj (F'.restrict V.ι) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F') :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app F')
+  have hcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F'))) :=
     Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso e.symm
-  set G := (Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.pullback V.ι).obj F') with hGdef
-  set ψ := (Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app F' with hψdef
+  set G := (AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F') with hGdef
+  set ψ := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app F' with hψdef
   have hψ : ∀ x ∈ (V : Set X), IsIso (SheafOfModules.stalkMap X.ringCatSheaf x ψ) := fun x hx =>
     isIso_stalkMap_of_isIso_stalkFunctor _ x (isIso_stalkFunctor_map_unit_of_mem X V F' x hx)
   refine ⟨G, toDepthOneQuotient X T hT F ≫ ψ, hcoh, ?_, ?_⟩
@@ -257,7 +259,7 @@ public theorem exists_isDepthTwoExtension_of_isClosed_of_subset
     intro x hx
     by_cases hxZ : x ∈ Z
     · exact two_le_depth_stalk_of_isIso_unit_outside X V G hcoh
-        (isIso_unit_app_pushforward V ((Scheme.Modules.pullback V.ι).obj F')) x
+        (isIso_unit_app_pushforward V ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F')) x
         (fun h => h hxZ)
     · exact le_trans (hZ x hx hxZ) (depth_stalk_eq_of_isIso_stalkMap ψ x (hψ x hxZ)).le
 
@@ -275,8 +277,8 @@ says that on a Noetherian scheme with a dualizing complex a coherent module sati
 condition `(S₁)` has only finitely many points with `depth(F'_x) = 1` and
 `dim Supp(F'_x) > 1`. -/
 public theorem exists_isDepthTwoExtension_of_finite_depthOne_locus
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : StableUnderSpecialization T)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdual : LocallyHasDualizingComplex X)
     (hdepth : ∀ x z : X, x ∉ T → z ∈ T → TopologicalSpace.IsImmediateSpecialization x z →
       (1 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
@@ -319,3 +321,4 @@ public theorem exists_isDepthTwoExtension_of_finite_depthOne_locus
 end AlgebraicGeometry
 
 end
+end Stacks

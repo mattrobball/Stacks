@@ -100,6 +100,7 @@ transcribes axiom (3) of a site, [Stacks, Tag 00VH].
   [Tag 09DI](https://stacks.math.columbia.edu/tag/09DI), the Atiyah class.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -109,13 +110,14 @@ attribute [local instance] CategoryTheory.Sheaf.resolutionLowerShriek_isTriangul
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.SheafOfModules (PrincipalPartsSequence principalPartsSequenceOfSite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (PrincipalPartsSequence principalPartsSequenceOfSite
   derivationsFunctor)
 
 universe u v w u₁ v₁ w₁ t
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 /- The modules of this section live in `SheafOfModules.{max u v w}`, above the universes of the
 site, where Mathlib's plus construction does not reach. Sheafification and local bijectivity there
@@ -325,3 +327,4 @@ end AtiyahClass
 end CategoryTheory.Sheaf
 
 end
+end Stacks

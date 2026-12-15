@@ -56,9 +56,10 @@ tower of K-injective representatives supplies in the intended applications.
 * [Stacks Project, Tag 0D6L](https://stacks.math.columbia.edu/tag/0D6L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w
 
@@ -201,3 +202,4 @@ public lemma mono_homology_projection_of_eventually_iso {D A : Type*} [Category*
   infer_instance
 
 end
+end Stacks

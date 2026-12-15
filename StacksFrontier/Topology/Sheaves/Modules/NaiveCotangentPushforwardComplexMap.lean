@@ -418,7 +418,7 @@ theorem presentationTensorPushMap_naturality :
       (TopCat.Sheaf.pushforward CommRingCat.{u} f).obj
         (freeAlgebraSheaf (Opens.grothendieckTopology Y) A₂ E₂') ↦ (t.hom.app U).hom z)
       (freeAlgebraPushMap_naturality (ρ := ρ) f k₁ k₂ hcomm)
-  refine sheafify_hom_ext.{u, u, u, u} (Opens.grothendieckTopology X) _ B₁ _ _ _ (fun U t ↦ ?_)
+  refine Sites.Conormal.sheafify_hom_ext.{u, u, u, u} (Opens.grothendieckTopology X) _ B₁ _ _ _ (fun U t ↦ ?_)
   refine (congrArg ((presentationTensorMap.{u, u, u, u} (Opens.grothendieckTopology Y) A₂ E₂
       E₂' k₂ B₂ a₂ α₂ α₂' hk₂).val.app ((Opens.map f).op.obj U))
     (tensorSheafMapPush_toAssociatedModule f B₁ B₂ b _ _ _ _ _ _ _ _ _ _ U _)).trans ?_

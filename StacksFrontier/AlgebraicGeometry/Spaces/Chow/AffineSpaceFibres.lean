@@ -58,13 +58,15 @@ supplies the hypothesis for the projection of a vector bundle.
 * [Stacks Project, Tag 03HF](https://stacks.math.columbia.edu/tag/03HF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -83,24 +85,24 @@ def HasAffineSpaceFibres (sY : Y ⟶ D.space) (hY : D.IsGood sY) (f : X ⟶ Y) (
       (b : T ⟶ (D.residueFieldRepresentative sY hY y).val.siteObject D.site D.base D.base_mem Y),
       IsPullback a (yoneda.map b) f (D.residueFieldMorphism sY hY y) ∧
         ∃ e : (BigFppfOver.toScheme D.site D.base D.base_mem).obj T ≅
-            𝔸(ULift.{u} (Fin r); Spec (.of (D.residueField sY hY y))),
-          e.hom ≫ 𝔸(ULift.{u} (Fin r); Spec (.of (D.residueField sY hY y))) ↘
-              Spec (.of (D.residueField sY hY y)) =
+            𝔸(ULift.{u} (Fin r); AlgebraicGeometry.Spec (.of (D.residueField sY hY y))),
+          e.hom ≫ 𝔸(ULift.{u} (Fin r); AlgebraicGeometry.Spec (.of (D.residueField sY hY y))) ↘
+              AlgebraicGeometry.Spec (.of (D.residueField sY hY y)) =
             (BigFppfOver.toScheme D.site D.base D.base_mem).map b
 
 /-- An isomorphism of the bases of two affine spaces, lifted to an isomorphism of the affine
 spaces over it. -/
-def affineSpaceIsoOfIso {S₁ S₂ : Scheme.{u}} (n : Type u) (φ : S₁ ≅ S₂) :
+def affineSpaceIsoOfIso {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (n : Type u) (φ : S₁ ≅ S₂) :
     𝔸(n; S₁) ≅ 𝔸(n; S₂) where
-  hom := AffineSpace.map n φ.hom
-  inv := AffineSpace.map n φ.inv
-  hom_inv_id := by rw [← AffineSpace.map_comp, Iso.hom_inv_id, AffineSpace.map_id]
-  inv_hom_id := by rw [← AffineSpace.map_comp, Iso.inv_hom_id, AffineSpace.map_id]
+  hom := AlgebraicGeometry.AffineSpace.map n φ.hom
+  inv := AlgebraicGeometry.AffineSpace.map n φ.inv
+  hom_inv_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, Iso.hom_inv_id, AlgebraicGeometry.AffineSpace.map_id]
+  inv_hom_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, Iso.inv_hom_id, AlgebraicGeometry.AffineSpace.map_id]
 
 /-- The isomorphism of affine spaces over an isomorphism of bases lies over it. -/
-theorem affineSpaceIsoOfIso_hom_over {S₁ S₂ : Scheme.{u}} (n : Type u) (φ : S₁ ≅ S₂) :
+theorem affineSpaceIsoOfIso_hom_over {S₁ S₂ : AlgebraicGeometry.Scheme.{u}} (n : Type u) (φ : S₁ ≅ S₂) :
     (affineSpaceIsoOfIso n φ).hom ≫ 𝔸(n; S₂) ↘ S₂ = 𝔸(n; S₁) ↘ S₁ ≫ φ.hom :=
-  AffineSpace.map_over (n := n) φ.hom
+  AlgebraicGeometry.AffineSpace.map_over (n := n) φ.hom
 
 /-- **The fibre hypothesis is inherited by base change along a monomorphism.** Let
 `g : Y' → Y` be a monomorphism of good algebraic spaces over the base and let `f' : X' → Y'` be
@@ -199,24 +201,25 @@ theorem isFlat_and_hasRelativeDimension_fromPreimage_of_closed (r : ℕ)
       (isClosedSubspace_preimage_of_isClosedSubspace D sX hX sY hY f Z hZ))
     (Z.ι ≫ sY) (isGood_ι_of_isClosedSubspace D sY hY Z hZ) sX hX sY hY
     (fromPreimage_comp_structureMorphism D sX sY f hbase Z) hbase
-    (Subfunctor.isPullback_preimage f Z) r hflat hr).2
+    (CategoryTheory.Subfunctor.isPullback_preimage f Z) r hflat hr).2
 
 /-- **Stacks 03HF along a closed subspace.** If `f` is quasi-compact then so is
 `f^{-1}(Z) → Z`. -/
 theorem isQuasiCompact_fromPreimage (hqc : IsQuasiCompact D.site D.base D.base_mem f) :
     IsQuasiCompact D.site D.base D.base_mem (Z.fromPreimage f) :=
   isQuasiCompact_of_isPullback D.site D.base D.base_mem
-    (Subfunctor.isPullback_preimage f Z).flip hqc
+    (CategoryTheory.Subfunctor.isPullback_preimage f Z).flip hqc
 
 /-- **The fibre hypothesis along a closed subspace.** If the fibres of `f` over the spectra of
 the residue fields of `Y` are affine `r`-spaces, so are those of `f^{-1}(Z) → Z`. -/
 theorem HasAffineSpaceFibres.fromPreimage {r : ℕ} (h : HasAffineSpaceFibres D sY hY f r) :
     HasAffineSpaceFibres D (Z.ι ≫ sY) (isGood_ι_of_isClosedSubspace D sY hY Z hZ)
       (Z.fromPreimage f) r :=
-  h.of_isPullback D _ _ (Subfunctor.isPullback_preimage f Z).flip
+  h.of_isPullback D _ _ (CategoryTheory.Subfunctor.isPullback_preimage f Z).flip
 
 end Preimage
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

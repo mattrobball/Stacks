@@ -68,7 +68,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.Cohomology.TorAmplitude
 
-open _root_.StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 section Stalkwise
 
@@ -89,7 +89,7 @@ theorem hasTorAmplitude_iff_forall_hasTorAmplitudeCanonical_stalk
     HasTorAmplitude X E a b ↔
       ∀ x : X.carrier, StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
         (TopCat.Presheaf.stalk (C := RingCat.{u}) (X.presheaf ⋙ forget₂ CommRingCat RingCat) x)
-        ((SheafOfModules.stalkFunctor (structureSheafOfRings X) x).mapDerivedCategory.obj E)
+        ((AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings X) x).mapDerivedCategory.obj E)
         a b :=
   (hasTorAmplitude_iff_forall_stalk X E a b).trans <| forall_congr' fun x =>
     StacksDraft.TorAmplitude.hasTorAmplitudeIn_canonicalDerivedTensorProduct_iff
@@ -103,7 +103,7 @@ theorem hasFiniteTorDimension_iff_exists_forall_stalk (E : DerivedCategory (OXMo
     HasFiniteTorDimension X E ↔
       ∃ a b : ℤ, ∀ x : X.carrier, StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
         (TopCat.Presheaf.stalk (C := RingCat.{u}) (X.presheaf ⋙ forget₂ CommRingCat RingCat) x)
-        ((SheafOfModules.stalkFunctor (structureSheafOfRings X) x).mapDerivedCategory.obj E)
+        ((AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings X) x).mapDerivedCategory.obj E)
         a b :=
   exists_congr fun a => exists_congr fun b =>
     hasTorAmplitude_iff_forall_hasTorAmplitudeCanonical_stalk X E a b
@@ -127,9 +127,9 @@ theorem locallyHasFiniteTorDimension_iff_exists_forall_stalk [CompactSpace X.car
     LocallyHasFiniteTorDimension X E ↔
       ∃ a b : ℤ, ∀ x : X.carrier, StacksDraft.TorAmplitude.HasTorAmplitudeCanonical
         (TopCat.Presheaf.stalk (C := RingCat.{u}) (X.presheaf ⋙ forget₂ CommRingCat RingCat) x)
-        ((SheafOfModules.stalkFunctor (structureSheafOfRings X) x).mapDerivedCategory.obj E)
+        ((AlgebraicGeometry.SheafOfModules.stalkFunctor (structureSheafOfRings X) x).mapDerivedCategory.obj E)
         a b :=
-  (AffineRelativeTorAmplitude.locallyHasFiniteTorDimension_iff_hasFiniteTorDimension
+  (AlgebraicGeometry.AffineRelativeTorAmplitude.locallyHasFiniteTorDimension_iff_hasFiniteTorDimension
     E).trans (hasFiniteTorDimension_iff_exists_forall_stalk X E)
 
 end Compact

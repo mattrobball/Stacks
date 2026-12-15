@@ -86,7 +86,7 @@ localization `L : C ⥤ D` of `W`, induces an isomorphism of their total right d
 
 This is `CategoryTheory.Functor.rightDerivedNatIso` at the two canonical units, the
 `IsRightDerivedFunctor` instances being the ones `totalRightDerived` carries by construction. -/
-noncomputable def totalRightDerivedNatIso {C D H : Type*} [Category* C] [Category* D]
+noncomputable def _root_.Stacks.CategoryTheory.Functor.totalRightDerivedNatIso {C D H : Type*} [Category* C] [Category* D]
     [Category* H] {F F' : C ⥤ H} (e : F ≅ F') (L : C ⥤ D) (W : MorphismProperty C)
     [L.IsLocalization W] [F.HasRightDerivedFunctor W] [F'.HasRightDerivedFunctor W] :
     F.totalRightDerived L W ≅ F'.totalRightDerived L W :=
@@ -109,7 +109,7 @@ which is the form `AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver` asks f
 abbrev siteScalars : A →+* RingCat.sectionsSubring
     ((Stacks.SheafOfModules.Tensor.ringSheaf
       (Stacks.SheafOfModules.opensRingedSite Z.sheaf).O)).obj :=
-  (RingedSite.sectionsRingHomOfTerminal
+  (AlgebraicGeometry.RingedSite.sectionsRingHomOfTerminal
     (Stacks.SheafOfModules.opensRingedSite Z.sheaf) (T := (⊤ : Opens Z.carrier))
     isTerminalTop).comp ρ
 
@@ -118,9 +118,9 @@ abbrev siteScalars : A →+* RingCat.sectionsSubring
 section again, so `Stacks.Cohomology.RingedSpaceSections.siteScalars` carries the same scalars
 as the ring map it is built from. -/
 theorem sectionsEval_comp_siteScalars :
-    (RingedSite.sectionsEval (X := Stacks.SheafOfModules.opensRingedSite Z.sheaf) (op ⊤)).comp
+    (AlgebraicGeometry.RingedSite.sectionsEval (X := Stacks.SheafOfModules.opensRingedSite Z.sheaf) (op ⊤)).comp
       (siteScalars Z A ρ) = ρ := by
-  have h := RingedSite.sectionsEval_comp_sectionsRingHomOfTerminal
+  have h := AlgebraicGeometry.RingedSite.sectionsEval_comp_sectionsRingHomOfTerminal
     (Stacks.SheafOfModules.opensRingedSite Z.sheaf) (T := (⊤ : Opens Z.carrier)) isTerminalTop
   exact RingHom.ext fun a ↦ RingHom.congr_fun h (ρ a)
 
@@ -131,13 +131,13 @@ site of opens**, `A`-linearly. This is
 of rings of the ringed site of opens of `Z` being `structureSheafRing Z`. -/
 def sectionsOverIsoModuleGlobalSectionsOver :
     DerivedSectionsOverBase.sectionsOver Z ρ ≅
-      RingedSite.moduleGlobalSectionsOver
+      AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver
         (Stacks.SheafOfModules.opensRingedSite Z.sheaf) A (siteScalars Z A ρ) :=
   eqToIso (congrArg
-      (RingedSite.moduleSectionsOver (Stacks.SheafOfModules.opensRingedSite Z.sheaf)
+      (AlgebraicGeometry.RingedSite.moduleSectionsOver (Stacks.SheafOfModules.opensRingedSite Z.sheaf)
         (⊤ : Opens Z.carrier))
       (sectionsEval_comp_siteScalars Z A ρ).symm) ≪≫
-    (RingedSite.moduleGlobalSectionsOverIsoSectionsTerminal
+    (AlgebraicGeometry.RingedSite.moduleGlobalSectionsOverIsoSectionsTerminal
       (Stacks.SheafOfModules.opensRingedSite Z.sheaf) A (siteScalars Z A ρ) isTerminalTop).symm
 
 /-- **Additivity of `A`-linear global sections on the site of opens, at the ringed-space
@@ -148,9 +148,9 @@ syntactic search. This is `AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver
 the source category ascribed. -/
 local instance moduleGlobalSectionsOverAdditiveOfRingedSpace :
     (show SheafOfModules.{u} (structureSheafRing Z) ⥤ ModuleCat.{u} A from
-      RingedSite.moduleGlobalSectionsOver
+      AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver
         (Stacks.SheafOfModules.opensRingedSite Z.sheaf) A (siteScalars Z A ρ)).Additive :=
-  RingedSite.moduleGlobalSectionsOver_additive
+  AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver_additive
     (Stacks.SheafOfModules.opensRingedSite Z.sheaf) A (siteScalars Z A ρ)
 
 /-- **The derived sections of a ringed space are the derived global sections of its ringed site**:
@@ -165,11 +165,11 @@ isomorphism of the underived functors determines one of the derived ones by
 `CategoryTheory.Functor.rightDerivedNatIso`. -/
 def derivedSectionsOverIsoDerivedGlobalSectionsOverUnbounded :
     DerivedSectionsOverBase.derivedSectionsOver Z ρ ≅
-      RingedSite.derivedGlobalSectionsOverUnbounded
+      AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded
         (Stacks.SheafOfModules.opensRingedSite Z.sheaf) A (siteScalars Z A ρ) :=
-  Functor.totalRightDerivedNatIso
+  CategoryTheory.Functor.totalRightDerivedNatIso
     (Functor.isoWhiskerRight
-      (Functor.mapHomotopyCategoryNatIso (sectionsOverIsoModuleGlobalSectionsOver Z A ρ)
+      (CategoryTheory.Functor.mapHomotopyCategoryNatIso (sectionsOverIsoModuleGlobalSectionsOver Z A ρ)
         (ComplexShape.up ℤ))
       DerivedCategory.Qh)
     DerivedCategory.Qh

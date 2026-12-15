@@ -65,9 +65,10 @@ tangent space with a self-Ext group; the two are not bridged here.
 * [Stacks Project, Tag 0DVT](https://stacks.math.columbia.edu/tag/0DVT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.RepresentationDeformationSituation
 
@@ -174,3 +175,4 @@ public theorem exists_hull_isomorphismClassFunctor
 end Deformation.Examples.RepresentationDeformationSituation
 
 end
+end Stacks

@@ -72,21 +72,23 @@ The facts about the generic point of a birational morphism used below are
 * [Stacks Project, Tag 0AB1](https://stacks.math.columbia.edu/tag/0AB1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The generic point of a birational morphism -/
 
 /-- **The generic point of the target of a birational morphism has a one-point preimage.** At a
 point above the generic point the dimension formula of [Stacks, Tag 0BAE] forces the local ring
 to have dimension zero, and on an integral scheme only the generic point has that property. -/
-public theorem preimage_genericPoint {X Y : Scheme.{u}} [IsIntegral X]
-    [IsIntegral Y] [IsLocallyNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
+public theorem preimage_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hf : IsBirational f) :
     f ⁻¹' {genericPoint Y} = {genericPoint X} := by
   have hmap : f (genericPoint X) = genericPoint Y := IsBirational.genericPoint_eq f hf
@@ -109,8 +111,8 @@ public theorem preimage_genericPoint {X Y : Scheme.{u}} [IsIntegral X]
 /-! ### Fibre dimensions of a birational morphism -/
 
 /-- The fibre of a birational morphism over the generic point of the target is a single point. -/
-public theorem subsingleton_fiber_genericPoint {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
+public theorem subsingleton_fiber_genericPoint {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hf : IsBirational f) :
     Subsingleton (f.fiber (genericPoint Y)) := by
   have hpre : f ⁻¹' {genericPoint Y} = {genericPoint X} :=
@@ -126,20 +128,20 @@ public theorem subsingleton_fiber_genericPoint {X Y : Scheme.{u}}
 
 /-- The generic fibre of a birational morphism has dimension zero at the generic point of the
 source: that fibre is a one-point space, so the point is isolated. -/
-public theorem topologicalKrullDimAt_fiber_genericPoint_eq_zero {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f]
+public theorem topologicalKrullDimAt_fiber_genericPoint_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (hf : IsBirational f) :
     topologicalKrullDimAt (f.fiber (f (genericPoint X))) (f.asFiber (genericPoint X)) = 0 := by
   have hmap : f (genericPoint X) = genericPoint Y := IsBirational.genericPoint_eq f hf
   have _ : Subsingleton (f.fiber (f (genericPoint X))) := by
     rw [hmap]; exact subsingleton_fiber_genericPoint f hf
   have _ : Nonempty (f.fiber (f (genericPoint X))) := ⟨f.asFiber (genericPoint X)⟩
-  have _ : LocallyOfFiniteType (f.fiberToSpecResidueField (f (genericPoint X))) := by
-    change LocallyOfFiniteType (Limits.pullback.snd f
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f (genericPoint X))) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f
       (Y.fromSpecResidueField (f (genericPoint X))))
     infer_instance
-  have _ : IsLocallyNoetherian (f.fiber (f (genericPoint X))) :=
-    LocallyOfFiniteType.isLocallyNoetherian
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f (genericPoint X))) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       (f.fiberToSpecResidueField (f (genericPoint X)))
   refine (AlgebraicGeometry.topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint _ _).2 ?_
   rw [isIsolatedPoint_iff]
@@ -151,12 +153,12 @@ public theorem topologicalKrullDimAt_fiber_genericPoint_eq_zero {X Y : Scheme.{u
   simp [hs]
 
 /-- Transport of a fibre along an equality of base points. -/
-public noncomputable def fiberHomeomorphOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) {y y' : Y}
+public noncomputable def fiberHomeomorphOfEq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y y' : Y}
     (h : y = y') : f.fiber y ≃ₜ f.fiber y' := by
   cases h
   exact Homeomorph.refl _
 
-public theorem fiberι_fiberHomeomorphOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) {y y' : Y}
+public theorem fiberι_fiberHomeomorphOfEq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {y y' : Y}
     (h : y = y') (z : f.fiber y) :
     f.fiberι y' (fiberHomeomorphOfEq f h z) = f.fiberι y z := by
   cases h
@@ -166,8 +168,8 @@ public theorem fiberι_fiberHomeomorphOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) {y y
 zero-dimensional fibre.** The generic fibre is a single point, so [Stacks, Tag 0B2I] applies
 with generic fibre dimension zero at every point of the fibre. -/
 private theorem topologicalKrullDim_fiber_le_zero_of_ringKrullDim_stalk_le_one
-    {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian Y] (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (hf : IsBirational f) (y : Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hf : IsBirational f) (y : Y)
     (hy : ringKrullDim (Y.presheaf.stalk y) ≤ 1) :
     topologicalKrullDim (f.fiber y) ≤ ((0 : ℕ) : WithBot ℕ∞) := by
   have hgeneric : ∀ η : X, closure {η} ∈ irreducibleComponents X → ∀ _ : X,
@@ -186,15 +188,15 @@ private theorem topologicalKrullDim_fiber_le_zero_of_ringKrullDim_stalk_le_one
     have hdim : ringKrullDim (Y.presheaf.stalk (f x)) ≤ 1 := by rw [hx]; exact hy
     exact le_of_eq (topologicalKrullDimAt_fiber_eq_of_target_dim_le_one f x hnoeth hdim 0
       fun η hη _ => hgeneric η hη x)
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z => ?_
   have hx : f (f.fiberι y z) = y :=
     Set.mem_singleton_iff.mp (Set.mem_preimage.mp (f.fiberHomeo y z).property)
   have hpoint : fiberHomeomorphOfEq f hx (f.asFiber (f.fiberι y z)) = z := by
     refine (f.fiberι y).isEmbedding.injective ?_
     rw [fiberι_fiberHomeomorphOfEq]
-    simp [Scheme.Hom.fiberι_asFiber]
-  rw [← topologicalKrullDimAt_eq_localKrullDim, ← hpoint,
+    simp [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim, ← hpoint,
     ← topologicalKrullDimAt_eq_of_homeomorph (fiberHomeomorphOfEq f hx)]
   exact hlocAt (f.fiberι y z) hx
 
@@ -214,7 +216,7 @@ private theorem isNormal_base (V : VanishingSituation.{u}) : IsNormal V.base := 
   have : IsIntegrallyClosed (Localization.AtPrime p) :=
     isIntegrallyClosed_of_isLocalization (Localization.AtPrime p) p.primeCompl hle
   let e : Localization.AtPrime p ≃+* V.base.presheaf.stalk x :=
-    (Spec.stalkIso (CommRingCat.of V.A) x).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of V.A) x).commRingCatIsoToRingEquiv.symm
   exact ⟨Function.Injective.isDomain e.symm.toRingHom (by exact e.symm.injective),
     IsIntegrallyClosed.of_equiv e⟩
 
@@ -231,7 +233,7 @@ private theorem genericPoint_ne_closedPoint (V : VanishingSituation.{u}) :
   have h0 : Order.coheight (V.closedPoint : V.base) = 0 := Order.coheight_eq_zero.2 hmax
   have hh : (IsLocalRing.maximalIdeal V.A).height = 0 := by
     rw [show IsLocalRing.maximalIdeal V.A = (V.closedPoint : V.base).asIdeal from rfl,
-      idealHeight_eq_coheight, h0]
+      AlgebraicGeometry.idealHeight_eq_coheight, h0]
   have h2 : ((0 : ℕ∞) : WithBot ℕ∞) = 2 := by rw [← hh]; exact V.height_maximalIdeal
   simp at h2
 
@@ -243,7 +245,7 @@ private theorem mem_puncturedSpectrumOpen_iff (V : VanishingSituation.{u}) (p : 
 ring has dimension at most `dim(A) - 1 = 1`. -/
 private theorem ringKrullDim_stalk_le_one (V : VanishingSituation.{u}) (p : V.base)
     (hp : p ≠ V.closedPoint) : ringKrullDim (V.base.presheaf.stalk p) ≤ 1 := by
-  rw [ringKrullDim_stalk_eq_coheight, ← idealHeight_eq_coheight]
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, ← AlgebraicGeometry.idealHeight_eq_coheight]
   have hprime : p.asIdeal.IsPrime := p.isPrime
   have hle : p.asIdeal ≤ IsLocalRing.maximalIdeal V.A :=
     IsLocalRing.le_maximalIdeal_of_isPrime p.asIdeal
@@ -262,7 +264,7 @@ private theorem ringKrullDim_stalk_le_one (V : VanishingSituation.{u}) (p : V.ba
   exact_mod_cast hle1
 
 /-- The local rings of an open subscheme are the local rings of the ambient scheme. -/
-private theorem ringKrullDim_stalk_toScheme {X : Scheme.{u}} (U : X.Opens) (y : U) :
+private theorem ringKrullDim_stalk_toScheme {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (y : U) :
     ringKrullDim (U.toScheme.presheaf.stalk y) = ringKrullDim (X.presheaf.stalk y.val) :=
   ringKrullDim_eq_of_ringEquiv (U.stalkIso y).commRingCatIsoToRingEquiv
 
@@ -296,7 +298,7 @@ public theorem isIso_morphismRestrict_puncturedSpectrumOpen (V : VanishingSituat
     refine topologicalKrullDim_fiber_le_zero_of_ringKrullDim_stalk_le_one _ hbir y
       (le_of_eq_of_le (ringKrullDim_stalk_toScheme V.puncturedSpectrumOpen y) ?_)
     exact V.ringKrullDim_stalk_le_one y.val ((V.mem_puncturedSpectrumOpen_iff _).1 y.property)
-  have : IsFinite (V.f ∣_ V.puncturedSpectrumOpen) :=
+  have : AlgebraicGeometry.IsFinite (V.f ∣_ V.puncturedSpectrumOpen) :=
     isFinite_of_isProper_of_forall_topologicalKrullDim_fiber_le_zero _ hdim
   exact isIso_of_isIntegralHom_of_isBirational_of_isNormal _ hbir
 
@@ -316,7 +318,7 @@ supplies them, giving [Stacks, Tag 0B4M] with no hypothesis. -/
 public theorem exists_isAdmissibleBlowup_dominating (V : VanishingSituation.{u})
     (h080Y : CartierBoundaryReduction V.base V.puncturedSpectrumOpen)
     (h081S : StrictTransformOpenImmersion V.f V.puncturedSpectrumOpen) :
-    ∃ (S' : Scheme.{u}) (b : S' ⟶ V.base),
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (b : S' ⟶ V.base),
       Stacks.Blowup.IsAdmissibleBlowup V.puncturedSpectrumOpen b ∧
         ∃ g : S' ⟶ V.X, g ≫ V.f = b :=
   have : IsIso (V.f ∣_ V.puncturedSpectrumOpen) :=
@@ -328,3 +330,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

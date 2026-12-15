@@ -51,11 +51,13 @@ This is the limit half of Tag 0FR0. It carries no `@[stacks]` attribute: the tag
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace GradedModule
 
@@ -89,3 +91,4 @@ end
 end GradedModule
 
 end SheafOfModules
+end Stacks

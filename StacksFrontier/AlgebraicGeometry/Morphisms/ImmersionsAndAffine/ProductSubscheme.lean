@@ -28,6 +28,7 @@ as an isomorphism, together with the compatibility of that isomorphism with the 
   projections of `X ×_S Y`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -35,8 +36,9 @@ universe u
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y S : Scheme.{u}}
+variable {X Y S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **An inverse image ideal sheaf cuts out a fibre product.** For `f : X ⟶ Y` and an ideal sheaf
 `I` on `Y`, the square with corners `(I.comap f).subscheme`, `X`, `I.subscheme` and `Y` is
@@ -44,7 +46,7 @@ cartesian: the closed subscheme of `X` cut out by `f^* I` is `X ×_Y I.subscheme
 @[ega "III 2.6.2.3" "partial"]
 theorem isPullback_comap_subschemeι (I : Y.IdealSheafData) (f : X ⟶ Y) :
     IsPullback (I.comap f).subschemeι
-      (subschemeMap (I.comap f) I f (I.le_map_comap f)) f I.subschemeι :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap (I.comap f) I f (I.le_map_comap f)) f I.subschemeι :=
   .of_iso_pullback ⟨by simp⟩ (I.comapIso f) (by simp) (by simp)
 
 /-- **The fibre product of two closed subschemes is cut out by the sum of the two inverse image
@@ -55,14 +57,14 @@ of `X ×_S Y`. -/
 theorem isPullback_subscheme_sup_comap (f : X ⟶ S) (g : Y ⟶ S)
     (I : X.IdealSheafData) (J : Y.IdealSheafData) :
     IsPullback
-      (inclusion (le_sup_left :
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left :
             I.comap (pullback.fst f g) ≤
               I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)) ≫
-          subschemeMap _ I (pullback.fst f g) (I.le_map_comap (pullback.fst f g)))
-      (inclusion (le_sup_right :
+          AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap _ I (pullback.fst f g) (I.le_map_comap (pullback.fst f g)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_right :
             J.comap (pullback.snd f g) ≤
               I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)) ≫
-          subschemeMap _ J (pullback.snd f g) (J.le_map_comap (pullback.snd f g)))
+          AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap _ J (pullback.snd f g) (J.le_map_comap (pullback.snd f g)))
       (I.subschemeι ≫ f) (J.subschemeι ≫ g) :=
   ((isPullback_subscheme_sup (pullback f g) _ _).paste_horiz
       (isPullback_comap_subschemeι I (pullback.fst f g)).flip).paste_vert
@@ -92,7 +94,7 @@ theorem productSubschemeIso_hom_fst_subschemeι (f : X ⟶ S) (g : Y ⟶ S)
       (I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)).subschemeι ≫
         pullback.fst f g := by
   rw [← Category.assoc, productSubschemeIso, IsPullback.isoPullback_hom_fst, Category.assoc,
-    subschemeMap_subschemeι, ← Category.assoc, inclusion_subschemeι]
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι, ← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
 
 /-- The second projection of `productSubschemeIso`, followed by the closed immersion of
 `J.subscheme`, is the second projection of `X ×_S Y` restricted to the subscheme. -/
@@ -104,8 +106,9 @@ theorem productSubschemeIso_hom_snd_subschemeι (f : X ⟶ S) (g : Y ⟶ S)
       (I.comap (pullback.fst f g) ⊔ J.comap (pullback.snd f g)).subschemeι ≫
         pullback.snd f g := by
   rw [← Category.assoc, productSubschemeIso, IsPullback.isoPullback_hom_snd, Category.assoc,
-    subschemeMap_subschemeι, ← Category.assoc, inclusion_subschemeι]
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι, ← Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

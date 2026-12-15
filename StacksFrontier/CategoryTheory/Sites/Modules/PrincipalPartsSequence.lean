@@ -123,9 +123,10 @@ partial statement would overstate the coverage.
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM), the internal hom.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 universe v u w m t
 
@@ -451,3 +452,4 @@ end Sequence
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

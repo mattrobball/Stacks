@@ -54,14 +54,16 @@ field. This is the form in which a proper integral curve has no nonconstant func
 * [Stacks Project, Tag 0BUG](https://stacks.math.columbia.edu/tag/0BUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Order Topology
+open _root_.CategoryTheory _root_.AlgebraicGeometry Order _root_.Topology
 open scoped WithZero
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {X : Scheme.{u}}
 
@@ -100,7 +102,7 @@ theorem mem_maximalIdeal_of_stalkSpecializes_mem {x y : X} (h : y ⤳ x)
 
 /-- On an integral scheme an element of the function field lying in every local ring is the image
 of a global function. -/
-theorem exists_globalSection_of_forall_mem_range_stalk [IsIntegral X] {z : X.functionField}
+theorem exists_globalSection_of_forall_mem_range_stalk [AlgebraicGeometry.IsIntegral X] {z : X.functionField}
     (h : ∀ x : X, z ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range) :
     ∃ a : Γ(X, ⊤), X.presheaf.germ ⊤ (genericPoint X) trivial a = z := by
   classical
@@ -143,24 +145,24 @@ private theorem mem_range_algebraMap_iff_valuation_le_one {R K : Type*} [CommRin
 the function field lies in the local ring exactly when its order of vanishing there is
 nonnegative: the local ring is a discrete valuation ring, where this is Mathlib's
 `AlgebraicGeometry.Scheme.exists_algebraMap_eq_iff_ord_nonneg`. -/
-theorem mem_range_algebraMap_stalk_iff_zero_le_ord [IsIntegral X] [IsLocallyNoetherian X]
+theorem mem_range_algebraMap_stalk_iff_zero_le_ord [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     [IsNormal X] {y : X} (hy : coheight y = 1) {z : X.functionField} :
-    z ∈ (algebraMap (X.presheaf.stalk y) X.functionField).range ↔ 0 ≤ ord z y := by
+    z ∈ (algebraMap (X.presheaf.stalk y) X.functionField).range ↔ 0 ≤ Scheme.ord z y := by
   have := Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk hy
-  exact RingHom.mem_range.trans (exists_algebraMap_eq_iff_ord_nonneg z)
+  exact RingHom.mem_range.trans (Scheme.exists_algebraMap_eq_iff_ord_nonneg z)
 
 /-- The valuation of the function field at a point of codimension one of a normal locally
 Noetherian integral scheme: the local ring there is a discrete valuation ring, and this is the
 valuation of its maximal ideal, with values in `ℤᵐ⁰`. Elements of the local ring have valuation
 at most `1`, and a uniformizer has valuation `exp (-1)`. -/
-noncomputable def valuationAt [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (y : X)
+noncomputable def valuationAt [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (y : X)
     (hy : coheight y = 1) : Valuation X.functionField ℤᵐ⁰ :=
   letI := Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk hy
   (IsDiscreteValuationRing.maximalIdeal (X.presheaf.stalk y)).valuation X.functionField
 
 /-- An element of the function field lies in the local ring at a point of codimension one
 exactly when its valuation there is at most `1`. -/
-theorem valuationAt_le_one_iff [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] {y : X}
+theorem valuationAt_le_one_iff [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] {y : X}
     (hy : coheight y = 1) (z : X.functionField) :
     valuationAt y hy z ≤ 1 ↔ z ∈ (algebraMap (X.presheaf.stalk y) X.functionField).range := by
   have := Stacks.AlgebraicGeometry.UnitsNormalProper.isDiscreteValuationRing_stalk hy
@@ -168,7 +170,7 @@ theorem valuationAt_le_one_iff [IsIntegral X] [IsLocallyNoetherian X] [IsNormal 
 
 /-- The image of an element of the local ring at a point of codimension one has valuation less
 than `1` exactly when the element lies in the maximal ideal. -/
-theorem valuationAt_algebraMap_lt_one_iff [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+theorem valuationAt_algebraMap_lt_one_iff [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
     {y : X} (hy : coheight y = 1) (c : X.presheaf.stalk y) :
     valuationAt y hy (algebraMap (X.presheaf.stalk y) X.functionField c) < 1 ↔
       c ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk y) := by
@@ -177,7 +179,7 @@ theorem valuationAt_algebraMap_lt_one_iff [IsIntegral X] [IsLocallyNoetherian X]
 
 /-- The image of an element of the local ring at a point of codimension one which is not in the
 maximal ideal has valuation `1`. -/
-theorem valuationAt_algebraMap_eq_one [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+theorem valuationAt_algebraMap_eq_one [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
     {y : X} (hy : coheight y = 1) {c : X.presheaf.stalk y}
     (hc : c ∉ IsLocalRing.maximalIdeal (X.presheaf.stalk y)) :
     valuationAt y hy (algebraMap (X.presheaf.stalk y) X.functionField c) = 1 :=
@@ -187,7 +189,7 @@ theorem valuationAt_algebraMap_eq_one [IsIntegral X] [IsLocallyNoetherian X] [Is
 /-- **Algebraic Hartogs at a point.** On a normal locally Noetherian integral scheme, an element of
 the function field lying in the local ring at every point of codimension one that specializes to
 `x` lies in the local ring at `x`. -/
-theorem mem_range_algebraMap_stalk_of_forall_coheight_eq_one [IsIntegral X]
+theorem mem_range_algebraMap_stalk_of_forall_coheight_eq_one [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] [IsNormal X] (x : X) {z : X.functionField}
     (h : ∀ y : X, coheight y = 1 → y ⤳ x →
       z ∈ (algebraMap (X.presheaf.stalk y) X.functionField).range) :
@@ -245,9 +247,9 @@ theorem mem_range_algebraMap_stalk_of_forall_coheight_eq_one [IsIntegral X]
 Noetherian integral scheme, an element of the function field whose order of vanishing is
 nonnegative at every point of codimension one specializing to `x` lies in the local ring at
 `x`. -/
-theorem mem_range_algebraMap_stalk_of_forall_zero_le_ord [IsIntegral X] [IsLocallyNoetherian X]
+theorem mem_range_algebraMap_stalk_of_forall_zero_le_ord [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     [IsNormal X] (x : X) {z : X.functionField}
-    (h : ∀ y : X, coheight y = 1 → y ⤳ x → 0 ≤ ord z y) :
+    (h : ∀ y : X, coheight y = 1 → y ⤳ x → 0 ≤ Scheme.ord z y) :
     z ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range :=
   mem_range_algebraMap_stalk_of_forall_coheight_eq_one x fun y hy hyx =>
     (mem_range_algebraMap_stalk_iff_zero_le_ord hy).mpr (h y hy hyx)
@@ -256,7 +258,7 @@ theorem mem_range_algebraMap_stalk_of_forall_zero_le_ord [IsIntegral X] [IsLocal
 
 /-- The global sections of an integral scheme proper over a field form a field: they are a
 domain integral over the field. -/
-theorem isField_globalSections_of_isProper [IsIntegral X] {k : Type u} [Field k]
+theorem isField_globalSections_of_isProper [AlgebraicGeometry.IsIntegral X] {k : Type u} [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] : IsField Γ(X, ⊤) := by
   have : IsDomain Γ(X, ⊤) :=
     Stacks.AlgebraicGeometry.UnitsNormalProper.isDomain_globalSections (X := X)
@@ -269,3 +271,4 @@ theorem isField_globalSections_of_isProper [IsIntegral X] {k : Type u} [Field k]
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

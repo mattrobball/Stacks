@@ -22,6 +22,7 @@ sequence of complexes `0 ⟶ C₁ ⟶ C₂ ⟶ C₃ ⟶ 0` (Mathlib's `DerivedCa
 * `DerivedCategory.shiftedHomMapComplex_comp_triangleOfSESδ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -29,6 +30,7 @@ open CategoryTheory CategoryTheory.Limits
 universe t t' v v' u u'
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] {𝒜' : Type u'} [Category.{v'} 𝒜'] [Abelian 𝒜']
   [HasDerivedCategory.{t} 𝒜] [HasDerivedCategory.{t'} 𝒜']
@@ -37,8 +39,8 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] {𝒜' : Type u'} [C
 /-- **The action of an exact functor on `Ext` into a complex**: `e ↦ Φ(e)`, read in the complex
 obtained by applying `Φ` termwise. -/
 def shiftedHomMapComplex (E : DerivedCategory 𝒜) (C : CochainComplex 𝒜 ℤ) (i : ℤ) :
-    ShiftedHom E (Q.obj C) i →+
-      ShiftedHom (Φ.mapDerivedCategory.obj E) (Q.obj ((Φ.mapHomologicalComplex _).obj C)) i where
+    ShiftedHom E (_root_.DerivedCategory.Q.obj C) i →+
+      ShiftedHom (Φ.mapDerivedCategory.obj E) (_root_.DerivedCategory.Q.obj ((Φ.mapHomologicalComplex _).obj C)) i where
   toFun e := e.map Φ.mapDerivedCategory ≫ (Φ.mapDerivedCategoryFactors.hom.app C)⟦i⟧'
   map_zero' := by simp
   map_add' _ _ := by simp [Preadditive.add_comp]
@@ -46,24 +48,24 @@ def shiftedHomMapComplex (E : DerivedCategory 𝒜) (C : CochainComplex 𝒜 ℤ
 /-- `shiftedHomMapComplex Φ E C i e` is `Φ(e)`, followed by the commutation of `Φ` with the shift
 and by the comparison `Φ(Q C) ≅ Q(Φ C)` shifted by `i`. -/
 theorem shiftedHomMapComplex_apply (E : DerivedCategory 𝒜) (C : CochainComplex 𝒜 ℤ) (i : ℤ)
-    (e : ShiftedHom E (Q.obj C) i) :
+    (e : ShiftedHom E (_root_.DerivedCategory.Q.obj C) i) :
     shiftedHomMapComplex Φ E C i e =
-      Φ.mapDerivedCategory.map e ≫ (Φ.mapDerivedCategory.commShiftIso i).hom.app (Q.obj C) ≫
+      Φ.mapDerivedCategory.map e ≫ (Φ.mapDerivedCategory.commShiftIso i).hom.app (_root_.DerivedCategory.Q.obj C) ≫
         (Φ.mapDerivedCategoryFactors.hom.app C)⟦i⟧' := by
   simp [shiftedHomMapComplex, ShiftedHom.map]
 
 /-- The action of `Φ` commutes with precomposition. -/
 theorem shiftedHomMapComplex_precomp {E' E : DerivedCategory 𝒜} (α : E' ⟶ E)
-    (C : CochainComplex 𝒜 ℤ) (i : ℤ) (e : ShiftedHom E (Q.obj C) i) :
+    (C : CochainComplex 𝒜 ℤ) (i : ℤ) (e : ShiftedHom E (_root_.DerivedCategory.Q.obj C) i) :
     shiftedHomMapComplex Φ E' C i (α ≫ e) =
       Φ.mapDerivedCategory.map α ≫ shiftedHomMapComplex Φ E C i e := by
   simp [shiftedHomMapComplex_apply]
 
 /-- **The action of `Φ` is natural in the complex.** -/
 theorem shiftedHomMapComplex_naturality (E : DerivedCategory 𝒜) {C C' : CochainComplex 𝒜 ℤ}
-    (φ : C ⟶ C') (i : ℤ) (e : ShiftedHom E (Q.obj C) i) :
-    shiftedHomMapComplex Φ E C' i (e ≫ (Q.map φ)⟦i⟧') =
-      shiftedHomMapComplex Φ E C i e ≫ (Q.map ((Φ.mapHomologicalComplex _).map φ))⟦i⟧' := by
+    (φ : C ⟶ C') (i : ℤ) (e : ShiftedHom E (_root_.DerivedCategory.Q.obj C) i) :
+    shiftedHomMapComplex Φ E C' i (e ≫ (_root_.DerivedCategory.Q.map φ)⟦i⟧') =
+      shiftedHomMapComplex Φ E C i e ≫ (_root_.DerivedCategory.Q.map ((Φ.mapHomologicalComplex _).map φ))⟦i⟧' := by
   simp only [shiftedHomMapComplex_apply, Functor.map_comp, Category.assoc]
   congr 1
   rw [Functor.commShiftIso_hom_naturality_assoc, ← Functor.map_comp, ← Functor.map_comp,
@@ -74,27 +76,27 @@ complexes**: the image of `e` followed by the boundary map of `0 ⟶ C₁ ⟶ C�
 image of `e` followed by the boundary map of `0 ⟶ ΦC₁ ⟶ ΦC₂ ⟶ ΦC₃ ⟶ 0`. -/
 theorem shiftedHomMapComplex_comp_triangleOfSESδ (E : DerivedCategory 𝒜)
     {S : ShortComplex (CochainComplex 𝒜 ℤ)} (hS : S.ShortExact) (i : ℤ)
-    (e : ShiftedHom E (Q.obj S.X₃) i) :
-    shiftedHomMapComplex Φ E S.X₁ (i + 1) (e.comp (triangleOfSESδ hS) (add_comm 1 i)) =
+    (e : ShiftedHom E (_root_.DerivedCategory.Q.obj S.X₃) i) :
+    shiftedHomMapComplex Φ E S.X₁ (i + 1) (e.comp (_root_.DerivedCategory.triangleOfSESδ hS) (add_comm 1 i)) =
       (shiftedHomMapComplex Φ E S.X₃ i e).comp
-        (triangleOfSESδ (hS.map_of_exact (Φ.mapHomologicalComplex _))) (add_comm 1 i) := by
-  have hδ : Φ.mapDerivedCategory.map (triangleOfSESδ hS) ≫
-        (Φ.mapDerivedCategory.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁) =
+        (_root_.DerivedCategory.triangleOfSESδ (hS.map_of_exact (Φ.mapHomologicalComplex _))) (add_comm 1 i) := by
+  have hδ : Φ.mapDerivedCategory.map (_root_.DerivedCategory.triangleOfSESδ hS) ≫
+        (Φ.mapDerivedCategory.commShiftIso (1 : ℤ)).hom.app (_root_.DerivedCategory.Q.obj S.X₁) =
       Φ.mapDerivedCategoryFactors.hom.app S.X₃ ≫
-        triangleOfSESδ (hS.map_of_exact (Φ.mapHomologicalComplex _)) ≫
+        _root_.DerivedCategory.triangleOfSESδ (hS.map_of_exact (Φ.mapHomologicalComplex _)) ≫
           (Φ.mapDerivedCategoryFactors.inv.app S.X₁)⟦1⟧' := by
     have h := DerivedCategory.map_triangleOfSESδ Φ hS
     rw [h]
     simp only [Category.assoc, Iso.inv_hom_id_app]
     exact congrArg (fun t => _ ≫ _ ≫ t) (Category.comp_id _)
-  change (e.comp (triangleOfSESδ hS) (add_comm 1 i)).map Φ.mapDerivedCategory ≫
+  change (e.comp (_root_.DerivedCategory.triangleOfSESδ hS) (add_comm 1 i)).map Φ.mapDerivedCategory ≫
       (Φ.mapDerivedCategoryFactors.hom.app S.X₁)⟦i + 1⟧' =
     ShiftedHom.comp (show ShiftedHom _ _ i from
       e.map Φ.mapDerivedCategory ≫ (Φ.mapDerivedCategoryFactors.hom.app S.X₃)⟦i⟧')
-      (triangleOfSESδ (hS.map_of_exact (Φ.mapHomologicalComplex _))) (add_comm 1 i)
+      (_root_.DerivedCategory.triangleOfSESδ (hS.map_of_exact (Φ.mapHomologicalComplex _))) (add_comm 1 i)
   rw [ShiftedHom.map_comp]
-  change (e.map Φ.mapDerivedCategory).comp (Φ.mapDerivedCategory.map (triangleOfSESδ hS) ≫
-        (Φ.mapDerivedCategory.commShiftIso (1 : ℤ)).hom.app (Q.obj S.X₁)) (add_comm 1 i) ≫ _ = _
+  change (e.map Φ.mapDerivedCategory).comp (Φ.mapDerivedCategory.map (_root_.DerivedCategory.triangleOfSESδ hS) ≫
+        (Φ.mapDerivedCategory.commShiftIso (1 : ℤ)).hom.app (_root_.DerivedCategory.Q.obj S.X₁)) (add_comm 1 i) ≫ _ = _
   rw [hδ]
   simp only [ShiftedHom.comp, Functor.map_comp, Category.assoc]
   congr 3
@@ -107,3 +109,4 @@ theorem shiftedHomMapComplex_comp_triangleOfSESδ (E : DerivedCategory 𝒜)
 end DerivedCategory
 
 end
+end Stacks

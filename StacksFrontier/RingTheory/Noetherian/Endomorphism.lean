@@ -27,6 +27,7 @@ surjective as well it is a ring isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 /-- A surjective ring endomorphism of a Noetherian commutative ring is injective.
 This is the substantive content of Stacks Tag 06RN. -/
 theorem surjective_endomorphism_noetherian_injective
@@ -72,3 +73,4 @@ theorem surjective_endomorphism_noetherian_isomorphism
     (surjective_endomorphism_noetherian_bijective R φ hφ), ?_⟩
   intro x
   rw [RingEquiv.coe_ofBijective]
+end Stacks

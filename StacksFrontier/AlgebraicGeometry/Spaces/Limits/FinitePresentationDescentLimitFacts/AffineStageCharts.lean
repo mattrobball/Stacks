@@ -59,9 +59,10 @@ and the first consequences on affine charts: eventual equality and existence of 
 scheme diagram of the charts, and models of finite-presentation schemes over a chart.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -267,7 +268,7 @@ private noncomputable def affineStageChartConeIsLimitOfLimitFacts (i₀ : I)
   let c := affineStageChartConeOfLimitFacts B S hS D
     i₀ U₀ q₀ hAff U p q h
   let T := (AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U₀
-  let : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   apply isLimitOfReflects (Over.forget T)
   apply isLimitOfReflects yoneda
   let p' : (E ⋙ Over.forget T) ⋙ yoneda ⟶ Over.forget i₀ ⋙ D := {
@@ -379,7 +380,7 @@ theorem exists_hom_on_affine_chart_of_limitFacts
     {Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hZalg : AlgebraicGeometry.IsAlgebraicSpace B S hS Z) (a : Z ⟶ D.obj i₀)
     (ha : AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS a)
-    (f : pullback (limit.π D i₀) q₀ ⟶ Z)
+    (f : Limits.pullback (limit.π D i₀) q₀ ⟶ Z)
     (hf : f ≫ a = pullback.fst _ _ ≫ limit.π D i₀) :
     ∃ (j : Over i₀) (g : yoneda.obj
       (affineStageChartOfLimitFacts B S hS D i₀ U₀ q₀ hAffine j).U.obj ⟶ Z),
@@ -720,3 +721,4 @@ theorem exists_affine_site_model_over_affine_chart_of_limitFacts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

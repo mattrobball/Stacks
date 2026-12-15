@@ -35,6 +35,7 @@ is again a Noetherian complete local ring and has residue field `K`.
 * [Stacks Project, Tag 04GM](https://stacks.math.columbia.edu/tag/04GM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -94,3 +95,4 @@ theorem exists_finite_etale_isNoetherianCompleteLocalRing_residueField
     IsNoetherianCompleteLocalRing.of_finite_of_isLocalRing hR, hres⟩
 
 end
+end Stacks

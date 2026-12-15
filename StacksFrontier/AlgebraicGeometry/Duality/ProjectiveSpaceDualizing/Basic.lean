@@ -60,7 +60,7 @@ degree `-p`; in particular `𝒪_X(-n-1)[n]` is `𝒪_X(-n-1)` placed in degree 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -118,9 +118,9 @@ variable (m : ℕ) (S : Scheme.{u}) [CompactSpace S]
 /-- The derived direct image along the structure morphism of `ℙⁿ_S` has a right adjoint on the
 quasi-coherent derived categories ([Stacks, Tag 0A9E]). -/
 instance isLeftAdjoint_qcqsRestrictedDerivedPushforward_projectiveSpaceOver :
-    (quasiCoherentDerivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)
+    (quasiCoherentDerivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).IsLeftAdjoint :=
-  isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward _
+  AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward _
 
 /-- A quasi-coherent module placed in any single degree lies in `D_QCoh(𝒪_X)`: it is a shift of
 the module placed in degree zero. -/
@@ -136,18 +136,18 @@ theorem derivedCategoryB_singleFunctor_obj_of_isQuasicoherent {X : Scheme.{u}} (
 
 /-- `𝒪_X(d)[p]`, the twist `𝒪_X(d)` placed in cohomological degree `-p`, as an object of
 `D_QCoh(𝒪_X)` for `X = ℙⁿ_S`. -/
-def twistQCoh (d p : ℤ) : quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) S) :=
+def twistQCoh (d p : ℤ) : quasiCoherentDerivedCategory (AlgebraicGeometry.projectiveSpaceOver (m + 1) S) :=
   ⟨(DerivedCategory.singleFunctor _ (-p)).obj (twistOver (m + 1) S d),
     derivedCategoryB_singleFunctor_obj_of_isQuasicoherent _ inferInstance _⟩
 
 /-- **`𝒪_X(-n-1)[n]`** as an object of `D_QCoh(𝒪_X)`, `X = ℙⁿ_S`. -/
-abbrev twistDualizing : quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) S) :=
+abbrev twistDualizing : quasiCoherentDerivedCategory (AlgebraicGeometry.projectiveSpaceOver (m + 1) S) :=
   twistQCoh m S (-((m + 1 : ℕ) : ℤ) - 1) ((m + 1 : ℕ) : ℤ)
 
 /-- **`Rf_*(𝒪_X(-n-1)[n]) ≅ 𝒪_S`** in `D_QCoh(𝒪_S)`: `𝒪_X(-n-1)` has cohomology only in degree
 `n`, where the trace identifies it with `𝒪_S`. -/
 def pushforwardTwistDualizingIso :
-    (DerivedPushforward.qcqsRestrictedDerivedPushforward (projectiveSpaceOver (m + 1) S ↘ S)).obj
+    (DerivedPushforward.qcqsRestrictedDerivedPushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).obj
         (twistDualizing m S) ≅ DerivedPushforward.derivedStructureSheaf S :=
   (ObjectProperty.fullyFaithfulι _).preimageIso
     (derivedPushforwardTwistDualizingIso m S (-((m + 1 : ℕ) : ℤ)) ≪≫
@@ -156,7 +156,7 @@ def pushforwardTwistDualizingIso :
 /-- **The arrow `c : 𝒪_X(-n-1)[n] ⟶ a(𝒪_S)`** of the proof of [Stacks, Tag 0A9W]: the transpose,
 across `Rf_* ⊣ a`, of the isomorphism `Rf_*(𝒪_X(-n-1)[n]) ≅ 𝒪_S`. -/
 def traceDualizing :
-    twistDualizing m S ⟶ (twistedInverseImage (projectiveSpaceOver (m + 1) S ↘ S)
+    twistDualizing m S ⟶ (twistedInverseImage (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).obj
         (DerivedPushforward.derivedStructureSheaf S) :=
   (twistedInverseImageAdjunction _ _).homEquiv _ _ (pushforwardTwistDualizingIso m S).hom
@@ -164,7 +164,7 @@ def traceDualizing :
 /-- The transpose of `traceDualizing` across `Rf_* ⊣ a`, the map `Rf_*(𝒪_X(-n-1)[n]) ⟶ 𝒪_S`, is
 an isomorphism. -/
 instance isIso_homEquiv_symm_traceDualizing :
-    IsIso (((twistedInverseImageAdjunction (projectiveSpaceOver (m + 1) S ↘ S)
+    IsIso (((twistedInverseImageAdjunction (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)).homEquiv _ _).symm
         (traceDualizing m S)) := by
   rw [traceDualizing, Equiv.symm_apply_apply]
@@ -180,14 +180,14 @@ theorem isZero_of_isZero_obj {𝒞 : Type*} [Category 𝒞] [Preadditive 𝒞]
 
 /-- `Rf_*` is bijective on maps `𝒪_X[p] ⟶ K` in `D_QCoh(𝒪_X)`. -/
 theorem bijective_qcqsRestrictedDerivedPushforward_map_twistQCoh_zero (p : ℤ)
-    (K : quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) S)) :
+    (K : quasiCoherentDerivedCategory (AlgebraicGeometry.projectiveSpaceOver (m + 1) S)) :
     Function.Bijective (fun s : twistQCoh m S 0 p ⟶ K =>
       (DerivedPushforward.qcqsRestrictedDerivedPushforward
-        (projectiveSpaceOver (m + 1) S ↘ S)).map s) := by
-  set g := projectiveSpaceOver (m + 1) S ↘ S
-  set P := DerivedCategoryB.derivedCategoryB (A := (projectiveSpaceOver (m + 1) S).Modules)
-    (SheafOfModules.isQuasicoherent (projectiveSpaceOver (m + 1) S).ringCatSheaf)
-  set e := (DerivedCategory.singleFunctor (projectiveSpaceOver (m + 1) S).Modules (-p)).mapIso
+        (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).map s) := by
+  set g := AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S
+  set P := DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).ringCatSheaf)
+  set e := (DerivedCategory.singleFunctor (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules (-p)).mapIso
     (twistZeroIsoUnit (m + 1) S)
   have hD : Function.Bijective (fun s : (twistQCoh m S 0 p).obj ⟶ K.obj =>
       (derivedPushforward g).map s) := by

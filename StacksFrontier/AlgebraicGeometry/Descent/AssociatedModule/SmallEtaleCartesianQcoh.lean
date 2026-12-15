@@ -44,22 +44,24 @@ by flat descent, and it is quasi-coherent.
 * [Stacks Project, Tag 03DV](https://stacks.math.columbia.edu/tag/03DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A sheaf of modules on the small étale site which is cartesian between affine objects is
 quasi-coherent.** It is the associated module of its restriction to the small Zariski site,
 which is quasi-coherent because it is cartesian between affine opens. -/
 theorem isQuasicoherentOnSite_of_isCartesianOnAffines
     (G : SheafOfModules.{u} (structureSheaf B S hS)) (hG : IsCartesianOnAffines B S hS G) :
-    G.IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) := by
   have hZ : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((restrictModule B S hS).obj G) := by
     refine Stacks.AlgebraicGeometry.CartesianQuasicoherent.isQuasicoherent_of_bijective_restriction
@@ -78,7 +80,7 @@ theorem isQuasicoherentOnSite_of_isCartesianOnAffines
 objects.** -/
 theorem isQuasicoherentOnSite_iff_isCartesianOnAffines
     (G : SheafOfModules.{u} (structureSheaf B S hS)) :
-    G.IsQuasicoherentOnSite ↔ IsCartesianOnAffines B S hS G :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffines B S hS G :=
   ⟨isCartesianOnAffines_of_isQuasicoherentOnSite B S hS G,
     isQuasicoherentOnSite_of_isCartesianOnAffines B S hS G⟩
 
@@ -94,7 +96,7 @@ theorem isSheaf_of_cartesian_smallAffineEtale
     (SmallAffineEtale.toScheme B S hS) (affineChartRings B S hS) ?_ ?_ M hM _ ?_
   · intro U E hfin hE
     have _ := hfin
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (SmallAffineEtale.toScheme B S hS))).mp hE
     exact faithfullyFlat_pi_affineChartRings B S hS E.X E.f hcov hfl
   · intro _ _ _ _ _ _ _ _ h
@@ -111,15 +113,15 @@ theorem isIso_restrictionBaseChange_smallAffineEtale_of_isQuasicoherentOnSite
     (M : PresheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineEtaleRingedSite B S hS).O).obj)
     (hM : Presheaf.IsSheaf (SmallAffineEtale.topology B S hS) M.presheaf)
-    (hqc : (⟨M, hM⟩ : SheafOfModules.{u}
+    (hqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite (⟨M, hM⟩ : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallAffineEtaleRingedSite B S hS).O)).IsQuasicoherentOnSite)
+        (smallAffineEtaleRingedSite B S hS).O))))
     {U V : (SmallAffineEtale B S hS)ᵒᵖ} (f : U ⟶ V) :
     IsIso (restrictionBaseChange.{u + 1, u, u, u} (R := affineChartRings B S hS) M f) := by
   have hRing : Presheaf.IsSheaf (SmallAffineEtale.topology B S hS)
       (affineChartRings B S hS ⋙ forget₂ CommRingCat RingCat) :=
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineEtaleRingedSite B S hS).O).property
-  have h₂ := _root_.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hqc
+  have h₂ := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation hqc
   have h₃ := isIso_restrictionBaseChange_affineChart_of_isQuasicoherentOnSite.{u, u}
     B S hS hRing _ h₂ f.unop
   exact (ConcreteCategory.isIso_iff_bijective _).2
@@ -129,3 +131,4 @@ theorem isIso_restrictionBaseChange_smallAffineEtale_of_isQuasicoherentOnSite
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

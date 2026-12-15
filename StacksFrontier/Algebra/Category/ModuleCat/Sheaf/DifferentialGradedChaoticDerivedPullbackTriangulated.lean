@@ -46,13 +46,15 @@ shifted sections of the source — so `Lg^*` is triangulated. It follows that it
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Pretriangulated
 
 universe m u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -73,24 +75,24 @@ K-projective sections**: over every object its sections are the middle term of t
 short exact sequence `0 → L(U) → C(f)(U) → K(U)[1] → 0`. -/
 theorem sectionGood_cone {K L : DifferentialGradedModule.{u, m, m} A} (f : K ⟶ L)
     (hK : ∀ U : Cᵒᵖ,
-      (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (K.sectionModule U)))
     (hL : ∀ U : Cᵒᵖ,
-      (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-        ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+      (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+        ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
           (L.sectionModule U)))
     (U : Cᵒᵖ) :
-    (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+    (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         ((conePackage f).cone.sectionModule U)) := by
-  have hsh : (_root_.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
+  have hsh : (Stacks.DifferentialGradedModule.acyclic' (A.sectionAlgebra U)).leftOrthogonal
+      ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra U)).obj
         ((shift K).sectionModule U)) := by
     obtain ⟨e⟩ := nonempty_sectionModule_shifted_iso K (shiftPackage K) U
-    exact _root_.DifferentialGradedModule.leftOrthogonal_acyclic_of_iso _ e.symm
-      (_root_.DifferentialGradedModule.leftOrthogonal_acyclic_shift 1 (hK U))
-  exact _root_.DifferentialGradedModule.leftOrthogonal_acyclic_of_isAdmissibleShortExact _
+    exact Stacks.DifferentialGradedModule.leftOrthogonal_acyclic_of_iso _ e.symm
+      (Stacks.DifferentialGradedModule.leftOrthogonal_acyclic_shift 1 (hK U))
+  exact Stacks.DifferentialGradedModule.leftOrthogonal_acyclic_of_isAdmissibleShortExact _
     (sectionMap (conePackage f).inclusion U) (sectionMap (conePackage f).projection U)
     ((isAdmissibleShortExact_conePackage f).sectionMap U) (hL U) hsh
 
@@ -179,7 +181,7 @@ instance chaoticDerivedPullback_commShift : (chaoticDerivedPullback φ).CommShif
 /-- The counit of the derived pullback commutes with the translations. -/
 instance chaoticDerivedPullbackCounit_commShift :
     NatTrans.CommShift (chaoticDerivedPullbackCounit φ) ℤ :=
-  Functor.IsLeftDerivedFunctor.natTrans_commShift (chaoticDerivedPullback φ)
+  CategoryTheory.Functor.IsLeftDerivedFunctor.natTrans_commShift (chaoticDerivedPullback φ)
     (chaoticDerivedPullbackCounit φ) (quasiIsomorphisms.{u, m, m} A) ℤ
 
 /-- **The derived pullback is an exact functor of triangulated categories.** Every morphism of
@@ -189,15 +191,15 @@ its cone, and the triangle of `f` and its cone is distinguished. -/
 instance chaoticDerivedPullback_isTriangulated : (chaoticDerivedPullback φ).IsTriangulated := by
   let W := quasiIsomorphisms.{u, m, m} A
   let P := sectionGoodProperty A
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P).HasLeftResolutions :=
     fun M => by
       obtain ⟨K, hK, s, hs⟩ := exists_sectionGoodProperty A M
       exact ⟨{ X₁ := ⟨K, hK⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism W P
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι W P
   have : (P.ι ⋙ toDerivedCategory.{u, m, m} A).IsLocalization (W.inverseImage P.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism W P) (toDerivedCategory.{u, m, m} A)
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism W P) (toDerivedCategory.{u, m, m} A)
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     (P.ι ⋙ toDerivedCategory.{u, m, m} A) (W.inverseImage P.ι)
   refine Functor.isTriangulated_of_rightExtension (chaoticDerivedPullback φ)
@@ -229,3 +231,4 @@ instance chaoticQCPullback_isTriangulated : (chaoticQCPullback φ).IsTriangulate
     ((Chaotic.QC A').liftCompιIso _ _)).2 inferInstance
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

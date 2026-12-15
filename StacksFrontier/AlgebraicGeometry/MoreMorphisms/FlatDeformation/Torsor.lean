@@ -33,12 +33,12 @@ exists, the isomorphism classes of such pairs are principal homogeneous under
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
-open Deformation.ToposThickening.RingedToposExtensionProblem
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem
 
 universe u
 
@@ -134,7 +134,7 @@ of the deformation problem along `classesEquiv`, and from `Ext¹` of the topos-l
 cotangent complex to `Ext¹_{𝒪_X}(NL_{X/S}, f^*𝒞_{S/S'})` along `extIso`. -/
 @[instance_reducible, sga "7 VI 4.16" "(b), special case"]
 def addTorsor [Flat f] (D₀ : FlatDeformation t f) :
-    AddTorsor (Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1) (Classes t f) :=
+    AddTorsor (AlgebraicGeometry.Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1) (Classes t f) :=
   have : Nonempty (problem t f hst (refIdeal hst D₀)).CompatibleFirstOrderThickening :=
     ⟨solutionOf hst D₀ D₀⟩
   let := CompatibleFirstOrderThickening.addTorsorOfObstruction
@@ -148,7 +148,7 @@ def addTorsor [Flat f] (D₀ : FlatDeformation t f) :
 the obstruction class separating `solutionOf hst D₀ D₁` and `solutionOf hst D₀ D₂` is the image
 of `ξ` under `extIso`. -/
 theorem addTorsor_vadd_iff [Flat f] (D₀ : FlatDeformation t f)
-    (ξ : Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1)
+    (ξ : AlgebraicGeometry.Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1)
     (D₁ D₂ : FlatDeformation t f) :
     (addTorsor hst D₀).vadd ξ (Quotient.mk (setoid t f) D₁) = Quotient.mk (setoid t f) D₂ ↔
       CompatibleFirstOrderThickening.pairObstruction (solutionOf hst D₀ D₁) (solutionOf hst D₀ D₂) =
@@ -177,7 +177,7 @@ theorem pairObstruction_toSolution_congr {c c' : ideal t f hst ⟶ (SheafOfModul
     (h : c = c') (D₁ D₂ : FlatDeformation t f) [IsIso D₁.i.base] [IsIso D₂.i.base]
     (hc₁ : c = idealMap hst D₁) (hc₂ : c = idealMap hst D₂) (hc₁' : c' = idealMap hst D₁)
     (hc₂' : c' = idealMap hst D₂)
-    (ξ : Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1) :
+    (ξ : AlgebraicGeometry.Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1) :
     CompatibleFirstOrderThickening.pairObstruction (toSolution hst D₁ c hc₁)
           (toSolution hst D₂ c hc₂) =
         extIso f (pullbackConormalModule f t) 1 ξ ↔
@@ -190,7 +190,7 @@ theorem pairObstruction_toSolution_congr {c c' : ideal t f hst ⟶ (SheafOfModul
 /-- The relation defining the action does not depend on the reference deformation used to read
 off the kernel map of the deformation problem. -/
 theorem pairObstruction_solutionOf_congr (D₀ D₀' D₁ D₂ : FlatDeformation t f)
-    (ξ : Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1) :
+    (ξ : AlgebraicGeometry.Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1) :
     CompatibleFirstOrderThickening.pairObstruction (solutionOf hst D₀ D₁) (solutionOf hst D₀ D₂) =
         extIso f (pullbackConormalModule f t) 1 ξ ↔
       CompatibleFirstOrderThickening.pairObstruction (solutionOf hst D₀' D₁)
@@ -222,9 +222,9 @@ reference pair `D₀` used to write down the extension problem. -/
 @[stacks 0D14, sga "7 VI 4.16" "(b), special case"]
 theorem exists_addTorsor_classes [Flat f]
     (hne : Nonempty (FlatDeformation t f)) :
-    ∃ T : AddTorsor (Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1)
+    ∃ T : AddTorsor (AlgebraicGeometry.Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1)
         (Classes t f),
-      ∀ (ξ : Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1)
+      ∀ (ξ : AlgebraicGeometry.Scheme.naiveCotangentExt f (pullbackConormalModule f t) 1)
         (D₀ D₁ D₂ : FlatDeformation t f),
         T.vadd ξ (Quotient.mk (setoid t f) D₁) = Quotient.mk (setoid t f) D₂ ↔
           CompatibleFirstOrderThickening.pairObstruction (solutionOf hst D₀ D₁)

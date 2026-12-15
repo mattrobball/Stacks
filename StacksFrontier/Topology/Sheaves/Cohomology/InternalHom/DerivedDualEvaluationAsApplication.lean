@@ -78,10 +78,10 @@ Tag 0FPU.** Both are the bijection of Stacks 08DI applied to the identity of
 the second through `AlgebraicGeometry.RingedSite.derivedDual`. -/
 theorem derivedSheafHomCounit_structureSheaf_eq_derivedDualEvaluation
     (L : DerivedCategory (StructureSheafModules Rc)) :
-    derivedSheafHomCounit Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc)) =
-      RingedSite.derivedDualEvaluation (ringedSite Rc) L := by
+    derivedSheafHomCounit Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) =
+      AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) L := by
   rw [derivedSheafHomCounit_eq, derivedSheafHomTensorEquiv_eq,
-    RingedSite.derivedDualEvaluation_eq]
+    AlgebraicGeometry.RingedSite.derivedDualEvaluation_eq]
 
 /-- **The canonical map of Stacks 08I1 against application, from the double contraction.** If
 the composition morphism of Stacks 0A8V at intermediate object the structure sheaf is the
@@ -94,16 +94,16 @@ theorem derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_d
     (L M : DerivedCategory (StructureSheafModules Rc))
     (htr : (derivedSheafHomTensorEquiv Rc
             (((derivedSheafHom Rc).obj
-              (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
+              (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M)
             (((derivedSheafHom Rc).obj (op L)).obj
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)))
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))
             (((derivedSheafHom Rc).obj (op L)).obj M)).symm
           (derivedSheafHomComposition Rc L
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)) M) ≫
-          derivedCounitCurry Rc L (RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M) ≫
+          derivedCounitCurry Rc L (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M =
         ((derivedSheafHom Rc).map
           (derivedSheafHomCounit Rc L
-            (RingedSite.derivedStructureSheaf (ringedSite Rc))).op).app M) :
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).op).app M) :
     derivedTensorDualToSheafHom Rc L M ▷ L ≫ derivedSheafHomCounit Rc L M =
       derivedDualContraction Rc M L := by
   have h :=
@@ -111,7 +111,7 @@ theorem derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_d
       Rc L M htr
   rw [derivedSheafHomCounit_structureSheaf_eq_derivedDualEvaluation] at h
   exact derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_laws
-    Rc L M (RingedSite.derivedDualEvaluation (ringedSite Rc) L) h
+    Rc L M (AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) L) h
     (derivedStructureSheafHomIso_inv_whiskerRight_comp_derivedSheafHomCounit_monoidal Rc M)
 
 end Stacks.SheafOfModules

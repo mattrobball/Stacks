@@ -78,7 +78,7 @@ the import closure also supplies the locally small model.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -210,7 +210,7 @@ theorem isPseudoCoherent_of_derivedPullback {X X' : Scheme.{u}} (i : X ⟶ X')
       (hAff.of_iso (derivedPullbackEqIso hfs.symm K'))
   exact ((AlgebraicGeometry.RingedSpace.isPseudoCoherent_iff_forall
     ((derivedPullback U.ι.toLRSHom.toShHom).obj K')).1 hOpen m).of_iso
-      ((Scheme.Modules.derivedRestrictModulesIsoDerivedPullback X' U).app K').symm
+      ((AlgebraicGeometry.Scheme.Modules.derivedRestrictModulesIsoDerivedPullback X' U).app K').symm
 
 end Stacks.Thickenings
 

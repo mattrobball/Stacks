@@ -15,9 +15,11 @@ the localization `M_p` over `A_p` is the colength of the extended ideal `J A_p`.
 * `Module.length_localizedModule_eq_length_quotient_map`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A] (p : Ideal A) [p.IsPrime] {M : Type*} [AddCommGroup M]
   [Module A M]
@@ -38,3 +40,4 @@ theorem length_localizedModule_eq_length_quotient_map (T : Type*) [CommRing T] [
 end Module
 
 end
+end Stacks

@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.Homology.DerivedComplete.NoetherianCompleteIdealPowers
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -102,7 +103,7 @@ general category-theoretic reductions, and the vanishing inputs are hypotheses.
 * [Stacks Project, Tag 0A0K](https://stacks.math.columbia.edu/tag/0A0K)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u v
 
@@ -195,3 +196,4 @@ end Triangulated
 end NoetherianAdicCompletion
 
 end
+end Stacks

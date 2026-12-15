@@ -70,9 +70,10 @@ structural functors, so the image under the source's structural functor agrees.
 * [Stacks Project, Tag 04XI](https://stacks.math.columbia.edu/tag/04XI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -138,7 +139,7 @@ theorem isSurjective_of_isGerbeOver
     (f : 𝒳 ⟶ 𝒴)
     (hf : CategoryTheory.IsGerbeOver
       (BigFppfOver.topology B S hS)
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)) :
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) :
     IsSurjective B S hS f := by
   refine pointsMap_surjective_of_isSurjectiveOnObjects B S hS f ?_
   intro U hU y hy
@@ -153,3 +154,4 @@ theorem isSurjective_of_isGerbeOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

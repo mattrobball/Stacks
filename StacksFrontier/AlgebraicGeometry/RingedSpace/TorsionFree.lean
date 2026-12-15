@@ -37,6 +37,7 @@ local ring `𝒪_{Y, f(x)}` is a Bézout domain, for example a valuation ring.
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -44,6 +45,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An `𝒪_X`-module is *torsion free over `Y` at* `x : X` if its stalk at `x`, regarded as an
 `𝒪_{Y, f(x)}`-module through the stalk map of `f`, is torsion free: the regular elements of
@@ -113,3 +115,4 @@ theorem isFlatOver_iff_isTorsionFreeOver
 end AlgebraicGeometry
 
 end
+end Stacks

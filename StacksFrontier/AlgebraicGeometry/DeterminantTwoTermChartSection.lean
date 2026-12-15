@@ -47,17 +47,19 @@ place of the canonical one.
 * [Stacks Project, Lemma 26.7.3 (Tag 01I9)](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant Opposite
+open _root_.CategoryTheory TwoTermDeterminant Opposite
 open Stacks.SheafOfModules
-open scoped TensorProduct
+open scoped _root_.TensorProduct _root_.Stacks.SheafOfModules.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The comparison of determinant modules as a map -/
 
@@ -76,14 +78,14 @@ def chartRestrictDet (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens} (h : 
 on `Spec Γ(X, V)`, which is the sheaf associated with `det(M_V)`. -/
 def chartSpecSec (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) (x : chartDetModule L V) :
     Γ(chartDetSpec L V, ⊤) :=
-  (tilde.toOpen (chartDetModule L V) ⊤).hom x
+  (AlgebraicGeometry.tilde.toOpen (chartDetModule L V) ⊤).hom x
 
 /-- An element of the determinant module `det(M_V)`, as a global section of the determinant of `L`
 on the open subscheme `V`, read through
 `AlgebraicGeometry.DeterminantTwoTerm.chartDetSpecRestrictIso`. -/
 def chartTop (L : PerfectTwoTermAmplitude X) (V : X.affineOpens) (x : chartDetModule L V) :
     Γ(chartDet L V, ⊤) :=
-  Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
+  AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrictIso L V).hom ⊤
     ((chartDetSpec L V).val.map (homOfLE le_top).op (chartSpecSec L V x))
 
 /-- **An element of the determinant module `det(M_V)`, read as a section on the chart of `V`.** -/
@@ -107,31 +109,31 @@ comparison.** For affine opens `V ≤ W` of `X`, the identification
 the global section of `chartRestrictDet L h x` on the spectrum of `V`. -/
 private theorem chartDetSpecRestrict_hom_app_unit_sec (L : PerfectTwoTermAmplitude X)
     {V W : X.affineOpens} (h : V ≤ W) (x : chartDetModule L W) :
-    Scheme.Modules.Hom.app (chartDetSpecRestrict L h).hom ⊤
-        (Scheme.Modules.Hom.app ((Scheme.Modules.restrictAdjunction
-          (Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecRestrict L h).hom ⊤
+        (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction
+          (AlgebraicGeometry.Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤
           (chartSpecSec L W x)) =
       chartSpecSec L V (chartRestrictDet L h x) := by
   have hkey := pullbackTildeIso_hom_app_unit_toOpen Γ(X, (W.val : X.Opens))
     Γ(X, (V.val : X.Opens)) (affineRestriction X h) (chartDetModule L W) x
-  have e1 := twoIsoHom_app ((Scheme.Modules.restrictFunctorIsoPullback
-      (Spec.map (affineRestriction X h))).app (chartDetSpec L W))
-    (chartDetSpecPullbackIso L h) (⊤ : (Spec Γ(X, (V.val : X.Opens))).Opens)
-    (Scheme.Modules.Hom.app ((Scheme.Modules.restrictAdjunction
-      (Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤ (chartSpecSec L W x))
-  have e2 := congrArg (fun z => Scheme.Modules.Hom.app (chartDetSpecPullbackIso L h).hom
-      (⊤ : (Spec Γ(X, (V.val : X.Opens))).Opens) z)
-    (restrictFunctorIsoPullback_app_unit (Spec.map (affineRestriction X h))
+  have e1 := twoIsoHom_app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback
+      (AlgebraicGeometry.Spec.map (affineRestriction X h))).app (chartDetSpec L W))
+    (chartDetSpecPullbackIso L h) (⊤ : (AlgebraicGeometry.Spec Γ(X, (V.val : X.Opens))).Opens)
+    (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction
+      (AlgebraicGeometry.Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤ (chartSpecSec L W x))
+  have e2 := congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecPullbackIso L h).hom
+      (⊤ : (AlgebraicGeometry.Spec Γ(X, (V.val : X.Opens))).Opens) z)
+    (restrictFunctorIsoPullback_app_unit (AlgebraicGeometry.Spec.map (affineRestriction X h))
       (chartDetSpec L W) (chartSpecSec L W x))
   have e3 := twoIsoHom_app ((pullbackTildeIso Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens))
       (affineRestriction X h)).app (chartDetModule L W))
-    ((tilde.functor Γ(X, (V.val : X.Opens))).mapIso (chartDetModuleIso L h).toModuleIso)
-    (⊤ : (Spec Γ(X, (V.val : X.Opens))).Opens)
-    (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction
-      (Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤ (chartSpecSec L W x))
-  have e4 := congrArg (fun z => Scheme.Modules.Hom.app
-      ((tilde.functor Γ(X, (V.val : X.Opens))).mapIso (chartDetModuleIso L h).toModuleIso).hom
-      (⊤ : (Spec Γ(X, (V.val : X.Opens))).Opens) z) hkey
+    ((AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens))).mapIso (chartDetModuleIso L h).toModuleIso)
+    (⊤ : (AlgebraicGeometry.Spec Γ(X, (V.val : X.Opens))).Opens)
+    (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+      (AlgebraicGeometry.Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤ (chartSpecSec L W x))
+  have e4 := congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens))).mapIso (chartDetModuleIso L h).toModuleIso).hom
+      (⊤ : (AlgebraicGeometry.Spec Γ(X, (V.val : X.Opens))).Opens) z) hkey
   exact e1.trans (e2.trans (e3.trans (e4.trans
     (app_tilde_toOpen Γ(X, (V.val : X.Opens)) (chartDetModuleIso L h).toModuleIso.hom _))))
 
@@ -140,8 +142,8 @@ private theorem chartDetSpecRestrict_hom_app_unit_sec (L : PerfectTwoTermAmplitu
 /-- **Peeling the pushforward off the determinant on `V`** carries the section of `x` to the
 section of `x`. -/
 private theorem step_peelV_sec (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
-    (x : chartDetModule L V) (U : ((V.val : X.Opens) : Scheme.{u}).Opens) :
-    Scheme.Modules.Hom.app (AffineOpensGlue.restrictPushforwardIso (chartDet L V)).hom U
+    (x : chartDetModule L V) (U : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app (AffineOpensGlue.restrictPushforwardIso (chartDet L V)).hom U
         (globalRes (chartDet L V)
           ((V.val : X.Opens).ι ⁻¹ᵁ ((V.val : X.Opens).ι ''ᵁ U)) (chartTop L V x)) =
       globalRes (chartDet L V) U (chartTop L V x) :=
@@ -152,18 +154,18 @@ private theorem step_peelV_sec (L : PerfectTwoTermAmplitude X) (V : X.affineOpen
 /-- **The chart comparison on the open subschemes carries the section of the comparison of `x` to
 the section of `x`.** -/
 private theorem step_restrict_sec (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens}
-    (h : V ≤ W) (x : chartDetModule L W) (U : ((V.val : X.Opens) : Scheme.{u}).Opens) :
-    Scheme.Modules.Hom.app (chartDetRestrictIso L h).hom U
+    (h : V ≤ W) (x : chartDetModule L W) (U : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetRestrictIso L h).hom U
         (globalRes (chartDet L V) U (chartTop L V (chartRestrictDet L h x))) =
       globalRes (chartDet L W) (X.homOfLE (AffineOpensGlue.coe_le_coe h) ''ᵁ U)
         (chartTop L W x) := by
-  have hIs : Spec.map (affineRestriction X h) ''ᵁ (V.property.isoSpec.hom ''ᵁ U) ≤
-      Spec.map (affineRestriction X h) ''ᵁ ⊤ :=
-    (Spec.map (affineRestriction X h)).image_mono le_top
-  have h3 : (V.property.isoSpec.hom ≫ Spec.map (affineRestriction X h)) ''ᵁ U ≤
-      Spec.map (affineRestriction X h) ''ᵁ (V.property.isoSpec.hom ''ᵁ U) := le_of_eq (by simp)
+  have hIs : AlgebraicGeometry.Spec.map (affineRestriction X h) ''ᵁ (V.property.isoSpec.hom ''ᵁ U) ≤
+      AlgebraicGeometry.Spec.map (affineRestriction X h) ''ᵁ ⊤ :=
+    (AlgebraicGeometry.Spec.map (affineRestriction X h)).image_mono le_top
+  have h3 : (V.property.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (affineRestriction X h)) ''ᵁ U ≤
+      AlgebraicGeometry.Spec.map (affineRestriction X h) ''ᵁ (V.property.isoSpec.hom ''ᵁ U) := le_of_eq (by simp)
   have h4 : (X.homOfLE (AffineOpensGlue.coe_le_coe h) ≫ W.property.isoSpec.hom) ''ᵁ U ≤
-      (V.property.isoSpec.hom ≫ Spec.map (affineRestriction X h)) ''ᵁ U :=
+      (V.property.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (affineRestriction X h)) ''ᵁ U :=
     le_of_eq (by simp [isoSpec_hom_specMap_chartRestriction h])
   have h5 : W.property.isoSpec.hom ''ᵁ (X.homOfLE (AffineOpensGlue.coe_le_coe h) ''ᵁ U) ≤
       (X.homOfLE (AffineOpensGlue.coe_le_coe h) ≫
@@ -171,11 +173,11 @@ private theorem step_restrict_sec (L : PerfectTwoTermAmplitude X) {V W : X.affin
   have hB1 := app_restrict_globalRes V.property.isoSpec.hom (chartDetSpec L V)
     (chartDetSpecRestrictIso L V).hom U (chartSpecSec L V (chartRestrictDet L h x))
   have hinv := (inv_app_apply_eq (chartDetSpecRestrict L h) ⊤
-    (Scheme.Modules.Hom.app ((Scheme.Modules.restrictAdjunction
-      (Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤ (chartSpecSec L W x))
+    (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictAdjunction
+      (AlgebraicGeometry.Spec.map (affineRestriction X h))).unit.app (chartDetSpec L W)) ⊤ (chartSpecSec L W x))
     (chartSpecSec L V (chartRestrictDet L h x))
     (chartDetSpecRestrict_hom_app_unit_sec L h x)).trans
-    (restrictAdjunction_unit_app_top (Spec.map (affineRestriction X h)) (chartDetSpec L W)
+    (restrictAdjunction_unit_app_top (AlgebraicGeometry.Spec.map (affineRestriction X h)) (chartDetSpec L W)
       (chartSpecSec L W x))
   have hf1 := (restrictFunctor_map_apply V.property.isoSpec.hom (chartDetSpecRestrict L h).inv U
       (globalRes (chartDetSpec L V) (V.property.isoSpec.hom ''ᵁ U)
@@ -183,13 +185,13 @@ private theorem step_restrict_sec (L : PerfectTwoTermAmplitude X) {V W : X.affin
     ((app_resSec (chartDetSpecRestrict L h).inv
         (le_top : V.property.isoSpec.hom ''ᵁ U ≤ ⊤)
             (chartSpecSec L V (chartRestrictDet L h x))).trans
-      ((congrArg (fun z => resSec (Scheme.Modules.restrict (chartDetSpec L W)
-            (Spec.map (affineRestriction X h)))
+      ((congrArg (fun z => resSec (AlgebraicGeometry.Scheme.Modules.restrict (chartDetSpec L W)
+            (AlgebraicGeometry.Spec.map (affineRestriction X h)))
             (le_top : V.property.isoSpec.hom ''ᵁ U ≤ ⊤) z) hinv).trans
-        (restrict_resSec_globalRes (Spec.map (affineRestriction X h)) (chartDetSpec L W)
+        (restrict_resSec_globalRes (AlgebraicGeometry.Spec.map (affineRestriction X h)) (chartDetSpec L W)
           (le_top : V.property.isoSpec.hom ''ᵁ U ≤ ⊤) hIs (chartSpecSec L W x))))
   have hf2 := (restrictFunctorComp_inv_apply V.property.isoSpec.hom
-      (Spec.map (affineRestriction X h)) (chartDetSpec L W) U h3 _).trans
+      (AlgebraicGeometry.Spec.map (affineRestriction X h)) (chartDetSpec L W) U h3 _).trans
     (resSec_globalRes (chartDetSpec L W) h3 (chartSpecSec L W x))
   have hf3 := (restrictFunctorCongr_hom_apply (isoSpec_hom_specMap_chartRestriction h)
       (chartDetSpec L W) U h4 _).trans
@@ -199,18 +201,18 @@ private theorem step_restrict_sec (L : PerfectTwoTermAmplitude X) {V W : X.affin
       (chartDetSpec L W) U h5 _).trans
     (resSec_globalRes (chartDetSpec L W) h5 (chartSpecSec L W x))
   have hf5 := (restrictFunctor_map_apply (X.homOfLE (AffineOpensGlue.coe_le_coe h))
-      ((Scheme.Modules.restrictFunctorIsoPullback W.property.isoSpec.hom).hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.property.isoSpec.hom).hom.app
         (chartDetSpec L W)) U _).trans
     (app_restrict_globalRes W.property.isoSpec.hom (chartDetSpec L W)
-      ((Scheme.Modules.restrictFunctorIsoPullback W.property.isoSpec.hom).hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W.property.isoSpec.hom).hom.app
           (chartDetSpec L W))
       (X.homOfLE (AffineOpensGlue.coe_le_coe h) ''ᵁ U) (chartSpecSec L W x))
-  refine Eq.trans (congrArg (fun z => Scheme.Modules.Hom.app (chartDetRestrictIso L h).hom U z)
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetRestrictIso L h).hom U z)
     hB1.symm) ?_
   refine Eq.trans (comp_app_apply (chartDetSpecRestrictIso L V).hom
     (chartDetRestrictIso L h).hom U _).symm ?_
   refine Eq.trans (ConcreteCategory.congr_hom
-    (congrArg (fun φ => Scheme.Modules.Hom.app φ U) (chartDetChase L h)) _) ?_
+    (congrArg (fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app φ U) (chartDetChase L h)) _) ?_
   refine Eq.trans (fiveCompApp _ _ _ _ _ U _) ?_
   rw [hf1, hf2, hf3, hf4]
   exact hf5
@@ -218,8 +220,8 @@ private theorem step_restrict_sec (L : PerfectTwoTermAmplitude X) {V W : X.affin
 /-- **Peeling the pushforward off the determinant on `W`** carries the section of `x` to the
 section of `x`. -/
 private theorem step_peelLe_sec (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens}
-    (h : V ≤ W) (x : chartDetModule L W) (U : ((V.val : X.Opens) : Scheme.{u}).Opens) :
-    Scheme.Modules.Hom.app
+    (h : V ≤ W) (x : chartDetModule L W) (U : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app
         (AffineOpensGlue.restrictPushforwardLeIso (AffineOpensGlue.coe_le_coe h)
           (chartDet L W)).hom U
         (globalRes (chartDet L W)
@@ -227,15 +229,15 @@ private theorem step_peelLe_sec (L : PerfectTwoTermAmplitude X) {V W : X.affineO
       globalRes (chartDet L W) (X.homOfLE (AffineOpensGlue.coe_le_coe h) ''ᵁ U)
         (chartTop L W x) := by
   have hA : (X.homOfLE (AffineOpensGlue.coe_le_coe h) ≫ (W.val : X.Opens).ι) ''ᵁ U ≤
-      (V.val : X.Opens).ι ''ᵁ U := le_of_eq (by simp only [Scheme.homOfLE_ι])
+      (V.val : X.Opens).ι ''ᵁ U := le_of_eq (by simp only [AlgebraicGeometry.Scheme.homOfLE_ι])
   have hB : (W.val : X.Opens).ι ''ᵁ (X.homOfLE (AffineOpensGlue.coe_le_coe h) ''ᵁ U) ≤
       (X.homOfLE (AffineOpensGlue.coe_le_coe h) ≫ (W.val : X.Opens).ι) ''ᵁ U :=
-    le_of_eq (by rw [← Scheme.Hom.comp_image])
+    le_of_eq (by rw [← AlgebraicGeometry.Scheme.Hom.comp_image])
   have hg1 := (restrictFunctorCongr_inv_apply (X.homOfLE_ι (AffineOpensGlue.coe_le_coe h))
-      ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) U hA _).trans
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) U hA _).trans
     (pushforward_resSec_globalRes (W.val : X.Opens).ι (chartDet L W) hA (chartTop L W x))
   have hg2 := (restrictFunctorComp_hom_apply (X.homOfLE (AffineOpensGlue.coe_le_coe h))
-      (W.val : X.Opens).ι ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W))
+      (W.val : X.Opens).ι ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W))
       U hB _).trans
     (pushforward_resSec_globalRes (W.val : X.Opens).ι (chartDet L W) hB (chartTop L W x))
   have hg3 := (restrictFunctor_mapIso_apply (X.homOfLE (AffineOpensGlue.coe_le_coe h))
@@ -246,35 +248,35 @@ private theorem step_peelLe_sec (L : PerfectTwoTermAmplitude X) {V W : X.affineO
         (le_of_eq ((W.val : X.Opens).ι.preimage_image_eq
           (X.homOfLE (AffineOpensGlue.coe_le_coe h) ''ᵁ U)).symm) (chartTop L W x)))
   refine Eq.trans (threeIsoHom_app
-    ((Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι (AffineOpensGlue.coe_le_coe h))).symm.app
-      ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)))
-    ((Scheme.Modules.restrictFunctorComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (X.homOfLE_ι (AffineOpensGlue.coe_le_coe h))).symm.app
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)))
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
       (W.val : X.Opens).ι).app
-      ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)))
-    ((Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)))
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).mapIso
       (AffineOpensGlue.restrictPushforwardIso (chartDet L W))) U _) ?_
-  refine Eq.trans (congrArg (fun z => Scheme.Modules.Hom.app
-      ((Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).mapIso
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).mapIso
         (AffineOpensGlue.restrictPushforwardIso (chartDet L W))).hom U
-      (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorComp
+      (AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp
         (X.homOfLE (AffineOpensGlue.coe_le_coe h)) (W.val : X.Opens).ι).hom.app
-          ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W))) U z)) hg1) ?_
-  refine Eq.trans (congrArg (fun z => Scheme.Modules.Hom.app
-      ((Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).mapIso
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W))) U z)) hg1) ?_
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (X.homOfLE (AffineOpensGlue.coe_le_coe h))).mapIso
         (AffineOpensGlue.restrictPushforwardIso (chartDet L W))).hom U z) hg2) ?_
   exact hg3
 
 /-- **The comparison of the glueing datum carries the section of the comparison of `x` to the
 section of `x`**, over an arbitrary open of the smaller chart. -/
 private theorem chartDetComp_hom_app_sec (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens}
-    (h : V ≤ W) (x : chartDetModule L W) (U : ((V.val : X.Opens) : Scheme.{u}).Opens) :
-    Scheme.Modules.Hom.app (chartDetComp L h).hom U
+    (h : V ≤ W) (x : chartDetModule L W) (U : ((V.val : X.Opens) : AlgebraicGeometry.Scheme.{u}).Opens) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetComp L h).hom U
         (globalRes (chartDet L V)
           ((V.val : X.Opens).ι ⁻¹ᵁ ((V.val : X.Opens).ι ''ᵁ U))
           (chartTop L V (chartRestrictDet L h x))) =
       globalRes (chartDet L W)
         ((W.val : X.Opens).ι ⁻¹ᵁ ((V.val : X.Opens).ι ''ᵁ U)) (chartTop L W x) := by
-  have hmid := (congrArg (fun z => Scheme.Modules.Hom.app (chartDetRestrictIso L h).hom U z)
+  have hmid := (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetRestrictIso L h).hom U z)
     (step_peelV_sec L V (chartRestrictDet L h x) U)).trans (step_restrict_sec L h x U)
   have hlast := symm_hom_app_apply_eq
     (AffineOpensGlue.restrictPushforwardLeIso (AffineOpensGlue.coe_le_coe h) (chartDet L W)) U
@@ -289,7 +291,7 @@ private theorem chartDetComp_hom_app_sec (L : PerfectTwoTermAmplitude X) {V W : 
     (globalRes (chartDet L V)
       ((V.val : X.Opens).ι ⁻¹ᵁ ((V.val : X.Opens).ι ''ᵁ U))
       (chartTop L V (chartRestrictDet L h x)))) ?_
-  exact (congrArg (fun z => Scheme.Modules.Hom.app
+  exact (congrArg (fun z => AlgebraicGeometry.Scheme.Modules.Hom.app
     (AffineOpensGlue.restrictPushforwardLeIso (AffineOpensGlue.coe_le_coe h)
       (chartDet L W)).symm.hom U z) hmid).trans hlast
 
@@ -297,11 +299,11 @@ private theorem chartDetComp_hom_app_sec (L : PerfectTwoTermAmplitude X) {V W : 
 to the preimage of `V` in `W` of the global section of `x` there. -/
 private theorem chartSection_restrict (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens}
     (h : V ≤ W) (x : chartDetModule L W) :
-    ((Scheme.Modules.pushforward (AffineOpensGlue.chart X W)).obj (chartDet L W)).val.map
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X W)).obj (chartDet L W)).val.map
         (homOfLE (show (V.val : X.Opens) ≤ (W.val : X.Opens) from h)).op
         (chartSection L W x) =
       globalRes (chartDet L W) ((W.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) (chartTop L W x) :=
-  (resSec_eq ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W))
+  (resSec_eq ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W))
       (homOfLE (show (V.val : X.Opens) ≤ (W.val : X.Opens) from h)).op
       (show (V.val : X.Opens) ≤ (W.val : X.Opens) from h) (chartSection L W x)).trans
     (pushforward_resSec_globalRes (W.val : X.Opens).ι (chartDet L W)
@@ -312,7 +314,7 @@ the global section of `y` restricted to that preimage. -/
 private theorem resSec_chartSection (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
     (y : chartDetModule L V)
     (h₁ : (V.val : X.Opens).ι ''ᵁ ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) ≤ (V.val : X.Opens)) :
-    resSec ((Scheme.Modules.pushforward (V.val : X.Opens).ι).obj (chartDet L V)) h₁
+    resSec ((AlgebraicGeometry.Scheme.Modules.pushforward (V.val : X.Opens).ι).obj (chartDet L V)) h₁
         (chartSection L V y) =
       globalRes (chartDet L V)
         ((V.val : X.Opens).ι ⁻¹ᵁ
@@ -325,7 +327,7 @@ private theorem resSec_chartSection (L : PerfectTwoTermAmplitude X) (V : X.affin
 private theorem resSec_chartTop (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens}
     (x : chartDetModule L W)
     (h₂ : (V.val : X.Opens) ≤ (V.val : X.Opens).ι ''ᵁ ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens))) :
-    resSec ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) h₂
+    resSec ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) h₂
         (globalRes (chartDet L W)
           ((W.val : X.Opens).ι ⁻¹ᵁ
             ((V.val : X.Opens).ι ''ᵁ ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens))))
@@ -342,7 +344,7 @@ private theorem localAppFun_chartSection_aux (L : PerfectTwoTermAmplitude X)
       globalRes (chartDet L W) ((W.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) (chartTop L W x) := by
   have h₁ : (V.val : X.Opens).ι ''ᵁ ((V.val : X.Opens).ι ⁻¹ᵁ
       (V.val : X.Opens)) ≤ (V.val : X.Opens) :=
-    Scheme.Hom.image_preimage_le _ _
+    AlgebraicGeometry.Scheme.Hom.image_preimage_le _ _
   have h₂ : (V.val : X.Opens) ≤ (V.val : X.Opens).ι ''ᵁ ((V.val : X.Opens).ι ⁻¹ᵁ
       (V.val : X.Opens)) :=
     le_of_eq (Stacks.AlgebraicGeometry.ModuleLimits.image_preimage_of_le
@@ -350,11 +352,11 @@ private theorem localAppFun_chartSection_aux (L : PerfectTwoTermAmplitude X)
   refine Eq.trans (localAppFun_eq (chartDetComp L h).hom
     (chartSection L V (chartRestrictDet L h x)) h₁ h₂) ?_
   refine Eq.trans (congrArg (fun z => resSec
-      ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) h₂
-      (Scheme.Modules.Hom.app (chartDetComp L h).hom ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) z))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) h₂
+      (AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetComp L h).hom ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)) z))
     (resSec_chartSection L V (chartRestrictDet L h x) h₁)) ?_
   refine Eq.trans (congrArg (fun z => resSec
-      ((Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) h₂ z)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (W.val : X.Opens).ι).obj (chartDet L W)) h₂ z)
     (chartDetComp_hom_app_sec L h x ((V.val : X.Opens).ι ⁻¹ᵁ (V.val : X.Opens)))) ?_
   exact resSec_chartTop L x h₂
 
@@ -368,7 +370,7 @@ theorem localAppFun_chartDetComp_chartSection (L : PerfectTwoTermAmplitude X)
     {V W : X.affineOpens} (h : V ≤ W) (x : chartDetModule L W) :
     localAppFun (chartDetComp L h).hom (V.val : X.Opens) le_rfl
         (chartSection L V (chartRestrictDet L h x)) =
-      ((Scheme.Modules.pushforward (AffineOpensGlue.chart X W)).obj (chartDet L W)).val.map
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (AffineOpensGlue.chart X W)).obj (chartDet L W)).val.map
         (homOfLE (show (V.val : X.Opens) ≤ (W.val : X.Opens) from h)).op
         (chartSection L W x) :=
   (localAppFun_chartSection_aux L h x).trans (chartSection_restrict L h x).symm
@@ -376,3 +378,4 @@ theorem localAppFun_chartDetComp_chartSection (L : PerfectTwoTermAmplitude X)
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

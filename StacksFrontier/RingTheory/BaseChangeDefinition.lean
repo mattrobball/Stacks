@@ -23,4 +23,4 @@ add_to_stacks 05G4 "The base change of the ring map `R → S` by `R → R'` is t
   `R' → S' = S ⊗[R] R'`, `r' ↦ 1 ⊗ r'`." Algebra.TensorProduct.includeRight
 
 add_to_stacks 05G4 "The base change of the `S`-module `M` is the `S' = S ⊗[R] R'`-module
-  `M ⊗[R] R'`." literalModule
+  `M ⊗[R] R'`." Stacks.literalModule

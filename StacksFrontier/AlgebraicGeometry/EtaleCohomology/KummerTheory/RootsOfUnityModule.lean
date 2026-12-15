@@ -44,39 +44,39 @@ variable {C : Type w} [Category.{v} C] [Preadditive C] (N : ℕ) [NeZero N]
 
 omit [NeZero N] in
 /-- Two natural numbers congruent modulo `N` act in the same way on an object killed by `N`. -/
-theorem nsmul_id_eq_of_modEq {A : C} (hA : N • 𝟙 A = 0) {a b : ℕ} (h : a ≡ b [MOD N]) :
+theorem _root_.Stacks.CategoryTheory.nsmul_id_eq_of_modEq {A : C} (hA : N • 𝟙 A = 0) {a b : ℕ} (h : a ≡ b [MOD N]) :
     a • 𝟙 A = b • 𝟙 A := by
   have hk : ∀ k : ℕ, (N * k) • 𝟙 A = 0 := fun k => by rw [mul_comm, mul_smul, hA, smul_zero]
   rw [← Nat.mod_add_div a N, ← Nat.mod_add_div b N, h, add_nsmul, add_nsmul, hk, hk]
 
 /-- The functor underlying `CategoryTheory.zmodScalarAction`. -/
-def zmodScalarFunctor (A : C) (hA : N • 𝟙 A = 0) : SingleObj (ZMod N) ⥤ C where
+def _root_.Stacks.CategoryTheory.zmodScalarFunctor (A : C) (hA : N • 𝟙 A = 0) : SingleObj (ZMod N) ⥤ C where
   obj _ := A
   map {_ _} a := ZMod.val (show ZMod N from a) • 𝟙 A
   map_id x := by
     rw [SingleObj.id_as_one]
     change ZMod.val (1 : ZMod N) • 𝟙 A = 𝟙 A
-    exact (nsmul_id_eq_of_modEq N hA (b := 1)
+    exact (Stacks.CategoryTheory.nsmul_id_eq_of_modEq N hA (b := 1)
       (by rw [ZMod.val_one_eq_one_mod]; exact Nat.mod_modEq 1 N)).trans (one_nsmul _)
   map_comp {_ _ _} a b := by
     rw [SingleObj.comp_as_mul]
     change ZMod.val ((show ZMod N from b) * (show ZMod N from a)) • 𝟙 A =
       (ZMod.val (show ZMod N from a) • 𝟙 A) ≫ (ZMod.val (show ZMod N from b) • 𝟙 A)
     rw [Preadditive.nsmul_comp, Preadditive.comp_nsmul, Category.comp_id, smul_smul]
-    exact nsmul_id_eq_of_modEq N hA (by rw [ZMod.val_mul, mul_comm]; exact Nat.mod_modEq _ N)
+    exact Stacks.CategoryTheory.nsmul_id_eq_of_modEq N hA (by rw [ZMod.val_mul, mul_comm]; exact Nat.mod_modEq _ N)
 
 /-- The functor `CategoryTheory.zmodScalarFunctor` is additive. -/
-instance (A : C) (hA : N • 𝟙 A = 0) : (zmodScalarFunctor N A hA).Additive where
+instance _root_.Stacks.CategoryTheory.instAdditiveSingleObjZModZmodScalarFunctor (A : C) (hA : N • 𝟙 A = 0) : (Stacks.CategoryTheory.zmodScalarFunctor N A hA).Additive where
   map_add {_ _ a b} := by
     change ZMod.val ((show ZMod N from a) + (show ZMod N from b)) • 𝟙 A =
       ZMod.val (show ZMod N from a) • 𝟙 A + ZMod.val (show ZMod N from b) • 𝟙 A
     rw [← add_nsmul]
-    exact nsmul_id_eq_of_modEq N hA (by rw [ZMod.val_add]; exact Nat.mod_modEq _ N)
+    exact Stacks.CategoryTheory.nsmul_id_eq_of_modEq N hA (by rw [ZMod.val_add]; exact Nat.mod_modEq _ N)
 
 /-- An object of a preadditive category killed by `N` as a `ℤ/N`-module object: the additive
 functor from the one-object category on `ℤ/N` sending `a` to `a.val • 𝟙`. -/
-def zmodScalarAction (A : C) (hA : N • 𝟙 A = 0) : SingleObj (ZMod N) ⥤+ C :=
-  AdditiveFunctor.of (zmodScalarFunctor N A hA)
+def _root_.Stacks.CategoryTheory.zmodScalarAction (A : C) (hA : N • 𝟙 A = 0) : SingleObj (ZMod N) ⥤+ C :=
+  AdditiveFunctor.of (Stacks.CategoryTheory.zmodScalarFunctor N A hA)
 
 end CategoryTheory
 
@@ -98,8 +98,8 @@ roots of unity, which is killed by `N`, with `a ∈ ℤ/N` acting through `a.val
   sga "4½ Arcata 2.2.4",
   sga "4½ Arcata 6.1" "special case"]
 def rootsOfUnityModule : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v} (ZMod N)) :=
-  (scalarActionToModuleSheaf X.smallEtaleTopology (ZMod N)).obj
-    (zmodScalarAction N (rootsOfUnitySheaf.{u, v} X N) (nsmul_id_rootsOfUnitySheaf_univ X N))
+  (CategoryTheory.scalarActionToModuleSheaf X.smallEtaleTopology (ZMod N)).obj
+    (CategoryTheory.zmodScalarAction N (rootsOfUnitySheaf.{u, v} X N) (nsmul_id_rootsOfUnitySheaf_univ X N))
 
 /-- The underlying abelian sheaf of `μ_N` as a sheaf of `ℤ/N`-modules is `μ_N`. -/
 def rootsOfUnityModuleForgetIso :

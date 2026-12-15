@@ -61,17 +61,19 @@ chosen representatives (`AlgebraicGeometry.essentiallySmall_schemeSizeBelow`).
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For every cardinal `c` there is a set of schemes containing a scheme isomorphic to each scheme
 of size at most `c` (Stacks 000I). -/
 public theorem exists_small_representatives_size_le (c : Cardinal.{u}) :
-    ∃ Q : ObjectProperty Scheme.{u}, ObjectProperty.Small.{u} Q ∧
-      ∀ T : Scheme.{u}, T.size ≤ c → ∃ T', Q T' ∧ Nonempty (T ≅ T') := by
+    ∃ Q : ObjectProperty AlgebraicGeometry.Scheme.{u}, ObjectProperty.Small.{u} Q ∧
+      ∀ T : AlgebraicGeometry.Scheme.{u}, (AlgebraicGeometry.Scheme.size T) ≤ c → ∃ T', Q T' ∧ Nonempty (T ≅ T') := by
   have hκ : ℵ₀ ≤ Order.succ (max c ℵ₀) := (le_max_right _ _).trans (Order.le_succ _)
   have := essentiallySmall_schemeSizeBelow _ hκ
   obtain ⟨Q, hQ, hle⟩ := ObjectProperty.EssentiallySmall.exists_small_le'
@@ -81,7 +83,7 @@ public theorem exists_small_representatives_size_le (c : Cardinal.{u}) :
   exact ⟨T', hT', e⟩
 
 /-- A chosen set of schemes containing a scheme isomorphic to each scheme of size at most `c`. -/
-public noncomputable def sizeLeRepresentatives (c : Cardinal.{u}) : ObjectProperty Scheme.{u} :=
+public noncomputable def sizeLeRepresentatives (c : Cardinal.{u}) : ObjectProperty AlgebraicGeometry.Scheme.{u} :=
   (exists_small_representatives_size_le c).choose
 
 /-- The chosen representatives of the schemes of size at most `c` form a set. -/
@@ -90,44 +92,44 @@ public instance small_sizeLeRepresentatives (c : Cardinal.{u}) :
   (exists_small_representatives_size_le c).choose_spec.1
 
 /-- Every scheme of size at most `c` is isomorphic to one of the chosen representatives. -/
-public theorem exists_sizeLeRepresentatives_iso {c : Cardinal.{u}} {T : Scheme.{u}}
-    (hT : T.size ≤ c) : ∃ T', sizeLeRepresentatives c T' ∧ Nonempty (T ≅ T') :=
+public theorem exists_sizeLeRepresentatives_iso {c : Cardinal.{u}} {T : AlgebraicGeometry.Scheme.{u}}
+    (hT : (AlgebraicGeometry.Scheme.size T) ≤ c) : ∃ T', sizeLeRepresentatives c T' ∧ Nonempty (T ≅ T') :=
   (exists_small_representatives_size_le c).choose_spec.2 T hT
 
 /-- One step of the construction in the proof of Stacks 000J: to a collection `Q` of schemes add
 the chosen limits and colimits, in the category of schemes, of the countable diagrams with values
 in `Q` that have one, and representatives of the schemes of size at most `Bound(size S)` for
 each `S` in `Q`. The countable diagram categories are the members of `SmallCategoryOfSet ℕ`. -/
-public noncomputable def bigSchemeCategoryStep (Q : ObjectProperty Scheme.{u}) :
-    ObjectProperty Scheme.{u} :=
+public noncomputable def bigSchemeCategoryStep (Q : ObjectProperty AlgebraicGeometry.Scheme.{u}) :
+    ObjectProperty AlgebraicGeometry.Scheme.{u} :=
   Q ⊔ (⨆ S : SmallCategoryOfSet ℕ, Q.strictLimitsOfShape S.obj) ⊔
     (⨆ S : SmallCategoryOfSet ℕ, Q.strictColimitsOfShape S.obj) ⊔
-    (⨆ X : Subtype Q, sizeLeRepresentatives (Cardinal.stacksBound X.val.size))
+    (⨆ X : Subtype Q, sizeLeRepresentatives (Cardinal.stacksBound (AlgebraicGeometry.Scheme.size X.val)))
 
 /-- A step of the construction keeps every scheme already present. -/
-public theorem le_bigSchemeCategoryStep (Q : ObjectProperty Scheme.{u}) :
+public theorem le_bigSchemeCategoryStep (Q : ObjectProperty AlgebraicGeometry.Scheme.{u}) :
     Q ≤ bigSchemeCategoryStep Q :=
   le_sup_left.trans (le_sup_left.trans le_sup_left)
 
 /-- A step of the construction applied to a set of schemes gives a set of schemes. -/
-public theorem small_bigSchemeCategoryStep (Q : ObjectProperty Scheme.{u})
+public theorem small_bigSchemeCategoryStep (Q : ObjectProperty AlgebraicGeometry.Scheme.{u})
     [ObjectProperty.Small.{u} Q] : ObjectProperty.Small.{u} (bigSchemeCategoryStep Q) := by
   unfold bigSchemeCategoryStep
   infer_instance
 
 /-- The stage indexed by the ordinal `β` in the proof of Stacks 000J, starting from `S₀`. -/
-public noncomputable def bigSchemeCategoryStage (S₀ : Set Scheme.{u}) (β : Ordinal.{u}) :
-    ObjectProperty Scheme.{u} :=
+public noncomputable def bigSchemeCategoryStage (S₀ : Set AlgebraicGeometry.Scheme.{u}) (β : Ordinal.{u}) :
+    ObjectProperty AlgebraicGeometry.Scheme.{u} :=
   supTransfiniteIterate bigSchemeCategoryStep β (· ∈ S₀)
 
 /-- The objects of the category `Sch_α` of Stacks 000J constructed from `S₀` and an ordinal `β`
 of uncountable cofinality: the union of the stages below `β`, which for `β` a limit ordinal is
 the stage indexed by `β`. -/
-public noncomputable def bigSchemeCategory (S₀ : Set Scheme.{u}) (β : Ordinal.{u}) :
-    ObjectProperty Scheme.{u} :=
+public noncomputable def bigSchemeCategory (S₀ : Set AlgebraicGeometry.Scheme.{u}) (β : Ordinal.{u}) :
+    ObjectProperty AlgebraicGeometry.Scheme.{u} :=
   bigSchemeCategoryStage S₀ β
 
-variable {S₀ : Set Scheme.{u}} {β : Ordinal.{u}}
+variable {S₀ : Set AlgebraicGeometry.Scheme.{u}} {β : Ordinal.{u}}
 
 /-- The stages of the construction increase. -/
 public theorem bigSchemeCategoryStage_mono {o o' : Ordinal.{u}} (h : o ≤ o') :
@@ -152,7 +154,7 @@ public instance small_bigSchemeCategory [Small.{u} S₀] :
   small_bigSchemeCategoryStage β
 
 /-- **Stacks 000J (1).** Every scheme of `S₀` is an object of `Sch_α`. -/
-public theorem bigSchemeCategory_of_mem {X : Scheme.{u}} (hX : X ∈ S₀) :
+public theorem bigSchemeCategory_of_mem {X : AlgebraicGeometry.Scheme.{u}} (hX : X ∈ S₀) :
     bigSchemeCategory S₀ β X := by
   have h : bigSchemeCategoryStage S₀ ⊥ X := by
     simp only [bigSchemeCategoryStage, supTransfiniteIterate_bot]
@@ -175,12 +177,12 @@ public theorem isSuccLimit_of_aleph0_lt_cof : Order.IsSuccLimit β :=
   Ordinal.one_lt_cof_iff.1 (one_lt_aleph0.trans hβ)
 
 /-- An object of `Sch_α` lies in some stage below `β`. -/
-public theorem bigSchemeCategory_iff {X : Scheme.{u}} :
+public theorem bigSchemeCategory_iff {X : AlgebraicGeometry.Scheme.{u}} :
     bigSchemeCategory S₀ β X ↔ ∃ o < β, bigSchemeCategoryStage S₀ o X :=
   supTransfiniteIterate_apply_iff_of_isSuccLimit _ _ (isSuccLimit_of_aleph0_lt_cof hβ) X
 
 /-- A step applied to a stage below `β` stays inside `Sch_α`. -/
-public theorem bigSchemeCategory_of_step {o : Ordinal.{u}} (ho : o < β) {X : Scheme.{u}}
+public theorem bigSchemeCategory_of_step {o : Ordinal.{u}} (ho : o < β) {X : AlgebraicGeometry.Scheme.{u}}
     (hX : bigSchemeCategoryStep (bigSchemeCategoryStage S₀ o) X) : bigSchemeCategory S₀ β X :=
   (bigSchemeCategory_iff hβ).2 ⟨Order.succ o, (isSuccLimit_of_aleph0_lt_cof hβ).succ_lt ho,
     (bigSchemeCategoryStage_succ o).symm ▸ hX⟩
@@ -188,7 +190,7 @@ public theorem bigSchemeCategory_of_step {o : Ordinal.{u}} (ho : o < β) {X : Sc
 /-- Every countable family of objects of `Sch_α` lies in a single stage below `β`; this is where
 the cofinality of `β` is used. -/
 public theorem exists_lt_forall_bigSchemeCategoryStage {ι : Type*} [Countable ι]
-    (X : ι → Scheme.{u}) (hX : ∀ i, bigSchemeCategory S₀ β (X i)) :
+    (X : ι → AlgebraicGeometry.Scheme.{u}) (hX : ∀ i, bigSchemeCategory S₀ β (X i)) :
     ∃ o < β, ∀ i, bigSchemeCategoryStage S₀ o (X i) := by
   choose o ho hXo using fun i => (bigSchemeCategory_iff hβ).1 (hX i)
   obtain ⟨m, hm, hom⟩ := Ordinal.exists_lt_forall_le_of_aleph0_lt_cof hβ o ho
@@ -196,8 +198,8 @@ public theorem exists_lt_forall_bigSchemeCategoryStage {ι : Type*} [Countable �
 
 /-- **Stacks 000J (2).** For an object `S` of `Sch_α` and a scheme `T` of size at most
 `Bound(size S)`, there is an object of `Sch_α` isomorphic to `T`. -/
-public theorem exists_bigSchemeCategory_iso_of_size_le {S T : Scheme.{u}}
-    (hS : bigSchemeCategory S₀ β S) (hT : T.size ≤ Cardinal.stacksBound S.size) :
+public theorem exists_bigSchemeCategory_iso_of_size_le {S T : AlgebraicGeometry.Scheme.{u}}
+    (hS : bigSchemeCategory S₀ β S) (hT : (AlgebraicGeometry.Scheme.size T) ≤ Cardinal.stacksBound (AlgebraicGeometry.Scheme.size S)) :
     ∃ S', bigSchemeCategory S₀ β S' ∧ Nonempty (T ≅ S') := by
   obtain ⟨o, ho, hSo⟩ := (bigSchemeCategory_iff hβ).1 hS
   obtain ⟨S', hS', e⟩ := exists_sizeLeRepresentatives_iso hT
@@ -297,3 +299,4 @@ public theorem preservesPullbacks_bigSchemeCategory_ι :
 end
 
 end AlgebraicGeometry
+end Stacks

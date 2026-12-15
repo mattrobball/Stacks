@@ -34,23 +34,23 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [IsProper f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
-  [IsAlgClosed kbar] [IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
+  [IsAlgClosed kbar] [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [Smooth (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
   [IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k kbar))]
 
@@ -65,13 +65,13 @@ finite field `k` with `X_k̄` a smooth proper curve and `ℓ` invertible in `k̄
 theorem LAdicSheaf.exists_isUnit_det_transpose_mul_mul_eq_card_smul (hℓ : IsUnit (ℓ : kbar))
     {ι' : Type*} [Fintype ι'] [DecidableEq ι']
     (bV : Module.Basis ι' ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
-      (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ))) :
+      (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ))) :
     ∃ J : Matrix ι' ι' ℚ_[ℓ], IsUnit J.det ∧
       (LinearMap.toMatrix bV bV (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ)).hom)ᵀ * J *
         LinearMap.toMatrix bV bV (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
-          (CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
+          (AlgebraicGeometry.CompactificationOf.ofProper f) kbar p q hcard (LAdicSheaf.constantSystem B X ℓ)
             ((1 : ℕ) : ℤ)).hom =
       (Fintype.card k : ℚ_[ℓ]) • J := by
   have h : ∀ n, ℓ ^ (n + 1) ∣ ℓ ^ (n + 1 + 1) := fun n => pow_dvd_pow ℓ (by omega)
@@ -83,7 +83,7 @@ theorem LAdicSheaf.exists_isUnit_det_transpose_mul_mul_eq_card_smul (hℓ : IsUn
       (ExtensionTorsor.unitSheaf (ℓ ^ (n + 1))) := fun n =>
     (LevelChange.restrict _ (h n)).mapIso (ψ n)
   let T := LAdicSheaf.geometricCompactlySupportedCohomologySystem B X ℓ f
-    (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)
+    (AlgebraicGeometry.CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)
   have hsq : ∀ n x, LevelChange.extMap _ (h n) (ExtensionTorsor.unitSheaf (ℓ ^ (n + 1))) 1
       (Φ n (TowerLimit.tr T (Nat.le_succ n) x)) =
       (Φ (n + 1) x).comp (Ext.mk₀ (LevelChange.reduction _ (h n) ≫ (ψ' n).hom)) (add_zero 1) :=

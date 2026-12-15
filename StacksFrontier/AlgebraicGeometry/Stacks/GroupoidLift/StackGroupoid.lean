@@ -32,18 +32,20 @@ a category fibred in groupoids rather than a sheaf of sets
 * `AlgebraicGeometry.Stack.GroupoidLift.stackGroupoid`: the groupoid.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -57,7 +59,7 @@ noncomputable abbrev pt {C : SmallAlg (ringOf B S hS T') B.cutoff}
 /-- The object `a(ι ∘ Spec u)` of `𝒳` over `Spec C`. -/
 noncomputable abbrev ξ {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (u : P.obj →ₐ[ringOf B S hS T'] C.obj) : 𝒳.val.obj :=
-  (CatFiberedInGroupoids.homFunctor a).obj (pt ι u)
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj (pt ι u)
 
 /-- Composing the point `ι ∘ Spec u` with `Spec h` gives the point `ι ∘ Spec (h ∘ u)`. -/
 theorem specOverMap_comp_pt {C D : SmallAlg (ringOf B S hS T') B.cutoff} (h : C ⟶ D)
@@ -70,7 +72,7 @@ theorem specOverMap_comp_pt {C D : SmallAlg (ringOf B S hS T') B.cutoff} (h : C 
 /-- The arrow `ξ (h ∘ u) ⟶ ξ u` over `Spec h`. -/
 noncomputable def trans {C D : SmallAlg (ringOf B S hS T') B.cutoff} (h : C ⟶ D)
     (u : P.obj →ₐ[ringOf B S hS T'] C.obj) : ξ a ι (h.hom.hom.comp u) ⟶ ξ a ι u :=
-  (CatFiberedInGroupoids.homFunctor a).map
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor a).map
     (Over.homMk (specOverMap h) (specOverMap_comp_pt ι h u) :
       pt ι (h.hom.hom.comp u) ⟶ pt ι u)
 
@@ -95,17 +97,17 @@ instance trans_isStronglyCartesian {C D : SmallAlg (ringOf B S hS T') B.cutoff} 
 /-- The arrow over `Spec` of the identity is the identity. -/
 theorem trans_id {C : SmallAlg (ringOf B S hS T') B.cutoff}
     (u : P.obj →ₐ[ringOf B S hS T'] C.obj) : trans a ι (𝟙 C) u = 𝟙 _ :=
-  (congrArg (CatFiberedInGroupoids.homFunctor a).map
+  (congrArg (CategoryTheory.CatFiberedInGroupoids.homFunctor a).map
     (Over.OverMorphism.ext (specOverMap_id C))).trans
-    ((CatFiberedInGroupoids.homFunctor a).map_id _)
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map_id _)
 
 /-- The arrow over `Spec (g ∘ h)` is the composite of the arrows over `Spec g` and `Spec h`. -/
 theorem trans_comp {C D E : SmallAlg (ringOf B S hS T') B.cutoff} (h : C ⟶ D) (g : D ⟶ E)
     (u : P.obj →ₐ[ringOf B S hS T'] C.obj) :
     trans a ι (h ≫ g) u = trans a ι g (h.hom.hom.comp u) ≫ trans a ι h u :=
-  (congrArg (CatFiberedInGroupoids.homFunctor a).map
+  (congrArg (CategoryTheory.CatFiberedInGroupoids.homFunctor a).map
     (Over.OverMorphism.ext (specOverMap_comp h g))).trans
-    ((CatFiberedInGroupoids.homFunctor a).map_comp _ _)
+    ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).map_comp _ _)
 
 /-- The object `ξ u` lies over `Spec C`. -/
 theorem ξ_obj {C : SmallAlg (ringOf B S hS T') B.cutoff}
@@ -326,3 +328,4 @@ noncomputable def stackGroupoid : Groupoid (ringOf B S hS T') B.cutoff P.obj whe
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

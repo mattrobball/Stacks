@@ -48,6 +48,7 @@ which all functions in the prime vanish; this is what `evalSpectrum` inverts.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w r
@@ -520,3 +521,4 @@ theorem isColimit_functionRingCocone
   exact ⟨Opposite.op j, g, hg⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

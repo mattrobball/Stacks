@@ -17,6 +17,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Tor via finite free presentations
@@ -545,3 +546,4 @@ theorem torShiftIsoApp_naturality (q : ℕ) (M : ModuleCat A) {t : ℕ} (φ : (F
   rw [torShiftIsoApp_hom q M φ hφ N hrel, torShiftIsoApp_hom q M φ hφ N' hrel]
   exact leftDerived_map_comp_torOneCxSES_δ M φ hφ f (HasProjectiveResolution.out (Z := N)).some
     (HasProjectiveResolution.out (Z := N')).some (q + 2) (q + 1) hrel
+end Stacks

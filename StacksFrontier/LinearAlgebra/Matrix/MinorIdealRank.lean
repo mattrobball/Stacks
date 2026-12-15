@@ -38,6 +38,7 @@ statement.
 * [Stacks Project, Tag 07Z9](https://stacks.math.columbia.edu/tag/07Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace StacksDraft.MinorRank
@@ -132,3 +133,4 @@ theorem minorIdeal_eq_top_iff_le_rank {K : Type*} [Field K] {b a : ℕ}
 end StacksDraft.MinorRank
 
 end
+end Stacks

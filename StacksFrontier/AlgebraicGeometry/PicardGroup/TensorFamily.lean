@@ -43,7 +43,7 @@ depends on the order and the repetitions of `l`, but its class in `Pic(X)` does 
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -77,23 +77,23 @@ theorem schemeTensorList_cons (X : Scheme.{u})
 invertibility of the structure sheaf. -/
 theorem isInvertible_schemeTensorList (X : Scheme.{u})
     (L : ι → SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : ∀ i, IsInvertible X.presheaf X.ringCatIsSheaf (L i)) (l : List ι) :
-    IsInvertible X.presheaf X.ringCatIsSheaf (schemeTensorList X L l) := by
+    (hL : ∀ i, IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (L i)) (l : List ι) :
+    IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensorList X L l) := by
   induction l with
-  | nil => exact isInvertible_unit X.presheaf X.ringCatIsSheaf
+  | nil => exact isInvertible_unit X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
   | cons i l ih => exact isInvertible_schemeTensor X (L i) (schemeTensorList X L l) (hL i) ih
 
 /-- **The class in `Pic(X)` of `⨂_{i ∈ l} L i` is the sum over `l` of the classes.** -/
 theorem picardClass_schemeTensorList (X : Scheme.{u})
     (L : ι → SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : ∀ i, IsInvertible X.presheaf X.ringCatIsSheaf (L i)) (l : List ι) :
-    picardClass X.presheaf X.ringCatIsSheaf (schemeTensorList X L l)
+    (hL : ∀ i, IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (L i)) (l : List ι) :
+    picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensorList X L l)
         (isInvertible_schemeTensorList X L hL l) =
-      (l.map fun i => picardClass X.presheaf X.ringCatIsSheaf (L i) (hL i)).sum := by
+      (l.map fun i => picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (L i) (hL i)).sum := by
   induction l with
   | nil =>
       rw [List.map_nil, List.sum_nil]
-      exact (picardClass_eq_zero_iff X.presheaf X.ringCatIsSheaf _
+      exact (picardClass_eq_zero_iff X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) _
         (isInvertible_schemeTensorList X L hL [])).mpr ⟨Iso.refl _⟩
   | cons i l ih =>
       have h := picardClass_schemeTensor X (L i) (schemeTensorList X L l) (hL i)
@@ -106,24 +106,24 @@ classes.** The object is formed over `s.toList`; the class does not depend on wh
 elements of `s` is chosen, because this sum does not. -/
 theorem picardClass_schemeTensorList_toList (X : Scheme.{u})
     (L : ι → SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    (hL : ∀ i, IsInvertible X.presheaf X.ringCatIsSheaf (L i)) (s : Finset ι) :
-    picardClass X.presheaf X.ringCatIsSheaf (schemeTensorList X L s.toList)
+    (hL : ∀ i, IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (L i)) (s : Finset ι) :
+    picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (schemeTensorList X L s.toList)
         (isInvertible_schemeTensorList X L hL s.toList) =
-      ∑ i ∈ s, picardClass X.presheaf X.ringCatIsSheaf (L i) (hL i) := by
+      ∑ i ∈ s, picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) (L i) (hL i) := by
   rw [picardClass_schemeTensorList, Finset.sum_map_toList]
 
 /-- **The pullback class of `⨂_{i ∈ l} L i` is the sum over `l` of the pullback classes**, by
 Tag 01CD and the triviality of the pullback of the structure sheaf. -/
 theorem pullbackPicardClass_schemeTensorList (φ : X ⟶ Y)
     (L : ι → SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : ∀ i, IsInvertible Y.presheaf Y.ringCatIsSheaf (L i)) (l : List ι) :
+    (hL : ∀ i, IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) (L i)) (l : List ι) :
     pullbackPicardClass φ (schemeTensorList Y L l)
         (isInvertible_schemeTensorList Y L hL l) =
       (l.map fun i => pullbackPicardClass φ (L i) (hL i)).sum := by
   induction l with
   | nil =>
       rw [List.map_nil, List.sum_nil]
-      exact pullbackPicardClass_unit φ (isInvertible_unit Y.presheaf Y.ringCatIsSheaf)
+      exact pullbackPicardClass_unit φ (isInvertible_unit Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y))
   | cons i l ih =>
       have h := pullbackPicardClass_schemeTensor φ (L i) (schemeTensorList Y L l) (hL i)
         (isInvertible_schemeTensorList Y L hL l)
@@ -134,7 +134,7 @@ theorem pullbackPicardClass_schemeTensorList (φ : X ⟶ Y)
 classes.** -/
 theorem pullbackPicardClass_schemeTensorList_toList (φ : X ⟶ Y)
     (L : ι → SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
-    (hL : ∀ i, IsInvertible Y.presheaf Y.ringCatIsSheaf (L i)) (s : Finset ι) :
+    (hL : ∀ i, IsInvertible Y.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf Y) (L i)) (s : Finset ι) :
     pullbackPicardClass φ (schemeTensorList Y L s.toList)
         (isInvertible_schemeTensorList Y L hL s.toList) =
       ∑ i ∈ s, pullbackPicardClass φ (L i) (hL i) := by

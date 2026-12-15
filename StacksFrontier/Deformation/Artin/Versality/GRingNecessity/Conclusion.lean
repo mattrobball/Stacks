@@ -46,11 +46,12 @@ and is written `_e` (an alpha-equivalent statement, avoiding the unused variable
 * [Stacks Project, Tag 07X7](https://stacks.math.columbia.edu/tag/07X7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory IsLocalRing
 
 universe u
 
@@ -62,7 +63,7 @@ the local ring of `U` at `u₀` realizes `ξ`. This is copied verbatim from the 
 formalization of Stacks 07XH (see the implementation notes). -/
 def AlgebraizationConclusion (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
       (AlgebraicGeometry.BigFppfOver B S hS))
     (ξ : Deformation.Artin.FormalObject B S hS 𝒳.val.p) : Prop :=
   ∃ (U : Over S) (u₀ : U.left)
@@ -95,3 +96,4 @@ def AlgebraizationConclusion (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme
 end Deformation.Artin
 
 end
+end Stacks

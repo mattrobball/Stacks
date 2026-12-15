@@ -38,7 +38,7 @@ namespace Stacks.PicardCurve
 cohomology of its representative. -/
 theorem classFibreRank_eq_finrank {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsProper f] (L : Stacks.Picard.ofScheme X) (t : Spec (.of k)) (n : ℕ) :
-    classFibreRank f L t n = Module.finrank k (cohomologyOverField k f (rep L) n) := by
+    classFibreRank f L t n = Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (rep L) n) := by
   obtain rfl : t = (𝟙 (Spec (.of k)) : Spec (.of k) ⟶ Spec (.of k)) (IsLocalRing.closedPoint k) :=
     Subsingleton.elim _ _
   have hφ := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k (Spec (.of k))
@@ -57,29 +57,29 @@ namespace Stacks.PicardFunctor
 
 open Stacks.PicardCurve
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 (Spec (.of k)))
-  [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
 
-omit [IsCurve k (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)]
-  [Smooth (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)] in
+omit [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
+  [Smooth (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] in
 /-- The base change of `X` along the base object is identified with `X` compatibly with the
 projections. -/
 theorem isPullback_baseChangeBaseOverIso :
     IsPullback (baseChangeBaseOverIso B hX hk f).hom (B.inclusion.map f)
       (baseChangeProj B hX hk f (baseOver B hk)) (𝟙 _) :=
   IsPullback.of_horiz_isIso ⟨by
-    simp [baseChangeBaseOverIso, pullbackRightIdIso, baseChangeProj]⟩
+    simp [baseChangeBaseOverIso, CategoryTheory.Limits.pullbackRightIdIso, baseChangeProj]⟩
 
 /-- **The fibre degree of a point of `Pic_{X/k}(Spec k)` is the degree of the corresponding
 invertible module.** -/
 theorem curveFibreDegree_picardBaseAddEquiv_eq_picardDegree (L : Stacks.Picard.ofScheme X)
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk)) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk)) :
     curveFibreDegree B hX hk f σ hσ (baseOver B hk)
         (picardBaseAddEquiv B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) L) t =
-      picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
+      AlgebraicGeometry.picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
         (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace L) := by
   change fibreDegree B hX hk f σ hσ _ _ (toPicardFunctorHom B hX hk f (baseOver B hk)
     (picardAtBaseOverAddEquiv B hX hk f L)) t = _
@@ -110,9 +110,9 @@ variable [(picardFunctor B hX hk f).IsRepresentable]
 degree of the invertible module corresponding to `p`.** -/
 theorem curveFibreDegree_picardHomEquiv_eq_picardDegree
     (p : baseOver B hk ⟶ picardSchemeOver B hX hk f)
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk)) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk)) :
     curveFibreDegree B hX hk f σ hσ (baseOver B hk) (picardHomEquiv B hX hk f p) t =
-      picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
+      AlgebraicGeometry.picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
         (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
           (picardPointsEquiv B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)
             p)) := by
@@ -127,7 +127,7 @@ theorem exists_comp_picardDegreeComponentι_iff_picardDegree (d : ℤ)
     (p : baseOver B hk ⟶ picardSchemeOver B hX hk f) :
     (∃ q : baseOver B hk ⟶ picardSchemeDegreeComponent B hX hk f σ hσ d,
         q ≫ picardSchemeDegreeComponentι B hX hk f σ hσ d = p) ↔
-      picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
+      AlgebraicGeometry.picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
         (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
           (picardPointsEquiv B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ) p)) =
         d := by
@@ -139,9 +139,9 @@ omit [(picardFunctor B hX hk f).IsRepresentable] in
 /-- The fibre degree of a point of `Pic_{X/k}(Spec k)` is the degree of the corresponding class
 of `Pic(X)`. -/
 theorem curveFibreDegree_baseOver_eq (ξ : (picardFunctor B hX hk f).obj (op (baseOver B hk)))
-    (t : (BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk)) :
+    (t : (AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj (baseOver B hk)) :
     curveFibreDegree B hX hk f σ hσ (baseOver B hk) ξ t =
-      picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
+      AlgebraicGeometry.picardDegree k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f)
         (Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
           ((picardBaseAddEquiv B hX hk f σ hσ
             (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)).symm ξ)) := by
@@ -151,11 +151,11 @@ theorem curveFibreDegree_baseOver_eq (ξ : (picardFunctor B hX hk f).obj (op (ba
 /-- **The degree-zero points of `Pic_{X/k}(Spec k)` are `Pic⁰(X)`.** -/
 def degreeZeroBaseAddEquiv :
     fibreDegreeZeroAddSubgroup B hX hk f σ hσ (baseOver B hk) ≃+
-      picardDegreeZero k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f) where
+      AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f) where
   toFun ξ := ⟨Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
       ((picardBaseAddEquiv B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)).symm
         ξ.val), by
-    rw [mem_picardDegreeZero_iff, ← curveFibreDegree_baseOver_eq B hX hk f σ hσ ξ.val
+    rw [AlgebraicGeometry.mem_picardDegreeZero_iff, ← curveFibreDegree_baseOver_eq B hX hk f σ hσ ξ.val
       (IsLocalRing.closedPoint k)]
     exact ξ.property _⟩
   invFun y := ⟨picardBaseAddEquiv B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)
@@ -175,7 +175,7 @@ object of the site. -/
 def tensorUnitIsoOverPostBaseOver :
     (Over.post (X := B.obj hk) B.inclusion).obj (baseOver B hk) ≅
       𝟙_ (Over (B.inclusion.obj (B.obj hk))) :=
-  haveI := preservesTerminal_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  haveI := AlgebraicGeometry.preservesTerminal_overPost_bigFppfInclusion B (Spec (.of k)) hk
   ((isTerminalBaseOver B hk).isTerminalObj (Over.post (X := B.obj hk) B.inclusion)).uniqueUpToIso
     isTerminalTensorUnit
 
@@ -206,10 +206,10 @@ def picardDegreeZeroPointsMulEquiv :
     (𝟙_ (Over (B.inclusion.obj (B.obj hk))) ⟶
         (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X) ≃*
       Multiplicative
-        (picardDegreeZero k (B.inclusion.map f)
+        (AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f)
           (topologicalKrullDim_le_one_of_isCurve B hX hk f)) := by
-  letI : CartesianMonoidalCategory (BigFppfOver B (Spec (.of k)) hk) := .ofHasFiniteProducts
-  haveI := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  letI : CartesianMonoidalCategory (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) := .ofHasFiniteProducts
+  haveI := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
   letI : (Over.post (X := B.obj hk) B.inclusion).Monoidal := .ofChosenFiniteProducts _
   letI := degreeZeroGrpObj B hX hk f σ hσ
   let i := tensorUnitIsoOverPostBaseOver B hk
@@ -222,7 +222,7 @@ def picardDegreeZeroPointsMulEquiv :
       left_inv := fun a => by simp
       right_inv := fun b => by simp
       map_mul' := fun a b => MonObj.comp_mul _ _ _ }
-  let e₂ := ((fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).homMulEquiv
+  let e₂ := ((AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).homMulEquiv
     (X := baseOver B hk) (M := picardSchemeDegreeComponent B hX hk f σ hσ 0)).symm
   exact e₁.trans (e₂.trans ((degreeZeroSitePointsMulEquiv B hX hk f σ hσ).trans
     (degreeZeroBaseAddEquiv B hX hk f σ hσ).toMultiplicative))
@@ -233,7 +233,7 @@ take. -/
 def picardDegreeZeroPoints
     (a : 𝟙_ (Over (B.inclusion.obj (B.obj hk))) ⟶
       (picardDegreeZeroSubgroup B hX hk f σ hσ).carrier.X) :
-    picardDegreeZero k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f) :=
+    AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f) :=
   Multiplicative.toAdd (picardDegreeZeroPointsMulEquiv B hX hk f σ hσ a)
 
 /-- The identification of the `k`-points of `Pic⁰_{X/k}` with `Pic⁰(X)` turns the group law of

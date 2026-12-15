@@ -67,7 +67,7 @@ computation of the normalized blowing up: its existence is
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.Space CategoryTheory CategoryTheory.Limits Opposite
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -209,13 +209,13 @@ theorem not_isReduced_stalk (q : PrimeSpectrum R.{u}) :
 
 section NoPoints
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- Two morphisms into an algebraic space agree when every section of their source lives over a
 test scheme with no points: the target has a single section over such a test scheme. -/
-theorem hom_ext_of_isEmpty {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (Y : AlgebraicSpaces B S hS)
-    (hG : ∀ T : BigFppfOver B S hS, G.obj (op T) →
-      IsEmpty ((BigFppfOver.toScheme B S hS).obj T))
+theorem hom_ext_of_isEmpty {G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (Y : AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (hG : ∀ T : AlgebraicGeometry.BigFppfOver B S hS, G.obj (op T) →
+      IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
     (a b : G ⟶ Y.obj) : a = b := by
   ext T x
   have := uniqueSectionsOfIsEmpty Y T.unop (hG T.unop x)
@@ -223,16 +223,16 @@ theorem hom_ext_of_isEmpty {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (Y : Alge
 
 /-- A section of the subspace cut out by a set of points containing no point lives over a test
 scheme with no points. -/
-theorem isEmpty_of_openSubspaceOfPoints {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {W : Set (points B S hS F)} (hW : ∀ p, p ∉ W) (T : BigFppfOver B S hS)
+theorem isEmpty_of_openSubspaceOfPoints {F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {W : Set (points B S hS F)} (hW : ∀ p, p ∉ W) (T : AlgebraicGeometry.BigFppfOver B S hS)
     (x : (openSubspaceOfPoints B S hS F W).toFunctor.obj (op T)) :
-    IsEmpty ((BigFppfOver.toScheme B S hS).obj T) :=
+    IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) :=
   ⟨fun t => hW _ (x.property ⟨(schemePointsHomeomorph B S hS T).symm t, rfl⟩)⟩
 
 /-- **Every algebraic space over `F` is unchanged over an open subspace with no points.** Over
 such a subspace all sections live over test schemes with no points, where an algebraic space
 has a single section. -/
-theorem isIso_pullback_snd_openSubspaceOfPoints (F Y : AlgebraicSpaces B S hS)
+theorem isIso_pullback_snd_openSubspaceOfPoints (F Y : AlgebraicGeometry.AlgebraicSpaces B S hS)
     (l : Y.obj ⟶ F.obj) {W : Set (points B S hS F.obj)} (hW : ∀ p, p ∉ W) :
     IsIso (pullback.snd l (openSubspaceOfPoints B S hS F.obj W).ι) := by
   set V := openSubspaceOfPoints B S hS F.obj W
@@ -246,8 +246,8 @@ theorem isIso_pullback_snd_openSubspaceOfPoints (F Y : AlgebraicSpaces B S hS)
         have := uniqueSectionsOfIsEmpty Y T'.unop (hV T'.unop (V.toFunctor.map g x))
         exact Subsingleton.elim _ _ }
   have hs : s ≫ l = V.ι := hom_ext_of_isEmpty F hV _ _
-  have hP : ∀ T : BigFppfOver B S hS, (pullback l V.ι).obj (op T) →
-      IsEmpty ((BigFppfOver.toScheme B S hS).obj T) :=
+  have hP : ∀ T : AlgebraicGeometry.BigFppfOver B S hS, (Limits.pullback l V.ι).obj (op T) →
+      IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T) :=
     fun T x => hV T ((pullback.snd l V.ι).app (op T) x)
   refine ⟨⟨pullback.lift s (𝟙 _) (by rw [hs, Category.id_comp]), ?_,
     pullback.lift_snd _ _ _⟩⟩
@@ -260,13 +260,13 @@ end NoPoints
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The top of a tower of normalized blowings up is the base, up to the isomorphism `proj`, or
 it is normal, being the source of a normalized blowing up. -/
-theorem isIso_proj_or_isNormal {X : AlgebraicSpaces B S hS} :
-    ∀ {Z : AlgebraicSpaces B S hS} (t : NormalizedBlowupTower B S hS X Z),
-      IsIso t.proj ∨ Space.IsNormal B S hS Z.obj
+theorem isIso_proj_or_isNormal {X : AlgebraicGeometry.AlgebraicSpaces B S hS} :
+    ∀ {Z : AlgebraicGeometry.AlgebraicSpaces B S hS} (t : NormalizedBlowupTower B S hS X Z),
+      IsIso t.proj ∨ IsNormal B S hS Z.obj
   | _, .base e => Or.inl (by rw [NormalizedBlowupTower.proj_base]; infer_instance)
   | _, .step _ _ _ _ _ _ hb => Or.inr hb.isNormal
 
@@ -296,7 +296,7 @@ theorem exists_isNormalizedBlowupAtClosedPoint_neighborhoodSpace
     (hXfin : HasLocallyFiniteIrreducibleComponents B S hS D.space.obj)
     (hX : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
     (i : Fin n) :
-    ∃ (Z : AlgebraicSpaces B S hS) (g : Z ⟶ D.neighborhoodSpace i),
+    ∃ (Z : AlgebraicGeometry.AlgebraicSpaces B S hS) (g : Z ⟶ D.neighborhoodSpace i),
       IsNormalizedBlowupAtClosedPoint B S hS (isDecentSpace_yoneda B S hS _)
         (hasLocallyFiniteIrreducibleComponents_neighborhoodSpace D hXfin i)
         (D.neighborhoodPoint i) (D.isClosed_neighborhoodPoint i) g := by
@@ -317,7 +317,7 @@ theorem eq_neighborhoodPoint (hpts : ∀ x, x ∈ Set.range D.point) (i : Fin n)
 
 /-- When every point of `X` is one of the chosen points, every algebraic space over a
 neighbourhood `Uᵢ` is an object of `C_{Uᵢ, uᵢ}`, the open `Uᵢ ∖ {uᵢ}` having no points. -/
-def modificationOf (hpts : ∀ x, x ∈ Set.range D.point) (i : Fin n) {Z : AlgebraicSpaces B S hS}
+def modificationOf (hpts : ∀ x, x ∈ Set.range D.point) (i : Fin n) {Z : AlgebraicGeometry.AlgebraicSpaces B S hS}
     (g : Z ⟶ D.neighborhoodSpace i) : D.modificationsAt i :=
   ⟨Over.mk g.hom, Z.property, isIso_pullback_snd_openSubspaceOfPoints (D.neighborhoodSpace i) Z
     g.hom fun p hp => hp (eq_neighborhoodPoint D hpts i p)⟩
@@ -334,16 +334,16 @@ theorem exists_counterexample_of
     (hXfin : HasLocallyFiniteIrreducibleComponents B S hS D.space.obj)
     (hX : HasEtaleLocalProperty B S hS D.space.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
     (hpts : ∀ x, x ∈ Set.range D.point)
-    (hnn : ∀ i, ¬ Space.IsNormal B S hS (D.neighborhoodSpace i).obj)
+    (hnn : ∀ i, ¬ IsNormal B S hS (D.neighborhoodSpace i).obj)
     (i₀ i₁ : Fin n) (h01 : i₀ ≠ i₁) :
     ∃ (M : D.modificationsAwayFromPoints) (N : ∀ i, D.modificationsAt i)
       (_ : D.restrictionFunctor.obj M ≅ N),
       (∀ i, Nonempty (D.LocalNormalizedBlowupFactorization i
         (ObjectProperty.homMk (N i).obj.hom :
-          (⟨(N i).obj.left, (N i).property.1⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨(N i).obj.left, (N i).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
             D.neighborhoodSpace i))) ∧
       ¬ Nonempty (D.GlobalNormalizedBlowupFactorization (ObjectProperty.homMk M.obj.hom :
-        (⟨M.obj.left, M.property.1⟩ : AlgebraicSpaces B S hS) ⟶ D.space)) := by
+        (⟨M.obj.left, M.property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ D.space)) := by
   classical
   choose Z g hg using exists_isNormalizedBlowupAtClosedPoint_neighborhoodSpace D hXfin hX
   let N : ∀ i, D.modificationsAt i := fun i =>
@@ -362,7 +362,7 @@ theorem exists_counterexample_of
       rw [hNi]
       exact ⟨NormalizedBlowupFactorization.ofIso _ (Iso.refl _)⟩
   · rintro ⟨F⟩
-    set f : (⟨M.obj.left, M.property.1⟩ : AlgebraicSpaces B S hS) ⟶ D.space :=
+    set f : (⟨M.obj.left, M.property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ D.space :=
       ObjectProperty.homMk M.obj.hom
     rcases isIso_proj_or_isNormal F.tower with hiso | hnorm
     · have hf : IsIso f := by
@@ -370,31 +370,31 @@ theorem exists_counterexample_of
         infer_instance
       obtain ⟨E, hE⟩ := D.exists_iso_restrictionHom_of_iso e i₀
       have h1 : IsIso (D.restrictionHom i₀ f) :=
-        (AlgebraicSpaces.isPullback_fiberProduct B S hS f (D.toSpaceHom i₀)).isIso_snd_of_isIso
+        (AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS f (D.toSpaceHom i₀)).isIso_snd_of_isIso
       have h2 : IsIso (E.hom ≫ (ObjectProperty.homMk (N i₀).obj.hom :
-          (⟨(N i₀).obj.left, (N i₀).property.1⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨(N i₀).obj.left, (N i₀).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
             D.neighborhoodSpace i₀)) := by
         rw [hE]
         exact h1
       have h3 : IsIso (ObjectProperty.homMk (N i₀).obj.hom :
-          (⟨(N i₀).obj.left, (N i₀).property.1⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨(N i₀).obj.left, (N i₀).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
             D.neighborhoodSpace i₀) :=
         IsIso.of_isIso_comp_left E.hom _
-      have hsrc : Space.IsNormal B S hS (N i₀).obj.left := by
+      have hsrc : IsNormal B S hS (N i₀).obj.left := by
         rw [hN₀]
         exact (hg i₀).isNormal
       exact hnn i₀ (isNormal_of_iso (asIso (ObjectProperty.homMk (N i₀).obj.hom :
-          (⟨(N i₀).obj.left, (N i₀).property.1⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨(N i₀).obj.left, (N i₀).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
             D.neighborhoodSpace i₀)).symm hsrc)
-    · have hY : Space.IsNormal B S hS M.obj.left := isNormal_of_iso F.iso hnorm
+    · have hY : IsNormal B S hS M.obj.left := isNormal_of_iso F.iso hnorm
       obtain ⟨E, -⟩ := D.exists_iso_restrictionHom_of_iso e i₁
-      have hfib : Space.IsNormal B S hS
-          (AlgebraicSpaces.fiberProduct B S hS f (D.toSpaceHom i₁)).obj :=
+      have hfib : IsNormal B S hS
+          (AlgebraicGeometry.AlgebraicSpaces.fiberProduct B S hS f (D.toSpaceHom i₁)).obj :=
         hasEtaleLocalProperty_of_isEtale B S hS
-          (AlgebraicSpaces.fiberProduct B S hS f (D.toSpaceHom i₁)).property M.property.1
+          (AlgebraicGeometry.AlgebraicSpaces.fiberProduct B S hS f (D.toSpaceHom i₁)).property M.property.1
           (isEtale_pullback_fst B S hS M.property.1 D.space.property
             (D.neighborhoodSpace i₁).property _ _ (D.neighborhood i₁).etale_toSpace) hY
-      have hsrc : Space.IsNormal B S hS (N i₁).obj.left := isNormal_of_iso E.symm hfib
+      have hsrc : IsNormal B S hS (N i₁).obj.left := isNormal_of_iso E.symm hfib
       rw [hN₁] at hsrc
       exact hnn i₁ hsrc
 
@@ -404,11 +404,11 @@ end General
 
 section Concrete
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of R.{u})))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of R.{u})))
 
 /-- `X = Spec(ℤ/36ℤ)`, as the algebraic space it represents over itself. -/
-abbrev space : AlgebraicSpaces B (Spec (.of R.{u})) hS :=
-  schemeSpace (baseTerminal B _ hS)
+abbrev space : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R.{u})) hS :=
+  AlgebraicGeometry.schemeSpace (baseTerminal B _ hS)
 
 /-- The point of `X` at a prime of `R`. -/
 def toPoint (P : PrimeSpectrum R.{u}) : points B (Spec (.of R.{u})) hS (space B hS).obj :=
@@ -440,21 +440,21 @@ theorem eq_toPoint_m₂_or_eq_toPoint_m₃ (y : points B (Spec (.of R.{u})) hS (
 /-- **A scheme étale over `X` with a point is not normal**: its local ring at that point is
 étale over a local ring of `X`, and reducedness of local rings is étale local, while no local
 ring of `X` is reduced. -/
-theorem not_isNormal_of_isEtale {U : BigFppfOver B (Spec (.of R.{u})) hS}
+theorem not_isNormal_of_isEtale {U : AlgebraicGeometry.BigFppfOver B (Spec (.of R.{u})) hS}
     (a : yoneda.obj U ⟶ (space B hS).obj) (ha : IsEtale B _ hS a)
     (y : points B (Spec (.of R.{u})) hS (yoneda.obj U)) :
-    ¬ Space.IsNormal B _ hS (yoneda.obj U) := by
+    ¬ IsNormal B _ hS (yoneda.obj U) := by
   intro hn
-  have hU : _root_.AlgebraicGeometry.IsNormal ((BigFppfOver.toScheme B _ hS).obj U) :=
+  have hU : AlgebraicGeometry.IsNormal ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj U) :=
     (exists_atlas_iff_forall_etale B _ hS _
-      (fun X : Scheme.{u} => _root_.AlgebraicGeometry.IsNormal X)
-      (isAlgebraicSpace_yoneda B _ hS U)).mp hn U (𝟙 _) (presheaf_etale_of_iso B _ hS (Iso.refl _))
+      (fun X : Scheme.{u} => AlgebraicGeometry.IsNormal X)
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B _ hS U)).mp hn U (𝟙 _) (presheaf_etale_of_iso B _ hS (Iso.refl _))
   obtain ⟨p, -⟩ := Quot.exists_rep y
   obtain ⟨q, hq⟩ := Quot.exists_rep (pointsMap B _ hS _ a (p.class B _ hS _))
   have h := chart_germ_property_iff B _ hS (space B hS).property a (𝟙 _)
     (presheaf_etale_of_isEtale B _ hS ha) (presheaf_etale_of_iso B _ hS (Iso.refl _)) p q
     (hq.symm.trans (congrFun (pointsMap_id B _ hS _) _).symm) _
-    GermOfScheme.isEtaleLocal_isReduced_stalk
+    AlgebraicGeometry.GermOfScheme.isEtaleLocal_isReduced_stalk
   exact not_isReduced_stalk (schemePoint B _ hS _ q) (h.mp inferInstance)
 
 /-- The two points `(2)` and `(3)` of `X`. -/
@@ -494,9 +494,9 @@ theorem mem_range_point (y : points B (Spec (.of R.{u})) hS (neighborhoods B hS)
 theorem hasLocallyFiniteIrreducibleComponents_space :
     HasLocallyFiniteIrreducibleComponents B _ hS (neighborhoods B hS).space.obj := by
   have : IsIso (𝟙 (Spec (.of R.{u})) :
-      (BigFppfOver.toScheme B _ hS).obj (baseTerminal B _ hS) ⟶ Spec (.of R.{u})) := IsIso.id _
+      (AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj (baseTerminal B _ hS) ⟶ Spec (.of R.{u})) := IsIso.id _
   exact hasLocallyFiniteIrreducibleComponents_of_isLocallyOfFiniteType B _ hS (A := R.{u}) (𝟙 _)
-    (𝟙 (Spec (.of R.{u})) : (BigFppfOver.toScheme B _ hS).obj (baseTerminal B _ hS) ⟶ _)
+    (𝟙 (Spec (.of R.{u})) : (AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj (baseTerminal B _ hS) ⟶ _)
     (isLocallyOfFiniteType_of_isEtale' B _ hS _ (isEtale_of_iso B _ hS (Iso.refl _)))
 
 /-- `X` is locally Noetherian. -/
@@ -515,19 +515,19 @@ under the functor `F` of Stacks 0BHA, such that each `gᵢ` is a sequence of nor
 up at closed points over `uᵢ` but `f` is not a sequence of normalized blowings up at closed
 points over `{x₁, x₂}`. Here `X = S = Spec(ℤ/36ℤ)`. -/
 theorem exists_counterexample :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ∃ (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
       (D : ClosedPointNeighborhoods B S hS 2)
       (_ : HasLocallyFiniteIrreducibleComponents B S hS D.space.obj)
       (M : D.modificationsAwayFromPoints) (N : ∀ i, D.modificationsAt i)
       (_ : D.restrictionFunctor.obj M ≅ N),
       (∀ i, Nonempty (D.LocalNormalizedBlowupFactorization i
         (ObjectProperty.homMk (N i).obj.hom :
-          (⟨(N i).obj.left, (N i).property.1⟩ : AlgebraicSpaces B S hS) ⟶
+          (⟨(N i).obj.left, (N i).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
             D.neighborhoodSpace i))) ∧
       ¬ Nonempty (D.GlobalNormalizedBlowupFactorization (ObjectProperty.homMk M.obj.hom :
-        (⟨M.obj.left, M.property.1⟩ : AlgebraicSpaces B S hS) ⟶ D.space)) := by
-  obtain ⟨B, hS⟩ := BigFppfSite.exists_contains (Spec (.of R.{u}))
-  have hnn : ∀ i, ¬ Space.IsNormal B _ hS ((neighborhoods B hS).neighborhoodSpace i).obj :=
+        (⟨M.obj.left, M.property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ D.space)) := by
+  obtain ⟨B, hS⟩ := AlgebraicGeometry.BigFppfSite.exists_contains (Spec (.of R.{u}))
+  have hnn : ∀ i, ¬ IsNormal B _ hS ((neighborhoods B hS).neighborhoodSpace i).obj :=
     fun i => not_isNormal_of_isEtale B hS ((neighborhoods B hS).neighborhood i).toSpace
       ((neighborhoods B hS).neighborhood i).etale_toSpace ((neighborhoods B hS).neighborhoodPoint i)
   obtain ⟨M, N, e, hl, hg⟩ := exists_counterexample_of (neighborhoods B hS)
@@ -553,16 +553,16 @@ two closed points with non-reduced local rings, g₁ the normalized blowing up o
 g₂ = id are sequences of normalized blowings up, but the f corresponding to them is not, a \
 nonempty sequence having a normal source and the empty one being an isomorphism"]
 theorem not_stacks0BHL :
-    ¬ ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (n : ℕ)
+    ¬ ∀ (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (n : ℕ)
       (D : ClosedPointNeighborhoods B S hS n)
       (_ : HasLocallyFiniteIrreducibleComponents B S hS D.space.obj)
       (M : D.modificationsAwayFromPoints) (N : ∀ i, D.modificationsAt i)
       (_ : D.restrictionFunctor.obj M ≅ N),
       Nonempty (D.GlobalNormalizedBlowupFactorization (ObjectProperty.homMk M.obj.hom :
-          (⟨M.obj.left, M.property.1⟩ : AlgebraicSpaces B S hS) ⟶ D.space)) ↔
+          (⟨M.obj.left, M.property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ D.space)) ↔
         ∀ i, Nonempty (D.LocalNormalizedBlowupFactorization i
           (ObjectProperty.homMk (N i).obj.hom :
-            (⟨(N i).obj.left, (N i).property.1⟩ : AlgebraicSpaces B S hS) ⟶
+            (⟨(N i).obj.left, (N i).property.1⟩ : AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
               D.neighborhoodSpace i)) := by
   intro h
   obtain ⟨B, S, hS, D, hXfin, M, N, e, hl, hg⟩ := exists_counterexample.{u}

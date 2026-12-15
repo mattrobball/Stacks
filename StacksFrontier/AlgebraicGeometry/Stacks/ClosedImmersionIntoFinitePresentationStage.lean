@@ -32,19 +32,21 @@ quotient stack of the base-changed groupoid.
 * [Stacks Project, Tag 06Q2](https://stacks.math.columbia.edu/tag/06Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {I : Type u} [Preorder I] [Nonempty I] [IsDirectedOrder I]
 
 /-- **The stage stack of the proof of Stacks 0CQ1**, granted Noetherian approximation of
@@ -63,16 +65,16 @@ theorem exists_stageModel_of_isFiniteType
     (hlft : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (h𝒳qc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
     (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal
           Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     ∃ (G : GroupoidInAlgebraicSpaces B S hS D.limitSpace) (Δ : G.LimitDescent),
       Space.IsQuasiSeparated B S hS G.objectsToBase.hom ∧
       Space.IsQuasiSeparated B S hS G.arrowsToBase.hom ∧
-      Nonempty (BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) ∧
+      Nonempty (CategoryTheory.BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) ∧
       ∀ (i : I) (h : Δ.index ≤ i),
         ∃ M : QuotientStackModel.{u, w} (D.stageSpace i) (Δ.stageGroupoid i h),
         AlgebraicStacks.IsFinitePresentation B S hS M.structureMorphism ∧
@@ -83,7 +85,7 @@ theorem exists_stageModel_of_isFiniteType
               algebraicSpaceStack.{u, w} B S hS D.limitSpace.obj D.limitSpace.property ⟶
                 algebraicSpaceStack.{u, w} B S hS (D.stageSpace i).obj
                   (D.stageSpace i).property)).snd ∧
-        Nonempty (BasedCategory.EquivalenceOver
+        Nonempty (CategoryTheory.BasedCategory.EquivalenceOver
           (quotientStackToBase (Δ.baseChangeGroupoid i h))
           (twoFibreProductSquareAlgebraicStacks.{u, w} B S hS M.structureMorphism
             (Bicategory.InducedBicategory.mkHom
@@ -112,7 +114,7 @@ theorem exists_stageModel_of_isFiniteType
       M.isQuasiCompactMorphism_structureMorphism halg hU.2.1,
       M.isQuasiSeparated_structureMorphism (D.noetherian i).2.1 halg hsm hU hR⟩
   exact ⟨M, hMfp, AlgebraicStacks.isFinitePresentation_baseChange B S hS M.structureMorphism _ _
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _)) hMfp,
     nonempty_equivalenceOver_baseChange_twoFibreProduct _ _ M.stack M.structureMorphism
       M.equivOver⟩
@@ -122,3 +124,4 @@ end
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

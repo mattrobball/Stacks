@@ -62,7 +62,7 @@ universe u v w
 
 namespace Stacks.Modules
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.TensorSheafification (structureRingPresheaf)
 
 variable {C : Type v} [Category.{w} C] {J : GrothendieckTopology C}
@@ -121,7 +121,7 @@ sheaf for the finer topology factors through the pure-tensor map uniquely. -/
 public theorem existsUnique_hom_toTensorSheaf {K : GrothendieckTopology C} (hJK : J ≤ K)
     (F G : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
     {H : PresheafOfModules.{u} (structureRingPresheaf 𝒪)}
-    (hH : Presheaf.IsSheaf K (SheafOfModules.moduleTypes H))
+    (hH : Presheaf.IsSheaf K (AlgebraicGeometry.SheafOfModules.moduleTypes H))
     (b : BilinearMap 𝒪 F.val G.val H) :
     ∃! f : (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat)
@@ -138,75 +138,75 @@ namespace AlgebraicGeometry.FibredSite
 
 open Stacks.SheafOfModules.TensorSheafification (structureRingPresheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The ring presheaf underlying the structure sheaf of an associated site of the fibred
 category is a sheaf for that topology: it is the coefficient sheaf of rings. -/
-public theorem structureRingPresheaf_isSheaf (τ : SiteKind) :
-    Presheaf.IsSheaf (BigFppfOver.associatedTopology B S hS p τ)
-      (structureRingPresheaf (structureSheaf B S hS p hp τ).obj) :=
-  (ringStructureSheafCore B S hS p hp τ).property
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.structureRingPresheaf_isSheaf (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ)
+      (structureRingPresheaf (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj) :=
+  (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ).property
 
 /-- The coefficient sheaf of rings of an associated site of the fibred category is the
 structure sheaf of the corresponding ringed site, on the nose. -/
-public theorem ringStructureSheafCore_eq_structureSheaf (τ : SiteKind) :
-    ringStructureSheafCore B S hS p hp τ =
-      Stacks.SheafOfModules.TensorSheafification.structureSheaf (structureSheaf B S hS p hp τ).obj
-        (structureRingPresheaf_isSheaf B S hS p hp τ) :=
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore_eq_structureSheaf (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ =
+      Stacks.SheafOfModules.TensorSheafification.structureSheaf (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj
+        (Stacks.AlgebraicGeometry.FibredSite.structureRingPresheaf_isSheaf B S hS p hp τ) :=
   rfl
 
 variable [EssentiallySmall.{u} 𝒳]
 
-attribute [local instance] hasWeakSheafify_associatedTopology
-  wEqualsLocallyBijective_associatedTopology
+attribute [local instance] Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology
+  Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology
 
 /-- The monoidal structure on sheaves of modules on an associated site of the fibred category:
 the tensor product is the sheafification of the objectwise tensor product and the unit is the
 structure sheaf. -/
 @[instance_reducible]
-public noncomputable def monoidalCategory (τ : SiteKind) :
-    MonoidalCategory (SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)) :=
-  letI := hasWeakSheafify_associatedTopology B S hS p τ
-  letI := wEqualsLocallyBijective_associatedTopology B S hS p τ
+public noncomputable def _root_.Stacks.AlgebraicGeometry.FibredSite.monoidalCategory (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    MonoidalCategory (SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ)) :=
+  letI := Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology B S hS p τ
+  letI := Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology B S hS p τ
   Stacks.SheafOfModules.monoidalCategory
-    (J := BigFppfOver.associatedTopology B S hS p τ)
-    (structureSheaf B S hS p hp τ).obj (structureRingPresheaf_isSheaf B S hS p hp τ)
+    (J := Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ)
+    (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj (Stacks.AlgebraicGeometry.FibredSite.structureRingPresheaf_isSheaf B S hS p hp τ)
 
 /-- The pure-tensor bilinear map of two sheaves of modules on an associated site of the fibred
 category into their tensor product. -/
-public noncomputable def toTensorSheaf (τ : SiteKind)
-    (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)) :
-    Stacks.Modules.BilinearMap (structureSheaf B S hS p hp τ).obj F.val G.val
+public noncomputable def _root_.Stacks.AlgebraicGeometry.FibredSite.toTensorSheaf (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ)) :
+    Stacks.Modules.BilinearMap (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj F.val G.val
       (((Stacks.SheafOfModules.Tensor.sheafTensor
-        (structureSheaf B S hS p hp τ)).obj F).obj G).val :=
-  letI := hasWeakSheafify_associatedTopology B S hS p τ
-  letI := wEqualsLocallyBijective_associatedTopology B S hS p τ
-  Stacks.Modules.toTensorSheaf (structureSheaf B S hS p hp τ).obj
-    (structureRingPresheaf_isSheaf B S hS p hp τ) F G
+        (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ)).obj F).obj G).val :=
+  letI := Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology B S hS p τ
+  letI := Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology B S hS p τ
+  Stacks.Modules.toTensorSheaf (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj
+    (Stacks.AlgebraicGeometry.FibredSite.structureRingPresheaf_isSheaf B S hS p hp τ) F G
 
 /-- The tensor product of two sheaves of modules formed on any one of the five associated sites
 of the fibred category is already the tensor product in the category of sheaves of modules for
 the inherited fppf topology: every bilinear map into a presheaf of modules whose sections form
 an fppf sheaf factors through the pure-tensor map uniquely. -/
-public theorem existsUnique_hom_tensorSheaf
- (τ : SiteKind)
-    (F G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ))
+public theorem _root_.Stacks.AlgebraicGeometry.FibredSite.existsUnique_hom_tensorSheaf
+ (τ : Stacks.AlgebraicGeometry.SiteKind)
+    (F G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ))
     {H : PresheafOfModules.{u}
-      (structureRingPresheaf (structureSheaf B S hS p hp τ).obj)}
-    (hH : Presheaf.IsSheaf (BigFppfOver.associatedTopology B S hS p .fppf)
-      (SheafOfModules.moduleTypes H))
-    (b : Stacks.Modules.BilinearMap (structureSheaf B S hS p hp τ).obj F.val G.val H) :
+      (structureRingPresheaf (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj)}
+    (hH : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf)
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleTypes H))
+    (b : Stacks.Modules.BilinearMap (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj F.val G.val H) :
     ∃! f : (((Stacks.SheafOfModules.Tensor.sheafTensor
-        (structureSheaf B S hS p hp τ)).obj F).obj G).val ⟶ H,
+        (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ)).obj F).obj G).val ⟶ H,
       ∀ (U : 𝒳ᵒᵖ) (x : F.val.obj U) (y : G.val.obj U),
-        f.app U ((toTensorSheaf B S hS p hp τ F G).app U x y) = b.app U x y :=
-  let := hasWeakSheafify_associatedTopology B S hS p τ
-  let := wEqualsLocallyBijective_associatedTopology B S hS p τ
-  Stacks.Modules.existsUnique_hom_toTensorSheaf (structureSheaf B S hS p hp τ).obj
-    (structureRingPresheaf_isSheaf B S hS p hp τ)
-    (BigFppfOver.associatedTopology_le_fppf B S hS p τ) F G hH b
+        f.app U ((Stacks.AlgebraicGeometry.FibredSite.toTensorSheaf B S hS p hp τ F G).app U x y) = b.app U x y :=
+  let := Stacks.AlgebraicGeometry.FibredSite.hasWeakSheafify_associatedTopology B S hS p τ
+  let := Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology B S hS p τ
+  Stacks.Modules.existsUnique_hom_toTensorSheaf (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ).obj
+    (Stacks.AlgebraicGeometry.FibredSite.structureRingPresheaf_isSheaf B S hS p hp τ)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology_le_fppf B S hS p τ) F G hH b
 
 end AlgebraicGeometry.FibredSite
 

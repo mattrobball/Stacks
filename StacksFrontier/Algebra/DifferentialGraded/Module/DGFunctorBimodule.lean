@@ -31,9 +31,10 @@ precomposition.
 * [Stacks Project, Tag 0FQI](https://stacks.math.columbia.edu/tag/0FQI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u v w
 
@@ -131,3 +132,4 @@ theorem ofDGFunctor_action_v (n p : ℤ) (a : Rx.algebra.grading n) (y : (G.obj 
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

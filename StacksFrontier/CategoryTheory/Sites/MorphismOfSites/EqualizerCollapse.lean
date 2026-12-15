@@ -72,9 +72,10 @@ property, so its naturality in `X` has to be checked by hand; `naturality` is th
 is what turns `F.map a = F.map b` into `L.map (H.map a) = L.map (H.map b)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -87,8 +88,8 @@ cartesianness clause of an inherited precoverage is automatic because `Over.forg
 in groupoids, so every one of its morphisms is strongly cartesian. -/
 theorem Over.forget_inheritedTopology {C : Type u} [Category.{v} C] [HasPullbacks C]
     (J : GrothendieckTopology C) (U : C) :
-    (Over.forget U).inheritedTopology J = J.over U := by
-  have hp : (Over.forget U).inheritedPrecoverage J.toPrecoverage =
+    (Functor.inheritedTopology (Over.forget U) J) = J.over U := by
+  have hp : (Functor.inheritedPrecoverage (Over.forget U) J.toPrecoverage) =
       J.toPrecoverage.comap (Over.forget U) := by
     ext X R
     exact ⟨fun h => h.2, fun h => ⟨fun _ f _ =>
@@ -213,7 +214,7 @@ theorem IsMorphismOfSites.bot_mem_of_equalizer_collapsed
       (((sheafificationAdjunction J (Type (max u v))).homEquiv _ _).trans
         uliftYonedaEquiv)
   have : IsIso (L.map (H.map e)) :=
-    isIso_limit_cone_parallelPair_of_eq (F.map_uliftYoneda_sheafify_eq_of_map_eq J K adj hab)
+    isIso_limit_cone_parallelPair_of_eq ((Functor.map_uliftYoneda_sheafify_eq_of_map_eq F J K adj hab))
       (isLimitForkMapOfIsLimit (H ⋙ L) he hl)
   let Ω : Sheaf K (Type (max u v)) :=
     ⟨(Functor.closedSieves K).toFunctor,
@@ -244,3 +245,4 @@ theorem GrothendieckTopology.bot_notMem_of_isEmpty_hom
 end CategoryTheory
 
 end
+end Stacks

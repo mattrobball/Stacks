@@ -68,17 +68,19 @@ comparison is a bundled `LinearMap` rather than a morphism of `ModuleCat R`.
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
 
@@ -93,7 +95,7 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
     (IsLocalRing.ResidueField
       ((Z.genericChart B S hS hX hdec).scheme.left.obj.presheaf.stalk
         (Z.genericChart B S hS hX hdec).point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- The identity étale chart of `Spec(𝒪^h_{X, ξ})`, over which the sections of `ℒ_ξ` and of its
 sheaf of meromorphic sections are read. -/
@@ -113,7 +115,7 @@ def PrimeDivisor.genericToMeromorphicFunctions : R →+*
   ((toMeromorphicFunctionSheaf B S hS (Z.genericHenselianSpace B S hS hX hdec R hR).obj
         (Z.genericHenselianSpace B S hS hX hdec R hR).property).hom.app
       (op (Z.genericHenselianChart B S hS hX hdec R hR))).hom.comp
-    (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
 
 /-- **`𝒦_X(ℒ)_ξ`, the meromorphic sections of `ℒ_ξ` at the generic point of a prime divisor**:
 the sections of the sheaf `𝒦(ℒ_ξ)` of meromorphic sections of Stacks 0EN5 over the identity
@@ -156,7 +158,7 @@ def PrimeDivisor.genericModuleStalkToMeromorphic (L : Modules.{u, u} B S hS X hX
     (Z.genericHenselianSpace B S hS hX hdec R hR).property
     (Z.genericHenselianPullback B S hS hX hdec R hR L)
     (Z.genericHenselianChart B S hS hX hdec R hR)
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r) m
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r) m
     (Z.genericToMeromorphicFunctions B S hS hX hdec R hR r) rfl
 
 omit [IsLocalRing R]
@@ -184,3 +186,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

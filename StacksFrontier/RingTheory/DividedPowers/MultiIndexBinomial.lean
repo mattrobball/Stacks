@@ -37,9 +37,11 @@ which is `DividedPowers.mul_dpow` taken over a product of indices.
   [Berthelot-1974], 1.1
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Finsupp
+open scoped _root_.Finsupp
 
 variable {ι : Type*} [DecidableEq ι]
 
@@ -48,7 +50,7 @@ private theorem apply_eq_zero_of_add_eq_erase {κ : Type*} {a : κ} {K L₁ L₂
     (h : L₁ + L₂ = K.erase a) : L₁ a = 0 ∧ L₂ a = 0 := by
   classical
   have h := congrArg (fun f : κ →₀ ℕ ↦ f a) h
-  simp only [add_apply, erase_same] at h
+  simp only [_root_.Finsupp.add_apply, _root_.Finsupp.erase_same] at h
   omega
 
 /-- The antidiagonal of a multi-index splits at any one index: summing a function over the pairs
@@ -59,46 +61,47 @@ theorem sum_antidiagonal_eq_sum_antidiagonal_erase {N : Type*} [AddCommMonoid N]
     (K : ι →₀ ℕ) (F : (ι →₀ ℕ) → (ι →₀ ℕ) → N) :
     ∑ L ∈ Finset.antidiagonal K, F L.1 L.2 =
       ∑ uv ∈ Finset.antidiagonal (K a), ∑ L ∈ Finset.antidiagonal (K.erase a),
-        F (single a uv.1 + L.1) (single a uv.2 + L.2) := by
+        F (_root_.Finsupp.single a uv.1 + L.1) (_root_.Finsupp.single a uv.2 + L.2) := by
   rw [← Finset.sum_product']
   refine Finset.sum_nbij'
-    (fun L ↦ ((L.1 a, L.2 a), (erase a L.1, erase a L.2)))
-    (fun q ↦ (single a q.1.1 + q.2.1, single a q.1.2 + q.2.2)) ?_ ?_ ?_ ?_ ?_
+    (fun L ↦ ((L.1 a, L.2 a), (_root_.Finsupp.erase a L.1, _root_.Finsupp.erase a L.2)))
+    (fun q ↦ (_root_.Finsupp.single a q.1.1 + q.2.1, _root_.Finsupp.single a q.1.2 + q.2.2)) ?_ ?_ ?_ ?_ ?_
   · intro L hL
     rw [Finset.mem_antidiagonal] at hL
     refine Finset.mem_product.mpr ⟨Finset.mem_antidiagonal.mpr ?_,
       Finset.mem_antidiagonal.mpr ?_⟩
-    · rw [← add_apply, hL]
-    · rw [← erase_add, hL]
+    · rw [← _root_.Finsupp.add_apply, hL]
+    · rw [← _root_.Finsupp.erase_add, hL]
   · intro q hq
     obtain ⟨hq1, hq2⟩ := Finset.mem_product.mp hq
     rw [Finset.mem_antidiagonal] at hq1 hq2
     refine Finset.mem_antidiagonal.mpr ?_
-    calc single a q.1.1 + q.2.1 + (single a q.1.2 + q.2.2)
-        = single a (q.1.1 + q.1.2) + (q.2.1 + q.2.2) := by rw [single_add]; abel
-      _ = K := by rw [hq1, hq2, single_add_erase]
+    calc _root_.Finsupp.single a q.1.1 + q.2.1 + (_root_.Finsupp.single a q.1.2 + q.2.2)
+        = _root_.Finsupp.single a (q.1.1 + q.1.2) + (q.2.1 + q.2.2) := by rw [_root_.Finsupp.single_add]; abel
+      _ = K := by rw [hq1, hq2, _root_.Finsupp.single_add_erase]
   · intro L _
-    exact Prod.ext (single_add_erase a L.1) (single_add_erase a L.2)
+    exact Prod.ext (_root_.Finsupp.single_add_erase a L.1) (_root_.Finsupp.single_add_erase a L.2)
   · intro q hq
     obtain ⟨-, hq2⟩ := Finset.mem_product.mp hq
     rw [Finset.mem_antidiagonal] at hq2
     have hz := apply_eq_zero_of_add_eq_erase hq2
-    have hval : ∀ (u : ℕ) (L : ι →₀ ℕ), L a = 0 → (single a u + L) a = u := by
+    have hval : ∀ (u : ℕ) (L : ι →₀ ℕ), L a = 0 → (_root_.Finsupp.single a u + L) a = u := by
       intro u L hL; simp [hL]
-    have herase : ∀ (u : ℕ) (L : ι →₀ ℕ), L a = 0 → erase a (single a u + L) = L := by
+    have herase : ∀ (u : ℕ) (L : ι →₀ ℕ), L a = 0 → _root_.Finsupp.erase a (_root_.Finsupp.single a u + L) = L := by
       intro u L hL
-      rw [erase_add, erase_single, zero_add, erase_of_notMem_support (by simp [hL])]
-    change (((single a q.1.1 + q.2.1) a, (single a q.1.2 + q.2.2) a),
-      (erase a (single a q.1.1 + q.2.1), erase a (single a q.1.2 + q.2.2))) = q
+      rw [_root_.Finsupp.erase_add, _root_.Finsupp.erase_single, zero_add, _root_.Finsupp.erase_of_notMem_support (by simp [hL])]
+    change (((_root_.Finsupp.single a q.1.1 + q.2.1) a, (_root_.Finsupp.single a q.1.2 + q.2.2) a),
+      (_root_.Finsupp.erase a (_root_.Finsupp.single a q.1.1 + q.2.1), _root_.Finsupp.erase a (_root_.Finsupp.single a q.1.2 + q.2.2))) = q
     rw [hval q.1.1 q.2.1 hz.1, hval q.1.2 q.2.2 hz.2, herase q.1.1 q.2.1 hz.1,
       herase q.1.2 q.2.2 hz.2]
   · intro L _
-    change F L.1 L.2 = F (single a (L.1 a) + erase a L.1) (single a (L.2 a) + erase a L.2)
-    rw [single_add_erase, single_add_erase]
+    change F L.1 L.2 = F (_root_.Finsupp.single a (L.1 a) + _root_.Finsupp.erase a L.1) (_root_.Finsupp.single a (L.2 a) + _root_.Finsupp.erase a L.2)
+    rw [_root_.Finsupp.single_add_erase, _root_.Finsupp.single_add_erase]
 
 end Finsupp
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 variable {A : Type*} [CommSemiring A] {I : Ideal A} (hI : DividedPowers I)
 
@@ -167,14 +170,14 @@ theorem prod_dpow_add_support {ι : Type*} [DecidableEq ι] {x y : ι → A} (hx
         (∏ i ∈ L.1.support, hI.dpow (L.1 i) (x i)) *
           (∏ i ∈ L.2.support, hI.dpow (L.2 i) (y i)) := by
   classical
-  rw [hI.prod_dpow_add K.support (fun i _ ↦ hx i) (fun i _ ↦ hy i) K Finset.Subset.rfl]
+  rw [(DividedPowers.prod_dpow_add hI K.support (fun i _ ↦ hx i) (fun i _ ↦ hy i) K Finset.Subset.rfl)]
   refine Finset.sum_congr rfl fun L hL ↦ ?_
   rw [Finset.mem_antidiagonal] at hL
   have h1 : L.1.support ⊆ K.support := by
     rw [← hL]; exact Finsupp.support_mono le_self_add
   have h2 : L.2.support ⊆ K.support := by
     rw [← hL]; exact Finsupp.support_mono le_add_self
-  rw [hI.prod_dpow_support_eq_prod hx L.1 h1, hI.prod_dpow_support_eq_prod hy L.2 h2]
+  rw [(DividedPowers.prod_dpow_support_eq_prod hI hx L.1 h1), (DividedPowers.prod_dpow_support_eq_prod hI hy L.2 h2)]
 
 /-- The multi-index product formula for divided powers:
 
@@ -197,11 +200,12 @@ theorem prod_dpow_mul_support {ι : Type*} {x : ι → A} (hx : ∀ i, x i ∈ I
       (∏ i ∈ (J + K).support, ((J i + K i).choose (J i) : A)) *
         ∏ i ∈ (J + K).support, hI.dpow ((J + K) i) (x i) := by
   classical
-  rw [hI.prod_dpow_support_eq_prod hx J (Finsupp.support_mono le_self_add),
-    hI.prod_dpow_support_eq_prod hx K (Finsupp.support_mono le_add_self),
-    hI.prod_dpow_mul (J + K).support (fun i _ ↦ hx i) J K]
+  rw [(DividedPowers.prod_dpow_support_eq_prod hI hx J (Finsupp.support_mono le_self_add)),
+    (DividedPowers.prod_dpow_support_eq_prod hI hx K (Finsupp.support_mono le_add_self)),
+    (DividedPowers.prod_dpow_mul hI (J + K).support (fun i _ ↦ hx i) J K)]
   exact congrArg _ (Finset.prod_congr rfl fun i _ ↦ by rw [Finsupp.add_apply])
 
 end DividedPowers
 
 end
+end Stacks

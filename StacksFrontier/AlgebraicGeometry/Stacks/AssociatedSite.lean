@@ -36,15 +36,17 @@ collection a site (Stacks 06NU), not what makes it exist.
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The site associated to a category `p : 𝒳 ⥤ (Sch/S)` over the big fppf category of `S` and a
 topology `τ` on the underlying category of schemes of `B`: the topology `𝒳` inherits from the
@@ -52,11 +54,11 @@ localization of `τ` at `S`. -/
 @[stacks 06TP]
 abbrev associatedTopology {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
     (τ : GrothendieckTopology B.Schemes) : GrothendieckTopology X :=
-  p.inheritedTopology (τ.over (B.obj hS))
+  (CategoryTheory.Functor.inheritedTopology p (τ.over (B.obj hS)))
 
 /-- The fppf site of a category fibred in groupoids over the big fppf category of `S`: the
 topology its total category inherits from the big fppf site localized at `S`. -/
-abbrev fppfTopology (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
+abbrev fppfTopology (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     GrothendieckTopology 𝒳.val.obj :=
   associatedTopology B S hS 𝒳.val.p B.topology
 
@@ -67,12 +69,13 @@ For `x` an object of the fibre of `𝒳` over `U`, this is the 1-morphism `x : U
 essential preimage of `x` under the evaluation functor of the 2-Yoneda lemma (Stacks 004B),
 assembled from the chosen lifts of `x`. -/
 noncomputable def objectMorphism
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {U : BigFppfOver B S hS} (x : 𝒳.val.p.Fiber U) :
     schemeFibredCategory B S hS U ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U x)
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U x)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

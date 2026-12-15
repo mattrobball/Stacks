@@ -26,6 +26,7 @@ finite fields.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 
@@ -95,3 +96,4 @@ theorem X_sub_C_pow_dvd_of_hasseDeriv_eval_eq_zero {R : Type*} [CommRing R] (f :
   rw [this, hg, taylor_mul, taylor_X_pow, map_neg, sub_eq_add_neg]
 
 end Polynomial
+end Stacks

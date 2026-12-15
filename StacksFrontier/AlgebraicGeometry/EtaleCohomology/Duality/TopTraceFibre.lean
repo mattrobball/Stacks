@@ -208,7 +208,7 @@ omit [IsSepClosed Ω] in
 separator**, e.g. at a sheaf isomorphic to the constant sheaf `Λ`. -/
 theorem isIso_trace_of_isSeparator {C : Scheme.{u}} (p : C ⟶ Spec (.of Ω)) [IsProper p]
     (hfib : ∀ b, topologicalKrullDim (p.fiber b) ≤ 1) (hN : N ≠ 0)
-    (c : Ext.{u + 1} (MonoidalCategory.tensorUnit (EtaleModules.{u, 0} (ZMod N) C))
+    (c : Abelian.Ext.{u + 1} (MonoidalCategory.tensorUnit (EtaleModules.{u, 0} (ZMod N) C))
       (MonoidalCategory.tensorUnit _) 2)
     (G : EtaleModules.{u, 0} (ZMod N) (Spec (.of Ω))) (hG : IsSeparator G)
     [IsIso ((trace p c).app G)] (M : EtaleModules.{u, 0} (ZMod N) (Spec (.of Ω))) :

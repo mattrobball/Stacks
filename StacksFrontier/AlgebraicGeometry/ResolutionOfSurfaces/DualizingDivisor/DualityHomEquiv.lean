@@ -38,24 +38,26 @@ sheafification of `N`. For every `F` in `D_QCoh(𝒪_X)` there is a bijection
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Duality
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Duality
 
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-  [QuasiCompact f] [QuasiSeparated f] [CompactSpace X] [QuasiSeparatedSpace X]
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
+  [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace X] [QuasiSeparatedSpace X]
 
 /-- Derived sheafification `D(A) ≌ D_QCoh(𝒪_{Spec A})`, as an equivalence
 ([Stacks, Tag 06Z0]). -/
 def tildeEquivalence :
-    DerivedCategory (ModuleCat.{u} A) ≌ quasiCoherentDerivedCategory (Spec (CommRingCat.of A)) :=
+    DerivedCategory (ModuleCat.{u} A) ≌ quasiCoherentDerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
   @Functor.asEquivalence _ _ _ _ (derivedTilde (CommRingCat.of A))
     (derivedTilde_isEquivalence (CommRingCat.of A))
 
@@ -70,7 +72,7 @@ def tildeEquivalenceInverseIso :
 /-- Morphisms into a derived sheafification `Ñ` are morphisms of `RΓ(Spec A, -)` into `N`:
 `RΓ(Spec A, -)` on `D_QCoh(𝒪_{Spec A})` is inverse to derived sheafification
 ([Stacks, Tag 06Z0]). -/
-def globalSectionsTildeHomEquiv (M : quasiCoherentDerivedCategory (Spec (CommRingCat.of A)))
+def globalSectionsTildeHomEquiv (M : quasiCoherentDerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (N : DerivedCategory (ModuleCat.{u} A)) :
     (M ⟶ (derivedTilde (CommRingCat.of A)).obj N) ≃
       ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj M ⟶ N) where
@@ -87,7 +89,7 @@ def globalSectionsTildeHomEquiv (M : quasiCoherentDerivedCategory (Spec (CommRin
 /-- Naturality of `globalSectionsTildeHomEquiv` in `M`: precomposing with `β : M' ⟶ M`
 corresponds to precomposing with `RΓ(Spec A, β)`. -/
 theorem globalSectionsTildeHomEquiv_comp
-    {M M' : quasiCoherentDerivedCategory (Spec (CommRingCat.of A))}
+    {M M' : quasiCoherentDerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A))}
     (N : DerivedCategory (ModuleCat.{u} A)) (β : M' ⟶ M)
     (g : M ⟶ (derivedTilde (CommRingCat.of A)).obj N) :
     globalSectionsTildeHomEquiv M' N (β ≫ g) =
@@ -169,3 +171,4 @@ theorem dualityHomEquiv_comp {F F' : quasiCoherentDerivedCategory X}
 end AlgebraicGeometry.DualizingDivisor
 
 end
+end Stacks

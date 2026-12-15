@@ -87,9 +87,10 @@ the two halves assembled at Tag 0CAW's own data are
 * [Stacks Project, Tag 02LE](https://stacks.math.columbia.edu/tag/02LE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry IsLocalRing AdicCompletion
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.IsLocalRing _root_.AdicCompletion
 
 universe u
 
@@ -241,3 +242,4 @@ theorem completedTruncationEquiv_mk [IsLocallyNoetherian S] (U : EtaleNeighborho
 end AlgebraicGeometry.EtaleNeighborhood
 
 end
+end Stacks

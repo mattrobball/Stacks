@@ -25,9 +25,11 @@ every coefficient and `D (D (T j)) = 0` for every variable.
 * [Stacks Project, Tag 09PM](https://stacks.math.columbia.edu/tag/09PM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -139,3 +141,4 @@ end Square
 end DividedPowers.TateResolution
 
 end
+end Stacks

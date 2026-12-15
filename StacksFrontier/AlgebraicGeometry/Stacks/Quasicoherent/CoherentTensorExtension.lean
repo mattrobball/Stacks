@@ -64,11 +64,13 @@ categories whose functor is braided monoidal.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Functor.LaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Functor.LaxMonoidal
 
 universe u w w'
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type*} {D : Type*} [Category* C] [Category* D]
   [MonoidalCategory C] [MonoidalCategory D]
@@ -78,18 +80,19 @@ variable {C : Type*} {D : Type*} [Category* C] [Category* D]
 monoidal subcategory and followed by the inclusion, is a monoidal natural isomorphism. -/
 instance isMonoidal_liftCompιIso_hom : NatTrans.IsMonoidal (P.liftCompιIso F h).hom where
   unit := by
-    rw [Functor.LaxMonoidal.comp_ε, ι_ε, Category.id_comp]
+    rw [Functor.LaxMonoidal.comp_ε, CategoryTheory.ObjectProperty.ι_ε, Category.id_comp]
     exact Category.comp_id _
   tensor X Y := by
-    rw [Functor.LaxMonoidal.comp_μ, ι_μ]
+    rw [Functor.LaxMonoidal.comp_μ, CategoryTheory.ObjectProperty.ι_μ]
     change (𝟙 _ ≫ μ F X Y) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ μ F X Y
     rw [Category.id_comp, Category.comp_id, tensorHom_id, id_whiskerRight, Category.id_comp]
 
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 section Strict
@@ -151,8 +154,8 @@ modules induced by the localized structure (I): it is the lift of the braided mo
 @[instance_reducible]
 def coherentQuasicoherentEquivalenceBraided [(coherentQuasicoherent B S hS 𝒳).IsMonoidal] :
     (coherentQuasicoherentEquivalence B S hS 𝒳).functor.Braided :=
-  { ObjectProperty.liftMonoidal _ (coherentLocalizedInclusion B S hS 𝒳) (fun M ↦ M.property),
-    ObjectProperty.liftLaxBraided _ _ _ with }
+  { CategoryTheory.ObjectProperty.liftMonoidal _ (coherentLocalizedInclusion B S hS 𝒳) (fun M ↦ M.property),
+    CategoryTheory.ObjectProperty.liftLaxBraided _ _ _ with }
 
 /-- The functor of `AlgebraicGeometry.Stack.AlgebraicStacks.coherentQuasicoherentEquivalence` is
 additive. -/
@@ -189,7 +192,7 @@ theorem exists_localizedTensorExtension (h𝒳 : IsNoetherianStack.{u, w, w'} B 
   have := fun M ↦ preservesColimitsOfSize_quasicoherentTensorRight B S hS 𝒳 M
   let := coherentQuasicoherentEquivalenceBraided B S hS 𝒳
   obtain ⟨G, hG, e, h₁, h₂, h₃, he⟩ :=
-    ObjectProperty.exists_braided_extension_of_equivalence (coherentQuasicoherent B S hS 𝒳)
+    CategoryTheory.ObjectProperty.exists_braided_extension_of_equivalence (coherentQuasicoherent B S hS 𝒳)
       (coherentQuasicoherent_le_isFinitelyPresentable B S hS 𝒳 h𝒳)
       (ind_coherentQuasicoherent B S hS 𝒳 h𝒳) (coherentQuasicoherentEquivalence B S hS 𝒳) F
   let i : coherentLocalizedInclusion B S hS 𝒳 ≅
@@ -197,7 +200,7 @@ theorem exists_localizedTensorExtension (h𝒳 : IsNoetherianStack.{u, w, w'} B 
     (ObjectProperty.liftCompιIso _ _ _).symm
   have i₀ : NatTrans.IsMonoidal i.hom :=
     @Iso.instIsMonoidalInvFunctor _ _ (_) _ _ (_) _ _ (_) (_) _
-      (@ObjectProperty.isMonoidal_liftCompιIso_hom _ _ _ _ (_) (_) _ (_) _ _ (_))
+      (@CategoryTheory.ObjectProperty.isMonoidal_liftCompιIso_hom _ _ _ _ (_) (_) _ (_) _ _ (_))
   refine ⟨G, hG, Functor.isoWhiskerRight i G ≪≫ Functor.associator _ _ _ ≪≫ e, h₁, h₂, h₃, ?_⟩
   exact inferInstanceAs (NatTrans.IsMonoidal
     (Functor.whiskerRight i.hom G ≫ (Functor.associator _ _ _).hom ≫ e.hom))
@@ -245,3 +248,4 @@ theorem exists_coherentTensorExtension (h𝒳 : IsNoetherianStack.{u, w, w'} B S
 end Strict
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

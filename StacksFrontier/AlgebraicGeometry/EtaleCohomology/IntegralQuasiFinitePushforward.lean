@@ -45,18 +45,18 @@ namespace AlgebraicGeometry
 
 /-- A morphism of schemes which is integral, or separated and locally quasi-finite, has
 property (A). -/
-public theorem hasPropertyA_of_isIntegralHom_or_separated_locallyQuasiFinite
+public theorem _root_.Stacks.AlgebraicGeometry.hasPropertyA_of_isIntegralHom_or_separated_locallyQuasiFinite
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hf : IsIntegralHom f ∨ (IsSeparated f ∧ LocallyOfFiniteType f ∧ LocallyQuasiFinite f)) :
-    HasPropertyA f := by
+    Stacks.AlgebraicGeometry.HasPropertyA f := by
   intro U p hp u
   obtain hi | ⟨hsep, hft, hqf⟩ := hf
   · have := hi
-    exact hasPropertyA_of_isIntegralHom f p u
+    exact Stacks.AlgebraicGeometry.hasPropertyA_of_isIntegralHom f p u
   · have := hsep
     have := hft
     have := hqf
-    exact hasPropertyA_of_locallyQuasiFinite f p u
+    exact Stacks.AlgebraicGeometry.hasPropertyA_of_locallyQuasiFinite f p u
 
 end AlgebraicGeometry
 
@@ -76,7 +76,7 @@ public theorem smallEtalePushforwardAb_properties_of_isIntegralHom_or_locallyQua
       (smallEtalePushforwardAb f).ReflectsMonomorphisms ∧
       (smallEtalePushforwardAb f).ReflectsEpimorphisms :=
   have h := smallEtalePushforwardAb_properties_of_hasPropertyA f
-    (hasPropertyA_of_isIntegralHom_or_separated_locallyQuasiFinite f hf)
+    (AlgebraicGeometry.hasPropertyA_of_isIntegralHom_or_separated_locallyQuasiFinite f hf)
   ⟨h.2.2.1, h.2.2.2, h.1, h.2.1⟩
 
 end Stacks.EtaleCohomology

@@ -38,6 +38,7 @@ All in the namespace `CategoryTheory.SimplicialSemiRepresentable`.
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.transitionSiteFunctor_isCocontinuous
 attribute [local instance]
@@ -45,7 +46,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SemiRepresentable
 
 universe u
@@ -54,7 +55,7 @@ namespace CategoryTheory.SimplicialSemiRepresentable
 
 open CategoryTheory.SimplicialSiteSituation
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- **Transposes along `r_φ^{-1} ⊣ (f_φ)_*` lie over the transposes of sheaves of sets** along
@@ -179,3 +180,4 @@ theorem moduleSheafFunctor_map_transitionPullbackModulesIso_inv_comp_transition
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

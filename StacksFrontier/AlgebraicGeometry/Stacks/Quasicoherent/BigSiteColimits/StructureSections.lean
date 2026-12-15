@@ -45,17 +45,19 @@ object and affineness plays no part in it.
 * [Stacks Project, Tag 06TV](https://stacks.math.columbia.edu/tag/06TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
 
 /-- **The sections of the structure sheaf of an associated site at an object are the global
 functions on the underlying scheme.** -/
@@ -67,7 +69,7 @@ theorem structureSheaf_obj_obj (x : 𝒳) :
 of global functions along the underlying morphism of schemes. -/
 theorem structureSheaf_obj_map {x y : 𝒳} (f : x ⟶ y) :
     (structureSheaf B S hS p hp τ).obj.map f.op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (p.map f)).op := rfl
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (p.map f)).op := rfl
 
 /-- **The sections of the coefficient sheaf of rings of an associated site at an object are the
 global functions on the underlying scheme.**  This is
@@ -82,7 +84,7 @@ is the map of global functions along the underlying morphism of schemes. -/
 theorem ringStructureSheafCore_obj_map {x y : 𝒳} (f : x ⟶ y) :
     (ringStructureSheafCore B S hS p hp τ).obj.map f.op =
       (forget₂ CommRingCat RingCat).map
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (p.map f)).op) := rfl
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (p.map f)).op) := rfl
 
 /-- The type of sections of the coefficient sheaf of rings of an associated site at an object is
 the type of global functions on the underlying scheme. -/
@@ -93,3 +95,4 @@ theorem ringStructureSheafCore_carrier (x : 𝒳) :
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

@@ -22,4 +22,4 @@ its own.
 -/
 
 add_to_stacks 0CWI "the whole tag, on the theorem proved in ClopenLiftOverHenselianPair"
-  AlgebraicGeometry.Space.exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair
+  Stacks.AlgebraicGeometry.Space.exists_isOpenSubspace_isClosedSubspace_isProper_of_henselianPair

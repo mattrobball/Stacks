@@ -42,45 +42,48 @@ module, so the source's quasi-coherence hypothesis is unnecessary in the compari
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05AV.** The relative weak assassin of an `𝒪_X`-module `F` along
 `f : X ⟶ S`, viewed as a set of points of `X`. -/
 @[stacks 05AV]
-noncomputable abbrev relativeWeaklyAssociatedPoints {X S : Scheme.{u}} (f : X ⟶ S)
+noncomputable abbrev relativeWeaklyAssociatedPoints {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) : Set X :=
   ⋃ s : S, (f.fiberι s) ''
-    (Stacks.Divisors.weaklyAssociatedPoints ((Scheme.Modules.pullback (f.fiberι s)).obj F))
+    (Stacks.Divisors.weaklyAssociatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F))
 
 /-- **Stacks Project, Tag 05F2.** For a morphism locally of finite type the relative weak
 assassin of a module is its relative assassin. -/
 @[stacks 05F2]
-theorem relativeWeaklyAssociatedPoints_eq_relativeAssassin {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) :
+theorem relativeWeaklyAssociatedPoints_eq_relativeAssassin {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) :
     relativeWeaklyAssociatedPoints f F = Stacks.Divisors.relativeAssassin f F := by
   unfold relativeWeaklyAssociatedPoints Stacks.Divisors.relativeAssassin
   congr 1
   funext s
-  have hnoeth : IsLocallyNoetherian (f.fiber s) := by
-    have hspec : IsLocallyNoetherian (Spec (S.residueField s)) := inferInstance
-    have hft : LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
-      change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))
+  have hnoeth : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := by
+    have hspec : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (S.residueField s)) := inferInstance
+    have hft : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField s))
       infer_instance
-    exact LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
   rw [associatedPoints_eq_weaklyAssociatedPoints]
 
 /-- The relative assassin is contained in the relative weak assassin, with no hypothesis: on
 each fibre the associated points of the restricted module are weakly associated, by
 Stacks 0589. -/
-theorem relativeAssassin_subset_relativeWeaklyAssociatedPoints {X S : Scheme.{u}} (f : X ⟶ S)
+theorem relativeAssassin_subset_relativeWeaklyAssociatedPoints {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) :
     Stacks.Divisors.relativeAssassin f F ⊆ relativeWeaklyAssociatedPoints f F :=
   Set.iUnion_mono fun s ↦ Set.image_mono
     (Stacks.Divisors.associatedPoints_subset
-      ((Scheme.Modules.pullback (f.fiberι s)).obj F))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F))
 
 end AlgebraicGeometry
+end Stacks

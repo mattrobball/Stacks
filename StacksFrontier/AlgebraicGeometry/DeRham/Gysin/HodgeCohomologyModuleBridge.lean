@@ -36,23 +36,23 @@ of the derived global sections over the base ring. This file builds the bridge b
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace multiplicationInt)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 /-- Cancelling an isomorphism at the front of a composite. -/
 private lemma inv_hom_comp_eq {C : Type*} [Category* C] {P Q R : C} (e : P ≅ Q) (f : Q ⟶ R) :
@@ -240,8 +240,8 @@ def homologyForgetIso (X : RingedSpace.{u, u}) (m : ℤ)
       (forget₂ (ModuleCat.{u} (baseRing X)) AddCommGrpCat.{u}).obj (cohomologyModule K m) :=
   (DerivedCategory.homologyFunctor AddCommGrpCat.{u} m).mapIso
       ((derivedGlobalSectionsForgetIso X).app K) ≪≫
-    ((forget₂ (ModuleCat.{u} (baseRing X)) AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso
-      m).app ((baseSections X).obj K)
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} (baseRing X)) AddCommGrpCat.{u})
+      m)).app ((baseSections X).obj K)
 
 /-- The isomorphism `homologyForgetIso` is natural in the complex. -/
 theorem homologyForgetIso_hom_naturality (X : RingedSpace.{u, u}) (m : ℤ)
@@ -252,8 +252,8 @@ theorem homologyForgetIso_hom_naturality (X : RingedSpace.{u, u}) (m : ℤ)
         (forget₂ (ModuleCat.{u} (baseRing X)) AddCommGrpCat.{u}).map
           ((DerivedCategory.homologyFunctor _ m).map ((baseSections X).map φ)) := by
   have h₁ := (derivedGlobalSectionsForgetIso X).hom.naturality φ
-  have h₂ := ((forget₂ (ModuleCat.{u} (baseRing X)) AddCommGrpCat.{u}).mapDerivedCategoryHomologyIso
-      m).hom.naturality
+  have h₂ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (forget₂ (ModuleCat.{u} (baseRing X)) AddCommGrpCat.{u})
+      m)).hom.naturality
     ((baseSections X).map φ)
   dsimp only [Functor.comp_map, Functor.comp_obj] at h₁ h₂
   simp only [homologyForgetIso, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom]

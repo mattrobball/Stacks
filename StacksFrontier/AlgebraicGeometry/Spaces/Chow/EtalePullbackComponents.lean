@@ -107,13 +107,15 @@ definition independent of the δ-dimension of the subspace.
 * [Stacks Project, Tag 03XU](https://stacks.math.columbia.edu/tag/03XU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -203,7 +205,7 @@ private theorem isGenericPoint_map_of_isGenericPoint_image_val {α β : Type*}
 
 section Preimage
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The set of points of the inverse image of a subfunctor is the inverse image of its set of
@@ -214,7 +216,7 @@ theorem subspacePointSet_preimage (f : X ⟶ Y) (Z : Subfunctor Y) :
     subspacePointSet B S hS X (Z.preimage f) =
       pointsMap B S hS X f ⁻¹' subspacePointSet B S hS Y Z := by
   simpa using (preimage_image_pointsMap_of_isPullback B S hS
-    (Subfunctor.isPullback_preimage f Z) Set.univ).symm
+    (CategoryTheory.Subfunctor.isPullback_preimage f Z) Set.univ).symm
 
 /-- **Stacks 0EPY, first part.** The inverse image of an integral closed subspace of `Y` along a
 morphism `f : X ⟶ Y` of algebraic spaces over `S` is a closed subspace of `X`. -/
@@ -222,7 +224,7 @@ theorem IntegralClosedSubspace.isClosedSubspace_preimage (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (Z : IntegralClosedSubspace B S hS Y) :
     IsClosedSubspace B S hS (Z.subspace.preimage f) :=
-  _root_.AlgebraicGeometry.Space.isClosedSubspace_preimage B S hS f Z.subspace hY hX
+  Space.isClosedSubspace_preimage B S hS f Z.subspace hY hX
     Z.isClosedSubspace
 
 /-- The set of points of the inverse image of an integral closed subspace of `Y` along a
@@ -453,3 +455,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

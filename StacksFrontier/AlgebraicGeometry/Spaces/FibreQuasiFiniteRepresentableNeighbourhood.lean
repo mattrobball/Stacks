@@ -45,13 +45,15 @@ separated, hence representable by Stacks 03XX.
 * [Stacks Project, Tag 03XX](https://stacks.math.columbia.edu/tag/03XX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -69,7 +71,7 @@ theorem isPullback_of_isPullback_comp_mono {C : Type*} [Category C] {W X X' Y Z 
     · rw [h.lift_fst, ← Category.assoc, hm₁]
     · rw [h.lift_snd, hm₂]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A proper morphism to a scheme which, near one of its fibres, carries a morphism to a scheme
 whose base change to that fibre is locally quasi-finite, has a schematic preimage of a
@@ -153,7 +155,7 @@ theorem exists_mem_isRepresentable_of_isLocallyQuasiFinite_fibre
       have ha : (schemePointsHomeomorph B S hS Y) (pointsMap B S hS _
           (yoneda.map (openSubHom Y V)) (pointsMap B S hS _ fV.hom xv)) ∈ V := by
         rw [schemePointsHomeomorph_apply, pointsToScheme_pointsMap, toScheme_map_openSubHom]
-        exact (Set.ext_iff.mp (Scheme.Opens.range_ι V) _).mp ⟨_, rfl⟩
+        exact (Set.ext_iff.mp (AlgebraicGeometry.Scheme.Opens.range_ι V) _).mp ⟨_, rfl⟩
       exact (show _ ∉ C from ha) (by rw [Homeomorph.symm_apply_apply]; exact hc)
     -- `X_V ⟶ X` factors through `O`
     have hrange : Subfunctor.range pV.hom ≤ O := by
@@ -207,3 +209,4 @@ theorem exists_mem_isRepresentable_of_isLocallyQuasiFinite_fibre
 end AlgebraicGeometry.Space
 
 end
+end Stacks

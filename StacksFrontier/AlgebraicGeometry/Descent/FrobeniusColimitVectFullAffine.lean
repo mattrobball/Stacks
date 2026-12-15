@@ -95,14 +95,16 @@ every statement about that square, exactly as in
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CommRingCat
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -110,14 +112,14 @@ variable (p : ℕ) [Fact p.Prime]
 locally free `colim_F 𝒪_X`-modules that the comparison functor of [Stacks, Tag 0EXD] starts
 from. Its finite local freeness is
 `AlgebraicGeometry.isFiniteLocallyFreeFrobeniusColimitFree`. -/
-abbrev frobeniusColimitFreeVectorBundle {X : Scheme.{u}} (hX : IsInCharacteristic X p) (n : ℕ) :
+abbrev frobeniusColimitFreeVectorBundle {X : AlgebraicGeometry.Scheme.{u}} (hX : IsInCharacteristic X p) (n : ℕ) :
     frobeniusColimitVectorBundles X p hX :=
   ⟨_root_.SheafOfModules.free (ULift.{u} (Fin n)),
     isFiniteLocallyFreeFrobeniusColimitFree p hX (ULift.{u} (Fin n))⟩
 
 section Square
 
-variable {X X' Z E : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
 
@@ -168,7 +170,7 @@ theorem full_frobeniusColimitVectorBundlesComparison_of_retract
         ∃ f : frobeniusColimitFreeVectorBundle p hX n ⟶ frobeniusColimitFreeVectorBundle p hX m,
           (frobeniusColimitVectorBundlesComparison p b z q e hX hX' hZ hE hw).map f = ψ) :
     (frobeniusColimitVectorBundlesComparison p b z q e hX hX' hZ hE hw).Full := by
-  refine Functor.full_of_retract _
+  refine CategoryTheory.Functor.full_of_retract _
     (fun M₀ => ∃ n : ℕ, M₀ = frobeniusColimitFreeVectorBundle p hX n) ?_ ?_
   · intro M
     obtain ⟨n, ⟨hr⟩⟩ := hret M
@@ -189,25 +191,25 @@ of a finite free one, since it is a finite projective `A`-module
 it carries the splitting across; what it does to the ambient free module is
 `CategoryTheory.SheafOfModules.pullbackObjFreeIso`. -/
 theorem exists_retract_frobeniusColimitFree (A : Type u) [CommRing A] (hpA : (p : A) = 0)
-    (M : frobeniusColimitVectorBundles (Spec (.of A)) p (isInCharacteristic_spec A p hpA)) :
+    (M : frobeniusColimitVectorBundles (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA)) :
     ∃ n : ℕ, Nonempty (Retract M
       (frobeniusColimitFreeVectorBundle p (isInCharacteristic_spec A p hpA) n)) := by
-  obtain ⟨k, E, ⟨eE⟩⟩ := exists_frobeniusStageFunctor_obj_iso (Spec (.of A)) p
+  obtain ⟨k, E, ⟨eE⟩⟩ := exists_frobeniusStageFunctor_obj_iso (AlgebraicGeometry.Spec (.of A)) p
     (isInCharacteristic_spec A p hpA) M
   obtain ⟨n, hfree, ⟨hret⟩⟩ := Scheme.Vect.exists_retract_free (.of A) E
   refine ⟨n, ⟨?_⟩⟩
-  have h1 : Retract M ((frobeniusStageFunctor (Spec (.of A)) p
+  have h1 : Retract M ((frobeniusStageFunctor (AlgebraicGeometry.Spec (.of A)) p
       (isInCharacteristic_spec A p hpA) k).obj E) := Retract.ofIso eE.symm
   have h2 : Retract
-      ((frobeniusStageFunctor (Spec (.of A)) p (isInCharacteristic_spec A p hpA) k).obj E)
-      ((frobeniusStageFunctor (Spec (.of A)) p (isInCharacteristic_spec A p hpA) k).obj
+      ((frobeniusStageFunctor (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) k).obj E)
+      ((frobeniusStageFunctor (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) k).obj
         ⟨_root_.SheafOfModules.free (ULift.{u} (Fin n)), hfree⟩) :=
     hret.map _
-  have h3 : ((frobeniusStageFunctor (Spec (.of A)) p (isInCharacteristic_spec A p hpA) k).obj
+  have h3 : ((frobeniusStageFunctor (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) k).obj
         ⟨_root_.SheafOfModules.free (ULift.{u} (Fin n)), hfree⟩) ≅
       frobeniusColimitFreeVectorBundle p (isInCharacteristic_spec A p hpA) n :=
     ObjectProperty.isoMk _ (_root_.SheafOfModules.pullbackObjFreeIso
-      (frobeniusStageStructureMap (Spec (.of A)) p (isInCharacteristic_spec A p hpA) k)
+      (frobeniusStageStructureMap (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) k)
       (ULift.{u} (Fin n)))
   exact h1.trans (h2.trans (Retract.ofIso h3))
 
@@ -264,3 +266,4 @@ theorem fullyFaithful_twoGeneratorFrobeniusColimitComparison (hp : p.Prime)
 end AlgebraicGeometry
 
 end
+end Stacks

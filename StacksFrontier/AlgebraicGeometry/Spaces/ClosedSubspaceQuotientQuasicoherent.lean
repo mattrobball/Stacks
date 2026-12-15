@@ -68,15 +68,17 @@ functions can be rewritten with.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 * [Stacks Project, Tag 09RP](https://stacks.math.columbia.edu/tag/09RP)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Sections
 
@@ -85,10 +87,10 @@ variable {B S hS} {X : AlgebraicSpaces B S hS}
 /-- An isomorphism of modules on an algebraic space is bijective on sections. -/
 theorem bijective_val_app_of_iso {M N : Modules.{u, u} B S hS X.obj X.property} (e : M ≅ N)
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) : Function.Bijective (e.hom.val.app U) := by
-  let e' := (SheafOfModules.evaluation _ U).mapIso e
-  have : IsIso ((SheafOfModules.evaluation _ U).map e.hom) :=
+  let e' := (_root_.SheafOfModules.evaluation _ U).mapIso e
+  have : IsIso ((_root_.SheafOfModules.evaluation _ U).map e.hom) :=
     ⟨e'.inv, e'.hom_inv_id, e'.inv_hom_id⟩
-  exact ConcreteCategory.bijective_of_isIso ((SheafOfModules.evaluation _ U).map e.hom)
+  exact ConcreteCategory.bijective_of_isIso ((_root_.SheafOfModules.evaluation _ U).map e.hom)
 
 /-- A morphism of modules on an algebraic space which is an isomorphism is bijective on
 sections. -/
@@ -107,7 +109,7 @@ followed by the comparison of the two forms of the small étale direct image. -/
 theorem structureSharp_app_hom_eq (f : X ⟶ Y) (V : (SmallEtale B S hS Y.obj)ᵒᵖ) :
     ⇑(ConcreteCategory.hom ((structureSharp B S hS f).hom.app V)) =
       ⇑(ConcreteCategory.hom (((smallEtaleDirectImageRanIso B S hS f).inv.app
-          (structureRingSheaf B S hS X).ringSheaf).hom.app V)) ∘
+          (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app V)) ∘
         ⇑(ConcreteCategory.hom (structureMapApp B S hS f V.unop)) :=
   rfl
 
@@ -116,12 +118,12 @@ pair on the sections of the structure sheaf over an étale chart. -/
 theorem smallEtaleDirectImageRanIso_hom_inv_app_app (f : X ⟶ Y)
     (V : (SmallEtale B S hS Y.obj)ᵒᵖ) :
     ((smallEtaleDirectImageRanIso B S hS f).hom.app
-        (structureRingSheaf B S hS X).ringSheaf).hom.app V ≫
+        (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app V ≫
       ((smallEtaleDirectImageRanIso B S hS f).inv.app
-        (structureRingSheaf B S hS X).ringSheaf).hom.app V = 𝟙 _ :=
+        (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app V = 𝟙 _ :=
   congrArg (fun k => k.hom.app V)
     ((smallEtaleDirectImageRanIso B S hS f).hom_inv_id_app
-      (structureRingSheaf B S hS X).ringSheaf)
+      (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X)))
 
 /-- The comparison of the two forms of the small étale direct image is surjective on the
 sections of the structure sheaf over an étale chart, being a component of an isomorphism of
@@ -129,9 +131,9 @@ functors. -/
 theorem surjective_smallEtaleDirectImageRanIso_inv_app_app (f : X ⟶ Y)
     (V : (SmallEtale B S hS Y.obj)ᵒᵖ) :
     Function.Surjective (((smallEtaleDirectImageRanIso B S hS f).inv.app
-      (structureRingSheaf B S hS X).ringSheaf).hom.app V) := fun t => by
+      (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app V) := fun t => by
   refine ⟨((smallEtaleDirectImageRanIso B S hS f).hom.app
-    (structureRingSheaf B S hS X).ringSheaf).hom.app V t, ?_⟩
+    (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))).hom.app V t, ?_⟩
   rw [← CategoryTheory.comp_apply, smallEtaleDirectImageRanIso_hom_inv_app_app,
     CategoryTheory.id_apply]
 
@@ -141,7 +143,7 @@ surjectivity clause of Stacks 03MB; the locally surjective form on all charts is
 `AlgebraicGeometry.Space.isLocallySurjective_structureSharp`. -/
 theorem surjective_structureSharp_app_of_isAffine (f : X ⟶ Y)
     (hf : IsClosedImmersion B S hS f.hom) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
     Function.Surjective ((structureSharp B S hS f).hom.app (op V)) := by
   rw [structureSharp_app_hom_eq]
   exact Function.Surjective.comp
@@ -163,7 +165,7 @@ theorem structureProjection_val_app_hom_eq (U : (SmallEtale B S hS X.obj)ᵒᵖ)
 /-- **The structure projection `𝒪_X ⟶ i_*𝒪_Z` of a closed subspace is surjective on the sections
 over an affine étale chart.** -/
 theorem surjective_structureProjection_val_app_of_isAffine (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
     Function.Surjective ((structureProjection B S hS X Z).val.app (op U)) := by
   rw [structureProjection_val_app_hom_eq]
   exact surjective_structureSharp_app_of_isAffine B S hS
@@ -173,7 +175,7 @@ theorem surjective_structureProjection_val_app_of_isAffine (U : SmallEtale B S h
 is surjective on the sections over an affine étale chart.** -/
 theorem surjective_cokernel_π_definingIdealSheaf_val_app_of_isAffine
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
     Function.Surjective
       ((cokernel.π (definingIdealSheaf B S hS X Z).ι).val.app (op U)) := by
   intro y
@@ -195,7 +197,7 @@ affine case of the surjectivity clause of Stacks 03MB.  The remaining input of
 sections of the canonical epimorphism onto the image, and the inclusion of the ideal sheaf is a
 monomorphism, so that epimorphism is an isomorphism. -/
 theorem isQuasicoherentOnSite_cokernel_definingIdealSheaf :
-    (cokernel (definingIdealSheaf B S hS X Z).ι).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel (definingIdealSheaf B S hS X Z).ι)) := by
   have hmono : Mono (definingIdealSheaf B S hS X Z).ι :=
     (definingIdealShortComplex_shortExact B S hS X Z).mono_f
   have hiso : IsIso (Abelian.factorThruImage (definingIdealSheaf B S hS X Z).ι) :=
@@ -214,7 +216,7 @@ theorem isQuasicoherentOnSite_cokernel_definingIdealSheaf :
 closed subspace `Z ⊆ X` of an algebraic space with inclusion `i`, the `𝒪_X`-module `i_*𝒪_Z` is
 quasi-coherent.  This is the closed-immersion case of Stacks 03M9. -/
 theorem isQuasicoherentOnSite_pushforwardStructureSheaf :
-    (pushforwardStructureSheaf B S hS X Z).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureSheaf B S hS X Z)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (conormalAlgebraDegreeZeroIso B S hS X Z)
     (isQuasicoherentOnSite_cokernel_definingIdealSheaf B S hS X Z)
@@ -224,3 +226,4 @@ end Quotient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

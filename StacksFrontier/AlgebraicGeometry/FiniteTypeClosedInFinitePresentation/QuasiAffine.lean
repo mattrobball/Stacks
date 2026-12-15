@@ -59,13 +59,15 @@ attribute for that second sentence.
 * [Stacks Project, Tag 01TS](https://stacks.math.columbia.edu/tag/01TS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 01T2 "(1) implies (2) and conversely"
   AlgebraicGeometry.locallyOfFiniteType_iff
@@ -88,7 +90,7 @@ add_to_ega "IV 8.6.2" "partial"
 /-- **Relative affine space is of finite presentation over its base.** It is affine over the base,
 hence quasi-compact and quasi-separated, and locally of finite presentation when the index type is
 finite. -/
-theorem finitePresentation_affineSpace_over (n : Type u) [Finite n] (S : Scheme.{u}) :
+theorem finitePresentation_affineSpace_over (n : Type u) [Finite n] (S : AlgebraicGeometry.Scheme.{u}) :
     FinitePresentation (𝔸(n; S) ↘ S) :=
   ⟨inferInstance, inferInstance, inferInstance⟩
 
@@ -97,10 +99,10 @@ into a scheme of finite presentation over it.
 
 This is the conclusion of Tag 01ZE for a quasi-affine source; the ambient scheme is a relative
 affine space, and the immersion is the one of Tag 04II. -/
-theorem exists_finitePresentation_isImmersion_of_isQuasiAffine {X S : Scheme.{u}} (f : X ⟶ S)
-    [X.IsQuasiAffine] [LocallyOfFiniteType f] :
-    ∃ (Y : Scheme.{u}) (g : Y ⟶ S) (i : X ⟶ Y),
-      FinitePresentation g ∧ IsImmersion i ∧ i ≫ g = f := by
+theorem exists_finitePresentation_isImmersion_of_isQuasiAffine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [X.IsQuasiAffine] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (g : Y ⟶ S) (i : X ⟶ Y),
+      FinitePresentation g ∧ AlgebraicGeometry.IsImmersion i ∧ i ≫ g = f := by
   obtain ⟨n, i, hi, hover⟩ := exists_immersion_affineSpace f
   exact ⟨𝔸(ULift.{u} (Fin n); S), 𝔸(ULift.{u} (Fin n); S) ↘ S, i,
     finitePresentation_affineSpace_over _ S, hi, hover⟩
@@ -111,13 +113,14 @@ immersion over that base into a scheme of finite presentation over it.
 This is the conclusion of Tag 01ZG for a quasi-affine source. It is the immersion above fed to the
 passage from an immersion to a closed immersion, which is
 `AlgebraicGeometry.exists_finitePresentation_isClosedImmersion_of_exists_immersion`. -/
-theorem exists_finitePresentation_isClosedImmersion_of_isQuasiAffine {X S : Scheme.{u}}
-    (f : X ⟶ S) [X.IsQuasiAffine] [QuasiSeparatedSpace S] [LocallyOfFiniteType f] :
-    ∃ (X' : Scheme.{u}) (p : X' ⟶ S) (ι : X ⟶ X'),
-      FinitePresentation p ∧ IsClosedImmersion ι ∧ ι ≫ p = f :=
+theorem exists_finitePresentation_isClosedImmersion_of_isQuasiAffine {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [X.IsQuasiAffine] [QuasiSeparatedSpace S] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ S) (ι : X ⟶ X'),
+      FinitePresentation p ∧ AlgebraicGeometry.IsClosedImmersion ι ∧ ι ≫ p = f :=
   exists_finitePresentation_isClosedImmersion_of_exists_immersion f
     (exists_finitePresentation_isImmersion_of_isQuasiAffine f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -32,17 +32,19 @@ available only for `Scheme.{u}`.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MorphismProperty
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
-open Algebra
+open _root_.Algebra
 
 /-- Seminormality transports along a ring isomorphism. -/
 public theorem seminormalRing_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S]
@@ -72,93 +74,93 @@ public theorem absolutelyWeaklyNormalRing_of_ringEquiv {R S : Type u}
 
 /-- The global sections of an affine scheme isomorphic to `Spec R` are isomorphic to `R`. -/
 private theorem nonempty_globalSections_ringEquiv {R : Type u} [CommRing R]
-    (Y : Scheme) (e : Spec (.of R) ≅ Y) : Nonempty (Γ(Y, ⊤) ≃+* R) := by
-  have himg : e.hom ''ᵁ (⊤ : (Spec (.of R)).Opens) = (⊤ : Y.Opens) := by
-    rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_of_isIso]
+    (Y : AlgebraicGeometry.Scheme) (e : AlgebraicGeometry.Spec (.of R) ≅ Y) : Nonempty (Γ(Y, ⊤) ≃+* R) := by
+  have himg : e.hom ''ᵁ (⊤ : (AlgebraicGeometry.Spec (.of R)).Opens) = (⊤ : Y.Opens) := by
+    rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_of_isIso]
   exact ⟨((eqToIso (congrArg (fun V : Y.Opens => CommRingCat.of Γ(Y, V)) himg.symm) ≪≫
-      e.hom.appIso ⊤) ≪≫ Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv⟩
+      e.hom.appIso ⊤) ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv⟩
 
 private theorem seminormalRing_of_affineSpecIso {R : Type u} [CommRing R]
-    (Y : Scheme) [IsAffine Y] (e : Spec (.of R) ≅ Y)
+    (Y : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsAffine Y] (e : AlgebraicGeometry.Spec (.of R) ≅ Y)
     (hY : IsSeminormal Y) : IsSeminormalRing R := by
   have hiff : IsSeminormal Y ↔
       (∀ V : Y.affineOpens, IsSeminormalRing Γ(Y, V)) :=
     (isSeminormal_tfae Y).out 1 2
   have hSections : IsSeminormalRing Γ(Y, ⊤) :=
-    hiff.mp hY ⟨⊤, isAffineOpen_top Y⟩
+    hiff.mp hY ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩
   exact seminormalRing_of_ringEquiv (nonempty_globalSections_ringEquiv Y e).some hSections
 
 private theorem absolutelyWeaklyNormalRing_of_affineSpecIso {R : Type u} [CommRing R]
-    (Y : Scheme) [IsAffine Y] (e : Spec (.of R) ≅ Y)
+    (Y : AlgebraicGeometry.Scheme) [AlgebraicGeometry.IsAffine Y] (e : AlgebraicGeometry.Spec (.of R) ≅ Y)
     (hY : IsAbsolutelyWeaklyNormal Y) :
     IsAbsolutelyWeaklyNormalRing R := by
   have hiff : IsAbsolutelyWeaklyNormal Y ↔
       (∀ V : Y.affineOpens, IsAbsolutelyWeaklyNormalRing Γ(Y, V)) :=
     (isAbsolutelyWeaklyNormal_tfae Y).out 1 2
   have hSections : IsAbsolutelyWeaklyNormalRing Γ(Y, ⊤) :=
-    hiff.mp hY ⟨⊤, isAffineOpen_top Y⟩
+    hiff.mp hY ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩
   exact absolutelyWeaklyNormalRing_of_ringEquiv (nonempty_globalSections_ringEquiv Y e).some
     hSections
 
 private theorem seminormal_spec_of_ring {R : Type u} [CommRing R]
     (hR : IsSeminormalRing R) :
-    IsSeminormal (Spec (.of R)) := by
+    IsSeminormal (AlgebraicGeometry.Spec (.of R)) := by
   intro x
-  refine ⟨⟨⊤, isAffineOpen_top (Spec (.of R))⟩, Set.mem_univ _, ?_⟩
-  change IsSeminormalRing Γ(Spec (.of R), ⊤)
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))⟩, Set.mem_univ _, ?_⟩
+  change IsSeminormalRing Γ(AlgebraicGeometry.Spec (.of R), ⊤)
   exact seminormalRing_of_ringEquiv
-    ((Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv) hR
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv) hR
 
 private theorem absolutelyWeaklyNormal_spec_of_ring {R : Type u} [CommRing R]
     (hR : IsAbsolutelyWeaklyNormalRing R) :
-    IsAbsolutelyWeaklyNormal (Spec (.of R)) := by
+    IsAbsolutelyWeaklyNormal (AlgebraicGeometry.Spec (.of R)) := by
   intro x
-  refine ⟨⟨⊤, isAffineOpen_top (Spec (.of R))⟩, Set.mem_univ _, ?_⟩
-  change IsAbsolutelyWeaklyNormalRing Γ(Spec (.of R), ⊤)
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of R))⟩, Set.mem_univ _, ?_⟩
+  change IsAbsolutelyWeaklyNormalRing Γ(AlgebraicGeometry.Spec (.of R), ⊤)
   exact absolutelyWeaklyNormalRing_of_ringEquiv
-    ((Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv) hR
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv) hR
 
 /-- Absolute weak normalization commutes with restriction to an affine open, with the
 identification fixed by the two canonical maps into the tensor product. -/
 public theorem exists_absoluteWeakNormalization_tensorProduct_equiv
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    [IsOpenImmersion (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)] :
-    ∃! e : (B ⊗[A] AbsoluteWeakNormalization A) ≃+* AbsoluteWeakNormalization B,
+    [AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)] :
+    ∃! e : (B ⊗[A] Algebra.AbsoluteWeakNormalization A) ≃+* Algebra.AbsoluteWeakNormalization B,
       (e.toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom (R := A)
-        (A := B) (B := AbsoluteWeakNormalization A)) =
-          algebraMap B (AbsoluteWeakNormalization B)) ∧
+        (A := B) (B := Algebra.AbsoluteWeakNormalization A)) =
+          algebraMap B (Algebra.AbsoluteWeakNormalization B)) ∧
       (e.toRingHom.comp ((Algebra.TensorProduct.includeRight (R := A)
-        (A := B) (B := AbsoluteWeakNormalization A)).toRingHom) =
+        (A := B) (B := Algebra.AbsoluteWeakNormalization A)).toRingHom) =
           Classical.choose (existsUnique_absoluteWeakNormalizationMap
             (algebraMap A B))) := by
-  let N := AbsoluteWeakNormalization A
+  let N := Algebra.AbsoluteWeakNormalization A
   let C := B ⊗[A] N
-  let fN : Spec (.of N) ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op
-  let fB : Spec (.of B) ⟶ Spec (.of A) :=
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
-  let iso := pullbackSpecIso A B N
-  let q : Spec (.of C) ⟶ pullback fB fN := iso.inv
-  let jB : Spec (.of C) ⟶ Spec (.of B) := q ≫ pullback.fst fB fN
-  let jN : Spec (.of C) ⟶ Spec (.of N) := q ≫ pullback.snd fB fN
+  let fN : AlgebraicGeometry.Spec (.of N) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op
+  let fB : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op
+  let iso := AlgebraicGeometry.pullbackSpecIso A B N
+  let q : AlgebraicGeometry.Spec (.of C) ⟶ pullback fB fN := iso.inv
+  let jB : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (.of B) := q ≫ pullback.fst fB fN
+  let jN : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (.of N) := q ≫ pullback.snd fB fN
   have hN : UniversalHomeomorphism fN :=
     absoluteWeakNormalization_universalHomeomorphism A
   have hJ : UniversalHomeomorphism jB :=
-    ⟨(topologically @IsHomeomorph).universally.cancel_left_of_respectsIso iso.inv
-      (pullback.fst fB fN) |>.mpr ((topologically @IsHomeomorph).universally.pullback_fst fB fN
+    ⟨(AlgebraicGeometry.topologically @IsHomeomorph).universally.cancel_left_of_respectsIso iso.inv
+      (pullback.fst fB fN) |>.mpr ((AlgebraicGeometry.topologically @IsHomeomorph).universally.pullback_fst fB fN
         hN.universally_isHomeomorph)⟩
   have hSpecB :
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap B C)).op = jB := by
-    change Scheme.Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap B C)).op = jB := by
+    change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := B) (B := N))).op = _
-    exact (pullbackSpecIso_inv_fst A B N).symm
+    exact (AlgebraicGeometry.pullbackSpecIso_inv_fst A B N).symm
   have hJ' : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap B C)).op) := hSpecB ▸ hJ
-  let U : (Spec (.of N)).Opens := jN.opensRange
-  let e : Spec (.of C) ≅ U.toScheme :=
-    IsOpenImmersion.isoOfRangeEq jN U.ι (by
-      rw [Scheme.Opens.range_ι, Scheme.Hom.coe_opensRange])
-  let : IsAffine U.toScheme := IsAffine.of_isIso e.inv
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap B C)).op) := hSpecB ▸ hJ
+  let U : (AlgebraicGeometry.Spec (.of N)).Opens := jN.opensRange
+  let e : AlgebraicGeometry.Spec (.of C) ≅ U.toScheme :=
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq jN U.ι (by
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Hom.coe_opensRange])
+  let : AlgebraicGeometry.IsAffine U.toScheme := AlgebraicGeometry.IsAffine.of_isIso e.inv
   have hNobj : absoluteWeakNormalizationCategoryObject A =
       (⟨CommAlgCat.of A N, hN⟩ : AbsoluteWeakNormalizationCategory A) := by
     ext
@@ -179,11 +181,11 @@ public theorem exists_absoluteWeakNormalization_tensorProduct_equiv
   have : IsIso (hterm.from Robj) :=
     (isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
       B C hJ').2 hC
-  let eAlg : C ≃ₐ[B] AbsoluteWeakNormalization B := CommAlgCat.isoEquivAlgEquiv
+  let eAlg : C ≃ₐ[B] Algebra.AbsoluteWeakNormalization B := CommAlgCat.isoEquivAlgEquiv
     ((ObjectProperty.ι (IsAbsoluteWeakNormalizationCandidate B)).mapIso (asIso (hterm.from Robj)))
-  let e : C ≃+* AbsoluteWeakNormalization B := eAlg.toRingEquiv
+  let e : C ≃+* Algebra.AbsoluteWeakNormalization B := eAlg.toRingEquiv
   have hLeft : e.toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom
-      (R := A) (A := B) (B := N)) = algebraMap B (AbsoluteWeakNormalization B) := by
+      (R := A) (A := B) (B := N)) = algebraMap B (Algebra.AbsoluteWeakNormalization B) := by
     ext b
     exact eAlg.commutes b
   have hRightBase :
@@ -197,7 +199,7 @@ public theorem exists_absoluteWeakNormalization_tensorProduct_equiv
   have hRight :
       (e.toRingHom.comp ((Algebra.TensorProduct.includeRight
         (R := A) (A := B) (B := N)).toRingHom)).comp (algebraMap A N) =
-      (algebraMap B (AbsoluteWeakNormalization B)).comp (algebraMap A B) := by
+      (algebraMap B (Algebra.AbsoluteWeakNormalization B)).comp (algebraMap A B) := by
     rw [RingHom.comp_assoc, hRightBase, ← RingHom.comp_assoc, hLeft]
   have hRightEq : e.toRingHom.comp ((Algebra.TensorProduct.includeRight
       (R := A) (A := B) (B := N)).toRingHom) =
@@ -209,3 +211,4 @@ public theorem exists_absoluteWeakNormalization_tensorProduct_equiv
 end AlgebraicGeometry
 
 end
+end Stacks

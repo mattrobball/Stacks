@@ -44,21 +44,23 @@ being a local instance of high priority as in the scheme statement of Stacks 09M
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.HomWindow
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.HomWindow
 
 universe u
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (E : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : E.Contains T)
+variable (E : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : E.Contains T)
   [CompactSpace T] [QuasiSeparatedSpace T]
 
 /-- **A window for a perfect object on the small étale site of a scheme.**  Let `T` be a
@@ -97,7 +99,7 @@ theorem hasHomWindow_of_isPerfect
         L₀.obj) := by
     intro i hai hib
     exact isZero_of_isZero_associatedModule_general E T hT _ ((hz i hai hib).of_iso
-      (((Functor.mapDerivedCategoryHomologyIso (associatedModuleOfSheaf E T hT) i).app
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (associatedModuleOfSheaf E T hT) i).app
         L₀.obj).symm ≪≫ (DerivedCategory.homologyFunctor _ i).mapIso (eM L')))
   have hsub : Subsingleton (K₀.obj ⟶ L₀.obj) := hwin L₀.obj (fun i => L₀.property i) hz₀
   refine ⟨fun x y => ?_⟩
@@ -109,3 +111,4 @@ theorem hasHomWindow_of_isPerfect
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -68,18 +68,20 @@ The index categories are taken in the universe of the schemes, as in Stacks 07V7
 * [Stacks Project, Tag 03L6](https://stacks.math.columbia.edu/tag/03L6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Stacks 03L6 for the covering-family rendering of finite presentation, on the small étale
 site of an algebraic space. -/
@@ -103,9 +105,9 @@ section Limits
 
 variable {s : PicardSituation B S hS}
   {I : Type u} [Category.{u} I] (D : I ⥤ s.SchemesOver) (c : Cone D)
-  (hD : ∀ i, IsAffine ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base ⋙
+  (hD : ∀ i, AlgebraicGeometry.IsAffine ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base ⋙
       BigFppfOver.toScheme B S hS).obj (D.obj i)))
-  (hC : IsAffine ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base ⋙
+  (hC : AlgebraicGeometry.IsAffine ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base ⋙
       BigFppfOver.toScheme B S hS).obj c.pt))
 
 /-- The underlying system of affine objects of the site. -/
@@ -140,9 +142,9 @@ include hD in
 affine schemes. -/
 private theorem isAffineHom_system {j k : I} (e : j ⟶ k) :
     IsAffineHom B S hS ((testBaseChangeSystem s.f D).map e) := by
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((CostructuredArrow.proj _ s.base).obj (D.obj j))) := hD j
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((CostructuredArrow.proj _ s.base).obj (D.obj k))) := hD k
   exact IsAffineHom.of_isPullback (isPullback_testBaseChangeSystem s.f D e).flip
     (isAffineHom_yoneda_map B S hS _)
@@ -152,10 +154,10 @@ include hc hD hC hf in
 schemes**, essential surjectivity. -/
 private theorem exists_model (P : Modules.{u, u} B S hS (s.baseChange c.pt).obj
     (s.baseChange c.pt).property)
-    (hP : P.IsFinitePresentationOnSite) :
+    (hP : (SheafOfModules.IsFinitePresentationOnSite P)) :
     ∃ (k : I) (Q : Modules.{u, u} B S hS (s.baseChange (D.obj k)).obj
         (s.baseChange (D.obj k)).property),
-      Q.IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite Q) ∧
         Nonempty (P ≅ (modulePullback B S hS (baseChangeMap s.f (c.π.app k))).obj Q) :=
   ((s.coherentSituation hf).finitePresentationModule_isColimit_baseChange D c B.contains_terminal
     (isAffineHom_system D hD)
@@ -173,7 +175,7 @@ on a stage whose inverse images to `X_T` are isomorphic have isomorphic inverse 
 stage. -/
 private theorem exists_stage_iso (j : I)
     (M N : Modules.{u, u} B S hS (s.baseChange (D.obj j)).obj (s.baseChange (D.obj j)).property)
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N))
     (χ : (modulePullback B S hS (baseChangeMap s.f (c.π.app j))).obj M ≅
       (modulePullback B S hS (baseChangeMap s.f (c.π.app j))).obj N) :
     ∃ (k : I) (e : k ⟶ j), Nonempty ((modulePullback B S hS (baseChangeMap s.f (D.map e))).obj M ≅
@@ -304,13 +306,13 @@ a family of test schemes. -/
 private abbrev liftHypercover {X : s.SchemesOver} (E : PreZeroHypercover.{u + 1} X.left) :
     PreZeroHypercover.{u + 1} X :=
   ⟨E.I₀, fun k => CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map (E.f k) ≫ X.hom),
-    fun k => CostructuredArrow.liftHom _ _ X (E.f k)⟩
+    fun k => CategoryTheory.CostructuredArrow.liftHom _ _ X (E.f k)⟩
 
 /-- A family of test schemes lifting a covering family of the site generates a covering sieve. -/
 private theorem liftHypercover_mem {X : s.SchemesOver} (E : PreZeroHypercover.{u + 1} X.left)
     (hE : E.sieve₀ ∈ BigFppfOver.topology B S hS X.left) :
     (s.liftHypercover E).sieve₀ ∈ s.fppfTopology X := by
-  rw [CostructuredArrow.mem_restrictedTopology_proj_iff]
+  rw [CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff]
   refine (BigFppfOver.topology B S hS).superset_covering ?_ hE
   rintro Z g ⟨W, a, b, ⟨k⟩, rfl⟩
   exact ⟨(s.liftHypercover E).X k, (s.liftHypercover E).f k, a,
@@ -323,11 +325,11 @@ private theorem affineCoversDescend_schemesOver :
   intro I _ _ D c hc hD hC R
   let P := CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base
   have hR : R.val.functorPushforward P ∈ BigFppfOver.topology B S hS c.pt.left :=
-    (CostructuredArrow.mem_restrictedTopology_proj_iff _ _ _ c.pt R.val).1 R.property
+    (CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff _ _ _ c.pt R.val).1 R.property
   obtain ⟨i, E, hfin, haff, hE, hER⟩ := affineCoversDescend_bigFppfOver.{u, u, u} B S hS I
     (D ⋙ P) (P.mapCone c) hc hD hC ⟨_, hR⟩
   refine ⟨i, s.liftHypercover E, hfin, haff, s.liftHypercover_mem E hE, fun k => ?_⟩
-  rw [← CostructuredArrow.mem_functorPushforward_proj_iff]
+  rw [← CategoryTheory.CostructuredArrow.mem_functorPushforward_proj_iff]
   change (R.val.functorPushforward P).arrows
     (P.map (pullback.fst (c.π.app i) ((s.liftHypercover E).f k)))
   rw [show P.map (pullback.fst (c.π.app i) ((s.liftHypercover E).f k)) =
@@ -340,11 +342,11 @@ private theorem finiteAffineRefinements_schemesOver :
     FiniteAffineRefinements (CostructuredArrow.proj (schemeSpaceFunctor B S hS) s.base ⋙
       BigFppfOver.toScheme B S hS) s.fppfTopology := by
   intro X hX R
-  have hR := (CostructuredArrow.mem_restrictedTopology_proj_iff _ _ _ X R.val).1 R.property
+  have hR := (CategoryTheory.CostructuredArrow.mem_restrictedTopology_proj_iff _ _ _ X R.val).1 R.property
   obtain ⟨E, hfin, haff, hE, hER⟩ := finiteAffineRefinements_bigFppfOver B S hS X.left hX ⟨_, hR⟩
   exact ⟨s.liftHypercover E, hfin, haff, s.liftHypercover_mem E hE,
     fun k =>
-        (CostructuredArrow.mem_functorPushforward_proj_liftHom_iff _ _ R.val (E.f k)).1 (hER k)⟩
+        (CategoryTheory.CostructuredArrow.mem_functorPushforward_proj_liftHom_iff _ _ R.val (E.f k)).1 (hER k)⟩
 
 /-- **The relative Picard functor is limit preserving.** Let `f : X ⟶ B` be a morphism of
 algebraic spaces over `S` which is of finite presentation. For every cofiltered inverse system
@@ -381,3 +383,5 @@ theorem limitPreserving_picardFunctor (hf : IsFinitePresentation B S hS s.f.hom)
 end PicardSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

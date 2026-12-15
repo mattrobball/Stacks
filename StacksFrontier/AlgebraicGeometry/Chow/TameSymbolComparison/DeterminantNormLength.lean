@@ -42,7 +42,7 @@ multiplicative in short exact sequences (Stacks 02PO applied to the periodic com
 
 @[expose] public noncomputable section
 
-open IsLocalRing Module.FiniteLength AlgebraicGeometry
+open IsLocalRing _root_.Stacks.Module.FiniteLength AlgebraicGeometry
 
 universe u v w w₁ w₂ w₃
 
@@ -58,9 +58,9 @@ theorem determinantAutomorphism_eq_of_linearEquiv {M : Type w₁} {N : Type w₂
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (e : M ≃ₗ[R] M) (f : N ≃ₗ[R] N) (φ : M ≃ₗ[R] N) (h : ∀ x, φ (e x) = f (φ x))
     (hM : IsFiniteLength R M) (hN : IsFiniteLength R N) :
-    determinantAutomorphism e hM = determinantAutomorphism f hN := by
-  rw [← periodicDeterminant_equiv_zero e hM, ← periodicDeterminant_equiv_zero f hN]
-  exact periodicDeterminant_eq_of_linearEquiv _ _ _ _ _ _ _ _ φ
+    AlgebraicGeometry.determinantAutomorphism e hM = AlgebraicGeometry.determinantAutomorphism f hN := by
+  rw [← AlgebraicGeometry.periodicDeterminant_equiv_zero e hM, ← AlgebraicGeometry.periodicDeterminant_equiv_zero f hN]
+  exact AlgebraicGeometry.periodicDeterminant_eq_of_linearEquiv _ _ _ _ _ _ _ _ φ
     (LinearMap.ext h) (by ext; simp) hM hN
 
 /-- **The residue-field determinant is multiplicative in a short exact sequence** of modules
@@ -73,17 +73,17 @@ theorem determinantAutomorphism_eq_mul_of_exact {M₁ : Type w₁} {M₂ : Type 
     (hp : Function.Surjective p) (hip : Function.Exact i p)
     (h₁ : ∀ x, e₂ (i x) = i (e₁ x)) (h₃ : ∀ x, e₃ (p x) = p (e₂ x))
     (hM₁ : IsFiniteLength R M₁) (hM₂ : IsFiniteLength R M₂) (hM₃ : IsFiniteLength R M₃) :
-    determinantAutomorphism e₂ hM₂ =
-      determinantAutomorphism e₁ hM₁ * determinantAutomorphism e₃ hM₃ := by
-  rw [← periodicDeterminant_equiv_zero e₁ hM₁, ← periodicDeterminant_equiv_zero e₂ hM₂,
-    ← periodicDeterminant_equiv_zero e₃ hM₃]
-  exact periodicDeterminant_short_exact _ _ _ _ _ _ i p hi hp hip (LinearMap.ext h₁)
+    AlgebraicGeometry.determinantAutomorphism e₂ hM₂ =
+      AlgebraicGeometry.determinantAutomorphism e₁ hM₁ * AlgebraicGeometry.determinantAutomorphism e₃ hM₃ := by
+  rw [← AlgebraicGeometry.periodicDeterminant_equiv_zero e₁ hM₁, ← AlgebraicGeometry.periodicDeterminant_equiv_zero e₂ hM₂,
+    ← AlgebraicGeometry.periodicDeterminant_equiv_zero e₃ hM₃]
+  exact AlgebraicGeometry.periodicDeterminant_short_exact _ _ _ _ _ _ i p hi hp hip (LinearMap.ext h₁)
     (by ext; simp) (LinearMap.ext h₃) (by ext; simp) _ _ _ _ _ _ hM₁ hM₂ hM₃
 
 /-- The residue-field determinant of an automorphism of a zero module is `1`. -/
 theorem determinantAutomorphism_of_subsingleton {M : Type w₁} [AddCommGroup M] [Module R M]
     [Subsingleton M] (e : M ≃ₗ[R] M) (hM : IsFiniteLength R M) :
-    determinantAutomorphism e hM = 1 := by
+    AlgebraicGeometry.determinantAutomorphism e hM = 1 := by
   have h := determinantAutomorphism_eq_mul_of_exact e e e LinearMap.id 0
     (fun _ _ h ↦ h) (fun x ↦ ⟨0, Subsingleton.elim _ _⟩)
     (fun x ↦ ⟨fun _ ↦ ⟨x, rfl⟩, fun _ ↦ Subsingleton.elim _ _⟩)
@@ -121,7 +121,7 @@ private theorem determinantAutomorphism_eq_norm_pow_length_aux (a : R'ˣ)
     letI : Module R M := Module.compHom M (algebraMap R R')
     letI : IsScalarTower R R' M := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
     ∀ (e : M ≃ₗ[R] M) (_ : ∀ x, e x = (a : R') • x) (hM : IsFiniteLength R M),
-      (determinantAutomorphism e hM : ResidueField R) =
+      (AlgebraicGeometry.determinantAutomorphism e hM : ResidueField R) =
         Algebra.norm (ResidueField R) (residue R' (a : R')) ^ (Module.length R' M).toNat := by
   induction hM' with
   | @of_subsingleton M _ _ hsub =>
@@ -183,7 +183,7 @@ theorem determinantAutomorphism_eq_norm_pow_length (a : R'ˣ)
     (M : Type w) [AddCommGroup M] [Module R M] [Module R' M] [IsScalarTower R R' M]
     (hM' : IsFiniteLength R' M) (e : M ≃ₗ[R] M) (he : ∀ x, e x = (a : R') • x)
     (hM : IsFiniteLength R M) :
-    (determinantAutomorphism e hM : ResidueField R) =
+    (AlgebraicGeometry.determinantAutomorphism e hM : ResidueField R) =
       Algebra.norm (ResidueField R) (residue R' (a : R')) ^ (Module.length R' M).toNat := by
   have hmodule : (inferInstance : Module R M) = Module.compHom M (algebraMap R R') := by
     apply Module.ext'

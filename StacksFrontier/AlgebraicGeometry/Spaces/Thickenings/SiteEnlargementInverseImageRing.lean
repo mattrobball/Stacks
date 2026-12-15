@@ -38,14 +38,16 @@ functors respects the transported ring operations.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.SiteEnlargement
+open scoped _root_.AlgebraicGeometry
 
 section General
 
@@ -76,7 +78,7 @@ theorem forget_map_pullbackCommRingSheafMapOfNatTrans (θ : Φ ⟶ Φ')
     (O : Sheaf K CommRingCat.{ww'}) :
     (sheafCompose J (forget CommRingCat.{ww})).map (pullbackCommRingSheafMapOfNatTrans J θ O) =
       θ.app ((sheafCompose K (forget CommRingCat.{ww'})).obj O) := by
-  refine Sheaf.hom_ext_sections fun X s => ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun X s => ?_
   change RingCat.Hom.hom (((Stacks.forgetCommRingSheaf J).map
     (pullbackCommRingSheafMapOfNatTrans J θ O)).hom.app X) s = _
   have e := (fullyFaithfulForgetCommRingSheaf J).map_preimage
@@ -180,7 +182,7 @@ theorem forget_map_squareCommRingSheafMap :
     (sheafCompose JX (forget CommRingCat.{w})).map
         (squareCommRingSheafMap JX JY JX' JY' GX GY L L' θ O) =
       θ.app ((sheafCompose JY' (forget CommRingCat.{w})).obj O) :=
-  Sheaf.hom_ext_sections fun U x => squareCommRingSheafMap_apply JX JY JX' JY' GX GY L L' θ O U x
+  CategoryTheory.Sheaf.hom_ext_sections fun U x => squareCommRingSheafMap_apply JX JY JX' JY' GX GY L L' θ O U x
 
 /-- The transported morphism is an isomorphism when `θ` is one. -/
 instance isIso_squareCommRingSheafMap [IsIso θ] :
@@ -195,7 +197,7 @@ end Square
 
 open Space
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : Scheme.{u}}
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') {S : AlgebraicGeometry.Scheme.{u}}
   {hS : B.Contains S} (hS' : B'.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- Restriction of sheaves of commutative rings along the transport of étale charts. -/
@@ -282,3 +284,4 @@ theorem inverseImageRingComparison_fSharpInverseImage :
 end AlgebraicGeometry.SiteEnlargement
 
 end
+end Stacks

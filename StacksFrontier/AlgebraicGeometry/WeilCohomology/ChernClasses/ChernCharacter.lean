@@ -103,37 +103,37 @@ compatible with pullback on the classes of modules, and it takes the value `exp(
 invertible module. -/
 structure IsChernCharacter (𝔄 : ChernSetup.{u, v, v₁, w} C S)
     [∀ X : C, Algebra ℚ (𝔄.A X)]
-    (ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X) : Prop where
+    (ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X) : Prop where
   /-- The `n`-th component lies in `A^n(X)`, so that `ch` lands in `∏_{i ≥ 0} A^i(X)`. -/
-  mem_grade : ∀ (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ), ch X α n ∈ 𝔄.grade X n
+  mem_grade : ∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ), ch X α n ∈ 𝔄.grade X n
   /-- **Property (1).** `ch^A` is additive, the addition of `∏_{i ≥ 0} A^i(X)` being
   componentwise. -/
-  map_add : ∀ (X : C) (α β : VectorBundleKZero (S.obj X)) (n : ℕ),
+  map_add : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ),
     ch X (α + β) n = ch X α n + ch X β n
   /-- **Property (1).** `ch^A` is multiplicative, the multiplication of `∏_{i ≥ 0} A^i(X)` being
   the convolution. -/
-  map_mul : ∀ (X : C) (α β : VectorBundleKZero (S.obj X)) (n : ℕ),
+  map_mul : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ),
     ch X (α * β) n = ∑ p ∈ Finset.antidiagonal n, ch X α p.1 * ch X β p.2
   /-- **Property (1).** `ch^A` sends the unit `[𝒪_X]` of `K₀(Vect(X))` to the unit. -/
   map_one : ∀ (X : C) (n : ℕ), ch X 1 n = if n = 0 then 1 else 0
   /-- **Property (2).** `f^* ∘ ch^A = ch^A ∘ f^*`, on the class of a module. -/
   map_pull : ∀ {X Y : C} (f : X ⟶ Y) (E : (S.obj Y).Modules) (n : ℕ),
-    𝔄.pull f (ch Y (VectorBundleKZero.classOf (S.obj Y) E) n) =
-      ch X (VectorBundleKZero.classOf (S.obj X)
+    𝔄.pull f (ch Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) n) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X)
         ((Scheme.Modules.pullback (S.map f)).obj E)) n
   /-- **Property (3).** `ch^A([ℒ]) = exp(c₁^A(ℒ))` for an invertible module `ℒ`, read
   coefficientwise. -/
   invertible : ∀ (X : C) (L : (S.obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (n : ℕ),
-    ch X (VectorBundleKZero.classOf (S.obj X) L) n =
+    ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) n =
       algebraMap ℚ (𝔄.A X) ((n.factorial : ℚ)⁻¹) *
         𝔄.c₁ X (picardClassOf (S.obj X) L hL) ^ n
 
 namespace IsChernCharacter
 
 variable {𝔄 : ChernSetup.{u, v, v₁, w} C S} [∀ X : C, Algebra ℚ (𝔄.A X)]
-  {ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+  {ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
 
 /-- The Chern character of the zero class vanishes in every degree. -/
 theorem map_zero (h : IsChernCharacter 𝔄 ch) (X : C) (n : ℕ) : ch X 0 n = 0 := by
@@ -141,7 +141,7 @@ theorem map_zero (h : IsChernCharacter 𝔄 ch) (X : C) (n : ℕ) : ch X 0 n = 0
 
 /-- **A Chern character is additive on a finite sum of classes**, componentwise. -/
 theorem map_sum (h : IsChernCharacter 𝔄 ch) (X : C) {ι : Type*} (s : Finset ι)
-    (α : ι → VectorBundleKZero (S.obj X)) (n : ℕ) :
+    (α : ι → AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     ch X (∑ i ∈ s, α i) n = ∑ i ∈ s, ch X (α i) n := by
   classical
   induction s using Finset.induction_on with
@@ -166,12 +166,12 @@ classes of Tag 0FI5 on all of K₀, and property (2) is stated on generators —
 documentation"]
 theorem eq_of_isChernCharacter {𝔄 : ChernSetup.{u, v, v₁, w} C S}
     [∀ X : C, Algebra ℚ (𝔄.A X)]
-    {ch ch' : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {ch ch' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hch : IsChernCharacter 𝔄 ch) (hch' : IsChernCharacter 𝔄 ch') (X : C)
     (E : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) (n : ℕ) :
-    ch X (VectorBundleKZero.classOf (S.obj X) E) n =
-      ch' X (VectorBundleKZero.classOf (S.obj X) E) n := by
+    ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n =
+      ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n := by
   obtain ⟨P, p, -, hinj, hfil⟩ :=
     𝔄.exists_injective_hasInvertibleFiltration X Unit (fun _ => E) (fun _ => r) fun _ => hE
   obtain ⟨-, L, hL, hsum⟩ := (hfil ()).exists_classOf_eq_sum

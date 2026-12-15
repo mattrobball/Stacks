@@ -60,16 +60,16 @@ is a finitely generated algebra over the Noetherian ring `A`, and `F'` is cohere
 `H^p(X', F')` is a finite `B`-module and `cmp` carries that finiteness back to
 `⨁ₙ H^p(X, Fₙ)`. -/
 theorem moduleFinite_gradedCohomologySum_of_tag02O6 {X : Scheme.{u}}
-    {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+    {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (_hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (_hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (h02O6 : Tag02O6.{u}) (p : ℕ)
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of B)) [IsProper f']
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     [Module B (gradedCohomologySum F p)]
     (cmp : gradedCohomologySum F p ≃ₗ[B]
       ↥((ModuleCat.restrictScalars (specAlgebraRingHom B f')).obj
@@ -92,16 +92,16 @@ This is `moduleFinite_gradedCohomologySum_of_tag02O6` with its hypothesis `h02O6
 the Rees-algebra chain of [Stacks, Tag 02O8] consumes this one, because
 `Stacks.Blowup.isFiniteTypeOnAffine_reesGradedModule` is what it can supply. -/
 theorem moduleFinite_gradedCohomologySum' {X : Scheme.{u}}
-    {𝓑 : _root_.SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
+    {𝓑 : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
     (A : Type u) [CommRing A] [IsNoetherianRing A] {B : Type u} [CommRing B] [Algebra A B]
     (𝒜 : ℕ → Submodule A B) [_root_.GradedAlgebra 𝒜] [Algebra.FiniteType A B]
     (f : X ⟶ Spec (.of A)) [IsProper f]
-    (F : _root_.SheafOfModules.GradedModule 𝓑)
+    (F : SheafOfModules.GradedModule 𝓑)
     (hqc : ∀ n : ℤ, (pieceModule F n).IsQuasicoherent)
     (hft : Stacks.Coherent.IsFiniteTypeOnAffine F)
     (p : ℕ)
     {X' : Scheme.{u}} (f' : X' ⟶ Spec (.of B)) [IsProper f']
-    (F' : X'.Modules) [F'.IsCoherent]
+    (F' : X'.Modules) [(Root.SheafOfModules.IsCoherent F')]
     [Module B (gradedCohomologySum F p)]
     (cmp : gradedCohomologySum F p ≃ₗ[B]
       ↥((ModuleCat.restrictScalars (specAlgebraRingHom B f')).obj

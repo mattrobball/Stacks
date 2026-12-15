@@ -26,22 +26,24 @@ algebra is the ring of an affine `W''` étale over `W ×_Z T'`, where `W` is ét
 * `AlgebraicGeometry.Stack.GroupoidLift.exists_lift_sectionsHom_of_etale_pullback`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 /-- **A 1-morphism of represented algebraic stacks which is locally of finite presentation comes
 from a morphism of schemes locally of finite presentation.** -/
 theorem locallyOfFinitePresentation_siteMap_of_isLocallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
     (c : schemeStack.{u, w} B S hS U ⟶ schemeStack.{u, w} B S hS V)
     (hc : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS c) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (siteMap B S hS c)) := by
   have hsome := (hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S hS
     (fun _ _ h => Space.IsLocallyOfFinitePresentation B S hS h)
     (Space.isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation B S hS)
@@ -51,26 +53,26 @@ theorem locallyOfFinitePresentation_siteMap_of_isLocallyOfFinitePresentation
       (schemeStack.{u, w} B S hS U).property (schemeStack.{u, w} B S hS V).property
       (yoneda.obj U) (yoneda.obj V)
       (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom).1 hsome
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) c.hom).1 hsome
   rw [representingMap_eq_yoneda_map_siteMap] at h
   exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget _).1 h
 
 namespace GroupoidLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
 
 /-- A property stable under isomorphisms passes from the spectrum of an algebra over `T'`, viewed
 as a scheme over `T'`, to the spectrum of the structure map. -/
-private theorem property_spec_algebraMap_of_specOverToBase (P : MorphismProperty Scheme.{u})
+private theorem property_spec_algebraMap_of_specOverToBase (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] (C : SmallAlg (ringOf B S hS T') B.cutoff)
     (h : P ((BigFppfOver.toScheme B S hS).map (specOverToBase C))) :
-    P (Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C.obj))) := by
+    P (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C.obj))) := by
   have e : (BigFppfOver.toScheme B S hS).map (specOverToBase C) ≫
       ((BigFppfOver.toScheme B S hS).obj T').isoSpec.hom =
-        Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C.obj)) := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ringOf B S hS T') C.obj)) := by
     change specToBase C ≫ _ = _
     rw [specToBase, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rw [← e]
@@ -78,30 +80,30 @@ private theorem property_spec_algebraMap_of_specOverToBase (P : MorphismProperty
 
 /-- An algebra whose spectrum is flat and surjective over `T'` is faithfully flat. -/
 theorem faithfullyFlat_of_specOverToBase (C : SmallAlg (ringOf B S hS T') B.cutoff)
-    (hfl : Flat ((BigFppfOver.toScheme B S hS).map (specOverToBase C)))
-    (hs : Surjective ((BigFppfOver.toScheme B S hS).map (specOverToBase C))) :
+    (hfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (specOverToBase C)))
+    (hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (specOverToBase C))) :
     Module.FaithfullyFlat (ringOf B S hS T') C.obj := by
-  have _ : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : MorphismProperty.RespectsIso (@Flat.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact RingHom.faithfullyFlat_algebraMap_iff.mp
-    ((flat_and_surjective_SpecMap_iff _).mp
-      ⟨property_spec_algebraMap_of_specOverToBase (@Flat.{u}) C hfl,
-        property_spec_algebraMap_of_specOverToBase (@Surjective.{u}) C hs⟩)
+    ((AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).mp
+      ⟨property_spec_algebraMap_of_specOverToBase (@AlgebraicGeometry.Flat.{u}) C hfl,
+        property_spec_algebraMap_of_specOverToBase (@AlgebraicGeometry.Surjective.{u}) C hs⟩)
 
 /-- An algebra whose spectrum is locally of finite presentation over `T'` is finitely
 presented. -/
 theorem finitePresentation_of_specOverToBase (C : SmallAlg (ringOf B S hS T') B.cutoff)
-    (h : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (specOverToBase C))) :
+    (h : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (specOverToBase C))) :
     Algebra.FinitePresentation (ringOf B S hS T') C.obj := by
-  have _ : MorphismProperty.RespectsIso (@LocallyOfFinitePresentation.{u}) :=
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact RingHom.finitePresentation_algebraMap.mp
-    ((HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).mp
-      (property_spec_algebraMap_of_specOverToBase (@LocallyOfFinitePresentation.{u}) C h))
+    ((AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mp
+      (property_spec_algebraMap_of_specOverToBase (@AlgebraicGeometry.LocallyOfFinitePresentation.{u}) C h))
 
-variable {U₀ W W'' Z : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj W'')]
+variable {U₀ W W'' Z : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W'')]
 
 /-- **An affine étale chart over `W ×_Z T'` lifts compatible points across square-zero
 thickenings.** Let `s : W ⟶ U₀` be étale, `hZ : U₀ ⟶ Z`, `τ : T' ⟶ Z`, and `s'' : W'' ⟶ W ×_Z T'`
@@ -109,8 +111,8 @@ thickenings.** Let `s : W ⟶ U₀` be étale, `hZ : U₀ ⟶ Z`, `τ : T' ⟶ Z
 point `m'` of `U₀` over `Spec C'` compatible with `τ` and restricting over `Spec C` to the point
 of `u : Γ(W'') → C` is the point of a lift `u' : Γ(W'') → C'` of `u`. -/
 theorem exists_lift_sectionsHom_of_etale_pullback (s : W ⟶ U₀)
-    (hs : Etale ((BigFppfOver.toScheme B S hS).map s)) (hZ : U₀ ⟶ Z) (τ : T' ⟶ Z)
-    (s'' : W'' ⟶ pullback (s ≫ hZ) τ) (hs'' : Etale ((BigFppfOver.toScheme B S hS).map s''))
+    (hs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s)) (hZ : U₀ ⟶ Z) (τ : T' ⟶ Z)
+    (s'' : W'' ⟶ Limits.pullback (s ≫ hZ) τ) (hs'' : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s''))
     {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C)
     (m' : specOver C' ⟶ U₀)
     (u : (sectionsAlg W'' (s'' ≫ pullback.snd _ _)).obj →ₐ[ringOf B S hS T'] C.obj)
@@ -123,7 +125,7 @@ theorem exists_lift_sectionsHom_of_etale_pullback (s : W ⟶ U₀)
   have hsq := isSquareZeroClosedImmersion_specOverMap e.q e.surj e.sq
   -- lift through `s`
   have hfe : Space.FormallyEtale (yoneda.map s) := Space.formallyEtale_of_etale B S hS _
-    ((Space.presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mpr hs)
+    ((Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mpr hs)
   obtain ⟨g₁, ⟨hg₁, hg₁'⟩, -⟩ := hfe (specOver C) (specOver C') inferInstance inferInstance
     (specOverMap e.q) hsq
     ((specOverMap (SmallAlg.homMk u) ≫ sectionsHom W'' (s'' ≫ pullback.snd _ _)) ≫ s'' ≫
@@ -137,7 +139,7 @@ theorem exists_lift_sectionsHom_of_etale_pullback (s : W ⟶ U₀)
   change g₁ ≫ s = m' at hg₁'
   -- lift through `s''`
   have hfe'' : Space.FormallyEtale (yoneda.map s'') := Space.formallyEtale_of_etale B S hS _
-    ((Space.presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mpr hs'')
+    ((Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mpr hs'')
   have hy : g₁ ≫ s ≫ hZ = specOverToBase C' ≫ τ := by
     rw [← Category.assoc, hg₁', hm'Z]
   obtain ⟨g₂, ⟨hg₂, hg₂'⟩, -⟩ := hfe'' (specOver C) (specOver C') inferInstance inferInstance
@@ -178,3 +180,4 @@ end GroupoidLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

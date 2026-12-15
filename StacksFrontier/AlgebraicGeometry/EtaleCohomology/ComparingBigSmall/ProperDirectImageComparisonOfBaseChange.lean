@@ -51,13 +51,15 @@ derived functor at an object placed in degree zero is Mathlib's `rightDerived`, 
 * [Stacks Project, Tag 0F0J](https://stacks.math.columbia.edu/tag/0F0J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleSheaf_isGrothendieckAbelian
   bigEtaleSheaf_isGrothendieckAbelian
@@ -70,11 +72,11 @@ a proper morphism `f : X ⟶ Y` of the big étale site satisfy
 `R^i f_{big,*}(π_X⁻¹F) ≅ π_Y⁻¹(R^i f_{small,*}F)` for every torsion abelian sheaf `F` on `X_étale`
 and every `i`: this is degree `i` of Stacks 0DDJ (2) at `F` placed in degree zero. -/
 public theorem properDirectImageComparison_of_cohomologyCommutesWithBaseChange
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f) :
     ProperDirectImageComparison B := by
   intro X Y f hf F hF i
-  have : IsProper (B.inclusion.map f) := hf
+  have : AlgebraicGeometry.IsProper (B.inclusion.map f) := hf
   let wS := B.smallPushforward f AddCommGrpCat.{u + 1}
   let wB := (Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
     (BigEtaleOver.topology B Y.obj Y.property) (BigEtaleOver.topology B X.obj X.property)
@@ -82,10 +84,10 @@ public theorem properDirectImageComparison_of_cohomologyCommutesWithBaseChange
     (C := Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) K
   have hresB := fun K => Stacks.Injectives.exists_kInjective_resolution_of_grothendieck
     (C := Sheaf (BigEtaleOver.topology B X.obj X.property) AddCommGrpCat.{u + 1}) K
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0}
     (wS.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hresS).1
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0}
     (wB.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hresB).1
   let RfSmall := (wS.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).totalRightDerived
@@ -146,14 +148,14 @@ def rightDerivedFunctorPlusιObjIso (w : A ⥤ C) [w.Additive]
         (((InjectiveObject.ι A).mapHomologicalComplex (.up ℤ)).obj K.obj.as) n
       infer_instance
     exact CochainComplex.isKInjective_of_injective _ n
-  have hα := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have hα := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (w.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hres).2
       DerivedCategory.Qh H α (I.obj K).obj.as hK
   exact DerivedCategory.Plus.ι.mapIso (w.rightDerivedFunctorPlus.mapIso e.symm) ≪≫
     DerivedCategory.Plus.ι.mapIso (asIso (w.rightDerivedFunctorPlusUnith.app (I.obj K))).symm ≪≫
     (DerivedCategory.Plus.QhCompιIsoιCompQh C).app (w.mapHomotopyCategoryPlus.obj (I.obj K)) ≪≫
     DerivedCategory.Qh.mapIso
-      ((Functor.mapHomotopyCategoryPlusCompιIso w).app (I.obj K)) ≪≫
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusCompιIso w).app (I.obj K)) ≪≫
     @asIso _ _ _ _ (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj (I.obj K).obj.as))
       hα ≪≫
     H.mapIso (((DerivedCategory.Plus.QhCompιIsoιCompQh A).app (I.obj K)).symm ≪≫
@@ -201,12 +203,12 @@ derived functors with the unbounded ones (`rightDerivedFunctorPlusιObjIso`), th
 `D⁺` being fully faithful. -/
 public def bigSmallEtaleDerivedPlusBaseChange
     (L : DerivedCategory.Plus (Sheaf (SmallEtale.topology B X.obj X.property) Ab.{u + 1})) :
-    ((SmallEtale.inclusion B Y.obj Y.property).sheafPullback Ab.{u + 1}
-        (SmallEtale.topology B Y.obj Y.property) JY).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion B Y.obj Y.property).sheafPullback Ab.{u + 1}
+        (SmallEtale.topology B Y.obj Y.property) JY)).obj
         ((B.smallPushforward f Ab.{u + 1}).rightDerivedFunctorPlus.obj L) ⟶
       ((Over.map f).sheafPushforwardCocontinuous Ab.{u + 1} JX JY).rightDerivedFunctorPlus.obj
-        (((SmallEtale.inclusion B X.obj X.property).sheafPullback Ab.{u + 1}
-          (SmallEtale.topology B X.obj X.property) JX).mapDerivedCategoryPlus.obj L) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus ((SmallEtale.inclusion B X.obj X.property).sheafPullback Ab.{u + 1}
+          (SmallEtale.topology B X.obj X.property) JX)).obj L) := by
   subst hX hY
   let wS := B.smallPushforward f AddCommGrpCat.{u + 1}
   let wB := (Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -215,9 +217,9 @@ public def bigSmallEtaleDerivedPlusBaseChange
     (C := Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) K
   have hresB := fun K => Stacks.Injectives.exists_kInjective_resolution_of_grothendieck
     (C := Sheaf (BigEtaleOver.topology B X.obj X.property) AddCommGrpCat.{u + 1}) K
-  haveI := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  haveI := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (wS.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hresS).1
-  haveI := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  haveI := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (wB.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hresB).1
   let RfSmall := (wS.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).totalRightDerived
     DerivedCategory.Qh (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
@@ -234,32 +236,32 @@ public def bigSmallEtaleDerivedPlusBaseChange
   let πY := (SmallEtale.inclusion B Y.obj Y.property).sheafPullback AddCommGrpCat.{u + 1}
     (SmallEtale.topology B Y.obj Y.property) (BigEtaleOver.topology B Y.obj Y.property)
   let e : DerivedCategory.Plus.ι.obj
-        (πY.mapDerivedCategoryPlus.obj (wS.rightDerivedFunctorPlus.obj L)) ⟶
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus πY).obj (wS.rightDerivedFunctorPlus.obj L)) ⟶
       DerivedCategory.Plus.ι.obj
-        (wB.rightDerivedFunctorPlus.obj (πX.mapDerivedCategoryPlus.obj L)) :=
+        (wB.rightDerivedFunctorPlus.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus πX).obj L)) :=
     πY.mapDerivedCategory.map (rightDerivedFunctorPlusιObjIso wS RfSmall αSmall hresS L).hom ≫
       (bigSmallEtaleDerivedBaseChange B f RfSmall RfBig αSmall αBig).app
         (DerivedCategory.Plus.ι.obj L) ≫
-      (rightDerivedFunctorPlusιObjIso wB RfBig αBig hresB (πX.mapDerivedCategoryPlus.obj L)).inv
+      (rightDerivedFunctorPlusιObjIso wB RfBig αBig hresB ((CategoryTheory.Functor.mapDerivedCategoryPlus πX).obj L)).inv
   exact DerivedCategory.TStructure.t.plus.fullyFaithfulι.preimage e ≫
-    ((Functor.rightDerivedFunctorPlusNatIso
-      ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso Ab.{u + 1})).app _).inv
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
+      ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) Ab.{u + 1}))).app _).inv
 
 /-- **Stacks 0DDJ (2) on `D⁺`, from proper base change.** Granted Stacks 095T, for a proper
 morphism `f : X ⟶ Y` of a big étale site and `L` in `D⁺(X_étale)` with torsion cohomology
 sheaves, the base change map `π_Y⁻¹(Rf_{small,*}L) ⟶ Rf_{big,*}(π_X⁻¹L)`,
 `AlgebraicGeometry.bigSmallEtaleDerivedPlusBaseChange`, is an isomorphism. -/
 public theorem isIso_bigSmallEtaleDerivedPlusBaseChange_of_cohomologyCommutesWithBaseChange
-    (h095T : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f],
+    (h095T : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsProper f],
       Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange.{u, 0} f)
-    (hf : IsProper (B.inclusion.map f))
+    (hf : AlgebraicGeometry.IsProper (B.inclusion.map f))
     (L : DerivedCategory.Plus (Sheaf (SmallEtale.topology B X.obj X.property) Ab.{u + 1}))
     (hL : ∀ i : ℤ, Stacks.Torsion.torsionSheafProperty.{u + 1}
       (SmallEtale.topology B X.obj X.property)
       ((DerivedCategory.Plus.homologyFunctor _ i).obj L)) :
     IsIso (bigSmallEtaleDerivedPlusBaseChange B f hX hY L) := by
   subst hX hY
-  have : IsProper (B.inclusion.map f) := hf
+  have : AlgebraicGeometry.IsProper (B.inclusion.map f) := hf
   let wS := B.smallPushforward f AddCommGrpCat.{u + 1}
   let wB := (Over.pullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
     (BigEtaleOver.topology B Y.obj Y.property) (BigEtaleOver.topology B X.obj X.property)
@@ -267,10 +269,10 @@ public theorem isIso_bigSmallEtaleDerivedPlusBaseChange_of_cohomologyCommutesWit
     (C := Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) K
   have hresB := fun K => Stacks.Injectives.exists_kInjective_resolution_of_grothendieck
     (C := Sheaf (BigEtaleOver.topology B X.obj X.property) AddCommGrpCat.{u + 1}) K
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0}
     (wS.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hresS).1
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0}
     (wB.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) hresB).1
   let RfSmall := (wS.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).totalRightDerived
@@ -291,13 +293,13 @@ public theorem isIso_bigSmallEtaleDerivedPlusBaseChange_of_cohomologyCommutesWit
   have h0DDJ := isIso_bigSmallEtaleDerivedBaseChange_app_of_cohomologyCommutesWithBaseChange B f
     RfSmall RfBig αSmall αBig (h095T _) (DerivedCategory.Plus.ι.obj L) _ hK hL
   let e : DerivedCategory.Plus.ι.obj
-        (πY.mapDerivedCategoryPlus.obj (wS.rightDerivedFunctorPlus.obj L)) ⟶
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus πY).obj (wS.rightDerivedFunctorPlus.obj L)) ⟶
       DerivedCategory.Plus.ι.obj
-        (wB.rightDerivedFunctorPlus.obj (πX.mapDerivedCategoryPlus.obj L)) :=
+        (wB.rightDerivedFunctorPlus.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus πX).obj L)) :=
     πY.mapDerivedCategory.map (rightDerivedFunctorPlusιObjIso wS RfSmall αSmall hresS L).hom ≫
       (bigSmallEtaleDerivedBaseChange B f RfSmall RfBig αSmall αBig).app
         (DerivedCategory.Plus.ι.obj L) ≫
-      (rightDerivedFunctorPlusιObjIso wB RfBig αBig hresB (πX.mapDerivedCategoryPlus.obj L)).inv
+      (rightDerivedFunctorPlusιObjIso wB RfBig αBig hresB ((CategoryTheory.Functor.mapDerivedCategoryPlus πX).obj L)).inv
   have : IsIso e := @IsIso.comp_isIso _ _ _ _ _ _ _ (Functor.map_isIso _ _)
     (@IsIso.comp_isIso _ _ _ _ _ _ _ h0DDJ (Iso.isIso_inv _))
   exact @IsIso.comp_isIso _ _ _ _ _ _ _
@@ -309,3 +311,4 @@ end PlusBaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

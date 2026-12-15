@@ -85,11 +85,12 @@ chart (Stacks 04NC).
 * [Stacks Project, Tag 05W2](https://stacks.math.columbia.edu/tag/05W2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -165,6 +166,7 @@ theorem Algebra.isUnramifiedAt_iff_of_isPushout
 end Pushout
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Unramifiedness at a point of a scheme, read off charts and off the stalk -/
 
@@ -179,8 +181,8 @@ chart to a basic open on which the sections become genuinely unramified, by
 `Algebra.exists_unramified_of_isUnramifiedAt`; finite type of the sections, which that needs, is
 `AlgebraicGeometry.Scheme.Hom.finiteType_appLE`. -/
 @[ega "IV 17.4.1" "more general", ega "IV 17.4.1.2" "a ⇔ e"]
-theorem unramifiedAt_iff_isUnramifiedAt_primeIdealOf {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (V : Y.Opens) (hV : IsAffineOpen V) (U : X.Opens) (hU : IsAffineOpen U)
+theorem unramifiedAt_iff_isUnramifiedAt_primeIdealOf {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (e : U ≤ f ⁻¹ᵁ V) {x : X} (hx : x ∈ U) :
     UnramifiedAt f x ↔
       letI := (f.appLE V U e).hom.toAlgebra
@@ -223,8 +225,8 @@ theorem unramifiedAt_iff_isUnramifiedAt_primeIdealOf {X Y : Scheme.{u}} (f : X �
 
 /-- For a morphism locally of finite type, unramifiedness at a point is formal unramifiedness of
 the stalk map there. -/
-theorem unramifiedAt_iff_formallyUnramified_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) :
+theorem unramifiedAt_iff_formallyUnramified_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     UnramifiedAt f x ↔ (f.stalkMap x).hom.FormallyUnramified := by
   obtain ⟨-, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
@@ -235,21 +237,21 @@ theorem unramifiedAt_iff_formallyUnramified_stalkMap {X Y : Scheme.{u}} (f : X �
 
 /-- Restricting a morphism locally of finite type to a compatible pair of opens does not change
 where it is unramified. -/
-theorem unramifiedAt_resLE_iff {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+theorem unramifiedAt_resLE_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     (U : Y.Opens) (V : X.Opens) (hVU : V ≤ f ⁻¹ᵁ U) (x : V.toScheme) :
     UnramifiedAt (f.resLE U V hVU) x ↔ UnramifiedAt f (V.ι x) := by
-  have : LocallyOfFiniteType (f.resLE U V hVU) := instLocallyOfFiniteTypeResLE f V U hVU
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U V hVU) := AlgebraicGeometry.instLocallyOfFiniteTypeResLE f V U hVU
   rw [unramifiedAt_iff_formallyUnramified_stalkMap, unramifiedAt_iff_formallyUnramified_stalkMap]
   exact RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff (f.resLEStalkMap hVU x)
 
 /-- The `appLE` of a morphism between the top opens is its `appTop`. -/
-private lemma appLE_top_top {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    f.appLE ⊤ ⊤ (by simp) = f.appTop := Scheme.Hom.appLE_eq_app f
+private lemma appLE_top_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    f.appLE ⊤ ⊤ (by simp) = f.appTop := AlgebraicGeometry.Scheme.Hom.appLE_eq_app f
 
 /-- The `appTop` form of `AlgebraicGeometry.unramifiedAt_iff_isUnramifiedAt_primeIdealOf`, for an
 affine scheme over an affine scheme. -/
-theorem unramifiedAt_iff_isUnramifiedAt_primeIdealOf_top {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (hY : IsAffineOpen (⊤ : Y.Opens)) (hX : IsAffineOpen (⊤ : X.Opens))
+theorem unramifiedAt_iff_isUnramifiedAt_primeIdealOf_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hY : AlgebraicGeometry.IsAffineOpen (⊤ : Y.Opens)) (hX : AlgebraicGeometry.IsAffineOpen (⊤ : X.Opens))
     (x : X) :
     UnramifiedAt f x ↔
       letI := f.appTop.hom.toAlgebra
@@ -268,17 +270,17 @@ The sections of a cartesian square of affines form a pushout of rings
 (`AlgebraicGeometry.isPushout_appTop_of_isPullback`), so this is
 `Algebra.isUnramifiedAt_iff_of_isPushout` read through
 `AlgebraicGeometry.unramifiedAt_iff_isUnramifiedAt_primeIdealOf_top`. -/
-private lemma unramifiedAt_isPullback_of_isAffine {P X Y Z : Scheme.{u}} {fst : P ⟶ X}
-    {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} [IsAffine X] [IsAffine Y] [IsAffine Z]
-    (h : IsPullback fst snd f g) [LocallyOfFiniteType f] (p : P) :
+private lemma unramifiedAt_isPullback_of_isAffine {P X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X}
+    {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z]
+    (h : IsPullback fst snd f g) [AlgebraicGeometry.LocallyOfFiniteType f] (p : P) :
     UnramifiedAt f (fst p) ↔ UnramifiedAt snd p := by
-  have : LocallyOfFiniteType snd :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹LocallyOfFiniteType f›
-  have : IsAffine P := IsAffine.of_isPullback h
-  let hX : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
-  let hY : IsAffineOpen (⊤ : Y.Opens) := isAffineOpen_top Y
-  let hZ : IsAffineOpen (⊤ : Z.Opens) := isAffineOpen_top Z
-  let hP : IsAffineOpen (⊤ : P.Opens) := isAffineOpen_top P
+  have : AlgebraicGeometry.LocallyOfFiniteType snd :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback h ‹AlgebraicGeometry.LocallyOfFiniteType f›
+  have : AlgebraicGeometry.IsAffine P := AlgebraicGeometry.IsAffine.of_isPullback h
+  let hX : AlgebraicGeometry.IsAffineOpen (⊤ : X.Opens) := AlgebraicGeometry.isAffineOpen_top X
+  let hY : AlgebraicGeometry.IsAffineOpen (⊤ : Y.Opens) := AlgebraicGeometry.isAffineOpen_top Y
+  let hZ : AlgebraicGeometry.IsAffineOpen (⊤ : Z.Opens) := AlgebraicGeometry.isAffineOpen_top Z
+  let hP : AlgebraicGeometry.IsAffineOpen (⊤ : P.Opens) := AlgebraicGeometry.isAffineOpen_top P
   let R := (Γ(Z, ⊤)).carrier
   let A := (Γ(X, ⊤)).carrier
   let B := (Γ(Y, ⊤)).carrier
@@ -291,18 +293,18 @@ private lemma unramifiedAt_isPullback_of_isAffine {P X Y Z : Scheme.{u}} {fst : 
   let : IsScalarTower R B C := .of_algebraMap_eq (by
     intro r
     have hcat : f.appTop ≫ fst.appTop = g.appTop ≫ snd.appTop := by
-      simpa only [Scheme.Hom.comp_appTop] using congrArg Scheme.Hom.appTop h.w
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop] using congrArg AlgebraicGeometry.Scheme.Hom.appTop h.w
     have hw := congrArg (fun k : Γ(Z, ⊤) ⟶ Γ(P, ⊤) => (CommRingCat.Hom.hom k) r) hcat
     simpa [CommRingCat.hom_comp, RingHom.comp_apply, RingHom.algebraMap_toAlgebra] using hw)
   let : Algebra.IsPushout R B A C := by
     apply CommRingCat.isPushout_iff_isPushout.mp
     simpa [R, A, B, C, RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom] using
-      (isPushout_appTop_of_isPullback h).flip
+      (AlgebraicGeometry.isPushout_appTop_of_isPullback h).flip
   have : Algebra.FiniteType R A := by
     have hft := f.finiteType_appLE hZ hX (by simp)
     rwa [appLE_top_top] at hft
   have hcomap : qA = qC.comap (algebraMap A C) := by
-    have hpoint := IsAffineOpen.comap_primeIdealOf_appLE ⊤ hX ⊤ hP
+    have hpoint := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE ⊤ hX ⊤ hP
       (f := fst) (x := p) (by simp) (by simp)
     have hideal := congrArg (fun z : PrimeSpectrum A => z.asIdeal) hpoint
     simpa [qA, qC, appLE_top_top, RingHom.algebraMap_toAlgebra] using hideal.symm
@@ -322,11 +324,11 @@ Affine opens around the three images of the point cut out a cartesian square of 
 @[ega "IV 17.7.2" "more general",
   ega "IV 17.7.4" "(iv), special case",
   ega "IV 17.8.3" "more general", sga "3 VIB 2.8" "(v) ⇔ (vi), partial"]
-theorem unramifiedAt_isPullback_iff {X Y Y' X' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y}
-    {f' : X' ⟶ Y'} {g' : X' ⟶ X} [LocallyOfFiniteType f] (sq : IsPullback g' f' f g) (x' : X') :
+theorem unramifiedAt_isPullback_iff {X Y Y' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y}
+    {f' : X' ⟶ Y'} {g' : X' ⟶ X} [AlgebraicGeometry.LocallyOfFiniteType f] (sq : IsPullback g' f' f g) (x' : X') :
     UnramifiedAt f' x' ↔ UnramifiedAt f (g' x') := by
   have hsquare : f (g' x') = g (f' x') := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : X' ⟶ Y => k x') sq.w
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : X' ⟶ Y => k x') sq.w
   obtain ⟨-, ⟨U, hU, rfl⟩, hsU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f (g' x'))) isOpen_univ
   have hs'U : f' x' ∈ g ⁻¹ᵁ U := by
@@ -337,15 +339,15 @@ theorem unramifiedAt_isPullback_iff {X Y Y' X' : Scheme.{u}} {f : X ⟶ Y} {g : 
   obtain ⟨-, ⟨W, hW, rfl⟩, hs'W, hWU⟩ :=
     Y'.isBasis_affineOpens.exists_subset_of_mem_open hs'U (g ⁻¹ᵁ U).is_open'
   let V' : X'.Opens := g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W
-  let pV : Scheme.Opens.toScheme V := ⟨g' x', hxV⟩
-  let p' : Scheme.Opens.toScheme V' := ⟨x', hxV, hs'W⟩
-  have hres := Scheme.Hom.isPullback_resLE sq hWU hVU (UY := V') rfl
-  have : LocallyOfFiniteType f' :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹LocallyOfFiniteType f›
-  have : IsAffine (Scheme.Opens.toScheme V) := hV
-  have : IsAffine (Scheme.Opens.toScheme W) := hW
-  have : IsAffine (Scheme.Opens.toScheme U) := hU
-  have : LocallyOfFiniteType (f.resLE U V hVU) := instLocallyOfFiniteTypeResLE f V U hVU
+  let pV : AlgebraicGeometry.Scheme.Opens.toScheme V := ⟨g' x', hxV⟩
+  let p' : AlgebraicGeometry.Scheme.Opens.toScheme V' := ⟨x', hxV, hs'W⟩
+  have hres := AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq hWU hVU (UY := V') rfl
+  have : AlgebraicGeometry.LocallyOfFiniteType f' :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹AlgebraicGeometry.LocallyOfFiniteType f›
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme W) := hW
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme U) := hU
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.resLE U V hVU) := AlgebraicGeometry.instLocallyOfFiniteTypeResLE f V U hVU
   have hloc := unramifiedAt_isPullback_of_isAffine hres p'
   have hpointV : (g'.resLE V V' (by simp [V'])) p' = pV :=
     Subtype.ext (g'.coe_resLE_apply (e := by simp [V']) p')
@@ -358,12 +360,12 @@ theorem unramifiedAt_isPullback_iff {X Y Y' X' : Scheme.{u}} {f : X ⟶ Y} {g : 
 /-- Unramifiedness of a morphism locally of finite type at a point of an open subscheme of its
 source is unramifiedness of the morphism itself at the image point: the two stalk maps differ by
 the isomorphism of stalks induced by the open immersion. -/
-theorem unramifiedAt_comp_ι {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f]
+theorem unramifiedAt_comp_ι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f]
     {W : X.Opens} (hW : Unramified (W.ι ≫ f)) (y : W.toScheme) : UnramifiedAt f (W.ι y) := by
-  have hfu : FormallyUnramified (W.ι ≫ f) :=
+  have hfu : AlgebraicGeometry.FormallyUnramified (W.ι ≫ f) :=
     ((unramified_iff_locallyOfFiniteType_and_formallyUnramified _).mp hW).2
-  have hst := FormallyUnramified.stalkMap (W.ι ≫ f) y
-  rw [Scheme.Hom.stalkMap_comp W.ι f y] at hst
+  have hst := AlgebraicGeometry.FormallyUnramified.stalkMap (W.ι ≫ f) y
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp W.ι f y] at hst
   exact (unramifiedAt_iff_formallyUnramified_stalkMap f _).mpr
     ((RingHom.FormallyUnramified.respectsIso.cancel_right_isIso _ (W.ι.stalkMap y)).mp hst)
 
@@ -375,11 +377,11 @@ Both directions are the open unramified locus of
 unramifiedness over which the morphism is unramified
 (`AlgebraicGeometry.unramified_ι_comp_of_forall_unramifiedAt`), and conversely a representative
 which is unramified is unramified at the point itself. -/
-theorem unramifiedAt_iff_hasRepresentativeWithProperty {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (x : X) :
+theorem unramifiedAt_iff_hasRepresentativeWithProperty {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     UnramifiedAt f x ↔
       MorphismOfGerms.HasRepresentativeWithProperty
-        (@AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (MorphismOfGerms.ofSchemeHom f x) := by
   constructor
   · intro hx
@@ -409,7 +411,7 @@ theorem unramifiedAt_iff_hasRepresentativeWithProperty {X Y : Scheme.{u}} (f : X
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -431,9 +433,9 @@ theorem isUnramifiedAt_iff_holdsOnEveryEtaleChartAtPoint
     IsUnramifiedAt B S hS f x ↔
       HoldsOnEveryEtaleChartAtPoint B S hS
         (MorphismOfGerms.HasRepresentativeWithProperty
-          (@AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})) f x := by
+          (@AlgebraicGeometry.Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) f x := by
   rw [holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS
-    (@AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget hX hY f x]
   exact ⟨fun ⟨U, hU, y, hy, hq⟩ => ⟨U, hU, ⟨y, hy⟩, hq⟩,
     fun ⟨U, hU, ⟨y, hy⟩, hq⟩ => ⟨U, hU, y, hy, hq⟩⟩
@@ -444,7 +446,7 @@ private theorem isUnramifiedAt_iff_unramifiedAt_of_chart
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {x : points B S hS X} (c : EtaleChartAtPoint B S hS f x)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h)] :
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h)] :
     IsUnramifiedAt B S hS f x ↔
       UnramifiedAt ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS) := by
   rw [isUnramifiedAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hX hY,
@@ -479,20 +481,20 @@ theorem setOf_isUnramifiedAt_eq_preimage_of_isPullback
       pointsMap B S hS X₁.obj g'.hom ⁻¹' {x | IsUnramifiedAt B S hS f.hom x} := by
   let T := BigFppfOver.toScheme B S hS
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).IsStableUnderComposition :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).IsStableUnderComposition :=
     inverseImage_isStableUnderComposition B S hS etale_isStableUnderComposition
   have hQbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) (F := yoneda)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) (F := yoneda)
   have hQcomp := MorphismProperty.relative_isStableUnderComposition
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T) (F := yoneda)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) (F := yoneda)
   obtain ⟨U, V, U', V', p, q, pU, pV', v, a, b, c, hcharts, hap, hbq, hcX, hcY,
       hvSurj, hvEtale, haSurj, haEtale, hbSurj, hbEtale, hcSurj, hcEtale⟩ :=
     exists_compatible_etale_charts B S hS f g
   let eAs : X₁ ≅ AlgebraicSpaces.fiberProduct B S hS f g :=
     sq.isoIsPullback _ _ (AlgebraicSpaces.isPullback_fiberProduct B S hS f g)
-  let e : X₁.obj ≅ pullback f.hom g.hom :=
+  let e : X₁.obj ≅ Limits.pullback f.hom g.hom :=
     { hom := eAs.hom.hom
       inv := eAs.inv.hom
       hom_inv_id := congrArg (fun k => k.hom) eAs.hom_inv_id
@@ -510,7 +512,7 @@ theorem setOf_isUnramifiedAt_eq_preimage_of_isPullback
   have hBEtale := MorphismProperty.comp_mem _ b (pullback.snd v g.hom) hbEtale
     (hQbc.of_isPullback (IsPullback.of_hasPullback v g.hom) hvEtale)
   have hcXEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf (c ≫ e.inv) :=
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf (c ≫ e.inv) :=
     have _ : IsIso e.inv := ⟨e.hom, e.inv_hom_id, e.hom_inv_id⟩
     MorphismProperty.RespectsIso.postcomp _ e.inv c hcEtale
   have hcommF : yoneda.map p ≫ v = (a ≫ pullback.snd v f.hom) ≫ f.hom := by
@@ -521,16 +523,16 @@ theorem setOf_isUnramifiedAt_eq_preimage_of_isPullback
     calc yoneda.map pV' ≫ (b ≫ pullback.snd v g.hom) = c ≫ pullback.snd f.hom g.hom := by
           simpa only [Category.assoc] using hcY.symm
       _ = (c ≫ e.inv) ≫ f'.hom := by rw [Category.assoc, heInvSnd]
-  have hpLFT : LocallyOfFiniteType (T.map p) :=
+  have hpLFT : AlgebraicGeometry.LocallyOfFiniteType (T.map p) :=
     hf U V (a ≫ pullback.snd v f.hom) v p hAEtale hvEtale hcommF
-  have _ : LocallyOfFiniteType (T.map pV') :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (T.map pV') :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hcharts hpLFT
   have hscheme : ∀ w : T.obj U',
       UnramifiedAt (T.map pV') w ↔ UnramifiedAt (T.map p) (T.map pU w) := fun w =>
     unramifiedAt_isPullback_iff hcharts w
   ext x'
   simp only [Set.mem_ofPred_eq, Set.mem_preimage]
-  obtain ⟨z, hz⟩ := (surjective_iff_surjective_pointsMap B S hS (pullback f.hom g.hom)
+  obtain ⟨z, hz⟩ := (surjective_iff_surjective_pointsMap B S hS (Limits.pullback f.hom g.hom)
       (isAlgebraicSpace_pullback B S hS f.hom g.hom X₀.property Y₁.property Y₀.property)
       U' c).mp hcSurj
       (pointsMap B S hS X₁.obj e.hom x')
@@ -556,9 +558,9 @@ theorem setOf_isUnramifiedAt_eq_preimage_of_isPullback
               (r.class B S hS (yoneda.obj U')) := rfl
         have h₂ : pointsMap B S hS (yoneda.obj U') (c ≫ pullback.fst f.hom g.hom)
             (r.class B S hS (yoneda.obj U')) =
-            pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+            pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
               (pointsMap B S hS (yoneda.obj U') c (r.class B S hS (yoneda.obj U'))) := rfl
-        have h₃ : pointsMap B S hS (pullback f.hom g.hom) (pullback.fst f.hom g.hom)
+        have h₃ : pointsMap B S hS (Limits.pullback f.hom g.hom) (pullback.fst f.hom g.hom)
             (pointsMap B S hS X₁.obj e.hom x') =
             pointsMap B S hS X₁.obj (e.hom ≫ pullback.fst f.hom g.hom) x' :=
           (congrFun (pointsMap_comp B S hS X₁.obj e.hom (pullback.fst f.hom g.hom)) x').symm
@@ -577,9 +579,9 @@ theorem setOf_isUnramifiedAt_eq_preimage_of_isPullback
       maps_to := by
         have h₁ : pointsMap B S hS (yoneda.obj U') (c ≫ e.inv)
             (r.class B S hS (yoneda.obj U')) =
-            pointsMap B S hS (pullback f.hom g.hom) e.inv
+            pointsMap B S hS (Limits.pullback f.hom g.hom) e.inv
               (pointsMap B S hS (yoneda.obj U') c (r.class B S hS (yoneda.obj U'))) := rfl
-        have h₂ : pointsMap B S hS (pullback f.hom g.hom) e.inv
+        have h₂ : pointsMap B S hS (Limits.pullback f.hom g.hom) e.inv
             (pointsMap B S hS X₁.obj e.hom x') =
             pointsMap B S hS X₁.obj (e.hom ≫ e.inv) x' :=
           (congrFun (pointsMap_comp B S hS X₁.obj e.hom e.inv) x').symm
@@ -588,7 +590,7 @@ theorem setOf_isUnramifiedAt_eq_preimage_of_isPullback
     change (T.map (r.value ≫ pU)) (IsLocalRing.closedPoint r.carrier) =
       T.map pU ((T.map r.value) (IsLocalRing.closedPoint r.carrier))
     rw [Functor.map_comp]
-    exact Scheme.Hom.comp_apply _ _ _
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
   constructor
   · intro h
     rw [isUnramifiedAt_iff_unramifiedAt_of_chart B S hS X₀.property Y₀.property chartF, hsource,
@@ -604,3 +606,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

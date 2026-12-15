@@ -66,9 +66,10 @@ immersion contributes. `map_comp` is not. See the "what is not done" of
 * [Stacks Project, Tag 07YG](https://stacks.math.columbia.edu/tag/07YG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -137,8 +138,8 @@ end Reindex
 
 section AffineObjectMap
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Type v}
-  [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} {W : Scheme.{u}} (q : W ⟶ S) (𝓕 : W.Modules)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Type v}
+  [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} {W : Scheme.{u}} (q : W ⟶ S) (𝓕 : W.Modules)
 
 /-- **Clause (1) of Stacks 07YG at an affine object**, for the example of Stacks 07YH: the
 `A`-linear endofunctor `M ↦ H¹(W_A, 𝓕_A ⊗_A M)` of `Mod_A` attached to an object `x` over
@@ -177,3 +178,4 @@ end AffineObjectMap
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

@@ -92,13 +92,15 @@ that spelling.
 * [Stacks Project, Tag 080A](https://stacks.math.columbia.edu/tag/080A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The extension of a finite product of ideals along a ring homomorphism is the product of the
 extensions of the factors. -/
@@ -122,7 +124,7 @@ degrees in which `M^•` is nonzero is the centre
 `AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.blowupCentreIdealSheaf` in which Stacks
 tag 0GTY blows the chart up. -/
 def determinantalIdealSheaf (C : AffineChart S) (i : ℤ) : C.U.val.toScheme.IdealSheafData :=
-  Scheme.IdealSheafData.ofIdealTop ((C.determinantalIdeal i).map C.U.val.topIso.inv.hom)
+  AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop ((C.determinantalIdeal i).map C.U.val.topIso.inv.hom)
 
 /-- **The centre of the blowup of an affine chart is the product of the ideal sheaves of its
 determinantal ideals.**  Taking the ideal sheaf on `U` of an ideal of `Γ(X, U)` is multiplicative,
@@ -130,18 +132,18 @@ and so is extending an ideal along the identification `Γ(X, U) ≅ Γ(U, ⊤)`.
 theorem blowupCentreIdealSheaf_eq_prod (C : AffineChart S) :
     C.blowupCentreIdealSheaf =
       ∏ i ∈ C.complex.bounded.toFinset, C.determinantalIdealSheaf i := by
-  refine Scheme.IdealSheafData.ext (funext fun U => ?_)
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun U => ?_)
   rw [Scheme.IdealSheafData.ideal_finsetProd_eq_prod, blowupCentreIdealSheaf,
-    Scheme.IdealSheafData.ofIdealTop_ideal, blowupCentre, Ideal.map_finset_prod,
+    AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal, blowupCentre, Ideal.map_finset_prod,
     Ideal.map_finset_prod]
   exact Finset.prod_congr rfl fun i _ => by
-    rw [determinantalIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal]
+    rw [determinantalIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
 
 /-- On an affine scheme the ideal sheaf of an ideal of the global sections has that ideal as its
 ideal on the whole scheme. -/
-private theorem ofIdealTop_ideal_top {X : Scheme.{u}} [IsAffine X] (J : Ideal Γ(X, ⊤)) :
-    (Scheme.IdealSheafData.ofIdealTop J).ideal ⟨⊤, isAffineOpen_top X⟩ = J := by
-  simp [Scheme.IdealSheafData.ofIdealTop_ideal]
+private theorem ofIdealTop_ideal_top {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (J : Ideal Γ(X, ⊤)) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop J).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩ = J := by
+  simp [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
 
 /-- **A power of the inverse image of the divisor to an affine chart lies in the centre of the
 blowup.**  The centre `∏ᵢ I_i(M^•, f)` contains `f ^ (∑ᵢ rᵢ)`, hence also the next power of `f`,
@@ -149,15 +151,15 @@ and the inverse image of `D` to `U` is cut out by `f`. -/
 theorem pow_comap_D_le_blowupCentreIdealSheaf (C : AffineChart S) :
     S.D.comap (C.U : S.X.Opens).ι ^ ((∑ i ∈ C.complex.bounded.toFinset, C.complex.rank i) + 1) ≤
       C.blowupCentreIdealSheaf := by
-  let : IsAffine (C.U : S.X.Opens).toScheme := C.U.property
-  refine Scheme.IdealSheafData.le_of_isAffine ?_
+  let : AlgebraicGeometry.IsAffine (C.U : S.X.Opens).toScheme := C.U.property
+  refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine ?_
   have hpow : C.f ^ ((∑ i ∈ C.complex.bounded.toFinset, C.complex.rank i) + 1) ∈
       C.blowupCentre := by
     rw [pow_succ']
     exact Ideal.mul_mem_left _ _ C.pow_mem_blowupCentre
-  rw [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply,
     Stacks.IdealSheaf.ideal_comap_appLE S.D (C.U : S.X.Opens).ι C.U
-      ⟨⊤, isAffineOpen_top _⟩ (by simp), Scheme.Opens.ι_appLE_top, C.divisor_ideal, Ideal.map_span,
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ (by simp), Scheme.Opens.ι_appLE_top, C.divisor_ideal, Ideal.map_span,
     Set.image_singleton, Ideal.span_singleton_pow, Ideal.span_le, Set.singleton_subset_iff,
     blowupCentreIdealSheaf, ofIdealTop_ideal_top]
   rw [← map_pow]
@@ -177,8 +179,8 @@ theorem disjoint_support_blowupCentreIdealSheaf (C : AffineChart S) :
       ((S.D.comap (C.U : S.X.Opens).ι ^
         ((∑ i ∈ C.complex.bounded.toFinset, C.complex.rank i) + 1)).support :
           Set (C.U : S.X.Opens).toScheme)) ?_
-  · exact Scheme.IdealSheafData.support_antitone C.pow_comap_D_le_blowupCentreIdealSheaf
-  · rw [Scheme.IdealSheafData.support_pow_succ, Scheme.IdealSheafData.support_comap]
+  · exact AlgebraicGeometry.Scheme.IdealSheafData.support_antitone C.pow_comap_D_le_blowupCentreIdealSheaf
+  · rw [AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact Disjoint.preimage _ disjoint_compl_left
 
 /-- The centre `∏ᵢ I_i(M^•, f)` of the blowup of an affine chart, read as an ideal sheaf on the
@@ -186,7 +188,7 @@ open subscheme `U`, is of finite type: on every affine open of `U` it is the ext
 finitely generated ideal `∏ᵢ I_i(M^•, f) ⊂ Γ(X, U)`. -/
 theorem fg_ideal_blowupCentreIdealSheaf (C : AffineChart S)
     (V : (C.U : S.X.Opens).toScheme.affineOpens) : (C.blowupCentreIdealSheaf.ideal V).FG := by
-  rw [blowupCentreIdealSheaf, Scheme.IdealSheafData.ofIdealTop_ideal]
+  rw [blowupCentreIdealSheaf, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
   exact (C.blowupCentre_fg.map _).map _
 
 /-- **The centre of the blowup of an affine chart is of finite presentation.**  Its ideal on any
@@ -224,8 +226,8 @@ theorem preimage_compl_support_eq_basicOpen (C : AffineChart S) :
   refine TopologicalSpace.Opens.ext (Set.ext fun y => ?_)
   obtain ⟨x, hxU⟩ := y
   have hsupp : x ∈ S.D.support ↔ x ∉ S.X.basicOpen C.f := by
-    rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := C.U) hxU, C.divisor_ideal,
-      Scheme.zeroLocus_span, Scheme.zeroLocus_singleton, Set.mem_compl_iff, SetLike.mem_coe]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := C.U) hxU, C.divisor_ideal,
+      AlgebraicGeometry.Scheme.zeroLocus_span, AlgebraicGeometry.Scheme.zeroLocus_singleton, Set.mem_compl_iff, SetLike.mem_coe]
   have hbase := Stacks.Divisors.mem_basicOpen_topIso_inv_iff (C.U : S.X.Opens) C.f x hxU
   exact ⟨fun hy => hbase.2 (of_not_not fun hb => hy (hsupp.2 hb)),
     fun hy hc => hsupp.1 hc (hbase.1 hy)⟩
@@ -233,7 +235,7 @@ theorem preimage_compl_support_eq_basicOpen (C : AffineChart S) :
 /-- The blowing up of an affine chart in the product of its determinantal ideals is proper over
 the chart: the centre is of finite type. -/
 theorem isProper_blowUpToBase_blowupCentreIdealSheaf (C : AffineChart S) :
-    IsProper (Stacks.Blowup.blowUpToBase C.blowupCentreIdealSheaf) :=
+    AlgebraicGeometry.IsProper (Stacks.Blowup.blowUpToBase C.blowupCentreIdealSheaf) :=
   Stacks.Blowup.isProper_blowUpToBase _ C.fg_ideal_blowupCentreIdealSheaf
 
 /-- **Each determinantal ideal of an affine chart becomes an effective Cartier divisor on the
@@ -267,18 +269,18 @@ theorem exists_isPrincipal_ideal_comap_determinantalIdealSheaf (C : AffineChart 
 
 /-- Principality of the ideal of an ideal sheaf on an affine open passes to a smaller affine
 open, the ideal there being the extension of the ideal here. -/
-private theorem isPrincipal_ideal_of_le {X : Scheme.{u}} (I : X.IdealSheafData)
+private theorem isPrincipal_ideal_of_le {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     {V W : X.affineOpens} (h : V ≤ W) (hW : (I.ideal W).IsPrincipal) :
     (I.ideal V).IsPrincipal := by
   obtain ⟨t, ht⟩ := hW
-  rw [← Scheme.IdealSheafData.map_ideal I h, ht, Ideal.map_span, Set.image_singleton]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.map_ideal I h, ht, Ideal.map_span, Set.image_singleton]
   exact ⟨_, rfl⟩
 
 /-- **Finitely many locally principal ideal sheaves are simultaneously principal on a single
 affine open around any point.**  Each is principal on some affine neighbourhood; an affine open
 inside the finite intersection of those neighbourhoods works for all of them at once, principality
 passing to a smaller affine open. -/
-theorem exists_affineOpen_forall_isPrincipal {X : Scheme.{u}} {ι : Type*}
+theorem exists_affineOpen_forall_isPrincipal {X : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
     (s : Finset ι) (J : ι → X.IdealSheafData)
     (h : ∀ i ∈ s, Stacks.Divisors.IsLocallyPrincipal (J i)) (y : X) :
     ∃ V : X.affineOpens, y ∈ (V : Set X) ∧ ∀ i ∈ s, ((J i).ideal V).IsPrincipal := by
@@ -317,39 +319,39 @@ the pullback along the blowup morphism, which is defined by Stacks tag 0809. -/
 theorem isPullbackDefined_chartBlowupToBase (C : AffineChart S) :
     Stacks.Divisors.IsPullbackDefined C.chartBlowupToBase S.D := by
   change Stacks.Divisors.IsEffectiveCartierDivisor (S.D.comap C.chartBlowupToBase)
-  rw [chartBlowupToBase, Scheme.IdealSheafData.comap_comp]
+  rw [chartBlowupToBase, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   exact isPullbackDefined_blowUpToBase C.blowupCentreIdealSheaf
     (S.D.comap (C.U : S.X.Opens).ι) (S.isPullbackDefined_ι (C.U : S.X.Opens))
 
 /-- The map on sections induced by a morphism into the affine open of a chart followed by the
 inclusion of that open is the identification `Γ(X, U) ≅ Γ(U, ⊤)` followed by the map on sections
 induced by the morphism itself. -/
-private theorem comp_ι_appLE (C : AffineChart S) {Z : Scheme.{u}}
+private theorem comp_ι_appLE (C : AffineChart S) {Z : AlgebraicGeometry.Scheme.{u}}
     (b : Z ⟶ (C.U : S.X.Opens).toScheme) (V : Z.Opens)
     (hV : V ≤ (b ≫ (C.U : S.X.Opens).ι) ⁻¹ᵁ (C.U : S.X.Opens)) (h' : V ≤ b ⁻¹ᵁ ⊤) :
     (b ≫ (C.U : S.X.Opens).ι).appLE (C.U : S.X.Opens) V hV
       = (C.U : S.X.Opens).topIso.inv ≫ b.appLE ⊤ V h' := by
-  rw [← Scheme.Opens.ι_appLE_top (C.U : S.X.Opens) (by simp), Scheme.Hom.appLE_comp_appLE]
+  rw [← Scheme.Opens.ι_appLE_top (C.U : S.X.Opens) (by simp), AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
 
 /-- **The inverse image of an ideal of `Γ(X, U)`, read as an ideal sheaf on `U`, along a morphism
 into `U`.**  On an affine open `V` of the source it is the extension of the ideal along the map on
 sections induced by `V ⟶ U ⟶ X`. -/
-theorem ideal_comap_ofIdealTop_map_topIso (C : AffineChart S) {Z : Scheme.{u}}
+theorem ideal_comap_ofIdealTop_map_topIso (C : AffineChart S) {Z : AlgebraicGeometry.Scheme.{u}}
     (b : Z ⟶ (C.U : S.X.Opens).toScheme) (V : Z.affineOpens) (J : Ideal Γ(S.X, C.U))
     (hV : (V : Z.Opens) ≤ (b ≫ (C.U : S.X.Opens).ι) ⁻¹ᵁ (C.U : S.X.Opens)) :
-    ((Scheme.IdealSheafData.ofIdealTop
+    ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         (J.map (C.U : S.X.Opens).topIso.inv.hom)).comap b).ideal V
       = Ideal.map ((b ≫ (C.U : S.X.Opens).ι).appLE
           (C.U : S.X.Opens) (V : Z.Opens) hV).hom J := by
-  let : IsAffine (C.U : S.X.Opens).toScheme := C.U.property
-  rw [Stacks.IdealSheaf.ideal_comap_appLE _ b ⟨⊤, isAffineOpen_top _⟩ V (by simp),
+  let : AlgebraicGeometry.IsAffine (C.U : S.X.Opens).toScheme := C.U.property
+  rw [Stacks.IdealSheaf.ideal_comap_appLE _ b ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ V (by simp),
     ofIdealTop_ideal_top, Ideal.map_map,
     comp_ι_appLE C b (V : Z.Opens) hV (by simp), CommRingCat.hom_comp]
 
 /-- **The inverse image of a chart's determinantal ideal sheaf computes the determinantal ideal
 of the pulled-back chart.**  Both are the extension of `I_i(M^•, f)` along the map on sections
 induced by `V ⟶ U ⟶ X`. -/
-theorem ideal_comap_determinantalIdealSheaf (C : AffineChart S) {Z : Scheme.{u}}
+theorem ideal_comap_determinantalIdealSheaf (C : AffineChart S) {Z : AlgebraicGeometry.Scheme.{u}}
     (b : Z ⟶ (C.U : S.X.Opens).toScheme) (V : Z.affineOpens) (i : ℤ)
     (hV : (V : Z.Opens) ≤ (b ≫ (C.U : S.X.Opens).ι) ⁻¹ᵁ (C.U : S.X.Opens)) :
     ((C.determinantalIdealSheaf i).comap b).ideal V
@@ -360,7 +362,7 @@ theorem ideal_comap_determinantalIdealSheaf (C : AffineChart S) {Z : Scheme.{u}}
 /-- **The inverse image of the centre of the blowup of a chart.**  On an affine open `V` of the
 source it is the extension of `∏ᵢ I_i(M^•, f)` along the map on sections induced by
 `V ⟶ U ⟶ X`. -/
-theorem ideal_comap_blowupCentreIdealSheaf (C : AffineChart S) {Z : Scheme.{u}}
+theorem ideal_comap_blowupCentreIdealSheaf (C : AffineChart S) {Z : AlgebraicGeometry.Scheme.{u}}
     (b : Z ⟶ (C.U : S.X.Opens).toScheme) (V : Z.affineOpens)
     (hV : (V : Z.Opens) ≤ (b ≫ (C.U : S.X.Opens).ι) ⁻¹ᵁ (C.U : S.X.Opens)) :
     (C.blowupCentreIdealSheaf.comap b).ideal V
@@ -378,7 +380,7 @@ Every point of `Z` lies in an affine open `V` on which all the finitely many inv
 in which `M^•` vanishes contribute the unit ideal.  By part (1) of Stacks tag 0F8T such a `V`
 carries the pulled-back chart `(V, Γ(Z, V), f|_V, M^• ⊗_A Γ(Z, V))`, and by part (2) of that tag
 its determinantal ideals are exactly those inverse images. -/
-theorem isGoodOver_comp_ι (C : AffineChart S) {Z : Scheme.{u}}
+theorem isGoodOver_comp_ι (C : AffineChart S) {Z : AlgebraicGeometry.Scheme.{u}}
     (q : Z ⟶ (C.U : S.X.Opens).toScheme)
     (hD : Stacks.Divisors.IsPullbackDefined (q ≫ (C.U : S.X.Opens).ι) S.D)
     (hcart : ∀ i ∈ C.complex.bounded.toFinset,
@@ -431,3 +433,4 @@ end ComplexAndDivisorSituation
 end AlgebraicGeometry
 
 end
+end Stacks

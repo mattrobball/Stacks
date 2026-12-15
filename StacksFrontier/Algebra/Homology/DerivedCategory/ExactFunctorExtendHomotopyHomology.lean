@@ -84,7 +84,7 @@ private lemma map_comp_eq_of_eq_id {C E : Type*} [Category* C] [Category* E] (F 
 complex.** The identity morphism contributed by
 `CategoryTheory.Functor.mapHomotopyCategoryFactors` is removed. -/
 lemma mapHomotopyCategoryHomologyIso_hom_app_quotient (M : HomologicalComplex B c) (i : ι) :
-    (G.mapHomotopyCategoryHomologyIso c i).hom.app ((HomotopyCategory.quotient B c).obj M) =
+    ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c i)).hom.app ((HomotopyCategory.quotient B c).obj M) =
       (HomotopyCategory.homologyFunctorFactors D c i).hom.app
           ((G.mapHomologicalComplex c).obj M) ≫
         (mapExactHomologyIso G M i).hom ≫
@@ -146,13 +146,13 @@ spelled through the quotient functor so that the three component lemmas apply as
 private lemma homologyMap_mapExtendHomotopyNatIso_hom_comp_quotient (M : HomologicalComplex B c) :
     (HomotopyCategory.homologyFunctor D c' j').map
           ((mapExtendHomotopyNatIso G e).hom.app ((HomotopyCategory.quotient B c).obj M)) ≫
-        (G.mapHomotopyCategoryHomologyIso c' j').hom.app
+        ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c' j')).hom.app
             ((HomotopyCategory.quotient B c').obj (M.extend e)) ≫
           G.map ((extendHomotopyHomologyNatIso e hj).hom.app
             ((HomotopyCategory.quotient B c).obj M)) =
       (extendHomotopyHomologyNatIso (A := D) e hj).hom.app
           ((HomotopyCategory.quotient D c).obj ((G.mapHomologicalComplex c).obj M)) ≫
-        (G.mapHomotopyCategoryHomologyIso c j).hom.app
+        ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c j)).hom.app
           ((HomotopyCategory.quotient B c).obj M) := by
   rw [mapExtendHomotopyNatIso_hom_app,
     mapHomotopyCategoryHomologyIso_hom_app_quotient G (M.extend e) j',
@@ -184,12 +184,12 @@ by zero of `G` applied termwise to `K` to `G` applied to the degree-`j` homology
 theorem homologyMap_mapExtendHomotopyNatIso_hom_comp (K : HomotopyCategory B c) :
     (HomotopyCategory.homologyFunctor D c' j').map
           ((mapExtendHomotopyNatIso G e).hom.app K) ≫
-        (G.mapHomotopyCategoryHomologyIso c' j').hom.app
+        ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c' j')).hom.app
             ((e.extendHomotopyFunctor B).obj K) ≫
           G.map ((extendHomotopyHomologyNatIso e hj).hom.app K) =
       (extendHomotopyHomologyNatIso (A := D) e hj).hom.app
           ((G.mapHomotopyCategory c).obj K) ≫
-        (G.mapHomotopyCategoryHomologyIso c j).hom.app K := by
+        ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c j)).hom.app K := by
   obtain ⟨M, rfl⟩ := HomotopyCategory.quotient_obj_surjective K
   exact homologyMap_mapExtendHomotopyNatIso_hom_comp_quotient G e hj M
 
@@ -197,9 +197,9 @@ theorem homologyMap_mapExtendHomotopyNatIso_hom_comp (K : HomotopyCategory B c) 
 indexing comparison uses in the inverse direction are moved to the other side, so that the
 right-hand side is the composite `Stacks.DerivedIndexing.extendMapHomologyIso` is built from. -/
 theorem mapHomotopyCategoryHomologyIso_comp_extendHomotopy_inv (K : HomotopyCategory B c) :
-    (G.mapHomotopyCategoryHomologyIso c j).hom.app K ≫
+    ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c j)).hom.app K ≫
         G.map ((extendHomotopyHomologyNatIso e hj).inv.app K) ≫
-          (G.mapHomotopyCategoryHomologyIso c' j').inv.app
+          ((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c' j')).inv.app
             ((e.extendHomotopyFunctor B).obj K) =
       (extendHomotopyHomologyNatIso (A := D) e hj).inv.app
           ((G.mapHomotopyCategory c).obj K) ≫
@@ -209,9 +209,9 @@ theorem mapHomotopyCategoryHomologyIso_comp_extendHomotopy_inv (K : HomotopyCate
       ((G.mapHomotopyCategory c).obj K))
     ((HomotopyCategory.homologyFunctor D c' j').map
       ((mapExtendHomotopyNatIso G e).hom.app K))
-    ((G.mapHomotopyCategoryHomologyIso c' j').app ((e.extendHomotopyFunctor B).obj K))
+    (((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c' j')).app ((e.extendHomotopyFunctor B).obj K))
     (G.mapIso ((extendHomotopyHomologyNatIso e hj).app K))
-    ((G.mapHomotopyCategoryHomologyIso c j).hom.app K)
+    (((CategoryTheory.Functor.mapHomotopyCategoryHomologyIso G c j)).hom.app K)
     (homologyMap_mapExtendHomotopyNatIso_hom_comp G e hj K)
 
 end Main

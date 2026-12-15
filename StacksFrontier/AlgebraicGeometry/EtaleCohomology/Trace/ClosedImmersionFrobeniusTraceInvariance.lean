@@ -19,7 +19,7 @@ canonical endomorphism of `RΓ(Y_k̄, (i_* M)|_{Y_k̄})` is that of `RΓ(Z_k̄, 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -47,7 +47,7 @@ variable {R : Type r} [Ring R] {A B : Type*} [Category* A] [Category* B] [Abelia
     tw.app (I.obj X) ≫ P.map (β.hom.app X))
 
 /-- The base change isomorphism `β : I ⋙ g ≅ g' ⋙ G`, degreewise on a bounded below complex. -/
-def baseChangePlusIso (M : CochainComplex.Plus A) :
+def _root_.Stacks.CategoryTheory.Functor.baseChangePlusIso (M : CochainComplex.Plus A) :
     g.mapCochainComplexPlus.obj (I.mapCochainComplexPlus.obj M) ≅
       G.mapCochainComplexPlus.obj (g'.mapCochainComplexPlus.obj M) where
   hom := ObjectProperty.homMk ((NatTrans.mapHomologicalComplex β.hom (ComplexShape.up ℤ)).app M.obj)
@@ -62,19 +62,19 @@ def baseChangePlusIso (M : CochainComplex.Plus A) :
 include G γ β in
 /-- **Perfectness is invariant under a base change isomorphism**: `RF₂(RF₁(g(I M)))` is perfect if
 and only if `RF₂(RF₁'(g' M))` is. -/
-theorem isPerfect_baseChange_iff (M : CochainComplex.Plus A) :
-    StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
+theorem _root_.Stacks.CategoryTheory.Functor.isPerfect_baseChange_iff (M : CochainComplex.Plus A) :
+    Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
         (F₁.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj
           (g.mapCochainComplexPlus.obj (I.mapCochainComplexPlus.obj M)))))) ↔
-      StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
+      Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
         (F₁'.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj
           (g'.mapCochainComplexPlus.obj M))))) := by
   let E := DerivedCategory.Plus.ι.mapIso (F₂.rightDerivedFunctorPlus.mapIso
     (F₁.rightDerivedFunctorPlus.mapIso (DerivedCategory.Plus.Q.mapIso
-      (baseChangePlusIso G I g g' β M))))
-  exact ⟨fun h => (isPerfect_rightDerived_map_iff (F₁ := F₁) (F₁' := F₁') (F₂ := F₂) (G := G)
-      (γ := γ) _).1 (StacksDraft.Perfect.isPerfect_of_iso E.symm h),
-    fun h => StacksDraft.Perfect.isPerfect_of_iso E ((isPerfect_rightDerived_map_iff (F₁ := F₁)
+      (Stacks.CategoryTheory.Functor.baseChangePlusIso G I g g' β M))))
+  exact ⟨fun h => (Stacks.CategoryTheory.Functor.isPerfect_rightDerived_map_iff (F₁ := F₁) (F₁' := F₁') (F₂ := F₂) (G := G)
+      (γ := γ) _).1 (Stacks.StacksDraft.Perfect.isPerfect_of_iso E.symm h),
+    fun h => Stacks.StacksDraft.Perfect.isPerfect_of_iso E ((Stacks.CategoryTheory.Functor.isPerfect_rightDerived_map_iff (F₁ := F₁)
       (F₁' := F₁') (F₂ := F₂) (G := G) (γ := γ) _).2 h)⟩
 
 include hθ hβ in
@@ -83,33 +83,33 @@ carry the twist `tw : g ⟶ g ⋙ P` to the twist `tw' : g' ⟶ g' ⋙ P'` throu
 preserving injectives and `γ`, `ρ` compatible with `θ`, `θ'`.  Then for a bounded below complex `M`
 the trace of the derived twisted endomorphism of `RF₂(RF₁(g(I M)))` attached to `tw` is that of
 `RF₂(RF₁'(g' M))` attached to `tw'`. -/
-theorem perfectDerivedTrace_derivedTwistEndo_baseChange_eq (M : CochainComplex.Plus A)
-    (hK : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
+theorem _root_.Stacks.CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_baseChange_eq (M : CochainComplex.Plus A)
+    (hK : Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
         (F₁.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj
           (g.mapCochainComplexPlus.obj (I.mapCochainComplexPlus.obj M)))))))
-    (hK' : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
+    (hK' : Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj (F₂.rightDerivedFunctorPlus.obj
         (F₁'.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj
           (g'.mapCochainComplexPlus.obj M)))))) :
-    perfectDerivedTrace R ⟨_, hK⟩ (DerivedCategory.Plus.ι.map (derivedTwistEndo P F₁ F₂ θ
+    perfectDerivedTrace R ⟨_, hK⟩ (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.derivedTwistEndo P F₁ F₂ θ
         (g.mapCochainComplexPlus.obj (I.mapCochainComplexPlus.obj M))
         (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex tw (ComplexShape.up ℤ)).app
           (I.mapCochainComplexPlus.obj M).obj)))) =
-      perfectDerivedTrace R ⟨_, hK'⟩ (DerivedCategory.Plus.ι.map (derivedTwistEndo P' F₁' F₂ θ'
+      perfectDerivedTrace R ⟨_, hK'⟩ (DerivedCategory.Plus.ι.map (Stacks.CategoryTheory.Functor.derivedTwistEndo P' F₁' F₂ θ'
         (g'.mapCochainComplexPlus.obj M)
         (ObjectProperty.homMk ((NatTrans.mapHomologicalComplex tw' (ComplexShape.up ℤ)).app
           M.obj)))) := by
-  let e := baseChangePlusIso G I g g' β M
+  let e := Stacks.CategoryTheory.Functor.baseChangePlusIso G I g g' β M
   let E := DerivedCategory.Plus.ι.mapIso (F₂.rightDerivedFunctorPlus.mapIso
     (F₁.rightDerivedFunctorPlus.mapIso (DerivedCategory.Plus.Q.mapIso e)))
-  have hL : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
+  have hL : Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (F₂.rightDerivedFunctorPlus.obj (F₁.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj
         (G.mapCochainComplexPlus.obj (g'.mapCochainComplexPlus.obj M)))))) :=
-    StacksDraft.Perfect.isPerfect_of_iso E.symm hK
+    Stacks.StacksDraft.Perfect.isPerfect_of_iso E.symm hK
   refine (perfectDerivedTrace_congr R ⟨_, hK⟩ ⟨_, hL⟩ E _ _ ?_).trans
-    (perfectDerivedTrace_derivedTwistEndo_map_eq P F₁ P' F₁' F₂ G θ θ' γ ρ hθ _ _ hL hK')
+    (Stacks.CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_map_eq P F₁ P' F₁' F₂ G θ θ' γ ρ hθ _ _ hL hK')
   simp only [E, Functor.mapIso_hom, ← Functor.map_comp]
   congr 1
-  refine derivedTwistEndo_naturality P F₁ F₂ θ e.hom _ _ (congrArg DerivedCategory.Plus.Q.map ?_)
+  refine Stacks.CategoryTheory.Functor.derivedTwistEndo_naturality P F₁ F₂ θ e.hom _ _ (congrArg DerivedCategory.Plus.Q.map ?_)
   ext n : 2
   exact (hβ (M.obj.X n)).symm
 
@@ -162,7 +162,7 @@ theorem perfectDerivedTrace_frobeniusRestrictionCohomologyEndo_directImage
   obtain ⟨⟨_, _⟩, _⟩ := directImage_exact_and_isIso_baseChange Λ i kbar
   rw [frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo,
     frobeniusRestrictionCohomologyEndo_eq_derivedTwistEndo]
-  exact Functor.perfectDerivedTrace_derivedTwistEndo_baseChange_eq _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_baseChange_eq _ _ _ _ _ _ _ _ _
     (etaleModuleDirectImageComp.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard)
       (pullback.snd Y.hom (specAlgebraMap k kbar)) (pullback.snd Y.hom (specAlgebraMap k kbar))
       (geometricFrobeniusBaseChange_comp_toBase Y kbar p q hcard).symm)
@@ -207,7 +207,7 @@ theorem isPerfect_frobeniusRestriction_directImage_iff [Finite k] [IsClosedImmer
           (fieldBaseChangeRestriction.{u, r} Λ Z kbar M)))) := by
   have := Fintype.ofFinite k
   obtain ⟨⟨_, _⟩, _⟩ := directImage_exact_and_isIso_baseChange Λ i kbar
-  exact Functor.isPerfect_baseChange_iff (F₁ := etaleModuleDirectImage.{u, r} Λ
+  exact CategoryTheory.Functor.isPerfect_baseChange_iff (F₁ := etaleModuleDirectImage.{u, r} Λ
       (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (F₁' := etaleModuleDirectImage.{u, r} Λ (pullback.snd Z.hom (specAlgebraMap k kbar)))
     (F₂ := etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))

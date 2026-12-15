@@ -44,9 +44,10 @@ Both are stated only at the single-universe instantiation. The lifting functor
 instantiating the universe arguments, which is what is done here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -73,3 +74,4 @@ def sheafULiftIsoId {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

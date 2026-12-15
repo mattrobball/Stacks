@@ -34,15 +34,17 @@ lift is the germ set of `𝒢`, both being the germ set of the common restrictio
 * [Stacks Project, Tag 08GV](https://stacks.math.columbia.edu/tag/08GV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Germ sets along equal étale morphisms.**  For two equal étale morphisms `a = b : Y ⟶ X`,
 submodules `Nₐ ⊆ M|_Y` (along `a`) and `N_b ⊆ M|_Y` (along `b`) carried into one another by
@@ -198,3 +200,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -106,9 +106,10 @@ composed with a map out of `G.toGroupoidInFunctors.objects` does — is beyond t
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -196,10 +197,11 @@ theorem GroupoidInFunctors.Hom.mapArrows_app_inverseArrow
 end Deformation
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The inversion `i : R ⟶ R` of a groupoid in algebraic spaces is an involution. -/
@@ -294,3 +296,4 @@ theorem Hom.isPullback_target_iff_isPullback_source
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

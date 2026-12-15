@@ -4,7 +4,7 @@ public import StacksFrontier.Topology.Sheaves.Cohomology.PerfectComplexes.Extens
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite ExtensionByZeroModules
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite _root_.Stacks.ExtensionByZeroModules
 
 universe u
 

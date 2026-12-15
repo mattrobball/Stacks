@@ -104,8 +104,8 @@ written motives is unaffected, and is what
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -313,7 +313,7 @@ private theorem derivedCohomologyShiftIso_inv_comp_dualityAddEquivZero_naturalit
           ((shiftFunctor (DerivedCategory X.Modules) m).map
             ((DerivedCategory.singleFunctor X.Modules 0).map u) ≫ ψ) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) m).map
-          ((derivedGlobalSectionsOver f).map
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
             ((DerivedCategory.singleFunctor X.Modules 0).map u)) ≫
         (derivedCohomologyShiftIso f ((DerivedCategory.singleFunctor X.Modules 0).obj G) m).inv ≫
           dualityAddEquivZero f (shiftQuasiCoherent (singleQuasiCoherent G hG 0) m) ψ :=
@@ -341,7 +341,7 @@ theorem dualityAddEquiv_naturality (m : ℤ)
     (φ : G ⟶ dualizingModuleOverField f m) :
     dualityAddEquiv f m hge F hF (u ≫ φ) =
       (DerivedCategory.homologyFunctor (ModuleCat.{u} k) m).map
-          ((derivedGlobalSectionsOver f).map
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
             ((DerivedCategory.singleFunctor X.Modules 0).map u)) ≫
         dualityAddEquiv f m hge G hG φ := by
   let := isLE_singleShift F m
@@ -354,7 +354,7 @@ theorem dualityAddEquiv_naturality (m : ℤ)
   refine Eq.trans (derivedCohomologyShiftIso_inv_comp_dualityAddEquivZero_naturality f m F G hF hG
     u _) ?_
   exact congrArg (fun z => (DerivedCategory.homologyFunctor (ModuleCat.{u} k) m).map
-      ((derivedGlobalSectionsOver f).map
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
         ((DerivedCategory.singleFunctor X.Modules 0).map u)) ≫ z)
     (dualityAddEquiv_apply f m hge G hG φ).symm
 
@@ -368,7 +368,7 @@ This is `Stacks.Duality.dualityAddEquiv` at `m = 1`, followed by the comparison
 @[stacks 0BS2 "clause (5)"]
 def clauseFiveAddEquiv (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞)) (F : X.Modules)
     (hF : F.IsQuasicoherent) :
-    (F ⟶ dualizingSheafOverField f) ≃+ (cohomologyOverField k f F 1 →ₗ[k] k) :=
+    (F ⟶ dualizingSheafOverField f) ≃+ (AlgebraicGeometry.cohomologyOverField k f F 1 →ₗ[k] k) :=
   (dualityAddEquiv f 1 (isGE_dualizingComplexOverField f hdim) F hF).trans <|
     (precompAddEquiv
       (cohomologyOverFieldIsoDerivedCohomologyOverField k f F 1).symm).trans
@@ -406,7 +406,7 @@ theorem clauseFiveNaturalitySquare (_hdim : topologicalKrullDim X ≤ (1 : WithB
           dualityAddEquivZero f (shiftQuasiCoherent (singleQuasiCoherent F hF 0) 1)
             ((shiftFunctor (DerivedCategory X.Modules) (1 : ℤ)).map
               ((DerivedCategory.singleFunctor X.Modules 0).map u) ≫ ψ) =
-      cohomologyOverFieldMap k f u 1 ≫
+      AlgebraicGeometry.cohomologyOverFieldMap k f u 1 ≫
         (cohomologyOverFieldIsoDerivedCohomologyOverField k f G 1).hom ≫
           (derivedCohomologyShiftIso f
               ((DerivedCategory.singleFunctor X.Modules 0).obj G) 1).inv ≫
@@ -417,7 +417,7 @@ theorem clauseFiveNaturalitySquare (_hdim : topologicalKrullDim X ≤ (1 : WithB
     Eq.trans
       (Category.assoc (cohomologyOverFieldIsoDerivedCohomologyOverField k f F 1).hom
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 1).map
-          ((derivedGlobalSectionsOver f).map
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).map
             ((DerivedCategory.singleFunctor X.Modules 0).map u)))
         ((derivedCohomologyShiftIso f
             ((DerivedCategory.singleFunctor X.Modules 0).obj G) 1).inv ≫
@@ -429,7 +429,7 @@ theorem clauseFiveNaturalitySquare (_hdim : topologicalKrullDim X ≤ (1 : WithB
           dualityAddEquivZero f (shiftQuasiCoherent (singleQuasiCoherent G hG 0) 1) ψ)
         (cohomologyOverFieldIsoDerivedCohomologyOverField_cohomologyOverFieldMap
           k f 1 u).symm)
-      (Category.assoc (cohomologyOverFieldMap k f u 1)
+      (Category.assoc (AlgebraicGeometry.cohomologyOverFieldMap k f u 1)
         (cohomologyOverFieldIsoDerivedCohomologyOverField k f G 1).hom
         ((derivedCohomologyShiftIso f
             ((DerivedCategory.singleFunctor X.Modules 0).obj G) 1).inv ≫
@@ -442,7 +442,7 @@ theorem clauseFiveAddEquiv_naturality (hdim : topologicalKrullDim X ≤ (1 : Wit
     (F G : X.Modules) (hF : F.IsQuasicoherent) (hG : G.IsQuasicoherent) (u : F ⟶ G)
     (φ : G ⟶ dualizingSheafOverField f) :
     clauseFiveAddEquiv f hdim F hF (u ≫ φ) =
-      (clauseFiveAddEquiv f hdim G hG φ).comp (cohomologyOverFieldMap k f u 1).hom := by
+      (clauseFiveAddEquiv f hdim G hG φ).comp (AlgebraicGeometry.cohomologyOverFieldMap k f u 1).hom := by
   refine Eq.trans (clauseFiveAddEquiv_apply f hdim F hF (u ≫ φ)) ?_
   refine Eq.trans (congrArg (fun z => ModuleCat.homAddEquiv
       ((cohomologyOverFieldIsoDerivedCohomologyOverField k f F 1).hom ≫
@@ -474,8 +474,8 @@ Clause (5) of [Stacks, Tag 0BS2] is registered on `Stacks.Duality.clauseFiveAddE
 `Stacks.Duality.clauseFiveAddEquiv_naturality`, at the source's hypotheses (proper, dimension at
 most one); the situation here adds `H⁰(X, 𝒪_X) = k` and dimension exactly one.
 -/
-public def firstCohomologyDuality_dualizingSheafOverField
-    (S : CohenMacaulayCurveSituation.{u}) :
+public def _root_.Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.firstCohomologyDuality_dualizingSheafOverField
+    (S : Stacks.AlgebraicGeometry.CohenMacaulayCurveSituation.{u}) :
     S.FirstCohomologyDuality (Stacks.Duality.dualizingSheafOverField S.f) where
   dual F hF := Stacks.Duality.clauseFiveAddEquiv S.f (le_of_eq S.dimension_one) F hF
   dual_comp F G hF hG u φ :=

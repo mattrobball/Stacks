@@ -38,6 +38,7 @@ homomorphism `ψ : R →+* Γ(X, 𝒪_X)` along which the cohomology of coherent
 * [Stacks Project, Tag 0D0T](https://stacks.math.columbia.edu/tag/0D0T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
 attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -53,14 +54,15 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite _root_.CategoryTheory.Abelian
 open Stacks.Cohomology.SiteModules
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The functions of an affine object, on its identity chart -/
 
@@ -99,7 +101,7 @@ abbrev pushforwardSectionsOverObject (f : X ⟶ (schemeSpace V : AlgebraicSpaces
     Modules.{u, u} B S hS X.obj X.property ⥤ ModuleCat.{u + 1} Γ((BigFppfOver.toScheme B S
         hS).obj V, ⊤) :=
   (modulePushforward B S hS f ⋙
-    SheafOfModules.evaluation.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
+    _root_.SheafOfModules.evaluation.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V)).O))
       (op (idEtaleChart B S hS V))) ⋙
     (ModuleCat.restrictScalars.{u} (idChartRingHom B V) ⋙
@@ -159,8 +161,8 @@ whose scheme is affine and locally Noetherian, `f : X ⟶ V` a proper morphism o
 and `𝓕` a coherent `𝒪_X`-module.  Then `Hⁱ(X, 𝓕)` is a finite `Γ(V, 𝒪_V)`-module for every
 `i ≥ 0`, the functions on `V` acting through `f`. -/
 theorem moduleFinite_cohomology_of_isProper_toAffineObject
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
     (f : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS))
     (hf : IsProper B S hS f.hom)
     (F : Modules.{u, u} B S hS X.obj X.property) (hF : IsCoherent B S hS X.obj X.property
@@ -174,7 +176,7 @@ theorem moduleFinite_cohomology_of_isProper_toAffineObject
   have := modulePushforward_additive B S hS f
   let O := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj V)
     (isAlgebraicSpace_yoneda B S hS V)).O)
-  have : (SheafOfModules.evaluation.{u} O (op (idEtaleChart B S hS V))).Additive :=
+  have : (_root_.SheafOfModules.evaluation.{u} O (op (idEtaleChart B S hS V))).Additive :=
     ⟨fun {_ _ _ _} => rfl⟩
   have := preservesHomology_restrictScalars.{u + 1} (objectRingHom V f)
   let E := ModuleCat.restrictScalars.{u} (idChartRingHom B V) ⋙
@@ -182,15 +184,15 @@ theorem moduleFinite_cohomology_of_isProper_toAffineObject
   have := preservesHomology_restrictScalars.{u} (idChartRingHom B V)
   have : E.PreservesHomology := inferInstance
   let Q := modulePushforward B S hS f ⋙
-    SheafOfModules.evaluation.{u} O (op (idEtaleChart B S hS V))
+    _root_.SheafOfModules.evaluation.{u} O (op (idEtaleChart B S hS V))
   let Γ := globalSectionsFunctor.{u + 1, u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
-  have e₁ := (Functor.rightDerivedCompIso Γ
+  have e₁ := (CategoryTheory.Functor.rightDerivedCompIso Γ
     (ModuleCat.restrictScalars.{u + 1} (objectRingHom V f)) i).app F
-  have e₂ := (Functor.rightDerivedIsoOfNatIso
+  have e₂ := (CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (F := Γ ⋙ ModuleCat.restrictScalars.{u + 1} (objectRingHom V f))
     (G := Q ⋙ E) (globalSectionsOverObjectIso V f) i).app F
-  have e₃ := (Functor.rightDerivedCompIso Q E i).app F
+  have e₃ := (CategoryTheory.Functor.rightDerivedCompIso Q E i).app F
   have h₁ : Module.Finite Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)
       ((ModuleCat.restrictScalars.{u} (idChartRingHom B V)).obj ((Q.rightDerived i).obj F)) := by
     let l : ((ModuleCat.restrictScalars.{u} (idChartRingHom B V)).obj
@@ -302,17 +304,17 @@ theorem moduleFinite_ext_unit_of_hasFiniteCoherentCohomologyOver
     [HasExt.{u + 1} (Modules.{u, u} B S hS X hX)] (n : ℕ) :
     letI := Stacks.SheafOfModules.linearOver
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O) ψ
-    Module.Finite R (Ext (SheafOfModules.unit _) F n) := by
+    Module.Finite R (Abelian.Ext (SheafOfModules.unit _) F n) := by
   let := Stacks.SheafOfModules.linearOver
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O) ψ
   let I := injectiveResolution F
-  refine I.moduleFinite_ext_of_moduleFinite_homology n ?_
+  refine (CategoryTheory.InjectiveResolution.moduleFinite_ext_of_moduleFinite_homology I n) ?_
   let Γ := globalSectionsFunctor.{u + 1, u, u, u}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O)
   let res := ModuleCat.restrictScalars.{u + 1} ψ
   have : res.PreservesHomology := preservesHomology_restrictScalars.{u + 1} ψ
   have h₀ := hfin F hF n
-  have e₁ := (Functor.rightDerivedCompIso Γ res n).app F
+  have e₁ := (CategoryTheory.Functor.rightDerivedCompIso Γ res n).app F
   have e₂ := I.isoRightDerivedObj (Γ ⋙ res) n
   have e₃ := HomologicalComplex.homologyMapIso
     ((NatIso.mapHomologicalComplex (linearCoyonedaUnitIsoOf B S hS X hX ψ) _).app I.cocomplex) n
@@ -421,7 +423,7 @@ theorem moduleFinite_hom_unit_shift_of_isGE_of_isLE_of_hasFiniteCoherentCohomolo
     have hT := DerivedCategory.TStructure.t.triangleLTGE_distinguished d M
     have := hGE
     have := hLE
-    refine Pretriangulated.moduleFinite_hom_obj₂_of_distinguished O _
+    refine CategoryTheory.Pretriangulated.moduleFinite_hom_obj₂_of_distinguished O _
       (Pretriangulated.Triangle.shift_distinguished _ hT n) ?_ ?_
     · refine ih _ c inferInstance
         (DerivedCategory.TStructure.t.isLE_truncLT_obj M d (c + (k : ℤ)) (by omega))
@@ -469,7 +471,7 @@ theorem moduleFinite_hom_unit_of_derivedCategoryBPlus_of_hasFiniteCoherentCohomo
   obtain ⟨a, ha⟩ := hN.1
   have hGE : N.IsGE a := (DerivedCategory.isGE_iff N a).2 ha
   have hT := DerivedCategory.TStructure.t.triangleLTGE_distinguished (n + 1) N
-  refine Pretriangulated.moduleFinite_hom_obj₂_of_distinguished O _
+  refine CategoryTheory.Pretriangulated.moduleFinite_hom_obj₂_of_distinguished O _
     (Pretriangulated.Triangle.shift_distinguished _ hT n) ?_ ?_
   · let lo := min a n
     have hι : ∀ q : ℤ, q < n + 1 → IsIso ((DerivedCategory.homologyFunctor _ q).map
@@ -678,8 +680,8 @@ whose scheme is affine and locally Noetherian and `f : X ⟶ V` a proper morphis
 spaces.  For `K ∈ D⁻_Coh(𝒪_X)` and `L ∈ D⁺_Coh(𝒪_X)` the group `Hom_{D(𝒪_X)}(K, L[n])` is a finite
 `Γ(V, 𝒪_V)`-module for every `n ∈ ℤ`, the functions on `V` acting through `f`. -/
 theorem moduleFinite_hom_shift_of_isProper_toAffineObject (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] {X : AlgebraicSpaces B S hS}
     (f : X ⟶ (schemeSpace V : AlgebraicSpaces B S hS))
     (hf : IsProper B S hS f.hom) :
     letI := HasDerivedCategory.standard (Modules.{u, u} B S hS X.obj X.property)
@@ -692,7 +694,7 @@ theorem moduleFinite_hom_shift_of_isProper_toAffineObject (V : BigFppfOver B S h
       ∀ n : ℤ, Module.Finite Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) (K ⟶ L⟦n⟧) := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
     have := hV
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   exact moduleFinite_hom_shift_of_hasFiniteCoherentCohomologyOver B S hS X.obj X.property
     (objectRingHom V f)
     (isNoetherian_of_isProper_toAffine B S hS V hV f hf)
@@ -703,3 +705,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

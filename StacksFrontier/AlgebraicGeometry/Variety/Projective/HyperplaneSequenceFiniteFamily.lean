@@ -90,8 +90,8 @@ the coproduct, where this is `Stacks.SheafOfModules.isCoherent_sigma`; the two c
 predicates of the library are exchanged by
 `AlgebraicGeometry.CoherentAbelian.isCoherent_iff_stacksIsCoherent`. -/
 theorem isCoherent_biproduct {ι : Type*} [Finite ι]
-    (F : ι → (projectiveSpaceOver n S).Modules) (hF : ∀ i, (F i).IsCoherent) :
-    (⨁ F).IsCoherent :=
+    (F : ι → (projectiveSpaceOver n S).Modules) (hF : ∀ i, (Root.SheafOfModules.IsCoherent (F i))) :
+    Root.SheafOfModules.IsCoherent (⨁ F : (projectiveSpaceOver n S).Modules) :=
   AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent
     ((Stacks.SheafOfModules.coherentModules
         (projectiveSpaceOver n S).ringCatSheaf).prop_of_iso
@@ -116,17 +116,19 @@ This is the source's argument: [Stacks, Tag 08A0]
 theorem exists_section_forall_shortExact_coherent {k : Type u} [Field k] [Infinite k]
     (_hn : 1 ≤ n) {ι : Type*} [Finite ι]
     (F : ι → (projectiveSpaceOver n (Spec (CommRingCat.of k))).Modules)
-    (hF : ∀ i, (F i).IsCoherent) :
+    (hF : ∀ i, (Root.SheafOfModules.IsCoherent (F i))) :
     ∃ s : (twistOver n (Spec (CommRingCat.of k)) 1).sections,
       PresheafOfModules.sections.eval s (op ⊤) ≠ 0 ∧ ∀ i : ι,
       ∃ hz : twistSectionMulNegOne n (Spec (CommRingCat.of k)) (F i) s ≫
           hyperplaneUnit n (Spec (CommRingCat.of k)) (F i) s = 0,
         (ShortComplex.mk (twistSectionMulNegOne n (Spec (CommRingCat.of k)) (F i) s)
           (hyperplaneUnit n (Spec (CommRingCat.of k)) (F i) s) hz).ShortExact := by
-  have hsum : (⨁ F).IsCoherent := isCoherent_biproduct n (Spec (CommRingCat.of k)) F hF
+  let G : (projectiveSpaceOver n (Spec (CommRingCat.of k))).Modules := ⨁ F
+  have hsum : Root.SheafOfModules.IsCoherent G :=
+    isCoherent_biproduct n (Spec (CommRingCat.of k)) F hF
   obtain ⟨s, hs0, _, hSE⟩ :=
-    AlgebraicGeometry.exists_section_shortExact_hyperplaneUnit k n (⨁ F)
-  have hworks : SectionWorksFor n (Spec (CommRingCat.of k)) (⨁ F) s :=
+    @AlgebraicGeometry.exists_section_shortExact_hyperplaneUnit k inferInstance inferInstance n G hsum
+  have hworks : SectionWorksFor n (Spec (CommRingCat.of k)) G s :=
     sectionWorksFor_of_mono n (Spec (CommRingCat.of k)) (⨁ F) s hSE.mono_f
   refine ⟨s, hs0, fun i => ?_⟩
   obtain ⟨hmono, hzero, hiso⟩ :=

@@ -53,15 +53,17 @@ form carries.
 * [Stacks Project, Tag 0426](https://stacks.math.columbia.edu/tag/0426)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0425** at the fppf precoverage: integrality of morphisms of algebraic spaces over
 `S` is local on the target for the fppf topology. This is the form in which Stacks 03YK's
@@ -95,3 +97,4 @@ instance finiteMorphismProperty_isStableUnderComposition :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

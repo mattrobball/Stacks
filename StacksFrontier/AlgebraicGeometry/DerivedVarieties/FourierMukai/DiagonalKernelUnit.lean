@@ -114,14 +114,16 @@ that the locally small model arriving with the imports does not compete.
 * [Stacks Project, Tag 0D5T](https://stacks.math.columbia.edu/tag/0D5T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.EtaleFrobenius (derivedStructureSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, the one the convolution
 -- kernel and the diagonal kernel are read at, over the locally small model arriving with the
@@ -145,7 +147,7 @@ which needs nothing of `A` — and the unit constraint of [Stacks, Tag 0FPT] the
 
 This is the step of Section 0G0F's omitted unit verification that produces the kernel back out
 of the convolution, and it is used for both unit laws. -/
-def structPushforwardTensorIso {V W : Scheme.{u}} (i : V ⟶ W) [IsClosedImmersion i]
+def structPushforwardTensorIso {V W : AlgebraicGeometry.Scheme.{u}} (i : V ⟶ W) [AlgebraicGeometry.IsClosedImmersion i]
     (A : DerivedCategory W.Modules) :
     (dtenR W A).obj ((dpush i).obj (derivedStructureSheaf V)) ≅ (dpush i).obj ((dpull i).obj A) :=
   (@asIso _ _ _ _ _ (isIso_projectionFormulaMap_of_isClosedEmbedding i.toLRSHom.toShHom
@@ -157,11 +159,11 @@ def structPushforwardTensorIso {V W : Scheme.{u}} (i : V ⟶ W) [IsClosedImmersi
 
 section Left
 
-variable {S X Z : Scheme.{u}} (f : X ⟶ S) (h : Z ⟶ S)
+variable {S X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (h : Z ⟶ S)
 
 /-- `Δ₁ : X ×_S Z ⟶ X ×_S X ×_S Z`, the morphism `(x, z) ↦ (x, x, z)`: the diagonal of `f`
 crossed with `Z`. It is the base change of `Δ_{X/S}` along `pr_{12}`. -/
-def diagonalIntoTriple : pullback f h ⟶ fourierMukaiTripleProduct f f h :=
+def diagonalIntoTriple : Limits.pullback f h ⟶ fourierMukaiTripleProduct f f h :=
   pullback.lift (pullback.fst f h ≫ pullback.diagonal f) (pullback.snd f h) (by
     rw [Category.assoc, ← Category.assoc (pullback.diagonal f), pullback.diagonal_snd,
       Category.id_comp]
@@ -208,12 +210,12 @@ lemma isPullback_diagonalIntoTriple :
   rw [diagonalIntoTriple_pr3, hb]
   exact (IsPullback.of_hasPullback f h).flip
 
-variable [IsSeparated f] [Flat h]
+variable [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.Flat h]
 
 /-- `Δ₁` is a closed immersion, being a base change of the closed immersion `Δ_{X/S}`. -/
 instance isClosedImmersion_diagonalIntoTriple :
-    IsClosedImmersion (diagonalIntoTriple f h) :=
-  MorphismProperty.of_isPullback (P := @IsClosedImmersion)
+    AlgebraicGeometry.IsClosedImmersion (diagonalIntoTriple f h) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion)
     (isPullback_diagonalIntoTriple f h).flip inferInstance
 
 /-- **`L pr_{12}^*𝒪_Δ ≅ RΔ_{1,*}𝒪`.** Base change along the cartesian square of
@@ -222,7 +224,7 @@ closed immersion and `pr_{12}`, a base change of the flat `h`, is Tor independen
 then `L pr_1^*𝒪_X ≅ 𝒪`. -/
 def diagonalKernelPullbackIso :
     (dpull (fourierMukaiPr12 f f h)).obj (diagonalKernel f) ≅
-      (dpush (diagonalIntoTriple f h)).obj (derivedStructureSheaf (pullback f h)) :=
+      (dpush (diagonalIntoTriple f h)).obj (derivedStructureSheaf (Limits.pullback f h)) :=
   (Stacks.Cohomology.ClosedImmersionBaseChange.derivedBaseChangeSquareIso
       (isPullback_diagonalIntoTriple f h) (torIndependent_of_flat_right _ _)).app _ ≪≫
     (dpush (diagonalIntoTriple f h)).mapIso
@@ -233,29 +235,29 @@ def diagonalKernelPullbackIso :
 `Δ₁ ≫ pr_{23} = 𝟙`, followed by `L(𝟙)^* ≅ 𝟭`. -/
 def diagonalIntoTriplePullbackCollapse :
     dpull (fourierMukaiPr23 f f h) ⋙ dpull (diagonalIntoTriple f h) ≅
-      𝟭 (DerivedCategory (pullback f h).Modules) :=
+      𝟭 (DerivedCategory (Limits.pullback f h).Modules) :=
   Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
       (diagonalIntoTriple f h).toLRSHom.toShHom (fourierMukaiPr23 f f h).toLRSHom.toShHom ≪≫
     eqToIso (congrArg
-      (fun m : (pullback f h).toRingedSpace ⟶ (pullback f h).toRingedSpace => derivedPullback m)
-      (congrArg (fun m : pullback f h ⟶ pullback f h => m.toLRSHom.toShHom)
+      (fun m : (Limits.pullback f h).toRingedSpace ⟶ (Limits.pullback f h).toRingedSpace => derivedPullback m)
+      (congrArg (fun m : Limits.pullback f h ⟶ Limits.pullback f h => m.toLRSHom.toShHom)
         (diagonalIntoTriple_pr23 f h))) ≪≫
     Stacks.Cohomology.DerivedPushforwardAssociativity.derivedPullbackIdIso
-      (pullback f h).toRingedSpace
+      (Limits.pullback f h).toRingedSpace
 
 /-- `RΔ_{1,*} ⋙ R pr_{13,*} ≅ 𝟭`: the composition isomorphism of [Stacks, Tag 0D5T] at
 `Δ₁ ≫ pr_{13} = 𝟙`, followed by `R(𝟙)_* ≅ 𝟭`. -/
 def diagonalIntoTriplePushforwardCollapse :
     dpush (diagonalIntoTriple f h) ⋙ dpush (fourierMukaiPr13 f f h) ≅
-      𝟭 (DerivedCategory (pullback f h).Modules) :=
+      𝟭 (DerivedCategory (Limits.pullback f h).Modules) :=
   derivedPushforwardCompIso (diagonalIntoTriple f h).toLRSHom.toShHom
       (fourierMukaiPr13 f f h).toLRSHom.toShHom ≪≫
     eqToIso (congrArg
-      (fun m : (pullback f h).toRingedSpace ⟶ (pullback f h).toRingedSpace => derivedPushforward m)
-      (congrArg (fun m : pullback f h ⟶ pullback f h => m.toLRSHom.toShHom)
+      (fun m : (Limits.pullback f h).toRingedSpace ⟶ (Limits.pullback f h).toRingedSpace => derivedPushforward m)
+      (congrArg (fun m : Limits.pullback f h ⟶ Limits.pullback f h => m.toLRSHom.toShHom)
         (diagonalIntoTriple_pr13 f h))) ≪≫
     Stacks.Cohomology.DerivedPushforwardAssociativity.derivedPushforwardIdIso
-      (pullback f h).toRingedSpace
+      (Limits.pullback f h).toRingedSpace
 
 /-- **The left unit law of Section 0G0F, at the level of kernels.** For `f : X ⟶ S` separated
 and `h : Z ⟶ S` flat, convolving the diagonal kernel `𝒪_{Δ_{X/S}}` with a kernel `K'` on
@@ -268,7 +270,7 @@ identity morphisms are indeed identities"*. The proof is the chain of the module
 base change along the cartesian square of `isPullback_diagonalIntoTriple`, the projection
 formula along the closed immersion `Δ₁`, and the two composition isomorphisms at
 `Δ₁ ≫ pr_{23} = 𝟙` and `Δ₁ ≫ pr_{13} = 𝟙`. -/
-def diagonalKernelConvolutionIso (K' : DerivedCategory (pullback f h).Modules) :
+def diagonalKernelConvolutionIso (K' : DerivedCategory (Limits.pullback f h).Modules) :
     fourierMukaiConvolution f f h (diagonalKernel f) K' ≅ K' :=
   (dpush (fourierMukaiPr13 f f h)).mapIso
       ((dtenR (fourierMukaiTripleProduct f f h)
@@ -286,11 +288,11 @@ end Left
 
 section Right
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- `Δ₂ : X ×_S Y ⟶ X ×_S Y ×_S Y`, the morphism `(x, y) ↦ (x, y, y)`: `X` crossed with the
 diagonal of `g`. It is the base change of `Δ_{Y/S}` along `pr_{23}`. -/
-def diagonalIntoTripleRight : pullback f g ⟶ fourierMukaiTripleProduct f g g :=
+def diagonalIntoTripleRight : Limits.pullback f g ⟶ fourierMukaiTripleProduct f g g :=
   pullback.lift (𝟙 _) (pullback.snd f g) (by rw [Category.id_comp])
 
 /-- `pr_{12} ∘ Δ₂ = 𝟙`. -/
@@ -328,21 +330,21 @@ lemma isPullback_diagonalIntoTripleRight :
 
 /-- `pr_{23} : X ×_S Y ×_S Y ⟶ Y ×_S Y` is flat when `f` is: it is a base change of
 `pr_2 : X ×_S Y ⟶ Y`, itself a base change of `f`. -/
-instance flat_fourierMukaiPr23 [Flat f] : Flat (fourierMukaiPr23 f g g) :=
-  MorphismProperty.of_isPullback (P := @Flat) (isPullback_fourierMukaiPr12_pr23 f g g)
+instance flat_fourierMukaiPr23 [AlgebraicGeometry.Flat f] : AlgebraicGeometry.Flat (fourierMukaiPr23 f g g) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) (isPullback_fourierMukaiPr12_pr23 f g g)
     inferInstance
 
 /-- `Δ₂` is a closed immersion, being a base change of the closed immersion `Δ_{Y/S}`. -/
-instance isClosedImmersion_diagonalIntoTripleRight [IsSeparated g] :
-    IsClosedImmersion (diagonalIntoTripleRight f g) :=
-  MorphismProperty.of_isPullback (P := @IsClosedImmersion)
+instance isClosedImmersion_diagonalIntoTripleRight [AlgebraicGeometry.IsSeparated g] :
+    AlgebraicGeometry.IsClosedImmersion (diagonalIntoTripleRight f g) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion)
     (isPullback_diagonalIntoTripleRight f g).flip inferInstance
 
 /-- **`L pr_{23}^*𝒪_{Δ_Y} ≅ RΔ_{2,*}𝒪`**, by [Stacks, Tag 0E23] along the cartesian square of
 `isPullback_diagonalIntoTripleRight` followed by `L pr_2^*𝒪_Y ≅ 𝒪`. -/
-def diagonalKernelPullbackIsoRight [IsSeparated g] [Flat f] :
+def diagonalKernelPullbackIsoRight [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.Flat f] :
     (dpull (fourierMukaiPr23 f g g)).obj (diagonalKernel g) ≅
-      (dpush (diagonalIntoTripleRight f g)).obj (derivedStructureSheaf (pullback f g)) :=
+      (dpush (diagonalIntoTripleRight f g)).obj (derivedStructureSheaf (Limits.pullback f g)) :=
   (Stacks.Cohomology.ClosedImmersionBaseChange.derivedBaseChangeSquareIso
       (isPullback_diagonalIntoTripleRight f g) (torIndependent_of_flat_right _ _)).app _ ≪≫
     (dpush (diagonalIntoTripleRight f g)).mapIso
@@ -352,29 +354,29 @@ def diagonalKernelPullbackIsoRight [IsSeparated g] [Flat f] :
 /-- `L pr_{12}^* ⋙ LΔ_2^* ≅ 𝟭`, by [Stacks, Tag 0D5S] at `Δ₂ ≫ pr_{12} = 𝟙`. -/
 def diagonalIntoTripleRightPullbackCollapse :
     dpull (fourierMukaiPr12 f g g) ⋙ dpull (diagonalIntoTripleRight f g) ≅
-      𝟭 (DerivedCategory (pullback f g).Modules) :=
+      𝟭 (DerivedCategory (Limits.pullback f g).Modules) :=
   Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
       (diagonalIntoTripleRight f g).toLRSHom.toShHom
       (fourierMukaiPr12 f g g).toLRSHom.toShHom ≪≫
     eqToIso (congrArg
-      (fun m : (pullback f g).toRingedSpace ⟶ (pullback f g).toRingedSpace => derivedPullback m)
-      (congrArg (fun m : pullback f g ⟶ pullback f g => m.toLRSHom.toShHom)
+      (fun m : (Limits.pullback f g).toRingedSpace ⟶ (Limits.pullback f g).toRingedSpace => derivedPullback m)
+      (congrArg (fun m : Limits.pullback f g ⟶ Limits.pullback f g => m.toLRSHom.toShHom)
         (diagonalIntoTripleRight_pr12 f g))) ≪≫
     Stacks.Cohomology.DerivedPushforwardAssociativity.derivedPullbackIdIso
-      (pullback f g).toRingedSpace
+      (Limits.pullback f g).toRingedSpace
 
 /-- `RΔ_{2,*} ⋙ R pr_{13,*} ≅ 𝟭`, by [Stacks, Tag 0D5T] at `Δ₂ ≫ pr_{13} = 𝟙`. -/
 def diagonalIntoTripleRightPushforwardCollapse :
     dpush (diagonalIntoTripleRight f g) ⋙ dpush (fourierMukaiPr13 f g g) ≅
-      𝟭 (DerivedCategory (pullback f g).Modules) :=
+      𝟭 (DerivedCategory (Limits.pullback f g).Modules) :=
   derivedPushforwardCompIso (diagonalIntoTripleRight f g).toLRSHom.toShHom
       (fourierMukaiPr13 f g g).toLRSHom.toShHom ≪≫
     eqToIso (congrArg
-      (fun m : (pullback f g).toRingedSpace ⟶ (pullback f g).toRingedSpace => derivedPushforward m)
-      (congrArg (fun m : pullback f g ⟶ pullback f g => m.toLRSHom.toShHom)
+      (fun m : (Limits.pullback f g).toRingedSpace ⟶ (Limits.pullback f g).toRingedSpace => derivedPushforward m)
+      (congrArg (fun m : Limits.pullback f g ⟶ Limits.pullback f g => m.toLRSHom.toShHom)
         (diagonalIntoTripleRight_pr13 f g))) ≪≫
     Stacks.Cohomology.DerivedPushforwardAssociativity.derivedPushforwardIdIso
-      (pullback f g).toRingedSpace
+      (Limits.pullback f g).toRingedSpace
 
 /-- **The right unit law of Section 0G0F, at the level of kernels.** For `g : Y ⟶ S` separated
 and `f : X ⟶ S` flat, convolving a kernel `K` on `X ×_S Y` with the diagonal kernel
@@ -386,8 +388,8 @@ This is the other half of the verification the source omits. The proof is that o
 `diagonalKernelConvolutionIso` preceded by the commutativity constraint of [Stacks, Tag 0FPT],
 which moves the pushed-forward factor into the slot the projection formula of
 [Stacks, Tag 0B53] puts a direct image in. -/
-def convolutionDiagonalKernelIso [IsSeparated g] [Flat f]
-    (K : DerivedCategory (pullback f g).Modules) :
+def convolutionDiagonalKernelIso [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.Flat f]
+    (K : DerivedCategory (Limits.pullback f g).Modules) :
     fourierMukaiConvolution f g g K (diagonalKernel g) ≅ K :=
   (dpush (fourierMukaiPr13 f g g)).mapIso
       ((DerivedTensorProduct.tensorFlipSlotIso
@@ -408,3 +410,4 @@ end Right
 end AlgebraicGeometry
 
 end
+end Stacks

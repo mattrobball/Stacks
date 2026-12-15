@@ -67,7 +67,8 @@ modules.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open TensorProduct
 open Opposite
 
@@ -279,3 +280,4 @@ theorem sheafTensorLeft_preservesColimits (R : Sheaf J CommRingCat.{w})
 end SheafTensor
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

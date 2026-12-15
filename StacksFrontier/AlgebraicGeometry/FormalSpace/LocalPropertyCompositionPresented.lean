@@ -71,15 +71,17 @@ The fibre products of the proof are formal algebraic spaces by Stacks 0AJ3,
 * [Stacks Project, Tag 0AJ3](https://stacks.math.columbia.edu/tag/0AJ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (C : ∀ (R : Type u) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     [IsLinearTopology R R], Prop)
@@ -160,7 +162,7 @@ theorem exists_affineEtaleCover_pullback_refining_atlas
       (fun l (p : Σ j, M l j) ↦ m l p.1 p.2 ≫ pullback.snd (v p.1) (xl l ≫ f)) hXlsurj
       (fun l ↦ isLocallySurjective_sigmaDesc_comp' B S hS
         (fun j ↦ pullback.snd (v j) (xl l ≫ f)) (m l)
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (xl l ≫ f) v hV.2.2)
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (xl l ≫ f) v hV.2.2)
         (hMsurj l))
   · simp only [e, Category.assoc, pullback.condition]
 
@@ -422,3 +424,4 @@ theorem hasPropertyOnEveryAffineEtaleDiagram_comp_of_isLocallyNoetherian
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

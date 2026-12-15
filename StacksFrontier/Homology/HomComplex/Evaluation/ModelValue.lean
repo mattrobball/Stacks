@@ -32,9 +32,10 @@ where `homIso` is `StacksDraft.DerivedHom.DerivedHomData.homIso` and `tensorIso`
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Functor MonoidalCategory
 
 namespace StacksDraft.DerivedHom
 
@@ -52,12 +53,12 @@ private theorem evaluation_eq_of_homEquiv_symm_eq {R : Type u} [CommRing R]
   have hnat := A.homEquiv_naturality_left e.hom e.inv
   rwa [Iso.hom_inv_id, ← h, AddEquiv.apply_symm_apply] at hnat
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- The evaluation of the tensor--Hom adjunction at a K-flat argument and a K-injective
 target is the localized chain-level evaluation, read through the two comparisons. -/
 theorem DerivedHomData.evaluation_eq_model {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] (d : DerivedHomData R)
-    (X I : CochainComplex (ModuleCat.{u} R) ℤ) (hX : X.KFlat) [I.IsKInjective] :
+    (X I : CochainComplex (ModuleCat.{u} R) ℤ) (hX : (Stacks.CochainComplex.KFlat X)) [I.IsKInjective] :
     d.evaluation (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj I) =
       d.tensor.map (show (d.hom.obj (Opposite.op (DerivedCategory.Q.obj X),
             DerivedCategory.Q.obj I), DerivedCategory.Q.obj X) ⟶
@@ -73,7 +74,7 @@ theorem DerivedHomData.evaluation_eq_model {R : Type u} [CommRing R]
     DerivedInternalHom.Model.Phi_postcomp_uncurry] at h
   exact h.trans (by rw [CategoryTheory.Functor.map_id]; exact Category.id_comp _)
 
-open CochainComplex HomComplex in
+open _root_.CochainComplex _root_.CochainComplex.HomComplex in
 /-- **The chain-level value of the evaluation of [stacks 0A63].** At a K-flat argument `X` and a
 K-injective target `I`, the evaluation of the canonical tensor--Hom adjunction on `D(R)` is the
 localized chain-level evaluation `DerivedInternalHom.Model.evaluationMor`, read through the
@@ -81,7 +82,7 @@ K-injective Hom model `derivedHomModelIso` and the K-flat tensor model
 `derivedTensorModelIso`. -/
 theorem derivedHomAdjunctionOverRing_evaluation_eq_model {R : Type u} [CommRing R]
     [HasDerivedCategory.{w} (ModuleCat.{max u v} R)]
-    (X I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hX : X.KFlat)
+    (X I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
     [I.IsKInjective] :
     (derivedHomAdjunctionOverRing.{u, v, w} R).evaluation
         ((derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj X))
@@ -116,3 +117,4 @@ theorem derivedHomAdjunctionOverRing_evaluation_eq_model {R : Type u} [CommRing 
 end StacksDraft.DerivedHom
 
 end
+end Stacks

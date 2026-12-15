@@ -58,21 +58,23 @@ would not be provably the same one.
 * [Stacks Project, Lemma 17.6.1 (Tag 01AX)](https://stacks.math.columbia.edu/tag/01AX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace StrictlyPerfect
 open scoped ZeroObject
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Sections over the empty open -/
 
 /-- A sheaf of `𝒪_Z`-modules has trivial sections over an open which is empty: the sheaf
 condition for the empty covering of `∅` makes those sections a terminal object of
 `AddCommGrpCat`, and a terminal object of an additive category is a zero object. -/
-public theorem subsingleton_sections_of_eq_bot {Z : RingedSpace.{u, u}} (F : OXMod.{u, u} Z)
+public theorem subsingleton_sections_of_eq_bot {Z : AlgebraicGeometry.RingedSpace.{u, u}} (F : OXMod.{u, u} Z)
     {W : Opens Z.carrier} (hW : W = ⊥) : Subsingleton (F.val.obj (op W)) :=
   AddCommGrpCat.subsingleton_of_isZero
     (TopCat.Sheaf.isTerminalOfEqEmpty
@@ -80,7 +82,7 @@ public theorem subsingleton_sections_of_eq_bot {Z : RingedSpace.{u, u}} (F : OXM
 
 /-- An `𝒪_Y`-module all of whose modules of sections are trivial is a zero object: its identity
 morphism is zero, because on sections it is a map between trivial modules. -/
-public theorem isZero_of_subsingleton_sections {Y : RingedSpace.{u, u}} (M : OXMod.{u, u} Y)
+public theorem isZero_of_subsingleton_sections {Y : AlgebraicGeometry.RingedSpace.{u, u}} (M : OXMod.{u, u} Y)
     (h : ∀ W : (Opens Y.carrier)ᵒᵖ, Subsingleton (M.val.obj W)) : IsZero M := by
   rw [IsZero.iff_id_eq_zero]
   ext W x
@@ -88,7 +90,7 @@ public theorem isZero_of_subsingleton_sections {Y : RingedSpace.{u, u}} (M : OXM
 
 /-! ### Vanishing of the restricted pushforward -/
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) (U : Opens X.carrier)
 
 /-- **`(i_*F)|_U = 0` when `U` misses the image of `i`.** If the preimage `i⁻¹U` is empty then
 every `𝒪_Z`-module pushes forward to a module whose restriction to `U` is a zero object: the
@@ -145,7 +147,7 @@ public theorem isZero_derivedRestrict_derivedPushforward_of_preimage_eq_bot
 approximation in every degree, namely the zero complex and the zero morphism: all the cohomology
 objects in sight vanish, so that morphism is an isomorphism in every degree and in particular an
 epimorphism. -/
-public theorem exists_strictlyPerfect_approximation_of_isZero {Y : RingedSpace.{u, u}}
+public theorem exists_strictlyPerfect_approximation_of_isZero {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{d'} (OXMod.{u, u} Y)] {F : DerivedCategory (OXMod.{u, u} Y)}
     (hF : IsZero F) (m : ℤ) :
     ∃ P : CochainComplex (OXMod.{u, u} Y) ℤ, IsStrictlyPerfect P ∧
@@ -195,3 +197,4 @@ public theorem exists_local_approximation_derivedPushforward_of_notMem_range
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

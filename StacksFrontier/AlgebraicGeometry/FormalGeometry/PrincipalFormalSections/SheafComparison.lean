@@ -100,7 +100,7 @@ public theorem powSmul_eq_pow_smul_top (f : A) (M : ModuleCat.{u} A) (n : ℕ) :
 /-- **The two spellings of the `n`-th term of the tower agree**: the quotient of `M` by the
 `(f)ⁿ`-multiples is the quotient by the `fⁿ`-multiples. -/
 public def quotModuleIso (f : A) (M : ModuleCat.{u} A) (n : ℕ) :
-    ComplementTower.quotientModule A f M n ≅ Quot f M n :=
+    ComplementTower.quotientModule A f M n ≅ FormalSections.Quot f M n :=
   (Submodule.quotEquivOfEq _ _ (powSmul_eq_pow_smul_top f M n).symm).toModuleIso
 
 /-- `quotModuleIso` intertwines the two quotient projections. -/
@@ -128,7 +128,7 @@ The identification is `Stacks.Algebraization.quotIso` followed by the sheafifica
 `quotIso_naturality`. -/
 public theorem exists_principalTermIso (hf : f ∈ a) (M : ModuleCat.{u} A) :
     ∃ e : ∀ n : ℕ, idealPowerQuotient (idealSheafNearVanishing A (Ideal.span {f}) a) n
-          ((principalTildeFunctor hf).obj M) ≅ (principalTildeFunctor hf).obj (Quot f M n),
+          ((principalTildeFunctor hf).obj M) ≅ (principalTildeFunctor hf).obj (FormalSections.Quot f M n),
       (∀ n : ℕ, cokernel.π (idealPowerMultiple (idealSheafNearVanishing A (Ideal.span {f}) a) n
             ((principalTildeFunctor hf).obj M)).ι ≫ (e n).hom =
           (principalTildeFunctor hf).map (quotMk f M n)) ∧
@@ -140,7 +140,7 @@ public theorem exists_principalTermIso (hf : f ∈ a) (M : ModuleCat.{u} A) :
   suffices h : ∀ J : (complementZeroLocus A a : Scheme).IdealSheafData,
       J = principalIdealOnOpen hf →
       ∃ e : ∀ n : ℕ, idealPowerQuotient J n ((principalTildeFunctor hf).obj M) ≅
-            (principalTildeFunctor hf).obj (Quot f M n),
+            (principalTildeFunctor hf).obj (FormalSections.Quot f M n),
         (∀ n : ℕ, cokernel.π (idealPowerMultiple J n
               ((principalTildeFunctor hf).obj M)).ι ≫ (e n).hom =
             (principalTildeFunctor hf).map (quotMk f M n)) ∧
@@ -176,7 +176,7 @@ public theorem exists_principalTermIso (hf : f ∈ a) (M : ModuleCat.{u} A) :
 /-- The chosen identification of `(M̃|_U) / (f)ⁿ (M̃|_U)` with `(M/fⁿM)̃|_U`. -/
 public def principalTermIso (hf : f ∈ a) (M : ModuleCat.{u} A) (n : ℕ) :
     idealPowerQuotient (idealSheafNearVanishing A (Ideal.span {f}) a) n
-        ((principalTildeFunctor hf).obj M) ≅ (principalTildeFunctor hf).obj (Quot f M n) :=
+        ((principalTildeFunctor hf).obj M) ≅ (principalTildeFunctor hf).obj (FormalSections.Quot f M n) :=
   (exists_principalTermIso hf M).choose n
 
 /-- `principalTermIso` intertwines the quotient projections. -/
@@ -219,8 +219,8 @@ public theorem hom_app_principalTildeFunctor_map (hf : f ∈ a) {N N' : ModuleCa
 public def formalLevel (hf : f ∈ a) (M : ModuleCat.{u} A) (n : ℕ)
     (s : ToType (limit (formalSections A (Ideal.span {f}) a
       ((principalTildeFunctor hf).obj M)))) :
-    moduleSections (Quot f M n) (complOpen A a) :=
-  moduleSectionsRestrict (Quot f M n)
+    moduleSections (FormalSections.Quot f M n) (complOpen A a) :=
+  moduleSectionsRestrict (FormalSections.Quot f M n)
     (Scheme.Opens.ι_image_top (complementZeroLocus A a)).ge
     (Scheme.Modules.Hom.app (principalTermIso hf M n).hom ⊤
       (ConcreteCategory.hom (limit.π (formalSections A (Ideal.span {f}) a
@@ -242,7 +242,7 @@ public theorem formalLevel_injective (hf : f ∈ a) (M : ModuleCat.{u} A) (n : �
     ConcreteCategory.bijective_of_isIso
       (((Scheme.Modules.toPresheaf (complementZeroLocus A a : Scheme) ⋙
         (CategoryTheory.evaluation _ Ab.{u}).obj (op ⊤)).mapIso (principalTermIso hf M n)).hom)
-  exact hbij.1 ((moduleSectionsCongr (Quot f M n)
+  exact hbij.1 ((moduleSectionsCongr (FormalSections.Quot f M n)
     (Scheme.Opens.ι_image_top (complementZeroLocus A a))).injective h)
 
 /-- The level maps are compatible with the transitions of the tower of quotients. -/
@@ -281,7 +281,7 @@ public theorem formalLevel_transition (hf : f ∈ a) (M : ModuleCat.{u} A) (n : 
       (Scheme.Modules.Hom.app (principalTermIso hf M (n + 2)).hom ⊤
         (ConcreteCategory.hom (limit.π (formalSections A (Ideal.span {f}) a
           ((principalTildeFunctor hf).obj M)) (op (n + 2))) s))).trans
-    (congrArg (moduleSectionsRestrict (Quot f M (n + 1))
+    (congrArg (moduleSectionsRestrict (FormalSections.Quot f M (n + 1))
       (Scheme.Opens.ι_image_top (complementZeroLocus A a)).ge) hinner)
 
 /-- A formal section of `M̃|_U`, read as a point of
@@ -417,12 +417,12 @@ public theorem formalLevel_comparisonAt (hf : f ∈ a) (M : ModuleCat.{u} A) (n 
   refine (bijective_restrict_quot A a f M V n).1
     (Eq.trans ?_ (restrict_extendQuot A a f M V n
       (moduleSectionsMap (quotMk f M n) V.carrier t)).symm)
-  calc moduleSectionsRestrict (Quot f M n) V.le_complement
+  calc moduleSectionsRestrict (FormalSections.Quot f M n) V.le_complement
         (formalLevel hf M n (ConcreteCategory.hom (comparisonAt A (Ideal.span {f}) a
           ((principalTildeFunctor hf).obj M) (toOpensNearVanishing V))
           (toSectionNearVanishing hf M V t)))
-      = moduleSectionsCongr (Quot f M n) (image_toOpensNearVanishing V)
-          (((principalTildeFunctor hf).obj (Quot f M n)).presheaf.map
+      = moduleSectionsCongr (FormalSections.Quot f M n) (image_toOpensNearVanishing V)
+          (((principalTildeFunctor hf).obj (FormalSections.Quot f M n)).presheaf.map
             (homOfLE (le_top (a := (toOpensNearVanishing V).openSet))).op
             (Scheme.Modules.Hom.app (principalTermIso hf M n).hom ⊤
               (ConcreteCategory.hom (limit.π (formalSections A (Ideal.span {f}) a
@@ -430,13 +430,13 @@ public theorem formalLevel_comparisonAt (hf : f ∈ a) (M : ModuleCat.{u} A) (n 
                 (ConcreteCategory.hom (comparisonAt A (Ideal.span {f}) a
                   ((principalTildeFunctor hf).obj M) (toOpensNearVanishing V))
                   (toSectionNearVanishing hf M V t))))) := rfl
-    _ = moduleSectionsCongr (Quot f M n) (image_toOpensNearVanishing V)
+    _ = moduleSectionsCongr (FormalSections.Quot f M n) (image_toOpensNearVanishing V)
           (Scheme.Modules.Hom.app (principalTermIso hf M n).hom
             (toOpensNearVanishing V).openSet
             (ConcreteCategory.hom (projNearVanishing A (Ideal.span {f}) a
               ((principalTildeFunctor hf).obj M) (toOpensNearVanishing V) (op n))
               (toSectionNearVanishing hf M V t))) :=
-        congrArg (moduleSectionsCongr (Quot f M n) (image_toOpensNearVanishing V))
+        congrArg (moduleSectionsCongr (FormalSections.Quot f M n) (image_toOpensNearVanishing V))
           ((hom_app_naturality (principalTermIso hf M n).hom
             (le_top (a := (toOpensNearVanishing V).openSet))
             (ConcreteCategory.hom (limit.π (formalSections A (Ideal.span {f}) a
@@ -446,11 +446,11 @@ public theorem formalLevel_comparisonAt (hf : f ∈ a) (M : ModuleCat.{u} A) (n 
                 (toSectionNearVanishing hf M V t)))).symm.trans
             (congrArg (Scheme.Modules.Hom.app (principalTermIso hf M n).hom
               (toOpensNearVanishing V).openSet) hresY))
-    _ = moduleSectionsCongr (Quot f M n) (image_toOpensNearVanishing V)
+    _ = moduleSectionsCongr (FormalSections.Quot f M n) (image_toOpensNearVanishing V)
           (moduleSectionsMap (quotMk f M n)
             ((complementZeroLocus A a).ι ''ᵁ (toOpensNearVanishing V).openSet)
             (toSectionNearVanishing hf M V t)) :=
-        congrArg (moduleSectionsCongr (Quot f M n) (image_toOpensNearVanishing V))
+        congrArg (moduleSectionsCongr (FormalSections.Quot f M n) (image_toOpensNearVanishing V))
           (hcompsplit.symm.trans (hspec'.trans
             (hom_app_principalTildeFunctor_map hf (quotMk f M n)
               (toOpensNearVanishing V).openSet (toSectionNearVanishing hf M V t))))
@@ -477,9 +477,9 @@ public theorem isIso_comparisonMap_principalTilde (hf : f ∈ a) (M : ModuleCat.
     [Module.Finite A (M : Type u)] [IsAdicComplete (Ideal.span {f}) A]
     (hreg : IsSMulRegular (M : Type u) f)
     (hH1 : Module.Finite A
-      (localCohomologyModule A a (Ideal.fg_of_isNoetherianRing a) (Quot f M 1) 1)) :
+      (localCohomologyModule A a (Ideal.fg_of_isNoetherianRing a) (FormalSections.Quot f M 1) 1)) :
     IsIso (comparisonMap A (Ideal.span {f}) a ((principalTildeFunctor hf).obj M)) := by
-  have : ((principalTildeFunctor hf).obj M).IsCoherent := (coherentPrincipalTilde hf M).property
+  have : (Root.SheafOfModules.IsCoherent ((principalTildeFunctor hf).obj M)) := (coherentPrincipalTilde hf M).property
   refine (isIso_comparisonMap_iff_realized A (Ideal.span {f}) a
     ((principalTildeFunctor hf).obj M)).2 fun s => ?_
   obtain ⟨z, hz⟩ := ((ConcreteCategory.isIso_iff_bijective

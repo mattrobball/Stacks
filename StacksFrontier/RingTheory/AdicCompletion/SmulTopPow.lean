@@ -27,6 +27,7 @@ the ideal `(IU)ⁿ` of `U` read through restriction of scalars. More generally, 
 
 @[expose] public section
 
+namespace Stacks
 /-- For an `R`-algebra `S` and an `S`-module `M`, the `R`-submodule `Iⁿ • (⊤ : Submodule R M)` is
 the `S`-submodule `(I S)ⁿ • (⊤ : Submodule S M)`, read through restriction of scalars. -/
 @[ega "0 1.0.4" "JM = (BJ)M"]
@@ -69,3 +70,4 @@ def quotEquivMapPow {R : Type*} [CommRing R] (I : Ideal R) (U : Type*) [CommRing
       (U ⧸ ((I.map (algebraMap R U)) ^ n • (⊤ : Ideal U))) :=
   (Submodule.quotEquivOfEq _ _ (smul_top_pow_eq_restrictScalars I U n)).trans
     (Submodule.Quotient.restrictScalarsEquiv R _)
+end Stacks

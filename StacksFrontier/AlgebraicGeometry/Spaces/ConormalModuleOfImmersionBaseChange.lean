@@ -50,9 +50,10 @@ morphism of algebraic spaces, `AlgebraicGeometry.Space.IsFlat` of Stacks 03ML.
 * [Stacks Project, Tag 073C](https://stacks.math.columbia.edu/tag/073C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -73,8 +74,9 @@ theorem isIso_eqToHom_comp_comp_eqToHom {C : Type*} [Category C] {A A' T T' : C}
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transfer along stacked squares -/
 
@@ -254,7 +256,7 @@ theorem epi_conormalMapOfImmersions_preimageSubspace {X X' : AlgebraicSpaces B S
       (subspaceInclusion B S hS X' Z') (preimageProjection B S hS g Z') g
       (conormalEtaleRestrictionSquare B S hS g Z')).app
     (kernelIdealSheafZPow B S hS (subspaceInclusion B S hS X' Z') 1).toSheafOfModules)
-  have hideal := @epi_eqToHom_comp_comp_eqToHom _ _ _ _ _ _
+  have hideal := @CategoryTheory.epi_eqToHom_comp_comp_eqToHom _ _ _ _ _ _
     (congrArg (modulePullback B S hS g).obj
       (kernelIdealSheafZPow_one_toSheafOfModules_eq B S hS X' Z'))
     (idealSheafMap B S hS (preimageSubspace B S hS g Z') Z' g
@@ -286,7 +288,7 @@ theorem isIso_conormalMapOfImmersions_preimageSubspace {X X' : AlgebraicSpaces B
       (subspaceInclusion B S hS X' Z') (preimageProjection B S hS g Z') g
       (conormalEtaleRestrictionSquare B S hS g Z')).app
     (kernelIdealSheafZPow B S hS (subspaceInclusion B S hS X' Z') 1).toSheafOfModules)
-  have hideal := @isIso_eqToHom_comp_comp_eqToHom _ _ _ _ _ _
+  have hideal := @CategoryTheory.isIso_eqToHom_comp_comp_eqToHom _ _ _ _ _ _
     (congrArg (modulePullback B S hS g).obj
       (kernelIdealSheafZPow_one_toSheafOfModules_eq B S hS X' Z'))
     (idealSheafMap B S hS (preimageSubspace B S hS g Z') Z' g
@@ -421,7 +423,7 @@ include hi' in
 theorem isAlgebraicSpace_preimage_immersionAmbientSubfunctor :
     IsAlgebraicSpace B S hS ((immersionAmbientSubfunctor B S hS i').preimage g.hom).toFunctor :=
   isAlgebraicSpace_of_iso B S hS
-    (Subfunctor.isPullback_preimage g.hom (immersionAmbientSubfunctor B S hS i')).isoPullback.symm
+    (CategoryTheory.Subfunctor.isPullback_preimage g.hom (immersionAmbientSubfunctor B S hS i')).isoPullback.symm
     (isAlgebraicSpace_pullback B S hS _ g.hom
       (isOpenSubspace_immersionAmbientSubfunctor B S hS i' hi').1 X.property X'.property)
 
@@ -633,3 +635,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

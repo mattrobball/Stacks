@@ -68,9 +68,10 @@ not exposed, and reports an application type mismatch between two readings of on
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ w
 
@@ -351,3 +352,4 @@ end Leg
 end CategoryTheory
 
 end
+end Stacks

@@ -78,12 +78,14 @@ in one universe.  The derived category's own hom universe stays free, as `HasDer
 * [Stacks Project, Tag 09J8](https://stacks.math.columbia.edu/tag/09J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe d
 
@@ -172,12 +174,12 @@ private theorem exists_strictlyPerfect_restrictedModel
     ⟨((SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         u).mapDerivedCategoryFactors.app P).symm ≪≫
       (SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-        u).mapDerivedCategory.mapIso (_root_.CochainComplex.derivedIsoOfQuasiIso α hα) ≪≫
+        u).mapDerivedCategory.mapIso (Stacks.CochainComplex.derivedIsoOfQuasiIso α hα) ≪≫
       restrictComplexOverMapIso X E u ≪≫
       ((SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         V).mapDerivedCategoryFactors.app E).symm ≪≫
       (SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
-        V).mapDerivedCategory.mapIso (_root_.CochainComplex.derivedIsoOfQuasiIso p hpq).symm ≪≫
+        V).mapDerivedCategory.mapIso (Stacks.CochainComplex.derivedIsoOfQuasiIso p hpq).symm ≪≫
       (SheafOfModules.overFunctor.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         V).mapDerivedCategoryFactors.app A⟩⟩
 
@@ -292,9 +294,9 @@ theorem isPerfect_derivedTensorProduct
       (T.tensor.obj K).obj L :=
     (T.comparison A B hA hB).symm ≪≫
       (T.tensor.mapIso
-          (_root_.CochainComplex.derivedIsoOfQuasiIso p hpq ≪≫ eK)).app
+          (Stacks.CochainComplex.derivedIsoOfQuasiIso p hpq ≪≫ eK)).app
         (DerivedCategory.Q.obj B) ≪≫
-      (T.tensor.obj K).mapIso (_root_.CochainComplex.derivedIsoOfQuasiIso q hqq ≪≫ eL)
+      (T.tensor.obj K).mapIso (Stacks.CochainComplex.derivedIsoOfQuasiIso q hqq ≪≫ eL)
   refine isPerfect_of_forall_coveringFamily_strictlyPerfect X _ fun U => ?_
   obtain ⟨S₁, hS₁, hd₁⟩ := hE U
   obtain ⟨S₂, hS₂, hd₂⟩ := hF U
@@ -319,3 +321,4 @@ theorem isPerfect_canonicalDerivedTensorProduct
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

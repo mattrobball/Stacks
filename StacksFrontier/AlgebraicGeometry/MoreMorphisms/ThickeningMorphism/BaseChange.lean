@@ -53,17 +53,19 @@ and takes the square as it stands.
 * [Stacks Project, Tag 0BPJ](https://stacks.math.columbia.edu/tag/0BPJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CartesianLocallyFiniteTypeMorphismOfThickenings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (T : CartesianLocallyFiniteTypeMorphismOfThickenings B S hS)
 
 /-- The smaller source of a cartesian morphism of thickenings, as an algebraic space over
@@ -111,3 +113,4 @@ end CartesianLocallyFiniteTypeMorphismOfThickenings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

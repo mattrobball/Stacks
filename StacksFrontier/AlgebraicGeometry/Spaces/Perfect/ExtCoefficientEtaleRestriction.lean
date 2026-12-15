@@ -32,24 +32,26 @@ support of `𝒢^•`.
   `AlgebraicGeometry.Space.edsRestrictCoefficientExtHom_comp_triangleOfSESδ`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor X.obj} {fV : V ⟶ X.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS X.property Uo fV)
@@ -204,7 +206,7 @@ def edsRestrictCoefficientExt (f : X ⟶ Y)
   AddEquiv.ofBijective _ (bijective_edsRestrictCoefficientExtHom hsq f G E N hN i)
 
 /-- The inverse of a bijection intertwining `h` and `g` intertwines `g` and `h`. -/
-theorem _root_.AddEquiv.symm_apply_eq_of_apply_eq {α β α' β' : Type*} [Add α] [Add β] [Add α']
+theorem _root_.Stacks.AddEquiv.symm_apply_eq_of_apply_eq {α β α' β' : Type*} [Add α] [Add β] [Add α']
     [Add β'] (φ : α ≃+ β) (φ' : α' ≃+ β') (h : α → α') (g : β → β')
     (hφ : ∀ x, φ' (h x) = g (φ x)) (y : β) : φ'.symm (g y) = h (φ.symm y) := by
   apply φ'.injective
@@ -440,3 +442,4 @@ theorem edsRestrictCoefficientExtHom_comp_triangleOfSESδ_mk (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

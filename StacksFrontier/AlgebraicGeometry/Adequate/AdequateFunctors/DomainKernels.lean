@@ -59,9 +59,10 @@ rather than carried along; that is what removes the `uliftKernelIso` step of the
 * [Stacks Project, Tag 06Z3](https://stacks.math.columbia.edu/tag/06Z3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe w v u u₁ v₁
 
@@ -201,8 +202,8 @@ include hκ hsl in
 an uncountable strong prelimit, by
 `AdequateFunctor.exists_lift_from_finite_free_kernel_site`. -/
 public theorem finiteFreeKernelLifting_site (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ) :
-    FiniteFreeKernelLifting.{w, u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) := by
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ) :
+    FiniteFreeKernelLifting.{w, u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) := by
   intro M n m L i d φ hmono hd hexact
   have := hmono
   exact exists_lift_from_finite_free_kernel_site.{max u w} hκ hsl A
@@ -215,14 +216,14 @@ module-valued functors on the algebras whose spectra have size below the cutoff 
 The two inputs of `AdequateFunctor.isAdequate_kernel_on` are the base ring as an object of the
 site, `AdequateFunctor.BaseAlgebraObject.siteOfSpecMem`, and the lifting property above. -/
 public theorem isAdequate_kernel_site (A : Type u) [CommRing A]
-    (hA : (Spec (CommRingCat.of A)).size < κ)
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
     {F G : ModuleValuedFunctorOn.{max u w, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))}
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))}
     (φ : F ⟶ G)
-    (hF : IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) F)
-    (hG : IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) G) :
-    IsAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) (kernel φ) :=
-  isAdequate_kernel_on.{w, u} (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA)
+    (hF : IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) F)
+    (hG : IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) G) :
+    IsAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) (kernel φ) :=
+  isAdequate_kernel_on.{w, u} (BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow κ) hA)
     (finiteFreeKernelLifting_site.{w} hκ hsl A hA) φ hF hG
 
 end Site
@@ -230,3 +231,4 @@ end Site
 end AdequateFunctor
 
 end
+end Stacks

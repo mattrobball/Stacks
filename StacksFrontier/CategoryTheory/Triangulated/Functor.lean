@@ -133,7 +133,7 @@ category `𝒟` on a functor `G : 𝒜 ⥤ 𝒟`: a rule assigning to every shor
 `(G(A), G(B), G(C), G(a), G(b), δ)` — the image of the short exact sequence under the
 `δ`-functor — is distinguished, and such that `δ` is natural in the short exact sequence. -/
 @[stacks 0150]
-public structure DeltaFunctorStructure (G : 𝒜 ⥤ 𝒟) where
+public structure _root_.Stacks.CategoryTheory.Functor.DeltaFunctorStructure (G : 𝒜 ⥤ 𝒟) where
   /-- The connecting morphism `δ = δ_{A → B → C} : G(C) ⟶ G(A)⟦1⟧` attached to a short exact
   sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of `𝒜`. -/
   δ {S : ShortComplex 𝒜} (hS : S.ShortExact) : G.obj S.X₃ ⟶ (G.obj S.X₁)⟦(1 : ℤ)⟧
@@ -161,11 +161,11 @@ of pre-triangulated categories, then `F ∘ G` is a `δ`-functor, with connectin
 `δ'_{A → B → C} = ξ_{G(A)} ∘ F(δ_{A → B → C})`, where `ξ : F(X⟦1⟧) ≅ F(X)⟦1⟧` is the
 commutation of `F` with the shift (`DeltaFunctorStructure.comp_δ`). -/
 @[stacks 0151 "(1)", simps]
-public noncomputable def DeltaFunctorStructure.comp (d : G.DeltaFunctorStructure 𝒜 𝒟)
+public noncomputable def _root_.Stacks.CategoryTheory.Functor.DeltaFunctorStructure.comp (d : (Stacks.CategoryTheory.Functor.DeltaFunctorStructure (G := G) 𝒜 𝒟))
     {𝒟' : Type u₃} [Category.{v₃} 𝒟'] [HasZeroObject 𝒟'] [HasShift 𝒟' ℤ] [Preadditive 𝒟']
     [∀ n : ℤ, (shiftFunctor 𝒟' n).Additive] [Pretriangulated 𝒟']
     (F : 𝒟 ⥤ 𝒟') [F.CommShift ℤ] [F.IsTriangulated] :
-    (G ⋙ F).DeltaFunctorStructure 𝒜 𝒟' where
+    (Stacks.CategoryTheory.Functor.DeltaFunctorStructure (G := (G ⋙ F)) 𝒜 𝒟') where
   δ hS := F.map (d.δ hS) ≫ (F.commShiftIso (1 : ℤ)).hom.app (G.obj _)
   distinguished hS := F.map_distinguished _ (d.distinguished hS)
   δ_naturality h₁ h₂ φ := by
@@ -177,10 +177,10 @@ public noncomputable def DeltaFunctorStructure.comp (d : G.DeltaFunctorStructure
 of abelian categories, then `G ∘ H` is a `δ`-functor, with connecting morphisms
 `δ''_{A → B → C} = δ_{H(A) → H(B) → H(C)}` (`DeltaFunctorStructure.precomp_δ`). -/
 @[stacks 0151 "(2)", simps]
-public noncomputable def DeltaFunctorStructure.precomp (d : G.DeltaFunctorStructure 𝒜 𝒟)
+public noncomputable def _root_.Stacks.CategoryTheory.Functor.DeltaFunctorStructure.precomp (d : (Stacks.CategoryTheory.Functor.DeltaFunctorStructure (G := G) 𝒜 𝒟))
     {𝒜' : Type u₄} [Category.{v₄} 𝒜'] [Abelian 𝒜'] (H : 𝒜' ⥤ 𝒜)
     [H.PreservesZeroMorphisms] [PreservesFiniteLimits H] [PreservesFiniteColimits H] :
-    (H ⋙ G).DeltaFunctorStructure 𝒜' 𝒟 where
+    (Stacks.CategoryTheory.Functor.DeltaFunctorStructure (G := (H ⋙ G)) 𝒜' 𝒟) where
   δ hS := d.δ (hS.map_of_exact H)
   distinguished hS := d.distinguished (hS.map_of_exact H)
   δ_naturality h₁ h₂ φ := by
@@ -206,7 +206,7 @@ Despite its name, this is not the pre-triangulated subcategory of [Stacks, Tag 0
 faithful exact functor need not be the inclusion of a subcategory (the direct sum functor
 `D × D ⥤ D` is faithful and exact). Tag 05QM is
 `CategoryTheory.Pretriangulated.PretriangulatedSubcategory`. -/
-public class IsPretriangulatedSubcategory (ι : C ⥤ D) [ι.CommShift ℤ] : Prop
+public class _root_.Stacks.CategoryTheory.Functor.IsPretriangulatedSubcategory (ι : C ⥤ D) [ι.CommShift ℤ] : Prop
     extends ι.Faithful, ι.IsTriangulated
 
 end PretriangulatedSubcategory
@@ -315,7 +315,7 @@ DESIGN OF THIS FORMALIZATION (addressing prior feedback).
 
 namespace Stacks.Triangulated.SubcategoryWithTriangles
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe v u
 

@@ -54,15 +54,17 @@ invertible as soon as its reading on `T` is an invertible module of the scheme.
 * [Stacks Project, Tag 0CZT](https://stacks.math.columbia.edu/tag/0CZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Along an étale morphism -/
 
@@ -106,7 +108,7 @@ isomorphisms between quasi-coherent modules on the small étale site of the sche
 equivalent to that of the algebraic space it represents. -/
 theorem nonempty_iso_unit_of_idChartRestriction_iso_unit (T : BigFppfOver B S hS)
     {hY : IsAlgebraicSpace B S hS (yoneda.obj T)} (N : Modules.{u, u} B S hS (yoneda.obj T) hY)
-    (hN : N.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (e : idChartRestriction B S hS T N ≅
       SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf) :
     Nonempty (N ≅ SheafOfModules.unit
@@ -116,12 +118,12 @@ theorem nonempty_iso_unit_of_idChartRestriction_iso_unit (T : BigFppfOver B S hS
   let Nu : Modules.{u, u} B S hS (yoneda.obj T) hY :=
     SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS (yoneda.obj T) hY).O)
-  have hqcNu : Nu.IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
-  have hqcInv : ∀ (M : Modules.{u, u} B S hS (yoneda.obj T) hY), M.IsQuasicoherentOnSite →
-      (G.inverse.obj M).IsQuasicoherentOnSite := fun M hM =>
+  have hqcNu : (SheafOfModules.IsQuasicoherentOnSite Nu) := Root.SheafOfModules.isQuasicoherentOnSite_unit _
+  have hqcInv : ∀ (M : Modules.{u, u} B S hS (yoneda.obj T) hY), (SheafOfModules.IsQuasicoherentOnSite M) →
+      (SheafOfModules.IsQuasicoherentOnSite (G.inverse.obj M)) := fun M hM =>
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS T _).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (G.counitIso.app M).symm hM)
-  obtain ⟨e'⟩ := _root_.AlgebraicGeometry.SmallEtale.nonempty_iso_of_iso_restrictModule
+  obtain ⟨e'⟩ := AlgebraicGeometry.SmallEtale.nonempty_iso_of_iso_restrictModule
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T) T.left.property
     (G.inverse.obj N) (G.inverse.obj Nu) (hqcInv N hN) (hqcInv Nu hqcNu)
     (e ≪≫ (idChartRestrictionUnitIso B S hS T hY).symm)
@@ -138,7 +140,7 @@ chart is that restriction (`AlgebraicGeometry.Space.schemeReadingChartIso`), so 
 is trivial by `AlgebraicGeometry.Space.nonempty_iso_unit_of_idChartRestriction_iso_unit`. -/
 theorem chartSchemeToPoints_mem_etaleRankOneFreeLocus_of_over_iso_unit
     (X : AlgebraicSpaces B S hS) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) (W : (chartScheme A).Opens)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (A : SmallEtale B S hS X.obj) (W : (chartScheme A).Opens)
     (e : (restrictToChart B S hS X.property F A).over W ≅
       SheafOfModules.unit ((chartScheme A).ringCatSheaf.over W))
     (w : chartScheme A) (hw : w ∈ W) :
@@ -148,7 +150,7 @@ theorem chartSchemeToPoints_mem_etaleRankOneFreeLocus_of_over_iso_unit
   have e₂ : restrictToChartScheme B S hS X.obj X.property F C ≅
       SheafOfModules.unit (chartScheme C).ringCatSheaf :=
     eqToIso (restrictToChart_eq_restrictToChartScheme B S hS X.property F C).symm ≪≫ e₁.symm ≪≫
-      (Scheme.Modules.overEquiv W).functor.mapIso e ≪≫
+      (AlgebraicGeometry.Scheme.Modules.overEquiv W).functor.mapIso e ≪≫
       Opens.sheafOfModulesEquivOverUnit W (chartScheme A).ringCatSheaf
   obtain ⟨e₃⟩ := nonempty_iso_unit_of_idChartRestriction_iso_unit B S hS
     (chartFppfObject B S hS X C) ((modulePullback B S hS (chartToSpace B S hS X C)).obj F)
@@ -170,7 +172,7 @@ applies there.  The restriction is given up to an isomorphism `e : F|_A ≅ L` w
 invertible. -/
 theorem chartSchemeToPoints_mem_etaleRankOneFreeLocus_of_iso
     (X : AlgebraicSpaces B S hS) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) (L : (chartScheme A).Modules)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (A : SmallEtale B S hS X.obj) (L : (chartScheme A).Modules)
     [hL : Stacks.Ample.IsInvertibleModule (chartScheme A) L]
     (e : restrictToChart B S hS X.property F A ≅ L) (w : chartScheme A) :
     chartSchemeToPoints B S hS X.obj A w ∈ etaleRankOneFreeLocus B S hS F := by
@@ -187,7 +189,7 @@ is invertible by Stacks 0B8Q.  The reading is given up to an isomorphism `e` wit
 module `L` of the scheme. -/
 theorem isInvertibleModule_of_idChartRestriction_iso (T : BigFppfOver B S hS)
     {hY : IsAlgebraicSpace B S hS (yoneda.obj T)} (N : Modules.{u, u} B S hS (yoneda.obj T) hY)
-    (hN : N.IsQuasicoherentOnSite) (L : ((BigFppfOver.toScheme B S hS).obj T).Modules)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (L : ((BigFppfOver.toScheme B S hS).obj T).Modules)
     [hL : Stacks.Ample.IsInvertibleModule _ L] (e : idChartRestriction B S hS T N ≅ L) :
     IsInvertibleModule ⟨yoneda.obj T, hY⟩ N := by
   refine (isInvertibleModule_iff_isFiniteLocallyFreeOfRank_one (Z := ⟨yoneda.obj T, hY⟩) N).2
@@ -206,3 +208,4 @@ theorem isInvertibleModule_of_idChartRestriction_iso (T : BigFppfOver B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

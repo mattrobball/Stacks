@@ -77,7 +77,7 @@ declaration gets one heartbeat budget however many junctions it contains.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.Thickenings
 
@@ -88,9 +88,9 @@ namespace RingedSpaceModuleAdjunction
 /-! ### Two morphisms out of a pullback -/
 
 /-- **Two morphisms out of a pullback agree as soon as their transposes do.** -/
-theorem hom_ext_of_unit {Zr Wr : RingedSpace.{u, u}} (f : Zr ⟶ Wr)
-    {Ms : SheafOfModules.{u} (structureSheafRing Wr)}
-    {N : SheafOfModules.{u} (structureSheafRing Zr)}
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.hom_ext_of_unit {Zr Wr : RingedSpace.{u, u}} (f : Zr ⟶ Wr)
+    {Ms : SheafOfModules.{u} (Stacks.structureSheafRing Wr)}
+    {N : SheafOfModules.{u} (Stacks.structureSheafRing Zr)}
     {α β : (modulePullback f).obj Ms ⟶ N}
     (h : (modulePullbackPushforwardAdjunction f).unit.app Ms ≫ (modulePushforward f).map α =
       (modulePullbackPushforwardAdjunction f).unit.app Ms ≫ (modulePushforward f).map β) :
@@ -102,8 +102,8 @@ theorem hom_ext_of_unit {Zr Wr : RingedSpace.{u, u}} (f : Zr ⟶ Wr)
 /-- **Pullback along a morphism is transported along an equality of morphisms.** The pullback
 composition isomorphism of `f` and `g` is carried to that of an equal `f'` by the two transports
 of `CategoryTheory.eqToHom`. -/
-theorem modulePullbackComp_congr_left {Zr Wr Vr : RingedSpace.{u, u}} {f f' : Zr ⟶ Wr}
-    (hf : f = f') (g : Wr ⟶ Vr) (M : SheafOfModules.{u} (structureSheafRing Vr)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_congr_left {Zr Wr Vr : RingedSpace.{u, u}} {f f' : Zr ⟶ Wr}
+    (hf : f = f') (g : Wr ⟶ Vr) (M : SheafOfModules.{u} (Stacks.structureSheafRing Vr)) :
     (modulePullbackComp f' g).hom.app M ≫
         eqToHom (congrArg (fun z => (modulePullback z).obj ((modulePullback g).obj M)) hf.symm) =
       eqToHom (congrArg (fun z => (modulePullback (z ≫ g)).obj M) hf.symm) ≫
@@ -112,8 +112,8 @@ theorem modulePullbackComp_congr_left {Zr Wr Vr : RingedSpace.{u, u}} {f f' : Zr
   rw [eqToHom_refl, eqToHom_refl, Category.comp_id, Category.id_comp]
 
 /-- **A pullback of a morphism of modules is transported along an equality of morphisms.** -/
-theorem modulePullback_map_congr {Zr Wr : RingedSpace.{u, u}} {f f' : Zr ⟶ Wr} (hf : f = f')
-    {M N : SheafOfModules.{u} (structureSheafRing Wr)} (φ : M ⟶ N) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullback_map_congr {Zr Wr : RingedSpace.{u, u}} {f f' : Zr ⟶ Wr} (hf : f = f')
+    {M N : SheafOfModules.{u} (Stacks.structureSheafRing Wr)} (φ : M ⟶ N) :
     (modulePullback f').map φ ≫
         eqToHom (congrArg (fun z => (modulePullback z).obj N) hf.symm) =
       eqToHom (congrArg (fun z => (modulePullback z).obj M) hf.symm) ≫
@@ -126,11 +126,11 @@ theorem modulePullback_map_congr {Zr Wr : RingedSpace.{u, u}} {f f' : Zr ⟶ Wr}
 section Assoc
 
 variable {A B C D : RingedSpace.{u, u}} (p : A ⟶ B) (q : B ⟶ C) (r : C ⟶ D)
-  (M : SheafOfModules.{u} (structureSheafRing D))
+  (M : SheafOfModules.{u} (Stacks.structureSheafRing D))
 
 /-- Naturality of the unit of `p^* ⊣ p_*` at the pullback composition isomorphism of `q` and
 `r`. -/
-private theorem unit_naturality_modulePullbackComp :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.unit_naturality_modulePullbackComp :
     ((modulePullbackComp q r).hom.app M) ≫ (modulePullbackPushforwardAdjunction p).unit.app
         ((modulePullback q).obj ((modulePullback r).obj M)) =
       ((modulePullbackPushforwardAdjunction p).unit.app ((modulePullback (q ≫ r)).obj M)) ≫
@@ -139,12 +139,12 @@ private theorem unit_naturality_modulePullbackComp :
   (modulePullbackPushforwardAdjunction p).unit.naturality _
 
 /-- A morphism followed by a functor applied to a composite splits into two successive steps. -/
-private theorem comp_map_comp_eq {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.comp_map_comp_eq {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
     {X : D} {Y Z W : C} (U : X ⟶ F.obj Y) (a : Y ⟶ Z) (b : Z ⟶ W) :
     U ≫ F.map (a ≫ b) = (U ≫ F.map a) ≫ F.map b := by
   rw [F.map_comp, Category.assoc]
 
-private theorem sL12 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL12 :
     (modulePullbackPushforwardAdjunction (p ≫ q ≫ r)).unit.app M ≫
         (modulePushforward (p ≫ q ≫ r)).map (((modulePullbackComp p (q ≫ r)).hom.app M) ≫
             (modulePullback p).map ((modulePullbackComp q r).hom.app M)) =
@@ -154,7 +154,7 @@ private theorem sL12 :
             r).hom.app M)) :=
   comp_map_comp_eq (modulePushforward (p ≫ q ≫ r)) _ _ _
 
-private theorem sL3 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL3 :
     ((modulePullbackPushforwardAdjunction (p ≫ q ≫ r)).unit.app M ≫ (modulePushforward (p ≫ q ≫
         r)).map ((modulePullbackComp p (q ≫ r)).hom.app M)) ≫
         (modulePushforward (p ≫ q ≫ r)).map ((modulePullback p).map ((modulePullbackComp q
@@ -165,7 +165,7 @@ private theorem sL3 :
             r).hom.app M)) :=
   eq_whisker (unit_modulePullbackComp p (q ≫ r) M).symm _
 
-private theorem sL4 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL4 :
     ((modulePullbackPushforwardAdjunction (q ≫ r)).unit.app M ≫ (modulePushforward (q ≫ r)).map
         ((modulePullbackPushforwardAdjunction p).unit.app ((modulePullback (q ≫ r)).obj M))) ≫
         (modulePushforward (p ≫ q ≫ r)).map ((modulePullback p).map ((modulePullbackComp q
@@ -176,7 +176,7 @@ private theorem sL4 :
             ((modulePullbackComp q r).hom.app M))) :=
   whisker_eq _ (modulePushforward_comp_map p (q ≫ r) _)
 
-private theorem sL56 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL56 :
     ((modulePullbackPushforwardAdjunction (q ≫ r)).unit.app M ≫ (modulePushforward (q ≫ r)).map
         ((modulePullbackPushforwardAdjunction p).unit.app ((modulePullback (q ≫ r)).obj M))) ≫
         (modulePushforward (q ≫ r)).map ((modulePushforward p).map ((modulePullback p).map
@@ -187,7 +187,7 @@ private theorem sL56 :
             ((modulePullbackComp q r).hom.app M))) :=
   (comp_map_comp_eq _ _ _ _).symm
 
-private theorem sL7 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL7 :
     (modulePullbackPushforwardAdjunction (q ≫ r)).unit.app M ≫
         (modulePushforward (q ≫ r)).map (((modulePullbackPushforwardAdjunction p).unit.app
             ((modulePullback (q ≫ r)).obj M)) ≫ (modulePushforward p).map ((modulePullback p).map
@@ -199,7 +199,7 @@ private theorem sL7 :
   whisker_eq _ (congrArg (modulePushforward (q ≫ r)).map
     (unit_naturality_modulePullbackComp p q r M).symm)
 
-private theorem sL89 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL89 :
     (modulePullbackPushforwardAdjunction (q ≫ r)).unit.app M ≫
         (modulePushforward (q ≫ r)).map (((modulePullbackComp q r).hom.app M) ≫
             (modulePullbackPushforwardAdjunction p).unit.app ((modulePullback q).obj
@@ -210,7 +210,7 @@ private theorem sL89 :
             ((modulePullback q).obj ((modulePullback r).obj M))) :=
   comp_map_comp_eq (modulePushforward (q ≫ r)) _ _ _
 
-private theorem sL10 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL10 :
     ((modulePullbackPushforwardAdjunction (q ≫ r)).unit.app M ≫ (modulePushforward (q ≫ r)).map
         ((modulePullbackComp q r).hom.app M)) ≫
         (modulePushforward (q ≫ r)).map ((modulePullbackPushforwardAdjunction p).unit.app
@@ -221,7 +221,7 @@ private theorem sL10 :
             ((modulePullback q).obj ((modulePullback r).obj M))) :=
   eq_whisker (unit_modulePullbackComp q r M).symm _
 
-private theorem sL11 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL11 :
     ((modulePullbackPushforwardAdjunction r).unit.app M ≫ (modulePushforward r).map
         ((modulePullbackPushforwardAdjunction q).unit.app ((modulePullback r).obj M))) ≫
         (modulePushforward (q ≫ r)).map ((modulePullbackPushforwardAdjunction p).unit.app
@@ -232,7 +232,7 @@ private theorem sL11 :
             p).unit.app ((modulePullback q).obj ((modulePullback r).obj M)))) :=
   whisker_eq _ (modulePushforward_comp_map q r _)
 
-private theorem sL1213 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sL1213 :
     ((modulePullbackPushforwardAdjunction r).unit.app M ≫ (modulePushforward r).map
         ((modulePullbackPushforwardAdjunction q).unit.app ((modulePullback r).obj M))) ≫
         (modulePushforward r).map ((modulePushforward q).map ((modulePullbackPushforwardAdjunction
@@ -244,7 +244,7 @@ private theorem sL1213 :
             ((modulePullback r).obj M)))) :=
   (comp_map_comp_eq _ _ _ _).symm
 
-private theorem sR12 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sR12 :
     (modulePullbackPushforwardAdjunction (p ≫ q ≫ r)).unit.app M ≫
         (modulePushforward (p ≫ q ≫ r)).map (((modulePullbackComp (p ≫ q) r).hom.app M) ≫
             (modulePullbackComp p q).hom.app ((modulePullback r).obj M)) =
@@ -254,7 +254,7 @@ private theorem sR12 :
             r).obj M)) :=
   comp_map_comp_eq (modulePushforward (p ≫ q ≫ r)) _ _ _
 
-private theorem sR3 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sR3 :
     ((modulePullbackPushforwardAdjunction (p ≫ q ≫ r)).unit.app M ≫ (modulePushforward (p ≫ q ≫
         r)).map ((modulePullbackComp (p ≫ q) r).hom.app M)) ≫
         (modulePushforward (p ≫ q ≫ r)).map ((modulePullbackComp p q).hom.app ((modulePullback
@@ -265,7 +265,7 @@ private theorem sR3 :
             r).obj M)) :=
   eq_whisker (unit_modulePullbackComp (p ≫ q) r M).symm _
 
-private theorem sR4 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sR4 :
     ((modulePullbackPushforwardAdjunction r).unit.app M ≫ (modulePushforward r).map
         ((modulePullbackPushforwardAdjunction (p ≫ q)).unit.app ((modulePullback r).obj M))) ≫
         (modulePushforward (p ≫ q ≫ r)).map ((modulePullbackComp p q).hom.app ((modulePullback
@@ -276,7 +276,7 @@ private theorem sR4 :
             q).hom.app ((modulePullback r).obj M))) :=
   whisker_eq _ (modulePushforward_comp_map (p ≫ q) r _)
 
-private theorem sR56 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sR56 :
     ((modulePullbackPushforwardAdjunction r).unit.app M ≫ (modulePushforward r).map
         ((modulePullbackPushforwardAdjunction (p ≫ q)).unit.app ((modulePullback r).obj M))) ≫
         (modulePushforward r).map ((modulePushforward (p ≫ q)).map ((modulePullbackComp p
@@ -287,7 +287,7 @@ private theorem sR56 :
             q).hom.app ((modulePullback r).obj M))) :=
   (comp_map_comp_eq _ _ _ _).symm
 
-private theorem sR7 :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.sR7 :
     (modulePullbackPushforwardAdjunction r).unit.app M ≫
         (modulePushforward r).map (((modulePullbackPushforwardAdjunction (p ≫ q)).unit.app
             ((modulePullback r).obj M)) ≫ (modulePushforward (p ≫ q)).map ((modulePullbackComp p
@@ -302,7 +302,7 @@ private theorem sR7 :
 
 /-- The transpose of the inner comparison of the two ways to compare `r^* q^* p^*` with `(p ≫ q ≫
     r)^*`, computed as a composite of three units. -/
-private theorem transpose_modulePullbackComp_assoc_left :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.transpose_modulePullbackComp_assoc_left :
     (modulePullbackPushforwardAdjunction (p ≫ q ≫ r)).unit.app M ≫
         (modulePushforward (p ≫ q ≫ r)).map (((modulePullbackComp p (q ≫ r)).hom.app M) ≫
             (modulePullback p).map ((modulePullbackComp q r).hom.app M)) =
@@ -316,7 +316,7 @@ private theorem transpose_modulePullbackComp_assoc_left :
       M)))))))))
 
 /-- The transpose of the outer comparison, computed as the same composite of three units. -/
-private theorem transpose_modulePullbackComp_assoc_right :
+private theorem _root_.Stacks.RingedSpaceModuleAdjunction.transpose_modulePullbackComp_assoc_right :
     (modulePullbackPushforwardAdjunction (p ≫ q ≫ r)).unit.app M ≫
         (modulePushforward (p ≫ q ≫ r)).map (((modulePullbackComp (p ≫ q) r).hom.app M) ≫
             (modulePullbackComp p q).hom.app ((modulePullback r).obj M)) =
@@ -344,7 +344,7 @@ assembled from them anywhere in this repository; the three coherences are used d
 
 It is proved by transposing along the adjunction, where the corresponding pushforward statement is
 `RingedSpaceModuleAdjunction.modulePushforward_comp_map`, an equality on the nose. -/
-theorem modulePullbackComp_assoc :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackComp_assoc :
     (modulePullbackComp p (q ≫ r)).hom.app M ≫
         (modulePullback p).map ((modulePullbackComp q r).hom.app M) =
       (modulePullbackComp (p ≫ q) r).hom.app M ≫
@@ -414,16 +414,16 @@ square, before the final identification.** The composite of
 restriction square. -/
 private theorem modulePullbackRestrictIso_comp_conormalSheafSelfRestrictIso_aux (i : Z ⟶ X)
     [IsImmersion i] (V : X.Opens) :
-    (modulePullbackRestrictIso Z.toSheafedSpace
+    (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
           ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app (immersionConormalSheaf i) ≫
         (conormalSheafSelfRestrictIso i V).hom =
       (modulePullback (i ⁻¹ᵁ V).ι.toLRSHom.toShHom).map (conormalSheafSelfIso i).inv ≫
         conormalSheafMap (toShHom_square (morphismRestrict_ι i V)) :=
-  (congrArg (fun z => (modulePullbackRestrictIso Z.toSheafedSpace
+  (congrArg (fun z => (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
         ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app (immersionConormalSheaf i) ≫ z)
       (conormalSheafSelfRestrictIso_hom i V)).trans
     (comp_reassoc _ _ _ _ _ _ _
-      ((modulePullbackRestrictIso Z.toSheafedSpace
+      ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
         ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.naturality
           (conormalSheafSelfIso i).inv).symm
       ((Category.assoc _ _ _).symm.trans
@@ -447,7 +447,7 @@ It is this identification that makes the composition law
 transports a map of conormal sheaves from an open of `X` to a smaller open. -/
 theorem modulePullbackRestrictIso_comp_conormalSheafSelfRestrictIso (i : Z ⟶ X) [IsImmersion i]
     (V : X.Opens) :
-    (modulePullbackRestrictIso Z.toSheafedSpace (i ⁻¹ᵁ V)).hom.app (immersionConormalSheaf i) ≫
+    (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace (i ⁻¹ᵁ V)).hom.app (immersionConormalSheaf i) ≫
         (conormalSheafSelfRestrictIso i V).hom ≫ (conormalSheafSelfIso (i ∣_ V)).hom =
       immersionConormalSheafMap (i ∣_ V) i (i ⁻¹ᵁ V).ι V.ι
         (toShHom_square (morphismRestrict_ι i V)) :=

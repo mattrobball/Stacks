@@ -74,7 +74,7 @@ def dualizingSheafOverFieldClopenIso (hdim : topologicalKrullDim X ≤ (1 : With
   subst hf'
   letI := isClosedImmersion_ι_of_inf_eq_bot hdisj hcov
   exact dualizingSheafOverFieldClosedImmersionIso f U.ι hdim ≪≫
-    Scheme.Modules.rightAdjointObjIsoRestrict hdisj hcov
+    AlgebraicGeometry.Scheme.Modules.rightAdjointObjIsoRestrict hdisj hcov
       (closedQuotient U.ι).modulePushforwardSheafHomExactSupportAdjunction _
 
 /-- **The dualizing sheaf of a proper scheme of dimension zero is zero.** By clause (5) of
@@ -83,8 +83,8 @@ theorem isZero_dualizingSheafOverField_of_topologicalKrullDim_le_zero
     (hdim : topologicalKrullDim X ≤ (0 : WithBot ℕ∞)) :
     IsZero (dualizingSheafOverField f) := by
   let := AlgebraicGeometry.modulesLinearOverField k f
-  have h1 : IsZero (cohomologyOverField k f (dualizingSheafOverField f) 1) :=
-    isZero_cohomologyOverField_of_topologicalKrullDim_le k f _ (d := 0) (by exact_mod_cast hdim)
+  have h1 : IsZero (AlgebraicGeometry.cohomologyOverField k f (dualizingSheafOverField f) 1) :=
+    AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k f _ (d := 0) (by exact_mod_cast hdim)
       (by omega)
   have := ModuleCat.subsingleton_of_isZero h1
   rw [IsZero.iff_id_eq_zero]

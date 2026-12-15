@@ -40,15 +40,17 @@ algebraic spaces (Stacks 0DTA) are recorded.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The representable presheaf of an object of the big fppf site, as an algebraic space
 (Stacks 025Z). -/
@@ -113,3 +115,4 @@ theorem exists_section_of_isPullback {W Z X Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

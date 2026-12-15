@@ -51,11 +51,12 @@ affine open with `f(U) ⊂ V`, and `y` a point of `Spec B`, with image `x` in `U
 * [Stacks Project, Tag 008H](https://stacks.math.columbia.edu/tag/008H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Hom.additive_sectionsOver
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry Opposite
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
@@ -86,6 +87,7 @@ theorem isLocalization_specStalkRingHom (R : CommRingCat.{u}) (y : PrimeSpectrum
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] Scheme.Modules.toPresheaf_additive
   Scheme.Modules.toPresheaf_stalkFunctor_additive
@@ -95,13 +97,13 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- The structural homomorphism `f⁻¹𝒪_Y ⟶ 𝒪_X` of sheaves of rings on the small Zariski site of
 `X`, whose cotangent complex is `L_{X/Y}`. -/
 abbrev cotangentBase :
-    zariskiInverseImageStructureSheaf f ⟶ X.zariskiRingedTopos.O :=
-  RingedToposHom.fSharpInverseImage f.zariskiRingedToposHom
+    zariskiInverseImageStructureSheaf f ⟶ (zariskiRingedTopos X).O :=
+  RingedToposHom.fSharpInverseImage (zariskiRingedToposHom f)
 
 /-- The adjunct of the identity of `f⁻¹𝒪_Y` under `zariskiInverseImageAdjunction f` is the unit
 `AlgebraicGeometry.Scheme.Hom.inverseImageUnit`. -/
 theorem zariskiInverseImageAdjunction_homEquiv_id :
-    (zariskiInverseImageAdjunction f).homEquiv Y.zariskiRingedTopos.O _ (𝟙 _) =
+    (zariskiInverseImageAdjunction f).homEquiv (zariskiRingedTopos Y).O _ (𝟙 _) =
       inverseImageUnit f := by
   refine (Adjunction.homEquiv_unit _ _ _ _).trans ?_
   refine (congrArg (fun t => (zariskiInverseImageAdjunction f).unit.app _ ≫ t)
@@ -119,7 +121,7 @@ theorem fromSpec_appIso_inv_res (W : (Spec Γ(X, U)).Opens) (b : Γ(X, U)) :
     (hU.fromSpec.appIso W).inv ((Spec Γ(X, U)).presheaf.map (homOfLE le_top : W ⟶ ⊤).op
         ((Scheme.ΓSpecIso Γ(X, U)).inv b)) =
       X.presheaf.map (homOfLE ((Scheme.Hom.image_mono _ le_top).trans
-        hU.fromSpec_image_top.le) : hU.fromSpec ''ᵁ W ⟶ U).op b := by
+        (AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU).le) : hU.fromSpec ''ᵁ W ⟶ U).op b := by
   have n := ConcreteCategory.congr_hom
     (hU.fromSpec.appIso_inv_naturality (homOfLE le_top : W ⟶ ⊤).op)
     ((Scheme.ΓSpecIso Γ(X, U)).inv b)
@@ -129,7 +131,7 @@ theorem fromSpec_appIso_inv_res (W : (Spec Γ(X, U)).Opens) (b : Γ(X, U)) :
   refine n.trans ?_
   change X.presheaf.map _ ((hU.fromSpec.appIso ⊤).inv ((Scheme.ΓSpecIso Γ(X, U)).inv b)) = _
   have t' : (hU.fromSpec.appIso ⊤).inv ((Scheme.ΓSpecIso Γ(X, U)).inv b) =
-      X.presheaf.map (eqToHom hU.fromSpec_image_top).op b := t.symm
+      X.presheaf.map (eqToHom (AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU)).op b := t.symm
   rw [t', ← ConcreteCategory.comp_apply, ← X.presheaf.map_comp]
   exact congrArg (fun i => X.presheaf.map i b) (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
 
@@ -155,7 +157,7 @@ abbrev nbhdU : (OpenNhds (hU.fromSpec y))ᵒᵈ := OrderDual.toDual ⟨U, fromSp
 of the canonical ring map `𝒪_Y(V) ⟶ (f⁻¹𝒪_Y)(U)` followed by the germ square at `x`. -/
 abbrev stalkSquare :=
   (affineAlgebraSquare f e).comp
-    (Sheaf.germSquare (cotangentBase f) (hU.fromSpec y) (nbhdU hU y))
+    (CategoryTheory.Sheaf.germSquare (cotangentBase f) (hU.fromSpec y) (nbhdU hU y))
 
 /-- On sections over `V`, the canonical ring map to the stalk `(f⁻¹𝒪_Y)_x` is the germ at `f x`
 followed by the identification `𝒪_{Y,f x} ≅ (f⁻¹𝒪_Y)_x`. -/
@@ -166,7 +168,7 @@ theorem stalkSquare_base :
           (fromSpec_mem_preimage f hU e y)).hom := by
   have h := germ_zariskiInverseImageStalkIso_inv f Y.sheaf (hU.fromSpec y) V
     (fromSpec_mem_preimage f hU e y)
-  have hu := congrArg (fun k : Y.zariskiRingedTopos.O ⟶ _ => k.hom.app (op V))
+  have hu := congrArg (fun k : (zariskiRingedTopos Y).O ⟶ _ => k.hom.app (op V))
     (zariskiInverseImageAdjunction_homEquiv_id f)
   ext a
   have h' := ConcreteCategory.congr_hom h a
@@ -179,7 +181,7 @@ theorem stalkSquare_base :
 /-- **Schemes, Lemma 01HV.** The stalk `𝒪_{X,x}` at the image `x ∈ U` of `y ∈ Spec 𝒪_X(U)` is
 the localization of `𝒪_X(U)` at `y`, along the germ map of the square. -/
 theorem isLocalization_stalkSquare_map :
-    @IsLocalization.AtPrime Γ(X, U) _ (Sheaf.stalkRing (hU.fromSpec y) X.zariskiRingedTopos.O) _
+    @IsLocalization.AtPrime Γ(X, U) _ (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiRingedTopos X).O) _
       (stalkSquare f hU e y).map.toAlgebra y.asIdeal _ :=
   hU.isLocalization_stalk' y (fromSpec_mem hU y)
 
@@ -189,7 +191,7 @@ localization of `𝒪_Y(V)` because `V` is affine. -/
 theorem isLocalization_stalkSquare_base :
     @IsLocalization Γ(Y, V) _
       (hV.primeIdealOf ⟨f (hU.fromSpec y), fromSpec_mem_preimage f hU e y⟩).asIdeal.primeCompl
-      (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f)) _
+      (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f)) _
       (stalkSquare f hU e y).base.toAlgebra := by
   rw [stalkSquare_base]
   let alg := TopCat.Presheaf.algebra_section_stalk Y.presheaf
@@ -197,12 +199,12 @@ theorem isLocalization_stalkSquare_base :
   have h := hV.isLocalization_stalk ⟨f (hU.fromSpec y), fromSpec_mem_preimage f hU e y⟩
   let iso := zariskiInverseImageStalkIso f Y.sheaf (hU.fromSpec y)
   let eq : Y.presheaf.stalk (f (hU.fromSpec y)) ≃+*
-      Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f) :=
+      CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f) :=
     iso.symm.commRingCatIsoToRingEquiv
   have key := (@IsLocalization.isLocalization_iff_of_ringEquiv Γ(Y, V) _
     (hV.primeIdealOf ⟨f (hU.fromSpec y), fromSpec_mem_preimage f hU e y⟩).asIdeal.primeCompl
     (Y.presheaf.stalk (f (hU.fromSpec y))) _ alg
-    (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f)) _ eq).1 h
+    (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f)) _ eq).1 h
   have hring : eq.toRingHom.comp (@algebraMap Γ(Y, V) (Y.presheaf.stalk (f (hU.fromSpec y))) _ _
       alg) = iso.inv.hom.comp
         (TopCat.Presheaf.germ (X := Y.toTopCat) Y.sheaf.obj V (f (hU.fromSpec y))
@@ -214,11 +216,11 @@ theorem isLocalization_stalkSquare_base :
 unique isomorphism of `B`-algebras between two localizations of `B` at `y`. -/
 def stalkRingEquiv :
     letI := Stacks.RingedSpace.structureStalkCommRing (Spec Γ(X, U)).toRingedSpace y
-    Sheaf.stalkRing (hU.fromSpec y) X.zariskiRingedTopos.O ≃+*
+    CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiRingedTopos X).O ≃+*
       ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
         (structureSheafRing (Spec Γ(X, U)).toRingedSpace).obj y) :=
   let := Stacks.RingedSpace.structureStalkCommRing (Spec Γ(X, U)).toRingedSpace y
-  let : Algebra Γ(X, U) (Sheaf.stalkRing (hU.fromSpec y) X.zariskiRingedTopos.O) :=
+  let : Algebra Γ(X, U) (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiRingedTopos X).O) :=
     (stalkSquare f hU e y).map.toAlgebra
   let : Algebra Γ(X, U) (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
       (structureSheafRing (Spec Γ(X, U)).toRingedSpace).obj y)) :=
@@ -226,7 +228,7 @@ def stalkRingEquiv :
   have := isLocalization_stalkSquare_map f hU e y
   have := isLocalization_specStalkRingHom Γ(X, U) y
   (IsLocalization.algEquiv y.asIdeal.primeCompl
-    (Sheaf.stalkRing (hU.fromSpec y) X.zariskiRingedTopos.O)
+    (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiRingedTopos X).O)
     (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
       (structureSheafRing (Spec Γ(X, U)).toRingedSpace).obj y))).toRingEquiv
 
@@ -236,7 +238,7 @@ theorem stalkRingEquiv_map (b : Γ(X, U)) :
     stalkRingEquiv f hU e y ((stalkSquare f hU e y).map b) =
       Stacks.TildeStalk.specStalkRingHom Γ(X, U) y b := by
   let := Stacks.RingedSpace.structureStalkCommRing (Spec Γ(X, U)).toRingedSpace y
-  let : Algebra Γ(X, U) (Sheaf.stalkRing (hU.fromSpec y) X.zariskiRingedTopos.O) :=
+  let : Algebra Γ(X, U) (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiRingedTopos X).O) :=
     (stalkSquare f hU e y).map.toAlgebra
   let : Algebra Γ(X, U) (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
       (structureSheafRing (Spec Γ(X, U)).toRingedSpace).obj y)) :=
@@ -247,22 +249,22 @@ theorem stalkRingEquiv_map (b : Γ(X, U)) :
 /-- The `RingCat`-valued stalk `𝒪_{Spec B, y}`, as an algebra over `(f⁻¹𝒪_Y)_x` through
 `𝒪_{X,x}`. -/
 abbrev specStalkAlgebra :
-    CommAlgCat.{u} (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f)) :=
+    CommAlgCat.{u} (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f)) :=
   let := Stacks.RingedSpace.structureStalkCommRing (Spec Γ(X, U)).toRingedSpace y
-  let : Algebra (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+  let : Algebra (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
       (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
         (structureSheafRing (Spec Γ(X, U)).toRingedSpace).obj y)) :=
     ((stalkRingEquiv f hU e y).toRingHom.comp
-      (Sheaf.stalkMap (cotangentBase f) (hU.fromSpec y)).hom).toAlgebra
+      (CategoryTheory.Sheaf.stalkMap (cotangentBase f) (hU.fromSpec y)).hom).toAlgebra
   CommAlgCat.of _ (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
     (structureSheafRing (Spec Γ(X, U)).toRingedSpace).obj y))
 
 /-- The square transporting `𝒪_{X,x}` to `𝒪_{Spec B, y}` over `(f⁻¹𝒪_Y)_x`. -/
 def stalkTransportSquare :
     CommAlgCat.AlgebraSquare.{u, u, u}
-      (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
-      (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
-      (Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y)) (specStalkAlgebra f hU e y) where
+      (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+      (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+      (CategoryTheory.Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y)) (specStalkAlgebra f hU e y) where
   base := RingHom.id _
   map := (stalkRingEquiv f hU e y).toRingHom
   map_algebraMap _ := rfl
@@ -270,9 +272,9 @@ def stalkTransportSquare :
 /-- The inverse square, transporting `𝒪_{Spec B, y}` back to `𝒪_{X,x}`. -/
 def stalkTransportSquareInv :
     CommAlgCat.AlgebraSquare.{u, u, u}
-      (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
-      (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
-      (specStalkAlgebra f hU e y) (Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y)) where
+      (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+      (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+      (specStalkAlgebra f hU e y) (CategoryTheory.Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y)) where
   base := RingHom.id _
   map := (stalkRingEquiv f hU e y).symm.toRingHom
   map_algebraMap _ := (stalkRingEquiv f hU e y).symm_apply_apply _
@@ -280,7 +282,7 @@ def stalkTransportSquareInv :
 /-- The square `(𝒪_Y(V) → (f⁻¹𝒪_Y)_x, 𝒪_X(U) → 𝒪_{Spec B, y})` of the stalkwise step. -/
 def specStalkSquare :
     CommAlgCat.AlgebraSquare.{u, u, u} Γ(Y, V)
-      (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+      (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
       (affineAlgebra f e) (specStalkAlgebra f hU e y) where
   base := (stalkSquare f hU e y).base
   map := Stacks.TildeStalk.specStalkRingHom Γ(X, U) y
@@ -312,12 +314,12 @@ def restrictedStalkIso :
         TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (specPoint y)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (restrictedCotangentComplex f hU) ≅
       CommAlgCat.cotangentComplexAb.{u, u}
-        (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+        (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
         (specStalkAlgebra f hU e y) :=
   (NatIso.mapHomologicalComplex (Scheme.Modules.restrictStalkNatIso hU.fromSpec
       (specPoint y))
-      (ComplexShape.up ℤ)).app f.cotangentComplex ≪≫
-    Sheaf.cotangentComplexStalkAbIso (cotangentBase f) (hU.fromSpec y) ≪≫
+      (ComplexShape.up ℤ)).app (cotangentComplex f) ≪≫
+    CategoryTheory.Sheaf.cotangentComplexStalkAbIso (cotangentBase f) (hU.fromSpec y) ≪≫
     stalkTransportIso f hU e y
 
 /-- **The germ at `y` of the canonical map on global sections.** The identification of the stalk
@@ -331,7 +333,7 @@ theorem restrictedStalkIso_hom_germ (k : ℤ)
           ((restrictedCotangentComplex f hU).X k).presheaf ⊤ (specPoint y) trivial
           ((gammaCotangentComparison f hU e).f k m)) =
       (CommAlgCat.cotangentComplexAbMap (specStalkSquare f hU e y)).f k m := by
-  let L : X.Modules := f.cotangentComplex.X k
+  let L : X.Modules := (cotangentComplex f).X k
   let c : L.presheaf.obj (op U) := (cotangentSectionsComparison f e).f k m
   have ha : (Scheme.Modules.restrictStalkNatIso hU.fromSpec (specPoint y)).hom.app L
       (TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
@@ -342,16 +344,16 @@ theorem restrictedStalkIso_hom_germ (k : ℤ)
     have h₁ := ConcreteCategory.congr_hom (Scheme.Modules.germ_restrictStalkNatIso_hom_app
       hU.fromSpec (specPoint y) L (U := ⊤) trivial) ((gammaCotangentComparison f hU e).f k m)
     exact h₁.trans (TopCat.Presheaf.germ_res_apply L.presheaf
-      (eqToHom (hU.fromSpec_image_top)) (hU.fromSpec y) _ c)
-  have hd := Sheaf.cotangentComplexStalkAbIso_hom_germ (cotangentBase f) (hU.fromSpec y) k U
+      (eqToHom ((AlgebraicGeometry.IsAffineOpen.fromSpec_image_top hU))) (hU.fromSpec y) _ c)
+  have hd := CategoryTheory.Sheaf.cotangentComplexStalkAbIso_hom_germ (cotangentBase f) (hU.fromSpec y) k U
     (fromSpec_mem hU y) ((CommAlgCat.squareCotangentComplexMap.{u, u, u}
       (affineAlgebraSquare f e)).f k m)
   have hsq₁ := CommAlgCat.squareCotangentComplexMap_comp_apply.{u} (affineAlgebraSquare f e)
-    (Sheaf.germSquare (cotangentBase f) (hU.fromSpec y) (nbhdU hU y)) k m
+    (CategoryTheory.Sheaf.germSquare (cotangentBase f) (hU.fromSpec y) (nbhdU hU y)) k m
   have hsq₂ := CommAlgCat.squareCotangentComplexMap_apply_of_eq_comp.{u}
     (stalkSquare f hU e y) (stalkTransportSquare f hU e y) (specStalkSquare_eq f hU e y) k m
   change (CommAlgCat.cotangentComplexAbMap (stalkTransportSquare f hU e y)).f k
-      ((Sheaf.cotangentComplexStalkAbIso (cotangentBase f) (hU.fromSpec y)).hom.f k
+      ((CategoryTheory.Sheaf.cotangentComplexStalkAbIso (cotangentBase f) (hU.fromSpec y)).hom.f k
         ((Scheme.Modules.restrictStalkNatIso hU.fromSpec (specPoint y)).hom.app L
           (TopCat.Presheaf.germ (C := AddCommGrpCat.{u})
             ((restrictedCotangentComplex f hU).X k).presheaf ⊤ (specPoint y) trivial
@@ -373,7 +375,7 @@ theorem restrictedStalkIso_hom_smul (k : ℤ) (b : Γ(X, U))
         (show ((CommAlgCat.cotangentComplex.{u, u} _ (specStalkAlgebra f hU e y)).X k : Type u)
           from (restrictedStalkIso f hU e y).hom.f k w)) := by
   let R : (Spec Γ(X, U)).Modules := (restrictedCotangentComplex f hU).X k
-  let L : X.Modules := f.cotangentComplex.X k
+  let L : X.Modules := (cotangentComplex f).X k
   let O := structureSheafRing (Spec Γ(X, U)).toRingedSpace
   obtain ⟨W, hyW, r, rfl⟩ := TopCat.Presheaf.exists_germ_eq (C := AddCommGrpCat.{u}) R.presheaf w
   let s₀ : (Spec Γ(X, U)).ringCatSheaf.obj.obj (op W) :=
@@ -401,23 +403,23 @@ theorem restrictedStalkIso_hom_smul (k : ℤ) (b : Γ(X, U))
       TopCat.Presheaf.germ (C := AddCommGrpCat.{u}) L.presheaf W' (hU.fromSpec y) hxW' z :=
     fun z => ConcreteCategory.congr_hom (Scheme.Modules.germ_restrictStalkNatIso_hom_app
       hU.fromSpec (specPoint y) L hyW) z
-  have hX := Sheaf.cotangentComplexStalkAbIso_hom_germ_smul (cotangentBase f) (hU.fromSpec y) k W'
+  have hX := CategoryTheory.Sheaf.cotangentComplexStalkAbIso_hom_germ_smul (cotangentBase f) (hU.fromSpec y) k W'
     hxW' c' r''
-  have hgerm : (Sheaf.germSquare (cotangentBase f) (hU.fromSpec y)
+  have hgerm : (CategoryTheory.Sheaf.germSquare (cotangentBase f) (hU.fromSpec y)
       (OrderDual.toDual ⟨W', hxW'⟩)).map c' = (stalkSquare f hU e y).map b := by
     change (TopCat.Presheaf.germ X.presheaf W' (hU.fromSpec y) hxW').hom
       ((hU.fromSpec.appIso W).inv ((Spec Γ(X, U)).presheaf.map (homOfLE le_top : W ⟶ ⊤).op
         ((Scheme.ΓSpecIso Γ(X, U)).inv b))) = _
     rw [fromSpec_appIso_inv_res]
     exact TopCat.Presheaf.germ_res_apply X.presheaf _ (hU.fromSpec y) hxW' b
-  let Tx := (Sheaf.cotangentComplexStalkAbIso (cotangentBase f) (hU.fromSpec y)).hom.f k
+  let Tx := (CategoryTheory.Sheaf.cotangentComplexStalkAbIso (cotangentBase f) (hU.fromSpec y)).hom.f k
   let Tt := (CommAlgCat.cotangentComplexAbMap (stalkTransportSquare f hU e y)).f k
   let M := ((CommAlgCat.cotangentComplex.{u, u} _ (specStalkAlgebra f hU e y)).X k : Type u)
   let P : ↑(specStalkAlgebra f hU e y) → M → M := fun t z => t • z
   let N := ((CommAlgCat.cotangentComplex.{u, u}
-    (Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
-    (Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y))).X k : Type u)
-  let Q : ↑(Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y)) → N → N := fun t z => t • z
+    (CategoryTheory.Sheaf.stalkRing (hU.fromSpec y) (zariskiInverseImageStructureSheaf f))
+    (CategoryTheory.Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y))).X k : Type u)
+  let Q : ↑(CategoryTheory.Sheaf.stalkAlgebra (cotangentBase f) (hU.fromSpec y)) → N → N := fun t z => t • z
   have hTdef : ∀ z, (restrictedStalkIso f hU e y).hom.f k z =
       Tt (Tx ((Scheme.Modules.restrictStalkNatIso hU.fromSpec (specPoint y)).hom.app L z)) :=
     fun _ => rfl
@@ -442,3 +444,4 @@ end AlgebraicGeometry.Scheme.Hom
 
 
 end
+end Stacks

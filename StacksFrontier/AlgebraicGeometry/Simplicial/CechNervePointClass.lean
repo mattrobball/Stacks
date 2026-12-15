@@ -58,9 +58,10 @@ coordinates of that pre-relation are the two face maps by construction.
 * [Stacks Project, Tag 024H](https://stacks.math.columbia.edu/tag/024H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Simplicial
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Simplicial
 
 universe u v
 
@@ -124,7 +125,7 @@ private lemma faceRelation_isPreEquivalenceRelation (Y : SimplicialObject Scheme
 
 private lemma facePoints_equivalence (Y : SimplicialObject Scheme.{v})
     (h : IsEquivalenceRelation (Y.δ (1 : Fin 2)) (Y.δ (0 : Fin 2))) :
-    Equivalence (Function.SourceTargetRel (Y.δ (0 : Fin 2)).base
+    _root_.Equivalence (Function.SourceTargetRel (Y.δ (0 : Fin 2)).base
       (Y.δ (1 : Fin 2)).base) := by
   simpa only [faceRelation_source, faceRelation_target] using
     AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel (faceRelation Y)
@@ -144,7 +145,7 @@ theorem mem_pointClass_self {X S : Scheme.{u}} (f : X ⟶ S)
     (hπ : NatTrans.Equifibered π) (y : Y _⦋0⦌) :
     y ∈ pointClass Y y :=
   (facePoints_equivalence Y
-    (SimplicialObject.isEquivalenceRelation_faceMaps_of_equifibered f π hπ)).refl y
+    (CategoryTheory.SimplicialObject.isEquivalenceRelation_faceMaps_of_equifibered f π hπ)).refl y
 
 /-- If two subsets of reachable points meet, they are the same subset. -/
 @[stacks 024G "intersecting classes are equal"]
@@ -154,7 +155,7 @@ theorem pointClass_eq_of_nonempty_inter {X S : Scheme.{u}} (f : X ⟶ S)
     (h : (pointClass Y y ∩ pointClass Y y').Nonempty) :
     pointClass Y y = pointClass Y y' := by
   have e := facePoints_equivalence Y
-    (SimplicialObject.isEquivalenceRelation_faceMaps_of_equifibered f π hπ)
+    (CategoryTheory.SimplicialObject.isEquivalenceRelation_faceMaps_of_equifibered f π hπ)
   obtain ⟨z, hyz, hy'z⟩ := h
   have hyy' := e.trans hyz (e.symm hy'z)
   ext w
@@ -239,3 +240,4 @@ theorem isCompact_relatedPoints {X S : Scheme.{u}} (f : X ⟶ S)
 end AlgebraicGeometry.Simplicial
 
 end
+end Stacks

@@ -17,6 +17,7 @@ topological ring such that for every open ideal `I` of `A` the induced map
   such a homomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -111,3 +112,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

@@ -11,6 +11,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Fibres of ind-étale algebras
@@ -546,7 +547,7 @@ theorem IsFilteredColimitEtale.exists_fiber_algEquiv_pi_residueField
   have hCcolim : IsFilteredColimitEtale p.ResidueField C := hcolim.baseChange p.ResidueField
   have hCred : IsReduced C := hCcolim.isReduced
   have hCdim : Ring.KrullDimLE 0 C := hCcolim.krullDimLE_zero
-  have hCnoeth : IsNoetherianRing C := p.isNoetherianRing_fiber B
+  have hCnoeth : IsNoetherianRing C := (Stacks.Ideal.isNoetherianRing_fiber p B)
   have hCart : IsArtinianRing C := IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
   have : Finite (MaximalSpectrum C) := IsArtinianRing.instFiniteMaximalSpectrum C
   set Θ := PrimeSpectrum.primesOverOrderIsoFiber A B p
@@ -559,7 +560,7 @@ theorem IsFilteredColimitEtale.exists_fiber_algEquiv_pi_residueField
   have ek : ∀ m : MaximalSpectrum C,
       Nonempty ((C ⧸ m.asIdeal) ≃ₐ[p.ResidueField] ((qm m : Ideal B)).ResidueField) := fun m =>
     have : (Pm m).asIdeal.IsMaximal := m.isMaximal
-    p.nonempty_fiber_residue_algEquiv (qm m) (Θ.apply_symm_apply (Pm m))
+    (Stacks.Ideal.nonempty_fiber_residue_algEquiv p) (qm m) (Θ.apply_symm_apply (Pm m))
   classical
   let eke : ∀ m : MaximalSpectrum C,
       (C ⧸ m.asIdeal) ≃ₐ[p.ResidueField] ((qm m : Ideal B)).ResidueField := fun m => (ek m).some
@@ -585,3 +586,4 @@ theorem IsFilteredColimitEtale.exists_fiber_algEquiv_pi_residueField
     change (qm (e.symm (e _)) : Ideal B) = q'
     rw [e.symm_apply_apply]
     exact congrArg Subtype.val (Θ.symm_apply_apply x)
+end Stacks

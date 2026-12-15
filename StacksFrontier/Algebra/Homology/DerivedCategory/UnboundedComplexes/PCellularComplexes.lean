@@ -65,7 +65,8 @@ resolutions in the derived category, used to show that `F` preserves quasi-isomo
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 /-! ### The left derived functor of a right exact functor on the whole derived category
 
@@ -76,7 +77,7 @@ to the `P`-cellular complexes.
 
 namespace StacksDraft.UnboundedLeftDerivedFunctor
 
-open CategoryTheory Limits Functor LocalizerMorphism
+open _root_.CategoryTheory Limits Functor LocalizerMorphism
 open CategoryTheory.LeftDerivedByResolutions
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -519,7 +520,7 @@ private lemma exists_isIso_comp_Q_map_ιTruncLE [HasDerivedCategory A] {m : ℤ}
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 inferInstance
   have : IsIso (DerivedCategory.Q.map (CochainComplex.truncLEMap ρ m)) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 hq
-  refine ⟨inv (DerivedCategory.Q.map (R.ιTruncLE m)) ≫
+  refine ⟨CategoryTheory.inv (DerivedCategory.Q.map (R.ιTruncLE m)) ≫
     DerivedCategory.Q.map (CochainComplex.truncLEMap ρ m), inferInstance, ?_⟩
   rw [Category.assoc, ← DerivedCategory.Q.map_comp,
     CochainComplex.ιTruncLE_naturality, DerivedCategory.Q.map_comp, IsIso.inv_hom_id_assoc]
@@ -587,7 +588,7 @@ public lemma exists_common_resolution [HasDerivedCategory A]
     inferInstance
   obtain ⟨σ₂, hσ₂, hσ₂ι⟩ := exists_isIso_comp_Q_map_ιTruncLE hY ρ hρ
   have := hσ₂
-  obtain ⟨V, hVLE, hVP, a, ha, b, hab⟩ := exists_quasiIso_comp_eq_Q_map P hP m hX (σ₁ ≫ inv σ₂)
+  obtain ⟨V, hVLE, hVP, a, ha, b, hab⟩ := exists_quasiIso_comp_eq_Q_map P hP m hX (σ₁ ≫ CategoryTheory.inv σ₂)
   have : IsIso (DerivedCategory.Q.map b) := by
     rw [← hab]
     infer_instance
@@ -609,7 +610,7 @@ public lemma exists_refinement [HasDerivedCategory A]
       DerivedCategory.Q.map (k ≫ a') = DerivedCategory.Q.map (u ≫ a) := by
   have : IsIso (DerivedCategory.Q.map a') := (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 ha'
   obtain ⟨U, hULE, hUP, u, hu, k, hk⟩ := exists_quasiIso_comp_eq_Q_map P hP m hV
-    (DerivedCategory.Q.map a ≫ inv (DerivedCategory.Q.map a'))
+    (DerivedCategory.Q.map a ≫ CategoryTheory.inv (DerivedCategory.Q.map a'))
   refine ⟨U, hULE, hUP, u, hu, k, ?_⟩
   rw [DerivedCategory.Q.map_comp, ← hk]
   simp
@@ -619,3 +620,4 @@ end Comparison
 end Concrete
 
 end StacksDraft.UnboundedLeftDerivedFunctor
+end Stacks

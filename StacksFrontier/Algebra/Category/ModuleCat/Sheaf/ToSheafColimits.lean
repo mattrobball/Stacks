@@ -16,6 +16,7 @@ for which abelian groups have them.
   of sheaves of modules is the colimit of the underlying abelian sheaves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -23,6 +24,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {K : GrothendieckTopology C} (R : Sheaf K RingCat.{w})
   [HasWeakSheafify K AddCommGrpCat.{w}] [K.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -51,3 +53,4 @@ theorem preservesColimitsOfShape_toSheaf {J : Type u₂} [Category.{v₂} J]
 end SheafOfModules
 
 end
+end Stacks

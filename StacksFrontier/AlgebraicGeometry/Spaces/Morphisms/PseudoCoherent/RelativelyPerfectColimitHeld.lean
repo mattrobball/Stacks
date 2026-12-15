@@ -47,18 +47,20 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DI8](https://stacks.math.columbia.edu/tag/0DI8)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.RelativeDescentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : RelativeDescentSituation B S hS hZ I)
 
 /-- **Clause (1) of Stacks 0DKW, from Stacks 0DKT** (`h0DKT`, not yet proved here):
@@ -101,7 +103,7 @@ def RelativelyPerfectFullyFaithful : Prop :=
         ∃ (j : D.LaterIndex) (h : i.val ≤ j.val)
           (ψ : ((smallEtaleDerivedPullbackData B S hS).pull (D.sourceTransition h)).obj E ⟶
             ((smallEtaleDerivedPullbackData B S hS).pull (D.sourceTransition h)).obj E'),
-          φ = Functor.conjHom (D.projectionComparison h) ψ) ∧
+          φ = CategoryTheory.Functor.conjHom (D.projectionComparison h) ψ) ∧
     (∀ (i : D.LaterIndex) (E E' : derivedModules B S hS (D.stageSource i)),
       D.IsStagePerfect i E → D.IsStagePerfect i E' →
       ∀ ψ ψ' : E ⟶ E',
@@ -138,3 +140,4 @@ theorem relativelyPerfectColimit_of_held (h0DKT : RelativelyPerfectBaseChangeSta
 end AlgebraicGeometry.Space.RelativeDescentSituation
 
 end
+end Stacks

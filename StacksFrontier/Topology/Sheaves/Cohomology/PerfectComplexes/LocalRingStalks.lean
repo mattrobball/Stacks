@@ -43,15 +43,17 @@ subspace `X|_U`; the stalks there are transported from those of `X` along
 * [Stacks Project, Tag 0BCI](https://stacks.math.columbia.edu/tag/0BCI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- On a ringed space whose structure-sheaf stalks are local rings, a derived object is perfect
 exactly when some complex representing it receives, on an open covering, quasi-isomorphisms from
@@ -85,3 +87,4 @@ theorem isPerfect_iff_hasFiniteLocallyFreeRepresentation
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

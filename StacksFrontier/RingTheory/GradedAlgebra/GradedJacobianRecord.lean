@@ -57,11 +57,13 @@ steps of a proof.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 universe u v
 
@@ -256,3 +258,4 @@ theorem lTensor_gradedJacobianCokernelRecord (grading : ℕ → Submodule k P)
 end GradedAlgebra
 
 end
+end Stacks

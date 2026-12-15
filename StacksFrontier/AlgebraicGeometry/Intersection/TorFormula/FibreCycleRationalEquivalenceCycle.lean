@@ -41,7 +41,7 @@ them for a nonsingular variety over an algebraically closed field with that deri
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -53,11 +53,11 @@ namespace AlgebraicGeometry.TorFormula
 /-- The Section 43.14 product depends on its second module only through its value: equal
 modules give equal cycles, the coherence witnesses and the delta-dimension bounds being
 propositions. -/
-theorem intersectionProductCycle_congr_right (C : Stacks.Chow.ChowSituation.{u})
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.intersectionProductCycle_congr_right (C : Stacks.Chow.ChowSituation.{u})
     {Y : Scheme.{u}} (f : Y ⟶ C.S) [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
-    (hY : IsRegular Y) (F : Y.Modules) {G G' : Y.Modules} (hG : G = G')
-    (cF : SheafOfModules.IsCoherent F) (cG : SheafOfModules.IsCoherent G)
-    (cG' : SheafOfModules.IsCoherent G') (k : ℤ)
+    (hY : Stacks.AlgebraicGeometry.IsRegular Y) (F : Y.Modules) {G G' : Y.Modules} (hG : G = G')
+    (cF : Stacks.Root.SheafOfModules.IsCoherent F) (cG : Stacks.Root.SheafOfModules.IsCoherent G)
+    (cG' : Stacks.Root.SheafOfModules.IsCoherent G') (k : ℤ)
     (h : ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular Y hY F G cF cG i
       Stacks.Chow.schemeDeltaDimension C
@@ -80,7 +80,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 /-- The Tag 0B08 product `α · y` of a cycle with a point as the finite sum of the products of
 the components. -/
 private theorem torFormulaCycleIntersectionProduct_single_eq_sum
-    (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (y : projectiveLineProduct p)
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (y : projectiveLineProduct p)
     (α : AlgebraicCycle (projectiveLineProduct p) ℤ) (hα : (Function.support α).Finite) :
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
       LocallyOfFiniteType.isLocallyNoetherian
@@ -99,7 +99,7 @@ private theorem torFormulaCycleIntersectionProduct_single_eq_sum
 /-- The Tor-support bound at a pair of points follows from the delta-dimension bound of the sum
 of the ideal sheaves of their reduced closures, `D` being the one of the second. -/
 private theorem torSupportBound_of_eq_integralComponentAt
-    (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (x : projectiveLineProduct p)
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (x : projectiveLineProduct p)
     {D : (projectiveLineProduct p).IdealSheafData} {y : projectiveLineProduct p}
     (hD : D = integralComponentAt y)
     (hWD : schemeDeltaDimension C ((integralComponentAt x ⊔ D).subschemeι ≫
@@ -118,7 +118,7 @@ private theorem torSupportBound_of_eq_integralComponentAt
 /-- The Tag 0B08 summand `W_x · V` is the Section 43.14 product of the structure sheaves of
 `W_x` and of `V = D` when `D` is the reduced closure of the point `y`. -/
 private theorem torFormulaSubvarietyProductTotal_eq_of_eq_integralComponentAt
-    (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (x : projectiveLineProduct p)
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (x : projectiveLineProduct p)
     {D : (projectiveLineProduct p).IdealSheafData} {y : projectiveLineProduct p}
     (hD : D = integralComponentAt y)
     (hWD : schemeDeltaDimension C ((integralComponentAt x ⊔ D).subschemeι ≫
@@ -148,7 +148,7 @@ private theorem torFormulaSubvarietyProductTotal_eq_of_eq_integralComponentAt
 /-- The Tag 0B08 summand `W_x · V` is a `k`-cycle when `V = D` is the reduced closure of the
 point `y` and `W_x ∩ D` has delta-dimension at most `k`. -/
 private theorem torFormulaSubvarietyProductTotal_mem_cyclesOfDimension_of_eq
-    (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (x : projectiveLineProduct p)
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (x : projectiveLineProduct p)
     {D : (projectiveLineProduct p).IdealSheafData} {y : projectiveLineProduct p}
     (hD : D = integralComponentAt y)
     (hWD : schemeDeltaDimension C ((integralComponentAt x ⊔ D).subschemeι ≫
@@ -171,14 +171,14 @@ private theorem torFormulaSubvarietyProductTotal_mem_cyclesOfDimension_of_eq
 omit [LocallyOfFiniteType p] in
 /-- The image of the zero section is the reduced closure of the image of the generic point of
 `X`: the section is a closed immersion with integral source. -/
-theorem ker_zeroSection_eq_integralComponentAt [IsIntegral X] :
+theorem ker_zeroSection_eq_integralComponentAt [AlgebraicGeometry.IsIntegral X] :
     (zeroSection p).ker = integralComponentAt ((zeroSection p) (genericPoint X)) :=
   ker_eq_integralComponentAt (zeroSection p)
 
 omit [LocallyOfFiniteType p] in
 /-- The image of the infinity section is the reduced closure of the image of the generic point
 of `X`. -/
-theorem ker_infinitySection_eq_integralComponentAt [IsIntegral X] :
+theorem ker_infinitySection_eq_integralComponentAt [AlgebraicGeometry.IsIntegral X] :
     (infinitySection p).ker = integralComponentAt ((infinitySection p) (genericPoint X)) :=
   ker_eq_integralComponentAt (infinitySection p)
 
@@ -186,7 +186,7 @@ theorem ker_infinitySection_eq_integralComponentAt [IsIntegral X] :
 
 section Products
 
-variable [IsIntegral X] (hY : IsRegular (projectiveLineProduct p)) (k : ℤ)
+variable [AlgebraicGeometry.IsIntegral X] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ)
 
 /-- **The Tag 0B08 product `α · (X × 0)` as the finite sum of the products of the components.**
 -/
@@ -226,10 +226,10 @@ end Products
 
 section Component
 
-variable [IsIntegral X] (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (d : ℕ)
+variable [AlgebraicGeometry.IsIntegral X] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ) (d : ℕ)
   (x : projectiveLineProduct p)
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The scheme-theoretic intersection of the component `W = closure {x}` of `α` with the image
 of the zero section has delta-dimension at most `k`, which is what the Section 43.14 product
 needs of the proper-intersection hypothesis. -/
@@ -239,11 +239,11 @@ theorem schemeDeltaDimension_integralComponentAt_sup_ker_zeroSection_le
     (h₀ : ¬ Set.range (integralComponentAt x).subschemeι ⊆ Set.range (zeroSection p)) :
     schemeDeltaDimension C ((integralComponentAt x ⊔ (zeroSection p).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt) :=
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   schemeDeltaDimension_sup_ker_zeroSection_le C p (integralComponentAt x)
     (relativeDimension_familyBase_integralComponentAt_genericPoints C p x hx) h₀
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The infinity-section twin of
 `Stacks.Chow.schemeDeltaDimension_integralComponentAt_sup_ker_zeroSection_le`. -/
 theorem schemeDeltaDimension_integralComponentAt_sup_ker_infinitySection_le
@@ -252,7 +252,7 @@ theorem schemeDeltaDimension_integralComponentAt_sup_ker_infinitySection_le
     (hInf : ¬ Set.range (integralComponentAt x).subschemeι ⊆ Set.range (infinitySection p)) :
     schemeDeltaDimension C ((integralComponentAt x ⊔ (infinitySection p).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt) :=
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   schemeDeltaDimension_sup_ker_infinitySection_le C p (integralComponentAt x)
     (relativeDimension_familyBase_integralComponentAt_genericPoints C p x hx) hInf
 
@@ -438,7 +438,7 @@ section PartTwo
 variable (Kf : Type u) [Field Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-  (hY : IsRegular (projectiveLineProduct p)) (k : ℤ)
+  (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ)
 
 /-- **`α · y` is a `k`-cycle** once every summand `W_x · y` is. -/
 private theorem torFormulaCycleIntersectionProduct_single_mem_cyclesOfDimension
@@ -590,7 +590,7 @@ theorem sub_properPushforward_torFormulaCycleIntersectionProduct_mem_rationalEqu
       (h₀ x.val (hsupp x.val x.property)) _ rfl,
     properPushforward_eq_infinityFiberCycle_of_coe_eq C p hY k d x.val hd (hdimpt x.val x.property)
       (hInf x.val (hsupp x.val x.property)) _ rfl]
-  have : IsIntegral (integralComponentAt x.val).subscheme := isIntegral_integralComponentAt x.val
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x.val).subscheme := isIntegral_integralComponentAt x.val
   exact AddSubgroup.zsmul_mem _
     (sub_cycleAssociatedToFibres_mem_rationalEquivalencesByFibres C p k
       (integralComponentAt x.val) inferInstance
@@ -607,7 +607,7 @@ section PartThree
 variable (Kf : Type u) [Field Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-  (hY : IsRegular (projectiveLineProduct p)) (k : ℤ)
+  (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p)) (k : ℤ)
 
 /-- **The shape of Tag 0B07 part (3).** A `k`-cycle `β` on `X` is of the form
 `pr_{X,*}(α · X × 0 - α · X × ∞)` for a `(k + 1)`-cycle `α` on `X ×_S ℙ¹_S` no component of

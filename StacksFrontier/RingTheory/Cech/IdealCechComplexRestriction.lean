@@ -191,11 +191,11 @@ identification of the degree-zero Čech term with the module, and the identifica
 degree-zero term of the target. -/
 private theorem augmentation_f_zero_eq {n : ℕ} (u : Fin n → R) :
     (extendedCechAugmentation u M).f 0 =
-      (HomologicalComplex.extendXIso (Cech.cechComplex u M) ComplexShape.embeddingUpNat
+      (HomologicalComplex.extendXIso (Root.Cech.cechComplex u M) ComplexShape.embeddingUpNat
           ComplexShape.embeddingUpNat_f_zero).hom ≫ (cechZeroIso u M).hom ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).inv := by
   rw [extendedCechAugmentation_f_zero]
-  change ((HomologicalComplex.extendXIso (Cech.cechComplex u M) ComplexShape.embeddingUpNat
+  change ((HomologicalComplex.extendXIso (Root.Cech.cechComplex u M) ComplexShape.embeddingUpNat
     ComplexShape.embeddingUpNat_f_zero).hom ≫ (cechZeroIso u M).hom) ≫ _ = _
   rw [Category.assoc]
 

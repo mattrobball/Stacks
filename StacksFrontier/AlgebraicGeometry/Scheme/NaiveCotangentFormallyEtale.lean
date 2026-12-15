@@ -138,10 +138,10 @@ cohomology sheaf of the naive cotangent complex of `f` vanishes exactly when `f`
 unramified. That sheaf is `Ω_{X/S}` by the degree-zero clause of [Stacks Project, Tag 0D0J],
 and the vanishing of `Ω_{X/S}` is formal unramifiedness by [Stacks Project, Tag 02H9]. -/
 theorem isZero_homology_zero_naiveCotangentComplex_iff_formallyUnramified :
-    IsZero ((Scheme.naiveCotangentComplex f).homology 0) ↔ FormallyUnramified f := by
-  rw [Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials f]
-  exact ⟨fun h ↦ h.of_iso (Scheme.naiveCotangentComplexHomologyZeroIso f).symm,
-    fun h ↦ h.of_iso (Scheme.naiveCotangentComplexHomologyZeroIso f)⟩
+    IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0) ↔ FormallyUnramified f := by
+  rw [AlgebraicGeometry.Scheme.Hom.formallyUnramified_iff_isZero_relativeDifferentials f]
+  exact ⟨fun h ↦ h.of_iso (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso f).symm,
+    fun h ↦ h.of_iso (AlgebraicGeometry.Scheme.naiveCotangentComplexHomologyZeroIso f)⟩
 
 /-- **The degree `0` half of the converse of [Stacks Project, Tag 0D0M].** If the degree `0`
 cohomology sheaf of the naive cotangent complex of `f` vanishes then `f` is formally
@@ -152,7 +152,7 @@ This is one of the two halves the source's converse splits into; the other, that
 `Stacks.Smooth.formallyEtale_of_isZero_homology_naiveCotangentComplex`, which consumes this
 one. -/
 theorem formallyUnramified_of_isZero_homology_zero_naiveCotangentComplex
-    (h : IsZero ((Scheme.naiveCotangentComplex f).homology 0)) : FormallyUnramified f :=
+    (h : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0)) : FormallyUnramified f :=
   (isZero_homology_zero_naiveCotangentComplex_iff_formallyUnramified f).mp h
 
 /-- **The forward implication of [Stacks Project, Tag 0D0M].** A formally étale morphism of
@@ -163,10 +163,10 @@ This is the source's argument. A formally étale morphism is formally smooth and
 unramified, [Stacks Project, Tag 02HH]; formal smoothness kills `H^{-1}(NL_{X/S})` by the
 forward implication of [Stacks Project, Tag 0D0L], and formal unramifiedness kills
 `H^0(NL_{X/S}) = Ω_{X/S}` by [Stacks Project, Tag 02H9] and [Stacks Project, Tag 0D0J]. -/
-theorem isZero_homology_naiveCotangentComplex_of_formallyEtale (hf : FormallyEtale f) :
-    IsZero ((Scheme.naiveCotangentComplex f).homology (-1)) ∧
-      IsZero ((Scheme.naiveCotangentComplex f).homology 0) := by
-  obtain ⟨hsm, hun⟩ := (formallyEtale_iff_formallySmooth_and_formallyUnramified f).mp hf
+theorem isZero_homology_naiveCotangentComplex_of_formallyEtale (hf : AlgebraicGeometry.FormallyEtale f) :
+    IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)) ∧
+      IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0) := by
+  obtain ⟨hsm, hun⟩ := (AlgebraicGeometry.formallyEtale_iff_formallySmooth_and_formallyUnramified f).mp hf
   exact ⟨isZero_homology_negOne_naiveCotangentComplex_of_formallySmooth f hsm,
     (isZero_homology_zero_naiveCotangentComplex_iff_formallyUnramified f).mpr hun⟩
 
@@ -224,7 +224,7 @@ is this argument with the local lifts produced from flatness instead. -/
 theorem formallyEtale_of_formallySmooth_appLE [FormallyUnramified f]
     (hf : ∀ U : X.Opens, IsAffineOpen U → ∀ V : S.Opens, IsAffineOpen V →
       ∀ hUV : U ≤ f ⁻¹ᵁ V, (f.appLE V U hUV).hom.FormallySmooth) :
-    FormallyEtale f := by
+    AlgebraicGeometry.FormallyEtale f := by
   intro T T' _ _ i hi p g hcomm
   have hci : IsClosedImmersion i := hi.1
   choose V' hV'affine htV' b hbf hba using
@@ -277,9 +277,9 @@ but it is not taken here: in the formally étale case uniqueness of lifts replac
 of [Stacks Project, Tag 04FJ] that the implication `3 → 1` of [Stacks Project, Tag 0D0F] runs on,
 and the detour through formal smoothness of `f` is not needed at all. -/
 theorem formallyEtale_of_isZero_homology_naiveCotangentComplex
-    (hneg : IsZero ((Scheme.naiveCotangentComplex f).homology (-1)))
-    (hzero : IsZero ((Scheme.naiveCotangentComplex f).homology 0)) :
-    FormallyEtale f := by
+    (hneg : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)))
+    (hzero : IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0)) :
+    AlgebraicGeometry.FormallyEtale f := by
   have : FormallyUnramified f :=
     (isZero_homology_zero_naiveCotangentComplex_iff_formallyUnramified f).mp hzero
   refine formallyEtale_of_formallySmooth_appLE f fun U hU V hV hUV =>
@@ -297,9 +297,9 @@ The forward implication is
 `Stacks.Smooth.formallyEtale_of_isZero_homology_naiveCotangentComplex`. -/
 @[stacks 0D0M]
 theorem formallyEtale_iff_isZero_homology_naiveCotangentComplex :
-    FormallyEtale f ↔
-      IsZero ((Scheme.naiveCotangentComplex f).homology (-1)) ∧
-        IsZero ((Scheme.naiveCotangentComplex f).homology 0) :=
+    AlgebraicGeometry.FormallyEtale f ↔
+      IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology (-1)) ∧
+        IsZero ((AlgebraicGeometry.Scheme.naiveCotangentComplex f).homology 0) :=
   ⟨isZero_homology_naiveCotangentComplex_of_formallyEtale f,
     fun h => formallyEtale_of_isZero_homology_naiveCotangentComplex f h.1 h.2⟩
 

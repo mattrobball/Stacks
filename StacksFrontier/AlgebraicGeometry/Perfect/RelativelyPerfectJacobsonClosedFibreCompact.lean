@@ -52,18 +52,20 @@ The hypothesis pair `D₀`, `hD₀` is satisfiable and not an empty demand: the 
 * [Stacks Project, Lemma 20.48.8 (09U9)](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
+variable {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
   (I : Ideal R)
 
 /-- The closed fibre `X₀ = S₀ ×_S X` of the square of Stacks 0DJZ, as a scheme.
@@ -74,15 +76,15 @@ right here: `CompactSpace (pullback (closedBase I) f)` elaborates the pullback i
 types rather than of schemes, since `CompactSpace` asks for a type and nothing in that expression
 pins the category. Being an `abbrev` this unfolds reducibly, so it unifies with the spelling
 `pullback (closedBase I) f` that the rest of the chain uses. -/
-public abbrev closedFibre : Scheme.{u} := pullback (closedBase I) f
+public abbrev closedFibre : AlgebraicGeometry.Scheme.{u} := Limits.pullback (closedBase I) f
 
 /-- **The closed fibre of a proper morphism over an affine base is quasi-compact.** The structure
 morphism `X₀ ⟶ S₀` is the base change of `f` along `S₀ ⟶ S`, hence proper, hence quasi-compact;
 and `S₀ = Spec (R/I)` is quasi-compact. -/
 @[ega "III 6.9.4" "special case"]
-public theorem compactSpace_closedFibre [IsProper f] :
+public theorem compactSpace_closedFibre [AlgebraicGeometry.IsProper f] :
     CompactSpace (closedFibre f I) :=
-  QuasiCompact.compactSpace_of_compactSpace (closedFibreToBase f I)
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (closedFibreToBase f I)
 
 /-- The stalk ring of the inverse-image ringed space of the closed fibre's structure morphism is
 commutative, at every point.
@@ -92,7 +94,7 @@ The sibling modules seat the same fact for `f` itself, each under a name of its 
 local instance commRing_stalk_inverseImage_closedFibre (y : closedFibre f I) :
     CommRing (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
       (structureSheafOfRings.{u}
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base)).obj y)) :=
   RingedSpace.commRing_stalk_structureSheafOfRings _ _
 
@@ -106,26 +108,26 @@ This is the source's *for each `i` the complex `E_0|_{U_{i, 0}}` has tor amplitu
 `[a_i, b_i]`*, with the finitely many intervals already merged into one: the closed fibre is
 quasi-compact by `compactSpace_closedFibre`, so
 `exists_stalkTorAmplitude_of_isPerfectRelativeTo_of_compactSpace` applies to it directly. -/
-public theorem exists_stalkTorAmplitude_closedFibre [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f]
+public theorem exists_stalkTorAmplitude_closedFibre [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D₀ : ∀ U : TopologicalSpace.Opens
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{u + 1, u}
-        ((RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+        ((RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
           (closedFibreToBase f I).base).restrict U.isOpenEmbedding))
     (hD₀ : IsGenuineRelativeTensorFamily (closedFibreToBase f I) D₀)
     (E₀ : DerivedCategory (OXMod.{u, u} (closedFibre f I).toRingedSpace))
-    (hE₀ : (closedFibreToBase f I).IsPerfectRelativeTo D₀ E₀) :
+    (hE₀ : (Hom.IsPerfectRelativeTo (closedFibreToBase f I) D₀ E₀)) :
     ∃ a b : ℤ, ∀ y : closedFibre f I,
       HasTorAmplitudeCanonical
         (ToType (TopCat.Presheaf.stalk (C := RingCat.{u})
           (structureSheafOfRings.{u}
-            (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+            (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
               (closedFibreToBase f I).base)).obj y))
         ((AlgebraicGeometry.SheafOfModules.stalkFunctor
             (structureSheafOfRings.{u}
-              (RingedSpace.inverseImage (Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
+              (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ I))).toRingedSpace
                 (closedFibreToBase f I).base)) y).mapDerivedCategory.obj
           ((derivedScalarRestriction (closedFibreToBase f I)).obj E₀)) a b :=
   have := compactSpace_closedFibre f I
@@ -135,3 +137,4 @@ public theorem exists_stalkTorAmplitude_closedFibre [IsProper f] [Flat f]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

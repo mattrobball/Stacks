@@ -131,6 +131,7 @@ conclusion predicate applies to both functors with no further universe lift.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -140,7 +141,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -309,12 +310,13 @@ end PullbackData
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The derived pullback as a pullback pseudofunctor datum -/
 
@@ -364,7 +366,7 @@ structure DerivedPullbackCoherence (hL : BottomRankStratum.HasDerivedModulePullb
   unitPullIso : ∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
     (derivedPull B S hS hL f).obj (structureObject B S hS Y) ≅ structureObject B S hS X
   /-- The unit law and the composition comparison are coherent. -/
-  isCoherent : PullbackData.IsCoherent (A := AlgebraicSpaces B S hS)
+  isCoherent : CategoryTheory.PullbackData.IsCoherent (A := AlgebraicSpaces B S hS)
     { pull := fun {_ _} f => derivedPull B S hS hL f, idIso := idIso, compIso := compIso }
 
 namespace DerivedPullbackCoherence
@@ -374,7 +376,7 @@ variable {B S hS} {hL : BottomRankStratum.HasDerivedModulePullbacks B S hS}
 /-- The pseudofunctor datum of a coherence datum, whose inverse images are the derived
 pullbacks. -/
 abbrev toPullbackData (hc : DerivedPullbackCoherence B S hS hL) :
-    PullbackData (AlgebraicSpaces B S hS) (derivedModules B S hS) where
+    CategoryTheory.PullbackData (AlgebraicSpaces B S hS) (derivedModules B S hS) where
   pull := fun {_ _} f => derivedPull B S hS hL f
   idIso := hc.idIso
   compIso := hc.compIso
@@ -389,7 +391,7 @@ variable {B S hS}
 the structure morphism of a test scheme is compatible with the transition morphisms, which is the
 commuting triangle defining a morphism of test schemes. -/
 def schemesOverCone (X : AlgebraicSpaces B S hS) :
-    PullbackData.ConeTo
+    CategoryTheory.PullbackData.ConeTo
       (CostructuredArrow.proj (schemeSpaceFunctor B S hS) X ⋙ schemeSpaceFunctor B S hS) X where
   leg T := T.hom
   w g := CostructuredArrow.w g
@@ -543,3 +545,4 @@ abbrev IsPseudoCoherentObject (K : derivedModules B S hS X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -43,19 +43,21 @@ has a section restricting to the inclusion of `Ω^•_{Y/S}` along `c`. This fil
 * [Stacks Project, Tag 0FU7](https://stacks.math.columbia.edu/tag/0FU7)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open scoped Stacks.StandardDerivedModel
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [HasShift C ℤ] [HasShift D ℤ]
   (G : C ⥤ D) [G.CommShift ℤ]
@@ -84,8 +86,9 @@ theorem exists_comp_map_untwist_eq {A : C} {K M : D} (n : ℤ) (ζ : A ⟶ A⟦n
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- **The untwisted map `θ = ξ'[-n] : Ω^•_{X/S}[-n] ⟶ Ω^•_{X/S}`** of a class
 `ξ ∈ H^n_{dR}(X/S)`, for `ξ' : Ω^•_{X/S} ⟶ Ω^•_{X/S}[n]` the morphism of Remark 0FU7. -/
@@ -128,11 +131,11 @@ theorem exists_comp_map_classUntwisted_eq :
         (relativeDirectImage f g).obj ((deRhamObject (f ≫ g))⟦-(d : ℤ)⟧),
       l ≫ (relativeDirectImage f g).map (classUntwisted (f ≫ g) d ξ) =
         powerSummandsTailι g d r ≫ lerayHirschPowerMorphism f g d ξ r :=
-  (relativeDirectImage f g).exists_comp_map_untwist_eq (d : ℤ) (classMorphism (f ≫ g) d ξ)
+  (CategoryTheory.Functor.exists_comp_map_untwist_eq (relativeDirectImage f g) (d : ℤ) (classMorphism (f ≫ g) d ξ)
     (powerSummandsTailι g d r ≫ lerayHirschPowerMorphism f g d ξ r)
     (powerSummandsInitι g d r ≫ lerayHirschPowerMorphism f g d ξ r)
     (powerSummandsInitIso g d r)
-    ((Category.assoc _ _ _).trans (lerayHirschPowerMorphism_comp_classDirectImageEndo f g d ξ r))
+    ((Category.assoc _ _ _).trans (lerayHirschPowerMorphism_comp_classDirectImageEndo f g d ξ r)))
 
 /-- **The section of `c ⊕ Rf_*θ`.** If `ξ̃` is an isomorphism and `r ≥ 1`, there are
 `τ : Rf_*Ω^•_{X/S} ⟶ Ω^•_{Y/S}` and `ν : Rf_*Ω^•_{X/S} ⟶ Rf_*(Ω^•_{X/S}[-d])` with `c ≫ τ = 𝟙`,
@@ -148,8 +151,9 @@ theorem exists_section_of_isIso_lerayHirschPowerMorphism (hr : 0 < r)
           ν ≫ (relativeDirectImage f g).map (classUntwisted (f ≫ g) d ξ) = 𝟙 _ := by
   have := isIso_biprodDesc_of_isIso_lerayHirschPowerMorphism f g d ξ r hr
   obtain ⟨l, hl⟩ := exists_comp_map_classUntwisted_eq f g d ξ r
-  exact Limits.exists_retraction_and_section_of_isIso_biprod_desc _ _ _ l hl
+  exact CategoryTheory.Limits.exists_retraction_and_section_of_isIso_biprod_desc _ _ _ l hl
 
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

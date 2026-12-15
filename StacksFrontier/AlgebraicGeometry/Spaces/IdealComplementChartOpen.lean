@@ -84,15 +84,17 @@ an étale chart, not an assertion of any tag, and Stacks 03IE is already covered
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (I : IdealSheaves B S hS X.obj X.property)
 
 /-! ### The point set of the open complement -/
@@ -108,7 +110,7 @@ theorem range_pointsMap_idealComplementι :
 /-- The inclusion of `U = X ∖ V(ℐ)` is étale after every representable base change, being an
 open immersion. -/
 theorem presheaf_etale_idealComplementι :
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (idealComplementι B S hS X I).hom :=
   presheaf_etale_of_isOpenImmersion B S hS
     (isOpenSubspace_idealComplementSubfunctor B S hS X I).2
@@ -139,7 +141,7 @@ theorem mem_idealUnitLocus_of_le_support_compl (A : SmallEtale B S hS X.obj)
   have hr : ∀ W : (chartScheme A).Opens, Set.range ((BigFppfOver.toScheme B S hS).map
       (openSubHom ((SmallEtale.toOver B S hS X.obj).obj A) W)) = W := fun W => by
     rw [toScheme_map_openSubHom]
-    exact Scheme.Opens.range_ι W
+    exact AlgebraicGeometry.Scheme.Opens.range_ι W
   set x := (BigFppfOver.toScheme B S hS).map
     (openSubHom ((SmallEtale.toOver B S hS X.obj).obj A) V) p with hx
   have hxV : x ∈ V := (hr V).le ⟨p, rfl⟩
@@ -218,3 +220,4 @@ theorem exists_pc_eq_openChart (A : SmallEtale B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

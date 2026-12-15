@@ -56,65 +56,67 @@ of a morphism.
 
 @[expose] public section
 
+namespace Stacks
 open CochainComplex.HomComplex
 
 namespace CategoryTheory.GradedObject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GradedObject
 
 universe v u
 
-variable (B : Type u) [Category.{v} B]
+variable (B : Type u) [CategoryTheory.Category.{v} B]
 
 /-- Regard a graded object as a cochain complex with zero differentials. -/
 @[implicit_reducible, simps, ega "0 11.2.1"]
-def zeroDifferentialComplex [Limits.HasZeroMorphisms B] (A : GradedObject ℤ B) :
+def zeroDifferentialComplex [CategoryTheory.Limits.HasZeroMorphisms B] (A : CategoryTheory.GradedObject ℤ B) :
     CochainComplex B ℤ where
   X := A
   d _ _ := 0
   shape _ _ _ := rfl
   d_comp_d' _ _ _ _ _ := by simp
 
-variable [Preadditive B]
+variable [CategoryTheory.Preadditive B]
 
 /-- The category of graded objects, including the identification of total morphisms with finite
 sums of homogeneous component families and the componentwise composition law. -/
 structure GradedCategoryData where
   /-- Total morphisms give a category on integer-graded objects. -/
-  category : Category.{v} (GradedObject ℤ B)
+  category : CategoryTheory.Category.{v} (CategoryTheory.GradedObject ℤ B)
   /-- Addition of total morphisms is compatible with composition. -/
-  preadditive : @Preadditive (GradedObject ℤ B) category
+  preadditive : @CategoryTheory.Preadditive (CategoryTheory.GradedObject ℤ B) category
   /-- The grading on the total morphisms. -/
-  graded : @GradedCategory ℤ inferInstance (GradedObject ℤ B) category preadditive
+  graded : @GradedCategory ℤ inferInstance (CategoryTheory.GradedObject ℤ B) category preadditive
   /-- Total morphisms are the direct sum of the products along all diagonals. -/
-  homEquiv (A C : GradedObject ℤ B) :
-    @Quiver.Hom (GradedObject ℤ B) category.toQuiver A C ≃ₗ[ℤ]
+  homEquiv (A C : CategoryTheory.GradedObject ℤ B) :
+    @Quiver.Hom (CategoryTheory.GradedObject ℤ B) category.toQuiver A C ≃ₗ[ℤ]
       DirectSum ℤ (fun n ↦ Cochain (zeroDifferentialComplex B A)
         (zeroDifferentialComplex B C) n)
   /-- The degree-`n` submodule is exactly the summand indexed by `n`. -/
-  mem_grade_iff (A C : GradedObject ℤ B) (n : ℤ)
-      (f : @Quiver.Hom (GradedObject ℤ B) category.toQuiver A C) :
+  mem_grade_iff (A C : CategoryTheory.GradedObject ℤ B) (n : ℤ)
+      (f : @Quiver.Hom (CategoryTheory.GradedObject ℤ B) category.toQuiver A C) :
     f ∈ @GradedCategory.grade ℤ _ _ category preadditive graded A C n ↔
       ∃ c, DirectSum.of _ n c = homEquiv A C f
   /-- The identity is the degree-zero family of component identities. -/
-  id_homogeneous (A : GradedObject ℤ B) :
-    homEquiv A A (@CategoryStruct.id _ category.toCategoryStruct A) =
+  id_homogeneous (A : CategoryTheory.GradedObject ℤ B) :
+    homEquiv A A (@CategoryTheory.CategoryStruct.id _ category.toCategoryStruct A) =
       DirectSum.of _ 0 (Cochain.ofHom (𝟙 (zeroDifferentialComplex B A)))
   /-- Homogeneous composition is componentwise composition in the underlying category. -/
-  comp_homogeneous {A C D : GradedObject ℤ B} (m n : ℤ)
+  comp_homogeneous {A C D : CategoryTheory.GradedObject ℤ B} (m n : ℤ)
       (g : Cochain (zeroDifferentialComplex B C) (zeroDifferentialComplex B D) m)
       (f : Cochain (zeroDifferentialComplex B A) (zeroDifferentialComplex B C) n) :
     homEquiv A D
-        (@CategoryStruct.comp (GradedObject ℤ B) category.toCategoryStruct A C D
+        (@CategoryTheory.CategoryStruct.comp (CategoryTheory.GradedObject ℤ B) category.toCategoryStruct A C D
           ((homEquiv A C).symm (DirectSum.of _ n f))
           ((homEquiv C D).symm (DirectSum.of _ m g))) =
       DirectSum.of _ (n + m) (f.comp g rfl)
 
 /-- The direct sum of homogeneous morphisms of all integer degrees. -/
-abbrev TotalHom (A C : GradedObject ℤ B) :=
+abbrev TotalHom (A C : CategoryTheory.GradedObject ℤ B) :=
   DirectSum ℤ (fun n ↦ Cochain (zeroDifferentialComplex B A) (zeroDifferentialComplex B C) n)
 
 /-- Postcomposition of a fixed homogeneous morphism with an arbitrary total morphism. -/
 @[implicit_reducible]
-def compHomogeneous {A C D : GradedObject ℤ B} (n : ℤ)
+def compHomogeneous {A C D : CategoryTheory.GradedObject ℤ B} (n : ℤ)
     (f : Cochain (zeroDifferentialComplex B A) (zeroDifferentialComplex B C) n) :
     TotalHom B C D →+ TotalHom B A D :=
   DirectSum.toAddMonoid fun m ↦
@@ -125,7 +127,7 @@ def compHomogeneous {A C D : GradedObject ℤ B} (n : ℤ)
 
 /-- Bilinear composition of total morphisms, extending homogeneous composition. -/
 @[implicit_reducible]
-def totalComp {A C D : GradedObject ℤ B} :
+def totalComp {A C D : CategoryTheory.GradedObject ℤ B} :
     TotalHom B A C →+ TotalHom B C D →+ TotalHom B A D :=
   DirectSum.toAddMonoid fun n ↦
     { toFun := compHomogeneous B n
@@ -138,38 +140,38 @@ def totalComp {A C D : GradedObject ℤ B} :
         simp [compHomogeneous] }
 
 /-- The degree-zero componentwise identity. -/
-abbrev totalId (A : GradedObject ℤ B) : TotalHom B A A :=
+abbrev totalId (A : CategoryTheory.GradedObject ℤ B) : TotalHom B A A :=
   DirectSum.of _ 0 (Cochain.ofHom (𝟙 (zeroDifferentialComplex B A)))
 
-private lemma cast_cochain_v {A C : GradedObject ℤ B} {n n' : ℤ} (e : n = n')
+private lemma cast_cochain_v {A C : CategoryTheory.GradedObject ℤ B} {n n' : ℤ} (e : n = n')
     (f : Cochain (zeroDifferentialComplex B A) (zeroDifferentialComplex B C) n)
     (p q : ℤ) (hpq : p + n' = q) :
     (e ▸ f).v p q hpq = f.v p q (by omega) := by subst n'; rfl
 
-private lemma compDS_of_of {A C D : GradedObject ℤ B} (m n : ℤ)
+private lemma compDS_of_of {A C D : CategoryTheory.GradedObject ℤ B} (m n : ℤ)
     (g : Cochain (zeroDifferentialComplex B C) (zeroDifferentialComplex B D) m)
     (f : Cochain (zeroDifferentialComplex B A) (zeroDifferentialComplex B C) n) :
     totalComp B (DirectSum.of _ n f) (DirectSum.of _ m g) =
       DirectSum.of _ (n + m) (f.comp g rfl) := by simp [totalComp, compHomogeneous]
 
-private lemma compDS_zero_left {A C D : GradedObject ℤ B} (g : TotalHom B C D) :
+private lemma compDS_zero_left {A C D : CategoryTheory.GradedObject ℤ B} (g : TotalHom B C D) :
     totalComp B (0 : TotalHom B A C) g = 0 := map_zero (totalComp B) ▸ rfl
 
-private lemma compDS_add_left {A C D : GradedObject ℤ B}
+private lemma compDS_add_left {A C D : CategoryTheory.GradedObject ℤ B}
     (f f' : TotalHom B A C) (g : TotalHom B C D) :
     totalComp B (f + f') g = totalComp B f g + totalComp B f' g :=
   DFunLike.congr_fun (map_add (totalComp B) f f') g
 
-private lemma compDS_zero_right {A C D : GradedObject ℤ B} (f : TotalHom B A C) :
+private lemma compDS_zero_right {A C D : CategoryTheory.GradedObject ℤ B} (f : TotalHom B A C) :
     totalComp B f (0 : TotalHom B C D) = 0 := map_zero (totalComp B f)
 
-private lemma compDS_add_right {A C D : GradedObject ℤ B}
+private lemma compDS_add_right {A C D : CategoryTheory.GradedObject ℤ B}
     (f : TotalHom B A C) (g g' : TotalHom B C D) :
     totalComp B f (g + g') = totalComp B f g + totalComp B f g' := map_add (totalComp B f) g g'
 
 /-- The category structure with total morphisms on integer-graded objects. -/
 @[instance_reducible]
-def totalCategory : Category (GradedObject ℤ B) where
+def totalCategory : CategoryTheory.Category (CategoryTheory.GradedObject ℤ B) where
   Hom := TotalHom B
   id := totalId B
   comp := fun f g ↦ totalComp B f g
@@ -244,7 +246,7 @@ def totalCategory : Category (GradedObject ℤ B) where
 
 /-- The preadditive structure on total morphisms. -/
 @[instance_reducible]
-def totalPreadditive : @Preadditive (GradedObject ℤ B) (totalCategory B) := by
+def totalPreadditive : @CategoryTheory.Preadditive (CategoryTheory.GradedObject ℤ B) (totalCategory B) := by
   letI := totalCategory B
   exact
     { homGroup := fun A C ↦ inferInstanceAs (AddCommGroup (TotalHom B A C))
@@ -252,21 +254,21 @@ def totalPreadditive : @Preadditive (GradedObject ℤ B) (totalCategory B) := by
       comp_add := by intros; exact compDS_add_right B _ _ _ }
 
 /-- The submodule of total morphisms supported in one degree. -/
-abbrev homogeneousSubmodule (A C : GradedObject ℤ B) (n : ℤ) :
+abbrev homogeneousSubmodule (A C : CategoryTheory.GradedObject ℤ B) (n : ℤ) :
     Submodule ℤ (TotalHom B A C) :=
   LinearMap.range (DirectSum.lof ℤ ℤ
     (fun n ↦ Cochain (zeroDifferentialComplex B A) (zeroDifferentialComplex B C) n) n)
 
 /-- A homogeneous component is linearly equivalent to its image among total morphisms. -/
 @[implicit_reducible]
-noncomputable def homogeneousEquiv (A C : GradedObject ℤ B) (n : ℤ) :
+noncomputable def homogeneousEquiv (A C : CategoryTheory.GradedObject ℤ B) (n : ℤ) :
     Cochain (zeroDifferentialComplex B A) (zeroDifferentialComplex B C) n ≃ₗ[ℤ]
       homogeneousSubmodule B A C n :=
   LinearEquiv.ofInjective (DirectSum.lof ℤ ℤ _ n) fun _ _ h ↦ DirectSum.of_injective n h
 
 /-- The direct-sum decomposition of total morphisms into homogeneous submodules. -/
 @[instance_reducible]
-noncomputable def homDecomposition (A C : GradedObject ℤ B) :
+noncomputable def homDecomposition (A C : CategoryTheory.GradedObject ℤ B) :
     DirectSum.Decomposition (homogeneousSubmodule B A C) := by
   let e := DirectSum.congrLinearEquiv (fun n ↦ homogeneousEquiv B A C n)
   have h : DirectSum.coeLinearMap (homogeneousSubmodule B A C) ∘ₗ e.toLinearMap =
@@ -287,11 +289,11 @@ noncomputable def homDecomposition (A C : GradedObject ℤ B) :
 /-- The integer grading of the category of total morphisms. -/
 @[instance_reducible]
 noncomputable def totalGrading :
-    @GradedCategory ℤ inferInstance (GradedObject ℤ B)
+    @GradedCategory ℤ inferInstance (CategoryTheory.GradedObject ℤ B)
       (totalCategory B) (totalPreadditive B) := by
   letI := totalCategory B
   letI := totalPreadditive B
-  letI : Linear ℤ (GradedObject ℤ B) := Linear.preadditiveIntLinear
+  letI : CategoryTheory.Linear ℤ (CategoryTheory.GradedObject ℤ B) := CategoryTheory.Linear.preadditiveIntLinear
   exact
     { toLinear := inferInstance
       grade := homogeneousSubmodule B
@@ -319,10 +321,10 @@ noncomputable def gradedCategoryData : GradedCategoryData B where
 /-- The degree-zero category of the bundled graded category of graded objects. -/
 @[instance_reducible]
 noncomputable def degreeZeroCategory :
-    Category.{v} (GradedCategory.DegreeZero ℤ (GradedObject ℤ B)) := by
-  letI : Category.{v} (GradedObject ℤ B) := (gradedCategoryData B).category
-  letI : Preadditive (GradedObject ℤ B) := (gradedCategoryData B).preadditive
-  letI : GradedCategory ℤ (GradedObject ℤ B) := (gradedCategoryData B).graded
+    CategoryTheory.Category.{v} (GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B)) := by
+  letI : CategoryTheory.Category.{v} (CategoryTheory.GradedObject ℤ B) := (gradedCategoryData B).category
+  letI : CategoryTheory.Preadditive (CategoryTheory.GradedObject ℤ B) := (gradedCategoryData B).preadditive
+  letI : GradedCategory ℤ (CategoryTheory.GradedObject ℤ B) := (gradedCategoryData B).graded
   infer_instance
 
 /-- Degree-zero homogeneous maps of graded objects are precisely the componentwise maps: the
@@ -331,18 +333,18 @@ ordinary category of graded objects. -/
 @[stacks 09MM]
 noncomputable def degreeZeroEquivalence :
     { E : @CategoryTheory.Equivalence
-        (GradedCategory.DegreeZero ℤ (GradedObject ℤ B)) (GradedObject ℤ B)
-        (degreeZeroCategory B) (GradedObject.categoryOfGradedObjects ℤ) //
+        (GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B)) (CategoryTheory.GradedObject ℤ B)
+        (degreeZeroCategory B) (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ) //
       let F := @CategoryTheory.Equivalence.functor
-        (GradedCategory.DegreeZero ℤ (GradedObject ℤ B)) (GradedObject ℤ B)
-        (degreeZeroCategory B) (GradedObject.categoryOfGradedObjects ℤ) E
-      (∀ X : GradedCategory.DegreeZero ℤ (GradedObject ℤ B),
+        (GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B)) (CategoryTheory.GradedObject ℤ B)
+        (degreeZeroCategory B) (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ) E
+      (∀ X : GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B),
         @CategoryTheory.Functor.obj _ (degreeZeroCategory B) _
-          (GradedObject.categoryOfGradedObjects ℤ) F X = X) ∧
-      (∀ (X Y : GradedCategory.DegreeZero ℤ (GradedObject ℤ B))
+          (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ) F X = X) ∧
+      (∀ (X Y : GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B))
           (f : @Quiver.Hom _ (degreeZeroCategory B).toQuiver X Y) (i : ℤ),
         HEq ((@CategoryTheory.Functor.map _ (degreeZeroCategory B) _
-          (GradedObject.categoryOfGradedObjects ℤ) F X Y f) i)
+          (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ) F X Y f) i)
           (((DirectSum.component ℤ ℤ
             (fun n ↦ Cochain
               (zeroDifferentialComplex B X)
@@ -350,52 +352,52 @@ noncomputable def degreeZeroEquivalence :
             ((gradedCategoryData B).homEquiv X Y f.val)).v
               i i (add_zero i))) } := by
   let G := gradedCategoryData B
-  letI : Category.{v} (GradedObject ℤ B) := G.category
-  letI : Preadditive (GradedObject ℤ B) := G.preadditive
-  letI : GradedCategory ℤ (GradedObject ℤ B) := G.graded
-  letI : Linear ℤ B := Linear.preadditiveIntLinear
-  letI : Category.{v} (GradedCategory.DegreeZero ℤ (GradedObject ℤ B)) :=
+  letI : CategoryTheory.Category.{v} (CategoryTheory.GradedObject ℤ B) := G.category
+  letI : CategoryTheory.Preadditive (CategoryTheory.GradedObject ℤ B) := G.preadditive
+  letI : GradedCategory ℤ (CategoryTheory.GradedObject ℤ B) := G.graded
+  letI : CategoryTheory.Linear ℤ B := CategoryTheory.Linear.preadditiveIntLinear
+  letI : CategoryTheory.Category.{v} (GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B)) :=
     degreeZeroCategory B
-  letI : Category.{max 0 v} (CochainComplex B ℤ) := inferInstance
-  letI : Linear ℤ (CochainComplex B ℤ) := Linear.preadditiveIntLinear
-  letI : Limits.HasZeroMorphisms B := inferInstance
-  let zeroC (X : GradedObject ℤ B) := zeroDifferentialComplex B X
-  let compFamily {X Y : GradedObject ℤ B}
-      (f : @Quiver.Hom _ (GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y) :
+  letI : CategoryTheory.Category.{max 0 v} (CochainComplex B ℤ) := inferInstance
+  letI : CategoryTheory.Linear ℤ (CochainComplex B ℤ) := CategoryTheory.Linear.preadditiveIntLinear
+  letI : CategoryTheory.Limits.HasZeroMorphisms B := inferInstance
+  let zeroC (X : CategoryTheory.GradedObject ℤ B) := zeroDifferentialComplex B X
+  let compFamily {X Y : CategoryTheory.GradedObject ℤ B}
+      (f : @Quiver.Hom _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y) :
       Cochain (zeroC X) (zeroC Y) 0 :=
     Cochain.ofHom
       { f := f, comm' := fun _ _ _ ↦ by simp [zeroC, zeroDifferentialComplex] }
-  let rep {X Y : GradedObject ℤ B}
+  let rep {X Y : CategoryTheory.GradedObject ℤ B}
       (f : @Quiver.Hom _ (degreeZeroCategory B).toQuiver X Y) :
       Cochain (zeroC X) (zeroC Y) 0 :=
     Classical.choose ((G.mem_grade_iff X Y 0 f.val).mp f.property)
-  let repSpec {X Y : GradedObject ℤ B}
+  let repSpec {X Y : CategoryTheory.GradedObject ℤ B}
       (f : @Quiver.Hom _ (degreeZeroCategory B).toQuiver X Y) :
       DirectSum.of _ 0 (rep f) = G.homEquiv X Y f.val :=
     Classical.choose_spec ((G.mem_grade_iff X Y 0 f.val).mp f.property)
-  let componentMap {X Y : GradedObject ℤ B}
+  let componentMap {X Y : CategoryTheory.GradedObject ℤ B}
       (f : @Quiver.Hom _ (degreeZeroCategory B).toQuiver X Y) :
-      @Quiver.Hom _ (GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y :=
+      @Quiver.Hom _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y :=
     fun i => ((DirectSum.component ℤ ℤ
       (fun n ↦ Cochain (zeroC X) (zeroC Y) n) 0)
       (G.homEquiv X Y f.val)).v i i (add_zero i)
-  let componentMapId : ∀ X : GradedObject ℤ B,
-      componentMap (@CategoryStruct.id _
+  let componentMapId : ∀ X : CategoryTheory.GradedObject ℤ B,
+      componentMap (@CategoryTheory.CategoryStruct.id _
         (degreeZeroCategory B).toCategoryStruct X) =
-        @CategoryStruct.id _ (GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct X := by
+        @CategoryTheory.CategoryStruct.id _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct X := by
     intro X
     funext i
     change ((DirectSum.component ℤ ℤ
       (fun n ↦ Cochain (zeroC X) (zeroC X) n) 0)
-      (G.homEquiv X X (@CategoryStruct.id _ G.category.toCategoryStruct X))).v i i
+      (G.homEquiv X X (@CategoryTheory.CategoryStruct.id _ G.category.toCategoryStruct X))).v i i
       (add_zero i) = 𝟙 (X i)
     rw [G.id_homogeneous, ← DirectSum.lof_eq_of (R := ℤ)]
     simp [zeroC, zeroDifferentialComplex, DirectSum.component.lof_self]
-  let componentMapComp : ∀ {X Y Z : GradedObject ℤ B}
+  let componentMapComp : ∀ {X Y Z : CategoryTheory.GradedObject ℤ B}
       (f : @Quiver.Hom _ (degreeZeroCategory B).toQuiver X Y)
       (g : @Quiver.Hom _ (degreeZeroCategory B).toQuiver Y Z),
       componentMap ((degreeZeroCategory B).toCategoryStruct.comp f g) =
-        (GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.comp
+        (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.comp
           (componentMap f) (componentMap g) := by
     intro X Y Z f g
     funext i
@@ -416,32 +418,32 @@ noncomputable def degreeZeroEquivalence :
     rw [← hf, ← hg, G.comp_homogeneous 0 0 (rep g) (rep f)]
     simp only [← DirectSum.lof_eq_of (R := ℤ)]
     simp [zeroC, zeroDifferentialComplex]
-  let toHom {X Y : GradedObject ℤ B}
-      (f : @Quiver.Hom _ (GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y) :
+  let toHom {X Y : CategoryTheory.GradedObject ℤ B}
+      (f : @Quiver.Hom _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y) :
       @Quiver.Hom _ (degreeZeroCategory B).toQuiver X Y :=
     ⟨(G.homEquiv X Y).symm (DirectSum.of _ 0 (compFamily f)),
       (G.mem_grade_iff X Y 0 _).mpr ⟨compFamily f, rfl⟩⟩
-  let toHomId : ∀ X : GradedObject ℤ B,
-      toHom ((GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.id X) =
+  let toHomId : ∀ X : CategoryTheory.GradedObject ℤ B,
+      toHom ((CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.id X) =
         (degreeZeroCategory B).toCategoryStruct.id X := by
     intro X
     apply Subtype.ext
     apply (G.homEquiv X X).injective
     change DirectSum.of _ 0 (compFamily
-      ((GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.id X)) =
-      G.homEquiv X X (@CategoryStruct.id _ G.category.toCategoryStruct X)
+      ((CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.id X)) =
+      G.homEquiv X X (@CategoryTheory.CategoryStruct.id _ G.category.toCategoryStruct X)
     rw [G.id_homogeneous]
     congr 1
-  let toHomComp : ∀ {X Y Z : GradedObject ℤ B}
-      (f : @Quiver.Hom _ (GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y)
-      (g : @Quiver.Hom _ (GradedObject.categoryOfGradedObjects ℤ).toQuiver Y Z),
-      toHom ((GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.comp f g) =
+  let toHomComp : ∀ {X Y Z : CategoryTheory.GradedObject ℤ B}
+      (f : @Quiver.Hom _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y)
+      (g : @Quiver.Hom _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toQuiver Y Z),
+      toHom ((CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.comp f g) =
         (degreeZeroCategory B).toCategoryStruct.comp (toHom f) (toHom g) := by
     intro X Y Z f g
     apply Subtype.ext
     apply (G.homEquiv X Z).injective
     change DirectSum.of _ 0 (compFamily
-        ((GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.comp f g)) =
+        ((CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toCategoryStruct.comp f g)) =
       G.homEquiv X Z (G.category.toCategoryStruct.comp
         ((G.homEquiv X Y).symm (DirectSum.of _ 0 (compFamily f)))
         ((G.homEquiv Y Z).symm (DirectSum.of _ 0 (compFamily g))))
@@ -449,14 +451,14 @@ noncomputable def degreeZeroEquivalence :
     congr 1
     ext i
     simp [compFamily, zeroC, zeroDifferentialComplex]
-  let componentMapToHom : ∀ {X Y : GradedObject ℤ B}
-      (f : @Quiver.Hom _ (GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y),
+  let componentMapToHom : ∀ {X Y : CategoryTheory.GradedObject ℤ B}
+      (f : @Quiver.Hom _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ).toQuiver X Y),
       componentMap (toHom f) = f := by
     intro X Y f
     funext i
     simp [componentMap, toHom, DirectSum.component.lof_self,
       ← DirectSum.lof_eq_of (R := ℤ), compFamily, zeroC, zeroDifferentialComplex]
-  let toHomComponentMap : ∀ {X Y : GradedObject ℤ B}
+  let toHomComponentMap : ∀ {X Y : CategoryTheory.GradedObject ℤ B}
       (f : @Quiver.Hom _ (degreeZeroCategory B).toQuiver X Y),
       toHom (componentMap f) = f := by
     intro X Y f
@@ -472,41 +474,42 @@ noncomputable def degreeZeroEquivalence :
       (G.homEquiv X Y f.val)).v i i (add_zero i) = (rep f).v i i (add_zero i)
     rw [← repSpec f]
     simp [← DirectSum.lof_eq_of (R := ℤ)]
-  letI : Category.{v} (GradedObject ℤ B) := GradedObject.categoryOfGradedObjects ℤ
+  letI : CategoryTheory.Category.{v} (CategoryTheory.GradedObject ℤ B) := CategoryTheory.GradedObject.categoryOfGradedObjects ℤ
   let F : @CategoryTheory.Functor
-      (GradedCategory.DegreeZero ℤ (GradedObject ℤ B)) (degreeZeroCategory B)
-      (GradedObject ℤ B) (GradedObject.categoryOfGradedObjects ℤ) := {
+      (GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B)) (degreeZeroCategory B)
+      (CategoryTheory.GradedObject ℤ B) (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ) := {
     obj X := X
     map := componentMap
     map_id := componentMapId
     map_comp := componentMapComp }
   let H : @CategoryTheory.Functor
-      (GradedObject ℤ B) (GradedObject.categoryOfGradedObjects ℤ)
-      (GradedCategory.DegreeZero ℤ (GradedObject ℤ B)) (degreeZeroCategory B) := {
+      (CategoryTheory.GradedObject ℤ B) (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ)
+      (GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B)) (degreeZeroCategory B) := {
     obj X := X
     map := toHom
     map_id := toHomId
     map_comp := toHomComp }
   let η : (@CategoryTheory.Functor.id _ (degreeZeroCategory B)) ≅ (F ⋙ H) :=
-    NatIso.ofComponents (fun X => Iso.refl X)
+    CategoryTheory.NatIso.ofComponents (fun X => CategoryTheory.Iso.refl X)
       (by
         intro X Y f
         simpa [F, H] using (toHomComponentMap f).symm)
-  let ε : (H ⋙ F) ≅ (@CategoryTheory.Functor.id _ (GradedObject.categoryOfGradedObjects ℤ)) :=
-    NatIso.ofComponents (fun X => Iso.refl X)
+  let ε : (H ⋙ F) ≅ (@CategoryTheory.Functor.id _ (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ)) :=
+    CategoryTheory.NatIso.ofComponents (fun X => CategoryTheory.Iso.refl X)
       (by
         intro X Y f
         simpa [F, H] using componentMapToHom f)
   let E : @CategoryTheory.Equivalence
-      (GradedCategory.DegreeZero ℤ (GradedObject ℤ B)) (GradedObject ℤ B)
-      (degreeZeroCategory B) (GradedObject.categoryOfGradedObjects ℤ) :=
+      (GradedCategory.DegreeZero ℤ (CategoryTheory.GradedObject ℤ B)) (CategoryTheory.GradedObject ℤ B)
+      (degreeZeroCategory B) (CategoryTheory.GradedObject.categoryOfGradedObjects ℤ) :=
     { functor := F
       inverse := H
       unitIso := η
       counitIso := ε
       functor_unitIso_comp := by
         intro X
-        simp [F, H, η, ε, componentMapId, NatIso.ofComponents_hom_app, Iso.refl_hom] }
+        simp [F, H, η, ε, componentMapId, CategoryTheory.NatIso.ofComponents_hom_app, CategoryTheory.Iso.refl_hom] }
   exact ⟨E, fun _ => rfl, fun _ _ _ _ => HEq.rfl⟩
 
 end CategoryTheory.GradedObject
+end Stacks

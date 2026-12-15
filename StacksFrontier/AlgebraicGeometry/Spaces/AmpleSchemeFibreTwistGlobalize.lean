@@ -34,17 +34,19 @@ of a global section of `𝒢` over the preimage `X_V` of some open neighbourhood
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section
 
@@ -59,12 +61,12 @@ theorem isFlat_stalkPointToOpen :
   holdsOnEveryEtaleChart_yoneda_map B S hS
     AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget (stalkPointToOpen Y W hy)
     (by
-      change Flat (W.fromSpecStalkOfMem y hy)
-      have h1 : Flat (W.fromSpecStalkOfMem y hy ≫ W.ι) := by
-        rw [Scheme.Opens.fromSpecStalkOfMem_ι W y hy]
+      change AlgebraicGeometry.Flat (W.fromSpecStalkOfMem y hy)
+      have h1 : AlgebraicGeometry.Flat (W.fromSpecStalkOfMem y hy ≫ W.ι) := by
+        rw [AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι W y hy]
         exact AlgebraicGeometry.flat_fromSpecStalk _ y
       exact (MorphismProperty.IsStableUnderBaseChange.hasOfPostcompProperty_monomorphisms
-        (P := @Flat)).of_postcomp _ W.ι (inferInstanceAs (Mono W.ι)) h1)
+        (P := @AlgebraicGeometry.Flat)).of_postcomp _ W.ι (inferInstanceAs (Mono W.ι)) h1)
 
 end
 
@@ -266,10 +268,10 @@ section Lift
 variable {Y : BigFppfOver B S hS}
   [_root_.AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj Y)]
   {y : (BigFppfOver.toScheme B S hS).obj Y} {W : ((BigFppfOver.toScheme B S hS).obj Y).Opens}
-  (hy : y ∈ W) (hWaff : IsAffineOpen W)
+  (hy : y ∈ W) (hWaff : AlgebraicGeometry.IsAffineOpen W)
   {X : AlgebraicSpaces B S hS} (f : X ⟶ representedAlgebraicSpace B S hS Y)
   (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-  (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+  (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
   {XW : AlgebraicSpaces B S hS} (pW : XW ⟶ X)
   (fW : XW ⟶ representedAlgebraicSpace B S hS (openSiteObject B S hS Y W))
   (hW : IsPullback pW fW f (representedSpaceMap B S hS (openSiteObjectHom B S hS Y W)))
@@ -438,14 +440,14 @@ theorem exists_open_restrictSectionAlong_eq_of_stalkBaseChange
         ∀ (jV : yoneda.obj U ⟶ XV.obj) (h : jV ≫ pV.hom = p),
           ∃ s : spaceModuleSections XV ((modulePullback B S hS pV).obj G),
             restrictSectionAlong pV U jV p h G s = t := by
-  have : IsAffine (chartScheme (idEtaleChart B S hS (openSiteObject B S hS Y W))) := hWaff
+  have : AlgebraicGeometry.IsAffine (chartScheme (idEtaleChart B S hS (openSiteObject B S hS Y W))) := hWaff
   have : IsIso (idEtaleChart B S hS (openSiteObject B S hS Y W)).obj.hom :=
     inferInstanceAs (IsIso (𝟙 _))
   have : IsIso (idEtaleChart B S hS (stalkPointObject Y y)).obj.hom :=
     inferInstanceAs (IsIso (𝟙 _))
-  have : IsAffine (chartScheme (idEtaleChart B S hS (stalkPointObject Y y))) :=
+  have : AlgebraicGeometry.IsAffine (chartScheme (idEtaleChart B S hS (stalkPointObject Y y))) :=
     isAffine_stalkPointObject Y y
-  have hN : ((modulePullback B S hS pW).obj G).IsQuasicoherentOnSite :=
+  have hN : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS pW).obj G)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS pW G hG
   have hfWqc : IsQuasiCompact B S hS fW.hom :=
     isQuasiCompact_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS hW) hfqc
@@ -495,3 +497,4 @@ end Lift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

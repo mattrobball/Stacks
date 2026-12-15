@@ -56,6 +56,7 @@ adjunctions: they are unique up to unique isomorphism, and the statement holds f
 * [Stacks Project, Tag 08GW](https://stacks.math.columbia.edu/tag/08GW)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -64,7 +65,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open CategoryTheory.PushforwardMayerVietoris
 
@@ -99,20 +100,21 @@ theorem exists_mem_distTriang_map_biprodLift_biprodDesc_conj
     isomorphic_distinguished _ hGT _ (Triangle.isoMk _ _ (Iso.refl _)
     (biprod.mapIso eA.symm eA'.symm ≪≫ (G.mapBiprod A A').symm) eP.symm ?_ ?_ ?_)⟩
   · dsimp
-    rw [Category.id_comp, biprod.mapIso_hom, Iso.symm_hom, Iso.symm_hom, biprod.lift_map_assoc]
+    rw [Category.id_comp, biprod.mapIso_hom, Iso.symm_hom, Iso.symm_hom, Limits.biprod.lift_map_assoc]
     simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, biprod.lift_mapBiprod]
   · apply biprod.hom_ext' <;> dsimp <;>
     simp only [biprod.inl_desc_assoc, biprod.inr_desc_assoc, Category.assoc, Iso.hom_inv_id,
       Category.comp_id, biprod.mapIso_hom, Iso.symm_hom, biprod.inl_map_assoc,
       biprod.inr_map_assoc, Functor.mapBiprod_inv, ← G.map_comp, biprod.inl_desc, biprod.inr_desc]
   · dsimp
-    simp only [Functor.map_id, Category.comp_id]
+    simp only [CategoryTheory.Functor.map_id, Category.comp_id]
 
 end CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] HasDerivedCategory.standard isGrothendieckAbelian_modules
   enoughInjectives_modules
@@ -427,7 +429,7 @@ theorem coherator_edsMayerVietoris_triangle
   have : adjX.IsTriangulated := Adjunction.IsTriangulated.mk' adjX
   obtain ⟨δ, hT⟩ :=
     exists_mem_distTriang_edsDerivedRestrictPushMayerVietorisLowerShriek B S hS hsq K
-  exact exists_mem_distTriang_map_biprodLift_biprodDesc_conj
+  exact CategoryTheory.Pretriangulated.exists_mem_distTriang_map_biprodLift_biprodDesc_conj
     (DQX ⋙ (qcohDerivedCategoryB B S hS W).ι) _ _ _ _ δ hT _ _ _
 
 end Remark
@@ -435,3 +437,4 @@ end Remark
 end AlgebraicGeometry.Space
 
 end
+end Stacks

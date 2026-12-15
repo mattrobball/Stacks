@@ -43,13 +43,15 @@ side, and [Stacks, Tag 0EYP] at set coefficients is
 * [Stacks Project, Tag 0EYP](https://stacks.math.columbia.edu/tag/0EYP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The library's small étale sheaf descent functor is an equivalence exactly when the descent
 functor of the explicit pseudofunctor of small étale sheaves and their inverse images is. -/
@@ -78,15 +80,15 @@ pseudofunctor of small étale sheaves and their inverse images. -/
 @[sga "4 VIII 9.4"]
 theorem smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_isIntegralHom_of_surjective
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [Surjective (B.inclusion.map f)] [IsIntegralHom (B.inclusion.map f)] :
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] :
     (smallEtaleSheafInverseImageDescentFunctor B f).IsEquivalence := by
   have := preservesPullbacks_bigEtaleSiteInclusion B
-  let XX := ChosenPullback.ofHasPullback f f
-  let ZZ := ChosenPullback.ofHasPullback XX.p f
-  have h₁ : IsIntegralHom (B.inclusion.map XX.p₁) :=
-    MorphismProperty.of_isPullback (P := @IsIntegralHom)
+  let XX := CategoryTheory.Limits.ChosenPullback.ofHasPullback f f
+  let ZZ := CategoryTheory.Limits.ChosenPullback.ofHasPullback XX.p f
+  have h₁ : AlgebraicGeometry.IsIntegralHom (B.inclusion.map XX.p₁) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsIntegralHom)
       (B.inclusion.map_isPullback XX.isPullback.flip) ‹_›
-  have hp : IsIntegralHom (B.inclusion.map XX.p) := by
+  have hp : AlgebraicGeometry.IsIntegralHom (B.inclusion.map XX.p) := by
     rw [← XX.hp₁, B.inclusion.map_comp]
     infer_instance
   exact
@@ -108,7 +110,7 @@ This is the content of [Stacks, Tag 0GEZ], also stated in the module
 @[sga "4 VIII 9.4"]
 theorem smallEtaleSheafDescentFunctor_isEquivalence_of_isIntegralHom_of_surjective
     (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-    [Surjective (B.inclusion.map f)] [IsIntegralHom (B.inclusion.map f)] :
+    [AlgebraicGeometry.Surjective (B.inclusion.map f)] [AlgebraicGeometry.IsIntegralHom (B.inclusion.map f)] :
     (smallEtaleSheafDescentFunctor B f).IsEquivalence :=
   (isEquivalence_smallEtaleSheafDescentFunctor_iff B f).2
     (smallEtaleSheafInverseImageDescentFunctor_isEquivalence_of_isIntegralHom_of_surjective B f)
@@ -116,3 +118,4 @@ theorem smallEtaleSheafDescentFunctor_isEquivalence_of_isIntegralHom_of_surjecti
 end AlgebraicGeometry
 
 end
+end Stacks

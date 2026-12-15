@@ -75,9 +75,10 @@ determined by its source and its image in `R`.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -538,7 +539,7 @@ private noncomputable def fiberTranslatePair
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows) :
-    pullback (z ≫ H.source) H.source ⟶
+    Limits.pullback (z ≫ H.source) H.source ⟶
       Deformation.composableArrows H.objects H.arrows H.source H.target := by
   let inv := (Deformation.existsUnique_inverse H).choose
   let fst := pullback.fst (z ≫ H.source) H.source
@@ -550,14 +551,14 @@ private noncomputable def fiberTranslatePair
       ext p
       apply Subtype.ext
       dsimp [Deformation.composableArrows]
-      change (snd.app T' ((pullback (z ≫ H.source) H.source).map f p),
-          inv.app T' (z.app T' (fst.app T' ((pullback (z ≫ H.source) H.source).map f p)))) =
+      change (snd.app T' ((Limits.pullback (z ≫ H.source) H.source).map f p),
+          inv.app T' (z.app T' (fst.app T' ((Limits.pullback (z ≫ H.source) H.source).map f p)))) =
         (H.arrows.map f (snd.app T p),
           H.arrows.map f (inv.app T (z.app T (fst.app T p))))
       apply Prod.ext
       · exact NatTrans.naturality_apply snd f p
       · calc
-          inv.app T' (z.app T' (fst.app T' ((pullback (z ≫ H.source)
+          inv.app T' (z.app T' (fst.app T' ((Limits.pullback (z ≫ H.source)
               H.source).map f p))) =
               inv.app T' (z.app T' (A.map f (fst.app T p))) := by
             rw [NatTrans.naturality_apply fst]
@@ -587,7 +588,7 @@ private noncomputable def fiberTranslate
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows) :
-    pullback (z ≫ H.source) H.source ⟶ pullback (z ≫ H.target) H.source := by
+    Limits.pullback (z ≫ H.source) H.source ⟶ Limits.pullback (z ≫ H.target) H.source := by
   let pair := fiberTranslatePair H z
   refine pullback.lift (pullback.fst (z ≫ H.source) H.source)
     (pair ≫ H.comp) ?_
@@ -608,7 +609,7 @@ private noncomputable def fiberTranslateBackPair
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows) :
-    pullback (z ≫ H.target) H.source ⟶
+    Limits.pullback (z ≫ H.target) H.source ⟶
       Deformation.composableArrows H.objects H.arrows H.source H.target := by
   let fst := pullback.fst (z ≫ H.target) H.source
   let snd := pullback.snd (z ≫ H.target) H.source
@@ -619,13 +620,13 @@ private noncomputable def fiberTranslateBackPair
       ext p
       apply Subtype.ext
       dsimp [Deformation.composableArrows]
-      change (snd.app T' ((pullback (z ≫ H.target) H.source).map f p),
-          z.app T' (fst.app T' ((pullback (z ≫ H.target) H.source).map f p))) =
+      change (snd.app T' ((Limits.pullback (z ≫ H.target) H.source).map f p),
+          z.app T' (fst.app T' ((Limits.pullback (z ≫ H.target) H.source).map f p))) =
         (H.arrows.map f (snd.app T p), H.arrows.map f (z.app T (fst.app T p)))
       apply Prod.ext
       · exact NatTrans.naturality_apply snd f p
       · calc
-          z.app T' (fst.app T' ((pullback (z ≫ H.target) H.source).map f p)) =
+          z.app T' (fst.app T' ((Limits.pullback (z ≫ H.target) H.source).map f p)) =
               z.app T' (A.map f (fst.app T p)) := by
             rw [NatTrans.naturality_apply fst]
           _ = H.arrows.map f (z.app T (fst.app T p)) :=
@@ -641,7 +642,7 @@ private noncomputable def fiberTranslateBack
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows) :
-    pullback (z ≫ H.target) H.source ⟶ pullback (z ≫ H.source) H.source := by
+    Limits.pullback (z ≫ H.target) H.source ⟶ Limits.pullback (z ≫ H.source) H.source := by
   let pair := fiberTranslateBackPair H z
   refine pullback.lift (pullback.fst (z ≫ H.target) H.source)
     (pair ≫ H.comp) ?_
@@ -696,7 +697,7 @@ private noncomputable def unitOverTarget
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows)
     (unit : H.objects ⟶ H.arrows) (hunit : unit ≫ H.source = 𝟙 H.objects) :
-    A ⟶ pullback (z ≫ H.target) H.source :=
+    A ⟶ Limits.pullback (z ≫ H.target) H.source :=
   pullback.lift (𝟙 A) ((z ≫ H.target) ≫ unit) (by
     calc
       𝟙 A ≫ (z ≫ H.target) = z ≫ H.target := by simp
@@ -752,7 +753,7 @@ private theorem fiberTranslate_snd
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows)
     (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
-    (p : (pullback (z ≫ H.source) H.source).obj T) :
+    (p : (Limits.pullback (z ≫ H.source) H.source).obj T) :
     (ConcreteCategory.hom ((pullback.snd (z ≫ H.target) H.source).app T))
         ((ConcreteCategory.hom ((fiberTranslate H z).app T)) p) =
       translateArrow H T (z.app T
@@ -803,7 +804,7 @@ private theorem fiberTranslate_back_after_forward
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows) :
     fiberTranslate H z ≫ fiberTranslateBack H z =
-      𝟙 (pullback (z ≫ H.source) H.source) := by
+      𝟙 (Limits.pullback (z ≫ H.source) H.source) := by
   apply pullback.hom_ext
   · rw [Category.assoc, fiberTranslateBack_fst, fiberTranslate_fst, Category.id_comp]
   · ext T p
@@ -860,7 +861,7 @@ private theorem fiberTranslate_forward_after_back
     (H : Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ))
     {A : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} (z : A ⟶ H.arrows) :
     fiberTranslateBack H z ≫ fiberTranslate H z =
-      𝟙 (pullback (z ≫ H.target) H.source) := by
+      𝟙 (Limits.pullback (z ≫ H.target) H.source) := by
   apply pullback.hom_ext
   · rw [Category.assoc, fiberTranslate_fst, fiberTranslateBack_fst, Category.id_comp]
   · ext T p
@@ -1044,7 +1045,7 @@ private lemma openSubspace_preimage
     (hG : AlgebraicGeometry.IsAlgebraicSpace C S hS G)
     (hZ : AlgebraicGeometry.Space.IsOpenSubspace C S hS Z) :
     AlgebraicGeometry.Space.IsOpenSubspace C S hS (Z.preimage f) := by
-  have hsquare := Subfunctor.isPullback_preimage f Z
+  have hsquare := CategoryTheory.Subfunctor.isPullback_preimage f Z
   have hAlg : AlgebraicGeometry.IsAlgebraicSpace C S hS (Z.preimage f).toFunctor :=
     AlgebraicGeometry.isAlgebraicSpace_of_iso C S hS hsquare.isoPullback
       (AlgebraicGeometry.isAlgebraicSpace_pullback C S hS Z.ι f hZ.1 hG hF)
@@ -1074,8 +1075,8 @@ private noncomputable def translateFiniteOpenPair
           (⟨H.objects, hObjects⟩ : AlgebraicGeometry.AlgebraicSpaces C S hS))
       T := by
   let eBase := pullback.congrHom hbase (rfl : H.source = H.source)
-  let eTranslate : pullback (z ≫ H.target) H.source ≅
-      pullback (z ≫ H.source) H.source :=
+  let eTranslate : Limits.pullback (z ≫ H.target) H.source ≅
+      Limits.pullback (z ≫ H.source) H.source :=
     ⟨fiberTranslateBack H z, fiberTranslate H z,
       fiberTranslate_forward_after_back H z,
       fiberTranslate_back_after_forward H z⟩
@@ -1087,11 +1088,11 @@ private noncomputable def translateFiniteOpenPair
       pullback.fst (z ≫ H.source) H.source :=
     pullback_congrHom_inv_fst hbase
   let hOld : AlgebraicGeometry.IsAlgebraicSpace C S hS
-      (pullback p.toBase.hom H.source) :=
+      (Limits.pullback p.toBase.hom H.source) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback C S hS p.toBase.hom H.source
       T.property hArrows hObjects
   let hNew : AlgebraicGeometry.IsAlgebraicSpace C S hS
-      (pullback (z ≫ H.target) H.source) :=
+      (Limits.pullback (z ≫ H.target) H.source) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback C S hS (z ≫ H.target) H.source
       T.property hArrows hObjects
   refine ⟨ObjectProperty.homMk (z ≫ H.target), p.subspace.preimage κ, ?_, ?_⟩
@@ -1121,7 +1122,7 @@ private noncomputable def translateFiniteOpenPair
       · intro s m hm₁ hm₂
         apply (cancel_mono κ).mp
         simpa using hm₁
-    have hpre := Subfunctor.isPullback_preimage κ p.subspace
+    have hpre := CategoryTheory.Subfunctor.isPullback_preimage κ p.subspace
     have hproj : IsPullback (p.subspace.fromPreimage κ)
         ((p.subspace.preimage κ).ι ≫ targetFst)
         (p.subspace.ι ≫ sourceFst) (𝟙 T.obj) := by
@@ -1472,7 +1473,7 @@ private theorem presheafPullback_ext
     {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
     {X Y Z : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Z) (g : Y ⟶ Z) (V : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
-    {a b : (pullback f g).obj V}
+    {a b : (Limits.pullback f g).obj V}
     (h₁ : (pullback.fst f g).app V a = (pullback.fst f g).app V b)
     (h₂ : (pullback.snd f g).app V a = (pullback.snd f g).app V b) : a = b :=
   ((Types.isPullback_iff _ _ _ _).mp
@@ -1483,7 +1484,7 @@ private theorem finitePairFiber_iff
     {X Y T : AlgebraicGeometry.AlgebraicSpaces C S hS} {f : X ⟶ Y}
     (p : AlgebraicGeometry.Space.FiniteOpenSubspace C S hS f T)
     (V : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
-    (a : (pullback p.toBase.hom f.hom).obj V) :
+    (a : (Limits.pullback p.toBase.hom f.hom).obj V) :
     finitePairFiber p V ((pullback.fst p.toBase.hom f.hom).app V a)
       ((pullback.snd p.toBase.hom f.hom).app V a) ↔ a ∈ p.subspace.obj V := by
   constructor
@@ -1736,7 +1737,7 @@ private theorem containsSection_of_range_le
     AlgebraicGeometry.Space.ContainsSection C S hS f σ hσ
       ((finiteOpenSubspaceEquiv C S hS f T).val v) := by
   set pair := (finiteOpenSubspaceEquiv C S hS f T).val v
-  let iUnit : T.obj ⟶ pullback pair.toBase.hom f.hom :=
+  let iUnit : T.obj ⟶ Limits.pullback pair.toBase.hom f.hom :=
     pullback.lift (𝟙 T.obj) (pair.toBase.hom ≫ σ.hom)
       (by simp only [Category.id_comp, Category.assoc, hσ, Category.comp_id])
   have hle : Subfunctor.range iUnit ≤ pair.subspace := by
@@ -2050,8 +2051,8 @@ public theorem nonempty_finitePartGroupoid
   have hbaseHom : universalOpen.toBase.hom = objectProjection.hom :=
     congrArg (fun f => f.hom) hbase
   let sourceFiberBase : arrows ⟶ G.objects := sourceMap ≫ universalOpen.toBase
-  let toSourceFiber : pullback sourceFiberBase.hom G.source.hom ⟶
-      pullback universalOpen.toBase.hom G.source.hom :=
+  let toSourceFiber : Limits.pullback sourceFiberBase.hom G.source.hom ⟶
+      Limits.pullback universalOpen.toBase.hom G.source.hom :=
     pullback.lift
       (pullback.fst sourceFiberBase.hom G.source.hom ≫ sourceMap.hom)
       (pullback.snd sourceFiberBase.hom G.source.hom)
@@ -2065,11 +2066,11 @@ public theorem nonempty_finitePartGroupoid
           _ = pullback.snd sourceFiberBase.hom G.source.hom ≫ G.source.hom :=
             pullback.condition)
   have hOldFiber : AlgebraicGeometry.IsAlgebraicSpace C S hS
-      (pullback universalOpen.toBase.hom G.source.hom) :=
+      (Limits.pullback universalOpen.toBase.hom G.source.hom) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback C S hS universalOpen.toBase.hom G.source.hom
       hqOpen.1 G.arrows.property G.objects.property
   have hNewFiber : AlgebraicGeometry.IsAlgebraicSpace C S hS
-      (pullback sourceFiberBase.hom G.source.hom) :=
+      (Limits.pullback sourceFiberBase.hom G.source.hom) :=
     AlgebraicGeometry.isAlgebraicSpace_pullback C S hS sourceFiberBase.hom G.source.hom
       arrows.property G.arrows.property G.objects.property
   let sourcePair : AlgebraicGeometry.Space.FiniteOpenSubspace C S hS G.source arrows := {
@@ -2078,7 +2079,7 @@ public theorem nonempty_finitePartGroupoid
     isOpen := openSubspace_preimage C S hS toSourceFiber universalOpen.subspace
       hOldFiber hNewFiber universalOpen.isOpen
     finite_projection := by
-      have hpre := Subfunctor.isPullback_preimage toSourceFiber universalOpen.subspace
+      have hpre := CategoryTheory.Subfunctor.isPullback_preimage toSourceFiber universalOpen.subspace
       have hbc : IsPullback toSourceFiber
           (pullback.fst sourceFiberBase.hom G.source.hom)
           (pullback.fst universalOpen.toBase.hom G.source.hom) sourceMap.hom := by
@@ -2109,7 +2110,7 @@ public theorem nonempty_finitePartGroupoid
       _ = (universalOpen.subspace.ι ≫
           pullback.snd universalOpen.toBase.hom G.source.hom) ≫ G.source.hom :=
             (Category.assoc _ _ _).symm
-  let sourceUnitPair : arrows.obj ⟶ pullback sourcePair.toBase.hom G.source.hom :=
+  let sourceUnitPair : arrows.obj ⟶ Limits.pullback sourcePair.toBase.hom G.source.hom :=
     pullback.lift (𝟙 arrows.obj) arrowProjection.hom (by simpa using hsourcePairBase)
   have hsourceUnitPair : sourceUnitPair ≫ toSourceFiber = universalOpen.subspace.ι := by
     have hf : toSourceFiber ≫ pullback.fst universalOpen.toBase.hom G.source.hom =
@@ -2175,7 +2176,7 @@ public theorem nonempty_finitePartGroupoid
   have hsourcePairFiber (V) (a : arrows.obj.obj V) (z : G.arrows.obj.obj V) :
       finitePairFiber sourcePair V a z ↔
         finitePairFiber universalOpen V (sourceMap.hom.app V a) z := by
-    have hpre := Subfunctor.isPullback_preimage toSourceFiber universalOpen.subspace
+    have hpre := CategoryTheory.Subfunctor.isPullback_preimage toSourceFiber universalOpen.subspace
     have hbc : IsPullback toSourceFiber
         (pullback.fst sourceFiberBase.hom G.source.hom)
         (pullback.fst universalOpen.toBase.hom G.source.hom) sourceMap.hom :=
@@ -2419,7 +2420,7 @@ public theorem nonempty_finitePartGroupoid
     exact (hcompTarget V b a h).symm.trans
       ((congrArg (targetMap.hom.app V) hc).trans
         (congrArg (fun k => k.app V (sourceMap.hom.app V a)) hunitTarget))
-  let compNat : pullback sourceMap.hom targetMap.hom ⟶ arrows.obj := {
+  let compNat : Limits.pullback sourceMap.hom targetMap.hom ⟶ arrows.obj := {
     app V := ↾ fun p => composeLift V
       ((pullback.fst sourceMap.hom targetMap.hom).app V p)
       ((pullback.snd sourceMap.hom targetMap.hom).app V p)
@@ -2428,7 +2429,7 @@ public theorem nonempty_finitePartGroupoid
     naturality := by
       intro V W k
       ext p
-      let pW := (pullback sourceMap.hom targetMap.hom).map k p
+      let pW := (Limits.pullback sourceMap.hom targetMap.hom).map k p
       have hpV : sourceMap.hom.app V ((pullback.fst sourceMap.hom targetMap.hom).app V p) =
           targetMap.hom.app V ((pullback.snd sourceMap.hom targetMap.hom).app V p) :=
         congrArg (fun f => f.app V p) (pullback.condition (f := sourceMap.hom) (g := targetMap.hom))
@@ -2870,3 +2871,4 @@ end Canonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

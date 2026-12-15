@@ -121,7 +121,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -232,7 +232,7 @@ public theorem formalPullbackModule_isCoherent_of_annihilated {X : Scheme.{u}}
     (Fsys : Stacks.Coherent.CoherentAdicSystems I)
     (α : Fsys.obj ⟶ ((completionFunctor X I).obj G).obj)
     (hα : IsKernelCokernelAnnihilatedByPower I α) :
-    (formalPullbackModule X I G Fsys α).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (formalPullbackModule X I G Fsys α)) := by
   refine formalPullbackModule_isCoherent I G Fsys α fun U => ?_
   obtain ⟨F, b, β, hβ, hK, hC⟩ := exists_local_algebraization I G Fsys α hα U
   have hFq : F.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent F.obj
@@ -860,7 +860,7 @@ fixed power is local on the base. The uniqueness there is read on `lim (F_n)`, a
 `completionMap_comp_eq_iff_limMap` turns it into the compatibility `d^∧ ∘ β = β'`. The conditions
 are exactly those of the source. -/
 @[stacks 0889 "part (1): algebraization of a map into a completion"]
-public theorem exists_unique_algebraization_of_isNoetherian {X : Scheme.{u}} [IsNoetherian X]
+public theorem exists_unique_algebraization_of_isNoetherian {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData)
     (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (Fsys : Stacks.Coherent.CoherentAdicSystems I)

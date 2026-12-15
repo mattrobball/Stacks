@@ -165,8 +165,8 @@ public theorem baseChangeNatTrans_val_app_top_pullbackSection (w : g' ≫ f = f'
     (F : X.Modules) (U : S.Opens) (hU : (⊤ : S'.Opens) ≤ g ⁻¹ᵁ U)
     (hU' : (⊤ : X'.Opens) ≤ g' ⁻¹ᵁ (f ⁻¹ᵁ U)) (a : F.val.obj (op (f ⁻¹ᵁ U))) :
     ((baseChangeNatTrans w).app F).val.app (op (⊤ : S'.Opens))
-        (Scheme.Modules.pullbackSection g ((Scheme.Modules.pushforward f).obj F) U ⊤ hU a) =
-      Scheme.Modules.pullbackSection g' F (f ⁻¹ᵁ U) ⊤ hU' a := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g ((Scheme.Modules.pushforward f).obj F) U ⊤ hU a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g' F (f ⁻¹ᵁ U) ⊤ hU' a := by
   set s := ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app
     ((Scheme.Modules.pushforward f).obj F)).val.app (op U) a with hs
   set u := ((Scheme.Modules.pullbackPushforwardAdjunction g').unit.app F).val.app
@@ -179,7 +179,7 @@ public theorem baseChangeNatTrans_val_app_top_pullbackSection (w : g' ≫ f = f'
       (Stacks.AlgebraicGeometry.ModuleBaseChange.unit_baseChangeNatTrans w F)).symm
   have hnat := PresheafOfModules.naturality_apply ((baseChangeNatTrans w).app F).val
     (homOfLE hU).op s
-  have hsrc : Scheme.Modules.pullbackSection g ((Scheme.Modules.pushforward f).obj F) U ⊤ hU a =
+  have hsrc : AlgebraicGeometry.Scheme.Modules.pullbackSection g ((Scheme.Modules.pushforward f).obj F) U ⊤ hU a =
       ((Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback g).obj F).val.map
         (homOfLE hU).op s := rfl
   rw [hsrc, hnat, hmate]
@@ -209,25 +209,25 @@ public theorem exists_pullbackSection_fromSpecStalk_eq {Y : Scheme.{u}} (ℱ : Y
     [ℱ.IsQuasicoherent] (y : Y)
     (z : Γ((Scheme.Modules.pullback (Y.fromSpecStalk y)).obj ℱ, ⊤)) :
     ∃ (V : Y.Opens) (hy : y ∈ V) (b : Γ(ℱ, V)),
-      Scheme.Modules.pullbackSection (Y.fromSpecStalk y) ℱ V ⊤
-        (le_preimage_fromSpecStalk_of_mem y V hy) b = z := by
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (Y.fromSpecStalk y) ℱ V ⊤
+        (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y V hy) b = z := by
   obtain ⟨U, hU, hyU, -⟩ := exists_isAffineOpen_mem_and_subset (x := y) (U := ⊤)
     (TopologicalSpace.Opens.mem_top y)
-  let := Scheme.Modules.pullbackSectionsModule (Y.fromSpecStalk y) ℱ U ⊤
-    (le_preimage_fromSpecStalk_of_mem y U hyU)
-  have := Scheme.Modules.isLocalizedModule_pullbackSectionₗ (Y.fromSpecStalk y) ℱ hU
-    (isAffineOpen_top (Spec (Y.presheaf.stalk y))) (le_preimage_fromSpecStalk_of_mem y U hyU)
-    (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl (isLocalization_sections_fromSpecStalk y hU hyU)
+  let := AlgebraicGeometry.Scheme.Modules.pullbackSectionsModule (Y.fromSpecStalk y) ℱ U ⊤
+    (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hyU)
+  have := AlgebraicGeometry.Scheme.Modules.isLocalizedModule_pullbackSectionₗ (Y.fromSpecStalk y) ℱ hU
+    (isAffineOpen_top (Spec (Y.presheaf.stalk y))) (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hyU)
+    (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl (AlgebraicGeometry.isLocalization_sections_fromSpecStalk y hU hyU)
   obtain ⟨⟨a, s⟩, hsz⟩ := IsLocalizedModule.surj
     (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl
-    (Scheme.Modules.pullbackSectionₗ (Y.fromSpecStalk y) ℱ U ⊤
-      (le_preimage_fromSpecStalk_of_mem y U hyU)) z
+    (AlgebraicGeometry.Scheme.Modules.pullbackSectionₗ (Y.fromSpecStalk y) ℱ U ⊤
+      (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hyU)) z
   let : Algebra Γ(Y, U) (Y.presheaf.stalk y) := (Y.presheaf.germ U y hyU).hom.toAlgebra
   have : IsLocalization.AtPrime (Y.presheaf.stalk y) (hU.primeIdealOf ⟨y, hyU⟩).asIdeal :=
     hU.isLocalization_stalk ⟨y, hyU⟩
   have hunit : IsUnit (((Y.fromSpecStalk y).appLE U ⊤
-      (le_preimage_fromSpecStalk_of_mem y U hyU)).hom s.val) := by
-    rw [fromSpecStalk_appLE_top_apply]
+      (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hyU)).hom s.val) := by
+    rw [AlgebraicGeometry.fromSpecStalk_appLE_top_apply]
     exact ((IsLocalization.AtPrime.isUnit_to_map_iff (Y.presheaf.stalk y)
       (hU.primeIdealOf ⟨y, hyU⟩).asIdeal s.val).mpr s.property).map
         (Scheme.ΓSpecIso (Y.presheaf.stalk y)).inv.hom
@@ -235,35 +235,35 @@ public theorem exists_pullbackSection_fromSpecStalk_eq {Y : Scheme.{u}} (ℱ : Y
   obtain ⟨V, hyV, s', hs'⟩ := TopCat.Presheaf.exists_germ_eq Y.presheaf
     ((Scheme.ΓSpecIso (Y.presheaf.stalk y)).hom.hom (↑v⁻¹))
   have hinv : ((Y.fromSpecStalk y).appLE V ⊤
-        (le_preimage_fromSpecStalk_of_mem y V hyV)).hom s' =
+        (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y V hyV)).hom s' =
       ↑v⁻¹ := by
-    rw [fromSpecStalk_appLE_top_apply y hyV s', hs']
+    rw [AlgebraicGeometry.fromSpecStalk_appLE_top_apply y hyV s', hs']
     exact ConcreteCategory.congr_hom (Scheme.ΓSpecIso (Y.presheaf.stalk y)).hom_inv_id _
   refine ⟨U ⊓ V, ⟨hyU, hyV⟩,
     (Y.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom s' •
       (ℱ.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op) a, ?_⟩
-  have h1 := pullbackSectionHom_smul (Y.fromSpecStalk y) ℱ (U ⊓ V) ⊤
-    (le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
+  have h1 := AlgebraicGeometry.pullbackSectionHom_smul (Y.fromSpecStalk y) ℱ (U ⊓ V) ⊤
+    (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
     ((Y.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom s')
     ((ℱ.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op) a)
-  have h2 := pullbackSectionHom_map (Y.fromSpecStalk y) ℱ U (U ⊓ V)
-    (inf_le_left : U ⊓ V ≤ U) ⊤ (le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
-    (le_preimage_fromSpecStalk_of_mem y U hyU) a
-  have h2' : pullbackSectionHom (Y.fromSpecStalk y) ℱ (U ⊓ V) ⊤
-        (le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
+  have h2 := AlgebraicGeometry.pullbackSectionHom_map (Y.fromSpecStalk y) ℱ U (U ⊓ V)
+    (inf_le_left : U ⊓ V ≤ U) ⊤ (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
+    (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hyU) a
+  have h2' : AlgebraicGeometry.pullbackSectionHom (Y.fromSpecStalk y) ℱ (U ⊓ V) ⊤
+        (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
         ((ℱ.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op) a) =
-      pullbackSectionHom (Y.fromSpecStalk y) ℱ U ⊤
-        (le_preimage_fromSpecStalk_of_mem y U hyU) a := h2
+      AlgebraicGeometry.pullbackSectionHom (Y.fromSpecStalk y) ℱ U ⊤
+        (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hyU) a := h2
   have h3 : ((Y.fromSpecStalk y).appLE (U ⊓ V) ⊤
-        (le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)).hom
+        (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)).hom
       ((Y.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom s') =
-      ((Y.fromSpecStalk y).appLE V ⊤ (le_preimage_fromSpecStalk_of_mem y V hyV)).hom s' := by
+      ((Y.fromSpecStalk y).appLE V ⊤ (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y V hyV)).hom s' := by
     rw [← CommRingCat.comp_apply, Scheme.Hom.map_appLE]
-  have hz : v.val • z = pullbackSectionHom (Y.fromSpecStalk y) ℱ U ⊤
-      (le_preimage_fromSpecStalk_of_mem y U hyU) a := by
+  have hz : v.val • z = AlgebraicGeometry.pullbackSectionHom (Y.fromSpecStalk y) ℱ U ⊤
+      (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y U hyU) a := by
     rw [hv]; exact hsz
-  change pullbackSectionHom (Y.fromSpecStalk y) ℱ (U ⊓ V) ⊤
-      (le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
+  change AlgebraicGeometry.pullbackSectionHom (Y.fromSpecStalk y) ℱ (U ⊓ V) ⊤
+      (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y (U ⊓ V) ⟨hyU, hyV⟩)
       ((Y.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom s' •
         (ℱ.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op) a) = z
   rw [h1, h3, hinv, h2', ← hz, smul_smul, Units.inv_mul, one_smul]
@@ -283,18 +283,18 @@ public theorem exists_pullbackSection_comp {A B C : Scheme.{u}} (p : A ⟶ B) (r
     (M : C.Modules) (U : C.Opens) (W : B.Opens) (V : A.Opens)
     (hr : W ≤ r ⁻¹ᵁ U) (hp : V ≤ p ⁻¹ᵁ W) (h : V ≤ (p ≫ r) ⁻¹ᵁ U)
     (h1 : ∀ s : Γ((Scheme.Modules.pullback r).obj M, W),
-      ∃ a : Γ(M, U), Scheme.Modules.pullbackSection r M U W hr a = s)
+      ∃ a : Γ(M, U), AlgebraicGeometry.Scheme.Modules.pullbackSection r M U W hr a = s)
     (h2 : ∀ t : Γ((Scheme.Modules.pullback p).obj ((Scheme.Modules.pullback r).obj M), V),
       ∃ s : Γ((Scheme.Modules.pullback r).obj M, W),
-        Scheme.Modules.pullbackSection p ((Scheme.Modules.pullback r).obj M) W V hp s = t)
+        AlgebraicGeometry.Scheme.Modules.pullbackSection p ((Scheme.Modules.pullback r).obj M) W V hp s = t)
     (t : Γ((Scheme.Modules.pullback (p ≫ r)).obj M, V)) :
-    ∃ a : Γ(M, U), Scheme.Modules.pullbackSection (p ≫ r) M U V h a = t := by
+    ∃ a : Γ(M, U), AlgebraicGeometry.Scheme.Modules.pullbackSection (p ≫ r) M U V h a = t := by
   obtain ⟨t', ht'⟩ := (sectionsEquivOfIso
     ((Scheme.Modules.pullbackComp p r).app M) V).surjective t
   obtain ⟨s, hs⟩ := h2 t'
   obtain ⟨a, ha⟩ := h1 s
   refine ⟨a, ?_⟩
-  rw [← Scheme.Modules.pullbackSection_comp p r M U W V hr hp h a, ha, hs]
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackSection_comp p r M U W V hr hp h a, ha, hs]
   exact ht'
 
 /-- **Pulling sections back along an isomorphism of schemes is surjective** (indeed bijective) on
@@ -303,11 +303,11 @@ global sections: the unit of the adjunction is an isomorphism there,
 public theorem exists_pullbackSection_top_of_isIso {A B : Scheme.{u}} (p : A ⟶ B) [IsIso p]
     (N : B.Modules) (h : (⊤ : A.Opens) ≤ p ⁻¹ᵁ (⊤ : B.Opens))
     (t : Γ((Scheme.Modules.pullback p).obj N, ⊤)) :
-    ∃ s : Γ(N, ⊤), Scheme.Modules.pullbackSection p N ⊤ ⊤ h s = t := by
+    ∃ s : Γ(N, ⊤), AlgebraicGeometry.Scheme.Modules.pullbackSection p N ⊤ ⊤ h s = t := by
   have := isIso_pullbackPushforwardAdjunction_unit_app p N
   obtain ⟨s, hs⟩ := (sectionsEquivOfIso
     (asIso ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app N)) ⊤).surjective t
-  exact ⟨s, (Scheme.Modules.pullbackSection_top p N h s).trans hs⟩
+  exact ⟨s, (AlgebraicGeometry.Scheme.Modules.pullbackSection_top p N h s).trans hs⟩
 
 /-- **Restricting sections to a closed subscheme cut out by `I ^ n` is surjective as soon as the
 quotient projection `M ⟶ M / I ^ n M` is surjective on global sections.** The two differ by the
@@ -321,7 +321,7 @@ public theorem exists_pullbackSection_top_of_surjective_cokernel_π {W : Scheme.
       (idealPowerMultiple I n M).ι).app (⊤ : W.Opens)))
     (h : (⊤ : Z.Opens) ≤ v ⁻¹ᵁ (⊤ : W.Opens))
     (t : Γ((Scheme.Modules.pullback v).obj M, ⊤)) :
-    ∃ m : Γ(M, ⊤), Scheme.Modules.pullbackSection v M ⊤ ⊤ h m = t := by
+    ∃ m : Γ(M, ⊤), AlgebraicGeometry.Scheme.Modules.pullbackSection v M ⊤ ⊤ h m = t := by
   obtain ⟨c, hc⟩ := (sectionsEquivOfIso
     (idealQuotientPushforwardIso I n M v hv) ⊤).surjective t
   obtain ⟨m, hm⟩ := hπ c
@@ -329,24 +329,24 @@ public theorem exists_pullbackSection_top_of_surjective_cokernel_π {W : Scheme.
   have hkey := congrArg (fun φ : M ⟶ (Scheme.Modules.pushforward v).obj
       ((Scheme.Modules.pullback v).obj M) => φ.val.app (op (⊤ : W.Opens)) m)
     (idealQuotientPushforwardMap_π I n M v hv)
-  refine (Scheme.Modules.pullbackSection_top v M h m).trans (hkey.symm.trans (Eq.trans ?_ hc))
+  refine (AlgebraicGeometry.Scheme.Modules.pullbackSection_top v M h m).trans (hkey.symm.trans (Eq.trans ?_ hc))
   exact congrArg (fun z => (idealQuotientPushforwardIso I n M v hv).hom.app (⊤ : W.Opens) z) hm
 
 /-- **Surjectivity of pulling sections back is transported along an isomorphism of modules.** -/
 public theorem exists_pullbackSection_of_iso {A B : Scheme.{u}} (k : B ⟶ A) {M N : A.Modules}
     (θ : M ≅ N) (U : A.Opens) (V : B.Opens) (h : V ≤ k ⁻¹ᵁ U)
     (hN : ∀ t : Γ((Scheme.Modules.pullback k).obj N, V),
-      ∃ a : Γ(N, U), Scheme.Modules.pullbackSection k N U V h a = t)
+      ∃ a : Γ(N, U), AlgebraicGeometry.Scheme.Modules.pullbackSection k N U V h a = t)
     (t : Γ((Scheme.Modules.pullback k).obj M, V)) :
-    ∃ a : Γ(M, U), Scheme.Modules.pullbackSection k M U V h a = t := by
+    ∃ a : Γ(M, U), AlgebraicGeometry.Scheme.Modules.pullbackSection k M U V h a = t := by
   obtain ⟨a, ha⟩ := hN (sectionsEquivOfIso
     ((Scheme.Modules.pullback k).mapIso θ) V t)
   refine ⟨θ.inv.app U a, ?_⟩
   refine (sectionsEquivOfIso
     ((Scheme.Modules.pullback k).mapIso θ) V).injective ?_
   refine Eq.trans ?_ ha
-  refine (Scheme.Modules.pullbackSection_naturality k θ.hom U V h (θ.inv.app U a)).trans ?_
-  exact congrArg (fun z => Scheme.Modules.pullbackSection k N U V h z)
+  refine (AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality k θ.hom U V h (θ.inv.app U a)).trans ?_
+  exact congrArg (fun z => AlgebraicGeometry.Scheme.Modules.pullbackSection k N U V h z)
     (congrArg (fun χ : N ⟶ N => Scheme.Modules.Hom.app χ U a) θ.inv_hom_id)
 
 /-- **The quotient projection `M ⟶ M / I ^ n M` is surjective on global sections as soon as
@@ -400,7 +400,7 @@ public theorem exists_pullbackSection_stalkBaseChangeι_eq (f : X ⟶ Y) [QuasiC
     [QuasiSeparated f] (y : Y) (G : X.Modules) [G.IsQuasicoherent]
     (t : Γ((Scheme.Modules.pullback (stalkBaseChangeι f y)).obj G, ⊤)) :
     ∃ (V : Y.Opens) (hy : y ∈ V) (a : Γ(G, f ⁻¹ᵁ V)),
-      Scheme.Modules.pullbackSection (stalkBaseChangeι f y) G (f ⁻¹ᵁ V) ⊤
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (stalkBaseChangeι f y) G (f ⁻¹ᵁ V) ⊤
         (top_le_preimage_stalkBaseChangeι f y V hy) a = t := by
   have : Flat (Y.fromSpecStalk y) := AlgebraicGeometry.flat_fromSpecStalk Y y
   have : ((Scheme.Modules.pushforward f).obj G).IsQuasicoherent :=
@@ -414,7 +414,7 @@ public theorem exists_pullbackSection_stalkBaseChangeι_eq (f : X ⟶ Y) [QuasiC
     ((Scheme.Modules.pushforward f).obj G) y z
   refine ⟨V, hyV, b, ?_⟩
   rw [← baseChangeNatTrans_val_app_top_pullbackSection H.w G V
-    (le_preimage_fromSpecStalk_of_mem y V hyV) (top_le_preimage_stalkBaseChangeι f y V hyV) b, hb]
+    (AlgebraicGeometry.le_preimage_fromSpecStalk_of_mem y V hyV) (top_le_preimage_stalkBaseChangeι f y V hyV) b, hb]
   exact hz
 
 end BaseChange
@@ -452,7 +452,7 @@ public theorem exists_pullbackSection_fiberToStalkBaseChange (f : X ⟶ Y) (y : 
       (idealPowerMultiple
         (infinitesimalBaseIdealSheaf f y) 1 M).ι).app (⊤ : (stalkBaseChange f y).Opens)))
     (r : Γ((Scheme.Modules.pullback (fiberToStalkBaseChange f y)).obj M, ⊤)) :
-    ∃ s : Γ(M, ⊤), Scheme.Modules.pullbackSection (fiberToStalkBaseChange f y) M ⊤ ⊤
+    ∃ s : Γ(M, ⊤), AlgebraicGeometry.Scheme.Modules.pullbackSection (fiberToStalkBaseChange f y) M ⊤ ⊤
       (le_preimage_top (fiberToStalkBaseChange f y) ⊤) s = r :=
   exists_pullbackSection_comp (fiberIsoInfinitesimalBaseIdealSubschemePow f y).hom
     (infinitesimalBaseIdealSheaf f y ^ 1).subschemeι M ⊤ ⊤ ⊤
@@ -488,7 +488,7 @@ public theorem exists_pullbackSection_eq_of_comp_eq (f : X ⟶ Y) [QuasiCompact 
     (hle : ∀ V : Y.Opens, y ∈ V → (⊤ : (f.fiber y).Opens) ≤ w ⁻¹ᵁ (f ⁻¹ᵁ V))
     (t : Γ((Scheme.Modules.pullback w).obj G, ⊤)) :
     ∃ (V : Y.Opens) (hy : y ∈ V) (a : Γ(G, f ⁻¹ᵁ V)),
-      Scheme.Modules.pullbackSection w G (f ⁻¹ᵁ V) ⊤ (hle V hy) a = t := by
+      AlgebraicGeometry.Scheme.Modules.pullbackSection w G (f ⁻¹ᵁ V) ⊤ (hle V hy) a = t := by
   subst hw
   obtain ⟨t₁, ht₁⟩ := (sectionsEquivOfIso
     ((Scheme.Modules.pullbackComp (fiberToStalkBaseChange f y)
@@ -498,7 +498,7 @@ public theorem exists_pullbackSection_eq_of_comp_eq (f : X ⟶ Y) [QuasiCompact 
     (exists_pullbackSection_fiberToStalkBaseChange f y M hπ) t₁
   obtain ⟨V, hyV, a, ha⟩ := exists_pullbackSection_stalkBaseChangeι_eq f y G t₂
   refine ⟨V, hyV, a, ?_⟩
-  rw [← Scheme.Modules.pullbackSection_comp (fiberToStalkBaseChange f y) (stalkBaseChangeι f y) G
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackSection_comp (fiberToStalkBaseChange f y) (stalkBaseChangeι f y) G
     (f ⁻¹ᵁ V) ⊤ ⊤ (top_le_preimage_stalkBaseChangeι f y V hyV)
     (le_preimage_top (fiberToStalkBaseChange f y) ⊤) (hle V hyV) a, ha, ht₂]
   exact ht₁
@@ -518,7 +518,7 @@ public theorem exists_pullbackSection_fiberι_eq (f : X ⟶ Y) [QuasiCompact f] 
         (infinitesimalBaseIdealSheaf f y) 1 M).ι).app (⊤ : (stalkBaseChange f y).Opens)))
     (t : Γ((Scheme.Modules.pullback (f.fiberι y)).obj G, ⊤)) :
     ∃ (V : Y.Opens) (hy : y ∈ V) (a : Γ(G, f ⁻¹ᵁ V)),
-      Scheme.Modules.pullbackSection (f.fiberι y) G (f ⁻¹ᵁ V) ⊤
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) G (f ⁻¹ᵁ V) ⊤
         (top_le_preimage_fiberι f y V hy) a = t :=
   exists_pullbackSection_eq_of_comp_eq f y G M θ hπ (fiberToStalkBaseChange_comp f y)
     (fun V hy => top_le_preimage_fiberι f y V hy) t
@@ -537,16 +537,16 @@ diagram whose colimit is the stalk `(f_* G)_y`. -/
 public theorem pullbackSectionHom_fiberι_map (f : X ⟶ Y) (y : Y) (G : X.Modules)
     {U V : Y.Opens} (hVU : V ≤ U) (hyV : y ∈ V)
     (x : Γ((Scheme.Modules.pushforward f).obj G, U)) :
-    pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ V) ⊤ (top_le_preimage_fiberι f y V hyV)
+    AlgebraicGeometry.pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ V) ⊤ (top_le_preimage_fiberι f y V hyV)
         (((Scheme.Modules.pushforward f).obj G).presheaf.map (homOfLE hVU).op x) =
-      pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ U) ⊤
+      AlgebraicGeometry.pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ U) ⊤
         (top_le_preimage_fiberι f y U (hVU hyV)) x := by
-  refine Eq.trans (congrArg (fun z => pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ V) ⊤
+  refine Eq.trans (congrArg (fun z => AlgebraicGeometry.pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ V) ⊤
       (top_le_preimage_fiberι f y V hyV) z)
     (PresheafOfModules.congr_map_apply G.val (Subsingleton.elim
       ((Opens.map f.base).map (homOfLE hVU)).op
       (homOfLE ((Opens.map f.base).map (homOfLE hVU)).le).op) x))
-    (pullbackSectionHom_map (f.fiberι y) G (f ⁻¹ᵁ U) (f ⁻¹ᵁ V)
+    (AlgebraicGeometry.pullbackSectionHom_map (f.fiberι y) G (f ⁻¹ᵁ U) (f ⁻¹ᵁ V)
       ((Opens.map f.base).map (homOfLE hVU)).le ⊤ (top_le_preimage_fiberι f y V hyV)
       (top_le_preimage_fiberι f y U (hVU hyV)) x)
 
@@ -556,7 +556,7 @@ public def fiberSectionsCocone (f : X ⟶ Y) (y : Y) (G : X.Modules) :
     Cocone ((OpenNhds.inclusion y).op ⋙ ((Scheme.Modules.pushforward f).obj G).presheaf) where
   pt := Γ((Scheme.Modules.pullback (f.fiberι y)).obj G, ⊤)
   ι :=
-    { app U := pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ U.unop.val) ⊤
+    { app U := AlgebraicGeometry.pullbackSectionHom (f.fiberι y) G (f ⁻¹ᵁ U.unop.val) ⊤
         (top_le_preimage_fiberι f y U.unop.val U.unop.property)
       naturality := fun U V i => by
         refine (Category.comp_id _).symm.trans ?_ |>.symm
@@ -580,7 +580,7 @@ public theorem fiberSectionsStalkHom_germ (f : X ⟶ Y) (y : Y) (G : X.Modules) 
     (hy : y ∈ U) (a : Γ((Scheme.Modules.pushforward f).obj G, U)) :
     fiberSectionsStalkHom f y G
         (((Scheme.Modules.pushforward f).obj G).presheaf.germ U y hy a) =
-      Scheme.Modules.pullbackSection (f.fiberι y) G (f ⁻¹ᵁ U) ⊤
+      AlgebraicGeometry.Scheme.Modules.pullbackSection (f.fiberι y) G (f ⁻¹ᵁ U) ⊤
         (top_le_preimage_fiberι f y U hy) a :=
   ConcreteCategory.congr_hom (colimit.ι_desc (fiberSectionsCocone f y G) (op ⟨U, hy⟩)) a
 
@@ -631,12 +631,12 @@ public theorem surjective_fiberTwistSectionsStalkHom_iff (f : X ⟶ Y) (y : Y) (
 
 /-- The twist of a coherent module by an invertible module is coherent and quasi-coherent. -/
 private theorem isCoherent_and_isQuasicoherent_twistModule (Z : Scheme.{u}) (L F : Z.Modules)
-    [IsInvertibleModule Z L] [F.IsCoherent] (d : ℤ) :
-    (twistModule Z L F d).IsCoherent ∧ (twistModule Z L F d).IsQuasicoherent := by
-  have : (twistModule Z L F d).IsCoherent :=
+    [IsInvertibleModule Z L] [(Root.SheafOfModules.IsCoherent F)] (d : ℤ) :
+    (Root.SheafOfModules.IsCoherent (twistModule Z L F d)) ∧ (twistModule Z L F d).IsQuasicoherent := by
+  have : (Root.SheafOfModules.IsCoherent (twistModule Z L F d)) :=
     AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible Z F
       (tensorPowModule Z L d)
-  exact ⟨this, _root_.isQuasicoherent_of_isCoherent _⟩
+  exact ⟨this, isQuasicoherent_of_isCoherent _⟩
 
 /-- **Both clauses of [Stacks, Tag 0D2M], with the second read in the restriction of the twist to
 the fibre.** This is `exists_isZero_stalk_rightDerived_and_surjective_fiberTwist` before the
@@ -655,7 +655,7 @@ change — [Stacks, Tag 02KH] part (1) at `i = 0`,
 the sections of `ℱ'(d)` on `X'` with the germs at `y` of sections of `ℱ(d)` over the `f ⁻¹ U`. -/
 public theorem exists_isZero_stalk_rightDerived_and_surjective_twistModule (f : X ⟶ Y)
     [IsProper f] [AlgebraicGeometry.IsNoetherian Y] (y : Y) (F L : X.Modules)
-    [IsInvertibleModule X L] [F.IsCoherent]
+    [IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)]
     (hL : IsAmple (f.fiber y) (pullbackModule (f.fiberι y) L)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       (∀ p : ℕ, 0 < p →
@@ -668,7 +668,7 @@ public theorem exists_isZero_stalk_rightDerived_and_surjective_twistModule (f : 
   obtain ⟨d₂, hd₂⟩ := exists_subsingleton_and_surjective_twistModule_stalkBaseChange f y F L hL
   refine ⟨max d₁ d₂, fun d hd => ⟨hd₁ d (le_trans (le_max_left _ _) hd), ?_⟩⟩
   obtain ⟨_, _⟩ := isCoherent_and_isQuasicoherent_twistModule X L F d
-  have : ((Scheme.Modules.pullback (stalkBaseChangeι f y)).obj F).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (stalkBaseChangeι f y)).obj F)) :=
     AlgebraicGeometry.isCoherent_pullback (stalkBaseChangeι f y) F
   obtain ⟨_, _⟩ := isCoherent_and_isQuasicoherent_twistModule (stalkBaseChange f y)
     ((Scheme.Modules.pullback (stalkBaseChangeι f y)).obj L)
@@ -700,7 +700,7 @@ section over `f ⁻¹ U` goes to its restriction to the fibre. The proof is
 @[stacks 0D2M]
 public theorem exists_isZero_stalk_rightDerived_and_surjective_fiberTwist (f : X ⟶ Y)
     [IsProper f] [AlgebraicGeometry.IsNoetherian Y] (y : Y) (F L : X.Modules)
-    [IsInvertibleModule X L] [F.IsCoherent]
+    [IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)]
     (hL : IsAmple (f.fiber y) (pullbackModule (f.fiberι y) L)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       (∀ p : ℕ, 0 < p →

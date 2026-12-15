@@ -36,13 +36,15 @@ the content of étale locality.
 * [Stacks Project, Tag 0AML](https://stacks.math.columbia.edu/tag/0AML)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A composition of perfect morphisms of algebraic spaces over `S` is perfect, given that
 perfectness of morphisms of schemes is étale local on the source and target.
@@ -53,7 +55,7 @@ instance of Stacks 0AML. -/
 -- theorem carries `hP`. The tag sits on the unconditional form,
 -- `AlgebraicGeometry.Space.IsPerfect.comp`, which discharges `hP` with
 -- `AlgebraicGeometry.perfect_isEtaleLocalOnSourceAndTarget`.
-theorem isPerfect_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isPerfect_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (hP : IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.Perfect.{u}))
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
@@ -65,3 +67,4 @@ theorem isPerfect_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

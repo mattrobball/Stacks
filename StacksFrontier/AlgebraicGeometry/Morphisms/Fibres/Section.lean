@@ -42,6 +42,7 @@ union over all `y` is taken.
 * [Stacks Project, Tag 055L](https://stacks.math.columbia.edu/tag/055L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -49,14 +50,15 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 055L (standing data).** A morphism of schemes together with a
 specified section. -/
 @[stacks 055L "the sectioned morphism"] structure ConnectedAlongSection where
   /-- The source scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The target scheme. -/
-  Y : Scheme.{u}
+  Y : AlgebraicGeometry.Scheme.{u}
   /-- The morphism whose fibrewise connected components are considered. -/
   f : X ⟶ Y
   /-- The specified section of `f`. -/
@@ -70,7 +72,7 @@ namespace ConnectedAlongSection
 noncomputable def sectionPoint (D : ConnectedAlongSection) (y : D.Y) : D.f.fiber y :=
   (D.f.fiberHomeo y).symm ⟨D.s y, by
     change D.f (D.s y) = y
-    rw [← Scheme.Hom.comp_apply, D.section_fac]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, D.section_fac]
     rfl⟩
 
 /-- **Stacks Project, Tag 055L (the fibrewise component).** The connected component of the
@@ -119,3 +121,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

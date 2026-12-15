@@ -30,11 +30,13 @@ the basic open `D(g)`, and of finite presentation when `I` is finitely generated
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.DescentLocus
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] (g : A) (I : Ideal A)
 
@@ -66,24 +68,24 @@ theorem chartRingLift_comp {B : Type u} [CommRing B] (ψ : A →+* B) (hg : IsUn
   simp [chartRingLift, chartRingHom, IsLocalization.Away.lift]
 
 /-- The spectrum of the structure map. -/
-abbrev chartSpecMap : Spec (.of (chartRing g I)) ⟶ Spec (.of A) :=
-  Spec.map (CommRingCat.ofHom (chartRingHom g I))
+abbrev chartSpecMap : AlgebraicGeometry.Spec (.of (chartRing g I)) ⟶ AlgebraicGeometry.Spec (.of A) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartRingHom g I))
 
 theorem chartSpecMap_eq : chartSpecMap g I =
-    Spec.map (CommRingCat.ofHom (algebraMap (A ⧸ I) (chartRing g I))) ≫
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (A ⧸ I) (chartRing g I))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   rfl
 
-instance isImmersion_chartSpecMap : IsImmersion (chartSpecMap g I) := by
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+instance isImmersion_chartSpecMap : AlgebraicGeometry.IsImmersion (chartSpecMap g I) := by
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   rw [chartSpecMap_eq]
   infer_instance
 
 theorem finitePresentation_chartSpecMap (hI : I.FG) : FinitePresentation (chartSpecMap g I) := by
   refine ⟨?_, inferInstance, inferInstance⟩
-  rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)]
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)]
   have h₁ : (Ideal.Quotient.mk I).FinitePresentation :=
     RingHom.FinitePresentation.of_surjective _ Ideal.Quotient.mk_surjective (by simpa using hI)
   have h₂ : (algebraMap (A ⧸ I) (chartRing g I)).FinitePresentation :=
@@ -92,3 +94,4 @@ theorem finitePresentation_chartSpecMap (hI : I.FG) : FinitePresentation (chartS
   exact h₂.comp h₁
 
 end AlgebraicGeometry.DescentLocus
+end Stacks

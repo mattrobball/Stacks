@@ -46,11 +46,13 @@ the model, which are those of the charts up to the comparison of the model with 
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 universe w v'' v' v u'' u' u
 
@@ -83,8 +85,9 @@ end CategoryTheory.Presheaf
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace T)
 
 /-! ### The affine étale charts on the model -/
@@ -103,7 +106,7 @@ def modelAffineChartRingIso :
   Functor.isoWhiskerRight (NatIso.op (Functor.isoWhiskerRight
     (Functor.isoWhiskerLeft (AffineEtale.inclusion B S hS X.obj)
       (smallEtaleModelEquiv B S hS X).unitIso)
-    (SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS))).symm Scheme.Γ
+    (SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS))).symm AlgebraicGeometry.Scheme.Γ
 
 /-- The restriction maps of the rings of the model along the affine étale charts are those of the
 charts, read through `AlgebraicGeometry.Space.modelAffineChartRingIso`. -/
@@ -117,7 +120,7 @@ theorem modelAffineChart_map_eq {U V : AffineEtale B S hS X.obj} (g : U ⟶ V) :
 /-- The ring map of a morphism of affine étale charts is étale. -/
 theorem etale_appTop_affineEtale {U V : AffineEtale B S hS X.obj} (g : U ⟶ V) :
     ((AffineEtale.toScheme B S hS X.obj).map g).appTop.hom.Etale := by
-  exact HasRingHomProperty.appTop (P := @Etale) _ (AffineEtale.etale_toScheme_map B S hS X.obj g)
+  exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) _ (AffineEtale.etale_toScheme_map B S hS X.obj g)
 
 /-- The restriction maps of the rings of the model along the affine étale charts are étale. -/
 theorem etale_modelAffineChart_map {U V : AffineEtale B S hS X.obj} (g : U ⟶ V) :
@@ -196,10 +199,11 @@ theorem isIso_toSheafify_modelPresheafBaseHomology_app (i : ℤ) (U : AffineEtal
   have : (AffineEtale.topology B S hS X.obj).HasSheafCompose
       (CategoryTheory.forget AddCommGrpCat.{u}) :=
     ⟨fun _ hP ↦ Presheaf.isSheaf_comp_of_isSheaf _ _ _ hP⟩
-  exact Presheaf.isIso_toSheafify_app_of_isCocontinuous_of_isContinuous
+  exact CategoryTheory.Presheaf.isIso_toSheafify_app_of_isCocontinuous_of_isContinuous
     (AffineEtale.topology B S hS X.obj) (modelTopos X).J (modelAffineChartFunctor X) _
     (isSheaf_modelPresheafBaseHomology f i) U
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

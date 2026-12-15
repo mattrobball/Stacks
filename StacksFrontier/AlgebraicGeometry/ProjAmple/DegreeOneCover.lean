@@ -52,7 +52,7 @@ than taking it as an instance.
 @[expose] public section
 
 open CategoryTheory TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
   (isInvertible_twistingSheaf_of_ratioLocus_eq_top twistMultiplicationMap)
 open Stacks.AlgebraicGeometry.TwistTensor (isIso_twistMultiplicationMap_of_ratioLocus_eq_top)

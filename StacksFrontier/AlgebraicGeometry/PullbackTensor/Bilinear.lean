@@ -90,7 +90,7 @@ lemma ofBilinearSheaf_unit_tmul (β : SheafOfModules.BilinearMap A B C)
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
           ⟨Y.presheaf, Y.IsSheaf⟩).unit.app
             (PresheafOfModules.tensorObj A.val B.val)) U (x ⊗ₜ y)) = β.app U x y :=
-  (hom_congr_apply (Stacks.SheafOfModules.Tensor.sheafificationAdjunction_unit_comp_homEquiv_symm
+  (PresheafOfModules.hom_congr_apply (Stacks.SheafOfModules.Tensor.sheafificationAdjunction_unit_comp_homEquiv_symm
     (PresheafOfModules.ofBilinear β)) U (x ⊗ₜ y)).trans
     (PresheafOfModules.ofBilinear_tmul β U x y)
 
@@ -197,7 +197,7 @@ lemma pullbackBilinear_pullbackUnit (β : SheafOfModules.BilinearMap A B C)
       Hom.app (pullbackBilinearHom f β).val ((opensMap f).op.obj U)
         (Hom.app (comparison f A B).val ((opensMap f).op.obj U) t) =
       Hom.app ((pullbackFunctor f).map (ofBilinearSheaf β)).val ((opensMap f).op.obj U) t :=
-    fun t => hom_congr_apply
+    fun t => PresheafOfModules.hom_congr_apply
       (congrArg (SheafOfModules.forget (structureRingSheaf X)).map hcomp) _ t
   have hnat := pullbackUnit_naturality (f := f) (A := ((sheafTensor.{u, u, u, u, u} ⟨Y.presheaf,
       Y.IsSheaf⟩).obj A).obj B) (A' := C)

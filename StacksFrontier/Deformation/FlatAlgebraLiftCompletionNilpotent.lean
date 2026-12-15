@@ -60,9 +60,10 @@ syntomic.
 * [Stacks Project, Tag 051C](https://stacks.math.columbia.edu/tag/051C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -390,3 +391,4 @@ end Tag
 end Deformation
 
 end
+end Stacks

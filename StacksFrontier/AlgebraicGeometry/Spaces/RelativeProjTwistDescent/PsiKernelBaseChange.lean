@@ -29,15 +29,17 @@ the adjoint over such a chart is computed on the base change.
 * [Stacks Project, Tag 085L](https://stacks.math.columbia.edu/tag/085L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y')
   (g' : X' ⟶
       X) {F : Modules.{u, u} B S hS Y.obj Y.property} {H : Modules.{u, u} B S hS X.obj X.property}
@@ -140,3 +142,4 @@ theorem homEquiv_comp_unit_val_app_etaleChart_eq_zero_iff {X P Z U P' Z' : Algeb
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

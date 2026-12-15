@@ -47,20 +47,22 @@ this cover gives `f⁻¹(V)`.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- Let `Wⱼ` be affine opens of `S` with affine inverse images under `f : X ⟶ S`. Then the
 inverse image of every affine open `V ⊆ ⋃ⱼ Wⱼ` is affine. -/
 lemma isAffineOpen_preimage_of_le_iSup_affine {ι : Type*} (W : ι → S.Opens)
-    (hW : ∀ j, IsAffineOpen (W j)) (hfW : ∀ j, IsAffineOpen (f ⁻¹ᵁ W j))
-    {V : S.Opens} (hV : IsAffineOpen V) (hVW : V ≤ ⨆ j, W j) :
-    IsAffineOpen (f ⁻¹ᵁ V) := by
+    (hW : ∀ j, AlgebraicGeometry.IsAffineOpen (W j)) (hfW : ∀ j, AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ W j))
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hVW : V ≤ ⨆ j, W j) :
+    AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V) := by
   -- The sections `h ∈ Γ(S, V)` whose standard open is also a standard open of some `Wⱼ`.
   let s : Set Γ(S, V) := {h | ∃ j, ∃ g : Γ(S, W j), S.basicOpen h = S.basicOpen g}
   -- Their standard opens cover `V`, so they generate the unit ideal of `Γ(S, V)`.
@@ -68,23 +70,24 @@ lemma isAffineOpen_preimage_of_le_iSup_affine {ι : Type*} (W : ι → S.Opens)
     rw [← hV.self_le_iSup_basicOpen_iff]
     intro x hx
     obtain ⟨j, hj⟩ := Opens.mem_iSup.mp (hVW hx)
-    obtain ⟨h, g, e, hxh⟩ := exists_basicOpen_le_affine_inter hV (hW j) x ⟨hx, hj⟩
+    obtain ⟨h, g, e, hxh⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter hV (hW j) x ⟨hx, hj⟩
     exact Opens.mem_iSup.mpr ⟨⟨h, j, g, e⟩, hxh⟩
   -- The inverse image of each such standard open is a standard open of an affine
   -- `f⁻¹(Wⱼ)`, hence affine.
-  refine isAffineOpen_of_isAffineOpen_basicOpen (f ⁻¹ᵁ V) (f.app V '' s) ?_ ?_
+  refine AlgebraicGeometry.isAffineOpen_of_isAffineOpen_basicOpen (f ⁻¹ᵁ V) (f.app V '' s) ?_ ?_
   · rw [← Ideal.map_span, hs, Ideal.map_top]
   · rintro _ ⟨h, ⟨j, g, e⟩, rfl⟩
-    rw [← Scheme.preimage_basicOpen, e, Scheme.preimage_basicOpen]
+    rw [← AlgebraicGeometry.Scheme.preimage_basicOpen, e, AlgebraicGeometry.Scheme.preimage_basicOpen]
     exact (hfW j).basicOpen _
 
 /-- **Stacks Project, Tag 01S9.** If `S = ⋃ⱼ Wⱼ` is an affine open covering such that each
 `f⁻¹(Wⱼ)` is affine, then `f : X ⟶ S` is affine. -/
 @[stacks 01S9]
 lemma isAffineHom_of_iSup_eq_top_of_isAffineOpen_preimage {ι : Type*} (W : ι → S.Opens)
-    (hW : ∀ j, IsAffineOpen (W j)) (hcov : ⨆ j, W j = ⊤)
-    (hfW : ∀ j, IsAffineOpen (f ⁻¹ᵁ W j)) :
-    IsAffineHom f :=
+    (hW : ∀ j, AlgebraicGeometry.IsAffineOpen (W j)) (hcov : ⨆ j, W j = ⊤)
+    (hfW : ∀ j, AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ W j)) :
+    AlgebraicGeometry.IsAffineHom f :=
   ⟨fun _ hV ↦ isAffineOpen_preimage_of_le_iSup_affine f W hW hfW hV (hcov ▸ le_top)⟩
 
 end AlgebraicGeometry
+end Stacks

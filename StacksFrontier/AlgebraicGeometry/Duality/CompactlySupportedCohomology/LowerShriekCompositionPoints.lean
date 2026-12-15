@@ -29,9 +29,10 @@ morphism `ψ_x : K₀ ⟶ g^! L`, the point of `Rg_! Rf_! K` obtained by applyin
 * [Stacks Project, Tag 0G56](https://stacks.math.columbia.edu/tag/0G56)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -231,7 +232,7 @@ attribute [local instance] Stacks.Cohomology.ProjectionFormulaPerfect.hasSheafif
   Stacks.Cohomology.ProjectionFormulaPerfect.wEqualsLocallyBijectiveOpens
 attribute [local instance] Stacks.AssociatedSheaf.abelianModulesRingSheaf
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y Z : FTS S}
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y Z : FTS S}
 
 /-- The isomorphism `lowerShriekCompPointsUpperShriekIso f g cf cg K` is, by definition, the
 isomorphism `CategoryTheory.ProSeq.bindObjPointsIsoOfHomIso` built from `lowerShriek f cf`,
@@ -240,7 +241,7 @@ theorem lowerShriekCompPointsUpperShriekIso_eq_bindObjPointsIsoOfHomIso (f : X �
     (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
     (K : BoundedCoherentDerived X.left) :
     lowerShriekCompPointsUpperShriekIso f g cf cg K =
-      ProSeq.bindObjPointsIsoOfHomIso (lowerShriek f cf) (lowerShriek g cg)
+      CategoryTheory.ProSeq.bindObjPointsIsoOfHomIso (lowerShriek f cf) (lowerShriek g cg)
         (boundedCoherentToPlusCoh Y.left) (boundedCoherentToPlusCoh Z.left)
         (upperShriekStdPlusCoh g cg) (lowerShriekPointsFunctorIso g cg) (upperShriekStd f cf)
         (boundedCoherentDerived X.left).ι (lowerShriekHomIso f cf) K :=
@@ -255,20 +256,21 @@ attached by [Stacks, Tag 0G51] for `f` to `Rf_! K ⟶ K₀ ⟶ g^! L`. -/
 theorem lowerShriekCompPointsUpperShriekIso_hom_app_bindConstMap (f : X ⟶ Y) (g : Y ⟶ Z)
     (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
     (K : BoundedCoherentDerived X.left) {K₀ : BoundedCoherentDerived Y.left}
-    (φ : (lowerShriek f cf).obj K ⟶ ProSeq.const.obj K₀) (L : BoundedCoherentDerived Z.left)
+    (φ : (lowerShriek f cf).obj K ⟶ CategoryTheory.ProSeq.const.obj K₀) (L : BoundedCoherentDerived Z.left)
     (x : ((lowerShriek g cg).obj K₀).points.obj L) :
     (lowerShriekCompPointsUpperShriekIso f g cf cg K).hom.app L
-        ((ProSeq.bindConstMap (lowerShriek g cg) φ).unop.hom.app L x) =
+        ((CategoryTheory.ProSeq.bindConstMap (lowerShriek g cg) φ).unop.hom.app L x) =
       lowerShriekHomEquiv f cf K
         ((upperShriekStdPlusCoh g cg).obj ((boundedCoherentToPlusCoh Z.left).obj L))
-        (ProSeq.mapConst (boundedCoherentToPlusCoh Y.left) φ ≫
-          ProSeq.const.map (((lowerShriekPointsFunctorIso g cg).hom.app (op K₀)).app L x)) :=
-  ProSeq.bindObjPointsIsoOfHomIso_hom_app_bindConstLeg (lowerShriek f cf) (lowerShriek g cg)
+        (CategoryTheory.ProSeq.mapConst (boundedCoherentToPlusCoh Y.left) φ ≫
+          CategoryTheory.ProSeq.const.map (((lowerShriekPointsFunctorIso g cg).hom.app (op K₀)).app L x)) :=
+  CategoryTheory.ProSeq.bindObjPointsIsoOfHomIso_hom_app_bindConstLeg (lowerShriek f cf) (lowerShriek g cg)
     (boundedCoherentToPlusCoh Y.left) (boundedCoherentToPlusCoh Z.left)
     (upperShriekStdPlusCoh g cg) (lowerShriekPointsFunctorIso g cg) (upperShriekStd f cf)
-    (boundedCoherentDerived X.left).ι (lowerShriekHomIso f cf) φ (ProSeq.constHomRep φ).2
-    (ProSeq.seqStage_constHomRep φ) L x
+    (boundedCoherentDerived X.left).ι (lowerShriekHomIso f cf) φ (CategoryTheory.ProSeq.constHomRep φ).2
+    (CategoryTheory.ProSeq.seqStage_constHomRep φ) L x
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,10 +75,10 @@ variable {Y : Scheme.{u}} (y : Y) (hy : IsClosed ({y} : Set Y))
 /-- The ideal sheaf of the strict transform of a closed subscheme `Y₀ ⊆ Y` on the blowup at
 `y`. -/
 abbrev strictTransformIdeal (Y₀ : Y.IdealSheafData) : (pointBlowup y hy).IdealSheafData :=
-  transformIdeal Y₀ y hy
+  AlgebraicGeometry.transformIdeal Y₀ y hy
 
 /-- **The support of the strict transform is the closure of the inverse image of `Y₀ ∖ {y}`.** -/
-theorem coe_support_strictTransformIdeal [IsNoetherian Y] (Y₀ : Y.IdealSheafData) :
+theorem coe_support_strictTransformIdeal [AlgebraicGeometry.IsNoetherian Y] (Y₀ : Y.IdealSheafData) :
     ((strictTransformIdeal y hy Y₀).support : Set (pointBlowup y hy)) =
       strictTransformSet y hy (Y₀.support : Set Y) := by
   rw [strictTransformSet, Set.preimage_sdiff]
@@ -87,54 +87,54 @@ theorem coe_support_strictTransformIdeal [IsNoetherian Y] (Y₀ : Y.IdealSheafDa
 /-- The comparison morphism of the strict transform with its scheme-theoretic image is an
 isomorphism. -/
 theorem isIso_toImage_transformToBlowUp (Y₀ : Y.IdealSheafData) :
-    IsIso (transformToBlowUp Y₀ y hy).toImage := by
-  have := isClosedImmersion_transformToBlowUp Y₀ y hy
+    IsIso (AlgebraicGeometry.transformToBlowUp Y₀ y hy).toImage := by
+  have := AlgebraicGeometry.isClosedImmersion_transformToBlowUp Y₀ y hy
   infer_instance
 
 /-- The closed subscheme cut out by the strict transform ideal is the strict transform of
 `AlgebraicGeometry.transform`. -/
 @[no_expose]
 def strictTransformSubschemeIso (Y₀ : Y.IdealSheafData) :
-    (strictTransformIdeal y hy Y₀).subscheme ≅ transform Y₀ y hy := by
-  have hiso : IsIso (transformToBlowUp Y₀ y hy).toImage := isIso_toImage_transformToBlowUp y hy Y₀
-  exact (@asIso _ _ _ _ (transformToBlowUp Y₀ y hy).toImage hiso).symm
+    (strictTransformIdeal y hy Y₀).subscheme ≅ AlgebraicGeometry.transform Y₀ y hy := by
+  have hiso : IsIso (AlgebraicGeometry.transformToBlowUp Y₀ y hy).toImage := isIso_toImage_transformToBlowUp y hy Y₀
+  exact (@asIso _ _ _ _ (AlgebraicGeometry.transformToBlowUp Y₀ y hy).toImage hiso).symm
 
 /-- `strictTransformSubschemeIso` lies over the blowup. -/
 @[reassoc]
 theorem strictTransformSubschemeIso_hom_comp (Y₀ : Y.IdealSheafData) :
-    (strictTransformSubschemeIso y hy Y₀).hom ≫ transformToBlowUp Y₀ y hy =
+    (strictTransformSubschemeIso y hy Y₀).hom ≫ AlgebraicGeometry.transformToBlowUp Y₀ y hy =
       (strictTransformIdeal y hy Y₀).subschemeι := by
   have hiso := isIso_toImage_transformToBlowUp y hy Y₀
-  change inv (transformToBlowUp Y₀ y hy).toImage ≫ transformToBlowUp Y₀ y hy =
-    (transformToBlowUp Y₀ y hy).imageι
+  change inv (AlgebraicGeometry.transformToBlowUp Y₀ y hy).toImage ≫ AlgebraicGeometry.transformToBlowUp Y₀ y hy =
+    (AlgebraicGeometry.transformToBlowUp Y₀ y hy).imageι
   rw [IsIso.inv_comp_eq, Scheme.Hom.toImage_imageι]
 
 /-- The morphism from the strict transform of `Y₀` to `Y₀` induced by the blowup. -/
 def strictTransformToFibre (Y₀ : Y.IdealSheafData) :
     (strictTransformIdeal y hy Y₀).subscheme ⟶ Y₀.subscheme :=
-  (strictTransformSubschemeIso y hy Y₀).hom ≫ transformToCurve Y₀ y hy
+  (strictTransformSubschemeIso y hy Y₀).hom ≫ AlgebraicGeometry.transformToCurve Y₀ y hy
 
 /-- The morphism `C ⟶ Y₀` lies over the blowup morphism. -/
 @[reassoc]
 theorem strictTransformToFibre_comp_subschemeι (Y₀ : Y.IdealSheafData) :
     strictTransformToFibre y hy Y₀ ≫ Y₀.subschemeι =
       (strictTransformIdeal y hy Y₀).subschemeι ≫ pointBlowupToBase y hy := by
-  rw [strictTransformToFibre, Category.assoc, ← transformToBlowUp_comp_toBase,
+  rw [strictTransformToFibre, Category.assoc, ← AlgebraicGeometry.transformToBlowUp_comp_toBase,
     strictTransformSubschemeIso_hom_comp_assoc]
   rfl
 
 /-- An integral regular effective Cartier divisor is a configuration curve. -/
-private theorem isConfigCurve_fibre {Y₀ : Y.IdealSheafData} [IsIntegral Y₀.subscheme]
-    (hY₀C : IsEffectiveCartierDivisor Y₀) (hY₀reg : IsRegular Y₀.subscheme) :
+private theorem isConfigCurve_fibre {Y₀ : Y.IdealSheafData} [AlgebraicGeometry.IsIntegral Y₀.subscheme]
+    (hY₀C : IsEffectiveCartierDivisor Y₀) (hY₀reg : AlgebraicGeometry.IsRegular Y₀.subscheme) :
     Stacks.ResolutionOfSurfaces.IsConfigCurve Y₀ :=
   ⟨inferInstance, hY₀C, Or.inl hY₀reg⟩
 
 section Surface
 
-variable [IsNoetherian Y] (hreg : IsRegular Y) (hdim : topologicalKrullDim Y = 2)
+variable [AlgebraicGeometry.IsNoetherian Y] (hreg : AlgebraicGeometry.IsRegular Y) (hdim : topologicalKrullDim Y = 2)
   (hydim : ringKrullDim (Y.presheaf.stalk y) = 2) {Y₀ : Y.IdealSheafData}
-  [IsIntegral Y₀.subscheme] (hY₀C : IsEffectiveCartierDivisor Y₀)
-  (hY₀reg : IsRegular Y₀.subscheme) (hyY₀ : y ∈ (Y₀.support : Set Y))
+  [AlgebraicGeometry.IsIntegral Y₀.subscheme] (hY₀C : IsEffectiveCartierDivisor Y₀)
+  (hY₀reg : AlgebraicGeometry.IsRegular Y₀.subscheme) (hyY₀ : y ∈ (Y₀.support : Set Y))
 
 include hreg hdim hydim hY₀C hY₀reg hyY₀
 
@@ -162,16 +162,16 @@ theorem isEffectiveCartierDivisor_strictTransformIdeal :
 
 /-- The strict transform of `Y₀` is integral. -/
 theorem isIntegral_strictTransformIdeal :
-    IsIntegral (strictTransformIdeal y hy Y₀).subscheme :=
+    AlgebraicGeometry.IsIntegral (strictTransformIdeal y hy Y₀).subscheme :=
   (isConfigCurve_strictTransformIdeal y hy hreg hdim hydim hY₀C hY₀reg hyY₀).isIntegral
 
 omit hreg in
 /-- **The strict transform of a regular curve through the centre maps isomorphically onto it**
 ([Stacks, Tag 0BI7] part (1)). -/
 theorem isIso_strictTransformToFibre : IsIso (strictTransformToFibre y hy Y₀) := by
-  have := isClosedImmersion_transformToBlowUp Y₀ y hy
+  have := AlgebraicGeometry.isClosedImmersion_transformToBlowUp Y₀ y hy
   obtain ⟨y₀, hy₀⟩ : y ∈ Set.range Y₀.subschemeι := by rwa [Y₀.range_subschemeι]
-  have := strictTransformToCurve_isIso Y₀ (topologicalKrullDim_fibre y hdim hydim hY₀C
+  have := AlgebraicGeometry.strictTransformToCurve_isIso Y₀ (topologicalKrullDim_fibre y hdim hydim hY₀C
     hY₀reg hyY₀) y hy y₀ hy₀ (hY₀reg.isRegularLocalRing_stalk y₀)
   rw [strictTransformToFibre]
   infer_instance
@@ -182,67 +182,67 @@ exceptional ideal and the ideal of the strict transform. -/
 theorem exceptionalIdeal_mul_strictTransformIdeal (t : Γ(Y, ⊤))
     (hY₀t : Y₀ = Scheme.IdealSheafData.ofIdealTop (Ideal.span {t}))
     (ht : Y.presheaf.Γgerm y t ∉ maximalIdeal (Y.presheaf.stalk y) ^ 2) :
-    exceptionalIdeal (pointIdeal y hy) * strictTransformIdeal y hy Y₀ =
+    AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy) * strictTransformIdeal y hy Y₀ =
       Y₀.comap (pointBlowupToBase y hy) := by
   classical
   set π := pointBlowupToBase y hy with hπ
-  set E := exceptionalIdeal (pointIdeal y hy) with hEdef
+  set E := AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy) with hEdef
   set C := strictTransformIdeal y hy Y₀ with hCdef
   set T := Y₀.comap π with hTdef
-  have : IsNoetherian (pointBlowup y hy) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
+  have : AlgebraicGeometry.IsNoetherian (pointBlowup y hy) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
   have hZdim : topologicalKrullDim (pointBlowup y hy) = 2 :=
-    (isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton Y hreg hdim y hy).2
+    (AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton Y hreg hdim y hy).2
   have hE : IsEffectiveCartierDivisor E :=
     Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal _
   have hEcfg : Stacks.ResolutionOfSurfaces.IsConfigCurve E :=
     Stacks.ResolutionOfSurfaces.isConfigCurve_exceptionalIdeal hreg hdim y hy hydim
   have hC : IsEffectiveCartierDivisor C :=
     isEffectiveCartierDivisor_strictTransformIdeal y hy hreg hdim hydim hY₀C hY₀reg hyY₀
-  have hEC : IsEffectiveCartierDivisor (E * C) := isEffectiveCartierDivisor_mul E C hE hC
+  have hEC : IsEffectiveCartierDivisor (E * C) := AlgebraicGeometry.isEffectiveCartierDivisor_mul E C hE hC
   have hY₀le : Y₀ ≤ pointIdeal y hy := by
     rw [← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal]
     intro w hw
     rw [Set.mem_singleton_iff.mp hw]
     exact hyY₀
   have hmemE : ∀ z : pointBlowup y hy, z ∈ (E.support : Set (pointBlowup y hy)) ↔ π z = y :=
-    fun z => mem_exceptionalIdeal_support_iff y hy z
-  have hEtop : ∀ z : pointBlowup y hy, π z ≠ y → IdealSheafData.stalk E z = ⊤ := fun z hz =>
+    fun z => AlgebraicGeometry.mem_exceptionalIdeal_support_iff y hy z
+  have hEtop : ∀ z : pointBlowup y hy, π z ≠ y → AlgebraicGeometry.IdealSheafData.stalk E z = ⊤ := fun z hz =>
     (Stacks.Divisors.stalk_eq_top_iff_notMem_support E z).mpr fun h => hz ((hmemE z).mp h)
   have hoff : ∀ z : pointBlowup y hy, π z ≠ y →
-      IdealSheafData.stalk T z = IdealSheafData.stalk C z := fun z hz =>
-    (IdealSheafData.stalk_comap Y₀ π z).trans
+      AlgebraicGeometry.IdealSheafData.stalk T z = AlgebraicGeometry.IdealSheafData.stalk C z := fun z hz =>
+    (AlgebraicGeometry.IdealSheafData.stalk_comap Y₀ π z).trans
       (Stacks.ResolutionOfSurfaces.stalk_transformIdeal_of_ne Y₀ y hy z hz).symm
   -- The total transform lies in `E · C`, stalkwise.
   have hle : T ≤ E * C := by
-    refine IdealSheafData.le_of_stalk_le T (E * C) fun z => ?_
-    rw [IdealSheafData.stalk_mul]
+    refine AlgebraicGeometry.IdealSheafData.le_of_stalk_le T (E * C) fun z => ?_
+    rw [AlgebraicGeometry.IdealSheafData.stalk_mul]
     by_cases hz : π z = y
     · by_cases hzC : z ∈ (C.support : Set (pointBlowup y hy))
-      · have := isClosedImmersion_transformToBlowUp Y₀ y hy
-        obtain ⟨w, rfl⟩ := mem_range_of_mem_support_ker (transformToBlowUp Y₀ y hy) hzC
-        exact totalTransform_stalk_le_exceptional_mul_strictTransform Y₀ y hy hY₀le w
+      · have := AlgebraicGeometry.isClosedImmersion_transformToBlowUp Y₀ y hy
+        obtain ⟨w, rfl⟩ := AlgebraicGeometry.mem_range_of_mem_support_ker (AlgebraicGeometry.transformToBlowUp Y₀ y hy) hzC
+        exact AlgebraicGeometry.totalTransform_stalk_le_exceptional_mul_strictTransform Y₀ y hy hY₀le w
           ((hmemE _).mpr hz)
       · rw [(Stacks.Divisors.stalk_eq_top_iff_notMem_support C z).mpr hzC, Ideal.mul_top]
         exact iSup₂_mono fun U _ => Ideal.map_mono
           (Scheme.IdealSheafData.comap_mono π hY₀le U)
     · rw [hEtop z hz, Ideal.top_mul, hoff z hz]
   -- Write the total transform as `E · C · K`.
-  obtain ⟨K, hK⟩ := exists_mul_eq_of_le_of_isEffectiveCartierDivisor (E * C) T hEC hle
+  obtain ⟨K, hK⟩ := AlgebraicGeometry.exists_mul_eq_of_le_of_isEffectiveCartierDivisor (E * C) T hEC hle
   suffices hK1 : K = ⊤ by
     rw [hK, hK1, ← Scheme.IdealSheafData.one_eq_top, mul_one]
   -- `K` is the unit ideal off `E`.
   have hKoff : ∀ z : pointBlowup y hy, π z ≠ y → z ∉ (K.support : Set (pointBlowup y hy)) := by
     intro z hz hzK
-    have h1 : IdealSheafData.stalk T z =
-        IdealSheafData.stalk C z * IdealSheafData.stalk K z := by
-      rw [hK, IdealSheafData.stalk_mul, IdealSheafData.stalk_mul, hEtop z hz, Ideal.top_mul]
+    have h1 : AlgebraicGeometry.IdealSheafData.stalk T z =
+        AlgebraicGeometry.IdealSheafData.stalk C z * AlgebraicGeometry.IdealSheafData.stalk K z := by
+      rw [hK, AlgebraicGeometry.IdealSheafData.stalk_mul, AlgebraicGeometry.IdealSheafData.stalk_mul, hEtop z hz, Ideal.top_mul]
     rw [hoff z hz] at h1
-    have hKne : IdealSheafData.stalk K z ≠ ⊤ := fun h =>
+    have hKne : AlgebraicGeometry.IdealSheafData.stalk K z ≠ ⊤ := fun h =>
       (Stacks.Divisors.stalk_eq_top_iff_notMem_support K z).mp h hzK
     by_cases hzC : z ∈ (C.support : Set (pointBlowup y hy))
-    · obtain ⟨c, -, hc, hcC⟩ := exists_regular_generator_at_support C z hC hzC
+    · obtain ⟨c, -, hc, hcC⟩ := AlgebraicGeometry.exists_regular_generator_at_support C z hC hzC
       rw [hcC] at h1
-      have hcmem : c ∈ Ideal.span {c} * IdealSheafData.stalk K z :=
+      have hcmem : c ∈ Ideal.span {c} * AlgebraicGeometry.IdealSheafData.stalk K z :=
         h1 ▸ Ideal.mem_span_singleton_self c
       obtain ⟨k, hk, hck⟩ := Ideal.mem_span_singleton_mul.mp hcmem
       have hk1 : k = 1 := hc.left (hck.trans (mul_one c).symm)
@@ -295,11 +295,11 @@ theorem exceptionalIdeal_mul_strictTransformIdeal (t : Γ(Y, ⊤))
     have hmap := hspec.map E.subschemeι.continuous
     rw [hgen] at hmap
     exact hmap.mem_closed K.support.isClosed hzK
-  have hEred : IsReduced E.subscheme := isReduced_of_isRegular
+  have hEred : AlgebraicGeometry.IsReduced E.subscheme := AlgebraicGeometry.isReduced_of_isRegular
     (Stacks.ResolutionOfSurfaces.isRegular_exceptionalDivisor_vanishingIdeal_singleton hreg hdim
       y hy hydim)
   have hKE : K ≤ E := by
-    rw [Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme E E.support rfl]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme E E.support rfl]
     exact Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp hEK
   have hTE : T ≤ E ^ 2 := by
     rw [hK, pow_two]
@@ -318,7 +318,7 @@ ideal of the strict transform is the ideal sheaf generated by the global functio
 theorem exceptionalIdeal_mul_strictTransformIdeal_eq_ofIdealTop (t : Γ(Y, ⊤))
     (hY₀t : Y₀ = Scheme.IdealSheafData.ofIdealTop (Ideal.span {t}))
     (ht : Y.presheaf.Γgerm y t ∉ maximalIdeal (Y.presheaf.stalk y) ^ 2) :
-    exceptionalIdeal (pointIdeal y hy) * strictTransformIdeal y hy Y₀ =
+    AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy) * strictTransformIdeal y hy Y₀ =
       Scheme.IdealSheafData.ofIdealTop
         (Ideal.span {(pointBlowupToBase y hy).appTop.hom t}) := by
   rw [exceptionalIdeal_mul_strictTransformIdeal y hy hreg hdim hydim hY₀C hY₀reg hyY₀ t hY₀t ht,
@@ -331,7 +331,7 @@ theorem preimage_support_eq_exceptionalSet_union (t : Γ(Y, ⊤))
     pointBlowupToBase y hy ⁻¹' (Y₀.support : Set Y) =
       exceptionalSet y hy ∪ strictTransformSet y hy (Y₀.support : Set Y) := by
   ext z
-  have h : z ∈ ((exceptionalIdeal (pointIdeal y hy) * strictTransformIdeal y hy Y₀).support :
+  have h : z ∈ ((AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy) * strictTransformIdeal y hy Y₀).support :
       Set (pointBlowup y hy)) ↔
       z ∈ ((Y₀.comap (pointBlowupToBase y hy)).support : Set (pointBlowup y hy)) := by
     rw [exceptionalIdeal_mul_strictTransformIdeal y hy hreg hdim hydim hY₀C hY₀reg hyY₀ t hY₀t ht]
@@ -341,8 +341,8 @@ theorem preimage_support_eq_exceptionalSet_union (t : Γ(Y, ⊤))
     rw [Scheme.IdealSheafData.support_comap]
     rfl
   have hE : z ∈ exceptionalSet y hy ↔
-      z ∈ ((exceptionalIdeal (pointIdeal y hy)).support : Set (pointBlowup y hy)) :=
-    (mem_exceptionalIdeal_support_iff y hy z).symm
+      z ∈ ((AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy)).support : Set (pointBlowup y hy)) :=
+    (AlgebraicGeometry.mem_exceptionalIdeal_support_iff y hy z).symm
   rw [Set.mem_preimage, Set.mem_union, hE, ← coe_support_strictTransformIdeal]
   exact h2.symm.trans h.symm
 

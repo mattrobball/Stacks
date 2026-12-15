@@ -98,13 +98,15 @@ cycle identity, are `AlgebraicGeometry.Space.flatPullback_closedSubspaceCycle_pr
 * [Stacks Project, Tag 0EP8](https://stacks.math.columbia.edu/tag/0EP8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local ring of the fibre of a morphism of germs of schemes at its distinguished point has
 *some* Krull dimension in `ℕ∞`: a representative of the germ exhibits that local ring, which is
@@ -123,7 +125,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Every point of the source of a morphism of algebraic spaces over `S` has a dimension of the
@@ -136,7 +138,7 @@ theorem exists_hasFiberLocalRingDimension (hF : IsAlgebraicSpace B S hS F)
   obtain ⟨e, he⟩ := exists_germHasFiberLocalRingDimension
     (MorphismOfGerms.ofSchemeHom ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS))
   exact ⟨e, (holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS
-    (@_root_.AlgebraicGeometry.HasFiberLocalRingDimension.{u} e)
+    (@AlgebraicGeometry.HasFiberLocalRingDimension.{u} e)
     (fiberLocalRingDimension_isEtaleLocalOnSourceAndTarget e) f x c).2 he⟩
 
 /-- The transcendence degree of a point over its image under a morphism of algebraic spaces
@@ -176,6 +178,7 @@ end Space
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -339,3 +342,4 @@ theorem deltaDimensionClosed_supportOfSheaf_modulePullback_le (sX : X ⟶ D.spac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

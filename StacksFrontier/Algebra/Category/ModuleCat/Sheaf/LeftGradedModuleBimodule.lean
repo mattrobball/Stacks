@@ -54,6 +54,7 @@ commutative graded algebra, as in property (6) of [Stacks, Tag 01O7].
 * [Stacks Project, Tag 01O7](https://stacks.math.columbia.edu/tag/01O7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -61,6 +62,7 @@ open CategoryTheory
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -208,3 +210,4 @@ end LeftGradedModule
 end SheafOfModules
 
 end
+end Stacks

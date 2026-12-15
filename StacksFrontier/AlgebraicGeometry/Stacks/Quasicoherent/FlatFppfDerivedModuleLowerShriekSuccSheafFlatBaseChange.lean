@@ -57,12 +57,14 @@ Stacks 07AV at `u + 1` (`moduleDerivedLowerShriekBaseChangeIso`) is stated.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedLowerShriek
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
   Stacks.hasSheafCompose_forget₂_commRingCat preservesCoveringPullbacks_inclusion_topology
@@ -73,7 +75,7 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
   hasPointwiseRightKanExtension_inclusion_addCommGrpCat_largeSections
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- **A presentation over an object, restricted to a flat affine chart mapping to it, is a
 presentation by global sections over the raised rings**, at module universe `u + 1`. For a
@@ -83,11 +85,11 @@ flat-fppf site of `(Sch/U)`, `U` the scheme under `y`, read over the structure s
 `Type (u + 1)`, has a presentation by global sections. -/
 theorem isPresentedByGlobalSections_sourceModulesEquivalenceSucc_moduleSubsiteInverseImage
     (M : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) (y V : FlatFppf B S hS 𝒳)
-    (g : y ⟶ V) (hV : (M.over V).HasGlobalPresentation) :
-    ((sourceModulesEquivalenceSucc B S hS
+    (g : y ⟶ V) (hV : (Stacks.SheafOfModules.HasGlobalPresentation (M.over V))) :
+    (Stacks.SheafOfModules.IsPresentedByGlobalSections ((sourceModulesEquivalenceSucc B S hS
       (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj))).functor.obj
         ((moduleSubsiteInverseImage B S hS (objectStackMap B S hS 𝒳 y.obj) y.property).obj
-          M)).IsPresentedByGlobalSections := by
+          M))) := by
   have := isContinuous_subsiteFunctor_topology B S hS (objectStackMap B S hS 𝒳 y.obj) y.property
   have := isCocontinuous_subsiteFunctor_topology B S hS (objectStackMap B S hS 𝒳 y.obj)
     y.property
@@ -166,8 +168,8 @@ resolution computes `L(g')_!`. -/
 theorem sheafFlatBaseChangeModuleRule_fppfModulePullback_homology_derivedModuleLowerShriekSucc
     (M : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳)) (p : ℤ)
     (y V : FlatFppf B S hS 𝒳) (g : y ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)))
-    (hV : (M.over V).HasGlobalPresentation) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)))
+    (hV : (Stacks.SheafOfModules.HasGlobalPresentation (M.over V))) :
     letI := HasDerivedCategory.standard
       (SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳))
     letI := HasDerivedCategory.standard
@@ -208,8 +210,8 @@ theorem sheafFlatBaseChangeModuleRule_fppfModulePullback_homology_derivedModuleL
       ((moduleSubsiteInverseImage B S hS (objectStackMap B S hS 𝒳 y.obj) y.property).obj M)
       (isPresentedByGlobalSections_sourceModulesEquivalenceSucc_moduleSubsiteInverseImage
         B S hS 𝒳 M y V g hV)
-  have : (sheafFlatBaseChangeModulesSucc B E h S hS
-      (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj))).IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass (sheafFlatBaseChangeModulesSucc B E h S hS
+      (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj)))) :=
     isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModulesSucc B E h S hS
       (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj))
   have hG := prop_homology_derivedModuleLowerShriekSucc_of_quasiIso B S hS
@@ -239,7 +241,7 @@ theorem sheafFlatBaseChangeModuleRule_fppfModulePullback_homology_derivedModuleL
     ⟨fun {_ _ _ _} => rfl⟩
   have := isContinuous_subsiteFunctor_topology B S hS (objectStackMap B S hS 𝒳 y.obj) y.property
   have := isCocontinuous_subsiteFunctor_topology B S hS (objectStackMap B S hS 𝒳 y.obj) y.property
-  have hex := _root_.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1,
+  have hex := Stacks.SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{u + 1, u, u + 1,
     u, u, u + 1} (primedSiteFunctor B S hS (objectStackMap B S hS 𝒳 y.obj) y.property)
     (eqToHom (subsiteRingStructureSheaf_inverseImageRing B S hS (objectStackMap B S hS 𝒳 y.obj)
       y.property).symm)
@@ -249,13 +251,13 @@ theorem sheafFlatBaseChangeModuleRule_fppfModulePullback_homology_derivedModuleL
       (moduleSubsiteInverseImage B S hS (objectStackMap B S hS 𝒳 y.obj) y.property) := hex.2
   let e₀ := (moduleDerivedLowerShriekBaseChangeIso B S hS (objectStackMap B S hS 𝒳 y.obj)
     y.property).app ((DerivedCategory.singleFunctor _ 0).obj M)
-  let e₁ := ((AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
+  let e₁ := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Stack.modulePullback.{u, u + 1, u, u + 1, u + 1, u} B S hS
       (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj)).val.val.p 𝒳.val.val.p
       (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj)).val.isFiberedInGroupoids
       𝒳.val.isFiberedInGroupoids
       (objectStackMap B S hS 𝒳 y.obj).hom.hom.toFunctor
-      (objectStackMap B S hS 𝒳 y.obj).hom.hom.w B.topology le_rfl).mapDerivedCategoryHomologyIso
-        p).app
+      (objectStackMap B S hS 𝒳 y.obj).hom.hom.w B.topology le_rfl)
+        p)).app
     ((derivedModuleLowerShriekSucc B S hS 𝒳).obj ((DerivedCategory.singleFunctor _ 0).obj M))
   let e₂ := ((moduleSubsiteInverseImage B S hS (objectStackMap B S hS 𝒳 y.obj)
     y.property).mapDerivedCategorySingleFunctor 0).app M
@@ -273,10 +275,10 @@ at that universe
 for the flat, locally finitely presented, jointly surjective affine family of Stacks 03DL (6). -/
 theorem sheafFlatBaseChangeModuleRule_of_affine_presented
     {R : Sheaf (topology B S hS 𝒳) RingCat.{u}} (H : SheafOfModules.{u + 1} R)
-    (hH : H.IsQuasicoherentOnSite) (F : AlgebraicStacks.fppfModules B S hS 𝒳)
+    (hH : (Stacks.SheafOfModules.IsQuasicoherentOnSite H)) (F : AlgebraicStacks.fppfModules B S hS 𝒳)
     (hF : ∀ (y V : FlatFppf B S hS 𝒳) (_ : y ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) →
-      (H.over V).HasGlobalPresentation →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) →
+      (Stacks.SheafOfModules.HasGlobalPresentation (H.over V)) →
       AlgebraicStacks.sheafFlatBaseChangeModuleRule B S hS E h
         (schemeStack.{u, w} B S hS (𝒳.val.val.p.obj y.obj))
         ((AlgebraicStacks.fppfModulePullback B S hS (objectStackMap B S hS 𝒳 y.obj)).obj F)) :
@@ -284,10 +286,10 @@ theorem sheafFlatBaseChangeModuleRule_of_affine_presented
   obtain ⟨x₀, hsm, hsurj⟩ := exists_smooth_surjective_objectMorphism _ _ _ 𝒳
   have hx₀ : flatObject B S hS 𝒳.val x₀ := flatObject_of_smoothObject B S hS 𝒳 hsm
   let J := {d : (y : FlatFppf B S hS 𝒳) × (V : FlatFppf B S hS 𝒳) × (y ⟶ V) × (y.obj ⟶ x₀) //
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj d.1.obj)) ∧
-      (H.over d.2.1).HasGlobalPresentation ∧
-      Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2)) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2))}
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj d.1.obj)) ∧
+      (Stacks.SheafOfModules.HasGlobalPresentation (H.over d.2.1)) ∧
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2)) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map d.2.2.2))}
   refine AlgebraicStacks.sheafFlatBaseChangeModuleRule_of_flatLfp_cover_of_atlas
     B E h S hS 𝒳 x₀ hsm hsurj (J := J) (fun j => j.val.1.obj) (fun j => j.val.2.2.2)
     (fun j => j.property.2.2.1) (fun j => j.property.2.2.2) (fun t => ?_) F
@@ -308,7 +310,7 @@ theorem derivedCategoryB_derivedModuleLowerShriekSucc_singleFunctor :
     letI := HasDerivedCategory.standard
       (SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))
     ∀ M : SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳),
-      M.IsQuasicoherentOnSite → DerivedCategoryB.derivedCategoryB
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) → DerivedCategoryB.derivedCategoryB
         (sheafFlatBaseChangeModulesSucc B E h S hS 𝒳)
         ((derivedModuleLowerShriekSucc B S hS 𝒳).obj
           ((DerivedCategory.singleFunctor _ 0).obj M)) := fun M hM p =>
@@ -317,3 +319,4 @@ theorem derivedCategoryB_derivedModuleLowerShriekSucc_singleFunctor :
       B E h S hS 𝒳 M p y V g hU hV
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

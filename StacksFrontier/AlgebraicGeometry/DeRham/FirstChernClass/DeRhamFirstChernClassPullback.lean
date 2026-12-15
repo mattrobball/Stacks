@@ -71,24 +71,26 @@ complexes, while with the four complexes named the same check is immediate.
 * [Stacks Project, Tag 09NU](https://stacks.math.columbia.edu/tag/09NU)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Category Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray Stacks.Cohomology.LerayLowDegree
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
   (hcomm : f ≫ p = p' ≫ g)
 
 /-- **Pullback on derived global sections of the sheaf of units placed in degree one**,
@@ -212,7 +214,7 @@ theorem unitsPushforward_edge_comp_rightDerivedIso :
       (Stacks.DerivedIndexing.rightDerivedIso
           (sectionsFunctor X.toRingedSpace.carrier ⊤) 1).hom.app
             (SheafOfModules.unitsAbelianSheaf X.toRingedSpace) ≫
-        ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedPlus (1 : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.toRingedSpace.carrier ⊤) (1 : ℤ))).map
             (Stacks.GlueSquishUnits.unitsPushforwardMap f) ≫
           (Stacks.DerivedIndexing.rightDerivedPlusEdge (abelianPushforward.{u, u} f.base)
             (sectionsFunctor X.toRingedSpace.carrier ⊤) (1 : ℤ)).app
@@ -224,3 +226,4 @@ theorem unitsPushforward_edge_comp_rightDerivedIso :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -43,15 +43,17 @@ junction of the chain is syntactic.
 * [Stacks Project, Tag 03G4](https://stacks.math.columbia.edu/tag/03G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-! ### The chart formula for the composite -/
@@ -264,3 +266,4 @@ theorem ModuleFMap.comp_app (f : X ⟶ Y) (g : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

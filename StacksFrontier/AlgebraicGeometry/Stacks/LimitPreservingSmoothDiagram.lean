@@ -105,15 +105,17 @@ that conclusion is the tag's, and it is not proved.
 * [Stacks Project, Tag 0CMX](https://stacks.math.columbia.edu/tag/0CMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A locally finitely presented 1-morphism of algebraic stacks has a smooth diagram whose
 morphism of algebraic spaces is relatively limit preserving.** If `f : 𝒳 ⟶ 𝒴` is locally of
@@ -167,3 +169,4 @@ theorem hasPropertyOnSomeSmoothDiagram_relativelyLimitPreserving_structure
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

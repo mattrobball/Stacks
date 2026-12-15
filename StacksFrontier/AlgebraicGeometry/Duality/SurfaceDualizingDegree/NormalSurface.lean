@@ -88,11 +88,11 @@ private theorem isZero_homologyFunctor_singleFunctor_of_ne {C : Type u} [Categor
 
 /-- A point in the support of a sheaf of modules witnesses that the sheaf is nonzero. -/
 private theorem not_isZero_of_mem_supp {X : Scheme.{u}} (F : X.Modules) {x : X}
-    (hx : x ∈ _root_.SheafOfModules.supp F) : ¬ IsZero F := fun h =>
+    (hx : x ∈ SheafOfModules.supp F) : ¬ IsZero F := fun h =>
   not_nontrivial_iff_subsingleton.mpr
       ((stalkLinearEquivSchemeStalk _ x).toEquiv.subsingleton_congr.mpr
         (ModuleCat.isZero_iff_subsingleton.mp ((schemeStalkModuleFunctor x).map_isZero h)))
-    ((_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mp hx)
+    ((SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).mp hx)
 
 /-! ### The degree `-dim X` carries cohomology -/
 
@@ -103,12 +103,12 @@ Such a scheme is irreducible, so its generic point `ξ` has `closure {ξ} = X` a
 zero-dimensional local ring; the support of `H^{-dim X}` is the locus where the dimension of the
 closure of a point and the dimension of its local ring add up to `dim X` ([Stacks, Tag 0AWN]),
 and `ξ` lies there. -/
-theorem not_isZero_homology_neg_natDim_of_isNormal {X : Scheme.{u}} [IsNoetherian X]
-    [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : IsNormal X)
+theorem not_isZero_homology_neg_natDim_of_isNormal {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : AlgebraicGeometry.IsNormal X)
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
     (h0 : ∀ x : X, IsClosed ({x} : Set X) → associatedShiftFunction K x = 0) :
     ¬ IsZero ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K) := by
-  have : IrreducibleSpace X := irreducibleSpace_of_isNormal_of_connectedSpace X hnormal
+  have : IrreducibleSpace X := AlgebraicGeometry.irreducibleSpace_of_isNormal_of_connectedSpace X hnormal
   obtain ⟨hdim, hloc⟩ := hasNormalizedStalks_natDim hK h0
   refine not_isZero_of_mem_supp _ (x := genericPoint X) ?_
   rw [supp_homology_neg_eq_setOf hloc]
@@ -130,10 +130,10 @@ theorem not_isZero_homology_neg_natDim_of_isNormal {X : Scheme.{u}} [IsNoetheria
 two is a coherent Cohen–Macaulay module placed in a single degree.** Such a scheme is
 Cohen–Macaulay ([Stacks, Tag 0B3D]), which is the hypothesis of [Stacks, Tag 0AWT]. -/
 theorem exists_coherent_cohenMacaulay_iso_single_of_isNormal_of_topologicalKrullDim_le_two
-    {X : Scheme.{u}} [IsLocallyNoetherian X] [IsNormal X] [ConnectedSpace X]
+    {X : Scheme.{u}} [IsLocallyNoetherian X] [AlgebraicGeometry.IsNormal X] [ConnectedSpace X]
     [HasDerivedCategory.{w} X.Modules] (hX : topologicalKrullDim X ≤ 2)
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K) :
-    ∃ n : ℤ, _root_.SheafOfModules.IsCoherent
+    ∃ n : ℤ, Root.SheafOfModules.IsCoherent
         ((DerivedCategory.homologyFunctor X.Modules n).obj K) ∧
       AlgebraicGeometry.SheafIsCohenMacaulay X
         ((DerivedCategory.homologyFunctor X.Modules n).obj K) ∧
@@ -150,7 +150,7 @@ theorem iso_single_of_not_isZero_homology {X : Scheme.{u}} [IsLocallyNoetherian 
     [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (K : DerivedCategory X.Modules)
     (hK : IsDualizingComplex K) (hX : AlgebraicGeometry.IsCohenMacaulay X) (m : ℤ)
     (hm : ¬ IsZero ((DerivedCategory.homologyFunctor X.Modules m).obj K)) :
-    _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules m).obj K) ∧
+    Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules m).obj K) ∧
       AlgebraicGeometry.SheafIsCohenMacaulay X
         ((DerivedCategory.homologyFunctor X.Modules m).obj K) ∧
       Nonempty (K ≅ (DerivedCategory.singleFunctor X.Modules m).obj
@@ -173,17 +173,17 @@ The hypothesis `h0` is the normalization of `ω_X^•` at the closed points of `
 ([Stacks, Tag 0AWF]); it cannot be dropped, since a shift of a dualizing complex is again a
 dualizing complex and shifts the degree of concentration with it. -/
 theorem coherent_cohenMacaulay_iso_single_neg_natDim_of_isNormal {X : Scheme.{u}}
-    [IsNoetherian X] [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : IsNormal X)
+    [AlgebraicGeometry.IsNoetherian X] [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : AlgebraicGeometry.IsNormal X)
     (hX : topologicalKrullDim X ≤ 2) (K : DerivedCategory X.Modules)
     (hK : IsDualizingComplex K)
     (h0 : ∀ x : X, IsClosed ({x} : Set X) → associatedShiftFunction K x = 0) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
         ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K) ∧
       AlgebraicGeometry.SheafIsCohenMacaulay X
         ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K) ∧
       Nonempty (K ≅ (DerivedCategory.singleFunctor X.Modules (-(natDim X : ℤ))).obj
         ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj K)) :=
-  have : IsNormal X := hnormal
+  have : AlgebraicGeometry.IsNormal X := hnormal
   iso_single_of_not_isZero_homology K hK
     (AlgebraicGeometry.isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two X hX) _
     (not_isZero_homology_neg_natDim_of_isNormal hnormal hK h0)
@@ -191,8 +191,8 @@ theorem coherent_cohenMacaulay_iso_single_neg_natDim_of_isNormal {X : Scheme.{u}
 /-- **`ω_X^• ≅ ω_X[dim X]`** on a connected Noetherian normal scheme of dimension at most two
 carrying a dualizing complex normalized at its closed points: the dualizing complex is the
 dualizing module `ω_X = H^{-dim X}(ω_X^•)` shifted by `dim X`. -/
-def dualizingComplexIsoShiftNatDimOfIsNormal {X : Scheme.{u}} [IsNoetherian X] [ConnectedSpace X]
-    [HasDerivedCategory.{w} X.Modules] (hnormal : IsNormal X) (hX : topologicalKrullDim X ≤ 2)
+def dualizingComplexIsoShiftNatDimOfIsNormal {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [ConnectedSpace X]
+    [HasDerivedCategory.{w} X.Modules] (hnormal : AlgebraicGeometry.IsNormal X) (hX : topologicalKrullDim X ≤ 2)
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K)
     (h0 : ∀ x : X, IsClosed ({x} : Set X) → associatedShiftFunction K x = 0) :
     K ≅ ((DerivedCategory.singleFunctor X.Modules 0).obj
@@ -204,8 +204,8 @@ def dualizingComplexIsoShiftNatDimOfIsNormal {X : Scheme.{u}} [IsNoetherian X] [
 /-- **`ω_X^• ≅ ω_X[2]` for a normal surface.** Let `X` be a connected Noetherian normal scheme of
 dimension two and `ω_X^•` a dualizing complex on `X` normalized at the closed points. Then
 `ω_X^•` is the dualizing module `ω_X = H^{-2}(ω_X^•)` shifted by two. -/
-def dualizingComplexIsoShiftTwoOfIsNormalSurface {X : Scheme.{u}} [IsNoetherian X]
-    [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : IsNormal X)
+def dualizingComplexIsoShiftTwoOfIsNormalSurface {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : AlgebraicGeometry.IsNormal X)
     (hX : topologicalKrullDim X = 2) (K : DerivedCategory X.Modules)
     (hK : IsDualizingComplex K)
     (h0 : ∀ x : X, IsClosed ({x} : Set X) → associatedShiftFunction K x = 0) :
@@ -219,11 +219,11 @@ def dualizingComplexIsoShiftTwoOfIsNormalSurface {X : Scheme.{u}} [IsNoetherian 
 module `ω_X` of [Stacks, Tag 0AWI] with respect to a dualizing complex normalized at the closed
 points. -/
 theorem coherent_cohenMacaulay_homology_neg_two_of_isNormalSurface {X : Scheme.{u}}
-    [IsNoetherian X] [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : IsNormal X)
+    [AlgebraicGeometry.IsNoetherian X] [ConnectedSpace X] [HasDerivedCategory.{w} X.Modules] (hnormal : AlgebraicGeometry.IsNormal X)
     (hX : topologicalKrullDim X = 2) (K : DerivedCategory X.Modules)
     (hK : IsDualizingComplex K)
     (h0 : ∀ x : X, IsClosed ({x} : Set X) → associatedShiftFunction K x = 0) :
-    _root_.SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent
         ((DerivedCategory.homologyFunctor X.Modules (-2 : ℤ)).obj K) ∧
       AlgebraicGeometry.SheafIsCohenMacaulay X
         ((DerivedCategory.homologyFunctor X.Modules (-2 : ℤ)).obj K) := by

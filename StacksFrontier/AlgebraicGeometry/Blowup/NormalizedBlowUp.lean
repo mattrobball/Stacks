@@ -56,7 +56,7 @@ universe u
 
 namespace Stacks.Blowup
 
-open _root_.AlgebraicGeometry (genericPoints_preimage_of_isOpenImmersion)
+open _root_.Stacks.AlgebraicGeometry (genericPoints_preimage_of_isOpenImmersion)
 
 /-! ### Generic points under an open immersion -/
 
@@ -100,10 +100,10 @@ private theorem mem_primeIdealOf_of_notMem_basicOpen {X : Scheme.{u}} {U : X.Ope
 exceptional divisor, which is an effective Cartier divisor by
 `AlgebraicGeometry.notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor`. -/
 private theorem mem_preimage_compl_support_of_mem_genericPoints {X : Scheme.{u}}
-    (I : X.IdealSheafData) {y : blowUp I} (hy : y ∈ genericPoints (blowUp I)) :
-    y ∈ blowUpToBase I ⁻¹ᵁ I.support.compl := by
-  have hsupp : y ∉ (I.comap (blowUpToBase I)).support := fun h =>
-    notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor (exceptionalIdeal I)
+    (I : X.IdealSheafData) {y : AlgebraicGeometry.blowUp I} (hy : y ∈ genericPoints (AlgebraicGeometry.blowUp I)) :
+    y ∈ AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ I.support.compl := by
+  have hsupp : y ∉ (I.comap (AlgebraicGeometry.blowUpToBase I)).support := fun h =>
+    AlgebraicGeometry.notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor (AlgebraicGeometry.exceptionalIdeal I)
       inferInstance hy (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr h)
   rwa [Scheme.IdealSheafData.support_comap] at hsupp
 
@@ -114,10 +114,10 @@ the blowup morphism is an isomorphism.
 This is a `private` stand-in for the part of Stacks tag 0BFM that
 `Stacks.Blowup.normalizedBlowUpScheme` consumes; delete it when that tag lands. -/
 private theorem mapsTo_injOn_genericPoints_blowUpToBase {X : Scheme.{u}} (I : X.IdealSheafData) :
-    Set.MapsTo (blowUpToBase I) (genericPoints (blowUp I)) (genericPoints X) ∧
-      Set.InjOn (blowUpToBase I) (genericPoints (blowUp I)) := by
+    Set.MapsTo (AlgebraicGeometry.blowUpToBase I) (genericPoints (AlgebraicGeometry.blowUp I)) (genericPoints X) ∧
+      Set.InjOn (AlgebraicGeometry.blowUpToBase I) (genericPoints (AlgebraicGeometry.blowUp I)) := by
   set W : X.Opens := I.support.compl
-  set b : blowUp I ⟶ X := blowUpToBase I
+  set b : AlgebraicGeometry.blowUp I ⟶ X := AlgebraicGeometry.blowUpToBase I
   have hcomp (z : (b ⁻¹ᵁ W).toScheme) : (W.ι ((b ∣_ W) z) : X) = b z.val :=
     congrArg (fun k : (b ⁻¹ᵁ W).toScheme ⟶ X => k z) (morphismRestrict_ι b W)
   refine ⟨fun y hy => ?_, fun y hy z hz hyz => ?_⟩
@@ -141,17 +141,17 @@ quasi-compact opens of the base. This is the hypothesis under which the blowup h
 normalization, and so is what makes the normalized blowup of Stacks tag 0BBS available. -/
 theorem finite_irreducibleComponents_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    ∀ U : (blowUp I).Opens, IsCompact (U : Set (blowUp I)) →
+    ∀ U : (AlgebraicGeometry.blowUp I).Opens, IsCompact (U : Set (AlgebraicGeometry.blowUp I)) →
       (irreducibleComponents U).Finite := by
   classical
   obtain ⟨hmaps, hinj⟩ := mapsTo_injOn_genericPoints_blowUpToBase I
-  set b : blowUp I ⟶ X := blowUpToBase I
+  set b : AlgebraicGeometry.blowUp I ⟶ X := AlgebraicGeometry.blowUpToBase I
   let V (i : X.affineCover.I₀) : X.Opens := (X.affineCover.f i).opensRange
   have hfiniteV (i : X.affineCover.I₀) : {η : genericPoints X | η.val ∈ V i}.Finite := by
     have hlocal : (genericPoints (V i : Set X)).Finite :=
       genericPoints.finite (hX (V i) (isAffineOpen_opensRange (X.affineCover.f i)).isCompact)
-    exact hlocal.of_injective (Scheme.genericPointsInOpenEquiv X (V i))
-      (Scheme.genericPointsInOpenEquiv X (V i)).injective
+    exact hlocal.of_injective (AlgebraicGeometry.Scheme.genericPointsInOpenEquiv X (V i))
+      (AlgebraicGeometry.Scheme.genericPointsInOpenEquiv X (V i)).injective
   intro U hU
   obtain ⟨t, ht⟩ := hU.elim_finite_subcover (fun i => b ⁻¹ᵁ V i)
     (fun i => (b ⁻¹ᵁ V i).isOpen) (by
@@ -161,7 +161,7 @@ theorem finite_irreducibleComponents_blowUp {X : Scheme.{u}} (I : X.IdealSheafDa
   let S : Set (genericPoints X) :=
     ⋃ i ∈ (t : Set X.affineCover.I₀), {η : genericPoints X | η.val ∈ V i}
   have hS : S.Finite := t.finite_toSet.biUnion fun i _ => hfiniteV i
-  let g : {η : genericPoints (blowUp I) // η.val ∈ U} → {ξ : genericPoints X // ξ ∈ S} :=
+  let g : {η : genericPoints (AlgebraicGeometry.blowUp I) // η.val ∈ U} → {ξ : genericPoints X // ξ ∈ S} :=
     fun η => ⟨⟨b η.val.val, hmaps η.val.property⟩, by
       obtain ⟨i, hi, hiy⟩ := Set.mem_iUnion₂.mp (ht η.property)
       exact Set.mem_iUnion₂.mpr ⟨i, hi, hiy⟩⟩
@@ -169,14 +169,14 @@ theorem finite_irreducibleComponents_blowUp {X : Scheme.{u}} (I : X.IdealSheafDa
     Subtype.ext (Subtype.ext (hinj η.val.property ξ.val.property
       (congrArg (fun z : {ξ : genericPoints X // ξ ∈ S} => z.val.val) heq)))
   have : Finite {ξ : genericPoints X // ξ ∈ S} := hS.to_subtype
-  have : Finite {η : genericPoints (blowUp I) // η.val ∈ U} := Finite.of_injective g hginj
-  have : Finite (genericPoints (U : Set (blowUp I))) :=
-    Finite.of_equiv _ (Scheme.genericPointsInOpenEquiv (blowUp I) U)
-  have : QuasiSober (U : Set (blowUp I)) := U.isOpen.isOpenEmbedding_subtypeVal.quasiSober
-  have : Finite (irreducibleComponents (U : Set (blowUp I))) :=
-    Finite.of_equiv _ (genericPoints.equiv (α := (U : Set (blowUp I))))
+  have : Finite {η : genericPoints (AlgebraicGeometry.blowUp I) // η.val ∈ U} := Finite.of_injective g hginj
+  have : Finite (genericPoints (U : Set (AlgebraicGeometry.blowUp I))) :=
+    Finite.of_equiv _ (AlgebraicGeometry.Scheme.genericPointsInOpenEquiv (AlgebraicGeometry.blowUp I) U)
+  have : QuasiSober (U : Set (AlgebraicGeometry.blowUp I)) := U.isOpen.isOpenEmbedding_subtypeVal.quasiSober
+  have : Finite (irreducibleComponents (U : Set (AlgebraicGeometry.blowUp I))) :=
+    Finite.of_equiv _ (genericPoints.equiv (α := (U : Set (AlgebraicGeometry.blowUp I))))
   rw [Set.finite_def]
-  exact ⟨Fintype.ofFinite (irreducibleComponents (U : Set (blowUp I)))⟩
+  exact ⟨Fintype.ofFinite (irreducibleComponents (U : Set (AlgebraicGeometry.blowUp I)))⟩
 
 /-- **Stacks Project, Tag 0BBS.** The normalized blowup of `X` at a closed point `x`: the
 normalization of the blowup of `X` in the reduced closed subscheme supported at `x`. -/
@@ -185,7 +185,7 @@ abbrev normalizedBlowUpScheme (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) : Scheme.{u} :=
   let I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
-  Scheme.normalizationScheme (blowUp I) (finite_irreducibleComponents_blowUp I hX)
+  AlgebraicGeometry.Scheme.normalizationScheme (AlgebraicGeometry.blowUp I) (finite_irreducibleComponents_blowUp I hX)
 
 /-- **Stacks Project, Tag 0BBS.** The normalized blowup of `X` at a closed point `x`, as a
 morphism to `X`: the normalization of the blowup followed by the blowup morphism. -/
@@ -194,7 +194,7 @@ abbrev normalizedBlowUp (X : Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) : normalizedBlowUpScheme X hX x hx ⟶ X :=
   let I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
-  Scheme.normalization (blowUp I) (finite_irreducibleComponents_blowUp I hX) ≫ blowUpToBase I
+  AlgebraicGeometry.Scheme.normalization (AlgebraicGeometry.blowUp I) (finite_irreducibleComponents_blowUp I hX) ≫ AlgebraicGeometry.blowUpToBase I
 
 end Stacks.Blowup
 

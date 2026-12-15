@@ -67,7 +67,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 
 namespace Stacks.Algebraization
@@ -100,7 +100,7 @@ namespace Stacks.Coherent
 
 section AdicKernelCokernel
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I K : X.IdealSheafData)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I K : X.IdealSheafData)
   {F G : CoherentAdicSystems I}
 
 /-- **A stable kernel image is annihilated by whatever annihilates the levelwise kernels.** It is
@@ -108,24 +108,25 @@ the image of the kernel of `α` at the stabilization level, so an epimorphic ima
 public theorem idealPowerMultiple_stableKernelImage_eq_bot (α : F ⟶ G) (t : ℕ)
     (hker : ∀ n : ℕ, idealPowerMultiple K t (kernel (α.hom.app (op n))) = ⊥) (m : ℕ) :
     idealPowerMultiple K t (stableKernelImage I α m) = ⊥ := by
-  have : (F.obj.obj (op m)).IsCoherent := F.property.isCoherent m
-  have : (F.obj.obj (op (kernelStableLevel I α m))).IsCoherent :=
+  have hFm : Root.SheafOfModules.IsCoherent (F.obj.obj (op m)) := F.property.isCoherent m
+  have : (Root.SheafOfModules.IsCoherent (F.obj.obj (op (kernelStableLevel I α m)))) :=
     F.property.isCoherent _
-  have : (G.obj.obj (op (kernelStableLevel I α m))).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (G.obj.obj (op (kernelStableLevel I α m)))) :=
     G.property.isCoherent _
-  have : (kernel (α.hom.app (op (kernelStableLevel I α m)))).IsCoherent :=
+  have hKernel : Root.SheafOfModules.IsCoherent (kernel (α.hom.app (op (kernelStableLevel I α m)))) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel _
   have : (kernel (α.hom.app (op (kernelStableLevel I α m)))).IsQuasicoherent :=
-    isQuasicoherent_of_isCoherent _
+    @Stacks.isQuasicoherent_of_isCoherent _ _ _ _ hKernel
   set g : kernel (α.hom.app (op (kernelStableLevel I α m))) ⟶ F.obj.obj (op m) :=
     kernel.ι (α.hom.app (op (kernelStableLevel I α m))) ≫
       F.obj.map (homOfLE (le_kernelStableLevel I α m)).op with hg
-  have : (cokernel g).IsCoherent :=
-    AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel g
-  have : (Abelian.image g).IsCoherent :=
-    AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (cokernel.π g)
-  have : (Abelian.image g).IsQuasicoherent := isQuasicoherent_of_isCoherent _
-  have : (stableKernelImage I α m).IsCoherent := stableKernelImage_isCoherent I α m
+  have hCokernel : Root.SheafOfModules.IsCoherent (cokernel g) :=
+    @AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel _ _ _ _ _ hKernel hFm g
+  have hImage : Root.SheafOfModules.IsCoherent (Abelian.image g) :=
+    @AlgebraicGeometry.CoherentAbelian.isCoherent_kernel _ _ _ _ _ hFm hCokernel (cokernel.π g)
+  have : (Abelian.image g).IsQuasicoherent :=
+    @Stacks.isQuasicoherent_of_isCoherent _ _ _ _ hImage
+  have : (Root.SheafOfModules.IsCoherent (stableKernelImage I α m)) := stableKernelImage_isCoherent I α m
   have : (stableKernelImage I α m).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   exact idealPowerMultiple_eq_bot_of_iso K (Abelian.imageIsoImage g).symm t
     (idealPowerMultiple_eq_bot_of_epi K t (Abelian.factorThruImage g)
@@ -139,7 +140,7 @@ public theorem idealPowerMultiple_coherentAdicKernel_obj_eq_bot (α : F ⟶ G) (
     idealPowerMultiple K t ((coherentAdicKernel I α).obj.obj (op n)) = ⊥ := by
   obtain ⟨c, hc⟩ := kernelImageQuotients_eventuallyConstant I α n
   obtain ⟨e, -⟩ := hc (n + c) le_rfl
-  have : (stableKernelImage I α (n + c)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (stableKernelImage I α (n + c))) :=
     stableKernelImage_isCoherent I α (n + c)
   have : (stableKernelImage I α (n + c)).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
@@ -179,13 +180,13 @@ end AdicKernelCokernel
 
 section Reflect
 
-variable {X : Scheme.{u}} [IsNoetherian X] (I K : X.IdealSheafData)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I K : X.IdealSheafData)
 
 /-- A module isomorphic to a coherent `P` that is annihilated by `𝒦 ᵉ⁺¹` is annihilated by
 `𝒦 ᵗ⁺¹` once the terms of a system isomorphic to the completion of `P` are annihilated by `𝒦 ᵗ`. -/
 private theorem idealPowerMultiple_succ_eq_bot_of_iso_of_completion (e t : ℕ)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
         (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence)
     (P : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) {Q : X.Modules}
@@ -217,7 +218,7 @@ them once their completions are known to be termwise annihilated; and those comp
 kernel and the cokernel of `a ^∧_ℐ`, because completion is exact ([Stacks, Tag 0881]). -/
 public theorem idealPowerMultiple_kernel_cokernel_eq_bot_of_completion (e t : ℕ)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
-        isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
+        AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
         (I.comap (K ^ (e + 1)).subschemeι)).IsEquivalence)
     {M N : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf} (a : M ⟶ N)
@@ -233,29 +234,29 @@ public theorem idealPowerMultiple_kernel_cokernel_eq_bot_of_completion (e t : �
     ((exactFunctor_iff _).1 (completionFunctor_exact X I)).1
   have : PreservesFiniteColimits (completionFunctor X I) :=
     ((exactFunctor_iff _).1 (completionFunctor_exact X I)).2
-  have : M.obj.IsCoherent := M.property
-  have : N.obj.IsCoherent := N.property
+  have : (Root.SheafOfModules.IsCoherent M.obj) := M.property
+  have : (Root.SheafOfModules.IsCoherent N.obj) := N.property
   have : N.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have : PreservesFiniteLimits
-      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)) :=
+      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))) :=
     AlgebraicGeometry.CoherentAbelian.coherentModules_inclusion_preservesFiniteLimits
       X.ringCatSheaf
   have : PreservesFiniteColimits
-      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)) :=
+      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))) :=
     AlgebraicGeometry.CoherentAbelian.coherentModules_inclusion_preservesFiniteColimits
       X.ringCatSheaf
   have : Mono (C := X.Modules) (kernel.ι (C := X.Modules) a.hom) := equalizer.ι_mono
   have : Epi (C := X.Modules) (cokernel.π (C := X.Modules) a.hom) := coequalizer.π_epi
-  have : (cokernel (C := X.Modules) a.hom).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (cokernel (C := X.Modules) a.hom)) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel a.hom
   have : (cokernel (C := X.Modules) a.hom).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
   have Ek : ((kernel a).obj : X.Modules) ≅ kernel (C := X.Modules) a.hom :=
     PreservesKernel.iso
-      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)) a
+      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))) a
   have Ec : ((cokernel a).obj : X.Modules) ≅ cokernel (C := X.Modules) a.hom :=
     PreservesCokernel.iso
-      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => P.IsCoherent)) a
+      (ObjectProperty.ι (fun P : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent P))) a
   exact ⟨idealPowerMultiple_succ_eq_bot_of_iso_of_completion I K e t h (kernel a) Ek
       (idealPowerMultiple_eq_bot_of_mono K (kernel.ι (C := X.Modules) a.hom) (e + 1) hM)
       (PreservesKernel.iso (completionFunctor X I) a)

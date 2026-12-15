@@ -26,17 +26,19 @@ hypothesis on `𝒢^•` in Stacks 0DKJ and Stacks 0DKK.
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- A coherent module flat over `Y` with support proper over `Y`, placed in degree zero, is a
 bounded complex of coherent modules flat over `Y` whose support lies in a closed subset proper over
@@ -75,3 +77,4 @@ theorem flatProperSupportComplex_single (f : X ⟶ Y) (hf : IsLocallyOfFiniteTyp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

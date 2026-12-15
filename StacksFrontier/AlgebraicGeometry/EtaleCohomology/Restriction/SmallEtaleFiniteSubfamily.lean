@@ -27,15 +27,17 @@ covering has been cut down to finitely many of its arrows.
 * [Stacks Project, Tag 090H](https://stacks.math.columbia.edu/tag/090H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Finitely many arrows of a covering presieve of a quasi-compact object of the small étale
 site generate a covering sieve of it.** The underlying scheme of the object is quasi-compact, so
@@ -47,9 +49,10 @@ public theorem exists_finite_ofArrows_mem_of_compactSpace (U : SmallEtale B S hS
     (R : Presieve U) (hR : Sieve.generate R ∈ topology B S hS U) :
     ∃ (ι : Type (u + 1)) (_ : Finite ι) (V : ι → SmallEtale B S hS) (f : ∀ i, V i ⟶ U),
       (∀ i, R (f i)) ∧ Sieve.ofArrows V f ∈ topology B S hS U :=
-  GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject
+  CategoryTheory.GrothendieckTopology.exists_finite_ofArrows_mem_of_isQuasiCompactObject
     (isQuasiCompactObject_of_compactSpace B S hS U hU) R hR
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

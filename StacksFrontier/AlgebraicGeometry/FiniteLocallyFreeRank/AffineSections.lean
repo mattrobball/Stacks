@@ -28,56 +28,59 @@ image of `ℳ` has the same global sections.
   an affine scheme.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- On the spectrum of a ring, a quasi-coherent module whose global sections are finite locally
 free of rank `r` is finite locally free of rank `r`. -/
-theorem isFiniteLocallyFreeOfRank_of_spec (R : CommRingCat.{u}) (M : (Spec R).Modules)
+theorem isFiniteLocallyFreeOfRank_of_spec (R : CommRingCat.{u}) (M : (AlgebraicGeometry.Spec R).Modules)
     [hqc : M.IsQuasicoherent] (r : ℕ)
-    (h : Module.IsFiniteLocallyFreeOfRank R (moduleSpecΓFunctor.obj M) r) :
+    (h : Module.IsFiniteLocallyFreeOfRank R (AlgebraicGeometry.moduleSpecΓFunctor.obj M) r) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r := by
-  have : IsIso (fromTildeΓ (R := R) M) := (isQuasicoherent_iff_isIso_fromTildeΓ M).mp hqc
+  have : IsIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ (R := R) M) := (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ M).mp hqc
   exact (isFiniteLocallyFreeOfRank_iff M r).mp <| IsFiniteLocallyFreeOfRank.of_iso
-    (asIso (fromTildeΓ (R := R) M))
-    ((tilde_isFiniteLocallyFreeOfRank_iff ↑R ↑(moduleSpecΓFunctor.obj M) r).mpr h)
+    (asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ (R := R) M))
+    ((tilde_isFiniteLocallyFreeOfRank_iff ↑R ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj M) r).mpr h)
 
 /-- The global sections of the direct image of a module along the isomorphism
 `T ≅ Spec Γ(T, 𝒪_T)` of an affine scheme are the global sections of the module, linearly over
 `Γ(T, 𝒪_T)`. -/
-def globalSectionsLinearEquivIsoSpec {T : Scheme.{u}} [IsAffine T] (M : T.Modules) :
+def globalSectionsLinearEquivIsoSpec {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (M : T.Modules) :
     Γ(M, ⊤) ≃ₗ[Γ(T, ⊤)]
-      (moduleSpecΓFunctor.obj ((Scheme.Modules.pushforward T.isoSpec.hom).obj M)) where
+      (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj M)) where
   toFun m := m
   invFun m := m
   map_add' _ _ := rfl
   map_smul' r m := by
-    change r • m = (T.isoSpec.hom.appTop.hom ((Scheme.ΓSpecIso Γ(T, ⊤)).inv.hom r)) • m
-    have : T.isoSpec.hom.appTop.hom ((Scheme.ΓSpecIso Γ(T, ⊤)).inv.hom r) = r := by
-      rw [Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop]
-      exact congrArg (fun φ => φ.hom r) (Iso.inv_hom_id (Scheme.ΓSpecIso Γ(T, ⊤)))
+    change r • m = (T.isoSpec.hom.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, ⊤)).inv.hom r)) • m
+    have : T.isoSpec.hom.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, ⊤)).inv.hom r) = r := by
+      rw [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+      exact congrArg (fun φ => φ.hom r) (Iso.inv_hom_id (AlgebraicGeometry.Scheme.ΓSpecIso Γ(T, ⊤)))
     rw [this]
   left_inv _ := rfl
   right_inv _ := rfl
 
 /-- **A quasi-coherent module on an affine scheme whose global sections are finite locally free
 of rank `r` is finite locally free of rank `r`.** -/
-theorem isFiniteLocallyFreeOfRank_of_isAffine {T : Scheme.{u}} [IsAffine T] (M : T.Modules)
+theorem isFiniteLocallyFreeOfRank_of_isAffine {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (M : T.Modules)
     [M.IsQuasicoherent] {r : ℕ} (h : Module.IsFiniteLocallyFreeOfRank Γ(T, ⊤) Γ(M, ⊤) r) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r :=
   SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     (@asIso _ _ _ _ _ (isIso_pullbackPushforwardAdjunction_counit_app_of_isOpenImmersion
       T.isoSpec.hom M))
     (@AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ _ T.isoSpec.hom
-      ((Scheme.Modules.pushforward T.isoSpec.hom).obj M) r
-      (isFiniteLocallyFreeOfRank_of_spec Γ(T, ⊤) ((Scheme.Modules.pushforward T.isoSpec.hom).obj M)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj M) r
+      (isFiniteLocallyFreeOfRank_of_spec Γ(T, ⊤) ((AlgebraicGeometry.Scheme.Modules.pushforward T.isoSpec.hom).obj M)
         r (h.of_linearEquiv (globalSectionsLinearEquivIsoSpec M))))
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

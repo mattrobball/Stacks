@@ -152,17 +152,19 @@ it, by a comparison on affine chart diagrams checked at geometric points:
   morphisms of ringed topoi.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- Sheafification of presheaves of commutative rings on the small étale site of `F`, at the
@@ -187,8 +189,8 @@ include φ in
 morphism of schemes underlying `φ : U ⟶ V`. -/
 noncomputable abbrev representedZariskiSchemeHom :
     AlgebraicGeometry.RingedToposHom
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U))
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)) :=
   Scheme.Hom.zariskiRingedToposHom ((BigFppfOver.toScheme B S hS).map φ)
 
 include φ in
@@ -203,14 +205,14 @@ noncomputable abbrev representedZariskiInverseImageBaseRing :
   (representedZariskiInverseImageCommRing B S hS U).obj
     ((inverseImageCommRingFunctor.{u, u, u, u, u, u}
       (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O)
 
 /-- **`ε⁻¹(f_0^♯) : ε⁻¹f_0^{-1}𝒪_{Y₀} ⟶ ε⁻¹𝒪_{X₀}`**, the left-hand vertical map of the square of
 Stacks 08GH: the inverse image along `ε` of the structure map of `f₀`, in inverse-image form. -/
 noncomputable abbrev representedZariskiInverseImageSchemeSharp :
     representedZariskiInverseImageBaseRing B S hS φ ⟶
       (representedZariskiInverseImageCommRing B S hS U).obj
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O :=
+        (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O :=
   (representedZariskiInverseImageCommRing B S hS U).map
     (representedZariskiSchemeHom B S hS φ).fSharpInverseImage
 
@@ -226,7 +228,7 @@ noncomputable def representedZariskiInverseImageNaiveCotangentComplex :
     CochainComplex (_root_.SheafOfModules.{u + 1, u, u + 1, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u}
         ((representedZariskiInverseImageCommRing B S hS U).obj
-          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O))) ℤ :=
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O))) ℤ :=
   letI : HasWeakSheafify
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J CommRingCat.{u} :=
     structureUniverseHasWeakSheafifyCommRing B S hS _
@@ -234,7 +236,7 @@ noncomputable def representedZariskiInverseImageNaiveCotangentComplex :
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
     (representedZariskiInverseImageBaseRing B S hS φ)
     ((representedZariskiInverseImageCommRing B S hS U).obj
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)
     (representedZariskiInverseImageSchemeSharp B S hS φ)
 
 /-- **The structure map `ε⁻¹f_0^{-1}𝒪_{Y₀} ⟶ 𝒪_X` of the composite `f₀ ∘ ε`**: the inverse image
@@ -278,7 +280,7 @@ theorem representedZariskiBaseStructureMap_eq :
           (representedToSchemeZariskiRingedToposHom B S hS U)).fSharpInverseImage =
       (inverseImageCommRingComp (representedZariskiSchemeHom B S hS φ).toToposHom
             (representedToSchemeZariskiRingedToposHom B S hS U).toToposHom).inv.app
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O ≫
+          (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj V)).O ≫
         representedZariskiBaseStructureMap B S hS φ :=
   AlgebraicGeometry.RingedToposHom.comp_fSharpInverseImage_eq
     (representedZariskiSchemeHom B S hS φ) (representedToSchemeZariskiRingedToposHom B S hS U)
@@ -310,7 +312,7 @@ noncomputable def representedZariskiNaiveCotangentComplexMap :
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
     (representedZariskiInverseImageBaseRing B S hS φ)
     ((representedZariskiInverseImageCommRing B S hS U).obj
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)
     (representedZariskiInverseImageSchemeSharp B S hS φ)
     (representedZariskiInverseImageBaseRing B S hS φ)
     (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O
@@ -322,3 +324,4 @@ noncomputable def representedZariskiNaiveCotangentComplexMap :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

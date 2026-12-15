@@ -17,9 +17,10 @@ images, an isomorphism.
 * `AlgebraicGeometry.RingedToposHom.isIso_comp_fSharp`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
@@ -52,3 +53,4 @@ instance isIso_comp_fSharp [IsIso g.fSharp] [IsIso f.fSharp] : IsIso (g.comp f).
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

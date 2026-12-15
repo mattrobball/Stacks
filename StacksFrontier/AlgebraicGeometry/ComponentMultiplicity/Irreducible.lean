@@ -133,7 +133,7 @@ namespace AlgebraicGeometry
 The stalk functor on sheaves of modules is exact, so a short exact sequence `0 ⟶ ℱ ⟶ 𝒢 ⟶ ℋ ⟶ 0`
 gives a short exact sequence of modules over the local ring at every point, and the length of a
 module is additive there. -/
-public theorem length_stalk_add_of_shortExact {X : Scheme.{u}} {S : ShortComplex X.Modules}
+public theorem _root_.Stacks.AlgebraicGeometry.length_stalk_add_of_shortExact {X : Scheme.{u}} {S : ShortComplex X.Modules}
     (hS : S.ShortExact) (x : X) :
     Module.length (X.presheaf.stalk x) (S.X₂.presheaf.stalk x) =
       Module.length (X.presheaf.stalk x) (S.X₁.presheaf.stalk x) +
@@ -146,7 +146,7 @@ public theorem length_stalk_add_of_shortExact {X : Scheme.{u}} {S : ShortComplex
   exact Module.length_eq_add_of_exact α β hinj hsurj hex
 
 /-- Stalk length of a direct image along a closed immersion, for an arbitrary module. -/
-private theorem length_stalk_pushforward_aux {X Z : Scheme.{u}} (i : Z ⟶ X)
+private theorem _root_.Stacks.AlgebraicGeometry.length_stalk_pushforward_aux {X Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (M : Z.Modules) (z : Z) :
     Module.length (X.presheaf.stalk (i z))
         (((Scheme.Modules.pushforward i).obj M).presheaf.stalk (i z)) =
@@ -164,7 +164,7 @@ private theorem length_stalk_pushforward_aux {X Z : Scheme.{u}} (i : Z ⟶ X)
       left_inv := Function.leftInverse_surjInv hbij
       right_inv := Function.rightInverse_surjInv hbij.2 }
   rw [e.length_eq]
-  exact length_restrictScalars_eq_of_surjective (X.presheaf.stalk (i z))
+  exact Stacks.length_restrictScalars_eq_of_surjective (X.presheaf.stalk (i z))
     (Z.presheaf.stalk z) (i.stalkMap z).hom (i.stalkMap_surjective z) (M.presheaf.stalk z)
 
 /-- **The stalk length of `i_*𝒪_W` at a point of the image is the length of `𝒪_{W,w}` over
@@ -176,13 +176,13 @@ Two steps: `Stacks.Chow.length_stalk_pushforwardStructureSheaf` identifies the s
 direct image with `𝒪_{W,w}` as a module over `𝒪_{X,i w}`, and the comorphism
 `𝒪_{X,i w} ⟶ 𝒪_{W,w}` of a closed immersion is surjective, so the two rings have the same
 submodules of it ([Stacks, Tag 00IX]). -/
-public theorem length_stalk_pushforward_unit_of_isClosedImmersion {X W : Scheme.{u}} (i : W ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.length_stalk_pushforward_unit_of_isClosedImmersion {X W : Scheme.{u}} (i : W ⟶ X)
     [IsClosedImmersion i] (w : W) :
     Module.length (X.presheaf.stalk (i w))
         (((Scheme.Modules.pushforward i).obj
           (SheafOfModules.unit W.ringCatSheaf)).presheaf.stalk (i w)) =
       Module.length (W.presheaf.stalk w) (W.presheaf.stalk w) := by
-  exact (length_stalk_pushforward_aux i _ w).trans
+  exact (Stacks.AlgebraicGeometry.length_stalk_pushforward_aux i _ w).trans
     (Stacks.UnitStalk.unitStalkLinearEquiv W w).length_eq.symm
 
 /-- **The stalk length of a direct image along a closed immersion is the stalk length upstairs.**
@@ -194,26 +194,26 @@ This is `length_stalk_pushforward_unit_of_isClosedImmersion` for an arbitrary mo
 the structure sheaf: the stalk comparison `Stacks.Chow.stalkPushforwardComparison` is already
 built for an arbitrary module, only the identification of the stalk of `𝒪_Z` read as a module
 with the local ring was specific to the unit. -/
-public theorem length_stalk_pushforward_of_isClosedImmersion {X Z : Scheme.{u}} (i : Z ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.length_stalk_pushforward_of_isClosedImmersion {X Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (M : Z.Modules) (z : Z) :
     Module.length (X.presheaf.stalk (i z))
         (((Scheme.Modules.pushforward i).obj M).presheaf.stalk (i z)) =
       Module.length (Z.presheaf.stalk z) (M.presheaf.stalk z) :=
-  length_stalk_pushforward_aux i M z
+  Stacks.AlgebraicGeometry.length_stalk_pushforward_aux i M z
 
 /-- **At a point whose local ring is a field, the stalk length of a module of finite type is its
 fibre rank.** Over a field every module is free, so the stalk length is the rank of the stalk,
 which is the fibre rank by
 `AlgebraicGeometry.Scheme.Modules.fiberRank_eq_finrank_stalk`. -/
-public theorem length_stalk_eq_fiberRank_of_isField {C : Scheme.{u}} (M : C.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.length_stalk_eq_fiberRank_of_isField {C : Scheme.{u}} (M : C.Modules)
     [M.IsFiniteType] (c : C) (hc : IsField (C.presheaf.stalk c)) :
     (Module.length (C.presheaf.stalk c) (M.presheaf.stalk c)).toNat =
-      Scheme.Modules.fiberRank M c := by
+      Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank M c := by
   let : Field (C.presheaf.stalk c) := hc.toField
   let : Module.Finite (C.presheaf.stalk c) (M.presheaf.stalk c) :=
-    SheafOfModules.finite_stalk C.sheaf M c
+    Stacks.SheafOfModules.finite_stalk C.sheaf M c
   rw [Module.length_eq_finrank,
-    Scheme.Modules.fiberRank_eq_finrank_stalk M c (Module.Free.of_divisionRing _ _)]
+    Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_finrank_stalk M c (Module.Free.of_divisionRing _ _)]
   simp
 
 end AlgebraicGeometry
@@ -261,36 +261,36 @@ theorem curveDegree_eq_mul_componentDegree_of_shortExact (k : Type u) [Field k]
     (hX : topologicalKrullDim X ≤ 1) (ξ : genericPointsOne X)
     (i : W ⟶ X) [IsClosedImmersion i]
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
     (F : (reducedComponent X ξ).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (α : (Scheme.Modules.pushforward (reducedComponentι X ξ)).obj F ⟶
       _root_.SheafOfModules.unit X.ringCatSheaf)
     (β : _root_.SheafOfModules.unit X.ringCatSheaf ⟶
       (Scheme.Modules.pushforward i).obj (_root_.SheafOfModules.unit W.ringCatSheaf))
     (w : α ≫ β = 0) (hS : (ShortComplex.mk α β w).ShortExact)
     (m m' : ℕ)
-    (hm : letI : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+    (hm : letI : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
       m = Scheme.Modules.fiberRank F (genericPoint (reducedComponent X ξ)) + m')
     (hind : @curveDegree k _ W (i ≫ f) _
           (le_trans (IsClosedImmersion.isClosedEmbedding i).isInducing.topologicalKrullDim_le hX)
           ((Scheme.Modules.pullback i).obj E) rank
-          (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank) =
+          (isFiniteLocallyFreeOfRank_pullback i E rank) =
         (m' : ℤ) * componentDegree k f hX E rank ξ) :
     curveDegree k f hX E rank = (m : ℤ) * componentDegree k f hX E rank ξ := by
   have hLNX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hLNC : IsLocallyNoetherian (reducedComponent X ξ) :=
     isLocallyNoetherian_of_isClosedImmersion (reducedComponentι X ξ)
   have hLNW : IsLocallyNoetherian W := isLocallyNoetherian_of_isClosedImmersion i
-  have hE : _root_.SheafOfModules.IsCoherent E := isCoherent_of_isFiniteLocallyFreeOfRank E rank
-  have hOX : _root_.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit X.ringCatSheaf) :=
+  have hE : Root.SheafOfModules.IsCoherent E := isCoherent_of_isFiniteLocallyFreeOfRank E rank
+  have hOX : Root.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit X.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
-  have hOW : _root_.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit W.ringCatSheaf) :=
+  have hOW : Root.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit W.ringCatSheaf) :=
     @Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent W hLNW
-  have hEC : _root_.SheafOfModules.IsCoherent
+  have hEC : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pullback (reducedComponentι X ξ)).obj E) :=
     @isCoherent_pullback _ _ hLNC (reducedComponentι X ξ) E hE
-  have hEW : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E) :=
+  have hEW : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback i).obj E) :=
     @isCoherent_pullback _ _ hLNW i E hE
   have _ : IsProper (reducedComponentι X ξ ≫ f) := isProper_reducedComponentι_comp k f ξ
   have _ : IsCurve k (reducedComponentι X ξ ≫ f) := isCurve_reducedComponentι_comp k f ξ
@@ -310,10 +310,10 @@ theorem curveDegree_eq_finsum_componentDegree_of_irreducibleSpace (k : Type u) [
     (hX : topologicalKrullDim X ≤ 1) (hX1 : topologicalKrullDim (X : Type u) = 1)
     (i : W ⟶ X) [IsClosedImmersion i]
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
     (F : (reducedComponent X ⟨genericPoint (X : Type u),
         genericPoint_self_mem_genericPointsOne X hX1⟩).Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (α : (Scheme.Modules.pushforward (reducedComponentι X ⟨genericPoint (X : Type u),
           genericPoint_self_mem_genericPointsOne X hX1⟩)).obj F ⟶
       _root_.SheafOfModules.unit X.ringCatSheaf)
@@ -321,7 +321,7 @@ theorem curveDegree_eq_finsum_componentDegree_of_irreducibleSpace (k : Type u) [
       (Scheme.Modules.pushforward i).obj (_root_.SheafOfModules.unit W.ringCatSheaf))
     (w : α ≫ β = 0) (hS : (ShortComplex.mk α β w).ShortExact)
     (m' : ℕ)
-    (hm : letI : IsIntegral (reducedComponent X ⟨genericPoint (X : Type u),
+    (hm : letI : AlgebraicGeometry.IsIntegral (reducedComponent X ⟨genericPoint (X : Type u),
           genericPoint_self_mem_genericPointsOne X hX1⟩) :=
         isIntegral_reducedComponent X _
       componentMultiplicity X ⟨genericPoint (X : Type u),
@@ -331,7 +331,7 @@ theorem curveDegree_eq_finsum_componentDegree_of_irreducibleSpace (k : Type u) [
     (hind : @curveDegree k _ W (i ≫ f) _
           (le_trans (IsClosedImmersion.isClosedEmbedding i).isInducing.topologicalKrullDim_le hX)
           ((Scheme.Modules.pullback i).obj E) rank
-          (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank) =
+          (isFiniteLocallyFreeOfRank_pullback i E rank) =
         (m' : ℤ) * componentDegree k f hX E rank ⟨genericPoint (X : Type u),
           genericPoint_self_mem_genericPointsOne X hX1⟩) :
     curveDegree k f hX E rank =
@@ -376,7 +376,7 @@ theorem componentMultiplicity_eq_add_of_shortExact (k : Type u) [Field k]
         ((Stacks.UnitStalk.unitModule X).presheaf.stalk ξ.val) :=
     (Stacks.UnitStalk.unitStalkLinearEquiv X ξ.val).length_eq
   have hadd := (hunit.trans
-    (_root_.AlgebraicGeometry.length_stalk_add_of_shortExact hS ξ.val))
+    (AlgebraicGeometry.length_stalk_add_of_shortExact hS ξ.val))
   have hne : Module.length (X.presheaf.stalk ξ.val) (X.presheaf.stalk ξ.val) ≠ ⊤ :=
     length_stalk_ne_top k f ξ
   rw [hadd] at hne
@@ -406,7 +406,7 @@ theorem componentMultiplicity_eq_add_length_stalk_of_shortExact (k : Type u) [Fi
           (((Scheme.Modules.pushforward j).obj F).presheaf.stalk ξ.val)).toNat +
         (Module.length (W.presheaf.stalk ww) (W.presheaf.stalk ww)).toNat := by
   rw [componentMultiplicity_eq_add_of_shortExact k f ξ j i F α β w hS, ← hww,
-    _root_.AlgebraicGeometry.length_stalk_pushforward_unit_of_isClosedImmersion i ww]
+    AlgebraicGeometry.length_stalk_pushforward_unit_of_isClosedImmersion i ww]
 
 /-! ### The source's length identity in full -/
 
@@ -414,10 +414,10 @@ theorem componentMultiplicity_eq_add_length_stalk_of_shortExact (k : Type u) [Fi
 The component is integral, so it is reduced, and its generic point is maximal for the
 specialization order. -/
 theorem isField_stalk_reducedComponent_genericPoint {X : Scheme.{u}} (ξ : genericPointsOne X) :
-    letI : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+    letI : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
     IsField ((reducedComponent X ξ).presheaf.stalk (genericPoint (reducedComponent X ξ))) := by
-  let : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
-  refine _root_.AlgebraicGeometry.isField_stalk_of_isMax
+  let : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+  refine isField_stalk_of_isMax
     (isMax_of_mem_genericPoints _ ?_)
   rw [genericPoints_eq_singleton]
   exact Set.mem_singleton _
@@ -431,17 +431,17 @@ from the direct image on `X` to `ℱ` on the component, and
 local ring of the *reduced* component at its generic point being a field. -/
 theorem length_stalk_pushforward_reducedComponent_eq_fiberRank {X : Scheme.{u}}
     (ξ : genericPointsOne X) (F : (reducedComponent X ξ).Modules) [F.IsFiniteType] :
-    letI : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+    letI : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
     (Module.length (X.presheaf.stalk ξ.val)
         (((Scheme.Modules.pushforward (reducedComponentι X ξ)).obj F).presheaf.stalk
           ξ.val)).toNat =
       Scheme.Modules.fiberRank F (genericPoint (reducedComponent X ξ)) := by
-  let : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
-  have h := _root_.AlgebraicGeometry.length_stalk_pushforward_of_isClosedImmersion
+  let : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+  have h := AlgebraicGeometry.length_stalk_pushforward_of_isClosedImmersion
     (reducedComponentι X ξ) F (genericPoint (reducedComponent X ξ))
   rw [reducedComponentι_genericPoint X ξ] at h
   rw [h]
-  exact _root_.AlgebraicGeometry.length_stalk_eq_fiberRank_of_isField F _
+  exact AlgebraicGeometry.length_stalk_eq_fiberRank_of_isField F _
     (isField_stalk_reducedComponent_genericPoint ξ)
 
 /-- **The source's `m = r + m'`, in full.** At the generic point `ξ` of a one-dimensional
@@ -464,11 +464,11 @@ theorem componentMultiplicity_eq_fiberRank_add_of_shortExact (k : Type u) [Field
       (Scheme.Modules.pushforward i).obj (_root_.SheafOfModules.unit W.ringCatSheaf))
     (w : α ≫ β = 0) (hS : (ShortComplex.mk α β w).ShortExact)
     (ww : W) (hww : (i ww : X) = ξ.val) :
-    letI : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+    letI : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
     componentMultiplicity X ξ =
       Scheme.Modules.fiberRank F (genericPoint (reducedComponent X ξ)) +
         (Module.length (W.presheaf.stalk ww) (W.presheaf.stalk ww)).toNat := by
-  let : IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
+  let : AlgebraicGeometry.IsIntegral (reducedComponent X ξ) := isIntegral_reducedComponent X ξ
   rw [componentMultiplicity_eq_add_length_stalk_of_shortExact k f ξ
       (reducedComponentι X ξ) i F α β w hS ww hww,
     length_stalk_pushforward_reducedComponent_eq_fiberRank ξ F]
@@ -485,8 +485,8 @@ theorem curveDegree_eq_componentMultiplicity_mul_of_shortExact (k : Type u) [Fie
     (hX : topologicalKrullDim X ≤ 1) (ξ : genericPointsOne X)
     (i : W ⟶ X) [IsClosedImmersion i]
     (E : X.Modules) (rank : ℕ)
-    [_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
-    (F : (reducedComponent X ξ).Modules) (hF : _root_.SheafOfModules.IsCoherent F)
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank]
+    (F : (reducedComponent X ξ).Modules) (hF : Root.SheafOfModules.IsCoherent F)
     (α : (Scheme.Modules.pushforward (reducedComponentι X ξ)).obj F ⟶
       _root_.SheafOfModules.unit X.ringCatSheaf)
     (β : _root_.SheafOfModules.unit X.ringCatSheaf ⟶
@@ -496,13 +496,13 @@ theorem curveDegree_eq_componentMultiplicity_mul_of_shortExact (k : Type u) [Fie
     (hind : @curveDegree k _ W (i ≫ f) _
           (le_trans (IsClosedImmersion.isClosedEmbedding i).isInducing.topologicalKrullDim_le hX)
           ((Scheme.Modules.pullback i).obj E) rank
-          (_root_.AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i E rank) =
+          (isFiniteLocallyFreeOfRank_pullback i E rank) =
         ((Module.length (W.presheaf.stalk ww) (W.presheaf.stalk ww)).toNat : ℤ) *
           componentDegree k f hX E rank ξ) :
     curveDegree k f hX E rank =
       (componentMultiplicity X ξ : ℤ) * componentDegree k f hX E rank ξ := by
-  have : _root_.SheafOfModules.IsCoherent F := hF
-  have : F.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have : Root.SheafOfModules.IsCoherent F := hF
+  have : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   exact curveDegree_eq_mul_componentDegree_of_shortExact k f hX ξ i E rank F hF α β w hS
     (componentMultiplicity X ξ) _
     (componentMultiplicity_eq_fiberRank_add_of_shortExact k f ξ i F α β w hS ww hww) hind

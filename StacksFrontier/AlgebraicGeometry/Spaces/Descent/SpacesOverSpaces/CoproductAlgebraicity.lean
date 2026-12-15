@@ -63,15 +63,17 @@ specialized to the coproduct taken in sheaves, not a second formalization of it.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v w
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Algebraicity of a coproduct taken in sheaves -/
 
@@ -161,3 +163,4 @@ end DescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

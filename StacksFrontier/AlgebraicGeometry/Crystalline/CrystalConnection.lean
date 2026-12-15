@@ -70,9 +70,10 @@ module is about the big site `CRIS(X/S)` and carries no attribute for that tag.
 * [Stacks Project, Tag 07J6](https://stacks.math.columbia.edu/tag/07J6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -139,3 +140,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

@@ -100,42 +100,45 @@ be any universe containing the site.
 * [Stacks Project, Tag 00XX](https://stacks.math.columbia.edu/tag/00XX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.ProEtale.Sets
+open scoped _root_.AlgebraicGeometry
 
 /-- Inverse image of sheaves of sets along a morphism of schemes, on the small pro-étale sites:
 the sheafification of the left Kan extension along pro-étale base change. -/
-abbrev proetaleInverseImage {Z X : Scheme.{u}} (i : Z ⟶ X) :
-    Sheaf (Scheme.ProEt.topology X) (Type (max (u + 1) v)) ⥤
-      Sheaf (Scheme.ProEt.topology Z) (Type (max (u + 1) v)) :=
+abbrev proetaleInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (Type (max (u + 1) v)) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (Type (max (u + 1) v)) :=
   Functor.sheafPullbackConstruction.sheafPullback (Scheme.proetaleBaseChange i)
-    (Type (max (u + 1) v)) (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
+    (Type (max (u + 1) v)) (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)
 
 /-- If pro-étale base change along `i : Z ⟶ X` has a continuous left adjoint `W`, then the
 sheafification of the left Kan extension along `W` is a left adjoint of inverse image along
 `i`. -/
-def proetaleLowerShriekAdjunction {Z X : Scheme.{u}} {i : Z ⟶ X} {W : Z.ProEt ⥤ X.ProEt}
+def proetaleLowerShriekAdjunction {Z X : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {W : Z.ProEt ⥤ X.ProEt}
     (adj : W ⊣ Scheme.proetaleBaseChange i)
-    [W.IsContinuous (Scheme.ProEt.topology Z) (Scheme.ProEt.topology X)] :
+    [W.IsContinuous (AlgebraicGeometry.Scheme.ProEt.topology Z) (AlgebraicGeometry.Scheme.ProEt.topology X)] :
     Functor.sheafPullbackConstruction.sheafPullback W (Type (max (u + 1) v))
-        (Scheme.ProEt.topology Z) (Scheme.ProEt.topology X) ⊣
+        (AlgebraicGeometry.Scheme.ProEt.topology Z) (AlgebraicGeometry.Scheme.ProEt.topology X) ⊣
       proetaleInverseImage.{u, v} i :=
-  Functor.sheafPullbackAdjunctionOfAdjunction (Type (max (u + 1) v))
-    (Scheme.ProEt.topology Z) (Scheme.ProEt.topology X) adj
+  CategoryTheory.Functor.sheafPullbackAdjunctionOfAdjunction (Type (max (u + 1) v))
+    (AlgebraicGeometry.Scheme.ProEt.topology Z) (AlgebraicGeometry.Scheme.ProEt.topology X) adj
 
 /-- If pro-étale base change along `i : Z ⟶ X` has a continuous left adjoint, then inverse
 image of sheaves of sets along `i` is a right adjoint, so it has a lower shriek. -/
-theorem isRightAdjoint_proetaleInverseImage_of_continuous_leftAdjoint {Z X : Scheme.{u}}
+theorem isRightAdjoint_proetaleInverseImage_of_continuous_leftAdjoint {Z X : AlgebraicGeometry.Scheme.{u}}
     {i : Z ⟶ X} {W : Z.ProEt ⥤ X.ProEt} (adj : W ⊣ Scheme.proetaleBaseChange i)
-    [W.IsContinuous (Scheme.ProEt.topology Z) (Scheme.ProEt.topology X)] :
+    [W.IsContinuous (AlgebraicGeometry.Scheme.ProEt.topology Z) (AlgebraicGeometry.Scheme.ProEt.topology X)] :
     (proetaleInverseImage.{u, v} i).IsRightAdjoint :=
   (proetaleLowerShriekAdjunction.{u, v} adj).isRightAdjoint
 
 end AlgebraicGeometry.ProEtale.Sets
 
 end
+end Stacks

@@ -60,14 +60,16 @@ because `Pₙ → Qₙ` is a polynomial extension, hence formally smooth.
 * [Stacks Project, Tag 08SD](https://stacks.math.columbia.edu/tag/08SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Simplicial
 open scoped ChangeOfRings TensorProduct
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 
 /-- The canonical map from a term of the standard resolution of `C` to the corresponding term
@@ -383,14 +385,14 @@ noncomputable def relativeCotangentMapAdjoint
         intro x y
         change (TensorProduct.mk Tj C (KaehlerDifferential B Tj) (1 : C))
             (KaehlerDifferential.map B B Ti Tj (x + y)) = _
-        rw [map_add (KaehlerDifferential.map B B Ti Tj) x y]
+        rw [_root_.map_add (KaehlerDifferential.map B B Ti Tj) x y]
         exact (TensorProduct.mk Tj C (KaehlerDifferential B Tj) (1 : C)).map_add _ _
       map_smul' := by
         intro r x
         change (1 : C) ⊗ₜ[Tj]
             KaehlerDifferential.map B B Ti Tj (r • x) =
           εi r • ((1 : C) ⊗ₜ[Tj] KaehlerDifferential.map B B Ti Tj x)
-        rw [map_smul (KaehlerDifferential.map B B Ti Tj) r x,
+        rw [_root_.map_smul (KaehlerDifferential.map B B Ti Tj) r x,
           TensorProduct.tmul_smul, TensorProduct.smul_tmul']
         congr 1 }
   exact d
@@ -1099,3 +1101,4 @@ alias differentialSequenceFirstComponent_differential' :=
 end CommAlgCat
 
 end
+end Stacks

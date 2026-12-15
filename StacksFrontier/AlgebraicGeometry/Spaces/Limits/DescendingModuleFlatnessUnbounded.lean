@@ -41,18 +41,20 @@ that into the base module would enlarge its import closure by many modules.
 * [Stacks Project, Tag 08K0](https://stacks.math.columbia.edu/tag/08K0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section ModuleFlatness
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- The situation of Stacks 084W over the one-point index whose only stage is `B₀`, for a morphism
 `f : X ⟶ Y` of spaces over `B₀`. It only serves to choose a square of affine étale charts at the
@@ -133,14 +135,14 @@ theorem exists_isFlatOver_baseChange_of_chartLimitsInSite
     (hXqc : IsQuasiCompactSpace B S hS X.left) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.left)
     (hYqc : IsQuasiCompactSpace B S hS Y.left) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.left)
     (F₀ : Modules.{u, u} B S hS X.left hX)
-    [F₀.IsQuasicoherentOnSite] [F₀.IsFinitePresentationOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite F₀)] [(SheafOfModules.IsFinitePresentationOnSite F₀)]
     (flat : IsFlatOver B S hS
       (isAlgebraicSpace_pullback B S hS (limit.π D i) X.hom
         (isAlgebraicSpace_limit_of_chartLimitsInSite B S hS D hconv hD hAffine i hB₀qc) hX (hD i))
       (pullback.map (limit.π D i) X.hom (limit.π D i) Y.hom (𝟙 _) f.left (𝟙 _) (by simp)
         (by simp))
       ((modulePullback B S hS (ObjectProperty.homMk (pullback.snd (limit.π D i) X.hom) :
-          (⟨pullback (limit.π D i) X.hom,
+          (⟨Limits.pullback (limit.π D i) X.hom,
             isAlgebraicSpace_pullback B S hS (limit.π D i) X.hom
               (isAlgebraicSpace_limit_of_chartLimitsInSite B S hS D hconv hD hAffine i hB₀qc) hX
               (hD i)⟩ : AlgebraicSpaces B S hS) ⟶ ⟨X.left, hX⟩)).obj F₀))
@@ -149,7 +151,7 @@ theorem exists_isFlatOver_baseChange_of_chartLimitsInSite
       (isAlgebraicSpace_pullback B S hS (D.map e) X.hom (hD j) hX (hD i))
       (pullback.map (D.map e) X.hom (D.map e) Y.hom (𝟙 _) f.left (𝟙 _) (by simp) (by simp))
       ((modulePullback B S hS (ObjectProperty.homMk (pullback.snd (D.map e) X.hom) :
-          (⟨pullback (D.map e) X.hom,
+          (⟨Limits.pullback (D.map e) X.hom,
             isAlgebraicSpace_pullback B S hS (D.map e) X.hom (hD j) hX (hD i)⟩ :
               AlgebraicSpaces B S hS) ⟶ ⟨X.left, hX⟩)).obj F₀) := by
   let D' := pointMorphismDescentSystem (hD i) hB₀qc hB₀qs f hX hY hXqc hXqs hYqc hYqs
@@ -200,7 +202,7 @@ theorem exists_isFlatOver_baseChange_of_chartLimitsInSite
   have : M.IsFinitePresentation :=
     isFinitePresentation_restrictToChart B S hS ⟨D'.source₀, D'.source₀_isAlgebraicSpace⟩ F₀
       inferInstance inferInstance C.sourceSmallEtale
-  have hchartFp : LocallyOfFinitePresentation (H.map C.chartMap) :=
+  have hchartFp : AlgebraicGeometry.LocallyOfFinitePresentation (H.map C.chartMap) :=
     fp _ _ C.sourceChart C.targetChart C.chartMap C.sourceChart_etale
       C.targetChart_etale C.comm
   let diagram := Sys.schemeDiagram
@@ -208,18 +210,18 @@ theorem exists_isFlatOver_baseChange_of_chartLimitsInSite
   let j₀ : Over i := Over.mk (𝟙 i)
   let st₀ := H.map (stageChart j₀)
   let g := pullback.snd (H.map C.chartMap) st₀
-  let N := (Scheme.Modules.pullback (pullback.fst (H.map C.chartMap) st₀)).obj M
+  let N := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (H.map C.chartMap) st₀)).obj M
   have key : ∀ {W : BigFppfOver B S hS} (s : H.obj W ⟶ diagram.obj j₀)
       (q : W ⟶ (BigAffineFppf.inclusion B S hS).obj C.targetObj), s ≫ st₀ = H.map q →
-      (_root_.AlgebraicGeometry.IsFlatOver (pullback.snd g s).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (pullback.fst g s)).obj N) ↔
-        _root_.AlgebraicGeometry.IsFlatOver (H.map (pullback.snd C.chartMap q)).toLRSHom.toShHom
-          ((Scheme.Modules.pullback (H.map (pullback.fst C.chartMap q))).obj M)) := by
+      (AlgebraicGeometry.IsFlatOver (pullback.snd g s).toLRSHom.toShHom
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst g s)).obj N) ↔
+        AlgebraicGeometry.IsFlatOver (H.map (pullback.snd C.chartMap q)).toLRSHom.toShHom
+          ((AlgebraicGeometry.Scheme.Modules.pullback (H.map (pullback.fst C.chartMap q))).obj M)) := by
     intro W s q hs
     have h₁ := (IsPullback.of_hasPullback g s).paste_horiz
       (IsPullback.of_hasPullback (H.map C.chartMap) st₀)
     rw [hs] at h₁
-    exact (_root_.AlgebraicGeometry.isFlatOver_iff_of_iso _
+    exact (AlgebraicGeometry.isFlatOver_iff_of_iso _
       ((schemeModulePullbackCompIso (pullback.fst g s) (pullback.fst (H.map C.chartMap) st₀)).app
         M)).trans (isFlatOver_modulePullback_iff_of_isPullback h₁
           ((IsPullback.of_hasPullback C.chartMap q).map H) M)
@@ -240,21 +242,21 @@ theorem exists_isFlatOver_baseChange_of_chartLimitsInSite
   have : ∀ {j k : Over i} (e : j ⟶ k), _root_.AlgebraicGeometry.IsAffineHom (diagram.map e) :=
     fun e ↦ Sys.isAffineHom_map e
   have : ∀ j, CompactSpace (diagram.obj j) :=
-    fun j ↦ have := Sys.isAffine_obj j; Scheme.compactSpace_of_isAffine _
+    fun j ↦ have := Sys.isAffine_obj j; AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have : ∀ j, QuasiSeparatedSpace (diagram.obj j) :=
     fun j ↦ have := Sys.isAffine_obj j; inferInstance
-  have : IsAffine (H.obj ((BigAffineFppf.inclusion B S hS).obj C.sourceObj)) :=
+  have : AlgebraicGeometry.IsAffine (H.obj ((BigAffineFppf.inclusion B S hS).obj C.sourceObj)) :=
     C.sourceObj.property
-  have : IsAffine (H.obj ((BigAffineFppf.inclusion B S hS).obj C.targetObj)) :=
+  have : AlgebraicGeometry.IsAffine (H.obj ((BigAffineFppf.inclusion B S hS).obj C.targetObj)) :=
     C.targetObj.property
-  have : IsAffine (H.obj (Sys.siteDiagram.obj j₀)) := Sys.isAffine_obj j₀
-  have : _root_.AlgebraicGeometry.IsAffineHom st₀ := isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffine (H.obj (Sys.siteDiagram.obj j₀)) := Sys.isAffine_obj j₀
+  have : _root_.AlgebraicGeometry.IsAffineHom st₀ := AlgebraicGeometry.isAffineHom_of_isAffine _
   have : _root_.AlgebraicGeometry.IsAffineHom (pullback.fst (H.map C.chartMap) st₀) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _).flip ‹_›
-  have : IsAffine (pullback (H.map C.chartMap) st₀) :=
-    isAffine_of_isAffineHom (pullback.fst (H.map C.chartMap) st₀)
-  have : CompactSpace ↥(pullback (H.map C.chartMap) st₀) := Scheme.compactSpace_of_isAffine _
-  have : LocallyOfFinitePresentation g :=
+  have : AlgebraicGeometry.IsAffine (Limits.pullback (H.map C.chartMap) st₀) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (pullback.fst (H.map C.chartMap) st₀)
+  have : CompactSpace ↥(Limits.pullback (H.map C.chartMap) st₀) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+  have : AlgebraicGeometry.LocallyOfFinitePresentation g :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (H.map C.chartMap) st₀) hchartFp
   have : N.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ M
@@ -283,3 +285,4 @@ end ModuleFlatness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

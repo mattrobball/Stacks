@@ -30,7 +30,9 @@ those witnesses.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -61,3 +63,4 @@ noncomputable def moduleSymbol
       (φ ∘ₗ ψ) (hφ.comp hψ) hdim)
 
 end AlgebraicGeometry
+end Stacks

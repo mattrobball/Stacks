@@ -44,11 +44,12 @@ proper. On the `S` side one first moves `x` into the maximal ideal of `S` using 
 * [Stacks Project, Tag 07BJ](https://stacks.math.columbia.edu/tag/07BJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- **Flatness passes to quotients**: if `S` is a flat `A`-algebra and `J` is an ideal of `A`,
 then `S ⧸ J S` is flat over `A ⧸ J`. -/
@@ -104,3 +105,4 @@ public theorem isRegularLocalRing_quotient_of_flat_of_isLocalHom
     (S ⧸ (Ideal.span {x}).map (algebraMap A S))
 
 end
+end Stacks

@@ -204,7 +204,7 @@ Then `M` is a finite `R`-module. Here `IⁿM` is `I ^ n • (⊤ : Submodule R M
 hypothesis is `⨅ n, I ^ n • ⊤ = ⊥`, and `M/IM` is `M ⧸ I • ⊤` with its canonical `R ⧸ I`-module
 structure. -/
 @[stacks 031D]
-public theorem Module.Finite.of_iInf_pow_smul_top_eq_bot_of_finite_quotient_smul_top
+public theorem _root_.Stacks.Module.Finite.of_iInf_pow_smul_top_eq_bot_of_finite_quotient_smul_top
     {R : Type*} [CommRing R] (I : Ideal R) {M : Type*} [AddCommGroup M] [Module R M]
     [IsPrecomplete I R] (hsep : ⨅ n : ℕ, I ^ n • (⊤ : Submodule R M) = ⊥)
     (hfin : Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))) :

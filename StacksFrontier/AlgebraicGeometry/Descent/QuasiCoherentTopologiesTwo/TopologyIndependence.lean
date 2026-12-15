@@ -368,7 +368,7 @@ the counit is then invertible, the triangle identity makes the unit at `R.obj Y`
 
 The full faithfulness is an explicit argument rather than an instance so that the statement
 applies to a functor whose `Full` and `Faithful` instances are not in scope. -/
-theorem isIso_unit_app_of_iso_rightObj {C : Type u} {D : Type v} [Category.{w} C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_unit_app_of_iso_rightObj {C : Type u} {D : Type v} [Category.{w} C]
     [Category.{m} D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) (hff : R.FullyFaithful)
     {X : C} {Y : D} (e : X ≅ R.obj Y) : IsIso (adj.unit.app X) := by
   have := hff.full
@@ -490,14 +490,14 @@ namespace RingedSite
 
 /-- A ringed site, read with a coarser topology: the same category and the same structure
 presheaf, asserted to be a sheaf for less. -/
-def ofLE (X : RingedSite.{u, v, w}) {J' : GrothendieckTopology X.C} (h : J' ≤ X.J) :
-    RingedSite.{u, v, w} where
+def _root_.Stacks.AlgebraicGeometry.RingedSite.ofLE (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) {J' : GrothendieckTopology X.C} (h : J' ≤ X.J) :
+    Stacks.AlgebraicGeometry.RingedSite.{u, v, w} where
   C := X.C
   J := J'
   O := ⟨X.O.obj, X.O.property.of_le h⟩
 
 /-- Reading a sheaf of modules on a ringed site as a sheaf of modules for a coarser topology. -/
-noncomputable abbrev coarsenModules (X : RingedSite.{u, v, w})
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.coarsenModules (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
     {J' : GrothendieckTopology X.C} (h : J' ≤ X.J) :
     SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⥤
       SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf (X.ofLE h).O) :=
@@ -514,42 +514,42 @@ is involved — the two sheaves of modules have the same underlying presheaf of 
 their sheaf conditions are propositions. -/
 @[stacks 0GNE "part (3), the internal homs computed for two topologies agree, for arbitrary \
 sheaves of modules on a ringed site"]
-theorem coarsenModules_internalHomSheaf (X : RingedSite.{u, v, w})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.coarsenModules_internalHomSheaf (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
     {J' : GrothendieckTopology X.C} (h : J' ≤ X.J)
     (A B : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (coarsenModules X h).obj (internalHomSheaf X A B) =
-      internalHomSheaf (X.ofLE h) ((coarsenModules X h).obj A)
-        ((coarsenModules X h).obj B) := rfl
+    (Stacks.AlgebraicGeometry.RingedSite.coarsenModules X h).obj (Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf X A B) =
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf (X.ofLE h) ((Stacks.AlgebraicGeometry.RingedSite.coarsenModules X h).obj A)
+        ((Stacks.AlgebraicGeometry.RingedSite.coarsenModules X h).obj B) := rfl
 
 end RingedSite
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- A module on `(Sch/S)_fppf`, read as a module on the coarser big site `(Sch/S)_τ`.  The
 underlying presheaf of modules does not change, and neither does the coefficient presheaf of
 rings: `AlgebraicGeometry.FibredSite.baseRingStructureSheaf_obj` is an equality by `rfl`. -/
-noncomputable abbrev restrictTopology (τ : SiteKind) :
-    SheafOfModules.{m} (structureSheaf B S hS) ⥤
-      SheafOfModules.{m} (FibredSite.baseRingStructureSheaf B S hS τ) :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    SheafOfModules.{m} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) ⥤
+      SheafOfModules.{m} (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ) :=
   Stacks.SheafOfModules.comparisonPushforward
-    (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)
 
 /-- The pullback-sections presheaf of modules of Stacks 03DS, as a sheaf of modules on
 `(Sch/S)_τ`.  Its sheaf condition for every one of the five topologies is Stacks 03DT, which is
 `AlgebraicGeometry.BigFppfOver.isSheaf_sectionsPresheafOfModules_baseOverTopology`. -/
-noncomputable def sectionsSheafOfModules (τ : SiteKind) (F : S.Modules) [F.IsQuasicoherent] :
-    SheafOfModules.{u} (FibredSite.baseRingStructureSheaf B S hS τ) :=
-  ⟨sectionsPresheafOfModules B S hS F,
-    isSheaf_sectionsPresheafOfModules_baseOverTopology B S hS τ F⟩
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.sectionsSheafOfModules (τ : Stacks.AlgebraicGeometry.SiteKind) (F : S.Modules) [F.IsQuasicoherent] :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ) :=
+  ⟨Stacks.AlgebraicGeometry.BigFppfOver.sectionsPresheafOfModules B S hS F,
+    Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_sectionsPresheafOfModules_baseOverTopology B S hS τ F⟩
 
 /-- The pullback-sections sheaf on `(Sch/S)_τ` is the one on `(Sch/S)_fppf` read for the
 coarser topology: one presheaf of modules, two sheaf conditions. -/
-theorem restrictTopology_sectionsSheafOfModules (τ : SiteKind) (F : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology_sectionsSheafOfModules (τ : Stacks.AlgebraicGeometry.SiteKind) (F : S.Modules)
     [F.IsQuasicoherent] :
-    (restrictTopology B S hS τ).obj (sectionsSheafOfModules B S hS .fppf F) =
-      sectionsSheafOfModules B S hS τ F := rfl
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ).obj (Stacks.AlgebraicGeometry.BigFppfOver.sectionsSheafOfModules B S hS .fppf F) =
+      Stacks.AlgebraicGeometry.BigFppfOver.sectionsSheafOfModules B S hS τ F := rfl
 
 /-- **Stacks 03FH (1) on the big sites.**  The construction `𝓕 ↦ 𝓕^a` of Definition 03DU (3) —
 the sheaf on `(Sch/S)_τ` whose value at `f : T → S` is `Γ(T, f^*𝓕)` — **is** the pullback of
@@ -599,13 +599,13 @@ one sheaf. -/
 id_{τ, Zar} : ((Sch/S)_τ, 𝒪) → (S_Zar, 𝒪), on the big site (Sch/S)_τ at each of the five τ: \
 the construction 𝓕 ↦ 𝓕^a of Definition 03DU (3), the sheaf of sections (f : T → S) ↦ \
 Γ(T, f^*𝓕), is the pullback under that morphism"]
-noncomputable def baseAssociatedModuleIsoSectionsSheaf (τ : SiteKind) (F : S.Modules)
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleIsoSectionsSheaf (τ : Stacks.AlgebraicGeometry.SiteKind) (F : S.Modules)
     [F.IsQuasicoherent] :
-    (baseAssociatedModule B S hS τ).obj F ≅ sectionsSheafOfModules B S hS τ F :=
-  baseAssociatedModuleIsoSections B S hS τ F ≪≫
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj F ≅ Stacks.AlgebraicGeometry.BigFppfOver.sectionsSheafOfModules B S hS τ F :=
+  Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleIsoSections B S hS τ F ≪≫
     (asIso ((PresheafOfModules.sheafificationAdjunction
-      (𝟙 (FibredSite.baseRingStructureSheaf B S hS τ).obj)).counit)).app
-        (sectionsSheafOfModules B S hS τ F)
+      (𝟙 (Stacks.AlgebraicGeometry.FibredSite.baseRingStructureSheaf B S hS τ).obj)).counit)).app
+        (Stacks.AlgebraicGeometry.BigFppfOver.sectionsSheafOfModules B S hS τ F)
 
 /-- **The key to Stacks 0GNE.**  The functor `𝓕 ↦ 𝓕^a` is given by the same formula for every
 `τ ∈ {Zariski, étale, smooth, syntomic, fppf}`: the associated module of a quasi-coherent
@@ -618,12 +618,12 @@ formula independent of the choice of the topology", applied to a colimit, to a t
 and to an internal hom. -/
 @[stacks 0GNE "the key to the proof: the associated-module functor is given by one formula for \
 all five topologies, so its values for the five topologies agree"]
-noncomputable def restrictTopologyAssociatedModuleIso (τ : SiteKind) (F : S.Modules)
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleIso (τ : Stacks.AlgebraicGeometry.SiteKind) (F : S.Modules)
     [F.IsQuasicoherent] :
-    (restrictTopology B S hS τ).obj ((associatedModule B S hS).obj F) ≅
-      (baseAssociatedModule B S hS τ).obj F :=
-  (restrictTopology B S hS τ).mapIso (baseAssociatedModuleIsoSectionsSheaf B S hS .fppf F) ≪≫
-    (baseAssociatedModuleIsoSectionsSheaf B S hS τ F).symm
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ).obj ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj F) ≅
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj F :=
+  (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ).mapIso (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleIsoSectionsSheaf B S hS .fppf F) ≪≫
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleIsoSectionsSheaf B S hS τ F).symm
 
 section Naturality
 
@@ -632,16 +632,16 @@ functors are left adjoint to one and the same functor: restriction along the inc
 small Zariski site of `S` does not see the topology of the big site, so composing
 `AlgebraicGeometry.BigFppfOver.restrictTopology` with the restriction of `(Sch/S)_τ` gives the
 restriction of `(Sch/S)_fppf`. -/
-noncomputable def comparisonPullbackBaseAssociatedModuleIso (τ : SiteKind) :
-    baseAssociatedModule B S hS τ ⋙
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.comparisonPullbackBaseAssociatedModuleIso (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ ⋙
         Stacks.SheafOfModules.comparisonPullback
-          (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS) ≅
-      associatedModule B S hS :=
+          (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS) ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS :=
   Adjunction.leftAdjointUniq
-    ((baseAssociatedModuleAdjunction B S hS τ).comp
+    ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleAdjunction B S hS τ).comp
       (Stacks.SheafOfModules.comparisonAdjunction
-        (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)))
-    (associatedModuleAdjunction B S hS)
+        (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)))
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B S hS)
 
 /-- **The `τ`-associated module of a quasi-coherent module is already an fppf sheaf.**  Said
 through the adjunction "sheafify for fppf" ⊣ "read an fppf sheaf for `τ`": its unit is
@@ -651,17 +651,17 @@ The input is Stacks 070S (1) and Stacks 03DT: `𝓕^a` on `(Sch/S)_τ` is the pu
 sheaf `AlgebraicGeometry.BigFppfOver.sectionsSheafOfModules`, which is the reading for `τ` of
 the pullback-sections sheaf of `(Sch/S)_fppf` — so it lies in the image of that reading, where a
 reflective unit is invertible. -/
-theorem isIso_comparisonUnit_baseAssociatedModule (τ : SiteKind) (F : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_comparisonUnit_baseAssociatedModule (τ : Stacks.AlgebraicGeometry.SiteKind) (F : S.Modules)
     [F.IsQuasicoherent] :
     IsIso ((Stacks.SheafOfModules.comparisonAdjunction
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)).unit.app
-        ((baseAssociatedModule B S hS τ).obj F)) :=
-  (Stacks.SheafOfModules.comparisonAdjunction
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)).isIso_unit_app_of_iso_rightObj
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).unit.app
+        ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj F)) :=
+  (Stacks.CategoryTheory.Adjunction.isIso_unit_app_of_iso_rightObj (Stacks.SheafOfModules.comparisonAdjunction
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)))
     (Stacks.SheafOfModules.comparisonPushforwardFullyFaithful
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS))
-    (Y := sectionsSheafOfModules B S hS .fppf F)
-    (baseAssociatedModuleIsoSectionsSheaf B S hS τ F)
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS))
+    (Y := Stacks.AlgebraicGeometry.BigFppfOver.sectionsSheafOfModules B S hS .fppf F)
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleIsoSectionsSheaf B S hS τ F)
 
 /-- The comparison of `AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleIso`, as a
 morphism of functors on all `𝒪_S`-modules: the unit of "sheafify for fppf" ⊣ "read for `τ`" at
@@ -671,29 +671,29 @@ morphism of functors on all `𝒪_S`-modules: the unit of "sheafify for fppf" �
 This exists with no quasi-coherence hypothesis; what quasi-coherence buys is that it is
 invertible, which is
 `AlgebraicGeometry.BigFppfOver.isIso_comparisonUnit_baseAssociatedModule`. -/
-noncomputable def restrictTopologyAssociatedModuleNatTrans (τ : SiteKind) :
-    baseAssociatedModule B S hS τ ⟶ associatedModule B S hS ⋙ restrictTopology B S hS τ :=
-  Functor.whiskerLeft (baseAssociatedModule B S hS τ)
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleNatTrans (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ ⟶ Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS ⋙ Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ :=
+  Functor.whiskerLeft (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ)
       (Stacks.SheafOfModules.comparisonAdjunction
-        (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)).unit ≫
-    Functor.whiskerRight (comparisonPullbackBaseAssociatedModuleIso B S hS τ).hom
-      (restrictTopology B S hS τ)
+        (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).unit ≫
+    Functor.whiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.comparisonPullbackBaseAssociatedModuleIso B S hS τ).hom
+      (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ)
 
 /-- At a quasi-coherent module,
 `AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleNatTrans` is invertible: it is
 the composite of the unit, invertible by
 `AlgebraicGeometry.BigFppfOver.isIso_comparisonUnit_baseAssociatedModule`, with the image of an
 isomorphism of functors. -/
-theorem isIso_restrictTopologyAssociatedModuleNatTrans_app (τ : SiteKind) (F : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isIso_restrictTopologyAssociatedModuleNatTrans_app (τ : Stacks.AlgebraicGeometry.SiteKind) (F : S.Modules)
     [F.IsQuasicoherent] :
-    IsIso ((restrictTopologyAssociatedModuleNatTrans B S hS τ).app F) := by
-  have := isIso_comparisonUnit_baseAssociatedModule B S hS τ F
-  have happ : (restrictTopologyAssociatedModuleNatTrans B S hS τ).app F =
+    IsIso ((Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleNatTrans B S hS τ).app F) := by
+  have := Stacks.AlgebraicGeometry.BigFppfOver.isIso_comparisonUnit_baseAssociatedModule B S hS τ F
+  have happ : (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleNatTrans B S hS τ).app F =
       (asIso ((Stacks.SheafOfModules.comparisonAdjunction
-            (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)).unit.app
-          ((baseAssociatedModule B S hS τ).obj F)) ≪≫
-        (restrictTopology B S hS τ).mapIso
-          ((comparisonPullbackBaseAssociatedModuleIso B S hS τ).app F)).hom := rfl
+            (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)).unit.app
+          ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj F)) ≪≫
+        (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ).mapIso
+          ((Stacks.AlgebraicGeometry.BigFppfOver.comparisonPullbackBaseAssociatedModuleIso B S hS τ).app F)).hom := rfl
   rw [happ]
   exact Iso.isIso_hom _
 
@@ -715,33 +715,33 @@ and the clause it unlocks,
 `AlgebraicGeometry.BigFppfOver.isColimitMapCoconeRestrictTopologyAssociatedModuleQcoh`, is a step
 of 0GNE (1); the tag is on the arbitrary-diagram forms in
 `StacksFrontier.AlgebraicGeometry.Descent.QuasiCoherentTopologiesTwo.BigSiteColimitAgreement`. -/
-noncomputable def restrictTopologyAssociatedModuleQcohIso (τ : SiteKind) :
-    baseAssociatedModuleQcoh B S hS τ ≅
-      associatedModuleQcoh B S hS ⋙ restrictTopology B S hS τ := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleQcohIso (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleQcoh B S hS τ ≅
+      Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleQcoh B S hS ⋙ Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ := by
   haveI : ∀ M : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory,
       IsIso ((Functor.whiskerLeft (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι
-        (restrictTopologyAssociatedModuleNatTrans B S hS τ)).app M) := fun M => by
+        (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleNatTrans B S hS τ)).app M) := fun M => by
     have : M.obj.IsQuasicoherent := M.property
-    exact isIso_restrictTopologyAssociatedModuleNatTrans_app B S hS τ M.obj
+    exact Stacks.AlgebraicGeometry.BigFppfOver.isIso_restrictTopologyAssociatedModuleNatTrans_app B S hS τ M.obj
   haveI := NatIso.isIso_of_isIso_app (Functor.whiskerLeft
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι
-    (restrictTopologyAssociatedModuleNatTrans B S hS τ))
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleNatTrans B S hS τ))
   exact asIso (Functor.whiskerLeft (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι
-    (restrictTopologyAssociatedModuleNatTrans B S hS τ))
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleNatTrans B S hS τ))
 
 end Naturality
 
 section Colimits
 
-variable (τ : SiteKind) (K : Type v) [Category.{w} K]
+variable (τ : Stacks.AlgebraicGeometry.SiteKind) (K : Type v) [Category.{w} K]
 
 /-- The associated-module functor of `(Sch/S)_τ` preserves colimits of shape `K`, recorded at
 the retyping `AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOfSheaf`.  Its proof is the
 instance `AlgebraicGeometry.BigFppfOver.preservesColimitsOfSize_baseAssociatedModule`, which is
 Stacks 03DC applied to the adjunction, transported across the two category instances by hand. -/
-theorem preservesColimitsOfShape_baseAssociatedModuleOfSheaf :
-    PreservesColimitsOfShape K (baseAssociatedModuleOfSheaf B S hS τ) := by
-  have h : PreservesColimitsOfShape K (baseAssociatedModule B S hS τ) := inferInstance
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfShape_baseAssociatedModuleOfSheaf :
+    PreservesColimitsOfShape K (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOfSheaf B S hS τ) := by
+  have h : PreservesColimitsOfShape K (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ) := inferInstance
   exact h
 
 variable [∀ R : CommRingCat.{u}, HasColimitsOfShape K (ModuleCat.{u} R)]
@@ -756,12 +756,12 @@ No 06VE attribute is carried here; the tag for clause (3) sits on the fppf state
 `AlgebraicGeometry.BigFppfOver.preservesColimitsOfSize_associatedModuleQcoh`, whose clause
 string records that scope, and widening it is a change to that declaration rather than to this
 one. -/
-theorem preservesColimitsOfShape_baseAssociatedModuleQcoh :
-    PreservesColimitsOfShape K (baseAssociatedModuleQcoh B S hS τ) := by
-  have := preservesColimitsOfShape_isQuasicoherent_ι S K
-  have := preservesColimitsOfShape_baseAssociatedModuleOfSheaf B S hS τ K
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfShape_baseAssociatedModuleQcoh :
+    PreservesColimitsOfShape K (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleQcoh B S hS τ) := by
+  have := Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfShape_isQuasicoherent_ι S K
+  have := Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfShape_baseAssociatedModuleOfSheaf B S hS τ K
   exact Limits.comp_preservesColimitsOfShape
-    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (baseAssociatedModuleOfSheaf B S hS τ)
+    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOfSheaf B S hS τ)
 
 /-- **Stacks 0GNE (1), the comparison with the modules of `(Sch/S)_τ`, every `τ`.**  A colimit
 of a diagram of quasi-coherent modules on `S` is carried by `𝓕 ↦ 𝓕^a` to a colimit in
@@ -779,11 +779,11 @@ reduced one.  That reduction is now available, and the clause for an arbitrary d
 -/
 @[stacks 0GNE "part (1), the colimit of a diagram of associated modules computed in \
 Mod((Sch/S)_τ, O), for every one of the five topologies"]
-noncomputable def isColimitMapCoconeBaseAssociatedModuleQcoh
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.isColimitMapCoconeBaseAssociatedModuleQcoh
     {D : K ⥤ (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory}
     {c : Cocone D} (hc : IsColimit c) :
-    IsColimit ((baseAssociatedModuleQcoh B S hS τ).mapCocone c) :=
-  have := preservesColimitsOfShape_baseAssociatedModuleQcoh B S hS τ K
+    IsColimit ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleQcoh B S hS τ).mapCocone c) :=
+  have := Stacks.AlgebraicGeometry.BigFppfOver.preservesColimitsOfShape_baseAssociatedModuleQcoh B S hS τ K
   isColimitOfPreserves _ hc
 
 /-- **Stacks 0GNE (1), the agreement of the colimits computed for the five topologies.**  Take a
@@ -812,13 +812,13 @@ whose diagram and colimit cocone are taken in `QCoh((Sch/S)_fppf, 𝒪)` rather 
 `QCoh(𝒪_S)`; it is proved from the same two inputs as this declaration —
 `AlgebraicGeometry.BigFppfOver.preservesColimitsOfShape_baseAssociatedModuleQcoh` and
 `…restrictTopologyAssociatedModuleQcohIso` — together with that reduction. -/
-noncomputable def isColimitMapCoconeRestrictTopologyAssociatedModuleQcoh
+noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.isColimitMapCoconeRestrictTopologyAssociatedModuleQcoh
     {D : K ⥤ (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory}
     {c : Cocone D} (hc : IsColimit c) :
-    IsColimit ((restrictTopology B S hS τ).mapCocone
-      ((associatedModuleQcoh B S hS).mapCocone c)) :=
-  (IsColimit.mapCoconeEquiv (restrictTopologyAssociatedModuleQcohIso B S hS τ))
-    (isColimitMapCoconeBaseAssociatedModuleQcoh B S hS τ K hc)
+    IsColimit ((Stacks.AlgebraicGeometry.BigFppfOver.restrictTopology B S hS τ).mapCocone
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleQcoh B S hS).mapCocone c)) :=
+  (IsColimit.mapCoconeEquiv (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleQcohIso B S hS τ))
+    (Stacks.AlgebraicGeometry.BigFppfOver.isColimitMapCoconeBaseAssociatedModuleQcoh B S hS τ K hc)
 
 end Colimits
 
@@ -830,6 +830,6 @@ end AlgebraicGeometry
 quasi-coherent on the finer site; that statement is Stacks 0GNC and is already proved, so the
 clause is registered on the declaration that proves it rather than restated. -/
 add_to_stacks 0GNE "part (3), quasi-coherence of the common value"
-  AlgebraicGeometry.RingedSite.internalHomSheaf_isQuasicoherent
+  Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf_isQuasicoherent
 
 end

@@ -88,7 +88,7 @@ theorem topologicalKrullDim_fibre_firstCoordinates_le_one
     change (ψ₀.toRingHom).Finite
     exact (hφ.comp (.of_surjective _ (renameEquiv k (lastSumEquiv n)).surjective)).comp
       (.of_surjective _ (sumAlgEquiv k (Fin 1) (Fin n)).symm.surjective)
-  have h := forall_topologicalKrullDim_fiber_le_of_quasiFinite_mvPolynomial (R := C) (S := A) 1 ψ
+  have h := AlgebraicGeometry.forall_topologicalKrullDim_fiber_le_of_quasiFinite_mvPolynomial (R := C) (S := A) 1 ψ
     (RingHom.QuasiFinite.of_finite hfin) y
   let f := Spec.map (CommRingCat.ofHom (algebraMap C A))
   rw [IsHomeomorph.topologicalKrullDim_eq _ (f.fiberHomeo y).isHomeomorph] at h
@@ -112,11 +112,11 @@ theorem exists_algHom_mvPolynomial_topologicalKrullDim_fibre_le_one_of_le (k A :
     exact_mod_cast (natCast_le_ringKrullDim_of_finite_of_injective k φ hinj hfin).trans h
   -- `ν : k[x₁, …, xₙ₊₁] ⟶ k[x₁, …, xₛ]`, the identity on the first `s` variables and zero after
   let ν : MvPolynomial (Fin (n + 1)) k →ₐ[k] MvPolynomial (Fin s) k :=
-    aeval fun i => if hi : (i : ℕ) < s then X ⟨i, hi⟩ else 0
+    aeval fun i => if hi : (i : ℕ) < s then _root_.MvPolynomial.X ⟨i, hi⟩ else 0
   have hν : Function.Surjective ν := by
     rw [← AlgHom.range_eq_top, eq_top_iff, ← MvPolynomial.adjoin_range_X, Algebra.adjoin_le_iff]
     rintro _ ⟨j, rfl⟩
-    refine ⟨X ⟨j, by omega⟩, ?_⟩
+    refine ⟨_root_.MvPolynomial.X ⟨j, by omega⟩, ?_⟩
     simp [ν, j.isLt]
   exact ⟨firstCoordinates (φ.comp ν), topologicalKrullDim_fibre_firstCoordinates_le_one (φ.comp ν)
     (hfin.comp (.of_surjective _ hν))⟩

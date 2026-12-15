@@ -109,7 +109,7 @@ open Stacks.Cohomology.DerivedSectionsOverBase
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -262,7 +262,7 @@ theorem isIso_toLimit_homology_derivedCompletion_puncturedSpectrumSections
   -- step 4: transport the conclusion along `θ : RΓ(U, ℒ) ≅ RΓ(U, ℱ)^∧`
   refine ⟨θ'.inv ≫ α₀, β₀ ≫ (shiftFunctor (DerivedCategory (ModuleCat.{u} A)) (1 : ℤ)).map θ'.hom,
     ?_, Hi.map θ'.inv ≫ q₀, ?_, ?_⟩
-  · exact isomorphic_distinguished _ hT₀ _
+  · exact Pretriangulated.isomorphic_distinguished _ hT₀ _
       (Triangle.isoMk _ _ θ'.symm (Iso.refl _) (Iso.refl _) (by simp [Triangle.mk])
         (by simp only [Triangle.mk_mor₂, Iso.refl_hom, Category.comp_id, Category.id_comp]; rfl)
         (by simp [Triangle.mk]))

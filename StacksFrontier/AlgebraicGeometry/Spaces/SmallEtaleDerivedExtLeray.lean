@@ -59,6 +59,7 @@ and the derived internal Hom `AlgebraicGeometry.Space.smallEtaleDerivedSheafHom`
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -66,17 +67,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -205,3 +207,4 @@ theorem subsingleton_pull_hom_structureObject_shift (g : X ⟶ Y) (L : derivedMo
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -18,6 +18,7 @@ For a family `A` of abelian groups indexed by `ι` and any colimit cofan `c` of 
   `DirectSum.toAddMonoid fun i => (c.inj i).hom` is bijective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -27,6 +28,7 @@ open scoped DirectSum
 universe w t
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 variable {ι : Type w} (A A' : ι → AddCommGrpCat.{max w t})
 
@@ -62,3 +64,4 @@ public theorem bijective_toAddMonoid_of_isColimit [DecidableEq ι] {c : Cofan A}
 end AddCommGrpCat
 
 end
+end Stacks

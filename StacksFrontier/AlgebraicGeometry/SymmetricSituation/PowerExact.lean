@@ -113,9 +113,10 @@ it: the image of the first map only has to be large enough, which is
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 open scoped TensorProduct
 
@@ -124,6 +125,7 @@ universe v u w a
 /-! ### Exactness in the middle, transported along a change of the outer terms -/
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -163,6 +165,7 @@ end CategoryTheory.ShortComplex
 /-! ### Tag 00DO inside the symmetric algebra -/
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 /-- Base change of the symmetric algebra along the identity of the ring is the functorial
 algebra homomorphism `SymPow.symAlgMap`. -/
@@ -210,6 +213,7 @@ end SymPow
 /-! ### The sectionwise sequence of Tag 01CJ -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section SymMul
 
@@ -224,17 +228,17 @@ noncomputable def symmetricMulPresheaf (q : N₂ ⟶ N₁) (k : ℕ) :
       symPowInt (1 + (k : ℤ)) N₁ :=
   tensorMk
     (fun X s y => ⟨SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj X) (N₁.obj X)
-        (Hom.app q X s) * symPowIntVal y,
-      SymPow.mul_mem_one_add k (Hom.app q X s)
+        (PresheafOfModules.Hom.app q X s) * symPowIntVal y,
+      SymPow.mul_mem_one_add k (PresheafOfModules.Hom.app q X s)
         ⟨symPowIntVal y,
           (y : ↥(SymPow.symmetricPowerInt (k : ℤ) ((O ⋙ forget₂ _ RingCat).obj X)
             (N₁.obj X))).property⟩⟩)
     (fun X s s' y => Subtype.ext (by
-      change SymmetricAlgebra.ι _ _ (Hom.app q X (s + s')) * _ = _
+      change SymmetricAlgebra.ι _ _ (PresheafOfModules.Hom.app q X (s + s')) * _ = _
       rw [map_add, map_add, add_mul]
       rfl))
     (fun X r s y => Subtype.ext (by
-      change SymmetricAlgebra.ι _ _ (Hom.app q X (r • s)) * _ = _
+      change SymmetricAlgebra.ι _ _ (PresheafOfModules.Hom.app q X (r • s)) * _ = _
       rw [map_smul, map_smul, smul_mul_assoc]
       rfl))
     (fun X s y y' => Subtype.ext (by
@@ -250,7 +254,7 @@ noncomputable def symmetricMulPresheaf (q : N₂ ⟶ N₁) (k : ℕ) :
       rfl))
     (fun {X Y} f s y => Subtype.ext (by
       change SymmetricAlgebra.mapₛₗ _ (N₁.restrictₛₗ f)
-          (SymmetricAlgebra.ι _ _ (Hom.app q X s)
+          (SymmetricAlgebra.ι _ _ (PresheafOfModules.Hom.app q X s)
             * symPowIntVal y) = _
       rw [map_mul, SymmetricAlgebra.mapₛₗ_ι, restrictₛₗ_naturality_apply q f s]
       rfl))
@@ -258,8 +262,8 @@ noncomputable def symmetricMulPresheaf (q : N₂ ⟶ N₁) (k : ℕ) :
 /-- `PresheafOfModules.symmetricMulPresheaf` on the image of a pure tensor. -/
 theorem symPowIntVal_symmetricMulPresheaf_tmul (q : N₂ ⟶ N₁) (k : ℕ) (X : Cᵒᵖ)
     (s : N₂.obj X) (y : (symPowInt (k : ℤ) N₁).obj X) :
-    symPowIntVal (Hom.app (symmetricMulPresheaf q k) X (s ⊗ₜ y)) =
-      SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj X) (N₁.obj X) (Hom.app q X s) *
+    symPowIntVal (PresheafOfModules.Hom.app (symmetricMulPresheaf q k) X (s ⊗ₜ y)) =
+      SymmetricAlgebra.ι ((O ⋙ forget₂ _ RingCat).obj X) (N₁.obj X) (PresheafOfModules.Hom.app q X s) *
         symPowIntVal y :=
   congrArg (fun t => symPowIntVal t)
     (tensorMk_tmul _ _ _ _ _ _ X s y)
@@ -267,8 +271,8 @@ theorem symPowIntVal_symmetricMulPresheaf_tmul (q : N₂ ⟶ N₁) (k : ℕ) (X 
 /-- If `f ≫ g = 0` for morphisms of presheaves of modules, then `g` kills the image of `f` on
 every local section. -/
 private theorem app_app_eq_zero_of_comp_eq_zero (f : N₂ ⟶ N₁) (g : N₁ ⟶ N) (h : f ≫ g = 0)
-    (X : Cᵒᵖ) (s : N₂.obj X) : Hom.app g X (Hom.app f X s) = 0 :=
-  (comp_app_apply f g X s).symm.trans (congrArg (fun φ : N₂ ⟶ N => Hom.app φ X s) h)
+    (X : Cᵒᵖ) (s : N₂.obj X) : PresheafOfModules.Hom.app g X (PresheafOfModules.Hom.app f X s) = 0 :=
+  (comp_app_apply f g X s).symm.trans (congrArg (fun φ : N₂ ⟶ N => PresheafOfModules.Hom.app φ X s) h)
 
 /-- The two maps of the sectionwise sequence of Tag 01CJ compose to zero. -/
 theorem symmetricMulPresheaf_comp_pieceMap_eq_zero (q : N₂ ⟶ N₁) (p : N₁ ⟶ N) (k : ℕ)
@@ -300,7 +304,7 @@ theorem exact_symmetricMulPresheaf_shortComplex (q : N₂ ⟶ N₁) (p : N₁ �
   refine exact_of_sectionwise _ fun X b => ?_
   have key : ∀ v ∈ SymPow.rangeSubmodule (q.app X).hom *
       SymPow.symmetricPower k ((O ⋙ forget₂ _ RingCat).obj X) (N₁.obj X),
-      ∃ t, symPowIntVal (Hom.app (symmetricMulPresheaf q k) X t) = v := by
+      ∃ t, symPowIntVal (PresheafOfModules.Hom.app (symmetricMulPresheaf q k) X t) = v := by
     intro v hv
     refine Submodule.mul_induction_on hv ?_ ?_
     · rintro m ⟨aa, rfl⟩ n hn
@@ -333,30 +337,31 @@ end PresheafOfModules
 /-! ### The sheafification of a presheaf cokernel -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Cokernel
 
-open PresheafOfModules
+open PresheafOfModules _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
-  {M₂ M₁ M : SheafOfModules.{w} (toRingCat J Osharp)}
+  {M₂ M₁ M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- `SheafOfModules.sheafifiedValIso` is natural: it is the counit of the sheafification
 adjunction. -/
 theorem map_val_comp_sheafifiedValIso_hom (q : M₂ ⟶ M₁) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map q.val ≫
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map q.val ≫
         (sheafifiedValIso J M₁).hom = (sheafifiedValIso J M₂).hom ≫ q :=
-  (PresheafOfModules.sheafificationAdjunction (𝟙 (toRingCat J Osharp).obj)).counit.naturality q
+  (PresheafOfModules.sheafificationAdjunction (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).counit.naturality q
 
 /-- The inverse of `SheafOfModules.sheafifiedValIso` is natural: `q` followed by it equals it
 followed by the sheafification of `q.val`. -/
 theorem comp_sheafifiedValIso_inv (q : M₂ ⟶ M₁) :
     q ≫ (sheafifiedValIso J M₁).inv =
       (sheafifiedValIso J M₂).inv ≫
-        (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map q.val := by
+        (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map q.val := by
   rw [Iso.comp_inv_eq, Category.assoc, map_val_comp_sheafifiedValIso_hom,
     ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
 
@@ -374,15 +379,15 @@ noncomputable def cokernelDescVal {q : M₂ ⟶ M₁} {p : M₁ ⟶ M} (hqp : q 
 
 /-- The comparison from the sheafification of the presheaf cokernel of `q` to `M`. -/
 noncomputable def cokernelSheafifyHom {q : M₂ ⟶ M₁} {p : M₁ ⟶ M} (hqp : q ≫ p = 0) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj (cokernel q.val) ⟶ M :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj (cokernel q.val) ⟶ M :=
+  (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
       (cokernelDescVal hqp) ≫ (sheafifiedValIso J M).hom
 
 /-- The sheafification of the projection onto the presheaf cokernel of `q`, followed by
 `cokernelSheafifyHom`, is `sheafifiedValIso J M₁` followed by `p`. -/
 theorem map_cokernelπ_comp_cokernelSheafifyHom {q : M₂ ⟶ M₁} {p : M₁ ⟶ M}
     (hqp : q ≫ p = 0) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map (cokernel.π q.val) ≫
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (cokernel.π q.val) ≫
         cokernelSheafifyHom hqp = (sheafifiedValIso J M₁).hom ≫ p := by
   rw [cokernelSheafifyHom, ← Category.assoc, ← Functor.map_comp, cokernelDescVal,
     cokernel.π_desc, map_val_comp_sheafifiedValIso_hom]
@@ -392,19 +397,19 @@ theorem map_cokernelπ_comp_cokernelSheafifyHom {q : M₂ ⟶ M₁} {p : M₁ �
 presheaf cokernel to the sheaf cokernel, and `p` exhibits `M` as that cokernel. -/
 noncomputable def cokernelSheafifyIso {q : M₂ ⟶ M₁} {p : M₁ ⟶ M} (hqp : q ≫ p = 0)
     [Epi p] (hex : (ShortComplex.mk q p hqp).Exact) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj (cokernel q.val) ≅
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj (cokernel q.val) ≅
       M := by
   have hqz : q ≫ ((sheafifiedValIso J M₁).inv ≫
-      (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+      (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
         (cokernel.π q.val)) = 0 := by
     rw [← Category.assoc, comp_sheafifiedValIso_inv, Category.assoc, ← Functor.map_comp,
       cokernel.condition, Functor.map_zero, Limits.comp_zero]
   have hdq : p ≫ hex.gIsCokernel.desc (CokernelCofork.ofπ _ hqz) =
     (sheafifiedValIso J M₁).inv ≫
-      (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+      (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
         (cokernel.π q.val) := Cofork.IsColimit.π_desc hex.gIsCokernel
   refine ⟨cokernelSheafifyHom hqp, hex.gIsCokernel.desc (CokernelCofork.ofπ _ hqz), ?_, ?_⟩
-  · have hepi : Epi ((PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+  · have hepi : Epi ((PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
       (cokernel.π q.val)) := Functor.map_epi _ _
     refine hepi.left_cancellation _ _ ?_
     rw [← Category.assoc, map_cokernelπ_comp_cokernelSheafifyHom hqp, Category.assoc, hdq,
@@ -426,62 +431,62 @@ end Cokernel
 
 section PresheafTarget
 
-open PresheafOfModules Stacks.GradedAlgebra
+open PresheafOfModules _root_.PresheafOfModules Stacks.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
-  {M₁ : SheafOfModules.{w} (toRingCat J Osharp)}
-  {N₀ : PresheafOfModules.{w} (toRingCat J Osharp).obj}
+  {M₁ : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {N₀ : PresheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj}
 
 /-- The degreewise datum out of the sectionwise symmetric algebra of `M₁` into the sheafified
 sectionwise symmetric algebra of a presheaf of modules `N₀` receiving `M₁.val`. -/
 noncomputable def symmetricPresheafFamily (π : M₁.val ⟶ N₀) (n : ℤ) :
     symPowInt n M₁.val ⟶
-      sheafifyRestrict (𝟙 (toRingCat J Osharp).obj) (symPowInt n N₀) :=
+      sheafifyRestrict (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (symPowInt n N₀) :=
   symmetricAlgebraPieceMap n π ≫
-    sheafifyUnit (𝟙 (toRingCat J Osharp).obj) (symPowInt n N₀)
+    sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (symPowInt n N₀)
 
 /-- `symmetricPresheafFamily` is multiplicative: it carries the product of sections of degrees
 `i` and `j` to the product of their images in the sheafified symmetric algebra of `N₀`. -/
 theorem symmetricPresheafFamily_mul (π : M₁.val ⟶ N₀) (i j : ℤ) (X : Cᵒᵖ)
     (x : (symPowInt i M₁.val).obj X)
     (y : (symPowInt j M₁.val).obj X) :
-    Hom.app (symmetricPresheafFamily π (i + j)) X
+    PresheafOfModules.Hom.app (symmetricPresheafFamily π (i + j)) X
         (((symPowIntGradedAlgebra M₁.val).mul i j).app X x y) =
       (((symPowIntGradedAlgebra N₀).sheafify
-        (𝟙 (toRingCat J Osharp).obj)).mul i j).app X
-          (Hom.app (symmetricPresheafFamily π i) X x)
-          (Hom.app (symmetricPresheafFamily π j) X y) := by
-  change Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj) _) X
-      (Hom.app (symmetricAlgebraPieceMap (i + j) π) X _) = _
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mul i j).app X
+          (PresheafOfModules.Hom.app (symmetricPresheafFamily π i) X x)
+          (PresheafOfModules.Hom.app (symmetricPresheafFamily π j) X y) := by
+  change PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _) X
+      (PresheafOfModules.Hom.app (symmetricAlgebraPieceMap (i + j) π) X _) = _
   rw [symmetricAlgebraPieceMap_mul]
   exact ((symPowIntGradedAlgebra N₀).sheafify_mul_unit
-    (𝟙 (toRingCat J Osharp).obj) i j X _ _).symm
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) i j X _ _).symm
 
 /-- `symmetricPresheafFamily` carries the unit section of the sectionwise symmetric algebra
 of `M₁` to the unit section of the sheafified symmetric algebra of `N₀`. -/
 theorem symmetricPresheafFamily_one (π : M₁.val ⟶ N₀) (X : Cᵒᵖ) :
-    Hom.app (symmetricPresheafFamily π 0) X
+    PresheafOfModules.Hom.app (symmetricPresheafFamily π 0) X
         ((symPowIntGradedAlgebra M₁.val).one.eval X) =
       (((symPowIntGradedAlgebra N₀).sheafify
-        (𝟙 (toRingCat J Osharp).obj)).one).eval X := by
-  change Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj) _) X
-      (Hom.app (symmetricAlgebraPieceMap 0 π) X
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).one).eval X := by
+  change PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) _) X
+      (PresheafOfModules.Hom.app (symmetricAlgebraPieceMap 0 π) X
         ((symPowIntOne M₁.val).eval X)) = _
   rw [symmetricAlgebraPieceMap_one]
   exact ((symPowIntGradedAlgebra N₀).sheafify_one_eval
-    (𝟙 (toRingCat J Osharp).obj) X).symm
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) X).symm
 
 /-- The homomorphism of graded algebras `Sym(M₁) ⟶ (Sym N₀)♯` induced degreewise by the
 sectionwise symmetric powers of a morphism `M₁.val ⟶ N₀` of presheaves of modules. -/
 noncomputable def symmetricPresheafHom (π : M₁.val ⟶ N₀) :
     GradedAlgebra.UnitalHom (sheafifiedSymmetricAlgebra J M₁)
-      ((symPowIntGradedAlgebra N₀).sheafify (𝟙 (toRingCat J Osharp).obj)) :=
-  (Stacks.GradedAlgebra.existsUnique_desc (𝟙 (toRingCat J Osharp).obj)
+      ((symPowIntGradedAlgebra N₀).sheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)) :=
+  (Stacks.GradedAlgebra.existsUnique_desc (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (symPowIntGradedAlgebra M₁.val)
-    (B := (symPowIntGradedAlgebra N₀).sheafify (𝟙 (toRingCat J Osharp).obj))
+    (B := (symPowIntGradedAlgebra N₀).sheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj))
     (symmetricPresheafFamily π)
     (symmetricPresheafFamily_mul π) (symmetricPresheafFamily_one π)).choose
 
@@ -490,12 +495,12 @@ noncomputable def symmetricPresheafHom (π : M₁.val ⟶ N₀) :
 theorem symmetricPresheafHom_unit (π : M₁.val ⟶ N₀) (n : ℤ) (X : Cᵒᵖ)
     (s : (symPowInt n M₁.val).obj X) :
     ((symmetricPresheafHom π).app n).val.app X
-        (Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+        (PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (symPowInt n M₁.val)) X s) =
-      Hom.app (symmetricPresheafFamily π n) X s :=
-  (Stacks.GradedAlgebra.existsUnique_desc (𝟙 (toRingCat J Osharp).obj)
+      PresheafOfModules.Hom.app (symmetricPresheafFamily π n) X s :=
+  (Stacks.GradedAlgebra.existsUnique_desc (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (symPowIntGradedAlgebra M₁.val)
-    (B := (symPowIntGradedAlgebra N₀).sheafify (𝟙 (toRingCat J Osharp).obj))
+    (B := (symPowIntGradedAlgebra N₀).sheafify (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj))
     (symmetricPresheafFamily π)
     (symmetricPresheafFamily_mul π) (symmetricPresheafFamily_one π)).choose_spec.1 n X s
 
@@ -503,12 +508,12 @@ theorem symmetricPresheafHom_unit (π : M₁.val ⟶ N₀) (n : ℤ) (X : Cᵒ�
 power of `π`. -/
 theorem symmetricPresheafHom_app (π : M₁.val ⟶ N₀) (n : ℤ) :
     (symmetricPresheafHom π).app n =
-      (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+      (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
         (symmetricAlgebraPieceMap n π) := by
   refine PresheafOfModules.sheafification_hom_ext (PresheafOfModules.hom_ext fun X =>
     ModuleCat.hom_ext (LinearMap.ext fun s => ?_))
   change ((symmetricPresheafHom π).app n).val.app X
-    (Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+    (PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (symPowInt n M₁.val)) X s) = _
   rw [symmetricPresheafHom_unit]
   exact (PresheafOfModules.unit_naturality_apply (symmetricAlgebraPieceMap n π) X s).symm
@@ -519,26 +524,26 @@ theorem symmetricPresheafHom_app (π : M₁.val ⟶ N₀) (n : ℤ) :
 theorem sheafifiedSymmetricGenerator_comp_symmetricPresheafHom (π : M₁.val ⟶ N₀) :
     sheafifiedSymmetricGenerator J M₁ ≫ (symmetricPresheafHom π).app 1 =
       (sheafifiedValIso J M₁).inv ≫
-        (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map π ≫
-          (symPowIntGradedAlgebra N₀).sheafifyGen (𝟙 (toRingCat J Osharp).obj)
+        (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map π ≫
+          (symPowIntGradedAlgebra N₀).sheafifyGen (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
             (symPowIntGen N₀) := by
   refine SheafOfModules.Hom.ext (PresheafOfModules.hom_ext fun U =>
     ModuleCat.hom_ext (LinearMap.ext fun s => ?_))
   change ((symmetricPresheafHom π).app 1).val.app U
       ((sheafifiedSymmetricGenerator J M₁).val.app U s) =
-    ((symPowIntGradedAlgebra N₀).sheafifyGen (𝟙 (toRingCat J Osharp).obj)
+    ((symPowIntGradedAlgebra N₀).sheafifyGen (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
         (symPowIntGen N₀)).val.app U
-      (((PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map π).val.app U
+      (((PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map π).val.app U
         ((sheafifiedValIso J M₁).inv.val.app U s))
   rw [sheafifiedSymmetricGenerator_apply, symmetricPresheafHom_unit,
     sheafifiedValIso_inv_apply]
-  change Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+  change PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (symPowInt 1 N₀)) U
-      (Hom.app (symmetricAlgebraPieceMap 1 π) U
-        (Hom.app (symPowIntGen M₁.val) U s)) = _
+      (PresheafOfModules.Hom.app (symmetricAlgebraPieceMap 1 π) U
+        (PresheafOfModules.Hom.app (symPowIntGen M₁.val) U s)) = _
   rw [symmetricAlgebraPieceMap_gen, PresheafOfModules.unit_naturality_apply]
   exact ((symPowIntGradedAlgebra N₀).sheafifyGen_unit
-    (𝟙 (toRingCat J Osharp).obj) (symPowIntGen N₀) U (Hom.app π U s)).symm
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (symPowIntGen N₀) U (PresheafOfModules.Hom.app π U s)).symm
 
 end PresheafTarget
 
@@ -546,13 +551,13 @@ end PresheafTarget
 
 section Tensor
 
-open PresheafOfModules Stacks.GradedAlgebra
+open PresheafOfModules _root_.PresheafOfModules Stacks.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
-  {M₂ M₁ : SheafOfModules.{w} (toRingCat J Osharp)}
+  {M₂ M₁ : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The sheafification unit of the sectionwise degree-`k` symmetric power, tensored with the
 identity of `M₂`. -/
@@ -560,18 +565,18 @@ noncomputable def tensorSymmetricUnit (k : ℤ) :
     tensorObj M₂.val (symPowInt k M₁.val) ⟶
       tensorObj M₂.val ((sheafifiedSymmetricAlgebra J M₁).piece k).val :=
   tensorHom (𝟙 M₂.val)
-    (sheafifyUnit (𝟙 (toRingCat J Osharp).obj) (symPowInt k M₁.val))
+    (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (symPowInt k M₁.val))
 
 /-- **The comparison of the two outer first terms**: from the sheafification of the objectwise
 tensor product of `M₂` with the *sectionwise* degree-`k` symmetric power of `M₁` to the tensor
 product of `M₂` with `Sym^k(M₁)`. -/
 noncomputable def symmetricTensorSheafifyHom (k : ℤ) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).obj
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).obj
         (tensorObj M₂.val (symPowInt k M₁.val)) ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).obj M₂).obj
         ((sheafifiedSymmetricAlgebra J M₁).piece k) :=
   ((PresheafOfModules.sheafificationAdjunction
-      (𝟙 (toRingCat J Osharp).obj)).homEquiv _ _).symm
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).homEquiv _ _).symm
     (tensorSymmetricUnit k ≫
       tensorSheafUnit M₂ ((sheafifiedSymmetricAlgebra J M₁).piece k))
 
@@ -581,14 +586,14 @@ unit of the sectionwise degree-`k` symmetric power. -/
 theorem symmetricTensorSheafifyHom_unit_tmul (k : ℤ) (U : Cᵒᵖ) (s : M₂.val.obj U)
     (y : (symPowInt k M₁.val).obj U) :
     (symmetricTensorSheafifyHom k).val.app U
-        (Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+        (PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (tensorObj M₂.val (symPowInt k M₁.val))) U (s ⊗ₜ y)) =
       (tensorSheafUnit M₂ ((sheafifiedSymmetricAlgebra J M₁).piece k)).app U
-        (s ⊗ₜ Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+        (s ⊗ₜ PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (symPowInt k M₁.val)) U y) := by
   have h := PresheafOfModules.hom_congr_apply'
     (PresheafOfModules.sheafificationAdjunction_unit_comp_homEquiv_symm
-      (𝟙 (toRingCat J Osharp).obj)
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (N := ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).obj M₂).obj
         ((sheafifiedSymmetricAlgebra J M₁).piece k))
       (tensorSymmetricUnit k ≫
@@ -598,7 +603,7 @@ theorem symmetricTensorSheafifyHom_unit_tmul (k : ℤ) (U : Cᵒᵖ) (s : M₂.v
     (congrArg (fun z => (tensorSheafUnit M₂
         ((sheafifiedSymmetricAlgebra J M₁).piece k)).app U z)
       (tensorHom_tmul (𝟙 M₂.val)
-        (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+        (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (symPowInt k M₁.val)) U s y)))
 
 /-- The second factor of the first map of the sequence of Tag 01CJ, computed on the image of
@@ -608,23 +613,23 @@ theorem generatorMul_symmetricTensorSheafifyHom_unit_tmul (q : M₂ ⟶ M₁) (k
     (symmetricTensorSheafifyHom (k : ℤ) ≫
           GradedAlgebra.generatorMul (q ≫ sheafifiedSymmetricGenerator J M₁)
             (k : ℤ)).val.app U
-        (Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+        (PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (tensorObj M₂.val (symPowInt (k : ℤ) M₁.val))) U (s ⊗ₜ y)) =
-      Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+      PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
           (symPowInt (1 + (k : ℤ)) M₁.val)) U
-        (Hom.app (symmetricMulPresheaf q.val k) U (s ⊗ₜ y)) := by
-  refine (SheafOfModules.comp_val_app_apply (symmetricTensorSheafifyHom (k : ℤ))
+        (PresheafOfModules.Hom.app (symmetricMulPresheaf q.val k) U (s ⊗ₜ y)) := by
+  refine (Root.SheafOfModules.comp_val_app_apply (symmetricTensorSheafifyHom (k : ℤ))
     (GradedAlgebra.generatorMul (q ≫ sheafifiedSymmetricGenerator J M₁) (k : ℤ)) U _).trans ?_
   refine (congrArg (fun t => (GradedAlgebra.generatorMul
       (q ≫ sheafifiedSymmetricGenerator J M₁) (k : ℤ)).val.app U t)
     (symmetricTensorSheafifyHom_unit_tmul (k : ℤ) U s y)).trans ?_
   refine (GradedAlgebra.generatorMul_unit (q ≫ sheafifiedSymmetricGenerator J M₁)
     (k : ℤ) U s _).trans ?_
-  rw [SheafOfModules.comp_val_app_apply, sheafifiedSymmetricGenerator_apply]
+  rw [Root.SheafOfModules.comp_val_app_apply, sheafifiedSymmetricGenerator_apply]
   refine ((symPowIntGradedAlgebra M₁.val).sheafify_mul_unit
-    (𝟙 (toRingCat J Osharp).obj) 1 (k : ℤ) U
-    (Hom.app (symPowIntGen M₁.val) U (Hom.app q.val U s)) y).trans ?_
-  refine congrArg (fun t => Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) 1 (k : ℤ) U
+    (PresheafOfModules.Hom.app (symPowIntGen M₁.val) U (PresheafOfModules.Hom.app q.val U s)) y).trans ?_
+  refine congrArg (fun t => PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (symPowInt (1 + (k : ℤ)) M₁.val)) U t) ?_
   refine (symPowIntVal_injective (1 + (k : ℤ)) M₁.val ?_).symm
   rw [symPowIntVal_symmetricMulPresheaf_tmul,
@@ -634,22 +639,22 @@ theorem generatorMul_symmetricTensorSheafifyHom_unit_tmul (q : M₂ ⟶ M₁) (k
 /-- **The square identifying the first map of the sheafified sectionwise sequence with the
 first map of the sequence of Tag 01CJ.** -/
 theorem map_symmetricMulPresheaf_eq (q : M₂ ⟶ M₁) (k : ℕ) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
         (symmetricMulPresheaf q.val k) =
       symmetricTensorSheafifyHom (k : ℤ) ≫
         GradedAlgebra.generatorMul (q ≫ sheafifiedSymmetricGenerator J M₁) (k : ℤ) := by
   refine PresheafOfModules.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext
     fun U s y => ?_)
-  change ((PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+  change ((PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
       (symmetricMulPresheaf q.val k)).val.app U
-      (Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+      (PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
         (tensorObj M₂.val (symPowInt (k : ℤ) M₁.val))) U (s ⊗ₜ y)) =
     (symmetricTensorSheafifyHom (k : ℤ) ≫
       GradedAlgebra.generatorMul (q ≫ sheafifiedSymmetricGenerator J M₁)
         (k : ℤ)).val.app U
-      (Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj)
+      (PresheafOfModules.Hom.app (sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
         (tensorObj M₂.val (symPowInt (k : ℤ) M₁.val))) U (s ⊗ₜ y))
-  exact (PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  exact (PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
       (symmetricMulPresheaf q.val k) U (s ⊗ₜ y)).trans
     (generatorMul_symmetricTensorSheafifyHom_unit_tmul q k U s y).symm
 
@@ -659,13 +664,13 @@ end Tensor
 
 section Exact
 
-open PresheafOfModules Stacks.GradedAlgebra
+open PresheafOfModules _root_.PresheafOfModules Stacks.GradedAlgebra
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
-  {M₂ M₁ M : SheafOfModules.{w} (toRingCat J Osharp)}
+  {M₂ M₁ M : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The degree-`n` symmetric power of the sheafified presheaf cokernel of `q` is the
 degree-`n` symmetric power of `M`.** Both are symmetric algebras of `M`, and a symmetric
@@ -673,11 +678,11 @@ algebra is unique up to a canonical isomorphism in every degree. -/
 noncomputable def symmetricCokernelPieceIso {q : M₂ ⟶ M₁} {p : M₁ ⟶ M} (hqp : q ≫ p = 0)
     [Epi p] (hex : (ShortComplex.mk q p hqp).Exact) (n : ℤ) :
     ((symPowIntGradedAlgebra (cokernel q.val)).sheafify
-        (𝟙 (toRingCat J Osharp).obj)).piece n ≅
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).piece n ≅
       (sheafifiedSymmetricAlgebra J M).piece n :=
   (GradedAlgebra.isSymmetricAlgebra_ofIso (cokernelSheafifyIso hqp hex).symm
     (PresheafOfModules.isSymmetricAlgebra_sheafify_symmetricAlgebra
-      (𝟙 (toRingCat J Osharp).obj) (cokernel q.val))).pieceIso
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (cokernel q.val))).pieceIso
     (isSymmetricAlgebra_sheafifiedSymmetricAlgebra J M) n
 
 /-- **The square identifying the second map of the sheafified sectionwise sequence with the
@@ -685,22 +690,22 @@ second map of the sequence of Tag 01CJ.** -/
 theorem map_symmetricAlgebraPieceMap_comp_symmetricCokernelPieceIso
     {q : M₂ ⟶ M₁} {p : M₁ ⟶ M} (hqp : q ≫ p = 0) [Epi p]
     (hex : (ShortComplex.mk q p hqp).Exact) (n : ℤ) :
-    (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+    (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
           (symmetricAlgebraPieceMap n (cokernel.π q.val)) ≫
         (symmetricCokernelPieceIso hqp hex n).hom = (symmetricDescHom J p).app n := by
   have hA'e := GradedAlgebra.isSymmetricAlgebra_ofIso (cokernelSheafifyIso hqp hex).symm
     (PresheafOfModules.isSymmetricAlgebra_sheafify_symmetricAlgebra
-      (𝟙 (toRingCat J Osharp).obj) (cokernel q.val))
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (cokernel q.val))
   set Ξ := hA'e.isUniversal.desc (sheafifiedSymmetricAlgebra J M)
     (sheafifiedSymmetricGenerator J M)
     (isSymmetricAlgebra_sheafifiedSymmetricAlgebra J M).isUniversal.1 with hΞ
   have hext : ((cokernelSheafifyIso hqp hex).symm.hom ≫
       (symPowIntGradedAlgebra (cokernel q.val)).sheafifyGen
-        (𝟙 (toRingCat J Osharp).obj) (symPowIntGen (cokernel q.val))) ≫ Ξ.app 1 =
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (symPowIntGen (cokernel q.val))) ≫ Ξ.app 1 =
       sheafifiedSymmetricGenerator J M :=
     hA'e.isUniversal.desc_extends _ _ _
   have hι' : (symPowIntGradedAlgebra (cokernel q.val)).sheafifyGen
-        (𝟙 (toRingCat J Osharp).obj) (symPowIntGen (cokernel q.val)) ≫ Ξ.app 1 =
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (symPowIntGen (cokernel q.val)) ≫ Ξ.app 1 =
       cokernelSheafifyHom hqp ≫ sheafifiedSymmetricGenerator J M := by
     rw [← hext, Category.assoc, ← Category.assoc (cokernelSheafifyHom hqp)]
     rw [show cokernelSheafifyHom hqp ≫ (cokernelSheafifyIso hqp hex).symm.hom = 𝟙 _ from
@@ -711,7 +716,7 @@ theorem map_symmetricAlgebraPieceMap_comp_symmetricCokernelPieceIso
     rw [GradedAlgebra.UnitalHom.comp_app, ← Category.assoc,
       sheafifiedSymmetricGenerator_comp_symmetricPresheafHom, Category.assoc, Category.assoc,
       hι', ← Category.assoc ((PresheafOfModules.sheafification
-        (𝟙 (toRingCat J Osharp).obj)).map (cokernel.π q.val)),
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (cokernel.π q.val)),
       map_cokernelπ_comp_cokernelSheafifyHom hqp, Category.assoc, ← Category.assoc,
       Iso.inv_hom_id, Category.id_comp]
   have hfinal := (isSymmetricAlgebra_sheafifiedSymmetricAlgebra J M₁).isUniversal.descComp_unique
@@ -745,18 +750,18 @@ theorem exact_symmetricPresentationShortComplex (q : M₂ ⟶ M₁) (p : M₁ �
   subst hn
   have hsur : ∀ X : Cᵒᵖ, Function.Surjective ((cokernel.π q.val).app X).hom := fun X =>
     (ModuleCat.epi_iff_surjective _).1
-      ((PresheafOfModules.evaluation.{w} (toRingCat J Osharp).obj X).map_epi _)
+      ((PresheafOfModules.evaluation.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj X).map_epi _)
   have hker : ∀ X : Cᵒᵖ, LinearMap.ker ((cokernel.π q.val).app X).hom ≤
       LinearMap.range (q.val.app X).hom := by
     intro X
     have h : (ShortComplex.mk q.val (cokernel.π q.val) (cokernel.condition q.val)).Exact :=
       ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel q.val)
-    have h2 := h.map (PresheafOfModules.evaluation.{w} (toRingCat J Osharp).obj X)
+    have h2 := h.map (PresheafOfModules.evaluation.{w} (CategoryTheory.Sheaf.toRingCat J Osharp).obj X)
     rw [ShortComplex.moduleCat_exact_iff_range_eq_ker] at h2
     exact h2.ge
   have hPre := PresheafOfModules.exact_symmetricMulPresheaf_shortComplex q.val
     (cokernel.π q.val) k₀ (cokernel.condition q.val) hsur hker
-  have hSheaf := hPre.map (PresheafOfModules.sheafification.{w} (𝟙 (toRingCat J Osharp).obj))
+  have hSheaf := hPre.map (PresheafOfModules.sheafification.{w} (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj))
   have hfg : GradedAlgebra.generatorMul (q ≫ sheafifiedSymmetricGenerator J M₁) (k₀ : ℤ) ≫
       (symmetricDescHom J p).app (1 + (k₀ : ℤ)) =
         (HasZeroMorphisms.zero
@@ -765,22 +770,22 @@ theorem exact_symmetricPresentationShortComplex (q : M₂ ⟶ M₁) (p : M₁ �
     rw [symmetricDescHom_eq_descComp]
     exact GradedAlgebra.generatorMul_comp_descComp_eq_zero
       (isSymmetricAlgebra_sheafifiedSymmetricAlgebra J M₁).isUniversal q p _ hqp (k₀ : ℤ)
-  refine ShortComplex.exact_of_eq (z := hfg) (Category.comp_id _).symm
+  refine CategoryTheory.ShortComplex.exact_of_eq (z := hfg) (Category.comp_id _).symm
     (congrArg (fun h : GradedAlgebra.UnitalHom (sheafifiedSymmetricAlgebra J M₁)
       (sheafifiedSymmetricAlgebra J M) => h.app (1 + (k₀ : ℤ)))
       (symmetricDescHom_eq_descComp J p)) ?_
-  refine ShortComplex.exact_of_exact_precomp_postcomp_iso
+  refine CategoryTheory.ShortComplex.exact_of_exact_precomp_postcomp_iso
     (symmetricTensorSheafifyHom (k₀ : ℤ))
     (GradedAlgebra.generatorMul (q ≫ sheafifiedSymmetricGenerator J M₁) (k₀ : ℤ))
     ((symmetricDescHom J p).app (1 + (k₀ : ℤ)))
     (symmetricCokernelPieceIso hqp hex (1 + (k₀ : ℤ))).inv hfg ?_
-  have hg2 : (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+  have hg2 : (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
         (symmetricAlgebraPieceMap (1 + (k₀ : ℤ)) (cokernel.π q.val)) =
       (symmetricDescHom J p).app (1 + (k₀ : ℤ)) ≫
         (symmetricCokernelPieceIso hqp hex (1 + (k₀ : ℤ))).inv :=
     (Iso.eq_comp_inv (symmetricCokernelPieceIso hqp hex (1 + (k₀ : ℤ)))).mpr
       (map_symmetricAlgebraPieceMap_comp_symmetricCokernelPieceIso hqp hex _)
-  exact ShortComplex.exact_of_eq (map_symmetricMulPresheaf_eq q k₀) hg2 hSheaf
+  exact CategoryTheory.ShortComplex.exact_of_eq (map_symmetricMulPresheaf_eq q k₀) hg2 hSheaf
 
 /-- **Stacks Tag 01CJ, symmetric powers.** Let `M₂ --q--> M₁ --p--> M --> 0` be an exact
 sequence of sheaves of modules on a ringed site, and let `n = 1 + k` with `k ≥ 0`. Then
@@ -808,3 +813,4 @@ end Exact
 end SheafOfModules
 
 end
+end Stacks

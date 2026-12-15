@@ -451,7 +451,7 @@ theorem exists_compactification_of_dense_open_valuative
 chosen open is not dense in that ambient scheme.  Restrict to its scheme-theoretic image
 first. -/
 theorem exists_compactification_of_valuative_ambient
-    {S A U W : Scheme.{u}} [IsNoetherian S]
+    {S A U W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (fU : U ⟶ S) (d : A ⟶ U) (v : U ⟶ W) (F : W ⟶ S)
     [LocallyOfFiniteType F] [QuasiCompact F] [IsSeparated F]
     [QuasiCompact fU] [QuasiCompact d] [IsOpenImmersion v]
@@ -471,7 +471,7 @@ theorem exists_compactification_of_valuative_ambient
     have : QuasiCompact (v ≫ F) := by rw [hcomm]; infer_instance
     exact QuasiCompact.of_comp v F
   have : IsOpenImmersion w := AlgebraicGeometry.isOpenImmersion_toImage v (Or.inl inferInstance)
-  have : IsNoetherian W := by
+  have : AlgebraicGeometry.IsNoetherian W := by
     have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian F
     have : CompactSpace W := (quasiCompact_iff_compactSpace F).mp inferInstance
     exact ⟨⟩

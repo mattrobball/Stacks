@@ -58,7 +58,7 @@ theorem exists_generatorSections_of_isolating_chart (N : U.toScheme.Modules)
   have hxf : x ∉ X.basicOpen f := fun h => hxU (hBle h)
   have hfp : f ∈ (hV.primeIdealOf ⟨x, hxV⟩).asIdeal := by
     by_contra h
-    exact hxf ((hV.notMem_primeIdealOf_iff_mem_basicOpen ⟨x, hxV⟩ f).mp h)
+    exact hxf (((AlgebraicGeometry.IsAffineOpen.notMem_primeIdealOf_iff_mem_basicOpen hV ⟨x, hxV⟩ f)).mp h)
   let : Algebra Γ(X, V) (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxV⟩
   let : Algebra Γ(X, V) Γ(U.toScheme, U.ι ⁻¹ᵁ V) := (U.ι.app V).hom.toAlgebra
@@ -107,7 +107,7 @@ theorem exists_generatorSections_of_isolating_chart (N : U.toScheme.Modules)
       rw [← e.symm.map_smul r 1, smul_eq_mul, mul_one]
     rw [hfun]
     exact e.symm.bijective
-  exact ⟨X.basicOpen g, (hV.notMem_primeIdealOf_iff_mem_basicOpen ⟨x, hxV⟩ g).mp hg, hgV,
+  exact ⟨X.basicOpen g, ((AlgebraicGeometry.IsAffineOpen.notMem_primeIdealOf_iff_mem_basicOpen hV ⟨x, hxV⟩ g)).mp hg, hgV,
     ⟨generatorSectionsOfBijectiveSmul N hA'aff (e.symm 1) hbij⟩⟩
 
 end Stacks.PicSurjectiveOpen

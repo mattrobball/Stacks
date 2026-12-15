@@ -45,15 +45,17 @@ isomorphisms are built.
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
@@ -101,3 +103,4 @@ theorem universalDerivation_chartSquareDifferentialsAssociatedIso (q : Y ⟶ Bb)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -83,7 +83,7 @@ and the generator formula above affordable.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TensorProduct
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
 open scoped ChangeOfRings
@@ -105,7 +105,7 @@ Every object here is a variable; see the module docstring for why that is the wh
 theorem tildeConormal_hom_unit_toOpen (R S : CommRingCat.{u}) (φ : R ⟶ S) (M : ModuleCat.{u} R)
     {N : (Spec R).Modules} (Φ : tilde M ≅ N) (x : M) :
     ((Scheme.Modules.pullback (Spec.map φ)).mapIso Φ.symm ≪≫
-          (pullbackTildeIso R S φ).app M).hom.val.app (.op ⊤)
+          (AlgebraicGeometry.pullbackTildeIso R S φ).app M).hom.val.app (.op ⊤)
         (((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app N).val.app (.op ⊤)
           (Φ.hom.val.app (.op ⊤) (tilde.toOpen M ⊤ x))) =
       tilde.toOpen ((ModuleCat.extendScalars φ.hom).obj M) ⊤ ((1 : S) ⊗ₜ[R, φ.hom] x) := by
@@ -120,11 +120,11 @@ theorem tildeConormal_hom_unit_toOpen (R S : CommRingCat.{u}) (φ : R ⟶ S) (M 
           (Φ.hom.val.app (.op ⊤) (tilde.toOpen M ⊤ x))) :=
     congr($((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.naturality
         Φ.inv).val.app (.op ⊤) (Φ.hom.val.app (.op ⊤) (tilde.toOpen M ⊤ x)))
-  exact (congrArg (fun z => ((pullbackTildeIso R S φ).hom.app M).val.app (.op ⊤) z)
+  exact (congrArg (fun z => ((AlgebraicGeometry.pullbackTildeIso R S φ).hom.app M).val.app (.op ⊤) z)
     (hnat.symm.trans (congrArg
       (fun z => ((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)).unit.app
         (tilde M)).val.app (.op ⊤) z) hinv))).trans
-    (pullbackTildeIso_hom_app_unit_toOpen R S φ M x)
+    (AlgebraicGeometry.pullbackTildeIso_hom_app_unit_toOpen R S φ M x)
 
 /-! ### The generator formula for a surjection -/
 

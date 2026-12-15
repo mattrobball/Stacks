@@ -21,11 +21,13 @@ regular system of parameters is again a regular local ring.
 * [Stacks Project, Tag 00NQ](https://stacks.math.columbia.edu/tag/00NQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 variable {R : Type*} [CommRing R] [IsRegularLocalRing R]
 
@@ -51,7 +53,7 @@ public theorem isRegularLocalRing_quotient_span_singleton_of_mem_ofList {xs : Li
 parameters given as such. -/
 @[ega "0 17.1.7" "r=1: a⇒(A/J regular)", ega "0 17.1.9" "(b) ⇒ (a), one generator"]
 public theorem isRegularLocalRing_quotient_span_singleton_of_mem_isSystemOfParameters
-    {xs : List R} (hsop : IsSystemOfParameters xs) (hgen : Ideal.ofList xs = maximalIdeal R)
+    {xs : List R} (hsop : IsLocalRing.IsSystemOfParameters xs) (hgen : Ideal.ofList xs = maximalIdeal R)
     {x : R} (hx : x ∈ xs) : IsRegularLocalRing (R ⧸ Ideal.span {x}) := by
   refine isRegularLocalRing_quotient_span_singleton_of_mem_ofList hgen ?_ hx
   have hdim := IsRegularLocalRing.spanFinrank_maximalIdeal (R := R)
@@ -61,3 +63,4 @@ public theorem isRegularLocalRing_quotient_span_singleton_of_mem_isSystemOfParam
 end IsRegularLocalRing
 
 end
+end Stacks

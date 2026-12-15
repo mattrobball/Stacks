@@ -43,6 +43,7 @@ taken by proof-local `letI`.
 * [Stacks Project, Tag 0DIL](https://stacks.math.columbia.edu/tag/0DIL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -50,13 +51,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- If the derived sections functor over an affine étale chart `V` carries `K ≅ Q I` into degrees
 `≤ c`, for `I` K-injective, then `Γ(V, I)` has no cohomology above `c`. -/
@@ -77,10 +79,10 @@ private theorem isZero_sectionsComplex_homology_of_isLE
           DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF)
       [RF.IsRightDerivedFunctor α
         (HomotopyCategory.quasiIso (Modules.{u, u} B S hS X.obj X.property) (ComplexShape.up ℤ))],
-      (∀ M : Modules.{u, u} B S hS X.obj X.property, M.IsQuasicoherentOnSite → ∀ p : ℤ,
+      (∀ M : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℤ,
           ((1 : ℕ) : ℤ) ≤ p →
-        IsZero (((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
-          (smallEtaleRingedSite B S hS X.obj X.property) V).rightDerivedPlus p).obj M)) →
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
+          (smallEtaleRingedSite B S hS X.obj X.property) V) p)).obj M)) →
       (RF.obj K).IsLE c)
     (i : ℤ) (hi : c < i) :
     IsZero (((sectionsComplex B S hS X V).obj I).homology i) := by
@@ -88,7 +90,7 @@ private theorem isZero_sectionsComplex_homology_of_isLE
     Stacks.Cohomology.SiteInverseLimits.sectionsFunctor (smallEtaleRingedSite B S hS X.obj
         X.property) V
   have hkey :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (exists_quasiIso_isKInjective_modules B S hS X.obj X.property)
   have := hkey.1
@@ -122,8 +124,8 @@ over the affine étale charts have no cohomology above `a`. -/
 theorem sectionsAmplitudeLE_of_vanishesAbove (I : CochainComplex
     (Modules.{u, u} B S hS X.obj X.property) ℤ)
     (hI : I.IsKInjective)
-    (hqc : ∀ q : ℤ, ((spaceDerivedHomology B S hS X q).obj
-      ((spaceDerivedQ B S hS X).obj I)).IsQuasicoherentOnSite)
+    (hqc : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((spaceDerivedHomology B S hS X q).obj
+      ((spaceDerivedQ B S hS X).obj I))))
     (a : ℤ) (ha : SpaceCohomologyVanishesAbove B S hS X a ((spaceDerivedQ B S hS X).obj I)) :
     SectionsAmplitudeLE B S hS X a I := by
   -- The standard model, at which Stacks 08F7 is stated here.
@@ -151,8 +153,8 @@ theorem sectionsAmplitudeLE_of_isDerivedLimit (L : ℕᵒᵖ ⥤ spaceDerivedCat
         Pi.π (fun n : ℕ ↦ L.obj ⟨n⟩) (n + 1) ≫ L.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang (spaceDerivedCategory B S hS X))
     (a : ℤ)
-    (hqc : ∀ (n : ℕ) (q : ℤ), ((spaceDerivedHomology B S hS X q).obj
-      (L.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ (n : ℕ) (q : ℤ), (SheafOfModules.IsQuasicoherentOnSite ((spaceDerivedHomology B S hS X q).obj
+      (L.obj ⟨n⟩))))
     (hL : ∀ n : ℕ, SpaceCohomologyVanishesAbove B S hS X a (L.obj ⟨n⟩))
     (I : CochainComplex (Modules.{u, u} B S hS X.obj X.property) ℤ) (hI : I.IsKInjective)
     (e : (spaceDerivedQ B S hS X).obj I ≅ K) :
@@ -178,3 +180,4 @@ theorem sectionsAmplitudeLE_of_isDerivedLimit (L : ℕᵒᵖ ⥤ spaceDerivedCat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,6 +33,7 @@ The complex `A[0]`, projective resolutions of objects ([Stacks, Tag 0646] (1)), 
 `ExistsEpiResDataAux`.
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -74,7 +75,7 @@ We assume `A` has enough projectives. Then:
 -- condition `K^n = 0` for `n > a` is `CochainComplex.IsStrictlyLE K a`, which
 -- unfolds to `∀ i, a < i → IsZero (K.X i)` (see `CochainComplex.isStrictlyLE_iff`).
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Abelian
 
 namespace ProjectiveResolutionLemma
 
@@ -781,3 +782,4 @@ end ProjectiveResolutionLemma
 end
 
 end
+end Stacks

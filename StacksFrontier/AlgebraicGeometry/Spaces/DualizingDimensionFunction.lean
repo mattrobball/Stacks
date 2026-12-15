@@ -64,13 +64,14 @@ which is `𝒪_{X, x̄}` (Stacks 04KG, `AlgebraicGeometry.Space.pointStalkRingEq
 * [Stacks Project, Tag 0E53](https://stacks.math.columbia.edu/tag/0E53)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -80,7 +81,7 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] pointTopology
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- **Stacks 0E53's condition on `δ`.** Let `K` be an object of `D(𝒪_X)` on a locally Noetherian
 algebraic space `X`. The function `δ : |X| → ℤ` *normalizes `K` at the geometric points* if for
@@ -116,7 +117,7 @@ theorem exists_dimensionFunction_of_isDualizingComplex_chart
     (hω : IsDualizingComplexOnSpace B S hS X hX hN ω)
     (δ : points B S hS X → ℤ)
     (hδ : IsNormalizingShiftAtGeometricPoints B S hS ⟨X, hX⟩ hN ω.obj δ) :
-    ∃ d : DimensionFunction (points B S hS X), ∀ x : points B S hS X, d x = δ x := by
+    ∃ d : TopologicalSpace.DimensionFunction (points B S hS X), ∀ x : points B S hS X, d x = δ x := by
   have hXdec : IsDecentSpace B S hS X :=
     isDecentSpace_of_isAbsolutelyQuasiSeparated B S hS X hX hXqs
   obtain ⟨U, φ, hφSurj, hφEtale⟩ := hX.exists_atlas
@@ -138,7 +139,7 @@ theorem exists_dimensionFunction_of_isDualizingComplex_chart
     (Stacks.Duality.isUniversallyCatenary_and_isDimensionFunction_associatedShiftFunction hωU).2.2
   have hsurjPts : Function.Surjective (pointsMap B S hS (yoneda.obj U) φ) :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X hX U φ).mp hφSurj
-  refine exists_dimensionFunction_of_generalizingMap
+  refine TopologicalSpace.exists_dimensionFunction_of_generalizingMap
     ((continuous_pointsMap B S hS φ).comp (schemePointsHomeomorph B S hS U).symm.continuous)
     (hsurjPts.comp (schemePointsHomeomorph B S hS U).symm.surjective)
     (((schemePointsHomeomorph B S hS U).symm.isOpenEmbedding.generalizingMap).comp
@@ -152,7 +153,7 @@ theorem exists_dimensionFunction_of_isDualizingComplex_chart
 
 /-- A complex whose extension of scalars along a bijective homomorphism of Noetherian local rings
 is a normalized dualizing complex is itself one. -/
-theorem _root_.Dualizing.isNormalizedDualizingComplex_of_extendScalars_of_bijective
+theorem _root_.Stacks.Dualizing.isNormalizedDualizingComplex_of_extendScalars_of_bijective
     {A A' : Type u} [CommRing A] [CommRing A'] [IsLocalRing A] [IsLocalRing A']
     [IsNoetherianRing A] [IsNoetherianRing A'] (g : A →+* A') (hg : Function.Bijective g)
     (K : DerivedCategory (ModuleCat.{u} A))
@@ -378,7 +379,7 @@ theorem exists_dimensionFunction_isNormalizedDualizingComplex_geometricDerivedSt
     (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
     (ω : QuasicoherentDerivedCategory.{u, u} B S hS X hX)
     (hω : IsDualizingComplexOnSpace B S hS X hX hN ω) :
-    ∃ δ : DimensionFunction (points B S hS X),
+    ∃ δ : TopologicalSpace.DimensionFunction (points B S hS X),
       ∀ x : GeometricPoint B S hS X,
         letI := isNoetherianRing_geometricStalkRing B S hS ⟨X, hX⟩ hN x
         letI := isLocalRing_geometricStalkRing B S hS ⟨X, hX⟩ x
@@ -431,3 +432,4 @@ theorem exists_dimensionFunction_isNormalizedDualizingComplex_geometricDerivedSt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

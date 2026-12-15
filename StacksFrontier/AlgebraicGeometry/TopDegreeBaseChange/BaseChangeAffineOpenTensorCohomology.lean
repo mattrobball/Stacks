@@ -71,10 +71,10 @@ def cohomologyPullbackIsoTensorCohomologyAffineOpens
     (F' : X'.Modules) (hF' : F'.IsQuasicoherent) (n : ℕ) :
     (ModuleCat.restrictScalars
           (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle).appTop.hom).obj
-        (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).obj
+        (((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).obj
           ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
             ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) ≅
-      ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).obj
+      ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).obj
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
               (f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).obj
@@ -106,10 +106,10 @@ def cohomologyPullbackIsoTensorTildeAffineOpens
     (F' : X'.Modules) (hF' : F'.IsQuasicoherent) (n : ℕ) :
     (ModuleCat.restrictScalars
           (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle).appTop.hom).obj
-        (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).obj
+        (((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).obj
           ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
             ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) ≅
-      ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).obj
+      ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).obj
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨(f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
               (f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).obj
@@ -120,7 +120,7 @@ def cohomologyPullbackIsoTensorTildeAffineOpens
                   ((Scheme.Modules.pushforward (h.resLE V W hWV)).obj
                     (Scheme.unitModule (W : Scheme))))))) :=
   cohomologyPullbackIsoTensorCohomologyAffineOpens hsq hWV hle F' hF' n ≪≫
-    ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).mapIso
+    ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).mapIso
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
             (f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).mapIso

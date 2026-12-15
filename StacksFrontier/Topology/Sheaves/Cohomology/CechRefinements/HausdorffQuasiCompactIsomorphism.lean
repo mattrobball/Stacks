@@ -563,7 +563,7 @@ of an injective resolution, for a fixed open covering of the space. -/
 abbrev cechInclusionAt (U : OpenCoverSet X) :
     cechComplexIntAt G U ⟶ (resolutionBicomplex U J).X 0 :=
   (CechSite.cechComplexIntFunctor.{v} (Opens.grothendieckTopology X)
-    (hypercover U)).map J.inclusionZero
+    (hypercover U)).map (CategoryTheory.InjectiveResolution.inclusionZero J)
 
 /-- **Stacks 03AX**, the map `β`: the Čech complex of a sheaf maps to the total Čech complex of
 an injective resolution through the zeroth column. -/
@@ -599,7 +599,7 @@ theorem cechToTotalAt_naturality {U V : OpenCoverSet X} (f : U ⟶ V) :
         HomologicalComplex₂.total.map (refinementBicomplexMap f J) (ComplexShape.up ℤ) := by
   refine HomologicalComplex.hom_ext _ _ fun p ↦ ?_
   have hn := congrArg (fun h ↦ HomologicalComplex.Hom.f h p)
-    ((refinementComplexIntNat f).naturality J.inclusionZero)
+    ((refinementComplexIntNat f).naturality (CategoryTheory.InjectiveResolution.inclusionZero J))
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f] at hn
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, cechToTotal_f, cechToTotal_f,
     Category.assoc, HomologicalComplex₂.ιTotal_map, ← Category.assoc, ← Category.assoc]
@@ -784,7 +784,7 @@ private def totalHomologyIso (n : ℤ) (U : OpenCoverSet X) :
       (resolutionTotal U J)).symm ≪≫
     (DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} n).mapIso (R U).αIso.symm ≪≫
     (DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} n).mapIso
-      (@asIso _ _ _ _ _ (InjectiveResolution.isIso_toRightDerived
+      (@asIso _ _ _ _ _ (CategoryTheory.InjectiveResolution.isIso_toRightDerived
         ((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}).obj
           (op (⊤ : Opens X))) J))
 
@@ -798,8 +798,8 @@ private theorem totalHomologyIso_hom (n : ℤ) (U : OpenCoverSet X) :
           (resolutionTotal U J)).inv ≫
         (DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} n).map (R U).αIso.inv ≫
         (DerivedCategory.homologyFunctor AddCommGrpCat.{max u v} n).map
-          (J.toRightDerived ((sheafSections (Opens.grothendieckTopology X)
-            AddCommGrpCat.{max u v}).obj (op (⊤ : Opens X)))) := rfl
+          ((CategoryTheory.InjectiveResolution.toRightDerived (J := J) ((sheafSections (Opens.grothendieckTopology X)
+            AddCommGrpCat.{max u v}).obj (op (⊤ : Opens X))))) := rfl
 
 omit [T2Space X] [CompactSpace X]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{max u v}] in

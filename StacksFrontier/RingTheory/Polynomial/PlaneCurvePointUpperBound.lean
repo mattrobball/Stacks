@@ -25,8 +25,9 @@ This is `Polynomial.Bivariate.card_mul_le_of_stepanov` with the parameters
 
 @[expose] public section
 
-open Polynomial
-open scoped Polynomial.Bivariate
+namespace Stacks
+open _root_.Polynomial
+open scoped _root_.Polynomial.Bivariate
 
 namespace Polynomial.Bivariate
 
@@ -260,3 +261,4 @@ theorem exists_card_le_add_mul_sqrt (m w r : ℕ) :
           exact le_max_right _ _
 
 end Polynomial.Bivariate
+end Stacks

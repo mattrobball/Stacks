@@ -102,9 +102,9 @@ one at which `D_QCoh(𝒪_X)` has the direct sums [Stacks, Tag 0A9E] needs.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -126,10 +126,10 @@ under the two derived adjunctions of [Stacks, Tag 079W], of the composition isom
 it in the form the mates calculus consumes. -/
 private theorem derivedPushforwardCompIso_inv_eq :
     (derivedPushforwardCompIso f g).inv =
-      Adjunction.rightAdjointCompNatTrans (derivedAdjunction g) (derivedAdjunction f)
+      CategoryTheory.Adjunction.rightAdjointCompNatTrans (derivedAdjunction g) (derivedAdjunction f)
         (derivedAdjunction (f ≫ g)) (derivedPullbackCompIso f g).hom := by
   ext K
-  simp [derivedPushforwardCompIso, Adjunction.rightAdjointCompNatTrans,
+  simp [derivedPushforwardCompIso, CategoryTheory.Adjunction.rightAdjointCompNatTrans,
     Adjunction.rightAdjointUniq, conjugateEquiv]
 
 /-- **The cocycle identity for the composition isomorphism of derived direct image** on the
@@ -145,10 +145,10 @@ theorem derivedPushforwardCompIso_cocycle :
         Functor.isoWhiskerLeft (derivedPushforward f) (derivedPushforwardCompIso g h) ≪≫
           derivedPushforwardCompIso f (g ≫ h) := by
   have e₃ : (derivedPushforwardCompIso (f ≫ g) h).inv =
-      Adjunction.rightAdjointCompNatTrans (derivedAdjunction h) (derivedAdjunction (f ≫ g))
+      CategoryTheory.Adjunction.rightAdjointCompNatTrans (derivedAdjunction h) (derivedAdjunction (f ≫ g))
         (derivedAdjunction (f ≫ g ≫ h)) (derivedPullbackCompIso (f ≫ g) h).hom :=
     derivedPushforwardCompIso_inv_eq (f ≫ g) h
-  have key := Adjunction.rightAdjointCompNatTrans_assoc (derivedAdjunction h)
+  have key := CategoryTheory.Adjunction.rightAdjointCompNatTrans_assoc (derivedAdjunction h)
     (derivedAdjunction g) (derivedAdjunction f) (derivedAdjunction (g ≫ h))
     (derivedAdjunction (f ≫ g)) (derivedAdjunction (f ≫ g ≫ h))
     (derivedPullbackCompIso g h).hom (derivedPullbackCompIso f g).hom
@@ -243,11 +243,11 @@ theorem twistedInverseImageCompIso_hom_eq
     [(quasiCoherentDerivedPushforward g hpushg).IsLeftAdjoint]
     [(quasiCoherentDerivedPushforward (f ≫ g) hpushfg).IsLeftAdjoint] :
     (twistedInverseImageCompIso f g hpushf hpushg hpushfg).hom =
-      Adjunction.rightAdjointCompNatTrans (twistedInverseImageAdjunction f hpushf)
+      CategoryTheory.Adjunction.rightAdjointCompNatTrans (twistedInverseImageAdjunction f hpushf)
         (twistedInverseImageAdjunction g hpushg) (twistedInverseImageAdjunction (f ≫ g) hpushfg)
         (quasiCoherentDerivedPushforwardCompIso f g hpushf hpushg hpushfg).hom := by
   ext K
-  simp [twistedInverseImageCompIso, Adjunction.rightAdjointCompNatTrans,
+  simp [twistedInverseImageCompIso, CategoryTheory.Adjunction.rightAdjointCompNatTrans,
     Adjunction.rightAdjointUniq, conjugateEquiv]
 
 variable
@@ -313,7 +313,7 @@ theorem twistedInverseImageCompIso_hom_assoc_whiskering :
     twistedInverseImageCompIso_hom_eq f g hpushf hpushg hpushfg,
     twistedInverseImageCompIso_hom_eq f (g ≫ h) hpushf hpushgh hpushfgh,
     twistedInverseImageCompIso_hom_eq g h hpushg hpushh hpushgh]
-  exact Adjunction.rightAdjointCompNatTrans_assoc
+  exact CategoryTheory.Adjunction.rightAdjointCompNatTrans_assoc
     (twistedInverseImageAdjunction f hpushf) (twistedInverseImageAdjunction g hpushg)
     (twistedInverseImageAdjunction h hpushh) (twistedInverseImageAdjunction (f ≫ g) hpushfg)
     (twistedInverseImageAdjunction (g ≫ h) hpushgh)

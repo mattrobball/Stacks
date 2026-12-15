@@ -30,6 +30,7 @@ carried back to `X` by the Comparison Lemma, are the `𝒪_X`-modules
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,13 +50,14 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y)
 
 /-- **The `i`-th cohomology sheaf of `NL_{X/Y}` on the model, carried back to `X`.** -/
@@ -78,14 +80,15 @@ attribute [local instance] hasWeakSheafify_commRingCat_smallEtale
 /-- **The cohomology sheaves of `NL_{X/Y}` on the model are quasi-coherent on `X`**
 ([Stacks Project, Tag 0D0Y]). -/
 theorem isQuasicoherentOnSite_modelNaiveCotangentHomology (i : ℤ) :
-    (modelNaiveCotangentHomology B S hS f i).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite (modelNaiveCotangentHomology B S hS f i)) := by
   let : HasDerivedCategory (Modules.{u, u} B S hS X.obj X.property) := HasDerivedCategory.standard _
   have h := qcohDerivedProp_modelNaiveCotangentComplex B S hS f i
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (((modelModulesEquiv B S hS X).inverse.mapDerivedCategoryCompHomologyFunctorIso i).app _ ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (modelModulesEquiv B S hS X).inverse i)).app _ ≪≫
       (modelModulesEquiv B S hS X).inverse.mapIso
         ((DerivedCategory.homologyFunctorFactors _ i).app _)) h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,7 +45,8 @@ comparison `Deformation.RelationLift.exists_flat_quotient_of_approx` along the l
 
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -361,3 +362,4 @@ public theorem hasFlatAlgebraLift_iff_hasFlatAlgebraLift_localization
 end Tag
 
 end Deformation
+end Stacks

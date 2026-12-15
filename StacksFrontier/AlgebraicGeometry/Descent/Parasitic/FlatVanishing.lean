@@ -63,9 +63,10 @@ respectively), and flatness is stable under composition and base change.
 * [Stacks Project, Tag 0755](https://stacks.math.columbia.edu/tag/0755)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u v s w
 
@@ -75,7 +76,7 @@ private lemma flat_binaryProduct_over {C : Type u} [Category.{v} C] [HasPullback
     (G : C ⥤ Scheme.{s}) {U : C} [HasBinaryProducts (Over U)] (A B : Over U)
     (hA : Flat (G.map A.hom)) (hB : Flat (G.map B.hom))
     [PreservesLimitsOfShape WalkingCospan G] :
-    Flat (G.map (prod A B).hom) := by
+    Flat (G.map (Limits.prod A B).hom) := by
   let : HasBinaryProducts (Over U) := Over.ConstructProducts.over_binaryProduct_of_pullback
   let e := Over.prodLeftIsoPullback A B
   have hfst : Flat (G.map (pullback.fst A.hom B.hom)) := by
@@ -83,9 +84,9 @@ private lemma flat_binaryProduct_over {C : Type u} [Category.{v} C] [HasPullback
         pullback.fst (G.map A.hom) (G.map B.hom)) := by infer_instance
     rwa [PreservesPullback.iso_hom_fst] at hcomp
   have : IsIso (G.map e.hom) := Functor.map_isIso G e.hom
-  have heq : (prod A B).hom = e.hom ≫ pullback.fst A.hom B.hom ≫ A.hom := by
+  have heq : (Limits.prod A B).hom = e.hom ≫ pullback.fst A.hom B.hom ≫ A.hom := by
     calc
-      (prod A B).hom = (prod.fst (X := A)).left ≫ A.hom :=
+      (Limits.prod A B).hom = (prod.fst (X := A)).left ≫ A.hom :=
         (Over.w (prod.fst (X := A))).symm
       _ = e.hom ≫ pullback.fst A.hom B.hom ≫ A.hom := by
         rw [← Category.assoc, ← Over.prodLeftIsoPullback_hom_fst]
@@ -126,7 +127,7 @@ private theorem flat_piObj_fin_succ {C : Type u} [Category.{v} C] [HasPullbacks 
       let hc : IsLimit c := CategoryTheory.extendFanIsLimit f t₁ t₂
       let e := IsLimit.conePointUniqueUpToIso (limit.isLimit _) hc
       have hbin : Flat (G.map c.pt.hom) := by
-        change Flat (G.map (prod (f 0) c₁.pt).hom)
+        change Flat (G.map (Limits.prod (f 0) c₁.pt).hom)
         exact flat_binaryProduct_over G (f 0) c₁.pt (hf 0)
           (by simpa [c₁] using htail)
       have : IsIso e.hom.left := Functor.map_isIso (Over.forget U) e.hom
@@ -215,7 +216,7 @@ lemma bigFppf_precoverage_eq (B : AlgebraicGeometry.BigFppfSite.{u}) :
   have hE'cov : B.IsCovering E' := by
     simpa [AlgebraicGeometry.BigFppfSite.IsCovering] using hE'
   exact ⟨E'.2, hE.symm.trans
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb),
+      (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb),
     hE'cov⟩
 
 private instance schemeEtalePrecoverage_stableUnderBaseChange :
@@ -255,7 +256,7 @@ lemma bigSmoothPrecoverage_eq_comap (B : AlgebraicGeometry.BigSmoothSite.{u}) :
   obtain ⟨hXE, hComb⟩ := hComb
   cases hXE
   exact ⟨E'.2, hE', hE.symm.trans
-    (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb)⟩
+    (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb)⟩
 
 /-- The precoverage of a big syntomic site is the syntomic precoverage of schemes pulled back
 along the inclusion of the site into all schemes. -/
@@ -295,7 +296,7 @@ lemma bigSyntomicPrecoverage_eq_comap (B : AlgebraicGeometry.BigSyntomicSite.{u}
     obtain ⟨hXE, hComb⟩ := hComb
     cases hXE
     exact ⟨E'.2, hE.symm.trans
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb), hE'⟩
+      (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb), hE'⟩
 
 private instance schemeZariskiPrecoverage_hasIsos :
     (Scheme.zariskiPretopology.toPrecoverage).HasIsos := by
@@ -438,7 +439,7 @@ public theorem bigEtaleCohomology_isZero_of_isParasitic
 /-- A parasitic module on the big smooth site has no cohomology at a flat object. -/
 @[stacks 0755 "flat_parasitic_vanishing"]
 public theorem bigSmoothCohomology_isZero_of_isParasitic
-    (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     [HasSheafify (AlgebraicGeometry.BigSmoothOver.topology B S hS) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS) AddCommGrpCat.{u})]
     {𝒪 : Sheaf (AlgebraicGeometry.BigSmoothOver.topology B S hS) RingCat.{u}}
@@ -450,7 +451,7 @@ public theorem bigSmoothCohomology_isZero_of_isParasitic
     (hU : Flat ((Over.post (ObjectProperty.ι _)).obj U).hom) (p : ℕ) :
     IsZero (((SheafOfModules.toSheaf _).obj F).H' p U) := by
   let P := Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})
-  let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ X.size < B.cutoff)
+  let I := ObjectProperty.ι (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff)
   let toOver : AlgebraicGeometry.BigSmoothOver B S hS ⥤ Over S := Over.post I
   let G := AlgebraicGeometry.BigSmoothOver.toScheme B S hS
   let base := AlgebraicGeometry.BigSmoothSite.base B S hS
@@ -525,12 +526,12 @@ public theorem bigSyntomicCohomology_isZero_of_isParasitic
   let toOver : AlgebraicGeometry.BigSyntomicOver B S hS ⥤ Over S := Over.post B.inclusion
   let G := AlgebraicGeometry.BigSyntomicOver.toScheme B S hS
   let : ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
     AlgebraicGeometry.schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan
       B.cutoff
   let : HasPullbacks B.category :=
     hasLimitsOfShape_of_closedUnderLimits WalkingCospan
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff)
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff)
   let : MorphismProperty.IsStableUnderBaseChange
       (@Syntomic.{u}) := syntomic_isStableUnderBaseChange
   let : MorphismProperty.IsStableUnderComposition
@@ -608,12 +609,12 @@ public theorem bigFppfCohomology_isZero_of_isParasitic
   let toOver : AlgebraicGeometry.BigFppfOver B S hS ⥤ Over S := Over.post B.inclusion
   let G := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   let : ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff) WalkingCospan :=
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
     AlgebraicGeometry.schemeSizeBelow_isClosedUnderLimitsOfShape_walkingCospan
       B.cutoff
   let : HasPullbacks B.Schemes :=
     hasLimitsOfShape_of_closedUnderLimits WalkingCospan
-      (fun X : Scheme.{u} ↦ X.size < B.cutoff)
+      (fun X : Scheme.{u} ↦ (AlgebraicGeometry.Scheme.size X) < B.cutoff)
   let : P.HasIsos := by
     change Scheme.fppfPrecoverage.HasIsos
     refine ⟨?_⟩
@@ -669,3 +670,4 @@ public theorem bigFppfCohomology_isZero_of_isParasitic
 end AlgebraicGeometry
 
 end
+end Stacks

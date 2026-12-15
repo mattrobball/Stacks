@@ -71,18 +71,20 @@ correspondence on `X` together with surjectivity of the map on points.
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Inverse images of the subspaces cut out by a set of points -/
 
@@ -165,8 +167,9 @@ theorem exists_isOpenSubspace_isPullback_ι_of_isThickening
   obtain ⟨U', ⟨hU', hUeq⟩, -⟩ :=
     existsUnique_isOpenSubspace_preimage_eq_of_isThickening B S hS hG U hU
   subst hUeq
-  exact ⟨U', hU', U'.fromPreimage G.ι, Subfunctor.isPullback_preimage G.ι U'⟩
+  exact ⟨U', hU', U'.fromPreimage G.ι, CategoryTheory.Subfunctor.isPullback_preimage G.ι U'⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

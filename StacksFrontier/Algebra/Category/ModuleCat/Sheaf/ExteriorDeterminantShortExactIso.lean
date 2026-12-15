@@ -66,7 +66,7 @@ universe u
 namespace Stacks.SheafOfModules.TopWedge
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **Stacks 0B38 in determinant form, at constant rank.** For a short exact sequence
 `0 → E' → E → E'' → 0` of sheaves of modules on a ringed space, with `E'`, `E''` and `E` finite
@@ -91,11 +91,11 @@ short exact sequence of finite locally free sheaves of CONSTANT rank",
   sga "6 X 5.1" "special case",
   sga "6 X 6.2.7" "special case"]
 noncomputable def determinantTensorDeterminantIso
-    (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E')
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E)
-    (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A'' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E'')
     (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).Exact) [Mono f] [Epi g] (r' k : ℕ)
@@ -116,11 +116,11 @@ noncomputable def determinantTensorDeterminantIso
 exterior powers, precomposed with the inverses of the identifications `⋀ʳ F ≅ det(F)` on the two
 factors and postcomposed with that identification on the target. -/
 theorem determinantTensorDeterminantIso_hom
-    (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E')
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E)
-    (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A'' : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology ↥X) E'')
     (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0)
     (hS : (ShortComplex.mk f g hfg).Exact) [Mono f] [Epi g] (r' k : ℕ)

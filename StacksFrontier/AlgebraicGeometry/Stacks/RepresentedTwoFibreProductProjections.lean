@@ -57,23 +57,25 @@ close with `exact` rather than with `simp`.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (eH : StacksRepresentableCFG.EquivalenceOver
-    𝒵.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+    𝒵.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
   (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵)
 
 /-- **The second component of the pair attached to a class in the fibre of a 2-fibre product.**
@@ -88,11 +90,11 @@ theorem twoFibreProductIsoClassSectionEquiv_val_snd
       ((twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).Fiber U))) :
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     (twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g U c).val.2 =
-      PresheafOfCategories.isoClassSection eG U
-        ((Functor.isoClassMap (p := twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
+      CategoryTheory.PresheafOfCategories.isoClassSection eG U
+        ((CategoryTheory.Functor.isoClassMap (p := twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
           (q := 𝒴.val.p)
-          (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.property
-            TwoFibreProductOver.snd_comp_eq)).app (op U) c) := by
+          (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.property
+            CategoryTheory.TwoFibreProductOver.snd_comp_eq)).app (op U) c) := by
   induction c using _root_.Quotient.ind with
   | _ x => rfl
 
@@ -100,7 +102,7 @@ variable [(twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).IsFibered]
   (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eT : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g)
-    (presheafOfCategories (T ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
 
 /-- **Stacks 04SD for represented stacks, first projection.** Under the identification of a
 presheaf `T` representing the 2-fibre product `𝒳 ×_𝒵 𝒴` with the fibre product `F ×_H G` of the
@@ -109,9 +111,9 @@ representing presheaves, the morphism `T ⟶ F` induced by the first projection 
 theorem fibreProductIsoRepresenting_hom_comp_representingMap_fst :
     (fibreProductIsoRepresenting B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT).hom ≫
         representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst =
-      Presheaf.fibreProductFst (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst =
+      CategoryTheory.Presheaf.fibreProductFst (representingMap B S hS 𝒳 𝒵 F H eF eH f)
         (representingMap B S hS 𝒴 𝒵 G H eG eH g) := by
   apply NatTrans.ext
   funext U
@@ -120,11 +122,11 @@ theorem fibreProductIsoRepresenting_hom_comp_representingMap_fst :
   intro s
   rw [NatTrans.comp_app, ConcreteCategory.comp_apply, fibreProductIsoRepresenting_hom_app]
   have h1 := morphismSpaceEquiv_app_isoClassSection B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-    ⟨CatFiberedInGroupoids.homFunctor
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst,
-      CatFiberedInGroupoids.homFunctor_comp_p
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst⟩
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst,
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst⟩
     W ((twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g W).symm s)
   have h2 := twoFibreProductIsoClassSectionEquiv_val_fst B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g W
     ((twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g W).symm s)
@@ -138,9 +140,9 @@ representing presheaves, the morphism `T ⟶ G` induced by the second projection
 theorem fibreProductIsoRepresenting_hom_comp_representingMap_snd :
     (fibreProductIsoRepresenting B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT).hom ≫
         representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd =
-      Presheaf.fibreProductSnd (representingMap B S hS 𝒳 𝒵 F H eF eH f)
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd =
+      CategoryTheory.Presheaf.fibreProductSnd (representingMap B S hS 𝒳 𝒵 F H eF eH f)
         (representingMap B S hS 𝒴 𝒵 G H eG eH g) := by
   apply NatTrans.ext
   funext U
@@ -149,11 +151,11 @@ theorem fibreProductIsoRepresenting_hom_comp_representingMap_snd :
   intro s
   rw [NatTrans.comp_app, ConcreteCategory.comp_apply, fibreProductIsoRepresenting_hom_app]
   have h1 := morphismSpaceEquiv_app_isoClassSection B S hS
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
-    ⟨CatFiberedInGroupoids.homFunctor
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd,
-      CatFiberedInGroupoids.homFunctor_comp_p
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd⟩
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd,
+      CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd⟩
     W ((twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g W).symm s)
   have h2 := twoFibreProductIsoClassSectionEquiv_val_snd B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g W
     ((twoFibreProductIsoClassSectionEquiv B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g W).symm s)
@@ -173,14 +175,14 @@ transported to the projection. The two compatibilities above are what make the t
 theorem isPullback_representingMap_twoFibreProduct :
     IsPullback
       (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒴 T G eT eG
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).snd)
       (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst)
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt 𝒳 T F eT eF
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).fst)
       (representingMap B S hS 𝒴 𝒵 G H eG eH g)
       (representingMap B S hS 𝒳 𝒵 F H eF eH f) :=
-  (Presheaf.isPullback_fibreProduct _ _).flip.of_iso
+  (CategoryTheory.Presheaf.isPullback_fibreProduct _ _).flip.of_iso
     (fibreProductIsoRepresenting B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g T eT) (Iso.refl G)
     (Iso.refl F) (Iso.refl H)
     (by simpa using (fibreProductIsoRepresenting_hom_comp_representingMap_snd B S hS 𝒳 𝒴 𝒵
@@ -192,3 +194,4 @@ theorem isPullback_representingMap_twoFibreProduct :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

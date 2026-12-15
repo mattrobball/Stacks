@@ -31,11 +31,13 @@ so the length identity of Stacks 02M1 gives equality.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open IsLocalRing
 
 universe u v
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 variable {A : Type u} [CommRing A] {r : ℕ} [IsNoetherianRing A]
 
@@ -44,7 +46,7 @@ minimal prime `𝔮` of `A[[t₁, …, t_r]]`, the contraction `𝔮 ∩ A` is a
 `𝔮 = (𝔮 ∩ A) A[[t]]`. -/
 theorem map_C_comap_C_of_mem_minimalPrimes {Q : Ideal (MvPowerSeries (Fin r) A)}
     (hQ : Q ∈ minimalPrimes (MvPowerSeries (Fin r) A)) :
-    Q.comap C ∈ minimalPrimes A ∧ (Q.comap C).map C = Q := by
+    Q.comap _root_.MvPowerSeries.C ∈ minimalPrimes A ∧ (Q.comap _root_.MvPowerSeries.C).map _root_.MvPowerSeries.C = Q := by
   obtain ⟨P, hP, rfl⟩ := exists_map_C_eq_of_mem_minimalPrimes hQ
   rw [comap_C_map_C]
   exact ⟨hP, rfl⟩
@@ -54,19 +56,19 @@ ring `A`, the local rings `A_𝔭` and `A[[t]]_{𝔭 A[[t]]}` have the same leng
 is flat and local with closed fibre the residue field (Stacks 02M1). -/
 theorem length_localization_map_C (P : Ideal A) [P.IsPrime] :
     letI := isPrime_map_C (σ := Fin r) (p := P) inferInstance
-    Module.length (Localization.AtPrime (P.map (C : A →+* MvPowerSeries (Fin r) A)))
-        (Localization.AtPrime (P.map (C : A →+* MvPowerSeries (Fin r) A))) =
+    Module.length (Localization.AtPrime (P.map (_root_.MvPowerSeries.C : A →+* MvPowerSeries (Fin r) A)))
+        (Localization.AtPrime (P.map (_root_.MvPowerSeries.C : A →+* MvPowerSeries (Fin r) A))) =
       Module.length (Localization.AtPrime P) (Localization.AtPrime P) := by
   have := isPrime_map_C (σ := Fin r) (p := P) inferInstance
-  set Q := P.map (C : A →+* MvPowerSeries (Fin r) A)
+  set Q := P.map (_root_.MvPowerSeries.C : A →+* MvPowerSeries (Fin r) A)
   set B := Localization.AtPrime Q
   set Rp := Localization.AtPrime P
-  have hPQ : P = Q.comap C := (comap_C_map_C P).symm
-  let f : Rp →+* B := Localization.localRingHom P Q C hPQ
+  have hPQ : P = Q.comap _root_.MvPowerSeries.C := (comap_C_map_C P).symm
+  let f : Rp →+* B := Localization.localRingHom P Q _root_.MvPowerSeries.C hPQ
   let : Algebra Rp B := f.toAlgebra
   have : IsLocalHom (algebraMap Rp B) :=
-    Localization.isLocalHom_localRingHom P Q C hPQ
-  have hC : (C : A →+* MvPowerSeries (Fin r) A).Flat :=
+    Localization.isLocalHom_localRingHom P Q _root_.MvPowerSeries.C hPQ
+  have hC : (_root_.MvPowerSeries.C : A →+* MvPowerSeries (Fin r) A).Flat :=
     RingHom.flat_algebraMap_iff.mpr (Module.flat_and_mittagLeffler_mvPowerSeries A r).1
   have : Module.Flat Rp B := RingHom.Flat.localRingHom hC Q P hPQ
   have hext : extendedMaximalIdeal Rp B = maximalIdeal B := by
@@ -74,7 +76,7 @@ theorem length_localization_map_C (P : Ideal A) [P.IsPrime] :
       ← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map]
     congr 1
     ext a
-    exact Localization.localRingHom_to_map P Q C hPQ a
+    exact Localization.localRingHom_to_map P Q _root_.MvPowerSeries.C hPQ a
   have hfactor : Module.length B (B ⧸ extendedMaximalIdeal Rp B) = 1 := by
     rw [hext]
     have hsurj : Function.Surjective (algebraMap B (B ⧸ maximalIdeal B)) := by
@@ -94,19 +96,19 @@ variable {B : Type v} [CommRing B] (e : B ≃+* MvPowerSeries (Fin r) A)
 
 /-- The ring map `A → A[[t₁, …, t_r]] ≅ B` attached to an isomorphism `e : B ≅ A[[t]]`. -/
 abbrev ofRingEquivC : A →+* B :=
-  (e.symm : MvPowerSeries (Fin r) A →+* B).comp C
+  (e.symm : MvPowerSeries (Fin r) A →+* B).comp _root_.MvPowerSeries.C
 
 omit [IsNoetherianRing A] in
 /-- Extension along `A → A[[t]] ≅ B` is the pullback along `e` of extension along `C`. -/
 theorem map_ofRingEquivC (I : Ideal A) :
-    I.map (ofRingEquivC e) = (I.map C).comap (e : B →+* MvPowerSeries (Fin r) A) := by
+    I.map (ofRingEquivC e) = (I.map _root_.MvPowerSeries.C).comap (e : B →+* MvPowerSeries (Fin r) A) := by
   rw [← Ideal.map_map]
   exact Ideal.map_symm e
 
 omit [IsNoetherianRing A] in
 /-- Contraction along `A → A[[t]] ≅ B` is contraction along `C` of the pushforward along `e`. -/
 theorem comap_ofRingEquivC (J : Ideal B) :
-    J.comap (ofRingEquivC e) = (J.comap (e.symm : MvPowerSeries (Fin r) A →+* B)).comap C := by
+    J.comap (ofRingEquivC e) = (J.comap (e.symm : MvPowerSeries (Fin r) A →+* B)).comap _root_.MvPowerSeries.C := by
   rw [Ideal.comap_comap]
 
 omit [IsNoetherianRing A] in
@@ -128,7 +130,7 @@ def minimalPrimesEquivOfRingEquiv : minimalPrimes A ≃ minimalPrimes B where
     ext1
     change (P.val.map (ofRingEquivC e)).comap (ofRingEquivC e) = P.val
     rw [comap_ofRingEquivC, map_ofRingEquivC]
-    exact (congrArg (Ideal.comap C) (Ideal.comap_comap_ringEquiv_symm e _)).trans
+    exact (congrArg (Ideal.comap _root_.MvPowerSeries.C) (Ideal.comap_comap_ringEquiv_symm e _)).trans
       (comap_C_map_C _)
   right_inv Q := by
     ext1
@@ -176,7 +178,8 @@ theorem length_localization_minimalPrimesEquivOfRingEquiv (P : minimalPrimes A) 
     (minimalPrimesEquivOfRingEquiv e P).property.1.1
   rw [← length_localization_map_C (r := r) P.val]
   have hcomap : (minimalPrimesEquivOfRingEquiv e P).val =
-      (P.val.map C).comap (e : B →+* MvPowerSeries (Fin r) A) := map_ofRingEquivC e P.val
+      (P.val.map _root_.MvPowerSeries.C).comap (e : B →+* MvPowerSeries (Fin r) A) := map_ofRingEquivC e P.val
   exact length_localization_eq_of_ringEquiv e _ _ hcomap
 
 end MvPowerSeries
+end Stacks

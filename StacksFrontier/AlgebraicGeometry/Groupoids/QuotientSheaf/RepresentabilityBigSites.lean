@@ -77,14 +77,14 @@ theorem isSheaf_points_of_isContinuous {C : Type v} [Category.{u} C] {S : Scheme
 
 section BaseOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : SiteKind)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (τ : AlgebraicGeometry.SiteKind)
 
 /-- Presheaves of `Type u` sheafify on the big site over `S` for each of the five topologies.
 This is `AlgebraicGeometry.BigFppfOver.hasSheafify_type_baseOver`, installed as an instance for
 the statements of this section only. -/
 local instance hasSheafifyTypeBaseOver :
-    HasSheafify (BigFppfOver.baseOverTopology B S hS τ) (Type u) :=
-  BigFppfOver.hasSheafify_type_baseOver B S hS τ
+    HasSheafify (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ) (Type u) :=
+  AlgebraicGeometry.BigFppfOver.hasSheafify_type_baseOver B S hS τ
 
 /-- **The restricted functor of points of an arbitrary `S`-scheme is a `τ`-sheaf**, for each of
 the five topologies of the big site of `S`.
@@ -95,10 +95,10 @@ For the fppf topology this is
 four topologies are coarser, by
 `AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf`. -/
 theorem isSheaf_points_baseOver (M : Over S) :
-    Presheaf.IsSheaf (BigFppfOver.baseOverTopology B S hS τ)
+    Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
       (points (Over.post (X := B.obj hS) B.inclusion) M) :=
-  Presheaf.IsSheaf.of_le (BigFppfOver.baseOverTopology_le_fppf B S hS τ)
-    (BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS M)
+  Presheaf.IsSheaf.of_le (AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ)
+    (AlgebraicGeometry.BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B S hS M)
 
 /-- **Stacks 03C5.** Let `τ` be one of the Zariski, étale, smooth, syntomic and fppf
 topologies, let `j : R ⟶ U ×_S U` be a pre-relation of `S`-schemes, and let `f : U ⟶ M` be a
@@ -113,12 +113,12 @@ of the site. -/
 @[stacks 03C5]
 theorem isIso_quotientSheafToPoints_baseOver {R U M : Over S} (j : PreRelation R U) (f : U ⟶ M)
     (hf : j.target ≫ f = j.source ≫ f)
-    (hU : Presheaf.IsLocallySurjective (BigFppfOver.baseOverTopology B S hS τ)
+    (hU : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
       ((Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft (yoneda.map f)))
-    (hR : Presheaf.IsLocallySurjective (BigFppfOver.baseOverTopology B S hS τ)
+    (hR : Presheaf.IsLocallySurjective (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
       ((Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft
         (yoneda.map (pullback.lift j.target j.source hf)))) :
-    IsIso (quotientSheafToPoints (BigFppfOver.baseOverTopology B S hS τ)
+    IsIso (quotientSheafToPoints (AlgebraicGeometry.BigFppfOver.baseOverTopology B S hS τ)
       (Over.post (X := B.obj hS) B.inclusion) j f hf
       (isSheaf_points_baseOver B S hS τ M)) :=
   isIso_quotientSheafToPoints _ _ j f hf _ hU hR

@@ -39,7 +39,8 @@ with `M`; through `i` the module `L` puts the multiplication
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+namespace Stacks
+open CategoryTheory _root_.CochainComplex _root_.CochainComplex.HomComplex
 
 universe u v
 
@@ -53,7 +54,7 @@ variable (A : DifferentialGradedAlgebra.{u, v} R)
 attached to a left differential graded `A`-module `L` and an identification `i` of its underlying
 complex with `M`: a homogeneous element goes to its action on `M`, transported through `i`. -/
 noncomputable def toEndomorphismHom (L : LeftModule A) (M : CochainComplex (ModuleCat.{u} R) ℤ)
-    (i : toCochainComplex A L ≅ M) : A.Hom (endomorphismDGA M).algebra :=
+    (i : toCochainComplex A L ≅ M) : A.Hom (Stacks.CochainComplex.endomorphismDGA M).algebra :=
   (A.leftActionEquivHom M).val (leftAction A L M i)
 
 /-- The components of the action attached to `(L, i)` are the multiplication of `L`, transported
@@ -87,7 +88,7 @@ graded `A`-module and homomorphisms `A ⟶ E`. -/
 theorem toEndomorphismHom_spec_surjective_eq_iff (M : CochainComplex (ModuleCat.{u} R) ℤ) :
     (∀ (L : LeftModule A) (i : toCochainComplex A L ≅ M) (n p : ℤ) (a : A.grading n)
         (x : L.grading p),
-        ((endomorphismDGA M).cochainEquiv n
+        ((Stacks.CochainComplex.endomorphismDGA M).cochainEquiv n
             ⟨(toEndomorphismHom A L M i).toAlgebraHom a,
               (toEndomorphismHom A L M i).map_grading n a a.property⟩).v p (p + n) rfl
             (i.hom.f p x) =
@@ -96,7 +97,7 @@ theorem toEndomorphismHom_spec_surjective_eq_iff (M : CochainComplex (ModuleCat.
               simpa only [add_comm] using
                 L.smul_mem n p (a : A.A) (x : L.M) a.property x.property⟩ :
               L.grading (p + n))) ∧
-    (∀ φ : A.Hom (endomorphismDGA M).algebra,
+    (∀ φ : A.Hom (Stacks.CochainComplex.endomorphismDGA M).algebra,
       ∃ (L : LeftModule A) (i : toCochainComplex A L ≅ M), toEndomorphismHom A L M i = φ) ∧
     (∀ (L : LeftModule A) (i : toCochainComplex A L ≅ M)
         (L' : LeftModule A) (i' : toCochainComplex A L' ≅ M),
@@ -155,3 +156,4 @@ theorem toEndomorphismHom_spec_surjective_eq_iff (M : CochainComplex (ModuleCat.
         ((h n p a y).trans (leftAction_action_v_apply A L' M i' n p a y).symm)
 
 end DifferentialGraded.LeftModule
+end Stacks

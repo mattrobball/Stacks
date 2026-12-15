@@ -42,36 +42,38 @@ These identities are used as follows.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory.GrothendieckGroup
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {A : Type u} [Category.{v} A] [Abelian A]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A]
 
 /-- The class of the source of `f : X ⟶ Y` is the sum of the classes of its kernel and of its
 coimage, by the short exact sequence `0 → Ker f → X → Coim f → 0`. This holds in any
 preadditive category with homology in which `f` has a kernel and `kernel.ι f` has a
 cokernel. -/
-lemma of_eq_of_kernel_add_of_coimage {C : Type u} [Category.{v} C] [Preadditive C]
-    [CategoryWithHomology C] {X Y : C} (f : X ⟶ Y) [HasKernel f] [HasCokernel (kernel.ι f)] :
-    of X = of (kernel f) + of (Abelian.coimage f) :=
+lemma of_eq_of_kernel_add_of_coimage {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
+    [CategoryTheory.CategoryWithHomology C] {X Y : C} (f : X ⟶ Y) [HasKernel f] [HasCokernel (kernel.ι f)] :
+    of X = of (kernel f) + of (CategoryTheory.Abelian.coimage f) :=
   additivity (ShortComplex.shortExact_mk_cokernel_π (kernel.ι f))
 
 /-- The class of the source of `f : X ⟶ Y` is the sum of the classes of its kernel and of its
 image, by the short exact sequence `0 → Ker f → X → Im f → 0`. -/
 lemma of_eq_of_kernel_add_of_image {X Y : A} (f : X ⟶ Y) :
-    of X = of (kernel f) + of (Abelian.image f) := by
-  rw [← of_eq_of_iso (Abelian.coimageIsoImage f), of_eq_of_kernel_add_of_coimage f]
+    of X = of (kernel f) + of (CategoryTheory.Abelian.image f) := by
+  rw [← of_eq_of_iso (CategoryTheory.Abelian.coimageIsoImage f), of_eq_of_kernel_add_of_coimage f]
 
 /-- The class of the target of `f : X ⟶ Y` is the sum of the classes of its image and of its
 cokernel, by the short exact sequence `0 → Im f → Y → Coker f → 0`. This holds in any
 preadditive category with homology in which `f` has a cokernel and `cokernel.π f` has a
 kernel. -/
-lemma of_eq_of_image_add_of_cokernel {C : Type u} [Category.{v} C] [Preadditive C]
-    [CategoryWithHomology C] {X Y : C} (f : X ⟶ Y) [HasCokernel f] [HasKernel (cokernel.π f)] :
-    of Y = of (Abelian.image f) + of (cokernel f) :=
+lemma of_eq_of_image_add_of_cokernel {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C]
+    [CategoryTheory.CategoryWithHomology C] {X Y : C} (f : X ⟶ Y) [HasCokernel f] [HasKernel (cokernel.π f)] :
+    of Y = of (CategoryTheory.Abelian.image f) + of (cokernel f) :=
   additivity (ShortComplex.shortExact_mk_kernel_ι (cokernel.π f))
 
 /-- For `f : X ⟶ Y`, `[X] - [Y] = [Ker f] - [Coker f]`. In Stacks 02MX (1) this shows that
@@ -83,14 +85,14 @@ lemma of_sub_of_eq_of_kernel_sub_of_cokernel {X Y : A} (f : X ⟶ Y) :
   abel
 
 /-- The class of the homology of a short complex `S` is `[Ker S.g] - [Im S.f]`. -/
-lemma of_homology (S : ShortComplex A) :
-    of S.homology = of (kernel S.g) - of (Abelian.image S.f) := by
+lemma of_homology (S : CategoryTheory.ShortComplex A) :
+    of S.homology = of (kernel S.g) - of (CategoryTheory.Abelian.image S.f) := by
   let γ := kernel.ι S.g ≫ cokernel.π S.f
-  have e : Abelian.image S.f ≅ kernel γ :=
+  have e : CategoryTheory.Abelian.image S.f ≅ kernel γ :=
     IsLimit.conePointUniqueUpToIso S.abelianImageToKernelIsKernel (limit.isLimit _)
   rw [of_eq_of_kernel_add_of_coimage γ, of_eq_of_iso e, add_sub_cancel_left,
-    of_eq_of_iso (ShortComplex.LeftHomologyData.ofAbelian S).homologyIso,
-    ShortComplex.LeftHomologyData.ofAbelian_H]
+    of_eq_of_iso (CategoryTheory.ShortComplex.LeftHomologyData.ofAbelian S).homologyIso,
+    CategoryTheory.ShortComplex.LeftHomologyData.ofAbelian_H]
 
 /-- For `φ : M ⟶ N` and `ψ : N ⟶ M` with `φ ≫ ψ = 0` and `ψ ≫ φ = 0`, the homology
 `Ker ψ / Im φ` at `N` and the homology `Ker φ / Im ψ` at `M` satisfy
@@ -98,7 +100,7 @@ lemma of_homology (S : ShortComplex A) :
 Stacks 0BDW. -/
 lemma of_homology_sub_of_homology {M N : A} (φ : M ⟶ N) (ψ : N ⟶ M) (hφψ : φ ≫ ψ = 0)
     (hψφ : ψ ≫ φ = 0) :
-    of (ShortComplex.mk φ ψ hφψ).homology - of (ShortComplex.mk ψ φ hψφ).homology =
+    of (CategoryTheory.ShortComplex.mk φ ψ hφψ).homology - of (CategoryTheory.ShortComplex.mk ψ φ hψφ).homology =
       of N - of M := by
   rw [of_homology, of_homology, of_eq_of_kernel_add_of_image φ, of_eq_of_kernel_add_of_image ψ]
   abel
@@ -108,7 +110,8 @@ lemma of_homology_sub_of_homology {M N : A} (φ : M ⟶ N) (ψ : N ⟶ M) (hφψ
 shows that `[H⁰] - [H¹]` lies in the kernel of `K₀(P.FullSubcategory) → K₀(A)` when `H⁰` and
 `H¹` satisfy a Serre class `P`. -/
 lemma of_homology_eq_of_homology {M : A} (φ ψ : M ⟶ M) (hφψ : φ ≫ ψ = 0) (hψφ : ψ ≫ φ = 0) :
-    of (ShortComplex.mk φ ψ hφψ).homology = of (ShortComplex.mk ψ φ hψφ).homology :=
+    of (CategoryTheory.ShortComplex.mk φ ψ hφψ).homology = of (CategoryTheory.ShortComplex.mk ψ φ hψφ).homology :=
   sub_eq_zero.1 ((of_homology_sub_of_homology φ ψ hφψ hψφ).trans (sub_self _))
 
 end CategoryTheory.GrothendieckGroup
+end Stacks

@@ -224,7 +224,7 @@ theorem freeUnderlyingPresheafLocallySurjective
   have : IsIso m := β.isIso_hom
   have : IsIso mval := by rw [hmval]; infer_instance
   have : Presheaf.IsLocallyInjective JV mval := inferInstance
-  have : Presheaf.IsLocallySurjective JV (toSheafify JV (Limits.colimit Dpre)) :=
+  have : CategoryTheory.Presheaf.IsLocallySurjective JV (toSheafify JV (Limits.colimit Dpre)) :=
     Presheaf.isLocallySurjective_toSheafify' (J := JV) (P := Limits.colimit Dpre)
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_of_isLocallyInjective_fac JV _ hfac
 
@@ -435,9 +435,9 @@ theorem localLinComb_of_combSurj {F : SheafOfModules.{u} R}
         Limits.Sigma.desc (fun j : gs.I => (PresheafOfModules.toPresheaf (R.over V).obj).map
           ((SheafOfModules.forget (R.over V)).map (SheafOfModules.ιFree (R := R.over V) j))) with hη
   set comb := η ≫ ((SheafOfModules.toSheaf (R.over V)).map ψ).hom with hcomb
-  have hηsurj : Presheaf.IsLocallySurjective JV η := freeUnderlyingPresheafLocallySurjective V gs.I
+  have hηsurj : CategoryTheory.Presheaf.IsLocallySurjective JV η := freeUnderlyingPresheafLocallySurjective V gs.I
   have hψsurj :
-      Presheaf.IsLocallySurjective JV ((SheafOfModules.toSheaf (R.over V)).map ψ).hom := by
+      CategoryTheory.Presheaf.IsLocallySurjective JV ((SheafOfModules.toSheaf (R.over V)).map ψ).hom := by
     let RV := R.over V
     have hepi : Epi ψ := by rw [hψ]; exact gs.epi
     have hpres : Limits.PreservesColimit (Limits.span ψ ψ) (SheafOfModules.toSheaf RV) :=
@@ -447,7 +447,7 @@ theorem localLinComb_of_combSurj {F : SheafOfModules.{u} R}
     simp only [CategoryTheory.Functor.map_id] at hpush2
     exact (Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat.{u}
       ((SheafOfModules.toSheaf RV).map ψ)).mpr ((epi_iff_isPushout _).mpr hpush2)
-  have hcombsurj : Presheaf.IsLocallySurjective JV comb := by
+  have hcombsurj : CategoryTheory.Presheaf.IsLocallySurjective JV comb := by
     rw [hcomb]
     exact Presheaf.isLocallySurjective_comp JV η ((SheafOfModules.toSheaf (R.over V)).map ψ).hom
   let Uo : Over V := Over.mk (homOfLE hUV)

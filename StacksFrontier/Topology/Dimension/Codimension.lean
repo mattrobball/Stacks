@@ -53,6 +53,7 @@ starting with `Y`.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 /-- **Stacks 02I3**.
@@ -81,3 +82,4 @@ theorem codimension_iff_exists_chain {X : Type*} [TopologicalSpace X]
   ⟨Order.exists_series_of_le_coheight Y, fun ⟨_, hhead, hlen⟩ ↦
     hlen ▸ Order.length_le_coheight (hhead ▸ le_refl _)⟩
 
+end Stacks

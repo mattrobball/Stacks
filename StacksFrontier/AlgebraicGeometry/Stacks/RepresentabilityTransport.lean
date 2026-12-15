@@ -76,24 +76,26 @@ identity horizontal morphism already cancelled — `BasedFunctor.comp f' (BasedF
 * [Stacks Project, Tag 0457](https://stacks.math.columbia.edu/tag/0457)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v₁ v₂ v₃ w₁ w₂ w₃
 
 section Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A category fibred in groupoids equivalent over the big fppf site of `S` to one that is
 represented by an algebraic space over `S` is itself represented by an algebraic space over `S`:
 compose the given equivalence with the representing one. -/
 theorem isRepresentableByAlgebraicSpace_of_equivalenceOver
-    {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒳' : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳'.val.p 𝒳.val.p)
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsRepresentableByAlgebraicSpace B S hS 𝒳' := by
@@ -105,8 +107,8 @@ site of `S`. The two directions are
 `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpace_of_equivalenceOver` applied to the
 given equivalence and to its inverse. -/
 theorem isRepresentableByAlgebraicSpace_iff_of_equivalenceOver
-    {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒳' : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳'.val.p 𝒳.val.p) :
     IsRepresentableByAlgebraicSpace B S hS 𝒳 ↔ IsRepresentableByAlgebraicSpace B S hS 𝒳' :=
   ⟨isRepresentableByAlgebraicSpace_of_equivalenceOver e,
@@ -116,7 +118,7 @@ end Space
 
 section Pointwise
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : BasedCategory.{v₁, w₁} (BigFppfOver B S hS)}
   {𝒳' : BasedCategory.{v₂, w₂} (BigFppfOver B S hS)}
   {𝒴 : BasedCategory.{v₃, w₃} (BigFppfOver B S hS)}
@@ -135,8 +137,8 @@ theorem isRepresentableByAlgebraicSpaces_of_forall_equivalenceOver_fst
     (e : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj), y ⋙ 𝒴.p = Over.map U.hom →
       StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.p 𝒴.p y f'.toFunctor)
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.p 𝒴.p y f'.toFunctor)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor))
     (h : IsRepresentableByAlgebraicSpaces B S hS f) :
     IsRepresentableByAlgebraicSpaces B S hS f' := by
   dsimp only [IsRepresentableByAlgebraicSpaces] at h ⊢
@@ -155,8 +157,8 @@ theorem isRepresentableByAlgebraicSpaces_of_forall_nonempty_equivalenceOver_fst
     (e : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj), y ⋙ 𝒴.p = Over.map U.hom →
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.p 𝒴.p y f'.toFunctor)
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)))
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.p 𝒴.p y f'.toFunctor)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)))
     (h : IsRepresentableByAlgebraicSpaces B S hS f) :
     IsRepresentableByAlgebraicSpaces B S hS f' := by
   exact isRepresentableByAlgebraicSpaces_of_forall_equivalenceOver_fst
@@ -170,8 +172,8 @@ theorem isRepresentableByAlgebraicSpaces_iff_of_forall_equivalenceOver_fst
     (e : ∀ (U : BigFppfOver B S hS)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.obj), y ⋙ 𝒴.p = Over.map U.hom →
       StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.p 𝒴.p y f'.toFunctor)
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)) :
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳'.p 𝒴.p y f'.toFunctor)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.p 𝒴.p y f.toFunctor)) :
     IsRepresentableByAlgebraicSpaces B S hS f ↔ IsRepresentableByAlgebraicSpaces B S hS f' :=
   ⟨isRepresentableByAlgebraicSpaces_of_forall_equivalenceOver_fst e,
     isRepresentableByAlgebraicSpaces_of_forall_equivalenceOver_fst
@@ -181,16 +183,16 @@ end Pointwise
 
 section OneSided
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Transport of Stacks 02ZW in the source.** An equivalence `a` of the sources over the big
 fppf site of `S`, identifying `f'` with `a ⋙ f`, carries representability by algebraic spaces
 from `f` to `f'` and back. This is Stacks 0457 with the horizontal morphism of targets taken to
 be the identity. -/
 theorem isRepresentableByAlgebraicSpaces_iff_of_equivalence_source
-    {𝒳' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+    {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val) (f' : 𝒳'.val ⥤ᵇ 𝒴.val) (a : 𝒳'.val ⥤ᵇ 𝒳.val)
     (α : BasedFunctor.comp a f ≅ f')
     [Functor.IsEquivalence a.toFunctor] :
@@ -206,9 +208,9 @@ from `f` to `f'` and back. This is Stacks 0457 with the horizontal morphism of s
 be the identity; unlike the source case it genuinely needs 0457, because changing the target
 changes the family of scheme-valued points the predicate quantifies over. -/
 theorem isRepresentableByAlgebraicSpaces_iff_of_equivalence_target
-    {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒴' : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val) (f' : 𝒳.val ⥤ᵇ 𝒴'.val) (b : 𝒴'.val ⥤ᵇ 𝒴.val)
     (α : f ≅ BasedFunctor.comp f' b)
     [Functor.IsEquivalence b.toFunctor] :
@@ -223,9 +225,9 @@ equivalence of sources supplied as a `StacksRepresentableCFG.EquivalenceOver`, w
 1-morphism is the 1-morphism of the square and whose underlying functor is an equivalence by
 `StacksRepresentableCFG.EquivalenceOver.isEquivalence_hom_functor`. -/
 theorem isRepresentableByAlgebraicSpaces_iff_of_equivalenceOver_source
-    {𝒳' : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒳 : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+    {𝒳' : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val) (f' : 𝒳'.val ⥤ᵇ 𝒴.val)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳'.val.p 𝒳.val.p)
     (α : BasedFunctor.comp ⟨e.hom.functor, e.hom.w⟩ f ≅ f') :
@@ -236,9 +238,9 @@ theorem isRepresentableByAlgebraicSpaces_iff_of_equivalenceOver_source
 /-- `AlgebraicGeometry.Stack.isRepresentableByAlgebraicSpaces_iff_of_equivalence_target` with the
 equivalence of targets supplied as a `StacksRepresentableCFG.EquivalenceOver`. -/
 theorem isRepresentableByAlgebraicSpaces_iff_of_equivalenceOver_target
-    {𝒳 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
-    {𝒴' : CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
+    {𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, w₂} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₃, u + 1, w₃} (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val) (f' : 𝒳.val ⥤ᵇ 𝒴'.val)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒴'.val.p 𝒴.val.p)
     (α : f ≅ BasedFunctor.comp f' ⟨e.hom.functor, e.hom.w⟩) :
@@ -251,3 +253,4 @@ end OneSided
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

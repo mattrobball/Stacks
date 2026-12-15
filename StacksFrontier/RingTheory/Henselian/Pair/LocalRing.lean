@@ -29,6 +29,7 @@ Hensel's lemma for étale algebras, `HenselianLocalRing.existsUnique_algHom_resi
 * [Stacks Project, Tag 09XI](https://stacks.math.columbia.edu/tag/09XI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -48,3 +49,4 @@ theorem henselianPair_maximalIdeal (A : Type u) [CommRing A] [HenselianLocalRing
   exact ⟨τ, AlgHom.ext hτ⟩
 
 end
+end Stacks

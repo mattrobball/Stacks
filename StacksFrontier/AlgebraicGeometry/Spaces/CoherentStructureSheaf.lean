@@ -82,9 +82,10 @@ which modules are taken forgets that — but not syntactically so;
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u v w
@@ -92,6 +93,7 @@ universe u v w
 /-! ### The relations presheaf of the structure sheaf of a ringed site, sectionwise -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{w})
   {U : C} {n : ℕ} (s : Fin n → (SheafOfModules.unit R).val.obj (op U))
@@ -130,6 +132,7 @@ theorem mem_relations_unit_iff {V : Over U} (y : Fin n → R.obj.obj (op V.left)
 end SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Restriction along a composite in a presheaf of rings is the composite of the two
 restrictions. -/
@@ -256,14 +259,14 @@ theorem isFiniteType_relations_unit (X : RingedSite.{u, v, w}) (Good : X.C → P
     (U : X.C) (n : ℕ) (s : Fin n → (SheafOfModules.unit (ringSheaf X.O)).val.obj (op U)) :
     PresheafOfModules.IsFiniteType (X.J.over U)
       (PresheafOfModules.relations (SheafOfModules.unit (ringSheaf X.O)).val s) :=
-  ⟨{V : Over U // Good V.left}, Subtype.val, X.J.coversTop_over_subtype Good U hcov,
+  ⟨{V : Over U // Good V.left}, Subtype.val, (CategoryTheory.GrothendieckTopology.coversTop_over_subtype X.J Good U hcov),
     fun Vs => exists_generators_relations_unit X Good hcov hnoeth hflat s Vs.val Vs.property⟩
 
 end RingedSite
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-! ### Noetherian affine charts cover -/
@@ -271,19 +274,19 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- Local Noetherianity of the scheme underlying an étale chart passes to any chart over it: a
 morphism of étale charts is étale on schemes, hence locally of finite type. -/
 theorem isLocallyNoetherian_of_chart_hom {A W : SmallEtale B S hS F} (f : A ⟶ W)
-    (hW : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
+    (hW : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj W))) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS F).obj A)) := by
   have he := etale_toScheme_toOver_map B S hS F f
   have := hW
-  exact LocallyOfFiniteType.isLocallyNoetherian
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
     ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map f))
 
 /-- A one-element family of étale charts whose morphism is surjective on points generates a
 covering sieve of the small étale site. -/
 theorem sieve_generate_singleton_chart_mem_topology {P W : SmallEtale B S hS F} (c : P ⟶ W)
-    (hcs : Surjective ((BigFppfOver.toScheme B S hS).map
+    (hcs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS F).map c))) :
     Sieve.generate (Presieve.singleton c) ∈ SmallEtale.topology B S hS F W := by
   have hpre : Presieve.singleton c ∈ SmallEtale.precoverage B S hS F W := by
@@ -300,14 +303,14 @@ which is locally Noetherian because it is étale over that atlas; a chart over t
 is then covered by affine charts, by cover density of the affine étale charts, and each of those
 is locally Noetherian for the same reason. -/
 theorem exists_covering_through_noetherianAffine (hF : IsAlgebraicSpace B S hS F)
-    (hLN : HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hLN : HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (W : SmallEtale B S hS F) :
     ∃ Sv : Sieve W, Sv ∈ SmallEtale.topology B S hS F W ∧
       ∀ ⦃Y : SmallEtale B S hS F⦄ (h : Y ⟶ W), Sv h →
         ∃ (A : SmallEtale B S hS F) (l : Y ⟶ A) (m : A ⟶ W),
-          (IsAffine ((BigFppfOver.toScheme B S hS).obj
+          (AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
               ((SmallEtale.toOver B S hS F).obj A)) ∧
-            IsNoetherianRing (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
+            IsNoetherianRing (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
               ((SmallEtale.toOver B S hS F).obj A))))) ∧ h = l ≫ m := by
   obtain ⟨U₀, a, haₛ, haₑ, hN⟩ := hLN
   let T := BigFppfOver.toScheme B S hS
@@ -317,8 +320,8 @@ theorem exists_covering_through_noetherianAffine (hF : IsAlgebraicSpace B S hS F
     (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2.isCoverDense'
   let Sv : Sieve W :=
     { arrows := fun Y h => ∃ (A : SmallEtale B S hS F) (l : Y ⟶ A) (m : A ⟶ W),
-        (IsAffine (T.obj (L.obj A)) ∧
-          IsNoetherianRing (Scheme.Γ.obj (op (T.obj (L.obj A))))) ∧ h = l ≫ m
+        (AlgebraicGeometry.IsAffine (T.obj (L.obj A)) ∧
+          IsNoetherianRing (AlgebraicGeometry.Scheme.Γ.obj (op (T.obj (L.obj A))))) ∧ h = l ≫ m
       downward_closed := by
         rintro Y Z h ⟨A, l, m, hA, rfl⟩ g
         exact ⟨A, g ≫ l, m, hA, by simp⟩ }
@@ -331,31 +334,31 @@ theorem exists_covering_through_noetherianAffine (hF : IsAlgebraicSpace B S hS F
   let r : hrep.pullback a ⟶ W.obj.left := yoneda.preimage p
   have hpb : IsPullback (yoneda.map q) (yoneda.map r) a W.obj.hom :=
     yoneda.map_preimage p ▸ hpull.flip
-  have hrSurjective : Surjective (T.map r) := haₛ.property W.obj.hom (yoneda.map q) r hpb
-  have hrEtale : Etale (T.map r) := haₑ.property _ _ r hpb
-  have hqEtale : Etale (T.map q) := W.property.property a p q hpull
-  have hPN : IsLocallyNoetherian (T.obj (hrep.pullback a)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (T.map q)
+  have hrSurjective : AlgebraicGeometry.Surjective (T.map r) := haₛ.property W.obj.hom (yoneda.map q) r hpb
+  have hrEtale : AlgebraicGeometry.Etale (T.map r) := haₑ.property _ _ r hpb
+  have hqEtale : AlgebraicGeometry.Etale (T.map q) := W.property.property a p q hpull
+  have hPN : AlgebraicGeometry.IsLocallyNoetherian (T.obj (hrep.pullback a)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (T.map q)
   let Pc : SmallEtale B S hS F :=
     ⟨CostructuredArrow.mk (yoneda.map r ≫ W.obj.hom),
       etale_comp_of_scheme B S hS r W.obj.hom hrEtale W.property⟩
   let c : Pc ⟶ W := ObjectProperty.homMk (CostructuredArrow.homMk r rfl)
-  have hPcN : IsLocallyNoetherian (T.obj (L.obj Pc)) := hPN
-  have hcs : Surjective (T.map (L.map c)) := hrSurjective
+  have hPcN : AlgebraicGeometry.IsLocallyNoetherian (T.obj (L.obj Pc)) := hPN
+  have hcs : AlgebraicGeometry.Surjective (T.map (L.map c)) := hrSurjective
   refine (SmallEtale.topology B S hS F).transitive
     (sieve_generate_singleton_chart_mem_topology B S hS F c hcs) Sv ?_
   rintro Z f ⟨Y', g₁, g₂, hg₂, rfl⟩
   obtain ⟨⟩ := hg₂
-  have hZN : IsLocallyNoetherian (T.obj (L.obj Z)) :=
+  have hZN : AlgebraicGeometry.IsLocallyNoetherian (T.obj (L.obj Z)) :=
     isLocallyNoetherian_of_chart_hom B S hS F g₁ hPcN
   refine (SmallEtale.topology B S hS F).superset_covering ?_
     (G.is_cover_of_isCoverDense (SmallEtale.topology B S hS F) Z)
   rintro Y k ⟨⟨A₀, lift, map, fac⟩⟩
-  have hAaff : IsAffine (T.obj (L.obj (G.obj A₀))) := AffineEtale.isAffine_toScheme B S hS F A₀
-  have hAN : IsLocallyNoetherian (T.obj (L.obj (G.obj A₀))) :=
+  have hAaff : AlgebraicGeometry.IsAffine (T.obj (L.obj (G.obj A₀))) := AffineEtale.isAffine_toScheme B S hS F A₀
+  have hAN : AlgebraicGeometry.IsLocallyNoetherian (T.obj (L.obj (G.obj A₀))) :=
     isLocallyNoetherian_of_chart_hom B S hS F map hZN
   refine ⟨G.obj A₀, lift, map ≫ (g₁ ≫ c), ⟨hAaff, ?_⟩, ?_⟩
-  · exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top (T.obj (L.obj (G.obj A₀)))⟩
+  · exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top (T.obj (L.obj (G.obj A₀)))⟩
   · simp [← fac]
 
 /-! ### Coherence of the structure sheaf -/
@@ -367,16 +370,16 @@ affine charts is a flat ring homomorphism: the morphism of schemes is étale, he
 flatness of a morphism of affine schemes is flatness of the induced homomorphism of rings of
 global sections. -/
 theorem flat_ringSheaf_map {V W : (smallEtaleRingedSite B S hS F hF).C} (h : W ⟶ V)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W))) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj V)))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj W))) :
     RingHom.Flat
       ((ringSheaf (smallEtaleRingedSite B S hS F hF).O).obj.map h.op).hom := by
   have he := etale_toScheme_toOver_map B S hS F h
   have := hV
   have := hW
-  have hfl : Flat ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map h)) :=
+  have hfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map h)) :=
     inferInstance
-  exact (HasRingHomProperty.iff_of_isAffine (P := @Flat)
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)
     (f := (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map h))).1 hfl
 
 /-- **Stacks 07UB, the structure sheaf.**  The structure sheaf of a locally Noetherian
@@ -389,14 +392,14 @@ by Noetherian affine charts of
 `AlgebraicGeometry.Space.exists_covering_through_noetherianAffine`. -/
 @[stacks 07UB "structure sheaf"]
 theorem isCoherent_structureSheaf
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))] :
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))] :
     IsCoherent B S hS F hF
       (SheafOfModules.unit (ringSheaf (smallEtaleRingedSite B S hS F hF).O)) :=
   isCoherent_structureSheaf_of_relations B S hS F hF
     (RingedSite.isFiniteType_relations_unit (smallEtaleRingedSite B S hS F hF)
-      (fun A => IsAffine ((BigFppfOver.toScheme B S hS).obj
+      (fun A => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj A)) ∧
-        IsNoetherianRing (Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
+        IsNoetherianRing (AlgebraicGeometry.Scheme.Γ.obj (op ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS F).obj A)))))
       (exists_covering_through_noetherianAffine B S hS F hF Fact.out)
       (fun _ hA => hA.2) (fun h hA hA' => flat_ringSheaf_map B S hS F hF h hA.1 hA'.1))
@@ -406,3 +409,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

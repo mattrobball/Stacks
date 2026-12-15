@@ -84,19 +84,21 @@ affineness of the scheme of the neighborhood, and étaleness from the field
 * [Stacks Project, Tag 0BHB](https://stacks.math.columbia.edu/tag/0BHB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 namespace ClosedPointNeighborhoods
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {n : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {n : ℕ}
   (D : ClosedPointNeighborhoods B S hS n)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -175,12 +177,12 @@ subfunctor; the point set of the second is the image of the relative diagonal an
 first is its complement. The morphism `Uᵢ ⟶ X` is étale and, the scheme of the neighborhood
 being affine, separated. -/
 theorem exists_diagonalComplement_toSpaceHom (i : Fin n) :
-    ∃ C E : Subfunctor (pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
+    ∃ C E : Subfunctor (Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom),
       IsOpenSubspace B S hS C ∧ IsClosedSubspace B S hS C ∧
       IsOpenSubspace B S hS E ∧ IsClosedSubspace B S hS E ∧
       (C ⊔ E).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
       C ⊓ E = (⊥ : Subfunctor
-        (pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom)).sheafify
+        (Limits.pullback (D.toSpaceHom i).hom (D.toSpaceHom i).hom)).sheafify
           (BigFppfOver.topology B S hS) ∧
       Set.range (pointsMap B S hS E.toFunctor E.ι) =
         Set.range (pointsMap B S hS (D.neighborhoodSpace i).obj
@@ -197,3 +199,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

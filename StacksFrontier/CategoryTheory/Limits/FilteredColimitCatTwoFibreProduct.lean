@@ -59,11 +59,13 @@ and `asSmall_up_map_down` supply that.
 * [Stacks Project, Tag 02X9](https://stacks.math.columbia.edu/tag/02X9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe t v w
 
@@ -101,7 +103,7 @@ the 2-fibre product (Stacks 02XA) applied to the naturality squares of `α` and 
 def twoFibreProductMap {j k : J} (s : j ⟶ k) :
     CategoricalPullback (α.app j).toFunctor (γ.app j).toFunctor ⥤
       CategoricalPullback (α.app k).toFunctor (γ.app k).toFunctor :=
-  CategoricalPullback.map (α.app j).toFunctor (γ.app j).toFunctor
+  Limits.CategoricalPullback.map (α.app j).toFunctor (γ.app j).toFunctor
     (X.map s).toFunctor (Z.map s).toFunctor (Y.map s).toFunctor
     (α.app k).toFunctor (γ.app k).toFunctor
     (eqToIso (naturality_toFunctor γ s))
@@ -189,26 +191,26 @@ lemma categoricalPullback_map_comp_map {𝒜₁ ℬ₁ 𝒞₁ 𝒜₂ ℬ₂ �
     (a : K ⋙ G ≅ Iv ⋙ M) (b : H ⋙ M ≅ L ⋙ F)
     (L' : 𝒜₂ ⥤ 𝒜₃) (K' : ℬ₂ ⥤ ℬ₃) (M' : 𝒞₂ ⥤ 𝒞₃) (F' : 𝒜₃ ⥤ 𝒞₃) (G' : ℬ₃ ⥤ 𝒞₃)
     (a' : K' ⋙ G' ≅ G ⋙ M') (b' : F ⋙ M' ≅ L' ⋙ F') :
-    CategoricalPullback.map H Iv L K M F G a b ⋙
-        CategoricalPullback.map F G L' K' M' F' G' a' b' =
-      CategoricalPullback.map H Iv (L ⋙ L') (K ⋙ K') (M ⋙ M') F' G'
+    Limits.CategoricalPullback.map H Iv L K M F G a b ⋙
+        Limits.CategoricalPullback.map F G L' K' M' F' G' a' b' =
+      Limits.CategoricalPullback.map H Iv (L ⋙ L') (K ⋙ K') (M ⋙ M') F' G'
         (Functor.isoWhiskerLeft K a' ≪≫ Functor.isoWhiskerRight a M')
         (Functor.isoWhiskerRight b M' ≪≫ Functor.isoWhiskerLeft L b') := by
   refine CategoryTheory.Functor.ext
     (fun P => categoricalPullback_obj_ext rfl rfl ?_) (fun P Q f => ?_)
-  · simp only [Functor.comp_obj, CategoricalPullback.map_obj_fst, CategoricalPullback.map_obj_snd,
-      CategoricalPullback.map_obj_iso_hom, Functor.map_comp, Category.assoc, Iso.trans_inv,
+  · simp only [Functor.comp_obj, Limits.CategoricalPullback.map_obj_fst, Limits.CategoricalPullback.map_obj_snd,
+      Limits.CategoricalPullback.map_obj_iso_hom, Functor.map_comp, Category.assoc, Iso.trans_inv,
       Functor.isoWhiskerLeft_inv, Functor.isoWhiskerRight_inv, NatTrans.comp_app,
       Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.comp_map, eqToHom_naturality,
       eqToHom_refl, Category.id_comp]
     exact (Category.id_comp _).symm
   · refine CategoricalPullback.Hom.ext ?_ ?_
-    · simp only [Functor.comp_obj, CategoricalPullback.map_obj_fst, Functor.comp_map,
-        CategoricalPullback.map_map_fst, CategoricalPullback.comp_fst,
+    · simp only [Functor.comp_obj, Limits.CategoricalPullback.map_obj_fst, Functor.comp_map,
+        Limits.CategoricalPullback.map_map_fst, CategoricalPullback.comp_fst,
         categoricalPullback_eqToHom_fst, eqToHom_naturality, eqToHom_refl, Category.id_comp]
       exact (Category.id_comp _).symm
-    · simp only [Functor.comp_obj, CategoricalPullback.map_obj_snd, Functor.comp_map,
-        CategoricalPullback.map_map_snd, CategoricalPullback.comp_snd,
+    · simp only [Functor.comp_obj, Limits.CategoricalPullback.map_obj_snd, Functor.comp_map,
+        Limits.CategoricalPullback.map_map_snd, CategoricalPullback.comp_snd,
         categoricalPullback_eqToHom_snd, eqToHom_naturality, eqToHom_refl, Category.id_comp]
       exact (Category.id_comp _).symm
 
@@ -243,14 +245,14 @@ lemma categoricalPullback_map_comp_asSmallMap {X₁ Z₁ Y₁ X₂ Z₂ Y₂ : T
     (H₁ : X₁ ⥤ Y₁) (I₁ : Z₁ ⥤ Y₁) (H₂ : X₂ ⥤ Y₂) (I₂ : Z₂ ⥤ Y₂)
     (RX : X₁ ⥤ X₂) (RZ : Z₁ ⥤ Z₂) (RY : Y₁ ⥤ Y₂)
     (hq : RZ ⋙ I₂ = I₁ ⋙ RY) (hp : RX ⋙ H₂ = H₁ ⋙ RY) :
-    CategoricalPullback.map H₁ I₁ RX RZ RY H₂ I₂ (eqToIso hq) (eqToIso hp.symm) ⋙
-        CategoricalPullback.map H₂ I₂ AsSmall.up.{t} AsSmall.up.{t} AsSmall.up.{t}
+    Limits.CategoricalPullback.map H₁ I₁ RX RZ RY H₂ I₂ (eqToIso hq) (eqToIso hp.symm) ⋙
+        Limits.CategoricalPullback.map H₂ I₂ AsSmall.up.{t} AsSmall.up.{t} AsSmall.up.{t}
           (AsSmall.down ⋙ H₂ ⋙ AsSmall.up) (AsSmall.down ⋙ I₂ ⋙ AsSmall.up)
           (eqToIso rfl) (eqToIso rfl) =
-      CategoricalPullback.map H₁ I₁ AsSmall.up.{t} AsSmall.up.{t} AsSmall.up.{t}
+      Limits.CategoricalPullback.map H₁ I₁ AsSmall.up.{t} AsSmall.up.{t} AsSmall.up.{t}
           (AsSmall.down ⋙ H₁ ⋙ AsSmall.up) (AsSmall.down ⋙ I₁ ⋙ AsSmall.up)
           (eqToIso rfl) (eqToIso rfl) ⋙
-        CategoricalPullback.map (AsSmall.down ⋙ H₁ ⋙ AsSmall.up)
+        Limits.CategoricalPullback.map (AsSmall.down ⋙ H₁ ⋙ AsSmall.up)
           (AsSmall.down ⋙ I₁ ⋙ AsSmall.up)
           (AsSmall.down ⋙ RX ⋙ AsSmall.up) (AsSmall.down ⋙ RZ ⋙ AsSmall.up)
           (AsSmall.down ⋙ RY ⋙ AsSmall.up)
@@ -263,7 +265,7 @@ lemma categoricalPullback_map_comp_asSmallMap {X₁ Z₁ Y₁ X₂ Z₂ Y₂ : T
     simp [eqToHom_map]
   · refine CategoricalPullback.Hom.ext ?_ ?_ <;>
     · simp only [Functor.comp_map, CategoricalPullback.comp_fst, CategoricalPullback.comp_snd,
-        CategoricalPullback.map_map_fst, CategoricalPullback.map_map_snd,
+        Limits.CategoricalPullback.map_map_fst, Limits.CategoricalPullback.map_map_snd,
         categoricalPullback_eqToHom_fst, categoricalPullback_eqToHom_snd]
       exact eq_eqToHom_conj _ _ _ _ HEq.rfl
 
@@ -284,7 +286,7 @@ cospan are lifted by `CategoryTheory.AsSmall.up`, which is an equivalence, so St
 applies. -/
 instance isEquivalence_categoricalPullback_asSmallMap {X₁ Z₁ Y₁ : Type*}
     [Category X₁] [Category Z₁] [Category Y₁] (H : X₁ ⥤ Y₁) (I : Z₁ ⥤ Y₁) :
-    (CategoricalPullback.map H I AsSmall.up.{t} AsSmall.up.{t} AsSmall.up.{t}
+    (Limits.CategoricalPullback.map H I AsSmall.up.{t} AsSmall.up.{t} AsSmall.up.{t}
       (AsSmall.down ⋙ H ⋙ AsSmall.up) (AsSmall.down ⋙ I ⋙ AsSmall.up)
       (eqToIso rfl) (eqToIso rfl)).IsEquivalence :=
   induced_isEquivalence_of_isEquivalence (H := H) (I := I)
@@ -325,7 +327,7 @@ lemma twoFibreProductMap_comp {j k l : J} (s : j ⟶ k) (s' : k ⟶ l) :
     change _ = eqToHom _ ≫ ((twoFibreProductMap α γ s').obj
       ((twoFibreProductMap α γ s).obj P)).iso.hom ≫ eqToHom _
     rw [twoFibreProductMap_obj_iso_hom', twoFibreProductMap_obj_iso_hom']
-    simp only [Functor.comp_obj, Hom.comp_toFunctor, Functor.comp_map, Category.assoc,
+    simp only [Functor.comp_obj, CategoryTheory.Cat.Hom.comp_toFunctor, Functor.comp_map, Category.assoc,
       eqToHom_trans, eqToHom_trans_assoc, twoFibreProductMap_obj_fst, twoFibreProductMap_obj_snd,
       Functor.map_comp, CategoryTheory.eqToHom_map]
     exact (eqToHom_chain₃ ..).symm
@@ -364,3 +366,4 @@ end Diagram
 end CategoryTheory.Cat
 
 end
+end Stacks

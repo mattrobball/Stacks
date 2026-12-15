@@ -309,7 +309,7 @@ applies to that subfamily directly. -/
 @[stacks 0G1W "the middle exactness: a finite subfamily of a covering of a quasi-compact
   object already has exact Čech sequence"]
 theorem exists_finite_restrictIndex_cechShortComplex_exact
-    (hU : J.IsQuasiCompactObject U) (𝒰 : PreZeroHypercover.{max u₁ v₁} U)
+    (hU : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U)) (𝒰 : PreZeroHypercover.{max u₁ v₁} U)
     (h𝒰 : 𝒰.sieve₀ ∈ J U) [hpb𝒰 : ∀ i j, HasPullback (𝒰.f i) (𝒰.f j)] :
     ∃ T : Set 𝒰.I₀, T.Finite ∧
       (cechShortComplex.{u₁, v₁, w, t} R (𝒰.restrictIndex (Subtype.val : T → 𝒰.I₀))

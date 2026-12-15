@@ -40,19 +40,21 @@ All in the namespace `AlgebraicGeometry.CohenMacaulayCurveSituation`:
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
 open Stacks.SheafOfModules.Invertible (tensorPowerModule globalSectionsMulNegOne)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -89,7 +91,7 @@ public theorem dualityVanishing_dualizingSheafOverField :
   intro M _ hM
   have hq : (tensorPowerModule M (-1)).IsQuasicoherent :=
     Stacks.SheafOfModules.Scheme.isQuasicoherent_of_isInvertible S.X (tensorPowerModule M (-1))
-  have h1 : Subsingleton (Abelian.zExt (tensorPowerModule M (-1))
+  have h1 : Subsingleton (CategoryTheory.Abelian.zExt (tensorPowerModule M (-1))
       (Stacks.Duality.dualizingSheafOverField S.f) 1) :=
     Stacks.Duality.subsingleton_zExt_one_dualizingSheafOverField_of_subsingleton S.f
       (le_of_eq S.dimension_one) _ hq hM
@@ -123,3 +125,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

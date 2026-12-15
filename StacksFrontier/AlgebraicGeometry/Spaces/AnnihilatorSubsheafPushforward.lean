@@ -171,7 +171,7 @@ noncomputable def inverseImageIdeal (I : (_root_.SheafOfModules.unit R).Submodul
 theorem ringPullback_mem_inverseImageIdeal (I : (_root_.SheafOfModules.unit R).Submodule)
     {U : Cᵒᵖ} {a : R.obj.obj U} (ha : a ∈ I.obj U) :
     ringPullback φ a ∈ (inverseImageIdeal φ I).obj (Gl.op.obj U) :=
-  (_root_.SheafOfModules.Submodule.mem_sInf_obj
+  (SheafOfModules.Submodule.mem_sInf_obj
     (M := _root_.SheafOfModules.unit R') _ (Gl.op.obj U) (ringPullback φ a)).2
     fun _ hN => hN U a ha
 
@@ -352,27 +352,27 @@ namespace AlgebraicGeometry.Space
 
 open Stacks
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- Base change on the spaces-étale sites of a morphism of algebraic spaces is pairwise
 cofiltered: two étale algebraic spaces over `Y` have a fibre product over `Y`, and base change
 preserves it and the terminal object. -/
-theorem pairwiseCofiltered_spacesBaseChange (f : X ⟶ Y) :
-    Sites.PairwiseCofiltered (spacesBaseChange B S hS f).functor :=
-  Sites.pairwiseCofiltered_of_isTerminal _ (SpacesEtale.isTerminal_idObj B S hS Y)
-    (isTerminal_spacesBaseChange_idObj B S hS f)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pairwiseCofiltered_spacesBaseChange (f : X ⟶ Y) :
+    Sites.PairwiseCofiltered (AlgebraicGeometry.Space.spacesBaseChange B S hS f).functor :=
+  Sites.pairwiseCofiltered_of_isTerminal _ (AlgebraicGeometry.Space.SpacesEtale.isTerminal_idObj B S hS Y)
+    (AlgebraicGeometry.Space.isTerminal_spacesBaseChange_idObj B S hS f)
 
 /-- The structure map `f^♯ : 𝒪_Y ⟶ f_*𝒪_X` of [Stacks, Tag 03G8] on the spaces-étale sites, as
 a map of sheaves of (not necessarily commutative) rings — the form in which sheaves of modules
 consume it. -/
-noncomputable def spacesEtaleSharpRing (f : X ⟶ Y) :
-    (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O) ⟶
-      ((spacesBaseChange B S hS f).functor.sheafPushforwardContinuous RingCat.{u + 1}
-        (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X)).obj
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O)) :=
-  (sheafCompose (SpacesEtale.topology B S hS Y) (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})).map
-    (spacesEtaleRingedSiteHom B S hS f).fsharp
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.spacesEtaleSharpRing (f : X ⟶ Y) :
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O) ⟶
+      ((AlgebraicGeometry.Space.spacesBaseChange B S hS f).functor.sheafPushforwardContinuous RingCat.{u + 1}
+        (AlgebraicGeometry.Space.SpacesEtale.topology B S hS Y) (AlgebraicGeometry.Space.SpacesEtale.topology B S hS X)).obj
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS X).O)) :=
+  (sheafCompose (AlgebraicGeometry.Space.SpacesEtale.topology B S hS Y) (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})).map
+    (AlgebraicGeometry.Space.spacesEtaleRingedSiteHom B S hS f).fsharp
 
 /-- **[Stacks, Tag 0858].**  Let `f : X ⟶ Y` be a morphism of algebraic spaces, `I ⊆ 𝒪_Y` a
 sheaf of ideals and `M` an `𝒪_X`-module on the spaces-étale site.  The direct image along `f`
@@ -383,22 +383,22 @@ The source assumes `f` quasi-compact and quasi-separated, `I` quasi-coherent of 
 `M` quasi-coherent; all three are discharged as unnecessary, being needed in the source only so
 that the subsheaf of [Stacks, Tag 0857] is available for `I` and `f_*M`. -/
 @[stacks 0858]
-theorem pushforwardSubmodule_annihilatorSubmodule (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardSubmodule_annihilatorSubmodule (f : X ⟶ Y)
     (I : (SheafOfModules.unit
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS Y).O))).Submodule)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y).O))).Submodule)
     (M : SheafOfModules.{u + 1}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O))) :
-    Stacks.SheafOfModules.pushforwardSubmodule (spacesEtaleSharpRing B S hS f) M
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS X).O))) :
+    Stacks.SheafOfModules.pushforwardSubmodule (AlgebraicGeometry.Space.spacesEtaleSharpRing B S hS f) M
         (CoverPreserving.of_isContinuous _ _ _)
         (Stacks.SheafOfModules.annihilatorSubmodule M
-          (RingedSite.mul_comm_ringSheaf (spacesEtaleRingedSite B S hS X))
-          (Stacks.SheafOfModules.inverseImageIdeal (spacesEtaleSharpRing B S hS f) I)) =
+          (AlgebraicGeometry.RingedSite.mul_comm_ringSheaf (AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS X))
+          (Stacks.SheafOfModules.inverseImageIdeal (AlgebraicGeometry.Space.spacesEtaleSharpRing B S hS f) I)) =
       Stacks.SheafOfModules.annihilatorSubmodule
         ((_root_.SheafOfModules.pushforward.{u + 1}
-          (spacesEtaleSharpRing B S hS f)).obj M)
-        (RingedSite.mul_comm_ringSheaf (spacesEtaleRingedSite B S hS Y)) I :=
+          (AlgebraicGeometry.Space.spacesEtaleSharpRing B S hS f)).obj M)
+        (AlgebraicGeometry.RingedSite.mul_comm_ringSheaf (AlgebraicGeometry.Space.spacesEtaleRingedSite B S hS Y)) I :=
   Stacks.SheafOfModules.pushforwardSubmodule_annihilatorSubmodule _ M _ _ _
-    (pairwiseCofiltered_spacesBaseChange B S hS f) I
+    (AlgebraicGeometry.Space.pairwiseCofiltered_spacesBaseChange B S hS f) I
 
 end AlgebraicGeometry.Space
 

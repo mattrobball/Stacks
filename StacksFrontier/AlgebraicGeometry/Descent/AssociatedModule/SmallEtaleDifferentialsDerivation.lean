@@ -128,19 +128,19 @@ namespace AlgebraicGeometry.SmallEtale
 
 open AlgebraicGeometry.Scheme.Hom Stacks.Sites
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The small étale sheafification of the sections presheaf is the sections presheaf itself, the
 sections presheaf being a sheaf.  This is the last factor of
 `AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheafOfModules'`, in the form that
 exhibits it as the inverse of the unit of sheafification. -/
-public noncomputable def sheafificationSectionsIso (F : S.Modules) [F.IsQuasicoherent] :
-    (PresheafOfModules.sheafification.{u} (𝟙 (structureSheaf B S hS).obj)).obj
-        (sectionsPresheafOfModules B S hS F) ≅ sectionsSheafOfModules' B S hS F :=
-  (SheafOfModules.fullyFaithfulForget (structureSheaf B S hS)).preimageIso
-    (@asIso _ _ _ _ _ (isIso_sheafificationAdjunction_unit_app B S hS
-      (sectionsPresheafOfModules B S hS F)
-      (isSheaf_sectionsPresheafOfModules B S hS F))).symm
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.sheafificationSectionsIso (F : S.Modules) [F.IsQuasicoherent] :
+    (PresheafOfModules.sheafification.{u} (𝟙 (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).obj)).obj
+        (Stacks.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules B S hS F) ≅ Stacks.AlgebraicGeometry.SmallEtale.sectionsSheafOfModules' B S hS F :=
+  (SheafOfModules.fullyFaithfulForget (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)).preimageIso
+    (@asIso _ _ _ _ _ (Stacks.AlgebraicGeometry.SmallEtale.isIso_sheafificationAdjunction_unit_app B S hS
+      (Stacks.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules B S hS F)
+      (Stacks.AlgebraicGeometry.SmallEtale.isSheaf_sectionsPresheafOfModules B S hS F))).symm
 
 /-! ### The comparison of differentials along an object of the small étale site -/
 
@@ -148,106 +148,106 @@ variable {X Y : Scheme.{u}} (hX : B.Contains X) (f : X ⟶ Y)
 
 /-- The canonical map `h^*Ω_{X/Y} ⟶ Ω_{T/Y}` of Stacks 01UV attached to an object `h : T → X`
 of the small étale site of `X` and the morphism `f : X ⟶ Y`. -/
-public noncomputable def differentialsEtaleComparison (T : SmallEtale B X hX) :
-    (Scheme.Modules.pullback ((toOver B X hX).obj T).hom).obj (relativeDifferentials f) ⟶
-      relativeDifferentials (((toOver B X hX).obj T).hom ≫ f) :=
-  relativeDifferentialsMap ((toOver B X hX).obj T).hom f
-    (((toOver B X hX).obj T).hom ≫ f) (𝟙 Y) (Category.comp_id _).symm
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison (T : Stacks.AlgebraicGeometry.SmallEtale B X hX) :
+    (Scheme.Modules.pullback ((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) ⟶
+      Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom ≫ f) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap ((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom f
+    (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom ≫ f) (𝟙 Y) (Category.comp_id _).symm
 
 /-- **Stacks 04BX on the small étale site.**  The canonical map `h^*Ω_{X/Y} ⟶ Ω_{T/Y}` of an
 object of the small étale site of `X` is an isomorphism, the structure morphism of such an
 object being étale. -/
-public instance isIso_differentialsEtaleComparison (T : SmallEtale B X hX) :
-    IsIso (differentialsEtaleComparison B hX f T) := by
-  have : Etale ((toOver B X hX).obj T).hom := T.property
-  exact isIso_relativeDifferentialsMap_of_comp ((toOver B X hX).obj T).hom f
+public instance _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_differentialsEtaleComparison (T : Stacks.AlgebraicGeometry.SmallEtale B X hX) :
+    IsIso (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T) := by
+  have : Etale ((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom := T.property
+  exact Stacks.AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialsMap_of_comp ((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom f
 
 /-- The canonical map of Stacks 04BX is injective on global sections, being an isomorphism. -/
-public theorem differentialsEtaleComparison_app_injective (T : SmallEtale B X hX) :
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison_app_injective (T : Stacks.AlgebraicGeometry.SmallEtale B X hX) :
     Function.Injective
-      (Scheme.Modules.Hom.app (differentialsEtaleComparison B hX f T) ⊤) := by
+      (Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T) ⊤) := by
   exact (ConcreteCategory.bijective_of_isIso
-    (Scheme.Modules.Hom.app (differentialsEtaleComparison B hX f T) ⊤)).1
+    (Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T) ⊤)).1
 
 /-! ### The derivation -/
 
 /-- The universal derivation `d_{T/Y}` of an object `h : T → X` of the small étale site of `X`,
 read as a map into the global sections of `h^*Ω_{X/Y}` through the isomorphism of Stacks 04BX.
 This is the value over `T` of the derivation `d^a` of the source's proof of Stacks 04CS. -/
-public noncomputable def sectionsDerivationHom (T : SmallEtale B X hX) :
-    (commRingStructureSheaf B X hX).obj.obj (op T) →+
-      (sectionsPresheafOfModules B X hX (relativeDifferentials f)).obj (op T) :=
-  (Scheme.Modules.Hom.app (inv (differentialsEtaleComparison B hX f T)) ⊤).hom.comp
-    ((universalRelativeDerivation (((toOver B X hX).obj T).hom ≫ f)).d
-      (X := op (⊤ : (((toOver B X hX).obj T).left).Opens)))
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom (T : Stacks.AlgebraicGeometry.SmallEtale B X hX) :
+    (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.obj (op T) →+
+      (Stacks.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules B X hX (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).obj (op T) :=
+  (Scheme.Modules.Hom.app (inv (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T)) ⊤).hom.comp
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom ≫ f)).d
+      (X := op (⊤ : (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).left).Opens)))
 
 /-- **The characterization of `d^a` over an object of the small étale site.**  The canonical map
 of Stacks 04BX carries it to the universal derivation `d_{T/Y}`. -/
-public theorem differentialsEtaleComparison_sectionsDerivationHom (T : SmallEtale B X hX)
-    (a : (commRingStructureSheaf B X hX).obj.obj (op T)) :
-    Scheme.Modules.Hom.app (differentialsEtaleComparison B hX f T) ⊤
-        (sectionsDerivationHom B hX f T a) =
-      (universalRelativeDerivation (((toOver B X hX).obj T).hom ≫ f)).d
-        (X := op (⊤ : (((toOver B X hX).obj T).left).Opens)) a := by
-  rw [sectionsDerivationHom, Scheme.Modules.inv_app]
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison_sectionsDerivationHom (T : Stacks.AlgebraicGeometry.SmallEtale B X hX)
+    (a : (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.obj (op T)) :
+    Scheme.Modules.Hom.app (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T) ⊤
+        (Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom B hX f T a) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).hom ≫ f)).d
+        (X := op (⊤ : (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T).left).Opens)) a := by
+  rw [Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom, Scheme.Modules.inv_app]
   exact IsIso.inv_hom_id_apply _ _
 
 /-- **`d^a` is compatible with the restriction maps of the small étale site.**  This is the
 composition law for the canonical maps of Stacks 01UV along the source, together with the
 injectivity of the canonical map of the target object on global sections. -/
-public theorem sectionsDerivationHom_map {T T' : SmallEtale B X hX} (g : T' ⟶ T)
-    (a : (commRingStructureSheaf B X hX).obj.obj (op T)) :
-    sectionsDerivationHom B hX f T' ((commRingStructureSheaf B X hX).obj.map g.op a) =
-      (sectionsPresheafOfModules B X hX (relativeDifferentials f)).map g.op
-        (sectionsDerivationHom B hX f T a) := by
-  refine differentialsEtaleComparison_app_injective B hX f T' ?_
-  rw [differentialsEtaleComparison_sectionsDerivationHom]
-  exact (relativeDifferentialsMap_app_top_pullbackSectionsMap f ((toOver B X hX).map g)
-    (sectionsDerivationHom B hX f T a) a
-    (differentialsEtaleComparison_sectionsDerivationHom B hX f T a)).symm
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom_map {T T' : Stacks.AlgebraicGeometry.SmallEtale B X hX} (g : T' ⟶ T)
+    (a : (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.obj (op T)) :
+    Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom B hX f T' ((Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj.map g.op a) =
+      (Stacks.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules B X hX (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).map g.op
+        (Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom B hX f T a) := by
+  refine Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison_app_injective B hX f T' ?_
+  rw [Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison_sectionsDerivationHom]
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_top_pullbackSectionsMap f ((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).map g)
+    (Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom B hX f T a) a
+    (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison_sectionsDerivationHom B hX f T a)).symm
 
 /-- **The derivation `d^a` of the source's proof of Stacks 04CS**, on the sections description of
 the associated module: the derivation of the structure sheaf of the small étale site of `X`
 which over an object `h : T → X` is the universal derivation `d_{T/Y}`, read through the
 isomorphism `h^*Ω_{X/Y} ≅ Ω_{T/Y}` of Stacks 04BX. -/
-public noncomputable def sectionsDerivation :
-    PresheafOfModulesOfCommRing.Derivation' (R := (commRingStructureSheaf B X hX).obj)
-      (sectionsPresheafOfModules B X hX (relativeDifferentials f))
-      (constIntMap (commRingStructureSheaf B X hX).obj) where
-  d {T} := sectionsDerivationHom B hX f T.unop
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivation :
+    PresheafOfModulesOfCommRing.Derivation' (R := (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj)
+      (Stacks.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules B X hX (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f))
+      (constIntMap (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj) where
+  d {T} := Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom B hX f T.unop
   d_mul {T} a b := by
     change Scheme.Modules.Hom.app
-        (inv (differentialsEtaleComparison B hX f T.unop)) ⊤
-        ((universalRelativeDerivation (((toOver B X hX).obj T.unop).hom ≫ f)).d (a * b)) = _
+        (inv (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T.unop)) ⊤
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T.unop).hom ≫ f)).d (a * b)) = _
     refine Eq.trans (congrArg
       (fun y => Scheme.Modules.Hom.app
-        (inv (differentialsEtaleComparison B hX f T.unop)) ⊤ y)
-      ((universalRelativeDerivation (((toOver B X hX).obj T.unop).hom ≫ f)).d_mul a b)) ?_
+        (inv (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T.unop)) ⊤ y)
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T.unop).hom ≫ f)).d_mul a b)) ?_
     refine Eq.trans ((ConcreteCategory.hom (Scheme.Modules.Hom.app
-      (inv (differentialsEtaleComparison B hX f T.unop)) ⊤)).map_add _ _) ?_
+      (inv (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T.unop)) ⊤)).map_add _ _) ?_
     refine congrArg₂ (· + ·) ?_ ?_ <;>
-      exact Scheme.Modules.Hom.app_smul (inv (differentialsEtaleComparison B hX f T.unop)) _ _
-  d_map {T T'} g x := sectionsDerivationHom_map B hX f g.unop x
+      exact Scheme.Modules.Hom.app_smul (inv (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T.unop)) _ _
+  d_map {T T'} g x := Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom_map B hX f g.unop x
   d_app {T} a := by
-    refine constIntMap_app_eq_zero (sectionsDerivationHom B hX f T.unop) ?_ a
+    refine constIntMap_app_eq_zero (Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivationHom B hX f T.unop) ?_ a
     change Scheme.Modules.Hom.app
-        (inv (differentialsEtaleComparison B hX f T.unop)) ⊤
-        ((universalRelativeDerivation (((toOver B X hX).obj T.unop).hom ≫ f)).d 1) = 0
+        (inv (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T.unop)) ⊤
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T.unop).hom ≫ f)).d 1) = 0
     exact (congrArg (fun y => Scheme.Modules.Hom.app
-      (inv (differentialsEtaleComparison B hX f T.unop)) ⊤ y)
-      ((universalRelativeDerivation (((toOver B X hX).obj T.unop).hom ≫ f)).d_one _)).trans
+      (inv (Stacks.AlgebraicGeometry.SmallEtale.differentialsEtaleComparison B hX f T.unop)) ⊤ y)
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (((Stacks.AlgebraicGeometry.SmallEtale.toOver B X hX).obj T.unop).hom ≫ f)).d_one _)).trans
       (AddMonoidHom.map_zero _)
 
 /-- **The derivation `d^a` of the source's proof of Stacks 04CS**, on `(Ω_{X/Y})^a` itself:
 `AlgebraicGeometry.SmallEtale.sectionsDerivation` transported along the identification of the
 associated module with its sections description. -/
 @[stacks 04CS "the derivation `d^a` into the associated module of differentials"]
-public noncomputable def associatedRelativeDifferentialsDerivation :
-    PresheafOfModulesOfCommRing.Derivation' (R := (commRingStructureSheaf B X hX).obj)
-      (associatedRelativeDifferentials B hX f).val
-      (constIntMap (commRingStructureSheaf B X hX).obj) :=
-  (sectionsDerivation B hX f).postcomp
-    (associatedModuleIsoSectionsSheafOfModules' B X hX (relativeDifferentials f)).inv.val
+public noncomputable def _root_.Stacks.AlgebraicGeometry.SmallEtale.associatedRelativeDifferentialsDerivation :
+    PresheafOfModulesOfCommRing.Derivation' (R := (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj)
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedRelativeDifferentials B hX f).val
+      (constIntMap (Stacks.AlgebraicGeometry.SmallEtale.commRingStructureSheaf B X hX).obj) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.sectionsDerivation B hX f).postcomp
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheafOfModules' B X hX (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).inv.val
 
 end AlgebraicGeometry.SmallEtale
 

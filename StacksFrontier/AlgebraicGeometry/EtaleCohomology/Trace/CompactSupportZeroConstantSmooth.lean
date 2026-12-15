@@ -36,7 +36,7 @@ attribute [local instance] HasDerivedCategory.standard
 section Constant
 
 variable {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+  [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   [SmoothOfRelativeDimension 1 j.toBase] [IsAffine X] (kbar : Type u) [Field kbar]
   [IsAlgClosed kbar] [Algebra k kbar] (Λ : Type) [CommRing Λ] (M : ModuleCat.{u + 1} Λ)
 
@@ -57,7 +57,7 @@ theorem isZero_compactSupportFrobeniusCohomologyGroup_zero_constant_of_smooth :
   push Not at hcon
   have hsub : Z ⊆ Set.range (compactificationFieldBaseChangeImmersion f j kbar) :=
     fun y hy => hcon y hy
-  exact hne.ne_empty (eq_empty_of_isClopen_of_subset_range_of_isAffine
+  exact hne.ne_empty (AlgebraicGeometry.eq_empty_of_isClopen_of_subset_range_of_isAffine
     (pullback.snd j.toBase (specAlgebraMap k kbar))
     (compactificationFieldBaseChangeImmersion f j kbar) Z hZ hsub)
 

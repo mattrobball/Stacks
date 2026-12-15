@@ -34,9 +34,10 @@ projections.
 * [Stacks Project, Tag 0FPY](https://stacks.math.columbia.edu/tag/0FPY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.DerivedMonoidal
 
 universe u
@@ -50,7 +51,7 @@ variable {X : RingedSite.{u, u, u}}
 /-- Two sections of a sheaf of `O`-modules which agree on the members of a covering sieve
 agree. -/
 theorem mod_eq_of_locally_eq [HasSheafify X.J AddCommGrpCat.{u}]
-    [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] (F : Mod X.O) {U : X.C} {S : Sieve U}
+    [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] (F : SheafOfModules.DerivedMonoidal.Mod X.O) {U : X.C} {S : Sieve U}
     (hS : S ∈ X.J U) (m m' : F.val.obj (op U))
     (h : ∀ ⦃V : X.C⦄ (f : V ⟶ U), S f → F.val.map f.op m = F.val.map f.op m') : m = m' := by
   refine sub_eq_zero.mp (Stacks.SheafOfModules.eq_zero_of_locally_eq_zero (J := X.J) _ hS
@@ -71,7 +72,7 @@ private theorem map_id_op_apply {V : X.C} (s : (X.O.obj.obj (op V) : Type u)) :
 /-- A **local splitting** of the complex `K` over the object `V`: finitely many orthogonal
 idempotents of `O(V)` summing to `1`, acting on the cohomology sheaves of `K` over `V` as the
 degree projections, faithfully. -/
-structure LocalSplitting (K : CochainComplex (Mod X.O) ℤ) (V : X.C) where
+structure LocalSplitting (K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ) (V : X.C) where
   /-- The degrees which occur over `V`. -/
   T : Finset ℤ
   /-- The idempotents. -/
@@ -95,7 +96,7 @@ structure LocalSplitting (K : CochainComplex (Mod X.O) ℤ) (V : X.C) where
 
 namespace LocalSplitting
 
-variable {K : CochainComplex (Mod X.O) ℤ}
+variable {K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ}
 
 /-- A local splitting restricts along an arrow of the site. -/
 def map {V : X.C} (A : LocalSplitting K V) {W : X.C} (g : W ⟶ V) : LocalSplitting K W where
@@ -127,13 +128,13 @@ theorem map_f_eq {V₁ V₂ W : X.C} (A : LocalSplitting K V₁) (B : LocalSplit
 end LocalSplitting
 
 /-- The sieve of arrows over whose source the complex `K` has a local splitting. -/
-def splittingSieve (K : CochainComplex (Mod X.O) ℤ) (U : X.C) : Sieve U where
+def splittingSieve (K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ) (U : X.C) : Sieve U where
   arrows V _ := Nonempty (LocalSplitting K V)
   downward_closed := fun ⟨A⟩ g => ⟨A.map g⟩
 
 section Glue
 
-variable {K : CochainComplex (Mod X.O) ℤ} (hK : ∀ U : X.C, splittingSieve K U ∈ X.J U)
+variable {K : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.O) ℤ} (hK : ∀ U : X.C, splittingSieve K U ∈ X.J U)
 
 include hK in
 /-- If `K` has a local splitting over the members of a covering sieve of every object, then for
@@ -225,3 +226,4 @@ end Glue
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

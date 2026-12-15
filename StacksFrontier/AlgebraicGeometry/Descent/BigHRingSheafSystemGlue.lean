@@ -9,13 +9,15 @@ public import StacksFrontier.Topology.Sheaves.Modules.ModuleGlueing.Basic
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.BigHOver.RingSheafSystem
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {𝓡 : RingSheafSystem B S hS}
   {U : BigHOver B S hS} {ι : Type u} {W : ι → ((toScheme B S hS).obj U).Opens}
   (D : 𝓡.modulePseudofunctor.DescentData (fun i => opensι B S hS (W i)))
 
@@ -265,3 +267,4 @@ noncomputable abbrev glueData (h𝓡 : 𝓡.UnitBijective) :
     (fun i j k _ hi hj hk s => glueTrans_trans h𝓡 i j k hi hj hk s)
 
 end AlgebraicGeometry.BigHOver.RingSheafSystem
+end Stacks

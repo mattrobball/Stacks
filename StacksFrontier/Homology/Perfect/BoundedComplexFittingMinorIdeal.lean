@@ -44,9 +44,10 @@ raises `n_{i+1} - n_{i+2} + ⋯` by `s`; adding them in other degrees changes ne
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits Stacks.Eta.DeterminantalIdeal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Eta.DeterminantalIdeal
 
 section MinorIdeal
 
@@ -272,3 +273,4 @@ theorem fittingMinorIdeal_eq_of_derivedIso (M N : BoundedComplex A)
     (directSumCochainIso _ _).symm) i k
 
 end BoundedComplex
+end Stacks

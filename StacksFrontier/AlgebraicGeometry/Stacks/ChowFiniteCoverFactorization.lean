@@ -66,15 +66,17 @@ core of the source proof.
 * [Stacks Project, Tag 0CNY](https://stacks.math.columbia.edu/tag/0CNY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The scheme-theoretic core of [Stacks, Tag 0CQ6].** Let `Y₀` be a quasi-compact and
 quasi-separated scheme of the big fppf site of `S`, let `k : V₀ ⟶ Y₀` be an open immersion with
@@ -88,12 +90,12 @@ theorem exists_finite_surjective_openCover_factorization_of_flat_surjective
     (k : V₀ ⟶ Y₀)
     (hk : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map k))
     (hV₀c : CompactSpace ((BigFppfOver.toScheme B S hS).obj V₀))
-    (h : U ⟶ V₀) (hfl : Flat ((BigFppfOver.toScheme B S hS).map h))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h))
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map h)) :
+    (h : U ⟶ V₀) (hfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map h))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map h)) :
     ∃ (Y' : BigFppfOver B S hS) (g : Y' ⟶ Y₀),
       _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map g) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map g) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map g) ∧
       ∃ (J : Type u) (W : J → BigFppfOver B S hS) (ι : ∀ j, W j ⟶ Y') (t : ∀ j, W j ⟶ U),
         (∀ j, _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (ι j))) ∧
         (∀ j, ι j ≫ g = t j ≫ h ≫ k) ∧
@@ -113,11 +115,11 @@ theorem exists_finite_surjective_openCover_factorization_of_flat_surjective
   have := hfl
   have := hlfp
   have := hsurj
-  have : QuasiSeparatedSpace (F.obj V₀) := quasiSeparatedSpace_of_quasiSeparated (F.map k)
+  have : QuasiSeparatedSpace (F.obj V₀) := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (F.map k)
   -- the fppf covering `{U ⟶ V₀}` and [Stacks, Tag 0CP0]
   have hcov : Presieve.ofArrows (fun _ : PUnit.{u + 1} => F.obj U) (fun _ => F.map h) ∈
-      Scheme.fppfPrecoverage (F.obj V₀) := by
-    rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+      AlgebraicGeometry.Scheme.fppfPrecoverage (F.obj V₀) := by
+    rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨fun x => ⟨PUnit.unit, hsurj.surj x⟩, fun _ => ⟨hfl, hlfp⟩⟩
   obtain ⟨S', g', hg'fin, hg'surj, -, J, Uc, hUc, hfac⟩ :=
     exists_finite_surjective_openCover_factorization_of_mem_fppfPrecoverage _ _ hcov
@@ -125,7 +127,7 @@ theorem exists_finite_surjective_openCover_factorization_of_flat_surjective
   -- the open `U₀ = k(V₀)` and [Stacks, Tag 0CNY]
   set U₀ := (F.map k).opensRange with hU₀def
   have hU₀ : IsCompact (U₀ : Set (F.obj Y₀)) := by
-    rw [hU₀def, Scheme.Hom.coe_opensRange]
+    rw [hU₀def, AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     exact isCompact_range (F.map k).continuous
   let e₀ := (F.map k).isoOpensRange
   have := hg'fin
@@ -155,7 +157,7 @@ theorem exists_finite_surjective_openCover_factorization_of_flat_surjective
       _ = (Uc c).ι ≫ g' ≫ F.map k := by
           rw [reassoc_of% hesnd]
           simp only [f₀, e₀, Category.assoc]
-          exact congrArg (fun m => (Uc c).ι ≫ g' ≫ m) (Scheme.Hom.isoOpensRange_hom_ι (F.map k))
+          exact congrArg (fun m => (Uc c).ι ≫ g' ≫ m) (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι (F.map k))
       _ = t c ≫ F.map h ≫ F.map k := by rw [reassoc_of% (ht c)]
   let t' : ∀ c, W c ⟶ U := fun c => BigFppfOver.homOfCompEq B S hS (T := W c) (W := U) (t c) (by
     change t c ≫ B.inclusion.map U.hom = ιs c ≫ gbar ≫ B.inclusion.map Y₀.hom
@@ -170,21 +172,22 @@ theorem exists_finite_surjective_openCover_factorization_of_flat_surjective
     exact key c
   · rw [hFg] at hy
     obtain ⟨p, rfl⟩ : y ∈ Set.range (pullback.fst gbar U₀.ι) := by
-      rw [Scheme.Pullback.range_fst, Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Opens.range_ι]
       change gbar y ∈ (U₀ : Set (F.obj Y₀))
-      rwa [hU₀def, Scheme.Hom.coe_opensRange]
+      rwa [hU₀def, AlgebraicGeometry.Scheme.Hom.coe_opensRange]
     have hs : e.hom p ∈ (⨆ c, Uc c) := by rw [hUc]; trivial
     obtain ⟨c, hc⟩ := TopologicalSpace.Opens.mem_iSup.mp hs
     refine ⟨c, ⟨⟨e.hom p, hc⟩, ?_⟩⟩
     rw [hFι c]
     change (pullback.fst gbar U₀.ι) (e.inv (e.hom p)) = _
-    rw [show e.inv (e.hom p) = p from Scheme.inv_hom_apply e.symm p]
+    rw [show e.inv (e.hom p) = p from AlgebraicGeometry.Scheme.inv_hom_apply e.symm p]
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 1-morphism between the algebraic stacks of two algebraic spaces is 2-isomorphic to the
 1-morphism of the morphism of representing presheaves it induces** (Stacks 04SW), stated for a
@@ -286,7 +289,7 @@ theorem exists_flat_surjective_chart_of_isFlat
 /-- If `φ` holds on every étale chart and `h_m = φ ≫ i⁻¹`, then `P` holds for the morphism of
 schemes underlying `m`. -/
 private theorem map_of_holdsOnEveryEtaleChart_of_yoneda_map_comp_eq
-    {P : MorphismProperty Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
     {U V₀ : BigFppfOver B S hS} {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : yoneda.obj V₀ ≅ G)
     (φ : yoneda.obj U ⟶ G) (m : U ⟶ V₀) (hm : yoneda.map m = φ ≫ i.inv)
     (h : Space.HoldsOnEveryEtaleChart B S hS P φ) : P ((BigFppfOver.toScheme B S hS).map m) := by
@@ -307,16 +310,16 @@ theorem exists_flat_surjective_scheme_hom_of_iso_yoneda {U V₀ : BigFppfOver B 
     (hfl : Space.IsFlat B S hS φ) (hlfp : Space.IsLocallyOfFinitePresentation B S hS φ)
     (hsu : Space.IsSurjective B S hS φ) :
     ∃ m : U ⟶ V₀, yoneda.map m ≫ i.hom = φ ∧
-      Flat ((BigFppfOver.toScheme B S hS).map m) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map m) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map m) := by
+      AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map m) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map m) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m) := by
   obtain ⟨m, hm⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective (φ ≫ i.inv)
   refine ⟨m, by rw [hm]; simp, ?_, ?_, ?_⟩
   · exact map_of_holdsOnEveryEtaleChart_of_yoneda_map_comp_eq B S hS
       Flat.isEtaleLocalOnSourceAndTarget i φ m hm hfl
   · exact map_of_holdsOnEveryEtaleChart_of_yoneda_map_comp_eq B S hS
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget i φ m hm hlfp
-  · refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@Surjective.{u}) m).mp ?_
+  · refine (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS (@AlgebraicGeometry.Surjective.{u}) m).mp ?_
     refine (Space.surjective_yonedaMap_iff_surjective_pointsMap B S hS m).mpr ?_
     rw [hm]
     exact Space.isSurjective_comp B S hS hsu (Space.isSurjective_of_isIso B S hS i.inv)
@@ -448,7 +451,7 @@ theorem exists_finite_surjective_zariskiLocal_factorization_of_finiteSchemeCover
   let r : (V.preimage π).toFunctor ⟶ V.toFunctor := V.fromPreimage π
   let b := algebraicSpaceStackMap.{u, w} B S hS hV₁.1 hV.1 r
   let P := AlgebraicStacks.twoFibreProductSquare B S hS b f
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS b f
   obtain ⟨Y', hY', g₁, hg₁f, hg₁s, J, W, hW, ι, q, x, hι, hιq, hcov, hx⟩ :=
     exists_finite_surjective_zariskiLocal_factorization_of_yoneda.{u, w} B S hS hY₁c hY₁s
@@ -474,3 +477,4 @@ theorem exists_finite_surjective_zariskiLocal_factorization_of_finiteSchemeCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

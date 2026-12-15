@@ -36,27 +36,29 @@ a middle bifunctor whose commutation datum is written in two equal ways.
   leaves the setup undetermined.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.NatTrans.CommShift₂
+open scoped _root_.CategoryTheory _root_.CategoryTheory.NatTrans _root_.CategoryTheory.NatTrans.CommShift₂
 
-open Category _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Functor
 
 variable {C' C C'' D E : Type*} [Category* C'] [Category* C] [Category* C''] [Category* D]
-  [Category* E] {M : Type*} [AddCommMonoid M] [HasShift C' M] [HasShift C M] [HasShift C'' M]
-  [HasShift D M] [HasShift E M]
+  [Category* E] {M : Type*} [AddCommMonoid M] [CategoryTheory.HasShift C' M] [CategoryTheory.HasShift C M] [CategoryTheory.HasShift C'' M]
+  [CategoryTheory.HasShift D M] [CategoryTheory.HasShift E M]
 
 /-- **Composition across two equal data on the middle bifunctor.** The class
 `CategoryTheory.NatTrans.CommShift₂` receives the commutation data of the source and target as
 instance arguments, so two shift-compatible transformations compose as soon as the datum on the
 middle bifunctor is the same, even when it is reached by two routes. -/
-theorem comp_of_eq_data {C₁ C₂ : Type*} [Category* C₁] [Category* C₂] [HasShift C₁ M]
-    [HasShift C₂ M] {h : CommShift₂Setup E M} {G₁ G₂ G₃ : C₁ ⥤ C₂ ⥤ E}
+theorem comp_of_eq_data {C₁ C₂ : Type*} [Category* C₁] [Category* C₂] [CategoryTheory.HasShift C₁ M]
+    [CategoryTheory.HasShift C₂ M] {h : CategoryTheory.CommShift₂Setup E M} {G₁ G₂ G₃ : C₁ ⥤ C₂ ⥤ E}
     {d₁ : G₁.CommShift₂ h} {d₂ d₂' : G₂.CommShift₂ h} {d₃ : G₃.CommShift₂ h}
     (τ : G₁ ⟶ G₂) (τ' : G₂ ⟶ G₃)
-    (hτ : letI := d₁; letI := d₂; NatTrans.CommShift₂ τ h)
-    (hτ' : letI := d₂'; letI := d₃; NatTrans.CommShift₂ τ' h) (hd : d₂ = d₂') :
-    letI := d₁; letI := d₃; NatTrans.CommShift₂ (τ ≫ τ') h := by
+    (hτ : letI := d₁; letI := d₂; CategoryTheory.NatTrans.CommShift₂ τ h)
+    (hτ' : letI := d₂'; letI := d₃; CategoryTheory.NatTrans.CommShift₂ τ' h) (hd : d₂ = d₂') :
+    letI := d₁; letI := d₃; CategoryTheory.NatTrans.CommShift₂ (τ ≫ τ') h := by
   subst hd
   infer_instance
 
@@ -76,57 +78,57 @@ abbrev restrictBothMap {A : Type*} [Category* A] (r : C' ⥤ A) {H H' : A ⥤ A 
 `τ` along an essentially surjective shift-compatible functor `r`, in both variables, commutes with
 the shifts, so does `τ`: this is `CategoryTheory.NatTrans.CommShift₂.of_essSurj`, whose two
 hypotheses are the two fields of the restricted statement. -/
-theorem of_restrictBothMap {h : CommShift₂Setup E M} {G₁ G₂ : D ⥤ D ⥤ E} [G₁.CommShift₂ h]
+theorem of_restrictBothMap {h : CategoryTheory.CommShift₂Setup E M} {G₁ G₂ : D ⥤ D ⥤ E} [G₁.CommShift₂ h]
     [G₂.CommShift₂ h] (τ : G₁ ⟶ G₂) (r : C' ⥤ D) [r.EssSurj] [r.CommShift M]
-    (hτ : NatTrans.CommShift₂ (restrictBothMap r τ) h) : NatTrans.CommShift₂ τ h :=
+    (hτ : CategoryTheory.NatTrans.CommShift₂ (restrictBothMap r τ) h) : CategoryTheory.NatTrans.CommShift₂ τ h :=
   of_essSurj τ h r r (fun K₁ => hτ.commShift_app K₁) (fun K₂ => hτ.commShift_flipApp K₂)
 
 /-- The inverse of the restriction of a shift-compatible transformation of bifunctors, when that
 restriction is invertible, is shift-compatible. -/
-theorem restrictBothMap_inv_commShift₂ {A : Type*} [Category* A] [HasShift A M]
-    {h : CommShift₂Setup E M} (r : C' ⥤ A) [r.CommShift M] {H H' : A ⥤ A ⥤ E}
-    [H.CommShift₂ h] [H'.CommShift₂ h] (τ : H ⟶ H') [IsIso (restrictBothMap r τ)]
-    (hτ : NatTrans.CommShift₂ τ h) :
-    NatTrans.CommShift₂ (inv (restrictBothMap r τ)) h :=
-  have : NatTrans.CommShift₂ (asIso (restrictBothMap r τ)).hom h :=
-    inferInstanceAs (NatTrans.CommShift₂ (restrictBothMap r τ) h)
-  inferInstanceAs (NatTrans.CommShift₂ (asIso (restrictBothMap r τ)).inv h)
+theorem restrictBothMap_inv_commShift₂ {A : Type*} [Category* A] [CategoryTheory.HasShift A M]
+    {h : CategoryTheory.CommShift₂Setup E M} (r : C' ⥤ A) [r.CommShift M] {H H' : A ⥤ A ⥤ E}
+    [H.CommShift₂ h] [H'.CommShift₂ h] (τ : H ⟶ H') [CategoryTheory.IsIso (restrictBothMap r τ)]
+    (hτ : CategoryTheory.NatTrans.CommShift₂ τ h) :
+    CategoryTheory.NatTrans.CommShift₂ (CategoryTheory.inv (restrictBothMap r τ)) h :=
+  have : CategoryTheory.NatTrans.CommShift₂ (CategoryTheory.asIso (restrictBothMap r τ)).hom h :=
+    inferInstanceAs (CategoryTheory.NatTrans.CommShift₂ (restrictBothMap r τ) h)
+  inferInstanceAs (CategoryTheory.NatTrans.CommShift₂ (CategoryTheory.asIso (restrictBothMap r τ)).inv h)
 
 section OneVariable
 
-variable {A : Type*} [Category* A] [HasShift A M] {h : CommShift₂Setup E M} (r : C' ⥤ A)
+variable {A : Type*} [Category* A] [CategoryTheory.HasShift A M] {h : CategoryTheory.CommShift₂Setup E M} (r : C' ⥤ A)
   [r.CommShift M] {H H' : A ⥤ A ⥤ E} [H.CommShift₂ h] [H'.CommShift₂ h] (τ : H ⟶ H')
 
 /-- The second-variable component of the restriction of a transformation of bifunctors along `r`
 is shift-compatible as soon as the component of the transformation at the image is. -/
-theorem restrictBothMap_app_commShift (X : C') (hτ : NatTrans.CommShift (τ.app (r.obj X)) M) :
-    NatTrans.CommShift ((restrictBothMap r τ).app X) M :=
-  inferInstanceAs (NatTrans.CommShift (whiskerLeft r (τ.app (r.obj X))) M)
+theorem restrictBothMap_app_commShift (X : C') (hτ : CategoryTheory.NatTrans.CommShift (τ.app (r.obj X)) M) :
+    CategoryTheory.NatTrans.CommShift ((restrictBothMap r τ).app X) M :=
+  inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerLeft r (τ.app (r.obj X))) M)
 
 /-- The first-variable component of the restriction of a transformation of bifunctors along `r`
 is shift-compatible as soon as the flipped component of the transformation at the image is. -/
 theorem restrictBothMap_flipApp_commShift (X : C')
-    (hτ : NatTrans.CommShift (τ.flipApp (r.obj X)) M) :
-    NatTrans.CommShift ((restrictBothMap r τ).flipApp X) M :=
-  inferInstanceAs (NatTrans.CommShift (whiskerLeft r (τ.flipApp (r.obj X))) M)
+    (hτ : CategoryTheory.NatTrans.CommShift (τ.flipApp (r.obj X)) M) :
+    CategoryTheory.NatTrans.CommShift ((restrictBothMap r τ).flipApp X) M :=
+  inferInstanceAs (CategoryTheory.NatTrans.CommShift (whiskerLeft r (τ.flipApp (r.obj X))) M)
 
 /-- The second-variable component of the inverse of an invertible restriction. -/
-theorem restrictBothMap_inv_app_commShift [IsIso (restrictBothMap r τ)] (X : C')
-    (hτ : NatTrans.CommShift (τ.app (r.obj X)) M) :
-    NatTrans.CommShift ((inv (restrictBothMap r τ)).app X) M := by
+theorem restrictBothMap_inv_app_commShift [CategoryTheory.IsIso (restrictBothMap r τ)] (X : C')
+    (hτ : CategoryTheory.NatTrans.CommShift (τ.app (r.obj X)) M) :
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.inv (restrictBothMap r τ)).app X) M := by
   have := restrictBothMap_app_commShift r τ X hτ
-  rw [NatIso.isIso_inv_app]
-  exact NatTrans.CommShift.of_isIso _ _
+  rw [CategoryTheory.NatIso.isIso_inv_app]
+  exact CategoryTheory.NatTrans.CommShift.of_isIso _ _
 
 /-- The first-variable component of the inverse of an invertible restriction. -/
-theorem restrictBothMap_inv_flipApp_commShift [IsIso (restrictBothMap r τ)] (X : C')
-    (hτ : NatTrans.CommShift (τ.flipApp (r.obj X)) M) :
-    NatTrans.CommShift ((inv (restrictBothMap r τ)).flipApp X) M := by
+theorem restrictBothMap_inv_flipApp_commShift [CategoryTheory.IsIso (restrictBothMap r τ)] (X : C')
+    (hτ : CategoryTheory.NatTrans.CommShift (τ.flipApp (r.obj X)) M) :
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.inv (restrictBothMap r τ)).flipApp X) M := by
   have := restrictBothMap_flipApp_commShift r τ X hτ
-  have : (inv (restrictBothMap r τ)).flipApp X = inv ((restrictBothMap r τ).flipApp X) :=
-    by simp only [NatTrans.flipApp, Functor.map_inv, NatIso.isIso_inv_app]
+  have : (CategoryTheory.inv (restrictBothMap r τ)).flipApp X = CategoryTheory.inv ((restrictBothMap r τ).flipApp X) :=
+    by simp only [CategoryTheory.NatTrans.flipApp, CategoryTheory.Functor.map_inv, CategoryTheory.NatIso.isIso_inv_app]
   rw [this]
-  exact NatTrans.CommShift.of_isIso _ _
+  exact CategoryTheory.NatTrans.CommShift.of_isIso _ _
 
 end OneVariable
 
@@ -138,7 +140,7 @@ theorem restrictBothMap_app_app {A : Type*} [Category* A] (r : C' ⥤ A) {H H' :
     ((restrictBothMap r τ).app X).app Y = (τ.app (r.obj X)).app (r.obj Y) :=
   rfl
 
-variable (G : D ⥤ D ⥤ E) (h : CommShift₂Setup E M) [G.CommShift₂ h]
+variable (G : D ⥤ D ⥤ E) (h : CategoryTheory.CommShift₂Setup E M) [G.CommShift₂ h]
 
 /-- The restriction of a bifunctor `G` along `a ⋙ k` in both variables, one factor at a time:
 first along `k` in each variable, then along `a` in each variable. -/
@@ -150,27 +152,27 @@ variable {G} {a : C' ⥤ C} {k : C ⥤ D} {b : C' ⥤ C''} {l : C'' ⥤ D}
 /-- **The isomorphism of restrictions induced by an isomorphism `e : a ⋙ k ≅ b ⋙ l`**, with
 components `G(e X₁, e X₂)`. -/
 def precompPairIso (e : a ⋙ k ≅ b ⋙ l) : precompPair G a k ≅ precompPair G b l :=
-  NatIso.ofComponents
-    (fun X₁ => NatIso.ofComponents
+  CategoryTheory.NatIso.ofComponents
+    (fun X₁ => CategoryTheory.NatIso.ofComponents
       (fun X₂ => (G.mapIso (e.app X₁)).app _ ≪≫ (G.obj _).mapIso (e.app X₂))
       (fun {X₂ Y₂} g => by
         have h₁ := ((G.map (e.hom.app X₁)).naturality (k.map (a.map g)))
         have h₂ := congrArg (G.obj (l.obj (b.obj X₁))).map (e.hom.naturality g)
-        simp only [Functor.comp_map, Functor.map_comp] at h₂
-        simp only [precompPair, Functor.comp_obj, whiskeringLeft_obj_obj, Functor.comp_map,
-          Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Category.assoc]
+        simp only [CategoryTheory.Functor.comp_map, map_comp] at h₂
+        simp only [precompPair, comp_obj, whiskeringLeft_obj_obj, CategoryTheory.Functor.comp_map,
+          CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.app_hom, mapIso_hom, assoc]
         rw [← h₂, reassoc_of% h₁]))
     (fun {X₁ Y₁} g => by
       ext X₂
-      have h₁ := congrArg (fun t => NatTrans.app t (k.obj (a.obj X₂)))
+      have h₁ := congrArg (fun t => CategoryTheory.NatTrans.app t (k.obj (a.obj X₂)))
         (congrArg G.map (e.hom.naturality g))
       have n₁ := (G.map (e.hom.app Y₁)).naturality (e.hom.app X₂)
       have n₂ := (G.map (l.map (b.map g))).naturality (e.hom.app X₂)
-      simp only [Functor.comp_map, Functor.map_comp, NatTrans.comp_app, Functor.comp_obj]
+      simp only [CategoryTheory.Functor.comp_map, map_comp, CategoryTheory.NatTrans.comp_app, comp_obj]
         at h₁ n₁ n₂
-      simp only [precompPair, Functor.comp_obj, whiskeringLeft_obj_obj, Functor.comp_map,
-        whiskeringLeft_obj_map, NatTrans.comp_app, whiskerLeft_app, NatIso.ofComponents_hom_app,
-        Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Category.assoc]
+      simp only [precompPair, comp_obj, whiskeringLeft_obj_obj, CategoryTheory.Functor.comp_map,
+        whiskeringLeft_obj_map, CategoryTheory.NatTrans.comp_app, whiskerLeft_app, CategoryTheory.NatIso.ofComponents_hom_app,
+        CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.app_hom, mapIso_hom, assoc]
       rw [reassoc_of% h₁, n₂])
 
 /-- The component of `precompPairIso e` at `(X₁, X₂)` is `G(e X₁, e X₂)`, the composite of
@@ -187,9 +189,9 @@ variable [a.CommShift M] [k.CommShift M] [b.CommShift M] [l.CommShift M]
 private theorem precompPairIso_hom_app_eq (e : a ⋙ k ≅ b ⋙ l) (X₁ : C') :
     (precompPairIso (G := G) e).hom.app X₁ =
       whiskerLeft a (whiskerLeft k (G.map (e.hom.app X₁))) ≫
-        (Functor.associator a k (G.obj (l.obj (b.obj X₁)))).inv ≫
+        (associator a k (G.obj (l.obj (b.obj X₁)))).inv ≫
           whiskerRight e.hom (G.obj (l.obj (b.obj X₁))) ≫
-            (Functor.associator b l (G.obj (l.obj (b.obj X₁)))).hom := by
+            (associator b l (G.obj (l.obj (b.obj X₁)))).hom := by
   ext X₂
   simp
 
@@ -197,61 +199,62 @@ private theorem precompPairIso_hom_app_eq (e : a ⋙ k ≅ b ⋙ l) (X₁ : C') 
 private theorem precompPairIso_hom_flipApp_eq (e : a ⋙ k ≅ b ⋙ l) (X₂ : C') :
     (precompPairIso (G := G) e).hom.flipApp X₂ =
       whiskerLeft a (whiskerLeft k (G.flip.map (e.hom.app X₂))) ≫
-        (Functor.associator a k (G.flip.obj (l.obj (b.obj X₂)))).inv ≫
+        (associator a k (G.flip.obj (l.obj (b.obj X₂)))).inv ≫
           whiskerRight e.hom (G.flip.obj (l.obj (b.obj X₂))) ≫
-            (Functor.associator b l (G.flip.obj (l.obj (b.obj X₂)))).hom := by
+            (associator b l (G.flip.obj (l.obj (b.obj X₂)))).hom := by
   ext X₁
   dsimp
-  simp only [Category.comp_id, Category.id_comp]
+  simp only [comp_id, id_comp]
   exact ((G.map (e.hom.app X₁)).naturality (e.hom.app X₂)).symm
 
 /-- **Restricting a bifunctor along two isomorphic functors gives isomorphic bifunctors, and the
 isomorphism commutes with the shifts in both variables**, as soon as the isomorphism of functors
 does. -/
-instance precompPairIso_commShift₂ (e : a ⋙ k ≅ b ⋙ l) [NatTrans.CommShift e.hom M] :
-    NatTrans.CommShift₂ (precompPairIso (G := G) e).hom h where
+instance precompPairIso_commShift₂ (e : a ⋙ k ≅ b ⋙ l) [CategoryTheory.NatTrans.CommShift e.hom M] :
+    CategoryTheory.NatTrans.CommShift₂ (precompPairIso (G := G) e).hom h where
   commShift_app X₁ := by
     rw [precompPairIso_hom_app_eq]
-    exact inferInstanceAs (NatTrans.CommShift
+    exact inferInstanceAs (CategoryTheory.NatTrans.CommShift
       (whiskerLeft a (whiskerLeft k (G.map (e.hom.app X₁))) ≫
-        (Functor.associator a k (G.obj (l.obj (b.obj X₁)))).inv ≫
+        (associator a k (G.obj (l.obj (b.obj X₁)))).inv ≫
           whiskerRight e.hom (G.obj (l.obj (b.obj X₁))) ≫
-            (Functor.associator b l (G.obj (l.obj (b.obj X₁)))).hom) M)
+            (associator b l (G.obj (l.obj (b.obj X₁)))).hom) M)
   commShift_flipApp X₂ := by
     rw [precompPairIso_hom_flipApp_eq]
-    exact inferInstanceAs (NatTrans.CommShift
+    exact inferInstanceAs (CategoryTheory.NatTrans.CommShift
       (whiskerLeft a (whiskerLeft k (G.flip.map (e.hom.app X₂))) ≫
-        (Functor.associator a k (G.flip.obj (l.obj (b.obj X₂)))).inv ≫
+        (associator a k (G.flip.obj (l.obj (b.obj X₂)))).inv ≫
           whiskerRight e.hom (G.flip.obj (l.obj (b.obj X₂))) ≫
-            (Functor.associator b l (G.flip.obj (l.obj (b.obj X₂)))).hom) M)
+            (associator b l (G.flip.obj (l.obj (b.obj X₂)))).hom) M)
 
 end CategoryTheory.NatTrans.CommShift₂
 
 namespace CategoryTheory.Functor.CommShift₂
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.CommShift₂
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.postcompInt` puts on
 `(G ⋙ H).flip.obj X₂` is `CategoryTheory.Functor.CommShift.comp` of the datum on
 `G.flip.obj X₂` and the datum on `H`. -/
 theorem postcompInt_commShiftFlipObj {C₁ C₂ D D' : Type*} [Category* C₁] [Category* C₂]
-    [Category* D] [Category* D'] [Preadditive D] [Preadditive D'] [HasShift C₁ ℤ]
-    [HasShift C₂ ℤ] [HasShift D ℤ] [HasShift D' ℤ] [∀ (n : ℤ), (shiftFunctor D n).Additive]
-    [∀ (n : ℤ), (shiftFunctor D' n).Additive] (G : C₁ ⥤ C₂ ⥤ D) (H : D ⥤ D') [H.CommShift ℤ]
+    [Category* D] [Category* D'] [CategoryTheory.Preadditive D] [CategoryTheory.Preadditive D'] [CategoryTheory.HasShift C₁ ℤ]
+    [CategoryTheory.HasShift C₂ ℤ] [CategoryTheory.HasShift D ℤ] [CategoryTheory.HasShift D' ℤ] [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive]
+    [∀ (n : ℤ), (CategoryTheory.shiftFunctor D' n).Additive] (G : C₁ ⥤ C₂ ⥤ D) (H : D ⥤ D') [H.CommShift ℤ]
     [H.Additive] [G.CommShift₂Int] (X₂ : C₂) :
     (show (G.flip.obj X₂ ⋙ H).CommShift ℤ from
       (postcompInt G H).commShiftFlipObj X₂) =
-      CommShift.comp (G.flip.obj X₂) H :=
+      CategoryTheory.Functor.CommShift.comp (G.flip.obj X₂) H :=
   rfl
 
 /-- The commutation datum that `CategoryTheory.Functor.CommShift₂.precomp₁` after `precomp₂` puts
 on the restriction of `G` along `F` in both variables, read in the first variable, is
 `CategoryTheory.Functor.CommShift.comp` of the datum on `F` and the flipped datum of `G`. -/
 theorem precomp₁₂_commShiftFlipObj {C' C D : Type*} [Category* C'] [Category* C] [Category* D]
-    {M : Type*} [AddCommMonoid M] [HasShift C' M] [HasShift C M] [HasShift D M]
-    (F : C' ⥤ C) [F.CommShift M] (G : C ⥤ C ⥤ D) (h : CommShift₂Setup D M) [G.CommShift₂ h]
+    {M : Type*} [AddCommMonoid M] [CategoryTheory.HasShift C' M] [CategoryTheory.HasShift C M] [CategoryTheory.HasShift D M]
+    (F : C' ⥤ C) [F.CommShift M] (G : C ⥤ C ⥤ D) (h : CategoryTheory.CommShift₂Setup D M) [G.CommShift₂ h]
     (X₂ : C') :
     (show (F ⋙ G.flip.obj (F.obj X₂)).CommShift M from
-      (precomp₁ F (G ⋙ (whiskeringLeft C' C D).obj F) h).commShiftFlipObj X₂) =
-      CommShift.comp F (G.flip.obj (F.obj X₂)) :=
+      (CategoryTheory.Functor.CommShift₂.precomp₁ F (G ⋙ (CategoryTheory.Functor.whiskeringLeft C' C D).obj F) h).commShiftFlipObj X₂) =
+      CategoryTheory.Functor.CommShift.comp F (G.flip.obj (F.obj X₂)) :=
   rfl
 
 /-- **`CategoryTheory.Functor.CommShift₂.precomp₁` at the setup
@@ -264,11 +267,12 @@ searching `AddCommMonoid _` at an unknown monoid, a search that does not termina
 this specialization is not a variable, so instance search tries it before `precomp₁`, and it fixes
 the monoid to `ℤ`. -/
 noncomputable abbrev precomp₁Int {C₁ C₁' C₂ D : Type*} [Category* C₁] [Category* C₁']
-    [Category* C₂] [Category* D] [HasShift C₁ ℤ] [HasShift C₁' ℤ] [HasShift C₂ ℤ] [HasShift D ℤ]
-    [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] (F : C₁' ⥤ C₁) [F.CommShift ℤ]
+    [Category* C₂] [Category* D] [CategoryTheory.HasShift C₁ ℤ] [CategoryTheory.HasShift C₁' ℤ] [CategoryTheory.HasShift C₂ ℤ] [CategoryTheory.HasShift D ℤ]
+    [CategoryTheory.Preadditive D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] (F : C₁' ⥤ C₁) [F.CommShift ℤ]
     (G : C₁ ⥤ C₂ ⥤ D) [G.CommShift₂Int] : (F ⋙ G).CommShift₂Int :=
   inferInstance
 
 end CategoryTheory.Functor.CommShift₂
 
 end
+end Stacks

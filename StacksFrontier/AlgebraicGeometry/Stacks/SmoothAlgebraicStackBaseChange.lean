@@ -45,15 +45,17 @@ chosen model of the 2-fibre product.
 * [Stacks Project, Tag 075W](https://stacks.math.columbia.edu/tag/075W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 075W.** A base change of a smooth 1-morphism of algebraic stacks over `S` is
 smooth: for `f : 𝒳 ⟶ 𝒴` smooth and `g : 𝒴' ⟶ 𝒴` arbitrary, the projection to `𝒴'` of any
@@ -61,7 +63,7 @@ smooth: for `f : 𝒳 ⟶ 𝒴` smooth and `g : 𝒴' ⟶ 𝒴` arbitrary, the p
 @[stacks 075W]
 theorem isSmooth_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hf : IsSmooth B S hS f) :
     IsSmooth B S hS Q.fst :=
   have : (Stack.spaceProperty B S hS
@@ -73,3 +75,4 @@ theorem isSmooth_baseChange {𝒳 𝒴 𝒴' : Stack.AlgebraicStacks.{u, w} B S 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

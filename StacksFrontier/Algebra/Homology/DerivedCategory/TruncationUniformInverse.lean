@@ -34,30 +34,32 @@ transitions factors through `τ_{≥ 0}`, which is the target system.
 * [Stacks Project, Tag 08Q2](https://stacks.math.columbia.edu/tag/08Q2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated Opposite CategoryTheory.InverseSequence
+open _root_.CategoryTheory Limits Pretriangulated Opposite CategoryTheory.InverseSequence
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 universe w v u
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
-open TStructure
+open _root_.DerivedCategory.TStructure
 
 /-- Vanishing of a transition on `H^d` over `c` steps persists over more steps. -/
 theorem homologyFunctor_map_tr_eq_zero_mono (Z : ℕᵒᵖ ⥤ DerivedCategory 𝒜) {d : ℤ} {c c' : ℕ}
-    (hcc' : c ≤ c') (h : ∀ n : ℕ, (homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0)
-    (n : ℕ) : (homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c')) = 0 := by
+    (hcc' : c ≤ c') (h : ∀ n : ℕ, (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0)
+    (n : ℕ) : (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c')) = 0 := by
   rw [← tr_comp Z (Nat.le_add_right n c) (by omega : n + c ≤ n + c'), Functor.map_comp, h,
     comp_zero]
 
 /-- Finitely many degrees of vanishing on cohomology hold with a common number of steps. -/
 theorem exists_forall_mem_homologyFunctor_map_tr_eq_zero (Z : ℕᵒᵖ ⥤ DerivedCategory 𝒜)
     (S : Finset ℤ) (h : ∀ d ∈ S, ∃ c : ℕ, ∀ n : ℕ,
-      (homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0) :
-    ∃ c : ℕ, ∀ d ∈ S, ∀ n : ℕ, (homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0 := by
+      (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0) :
+    ∃ c : ℕ, ∀ d ∈ S, ∀ n : ℕ, (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0 := by
   induction S using Finset.induction_on with
   | empty => exact ⟨0, by simp⟩
   | insert a S ha ih =>
@@ -75,12 +77,12 @@ an object of `D^{≤ e}` for some `e < 0`, and that in every degree `e < d < 0` 
 of steps of transitions of `Z` vanishes on `H^d`.  Then `φ` has uniform inverses. -/
 theorem hasUniformInverses_of_isLE_zero {Z W : ℕᵒᵖ ⥤ DerivedCategory 𝒜} (φ : Z ⟶ W)
     (hZ : ∀ n, (Z.obj n).IsLE 0) (hWge : ∀ n, (W.obj n).IsGE 0) (hWle : ∀ n, (W.obj n).IsLE 0)
-    (hφ : ∀ n, IsIso ((homologyFunctor 𝒜 0).map (φ.app n)))
+    (hφ : ∀ n, IsIso ((_root_.DerivedCategory.homologyFunctor 𝒜 0).map (φ.app n)))
     (e : ℤ) (he : e < 0)
     (htail : ∃ c₀ : ℕ, ∀ n m : ℕ, (h : n ≤ m) → n + c₀ ≤ m → ∀ (V : DerivedCategory 𝒜),
       V.IsLE e → ∀ g : V ⟶ Z.obj (op m), g ≫ tr Z h = 0)
     (hH : ∀ d : ℤ, e < d → d < 0 → ∃ c : ℕ, ∀ n : ℕ,
-      (homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0) :
+      (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z (Nat.le_add_right n c)) = 0) :
     HasUniformInverses φ := by
   obtain ⟨c₀, hc₀⟩ := htail
   let Z' := Z ⋙ t.truncLT 0
@@ -93,11 +95,11 @@ theorem hasUniformInverses_of_isLE_zero {Z W : ℕᵒᵖ ⥤ DerivedCategory �
   obtain ⟨C, hC⟩ := exists_forall_mem_homologyFunctor_map_tr_eq_zero Z (Finset.Ioo e 0)
     (fun d hd => hH d (Finset.mem_Ioo.1 hd).1 (Finset.mem_Ioo.1 hd).2)
   have hH' : ∀ d : ℤ, e < d → d ≤ -1 → ∀ n, 0 ≤ n →
-      (homologyFunctor 𝒜 d).map (tr Z' (Nat.le_add_right n C)) = 0 := by
+      (_root_.DerivedCategory.homologyFunctor 𝒜 d).map (tr Z' (Nat.le_add_right n C)) = 0 := by
     intro d hd₁ hd₂ n _
-    have : IsIso ((homologyFunctor 𝒜 d).map ((t.truncLTι 0).app (Z.obj (op n)))) :=
+    have : IsIso ((_root_.DerivedCategory.homologyFunctor 𝒜 d).map ((t.truncLTι 0).app (Z.obj (op n)))) :=
       isIso_homologyFunctor_map_truncLTι 0 d (by omega) _
-    rw [← cancel_mono ((homologyFunctor 𝒜 d).map ((t.truncLTι 0).app (Z.obj (op n)))),
+    rw [← cancel_mono ((_root_.DerivedCategory.homologyFunctor 𝒜 d).map ((t.truncLTι 0).app (Z.obj (op n)))),
       zero_comp, ← Functor.map_comp, hnat, Functor.map_comp,
       hC d (Finset.mem_Ioo.2 ⟨hd₁, by omega⟩) n, comp_zero]
   have htail' : ∀ n, 0 ≤ n → ∀ (V : DerivedCategory 𝒜), V.IsLE e →
@@ -122,24 +124,24 @@ theorem hasUniformInverses_of_isLE_zero {Z W : ℕᵒᵖ ⥤ DerivedCategory �
   let v := t.descTruncGE (φ.app (op m)) 0
   have hv : (t.truncGEπ 0).app (Z.obj (op m)) ≫ v = φ.app (op m) := t.π_descTruncGE _ 0
   have hviso : IsIso v := by
-    rw [isIso_iff]
+    rw [_root_.DerivedCategory.isIso_iff]
     intro d
     rcases lt_trichotomy d 0 with hd | rfl | hd
-    · exact (isZero_of_isGE _ 0 d hd).isIso (isZero_of_isGE _ 0 d hd) _
-    · have : IsIso ((homologyFunctor 𝒜 0).map ((t.truncGEπ 0).app (Z.obj (op m)))) :=
+    · exact (_root_.DerivedCategory.isZero_of_isGE _ 0 d hd).isIso (_root_.DerivedCategory.isZero_of_isGE _ 0 d hd) _
+    · have : IsIso ((_root_.DerivedCategory.homologyFunctor 𝒜 0).map ((t.truncGEπ 0).app (Z.obj (op m)))) :=
         isIso_homologyFunctor_map_truncGEπ 0 0 le_rfl _
       have h₂ := hφ (op m)
       rw [← hv, Functor.map_comp] at h₂
       exact IsIso.of_isIso_comp_left
-        ((homologyFunctor 𝒜 0).map ((t.truncGEπ 0).app (Z.obj (op m))))
-        ((homologyFunctor 𝒜 0).map v)
-    · have : IsIso ((homologyFunctor 𝒜 d).map ((t.truncGEπ 0).app (Z.obj (op m)))) :=
+        ((_root_.DerivedCategory.homologyFunctor 𝒜 0).map ((t.truncGEπ 0).app (Z.obj (op m))))
+        ((_root_.DerivedCategory.homologyFunctor 𝒜 0).map v)
+    · have : IsIso ((_root_.DerivedCategory.homologyFunctor 𝒜 d).map ((t.truncGEπ 0).app (Z.obj (op m)))) :=
         isIso_homologyFunctor_map_truncGEπ 0 d hd.le _
       have : (W.obj (op m)).IsLE 0 := hWle (op m)
-      have hs : IsZero ((homologyFunctor 𝒜 d).obj ((t.truncGE 0).obj (Z.obj (op m)))) :=
-        (isZero_of_isLE (Z.obj (op m)) 0 d hd).of_iso
-          (asIso ((homologyFunctor 𝒜 d).map ((t.truncGEπ 0).app (Z.obj (op m))))).symm
-      exact hs.isIso (isZero_of_isLE _ 0 d hd) _
+      have hs : IsZero ((_root_.DerivedCategory.homologyFunctor 𝒜 d).obj ((t.truncGE 0).obj (Z.obj (op m)))) :=
+        (_root_.DerivedCategory.isZero_of_isLE (Z.obj (op m)) 0 d hd).of_iso
+          (asIso ((_root_.DerivedCategory.homologyFunctor 𝒜 d).map ((t.truncGEπ 0).app (Z.obj (op m))))).symm
+      exact hs.isIso (_root_.DerivedCategory.isZero_of_isLE _ 0 d hd) _
   refine ⟨inv v ≫ u, hnm, ?_, ?_⟩
   · rw [← hv, Category.assoc, IsIso.hom_inv_id_assoc, hu]
   · have key : (t.truncGEπ 0).app (Z.obj (op m)) ≫ (v ≫ inv v ≫ u ≫ φ.app (op n)) =
@@ -152,3 +154,4 @@ theorem hasUniformInverses_of_isLE_zero {Z W : ℕᵒᵖ ⥤ DerivedCategory �
 end DerivedCategory
 
 end
+end Stacks

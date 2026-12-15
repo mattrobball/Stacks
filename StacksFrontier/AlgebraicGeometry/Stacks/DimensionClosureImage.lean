@@ -119,15 +119,17 @@ the quasi-compact open of the source's own first step has to be given.
 * [Stacks Project, Tag 0H20](https://stacks.math.columbia.edu/tag/0H20)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A nonempty open substack of a stack with irreducible point space has irreducible point
 space.** The point map of an open immersion is an open embedding — it is an embedding because an
@@ -478,3 +480,4 @@ theorem dimension_le_closedSubstackDimension_add_relativeStackDimensionAt_of_qua
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

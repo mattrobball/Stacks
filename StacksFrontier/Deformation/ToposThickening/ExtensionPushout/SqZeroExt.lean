@@ -22,10 +22,11 @@ along `q` is fully faithful, and identifies the sections killed by `q`.
 See `StacksFrontier.Deformation.ToposThickening.ExtensionPushout` for the overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v₂ u₂ t
@@ -448,3 +449,4 @@ end MorphismOfFirstOrderThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

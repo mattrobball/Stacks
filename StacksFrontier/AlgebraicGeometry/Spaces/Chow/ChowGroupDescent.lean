@@ -31,13 +31,15 @@ descends to `CH_k(X) ⟶ A`.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -107,3 +109,4 @@ theorem map_eq_of_rationallyEquivalent (F : CycleGroup D sX k →+ A)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

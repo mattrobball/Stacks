@@ -52,7 +52,8 @@ over that affine open, which is
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.CoherentTFAE
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
@@ -192,7 +193,7 @@ private lemma moduleFinite_of_isFiniteType_qc (R : CommRingCat.{u})
 /-- The sections of a coherent sheaf over an affine open of a locally Noetherian scheme form a
 finite module over the ring of sections of the structure sheaf. -/
 lemma moduleFinite_sections {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (U : X.affineOpens) :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (U : X.affineOpens) :
     Module.Finite Γ(X, U.val) Γ(F, U.val) := by
   have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   have := (isQuasicoherent_isFiniteType_of_isCoherent F).1
@@ -215,7 +216,7 @@ The uniform constant of `AlgebraicGeometry.exists_ideal_pow_smul_inf_eq` is the 
 over a finite affine cover, so on a scheme which is not quasi-compact this one-chart statement is
 all that survives. -/
 theorem exists_local_shift {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent] (G : F.Submodule)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (G : F.Submodule)
     (I : (SheafOfModules.unit X.ringCatSheaf).Submodule) (U : X.affineOpens) :
     ∃ c : ℕ, ∀ n : ℕ, c ≤ n →
       (show Ideal Γ(X, U.val) from I.toSubmodule.obj (op U.val)) ^ n •
@@ -244,8 +245,8 @@ private theorem artinRees_enlarge_exponent {R M : Type*} [CommRing R]
 /-- One Artin-Rees constant for a finite family of affine opens, as the supremum of the
 constants of its members. -/
 private theorem exists_uniform_shift_on_finite_affine_family
-    {X : Scheme.{u}} [IsNoetherian X] {ι : Type*} [Finite ι]
-    (F : X.Modules) [F.IsCoherent] (G : F.Submodule)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {ι : Type*} [Finite ι]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (G : F.Submodule)
     (I : (SheafOfModules.unit X.ringCatSheaf).Submodule) (U : ι → X.affineOpens) :
     ∃ C : ℕ, ∀ n : ℕ, C ≤ n → ∀ i,
       sectionsIdeal I (U i).val ^ n • (⊤ : Submodule Γ(X, (U i).val) Γ(F, (U i).val)) ⊓
@@ -299,8 +300,8 @@ private theorem submoduleFamily_eq_of_affine_cover {X : Scheme.{u}}
 /-- **Stacks Project, Tag 01YA.** Artin-Rees for a coherent sheaf and a quasi-coherent subsheaf
 on a Noetherian scheme: the equality holds on every affine open with a single constant. -/
 @[stacks 01YA, ega "0 7.3.2.1"]
-theorem exists_ideal_pow_smul_inf_eq {X : Scheme.{u}} [IsNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
+theorem exists_ideal_pow_smul_inf_eq {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (G : F.Submodule) [G.toSheafOfModules.IsQuasicoherent]
     (I : (SheafOfModules.unit X.ringCatSheaf).Submodule)
     [I.toSheafOfModules.IsQuasicoherent] :
@@ -332,3 +333,4 @@ theorem exists_ideal_pow_smul_inf_eq {X : Scheme.{u}} [IsNoetherian X]
     (fun i => (h0 (V i) n).trans (hc n hn i)) U).symm.trans (h0 U n)
 
 end AlgebraicGeometry
+end Stacks

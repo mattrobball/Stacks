@@ -67,8 +67,9 @@ braiding on homogeneous summands, as hypotheses.
 * [Stacks Project, Tag 0A68](https://stacks.math.columbia.edu/tag/0A68)
 -/
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits CochainComplex MonoidalCategory
+open CategoryTheory CategoryTheory.Limits _root_.CochainComplex MonoidalCategory
   CochainComplex.HomComplex HomologicalComplex TensorProduct
 
 namespace ChainEvaluation
@@ -158,7 +159,7 @@ set_option backward.isDefEq.respectTransparency true
 private noncomputable def evaluationCochain
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (t r : ℤ)
     (φ : Cochain L M t) (k : K.X r) :
-    Cochain (HomComplexR R K L) M (t + r) :=
+    Cochain (Stacks.CochainComplex.HomComplexR R K L) M (t + r) :=
   Cochain.mk fun s p hsp ↦ ModuleCat.ofHom
     { toFun := fun ψ ↦
         (r + (-(p - t)) * r).negOnePow •
@@ -246,8 +247,8 @@ private lemma evaluationCochain_smul_right
 
 private noncomputable def evaluationMap
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (t r n : ℤ) (h : t + r = n) :
-    (HomComplexR R L M).X t ⊗ K.X r ⟶
-      (HomComplexR R (HomComplexR R K L) M).X n :=
+    (Stacks.CochainComplex.HomComplexR R L M).X t ⊗ K.X r ⟶
+      (Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K L) M).X n :=
   match h with
   | rfl => ModuleCat.ofHom (TensorProduct.lift
       { toFun := fun φ ↦
@@ -262,15 +263,15 @@ private noncomputable def evaluationMap
 
 private noncomputable def evaluationFun
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
-    (HomComplexR R L M ⊗ K).X n ⟶
-      (HomComplexR R (HomComplexR R K L) M).X n :=
+    (Stacks.CochainComplex.HomComplexR R L M ⊗ K).X n ⟶
+      (Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K L) M).X n :=
   HomologicalComplex.mapBifunctorDesc fun t r h ↦ evaluationMap K L M t r n h
 
 private lemma evaluationFun_apply
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ)
     (t r n : ℤ) (h : t + r = n) (φ : Cochain L M t) (k : K.X r)
     (s p : ℤ) (hsp : s + n = p) (ψ : Cochain K L s) :
-    ((((ιTensorObj (HomComplexR R L M) K t r n h ≫
+    ((((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r n h ≫
           evaluationFun K L M n).hom) (φ ⊗ₜ[R] k)).v s p hsp).hom ψ =
       (r + (-(p - t)) * r).negOnePow •
         (φ.v (p - t) p (by omega)).hom
@@ -281,8 +282,8 @@ private lemma evaluationFun_apply
 
 private theorem evaluationFun_comm
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n n' : ℤ) :
-    evaluationFun K L M n ≫ (HomComplexR R (HomComplexR R K L) M).d n n' =
-      (HomComplexR R L M ⊗ K).d n n' ≫ evaluationFun K L M n' := by
+    evaluationFun K L M n ≫ (Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K L) M).d n n' =
+      (Stacks.CochainComplex.HomComplexR R L M ⊗ K).d n n' ≫ evaluationFun K L M n' := by
   by_cases h : n + 1 = n'
   · subst n'
     apply GradedObject.Monoidal.tensorObj_ext
@@ -295,18 +296,18 @@ private theorem evaluationFun_comm
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro ψ
-    change (((((HomComplexR R (HomComplexR R K L) M).d n (n + 1)).hom
-        ((ιTensorObj (HomComplexR R L M) K t r n htr ≫
+    change (((((Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K L) M).d n (n + 1)).hom
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r n htr ≫
           evaluationFun K L M n).hom (φ ⊗ₜ[R] k))).v s p hsp).hom ψ) = _
     change (((δ n (n + 1)
-        ((ιTensorObj (HomComplexR R L M) K t r n htr ≫
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r n htr ≫
           evaluationFun K L M n).hom (φ ⊗ₜ[R] k))).v s p hsp).hom ψ) = _
     simp only [δ, Cochain.mk_v]
     simp only [ModuleCat.hom_add, ModuleCat.hom_comp, ModuleCat.hom_smul,
       LinearMap.add_apply, LinearMap.comp_apply, LinearMap.smul_apply]
     have hβ₁ :
         (((evaluationFun K L M n).hom
-            ((ιTensorObj (HomComplexR R L M) K t r n htr).hom (φ ⊗ₜ[R] k))).v
+            ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r n htr).hom (φ ⊗ₜ[R] k))).v
             s (s + n) rfl).hom ψ =
           (r + (-(s + n - t)) * r).negOnePow •
             (φ.v (s + n - t) (s + n) (by omega)).hom
@@ -315,57 +316,57 @@ private theorem evaluationFun_comm
         evaluationFun_apply K L M t r n htr φ k s (s + n) rfl ψ
     have hβ₂ :
         (((evaluationFun K L M n).hom
-            ((ιTensorObj (HomComplexR R L M) K t r n htr).hom (φ ⊗ₜ[R] k))).v
+            ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r n htr).hom (φ ⊗ₜ[R] k))).v
             (s + (n + 1) - n) p (by omega)).hom
-              (((HomComplexR R K L).d s (s + (n + 1) - n)).hom ψ) =
+              (((Stacks.CochainComplex.HomComplexR R K L).d s (s + (n + 1) - n)).hom ψ) =
           (r + (-(p - t)) * r).negOnePow •
             (φ.v (p - t) p (by omega)).hom
-              (((((HomComplexR R K L).d s (s + (n + 1) - n)).hom ψ).v
+              (((((Stacks.CochainComplex.HomComplexR R K L).d s (s + (n + 1) - n)).hom ψ).v
                 r (p - t) (by omega)).hom k) := by
       simpa only [ModuleCat.hom_comp, LinearMap.comp_apply] using
         evaluationFun_apply K L M t r n htr φ k (s + (n + 1) - n) p (by omega)
-          (((HomComplexR R K L).d s (s + (n + 1) - n)).hom ψ)
+          (((Stacks.CochainComplex.HomComplexR R K L).d s (s + (n + 1) - n)).hom ψ)
     rw [hβ₁, hβ₂]
-    have hsrc := CochainComplex.ιTensorObj_d R (HomComplexR R L M) K t r n (n + 1)
+    have hsrc := CochainComplex.ιTensorObj_d R (Stacks.CochainComplex.HomComplexR R L M) K t r n (n + 1)
       htr rfl
     have hsrc_apply := DFunLike.congr_fun (congrArg ModuleCat.Hom.hom hsrc)
       (φ ⊗ₜ[R] k)
-    rw [show GradedObject.Monoidal.ιTensorObj (HomComplexR R L M).X K.X t r n htr =
-      ιTensorObj (HomComplexR R L M) K t r n htr from rfl]
+    rw [show GradedObject.Monoidal.ιTensorObj (Stacks.CochainComplex.HomComplexR R L M).X K.X t r n htr =
+      ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r n htr from rfl]
     change _ = (Cochain.v
       ((evaluationFun K L M (n + 1)).hom
-        ((ιTensorObj (HomComplexR R L M) K t r n htr ≫
-          (HomComplexR R L M ⊗ K).d n (n + 1)).hom (φ ⊗ₜ[R] k)))
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t r n htr ≫
+          (Stacks.CochainComplex.HomComplexR R L M ⊗ K).d n (n + 1)).hom (φ ⊗ₜ[R] k)))
       s p hsp).hom ψ
     rw [hsrc_apply]
     simp only [ModuleCat.hom_add, ModuleCat.hom_smul, ModuleCat.hom_comp,
       LinearMap.add_apply, LinearMap.smul_apply, LinearMap.comp_apply]
     simp only [map_add, LinearMap.CompatibleSMul.map_smul]
     change _ = (Cochain.v
-      ((ιTensorObj (HomComplexR R L M) K (t + 1) r (n + 1) (by omega) ≫
+      ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K (t + 1) r (n + 1) (by omega) ≫
           evaluationFun K L M (n + 1)).hom
-          ((((HomComplexR R L M).d t (t + 1)).hom φ) ⊗ₜ[R] k) +
+          ((((Stacks.CochainComplex.HomComplexR R L M).d t (t + 1)).hom φ) ⊗ₜ[R] k) +
         t.negOnePow •
-          (ιTensorObj (HomComplexR R L M) K t (r + 1) (n + 1) (by omega) ≫
+          (ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t (r + 1) (n + 1) (by omega) ≫
             evaluationFun K L M (n + 1)).hom
             (φ ⊗ₜ[R] ((K.d r (r + 1)).hom k))) s p hsp).hom ψ
-    let A : Cochain (HomComplexR R K L) M (n + 1) :=
-      (ιTensorObj (HomComplexR R L M) K (t + 1) r (n + 1) (by omega) ≫
+    let A : Cochain (Stacks.CochainComplex.HomComplexR R K L) M (n + 1) :=
+      (ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K (t + 1) r (n + 1) (by omega) ≫
         evaluationFun K L M (n + 1)).hom
-        ((((HomComplexR R L M).d t (t + 1)).hom φ) ⊗ₜ[R] k)
-    let B : Cochain (HomComplexR R K L) M (n + 1) :=
-      (ιTensorObj (HomComplexR R L M) K t (r + 1) (n + 1) (by omega) ≫
+        ((((Stacks.CochainComplex.HomComplexR R L M).d t (t + 1)).hom φ) ⊗ₜ[R] k)
+    let B : Cochain (Stacks.CochainComplex.HomComplexR R K L) M (n + 1) :=
+      (ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K t (r + 1) (n + 1) (by omega) ≫
         evaluationFun K L M (n + 1)).hom
         (φ ⊗ₜ[R] ((K.d r (r + 1)).hom k))
     change _ = (A.v s p hsp).hom ψ + t.negOnePow • (B.v s p hsp).hom ψ
     have hA : (A.v s p hsp).hom ψ =
         (r + (-(p - (t + 1))) * r).negOnePow •
-          (Cochain.v (((HomComplexR R L M).d t (t + 1)).hom φ)
+          (Cochain.v (((Stacks.CochainComplex.HomComplexR R L M).d t (t + 1)).hom φ)
             (p - (t + 1)) p (by omega)).hom
               ((ψ.v r (p - (t + 1)) (by omega)).hom k) := by
       simpa only [A, ModuleCat.hom_comp, LinearMap.comp_apply] using
         evaluationFun_apply K L M (t + 1) r (n + 1) (by omega)
-          (((HomComplexR R L M).d t (t + 1)).hom φ) k s p hsp ψ
+          (((Stacks.CochainComplex.HomComplexR R L M).d t (t + 1)).hom φ) k s p hsp ψ
     have hB : (B.v s p hsp).hom ψ =
         ((r + 1) + (-(p - t)) * (r + 1)).negOnePow •
           (φ.v (p - t) p (by omega)).hom
@@ -378,7 +379,7 @@ private theorem evaluationFun_comm
     clear hβ₁ hβ₂ hsrc hsrc_apply A B hA hB
     change Cochain L M t at φ
     change Cochain K L s at ψ
-    simp only [HomComplexR_d_apply]
+    simp only [Stacks.CochainComplex.HomComplexR_d_apply]
     rw [δ_v s (s + (n + 1) - n) (by omega) ψ r (p - t) (by omega)
         (p - t - 1) (r + 1) (by omega) rfl,
       δ_v t (t + 1) rfl φ (p - (t + 1)) p (by omega)
@@ -440,8 +441,8 @@ private theorem evaluationFun_comm
       exact aux (p - t - 1) (p - (t + 1)) hidx₃ (by omega) (by omega)
     rw [hMdata, hLdata]
   · have hrel : ¬ (ComplexShape.up ℤ).Rel n n' := by simpa using h
-    rw [(HomComplexR R (HomComplexR R K L) M).shape n n' hrel,
-      (HomComplexR R L M ⊗ K).shape n n' hrel]
+    rw [(Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K L) M).shape n n' hrel,
+      (Stacks.CochainComplex.HomComplexR R L M ⊗ K).shape n n' hrel]
     simp
 
 /-- **Stacks 0A60**.
@@ -451,7 +452,7 @@ total and Hom complexes. -/
 @[stacks 0A60, no_expose]
 noncomputable def chainEvaluation
     (K J I : CochainComplex (ModuleCat R) ℤ) :
-    (HomComplexR R J I ⊗ K) ⟶ HomComplexR R (HomComplexR R K J) I :=
+    (Stacks.CochainComplex.HomComplexR R J I ⊗ K) ⟶ Stacks.CochainComplex.HomComplexR R (Stacks.CochainComplex.HomComplexR R K J) I :=
   { f := evaluationFun K J I
     comm' := fun n n' _ => evaluationFun_comm K J I n n' }
 
@@ -478,9 +479,9 @@ Hom^•(K', J) ⟶ Hom^•(K, J)`. -/
 @[stacks 0A60]
 theorem chainEvaluation_natural_K
     (K K' J I : CochainComplex (ModuleCat.{u} R) ℤ) (f : K ⟶ K') :
-    (HomComplexR R J I ◁ f) ≫ chainEvaluation K' J I =
-      chainEvaluation K J I ≫ Stacks.HomComplex.TensorHomMap.precomp R (HomComplexR R K' J)
-        (HomComplexR R K J) I (Stacks.HomComplex.TensorHomMap.precomp R K K' J f) := by
+    (Stacks.CochainComplex.HomComplexR R J I ◁ f) ≫ chainEvaluation K' J I =
+      chainEvaluation K J I ≫ Stacks.HomComplex.TensorHomMap.precomp R (Stacks.CochainComplex.HomComplexR R K' J)
+        (Stacks.CochainComplex.HomComplexR R K J) I (Stacks.HomComplex.TensorHomMap.precomp R K K' J f) := by
   apply HomologicalComplex.hom_ext
   intro n
   apply GradedObject.Monoidal.tensorObj_ext
@@ -494,26 +495,26 @@ theorem chainEvaluation_natural_K
   apply LinearMap.ext
   intro ψ
   simp only [HomologicalComplex.comp_f]
-  rw [show GradedObject.Monoidal.ιTensorObj (HomComplexR R J I).X K.X t r n htr =
-    ιTensorObj (HomComplexR R J I) K t r n htr from rfl]
-  have hwhisk := ιTensorObj_comp_whiskerLeft (HomComplexR R J I) f t r n htr
+  rw [show GradedObject.Monoidal.ιTensorObj (Stacks.CochainComplex.HomComplexR R J I).X K.X t r n htr =
+    ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr from rfl]
+  have hwhisk := ιTensorObj_comp_whiskerLeft (Stacks.CochainComplex.HomComplexR R J I) f t r n htr
   have hwhisk_apply := DFunLike.congr_fun (congrArg ModuleCat.Hom.hom hwhisk) (φ ⊗ₜ[R] k)
   change (Cochain.v ((evaluationFun K' J I n).hom
-    ((ιTensorObj (HomComplexR R J I) K t r n htr ≫
-      (HomComplexR R J I ◁ f).f n).hom (φ ⊗ₜ[R] k))) s p hsp).hom ψ = _
+    ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr ≫
+      (Stacks.CochainComplex.HomComplexR R J I ◁ f).f n).hom (φ ⊗ₜ[R] k))) s p hsp).hom ψ = _
   rw [hwhisk_apply]
   change (Cochain.v
-    ((ιTensorObj (HomComplexR R J I) K' t r n htr ≫ evaluationFun K' J I n).hom
+    ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K' t r n htr ≫ evaluationFun K' J I n).hom
       (φ ⊗ₜ[R] ((f.f r).hom k))) s p hsp).hom ψ = _
   rw [evaluationFun_apply K' J I t r n htr φ ((f.f r).hom k) s p hsp ψ]
   let g := Stacks.HomComplex.TensorHomMap.precomp R K K' J f
-  let β : Cochain (HomComplexR R K J) I n :=
-    (ιTensorObj (HomComplexR R J I) K t r n htr ≫ evaluationFun K J I n).hom (φ ⊗ₜ[R] k)
+  let β : Cochain (Stacks.CochainComplex.HomComplexR R K J) I n :=
+    (ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr ≫ evaluationFun K J I n).hom (φ ⊗ₜ[R] k)
   have hR :
       (Cochain.v
-        ((ιTensorObj (HomComplexR R J I) K t r n htr ≫
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr ≫
           (chainEvaluation K J I).f n ≫
-            (Stacks.HomComplex.TensorHomMap.precomp R (HomComplexR R K' J) (HomComplexR R K J) I
+            (Stacks.HomComplex.TensorHomMap.precomp R (Stacks.CochainComplex.HomComplexR R K' J) (Stacks.CochainComplex.HomComplexR R K J) I
               g).f n).hom
           (φ ⊗ₜ[R] k)) s p hsp).hom ψ =
         (β.v s p hsp).hom ((g.f s).hom ψ) := by
@@ -546,8 +547,8 @@ target. -/
 theorem chainEvaluation_natural_J
     (K J J' I : CochainComplex (ModuleCat.{u} R) ℤ) (f : J ⟶ J') :
     (Stacks.HomComplex.TensorHomMap.precomp R J J' I f ▷ K) ≫ chainEvaluation K J I =
-      chainEvaluation K J' I ≫ Stacks.HomComplex.TensorHomMap.precomp R (HomComplexR R K J)
-        (HomComplexR R K J') I (Stacks.HomComplex.TensorHomMap.postcomp R K J J' f) := by
+      chainEvaluation K J' I ≫ Stacks.HomComplex.TensorHomMap.precomp R (Stacks.CochainComplex.HomComplexR R K J)
+        (Stacks.CochainComplex.HomComplexR R K J') I (Stacks.HomComplex.TensorHomMap.postcomp R K J J' f) := by
   apply HomologicalComplex.hom_ext
   intro n
   apply GradedObject.Monoidal.tensorObj_ext
@@ -561,27 +562,27 @@ theorem chainEvaluation_natural_J
   apply LinearMap.ext
   intro ψ
   simp only [HomologicalComplex.comp_f]
-  rw [show GradedObject.Monoidal.ιTensorObj (HomComplexR R J' I).X K.X t r n htr =
-    ιTensorObj (HomComplexR R J' I) K t r n htr from rfl]
+  rw [show GradedObject.Monoidal.ιTensorObj (Stacks.CochainComplex.HomComplexR R J' I).X K.X t r n htr =
+    ιTensorObj (Stacks.CochainComplex.HomComplexR R J' I) K t r n htr from rfl]
   let F := Stacks.HomComplex.TensorHomMap.precomp R J J' I f
   let g := Stacks.HomComplex.TensorHomMap.postcomp R K J J' f
   have hwhisk := ιTensorObj_comp_whiskerRight F K t r n htr
   have hwhisk_apply := DFunLike.congr_fun (congrArg ModuleCat.Hom.hom hwhisk) (φ ⊗ₜ[R] k)
   change (Cochain.v ((evaluationFun K J I n).hom
-    ((ιTensorObj (HomComplexR R J' I) K t r n htr ≫ (F ▷ K).f n).hom
+    ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J' I) K t r n htr ≫ (F ▷ K).f n).hom
       (φ ⊗ₜ[R] k))) s p hsp).hom ψ = _
   rw [hwhisk_apply]
   change (Cochain.v
-    ((ιTensorObj (HomComplexR R J I) K t r n htr ≫ evaluationFun K J I n).hom
+    ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr ≫ evaluationFun K J I n).hom
       (((F.f t).hom φ) ⊗ₜ[R] k)) s p hsp).hom ψ = _
   rw [evaluationFun_apply K J I t r n htr ((F.f t).hom φ) k s p hsp ψ]
-  let β : Cochain (HomComplexR R K J') I n :=
-    (ιTensorObj (HomComplexR R J' I) K t r n htr ≫ evaluationFun K J' I n).hom (φ ⊗ₜ[R] k)
+  let β : Cochain (Stacks.CochainComplex.HomComplexR R K J') I n :=
+    (ιTensorObj (Stacks.CochainComplex.HomComplexR R J' I) K t r n htr ≫ evaluationFun K J' I n).hom (φ ⊗ₜ[R] k)
   have hR :
       (Cochain.v
-        ((ιTensorObj (HomComplexR R J' I) K t r n htr ≫
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J' I) K t r n htr ≫
           (chainEvaluation K J' I).f n ≫
-            (Stacks.HomComplex.TensorHomMap.precomp R (HomComplexR R K J) (HomComplexR R K J') I
+            (Stacks.HomComplex.TensorHomMap.precomp R (Stacks.CochainComplex.HomComplexR R K J) (Stacks.CochainComplex.HomComplexR R K J') I
               g).f n).hom
           (φ ⊗ₜ[R] k)) s p hsp).hom ψ =
         (β.v s p hsp).hom ((g.f s).hom ψ) := by
@@ -622,7 +623,7 @@ evaluation. -/
 theorem chainEvaluation_natural_I
     (K J I I' : CochainComplex (ModuleCat.{u} R) ℤ) (f : I ⟶ I') :
     (Stacks.HomComplex.TensorHomMap.postcomp R J I I' f ▷ K) ≫ chainEvaluation K J I' =
-      chainEvaluation K J I ≫ Stacks.HomComplex.TensorHomMap.postcomp R (HomComplexR R K J) I I' f
+      chainEvaluation K J I ≫ Stacks.HomComplex.TensorHomMap.postcomp R (Stacks.CochainComplex.HomComplexR R K J) I I' f
         := by
   apply HomologicalComplex.hom_ext
   intro n
@@ -637,26 +638,26 @@ theorem chainEvaluation_natural_I
   apply LinearMap.ext
   intro ψ
   simp only [HomologicalComplex.comp_f]
-  rw [show GradedObject.Monoidal.ιTensorObj (HomComplexR R J I).X K.X t r n htr =
-    ιTensorObj (HomComplexR R J I) K t r n htr from rfl]
+  rw [show GradedObject.Monoidal.ιTensorObj (Stacks.CochainComplex.HomComplexR R J I).X K.X t r n htr =
+    ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr from rfl]
   let F := Stacks.HomComplex.TensorHomMap.postcomp R J I I' f
   have hwhisk := ιTensorObj_comp_whiskerRight F K t r n htr
   have hwhisk_apply := DFunLike.congr_fun (congrArg ModuleCat.Hom.hom hwhisk) (φ ⊗ₜ[R] k)
   change (Cochain.v ((evaluationFun K J I' n).hom
-    ((ιTensorObj (HomComplexR R J I) K t r n htr ≫ (F ▷ K).f n).hom
+    ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr ≫ (F ▷ K).f n).hom
       (φ ⊗ₜ[R] k))) s p hsp).hom ψ = _
   rw [hwhisk_apply]
   change (Cochain.v
-    ((ιTensorObj (HomComplexR R J I') K t r n htr ≫ evaluationFun K J I' n).hom
+    ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I') K t r n htr ≫ evaluationFun K J I' n).hom
       (((F.f t).hom φ) ⊗ₜ[R] k)) s p hsp).hom ψ = _
   rw [evaluationFun_apply K J I' t r n htr ((F.f t).hom φ) k s p hsp ψ]
-  let β : Cochain (HomComplexR R K J) I n :=
-    (ιTensorObj (HomComplexR R J I) K t r n htr ≫ evaluationFun K J I n).hom (φ ⊗ₜ[R] k)
+  let β : Cochain (Stacks.CochainComplex.HomComplexR R K J) I n :=
+    (ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr ≫ evaluationFun K J I n).hom (φ ⊗ₜ[R] k)
   have hR :
       (Cochain.v
-        ((ιTensorObj (HomComplexR R J I) K t r n htr ≫
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t r n htr ≫
           (chainEvaluation K J I).f n ≫
-            (Stacks.HomComplex.TensorHomMap.postcomp R (HomComplexR R K J) I I' f).f n).hom
+            (Stacks.HomComplex.TensorHomMap.postcomp R (Stacks.CochainComplex.HomComplexR R K J) I I' f).f n).hom
           (φ ⊗ₜ[R] k)) s p hsp).hom ψ =
         (f.f p).hom ((β.v s p hsp).hom ψ) := by
     change ((β.comp (Cochain.ofHom f) (add_zero n)).v s p hsp).hom ψ = _
@@ -766,7 +767,7 @@ private theorem cochainSingleLinearMap_v_ne
 Koszul sign of evaluation. -/
 private noncomputable def restrictEvaluation
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n s : ℤ) :
-    Cochain (HomComplexR R K L) M n →ₗ[R]
+    Cochain (Stacks.CochainComplex.HomComplexR R K L) M n →ₗ[R]
       (∀ T : Triplet (n - s), (K.X s →ₗ[R] L.X T.p) →ₗ[R] M.X T.q) where
   toFun β T := (s + (-T.p) * s).negOnePow •
     ((β.v (T.p - s) T.q (by have := T.hpq; omega)).hom.comp
@@ -782,7 +783,7 @@ private noncomputable def restrictEvaluation
 
 private theorem restrictEvaluation_apply
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n s : ℤ)
-    (β : Cochain (HomComplexR R K L) M n) (T : Triplet (n - s))
+    (β : Cochain (Stacks.CochainComplex.HomComplexR R K L) M n) (T : Triplet (n - s))
     (g : K.X s →ₗ[R] L.X T.p) :
     restrictEvaluation K L M n s β T g = (s + (-T.p) * s).negOnePow •
       (β.v (T.p - s) T.q (by have := T.hpq; omega)).hom
@@ -798,12 +799,12 @@ theorem chainEvaluation_tmul
     (ha : s + q = a) (hp : a + t = p)
     (φ : Cochain J I t) (k : K.X s) (ψ : Cochain K J q) :
     ((((chainEvaluation K J I).f n).hom
-      ((ιTensorObj (HomComplexR R J I) K t s n hn).hom (φ ⊗ₜ[R] k))).v
+      ((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t s n hn).hom (φ ⊗ₜ[R] k))).v
         q p hq).hom ψ =
       (s + (-a) * s).negOnePow •
         (φ.v a p hp).hom ((ψ.v s a ha).hom k) := by
   have ha' : p - t = a := by omega
-  change (((ιTensorObj (HomComplexR R J I) K t s n hn ≫
+  change (((ιTensorObj (Stacks.CochainComplex.HomComplexR R J I) K t s n hn ≫
     evaluationFun K J I n).hom (φ ⊗ₜ[R] k)).v q p hq).hom ψ = _
   have he := evaluationFun_apply K J I t s n hn φ k q p hq ψ
   have hcomponent :
@@ -827,7 +828,7 @@ private theorem restrictEvaluation_tmul_self
     (φ : Cochain L M (n - s)) (k : K.X s) :
     restrictEvaluation K L M n s
       (((chainEvaluation K L M).f n).hom
-        ((ιTensorObj (HomComplexR R L M) K (n - s) s n (by omega)).hom (φ ⊗ₜ[R] k))) =
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K (n - s) s n (by omega)).hom (φ ⊗ₜ[R] k))) =
       cochainTensorEvaluationEquiv (K.X s) L M (n - s) (φ ⊗ₜ[R] k) := by
   ext T g
   rw [restrictEvaluation_apply, chainEvaluation_tmul K L M (n - s) s n (T.p-s) T.q T.p
@@ -841,7 +842,7 @@ private theorem restrictEvaluation_tmul_ne
     (φ : Cochain L M (n - r)) (k : K.X r) :
     restrictEvaluation K L M n s
       (((chainEvaluation K L M).f n).hom
-        ((ιTensorObj (HomComplexR R L M) K (n - r) r n (by omega)).hom (φ ⊗ₜ[R] k))) = 0 := by
+        ((ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K (n - r) r n (by omega)).hom (φ ⊗ₜ[R] k))) = 0 := by
   ext T g
   rw [restrictEvaluation_apply, chainEvaluation_tmul K L M (n - r) r n (T.p-s) T.q
     (r + (T.p-s)) (by omega) (by have := T.hpq; omega) rfl (by have := T.hpq; omega)]
@@ -879,7 +880,7 @@ private theorem restrictEvaluation_eq_zero
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n s : ℤ)
     (h : ∀ a p : ℤ, a + (n - s) = p →
       IsZero (K.X s) ∨ IsZero (L.X a) ∨ IsZero (M.X p))
-    (β : Cochain (HomComplexR R K L) M n) :
+    (β : Cochain (Stacks.CochainComplex.HomComplexR R K L) M n) :
     restrictEvaluation K L M n s β = 0 := by
   ext T g
   rw [restrictEvaluation_apply]
@@ -911,7 +912,7 @@ private theorem sum_cochainSingleLinearMap_eq_self
 
 private theorem evaluation_component_eq_zero_of_restrict
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n s a q p : ℤ)
-    (ha : s + q = a) (hp : q + n = p) (β : Cochain (HomComplexR R K L) M n)
+    (ha : s + q = a) (hp : q + n = p) (β : Cochain (Stacks.CochainComplex.HomComplexR R K L) M n)
     (hβ : restrictEvaluation K L M n s β = 0) (g : K.X s →ₗ[R] L.X a) :
     (β.v q p hp).hom (cochainSingleLinearMap K L ⟨s, a, ha⟩ g) = 0 := by
   have hq : q = a - s := by omega
@@ -928,7 +929,7 @@ private theorem restrictEvaluation_injective
     (K L M : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) (S : Finset ℤ)
     (h : ∀ s ∉ S, ∀ a p : ℤ, a + (n - s) = p →
       IsZero (K.X s) ∨ IsZero (L.X a) ∨ IsZero (M.X p)) :
-    Function.Injective (fun β : Cochain (HomComplexR R K L) M n =>
+    Function.Injective (fun β : Cochain (Stacks.CochainComplex.HomComplexR R K L) M n =>
       fun s => restrictEvaluation K L M n s β) := by
   change Function.Injective (LinearMap.pi (fun s => restrictEvaluation K L M n s))
   refine LinearMap.ker_eq_bot.mp (LinearMap.ker_eq_bot'.mpr fun β hβ => ?_)
@@ -956,7 +957,7 @@ private theorem evaluation_bijective_of_support
   classical
   let F := ((chainEvaluation K L M).f n).hom
   let E (s : ℤ) := cochainTensorEvaluationEquiv (K.X s) L M (n - s)
-  let I (s : ℤ) := (ιTensorObj (HomComplexR R L M) K (n - s) s n (by omega)).hom
+  let I (s : ℤ) := (ιTensorObj (Stacks.CochainComplex.HomComplexR R L M) K (n - s) s n (by omega)).hom
   let P (s : ℤ) := (E s).symm.toLinearMap.comp (restrictEvaluation K L M n s)
   have hself (s : ℤ) (x : Cochain L M (n - s) ⊗[R] K.X s) : P s (F (I s x)) = x := by
     induction x using TensorProduct.inductionOn with
@@ -972,7 +973,7 @@ private theorem evaluation_bijective_of_support
       rw [restrictEvaluation_tmul_ne K L M n s r h, map_zero]
     | add x y hx hy => simp only [map_add, hx, hy, add_zero]
   let G := ∑ s ∈ S, (I s).comp (P s)
-  have hG (β : Cochain (HomComplexR R K L) M n) :
+  have hG (β : Cochain (Stacks.CochainComplex.HomComplexR R K L) M n) :
       G β = ∑ s ∈ S, I s (P s β) := by
     simp only [G, LinearMap.sum_apply, LinearMap.comp_apply]
     rfl
@@ -987,7 +988,7 @@ private theorem evaluation_bijective_of_support
       · exact fun b _ hbr => by rw [hne b r (Ne.symm hbr), map_zero]
       · exact absurd hr
     · simp only [cochainTensor_eq_zero K L M n r (hS r hr) (φ ⊗ₜ[R] k), map_zero]
-  have hFG (β : Cochain (HomComplexR R K L) M n) : F (G β) = β := by
+  have hFG (β : Cochain (Stacks.CochainComplex.HomComplexR R K L) M n) : F (G β) = β := by
     refine restrictEvaluation_injective K L M n S hS (funext fun s => (E s).symm.injective ?_)
     change P s (F (G β)) = P s β
     rw [hG, map_sum, map_sum]
@@ -1052,15 +1053,16 @@ theorem homComplex_braiding_sign_eq_evaluation_sign
           ((β_ (A.X p) (B.X q)).hom ≫
             ιTensorObj B A q p n (by simpa [add_comm] using h)))
     (K J : CochainComplex (ModuleCat.{u} R) ℤ) (a r : ℤ) :
-    ιTensorObj K (HomComplexR R K J) r (a - r) a (by omega) ≫
-        (s.toBraidedCategory.braiding K (HomComplexR R K J)).hom.f a =
+    ιTensorObj K (Stacks.CochainComplex.HomComplexR R K J) r (a - r) a (by omega) ≫
+        (s.toBraidedCategory.braiding K (Stacks.CochainComplex.HomComplexR R K J)).hom.f a =
       ((r + (-a) * r).negOnePow : ℤˣ) •
-        ((β_ (K.X r) ((HomComplexR R K J).X (a - r))).hom ≫
-          ιTensorObj (HomComplexR R K J) K (a - r) r a (by omega)) := by
-  rw [hKoszul K (HomComplexR R K J) r (a - r) a (by omega)]
+        ((β_ (K.X r) ((Stacks.CochainComplex.HomComplexR R K J).X (a - r))).hom ≫
+          ιTensorObj (Stacks.CochainComplex.HomComplexR R K J) K (a - r) r a (by omega)) := by
+  rw [hKoszul K (Stacks.CochainComplex.HomComplexR R K J) r (a - r) a (by omega)]
   congr 1
   rw [Int.negOnePow_eq_iff]
   rw [show r * (a - r) - (r + -a * r) = 2 * (a * r) - r * (r + 1) by ring]
   exact Even.sub (even_two_mul (a * r)) r.even_mul_succ_self
 
 end ChainEvaluation
+end Stacks

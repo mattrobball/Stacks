@@ -49,9 +49,11 @@ every fibre is a groupoid" is Stacks `003V`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 /-- A functor `p : 𝒮 ⥤ 𝒞` is *fibered in groupoids* (Stacks Project tag 003S). -/
 structure IsFiberedInGroupoids {𝒮 𝒞 : Type*} [Category 𝒮] [Category 𝒞]
@@ -68,3 +70,4 @@ structure IsFiberedInGroupoids {𝒮 𝒞 : Type*} [Category 𝒮] [Category �
     f ≫ p.map φ = p.map ψ → ∃! χ : z ⟶ y, p.map χ = f ∧ χ ≫ φ = ψ
 
 end CategoryTheory.Functor
+end Stacks

@@ -187,8 +187,8 @@ namespace AlgebraicGeometry.RingedSite
 
 /-- A ringed site, regarded as a ringed site for a coarser topology: the structure sheaf for the
 finer topology is a sheaf for the coarser one. -/
-abbrev ofLe (S : RingedSite.{u, w, r}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J) :
-    RingedSite.{u, w, r} where
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSite.ofLe (S : Stacks.AlgebraicGeometry.RingedSite.{u, w, r}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J) :
+    Stacks.AlgebraicGeometry.RingedSite.{u, w, r} where
   C := S.C
   J := J'
   O := ⟨S.O.obj, S.O.property.of_le h⟩

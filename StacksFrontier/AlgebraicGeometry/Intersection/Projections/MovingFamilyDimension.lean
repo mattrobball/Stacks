@@ -72,13 +72,15 @@ index type, since `⊥` is absorbing for the addition of `WithBot ℕ∞`.
 * [Stacks Project, Tag 0B7I](https://stacks.math.columbia.edu/tag/0B7I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- **The image of a continuous closed surjection has no bigger dimension than its source.**
 Specializations lift along a closed map, so this is the closed-map case of
@@ -118,13 +120,14 @@ theorem topologicalKrullDim_add_one_le_of_ne_univ {X : Type*}
 end Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The local form of the bound, over a one-point base: the local dimension of `X` at a point
 is at most the local dimension there of the fibre of `f` through it, plus the local dimension
 of `Y` at its image. Over a one-point base the outer two fibres of the composition
 `X ⟶ Y ⟶ S` are `X` and `Y` themselves, so this is Stacks Tag 02JS. -/
-private lemma topologicalKrullDimAt_le_add_of_subsingleton {X Y S : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ S) [Subsingleton S] [LocallyOfFiniteType f] [LocallyOfFiniteType g] (x : X) :
+private lemma topologicalKrullDimAt_le_add_of_subsingleton {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ S) [Subsingleton S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] (x : X) :
     topologicalKrullDimAt X x ≤
       topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) + topologicalKrullDimAt Y (f x) := by
   rw [topologicalKrullDimAt_eq_fiber_of_subsingleton (f ≫ g) x,
@@ -141,13 +144,13 @@ dim X ≤ dim Y + sup_x dim_x X_{f(x)},
 
 the supremum being over the points `x` of `X` and `X_{f(x)}` the fibre of `f` through `x`. -/
 @[ega "IV 10.6.1" "(iii), special case", sga "6 X 3.3" "special case"]
-theorem topologicalKrullDim_le_add_iSup_fiber (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f] [LocallyOfFiniteType g] :
+theorem topologicalKrullDim_le_add_iSup_fiber (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g] :
     topologicalKrullDim X ≤
       topologicalKrullDim Y + ⨆ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [Stacks.TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x => ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← Stacks.TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   exact (topologicalKrullDimAt_le_add_of_subsingleton f g x).trans
     ((le_of_eq (add_comm _ _)).trans
       (add_le_add (topologicalKrullDimAt_le_topologicalKrullDim (f x))
@@ -157,8 +160,8 @@ theorem topologicalKrullDim_le_add_iSup_fiber (k : Type u) [Field k] {X Y : Sche
 `f : X ⟶ Y` has dimension at most `d` at every point of `X`, and `Y` has dimension at most `e`,
 then `X` has dimension at most `e + d`. Both morphisms are assumed locally of finite type over
 the base field; no flatness is needed, the bound being an inequality. -/
-theorem topologicalKrullDim_le_of_forall_fiber_le (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ Spec (.of k)) [LocallyOfFiniteType f] [LocallyOfFiniteType g]
+theorem topologicalKrullDim_le_of_forall_fiber_le (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g]
     {d e : WithBot ℕ∞} (hY : topologicalKrullDim Y ≤ e)
     (hfib : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) ≤ d) :
     topologicalKrullDim X ≤ e + d :=
@@ -167,3 +170,4 @@ theorem topologicalKrullDim_le_of_forall_fiber_le (k : Type u) [Field k] {X Y : 
 end AlgebraicGeometry
 
 end
+end Stacks

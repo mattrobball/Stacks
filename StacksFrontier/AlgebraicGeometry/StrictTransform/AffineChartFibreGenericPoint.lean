@@ -82,11 +82,11 @@ fibre of `A ⊗_R T` over `q` is a domain.
 
 That fibre is the base change along the field extension `κ(p) ⟶ κ(q)` of the fibre of `A` over
 `p = q ∩ R`, which is a domain precisely because the latter is *geometrically* integral. -/
-public theorem isDomain_fiber_tensorProduct_of_geometricallyIntegral_fibres
+public theorem _root_.Stacks.isDomain_fiber_tensorProduct_of_geometricallyIntegral_fibres
     {R A T : Type u} [CommRing R] [CommRing A] [CommRing T] [Algebra R A] [Algebra R T]
     (hfibre : ∀ (p : Ideal R) (hp : p.IsPrime),
       letI := hp
-      Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
+      Stacks.Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
     (q : Ideal T) [q.IsPrime] :
     letI : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
     IsDomain (q.Fiber (A ⊗[R] T)) := by
@@ -109,7 +109,7 @@ public theorem isDomain_fiber_tensorProduct_of_geometricallyIntegral_fibres
         ((Algebra.IsPushout.cancelBaseChangeAlg R A T B q.ResidueField).symm.toRingEquiv.trans
           (Algebra.TensorProduct.comm T B q.ResidueField).toRingEquiv))
   have hright : IsDomain (p.Fiber A ⊗[p.ResidueField] q.ResidueField) :=
-    (Algebra.isGeometricallyIntegral_iff_isDomain_tensorProduct
+    (Stacks.Algebra.isGeometricallyIntegral_iff_isDomain_tensorProduct
       p.ResidueField (p.Fiber A)).mp (hfibre p inferInstance) q.ResidueField
   have hleft : IsDomain (q.ResidueField ⊗[p.ResidueField] p.Fiber A) :=
     (Algebra.TensorProduct.comm p.ResidueField q.ResidueField
@@ -121,7 +121,7 @@ and any `R`-algebra `T`, the ring `A ⊗_R T` is flat over `T`.
 
 This is `Module.Flat.baseChange` read through `Algebra.TensorProduct.comm`, the base change being
 written with the new base on the right. -/
-public theorem Module.Flat.tensorProduct_right {R A T : Type u} [CommRing R] [CommRing A]
+public theorem _root_.Stacks.Module.Flat.tensorProduct_right {R A T : Type u} [CommRing R] [CommRing A]
     [CommRing T] [Algebra R A] [Algebra R T] [Module.Flat R A] :
     letI : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
     Module.Flat T (A ⊗[R] T) := by
@@ -137,45 +137,45 @@ the extension `qB` of `q` to `B = A ⊗_R T` along `Algebra.TensorProduct.includ
 
 `B` is flat over `T` and its fibre over `q` is a domain, which is exactly the hypothesis of
 `Ideal.isPrime_map_of_flat_of_isDomain_fiber'`. -/
-public theorem Ideal.isPrime_map_includeRight_of_geometricallyIntegral_fibres
+public theorem _root_.Stacks.Ideal.isPrime_map_includeRight_of_geometricallyIntegral_fibres
     {R A T : Type u} [CommRing R] [CommRing A] [CommRing T] [Algebra R A] [Algebra R T]
     [Module.Flat R A]
     (hfibre : ∀ (p : Ideal R) (hp : p.IsPrime),
       letI := hp
-      Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
+      Stacks.Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
     (q : Ideal T) [q.IsPrime] :
     (Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) q).IsPrime := by
   let : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
-  have : Module.Flat T (A ⊗[R] T) := Module.Flat.tensorProduct_right
-  exact Ideal.isPrime_map_of_flat_of_isDomain_fiber' (S := A ⊗[R] T) q
-    (isDomain_fiber_tensorProduct_of_geometricallyIntegral_fibres hfibre q)
+  have : Module.Flat T (A ⊗[R] T) := Stacks.Module.Flat.tensorProduct_right
+  exact Stacks.Ideal.isPrime_map_of_flat_of_isDomain_fiber' (S := A ⊗[R] T) q
+    (Stacks.isDomain_fiber_tensorProduct_of_geometricallyIntegral_fibres hfibre q)
 
 /-- **The generic point of a fibre of an affine base change lies over that fibre.** Under the
 hypotheses of `Ideal.isPrime_map_includeRight_of_geometricallyIntegral_fibres` the extension `qB`
 contracts to `q` again.
 
 `B` is flat over `T` and `qB` is prime, which is `comap_map_eq_of_flat_isPrime`. -/
-public theorem Ideal.comap_map_includeRight_of_geometricallyIntegral_fibres
+public theorem _root_.Stacks.Ideal.comap_map_includeRight_of_geometricallyIntegral_fibres
     {R A T : Type u} [CommRing R] [CommRing A] [CommRing T] [Algebra R A] [Algebra R T]
     [Module.Flat R A]
     (hfibre : ∀ (p : Ideal R) (hp : p.IsPrime),
       letI := hp
-      Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
+      Stacks.Algebra.IsGeometricallyIntegral p.ResidueField (p.Fiber A))
     (q : Ideal T) [q.IsPrime] :
     letI : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
     Ideal.comap (algebraMap T (A ⊗[R] T))
         (Ideal.map (Algebra.TensorProduct.includeRight : T →ₐ[R] A ⊗[R] T) q) = q := by
   let : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
-  have hflat : Module.Flat T (A ⊗[R] T) := Module.Flat.tensorProduct_right
-  exact comap_map_eq_of_flat_isPrime (algebraMap T (A ⊗[R] T))
+  have hflat : Module.Flat T (A ⊗[R] T) := Stacks.Module.Flat.tensorProduct_right
+  exact Stacks.comap_map_eq_of_flat_isPrime (algebraMap T (A ⊗[R] T))
     (RingHom.flat_algebraMap_iff.mpr hflat) q
-    (Ideal.isPrime_map_includeRight_of_geometricallyIntegral_fibres hfibre q)
+    (Stacks.Ideal.isPrime_map_includeRight_of_geometricallyIntegral_fibres hfibre q)
 
 /-- **The generic point of a fibre is below every point of that fibre.** Any ideal `P` of
 `B = A ⊗_R T` contracting to the prime `q` of `T` contains the extension `qB`.
 
 No hypothesis on `A` is needed: `qB` is the smallest ideal of `B` contracting into `q`. -/
-public theorem Ideal.map_includeRight_le_of_comap_eq {R A T : Type u} [CommRing R] [CommRing A]
+public theorem _root_.Stacks.Ideal.map_includeRight_le_of_comap_eq {R A T : Type u} [CommRing R] [CommRing A]
     [CommRing T] [Algebra R A] [Algebra R T] (q : Ideal T) (P : Ideal (A ⊗[R] T)) :
     letI : Algebra T (A ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
     Ideal.comap (algebraMap T (A ⊗[R] T)) P = q →

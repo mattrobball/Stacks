@@ -65,15 +65,17 @@ surjectivity `AlgebraicGeometry.Stack.localEssSurj_diagonalMapDiag`.
 * [Stacks Project, Tag 0CJ0](https://stacks.math.columbia.edu/tag/0CJ0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
 /-- **Étaleness of `Δ_f` gives étaleness of the diagonal on a chart.** Let `f : 𝒳 ⟶ 𝒴` be a
@@ -90,14 +92,14 @@ theorem isEtale_diagonal_of_isRelativelyEtale_relativeDiagonal (f : 𝒳 ⟶ �
     (hV : IsAlgebraicSpace B S hS V)
     (b : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴)
     (k : fibredCategory B S hS U ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
     (hk : IsRelativelyEtale B S hS k)
     (hΔ : IsRelativelyEtale B S hS (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom)) :
     Space.IsEtale B S hS (pullback.diagonal
       (representingMap B S hS (fibredCategory B S hS U) (fibredCategory B S hS V) U V
         (StacksRepresentableCFG.EquivalenceOver.refl _)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (k ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (k ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom b.hom).snd))) := by
   have hΔ' : IsRelativelyEtale B S hS (relativeDiagonal.{u, u, u + 1} B S hS
       (twoFibreProductAlgebraicStack B S hS f b).val (algebraicSpaceStack.{u, w} B S hS V hV).val
@@ -131,7 +133,7 @@ theorem isRelativelyEtale_relativeDiagonal_of_isEtale_diagonal (f : 𝒳 ⟶ �
     (hbSurj : IsSurjective B S hS b) (hbFlat : AlgebraicStacks.IsFlat B S hS b)
     (hbLfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS b)
     (k : fibredCategory B S hS U ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
     (hk : IsRelativelyEtale B S hS k)
     (hksurj : HasRelativeProperty.{u, u, u + 1, u} B S hS (Space.surjectiveMorphismProperty B S hS)
       k hk.1)
@@ -139,7 +141,7 @@ theorem isRelativelyEtale_relativeDiagonal_of_isEtale_diagonal (f : 𝒳 ⟶ �
       (representingMap B S hS (fibredCategory B S hS U) (fibredCategory B S hS V) U V
         (StacksRepresentableCFG.EquivalenceOver.refl _)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
-        (k ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (k ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           f.hom b.hom).snd)))) :
     IsRelativelyEtale B S hS (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val 𝒴.val f.hom) := by
   have hΔ' := isRelativelyEtale_relativeDiagonal_of_comp B S hS k
@@ -178,20 +180,20 @@ theorem isEtale_diagonal_of_etaleSmoothDiagram (f : 𝒳 ⟶ 𝒴)
     (a : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (b : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴) (h : U ⟶ V)
     (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom)
-    (hk : ∀ (Q : Bicategory.TwoCommSq b.hom f.hom) (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q),
+    (hk : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom) (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom (diagramCone B S hS f.hom a.hom b.hom h η) Q),
         IsRelativelyEtale B S hS k.hom) :
     Space.IsEtale B S hS (pullback.diagonal h) := by
-  have hJ : Bicategory.IsTwoFibreProduct
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
-    Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hJ : CategoryTheory.Bicategory.IsTwoFibreProduct
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).swap :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom b.hom)
-  let k := Bicategory.twoFibreProductPreHom hJ (diagramCone B S hS f.hom a.hom b.hom h η)
+  let k := CategoryTheory.Bicategory.twoFibreProductPreHom hJ (diagramCone B S hS f.hom a.hom b.hom h η)
   have heq : representingMap B S hS (fibredCategory B S hS U) (fibredCategory B S hS V) U V
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (k.hom ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (k.hom ≫ (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         f.hom b.hom).snd) = h :=
     (representingMap_congr_twoIso B S hS (𝒜 := fibredCategory B S hS U)
       (𝒞 := fibredCategory B S hS V) U V (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -202,27 +204,27 @@ theorem isEtale_diagonal_of_etaleSmoothDiagram (f : 𝒳 ⟶ 𝒴)
 
 /-- Composites of 1-morphisms which are surjective on objects are surjective on objects. -/
 private theorem isSurjectiveOnObjects_comp_hom
-    {𝒰 𝒱 𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 𝒱 𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (c : 𝒰 ⟶ 𝒱) (g : 𝒱 ⟶ 𝒲)
-    (hc : IsSurjectiveOnObjects B S hS 𝒰.val.p 𝒱.val.p (CatFiberedInGroupoids.homFunctor c))
-    (hg : IsSurjectiveOnObjects B S hS 𝒱.val.p 𝒲.val.p (CatFiberedInGroupoids.homFunctor g)) :
-    IsSurjectiveOnObjects B S hS 𝒰.val.p 𝒲.val.p (CatFiberedInGroupoids.homFunctor (c ≫ g)) :=
+    (hc : IsSurjectiveOnObjects B S hS 𝒰.val.p 𝒱.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor c))
+    (hg : IsSurjectiveOnObjects B S hS 𝒱.val.p 𝒲.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor g)) :
+    IsSurjectiveOnObjects B S hS 𝒰.val.p 𝒲.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor (c ≫ g)) :=
   isSurjectiveOnObjects_comp B S hS 𝒰.val.p 𝒱.val.p 𝒲.val.p
-    (CatFiberedInGroupoids.homFunctor c) (CatFiberedInGroupoids.homFunctor g)
-    (CatFiberedInGroupoids.homFunctor_comp_p g) hc hg
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor c) (CategoryTheory.CatFiberedInGroupoids.homFunctor g)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) hc hg
 
 /-- A Deligne–Mumford stack admits a relatively étale 1-morphism which is surjective on objects
 from the fibred category of a representable presheaf. -/
 private theorem exists_isRelativelyEtale_fibredCategory_yoneda_of_isDeligneMumfordStack
-    {𝒜 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (h𝒜 : IsDeligneMumfordStack.{u, w} B S hS 𝒜.val) :
     ∃ (W : BigFppfOver B S hS) (c : fibredCategory B S hS (yoneda.obj W) ⟶ 𝒜),
       IsRelativelyEtale B S hS c ∧
       IsSurjectiveOnObjects B S hS (fibredCategory B S hS (yoneda.obj W)).val.p 𝒜.val.p
-        (CatFiberedInGroupoids.homFunctor c) := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor c) := by
   obtain ⟨W, pres, hpreset, hpressu⟩ :=
     exists_etalePresentation_of_isDeligneMumfordStack.{u, w} B S hS h𝒜
-  let eU := PresheafOfCategories.sliceElementsEquivalenceOver W
+  let eU := CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver W
   let aInv : fibredCategory B S hS (yoneda.obj W) ⟶ schemeFibredCategory B S hS W :=
     equivalenceOverInvMap B S hS (yoneda.obj W) eU
   have haInv : Functor.IsEquivalence aInv.hom.toFunctor := by
@@ -237,14 +239,14 @@ private theorem exists_isRelativelyEtale_fibredCategory_yoneda_of_isDeligneMumfo
 on objects. If `c` into `R.pt` is surjective on objects, so is `c` followed by the first
 projection. -/
 private theorem isSurjectiveOnObjects_comp_fst
-    {𝒰 𝒱 𝒲 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (g : 𝒱 ⟶ 𝒲) (f : 𝒵 ⟶ 𝒲) (R : Bicategory.TwoCommSq f g)
-    (hR : Bicategory.IsTwoFibreProduct R) (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
-    (hgsu : IsSurjectiveOnObjects B S hS 𝒱.val.p 𝒲.val.p (CatFiberedInGroupoids.homFunctor g))
+    {𝒰 𝒱 𝒲 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (g : 𝒱 ⟶ 𝒲) (f : 𝒵 ⟶ 𝒲) (R : CategoryTheory.Bicategory.TwoCommSq f g)
+    (hR : CategoryTheory.Bicategory.IsTwoFibreProduct R) (hg : IsRepresentableByAlgebraicSpaces B S hS g.hom)
+    (hgsu : IsSurjectiveOnObjects B S hS 𝒱.val.p 𝒲.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor g))
     (c : 𝒰 ⟶ R.pt)
-    (hc : IsSurjectiveOnObjects B S hS 𝒰.val.p R.pt.val.p (CatFiberedInGroupoids.homFunctor c)) :
+    (hc : IsSurjectiveOnObjects B S hS 𝒰.val.p R.pt.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor c)) :
     IsSurjectiveOnObjects B S hS 𝒰.val.p 𝒵.val.p
-      (CatFiberedInGroupoids.homFunctor (c ≫ R.fst)) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (c ≫ R.fst)) :=
   isSurjectiveOnObjects_comp_hom B S hS c R.fst hc
     ((isSurjectiveOnObjects_iff_isRelativelySurjective.{u, u, u + 1, u + 1} B S hS R.fst
         (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ g f R hR hg)).2
@@ -295,7 +297,7 @@ private theorem exists_isRelativelySmooth_isSurjective_isFlat_isLocallyOfFiniteP
       (b : Stack.algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴),
       Stack.IsRelativelySmooth B S hS b.hom ∧
       IsSurjectiveOnObjects B S hS (Stack.fibredCategory B S hS V).val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor b.hom) ∧
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor b.hom) ∧
       Stack.IsSurjective B S hS b ∧ IsFlat B S hS b ∧ IsLocallyOfFinitePresentation B S hS b := by
   obtain ⟨V, hV, b₀, hbsm, hbsu⟩ :=
     Stack.exists_isAlgebraicSpace_smooth_surjectiveOnObjects_presentation.{u, w} B S hS
@@ -332,10 +334,10 @@ theorem isLocallyOfFiniteType_and_isEtale_relativeDiagonal_of_isUnramified_of_et
   obtain ⟨V, hV, b, hbsm, hbsu, hbSurj, hbFlat, hbLfp⟩ :=
     exists_isRelativelySmooth_isSurjective_isFlat_isLocallyOfFinitePresentation B S hS 𝒴
   -- Stacks 0CIA, part (2): an étale chart of `𝒳 ×_𝒴 V` by a scheme
-  set J₀ : Bicategory.TwoCommSq f.hom b.hom :=
-    CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom
-  have hJ₀ : Bicategory.IsTwoFibreProduct J₀ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set J₀ : CategoryTheory.Bicategory.TwoCommSq f.hom b.hom :=
+    CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom
+  have hJ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct J₀ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom b.hom
   have hDM : Stack.IsDeligneMumfordStack.{u, w} B S hS J₀.pt.val :=
     isDeligneMumfordStack_twoFibreProduct_algebraicSpace.{u, w} B S hS B.contains_terminal
@@ -360,12 +362,12 @@ theorem isLocallyOfFiniteType_and_isEtale_relativeDiagonal_of_isUnramified_of_et
     Bicategory.InducedBicategory.mkHom (cc ≫ J₀.fst)
   let η : (Stack.associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom :=
     Bicategory.whiskerRightIso e b.hom ≪≫ Bicategory.whiskerLeftIso cc J₀.swap.iso
-  have hcomp : ∀ (Q : Bicategory.TwoCommSq b.hom f.hom) (_hQ : Bicategory.IsTwoFibreProduct Q)
-      (k : Bicategory.TwoCommSq.PreHom
+  have hcomp : ∀ (Q : CategoryTheory.Bicategory.TwoCommSq b.hom f.hom) (_hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+      (k : CategoryTheory.Bicategory.TwoCommSq.PreHom
         (Stack.diagramCone B S hS f.hom a.hom b.hom h η) Q),
       Stack.IsRelativelyEtale B S hS k.hom :=
     fun Q hQ k => Stack.isRelativelyEtale_preHom_diagramCone_of_chart B S hS f.hom b.hom
-      J₀.swap (Bicategory.isTwoFibreProduct_swap hJ₀) cc hccet h e Q hQ k
+      J₀.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hJ₀) cc hccet h e Q hQ k
   refine ⟨?_, ?_⟩
   · -- local finite type, through the existential smooth-diagram test of Stacks 06FM
     exact (isLocallyQuasiFinite_of_isUnramified B S hS f hf).2.1
@@ -397,3 +399,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -64,7 +64,7 @@ theorem isEquivalence_derivedCompleteRestrictScalars_of_bijective_precomp_unit
       (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory)
     (hbij : ∀ Y : DerivedCategory
         (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))),
-      RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y →
+      AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y →
       ∀ X : DerivedCategory
         (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))),
       Function.Bijective (fun g : (_root_.SheafOfModules.restrictScalars.{u}
@@ -77,20 +77,20 @@ theorem isEquivalence_derivedCompleteRestrictScalars_of_bijective_precomp_unit
       (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory.ReflectsIsomorphisms :=
     CompleteRestrictScalarsEquivalence.reflectsIsomorphisms_mapDerivedCategory _
   have hε : ∀ Y : ObjectProperty.FullSubcategory
-      (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I),
+      (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I),
       IsIso (adj₂.counit.app Y.obj) := by
     intro Y
     refine isIso_of_bijective_postcomp _ fun X => ?_
     exact (CompleteRestrictScalarsEquivalence.bijective_postcomp_counit_iff_precomp_unit
       adj₁ adj₂ X Y.obj).mpr (hbij Y.obj Y.property X)
   have hG : ∀ Y : ObjectProperty.FullSubcategory
-        (RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I),
-      RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
-        (RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) (G.obj Y.obj) := by
+        (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I),
+      AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O')
+        (AlgebraicGeometry.RingedSite.extendIdeal (ringSheafHom (O := O) (O' := O') α) I) (G.obj Y.obj) := by
     intro Y
     refine (isDerivedComplete_restrictScalars_iff α I (G.obj Y.obj)).mp ?_
     have := hε Y
-    exact (RingedSite.isDerivedComplete_iff_of_iso (ringedSite J O) I
+    exact (AlgebraicGeometry.RingedSite.isDerivedComplete_iff_of_iso (ringedSite J O) I
       (asIso (adj₂.counit.app Y.obj))).mpr Y.property
   exact CompleteRestrictScalarsEquivalence.isEquivalence_lift_of_counit adj₂ _ _ _ hG hε
 
@@ -134,7 +134,7 @@ def derivedExtendRestrictScalarsAdjunction :
     (ExtendScalarsTensor.extendScalarsSheaf α).mapDerivedCategory ⊣
       (_root_.SheafOfModules.restrictScalars.{u}
         (ringSheafHom (O := O) (O' := O') α)).mapDerivedCategory :=
-  (ExtendScalarsTensor.adjunction α).mapDerivedCategory
+  (CategoryTheory.Adjunction.mapDerivedCategory (ExtendScalarsTensor.adjunction α))
 
 /-- **[Stacks, Tag 099I] for a flat `α`, reduced to one Hom-set statement.** Restriction of
 scalars `D_comp(𝒪', ℐ𝒪') ⥤ D_comp(𝒪, ℐ)` is an equivalence as soon as, for every
@@ -149,7 +149,7 @@ theorem isEquivalence_derivedCompleteRestrictScalars_of_flat
       (_root_.SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))))
     (hbij : ∀ Y : DerivedCategory
         (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))),
-      RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y →
+      AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y →
       ∀ X : DerivedCategory
         (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))),
       Function.Bijective (fun g : (_root_.SheafOfModules.restrictScalars.{u}
@@ -178,15 +178,15 @@ theorem isEquivalence_derivedCompleteRestrictScalars_of_complexes
         (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O))) ℤ)
       (Y : DerivedCategory
         (_root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite J O).O)))),
-      RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y →
+      AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u} (ringedSite J O) I Y →
       Function.Bijective (fun g : DerivedCategory.Q.obj
           (((_root_.SheafOfModules.restrictScalars.{u}
               (ExtendScalarsTensor.ringSheafMap α)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj
             (((ExtendScalarsTensor.extendScalarsSheaf α).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj K)) ⟶ Y =>
-        DerivedCategory.Q.map (((ExtendScalarsTensor.adjunction α).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app K) ≫ g)) :
+        DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ExtendScalarsTensor.adjunction α)
+          (ComplexShape.up ℤ))).unit.app K) ≫ g)) :
     (derivedCompleteRestrictScalars α I).IsEquivalence := by
   refine isEquivalence_derivedCompleteRestrictScalars_of_flat α I ?_
   intro Y hY X

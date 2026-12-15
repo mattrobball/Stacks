@@ -30,9 +30,11 @@ being the one between two left adjoints of `Pf ⋙ Γ ≅ Γ' ⋙ res`.
 * [Stacks Project, Tag 0765](https://stacks.math.columbia.edu/tag/0765)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 variable {A A' 𝒮 𝒮' : Type*} [Category* A] [Category* A'] [Category* 𝒮] [Category* 𝒮']
   {L : A ⥤ 𝒮} {Γ : 𝒮 ⥤ A} (adj : L ⊣ Γ)
@@ -46,20 +48,20 @@ variable {A A' 𝒮 𝒮' : Type*} [Category* A] [Category* A'] [Category* 𝒮]
 along `P ⊣ Pf`, read through `ι`. -/
 theorem homEquiv_homEquiv_baseChangeComposite {M : 𝒮} {M' : 𝒮'} (c : P.obj M ⟶ M') :
     adjE.homEquiv _ _ (adj'.homEquiv _ _
-      ((leftAdjointUniq (adjE.comp adj') ((adj.comp adjP).ofNatIsoRight ι)).hom.app (Γ.obj M) ≫
+      ((CategoryTheory.Adjunction.leftAdjointUniq (adjE.comp adj') ((adj.comp adjP).ofNatIsoRight ι)).hom.app (Γ.obj M) ≫
         P.map (adj.counit.app M) ≫ c)) =
       Γ.map (adjP.homEquiv _ _ c) ≫ ι.hom.app M' := by
   have h₁ : ((adjE.comp adj').homEquiv _ _)
-      ((leftAdjointUniq (adjE.comp adj') ((adj.comp adjP).ofNatIsoRight ι)).hom.app (Γ.obj M) ≫
+      ((CategoryTheory.Adjunction.leftAdjointUniq (adjE.comp adj') ((adj.comp adjP).ofNatIsoRight ι)).hom.app (Γ.obj M) ≫
         P.map (adj.counit.app M) ≫ c) =
       ((adj.comp adjP).ofNatIsoRight ι).homEquiv _ _ (P.map (adj.counit.app M) ≫ c) := by
-    rw [homEquiv_naturality_right, homEquiv_leftAdjointUniq_hom_app, homEquiv_unit]
-  rw [comp_homEquiv] at h₁
+    rw [CategoryTheory.Adjunction.homEquiv_naturality_right, CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app, CategoryTheory.Adjunction.homEquiv_unit]
+  rw [CategoryTheory.Adjunction.comp_homEquiv] at h₁
   refine h₁.trans ?_
-  rw [homEquiv_ofNatIsoRight_apply, comp_homEquiv]
+  rw [CategoryTheory.Adjunction.homEquiv_ofNatIsoRight_apply, CategoryTheory.Adjunction.comp_homEquiv]
   dsimp only [Equiv.trans_apply]
-  rw [homEquiv_naturality_left, homEquiv_naturality_right, homEquiv_unit,
-    right_triangle_components, Category.id_comp]
+  rw [CategoryTheory.Adjunction.homEquiv_naturality_left, CategoryTheory.Adjunction.homEquiv_naturality_right, CategoryTheory.Adjunction.homEquiv_unit,
+    CategoryTheory.Adjunction.right_triangle_components, CategoryTheory.Category.id_comp]
   rfl
 
 /-- **A comparison map out of an inverse image is an isomorphism exactly when its base change on
@@ -68,23 +70,24 @@ isomorphism at `M`, the counit of `L' ⊣ Γ'` at `M'` and the unit of `L' ⊣ �
 then `c : P M ⟶ M'` is an isomorphism if and only if the transpose along `ext ⊣ res` of
 `Γ(c^♭) ≫ ι` is. -/
 theorem isIso_iff_isIso_baseChangeTranspose {M : 𝒮} {M' : 𝒮'} (c : P.obj M ⟶ M')
-    [IsIso (adj.counit.app M)] [IsIso (adj'.counit.app M')]
-    [IsIso (adj'.unit.app (ext.obj (Γ.obj M)))] :
-    IsIso c ↔ IsIso ((adjE.homEquiv _ _).symm (Γ.map (adjP.homEquiv _ _ c) ≫ ι.hom.app M')) := by
-  let μ := leftAdjointUniq (adjE.comp adj') ((adj.comp adjP).ofNatIsoRight ι)
+    [CategoryTheory.IsIso (adj.counit.app M)] [CategoryTheory.IsIso (adj'.counit.app M')]
+    [CategoryTheory.IsIso (adj'.unit.app (ext.obj (Γ.obj M)))] :
+    CategoryTheory.IsIso c ↔ CategoryTheory.IsIso ((adjE.homEquiv _ _).symm (Γ.map (adjP.homEquiv _ _ c) ≫ ι.hom.app M')) := by
+  let μ := CategoryTheory.Adjunction.leftAdjointUniq (adjE.comp adj') ((adj.comp adjP).ofNatIsoRight ι)
   let θ := μ.hom.app (Γ.obj M) ≫ P.map (adj.counit.app M) ≫ c
   have key : (adjE.homEquiv _ _).symm (Γ.map (adjP.homEquiv _ _ c) ≫ ι.hom.app M') =
       adj'.homEquiv _ _ θ := by
     rw [Equiv.symm_apply_eq]
     exact (homEquiv_homEquiv_baseChangeComposite adj adj' adjP adjE ι c).symm
-  rw [key, homEquiv_unit]
+  rw [key, CategoryTheory.Adjunction.homEquiv_unit]
   refine ⟨fun _ ↦ inferInstance, fun h ↦ ?_⟩
-  have : IsIso θ := by
-    rw [← (adj'.homEquiv _ _).symm_apply_apply θ, homEquiv_counit, homEquiv_unit]
+  have : CategoryTheory.IsIso θ := by
+    rw [← (adj'.homEquiv _ _).symm_apply_apply θ, CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_unit]
     infer_instance
-  have : IsIso (P.map (adj.counit.app M) ≫ c) := IsIso.of_isIso_comp_left (μ.hom.app _) _
-  exact IsIso.of_isIso_comp_left (P.map (adj.counit.app M)) c
+  have : CategoryTheory.IsIso (P.map (adj.counit.app M) ≫ c) := CategoryTheory.IsIso.of_isIso_comp_left (μ.hom.app _) _
+  exact CategoryTheory.IsIso.of_isIso_comp_left (P.map (adj.counit.app M)) c
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

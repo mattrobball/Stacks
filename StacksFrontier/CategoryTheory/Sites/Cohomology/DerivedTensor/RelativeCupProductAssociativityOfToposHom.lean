@@ -76,7 +76,7 @@ attribute [local instance]
 
 section Instances
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -95,7 +95,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- **`Lf^*` is a monoidal functor for the derived tensor product, for a morphism of ringed
 topoi**: the comparison `Lf^*(A ⊗^L_{𝒪'} B) ≅ Lf^*A ⊗^L_𝒪 Lf^*B` of [Stacks, Tag 07A4] carries
@@ -178,7 +178,7 @@ comparison of [Stacks, Tag 07A4] that the source's proof uses silently is
   Tag 0FPT and the statement has no hypothesis or class argument; the associativity law of \
   the comparison of Tag 07A4, which the source's proof uses silently, is \
   pullbackTensorComparisonAssociative"]
-theorem relativeCupProduct_assoc {X Y : RingedSite.{u, u, u}} (f : RingedToposHom X Y)
+theorem relativeCupProduct_assoc {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedToposHom X Y)
     (K L M : DerivedModules X.O) :
     (uncurriedDerivedTensor Y).map
           (relativeCupProduct f K L ×ₘ 𝟙 ((derivedPushforward f).obj M)) ≫

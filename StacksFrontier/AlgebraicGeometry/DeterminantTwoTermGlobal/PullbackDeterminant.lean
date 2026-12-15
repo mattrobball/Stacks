@@ -38,15 +38,17 @@ determinant functor.
 * [Stacks Project, Lemma 36.39.1 (Tag 0FJX)](https://stacks.math.columbia.edu/tag/0FJX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory Opposite TwoTermDeterminant
+open _root_.CategoryTheory Opposite TwoTermDeterminant
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) (K : PerfectTwoTermAmplitude Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (K : PerfectTwoTermAmplitude Y)
 
 /-- If `K` has rank zero, so does `Lf^*K`. -/
 theorem isRankZeroOn_pullbackObj {K : PerfectTwoTermAmplitude Y} (hK : IsRankZeroOn K) :
@@ -59,20 +61,20 @@ a perfect object `K` of `D(𝒪_Y)` of Tor amplitude in `[-1, 0]`, the canonical
 @[stacks 0FJY "(b) the canonical identification f^*det(K) → det(Lf^*K), for the determinant
 functor of Lemma 0FJX (determinantFunctor)"]
 def pullbackDeterminantIso :
-    (Scheme.Modules.pullback f).obj ((determinantFunctor Y).obj ⟨K⟩).of.obj ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback f).obj ((determinantFunctor Y).obj ⟨K⟩).of.obj ≅
       ((determinantFunctor X).obj ⟨pullbackObj f K⟩).of.obj :=
-  (Scheme.Modules.pullback f).mapIso (detModuleIso K).symm ≪≫ pullbackDetIso f K ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullback f).mapIso (detModuleIso K).symm ≪≫ pullbackDetIso f K ≪≫
     detModuleIso (pullbackObj f K)
 
 /-- The identification `f^* det(K) ≅ det(Lf^*K)` is the composite of the identification for the
 determinant glued from the local determinants with the isomorphisms of `detModuleIso`. -/
 theorem pullbackDeterminantIso_hom_app (W : X.Opens)
-    (b : ((Scheme.Modules.pullback f).obj ((determinantFunctor Y).obj ⟨K⟩).of.obj).val.obj
+    (b : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj ((determinantFunctor Y).obj ⟨K⟩).of.obj).val.obj
       (op W)) :
     (pullbackDeterminantIso f K).hom.val.app (op W) b =
       (detModuleIso (pullbackObj f K)).hom.val.app (op W)
         ((pullbackDetIso f K).hom.val.app (op W)
-          (((Scheme.Modules.pullback f).map (detModuleIso K).inv).val.app (op W) b)) :=
+          (((AlgebraicGeometry.Scheme.Modules.pullback f).map (detModuleIso K).inv).val.app (op W) b)) :=
   rfl
 
 /-- **The identification `f^* det(K) ≅ det(Lf^*K)` is canonical: on affine opens it is the base
@@ -126,3 +128,4 @@ theorem pullbackDeterminantIso_hom_determinantSection {K : PerfectTwoTermAmplitu
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

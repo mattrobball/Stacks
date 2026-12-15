@@ -89,7 +89,7 @@ variable {W Z Y : Scheme.{u}} (g : W ⟶ Z) (h : Z ⟶ Y) {M M' : W.Modules} {U 
 
 /-- An operator linear over the relative base `g : W ⟶ Z` is linear over any further base
 `Z ⟶ Y`: a section of the structure sheaf of `Y` restricts to `W` through `Z`. -/
-theorem isBaseLinear_comp (D : DiffOp.RawOp M M' U) (hD : D.IsBaseLinear g) :
+theorem _root_.Stacks.DiffOp.RawOp.isBaseLinear_comp (D : Stacks.DiffOp.RawOp M M' U) (hD : D.IsBaseLinear g) :
     D.IsBaseLinear (g ≫ h) := by
   intro T V hV s
   have h₂ : T.left ≤ g ⁻¹ᵁ (h ⁻¹ᵁ V) := by rwa [← Scheme.Hom.comp_preimage]
@@ -102,7 +102,7 @@ theorem isBaseLinear_comp (D : DiffOp.RawOp M M' U) (hD : D.IsBaseLinear g) :
 /-- An operator linear over the relative base `g ≫ h : W ⟶ Y` is linear over `g : W ⟶ Z` when
 `h : Z ⟶ Y` is an open immersion: every section of the structure sheaf of `Z` comes from a section
 of the structure sheaf of `Y` over the image open. -/
-theorem isBaseLinear_of_comp_isOpenImmersion [IsOpenImmersion h] (D : DiffOp.RawOp M M' U)
+theorem _root_.Stacks.DiffOp.RawOp.isBaseLinear_of_comp_isOpenImmersion [IsOpenImmersion h] (D : Stacks.DiffOp.RawOp M M' U)
     (hD : D.IsBaseLinear (g ≫ h)) : D.IsBaseLinear g := by
   intro T V hV r s
   have h₂ : T.left ≤ (g ≫ h) ⁻¹ᵁ (h ''ᵁ V) := by
@@ -125,24 +125,24 @@ variable {W Z Y : Scheme.{u}} (g : W ⟶ Z) (h : Z ⟶ Y) [IsOpenImmersion h] (k
 open subscheme.** For `g : W ⟶ Z` and an open immersion `h : Z ⟶ Y`, an operator on the local
 sections of modules on `W` is a differential operator of order at most `k` on `W/Y` exactly when it
 is one of order at most `k` on `W/Z`. -/
-theorem isDiffOpOfOrder_comp_isOpenImmersion_iff {M M' : W.Modules} {U : W.Opens}
-    (D : DiffOp.RawOp M M' U) :
-    DiffOp.IsDiffOpOfOrder (g ≫ h).relativeStructureSheafMap k D ↔
-      DiffOp.IsDiffOpOfOrder g.relativeStructureSheafMap k D := by
-  rw [isDiffOpOfOrder_iff_sections, isDiffOpOfOrder_iff_sections]
+theorem _root_.Stacks.AlgebraicGeometry.isDiffOpOfOrder_comp_isOpenImmersion_iff {M M' : W.Modules} {U : W.Opens}
+    (D : Stacks.DiffOp.RawOp M M' U) :
+    Stacks.DiffOp.IsDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (g ≫ h)) k D ↔
+      Stacks.DiffOp.IsDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap g) k D := by
+  rw [Stacks.AlgebraicGeometry.isDiffOpOfOrder_iff_sections, Stacks.AlgebraicGeometry.isDiffOpOfOrder_iff_sections]
   exact and_congr_right fun _ ↦ and_congr_left fun _ ↦
-    ⟨DiffOp.RawOp.isBaseLinear_of_comp_isOpenImmersion g h D,
-      DiffOp.RawOp.isBaseLinear_comp g h D⟩
+    ⟨Stacks.DiffOp.RawOp.isBaseLinear_of_comp_isOpenImmersion g h D,
+      Stacks.DiffOp.RawOp.isBaseLinear_comp g h D⟩
 
 /-- **The order of a global differential operator is insensitive to shrinking the relative base to
 an open subscheme.** For `g : W ⟶ Z` and an open immersion `h : Z ⟶ Y`, a global operator on the
 local sections of modules on `W` is a differential operator of order at most `k` on `W/Y` exactly
 when it is one of order at most `k` on `W/Z`. -/
-theorem isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff {M M' : W.Modules}
-    (E : DiffOp.GlobalOp M M') :
-    DiffOp.IsGlobalDiffOpOfOrder (g ≫ h).relativeStructureSheafMap k E ↔
-      DiffOp.IsGlobalDiffOpOfOrder g.relativeStructureSheafMap k E :=
-  forall_congr' fun V ↦ isDiffOpOfOrder_comp_isOpenImmersion_iff g h k (E.restrict V)
+theorem _root_.Stacks.AlgebraicGeometry.isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff {M M' : W.Modules}
+    (E : Stacks.DiffOp.GlobalOp M M') :
+    Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (g ≫ h)) k E ↔
+      Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap g) k E :=
+  forall_congr' fun V ↦ Stacks.AlgebraicGeometry.isDiffOpOfOrder_comp_isOpenImmersion_iff g h k (E.restrict V)
 
 end AlgebraicGeometry
 
@@ -227,35 +227,35 @@ noncomputable def diffOpEquiv (M M' : (pullback a b).Modules)
         Γ(Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι), ⊤) :=
       IsScalarTower.of_compHom _ _ _
     {D : DiffOp.RawOp M M' c.ι.opensRange //
-        DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D} ≃
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D} ≃
       {D : Γ(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι), ⊤) →ₗ[Γ(Y, c.right)]
           Γ(Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι), ⊤) //
-        D.IsDifferentialOperatorOfOrderLE
-          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k} := by
+        Stacks.LinearMap.IsDifferentialOperatorOfOrderLE
+          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k D} := by
   haveI : IsOpenImmersion c.fromSpecRight := c.isAffineOpen_right.isOpenImmersion_fromSpec
-  refine (diffOpEquivGlobalDiffOpRestrictOfIso (c.specIso hl hr).inv c.ι
+  refine (AlgebraicGeometry.diffOpEquivGlobalDiffOpRestrictOfIso (c.specIso hl hr).inv c.ι
       (pullback.snd a b) M M' k).trans
     ((Equiv.subtypeEquivRight ?_).trans
-      (AffineDiffOp.globalDiffOpEquiv (R := Γ(Y, c.right))
+      (AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(Y, c.right))
         (Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι))
         (Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι)) k).val)
   rw [specIso_inv_ι_comp_snd c hl hr]
-  exact isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff _ c.fromSpecRight k
+  exact AlgebraicGeometry.isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff _ c.fromSpecRight k
 
 /-- The linear map attached to a differential operator on a chart is the operator's action on the
 sections over the chart. -/
 theorem diffOpEquiv_apply_coe_apply (M M' : (pullback a b).Modules)
     [(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι)).IsQuasicoherent] (k : ℕ)
     (D : {D : DiffOp.RawOp M M' c.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D})
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D})
     (x : Γ(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι), ⊤))
     (hV : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤ ≤ c.ι.opensRange) :
     (diffOpEquiv c hl hr M M' k D).val x = D.val (Over.mk (homOfLE hV)) x :=
-  ((AffineDiffOp.globalDiffOpEquiv
+  ((AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv
       (R := Γ(Y, c.right)) (Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι))
       (Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι)) k).property _ x).trans
     (congrArg (fun z ↦ z x)
-      (diffOpEquivGlobalDiffOpRestrictOfIso_coe_apply (c.specIso hl hr).inv c.ι
+      (AlgebraicGeometry.diffOpEquivGlobalDiffOpRestrictOfIso_coe_apply (c.specIso hl hr).inv c.ι
         (pullback.snd a b) M M' k D ⊤ hV))
 
 /-- **Two differential operators on a chart which agree on the sections over the chart are
@@ -264,7 +264,7 @@ opens contained in the chart, and agreement is only required at the chart itself
 theorem rawOp_ext_of_chart_sections (M M' : (pullback a b).Modules)
     [(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι)).IsQuasicoherent] (k : ℕ)
     (D E : {D : DiffOp.RawOp M M' c.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D})
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D})
     (hV : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤ ≤ c.ι.opensRange)
     (h : ∀ x, D.val (Over.mk (homOfLE hV)) x = E.val (Over.mk (homOfLE hV)) x) : D.val = E.val := by
   let _modAF : Module (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right))
@@ -298,7 +298,7 @@ namespace AlgebraicGeometry
 open Stacks.FibreProductAffineChart
 
 /-- The affine charts of a fibre product cover it. -/
-theorem iSup_opensRange_chart_ι {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) :
+theorem _root_.Stacks.AlgebraicGeometry.iSup_opensRange_chart_ι {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) :
     ⨆ c : Chart a b, (Chart.ι c).opensRange = ⊤ :=
   eq_top_iff.2 fun z _ ↦ Opens.mem_iSup.2 ((exists_chart_mem a b z).imp fun _ hc ↦ hc)
 
@@ -306,15 +306,15 @@ theorem iSup_opensRange_chart_ι {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S
 differential operators of order at most `k` on `X ×_S Y / Y`, one over the opens of each affine
 chart, agreeing on the opens contained in two charts, glues to a unique differential operator of
 order at most `k` on `X ×_S Y / Y`. -/
-theorem existsUnique_globalDiffOp_of_charts {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (k : ℕ)
-    {M M' : (pullback a b).Modules} (D : ∀ c : Chart a b, DiffOp.RawOp M M' (Chart.ι c).opensRange)
-    (hD : ∀ c, DiffOp.IsDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k (D c))
-    (hagree : DiffOp.AgreeOnCover (fun c : Chart a b ↦ (Chart.ι c).opensRange) D) :
-    ∃! E : DiffOp.GlobalOp M M',
-      DiffOp.IsGlobalDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k E ∧
+theorem _root_.Stacks.AlgebraicGeometry.existsUnique_globalDiffOp_of_charts {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (k : ℕ)
+    {M M' : (pullback a b).Modules} (D : ∀ c : Chart a b, Stacks.DiffOp.RawOp M M' (Chart.ι c).opensRange)
+    (hD : ∀ c, Stacks.DiffOp.IsDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k (D c))
+    (hagree : Stacks.DiffOp.AgreeOnCover (fun c : Chart a b ↦ (Chart.ι c).opensRange) D) :
+    ∃! E : Stacks.DiffOp.GlobalOp M M',
+      Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k E ∧
         ∀ c, E.restrict (Chart.ι c).opensRange = D c :=
-  existsUnique_globalDiffOp_of_cover (pullback.snd a b) k
-    (fun c : Chart a b ↦ (Chart.ι c).opensRange) (iSup_opensRange_chart_ι a b) D hD hagree
+  Stacks.AlgebraicGeometry.existsUnique_globalDiffOp_of_cover (pullback.snd a b) k
+    (fun c : Chart a b ↦ (Chart.ι c).opensRange) (Stacks.AlgebraicGeometry.iSup_opensRange_chart_ι a b) D hD hagree
 
 /-- **A differential operator on a fibre product is determined by its action on the affine
 charts.** Two differential operators of order at most `k` on `X ×_S Y / Y`, out of a
@@ -324,17 +324,17 @@ equal. -/
 on `X ×_S Y / Y` out of a quasi-coherent module is determined by its action on the sections over \
 the affine charts. This is not the uniqueness clause of the tag, which is uniqueness among the \
 operators satisfying the characterisation on pure tensors"]
-theorem globalDiffOp_ext_of_chart_sections {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (k : ℕ)
-    {M M' : (pullback a b).Modules} [M.IsQuasicoherent] (D E : DiffOp.GlobalOp M M')
-    (hD : DiffOp.IsGlobalDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k D)
-    (hE : DiffOp.IsGlobalDiffOpOfOrder (pullback.snd a b).relativeStructureSheafMap k E)
+theorem _root_.Stacks.AlgebraicGeometry.globalDiffOp_ext_of_chart_sections {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S) (k : ℕ)
+    {M M' : (pullback a b).Modules} [M.IsQuasicoherent] (D E : Stacks.DiffOp.GlobalOp M M')
+    (hD : Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k D)
+    (hE : Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.snd a b)) k E)
     (hagree : ∀ (c : Chart a b) (s : Γ(M, c.ι.opensRange)),
       D (op c.ι.opensRange) s = E (op c.ι.opensRange) s) :
     D = E := by
-  refine DiffOp.globalOp_ext_of_cover (fun c : Chart a b ↦ (Chart.ι c).opensRange)
+  refine Stacks.DiffOp.globalOp_ext_of_cover (fun c : Chart a b ↦ (Chart.ι c).opensRange)
     (fun z ↦ (exists_chart_mem a b z).imp fun _ hc ↦ hc) D E
-    (DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hD ⊤))
-    (DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hE ⊤)) fun c ↦ ?_
+    (Stacks.DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hD ⊤))
+    (Stacks.DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hE ⊤)) fun c ↦ ?_
   let _instL := c.algebraLeft
   let _instR := c.algebraRight
   have heq : ((c.specIso (Chart.ofHom_algebraMap_left c)

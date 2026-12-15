@@ -40,6 +40,7 @@ denominator computation needs.
 * [Stacks Project, Tag 07VF](https://stacks.math.columbia.edu/tag/07VF)
 -/
 
+namespace Stacks
 universe u v w x
 
 open AssociatedGraded
@@ -245,3 +246,4 @@ public noncomputable def associatedGraded_coker_equiv_of_congr
       (N ⧸ LinearMap.range g) (N ⧸ LinearMap.range g') :=
   associatedGraded_coker_equiv_of_isArtinReesConstant I g g' c hg
     (artinRees_stability I hI f f' g g' c hS'c hf hg hexact hff' hgg').1 hgg'
+end Stacks

@@ -64,6 +64,7 @@ public import StacksFrontier.RingTheory.Smooth.Normal
 public import StacksFrontier.RingTheory.WeaklyEtale.Descent
 public import StacksFrontier.RingTheory.WeaklyEtale.Flat
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -89,13 +90,13 @@ that every one-dimensional formal branch of `A` already appears on `Aʰ`.
 
 universe u v w x y
 
-open Topology
-open IsLocalRing
-open scoped TensorProduct
+open _root_.Topology
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 private theorem radical_ker_atPrime_eq {R : Type*} [CommRing R]
     (q : Ideal R) [q.IsPrime] (hq : q ∈ minimalPrimes R) :
@@ -283,14 +284,14 @@ private theorem formallyEtale_of_ind_etale (R : Type u) (S : Type (max u v))
 theorem exists_algHom_adicCompletion_of_isHenselization
     (A : Type u) (Ah : Type v) [CommRing A] [IsLocalRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah] :
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah] :
     Nonempty (Ah →ₐ[A] AdicCompletion (maximalIdeal A) A) := by
   have : Algebra.FormallyEtale A (ULift.{u} Ah) :=
     formallyEtale_of_ind_etale A (ULift.{u} Ah)
-      (IsHenselization.ind_etale (R := A) (L := ResidueField A) (Rh := Ah))
+      (Stacks.IsLocalRing.IsHenselization.ind_etale (R := A) (L := ResidueField A) (Rh := Ah))
   have : Algebra.FormallyEtale A Ah :=
     Algebra.FormallyEtale.of_equiv (ULift.algEquiv : ULift.{u} Ah ≃ₐ[A] Ah)
-  obtain ⟨e, he⟩ := IsHenselization.exists_residueFieldEquiv
+  obtain ⟨e, he⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv
     (R := A) (L := ResidueField A) (Rh := Ah)
   let φ : Ah →ₐ[A] ResidueField A :=
     { __ := e.symm.toRingHom.comp (residue Ah)
@@ -332,11 +333,11 @@ public theorem isLocalHom_of_isHenselization_algHom
     {A : Type u} {Ah : Type v} {B : Type*}
     [CommRing A] [IsLocalRing A] [CommRing Ah] [IsLocalRing Ah]
     [CommRing B] [IsLocalRing B] [Algebra A Ah] [Algebra A B]
-    [IsHenselization A (ResidueField A) Ah] [IsLocalHom (algebraMap A B)]
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah] [IsLocalHom (algebraMap A B)]
     (f : Ah →ₐ[A] B) : IsLocalHom f.toRingHom := by
   have hm : (maximalIdeal Ah).map f.toRingHom =
       (maximalIdeal A).map (algebraMap A B) := by
-    rw [← IsHenselization.map_maximalIdeal (R := A) (L := ResidueField A), Ideal.map_map]
+    rw [← Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := A) (L := ResidueField A), Ideal.map_map]
     exact congrArg (fun g : A →+* B => (maximalIdeal A).map g) f.comp_algebraMap
   have hle : (maximalIdeal Ah).map f.toRingHom ≤ maximalIdeal B := by
     rw [hm, Ideal.map_le_iff_le_comap, maximalIdeal_comap]
@@ -406,7 +407,7 @@ theorem flat_of_isHenselization_algHom
     {A : Type u} {Ah : Type v} {B : Type*}
     [CommRing A] [IsLocalRing A] [CommRing Ah] [IsLocalRing Ah]
     [CommRing B] [Algebra A Ah] [Algebra A B] [Module.Flat A B]
-    [IsHenselization A (ResidueField A) Ah] (f : Ah →ₐ[A] B) : f.toRingHom.Flat := by
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah] (f : Ah →ₐ[A] B) : f.toRingHom.Flat := by
   let : Algebra Ah B := f.toRingHom.toAlgebra
   have : IsScalarTower A Ah B := IsScalarTower.of_algebraMap_eq (fun x => (f.commutes x).symm)
   let : Algebra (ULift.{u} Ah) B := ULift.algebra' Ah B
@@ -415,7 +416,7 @@ theorem flat_of_isHenselization_algHom
       change algebraMap A B x = f (algebraMap A Ah x)
       exact (f.commutes x).symm
   exact Module.Flat.ulift_left_iff.mp (flat_restrictScalars_of_ind_etale A (ULift.{u} Ah) B
-    (IsHenselization.ind_etale (R := A) (L := ResidueField A) (Rh := Ah)))
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := A) (L := ResidueField A) (Rh := Ah)))
 
 theorem algHom_ext_adicCompletion
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
@@ -717,7 +718,7 @@ theorem exists_minimalPrime_henselization_radical_map_eq_of_quotient_dimension_o
     (A : Type u) (Ah : Type v)
     [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     [CommRing Ah] [IsLocalRing Ah] [Algebra A Ah]
-    [IsHenselization A (ResidueField A) Ah] :
+    [Stacks.IsLocalRing.IsHenselization A (ResidueField A) Ah] :
     let Ahat := AdicCompletion (maximalIdeal A) A
     ∃ f : Ah →+* Ahat,
       (∀ x : A, f (algebraMap A Ah x) = algebraMap A Ahat x) ∧
@@ -727,7 +728,7 @@ theorem exists_minimalPrime_henselization_radical_map_eq_of_quotient_dimension_o
   classical
   obtain ⟨f⟩ := exists_algHom_adicCompletion_of_isHenselization A Ah
   have hfLocal : IsLocalHom f.toRingHom := isLocalHom_of_isHenselization_algHom f
-  have : HenselianLocalRing Ah := IsHenselization.henselian (R := A) (L := ResidueField A)
+  have : HenselianLocalRing Ah := Stacks.IsLocalRing.IsHenselization.henselian (R := A) (L := ResidueField A)
   refine ⟨f.toRingHom, f.commutes, ?_⟩
   intro q hq hdim
   have : q.IsPrime := hq.isPrime
@@ -746,3 +747,4 @@ theorem exists_minimalPrime_henselization_radical_map_eq_of_quotient_dimension_o
     (flat_of_isHenselization_algHom f) q J hq hrad I hI
 
 end
+end Stacks

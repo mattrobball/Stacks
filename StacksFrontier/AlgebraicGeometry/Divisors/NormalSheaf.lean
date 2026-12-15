@@ -129,7 +129,7 @@ registered, and again the same term.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Opposite _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.PresheafOfModules.InternalHom
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk)
 

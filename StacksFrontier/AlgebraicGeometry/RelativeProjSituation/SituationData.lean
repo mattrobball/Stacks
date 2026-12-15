@@ -165,7 +165,7 @@ public theorem map_chartToOpen {U V : s.base.affineOpens} (h : U ≤ V)
     (hirr : (s.chartGrading U)₊ ≤ ((s.chartGrading V)₊).map (s.gradedRestrict h)) :
     Proj.map (s.gradedRestrict h) hirr ≫ chartToOpen (s.chartGrading) V (s.baseHom V.val) =
       chartToOpen (s.chartGrading) U (s.baseHom U.val) ≫ s.base.homOfLE h := by
-  rw [chartToOpen, chartToOpen, Proj.map_toSpecZero_assoc, Category.assoc, Category.assoc,
+  rw [chartToOpen, chartToOpen, AlgebraicGeometry.Proj.map_toSpecZero_assoc, Category.assoc, Category.assoc,
     isoSpec_inv_homOfLE (isAffineOpen U) (isAffineOpen V) h, ← Spec.map_comp_assoc,
     ← Spec.map_comp_assoc]
   exact congrArg

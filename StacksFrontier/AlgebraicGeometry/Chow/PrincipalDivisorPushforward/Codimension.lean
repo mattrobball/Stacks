@@ -44,7 +44,7 @@ universe u
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (s : X ⟶ C.S) [LocallyOfFiniteType s]
-  [IsIntegral X] {n : ℤ}
+  [AlgebraicGeometry.IsIntegral X] {n : ℤ}
 
 /-- **Stacks 02RK.** A point of codimension one on an integral scheme of delta-dimension `n`
 over the base has relative dimension `n - 1`. -/

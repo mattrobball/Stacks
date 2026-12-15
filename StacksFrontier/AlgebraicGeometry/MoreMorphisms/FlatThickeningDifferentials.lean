@@ -110,7 +110,7 @@ identification of the set of automorphisms of `X'` over `S'` reducing to the ide
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Opposite
 
 universe u w
@@ -158,7 +158,7 @@ theorem conormalDifferential_unit_kernelSubmoduleIso
 theorem conormalDifferential_conormalClass_eq_zero
     (U : X.Opens) {V : Z.Opens} (hV : V ≤ i ⁻¹ᵁ U) (r : Γ(X, U))
     (hr : (i.app U).hom r = 0)
-    (hd : (Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
+    (hd : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ p)).d
         ((i.coborderRange.ι.app U).hom r) = 0) :
     ((conormalSheafComparisonIso i).inv ≫ conormalDifferential i p).val.app (op V)
         (Stacks.Conormal.conormalClass i U hV r hr) = 0 := by
@@ -225,20 +225,20 @@ theorem conormalDifferential_eq_zero_of_isPullback (i : X ⟶ X') (t : S ⟶ S')
     (hst : t.ker ^ 2 = ⊥) (sq : IsPullback i f f' t) :
     conormalDifferential i f' =
       (0 : (Scheme.Modules.pullback i.liftCoborder).obj ((definingIdeal i).toSheafOfModules) ⟶
-        (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials f')) := by
+        (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) := by
   have hC : ∀ U : S'.Opens, f ⁻¹ᵁ (t ⁻¹ᵁ U) ≤ i ⁻¹ᵁ (f' ⁻¹ᵁ U) := by
     intro U
     rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, sq.w]
   have hkey : (conormalSheafComparisonIso i).inv ≫ conormalDifferential i f' =
       (0 : (Scheme.Modules.pullback i.liftCoborder).obj
           (Stacks.ClosedImmersion.idealSheaf i.liftCoborder.toLRSHom.toShHom) ⟶
-        (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials f')) := by
+        (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) := by
     have := Stacks.Immersion.epi_immersionConormalSheafMap i t f f' sq
     refine zero_of_epi_comp (Stacks.Immersion.immersionConormalSheafMap i t f f'
       (Stacks.Immersion.toShHom_square sq.w)) ?_
     have hz : (modulePullbackPushforwardAdjunction f.toLRSHom.toShHom).homEquiv
         (immersionConormalSheaf t)
-        ((modulePullback i.toLRSHom.toShHom).obj (Scheme.Hom.relativeDifferentials f')) 0 = 0 := by
+        ((modulePullback i.toLRSHom.toShHom).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) 0 = 0 := by
       rw [Adjunction.homEquiv_unit, modulePushforward_map_zero]
       exact Limits.comp_zero
     refine ((modulePullbackPushforwardAdjunction f.toLRSHom.toShHom).homEquiv _ _).injective
@@ -250,10 +250,10 @@ theorem conormalDifferential_eq_zero_of_isPullback (i : X ⟶ X') (t : S ⟶ S')
     obtain ⟨U, rfl⟩ : ∃ U : S'.Opens, t ⁻¹ᵁ U = D :=
       ⟨hth.opensCongr D, hth.preimage_opensCongr D⟩
     obtain ⟨a, ha, rfl⟩ := exists_conormalClass_eq t hst U z
-    have hd : (Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ f')).d
+    have hd : (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i.coborderRange.ι ≫ f')).d
         ((i.coborderRange.ι.app (f' ⁻¹ᵁ U)).hom ((f'.app U).hom a)) = 0 := by
       have h0 := Stacks.AlgebraicGeometry.AffineDifferentials.d_appLE_eq_zero
-        (i.coborderRange.ι ≫ f') _ (Scheme.Hom.universalRelativeDerivation
+        (i.coborderRange.ι ≫ f') _ (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation
           (i.coborderRange.ι ≫ f')) U ((i.coborderRange.ι ≫ f') ⁻¹ᵁ U) le_rfl a
       rw [Scheme.Hom.appLE_eq_app] at h0
       exact h0
@@ -297,9 +297,9 @@ theorem isIso_relativeDifferentialsMap_of_eq (i : X ⟶ X') (t : S ⟶ S')
     [IsImmersion i] [AlgebraicGeometry.IsClosedImmersion t] (f : X ⟶ S) (f' : X' ⟶ S')
     (hst : t.ker ^ 2 = ⊥) (sq : IsPullback i f f' t) (q : X ⟶ S') (hq : q = i ≫ f')
     (hc : i ≫ f' = q ≫ 𝟙 S') :
-    IsIso (Scheme.Hom.relativeDifferentialsMap i f' q (𝟙 S') hc) := by
+    IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i f' q (𝟙 S') hc) := by
   subst hq
-  have : Mono (Scheme.Hom.relativeDifferentialsMap i f' (i ≫ f') (𝟙 S') hc) :=
+  have : Mono (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i f' (i ≫ f') (𝟙 S') hc) :=
     (conormalShortComplex_exact i f').mono_g
       (conormalDifferential_eq_zero_of_isPullback i t f f' hst sq)
   have := differentialsMapOver_epi i f'
@@ -311,12 +311,12 @@ invertible because `S ⊂ S'` is an immersion, hence formally unramified. -/
 theorem isIso_relativeDifferentialsMapBase (i : X ⟶ X') (t : S ⟶ S')
     [IsImmersion i] [AlgebraicGeometry.IsClosedImmersion t] (f : X ⟶ S) (f' : X' ⟶ S')
     (hst : t.ker ^ 2 = ⊥) (sq : IsPullback i f f' t) :
-    IsIso (Scheme.Hom.relativeDifferentialsMap i f' f t sq.w) := by
+    IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i f' f t sq.w) := by
   have := isIso_relativeDifferentialsMap_of_eq i t f f' hst sq (f ≫ t) sq.w.symm
     (sq.w.trans (Category.comp_id (f ≫ t)).symm)
   have :=
     Stacks.ConormalSequenceUnramifiedPair.isIso_toRelativeDifferentials_of_formallyUnramified f t
-  rw [← Scheme.Hom.relativeDifferentialsMap_comp_toRelativeDifferentials i f' f t sq.w]
+  rw [← AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_comp_toRelativeDifferentials i f' f t sq.w]
   infer_instance
 
 /-! ### The pulled-back cotangent sheaf of the thickened base -/
@@ -326,29 +326,29 @@ theorem isIso_relativeDifferentialsMapBase (i : X ⟶ X') (t : S ⟶ S')
 def pullbackCotangentComparison (i : X ⟶ X') (t : S ⟶ S') (f : X ⟶ S) (f' : X' ⟶ S')
     (hw : i ≫ f' = f ≫ t) :
     Stacks.Smooth.pullbackCotangentSheaf (i ≫ f') (𝟙 X) ⟶
-      Scheme.Hom.relativeDifferentials f :=
-  (Scheme.Modules.pullback (𝟙 X)).map (Scheme.Hom.cotangentSheafIso (i ≫ f')).inv ≫
-    Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentials f :=
+  (Scheme.Modules.pullback (𝟙 X)).map (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso (i ≫ f')).inv ≫
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
       ((Category.id_comp (i ≫ f')).trans hw)
 
 /-- The canonical map `(𝟙 X)^*Ω_{X/S'} ⟶ Ω_{X/S}` of the degenerate square is invertible when
 `S ⊂ S'` is formally unramified: it is `Ω_{X/S'} ⟶ Ω_{X/S}` read through `pullbackId`. -/
 theorem isIso_relativeDifferentialsMap_id (q : X ⟶ S') (f : X ⟶ S) (t : S ⟶ S')
     [IsImmersion t] (hq : q = f ≫ t) (hc : 𝟙 X ≫ q = f ≫ t) :
-    IsIso (Scheme.Hom.relativeDifferentialsMap (𝟙 X) q f t hc) := by
+    IsIso (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) q f t hc) := by
   subst hq
   have :=
     Stacks.ConormalSequenceUnramifiedPair.isIso_toRelativeDifferentials_of_formallyUnramified f t
   have : IsIso ((Scheme.Modules.pullbackId X).inv.app
-        (Scheme.Hom.relativeDifferentials (f ≫ t)) ≫
-      Scheme.Hom.relativeDifferentialsMap (𝟙 X) (f ≫ t) f t hc) := by
-    have hdef : Scheme.Hom.toRelativeDifferentials f t =
-        (Scheme.Modules.pullbackId X).inv.app (Scheme.Hom.relativeDifferentials (f ≫ t)) ≫
-          Scheme.Hom.relativeDifferentialsMap (𝟙 X) (f ≫ t) f t hc := rfl
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (f ≫ t)) ≫
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) (f ≫ t) f t hc) := by
+    have hdef : AlgebraicGeometry.Scheme.Hom.toRelativeDifferentials f t =
+        (Scheme.Modules.pullbackId X).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (f ≫ t)) ≫
+          AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) (f ≫ t) f t hc := rfl
     rw [← hdef]
     infer_instance
   exact IsIso.of_isIso_comp_left
-    ((Scheme.Modules.pullbackId X).inv.app (Scheme.Hom.relativeDifferentials (f ≫ t))) _
+    ((Scheme.Modules.pullbackId X).inv.app (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (f ≫ t))) _
 
 /-- `Stacks.Thickenings.pullbackCotangentComparison` is invertible. -/
 theorem isIso_pullbackCotangentComparison (i : X ⟶ X') (t : S ⟶ S') (f : X ⟶ S) (f' : X' ⟶ S')
@@ -357,8 +357,8 @@ theorem isIso_pullbackCotangentComparison (i : X ⟶ X') (t : S ⟶ S') (f : X �
   have := isIso_relativeDifferentialsMap_id (i ≫ f') f t hw
     ((Category.id_comp (i ≫ f')).trans hw)
   change IsIso ((Scheme.Modules.pullback (𝟙 X)).map
-      (Scheme.Hom.cotangentSheafIso (i ≫ f')).inv ≫
-    Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
+      (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso (i ≫ f')).inv ≫
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
       ((Category.id_comp (i ≫ f')).trans hw))
   infer_instance
 
@@ -368,31 +368,31 @@ theorem pullbackCotangentComparison_pullbackD (i : X ⟶ X') (t : S ⟶ S') (f :
     (f' : X' ⟶ S') (hw : i ≫ f' = f ≫ t) (W U : X.Opens) (hUW : U ≤ W) (x : Γ(X, W)) :
     (pullbackCotangentComparison i t f f' hw).val.app (op U)
         (Stacks.Smooth.pullbackD (i ≫ f') (𝟙 X) W hUW x) =
-      (Scheme.Hom.relativeDifferentials f).val.map (homOfLE hUW).op
-        (Scheme.Hom.universalRelativeDerivation f |>.d x) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val.map (homOfLE hUW).op
+        (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f |>.d x) := by
   have hmor : (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).homEquiv _ _
         (pullbackCotangentComparison i t f f' hw) =
-      (Scheme.Hom.cotangentSheafIso (i ≫ f')).inv ≫
+      (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso (i ≫ f')).inv ≫
         (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).homEquiv _ _
-          (Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
             ((Category.id_comp (i ≫ f')).trans hw)) :=
     Adjunction.homEquiv_naturality_left _ _ _
-  have hd : (Scheme.Hom.cotangentSheafIso (i ≫ f')).inv.val.app (op W)
+  have hd : (AlgebraicGeometry.Scheme.Hom.cotangentSheafIso (i ≫ f')).inv.val.app (op W)
         (Stacks.Smooth.universalD (i ≫ f') W x) =
-      (Scheme.Hom.universalRelativeDerivation (i ≫ f')).d x :=
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (i ≫ f')).d x :=
     congrArg (fun D => D.d (X := op W) x)
-      (Scheme.Hom.universalDerivation_postcomp_cotangentSheafIso_inv (i ≫ f'))
+      (AlgebraicGeometry.Scheme.Hom.universalDerivation_postcomp_cotangentSheafIso_inv (i ≫ f'))
   have hW : (pullbackCotangentComparison i t f f' hw).val.app (op W)
         (Stacks.Smooth.pullbackCotangentUnitApp (i ≫ f') (𝟙 X) W
           (Stacks.Smooth.universalD (i ≫ f') W x)) =
-      (Scheme.Hom.universalRelativeDerivation f).d x := by
+      (AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d x := by
     refine Eq.trans
       (congr($(hmor).val.app (op W) (Stacks.Smooth.universalD (i ≫ f') W x))) ?_
     refine Eq.trans (congrArg
       (((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).homEquiv _ _
-        (Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap (𝟙 X) (i ≫ f') f t
           ((Category.id_comp (i ≫ f')).trans hw))).val.app (op W)) hd) ?_
-    exact Scheme.Hom.relativeDifferentialsMap_app_d t
+    exact AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d t
       ((Category.id_comp (i ≫ f')).trans hw) W x
   refine Eq.trans (congrArg ((pullbackCotangentComparison i t f f' hw).val.app (op U))
     (Stacks.Smooth.pullbackD_apply (i ≫ f') (𝟙 X) W hUW x)) ?_

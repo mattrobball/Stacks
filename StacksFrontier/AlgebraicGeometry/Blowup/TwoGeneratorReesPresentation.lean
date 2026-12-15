@@ -199,14 +199,14 @@ def blowUpSpecToModification :
       AlgebraicGeometry.Proj (modificationGrading A f₁ f₂) :=
   letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
   Proj.map (reesQuotPresentation A f₁ f₂)
-    (Proj.irrelevant_le_map_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂))
+    (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂))
 
 /-- **The blowup of `Spec A` in `(f₁,f₂)` is a closed subscheme of the two-generator
 modification.** -/
 instance isClosedImmersion_blowUpSpecToModification :
     IsClosedImmersion (blowUpSpecToModification A f₁ f₂) :=
   letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-  Proj.isClosedImmersion_map_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂)
+  AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂)
 
 /-- The presentation of the Rees algebra by the modification ring is the identity on the
 coefficient ring: the degree-zero part of the modification grading is a copy of `A` through the
@@ -233,13 +233,13 @@ theorem blowUpSpecToModification_comp_modificationToBase :
       Stacks.Blowup.toSpec (centerIdeal A f₁ f₂) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   have key : Proj.map (reesQuotPresentation A f₁ f₂)
-        (Proj.irrelevant_le_map_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂)) ≫
+        (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _ (surjective_reesQuotPresentation A f₁ f₂)) ≫
         (Proj.toSpecZero (modificationGrading A f₁ f₂) ≫
           Spec.map (CommRingCat.ofHom (baseRingHom A f₁ f₂))) =
       Proj.toSpecZero (reesGrading (centerIdeal A f₁ f₂)) ≫
         Spec.map (CommRingCat.ofHom
           (reesGradingZeroEquiv (centerIdeal A f₁ f₂)).toRingHom) := by
-    rw [Proj.map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    rw [AlgebraicGeometry.Proj.map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
       gradedZeroRingHom_reesQuotPresentation_comp_baseRingHom A f₁ f₂]
   exact key
 

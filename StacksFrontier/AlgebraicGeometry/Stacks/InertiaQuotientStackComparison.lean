@@ -51,17 +51,19 @@ underlying functor is an equivalence of categories, and which is compatible with
 * [Stacks Project, Tag 06PB](https://stacks.math.columbia.edu/tag/06PB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ u₂ u₃ v₁ v₂ v₃
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 section Pointwise
@@ -74,7 +76,7 @@ attribute [local implicit_reducible] BasedCategory.ofFunctor Functor.toPseudofun
 /-- The pointwise groupoid fibration `[U/_p R]` of a groupoid in algebraic spaces: the Grothendieck
 construction of the presheaf of groupoids `T ↦ G(T)`. -/
 noncomputable abbrev pointwisePresentation (G : GroupoidInAlgebraicSpaces C S hS B) :=
-  presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
+  CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)
 
 /-- The loop at a generalized point of the stabilizer, read as an automorphism of the underlying
 point of the object space in the groupoid of generalized points. -/
@@ -371,7 +373,7 @@ lemma presentationArrow_comp (G : GroupoidInAlgebraicSpaces C S hS B)
           (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ g.fiber).property.1).trans
           (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ f.fiber).property.2.symm) := by
   unfold presentationArrow
-  rw [PresheafOfCategories.comp_fiber, ← Category.assoc]
+  rw [CategoryTheory.PresheafOfCategories.comp_fiber, ← Category.assoc]
   refine Eq.trans (evaluationArrowEquiv_comp_eqToHom _ _ _ _) ?_
   rw [Deformation.GroupoidInFunctors.evaluationArrowEquiv_comp]
   exact Deformation.GroupoidInFunctors.compose_congr G.toGroupoidInFunctors _ _ _
@@ -436,11 +438,11 @@ def inertiaFunctorOfAutomorphisms {A D E : Type*} [Category A] [Category D] [Cat
     (p : D ⥤ E) (F : A ⥤ D) (α : ∀ x, F.obj x ≅ F.obj x)
     (hα : ∀ x, p.map (α x).hom = 𝟙 (p.obj (F.obj x)))
     (hcomm : ∀ {x y} (f : x ⟶ y), F.map f ≫ (α y).hom = (α x).hom ≫ F.map f) :
-    A ⥤ RelativeInertia p where
+    A ⥤ CategoryTheory.RelativeInertia p where
   obj x := ⟨F.obj x, .of (α x), hα x⟩
   map f := ⟨F.map f, hcomm f⟩
-  map_id x := RelativeInertiaHom.ext (F.map_id x)
-  map_comp f g := RelativeInertiaHom.ext (F.map_comp f g)
+  map_id x := CategoryTheory.RelativeInertiaHom.ext (F.map_id x)
+  map_comp f g := CategoryTheory.RelativeInertiaHom.ext (F.map_comp f g)
 
 /-- The pointwise comparison: the functor from the pointwise presentation of the inertia groupoid
 to the inertia of the pointwise presentation of `(U, R, s, t, c)` sending a point of the stabilizer
@@ -448,14 +450,14 @@ to its underlying point of the object space together with its loop, read as an a
 -/
 noncomputable def presentationInertiaFunctor (G : GroupoidInAlgebraicSpaces C S hS B) :
     (pointwisePresentation (inertiaGroupoid G)).obj ⥤
-      RelativeInertia (pointwisePresentation G).p :=
+      CategoryTheory.RelativeInertia (pointwisePresentation G).p :=
   inertiaFunctorOfAutomorphisms (pointwisePresentation G).p
     (underlyingPointFunctor G) (fun x => (presentationLoop G x).asIso) (fun _ => rfl)
     (presentationLoop_naturality G)
 
 /-- The pointwise comparison is strictly over the site. -/
 lemma presentationInertiaFunctor_over (G : GroupoidInAlgebraicSpaces C S hS B) :
-    presentationInertiaFunctor G ⋙ RelativeInertia.toBase (pointwisePresentation G).p =
+    presentationInertiaFunctor G ⋙ CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p =
       (pointwisePresentation (inertiaGroupoid G)).p := by
   apply CategoryTheory.Functor.ext
   · intro x y f
@@ -467,8 +469,8 @@ lemma presentationInertiaFunctor_over (G : GroupoidInAlgebraicSpaces C S hS B) :
 /-- The pointwise comparison followed into the inertia of the quotient stack `[U/R]`. -/
 noncomputable def localInertiaComparison (G : GroupoidInAlgebraicSpaces C S hS B) :
     (pointwisePresentation (inertiaGroupoid G)).obj ⥤
-      RelativeInertia (quotientStack G).p :=
-  presentationInertiaFunctor G ⋙ RelativeInertia.functoriality
+      CategoryTheory.RelativeInertia (quotientStack G).p :=
+  presentationInertiaFunctor G ⋙ CategoryTheory.RelativeInertia.functoriality
     (pointwisePresentation G).p (quotientStack G).p
     (pointwiseToQuotientStack G)
     (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
@@ -478,7 +480,7 @@ lemma presentationInertiaFunctor_faithful (G : GroupoidInAlgebraicSpaces C S hS 
     (presentationInertiaFunctor G).Faithful where
   map_injective {x y} f g h := by
     have he : (underlyingPointFunctor G).map f = (underlyingPointFunctor G).map g :=
-      congrArg RelativeInertiaHom.hom h
+      congrArg CategoryTheory.RelativeInertiaHom.hom h
     apply presentationHom_ext _ f g
     · simpa only [underlyingPointFunctor_map_base] using congrArg (fun a => a.base) he
     · apply inertiaArrow_ext G (Opposite.op x.base)
@@ -556,7 +558,7 @@ lemma presentationInertiaFunctor_full (G : GroupoidInAlgebraicSpaces C S hS B) :
     let ψ : x ⟶ y := ⟨f.hom.base,
       ((inertiaGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv T x.fiber z).symm a⟩
     refine ⟨ψ, ?_⟩
-    apply RelativeInertiaHom.ext
+    apply CategoryTheory.RelativeInertiaHom.ext
     apply presentationHom_ext G
     · exact underlyingPointFunctor_map_base G ψ
     · change presentationArrow G ((underlyingPointFunctor G).map ψ) = _
@@ -591,7 +593,7 @@ lemma presentationInertiaFunctor_surjective (G : GroupoidInAlgebraicSpaces C S h
       (pointwisePresentation G).obj) = A.obj
     rw [hz₁]
     rfl
-  refine ⟨x, RelativeInertia.obj_ext ho ?_⟩
+  refine ⟨x, CategoryTheory.RelativeInertia.obj_ext ho ?_⟩
   change (presentationLoop G x).asIso.hom = eqToHom ho ≫ A.auto.asIso.hom ≫ eqToHom ho.symm
   apply presentationHom_ext G
   · change (presentationLoop G x).asIso.hom.base =
@@ -610,20 +612,20 @@ lemma presentationInertiaFunctor_surjective (G : GroupoidInAlgebraicSpaces C S h
 `[G/_p R'] = ℐ_{[U/_p R]}`. -/
 noncomputable def presentationInertiaEquivalenceOver
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.IsEquivalenceOver
+    CategoryTheory.Functor.IsEquivalenceOver
       (pointwisePresentation (inertiaGroupoid G)).p
-      (RelativeInertia.toBase (pointwisePresentation G).p)
+      (CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p)
       (presentationInertiaFunctor G) := by
   let F := presentationInertiaFunctor G
   letI : F.Full := presentationInertiaFunctor_full G
   letI : F.Faithful := presentationInertiaFunctor_faithful G
-  apply Functor.isEquivalenceOver_of_exists_vertical_iso
+  apply CategoryTheory.Functor.isEquivalenceOver_of_exists_vertical_iso
     (presentationInertiaFunctor_over G)
   intro A
   obtain ⟨x, hx⟩ := presentationInertiaFunctor_surjective G A
   have hbase :
       (pointwisePresentation (inertiaGroupoid G)).p.obj x =
-        (RelativeInertia.toBase (pointwisePresentation G).p).obj A := by
+        (CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p).obj A := by
     rw [← hx]
     exact (Functor.congr_obj (presentationInertiaFunctor_over G) x).symm
   exact ⟨x, hbase, eqToIso hx.symm, IsHomLift.eqToHom_domain_lift_id hx.symm rfl⟩
@@ -642,15 +644,15 @@ theorem localPreimage_mem_essImage
     {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₃} 𝒳]
     {𝒴 : Type u₃} [Category.{v₃} 𝒴]
     {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} [p.IsFibered] [q.IsFibered]
-    {F : 𝒳 ⥤ 𝒴} (hF : p.IsFibredOneMorphism q F)
+    {F : 𝒳 ⥤ 𝒴} (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     {J : GrothendieckTopology 𝒞}
     (hobj : ∀ y : 𝒴, ∃ R ∈ J (q.obj y),
       ∀ ⦃V : 𝒞⦄ (f : V ⟶ q.obj y), R f →
         ∃ (x : 𝒳) (φ : F.obj x ⟶ y), q.IsStronglyCartesian f φ) :
     ∀ (U : 𝒞) (y : q.Fiber U), ∃ R ∈ J U,
       ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-        (Functor.fiberFunctorOfCompEq hF.comp_eq V).essImage
-          (Functor.pullbackFiber q y f) := by
+        (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).essImage
+          (CategoryTheory.Functor.pullbackFiber q y f) := by
   intro U ⟨y, hy⟩
   subst U
   obtain ⟨R, hR, hloc⟩ := hobj y
@@ -660,7 +662,7 @@ theorem localPreimage_mem_essImage
   have hpx : p.obj x = V := (Functor.congr_obj hF.comp_eq x).symm.trans hqx
   let x' : p.Fiber V := ⟨x, hpx⟩
   have hc : q.IsCartesian f φ := by have := hφ; infer_instance
-  exact ⟨x', ⟨Functor.fiberIsoOfCartesian f φ
+  exact ⟨x', ⟨CategoryTheory.Functor.fiberIsoOfCartesian f φ
     (Functor.IsPreFibered.pullbackMap (show q.Fiber (q.obj y) from ⟨y, rfl⟩).property f)
     hc (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)⟩⟩
 
@@ -668,7 +670,7 @@ end Stackification
 
 section QuotientStack
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Clause (2) of Stacks 02ZN for the quotient stack, in the object-indexed form: every object of
@@ -702,38 +704,38 @@ theorem quotientStack_localPresentation (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- The inertia of a quotient stack is a stack. -/
 theorem inertiaQuotient_isStack (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (RelativeInertia.toBase (quotientStack G).p).IsStack
-      (BigFppfOver.topology C S hS) :=
-  (RelativeInertia.isStackification_functoriality
+    (CategoryTheory.Functor.IsStack (CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
+      (BigFppfOver.topology C S hS)) :=
+  (CategoryTheory.RelativeInertia.isStackification_functoriality
     (isFibredOneMorphism_toQuotientStack G) (isStack_quotientStack G)
     (isLocallyBijective_toQuotientStack G) (quotientStack_localPresentation G)).1
 
 /-- The inertia of a quotient stack is fibred in groupoids. -/
 theorem inertiaQuotient_isFiberedInGroupoids (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (RelativeInertia.toBase (quotientStack G).p).IsFiberedInGroupoids := by
+    (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.RelativeInertia.toBase (quotientStack G).p)) := by
   let := (inertiaQuotient_isStack G).isFibered
-  exact Functor.IsFiberedInGroupoids.mk' (fun U =>
-    RelativeInertia.fiber_isGroupoid _ _ U
+  exact CategoryTheory.Functor.IsFiberedInGroupoids.mk' (fun U =>
+    CategoryTheory.RelativeInertia.fiber_isGroupoid _ _ U
       ((isFiberedInGroupoids_quotientStack G).fiber_isGroupoid U))
 
 /-- The pointwise comparison into the inertia of `[U/R]` is strictly over the site. -/
 theorem localInertiaComparison_over (G : GroupoidInAlgebraicSpaces C S hS B) :
-    localInertiaComparison G ⋙ RelativeInertia.toBase (quotientStack G).p =
+    localInertiaComparison G ⋙ CategoryTheory.RelativeInertia.toBase (quotientStack G).p =
       (pointwisePresentation (inertiaGroupoid G)).p := by
-  rw [localInertiaComparison, Functor.assoc, RelativeInertia.functoriality_comp_toBase]
+  rw [localInertiaComparison, Functor.assoc, CategoryTheory.RelativeInertia.functoriality_comp_toBase]
   exact presentationInertiaFunctor_over G
 
 /-- The pointwise comparison into the inertia of `[U/R]`, read on the universe-lifted pointwise
 presentation of the inertia groupoid and bundled as a 1-morphism of fibred categories. -/
 noncomputable def localInertiaPrestackComparison
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.FibredMor (quotientPrestack (inertiaGroupoid G)).p
-      (RelativeInertia.toBase (quotientStack G).p) := by
+    CategoryTheory.Functor.FibredMor (quotientPrestack (inertiaGroupoid G)).p
+      (CategoryTheory.RelativeInertia.toBase (quotientStack G).p) := by
   let E := inertiaGroupoid G
-  let F : (quotientPrestack E).obj ⥤ RelativeInertia (quotientStack G).p :=
+  let F : (quotientPrestack E).obj ⥤ CategoryTheory.RelativeInertia (quotientStack G).p :=
     (ULiftHom.down : ULiftHom.{u + 1} (pointwisePresentation E).obj ⥤
       (pointwisePresentation E).obj) ⋙ localInertiaComparison G
-  have hF : F ⋙ RelativeInertia.toBase (quotientStack G).p = (quotientPrestack E).p := by
+  have hF : F ⋙ CategoryTheory.RelativeInertia.toBase (quotientStack G).p = (quotientPrestack E).p := by
     change ((ULiftHom.down : ULiftHom.{u + 1} (pointwisePresentation E).obj ⥤
       (pointwisePresentation E).obj) ⋙ localInertiaComparison G) ⋙ _ = _
     rw [Functor.assoc, localInertiaComparison_over]
@@ -744,14 +746,14 @@ noncomputable def localInertiaPrestackComparison
 big fppf site: the extension of the pointwise comparison along the stackification
 `[G/_p R'] ⟶ [G/R']`. -/
 noncomputable def inertiaExtension (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.FibredMor (quotientStack (inertiaGroupoid G)).p
-      (RelativeInertia.toBase (quotientStack G).p) := by
+    CategoryTheory.Functor.FibredMor (quotientStack (inertiaGroupoid G)).p
+      (CategoryTheory.RelativeInertia.toBase (quotientStack G).p) := by
   let E := inertiaGroupoid G
-  haveI : (Functor.restrictMor (q := RelativeInertia.toBase (quotientStack G).p)
+  haveI : (CategoryTheory.Functor.restrictMor (q := CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
       (isFibredOneMorphism_toQuotientStack E)).IsEquivalence :=
-    Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
+    CategoryTheory.Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
       (BigFppfOver.topology C S hS) (inertiaQuotient_isStack G)
-  exact (Functor.restrictMor (q := RelativeInertia.toBase (quotientStack G).p)
+  exact (CategoryTheory.Functor.restrictMor (q := CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
     (isFibredOneMorphism_toQuotientStack E)).objPreimage
     (localInertiaPrestackComparison G)
 
@@ -761,11 +763,11 @@ noncomputable def inertiaExtension_restrictIso (G : GroupoidInAlgebraicSpaces C 
     (toQuotientStack (inertiaGroupoid G) ⋙ (inertiaExtension G).functor) ≅
       (localInertiaPrestackComparison G).functor := by
   let E := inertiaGroupoid G
-  haveI : (Functor.restrictMor (q := RelativeInertia.toBase (quotientStack G).p)
+  haveI : (CategoryTheory.Functor.restrictMor (q := CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
       (isFibredOneMorphism_toQuotientStack E)).IsEquivalence :=
-    Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
+    CategoryTheory.Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
       (BigFppfOver.topology C S hS) (inertiaQuotient_isStack G)
-  let e := (Functor.restrictMor (q := RelativeInertia.toBase (quotientStack G).p)
+  let e := (CategoryTheory.Functor.restrictMor (q := CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
     (isFibredOneMorphism_toQuotientStack E)).objObjPreimageIso
       (localInertiaPrestackComparison G)
   refine ⟨e.hom.trans, e.inv.trans, ?_, ?_⟩
@@ -779,15 +781,15 @@ noncomputable def inertiaExtension_restrictIso (G : GroupoidInAlgebraicSpaces C 
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem inertiaExtension_restrictIso_vertical (G : GroupoidInAlgebraicSpaces C S hS B)
     (A : (quotientPrestack (inertiaGroupoid G)).obj) :
-    (RelativeInertia.toBase (quotientStack G).p).IsHomLift
+    (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsHomLift
       (𝟙 ((quotientPrestack (inertiaGroupoid G)).p.obj A))
       ((inertiaExtension_restrictIso G).hom.app A) := by
   let E := inertiaGroupoid G
-  have : (Functor.restrictMor (q := RelativeInertia.toBase (quotientStack G).p)
+  have : (CategoryTheory.Functor.restrictMor (q := CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
       (isFibredOneMorphism_toQuotientStack E)).IsEquivalence :=
-    Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
+    CategoryTheory.Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
       (BigFppfOver.topology C S hS) (inertiaQuotient_isStack G)
-  let e := (Functor.restrictMor (q := RelativeInertia.toBase (quotientStack G).p)
+  let e := (CategoryTheory.Functor.restrictMor (q := CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
     (isFibredOneMorphism_toQuotientStack E)).objObjPreimageIso
       (localInertiaPrestackComparison G)
   exact e.hom.isHomLift A
@@ -805,7 +807,7 @@ noncomputable def inertiaExtension_pointwiseIso (G : GroupoidInAlgebraicSpaces C
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem inertiaExtension_pointwiseIso_vertical (G : GroupoidInAlgebraicSpaces C S hS B)
     (x : (pointwisePresentation (inertiaGroupoid G)).obj) :
-    (RelativeInertia.toBase (quotientStack G).p).IsHomLift
+    (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsHomLift
       (𝟙 x.base) ((inertiaExtension_pointwiseIso G).hom.app x) :=
   inertiaExtension_restrictIso_vertical G
     ((quotientPrestackEquivalence (inertiaGroupoid G)).functor.obj x)
@@ -816,29 +818,29 @@ equivalence of morphism categories into the quotient stack `[G/R']`. -/
 theorem inertiaStackification_restrictEquivalence
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     letI : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
-    letI : (RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
-      RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
-        inferInstance (Functor.isFibredOneMorphism_id (quotientPrestack G).p)
-    letI : (RelativeInertia.toBase (quotientStack G).p).IsFibered :=
-      RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
-        inferInstance (Functor.isFibredOneMorphism_id (quotientStack G).p)
-    ∃ hF : (RelativeInertia.toBase (quotientPrestack G).p).IsFibredOneMorphism
-        (RelativeInertia.toBase (quotientStack G).p)
-        (RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
-          (toQuotientStack G) (isFibredOneMorphism_toQuotientStack G).comp_eq),
-      (Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p) hF).IsEquivalence := by
+    letI : (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
+      CategoryTheory.RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
+        inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientPrestack G).p)
+    letI : (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsFibered :=
+      CategoryTheory.RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
+        inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientStack G).p)
+    ∃ hF : (CategoryTheory.Functor.IsFibredOneMorphism (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p)
+        (CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
+        (CategoryTheory.RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
+          (toQuotientStack G) (isFibredOneMorphism_toQuotientStack G).comp_eq)),
+      (CategoryTheory.Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p) hF).IsEquivalence := by
   let : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
-  let : (RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientPrestack G).p)
-  let : (RelativeInertia.toBase (quotientStack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientStack G).p)
-  obtain ⟨-, hF, hmor, hobj⟩ := RelativeInertia.isStackification_functoriality
+  let : (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientPrestack G).p)
+  let : (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientStack G).p)
+  obtain ⟨-, hF, hmor, hobj⟩ := CategoryTheory.RelativeInertia.isStackification_functoriality
     (isFibredOneMorphism_toQuotientStack G) (isStack_quotientStack G)
     (isLocallyBijective_toQuotientStack G) (quotientStack_localPresentation G)
   let hq := isStack_quotientStack (inertiaGroupoid G)
-  exact ⟨hF, Functor.Stackification.restrict_isEquivalence hF hmor
+  exact ⟨hF, CategoryTheory.Functor.Stackification.restrict_isEquivalence hF hmor
     hq.isMorSheaf (localPreimage_mem_essImage hF hobj) hq.hasEffectiveDescent⟩
 
 /-- Restriction along the stackification `ℐ_{[U/_p R]} ⟶ ℐ_{[U/R]}` of Stacks 06NS is an
@@ -846,25 +848,25 @@ equivalence of morphism categories into `ℐ_{[U/R]}`. -/
 theorem inertiaStackification_restrictSelfEquivalence
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     letI : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
-    letI : (RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
-      RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
-        inferInstance (Functor.isFibredOneMorphism_id (quotientPrestack G).p)
-    letI : (RelativeInertia.toBase (quotientStack G).p).IsFibered :=
-      RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
-        inferInstance (Functor.isFibredOneMorphism_id (quotientStack G).p)
+    letI : (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
+      CategoryTheory.RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
+        inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientPrestack G).p)
+    letI : (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsFibered :=
+      CategoryTheory.RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
+        inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientStack G).p)
     let hF := Classical.choose (inertiaStackification_restrictEquivalence G)
-    (Functor.restrictMor (q := RelativeInertia.toBase (quotientStack G).p) hF).IsEquivalence := by
+    (CategoryTheory.Functor.restrictMor (q := CategoryTheory.RelativeInertia.toBase (quotientStack G).p) hF).IsEquivalence := by
   let : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
-  let : (RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientPrestack G).p)
-  let : (RelativeInertia.toBase (quotientStack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientStack G).p)
-  obtain ⟨-, hF, hmor, hobj⟩ := RelativeInertia.isStackification_functoriality
+  let : (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientPrestack G).p)
+  let : (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientStack G).p)
+  obtain ⟨-, hF, hmor, hobj⟩ := CategoryTheory.RelativeInertia.isStackification_functoriality
     (isFibredOneMorphism_toQuotientStack G) (isStack_quotientStack G)
     (isLocallyBijective_toQuotientStack G) (quotientStack_localPresentation G)
-  exact Functor.Stackification.restrict_isEquivalence hF hmor
+  exact CategoryTheory.Functor.Stackification.restrict_isEquivalence hF hmor
     (inertiaQuotient_isStack G).isMorSheaf
     (localPreimage_mem_essImage hF hobj)
     (inertiaQuotient_isStack G).hasEffectiveDescent
@@ -894,21 +896,21 @@ private theorem isHomLift_comp_map_of_lift_id {𝒮 𝒳 𝒴 : Type*} [Category
 /-- The pointwise comparison read backwards: a quasi-inverse of the pointwise comparison followed
 by the stackification `[G/_p R'] ⟶ [G/R']`. -/
 noncomputable def pointwiseInverseComparison (G : GroupoidInAlgebraicSpaces C S hS B) :
-    RelativeInertia (pointwisePresentation G).p ⥤ (quotientStack (inertiaGroupoid G)).obj :=
+    CategoryTheory.RelativeInertia (pointwisePresentation G).p ⥤ (quotientStack (inertiaGroupoid G)).obj :=
   (presentationInertiaEquivalenceOver G).inv ⋙
     pointwiseToQuotientStack (inertiaGroupoid G)
 
 /-- The inertia of the universe-lifted pointwise presentation, read on the original one. -/
 noncomputable def inertiaPrestackToPointwise (G : GroupoidInAlgebraicSpaces C S hS B) :
-    RelativeInertia (quotientPrestack G).p ⥤ RelativeInertia (pointwisePresentation G).p :=
-  RelativeInertia.functoriality (quotientPrestack G).p (pointwisePresentation G).p
+    CategoryTheory.RelativeInertia (quotientPrestack G).p ⥤ CategoryTheory.RelativeInertia (pointwisePresentation G).p :=
+  CategoryTheory.RelativeInertia.functoriality (quotientPrestack G).p (pointwisePresentation G).p
     (ULiftHom.down : ULiftHom.{u + 1} (pointwisePresentation G).obj ⥤
       (pointwisePresentation G).obj) rfl
 
 /-- The backwards pointwise comparison is strictly over the site. -/
 theorem pointwiseInverseComparison_over (G : GroupoidInAlgebraicSpaces C S hS B) :
     pointwiseInverseComparison G ⋙ (quotientStack (inertiaGroupoid G)).p =
-      RelativeInertia.toBase (pointwisePresentation G).p := by
+      CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p := by
   rw [pointwiseInverseComparison, Functor.assoc,
     (isFibredOneMorphism_pointwiseToQuotientStack (inertiaGroupoid G)).comp_eq]
   exact (presentationInertiaEquivalenceOver G).inv_over
@@ -916,19 +918,19 @@ theorem pointwiseInverseComparison_over (G : GroupoidInAlgebraicSpaces C S hS B)
 /-- Reading the inertia of the universe-lifted pointwise presentation on the original one is
 strictly over the site. -/
 theorem inertiaPrestackToPointwise_over (G : GroupoidInAlgebraicSpaces C S hS B) :
-    inertiaPrestackToPointwise G ⋙ RelativeInertia.toBase (pointwisePresentation G).p =
-      RelativeInertia.toBase (quotientPrestack G).p :=
-  RelativeInertia.functoriality_comp_toBase _ _ _ rfl
+    inertiaPrestackToPointwise G ⋙ CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p =
+      CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p :=
+  CategoryTheory.RelativeInertia.functoriality_comp_toBase _ _ _ rfl
 
 /-- The backwards comparison on the inertia of the universe-lifted pointwise presentation,
 bundled as a 1-morphism of fibred categories. -/
 noncomputable def inversePrestackComparison (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.FibredMor (RelativeInertia.toBase (quotientPrestack G).p)
+    CategoryTheory.Functor.FibredMor (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p)
       (quotientStack (inertiaGroupoid G)).p := by
   let E := inertiaGroupoid G
   let F := inertiaPrestackToPointwise G ⋙ pointwiseInverseComparison G
   have hF : F ⋙ (quotientStack E).p =
-      RelativeInertia.toBase (quotientPrestack G).p := by
+      CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p := by
     change (inertiaPrestackToPointwise G ⋙ pointwiseInverseComparison G) ⋙ _ = _
     rw [Functor.assoc, pointwiseInverseComparison_over, inertiaPrestackToPointwise_over]
   exact ⟨F, (isFiberedInGroupoids_quotientStack E).isFibredOneMorphism hF⟩
@@ -936,37 +938,37 @@ noncomputable def inversePrestackComparison (G : GroupoidInAlgebraicSpaces C S h
 /-- The comparison 1-morphism `ℐ_{[U/R]} ⟶ [G/R']`: the extension of the backwards pointwise
 comparison along the stackification `ℐ_{[U/_p R]} ⟶ ℐ_{[U/R]}` of Stacks 06NS. -/
 noncomputable def inverseInertiaExtension (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Functor.FibredMor (RelativeInertia.toBase (quotientStack G).p)
+    CategoryTheory.Functor.FibredMor (CategoryTheory.RelativeInertia.toBase (quotientStack G).p)
       (quotientStack (inertiaGroupoid G)).p := by
   letI : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
-  letI : (RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientPrestack G).p)
-  letI : (RelativeInertia.toBase (quotientStack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientStack G).p)
+  letI : (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientPrestack G).p)
+  letI : (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientStack G).p)
   let hF := Classical.choose (inertiaStackification_restrictEquivalence G)
   letI := Classical.choose_spec (inertiaStackification_restrictEquivalence G)
-  exact (Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p) hF).objPreimage
+  exact (CategoryTheory.Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p) hF).objPreimage
     (inversePrestackComparison G)
 
 /-- The backwards comparison restricts to the backwards pointwise comparison along the
 stackification of Stacks 06NS. -/
 noncomputable def inverseInertiaExtension_restrictIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
+    (CategoryTheory.RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
       (toQuotientStack G) (isFibredOneMorphism_toQuotientStack G).comp_eq ⋙
       (inverseInertiaExtension G).functor) ≅ (inversePrestackComparison G).functor := by
   letI : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
-  letI : (RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientPrestack G).p)
-  letI : (RelativeInertia.toBase (quotientStack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientStack G).p)
+  letI : (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientPrestack G).p)
+  letI : (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientStack G).p)
   let hF := Classical.choose (inertiaStackification_restrictEquivalence G)
   letI := Classical.choose_spec (inertiaStackification_restrictEquivalence G)
-  let e := (Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p)
+  let e := (CategoryTheory.Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p)
     hF).objObjPreimageIso (inversePrestackComparison G)
   refine ⟨e.hom.trans, e.inv.trans, ?_, ?_⟩
   · change (e.hom ≫ e.inv).trans = 𝟙 _
@@ -979,20 +981,20 @@ noncomputable def inverseInertiaExtension_restrictIso
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem inverseInertiaExtension_restrictIso_vertical
     (G : GroupoidInAlgebraicSpaces C S hS B)
-    (A : RelativeInertia (quotientPrestack G).p) :
+    (A : CategoryTheory.RelativeInertia (quotientPrestack G).p) :
     (quotientStack (inertiaGroupoid G)).p.IsHomLift
-      (𝟙 ((RelativeInertia.toBase (quotientPrestack G).p).obj A))
+      (𝟙 ((CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).obj A))
       ((inverseInertiaExtension_restrictIso G).hom.app A) := by
   let : (quotientStack G).p.IsFibered := (isStack_quotientStack G).isFibered
-  let : (RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientPrestack G).p)
-  let : (RelativeInertia.toBase (quotientStack G).p).IsFibered :=
-    RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
-      inferInstance (Functor.isFibredOneMorphism_id (quotientStack G).p)
+  let : (CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientPrestack G).p (quotientPrestack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientPrestack G).p)
+  let : (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsFibered :=
+    CategoryTheory.RelativeInertia.isFibered (quotientStack G).p (quotientStack G).p (𝟭 _)
+      inferInstance (CategoryTheory.Functor.isFibredOneMorphism_id (quotientStack G).p)
   let hF := Classical.choose (inertiaStackification_restrictEquivalence G)
   let := Classical.choose_spec (inertiaStackification_restrictEquivalence G)
-  let e := (Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p)
+  let e := (CategoryTheory.Functor.restrictMor (q := (quotientStack (inertiaGroupoid G)).p)
     hF).objObjPreimageIso (inversePrestackComparison G)
   exact e.hom.isHomLift A
 
@@ -1001,11 +1003,11 @@ functoriality of the inertia along the stackification `[U/_p R] ⟶ [U/R]`. -/
 noncomputable def pointwiseInverseComparison_extensionIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (pointwiseInverseComparison G ⋙ (inertiaExtension G).functor) ≅
-      RelativeInertia.functoriality (pointwisePresentation G).p (quotientStack G).p
+      CategoryTheory.RelativeInertia.functoriality (pointwisePresentation G).p (quotientStack G).p
         (pointwiseToQuotientStack G)
         (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq := by
   let e := presentationInertiaEquivalenceOver G
-  let F := RelativeInertia.functoriality (pointwisePresentation G).p (quotientStack G).p
+  let F := CategoryTheory.RelativeInertia.functoriality (pointwisePresentation G).p (quotientStack G).p
     (pointwiseToQuotientStack G)
     (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq
   change (e.inv ⋙ pointwiseToQuotientStack (inertiaGroupoid G) ⋙
@@ -1016,16 +1018,16 @@ noncomputable def pointwiseInverseComparison_extensionIso
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem pointwiseInverseComparison_extensionIso_vertical
     (G : GroupoidInAlgebraicSpaces C S hS B)
-    (A : RelativeInertia (pointwisePresentation G).p) :
-    (RelativeInertia.toBase (quotientStack G).p).IsHomLift
-      (𝟙 ((RelativeInertia.toBase (pointwisePresentation G).p).obj A))
+    (A : CategoryTheory.RelativeInertia (pointwisePresentation G).p) :
+    (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsHomLift
+      (𝟙 ((CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p).obj A))
       ((pointwiseInverseComparison_extensionIso G).hom.app A) := by
   let e := presentationInertiaEquivalenceOver G
-  have hb : (e.inv.obj A).base = (RelativeInertia.toBase (pointwisePresentation G).p).obj A :=
+  have hb : (e.inv.obj A).base = (CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p).obj A :=
     Functor.congr_obj e.inv_over A
   have hb₂ := (Functor.congr_obj (presentationInertiaFunctor_over G) (e.inv.obj A)).trans hb
   exact isHomLift_comp_map_of_lift_id
-    (RelativeInertia.functoriality_comp_toBase _ _ _
+    (CategoryTheory.RelativeInertia.functoriality_comp_toBase _ _ _
       (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq)
     (hb ▸ inertiaExtension_pointwiseIso_vertical G (e.inv.obj A))
     (hb₂ ▸ e.counit_vertical A)
@@ -1035,7 +1037,7 @@ universe-lifted pointwise presentation. -/
 noncomputable def inversePrestackComparison_extensionIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     ((inversePrestackComparison G).functor ⋙ (inertiaExtension G).functor) ≅
-      RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
+      CategoryTheory.RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
         (toQuotientStack G) (isFibredOneMorphism_toQuotientStack G).comp_eq := by
   change (inertiaPrestackToPointwise G ⋙
     pointwiseInverseComparison G ⋙ (inertiaExtension G).functor) ≅ _
@@ -1045,9 +1047,9 @@ noncomputable def inversePrestackComparison_extensionIso
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem inversePrestackComparison_extensionIso_vertical
     (G : GroupoidInAlgebraicSpaces C S hS B)
-    (A : RelativeInertia (quotientPrestack G).p) :
-    (RelativeInertia.toBase (quotientStack G).p).IsHomLift
-      (𝟙 ((RelativeInertia.toBase (quotientPrestack G).p).obj A))
+    (A : CategoryTheory.RelativeInertia (quotientPrestack G).p) :
+    (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsHomLift
+      (𝟙 ((CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).obj A))
       ((inversePrestackComparison_extensionIso G).hom.app A) :=
   pointwiseInverseComparison_extensionIso_vertical G
     ((inertiaPrestackToPointwise G).obj A)
@@ -1055,19 +1057,19 @@ theorem inversePrestackComparison_extensionIso_vertical
 /-- The two comparisons compose to the identity of `ℐ_{[U/R]}` after restriction along the
 stackification of Stacks 06NS. -/
 noncomputable def inverseForwardPrestackIso (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
+    (CategoryTheory.RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
       (toQuotientStack G) (isFibredOneMorphism_toQuotientStack G).comp_eq ⋙
       (inverseInertiaExtension G).functor ⋙ (inertiaExtension G).functor) ≅
-      RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
+      CategoryTheory.RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
         (toQuotientStack G) (isFibredOneMorphism_toQuotientStack G).comp_eq :=
   Functor.isoWhiskerRight (inverseInertiaExtension_restrictIso G)
     (inertiaExtension G).functor ≪≫ inversePrestackComparison_extensionIso G
 
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem inverseForwardPrestackIso_vertical (G : GroupoidInAlgebraicSpaces C S hS B)
-    (A : RelativeInertia (quotientPrestack G).p) :
-    (RelativeInertia.toBase (quotientStack G).p).IsHomLift
-      (𝟙 ((RelativeInertia.toBase (quotientPrestack G).p).obj A))
+    (A : CategoryTheory.RelativeInertia (quotientPrestack G).p) :
+    (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsHomLift
+      (𝟙 ((CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p).obj A))
       ((inverseForwardPrestackIso G).hom.app A) := by
   have hc := isHomLift_map_comp_of_lift_id (inertiaExtension G).isFibredOneMorphism.comp_eq
     (inverseInertiaExtension_restrictIso_vertical G A)
@@ -1079,24 +1081,24 @@ a 2-isomorphism all of whose components lie over identities of the site. -/
 noncomputable def inverseForwardQuotientIsoData
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     { e : ((inverseInertiaExtension G).functor ⋙ (inertiaExtension G).functor) ≅
-        𝟭 (RelativeInertia (quotientStack G).p) //
-      ∀ A, (RelativeInertia.toBase (quotientStack G).p).IsHomLift
-        (𝟙 ((RelativeInertia.toBase (quotientStack G).p).obj A)) (e.hom.app A) } := by
-  let p := RelativeInertia.toBase (quotientPrestack G).p
-  let p' := RelativeInertia.toBase (quotientStack G).p
+        𝟭 (CategoryTheory.RelativeInertia (quotientStack G).p) //
+      ∀ A, (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsHomLift
+        (𝟙 ((CategoryTheory.RelativeInertia.toBase (quotientStack G).p).obj A)) (e.hom.app A) } := by
+  let p := CategoryTheory.RelativeInertia.toBase (quotientPrestack G).p
+  let p' := CategoryTheory.RelativeInertia.toBase (quotientStack G).p
   let hF := Classical.choose (inertiaStackification_restrictEquivalence G)
-  let R := Functor.restrictMor (q := p') hF
+  let R := CategoryTheory.Functor.restrictMor (q := p') hF
   letI : R.IsEquivalence := inertiaStackification_restrictSelfEquivalence G
   letI : R.Full := inferInstance
   letI : R.Faithful := inferInstance
-  let K : Functor.FibredMor p' p' :=
+  let K : CategoryTheory.Functor.FibredMor p' p' :=
     ⟨(inverseInertiaExtension G).functor ⋙ (inertiaExtension G).functor,
       (inverseInertiaExtension G).isFibredOneMorphism.comp
         (inertiaExtension G).isFibredOneMorphism⟩
-  let I : Functor.FibredMor p' p' :=
+  let I : CategoryTheory.Functor.FibredMor p' p' :=
     ⟨𝟭 _, (inertiaQuotient_isFiberedInGroupoids G).isFibredOneMorphism rfl⟩
   let η : (R.obj K).functor ≅ (R.obj I).functor := inverseForwardPrestackIso G
-  have hη (A : RelativeInertia (quotientPrestack G).p) :
+  have hη (A : CategoryTheory.RelativeInertia (quotientPrestack G).p) :
       p'.IsHomLift (𝟙 (p.obj A)) (η.hom.app A) := inverseForwardPrestackIso_vertical G A
   let β : R.obj K ≅ R.obj I :=
     { hom := ⟨η.hom, hη⟩
@@ -1105,8 +1107,8 @@ noncomputable def inverseForwardQuotientIsoData
           change p'.IsHomLift (𝟙 (p.obj A)) (η.hom.app A)
           exact hη A
         exact IsHomLift.lift_id_inv p' (p.obj A) (η.app A)⟩
-      hom_inv_id := Functor.FibredMor.Hom.ext' η.hom_inv_id
-      inv_hom_id := Functor.FibredMor.Hom.ext' η.inv_hom_id }
+      hom_inv_id := CategoryTheory.Functor.FibredMor.Hom.ext' η.hom_inv_id
+      inv_hom_id := CategoryTheory.Functor.FibredMor.Hom.ext' η.inv_hom_id }
   let ε := (Functor.FullyFaithful.ofFullyFaithful R).preimageIso β
   refine ⟨⟨ε.hom.trans, ε.inv.trans, ?_, ?_⟩, fun A => ε.hom.isHomLift A⟩
   · change (ε.hom ≫ ε.inv).trans = 𝟙 _
@@ -1120,34 +1122,34 @@ noncomputable def inverseForwardQuotientIsoData
 `ℐ_{[U/R]}`. -/
 noncomputable def inverseForwardQuotientIso (G : GroupoidInAlgebraicSpaces C S hS B) :
     ((inverseInertiaExtension G).functor ⋙ (inertiaExtension G).functor) ≅
-      𝟭 (RelativeInertia (quotientStack G).p) :=
+      𝟭 (CategoryTheory.RelativeInertia (quotientStack G).p) :=
   (inverseForwardQuotientIsoData G).val
 
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem inverseForwardQuotientIso_vertical (G : GroupoidInAlgebraicSpaces C S hS B)
-    (A : RelativeInertia (quotientStack G).p) :
-    (RelativeInertia.toBase (quotientStack G).p).IsHomLift
-      (𝟙 ((RelativeInertia.toBase (quotientStack G).p).obj A))
+    (A : CategoryTheory.RelativeInertia (quotientStack G).p) :
+    (CategoryTheory.RelativeInertia.toBase (quotientStack G).p).IsHomLift
+      (𝟙 ((CategoryTheory.RelativeInertia.toBase (quotientStack G).p).obj A))
       ((inverseForwardQuotientIso G).hom.app A) :=
   (inverseForwardQuotientIsoData G).property A
 
 
 /-- The inertia of the pointwise presentation, read on its universe lift. -/
 noncomputable def pointwiseInertiaToPrestack (G : GroupoidInAlgebraicSpaces C S hS B) :
-    RelativeInertia (pointwisePresentation G).p ⥤ RelativeInertia (quotientPrestack G).p :=
-  RelativeInertia.functoriality (pointwisePresentation G).p (quotientPrestack G).p
+    CategoryTheory.RelativeInertia (pointwisePresentation G).p ⥤ CategoryTheory.RelativeInertia (quotientPrestack G).p :=
+  CategoryTheory.RelativeInertia.functoriality (pointwisePresentation G).p (quotientPrestack G).p
     (quotientPrestackEquivalence G).functor (quotientPrestackEquivalence_comp G)
 
 /-- The backwards comparison restricts to the backwards pointwise comparison on the original,
 unlifted pointwise presentation. -/
 noncomputable def pointwiseInverseExtensionIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (RelativeInertia.functoriality (pointwisePresentation G).p (quotientStack G).p
+    (CategoryTheory.RelativeInertia.functoriality (pointwisePresentation G).p (quotientStack G).p
       (pointwiseToQuotientStack G)
       (isFibredOneMorphism_pointwiseToQuotientStack G).comp_eq ⋙
       (inverseInertiaExtension G).functor) ≅ pointwiseInverseComparison G := by
   change (pointwiseInertiaToPrestack G ⋙
-    (RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
+    (CategoryTheory.RelativeInertia.functoriality (quotientPrestack G).p (quotientStack G).p
       (toQuotientStack G) (isFibredOneMorphism_toQuotientStack G).comp_eq ⋙
       (inverseInertiaExtension G).functor)) ≅ _
   exact Functor.isoWhiskerLeft (pointwiseInertiaToPrestack G)
@@ -1155,9 +1157,9 @@ noncomputable def pointwiseInverseExtensionIso
 
 /-- Every component of that 2-isomorphism lies over an identity of the site. -/
 theorem pointwiseInverseExtensionIso_vertical (G : GroupoidInAlgebraicSpaces C S hS B)
-    (A : RelativeInertia (pointwisePresentation G).p) :
+    (A : CategoryTheory.RelativeInertia (pointwisePresentation G).p) :
     (quotientStack (inertiaGroupoid G)).p.IsHomLift
-      (𝟙 ((RelativeInertia.toBase (pointwisePresentation G).p).obj A))
+      (𝟙 ((CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p).obj A))
       ((pointwiseInverseExtensionIso G).hom.app A) :=
   inverseInertiaExtension_restrictIso_vertical G ((pointwiseInertiaToPrestack G).obj A)
 
@@ -1179,7 +1181,7 @@ theorem localComparison_inverseExtensionIso_vertical
     (quotientStack (inertiaGroupoid G)).p.IsHomLift
       (𝟙 x.base) ((localComparison_inverseExtensionIso G).hom.app x) := by
   let e := presentationInertiaEquivalenceOver G
-  have hx : (RelativeInertia.toBase (pointwisePresentation G).p).obj
+  have hx : (CategoryTheory.RelativeInertia.toBase (pointwisePresentation G).p).obj
       ((presentationInertiaFunctor G).obj x) = x.base :=
     Functor.congr_obj (presentationInertiaFunctor_over G) x
   have hb : (pointwisePresentation (inertiaGroupoid G)).p.obj
@@ -1225,17 +1227,17 @@ noncomputable def forwardInverseQuotientIsoData
   let E := inertiaGroupoid G
   let p := (quotientPrestack E).p
   let p' := (quotientStack E).p
-  let R := Functor.restrictMor (q := p') (isFibredOneMorphism_toQuotientStack E)
+  let R := CategoryTheory.Functor.restrictMor (q := p') (isFibredOneMorphism_toQuotientStack E)
   haveI : R.IsEquivalence :=
-    Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
+    CategoryTheory.Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
       (BigFppfOver.topology C S hS) (isStack_quotientStack E)
   letI : R.Full := inferInstance
   letI : R.Faithful := inferInstance
-  let K : Functor.FibredMor p' p' :=
+  let K : CategoryTheory.Functor.FibredMor p' p' :=
     ⟨(inertiaExtension G).functor ⋙ (inverseInertiaExtension G).functor,
       (inertiaExtension G).isFibredOneMorphism.comp
         (inverseInertiaExtension G).isFibredOneMorphism⟩
-  let I : Functor.FibredMor p' p' :=
+  let I : CategoryTheory.Functor.FibredMor p' p' :=
     ⟨𝟭 _, (isFiberedInGroupoids_quotientStack E).isFibredOneMorphism rfl⟩
   let η : (R.obj K).functor ≅ (R.obj I).functor := forwardInversePrestackIso G
   have hη (A : (quotientPrestack E).obj) :
@@ -1245,8 +1247,8 @@ noncomputable def forwardInverseQuotientIsoData
       inv := ⟨η.inv, fun A => by
         let : p'.IsHomLift (𝟙 (p.obj A)) (η.app A).hom := hη A
         exact IsHomLift.lift_id_inv p' (p.obj A) (η.app A)⟩
-      hom_inv_id := Functor.FibredMor.Hom.ext' η.hom_inv_id
-      inv_hom_id := Functor.FibredMor.Hom.ext' η.inv_hom_id }
+      hom_inv_id := CategoryTheory.Functor.FibredMor.Hom.ext' η.hom_inv_id
+      inv_hom_id := CategoryTheory.Functor.FibredMor.Hom.ext' η.inv_hom_id }
   let ε := (Functor.FullyFaithful.ofFullyFaithful R).preimageIso β
   refine ⟨⟨ε.hom.trans, ε.inv.trans, ?_, ?_⟩, fun A => ε.hom.isHomLift A⟩
   · change (ε.hom ≫ ε.inv).trans = 𝟙 _
@@ -1263,7 +1265,7 @@ noncomputable def forwardInverseQuotientIsoData
 inertia to the 1-morphism of Stacks 046Q induced by the forgetful morphism of groupoids. -/
 noncomputable def inertiaForgetfulPointwiseIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (localInertiaComparison G ⋙ RelativeInertia.π (quotientStack G).p) ≅
+    (localInertiaComparison G ⋙ CategoryTheory.RelativeInertia.π (quotientStack G).p) ≅
       (pointwiseToQuotientStack (inertiaGroupoid G) ⋙
         (quotientStackMap (inertiaForgetful G)).toFunctor) := by
   let f := inertiaForgetful G
@@ -1288,11 +1290,11 @@ theorem inertiaForgetfulPointwiseIso_vertical
 noncomputable def inertiaForgetfulPrestackIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toQuotientStack (inertiaGroupoid G) ⋙
-      (inertiaExtension G).functor ⋙ RelativeInertia.π (quotientStack G).p) ≅
+      (inertiaExtension G).functor ⋙ CategoryTheory.RelativeInertia.π (quotientStack G).p) ≅
       (toQuotientStack (inertiaGroupoid G) ⋙
         (quotientStackMap (inertiaForgetful G)).toFunctor) :=
   Functor.isoWhiskerRight (inertiaExtension_restrictIso G)
-      (RelativeInertia.π (quotientStack G).p) ≪≫
+      (CategoryTheory.RelativeInertia.π (quotientStack G).p) ≪≫
     Functor.isoWhiskerLeft
       (ULiftHom.down : ULiftHom.{u + 1}
         (pointwisePresentation (inertiaGroupoid G)).obj ⥤
@@ -1306,7 +1308,7 @@ theorem inertiaForgetfulPrestackIso_vertical
     (quotientStack G).p.IsHomLift
       (𝟙 ((quotientPrestack (inertiaGroupoid G)).p.obj A))
       ((inertiaForgetfulPrestackIso G).hom.app A) := by
-  exact isHomLift_map_comp_of_lift_id (F := RelativeInertia.π (quotientStack G).p) rfl
+  exact isHomLift_map_comp_of_lift_id (F := CategoryTheory.RelativeInertia.π (quotientStack G).p) rfl
     (inertiaExtension_restrictIso_vertical G A)
     (inertiaForgetfulPointwiseIso_vertical G _)
 
@@ -1315,7 +1317,7 @@ theorem inertiaForgetfulPrestackIso_vertical
 `(G, R', s', t', c') ⟶ (U, R, s, t, c)`; the 2-isomorphism lies over identities of the site. -/
 noncomputable def inertiaForgetfulQuotientIsoData
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    { e : ((inertiaExtension G).functor ⋙ RelativeInertia.π (quotientStack G).p) ≅
+    { e : ((inertiaExtension G).functor ⋙ CategoryTheory.RelativeInertia.π (quotientStack G).p) ≅
         (quotientStackMap (inertiaForgetful G)).toFunctor //
       ∀ A, (quotientStack G).p.IsHomLift
         (𝟙 ((quotientStack (inertiaGroupoid G)).p.obj A)) (e.hom.app A) } := by
@@ -1323,17 +1325,17 @@ noncomputable def inertiaForgetfulQuotientIsoData
   let p := (quotientPrestack E).p
   let p' := (quotientStack E).p
   let q := (quotientStack G).p
-  let R := Functor.restrictMor (q := q) (isFibredOneMorphism_toQuotientStack E)
+  let R := CategoryTheory.Functor.restrictMor (q := q) (isFibredOneMorphism_toQuotientStack E)
   haveI : R.IsEquivalence :=
-    Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
+    CategoryTheory.Functor.restrictMor_toStageThree_isEquivalence.{u} (quotientPrestack E).p
       (BigFppfOver.topology C S hS) (isStack_quotientStack G)
   letI : R.Full := inferInstance
   letI : R.Faithful := inferInstance
-  let K : Functor.FibredMor p' q :=
-    ⟨(inertiaExtension G).functor ⋙ RelativeInertia.π q,
+  let K : CategoryTheory.Functor.FibredMor p' q :=
+    ⟨(inertiaExtension G).functor ⋙ CategoryTheory.RelativeInertia.π q,
       (isFiberedInGroupoids_quotientStack G).isFibredOneMorphism
         (inertiaExtension G).isFibredOneMorphism.comp_eq⟩
-  let I : Functor.FibredMor p' q :=
+  let I : CategoryTheory.Functor.FibredMor p' q :=
     ⟨(quotientStackMap (inertiaForgetful G)).toFunctor,
       (isFiberedInGroupoids_quotientStack G).isFibredOneMorphism
         (quotientStackMap (inertiaForgetful G)).w⟩
@@ -1345,8 +1347,8 @@ noncomputable def inertiaForgetfulQuotientIsoData
       inv := ⟨η.inv, fun A => by
         let : q.IsHomLift (𝟙 (p.obj A)) (η.app A).hom := hη A
         exact IsHomLift.lift_id_inv q (p.obj A) (η.app A)⟩
-      hom_inv_id := Functor.FibredMor.Hom.ext' η.hom_inv_id
-      inv_hom_id := Functor.FibredMor.Hom.ext' η.inv_hom_id }
+      hom_inv_id := CategoryTheory.Functor.FibredMor.Hom.ext' η.hom_inv_id
+      inv_hom_id := CategoryTheory.Functor.FibredMor.Hom.ext' η.inv_hom_id }
   let ε := (Functor.FullyFaithful.ofFullyFaithful R).preimageIso β
   refine ⟨⟨ε.hom.trans, ε.inv.trans, ?_, ?_⟩, fun A => ε.hom.isHomLift A⟩
   · change (ε.hom ≫ ε.inv).trans = 𝟙 _
@@ -1364,7 +1366,7 @@ quotient stack `[U/R]`, sending a `T`-point `(x, g)` of the stabilizer to the `T
 `[U/R]` equipped with the automorphism `g`. -/
 noncomputable def inertiaComparison (G : GroupoidInAlgebraicSpaces C S hS B) :
     quotientStack (inertiaGroupoid G) ⥤ᵇ
-      BasedCategory.ofFunctor (RelativeInertia.toBase (quotientStack G).p) :=
+      BasedCategory.ofFunctor (CategoryTheory.RelativeInertia.toBase (quotientStack G).p) :=
   ⟨(inertiaExtension G).functor, (inertiaExtension G).isFibredOneMorphism.comp_eq⟩
 
 /-- The comparison `[G/R'] ⟶ ℐ_{[U/R]}` composed with the structure functor of the inertia of
@@ -1372,7 +1374,7 @@ noncomputable def inertiaComparison (G : GroupoidInAlgebraicSpaces C S hS B) :
 site. -/
 @[stacks 06PB "second assertion: the comparison [G/R'] ⟶ I_{[U/R]} is over the site"]
 theorem inertiaComparison_comp_toBase (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (inertiaComparison G).toFunctor ⋙ RelativeInertia.toBase (quotientStack G).p =
+    (inertiaComparison G).toFunctor ⋙ CategoryTheory.RelativeInertia.toBase (quotientStack G).p =
       (quotientStack (inertiaGroupoid G)).p :=
   (inertiaExtension G).isFibredOneMorphism.comp_eq
 
@@ -1382,7 +1384,7 @@ gives the 1-morphism `[G/R'] ⟶ [U/R]` of Stacks 046Q induced by the forgetful 
 @[stacks 06PB "second assertion: the comparison is a 1-morphism over [U/R]"]
 noncomputable def inertiaComparisonForgetfulIso
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    ((inertiaComparison G).toFunctor ⋙ RelativeInertia.π (quotientStack G).p) ≅
+    ((inertiaComparison G).toFunctor ⋙ CategoryTheory.RelativeInertia.π (quotientStack G).p) ≅
       (quotientStackMap (inertiaForgetful G)).toFunctor :=
   (inertiaForgetfulQuotientIsoData G).val
 
@@ -1410,8 +1412,8 @@ its quasi-inverse, with two 2-isomorphisms all of whose components lie over iden
 -/
 noncomputable def inertiaQuotientStackEquivalence
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    BasedCategory.Equivalence (quotientStack (inertiaGroupoid G))
-      (BasedCategory.ofFunctor (RelativeInertia.toBase (quotientStack G).p)) where
+    CategoryTheory.BasedCategory.Equivalence (quotientStack (inertiaGroupoid G))
+      (BasedCategory.ofFunctor (CategoryTheory.RelativeInertia.toBase (quotientStack G).p)) where
   functor := inertiaComparison G
   inverse := ⟨(inverseInertiaExtension G).functor,
     (inverseInertiaExtension G).isFibredOneMorphism.comp_eq⟩
@@ -1454,3 +1456,4 @@ end QuotientStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

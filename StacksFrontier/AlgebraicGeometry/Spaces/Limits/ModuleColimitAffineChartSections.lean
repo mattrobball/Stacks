@@ -42,18 +42,20 @@ colimits, and the elementwise recognition of a filtered colimit of sets is
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The abelian group of sections of an `𝒪_F`-module over an étale chart `U`, as a functor. -/
@@ -67,7 +69,7 @@ abbrev moduleAbSectionsFunctor (U : SmallEtale B S hS F) :
 def isColimit_modules_of_affineChartSections {J : Type u} [SmallCategory J]
     {Φ : J ⥤ Modules.{u, u} B S hS F hF} (c : Cocone Φ)
     (h : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         IsColimit ((moduleAbSectionsFunctor U).mapCocone c)) :
     IsColimit c :=
   haveI : PreservesColimitsOfShape J
@@ -90,11 +92,11 @@ already agree at a later index. -/
 def isColimit_modules_of_affineChartSections_of_isFiltered {J : Type u} [SmallCategory J]
     [IsFiltered J] {Φ : J ⥤ Modules.{u, u} B S hS F hF} (c : Cocone Φ)
     (hsurj : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         ∀ x : c.pt.val.obj (op U), ∃ (k : J) (y : (Φ.obj k).val.obj (op U)),
           (c.ι.app k).val.app (op U) y = x)
     (hinj : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
         ∀ (k : J) (y : (Φ.obj k).val.obj (op U)),
           (c.ι.app k).val.app (op U) y = 0 →
             ∃ (l : J) (g : k ⟶ l), (Φ.map g).val.app (op U) y = 0) :
@@ -136,3 +138,4 @@ def isColimit_modules_of_affineChartSections_of_isFiltered {J : Type u} [SmallCa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

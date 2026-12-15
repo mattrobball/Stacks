@@ -24,9 +24,10 @@ complexes the projection maps in each bidegree assemble into an isomorphism of t
   projection map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.PullbackInternalHom
 
@@ -125,3 +126,4 @@ lemma ι_projectionTotalIso_hom (W : CochainComplex D ℤ) (N : CochainComplex C
 end CategoryTheory.PullbackInternalHom
 
 end
+end Stacks

@@ -32,6 +32,7 @@ namespace rather than in `AlgebraicGeometry`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 private lemma exists_coefficients_for_root_of_unity
@@ -183,3 +184,4 @@ public theorem exists_monic_adjoinRoot_isUnit_sub_mul_root
     simpa [hFa, hFz] using hdiv
   have hu : IsUnit u := isUnit_iff_dvd_one.mpr hdivone
   simpa [u, ar, br, z, R] using hu
+end Stacks

@@ -52,10 +52,11 @@ their spectra.
 * [Stacks Project, Tag 056T](https://stacks.math.columbia.edu/tag/056T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -78,13 +79,13 @@ theorem Ideal.isPrime_map_of_smooth_of_geometricallyIrreducible
   have hfin : Finite (irreducibleComponents (Spec (CommRingCat.of (R ⧸ r)))) := by
     rw [irreducibleComponents_eq_singleton]; infer_instance
   have hgr : GeometricallyReduced (pullback.snd f g) :=
-    geometricallyReduced_of_smooth (pullback.snd f g)
-  have hX : IsReduced (pullback f g) :=
+    AlgebraicGeometry.geometricallyReduced_of_smooth (pullback.snd f g)
+  have hX : AlgebraicGeometry.IsReduced (pullback f g) :=
     GeometricallyReduced.isReduced_of_flat_of_finite_irreducibleComponents (pullback.snd f g)
   have hXirr := GeometricallyIrreducible.irreducibleSpace (pullback.snd f g)
     (Scheme.Hom.isOpenMap (pullback.snd f g))
   set e := pullbackSpecIso R B (R ⧸ r) with he
-  have hred : IsReduced (Spec (CommRingCat.of (B ⊗[R] (R ⧸ r)))) :=
+  have hred : AlgebraicGeometry.IsReduced (Spec (CommRingCat.of (B ⊗[R] (R ⧸ r)))) :=
     isReduced_of_isOpenImmersion e.inv
   have hirr : IrreducibleSpace (Spec (CommRingCat.of (B ⊗[R] (R ⧸ r)))) :=
     (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso e)).irreducibleSpace_iff.mp hXirr
@@ -95,3 +96,4 @@ theorem Ideal.isPrime_map_of_smooth_of_geometricallyIrreducible
     (MulEquiv.isDomain _ (Algebra.TensorProduct.quotIdealMapEquivTensorQuot B r).toMulEquiv)
 
 end
+end Stacks

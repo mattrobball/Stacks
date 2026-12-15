@@ -19,6 +19,7 @@ Tags covered: 00ZQ.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
@@ -57,3 +58,4 @@ theorem le_iff_isSheaf_imp_isSheaf :
       ∀ (P : Cᵒᵖ ⥤ Type (max u v)),
         Presheaf.IsSheaf J' P → Presheaf.IsSheaf J P :=
   ⟨fun hJJ' _ hP _ _ _ hS ↦ hP _ _ (hJJ' _ hS), le_of_sheaves J J'⟩
+end Stacks

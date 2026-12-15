@@ -47,11 +47,13 @@ has to be named in the statement.
 * [Stacks Project, Tag 07TW](https://stacks.math.columbia.edu/tag/07TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
@@ -59,36 +61,36 @@ universe u
 subscheme is, up to isomorphism, a fibre product which is smooth over the subscheme one started
 with, and the source of a smooth morphism with reduced target is reduced. -/
 @[sga "3 XV 6.9" "(a)"]
-theorem isReduced_subscheme_comap_of_smooth {X Y : Scheme.{u}} (I : Y.IdealSheafData)
-    (f : X ⟶ Y) [Smooth f] (hI : IsReduced I.subscheme) :
-    IsReduced (I.comap f).subscheme := by
-  have : IsReduced I.subscheme := hI
-  have hs : Smooth (pullback.snd f I.subschemeι) :=
-    MorphismProperty.of_isPullback (P := @Smooth)
-      (IsPullback.of_hasPullback f I.subschemeι) ‹Smooth f›
-  have : IsReduced (pullback f I.subschemeι) :=
+theorem isReduced_subscheme_comap_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (I : Y.IdealSheafData)
+    (f : X ⟶ Y) [AlgebraicGeometry.Smooth f] (hI : AlgebraicGeometry.IsReduced I.subscheme) :
+    AlgebraicGeometry.IsReduced (I.comap f).subscheme := by
+  have : AlgebraicGeometry.IsReduced I.subscheme := hI
+  have hs : AlgebraicGeometry.Smooth (pullback.snd f I.subschemeι) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Smooth)
+      (IsPullback.of_hasPullback f I.subschemeι) ‹AlgebraicGeometry.Smooth f›
+  have : AlgebraicGeometry.IsReduced (pullback f I.subschemeι) :=
     isReduced_of_smooth (pullback.snd f I.subschemeι)
-  exact ObjectProperty.prop_of_iso (P := fun Z : Scheme.{u} => IsReduced Z)
+  exact ObjectProperty.prop_of_iso (P := fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Z)
     (I.comapIso f).symm ‹_›
 
 /-- The pullback along a smooth morphism of the vanishing ideal of a closed set is the vanishing
 ideal of the preimage of that set. This is the sense in which the reduced induced closed
 subscheme structure is smooth-local. -/
-theorem comap_vanishingIdeal_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
+theorem comap_vanishingIdeal_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Smooth f]
     (C : Closeds Y) (D : Closeds X) (hD : (D : Set X) = f.base ⁻¹' (C : Set Y)) :
-    (vanishingIdeal C).comap f = vanishingIdeal D := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).comap f = AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal D := by
   refine eq_of_isReduced_subscheme_of_support_eq _ _
     (isReduced_subscheme_comap_of_smooth _ f (isReduced_subscheme_vanishingIdeal C))
     (isReduced_subscheme_vanishingIdeal D) (Closeds.ext ?_)
-  rw [support_comap]
-  change f.base ⁻¹' ((vanishingIdeal C).support : Set Y) = _
-  rw [coe_support_vanishingIdeal, coe_support_vanishingIdeal, hD]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
+  change f.base ⁻¹' ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C).support : Set Y) = _
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, hD]
 
 /-- Two pullbacks of a reduced closed subscheme, viewed as subobjects of the two sources, agree
 as soon as the two pullback ideals have the same support. Both legs are required to be smooth,
 which is what makes the pullback ideals reduced. -/
-theorem pullback_subobject_eq_of_support_comap_eq_of_smooth {U R : Scheme.{u}}
-    (I : U.IdealSheafData) (f g : R ⟶ U) [Smooth f] [Smooth g] (hI : IsReduced I.subscheme)
+theorem pullback_subobject_eq_of_support_comap_eq_of_smooth {U R : AlgebraicGeometry.Scheme.{u}}
+    (I : U.IdealSheafData) (f g : R ⟶ U) [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.Smooth g] (hI : AlgebraicGeometry.IsReduced I.subscheme)
     (hfg : (I.comap f).support = (I.comap g).support) :
     (Subobject.pullback f).obj (Subobject.mk I.subschemeι) =
       (Subobject.pullback g).obj (Subobject.mk I.subschemeι) := by
@@ -104,7 +106,7 @@ theorem pullback_subobject_eq_of_support_comap_eq_of_smooth {U R : Scheme.{u}}
             pullback.snd I.subschemeι h
           _ = (I.comapIso h).hom ≫ pullback.fst h I.subschemeι := by
             simp only [pullbackSymmetry_hom_comp_snd]
-          _ = _ := comapIso_hom_fst I h
+          _ = _ := AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst I h
     rw [Subobject.pullback_obj_mk (IsPullback.of_hasPullback I.subschemeι h)]
     refine Subobject.mk_eq_mk_of_comm _ _
       (I.comapIso h ≪≫ pullbackSymmetry h I.subschemeι).symm ?_
@@ -115,3 +117,4 @@ theorem pullback_subobject_eq_of_support_comap_eq_of_smooth {U R : Scheme.{u}}
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

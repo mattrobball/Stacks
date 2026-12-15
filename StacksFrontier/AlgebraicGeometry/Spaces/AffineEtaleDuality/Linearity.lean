@@ -24,13 +24,15 @@ Two facts used to build the comparison map of Stacks 0E50.
 * `AlgebraicGeometry.RingedSite.small_sheafHomComplex_obj`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u c
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **The sections of the internal Hom complex are small** on an essentially small ringed
 site. -/
@@ -52,8 +54,9 @@ instance small_sheafHomComplex_obj (X : RingedSite.{c, u, u}) [EssentiallySmall.
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- The sections of the structure sheaf `𝒪` over any object of the site commute. -/
 lemma O_mul_comm (W : Site A B hX) (r s : (O A B hX).obj.obj (op W)) : r * s = s * r :=
@@ -124,3 +127,4 @@ lemma epsT_map_smul {M N : ModuleCat.{u} A} (h : M ⟶ N) (a : A) :
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

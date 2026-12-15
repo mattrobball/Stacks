@@ -76,12 +76,12 @@ private alias annihilator_eq_of_linearEquiv :=
 private alias radical_map_stalkMap_eq_maximalIdeal_of_generic :=
   AlgebraicGeometry.radical_map_stalkMap_maximalIdeal_eq_of_mem_genericPoints_fiber
 
-open TensorProduct in
+open _root_.TensorProduct in
 /-- The proof of Stacks 05F0, with the stalk computation done over the underlying ringed
 space. -/
 private lemma pullback_of_isGenericPoint_fiber_proof
     {X S : Scheme.{u}} (f : X ⟶ S) (G : S.Modules) (x : X)
-    (hflat : IsFlatAt f.toLRSHom.toShHom x)
+    (hflat : AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x)
     (hgeneric : f.asFiber x ∈ genericPoints (f.fiber (f x)))
     (hweak : IsWeaklyAssociatedPoint G (f x)) :
     IsWeaklyAssociatedPoint ((Scheme.Modules.pullback f).obj G) x := by
@@ -145,7 +145,7 @@ associated to the original module. -/
 @[stacks 05F0]
 theorem IsWeaklyAssociatedPoint.pullback_of_isGenericPoint_fiber
     {X S : Scheme.{u}} (f : X ⟶ S) (G : S.Modules) (x : X)
-    (hflat : IsFlatAt f.toLRSHom.toShHom x)
+    (hflat : AlgebraicGeometry.IsFlatAt f.toLRSHom.toShHom x)
     (hgeneric : f.asFiber x ∈ genericPoints (f.fiber (f x)))
     (hweak : IsWeaklyAssociatedPoint G (f x)) :
     IsWeaklyAssociatedPoint ((Scheme.Modules.pullback f).obj G) x :=

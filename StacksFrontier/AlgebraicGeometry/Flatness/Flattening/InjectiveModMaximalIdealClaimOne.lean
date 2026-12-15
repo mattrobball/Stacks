@@ -58,11 +58,13 @@ for `N` alone, so Claim 1 is genuinely a statement about the data of Situation 0
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄ u₅
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Claim 1 gives injectivity of `u` on every residue field. -/
 private theorem rTensor_residueField_injective_of_claim1
@@ -205,3 +207,4 @@ theorem conclusion_quotient_of_claim1_of_presentation
 end AlgebraicGeometry
 
 end
+end Stacks

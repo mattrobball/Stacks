@@ -79,7 +79,7 @@ adjunction; this is what makes it preserve zero morphisms, hence extend termwise
 complexes via `Functor.mapHomologicalComplex`. -/
 noncomputable instance pullback_isLeftAdjoint
     {X Y : AlgebraicGeometry.RingedSpace.{0, 0}} (f : X ⟶ Y) :
-    (_root_.pullback f).IsLeftAdjoint :=
+    (pullback f).IsLeftAdjoint :=
   (pullbackPushforwardAdjunction f).isLeftAdjoint
 
 /-- For any continuous map `g`, the inverse-image functor on opens `Opens.map g` is
@@ -149,16 +149,16 @@ theorem pullback_isStrictlyPerfect {X Y : AlgebraicGeometry.RingedSpace.{0, 0}} 
     (F : HomologicalComplex (Modules Y) (ComplexShape.up ℤ))
     (hF : IsStrictlyPerfect F) :
     IsStrictlyPerfect
-      (((_root_.pullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj F) := by
+      (((pullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj F) := by
   refine ⟨hF.finite_support.subset fun i hi hzero => hi ?_, fun i => ?_⟩
   · rw [Functor.mapHomologicalComplex_obj_X]
-    exact (_root_.pullback f).map_isZero hzero
+    exact (pullback f).map_isZero hzero
   · obtain ⟨M, ⟨n, ⟨e⟩⟩, ⟨r⟩⟩ := hF.termwise i
     rw [Functor.mapHomologicalComplex_obj_X]
-    exact ⟨(_root_.pullback f).obj M,
-      ⟨n, ⟨(_root_.pullback f).mapIso e ≪≫
+    exact ⟨(pullback f).obj M,
+      ⟨n, ⟨(pullback f).mapIso e ≪≫
         SheafOfModules.pullbackObjFreeIso (toRingCatSheafHom f) (Fin n)⟩⟩,
-      ⟨r.map (_root_.pullback f)⟩⟩
+      ⟨r.map (pullback f)⟩⟩
 
 end Stacks.Cohomology.StrictlyPerfectPullback
 end

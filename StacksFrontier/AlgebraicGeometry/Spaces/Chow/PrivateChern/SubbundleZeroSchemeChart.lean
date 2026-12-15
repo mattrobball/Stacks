@@ -31,19 +31,21 @@ back to zero comes from the chart `𝐏(ℱ_U)`** of `𝐏(ℱ)`: read on scheme
 * [Stacks Project, Tag 0ES8](https://stacks.math.columbia.edu/tag/0ES8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {E F L : Modules.{u, u} B S hS X.obj X.property}
-  [hE : E.IsQuasicoherentOnSite] [hF : F.IsQuasicoherentOnSite]
+  [hE : (SheafOfModules.IsQuasicoherentOnSite E)] [hF : (SheafOfModules.IsQuasicoherentOnSite F)]
   (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite F) (q : E ⟶ F)
   (hq : ∀ V : SmallEtale B S hS X.obj, Epi (chartModuleMap q V)) (i : L ⟶ E)
@@ -54,16 +56,16 @@ reads, on the chart, as a morphism whose inverse image along `x` vanishes**: the
 (`AlgebraicGeometry.Space.PrivateChern.exists_iso_readingMap_comp`), and readings are compatible
 with inverse images (`AlgebraicGeometry.Space.PrivateChern.pullback_map_readingMap_eq_zero`). -/
 theorem pullback_map_readingMap_comp_eq_zero {X P : AlgebraicSpaces B S hS}
-    {L E : Modules.{u, u} B S hS X.obj X.property} (hL : L.IsQuasicoherentOnSite)
-    (hE : E.IsQuasicoherentOnSite) (i : L ⟶ E) {U Y : BigFppfOver B S hS} {ρ : U ⟶ Y}
+    {L E : Modules.{u, u} B S hS X.obj X.property} (hL : (SheafOfModules.IsQuasicoherentOnSite L))
+    (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (i : L ⟶ E) {U Y : BigFppfOver B S hS} {ρ : U ⟶ Y}
     {ψY : representedAlgebraicSpace B S hS Y ⟶ X} (φ : representedAlgebraicSpace B S hS U ⟶ P)
     (π : P ⟶ X) (wρ : representedSpaceMap B S hS ρ ≫ ψY = φ ≫ π)
     {TU : ((BigFppfOver.toScheme B S hS).obj U).Modules}
-    (univ : (Scheme.Modules.pullback (siteSchemeHom ρ)).obj (schemeReading E ψY) ⟶ TU)
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom ρ)).obj (schemeReading E ψY) ⟶ TU)
     {Lm : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS U).obj
       (representedAlgebraicSpace B S hS U).property}
     (εL : representedZariskiModule B S hS U Lm ≅ TU) {A : Modules.{u, u} B S hS P.obj P.property}
-    (hA : A.IsQuasicoherentOnSite) (τ : (modulePullback B S hS π).obj E ⟶ A)
+    (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (τ : (modulePullback B S hS π).obj E ⟶ A)
     (aI : (modulePullback B S hS φ).obj A ≅ Lm)
     (χ : (modulePullback B S hS φ).obj ((modulePullback B S hS π).obj E) ⟶ Lm)
     (hτ : (modulePullback B S hS φ).map τ ≫ aI.hom = χ)
@@ -75,8 +77,8 @@ theorem pullback_map_readingMap_comp_eq_zero {X P : AlgebraicSpaces B S hS}
     {T : BigFppfOver B S hS} (x : T ⟶ U)
     (hx : (modulePullback B S hS (representedSpaceMap B S hS x ≫ φ)).map
       ((modulePullback B S hS π).map i ≫ τ) = 0) :
-    (Scheme.Modules.pullback (siteSchemeHom x)).map
-      ((Scheme.Modules.pullback (siteSchemeHom ρ)).map (moduleReadingMap i ψY) ≫ univ) = 0 := by
+    (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom x)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom ρ)).map (moduleReadingMap i ψY) ≫ univ) = 0 := by
   -- the inverse image along `x` of `φ^*(π^*i ≫ τ)` vanishes
   have h1 : (modulePullback B S hS (representedSpaceMap B S hS x)).map
       ((modulePullback B S hS φ).map ((modulePullback B S hS π).map i ≫ τ)) = 0 := by
@@ -93,10 +95,10 @@ theorem pullback_map_readingMap_comp_eq_zero {X P : AlgebraicSpaces B S hS}
   have hN := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS φ A hA
   have h2 := pullback_map_readingMap_eq_zero x hM hN _ h1
   obtain ⟨θ, hθ⟩ := exists_iso_readingMap_comp hL hE i φ π wρ univ εL τ aI χ hτ hχ
-  have h3 : (Scheme.Modules.pullback (siteSchemeHom x)).map
+  have h3 : (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom x)).map
       (pulledBackQuotientReading hL i φ π wρ univ) = 0 := by
     rw [← hθ, Functor.map_comp]
-    change (Scheme.Modules.pullback (siteSchemeHom x)).map
+    change (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom x)).map
       ((SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map ((readingInverse U).map
           ((modulePullback B S hS φ).map ((modulePullback B S hS π).map i ≫ τ)))) ≫ _ = 0
@@ -121,7 +123,7 @@ theorem exists_comp_eq_of_siteSchemeHom {T U' U : BigFppfOver B S hS} (j : U' �
 
 section SchemeLift
 
-variable {X : Scheme.{u}} {M G Q : X.Modules}
+variable {X : AlgebraicGeometry.Scheme.{u}} {M G Q : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} G]
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} Q] (g : G ⟶ Q) [Epi g]
   [G.IsQuasicoherent] [Q.IsQuasicoherent] (m : M ⟶ G) (hmg : m ≫ g = 0)
@@ -130,15 +132,15 @@ variable {X : Scheme.{u}} {M G Q : X.Modules}
 include hcok in
 /-- `AlgebraicGeometry.Space.PrivateChern.exists_comp_situationEmbedding_eq` for a projective
 bundle, its projection, tautological quotient and embedding given up to equality. -/
-theorem exists_comp_eq_of_heq_situationEmbedding {P P' T : Scheme.{u}} (π : P ⟶ X)
-    {LP : P.Modules} (u : (Scheme.Modules.pullback π).obj G ⟶ LP) (f : P' ⟶ P) (t : T ⟶ P)
+theorem exists_comp_eq_of_heq_situationEmbedding {P P' T : AlgebraicGeometry.Scheme.{u}} (π : P ⟶ X)
+    {LP : P.Modules} (u : (AlgebraicGeometry.Scheme.Modules.pullback π).obj G ⟶ LP) (f : P' ⟶ P) (t : T ⟶ P)
     (hP : P = Stacks.RelativeProj.projectiveBundle X G)
     (hP' : P' = Stacks.RelativeProj.projectiveBundle X Q)
     (hπ : HEq π (Stacks.RelativeProj.projectiveBundleToBase X G))
     (hLP : HEq LP (Stacks.RelativeProj.tautologicalDatumTwist G))
     (hu : HEq u (Stacks.RelativeProj.tautologicalDatumUniv G))
     (hf : HEq f (situationEmbedding g))
-    (ht : (Scheme.Modules.pullback t).map ((Scheme.Modules.pullback π).map m ≫ u) = 0) :
+    (ht : (AlgebraicGeometry.Scheme.Modules.pullback t).map ((AlgebraicGeometry.Scheme.Modules.pullback π).map m ≫ u) = 0) :
     ∃ t' : T ⟶ P', t' ≫ f = t := by
   subst hP hP'
   obtain rfl := eq_of_heq hπ
@@ -183,7 +185,7 @@ include hE hF in
 /-- **A point of the presenting chart of `𝐏(ℰ)` along which `s : π^*ℒ ⟶ 𝒪(1)` vanishes comes
 from the presenting chart of `𝐏(ℱ)`.** -/
 theorem exists_comp_chartEmbedding_eq_of_modulePullback_map_eq_zero (hiq : i ≫ q = 0)
-    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : L.IsQuasicoherentOnSite)
+    (hC : (ShortComplex.mk i q hiq).ShortExact) (hLq : (SheafOfModules.IsQuasicoherentOnSite L))
     {T : BigFppfOver B S hS} (x : T ⟶ (projectiveBundleChartPresentation E hfreeE).U)
     (hx : (modulePullback B S hS
       (representedSpaceMap B S hS x ≫ projectiveBundleAtlas E hfreeE)).map
@@ -226,3 +228,4 @@ theorem exists_comp_chartEmbedding_eq_of_modulePullback_map_eq_zero (hiq : i ≫
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

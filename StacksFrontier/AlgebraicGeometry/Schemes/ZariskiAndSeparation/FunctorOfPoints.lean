@@ -38,11 +38,13 @@ without changing the covering predicate.
 * [Stacks Project, Tag 01JI](https://stacks.math.columbia.edu/tag/01JI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w u' v'
 
@@ -76,3 +78,4 @@ public abbrev Covers {C : Type u} [Category.{v} C] (toTop : C ⥤ TopCat.{u'})
 end AlgebraicGeometry
 
 end
+end Stacks

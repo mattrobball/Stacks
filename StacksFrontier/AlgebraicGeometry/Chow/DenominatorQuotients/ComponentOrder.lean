@@ -96,13 +96,13 @@ universe u
 /-- **The order of vanishing is invariant under a ring isomorphism.** Mathlib's `Ring.ord` API
 has no congruence under a `RingEquiv`; this is it, proved by transporting the length of the
 quotient by the principal ideal along the induced quotient isomorphism. -/
-theorem Ring.ord_ringEquiv {R T : Type*} [CommRing R] [CommRing T] (φ : R ≃+* T) (x : R) :
+theorem _root_.Stacks.Ring.ord_ringEquiv {R T : Type*} [CommRing R] [CommRing T] (φ : R ≃+* T) (x : R) :
     Ring.ord R x = Ring.ord T (φ x) := by
   have hspan : Ideal.span {φ x} = (Ideal.span {x}).map (φ : R →+* T) := by
     rw [Ideal.map_span, Set.image_singleton]
     rfl
   change Module.length R (R ⧸ Ideal.span {x}) = Module.length T (T ⧸ Ideal.span {φ x})
-  refine Module.length_eq_of_surjective_of_addEquiv (φ : R →+* T) φ.surjective
+  refine Stacks.Module.length_eq_of_surjective_of_addEquiv (φ : R →+* T) φ.surjective
     (Ideal.quotientEquiv (Ideal.span {x}) (Ideal.span {φ x}) φ hspan).symm.toAddEquiv ?_
   intro r n
   obtain ⟨m, rfl⟩ := Ideal.Quotient.mk_surjective n
@@ -116,8 +116,8 @@ variable {X : Scheme.{u}}
 
 /-- **The two spellings of the stalk of an ideal sheaf agree.** One is an `⨆` over a subtype of
 affine opens containing the point, the other the same supremum written as an iterated `⨆`. -/
-theorem stalkIdeal_eq_stalk (I : X.IdealSheafData) (x : X) :
-    I.stalkIdeal x = AlgebraicGeometry.IdealSheafData.stalk I x :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_stalk (I : X.IdealSheafData) (x : X) :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I x) = Stacks.AlgebraicGeometry.IdealSheafData.stalk I x :=
   le_antisymm
     (iSup_le fun U => le_iSup_of_le U.val (le_iSup_of_le U.property le_rfl))
     (iSup_le fun U => iSup_le fun hx => le_iSup_of_le ⟨U, hx⟩ le_rfl)
@@ -133,10 +133,10 @@ subscheme cut out by `I`, the order of vanishing of the image of a germ `r` in `
 its order of vanishing in the local ring of the subscheme at `z`. -/
 theorem ord_subschemeStalk (I : X.IdealSheafData) (z : I.subscheme)
     (r : X.presheaf.stalk (I.subschemeι z)) :
-    Ring.ord (X.presheaf.stalk (I.subschemeι z) ⧸ I.stalkIdeal (I.subschemeι z))
-        (Ideal.Quotient.mk (I.stalkIdeal (I.subschemeι z)) r) =
+    Ring.ord (X.presheaf.stalk (I.subschemeι z) ⧸ (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι z)))
+        (Ideal.Quotient.mk ((AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal I (I.subschemeι z))) r) =
       Ring.ord (I.subscheme.presheaf.stalk z) ((I.subschemeι.stalkMap z).hom r) :=
-  Ring.ord_ringEquiv (I.subschemeStalkRingEquiv z) _
+  Ring.ord_ringEquiv ((AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalkRingEquiv I z)) _
 
 /-- **The ideal of the reduced component indexed by `q` has stalk exactly `q`**, in the
 `stalkIdeal` spelling that the subscheme-stalk comparison is stated for. This is
@@ -144,8 +144,8 @@ theorem ord_subschemeStalk (I : X.IdealSheafData) (z : I.subscheme)
 `AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_stalk`. -/
 theorem stalkIdeal_vanishingIdeal_closure_fromSpecStalk (ξ : X)
     (q : PrimeSpectrum (X.presheaf.stalk ξ)) :
-    (Scheme.IdealSheafData.vanishingIdeal
-        (Closeds.closure ({X.fromSpecStalk ξ q} : Set X))).stalkIdeal ξ = q.asIdeal :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (Scheme.IdealSheafData.vanishingIdeal
+        (Closeds.closure ({X.fromSpecStalk ξ q} : Set X))) ξ) = q.asIdeal :=
   (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_stalk _ ξ).trans
     (idealStalk_vanishingIdeal_closure_fromSpecStalk ξ q)
 

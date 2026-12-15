@@ -77,7 +77,7 @@ namespace Stacks.Smoothing
 
 universe u
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 /-! ### Descending an annihilator equality from a localization -/
 
@@ -120,14 +120,14 @@ theorem exists_mem_annihilator_sq_eq_of_isSMulRegular_localizedModule
 /-- If `a₀, …, a_{d-1}` is a regular sequence on a ring `R` and `e > 0`, then `a_i` is a
 nonzerodivisor on `R ⧸ (a₀ ^ e, …, a_{i-1} ^ e)`. -/
 theorem isSMulRegular_quotient_span_prev_pow_of_isRegular
-    {R : Type*} [CommRing R] {d : ℕ} (a : Fin d → R) (hreg : IsRegular R (List.ofFn a))
+    {R : Type*} [CommRing R] {d : ℕ} (a : Fin d → R) (hreg : RingTheory.Sequence.IsRegular R (List.ofFn a))
     {e : ℕ} (he : 0 < e) (i : Fin d) :
     IsSMulRegular (R ⧸ Ideal.span
       (Set.range fun j : Fin i.val => a (j.castLE (Nat.le_of_lt i.isLt)) ^ e)) (a i) := by
   have hzip : (List.ofFn a).zipWith (· ^ ·) (List.ofFn fun _ : Fin d => e) =
       List.ofFn fun j => a j ^ e := by
     apply List.ext_getElem <;> simp
-  have hpow := (isRegular_zipWith_pow_iff R (rs := List.ofFn a)
+  have hpow := (RingTheory.Sequence.isRegular_zipWith_pow_iff R (rs := List.ofFn a)
     (es := List.ofFn fun _ : Fin d => e) (by simp)
     (by intro k hk; simpa using (List.mem_ofFn.mp hk).choose_spec ▸ he)).mpr hreg
   rw [hzip] at hpow
@@ -157,7 +157,7 @@ in any order, a regular sequence on `B`. -/
 theorem isRegular_of_perm_ofFn_of_span_eq_maximalIdeal {B : Type*} [CommRing B]
     [IsRegularLocalRing B] {d : ℕ} (a : Fin d → B)
     (hspan : Ideal.span (Set.range a) = IsLocalRing.maximalIdeal B)
-    (hd : ringKrullDim B = d) {l : List B} (hl : l.Perm (List.ofFn a)) : IsRegular B l := by
+    (hd : ringKrullDim B = d) {l : List B} (hl : l.Perm (List.ofFn a)) : RingTheory.Sequence.IsRegular B l := by
   have hdim : (IsLocalRing.maximalIdeal B).spanFinrank = d := by
     exact_mod_cast (IsRegularLocalRing.spanFinrank_maximalIdeal (R := B)).trans hd
   have hofList : Ideal.ofList l = IsLocalRing.maximalIdeal B := by
@@ -172,7 +172,7 @@ regular sequence on the polynomial ring `B[t₀, …, t_{d-1}]`. -/
 theorem isRegular_ofFn_scaledVariable {B : Type u} [CommRing B] [IsRegularLocalRing B] {d : ℕ}
     (a : Fin d → B) (hspan : Ideal.span (Set.range a) = IsLocalRing.maximalIdeal B)
     (hd : ringKrullDim B = d) :
-    IsRegular (MvPolynomial (Fin d) B) (List.ofFn (scaledVariable a)) := by
+    RingTheory.Sequence.IsRegular (MvPolynomial (Fin d) B) (List.ofFn (scaledVariable a)) := by
   classical
   set fs : List B := List.ofFn a with hfs
   have hlen : fs.length = d := List.length_ofFn
@@ -181,13 +181,13 @@ theorem isRegular_ofFn_scaledVariable {B : Type u} [CommRing B] [IsRegularLocalR
     rw [show Ideal.span {x | x ∈ fs} = Ideal.ofList fs from rfl, h]
     exact (IsLocalRing.maximalIdeal.isMaximal B).ne_top
   -- Stacks 07DW turns the permutation-invariant regularity of `a` into regularity of `polySeq`.
-  have h3 : IsRegular (MvPolynomial (Fin fs.length) B) (polySeq fs) :=
+  have h3 : RingTheory.Sequence.IsRegular (MvPolynomial (Fin fs.length) B) (polySeq fs) :=
     ((tfae_isRegular_perm_sublist_polySeq fs hproper).out 1 3).mp fun l hl =>
       isRegular_of_perm_ofFn_of_span_eq_maximalIdeal a hspan hd hl
   -- Transport along the renaming `Fin fs.length ≃ Fin d`.
   set φ : MvPolynomial (Fin fs.length) B ≃+* MvPolynomial (Fin d) B :=
     (MvPolynomial.renameEquiv B (finCongr hlen)).toRingEquiv with hφ
-  have hcongr : IsRegular (MvPolynomial (Fin d) B) ((polySeq fs).map φ) := by
+  have hcongr : RingTheory.Sequence.IsRegular (MvPolynomial (Fin d) B) ((polySeq fs).map φ) := by
     refine (AddEquiv.isRegular_congr (e := φ.toAddEquiv)
       (List.forall₂_map_right_iff.mpr (List.forall₂_same.mpr fun r _ x => ?_))).mp h3
     change φ (r * x) = φ r * φ x
@@ -215,7 +215,7 @@ the result and of its square agree in `Λ ⧸ (ρ_0 ^ e, …, ρ_{i-1} ^ e)`. -/
 private theorem exists_mem_annihilator_sq_eq_of_isRegular_map {Λ : Type*} [CommRing Λ]
     [IsNoetherianRing Λ] (S : Submonoid Λ) (B : Type*) [CommRing B] [Algebra Λ B]
     [IsLocalization S B] {d : ℕ} (ρ : Fin d → Λ)
-    (hreg : IsRegular B (List.ofFn fun l => algebraMap Λ B (ρ l))) {e : ℕ} (he : 0 < e)
+    (hreg : RingTheory.Sequence.IsRegular B (List.ofFn fun l => algebraMap Λ B (ρ l))) {e : ℕ} (he : 0 < e)
     (i : Fin d) :
     ∃ s ∈ S, ∀ m : ℕ, 0 < m →
       ∀ x : Λ ⧸ Ideal.span (Set.range fun j : Fin i.val =>
@@ -293,7 +293,7 @@ theorem exists_annihilator_scaledVariable_sq_eq {P : Type u} [CommRing P] [IsNoe
       set t : Fin d := ⟨k, by omega⟩
       have htval : (t : ℕ) = k := rfl
       -- `γ_t` is a nonzerodivisor on `B[t] ⧸ J B[t]`, hence Ogoma's lemma applies.
-      have hregB : IsRegular (MvPolynomial (Fin d) B)
+      have hregB : RingTheory.Sequence.IsRegular (MvPolynomial (Fin d) B)
           (List.ofFn fun l => algebraMap R (MvPolynomial (Fin d) B) (scaledVariable π' l)) := by
         simp only [hmapγ]
         exact isRegular_ofFn_scaledVariable _ hspan' hd
@@ -424,15 +424,15 @@ theorem exists_mem_pow_mul_eq_sum_of_localization_rel {Λ : Type*} [CommRing Λ]
 
 /-- Essential smoothness is preserved by composition. -/
 theorem isEssentiallySmooth_comp {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
-    {g : R →+* S} {h : S →+* T} (hg : g.IsEssentiallySmooth) (hh : h.IsEssentiallySmooth) :
-    (h.comp g).IsEssentiallySmooth := by
+    {g : R →+* S} {h : S →+* T} (hg : (RingHom.IsEssentiallySmooth g)) (hh : (RingHom.IsEssentiallySmooth h)) :
+    (RingHom.IsEssentiallySmooth (h.comp g)) := by
   let := g.toAlgebra
   let := h.toAlgebra
   let := (h.comp g).toAlgebra
   let : IsScalarTower R S T := IsScalarTower.of_algebraMap_eq fun _ => rfl
   obtain ⟨⟨A, _, _, _, M, _, _, _⟩, hgs⟩ := hg
   obtain ⟨⟨B, _, _, _, M', _, _, _⟩, hhs⟩ := hh
-  have hfp : (h.comp g).EssentiallyOfFinitePresentation :=
+  have hfp : (RingHom.EssentiallyOfFinitePresentation (h.comp g)) :=
     essFinitePresentation_comp (f := g) (g := h)
       ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, M,
         inferInstance⟩
@@ -565,7 +565,7 @@ private theorem exists_pow_eq_sum_coeff_mem_range
 
 /-- The identity is essentially smooth. -/
 private lemma isEssentiallySmooth_id (D : Type u) [CommRing D] :
-    (RingHom.id D).IsEssentiallySmooth :=
+    (RingHom.IsEssentiallySmooth (RingHom.id D)) :=
   RingHom.IsEssentiallySmooth.of_etale (R := D) (S := D)
 
 /-- Multiplying the members of a tuple by elements of `Λ \ q` does not change the ideal its
@@ -619,7 +619,7 @@ theorem exists_essentiallySmooth_enlargement_annihilator_sq_eq
     ∃ (δ : Fin d → Λ) (lam : Fin d → Fin r → Λ) (D' : Type u) (_ : CommRing D')
       (_ : IsLocalRing D') (_ : IsArtinianRing D') (c : D →+* D')
       (b' : D' →+* truncatedLocalization Λ q n) (_ : IsLocalHom c) (_ : IsLocalHom b'),
-      c.IsEssentiallySmooth ∧ RingHom.Flat b' ∧ b'.comp c = b ∧
+      (RingHom.IsEssentiallySmooth c) ∧ RingHom.Flat b' ∧ b'.comp c = b ∧
       (∀ i, δ i ∈ q.primeCompl) ∧
       (∀ i, (δ i * π i) ^ (2 * N) = ∑ j, a j * lam i j) ∧
       (∀ i j, ∃ w : D', b' w = algebraMap Λ (truncatedLocalization Λ q n) (lam i j)) ∧
@@ -634,7 +634,7 @@ theorem exists_essentiallySmooth_enlargement_annihilator_sq_eq
   have H : ∀ kk, kk ≤ d → ∃ (δ : Fin d → Λ) (lam : Fin d → Fin r → Λ) (D' : Type u)
       (_ : CommRing D') (_ : IsLocalRing D') (_ : IsArtinianRing D') (c : D →+* D')
       (b' : D' →+* truncatedLocalization Λ q n) (_ : IsLocalHom c) (_ : IsLocalHom b'),
-      c.IsEssentiallySmooth ∧ RingHom.Flat b' ∧ b'.comp c = b ∧
+      (RingHom.IsEssentiallySmooth c) ∧ RingHom.Flat b' ∧ b'.comp c = b ∧
       (∀ i, δ i ∈ q.primeCompl) ∧
       (∀ i : Fin d, i.val < kk → (δ i * π i) ^ (2 * N) = ∑ j, a j * lam i j) ∧
       (∀ i j, ∃ w : D', b' w = algebraMap Λ (truncatedLocalization Λ q n) (lam i j)) ∧

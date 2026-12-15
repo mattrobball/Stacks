@@ -51,7 +51,7 @@ open Stacks.SectionRingProjMorphism (projHomOfIsAmple)
 open Stacks.SectionRingProjQuasicoherent (tildeFunctor pullbackTildeFunctor
   pullbackTildeComparison gluedComparison GoodChart localDivision unitSec powMul tildeModule)
 open scoped TensorProduct
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeZeroFraction
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeZeroFraction
   associatedModuleSheafStandardOpenEquiv)
 open Stacks.GradedModule (shiftedGrading)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap)
@@ -101,7 +101,7 @@ theorem of_pow_eq {d : ℕ} (s₀ : powSections L d) : ∀ q : ℕ,
 
 /-- The value of the canonical datum on the element named by a section, read at an equal index. -/
 theorem canonicalSections_toFun_of_eq {m m' : ℕ} (h : m = m') (σ : powSections L m)
-    (hσ : DirectSum.of (powSections L) m σ ∈ grading L m') :
+    (hσ : DirectSum.of (powSections L) m σ ∈ AmpleFiniteAvoidance.grading L m') :
     (canonicalSections L).toFun m' ⟨_, hσ⟩ =
       Stacks.SectionProduct.globalSection X _ (σ ≫ eqToHom (congrArg (natTensorPow L) h)) := by
   subst h
@@ -124,7 +124,7 @@ theorem intSecOf_intValue_pow {d : ℕ} (s₀ : powSections L d) (q : ℕ) :
   change (Stacks.AlgebraicGeometry.CoherentMulSections.powCompare L (q * d)).hom.app ⊤
       ((canonicalSections L).toFun (q * d) ⟨_, _⟩) = _
   have hpow := of_pow_eq L s₀ q
-  have key : ∀ (y : sectionRing L) (hy : y ∈ grading L (q * d)),
+  have key : ∀ (y : sectionRing L) (hy : y ∈ AmpleFiniteAvoidance.grading L (q * d)),
       y = DirectSum.of (powSections L) (d * q) (Stacks.SectionExtension.powSec L s₀ q) →
       (canonicalSections L).toFun (q * d) ⟨y, hy⟩ =
         Stacks.SectionProduct.globalSection X _ (Stacks.SectionExtension.powSec L s₀ q ≫
@@ -223,7 +223,7 @@ theorem resTop_app_globalSection {M N : X.Modules} (t : 𝟙_ X.Modules ⟶ M) (
   (Stacks.SectionRingProjQuasicoherent.unitSec_eq_map_globalSection (t ≫ g) V).symm
 
 /-- The value of the canonical datum on an element equal to the one named by a section. -/
-theorem canonicalSections_toFun_eq_of_eq {m : ℕ} (y : sectionRing L) (hy : y ∈ grading L m)
+theorem canonicalSections_toFun_eq_of_eq {m : ℕ} (y : sectionRing L) (hy : y ∈ AmpleFiniteAvoidance.grading L m)
     (σ : powSections L m) (h : y = DirectSum.of (powSections L) m σ) :
     (canonicalSections L).toFun m ⟨y, hy⟩ = Stacks.SectionProduct.globalSection X _ σ := by
   subst h
@@ -247,20 +247,20 @@ theorem localDivision_eq_intChartSection (n : ℤ) {d : ℕ} (s₀ : powSections
     (hV : V ≤ Stacks.NonvanishingOpen.nonvanishingOpen X (natTensorPow L d)
       ((canonicalSections L).toFun d ⟨_, Stacks.ExternalGrading.of_mem_summand d s₀⟩))
     (b : Γ(twistY L n,
-      ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) :
+      ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) :
     localDivision L (tensorPowerModule X L n) s₀ hU
-        (associatedModuleSheafStandardOpenEquiv (grading L)
+        (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading (tensorPowerModule X L n) L)
           (Stacks.ExternalGrading.of_mem_summand d s₀) hd
           ((twistPowIdent L n).hom.val.app
-            (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀)))
+            (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀)))
             b)) =
       intChartSection (canonicalSections L) (Stacks.ExternalGrading.of_mem_summand d s₀) hV hd n
-        (sectionsTwistEquivGradedPiece (grading L) (Stacks.ExternalGrading.of_mem_summand d s₀) hd
+        (sectionsTwistEquivGradedPiece (AmpleFiniteAvoidance.grading L) (Stacks.ExternalGrading.of_mem_summand d s₀) hd
           n b) := by
   have ec := exists_shift_fraction L (tensorPowerModule X L n) (-n).toNat s₀ hd
     ((twistPowIdent L n).hom.val.app
-      (op (ProjectiveSpectrum.basicOpen (grading L) (DirectSum.of (powSections L) d s₀))) b)
+      (op (ProjectiveSpectrum.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d s₀))) b)
   obtain ⟨q, ec⟩ := ec
   obtain ⟨j, ec⟩ := ec
   obtain ⟨hj, ec⟩ := ec
@@ -274,17 +274,17 @@ theorem localDivision_eq_intChartSection (n : ℤ) {d : ℕ} (s₀ : powSections
       (twistCongr hj (twistShiftSection (-n).toNat j π)) ∈
         moduleGrading (tensorPowerModule X L n) L (q • (d : ℤ)) :=
     hshift ▸ identRight_mem (tensorPowerModule X L n) (-n).toNat _ _ hx'
-  have l2 := (congrArg (associatedModuleSheafStandardOpenEquiv (grading L)
+  have l2 := (congrArg (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
     (moduleGrading (tensorPowerModule X L n) L) (Stacks.ExternalGrading.of_mem_summand d s₀) hd)
-      hc).trans (((associatedModuleSheafStandardOpenEquiv (grading L)
+      hc).trans (((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
         (moduleGrading (tensorPowerModule X L n) L) (Stacks.ExternalGrading.of_mem_summand d s₀)
           hd).apply_symm_apply _).trans
-      (Stacks.Veronese.degreeZeroFraction_congr (grading L)
+      (Stacks.Veronese.degreeZeroFraction_congr (AmpleFiniteAvoidance.grading L)
         (moduleGrading (tensorPowerModule X L n) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) rfl hshift _ hv))
   have hx : unitIdent (tensorPowerModule X L n) (twistBeta L n)
       (DirectSum.of (twistSections (twistPow (tensorPowerModule X L n) L (-n).toNat) L) j π) ∈
-        grading L (n.toNat + j) := by
+        AmpleFiniteAvoidance.grading L (n.toNat + j) := by
     rw [unitIdent_of L (tensorPowerModule X L n) (twistBeta L n) j π]
     exact Stacks.ExternalGrading.of_mem_summand _ _
   have hj' := congrArg (Nat.cast : ℕ → ℤ) hj
@@ -293,13 +293,13 @@ theorem localDivision_eq_intChartSection (n : ℤ) {d : ℕ} (s₀ : powSections
     have := toNat_eq_add_toNat_neg n
     push_cast
     linarith
-  have hrep : ((sectionsTwistEquivGradedPiece (grading L)
+  have hrep : ((sectionsTwistEquivGradedPiece (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d s₀) hd n
-      ((associatedModuleSheafStandardOpenEquiv (grading L)
-        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+      ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm
-          (degreeZeroFraction (grading L)
-            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+          (degreeZeroFraction (AmpleFiniteAvoidance.grading L)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
             (Stacks.ExternalGrading.of_mem_summand d s₀) q
             (unitIdent (tensorPowerModule X L n) (twistBeta L n)
               (DirectSum.of (twistSections (twistPow (tensorPowerModule X L n) L (-n).toNat) L)
@@ -312,11 +312,11 @@ theorem localDivision_eq_intChartSection (n : ℤ) {d : ℕ} (s₀ : powSections
         (⟨DirectSum.of (powSections L) d s₀ ^ q, ⟨q, rfl⟩⟩ :
           Submonoid.powers (DirectSum.of (powSections L) d s₀)) := by
     rw [Stacks.AlgebraicGeometry.ProjTwistAwayPiece.coe_sectionsTwistEquivGradedPiece]
-    change ((associatedModuleSheafStandardOpenEquiv (grading L)
-        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+    change ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
         (Stacks.ExternalGrading.of_mem_summand d s₀) hd
-        ((associatedModuleSheafStandardOpenEquiv (grading L)
-          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (grading L) n)
+        ((associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (AmpleFiniteAvoidance.grading L) n)
           (Stacks.ExternalGrading.of_mem_summand d s₀) hd).symm _) :
         LocalizedModule.Away (DirectSum.of (powSections L) d s₀) (sectionRing L))) = _
     rw [LinearEquiv.apply_symm_apply]
@@ -338,13 +338,13 @@ theorem localDivision_eq_intChartSection (n : ℤ) {d : ℕ} (s₀ : powSections
   have hM := (comp_eqToHom_iff _ _ _).1 (intMulMap_intSecOf_pow L n s₀ q)
   have hP := Stacks.SectionRingProjQuasicoherent.powMul_app_localDivision L
     (tensorPowerModule X L n) s₀ hU
-    (degreeZeroFraction (grading L) (moduleGrading (tensorPowerModule X L n) L)
+    (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading (tensorPowerModule X L n) L)
       (Stacks.ExternalGrading.of_mem_summand d s₀) q _ hv) q
     (twistCongr hj (twistShiftSection (-n).toNat j π)) rfl
   have hC := twistCongr_twistPowCompareX L n hj π
   have e1 := (congrArg (fun φ => Scheme.Modules.Hom.app φ V
     (localDivision L (tensorPowerModule X L n) s₀ hU
-      (degreeZeroFraction (grading L) (moduleGrading (tensorPowerModule X L n) L)
+      (degreeZeroFraction (AmpleFiniteAvoidance.grading L) (moduleGrading (tensorPowerModule X L n) L)
         (Stacks.ExternalGrading.of_mem_summand d s₀) q _ hv))) hM).trans
     (congrArg (fun y => Scheme.Modules.Hom.app ((eqToHom (congrArg
       (twistPow (tensorPowerModule X L n) L) (Nat.mul_comm d q)) ≫
@@ -416,12 +416,12 @@ theorem modules_hom_ext_of_isBasis {Y : Scheme.{u}} {A B : Y.Modules} {ι : Type
 image is pulled back.** -/
 theorem pullbackSection_surjective_of_image {Y Z : Scheme.{u}} (g : Y ⟶ Z) [IsOpenImmersion g]
     (A : Z.Modules) (W : Z.Opens) (hW : g ''ᵁ (g ⁻¹ᵁ W) = W) :
-    Function.Surjective (Scheme.Modules.pullbackSection g A W (g ⁻¹ᵁ W) le_rfl) := by
+    Function.Surjective (AlgebraicGeometry.Scheme.Modules.pullbackSection g A W (g ⁻¹ᵁ W) le_rfl) := by
   intro y
   refine ⟨A.val.map (homOfLE (le_of_eq hW.symm)).op
     (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback g).inv.app A)
       (g ⁻¹ᵁ W) y), ?_⟩
-  have h2 := Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection g A W (g ⁻¹ᵁ W)
+  have h2 := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection g A W (g ⁻¹ᵁ W)
     le_rfl (le_of_eq hW)
     (A.val.map (homOfLE (le_of_eq hW.symm)).op
       (Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorIsoPullback g).inv.app A)
@@ -444,8 +444,8 @@ theorem pullbackCongr_inv_pullbackSection {Y Z : Scheme.{u}} {g g' : Y ⟶ Z} (h
     (A : Z.Modules) (W : Z.Opens) (W' : Y.Opens) (hg : W' ≤ g ⁻¹ᵁ W) (hg' : W' ≤ g' ⁻¹ᵁ W)
     (a : A.val.obj (op W)) :
     ((Scheme.Modules.pullbackCongr h).inv.app A).val.app (op W')
-        (Scheme.Modules.pullbackSection g' A W W' hg' a) =
-      Scheme.Modules.pullbackSection g A W W' hg a := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g' A W W' hg' a) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g A W W' hg a := by
   subst h
   rfl
 
@@ -468,16 +468,16 @@ theorem transport_app_pullbackSection {Y Z T : Scheme.{u}} (ι : T ⟶ Y) [IsOpe
     ((Scheme.Modules.pullbackCongr h).inv.app A ≫ (Scheme.Modules.pullbackComp ι f).inv.app A ≫
         (Scheme.Modules.pullback ι).map θ ≫
           (Scheme.Modules.restrictFunctorIsoPullback ι).inv.app N).val.app (op V)
-        (Scheme.Modules.pullbackSection g A D V hV s) =
-      θ.val.app (op (ι ''ᵁ V)) (Scheme.Modules.pullbackSection f A D (ι ''ᵁ V) hV' s) := by
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g A D V hV s) =
+      θ.val.app (op (ι ''ᵁ V)) (AlgebraicGeometry.Scheme.Modules.pullbackSection f A D (ι ''ᵁ V) hV' s) := by
   subst h
   have hle : V ≤ ι ⁻¹ᵁ (ι ''ᵁ V) := (ι.preimage_image_eq V).ge
   have e2 := Stacks.AlgebraicGeometry.ModuleLimits.pullbackComp_inv_val_app_pullbackSection
     ι f A D (ι ''ᵁ V) V hV' hle hV s
-  have e3 := Scheme.Modules.pullbackSection_naturality ι θ (ι ''ᵁ V) V hle
-    (Scheme.Modules.pullbackSection f A D (ι ''ᵁ V) hV' s)
-  have e4 := Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection ι N (ι ''ᵁ V) V hle
-    le_rfl (θ.val.app (op (ι ''ᵁ V)) (Scheme.Modules.pullbackSection f A D (ι ''ᵁ V) hV' s))
+  have e3 := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality ι θ (ι ''ᵁ V) V hle
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection f A D (ι ''ᵁ V) hV' s)
+  have e4 := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection ι N (ι ''ᵁ V) V hle
+    le_rfl (θ.val.app (op (ι ''ᵁ V)) (AlgebraicGeometry.Scheme.Modules.pullbackSection f A D (ι ''ᵁ V) hV' s))
   have e8 : ∀ z : N.val.obj (op (ι ''ᵁ V)), N.val.map (homOfLE (le_refl (ι ''ᵁ V))).op z = z := by
     intro z
     rw [show (homOfLE (le_refl (ι ''ᵁ V))).op = 𝟙 _ from Subsingleton.elim _ _]
@@ -531,7 +531,7 @@ theorem glued_apply (x : (canonicalSections L).coveringOpen.toScheme) :
     (canonicalSections L).glued x =
       (projHomOfIsAmple L hL) ((canonicalSections L).coveringOpen.ι x) :=
   (congrArg (fun g : (canonicalSections L).coveringOpen.toScheme ⟶
-    AlgebraicGeometry.Proj (grading L) => g x) (ι_comp_projHom_eq_glued L hL).symm).trans
+    AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L) => g x) (ι_comp_projHom_eq_glued L hL).symm).trans
     (Scheme.Hom.comp_apply _ _ x)
 
 /-- `D₊(s)` lies in the image of `r_{L, ψ}`. -/
@@ -575,14 +575,14 @@ Tag 01NK. -/
 theorem projThetaApp_app_pullbackSection (n : ℤ) (c : GoodChart L hL)
     (s : Γ(twistY L n, chartOpen L hL c)) :
     Scheme.Modules.Hom.app (projThetaApp L n) ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c)
-        (Scheme.Modules.pullbackSection (canonicalSections L).glued (twistY L n)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (canonicalSections L).glued (twistY L n)
           (chartOpen L hL c) ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c) le_rfl s) =
       intChartSection (canonicalSections L) (Stacks.ExternalGrading.of_mem_summand c.val.deg
           c.val.val)
         ((canonicalSections L).chartOpen_eq
             (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
           c.val.deg_pos).le c.val.deg_pos n
-        (sectionsTwistEquivGradedPiece (grading L)
+        (sectionsTwistEquivGradedPiece (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val) c.val.deg_pos n s) :=
   Stacks.AlgebraicGeometry.ProjChartGradedTriple.app_pullbackSection_eq_intChartSection
     (Stacks.AlgebraicGeometry.ProjChartGradedTriple.isClauseTwo_theta (canonicalSections L))
@@ -595,10 +595,10 @@ theorem pullbackTildeComparison_app_pullbackSection_le (F : X.Modules) (c : Good
     {V : X.Opens} (hV : V ≤ nvOpen L c.val.val)
     (y : Γ((tildeFunctor L).obj F, chartOpen L hL c)) :
     ((pullbackTildeComparison L hL).app F).app V
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
           (chartOpen L hL c) V (hV.trans (nvOpen_le_preimage L hL c)) y) =
       localDivision L F c.val.val hV
-        (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+        (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
           (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
           c.val.deg_pos y) := by
   have h1 := Stacks.AlgebraicGeometry.ProjChartRatioPullback.map_pullbackSectionHom
@@ -606,11 +606,11 @@ theorem pullbackTildeComparison_app_pullbackSection_le (F : X.Modules) (c : Good
     (homOfLE hV) (nvOpen_le_preimage L hL c) (hV.trans (nvOpen_le_preimage L hL c)) y
   have h2 := Stacks.Tag01VSPullbackTensor.homApp_presheaf_map
     ((pullbackTildeComparison L hL).app F) (homOfLE hV)
-    (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) ((tildeFunctor L).obj F)
       (chartOpen L hL c) (nvOpen L c.val.val) (nvOpen_le_preimage L hL c) y)
   have h3 := pullbackTildeComparison_app_pullbackSection L hL F c y
   have h4 := Stacks.SectionRingProjQuasicoherent.map_localDivision L F c.val.val le_rfl (homOfLE hV)
-    (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv (grading L)
+    (associatedModuleSheafStandardOpenEquiv (AmpleFiniteAvoidance.grading L)
       (moduleGrading F L) (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
       c.val.deg_pos y)
   refine (congrArg (fun z => ((pullbackTildeComparison L hL).app F).app V z) h1.symm).trans ?_
@@ -634,12 +634,12 @@ theorem twistThetaGlued_app_pullbackSection (n : ℤ) (c : GoodChart L hL)
     (Scheme.Modules.pullback (canonicalSections L).coveringOpen.ι).map (twistThetaInt L hL n) ≫
     (Scheme.Modules.restrictFunctorIsoPullback (canonicalSections L).coveringOpen.ι).inv.app
       (tensorPowerModule X L n)).val.app (op ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c))
-        (Scheme.Modules.pullbackSection (canonicalSections L).glued (twistY L n)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (canonicalSections L).glued (twistY L n)
           (chartOpen L hL c) ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c) le_rfl s) =
       (twistThetaInt L hL n).val.app
         (op ((canonicalSections L).coveringOpen.ι ''ᵁ
           ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c)))
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) (twistY L n) (chartOpen L hL c)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) (twistY L n) (chartOpen L hL c)
           ((canonicalSections L).coveringOpen.ι ''ᵁ
             ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c))
           (image_le_preimage_chartOpen L hL c) s) :=
@@ -655,7 +655,7 @@ theorem twistThetaInt_app_pullbackSection_chart (n : ℤ) (c : GoodChart L hL)
     (twistThetaInt L hL n).val.app
         (op ((canonicalSections L).coveringOpen.ι ''ᵁ
           ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c)))
-        (Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) (twistY L n) (chartOpen L hL c)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (projHomOfIsAmple L hL) (twistY L n) (chartOpen L hL c)
           ((canonicalSections L).coveringOpen.ι ''ᵁ
             ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c))
           (image_le_preimage_chartOpen L hL c) s) =
@@ -664,12 +664,12 @@ theorem twistThetaInt_app_pullbackSection_chart (n : ℤ) (c : GoodChart L hL)
         ((canonicalSections L).chartOpen_eq
             (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
           c.val.deg_pos).le c.val.deg_pos n
-        (sectionsTwistEquivGradedPiece (grading L)
+        (sectionsTwistEquivGradedPiece (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val) c.val.deg_pos n s) := by
   have hV : ((canonicalSections L).coveringOpen.ι ''ᵁ
       ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c)) ≤ nvOpen L c.val.val :=
     le_of_eq (image_glued_preimage_chartOpen L hL c)
-  have e5 := Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL)
+  have e5 := AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (projHomOfIsAmple L hL)
     (twistPowIdent L n).hom (chartOpen L hL c)
     ((canonicalSections L).coveringOpen.ι ''ᵁ ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c))
     (image_le_preimage_chartOpen L hL c) s
@@ -694,14 +694,14 @@ theorem cmp_twistThetaInt_app_pullbackSection (n : ℤ) (c : GoodChart L hL)
     (Scheme.Modules.pullback (canonicalSections L).coveringOpen.ι).map (twistThetaInt L hL n) ≫
     (Scheme.Modules.restrictFunctorIsoPullback (canonicalSections L).coveringOpen.ι).inv.app
       (tensorPowerModule X L n)) ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c)
-        (Scheme.Modules.pullbackSection (canonicalSections L).glued (twistY L n)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (canonicalSections L).glued (twistY L n)
           (chartOpen L hL c) ((canonicalSections L).glued ⁻¹ᵁ chartOpen L hL c) le_rfl s) =
       intChartSection (canonicalSections L) (Stacks.ExternalGrading.of_mem_summand c.val.deg
           c.val.val)
         ((canonicalSections L).chartOpen_eq
             (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val)
           c.val.deg_pos).le c.val.deg_pos n
-        (sectionsTwistEquivGradedPiece (grading L)
+        (sectionsTwistEquivGradedPiece (AmpleFiniteAvoidance.grading L)
           (Stacks.ExternalGrading.of_mem_summand c.val.deg c.val.val) c.val.deg_pos n s) :=
   (twistThetaGlued_app_pullbackSection L hL n c s).trans
     (twistThetaInt_app_pullbackSection_chart L hL n c s)

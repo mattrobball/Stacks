@@ -59,15 +59,17 @@ that identification with identities is a coherence the source does not state.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {U : AlgebraicSpaces B S hS}
 
 /-- **Postcomposition with an identity is the identity.** On the spaces-étale site of `U`,
@@ -91,14 +93,14 @@ theorem conjugateEquiv_spacesEtalePostcompId (hu : IsEtale B S hS (𝟙 U : U �
         (spacesEtalePostcompId B S hS hu).inv =
       (spacesBaseChange_id B S hS U).hom := by
   refine NatTrans.ext (funext fun T ↦ ObjectProperty.hom_ext _ ?_)
-  have key := conjugateEquiv_of_counit_comm_app
+  have key := CategoryTheory.conjugateEquiv_of_counit_comm_app
     (Over.mapPullbackAdj (𝟙 U))
     (Adjunction.id (C := Over U))
     (spacesEtalePostcompBaseChangeAdjunction B S hS (𝟙 U) hu)
     (Adjunction.id (C := SpacesEtale B S hS U))
     (ObjectProperty.liftCompιIso _ _ _).symm (ObjectProperty.liftCompιIso _ _ _).symm
     (Iso.refl _) (Iso.refl _)
-    (counit_comm_restrictFullyFaithful _ _ _ _ _)
+    (CategoryTheory.counit_comm_restrictFullyFaithful _ _ _ _ _)
     (fun Y => by simp)
     (Over.mapId U).inv (spacesEtalePostcompId B S hS hu).inv
     (fun X ↦ by
@@ -126,13 +128,13 @@ theorem conjugateEquiv_spacesEtalePostcompSheafId
         (spacesEtalePostcompSheafAdjunction B S hS (Type (u + 1)) (𝟙 U) hu)
         (spacesEtalePostcompSheafId B S hS hu).hom =
       (spacesEtaleSheafPushforwardId B S hS U).inv := by
-  have ht := conjugateEquiv_sheafPushforwardContinuousNatTrans
+  have ht := CategoryTheory.conjugateEquiv_sheafPushforwardContinuousNatTrans
     (Adjunction.id (C := SpacesEtale B S hS U))
     (spacesEtalePostcompBaseChangeAdjunction B S hS (𝟙 U) hu)
     (Type (u + 1)) (SpacesEtale.topology B S hS U) (SpacesEtale.topology B S hS U)
     (spacesEtalePostcompId B S hS hu).inv
   rw [conjugateEquiv_spacesEtalePostcompId B S hS hu,
-    Adjunction.sheafPushforwardContinuous_id] at ht
+    CategoryTheory.Adjunction.sheafPushforwardContinuous_id] at ht
   have h1 : (spacesEtalePostcompSheafId B S hS hu).hom =
       Functor.sheafPushforwardContinuousNatTrans (spacesEtalePostcompId B S hS hu).inv
         (Type (u + 1)) (SpacesEtale.topology B S hS U) (SpacesEtale.topology B S hS U) :=
@@ -170,3 +172,4 @@ theorem spacesToposMorphism_inverseImageIso_id (hu : IsEtale B S hS (𝟙 U : U 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -76,17 +76,19 @@ compatible pair.
 * [Stacks Project, Tag 05ZH](https://stacks.math.columbia.edu/tag/05ZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FormalSpace.DependentProduct
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms into the dependent product -/
 
@@ -351,7 +353,7 @@ private theorem isAlgebraicSpaceULift_isEtaleULift_pullback_of_isPullback
     {P T' A X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {ξ : T' ⟶ X} {g : A ⟶ X} {b : P ⟶ T'}
     {s : P ⟶ A} (h : IsPullback b s ξ g) (halg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS P)
     (het : Space.IsEtaleULift.{u + 1} B S hS b) :
-    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ g) ∧
+    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ g) ∧
       Space.IsEtaleULift.{u + 1} B S hS (pullback.fst ξ g) := by
   refine ⟨Space.isAlgebraicSpaceULift_of_iso B S hS h.isoPullback halg, ?_⟩
   rw [← h.isoPullback_inv_fst]
@@ -375,7 +377,7 @@ theorem isRepresentableEtale_liftAlongBase {X I W : FppfSheaf B S hS} {i : I ⟶
   classical
   have key : ∀ (T : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj T ⟶ X.obj),
       Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-          (pullback ξ (liftAlongBase B S hS i p).hom) ∧
+          (Limits.pullback ξ (liftAlongBase B S hS i p).hom) ∧
         Space.IsEtaleULift.{u + 1} B S hS
           (pullback.fst ξ (liftAlongBase B S hS i p).hom) := by
     intro T ξ
@@ -423,7 +425,7 @@ theorem isRepresentableEtale_liftAlongMap {X I W Wt : FppfSheaf B S hS} {i : I �
   have key : ∀ (T : BigFppfOver B S hS)
       (ξ : (uliftYoneda.{u + 1}).obj T ⟶ (liftAlong B S hS i pt).obj),
       Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-          (pullback ξ (liftAlongMap B S hS i k hk).hom) ∧
+          (Limits.pullback ξ (liftAlongMap B S hS i k hk).hom) ∧
         Space.IsEtaleULift.{u + 1} B S hS
           (pullback.fst ξ (liftAlongMap B S hS i k hk).hom) := by
     intro T ξ
@@ -508,7 +510,7 @@ theorem isFormalAlgebraicSpace_liftAlong_of_affine {X I W : FppfSheaf B S hS}
     (fun j ↦ pullback.snd (v j) (liftAlongBase B S hS i p)) (fun j ↦ ?_)
     (fun j ↦ isRepresentableEtale_pullback_snd B S hS (v j)
       (liftAlongBase B S hS i p) (hvet j))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (liftAlongBase B S hS i p) v hvsurj)
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (liftAlongBase B S hS i p) v hvsurj)
     (SetTheoreticDescent.satisfiesSetTheoreticCondition_of_representable_over B S hS
       (liftAlongBase B S hS i p) hbrep.1 hXset)
   -- the chart of the base, and the base change of `i` and of `p` to it
@@ -601,3 +603,4 @@ theorem essSurj_spacesEtaleComparison_of_affine {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

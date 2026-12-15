@@ -47,15 +47,16 @@ category fibred in sets of the functor of isomorphism classes of `𝒴`.
 * `Deformation.Artin.hasFiniteDimensionalTangentSpacesOf_of_equivalenceOver_diagonalBaseChange`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
 universe u v w v₁ w₁ v₂ w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The tangent-space half of axiom `[3]`**, for a functor `p` to the big fppf site of `S`: for
 every finite type field `k` over `S`, every object `x₀` over `Spec k` and the local ring of `S` at
@@ -63,7 +64,7 @@ the image point as deformation base, the tangent space of the predeformation cat
 finite dimensional for its canonical structure. For the structure functor of a category fibred in
 groupoids this is `AlgebraicGeometry.Stack.HasFiniteDimensionalTangentSpaces`. -/
 public abbrev HasFiniteDimensionalTangentSpacesOf {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) : Prop :=
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) : Prop :=
   ∀ (k : Type u) [Field k] (i₀ : Spec (.of k) ⟶ S) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk i₀),
     LocallyOfFiniteType i₀ → QuasiCompact i₀ →
@@ -94,8 +95,8 @@ public abbrev HasFiniteDimensionalTangentSpacesOf {X : Type v} [Category.{w} X]
 /-- `AlgebraicGeometry.Stack.HasFiniteDimensionalTangentSpaces` is
 `Deformation.Artin.HasFiniteDimensionalTangentSpacesOf` for the structure functor. -/
 theorem hasFiniteDimensionalTangentSpaces_iff
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, u + 1} (BigFppfOver B S hS)) :
-    Stack.HasFiniteDimensionalTangentSpaces B S hS 𝒳 ↔
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)) :
+    AlgebraicGeometry.Stack.HasFiniteDimensionalTangentSpaces B S hS 𝒳 ↔
       HasFiniteDimensionalTangentSpacesOf B S hS 𝒳.val.p :=
   Iff.rfl
 
@@ -104,7 +105,7 @@ of `S`: with the data of `Deformation.Artin.HasFiniteDimensionalTangentSpacesOf`
 infinitesimal automorphisms of the predeformation category of `x₀` are finite dimensional at
 every point of its special fibre and for every choice of pushforwards there. -/
 public abbrev HasFiniteDimensionalInfinitesimalAutomorphismsOf {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) : Prop :=
+    (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) : Prop :=
   ∀ (k : Type u) [Field k] (i₀ : Spec (.of k) ⟶ S) (x₀ : X)
     (hx₀ : (p ⋙ Over.post B.inclusion).obj x₀ = Over.mk i₀),
     LocallyOfFiniteType i₀ → QuasiCompact i₀ →
@@ -132,10 +133,10 @@ public abbrev HasFiniteDimensionalInfinitesimalAutomorphismsOf {X : Type v} [Cat
 for `V` locally of finite type over `S`, regarded over the site through `Over.map V.hom`. This
 is `Deformation.Artin.SliceTangent.finiteDimensional_artinianTangentSpace_sliceBased_anyBase`
 for the slice `Over V`, transported along the iterated-slice equivalence. -/
-theorem finiteDimensional_tangentModuleAt_overMap (V : BigFppfOver B S hS)
+theorem finiteDimensional_tangentModuleAt_overMap (V : AlgebraicGeometry.BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map V.hom)]
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
-    (x₀ : BigFppfOver B V.left.obj V.left.property)
+    (x₀ : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)
     (hx₀ : (Over.map V.hom ⋙ Over.post B.inclusion).obj x₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
@@ -162,66 +163,66 @@ theorem finiteDimensional_tangentModuleAt_overMap (V : BigFppfOver B S hS)
     rfl
   have hy₀ := (transport_obj_eq B hS (Over.map V.hom) (Over.forget V) Φ rfl x₀).trans hx₀
   have hDY := isDeformationCategory_predeformationCategory B S hS (Over.forget V)
-    (Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V) (satisfiesRS_over_forget B S hS V) iΛ
     (Φ.obj x₀) hy₀ hfinite hqc
   have hT := (finiteDimensional_artinianTangentSpace_iff_tangentModuleAt hDY).mp
     (SliceTangent.finiteDimensional_artinianTangentSpace_sliceBased_anyBase hDY.predeformation
       (tangentConditionS2 hDY))
   exact (finiteDimensional_tangentModuleAt_iff_of_fullyFaithful B hS iΛ (Over.map V.hom)
-    (Over.forget V) Φ rfl (Functor.IsFiberedInGroupoids.over_map V.hom)
-    (Functor.IsFiberedInGroupoids.over_forget V) hess x₀ hx₀ hD hDY _).mpr hT
+    (Over.forget V) Φ rfl (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget V) hess x₀ hx₀ hD hDY _).mpr hT
 
 /-! ### The product and the base change of the diagonal -/
 
 /-- Condition (RS) for the final object, an algebraic stack (Stacks 07WQ). -/
 theorem satisfiesRS_siteIdentity :
-    SatisfiesRS B S hS (𝟭 (BigFppfOver B S hS)) Functor.isFiberedInGroupoids_id :=
+    SatisfiesRS B S hS (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) CategoryTheory.Functor.isFiberedInGroupoids_id :=
   satisfiesRS_of_isAlgebraicStack B S hS
-    (⟨CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
-        Functor.isFiberedInGroupoids_id,
-      Stack.isAlgebraicStack_terminal.{u, u + 1} B S hS⟩ :
-      Stack.AlgebraicStacks.{u, u + 1} B S hS)
+    (⟨CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)))
+        CategoryTheory.Functor.isFiberedInGroupoids_id,
+      AlgebraicGeometry.Stack.isAlgebraicStack_terminal.{u, u + 1} B S hS⟩ :
+      AlgebraicGeometry.Stack.AlgebraicStacks.{u, u + 1} B S hS)
 
 /-- Condition (RS) for `(Sch/V)_{fppf}`, an algebraic stack (Stacks 07WQ). -/
-theorem satisfiesRS_overMap (V : BigFppfOver B S hS) :
-    SatisfiesRS B S hS (Over.map V.hom) (Functor.IsFiberedInGroupoids.over_map V.hom) :=
+theorem satisfiesRS_overMap (V : AlgebraicGeometry.BigFppfOver B S hS) :
+    SatisfiesRS B S hS (Over.map V.hom) (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) :=
   satisfiesRS_of_isAlgebraicStack B S hS
-    (⟨CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map V.hom))
-        (Functor.IsFiberedInGroupoids.over_map V.hom),
-      Stack.isAlgebraicStack_overMap.{u, u + 1} B S hS V⟩ :
-      Stack.AlgebraicStacks.{u, u + 1} B S hS)
+    (⟨CategoryTheory.CatFiberedInGroupoids.mk (BasedCategory.ofFunctor (Over.map V.hom))
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom),
+      AlgebraicGeometry.Stack.isAlgebraicStack_overMap.{u, u + 1} B S hS V⟩ :
+      AlgebraicGeometry.Stack.AlgebraicStacks.{u, u + 1} B S hS)
 
 /-- Condition (RS) for `𝒳 × 𝒳`, the 2-fibre product over the final object (Stacks 07WR). -/
-theorem satisfiesRS_product (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+theorem satisfiesRS_product (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) :
-    SatisfiesRS B S hS (CatFiberedInGroupoids.product 𝒳 𝒳).val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids :=
+    SatisfiesRS B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids :=
   satisfiesRS_twoFibreProductOver B S hS 𝒳.val.p (𝟭 _) 𝒳.val.p 𝒳.val.p 𝒳.val.p
-    𝒳.isFiberedInGroupoids Functor.isFiberedInGroupoids_id 𝒳.isFiberedInGroupoids
+    𝒳.isFiberedInGroupoids CategoryTheory.Functor.isFiberedInGroupoids_id 𝒳.isFiberedInGroupoids
     (Functor.comp_id _) (Functor.comp_id _) hRS (satisfiesRS_siteIdentity B S hS) hRS
 
 /-- Condition (RS) for `(Sch/V)_{fppf} ×_{y, 𝒳 × 𝒳, Δ} 𝒳` (Stacks 07WR). -/
 theorem satisfiesRS_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
-    (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) (V : BigFppfOver B S hS)
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+    (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) (V : AlgebraicGeometry.BigFppfOver B S hS)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
     SatisfiesRS B S hS
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
-      (TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-        (Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
-        (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
-        (Stack.diagonalBasedFunctor B S hS 𝒳).w) :=
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor)
+      (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
+        (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w) :=
   satisfiesRS_twoFibreProductOver B S hS (Over.map V.hom)
-    (CatFiberedInGroupoids.product 𝒳 𝒳).val.p 𝒳.val.p y
-    (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-    (Functor.IsFiberedInGroupoids.over_map V.hom)
-    (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids 𝒳.isFiberedInGroupoids hy
-    (Stack.diagonalBasedFunctor B S hS 𝒳).w (satisfiesRS_overMap B S hS V)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p 𝒳.val.p y
+    (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
+    (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids 𝒳.isFiberedInGroupoids hy
+    (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w (satisfiesRS_overMap B S hS V)
     (satisfiesRS_product B S hS 𝒳 hRS) hRS
 
 /-- Finite type and quasi-compactness transfer along `Spec Λ → Spec k → S` equal to `i₀`. -/
@@ -237,16 +238,16 @@ private theorem finiteType_quasiCompact_of_comp_eq {Λ k : Type u} [CommRing Λ]
 are**: the product is the 2-fibre product over the final object, so this is the injectivity of
 `Inf(𝓕_{𝒳 × 𝒳}) → Inf(𝓕_𝒳) ⊕ Inf(𝓕_𝒳)` in Stacks 07X2. -/
 theorem hasFiniteDimensionalInfinitesimalAutomorphismsOf_product
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (h : HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p) :
     HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p := by
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p := by
   intro k _ i₀ z₀ hz₀ hft hqc s hs Λ _ _ hΛ iΛ hiΛ hbase hx D hD x hx' P
   obtain ⟨hfin, hqc'⟩ := finiteType_quasiCompact_of_comp_eq S hbase hft hqc
   exact finiteDimensional_inf_twoFibreProduct B S hS iΛ 𝒳.val.p (𝟭 _) 𝒳.val.p 𝒳.val.p
     𝒳.val.p (Functor.comp_id _) (Functor.comp_id _) 𝒳.isFiberedInGroupoids
-    Functor.isFiberedInGroupoids_id 𝒳.isFiberedInGroupoids hRS (satisfiesRS_siteIdentity B S hS) hRS
+    CategoryTheory.Functor.isFiberedInGroupoids_id 𝒳.isFiberedInGroupoids hRS (satisfiesRS_siteIdentity B S hS) hRS
     z₀ hx hfin hqc'
     (fun hX hD' x' hx'' P' => h k i₀ _ (hX.trans (congrArg Over.mk hbase)) hft hqc s hs Λ hΛ
       iΛ hiΛ hbase hD' x' hx'' P')
@@ -260,25 +261,25 @@ and axiom `[3]`, let `V` be an object of the site locally of finite type over `S
 `y : (Sch/V)_{fppf} ⥤ 𝒳 × 𝒳` a 1-morphism over the site. Then the tangent spaces of the 2-fibre
 product of `y` and the diagonal are finite dimensional. -/
 theorem hasFiniteDimensionalTangentSpacesOf_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (hT : HasFiniteDimensionalTangentSpacesOf B S hS 𝒳.val.p)
     (hInf : HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p)
-    (V : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
+    (V : AlgebraicGeometry.BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom) :
     HasFiniteDimensionalTangentSpacesOf B S hS
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) := by
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) := by
   intro k _ i₀ w₀ hw₀ hft hqc s hs Λ _ _ hΛ iΛ hiΛ hbase hx D hD
   obtain ⟨hfin, hqc'⟩ := finiteType_quasiCompact_of_comp_eq S hbase hft hqc
   exact (finiteDimensional_artinianTangentSpace_iff_tangentModuleAt hD).mpr
     (finiteDimensional_tangentModuleAt_twoFibreProduct B S hS iΛ (Over.map V.hom)
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p 𝒳.val.p y
-      (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor w₀ hx hy
-      (Stack.diagonalBasedFunctor B S hS 𝒳).w (Functor.IsFiberedInGroupoids.over_map V.hom)
-      (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids 𝒳.isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p 𝒳.val.p y
+      (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor w₀ hx hy
+      (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom)
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids 𝒳.isFiberedInGroupoids
       (satisfiesRS_overMap B S hS V) (satisfiesRS_product B S hS 𝒳 hRS) hRS hfin hqc'
       (fun hX hD' => finiteDimensional_tangentModuleAt_overMap B S hS V iΛ _ hX hfin hqc' hD')
       (fun hZ hD' => (finiteDimensional_artinianTangentSpace_iff_tangentModuleAt hD').mp
@@ -295,10 +296,10 @@ theorem hasFiniteDimensionalTangentSpacesOf_diagonalBaseChange
 the big fppf site, then `Q` has finite-dimensional tangent spaces. -/
 theorem hasFiniteDimensionalTangentSpacesOf_of_equivalenceOver
     {X₁ : Type v₁} [Category.{w₁} X₁] {X₂ : Type v₂} [Category.{w₂} X₂]
-    {P : X₁ ⥤ BigFppfOver B S hS} {Q : X₂ ⥤ BigFppfOver B S hS}
-    (hP : P.IsFiberedInGroupoids) (hQ : Q.IsFiberedInGroupoids)
+    {P : X₁ ⥤ AlgebraicGeometry.BigFppfOver B S hS} {Q : X₂ ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids P)) (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q))
     (hRS : SatisfiesRS B S hS P hP)
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS) P Q)
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS) P Q)
     (h : HasFiniteDimensionalTangentSpacesOf B S hS P) :
     HasFiniteDimensionalTangentSpacesOf B S hS Q := by
   intro k _ i₀ x₀ hx₀ hft hqc s hs Λ _ _ hΛ iΛ hiΛ hbase hx D hD
@@ -321,30 +322,31 @@ theorem hasFiniteDimensionalTangentSpacesOf_of_equivalenceOver
 `(Sch/V)_{fppf} ×_{y, 𝒳 × 𝒳, Δ} 𝒳`** — for instance the category fibred in sets of its functor of
 isomorphism classes. This is axiom `[3]` for the functor `Y` in the proof of Stacks 07Y5. -/
 theorem hasFiniteDimensionalTangentSpacesOf_of_equivalenceOver_diagonalBaseChange
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
     (hRS : SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (hT : HasFiniteDimensionalTangentSpacesOf B S hS 𝒳.val.p)
     (hInf : HasFiniteDimensionalInfinitesimalAutomorphismsOf B S hS 𝒳.val.p)
-    (V : BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
-    (y : BigFppfOver B V.left.obj V.left.property ⥤ (CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
-    {X₂ : Type v₂} [Category.{w₂} X₂] {Q : X₂ ⥤ BigFppfOver B S hS}
-    (hQ : Q.IsFiberedInGroupoids)
-    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := BigFppfOver B S hS)
-      (TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
-        (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-        (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q) :
+    (V : AlgebraicGeometry.BigFppfOver B S hS) [LocallyOfFiniteType (B.inclusion.map V.hom)]
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.obj)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p = Over.map V.hom)
+    {X₂ : Type v₂} [Category.{w₂} X₂] {Q : X₂ ⥤ AlgebraicGeometry.BigFppfOver B S hS}
+    (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q))
+    (e : StacksRepresentableCFG.EquivalenceOver (𝒞 := AlgebraicGeometry.BigFppfOver B S hS)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map V.hom) 𝒳.val.p
+        (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+        (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor) Q) :
     HasFiniteDimensionalTangentSpacesOf B S hS Q :=
   hasFiniteDimensionalTangentSpacesOf_of_equivalenceOver B S hS
-    (TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
-      (CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
-      (Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
-      (Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
-      (CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
-      (Stack.diagonalBasedFunctor B S hS 𝒳).w) hQ
+    (CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map V.hom) 𝒳.val.p
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).val.p y
+      (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).toFunctor
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) 𝒳.isFiberedInGroupoids
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒳).isFiberedInGroupoids hy
+      (AlgebraicGeometry.Stack.diagonalBasedFunctor B S hS 𝒳).w) hQ
     (satisfiesRS_diagonalBaseChange B S hS 𝒳 hRS V y hy) e
     (hasFiniteDimensionalTangentSpacesOf_diagonalBaseChange B S hS 𝒳 hRS hT hInf V y hy)
 
 end Deformation.Artin
 
 end
+end Stacks

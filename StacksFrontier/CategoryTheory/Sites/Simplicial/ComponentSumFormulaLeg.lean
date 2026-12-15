@@ -51,9 +51,10 @@ transparency at which `rw` builds its motives. For the same reason the main proo
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite
 
 namespace CategoryTheory.Functor
 
@@ -265,3 +266,4 @@ add_to_stacks 09WG "summand inclusion is the canonical transition, case (A)"
   CategoryTheory.SimplicialSite.sigma_ι_comp_componentLowerShriekRestrictionIsoCoproduct_inv_eq_leg
 
 end
+end Stacks

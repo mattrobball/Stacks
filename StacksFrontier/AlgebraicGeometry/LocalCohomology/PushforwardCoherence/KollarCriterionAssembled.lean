@@ -58,19 +58,19 @@ open Stacks.AlgebraicGeometry.CoherenceFromPointClosures in
 coherent if and only if `(i_{W_x} ≫ j)_* 𝒪_{W_x}` is coherent for every associated point `x` of
 `F`, where `W_x` is the reduced closure of `{x}` in `U`. -/
 theorem isCoherent_pushforward_iff_forall_isCoherent_pushforward_pointClosure {U X : Scheme.{u}}
-    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward j).obj F).IsCoherent ↔
+    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)) ↔
       ∀ x : U, x ∈ Stacks.Divisors.associatedPoints F →
-        ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
+        (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward ((Scheme.IdealSheafData.vanishingIdeal
             (Closeds.closure ({x} : Set U))).subschemeι ≫ j)).obj
           (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent := by
+            (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))) := by
   refine Iff.trans (isCoherent_pushforward_iff_forall_isAssociatedPoint j F).symm ⟨?_, ?_⟩
   · intro h x hx
-    have : ((Scheme.Modules.pushforward (Scheme.IdealSheafData.vanishingIdeal
+    have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set U))).subschemeι ⋙ Scheme.Modules.pushforward j).obj
         (SheafOfModules.unit.{u} (Scheme.IdealSheafData.vanishingIdeal
-          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf)).IsCoherent := h x hx
+          (Closeds.closure ({x} : Set U))).subscheme.ringCatSheaf))) := h x hx
     exact isCoherent_of_iso ((Scheme.Modules.pushforwardComp
       (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set U))).subschemeι
       j).app _).symm
@@ -86,8 +86,8 @@ coherent. Then for every associated point `x` of `F`, every point `w` of the red
 `{j x}` in `X` whose image lies outside the image of `j`, and every associated prime `𝔭` of the
 completed local ring of that closure at `w`, one has `2 ≤ dim` of the corresponding quotient. -/
 theorem two_le_ringKrullDim_quotient_adicCompletion_of_isCoherent_pushforward {U X : Scheme.{u}}
-    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [F.IsCoherent]
-    (hF : ((Scheme.Modules.pushforward j).obj F).IsCoherent) :
+    [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j] (F : U.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hF : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F))) :
     ∀ x : U, x ∈ Stacks.Divisors.associatedPoints F →
       ∀ w : (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({j x} : Set X))).subscheme,
@@ -125,8 +125,8 @@ local ring of that closure at `w`, one has `2 ≤ dim` of the corresponding quot
 @[stacks 0BK3]
 theorem isCoherent_pushforward_iff_forall_two_le_ringKrullDim
     {U X : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmersion j]
-    (F : U.Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward j).obj F).IsCoherent ↔
+    (F : U.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)) ↔
       ∀ x : U, x ∈ Stacks.Divisors.associatedPoints F →
         ∀ w : (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({j x} : Set X))).subscheme,

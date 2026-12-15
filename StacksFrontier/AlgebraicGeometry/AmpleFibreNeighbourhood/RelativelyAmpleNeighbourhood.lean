@@ -69,7 +69,7 @@ from the fibre, which is where [Stacks, Tag 0D2M] and the reduction to `Spec �
 of the source's argument. -/
 @[stacks 0D2N]
 theorem exists_mem_isRelativelyAmple_of_isAmple_fibre {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsProper f] [IsNoetherian S] (L : X.Modules) [IsInvertibleModule X L] (y : S)
+    [IsProper f] [AlgebraicGeometry.IsNoetherian S] (L : X.Modules) [IsInvertibleModule X L] (y : S)
     (hL : IsAmple (f.fiber y) (pullbackModule (f.fiberι y) L)) :
     ∃ V : S.Opens, y ∈ V ∧
       Stacks.RelativeAmple.IsRelativelyAmple (f ∣_ V) (pullbackModule (f ⁻¹ᵁ V).ι L) := by

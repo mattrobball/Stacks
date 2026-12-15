@@ -49,7 +49,7 @@ the base-changed triple.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.AlgebraicGeometry.ReflexiveModules
 
 universe u
 
@@ -84,7 +84,7 @@ open immersion `U ×_X T ⟶ T`, whose base change to `Z` is an isomorphism. -/
 theorem BivariantClass.cap_eq_chowPushforwardOfIso_cap_preimage
     (c : BivariantClass C G sZ sX (i' ≫ U.ι) hi p) {T : Scheme.{u}} (t : T ⟶ X)
     [LocallyOfFiniteType t] (k : ℤ) (α : chowGroup C (t ≫ sX) k)
-    (φ : pullback (i' ≫ U.ι) (pullback.fst U.ι t ≫ U.ι) ⟶ pullback (i' ≫ U.ι) t) [IsIso φ]
+    (φ : Limits.pullback (i' ≫ U.ι) (pullback.fst U.ι t ≫ U.ι) ⟶ Limits.pullback (i' ≫ U.ι) t) [IsIso φ]
     (hφ₁ : φ ≫ pullback.fst (i' ≫ U.ι) t = pullback.fst (i' ≫ U.ι) (pullback.fst U.ι t ≫ U.ι))
     (hφ₂ : φ ≫ pullback.snd (i' ≫ U.ι) t =
       pullback.snd (i' ≫ U.ι) (pullback.fst U.ι t ≫ U.ι) ≫ pullback.snd U.ι t)
@@ -170,7 +170,7 @@ contained in `f.coborderRange`, the largest open in which `A` is closed. -/
 theorem isClosedImmersion_pullbackSnd_of_le_coborderRange {A B : Scheme.{u}} (f : A ⟶ B)
     [IsImmersion f] (W : B.Opens) (hW : W ≤ f.coborderRange) :
     IsClosedImmersion (pullback.snd f W.ι) := by
-  have h := isClosedImmersion_resLE_of_le_coborderRange f W hW
+  have h := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange f W hW
   rw [Scheme.Hom.resLE_eq_morphismRestrict] at h
   rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict]
   infer_instance
@@ -212,7 +212,7 @@ source.** If `W ⊆ X` is an open containing the image of `f : Z ⟶ X`, two com
 this is `Stacks.Chow.BivariantClass.eq_of_bivariantRestriction_eq` for the constant family
 `W`. -/
 theorem eq_of_completedBivariantRestriction_eq (W : X.Opens) (hW : ∀ z : Z, f.base z ∈ W)
-    [IsLocallyNoetherian W.toScheme] [IsLocallyNoetherian (pullback f W.ι)]
+    [IsLocallyNoetherian W.toScheme] [IsLocallyNoetherian (Limits.pullback f W.ι)]
     {c d : completedBivariantGroup C (gysinSystemOfInvertible C) sZ sX f hf}
     (h : completedBivariantRestrictionViaSequence C sZ sX f hf W.ι c =
       completedBivariantRestrictionViaSequence C sZ sX f hf W.ι d) :
@@ -266,11 +266,11 @@ theorem completedVirtualNormalGysinClassOfOpen_comp
   set W₀ : X.Opens := (i ≫ j).coborderRange ⊓ j.coborderRange
   set g := W₀.ι
   have : IsLocallyNoetherian W₀ := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
-  have : IsLocallyNoetherian (pullback j g) :=
+  have : IsLocallyNoetherian (Limits.pullback j g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst j g ≫ sY)
-  have : IsLocallyNoetherian (pullback (i ≫ j) g) :=
+  have : IsLocallyNoetherian (Limits.pullback (i ≫ j) g) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst (i ≫ j) g ≫ sZ)
-  have : IsLocallyNoetherian (pullback i (pullback.fst j g)) :=
+  have : IsLocallyNoetherian (Limits.pullback i (pullback.fst j g)) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.fst i (pullback.fst j g) ≫ sZ)
   have : IsClosedImmersion (pullback.snd j g) :=
     isClosedImmersion_pullbackSnd_of_le_coborderRange j W₀ inf_le_right

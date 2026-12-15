@@ -31,14 +31,16 @@ functor that is not exact, such as `g_* ∘ R^q f_*`.
 
 @[expose] public section
 
+namespace Stacks
 universe v v' u u'
 
 namespace CategoryTheory.DeltaFunctor
+open scoped _root_.CategoryTheory
 
-open Limits Category
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Category
 
-variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} B]
-  [Preadditive B]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] {B : Type u'} [CategoryTheory.Category.{v'} B]
+  [CategoryTheory.Preadditive B]
 
 variable (A B) in
 /-- A **δ-family** from `𝒜` to `ℬ`: additive functors `Gⁿ` and, for every short exact sequence
@@ -48,17 +50,17 @@ structure DeltaFamily where
   /-- The functors `Gⁿ`, `n ≥ 0`. -/
   functor : ℕ → A ⥤ B
   /-- The connecting morphism `δ : Gⁿ(X₃) ⟶ Gⁿ⁺¹(X₁)` of a short exact sequence. -/
-  δ : ∀ {S : ShortComplex A}, S.ShortExact → ∀ n : ℕ,
+  δ : ∀ {S : CategoryTheory.ShortComplex A}, S.ShortExact → ∀ n : ℕ,
     (functor n).obj S.X₃ ⟶ (functor (n + 1)).obj S.X₁
   /-- `Gⁿ(X₂) → Gⁿ(X₃) → Gⁿ⁺¹(X₁)` composes to zero. -/
-  map_g_δ : ∀ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ), (functor n).map S.g ≫ δ hS n = 0
+  map_g_δ : ∀ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ), (functor n).map S.g ≫ δ hS n = 0
   /-- `δ` is natural in the short exact sequence. -/
-  δ_naturality : ∀ {S T : ShortComplex A} (hS : S.ShortExact) (hT : T.ShortExact) (φ : S ⟶ T)
+  δ_naturality : ∀ {S T : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (hT : T.ShortExact) (φ : S ⟶ T)
     (n : ℕ), (functor n).map φ.τ₃ ≫ δ hT n = δ hS n ≫ (functor (n + 1)).map φ.τ₁
 
 namespace DeltaFamily
 
-variable {C : Type*} [Category* C] [Preadditive C]
+variable {C : Type*} [Category* C] [CategoryTheory.Preadditive C]
 
 /-- **A δ-functor followed by an additive functor** is a δ-family, with connecting morphisms the
 images of those of the δ-functor. -/
@@ -66,9 +68,9 @@ def postcomp (H : DeltaFunctor A B) (Q : B ⥤ C) [Q.Additive] : DeltaFamily A C
   functor n := H.functor n ⋙ Q
   δ hS n := Q.map (H.δ hS n)
   map_g_δ hS n := by
-    rw [Functor.comp_map, ← Q.map_comp, H.map_g_δ hS n, Q.map_zero]
+    rw [CategoryTheory.Functor.comp_map, ← Q.map_comp, H.map_g_δ hS n, Q.map_zero]
   δ_naturality hS hT φ n := by
-    rw [Functor.comp_map, Functor.comp_map, ← Q.map_comp, ← Q.map_comp,
+    rw [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.comp_map, ← Q.map_comp, ← Q.map_comp,
       H.δ_naturality hS hT φ n]
 
 @[simp]
@@ -76,7 +78,7 @@ lemma postcomp_functor (H : DeltaFunctor A B) (Q : B ⥤ C) [Q.Additive] (n : �
     (postcomp H Q).functor n = H.functor n ⋙ Q := rfl
 
 @[simp]
-lemma postcomp_δ (H : DeltaFunctor A B) (Q : B ⥤ C) [Q.Additive] {S : ShortComplex A}
+lemma postcomp_δ (H : DeltaFunctor A B) (Q : B ⥤ C) [Q.Additive] {S : CategoryTheory.ShortComplex A}
     (hS : S.ShortExact) (n : ℕ) : (postcomp H Q).δ hS n = Q.map (H.δ hS n) := rfl
 
 variable {F : DeltaFunctor A B} (G : DeltaFamily A B)
@@ -85,7 +87,7 @@ section Lift
 
 variable {X : A} {n : ℕ} (e : F.Effacement X n) (η : F.functor n ⟶ G.functor n)
 
-variable [Balanced B]
+variable [CategoryTheory.Balanced B]
 
 /-- The lift of `η : Fⁿ ⟶ Gⁿ` to degree `n + 1` at `X`, computed with the effacement `e`: the
 descent of `η_{I/X} ≫ δ_G` along the cokernel `δ_F : Fⁿ(I/X) ⟶ Fⁿ⁺¹(X)`. -/
@@ -102,7 +104,7 @@ lemma δ_comp_lift :
 
 /-- Naturality of the lift against a morphism `φ` from a short exact sequence `S` to the
 sequence of an effacement. -/
-private lemma δ_comp_map_comp_lift {Y : A} (e' : F.Effacement Y n) {S : ShortComplex A}
+private lemma δ_comp_map_comp_lift {Y : A} (e' : F.Effacement Y n) {S : CategoryTheory.ShortComplex A}
     (hS : S.ShortExact) (φ : S ⟶ e'.sc) :
     F.δ hS n ≫ (F.functor (n + 1)).map φ.τ₁ ≫ G.lift e' η =
       η.app S.X₃ ≫ G.δ hS n ≫ (G.functor (n + 1)).map φ.τ₁ := by
@@ -115,7 +117,7 @@ lemma lift_comm {Y : A} (e' : F.Effacement Y n) (f : X ⟶ Y) (t : e.I ⟶ e'.I)
     (w : e.ι ≫ t = f ≫ e'.ι) :
     G.lift e η ≫ (G.functor (n + 1)).map f = (F.functor (n + 1)).map f ≫ G.lift e' η := by
   have := e.epi_δ
-  rw [← cancel_epi (F.δ e.sc_shortExact n), δ_comp_lift_assoc]
+  rw [← CategoryTheory.cancel_epi (F.δ e.sc_shortExact n), δ_comp_lift_assoc]
   exact (G.δ_comp_map_comp_lift η e' e.sc_shortExact (e.scHom e' f t w)).symm
 
 /-- The lift does not depend on the effacement. -/
@@ -124,7 +126,7 @@ lemma lift_eq (e₁ e₂ : F.Effacement X n) : G.lift e₁ η = G.lift e₂ η :
     (e₁.ofBiprod_ι_comp_fst e₂ _)
   have h₂ := G.lift_comm (e₁.ofBiprod e₂ (𝟙 X)) η e₂ (𝟙 X) biprod.snd
     (e₁.ofBiprod_ι_comp_snd e₂ _)
-  simp only [Functor.map_id, comp_id, id_comp] at h₁ h₂
+  simp only [CategoryTheory.Functor.map_id, comp_id, id_comp] at h₁ h₂
   rw [← h₁, ← h₂]
 
 /-- The lifts along any effacements of `X` and `Y` commute with every `f : X ⟶ Y`. -/
@@ -134,14 +136,14 @@ lemma lift_naturality {Y : A} (e' : F.Effacement Y n) (f : X ⟶ Y) :
   exact G.lift_comm (e.ofBiprod e' f) η e' f biprod.snd (e.ofBiprod_ι_comp_snd e' f)
 
 /-- The lift is compatible with the connecting morphism of an arbitrary short exact sequence. -/
-lemma lift_δ {S : ShortComplex A} (hS : S.ShortExact) (e : F.Effacement S.X₁ n) :
+lemma lift_δ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (e : F.Effacement S.X₁ n) :
     F.δ hS n ≫ G.lift e η = η.app S.X₃ ≫ G.δ hS n := by
   rw [G.lift_eq η e (e.ofPushout hS)]
   simpa using G.δ_comp_map_comp_lift η (e.ofPushout hS) hS (e.pushoutHom hS)
 
 end Lift
 
-variable [F.Effaceable] [Balanced B]
+variable [F.Effaceable] [CategoryTheory.Balanced B]
 
 /-- The extension of `η : Fⁿ ⟶ Gⁿ` to degree `n + 1`, as a natural transformation. -/
 noncomputable def liftNatTrans {n : ℕ} (η : F.functor n ⟶ G.functor n) :
@@ -150,7 +152,7 @@ noncomputable def liftNatTrans {n : ℕ} (η : F.functor n ⟶ G.functor n) :
   naturality _ _ f := (G.lift_naturality _ η _ f).symm
 
 /-- The extension commutes with the connecting morphisms. -/
-lemma δ_comp_liftNatTrans {n : ℕ} (η : F.functor n ⟶ G.functor n) {S : ShortComplex A}
+lemma δ_comp_liftNatTrans {n : ℕ} (η : F.functor n ⟶ G.functor n) {S : CategoryTheory.ShortComplex A}
     (hS : S.ShortExact) :
     F.δ hS n ≫ (G.liftNatTrans η).app S.X₁ = η.app S.X₃ ≫ G.δ hS n :=
   G.lift_δ η hS _
@@ -166,7 +168,7 @@ lemma liftFamily_zero (t : F.functor 0 ⟶ G.functor 0) : G.liftFamily F t 0 = t
 
 /-- **The extension commutes with the connecting morphism of every short exact sequence.** -/
 @[reassoc]
-lemma δ_comp_liftFamily (t : F.functor 0 ⟶ G.functor 0) {S : ShortComplex A}
+lemma δ_comp_liftFamily (t : F.functor 0 ⟶ G.functor 0) {S : CategoryTheory.ShortComplex A}
     (hS : S.ShortExact) (n : ℕ) :
     F.δ hS n ≫ (G.liftFamily F t (n + 1)).app S.X₁ = (G.liftFamily F t n).app S.X₃ ≫ G.δ hS n :=
   G.δ_comp_liftNatTrans _ hS
@@ -174,7 +176,7 @@ lemma δ_comp_liftFamily (t : F.functor 0 ⟶ G.functor 0) {S : ShortComplex A}
 /-- **A family of natural transformations commuting with the connecting morphisms is determined
 by its degree-zero component**: it is the extension of that component. -/
 lemma liftFamily_ext (η : ∀ n, F.functor n ⟶ G.functor n)
-    (hη : ∀ {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ),
+    (hη : ∀ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (n : ℕ),
       F.δ hS n ≫ (η (n + 1)).app S.X₁ = (η n).app S.X₃ ≫ G.δ hS n) (n : ℕ) :
     η n = G.liftFamily F (η 0) n := by
   induction n with
@@ -182,9 +184,10 @@ lemma liftFamily_ext (η : ∀ n, F.functor n ⟶ G.functor n)
   | succ n ih =>
     ext X
     have := (Effaceable.effacement F X n).epi_δ
-    rw [← cancel_epi (F.δ (Effaceable.effacement F X n).sc_shortExact n), hη, ih,
+    rw [← CategoryTheory.cancel_epi (F.δ (Effaceable.effacement F X n).sc_shortExact n), hη, ih,
       ← δ_comp_liftFamily]
 
 end DeltaFamily
 
 end CategoryTheory.DeltaFunctor
+end Stacks

@@ -70,8 +70,8 @@ modules free of rank one is a scalar multiple of an isomorphism.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -99,7 +99,7 @@ theorem exists_eq_smul_linearEquiv (bA : Module.Basis (Fin 1) R A) (bB : Module.
   simp
 
 /-- **In a module free of rank one over a reduced ring, `g^{k+1} z = 0` forces `g z = 0`.** -/
-theorem smul_eq_zero_of_pow_smul_eq_zero [IsReduced R] (bA : Module.Basis (Fin 1) R A) (g : R)
+theorem smul_eq_zero_of_pow_smul_eq_zero [_root_.IsReduced R] (bA : Module.Basis (Fin 1) R A) (g : R)
     (z : A) (k : ℕ) (h : g ^ (k + 1) • z = 0) : g • z = 0 := by
   have hz : z = bA.repr z 0 • bA 0 := by
     conv_lhs => rw [← bA.sum_repr z]
@@ -170,8 +170,8 @@ theorem eq_zero_of_grpGerm_eq_zero (F : SheafOfModules.{u} 𝒪) (U : X.Opens) (
 one on a reduced scheme and let `β : 𝒜 ⟶ ℬ`, `ε : 𝒜 ⟶ 𝒞` be such that at every point `x`
 there is `g ∈ 𝒪_{X,x}` with `β_x = g^{k+1}·Φ` and `ε_x = g·Ψ` for linear isomorphisms `Φ`, `Ψ`.
 Then every section killed by `β` is killed by `ε`. -/
-theorem app_eq_zero_of_app_eq_zero [IsReduced X] {A B C : SheafOfModules.{u} 𝒪}
-    (hA : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) A 1) (β : A ⟶ B)
+theorem app_eq_zero_of_app_eq_zero [AlgebraicGeometry.IsReduced X] {A B C : SheafOfModules.{u} 𝒪}
+    (hA : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) A 1) (β : A ⟶ B)
     (ε : A ⟶ C) (k : ℕ)
     (h : ∀ x : X, ∃ (g : ringStalk X.toRingedSpace x)
       (Φ : grpStalk X.toRingedSpace A.val x ≃ₗ[ringStalk X.toRingedSpace x]
@@ -184,8 +184,8 @@ theorem app_eq_zero_of_app_eq_zero [IsReduced X] {A B C : SheafOfModules.{u} �
     (ε.val.app (op U)).hom s = 0 := by
   refine eq_zero_of_grpGerm_eq_zero C U _ fun x hx => ?_
   obtain ⟨g, Φ, Ψ, hβ, hε⟩ := h x
-  have : IsReduced (ringStalk X.toRingedSpace x) :=
-    inferInstanceAs (IsReduced (X.presheaf.stalk x))
+  have : _root_.IsReduced (ringStalk X.toRingedSpace x) :=
+    inferInstanceAs (_root_.IsReduced (X.presheaf.stalk x))
   obtain ⟨bA⟩ := AlgebraicGeometry.nonempty_stalkBasis_of_isFiniteLocallyFreeOfRank A 1 hA x
   set z := grpGerm X.toRingedSpace A.val x U hx s
   have h1 : g ^ (k + 1) • z = 0 := by
@@ -288,7 +288,7 @@ theorem stalkMapL_id (F : SheafOfModules.{u} 𝒪) (x : X) :
 /-- **The `n`-th tensor power of a morphism**, `b^{⊗ n} : ℒ^{⊗ n} ⟶ ℳ^{⊗ n}`, for the tensor
 powers `AlgebraicGeometry.tensorSheafNPow`. -/
 def tensorSheafNPowMap {L M : SheafOfModules.{u} 𝒪} (b : L ⟶ M) :
-    (n : ℕ) → (tensorSheafNPow X.toRingedSpace L n ⟶ tensorSheafNPow X.toRingedSpace M n)
+    (n : ℕ) → (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n ⟶ AlgebraicGeometry.tensorSheafNPow X.toRingedSpace M n)
   | 0 => 𝟙 (SheafOfModules.unit 𝒪)
   | n + 1 =>
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -296,7 +296,7 @@ def tensorSheafNPowMap {L M : SheafOfModules.{u} 𝒪} (b : L ⟶ M) :
         (tensorSheafNPowMap b n)).app L ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
-        (tensorSheafNPow X.toRingedSpace M n)).map b
+        (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace M n)).map b
 
 /-- If the stalk map of `b` is `g·e` for a linear isomorphism `e`, the stalk map of `b^{⊗ n}` is
 `g^n·E` for a linear isomorphism `E`. -/
@@ -305,8 +305,8 @@ theorem exists_stalkMapL_tensorSheafNPowMap_eq_smul {L M : SheafOfModules.{u} �
     (e : grpStalk X.toRingedSpace L.val x ≃ₗ[ringStalk X.toRingedSpace x]
       grpStalk X.toRingedSpace M.val x)
     (hb : stalkMapL X.toRingedSpace L.val M.val b.val x = g • e.toLinearMap) (n : ℕ) :
-    ∃ E : grpStalk X.toRingedSpace (tensorSheafNPow X.toRingedSpace L n).val x ≃ₗ[ringStalk
-        X.toRingedSpace x] grpStalk X.toRingedSpace (tensorSheafNPow X.toRingedSpace M n).val x,
+    ∃ E : grpStalk X.toRingedSpace (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n).val x ≃ₗ[ringStalk
+        X.toRingedSpace x] grpStalk X.toRingedSpace (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace M n).val x,
       stalkMapL X.toRingedSpace _ _ (tensorSheafNPowMap b n).val x = g ^ n • E.toLinearMap := by
   induction n with
   | zero =>
@@ -322,8 +322,8 @@ theorem exists_stalkMapL_tensorSheafNPowMap_eq_smul {L M : SheafOfModules.{u} �
 /-- The stalk map of a morphism between modules free of rank one at a point is a scalar multiple
 of a linear isomorphism. -/
 theorem exists_stalkMapL_eq_smul {L M : SheafOfModules.{u} 𝒪}
-    (hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) L 1)
-    (hM : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) M 1) (b : L ⟶ M) (x : X) :
+    (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) L 1)
+    (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) M 1) (b : L ⟶ M) (x : X) :
     ∃ (g : ringStalk X.toRingedSpace x)
       (e : grpStalk X.toRingedSpace L.val x ≃ₗ[ringStalk X.toRingedSpace x]
         grpStalk X.toRingedSpace M.val x),
@@ -335,13 +335,13 @@ theorem exists_stalkMapL_eq_smul {L M : SheafOfModules.{u} 𝒪}
 
 /-- `ℒ^{⊗ (n+1)} ≅ ℒ ⊗ ℒ^{⊗ n}`, by the unit and associativity constraints. -/
 def tensorSheafNPowSuccIso (L : SheafOfModules.{u} 𝒪) :
-    (n : ℕ) → (tensorSheafNPow X.toRingedSpace L (n + 1) ≅
+    (n : ℕ) → (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L (n + 1) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj
-        L).obj (tensorSheafNPow X.toRingedSpace L n))
-  | 0 => tensorSheafUnitLeft X.toRingedSpace L ≪≫ (tensorSheafUnitRight X.toRingedSpace L).symm
-  | n + 1 => tensorSheafMapIso X.toRingedSpace (tensorSheafNPowSuccIso L n) (Iso.refl L) ≪≫
-    tensorSheafAssoc X.toRingedSpace L (tensorSheafNPow X.toRingedSpace L n) L
+        L).obj (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n))
+  | 0 => AlgebraicGeometry.tensorSheafUnitLeft X.toRingedSpace L ≪≫ (AlgebraicGeometry.tensorSheafUnitRight X.toRingedSpace L).symm
+  | n + 1 => AlgebraicGeometry.tensorSheafMapIso X.toRingedSpace (tensorSheafNPowSuccIso L n) (Iso.refl L) ≪≫
+    AlgebraicGeometry.tensorSheafAssoc X.toRingedSpace L (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n) L
 
 /-- The component of `sheafTensor.map b` at `P` is the tensor of `b` with `𝟙 P`. -/
 private theorem sheafTensor_map_app_eq_uncurry_map {L M : SheafOfModules.{u} 𝒪} (b : L ⟶ M)
@@ -361,39 +361,39 @@ private theorem sheafTensor_map_app_eq_uncurry_map {L M : SheafOfModules.{u} �
 morphism `b : ℒ ⟶ ℳ` of modules finite locally free of rank one. At a point `b` is `g·e`, so
 `b^{⊗ (n+1)}` is `g^{n+1}` times an isomorphism and `b ⊗ 𝟙` is `g` times one, and `g^{n+1} z = 0`
 forces `g z = 0` in a free module of rank one over a reduced ring. -/
-theorem app_tensorSheafMap_eq_zero [IsReduced X] {L M : SheafOfModules.{u} 𝒪} {n : ℕ}
-    (hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) L 1)
-    (hM : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) M 1)
-    (hLn : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪)
-      (tensorSheafNPow X.toRingedSpace L (n + 1)) 1)
-    (b : L ⟶ M) (U : X.Opens) (s : (tensorSheafNPow X.toRingedSpace L (n + 1)).val.obj (op U))
+theorem app_tensorSheafMap_eq_zero [AlgebraicGeometry.IsReduced X] {L M : SheafOfModules.{u} 𝒪} {n : ℕ}
+    (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) L 1)
+    (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪) M 1)
+    (hLn : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := 𝒪)
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L (n + 1)) 1)
+    (b : L ⟶ M) (U : X.Opens) (s : (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L (n + 1)).val.obj (op U))
     (hs : ((tensorSheafNPowMap b (n + 1)).val.app (op U)).hom s = 0) :
     (((tensorSheafNPowSuccIso L n).hom ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).map b).app
-        (tensorSheafNPow X.toRingedSpace L n)).val.app
+        (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n)).val.app
         (op U)).hom s = 0 := by
   refine app_eq_zero_of_app_eq_zero hLn _ _ n (fun x => ?_) U s hs
   let := stalkModule X.toRingedSpace
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj L).obj
-      (tensorSheafNPow X.toRingedSpace L n)).val x
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n)).val x
   let := stalkModule X.toRingedSpace
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj M).obj
-      (tensorSheafNPow X.toRingedSpace L n)).val x
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n)).val x
   let := stalkModule X.toRingedSpace
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).obj
-      (L, tensorSheafNPow X.toRingedSpace L n)).val x
+      (L, AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n)).val x
   let := stalkModule X.toRingedSpace
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩)).obj
-      (M, tensorSheafNPow X.toRingedSpace L n)).val x
+      (M, AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n)).val x
   obtain ⟨g, e, he⟩ := exists_stalkMapL_eq_smul hL hM b x
   obtain ⟨E, hE⟩ := exists_stalkMapL_tensorSheafNPowMap_eq_smul b x g e he (n + 1)
   obtain ⟨E', hE'⟩ := exists_stalkMapL_tensorSheafMap_eq_smul b
-    (𝟙 (tensorSheafNPow X.toRingedSpace L n)) x g 1 e (LinearEquiv.refl _ _) he
+    (𝟙 (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n)) x g 1 e (LinearEquiv.refl _ _) he
     (by rw [one_smul]; exact stalkMapL_id _ x)
   refine ⟨g, E, (Stacks.SheafOfModules.stalkLinearEquiv X.toRingedSpace
     (tensorSheafNPowSuccIso L n) x).trans E', hE, ?_⟩
@@ -412,29 +412,29 @@ variable {X Y : Scheme.{u}}
 /-- A tensor power of a module finite locally free of rank one is finite locally free of rank
 one. -/
 theorem isFiniteLocallyFreeOfRank_tensorSheafNPow (L : X.Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] (n : ℕ) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (tensorSheafNPow X.toRingedSpace L n : X.Modules) 1 := by
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] (n : ℕ) :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n : X.Modules) 1 := by
   induction n with
   | zero => exact AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_unit X
   | succ n ih =>
     have := @AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X
-      (tensorSheafNPow X.toRingedSpace L n : X.Modules) L 1 1 ih ‹_›
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n : X.Modules) L 1 1 ih ‹_›
     rwa [mul_one] at this
 
 /-- Pullback commutes with tensor powers: `c^*(𝒩^{⊗ n}) ≅ (c^*𝒩)^{⊗ n}`. -/
 def pullbackTensorSheafNPowIso (c : X ⟶ Y) (N : Y.Modules) :
-    (n : ℕ) → ((Scheme.Modules.pullback c).obj (tensorSheafNPow Y.toRingedSpace N n : Y.Modules) ≅
-      (tensorSheafNPow X.toRingedSpace ((Scheme.Modules.pullback c).obj N) n : X.Modules))
-  | 0 => Scheme.Modules.pullbackUnitIso c
+    (n : ℕ) → ((Scheme.Modules.pullback c).obj (AlgebraicGeometry.tensorSheafNPow Y.toRingedSpace N n : Y.Modules) ≅
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace ((Scheme.Modules.pullback c).obj N) n : X.Modules))
+  | 0 => AlgebraicGeometry.Scheme.Modules.pullbackUnitIso c
   | n + 1 => Stacks.AlgebraicGeometry.ModuleLimits.pullbackTensorIso c
-      (tensorSheafNPow Y.toRingedSpace N n : Y.Modules) N ≪≫
-    tensorSheafMapIso X.toRingedSpace (pullbackTensorSheafNPowIso c N n) (Iso.refl _)
+      (AlgebraicGeometry.tensorSheafNPow Y.toRingedSpace N n : Y.Modules) N ≪≫
+    AlgebraicGeometry.tensorSheafMapIso X.toRingedSpace (pullbackTensorSheafNPowIso c N n) (Iso.refl _)
 
 /-- A module finite locally free of rank one is invertible ([Stacks, Tag 0B8M]), in the spelling
 the projection formula of [Stacks, Tag 01E8] takes. -/
 theorem isInvertible_of_isFiniteLocallyFreeOfRank_one (Z : Scheme.{u}) (M : Z.Modules)
-    [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1] :
+    [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1] :
     Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property M :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr
     (Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one Z M h)
@@ -474,7 +474,7 @@ split mono. -/
 theorem injective_app_top_tensorSheafMap (c : X ⟶ Y) {L M : X.Modules} (b : L ⟶ M)
     (r : (Scheme.Modules.pushforward c).obj M ⟶ (Scheme.Modules.pushforward c).obj L)
     (hr : (Scheme.Modules.pushforward c).map b ≫ r = 𝟙 _) (N : Y.Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1] (P : X.Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1] (P : X.Modules)
     (e : P ≅ (Scheme.Modules.pullback c).obj N) :
     Function.Injective ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).map b).app P).val.app (op ⊤)).hom := by
@@ -510,15 +510,15 @@ theorem injective_app_top_tensorSheafMap (c : X ⟶ Y) {L M : X.Modules} (b : L 
 A global section killed by `b^{⊗ (n+1)}` is killed by `b ⊗ 𝟙_{(c^*𝒩)^{⊗ n}}`
 (`app_tensorSheafMap_eq_zero`, which is where reducedness enters), and `b ⊗ 𝟙` is injective on
 global sections by the projection formula (`injective_app_top_tensorSheafMap`). -/
-theorem injective_app_top_tensorSheafNPowMap [IsReduced X] (c : X ⟶ Y) (N : Y.Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1] (M : X.Modules)
-    [hM : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1]
+theorem injective_app_top_tensorSheafNPowMap [AlgebraicGeometry.IsReduced X] (c : X ⟶ Y) (N : Y.Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1] (M : X.Modules)
+    [hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1]
     (b : (Scheme.Modules.pullback c).obj N ⟶ M)
     (r : (Scheme.Modules.pushforward c).obj M ⟶
       (Scheme.Modules.pushforward c).obj ((Scheme.Modules.pullback c).obj N))
     (hr : (Scheme.Modules.pushforward c).map b ≫ r = 𝟙 _) (n : ℕ) :
     Function.Injective ((tensorSheafNPowMap b (n + 1)).val.app (op ⊤)).hom := by
-  have hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback c).obj N) 1 :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback c N 1
   have hLn := isFiniteLocallyFreeOfRank_tensorSheafNPow ((Scheme.Modules.pullback c).obj N) (n + 1)
@@ -527,8 +527,8 @@ theorem injective_app_top_tensorSheafNPowMap [IsReduced X] (c : X ⟶ Y) (N : Y.
     (structureSheafRing X.toRingedSpace)) n
   have hσ := injective_app_of_iso (Z := X) σ (op ⊤)
   have hε := @injective_app_top_tensorSheafMap X Y c _ _ b r hr
-    (tensorSheafNPow Y.toRingedSpace N n) hNn
-    (tensorSheafNPow X.toRingedSpace ((Scheme.Modules.pullback c).obj N) n)
+    (AlgebraicGeometry.tensorSheafNPow Y.toRingedSpace N n) hNn
+    (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace ((Scheme.Modules.pullback c).obj N) n)
     (pullbackTensorSheafNPowIso c N n).symm
   rw [injective_iff_map_eq_zero]
   intro s hs
@@ -562,8 +562,8 @@ theorem epi_of_surjective_sectionsMap {C : Type*} [Category C] {J : Grothendieck
 finite locally free of rank one: at a point `b` is `g·e` and `b^{⊗ (n+1)}` is `g^{n+1}` times an
 isomorphism, so surjectivity makes `g` a unit. -/
 theorem isIso_of_epi_tensorSheafNPowMap {L M : X.Modules}
-    (hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1)
-    (hM : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1) (b : L ⟶ M) (n : ℕ)
+    (hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1)
+    (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1) (b : L ⟶ M) (n : ℕ)
     (h' : @Epi (SheafOfModules.{u} X.ringCatSheaf) _ _ _ (tensorSheafNPowMap b (n + 1))) :
     IsIso b := by
   have hLn := isFiniteLocallyFreeOfRank_tensorSheafNPow L (n + 1)
@@ -596,22 +596,22 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (c : X ⟶ Y) (g : Y ⟶ Spec
 def cohomologyOverFieldIsoOfDerivedPushforwardIso (F : X.Modules) (G : Y.Modules)
     (θ : (derivedPushforward c).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F) ≅
       (DerivedCategory.singleFunctor Y.Modules 0).obj G) (n : ℕ) :
-    cohomologyOverField k (c ≫ g) F n ≅ cohomologyOverField k g G n :=
+    AlgebraicGeometry.cohomologyOverField k (c ≫ g) F n ≅ AlgebraicGeometry.cohomologyOverField k g G n :=
   cohomologyOverFieldIsoDerivedCohomologyOverField k (c ≫ g) F n ≪≫
     (DerivedCategory.homologyFunctor (ModuleCat.{u} k) (n : ℤ)).mapIso
-      ((derivedGlobalSectionsOverIsoDerivedPushforwardOfField k (c ≫ g)).app _ ≪≫
-        (derivedGlobalSectionsOver (𝟙 (Spec (.of k)))).mapIso
+      ((AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforwardOfField k (c ≫ g)).app _ ≪≫
+        (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (.of k)))).mapIso
           ((derivedPushforwardCompIso c g).symm.app _ ≪≫ (derivedPushforward g).mapIso θ) ≪≫
-        ((derivedGlobalSectionsOverIsoDerivedPushforwardOfField k g).app _).symm) ≪≫
+        ((AlgebraicGeometry.derivedGlobalSectionsOverIsoDerivedPushforwardOfField k g).app _).symm) ≪≫
     (cohomologyOverFieldIsoDerivedCohomologyOverField k g G n).symm
 
 /-- **The Euler characteristic is preserved** when `Rc_*(ℱ[0]) = 𝒢[0]`. -/
 theorem eulerCharacteristic_eq_of_derivedPushforwardIso [IsProper (c ≫ g)] [IsProper g]
-    (F : X.Modules) [F.IsCoherent] (G : Y.Modules) [G.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)]
     (θ : (derivedPushforward c).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F) ≅
       (DerivedCategory.singleFunctor Y.Modules 0).obj G) :
-    eulerCharacteristic k (c ≫ g) F = eulerCharacteristic k g G := by
-  rw [eulerCharacteristic_eq_finsum, eulerCharacteristic_eq_finsum]
+    AlgebraicGeometry.eulerCharacteristic k (c ≫ g) F = AlgebraicGeometry.eulerCharacteristic k g G := by
+  rw [AlgebraicGeometry.eulerCharacteristic_eq_finsum, AlgebraicGeometry.eulerCharacteristic_eq_finsum]
   congr 1
   funext n
   rw [(cohomologyOverFieldIsoOfDerivedPushforwardIso c g F G θ n).toLinearEquiv.finrank_eq]
@@ -630,34 +630,34 @@ one over `k`. This is the multiplicativity `deg(ℒ^{⊗ n}) = n deg(ℒ)` of th
 ([Stacks, Tag 0AYX]). -/
 @[sga "6 XIII 3.7" "m = 0"]
 theorem eulerCharacteristic_tensorSheafNPow (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] (n : ℕ) :
-    @eulerCharacteristic k _ X f _ (tensorSheafNPow X.toRingedSpace L n : X.Modules)
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] (n : ℕ) :
+    @AlgebraicGeometry.eulerCharacteristic k _ X f _ (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n : X.Modules)
         (@isCoherent_of_isFiniteLocallyFreeOfRank k _ X f _ _ 1
           (isFiniteLocallyFreeOfRank_tensorSheafNPow L n)) =
-      n * (@eulerCharacteristic k _ X f _ L (isCoherent_of_isFiniteLocallyFreeOfRank k f L 1) -
-        @eulerCharacteristic k _ X f _ _ (isCoherent_unit k f)) +
-        @eulerCharacteristic k _ X f _ _ (isCoherent_unit k f) := by
-  have key : ∀ n : ℕ, @curveDegree k _ X f _ hdim (tensorSheafNPow X.toRingedSpace L n : X.Modules)
-      1 (isFiniteLocallyFreeOfRank_tensorSheafNPow L n) = n * curveDegree k f hdim L 1 := by
+      n * (@AlgebraicGeometry.eulerCharacteristic k _ X f _ L (isCoherent_of_isFiniteLocallyFreeOfRank k f L 1) -
+        @AlgebraicGeometry.eulerCharacteristic k _ X f _ _ (isCoherent_unit k f)) +
+        @AlgebraicGeometry.eulerCharacteristic k _ X f _ _ (isCoherent_unit k f) := by
+  have key : ∀ n : ℕ, @AlgebraicGeometry.curveDegree k _ X f _ hdim (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n : X.Modules)
+      1 (isFiniteLocallyFreeOfRank_tensorSheafNPow L n) = n * AlgebraicGeometry.curveDegree k f hdim L 1 := by
     intro n
     induction n with
     | zero =>
-      simp only [curveDegree, Nat.cast_one, one_mul, Nat.cast_zero, zero_mul]
+      simp only [AlgebraicGeometry.curveDegree, Nat.cast_one, one_mul, Nat.cast_zero, zero_mul]
       exact sub_self _
     | succ n ih =>
-      have h := @curveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one k _ X f _ hdim
-        (tensorSheafNPow X.toRingedSpace L n : X.Modules) L 1 1
+      have h := @AlgebraicGeometry.curveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one k _ X f _ hdim
+        (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n : X.Modules) L 1 1
         (isFiniteLocallyFreeOfRank_tensorSheafNPow L n) ‹_›
       simp only [one_mul, Nat.cast_one] at h
       push_cast
       rw [add_mul, one_mul, ← ih, ← h]
       rfl
-  have k1 : @eulerCharacteristic k _ X f _ (tensorSheafNPow X.toRingedSpace L n : X.Modules)
+  have k1 : @AlgebraicGeometry.eulerCharacteristic k _ X f _ (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L n : X.Modules)
         (@isCoherent_of_isFiniteLocallyFreeOfRank k _ X f _ _ 1
           (isFiniteLocallyFreeOfRank_tensorSheafNPow L n)) -
-        ((1 : ℕ) : ℤ) * @eulerCharacteristic k _ X f _ _ (isCoherent_unit k f) =
-      n * (@eulerCharacteristic k _ X f _ L (isCoherent_of_isFiniteLocallyFreeOfRank k f L 1) -
-        ((1 : ℕ) : ℤ) * @eulerCharacteristic k _ X f _ _ (isCoherent_unit k f)) := key n
+        ((1 : ℕ) : ℤ) * @AlgebraicGeometry.eulerCharacteristic k _ X f _ _ (isCoherent_unit k f) =
+      n * (@AlgebraicGeometry.eulerCharacteristic k _ X f _ L (isCoherent_of_isFiniteLocallyFreeOfRank k f L 1) -
+        ((1 : ℕ) : ℤ) * @AlgebraicGeometry.eulerCharacteristic k _ X f _ _ (isCoherent_unit k f)) := key n
   push_cast at k1
   linarith
 
@@ -675,44 +675,44 @@ is dual to `H^1(X, 𝒪_X)` and `H^1(X, ω_X)` is dual to `End(ω_X)`, which is 
 because tensoring with `ω_X` is a `k`-linear autoequivalence ([Stacks, Tag 01CS]). -/
 theorem eulerCharacteristic_dualizingSheafOverField [IsProper f]
     (hdim : topologicalKrullDim X ≤ 1)
-    [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField f) 1] :
-    @eulerCharacteristic k _ X f _ (dualizingSheafOverField f)
+    [h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField f) 1] :
+    @AlgebraicGeometry.eulerCharacteristic k _ X f _ (dualizingSheafOverField f)
         (isCoherent_of_isFiniteLocallyFreeOfRank k f _ 1) =
-      -@eulerCharacteristic k _ X f _ _ (isCoherent_unit k f) := by
-  let := modulesLinearOverField k f
+      -@AlgebraicGeometry.eulerCharacteristic k _ X f _ _ (isCoherent_unit k f) := by
+  let := AlgebraicGeometry.modulesLinearOverField k f
   have hc := isCoherent_unit k f
   have hωc := isCoherent_of_isFiniteLocallyFreeOfRank k f (dualizingSheafOverField f) 1
   have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (dualizingSheafOverField f) :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
       (isInvertible_of_isFiniteLocallyFreeOfRank_one X _)
-  have := forall_finiteDimensional_cohomologyOverField_of_isProper k f _ hωc 1
-  have := forall_finiteDimensional_cohomologyOverField_of_isProper k f _ hc 0
-  let e : (Scheme.Modules.tensorLeft (dualizingSheafOverField f)).obj (structureSheafModule X) ≅
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper k f _ hωc 1
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper k f _ hc 0
+  let e : (AlgebraicGeometry.Scheme.Modules.tensorLeft (dualizingSheafOverField f)).obj (AlgebraicGeometry.structureSheafModule X) ≅
       dualizingSheafOverField f :=
     (Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight X.presheaf X.ringCatSheaf.property
       _).app _ ≪≫ Stacks.SheafOfModules.TensorPower.tensorPowerOneIso X.presheaf
         X.ringCatSheaf.property _
   let E : (dualizingSheafOverField f ⟶ dualizingSheafOverField f) ≃ₗ[k]
-      (structureSheafModule X ⟶ structureSheafModule X) :=
-    ((tensorLeftHomLinearEquiv k f (dualizingSheafOverField f) (structureSheafModule X)
-      (structureSheafModule X)).trans (Linear.homCongr k e e)).symm
-  have h1 : Module.finrank k (cohomologyOverField k f (dualizingSheafOverField f) 1) =
-      Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) := by
+      (AlgebraicGeometry.structureSheafModule X ⟶ AlgebraicGeometry.structureSheafModule X) :=
+    ((AlgebraicGeometry.tensorLeftHomLinearEquiv k f (dualizingSheafOverField f) (AlgebraicGeometry.structureSheafModule X)
+      (AlgebraicGeometry.structureSheafModule X)).trans (Linear.homCongr k e e)).symm
+  have h1 : Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (dualizingSheafOverField f) 1) =
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) := by
     rw [← Subspace.dual_finrank_eq,
       ← (homDualizingSheafLinearEquiv f hdim (dualizingSheafOverField f)
         (isQuasicoherent_of_isCoherent _)).finrank_eq,
       E.finrank_eq,
-      (unitHomLinearEquivCohomologyZero k f (structureSheafModule X)).finrank_eq]
-  have h0 : Module.finrank k (cohomologyOverField k f (dualizingSheafOverField f) 0) =
-      Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) := by
+      (AlgebraicGeometry.unitHomLinearEquivCohomologyZero k f (AlgebraicGeometry.structureSheafModule X)).finrank_eq]
+  have h0 : Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (dualizingSheafOverField f) 0) =
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) := by
     rw [finrank_cohomologyOverField_zero_dualizingSheafOverField f hdim,
-      finrank_cohomologyOverField_one_unit_eq_genus]
-  have eω := finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f
-    (dualizingSheafOverField f) (isZero_cohomologyOverField_two_le k f hdim _)
-  have eO := finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f
-    (SheafOfModules.unit X.ringCatSheaf) (isZero_cohomologyOverField_two_le k f hdim _)
-  unfold eulerCharacteristic
+      AlgebraicGeometry.finrank_cohomologyOverField_one_unit_eq_genus]
+  have eω := AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f
+    (dualizingSheafOverField f) (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim _)
+  have eO := AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f
+    (SheafOfModules.unit X.ringCatSheaf) (AlgebraicGeometry.isZero_cohomologyOverField_two_le k f hdim _)
+  unfold AlgebraicGeometry.eulerCharacteristic
   rw [h0, h1] at eω
   linarith
 
@@ -731,7 +731,7 @@ theorem isZero_rightDerived_unit [IsProper (c ≫ g)] [IsProper g] (hdimX : topo
       (SheafOfModules.unit X.ringCatSheaf))) (i : ℕ) (hi : 0 < i) :
     IsZero (((Scheme.Modules.pushforward c).rightDerived i).obj
       (SheafOfModules.unit X.ringCatSheaf)) := by
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType (c ≫ g)
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (c ≫ g)
   have : IsProper c := IsProper.of_comp c g
   rcases Nat.lt_or_ge i 2 with h | h
   · obtain rfl : i = 1 := by omega
@@ -745,7 +745,7 @@ private theorem isZero_rightDerived_pullback_dualizingSheafOverField [IsProper (
     [IsProper g] (hdimX : topologicalKrullDim X ≤ 1)
     (hR1 : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
     (i : ℕ) (hi : 0 < i) : IsZero (((Scheme.Modules.pushforward c).rightDerived i).obj
       ((Scheme.Modules.pullback c).obj (dualizingSheafOverField g))) :=
   have := isInvertible_of_isFiniteLocallyFreeOfRank_one Y (dualizingSheafOverField g)
@@ -755,30 +755,30 @@ private theorem isZero_rightDerived_pullback_dualizingSheafOverField [IsProper (
 /-- A morphism of coherent modules on a proper `k`-scheme which is injective on global sections,
 with `dim H^0` of the target at most that of the source, is surjective on global sections. -/
 private theorem surjective_app_top_of_injective_of_finrank_le (f : X ⟶ Spec (.of k)) [IsProper f]
-    {A B : X.Modules} (hA : A.IsCoherent) (hB : B.IsCoherent) (φ : A ⟶ B)
+    {A B : X.Modules} (hA : (Root.SheafOfModules.IsCoherent A)) (hB : (Root.SheafOfModules.IsCoherent B)) (φ : A ⟶ B)
     (hinj : Function.Injective (φ.val.app (op ⊤)).hom)
-    (hdim : Module.finrank k (cohomologyOverField k f B 0) ≤
-      Module.finrank k (cohomologyOverField k f A 0)) :
+    (hdim : Module.finrank k (AlgebraicGeometry.cohomologyOverField k f B 0) ≤
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k f A 0)) :
     Function.Surjective (φ.app ⊤) := by
-  have hH0inj : Function.Injective (cohomologyOverFieldMap k f φ 0) := by
+  have hH0inj : Function.Injective (AlgebraicGeometry.cohomologyOverFieldMap k f φ 0) := by
     rw [injective_iff_map_eq_zero]
     intro a ha
-    have h1 := cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k f φ a
+    have h1 := AlgebraicGeometry.cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k f φ a
     rw [ha, map_zero] at h1
-    have h2 : (cohomologyOverFieldZeroLinearIso k f A).hom a = 0 :=
+    have h2 : (AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f A).hom a = 0 :=
       hinj (h1.symm.trans (map_zero _).symm)
-    exact (cohomologyOverFieldZeroLinearIso k f A).toLinearEquiv.injective
+    exact (AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f A).toLinearEquiv.injective
       (h2.trans (map_zero _).symm)
-  have := forall_finiteDimensional_cohomologyOverField_of_isProper k f A hA 0
-  have := forall_finiteDimensional_cohomologyOverField_of_isProper k f B hB 0
-  have hH0surj : Function.Surjective (cohomologyOverFieldMap k f φ 0) :=
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper k f A hA 0
+  have := AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_isProper k f B hB 0
+  have hH0surj : Function.Surjective (AlgebraicGeometry.cohomologyOverFieldMap k f φ 0) :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (le_antisymm
       (LinearMap.finrank_le_finrank_of_injective
-        (f := (cohomologyOverFieldMap k f φ 0).hom) hH0inj) hdim)).mp hH0inj
+        (f := (AlgebraicGeometry.cohomologyOverFieldMap k f φ 0).hom) hH0inj) hdim)).mp hH0inj
   intro y
-  obtain ⟨z, rfl⟩ := (cohomologyOverFieldZeroLinearIso k f B).toLinearEquiv.surjective y
+  obtain ⟨z, rfl⟩ := (AlgebraicGeometry.cohomologyOverFieldZeroLinearIso k f B).toLinearEquiv.surjective y
   obtain ⟨a, rfl⟩ := hH0surj z
-  exact ⟨_, (cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k f φ a).symm⟩
+  exact ⟨_, (AlgebraicGeometry.cohomologyOverFieldZeroLinearIso_cohomologyOverFieldMap k f φ a).symm⟩
 
 /-- **The Euler characteristic step of [Stacks, Tag 0E7P]**: with `ℒ = c^*ω_Y`, the equality
 `χ(ℒ^{⊗ m}) = χ(ω_X^{⊗ m})` (Leray and [Stacks, Tag 0AYX]) and `H^1(X, ω_X^{⊗ m}) = 0` give
@@ -788,26 +788,26 @@ private theorem finrank_cohomologyOverField_zero_tensorSheafNPow_le [IsProper (c
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (hR1 : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField (c ≫ g)) 1]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField (c ≫ g)) 1]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
     (n : ℕ)
-    (hH1 : IsZero (cohomologyOverField k (c ≫ g)
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1)) :
-    Module.finrank k (cohomologyOverField k (c ≫ g)
-        (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 0) ≤
-      Module.finrank k (cohomologyOverField k (c ≫ g) (tensorSheafNPow X.toRingedSpace
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k (c ≫ g)
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1)) :
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g)
+        (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 0) ≤
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace
         ((Scheme.Modules.pullback c).obj (dualizingSheafOverField g)) (n + 1)) 0) := by
   have : IsProper c := IsProper.of_comp c g
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
   have hχX := eulerCharacteristic_dualizingSheafOverField k (c ≫ g) hdimX
   have hχY := eulerCharacteristic_dualizingSheafOverField k g hdimY
   set L := (Scheme.Modules.pullback c).obj (dualizingSheafOverField g)
-  have hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
+  have hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback c (dualizingSheafOverField g) 1
   have hRL := isZero_rightDerived_pullback_dualizingSheafOverField c g hdimX hR1
   have hRO := isZero_rightDerived_unit c g hdimX hR1
   let eL := Stacks.ProjectionFormula.pushforwardPullbackIsoOfIsIso c (dualizingSheafOverField g) hO
-  have hLc : L.IsCoherent := isCoherent_of_isFiniteLocallyFreeOfRank k (c ≫ g) L 1
+  have hLc : (Root.SheafOfModules.IsCoherent L) := isCoherent_of_isFiniteLocallyFreeOfRank k (c ≫ g) L 1
   -- Euler characteristics
   have θL := (nonempty_derivedPushforward_iso_of_isZero c L (dualizingSheafOverField g) hRL eL).some
   have θO := (nonempty_derivedPushforward_iso_of_isZero c (SheafOfModules.unit X.ringCatSheaf)
@@ -820,25 +820,25 @@ private theorem finrank_cohomologyOverField_zero_tensorSheafNPow_le [IsProper (c
   have hLm := eulerCharacteristic_tensorSheafNPow k (c ≫ g) hdimX L (n + 1)
   have hMm := eulerCharacteristic_tensorSheafNPow k (c ≫ g) hdimX
     (dualizingSheafOverField (c ≫ g)) (n + 1)
-  let Lm : X.Modules := tensorSheafNPow X.toRingedSpace L (n + 1)
-  let Mm : X.Modules := tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)
-  unfold eulerCharacteristic at hLm hMm χL χO hχX hχY
-  have hL' := (finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k (c ≫ g) Lm
-    (isZero_cohomologyOverField_two_le k (c ≫ g) hdimX Lm)).symm.trans hLm
-  have hM' := (finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k (c ≫ g) Mm
-    (isZero_cohomologyOverField_two_le k (c ≫ g) hdimX Mm)).symm.trans hMm
-  have hM1 : Module.finrank k (cohomologyOverField k (c ≫ g) Mm 1) = 0 := by
+  let Lm : X.Modules := AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L (n + 1)
+  let Mm : X.Modules := AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)
+  unfold AlgebraicGeometry.eulerCharacteristic at hLm hMm χL χO hχX hχY
+  have hL' := (AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k (c ≫ g) Lm
+    (AlgebraicGeometry.isZero_cohomologyOverField_two_le k (c ≫ g) hdimX Lm)).symm.trans hLm
+  have hM' := (AlgebraicGeometry.finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k (c ≫ g) Mm
+    (AlgebraicGeometry.isZero_cohomologyOverField_two_le k (c ≫ g) hdimX Mm)).symm.trans hMm
+  have hM1 : Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) Mm 1) = 0 := by
     have := ModuleCat.subsingleton_of_isZero hH1
     exact Module.finrank_zero_of_subsingleton
   rw [hM1, Nat.cast_zero, sub_zero] at hM'
-  have e : (Module.finrank k (cohomologyOverField k (c ≫ g) Lm 0) : ℤ) -
-      Module.finrank k (cohomologyOverField k (c ≫ g) Lm 1) =
-      Module.finrank k (cohomologyOverField k (c ≫ g) Mm 0) := by
+  have e : (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) Lm 0) : ℤ) -
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) Lm 1) =
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) Mm 0) := by
     rw [hL', hM', χL, hχY, ← χO, hχX]
-  have hpos : (0 : ℤ) ≤ Module.finrank k (cohomologyOverField k (c ≫ g) Lm 1) :=
+  have hpos : (0 : ℤ) ≤ Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) Lm 1) :=
     Nat.cast_nonneg _
-  have : (Module.finrank k (cohomologyOverField k (c ≫ g) Mm 0) : ℤ) ≤
-      Module.finrank k (cohomologyOverField k (c ≫ g) Lm 0) := by
+  have : (Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) Mm 0) : ℤ) ≤
+      Module.finrank k (AlgebraicGeometry.cohomologyOverField k (c ≫ g) Lm 0) := by
     linarith
   exact_mod_cast this
 
@@ -850,34 +850,34 @@ direct image is split by the trace, `b^{⊗ m}` is injective on global sections 
 `b^{⊗ m}` is bijective on global sections, hence surjective as `ω_X^{⊗ m}` is globally generated,
 hence `b` is an isomorphism. -/
 theorem nonempty_pullback_iso_of_isFiniteLocallyFreeOfRank [IsProper (c ≫ g)] [IsProper g]
-    [IsReduced X] (hdimX : topologicalKrullDim X ≤ 1) (hdimY : topologicalKrullDim Y ≤ 1)
+    [AlgebraicGeometry.IsReduced X] (hdimX : topologicalKrullDim X ≤ 1) (hdimY : topologicalKrullDim Y ≤ 1)
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
     (hR1 : IsZero (((Scheme.Modules.pushforward c).rightDerived 1).obj
       (SheafOfModules.unit X.ringCatSheaf)))
-    [hωX : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField (c ≫ g)) 1]
-    [hωY : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
+    [hωX : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField (c ≫ g)) 1]
+    [hωY : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualizingSheafOverField g) 1]
     (n : ℕ)
-    (hH1 : IsZero (cohomologyOverField k (c ≫ g)
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1))
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k (c ≫ g)
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1)) 1))
     (σ : SheafOfModules.GeneratingSections
-      (tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1) : X.Modules)) :
+      (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1) : X.Modules)) :
     Nonempty ((Scheme.Modules.pullback c).obj (dualizingSheafOverField g) ≅
       dualizingSheafOverField (c ≫ g)) := by
   have : IsProper c := IsProper.of_comp c g
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
   set L := (Scheme.Modules.pullback c).obj (dualizingSheafOverField g)
-  have hL : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
+  have hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback c (dualizingSheafOverField g) 1
   have hRL := isZero_rightDerived_pullback_dualizingSheafOverField c g hdimX hR1
   let eL := Stacks.ProjectionFormula.pushforwardPullbackIsoOfIsIso c (dualizingSheafOverField g) hO
-  have hLc : L.IsCoherent := isCoherent_of_isFiniteLocallyFreeOfRank k (c ≫ g) L 1
+  have hLc : (Root.SheafOfModules.IsCoherent L) := isCoherent_of_isFiniteLocallyFreeOfRank k (c ≫ g) L 1
   have hLq : L.IsQuasicoherent := isQuasicoherent_of_isCoherent L
   obtain ⟨b, t, hbt⟩ := exists_pushforward_map_comp_eq_id_of_isZero c g hdimX hdimY L hLq hRL eL
   have hinj := injective_app_top_tensorSheafNPowMap c (dualizingSheafOverField g)
     (dualizingSheafOverField (c ≫ g)) b t hbt n
   -- the map on `H^0`
-  let φ : (tensorSheafNPow X.toRingedSpace L (n + 1) : X.Modules) ⟶
-      tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1) :=
+  let φ : (AlgebraicGeometry.tensorSheafNPow X.toRingedSpace L (n + 1) : X.Modules) ⟶
+      AlgebraicGeometry.tensorSheafNPow X.toRingedSpace (dualizingSheafOverField (c ≫ g)) (n + 1) :=
     tensorSheafNPowMap b (n + 1)
   have hsurj := surjective_app_top_of_injective_of_finrank_le (c ≫ g)
     (@isCoherent_of_isFiniteLocallyFreeOfRank k _ X (c ≫ g) _ _ 1

@@ -71,15 +71,17 @@ conditions on it, which is done here directly, without passing through quotient 
 * [Stacks Project, Tag 0422](https://stacks.math.columbia.edu/tag/0422)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
@@ -97,15 +99,15 @@ local instance (priority := high) hasPullback_presheaf_HilbertFunctorPointsDesce
 site factors: its first projection is that of `g` and its second projection is the identity, the
 base change being taken along the chart `V ⟶ T` given by the second projection of `g`. -/
 def hilbertChartSection (f : X ⟶ Y) {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (c : G ⟶ Y.obj)
-    {V : BigFppfOver B S hS} (g : yoneda.obj V ⟶ pullback f.hom c) :
-    yoneda.obj V ⟶ pullback f.hom ((g ≫ pullback.snd f.hom c) ≫ c) :=
+    {V : BigFppfOver B S hS} (g : yoneda.obj V ⟶ Limits.pullback f.hom c) :
+    yoneda.obj V ⟶ Limits.pullback f.hom ((g ≫ pullback.snd f.hom c) ≫ c) :=
   pullback.lift (g ≫ pullback.fst f.hom c) (𝟙 _) (by
     rw [Category.id_comp, Category.assoc, pullback.condition, Category.assoc])
 
 /-- **A morphism to `X_T` from a scheme of the site factors through the chart it determines.** -/
 @[reassoc (attr := simp)]
 theorem hilbertChartSection_comp (f : X ⟶ Y) {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (c : G ⟶ Y.obj) {V : BigFppfOver B S hS} (g : yoneda.obj V ⟶ pullback f.hom c) :
+    (c : G ⟶ Y.obj) {V : BigFppfOver B S hS} (g : yoneda.obj V ⟶ Limits.pullback f.hom c) :
     hilbertChartSection f c g ≫ hilbertChartMap f (g ≫ pullback.snd f.hom c) rfl = g := by
   apply pullback.hom_ext
   · rw [Category.assoc, hilbertChartMap_fst, hilbertChartSection, pullback.lift_fst]
@@ -116,7 +118,7 @@ theorem hilbertChartSection_comp (f : X ⟶ Y) {G : (BigFppfOver B S hS)ᵒᵖ �
 of a subfunctor `Z` of `X_T` along the transition map of every morphism `V ⟶ T` from a scheme of
 the big fppf site is a closed immersion, then so is the inclusion of `Z`. -/
 theorem isClosedImmersion_ι_of_charts (f : X ⟶ Y) {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (c : G ⟶ Y.obj) (Z : Subfunctor (pullback f.hom c))
+    (c : G ⟶ Y.obj) (Z : Subfunctor (Limits.pullback f.hom c))
     (h : ∀ (V : BigFppfOver B S hS) (k : yoneda.obj V ⟶ G),
       IsClosedImmersion B S hS (Z.preimage (hilbertChartMap f k (rfl : k ≫ c = k ≫ c))).ι) :
     IsClosedImmersion B S hS Z.ι := by
@@ -128,7 +130,7 @@ theorem isClosedImmersion_ι_of_charts (f : X ⟶ Y) {G : (BigFppfOver B S hS)�
   obtain ⟨b, snd, fst, hsq⟩ := hk.rep (hilbertChartSection f c g)
   refine ⟨b, fst ≫ Z.fromPreimage _, snd, ?_, hk.property _ fst snd hsq⟩
   have hpaste := hsq.paste_horiz
-    (Subfunctor.isPullback_preimage (hilbertChartMap f (g ≫ pullback.snd f.hom c) rfl) Z)
+    (CategoryTheory.Subfunctor.isPullback_preimage (hilbertChartMap f (g ≫ pullback.snd f.hom c) rfl) Z)
   rwa [hilbertChartSection_comp] at hpaste
 
 /-- **The descent input of Stacks 0D3W holds for every algebraic space.** Being a closed subspace
@@ -137,7 +139,7 @@ of `X_T` which is of finite presentation, flat and proper over `T` may be tested
 theorem isHilbertLocalOnBase (f : X ⟶ Y) (T : AlgebraicSpaces B S hS) :
     IsHilbertLocalOnBase f T := by
   intro h Z hcharts
-  have hXT : IsAlgebraicSpace B S hS (pullback f.hom h.hom) :=
+  have hXT : IsAlgebraicSpace B S hS (Limits.pullback f.hom h.hom) :=
     isAlgebraicSpace_pullback B S hS f.hom h.hom X.property T.property Y.property
   have hci : IsClosedImmersion B S hS Z.ι :=
     isClosedImmersion_ι_of_charts f h.hom Z fun V k ↦ (hcharts V _ k rfl).1.2
@@ -145,7 +147,7 @@ theorem isHilbertLocalOnBase (f : X ⟶ Y) (T : AlgebraicSpaces B S hS) :
     ⟨isAlgebraicSpace_of_relativelyRepresentable B S hS Z.ι hci.rep hXT, hci⟩
   obtain ⟨U, a, hsurj, het⟩ := T.property.exists_atlas
   have hU := isAlgebraicSpace_yoneda B S hS U
-  have hXU : IsAlgebraicSpace B S hS (pullback f.hom (a ≫ h.hom)) :=
+  have hXU : IsAlgebraicSpace B S hS (Limits.pullback f.hom (a ≫ h.hom)) :=
     isAlgebraicSpace_pullback B S hS f.hom (a ≫ h.hom) X.property hU Y.property
   obtain ⟨hpre, hfp, hfl, hpr⟩ := hcharts U (a ≫ h.hom) a rfl
   have hpb := isPullback_preimage_chart f T.property hU a rfl Z hZ hXT hXU hpre
@@ -190,3 +192,4 @@ def morEquivSpaceHilbertFamilyOfAlgebraicSpace (f : X ⟶ Y) (T : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

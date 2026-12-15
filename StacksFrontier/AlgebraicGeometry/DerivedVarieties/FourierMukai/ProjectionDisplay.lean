@@ -77,19 +77,21 @@ free binder is the only crossing there is.
 * [Stacks Project, Tag 0FYQ](https://stacks.math.columbia.edu/tag/0FYQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **[Stacks, Tag 0B54] at the second projection against a finite locally free module.**  The
 projection-formula transformation of [Stacks, Tag 0B53]
@@ -205,3 +207,4 @@ def fourierMukaiTensorSingleIso (K : DerivedCategory (Limits.pullback f g).Modul
 end AlgebraicGeometry
 
 end
+end Stacks

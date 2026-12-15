@@ -29,9 +29,10 @@ and its reductions, and [Stacks Project, Tag 05ZN]: a map of structure sheaves o
 fitting the commuting square comes from a unique morphism of thickenings.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.ToposPullback
 open Stacks.Sheaves.RingedToposModules (directImageModules inverseImageDerivationEquiv)
 open Stacks.Thickenings
@@ -39,8 +40,9 @@ open Stacks.Thickenings
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- 2-isomorphisms of morphisms of the small étale ringed topoi of algebraic spaces over `S`.
 This is `AlgebraicGeometry.RingedToposHom.TwoIso` with the two ringed topoi named, which is what
@@ -643,3 +645,4 @@ end Thickenings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

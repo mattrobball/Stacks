@@ -64,7 +64,7 @@ structure EtaleSectionPairing {Λ₁ Λ₂ Λ₃ : Type} [Ring Λ₁] [Ring Λ�
 theorem ΓRes_etaleMkId_bijective (Λ : Type) [Ring Λ] {T : Scheme.{u}}
     (H : EtaleModules.{u, 0} Λ T) :
     Function.Bijective ⇑(H.ΓRes (op (Scheme.Etale.mk (𝟙 T)))) := by
-  rw [← Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalEtaleMkId T) H]
+  rw [← CategoryTheory.Sheaf.ΓNatIsoSheafSections_hom_app_general (isTerminalEtaleMkId T) H]
   exact ConcreteCategory.bijective_of_isIso _
 
 attribute [local instance] fextOrderBot fextIsDirected etale_spectrumMap_fext
@@ -107,20 +107,20 @@ theorem map_smallEtaleBaseChangeLift_comp_moduleUnitSection {W W' : Y.left.Etale
 
 omit [Algebra.IsSeparable k K] in
 /-- Two finite subextensions lie in a third, their compositum. -/
-theorem exists_fext_le_le (i j : FExt k K) : ∃ l : FExt k K, i ≤ l ∧ j ≤ l := by
+theorem exists_fext_le_le (i j : AlgebraicGeometry.FExt k K) : ∃ l : AlgebraicGeometry.FExt k K, i ≤ l ∧ j ≤ l := by
   have := i.property
   have := j.property
   exact ⟨⟨i.val ⊔ j.val, IntermediateField.finiteDimensional_sup i.val j.val⟩,
     (le_sup_left : i.val ≤ i.val ⊔ j.val), (le_sup_right : j.val ≤ i.val ⊔ j.val)⟩
 
 /-- The restriction of a section of `G` from the stage `Y_E` to a larger stage `Y_{E'}`. -/
-abbrev fieldStageRes {i j : FExt k K} (h : i ≤ j) :
+abbrev fieldStageRes {i j : AlgebraicGeometry.FExt k K} (h : i ≤ j) :
     G.obj.obj (op ((fieldStageSystem Y K).obj (op i))) ⟶
       G.obj.obj (op ((fieldStageSystem Y K).obj (op j))) :=
   G.obj.map ((fieldStageSystem Y K).map (homOfLE h).op).op
 
 /-- Restricting in two steps is restricting in one. -/
-theorem fieldStageRes_fieldStageRes {i j l : FExt k K} (h : i ≤ j) (h' : j ≤ l)
+theorem fieldStageRes_fieldStageRes {i j l : AlgebraicGeometry.FExt k K} (h : i ≤ j) (h' : j ≤ l)
     (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     fieldStageRes Λ Y K G h' (fieldStageRes Λ Y K G h a) =
       fieldStageRes Λ Y K G (h.trans h') a := by
@@ -129,7 +129,7 @@ theorem fieldStageRes_fieldStageRes {i j l : FExt k K} (h : i ≤ j) (h' : j ≤
 
 /-- **Stage sections are compatible with the transition maps**: a section over `Y_E` and its
 restriction to `Y_{E'}` have the same pull back to `Y_K`. -/
-theorem fieldStageSection_fieldStageRes {i j : FExt k K} (h : i ≤ j)
+theorem fieldStageSection_fieldStageRes {i j : AlgebraicGeometry.FExt k K} (h : i ≤ j)
     (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     fieldStageSection Λ Y K G j (fieldStageRes Λ Y K G h a) = fieldStageSection Λ Y K G i a := by
   have hc : fieldStageProj Y K (op j) ≫ ((fieldStageSystem Y K).map (homOfLE h).op).left =
@@ -144,7 +144,7 @@ theorem fieldStageSection_fieldStageRes {i j : FExt k K} (h : i ≤ j)
     (smallEtaleBaseChangeLift_congr _ _ hc _ _)
 
 /-- Stage sections are additive. -/
-theorem fieldStageSection_add (i : FExt k K)
+theorem fieldStageSection_add (i : AlgebraicGeometry.FExt k K)
     (a a' : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     fieldStageSection Λ Y K G i (a + a') =
       fieldStageSection Λ Y K G i a + fieldStageSection Λ Y K G i a' := by
@@ -153,7 +153,7 @@ theorem fieldStageSection_add (i : FExt k K)
   exact map_add _ _ _
 
 /-- Stage sections are `Λ`-linear. -/
-theorem fieldStageSection_smul (i : FExt k K) (r : Λ)
+theorem fieldStageSection_smul (i : AlgebraicGeometry.FExt k K) (r : Λ)
     (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     fieldStageSection Λ Y K G i (r • a) = r • fieldStageSection Λ Y K G i a := by
   dsimp only [fieldStageSection, moduleUnitSection]
@@ -163,15 +163,15 @@ theorem fieldStageSection_smul (i : FExt k K) (r : Λ)
 /-- **Two sections over a stage with the same pull back to `Y_K` agree over a later stage**
 (the injectivity half of Stacks 09YQ in degree zero). -/
 theorem exists_fieldStageRes_eq_of_fieldStageSection_eq [QuasiCompact Y.hom]
-    [QuasiSeparated Y.hom] {i : FExt k K}
+    [QuasiSeparated Y.hom] {i : AlgebraicGeometry.FExt k K}
     (a a' : G.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
     (h : fieldStageSection Λ Y K G i a = fieldStageSection Λ Y K G i a') :
-    ∃ (j : FExt k K) (hij : i ≤ j), fieldStageRes Λ Y K G hij a = fieldStageRes Λ Y K G hij a' := by
+    ∃ (j : AlgebraicGeometry.FExt k K) (hij : i ≤ j), fieldStageRes Λ Y K G hij a = fieldStageRes Λ Y K G hij a' := by
   have : CompactSpace ((fieldStageSystem Y K).obj (op ⊥)).left :=
-    compactSpace_fieldStage Y K (⊥ : FExt k K)
+    compactSpace_fieldStage Y K (⊥ : AlgebraicGeometry.FExt k K)
   have : QuasiSeparatedSpace ((fieldStageSystem Y K).obj (op ⊥)).left :=
-    quasiSeparatedSpace_fieldStage Y K (⊥ : FExt k K)
-  have : ∀ {i j : (FExt k K)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((fieldStageSystem Y K).map a).left :=
+    quasiSeparatedSpace_fieldStage Y K (⊥ : AlgebraicGeometry.FExt k K)
+  have : ∀ {i j : (AlgebraicGeometry.FExt k K)ᵒᵖ} (a : i ⟶ j), IsAffineHom ((fieldStageSystem Y K).map a).left :=
     fun a => isAffineHom_fieldStageMap Y K a
   let p := fieldBaseChangeProj Y K
   let H := (etaleModuleInverseImage.{u, 0} Λ p).obj G
@@ -221,11 +221,11 @@ theorem exists_fieldStageRes_eq_of_fieldStageSection_eq [QuasiCompact Y.hom]
 /-- **Two stage sections with the same pull back to `Y_K` agree over a stage above any given
 common upper bound.** -/
 theorem exists_fieldStageRes_eq_of_fieldStageSection_eq_of_le [QuasiCompact Y.hom]
-    [QuasiSeparated Y.hom] {i j l : FExt k K} (hi : i ≤ l) (hj : j ≤ l)
+    [QuasiSeparated Y.hom] {i j l : AlgebraicGeometry.FExt k K} (hi : i ≤ l) (hj : j ≤ l)
     (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
     (c : G.obj.obj (op ((fieldStageSystem Y K).obj (op j))))
     (h : fieldStageSection Λ Y K G i a = fieldStageSection Λ Y K G j c) :
-    ∃ (m : FExt k K) (hlm : l ≤ m), fieldStageRes Λ Y K G (hi.trans hlm) a =
+    ∃ (m : AlgebraicGeometry.FExt k K) (hlm : l ≤ m), fieldStageRes Λ Y K G (hi.trans hlm) a =
       fieldStageRes Λ Y K G (hj.trans hlm) c := by
   obtain ⟨m, hlm, hm⟩ := exists_fieldStageRes_eq_of_fieldStageSection_eq Λ Y K G
     (fieldStageRes Λ Y K G hi a) (fieldStageRes Λ Y K G hj c)
@@ -235,7 +235,7 @@ theorem exists_fieldStageRes_eq_of_fieldStageSection_eq_of_le [QuasiCompact Y.ho
     (hm.trans (fieldStageRes_fieldStageRes Λ Y K G hj hlm c))⟩
 
 /-- A global section pulled back from a stage is pulled back from every larger stage. -/
-theorem ΓRes_eq_fieldStageSection_of_le {i j : FExt k K} (h : i ≤ j)
+theorem ΓRes_eq_fieldStageSection_of_le {i j : AlgebraicGeometry.FExt k K} (h : i ≤ j)
     {z : (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G)}
     {a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))}
@@ -248,7 +248,7 @@ theorem ΓRes_eq_fieldStageSection_of_le {i j : FExt k K} (h : i ≤ j)
 
 /-- A sum of global sections pulled back from the stage `Y_E` is pulled back from the sum of the
 restrictions to a larger stage. -/
-private theorem ΓRes_add_eq_fieldStageSection {i j : FExt k K} (h : i ≤ j)
+private theorem ΓRes_add_eq_fieldStageSection {i j : AlgebraicGeometry.FExt k K} (h : i ≤ j)
     {z z' : (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G)}
     {a a' : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))}
@@ -264,7 +264,7 @@ private theorem ΓRes_add_eq_fieldStageSection {i j : FExt k K} (h : i ≤ j)
 
 /-- **Stage sections are natural in the sheaf.** -/
 theorem ΓRes_map_eq_fieldStageSection {G' : EtaleModules.{u, 0} Λ Y.left} (v : G ⟶ G')
-    {i : FExt k K}
+    {i : AlgebraicGeometry.FExt k K}
     {z : (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G)}
     {a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))}
@@ -300,40 +300,40 @@ variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] (Y : Over (Spec (.of k))) 
   [Field K] [Algebra k K] [Algebra.IsSeparable k K] (G : EtaleModules.{u, 0} Λ Y.left)
 
 /-- The finite subextension `σ(E)` of `K` for a finite subextension `E` and `σ ∈ Aut_k(K)`. -/
-def fextMap (σ : K ≃ₐ[k] K) (E : FExt k K) : FExt k K :=
+def fextMap (σ : K ≃ₐ[k] K) (E : AlgebraicGeometry.FExt k K) : AlgebraicGeometry.FExt k K :=
   ⟨E.val.map σ.toAlgHom, by
     have := E.property
     exact LinearEquiv.finiteDimensional (IntermediateField.equivMap E.val σ.toAlgHom).toLinearEquiv⟩
 
 /-- `σ` restricted to `E ≅ σ(E)`. -/
-def fextMapAlgEquiv (σ : K ≃ₐ[k] K) (E : FExt k K) : E.val ≃ₐ[k] (fextMap K σ E).val :=
+def fextMapAlgEquiv (σ : K ≃ₐ[k] K) (E : AlgebraicGeometry.FExt k K) : E.val ≃ₐ[k] (fextMap K σ E).val :=
   IntermediateField.equivMap E.val σ.toAlgHom
 
 omit [Algebra.IsSeparable k K] in
 /-- `Spec σ(E) ⟶ Spec E ⟶ Spec k` is `Spec σ(E) ⟶ Spec k`. -/
-theorem spectrumMap_fextMap_comp (σ : K ≃ₐ[k] K) (E : FExt k K) :
+theorem spectrumMap_fextMap_comp (σ : K ≃ₐ[k] K) (E : AlgebraicGeometry.FExt k K) :
     Spec.map (CommRingCat.ofHom (fextMapAlgEquiv K σ E).toAlgHom.toRingHom) ≫
-      spectrumMap k E.val = spectrumMap k (fextMap K σ E).val := by
+      AlgebraicGeometry.spectrumMap k E.val = AlgebraicGeometry.spectrumMap k (fextMap K σ E).val := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   ext x
   exact congrArg Subtype.val ((fextMapAlgEquiv K σ E).commutes x)
 
 /-- The isomorphism `Y_{σ(E)} ⟶ Y_E` induced by `σ : E ≅ σ(E)`. -/
-def fextMapStageMap (σ : K ≃ₐ[k] K) (E : FExt k K) :
-    pullback (spectrumMap k (fextMap K σ E).val) Y.hom ⟶ pullback (spectrumMap k E.val) Y.hom :=
+def fextMapStageMap (σ : K ≃ₐ[k] K) (E : AlgebraicGeometry.FExt k K) :
+    Limits.pullback (AlgebraicGeometry.spectrumMap k (fextMap K σ E).val) Y.hom ⟶ Limits.pullback (AlgebraicGeometry.spectrumMap k E.val) Y.hom :=
   pullback.lift (pullback.fst _ _ ≫ Spec.map (CommRingCat.ofHom
       (fextMapAlgEquiv K σ E).toAlgHom.toRingHom)) (pullback.snd _ _) (by
     rw [Category.assoc, spectrumMap_fextMap_comp, pullback.condition])
 
 /-- The morphism `Y_{σ(E)} ⟶ Y_E` of étale `Y`-schemes induced by `σ`. -/
-def fieldStageGaloisMap (σ : K ≃ₐ[k] K) (E : FExt k K) :
+def fieldStageGaloisMap (σ : K ≃ₐ[k] K) (E : AlgebraicGeometry.FExt k K) :
     (fieldStageSystem Y K).obj (op (fextMap K σ E)) ⟶ (fieldStageSystem Y K).obj (op E) :=
   MorphismProperty.Over.homMk (fextMapStageMap Y K σ E) (pullback.lift_snd _ _ _) trivial
 
 /-- **`id_Y × Spec σ` followed by the projection to `Y_E` is the projection to `Y_{σ(E)}`
 followed by `Y_{σ(E)} ≅ Y_E`.** -/
-theorem galoisBaseChange_comp_fieldStageProj_eq (σ : K ≃ₐ[k] K) (E : FExt k K) :
+theorem galoisBaseChange_comp_fieldStageProj_eq (σ : K ≃ₐ[k] K) (E : AlgebraicGeometry.FExt k K) :
     galoisBaseChange Y K σ ≫ fieldStageProj Y K (op E) =
       fieldStageProj Y K (op (fextMap K σ E)) ≫ (fieldStageGaloisMap Y K σ E).left := by
   apply pullback.hom_ext
@@ -349,7 +349,7 @@ theorem galoisBaseChange_comp_fieldStageProj_eq (σ : K ≃ₐ[k] K) (E : FExt k
 from `a ∈ G(Y_E)`, then `σ · z` is pulled back from the restriction of `a` to `Y_{σ(E)}` along
 `Y_{σ(E)} ≅ Y_E`. -/
 theorem ΓRes_fieldBaseChangeGlobalSectionsGaloisAction_fieldStageSection (σ : K ≃ₐ[k] K)
-    {i : FExt k K}
+    {i : AlgebraicGeometry.FExt k K}
     {z : (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G)}
     {a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i)))}
@@ -384,7 +384,7 @@ variable {k : Type u} [Field k] (Y : Over (Spec (.of k))) (K : Type u) [Field K]
 
 omit [QuasiCompact Y.hom] [QuasiSeparated Y.hom] in
 /-- `b` commutes with restriction between stages. -/
-theorem EtaleSectionPairing.app_fieldStageRes {i j : FExt k K} (h : i ≤ j)
+theorem EtaleSectionPairing.app_fieldStageRes {i j : AlgebraicGeometry.FExt k K} (h : i ≤ j)
     (a : G₁.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
     (c : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i)))) :
     b.app _ (fieldStageRes Λ₁ Y K G₁ h a) (fieldStageRes Λ₂ Y K G₂ h c) =
@@ -393,7 +393,7 @@ theorem EtaleSectionPairing.app_fieldStageRes {i j : FExt k K} (h : i ≤ j)
 
 /-- **The stage pairing does not depend on the stage**: pairing at `Y_E` and at `Y_{E'}` sections
 with the same pull backs gives sections with the same pull back. -/
-theorem fieldStageSection_app_eq {i j : FExt k K}
+theorem fieldStageSection_app_eq {i j : AlgebraicGeometry.FExt k K}
     (a₁ : G₁.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
     (a₂ : G₂.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
     (c₁ : G₁.obj.obj (op ((fieldStageSystem Y K).obj (op j))))
@@ -430,7 +430,7 @@ def galoisGlobalSectionsPairingAux
     (fieldStageRes Λ₂ Y K G₂ hj.choose_spec.2 h₂.choose_spec.choose))
 
 /-- The value of the auxiliary pairing on sections pulled back from a common stage. -/
-theorem galoisGlobalSectionsPairingAux_eq {i : FExt k K}
+theorem galoisGlobalSectionsPairingAux_eq {i : AlgebraicGeometry.FExt k K}
     {z₁ : (etaleModuleGlobalSections.{u, 0} Λ₁ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ₁ (fieldBaseChangeProj Y K)).obj G₁)}
     {z₂ : (etaleModuleGlobalSections.{u, 0} Λ₂ (fieldBaseChange Y K)).obj
@@ -462,7 +462,7 @@ def galoisGlobalSectionsPairingFun
   Function.surjInv (ΓRes_etaleMkId_bijective Λ₃ _).2 (galoisGlobalSectionsPairingAux Y K b z₁ z₂)
 
 /-- The pairing function on sections pulled back from a common stage. -/
-theorem ΓRes_galoisGlobalSectionsPairingFun {i : FExt k K}
+theorem ΓRes_galoisGlobalSectionsPairingFun {i : AlgebraicGeometry.FExt k K}
     {z₁ : (etaleModuleGlobalSections.{u, 0} Λ₁ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ₁ (fieldBaseChangeProj Y K)).obj G₁)}
     {z₂ : (etaleModuleGlobalSections.{u, 0} Λ₂ (fieldBaseChange Y K)).obj
@@ -486,8 +486,8 @@ theorem exists_fieldStageSection_eq₂ {Λ Λ' : Type} [Ring Λ] [Ring Λ']
     (z : (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G))
     (z' : (etaleModuleGlobalSections.{u, 0} Λ' (fieldBaseChange Y K)).obj
-      ((etaleModuleInverseImage.{u, 0} Λ' (fieldBaseChangeProj Y K)).obj G')) (l : FExt k K) :
-    ∃ (i : FExt k K) (_ : l ≤ i) (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
+      ((etaleModuleInverseImage.{u, 0} Λ' (fieldBaseChangeProj Y K)).obj G')) (l : AlgebraicGeometry.FExt k K) :
+    ∃ (i : AlgebraicGeometry.FExt k K) (_ : l ≤ i) (a : G.obj.obj (op ((fieldStageSystem Y K).obj (op i))))
       (a' : G'.obj.obj (op ((fieldStageSystem Y K).obj (op i)))),
       ((etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Y K)).obj G).ΓRes
           (op (Scheme.Etale.mk (𝟙 (fieldBaseChange Y K)))) z = fieldStageSection Λ Y K G i a ∧
@@ -556,7 +556,7 @@ def galoisGlobalSectionsPairing : ↑((etaleModuleGlobalSections.{u, 0} Λ₁ (f
 
 /-- **(i) On sections pulled back from a common finite stage `Y_E`, the pairing is `b` over
 `Y_E`.** -/
-theorem ΓRes_galoisGlobalSectionsPairing {i : FExt k K}
+theorem ΓRes_galoisGlobalSectionsPairing {i : AlgebraicGeometry.FExt k K}
     {z₁ : (etaleModuleGlobalSections.{u, 0} Λ₁ (fieldBaseChange Y K)).obj
       ((etaleModuleInverseImage.{u, 0} Λ₁ (fieldBaseChangeProj Y K)).obj G₁)}
     {z₂ : (etaleModuleGlobalSections.{u, 0} Λ₂ (fieldBaseChange Y K)).obj

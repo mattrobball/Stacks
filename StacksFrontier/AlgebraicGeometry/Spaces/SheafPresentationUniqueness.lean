@@ -28,15 +28,17 @@ the last step of the proof of absolute Noetherian approximation, Stacks 07SU.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A surjective étale morphism from a representable presheaf to an fppf sheaf is the
 coequalizer of its kernel pair**, in fppf sheaves of sets. -/
@@ -46,10 +48,10 @@ theorem isCoequalizer_of_surjectiveEtale_of_isSheaf
     (hR : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     let J := BigFppfOver.topology B S hS
     ∃ (hRsh : Presheaf.IsSheaf J (yoneda.obj R))
@@ -88,7 +90,7 @@ theorem isCoequalizer_of_surjectiveEtale_of_isSheaf
       rw [← yonedaEquiv_comp, h, yonedaEquiv_yoneda_map]
     exact ⟨yonedaEquiv l, key (yoneda.map s) l x (hR.lift_fst _ _ hxy'),
       key (yoneda.map t) l y (hR.lift_snd _ _ hxy')⟩
-  exact Sheaf.nonempty_isColimitCoforkOfKernelPair sf tf ff w hker
+  exact CategoryTheory.Sheaf.nonempty_isColimitCoforkOfKernelPair sf tf ff w hker
     (isLocallySurjective_of_surjective_etale B S hS f hsurj hetale)
 
 /-- **Uniqueness of the target of a common presentation, for sheaves.** Two fppf sheaves `F`,
@@ -102,16 +104,16 @@ theorem exists_iso_of_common_presentation_of_isSheaf
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hF' : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F')
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hsurj' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f')
     (hetale' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f') :
     ∃ e : F ≅ F', f ≫ e.hom = f' := by
   obtain ⟨_, _, ⟨h₁⟩⟩ :=
@@ -125,3 +127,4 @@ theorem exists_iso_of_common_presentation_of_isSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

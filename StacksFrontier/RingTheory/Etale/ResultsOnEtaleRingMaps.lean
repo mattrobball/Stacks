@@ -58,11 +58,12 @@ the image of `M`. In (11) the product `B' × B''` carries the componentwise alge
 * [Stacks Project, Tag 00U2](https://stacks.math.columbia.edu/tag/00U2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory Limits TensorProduct
+open _root_.CategoryTheory Limits _root_.TensorProduct
 
 /-- For an algebra `S` of finite presentation over `R`, the set of primes `q` of `S` at which
 `R → S` is étale in the sense of Stacks Definition 00U1, that is, for which there is `g ∉ q` with
@@ -211,3 +212,4 @@ theorem Algebra.Etale.results_on_etale_ring_maps :
       D.isLocalization⟩
 
 end
+end Stacks

@@ -74,7 +74,7 @@ theorem isIso_biproduct_ι_of_isZero [Finite ι] {C : Type*} [Category C] [Pread
     simp
   · exact (h a hab).eq_of_tgt _ _
 
-variable (hdisj : Pairwise fun a b => Disjoint (Set.range (j a).base) (Set.range (j b).base))
+variable (hdisj : _root_.Pairwise fun a b => Disjoint (Set.range (j a).base) (Set.range (j b).base))
   (hcov : ⋃ a, Set.range (j a).base = Set.univ)
 
 omit [DecidableEq ι] in
@@ -156,7 +156,7 @@ theorem etaleCohomologyPullback_eq_restriction {V X : Scheme.{u}} (i : V ⟶ X) 
     Ext.comp_assoc_of_third_deg_zero, Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀,
     Iso.hom_inv_id_app, Ext.comp_mk₀_id]
 
-variable (hdisj : Pairwise fun a b => Disjoint (Set.range (j a).base) (Set.range (j b).base))
+variable (hdisj : _root_.Pairwise fun a b => Disjoint (Set.range (j a).base) (Set.range (j b).base))
   (hcov : ⋃ a, Set.range (j a).base = Set.univ)
 
 omit [Fintype ι] [DecidableEq ι] in

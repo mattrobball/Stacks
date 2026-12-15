@@ -46,13 +46,16 @@ A `1`-morphism of categories over `𝒞` from `p : 𝒳 ⥤ 𝒞` to `q : 𝒴 �
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
 
 /-- **Stacks 02ZI.** A category `p : 𝒮 ⥤ 𝒞` over the site `(𝒞, J)` is a *stack in groupoids* if
 1. `p` is fibred in groupoids over `𝒞`;
@@ -64,40 +67,40 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.
 Conditions (2) and (3) are stated with the chosen pullbacks of the fibred structure that
 condition (1) provides. -/
 @[stacks 02ZI]
-def IsStackInGroupoidsBySieves (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) : Prop :=
-  ∃ h : p.IsFiberedInGroupoids,
+def IsStackInGroupoidsBySieves (p : 𝒮 ⥤ 𝒞) (J : CategoryTheory.GrothendieckTopology 𝒞) : Prop :=
+  ∃ h : (IsFiberedInGroupoids p),
     haveI : p.IsFibered := h.isFibered
-    (∀ (U : 𝒞) (x y : p.Fiber U), Presheaf.IsSheaf (J.over U) (p.isomPresheaf x y)) ∧
-      p.HasEffectiveDescent J
+    (∀ (U : 𝒞) (x y : p.Fiber U), CategoryTheory.Presheaf.IsSheaf (J.over U) ((isomPresheaf p x y))) ∧
+      (HasEffectiveDescent p J)
 
 /-- A stack in groupoids is fibred in groupoids. -/
 theorem IsStackInGroupoidsBySieves.isFiberedInGroupoids {p : 𝒮 ⥤ 𝒞}
-    {J : GrothendieckTopology 𝒞} (h : p.IsStackInGroupoidsBySieves J) :
-    p.IsFiberedInGroupoids :=
+    {J : CategoryTheory.GrothendieckTopology 𝒞} (h : (Functor.IsStackInGroupoidsBySieves p J)) :
+    (IsFiberedInGroupoids p) :=
   h.1
 
 /-- A stack in groupoids is exactly a category fibred in groupoids which is a stack in the sense
 of Stacks 026F; this is the equivalence (1) ⟺ (3) of Stacks 02ZJ. -/
-theorem isStackInGroupoidsBySieves_iff (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) :
-    p.IsStackInGroupoidsBySieves J ↔ p.IsFiberedInGroupoids ∧ p.IsStack J :=
+theorem isStackInGroupoidsBySieves_iff (p : 𝒮 ⥤ 𝒞) (J : CategoryTheory.GrothendieckTopology 𝒞) :
+    (Functor.IsStackInGroupoidsBySieves p J) ↔ (IsFiberedInGroupoids p) ∧ (IsStack p J) :=
   (stackInGroupoids_tfae p J).out 1 3
 
 /-- A stack in groupoids is a stack in the sense of Stacks 026F. -/
-theorem IsStackInGroupoidsBySieves.isStack {p : 𝒮 ⥤ 𝒞} {J : GrothendieckTopology 𝒞}
-    (h : p.IsStackInGroupoidsBySieves J) : p.IsStack J :=
+theorem IsStackInGroupoidsBySieves.isStack {p : 𝒮 ⥤ 𝒞} {J : CategoryTheory.GrothendieckTopology 𝒞}
+    (h : (Functor.IsStackInGroupoidsBySieves p J)) : (IsStack p J) :=
   ((isStackInGroupoidsBySieves_iff p J).1 h).2
 
 /-- A stack in groupoids satisfies the covering-family conditions
 `CategoryTheory.Functor.IsStackInGroupoids`, at every index universe. -/
 theorem IsStackInGroupoidsBySieves.isStackInGroupoids {p : 𝒮 ⥤ 𝒞}
-    {J : GrothendieckTopology 𝒞} (h : p.IsStackInGroupoidsBySieves J) :
-    p.IsStackInGroupoids.{w} J :=
+    {J : CategoryTheory.GrothendieckTopology 𝒞} (h : (Functor.IsStackInGroupoidsBySieves p J)) :
+    (IsStackInGroupoids.{w} p J) :=
   h.isStack.isStackInGroupoids h.isFiberedInGroupoids
 
 end Functor
 
 variable {𝒞 : Type u₁} {𝒳 : Type u₂} {𝒴 : Type u₃}
-  [Category.{v₁} 𝒞] [Category.{v₂} 𝒳] [Category.{v₃} 𝒴]
+  [CategoryTheory.Category.{v₁} 𝒞] [CategoryTheory.Category.{v₂} 𝒳] [CategoryTheory.Category.{v₃} 𝒴]
 
 /-- **Stacks 06P2.** Let `(𝒞, J)` be a site, let `q : 𝒴 ⥤ 𝒞` and `F ⋙ q : 𝒳 ⥤ 𝒞` be stacks in
 groupoids over `𝒞`, and let `F : 𝒳 ⥤ 𝒴` be the `1`-morphism of categories over `𝒞` between
@@ -112,20 +115,20 @@ The two stacks-in-groupoids conditions are the standing hypotheses of the source
 of Stacks 06P1 is equivalent, by
 `CategoryTheory.isGerbeOverStackInGroupoids_iff_isGerbe_of_factorization`. -/
 @[stacks 06P2]
-def IsGerbeOverStackInGroupoids (J : GrothendieckTopology 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴) :
+def IsGerbeOverStackInGroupoids (J : CategoryTheory.GrothendieckTopology 𝒞) (q : 𝒴 ⥤ 𝒞) (F : 𝒳 ⥤ 𝒴) :
     Prop :=
-  (F ⋙ q).IsStackInGroupoidsBySieves J ∧ q.IsStackInGroupoidsBySieves J ∧ IsGerbeOver J q F
+  (Functor.IsStackInGroupoidsBySieves (F ⋙ q) J) ∧ (Functor.IsStackInGroupoidsBySieves q J) ∧ IsGerbeOver J q F
 
 /-- Unfolding `CategoryTheory.IsGerbeOverStackInGroupoids`. -/
-theorem isGerbeOverStackInGroupoids_iff (J : GrothendieckTopology 𝒞) (q : 𝒴 ⥤ 𝒞)
+theorem isGerbeOverStackInGroupoids_iff (J : CategoryTheory.GrothendieckTopology 𝒞) (q : 𝒴 ⥤ 𝒞)
     (F : 𝒳 ⥤ 𝒴) :
     IsGerbeOverStackInGroupoids J q F ↔
-      (F ⋙ q).IsStackInGroupoidsBySieves J ∧ q.IsStackInGroupoidsBySieves J ∧
+      (Functor.IsStackInGroupoidsBySieves (F ⋙ q) J) ∧ (Functor.IsStackInGroupoidsBySieves q J) ∧
         IsGerbeOver J q F :=
   Iff.rfl
 
 /-- A gerbe over a stack in groupoids satisfies conditions (2)(a) and (2)(b) of Stacks 06P1. -/
-theorem IsGerbeOverStackInGroupoids.isGerbeOver {J : GrothendieckTopology 𝒞} {q : 𝒴 ⥤ 𝒞}
+theorem IsGerbeOverStackInGroupoids.isGerbeOver {J : CategoryTheory.GrothendieckTopology 𝒞} {q : 𝒴 ⥤ 𝒞}
     {F : 𝒳 ⥤ 𝒴} (h : IsGerbeOverStackInGroupoids J q F) : IsGerbeOver J q F :=
   h.2.2
 
@@ -133,16 +136,17 @@ theorem IsGerbeOverStackInGroupoids.isGerbeOver {J : GrothendieckTopology 𝒞} 
 inherited from `(𝒞, J)`, and a factorization `F = a ⋙ F'` of `F` through an equivalence `a` over
 `𝒞` with `F'` fibred in groupoids and `F' ⋙ q` a stack in groupoids, `𝒳` is a gerbe over `𝒴`
 exactly when `F'` is a gerbe over the site `(𝒴, J𝒴)`: this is condition (1) of Stacks 06P1. -/
-theorem isGerbeOverStackInGroupoids_iff_isGerbe_of_factorization {J : GrothendieckTopology 𝒞}
-    {J𝒴 : GrothendieckTopology 𝒴} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴} {𝒳' : Type u₄} [Category.{v₄} 𝒳']
+theorem isGerbeOverStackInGroupoids_iff_isGerbe_of_factorization {J : CategoryTheory.GrothendieckTopology 𝒞}
+    {J𝒴 : CategoryTheory.GrothendieckTopology 𝒴} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴} {𝒳' : Type u₄} [CategoryTheory.Category.{v₄} 𝒳']
     {F' : 𝒳' ⥤ 𝒴} {a : 𝒳 ⥤ 𝒳'} (ha : a ⋙ F' = F)
     (e : Functor.IsEquivalenceOver (F ⋙ q) (F' ⋙ q) a)
-    (hp : (F ⋙ q).IsStackInGroupoidsBySieves J) (hq : q.IsStackInGroupoidsBySieves J)
-    (hp' : (F' ⋙ q).IsStackInGroupoidsBySieves J) (hF' : F'.IsFiberedInGroupoids)
+    (hp : (Functor.IsStackInGroupoidsBySieves (F ⋙ q) J)) (hq : (Functor.IsStackInGroupoidsBySieves q J))
+    (hp' : (Functor.IsStackInGroupoidsBySieves (F' ⋙ q) J)) (hF' : (Functor.IsFiberedInGroupoids F'))
     (hJ𝒴 : Functor.IsInheritedTopology.{max u₃ v₃} q J J𝒴) :
-    IsGerbeOverStackInGroupoids J q F ↔ F'.IsGerbe.{max u₃ v₃} J𝒴 := by
+    IsGerbeOverStackInGroupoids J q F ↔ (Functor.IsGerbe.{max u₃ v₃} F' J𝒴) := by
   rw [isGerbe_of_factorization_iff_isGerbeOver ha e hp'.isStackInGroupoids
     hq.isStackInGroupoids hF' hJ𝒴]
   exact ⟨fun h => h.2.2, fun h => ⟨hp, hq, h⟩⟩
 
 end CategoryTheory
+end Stacks

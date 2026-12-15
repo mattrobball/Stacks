@@ -41,20 +41,22 @@ The preservation of colimits is supplied as the composite of the two adjunctions
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U' U : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
   (g : U' ⟶ U)
 
 /-- **Two natural transformations `g^*(M^~) ⟶ (R' ⊗_R M)^~` which agree at `M = R` are equal.** -/
@@ -102,3 +104,4 @@ theorem representedAffineAssociatedPullbackIso_eq_of_hom_app_self
 end AlgebraicGeometry.Space
 
 end
+end Stacks

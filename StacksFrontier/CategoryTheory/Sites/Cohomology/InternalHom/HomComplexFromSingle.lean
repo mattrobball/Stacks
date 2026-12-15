@@ -24,11 +24,13 @@ postcomposition with the differential of `F`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.HomologicalComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (Y : RingedSite.{u, u, u}) [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -112,3 +114,4 @@ def sheafHomComplexSingleSourceIso :
     exact d_homDegreeIsoSingleSource_hom_app Y M F n U.unop W.unop.left W.unop.hom s y)
 
 end AlgebraicGeometry.RingedSite
+end Stacks

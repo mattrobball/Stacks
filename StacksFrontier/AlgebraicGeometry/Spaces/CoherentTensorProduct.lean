@@ -32,30 +32,33 @@ hypothesis on `F`.
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 /-- Raising the universe of the sections of a presheaf of modules `P` by a universe they already
 lie in gives a presheaf isomorphic to `P`. -/
 noncomputable def uliftSectionsSelfIso {C : Type*} [Category C]
     {R₀ : Cᵒᵖ ⥤ RingCat.{u}} (P : PresheafOfModules.{u} R₀) :
-    P.uliftSections.{u} ≅ P :=
-  isoMk (fun X ↦ (ULift.moduleEquiv (R := R₀.obj X) (M := P.obj X)).toModuleIso)
+    (uliftSections.{u} P) ≅ P :=
+  _root_.PresheafOfModules.isoMk (fun X ↦ (ULift.moduleEquiv (R := R₀.obj X) (M := P.obj X)).toModuleIso)
     (by intro X Y f; exact ModuleCat.hom_ext (LinearMap.ext fun _ ↦ rfl))
 
 end PresheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The tensor product of two modules coherent on the small étale ringed site of an algebraic
@@ -90,3 +93,4 @@ theorem isCoherent_tensorModule (M N : Modules.{u, u} B S hS F hF)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

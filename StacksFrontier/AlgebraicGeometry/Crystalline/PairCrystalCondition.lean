@@ -95,6 +95,7 @@ with no conditions at all.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -104,9 +105,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u uI v w w'
 
@@ -262,3 +263,4 @@ end CrystalCondition
 end Crystalline
 
 end
+end Stacks

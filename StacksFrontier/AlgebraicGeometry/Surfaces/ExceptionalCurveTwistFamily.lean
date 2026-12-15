@@ -137,79 +137,79 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 `Stacks.AlgebraicGeometry.ProjEulerSequence.twistingSheafZeroIsoUnit` and the successor
 comparison is Equation 01MO at `(n, 1)`, an isomorphism by Tag 01MT because `k[T₀, T₁]` is
 generated in degree one. -/
-public def projectiveLineTwistPowerSystem (k : Type u) [Field k] :
+public def _root_.Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem (k : Type u) [Field k] :
     PowerSystem (SheafOfModules.{u}
-      (structureSheafRing (projectiveLineProj k).toRingedSpace)) where
-  gen := ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) k) 1
-  obj n := ProjectiveSpectrum.Proj.twistingSheaf
+      (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.projectiveLineProj k).toRingedSpace)) where
+  gen := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin 2) k) 1
+  obj n := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
     (MvPolynomial.homogeneousSubmodule (Fin 2) k) (n : ℤ)
   objZeroIso := Stacks.AlgebraicGeometry.ProjEulerSequence.twistingSheafZeroIsoUnit
     (MvPolynomial.homogeneousSubmodule (Fin 2) k)
   succIso n := Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover.twistMultiplicationIso
       (MvPolynomial.homogeneousSubmodule (Fin 2) k) (Stacks.PicardUFD.degreeOneCover k 1)
       (n : ℤ) 1 ≪≫
-    eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf
+    eqToIso (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
       (MvPolynomial.homogeneousSubmodule (Fin 2) k))
       (show (n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring))
 
 /-- The generator of `AlgebraicGeometry.projectiveLineTwistPowerSystem k` is the twisting sheaf
 `𝒪(1)`. -/
 @[simp]
-public theorem projectiveLineTwistPowerSystem_gen (k : Type u) [Field k] :
-    (projectiveLineTwistPowerSystem k).gen =
-      ProjectiveSpectrum.Proj.twistingSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem_gen (k : Type u) [Field k] :
+    (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).gen =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) 1 := rfl
 
 /-- The `n`-th piece of `AlgebraicGeometry.projectiveLineTwistPowerSystem k` is the twisting
 sheaf `𝒪(n)`. -/
 @[simp]
-public theorem projectiveLineTwistPowerSystem_obj (k : Type u) [Field k] (n : ℕ) :
-    (projectiveLineTwistPowerSystem k).obj n =
-      ProjectiveSpectrum.Proj.twistingSheaf
+public theorem _root_.Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem_obj (k : Type u) [Field k] (n : ℕ) :
+    (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).obj n =
+      Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
         (MvPolynomial.homogeneousSubmodule (Fin 2) k) (n : ℤ) := rfl
 
 /-- The successor comparison of `AlgebraicGeometry.projectiveLineTwistPowerSystem k` in degree
 `n` is the multiplication `𝒪(n) ⊗ 𝒪(1) ≅ 𝒪(n + 1)` of
 `Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover.twistMultiplicationIso`, followed by the
 transport along `(n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ)`. -/
-public theorem projectiveLineTwistPowerSystem_succIso (k : Type u) [Field k] (n : ℕ) :
-    (projectiveLineTwistPowerSystem k).succIso n =
+public theorem _root_.Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem_succIso (k : Type u) [Field k] (n : ℕ) :
+    (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).succIso n =
       Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover.twistMultiplicationIso
           (MvPolynomial.homogeneousSubmodule (Fin 2) k) (Stacks.PicardUFD.degreeOneCover k 1)
           (n : ℤ) 1 ≪≫
-        eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf
+        eqToIso (congrArg (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
           (MvPolynomial.homogeneousSubmodule (Fin 2) k))
           (show (n : ℤ) + 1 = ((n + 1 : ℕ) : ℤ) by push_cast; ring)) := rfl
 
 namespace Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} (D : X.IdealSheafData) (k : Type u) [Field k]
-  (e : projectiveLineProj k ≅ D.subscheme) [Stacks.Divisors.IsEffectiveCartierDivisor D]
+  (e : Stacks.AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme) [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
 /-- **The ideal sheaves of the powers of `D`, restricted to `E` and read on `𝐏¹_k`, as a system
 of tensor powers.** This is `Stacks.Divisors.negativeTwistPowerSystem` carried along the inclusion
 `E ↪ X` and then along the presentation `e : 𝐏¹_k ≅ E`, by
 `Stacks.PullbackSheafTensor.pullbackPowerSystem`; its `d`-th piece is
 `e^*(𝒪_X(-dE)|_E)`. -/
-public def curvePowerSystem :
+public def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem :
     PowerSystem (SheafOfModules.{u}
-      (structureSheafRing (projectiveLineProj k).toRingedSpace)) :=
+      (Stacks.structureSheafRing (Stacks.AlgebraicGeometry.projectiveLineProj k).toRingedSpace)) :=
   Stacks.PullbackSheafTensor.pullbackPowerSystem e.hom.toLRSHom.toShHom
     (Stacks.PullbackSheafTensor.pullbackPowerSystem D.subschemeι.toLRSHom.toShHom
       (Stacks.Divisors.negativeTwistPowerSystem D))
 
 /-- The `d`-th piece of `curvePowerSystem D k e` is `e^*(𝒪_X(-dE)|_E)`. -/
 @[simp]
-public theorem curvePowerSystem_obj (d : ℕ) :
-    (curvePowerSystem D k e).obj d =
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem_obj (d : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).obj d =
       (Stacks.RingedSpace.pullbackFunctor e.hom.toLRSHom.toShHom).obj
         ((Stacks.RingedSpace.pullbackFunctor D.subschemeι.toLRSHom.toShHom).obj
           (Stacks.Divisors.negativeTwist (D ^ d))) := rfl
 
 /-- The generator of `curvePowerSystem D k e` is `e^*(𝒪_X(-E)|_E)`. -/
 @[simp]
-public theorem curvePowerSystem_gen :
-    (curvePowerSystem D k e).gen =
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem_gen :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).gen =
       (Stacks.RingedSpace.pullbackFunctor e.hom.toLRSHom.toShHom).obj
         ((Stacks.RingedSpace.pullbackFunctor D.subschemeι.toLRSHom.toShHom).obj
           (Stacks.Divisors.negativeTwist D)) := rfl
@@ -222,31 +222,31 @@ variable {D k e}
 isomorphism given by the defining hypothesis of an exceptional curve of the first kind, dualized
 (`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`
 `.nonempty_pullback_negativeTwist_iso_twistingSheaf`). -/
-public def curveTwistGenIso (hE : IsExceptionalCurveOfFirstKind D k e) :
-    (curvePowerSystem D k e).gen ≅ (projectiveLineTwistPowerSystem k).gen :=
+public def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.curveTwistGenIso (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).gen ≅ (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).gen :=
   hE.nonempty_pullback_negativeTwist_iso_twistingSheaf.some
 
 /-- **The coherent family `e^*(𝒪_X(-dE)|_E) ≅ 𝒪_{𝐏¹_k}(d)`**: the comparison of
 `curvePowerSystem D k e` with `AlgebraicGeometry.projectiveLineTwistPowerSystem k` along
 `curveTwistGenIso`. -/
-public def curveTwistIso (hE : IsExceptionalCurveOfFirstKind D k e) (d : ℕ) :
-    (curvePowerSystem D k e).obj d ≅ (projectiveLineTwistPowerSystem k).obj d :=
-  PowerSystem.compare (curvePowerSystem D k e) (projectiveLineTwistPowerSystem k)
+public def _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.curveTwistIso (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (d : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).obj d ≅ (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).obj d :=
+  PowerSystem.compare (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e) (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k)
     hE.curveTwistGenIso d
 
 /-- The family in degree zero: the two zeroth-power identifications with `𝒪_{𝐏¹_k}`. -/
-public theorem curveTwistIso_zero (hE : IsExceptionalCurveOfFirstKind D k e) :
-    hE.curveTwistIso 0 = (curvePowerSystem D k e).objZeroIso ≪≫
-      (projectiveLineTwistPowerSystem k).objZeroIso.symm :=
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.curveTwistIso_zero (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) :
+    hE.curveTwistIso 0 = (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).objZeroIso ≪≫
+      (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).objZeroIso.symm :=
   PowerSystem.compare_zero _ _ _
 
 /-- **The family in a successor degree**: one more copy of the isomorphism of the generators,
 carried across the successor comparisons of the two systems. -/
-public theorem curveTwistIso_succ (hE : IsExceptionalCurveOfFirstKind D k e) (d : ℕ) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.curveTwistIso_succ (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (d : ℕ) :
     hE.curveTwistIso (d + 1) =
-      ((curvePowerSystem D k e).succIso d).symm ≪≫
+      ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).succIso d).symm ≪≫
         tensorIso (hE.curveTwistIso d) hE.curveTwistGenIso ≪≫
-          (projectiveLineTwistPowerSystem k).succIso d :=
+          (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).succIso d :=
   PowerSystem.compare_succ _ _ _ d
 
 /-- **The cross-degree compatibility of the family, as an equality of morphisms.**
@@ -254,22 +254,22 @@ public theorem curveTwistIso_succ (hE : IsExceptionalCurveOfFirstKind D k e) (d 
 Multiplying in degrees `p` and `q` on `𝐏¹_k` and then comparing is comparing in each degree and
 then multiplying: the family is a map of graded objects for the two multiplications
 `Stacks.Monoidal.PowerSystem.mulIso` assembled from the canonical successor comparisons. -/
-public theorem curveTwistIso_mul (hE : IsExceptionalCurveOfFirstKind D k e) (p q : ℕ) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.curveTwistIso_mul (hE : Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) (p q : ℕ) :
     ((hE.curveTwistIso p).hom ⊗ₘ (hE.curveTwistIso q).hom) ≫
-        ((projectiveLineTwistPowerSystem k).mulIso p q).hom =
-      ((curvePowerSystem D k e).mulIso p q).hom ≫ (hE.curveTwistIso (p + q)).hom :=
-  PowerSystem.compare_mul (curvePowerSystem D k e) (projectiveLineTwistPowerSystem k)
+        ((Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k).mulIso p q).hom =
+      ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).mulIso p q).hom ≫ (hE.curveTwistIso (p + q)).hom :=
+  PowerSystem.compare_mul (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e) (Stacks.AlgebraicGeometry.projectiveLineTwistPowerSystem k)
     hE.curveTwistGenIso p q
 
 /-- **The multiplications of the two systems are associative**, as equalities of morphisms out
 of a twice-iterated tensor product. -/
-public theorem curvePowerSystem_mulIso_assoc (p q r : ℕ) :
-    (((curvePowerSystem D k e).mulIso p q).hom ▷ (curvePowerSystem D k e).obj r) ≫
-        ((curvePowerSystem D k e).mulIso (p + q) r).hom =
-      (α_ _ _ _).hom ≫ ((curvePowerSystem D k e).obj p ◁
-          ((curvePowerSystem D k e).mulIso q r).hom) ≫
-        ((curvePowerSystem D k e).mulIso p (q + r)).hom ≫
-          eqToHom (congrArg (curvePowerSystem D k e).obj (Nat.add_assoc p q r).symm) :=
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.curvePowerSystem_mulIso_assoc (p q r : ℕ) :
+    (((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).mulIso p q).hom ▷ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).obj r) ≫
+        ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).mulIso (p + q) r).hom =
+      (α_ _ _ _).hom ≫ ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).obj p ◁
+          ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).mulIso q r).hom) ≫
+        ((Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).mulIso p (q + r)).hom ≫
+          eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.curvePowerSystem D k e).obj (Nat.add_assoc p q r).symm) :=
   PowerSystem.mulIso_assoc _ p q r
 
 end IsExceptionalCurveOfFirstKind

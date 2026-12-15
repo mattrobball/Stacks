@@ -47,15 +47,17 @@ which are in the library, and the source states this implication only inside the
 * [Stacks Project, Tag 06FM](https://stacks.math.columbia.edu/tag/06FM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The object of the big fppf site of `S` underlying a field-valued point of a presheaf is a
 field object in the sense of Stacks 06D4: its underlying scheme *is* the spectrum of the field of
@@ -79,11 +81,11 @@ theorem exists_fieldValuedPoint_of_isFieldObject
       F.map g.op s = q.value := by
   obtain ⟨k, hk, ⟨ι⟩⟩ := hV
   let : Field k := hk
-  have hk' : B.Contains (Spec (.of k)) := by
-    change (Spec (CommRingCat.of k)).size < B.cutoff
+  have hk' : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of k))) < B.cutoff
     rw [← Scheme.size_congr ι]
     exact V.left.property
-  let gS : (Spec (CommRingCat.of k)) ⟶ S := ι.inv ≫ V.hom.hom
+  let gS : (AlgebraicGeometry.Spec (CommRingCat.of k)) ⟶ S := ι.inv ≫ V.hom.hom
   let W : BigFppfOver B S hS := Over.mk (⟨gS⟩ : B.obj hk' ⟶ B.obj hS)
   let g : W ⟶ V := Over.homMk (⟨ι.inv⟩ : B.obj hk' ⟶ V.left) (by ext; rfl)
   exact ⟨{ carrier := k, contained := hk', toBase := gS, value := F.map g.op s }, g, rfl⟩
@@ -99,49 +101,50 @@ corresponding field object; surjectivity on objects produces a field object `V`,
 section of `F` named by `x` then restricts to a field-valued point of `F` whose image under the
 induced morphism is dominated by the given point, so the two define the same point of `G`. -/
 theorem isSurjective_representingMap_of_isSurjectiveOnObjects
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (a : 𝒜 ⟶ 𝒞)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (ha : IsSurjectiveOnObjects B S hS 𝒜.val.p 𝒞.val.p
-      (CatFiberedInGroupoids.homFunctor a)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a)) :
     Space.IsSurjective B S hS (representingMap B S hS 𝒜 𝒞 F G eF eG a) := by
   intro p
   induction p using Quot.ind with
   | _ q =>
   have hy : 𝒞.val.p.obj (eG.inv.functor.obj
       (⟨q.siteObject, Discrete.mk q.value⟩ :
-        (presheafOfCategories (G ⋙ typeToCat)).obj)) = q.siteObject :=
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)) = q.siteObject :=
     Functor.congr_obj eG.inv.w _
   obtain ⟨V, hVfield, g, x, hx, α, hα⟩ := ha q.siteObject
     (isFieldObject_siteObject B S hS G q) _ hy
   obtain ⟨q', g', hq'⟩ := exists_fieldValuedPoint_of_isFieldObject B S hS F V hVfield
-    (PresheafOfCategories.sectionOfObj eF x hx)
+    (CategoryTheory.PresheafOfCategories.sectionOfObj eF x hx)
   refine ⟨q'.class B S hS F, ?_⟩
   rw [Space.pointsMap_class]
   refine Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS G
     ⟨_, Space.FieldValuedPoint.dominates_refl B S hS G _, ⟨g' ≫ g, ?_⟩⟩
-  have hax : 𝒞.val.p.obj ((CatFiberedInGroupoids.homFunctor a).obj x) = V :=
-    (Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p a) x).trans hx
+  have hax : 𝒞.val.p.obj ((CategoryTheory.CatFiberedInGroupoids.homFunctor a).obj x) = V :=
+    (Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a) x).trans hx
   have hstep : (representingMap B S hS 𝒜 𝒞 F G eF eG a).app (op V)
-      (PresheafOfCategories.sectionOfObj eF x hx) = G.map g.op q.value := by
+      (CategoryTheory.PresheafOfCategories.sectionOfObj eF x hx) = G.map g.op q.value := by
     rw [morphismSpaceEquiv_app_sectionOfObj B S hS 𝒜 𝒞 F G eF eG
-      ⟨CatFiberedInGroupoids.homFunctor a, CatFiberedInGroupoids.homFunctor_comp_p a⟩ x hx]
-    rw [PresheafOfCategories.sectionOfObj_map eG hy hax g α hα]
-    exact congrArg _ (PresheafOfCategories.sectionOfObj_inv_obj eG
+      ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor a, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a⟩ x hx]
+    rw [CategoryTheory.PresheafOfCategories.sectionOfObj_map eG hy hax g α hα]
+    exact congrArg _ (CategoryTheory.PresheafOfCategories.sectionOfObj_inv_obj eG
       (⟨q.siteObject, Discrete.mk q.value⟩ :
-        (presheafOfCategories (G ⋙ typeToCat)).obj))
+        (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj))
   change G.map (g' ≫ g).op q.value =
     (representingMap B S hS 𝒜 𝒞 F G eF eG a).app (op q'.siteObject) q'.value
   rw [← hq']
   have hnat := congrFun (congrArg (fun t => TypeCat.homEquiv t)
     ((representingMap B S hS 𝒜 𝒞 F G eF eG a).naturality g'.op))
-    (PresheafOfCategories.sectionOfObj eF x hx)
+    (CategoryTheory.PresheafOfCategories.sectionOfObj eF x hx)
   simp only [TypeCat.homEquiv_apply, ConcreteCategory.comp_apply] at hnat
   rw [hnat, hstep, op_comp, G.map_comp, types_comp_apply]
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

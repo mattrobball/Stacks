@@ -52,13 +52,15 @@ affine where the induction uses this.
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open Set TopologicalSpace
+open _root_.Set _root_.TopologicalSpace
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- **A nonempty closed subset of a Noetherian quasi-sober space has an irreducible closed
 subset, maximal among its irreducible subsets, with a generic point.** Such a subset is an
@@ -89,18 +91,19 @@ theorem exists_genericPoint_maximal_isIrreducible_subset {α : Type*} [Topologic
 end Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- **The datum restricted to an open `W` of the base is étale effective over an open `V` of `W`
 exactly when the datum itself is étale effective over an open `U` of the base cutting `V` out of
 `W`.** This is `AlgebraicGeometry.DescentDatum.isEtaleEffective_baseDatum_of_le_iff` with the
 preimage of `U` in `W` replaced by a name for it. -/
-theorem isEtaleEffective_baseDatum_baseDatum_iff (D : DescentDatum f) [Etale D.over.hom]
+theorem isEtaleEffective_baseDatum_baseDatum_iff (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
     {U W : S.Opens} (hUW : U ≤ W) {V : W.toScheme.Opens} (hV : W.ι ⁻¹ᵁ U = V) :
     ((D.baseDatum W).baseDatum V).IsEtaleEffective ↔ (D.baseDatum U).IsEtaleEffective := by
   subst hV
@@ -110,7 +113,7 @@ theorem isEtaleEffective_baseDatum_baseDatum_iff (D : DescentDatum f) [Etale D.o
 the base.** If the datum restricted to an open `W` of the base is étale effective over an open
 `V` of `W`, then the datum itself is étale effective over the image of `V` in the base, an open
 contained in `W` which cuts `V` out of `W` again. -/
-theorem exists_isEtaleEffective_baseDatum_of_baseDatum (D : DescentDatum f) [Etale D.over.hom]
+theorem exists_isEtaleEffective_baseDatum_of_baseDatum (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
     {W : S.Opens} {V : W.toScheme.Opens}
     (hV : ((D.baseDatum W).baseDatum V).IsEtaleEffective) :
     ∃ U : S.Opens, U ≤ W ∧ W.ι ⁻¹ᵁ U = V ∧ (D.baseDatum U).IsEtaleEffective :=
@@ -123,3 +126,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

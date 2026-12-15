@@ -48,55 +48,57 @@ property by Stacks 0GTB and the module by Stacks 01ZR part (1).
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `ℙⁿ_{S'}` is the base change of `ℙⁿ_S` along `g : S' ⟶ S`. -/
-private theorem isPullback_projectiveSpaceOver_map (n : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S) :
+private theorem isPullback_projectiveSpaceOver_map (n : ℕ) {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     IsPullback (projectiveSpaceOverMap n g) (projectiveSpaceOver n S' ↘ S')
       (projectiveSpaceOver n S ↘ S) g :=
   isPullback_projectiveSpaceOverMap n g
 
 /-- `projectiveSpaceOverMap n g` lies over `g`. -/
-private theorem projectiveSpaceOverMap_comp_fst (n : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S) :
+private theorem projectiveSpaceOverMap_comp_fst (n : ℕ) {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) :
     projectiveSpaceOverMap n g ≫ (projectiveSpaceOver n S ↘ S) =
       (projectiveSpaceOver n S' ↘ S') ≫ g :=
   projectiveSpaceOverMap_fst n g
 
 /-- The base change of a morphism of finite presentation to a compact space is compact. -/
-private theorem compactSpace_pullback_of_finitePresentation {S' S X : Scheme.{u}} (g : S' ⟶ S)
-    (f : X ⟶ S) [CompactSpace S'] (hf : FinitePresentation f) : CompactSpace ↥(pullback g f) :=
-  have : QuasiCompact (pullback.fst g f) :=
+private theorem compactSpace_pullback_of_finitePresentation {S' S X : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S)
+    (f : X ⟶ S) [CompactSpace S'] (hf : FinitePresentation f) : CompactSpace ↥(Limits.pullback g f) :=
+  have : AlgebraicGeometry.QuasiCompact (pullback.fst g f) :=
     (FinitePresentation.of_isPullback (IsPullback.of_hasPullback g f).flip hf).2.1
-  QuasiCompact.compactSpace_of_compactSpace (pullback.fst g f)
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (pullback.fst g f)
 
 /-- The base change of a morphism of finite presentation to a quasi-separated space is
 quasi-separated. -/
-private theorem quasiSeparatedSpace_pullback_of_finitePresentation {S' S X : Scheme.{u}}
+private theorem quasiSeparatedSpace_pullback_of_finitePresentation {S' S X : AlgebraicGeometry.Scheme.{u}}
     (g : S' ⟶ S) (f : X ⟶ S) [QuasiSeparatedSpace S'] (hf : FinitePresentation f) :
-    QuasiSeparatedSpace ↥(pullback g f) :=
-  have : QuasiSeparated (pullback.fst g f) :=
+    QuasiSeparatedSpace ↥(Limits.pullback g f) :=
+  have : AlgebraicGeometry.QuasiSeparated (pullback.fst g f) :=
     (FinitePresentation.of_isPullback (IsPullback.of_hasPullback g f).flip hf).2.2
-  quasiSeparatedSpace_of_quasiSeparated (pullback.fst g f)
+  AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (pullback.fst g f)
 
 /-- The base change of `ji : X_i ⟶ ℙⁿ_S` over `S` along `p : T ⟶ S` is an immersion if and only if
 the corresponding model `jt : X_t ⟶ ℙⁿ_T` of its base change is. -/
-private theorem isImmersion_overPullback_map_iff (n : ℕ) {S Xi : Scheme.{u}} (fi : Xi ⟶ S)
+private theorem isImmersion_overPullback_map_iff (n : ℕ) {S Xi : AlgebraicGeometry.Scheme.{u}} (fi : Xi ⟶ S)
     (ji : Xi ⟶ projectiveSpaceOver n S) (hji : ji ≫ (projectiveSpaceOver n S ↘ S) = fi)
-    {T Xt : Scheme.{u}} (p : T ⟶ S) (ft : Xt ⟶ T) (gt : Xt ⟶ Xi)
+    {T Xt : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ S) (ft : Xt ⟶ T) (gt : Xt ⟶ Xi)
     (jt : Xt ⟶ projectiveSpaceOver n T) (hpb : IsPullback gt ft fi p)
     (hjt : jt ≫ (projectiveSpaceOver n T ↘ T) = ft)
     (hgj : gt ≫ ji = jt ≫ projectiveSpaceOverMap n p) :
-    IsImmersion ((Over.pullback p).map
+    AlgebraicGeometry.IsImmersion ((Over.pullback p).map
       (Over.homMk ji hji : Over.mk fi ⟶ Over.mk (projectiveSpaceOver n S ↘ S))).left ↔
-      IsImmersion jt := by
+      AlgebraicGeometry.IsImmersion jt := by
   have hP := isPullback_projectiveSpaceOver_map n p
-  let ψ : pullback fi p ⟶ pullback (projectiveSpaceOver n S ↘ S) p :=
+  let ψ : Limits.pullback fi p ⟶ Limits.pullback (projectiveSpaceOver n S ↘ S) p :=
     ((Over.pullback p).map
       (Over.homMk ji hji : Over.mk fi ⟶ Over.mk (projectiveSpaceOver n S ↘ S))).left
   have h₁ : ψ ≫ pullback.fst (projectiveSpaceOver n S ↘ S) p = pullback.fst fi p ≫ ji :=
@@ -111,7 +113,7 @@ private theorem isImmersion_overPullback_map_iff (n : ℕ) {S Xi : Scheme.{u}} (
     · rw [Category.assoc, h₂, Category.assoc, IsPullback.isoPullback_hom_snd,
         IsPullback.isoPullback_hom_snd]
       exact hjt.symm
-  change IsImmersion ψ ↔ _
+  change AlgebraicGeometry.IsImmersion ψ ↔ _
   constructor
   · intro h
     have : jt = hpb.isoPullback.hom ≫ ψ ≫ hP.isoPullback.inv := by
@@ -126,22 +128,22 @@ private theorem isImmersion_overPullback_map_iff (n : ℕ) {S Xi : Scheme.{u}} (
 
 section Model
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-  {X : Scheme.{u}} (f : X ⟶ c.pt) (n : ℕ) (j : X ⟶ projectiveSpaceOver n c.pt)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (n : ℕ) (j : X ⟶ projectiveSpaceOver n c.pt)
   (hj : j ≫ (projectiveSpaceOver n c.pt ↘ c.pt) = f)
 
 include hj in
 /-- **Base change of a projective stage model.** A model `(X_i, f_i, g, j_i)` of `(X, f, j)`
 at the stage `i` gives one at every later stage `m ⟶ i`: the base change of `X_i` to `S_m`,
 with the base change of `j_i`. -/
-theorem exists_projectiveStageModel_baseChange {i m : I} (a : m ⟶ i) {Xi : Scheme.{u}}
+theorem exists_projectiveStageModel_baseChange {i m : I} (a : m ⟶ i) {Xi : AlgebraicGeometry.Scheme.{u}}
     (fi : Xi ⟶ D.obj i) (g : X ⟶ Xi) (ji : Xi ⟶ projectiveSpaceOver n (D.obj i))
     (hfi : FinitePresentation fi) (hpb : IsPullback g f fi (c.π.app i))
     (hji : ji ≫ (projectiveSpaceOver n (D.obj i) ↘ D.obj i) = fi)
     (hgj : g ≫ ji = j ≫ projectiveSpaceOverMap n (c.π.app i))
-    (g' : X ⟶ pullback (D.map a) fi) (hg'₁ : g' ≫ pullback.fst (D.map a) fi = f ≫ c.π.app m)
+    (g' : X ⟶ Limits.pullback (D.map a) fi) (hg'₁ : g' ≫ pullback.fst (D.map a) fi = f ≫ c.π.app m)
     (hg'₂ : g' ≫ pullback.snd (D.map a) fi = g) :
-    ∃ jm : pullback (D.map a) fi ⟶ projectiveSpaceOver n (D.obj m),
+    ∃ jm : Limits.pullback (D.map a) fi ⟶ projectiveSpaceOver n (D.obj m),
       FinitePresentation (pullback.fst (D.map a) fi) ∧
       IsPullback g' f (pullback.fst (D.map a) fi) (c.π.app m) ∧
       jm ≫ (projectiveSpaceOver n (D.obj m) ↘ D.obj m) = pullback.fst (D.map a) fi ∧
@@ -172,7 +174,7 @@ theorem exists_projectiveStageModel_baseChange {i m : I} (a : m ⟶ i) {Xi : Sch
     rw [hjm₂, hji]
     exact ht
 
-variable [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+variable [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
 
 include hj in
@@ -180,19 +182,19 @@ include hj in
 change of a scheme `X_i` of finite presentation over a stage `S_i`, and `X ⟶ ℙⁿ_S` is the base
 change of a morphism `X_i ⟶ ℙⁿ_{S_i}` over `S_i`. -/
 theorem exists_projectiveStageModel (hc : IsLimit c) (hf : FinitePresentation f) :
-    ∃ (i : I) (Xi : Scheme.{u}) (fi : Xi ⟶ D.obj i) (g : X ⟶ Xi)
+    ∃ (i : I) (Xi : AlgebraicGeometry.Scheme.{u}) (fi : Xi ⟶ D.obj i) (g : X ⟶ Xi)
       (ji : Xi ⟶ projectiveSpaceOver n (D.obj i)),
       FinitePresentation fi ∧ IsPullback g f fi (c.π.app i) ∧
       ji ≫ (projectiveSpaceOver n (D.obj i) ↘ D.obj i) = fi ∧
       g ≫ ji = j ≫ projectiveSpaceOverMap n (c.π.app i) := by
   obtain ⟨i₀, X₀, f₀, g₀, hf₀, hpb₀⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation D c hc f hf
-  have : QuasiCompact f₀ := hf₀.2.1
-  have : QuasiSeparated f₀ := hf₀.2.2
+  have : AlgebraicGeometry.QuasiCompact f₀ := hf₀.2.1
+  have : AlgebraicGeometry.QuasiSeparated f₀ := hf₀.2.2
   let E := Scheme.baseChangeDiagram D i₀ (Over.mk f₀)
   let cE := Scheme.baseChangeCone D i₀ (Over.mk f₀) c
   have hcE : IsLimit cE := Scheme.isLimitBaseChangeCone D i₀ (Over.mk f₀) c hc
-  let πE : ∀ m : Over i₀, pullback (c.π.app i₀) f₀ ⟶ pullback (D.map m.hom) f₀ :=
+  let πE : ∀ m : Over i₀, Limits.pullback (c.π.app i₀) f₀ ⟶ Limits.pullback (D.map m.hom) f₀ :=
     fun m => cE.π.app m
   have hπ₁ : ∀ m : Over i₀, πE m ≫ pullback.fst (D.map m.hom) f₀ =
       pullback.fst (c.π.app i₀) f₀ ≫ c.π.app m.left :=
@@ -200,16 +202,16 @@ theorem exists_projectiveStageModel (hc : IsLimit c) (hf : FinitePresentation f)
   have hπ₂ : ∀ m : Over i₀, πE m ≫ pullback.snd (D.map m.hom) f₀ =
       pullback.snd (c.π.app i₀) f₀ :=
     fun m => Scheme.baseChangeCone_π_snd D i₀ (Over.mk f₀) c m
-  have : ∀ {a b : Over i₀} (e : a ⟶ b), IsAffineHom (E.map e) := fun e =>
+  have : ∀ {a b : Over i₀} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (E.map e) := fun e =>
     Scheme.isAffineHom_baseChangeDiagram_map D i₀ _ e
   have : ∀ a : Over i₀, CompactSpace (E.obj a) := fun a =>
     compactSpace_pullback_of_finitePresentation (D.map a.hom) f₀ hf₀
   have : ∀ a : Over i₀, QuasiSeparatedSpace (E.obj a) := fun a =>
     quasiSeparatedSpace_pullback_of_finitePresentation (D.map a.hom) f₀ hf₀
-  let φ : X ≅ pullback (c.π.app i₀) f₀ := hpb₀.flip.isoPullback
+  let φ : X ≅ Limits.pullback (c.π.app i₀) f₀ := hpb₀.flip.isoPullback
   have hφ₁ : φ.hom ≫ pullback.fst (c.π.app i₀) f₀ = f := hpb₀.flip.isoPullback_hom_fst
   have hφ₂ : φ.hom ≫ pullback.snd (c.π.app i₀) f₀ = g₀ := hpb₀.flip.isoPullback_hom_snd
-  let a : pullback (c.π.app i₀) f₀ ⟶ projectiveSpaceOver n (D.obj i₀) :=
+  let a : Limits.pullback (c.π.app i₀) f₀ ⟶ projectiveSpaceOver n (D.obj i₀) :=
     φ.inv ≫ j ≫ projectiveSpaceOverMap n (c.π.app i₀)
   have ha : cE.π ≫ Scheme.baseChangeStructureMap D i₀ (Over.mk f₀) =
       (Functor.const _).map (a ≫ (projectiveSpaceOver n (D.obj i₀) ↘ D.obj i₀)) := by
@@ -220,12 +222,12 @@ theorem exists_projectiveStageModel (hc : IsLimit c) (hf : FinitePresentation f)
     simp only [a, Category.assoc, projectiveSpaceOverMap_comp_fst]
     rw [← Category.assoc j, hj, ← hφ₁]
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
-  have : LocallyOfFinitePresentation (projectiveSpaceOver n (D.obj i₀) ↘ D.obj i₀) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (projectiveSpaceOver n (D.obj i₀) ↘ D.obj i₀) :=
     (ProjectiveQuot.finitePresentation_projectiveSpaceOver n (D.obj i₀)).1
-  obtain ⟨m, b, hb₁, hb₂⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation E
+  obtain ⟨m, b, hb₁, hb₂⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation E
     (Scheme.baseChangeStructureMap D i₀ (Over.mk f₀))
     (projectiveSpaceOver n (D.obj i₀) ↘ D.obj i₀) cE hcE a ha
-  let b' : pullback (D.map m.hom) f₀ ⟶ projectiveSpaceOver n (D.obj i₀) := b
+  let b' : Limits.pullback (D.map m.hom) f₀ ⟶ projectiveSpaceOver n (D.obj i₀) := b
   have hb₂' : b' ≫ (projectiveSpaceOver n (D.obj i₀) ↘ D.obj i₀) =
       pullback.snd (D.map m.hom) f₀ ≫ f₀ := hb₂
   have hb₁' : πE m ≫ b' = a := hb₁
@@ -235,12 +237,12 @@ theorem exists_projectiveStageModel (hc : IsLimit c) (hf : FinitePresentation f)
     rw [hb₂', pullback.condition]
   have ht : IsPullback (pullback.snd (D.map m.hom) f₀) (pullback.fst (D.map m.hom) f₀) f₀
       (D.map m.hom) := (IsPullback.of_hasPullback (D.map m.hom) f₀).flip
-  let g : X ⟶ pullback (D.map m.hom) f₀ := φ.hom ≫ πE m
+  let g : X ⟶ Limits.pullback (D.map m.hom) f₀ := φ.hom ≫ πE m
   have hg₁ : g ≫ pullback.fst (D.map m.hom) f₀ = f ≫ c.π.app m.left := by
     rw [Category.assoc, hπ₁ m, ← Category.assoc, hφ₁]
   have hg₂ : g ≫ pullback.snd (D.map m.hom) f₀ = g₀ := by
     rw [Category.assoc, hπ₂ m, hφ₂]
-  refine ⟨m.left, pullback (D.map m.hom) f₀, pullback.fst (D.map m.hom) f₀, g, hP.lift b' _ hw,
+  refine ⟨m.left, Limits.pullback (D.map m.hom) f₀, pullback.fst (D.map m.hom) f₀, g, hP.lift b' _ hw,
     FinitePresentation.of_isPullback ht hf₀, ?_, hP.lift_snd _ _ hw, ?_⟩
   · have hs : IsPullback (g ≫ pullback.snd (D.map m.hom) f₀) f f₀
         (c.π.app m.left ≫ D.map m.hom) := by rw [c.w m.hom, hg₂]; exact hpb₀
@@ -257,28 +259,28 @@ include hj in
 /-- **The immersion descends** (Stacks 0GTB): a projective stage model of an immersion
 `j : X ⟶ ℙⁿ_S` is, at a later stage, a model by an immersion. -/
 theorem exists_projectiveStageModel_isImmersion [EssentiallySmall.{u} I] (hc : IsLimit c)
-    [IsImmersion j] {i : I} {Xi : Scheme.{u}}
+    [AlgebraicGeometry.IsImmersion j] {i : I} {Xi : AlgebraicGeometry.Scheme.{u}}
     (fi : Xi ⟶ D.obj i) (g : X ⟶ Xi) (ji : Xi ⟶ projectiveSpaceOver n (D.obj i))
     (hfi : FinitePresentation fi) (hpb : IsPullback g f fi (c.π.app i))
     (hji : ji ≫ (projectiveSpaceOver n (D.obj i) ↘ D.obj i) = fi)
     (hgj : g ≫ ji = j ≫ projectiveSpaceOverMap n (c.π.app i)) :
-    ∃ (k : I) (Xk : Scheme.{u}) (fk : Xk ⟶ D.obj k) (g' : X ⟶ Xk)
+    ∃ (k : I) (Xk : AlgebraicGeometry.Scheme.{u}) (fk : Xk ⟶ D.obj k) (g' : X ⟶ Xk)
       (jk : Xk ⟶ projectiveSpaceOver n (D.obj k)),
       FinitePresentation fk ∧ IsPullback g' f fk (c.π.app k) ∧
       jk ≫ (projectiveSpaceOver n (D.obj k) ↘ D.obj k) = fk ∧
-      g' ≫ jk = j ≫ projectiveSpaceOverMap n (c.π.app k) ∧ IsImmersion jk := by
-  have : QuasiCompact fi := hfi.2.1
-  have : QuasiSeparated fi := hfi.2.2
-  have : LocallyOfFinitePresentation fi := hfi.1
-  have : CompactSpace Xi := QuasiCompact.compactSpace_of_compactSpace fi
-  have : QuasiSeparatedSpace Xi := quasiSeparatedSpace_of_quasiSeparated fi
+      g' ≫ jk = j ≫ projectiveSpaceOverMap n (c.π.app k) ∧ AlgebraicGeometry.IsImmersion jk := by
+  have : AlgebraicGeometry.QuasiCompact fi := hfi.2.1
+  have : AlgebraicGeometry.QuasiSeparated fi := hfi.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fi := hfi.1
+  have : CompactSpace Xi := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace fi
+  have : QuasiSeparatedSpace Xi := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated fi
   have hPfp := ProjectiveQuot.finitePresentation_projectiveSpaceOver n (D.obj i)
-  have : QuasiCompact (projectiveSpaceOver n (D.obj i) ↘ D.obj i) := hPfp.2.1
-  have : QuasiSeparated (projectiveSpaceOver n (D.obj i) ↘ D.obj i) := hPfp.2.2
+  have : AlgebraicGeometry.QuasiCompact (projectiveSpaceOver n (D.obj i) ↘ D.obj i) := hPfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated (projectiveSpaceOver n (D.obj i) ↘ D.obj i) := hPfp.2.2
   have : CompactSpace (projectiveSpaceOver n (D.obj i)) :=
-    QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n (D.obj i) ↘ D.obj i)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (projectiveSpaceOver n (D.obj i) ↘ D.obj i)
   have : QuasiSeparatedSpace (projectiveSpaceOver n (D.obj i)) :=
-    quasiSeparatedSpace_of_quasiSeparated (projectiveSpaceOver n (D.obj i) ↘ D.obj i)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (projectiveSpaceOver n (D.obj i) ↘ D.obj i)
   let X₀ : Over (D.obj i) := Over.mk fi
   let Y₀ : Over (D.obj i) := Over.mk (projectiveSpaceOver n (D.obj i) ↘ D.obj i)
   let f₀ : X₀ ⟶ Y₀ := Over.homMk ji hji
@@ -288,17 +290,17 @@ theorem exists_projectiveStageModel_isImmersion [EssentiallySmall.{u} I] (hc : I
     inferInstanceAs (CompactSpace (projectiveSpaceOver n (D.obj i)))
   have : QuasiSeparatedSpace Y₀.left :=
     inferInstanceAs (QuasiSeparatedSpace (projectiveSpaceOver n (D.obj i)))
-  have : LocallyOfFiniteType f₀.left := by
-    have : LocallyOfFiniteType (ji ≫ (projectiveSpaceOver n (D.obj i) ↘ D.obj i)) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀.left := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (ji ≫ (projectiveSpaceOver n (D.obj i) ↘ D.obj i)) := by
       rw [hji]; infer_instance
-    exact locallyOfFiniteType_of_comp ji (projectiveSpaceOver n (D.obj i) ↘ D.obj i)
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp ji (projectiveSpaceOver n (D.obj i) ↘ D.obj i)
   -- over the limit, the base change of `f₀` is `j`
-  have hlim : IsImmersion ((Over.pullback (c.π.app i)).map f₀).left :=
+  have hlim : AlgebraicGeometry.IsImmersion ((Over.pullback (c.π.app i)).map f₀).left :=
     (isImmersion_overPullback_map_iff n fi ji hji (c.π.app i) f g j hpb hj hgj).2 inferInstance
   obtain ⟨k, hk, hk'⟩ := exists_isImmersion_baseChange_of_isLimit D c hc i X₀ Y₀ f₀
   have hw : (f ≫ c.π.app k) ≫ D.map hk = g ≫ fi := by
     rw [Category.assoc, c.w hk, hpb.w]
-  let g' : X ⟶ pullback (D.map hk) fi := pullback.lift _ _ hw
+  let g' : X ⟶ Limits.pullback (D.map hk) fi := pullback.lift _ _ hw
   obtain ⟨jk, hfk, hpbk, hjk, hgjk, hjk₁, -⟩ := exists_projectiveStageModel_baseChange D c f n j
     hj hk fi g ji hfi hpb hji hgj g' (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
   refine ⟨k, _, _, g', jk, hfk, hpbk, hjk, hgjk, ?_⟩
@@ -308,24 +310,24 @@ theorem exists_projectiveStageModel_isImmersion [EssentiallySmall.{u} I] (hc : I
 include hj in
 /-- **The module descends** (Stacks 01ZR part (1)): a projective stage model by an immersion
 carries, at a later stage, a module of finite presentation whose pullback to `X` is `N`. -/
-theorem exists_projectiveStageModel_module (hc : IsLimit c) {k : I} {Xk : Scheme.{u}}
+theorem exists_projectiveStageModel_module (hc : IsLimit c) {k : I} {Xk : AlgebraicGeometry.Scheme.{u}}
     (fk : Xk ⟶ D.obj k) (g : X ⟶ Xk) (jk : Xk ⟶ projectiveSpaceOver n (D.obj k))
     (hfk : FinitePresentation fk) (hpb : IsPullback g f fk (c.π.app k))
     (hjk : jk ≫ (projectiveSpaceOver n (D.obj k) ↘ D.obj k) = fk)
-    (hgj : g ≫ jk = j ≫ projectiveSpaceOverMap n (c.π.app k)) (himm : IsImmersion jk)
+    (hgj : g ≫ jk = j ≫ projectiveSpaceOverMap n (c.π.app k)) (himm : AlgebraicGeometry.IsImmersion jk)
     (N : X.Modules) [N.IsFinitePresentation] :
-    ∃ (m : I) (Xm : Scheme.{u}) (fm : Xm ⟶ D.obj m) (g' : X ⟶ Xm)
+    ∃ (m : I) (Xm : AlgebraicGeometry.Scheme.{u}) (fm : Xm ⟶ D.obj m) (g' : X ⟶ Xm)
       (jm : Xm ⟶ projectiveSpaceOver n (D.obj m)) (Nm : Xm.Modules),
       FinitePresentation fm ∧ IsPullback g' f fm (c.π.app m) ∧
       jm ≫ (projectiveSpaceOver n (D.obj m) ↘ D.obj m) = fm ∧
-      g' ≫ jm = j ≫ projectiveSpaceOverMap n (c.π.app m) ∧ IsImmersion jm ∧
-      Nm.IsFinitePresentation ∧ Nonempty (N ≅ (Scheme.Modules.pullback g').obj Nm) := by
-  have : QuasiCompact fk := hfk.2.1
-  have : QuasiSeparated fk := hfk.2.2
+      g' ≫ jm = j ≫ projectiveSpaceOverMap n (c.π.app m) ∧ AlgebraicGeometry.IsImmersion jm ∧
+      Nm.IsFinitePresentation ∧ Nonempty (N ≅ (AlgebraicGeometry.Scheme.Modules.pullback g').obj Nm) := by
+  have : AlgebraicGeometry.QuasiCompact fk := hfk.2.1
+  have : AlgebraicGeometry.QuasiSeparated fk := hfk.2.2
   let E := Scheme.baseChangeDiagram D k (Over.mk fk)
   let cE := Scheme.baseChangeCone D k (Over.mk fk) c
   have hcE : IsLimit cE := Scheme.isLimitBaseChangeCone D k (Over.mk fk) c hc
-  let πE : ∀ m : Over k, pullback (c.π.app k) fk ⟶ pullback (D.map m.hom) fk :=
+  let πE : ∀ m : Over k, Limits.pullback (c.π.app k) fk ⟶ Limits.pullback (D.map m.hom) fk :=
     fun m => cE.π.app m
   have hπ₁ : ∀ m : Over k, πE m ≫ pullback.fst (D.map m.hom) fk =
       pullback.fst (c.π.app k) fk ≫ c.π.app m.left :=
@@ -333,20 +335,20 @@ theorem exists_projectiveStageModel_module (hc : IsLimit c) {k : I} {Xk : Scheme
   have hπ₂ : ∀ m : Over k, πE m ≫ pullback.snd (D.map m.hom) fk =
       pullback.snd (c.π.app k) fk :=
     fun m => Scheme.baseChangeCone_π_snd D k (Over.mk fk) c m
-  have : ∀ {a b : Over k} (e : a ⟶ b), IsAffineHom (E.map e) := fun e =>
+  have : ∀ {a b : Over k} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (E.map e) := fun e =>
     Scheme.isAffineHom_baseChangeDiagram_map D k _ e
   have : ∀ a : Over k, CompactSpace (E.obj a) := fun a =>
     compactSpace_pullback_of_finitePresentation (D.map a.hom) fk hfk
   have : ∀ a : Over k, QuasiSeparatedSpace (E.obj a) := fun a =>
     quasiSeparatedSpace_pullback_of_finitePresentation (D.map a.hom) fk hfk
-  let φ : X ≅ pullback (c.π.app k) fk := hpb.flip.isoPullback
+  let φ : X ≅ Limits.pullback (c.π.app k) fk := hpb.flip.isoPullback
   have hφ₁ : φ.hom ≫ pullback.fst (c.π.app k) fk = f := hpb.flip.isoPullback_hom_fst
   have hφ₂ : φ.hom ≫ pullback.snd (c.π.app k) fk = g := hpb.flip.isoPullback_hom_snd
   have hX : IsLimit (cE.extend φ.hom) := @IsLimit.extendIso _ _ _ _ _ cE X φ.hom φ.isIso_hom hcE
   obtain ⟨m, Nm, hNm, ⟨eN⟩⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_isFinitePresentation_pullback_iso_of_qcqs E
       (cE.extend φ.hom) hX N
-  let g' : X ⟶ pullback (D.map m.hom) fk := φ.hom ≫ πE m
+  let g' : X ⟶ Limits.pullback (D.map m.hom) fk := φ.hom ≫ πE m
   have hg'₁ : g' ≫ pullback.fst (D.map m.hom) fk = f ≫ c.π.app m.left := by
     rw [Category.assoc, hπ₁ m, ← Category.assoc, hφ₁]
   have hg'₂ : g' ≫ pullback.snd (D.map m.hom) fk = g := by
@@ -365,13 +367,13 @@ presentation with `X = X_i ×_{S_i} S` (through `g : X ⟶ X_i`), an immersion
 `j_i : X_i ⟶ ℙⁿ_{S_i}` over `S_i` with `g ≫ j_i = j ≫ (ℙⁿ_S ⟶ ℙⁿ_{S_i})`, and an
 `𝒪_{X_i}`-module of finite presentation `N_i` with `N ≅ g^* N_i`. -/
 theorem exists_projectiveImmersionStageModel_of_isLimit [EssentiallySmall.{u} I] (hc : IsLimit c)
-    (hf : FinitePresentation f) [IsImmersion j] (N : X.Modules) [N.IsFinitePresentation] :
-    ∃ (i : I) (Xi : Scheme.{u}) (fi : Xi ⟶ D.obj i) (g : X ⟶ Xi)
+    (hf : FinitePresentation f) [AlgebraicGeometry.IsImmersion j] (N : X.Modules) [N.IsFinitePresentation] :
+    ∃ (i : I) (Xi : AlgebraicGeometry.Scheme.{u}) (fi : Xi ⟶ D.obj i) (g : X ⟶ Xi)
       (ji : Xi ⟶ projectiveSpaceOver n (D.obj i)) (Ni : Xi.Modules),
       FinitePresentation fi ∧ IsPullback g f fi (c.π.app i) ∧
       ji ≫ (projectiveSpaceOver n (D.obj i) ↘ D.obj i) = fi ∧
-      g ≫ ji = j ≫ projectiveSpaceOverMap n (c.π.app i) ∧ IsImmersion ji ∧
-      Ni.IsFinitePresentation ∧ Nonempty (N ≅ (Scheme.Modules.pullback g).obj Ni) := by
+      g ≫ ji = j ≫ projectiveSpaceOverMap n (c.π.app i) ∧ AlgebraicGeometry.IsImmersion ji ∧
+      Ni.IsFinitePresentation ∧ Nonempty (N ≅ (AlgebraicGeometry.Scheme.Modules.pullback g).obj Ni) := by
   obtain ⟨i, Xi, fi, g, ji, hfi, hpb, hji, hgj⟩ := exists_projectiveStageModel D c f n j hj hc hf
   obtain ⟨k, Xk, fk, g', jk, hfk, hpbk, hjk, hgjk, himm⟩ :=
     exists_projectiveStageModel_isImmersion D c f n j hj hc fi g ji hfi hpb hji hgj
@@ -382,3 +384,4 @@ end Model
 end AlgebraicGeometry
 
 end
+end Stacks

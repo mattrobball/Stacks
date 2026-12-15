@@ -34,7 +34,8 @@ in degree zero by the bounds of [Stacks, Tag 0E9Q], the fibres of `P → A` bein
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -221,3 +222,4 @@ theorem flat_homology_upperShriekFunctor_unit_of_quasiFinite_mvPolynomial {a : R
   exact @Module.Flat.of_linearEquiv R _ _ _ _ _ _ _ hflat (eH (-(d : ℤ))).symm.toLinearEquiv
 
 end Dualizing
+end Stacks

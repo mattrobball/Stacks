@@ -20,13 +20,15 @@ The component of the exterior algebra of a product `M × N` in bidegree `(i, j)`
 tensor product of the exterior powers of `M` and `N`, together with its values on wedges.
 -/
 
+namespace Stacks
 public noncomputable section
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 open Polynomial
 open scoped TensorProduct
-open scoped KaehlerDifferential
+open scoped KaehlerDifferential _root_.KaehlerDifferential
 
 variable {p t : ℕ} {Λ R S : Type*} [CommRing Λ] [CommRing R] [CommRing S]
   [Algebra Λ R] [Algebra Λ S] [Algebra R S] [IsScalarTower Λ R S]
@@ -139,7 +141,7 @@ theorem exteriorProductComponent_apply_inl {K : Type u₁} {M : Type u₂}
       (ExteriorAlgebra.ιMulti K (i + 1) u) ᵍ⊗ₜ[K]
         (ExteriorAlgebra.ιMulti K 0 (Fin.elim0 : Fin 0 → N)) := by
     have h := prodEquivTensor_ιMulti_append (K := K) (M := M) (N := N) (i + 1) 0 u Fin.elim0
-    rwa [show LinearMap.inr K M N ∘ (Fin.elim0 : Fin 0 → N) = Fin.elim0 from funext fun j =>
+    rwa [show LinearMap.inr K M N ∘ (Fin.elim0 : Fin 0 → N) = Fin.elim0 from _root_.funext fun j =>
       j.elim0, Fin.append_elim0] at h
   rw [exteriorProductComponent_apply_eq]
   change (TensorProduct.map _ _) (GradedTensorProduct.auxEquiv K _ _
@@ -159,3 +161,4 @@ theorem exteriorProductComponent_apply_inl {K : Type u₁} {M : Type u₂}
 end KaehlerDifferential
 
 end
+end Stacks

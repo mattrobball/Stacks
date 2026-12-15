@@ -41,13 +41,15 @@ the degree-`n` term for `B`.
 * [Stacks Project, Tag 08SD](https://stacks.math.columbia.edu/tag/08SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite Simplicial
 
 universe u v
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 
 /-- The standard resolution of `C` over `A`, base changed along the standard
@@ -135,7 +137,7 @@ private lemma isPolynomialAlgebra_of_rename {A : Type u} [CommRing A] {R : Type 
 
 private theorem standardResolutionIterate_map_injective {A : Type u} [CommRing A]
     {B C : CommAlgCat.{max u v} A} (f : B ⟶ C) (hf : Function.Injective f.hom) :
-    ∀ n : ℕ, Function.Injective ((((polynomialComonad A).toFunctor.iterate n).map f).hom) := by
+    ∀ n : ℕ, Function.Injective ((((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor n)).map f).hom) := by
   intro n
   induction n with
   | zero => exact hf
@@ -143,14 +145,14 @@ private theorem standardResolutionIterate_map_injective {A : Type u} [CommRing A
 
 private theorem standardResolutionIterate_isPolynomialAlgebra {A : Type u} [CommRing A]
     {B C : CommAlgCat.{max u v} A} (f : B ⟶ C) (hf : Function.Injective f.hom) (n : ℕ) :
-    let P := ((polynomialComonad A).toFunctor.iterate (n + 1)).obj B
-    let Q := ((polynomialComonad A).toFunctor.iterate (n + 1)).obj C
-    letI : Algebra P Q := ((((polynomialComonad A).toFunctor.iterate
-      (n + 1)).map f).hom).toRingHom.toAlgebra
+    let P := ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (n + 1))).obj B
+    let Q := ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (n + 1))).obj C
+    letI : Algebra P Q := ((((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor
+      (n + 1))).map f).hom).toRingHom.toAlgebra
     IsPolynomialAlgebra P (CommAlgCat.of P Q) := by
-  let R := ((polynomialComonad A).toFunctor.iterate n).obj B
-  let S := ((polynomialComonad A).toFunctor.iterate n).obj C
-  let g : R →ₐ[A] S := (((polynomialComonad A).toFunctor.iterate n).map f).hom
+  let R := ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor n)).obj B
+  let S := ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor n)).obj C
+  let g : R →ₐ[A] S := (((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor n)).map f).hom
   let _ : Algebra (MvPolynomial R A) (MvPolynomial S A) :=
     (MvPolynomial.rename g).toRingHom.toAlgebra
   change ∃ ι, Nonempty
@@ -178,7 +180,7 @@ private theorem standardResolution_map_eq_iterate_map {A : Type u} [CommRing A]
     let eC := standardResolution_obj A C n
     (((standardResolutionFunctor A).map f).left.app
       (Opposite.op (SimplexCategory.mk n))) =
-      eqToHom eB ≫ (((polynomialComonad A).toFunctor.iterate (n + 1)).map f) ≫
+      eqToHom eB ≫ (((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (n + 1))).map f) ≫
         eqToHom eC.symm := by
   simpa [standardResolutionFunctor] using Functor.congr_hom (standardEndofunctor_obj A n) f
 
@@ -198,13 +200,13 @@ theorem standardResolution_isPolynomialAlgebra
   let k := n.unop.len
   have hn : n = Opposite.op (SimplexCategory.mk k) := rfl
   have eB : (standardResolution A B).left.obj n =
-      ((polynomialComonad A).toFunctor.iterate (k + 1)).obj B :=
+      ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (k + 1))).obj B :=
     standardResolution_obj A B k
   have eC : (standardResolution A C).left.obj n =
-      ((polynomialComonad A).toFunctor.iterate (k + 1)).obj C :=
+      ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (k + 1))).obj C :=
     standardResolution_obj A C k
   let m := ((standardResolutionFunctor A).map f).left.app n
-  let g := ((polynomialComonad A).toFunctor.iterate (k + 1)).map f
+  let g := ((CategoryTheory.Functor.iterate (polynomialComonad A).toFunctor (k + 1))).map f
   have hm : m = eqToHom eB ≫ g ≫ eqToHom eC.symm := by
     simpa [m, g, hn] using standardResolution_map_eq_iterate_map f k
   exact isPolynomialAlgebra_transport _ _ _ _ eB eC m g hm
@@ -213,3 +215,4 @@ theorem standardResolution_isPolynomialAlgebra
 end CommAlgCat
 
 end
+end Stacks

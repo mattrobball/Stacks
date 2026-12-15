@@ -157,14 +157,14 @@ arrow, and it is *determined* by them. -/
 underlying arrow of the ambient groupoid. -/
 def restrictionLift {U' T : Over S} (g : U' ⟶ H.objects) (s t : T ⟶ U')
     (a : T ⟶ H.arrows) (hs : s ≫ g = a ≫ H.source) (ht : t ≫ g = a ≫ H.target) :
-    T ⟶ restrictionArrows H g :=
+    T ⟶ AlgebraicGeometry.restrictionArrows H g :=
   pullback.lift (pullback.lift t a ht) (pullback.lift a s hs.symm)
     ((pullback.lift_snd _ _ _).trans (pullback.lift_fst _ _ _).symm)
 
 /-- The source of `Stacks.Groupoids.GroupoidScheme.restrictionLift` is the prescribed one. -/
 private theorem restrictionLift_source {U' T : Over S} (g : U' ⟶ H.objects) (s t : T ⟶ U')
     (a : T ⟶ H.arrows) (hs : s ≫ g = a ≫ H.source) (ht : t ≫ g = a ≫ H.target) :
-    restrictionLift g s t a hs ht ≫ restrictionSource H g = s :=
+    restrictionLift g s t a hs ht ≫ AlgebraicGeometry.restrictionSource H g = s :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ pullback.snd H.source g) (pullback.lift_snd _ _ _)).trans
       (pullback.lift_snd _ _ _))
@@ -172,7 +172,7 @@ private theorem restrictionLift_source {U' T : Over S} (g : U' ⟶ H.objects) (s
 /-- The target of `Stacks.Groupoids.GroupoidScheme.restrictionLift` is the prescribed one. -/
 private theorem restrictionLift_target {U' T : Over S} (g : U' ⟶ H.objects) (s t : T ⟶ U')
     (a : T ⟶ H.arrows) (hs : s ≫ g = a ≫ H.source) (ht : t ≫ g = a ≫ H.target) :
-    restrictionLift g s t a hs ht ≫ restrictionTarget H g = t :=
+    restrictionLift g s t a hs ht ≫ AlgebraicGeometry.restrictionTarget H g = t :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ pullback.fst g H.target) (pullback.lift_fst _ _ _)).trans
       (pullback.lift_fst _ _ _))
@@ -181,7 +181,7 @@ private theorem restrictionLift_target {U' T : Over S} (g : U' ⟶ H.objects) (s
 prescribed one. -/
 private theorem restrictionLift_arrow {U' T : Over S} (g : U' ⟶ H.objects) (s t : T ⟶ U')
     (a : T ⟶ H.arrows) (hs : s ≫ g = a ≫ H.source) (ht : t ≫ g = a ≫ H.target) :
-    restrictionLift g s t a hs ht ≫ restrictionArrowsToArrows H g = a :=
+    restrictionLift g s t a hs ht ≫ AlgebraicGeometry.restrictionArrowsToArrows H g = a :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ pullback.snd g H.target) (pullback.lift_fst _ _ _)).trans
       (pullback.lift_snd _ _ _))
@@ -210,7 +210,7 @@ private theorem restriction_hom_ext' {U' : Over S} (g : U' ⟶ H.objects)
 /-- For a restriction along an open immersion the canonical morphism to the ambient arrow scheme
 is an open immersion: it is the composite of two base changes of the restricting morphism. -/
 private theorem restrictionArrowsToArrows_isOpenImmersion {U' : Over S} (g : U' ⟶ H.objects)
-    [IsOpenImmersion g.left] : IsOpenImmersion (restrictionArrowsToArrows H g).left := by
+    [IsOpenImmersion g.left] : IsOpenImmersion (AlgebraicGeometry.restrictionArrowsToArrows H g).left := by
   have hg : IsOpenImmersion ((Over.forget S).map g) := by
     change IsOpenImmersion g.left
     infer_instance
@@ -451,7 +451,7 @@ theorem isFinite_invariantOpen_target :
     IsFinite (restrictInvariantOpen P.subgroupoid V hV).target.left := by
   have hsrc := isFinite_invariantOpen_source P V hV
   have hiso : IsIso (restrictInvariantOpen P.subgroupoid V hV).inverse.left :=
-    groupoidInverse_left_isIso _
+    AlgebraicGeometry.groupoidInverse_left_isIso _
   rw [← (restrictInvariantOpen P.subgroupoid V hV).source_inverse]
   change IsFinite ((restrictInvariantOpen P.subgroupoid V hV).inverse.left ≫
     (restrictInvariantOpen P.subgroupoid V hV).source.left)
@@ -804,7 +804,7 @@ theorem exists_isAffineOpen_isInvariantOpen_of_openFiniteSubgroupoid
   have hqEt : Etale (P.inclusion.mapObjects ≫ R'.hom.mapObjects).left := by
     rw [Over.comp_left]
     infer_instance
-  obtain ⟨hqLft, hqLqf⟩ := locallyQuasiFinite_of_etale
+  obtain ⟨hqLft, hqLqf⟩ := AlgebraicGeometry.locallyQuasiFinite_of_etale
     (P.inclusion.mapObjects ≫ R'.hom.mapObjects).left
   -- the given point read on the object scheme of the subgroupoid
   have hpointMap : P.inclusion.mapObjects.left.base
@@ -817,7 +817,7 @@ theorem exists_isAffineOpen_isInvariantOpen_of_openFiniteSubgroupoid
       (P.subgroupoid.source.left.base ⁻¹'
         {(eqToHom P.objects_eq.symm).left.base x})).Finite :=
     (P.subgroupoid.source.left.finite_preimage_singleton _).image _
-  obtain ⟨W, hWaff, hWsub⟩ := exists_isAffineOpen_containing_finite_of_locallyQuasiFinite
+  obtain ⟨W, hWaff, hWsub⟩ := AlgebraicGeometry.exists_isAffineOpen_containing_finite_of_locallyQuasiFinite
     (P.inclusion.mapObjects ≫ R'.hom.mapObjects).left horbit
   -- Stacks 03JE produces the invariant affine open
   obtain ⟨V, hVinv, hVaff, hVu⟩ :=
@@ -934,7 +934,7 @@ theorem nonempty_etaleStrongSplitting_scheme
     (D : AlgebraicGeometry.Space.StrongSplittingSituation.{u})
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left) (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     (hflat : AlgebraicGeometry.Flat D.groupoid.source.left)
     (hfp : AlgebraicGeometry.LocallyOfFinitePresentation D.groupoid.source.left) :
@@ -983,7 +983,7 @@ theorem exists_isAffine_isStronglySplitAt
     (D : AlgebraicGeometry.Space.StrongSplittingSituation.{u})
     (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left) (hR : C.Contains D.groupoid.arrows.left)
-    (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
+    (hP : C.Contains (Limits.pullback D.groupoid.source D.groupoid.target).left)
     (hK : C.Contains (Spec (D.groupoid.objects.left.residueField D.u)))
     [IsAffine D.groupoid.objects.left]
     [Flat D.groupoid.source.left] [LocallyOfFinitePresentation D.groupoid.source.left]

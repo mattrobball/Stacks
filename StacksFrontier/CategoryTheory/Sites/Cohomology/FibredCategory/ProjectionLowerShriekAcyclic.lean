@@ -148,15 +148,15 @@ morphisms; a strongly cartesian morphism has a fibre product with every morphism
 and `p` carries that fibre product square to a fibre product square (Stacks 06N5). -/
 theorem preservesCoveringPullbacks : Stacks.Sites.PreservesCoveringPullbacks s.topology s.p where
   exists_cover U S hS := by
-    rw [topology, Functor.inheritedTopology_eq,
+    rw [topology, CategoryTheory.Functor.inheritedTopology_eq,
       Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at hS
     obtain ⟨R, hR, hRS⟩ := hS
     refine ⟨R, Precoverage.generate_mem_toGrothendieck hR, hRS, fun V f hf W g => ?_⟩
     have : s.p.IsStronglyCartesian (s.p.map f) f := hR.1 f hf
-    have : HasPullback f g := Functor.IsFibered.hasPullback_of_isStronglyCartesian s.p f g
+    have : HasPullback f g := CategoryTheory.Functor.IsFibered.hasPullback_of_isStronglyCartesian s.p f g
     exact ⟨this, preservesLimit_of_preserves_limit_cone (pullbackIsPullback f g)
       ((isLimitMapConePullbackConeEquiv s.p pullback.condition).symm
-        (Functor.IsFibered.map_isPullback_of_isStronglyCartesian s.p f g).isLimit)⟩
+        (CategoryTheory.Functor.IsFibered.map_isPullback_of_isStronglyCartesian s.p f g).isLimit)⟩
 
 end CoveringPullbacks
 
@@ -210,7 +210,7 @@ theorem cartesianLiftRestriction_exact :
   have : JU.WEqualsLocallyBijective A :=
     Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{max uC vC, vC,
       max w uD vD uC vC} (J := JU)
-  let adj := σ.cartesianSection_adjunction.sheafPushforwardAdjunction A (J := JU) (K := K)
+  let adj := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := σ.cartesianSection_adjunction) A (J := JU) (K := K))
   have hj₁ : PreservesFiniteLimits (s.topology.overPullback A U) := inferInstance
   have hj₂ : PreservesFiniteColimits (s.topology.overPullback A U) :=
     Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overPullback.{vC, uC,
@@ -219,14 +219,14 @@ theorem cartesianLiftRestriction_exact :
     Stacks.Cohomology.LocalizedSite.preservesInjectiveObjects_overPullback.{vC, uC,
       max w uD vD uC vC} s.topology U
   have hv₁ : PreservesFiniteLimits (σ.cartesianSectionFunctor.sheafPushforwardContinuous A K JU) :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous K JU _ A
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous K JU _ A
   have hv₂ : PreservesFiniteColimits
       (σ.cartesianSectionFunctor.sheafPushforwardContinuous A K JU) :=
-    Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous _ K JU
+    CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous _ K JU
       (isAlmostCocontinuous_of_isCocontinuous _ K JU)
   have : PreservesFiniteLimits
       ((Over.post s.p : Over U ⥤ Over (s.p.obj U)).sheafPushforwardContinuous A JU K) :=
-    Functor.preservesFiniteLimits_sheafPushforwardContinuous JU K _ A
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPushforwardContinuous JU K _ A
   have : ((Over.post s.p : Over U ⥤ Over (s.p.obj U)).sheafPushforwardContinuous
       A JU K).PreservesMonomorphisms := preservesMonomorphisms_of_preservesLimitsOfShape _
   have : (σ.cartesianSectionFunctor.sheafPushforwardContinuous A K JU).PreservesInjectiveObjects :=
@@ -297,7 +297,7 @@ theorem subsingleton_ext_extensionByZeroUnitAb_abelianInverseImage (U : s.C)
   let eU : Stacks.Cohomology.DerivedLowerShriek.extensionByZeroUnitAb.{max w uD vD uC}
       s.topology U ≅
       Stacks.Cohomology.DerivedLowerShriek.extensionByZeroUnitAb.{max w uD vD uC} s.topology U' :=
-    (Presheaf.freeAbelianSheaf.{max w uD vD uC vC} s.topology).mapIso
+    (CategoryTheory.Presheaf.freeAbelianSheaf.{max w uD vD uC vC} s.topology).mapIso
       (uliftYoneda.{max w uD vD uC}.mapIso (s.cartesianLiftRestrictionFunctorObjIso U).symm)
   refine Stacks.Cohomology.subsingleton_ext_of_iso eU n ?_
   have : EnoughInjectives (Sheaf s.topology A) := inferInstance

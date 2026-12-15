@@ -41,6 +41,7 @@ map into `F.obj (op i)` has one and the same range.
 * [Stacks Project, Tag 02N0](https://stacks.math.columbia.edu/tag/02N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -173,3 +174,4 @@ theorem isMittagLefflerCategorical_of_isMittagLeffler_forget {A : Type u} [Ring 
     exact LinearMap.mem_range.2 ⟨z, hz⟩
 
 end
+end Stacks

@@ -37,15 +37,17 @@ base change of `W`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
 
@@ -105,7 +107,7 @@ theorem smallBaseChange_map_hom_left {V W : SmallEtale B S hS Y.obj} (k : V ⟶ 
 
 /-- Any property of scheme morphisms stable under base change passes from a morphism of étale
 scheme charts of `Y` to its base change along `f`. -/
-theorem representablePullbackMap_property {P : MorphismProperty Scheme.{u}}
+theorem representablePullbackMap_property {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [P.IsStableUnderBaseChange] {V W : SmallEtale B S hS Y.obj} (k : V ⟶ W)
     (hk : P ((BigFppfOver.toScheme B S hS).map k.hom.left)) :
     P ((BigFppfOver.toScheme B S hS).map (representablePullbackMap B S hS f hf k)) :=
@@ -115,3 +117,4 @@ theorem representablePullbackMap_property {P : MorphismProperty Scheme.{u}}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

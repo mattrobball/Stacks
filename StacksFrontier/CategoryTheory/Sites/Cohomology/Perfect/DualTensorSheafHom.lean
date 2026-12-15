@@ -134,9 +134,10 @@ invertible for a perfect `K`.
 * [Stacks Project, Tag 08JD](https://stacks.math.columbia.edu/tag/08JD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.ModuleSections
 
@@ -288,3 +289,4 @@ def derivedDualTensorGlobalSectionsEquiv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

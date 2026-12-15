@@ -122,13 +122,13 @@ public instance isClosedImmersion_specialFiberι : IsClosedImmersion S.specialFi
 
 /-- The total space of a regular model is locally Noetherian, being regular. -/
 public theorem isLocallyNoetherian_X : IsLocallyNoetherian S.X := by
-  obtain ⟨hN, -⟩ := ((isRegular_tfae S.X).out 1 2).mp S.regular
+  obtain ⟨hN, -⟩ := ((AlgebraicGeometry.isRegular_tfae S.X).out 1 2).mp S.regular
   exact hN
 
 /-- Every local ring of the total space of a regular model is a regular local ring. -/
 public theorem isRegularLocalRing_stalk (x : S.X) :
     IsRegularLocalRing (S.X.presheaf.stalk x) := by
-  obtain ⟨-, hreg⟩ := ((isRegular_tfae S.X).out 1 2).mp S.regular
+  obtain ⟨-, hreg⟩ := ((AlgebraicGeometry.isRegular_tfae S.X).out 1 2).mp S.regular
   exact hreg x
 
 /-- Every local ring of the total space of a regular model is a unique factorization domain:
@@ -168,7 +168,7 @@ public theorem coe_closure_image_specialFiberComponent :
 /-- The reduced closed subscheme of the model supported on an irreducible component of the
 special fibre is integral. -/
 public instance isIntegral_specialFiberComponentIdeal :
-    IsIntegral (S.specialFiberComponentIdeal Z).subscheme :=
+    AlgebraicGeometry.IsIntegral (S.specialFiberComponentIdeal Z).subscheme :=
   Stacks.AlgebraicGeometry.IrreducibleDevissage.isIntegral_subscheme_vanishingIdeal_of_isIrreducible
     _ (by
       rw [S.coe_closure_image_specialFiberComponent Z]
@@ -210,7 +210,7 @@ The special fibre is an effective Cartier divisor on `X` (Tag 0C5Z), so Tag 0BCN
 one-dimensional local ring at a generic point of one of its components, and that is codimension
 one of the closure of the point. -/
 public theorem codimension_specialFiberComponent_eq_one :
-    codimension (IrreducibleCloseds.closureSingleton
+    codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
         ((S.specialFiberComponentIdeal Z).subschemeι.base
           (genericPoint (S.specialFiberComponentIdeal Z).subscheme))) = 1 := by
   let _ : IsLocallyNoetherian S.X := S.isLocallyNoetherian_X
@@ -224,7 +224,7 @@ public theorem codimension_specialFiberComponent_eq_one :
   -- the corresponding component downstairs, and a generic point of it
   have hZ' : h '' (Z.val : Set S.specialFiber) ∈
       irreducibleComponents S.specialFiberIdeal.subscheme :=
-    h.image_mem_irreducibleComponents Z.property
+    (Homeomorph.image_mem_irreducibleComponents h Z.property)
   obtain ⟨ζ, hζ⟩ := QuasiSober.sober Z.property.1 hZcl
   have hξgen : IsGenericPoint (h ζ) (h '' (Z.val : Set S.specialFiber)) := by
     have himg := hζ.image (f := h) h.continuous
@@ -232,7 +232,7 @@ public theorem codimension_specialFiberComponent_eq_one :
   -- Tag 0BCN at that generic point
   have hdim : ringKrullDim
       (S.X.presheaf.stalk (S.specialFiberIdeal.subschemeι.base (h ζ))) = 1 :=
-    ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor S.specialFiberIdeal
+    AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_isEffectiveCartierDivisor S.specialFiberIdeal
       (isEffectiveCartierDivisor_specialFiber S.residueEquiv S.X_to_R) (h ζ)
       ⟨⟨_, hZ'⟩, hξgen⟩
   -- the two generic points in `X` agree
@@ -247,7 +247,7 @@ public theorem codimension_specialFiberComponent_eq_one :
         (genericPoint (S.specialFiberComponentIdeal Z).subscheme) :=
     IsGenericPoint.eq hclos (S.closure_singleton_genericPoint_specialFiberComponent Z)
   rw [hpteq] at hdim
-  exact (ringKrullDim_stalk_eq_one_iff_codimension_closureSingleton_eq_one _).mp hdim
+  exact (AlgebraicGeometry.ringKrullDim_stalk_eq_one_iff_codimension_closureSingleton_eq_one _).mp hdim
 
 /-- **Stacks Project, Tag 0C5Z (component clause).** Each irreducible component of the special
 fibre of a regular model, taken with its reduced induced structure as a closed subscheme of the
@@ -259,7 +259,7 @@ scheme `X` is factorial, so Tag 0AGA applies. -/
 public theorem isEffectiveCartierDivisor_specialFiberComponent :
     IsEffectiveCartierDivisor (S.specialFiberComponentIdeal Z) := by
   let _ : IsLocallyNoetherian S.X := S.isLocallyNoetherian_X
-  exact isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid
+  exact AlgebraicGeometry.isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid
     (S.specialFiberComponentIdeal Z) (S.codimension_specialFiberComponent_eq_one Z)
     fun x _ => S.uniqueFactorizationMonoid_stalk x
 
@@ -281,7 +281,7 @@ public theorem coe_support_specialFiberIdeal :
 
 /-- The total space of a regular model is Noetherian: it is locally Noetherian, and it is
 quasi-compact because it is quasi-compact over the affine scheme `Spec(R)`. -/
-public instance isNoetherian_X : IsNoetherian S.X := by
+public instance isNoetherian_X : AlgebraicGeometry.IsNoetherian S.X := by
   have : IsLocallyNoetherian S.X := S.isLocallyNoetherian_X
   have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.X_to_R
   exact ⟨⟩
@@ -322,7 +322,7 @@ generic point `ξᵢ` of the component, the coefficient of `Cᵢ` in the Weil di
 effective Cartier divisor `X_k`. -/
 @[sga "7 I 3.2" "partial", sga "7 IX 12.1" "12.1.2"]
 public def specialFiberMultiplicity (Z : irreducibleComponents S.specialFiber) : ℕ :=
-  (effectiveCartierMultiplicity S.specialFiberIdeal (S.specialFiberComponentPrimeDivisor Z)).toNat
+  (AlgebraicGeometry.effectiveCartierMultiplicity S.specialFiberIdeal (S.specialFiberComponentPrimeDivisor Z)).toNat
 
 /-- The generic point of a component of the special fibre lies on no other component. -/
 theorem genericPoint_specialFiberComponent_notMem_support
@@ -348,10 +348,10 @@ through that point. -/
 theorem stalk_prod_specialFiberComponentIdeal_pow
     (s : Finset (irreducibleComponents S.specialFiber))
     (a : irreducibleComponents S.specialFiber → ℕ) (W : irreducibleComponents S.specialFiber) :
-    IdealSheafData.stalk (∏ Z ∈ s, S.specialFiberComponentIdeal Z ^ a Z)
+    AlgebraicGeometry.IdealSheafData.stalk (∏ Z ∈ s, S.specialFiberComponentIdeal Z ^ a Z)
         (S.specialFiberComponentPrimeDivisor W).genericPoint =
       if W ∈ s then
-        IdealSheafData.stalk (S.specialFiberComponentIdeal W ^ a W)
+        AlgebraicGeometry.IdealSheafData.stalk (S.specialFiberComponentIdeal W ^ a W)
           (S.specialFiberComponentPrimeDivisor W).genericPoint
       else ⊤ := by
   classical
@@ -359,17 +359,17 @@ theorem stalk_prod_specialFiberComponentIdeal_pow
   | empty =>
       simp only [Finset.prod_empty, Finset.notMem_empty, ite_false]
       rw [show (1 : S.X.IdealSheafData) = ⊤ from Scheme.IdealSheafData.one_eq_top,
-        IdealSheafData.stalk_eq_top_iff_notMem_support]
+        AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support]
       exact fun h => Set.notMem_empty _ h
   | cons Z s hZ ih =>
-      rw [Finset.prod_cons, IdealSheafData.stalk_mul, ih]
+      rw [Finset.prod_cons, AlgebraicGeometry.IdealSheafData.stalk_mul, ih]
       by_cases hZW : Z = W
       · subst hZW
         simp [hZ]
-      · have htop : IdealSheafData.stalk (S.specialFiberComponentIdeal Z ^ a Z)
+      · have htop : AlgebraicGeometry.IdealSheafData.stalk (S.specialFiberComponentIdeal Z ^ a Z)
             (S.specialFiberComponentPrimeDivisor W).genericPoint = ⊤ := by
-          rw [IdealSheafData.stalk_pow,
-            (IdealSheafData.stalk_eq_top_iff_notMem_support _ _).2
+          rw [AlgebraicGeometry.IdealSheafData.stalk_pow,
+            (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support _ _).2
               (S.genericPoint_specialFiberComponent_notMem_support hZW), Ideal.top_pow]
         have hmem : W ∈ Finset.cons Z s hZ ↔ W ∈ s := by
           simp [Ne.symm hZW]
@@ -379,27 +379,27 @@ theorem stalk_prod_specialFiberComponentIdeal_pow
 /-- At the generic point of a component, the stalk of the component's ideal is the maximal
 ideal of the local ring, which is a discrete valuation ring. -/
 theorem stalk_specialFiberComponentIdeal_genericPoint (W : irreducibleComponents S.specialFiber) :
-    IdealSheafData.stalk (S.specialFiberComponentIdeal W)
+    AlgebraicGeometry.IdealSheafData.stalk (S.specialFiberComponentIdeal W)
         (S.specialFiberComponentPrimeDivisor W).genericPoint =
       IsLocalRing.maximalIdeal
         (S.X.presheaf.stalk (S.specialFiberComponentPrimeDivisor W).genericPoint) :=
   IsLocalRing.eq_maximalIdeal
     (Ideal.Quotient.maximal_of_isField _
-      (isField_quotient_stalk_subschemeι_genericPoint (D := S.specialFiberComponentIdeal W)))
+      (AlgebraicGeometry.isField_quotient_stalk_subschemeι_genericPoint (D := S.specialFiberComponentIdeal W)))
 
 /-- The order at the generic point of a component `Cᵢ` of a finite product `∏ Cⱼ ^ aⱼ` of
 component ideals is the exponent `aᵢ` (or `0` if `Cᵢ` does not occur). -/
 theorem effectiveCartierMultiplicity_prod_specialFiberComponentIdeal_pow
     (s : Finset (irreducibleComponents S.specialFiber))
     (a : irreducibleComponents S.specialFiber → ℕ) (W : irreducibleComponents S.specialFiber) :
-    effectiveCartierMultiplicity (∏ Z ∈ s, S.specialFiberComponentIdeal Z ^ a Z)
+    AlgebraicGeometry.effectiveCartierMultiplicity (∏ Z ∈ s, S.specialFiberComponentIdeal Z ^ a Z)
         (S.specialFiberComponentPrimeDivisor W) = if W ∈ s then (a W : ℤ) else 0 := by
   have : IsLocallyNoetherian S.X := S.isLocallyNoetherian_X
-  rw [effectiveCartierMultiplicity, S.stalk_prod_specialFiberComponentIdeal_pow s a W]
+  rw [AlgebraicGeometry.effectiveCartierMultiplicity, S.stalk_prod_specialFiberComponentIdeal_pow s a W]
   by_cases hW : W ∈ s
-  · obtain ⟨hdom, hdvr⟩ := isDiscreteValuationRing_stalk_genericPoint
+  · obtain ⟨hdom, hdvr⟩ := AlgebraicGeometry.isDiscreteValuationRing_stalk_genericPoint
       (S.specialFiberComponentIdeal W) (S.isEffectiveCartierDivisor_specialFiberComponent W)
-    rw [ite_eq_left hW, ite_eq_left hW, IdealSheafData.stalk_pow,
+    rw [ite_eq_left hW, ite_eq_left hW, AlgebraicGeometry.IdealSheafData.stalk_pow,
       S.stalk_specialFiberComponentIdeal_genericPoint W]
     have : IsDomain (S.X.presheaf.stalk (S.specialFiberComponentPrimeDivisor W).genericPoint) :=
       hdom
@@ -422,7 +422,7 @@ public theorem specialFiberIdeal_eq_prod :
     S.specialFiberIdeal =
       ∏ Z, S.specialFiberComponentIdeal Z ^ S.specialFiberMultiplicity Z := by
   classical
-  obtain ⟨a, ha⟩ := exists_finsupp_eq_prod_of_support_cover S.specialFiberIdeal
+  obtain ⟨a, ha⟩ := AlgebraicGeometry.exists_finsupp_eq_prod_of_support_cover S.specialFiberIdeal
     (isEffectiveCartierDivisor_specialFiber S.residueEquiv S.X_to_R)
     (fun Z => S.specialFiberComponentIdeal Z)
     (fun Z => ⟨inferInstance, S.isEffectiveCartierDivisor_specialFiberComponent Z⟩)
@@ -453,14 +453,14 @@ public theorem specialFiberIdeal_eq_prod :
 /-- The stalk of the special fibre at the generic point of a component `Cᵢ` is the `mᵢ`-th power
 of the maximal ideal of the discrete valuation ring `𝒪_{X, ξᵢ}`. -/
 public theorem stalk_specialFiberIdeal_genericPoint (W : irreducibleComponents S.specialFiber) :
-    IdealSheafData.stalk S.specialFiberIdeal
+    AlgebraicGeometry.IdealSheafData.stalk S.specialFiberIdeal
         (S.specialFiberComponentPrimeDivisor W).genericPoint =
       IsLocalRing.maximalIdeal
         (S.X.presheaf.stalk (S.specialFiberComponentPrimeDivisor W).genericPoint) ^
           S.specialFiberMultiplicity W := by
   conv_lhs => rw [S.specialFiberIdeal_eq_prod]
   rw [S.stalk_prod_specialFiberComponentIdeal_pow, ite_eq_left (Finset.mem_univ W),
-    IdealSheafData.stalk_pow, S.stalk_specialFiberComponentIdeal_genericPoint W]
+    AlgebraicGeometry.IdealSheafData.stalk_pow, S.stalk_specialFiberComponentIdeal_genericPoint W]
 
 /-- **Every multiplicity is positive**, `mᵢ ≥ 1`: the generic point of `Cᵢ` lies on `X_k`, so the
 stalk of `X_k` there is a proper ideal, which `𝔪⁰` is not. -/
@@ -470,7 +470,7 @@ public theorem specialFiberMultiplicity_pos (W : irreducibleComponents S.special
   intro h0
   have hstalk := S.stalk_specialFiberIdeal_genericPoint W
   rw [h0, pow_zero, Ideal.one_eq_top,
-    IdealSheafData.stalk_eq_top_iff_notMem_support] at hstalk
+    AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support] at hstalk
   apply hstalk
   rw [← SetLike.mem_coe, S.coe_support_specialFiberIdeal]
   have hmem : (S.specialFiberComponentPrimeDivisor W).genericPoint ∈

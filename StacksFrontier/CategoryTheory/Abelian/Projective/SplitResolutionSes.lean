@@ -61,13 +61,15 @@ not even considered for a goal `QuasiIso ε` with `ε` anything else.
 * Weibel, *An introduction to homological algebra*, Lemma 2.2.8.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Preadditive
+open _root_.CategoryTheory Category Limits Preadditive
 
 universe v u v₂ u₂
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -157,9 +159,9 @@ def mapExact (W : C ⥤ D) [W.Additive] [W.PreservesHomology] : SplitResolutionS
   KA := (W.mapHomologicalComplex (ComplexShape.down ℕ)).obj R.KA
   KB := (W.mapHomologicalComplex (ComplexShape.down ℕ)).obj R.KB
   KC := (W.mapHomologicalComplex (ComplexShape.down ℕ)).obj R.KC
-  εA := W.mapAugmentation R.εA
-  εB := W.mapAugmentation R.εB
-  εC := W.mapAugmentation R.εC
+  εA := (Functor.mapAugmentation W R.εA)
+  εB := (Functor.mapAugmentation W R.εB)
+  εC := (Functor.mapAugmentation W R.εC)
   ι := (W.mapHomologicalComplex (ComplexShape.down ℕ)).map R.ι
   p := (W.mapHomologicalComplex (ComplexShape.down ℕ)).map R.p
   w := by rw [← Functor.map_comp, R.w, Functor.map_zero]
@@ -386,3 +388,4 @@ lemma Horseshoe.toSplitResolutionSes_ses {S : ShortComplex C} (H : Horseshoe S) 
 end CategoryTheory.ShortComplex
 
 end
+end Stacks

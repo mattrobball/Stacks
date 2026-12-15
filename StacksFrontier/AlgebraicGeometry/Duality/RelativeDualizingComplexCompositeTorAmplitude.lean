@@ -42,9 +42,10 @@ keeps the amplitude (Stacks 066K with `d = 0`).
 * [Stacks Project, Tag 066K](https://stacks.math.columbia.edu/tag/066K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open StacksDraft.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -53,6 +54,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Restriction of scalars along a flat ring map keeps Tor amplitude**, in the form of a
 factorisation `τ = σ ∘ ρ` with `ρ` flat: if a complex of `A`-modules read over `S` along `σ` has
@@ -83,30 +85,31 @@ theorem hasTorAmplitudeCanonicalLift_restrictScalars_comp_of_flat
 morphism.** At every point the stalk complex is read over the local ring of `Z` instead of that
 of `Y`, along a flat local homomorphism, and restriction of scalars along a flat ring map keeps
 Tor amplitude. -/
-theorem hasTorAmplitudeOver_comp_of_flat {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) [Flat b]
+theorem hasTorAmplitudeOver_comp_of_flat {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) [AlgebraicGeometry.Flat b]
     (E : DerivedCategory X.Modules) (c d : ℤ) (h : HasTorAmplitudeOver a E c d) :
     HasTorAmplitudeOver (a ≫ b) E c d := by
   obtain ⟨K, hK, hx⟩ := h
   exact ⟨K, hK, fun x => hasTorAmplitudeCanonicalLift_restrictScalars_comp_of_flat
     (a.stalkMap x).hom (b.stalkMap (a.base x)).hom ((a ≫ b).stalkMap x).hom
-    (Flat.stalkMap b (a.base x)) (Stacks.ModuleSkyscraper.stalkMap_hom_comp a b x) _ c d (hx x)⟩
+    (AlgebraicGeometry.Flat.stalkMap b (a.base x)) (Stacks.ModuleSkyscraper.stalkMap_hom_comp a b x) _ c d (hx x)⟩
 
 /-- Tor amplitude over the base along equal morphisms. -/
-theorem hasTorAmplitudeOver_of_eq {X S : Scheme.{u}} {k₁ k₂ : X ⟶ S} (h : k₁ = k₂)
+theorem hasTorAmplitudeOver_of_eq {X S : AlgebraicGeometry.Scheme.{u}} {k₁ k₂ : X ⟶ S} (h : k₁ = k₂)
     {E : DerivedCategory X.Modules} {c d : ℤ} (hk : HasTorAmplitudeOver k₁ E c d) :
     HasTorAmplitudeOver k₂ E c d :=
   h ▸ hk
 
 namespace Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y S : Scheme.{u}} (g : X ⟶ S) (f : Y ⟶ X)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) (f : Y ⟶ X)
 
 /-- The map `f × 1 : Y ×_S Y ⟶ X ×_S Y`. -/
-abbrev prodLeftMap : pullback (f ≫ g) (f ≫ g) ⟶ pullback g (f ≫ g) :=
+abbrev prodLeftMap : Limits.pullback (f ≫ g) (f ≫ g) ⟶ Limits.pullback g (f ≫ g) :=
   pullback.map (f ≫ g) (f ≫ g) g (f ≫ g) f (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 /-- The map `1 × f : X ×_S Y ⟶ X ×_S X`. -/
-abbrev prodRightMap : pullback g (f ≫ g) ⟶ pullback g g :=
+abbrev prodRightMap : Limits.pullback g (f ≫ g) ⟶ Limits.pullback g g :=
   pullback.map g (f ≫ g) g g (𝟙 _) f (𝟙 _) (by simp) (by simp)
 
 /-- `f × f = (1 × f) ∘ (f × 1)`. -/
@@ -125,9 +128,9 @@ theorem isPullback_prodLeftMap :
   exact IsPullback.of_hasPullback (f ≫ g) (f ≫ g)
 
 /-- If `f` is flat, then `1 × f : X ×_S Y ⟶ X ×_S X` is flat. -/
-theorem flat_prodRightMap [Flat f] : Flat (prodRightMap g f) :=
-  MorphismProperty.pullbackMap (P := @Flat) (inferInstanceAs (Flat (𝟙 X)))
-    (inferInstanceAs (Flat f)) rfl rfl
+theorem flat_prodRightMap [AlgebraicGeometry.Flat f] : AlgebraicGeometry.Flat (prodRightMap g f) :=
+  MorphismProperty.pullbackMap (P := @AlgebraicGeometry.Flat) (inferInstanceAs (AlgebraicGeometry.Flat (𝟙 X)))
+    (inferInstanceAs (AlgebraicGeometry.Flat f)) rfl rfl
 
 variable {g f} (Dg : DiagonalOpen g) (Df : DiagonalOpen f)
 
@@ -137,19 +140,19 @@ attribute [local instance] DiagonalOpen.isOpenImmersion DiagonalOpen.isClosedImm
 perfect relative to `X`, every point of the diagonal open `W'` of `f ≫ g` has an open
 neighbourhood `U` on which `L pr₁^*M` has Tor amplitude in some `[c, d]` over `𝒪_W`, read along
 `f × f : W' ⟶ W`. -/
-theorem exists_hasTorAmplitudeOver_compProd [Flat f] [LocallyOfFinitePresentation f]
+theorem exists_hasTorAmplitudeOver_compProd [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (M : DerivedCategory Y.Modules)
-    (hM : f.IsPerfectRelativeTo
+    (hM : (IsPerfectRelativeTo f
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage X.toRingedSpace f.base)) M) :
+        (RingedSpace.inverseImage X.toRingedSpace f.base)) M)) :
     ∀ w : (Dg.comp Df).W, ∃ U : (Dg.comp Df).W.Opens, w ∈ U ∧ ∃ c d : ℤ,
       HasTorAmplitudeOver (U.ι ≫ Dg.compProd Df)
-        ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj
           ((Dg.comp Df).derivedPullbackProj M)) c d := by
   intro w
-  have : Flat (prodRightMap g f) := flat_prodRightMap g f
-  let ιW : (Dg.comp Df).W ⟶ pullback (f ≫ g) (f ≫ g) := (Dg.compOpen Df).ι
-  have : IsOpenImmersion ιW := inferInstanceAs (IsOpenImmersion (Dg.compOpen Df).ι)
+  have : AlgebraicGeometry.Flat (prodRightMap g f) := flat_prodRightMap g f
+  let ιW : (Dg.comp Df).W ⟶ Limits.pullback (f ≫ g) (f ≫ g) := (Dg.compOpen Df).ι
+  have : AlgebraicGeometry.IsOpenImmersion ιW := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Dg.compOpen Df).ι)
   obtain ⟨_, ⟨U, hU, rfl⟩, hwU, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ ((Dg.comp Df).proj.base w)) isOpen_univ
   -- `M|_U` has Tor amplitude in some `[c, d]` over `X`
@@ -157,19 +160,19 @@ theorem exists_hasTorAmplitudeOver_compProd [Flat f] [LocallyOfFinitePresentatio
   have e₁ : U ≤ f ⁻¹ᵁ ⊤ := fun _ _ => trivial
   obtain ⟨c, d, hcd⟩ := (chartTorSpellingsAgree f M ⊤ U e₁).1 hchart
   have hcd' := (hasTorAmplitudeOver_comp_iff_of_isOpenImmersion _ (⊤ : X.Opens).ι _ c d).2 hcd
-  rw [Scheme.Hom.resLE_comp_ι] at hcd'
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] at hcd'
   -- base change along the cartesian square, then compose with the flat `1 × f`
-  let O : (pullback (f ≫ g) (f ≫ g)).Opens := pullback.fst (f ≫ g) (f ≫ g) ⁻¹ᵁ U
+  let O : (Limits.pullback (f ≫ g) (f ≫ g)).Opens := pullback.fst (f ≫ g) (f ≫ g) ⁻¹ᵁ U
   have hO := hasTorAmplitudeOver_comp_of_flat _ (prodRightMap g f) _ c d
     (hasTorAmplitudeOver_restrict_derivedPullback (isPullback_prodLeftMap g f) U M c d hcd')
   rw [Category.assoc, prodLeftMap_comp_prodRightMap] at hO
   -- restrict to `W' ∩ pr₁⁻¹(U)`
   refine ⟨ιW ⁻¹ᵁ O, hwU, c, d, ?_⟩
-  have : IsOpenImmersion (ιW ∣_ O) :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) (isPullback_morphismRestrict ιW O).flip
-      (inferInstanceAs (IsOpenImmersion (Dg.compOpen Df).ι))
+  have : AlgebraicGeometry.IsOpenImmersion (ιW ∣_ O) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) (AlgebraicGeometry.isPullback_morphismRestrict ιW O).flip
+      (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Dg.compOpen Df).ι))
   have hmor : (ιW ∣_ O) ≫ O.ι ≫ prodMap g f = ((ιW ⁻¹ᵁ O).ι ≫ Dg.compProd Df) ≫ Dg.ι := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
     exact (congrArg ((ιW ⁻¹ᵁ O).ι ≫ ·) (compProd_ι Dg Df).symm).trans (Category.assoc _ _ _).symm
   have hV' := (hasTorAmplitudeOver_comp_iff_of_isOpenImmersion
     ((ιW ⁻¹ᵁ O).ι ≫ Dg.compProd Df) Dg.ι _ c d).1 (hasTorAmplitudeOver_of_eq hmor
@@ -185,13 +188,14 @@ theorem exists_hasTorAmplitudeOver_compProd [Flat f] [LocallyOfFinitePresentatio
     eqToIso (congrArg
       (fun k : (Dg.comp Df).W.toRingedSpace ⟶ Y.toRingedSpace => (derivedPullback k).obj M) hs)
   let e₁ := Scheme.Modules.openRestrictionDerivedPullbackIso (ιW ⁻¹ᵁ O).ι ιW O.ι (ιW ∣_ O)
-    (morphismRestrict_ι ιW O).symm
+    (AlgebraicGeometry.morphismRestrict_ι ιW O).symm
     ((derivedPullback (pullback.fst (f ≫ g) (f ≫ g)).toLRSHom.toShHom).obj M)
   exact hasTorAmplitudeOver_of_iso
-    (e₁.symm ≪≫ (Scheme.Modules.restrictFunctor (ιW ⁻¹ᵁ O).ι).mapDerivedCategory.mapIso e₂) c d hV'
+    (e₁.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctor (ιW ⁻¹ᵁ O).ι).mapDerivedCategory.mapIso e₂) c d hV'
 
 end Scheme.Hom.DiagonalOpen
 
 end AlgebraicGeometry
 
 end
+end Stacks

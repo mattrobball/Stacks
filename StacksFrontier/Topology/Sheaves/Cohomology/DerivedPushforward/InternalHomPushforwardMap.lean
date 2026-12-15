@@ -87,7 +87,7 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 `Rf_*R𝓗om_{𝒪_X}(L, K) ⊗^L_{𝒪_Y} Rf_*L ⟶ Rf_*K`: the relative cup product of Stacks 0B68 at the
 pair `(R𝓗om(L, K), L)`, followed by the derived pushforward of the evaluation
 `R𝓗om(L, K) ⊗^L_{𝒪_X} L ⟶ K`. -/
-def pushforwardSheafHomDatum (K L : DerivedCategory (Mod X.sheaf)) :
+def pushforwardSheafHomDatum (K L : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :
     tensorObj Y ((derivedPushforward f).obj (sheafHomObj X L K))
         ((derivedPushforward f).obj L) ⟶
       (derivedPushforward f).obj K :=
@@ -101,7 +101,7 @@ By the tensor–internal-hom bijection of Stacks 08DI it is the same datum as a 
 `Rf_*R𝓗om(L, K) ⊗^L_{𝒪_Y} Rf_*L ⟶ Rf_*K`, and that datum is the relative cup product of
 Stacks 0B68 followed by the derived pushforward of the evaluation map. -/
 @[stacks 0B69]
-def pushforwardSheafHomMap (K L : DerivedCategory (Mod X.sheaf)) :
+def pushforwardSheafHomMap (K L : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :
     (derivedPushforward f).obj (sheafHomObj X L K) ⟶
       sheafHomObj Y ((derivedPushforward f).obj L) ((derivedPushforward f).obj K) :=
   (Stacks.SheafOfModules.derivedSheafHomTensorEquiv Y.sheaf

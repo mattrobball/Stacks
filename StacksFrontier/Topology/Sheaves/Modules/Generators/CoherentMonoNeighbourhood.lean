@@ -185,7 +185,7 @@ sheaf of modules which is injective on one stalk is injective after restriction 
 neighbourhood of that point. -/
 @[stacks 01C0]
 theorem exists_isMono_over_of_stalk_injective
-    (φ : G ⟶ F) [G.IsFiniteType] [F.IsCoherent] (x : X)
+    (φ : G ⟶ F) [G.IsFiniteType] [(Root.SheafOfModules.IsCoherent F)] (x : X)
     (hx : Function.Injective
       (ConcreteCategory.hom ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf R.obj).map φ.val)))) :
@@ -195,8 +195,8 @@ theorem exists_isMono_over_of_stalk_injective
   -- class under two names; `isFiniteType_kernel_of_isCoherent` asks for the latter, so convert
   -- field by field, as `Stacks.SheafOfModules.isCoherent_iff_isFinitePresentation` does.
   have hCoh : IsCoherent F :=
-    ⟨_root_.SheafOfModules.IsCoherent.isFiniteType,
-      _root_.SheafOfModules.IsCoherent.kernel_isFiniteType⟩
+    ⟨Root.SheafOfModules.IsCoherent.isFiniteType,
+      Root.SheafOfModules.IsCoherent.kernel_isFiniteType⟩
   have : K.IsFiniteType := isFiniteType_kernel_of_isCoherent φ
   have hKx : IsZero ((AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor R x).obj K) := by
     let Fst := AlgebraicGeometry.SheafOfModules.stalkAddCommGroupFunctor R x

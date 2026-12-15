@@ -37,15 +37,17 @@ as `c.π.app i`.  The hom universe of `I` is left free, so
 * [Stacks Project, Tag 0F88](https://stacks.math.columbia.edu/tag/0F88)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {I : Type w} [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type w} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- Let `c` be a limit cone over a cofiltered diagram `D` of quasi-compact, quasi-separated
 schemes with affine transition morphisms.  If some stage `D.obj i` has the resolution property,
@@ -57,7 +59,7 @@ The projection `c.π.app i : c.pt ⟶ D.obj i` is affine, so this is the affine 
 @[stacks 0F8B "the direction that is immediate: if a stage of the diagram has the resolution \
 property then so does the limit"]
 theorem hasResolutionProperty_of_isLimit [IsCofiltered I]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (hc : IsLimit c)
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) [HasResolutionProperty (D.obj i)] :
     HasResolutionProperty c.pt :=
@@ -67,3 +69,4 @@ theorem hasResolutionProperty_of_isLimit [IsCofiltered I]
 end AlgebraicGeometry
 
 end
+end Stacks

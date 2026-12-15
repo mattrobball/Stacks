@@ -15,19 +15,21 @@ its canonical morphism to `G` is the restriction of the groupoid of points of `G
 `U'(T) ⟶ U(T)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GroupoidInAlgebraicSpaces
 
 /-- Specification of the canonical restriction of a groupoid in algebraic spaces. -/
 public structure Restriction
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) where
@@ -58,7 +60,7 @@ composition law and functor to the original groupoid. -/
 @[stacks 044C "the restriction of the groupoid to U'",
   stacks 04RN "the fibre-product diagram defining R' with its source and target maps"]
 public noncomputable def restrict
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -587,7 +589,7 @@ arrow over `b` is exactly a triple `(x, r, y)` over `b` as above, the composite 
 functor on all `T`-points on arrows, is fully faithful. -/
 @[stacks 044B]
 public theorem restrict_isRestriction
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -759,3 +761,4 @@ end GroupoidInAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

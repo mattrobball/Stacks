@@ -123,8 +123,8 @@ sheaf in degree zero. -/
 def derivedDualCoevaluation (hK : (ringedSite Rc).IsPerfect K) :
     (letI := derivedMonoidalStructure Rc
     𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶ K ⊗ derivedDual Rc K) :=
-  RingedSite.derivedDualCoevaluation (ringedSite Rc) K
-    (RingedSite.isIso_derivedTensorDualToSheafHom_of_isPerfect (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.derivedDualCoevaluation (ringedSite Rc) K
+    (AlgebraicGeometry.RingedSite.isIso_derivedTensorDualToSheafHom_of_isPerfect (ringedSite Rc)
       (canonicalDerivedTensorProduct (ringedSite Rc)) K K hK)
 
 /-- **The coevaluation corresponds to `id_K`.** Composing `η` with the isomorphism
@@ -133,8 +133,8 @@ def derivedDualCoevaluation (hK : (ringedSite Rc).IsPerfect K) :
 identifications of Stacks 08JA. -/
 theorem derivedDualCoevaluation_comp (hK : (ringedSite Rc).IsPerfect K) :
     derivedDualCoevaluation Rc K hK ≫ derivedTensorDualToSheafHom Rc K K =
-      RingedSite.derivedIdentitySection (ringedSite Rc) K :=
-  RingedSite.derivedDualCoevaluation_comp (ringedSite Rc) K
+      AlgebraicGeometry.RingedSite.derivedIdentitySection (ringedSite Rc) K :=
+  AlgebraicGeometry.RingedSite.derivedDualCoevaluation_comp (ringedSite Rc) K
     (isIso_derivedTensorDualToSheafHom_self Rc K hK)
 
 /-- **The evaluation of the derived dual detects endomorphisms of `K^∨`.** If `c : K^∨ ⟶ K^∨`
@@ -150,16 +150,16 @@ theorem eq_id_of_whiskerRight_comp_derivedDualEvaluation
       c ▷ K ≫ derivedDualEvaluation Rc K = derivedDualEvaluation Rc K) :
     c = 𝟙 (derivedDual Rc K) := by
   have hc' : ((derivedTensorProductFunctor (ringedSite Rc)).map c).app K ≫
-      RingedSite.derivedDualEvaluation (ringedSite Rc) K =
-        RingedSite.derivedDualEvaluation (ringedSite Rc) K := hc
-  change c = 𝟙 (RingedSite.derivedDual (ringedSite Rc) K)
-  refine (RingedSite.derivedCurryHomEquiv (ringedSite Rc)
-      (RingedSite.derivedDual (ringedSite Rc) K) K
-      (RingedSite.derivedStructureSheaf (ringedSite Rc))).injective ?_
-  rw [RingedSite.derivedCurryHomEquiv_eq_tensor_evaluation (ringedSite Rc)
-      (RingedSite.derivedDual (ringedSite Rc) K) K
-      (RingedSite.derivedStructureSheaf (ringedSite Rc)) c,
-    ← RingedSite.derivedDualEvaluation_eq (ringedSite Rc) K]
+      AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) K =
+        AlgebraicGeometry.RingedSite.derivedDualEvaluation (ringedSite Rc) K := hc
+  change c = 𝟙 (AlgebraicGeometry.RingedSite.derivedDual (ringedSite Rc) K)
+  refine (AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.derivedDual (ringedSite Rc) K) K
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).injective ?_
+  rw [AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_eq_tensor_evaluation (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.derivedDual (ringedSite Rc) K) K
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) c,
+    ← AlgebraicGeometry.RingedSite.derivedDualEvaluation_eq (ringedSite Rc) K]
   exact hc'
 
 /-- **One of the two triangle identities implies the other.** For a perfect `K`, with the
@@ -179,19 +179,19 @@ def exactPairingDerivedDualOfEvaluationCoevaluation (hK : (ringedSite Rc).IsPerf
     letI := derivedMonoidalStructure Rc
     ExactPairing K (derivedDual Rc K) :=
   letI := derivedMonoidalStructure Rc
-  ExactPairing.ofEvaluationCoevaluation (derivedDualCoevaluation Rc K hK)
+  CategoryTheory.ExactPairing.ofEvaluationCoevaluation (derivedDualCoevaluation Rc K hK)
     (derivedDualEvaluation Rc K) h fun c hc =>
       eq_id_of_whiskerRight_comp_derivedDualEvaluation Rc K c hc
 
 /-- **The identity section names the identity.** Reading `derivedIdentitySection` back through
 the two identifications of Stacks 08JA it was built from gives the identity of `K`. -/
 private lemma derivedSheafHomGlobalSectionsEquiv_symm_derivedIdentitySection :
-    RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) K K
-        ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj K)).symm
-            (RingedSite.derivedIdentitySection (ringedSite Rc) K)) =
+    AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) K K
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj K)).symm
+            (AlgebraicGeometry.RingedSite.derivedIdentitySection (ringedSite Rc) K)) =
       𝟙 K := by
-  rw [RingedSite.derivedIdentitySection_eq (ringedSite Rc) K, AddEquiv.symm_apply_apply]
+  rw [AlgebraicGeometry.RingedSite.derivedIdentitySection_eq (ringedSite Rc) K, AddEquiv.symm_apply_apply]
   simp only [AddEquiv.apply_symm_apply]
   rfl
 
@@ -221,9 +221,9 @@ theorem derivedDualCoevaluation_triangle (hK : (ringedSite Rc).IsPerfect K)
       ∀ y : 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
           ((derivedSheafHom Rc).obj (op K)).obj K,
         y ▷ K ≫ derivedSheafHomCounit Rc K K =
-          (λ_ K).hom ≫ RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) K K
-            ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
-              (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj
+          (λ_ K).hom ≫ AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) K K
+            ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+              (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj
                 K)).symm y)) :
     letI := derivedMonoidalStructure Rc
     derivedDualCoevaluation Rc K hK ▷ K ≫ (α_ K (derivedDual Rc K) K).hom ≫
@@ -231,7 +231,7 @@ theorem derivedDualCoevaluation_triangle (hK : (ringedSite Rc).IsPerfect K)
   let := derivedMonoidalStructure Rc
   have hι : (show 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
         ((derivedSheafHom Rc).obj (op K)).obj K from
-      RingedSite.derivedIdentitySection (ringedSite Rc) K) ▷ K ≫
+      AlgebraicGeometry.RingedSite.derivedIdentitySection (ringedSite Rc) K) ▷ K ≫
       derivedSheafHomCounit Rc K K = (λ_ K).hom := by
     rw [hunit, derivedSheafHomGlobalSectionsEquiv_symm_derivedIdentitySection,
       Category.comp_id]
@@ -252,9 +252,9 @@ def exactPairingDerivedDualOfApplicationLaws (hK : (ringedSite Rc).IsPerfect K)
       ∀ y : 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
           ((derivedSheafHom Rc).obj (op K)).obj K,
         y ▷ K ≫ derivedSheafHomCounit Rc K K =
-          (λ_ K).hom ≫ RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) K K
-            ((RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
-              (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj
+          (λ_ K).hom ≫ AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) K K
+            ((AlgebraicGeometry.RingedSite.derivedStructureSheafGlobalSectionsEquiv (ringedSite Rc)
+              (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op K)).obj
                 K)).symm y)) :
     letI := derivedMonoidalStructure Rc
     ExactPairing K (derivedDual Rc K) :=

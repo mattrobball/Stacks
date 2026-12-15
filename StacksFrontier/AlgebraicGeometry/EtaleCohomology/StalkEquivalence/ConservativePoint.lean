@@ -68,15 +68,17 @@ declaration here carries the tag 03QT.
 * [Stacks Project, Tag 03QT](https://stacks.math.columbia.edu/tag/03QT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big étale category over `S` is essentially small at the universe of its schemes,
 because the cutoff category of schemes is and a slice of an essentially small category is. -/
@@ -95,14 +97,14 @@ namespace SmallEtale
 /-- The precoverage of the small étale site of `S` is the étale precoverage of schemes,
 comapped along the canonical functor to schemes. -/
 theorem precoverage_eq_comap_toScheme :
-    precoverage B S hS = Scheme.etalePrecoverage.comap (toScheme B S hS) := by
+    precoverage B S hS = AlgebraicGeometry.Scheme.etalePrecoverage.comap (toScheme B S hS) := by
   have h₁ : precoverage B S hS
       = (BigEtaleOver.precoverage B S hS).comap (inclusion B S hS) :=
     smallEtale_precoverage_eq_comap B ⟨S, hS⟩
   have h₂ : BigEtaleOver.precoverage B S hS
       = B.precoverage.comap (Over.forget (B.obj S hS)) :=
     bigEtaleOver_precoverage_eq_comap B S hS
-  have h₃ : B.precoverage = Scheme.etalePrecoverage.comap B.inclusion :=
+  have h₃ : B.precoverage = AlgebraicGeometry.Scheme.etalePrecoverage.comap B.inclusion :=
     bigEtalePrecoverage_eq_comap B
   rw [h₁, h₂, h₃, ← Precoverage.comap_comp, ← Precoverage.comap_comp]
   rfl
@@ -113,7 +115,7 @@ theorem mem_precoverage_of_jointly_surjective {X : SmallEtale B S hS} {R : Presi
     (h : ∀ x : (toScheme B S hS).obj X, ∃ (Y : SmallEtale B S hS) (g : Y ⟶ X),
       R g ∧ x ∈ Set.range ((toScheme B S hS).map g)) :
     R ∈ precoverage B S hS X := by
-  have hetale : Scheme.etalePrecoverage.{u} = Scheme.precoverage @Etale := rfl
+  have hetale : AlgebraicGeometry.Scheme.etalePrecoverage.{u} = AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale := rfl
   rw [precoverage_eq_comap_toScheme, Precoverage.mem_comap_iff, hetale]
   refine ⟨?_, ?_⟩
   · rw [Presieve.mem_comap_jointlySurjectivePrecoverage_iff]
@@ -142,18 +144,18 @@ end SmallEtale
 
 section Field
 
-variable (K : Type u) [Field K] (hK : B.Contains (Spec (.of K)))
-  (s : GeometricPoint (Spec (.of K)))
+variable (K : Type u) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
+  (s : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
 
 /-- Over a field, every point of an object of the small étale site is the image of a lift of
 a geometric point: the object is étale over `Spec K`, the spectrum of a field has a single
 point and the residue field of a geometric point is separably closed. -/
-theorem exists_geometricPointFiber_apply_eq (X : SmallEtale B (Spec (.of K)) hK)
-    (x : (SmallEtale.toScheme B (Spec (.of K)) hK).obj X) :
-    ∃ p : (geometricPointFiber B (Spec (.of K)) hK s).obj X, p.val default = x := by
-  have : Subsingleton ↥(B.inclusion.obj (B.obj (Spec (.of K)) hK)) :=
-    inferInstanceAs (Subsingleton ↥(Spec (CommRingCat.of K)))
-  obtain ⟨l, hl, hld⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+theorem exists_geometricPointFiber_apply_eq (X : SmallEtale B (AlgebraicGeometry.Spec (.of K)) hK)
+    (x : (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).obj X) :
+    ∃ p : (geometricPointFiber B (AlgebraicGeometry.Spec (.of K)) hK s).obj X, p.val default = x := by
+  have : Subsingleton ↥(B.inclusion.obj (B.obj (AlgebraicGeometry.Spec (.of K)) hK)) :=
+    inferInstanceAs (Subsingleton ↥(AlgebraicGeometry.Spec (CommRingCat.of K)))
+  obtain ⟨l, hl, hld⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
     (B.inclusion.map X.obj.hom) s.hom x (Subsingleton.elim _ _)
   exact ⟨⟨l, hl⟩, hld⟩
 
@@ -163,14 +165,14 @@ small étale site: a sieve which lifts every lift of the geometric point is join
 on points, hence covering. -/
 theorem isConservativeFamilyOfPoints_geometricPointSitePoint :
     (ObjectProperty.singleton
-      (geometricPointSitePoint B (Spec (.of K)) hK s)).IsConservativeFamilyOfPoints := by
+      (geometricPointSitePoint B (AlgebraicGeometry.Spec (.of K)) hK s)).IsConservativeFamilyOfPoints := by
   refine ObjectProperty.IsConservativeFamilyOfPoints.mk' fun {X} R hR ↦ ?_
   specialize hR ⟨_, ObjectProperty.ofObj_apply _ ()⟩
   refine SmallEtale.mem_topology_of_jointly_surjective B _ hK fun x ↦ ?_
   obtain ⟨p, hp⟩ := exists_geometricPointFiber_apply_eq B K hK s X x
   obtain ⟨Y, g, hg, q, hq⟩ := hR p
   refine ⟨Y, g, hg, q.val default, ?_⟩
-  have hqp : q.val ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map g = p.val :=
+  have hqp : q.val ≫ (SmallEtale.toScheme B (AlgebraicGeometry.Spec (.of K)) hK).map g = p.val :=
     congrArg Subtype.val hq
   rw [← hp, ← hqp]
   simp
@@ -179,20 +181,20 @@ include s in
 /-- The small étale site of the spectrum of a field has enough points: one geometric point
 is a conservative family. -/
 theorem hasEnoughPoints_smallEtale_topology :
-    GrothendieckTopology.HasEnoughPoints.{u} (SmallEtale.topology B (Spec (.of K)) hK) :=
-  ⟨⟨ObjectProperty.singleton (geometricPointSitePoint B (Spec (.of K)) hK s), inferInstance,
+    GrothendieckTopology.HasEnoughPoints.{u} (SmallEtale.topology B (AlgebraicGeometry.Spec (.of K)) hK) :=
+  ⟨⟨ObjectProperty.singleton (geometricPointSitePoint B (AlgebraicGeometry.Spec (.of K)) hK s), inferInstance,
     isConservativeFamilyOfPoints_geometricPointSitePoint B K hK s⟩⟩
 
 /-- **Stalkwise isomorphisms of étale sheaves over a field.**  A morphism of sheaves of sets
 on the small étale site of `Spec K` which is an isomorphism on the stalk at a geometric point
 is an isomorphism. -/
 theorem isIso_of_isIso_sheafFiber_map
-    {F G : smallEtaleTopos.{u, u} B (Spec (.of K)) hK} (φ : F ⟶ G)
-    (hφ : IsIso ((geometricPointSitePoint B (Spec (.of K)) hK s).sheafFiber
+    {F G : smallEtaleTopos.{u, u} B (AlgebraicGeometry.Spec (.of K)) hK} (φ : F ⟶ G)
+    (hφ : IsIso ((geometricPointSitePoint B (AlgebraicGeometry.Spec (.of K)) hK s).sheafFiber
       (A := Type u) |>.map φ)) :
     IsIso φ := by
   have hall : ∀ Φ : (ObjectProperty.singleton
-      (geometricPointSitePoint B (Spec (.of K)) hK s)).FullSubcategory,
+      (geometricPointSitePoint B (AlgebraicGeometry.Spec (.of K)) hK s)).FullSubcategory,
       IsIso ((Φ.obj.sheafFiber (A := Type u)).map φ) := by
     intro Φ
     obtain ⟨-, hΦ⟩ := (ObjectProperty.ofObj_iff _ _).mp Φ.property
@@ -206,3 +208,4 @@ end Field
 end AlgebraicGeometry
 
 end
+end Stacks

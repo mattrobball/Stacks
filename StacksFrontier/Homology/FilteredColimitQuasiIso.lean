@@ -49,6 +49,7 @@ to; the `colimit` forms are immediate corollaries via
 `CategoryTheory.Limits.colimit.isColimit`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -157,3 +158,4 @@ end Modules
 end StacksDraft
 
 end
+end Stacks

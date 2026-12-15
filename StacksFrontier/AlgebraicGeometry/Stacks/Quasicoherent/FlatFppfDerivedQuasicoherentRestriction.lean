@@ -42,6 +42,7 @@ flat-fppf site, with `g^*` restriction to the flat objects and `Lg_!` its left a
 * [Stacks Project, Tag 07B3](https://stacks.math.columbia.edu/tag/07B3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.FlatFppf.hasDerivedCategory_ambientModules
 attribute [local instance]
   AlgebraicGeometry.Stack.ParasiticQuotient.commShift_derivedModuleRestriction
@@ -50,11 +51,12 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite WeakSerre
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite WeakSerre
 
 universe u w t t' u₁ v₁ w₁
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat isContinuous_inclusion_topology
@@ -65,39 +67,39 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
 
 /-- Mathlib's abelian structure on `Mod(𝒪_𝒳)`, met by instance search before the larger-universe
 instances of the library, whose universe constraints it cannot solve at this site. -/
-local instance instAbelianFppfModules (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+local instance instAbelianFppfModules (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS) : Abelian (fppfModules B S hS 𝒳) :=
   SheafOfModules.instAbelian _
 
 /-- Mathlib's abelian structure on `Mod(𝒪_{𝒳_{flat,fppf}})`; see the previous instance. -/
-local instance instAbelianFlatFppfModules (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance instAbelianFlatFppfModules (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     Abelian (flatFppfModules B S hS 𝒳) :=
   SheafOfModules.instAbelian _
 
 /-- `instAbelianFppfModules` at the spelling of the source of
 `AlgebraicGeometry.Stack.FlatFppf.moduleRestriction`. -/
-local instance instAbelianAmbientModules (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance instAbelianAmbientModules (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     Abelian (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u} (ambientStructureSheaf B S hS 𝒳))) :=
   SheafOfModules.instAbelian _
 
 /-- `instAbelianFppfModules` at the spelling of the fppf ringed topos. -/
-local instance instAbelianFppfRingedToposModules (B : BigFppfSite.{u}) (S : Scheme.{u})
+local instance instAbelianFppfRingedToposModules (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     Abelian (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u, u} (fppfRingedTopos B S hS 𝒳).O)) :=
   SheafOfModules.instAbelian _
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The quasi-coherent modules on the flat-fppf site of an algebraic stack,
 `QCoh(𝒪_{𝒳_{flat,fppf}})`: the modules which are quasi-coherent on that ringed site in the sense
 of Stacks 03DL. -/
 abbrev flatQuasicoherentModules : ObjectProperty (flatFppfModules B S hS 𝒳) :=
-  fun M => M.IsQuasicoherentOnSite
+  fun M => (SheafOfModules.IsQuasicoherentOnSite M)
 
 section Restriction
 
@@ -118,7 +120,7 @@ theorem derivedCategoryB_derivedModuleRestriction (K : DerivedCategory (fppfModu
     DerivedCategoryB.derivedCategoryB (flatQuasicoherentModules B S hS 𝒳)
       ((derivedModuleRestriction B S hS 𝒳).obj K) := fun n =>
   SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (((moduleRestriction B S hS 𝒳).mapDerivedCategoryHomologyIso n).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (moduleRestriction B S hS 𝒳) n)).app K).symm
     (isQuasicoherentOnSite_moduleRestriction _ (hK n))
 
 /-- For `K` in `D_{LQCoh^fbc}(𝒪_𝒳)` (with the flat base change property of Stacks 0762 read with
@@ -191,7 +193,7 @@ This is the dévissage of the source: `Lg_!` is triangulated, right t-exact (its
 closed under colimits of sequences (Stacks 0771 (2), (5)), and an object is the derived colimit
 of its truncations (`DerivedCategory.derivedCategoryB_obj_of_isLE_obj`). -/
 theorem derivedCategoryB_derivedModuleLowerShriek_of_single :
-    (∀ M : flatFppfModules B S hS 𝒳, M.IsQuasicoherentOnSite →
+    (∀ M : flatFppfModules B S hS 𝒳, (SheafOfModules.IsQuasicoherentOnSite M) →
       DerivedCategoryB.derivedCategoryB
         (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳)
         ((derivedModuleLowerShriek B S hS 𝒳).obj
@@ -237,7 +239,7 @@ theorem derivedCategoryB_derivedModuleLowerShriek_of_single :
 `D_{LQCoh^fbc}(𝒪_𝒳)` again, provided `Lg_!` carries every quasi-coherent module of
 `Mod(𝒪_{𝒳_{flat,fppf}})` in degree `0` into `D_{LQCoh^fbc}(𝒪_𝒳)`. -/
 theorem derivedSheafFlatBaseChange_parasiticFreePart_of_single :
-    (∀ M : flatFppfModules B S hS 𝒳, M.IsQuasicoherentOnSite →
+    (∀ M : flatFppfModules B S hS 𝒳, (SheafOfModules.IsQuasicoherentOnSite M) →
       DerivedCategoryB.derivedCategoryB
         (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳)
         ((derivedModuleLowerShriek B S hS 𝒳).obj
@@ -263,7 +265,7 @@ flat-fppf site in degree `0` into `D_{LQCoh^fbc}(𝒪_𝒳)` (that is Stacks 07B
 `D_{Parasitic ∩ LQCoh^fbc}(𝒪_𝒳)` by (2)(b) and the quotient functor inverts it
 (`CategoryTheory.Pretriangulated.quotientEquivalenceOfLeftAdjoint`). -/
 def derivedQuasicoherentEquivalenceOfSingle
-    (h0 : ∀ M : flatFppfModules B S hS 𝒳, M.IsQuasicoherentOnSite →
+    (h0 : ∀ M : flatFppfModules B S hS 𝒳, (SheafOfModules.IsQuasicoherentOnSite M) →
       DerivedCategoryB.derivedCategoryB
         (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳)
         ((derivedModuleLowerShriek B S hS 𝒳).obj
@@ -272,7 +274,7 @@ def derivedQuasicoherentEquivalenceOfSingle
         (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳) ≌
       (DerivedCategoryB.derivedCategoryB (flatQuasicoherentModules B S hS 𝒳)).FullSubcategory :=
   haveI := isIso_derivedModuleLowerShriekAdjunction_unit B S hS 𝒳
-  Pretriangulated.quotientEquivalenceOfLeftAdjoint (derivedModuleRestriction B S hS 𝒳)
+  CategoryTheory.Pretriangulated.quotientEquivalenceOfLeftAdjoint (derivedModuleRestriction B S hS 𝒳)
     (derivedModuleLowerShriekAdjunction B S hS 𝒳)
     (DerivedCategoryB.derivedCategoryB
       (lqcohSheafFbcFppfModules.{u, _, u} B E h S hS 𝒳))
@@ -292,3 +294,5 @@ end LowerShriek
 
 end AlgebraicGeometry.Stack.FlatFppf
 
+end
+end Stacks

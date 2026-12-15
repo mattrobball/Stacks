@@ -77,19 +77,21 @@ a small site.
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedLowerShriek
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **The one input of Stacks 07AC that this library leaves open, at a generator of the
@@ -222,3 +224,4 @@ theorem abelianLowerShriek_extensionByZeroUnit_iso
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

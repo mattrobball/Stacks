@@ -31,7 +31,7 @@ is `…GradedPowerMap.lam`, which inverts the target comparison of the local dat
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj

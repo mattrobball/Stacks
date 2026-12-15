@@ -83,13 +83,15 @@ idiom this part of the library uses, and is legitimate because `pointTopology` i
 * [Stacks Project, Tag 03K2](https://stacks.math.columbia.edu/tag/03K2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -107,10 +109,10 @@ but every point above `x'` lies in `T`.
 
 Neither affineness of `U` nor any hypothesis on `F` is needed. -/
 theorem exists_specializes_of_finite_chartFibre
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) {x x' : points B S hS F} (hs : x' ⤳ x)
     {U : BigFppfOver B S hS} (φ : yoneda.obj U ⟶ F)
-    (hφ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hfin : (chartFibre B S hS F φ x').Finite)
     {p : points B S hS (yoneda.obj U)} (hp : pointsMap B S hS (yoneda.obj U) φ p = x) :
@@ -146,13 +148,13 @@ pushed forward along `b`. Only the chart-fibre half of condition (1) is consumed
 algebraicity of `X` is not used — it is kept in the statement because the source assumes it,
 and its binder is named `_hX` for that reason. -/
 theorem exists_specialization_lift_of_finite_etale_fibers
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_hX : IsAlgebraicSpace B S hS X)
     (x x' : points B S hS X) (hs : x' ⤳ x)
     (hfinite : HasFiniteFibresOnEveryAffineEtaleChart B S hS X x')
     (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ)
     (p : points B S hS (yoneda.obj U)) (hp : pointsMap B S hS (yoneda.obj U) φ p = x) :
     ∃ p' : points B S hS (yoneda.obj U),
       p' ⤳ p ∧ pointsMap B S hS (yoneda.obj U) φ p' = x' := by
@@ -160,7 +162,7 @@ theorem exists_specialization_lift_of_finite_etale_fibers
     exists_affine_etale_chart_at_point B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) p
   have := isMultiplicative_presheaf_etale B S hS
-  have hcomp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hcomp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (b ≫ φ) :=
     MorphismProperty.comp_mem _ _ _ hbEtale hφ
   obtain ⟨w', hw'sp, hw'⟩ :=
@@ -175,3 +177,4 @@ theorem exists_specialization_lift_of_finite_etale_fibers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

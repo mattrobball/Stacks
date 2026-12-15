@@ -52,11 +52,12 @@ structure is determined by its structure homomorphism.
 * [Stacks Project, Tag 0BYK](https://stacks.math.columbia.edu/tag/0BYK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CochainComplex CochainComplex.DerivedTensor
 open DifferentialGraded DifferentialGradedModule
-open Polynomial
+open _root_.Polynomial
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -153,3 +154,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

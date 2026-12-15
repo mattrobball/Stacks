@@ -26,10 +26,11 @@ monoidality of the base change of the Zariski reading, the hypothesis `hc`.
   conormal source read at scheme points, given `hc`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
@@ -99,19 +100,20 @@ theorem CategoryTheory.Functor.mapIso_trans_hom_eq_of_trans_eq {𝒞 𝒞' 𝒟 
     Functor.mapIso_hom, Iso.symm_hom, ← Functor.comp_map, Iso.inv_hom_id_map_assoc]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `AlgebraicGeometry.Space.zariskiReading_mapIso_modulePullbackTensorIso_trans` read on the
 tensor comparison `Stacks.SheafOfModules.pullbackTensorIso`. -/
 theorem zariskiReading_mapIso_modulePullbackTensorComparison_trans_hom {T : BigFppfOver B S hS}
     {Y : AlgebraicSpaces B S hS} (f : yonedaSpace B S hS T ⟶ Y)
     (F G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hF : ((modulePullback B S hS f).obj F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS f).obj G).IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj G))) :
     ((zariskiReadingFunctor T).mapIso (modulePullbackTensorComparison f G F) ≪≫
         zariskiReadingTensorIso T _ _ hF hG).hom =
       ((modulePullback B S hS f ⋙ zariskiReadingFunctor T).mapIso
@@ -127,7 +129,7 @@ theorem zariskiReading_mapIso_modulePullbackTensorComparison_trans_hom {T : BigF
     (zariskiReading_mapIso_modulePullbackTensorIso_trans f F G hF hG)
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (Q : InvertibleQuotient X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (Q : InvertibleQuotient X E)
 
 /-- `AlgebraicGeometry.Space.pointZariskiModuleBaseChangeIso_inv_comp_hom` at `ℒ`, with the
 identification of the invertible modules of `q_{x ∘ h}` and `τ^*q_x`. -/
@@ -135,11 +137,11 @@ theorem sectionPointQuotientBaseChangeL_inv_comp_hom
     [hQ : IsInvertible (structureCommRings B S hS X) (structureRingSheaf B S hS X).property Q.L]
     {T T' : BigFppfOver B S hS} (x : yoneda.obj T ⟶ X.obj) (h : T' ⟶ T) :
     (@CategoryTheory.CategoryStruct.comp _ (@CategoryTheory.Category.toCategoryStruct _
-          Scheme.Modules.instCategory) _ _ _ (@CategoryTheory.CategoryStruct.comp _
-          (@CategoryTheory.Category.toCategoryStruct _ Scheme.Modules.instCategory) _ _ _
+          AlgebraicGeometry.Scheme.Modules.instCategory) _ _ _ (@CategoryTheory.CategoryStruct.comp _
+          (@CategoryTheory.Category.toCategoryStruct _ AlgebraicGeometry.Scheme.Modules.instCategory) _ _ _
           ((zariskiReadingPullbackHom h).app ((modulePullback B S hS (pointHom x)).obj Q.L))
           (@CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-            Scheme.Modules.instCategory (zariskiReadingFunctor T')
+            AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T')
         ((modulePullback B S hS (representedSpaceMap B S hS h)).obj
             ((modulePullback B S hS (pointHom x)).obj Q.L))
         ((modulePullback B S hS ((representedSpaceMap B S hS h) ≫ pointHom x)).obj Q.L)
@@ -155,12 +157,12 @@ theorem inversePointReadingTensorSquare_of
     [hQ : IsInvertible (structureCommRings B S hS X) (structureRingSheaf B S hS X).property Q.L]
     {T T' : BigFppfOver B S hS} (x : yoneda.obj T ⟶ X.obj) (h : T' ⟶ T)
     (hc : ∀ (N M : Modules.{u, u} B S hS (yonedaSpace B S hS T).obj (yonedaSpace B S hS T).property)
-      (hN : N.IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite),
+      (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : (SheafOfModules.IsQuasicoherentOnSite M)),
       CategoryTheory.Functor.TensorPasteUpper
       (ℬ := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-      (iℬ := Scheme.Modules.instCategory)
+      (iℬ := AlgebraicGeometry.Scheme.Modules.instCategory)
       (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-      (i𝒞 := Scheme.Modules.instCategory)
+      (i𝒞 := AlgebraicGeometry.Scheme.Modules.instCategory)
       (D' := (MonoidalCategory.tensorObj (C := Modules.{u, u} B S hS (yoneda.obj T)
               (isAlgebraicSpace_yoneda B S hS T)) (N) (M)))
       (C' := (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -169,9 +171,9 @@ theorem inversePointReadingTensorSquare_of
           (forget₂ CommRingCat RingCat)
               ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property⟩)).obj
             ((zariskiReadingFunctor T).obj (N))).obj ((zariskiReadingFunctor T).obj (M)))
-      (Y₁ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₁ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (N)))
-      (Y₂ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₂ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (M)))
       (W₁ := (zariskiReadingFunctor T').obj ((modulePullback B S hS
               (representedSpaceMap B S hS h)).obj (N)))
@@ -184,7 +186,7 @@ theorem inversePointReadingTensorSquare_of
               (isAlgebraicSpace_yoneda B S hS T'))
             ((modulePullback B S hS (representedSpaceMap B S hS h)).obj (N))
             ((modulePullback B S hS (representedSpaceMap B S hS h)).obj (M))))
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
         (zariskiReadingFunctor T') (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T').presheaf
@@ -214,8 +216,8 @@ theorem inversePointReadingTensorSquare_of
               (representedSpaceMap B S hS h)).obj (M)))).hom)) :
     CategoryTheory.Functor.BaseChangeTensorSquare
       (𝒞₀ := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-      (𝒞₁ := ((BigFppfOver.toScheme B S hS).obj T').Modules) (i₀ := Scheme.Modules.instCategory)
-      (i₁ := Scheme.Modules.instCategory) (Stacks.SheafOfModules.Tensor.sheafTensor
+      (𝒞₁ := ((BigFppfOver.toScheme B S hS).obj T').Modules) (i₀ := AlgebraicGeometry.Scheme.Modules.instCategory)
+      (i₁ := AlgebraicGeometry.Scheme.Modules.instCategory) (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((BigFppfOver.toScheme B S hS).obj T).presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           ((BigFppfOver.toScheme B S hS).obj T).presheaf (forget₂ CommRingCat RingCat)
           ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property⟩)
@@ -223,7 +225,7 @@ theorem inversePointReadingTensorSquare_of
         ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf, Presheaf.isSheaf_of_isSheaf_comp _
           ((BigFppfOver.toScheme B S hS).obj T').presheaf (forget₂ CommRingCat RingCat)
           ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf.property⟩)
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h))
       (pointZariskiModuleBaseChangeIso X (Stacks.SheafOfModules.Invertible.tensorPower
           (structureCommRings B S hS X) (structureRingSheaf B S hS X).property Q.L (-1))
         (isQuasicoherentOnSite_invertibleTensorPower X Q.L (-1)) x h).hom
@@ -327,12 +329,12 @@ monoidality of the base change of the Zariski reading. -/
 theorem inversePointReadingIso_baseChange {T T' : BigFppfOver B S hS} (x : yoneda.obj T ⟶ X.obj)
     (h : T' ⟶ T)
     (hc : ∀ (N M : Modules.{u, u} B S hS (yonedaSpace B S hS T).obj (yonedaSpace B S hS T).property)
-      (hN : N.IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite),
+      (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : (SheafOfModules.IsQuasicoherentOnSite M)),
       CategoryTheory.Functor.TensorPasteUpper
       (ℬ := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-      (iℬ := Scheme.Modules.instCategory)
+      (iℬ := AlgebraicGeometry.Scheme.Modules.instCategory)
       (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-      (i𝒞 := Scheme.Modules.instCategory)
+      (i𝒞 := AlgebraicGeometry.Scheme.Modules.instCategory)
       (D' := (MonoidalCategory.tensorObj (C := Modules.{u, u} B S hS (yoneda.obj T)
               (isAlgebraicSpace_yoneda B S hS T)) (N) (M)))
       (C' := (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -341,9 +343,9 @@ theorem inversePointReadingIso_baseChange {T T' : BigFppfOver B S hS} (x : yoned
           (forget₂ CommRingCat RingCat)
               ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property⟩)).obj
             ((zariskiReadingFunctor T).obj (N))).obj ((zariskiReadingFunctor T).obj (M)))
-      (Y₁ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₁ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (N)))
-      (Y₂ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₂ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (M)))
       (W₁ := (zariskiReadingFunctor T').obj ((modulePullback B S hS
               (representedSpaceMap B S hS h)).obj (N)))
@@ -356,7 +358,7 @@ theorem inversePointReadingIso_baseChange {T T' : BigFppfOver B S hS} (x : yoned
               (isAlgebraicSpace_yoneda B S hS T'))
             ((modulePullback B S hS (representedSpaceMap B S hS h)).obj (N))
             ((modulePullback B S hS (representedSpaceMap B S hS h)).obj (M))))
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
         (zariskiReadingFunctor T') (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T').presheaf
@@ -389,7 +391,7 @@ theorem inversePointReadingIso_baseChange {T T' : BigFppfOver B S hS} (x : yoned
     (pointZariskiModuleBaseChangeIso X (Stacks.SheafOfModules.Invertible.tensorPower
         (structureCommRings B S hS X) (structureRingSheaf B S hS X).property Q.L (-1))
         (isQuasicoherentOnSite_invertibleTensorPower X Q.L (-1)) x h).hom ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         (inversePointReadingIso X T x Q.L).hom ≫
       (Stacks.Divisors.inverseQuotientBaseChange ((BigFppfOver.toScheme B S hS).map h)
         (pointZariskiModule X E T x) (pointZariskiModule X E T' (yoneda.map h ≫ x))
@@ -406,12 +408,12 @@ with base change**, given the monoidality of the base change of the Zariski read
 theorem conormalSourcePointReading_baseChange {T T' : BigFppfOver B S hS} (x : yoneda.obj T ⟶ X.obj)
     (h : T' ⟶ T)
     (hc : ∀ (N M : Modules.{u, u} B S hS (yonedaSpace B S hS T).obj (yonedaSpace B S hS T).property)
-      (hN : N.IsQuasicoherentOnSite) (hM : M.IsQuasicoherentOnSite),
+      (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : (SheafOfModules.IsQuasicoherentOnSite M)),
       CategoryTheory.Functor.TensorPasteUpper
       (ℬ := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-      (iℬ := Scheme.Modules.instCategory)
+      (iℬ := AlgebraicGeometry.Scheme.Modules.instCategory)
       (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules)
-      (i𝒞 := Scheme.Modules.instCategory)
+      (i𝒞 := AlgebraicGeometry.Scheme.Modules.instCategory)
       (D' := (MonoidalCategory.tensorObj (C := Modules.{u, u} B S hS (yoneda.obj T)
               (isAlgebraicSpace_yoneda B S hS T)) (N) (M)))
       (C' := (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -420,9 +422,9 @@ theorem conormalSourcePointReading_baseChange {T T' : BigFppfOver B S hS} (x : y
           (forget₂ CommRingCat RingCat)
               ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf.property⟩)).obj
             ((zariskiReadingFunctor T).obj (N))).obj ((zariskiReadingFunctor T).obj (M)))
-      (Y₁ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₁ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (N)))
-      (Y₂ := (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (Y₂ := (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
           ((zariskiReadingFunctor T).obj (M)))
       (W₁ := (zariskiReadingFunctor T').obj ((modulePullback B S hS
               (representedSpaceMap B S hS h)).obj (N)))
@@ -435,7 +437,7 @@ theorem conormalSourcePointReading_baseChange {T T' : BigFppfOver B S hS} (x : y
               (isAlgebraicSpace_yoneda B S hS T'))
             ((modulePullback B S hS (representedSpaceMap B S hS h)).obj (N))
             ((modulePullback B S hS (representedSpaceMap B S hS h)).obj (M))))
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
         (zariskiReadingFunctor T') (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T').presheaf
@@ -470,9 +472,9 @@ theorem conormalSourcePointReading_baseChange {T T' : BigFppfOver B S hS} (x : y
           (Stacks.SheafOfModules.Invertible.tensorPower (structureCommRings B S hS X)
             (structureRingSheaf B S hS X).property Q.L (-1)))
         (isQuasicoherentOnSite_sectionConormalSource X E hE Q) x h).hom ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         (CategoryTheory.Functor.compBifunctorMap
-            (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules) (iC := Scheme.Modules.instCategory)
+            (𝒞 := ((BigFppfOver.toScheme B S hS).obj T).Modules) (iC := AlgebraicGeometry.Scheme.Modules.instCategory)
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((BigFppfOver.toScheme B S hS).obj T).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T).presheaf
           (forget₂ CommRingCat RingCat)
@@ -504,15 +506,15 @@ theorem conormalSourcePointReading_baseChange {T T' : BigFppfOver B S hS} (x : y
         (sectionPointQuotientBaseChangeL X E hE Q x h)
         (sectionPointQuotient_baseChange_q X E hE Q x h)).hom =
     (CategoryTheory.Functor.compBifunctorMap (𝒞 := ((BigFppfOver.toScheme B S hS).obj T').Modules)
-        (iC := Scheme.Modules.instCategory)
+        (iC := AlgebraicGeometry.Scheme.Modules.instCategory)
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨((BigFppfOver.toScheme B S hS).obj T').presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj T').presheaf
           (forget₂ CommRingCat RingCat)
               ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf.property⟩)
       (@CategoryTheory.CategoryStruct.comp _
-          (@CategoryTheory.Category.toCategoryStruct _ Scheme.Modules.instCategory) _ _ _
+          (@CategoryTheory.Category.toCategoryStruct _ AlgebraicGeometry.Scheme.Modules.instCategory) _ _ _
         (@CategoryTheory.Functor.map _ _ ((BigFppfOver.toScheme B S hS).obj T').Modules
-            Scheme.Modules.instCategory (zariskiReadingFunctor T')
+            AlgebraicGeometry.Scheme.Modules.instCategory (zariskiReadingFunctor T')
           ((modulePullback B S hS (pointHom (yoneda.map h ≫ x))).obj
               ((kernel Q.q ⊗ Stacks.SheafOfModules.Invertible.tensorPower
                   (structureCommRings B S hS X) (structureRingSheaf B S hS X).property Q.L (-1))))
@@ -551,3 +553,4 @@ theorem conormalSourcePointReading_baseChange {T T' : BigFppfOver B S hS} (x : y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

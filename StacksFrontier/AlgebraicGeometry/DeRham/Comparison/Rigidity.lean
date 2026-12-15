@@ -69,7 +69,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGrou
 /-- If every element of `N` is carried into the range of `f : M → N` by a power of `J`, the same
 holds for the exterior powers: every element of `⋀ᵖ N` is carried into the range of `⋀ᵖ f` by a
 power of `J`. -/
-theorem exists_pow_smul_mem_range_map (f : M →ₗ[R] N) (J : R)
+theorem _root_.Stacks.exteriorPower.exists_pow_smul_mem_range_map (f : M →ₗ[R] N) (J : R)
     (hf : ∀ x : N, ∃ k : ℕ, J ^ k • x ∈ LinearMap.range f) (p : ℕ) (η : ⋀[R]^p N) :
     ∃ k : ℕ, J ^ k • η ∈ LinearMap.range (map p f) := by
   have hη : η ∈ Submodule.span R (Set.range (ιMulti R p)) := by
@@ -94,16 +94,16 @@ theorem exists_pow_smul_mem_range_map (f : M →ₗ[R] N) (J : R)
     exact ⟨a, by rw [smul_comm]; exact Submodule.smul_mem _ r ha⟩
 
 /-- Wedging on the right with the empty wedge `1 ∈ ⋀⁰ M` is the identity. -/
-theorem wedgeMul_ιMulti_zero (p : ℕ) (x : ⋀[R]^p M) :
-    wedgeMul p 0 x (ιMulti R 0 (fun j ↦ Fin.elim0 j)) = x :=
+theorem _root_.Stacks.exteriorPower.wedgeMul_ιMulti_zero (p : ℕ) (x : ⋀[R]^p M) :
+    Stacks.exteriorPower.wedgeMul p 0 x (ιMulti R 0 (fun j ↦ Fin.elim0 j)) = x :=
   Subtype.ext (by
-    rw [wedgeMul_apply_coe, ιMulti_apply_coe, ExteriorAlgebra.ιMulti_zero_apply, mul_one])
+    rw [Stacks.exteriorPower.wedgeMul_apply_coe, ιMulti_apply_coe, ExteriorAlgebra.ιMulti_zero_apply, mul_one])
 
 end exteriorPower
 
 namespace Stacks.DeRham
 
-open exteriorPower
+open _root_.exteriorPower
 
 section Abstract
 
@@ -121,7 +121,7 @@ structure IsFunnyMapFamily (ι : K →ₗ[R] H) (δ : L)
   map_zero : c 0 (ιMulti R 0 (fun j ↦ Fin.elim0 j)) = ιMulti R 0 (fun j ↦ Fin.elim0 j) ⊗ₜ[R] δ
   /-- The maps commute with wedging on the left by pulled back forms. -/
   map_wedge : ∀ (q p : ℕ) (ω : ⋀[R]^q K) (η : ⋀[R]^p H),
-    c (q + p) (wedgeMul q p (map q ι ω) η) = (wedgeMul q p ω).rTensor L (c p η)
+    c (q + p) (exteriorPower.wedgeMul q p (map q ι ω) η) = (exteriorPower.wedgeMul q p ω).rTensor L (c p η)
 
 namespace IsFunnyMapFamily
 
@@ -131,13 +131,13 @@ variable {ι : K →ₗ[R] H} {δ : L} {c c' : ∀ p : ℕ, (⋀[R]^p H) →ₗ[
 theorem map_map_eq_tmul (hc : IsFunnyMapFamily ι δ c) (p : ℕ) (ω : ⋀[R]^p K) :
     c p (map p ι ω) = ω ⊗ₜ[R] δ := by
   calc c p (map p ι ω)
-      = c (p + 0) (wedgeMul p 0 (map p ι ω) (ιMulti R 0 (fun j ↦ Fin.elim0 j))) := by
-        rw [wedgeMul_ιMulti_zero]
+      = c (p + 0) (exteriorPower.wedgeMul p 0 (map p ι ω) (ιMulti R 0 (fun j ↦ Fin.elim0 j))) := by
+        rw [exteriorPower.wedgeMul_ιMulti_zero]
         rfl
-    _ = (wedgeMul p 0 ω).rTensor L (ιMulti R 0 (fun j ↦ Fin.elim0 j) ⊗ₜ[R] δ) := by
+    _ = (exteriorPower.wedgeMul p 0 ω).rTensor L (ιMulti R 0 (fun j ↦ Fin.elim0 j) ⊗ₜ[R] δ) := by
         rw [hc.map_wedge, hc.map_zero]
     _ = ω ⊗ₜ[R] δ := by
-        rw [LinearMap.rTensor_tmul, wedgeMul_ιMulti_zero]
+        rw [LinearMap.rTensor_tmul, exteriorPower.wedgeMul_ιMulti_zero]
 
 /-- **Rigidity of the maps of Section 0FL7.** If every element of `H` is carried into the range
 of `ι` by a power of `J`, and `J` is a nonzerodivisor on every `⋀ᵖ K ⊗ L`, then two families as in
@@ -146,7 +146,7 @@ theorem eq (hc : IsFunnyMapFamily ι δ c) (hc' : IsFunnyMapFamily ι δ c') (J 
     (hJ : ∀ x : H, ∃ k : ℕ, J ^ k • x ∈ LinearMap.range ι)
     (hreg : ∀ p : ℕ, IsSMulRegular ((⋀[R]^p K) ⊗[R] L) J) (p : ℕ) : c p = c' p := by
   refine LinearMap.ext fun η ↦ ?_
-  obtain ⟨k, ω, hω⟩ := exists_pow_smul_mem_range_map ι J hJ p η
+  obtain ⟨k, ω, hω⟩ := exteriorPower.exists_pow_smul_mem_range_map ι J hJ p η
   refine ((hreg p).pow k) ?_
   change J ^ k • c p η = J ^ k • c' p η
   rw [← map_smul, ← map_smul, ← hω, hc.map_map_eq_tmul, hc'.map_map_eq_tmul]
@@ -232,13 +232,13 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] {n : ℕ}
 
 /-- In `Ω[B⁄A]` the differentials of the generators satisfy the relations
 `∑ᵢ ∂fⱼ/∂xᵢ dxᵢ = 0`, one for each relation `fⱼ` of the presentation. -/
-theorem sum_relationJacobiMatrix_smul_D (P : Algebra.Presentation A B (Fin n) (Fin n))
+theorem _root_.Stacks.Algebra.Presentation.sum_relationJacobiMatrix_smul_D (P : Algebra.Presentation A B (Fin n) (Fin n))
     (j : Fin n) :
-    ∑ i, P.relationJacobiMatrix i j • KaehlerDifferential.D A B (P.val i) = 0 := by
+    ∑ i, (Stacks.Algebra.Presentation.relationJacobiMatrix P i j) • KaehlerDifferential.D A B (P.val i) = 0 := by
   have hsum : ((1 : B) ⊗ₜ[P.toExtension.Ring]
       KaehlerDifferential.D A P.toExtension.Ring (P.relation j) :
       P.toExtension.CotangentSpace) =
-        ∑ i, P.relationJacobiMatrix i j • P.cotangentSpaceBasis i := by
+        ∑ i, (Stacks.Algebra.Presentation.relationJacobiMatrix P i j) • P.cotangentSpaceBasis i := by
     conv_lhs => rw [← P.cotangentSpaceBasis.sum_repr (1 ⊗ₜ _)]
     exact Finset.sum_congr rfl fun i _ ↦
       congrArg (· • P.cotangentSpaceBasis i) (P.cotangentSpaceBasis_repr_one_tmul _ i)
@@ -252,9 +252,9 @@ theorem sum_relationJacobiMatrix_smul_D (P : Algebra.Presentation A B (Fin n) (F
   simpa only [map_smul, Algebra.Generators.toKaehler_cotangentSpaceBasis] using h
 
 /-- **The Jacobian determinant of a square presentation kills `Ω[B⁄A]`.** -/
-theorem relationJacobiMatrix_det_smul_eq_zero (P : Algebra.Presentation A B (Fin n) (Fin n))
-    (x : Ω[B⁄A]) : P.relationJacobiMatrix.det • x = 0 := by
-  set M := P.relationJacobiMatrix
+theorem _root_.Stacks.Algebra.Presentation.relationJacobiMatrix_det_smul_eq_zero (P : Algebra.Presentation A B (Fin n) (Fin n))
+    (x : Ω[B⁄A]) : (Stacks.Algebra.Presentation.relationJacobiMatrix P).det • x = 0 := by
+  set M := (Stacks.Algebra.Presentation.relationJacobiMatrix P)
   set e : Fin n → Ω[B⁄A] := fun i ↦ KaehlerDifferential.D A B (P.val i)
   have hcol (k : Fin n) : M.det • e k = 0 := by
     calc M.det • e k = ∑ i, (M * M.adjugate) i k • e i := by
@@ -264,7 +264,7 @@ theorem relationJacobiMatrix_det_smul_eq_zero (P : Algebra.Presentation A B (Fin
           simp only [Matrix.mul_apply, Finset.sum_smul, Finset.smul_sum, smul_smul]
           rw [Finset.sum_comm]
           simp only [mul_comm]
-      _ = 0 := by simp [e, M, sum_relationJacobiMatrix_smul_D]
+      _ = 0 := by simp [e, M, Stacks.Algebra.Presentation.sum_relationJacobiMatrix_smul_D]
   obtain ⟨y, rfl⟩ := P.toExtension.toKaehler_surjective x
   rw [← P.cotangentSpaceBasis.sum_repr y]
   simp only [map_sum, map_smul, Algebra.Generators.toKaehler_cotangentSpaceBasis,
@@ -288,8 +288,8 @@ theorem eq_of_presentation [Module.Free A Ω[A⁄ℤ]]
     (hc : IsFunnyMapFamily (KaehlerDifferential.mapBaseChange ℤ A B) δ c)
     (hc' : IsFunnyMapFamily (KaehlerDifferential.mapBaseChange ℤ A B) δ c')
     (P : Algebra.Presentation A B (Fin n) (Fin n))
-    (hL : IsSMulRegular L P.relationJacobiMatrix.det) (p : ℕ) : c p = c' p :=
-  hc.eq_of_free hc' _ (fun x ↦ ⟨1, by rw [pow_one, P.relationJacobiMatrix_det_smul_eq_zero]⟩)
+    (hL : IsSMulRegular L (Stacks.Algebra.Presentation.relationJacobiMatrix P).det) (p : ℕ) : c p = c' p :=
+  hc.eq_of_free hc' _ (fun x ↦ ⟨1, by rw [pow_one, (Stacks.Algebra.Presentation.relationJacobiMatrix_det_smul_eq_zero P)]⟩)
     hL p
 
 /-- **Rigidity of the maps of Section 0FL7 on a localization of a square presentation,
@@ -301,17 +301,17 @@ theorem eq_of_presentation_of_isLocalization [Module.Free A Ω[A⁄ℤ]] {B₀ :
     (hc : IsFunnyMapFamily (KaehlerDifferential.mapBaseChange ℤ A B) δ c)
     (hc' : IsFunnyMapFamily (KaehlerDifferential.mapBaseChange ℤ A B) δ c')
     (P : Algebra.Presentation A B₀ (Fin n) (Fin n))
-    (hL : IsSMulRegular L (algebraMap B₀ B P.relationJacobiMatrix.det)) (p : ℕ) :
+    (hL : IsSMulRegular L (algebraMap B₀ B (Stacks.Algebra.Presentation.relationJacobiMatrix P).det)) (p : ℕ) :
     c p = c' p :=
   hc.eq_of_free hc' _ (fun x ↦ ⟨1, by
     rw [pow_one, algebraMap_smul_eq_zero_of_isLocalization M _
-      P.relationJacobiMatrix_det_smul_eq_zero]⟩) hL p
+      (Stacks.Algebra.Presentation.relationJacobiMatrix_det_smul_eq_zero P)]⟩) hL p
 
 /-- The canonical maps of Tag 0FL9 attached to a square relative global complete intersection
 presentation form a family as in Section 0FL7, for `δ` the determinant element of the naive
 cotangent complex. -/
 theorem presentationFunnyMap (P : Algebra.Presentation A B (Fin n) (Fin n))
-    [P.IsRelativeGlobalCompleteIntersection] :
+    [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] :
     IsFunnyMapFamily (KaehlerDifferential.mapBaseChange ℤ A B) (cotangentDeterminantElement P)
       (Stacks.DeRham.presentationFunnyMap P) :=
   ⟨presentationFunnyMap_zero P, presentationFunnyMap_wedge P⟩

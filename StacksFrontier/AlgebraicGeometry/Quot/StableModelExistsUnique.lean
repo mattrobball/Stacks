@@ -54,8 +54,8 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 /-- A morphism with `𝒪_X = a_*𝒪_Y` out of a reduced scheme has a reduced target, its rings of
 sections being those of the source. -/
 theorem isReduced_of_isIso_unitToPushforwardObjUnit {X Y : Scheme.{u}} (a : Y ⟶ X)
-    (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit a.toRingCatSheafHom)) [IsReduced Y] :
-    IsReduced X := by
+    (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit a.toRingCatSheafHom)) [AlgebraicGeometry.IsReduced Y] :
+    AlgebraicGeometry.IsReduced X := by
   refine ⟨fun U => ?_⟩
   have := Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit a hO U
   exact isReduced_of_injective (a.app U).hom (ConcreteCategory.bijective_of_isIso (a.app U)).1
@@ -83,7 +83,7 @@ private theorem isProper_and_surjective_of_isIso_unitToPushforwardObjUnit {X Y S
     [IsProper q] [IsProper p] : IsProper a ∧ Surjective a := by
   have : IsProper (a ≫ p) := by rw [h]; infer_instance
   have : IsProper a := IsProper.of_comp a p
-  exact ⟨this, a.surjective_of_isIso_app fun U =>
+  exact ⟨this, (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app a) fun U =>
     Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit a hO U⟩
 
 /-- **A morphism of models out of `Y` factors through another one, given their special
@@ -95,12 +95,12 @@ generic point because `a` is an isomorphism of generic fibres, and over the clos
 factorization of `a'ₛ`. -/
 theorem exists_comp_eq_of_specialFibre {V₀ : Scheme.{u}} {Y X X' : Scheme.{u}}
     {q : Y ⟶ Spec (.of R)} {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
-    {eY : V₀ ≅ pullback q (genericPointInclusion R K)}
-    {e : V₀ ≅ pullback p (genericPointInclusion R K)}
-    {e' : V₀ ≅ pullback p' (genericPointInclusion R K)} {a : Y ⟶ X} {a' : Y ⟶ X'}
+    {eY : V₀ ≅ Limits.pullback q (genericPointInclusion R K)}
+    {e : V₀ ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V₀ ≅ Limits.pullback p' (genericPointInclusion R K)} {a : Y ⟶ X} {a' : Y ⟶ X'}
     (ha : IsModelHom q p eY e a) (_ha' : IsModelHom q p' eY e' a')
     (hOa : IsIso (SheafOfModules.unitToPushforwardObjUnit a.toRingCatSheafHom))
-    [IsProper q] [IsProper p] [IsProper p'] [IsReduced X] {s₀ : Spec (.of R)}
+    [IsProper q] [IsProper p] [IsProper p'] [AlgebraicGeometry.IsReduced X] {s₀ : Spec (.of R)}
     (hs₀ : s₀ = closedPoint R)
     {V V' : Scheme.{u}} {jX : V ⟶ X} {gX : V ⟶ Spec ((Spec (.of R)).residueField s₀)}
     (hVsq : IsPullback jX gX p ((Spec (.of R)).fromSpecResidueField s₀))
@@ -146,15 +146,15 @@ theorem exists_comp_eq_of_specialFibre {V₀ : Scheme.{u}} {Y X X' : Scheme.{u}}
 of `C` which is a stable family of curves, the fibre of `X` over the generic point of `Spec R`
 has genus at least two (Stacks 0E75), and it is `C` up to the identification of the residue field
 of the generic point with `K`. -/
-theorem two_le_genus_of_isStableFamilyOfSchemes (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C X : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) {p : X ⟶ Spec (.of R)} {e : C ≅ pullback p (genericPointInclusion R K)}
-    (hX : IsModel c p e) (hst : IsStableFamilyOfSchemes B hZ p hR) : 2 ≤ genus c := by
+theorem two_le_genus_of_isStableFamilyOfSchemes (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C X : Scheme.{u}}
+    (c : C ⟶ Spec (.of K)) {p : X ⟶ Spec (.of R)} {e : C ≅ Limits.pullback p (genericPointInclusion R K)}
+    (hX : IsModel c p e) (hst : AlgebraicGeometry.IsStableFamilyOfSchemes B hZ p hR) : 2 ≤ AlgebraicGeometry.genus c := by
   have : IsProper p := hst.isProper
   set η : Spec (.of R) := genericPoint (Spec (.of R)) with hη
   obtain ⟨Vη, jη, gη, hsq, ⟨hg2, -, hprop, -⟩, -⟩ := hst.exists_isPullback_fiber η
   have : IsProper gη := hprop
-  have := isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing R K
+  have := AlgebraicGeometry.isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing R K
   obtain ⟨φ, hφ⟩ :=
     Stacks.EtaleCohomology.SmoothBaseChange.exists_spec_map_comp_fromSpecResidueField_eq
       (genericPointInclusion R K)
@@ -165,10 +165,10 @@ theorem two_le_genus_of_isStableFamilyOfSchemes (B : BigFppfSite.{u})
     IsPullback.of_right (by
       rw [hsq.lift_fst, hφ]
       exact IsPullback.of_hasPullback p (genericPointInclusion R K)) (hsq.lift_snd _ _ _) hsq
-  have hgen := genus_eq_of_isPullback ((Spec (.of R)).residueField η) K φ.hom l
+  have hgen := AlgebraicGeometry.genus_eq_of_isPullback ((Spec (.of R)).residueField η) K φ.hom l
     (pullback.snd p (genericPointInclusion R K)) gη hl
   have : IsProper (pullback.snd p (genericPointInclusion R K)) := inferInstance
-  rwa [← hX.2.2.2, genus_comp_iso_eq K _ e, hgen]
+  rwa [← hX.2.2.2, AlgebraicGeometry.genus_comp_iso_eq K _ e, hgen]
 
 open Stacks.Curves.StableModel in
 /-- Let `R` be a discrete valuation ring with fraction field `K` and `C` a smooth proper curve over
@@ -176,24 +176,24 @@ open Stacks.Curves.StableModel in
 stable families of genus `g` curves over `R`, then there exists a unique isomorphism of models
 `X ≅ X'`. -/
 @[stacks 0E97]
-theorem existsUnique_isModelHom_iso_of_isStableFamilyOfSchemesOfGenus (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
-    (C_to_K : C ⟶ Spec (.of K)) [IsCurve K C_to_K] [Smooth C_to_K] [IsProper C_to_K]
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop)] (g : ℕ) (_hg : genus C_to_K = g)
+theorem existsUnique_isModelHom_iso_of_isStableFamilyOfSchemesOfGenus (B : AlgebraicGeometry.BigFppfSite.{u})
+    (hZ : B.Contains AlgebraicGeometry.integerBase) (hR : B.Contains (Spec (.of R))) {C : Scheme.{u}}
+    (C_to_K : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K C_to_K] [Smooth C_to_K] [IsProper C_to_K]
+    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop)] (g : ℕ) (_hg : AlgebraicGeometry.genus C_to_K = g)
     {X X' : Scheme.{u}} {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
-    {e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
-    {e' : C ≅ pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
+    {e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
+    {e' : C ≅ Limits.pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))}
     (hX : IsModel C_to_K p e) (hX' : IsModel C_to_K p' e')
-    (hst : IsStableFamilyOfSchemesOfGenus B hZ g p hR)
-    (hst' : IsStableFamilyOfSchemesOfGenus B hZ g p' hR) :
+    (hst : AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ g p hR)
+    (hst' : AlgebraicGeometry.IsStableFamilyOfSchemesOfGenus B hZ g p' hR) :
     ∃! f : X ≅ X', IsModelHom p p' e e' f.hom := by
   have hst₀ := hst.isStableFamilyOfSchemes
   have hst₀' := hst'.isStableFamilyOfSchemes
   have : IsProper p := hst.isProper
   have : IsProper p' := hst'.isProper
   have hproj : Stacks.HProjective.IsHProjective C_to_K :=
-    isProjectiveMorphism_of_isProper_of_isCurve K C_to_K
-  have hg2 : 2 ≤ genus C_to_K := two_le_genus_of_isStableFamilyOfSchemes B hZ hR C_to_K hX hst₀
+    AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve K C_to_K
+  have hg2 : 2 ≤ AlgebraicGeometry.genus C_to_K := two_le_genus_of_isStableFamilyOfSchemes B hZ hR C_to_K hX hst₀
   obtain ⟨Y, q, eY, hY⟩ := exists_isMinimalModel (R := R) C_to_K hproj inferInstance
   obtain ⟨a, ha, hOa, V, jX, gX, hVsq, as, has, hasst, hdimY, hH0Y, hg2Y, hnodY⟩ :=
     exists_isModelHom_isStableContraction_specialFibre B hZ hR C_to_K hproj (by omega) hY hX hst₀
@@ -201,21 +201,21 @@ theorem existsUnique_isModelHom_iso_of_isStableFamilyOfSchemesOfGenus (B : BigFp
     exists_isModelHom_isStableContraction_specialFibre B hZ hR C_to_K hproj (by omega) hY hX'
       hst₀'
   have : IsProper q := hY.isProper
-  have : IsReduced Y := isReduced_of_isRegular hY.regular
-  have : IsReduced X := isReduced_of_isIso_unitToPushforwardObjUnit a hOa
-  have : IsReduced X' := isReduced_of_isIso_unitToPushforwardObjUnit a' hOa'
+  have : AlgebraicGeometry.IsReduced Y := AlgebraicGeometry.isReduced_of_isRegular hY.regular
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_isIso_unitToPushforwardObjUnit a hOa
+  have : AlgebraicGeometry.IsReduced X' := isReduced_of_isIso_unitToPushforwardObjUnit a' hOa'
   set s₀ : Spec (.of R) := closedPoint R with hs₀
-  let ft : pullback q ((Spec (.of R)).fromSpecResidueField s₀) ⟶
+  let ft : Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) ⟶
       Spec (.of ((Spec (.of R)).residueField s₀)) := pullback.snd _ _
   have sqY : IsPullback (q.fiberι s₀) ft q ((Spec (.of R)).fromSpecResidueField s₀) :=
     IsPullback.of_hasPullback _ _
   have : IsProper ft := MorphismProperty.of_isPullback sqY inferInstance
   have : Nontrivial ↑(CommRingCat.of ↑((Spec (.of R)).residueField s₀)) :=
     inferInstanceAs (Nontrivial ↑((Spec (.of R)).residueField s₀))
-  have : Nonempty (pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
+  have : Nonempty (Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}) :=
     @nonempty_of_isIso_globalSections (.of ((Spec (.of R)).residueField s₀)) _ _ ft hH0Y
   have : Nonempty (q.fiber s₀) :=
-    (inferInstance : Nonempty (pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}))
+    (inferInstance : Nonempty (Limits.pullback q ((Spec (.of R)).fromSpecResidueField s₀) : Scheme.{u}))
   obtain ⟨-, hnodYs⟩ := hasAtWorstNodalSingularities_of_isPullback_fiber hnodY s₀ sqY
   have : IsIso ((Scheme.ΓSpecIso (.of ((Spec (.of R)).residueField s₀))).inv ≫ ft.appTop) :=
     hH0Y

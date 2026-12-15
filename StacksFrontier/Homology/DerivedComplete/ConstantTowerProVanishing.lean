@@ -154,10 +154,11 @@ the reductions, and the vanishing is a hypothesis.
 * [Stacks Project, Tag 0A0K](https://stacks.math.columbia.edu/tag/0A0K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Triangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Triangulated Opposite
 
 universe u v u' v'
 
@@ -631,3 +632,4 @@ end Application
 end NoetherianAdicCompletion
 
 end
+end Stacks

@@ -38,18 +38,20 @@ out, as the module documentation of
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedModel
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedModel
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- `RΓ(X, -)` read at the two models: the standard-model functor followed by the comparison of
 `D(A)` is the comparison of `D(𝒪_X)` followed by the locally small functor. -/
@@ -69,7 +71,7 @@ def derivedGlobalSectionsOverStandardGrothendieckModelIso :
       Functor.isoWhiskerLeft _ (shrinkComparisonQhIso (ModuleCat.{u} A)).symm)
 
 /-- `Rf_*` read at the two models, in the scheme spelling `Stacks.Duality.derivedPushforward`. -/
-def dualityDerivedPushforwardModelIso {Y : Scheme.{u}} (g : X ⟶ Y) :
+def dualityDerivedPushforwardModelIso {Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) :
     @Stacks.Duality.derivedPushforward X Y g (HasDerivedCategory.standard _)
         (HasDerivedCategory.standard _) ⋙
         (Stacks.Injectives.grothendieckModelEquiv.{u} Y.Modules).functor ≅
@@ -94,14 +96,14 @@ def derivedGlobalSectionsOverPushforwardIsoWhiskered :
         derivedGlobalSectionsOver f ≅
       (Stacks.Injectives.grothendieckModelEquiv.{u} X.Modules).functor ⋙
         (Stacks.Duality.derivedPushforward f ⋙
-          derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))) :=
+          derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))) :=
   (derivedGlobalSectionsOverStandardGrothendieckModelIso f).symm ≪≫
     Functor.isoWhiskerRight
       (@derivedGlobalSectionsOverPushforwardIso A _ X f)
       (Stacks.Injectives.grothendieckModelEquiv.{u} (ModuleCat.{u} A)).functor ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _
-      (derivedGlobalSectionsOverStandardGrothendieckModelIso (𝟙 (Spec (CommRingCat.of A)))) ≪≫
+      (derivedGlobalSectionsOverStandardGrothendieckModelIso (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (dualityDerivedPushforwardModelIso f) _ ≪≫
     Functor.associator _ _ _
@@ -113,7 +115,7 @@ functors `D(𝒪_X) ⥤ D(A)` at the locally small models. -/
 def derivedGlobalSectionsOverPushforwardIsoLocallySmall :
     derivedGlobalSectionsOver f ≅
       Stacks.Duality.derivedPushforward f ⋙
-        derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A))) :=
+        derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight
       (Stacks.Injectives.grothendieckModelEquiv.{u} X.Modules).counitIso.symm _ ≪≫
@@ -127,3 +129,4 @@ def derivedGlobalSectionsOverPushforwardIsoLocallySmall :
 end AlgebraicGeometry
 
 end
+end Stacks

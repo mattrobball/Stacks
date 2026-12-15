@@ -30,6 +30,7 @@ its stalk rank are both computed from the corresponding data on the left-hand co
 * `ProjectiveDeterminant.rankAtStalk_of_isPushout`: its stalk ranks are those on the left.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -38,24 +39,25 @@ open scoped TensorProduct
 universe u
 
 namespace Algebra.TensorProduct
+open scoped _root_.Algebra _root_.Algebra.TensorProduct
 
 variable {R A B D E : Type u} [CommRing R] [CommRing A] [CommRing B] [CommRing D] [CommRing E]
 variable [Algebra R A] [Algebra R B] [Algebra R D] [Algebra R E]
 
 /-- Changing the right factor and then the left factor changes both at once. -/
 theorem map_id_comp_map (s : A →ₐ[R] B) (p : D →ₐ[R] E) :
-    (map s (AlgHom.id R E)).comp (map (AlgHom.id R A) p) = map s p := by
+    (_root_.Algebra.TensorProduct.map s (AlgHom.id R E)).comp (_root_.Algebra.TensorProduct.map (AlgHom.id R A) p) = _root_.Algebra.TensorProduct.map s p := by
   ext <;> simp
 
 /-- Changing the left factor and then the right factor changes both at once. -/
 theorem map_comp_map_id (s : A →ₐ[R] B) (p : D →ₐ[R] E) :
-    (map (AlgHom.id R B) p).comp (map s (AlgHom.id R D)) = map s p := by
+    (_root_.Algebra.TensorProduct.map (AlgHom.id R B) p).comp (_root_.Algebra.TensorProduct.map s (AlgHom.id R D)) = _root_.Algebra.TensorProduct.map s p := by
   ext <;> simp
 
 /-- Changing the left and the right factor of a tensor product commute. -/
 theorem map_id_comp_map_eq_map_comp_map_id (s : A →ₐ[R] B) (p : D →ₐ[R] E) :
-    (map s (AlgHom.id R E)).comp (map (AlgHom.id R A) p) =
-      (map (AlgHom.id R B) p).comp (map s (AlgHom.id R D)) :=
+    (_root_.Algebra.TensorProduct.map s (AlgHom.id R E)).comp (_root_.Algebra.TensorProduct.map (AlgHom.id R A) p) =
+      (_root_.Algebra.TensorProduct.map (AlgHom.id R B) p).comp (_root_.Algebra.TensorProduct.map s (AlgHom.id R D)) :=
   (map_id_comp_map s p).trans (map_comp_map_id s p).symm
 
 /-- Changing both factors of a tensor product is a map of algebras over any ring acting on the
@@ -65,38 +67,38 @@ private theorem isScalarTower_map (S : Type u) [CommRing S] [Algebra R S] [Algeb
     (hs : ∀ x : S, s (algebraMap S A x) = algebraMap S B x) :
     let _ : Algebra S (A ⊗[R] D) := Algebra.TensorProduct.leftAlgebra
     let _ : Algebra S (B ⊗[R] E) := Algebra.TensorProduct.leftAlgebra
-    let _ : Algebra (A ⊗[R] D) (B ⊗[R] E) := (map s p).toRingHom.toAlgebra
+    let _ : Algebra (A ⊗[R] D) (B ⊗[R] E) := (_root_.Algebra.TensorProduct.map s p).toRingHom.toAlgebra
     IsScalarTower S (A ⊗[R] D) (B ⊗[R] E) := by
   let _ : Algebra S (A ⊗[R] D) := Algebra.TensorProduct.leftAlgebra
   let _ : Algebra S (B ⊗[R] E) := Algebra.TensorProduct.leftAlgebra
-  let _ : Algebra (A ⊗[R] D) (B ⊗[R] E) := (map s p).toRingHom.toAlgebra
+  let _ : Algebra (A ⊗[R] D) (B ⊗[R] E) := (_root_.Algebra.TensorProduct.map s p).toRingHom.toAlgebra
   refine IsScalarTower.of_algebraMap_eq' (RingHom.ext fun x ↦ ?_)
-  change (algebraMap S B x) ⊗ₜ[R] (1 : E) = map s p ((algebraMap S A x) ⊗ₜ[R] (1 : D))
-  rw [map_tmul, map_one, hs]
+  change (algebraMap S B x) ⊗ₜ[R] (1 : E) = _root_.Algebra.TensorProduct.map s p ((algebraMap S A x) ⊗ₜ[R] (1 : D))
+  rw [_root_.Algebra.TensorProduct.map_tmul, map_one, hs]
 
 /-- Changing the two factors of a tensor product separately is a cocartesian square of
 commutative rings. -/
 theorem isPushout_map (s : A →ₐ[R] B) (p : D →ₐ[R] E) :
     CategoryTheory.IsPushout
-      (CommRingCat.ofHom (map s (AlgHom.id R D)).toRingHom)
-      (CommRingCat.ofHom (map (AlgHom.id R A) p).toRingHom)
-      (CommRingCat.ofHom (map (AlgHom.id R B) p).toRingHom)
-      (CommRingCat.ofHom (map s (AlgHom.id R E)).toRingHom) := by
+      (CommRingCat.ofHom (_root_.Algebra.TensorProduct.map s (AlgHom.id R D)).toRingHom)
+      (CommRingCat.ofHom (_root_.Algebra.TensorProduct.map (AlgHom.id R A) p).toRingHom)
+      (CommRingCat.ofHom (_root_.Algebra.TensorProduct.map (AlgHom.id R B) p).toRingHom)
+      (CommRingCat.ofHom (_root_.Algebra.TensorProduct.map s (AlgHom.id R E)).toRingHom) := by
   let _ : Algebra A B := s.toRingHom.toAlgebra
   have hs : ∀ a, s a = algebraMap A B a := fun _ ↦ rfl
   let _ : IsScalarTower R A B :=
     IsScalarTower.of_algebraMap_eq' (RingHom.ext fun r ↦ (s.commutes r).symm)
-  let _ : Algebra A (A ⊗[R] D) := leftAlgebra (R := R) (S := A) (A := A) (B := D)
-  let _ : Algebra A (B ⊗[R] D) := leftAlgebra (R := R) (S := A) (A := B) (B := D)
-  let _ : Algebra A (A ⊗[R] E) := leftAlgebra (R := R) (S := A) (A := A) (B := E)
-  let _ : Algebra A (B ⊗[R] E) := leftAlgebra (R := R) (S := A) (A := B) (B := E)
-  let _ : Algebra B (B ⊗[R] D) := leftAlgebra (R := R) (S := B) (A := B) (B := D)
-  let _ : Algebra B (B ⊗[R] E) := leftAlgebra (R := R) (S := B) (A := B) (B := E)
-  let _ : Algebra (A ⊗[R] D) (B ⊗[R] D) := (map s (AlgHom.id R D)).toRingHom.toAlgebra
-  let _ : Algebra (A ⊗[R] E) (B ⊗[R] E) := (map s (AlgHom.id R E)).toRingHom.toAlgebra
-  let _ : Algebra (A ⊗[R] D) (A ⊗[R] E) := (map (AlgHom.id R A) p).toRingHom.toAlgebra
-  let _ : Algebra (B ⊗[R] D) (B ⊗[R] E) := (map (AlgHom.id R B) p).toRingHom.toAlgebra
-  let _ : Algebra (A ⊗[R] D) (B ⊗[R] E) := (map s p).toRingHom.toAlgebra
+  let _ : Algebra A (A ⊗[R] D) := _root_.Algebra.TensorProduct.leftAlgebra (R := R) (S := A) (A := A) (B := D)
+  let _ : Algebra A (B ⊗[R] D) := _root_.Algebra.TensorProduct.leftAlgebra (R := R) (S := A) (A := B) (B := D)
+  let _ : Algebra A (A ⊗[R] E) := _root_.Algebra.TensorProduct.leftAlgebra (R := R) (S := A) (A := A) (B := E)
+  let _ : Algebra A (B ⊗[R] E) := _root_.Algebra.TensorProduct.leftAlgebra (R := R) (S := A) (A := B) (B := E)
+  let _ : Algebra B (B ⊗[R] D) := _root_.Algebra.TensorProduct.leftAlgebra (R := R) (S := B) (A := B) (B := D)
+  let _ : Algebra B (B ⊗[R] E) := _root_.Algebra.TensorProduct.leftAlgebra (R := R) (S := B) (A := B) (B := E)
+  let _ : Algebra (A ⊗[R] D) (B ⊗[R] D) := (_root_.Algebra.TensorProduct.map s (AlgHom.id R D)).toRingHom.toAlgebra
+  let _ : Algebra (A ⊗[R] E) (B ⊗[R] E) := (_root_.Algebra.TensorProduct.map s (AlgHom.id R E)).toRingHom.toAlgebra
+  let _ : Algebra (A ⊗[R] D) (A ⊗[R] E) := (_root_.Algebra.TensorProduct.map (AlgHom.id R A) p).toRingHom.toAlgebra
+  let _ : Algebra (B ⊗[R] D) (B ⊗[R] E) := (_root_.Algebra.TensorProduct.map (AlgHom.id R B) p).toRingHom.toAlgebra
+  let _ : Algebra (A ⊗[R] D) (B ⊗[R] E) := (_root_.Algebra.TensorProduct.map s p).toRingHom.toAlgebra
   let _ : IsScalarTower A (A ⊗[R] D) (B ⊗[R] D) :=
     isScalarTower_map A s (AlgHom.id R D) (fun a ↦ by simpa using hs a)
   let _ : IsScalarTower A (A ⊗[R] E) (B ⊗[R] E) :=
@@ -208,3 +210,4 @@ end Pushout
 end ProjectiveDeterminant
 
 end
+end Stacks

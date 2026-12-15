@@ -51,11 +51,12 @@ this file feeds the comparison.
 * [Stacks Project, Tag 05KW](https://stacks.math.columbia.edu/tag/05KW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +71,7 @@ the chart lying over the distinguished point — and the mechanism is
 `AlgebraicGeometry.baseChangeFiber_fst_injective`: both the given point of the fibre and the image
 of the chart point produced by the covering clause lie over the distinguished point and have the
 same image in `X`, so they are equal. -/
-theorem exists_pullbackLift_eq_fiberι {X S X' : Scheme.{u}} (f : X ⟶ S) {s : S}
+theorem exists_pullbackLift_eq_fiberι {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S}
     (U : EtaleNeighborhood S s) (hU : U.IsElementary)
     (p : X' ⟶ U.scheme) (g : X' ⟶ X) (hcomm : g ≫ f = p ≫ U.toBase)
     (hcov : ∀ x : f.fiber s, ∃ y : X', g y = f.fiberι s x ∧ p y = U.point)
@@ -81,9 +82,9 @@ theorem exists_pullbackLift_eq_fiberι {X S X' : Scheme.{u}} (f : X ⟶ S) {s : 
   have hwfib : (pullback.snd f U.toBase) w = U.point :=
     ((pullback.snd f U.toBase).range_fiberι U.point).le ⟨z, rfl⟩
   have hx : f (pullback.fst f U.toBase w) = s := by
-    have hc := congrArg (fun m : pullback f U.toBase ⟶ S => m w)
+    have hc := congrArg (fun m : Limits.pullback f U.toBase ⟶ S => m w)
       (pullback.condition : pullback.fst f U.toBase ≫ f = pullback.snd f U.toBase ≫ U.toBase)
-    simp only [Scheme.Hom.comp_apply] at hc
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hc
     rw [hc, hwfib, U.map_point]
   obtain ⟨y, hgy, hpy⟩ := hcov ((f.fiberHomeo s).symm ⟨pullback.fst f U.toBase w, hx⟩)
   rw [f.fiberι_fiberHomeo_symm] at hgy
@@ -97,13 +98,13 @@ It is supplied by the *forward* implication of Tag 05MD already proved in
 `Γ(X', g^*ℱ)` over `Γ(S', 𝒪_{S'})` says exactly that the direct image of `g^*ℱ` along the affine
 morphism `X' ⟶ S'` is locally projective, and relative purity of `g^*ℱ` over `S'` follows, of
 which purity along the fibre over the distinguished point is one instance. -/
-theorem isPureAlong_of_projective_sections_of_isAffine {S X' : Scheme.{u}} [IsAffine X']
-    [IsAffine S] (p : X' ⟶ S) [LocallyOfFiniteType p] [QuasiCompact p] (G : X'.Modules)
+theorem isPureAlong_of_projective_sections_of_isAffine {S X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X']
+    [AlgebraicGeometry.IsAffine S] (p : X' ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] (G : X'.Modules)
     [G.IsFiniteType] [G.IsQuasicoherent] (s : S)
     (hproj : letI : Module Γ(S, ⊤) Γ(G, ⊤) := Module.compHom Γ(G, ⊤) p.appTop.hom
       Module.Projective Γ(S, ⊤) Γ(G, ⊤)) :
     IsPureAlong ({ S := S, X := X', f := p, F := G, s := s } : PrePureSituation.{u}) := by
-  have : IsAffineHom p := isAffineHom_of_isAffine p
+  have : AlgebraicGeometry.IsAffineHom p := AlgebraicGeometry.isAffineHom_of_isAffine p
   exact isPureRelative_of_isLocallyProjective_pushforward p G
     (isLocallyProjective_pushforward_of_projective_sections p G hproj) s
 
@@ -117,30 +118,30 @@ the purity input `hpure'` is
 the chart's sections, and the coverage input is
 `AlgebraicGeometry.exists_pullbackLift_eq_fiberι`. -/
 theorem relativeAssassin_specializing_mem_range_of_isPureAlong
-    {X S X' : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S X' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F : X.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
-    {s : S} (U : EtaleNeighborhood S s) (hU : U.IsElementary) [IsAffine U.scheme]
-    (p : X' ⟶ U.scheme) [IsAffine X'] [LocallyOfFiniteType p]
-    (g : X' ⟶ X) [Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
+    {s : S} (U : EtaleNeighborhood S s) (hU : U.IsElementary) [AlgebraicGeometry.IsAffine U.scheme]
+    (p : X' ⟶ U.scheme) [AlgebraicGeometry.IsAffine X'] [AlgebraicGeometry.LocallyOfFiniteType p]
+    (g : X' ⟶ X) [AlgebraicGeometry.Etale g] (hcomm : g ≫ f = p ≫ U.toBase)
     (hflat : ∀ x : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s x))
-    (hproj : let N := Γ((Scheme.Modules.pullback g).obj F, ⊤)
+    (hproj : let N := Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F, ⊤)
       letI : Module Γ(U.scheme, ⊤) N := Module.compHom N p.appTop.hom
       Module.Projective Γ(U.scheme, ⊤) N)
     (hcov : ∀ x : f.fiber s, ∃ y : X', g y = f.fiberι s x ∧ p y = U.point)
     (hpure : IsPureAlong ({ S := S, X := X, f := f, F := F, s := s } : PrePureSituation.{u})) :
-    ∀ x : pullback (C := Scheme.{u}) f U.toBase,
+    ∀ x : Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f U.toBase,
       x ∈ Stacks.Divisors.relativeAssassin (pullback.snd f U.toBase)
-          ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
+          ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
         pullback.snd f U.toBase x ⤳ U.point →
           x ∈ Set.range (pullback.lift g p hcomm) := by
   have hFqc : F.IsQuasicoherent := inferInstance
-  have hG : ((Scheme.Modules.pullback g).obj F).IsFiniteType :=
+  have hG : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType g.toLRSHom.toShHom F
-  have hGqc : ((Scheme.Modules.pullback g).obj F).IsQuasicoherent :=
+  have hGqc : ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent X'.toRingedSpace X.toRingedSpace
       g.toLRSHom.toShHom F hFqc
   refine (isPureAlong_iff_relativeAssassin_specializing_mem_range f F s U hU p g hcomm hflat
-    (isPureAlong_of_projective_sections_of_isAffine p ((Scheme.Modules.pullback g).obj F) U.point
+    (isPureAlong_of_projective_sections_of_isAffine p ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) U.point
       hproj) ?_).mp hpure
   intro z _
   exact exists_pullbackLift_eq_fiberι f U hU p g hcomm hcov z
@@ -156,8 +157,8 @@ The chart is the one Tag 05KW produces, in the pointed form
 morphism `X' ⟶ S'` is read off from the commutative square, the composite `X' ⟶ X ⟶ S` being
 locally of finite type. -/
 theorem exists_chart_relativeAssassin_specializing_mem_range
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f]
-    [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation] (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFinitePresentation] (s : S)
     (hflat : ∀ x : f.fiber s, IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s x))
     (hpure : IsPureAlong
       ({ S := S
@@ -166,15 +167,15 @@ theorem exists_chart_relativeAssassin_specializing_mem_range
          F := F
          isFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
          s := s } : PrePureSituation.{u})) :
-    ∃ (U : EtaleNeighborhood S s) (X' : Scheme.{u}) (p : X' ⟶ U.scheme) (g : X' ⟶ X)
+    ∃ (U : EtaleNeighborhood S s) (X' : AlgebraicGeometry.Scheme.{u}) (p : X' ⟶ U.scheme) (g : X' ⟶ X)
       (hcomm : g ≫ f = p ≫ U.toBase),
-      U.IsElementary ∧ IsAffine U.scheme ∧ IsAffine X' ∧ Etale g ∧ LocallyOfFiniteType p ∧
-      (let N := Γ((Scheme.Modules.pullback g).obj F, ⊤)
+      U.IsElementary ∧ AlgebraicGeometry.IsAffine U.scheme ∧ AlgebraicGeometry.IsAffine X' ∧ AlgebraicGeometry.Etale g ∧ AlgebraicGeometry.LocallyOfFiniteType p ∧
+      (let N := Γ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F, ⊤)
        letI : Module Γ(U.scheme, ⊤) N := Module.compHom N p.appTop.hom
        Module.Projective Γ(U.scheme, ⊤) N) ∧
-      ∀ x : pullback (C := Scheme.{u}) f U.toBase,
+      ∀ x : Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f U.toBase,
         x ∈ Stacks.Divisors.relativeAssassin (pullback.snd f U.toBase)
-            ((Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
+            ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f U.toBase)).obj F) →
           pullback.snd f U.toBase x ⤳ U.point →
             x ∈ Set.range (pullback.lift g p hcomm) := by
   have hFt : F.IsFiniteType := SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F
@@ -184,8 +185,8 @@ theorem exists_chart_relativeAssassin_specializing_mem_range
     exact exists_elementaryEtaleNeighborhood_projective_sections_of_isFlatOverAt f F x hflat
   obtain ⟨A, hAe, hAa, Y, hY, h, g, hg, hcomm, hcov, hproj⟩ :=
     exists_elementary_pointed_projective_cover hID f F s hf hflat
-  have hcompLFT : LocallyOfFiniteType (h ≫ A.toBase) := by rw [hcomm]; infer_instance
-  have hLFT : LocallyOfFiniteType h := locallyOfFiniteType_of_comp h A.toBase
+  have hcompLFT : AlgebraicGeometry.LocallyOfFiniteType (h ≫ A.toBase) := by rw [hcomm]; infer_instance
+  have hLFT : AlgebraicGeometry.LocallyOfFiniteType h := AlgebraicGeometry.locallyOfFiniteType_of_comp h A.toBase
   exact ⟨A, Y, h, g, hcomm.symm, hAe, hAa, hY, hg, hLFT, hproj,
     relativeAssassin_specializing_mem_range_of_isPureAlong f F A hAe h g hcomm.symm hflat
       hproj hcov hpure⟩
@@ -193,3 +194,4 @@ theorem exists_chart_relativeAssassin_specializing_mem_range
 end AlgebraicGeometry
 
 end
+end Stacks

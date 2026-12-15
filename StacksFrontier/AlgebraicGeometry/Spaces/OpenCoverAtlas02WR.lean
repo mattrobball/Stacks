@@ -80,15 +80,17 @@ square, so that no two choices of represented pullback have to be compared.
 * [Stacks Project, Tag 05VM](https://stacks.math.columbia.edu/tag/05VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits Opposite
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The traces of a covering family on a chart cover the chart.** If the ranges of a family of
 relatively representable open immersions `c i` have sheafified supremum the whole of `G`, then
@@ -122,7 +124,7 @@ theorem exists_mem_range_snd_of_sheafify_iSup
     rwa [yonedaEquiv_comp, Equiv.apply_symm_apply, ← yonedaEquiv_naturality]
   refine ⟨i, ((BigFppfOver.toScheme B S hS).map
     ((hc i).rep.lift (yonedaEquiv.symm w) h hcomm)).base z, ?_⟩
-  rwa [← Scheme.Hom.comp_apply, ← Functor.map_comp,
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp,
     Functor.relativelyRepresentable.lift_snd]
 
 /-- **The parts of a chart of a coproduct lying in the summands cover the chart.** The colimit
@@ -164,7 +166,7 @@ theorem isAlgebraicSpace_of_openCover
     (hcoprod : IsColimit (Cofan.mk G jj))
     (g : G.obj ⟶ F)
     (hopen : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) ((jj i).hom ≫ g))
     (hsurj : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) g)
     (hG : IsAlgebraicSpace B S hS G.obj) :
@@ -182,7 +184,7 @@ theorem isAlgebraicSpace_of_openCover
     have hprop : (MorphismProperty.presheaf (MorphismProperty.inverseImage
         ((fun _ _ f => _root_.AlgebraicGeometry.Flat f ∧
             _root_.AlgebraicGeometry.LocallyOfFinitePresentation f ∧
-            _root_.AlgebraicGeometry.Surjective f) : MorphismProperty Scheme.{u})
+            _root_.AlgebraicGeometry.Surjective f) : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) a := by
       refine ⟨hetA.rep, fun A A' ξ fst snd sq => ?_⟩
       have h1 : _root_.AlgebraicGeometry.Etale
@@ -199,8 +201,8 @@ theorem isAlgebraicSpace_of_openCover
       inferInstance
     exact presheaf_surjective_of_isLocallySurjective B S hS hrep hls
   · -- the atlas is étale, by locality at the source on the parts lying in the members
-    have _ : IsZariskiLocalAtSource (@_root_.AlgebraicGeometry.Etale.{u}) :=
-      HasRingHomProperty.instIsZariskiLocalAtSource
+    have _ : AlgebraicGeometry.IsZariskiLocalAtSource (@_root_.AlgebraicGeometry.Etale.{u}) :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
         (P := @_root_.AlgebraicGeometry.Etale.{u}) (Q := RingHom.Etale)
     have _ := isStableUnderComposition_presheaf_inverseImage B S hS
       (@_root_.AlgebraicGeometry.Etale.{u})
@@ -234,3 +236,4 @@ theorem isAlgebraicSpace_of_openCover
 end AlgebraicGeometry.Space
 
 end
+end Stacks

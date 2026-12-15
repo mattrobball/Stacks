@@ -40,14 +40,14 @@ universe u
 
 namespace Stacks.Hilbert
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS) [SmoothOfRelativeDimension 1 (ambientOverBase B hX hS f).hom]
   [hf : IsProper (B.inclusion.map f)]
   (hdim : ∀ s : ↥(B.inclusion.obj (B.obj hS)),
     topologicalKrullDim ↥((B.inclusion.map f).fiber s) ≤ 1) (d : ℕ)
 
 /-- The class of a degree-`d` Hilbert family over a test scheme `T` lies in `Pic^d(X_T)`. -/
-theorem abelTransformation_app_mem_picardDegreeSubfunctor (T : (BigFppfOver B S hS)ᵒᵖ)
+theorem abelTransformation_app_mem_picardDegreeSubfunctor (T : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ)
     (Z : (hilbertFunctorOnBigFppfSite B hX hS f d).obj T) :
     (abelTransformation B hX hS f d).app T Z ∈
       (picardDegreeSubfunctor B hX hS f hdim d).obj T :=

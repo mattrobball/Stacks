@@ -62,13 +62,13 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
 
-local notation "𝕋" => BigFppfOver.toScheme B (⊤_ Scheme) hZ
+local notation "𝕋" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme) hZ
 
 /-- A cone over a functor out of the opposite of the one-point category whose projection is an
 isomorphism is a limit cone. -/
-noncomputable def isLimitOfPUnitOp {C : Type*} [Category* C] {G : PUnit.{u + 1}ᵒᵖ ⥤ C}
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.isLimitOfPUnitOp {C : Type*} [Category* C] {G : PUnit.{u + 1}ᵒᵖ ⥤ C}
     (c : Cone G) [IsIso (c.π.app (Opposite.op PUnit.unit))] : IsLimit c where
   lift s := s.π.app (Opposite.op PUnit.unit) ≫ inv (c.π.app (Opposite.op PUnit.unit))
   fac s j := by
@@ -79,13 +79,13 @@ noncomputable def isLimitOfPUnitOp {C : Type*} [Category* C] {G : PUnit.{u + 1}�
 
 namespace PresentedNoetherianApproximation
 
-attribute [local instance] NoetherianApproximation.preorder NoetherianApproximation.nonempty
-  NoetherianApproximation.isDirected
+attribute [local instance] Stacks.AlgebraicGeometry.Space.NoetherianApproximation.preorder Stacks.AlgebraicGeometry.Space.NoetherianApproximation.nonempty
+  Stacks.AlgebraicGeometry.Space.NoetherianApproximation.isDirected
 
 /-- A presented Noetherian approximation transported along an isomorphism. -/
-noncomputable def ofIso {X X' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (A : PresentedNoetherianApproximation B hZ X) (e : X ≅ X') :
-    PresentedNoetherianApproximation B hZ X' :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation.ofIso {X X' : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (A : Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ X) (e : X ≅ X') :
+    Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ X' :=
   { A.toNoetherianApproximation with
     π := (Functor.const _).map e.inv ≫ A.π
     isLimit := A.isLimit.ofIsoLimit (Cone.ext e (fun j => by simp))
@@ -98,26 +98,26 @@ noncomputable def ofIso {X X' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ T
 /-- **The constant approximation.** An algebraic space over `Spec ℤ` with a surjective étale
 atlas by a quasi-compact quasi-separated scheme locally of finite type over `Spec ℤ`, whose kernel
 pair is quasi-compact and quasi-separated, is the limit of the constant system on itself. -/
-noncomputable def ofAtlas {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B _ hZ F) {V R : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation.ofAtlas {F : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B _ hZ F) {V R : Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ}
     (q : yoneda.obj V ⟶ F)
     (hq_surj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B _ hZ)).presheaf q)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B _ hZ)).presheaf q)
     (hq_et : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B _ hZ)).presheaf q)
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B _ hZ)).presheaf q)
     {s t : R ⟶ V} (hker : IsPullback (yoneda.map s) (yoneda.map t) q q)
     [CompactSpace ((𝕋).obj V)] [QuasiSeparatedSpace ((𝕋).obj V)] [CompactSpace ((𝕋).obj R)]
     [QuasiSeparatedSpace ((𝕋).obj R)] (hV : LocallyOfFiniteType (terminal.from ((𝕋).obj V))) :
-    PresentedNoetherianApproximation B hZ F where
+    Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ F where
   I := PUnit.{u + 1}
   diagram := (Functor.const _).obj F
   isAlgebraicSpace _ := hF
-  isAffineHom_map _ := isAffineHom_of_isIso (𝟙 F)
+  isAffineHom_map _ := Stacks.AlgebraicGeometry.Space.isAffineHom_of_isIso (𝟙 F)
   isAbsolutelyQuasiSeparated _ :=
-    isAbsolutelyQuasiSeparated_of_atlas hF q hq_surj hq_et hker inferInstance
-  isFiniteTypeOverIntegers _ := isFiniteType_viewOverIntegers_of_atlas hF q hq_surj hq_et hV
+    Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_atlas hF q hq_surj hq_et hker inferInstance
+  isFiniteTypeOverIntegers _ := Stacks.AlgebraicGeometry.Space.isFiniteType_viewOverIntegers_of_atlas hF q hq_surj hq_et hV
   π := 𝟙 _
-  isLimit := isLimitOfPUnitOp (G := (Functor.const _).obj F) (Cone.mk F (𝟙 _))
+  isLimit := Stacks.AlgebraicGeometry.Space.isLimitOfPUnitOp (G := (Functor.const _).obj F) (Cone.mk F (𝟙 _))
   presentation :=
     { atlas := (Functor.const _).obj V
       relation := (Functor.const _).obj R
@@ -145,20 +145,20 @@ noncomputable def ofAtlas {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Ty
         change _root_.AlgebraicGeometry.IsAffineHom ((𝕋).map (𝟙 R))
         rw [CategoryTheory.Functor.map_id]
         infer_instance
-      isQuasiCompactSpace_atlas := fun _ => isQuasiCompactSpace_yoneda_obj B _ hZ
+      isQuasiCompactSpace_atlas := fun _ => Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_yoneda_obj B _ hZ
         (inferInstanceAs (CompactSpace ((𝕋).obj V)))
       quasiSeparatedSpace_atlas := fun _ => inferInstanceAs (QuasiSeparatedSpace ((𝕋).obj V))
-      isQuasiCompactSpace_relation := fun _ => isQuasiCompactSpace_yoneda_obj B _ hZ
+      isQuasiCompactSpace_relation := fun _ => Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_yoneda_obj B _ hZ
         (inferInstanceAs (CompactSpace ((𝕋).obj R)))
       quasiSeparatedSpace_relation := fun _ => inferInstanceAs (QuasiSeparatedSpace ((𝕋).obj R))
       atlasCone := Cone.mk V (𝟙 _)
       isLimit_atlasCone := by
         have : IsIso ((𝕋).map (𝟙 V)) := inferInstance
-        exact @isLimitOfPUnitOp _ _ _ _ this
+        exact @Stacks.AlgebraicGeometry.Space.isLimitOfPUnitOp _ _ _ _ this
       relationCone := Cone.mk R (𝟙 _)
       isLimit_relationCone := by
         have : IsIso ((𝕋).map (𝟙 R)) := inferInstance
-        exact @isLimitOfPUnitOp _ _ _ _ this
+        exact @Stacks.AlgebraicGeometry.Space.isLimitOfPUnitOp _ _ _ _ this
       srcLim := s
       tgtLim := t
       srcLim_π := fun _ => by simp
@@ -174,75 +174,75 @@ end PresentedNoetherianApproximation
 open PresentedNoetherianApproximation in
 /-- **An empty algebraic space has a presented Noetherian approximation**: a surjective étale
 atlas of an algebraic space without points is an empty scheme, and so is its kernel pair. -/
-theorem nonempty_presentedNoetherianApproximation_of_isEmpty
-    {F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B _ hZ F)
-    (hE : IsEmpty (points B _ hZ F)) : Nonempty (PresentedNoetherianApproximation B hZ F) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_presentedNoetherianApproximation_of_isEmpty
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B _ hZ F)
+    (hE : IsEmpty (Stacks.AlgebraicGeometry.Space.points B _ hZ F)) : Nonempty (Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ F) := by
   obtain ⟨V, q, hq_surj, hq_et⟩ := hF.exists_atlas
   have : IsEmpty ((𝕋).obj V) :=
-    ⟨fun v => hE.false (pointsMap B _ hZ _ q ((pointsEquivScheme B _ hZ V).symm v))⟩
+    ⟨fun v => hE.false (Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ q ((Stacks.AlgebraicGeometry.Space.pointsEquivScheme B _ hZ V).symm v))⟩
   let r : yoneda.relativelyRepresentable q := hF.diagonal_representable.of_diag q
   have : IsEmpty ((𝕋).obj (r.pullback q)) :=
     ⟨fun x => isEmptyElim (((𝕋).map (r.fst' q)).base x)⟩
-  exact ⟨ofAtlas hF q hq_surj hq_et (r.isPullback' q) inferInstance⟩
+  exact ⟨Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation.ofAtlas hF q hq_surj hq_et (r.isPullback' q) inferInstance⟩
 
 /-- **Absolute Noetherian approximation, with limit presentations** (Stacks 07SU). A
 quasi-compact and quasi-separated algebraic space over `Spec ℤ` has a presented Noetherian
 approximation. The proof runs down the filtration of Stacks 07ST, starting from the empty open
 subspace, by the problem step
 `AlgebraicGeometry.Space.nonempty_presentedNoetherianApproximation_of_isOpenSubspace`. -/
-theorem nonempty_presentedNoetherianApproximation
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B _ hZ X)
-    (hqc : IsQuasiCompactSpace B _ hZ X) (hqs : IsAbsolutelyQuasiSeparated B _ hZ hZ X) :
-    Nonempty (PresentedNoetherianApproximation B hZ X) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_presentedNoetherianApproximation
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B _ hZ X)
+    (hqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B _ hZ X) (hqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B _ hZ hZ X) :
+    Nonempty (Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ X) := by
   obtain ⟨n, U, -, hU0, hUn, hUopen, hUmono, T, V, f, hdata⟩ :=
-    exists_finiteFiltration_of_isQuasiCompactSpace B _ hZ hZ X hX hqc hqs
-  have step : ∀ p (hp : p < n), Nonempty (PresentedNoetherianApproximation B hZ
+    Stacks.AlgebraicGeometry.Space.exists_finiteFiltration_of_isQuasiCompactSpace B _ hZ hZ X hX hqc hqs
+  have step : ∀ p (hp : p < n), Nonempty (Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ
       (U (p + 1)).toFunctor) →
-        Nonempty (PresentedNoetherianApproximation B hZ (U p).toFunctor) := by
+        Nonempty (Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ (U p).toFunctor) := by
     rintro p hp ⟨A⟩
     let k : Fin n := ⟨p, hp⟩
     obtain ⟨-, hTpts, -, hVc, hVsep, hfs, hfe, hfiso⟩ := hdata k
     have hUp := hUopen p hp.le
     have hle := hUmono p hp
     let Uo := (U (p + 1)).preimage (U p).ι
-    have hUo : IsOpenSubspace B _ hZ Uo := isOpenSubspace_preimage_of_le B _ hZ hle (hUopen _ hp)
-    have hUpqs : IsAbsolutelyQuasiSeparated B _ hZ hZ (U p).toFunctor :=
-      isAbsolutelyQuasiSeparated_of_isQuasiSeparated B _ hZ hZ hUp.1 hqs
-        (isQuasiSeparated_of_mono B _ hZ (U p).ι inferInstance)
+    have hUo : Stacks.AlgebraicGeometry.Space.IsOpenSubspace B _ hZ Uo := Stacks.AlgebraicGeometry.Space.isOpenSubspace_preimage_of_le B _ hZ hle (hUopen _ hp)
+    have hUpqs : Stacks.AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B _ hZ hZ (U p).toFunctor :=
+      Stacks.AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparated B _ hZ hZ hUp.1 hqs
+        (Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_mono B _ hZ (U p).ι inferInstance)
     have : CompactSpace ((𝕋).obj (V k)) := hVc
     have : Scheme.IsSeparated ((𝕋).obj (V k)) := hVsep
-    let e := preimageIso_of_le hle
+    let e := Stacks.AlgebraicGeometry.Space.preimageIso_of_le hle
     have he : e.hom ≫ (U (p + 1)).ι = Uo.ι ≫ (U p).ι := Subfunctor.fromPreimage_ι _ _
-    refine nonempty_presentedNoetherianApproximation_of_isOpenSubspace hUp.1 hUpqs hUo
+    refine Stacks.AlgebraicGeometry.Space.nonempty_presentedNoetherianApproximation_of_isOpenSubspace hUp.1 hUpqs hUo
       (A.ofIso e.symm) (f k) hfs hfe (T k) (fun x hx => ?_) hfiso
-    have hinj := pointsMap_injective_of_mono B _ hZ (U p).ι
-    by_cases hy : pointsMap B _ hZ _ (U p).ι x ∈
-        Set.range (pointsMap B _ hZ (U (p + 1)).toFunctor (U (p + 1)).ι)
+    have hinj := Stacks.AlgebraicGeometry.Space.pointsMap_injective_of_mono B _ hZ (U p).ι
+    by_cases hy : Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ (U p).ι x ∈
+        Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ (U (p + 1)).toFunctor (U (p + 1)).ι)
     · obtain ⟨z, hz⟩ := hy
-      refine absurd ⟨pointsMap B _ hZ _ e.inv z, hinj ?_⟩ hx
-      change (pointsMap B _ hZ _ (U p).ι ∘ pointsMap B _ hZ _ Uo.ι ∘ pointsMap B _ hZ _ e.inv) z = _
-      rw [← pointsMap_comp, ← pointsMap_comp, Category.assoc, ← he, ← Category.assoc,
+      refine absurd ⟨Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ e.inv z, hinj ?_⟩ hx
+      change (Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ (U p).ι ∘ Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ Uo.ι ∘ Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ e.inv) z = _
+      rw [← Stacks.AlgebraicGeometry.Space.pointsMap_comp, ← Stacks.AlgebraicGeometry.Space.pointsMap_comp, Category.assoc, ← he, ← Category.assoc,
         Iso.inv_hom_id, Category.id_comp, hz]
-    · have hmem : pointsMap B _ hZ _ (U p).ι x ∈
-          Set.range (pointsMap B _ hZ (T k).toFunctor ((T k).ι ≫ (U k.val).ι)) := by
+    · have hmem : Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ (U p).ι x ∈
+          Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ (T k).toFunctor ((T k).ι ≫ (U k.val).ι)) := by
         rw [hTpts]
         exact ⟨⟨x, rfl⟩, hy⟩
       obtain ⟨t, ht⟩ := hmem
       refine ⟨t, hinj ?_⟩
-      change (pointsMap B _ hZ _ (U p).ι ∘ pointsMap B _ hZ _ (T k).ι) t = _
-      rw [← pointsMap_comp]
+      change (Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ (U p).ι ∘ Stacks.AlgebraicGeometry.Space.pointsMap B _ hZ _ (T k).ι) t = _
+      rw [← Stacks.AlgebraicGeometry.Space.pointsMap_comp]
       exact ht
   have key : ∀ m, m ≤ n →
-      Nonempty (PresentedNoetherianApproximation B hZ (U (n - m)).toFunctor) := by
+      Nonempty (Stacks.AlgebraicGeometry.Space.PresentedNoetherianApproximation B hZ (U (n - m)).toFunctor) := by
     intro m
     induction m with
     | zero =>
       intro _
       rw [Nat.sub_zero]
-      have hE : IsEmpty (points B _ hZ (U n).toFunctor) := by
+      have hE : IsEmpty (Stacks.AlgebraicGeometry.Space.points B _ hZ (U n).toFunctor) := by
         rw [hUn]
-        exact isEmpty_points_sheafify_bot B _ hZ X
-      exact nonempty_presentedNoetherianApproximation_of_isEmpty (hUopen n le_rfl).1 hE
+        exact Stacks.AlgebraicGeometry.Space.isEmpty_points_sheafify_bot B _ hZ X
+      exact Stacks.AlgebraicGeometry.Space.nonempty_presentedNoetherianApproximation_of_isEmpty (hUopen n le_rfl).1 hE
     | succ m ih =>
       intro hm
       have h := ih (by omega)

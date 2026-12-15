@@ -17,17 +17,19 @@ of `Ext^n` with morphisms `G ⟶ H[n]` of the derived category.
 * `AlgebraicGeometry.Space.moduleFinite_ext_of_isProper`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -35,26 +37,26 @@ attribute [local instance 10000] smallEtaleRingedSite_hasSheafify
 
 attribute [local instance] modulesLinear
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- **`Ext^n(G, H)` is a finite `A`-module for coherent `G` and `H` on an algebraic space proper
 over a Noetherian ring `A`** (Stacks 0D0T for objects placed in degree `0`). -/
 theorem moduleFinite_ext_of_isProper [IsNoetherianRing A]
-    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (Spec (.of A)) hA f)
-    (G H : Modules.{u, u} B (Spec (.of A)) hA X hX) (hG : IsCoherent B (Spec (.of A)) hA X hX G)
-    (hH : IsCoherent B (Spec (.of A)) hA X hX H) (n : ℕ) :
-    letI : HasExt.{u + 1} (Modules.{u, u} B (Spec (.of A)) hA X hX) := HasExt.standard _
-    Module.Finite A (Ext G H n) := by
-  let : HasExt.{u + 1} (Modules.{u, u} B (Spec (.of A)) hA X hX) := HasExt.standard _
+    (f : X ⟶ yoneda.obj (baseObject A B hA)) (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (G H : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (hG : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX G)
+    (hH : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX H) (n : ℕ) :
+    letI : HasExt.{u + 1} (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) := HasExt.standard _
+    Module.Finite A (Abelian.Ext G H n) := by
+  let : HasExt.{u + 1} (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) := HasExt.standard _
   -- the model of the derived category in which Stacks 0D0T is stated
-  let : HasDerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X hX) :=
+  let : HasDerivedCategory (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) :=
     HasDerivedCategory.standard _
-  have hS := isWeakSerre_isCoherent B (Spec (.of A)) hA X hX
+  have hS := isWeakSerre_isCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX
   have hL := DerivedCategoryB.derivedCategoryBPlus_singleFunctor_obj _ hS H hH
-  have hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (Spec (.of A)) hA X hX)
-      ((DerivedCategory.singleFunctor (Modules.{u, u} B (Spec (.of A)) hA X hX) 0).obj G) :=
+  have hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX)
+      ((DerivedCategory.singleFunctor (Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X hX) 0).obj G) :=
     ⟨⟨0, fun m hm => DerivedCategory.isZero_of_isLE _ 0 m hm⟩,
       (DerivedCategoryB.derivedCategoryBPlus_singleFunctor_obj _ hS G hG).2⟩
   have hfin := moduleFinite_hom_shift_of_isProper A B hA X hX f hf _ _ hK hL n
@@ -63,3 +65,4 @@ theorem moduleFinite_ext_of_isProper [IsNoetherianRing A]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

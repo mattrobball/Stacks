@@ -42,9 +42,10 @@ backward direction of `AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_if
 * [Stacks Project, Tag 01WY](https://stacks.math.columbia.edu/tag/01WY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -109,3 +110,4 @@ theorem isEffectiveCartierDivisor_zeroScheme_and_shortExact_sequences (X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

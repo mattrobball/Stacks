@@ -59,11 +59,13 @@ closed subscheme `y.image` of `B`.
 * [Stacks Project, Tag 01T6](https://stacks.math.columbia.edu/tag/01T6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,21 +73,22 @@ universe u
 (that is, of finite type) and `Y` is Noetherian, then `X` is Noetherian. The locally Noetherian
 case is `AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`. -/
 @[stacks 01T6 "Noetherian case: `f` quasi-compact and locally of finite type, `Y` Noetherian"]
-lemma isNoetherian_of_locallyOfFiniteType {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsNoetherian Y] : IsNoetherian X :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+lemma isNoetherian_of_locallyOfFiniteType {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsNoetherian Y] : AlgebraicGeometry.IsNoetherian X :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
 
 /-- A closed subscheme of a Noetherian scheme is Noetherian. -/
 @[ega "I 6.1.4" "special case"]
-lemma isNoetherian_of_isClosedImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsClosedImmersion f] [IsNoetherian Y] : IsNoetherian X :=
+lemma isNoetherian_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] [AlgebraicGeometry.IsNoetherian Y] : AlgebraicGeometry.IsNoetherian X :=
   isNoetherian_of_locallyOfFiniteType f
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y Z A B C : Scheme.{u}}
+variable {X Y Z A B C : AlgebraicGeometry.Scheme.{u}}
 
 /-- The morphism of scheme-theoretic images induced by a commutative square: for `x : X ⟶ A`,
 `y : Y ⟶ B`, `f : X ⟶ Y` and `g : A ⟶ B` with `x ≫ g = f ≫ y`, the closed immersion
@@ -93,9 +96,9 @@ variable {X Y Z A B C : Scheme.{u}}
 @[stacks 01R9]
 noncomputable def imageMap (x : X ⟶ A) (y : Y ⟶ B) (f : X ⟶ Y) (g : A ⟶ B)
     (h : x ≫ g = f ≫ y) : x.image ⟶ y.image :=
-  IsClosedImmersion.lift y.imageι (x.imageι ≫ g) (by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_comp,
-      Scheme.IdealSheafData.ker_subschemeι, ← Scheme.Hom.ker_comp, h]
+  AlgebraicGeometry.IsClosedImmersion.lift y.imageι (x.imageι ≫ g) (by
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.Hom.ker_comp,
+      AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, ← AlgebraicGeometry.Scheme.Hom.ker_comp, h]
     exact f.le_ker_comp y)
 
 /-- The induced morphism `imageMap x y f g h` followed by the closed immersion `y.imageι` is
@@ -103,7 +106,7 @@ noncomputable def imageMap (x : X ⟶ A) (y : Y ⟶ B) (f : X ⟶ Y) (g : A ⟶ 
 @[reassoc (attr := simp), stacks 01R9]
 lemma imageMap_imageι (x : X ⟶ A) (y : Y ⟶ B) (f : X ⟶ Y) (g : A ⟶ B)
     (h : x ≫ g = f ≫ y) : imageMap x y f g h ≫ y.imageι = x.imageι ≫ g :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The morphism `x.toImage` followed by the induced morphism `imageMap x y f g h` is
 `f ≫ y.toImage`. -/
@@ -136,25 +139,25 @@ section Properties
 variable (x : X ⟶ A) (y : Y ⟶ B) (f : X ⟶ Y) (g : A ⟶ B) (h : x ≫ g = f ≫ y)
 
 /-- The induced morphism of scheme-theoretic images is proper if `g` is. -/
-lemma isProper_imageMap [IsProper g] : IsProper (imageMap x y f g h) :=
-  @IsProper.of_comp _ _ _ (imageMap x y f g h) y.imageι
+lemma isProper_imageMap [AlgebraicGeometry.IsProper g] : AlgebraicGeometry.IsProper (imageMap x y f g h) :=
+  @AlgebraicGeometry.IsProper.of_comp _ _ _ (imageMap x y f g h) y.imageι
     (by rw [imageMap_imageι]; infer_instance) _
 
 /-- The induced morphism of scheme-theoretic images is a closed immersion if `g` is. -/
-lemma isClosedImmersion_imageMap [IsClosedImmersion g] :
-    IsClosedImmersion (imageMap x y f g h) :=
-  @IsClosedImmersion.of_comp_isClosedImmersion _ _ _ (imageMap x y f g h) y.imageι _
+lemma isClosedImmersion_imageMap [AlgebraicGeometry.IsClosedImmersion g] :
+    AlgebraicGeometry.IsClosedImmersion (imageMap x y f g h) :=
+  @AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ _ _ (imageMap x y f g h) y.imageι _
     (by rw [imageMap_imageι]; infer_instance)
 
 /-- The induced morphism of scheme-theoretic images is affine if `g` is. -/
-lemma isAffineHom_imageMap [IsAffineHom g] : IsAffineHom (imageMap x y f g h) :=
-  @IsAffineHom.of_comp _ _ _ (imageMap x y f g h) y.imageι
+lemma isAffineHom_imageMap [AlgebraicGeometry.IsAffineHom g] : AlgebraicGeometry.IsAffineHom (imageMap x y f g h) :=
+  @AlgebraicGeometry.IsAffineHom.of_comp _ _ _ (imageMap x y f g h) y.imageι
     (by rw [imageMap_imageι]; infer_instance) _
 
 /-- The induced morphism of scheme-theoretic images is locally of finite type if `g` is. -/
-lemma locallyOfFiniteType_imageMap [LocallyOfFiniteType g] :
-    LocallyOfFiniteType (imageMap x y f g h) :=
-  @locallyOfFiniteType_of_comp _ _ _ (imageMap x y f g h) y.imageι
+lemma locallyOfFiniteType_imageMap [AlgebraicGeometry.LocallyOfFiniteType g] :
+    AlgebraicGeometry.LocallyOfFiniteType (imageMap x y f g h) :=
+  @AlgebraicGeometry.locallyOfFiniteType_of_comp _ _ _ (imageMap x y f g h) y.imageι
     (by rw [imageMap_imageι]; infer_instance)
 
 end Properties
@@ -172,23 +175,24 @@ noncomputable def imageIsoOfIsIso (x : X ⟶ A) (g : A ⟶ B) [IsIso g] :
 /-- If `x : X ⟶ B` factors through a closed immersion `i : A ⟶ B`, then so does the closed
 immersion `x.imageι`, and the factoring morphism `x.image ⟶ A` is again a closed immersion. -/
 @[ega "I 9.5.1" "minimality clause"]
-lemma exists_isClosedImmersion_comp_eq_imageι {x : X ⟶ B} (i : A ⟶ B) [IsClosedImmersion i]
+lemma exists_isClosedImmersion_comp_eq_imageι {x : X ⟶ B} (i : A ⟶ B) [AlgebraicGeometry.IsClosedImmersion i]
     (a : X ⟶ A) (ha : a ≫ i = x) :
-    ∃ p : x.image ⟶ A, IsClosedImmersion p ∧ p ≫ i = x.imageι := by
+    ∃ p : x.image ⟶ A, AlgebraicGeometry.IsClosedImmersion p ∧ p ≫ i = x.imageι := by
   have hker : i.ker ≤ x.imageι.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, ← ha]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, ← ha]
     exact a.le_ker_comp i
-  refine ⟨IsClosedImmersion.lift i x.imageι hker, ?_, IsClosedImmersion.lift_fac i x.imageι hker⟩
-  exact @IsClosedImmersion.of_comp_isClosedImmersion _ _ _ (IsClosedImmersion.lift i x.imageι hker)
-    i _ (by rw [IsClosedImmersion.lift_fac]; infer_instance)
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.lift i x.imageι hker, ?_, AlgebraicGeometry.IsClosedImmersion.lift_fac i x.imageι hker⟩
+  exact @AlgebraicGeometry.IsClosedImmersion.of_comp_isClosedImmersion _ _ _ (AlgebraicGeometry.IsClosedImmersion.lift i x.imageι hker)
+    i _ (by rw [AlgebraicGeometry.IsClosedImmersion.lift_fac]; infer_instance)
 
 end Scheme.Hom
 
 /-- The scheme-theoretic image of a morphism to a Noetherian scheme is Noetherian. -/
-instance isNoetherian_image {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian Y] :
-    IsNoetherian f.image :=
+instance isNoetherian_image {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian Y] :
+    AlgebraicGeometry.IsNoetherian f.image :=
   isNoetherian_of_isClosedImmersion f.imageι
 
 end AlgebraicGeometry
 
 end
+end Stacks

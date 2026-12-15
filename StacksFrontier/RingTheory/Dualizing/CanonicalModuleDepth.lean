@@ -42,9 +42,10 @@ consequently `ω_A` satisfies Serre's condition `(S₂)`.
 * [Stacks Project, Tag 031P](https://stacks.math.columbia.edu/tag/031P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pretriangulated CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.Limits
 open scoped Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -672,3 +673,4 @@ theorem propertySkModule_canonicalModule {A : Type u} [CommRing A] [IsNoetherian
 end Dualizing
 
 end
+end Stacks

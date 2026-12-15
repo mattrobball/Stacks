@@ -51,16 +51,18 @@ surjective, hence inverted by sheafification.
 * [Stacks Project, Tag 07IZ](https://stacks.math.columbia.edu/tag/07IZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-! ### Morphisms bijective on a basis are inverted by sheafification -/
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **A morphism of presheaves of modules on a scheme which is bijective on a neighbourhood basis
 of opens is inverted by sheafification.**  Bijectivity on the opens of a basis makes the
@@ -314,7 +316,7 @@ theorem isIso_sheafification_map_smallSelfProductConormalPresheafComparison
     IsIso ((PresheafOfModules.sheafification
       (𝟙 B.obj.thickening.target.scheme.ringCatSheaf.obj)).map
         (smallSelfProductConormalPresheafComparison h)) :=
-  Scheme.isIso_sheafification_map_of_bijective_nhds _
+  AlgebraicGeometry.Scheme.isIso_sheafification_map_of_bijective_nhds _
     (exists_bijective_smallSelfProductConormalPresheafComparison_app h)
 
 /-- The sheafified comparison out of `(Ω_{X/S})_T` is an isomorphism. -/
@@ -362,3 +364,4 @@ end Sheaf
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

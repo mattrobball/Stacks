@@ -42,6 +42,7 @@ by `AlgebraicGeometry.Space.exists_isPerfect_iso_of_factorHom_eq_limitComparison
 * [Stacks Project, Lemma 75.9.3 (Tag 08GP)](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -51,15 +52,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Perfect objects descend along a family of morphisms `p_j : X ⟶ Y_j`**: every perfect
 object of `D(𝒪_X)` is the derived pullback along some `p_j` of a perfect object of
@@ -78,13 +80,13 @@ def PerfectObjectsDescend {J : Type w} {X : AlgebraicSpaces B S hS}
 
 namespace DescentSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   {D : DescentSituation B S hS hZ I}
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
   {y : W ⟶ D.stage D.base}
-  {Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
+  {Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) W D.Stages}
 
 namespace BaseChangeData
 
@@ -178,3 +180,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

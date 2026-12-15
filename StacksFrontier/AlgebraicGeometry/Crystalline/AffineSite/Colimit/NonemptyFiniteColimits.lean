@@ -28,7 +28,8 @@ into `CRIS(C/A)` preserving them.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v w
@@ -40,7 +41,7 @@ category `CRIS(C/A)` has all nonempty finite colimits. -/
 @[stacks 07HN "cris_colimits"]
 public instance hasNonemptyFiniteColimits_dividedPowerThickening
     (S : AffineCrystallineSituation.{u, v}) :
-    HasNonemptyFiniteColimits
+    CategoryTheory.Limits.HasNonemptyFiniteColimits
       (DividedPowerThickening.{u, v, w} S) := by
   let C := DividedPowerThickening.{u, v, w} S
   let : ∀ {X Y : C}, HasColimit (pair X Y) := fun {X Y} =>
@@ -51,7 +52,7 @@ public instance hasNonemptyFiniteColimits_dividedPowerThickening
     let ⟨Q, q, hq, hcolim, _⟩ := exists_coequalizer_with_quotient f g
     ⟨⟨Cofork.ofπ q hq, hcolim.some⟩⟩
   let : HasCoequalizers C := hasCoequalizers_of_hasColimit_parallelPair (C := C)
-  exact hasNonemptyFiniteColimits_of_hasBinaryCoproducts_and_hasCoequalizers C
+  exact CategoryTheory.Limits.hasNonemptyFiniteColimits_of_hasBinaryCoproducts_and_hasCoequalizers C
 
 section QuotientPreserves
 
@@ -333,12 +334,12 @@ crystalline category `Cris(C/A)` has all finite nonempty colimits. -/
 @[stacks 07HN "little_cris_colimits"]
 public instance instHasNonemptyFiniteColimits
     (S : AffineCrystallineSituation.{u, v}) :
-    HasNonemptyFiniteColimits
+    CategoryTheory.Limits.HasNonemptyFiniteColimits
       (CrystallineThickening.{u, v, w} S) := by
   refine ⟨fun J _ _ _ => ⟨fun F => ?_⟩⟩
   let P := DividedPowerThickening.IsCrystalline (S := S)
   let _ : HasColimitsOfShape J (DividedPowerThickening S) :=
-    HasNonemptyFiniteColimits.out J
+    CategoryTheory.Limits.HasNonemptyFiniteColimits.out J
   let _ : HasColimit (F ⋙ P.ι) := inferInstance
   have hP : P (colimit (F ⋙ P.ι)) := quotient_colimit_crystalline S F
   have hcreate : CreatesColimit F P.ι :=
@@ -359,7 +360,7 @@ public instance preservesColimitsOfShape_crystallineThickeningInclusion
   let P := DividedPowerThickening.IsCrystalline (S := S)
   let ι := P.ι
   let _ : HasColimitsOfShape J (DividedPowerThickening.{u, v, w} S) :=
-    HasNonemptyFiniteColimits.out J
+    CategoryTheory.Limits.HasNonemptyFiniteColimits.out J
   intro F
   let _ : HasColimit (F ⋙ ι) := inferInstance
   have hP : P (colimit (F ⋙ ι)) := quotient_colimit_crystalline S F
@@ -369,3 +370,4 @@ public instance preservesColimitsOfShape_crystallineThickeningInclusion
 end LittleCris
 
 end Crystalline
+end Stacks

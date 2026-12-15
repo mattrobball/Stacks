@@ -34,7 +34,7 @@ direct image along `j`. Consequently condition (2) of Stacks 08EA — the derive
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace AlgebraicGeometry
 
@@ -42,33 +42,33 @@ universe u
 
 /-- The restriction to `U` of the direct image along `U.ι` of an `𝒪_U`-module `G` is isomorphic
 to `G`, via the counit of `AlgebraicGeometry.Scheme.Modules.restrictAdjunction`. -/
-def restrictModulesPushforwardIso {X : Scheme.{u}} (U : X.Opens) (G : U.toScheme.Modules) :
-    (AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj
+def _root_.Stacks.AlgebraicGeometry.restrictModulesPushforwardIso {X : Scheme.{u}} (U : X.Opens) (G : U.toScheme.Modules) :
+    (Stacks.AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj
         ((Scheme.Modules.pushforward U.ι).obj G) ≅ G :=
-  (AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor X U).app _ ≪≫
+  (Stacks.AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor X U).app _ ≪≫
     (Scheme.Modules.restrictFunctorAdjCounitIso U.ι).app G
 
 /-- **`QCoh(𝒪_X) → QCoh(𝒪_U)` is essentially surjective** when the inclusion of the open
 subscheme `U` is quasi-compact and quasi-separated: every quasi-coherent `𝒪_U`-module is the
 restriction of a quasi-coherent `𝒪_X`-module. -/
-theorem exists_isQuasicoherent_restrictModules_iso {X : Scheme.{u}} (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isQuasicoherent_restrictModules_iso {X : Scheme.{u}} (U : X.Opens)
     [QuasiCompact U.ι] [QuasiSeparated U.ι]
     (G : OXMod.{u, u} (X.toRingedSpace.restrict U.isOpenEmbedding)) (hG : G.IsQuasicoherent) :
     ∃ F : OXMod.{u, u} X.toRingedSpace, F.IsQuasicoherent ∧
-      Nonempty ((AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj F ≅ G) :=
+      Nonempty ((Stacks.AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj F ≅ G) :=
   ⟨(Scheme.Modules.pushforward U.ι).obj G,
-    @AlgebraicGeometry.pushforward_isQuasicoherent _ _ U.ι _ _ G hG,
-    ⟨restrictModulesPushforwardIso U G⟩⟩
+    @Stacks.AlgebraicGeometry.pushforward_isQuasicoherent _ _ U.ι _ _ G hG,
+    ⟨Stacks.AlgebraicGeometry.restrictModulesPushforwardIso U G⟩⟩
 
 /-- **`QCoh(𝒪_X) → QCoh(𝒪_U)` is essentially surjective for an affine open of a quasi-separated
 scheme.** -/
-theorem exists_isQuasicoherent_restrictModules_iso_of_isAffineOpen {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_isQuasicoherent_restrictModules_iso_of_isAffineOpen {X : Scheme.{u}}
     [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsAffineOpen U)
     (G : OXMod.{u, u} (X.toRingedSpace.restrict U.isOpenEmbedding)) (hG : G.IsQuasicoherent) :
     ∃ F : OXMod.{u, u} X.toRingedSpace, F.IsQuasicoherent ∧
-      Nonempty ((AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj F ≅ G) :=
+      Nonempty ((Stacks.AlgebraicGeometry.RingedSpace.restrictModules X.toRingedSpace U).obj F ≅ G) :=
   have : IsAffine U.toScheme := hU
-  exists_isQuasicoherent_restrictModules_iso U G hG
+  Stacks.AlgebraicGeometry.exists_isQuasicoherent_restrictModules_iso U G hG
 
 end AlgebraicGeometry
 
@@ -92,7 +92,7 @@ theorem HasTorAmplitudeOnQuasicoherent.restrictModules {X : Scheme.{u}} (U : X.O
     HasTorAmplitudeOnQuasicoherent (X.toRingedSpace.restrict U.isOpenEmbedding)
       ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace U).obj E) a b := by
   intro G hG i hi
-  obtain ⟨F, hF, ⟨eG⟩⟩ := exists_isQuasicoherent_restrictModules_iso U G hG
+  obtain ⟨F, hF, ⟨eG⟩⟩ := AlgebraicGeometry.exists_isQuasicoherent_restrictModules_iso U G hG
   refine IsZero.of_iso
     (isZero_homologyFunctor_derTensor_restrictModules X.toRingedSpace U E F i (h F hF i hi))
     ((DerivedCategory.homologyFunctor _ i).mapIso

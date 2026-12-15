@@ -14,10 +14,11 @@ together with their characterizing properties and their invariance under ind-ét
 
 public section
 
-open AlgebraicGeometry
-open IsLocalRing
-open CategoryTheory
-open scoped TensorProduct
+namespace Stacks
+open _root_.AlgebraicGeometry
+open _root_.IsLocalRing
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -79,7 +80,7 @@ private theorem finite_strictHenselization_of_finiteType
   let := isLocalization_atPrime_maximalIdeal S
   let : (maximalIdeal S).LiesOver (maximalIdeal R) :=
     ⟨(maximalIdeal_comap (algebraMap R S)).symm⟩
-  exact IsHenselization.finite_and_isPurelyInseparable_of_quasiFiniteAt
+  exact Stacks.IsLocalRing.IsHenselization.finite_and_isPurelyInseparable_of_quasiFiniteAt
     (Rp := R) (Sq := S) (Rsh := Rsh) (Ssh := Ssh) (maximalIdeal R) (maximalIdeal S)
 
 private theorem finite_strictHenselization_of_essFiniteType
@@ -122,7 +123,7 @@ private theorem finite_strictHenselization_of_essFiniteType
     (IsLocalization.algEquiv prime.primeCompl S (Localization.AtPrime prime))
   let : Algebra.QuasiFiniteAt R prime :=
     Algebra.QuasiFinite.of_surjective_algHom equiv.toAlgHom equiv.surjective
-  exact IsHenselization.finite_and_isPurelyInseparable_of_quasiFiniteAt
+  exact Stacks.IsLocalRing.IsHenselization.finite_and_isPurelyInseparable_of_quasiFiniteAt
     (Rp := R) (Sq := S) (Rsh := Rsh) (Ssh := Ssh) (maximalIdeal R) prime
 
 private theorem exists_compatible_algEquivs_of_strictHenselizations
@@ -252,7 +253,7 @@ theorem existsUnique_minimalPrime_of_strictHenselization
     [IsSepClosure (maximalIdeal R).ResidueField κ]
     (Rsh : Type u) [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
     (hsh : Stacks.StrictHenselization.IsStrictHenselization R κ Rsh)
-    (hunibranch : _root_.IsGeometricallyUnibranch R) :
+    (hunibranch : Stacks.IsGeometricallyUnibranch R) :
     ∃! prime : Ideal Rsh, prime ∈ minimalPrimes Rsh := by
   let := hsh.isLocalHom
   let quotientEquiv := AlgEquiv.ofBijective
@@ -290,7 +291,7 @@ theorem existsUnique_minimalPrime_of_strictHenselization
     IsSepClosed.of_ringEquiv quotientEquivSh.toRingEquiv
   let : IsSepClosure (ResidueField R) (ResidueField Rsh) :=
     ⟨inferInstance, AlgEquiv.Algebra.isSeparable equiv⟩
-  let : IsHenselization R (ResidueField Rsh) Rsh :=
+  let : Stacks.IsLocalRing.IsHenselization R (ResidueField Rsh) Rsh :=
     ⟨hsh.henselian, hsh.isFilteredColimitEtale, RingEquiv.refl _, fun _ => rfl⟩
   exact (isGeometricallyUnibranch_iff_strictHenselization_has_unique_minimalPrime
     R Rsh (ResidueField Rsh)).mp hunibranch
@@ -470,7 +471,7 @@ private theorem genericPointCount_eq_of_strictHenselizations
     (hR₂ : Stacks.StrictHenselization.IsStrictHenselization R κR₂ R₂)
     (hS₁ : Stacks.StrictHenselization.IsStrictHenselization S κS₁ S₁)
     (hS₂ : Stacks.StrictHenselization.IsStrictHenselization S κS₂ S₂)
-    (hunibranch : _root_.IsGeometricallyUnibranch R)
+    (hunibranch : Stacks.IsGeometricallyUnibranch R)
     (prime₁ : Ideal R₁) (prime₂ : Ideal R₂) [prime₁.IsPrime] [prime₂.IsPrime]
     (hprime₁ : prime₁ ∈ minimalPrimes R₁) (hprime₂ : prime₂ ∈ minimalPrimes R₂)
     (K₁ K₂ : Type u) [Field K₁] [Field K₂]
@@ -490,7 +491,7 @@ private theorem exists_genericPointCount
     {R S : Type u} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [Algebra.EssFiniteType R S] [Algebra.QuasiFinite R S]
-    (hunibranch : _root_.IsGeometricallyUnibranch R) :
+    (hunibranch : Stacks.IsGeometricallyUnibranch R) :
     ∃ value : ℕ,
       ∀ (κR : Type u) [Field κR] [Algebra (maximalIdeal R).ResidueField κR]
         [IsSepClosure (maximalIdeal R).ResidueField κR]
@@ -536,14 +537,14 @@ private noncomputable def genericPointCount
     {R S : Type u} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [Algebra.EssFiniteType R S] [Algebra.QuasiFinite R S]
-    (hunibranch : _root_.IsGeometricallyUnibranch R) : ℕ :=
+    (hunibranch : Stacks.IsGeometricallyUnibranch R) : ℕ :=
   Classical.choose (exists_genericPointCount (S := S) hunibranch)
 
 private theorem genericPointCount_eq
     {R S : Type u} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)]
     [Algebra.EssFiniteType R S] [Algebra.QuasiFinite R S]
-    (hunibranch : _root_.IsGeometricallyUnibranch R)
+    (hunibranch : Stacks.IsGeometricallyUnibranch R)
     (κR : Type u) [Field κR] [Algebra (maximalIdeal R).ResidueField κR]
     [IsSepClosure (maximalIdeal R).ResidueField κR]
     (Rsh : Type u) [CommRing Rsh] [IsLocalRing Rsh] [Algebra R Rsh]
@@ -573,8 +574,8 @@ private theorem genericPointCount_eq_of_indEtale
     [Algebra.EssFiniteType R' S'] [Algebra.QuasiFinite R' S']
     [Algebra.IsSeparable (ResidueField R) (ResidueField R')]
     [Algebra.IsSeparable (ResidueField S) (ResidueField S')]
-    (hunibranch : _root_.IsGeometricallyUnibranch R)
-    (hunibranch' : _root_.IsGeometricallyUnibranch R')
+    (hunibranch : Stacks.IsGeometricallyUnibranch R)
+    (hunibranch' : Stacks.IsGeometricallyUnibranch R')
     (hR : StacksDraft.IndEtale R R') (hS : StacksDraft.IndEtale S S') :
     genericPointCount (S := S) hunibranch = genericPointCount (S := S') hunibranch' := by
   let κR := SeparableClosure (maximalIdeal R').ResidueField
@@ -747,3 +748,4 @@ private theorem algHom_card_pi
   rw [Nat.card_congr e.symm, Nat.card_sigma]
 
 end AlgebraicGeometry
+end Stacks

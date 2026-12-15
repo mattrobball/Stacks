@@ -49,6 +49,7 @@ description.
 * [Stacks Project, Tag 01NE](https://stacks.math.columbia.edu/tag/01NE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -56,17 +57,18 @@ universe u
 open CategoryTheory Graded Limits HomogeneousLocalization
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 variable {A B σ τ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   [CommRing B] [SetLike τ B] [AddSubgroupClass τ B]
-  {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ] {X : Scheme.{u}}
+  {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- `AlgebraicGeometry.Proj.fromOfGlobalSections` depends on the ring homomorphism only, not on
 the proof that it generates. -/
 theorem fromOfGlobalSections_congr {f f' : A →+* Γ(X, ⊤)} (h : f = f')
     (hf : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map f = ⊤)
     (hf' : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map f' = ⊤) :
-    fromOfGlobalSections 𝒜 f hf = fromOfGlobalSections 𝒜 f' hf' := by
+    AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hf = AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f' hf' := by
   subst h; rfl
 
 /-- **The ring-theoretic content of naturality in the graded ring.** The degree-zero ring
@@ -93,8 +95,8 @@ theorem awayMap_comp_localizationMap (φ : 𝒜 →+*ᵍ ℬ) (f : B →+* Γ(X,
 /-- The inclusion of the standard chart `D₊(t)`, read through the affine identification of that
 chart: it is `AlgebraicGeometry.Proj.awayι` preceded by the identification. -/
 theorem basicOpenIsoSpec_hom_awayι {t : A} {d : ℕ} (hd : t ∈ 𝒜 d) (h0d : 0 < d) :
-    (basicOpenIsoSpec 𝒜 t hd h0d).hom ≫ awayι 𝒜 t hd h0d = (basicOpen 𝒜 t).ι := by
-  rw [← basicOpenIsoSpec_inv_ι, Iso.hom_inv_id_assoc]
+    (AlgebraicGeometry.Proj.basicOpenIsoSpec 𝒜 t hd h0d).hom ≫ AlgebraicGeometry.Proj.awayι 𝒜 t hd h0d = (AlgebraicGeometry.Proj.basicOpen 𝒜 t).ι := by
+  rw [← AlgebraicGeometry.Proj.basicOpenIsoSpec_inv_ι, Iso.hom_inv_id_assoc]
 
 /-- **Naturality in the graded ring at a single chart, on the affine models.** Read through the
 identifications of the two standard charts with the spectra of their degree-zero rings, the chart
@@ -102,14 +104,14 @@ morphism of `f` at `φ t` followed by `Spec` of `HomogeneousLocalization.Away.ma
 morphism of `f ∘ φ` at `t`. -/
 theorem toBasicOpenOfGlobalSections_comp_basicOpenIsoSpec_hom (φ : 𝒜 →+*ᵍ ℬ)
     (f : B →+* Γ(X, ⊤)) {t : A} {d : ℕ} (h0d : 0 < d) (hd : t ∈ 𝒜 d) :
-    (toBasicOpenOfGlobalSections ℬ f rfl h0d (map_mem φ hd) ≫
-          (basicOpenIsoSpec ℬ (φ t) (map_mem φ hd) h0d).hom) ≫
-        Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φ t)) =
-      toBasicOpenOfGlobalSections 𝒜 (f.comp φ.toRingHom) rfl h0d hd ≫
-        (basicOpenIsoSpec 𝒜 t hd h0d).hom := by
-  simp only [toBasicOpenOfGlobalSections, Scheme.isoOfEq_inv, Category.assoc,
+    (AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections ℬ f rfl h0d (map_mem φ hd) ≫
+          (AlgebraicGeometry.Proj.basicOpenIsoSpec ℬ (φ t) (map_mem φ hd) h0d).hom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φ t)) =
+      AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 (f.comp φ.toRingHom) rfl h0d hd ≫
+        (AlgebraicGeometry.Proj.basicOpenIsoSpec 𝒜 t hd h0d).hom := by
+  simp only [AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections, AlgebraicGeometry.Scheme.isoOfEq_inv, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, awayMap_comp_localizationMap φ f hd]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, awayMap_comp_localizationMap φ f hd]
   rfl
 
 /-- **Naturality in the graded ring at a single chart.** The chart morphism
@@ -119,14 +121,14 @@ followed by the inclusion of `D₊(t)`. -/
 theorem toBasicOpenOfGlobalSections_ι_comp_map (φ : 𝒜 →+*ᵍ ℬ)
     (hφ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map φ)
     (f : B →+* Γ(X, ⊤)) {t : A} {d : ℕ} (h0d : 0 < d) (hd : t ∈ 𝒜 d) :
-    toBasicOpenOfGlobalSections ℬ f rfl h0d (map_mem φ hd) ≫
-        (basicOpen ℬ (φ t)).ι ≫ map φ hφ =
-      toBasicOpenOfGlobalSections 𝒜 (f.comp φ.toRingHom) rfl h0d hd ≫ (basicOpen 𝒜 t).ι := by
-  have e1 : (basicOpen ℬ (φ t)).ι ≫ map φ hφ =
-      (basicOpenIsoSpec ℬ (φ t) (map_mem φ hd) h0d).hom ≫
-        Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φ t)) ≫
-          awayι 𝒜 t hd h0d := by
-    rw [← awayι_comp_map φ hφ h0d t hd, ← basicOpenIsoSpec_inv_ι, Category.assoc,
+    AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections ℬ f rfl h0d (map_mem φ hd) ≫
+        (AlgebraicGeometry.Proj.basicOpen ℬ (φ t)).ι ≫ AlgebraicGeometry.Proj.map φ hφ =
+      AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 (f.comp φ.toRingHom) rfl h0d hd ≫ (AlgebraicGeometry.Proj.basicOpen 𝒜 t).ι := by
+  have e1 : (AlgebraicGeometry.Proj.basicOpen ℬ (φ t)).ι ≫ AlgebraicGeometry.Proj.map φ hφ =
+      (AlgebraicGeometry.Proj.basicOpenIsoSpec ℬ (φ t) (map_mem φ hd) h0d).hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φ t)) ≫
+          AlgebraicGeometry.Proj.awayι 𝒜 t hd h0d := by
+    rw [← AlgebraicGeometry.Proj.awayι_comp_map φ hφ h0d t hd, ← AlgebraicGeometry.Proj.basicOpenIsoSpec_inv_ι, Category.assoc,
       Iso.hom_inv_id_assoc]
   rw [e1, ← basicOpenIsoSpec_hom_awayι hd h0d]
   simp only [← Category.assoc]
@@ -142,16 +144,16 @@ theorem fromOfGlobalSections_comp_map (φ : 𝒜 →+*ᵍ ℬ)
     (f : B →+* Γ(X, ⊤))
     (hf : (HomogeneousIdeal.irrelevant ℬ).toIdeal.map f = ⊤)
     (hfφ : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map (f.comp φ.toRingHom) = ⊤) :
-    fromOfGlobalSections ℬ f hf ≫ map φ hφ =
-      fromOfGlobalSections 𝒜 (f.comp φ.toRingHom) hfφ := by
-  refine (openCoverOfMapIrrelevantEqTop 𝒜 (f.comp φ.toRingHom) hfφ).hom_ext _ _ fun i ↦ ?_
+    AlgebraicGeometry.Proj.fromOfGlobalSections ℬ f hf ≫ AlgebraicGeometry.Proj.map φ hφ =
+      AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 (f.comp φ.toRingHom) hfφ := by
+  refine (AlgebraicGeometry.Proj.openCoverOfMapIrrelevantEqTop 𝒜 (f.comp φ.toRingHom) hfφ).hom_ext _ _ fun i ↦ ?_
   obtain ⟨d, t, h0d, hd⟩ := i
-  have h1 : (X.basicOpen ((f.comp φ.toRingHom) t)).ι ≫ fromOfGlobalSections ℬ f hf =
-      toBasicOpenOfGlobalSections ℬ f rfl h0d (map_mem φ hd) ≫ (basicOpen ℬ (φ t)).ι :=
+  have h1 : (X.basicOpen ((f.comp φ.toRingHom) t)).ι ≫ AlgebraicGeometry.Proj.fromOfGlobalSections ℬ f hf =
+      AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections ℬ f rfl h0d (map_mem φ hd) ≫ (AlgebraicGeometry.Proj.basicOpen ℬ (φ t)).ι :=
     basicOpen_ι_comp_fromOfGlobalSections ℬ f hf h0d (map_mem φ hd)
-  change (X.basicOpen ((f.comp φ.toRingHom) t)).ι ≫ fromOfGlobalSections ℬ f hf ≫ map φ hφ =
+  change (X.basicOpen ((f.comp φ.toRingHom) t)).ι ≫ AlgebraicGeometry.Proj.fromOfGlobalSections ℬ f hf ≫ AlgebraicGeometry.Proj.map φ hφ =
     (X.basicOpen ((f.comp φ.toRingHom) t)).ι ≫
-      fromOfGlobalSections 𝒜 (f.comp φ.toRingHom) hfφ
+      AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 (f.comp φ.toRingHom) hfφ
   rw [basicOpen_ι_comp_fromOfGlobalSections 𝒜 (f.comp φ.toRingHom) hfφ h0d hd,
     ← Category.assoc, h1, Category.assoc,
     toBasicOpenOfGlobalSections_ι_comp_map φ hφ f h0d hd]
@@ -159,3 +161,4 @@ theorem fromOfGlobalSections_comp_map (φ : 𝒜 →+*ᵍ ℬ)
 end AlgebraicGeometry.Proj
 
 end
+end Stacks

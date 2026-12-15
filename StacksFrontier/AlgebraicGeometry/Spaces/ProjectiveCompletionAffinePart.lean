@@ -47,17 +47,19 @@ classifies `ψ` (`AlgebraicGeometry.Space.boundedRelativeSpecLift`).
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
 
@@ -184,7 +186,7 @@ theorem projectiveCompletionAffinePartChartToAffinePart_comp :
 theorem isEtale_projectiveCompletionAffinePartChartToAffinePart :
     IsEtale B S hS (projectiveCompletionAffinePartChartToAffinePart E hr).hom := by
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact (isEtale_iff_presheaf_of_yoneda B S hS _).2
@@ -295,3 +297,4 @@ theorem projectiveCompletionAffinePartToVectorBundle_comp_projection :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

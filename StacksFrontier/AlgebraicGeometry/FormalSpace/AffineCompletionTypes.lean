@@ -79,13 +79,15 @@ topology of Stacks 03BX.
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Isomorphism invariance of the affine types -/
 
@@ -93,12 +95,12 @@ section Iso
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Composing the two legs of a fibre product of a morphism with itself with a monomorphism
 does not change the fibre product. -/
 def pullbackCompIso {X Y Z : FppfSheaf B S hS}
-    (f : X ⟶ Z) (m : Z ⟶ Y) [Mono m] : pullback f f ≅ pullback (f ≫ m) (f ≫ m) where
+    (f : X ⟶ Z) (m : Z ⟶ Y) [Mono m] : Limits.pullback f f ≅ Limits.pullback (f ≫ m) (f ≫ m) where
   hom := pullback.lift (pullback.fst f f) (pullback.snd f f) (by
     rw [← Category.assoc, ← Category.assoc, pullback.condition])
   inv := pullback.lift (pullback.fst (f ≫ m) (f ≫ m)) (pullback.snd (f ≫ m) (f ≫ m)) (by
@@ -294,8 +296,8 @@ section Transport
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
 
 private theorem exists_quotientSystem_of_topology_eq (I : Ideal A)
     {t : TopologicalSpace (AdicCompletion I A)}
@@ -303,16 +305,16 @@ private theorem exists_quotientSystem_of_topology_eq (I : Ideal A)
     ∃ D : @QuotientSystem B S hS (AdicCompletion I A) _ t,
       (∀ J : { K : Ideal (AdicCompletion I A) //
           @TopologicalRing.IsWeakIdealOfDefinition _ _ t K },
-        D.overS J = Spec.map (CommRingCat.ofHom
+        D.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           ((Ideal.Quotient.mk J.val).comp (algebraMap A (AdicCompletion I A)))) ≫ f) ∧
       Nonempty (completionAlongIdeal B S hS f hA I ≅
         @formalSpectrum B S hS (AdicCompletion I A) _ t D) := by
   subst ht
   refine ⟨adicCompletionQuotientSystem B S hS f hA I, fun J ↦ ?_,
     ⟨completionAlongIdealIsoFormalSpectrum B S hS f hA I⟩⟩
-  change Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A))) ≫ f = _
-  rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A))) ≫ f = _
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
 
 /-- For a finitely generated ideal `I`, the completion of `Spec A` along the closed subscheme
 of `I` is the completion of `Spec A` along the closed subset `V(I)`: both are `Spf (A^∧)` for
@@ -344,8 +346,8 @@ end Transport
 
 section ClosedSubset
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {A : Type u} [CommRing A] (hA : B.Contains (Spec (.of A))) (f : Spec (.of A) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
 
 private theorem continuous_pointsToScheme (U : BigFppfOver B S hS) :
     @Continuous _ _ (Space.pointTopology B S hS (yoneda.obj U)) _
@@ -460,3 +462,4 @@ end ClosedSubset
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

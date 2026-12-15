@@ -36,9 +36,10 @@ Let `I` and `J` be finitely generated ideals of a commutative ring `A`, and let 
 * [Stacks Project, Tag 015N](https://stacks.math.columbia.edu/tag/015N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Triangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Triangulated
 
 universe u v
 
@@ -233,7 +234,7 @@ def spectralSequence :
       E₂CohomologicalSpectralSequence (ModuleCat.{v} A) :=
   localCohomologyFunctorPlus.{u, v} A I hI ⋙
     cohomologySpectralObjectFunctor (localCohomologyFunctorPlus.{u, v} A J hJ) ⋙
-      Abelian.SpectralObject.E₂SpectralSequenceFunctor (ModuleCat.{v} A)
+      CategoryTheory.Abelian.SpectralObject.E₂SpectralSequenceFunctor (ModuleCat.{v} A)
 
 /-- **[Stacks, Tag 0BJC], the second page.** At `(p, q)` the second page of the spectral
 sequence is `H^p_Y(H^q_Z(K))`, naturally in `K`: the `q`-th local cohomology module of `K`
@@ -267,14 +268,14 @@ hypothesis is left `t`-exactness of `RΓ_Y` — that is
 `H^n_{Y ∩ Z}(K)`. -/
 @[stacks 0BJC "the convergence of the spectral sequence"]
 theorem abutsTo_spectralSequence (K : DerivedCategory.Plus (ModuleCat.{v} A)) :
-    SpectralSequence.AbutsTo ((spectralSequence.{u, v} A I J hI hJ).obj K)
+    CategoryTheory.SpectralSequence.AbutsTo ((spectralSequence.{u, v} A I J hI hJ).obj K)
       (fun n : ℤ ↦ (DerivedCategory.Plus.homologyFunctor (ModuleCat.{v} A) n).obj
         ((localCohomologyFunctorPlus.{u, v} A (I + J) (Submodule.FG.sup hI hJ)).obj K)) :=
   have := isBounded_cohomologySpectralObjectFunctor_obj
     (localCohomologyFunctorPlus.{u, v} A J hJ)
     (isGE_localCohomologyFunctorPlus_obj A J hJ)
     ((localCohomologyFunctorPlus.{u, v} A I hI).obj K)
-  (Abelian.SpectralObject.abutsTo_spectralSequenceFunctor_obj _).of_iso fun n ↦
+  (CategoryTheory.Abelian.SpectralObject.abutsTo_spectralSequenceFunctor_obj _).of_iso fun n ↦
     (DerivedCategory.Plus.homologyFunctor (ModuleCat.{v} A) n).mapIso
       ((localCohomologyFunctorPlusCompIso A I J hI hJ).app K)
 
@@ -320,7 +321,7 @@ theorem localCohomology_comp_spectralSequence :
               localCohomologyFunctorPlus.{u, v} A J hJ ⋙
                 DerivedCategory.Plus.homologyFunctor (ModuleCat.{v} A) p)) ∧
       ∀ K : DerivedCategory.Plus (ModuleCat.{v} A),
-        SpectralSequence.AbutsTo ((spectralSequence.{u, v} A I J hI hJ).obj K)
+        CategoryTheory.SpectralSequence.AbutsTo ((spectralSequence.{u, v} A I J hI hJ).obj K)
           (fun n : ℤ ↦ (DerivedCategory.Plus.homologyFunctor (ModuleCat.{v} A) n).obj
             ((localCohomologyFunctorPlus.{u, v} A (I + J) (Submodule.FG.sup hI hJ)).obj K)) :=
   ⟨by rw [Ideal.add_eq_sup, PrimeSpectrum.zeroLocus_sup],
@@ -334,3 +335,4 @@ end SpectralSequence
 end Dualizing
 
 end
+end Stacks

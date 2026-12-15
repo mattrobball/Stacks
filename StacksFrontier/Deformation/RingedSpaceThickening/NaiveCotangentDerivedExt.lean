@@ -75,9 +75,10 @@ image of the structure sheaf.  The library does not identify the two.
 * [Stacks Project, Tag 08TM](https://stacks.math.columbia.edu/tag/08TM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -101,7 +102,7 @@ abbrev relativeNaiveCotangentObj (f : X ⟶ S) :
 
 /-- `Ext¹_{𝒪_X}(NL_{X/S}, 𝒢)`. -/
 abbrev extOneNaiveCotangent (f : X ⟶ S) (G : SheafOfModules.{u} (structureSheafRing X)) :=
-  DerivedCategory.Ext (relativeNaiveCotangentObj f)
+  CategoryTheory.DerivedCategory.Ext (relativeNaiveCotangentObj f)
     ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) 1
 
 /-- `Lf^*NL_{S/S'}`, the derived pullback of **Stacks 06YJ** of the naive cotangent complex of
@@ -114,7 +115,7 @@ abbrev derivedPullbackNaiveCotangent (f : X ⟶ S) (t : S ⟶ S') :
 in. -/
 abbrev extOnePulledNaiveCotangent (f : X ⟶ S) (t : S ⟶ S')
     (G : SheafOfModules.{u} (structureSheafRing X)) :=
-  DerivedCategory.Ext (derivedPullbackNaiveCotangent f t)
+  CategoryTheory.DerivedCategory.Ext (derivedPullbackNaiveCotangent f t)
     ((DerivedCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing X)) 0).obj G) 1
 
 /-- The map `Ext¹_{𝒪_X}(NL_{X/S'}, 𝒢) ⟶ Ext¹_{𝒪_X}(Lf^*NL_{S/S'}, 𝒢)` of **Stacks 0GQ3**:
@@ -161,3 +162,4 @@ def pullbackExtClass (f : X ⟶ S) (t : S ⟶ S') {J : SheafOfModules.{u} (struc
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

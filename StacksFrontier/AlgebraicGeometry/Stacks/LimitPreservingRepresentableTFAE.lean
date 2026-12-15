@@ -79,19 +79,21 @@ all schemes.
 * [Stacks Project, Tag 06CX](https://stacks.math.columbia.edu/tag/06CX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 add_to_stacks 0CMV "the equivalence of (2) and (3), which is Stacks 06CX"
   AlgebraicGeometry.Stack.isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
 
 /-- **Stacks 0CMV, the implication (2) ⟹ (1).** A 1-morphism of categories fibred in groupoids
 over the big fppf category of `S` which is representable by algebraic spaces and limit preserving
@@ -117,7 +119,7 @@ theorem isLimitPreserving_of_isLimitPreservingOnObjects
     (D ⋙ BigAffineFppf.inclusion B S hS) ((BigAffineFppf.inclusion B S hS).mapCone cc)
     (relativeDescentObj_of_isLimitPreservingOnObjects B S hS
       (BigFppfOver.twoFibreProductDiagonal.{u, u, u} B S hS 𝒳 𝒴 f) D cc hcc hdiag)
-  refine Cat.nonempty_isTwoFibreProduct_of_isEquivalence_toCategoricalPullbackFunctor.{u + 1, u + 1}
+  refine CategoryTheory.Cat.nonempty_isTwoFibreProduct_of_isEquivalence_toCategoricalPullbackFunctor.{u + 1, u + 1}
     _ ?_
   exact { full := inferInstance, faithful := inferInstance, essSurj := inferInstance }
 
@@ -141,9 +143,9 @@ theorem isLimitPreserving_tfae (hp : IsRepresentableByAlgebraicSpaces B S hS f.h
          (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
          (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
          Nonempty (StacksRepresentableCFG.EquivalenceOver
-           (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-             (CatFiberedInGroupoids.homFunctor f))
-           (presheafOfCategories (F ⋙ typeToCat)).p) →
+           (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+             (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+           (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
          Space.IsLocallyOfFinitePresentation B S hS
            (algebraicSpaceMap B S hS U
              ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -158,3 +160,4 @@ theorem isLimitPreserving_tfae (hp : IsRepresentableByAlgebraicSpaces B S hS f.h
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

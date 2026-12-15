@@ -28,15 +28,17 @@ its type depends on the composites only and not on how they are presented.
   isomorphism of algebraic spaces is injective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The reading of an isomorphism of inverse images along a morphism.**  For
 `θ : a₁^*M₁ ≅ a₂^*M₂` on `W` and `c : Z ⟶ W` with named composites `v₁ = c ≫ a₁` and
@@ -102,7 +104,7 @@ theorem readIso_readIso {Z' : AlgebraicSpaces B S hS} (w : Z' ⟶ Z) (c : Z ⟶ 
   rw [readIso, readIso, readIso, Functor.mapIso_trans, Functor.mapIso_trans, Functor.mapIso_symm,
     mapIso_pullbackComparison B S hS w c, mapIso_pullbackComparison B S hS w c]
   simp only [pullbackComparison_rfl, Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc]
-  rw [Iso.subst_trans₂ (modulePullbackCompIso_mapIso B S hS w c θ)]
+  rw [CategoryTheory.Iso.subst_trans₂ (modulePullbackCompIso_mapIso B S hS w c θ)]
   simp only [Iso.trans_assoc, Iso.symm_self_id_assoc, Iso.symm_self_id, Iso.trans_refl]
 
 /-- **The reading of a canonical comparison is the canonical comparison** of the two inverse
@@ -136,3 +138,4 @@ theorem eq_of_readIso_eq (hc : ModulePushforwardCoherence B S hS) (c : Z ⟶ W) 
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

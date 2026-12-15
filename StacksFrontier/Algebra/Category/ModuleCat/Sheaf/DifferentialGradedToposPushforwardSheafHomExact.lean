@@ -54,14 +54,16 @@ of triangulated categories, which is [Stacks, Tag 0FTS](https://stacks.math.colu
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf PresheafOfModules
-open CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.Sheaf _root_.PresheafOfModules
+open _root_.CategoryTheory.Pretriangulated
 open CochainComplex.HomComplex
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v₁ u₁ w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 /-! ### The action of a homogeneous map at morphism level -/
 
@@ -74,7 +76,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (M : DifferentialGradedModule.{w, w, w} A)
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
@@ -106,20 +108,20 @@ theorem smulSheaf_comp_heq_iff_degree (N : DifferentialGradedModule.{w, w, w} A)
   have hd : n + i + k = n + k + i := by omega
   have key : ∀ (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U) (y : (A.complex.X i).val.obj U),
       ((smulSheaf M n i ≫ φ (n + i) ≫ eqToHom (congrArg N.complex.X hd)).val.app U
-          ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+          ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
         ((φ n ⊗ₘ 𝟙 (A.complex.X i)) ≫ smulSheaf N (n + k) i).val.app U
-          ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) ↔
+          ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) ↔
       HEq ((φ (n + i)).val.app U ((M.mul n i).app U x y))
         ((N.mul (n + k) i).app U ((φ n).val.app U x) y) := by
     intro U x y
     have hL : (smulSheaf M n i ≫ φ (n + i) ≫ eqToHom (congrArg N.complex.X hd)).val.app U
-            ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+            ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
         (eqToHom (congrArg N.complex.X hd)).val.app U
           ((φ (n + i)).val.app U ((M.mul n i).app U x y)) :=
       congrArg (fun t ↦ (eqToHom (congrArg N.complex.X hd)).val.app U ((φ (n + i)).val.app U t))
         (smulSheaf_unit M n i U x y)
     have hR : ((φ n ⊗ₘ 𝟙 (A.complex.X i)) ≫ smulSheaf N (n + k) i).val.app U
-            ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
+            ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y)) =
         (N.mul (n + k) i).app U ((φ n).val.app U x) y :=
       (congrArg ((smulSheaf N (n + k) i).val.app U)
           (Stacks.TensorSheafWorld.tensorHom_val_app_tensorSheafUnit Osharp hO U
@@ -132,7 +134,7 @@ theorem smulSheaf_comp_heq_iff_degree (N : DifferentialGradedModule.{w, w, w} A)
   refine ⟨fun h U x y ↦ ?_, fun h ↦ ?_⟩
   · exact (key U x y).mp (congrArg (fun ψ : ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj
         (M.complex.X n)).obj (A.complex.X i) ⟶ N.complex.X (n + k + i) ↦
-      ψ.val.app U ((tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h)
+      ψ.val.app U ((PresheafOfModules.tensorSheafUnit (M.complex.X n) (A.complex.X i)).app U (x ⊗ₜ y))) h)
   · exact PresheafOfModules.tensorSheaf_hom_ext (Osharp := Osharp) (F := M.complex.X n)
       (G := A.complex.X i) (Q := N.complex.X (n + k + i)) fun U x y ↦ (key U x y).mpr (h U x y)
 
@@ -160,11 +162,11 @@ theorem isSheaf_structureRingPresheaf_topos (X : AlgebraicGeometry.RingedSite.{u
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf X.O.obj) :=
   Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf X.O
 
-variable (L : SheafOfModules.{u} (toRingCat X.J X.O) ⥤ SheafOfModules.{u} (toRingCat Y.J Y.O))
-  [L.LaxMonoidal] [L.Additive] (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+variable (L : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O) ⥤ SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
+  [L.LaxMonoidal] [L.Additive] (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 /-- The transport of `A` along `L`, a sheaf of differential graded algebras on `Y`. -/
-noncomputable abbrev transportAlgebra : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O) :=
+noncomputable abbrev transportAlgebra : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O) :=
   DifferentialGradedAlgebra.transport L (isSheaf_structureRingPresheaf_topos X)
     (isSheaf_structureRingPresheaf_topos Y) A
 
@@ -265,7 +267,7 @@ variable {A} in
 /-- **Restriction of scalars along a unital homomorphism, extended to homogeneous maps**: a
 cochain is left as it is. -/
 noncomputable def restrictScalarsConcreteDGFunctor
-    {B : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)} (φ : A ⟶ B) (hφ : φ.IsUnital) :
+    {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)} (φ : A ⟶ B) (hφ : φ.IsUnital) :
     ConcreteDGFunctor.{u, u, u, u, u} (X := X) (Y := X) B A where
   functor := restrictScalars φ hφ
   mapCochain c _ := c
@@ -284,11 +286,11 @@ section Instances
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
-  (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+  (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 /-- The rings of sections of the structure sheaf of a ringed topos are commutative. -/
-instance _root_.AlgebraicGeometry.RingedSite.instIsMulCommutativeToRingCatObj
-    (U : X.Cᵒᵖ) : IsMulCommutative ((toRingCat X.J X.O).obj.obj U) :=
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.instIsMulCommutativeToRingCatObj
+    (U : X.Cᵒᵖ) : IsMulCommutative ((CategoryTheory.Sheaf.toRingCat X.J X.O).obj.obj U) :=
   AlgebraicGeometry.RingedSite.instIsMulCommutativeRingSheafObj X U
 
 /-- The translation functors of the homotopy category, over the site of a ringed topos. -/
@@ -328,8 +330,8 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] (f : RingedToposHom X Y)
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
 
 /-- **The direct image along a morphism of ringed topoi, extended to homogeneous maps.** -/
@@ -427,8 +429,8 @@ and restricting scalars along `φ`. -/
 @[stacks 0FTS]
 theorem exists_isTriangulated_homotopyToposPushforwardSheafHomTopos
     {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-    {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-    {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+    {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+    {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
     (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
       (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital)
     (N : DifferentialGradedBimodule.{u, u, u} A A') :
@@ -448,3 +450,4 @@ theorem exists_isTriangulated_homotopyToposPushforwardSheafHomTopos
 end Tag
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

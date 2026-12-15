@@ -33,17 +33,19 @@ condition itself. The point sets and their topology are `AlgebraicGeometry.Space
 * [Stacks Project, Tag 0EMK](https://stacks.math.columbia.edu/tag/0EMK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A quasi-compact morphism `f : X ⟶ Y` of algebraic spaces over `S`
 induces a quasi-compact map `|X| → |Y|` of point spaces: the preimage of a quasi-compact
@@ -92,3 +94,4 @@ theorem isQuasiCompactMap_pointsMap {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

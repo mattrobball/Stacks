@@ -54,15 +54,17 @@ immersions are universal first-order thickenings of schemes over `U` by Stacks 0
 * [Stacks Project, Tag 060D](https://stacks.math.columbia.edu/tag/060D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y' Z' : AlgebraicSpaces B S hS} {Y : Subfunctor Y'.obj} {Z : Subfunctor Z'.obj}
   {pY : Y' ⟶ X} {pZ : Z' ⟶ X} (i : Z.toFunctor ⟶ Y.toFunctor)
   (hZ : IsUniversalFirstOrderThickening B S hS Z pZ)
@@ -331,7 +333,7 @@ private theorem isUniversalFirstOrderThickening_preimageSubspace_of_isEtale
     IsUniversalFirstOrderThickening B S hS (preimageSubspace B S hS c Z).val (schemeSpaceMap r) :=
   IsUniversalFirstOrderThickening.etaleLocalization B S hS (V' := schemeSpace V) Z.val p₁ hZ φ
     hφe c hce (schemeSpaceMap r) hr (Z.val.preimage c.hom) (Z.val.fromPreimage c.hom)
-    (Subfunctor.isPullback_preimage c.hom Z.val)
+    (CategoryTheory.Subfunctor.isPullback_preimage c.hom Z.val)
 
 /-- A chart `c₁` of `X₁` lying over a chart `c₂` of `X₂` through `l`, itself lying over a chart
 `φ` of `X` through `r₂`, lies over `φ` through `l ≫ r₂`. -/
@@ -503,3 +505,4 @@ end General
 end AlgebraicGeometry.Space
 
 end
+end Stacks

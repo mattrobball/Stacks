@@ -63,20 +63,22 @@ shape.
 * [Stacks Project, Tag 06RX](https://stacks.math.columbia.edu/tag/06RX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue field of the source of a morphism of schemes which is locally of finite type
 and locally quasi-finite is a finite extension of the residue field of the image point. This is
 the ring-theoretic content of Tag 01TG, obtained here from Tag 01TF: the point is isolated in
 its fibre, so its fibre singleton is clopen. -/
-private theorem finite_residueField_of_locallyQuasiFinite {U V : Scheme.{u}} (p : U ⟶ V)
-    [LocallyOfFiniteType p] [LocallyQuasiFinite p] (u : U) :
+private theorem finite_residueField_of_locallyQuasiFinite {U V : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ V)
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyQuasiFinite p] (u : U) :
     letI : Algebra (V.residueField (p u)) (U.residueField u) :=
       (p.residueFieldMap u).hom.toAlgebra
     Module.Finite (V.residueField (p u)) (U.residueField u) :=
@@ -96,9 +98,9 @@ image of `u` equals the transcendence degree of the residue field of `V` at `p u
 field: the extension `κ(p u) ⊂ κ(u)` is finite, hence algebraic, and transcendence degree is
 additive in a tower. -/
 @[sga "6 X 1.5" "special case"]
-private theorem toENat_trdeg_residueField_comp_of_locallyQuasiFinite {U V W : Scheme.{u}}
+private theorem toENat_trdeg_residueField_comp_of_locallyQuasiFinite {U V W : AlgebraicGeometry.Scheme.{u}}
     (p : U ⟶ V) (q : V ⟶ W) (h : U ⟶ W) (hh : h = p ≫ q)
-    [LocallyOfFiniteType p] [LocallyQuasiFinite p] (u : U) :
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.LocallyQuasiFinite p] (u : U) :
     letI : Algebra (W.residueField (h u)) (U.residueField u) :=
       (h.residueFieldMap u).hom.toAlgebra
     letI : Algebra (W.residueField (q (p u))) (V.residueField (p u)) :=
@@ -117,7 +119,7 @@ private theorem toENat_trdeg_residueField_comp_of_locallyQuasiFinite {U V W : Sc
     IsScalarTower.of_algebraMap_eq fun z ↦ by
       change ((p ≫ q).residueFieldMap u).hom z =
         (p.residueFieldMap u).hom ((q.residueFieldMap (p u)).hom z)
-      rw [Scheme.residueFieldMap_comp]
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
       rfl
   have : Module.Finite (V.residueField (p u)) (U.residueField u) :=
     finite_residueField_of_locallyQuasiFinite p u
@@ -130,7 +132,7 @@ private theorem toENat_trdeg_residueField_comp_of_locallyQuasiFinite {U V W : Sc
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06RX.** Let `X → Y → Z` be morphisms of algebraic spaces over `S` with `X → Y`
 locally quasi-finite and `Y → Z` locally of finite type, and let `x` be a point of `X` with
@@ -191,3 +193,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

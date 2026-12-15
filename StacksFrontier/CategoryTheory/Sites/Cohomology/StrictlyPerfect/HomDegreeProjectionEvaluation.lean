@@ -58,9 +58,10 @@ cochain.
 * [Stacks Project, Tag 0A91](https://stacks.math.columbia.edu/tag/0A91)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite HomologicalComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite HomologicalComplex
 
 universe u
 
@@ -119,3 +120,4 @@ theorem homDegreeProjection_app_eq_applyHomSectionOver
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

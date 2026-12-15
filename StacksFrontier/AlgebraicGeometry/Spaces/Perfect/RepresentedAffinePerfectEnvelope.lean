@@ -25,6 +25,7 @@ shifts, finite direct sums, extensions and direct summands.
 * [Stacks Project, Lemma 15.74.? (Tag 0ATH)](https://stacks.math.columbia.edu/tag/0ATH)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -37,21 +38,22 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
 
 /-- The triangulated envelope of an object is stable under the passage to an isomorphic object. -/
-theorem _root_.CategoryTheory.ObjectProperty.triangEnvelope_of_iso {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.triangEnvelope_of_iso {C : Type*} [Category C]
     [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
     [Pretriangulated C] (P : ObjectProperty C) {X Y : C} (e : X ≅ Y) (hX : P.triangEnvelope X) :
     P.triangEnvelope Y :=
@@ -94,7 +96,7 @@ theorem triangEnvelope_representedAffineDerivedAssociated_of_isPerfect
   have hQ := qcohDerived_of_isPerfect B S hS
     ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ E hE
   have hcounit := isIso_representedAffineDerivedAdjunction_counit_app B S hS V E hQ
-  exact ObjectProperty.triangEnvelope_of_iso _
+  exact CategoryTheory.ObjectProperty.triangEnvelope_of_iso _
     (asIso ((representedAffineDerivedAdjunction B S hS V).counit.app E)) (hle _ hM)
 
 /-- **Every perfect object of `D(𝒪_{h_U})` lies in the triangulated envelope of the structure
@@ -112,3 +114,4 @@ theorem triangEnvelope_representedAffineUnitObj_of_isPerfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -73,9 +73,10 @@ universally quantified is therefore strictly stronger than specializing it to
 * [Stacks Project, Tag 0A6U](https://stacks.math.columbia.edu/tag/0A6U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance] HasDerivedCategory.standard
@@ -193,3 +194,4 @@ def derivedPowerTorsionOfRingLiftedBaseChangeIso (A : Type uA) (B : Type uB) [Co
 end Dualizing
 
 end
+end Stacks

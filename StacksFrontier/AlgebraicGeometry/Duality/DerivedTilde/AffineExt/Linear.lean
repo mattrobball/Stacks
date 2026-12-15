@@ -25,12 +25,14 @@ sections over `D(f)` of the cohomology sheaf `Hⁿ(R𝓗om(K̃, L̃))` form an `
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace CochainComplex.HomComplex
+open scoped _root_.CochainComplex
 
 variable {S : Type*} [Ring S] {C : Type*} [Category C] [Abelian C] [Linear S C]
   [HasDerivedCategory C]
@@ -47,6 +49,7 @@ lemma cohomologyClassAddEquivShiftedHom_mk_smul (A J : CochainComplex C ℤ) [J.
 end CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 section Sections
 
@@ -105,7 +108,7 @@ variable (R : CommRingCat.{u}) (K L : DerivedCategory (ModuleCat.{u} R)) (n : �
 of the ringed site of `Spec R`. -/
 abbrev ringSec (f : R) (s : locRing R f) :
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (Stacks.SheafOfModules.ringedSite (Spec R).sheaf).O).obj.obj (op (basicOpen R f)) :=
+      (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf).O).obj.obj (op (basicOpen R f)) :=
   s
 
 /-- Multiplication by `s ∈ R_f` on the complex of sections over `D(f)` of the internal Hom
@@ -130,7 +133,7 @@ lemma sectionComplexIsoS_hom_f_smul (f : R) (p q : ℤ) (hpq : p + n = q) (s : l
     refine ((homModel R K L).smul_natural (basicOpen R f) (ringSec R f s) n p q hpq x
       (𝟙 _) _).trans ?_
     have hid : (Stacks.SheafOfModules.Tensor.ringSheaf
-        (Stacks.SheafOfModules.ringedSite (Spec R).sheaf).O).obj.map
+        (Stacks.SheafOfModules.ringedSite (AlgebraicGeometry.Spec R).sheaf).O).obj.map
         (𝟙 (basicOpen R f)).op (ringSec R f s) = ringSec R f s := by
       rw [op_id, CategoryTheory.Functor.map_id]
       rfl
@@ -147,13 +150,13 @@ lemma sectionComplexIsoS_hom_f_smul (f : R) (p q : ℤ) (hpq : p + n = q) (s : l
 /-- **Multiplication by `s ∈ R_f` on cocycles.** -/
 lemma cycleCocycle_secSmul (f : R) (s : locRing R f)
     (c : ((secC R K L f).cycles n : Type u)) :
-    cycleCocycle _ _ n (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L f).hom n
+    Stacks.CochainComplex.HomComplex.cycleCocycle _ _ n (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L f).hom n
         (HomologicalComplex.cyclesMap (secSmul R K L f s) n c)) =
-      s • cycleCocycle _ _ n
+      s • Stacks.CochainComplex.HomComplex.cycleCocycle _ _ n
         (HomologicalComplex.cyclesMap (sectionComplexIsoS R K L f).hom n c) := by
   apply Cocycle.ext
   refine Cochain.ext _ _ fun p q hpq => ?_
-  rw [Cocycle.coe_smul, Cochain.smul_v, cycleCocycle_coe, cycleCocycle_coe]
+  rw [Cocycle.coe_smul, Cochain.smul_v, Stacks.CochainComplex.HomComplex.cycleCocycle_coe, Stacks.CochainComplex.HomComplex.cycleCocycle_coe]
   have key : ∀ {A B : HomologicalComplex AddCommGrpCat.{u} (ComplexShape.up ℤ)} (φ : A ⟶ B)
       (z : (A.cycles n : Type u)),
       B.iCycles n (HomologicalComplex.cyclesMap φ n z) = φ.f n (A.iCycles n z) := fun φ z =>
@@ -176,7 +179,7 @@ lemma sectionHomologyEquiv_secSmul (f : R) (s : locRing R f)
     (HomologicalComplex.homologyπ_naturality (secSmul R K L f s) n) c
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at e
   rw [e, sectionHomologyEquiv_homologyπ, sectionHomologyEquiv_homologyπ, cycleCocycle_secSmul,
-    cohomologyClassAddEquivShiftedHom_mk_smul, Linear.smul_comp, Linear.comp_smul]
+    Stacks.CochainComplex.HomComplex.cohomologyClassAddEquivShiftedHom_mk_smul, Linear.smul_comp, Linear.comp_smul]
 
 /-- **The comparison into the cohomology sheaf is linear on the cohomology of sections.** -/
 lemma sectionsToCohomologySheaf_secSmul (f : R) (s : locRing R f)
@@ -219,3 +222,4 @@ lemma extToCohomologySheafLinear_apply (f : R) (α : localizedExt R K L f n) :
   rfl
 
 end AlgebraicGeometry.AffineExt
+end Stacks

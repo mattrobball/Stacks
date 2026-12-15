@@ -87,13 +87,15 @@ continuity of the two composites is introduced inside the proof, since the same 
 * [Stacks Project, Tag 03XB](https://stacks.math.columbia.edu/tag/03XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' u' u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u})
 
@@ -220,3 +222,4 @@ public noncomputable def sheafEquivPullbackBaseChangeIso [HasLimitsOfSize.{u, u}
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

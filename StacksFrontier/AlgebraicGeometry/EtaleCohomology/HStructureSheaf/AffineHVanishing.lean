@@ -65,14 +65,16 @@ sheaves, which preserves injective objects.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sites.CoarserTopology
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The h sheaf of rings `𝒪^h`**, `X ↦ Γ(Xᵃʷⁿ, 𝒪)`, as a sheaf of rings for the h topology. -/
 abbrev awnRing : Sheaf (BigHOver.topology B S hS) RingCat.{u} :=
@@ -95,12 +97,12 @@ section Instances
 /-- Sheaves of modules over `𝒪^h` at the module universe `u + 1` have enough injectives. -/
 theorem enoughInjectives_sheafOfModules_awnRing :
     EnoughInjectives (SheafOfModules.{u + 1} (awnRing B S hS)) :=
-  _root_.SheafOfModules.enoughInjectives_of_univLE.{u + 1, u, u + 1, u} (awnRing B S hS)
+  SheafOfModules.enoughInjectives_of_univLE.{u + 1, u, u + 1, u} (awnRing B S hS)
 
 /-- Sheaves of modules over `𝒪^{perf}` at the module universe `u + 1` have enough injectives. -/
 theorem enoughInjectives_sheafOfModules_perfectionRing :
     EnoughInjectives (SheafOfModules.{u + 1} (perfectionRing B S hS)) :=
-  _root_.SheafOfModules.enoughInjectives_of_univLE.{u + 1, u, u + 1, u} (perfectionRing B S hS)
+  SheafOfModules.enoughInjectives_of_univLE.{u + 1, u, u + 1, u} (perfectionRing B S hS)
 
 /-- Abelian fppf sheaves at the coefficient universe `u + 1` have `Ext` groups in that universe. -/
 theorem hasExt_sheaf_fppfTopology :
@@ -145,7 +147,7 @@ theorem isZero_rightDerived_modulePushforward_awnModule (n : ℕ) (hn : 0 < n) :
     (awnRing B S hS)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
   have : F.HasPointwiseRightDerivedFunctor (HomotopyCategory.quasiIso
       (SheafOfModules.{u + 1} (awnRing B S hS)) (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 2, 0, u + 2, u + 2, 0} F
       (Stacks.MayerVietoris.CanonicalMapOfComplexes.exists_kInjectiveResolution.{u + 1, u + 1}
         (R := awnRing B S hS))).1
@@ -183,7 +185,7 @@ include hSp in
 on sheaves of `𝒪^h`-modules: `𝒪^h` being `ε_*`-acyclic, its h cohomology over `U` is the fppf
 cohomology of `ε_* 𝒪^h = 𝒪^{perf}` over `U`, which vanishes for `U` affine. -/
 theorem isZero_rightDerived_sections_awnModule
-    (U : BigHOver B S hS) (hU : IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
+    (U : BigHOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
     IsZero (((Stacks.MayerVietoris.CanonicalMapOfComplexes.sections.{u + 1, u + 1}
       (awnRing B S hS) U).rightDerived n).obj (awnModule B S hS)) :=
   (isZero_rightDerived_sections_perfectionModule B S hS p hSp U hU n hn).of_iso
@@ -199,7 +201,7 @@ include hSp in
 abelian sheaf at the coefficient universe `u + 1`: the higher sections of a sheaf of modules over
 an object are those of its underlying abelian sheaf (Stacks 03FD). -/
 theorem isZero_rightDerived_sheafSections_toSheaf_awnModule
-    (U : BigHOver B S hS) (hU : IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
+    (U : BigHOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
     IsZero ((((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u + 1}).obj
       (op U)).rightDerived n).obj
         ((SheafOfModules.toSheaf (awnRing B S hS)).obj (awnModule B S hS))) :=
@@ -229,13 +231,13 @@ universe `u` of the site: `H^n(U, 𝒪^h) = 0` for `U` affine and `n > 0`. The l
 coefficients from `u` to `u + 1` commutes with the higher sections over `U`, because it is exact
 and preserves injective objects, and it reflects the vanishing of an abelian group. -/
 theorem isZero_rightDerived_sheafSections_awnSheafAb
-    (U : BigHOver B S hS) (hU : IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
+    (U : BigHOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
     IsZero ((((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u}).obj (op U)).rightDerived
       n).obj (awnSheafAb B S hS)) := by
   have : AddCommGrpCat.uliftFunctor.{u + 1, u}.PreservesHomology :=
     Functor.preservesHomologyOfExact _
   have h := (isZero_rightDerived_sheafSections_toSheaf_awnModule B S hS p hSp U hU n hn).of_iso
-    ((Functor.rightDerivedIsoOfSquare
+    ((CategoryTheory.Functor.rightDerivedIsoOfSquare
       (Stacks.Sheaves.UniverseLift.uliftSheafFunctor.{u + 1, u} (BigHOver.topology B S hS))
       ((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u}).obj (op U))
       ((sheafSections (BigHOver.topology B S hS) AddCommGrpCat.{u + 1}).obj (op U))
@@ -246,3 +248,4 @@ theorem isZero_rightDerived_sheafSections_awnSheafAb
   exact Equiv.ulift.subsingleton_congr.1 h
 
 end AlgebraicGeometry.BigHOver
+end Stacks

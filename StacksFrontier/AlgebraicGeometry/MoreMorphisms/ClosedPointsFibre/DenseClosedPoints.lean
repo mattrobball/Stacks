@@ -65,6 +65,7 @@ generalization, so no pair with `f x ≠ f x'` lies over it.
 * [Stacks Project, Tag 05GU](https://stacks.math.columbia.edu/tag/05GU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -72,9 +73,10 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A point of the fibre of `j ≫ f` through `y` has image in `X` lying over the image of `y`. -/
-private lemma fiber_comp_base {Y X S : Scheme.{u}} (j : Y ⟶ X) (f : X ⟶ S) (y : Y)
+private lemma fiber_comp_base {Y X S : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) (f : X ⟶ S) (y : Y)
     (w : (j ≫ f).fiber ((j ≫ f) y)) :
     f (j ((j ≫ f).fiberι ((j ≫ f) y) w)) = f (j y) := by
   have hfac := congrArg (fun m : (j ≫ f).fiber ((j ≫ f) y) ⟶ S => m w)
@@ -82,12 +84,12 @@ private lemma fiber_comp_base {Y X S : Scheme.{u}} (j : Y ⟶ X) (f : X ⟶ S) (
   change f (j ((j ≫ f).fiberι ((j ≫ f) y) w)) =
     S.fromSpecResidueField ((j ≫ f) y)
       ((j ≫ f).fiberToSpecResidueField ((j ≫ f) y) w) at hfac
-  rwa [Scheme.fromSpecResidueField_apply] at hfac
+  rwa [AlgebraicGeometry.Scheme.fromSpecResidueField_apply] at hfac
 
 /-- A point of the source of a preimmersion is closed in its fibre over `S` as soon as its image
 is: the fibre of the composite maps injectively and continuously to the fibre of `f`, matching
 the two points. -/
-public theorem isClosed_asFiber_comp {Y X S : Scheme.{u}} (j : Y ⟶ X) [IsPreimmersion j]
+public theorem isClosed_asFiber_comp {Y X S : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) [AlgebraicGeometry.IsPreimmersion j]
     (f : X ⟶ S) (y : Y) (h : IsClosed ({f.asFiber (j y)} : Set (f.fiber (f (j y))))) :
     IsClosed ({(j ≫ f).asFiber y} : Set ((j ≫ f).fiber ((j ≫ f) y))) := by
   let φ : (j ≫ f).fiber ((j ≫ f) y) → f.fiber (f (j y)) := fun w ↦
@@ -103,19 +105,19 @@ public theorem isClosed_asFiber_comp {Y X S : Scheme.{u}} (j : Y ⟶ X) [IsPreim
     · have hjw : j ((j ≫ f).fiberι ((j ≫ f) y) w) = j y := by
         simpa [φ] using congrArg (f.fiberι (f (j y))) hw
       exact ((j ≫ f).fiberι ((j ≫ f) y)).isEmbedding.injective
-        (by simpa only [Scheme.Hom.fiberι_asFiber] using j.isEmbedding.injective hjw)
+        (by simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using j.isEmbedding.injective hjw)
     · rintro rfl
       refine (f.fiberι (f (j y))).isEmbedding.injective ?_
       have hφι : f.fiberι (f (j y)) (φ ((j ≫ f).asFiber y)) =
           j ((j ≫ f).fiberι ((j ≫ f) y) ((j ≫ f).asFiber y)) := by simp [φ]
-      rw [hφι, Scheme.Hom.fiberι_asFiber (j ≫ f) y, Scheme.Hom.fiberι_asFiber f (j y)]
+      rw [hφι, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber (j ≫ f) y, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber f (j y)]
   exact hpre ▸ h.preimage hφcont
 
 /-- The image of a point closed in its fibre over `S` is closed in its fibre, for a morphism of
 sources whose composite with `f` is again locally of finite type: the residue field of the image
 embeds into a residue field finite over that of the base point. -/
-public theorem isClosed_asFiber_of_comp {Y X S : Scheme.{u}} (j : Y ⟶ X) (f : X ⟶ S)
-    [LocallyOfFiniteType f] [LocallyOfFiniteType (j ≫ f)] (y : Y)
+public theorem isClosed_asFiber_of_comp {Y X S : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ X) (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType (j ≫ f)] (y : Y)
     (h : IsClosed ({(j ≫ f).asFiber y} : Set ((j ≫ f).fiber ((j ≫ f) y)))) :
     IsClosed ({f.asFiber (j y)} : Set (f.fiber (f (j y)))) := by
   let : Algebra (S.residueField (f (j y))) (X.residueField (j y)) :=
@@ -125,7 +127,7 @@ public theorem isClosed_asFiber_of_comp {Y X S : Scheme.{u}} (j : Y ⟶ X) (f : 
     ((j ≫ f).residueFieldMap y).hom.toAlgebra
   have : IsScalarTower (S.residueField (f (j y))) (X.residueField (j y)) (Y.residueField y) :=
     IsScalarTower.of_algebraMap_eq'
-      (congrArg CommRingCat.Hom.hom (Scheme.residueFieldMap_comp j f y))
+      (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residueFieldMap_comp j f y))
   have : FiniteDimensional (S.residueField (f (j y))) (Y.residueField y) :=
     (isClosed_asFiber_iff_finite_residueField (j ≫ f) y).mp h
   exact (isClosed_asFiber_iff_finite_residueField f (j y)).mpr
@@ -135,7 +137,7 @@ public theorem isClosed_asFiber_of_comp {Y X S : Scheme.{u}} (j : Y ⟶ X) (f : 
 
 /-- A point of `X` lying over `s` gives a point of the fibre `X_s`, closed in `X_s` as soon as it
 is closed in the fibre through it. -/
-private lemma exists_fiberι_eq_isClosed {X S : Scheme.{u}} (f : X ⟶ S) {s : S} {w : X}
+private lemma exists_fiberι_eq_isClosed {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {s : S} {w : X}
     (hw : f w = s) (h : IsClosed ({f.asFiber w} : Set (f.fiber (f w)))) :
     ∃ y : f.fiber s, f.fiberι s y = w ∧ IsClosed ({y} : Set (f.fiber s)) := by
   subst hw
@@ -143,14 +145,14 @@ private lemma exists_fiberι_eq_isClosed {X S : Scheme.{u}} (f : X ⟶ S) {s : S
 
 /-- A point of a locally Noetherian scheme has finite codimension: its codimension is the Krull
 dimension of the local ring there, which is Noetherian local. -/
-private lemma coheight_lt_top {S : Scheme.{u}} [IsLocallyNoetherian S] (s : S) :
+private lemma coheight_lt_top {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] (s : S) :
     Order.coheight s < ⊤ := by
   have h := ringKrullDim_lt_top (R := S.presheaf.stalk s)
-  rw [ringKrullDim_stalk_eq_coheight] at h
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at h
   exact WithBot.coe_lt_coe.mp (by simpa only [WithBot.coe_top] using h)
 
 /-- A proper specialization in a locally Noetherian scheme strictly increases the codimension. -/
-private lemma coheight_lt_coheight_of_specializes {S : Scheme.{u}} [IsLocallyNoetherian S]
+private lemma coheight_lt_coheight_of_specializes {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
     {s t : S} (h : s ⤳ t) (hne : s ≠ t) : Order.coheight s < Order.coheight t :=
   Order.coheight_strictAnti
     (lt_of_le_not_ge (show t ≤ s from h) fun h' ↦ hne (h.antisymm h').eq) (coheight_lt_top s)
@@ -158,15 +160,15 @@ private lemma coheight_lt_coheight_of_specializes {S : Scheme.{u}} [IsLocallyNoe
 /-- One step of the induction behind Stacks 05GV, from Stacks 05GU: for `x ⤳ x'` with `x'`
 closed in its fibre and `f x ≠ f x'`, some point of an open neighbourhood `W` of `x` lies between
 `x` and `x'`, is closed in its fibre, and lies over a point other than `f x'`. -/
-private lemma exists_isClosed_asFiber_between_mem_of_ne {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian S] {x x' : X} {W : Set X} (hW : IsOpen W)
+private lemma exists_isClosed_asFiber_between_mem_of_ne {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian S] {x x' : X} {W : Set X} (hW : IsOpen W)
     (hxW : x ∈ W) (hxx' : x ⤳ x') (hx' : IsClosed ({f.asFiber x'} : Set (f.fiber (f x'))))
     (hne : f x ≠ f x') :
     ∃ z ∈ W, x ⤳ z ∧ z ⤳ x' ∧ f z ≠ f x' ∧
       IsClosed ({f.asFiber z} : Set (f.fiber (f z))) := by
   let T : Closeds X := Closeds.closure ({x} : Set X)
-  let jm : (Scheme.IdealSheafData.vanishingIdeal T).subscheme ⟶ X :=
-    (Scheme.IdealSheafData.vanishingIdeal T).subschemeι
+  let jm : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subscheme ⟶ X :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι
   have hrange : Set.range jm = closure ({x} : Set X) :=
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal T
   obtain ⟨x₁, hx₁⟩ : x ∈ Set.range jm := hrange ▸ subset_closure rfl
@@ -194,8 +196,8 @@ private lemma exists_isClosed_asFiber_between_mem_of_ne {X S : Scheme.{u}} (f : 
 /-- The induction behind Stacks 05GV: a point of `X_{f x}` closed in `X_{f x}` and lying between
 `x` and `x'` can be found in any open neighbourhood `W` of `x` in `X`, by induction on a bound
 for the codimension of `f x'`. -/
-private theorem exists_isClosed_fiberι_mem_of_coheight_le {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian S] (x : X) (W : Set X) (hW : IsOpen W)
+private theorem exists_isClosed_fiberι_mem_of_coheight_le {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian S] (x : X) (W : Set X) (hW : IsOpen W)
     (hxW : x ∈ W) :
     ∀ (n : ℕ) (x' : X), x ⤳ x' → IsClosed ({f.asFiber x'} : Set (f.fiber (f x'))) →
       f x ≠ f x' → Order.coheight (f x') ≤ (n : ℕ∞) →
@@ -228,8 +230,8 @@ the points of `X_{f x}` closed in `X_{f x}` and lying between `x` and `x'` are d
 closure of `x` in `X_{f x}`. -/
 @[stacks 05GV "the theorem the remark asserts, by the route it sketches; the hypothesis \
   `f x ≠ f x'` (or `x = x'`) is added, Stacks 053U being false without it"]
-public theorem closure_closedPoints_between_fiber_eq_of_isLocallyNoetherian {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] [IsLocallyNoetherian S] (x x' : X) (hxx' : x ⤳ x')
+public theorem closure_closedPoints_between_fiber_eq_of_isLocallyNoetherian {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian S] (x x' : X) (hxx' : x ⤳ x')
     (hx' : IsClosed ({f.asFiber x'} : Set (f.fiber (f x'))))
     (hs : f x ≠ f x' ∨ x = x') :
     closure {y : f.fiber (f x) | IsClosed ({y} : Set (f.fiber (f x))) ∧
@@ -240,7 +242,7 @@ public theorem closure_closedPoints_between_fiber_eq_of_isLocallyNoetherian {X S
     obtain ⟨V, hV, hVU⟩ := (f.fiberι (f x)).isEmbedding.isInducing.isOpen_iff.mp hU
     have hxV : x ∈ V := by
       have hmem : f.asFiber x ∈ f.fiberι (f x) ⁻¹' V := by rwa [hVU]
-      simpa only [Set.mem_preimage, Scheme.Hom.fiberι_asFiber] using hmem
+      simpa only [Set.mem_preimage, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using hmem
     obtain ⟨n, hn⟩ : ∃ n : ℕ, Order.coheight (f x') ≤ (n : ℕ∞) :=
       (ENat.ne_top_iff_exists.mp (coheight_lt_top (f x')).ne_top).imp fun _ h ↦ h.ge
     obtain ⟨y, hy, hyclosed, hxy, hyx'⟩ :=
@@ -251,3 +253,4 @@ public theorem closure_closedPoints_between_fiber_eq_of_isLocallyNoetherian {X S
 end AlgebraicGeometry
 
 end
+end Stacks

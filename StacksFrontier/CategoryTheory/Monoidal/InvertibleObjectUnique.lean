@@ -29,11 +29,13 @@ inverse already determines it.
 * [Stacks Project, Tag 0FFN](https://stacks.math.columbia.edu/tag/0FFN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory _root_.CategoryTheory MonoidalCategory
 
 variable {C : Type*} [Category C] [MonoidalCategory C]
 
@@ -63,3 +65,4 @@ end HasInverse
 end CategoryTheory.MonoidalCategory
 
 end
+end Stacks

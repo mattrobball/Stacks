@@ -61,7 +61,7 @@ from; feeding it to Stacks 0EGS identifies the limit with the adic completion.
 * Email from Sándor Kovács, 23 February 2018.
 -/
 
-open CategoryTheory CategoryTheory.Limits Opposite LiftAcyclic
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.LiftAcyclic
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -114,7 +114,7 @@ section
 
 variable {A : Type u} [CommRing A]
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 set_option backward.isDefEq.respectTransparency false
 /-- The inverse system of degreewise reductions of `P` modulo the positive powers of `I`. -/
@@ -139,7 +139,7 @@ private def natIsoOfOpSequence
 /-- For a K-flat complex, the derived tensor product with `A/I` is its degreewise reduction. -/
 private def derivedQuotientTensorIsoReduction
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) (I : Ideal A) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (I : Ideal A) :
     (T.tensor.obj (DerivedCategory.Q.obj P)).obj
       (DerivedCategory.Q.obj (((ChainComplex.single₀ (ModuleCat.{u} A)).obj
         (ModuleCat.of A (A ⧸ I))).extend ComplexShape.embeddingDownNat)) ≅
@@ -153,7 +153,7 @@ private def derivedQuotientTensorIsoReduction
 
 private lemma derivedQuotientTensorIsoReduction_naturality
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     {I J : Ideal A} (h : I ≤ J) :
     (T.tensor.obj (DerivedCategory.Q.obj P)).map
       (DerivedCategory.Q.map (HomologicalComplex.extendMap
@@ -192,7 +192,7 @@ degreewise reductions. -/
 @[no_expose]
 def derivedReductionSystemIsoDegreewise (I : Ideal A)
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         T.tensor.obj (DerivedCategory.Q.obj P) ≅
       degreewiseReductionSystem I P ⋙ DerivedCategory.Q := by
@@ -255,7 +255,7 @@ private def reductionSystem (I : Ideal A)
 degreewise reductions. -/
 private def derivedReductionSystemIso (I : Ideal A)
     (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : P.KFlat) :
+    (P : CochainComplex (ModuleCat.{u} A) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
     NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         T.tensor.obj (DerivedCategory.Q.obj P) ≅
       reductionSystem I P ⋙ DerivedCategory.Q :=
@@ -290,7 +290,7 @@ private lemma exists_homologyTransition_mittagLeffler [IsNoetherianRing A]
         transition n (Submodule.Quotient.mk x) = Submodule.Quotient.mk y) ∧
       ((Functor.ofOpSequence (X := fun n => ModuleCat.of A (Hn n))
         (fun n => ModuleCat.ofHom (transition n))) ⋙
-          forget (ModuleCat.{u} A)).IsMittagLeffler := by
+          CategoryTheory.forget (ModuleCat.{u} A)).IsMittagLeffler := by
   obtain ⟨toLevel, transition, quotTransition, fromQuotient, hh⟩ :=
     Stacks.AdicSystem.ArtinReesHomology.exists_uniform_adic_homology_comparison I α.hom β.hom
       (congrArg ModuleCat.Hom.hom hcomplex)
@@ -301,7 +301,7 @@ private lemma exists_homologyTransition_mittagLeffler [IsNoetherianRing A]
 private lemma concreteReductionHomologySystem_mittagLeffler [IsNoetherianRing A]
     (I : Ideal A) (P : CochainComplex (ModuleCat.{u} A) ℤ)
     (hP : ∀ n, Module.Finite A (P.X n)) (i : ℤ) :
-    (concreteReductionHomologySystem I P i ⋙ forget (ModuleCat.{u} A)).IsMittagLeffler := by
+    (concreteReductionHomologySystem I P i ⋙ CategoryTheory.forget (ModuleCat.{u} A)).IsMittagLeffler := by
   have : Module.Finite A (P.sc i).X₁ := hP _
   have : Module.Finite A (P.sc i).X₂ := hP _
   have : Module.Finite A (P.sc i).X₃ := hP _
@@ -334,7 +334,7 @@ theorem isMittagLeffler_concreteReductionHomology [IsNoetherianRing A]
       (fun n => ModuleCat.ofHom (concreteHomologyIdealTransition
         (Ideal.pow_le_pow_right (Nat.le_succ n) : I ^ (n + 1) ≤ I ^ n)
         (P.sc i).f (P.sc i).g (P.sc i).zero))) ⋙
-        forget (ModuleCat.{u} A)).IsMittagLeffler :=
+        CategoryTheory.forget (ModuleCat.{u} A)).IsMittagLeffler :=
   concreteReductionHomologySystem_mittagLeffler I P hP i
 
 private lemma reductionHomology_mittagLeffler [IsNoetherianRing A] (I : Ideal A)
@@ -342,9 +342,9 @@ private lemma reductionHomology_mittagLeffler [IsNoetherianRing A] (I : Ideal A)
     (hP : ∀ n, Module.Finite A (P.X n)) (i : ℤ) :
     ((reductionSystem I P ⋙ HomologicalComplex.homologyFunctor
       (ModuleCat.{u} A) (ComplexShape.up ℤ) i) ⋙
-        forget (ModuleCat.{u} A)).IsMittagLeffler :=
+        CategoryTheory.forget (ModuleCat.{u} A)).IsMittagLeffler :=
   isMittagLeffler_of_natIso
-    (Functor.isoWhiskerRight (reductionHomologySystemIso I P i) (forget (ModuleCat.{u} A)))
+    (Functor.isoWhiskerRight (reductionHomologySystemIso I P i) (CategoryTheory.forget (ModuleCat.{u} A)))
     (isMittagLeffler_successor _ (concreteReductionHomologySystem_mittagLeffler I P hP i))
 
 private lemma finite_homology_of_pseudoCoherent [IsNoetherianRing A]
@@ -366,7 +366,7 @@ end
 
 section
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 
 /-- **Mittag--Leffler and an abstract completion isomorphism for a pseudo-coherent object.** If
 `K` is a pseudo-coherent object of `D(A)` for a Noetherian ring `A`, then in every degree the
@@ -385,7 +385,7 @@ theorem pseudoCoherent_mittagLeffler_and_adicCompletion_iso_limit_derivedReducti
     ∀ i : ℤ,
       (((NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K) ⋙
           DerivedCategory.homologyFunctor (ModuleCat.{u} A) i) ⋙
-        forget (ModuleCat.{u} A)).IsMittagLeffler ∧
+        CategoryTheory.forget (ModuleCat.{u} A)).IsMittagLeffler ∧
       Nonempty
         (ModuleCat.of A
             (AdicCompletion I
@@ -398,11 +398,11 @@ theorem pseudoCoherent_mittagLeffler_and_adicCompletion_iso_limit_derivedReducti
   have : ∀ n, Module.Flat A (P.X n) := fun n => by
     have : Module.Free A (P.X n) := (hP.finiteFree n).2
     infer_instance
-  have hflat : P.KFlat := CochainComplex.KFlat.kFlat_of_flat P b
+  have hflat : (Stacks.CochainComplex.KFlat P) := CochainComplex.KFlat.kFlat_of_flat P b
   have hML : ∀ i : ℤ,
       (((NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙ T.tensor.obj K) ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) i) ⋙
-          forget (ModuleCat.{u} A)).IsMittagLeffler := by
+          CategoryTheory.forget (ModuleCat.{u} A)).IsMittagLeffler := by
     intro i
     let d : (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         T.tensor.obj (DerivedCategory.Q.obj P)) ⋙
@@ -417,8 +417,8 @@ theorem pseudoCoherent_mittagLeffler_and_adicCompletion_iso_limit_derivedReducti
       (Functor.isoWhiskerRight
         (Functor.isoWhiskerLeft (NoetherianAdicCompletion.idealPowerQuotientSystem I)
           (T.tensor.mapIso e))
-        (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i ⋙ forget (ModuleCat.{u} A)))
-      (isMittagLeffler_of_natIso (Functor.isoWhiskerRight d.symm (forget (ModuleCat.{u} A)))
+        (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i ⋙ CategoryTheory.forget (ModuleCat.{u} A)))
+      (isMittagLeffler_of_natIso (Functor.isoWhiskerRight d.symm (CategoryTheory.forget (ModuleCat.{u} A)))
         (reductionHomology_mittagLeffler I P (fun n => (hP.finiteFree n).1) i))
   exact fun i => ⟨hML i,
     Stacks.InverseSystem.AdicCompletionCohomology.adicCompletion_homology_iso_limit_derivedReduction

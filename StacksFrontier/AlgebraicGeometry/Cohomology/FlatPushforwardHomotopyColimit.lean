@@ -49,13 +49,13 @@ theorem exists_isHomotopyColimitWith_derivedPushforward_unit {A : Type u} [CommR
     [QuasiSeparated f] :
     ∃ (E : ℕ ⥤ DerivedCategory X.Modules)
       (c : ∀ n, E.obj n ⟶ (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-        f.toLRSHom.toShHom).obj (derivedUnitObject U)),
+        f.toLRSHom.toShHom).obj (AlgebraicGeometry.derivedUnitObject U)),
       (∀ n, Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) (E.obj n)) ∧
-        IsHomotopyColimitWith E
+        CategoryTheory.Pretriangulated.IsHomotopyColimitWith E
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-            f.toLRSHom.toShHom).obj (derivedUnitObject U)) c := by
+            f.toLRSHom.toShHom).obj (AlgebraicGeometry.derivedUnitObject U)) c := by
   obtain ⟨X₀, U₀, g, g', f₀, hpb, hflat, hqc, hqs, hX₀c, hX₀s, hU₀c, hU₀s, hcX, hcU⟩ :=
-    exists_countable_flat_model p f
+    AlgebraicGeometry.exists_countable_flat_model p f
   obtain ⟨F₀, hF₀p, hF₀⟩ := exists_isHomotopyColimit_derivedPushforward_unit_of_countable
     hcX hcU f₀
   let Lg : DerivedCategory X₀.Modules ⥤ DerivedCategory X.Modules :=
@@ -74,16 +74,16 @@ theorem exists_isHomotopyColimitWith_derivedPushforward_unit {A : Type u} [CommR
       congrArg (fun k : U ⟶ X₀ => k.toLRSHom.toShHom) hpb.w
   have hbc : IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap
       g'.toLRSHom.toShHom f.toLRSHom.toShHom f₀.toLRSHom.toShHom g.toLRSHom.toShHom hsq
-      (derivedUnitObject U₀)) :=
-    derivedBaseChangeIsIsoOnQuasicoherent g' f f₀ g hpb hqc hqs
-      (torIndependent_of_flat_left f₀ g) hsq _ (isQuasicoherent_homology_derivedUnitObject U₀)
+      (AlgebraicGeometry.derivedUnitObject U₀)) :=
+    AlgebraicGeometry.derivedBaseChangeIsIsoOnQuasicoherent g' f f₀ g hpb hqc hqs
+      (AlgebraicGeometry.torIndependent_of_flat_left f₀ g) hsq _ (isQuasicoherent_homology_derivedUnitObject U₀)
   let φ : Lg.obj ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-        f₀.toLRSHom.toShHom).obj (derivedUnitObject U₀)) ≅
+        f₀.toLRSHom.toShHom).obj (AlgebraicGeometry.derivedUnitObject U₀)) ≅
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
-        f.toLRSHom.toShHom).obj (derivedUnitObject U) :=
+        f.toLRSHom.toShHom).obj (AlgebraicGeometry.derivedUnitObject U) :=
     @asIso _ _ _ _ (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap
       g'.toLRSHom.toShHom f.toLRSHom.toShHom f₀.toLRSHom.toShHom g.toLRSHom.toShHom hsq
-      (derivedUnitObject U₀)) hbc ≪≫
+      (AlgebraicGeometry.derivedUnitObject U₀)) hbc ≪≫
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
       f.toLRSHom.toShHom).mapIso
       (Stacks.Cohomology.DerivedPullbackUnit.derivedPullbackUnitIso g'.toLRSHom.toShHom)

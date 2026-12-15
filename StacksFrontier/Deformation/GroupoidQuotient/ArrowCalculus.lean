@@ -24,9 +24,10 @@ an arrow out of an image (essential surjectivity).
   `Deformation.GroupoidInFunctors.Hom.exists_arrow_of_essSurj`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -167,3 +168,4 @@ end GroupoidInFunctors
 end Deformation
 
 end
+end Stacks

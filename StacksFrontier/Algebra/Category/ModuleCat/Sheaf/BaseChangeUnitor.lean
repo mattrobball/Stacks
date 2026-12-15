@@ -53,7 +53,7 @@ universe v u v' u'
 
 namespace Stacks.PresheafOfModules.ChangeOfRings
 
-open _root_.PresheafOfModules
+open _root_.PresheafOfModules _root_.Stacks.PresheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {R R' : Cᵒᵖ ⥤ RingCat.{u}} (α : R ⟶ R')
 
@@ -147,7 +147,7 @@ end Stacks.PresheafOfModules.ChangeOfRings
 
 namespace Stacks.NoncommChangeOfRings.Presheaf
 
-open _root_.PresheafOfModules
+open _root_.PresheafOfModules _root_.Stacks.PresheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {R R' : Cᵒᵖ ⥤ RingCat.{u}} (α : R ⟶ R')
 
@@ -161,7 +161,7 @@ end Stacks.NoncommChangeOfRings.Presheaf
 
 namespace Stacks.SheafOfModules.ChangeOfRings
 
-open _root_.SheafOfModules
+open _root_.SheafOfModules _root_.Stacks.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   {R R' : Sheaf J RingCat.{u}} (α : R ⟶ R')

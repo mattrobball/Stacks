@@ -104,58 +104,58 @@ namespace CategoryTheory.MonoidalClosed
 variable {D : Type u} [Category.{v} D] [MonoidalCategory D] [MonoidalClosed D]
 
 /-- Precomposition with an isomorphism is an isomorphism of internal Hom functors. -/
-def preIso {A B : D} (e : A ≅ B) : ihom B ≅ ihom A where
+def _root_.Stacks.CategoryTheory.MonoidalClosed.preIso {A B : D} (e : A ≅ B) : ihom B ≅ ihom A where
   hom := pre e.hom
   inv := pre e.inv
   hom_inv_id := by rw [← pre_map, e.inv_hom_id, pre_id]
   inv_hom_id := by rw [← pre_map, e.hom_inv_id, pre_id]
 
 /-- The forward map of `preIso e` is precomposition with `e.hom`. -/
-@[simp] lemma preIso_hom {A B : D} (e : A ≅ B) : (preIso e).hom = pre e.hom := rfl
+@[simp] lemma _root_.Stacks.CategoryTheory.MonoidalClosed.preIso_hom {A B : D} (e : A ≅ B) : (Stacks.CategoryTheory.MonoidalClosed.preIso e).hom = pre e.hom := rfl
 
 variable [BraidedCategory D]
 
 /-- **The internal currying isomorphism**
 `Hom(X, Hom(Y, Z)) ≅ Hom(X ⊗ Y, Z)`. -/
-def ihomTensorIso (X Y Z : D) : (ihom X).obj ((ihom Y).obj Z) ≅ (ihom (X ⊗ Y)).obj Z :=
-  (ihomCurryIso Y X Z).symm ≪≫ (preIso (β_ X Y)).app Z
+def _root_.Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso (X Y Z : D) : (ihom X).obj ((ihom Y).obj Z) ≅ (ihom (X ⊗ Y)).obj Z :=
+  (ihomCurryIso Y X Z).symm ≪≫ (Stacks.CategoryTheory.MonoidalClosed.preIso (β_ X Y)).app Z
 
 /-- The currying isomorphism is internal uncurrying followed by the braiding. -/
-lemma ihomTensorIso_hom (X Y Z : D) :
-    (ihomTensorIso X Y Z).hom =
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_hom (X Y Z : D) :
+    (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z).hom =
       ihomUncurry Y X Z ≫ (pre (β_ X Y).hom).app Z := rfl
 
 /-- **The currying isomorphism, uncurried**: braid, reassociate and evaluate twice.  This pins
 the isomorphism down, and every naturality statement below is proved from it. -/
-lemma uncurry_ihomTensorIso_hom (X Y Z : D) :
-    uncurry (ihomTensorIso X Y Z).hom =
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.uncurry_ihomTensorIso_hom (X Y Z : D) :
+    uncurry (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z).hom =
       (β_ X Y).hom ▷ ((ihom X).obj ((ihom Y).obj Z)) ≫ (α_ Y X _).hom ≫
         Y ◁ (ihom.ev X).app ((ihom Y).obj Z) ≫ (ihom.ev Y).app Z := by
-  rw [ihomTensorIso_hom, uncurry_pre_app, uncurry_ihomUncurry]
+  rw [Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_hom, uncurry_pre_app, uncurry_ihomUncurry]
 
 /-- Uncurrying `a ≫ (ihomTensorIso X Y Z).hom`: braid, reassociate and evaluate twice on `a`. -/
-private lemma uncurry_comp_ihomTensorIso_hom {X Y Z A : D} (a : A ⟶ (ihom X).obj ((ihom Y).obj Z)) :
-    uncurry (a ≫ (ihomTensorIso X Y Z).hom) =
+private lemma _root_.Stacks.CategoryTheory.MonoidalClosed.uncurry_comp_ihomTensorIso_hom {X Y Z A : D} (a : A ⟶ (ihom X).obj ((ihom Y).obj Z)) :
+    uncurry (a ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z).hom) =
       (β_ X Y).hom ▷ A ≫ (α_ Y X A).hom ≫ Y ◁ (X ◁ a ≫ (ihom.ev X).app _) ≫ (ihom.ev Y).app Z := by
-  rw [uncurry_natural_left, uncurry_ihomTensorIso_hom, whisker_exchange_assoc,
+  rw [uncurry_natural_left, Stacks.CategoryTheory.MonoidalClosed.uncurry_ihomTensorIso_hom, whisker_exchange_assoc,
     associator_naturality_right_assoc, MonoidalCategory.whiskerLeft_comp_assoc]
 
 /-- Naturality of the currying isomorphism in the covariant variable. -/
-lemma ihomTensorIso_naturality_right (X Y : D) {Z Z' : D} (m : Z ⟶ Z') :
-    (ihom X).map ((ihom Y).map m) ≫ (ihomTensorIso X Y Z').hom =
-      (ihomTensorIso X Y Z).hom ≫ (ihom (X ⊗ Y)).map m := by
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_naturality_right (X Y : D) {Z Z' : D} (m : Z ⟶ Z') :
+    (ihom X).map ((ihom Y).map m) ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z').hom =
+      (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z).hom ≫ (ihom (X ⊗ Y)).map m := by
   apply uncurry_injective
-  rw [uncurry_comp_ihomTensorIso_hom, uncurry_natural_right, uncurry_ihomTensorIso_hom,
+  rw [Stacks.CategoryTheory.MonoidalClosed.uncurry_comp_ihomTensorIso_hom, uncurry_natural_right, Stacks.CategoryTheory.MonoidalClosed.uncurry_ihomTensorIso_hom,
     ihom.ev_naturality, MonoidalCategory.whiskerLeft_comp_assoc, ihom.ev_naturality]
   simp
 
 /-- Naturality of the currying isomorphism in the second contravariant variable. -/
 @[reassoc]
-lemma ihomTensorIso_naturality_middle (X : D) {Y Y' : D} (l : Y' ⟶ Y) (Z : D) :
-    (ihom X).map ((pre l).app Z) ≫ (ihomTensorIso X Y' Z).hom =
-      (ihomTensorIso X Y Z).hom ≫ (pre (X ◁ l)).app Z := by
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_naturality_middle (X : D) {Y Y' : D} (l : Y' ⟶ Y) (Z : D) :
+    (ihom X).map ((pre l).app Z) ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y' Z).hom =
+      (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z).hom ≫ (pre (X ◁ l)).app Z := by
   apply uncurry_injective
-  rw [uncurry_comp_ihomTensorIso_hom, uncurry_pre_app, uncurry_ihomTensorIso_hom,
+  rw [Stacks.CategoryTheory.MonoidalClosed.uncurry_comp_ihomTensorIso_hom, uncurry_pre_app, Stacks.CategoryTheory.MonoidalClosed.uncurry_ihomTensorIso_hom,
     ihom.ev_naturality, MonoidalCategory.whiskerLeft_comp_assoc, id_tensor_pre_app_comp_ev,
     ← comp_whiskerRight_assoc, BraidedCategory.braiding_naturality_right,
     comp_whiskerRight_assoc, associator_naturality_left_assoc]
@@ -166,34 +166,34 @@ lemma ihomTensorIso_naturality_middle (X : D) {Y Y' : D} (l : Y' ⟶ Y) (Z : D) 
 
 /-- Naturality of the currying isomorphism in the first contravariant variable. -/
 @[reassoc]
-lemma ihomTensorIso_naturality_left {X X' : D} (k : X' ⟶ X) (Y Z : D) :
-    (pre k).app ((ihom Y).obj Z) ≫ (ihomTensorIso X' Y Z).hom =
-      (ihomTensorIso X Y Z).hom ≫ (pre (k ▷ Y)).app Z := by
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_naturality_left {X X' : D} (k : X' ⟶ X) (Y Z : D) :
+    (pre k).app ((ihom Y).obj Z) ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X' Y Z).hom =
+      (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z).hom ≫ (pre (k ▷ Y)).app Z := by
   apply uncurry_injective
-  rw [uncurry_comp_ihomTensorIso_hom, uncurry_pre_app, uncurry_ihomTensorIso_hom,
+  rw [Stacks.CategoryTheory.MonoidalClosed.uncurry_comp_ihomTensorIso_hom, uncurry_pre_app, Stacks.CategoryTheory.MonoidalClosed.uncurry_ihomTensorIso_hom,
     id_tensor_pre_app_comp_ev, MonoidalCategory.whiskerLeft_comp_assoc,
     ← comp_whiskerRight_assoc, BraidedCategory.braiding_naturality_left,
     comp_whiskerRight_assoc, associator_naturality_middle_assoc]
 
 /-- The map of internal Homs induced by a morphism `g` in the contravariant variable and a
 morphism `f` in the covariant variable. -/
-def ihomMap {X X' Z Z' : D} (g : X' ⟶ X) (f : Z ⟶ Z') :
+def _root_.Stacks.CategoryTheory.MonoidalClosed.ihomMap {X X' Z Z' : D} (g : X' ⟶ X) (f : Z ⟶ Z') :
     (ihom X).obj Z ⟶ (ihom X').obj Z' :=
   (pre g).app Z ≫ (ihom X').map f
 
 /-- **The currying isomorphism is natural simultaneously in all three variables.** -/
-lemma ihomTensorIso_naturality {X X' Y Y' Z Z' : D} (k : X' ⟶ X) (l : Y' ⟶ Y) (m : Z ⟶ Z') :
-    ihomMap k (ihomMap l m) ≫ (ihomTensorIso X' Y' Z').hom =
-      (ihomTensorIso X Y Z).hom ≫ ihomMap (k ▷ Y' ≫ X ◁ l) m := by
-  simp only [ihomMap, Functor.map_comp, Category.assoc]
-  rw [ihomTensorIso_naturality_right, ihomTensorIso_naturality_middle_assoc,
-    ihomTensorIso_naturality_left_assoc, pre_app_comp_assoc, whisker_exchange]
+lemma _root_.Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_naturality {X X' Y Y' Z Z' : D} (k : X' ⟶ X) (l : Y' ⟶ Y) (m : Z ⟶ Z') :
+    Stacks.CategoryTheory.MonoidalClosed.ihomMap k (Stacks.CategoryTheory.MonoidalClosed.ihomMap l m) ≫ (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X' Y' Z').hom =
+      (Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso X Y Z).hom ≫ Stacks.CategoryTheory.MonoidalClosed.ihomMap (k ▷ Y' ≫ X ◁ l) m := by
+  simp only [Stacks.CategoryTheory.MonoidalClosed.ihomMap, Functor.map_comp, Category.assoc]
+  rw [Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_naturality_right, Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_naturality_middle_assoc,
+    Stacks.CategoryTheory.MonoidalClosed.ihomTensorIso_naturality_left_assoc, Stacks.CategoryTheory.MonoidalClosed.pre_app_comp_assoc, whisker_exchange]
 
 end CategoryTheory.MonoidalClosed
 
 namespace Stacks.Cohomology.SheafHomComplexCurrying
 
-open CategoryTheory.MonoidalClosed
+open _root_.CategoryTheory.MonoidalClosed
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{max u v})
@@ -277,14 +277,14 @@ lemma tensorComplex_eq (K L : Complexes R) : tensorComplex R K L = K ⊗ L := rf
 /-- The map `SheafHom•(K, L) ⟶ SheafHom•(K', L')` induced by `g : K' ⟶ K` and `f : L ⟶ L'`. -/
 def sheafHomComplexMap {K K' L L' : Complexes R} (g : K' ⟶ K) (f : L ⟶ L') :
     sheafHomComplex R K L ⟶ sheafHomComplex R K' L' :=
-  ihomMap g f
+  CategoryTheory.MonoidalClosed.ihomMap g f
 
 /-- **Stacks 0A8M.** The canonical isomorphism
 `SheafHom•(K, SheafHom•(L, M)) ≅ SheafHom•(Tot(K ⊗ L), M)`. -/
 def sheafHomTensorIso (K L M : Complexes R) :
     sheafHomComplex R K (sheafHomComplex R L M) ≅
       sheafHomComplex R (tensorComplex R K L) M :=
-  ihomTensorIso K L M
+  CategoryTheory.MonoidalClosed.ihomTensorIso K L M
 
 /-- **Stacks 0A8M, functoriality.**  The isomorphism is natural simultaneously in all three
 complexes. -/
@@ -299,7 +299,7 @@ theorem sheafHomTensorIso_natural {K K' L L' M M' : Complexes R}
             ((Stacks.SheafOfModules.Tensor.tensorComplex.{u, v, max u v} R).obj K).map l) m := by
   let := Stacks.SheafOfModules.Tensor.sheafTensor_obj_additive.{u, v, max u v, max u v, max u v}
     (C := C) (J := J) R
-  exact ihomTensorIso_naturality k l m
+  exact CategoryTheory.MonoidalClosed.ihomTensorIso_naturality k l m
 
 section RingedSpace
 

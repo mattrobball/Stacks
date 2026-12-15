@@ -31,15 +31,17 @@ condition.
 * [Stacks Project, Tag 0GE6](https://stacks.math.columbia.edu/tag/0GE6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure functor of the locally Noetherian site of `S` to schemes over `S`. -/
 abbrev toOver : LocallyNoetherianOver B S hS ⥤ Over S :=
@@ -61,9 +63,9 @@ canonical vector-space structure of Stacks 06IH. -/
 def HasFiniteDimensionalTangentSpaces
     (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type w) : Prop :=
   ∀ (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (_ : IsOpenImmersion iΛ) (x₀ : F.Elementsᵒᵖ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (_ : AlgebraicGeometry.IsOpenImmersion iΛ) (x₀ : F.Elementsᵒᵖ)
     (hx₀ : (elementsToOver B S hS F).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)),
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)),
     let D := Deformation.Artin.predeformationCategory iΛ (elementsToOver B S hS F) x₀ hx₀
     letI : Category D.carrier := D.category
     ∀ (h : Deformation.IsPredeformationCategory (BasedCategory.ofFunctor D.projection).p)
@@ -80,3 +82,4 @@ def HasFiniteDimensionalTangentSpaces
 end AlgebraicGeometry.LocallyNoetherianOver
 
 end
+end Stacks

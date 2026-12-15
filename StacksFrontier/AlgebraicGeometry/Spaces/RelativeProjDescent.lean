@@ -45,7 +45,8 @@ relative Projs over `U` and `R`, which is where the names come from. The relativ
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -256,3 +257,4 @@ end Quotient
 end ProjDescentData
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -146,7 +146,7 @@ theorem etaleModuleInverseImageTensorIso_square (M N : EtaleModules.{u, r} Λ Y)
       (etaleModuleInverseImageCompIso'.{u, r} Λ g' f P hP₁).symm.symm).hom := by
     rw [Iso.symm_symm_eq, Iso.trans_hom, Iso.symm_hom]
     infer_instance
-  have h := NatTrans.IsMonoidal.app_tensor_comp_δ
+  have h := CategoryTheory.NatTrans.IsMonoidal.app_tensor_comp_δ
     ((etaleModuleInverseImageCompIso'.{u, r} Λ f' g P hP₂).symm ≪≫
       (etaleModuleInverseImageCompIso'.{u, r} Λ g' f P hP₁).symm.symm).hom M N
   simp only [Functor.OplaxMonoidal.comp_δ, Category.assoc] at h
@@ -166,9 +166,9 @@ noncomputable abbrev etaleModuleDerivedBaseChangeMate
         ((etaleModuleInverseImage.{u, r} Λ g').mapDerivedCategory.obj M) :=
   Stacks.CategoryTheory.BaseChange.map (etaleModuleDerivedAdjunction.{u, r} Λ f)
     (etaleModuleDerivedAdjunction.{u, r} Λ f')
-    (Functor.mapDerivedCategoryCompIsoOfIso
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
       (etaleModuleInverseImageCompIso'.{u, r} Λ f' g P hP₂).symm).symm
-    (Functor.mapDerivedCategoryCompIsoOfIso
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
       (etaleModuleInverseImageCompIso'.{u, r} Λ g' f P hP₁).symm).symm M
 
 /-- **The four comparisons of inverse images with the derived tensor product over `Λ` around a
@@ -261,9 +261,9 @@ theorem etaleModuleProjectionFormulaMap_baseChange
     (K : DerivedCategory (EtaleModules.{u, r} Λ Y)) :
     type_of% (Stacks.AffineProjectionFormula.adjunctionTensorMap_baseChange_square
       (etaleModuleDerivedAdjunction.{u, r} Λ f) (etaleModuleDerivedAdjunction.{u, r} Λ f')
-      (Functor.mapDerivedCategoryCompIsoOfIso
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
         (etaleModuleInverseImageCompIso'.{u, r} Λ f' g P hP₂).symm).symm
-      (Functor.mapDerivedCategoryCompIsoOfIso
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
         (etaleModuleInverseImageCompIso'.{u, r} Λ g' f P hP₁).symm).symm
       (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor
         (etaleModuleTensor.{u, r} Λ Y)))
@@ -305,9 +305,9 @@ theorem etaleModuleProjectionFormulaMap_baseChange
         Λ f g g' f' P hP₁ hP₂ _ K)) :=
   Stacks.AffineProjectionFormula.adjunctionTensorMap_baseChange_square
       (etaleModuleDerivedAdjunction.{u, r} Λ f) (etaleModuleDerivedAdjunction.{u, r} Λ f')
-      (Functor.mapDerivedCategoryCompIsoOfIso
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
         (etaleModuleInverseImageCompIso'.{u, r} Λ f' g P hP₂).symm).symm
-      (Functor.mapDerivedCategoryCompIsoOfIso
+      (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
         (etaleModuleInverseImageCompIso'.{u, r} Λ g' f P hP₁).symm).symm
       (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor
         (etaleModuleTensor.{u, r} Λ Y)))
@@ -354,7 +354,7 @@ theorem isIso_adjunctionTensorMap_of_isIso_etaleModuleProjectionFormulaMap
     (A : DerivedCategory (EtaleModules.{u, r} Λ X'))
     (B : DerivedCategory (EtaleModules.{u, r} Λ Y'))
     (h : IsIso (etaleModuleProjectionFormulaMap.{u, r} Λ f' A B)) :
-    IsIso (adjunctionTensorMap (etaleModuleDerivedAdjunction.{u, r} Λ f')
+    IsIso (CategoryTheory.adjunctionTensorMap (etaleModuleDerivedAdjunction.{u, r} Λ f')
       (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor
         (etaleModuleTensor.{u, r} Λ Y')))
       (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor
@@ -373,7 +373,7 @@ transport, as the hexagon `etaleModuleProjectionFormulaMap_baseChange` writes it
 theorem isIso_map_etaleModuleProjectionFormulaMap_of_isIso_map_adjunctionTensorMap
     (E : DerivedCategory (EtaleModules.{u, r} Λ X)) (K : DerivedCategory (EtaleModules.{u, r} Λ Y))
     (h : IsIso ((etaleModuleInverseImage.{u, r} Λ g).mapDerivedCategory.map
-      (adjunctionTensorMap (etaleModuleDerivedAdjunction.{u, r} Λ f)
+      (CategoryTheory.adjunctionTensorMap (etaleModuleDerivedAdjunction.{u, r} Λ f)
       (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor
         (etaleModuleTensor.{u, r} Λ Y)))
       (Functor.uncurry.obj (CochainComplex.KFlatBifunctor.derivedBifunctor
@@ -426,9 +426,9 @@ theorem isIso_map_etaleModuleProjectionFormulaMap_of_isIso
     (isIso_prod_iff _ _).2 ⟨h₁, inferInstance⟩
   have : IsIso (𝟙 ((etaleModuleInverseImage.{u, r} Λ g').mapDerivedCategory.obj E) ×ₘ
       (Stacks.AffineProjectionFormula.squareCompositeIso
-        (Functor.mapDerivedCategoryCompIsoOfIso
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
           (etaleModuleInverseImageCompIso'.{u, r} Λ f' g P hP₂).symm).symm
-        (Functor.mapDerivedCategoryCompIsoOfIso
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfIso
           (etaleModuleInverseImageCompIso'.{u, r} Λ g' f P hP₁).symm).symm).inv.app K) :=
     (isIso_prod_iff _ _).2 ⟨inferInstance, inferInstance⟩
   exact key _ _ _ _ _ _

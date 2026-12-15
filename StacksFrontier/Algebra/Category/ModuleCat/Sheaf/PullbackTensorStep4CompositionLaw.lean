@@ -92,7 +92,7 @@ the transported ring structures differ.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace Stacks.SheafOfModules
@@ -101,8 +101,8 @@ universe w w' w'' v u v' u' v'' u''
 
 section Step4
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-  {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+  {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -180,9 +180,9 @@ It is `Stacks.SheafOfModules.bilinearEquivTensorSheafHom_restrictScalars` read a
 comparison. -/
 theorem pullbackTensorStep4_comp
     (F G : SheafOfModules.{w''} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O))
-    (q : { q : Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ F) ⨯
-            Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ G) ⟶
-          Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step3CompValues φ ψ N) //
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ F) ⨯
+            CategoryTheory.Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step4CompSource φ ψ G) ⟶
+          CategoryTheory.Sheaf.moduleSheaf (step4CompRingSheaf φ ψ) (step3CompValues φ ψ N) //
         IsBilinearPairing (step4CompRingSheaf φ ψ) q }) :
     tensorSheafRestrictScalarsHom (step4CompRingHom φ ψ) (step4CompSource φ ψ F)
           (step4CompSource φ ψ G) ≫

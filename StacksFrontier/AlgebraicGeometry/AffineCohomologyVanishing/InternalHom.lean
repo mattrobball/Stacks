@@ -70,8 +70,8 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- Being locally projective is invariant under isomorphism of sheaves of modules: an
 isomorphism is a bijection on the sections over every open, linearly over the functions on
 that open. -/
-theorem isLocallyProjective_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
-    (hM : IsLocallyProjective M) : IsLocallyProjective N := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isLocallyProjective_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+    (hM : Stacks.AlgebraicGeometry.Scheme.Modules.IsLocallyProjective M) : Stacks.AlgebraicGeometry.Scheme.Modules.IsLocallyProjective N := by
   intro U hU
   let : Module Γ(X, U) Γ(N, U) := (N.val.obj (.op U)).isModule
   let φ : Γ(M, U) →ₗ[Γ(X, U)] Γ(N, U) :=
@@ -85,7 +85,7 @@ theorem isLocallyProjective_of_iso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅
 /-- The sheaf associated to a projective module is a retract of a free sheaf of modules: a
 projective module is a retract of a free module, and the construction `M ↦ M~` carries that
 retract over, taking a free module to a free sheaf. -/
-private theorem exists_retract_free_tilde (R : CommRingCat.{u}) (M : ModuleCat.{u} R)
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_retract_free_tilde (R : CommRingCat.{u}) (M : ModuleCat.{u} R)
     [Module.Projective R M] :
     ∃ I : Type u, Nonempty (Retract (tilde M) (SheafOfModules.free I)) := by
   classical
@@ -109,26 +109,26 @@ private theorem exists_retract_free_tilde (R : CommRingCat.{u}) (M : ModuleCat.{
 /-- A locally projective quasi-coherent module on `Spec R` is a retract of a free module: it is
 the sheaf associated to its module of global sections, that module is projective, and the sheaf
 associated to a projective module is a retract of a free sheaf. -/
-private theorem exists_retract_free_spec (R : CommRingCat.{u}) (F : (Spec R).Modules)
-    [F.IsQuasicoherent] (hF : IsLocallyProjective F) :
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_retract_free_spec (R : CommRingCat.{u}) (F : (Spec R).Modules)
+    [F.IsQuasicoherent] (hF : Stacks.AlgebraicGeometry.Scheme.Modules.IsLocallyProjective F) :
     ∃ I : Type u, Nonempty (Retract F (SheafOfModules.free I)) := by
   let e : F ≅ tilde (moduleSpecΓFunctor.obj F) := (asIso F.fromTildeΓ).symm
   have : Module.Projective R (moduleSpecΓFunctor.obj F) :=
-    (isLocallyProjective_tilde_iff_projective R (moduleSpecΓFunctor.obj F)).mp
-      (isLocallyProjective_of_iso e hF)
-  obtain ⟨I, ⟨r⟩⟩ := exists_retract_free_tilde R (moduleSpecΓFunctor.obj F)
+    (Stacks.AlgebraicGeometry.isLocallyProjective_tilde_iff_projective R (moduleSpecΓFunctor.obj F)).mp
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isLocallyProjective_of_iso e hF)
+  obtain ⟨I, ⟨r⟩⟩ := Stacks.AlgebraicGeometry.Scheme.Modules.exists_retract_free_tilde R (moduleSpecΓFunctor.obj F)
   exact ⟨I, ⟨(Retract.ofIso e).trans r⟩⟩
 
 /-- **A locally projective quasi-coherent module on an affine scheme is a retract of a free
 sheaf of modules.** -/
-theorem exists_retract_free_of_isLocallyProjective (T : Scheme.{u}) [IsAffine T] (F : T.Modules)
-    [F.IsQuasicoherent] (hF : IsLocallyProjective F) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_retract_free_of_isLocallyProjective (T : Scheme.{u}) [IsAffine T] (F : T.Modules)
+    [F.IsQuasicoherent] (hF : Stacks.AlgebraicGeometry.Scheme.Modules.IsLocallyProjective F) :
     ∃ I : Type u, Nonempty (Retract F (SheafOfModules.free I)) := by
   let e := T.isoSpec
   let N := F.restrict e.inv
-  obtain ⟨I, ⟨rN⟩⟩ := exists_retract_free_spec Γ(T, ⊤) N
-    (isLocallyProjective_of_iso ((Scheme.Modules.restrictFunctorIsoPullback e.inv).app F).symm
-      (pullback_isLocallyProjective e.inv F hF))
+  obtain ⟨I, ⟨rN⟩⟩ := Stacks.AlgebraicGeometry.Scheme.Modules.exists_retract_free_spec Γ(T, ⊤) N
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isLocallyProjective_of_iso ((Scheme.Modules.restrictFunctorIsoPullback e.inv).app F).symm
+      (Stacks.AlgebraicGeometry.pullback_isLocallyProjective e.inv F hF))
   let Q := Scheme.Modules.restrictFunctor e.hom
   let eFree : Q.obj (SheafOfModules.free I) ≅ SheafOfModules.free I :=
     (@SheafOfModules.mapFreeIso _ _ _ _ _ _ _ _ _ _ _ _ Q I
@@ -167,9 +167,9 @@ an affine scheme does. -/
 @[stacks 0D0E]
 theorem isZero_firstCohomology_sheafHom_of_isLocallyProjective (T : Scheme.{u}) [IsAffine T]
     (F G : T.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] (H : SheafHom T.sheaf F G)
-    (hF : Scheme.Modules.IsLocallyProjective F) :
+    (hF : AlgebraicGeometry.Scheme.Modules.IsLocallyProjective F) :
     IsZero (Hgroup T.ringCatSheaf ⊤ 1 H.obj) := by
-  obtain ⟨I, ⟨r⟩⟩ := Scheme.Modules.exists_retract_free_of_isLocallyProjective T F hF
+  obtain ⟨I, ⟨r⟩⟩ := AlgebraicGeometry.Scheme.Modules.exists_retract_free_of_isLocallyProjective T F hF
   let Hfree := Stacks.SheafOfModules.sheafHomFree T.sheaf G I
   have hfree : IsZero (Hgroup T.ringCatSheaf ⊤ 1 Hfree.obj) :=
     Stacks.Cohomology.ModuleComparison.isZero_hgroup_pi_one T.ringCatSheaf ⊤

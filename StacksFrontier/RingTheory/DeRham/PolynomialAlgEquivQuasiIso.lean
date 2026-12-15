@@ -31,13 +31,15 @@ trivialized line bundle over an affine open arise.
 * [Stacks Project, Tag 0FUI](https://stacks.math.columbia.edu/tag/0FUI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open _root_.CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 section Functoriality
 
@@ -45,8 +47,8 @@ variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 
 /-- The identity of `A` induces the identity on `p`-forms. -/
 theorem mapExteriorPower_self (p : ℕ) : mapExteriorPower R A A p = LinearMap.id := by
-  have hmap : (map R R A A).restrictScalars A = LinearMap.id :=
-    LinearMap.ext_on (span_range_derivation R A) (by rintro _ ⟨a, rfl⟩; simp)
+  have hmap : (KaehlerDifferential.map R R A A).restrictScalars A = LinearMap.id :=
+    LinearMap.ext_on (KaehlerDifferential.span_range_derivation R A) (by rintro _ ⟨a, rfl⟩; simp)
   refine LinearMap.ext_on (exteriorPower.ιMulti_span A p (Ω[A⁄R])) ?_
   rintro _ ⟨v, rfl⟩
   rw [mapExteriorPower_ιMulti, LinearMap.id_apply]
@@ -73,11 +75,11 @@ theorem deRhamComplexMap_comp :
 to `a₀ · (d a₁ ∧ ⋯ ∧ d a_n)` with every `aᵢ` read in `B`. -/
 theorem mapExteriorPower_smul_ιMulti_D (B : Type u) [CommRing B] [Algebra R B] [Algebra A B]
     [IsScalarTower R A B] (n : ℕ) (b : Fin (n + 1) → A) :
-    mapExteriorPower R A B n (b 0 • exteriorPower.ιMulti A n fun i ↦ D R A (b i.succ)) =
+    mapExteriorPower R A B n (b 0 • exteriorPower.ιMulti A n fun i ↦ KaehlerDifferential.D R A (b i.succ)) =
       algebraMap A B (b 0) •
-        exteriorPower.ιMulti B n fun i ↦ D R B (algebraMap A B (b i.succ)) := by
+        exteriorPower.ιMulti B n fun i ↦ KaehlerDifferential.D R B (algebraMap A B (b i.succ)) := by
   rw [LinearMap.map_smul, mapExteriorPower_ιMulti, algebraMap_smul]
-  simp only [map_D]
+  simp only [KaehlerDifferential.map_D]
 
 end Functoriality
 
@@ -105,7 +107,7 @@ end KaehlerDifferential
 
 namespace PolynomialDeRham
 
-open KaehlerDifferential
+open KaehlerDifferential _root_.KaehlerDifferential
 
 variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
   [Algebra A B] [IsScalarTower R A B] [Algebra ℚ A]
@@ -130,3 +132,4 @@ theorem quasiIso_deRhamComplexMap_of_algEquiv (e : A[X] ≃ₐ[A] B) :
 end PolynomialDeRham
 
 end
+end Stacks

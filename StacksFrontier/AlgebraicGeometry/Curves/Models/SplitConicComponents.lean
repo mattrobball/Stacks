@@ -170,7 +170,7 @@ private theorem awayι_comp_conicToSpec (i : Fin 3) :
 
 /-- A point of `X` over the closed point of `Spec R` has `π` in its homogeneous prime. -/
 theorem conicConst_mem_of_mem_specialFibre (x : conicScheme π)
-    (hx : x ∈ Set.range (pullback.fst (conicToSpec π) (residueSpecMap R))) :
+    (hx : x ∈ Set.range (pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R))) :
     conicConst π ∈ x.asHomogeneousIdeal := by
   rw [Scheme.Pullback.range_fst] at hx
   obtain ⟨q, hq⟩ := hx
@@ -195,7 +195,7 @@ theorem conicConst_mem_of_mem_specialFibre (x : conicScheme π)
     at hp
   -- the image of `p` in `Spec R` is the closed point
   rw [← Scheme.Hom.comp_apply, awayι_comp_conicToSpec] at hq
-  have hmem : π ∈ (residueSpecMap R q).asIdeal := by
+  have hmem : π ∈ (AlgebraicGeometry.residueSpecMap R q).asIdeal := by
     change π ∈ Ideal.comap (algebraMap R (IsLocalRing.ResidueField R)) q.asIdeal
     rw [@Ideal.eq_bot_of_prime _ _ _ q.isPrime, Ideal.mem_comap]
     exact (IsLocalRing.residue_eq_zero_iff π).2 (mem_maximalIdeal_of_irreducible hπ)
@@ -214,7 +214,7 @@ theorem conicConst_mem_of_mem_specialFibre (x : conicScheme π)
 /-- **The special fibre of `X` is covered by the two lines**: a point of `X` over the closed
 point of `Spec R` lies on `C₁ = V(π, T₁)` or on `C₂ = V(π, T₂)`. -/
 theorem mem_range_lines_of_mem_specialFibre (x : conicScheme π)
-    (hx : x ∈ Set.range (pullback.fst (conicToSpec π) (residueSpecMap R))) :
+    (hx : x ∈ Set.range (pullback.fst (conicToSpec π) (AlgebraicGeometry.residueSpecMap R))) :
     x ∈ Set.range (firstLine (mem_maximalIdeal_of_irreducible hπ)) ∪
       Set.range (secondLine (mem_maximalIdeal_of_irreducible hπ)) := by
   have hc := conicConst_mem_of_mem_specialFibre hπ x hx

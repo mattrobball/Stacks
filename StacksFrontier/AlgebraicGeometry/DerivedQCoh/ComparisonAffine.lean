@@ -93,9 +93,9 @@ additive or abelian structure involved.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -138,12 +138,12 @@ private def restrictSheaves {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
 /-- Restriction of modules along an open immersion is additive, being computed on sections. -/
 private instance additive_restrictSheaves {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] :
     (restrictSheaves f).Additive :=
-  Scheme.Modules.additive_restrictFunctor f
+  AlgebraicGeometry.Scheme.Modules.additive_restrictFunctor f
 
 /-- Restriction of modules along an open immersion is left exact. -/
 private instance preservesFiniteLimits_restrictSheaves {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] : PreservesFiniteLimits (restrictSheaves f) :=
-  Scheme.Modules.restrictFunctor_preservesFiniteLimits f
+  AlgebraicGeometry.Scheme.Modules.restrictFunctor_preservesFiniteLimits f
 
 /-- Restriction of modules along an open immersion is right exact, being a left adjoint. -/
 private instance preservesFiniteColimits_restrictSheaves {X Y : Scheme.{u}} (f : X ⟶ Y)
@@ -198,7 +198,7 @@ private theorem derivedCategoryB_mapDerivedCategory {A : Type u₁} [Category.{v
     [Q.IsClosedUnderIsomorphisms] (hF : ∀ M, P M → Q (F.obj M)) (K : DerivedCategory A)
     (hK : DerivedCategoryB.derivedCategoryB P K) :
     DerivedCategoryB.derivedCategoryB Q (F.mapDerivedCategory.obj K) := fun n =>
-  Q.prop_of_iso ((F.mapDerivedCategoryHomologyIso n).app K).symm (hF _ (hK n))
+  Q.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app K).symm (hF _ (hK n))
 
 /-- **The comparison functor of [Stacks, Tag 06VT] is an equivalence for `X` as soon as it is one
 for an isomorphic scheme `Y`.** The two sides are read at independently chosen derived categories:

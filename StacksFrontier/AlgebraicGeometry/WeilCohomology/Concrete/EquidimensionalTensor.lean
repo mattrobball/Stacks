@@ -125,7 +125,7 @@ private theorem flatPullbackChow_chowPushforwardOfIso_general (C : ChowSituation
     (u₁ : A₁ ⟶ B₁) [IsIso u₁] (hu₁ : u₁ ≫ sB₁ = sA₁)
     (d : A₁ ⟶ A₀) [LocallyOfFiniteType d] [Flat d] (hd : d ≫ sA₀ = sA₁)
     (v : B₁ ⟶ B₀) [LocallyOfFiniteType v] [Flat v] (hv : v ≫ sB₀ = sB₁)
-    (hsq : d ≫ u₀ = u₁ ≫ v) {r : ℕ} (hdr : RelativeDimension d r) (hvr : RelativeDimension v r)
+    (hsq : d ≫ u₀ = u₁ ≫ v) {r : ℕ} (hdr : AlgebraicGeometry.RelativeDimension d r) (hvr : AlgebraicGeometry.RelativeDimension v r)
     (k : ℤ) (α : chowGroup C sA₀ k) :
     flatPullbackChow C sB₁ sB₀ v hv r hvr k
         (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _)
@@ -141,10 +141,10 @@ integral Chow groups: for isomorphisms `φA, φA', φB, φB'` of the four factor
 `(φA × φA' × φB × φB')_*(c ⊗ c') = (φA × φB)_* c ⊗ (φA' × φB')_* c'`, for an iso-invariant family
 of diagonal classes. -/
 theorem chowPushforwardOfIso_tensorInt (hΔ : Δ.IsoInvariant) {d d' e e' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d') (hB : RelativeDimension sB e)
-    (hB' : RelativeDimension sB' e') (hA₀ : RelativeDimension sA₀ d)
-    (hA₀' : RelativeDimension sA₀' d') (hB₀ : RelativeDimension sB₀ e)
-    (hB₀' : RelativeDimension sB₀' e') (r r' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d') (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hB' : AlgebraicGeometry.RelativeDimension sB' e') (hA₀ : AlgebraicGeometry.RelativeDimension sA₀ d)
+    (hA₀' : AlgebraicGeometry.RelativeDimension sA₀' d') (hB₀ : AlgebraicGeometry.RelativeDimension sB₀ e)
+    (hB₀' : AlgebraicGeometry.RelativeDimension sB₀' e') (r r' : ℤ)
     (c : chowGroup (fieldChowSituation k) (prodBase sA₀ sB₀) ((e : ℤ) - r))
     (c' : chowGroup (fieldChowSituation k) (prodBase sA₀' sB₀') ((e' : ℤ) - r')) :
     chowPushforwardOfIso _ (tensorBase sA₀ sA₀' sB₀ sB₀') (tensorBase sA sA' sB sB')
@@ -186,10 +186,10 @@ theorem chowPushforwardOfIso_tensorInt (hΔ : Δ.IsoInvariant) {d d' e e' : ℕ}
 for isomorphisms of the four factors over `k`, the transport of `c ⊗ c'` is the tensor product of
 the transports, for an iso-invariant family of diagonal classes. -/
 theorem correspondenceEquivOfIso_tensorBlock (hΔ : Δ.IsoInvariant) {d d' e e' : ℕ}
-    (hA : RelativeDimension sA d) (hA' : RelativeDimension sA' d') (hB : RelativeDimension sB e)
-    (hB' : RelativeDimension sB' e') (hA₀ : RelativeDimension sA₀ d)
-    (hA₀' : RelativeDimension sA₀' d') (hB₀ : RelativeDimension sB₀ e)
-    (hB₀' : RelativeDimension sB₀' e') (r r' : ℤ)
+    (hA : AlgebraicGeometry.RelativeDimension sA d) (hA' : AlgebraicGeometry.RelativeDimension sA' d') (hB : AlgebraicGeometry.RelativeDimension sB e)
+    (hB' : AlgebraicGeometry.RelativeDimension sB' e') (hA₀ : AlgebraicGeometry.RelativeDimension sA₀ d)
+    (hA₀' : AlgebraicGeometry.RelativeDimension sA₀' d') (hB₀ : AlgebraicGeometry.RelativeDimension sB₀ e)
+    (hB₀' : AlgebraicGeometry.RelativeDimension sB₀' e') (r r' : ℤ)
     (c : Correspondence (fieldChowSituation k) sA₀ sB₀ e r)
     (c' : Correspondence (fieldChowSituation k) sA₀' sB₀' e' r') :
     correspondenceEquivOfIso _ (prodBase sA sA') (prodBase sB sB') (prodBase sA₀ sA₀')
@@ -281,9 +281,9 @@ classes (for instance the canonical one, by
 `Corrʳ(X, Y) ≃ CH_{e-r}(X × Y) ⊗ ℚ` carry the tensor product of Section 0FFZ on the direct sums to
 the tensor product `pr₁₃^* c · pr₂₄^* c'` on the products themselves. -/
 theorem corrEquivCorrespondence_tensor (hΔ : Δ.IsoInvariant) {d d' e e' : ℕ}
-    (hX : RelativeDimension sX d) (hX' : RelativeDimension sX' d') (hY : RelativeDimension sY e)
-    (hY' : RelativeDimension sY' e') (hXX : RelativeDimension (prodBase sX sX') (d + d'))
-    (hYY : RelativeDimension (prodBase sY sY') (e + e')) (r r' : ℤ) (a : Corr k sX sY r)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hX' : AlgebraicGeometry.RelativeDimension sX' d') (hY : AlgebraicGeometry.RelativeDimension sY e)
+    (hY' : AlgebraicGeometry.RelativeDimension sY' e') (hXX : AlgebraicGeometry.RelativeDimension (prodBase sX sX') (d + d'))
+    (hYY : AlgebraicGeometry.RelativeDimension (prodBase sY sY') (e + e')) (r r' : ℤ) (a : Corr k sX sY r)
     (b : Corr k sX' sY' r') :
     corrEquivCorrespondence k (prodBase sX sX') (prodBase sY sY') hXX hYY (r + r')
         (tensor k sX sX' sY sY' Δ r r' a b) =
@@ -313,8 +313,8 @@ theorem corrEquivCorrespondence_comp_comp (hΔ : Δ.IsoInvariant) {X Y Z W : Sch
     (sZ : Z ⟶ (fieldChowSituation k).S) (sW : W ⟶ (fieldChowSituation k).S) [Smooth sX]
     [IsSeparated sX] [Smooth sY] [IsSeparated sY] [Smooth sZ] [IsSeparated sZ] [Smooth sW]
     [IsSeparated sW] [IsProper sY] [IsProper sZ] {dX dY dZ dW : ℕ}
-    (hX : RelativeDimension sX dX) (hY : RelativeDimension sY dY) (hZ : RelativeDimension sZ dZ)
-    (hW : RelativeDimension sW dW) (r s t : ℤ) (a : Corr k sX sY r) (b : Corr k sY sZ s)
+    (hX : AlgebraicGeometry.RelativeDimension sX dX) (hY : AlgebraicGeometry.RelativeDimension sY dY) (hZ : AlgebraicGeometry.RelativeDimension sZ dZ)
+    (hW : AlgebraicGeometry.RelativeDimension sW dW) (r s t : ℤ) (a : Corr k sX sY r) (b : Corr k sY sZ s)
     (c : Corr k sZ sW t) :
     corrEquivCorrespondence k sX sW hX hW (r + s + t)
         (comp k sX sZ sW Δ (r + s) t (comp k sX sY sZ Δ r s a b) c) =

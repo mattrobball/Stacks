@@ -66,12 +66,14 @@ taken from
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 open scoped ZeroObject
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 universe w r
@@ -211,7 +213,7 @@ constancy of finite type, which is a weak Serre condition by Tag 093U (3). Hence
 of `ℱ₂` to each stratum is locally constant of finite type, which is constructibility of `ℱ₂`. -/
 @[stacks 03RZ "constructible_modules_weak_serre", sga "4 IX 2.6"]
 public theorem SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf :
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (fun F : Sheaf (SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ) => IsConstructibleModuleSheaf B X Λ F) := by
   have hPIso : ∀ (T : B.Scheme) {F G : Sheaf (SmallEtale.topology B T.obj T.property)
@@ -220,7 +222,7 @@ public theorem SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf :
         isFiniteTypeLocallyConstantSmallEtaleSheaf.{max (u + 1) w, u, r} B Λ T G :=
     fun T _ _ e h => Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr
       (SmallEtale.topology B T.obj T.property) Λ e h
-  have hPImm : ∀ (T T' : B.Scheme) (g : T' ⟶ T), IsImmersion (B.inclusion.map g) →
+  have hPImm : ∀ (T T' : B.Scheme) (g : T' ⟶ T), AlgebraicGeometry.IsImmersion (B.inclusion.map g) →
       ∀ G : Sheaf (SmallEtale.topology B T.obj T.property) (ModuleCat.{max (u + 1) w} Λ),
         isFiniteTypeLocallyConstantSmallEtaleSheaf.{max (u + 1) w, u, r} B Λ T G →
         isFiniteTypeLocallyConstantSmallEtaleSheaf.{max (u + 1) w, u, r} B Λ T'
@@ -228,7 +230,7 @@ public theorem SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf :
             (SmallEtale.topology B T.obj T.property)
             (SmallEtale.topology B T'.obj T'.property)).obj G) :=
     fun _ _ g _ G h => isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ g G h
-  apply (ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
+  apply (CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
   refine ⟨⟨0, isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B X Λ _
     (Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_zero.{u, u + 1, max (u + 1) w, r}
       (SmallEtale.topology B X.obj X.property) Λ)⟩, ?_⟩
@@ -240,11 +242,11 @@ public theorem SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf :
     (F := ![S.obj' 0, S.obj' 1, S.obj' 3, S.obj' 4])
     (fun j => by fin_cases j <;> assumption) V
   refine ⟨s, fun k => ?_⟩
-  have : ObjectProperty.IsWeakSerreClass
+  have : CategoryTheory.ObjectProperty.IsWeakSerreClass
       (isFiniteTypeLocallyConstantSmallEtaleSheaf.{max (u + 1) w, u, r} B Λ (s.piece k)) :=
     Stacks.ConstantSheaf.isWeakSerreClass_isFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, w}
       (SmallEtale.topology B (s.piece k).obj (s.piece k).property) Λ
-  exact ObjectProperty.prop_obj₂_of_exact
+  exact CategoryTheory.ObjectProperty.prop_obj₂_of_exact
     (P := isFiniteTypeLocallyConstantSmallEtaleSheaf.{max (u + 1) w, u, r} B Λ (s.piece k))
     ((((smallEtaleBaseChange B (s.inclusion k)).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
       (SmallEtale.topology B X.obj X.property)
@@ -261,3 +263,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

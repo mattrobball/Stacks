@@ -132,16 +132,18 @@ once the two sheaves of ideals are identified — and that inclusion is a monomo
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The structure sheaf of rings of an algebraic space is the structure sheaf of a ringed site
 in the sense of `Stacks.SheafOfModules.TensorSheafification`**: both are the structure sheaf of
@@ -243,3 +245,4 @@ theorem epi_conormalAlgebraSquareMapOfPullbackHom_app_of_nonneg (i : Z ⟶ X) (i
 end AlgebraicGeometry.Space
 
 end
+end Stacks

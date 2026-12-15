@@ -118,10 +118,11 @@ reduction needs the open `p₀⁻¹V ⊓ p₁⁻¹V` of `T(1)` to be affine, whi
 * [Stacks Project, Tag 07HV](https://stacks.math.columbia.edu/tag/07HV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite PresheafOfModules
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -248,7 +249,7 @@ theorem firstOrderThickeningP₁Hom_appLE (V : B.obj.thickening.target.scheme.Op
 theorem sqZeroExtFst_smallSelfProductFirstOrderPullback (h : IsLimit (BinaryFan.mk pr₀ pr₁))
     (V : B.obj.thickening.target.scheme.Opens)
     (y : Γ(D.obj.thickening.target.scheme, smallSelfProductOpen pr₀ pr₁ V)) :
-    sqZeroExtFst (smallSelfProductFirstOrderPullback h V y) =
+    PresheafOfModules.sqZeroExtFst (smallSelfProductFirstOrderPullback h V y) =
       (smallSelfProductAmbientDiagonal h).hom.appLE (smallSelfProductOpen pr₀ pr₁ V) V
         (le_of_eq (diagonal_preimage_smallSelfProductOpen h V).symm) y := by
   have hc := Scheme.Hom.appLE_comp_appLE
@@ -272,7 +273,7 @@ theorem sqZeroExtFst_smallSelfProductFirstOrderPullback (h : IsLimit (BinaryFan.
     (firstOrderThickeningι B.obj.thickening.target S.S.scheme B.obj.toBase.hom).app
       (firstOrderThickeningOpen' B.obj.thickening.target S.S.scheme B.obj.toBase.hom V) :=
     (Scheme.Hom.app_eq_appLE _).symm
-  have hfst : sqZeroExtFst (smallSelfProductFirstOrderPullback h V y) =
+  have hfst : PresheafOfModules.sqZeroExtFst (smallSelfProductFirstOrderPullback h V y) =
       (firstOrderThickeningι B.obj.thickening.target S.S.scheme B.obj.toBase.hom).appLE
         (firstOrderThickeningOpen' B.obj.thickening.target S.S.scheme B.obj.toBase.hom V) V
         le_rfl (smallSelfProductFirstOrderPullback h V y) := by
@@ -334,7 +335,7 @@ theorem sqZeroExtFst_pullback_eq_zero (h : IsLimit (BinaryFan.mk pr₀ pr₁))
     (V : B.obj.thickening.target.scheme.Opens)
     {y : Γ(D.obj.thickening.target.scheme, smallSelfProductOpen pr₀ pr₁ V)}
     (hy : y ∈ smallSelfProductDiagonalIdeal h (smallSelfProductOpen pr₀ pr₁ V)) :
-    sqZeroExtFst (smallSelfProductFirstOrderPullback h V y) = 0 := by
+    PresheafOfModules.sqZeroExtFst (smallSelfProductFirstOrderPullback h V y) = 0 := by
   rw [sqZeroExtFst_smallSelfProductFirstOrderPullback]
   have h0 : ((smallSelfProductAmbientDiagonal h).hom.app
       (smallSelfProductOpen pr₀ pr₁ V)).hom y = 0 := RingHom.mem_ker.mp hy
@@ -346,8 +347,8 @@ theorem firstOrderThickening_eq_zero_of_coordinates
     (V : B.obj.thickening.target.scheme.Opens)
     {z : Γ(firstOrderThickeningScheme B.obj.thickening.target S.S.scheme B.obj.toBase.hom,
       firstOrderThickeningOpen' B.obj.thickening.target S.S.scheme B.obj.toBase.hom V)}
-    (h1 : sqZeroExtFst z = 0) (h2 : sqZeroExtSnd z = 0) : z = 0 :=
-  sqZeroExt_ext (h1.trans sqZeroExtFst_zero.symm) (h2.trans sqZeroExtSnd_zero.symm)
+    (h1 : PresheafOfModules.sqZeroExtFst z = 0) (h2 : PresheafOfModules.sqZeroExtSnd z = 0) : z = 0 :=
+  PresheafOfModules.sqZeroExt_ext (h1.trans PresheafOfModules.sqZeroExtFst_zero.symm) (h2.trans PresheafOfModules.sqZeroExtSnd_zero.symm)
 
 /-- **`q^♯` kills the divided square.**  The pullback of a section of `K` lies in the square-zero
 summand, so a product of two of them vanishes and so does a divided power of order at least two
@@ -362,9 +363,9 @@ theorem smallSelfProductDividedSquare_le_ker (h : IsLimit (BinaryFan.mk pr₀ pr
     refine Ideal.mul_le.mpr fun a ha b hb ↦ RingHom.mem_ker.mpr ?_
     rw [map_mul]
     refine firstOrderThickening_eq_zero_of_coordinates V ?_ ?_
-    · exact (sqZeroExtFst_mul _ _).trans (by
+    · exact (PresheafOfModules.sqZeroExtFst_mul _ _).trans (by
         rw [sqZeroExtFst_pullback_eq_zero h V ha, zero_mul])
-    · exact (sqZeroExtSnd_mul _ _).trans (by
+    · exact (PresheafOfModules.sqZeroExtSnd_mul _ _).trans (by
         rw [sqZeroExtFst_pullback_eq_zero h V ha, sqZeroExtFst_pullback_eq_zero h V hb,
           zero_smul, zero_smul, add_zero])
   · rintro y ⟨n, hn, x, hx, rfl⟩
@@ -380,17 +381,17 @@ theorem smallSelfProductDividedSquare_le_ker (h : IsLimit (BinaryFan.mk pr₀ pr
       (n := k + 1) hxJ).trans ?_
     have hfst0 := sqZeroExtFst_pullback_eq_zero h V hx
     refine firstOrderThickening_eq_zero_of_coordinates V ?_ ?_
-    · refine (congrArg sqZeroExtFst (firstOrderThickeningDividedPowers_dpow_succ
+    · refine (congrArg PresheafOfModules.sqZeroExtFst (firstOrderThickeningDividedPowers_dpow_succ
         B.obj.thickening.target S.S.scheme B.obj.toBase.hom (op V) k hmem)).trans ?_
-      refine (sqZeroExtFst_mk _ _).trans ?_
+      refine (PresheafOfModules.sqZeroExtFst_mk _ _).trans ?_
       exact (congrArg
         ((B.obj.thickening.target.dividedPowers.dividedPowers (op V)).dpow (k + 1))
         hfst0).trans (DividedPowers.dpow_eval_zero _ (by omega))
-    · refine (congrArg sqZeroExtSnd (firstOrderThickeningDividedPowers_dpow_succ
+    · refine (congrArg PresheafOfModules.sqZeroExtSnd (firstOrderThickeningDividedPowers_dpow_succ
         B.obj.thickening.target S.S.scheme B.obj.toBase.hom (op V) k hmem)).trans ?_
-      refine (sqZeroExtSnd_mk _ _).trans ?_
+      refine (PresheafOfModules.sqZeroExtSnd_mk _ _).trans ?_
       have hk0 : (B.obj.thickening.target.dividedPowers.dividedPowers (op V)).dpow k
-          (sqZeroExtFst (smallSelfProductFirstOrderPullback h V x)) = 0 :=
+          (PresheafOfModules.sqZeroExtFst (smallSelfProductFirstOrderPullback h V x)) = 0 :=
         (congrArg ((B.obj.thickening.target.dividedPowers.dividedPowers (op V)).dpow k)
           hfst0).trans (DividedPowers.dpow_eval_zero _ (by omega))
       rw [hk0, zero_smul]
@@ -425,26 +426,26 @@ def smallSelfProductConormalInverse (h : IsLimit (BinaryFan.mk pr₀ pr₁))
       ↥((dpDifferentialsModules B.obj.thickening.target S.S.scheme B.obj.toBase.hom).obj
         (op V)) := by
     refine
-      { toFun := fun k ↦ (sqZeroExtSnd (smallSelfProductFirstOrderPullback h V k.val) :
+      { toFun := fun k ↦ (PresheafOfModules.sqZeroExtSnd (smallSelfProductFirstOrderPullback h V k.val) :
           ↥((dpDifferentialsModules B.obj.thickening.target S.S.scheme B.obj.toBase.hom).obj
             (op V)))
         map_add' := ?_
         map_smul' := ?_ }
     · intro k l
-      exact (congrArg sqZeroExtSnd (map_add (smallSelfProductFirstOrderPullback h V).hom
-        k.val l.val)).trans (sqZeroExtSnd_add _ _)
+      exact (congrArg PresheafOfModules.sqZeroExtSnd (map_add (smallSelfProductFirstOrderPullback h V).hom
+        k.val l.val)).trans (PresheafOfModules.sqZeroExtSnd_add _ _)
     · intro r k
-      refine (congrArg sqZeroExtSnd (map_mul (smallSelfProductFirstOrderPullback h V).hom
+      refine (congrArg PresheafOfModules.sqZeroExtSnd (map_mul (smallSelfProductFirstOrderPullback h V).hom
         r k.val)).trans ?_
-      refine (sqZeroExtSnd_mul _ _).trans ?_
+      refine (PresheafOfModules.sqZeroExtSnd_mul _ _).trans ?_
       rw [sqZeroExtFst_pullback_eq_zero h V k.property, zero_smul, add_zero,
         sqZeroExtFst_smallSelfProductFirstOrderPullback]
       rfl
   let ψ := (smallSelfProductDiagonalRelations h V).liftQ φ (by
     intro x hx
-    change sqZeroExtSnd (smallSelfProductFirstOrderPullback h V x.val) = 0
-    exact (congrArg sqZeroExtSnd
-      (RingHom.mem_ker.mp (smallSelfProductDividedSquare_le_ker h V hx))).trans sqZeroExtSnd_zero)
+    change PresheafOfModules.sqZeroExtSnd (smallSelfProductFirstOrderPullback h V x.val) = 0
+    exact (congrArg PresheafOfModules.sqZeroExtSnd
+      (RingHom.mem_ker.mp (smallSelfProductDividedSquare_le_ker h V hx))).trans PresheafOfModules.sqZeroExtSnd_zero)
   let e : smallSelfProductConormal h V ≃ₗ[Γ(B.obj.thickening.target.scheme, V)]
       ↥(smallSelfProductDiagonalIdeal h (smallSelfProductOpen pr₀ pr₁ V)) ⧸
         smallSelfProductDiagonalRelations h V :=
@@ -458,7 +459,7 @@ theorem smallSelfProductConormalInverse_class (h : IsLimit (BinaryFan.mk pr₀ p
     (V : B.obj.thickening.target.scheme.Opens)
     (k : ↥(smallSelfProductDiagonalIdeal h (smallSelfProductOpen pr₀ pr₁ V))) :
     smallSelfProductConormalInverse h V (smallSelfProductClass h V k) =
-      sqZeroExtSnd (smallSelfProductFirstOrderPullback h V k.val) := rfl
+      PresheafOfModules.sqZeroExtSnd (smallSelfProductFirstOrderPullback h V k.val) := rfl
 
 /-- **The inverse comparison carries the difference of the two coprojections to the universal
 divided power differential.**  The pullback of `p₁^♯ f - p₀^♯ f` along `q` is the difference of
@@ -480,11 +481,11 @@ theorem smallSelfProductConormalInverse_difference (h : IsLimit (BinaryFan.mk pr
   simp only [CommRingCat.comp_apply] at h0 h1
   have hq : smallSelfProductFirstOrderPullback h V
       (smallSelfProductDifferenceHom h V f).val =
-      sqZeroExtMk 0 (sheafApp B.obj.thickening.target S.S.scheme B.obj.toBase.hom V f) := by
+      PresheafOfModules.sqZeroExtMk 0 (sheafApp B.obj.thickening.target S.S.scheme B.obj.toBase.hom V f) := by
     rw [smallSelfProductDifferenceHom_coe, map_sub, h0, h1]
     exact firstOrderThickeningP₁_sub_P₀ B.obj.thickening.target S.S.scheme B.obj.toBase.hom
       (op V) f
-  exact (congrArg sqZeroExtSnd hq).trans (sqZeroExtSnd_mk _ _)
+  exact (congrArg PresheafOfModules.sqZeroExtSnd hq).trans (PresheafOfModules.sqZeroExtSnd_mk _ _)
 
 /-- **The inverse comparison of the second assertion of [Stacks, Tag 07J1].**  The comparison map
 `(Ω_{X/S})_T(V) → K/K^{[2]}` followed by the map back out of the first-order thickening is the
@@ -557,3 +558,4 @@ theorem injective_restrictedCrysDifferentialsConormalComparison
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

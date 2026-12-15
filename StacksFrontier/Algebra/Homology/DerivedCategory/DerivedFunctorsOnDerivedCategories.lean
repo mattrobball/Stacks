@@ -82,6 +82,7 @@ covered by, a fibre product of the terms constructed so far with the next term o
 * [StacksProject 05T7](https://stacks.math.columbia.edu/tag/05T7)
 -/
 
+namespace Stacks
 universe v u
 
 open CategoryTheory Limits HomologicalComplex
@@ -89,6 +90,7 @@ open CategoryTheory Limits HomologicalComplex
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-! ### The inductive construction -/
 
@@ -212,13 +214,13 @@ private lemma mono_descOpcycles {M : CochainComplex A ℕ} {k : ℕ} {Z : A}
     (γ : M.X (k + 1) ⟶ Z) (h : M.d k (k + 1) ≫ γ = 0)
     (H : ∀ ⦃W : A⦄ (x : W ⟶ M.X (k + 1)), x ≫ γ = 0 →
       ∃ (W' : A) (π : W' ⟶ W) (_ : Epi π) (t : W' ⟶ M.X k), π ≫ x = t ≫ M.d k (k + 1)) :
-    Mono (M.descOpcycles γ k (prev_nat_succ k) h) := by
+    Mono (M.descOpcycles γ k (_root_.CochainComplex.prev_nat_succ k) h) := by
   rw [Preadditive.mono_iff_cancel_zero]
   intro W z hz
   obtain ⟨W₁, π₁, _, x, hx⟩ := surjective_up_to_refinements_of_epi (M.pOpcycles (k + 1)) z
   have hxγ : x ≫ γ = 0 := by
     simpa only [Category.assoc, hz, comp_zero, M.p_descOpcycles] using
-      (hx =≫ M.descOpcycles γ k (prev_nat_succ k) h).symm
+      (hx =≫ M.descOpcycles γ k (_root_.CochainComplex.prev_nat_succ k) h).symm
   obtain ⟨W₂, π₂, _, t, ht⟩ := H x hxγ
   rw [← cancel_epi (π₂ ≫ π₁), comp_zero, Category.assoc, hx, ← Category.assoc, ht,
     Category.assoc, M.d_pOpcycles, comp_zero]
@@ -289,7 +291,7 @@ private def step (c : Cover P) (r : Rung M P k) : Rung M P (k + 1) where
     have := r.hβ
     have := c.mono_incl r.pushoutObj
     exact mono_comp _ _
-  β := M.descOpcycles (r.stepα c ≫ cokernel.π (r.stepδ c)) k (prev_nat_succ k)
+  β := M.descOpcycles (r.stepα c ≫ cokernel.π (r.stepδ c)) k (_root_.CochainComplex.prev_nat_succ k)
     (by rw [← Category.assoc, r.d_comp_stepα, Category.assoc, cokernel.condition, comp_zero])
   hβ := mono_descOpcycles _ _ (fun _ x hx => r.step_lift c x hx)
   hβα := M.p_descOpcycles _ _ _ _
@@ -304,7 +306,7 @@ private def base (c : Cover P) (M : CochainComplex A ℕ) : Rung M P 0 where
   α := c.incl (M.X 0)
   hα := c.mono_incl _
   β := M.descOpcycles (c.incl (M.X 0) ≫ cokernel.π (0 : c.obj (M.X 0) ⟶ c.obj (M.X 0))) 0
-    prev_nat_zero (by rw [M.shape 0 0 (by simp), zero_comp])
+    _root_.CochainComplex.prev_nat_zero (by rw [M.shape 0 0 (by simp), zero_comp])
   hβ := by
     have := c.mono_incl (M.X 0)
     refine (mono_comp_iff_of_isIso (M.pOpcycles 0) _).1 ?_
@@ -351,9 +353,9 @@ cokernel of the differential recorded by the rung in degree `j`. -/
 private lemma resolution_d_comp_cokernel_π (c : Cover P) (M : CochainComplex A ℕ) (j : ℕ) :
     (resolution c M).d ((ComplexShape.up ℕ).prev j) j ≫ cokernel.π (rung c M j).δ = 0 := by
   cases j with
-  | zero => rw [prev_nat_zero, (resolution c M).shape 0 0 (by simp), zero_comp]
+  | zero => rw [_root_.CochainComplex.prev_nat_zero, (resolution c M).shape 0 0 (by simp), zero_comp]
   | succ k =>
-    rw [prev_nat_succ, resolution_d]
+    rw [_root_.CochainComplex.prev_nat_succ, resolution_d]
     exact cokernel.condition _
 
 /-- A morphism to the source of the differential recorded by the rung in degree `j` may be
@@ -364,10 +366,10 @@ private lemma exists_factor_resolution_d (c : Cover P) (M : CochainComplex A ℕ
       u ≫ (resolution c M).d ((ComplexShape.up ℕ).prev j) j = t ≫ (rung c M j).δ := by
   cases j with
   | zero =>
-    rw [prev_nat_zero]
+    rw [_root_.CochainComplex.prev_nat_zero]
     exact ⟨0, by rw [zero_comp, rung_zero_δ, comp_zero]⟩
   | succ k =>
-    rw [prev_nat_succ]
+    rw [_root_.CochainComplex.prev_nat_succ]
     exact ⟨t, by rw [resolution_d]; rfl⟩
 
 /-- Injectivity on cohomology: a cocycle of `M` whose image in the resolution is a boundary is,
@@ -463,7 +465,7 @@ private lemma exists_mono_quasiIso_of_prop_of_isStrictlyGE (P : ObjectProperty A
   -- instance search unfolds it, so the projection is repackaged with the type it is composed at
   obtain ⟨φ, _⟩ : ∃ φ : K ⟶ (K.truncGE' e).extend e, IsIso φ := ⟨K.πTruncGE a, ‹_›⟩
   refine ⟨L, φ ≫ extendMap f e ≫ i.inv, fun n => ?_, inferInstance, hPL,
-    isStrictlyGE_of_iso i.symm a⟩
+    _root_.CochainComplex.isStrictlyGE_of_iso i.symm a⟩
   have := hex n
   rw [comp_f, comp_f]
   infer_instance
@@ -745,7 +747,7 @@ private lemma exists_quasiIso_prop_of_isStrictlyLE (P : ObjectProperty A) [P.Con
   obtain ⟨Ln, fn, hepi, hqis, hPL⟩ := exists_quasiIso_chainComplex P hP (K.truncLE' e)
   obtain ⟨L, i, hPL'⟩ := exists_iso_prop_extend P e Ln hPL
   refine ⟨L, i.hom ≫ extendMap fn e ≫ (K.truncLEIso e).inv ≫ K.ιTruncLE a, fun n => ?_,
-    inferInstance, hPL', isStrictlyLE_of_iso i.symm a⟩
+    inferInstance, hPL', _root_.CochainComplex.isStrictlyLE_of_iso i.symm a⟩
   by_cases hn : a < n
   · exact ⟨fun g h _ => (K.isZero_of_isStrictlyLE a n hn).eq_of_src g h⟩
   · have : Epi ((extendMap fn e).f n) := by
@@ -781,3 +783,4 @@ public theorem exists_quasiIso_prop (P : ObjectProperty A)
   exact ⟨L, f ≫ K.ιTruncLE a, inferInstance, hPL, hLE⟩
 
 end CochainComplex
+end Stacks

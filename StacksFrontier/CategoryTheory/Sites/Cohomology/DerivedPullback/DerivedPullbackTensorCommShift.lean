@@ -55,7 +55,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -64,7 +64,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 variable (Y) in
 /-- The K-flat complexes with flat terms, as a property of cochain complexes. -/
@@ -102,7 +102,7 @@ instance flatPullbackNatIsoOf_commShift {V : Type*} [Category V] [HasShift V ℤ
     (ι' : V ⥤ CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     [ι'.CommShift ℤ] (hι' : ∀ P, flatKFlatComplexes Y (ι'.obj P)) :
     NatTrans.CommShift (flatPullbackNatIsoOf f ι' hι').hom ℤ := by
-  refine NatTrans.commShift_of_eq (θ :=
+  refine CategoryTheory.NatTrans.commShift_of_eq (θ :=
     Functor.whiskerLeft ι'
       (Functor.whiskerRight (DerivedCategory.quotientCompQhIso _).inv (derivedPullback f)) ≫
     Functor.whiskerLeft ι' (Functor.associator _ _ _).hom ≫
@@ -144,7 +144,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -153,7 +153,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The comparison `f^*Tot(K ⊗ L) ≅ Tot(f^*K ⊗ f^*L)` of Stacks 03EL as an isomorphism of
 functors of `K`. -/
@@ -203,7 +203,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -212,7 +212,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 omit [X.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget AddCommGrpCat.{u})]
   [HasSheafify X.J (Type u)] [Y.J.HasSheafCompose (forget RingCat.{u})]

@@ -51,10 +51,11 @@ ringed topoi `(Sh(C), O) ⟶ (Sh(D), i_*O)` (Stacks 03DM). Then
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Deformation.ToposThickening.ReductionPresentation
@@ -320,7 +321,7 @@ private lemma exists_preimage_of_exact {C : Type*} [Category C] {J : Grothendiec
   let S := ShortComplex.mk f g hfg
   have hfork : IsLimit (KernelFork.ofι f hfg) :=
     (S.exact_and_mono_f_iff_f_is_kernel.mp ⟨hexact, inferInstance⟩).some
-  let e := SheafOfModules.evaluation R U
+  let e := _root_.SheafOfModules.evaluation R U
   have : e.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
   have hEval' : IsLimit ((KernelFork.ofι f hfg).map e) :=
     KernelFork.isLimitMapConeEquiv (KernelFork.ofι f hfg) e (isLimitOfPreserves e hfork)
@@ -401,3 +402,4 @@ end Lift
 end Deformation.ToposThickening
 
 end
+end Stacks

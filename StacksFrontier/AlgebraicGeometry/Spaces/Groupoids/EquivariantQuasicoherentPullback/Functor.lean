@@ -18,9 +18,10 @@ See `StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.EquivariantQuasicoherentP
 overview and the implementation notes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory MonObj
 
 universe u
@@ -28,8 +29,9 @@ universe u
 open Stacks.AlgebraicGeometry.EquivariantQuasicoherentPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
 
 /-! ### The equivariant situation -/
 
@@ -140,7 +142,7 @@ theorem modulePullbackFlatten_equivariantConjugate
       (actionSpaceHom_comp_actionMap G hX hY f hT w)
       (actionSpaceHom_action_square G hX hY f AX AY ha hT w)
       (actionSpaceHom_projection_square G hX hY f hp hT w)).trans
-    (comp₃_congr rfl
+    (CategoryTheory.comp₃_congr rfl
       (equivariantPullbackTransition_eq_modulePullbackReindex G Y hY AY F α hT
         (w ≫ lift (fst G.obj.X X) (snd G.obj.X X ≫ f))).symm rfl)
 
@@ -239,9 +241,9 @@ private theorem unit_of_flatten_eq
     hv.trans (actionSpaceHom_projection_square G hX hY f hp hT w)
   modulePullbackFlatten_injective (asSpaceHom hX hY f)
     (hflatten.trans
-      ((comp₃_congr rfl
+      ((CategoryTheory.comp₃_congr rfl
             (hunitY hT (w ≫ lift (fst G.obj.X X) (snd G.obj.X X ≫ f)) hunit' hv) rfl).trans
-        ((comp₂_congr rfl
+        ((CategoryTheory.comp₂_congr rfl
               (pullbackTransport_comp F hv
                 (actionSpaceHom_projection_square G hX hY f hp hT w) hmid)).trans
           ((pullbackTransport_comp F
@@ -320,7 +322,7 @@ theorem modulePullbackFlatten_equivariantModulePullbackTransition_at
           (equivariantModulePullbackTransition G hX hY AX AY f ha hp F α) hT w)).trans
       (modulePullbackFlatten_reindex_equivariantModulePullbackTransition G hX hY f AX AY
         ha hp F α hassoc hT w)).trans
-    (comp₃_congr rfl
+    (CategoryTheory.comp₃_congr rfl
       (equivariantPullbackTransition_eq_modulePullbackReindex G Y hY AY F α hT
         (w ≫ lift (fst G.obj.X X) (snd G.obj.X X ≫ f))).symm rfl)
 
@@ -362,17 +364,17 @@ theorem equivariantModulePullbackTransition_naturality
       (modulePullback 𝒞 S hS (action (hB := hB) G X hX AX)).map
           ((modulePullback 𝒞 S hS (asSpaceHom hX hY f)).map φ) ≫
         equivariantModulePullbackTransition G hX hY AX AY f ha hp N αN :=
-  (comp₂_congr (equivariantModulePullbackTransition_eq G hX hY AX AY f ha hp F α) rfl).trans
+  (CategoryTheory.comp₂_congr (equivariantModulePullbackTransition_eq G hX hY AX AY f ha hp F α) rfl).trans
     ((modulePullbackUnflatten_naturality (asSpaceHom hX hY f) φ
           (equivariantReindexTransport G hX hY AX AY f ha hp F α)
           (equivariantReindexTransport G hX hY AX AY f ha hp N αN)
-          (((comp₂_congr (equivariantReindexTransport_eq_comp G hX hY AX AY f ha hp F α)
+          (((CategoryTheory.comp₂_congr (equivariantReindexTransport_eq_comp G hX hY AX AY f ha hp F α)
                   rfl).trans
               (transportReindexTransport_naturality (actionMap (hB := hB) G hX hY f) ha hp.symm
                 α αN φ hφ)).trans
-            (comp₂_congr rfl
+            (CategoryTheory.comp₂_congr rfl
               (equivariantReindexTransport_eq_comp G hX hY AX AY f ha hp N αN).symm))).trans
-      (comp₂_congr rfl
+      (CategoryTheory.comp₂_congr rfl
         (equivariantModulePullbackTransition_eq G hX hY AX AY f ha hp N αN).symm))
 
 end Pullback
@@ -646,3 +648,4 @@ end Equivariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

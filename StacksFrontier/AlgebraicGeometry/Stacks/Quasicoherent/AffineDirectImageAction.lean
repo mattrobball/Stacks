@@ -41,11 +41,13 @@ where `C` acts on `F(g_{QCoh,*}N)` through the action `g_*N ⊗ g_*𝒪_U ⟶ g_
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
@@ -56,7 +58,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒰 ⟶ 𝒳) (hg : IsAffineHom B S hS g)
 
 /-- The sealed sheafification of presheaves of modules on the fppf site of `𝒳`, the last factor
@@ -130,14 +132,14 @@ private theorem bijective_unit_app_of_bijective
       (𝟙 (ringSheaf (fppfStructureCommRingSheaf B S hS 𝒳)).obj)).unit.app P).app (op y))) :
     Function.Bijective (((𝔰).unit.app P).app (op y)) := by
   have e : ⇑(((𝔰).unit.app P).app (op y)) =
-      ⇑((((sheafificationIso (fppfStructureCommRingSheaf B S hS 𝒳)).hom.app P).val.app (op y))) ∘
+      ⇑((((SheafOfModules.Tensor.sheafificationIso (fppfStructureCommRingSheaf B S hS 𝒳)).hom.app P).val.app (op y))) ∘
         ⇑(((PresheafOfModules.sheafificationAdjunction
           (𝟙 (ringSheaf (fppfStructureCommRingSheaf B S hS 𝒳)).obj)).unit.app P).app (op y)) :=
     funext fun x ↦ (sheafificationForgetAdjunction_unit_app_app_apply _ P (op y) x).trans
       (PresheafOfModules.hom_congr_apply' (unit_comp_sheafificationIso_hom_app _ P) (op y) x).symm
   rw [e]
   exact (ConcreteCategory.bijective_of_isIso ((PresheafOfModules.evaluation _ (op y)).mapIso
-    ((SheafOfModules.forget _).mapIso ((sheafificationIso (fppfStructureCommRingSheaf B S hS 𝒳)).app
+    ((SheafOfModules.forget _).mapIso ((SheafOfModules.Tensor.sheafificationIso (fppfStructureCommRingSheaf B S hS 𝒳)).app
       P))).hom).comp h
 
 /-- The objectwise projection map `M(x) ⊗ 𝒪_𝒰(r x) ⟶ M(g(r x))`, `m ⊗ s ↦ s • m|_{g(r x)}`: the
@@ -171,15 +173,15 @@ over `y` it is `M(y) ⊗_{𝒪(y)} 𝒪(g(r y)) ⟶ M(g(r y))`, the base change 
 the counit `g(r y) ⟶ y`. -/
 theorem bijective_directImageProjectionPresheaf_app (M : quasicoherentModules B S hS 𝒳)
     {y : 𝒳.val.val.obj}
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y))) :
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y))) :
     Function.Bijective ((directImageProjectionPresheaf g hg M.obj).app (op y)) := by
   have := isAffineHom_map_affineAdjunction_counit g hg y
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj ((𝟭 𝒳.val.val.obj).obj y))) := hy
-  have hx : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (𝒳.val.val.p.obj
         (g.hom.hom.toFunctor.obj ((affineRightAdjoint g hg).obj y)))) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map
       (𝒳.val.val.p.map ((affineAdjunction g hg).counit.app y)))
   let := objModule B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids M.obj y
   let := objModule B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids M.obj
@@ -244,11 +246,11 @@ theorem isIso_directImageProjection (M : quasicoherentModules B S hS 𝒳) :
   have h2 : (𝔰).unit.app _ ≫ (SheafOfModules.forget _).map (directImageProjection g hg M.obj) =
       directImageProjectionPresheaf g hg M.obj :=
     ((𝔰).homEquiv_unit _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
-  have hO : (affinePushforwardStructureSheaf g hg).IsQuasicoherentOnSite :=
+  have hO : (SheafOfModules.IsQuasicoherentOnSite (affinePushforwardStructureSheaf g hg)) :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((affinePushforwardIsoFppfModulesPushforward g hg).app (SheafOfModules.unit _)).symm
       (isQuasicoherentOnSite_fppfModulesPushforward_of_isAffineHom B S hS g hg
-        ⟨SheafOfModules.unit _, SheafOfModules.isQuasicoherentOnSite_unit _⟩)
+        ⟨SheafOfModules.unit _, Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩)
   have hu := FibredSite.bijective_sheafTensor_unit_app_of_isAffine B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids M.obj (affinePushforwardStructureSheaf g hg)
     (fun φ hz hx _ => FibredSite.isIso_restrictionBaseChange_of_isQuasicoherentOnSite M.obj
@@ -291,11 +293,12 @@ end Projection
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.monoidalCategoryQuasicoherentModules
   AlgebraicStacks.quasicoherentSymmetricCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : IsAffineHom B S hS g)
 
@@ -515,3 +518,4 @@ theorem map_affineQuasicoherentProjectionMap_μ (M : quasicoherentModules B S hS
 end SMul
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

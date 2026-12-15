@@ -70,23 +70,25 @@ with the counits does not pin that comparison down once the point has two or mor
 * [Stacks Project, Tag 03DJ](https://stacks.math.columbia.edu/tag/03DJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
 section Sheafify
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on the small étale site of an algebraic space are sheafifiable, restated
 for the Grothendieck topology projected out of
@@ -112,7 +114,7 @@ end Sheafify
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -147,7 +149,7 @@ extension by zero the library constructs; this is the shape in which Stacks 08H9
 clause 1, and the two agree because the chosen adjunction is one of the choices quantified
 over here. -/
 theorem shortExact_edsShriekMayerVietoris (F : Modules.{u, u} B S hS W.obj W.property) :
-    (ShortComplex.mayerVietoris
+    (CategoryTheory.ShortComplex.mayerVietoris
       ((edsShriekOpenComparison B S hS hsq adjU adjP).app F)
       ((edsShriekEtaleComparison B S hS hsq adjV adjP).app F)
       (adjU.counit.app F) (adjV.counit.app F)
@@ -166,7 +168,7 @@ section Tag
 attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -197,7 +199,7 @@ their derived functors available; it is proved, not assumed. -/
 @[stacks 08GV]
 theorem mayerVietoris_shortExact_and_mem_distTriang :
     (∀ F : Modules.{u, u} B S hS W.obj W.property,
-        (ShortComplex.mayerVietoris
+        (CategoryTheory.ShortComplex.mayerVietoris
           ((edsShriekOpenComparison B S hS hsq
               (etaleModuleLowerShriekAdjunction B S hS (edsOpenHom B S hS hsq)
                 (isEtale_edsOpenHom B S hS hsq))
@@ -281,3 +283,4 @@ end Tag
 end AlgebraicGeometry.Space
 
 end
+end Stacks

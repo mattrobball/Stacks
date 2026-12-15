@@ -31,6 +31,7 @@ the base, which is the base itself.
 * [Stacks Project, Tag 04DF](https://stacks.math.columbia.edu/tag/04DF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -38,11 +39,12 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **The weak normality of Stacks Remark 0H5Y.** A scheme `T` such that every birational
 universal homeomorphism `T' ⟶ T` has a section. -/
-def HasBirationalUniversalHomeomorphismSections (T : Scheme.{u}) : Prop :=
-  ∀ ⦃T' : Scheme.{u}⦄ (g : T' ⟶ T), IsBirational g → UniversalHomeomorphism g →
+def HasBirationalUniversalHomeomorphismSections (T : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  ∀ ⦃T' : AlgebraicGeometry.Scheme.{u}⦄ (g : T' ⟶ T), IsBirational g → UniversalHomeomorphism g →
     ∃ s : T ⟶ T', s ≫ g = 𝟙 T
 
 /-- **The spectrum of an integrally closed domain is weakly normal** in the sense of Stacks Remark
@@ -51,21 +53,21 @@ is integral, so `T' = Spec A'` with `A ⟶ A'` integral; at a generic point of `
 isomorphism of local rings, through which `A'` maps to the fraction field of `A` with image
 integral over `A`, hence contained in `A`. This map `A' ⟶ A` is a retraction of `A ⟶ A'`. -/
 theorem hasBirationalUniversalHomeomorphismSections_spec (A : Type u) [CommRing A] [IsDomain A]
-    [IsIntegrallyClosed A] : HasBirationalUniversalHomeomorphismSections (Spec (.of A)) := by
+    [IsIntegrallyClosed A] : HasBirationalUniversalHomeomorphismSections (AlgebraicGeometry.Spec (.of A)) := by
   classical
   intro T' g hbir huh
   obtain ⟨hint, -, -⟩ := (universalHomeomorphism_iff_integral_universallyInjective_surjective g).mp
     huh
-  have : IsAffine T' := isAffine_of_isAffineHom g
+  have : AlgebraicGeometry.IsAffine T' := AlgebraicGeometry.isAffine_of_isAffineHom g
   set e := T'.isoSpec
-  obtain ⟨ψ, hψ⟩ := Spec.map_surjective (e.inv ≫ g)
+  obtain ⟨ψ, hψ⟩ := AlgebraicGeometry.Spec.map_surjective (e.inv ≫ g)
   have hψint : ψ.hom.IsIntegral := by
-    have : IsIntegralHom (Spec.map ψ) := by rw [hψ]; infer_instance
-    exact IsIntegralHom.SpecMap_iff.mp this
+    have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map ψ) := by rw [hψ]; infer_instance
+    exact AlgebraicGeometry.IsIntegralHom.SpecMap_iff.mp this
   -- a generic point of `T'`, at which `g` is an isomorphism of local rings
   obtain ⟨ξ', hξ', -⟩ := hbir.1.surjOn
     (by rw [genericPoints_eq_singleton]; exact Set.mem_singleton _ :
-      genericPoint (Spec (.of A)) ∈ genericPoints (Spec (.of A)))
+      genericPoint (AlgebraicGeometry.Spec (.of A)) ∈ genericPoints (AlgebraicGeometry.Spec (.of A)))
   set η := e.hom ξ'
   have hηξ : e.inv η = ξ' := by
     change (e.hom ≫ e.inv) ξ' = ξ'
@@ -74,8 +76,8 @@ theorem hasBirationalUniversalHomeomorphismSections_spec (A : Type u) [CommRing 
   have hmem : e.inv η ∈ genericPoints T' := by rw [hηξ]; exact hξ'
   have hg : IsIso (g.stalkMap (e.inv η)) := hbir.2 _ hmem
   have : IsIso (e.inv.stalkMap η) := inferInstance
-  have hstalk : IsIso ((Spec.map ψ).stalkMap η) := by
-    rw [hψ, Scheme.Hom.stalkMap_comp]
+  have hstalk : IsIso ((AlgebraicGeometry.Spec.map ψ).stalkMap η) := by
+    rw [hψ, AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact IsIso.comp_isIso' hg inferInstance
   -- the induced map of local rings is bijective
   set P := (η : PrimeSpectrum Γ(T', ⊤)).asIdeal
@@ -84,9 +86,9 @@ theorem hasBirationalUniversalHomeomorphismSections_spec (A : Type u) [CommRing 
   have : Q.IsPrime := PrimeSpectrum.isPrime (R := A) (PrimeSpectrum.comap ψ.hom η)
   set L := Localization.localRingHom Q P ψ.hom rfl
   have hL : Function.Bijective L := by
-    have h := Scheme.localRingHom_comp_stalkIso ψ η
-    have hL' : CommRingCat.ofHom L = (Spec.stalkIso _ (PrimeSpectrum.comap ψ.hom η)).inv ≫
-        (Spec.map ψ).stalkMap η ≫ (Spec.stalkIso _ η).hom := by
+    have h := AlgebraicGeometry.Scheme.localRingHom_comp_stalkIso ψ η
+    have hL' : CommRingCat.ofHom L = (AlgebraicGeometry.Spec.stalkIso _ (PrimeSpectrum.comap ψ.hom η)).inv ≫
+        (AlgebraicGeometry.Spec.map ψ).stalkMap η ≫ (AlgebraicGeometry.Spec.stalkIso _ η).hom := by
       rw [← h]
       simp
     have : IsIso (CommRingCat.ofHom L) := by
@@ -121,13 +123,14 @@ theorem hasBirationalUniversalHomeomorphismSections_spec (A : Type u) [CommRing 
   let ρ : Γ(T', ⊤) →+* A := eA.symm.toRingHom.comp (ι.codRestrict _ hrange)
   have hρψ : ∀ a, ρ (ψ a) = a := fun a =>
     eA.symm_apply_eq.mpr (Subtype.ext (RingHom.congr_fun hcomp a))
-  refine ⟨Spec.map (CommRingCat.ofHom ρ) ≫ e.inv, ?_⟩
-  rw [Category.assoc, ← hψ, ← Spec.map_comp]
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ e.inv, ?_⟩
+  rw [Category.assoc, ← hψ, ← AlgebraicGeometry.Spec.map_comp]
   have hid : ψ ≫ CommRingCat.ofHom ρ = 𝟙 _ := by
     ext a
     exact hρψ a
-  rw [hid, Spec.map_id]
+  rw [hid, AlgebraicGeometry.Spec.map_id]
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

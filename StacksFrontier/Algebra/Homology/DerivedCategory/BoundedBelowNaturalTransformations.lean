@@ -34,13 +34,15 @@ on each cohomology object of `K`, placed in degree zero, then it is invertible o
 * [Stacks Project, Tag 0D7S](https://stacks.math.columbia.edu/tag/0D7S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u v' u'
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -48,35 +50,36 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 is invertible on cohomology in every degree below `n`.** -/
 theorem isIso_homologyMap_mor₁_of_isGE₃ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang (DerivedCategory C)) (i n : ℤ) (hGE : T.obj₃.IsGE n) (hi : i < n) :
-    IsIso ((homologyFunctor C i).map T.mor₁) := by
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) := by
   have := hGE
-  have hepi : Epi ((homologyFunctor C i).map T.mor₁) := by
-    rw [HomologySequence.epi_homologyMap_mor₁_iff _ hT i]
-    exact (isZero_of_isGE T.obj₃ n i hi).eq_zero_of_tgt _
-  have hmono : Mono ((homologyFunctor C i).map T.mor₁) := by
-    rw [HomologySequence.mono_homologyMap_mor₁_iff _ hT (i - 1) i (by omega)]
-    exact (isZero_of_isGE T.obj₃ n (i - 1) (by omega)).eq_zero_of_src _
+  have hepi : Epi ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) := by
+    rw [_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₁_iff _ hT i]
+    exact (_root_.DerivedCategory.isZero_of_isGE T.obj₃ n i hi).eq_zero_of_tgt _
+  have hmono : Mono ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₁) := by
+    rw [_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff _ hT (i - 1) i (by omega)]
+    exact (_root_.DerivedCategory.isZero_of_isGE T.obj₃ n (i - 1) (by omega)).eq_zero_of_src _
   exact isIso_of_mono_of_epi _
 
 /-- **In a distinguished triangle whose first vertex is bounded above by `n`, the second morphism
 is invertible on cohomology in every degree above `n`.** -/
 theorem isIso_homologyMap_mor₂_of_isLE₁ (T : Triangle (DerivedCategory C))
     (hT : T ∈ distTriang (DerivedCategory C)) (i n : ℤ) (hLE : T.obj₁.IsLE n) (hi : n < i) :
-    IsIso ((homologyFunctor C i).map T.mor₂) := by
+    IsIso ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₂) := by
   have := hLE
-  have hepi : Epi ((homologyFunctor C i).map T.mor₂) := by
-    rw [HomologySequence.epi_homologyMap_mor₂_iff _ hT i (i + 1) (by omega)]
-    exact (isZero_of_isLE T.obj₁ n (i + 1) (by omega)).eq_zero_of_tgt _
-  have hmono : Mono ((homologyFunctor C i).map T.mor₂) := by
-    rw [HomologySequence.mono_homologyMap_mor₂_iff _ hT i]
-    exact (isZero_of_isLE T.obj₁ n i (by omega)).eq_zero_of_src _
+  have hepi : Epi ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₂) := by
+    rw [_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₂_iff _ hT i (i + 1) (by omega)]
+    exact (_root_.DerivedCategory.isZero_of_isLE T.obj₁ n (i + 1) (by omega)).eq_zero_of_tgt _
+  have hmono : Mono ((_root_.DerivedCategory.homologyFunctor C i).map T.mor₂) := by
+    rw [_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₂_iff _ hT i]
+    exact (_root_.DerivedCategory.isZero_of_isLE T.obj₁ n i (by omega)).eq_zero_of_src _
   exact isIso_of_mono_of_epi _
 
 end DerivedCategory
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
-open DerivedCategory
+open DerivedCategory _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
   (P : ObjectProperty (DerivedCategory C)) [P.IsClosedUnderIsomorphisms]
@@ -98,7 +101,7 @@ theorem prop_of_isGE_of_isLE_self (K : DerivedCategory C) (c : ℤ)
   have := hGE
   have := hLE
   obtain ⟨M, ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE K c
-  refine P.prop_of_iso e.symm (P.prop_singleFunctor_obj M c ?_)
+  refine P.prop_of_iso e.symm ((ObjectProperty.prop_singleFunctor_obj P M c) ?_)
   exact P.prop_of_iso ((singleFunctor C 0).mapIso
     ((homologyFunctor C c).mapIso e ≪≫ (singleFunctorCompHomologyFunctorIso C c).app M)) hH
 
@@ -124,7 +127,7 @@ theorem prop_of_isGE_of_isLE (a : ℤ) :
   induction n with
   | zero =>
     intro K hGE hLE hH
-    exact P.prop_of_isGE_of_isLE_self K a hGE (by simpa using hLE) (hH a le_rfl (by omega))
+    exact (ObjectProperty.prop_of_isGE_of_isLE_self P K a hGE (by simpa using hLE) (hH a le_rfl (by omega)))
   | succ n ih =>
     intro K hGE hLE hH
     have hcast : a + ((n + 1 : ℕ) : ℤ) = a + (n : ℤ) + 1 := by push_cast; ring
@@ -132,7 +135,7 @@ theorem prop_of_isGE_of_isLE (a : ℤ) :
     simp only [hcast] at hH
     have := hGE
     have := hLE
-    refine P.prop_of_truncLT_of_truncGE K (a + (n : ℤ) + 1) ?_ ?_
+    refine (ObjectProperty.prop_of_truncLT_of_truncGE P K (a + (n : ℤ) + 1)) ?_ ?_
     · refine ih _ inferInstance
         (TStructure.t.isLE_truncLT_obj K (a + (n : ℤ) + 1) (a + (n : ℤ)) (by omega))
         fun q hq₁ hq₂ ↦ ?_
@@ -143,7 +146,7 @@ theorem prop_of_isGE_of_isLE (a : ℤ) :
           (a + (n : ℤ) + 1) inferInstance (by omega)
       exact (P.prop_iff_of_isIso ((singleFunctor C 0).map ((homologyFunctor C q).map
         ((TStructure.t.truncLTι (a + (n : ℤ) + 1)).app K)))).mpr (hH q hq₁ (by omega))
-    · refine P.prop_of_isGE_of_isLE_self _ (a + (n : ℤ) + 1) inferInstance inferInstance ?_
+    · refine (ObjectProperty.prop_of_isGE_of_isLE_self P _ (a + (n : ℤ) + 1) inferInstance inferInstance) ?_
       have hπ : IsIso ((homologyFunctor C (a + (n : ℤ) + 1)).map
           ((TStructure.t.truncGEπ (a + (n : ℤ) + 1)).app K)) :=
         isIso_homologyMap_mor₂_of_isLE₁ _
@@ -161,8 +164,9 @@ end CategoryTheory.ObjectProperty
 /-! ### Transformations between functors to a second derived category -/
 
 namespace CategoryTheory.NatTrans.DerivedTarget
+open scoped _root_.CategoryTheory.NatTrans
 
-open DerivedCategory ObjectProperty
+open DerivedCategory _root_.DerivedCategory ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory D]
@@ -188,7 +192,7 @@ theorem isIso_app_of_isGE_of_isLE (a : ℤ) :
       (∀ q : ℤ, a ≤ q → q ≤ a + (n : ℤ) →
         IsIso (η.app ((singleFunctor C 0).obj ((homologyFunctor C q).obj K)))) →
       IsIso (η.app K) :=
-  (isoLocus η).prop_of_isGE_of_isLE a
+  (ObjectProperty.prop_of_isGE_of_isLE (isoLocus η) a)
 
 omit [H₁.CommShift ℤ] [H₂.CommShift ℤ] [H₁.IsTriangulated] [H₂.IsTriangulated]
   [NatTrans.CommShift η ℤ] in
@@ -233,7 +237,7 @@ theorem isIso_app_of_isGE
       · rw [hn] at hp₂
         have : IsIso ((homologyFunctor C p).map ((TStructure.t.truncLTι (q + 1)).app K)) :=
           isIso_homologyMap_mor₁_of_isGE₃ _ hT p (q + 1) inferInstance (by omega)
-        exact (isIso_app_iff_of_iso η ((singleFunctor C 0).mapIso
+        exact (NatTrans.isIso_app_iff_of_iso η ((singleFunctor C 0).mapIso
           (asIso ((homologyFunctor C p).map
             ((TStructure.t.truncLTι (q + 1)).app K))))).mpr (hH p)
     have hV : ((TStructure.t.truncGE (q + 1)).obj K).IsGE (q + 1) := inferInstance
@@ -256,8 +260,9 @@ theorem isIso_app_of_isGE
 end CategoryTheory.NatTrans.DerivedTarget
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
-open DerivedCategory ObjectProperty
+open DerivedCategory _root_.DerivedCategory ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
   {D : Type u'} [Category.{v'} D] [Abelian D] [HasDerivedCategory D]
@@ -270,7 +275,7 @@ degree.** -/
 theorem isIso_app_singleFunctor_obj (M : C) (q : ℤ)
     (hM : IsIso (η.app ((singleFunctor C 0).obj M))) :
     IsIso (η.app ((singleFunctor C q).obj M)) :=
-  (DerivedTarget.isoLocus η).prop_singleFunctor_obj M q hM
+  (ObjectProperty.prop_singleFunctor_obj (DerivedTarget.isoLocus η) M q hM)
 
 /-- **The bounded case.** If `K` has no cohomology outside the window `[a, a + n]` and `η` is
 invertible on each cohomology object of `K` placed in degree zero, then `η` is invertible at
@@ -288,3 +293,4 @@ alias isIso_app_of_isGE := CategoryTheory.NatTrans.DerivedTarget.isIso_app_of_is
 end CategoryTheory.NatTrans
 
 end
+end Stacks

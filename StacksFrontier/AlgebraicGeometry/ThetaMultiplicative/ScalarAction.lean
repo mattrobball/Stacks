@@ -137,7 +137,7 @@ the comparison carries that product to the product of the images
 (`twistPushforwardMap_absoluteTwistProduct`), and it carries the homogeneous section of `a` to
 the homogeneous section of `ψ a` (`twistPushforwardMap_degreeSectionOn`). -/
 public theorem twistPushforwardMap_twistScalarSheafMap (ψ : 𝒜 →+*ᵍ ℬ) (i : ℕ) (n : ℤ) (a : 𝒜 i)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (twistingSheaf 𝒜 n).val.obj (op U)) :
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) :
     ((twistPushforwardMap 𝒜 ℬ ψ ((i : ℤ) + n)).val.app (op U)).hom'
         (((twistScalarSheafMap 𝒜 i n ((i : ℤ) + n) rfl a).val.app (op U)).hom s) =
       ((twistScalarSheafMap ℬ i n ((i : ℤ) + n) rfl ⟨ψ a, ψ.map_mem a.property⟩).val.app
@@ -160,7 +160,7 @@ public theorem twistPushforwardMap_twistScalarSheafMap (ψ : 𝒜 →+*ᵍ ℬ) 
 `Stacks.AlgebraicGeometry.ProjTwistCompare.twistSection`, which is the adjoint comparison's
 action on sections by definition. -/
 public theorem twistSection_twistScalarSheafMap (ψ : 𝒜 →+*ᵍ ℬ) (i : ℕ) (n : ℤ) (a : 𝒜 i)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (twistingSheaf 𝒜 n).val.obj (op U)) :
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) :
     twistSection 𝒜 ℬ ψ ((i : ℤ) + n) U
         (((twistScalarSheafMap 𝒜 i n ((i : ℤ) + n) rfl a).val.app (op U)).hom s) =
       ((twistScalarSheafMap ℬ i n ((i : ℤ) + n) rfl ⟨ψ a, ψ.map_mem a.property⟩).val.app

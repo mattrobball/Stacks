@@ -77,9 +77,10 @@ which has to be crossed on homology.
 * [Stacks Project, Tag 0A94](https://stacks.math.columbia.edu/tag/0A94)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v r w
 
@@ -488,3 +489,4 @@ end HomComplexConjComponents
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

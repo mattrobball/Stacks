@@ -24,9 +24,10 @@ inverse comparison of Stacks 03LU for `w` and `U(ψ) ⊆ X`, all over the site
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -35,10 +36,11 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism equal to the composite of three isomorphisms `θ⁻¹ ≪≫ e_x ≪≫ κ⁻¹` — the inverse of
 `θ : x^*L ≅ L'`, the transport along `x = p ≫ ι` and the inverse comparison
@@ -111,3 +113,4 @@ end RelativeProjSituation.InvertibleTwistingRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -240,9 +240,9 @@ exact one-forms, so this is
 `AlgebraicGeometry.Scheme.Hom.d_equationsWedge_eval_eq_zero`. -/
 theorem d_equationsWedgeOn_eq_zero (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W))
     {V : X.Opens} (hV : V ≤ W) :
-    ((deRhamComplex π).d c (c + 1)).val.app (op V) (equationsWedgeOn π f hV) = 0 :=
-  AlgebraicGeometry.SheafOfModules.d_prodDegOne_exactOne_eq_zero (deRhamAlgebras π)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras π)) c (op V)
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d c (c + 1)).val.app (op V) (equationsWedgeOn π f hV) = 0 :=
+  AlgebraicGeometry.SheafOfModules.d_prodDegOne_exactOne_eq_zero (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π)) c (op V)
     fun j => X.presheaf.map (homOfLE hV).op (f j)
 
 /-- **The wedge factor of the Gysin formula of a chart commutes with the de Rham differential:**
@@ -255,13 +255,13 @@ on a chart: the equation wedge is closed, so the graded Leibniz rule leaves only
 which `ω` is differentiated.  It is the chart-local form of
 `AlgebraicGeometry.Scheme.Hom.d_gysinWedgeHom_app`. -/
 theorem d_gysinWedgeOn (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W)) (p : ℕ)
-    {V : X.Opens} (hV : V ≤ W) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
-    ((deRhamComplex π).d (p + c) (p + c + 1)).val.app (op V) (gysinWedgeOn π f (p : ℤ) hV ω) =
-      ((deRhamComplex π).XIsoOfEq (show p + 1 + c = p + c + 1 by omega)).hom.val.app (op V)
+    {V : X.Opens} (hV : V ≤ W) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d (p + c) (p + c + 1)).val.app (op V) (gysinWedgeOn π f (p : ℤ) hV ω) =
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq (show p + 1 + c = p + c + 1 by omega)).hom.val.app (op V)
         (gysinWedgeOn π f ((p + 1 : ℕ) : ℤ) hV
-          (((deRhamComplex π).d p (p + 1)).val.app (op V) ω)) :=
-  AlgebraicGeometry.SheafOfModules.d_formProduct_of_closed_right (deRhamAlgebras π)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras π)) p c (op V) ω
+          (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω)) :=
+  AlgebraicGeometry.SheafOfModules.d_formProduct_of_closed_right (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras π)) p c (op V) ω
     (equationsWedgeOn π f hV) (d_equationsWedgeOn_eq_zero π f hV)
 
 /-! ### The two vertical arrows of the square, on sections -/
@@ -269,9 +269,9 @@ theorem d_gysinWedgeOn (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(
 /-- Two terms of the relative de Rham complex of equal degree are identified by transports in
 either direction, which cancel. -/
 private theorem xIsoOfEq_hom_app_xIsoOfEq_hom_app (π : X ⟶ S) {m n : ℕ} (h : m = n)
-    (U : X.Opensᵒᵖ) (z : ((deRhamComplex π).X m).val.obj U) :
-    ((deRhamComplex π).XIsoOfEq h.symm).hom.val.app U
-        (((deRhamComplex π).XIsoOfEq h).hom.val.app U z) = z := by
+    (U : X.Opensᵒᵖ) (z : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).X m).val.obj U) :
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq h.symm).hom.val.app U
+        (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq h).hom.val.app U z) = z := by
   subst h
   simp only [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom]
   rfl
@@ -281,20 +281,20 @@ the degree the next Gysin map lands in.**  The Gysin map of degree `p` lands in 
 so its differential lands in degree `p + c + 1`, whereas the Gysin map of degree `p + 1` lands in
 `Ω^{p+1+c}_{X/S}`; the two degrees are equal and the identification is carried here. -/
 def ambientDeRhamShift (π : X ⟶ S) (c p : ℕ) (V : X.Opens)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
-    Γ(relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ)), V) :=
-  ((deRhamComplex π).XIsoOfEq (show p + c + 1 = p + 1 + c by omega)).hom.val.app (op V)
-    (((deRhamComplex π).d (p + c) (p + c + 1)).val.app (op V) y)
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)), V)) :
+    Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + (c : ℤ)), V) :=
+  ((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq (show p + c + 1 = p + 1 + c by omega)).hom.val.app (op V)
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d (p + c) (p + c + 1)).val.app (op V) y)
 
 /-- **Step (iii) of the proof of [Stacks, Tag 0G85] in a chart, with the degree transport
 absorbed:** the differential of the equation wedge of a `p`-form is the equation wedge of its
 differential. -/
 theorem ambientDeRhamShift_gysinWedgeOn (π : X ⟶ S) {W : X.Opens} {c : ℕ} (f : Fin c → Γ(X, W))
-    (p : ℕ) {V : X.Opens} (hV : V ≤ W) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (p : ℕ) {V : X.Opens} (hV : V ≤ W) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     ambientDeRhamShift π c p V (gysinWedgeOn π f (p : ℤ) hV ω) =
-      gysinWedgeOn π f ((p + 1 : ℕ) : ℤ) hV (((deRhamComplex π).d p (p + 1)).val.app (op V) ω) :=
+      gysinWedgeOn π f ((p + 1 : ℕ) : ℤ) hV (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω) :=
   (congrArg
-      (((deRhamComplex π).XIsoOfEq (show p + c + 1 = p + 1 + c by omega)).hom.val.app (op V))
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).XIsoOfEq (show p + c + 1 = p + 1 + c by omega)).hom.val.app (op V))
       (d_gysinWedgeOn π f p hV ω)).trans
     (xIsoOfEq_hom_app_xIsoOfEq_hom_app π (show p + 1 + c = p + c + 1 by omega) (op V) _)
 
@@ -304,7 +304,7 @@ sections of `Ω^p_{Z/S}` over `i⁻¹V`, so no comparison map is involved. -/
 def pushforwardDeRham (i : Z ⟶ X) (π : X ⟶ S) (p : ℕ) (V : X.Opens)
     (x : Γ(pushforwardRelativeForms i π (p : ℤ), V)) :
     Γ(pushforwardRelativeForms i π ((p + 1 : ℕ) : ℤ), V) :=
-  ((deRhamComplex (i ≫ π)).d p (p + 1)).val.app (op (i ⁻¹ᵁ V)) x
+  ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (i ≫ π)).d p (p + 1)).val.app (op (i ⁻¹ᵁ V)) x
 
 /-- The left vertical arrow is additive. -/
 theorem pushforwardDeRham_add (i : Z ⟶ X) (π : X ⟶ S) (p : ℕ) (V : X.Opens)
@@ -321,7 +321,7 @@ theorem pushforwardDeRham_res (i : Z ⟶ X) (π : X ⟶ S) (p : ℕ) {V V' : X.O
         ((pushforwardRelativeForms i π (p : ℤ)).presheaf.map (homOfLE hV').op x) =
       (pushforwardRelativeForms i π ((p + 1 : ℕ) : ℤ)).presheaf.map (homOfLE hV').op
         (pushforwardDeRham i π p V x) :=
-  PresheafOfModules.naturality_apply ((deRhamComplex (i ≫ π)).d p (p + 1)).val
+  PresheafOfModules.naturality_apply ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (i ≫ π)).d p (p + 1)).val
     (homOfLE (show i ⁻¹ᵁ V' ≤ i ⁻¹ᵁ V from fun _ hz => hV' hz)).op x
 
 /-- **Restriction of relative forms to the closed subscheme commutes with the de Rham
@@ -329,11 +329,11 @@ differentials**, on sections: `d(ω̃|_Z) = (d ω̃)|_Z`.  This is
 `AlgebraicGeometry.Scheme.Hom.deRhamComplex_d_relativeDifferentialFormsPullback` at the square
 with `𝟙 S` on the base, which is the square `Stacks.Gysin.subschemeFormPullback` is built at. -/
 theorem pushforwardDeRham_subschemeFormPullback (i : Z ⟶ X) (π : X ⟶ S) (p : ℕ) (V : X.Opens)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     pushforwardDeRham i π p V (subschemeFormPullback i π (p : ℤ) V ω) =
       subschemeFormPullback i π ((p + 1 : ℕ) : ℤ) V
-        (((deRhamComplex π).d p (p + 1)).val.app (op V) ω) :=
-  deRhamComplex_d_relativeDifferentialFormsPullback i π (i ≫ π) (𝟙 S)
+        (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω) :=
+  AlgebraicGeometry.Scheme.Hom.deRhamComplex_d_relativeDifferentialFormsPullback i π (i ≫ π) (𝟙 S)
     (Category.comp_id (i ≫ π)).symm p V ω
 
 /-! ### Every section lifts to the ambient scheme on a covering by charts -/
@@ -412,7 +412,7 @@ structure GysinDeRhamData (i : Z ⟶ X) (π : X ⟶ S) {c p : ℕ}
   structure uninhabited at the chart data of [Stacks, Tag 0G86]. The counterexample is in the
   implementation notes. -/
   tgt_cls : ∀ (a : D.Chart) (V : X.Opens) (hV : V ≤ D.ambient a)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)),
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)),
     tgt V (D.cls a V hV (gysinWedgeOn π (D.equations a) (p : ℤ) hV ω))
       = D'.cls (chart a) V (hV.trans (chart_ambient a))
           (ambientDeRhamShift π c p V (gysinWedgeOn π (D.equations a) (p : ℤ) hV ω))
@@ -438,13 +438,13 @@ the differential by `tgt_cls`, restriction to `Z` commutes with the differential
 `pushforwardDeRham_subschemeFormPullback`, and the equation wedge is carried past the
 differential by `ambientDeRhamShift_gysinWedgeOn`. -/
 theorem gysinHom_comm_deRham_subschemeFormPullback (a : D.Chart) (V : X.Opens)
-    (hV : V ≤ D.ambient a) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (hV : V ≤ D.ambient a) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     B.tgt V (D.gysinHom.app V (subschemeFormPullback i π (p : ℤ) V ω))
       = D'.gysinHom.app V
           (pushforwardDeRham i π p V (subschemeFormPullback i π (p : ℤ) V ω)) := by
   have hV' : V ≤ D'.ambient (B.chart a) := hV.trans (B.chart_ambient a)
   have hright := D'.gysinHom_app_subschemeFormPullback (B.chart a) V hV'
-    (((deRhamComplex π).d p (p + 1)).val.app (op V) ω)
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω)
   rw [pushforwardDeRham_subschemeFormPullback i π p V ω, hright,
     D.gysinHom_app_subschemeFormPullback a V hV ω, B.tgt_cls a V hV ω]
   refine congrArg (D'.cls (B.chart a) V hV') ?_
@@ -454,7 +454,7 @@ theorem gysinHom_comm_deRham_subschemeFormPullback (a : D.Chart) (V : X.Opens)
     (fun j => X.presheaf.map (homOfLE hV).op (D.equations a j)) p (le_refl V) ω) ?_
   refine Eq.trans (congrArg
     (fun z : Fin c → Γ(X, V) => gysinWedgeOn π z ((p + 1 : ℕ) : ℤ) (le_refl V)
-      (((deRhamComplex π).d p (p + 1)).val.app (op V) ω))
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex π).d p (p + 1)).val.app (op V) ω))
     (funext fun j => (B.chart_equations_res a hV j).symm)) ?_
   exact gysinWedgeOn_restrict π (D'.equations (B.chart a)) ((p + 1 : ℕ) : ℤ) hV' _
 

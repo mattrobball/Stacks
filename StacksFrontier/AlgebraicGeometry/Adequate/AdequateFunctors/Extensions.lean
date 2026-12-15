@@ -49,9 +49,10 @@ ring, as in `AdequateFunctor.exists_retraction_of_shortExact`.
 * [Stacks Project, Tag 06UX](https://stacks.math.columbia.edu/tag/06UX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u₁ v₁ u v w
 
@@ -155,3 +156,4 @@ public lemma isAdequate_of_shortExact {A : Type u} [CommRing A]
 end AdequateFunctor
 
 end
+end Stacks

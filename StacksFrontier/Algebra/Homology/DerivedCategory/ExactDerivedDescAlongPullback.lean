@@ -170,10 +170,10 @@ private theorem compIso_whiskerLeft_fac_app
           RΓ.map (Q'.mapDerivedCategoryFactorsh.inv.app J))
     (J : HomotopyCategory A₁ (ComplexShape.up ℤ)) :
     F.mapDerivedCategoryFactorsh.inv.app J ≫
-        ((Functor.mapDerivedCategoryCompIsoOfCompIso e₁).inv ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₁).inv ≫
           Functor.whiskerLeft P.mapDerivedCategory V' ≫
             (Functor.associator _ _ _).inv ≫
-              Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso e₂).hom RΓ).app
+              Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₂).hom RΓ).app
           (DerivedCategory.Qh.obj J) =
       DerivedCategory.Qh.map ((mapHomotopyCategoryOfComp F R Γ
           (e₁.inv ≫ Functor.whiskerLeft P u' ≫ (Functor.associator P Q' Γ).inv ≫
@@ -182,8 +182,8 @@ private theorem compIso_whiskerLeft_fac_app
           RΓ.map (R.mapDerivedCategoryFactorsh.inv.app J) := by
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_inv_app, Category.id_comp]
-  rw [Functor.mapDerivedCategoryCompIso_inv_app_Qh,
-    Functor.mapDerivedCategoryCompIso_hom_app_Qh]
+  rw [CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh,
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc, Functor.map_comp]
   have hnat : F'.mapDerivedCategory.map (P.mapDerivedCategoryFactorsh.inv.app J) ≫
         V'.app (P.mapDerivedCategory.obj (DerivedCategory.Qh.obj J)) =
@@ -212,10 +212,10 @@ public theorem compIso_whiskerLeft_eq_exactDerivedDesc
       DerivedCategory.Qh.map ((mapHomotopyCategoryOfComp F' Q' Γ u').app J) ≫
         η.app ((Q'.mapHomotopyCategory (ComplexShape.up ℤ)).obj J) ≫
           RΓ.map (Q'.mapDerivedCategoryFactorsh.inv.app J)) :
-    (Functor.mapDerivedCategoryCompIsoOfCompIso e₁).inv ≫
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₁).inv ≫
         Functor.whiskerLeft P.mapDerivedCategory V' ≫
           (Functor.associator _ _ _).inv ≫
-            Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso e₂).hom RΓ =
+            Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₂).hom RΓ =
       exactDerivedDesc F R Γ RΓ η (e₁.inv ≫ Functor.whiskerLeft P u' ≫
         (Functor.associator P Q' Γ).inv ≫ Functor.whiskerRight e₂.hom Γ) :=
   Functor.rightDerived_ext F.mapDerivedCategory F.mapDerivedCategoryFactorsh.inv
@@ -253,7 +253,7 @@ private theorem whiskerLeft_compIso_fac_app
     F.mapDerivedCategoryFactorsh.inv.app J ≫
         (V ≫ Functor.whiskerLeft Q.mapDerivedCategory Res ≫
           (Functor.associator _ _ _).inv ≫
-            Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso e₃).hom RΓ).app
+            Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₃).hom RΓ).app
           (DerivedCategory.Qh.obj J) =
       DerivedCategory.Qh.map ((mapHomotopyCategoryOfComp F R Γ
           (u ≫ Functor.whiskerLeft Q r ≫ (Functor.associator Q I Γ).inv ≫
@@ -262,7 +262,7 @@ private theorem whiskerLeft_compIso_fac_app
           RΓ.map (R.mapDerivedCategoryFactorsh.inv.app J) := by
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_inv_app, Category.id_comp]
-  rw [Functor.mapDerivedCategoryCompIso_hom_app_Qh]
+  rw [CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh]
   simp only [Functor.map_comp]
   rw [reassoc_of% (hV J)]
   have hnat : RΓ'.map (Q.mapDerivedCategoryFactorsh.inv.app J) ≫
@@ -297,7 +297,7 @@ public theorem whiskerLeft_compIso_eq_exactDerivedDesc
           RΓ.map (I.mapDerivedCategoryFactorsh.inv.app J)) :
     V ≫ Functor.whiskerLeft Q.mapDerivedCategory Res ≫
         (Functor.associator _ _ _).inv ≫
-          Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso e₃).hom RΓ =
+          Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso e₃).hom RΓ =
       exactDerivedDesc F R Γ RΓ η (u ≫ Functor.whiskerLeft Q r ≫
         (Functor.associator Q I Γ).inv ≫ Functor.whiskerRight e₃.hom Γ) :=
   Functor.rightDerived_ext F.mapDerivedCategory F.mapDerivedCategoryFactorsh.inv

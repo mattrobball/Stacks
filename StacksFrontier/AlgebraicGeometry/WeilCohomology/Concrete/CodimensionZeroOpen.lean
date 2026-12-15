@@ -62,13 +62,13 @@ theorem isOpenImmersion_of_coheight_eq_zero {Z X : (SmoothProjectiveScheme k).Fu
     (hr : ∀ z : Z.obj.left, closure ({z} : Set Z.obj.left) ∈ irreducibleComponents Z.obj.left →
       Order.coheight (i.hom.left z) = 0) :
     IsOpenImmersion i.hom.left := by
-  have : IsNormal X.obj.left := isNormal_of_smooth_over_field X.obj.hom
+  have : AlgebraicGeometry.IsNormal X.obj.left := AlgebraicGeometry.isNormal_of_smooth_over_field X.obj.hom
   have : IsLocallyNoetherian X.obj.left := LocallyOfFiniteType.isLocallyNoetherian X.obj.hom
   have : CompactSpace X.obj.left := SmoothProjectiveScheme.compactSpace X
-  have : IsNoetherian X.obj.left := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X.obj.left := ⟨⟩
   have hclosed : IsClosed (Set.range i.hom.left) := i.hom.left.isClosedEmbedding.isClosed_range
   refine StacksTag09NE.isOpenImmersion_of_closedImmersion_of_open_range i.hom.left ?_
-  refine hclosed.stableUnderSpecialization.isOpen_of_stableUnderGeneralization ?_
+  refine (StableUnderSpecialization.isOpen_of_stableUnderGeneralization hclosed.stableUnderSpecialization) ?_
     TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
   rintro x y hyx ⟨z, rfl⟩
   have hC := irreducibleComponent_mem_irreducibleComponents z

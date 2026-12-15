@@ -48,7 +48,8 @@ The condition on a scheme over a field from `AlgebraicGeometry.Morphisms.Syntomi
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CommRingCat
 
 universe u
 
@@ -61,7 +62,7 @@ universe w v
 /-- Over a field, being syntomic and being a local complete intersection agree. -/
 private theorem syntomic_iff_lci_over_field (k : Type w) [Field k] (A : Type v)
     [CommRing A] [Algebra k A] :
-    Algebra.Syntomic k A ↔ _root_.IsLocalCompleteIntersection k A := by
+    Algebra.Syntomic k A ↔ IsLocalCompleteIntersection k A := by
   let : Algebra A ((⊥ : Ideal k).Fiber A) := Algebra.TensorProduct.rightAlgebra
   have : Algebra.IsPushout k (⊥ : Ideal k).ResidueField A ((⊥ : Ideal k).Fiber A) :=
     inferInstance
@@ -83,7 +84,7 @@ complete intersection over the source. -/
 private theorem syntomic_iff_lci_of_fieldEquiv {k K : Type w} [Field k] [Field K]
     [Algebra k K] (hbij : Function.Bijective (algebraMap k K)) (A : Type v) [CommRing A]
     [Algebra k A] [Algebra K A] [IsScalarTower k K A] :
-    Algebra.Syntomic K A ↔ _root_.IsLocalCompleteIntersection k A := by
+    Algebra.Syntomic K A ↔ IsLocalCompleteIntersection k A := by
   have hff : (algebraMap k K).FaithfullyFlat := RingHom.FaithfullyFlat.of_bijective hbij
   have : Module.FaithfullyFlat k K :=
     (RingHom.faithfullyFlat_algebraMap_iff (R := k) (S := K)).mp hff
@@ -115,7 +116,7 @@ private theorem syntomic_sections_iff_isLocalCompleteIntersection
     (hk : algebraMap k Γ(X, U) =
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U hU).hom) :
     Algebra.Syntomic Γ(Spec (.of k), ⊤) Γ(X, U) ↔
-      _root_.IsLocalCompleteIntersection k Γ(X, U) := by
+      IsLocalCompleteIntersection k Γ(X, U) := by
   let K : Type u := Γ(Spec (.of k), ⊤)
   let eK := CommRingCat.ofHom (RingHom.id k) ≫ (Scheme.ΓSpecIso (.of k)).inv
   have hKfield : IsField K :=
@@ -165,7 +166,7 @@ private theorem stalk_completeIntersection_of_lci (k : Type u) [Field k] (X : Sc
     letI : Algebra k (X.presheaf.stalk x) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ x (by simp)).hom.toAlgebra
-    _root_.IsLocalCompleteIntersection k Γ(X, U.val) →
+    IsLocalCompleteIntersection k Γ(X, U.val) →
       IsCompleteIntersection k (X.presheaf.stalk x) := by
   let : Algebra k Γ(X, U.val) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U.val (by simp)).hom.toAlgebra
@@ -184,7 +185,7 @@ private theorem stalk_completeIntersection_of_lci (k : Type u) [Field k] (X : Sc
   have : Algebra.FiniteType k Γ(X, U.val) := by
     obtain ⟨s, hs, hg⟩ := h
     exact Algebra.FiniteType.of_span_eq_top_target s hs (fun g hgs => (hg g hgs).finiteType)
-  have hci := ((_root_.IsLocalCompleteIntersection.tfae k Γ(X, U.val)).out 1 2).mp h
+  have hci := ((IsLocalCompleteIntersection.tfae k Γ(X, U.val)).out 1 2).mp h
   exact hci q (X.presheaf.stalk x)
 
 /-- **Stacks Project, Tag 01UG.** For a scheme locally of finite type over a field, being a
@@ -312,3 +313,4 @@ theorem localCompleteIntersection_tfae (k : Type u) [Field k]
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

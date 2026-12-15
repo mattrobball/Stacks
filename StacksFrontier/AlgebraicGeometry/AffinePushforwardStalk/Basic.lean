@@ -25,6 +25,7 @@ the prime `p_x ⊆ Γ(X, U)` corresponding to `x`.
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
@@ -32,23 +33,24 @@ open CategoryTheory TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section over an affine open `U` lies outside the prime of `Γ(X, U)` corresponding to a
 point `x ∈ U` exactly when `x` lies in the basic open determined by that section. -/
-public theorem IsAffineOpen.mem_primeCompl_iff_mem_basicOpen {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) (r : Γ(X, U)) :
+public theorem IsAffineOpen.mem_primeCompl_iff_mem_basicOpen {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U) (r : Γ(X, U)) :
     r ∈ (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl ↔ x ∈ X.basicOpen r := by
   let := X.presheaf.algebra_section_stalk (⟨x, hx⟩ : U)
   have := hU.isLocalization_stalk (⟨x, hx⟩ : U)
-  rw [Scheme.mem_basicOpen X r x hx]
+  rw [AlgebraicGeometry.Scheme.mem_basicOpen X r x hx]
   exact (IsLocalization.AtPrime.isUnit_to_map_iff (X.presheaf.stalk x)
     (hU.primeIdealOf ⟨x, hx⟩).asIdeal r).symm
 
 /-- For an affine morphism `f : Y ⟶ X`, an affine open `U` of `X` and a point `x ∈ U`, the stalk
 at `x` of `f_* 𝒪_Y` is the localization of `Γ(Y, f⁻¹U)` at the image of the prime of `Γ(X, U)`
 corresponding to `x`. -/
-public theorem IsAffineOpen.isLocalization_pushforwardStalk {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsAffineHom f] {U : X.Opens} (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) :
+public theorem IsAffineOpen.isLocalization_pushforwardStalk {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsAffineHom f] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {x : X} (hx : x ∈ U) :
     letI : Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
     letI : Algebra Γ(Y, f ⁻¹ᵁ U) ((f.base _* Y.presheaf).stalk x) :=
       ((f.base _* Y.presheaf).germ U x hx).hom.toAlgebra
@@ -60,20 +62,20 @@ public theorem IsAffineOpen.isLocalization_pushforwardStalk {X Y : Scheme.{u}} (
   have hmem : ∀ (r : Γ(X, U)) (n : ℕ), x ∈ X.basicOpen r →
       (f.app U r) ^ n ∈ Algebra.algebraMapSubmonoid Γ(Y, f ⁻¹ᵁ U)
         (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl := fun r n hr ↦
-    ⟨r ^ n, pow_mem ((hU.mem_primeCompl_iff_mem_basicOpen hx r).mpr hr) n, by
+    ⟨r ^ n, pow_mem (((mem_primeCompl_iff_mem_basicOpen hU hx r)).mpr hr) n, by
       rw [map_pow]; rfl⟩
   have hAway : ∀ r : Γ(X, U),
       letI : Algebra Γ(Y, f ⁻¹ᵁ U) ((f.base _* Y.presheaf).obj (op (X.basicOpen r))) :=
         ((f.base _* Y.presheaf).map (homOfLE (X.basicOpen_le r)).op).hom.toAlgebra
       IsLocalization.Away (f.app U r) ((f.base _* Y.presheaf).obj (op (X.basicOpen r))) :=
     fun r ↦ (hU.preimage f).isLocalization_of_eq_basicOpen (f.app U r)
-      ((Opens.map f.base).map (homOfLE (X.basicOpen_le r))) (Scheme.preimage_basicOpen f r)
+      ((Opens.map f.base).map (homOfLE (X.basicOpen_le r))) (AlgebraicGeometry.Scheme.preimage_basicOpen f r)
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨-, s, hs, rfl⟩
     change IsUnit ((f.base _* Y.presheaf).germ U x hx ((f.app U) s))
     rw [← TopCat.Presheaf.stalkFunctor_map_germ_apply U x hx f.c s]
     exact ((X.mem_basicOpen s x hx).mp
-      ((hU.mem_primeCompl_iff_mem_basicOpen hx s).mp hs)).map _
+      (((mem_primeCompl_iff_mem_basicOpen hU hx s)).mp hs)).map _
   · intro z
     obtain ⟨W, hxW, s, hs⟩ := (f.base _* Y.presheaf).exists_germ_eq z
     obtain ⟨r, hrW, hxr⟩ := hU.exists_basicOpen_le (⟨x, hxW⟩ : W) hx
@@ -110,3 +112,4 @@ public theorem IsAffineOpen.isLocalization_pushforwardStalk {X Y : Scheme.{u}} (
 end AlgebraicGeometry
 
 end
+end Stacks

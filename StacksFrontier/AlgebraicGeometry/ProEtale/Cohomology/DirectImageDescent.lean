@@ -88,13 +88,15 @@ for the affine covers that 09BL is stated over.
 * [Stacks Project, Tag 04D6](https://stacks.math.columbia.edu/tag/04D6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -162,3 +164,4 @@ theorem smallProetaleMorphism_pushforward_fullyFaithful_of_coversTop {ι : Type*
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

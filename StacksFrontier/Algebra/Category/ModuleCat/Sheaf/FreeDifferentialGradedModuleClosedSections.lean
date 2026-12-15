@@ -79,13 +79,15 @@ sites — there is none here — and no smallness anywhere.
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets DifferentialGradedModule
 
@@ -185,7 +187,7 @@ omit [HasWeakSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat]
 theorem generatorFamilyOfClosed_closed
     (F : ∀ i : ℤ, degreeFiberSheaf S i ⟶ closedSectionSheaf Q i) (i : ℤ) (U : Cᵒᵖ)
     (s : S.sheaf.obj.obj U) (hs : S.HasDegree U s i) :
-    homSections (Q.complex.d i (i + 1)) U
+    Root.SheafOfModules.homSections (Q.complex.d i (i + 1)) U
         ((generatorFamilyOfClosed S D Q F).app i U s hs) = 0 :=
   ((F i).hom.app U (⟨s, hs⟩ : (degreeFiber S i).obj U)).property
 
@@ -257,3 +259,4 @@ end Universal
 end SheafOfModules
 
 end
+end Stacks

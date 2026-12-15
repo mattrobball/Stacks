@@ -56,15 +56,17 @@ presheaves; it is the canonical-pullback statement composed with
 * [Stacks Project, Tag 03YH](https://stacks.math.columbia.edu/tag/03YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03Y8 for a single morphism.** A surjective flat morphism of algebraic spaces over
 `S` which is locally of finite presentation is an fppf covering family of its target, indexed by
@@ -136,3 +138,4 @@ theorem prop_of_isPullback_of_fppf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

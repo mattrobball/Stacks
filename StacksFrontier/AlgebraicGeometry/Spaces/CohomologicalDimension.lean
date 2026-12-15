@@ -70,18 +70,20 @@ hypothesis `hvanish`.  The complete [Stacks, Tag 072C] — the choices (4)–(5)
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (hA : B.Contains (Spec (.of A))) (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 include hX in
 /-- **The choices (1)–(3) of Stacks 072C.** A quasi-compact, quasi-separated algebraic space
@@ -90,23 +92,23 @@ in the sense of Stacks 03JL. -/
 @[stacks 072C "parts (1)-(3): an affine scheme U, a surjective étale morphism U ⟶ X, and an \
 integer bounding the degrees of its fibres"]
 theorem exists_affine_etale_surjective_cover_hasUniversallyBoundedFibers
-    (hqc : IsQuasiCompactSpace B (Spec (.of A)) hA X)
-    (hqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA hZ X) :
-    ∃ (U : BigFppfOver B (Spec (.of A)) hA) (g : yoneda.obj U ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf g ∧
-        IsEtale B (Spec (.of A)) hA g ∧
-        HasUniversallyBoundedFibers B (Spec (.of A)) hA U g := by
+    (hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ X) :
+    ∃ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) (g : yoneda.obj U ⟶ X),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U) ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+          (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf g ∧
+        IsEtale B (AlgebraicGeometry.Spec (.of A)) hA g ∧
+        HasUniversallyBoundedFibers B (AlgebraicGeometry.Spec (.of A)) hA U g := by
   obtain ⟨U, g, hU, hsurj, het⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (Spec (.of A)) hA X hX).1 hqc
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (AlgebraicGeometry.Spec (.of A)) hA X hX).1 hqc
   refine ⟨U, g, hU, hsurj, het, ?_⟩
-  refine IsReasonableSpace.hasUniversallyBoundedFibers B (Spec (.of A)) hA X
-    (isReasonableSpace_of_isVeryReasonableSpace B (Spec (.of A)) hA X hX
-      (isVeryReasonableSpace_of_isAbsolutelyZariskiLocallyQuasiSeparated B (Spec (.of A)) hA hZ
+  refine IsReasonableSpace.hasUniversallyBoundedFibers B (AlgebraicGeometry.Spec (.of A)) hA X
+    (isReasonableSpace_of_isVeryReasonableSpace B (AlgebraicGeometry.Spec (.of A)) hA X hX
+      (isVeryReasonableSpace_of_isAbsolutelyZariskiLocallyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ
         X hX (isAbsolutelyZariskiLocallyQuasiSeparated_of_isAbsolutelyQuasiSeparated
-          B (Spec (.of A)) hA X hZ hX hqs))) U hU g ?_
-  exact (isEtale_iff_presheaf_of_yoneda B (Spec (.of A)) hA g).1 het
+          B (AlgebraicGeometry.Spec (.of A)) hA X hZ hX hqs))) U hU g ?_
+  exact (isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of A)) hA g).1 het
 
 /-- On a quasi-compact, quasi-separated algebraic space over `Spec A`, if every affine étale
 surjective chart with universally bounded fibres gives a single degree beyond which the
@@ -114,19 +116,19 @@ cohomology over `A` of every quasi-coherent `𝒪_X`-module vanishes, then there
 The chart exists by
 `AlgebraicGeometry.Space.exists_affine_etale_surjective_cover_hasUniversallyBoundedFibers`. -/
 theorem exists_forall_isZero_cohomologyOverBase_of_isQuasiCompactSpace
-    (hqc : IsQuasiCompactSpace B (Spec (.of A)) hA X)
-    (hqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA hZ X)
-    (hvanish : ∀ (U : BigFppfOver B (Spec (.of A)) hA) (g : yoneda.obj U ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U) →
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf g →
-      IsEtale B (Spec (.of A)) hA g →
-      HasUniversallyBoundedFibers B (Spec (.of A)) hA U g →
-      ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX,
-        F.IsQuasicoherentOnSite → ∀ q, N ≤ q →
+    (hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ X)
+    (hvanish : ∀ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) (g : yoneda.obj U ⟶ X),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf g →
+      IsEtale B (AlgebraicGeometry.Spec (.of A)) hA g →
+      HasUniversallyBoundedFibers B (AlgebraicGeometry.Spec (.of A)) hA U g →
+      ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX,
+        (SheafOfModules.IsQuasicoherentOnSite F) → ∀ q, N ≤ q →
           IsZero (cohomologyOverBase.{u, w} A B hA X hX F q)) :
-    ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX,
-      F.IsQuasicoherentOnSite → ∀ q, N ≤ q →
+    ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX,
+      (SheafOfModules.IsQuasicoherentOnSite F) → ∀ q, N ≤ q →
         IsZero (cohomologyOverBase.{u, w} A B hA X hX F q) := by
   obtain ⟨U, g, hU, hsurj, het, hbd⟩ :=
     exists_affine_etale_surjective_cover_hasUniversallyBoundedFibers.{u} A B hA hZ X hX hqc hqs
@@ -139,19 +141,19 @@ Like that statement it takes the vanishing for a chart as the hypothesis `hvanis
 [Stacks, Tag 072C] itself; the unconditional vanishing is
 `AlgebraicGeometry.Space.isZero_sheafH_of_boundsFibreDegrees_of_diagonalComplementQuotient`. -/
 theorem exists_forall_isZero_cohomologyOverBase_of_isCoherent
-    (hqc : IsQuasiCompactSpace B (Spec (.of A)) hA X)
-    (hqs : IsAbsolutelyQuasiSeparated B (Spec (.of A)) hA hZ X)
-    (hvanish : ∀ (U : BigFppfOver B (Spec (.of A)) hA) (g : yoneda.obj U ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U) →
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf g →
-      IsEtale B (Spec (.of A)) hA g →
-      HasUniversallyBoundedFibers B (Spec (.of A)) hA U g →
-      ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX,
-        F.IsQuasicoherentOnSite → ∀ q, N ≤ q →
+    (hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hqs : IsAbsolutelyQuasiSeparated B (AlgebraicGeometry.Spec (.of A)) hA hZ X)
+    (hvanish : ∀ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) (g : yoneda.obj U ⟶ X),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf g →
+      IsEtale B (AlgebraicGeometry.Spec (.of A)) hA g →
+      HasUniversallyBoundedFibers B (AlgebraicGeometry.Spec (.of A)) hA U g →
+      ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX,
+        (SheafOfModules.IsQuasicoherentOnSite F) → ∀ q, N ≤ q →
           IsZero (cohomologyOverBase.{u, w} A B hA X hX F q)) :
-    ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX,
-      IsCoherent B (Spec (.of A)) hA X hX F → ∀ q, N ≤ q →
+    ∃ N : ℕ, ∀ F : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX,
+      IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X hX F → ∀ q, N ≤ q →
         IsZero (cohomologyOverBase.{u, w} A B hA X hX F q) := by
   obtain ⟨N, hN⟩ := exists_forall_isZero_cohomologyOverBase_of_isQuasiCompactSpace.{u, w}
     A B hA hZ X hX hqc hqs hvanish
@@ -160,3 +162,4 @@ theorem exists_forall_isZero_cohomologyOverBase_of_isCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

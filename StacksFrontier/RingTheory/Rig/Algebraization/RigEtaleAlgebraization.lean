@@ -34,6 +34,7 @@ finite type `A`-algebra `C` étale over `Spec(A) ∖ V(I)`.
 * [Stacks Project, Tag 0ALS](https://stacks.math.columbia.edu/tag/0ALS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -124,3 +125,4 @@ public theorem isRigEtale_iff_exists_isEtaleOutside_algEquiv
 end Rig
 
 end
+end Stacks

@@ -128,7 +128,7 @@ instance deRhamSectionsFunctor_additive : (deRhamSectionsFunctor φ).Additive wh
 Rham complex of `Spec φ`, read on global sections degree by degree. -/
 def deRhamSectionsComplex : CochainComplex (ModuleCat.{u} ↥R) ℕ :=
   ((deRhamSectionsFunctor φ).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-    ((Spec.map φ).deRhamComplex)
+    ((Scheme.Hom.deRhamComplex (Spec.map φ)))
 
 /-- The degree-`p` term of the complex of global sections carries the global relative
 differential `p`-forms of `Spec φ`. -/
@@ -141,7 +141,7 @@ theorem deRhamSectionsComplex_X_carrier (p : ℕ) :
 `Ω^•_{Spec A/Spec R}`, read on global sections. -/
 theorem deRhamSectionsComplex_d_apply (p q : ℕ) (x : (deRhamSectionsComplex φ).X p) :
     ((deRhamSectionsComplex φ).d p q).hom x =
-      (((Spec.map φ).deRhamComplex.d p q).val.app (op ⊤) x) :=
+      (((Scheme.Hom.deRhamComplex (Spec.map φ)).d p q).val.app (op ⊤) x) :=
   rfl
 
 /-! ### The base ring acting on global sections -/
@@ -189,7 +189,7 @@ theorem affineBaseRingMap_structureMap_apply (r : ↥R) :
 /-- Equal global functions act equally on global differential forms. This is `congrArg` at the
 one spelling of the scalar action in which the instance is available. -/
 theorem smul_relativeDifferentialForms_congr
-    {s t : ↥((_root_.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
+    {s t : ↥((SheafOfModules.underlyingRingSheaf
       (Spec A).sheaf).obj.obj (op ⊤))} (h : s = t) (p : ℕ)
     (y : ↥((Scheme.Hom.relativeDifferentialForms (Spec.map φ) (p : ℤ)).val.obj (op ⊤))) :
     s • y = t • y :=

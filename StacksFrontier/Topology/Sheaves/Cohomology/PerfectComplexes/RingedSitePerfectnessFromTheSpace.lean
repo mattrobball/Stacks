@@ -57,7 +57,7 @@ stated; the universe of the derived category is left free.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.PerfectComplexes
 
@@ -73,12 +73,12 @@ local notation "sliceEquiv" =>
 structure sheaf.** This is `TopologicalSpace.Opens.sheafOfModulesEquivOverUnit` read backwards
 through the unit of the equivalence. -/
 def sliceEquivInverseUnitIso (V : Opens X.carrier) :
-    (sliceEquiv X V).inverse.obj
+    (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).inverse.obj
         (SheafOfModules.unit (structureSheafOfRings (X.restrict V.isOpenEmbedding))) ≅
       SheafOfModules.unit ((structureSheafOfRings X).over V) :=
-  (sliceEquiv X V).inverse.mapIso
+  (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).inverse.mapIso
       (V.sheafOfModulesEquivOverUnit (structureSheafOfRings X)).symm ≪≫
-    ((sliceEquiv X V).unitIso.app
+    ((AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).unitIso.app
       (SheafOfModules.unit ((structureSheafOfRings X).over V))).symm
 
 /-- **A strictly perfect complex on the open subspace `V` is strictly perfect on the slice over
@@ -90,12 +90,12 @@ one through the plain-retract characterisation of each. This is the inverse dire
 theorem isStrictlyPerfect_of_subspace (V : Opens X.carrier)
     (P : CochainComplex (OXMod.{u, u} (X.restrict V.isOpenEmbedding)) ℤ)
     (hP : StrictlyPerfect.IsStrictlyPerfect P) :
-    _root_.IsStrictlyPerfect ((structureSheafOfRings X).over V)
-      ((Functor.mapHomologicalComplex (sliceEquiv X V).inverse (ComplexShape.up ℤ)).obj P) := by
-  have hP' : _root_.IsStrictlyPerfect
+    IsStrictlyPerfect ((structureSheafOfRings X).over V)
+      ((Functor.mapHomologicalComplex (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).inverse (ComplexShape.up ℤ)).obj P) := by
+  have hP' : IsStrictlyPerfect
       (structureSheafOfRings (X.restrict V.isOpenEmbedding)) P := by
     refine ⟨hP.bounded, fun i => ?_⟩
-    rw [_root_.isDirectSummandOfFiniteFree_iff_free]
+    rw [isDirectSummandOfFiniteFree_iff_free]
     obtain ⟨n, ⟨⟨j, r, hjr⟩⟩⟩ :=
       (StrictlyPerfect.isDirectSummandOfFiniteFree_iff_retract (P.X i)).1 (hP.directSummand i)
     refine ⟨n, j ≫ (StrictlyPerfect.finiteFreeIsoFree _ n).hom,
@@ -108,12 +108,12 @@ theorem isStrictlyPerfect_of_subspace (V : Opens X.carrier)
 a complex on the slice to the subspace and coming back is the complex itself. -/
 def sliceEquivInverseFunctorComplexIso (V : Opens X.carrier)
     (Y : CochainComplex (SheafOfModules.{u} ((structureSheafOfRings X).over V)) ℤ) :
-    (Functor.mapHomologicalComplex (sliceEquiv X V).inverse (ComplexShape.up ℤ)).obj
-        ((Functor.mapHomologicalComplex (sliceEquiv X V).functor (ComplexShape.up ℤ)).obj Y) ≅
+    (Functor.mapHomologicalComplex (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).inverse (ComplexShape.up ℤ)).obj
+        ((Functor.mapHomologicalComplex (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).functor (ComplexShape.up ℤ)).obj Y) ≅
       Y :=
   HomologicalComplex.Hom.isoOfComponents
-    (fun i => ((sliceEquiv X V).unitIso.app (Y.X i)).symm)
-    (fun i j _ => ((sliceEquiv X V).unitIso.symm.hom.naturality (Y.d i j)).symm)
+    (fun i => ((AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).unitIso.app (Y.X i)).symm)
+    (fun i j _ => ((AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X V).unitIso.symm.hom.naturality (Y.d i j)).symm)
 
 /-- The top open is a terminal object of the site of opens: a morphism of opens is an inequality,
 and `U ≤ ⊤` always holds and holds in only one way. -/
@@ -177,11 +177,11 @@ theorem isPerfect_ringedSite_of_isPerfect (K : DerivedCategory (OXMod.{u, u} X))
     have := hq
     refine ⟨_, isStrictlyPerfect_of_subspace X (U i) P hP, ?_⟩
     have hq' : QuasiIso
-        ((Functor.mapHomologicalComplex (sliceEquiv X (U i)).inverse
+        ((Functor.mapHomologicalComplex (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X (U i)).inverse
           (ComplexShape.up ℤ)).map q) :=
-      HomologicalComplex.quasiIso_map_of_preservesHomology q (sliceEquiv X (U i)).inverse
+      HomologicalComplex.quasiIso_map_of_preservesHomology q (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X (U i)).inverse
     have hiso : IsIso (DerivedCategory.Q.map
-        ((Functor.mapHomologicalComplex (sliceEquiv X (U i)).inverse
+        ((Functor.mapHomologicalComplex (AlgebraicGeometry.RingedSpace.PseudoCoherence.sheafOfModulesEquivRestrict X (U i)).inverse
           (ComplexShape.up ℤ)).map q)) :=
       (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 hq'
     exact ⟨@asIso _ _ _ _ _ hiso ≪≫

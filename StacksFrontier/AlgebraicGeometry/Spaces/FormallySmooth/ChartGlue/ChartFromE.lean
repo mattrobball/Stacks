@@ -19,19 +19,21 @@ and of the gluing.
 * `AlgebraicGeometry.Space.ChartGlue.chart_of_etale`: the three properties of the chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartGlue
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {y : Y.obj (op T')}
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- **Relative formal étaleness transports along an isomorphism over `T'`.** -/
 theorem relFormallyEtale_of_iso {E E' : BigFppfOver B S hS} (eT : E ⟶ T') (g₀ : X.obj (op E))
     (h : RelFormallyEtale B S hS T' f y eT g₀) (ι : E' ≅ E) :
@@ -52,7 +54,7 @@ theorem relFormallyEtale_of_iso {E E' : BigFppfOver B S hS} (eT : E ⟶ T') (g�
 
 variable (B S hS T' f y) {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ X)
   (hrep : yoneda.relativelyRepresentable (a ≫ f))
-  {E : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj E)]
+  {E : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj E)]
   (eZ : E ⟶ UZ B S hS T' f y a hrep)
 
 /-- The section of `X` over `Spec Γ(E, ⊤)`. -/
@@ -97,3 +99,4 @@ theorem chart_of_etale (hfa : FormallyEtale a) (hfs : FormallySmooth (a ≫ f))
 end AlgebraicGeometry.Space.ChartGlue
 
 end
+end Stacks

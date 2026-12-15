@@ -75,7 +75,7 @@ Stacks 0EAT itself is `Stacks.Chow.tameSymbolFormula_eq_finprod_norm`.
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v
 
@@ -241,7 +241,7 @@ parameters `π_j` and factorizations `a_i = u_{i,j} π_j^{e_{i,j}}` in `B_j` —
 `∏_𝔮 Norm_{κ(𝔮)/κ(𝔪)}((-1)^{e_i e_j} ū_i^{e_j} ū_j^{-e_i})^{m_𝔮}`,
 
 the product over the maximal ideals of `B`. -/
-noncomputable def symbolValue (P : TameSymbolPreparation a B) [Fintype (MaximalSpectrum B)]
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) [Fintype (MaximalSpectrum B)]
     [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
     (i j : Fin r) : (ResidueField A)ˣ :=
   ∏ q : MaximalSpectrum B,
@@ -262,10 +262,10 @@ unchanged, hence so is the product.
 Independence of the choice of `B` is not proved; see the module docstring. -/
 @[stacks 0EAR "independence of the choice of the local factorizations; independence of the choice
 of B is not proved"]
-theorem symbolValue_eq_of_sameExtension
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_of_sameExtension
     [∀ q : MaximalSpectrum B, IsNoetherianRing (Localization.AtPrime q.asIdeal)]
     [∀ q : MaximalSpectrum B, Ring.KrullDimLE 1 (Localization.AtPrime q.asIdeal)]
-    (P P' : TameSymbolPreparation a B) (i j : Fin r) :
+    (P P' : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r) :
     P.symbolValue i j = P'.symbolValue i j := by
   refine Finset.prod_congr rfl fun q _ => ?_
   congr 1
@@ -296,7 +296,7 @@ theorem normPushforward_apply_eq_symbolValue
     (hinj : Function.Injective (algebraMap A B))
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A B) ≤
       LinearMap.range (Algebra.linearMap A B))
-    {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (i j : Fin r)
+    {r : ℕ} {a : Fin r → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     normPushforward hass symb hinj hquot x y = P.symbolValue i j :=
   normPushforward_apply_eq_of_tameSymbolPreparation hass symb hinj hquot P i j x y hx hy

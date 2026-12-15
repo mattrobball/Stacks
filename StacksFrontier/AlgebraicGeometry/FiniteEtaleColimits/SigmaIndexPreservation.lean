@@ -182,10 +182,10 @@ attribute [local instance high] hasColimitsOfShape_discrete
 types, the base-change functor `FÉt_Y ⥤ FÉt_X` preserves the coequalizer of the two
 index-induced morphisms `∐_{j : κ} A ⇉ ∐_{i : ι} A`. -/
 instance preservesColimit_parallelPair_sigmaIndexMap_finiteEtaleBaseChange
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (A : FiniteEtaleOver Y) {ι κ : Type*} [Finite ι] [Finite κ]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (A : AlgebraicGeometry.FiniteEtaleOver Y) {ι κ : Type*} [Finite ι] [Finite κ]
     (σ τ : κ → ι) :
     PreservesColimit (parallelPair (sigmaIndexMap A σ) (sigmaIndexMap A τ))
-      (finiteEtaleBaseChange f) :=
+      (AlgebraicGeometry.finiteEtaleBaseChange f) :=
   preservesColimit_parallelPair_sigmaIndexMap A σ τ _
 
 /-- **The geometric fibre functor preserves the étale-local coequalizers of Stacks 0BN9.** For a
@@ -193,10 +193,10 @@ geometric point `x` of a scheme `X`, a finite étale cover `A` of `X` and maps `
 finite index types, the fibre functor at `x` preserves the coequalizer of the two index-induced
 morphisms `∐_{j : κ} A ⇉ ∐_{i : ι} A`. -/
 theorem preservesColimit_parallelPair_sigmaIndexMap_finiteEtaleFiberFunctor {X : Scheme.{u}}
-    (x : GeometricPoint X) (A : FiniteEtaleOver X) {ι κ : Type*} [Finite ι] [Finite κ]
+    (x : AlgebraicGeometry.GeometricPoint X) (A : AlgebraicGeometry.FiniteEtaleOver X) {ι κ : Type*} [Finite ι] [Finite κ]
     (σ τ : κ → ι) :
     PreservesColimit (parallelPair (sigmaIndexMap A σ) (sigmaIndexMap A τ))
-      (finiteEtaleFiberFunctor x) :=
+      (AlgebraicGeometry.finiteEtaleFiberFunctor x) :=
   have := preservesFiniteCoproducts_finiteEtaleFiberFunctor x
   preservesColimit_parallelPair_sigmaIndexMap A σ τ _
 

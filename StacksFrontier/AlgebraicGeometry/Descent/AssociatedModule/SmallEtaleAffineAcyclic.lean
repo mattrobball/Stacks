@@ -43,16 +43,18 @@ as the vanishing of the `p`-th right derived functor of the module-valued sectio
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CechSite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The data of the Čech criterion -/
 
@@ -104,17 +106,17 @@ public theorem isAffine_toScheme_piObj {U : SmallEtale B S hS}
         HasProduct (fun a ↦ Over.mk (E.f (j a))) := fun q j ↦
       Stacks.Sites.hasProduct_fibreProducts E (fun _ _ _ ↦ inferInstance) q j
     AlgebraicGeometry.IsAffine ((toScheme B S hS).obj (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) := by
-  let w : SmallEtale B S hS ⥤ Scheme.{u} := toScheme B S hS
+  let w : SmallEtale B S hS ⥤ AlgebraicGeometry.Scheme.{u} := toScheme B S hS
   let A : Fin (p + 1) → Over U := fun a ↦ Over.mk (E.f (i a))
   let _ : AlgebraicGeometry.IsAffine (w.obj U) := hU
   have := preservesLimit_overPost_fibreProducts w E p i
-  have hF : ∀ a, IsAffineHom ((Over.post (X := U) w).obj (A a)).hom := fun a ↦ by
+  have hF : ∀ a, AlgebraicGeometry.IsAffineHom ((Over.post (X := U) w).obj (A a)).hom := fun a ↦ by
     let _ : AlgebraicGeometry.IsAffine ((Over.post (X := U) w).obj (A a)).left := hX (i a)
-    exact isAffineHom_of_isAffine _
-  let _ : IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) w).obj (A a))).hom :=
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
+  let _ : AlgebraicGeometry.IsAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) w).obj (A a))).hom :=
     isAffineHom_over_finiteProduct _ hF
   have haff : AlgebraicGeometry.IsAffine (∏ᶜ (fun a ↦ (Over.post (X := U) w).obj (A a))).left :=
-    isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) w).obj (A a))).hom
+    AlgebraicGeometry.isAffine_of_isAffineHom (∏ᶜ (fun a ↦ (Over.post (X := U) w).obj (A a))).hom
   have e : w.obj (∏ᶜ A).left ≅ (∏ᶜ (fun a ↦ (Over.post (X := U) w).obj (A a))).left :=
     (Over.forget (w.obj U)).mapIso (PreservesProduct.iso (Over.post (X := U) w) A)
   exact AlgebraicGeometry.IsAffine.of_isIso e.hom
@@ -220,8 +222,8 @@ public theorem isZero_sheafH'_restrict_fpqcOverAssociatedSheaf (F : S.Modules)
     IsZero (Sheaf.H'.{u + 1}
       (((toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u} (topology B S hS)
         S.smallEtaleTopology).obj
-        (((Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
-          (Scheme.smallEtaleTopology S) (Scheme.fpqcTopology.{u}.over S)).obj
+        (((AlgebraicGeometry.Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
+          (AlgebraicGeometry.Scheme.smallEtaleTopology S) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj
           (fpqcOverAssociatedSheaf S F))) p V) := by
   have := isContinuous_toEtaleSite B S hS
   refine sheafCohomology_isZero_of_cechCohomology_isZero_of_functor_of_enoughInjectives
@@ -237,14 +239,14 @@ public theorem isZero_sheafH'_restrict_fpqcOverAssociatedSheaf (F : S.Modules)
 /-- The abelian sheaf underlying a quasi-coherent `𝒪`-module on the small étale site is
 isomorphic to the restriction of `𝓕ᵃ`, for `𝓕` its restriction to the small Zariski site. -/
 public def toSheafIsoRestrictFpqcOverAssociatedSheaf
-    (H : SheafOfModules.{u} (structureSheaf B S hS)) (hH : H.IsQuasicoherentOnSite) :
+    (H : SheafOfModules.{u} (structureSheaf B S hS)) (hH : (Stacks.SheafOfModules.IsQuasicoherentOnSite H)) :
     letI : ((restrictModule B S hS).obj H).IsQuasicoherent :=
       isQuasicoherent_restrictModule B S hS H hH
     (SheafOfModules.toSheaf (structureSheaf B S hS)).obj H ≅
       ((toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u} (topology B S hS)
         S.smallEtaleTopology).obj
-        (((Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
-          (Scheme.smallEtaleTopology S) (Scheme.fpqcTopology.{u}.over S)).obj
+        (((AlgebraicGeometry.Scheme.Etale.forget S).sheafPushforwardContinuous AddCommGrpCat.{u}
+          (AlgebraicGeometry.Scheme.smallEtaleTopology S) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)).obj
           (fpqcOverAssociatedSheaf S ((restrictModule B S hS).obj H))) :=
   letI : ((restrictModule B S hS).obj H).IsQuasicoherent :=
     isQuasicoherent_restrictModule B S hS H hH
@@ -264,10 +266,10 @@ H^p(V, 𝓗) = 0.
 ``` -/
 @[sga "4 VII 4.4" "more general"]
 public theorem isZero_rightDerived_evaluation_of_isAffine
-    (H : SheafOfModules.{u} (structureSheaf B S hS)) (hH : H.IsQuasicoherentOnSite)
+    (H : SheafOfModules.{u} (structureSheaf B S hS)) (hH : (Stacks.SheafOfModules.IsQuasicoherentOnSite H))
     (V : SmallEtale B S hS) (hV : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj V)) (p : ℕ)
     (hp : 0 < p) :
-    IsZero (((SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived p).obj
+    IsZero (((_root_.SheafOfModules.evaluation (structureSheaf B S hS) (op V)).rightDerived p).obj
       H) := by
   let : ((restrictModule B S hS).obj H).IsQuasicoherent :=
     isQuasicoherent_restrictModule B S hS H hH
@@ -285,3 +287,4 @@ public theorem isZero_rightDerived_evaluation_of_isAffine
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

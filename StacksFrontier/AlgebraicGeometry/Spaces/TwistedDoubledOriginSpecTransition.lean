@@ -57,13 +57,15 @@ over the first factor: there the twisted summand contributes `τ ≫ p ≫ s = p
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A semilinear automorphism is a candidate gluing isomorphism.** Let `g : T ⟶ S` be a
 morphism whose self-product splits as `T ⨿ T` with second projection `1 ⨿ s`, let `s` be an
@@ -77,13 +79,13 @@ The first three conclusions are precisely the hypotheses `hΘ1`, `hΘ2` and `hΘ
 `AlgebraicGeometry.exists_transition_of_pullbackIso`; only its extensionality hypothesis, which
 is what produces the cocycle condition, is not supplied.  The last conclusion reads `Θ` off
 summandwise, which is what a direct verification of the cocycle condition needs instead. -/
-theorem exists_pullbackIso_of_semilinear {S T V : Scheme.{u}} {g : T ⟶ S} {s : T ⟶ T}
+theorem exists_pullbackIso_of_semilinear {S T V : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S} {s : T ⟶ T}
     (hsplit : IsPullback (coprod.desc (𝟙 T) (𝟙 T)) (coprod.desc (𝟙 T) s) g g)
     (hss : s ≫ s = 𝟙 T) (p : V ⟶ T) (τ : V ⟶ V) [IsIso τ] (hτ : τ ≫ p = p ≫ s) :
     ∃ Θ : pullback (p ≫ g) g ≅ pullback g (p ≫ g),
       Θ.hom ≫ pullback.fst g (p ≫ g) = pullback.fst (p ≫ g) g ≫ p ∧
       Θ.hom ≫ pullback.snd g (p ≫ g) ≫ p = pullback.snd (p ≫ g) g ∧
-      (∀ {Y : Scheme.{u}} (b : V ⟶ Y), τ ≫ b = b →
+      (∀ {Y : AlgebraicGeometry.Scheme.{u}} (b : V ⟶ Y), τ ≫ b = b →
         Θ.hom ≫ pullback.snd g (p ≫ g) ≫ b = pullback.fst (p ≫ g) g ≫ b) ∧
       (isPullback_baseChange_split_of_isPullback hsplit p).isoPullback.hom ≫
           Θ.hom ≫ pullback.snd g (p ≫ g) = coprod.desc (𝟙 V) τ := by
@@ -124,18 +126,18 @@ variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 /-- The Galois automorphism, read on spectra, is an isomorphism, being induced by a ring
 isomorphism. -/
 instance isIso_specGaloisAction (σ : K ≃ₐ[k] K) : IsIso (specGaloisAction k K σ) := by
-  have he : (Scheme.Spec.mapIso σ.toRingEquiv.toCommRingCatIso.op).hom =
+  have he : (AlgebraicGeometry.Scheme.Spec.mapIso σ.toRingEquiv.toCommRingCatIso.op).hom =
       specGaloisAction k K σ := by
     dsimp [specGaloisAction]
     congr 1
   rw [← he]
-  exact (Scheme.Spec.mapIso σ.toRingEquiv.toCommRingCatIso.op).isIso_hom
+  exact (AlgebraicGeometry.Scheme.Spec.mapIso σ.toRingEquiv.toCommRingCatIso.op).isIso_hom
 
 variable [FiniteDimensional k K] [IsGalois k K]
 
 /-- For a degree two extension the Galois automorphism, read on spectra, is an involution. -/
 theorem specGaloisAction_involutive (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) :
-    specGaloisAction k K σ ≫ specGaloisAction k K σ = 𝟙 (Spec (.of K)) := by
+    specGaloisAction k K σ ≫ specGaloisAction k K σ = 𝟙 (AlgebraicGeometry.Spec (.of K)) := by
   have hσsq : σ.trans σ = 1 := by
     change σ * σ = 1
     simpa only [IsGalois.card_aut_eq_finrank, hdegree, pow_two] using
@@ -143,7 +145,7 @@ theorem specGaloisAction_involutive (hdegree : Module.finrank k K = 2) (σ : K �
   have hσring : (σ : K →+* K).comp (σ : K →+* K) = RingHom.id K :=
     RingHom.ext (AlgEquiv.ext_iff.mp hσsq)
   dsimp [specGaloisAction]
-  rw [← Spec.map_comp, ← Spec.map_id, Spec.map_injective.eq_iff, ← CommRingCat.ofHom_comp,
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_injective.eq_iff, ← CommRingCat.ofHom_comp,
     hσring]
   simp
 
@@ -154,7 +156,7 @@ splitting of the self-product is
 `AlgebraicGeometry.TwistedDoubledOrigin.isPullback_specExtension_split` and the involution is
 `AlgebraicGeometry.TwistedDoubledOrigin.specGaloisAction_involutive`. -/
 theorem exists_pullbackIso_of_semilinear_specExtension (hdegree : Module.finrank k K = 2)
-    (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) {V : Scheme.{u}} (p : V ⟶ Spec (.of K)) (τ : V ⟶ V) [IsIso τ]
+    (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) {V : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ AlgebraicGeometry.Spec (.of K)) (τ : V ⟶ V) [IsIso τ]
     (hτ : τ ≫ p = p ≫ specGaloisAction k K σ) :
     ∃ Θ : pullback (p ≫ specExtension k K) (specExtension k K) ≅
         pullback (specExtension k K) (p ≫ specExtension k K),
@@ -162,7 +164,7 @@ theorem exists_pullbackIso_of_semilinear_specExtension (hdegree : Module.finrank
           pullback.fst (p ≫ specExtension k K) (specExtension k K) ≫ p ∧
       Θ.hom ≫ pullback.snd (specExtension k K) (p ≫ specExtension k K) ≫ p =
           pullback.snd (p ≫ specExtension k K) (specExtension k K) ∧
-      (∀ {Y : Scheme.{u}} (b : V ⟶ Y), τ ≫ b = b →
+      (∀ {Y : AlgebraicGeometry.Scheme.{u}} (b : V ⟶ Y), τ ≫ b = b →
         Θ.hom ≫ pullback.snd (specExtension k K) (p ≫ specExtension k K) ≫ b =
           pullback.fst (p ≫ specExtension k K) (specExtension k K) ≫ b) ∧
       (isPullback_specExtension_baseChange_split k K hdegree σ hσ p).isoPullback.hom ≫
@@ -176,3 +178,4 @@ end TwistedDoubledOrigin
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -127,14 +127,14 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules
 
-variable {X : Scheme.{u}} (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
+variable {X : Scheme.{u}} (M : SheafOfModules.{u} (Stacks.structureSheafRing X.toRingedSpace))
   [Stacks.SheafOfModules.IsInvertible X.presheaf
-    (structureSheafRing X.toRingedSpace).property M]
+    (Stacks.structureSheafRing X.toRingedSpace).property M]
 
 /-- A function `h` on an open `T ⊆ X_w` with `h • w|_T = u|_T` is a unit at a point of `T`
 exactly when `u` is nonvanishing there: on `T` the germ of `w` generates the stalk of `M`, so
 the germ of `u` escapes `𝔪ₓ Mₓ` exactly when the germ of `h` is a unit. -/
-theorem mem_basicOpen_iff_of_smul_eq
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.mem_basicOpen_iff_of_smul_eq
     (T : _root_.TopologicalSpace.Opens X.carrier)
     (u w : M.val.obj (op (⊤ : _root_.TopologicalSpace.Opens X.carrier)))
     (hT : T ≤ nonvanishingOpen (X := X.toRingedSpace) M (sectionsOfTop M w))
@@ -157,7 +157,7 @@ theorem mem_basicOpen_iff_of_smul_eq
   exact (isUnit_ringGerm_iff_mem_basicOpen (X := X.toRingedSpace) h x hx).symm
 
 /-- The basic open of a function `h` on `T ⊆ X_w` with `h • w|_T = u|_T` is `X_u ⊓ T`. -/
-theorem basicOpen_eq_inf_nonvanishingOpen_of_smul_eq
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_smul_eq
     (T : _root_.TopologicalSpace.Opens X.carrier)
     (u w : M.val.obj (op (⊤ : _root_.TopologicalSpace.Opens X.carrier)))
     (hT : T ≤ nonvanishingOpen (X := X.toRingedSpace) M (sectionsOfTop M w))
@@ -166,8 +166,8 @@ theorem basicOpen_eq_inf_nonvanishingOpen_of_smul_eq
     X.basicOpen h = nonvanishingOpen (X := X.toRingedSpace) M (sectionsOfTop M u) ⊓ T := by
   refine le_antisymm (fun x hx => ?_) (fun x hx => ?_)
   · have hxT : x ∈ T := X.basicOpen_le h hx
-    exact ⟨(mem_basicOpen_iff_of_smul_eq M T u w hT h hh hxT).mp hx, hxT⟩
-  · exact (mem_basicOpen_iff_of_smul_eq M T u w hT h hh hx.2).mpr hx.1
+    exact ⟨(Stacks.AlgebraicGeometry.Scheme.Modules.mem_basicOpen_iff_of_smul_eq M T u w hT h hh hxT).mp hx, hxT⟩
+  · exact (Stacks.AlgebraicGeometry.Scheme.Modules.mem_basicOpen_iff_of_smul_eq M T u w hT h hh hx.2).mpr hx.1
 
 /-- **The nonvanishing locus of a sum of two global sections of an invertible module is affine
 as soon as the nonvanishing loci of the two summands are.**
@@ -176,7 +176,7 @@ Serre's criterion applied to `T = X_{u + v}`: the section `u + v` trivializes `M
 `u|_T` and `v|_T` are `h₁ • (u + v)|_T` and `h₂ • (u + v)|_T` for unique functions `h₁, h₂` on
 `T`, which then satisfy `h₁ + h₂ = 1` and have basic opens `X_u ⊓ T` and `X_v ⊓ T`, both affine
 by [Stacks, Tag 01PV]. -/
-theorem isAffineOpen_nonvanishingOpen_add
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_nonvanishingOpen_add
     (u v : M.val.obj (op (⊤ : _root_.TopologicalSpace.Opens X.carrier)))
     (hu : IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) M (sectionsOfTop M u)))
     (hv : IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) M (sectionsOfTop M v))) :
@@ -190,8 +190,8 @@ theorem isAffineOpen_nonvanishingOpen_add
     obtain ⟨h, hh⟩ := hbij.surjective ((sectionsOfTop M w).eval (op T))
     replace hh : h • (sectionsOfTop M (u + v)).eval (op T) = (sectionsOfTop M w).eval (op T) := hh
     refine ⟨h, hh, ?_⟩
-    rw [basicOpen_eq_inf_nonvanishingOpen_of_smul_eq M _ w (u + v) le_rfl _ hh]
-    exact isAffineOpen_inf_nonvanishingOpen M (sectionsOfTop M (u + v)) _ hw
+    rw [Stacks.AlgebraicGeometry.Scheme.Modules.basicOpen_eq_inf_nonvanishingOpen_of_smul_eq M _ w (u + v) le_rfl _ hh]
+    exact Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen M (sectionsOfTop M (u + v)) _ hw
   obtain ⟨h₁, hh₁, ha₁⟩ := key u hu
   obtain ⟨h₂, hh₂, ha₂⟩ := key v hv
   have hsum : h₁ + h₂ = 1 := by

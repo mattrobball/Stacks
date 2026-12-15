@@ -52,10 +52,11 @@ the Leibniz rule produces.
 * [Stacks Project, Tag 09KM](https://stacks.math.columbia.edu/tag/09KM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped DirectSum
+open _root_.CategoryTheory
+open scoped _root_.DirectSum
 
 namespace DifferentialGradedModule
 
@@ -198,3 +199,4 @@ theorem acyclic'_eq_acyclic {R : Type u} [CommRing R] (A : DifferentialGradedAlg
 end DifferentialGradedModule
 
 end
+end Stacks

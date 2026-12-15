@@ -62,7 +62,8 @@ clauses is `Dualizing.exists_isDualizingComplex_ubiquity` in
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -140,3 +141,4 @@ theorem exists_isDualizingComplex_int :
   exists_isDualizingComplex_of_isDedekindDomain ℤ
 
 end Dualizing
+end Stacks

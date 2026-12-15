@@ -95,15 +95,17 @@ not a hypothesis of the closedness statement, where the source assumes it.
 * [Stacks Project, Tag 0AVL](https://stacks.math.columbia.edu/tag/0AVL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The left unit constraint `𝒪_X ⊗ F ≅ F` of the sheaf tensor product on a scheme. -/
 abbrev Scheme.Modules.tensorLeftUnitor (F : X.Modules) :
@@ -158,7 +160,7 @@ sheaf `L`, both coherent on a locally Noetherian scheme — so both supports are
 Regularity of `s` is not used: the source assumes it throughout Tag 02P2, but of the
 exceptional subset's two properties only nowhere denseness needs it. -/
 @[stacks 02P2 "the exceptional subset is closed"]
-theorem denominatorIdealBadLocus_isClosed [IsLocallyNoetherian X]
+theorem denominatorIdealBadLocus_isClosed [AlgebraicGeometry.IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L) :
     IsClosed (denominatorIdealBadLocus X L s) := by
@@ -194,16 +196,16 @@ theorem denominatorIdealSmul_inclusion_mono : Mono (denominatorIdealSmulι X L F
 
 /-- The stalk map of a surjective-on-stalks morphism followed by an isomorphism is surjective. -/
 private theorem surjective_stalkLinearMap_comp_hom {A B C : X.Modules} (f : A ⟶ B) (e : B ≅ C)
-    (x : X) (hf : Function.Surjective (stalkLinearMap _ _ f x)) :
-    Function.Surjective (stalkLinearMap _ _ (f ≫ e.hom) x) := by
-  rw [show stalkLinearMap _ _ (f ≫ e.hom) x =
-    stalkLinearMap _ _ e.hom x ∘ stalkLinearMap _ _ f x from
+    (x : X) (hf : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ f x)) :
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (f ≫ e.hom) x) := by
+  rw [show Root.AlgebraicGeometry.stalkLinearMap _ _ (f ≫ e.hom) x =
+    Root.AlgebraicGeometry.stalkLinearMap _ _ e.hom x ∘ Root.AlgebraicGeometry.stalkLinearMap _ _ f x from
       funext (Scheme.Modules.stalkLinearMap_comp _ _ x)]
   exact (Scheme.Modules.surjective_stalkLinearMap_of_section _ e.inv e.inv_hom_id x).comp hf
 
 /-- The cokernel of `f` is supported in `T` if the stalk map of `f` is surjective off `T`. -/
 private theorem supp_cokernel_subset_of_surjective {A B : X.Modules} (f : A ⟶ B) {T : Set X}
-    (h : ∀ x, x ∉ T → Function.Surjective (stalkLinearMap _ _ f x)) :
+    (h : ∀ x, x ∉ T → Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ f x)) :
     SheafOfModules.supp (cokernel f) ⊆ T := fun x hx =>
   by_contra fun hnot =>
     ((Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel f x).1 (h x hnot)) hx
@@ -211,8 +213,8 @@ private theorem supp_cokernel_subset_of_surjective {A B : X.Modules} (f : A ⟶ 
 /-- The stalk map of the action of the denominator ideal on `F` is surjective at every point at
 which the stalk map of the ideal inclusion is. -/
 theorem surjective_stalkLinearMap_denominatorIdealTensorAction (x : X)
-    (hι : Function.Surjective (stalkLinearMap _ _ (denominatorIdealι X L s) x)) :
-    Function.Surjective (stalkLinearMap _ _ (denominatorIdealTensorAction X L F s) x) :=
+    (hι : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealι X L s) x)) :
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealTensorAction X L F s) x) :=
   surjective_stalkLinearMap_comp_hom X _ (Scheme.Modules.tensorLeftUnitor X F) x
     (surjective_stalkLinearMap_tensorRightMap (denominatorIdealι X L s) F x hι)
 
@@ -226,7 +228,7 @@ theorem denominatorIdealSmul_inclusion_support :
     SheafOfModules.supp (cokernel (denominatorIdealSmulι X L F s)) ⊆
       denominatorIdealBadLocus X L s := by
   refine supp_cokernel_subset_of_surjective X _ fun x hnot => ?_
-  have hι : Function.Surjective (stalkLinearMap _ _ (denominatorIdealι X L s) x) :=
+  have hι : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealι X L s) x) :=
     (Scheme.Modules.surjective_stalkLinearMap_iff_notMem_supp_cokernel
       (denominatorIdealι X L s) x).2 fun h => hnot (Or.inl h)
   have hfac : Abelian.factorThruImage (denominatorIdealTensorAction X L F s) ≫
@@ -240,8 +242,8 @@ theorem denominatorIdealSmul_inclusion_support :
 /-- The stalk map of multiplication by `s` on `I ⊗ F` is surjective at every point at which the
 stalk map of multiplication by `s` on the ideal is. -/
 theorem surjective_stalkLinearMap_denominatorIdealTensorMul (x : X)
-    (hμ : Function.Surjective (stalkLinearMap _ _ (denominatorIdealMul X L s) x)) :
-    Function.Surjective (stalkLinearMap _ _ (denominatorIdealTensorMul X L F s) x) :=
+    (hμ : Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealMul X L s) x)) :
+    Function.Surjective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealTensorMul X L F s) x) :=
   surjective_stalkLinearMap_comp_hom X _ (Scheme.Modules.tensorBraiding X L F) x
     (surjective_stalkLinearMap_tensorRightMap (denominatorIdealMul X L s) F x hμ)
 
@@ -264,11 +266,11 @@ support without embedded associated points, every associated point is the generi
 irreducible component of the support, hence of `X` ([Stacks, Tag 05AL]); the exceptional subset
 is closed and nowhere dense, and a generic point of an irreducible component of a locally
 Noetherian scheme avoids every such subset. -/
-theorem notMem_denominatorIdealBadLocus_of_mem_associatedPoints [IsLocallyNoetherian X]
+theorem notMem_denominatorIdealBadLocus_of_mem_associatedPoints [AlgebraicGeometry.IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : SheafOfModules.supp F = Set.univ)
     (x : X) (hx : x ∈ Stacks.Divisors.associatedPoints F) :
     x ∉ denominatorIdealBadLocus X L s := by
@@ -290,8 +292,8 @@ theorem notMem_denominatorIdealBadLocus_of_mem_associatedPoints [IsLocallyNoethe
 /-- The stalk map of the action of the denominator ideal on `F` is injective at every point at
 which the stalk map of the ideal inclusion is bijective. -/
 theorem injective_stalkLinearMap_denominatorIdealTensorAction (x : X)
-    (hι : Function.Bijective (stalkLinearMap _ _ (denominatorIdealι X L s) x)) :
-    Function.Injective (stalkLinearMap _ _ (denominatorIdealTensorAction X L F s) x) :=
+    (hι : Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealι X L s) x)) :
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealTensorAction X L F s) x) :=
   Scheme.Modules.injective_stalkLinearMap_comp
     (Scheme.Modules.tensorRightMap (denominatorIdealι X L s) F)
     (Scheme.Modules.tensorLeftUnitor X F).hom x
@@ -303,8 +305,8 @@ theorem injective_stalkLinearMap_denominatorIdealTensorAction (x : X)
 /-- The stalk map of multiplication by `s` on `I ⊗ F` is injective at every point at which the
 stalk map of multiplication by `s` on the ideal is bijective. -/
 theorem injective_stalkLinearMap_denominatorIdealTensorMul (x : X)
-    (hμ : Function.Bijective (stalkLinearMap _ _ (denominatorIdealMul X L s) x)) :
-    Function.Injective (stalkLinearMap _ _ (denominatorIdealTensorMul X L F s) x) :=
+    (hμ : Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealMul X L s) x)) :
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealTensorMul X L F s) x) :=
   Scheme.Modules.injective_stalkLinearMap_comp
     (Scheme.Modules.tensorRightMap (denominatorIdealMul X L s) F)
     (Scheme.Modules.tensorBraiding X L F).hom x
@@ -322,11 +324,11 @@ exceptional subset; hence the stalk map of either kernel inclusion vanishes ther
 the stalk map of the composite with the other morphism. A morphism into a quasi-coherent module
 vanishing on the stalks at the associated points of that module is zero ([Stacks, Tag 0AVL]),
 and for the composite with values in `F ⊗ L` the invertible factor is cancelled first. -/
-theorem denominatorIdeal_kernel_comp_eq_zero [IsLocallyNoetherian X]
+theorem denominatorIdeal_kernel_comp_eq_zero [AlgebraicGeometry.IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : SheafOfModules.supp F = Set.univ) :
     kernel.ι (denominatorIdealTensorAction X L F s) ≫ denominatorIdealTensorMul X L F s = 0 ∧
       kernel.ι (denominatorIdealTensorMul X L F s) ≫
@@ -352,8 +354,8 @@ theorem denominatorIdeal_kernel_comp_eq_zero [IsLocallyNoetherian X]
   have _ : (kernel (denominatorIdealTensorAction X L F s)).IsQuasicoherent := inferInstance
   have _ : (kernel (denominatorIdealTensorMul X L F s)).IsQuasicoherent := inferInstance
   have key : ∀ x ∈ Stacks.Divisors.associatedPoints F,
-      Function.Injective (stalkLinearMap _ _ (denominatorIdealTensorAction X L F s) x) ∧
-        Function.Injective (stalkLinearMap _ _ (denominatorIdealTensorMul X L F s) x) := by
+      Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealTensorAction X L F s) x) ∧
+        Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ (denominatorIdealTensorMul X L F s) x) := by
     intro x hx
     have hx' :=
       notMem_denominatorIdealBadLocus_of_mem_associatedPoints X L F s hL hs hF hSupp x hx
@@ -364,7 +366,7 @@ theorem denominatorIdeal_kernel_comp_eq_zero [IsLocallyNoetherian X]
         (Scheme.Modules.bijective_stalkLinearMap_of_notMem_supp_cokernel _ hmμ x
           fun h => hx' (Or.inr h))⟩
   have hker : ∀ {A B C : X.Modules} (f : A ⟶ B) (g : A ⟶ C) (x : X),
-      Function.Injective (stalkLinearMap _ _ f x) →
+      Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ f x) →
         (Scheme.Modules.stalkFunctor X x).map (kernel.ι f ≫ g) = 0 := by
     intro A B C f g x hf
     refine ((Scheme.Modules.stalkFunctor X x).map_comp _ _).trans ?_
@@ -384,30 +386,30 @@ factorisation of the action map through its image is multiplication by `s` on `I
 factorisation is an epimorphism the identity determines the map, so this is the canonical map and
 not an arbitrary one. -/
 @[stacks 02P2 "the second canonical map"]
-def denominatorIdealSmulMul [IsLocallyNoetherian X]
+def denominatorIdealSmulMul [AlgebraicGeometry.IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : SheafOfModules.supp F = Set.univ) :
     { f : denominatorIdealSmul X L F s ⟶ Scheme.Modules.tensorObj F L //
       Abelian.factorThruImage (denominatorIdealTensorAction X L F s) ≫ f =
         denominatorIdealTensorMul X L F s } :=
-  ⟨Abelian.imageDesc (denominatorIdealTensorAction X L F s) (denominatorIdealTensorMul X L F s)
+  ⟨CategoryTheory.Abelian.imageDesc (denominatorIdealTensorAction X L F s) (denominatorIdealTensorMul X L F s)
       (denominatorIdeal_kernel_comp_eq_zero X L F s hL hs hF hSupp).1,
-    Abelian.factorThruImage_imageDesc _ _ _⟩
+    CategoryTheory.Abelian.factorThruImage_imageDesc _ _ _⟩
 
 /-- The second canonical map is injective: the two maps out of `I ⊗ F` have the same kernel, so
 the descents of each along the other's image factorisation are mutually inverse. -/
 @[stacks 02P2 "injectivity of the second map"]
-theorem denominatorIdealSmulMul_mono [IsLocallyNoetherian X]
+theorem denominatorIdealSmulMul_mono [AlgebraicGeometry.IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : SheafOfModules.supp F = Set.univ) :
     Mono (denominatorIdealSmulMul X L F s hL hs hF hSupp).val :=
-  Abelian.mono_imageDesc _ _
+  CategoryTheory.Abelian.mono_imageDesc _ _
     (denominatorIdeal_kernel_comp_eq_zero X L F s hL hs hF hSupp).1
     (denominatorIdeal_kernel_comp_eq_zero X L F s hL hs hF hSupp).2
 
@@ -418,11 +420,11 @@ tensoring with `F` and composing with the symmetry keeps it so, and multiplicati
 `I ⊗ F` factors through `I · F`, so the stalk map of the second canonical map is surjective
 there as well. -/
 @[stacks 02P2 "support of the second cokernel"]
-theorem denominatorIdealSmulMul_cokernel_support [IsLocallyNoetherian X]
+theorem denominatorIdealSmulMul_cokernel_support [AlgebraicGeometry.IsLocallyNoetherian X]
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L)
     (hs : IsRegularMeromorphicSection X.sheaf L s)
-    [F.IsCoherent] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
+    [(Root.SheafOfModules.IsCoherent F)] (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : SheafOfModules.supp F = Set.univ) :
     SheafOfModules.supp (cokernel (denominatorIdealSmulMul X L F s hL hs hF hSupp).val) ⊆
       denominatorIdealBadLocus X L s := by
@@ -437,3 +439,4 @@ theorem denominatorIdealSmulMul_cokernel_support [IsLocallyNoetherian X]
 end AlgebraicGeometry
 
 end
+end Stacks

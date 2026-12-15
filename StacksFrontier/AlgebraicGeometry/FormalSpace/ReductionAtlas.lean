@@ -40,15 +40,17 @@ monomorphic right leg each of whose sections lifts locally is cartesian.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Charts of a formal algebraic space through a prescribed point -/
 
@@ -67,7 +69,7 @@ theorem exists_factorization_through_point_uliftYoneda
       m ≫ (f i).hom = (uliftYoneda.{u + 1}).map b ≫ g ∧
         (BigFppfOver.toScheme B S hS).map b y = x := by
   classical
-  have hmem := Sheaf.iSup_imageSieve_mem_of_isLocallySurjective_sigmaDesc
+  have hmem := CategoryTheory.Sheaf.iSup_imageSieve_mem_of_isLocallySurjective_sigmaDesc
     (BigFppfOver.topology B S hS) Xi X f hcover a (uliftYonedaEquiv g)
   obtain ⟨T, b, y, hb, hy⟩ := exists_mem_sieve_point B S hS hmem x
   simp only [iSup, Sieve.sSup_apply, Set.mem_range] at hb
@@ -90,8 +92,8 @@ theorem exists_etale_affine_chart_through_point
     (hm : m ≫ fi.hom = (uliftYoneda.{u + 1}).map b ≫ g)
     (y : (BigFppfOver.toScheme B S hS).obj T) :
     ∃ (A : BigFppfOver B S hS) (c : A ⟶ a) (φ : (uliftYoneda.{u + 1}).obj A ⟶ Xi.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map c) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c) ∧
           (BigFppfOver.toScheme B S hS).map b y ∈
               Set.range ((BigFppfOver.toScheme B S hS).map c) ∧
             φ ≫ fi.hom = (uliftYoneda.{u + 1}).map c ≫ g := by
@@ -100,19 +102,19 @@ theorem exists_etale_affine_chart_through_point
   let ca : Ua ⟶ a := (uliftYoneda.{u + 1}).preimage (t ≫ pullback.fst g fi.hom)
   have hcaeq : (uliftYoneda.{u + 1}).map ca = t ≫ pullback.fst g fi.hom :=
     (uliftYoneda.{u + 1}).map_preimage _
-  have hcaP : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
+  have hcaP : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) ca :=
     MorphismProperty.of_relative_map (F := uliftYoneda.{u + 1})
       (by rw [hcaeq]; exact het a g Ua t hte)
-  have : Etale ((BigFppfOver.toScheme B S hS).map ca) := hcaP
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ca) := hcaP
   have hφa : (t ≫ pullback.snd g fi.hom) ≫ fi.hom =
       (uliftYoneda.{u + 1}).map ca ≫ g := by
     rw [hcaeq, Category.assoc, Category.assoc, pullback.condition]
-  let θ : (uliftYoneda.{u + 1}).obj T ⟶ pullback g fi.hom :=
+  let θ : (uliftYoneda.{u + 1}).obj T ⟶ Limits.pullback g fi.hom :=
     pullback.lift ((uliftYoneda.{u + 1}).map b) m hm.symm
   have hθf : θ ≫ pullback.fst g fi.hom = (uliftYoneda.{u + 1}).map b :=
     pullback.lift_fst _ _ _
-  have hprs : Surjective ((BigFppfOver.toScheme B S hS).map (hts.rep.snd θ)) :=
+  have hprs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hts.rep.snd θ)) :=
     hts.property_snd θ
   let ra : hts.rep.pullback θ ⟶ Ua := (uliftYoneda.{u + 1}).preimage (hts.rep.fst θ)
   have hra : ra ≫ ca = hts.rep.snd θ ≫ b := by
@@ -179,10 +181,10 @@ private theorem isPullback_of_mono_of_local_lift_sheaf
               snd.hom.app (Opposite.op T') z = G.obj.map h.op y) :
     IsPullback fst snd f g := by
   let J := BigFppfOver.topology B S hS
-  let θ : P ⟶ pullback f g := pullback.lift fst snd hcomm
+  let θ : P ⟶ Limits.pullback f g := pullback.lift fst snd hcomm
   have hθsnd : θ ≫ pullback.snd f g = snd := pullback.lift_snd _ _ _
   have hθfst : θ ≫ pullback.fst f g = fst := pullback.lift_fst _ _ _
-  have hθapp : ∀ {Q : FppfSheaf B S hS} (p : pullback f g ⟶ Q) (q : P ⟶ Q), θ ≫ p = q →
+  have hθapp : ∀ {Q : FppfSheaf B S hS} (p : Limits.pullback f g ⟶ Q) (q : P ⟶ Q), θ ≫ p = q →
       ∀ (T : (BigFppfOver B S hS)ᵒᵖ) (z : P.obj.obj T),
         p.hom.app T (θ.hom.app T z) = q.hom.app T z := fun p q h T z ↦ by
     simpa using ConcreteCategory.congr_hom (congr_app (congrArg (·.hom) h) T) z
@@ -251,3 +253,4 @@ theorem mono_uliftYoneda_map {V W : BigFppfOver B S hS} (p : V ⟶ W) (hp : Mono
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

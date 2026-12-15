@@ -124,7 +124,7 @@ noncomputable section
 attribute [local instance] RingHomInvPair.of_ringEquiv
 attribute [local instance] RingHomInvPair.of_ringEquiv_symm
 
-open AlgebraicGeometry Module.FiniteLength
+open AlgebraicGeometry _root_.Stacks.Module.FiniteLength
 
 universe u v w
 
@@ -150,8 +150,8 @@ theorem periodicGamma_determinantRestrictScalarsEquiv
     (φ ψ : M →ₗ[R] M) (hψφ : Function.Exact ψ φ) (hM : IsFiniteLength R M)
     (a : determinant R (LinearMap.range ψ)) (b : determinant R (LinearMap.range φ)) :
     determinantRestrictScalarsEquiv hκ hM
-        (periodicGamma φ ψ hψφ hM (TensorProduct.tmul (IsLocalRing.ResidueField R) a b)) =
-      periodicGamma (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hψφ
+        (AlgebraicGeometry.periodicGamma φ ψ hψφ hM (TensorProduct.tmul (IsLocalRing.ResidueField R) a b)) =
+      AlgebraicGeometry.periodicGamma (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hψφ
         (isFiniteLength_restrictScalars hκ hM)
         (TensorProduct.tmul (IsLocalRing.ResidueField R₀)
           (determinantRestrictScalarsEquiv hκ
@@ -180,17 +180,17 @@ theorem map_periodicDeterminant_restrictScalars
     (φ ψ : M →ₗ[R] M) (hφψ : Function.Exact φ ψ) (hψφ : Function.Exact ψ φ)
     (hM : IsFiniteLength R M) :
     Units.map (IsLocalRing.ResidueField.map (algebraMap R₀ R)).toMonoidHom
-        (periodicDeterminant (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hφψ hψφ
+        (AlgebraicGeometry.periodicDeterminant (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hφψ hψφ
         (isFiniteLength_restrictScalars hκ hM)) =
-      periodicDeterminant φ ψ hφψ hψφ hM := by
+      AlgebraicGeometry.periodicDeterminant φ ψ hφψ hψφ hM := by
   let ρ := RingEquiv.ofBijective (IsLocalRing.ResidueField.map (algebraMap R₀ R)) hκ
   let hM₀ := isFiniteLength_restrictScalars hκ hM
-  let d₀ := periodicDeterminant (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hφψ hψφ hM₀
+  let d₀ := AlgebraicGeometry.periodicDeterminant (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hφψ hψφ hM₀
   have hlenφ := moduleLength_restrictScalars hκ
     (hM.of_injective (LinearMap.range φ).subtype_injective)
   have hlenψ := moduleLength_restrictScalars hκ
     (hM.of_injective (LinearMap.range ψ).subtype_injective)
-  apply eq_periodicDeterminant
+  apply AlgebraicGeometry.eq_periodicDeterminant
   unfold AlgebraicGeometry.IsPeriodicDeterminant
   apply TensorProduct.ext'
   intro a b
@@ -199,7 +199,7 @@ theorem map_periodicDeterminant_restrictScalars
     LinearMap.smul_apply, map_smulₛₗ]
   rw [periodicGamma_determinantRestrictScalarsEquiv,
     periodicGamma_determinantRestrictScalarsEquiv]
-  have hd := LinearMap.congr_fun (periodicDeterminant_spec
+  have hd := LinearMap.congr_fun (AlgebraicGeometry.periodicDeterminant_spec
     (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hφψ hψφ hM₀)
       (TensorProduct.tmul (IsLocalRing.ResidueField R₀)
         (determinantRestrictScalarsEquiv hκ
@@ -240,9 +240,9 @@ def symbolOfPeriodicMaps (φ ψ : M →ₗ[A] M) (hφ : Function.Injective φ)
     (hψ : Function.Injective ψ)
     (hcomm : LinearMap.range (φ ∘ₗ ψ) = LinearMap.range (ψ ∘ₗ φ))
     (hdim : Module.supportDim A M = 1) : (IsLocalRing.ResidueField A)ˣ :=
-  periodicDeterminant (periodicQuotientPhi φ ψ hcomm) (periodicQuotientPsi φ ψ hcomm)
-    (exact_periodicQuotient_phi_psi φ ψ hψ hcomm)
-    (exact_periodicQuotient_psi_phi φ ψ hφ hcomm)
+  AlgebraicGeometry.periodicDeterminant (AlgebraicGeometry.periodicQuotientPhi φ ψ hcomm) (AlgebraicGeometry.periodicQuotientPsi φ ψ hcomm)
+    (AlgebraicGeometry.exact_periodicQuotient_phi_psi φ ψ hψ hcomm)
+    (AlgebraicGeometry.exact_periodicQuotient_psi_phi φ ψ hφ hcomm)
     (Module.isFiniteLength_quotient_range_of_injective (φ ∘ₗ ψ) (hφ.comp hψ) hdim)
 
 /-- The symbol depends on its two endomorphisms only through the endomorphisms, not through the
@@ -274,7 +274,7 @@ definition; the point of the statement is that the right-hand side has the two d
 arguments. -/
 theorem moduleSymbol_eq_symbolOfPeriodicMaps (a b : A) (ha : IsSMulRegular M a)
     (hb : IsSMulRegular M b) (hdim : Module.supportDim A M = 1) :
-    moduleSymbol (M := M) a b ha hb hdim =
+    AlgebraicGeometry.moduleSymbol (M := M) a b ha hb hdim =
       symbolOfPeriodicMaps (LinearMap.lsmul A M a) (LinearMap.lsmul A M b) ha hb
         (range_lsmul_comp_eq a b) hdim := rfl
 
@@ -289,8 +289,8 @@ theorem moduleSymbol_eq_of_linearEquiv {N : Type*} [AddCommGroup N] [Module A N]
     [Module.Finite A N] (e : M ≃ₗ[A] N) (a b : A) (ha : IsSMulRegular M a)
     (hb : IsSMulRegular M b) (ha' : IsSMulRegular N a) (hb' : IsSMulRegular N b)
     (hdim : Module.supportDim A M = 1) (hdim' : Module.supportDim A N = 1) :
-    moduleSymbol (M := M) a b ha hb hdim = moduleSymbol (M := N) a b ha' hb' hdim' := by
-  refine moduleSymbol_eq_of_ker_coker_supportDim_le_zero e.toLinearMap a b ha hb ha' hb'
+    AlgebraicGeometry.moduleSymbol (M := M) a b ha hb hdim = AlgebraicGeometry.moduleSymbol (M := N) a b ha' hb' hdim' := by
+  refine AlgebraicGeometry.moduleSymbol_eq_of_ker_coker_supportDim_le_zero e.toLinearMap a b ha hb ha' hb'
     hdim hdim' ?_ ?_
   · have : Subsingleton (LinearMap.ker e.toLinearMap) := by
       rw [LinearMap.ker_eq_bot.mpr e.injective]
@@ -328,9 +328,9 @@ theorem map_symbolOfPeriodicMaps_restrictScalars
         (symbolOfPeriodicMaps (φ.restrictScalars R₀) (ψ.restrictScalars R₀) hφ hψ hcomm₀
           hdim₀) =
       symbolOfPeriodicMaps φ ψ hφ hψ hcomm hdim :=
-  map_periodicDeterminant_restrictScalars hκ (periodicQuotientPhi φ ψ hcomm)
-    (periodicQuotientPsi φ ψ hcomm) (exact_periodicQuotient_phi_psi φ ψ hψ hcomm)
-    (exact_periodicQuotient_psi_phi φ ψ hφ hcomm)
+  map_periodicDeterminant_restrictScalars hκ (AlgebraicGeometry.periodicQuotientPhi φ ψ hcomm)
+    (AlgebraicGeometry.periodicQuotientPsi φ ψ hcomm) (AlgebraicGeometry.exact_periodicQuotient_phi_psi φ ψ hψ hcomm)
+    (AlgebraicGeometry.exact_periodicQuotient_psi_phi φ ψ hφ hcomm)
     (Module.isFiniteLength_quotient_range_of_injective (φ ∘ₗ ψ) (hφ.comp hψ) hdim)
 
 omit [IsNoetherianRing R₀] [IsLocalRing R₀] [IsNoetherianRing R] [IsLocalRing R]
@@ -351,8 +351,8 @@ theorem map_moduleSymbol_restrictScalars
     (ha : IsSMulRegular M (algebraMap R₀ R a)) (hb : IsSMulRegular M (algebraMap R₀ R b))
     (hdim₀ : Module.supportDim R₀ M = 1) (hdim : Module.supportDim R M = 1) :
     Units.map (IsLocalRing.ResidueField.map (algebraMap R₀ R)).toMonoidHom
-        (moduleSymbol (M := M) a b ha₀ hb₀ hdim₀) =
-      moduleSymbol (M := M) (algebraMap R₀ R a) (algebraMap R₀ R b) ha hb hdim := by
+        (AlgebraicGeometry.moduleSymbol (M := M) a b ha₀ hb₀ hdim₀) =
+      AlgebraicGeometry.moduleSymbol (M := M) (algebraMap R₀ R a) (algebraMap R₀ R b) ha hb hdim := by
   rw [moduleSymbol_eq_symbolOfPeriodicMaps, moduleSymbol_eq_symbolOfPeriodicMaps,
     symbolOfPeriodicMaps_congr (lsmul_restrictScalars (R := R) (M := M) a)
       (lsmul_restrictScalars (R := R) (M := M) b) ha₀ hb₀ (range_lsmul_comp_eq a b) ha hb
@@ -384,8 +384,8 @@ theorem map_moduleSymbol_ringEquiv (ε : A ≃+* B) (a b : A)
     (ha' : IsSMulRegular B (ε a)) (hb' : IsSMulRegular B (ε b))
     (hdim : Module.supportDim A A = 1) (hdim' : Module.supportDim B B = 1) :
     Units.map (IsLocalRing.ResidueField.mapEquiv ε).toMonoidHom
-        (moduleSymbol (M := A) a b ha hb hdim) =
-      moduleSymbol (M := B) (ε a) (ε b) ha' hb' hdim' := by
+        (AlgebraicGeometry.moduleSymbol (M := A) a b ha hb hdim) =
+      AlgebraicGeometry.moduleSymbol (M := B) (ε a) (ε b) ha' hb' hdim' := by
   let _ : Algebra A B := ε.toRingHom.toAlgebra
   have _ : IsLocalHom (algebraMap A B) := ε.surjective.isLocalHom
   have _ : Module.Finite A B :=
@@ -444,7 +444,7 @@ for an element together with a proof of regularity. -/
 theorem tameSymbolData_regularFractionUnit (hdim : ringKrullDim A = 1)
     (T : AlgebraicGeometry.TameSymbol (K := K) hdim) (a c : nonZeroDivisors A) :
     T (regularFractionUnit (Q := K) a) (regularFractionUnit (Q := K) c) =
-      moduleSymbol (M := A) (a : A) (c : A)
+      AlgebraicGeometry.moduleSymbol (M := A) (a : A) (c : A)
         (isRegular_iff_mem_nonZeroDivisors.mpr a.property).isSMulRegular
         (isRegular_iff_mem_nonZeroDivisors.mpr c.property).isSMulRegular
         ((Module.supportDim_self_eq_ringKrullDim A).trans hdim) :=
@@ -478,7 +478,7 @@ theorem tameSymbolData_eq (hdim : ringKrullDim A = 1)
 /-- Every term of `AlgebraicGeometry.TameSymbol` is the tame symbol of Stacks 02Q1. -/
 theorem eq_tameSymbol (hdim : ringKrullDim A = 1)
     (T : AlgebraicGeometry.TameSymbol (K := K) hdim) (f g : Kˣ) :
-    T f g = tameSymbol (K := K) hdim f g :=
+    T f g = AlgebraicGeometry.tameSymbol (K := K) hdim f g :=
   tameSymbolData_eq hdim T _ f g
 
 end TameSymbolUnique
@@ -526,12 +526,12 @@ def tameSymbolTransport (ε : A ≃+* B) (η : K ≃+* L)
     (hA : ringKrullDim A = 1) (hB : ringKrullDim B = 1) :
     AlgebraicGeometry.TameSymbol (A := B) (K := L) hB where
   toFun x y := Units.map (IsLocalRing.ResidueField.mapEquiv ε).toMonoidHom
-    (tameSymbol (K := K) hA (Units.map (η.symm : L →+* K).toMonoidHom x)
+    (AlgebraicGeometry.tameSymbol (K := K) hA (Units.map (η.symm : L →+* K).toMonoidHom x)
       (Units.map (η.symm : L →+* K).toMonoidHom y))
   map_mul_left x x' y := by
-    rw [map_mul, (tameSymbol (K := K) hA).map_mul_left, map_mul]
+    rw [map_mul, (AlgebraicGeometry.tameSymbol (K := K) hA).map_mul_left, map_mul]
   map_mul_right x y y' := by
-    rw [map_mul, (tameSymbol (K := K) hA).map_mul_right, map_mul]
+    rw [map_mul, (AlgebraicGeometry.tameSymbol (K := K) hA).map_mul_right, map_mul]
   eq_moduleSymbol y₁ y₂ hy₁ hy₂ := by
     have hu : ∀ (y : B) (hy : IsRegular y),
         Units.map (η.symm : L →+* K).toMonoidHom
@@ -543,7 +543,7 @@ def tameSymbolTransport (ε : A ≃+* B) (η : K ≃+* L)
       intro y hy
       exact Units.ext (ringEquiv_symm_algebraMap ε η hcompat y)
     rw [hu y₁ hy₁, hu y₂ hy₂,
-      (tameSymbol (K := K) hA).eq_moduleSymbol (ε.symm y₁) (ε.symm y₂)
+      (AlgebraicGeometry.tameSymbol (K := K) hA).eq_moduleSymbol (ε.symm y₁) (ε.symm y₂)
         (isRegular_ringEquiv_symm ε hy₁) (isRegular_ringEquiv_symm ε hy₂),
       map_moduleSymbol_ringEquiv ε (ε.symm y₁) (ε.symm y₂) _ _
         (by rw [ε.apply_symm_apply]; exact hy₁.isSMulRegular)
@@ -563,8 +563,8 @@ theorem map_tameSymbol_ringEquiv (ε : A ≃+* B) (η : K ≃+* L)
     (hcompat : ∀ a : A, η (algebraMap A K a) = algebraMap B L (ε a))
     (hA : ringKrullDim A = 1) (hB : ringKrullDim B = 1) (f g : Kˣ) :
     Units.map (IsLocalRing.ResidueField.mapEquiv ε).toMonoidHom
-        (tameSymbol (K := K) hA f g) =
-      tameSymbol (K := L) hB (Units.map (η : K →+* L).toMonoidHom f)
+        (AlgebraicGeometry.tameSymbol (K := K) hA f g) =
+      AlgebraicGeometry.tameSymbol (K := L) hB (Units.map (η : K →+* L).toMonoidHom f)
         (Units.map (η : K →+* L).toMonoidHom g) := by
   have h := eq_tameSymbol hB (tameSymbolTransport ε η hcompat hA hB)
     (Units.map (η : K →+* L).toMonoidHom f) (Units.map (η : K →+* L).toMonoidHom g)
@@ -572,7 +572,7 @@ theorem map_tameSymbol_ringEquiv (ε : A ≃+* B) (η : K ≃+* L)
   have hinv : ∀ u : Kˣ, Units.map (η.symm : L →+* K).toMonoidHom
       (Units.map (η : K →+* L).toMonoidHom u) = u := fun u => Units.ext (η.symm_apply_apply _)
   change _ = Units.map (IsLocalRing.ResidueField.mapEquiv ε).toMonoidHom
-    (tameSymbol (K := K) hA _ _)
+    (AlgebraicGeometry.tameSymbol (K := K) hA _ _)
   rw [hinv, hinv]
 
 end TameSymbolTransport
@@ -661,8 +661,8 @@ def milnorKTwoRingEquiv (φ : k₁ ≃+* k₂) : MilnorKTheory k₁ 2 ≃+ Milno
 
 /-- The degree-two transport sends a pure symbol to the pure symbol of the images. -/
 theorem milnorKTwoRingEquiv_pureSymbol (φ : k₁ ≃+* k₂) (f g : k₁ˣ) :
-    milnorKTwoRingEquiv φ (milnorKTwoPureSymbol k₁ f g) =
-      milnorKTwoPureSymbol k₂ (Units.map (φ : k₁ →+* k₂).toMonoidHom f)
+    milnorKTwoRingEquiv φ (AlgebraicGeometry.milnorKTwoPureSymbol k₁ f g) =
+      AlgebraicGeometry.milnorKTwoPureSymbol k₂ (Units.map (φ : k₁ →+* k₂).toMonoidHom f)
         (Units.map (φ : k₁ →+* k₂).toMonoidHom g) := by
   have key : ∀ t : TensorProduct ℤ (Additive k₁ˣ) (Additive k₁ˣ),
       milnorKTwoRingEquiv φ
@@ -680,7 +680,7 @@ theorem milnorKTwoRingEquiv_pureSymbol (φ : k₁ ≃+* k₂) (f g : k₁ˣ) :
         (Submodule.Quotient.mk (milnorKTwoUnitsTensorEquiv φ t))
     rw [LinearEquiv.apply_symm_apply]
     rfl
-  rw [milnorKTwoPureSymbol, key, milnorKTwoUnitsTensorEquiv_tmul, milnorKTwoPureSymbol]
+  rw [AlgebraicGeometry.milnorKTwoPureSymbol, key, milnorKTwoUnitsTensorEquiv_tmul, AlgebraicGeometry.milnorKTwoPureSymbol]
 
 end MilnorTransport
 
@@ -714,12 +714,12 @@ theorem milnorKTwoTameSymbol_ringEquiv (ε : A ≃+* B) (η : K ≃+* L)
     (hcompat : ∀ a : A, η (algebraMap A K a) = algebraMap B L (ε a))
     (hA : ringKrullDim A = 1) (hB : ringKrullDim B = 1) (α : MilnorKTheory K 2) :
     milnorKOneRingEquiv (IsLocalRing.ResidueField.mapEquiv ε)
-        (milnorKTwoTameSymbol (A := A) (K := K) hA α) =
-      milnorKTwoTameSymbol (A := B) (K := L) hB (milnorKTwoRingEquiv η α) := by
-  induction α using milnorKTwo_induction with
+        (AlgebraicGeometry.milnorKTwoTameSymbol (A := A) (K := K) hA α) =
+      AlgebraicGeometry.milnorKTwoTameSymbol (A := B) (K := L) hB (milnorKTwoRingEquiv η α) := by
+  induction α using AlgebraicGeometry.milnorKTwo_induction with
   | hsymb f g =>
-      rw [milnorKTwoTameSymbol_pureSymbol, milnorKOneRingEquiv_apply,
-        milnorKTwoRingEquiv_pureSymbol, milnorKTwoTameSymbol_pureSymbol,
+      rw [AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol, milnorKOneRingEquiv_apply,
+        milnorKTwoRingEquiv_pureSymbol, AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol,
         map_tameSymbol_ringEquiv ε η hcompat hA hB f g]
   | hadd a b ha hb => rw [map_add, map_add, map_add, map_add, ha, hb]
 

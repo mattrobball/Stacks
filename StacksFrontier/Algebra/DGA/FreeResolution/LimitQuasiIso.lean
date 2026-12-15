@@ -573,7 +573,7 @@ private theorem resolution_witnesses_of_gradedComplex
     (B : DifferentialGradedAlgebra.{u, max u v} R)
     (A : DifferentialGradedAlgebra.{u, max u v} R)
     (f : A.A →ₐ[R] B.A) (hfree : IsFreeGradedAlgebra A)
-    (hflat : (gradedComplex A).KFlat)
+    (hflat : (CochainComplex.KFlat (gradedComplex A)))
     (hf : IsDGAMorphism A B f)
     (hq : QuasiIso (gradedComplexMap f hf)) :
     ∃ (A : DifferentialGradedAlgebra.{u, max u v} R)
@@ -582,7 +582,7 @@ private theorem resolution_witnesses_of_gradedComplex
       (eA : ModelsComplex A CA) (eB : ModelsComplex B CB)
       (g : CA ⟶ CB),
       IsFreeGradedAlgebra A ∧
-        CA.KFlat ∧
+        (CochainComplex.KFlat CA) ∧
         IsDGAMorphism A B f ∧
         (∀ (n : ℤ) (x : CA.X n),
           (eB.equiv n (g.f n x)).val = f ((eA.equiv n x).val)) ∧

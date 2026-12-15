@@ -44,7 +44,7 @@ open Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorNatTrans)
 open scoped CategoryTheory.Prod
 
 universe u

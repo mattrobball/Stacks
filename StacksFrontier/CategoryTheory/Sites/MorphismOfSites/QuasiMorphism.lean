@@ -34,6 +34,7 @@ used for the quasi-morphisms of sites of Stacks 00X8 below.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
@@ -591,3 +592,4 @@ theorem isExact_sheafPullback_of_isQuasiContinuous
   isQuasiMorphismOfSites_of_isQuasiContinuous u PC PD hqc hterminal hpullbacks
 
 end QuasiMorphismOfSites
+end Stacks

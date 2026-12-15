@@ -42,9 +42,10 @@ Stacks 07PM.
 * [Stacks Project, Tag 0DQY](https://stacks.math.columbia.edu/tag/0DQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -279,3 +280,4 @@ theorem flatObject_of_realization_of_isVersal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

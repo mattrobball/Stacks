@@ -40,8 +40,8 @@ of the generators.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -126,24 +126,24 @@ namespace AlgebraicGeometry.SheafOfModules
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-- **`d log` into the complex underlying the de Rham complex of sheaves of `A`-modules**, in
 degree one: logarithmic differentiation into `Ω¹`, followed by the identification of `Ω¹` with the
 degree-one term of the extension by zero. -/
-theorem logarithmicDifferentialAbelian_comp_iso_f_one
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian_comp_iso_f_one
     (h : ComplexShape.embeddingUpNat.f 1 = 1) :
-    logarithmicDifferentialAbelian B D ≫ (deRhamAbelianComplexPlusIso B D).hom.hom.f 1 =
-      logarithmicDifferentialSheafHom B ≫
-        (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)).map
-          ((deRhamComplex B D).extendXIso ComplexShape.embeddingUpNat h).inv := by
-  change (logarithmicDifferentialSheafHom B ≫ (deRhamAbelianIntXIsoOne B D).inv) ≫
-    (HomologicalComplex.mapHomologicalComplexExtendIso
-      (_root_.SheafOfModules.toSheaf (underlyingRingSheaf A)) (deRhamComplex B D)
+    Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian B D ≫ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso B D).hom.hom.f 1 =
+      Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom B ≫
+        (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)).map
+          ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D).extendXIso ComplexShape.embeddingUpNat h).inv := by
+  change (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom B ≫ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianIntXIsoOne B D).inv) ≫
+    (Stacks.HomologicalComplex.mapHomologicalComplexExtendIso
+      (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplex B D)
       ComplexShape.embeddingUpNat).hom.f 1 = _
-  rw [HomologicalComplex.mapHomologicalComplexExtendIso_hom_f _ _ _ h]
+  rw [Stacks.HomologicalComplex.mapHomologicalComplexExtendIso_hom_f _ _ _ h]
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (Iso.inv_hom_id_assoc _ _))
 
 end AlgebraicGeometry.SheafOfModules
@@ -167,9 +167,9 @@ abbrev Situation.weightZeroExtXIso (p : ℕ) (i' : ℤ) (h : ComplexShape.embedd
 
 /-- The degree-`i'` term of `Ω^•_{X/S}` extended by zero, in a degree `i' = p`. -/
 abbrev Situation.deRhamExtXIso (p : ℕ) (i' : ℤ) (h : ComplexShape.embeddingUpNat.f p = i') :
-    ((Scheme.Hom.deRhamComplex D.f).extend ComplexShape.embeddingUpNat).X i' ≅
-      (Scheme.Hom.deRhamComplex D.f).X p :=
-  (Scheme.Hom.deRhamComplex D.f).extendXIso ComplexShape.embeddingUpNat h
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).extend ComplexShape.embeddingUpNat).X i' ≅
+      (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).X p :=
+  (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).extendXIso ComplexShape.embeddingUpNat h
 
 /-- The embedding `ComplexShape.embeddingUpNat` of `ℕ` into `ℤ` sends `1` to `0 + 1`. -/
 theorem embeddingUpNat_f_one : ComplexShape.embeddingUpNat.f 1 = 0 + 1 := by simp
@@ -192,21 +192,21 @@ equality of objects. -/
 theorem Situation.residuePlusSequence_g_f_zero :
     ∃ h, D.residuePlusSequence.g.hom.f 0 =
       (D.weightZeroExtXIso 1 (0 + 1) embeddingUpNat_f_one).hom ≫
-        (Scheme.Hom.toBaseModules D.f).map (D.residueHom 0) ≫ eqToHom h := by
+        (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.residueHom 0) ≫ eqToHom h := by
   change ∃ h, ((HomologicalComplex.extendMap D.residueBaseMap ComplexShape.embeddingUpNat ≫
-      (Scheme.Hom.deRhamComplex D.f).desuspendExtendIso.hom)⟦(1 : ℤ)⟧' ≫
+      (Stacks.CochainComplex.desuspendExtendIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f)).hom)⟦(1 : ℤ)⟧' ≫
       (shiftFunctorCompIsoId _ (-1 : ℤ) 1 (by omega)).hom.app _).f 0 = _
   rw [HomologicalComplex.comp_f, CochainComplex.shiftFunctor_map_f', HomologicalComplex.comp_f,
     HomologicalComplex.extendMap_f D.residueBaseMap ComplexShape.embeddingUpNat
       (i := 1) (i' := 0 + 1) embeddingUpNat_f_one]
-  have h1 : (Scheme.Hom.deRhamComplex D.f).desuspendExtendIso.hom.f (0 + 1) =
-      ((Scheme.Hom.deRhamComplex D.f).desuspend.extendXIso ComplexShape.embeddingUpNat
+  have h1 : (Stacks.CochainComplex.desuspendExtendIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f)).hom.f (0 + 1) =
+      ((Stacks.CochainComplex.desuspend (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f)).extendXIso ComplexShape.embeddingUpNat
         (i := 1) (i' := ((1 : ℕ) : ℤ)) rfl).hom ≫
-        ((Scheme.Hom.deRhamComplex D.f).extendXIso ComplexShape.embeddingUpNat
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).extendXIso ComplexShape.embeddingUpNat
           (i := 0) (i' := ((1 : ℕ) : ℤ) + -1) (by simp)).inv := by
     change (HomologicalComplex.extendUpNatXIso _ _ (fun p (hp : p < 0) =>
       HomologicalComplex.isZero_extend_X_of_neg (p := p + -1) _ (by omega))
-      (CochainComplex.desuspendXIso (Scheme.Hom.deRhamComplex D.f)) ((1 : ℕ) : ℤ)).hom = _
+      (CochainComplex.desuspendXIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f)) ((1 : ℕ) : ℤ)).hom = _
     rw [HomologicalComplex.extendUpNatXIso_natCast]
     rfl
   rw [h1]
@@ -225,7 +225,7 @@ of one-forms along `π`, between the extensions by zero. -/
 theorem Situation.residuePlusSequence_f_f_zero :
     D.residuePlusSequence.f.hom.f 0 =
       (D.deRhamExtXIso 1 (0 + 1) embeddingUpNat_f_one).hom ≫
-        (Scheme.Hom.toBaseModules D.f).map (D.pullbackHom 1) ≫
+        (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.pullbackHom 1) ≫
           (D.weightZeroExtXIso 1 (0 + 1) embeddingUpNat_f_one).inv := by
   change ((HomologicalComplex.extendMap D.inclusionBaseMap ComplexShape.embeddingUpNat)⟦(1 : ℤ)⟧').f
     0 = _
@@ -249,7 +249,7 @@ extended degree-one term with `Ω¹`. -/
 theorem Situation.logarithmicDifferentialBase_eq :
     D.logarithmicDifferentialBase =
       AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom
-          (Scheme.Hom.deRhamAlgebras D.f) ≫
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) ≫
         (SheafOfModules.toSheaf (structureSheafRing D.baseSpace)).map
           (D.deRhamExtXIso 1 1 embeddingUpNat_f_one).inv :=
   AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian_comp_iso_f_one _ _ _
@@ -266,7 +266,7 @@ attribute [local instance] Situation.AffineChart.algebraRA algebraRB algebraAB i
 theorem decomposition_dlogCoord :
     D.pullbackG (0 + 1) c.U.val 0 + D.gradedWedge 0 c.U.val
       (D.pullbackG 0 c.U.val (((-1 : ℤ) ^ 0) •
-        (Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))) c.dlogCoord =
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))) c.dlogCoord =
       c.dlogCoord := by
   rw [pow_zero, one_smul, D.pullbackG_one, D.gradedWedge_gradedOne_left]
   exact (congrArg (· + c.dlogCoord) (D.pullbackForms_zero 1 c.U.val)).trans (zero_add _)
@@ -274,10 +274,10 @@ theorem decomposition_dlogCoord :
 /-- **`d log s` is a weight-zero one-form** over a base chart. -/
 theorem dlogCoord_mem : c.dlogCoord ∈ (D.gradedLaurentForms 1 0).obj (op c.U.val) := by
   have h := c.model.decomposition_mem 0 0
-    ((Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))
+    ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))
     (c.isDlog_laurentDlog c.unit) c.unit_mem
   have e : c.model.pull 1 0 + c.model.wedge 0 (c.model.pull 0
-      ((Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))) c.dlogCoord =
+      ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))) c.dlogCoord =
       c.dlogCoord := by
     refine Eq.trans ?_ c.decomposition_dlogCoord
     rw [pow_zero, one_smul]
@@ -290,9 +290,9 @@ def dlogForm : Γ(D.weightZero 1, c.U.val) := D.weightZeroMk 1 c.dlogCoord c.dlo
 /-- **The residue of `d log s` is `1`.** -/
 theorem residueHom_dlogForm :
     (D.residueHom 0).app c.U.val c.dlogForm =
-      (Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val) := by
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val) := by
   have h := D.residueHom_decomposition 0 c 0
-    ((Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))
+    ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f).exterior.one.eval (op c.U.val))
     (c.decomposition_dlogCoord ▸ c.dlogCoord_mem)
   refine Eq.trans ?_ h
   congr 1
@@ -340,7 +340,7 @@ theorem dlogForm_sub_eq (c₀ c₁ : D.BaseChart) {W : D.X.Opens} (h₀ : W ≤ 
     (D.weightZero 1).presheaf.map (homOfLE h₁).op c₁.dlogForm -
         (D.weightZero 1).presheaf.map (homOfLE h₀).op c₀.dlogForm =
       (D.pullbackHom 1).app W
-        (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
           (op W) z) := by
   refine Stacks.Coherent.modulesSections_eq_of_locally_eq _ W _ _ fun x hx => ?_
   obtain ⟨c, hxc, hcW⟩ := D.exists_baseChart hx
@@ -363,10 +363,10 @@ theorem dlogForm_sub_eq (c₀ c₁ : D.BaseChart) {W : D.X.Opens} (h₀ : W ≤ 
     refine (D.laurentDlog_map (hcW.trans h) c'.unit).trans ?_
     rw [c'.unit_res_eq c (hcW.trans h) u hu, D.laurentDlog_mul]
   have hn : (D.weightZero 1).presheaf.map (homOfLE hcW).op ((D.pullbackHom 1).app W
-      (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
         (op W) z)) =
       (D.pullbackHom 1).app c.U.val (AlgebraicGeometry.SheafOfModules.logarithmicDifferential
-        (Scheme.Hom.deRhamAlgebras D.f) (op c.U.val) (unitsRestrict hcW z)) :=
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f) (op c.U.val) (unitsRestrict hcW z)) :=
     (PresheafOfModules.naturality_apply (D.pullbackHom 1).val (homOfLE hcW).op _).symm.trans
       (congrArg ((D.pullbackHom 1).app c.U.val)
         (AlgebraicGeometry.SheafOfModules.logarithmicDifferential_map _ (homOfLE hcW).op z))
@@ -445,7 +445,7 @@ theorem Situation.weightZeroOneSection_d {U : D.X.Opens} (x : Γ(D.weightZero 1,
       D.weightZeroBaseD 1 ≫ (((1 : ℤ).negOnePow : ℤ) •
         (D.weightZeroExtXIso 2 (1 + 1) embeddingUpNat_f_two).inv) := by
     refine (congrArg (_ ≫ ·) D.residuePlusSequence_X₂_d_zero).trans ?_
-    exact iso_inv_comp_units_smul (C := SheafOfModules.{u} (Scheme.Hom.baseRingSheaf D.f)) _ _ _ _
+    exact iso_inv_comp_units_smul (C := SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)) _ _ _ _
   refine (toSheaf_map_app_eq_of_comp_eq hm _ x).trans ?_
   change ((SheafOfModules.toSheaf (structureSheafRing D.baseSpace)).map
     (((1 : ℤ).negOnePow : ℤ) • (D.weightZeroExtXIso 2 (1 + 1) embeddingUpNat_f_two).inv)).hom.app
@@ -460,7 +460,7 @@ theorem Situation.residueAbelianSequence_g_f_zero_heq {U : D.X.Opens} (x : Γ(D.
   obtain ⟨h, hg⟩ := D.residuePlusSequence_g_f_zero
   have hm : (D.weightZeroExtXIso 1 (0 + 1) embeddingUpNat_f_one).inv ≫
       D.residuePlusSequence.g.hom.f 0 =
-      (Scheme.Hom.toBaseModules D.f).map (D.residueHom 0) ≫ eqToHom h :=
+      (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.residueHom 0) ≫ eqToHom h :=
     (congrArg (_ ≫ ·) hg).trans (Iso.inv_hom_id_assoc _ _)
   exact (heq_of_eq (toSheaf_map_app_eq_of_comp_eq hm _ x)).trans
     (toSheaf_map_eqToHom_app_heq h _ _)
@@ -468,14 +468,14 @@ theorem Situation.residueAbelianSequence_g_f_zero_heq {U : D.X.Opens} (x : Γ(D.
 /-- **The inclusion on degree-zero sections of the abelian residue sequence** is the pullback of
 one-forms along `π`. -/
 theorem Situation.residueAbelianSequence_f_f_zero_apply {U : D.X.Opens}
-    (α : Γ(Scheme.Hom.relativeDifferentialForms D.f ((1 : ℕ) : ℤ), U)) :
+    (α : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms D.f ((1 : ℕ) : ℤ), U)) :
     ((Stacks.Cohomology.RightDerivedBoundary.toSC D.residueAbelianSequence).f.f 0).hom.app (op U)
       (((SheafOfModules.toSheaf (structureSheafRing D.baseSpace)).map
         (D.deRhamExtXIso 1 (0 + 1) embeddingUpNat_f_one).inv).hom.app (op U) α) =
       D.weightZeroOneSection ((D.pullbackHom 1).app U α) := by
   have hm : (D.deRhamExtXIso 1 (0 + 1) embeddingUpNat_f_one).inv ≫
       D.residuePlusSequence.f.hom.f 0 =
-      (Scheme.Hom.toBaseModules D.f).map (D.pullbackHom 1) ≫
+      (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.pullbackHom 1) ≫
         (D.weightZeroExtXIso 1 (0 + 1) embeddingUpNat_f_one).inv :=
     (congrArg (_ ≫ ·) D.residuePlusSequence_f_f_zero).trans (Iso.inv_hom_id_assoc _ _)
   exact toSheaf_map_app_eq_of_comp_eq hm _ α
@@ -486,7 +486,7 @@ theorem Situation.logarithmicDifferentialBase_app {U : D.X.Opens}
     D.logarithmicDifferentialBase.hom.app (op U) (Additive.ofMul u) =
       ((SheafOfModules.toSheaf (structureSheafRing D.baseSpace)).map
         (D.deRhamExtXIso 1 1 embeddingUpNat_f_one).inv).hom.app (op U)
-        (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
           (op U) u) :=
   sheaf_hom_app_congr D.logarithmicDifferentialBase_eq _ _
 
@@ -521,16 +521,16 @@ theorem Situation.exists_residueCechData (D : Situation.{u}) :
           D.unitsSheafBase (CechCochains.cls Ui _ z) =
         (Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup D.X.toRingedSpace).symm
           (Stacks.SheafOfModules.Picard.classOf D.X.toRingedSpace.sheaf.obj
-            (_root_.structureSheaf D.X.toRingedSpace.sheaf).property D.L
+            (structureSheaf D.X.toRingedSpace.sheaf).property D.L
             (Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ D.L D.invertible)) ∧
       (D.residueAbelianSequence.X₃.obj.iCycles 0).hom.app (op ⊤)
           ((HomologicalComplex.cyclesImageι
             (Stacks.Cohomology.RightDerivedBoundary.toSC D.residueAbelianSequence) 0).hom.app
               (op ⊤) t) =
         (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
-          (Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras D.f))).one.eval (op ⊤) := by
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).one.eval (op ⊤) := by
   classical
   let K := Stacks.Cohomology.RightDerivedBoundary.toSC D.residueAbelianSequence
   let Ui : D.BaseChart → Opens D.baseSpace.carrier := fun c => c.U.val
@@ -550,8 +550,8 @@ theorem Situation.exists_residueCechData (D : Situation.{u}) :
     rw [← Category.assoc, HomologicalComplex.shortExactCycles_g_cyclesImageι,
       HomologicalComplex.cyclesMap_i]
   let one := (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
-    (Scheme.Hom.deRhamAlgebras D.f)
-    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).one
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).one
   have hone : ∀ c : D.BaseChart,
       m.hom.app (op c.U.val) (D.residueCycles.g.hom.app (op c.U.val) (y c)) = one.eval (op
           c.U.val) := by
@@ -584,7 +584,7 @@ theorem Situation.exists_residueCechData (D : Situation.{u}) :
       ((congrArg _ ht).trans (hone_map _))).symm
   -- the transition cocycle of the generators of the base charts
   have hL : Stacks.SheafOfModules.IsInvertible D.X.toRingedSpace.sheaf.obj
-      (_root_.structureSheaf D.X.toRingedSpace.sheaf).property D.L :=
+      (structureSheaf D.X.toRingedSpace.sheaf).property D.L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ D.L D.invertible
   let F := Stacks.Cohomology.Generators.generatorTorsorOfInvertible D.X.toRingedSpace D.L hL
   let s : ∀ c : D.BaseChart, F.toTorsor.F.obj (Ui c) := fun c =>
@@ -594,7 +594,7 @@ theorem Situation.exists_residueCechData (D : Situation.{u}) :
       D.unitsSheafBase (CechCochains.cls Ui _ z) =
       (Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup D.X.toRingedSpace).symm
         (Stacks.SheafOfModules.Picard.classOf D.X.toRingedSpace.sheaf.obj
-          (_root_.structureSheaf D.X.toRingedSpace.sheaf).property D.L hL) :=
+          (structureSheaf D.X.toRingedSpace.sheaf).property D.L hL) :=
     ((Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup_symm_classOf D.X.toRingedSpace
       D.L hL).trans (Stacks.Cohomology.SheafTorsor.torsorClassEquivSheafCohomologyOne_of_cocycle
         _ _ F.toTorsor Ui hUi s z
@@ -654,7 +654,7 @@ theorem Situation.exists_residueCechData (D : Situation.{u}) :
     have hL3 := D.logarithmicDifferentialBase_app (U := CechCochains.inter Ui i)
       (Additive.toMul (z.val i))
     have hL4 := D.residueAbelianSequence_f_f_zero_apply (U := CechCochains.inter Ui i)
-      (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.logarithmicDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
         (op (CechCochains.inter Ui i)) (Additive.toMul (z.val i)))
     have hR1 := congrFun (Stacks.Cohomology.CechOne.push_cechD Ui (K.X₂.iCycles 0).hom 0 e) i
     have hsub := Situation.BaseChart.dlogForm_sub_eq (i 0) (i 1) (CechCochains.inter_le Ui i 0)

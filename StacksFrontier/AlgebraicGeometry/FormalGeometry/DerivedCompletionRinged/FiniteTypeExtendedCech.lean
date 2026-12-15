@@ -66,9 +66,10 @@ proof, `AlgebraicGeometry.RingedSite.exists_mem_sieve_span_eq_of_mem`.
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -92,6 +93,7 @@ private theorem CategoryTheory.Functor.map_inv_comp_map_comp_map {𝒞 𝒟 : Ty
   rw [← Φ.map_comp, hc, ← hk, ← Φ.map_comp, Iso.inv_hom_id_assoc]
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
   (ℐ : SheafOfModules.Submodule
@@ -126,7 +128,7 @@ theorem locallySpanEq_generatesFamilySystem :
     exact hS
   · exact hspan b.left ((Sieve.overEquiv_symm_iff S b).1 hb) x hx y hy
 
-variable {s : ℕ} (g : Fin s → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+variable {s : ℕ} (g : Fin s → CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
   (hg : idealOfGlobalSections (X.over U) g = overIdeal ℐ U)
 
 /-- **The leg of a generating family of `ℐ|_U`**, in nonnegative degrees: the sectionwise Čech
@@ -313,3 +315,4 @@ end Global
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

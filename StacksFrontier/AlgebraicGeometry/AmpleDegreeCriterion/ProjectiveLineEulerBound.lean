@@ -38,23 +38,25 @@ The elided prefix is `AlgebraicGeometry`.
 * [Stacks Project, Tag 0BY7](https://stacks.math.columbia.edu/tag/0BY7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (eulerSum)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (eulerSum)
 
 universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **`χ(X, 𝓛) = deg 𝓛 + χ(X, 𝒪_X)`** for an invertible module on a proper scheme of dimension
 at most one over a field: the degree of [Stacks, Tag 0AYR] is defined as the difference. -/
-theorem eulerSum_eq_invertibleCurveDegree_add_eulerSum_unit [IsProper f]
+theorem eulerSum_eq_invertibleCurveDegree_add_eulerSum_unit [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     eulerSum k f L =
@@ -66,8 +68,8 @@ theorem eulerSum_eq_invertibleCurveDegree_add_eulerSum_unit [IsProper f]
 `H⁰(X, 𝒪_X) = k`, where `g` is the genus of [Stacks, Tag 0BY7]. This is
 `AlgebraicGeometry.eulerCharacteristic_unit_eq_one_sub_genus` read for `eulerSum`, which has the
 same defining sum. -/
-theorem eulerSum_unit_eq_one_sub_genus_of_isIso_globalSections [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1) :
+theorem eulerSum_unit_eq_one_sub_genus_of_isIso_globalSections [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (hdim : topologicalKrullDim X ≤ 1) :
     eulerSum k f (SheafOfModules.unit X.ringCatSheaf) = 1 - (genus f : ℤ) := by
   have h := eulerCharacteristic_unit_eq_one_sub_genus k f hdim
   unfold eulerCharacteristic at h
@@ -76,7 +78,7 @@ theorem eulerSum_unit_eq_one_sub_genus_of_isIso_globalSections [IsProper f]
 /-- **On a proper curve with `χ(𝒪_X) = 1`, an ample invertible module has `χ ≥ 2`.** Its degree
 is positive by [Stacks, Tag 0B5X], `AlgebraicGeometry.isAmple_iff_invertibleCurveDegree_pos`,
 and `χ(𝓛) = deg 𝓛 + χ(𝒪_X)`. -/
-theorem two_le_eulerSum_of_isAmple_of_eulerSum_unit_eq_one [IsCurve k f] [IsProper f]
+theorem two_le_eulerSum_of_isAmple_of_eulerSum_unit_eq_one [IsCurve k f] [AlgebraicGeometry.IsProper f]
     (hO : eulerSum k f (SheafOfModules.unit X.ringCatSheaf) = 1) (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
@@ -86,7 +88,7 @@ theorem two_le_eulerSum_of_isAmple_of_eulerSum_unit_eq_one [IsCurve k f] [IsProp
   rw [eulerSum_eq_invertibleCurveDegree_add_eulerSum_unit k f hdim L, hO]
   omega
 
-variable {k} {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
+variable {k} {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
   (e : Z ≅ AlgebraicGeometry.Proj (polyGrading k 1)) (he : e.hom ≫ projToSpecCoeff k 1 = g)
 
 include he in
@@ -119,3 +121,4 @@ theorem two_le_eulerSum_of_isAmple_of_iso_projectiveLine (H : Z.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

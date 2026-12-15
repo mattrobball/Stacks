@@ -34,14 +34,14 @@ resolutions: for `J^•` an injective resolution of `ℱ`, `J'^•` one of `ℱ'
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
 
 @[expose] public section
 
@@ -62,7 +62,7 @@ variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 identification `(ΦN)[0] ≅ Φ(N[0])` of `HomologicalComplex.singleMapHomologicalComplex`. -/
 def singleToMapResolution {N : A} (J' : InjectiveResolution N) :
     (DerivedCategory.Plus.singleFunctor B 0).obj (Φ.obj N) ⟶
-      DerivedCategory.Plus.Q.obj (Φ.mapCochainComplexPlus.obj J'.plusObj) :=
+      DerivedCategory.Plus.Q.obj (Φ.mapCochainComplexPlus.obj (CategoryTheory.InjectiveResolution.plusObj J')) :=
   ObjectProperty.homMk (DerivedCategory.Q.map
     ((HomologicalComplex.singleMapHomologicalComplex Φ (ComplexShape.up ℤ) 0).inv.app N ≫
       (Φ.mapHomologicalComplex _).map J'.ι'))
@@ -73,10 +73,10 @@ variable [EnoughInjectives A]
 two descriptions of the class of a bounded below complex (`DerivedCategory.Plus.qhQIso`), followed
 by the comparison `CategoryTheory.InjectiveResolution.toRightDerivedPlus`. -/
 def mapResolutionIsoRightDerived {N : A} (J' : InjectiveResolution N) :
-    DerivedCategory.Plus.Q.obj (Φ.mapCochainComplexPlus.obj J'.plusObj) ≅
+    DerivedCategory.Plus.Q.obj (Φ.mapCochainComplexPlus.obj (CategoryTheory.InjectiveResolution.plusObj J')) ≅
       Φ.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor A 0).obj N) :=
   (DerivedCategory.Plus.qhQIso _).symm ≪≫
-    @asIso _ _ _ _ (J'.toRightDerivedPlus Φ) (InjectiveResolution.isIso_toRightDerivedPlus Φ J')
+    @asIso _ _ _ _ ((CategoryTheory.InjectiveResolution.toRightDerivedPlus (J := J') Φ)) (CategoryTheory.InjectiveResolution.isIso_toRightDerivedPlus Φ J')
 
 /-- **The canonical map `Φ(N)[0] ⟶ RΦ(N[0])` computed on an injective resolution.**  For any
 injective resolution `J'` of `N`, the component of `Stacks.Cohomology.singleRightDerivedUnit` at
@@ -87,13 +87,13 @@ theorem singleRightDerivedUnit_app_eq {N : A} (J' : InjectiveResolution N) :
     (singleRightDerivedUnit Φ).app N =
       singleToMapResolution Φ J' ≫ (mapResolutionIsoRightDerived Φ J').hom := by
   let a : (HomotopyCategory.Plus.singleFunctor A 0).obj N ⟶
-      (HomotopyCategory.Plus.quotient A).obj J'.plusObj :=
+      (HomotopyCategory.Plus.quotient A).obj (CategoryTheory.InjectiveResolution.plusObj J') :=
     ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map J'.ι')
   have hn := Φ.rightDerivedFunctorPlusUnith.naturality a
-  have h₁ : (Functor.mapSingleFunctorCompQhIso Φ).inv.app N ≫
+  have h₁ : (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app N ≫
       DerivedCategory.Plus.Qh.map (Φ.mapHomotopyCategoryPlus.map a) =
       singleToMapResolution Φ J' ≫ (DerivedCategory.Plus.qhQIso _).inv := by
-    have e₁ : ((Functor.mapSingleFunctorCompQhIso Φ).inv.app N).hom = _ :=
+    have e₁ : ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app N).hom = _ :=
       Stacks.DerivedIndexing.ι_map_mapSingleFunctorCompQhIso_inv_app Φ N
     apply ObjectProperty.hom_ext
     rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom, e₁,
@@ -102,7 +102,7 @@ theorem singleRightDerivedUnit_app_eq {N : A} (J' : InjectiveResolution N) :
         DerivedCategory.Qh.map ((HomotopyCategory.quotient B _).map
           ((Φ.mapHomologicalComplex _).map J'.ι')) :=
       congrArg DerivedCategory.Qh.map (Φ.mapHomotopyCategory_map J'.ι')
-    have e₃ : (DerivedCategory.Plus.qhQIso (Φ.mapCochainComplexPlus.obj J'.plusObj)).inv.hom =
+    have e₃ : (DerivedCategory.Plus.qhQIso (Φ.mapCochainComplexPlus.obj (CategoryTheory.InjectiveResolution.plusObj J'))).inv.hom =
         (DerivedCategory.quotientCompQhIso B).inv.app _ := rfl
     rw [e₂, e₃]
     refine Eq.trans ?_ (DerivedCategory.quotientCompQhIso_inv_naturality
@@ -110,9 +110,9 @@ theorem singleRightDerivedUnit_app_eq {N : A} (J' : InjectiveResolution N) :
         (Φ.mapHomologicalComplex (ComplexShape.up ℤ)).map J'.ι')).symm
     rw [Functor.map_comp, Functor.map_comp]
     exact Category.assoc _ _ _
-  have h₂ : (Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N ≫ J'.plusQIso.hom =
-      DerivedCategory.Plus.Qh.map a ≫ (DerivedCategory.Plus.qhQIso J'.plusObj).hom := by
-    have e₁ : ((Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N).hom = _ :=
+  have h₂ : (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N ≫ (CategoryTheory.InjectiveResolution.plusQIso J').hom =
+      DerivedCategory.Plus.Qh.map a ≫ (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj J')).hom := by
+    have e₁ : ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N).hom = _ :=
       Stacks.DerivedIndexing.ι_map_singleFunctorPlusIsoCompQh_inv_app N
     apply ObjectProperty.hom_ext
     rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom, e₁]
@@ -125,26 +125,26 @@ theorem singleRightDerivedUnit_app_eq {N : A} (J' : InjectiveResolution N) :
     rw [e₀]
     exact (DerivedCategory.quotientCompQhIso_hom_naturality J'.ι').symm
   have hn' : DerivedCategory.Plus.Qh.map (Φ.mapHomotopyCategoryPlus.map a) ≫
-      Φ.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj J'.plusObj) =
+      Φ.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj (CategoryTheory.InjectiveResolution.plusObj J')) =
     Φ.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj N) ≫
       Φ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map a) := hn
-  have h₂' : (Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N =
-      DerivedCategory.Plus.Qh.map a ≫ (DerivedCategory.Plus.qhQIso J'.plusObj).hom ≫
-        J'.plusQIso.inv := by
+  have h₂' : (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv.app N =
+      DerivedCategory.Plus.Qh.map a ≫ (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj J')).hom ≫
+        (CategoryTheory.InjectiveResolution.plusQIso J').inv := by
     rw [← Category.assoc, ← h₂, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   rw [singleRightDerivedUnit_app, Iso.app_inv]
-  calc _ = (Functor.mapSingleFunctorCompQhIso Φ).inv.app N ≫
+  calc _ = (CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app N ≫
         (Φ.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.singleFunctor A 0).obj N) ≫
           Φ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.Qh.map a)) ≫
-        Φ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso J'.plusObj).hom ≫
-        Φ.rightDerivedFunctorPlus.map J'.plusQIso.inv := by
+        Φ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj J')).hom ≫
+        Φ.rightDerivedFunctorPlus.map (CategoryTheory.InjectiveResolution.plusQIso J').inv := by
         rw [h₂', Functor.map_comp, Functor.map_comp]
         simp only [Category.assoc]
-    _ = ((Functor.mapSingleFunctorCompQhIso Φ).inv.app N ≫
+    _ = ((CategoryTheory.Functor.mapSingleFunctorCompQhIso Φ).inv.app N ≫
         DerivedCategory.Plus.Qh.map (Φ.mapHomotopyCategoryPlus.map a)) ≫
-        Φ.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj J'.plusObj) ≫
-        Φ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso J'.plusObj).hom ≫
-        Φ.rightDerivedFunctorPlus.map J'.plusQIso.inv := by
+        Φ.rightDerivedFunctorPlusUnith.app ((HomotopyCategory.Plus.quotient A).obj (CategoryTheory.InjectiveResolution.plusObj J')) ≫
+        Φ.rightDerivedFunctorPlus.map (DerivedCategory.Plus.qhQIso (CategoryTheory.InjectiveResolution.plusObj J')).hom ≫
+        Φ.rightDerivedFunctorPlus.map (CategoryTheory.InjectiveResolution.plusQIso J').inv := by
         rw [← hn']
         simp only [Category.assoc]
     _ = _ := by
@@ -242,7 +242,7 @@ lemma ι'_comp_extendMap {M : B} {N : A} (u : M ⟶ Φ.obj N) (J : InjectiveReso
 complexes. -/
 def resolutionHomPlus {M : B} {N : A} (J : InjectiveResolution M) (J' : InjectiveResolution N)
     (ψ : J.cocomplex ⟶ (Φ.mapHomologicalComplex _).obj J'.cocomplex) :
-    J.plusObj ⟶ extendPlusObj ((Φ.mapHomologicalComplex _).obj J'.cocomplex) :=
+    (CategoryTheory.InjectiveResolution.plusObj J) ⟶ extendPlusObj ((Φ.mapHomologicalComplex _).obj J'.cocomplex) :=
   ObjectProperty.homMk (extendResolutionMap J ψ)
 
 /-- **The arrow `M[0] ⟶ RΦ(N[0])` induced by `u : M ⟶ Φ(N)` is the class of a lift of `u` to
@@ -259,7 +259,7 @@ def singleUnitArrowIso {M : B} {N : A} (u : M ⟶ Φ.obj N) (J : InjectiveResolu
     Arrow.mk ((DerivedCategory.Plus.singleFunctor B 0).map u ≫
         (singleRightDerivedUnit Φ).app N) ≅
       Arrow.mk (DerivedCategory.Plus.Q.map (resolutionHomPlus Φ J J' ψ)) :=
-  Arrow.isoMk J.plusQIso ((mapResolutionIsoRightDerived Φ J').symm ≪≫
+  Arrow.isoMk (CategoryTheory.InjectiveResolution.plusQIso J) ((mapResolutionIsoRightDerived Φ J').symm ≪≫
     DerivedCategory.Plus.Q.mapIso (ObjectProperty.isoMk _ (mapCochainComplexIso Φ J'))) (by
       dsimp
       rw [singleRightDerivedUnit_app_eq Φ J', Category.assoc, Category.assoc,
@@ -405,23 +405,23 @@ namespace CategoryTheory.InjectiveResolution
 variable {C : Type*} [Category* C] [Abelian C]
 
 /-- Auxiliary construction for `CategoryTheory.InjectiveResolution.liftToComplex`. -/
-def liftToComplexZero {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
+def _root_.Stacks.CategoryTheory.InjectiveResolution.liftToComplexZero {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
     [∀ n, Injective (K.X n)] (g : G ⟶ K.X 0) : J.cocomplex.X 0 ⟶ K.X 0 :=
   Injective.factorThru ((HomologicalComplex.singleObjXSelf _ 0 G).hom ≫ g) (J.ι.f 0)
 
 /-- Auxiliary construction for `CategoryTheory.InjectiveResolution.liftToComplex`. -/
-def liftToComplexOne {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
+def _root_.Stacks.CategoryTheory.InjectiveResolution.liftToComplexOne {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
     [∀ n, Injective (K.X n)] (g : G ⟶ K.X 0) (hg : g ≫ K.d 0 1 = 0) :
     J.cocomplex.X 1 ⟶ K.X 1 :=
-  J.exact₀.descToInjective (J.liftToComplexZero K g ≫ K.d 0 1)
+  J.exact₀.descToInjective ((Stacks.CategoryTheory.InjectiveResolution.liftToComplexZero J K g) ≫ K.d 0 1)
     (by
-      change J.ι.f 0 ≫ J.liftToComplexZero K g ≫ K.d 0 1 = 0
-      rw [liftToComplexZero, Injective.comp_factorThru_assoc, Category.assoc, hg, comp_zero])
+      change J.ι.f 0 ≫ (Stacks.CategoryTheory.InjectiveResolution.liftToComplexZero J K g) ≫ K.d 0 1 = 0
+      rw [Stacks.CategoryTheory.InjectiveResolution.liftToComplexZero, Injective.comp_factorThru_assoc, Category.assoc, hg, comp_zero])
 
 /-- The first square of `CategoryTheory.InjectiveResolution.liftToComplex` commutes. -/
-lemma d_comp_liftToComplexOne {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
+lemma _root_.Stacks.CategoryTheory.InjectiveResolution.d_comp_liftToComplexOne {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
     [∀ n, Injective (K.X n)] (g : G ⟶ K.X 0) (hg : g ≫ K.d 0 1 = 0) :
-    J.cocomplex.d 0 1 ≫ J.liftToComplexOne K g hg = J.liftToComplexZero K g ≫ K.d 0 1 :=
+    J.cocomplex.d 0 1 ≫ (Stacks.CategoryTheory.InjectiveResolution.liftToComplexOne J K g hg) = (Stacks.CategoryTheory.InjectiveResolution.liftToComplexZero J K g) ≫ K.d 0 1 :=
   J.exact₀.comp_descToInjective _ _
 
 /-- **A morphism into the degree-zero term of a complex of injectives lifts to a chain map out of
@@ -429,21 +429,21 @@ an injective resolution.**  For `J` an injective resolution of `G`, `K` a comple
 with injective terms and `g : G ⟶ K⁰` killed by the differential, this is a chain map `J^• ⟶ K`
 extending `g`.  It is the construction of `CategoryTheory.InjectiveResolution.desc`, which uses
 only the exactness of `J^•` and the injectivity of the terms of the target. -/
-def liftToComplex {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
+def _root_.Stacks.CategoryTheory.InjectiveResolution.liftToComplex {G : C} (J : InjectiveResolution G) (K : CochainComplex C ℕ)
     [∀ n, Injective (K.X n)] (g : G ⟶ K.X 0) (hg : g ≫ K.d 0 1 = 0) :
     J.cocomplex ⟶ K :=
-  CochainComplex.mkHom _ _ (J.liftToComplexZero K g) (J.liftToComplexOne K g hg)
-    (J.d_comp_liftToComplexOne K g hg)
+  CochainComplex.mkHom _ _ ((Stacks.CategoryTheory.InjectiveResolution.liftToComplexZero J K g)) ((Stacks.CategoryTheory.InjectiveResolution.liftToComplexOne J K g hg))
+    ((Stacks.CategoryTheory.InjectiveResolution.d_comp_liftToComplexOne J K g hg))
     fun n ⟨f, f', w⟩ => ⟨(J.exact_succ n).descToInjective (f' ≫ K.d (n + 1) (n + 2))
       (by dsimp; rw [reassoc_of% w, K.d_comp_d, comp_zero]),
       (J.exact_succ n).comp_descToInjective _ _⟩
 
 /-- `CategoryTheory.InjectiveResolution.liftToComplex` extends `g` in degree zero. -/
 @[reassoc]
-lemma ι_f_zero_comp_liftToComplex_f_zero {G : C} (J : InjectiveResolution G)
+lemma _root_.Stacks.CategoryTheory.InjectiveResolution.ι_f_zero_comp_liftToComplex_f_zero {G : C} (J : InjectiveResolution G)
     (K : CochainComplex C ℕ) [∀ n, Injective (K.X n)] (g : G ⟶ K.X 0)
     (hg : g ≫ K.d 0 1 = 0) :
-    J.ι.f 0 ≫ (J.liftToComplex K g hg).f 0 =
+    J.ι.f 0 ≫ ((Stacks.CategoryTheory.InjectiveResolution.liftToComplex J K g hg)).f 0 =
       (HomologicalComplex.singleObjXSelf _ 0 G).hom ≫ g :=
   Injective.comp_factorThru ((HomologicalComplex.singleObjXSelf _ 0 G).hom ≫ g) (J.ι.f 0)
 
@@ -453,94 +453,94 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
 open Stacks.Cohomology
 
-variable (S S' : GlobalCrystallineSituation.{u}) (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
-  (hf : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
+variable (S S' : Stacks.Crystalline.GlobalCrystallineSituation.{u}) (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
+  (hf : S.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
 
 /-- `f_{cris, *}` applied to an injective resolution has injective terms, by
 `...SmallSite.preservesInjectiveObjects_crisDirectImage`. -/
-instance injective_crisDirectImage_cocomplex_X {N : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}}
+instance _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.injective_crisDirectImage_cocomplex_X {N : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}}
     (J' : InjectiveResolution N) (n : ℕ) :
-    Injective ((((crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex).X n) :=
-  Functor.PreservesInjectiveObjects.injective_obj (F := crisDirectImage S S' fS fX hf)
+    Injective ((((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex).X n) :=
+  Functor.PreservesInjectiveObjects.injective_obj (F := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf)
     (J'.injective n)
 
 /-- **A lift `ψ : J^• ⟶ f_{cris, *}J'^•` of the unit `ℱ ⟶ f_{cris, *}f_cris^*ℱ`** to injective
 resolutions `J` of `ℱ` and `J'` of `ℱ' = f_cris^*ℱ`, built by
 `CategoryTheory.InjectiveResolution.liftToComplex`. -/
-def crisResolutionMap (F : ModuleSheaf S')
-    (J : InjectiveResolution ((toAbelianSheaf S').obj F))
-    (J' : InjectiveResolution ((toAbelianSheaf S).obj ((crisModuleInverseImage fS fX hf).obj F))) :
-    J.cocomplex ⟶ ((crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex :=
-  J.liftToComplex _ (crisModuleUnit S S' fS fX hf F ≫ (crisDirectImage S S' fS fX hf).map
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisResolutionMap (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S')
+    (J : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S').obj F))
+    (J' : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleInverseImage fS fX hf).obj F))) :
+    J.cocomplex ⟶ ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex :=
+  (Stacks.CategoryTheory.InjectiveResolution.liftToComplex J _ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleUnit S S' fS fX hf F ≫ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).map
       ((HomologicalComplex.singleObjXSelf _ 0 _).inv ≫ J'.ι.f 0)) (by
-    change _ ≫ (crisDirectImage S S' fS fX hf).map (J'.cocomplex.d 0 1) = 0
+    change _ ≫ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).map (J'.cocomplex.d 0 1) = 0
     rw [Category.assoc, ← Functor.map_comp, Category.assoc, J'.ι_f_zero_comp_complex_d,
-      comp_zero, Functor.map_zero, comp_zero])
+      comp_zero, Functor.map_zero, comp_zero]))
 
 /-- `crisResolutionMap` lifts `crisModuleUnit` in degree zero, in the form
 `moduleCrisUnitArrowIso` takes as its hypothesis. -/
-lemma ι_f_zero_comp_crisResolutionMap_f_zero (F : ModuleSheaf S')
-    (J : InjectiveResolution ((toAbelianSheaf S').obj F))
-    (J' : InjectiveResolution ((toAbelianSheaf S).obj ((crisModuleInverseImage fS fX hf).obj F))) :
-    J.ι.f 0 ≫ (crisResolutionMap S S' fS fX hf F J J').f 0 =
-      (HomologicalComplex.singleObjXSelf _ 0 _).hom ≫ crisModuleUnit S S' fS fX hf F ≫
-        (crisDirectImage S S' fS fX hf).map
+lemma _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ι_f_zero_comp_crisResolutionMap_f_zero (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S')
+    (J : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S').obj F))
+    (J' : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleInverseImage fS fX hf).obj F))) :
+    J.ι.f 0 ≫ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisResolutionMap S S' fS fX hf F J J').f 0 =
+      (HomologicalComplex.singleObjXSelf _ 0 _).hom ≫ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleUnit S S' fS fX hf F ≫
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).map
           ((HomologicalComplex.singleObjXSelf _ 0 _).inv ≫ J'.ι.f 0) :=
-  J.ι_f_zero_comp_liftToComplex_f_zero _ _ _
+  (Stacks.CategoryTheory.InjectiveResolution.ι_f_zero_comp_liftToComplex_f_zero J _ _ _)
 
 section Derived
 
-variable [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w} (Sheaf (smallTopology S') AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S';
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
+variable [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})]
+  [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})]
 
 /-- **The derived unit `ℱ[0] ⟶ Rf_{cris, *}(f_cris^*ℱ)[0]`** in `D⁺(Ab(Cris(X/S)))`: the
 derived unit `...SmallSite.derivedCrisUnit` of the underlying abelian sheaf followed by
 `Rf_{cris, *}` of the comparison `f_cris^{-1}ℱ ⟶ f_cris^*ℱ`. -/
-def derivedModuleCrisUnit (F : ModuleSheaf S') :
-    (DerivedCategory.Plus.singleFunctor (Sheaf (smallTopology S') AddCommGrpCat.{u + 1}) 0).obj
-        ((toAbelianSheaf S').obj F) ⟶
-      (derivedCrisDirectImageFunctor S S' fS fX hf).obj
-        ((DerivedCategory.Plus.singleFunctor (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) 0).obj
-          ((toAbelianSheaf S).obj ((crisModuleInverseImage fS fX hf).obj F))) :=
-  derivedCrisUnit S S' fS fX hf ((toAbelianSheaf S').obj F) ≫
-    (derivedCrisDirectImageFunctor S S' fS fX hf).map
-      ((DerivedCategory.Plus.singleFunctor _ 0).map (crisModuleComparison S S' fS fX hf F))
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S') :
+    (DerivedCategory.Plus.singleFunctor (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1}) 0).obj
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S').obj F) ⟶
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisDirectImageFunctor S S' fS fX hf).obj
+        ((DerivedCategory.Plus.singleFunctor (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) 0).obj
+          ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleInverseImage fS fX hf).obj F))) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisUnit S S' fS fX hf ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S').obj F) ≫
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisDirectImageFunctor S S' fS fX hf).map
+      ((DerivedCategory.Plus.singleFunctor _ 0).map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleComparison S S' fS fX hf F))
 
 /-- **The first arrow of [Stacks, Tag 07Q9] is `Ru_{X/S, *}` of the derived unit**, followed by the
 derived square `...SmallSite.derivedZariskiSquare`. -/
-theorem moduleComparison07Q9_eq (F : ModuleSheaf S') :
-    moduleComparison07Q9 S S' fS fX hf F =
-      (derivedZariskiDirectImageFunctor S').map (derivedModuleCrisUnit S S' fS fX hf F) ≫
-        (derivedZariskiSquare S S' fS fX hf (crisZariskiSquare S S' fS fX hf)).hom.app
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.moduleComparison07Q9_eq (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S') :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.moduleComparison07Q9 S S' fS fX hf F =
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit S S' fS fX hf F) ≫
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiSquare S S' fS fX hf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisZariskiSquare S S' fS fX hf)).hom.app
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
-            ((toAbelianSheaf S).obj ((crisModuleInverseImage fS fX hf).obj F))) := by
-  have h := (derivedZariskiSquare S S' fS fX hf (crisZariskiSquare S S' fS fX hf)).hom.naturality
-    ((DerivedCategory.Plus.singleFunctor _ 0).map (crisModuleComparison S S' fS fX hf F))
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleInverseImage fS fX hf).obj F))) := by
+  have h := (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiSquare S S' fS fX hf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisZariskiSquare S S' fS fX hf)).hom.naturality
+    ((DerivedCategory.Plus.singleFunctor _ 0).map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleComparison S S' fS fX hf F))
   simp only [Functor.comp_map] at h
-  simp only [moduleComparison07Q9, derivedZariskiComparison, derivedModuleCrisUnit,
+  simp only [Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.moduleComparison07Q9, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiComparison, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit,
     Functor.map_comp, Category.assoc, h]
   exact Category.assoc _ _ _
 
-omit [haveI := instHasSheafifyOpensAddCommGrpCat S;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S';
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})] in
+omit [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})] in
 /-- **The derived unit is the module unit followed by the canonical map**
 `f_{cris, *}ℱ'[0] ⟶ Rf_{cris, *}ℱ'[0]`. -/
-theorem derivedModuleCrisUnit_eq (F : ModuleSheaf S') :
-    derivedModuleCrisUnit S S' fS fX hf F =
-      (DerivedCategory.Plus.singleFunctor _ 0).map (crisModuleUnit S S' fS fX hf F) ≫
-        (singleRightDerivedUnit (crisDirectImage S S' fS fX hf)).app
-          ((toAbelianSheaf S).obj ((crisModuleInverseImage fS fX hf).obj F)) := by
-  have h := (singleRightDerivedUnit (crisDirectImage S S' fS fX hf)).naturality
-    (crisModuleComparison S S' fS fX hf F)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit_eq (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S') :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit S S' fS fX hf F =
+      (DerivedCategory.Plus.singleFunctor _ 0).map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleUnit S S' fS fX hf F) ≫
+        (singleRightDerivedUnit (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf)).app
+          ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleInverseImage fS fX hf).obj F)) := by
+  have h := (singleRightDerivedUnit (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf)).naturality
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleComparison S S' fS fX hf F)
   simp only [Functor.comp_map] at h
-  rw [← crisUnit_comp_crisModuleComparison, Functor.map_comp, Category.assoc, h,
-    derivedModuleCrisUnit, derivedCrisUnit]
+  rw [← Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisUnit_comp_crisModuleComparison, Functor.map_comp, Category.assoc, h,
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit, Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisUnit]
   exact Category.assoc _ _ _
 
 /-- **`Ru_{X/S, *}` of the derived unit is the class of `u_{X/S, *}ψ`**, as an isomorphism of
@@ -548,46 +548,46 @@ arrows of `D(Ab(X_Zar))`, for any chain map `ψ : J^• ⟶ f_{cris, *}J'^•` b
 resolutions of `ℱ` and of `ℱ' = f_cris^*ℱ` which lifts `crisModuleUnit` in degree zero (`hψ`, as
 supplied by `ι_f_zero_comp_crisResolutionMap_f_zero` for `crisResolutionMap`).  The complexes are
 extended by zero to `ℤ` before `u_{X/S, *}` is applied. -/
-def moduleCrisUnitArrowIso (F : ModuleSheaf S')
-    (J : InjectiveResolution ((toAbelianSheaf S').obj F))
-    (J' : InjectiveResolution ((toAbelianSheaf S).obj ((crisModuleInverseImage fS fX hf).obj F)))
-    (ψ : J.cocomplex ⟶ ((crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.moduleCrisUnitArrowIso (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S')
+    (J : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S').obj F))
+    (J' : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleInverseImage fS fX hf).obj F)))
+    (ψ : J.cocomplex ⟶ ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex)
     (hψ : J.ι.f 0 ≫ ψ.f 0 = (HomologicalComplex.singleObjXSelf _ 0 _).hom ≫
-      crisModuleUnit S S' fS fX hf F ≫ (crisDirectImage S S' fS fX hf).map
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleUnit S S' fS fX hf F ≫ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).map
         ((HomologicalComplex.singleObjXSelf _ 0 _).inv ≫ J'.ι.f 0)) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S'
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
     Arrow.mk (DerivedCategory.Plus.ι.map
-        ((derivedZariskiDirectImageFunctor S').map (derivedModuleCrisUnit S S' fS fX hf F))) ≅
-      Arrow.mk (DerivedCategory.Q.map (((zariskiDirectImage S').mapHomologicalComplex _).map
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit S S' fS fX hf F))) ≅
+      Arrow.mk (DerivedCategory.Q.map (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S').mapHomologicalComplex _).map
         (HomologicalComplex.extendMap ψ ComplexShape.embeddingUpNat))) :=
-  haveI := instHasSheafifyOpensAddCommGrpCat S'
-  haveI : ∀ n, Injective ((extendPlusObj (((crisDirectImage S S' fS fX hf).mapHomologicalComplex
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
+  haveI : ∀ n, Injective ((extendPlusObj (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).mapHomologicalComplex
       _).obj J'.cocomplex)).obj.X n) := injective_extend_X _
   DerivedCategory.Plus.ι.mapArrow.mapIso
-    ((derivedZariskiDirectImageFunctor S').mapArrow.mapIso
-      (eqToIso (congrArg Arrow.mk (derivedModuleCrisUnit_eq S S' fS fX hf F)) ≪≫
-        singleUnitArrowIso (crisDirectImage S S' fS fX hf) (crisModuleUnit S S' fS fX hf F)
+    ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').mapArrow.mapIso
+      (eqToIso (congrArg Arrow.mk (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit_eq S S' fS fX hf F)) ≪≫
+        singleUnitArrowIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleUnit S S' fS fX hf F)
           J J' ψ hψ) ≪≫
-      rightDerivedQArrowIso (zariskiDirectImage S')
-        (resolutionHomPlus (crisDirectImage S S' fS fX hf) J J' ψ))
+      rightDerivedQArrowIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S')
+        (resolutionHomPlus (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf) J J' ψ))
 
 /-- `moduleCrisUnitArrowIso` with `u_{X/S, *}` applied before the complexes are extended by zero to
 `ℤ`. -/
-def moduleCrisUnitArrowIsoExtend (F : ModuleSheaf S')
-    (J : InjectiveResolution ((toAbelianSheaf S').obj F))
-    (J' : InjectiveResolution ((toAbelianSheaf S).obj ((crisModuleInverseImage fS fX hf).obj F)))
-    (ψ : J.cocomplex ⟶ ((crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex)
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.moduleCrisUnitArrowIsoExtend (F : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.ModuleSheaf S')
+    (J : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S').obj F))
+    (J' : InjectiveResolution ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.toAbelianSheaf S).obj ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleInverseImage fS fX hf).obj F)))
+    (ψ : J.cocomplex ⟶ ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).mapHomologicalComplex _).obj J'.cocomplex)
     (hψ : J.ι.f 0 ≫ ψ.f 0 = (HomologicalComplex.singleObjXSelf _ 0 _).hom ≫
-      crisModuleUnit S S' fS fX hf F ≫ (crisDirectImage S S' fS fX hf).map
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisModuleUnit S S' fS fX hf F ≫ (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf).map
         ((HomologicalComplex.singleObjXSelf _ 0 _).inv ≫ J'.ι.f 0)) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S'
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
     Arrow.mk (DerivedCategory.Plus.ι.map
-        ((derivedZariskiDirectImageFunctor S').map (derivedModuleCrisUnit S S' fS fX hf F))) ≅
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedModuleCrisUnit S S' fS fX hf F))) ≅
       Arrow.mk (DerivedCategory.Q.map (HomologicalComplex.extendMap
-        (((zariskiDirectImage S').mapHomologicalComplex _).map ψ) ComplexShape.embeddingUpNat)) :=
-  haveI := instHasSheafifyOpensAddCommGrpCat S'
-  moduleCrisUnitArrowIso S S' fS fX hf F J J' ψ hψ ≪≫
-    mapExtendArrowIso (zariskiDirectImage S') ψ
+        (((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S').mapHomologicalComplex _).map ψ) ComplexShape.embeddingUpNat)) :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.moduleCrisUnitArrowIso S S' fS fX hf F J J' ψ hψ ≪≫
+    mapExtendArrowIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S') ψ
 
 end Derived
 

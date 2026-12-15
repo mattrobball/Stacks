@@ -41,18 +41,20 @@ statement of 0CPE itself is not copied.
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace GoodDiagram
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [Nonempty I]
     [IsDirectedOrder I] {D : NoetherianLimitSystem B S hS hZ I}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {pY : Y ⟶ D.limitCone.pt}
 
@@ -60,8 +62,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 noncomputable abbrev baseChangeComparison (G : GoodDiagram B S hS hZ D pY) {m : I}
     (h : G.index ≤ m) {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (b : T ⟶ D.system.obj (op m))
     (c : T ⟶ D.system.obj (op G.index)) (hc : b ≫ D.system.map (homOfLE h).op = c) :
-    pullback c G.modelMap ⟶
-      pullback (D.system.map (Over.mk (homOfLE h).op).hom) G.modelMap :=
+    Limits.pullback c G.modelMap ⟶
+      Limits.pullback (D.system.map (Over.mk (homOfLE h).op).hom) G.modelMap :=
   pullback.lift (pullback.fst c G.modelMap ≫ b) (pullback.snd c G.modelMap) (by
     rw [Category.assoc]
     exact (congrArg (pullback.fst c G.modelMap ≫ ·) hc).trans pullback.condition)
@@ -79,14 +81,14 @@ monomorphism, and the composite is `y`. -/
 theorem isClosedImmersion_lift_stage (G : GoodDiagram B S hS hZ D pY) {m : I}
     (h : G.index ≤ m) {T Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (b : T ⟶ D.system.obj (op m))
     (c : T ⟶ D.system.obj (op G.index)) (hc : b ≫ D.system.map (homOfLE h).op = c)
-    (y : Y' ⟶ pullback c G.modelMap) (hy : IsClosedImmersion B S hS y)
+    (y : Y' ⟶ Limits.pullback c G.modelMap) (hy : IsClosedImmersion B S hS y)
     (r : Y' ⟶ (imageSystem G).obj (Over.mk (homOfLE h).op))
     (hr : r ≫ (stageImage G (Over.mk (homOfLE h).op)).ι =
       y ≫ baseChangeComparison G h b c hc) :
     IsClosedImmersion B S hS (pullback.lift (y ≫ pullback.fst _ _) r (by
       simp only [stageToBase, reassoc_of% hr, baseChangeComparison, pullback.lift_fst,
         Category.assoc]) :
-        Y' ⟶ pullback b (stageToBase G h)) := by
+        Y' ⟶ Limits.pullback b (stageToBase G h)) := by
   have hlam : pullback.fst b (stageToBase G h) ≫ c =
       (pullback.snd b (stageToBase G h) ≫ (stageImage G (Over.mk (homOfLE h).op)).ι ≫
         pullback.snd _ _) ≫ G.modelMap := by
@@ -94,7 +96,7 @@ theorem isClosedImmersion_lift_stage (G : GoodDiagram B S hS hZ D pY) {m : I}
     simp only [Category.assoc]
     exact congrArg (fun z => pullback.snd b (stageToBase G h) ≫
       (stageImage G (Over.mk (homOfLE h).op)).ι ≫ z) pullback.condition
-  set lam : pullback b (stageToBase G h) ⟶ pullback c G.modelMap :=
+  set lam : Limits.pullback b (stageToBase G h) ⟶ Limits.pullback c G.modelMap :=
     pullback.lift (pullback.fst _ _)
       (pullback.snd _ _ ≫ (stageImage G (Over.mk (homOfLE h).op)).ι ≫ pullback.snd _ _) hlam
   have hμ : IsPullback (baseChangeComparison G h b c hc) (pullback.fst c G.modelMap)
@@ -133,7 +135,7 @@ theorem isClosedImmersion_lift_imageCone_π (G : GoodDiagram B S hS hZ D pY) {m 
     (h : G.index ≤ m) :
     IsClosedImmersion B S hS (pullback.lift pY ((imageCone G).π.app (Over.mk (homOfLE h).op))
       (by rw [imageCone_π_ι_assoc, stageMap_fst]; rfl) :
-        Y ⟶ pullback (D.limitCone.π.app (op m))
+        Y ⟶ Limits.pullback (D.limitCone.π.app (op m))
           ((stageImage G (Over.mk (homOfLE h).op)).ι ≫ pullback.fst _ _)) := by
   have hc : D.limitCone.π.app (op m) ≫ D.system.map (homOfLE h).op =
       D.limitCone.π.app (op G.index) := D.limitCone.w (homOfLE h).op
@@ -155,17 +157,17 @@ is a closed immersion, `q : W ⟶ Y_m` any morphism and `Z' = Y' ×_{Y_m} W`, th
 `T ×_{B_m} W ⟶ T ×_{B_m} Y_m`. -/
 private theorem isClosedImmersion_lift_stage_pullback (G : GoodDiagram B S hS hZ D pY) {m : I}
     (h : G.index ≤ m) {T Y' W Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (b : T ⟶ D.system.obj (op m)) (κ : Y' ⟶ pullback b (stageToBase G h))
+    (b : T ⟶ D.system.obj (op m)) (κ : Y' ⟶ Limits.pullback b (stageToBase G h))
     (hκ : IsClosedImmersion B S hS κ) (q : W ⟶ (imageSystem G).obj (Over.mk (homOfLE h).op))
     (z₁ : Z' ⟶ Y') (z₂ : Z' ⟶ W) (hz : IsPullback z₁ z₂ (κ ≫ pullback.snd _ _) q)
     (r : W ⟶ D.system.obj (op m)) (hr : q ≫ stageToBase G h = r) :
     IsClosedImmersion B S hS (pullback.lift (z₁ ≫ κ ≫ pullback.fst _ _) z₂ (by
       rw [← hr]; simp only [Category.assoc, pullback.condition, reassoc_of% hz.w]) :
-        Z' ⟶ pullback b r) := by
+        Z' ⟶ Limits.pullback b r) := by
   subst hr
-  set w : Z' ⟶ pullback b (q ≫ stageToBase G h) := pullback.lift (z₁ ≫ κ ≫ pullback.fst _ _) z₂
+  set w : Z' ⟶ Limits.pullback b (q ≫ stageToBase G h) := pullback.lift (z₁ ≫ κ ≫ pullback.fst _ _) z₂
     (by simp only [Category.assoc, pullback.condition, reassoc_of% hz.w])
-  set Φ : pullback b (q ≫ stageToBase G h) ⟶ pullback b (stageToBase G h) :=
+  set Φ : Limits.pullback b (q ≫ stageToBase G h) ⟶ Limits.pullback b (stageToBase G h) :=
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ q) (by
       rw [pullback.condition, Category.assoc])
   have ht : IsPullback (pullback.snd b (q ≫ stageToBase G h)) Φ q (pullback.snd _ _) := by
@@ -254,7 +256,7 @@ private noncomputable def properModelDiagram (GY : GoodDiagram B S hS hZ D pY) {
   have hcomm : pX ≫ D.limitCone.π.app (op m) = (ι ≫ τ') ≫ q ≫ stageToBase GY h := by
     rw [Category.assoc, ← Category.assoc τ', ← hpb.w, Category.assoc, hπmbase,
       reassoc_of% hιf', reassoc_of% hf]
-  let κ : Y ⟶ pullback (D.limitCone.π.app (op m)) (stageToBase GY h) :=
+  let κ : Y ⟶ Limits.pullback (D.limitCone.π.app (op m)) (stageToBase GY h) :=
     pullback.lift pY ((imageCone GY).π.app (Over.mk (homOfLE h).op)) hπmbase.symm
   have hκ : IsClosedImmersion B S hS κ := isClosedImmersion_lift_imageCone_π GY h
   have hκfst : κ ≫ pullback.fst _ _ = pY := pullback.lift_fst _ _ _
@@ -333,7 +335,7 @@ private theorem exists_factor_stage_component (G' : GoodDiagram B S hS hZ D pX)
     (stageImage GY (((Over.map (homOfLE h).op).obj j))).ι
     (isClosedSubspace_stageImage GY (((Over.map (homOfLE h).op).obj j))).2 _ hr
   let κ : (imageSystem GY).obj (((Over.map (homOfLE h).op).obj j)) ⟶
-      pullback (D.system.map (((Over.map (homOfLE (le_refl G'.index)).op).obj j)).hom)
+      Limits.pullback (D.system.map (((Over.map (homOfLE (le_refl G'.index)).op).obj j)).hom)
         (stageToBase GY h) :=
     pullback.lift ((stageImage GY (((Over.map (homOfLE h).op).obj j))).ι ≫ pullback.fst _ _)
       ((imageSystem GY).map aY) (by
@@ -347,8 +349,8 @@ private theorem exists_factor_stage_component (G' : GoodDiagram B S hS hZ D pX)
     (D.system.map (((Over.map (homOfLE (le_refl G'.index)).op).obj j)).hom) κ hκ q
     (pullback.fst (κ ≫ pullback.snd _ _) q) (pullback.snd _ _) (IsPullback.of_hasPullback _ _)
     G'.modelMap hmap.symm
-  let w : pullback (κ ≫ pullback.snd _ _) q ⟶
-      pullback (D.system.map (((Over.map (homOfLE (le_refl G'.index)).op).obj j)).hom)
+  let w : Limits.pullback (κ ≫ pullback.snd _ _) q ⟶
+      Limits.pullback (D.system.map (((Over.map (homOfLE (le_refl G'.index)).op).obj j)).hom)
         G'.modelMap :=
     pullback.lift (pullback.fst _ _ ≫ κ ≫ pullback.fst _ _) (pullback.snd _ _) (by
       rw [hmap]
@@ -377,7 +379,7 @@ private theorem exists_factor_stage_component (G' : GoodDiagram B S hS hZ D pX)
     rw [hκsnd, htr, Category.assoc]
   obtain ⟨nj, hnj1, hnj2⟩ : ∃ nj : (imageSystem G').obj
       (((Over.map (homOfLE (le_refl G'.index)).op).obj j)) ⟶
-      pullback (κ ≫ pullback.snd _ _) q, nj ≫ pullback.fst _ _ = mm ∧
+      Limits.pullback (κ ≫ pullback.snd _ _) q, nj ≫ pullback.fst _ _ = mm ∧
         nj ≫ pullback.snd _ _ =
           (stageImage G' (((Over.map (homOfLE (le_refl G'.index)).op).obj j))).ι ≫
             pullback.snd _ _ :=
@@ -388,7 +390,7 @@ private theorem exists_factor_stage_component (G' : GoodDiagram B S hS hZ D pX)
     · rw [Category.assoc]
       exact (congrArg (nj ≫ ·) (pullback.lift_snd _ _ _)).trans hnj2
   have : Mono w := mono_of_isClosedImmersion B S hS w hΛ
-  have hZalg : IsAlgebraicSpace B S hS (pullback (κ ≫ pullback.snd _ _) q) :=
+  have hZalg : IsAlgebraicSpace B S hS (Limits.pullback (κ ≫ pullback.snd _ _) q) :=
     isAlgebraicSpace_pullback B S hS _ _
       (imageSystem_isAlgebraicSpace GY (((Over.map (homOfLE h).op).obj j)))
       G'.model_isAlgebraicSpace (imageSystem_isAlgebraicSpace GY _)
@@ -433,3 +435,4 @@ end GoodDiagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

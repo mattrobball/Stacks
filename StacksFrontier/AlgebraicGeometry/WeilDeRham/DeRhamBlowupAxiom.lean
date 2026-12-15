@@ -46,12 +46,12 @@ in the proof. No instance is declared in this file.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme Stacks.DeRhamWeil
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 

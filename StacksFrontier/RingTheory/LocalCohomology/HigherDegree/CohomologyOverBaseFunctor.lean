@@ -143,7 +143,7 @@ def rightDerivedSectionsOverBaseIso (p : ℕ) :
         ModuleCat.restrictScalars (baseScalars A f) :=
   haveI := Stacks.LargeModuleUniverse.hasSheafify.{v} X
   haveI := Stacks.LargeModuleUniverse.wEqualsLocallyBijective.{v} X
-  @Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
+  @CategoryTheory.Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
     (SheafOfModules.evaluation.{max u v} X.ringCatSheaf (op (⊤ : X.Opens))) inferInstance
     (ModuleCat.restrictScalars.{max u v} (baseScalars A f)) ⟨by intros; rfl⟩
     (restrictScalars_preservesHomology _) p

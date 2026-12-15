@@ -54,8 +54,8 @@ products of the covering is elementwise the filtered colimit of the direct image
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -80,14 +80,14 @@ abbrev familyOfIso : PreZeroHypercover.{u} V where
 
 /-- The morphism of families induced by isomorphisms of the members over an isomorphism of
 the targets. -/
-abbrev homOverOfIso : E.HomOver (familyOfIso E Y g) e.hom where
+abbrev homOverOfIso : (CategoryTheory.PreZeroHypercover.HomOver E (familyOfIso E Y g) e.hom) where
   s₀ i := i
   h₀ i := (eX i).hom
   w₀ i := hw i
 
 include hw in
 /-- The inverse morphism of families. -/
-abbrev homOverOfIsoInv : (familyOfIso E Y g).HomOver E e.inv where
+abbrev homOverOfIsoInv : (CategoryTheory.PreZeroHypercover.HomOver (familyOfIso E Y g) E e.inv) where
   s₀ i := i
   h₀ i := (eX i).inv
   w₀ i := by
@@ -353,7 +353,7 @@ theorem isZero_cechCohomology_of_injective {U : c.pt.Etale} (hU : U ∈ qcqsEtal
   have : CompactSpace ((𝟭 Scheme.{u}).obj V₁.left) := inferInstanceAs (CompactSpace V₁.left)
   have : QuasiSeparatedSpace ((𝟭 Scheme.{u}).obj V₁.left) :=
     inferInstanceAs (QuasiSeparatedSpace V₁.left)
-  obtain ⟨i, -, Y, pY, θ, hpY, hYc, hYs, hθ⟩ := exists_isPullback_etale_of_isLimit_of_hom D c hc
+  obtain ⟨i, -, Y, pY, θ, hpY, hYc, hYs, hθ⟩ := AlgebraicGeometry.exists_isPullback_etale_of_isLimit_of_hom D c hc
     V₁.hom U.hom (gU.left ≫ pullback.fst V₁.hom (c.π.app i₁))
     (smallEtaleBaseChange_left_fst_hom _ gU)
   have : Etale pY := hpY

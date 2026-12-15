@@ -42,6 +42,7 @@ is the composite of that functor with the forgetful functor of the slice.
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -51,7 +52,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -98,10 +99,10 @@ theorem hasGlobalPresentation_pushforward_ambientOverStructureHom
     {M : SheafOfModules.{u} (structureSheaf S)} (hlqc : IsLocallyQuasiCoherent M)
     (hcrys : IsSheafCrystal M) (B : CrystallineThickening S)
     [IsAffine B.obj.thickening.target.scheme] (X : Over B) :
-    ((SheafOfModules.pushforward.{u + 1}
+    (Stacks.SheafOfModules.HasGlobalPresentation ((SheafOfModules.pushforward.{u + 1}
       (CrystallineThickening.ambientOverStructureHom B X)).obj
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
-        (M.over B))).HasGlobalPresentation := by
+        (M.over B)))) := by
   rw [CrystallineThickening.pushforward_ambientOverStructureHom_obj_ulift]
   exact SheafOfModules.hasGlobalPresentation_uliftForPresentation'.{u, u, u, u, u + 1}
     (Stacks.SheafOfModules.hasGlobalPresentation_over.{u, u, u, u}
@@ -113,3 +114,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

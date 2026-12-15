@@ -103,7 +103,7 @@ public theorem bijective_app_of_isIso {Z : Scheme.{u}} {M N : Z.Modules} (φ : M
 inclusion of an open subscheme `W` the comparison `AlgebraicGeometry.pullbackSectionsAt` on the
 sections over `W` is bijective. -/
 public theorem bijective_pullbackSectionsAt_ι {Z : Scheme.{u}} (W : Z.Opens) (M : Z.Modules)
-    (h : W.ι ⁻¹ᵁ W = ⊤) : Function.Bijective (pullbackSectionsAt W.ι M h) := by
+    (h : W.ι ⁻¹ᵁ W = ⊤) : Function.Bijective (AlgebraicGeometry.pullbackSectionsAt W.ι M h) := by
   have himg : W.ι ''ᵁ (W.ι ⁻¹ᵁ W) = W := by rw [h]; exact W.ι_image_top
   have h1 : IsIso (((Scheme.Modules.restrictAdjunction W.ι).unit.app M).app W) := by
     rw [Scheme.Modules.restrictAdjunction_unit_app_app]
@@ -126,7 +126,7 @@ public theorem bijective_pullbackSectionsAt_ι {Z : Scheme.{u}} (W : Z.Opens) (M
   have hb2 := (ConcreteCategory.isIso_iff_bijective
     (((Scheme.Modules.pullback W.ι).obj M).presheaf.map (eqToHom h.symm).op)).1
       (isIso_presheaf_map_eqToHom ((Scheme.Modules.pullback W.ι).obj M) h.symm)
-  have hcomp : ∀ x : Γ(M, W), pullbackSectionsAt W.ι M h x =
+  have hcomp : ∀ x : Γ(M, W), AlgebraicGeometry.pullbackSectionsAt W.ι M h x =
       ((Scheme.Modules.pullback W.ι).obj M).presheaf.map (eqToHom h.symm).op
         (((Scheme.Modules.pullbackPushforwardAdjunction W.ι).unit.app M).app W x) :=
     fun x => ConcreteCategory.comp_apply _ _ x
@@ -214,7 +214,7 @@ public theorem isHomsComplete_of_isSectionsComplete (E G F : Z.Modules)
     (hδ : ∀ n : ℕ, Function.Bijective (δ n))
     (hδtrans : ∀ (n m : ℕ) (h : n ≤ m)
       (x : Γ((Scheme.Modules.pullback (T.obj m).hom).obj E, ⊤)),
-      δ n (pullbackSectionsMap E (T.trans n m h) x) = T.homTrans G F n m h (δ m x))
+      δ n (AlgebraicGeometry.pullbackSectionsMap E (T.trans n m h) x) = T.homTrans G F n m h (δ m x))
     (hcompat : ∀ (W : Z.Opens) (hW : T.support ⊆ W) (n : ℕ) (t : Γ(E, W)),
       δ n (T.sectionsAt E hW n t) = T.homAt G F hW n (γ W hW t))
     (hE : T.IsSectionsComplete E) : T.IsHomsComplete G F where
@@ -260,7 +260,7 @@ public theorem isSectionsComplete_of_isHomsComplete (E G F : Z.Modules)
     (hδ : ∀ n : ℕ, Function.Bijective (δ n))
     (hδtrans : ∀ (n m : ℕ) (h : n ≤ m)
       (x : Γ((Scheme.Modules.pullback (T.obj m).hom).obj E, ⊤)),
-      δ n (pullbackSectionsMap E (T.trans n m h) x) = T.homTrans G F n m h (δ m x))
+      δ n (AlgebraicGeometry.pullbackSectionsMap E (T.trans n m h) x) = T.homTrans G F n m h (δ m x))
     (hcompat : ∀ (W : Z.Opens) (hW : T.support ⊆ W) (n : ℕ) (t : Γ(E, W)),
       δ n (T.sectionsAt E hW n t) = T.homAt G F hW n (γ W hW t))
     (hGF : T.IsHomsComplete G F) : T.IsSectionsComplete E where

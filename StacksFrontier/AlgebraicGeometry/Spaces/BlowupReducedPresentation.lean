@@ -55,15 +55,17 @@ source's own hypotheses.
 * [Stacks Project, Tag 03E6](https://stacks.math.columbia.edu/tag/03E6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 085W.**  Let `X` be an algebraic space over `S` and let `Z ⊆ X` be the closed
 subspace cut out by a quasi-coherent sheaf of ideals.  If `X` is reduced then so is the blowup
@@ -98,25 +100,25 @@ theorem isReduced_of_isBlowupAlong_of_presentation
     (hcRR : B.Contains (reesDoubleSituation (centreIdeal Z)
         (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj)
     {b : X' ⟶ X} (hb : IsBlowupAlong B S hS Z b)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsReduced T)) :
-    HasEtaleLocalProperty B S hS X'.obj (fun T : Scheme.{u} => IsReduced T) := by
-  have hUred : IsReduced ((BigFppfOver.toScheme B S hS).obj P.U) :=
-    (exists_atlas_iff_forall_etale B S hS X.obj (fun T : Scheme.{u} => IsReduced T)
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) :
+    HasEtaleLocalProperty B S hS X'.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
+  have hUred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj P.U) :=
+    (exists_atlas_iff_forall_etale B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
         X.property).mp hX
       P.U P.toSpace P.etale
-  have hblowUpRed : IsReduced (AlgebraicGeometry.blowUp
+  have hblowUpRed : AlgebraicGeometry.IsReduced (AlgebraicGeometry.blowUp
       (reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z) P)) :=
     isReduced_blowUp _
-  have hprojRed : IsReduced (reesChartSituation (centreIdeal Z)
+  have hprojRed : AlgebraicGeometry.IsReduced (reesChartSituation (centreIdeal Z)
       (isCartesianOnAffineCharts_centreIdeal Z) P).relativeProj :=
-    isReduced_of_isOpenImmersion (Stacks.Blowup.reesSituationBlowUpIso _).hom
+    AlgebraicGeometry.isReduced_of_isOpenImmersion (Stacks.Blowup.reesSituationBlowUpIso _).hom
   have hchartSituationRed :
-      IsReduced (blowUpGlueingData Z P hcU hcR hcRR).chartSituation.relativeProj := hprojRed
-  have hchartRed : IsReduced ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsReduced (blowUpGlueingData Z P hcU hcR hcRR).chartSituation.relativeProj := hprojRed
+  have hchartRed : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
       (blowUpGlueingData Z P hcU hcR hcRR).projChart) :=
-    isReduced_of_isOpenImmersion (blowUpGlueingData Z P hcU hcR hcRR).projChartIso.hom
+    AlgebraicGeometry.isReduced_of_isOpenImmersion (blowUpGlueingData Z P hcU hcR hcRR).projChartIso.hom
   have hblow : HasEtaleLocalProperty B S hS (blowUpAlong' Z P hcU hcR hcRR).obj
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     ⟨(blowUpGlueingData Z P hcU hcR hcRR).projChart,
       (blowUpGlueingData Z P hcU hcR hcRR).chart,
       (blowUpGlueingData Z P hcU hcR hcRR).chart_surjective,
@@ -133,3 +135,4 @@ theorem isReduced_of_isBlowupAlong_of_presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

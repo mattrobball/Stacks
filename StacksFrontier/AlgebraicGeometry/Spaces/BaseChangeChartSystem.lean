@@ -38,15 +38,17 @@ inverse system of schemes `T'` are, on the nose, the base changed systems of
   relation `U ×_{X_{T₀}} U` present the relation of the base changed chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] preservesLimitsOfShape_walkingCospan_toScheme
 
@@ -315,7 +317,7 @@ variable {φ}
 
 /-- A relative property of morphisms of presheaves holds for the chart of a base change as soon as
 it holds for the chart `φ`. -/
-private theorem fibreProductChart_presheaf (P : MorphismProperty Scheme.{u})
+private theorem fibreProductChart_presheaf (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : (MorphismProperty.presheaf (MorphismProperty.inverseImage P
       (BigFppfOver.toScheme B S hS))) φ) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)))
@@ -328,18 +330,18 @@ private theorem fibreProductChart_presheaf (P : MorphismProperty Scheme.{u})
 /-- The chart of a base change is surjective after every representable base change. -/
 theorem fibreProductChart_surjective
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (fibreProductChart B S hS f φ u hu g) :=
   fibreProductChart_presheaf B S hS f u hu g _ hs
 
 /-- The chart of a base change is étale after every representable base change. -/
 theorem fibreProductChart_etale
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) φ) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (fibreProductChart B S hS f φ u hu g) :=
   fibreProductChart_presheaf B S hS f u hu g _ he
 
@@ -386,3 +388,4 @@ theorem stageMap_comp_stageMapRight {T'' T₀' T₁ V W : BigFppfOver B S hS} {t
 end AlgebraicGeometry.Space
 
 end
+end Stacks

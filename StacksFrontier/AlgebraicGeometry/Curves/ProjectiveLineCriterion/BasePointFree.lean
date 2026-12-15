@@ -29,21 +29,23 @@ with `s`. This is the base point freeness step in the proof of [Stacks, Tag 0C6T
 * [Stacks Project, Tag 0C6T](https://stacks.math.columbia.edu/tag/0C6T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules (nonvanishingLocus sectionsOfTop)
 open Stacks.ProjectiveFromSections (nvOpen resT)
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveLineCriterion
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Nonvanishing opens of combinations of sections -/
 
 section General
 
-variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
+variable {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
 /-- The nonvanishing open of a multiple of a section lies in that of the section. -/
 private theorem nvOpen_smul_le_aux (c : Γ(X, ⊤)) (s : Γ(L, ⊤)) : nvOpen L (c • s) ≤ nvOpen L s := by
@@ -105,7 +107,7 @@ end General
 
 /-! ### Sections of positive degree vanish somewhere -/
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Surjectivity onto the sections along the zero scheme -/
 
@@ -114,3 +116,4 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 end AlgebraicGeometry.ProjectiveLineCriterion
 
 end
+end Stacks

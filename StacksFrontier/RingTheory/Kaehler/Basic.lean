@@ -81,6 +81,7 @@ surjection is an equivalence on maps of modules annihilated by its kernel
 -/
 
 -- The former @[stacks 00RP] declaration is now the Mathlib theorem.
+namespace Stacks
 add_to_stacks 00RP "`Ω[S⁄R]` vanishes when `R → S` is surjective"
   KaehlerDifferential.subsingleton_of_surjective
 add_to_ega "0 20.4.12" "discrete case" KaehlerDifferential.subsingleton_of_surjective
@@ -253,16 +254,17 @@ private theorem AlgHom.kerSquareLift_surjective {R A B : Type*} [CommRing R] [Co
   ⟨fun h ↦ h.comp Ideal.Quotient.mk_surjective, fun h ↦ h.of_comp (g := Ideal.Quotient.mk _)⟩
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 /-- Relative differentials compose along a tower `B → C → D` of `R`-algebras: the map induced by
 `B → D` is the map induced by `B → C` followed by the map induced by `C → D`. -/
 theorem map_comp_map (R B C E : Type*) [CommRing R] [CommRing B] [CommRing C] [CommRing E]
     [Algebra R B] [Algebra R C] [Algebra R E] [Algebra B C] [Algebra B E] [Algebra C E]
     [IsScalarTower R B C] [IsScalarTower R B E] [IsScalarTower B C E] [IsScalarTower R C E] :
-    (map R R C E).restrictScalars B ∘ₗ map R R B C = map R R B E := by
-  refine LinearMap.ext_on_range (span_range_derivation R B) fun x => ?_
-  change map R R C E (map R R B C (D R B x)) = _
-  rw [map_D R R B C, map_D R R C E, ← IsScalarTower.algebraMap_apply B C E x, map_D R R B E]
+    (KaehlerDifferential.map R R C E).restrictScalars B ∘ₗ KaehlerDifferential.map R R B C = KaehlerDifferential.map R R B E := by
+  refine LinearMap.ext_on_range (KaehlerDifferential.span_range_derivation R B) fun x => ?_
+  change KaehlerDifferential.map R R C E (KaehlerDifferential.map R R B C (KaehlerDifferential.D R B x)) = _
+  rw [KaehlerDifferential.map_D R R B C, KaehlerDifferential.map_D R R C E, ← IsScalarTower.algebraMap_apply B C E x, KaehlerDifferential.map_D R R B E]
 
 /-- **The base of a map of relative differentials can be enlarged after the fact.**  For a tower
 `R → S → T` of bases and a map `B → C` of algebras, the map `Ω[B⁄R] → Ω[C⁄S]` induced by the
@@ -279,10 +281,10 @@ theorem map_base_comp_map (R S T B C : Type*) [CommRing R] [CommRing S] [CommRin
     [Algebra S C] [Algebra T C] [Algebra R C] [Algebra B C] [IsScalarTower R S T]
     [IsScalarTower S T C] [IsScalarTower R S C] [IsScalarTower R T C] [IsScalarTower R B C]
     [SMulCommClass S B C] [SMulCommClass T B C] :
-    (map S T C C).restrictScalars B ∘ₗ map R S B C = map R T B C := by
-  refine LinearMap.ext_on_range (span_range_derivation R B) fun x => ?_
-  change map S T C C (map R S B C (D R B x)) = _
-  rw [map_D R S B C, map_D S T C C, Algebra.algebraMap_self_apply, map_D R T B C]
+    (KaehlerDifferential.map S T C C).restrictScalars B ∘ₗ KaehlerDifferential.map R S B C = KaehlerDifferential.map R T B C := by
+  refine LinearMap.ext_on_range (KaehlerDifferential.span_range_derivation R B) fun x => ?_
+  change KaehlerDifferential.map S T C C (KaehlerDifferential.map R S B C (KaehlerDifferential.D R B x)) = _
+  rw [KaehlerDifferential.map_D R S B C, KaehlerDifferential.map_D S T C C, Algebra.algebraMap_self_apply, KaehlerDifferential.map_D R T B C]
 
 /-- **Generators of a module of differentials survive an enlargement of the base.** If the
 differentials `d v x` of a family `v` of elements of `B` generate `Ω[B⁄R]`, they generate
@@ -290,15 +292,15 @@ differentials `d v x` of a family `v` of elements of `B` generate `Ω[B⁄R]`, t
 `Ω[B⁄R] → Ω[B⁄R']` is surjective and carries `d b` to `d b`. -/
 theorem span_range_D_of_base (R R' B : Type*) [CommRing R] [CommRing R'] [CommRing B]
     [Algebra R R'] [Algebra R B] [Algebra R' B] [IsScalarTower R R' B] {ι : Type*} (v : ι → B)
-    (hv : Submodule.span B (Set.range fun x => D R B (v x)) = ⊤) :
-    Submodule.span B (Set.range fun x => D R' B (v x)) = ⊤ := by
-  have himg : map R R' B B '' (Set.range fun x => D R B (v x)) =
-      Set.range fun x => D R' B (v x) := by
+    (hv : Submodule.span B (Set.range fun x => KaehlerDifferential.D R B (v x)) = ⊤) :
+    Submodule.span B (Set.range fun x => KaehlerDifferential.D R' B (v x)) = ⊤ := by
+  have himg : KaehlerDifferential.map R R' B B '' (Set.range fun x => KaehlerDifferential.D R B (v x)) =
+      Set.range fun x => KaehlerDifferential.D R' B (v x) := by
     rw [← Set.range_comp]
     exact congrArg Set.range (funext fun x => by
-      rw [Function.comp_apply, map_D R R' B B, Algebra.algebraMap_self_apply])
+      rw [Function.comp_apply, KaehlerDifferential.map_D R R' B B, Algebra.algebraMap_self_apply])
   rw [← himg, ← Submodule.map_span, hv, Submodule.map_top, LinearMap.range_eq_top]
-  exact map_surjective R R' B
+  exact KaehlerDifferential.map_surjective R R' B
 
 /-- **`Ω[B⁄Λ]` is generated over `B` by the differentials pulled back from `A` together with
 `d x`, whenever `B` is generated as an `A`-algebra by the single element `x`.**
@@ -311,23 +313,23 @@ first summand is a multiple of `d x` and whose second is the image of `d c`. -/
 theorem span_union_range_map_D_of_adjoin_singleton_eq_top (Λ A B : Type*) [CommRing Λ]
     [CommRing A] [CommRing B] [Algebra Λ A] [Algebra Λ B] [Algebra A B] [IsScalarTower Λ A B]
     {x : B} (hgen : Algebra.adjoin A ({x} : Set B) = ⊤) :
-    Submodule.span B (Set.range (map Λ Λ A B) ∪ {D Λ B x}) = ⊤ := by
-  set M := Submodule.span B (Set.range (map Λ Λ A B) ∪ {D Λ B x})
-  have hxM : D Λ B x ∈ M := Submodule.subset_span (Or.inr rfl)
-  have hbaseM (c : A) : D Λ B (algebraMap A B c) ∈ M := by
-    rw [← map_D Λ Λ A B c]
-    exact Submodule.subset_span (Or.inl ⟨D Λ A c, rfl⟩)
-  have hpowM (n : ℕ) : D Λ B (x ^ n) ∈ M := by
+    Submodule.span B (Set.range (KaehlerDifferential.map Λ Λ A B) ∪ {KaehlerDifferential.D Λ B x}) = ⊤ := by
+  set M := Submodule.span B (Set.range (KaehlerDifferential.map Λ Λ A B) ∪ {KaehlerDifferential.D Λ B x})
+  have hxM : KaehlerDifferential.D Λ B x ∈ M := Submodule.subset_span (Or.inr rfl)
+  have hbaseM (c : A) : KaehlerDifferential.D Λ B (algebraMap A B c) ∈ M := by
+    rw [← KaehlerDifferential.map_D Λ Λ A B c]
+    exact Submodule.subset_span (Or.inl ⟨KaehlerDifferential.D Λ A c, rfl⟩)
+  have hpowM (n : ℕ) : KaehlerDifferential.D Λ B (x ^ n) ∈ M := by
     rw [Derivation.leibniz_pow]
     exact nsmul_mem (M.smul_mem _ hxM) n
-  have hpolyM (P : Polynomial A) : D Λ B (Polynomial.aeval x P) ∈ M := by
+  have hpolyM (P : Polynomial A) : KaehlerDifferential.D Λ B (Polynomial.aeval x P) ∈ M := by
     induction P using Polynomial.induction_on' with
     | add P Q hP hQ => simpa using M.add_mem hP hQ
     | monomial n c =>
       rw [Polynomial.aeval_monomial, Derivation.leibniz]
       exact M.add_mem (M.smul_mem _ (hpowM n)) (M.smul_mem _ (hbaseM c))
   refine top_unique ?_
-  rw [← span_range_derivation Λ B, Submodule.span_le]
+  rw [← KaehlerDifferential.span_range_derivation Λ B, Submodule.span_le]
   rintro - ⟨b, rfl⟩
   obtain ⟨P, rfl⟩ : b ∈ (Polynomial.aeval (R := A) x).range := by
     rw [← Algebra.adjoin_singleton_eq_range_aeval A x, hgen]
@@ -349,17 +351,18 @@ theorem split_exact_kerCotangentToTensor_mapBaseChange_of_section {R P S : Type*
     [IsScalarTower R P S] (g : S →ₐ[R] P ⧸ RingHom.ker (algebraMap P S) ^ 2)
     (hg : (IsScalarTower.toAlgHom R P S).kerSquareLift.comp g = AlgHom.id R S) :
     ∃ e : S ⊗[P] Ω[P⁄R] ≃ₗ[P] (RingHom.ker (algebraMap P S)).Cotangent × Ω[S⁄R],
-      kerCotangentToTensor R P S =
+      KaehlerDifferential.kerCotangentToTensor R P S =
           e.symm ∘ₗ LinearMap.inl P (RingHom.ker (algebraMap P S)).Cotangent Ω[S⁄R] ∧
-        (mapBaseChange R P S).restrictScalars P =
+        (KaehlerDifferential.mapBaseChange R P S).restrictScalars P =
           LinearMap.snd P (RingHom.ker (algebraMap P S)).Cotangent Ω[S⁄R] ∘ₗ e.toLinearMap :=
   have hf : Function.Surjective (algebraMap P S) :=
-    (IsScalarTower.toAlgHom R P S).kerSquareLift_surjective.mp
+    (AlgHom.kerSquareLift_surjective (IsScalarTower.toAlgHom R P S)).mp
       (Function.HasRightInverse.surjective ⟨g, AlgHom.congr_fun hg⟩)
-  ⟨_, (Function.Exact.splitInjectiveEquiv (exact_kerCotangentToTensor_mapBaseChange R P S hf)
-    (mapBaseChange_surjective R P S hf)
+  ⟨_, (Function.Exact.splitInjectiveEquiv (KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange R P S hf)
+    (KaehlerDifferential.mapBaseChange_surjective R P S hf)
     ((retractionKerCotangentToTensorEquivSection hf).symm ⟨g, hg⟩)).property⟩
 
 end KaehlerDifferential
 
 end
+end Stacks

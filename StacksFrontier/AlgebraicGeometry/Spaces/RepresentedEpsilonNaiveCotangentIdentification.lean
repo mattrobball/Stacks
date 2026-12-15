@@ -37,15 +37,17 @@ outside degrees `-1` and `0`
 * [Stacks Project, Tag 0D0X](https://stacks.math.columbia.edu/tag/0D0X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 attribute [local instance] abelianRepresentedSmallEtaleModules'
@@ -80,3 +82,4 @@ theorem quasiIso_representedEpsilonNaiveCotangentIdentification :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

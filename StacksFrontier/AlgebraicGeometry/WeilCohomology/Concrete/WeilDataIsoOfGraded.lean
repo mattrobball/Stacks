@@ -102,7 +102,7 @@ theorem coe_cycleClassCoord_intersection (hCc : W.CycleClassMul)
 `H^{2(d+e)}(X × Y)`. -/
 theorem pull_fst_mul_pull_snd_mem {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (a : W.grade X (2 * (d : ℤ))) (b : W.grade Y (2 * (e : ℤ))) :
-    W.pull (fst X Y) a * W.pull (snd X Y) b ∈ W.grade (prod X Y) (2 * ((d + e : ℕ) : ℤ)) := by
+    W.pull (fst X Y) a * W.pull (snd X Y) b ∈ W.grade (WeilCohomology.SmoothProjectiveScheme.prod X Y) (2 * ((d + e : ℕ) : ℤ)) := by
   have h := SetLike.GradedMul.mul_mem (W.pull_grade (fst X Y) _ _ a.property)
     (W.pull_grade (snd X Y) _ _ b.property)
   rwa [show 2 * (d : ℤ) + 2 * (e : ℤ) = 2 * ((d + e : ℕ) : ℤ) by push_cast; ring] at h
@@ -111,9 +111,9 @@ theorem pull_fst_mul_pull_snd_mem {X Y : (SmoothProjectiveScheme k).FullSubcateg
 theorem traceCoord_pull_fst_mul_pull_snd (hK : W.KunnethTrace)
     {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
     (hX : IsNonemptyEquidimensional X d) (hY : IsNonemptyEquidimensional Y e)
-    (hXY : IsNonemptyEquidimensional (prod X Y) (d + e)) (a : W.grade X (2 * (d : ℤ)))
+    (hXY : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e)) (a : W.grade X (2 * (d : ℤ)))
     (b : W.grade Y (2 * (e : ℤ))) :
-    W.traceCoord (prod X Y) (d + e) hXY ⟨_, W.pull_fst_mul_pull_snd_mem a b⟩ =
+    W.traceCoord (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) hXY ⟨_, W.pull_fst_mul_pull_snd_mem a b⟩ =
       W.traceCoord X d hX a * W.traceCoord Y e hY b := by
   have h := (hK X Y d e hX hY hXY).1 ((W.twCoord X _ _).symm a) ((W.twCoord Y _ _).symm b)
   rw [trace_eq_traceCoord, trace_eq_traceCoord, trace_eq_traceCoord, twCoord_cupTw,
@@ -235,12 +235,12 @@ and `p ∈ CH¹(P)`. -/
 theorem coe_cycleClassCoord_intersection_gysin (hC : W.CycleClassPullback) (hCc : W.CycleClassMul)
     (Q P : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (e : codimensionChowGroup k Q.obj.hom d) (p : codimensionChowGroup k P.obj.hom 1) :
-    (W.cycleClassCoord (prod Q P) ((d + 1 : ℕ) : ℤ) (codimensionIntersectionProduct k
-        (prod Q P).obj.hom d 1 (codimensionGysin _ _ (Over.w (fst Q P).hom) d e)
-        (codimensionGysin _ _ (Over.w (snd Q P).hom) 1 p)) : W.H (prod Q P)) =
+    (W.cycleClassCoord (WeilCohomology.SmoothProjectiveScheme.prod Q P) ((d + 1 : ℕ) : ℤ) (codimensionIntersectionProduct k
+        (WeilCohomology.SmoothProjectiveScheme.prod Q P).obj.hom d 1 (codimensionGysin _ _ (Over.w (fst Q P).hom) d e)
+        (codimensionGysin _ _ (Over.w (snd Q P).hom) 1 p)) : W.H (WeilCohomology.SmoothProjectiveScheme.prod Q P)) =
       W.pull (fst Q P) (W.cycleClassCoord Q d e) * W.pull (snd Q P) (W.cycleClassCoord P 1 p) := by
-  change ((W.cycleClassCoord (prod Q P) ((d : ℤ) + 1) (codimensionIntersectionProduct k
-    (prod Q P).obj.hom d 1 _ _) : W.grade (prod Q P) (2 * ((d : ℤ) + 1))) : W.H (prod Q P)) = _
+  change ((W.cycleClassCoord (WeilCohomology.SmoothProjectiveScheme.prod Q P) ((d : ℤ) + 1) (codimensionIntersectionProduct k
+    (WeilCohomology.SmoothProjectiveScheme.prod Q P).obj.hom d 1 _ _) : W.grade (WeilCohomology.SmoothProjectiveScheme.prod Q P) (2 * ((d : ℤ) + 1))) : W.H (WeilCohomology.SmoothProjectiveScheme.prod Q P)) = _
   rw [coe_cycleClassCoord_intersection W hCc, cycleClassCoord_codimensionGysin W hC,
     cycleClassCoord_codimensionGysin W hC]
   rfl
@@ -250,19 +250,19 @@ private theorem trace_cycleClassCoord_intersection_gysin (hK : W.KunnethTrace)
     (hC : W.CycleClassPullback) (hCc : W.CycleClassMul)
     {Q P : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ}
     (hQ : IsNonemptyEquidimensional Q d) (hP : IsNonemptyEquidimensional P 1)
-    (hQP : IsNonemptyEquidimensional (prod Q P) (d + 1))
+    (hQP : IsNonemptyEquidimensional (WeilCohomology.SmoothProjectiveScheme.prod Q P) (d + 1))
     (e : codimensionChowGroup k Q.obj.hom d) (p : codimensionChowGroup k P.obj.hom 1)
     (h₁ : W.traceCoord Q d hQ (W.cycleClassCoord Q d e) = 1)
     (h₂ : W.traceCoord P 1 hP (W.cycleClassCoord P ((1 : ℕ) : ℤ) p) = 1) :
-    W.traceCoord (prod Q P) (d + 1) hQP (W.cycleClassCoord (prod Q P) ((d + 1 : ℕ) : ℤ)
-      (codimensionIntersectionProduct k (prod Q P).obj.hom d 1
+    W.traceCoord (WeilCohomology.SmoothProjectiveScheme.prod Q P) (d + 1) hQP (W.cycleClassCoord (WeilCohomology.SmoothProjectiveScheme.prod Q P) ((d + 1 : ℕ) : ℤ)
+      (codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod Q P).obj.hom d 1
         (codimensionGysin _ _ (Over.w (fst Q P).hom) d e)
         (codimensionGysin _ _ (Over.w (snd Q P).hom) 1 p))) = 1 := by
   have h := traceCoord_pull_fst_mul_pull_snd W hK hQ hP hQP
     (W.cycleClassCoord Q d e) (W.cycleClassCoord P ((1 : ℕ) : ℤ) p)
   rw [h₁, h₂, one_mul] at h
   refine Eq.trans ?_ h
-  exact congrArg (W.traceCoord (prod Q P) (d + 1) hQP)
+  exact congrArg (W.traceCoord (WeilCohomology.SmoothProjectiveScheme.prod Q P) (d + 1) hQP)
     (Subtype.ext (coe_cycleClassCoord_intersection_gysin hC hCc Q P d e p))
 
 /-- A unit to an integer power times its inverse to the same power is `1`, in the field. -/
@@ -321,7 +321,7 @@ theorem exists_testClass (hB : W.Kunneth) (hB' : W'.Kunneth) :
   | d + 1 => by
     obtain ⟨Q, hQ, e, h₁, h₂, h₃⟩ := exists_testClass hB hB' d
     have hQP := isNonemptyEquidimensional_prod hQ hP
-    refine ⟨prod Q P, hQP, codimensionIntersectionProduct k (prod Q P).obj.hom d 1
+    refine ⟨WeilCohomology.SmoothProjectiveScheme.prod Q P, hQP, codimensionIntersectionProduct k (WeilCohomology.SmoothProjectiveScheme.prod Q P).obj.hom d 1
       (codimensionGysin _ _ (Over.w (fst Q P).hom) d e)
       (codimensionGysin _ _ (Over.w (snd Q P).hom) 1 p), ?_, ?_, ?_⟩
     · exact trace_cycleClassCoord_intersection_gysin hB.kunnethTrace hCa hCc hQ hP hQP e p h₁ hpW

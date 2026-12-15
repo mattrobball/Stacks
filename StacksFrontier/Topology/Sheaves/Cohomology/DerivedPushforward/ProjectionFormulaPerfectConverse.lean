@@ -23,7 +23,7 @@ the square in one direction; this file reads it in the other.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedOpenImmersion
 open Stacks.Cohomology.DerivedProjectionFormula

@@ -109,6 +109,7 @@ hypothesis with it.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -119,13 +120,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -153,7 +155,7 @@ def quotientRestrictCokernelIso {X W : AlgebraicSpaces B S hS} (g : W ⟶ X)
     {F : Modules.{u, u} B S hS X.obj X.property} (K : Subobject F) :
     cokernel (quotientRestrict g K).arrow ≅
       (modulePullback B S hS g).obj (cokernel K.arrow) :=
-  Abelian.cokernelKernelSubobjectIso ((modulePullback B S hS g).map (cokernel.π K.arrow))
+  CategoryTheory.Abelian.cokernelKernelSubobjectIso ((modulePullback B S hS g).map (cokernel.π K.arrow))
 
 /-- The projection onto the quotient by the restriction of a quotient is the inverse image of
 the projection, read through `AlgebraicGeometry.Space.quotientRestrictCokernelIso`. -/
@@ -162,7 +164,7 @@ theorem cokernel_π_comp_quotientRestrictCokernelIso_inv {X W : AlgebraicSpaces 
     (modulePullback B S hS g).map (cokernel.π K.arrow) ≫
         (quotientRestrictCokernelIso g K).inv =
       cokernel.π (quotientRestrict g K).arrow :=
-  Abelian.cokernelKernelSubobjectIso_inv_comp
+  CategoryTheory.Abelian.cokernelKernelSubobjectIso_inv_comp
     ((modulePullback B S hS g).map (cokernel.π K.arrow))
 
 /-- **Restriction of a quotient is transitive.**  Restricting a quotient of `F` along `g` and
@@ -178,7 +180,7 @@ theorem quotientRestrict_comp {X W V : AlgebraicSpaces B S hS} (g : W ⟶ X) (k 
     quotientRestrict k (quotientRestrict g K) =
       kernelSubobject ((modulePullback B S hS k).map
         ((modulePullback B S hS g).map (cokernel.π K.arrow))) :=
-  kernelSubobject_eq_of_comp_mono _ _
+  CategoryTheory.Limits.kernelSubobject_eq_of_comp_mono _ _
     ((modulePullback B S hS k).map (quotientRestrictCokernelIso g K).inv)
     (by rw [← Functor.map_comp, cokernel_π_comp_quotientRestrictCokernelIso_inv])
 
@@ -203,12 +205,12 @@ than the injectivity of a map of `Hom` sets because that functor is additive.  I
 predicate because the statements that consume it elsewhere take it as an argument;
 `AlgebraicGeometry.Space.modulePullback_reflectsZero_of_isFpqcCovering` below proves it, so
 nothing that uses it is conditional. -/
-def ReflectsZeroAlongFpqcCovering (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def ReflectsZeroAlongFpqcCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Prop :=
   ∀ {I : Type v} {W : AlgebraicSpaces B S hS} {Z : I → AlgebraicSpaces B S hS}
     (p : ∀ i, Z i ⟶ W), IsFpqcCovering B S hS (fun i ↦ (p i).hom) →
     ∀ M N : Modules.{u, u} B S hS W.obj W.property,
-      M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
     ∀ φ : M ⟶ N, (∀ i, (modulePullback B S hS (p i)).map φ = 0) → φ = 0
 
 /-- **The faithfulness clause of Stacks 04W8, proved.**  A homomorphism of quasi-coherent
@@ -267,14 +269,14 @@ theorem le_of_quotientRestrict_le
     {I : Type v} {X : AlgebraicSpaces B S hS} {Z : I → AlgebraicSpaces B S hS}
     (p : ∀ i, Z i ⟶ X) (hp : IsFpqcCovering B S hS fun i ↦ (p i).hom)
     {F : Modules.{u, u} B S hS X.obj X.property} {K K' : Subobject F}
-    (hK : (K : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite)
-    (hQ' : (cokernel K'.arrow).IsQuasicoherentOnSite)
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (K : Modules.{u, u} B S hS X.obj X.property)))
+    (hQ' : (SheafOfModules.IsQuasicoherentOnSite (cokernel K'.arrow)))
     (h : ∀ i, quotientRestrict (p i) K ≤ quotientRestrict (p i) K') : K ≤ K' := by
   have hzero : K.arrow ≫ cokernel.π K'.arrow = 0 :=
     modulePullback_reflectsZero_of_isFpqcCovering.{u, v} p hp _ _ hK hQ' _ fun i ↦
       modulePullback_map_arrow_comp_cokernel_π_eq_zero (p i) (h i)
   have hle := le_kernelSubobject (cokernel.π K'.arrow) K hzero
-  rwa [kernelSubobject_cokernel_π] at hle
+  rwa [CategoryTheory.Limits.kernelSubobject_cokernel_π] at hle
 
 /-- **A quotient is determined by its restrictions along an fpqc covering.**  Let `X` be an
 algebraic space over a scheme `S` of a big fppf site, let `F` be an `𝒪_X`-module and let
@@ -289,10 +291,10 @@ theorem eq_of_quotientRestrict_eq
     {I : Type v} {X : AlgebraicSpaces B S hS} {Z : I → AlgebraicSpaces B S hS}
     (p : ∀ i, Z i ⟶ X) (hp : IsFpqcCovering B S hS fun i ↦ (p i).hom)
     {F : Modules.{u, u} B S hS X.obj X.property} {K K' : Subobject F}
-    (hK : (K : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite)
-    (hK' : (K' : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite)
-    (hQ : (cokernel K.arrow).IsQuasicoherentOnSite)
-    (hQ' : (cokernel K'.arrow).IsQuasicoherentOnSite)
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (K : Modules.{u, u} B S hS X.obj X.property)))
+    (hK' : (SheafOfModules.IsQuasicoherentOnSite (K' : Modules.{u, u} B S hS X.obj X.property)))
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)))
+    (hQ' : (SheafOfModules.IsQuasicoherentOnSite (cokernel K'.arrow)))
     (h : ∀ i, quotientRestrict (p i) K = quotientRestrict (p i) K') : K = K' :=
   le_antisymm (le_of_quotientRestrict_le p hp hK hQ' fun i ↦ (h i).le)
     (le_of_quotientRestrict_le p hp hK' hQ fun i ↦ (h i).ge)
@@ -310,11 +312,12 @@ theorem injOn_quotientRestrict
     (p : ∀ i, Z i ⟶ X) (hp : IsFpqcCovering B S hS fun i ↦ (p i).hom)
     (F : Modules.{u, u} B S hS X.obj X.property) :
     Set.InjOn (fun (K : Subobject F) i ↦ quotientRestrict (p i) K)
-      {K | (K : Modules.{u, u} B S hS X.obj X.property).IsQuasicoherentOnSite ∧
-        (cokernel K.arrow).IsQuasicoherentOnSite} :=
+      {K | (SheafOfModules.IsQuasicoherentOnSite (K : Modules.{u, u} B S hS X.obj X.property)) ∧
+        (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow))} :=
   fun _ hK _ hK' h ↦ eq_of_quotientRestrict_eq p hp hK.1 hK'.1 hK.2 hK'.2
     fun i ↦ congrFun h i
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

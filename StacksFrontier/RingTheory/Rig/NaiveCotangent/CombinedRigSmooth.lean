@@ -68,9 +68,10 @@ of the renaming `A[x] → A[x, y]`: that renaming exhibits `A[x, y]` as a polyno
 * [Stacks Project, Tag 07CX](https://stacks.math.columbia.edu/tag/07CX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace Rig
 
@@ -213,7 +214,7 @@ end Intersection
 
 section ConormalKernel
 
-open Algebra TensorProduct
+open _root_.Algebra _root_.TensorProduct _root_.Algebra.TensorProduct
 
 /-- An element of `(ker of the presentation) · I` dies in `C ⊗ I`. -/
 private theorem tmul_one_eq_zero_of_mem_ker_mul
@@ -716,3 +717,4 @@ end RigSmooth
 end Rig
 
 end
+end Stacks

@@ -37,13 +37,15 @@ Three colimit statements used by the weight filtration of the source's proof of 
 * [Stacks Project, Tag 0FU1](https://stacks.math.columbia.edu/tag/0FU1)
 * [Stacks Project, Tag 0FSD](https://stacks.math.columbia.edu/tag/0FSD)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section FreePieceFunctor
 
@@ -54,7 +56,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable (Osharp) in
 /-- The sheafification of the free `O`-module on a presheaf of sets, as a functor. -/
 noncomputable def freePieceFunctor :
-    (Cᵒᵖ ⥤ Type t) ⥤ SheafOfModules.{t} (toRingCat J Osharp) where
+    (Cᵒᵖ ⥤ Type t) ⥤ SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp) where
   obj F := freePieceOf Osharp F
   map φ := freePieceMap φ
   map_id F := freePieceMap_id F
@@ -71,20 +73,20 @@ noncomputable def freePieceFunctor :
 variable (Osharp) in
 /-- The underlying presheaf of sets of a sheaf of modules, as a functor. -/
 noncomputable def underlyingPresheafFunctor :
-    SheafOfModules.{t} (toRingCat J Osharp) ⥤ (Cᵒᵖ ⥤ Type t) where
+    SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ (Cᵒᵖ ⥤ Type t) where
   obj M := M.val.presheaf ⋙ CategoryTheory.forget _
   map g := Functor.whiskerRight ((PresheafOfModules.toPresheaf _).map g.val)
     (CategoryTheory.forget _)
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- On sections, the image of `g` under `underlyingPresheafFunctor` acts as `g`. -/
-@[simp] theorem underlyingPresheafFunctor_map_app {M N : SheafOfModules.{t} (toRingCat J Osharp)}
+@[simp] theorem underlyingPresheafFunctor_map_app {M N : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (g : M ⟶ N) (U : Cᵒᵖ) (x : M.val.obj U) :
     ((underlyingPresheafFunctor Osharp).map g).app U x = g.val.app U x := rfl
 
 /-- Morphisms out of `O[F]` are morphisms of presheaves of sets out of `F`. -/
 noncomputable def freePieceHomEquiv (F : Cᵒᵖ ⥤ Type t)
-    (M : SheafOfModules.{t} (toRingCat J Osharp)) :
+    (M : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     (freePieceOf Osharp F ⟶ M) ≃ (F ⟶ (underlyingPresheafFunctor Osharp).obj M) where
   toFun g := freeGenNat Osharp F ≫ (underlyingPresheafFunctor Osharp).map g
   invFun φ := freePieceDesc M φ
@@ -97,7 +99,7 @@ noncomputable def freePieceHomEquiv (F : Cᵒᵖ ⥤ Type t)
 /-- The morphism of presheaves of sets attached to `g : O[F] ⟶ M` sends a section `p` of `F` to
 the image under `g` of the generator `freeGen Osharp p`. -/
 theorem freePieceHomEquiv_apply_app (F : Cᵒᵖ ⥤ Type t)
-    (M : SheafOfModules.{t} (toRingCat J Osharp)) (g : freePieceOf Osharp F ⟶ M) (U : Cᵒᵖ)
+    (M : SheafOfModules.{t} (CategoryTheory.Sheaf.toRingCat J Osharp)) (g : freePieceOf Osharp F ⟶ M) (U : Cᵒᵖ)
     (p : F.obj U) : (freePieceHomEquiv F M g).app U p = g.val.app U (freeGen Osharp p) := rfl
 
 variable (Osharp) in
@@ -198,3 +200,4 @@ end Subfunctors
 end SheafOfModules
 
 end
+end Stacks

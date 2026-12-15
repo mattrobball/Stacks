@@ -41,13 +41,15 @@ morphism of families and by the identification of the base change of the identit
 * [Stacks Project, Tag 06CE](https://stacks.math.columbia.edu/tag/06CE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -96,8 +98,8 @@ theorem CurveFamily.exists_isOpenSubspace_lci (G : CurveFamily B hZ) :
       (Space.baseChangeOverBase B integerBase hZ p p (𝟙 Zs) hfq g)
   let P : MorphismProperty ((BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u) := fun _ _ f =>
     Space.HoldsOnEveryEtaleChart B integerBase hZ
-      (@_root_.AlgebraicGeometry.IsLocalCompleteIntersectionMorphism.{u} :
-        MorphismProperty Scheme.{u}) f
+      (@IsLocalCompleteIntersectionMorphism.{u} :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) f
   have : P.RespectsIso := Space.holdsOnEveryEtaleChart_respectsIso_presheaf B integerBase hZ _
   have h₂ : P (pullback.snd p g) ↔
       P (Space.baseChangeOverBase B integerBase hZ p p (𝟙 Zs) hfq g) := by
@@ -109,3 +111,4 @@ theorem CurveFamily.exists_isOpenSubspace_lci (G : CurveFamily B hZ) :
 end AlgebraicGeometry
 
 end
+end Stacks

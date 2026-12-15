@@ -47,15 +47,17 @@ than as maps between the underlying binary fibre products, so that the three pro
 `p₁`, `p₂`, `p₃` apply to them directly when the cocycle identity is checked.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} {X : I → BigFppfOver B S hS}
 variable {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : ∀ i, yoneda.obj (X i) ⟶ F}
 
@@ -66,12 +68,12 @@ family of open immersions into a presheaf and whose chart intersections are thei
 products over that presheaf. -/
 noncomputable def openChartGlueDataOver
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i)) :
     CategoryTheory.GlueData (BigFppfOver B S hS) := by
   let T := BigFppfOver.toScheme B S hS
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hP : P ≤ MorphismProperty.monomorphisms (BigFppfOver B S hS) := by
     intro V W k hk
     have _ : AlgebraicGeometry.IsOpenImmersion (T.map k) := hk
@@ -127,8 +129,8 @@ noncomputable def openChartGlueDataOver
 of schemes, whose chart intersections are open in the charts. -/
 noncomputable def openChartGlueData
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS))) (f i)) : Scheme.GlueData.{u} :=
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B S hS))) (f i)) : AlgebraicGeometry.Scheme.GlueData.{u} :=
   { (openChartGlueDataOver B S hS hf).mapGlueData (BigFppfOver.toScheme B S hS) with
     f_open := fun i j => (hf j).property _ _ _ ((hf i).rep.isPullback' (f j)).flip }
 
@@ -136,17 +138,17 @@ noncomputable def openChartGlueData
 soon as the index type and the chart sizes are. -/
 theorem openChartGlueData_size_lt_cutoff
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i))
     (hI : #I < B.cutoff) (μ : Cardinal.{u}) (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
-    (openChartGlueData B S hS hf).glued.size < B.cutoff := by
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
+    (AlgebraicGeometry.Scheme.size (openChartGlueData B S hS hf).glued) < B.cutoff := by
   let D := openChartGlueData B S hS hf
   rcases isEmpty_or_nonempty I with hEmpty | hne
   · have hD : IsEmpty D.glued := ⟨fun x => by
       obtain ⟨i, _, _⟩ := D.ι_jointly_surjective x
       exact hEmpty.false i⟩
-    have hs : D.glued.size ≤ ℵ₀ := by
+    have hs : (AlgebraicGeometry.Scheme.size D.glued) ≤ ℵ₀ := by
       unfold Scheme.size
       refine max_le le_rfl (max_le ?_ (ciSup_le' fun V => ?_))
       · have hsub : Subsingleton D.glued.affineOpens :=
@@ -159,14 +161,14 @@ theorem openChartGlueData_size_lt_cutoff
     exact hs.trans_lt B.aleph0_lt_cutoff
   · have : Nonempty D.J := hne
     calc
-      D.glued.size ≤ max #I (⨆ i : I, (D.U i).size) := scheme_glueData_size_le D
+      (AlgebraicGeometry.Scheme.size D.glued) ≤ max #I (⨆ i : I, (AlgebraicGeometry.Scheme.size (D.U i))) := scheme_glueData_size_le D
       _ < B.cutoff := max_lt hI (lt_of_le_of_lt (ciSup_le' hcharts) hμ)
 
 /-- The glueing diagram of the open charts has a colimit after passing to schemes: there it
 is the glued scheme of the image glueing datum. -/
 theorem openChart_hasColimit_comp
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i)) :
     HasColimit ((openChartGlueDataOver B S hS hf).diagram.multispan ⋙
       BigFppfOver.toScheme B S hS) := by
@@ -182,10 +184,10 @@ theorem openChart_hasColimit_comp
 @[instance_reducible]
 noncomputable def openChart_createsColimit
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i))
     (hI : #I < B.cutoff) (μ : Cardinal.{u}) (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
     CreatesColimit (openChartGlueDataOver B S hS hf).diagram.multispan
       (BigFppfOver.toScheme B S hS) := by
   let D₀ := openChartGlueDataOver B S hS hf
@@ -193,7 +195,7 @@ noncomputable def openChart_createsColimit
   let T := BigFppfOver.toScheme B S hS
   have _ : HasColimit (D₀.diagram.multispan ⋙ T) := openChart_hasColimit_comp B S hS hf
   apply AlgebraicGeometry.createsColimit_toScheme
-  change (colimit (D₀.diagram.multispan ⋙ T)).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (colimit (D₀.diagram.multispan ⋙ T))) < B.cutoff
   let hc : HasColimit D.toGlueData.diagram.multispan :=
     inferInstanceAs (HasMulticoequalizer D.toGlueData.diagram)
   let e : D₀.diagram.multispan ⋙ T ≅ D.toGlueData.diagram.multispan := D₀.diagramIso T
@@ -207,10 +209,10 @@ noncomputable def openChart_createsColimit
 over `S`. -/
 theorem openChart_hasColimit
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i))
     (hI : #I < B.cutoff) (μ : Cardinal.{u}) (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
     HasMulticoequalizer (openChartGlueDataOver B S hS hf).diagram := by
   have _ := openChart_hasColimit_comp B S hS hf
   have _ := openChart_createsColimit B S hS hf hI μ hμ hcharts
@@ -220,10 +222,10 @@ theorem openChart_hasColimit
 charts over the glued object. -/
 noncomputable def openChart_vPullbackConeIsLimit
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i))
     (hI : #I < B.cutoff) (μ : Cardinal.{u}) (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     [HasMulticoequalizer (openChartGlueDataOver B S hS hf).diagram]
     (i j : I) :
     IsLimit ((openChartGlueDataOver B S hS hf).vPullbackCone i j) := by
@@ -238,10 +240,10 @@ noncomputable def openChart_vPullbackConeIsLimit
 /-- The open charts generate a covering sieve of the glued object. -/
 theorem openChart_openCover_mem
     (hf : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (f i))
     (hI : #I < B.cutoff) (μ : Cardinal.{u}) (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ) :
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ) :
     letI := openChart_hasColimit B S hS hf hI μ hμ hcharts
     Sieve.generate (Presieve.ofArrows
       (openChartGlueDataOver B S hS hf).U
@@ -256,7 +258,7 @@ theorem openChart_openCover_mem
   let T := BigFppfOver.toScheme B S hS
   let e := D₀.gluedIso T
   have hX : B.Contains (T.obj D₀.glued) := by
-    change (T.obj D₀.glued).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (T.obj D₀.glued)) < B.cutoff
     rw [Scheme.size_congr e]
     exact openChartGlueData_size_lt_cutoff B S hS hf hI μ hμ hcharts
   let Y : D₀.J → B.Schemes := fun i => (D₀.U i).left
@@ -267,9 +269,9 @@ theorem openChart_openCover_mem
     intro i
     have : AlgebraicGeometry.IsOpenImmersion (T.map (D₀.ι i) ≫ e.hom) := by
       rw [hcomp i]
-      exact Scheme.GlueData.ι_isOpenImmersion D i
+      exact AlgebraicGeometry.Scheme.GlueData.ι_isOpenImmersion D i
     change AlgebraicGeometry.IsOpenImmersion (T.map (D₀.ι i))
-    exact IsOpenImmersion.of_comp _ e.hom
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _ e.hom
   have hsurj' : ∀ x : B.inclusion.obj (B.obj hX),
       ∃ i y, (B.inclusion.map (g i)).base y = x := by
     intro x
@@ -292,10 +294,10 @@ theorem isRepresentable_of_openCharts
     {I : Type u} (X : I → BigFppfOver B S hS)
     (p : ∀ i, yoneda.obj (X i) ⟶ H.obj)
     (hp : ∀ i, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (p i))
     (hI : #I < B.cutoff) (μ : Cardinal.{u}) (hμ : μ < B.cutoff)
-    (hcharts : ∀ i, ((BigFppfOver.toScheme B S hS).obj (X i)).size ≤ μ)
+    (hcharts : ∀ i, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (X i))) ≤ μ)
     (hlocal : Presheaf.IsLocallySurjective
       (BigFppfOver.topology B S hS) (Sigma.desc p)) :
     H.obj.IsRepresentable := by
@@ -374,3 +376,4 @@ theorem isRepresentable_of_openCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

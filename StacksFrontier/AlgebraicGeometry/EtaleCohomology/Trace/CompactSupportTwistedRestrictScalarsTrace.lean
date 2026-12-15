@@ -33,7 +33,7 @@ local instance here.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.FilteredDerived AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.FilteredDerived AlgebraicGeometry
 
 universe u
 
@@ -46,7 +46,7 @@ attribute [local instance] HasDerivedCategory.standard
 variable {Λ Λ' : Type} [Ring Λ] [Ring Λ'] (ρ : Λ →+* Λ')
   (θ : ModuleCat.restrictScalars.{u + 1} ρ ⟶ ModuleCat.restrictScalars.{u + 1} ρ)
   {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- A chase through three commutative squares: if `θ` commutes with `r`, `E` carries `θ` to `Θ`
@@ -76,7 +76,7 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_comp_restrictScalar
             (canonicalCompactSupportFrobenius.{u, 0} Λ' f j kbar p q hcard K))) := by
   let E := compactSupportFrobeniusCohomologyRestrictScalarsIso ρ f j kbar K
   have hres : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
-      ((ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.obj
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).obj
         (compactSupportFrobeniusCohomology.{u, 0} Λ' f j kbar K))) :=
     isPerfect_mapDerivedCategory_of_preservesFiniteProjective _ hΦ hK
   have hY : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
@@ -91,7 +91,7 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_comp_restrictScalar
   have hconj : DerivedCategory.Plus.ι.map
         ((Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θ).app
             (compactSupportFrobeniusCohomology.{u, 0} Λ' f j kbar K) ≫
-          (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.map
+          (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).map
             (canonicalCompactSupportFrobenius.{u, 0} Λ' f j kbar p q hcard K)) ≫
         (DerivedCategory.Plus.ι.mapIso E).hom =
       (DerivedCategory.Plus.ι.mapIso E).hom ≫ DerivedCategory.Plus.ι.map

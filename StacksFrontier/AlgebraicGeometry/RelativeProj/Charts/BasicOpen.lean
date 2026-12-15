@@ -159,7 +159,7 @@ public theorem projInclusionToOpen_preimage (hW' : IsAffineOpen W') :
     rw [projInclusionToOpen, Category.assoc, Category.assoc, hW'.isoSpec_inv_ι]
   rw [Scheme.opensRange_homOfLE, ← Scheme.Hom.comp_preimage, hcomp, Scheme.Hom.comp_preimage,
     Scheme.Hom.comp_preimage, hW'.fromSpec_preimage_basicOpen, SpecMap_preimage_basicOpen,
-    Proj.toSpecZero_preimage_basicOpen]
+    AlgebraicGeometry.Proj.toSpecZero_preimage_basicOpen]
   congr 1
   exact congrArg Subtype.val (GradedRing.projZeroRingHom'_apply_coe _
     ⟨_, sectionRingBaseMap_mem_zero s W' g₀⟩)

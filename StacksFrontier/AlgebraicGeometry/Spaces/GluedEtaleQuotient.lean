@@ -33,18 +33,20 @@ copy of `Y` gives an étale equivalence relation `R ⇉ V`
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.hasPullbacks_bigFppfOver
   AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The data of a glued étale relation: an open immersion `j : Y ⟶ V` of objects of the site, an
 étale morphism `y : Y ⟶ U` to an algebraic space, and the fibre product `Q = Y ×_U Y`. -/
@@ -77,7 +79,7 @@ structure GluedEtaleDatum where
 jointly monic as a pair of morphisms of schemes**, for test morphisms from arbitrary schemes. -/
 theorem toScheme_jointlyMono {Q Y₁ Y₂ : BigFppfOver B S hS} (p₁ : Q ⟶ Y₁) (p₂ : Q ⟶ Y₂)
     (h : ∀ {T : BigFppfOver B S hS} (x y : T ⟶ Q), x ≫ p₁ = y ≫ p₁ → x ≫ p₂ = y ≫ p₂ → x = y)
-    {Z : Scheme.{u}} (x y : Z ⟶ (BigFppfOver.toScheme B S hS).obj Q)
+    {Z : AlgebraicGeometry.Scheme.{u}} (x y : Z ⟶ (BigFppfOver.toScheme B S hS).obj Q)
     (h₁ : x ≫ (BigFppfOver.toScheme B S hS).map p₁ = y ≫ (BigFppfOver.toScheme B S hS).map p₁)
     (h₂ : x ≫ (BigFppfOver.toScheme B S hS).map p₂ = y ≫ (BigFppfOver.toScheme B S hS).map p₂) :
     x = y := by
@@ -123,14 +125,14 @@ theorem d_p₁ : D.d ≫ D.p₁ = 𝟙 _ := yoneda.map_injective (by simp [d])
 theorem d_p₂ : D.d ≫ D.p₂ = 𝟙 _ := yoneda.map_injective (by simp [d])
 
 /-- The first projection `Q ⟶ Y` is étale. -/
-theorem etale_p₁ : Etale ((𝕋).map D.p₁) :=
-  (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mp
+theorem etale_p₁ : AlgebraicGeometry.Etale ((𝕋).map D.p₁) :=
+  (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mp
     (presheaf_of_isPullback B S hS D.isPullback_Q.flip
       ((isEtale_iff_presheaf_of_yoneda B S hS D.y).mp D.isEtale_y))
 
 /-- The second projection `Q ⟶ Y` is étale. -/
-theorem etale_p₂ : Etale ((𝕋).map D.p₂) :=
-  (presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mp
+theorem etale_p₂ : AlgebraicGeometry.Etale ((𝕋).map D.p₂) :=
+  (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mp
     (presheaf_of_isPullback B S hS D.isPullback_Q
       ((isEtale_iff_presheaf_of_yoneda B S hS D.y).mp D.isEtale_y))
 
@@ -149,7 +151,7 @@ theorem hd₂ : (𝕋).map D.d ≫ (𝕋).map D.p₂ = 𝟙 _ := by
   rw [← Functor.map_comp, d_p₂, CategoryTheory.Functor.map_id]
 
 /-- The glued scheme, as a scheme. -/
-noncomputable abbrev relationScheme : Scheme.{u} := pushout ((𝕋).map D.j) ((𝕋).map D.d)
+noncomputable abbrev relationScheme : AlgebraicGeometry.Scheme.{u} := pushout ((𝕋).map D.j) ((𝕋).map D.d)
 
 /-- The chart `V` of the glued scheme. -/
 noncomputable abbrev a : (𝕋).obj D.V ⟶ D.relationScheme := pushout.inl _ _
@@ -169,19 +171,19 @@ noncomputable abbrev tgt₀ : D.relationScheme ⟶ (𝕋).obj D.V :=
   GluedRelation.tgt (j := (𝕋).map D.j) (p₂ := (𝕋).map D.p₂) D.hd₂ D.isPushout
 
 /-- Étale morphisms of schemes are Zariski-local at the source. -/
-private instance isZariskiLocalAtSource_etale : IsZariskiLocalAtSource (@Etale.{u}) :=
-  HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+private instance isZariskiLocalAtSource_etale : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Etale.{u}) :=
+  AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
 
 /-- The first projection of the glued relation is étale. -/
-theorem etale_src₀ : Etale D.src₀ := by
+theorem etale_src₀ : AlgebraicGeometry.Etale D.src₀ := by
   have := D.etale_p₁
-  exact GluedRelation.src_of_isZariskiLocalAtSource D.hd₁ D.isPushout @Etale inferInstance
+  exact GluedRelation.src_of_isZariskiLocalAtSource D.hd₁ D.isPushout @AlgebraicGeometry.Etale inferInstance
     inferInstance
 
 /-- The second projection of the glued relation is étale. -/
-theorem etale_tgt₀ : Etale D.tgt₀ := by
+theorem etale_tgt₀ : AlgebraicGeometry.Etale D.tgt₀ := by
   have := D.etale_p₂
-  exact GluedRelation.tgt_of_isZariskiLocalAtSource D.hd₂ D.isPushout @Etale inferInstance
+  exact GluedRelation.tgt_of_isZariskiLocalAtSource D.hd₂ D.isPushout @AlgebraicGeometry.Etale inferInstance
     inferInstance
 
 /-- The glued scheme is quasi-compact. -/
@@ -189,7 +191,7 @@ instance compactSpace_relationScheme : CompactSpace D.relationScheme :=
   GluedRelation.compactSpace D.isPushout
 
 /-- The first projection of the glued relation is locally of finite type. -/
-instance locallyOfFiniteType_src₀ : LocallyOfFiniteType D.src₀ := by
+instance locallyOfFiniteType_src₀ : AlgebraicGeometry.LocallyOfFiniteType D.src₀ := by
   have := D.etale_src₀
   infer_instance
 
@@ -228,7 +230,7 @@ theorem Q_hom_ext {T : BigFppfOver B S hS} (x y : T ⟶ D.Q) (h₁ : x ≫ D.p�
     (by simpa using congrArg yoneda.map h₂))
 
 /-- Two morphisms of schemes into `Q` agree if they agree after both projections. -/
-theorem Q_scheme_hom_ext {T : Scheme.{u}} (x y : T ⟶ (𝕋).obj D.Q)
+theorem Q_scheme_hom_ext {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ (𝕋).obj D.Q)
     (h₁ : x ≫ (𝕋).map D.p₁ = y ≫ (𝕋).map D.p₁) (h₂ : x ≫ (𝕋).map D.p₂ = y ≫ (𝕋).map D.p₂) :
     x = y :=
   toScheme_jointlyMono B S hS D.p₁ D.p₂ D.Q_hom_ext x y h₁ h₂
@@ -246,7 +248,7 @@ theorem symmQ_p₁ : D.symmQ ≫ D.p₁ = D.p₂ := yoneda.map_injective (by sim
 theorem symmQ_p₂ : D.symmQ ≫ D.p₂ = D.p₁ := yoneda.map_injective (by simp [symmQ])
 
 /-- The composition of `Q`. -/
-noncomputable def transQ : pullback D.p₂ D.p₁ ⟶ D.Q :=
+noncomputable def transQ : Limits.pullback D.p₂ D.p₁ ⟶ D.Q :=
   yoneda.preimage (D.isPullback_Q.lift (yoneda.map (pullback.fst _ _ ≫ D.p₁))
     (yoneda.map (pullback.snd _ _ ≫ D.p₂)) (by
       rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc, D.isPullback_Q.w,
@@ -266,7 +268,7 @@ theorem transQ_p₂ : D.transQ ≫ D.p₂ = pullback.snd _ _ ≫ D.p₂ :=
 
 /-- `Q` is transitive on `T`-points for every scheme `T`: if `x ≫ p₂ = y ≫ p₁`, there is a point
 `z` of `Q` with `z ≫ p₁ = x ≫ p₁` and `z ≫ p₂ = y ≫ p₂`. -/
-theorem Q_scheme_trans {T : Scheme.{u}} (x y : T ⟶ (𝕋).obj D.Q)
+theorem Q_scheme_trans {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ (𝕋).obj D.Q)
     (h : x ≫ (𝕋).map D.p₂ = y ≫ (𝕋).map D.p₁) :
     ∃ z : T ⟶ (𝕋).obj D.Q, z ≫ (𝕋).map D.p₁ = x ≫ (𝕋).map D.p₁ ∧
       z ≫ (𝕋).map D.p₂ = y ≫ (𝕋).map D.p₂ := by
@@ -279,7 +281,7 @@ theorem Q_scheme_trans {T : Scheme.{u}} (x y : T ⟶ (𝕋).obj D.Q)
 
 /-- The two projections of the glued relation are jointly monic, for test morphisms from
 arbitrary schemes. -/
-theorem relation_scheme_hom_ext {T : Scheme.{u}} (x y : T ⟶ D.relationScheme)
+theorem relation_scheme_hom_ext {T : AlgebraicGeometry.Scheme.{u}} (x y : T ⟶ D.relationScheme)
     (h₁ : x ≫ D.src₀ = y ≫ D.src₀) (h₂ : x ≫ D.tgt₀ = y ≫ D.tgt₀) : x = y :=
   GluedRelation.hom_ext_of_isPushout D.hd₁ D.hd₂ D.isPushout
     D.Q_scheme_hom_ext h₁ h₂
@@ -313,7 +315,7 @@ theorem isEquivalenceRelation :
   have hσ₂s : σs ≫ D.tgt = D.src := (𝕋).map_injective (by rw [Functor.map_comp]; exact hσ₂)
   obtain ⟨τ, hτ₁, hτ₂⟩ := GluedRelation.exists_trans D.hd₁ D.hd₂ D.isPushout
     D.Q_scheme_hom_ext D.Q_scheme_trans
-  let φ : (𝕋).obj (pullback D.tgt D.src) ⟶ pullback D.tgt₀ D.src₀ :=
+  let φ : (𝕋).obj (Limits.pullback D.tgt D.src) ⟶ Limits.pullback D.tgt₀ D.src₀ :=
     pullback.lift ((𝕋).map (pullback.fst D.tgt D.src)) ((𝕋).map (pullback.snd D.tgt D.src)) (by
       change (𝕋).map _ ≫ (𝕋).map D.tgt = (𝕋).map _ ≫ (𝕋).map D.src
       rw [← Functor.map_comp, ← Functor.map_comp, pullback.condition])
@@ -321,9 +323,9 @@ theorem isEquivalenceRelation :
     pullback.lift_fst _ _ _
   have hφ₂ : φ ≫ pullback.snd D.tgt₀ D.src₀ = (𝕋).map (pullback.snd D.tgt D.src) :=
     pullback.lift_snd _ _ _
-  let τs : pullback D.tgt D.src ⟶ D.relation := siteObjectOfLocallyOfFiniteType.lift D.V D.src₀
+  let τs : Limits.pullback D.tgt D.src ⟶ D.relation := siteObjectOfLocallyOfFiniteType.lift D.V D.src₀
     (φ ≫ τ) (by
-      have hw : (pullback D.tgt D.src).hom.hom =
+      have hw : (Limits.pullback D.tgt D.src).hom.hom =
           (𝕋).map (pullback.fst D.tgt D.src) ≫ D.relation.hom.hom :=
         (congrArg (fun f => f.hom) (Over.w (pullback.fst D.tgt D.src))).symm
       rw [hw, Category.assoc, ← Category.assoc τ, hτ₁, Category.assoc, ← Category.assoc φ, hφ₁]
@@ -378,13 +380,13 @@ theorem isAlgebraicSpace_quotient : IsAlgebraicSpace B S hS D.quotient :=
 
 /-- The quotient map `V ⟶ V / R` is surjective. -/
 theorem surjective_quotientMap :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf D.quotientMap :=
   quotientMap_surjective_unconditional B S hS D.tgt D.src
 
 /-- The quotient map `V ⟶ V / R` is étale. -/
 theorem etale_quotientMap :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf D.quotientMap :=
   quotientMap_etale_unconditional B S hS D.tgt D.src
 
@@ -398,3 +400,4 @@ end GluedEtaleDatum
 end AlgebraicGeometry.Space
 
 end
+end Stacks

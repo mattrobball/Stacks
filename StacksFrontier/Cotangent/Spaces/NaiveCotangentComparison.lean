@@ -39,20 +39,22 @@ universe of the structure rings it poses a universe constraint instance search c
 * [Stacks Project, Tag 08US](https://stacks.math.columbia.edu/tag/08US)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **`H⁻¹(NL_{X/Y})` vanishes exactly when `H⁻¹(L_{X/Y})` does**, for a morphism of algebraic
@@ -63,11 +65,11 @@ theorem isZero_homology_negOne_naiveCotangentComplex_iff_cotangentComplex (f : X
   refine (Stacks.SheafOfModules.isZero_homology_negOne_naiveCotangentComplex_iff_sheafULift.{u,
     u + 1, u, u, u + 1} (smallEtaleRingedTopos B S hS X).J _ _
     (smallEtaleRingedToposHom B S hS f).fSharpInverseImage).trans ?_
-  have := Sheaf.canonicalNaiveComparison_isIso_homologyMap.{u + 1, u, u}
+  have := CategoryTheory.Sheaf.canonicalNaiveComparison_isIso_homologyMap.{u + 1, u, u}
     (smallEtaleRingedTopos B S hS X).J
     ((SheafOfModules.sheafULift.{u, u + 1, u} (smallEtaleRingedTopos B S hS X).J).map
       (smallEtaleRingedToposHom B S hS f).fSharpInverseImage) (-1) le_rfl
-  exact (asIso (HomologicalComplex.homologyMap (Sheaf.canonicalNaiveComparison
+  exact (asIso (HomologicalComplex.homologyMap (CategoryTheory.Sheaf.canonicalNaiveComparison
     (smallEtaleRingedTopos B S hS X).J ((SheafOfModules.sheafULift.{u, u + 1, u}
       (smallEtaleRingedTopos B S hS X).J).map
         (smallEtaleRingedToposHom B S hS f).fSharpInverseImage)) (-1))).isZero_iff.symm
@@ -75,3 +77,4 @@ theorem isZero_homology_negOne_naiveCotangentComplex_iff_cotangentComplex (f : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

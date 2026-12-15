@@ -99,7 +99,7 @@ universe v v' u u'
 
 namespace Stacks.CategoryHomology
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Category
 
 namespace HomologicalDeltaFunctor
 

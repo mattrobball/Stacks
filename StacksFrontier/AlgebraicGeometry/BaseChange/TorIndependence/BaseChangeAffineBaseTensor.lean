@@ -56,13 +56,14 @@ independence enters and the second being [Stacks, Tag 02KG], which is
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
   (derivedPullback derivedPushforward derivedPushforwardCompIso)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 open Stacks.AlgebraicGeometry.AffinePushforwardTExactness
   (derivedPushforwardDerivedPullbackTensorIso)
 
@@ -219,3 +220,4 @@ theorem isIso_derivedBaseChangeMap_of_isIso_affineBaseTensorComparison
 end AlgebraicGeometry
 
 end
+end Stacks

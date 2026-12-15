@@ -106,14 +106,16 @@ as the monoidal one, and `ψ` is taken as the datum.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory _root_.CategoryTheory.Sheaf
 open Stacks.SheafOfModules.TensorSheafification
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section DirectImage
 
@@ -128,21 +130,21 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
 
 /-- **The direct image of a sheaf of differential graded algebras along `G`**, the transport of
 `B` along the additive lax monoidal `G`. Its cochain complex is `G` applied degreewise. -/
 @[elab_without_expected_type]
 noncomputable abbrev toposPushforwardAlgebra
-    (B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)) :
-    DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp) :=
+    (B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp) :=
   DifferentialGradedAlgebra.transport G
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf Osharp)
     (Stacks.SheafOfModules.TensorEncodings.isSheaf_structureRingPresheaf Psharp) B
 
-variable {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+variable {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **The direct image `f_{*,ψ} : Mod^dg(B) ⥤ Mod^dg(A)` of right differential graded modules**:
 the transport along `G` followed by restriction of scalars along the unital `ψ : A ⟶ f_*B`. -/
@@ -197,26 +199,26 @@ variable (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w)))
 instance isRightAdjoint_toposPushforward : f.pushforward.IsRightAdjoint :=
   f.adj.isRightAdjoint
 
-variable (ν : toSetSheaf (toRingCat J Osharp) ⋙ f.pushforward ≅
-    G ⋙ toSetSheaf (toRingCat K Psharp))
+variable (ν : toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp) ⋙ f.pushforward ≅
+    G ⋙ toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp))
 
 /-- The comparison `ν` in degree `i`, at the spelling the closed-section transport takes: its
 target is the degree-`i` object of the direct image rather than `G` of the degree-`i` object.
 The two are equal on the nose; naming the comparison once keeps the spelling fixed. -/
 noncomputable abbrev toposPushforwardPieceIso (ψ : A ⟶ toposPushforwardAlgebra G B)
     (hψ : ψ.IsUnital) (Q : DifferentialGradedModule.{w, w, w} B) (i : ℤ) :
-    f.pushforward.obj ((toSetSheaf (toRingCat J Osharp)).obj (Q.complex.X i)) ≅
-      (toSetSheaf (toRingCat K Psharp)).obj
+    f.pushforward.obj ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).obj (Q.complex.X i)) ≅
+      (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).obj
         (((toposPushforward G ψ hψ).obj Q).complex.X i) :=
   ν.app (Q.complex.X i)
 
 /-- The comparison is natural in the module, at that spelling. -/
 theorem toposPushforwardPieceIso_naturality (ψ : A ⟶ toposPushforwardAlgebra G B)
     (hψ : ψ.IsUnital) {Q Q' : DifferentialGradedModule.{w, w, w} B} (g : Q ⟶ Q') (i : ℤ) :
-    f.pushforward.map ((toSetSheaf (toRingCat J Osharp)).map (g.toHomologicalComplex.f i)) ≫
+    f.pushforward.map ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).map (g.toHomologicalComplex.f i)) ≫
         (toposPushforwardPieceIso G f ν ψ hψ Q' i).hom =
       (toposPushforwardPieceIso G f ν ψ hψ Q i).hom ≫
-        (toSetSheaf (toRingCat K Psharp)).map
+        (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map
           (((toposPushforward G ψ hψ).map g).toHomologicalComplex.f i) :=
   ν.hom.naturality (g.toHomologicalComplex.f i)
 
@@ -238,7 +240,7 @@ theorem toposPushforward_zeroSetMap_square (ψ : A ⟶ toposPushforwardAlgebra G
         zeroSetMap ((toposPushforward G ψ hψ).obj Q) i := by
   refine (ν.hom.naturality (0 : Q.complex.X i ⟶ Q.complex.X (i + 1))).trans ?_
   refine congrArg (fun ϑ ↦ (toposPushforwardPieceIso G f ν ψ hψ Q i).hom ≫
-    (toSetSheaf (toRingCat K Psharp)).map ϑ) ?_
+    (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map ϑ) ?_
   exact G.map_zero _ _
 
 /-- **The sheaf of closed degree-`i` local sections of the direct image is the direct image of
@@ -278,7 +280,7 @@ theorem closedSectionToposPushforwardIso_naturality (ψ : A ⟶ toposPushforward
           closedSectionι ((toposPushforward G ψ hψ).obj Q') i =
       f.pushforward.map (closedSectionι Q i) ≫
         f.pushforward.map
-            ((toSetSheaf (toRingCat J Osharp)).map (g.toHomologicalComplex.f i)) ≫
+            ((toSetSheaf (CategoryTheory.Sheaf.toRingCat J Osharp)).map (g.toHomologicalComplex.f i)) ≫
           (toposPushforwardPieceIso G f ν ψ hψ Q' i).hom := by
     rw [closedSectionToposPushforwardIso_hom_comp_ι, ← Category.assoc, ← Functor.map_comp,
       closedSectionMap_comp_ι, Functor.map_comp, Category.assoc]
@@ -287,7 +289,7 @@ theorem closedSectionToposPushforwardIso_naturality (ψ : A ⟶ toposPushforward
           closedSectionι ((toposPushforward G ψ hψ).obj Q') i =
       f.pushforward.map (closedSectionι Q i) ≫
         (toposPushforwardPieceIso G f ν ψ hψ Q i).hom ≫
-          (toSetSheaf (toRingCat K Psharp)).map
+          (toSetSheaf (CategoryTheory.Sheaf.toRingCat K Psharp)).map
             (((toposPushforward G ψ hψ).map g).toHomologicalComplex.f i) := by
     rw [Category.assoc, closedSectionMap_comp_ι, ← Category.assoc,
       closedSectionToposPushforwardIso_hom_comp_ι, Category.assoc]
@@ -300,3 +302,4 @@ end DirectImage
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

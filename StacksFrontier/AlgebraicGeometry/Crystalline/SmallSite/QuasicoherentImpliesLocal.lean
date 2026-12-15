@@ -101,9 +101,10 @@ implication (2) ⇒ (1) is a separate statement.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
@@ -242,7 +243,7 @@ instance isContinuous_restrictOpenPostFunctor (A : CrystallineThickening S)
       ((Opens.grothendieckTopology A.obj.thickening.target.scheme).over V)
       ((smallTopology S).over (A.restrictOpen V)) :=
   haveI := restrictOpenFunctor_isContinuous A
-  Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
+  CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
 
 /-- **The localisation of the restriction functor is cocontinuous**, the restriction functor being
 so. -/
@@ -292,14 +293,14 @@ theorem preservesColimitsOfSize_pushforward_restrictOpenPostStructureHom
           SheafOfModules.{u + 1} ((Thickening.ringRestrictionSheaf A.obj).over V) from
         SheafOfModules.pushforward.{u + 1} (restrictOpenPostStructureHom A V)) := by
   have _ : HasSheafify ((smallTopology S).over (A.restrictOpen V)) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
   have _ : ((smallTopology S).over (A.restrictOpen V)).WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify
       ((Opens.grothendieckTopology A.obj.thickening.target.scheme).over V)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       ((Opens.grothendieckTopology A.obj.thickening.target.scheme).over V)
       AddCommGrpCat.{u + 1} :=
@@ -323,8 +324,8 @@ universes are allowed to differ. -/
 theorem hasGlobalPresentation_moduleRestrictionSheaf_over
     (M : SheafOfModules.{u} (structureSheaf S)) (A : CrystallineThickening S)
     (V : A.obj.thickening.target.scheme.Opens)
-    (h : (M.over (A.restrictOpen V)).HasGlobalPresentation) :
-    ((CohomologyRestriction.moduleRestrictionSheaf M A).over V).HasGlobalPresentation :=
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over (A.restrictOpen V)))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((CohomologyRestriction.moduleRestrictionSheaf M A).over V)) :=
   Stacks.SheafOfModules.MixedObjectUniverse.hasGlobalPresentation_pushforward.{u + 1,
     u, u, u, u, u} (G := CrystallineThickening.restrictOpenPostFunctor A V)
     (R := (structureSheaf S).over (A.restrictOpen V))
@@ -339,10 +340,10 @@ opens of the ambient scheme refines it by a family of such restrictions, and a g
 travels along the refining morphism.  This is the small-site form of
 `Crystalline.GlobalCrystallineSituation.exists_hasGlobalPresentation_restrictOpen`. -/
 theorem exists_hasGlobalPresentation_restrictOpen
-    (M : SheafOfModules.{u} (structureSheaf S)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureSheaf S)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (A : CrystallineThickening S) (x : A.obj.thickening.target.scheme) :
     ∃ V : A.obj.thickening.target.scheme.Opens,
-      x ∈ V ∧ (M.over (A.restrictOpen V)).HasGlobalPresentation := by
+      x ∈ V ∧ (Stacks.SheafOfModules.HasGlobalPresentation (M.over (A.restrictOpen V))) := by
   have := CrystallineThickening.restrictOpenFunctor_isCocontinuous A
   obtain ⟨I, Y, f, hcov, hY⟩ := hM.locally_hasGlobalPresentation A
   have hpb : (Sieve.ofArrows Y f).pullback (A.restrictOpenHom ⊤) ∈
@@ -382,7 +383,7 @@ quasi-coherent module is a crystal, is
   (1) ⇒ (2)(b) that a quasi-coherent module is a crystal, on each of the two sites, carry this tag
   separately.  The converse (2) ⇒ (1) is a separate statement"]
 theorem isLocallyQuasiCoherent_of_isQuasicoherentOnSite
-    (M : SheafOfModules.{u} (structureSheaf S)) (hM : M.IsQuasicoherentOnSite) :
+    (M : SheafOfModules.{u} (structureSheaf S)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) :
     IsLocallyQuasiCoherent M := by
   choose V hxV hV using exists_hasGlobalPresentation_restrictOpen M hM
   intro A
@@ -399,3 +400,4 @@ theorem isLocallyQuasiCoherent_of_isQuasicoherentOnSite
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

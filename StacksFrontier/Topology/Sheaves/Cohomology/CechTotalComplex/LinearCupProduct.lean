@@ -283,7 +283,7 @@ sections over the formal intersection selected by `t`. -/
 noncomputable abbrev cechFaceRestriction (P : PresheafModules.{u} C R) {p q : ℕ}
     (θ : Fin (p + 1) → Fin (q + 1)) (t : Fin (q + 1) → ι) :
     cechCochains W R P p ⟶ P.obj (op (inter W t)) :=
-  π W P p (t ∘ θ) ≫ P.map (interMap W t θ).op
+  CategoryTheory.CechComplex.π W P p (t ∘ θ) ≫ P.map (interMap W t θ).op
 
 /-- Restricting along `θ` and then along `φ` is restricting along `φ ∘ θ`. -/
 theorem cechFaceRestriction_comp (P : PresheafModules.{u} C R) {p q k : ℕ}
@@ -303,7 +303,7 @@ noncomputable abbrev cechCochainsMap {P Q : PresheafModules.{u} C R} (f : P ⟶ 
 @[reassoc (attr := simp)]
 theorem cechCochainsMap_comp_π {P Q : PresheafModules.{u} C R} (f : P ⟶ Q) (p : ℕ)
     (t : Fin (p + 1) → ι) :
-    cechCochainsMap W R f p ≫ π W Q p t = π W P p t ≫ f.app (op (inter W t)) :=
+    cechCochainsMap W R f p ≫ CategoryTheory.CechComplex.π W Q p t = CategoryTheory.CechComplex.π W P p t ≫ f.app (op (inter W t)) :=
   limMap_π _ _
 
 /-- The Čech complex functor on presheaves of `R`-modules preserves zero morphisms. -/
@@ -355,7 +355,7 @@ theorem cechFaceRestriction_naturality {P Q : PresheafModules.{u} C R} (f : P �
 
 /-- **The Čech differential, componentwise**, in terms of the face restrictions. -/
 theorem cechD_comp_π (P : PresheafModules.{u} C R) (p : ℕ) (y : Fin (p + 2) → ι) :
-    cechD W R P p ≫ π W P (p + 1) y =
+    cechD W R P p ≫ CategoryTheory.CechComplex.π W P (p + 1) y =
       ∑ i : Fin (p + 2), (-1 : ℤ) ^ (i : ℕ) • cechFaceRestriction W R P i.succAbove y :=
   d_comp_π W P p y
 
@@ -448,7 +448,7 @@ pairs the restrictions of the two cochains to the front and back faces. -/
 @[reassoc]
 theorem cechAlexanderWhitneyTo_comp_π (μ : Pairing.{u} R P Q T) (r s p : ℕ) (h : r + s = p)
     (t : Fin (p + 1) → ι) :
-    cechAlexanderWhitneyTo W R μ r s p h ≫ π W T p t =
+    cechAlexanderWhitneyTo W R μ r s p h ≫ CategoryTheory.CechComplex.π W T p t =
       awTerm W R μ (frontIdx r p (by omega)) (backIdx r s p (by omega)) t :=
   lift_comp_π W T _ t
 
@@ -457,7 +457,7 @@ intersection selected by `t` pairs the restrictions to the front and back faces.
 @[reassoc]
 theorem cechAlexanderWhitney_comp_π (μ : Pairing.{u} R P Q T) (r s : ℕ)
     (t : Fin (r + s + 1) → ι) :
-    cechAlexanderWhitney W R μ r s ≫ π W T (r + s) t =
+    cechAlexanderWhitney W R μ r s ≫ CategoryTheory.CechComplex.π W T (r + s) t =
       awTerm W R μ (frontIdx r (r + s) (by omega)) (backIdx r s (r + s) (by omega)) t :=
   cechAlexanderWhitneyTo_comp_π W R μ r s (r + s) rfl t
 

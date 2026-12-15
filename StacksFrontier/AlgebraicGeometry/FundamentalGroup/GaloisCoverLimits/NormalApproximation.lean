@@ -56,13 +56,15 @@ morphisms out of a reduced scheme into a separated one agree once they agree on 
 * [Stacks Project, Tag 035Q](https://stacks.math.columbia.edu/tag/035Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace NormalApproximation
 
@@ -74,10 +76,10 @@ variable {I : Type u} [Category.{u} I]
 schemes with affine transition morphisms to a scheme locally of finite presentation over a
 stage factors through a later stage. -/
 theorem exists_factor_from_stage [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    (i : I) {T : Scheme.{u}} (ν : T ⟶ D.obj i) [LocallyOfFinitePresentation ν]
+    (i : I) {T : AlgebraicGeometry.Scheme.{u}} (ν : T ⟶ D.obj i) [AlgebraicGeometry.LocallyOfFinitePresentation ν]
     (a : c.pt ⟶ T) (ha : a ≫ ν = c.π.app i) :
     ∃ (j : I) (e : j ⟶ i) (b : D.obj j ⟶ T), c.π.app j ≫ b = a ∧ b ≫ ν = D.map e := by
   let D' := Over.forget i ⋙ D
@@ -85,12 +87,12 @@ theorem exists_factor_from_stage [IsCofiltered I]
   let t : D' ⟶ (Functor.const (Over i)).obj (D.obj i) :=
     { app := fun j ↦ D.map j.hom
       naturality := fun j k f ↦ by simp [D', ← D.map_comp] }
-  have haff {j k : Over i} (g : j ⟶ k) : IsAffineHom (D'.map g) :=
-    inferInstanceAs (IsAffineHom (D.map g.left))
+  have haff {j k : Over i} (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom (D'.map g) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffineHom (D.map g.left))
   have hqc (j : Over i) : CompactSpace (D'.obj j) := inferInstanceAs (CompactSpace (D.obj j.left))
   have hqs (j : Over i) : QuasiSeparatedSpace (D'.obj j) :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj j.left))
-  obtain ⟨j, b, hb, hbν⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
+  obtain ⟨j, b, hb, hbν⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     D' t ν c' ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i) c).symm hc)
     a (by ext j; simpa [t, c'] using (c.w j.hom).trans ha.symm)
   exact ⟨j.left, j.hom, b, hb, hbν⟩
@@ -101,13 +103,13 @@ morphisms, and let `ν : E ⟶ D` be a natural transformation whose components a
 finite presentation and separated. A cone `e` over `E` with the same vertex as `c`, lying over
 `c`, whose stages are reduced and whose projections are dominant, is a limit cone. -/
 def isLimit_of_finitePresentation_refinement [IsCofiltered I]
-    (D E : I ⥤ Scheme.{u}) (ν : E ⟶ D) (c : Cone D) (e : Cone E)
+    (D E : I ⥤ AlgebraicGeometry.Scheme.{u}) (ν : E ⟶ D) (c : Cone D) (e : Cone E)
     (hc : IsLimit c) (hpt : e.pt = c.pt)
     (hπ : ∀ i, e.π.app i ≫ ν.app i = eqToHom hpt ≫ c.π.app i)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ i, LocallyOfFinitePresentation (ν.app i)] [∀ i, IsSeparated (ν.app i)]
-    [∀ i, IsReduced (E.obj i)] [∀ i, IsDominant (e.π.app i)] : IsLimit e := by
+    [∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (ν.app i)] [∀ i, AlgebraicGeometry.IsSeparated (ν.app i)]
+    [∀ i, AlgebraicGeometry.IsReduced (E.obj i)] [∀ i, AlgebraicGeometry.IsDominant (e.π.app i)] : IsLimit e := by
   have hf (i) : ∃ (j : I) (g : j ⟶ i) (b : D.obj j ⟶ E.obj i),
       (eqToHom hpt ≫ c.π.app j) ≫ b = e.π.app i ∧ b ≫ ν.app i = D.map g := by
     obtain ⟨j, g, b, hb, hbν⟩ := exists_factor_from_stage D c hc i (ν.app i)
@@ -116,7 +118,7 @@ def isLimit_of_finitePresentation_refinement [IsCofiltered I]
   have hmap (i j) (g : j ⟶ i) (b : D.obj j ⟶ E.obj i)
       (hb : (eqToHom hpt ≫ c.π.app j) ≫ b = e.π.app i)
       (hbν : b ≫ ν.app i = D.map g) : E.map g = ν.app j ≫ b := by
-    apply ext_of_isDominant_of_isSeparated (ν.app i)
+    apply AlgebraicGeometry.ext_of_isDominant_of_isSeparated (ν.app i)
       (by rw [Category.assoc, hbν, ν.naturality]) (e.π.app j)
     rw [← Category.assoc, hπ, hb, e.w]
   refine
@@ -141,10 +143,10 @@ def isLimit_of_finitePresentation_refinement [IsCofiltered I]
 /-! ### The scheme-theoretic images of the vertex in the stages -/
 
 /-- The scheme-theoretic images of the vertex of a cone in the stages, as a system. -/
-def imageDiagram (D : I ⥤ Scheme.{u}) (c : Cone D) : I ⥤ Scheme.{u} where
+def imageDiagram (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) : I ⥤ AlgebraicGeometry.Scheme.{u} where
   obj i := (c.π.app i).image
   map {i j} f := (c.π.app i).ker.subschemeMap (c.π.app j).ker (D.map f)
-    (by rw [← Scheme.Hom.ker_comp, c.w f])
+    (by rw [← AlgebraicGeometry.Scheme.Hom.ker_comp, c.w f])
   map_id i := by
     apply (cancel_mono (c.π.app i).imageι).1
     simp
@@ -153,12 +155,12 @@ def imageDiagram (D : I ⥤ Scheme.{u}) (c : Cone D) : I ⥤ Scheme.{u} where
     simp
 
 /-- The inclusions of the scheme-theoretic images into the stages. -/
-def imageDiagramι (D : I ⥤ Scheme.{u}) (c : Cone D) : imageDiagram D c ⟶ D where
+def imageDiagramι (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) : imageDiagram D c ⟶ D where
   app i := (c.π.app i).imageι
   naturality i j f := by simp [imageDiagram]
 
 /-- The cone from the vertex to its scheme-theoretic images in the stages. -/
-def imageCone (D : I ⥤ Scheme.{u}) (c : Cone D) : Cone (imageDiagram D c) where
+def imageCone (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) : Cone (imageDiagram D c) where
   pt := c.pt
   π :=
     { app := fun i ↦ (c.π.app i).toImage
@@ -167,60 +169,60 @@ def imageCone (D : I ⥤ Scheme.{u}) (c : Cone D) : Cone (imageDiagram D c) wher
         simp [imageDiagram] }
 
 /-- The vertex of a limit cone is the limit of its scheme-theoretic images in the stages. -/
-def imageConeIsLimit (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c) :
+def imageConeIsLimit (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c) :
     IsLimit (imageCone D c) where
   lift s := hc.lift ((Cone.postcompose (imageDiagramι D c)).obj s)
   fac s i := by
     apply (cancel_mono (c.π.app i).imageι).1
     change (hc.lift _ ≫ (c.π.app i).toImage) ≫ (c.π.app i).imageι = _
-    rw [Category.assoc, Scheme.Hom.toImage_imageι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact hc.fac ((Cone.postcompose (imageDiagramι D c)).obj s) i
   uniq s m hm := by
     apply hc.uniq ((Cone.postcompose (imageDiagramι D c)).obj s) m
     intro i
-    refine (congrArg (m ≫ ·) (Scheme.Hom.toImage_imageι (c.π.app i))).symm.trans ?_
+    refine (congrArg (m ≫ ·) (AlgebraicGeometry.Scheme.Hom.toImage_imageι (c.π.app i))).symm.trans ?_
     exact (Category.assoc _ _ _).symm.trans (congrArg (· ≫ (c.π.app i).imageι) (hm i))
 
 /-- The transition morphisms of the system of scheme-theoretic images are affine when those of
 the original system are. -/
-instance imageDiagram_map_isAffineHom (D : I ⥤ Scheme.{u}) (c : Cone D)
-    [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] {i j : I} (f : i ⟶ j) :
-    IsAffineHom ((imageDiagram D c).map f) := by
-  have hi : IsClosedImmersion (c.π.app i).imageι :=
-    inferInstanceAs (IsClosedImmersion (c.π.app i).ker.subschemeι)
-  have hj : IsSeparated (c.π.app j).imageι :=
-    inferInstanceAs (IsSeparated (c.π.app j).ker.subschemeι)
-  have hc : IsAffineHom ((imageDiagram D c).map f ≫ (c.π.app j).imageι) := by
+instance imageDiagram_map_isAffineHom (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] {i j : I} (f : i ⟶ j) :
+    AlgebraicGeometry.IsAffineHom ((imageDiagram D c).map f) := by
+  have hi : AlgebraicGeometry.IsClosedImmersion (c.π.app i).imageι :=
+    inferInstanceAs (AlgebraicGeometry.IsClosedImmersion (c.π.app i).ker.subschemeι)
+  have hj : AlgebraicGeometry.IsSeparated (c.π.app j).imageι :=
+    inferInstanceAs (AlgebraicGeometry.IsSeparated (c.π.app j).ker.subschemeι)
+  have hc : AlgebraicGeometry.IsAffineHom ((imageDiagram D c).map f ≫ (c.π.app j).imageι) := by
     simpa [imageDiagram] using
-      (inferInstance : IsAffineHom ((c.π.app i).imageι ≫ D.map f))
-  exact MorphismProperty.of_postcomp (W := @IsAffineHom) (W' := @IsSeparated) _
+      (inferInstance : AlgebraicGeometry.IsAffineHom ((c.π.app i).imageι ≫ D.map f))
+  exact MorphismProperty.of_postcomp (W := @AlgebraicGeometry.IsAffineHom) (W' := @AlgebraicGeometry.IsSeparated) _
     (c.π.app j).imageι hj hc
 
 /-- The scheme-theoretic images of an integral vertex are integral. -/
-private instance imageDiagram_obj_isIntegral (D : I ⥤ Scheme.{u}) (c : Cone D) [IsIntegral c.pt]
-    [∀ i, QuasiCompact (c.π.app i)] (i : I) : IsIntegral ((imageDiagram D c).obj i) :=
+private instance imageDiagram_obj_isIntegral (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) [AlgebraicGeometry.IsIntegral c.pt]
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i)] (i : I) : AlgebraicGeometry.IsIntegral ((imageDiagram D c).obj i) :=
   isIntegral_image_of_isIntegral (X := c.pt) (c.π.app i)
 
 /-- The quasi-compact projections of the vertex to its scheme-theoretic images are dominant. -/
-private instance imageCone_π_app_isDominant (D : I ⥤ Scheme.{u}) (c : Cone D)
-    [∀ i, QuasiCompact (c.π.app i)] (i : I) :
-    IsDominant ((imageCone D c).π.app i) :=
-  inferInstanceAs (IsDominant (c.π.app i).toImage)
+private instance imageCone_π_app_isDominant (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i)] (i : I) :
+    AlgebraicGeometry.IsDominant ((imageCone D c).π.app i) :=
+  inferInstanceAs (AlgebraicGeometry.IsDominant (c.π.app i).toImage)
 
 /-- The transition morphisms of the system of scheme-theoretic images of quasi-compact
 projections are dominant. -/
-private instance imageDiagram_map_isDominant (D : I ⥤ Scheme.{u}) (c : Cone D)
-    [∀ i, QuasiCompact (c.π.app i)] {i j : I} (g : i ⟶ j) :
-    IsDominant ((imageDiagram D c).map g) := by
-  have : IsDominant ((imageCone D c).π.app i ≫ (imageDiagram D c).map g) := by
+private instance imageDiagram_map_isDominant (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i)] {i j : I} (g : i ⟶ j) :
+    AlgebraicGeometry.IsDominant ((imageDiagram D c).map g) := by
+  have : AlgebraicGeometry.IsDominant ((imageCone D c).π.app i ≫ (imageDiagram D c).map g) := by
     rw [(imageCone D c).w g]
     exact imageCone_π_app_isDominant D c j
-  exact IsDominant.of_comp ((imageCone D c).π.app i) ((imageDiagram D c).map g)
+  exact AlgebraicGeometry.IsDominant.of_comp ((imageCone D c).π.app i) ((imageDiagram D c).map g)
 
 /-- A property stable under composition holds for the structure morphism of a scheme-theoretic
 image in a stage if it holds for the inclusion and for the structure morphism of the stage. -/
-private theorem terminal_from_imageDiagram_obj_mem (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderComposition] (D : I ⥤ Scheme.{u}) (c : Cone D) (i : I)
+private theorem terminal_from_imageDiagram_obj_mem (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderComposition] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (i : I)
     (hι : P (c.π.app i).imageι) (h : P (terminal.from (D.obj i))) :
     P (terminal.from ((imageDiagram D c).obj i)) := by
   rw [show terminal.from ((imageDiagram D c).obj i) =
@@ -230,52 +232,52 @@ private theorem terminal_from_imageDiagram_obj_mem (P : MorphismProperty Scheme.
 /-! ### Normalizing integral stages -/
 
 /-- The normalization of an integral scheme. -/
-def integralNormalization (T : Scheme.{u}) [IsIntegral T] : Scheme.{u} :=
-  T.normalizationScheme (finite_irreducibleComponents_of_isIntegral T)
+def integralNormalization (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral T] : AlgebraicGeometry.Scheme.{u} :=
+  (AlgebraicGeometry.Scheme.normalizationScheme T (finite_irreducibleComponents_of_isIntegral T))
 
 /-- The normalization morphism of an integral scheme. -/
-def integralNormalizationMap (T : Scheme.{u}) [IsIntegral T] :
+def integralNormalizationMap (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral T] :
     integralNormalization T ⟶ T :=
-  T.normalization (finite_irreducibleComponents_of_isIntegral T)
+  (AlgebraicGeometry.Scheme.normalization T (finite_irreducibleComponents_of_isIntegral T))
 
 /-- The normalization of an integral scheme is integral. -/
-instance (T : Scheme.{u}) [IsIntegral T] : IsIntegral (integralNormalization T) :=
+instance (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral T] : AlgebraicGeometry.IsIntegral (integralNormalization T) :=
   Scheme.isIntegral_normalizationScheme T (finite_irreducibleComponents_of_isIntegral T)
 
 /-- The normalization of an integral scheme is normal. -/
-instance (T : Scheme.{u}) [IsIntegral T] : IsNormal (integralNormalization T) :=
+instance (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral T] : IsNormal (integralNormalization T) :=
   Scheme.isNormal_normalizationScheme T (finite_irreducibleComponents_of_isIntegral T)
 
 /-- The normalization morphism of an integral scheme is dominant. -/
-instance (T : Scheme.{u}) [IsIntegral T] : IsDominant (integralNormalizationMap T) := by
+instance (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral T] : AlgebraicGeometry.IsDominant (integralNormalizationMap T) := by
   have h₁ := Scheme.quasiCompactFromGenericPointResidueFields T
     (finite_irreducibleComponents_of_isIntegral T)
   have h₂ := Scheme.quasiSeparatedFromGenericPointResidueFields T
   exact Stacks.AlgebraicGeometry.Normalization.isDominant_fromNormalization _
 
 /-- The normalization of an integral Nagata scheme is finite over it. -/
-theorem isFinite_integralNormalizationMap (T : Scheme.{u}) [IsIntegral T]
-    (hT : IsNagataScheme T) : IsFinite (integralNormalizationMap T) :=
+theorem isFinite_integralNormalizationMap (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral T]
+    (hT : IsNagataScheme T) : AlgebraicGeometry.IsFinite (integralNormalizationMap T) :=
   Scheme.isFinite_normalization hT (finite_irreducibleComponents_of_isIntegral T)
 
 /-- A scheme locally of finite type over `ℤ` is a Nagata scheme. -/
-private theorem isNagataScheme_of_locallyOfFiniteType_terminal_from (T : Scheme.{u})
-    [LocallyOfFiniteType (terminal.from T)] : IsNagataScheme T :=
+private theorem isNagataScheme_of_locallyOfFiniteType_terminal_from (T : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from T)] : IsNagataScheme T :=
   isNagataScheme_of_locallyOfFiniteType_over_uliftInt
-    (terminal.from T ≫ (terminalIsTerminal.uniqueUpToIso specULiftZIsTerminal).hom)
+    (terminal.from T ≫ (terminalIsTerminal.uniqueUpToIso AlgebraicGeometry.specULiftZIsTerminal).hom)
 
 /-- The normalization of an integral Noetherian scheme is Noetherian when it is finite. -/
-private theorem isNoetherian_integralNormalization (T : Scheme.{u}) [IsIntegral T] [IsNoetherian T]
-    [hfin : IsFinite (integralNormalizationMap T)] : IsNoetherian (integralNormalization T) := by
-  have : IsLocallyNoetherian (integralNormalization T) :=
-    LocallyOfFiniteType.isLocallyNoetherian (integralNormalizationMap T)
+private theorem isNoetherian_integralNormalization (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsNoetherian T]
+    [hfin : AlgebraicGeometry.IsFinite (integralNormalizationMap T)] : AlgebraicGeometry.IsNoetherian (integralNormalization T) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (integralNormalization T) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (integralNormalizationMap T)
   have : CompactSpace (integralNormalization T) :=
-    QuasiCompact.compactSpace_of_compactSpace (integralNormalizationMap T)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (integralNormalizationMap T)
   exact {}
 
 /-- A dominant morphism between irreducible schemes maps generic points to generic points. -/
-theorem mapsTo_genericPoints_of_isDominant {T U : Scheme.{u}} (g : T ⟶ U)
-    [IsIntegral T] [IsIntegral U] [IsDominant g] :
+theorem mapsTo_genericPoints_of_isDominant {T U : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ U)
+    [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsDominant g] :
     Set.MapsTo g (genericPoints T) (genericPoints U) := by
   rw [genericPoints_eq_singleton, genericPoints_eq_singleton]
   intro x hx
@@ -284,33 +286,33 @@ theorem mapsTo_genericPoints_of_isDominant {T U : Scheme.{u}} (g : T ⟶ U)
 
 /-- The lift of a dominant morphism from an integral normal scheme to an integral scheme
 through the normalization of the target (Tag 035Q). -/
-def liftToIntegralNormalization {T U : Scheme.{u}} [IsIntegral T] [IsIntegral U] [IsNormal T]
-    (g : T ⟶ U) [IsDominant g] : T ⟶ integralNormalization U :=
+def liftToIntegralNormalization {T U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral U] [IsNormal T]
+    (g : T ⟶ U) [AlgebraicGeometry.IsDominant g] : T ⟶ integralNormalization U :=
   (Scheme.existsUnique_lift_normalization (finite_irreducibleComponents_of_isIntegral U) g
     (fun η ↦ mapsTo_genericPoints_of_isDominant g η.property)).choose
 
 /-- The lift `liftToIntegralNormalization g` composed with the normalization morphism is `g`. -/
 @[reassoc (attr := simp)]
-theorem liftToIntegralNormalization_fac {T U : Scheme.{u}} [IsIntegral T] [IsIntegral U]
-    [IsNormal T] (g : T ⟶ U) [IsDominant g] :
+theorem liftToIntegralNormalization_fac {T U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral U]
+    [IsNormal T] (g : T ⟶ U) [AlgebraicGeometry.IsDominant g] :
     liftToIntegralNormalization g ≫ integralNormalizationMap U = g :=
   (Scheme.existsUnique_lift_normalization (finite_irreducibleComponents_of_isIntegral U) g
     (fun η ↦ mapsTo_genericPoints_of_isDominant g η.property)).choose_spec.1
 
 /-- A morphism to the normalization whose composite with the normalization morphism is `g`
 equals `liftToIntegralNormalization g`. -/
-theorem liftToIntegralNormalization_unique {T U : Scheme.{u}} [IsIntegral T] [IsIntegral U]
-    [IsNormal T] (g : T ⟶ U) [IsDominant g] (h : T ⟶ integralNormalization U)
+theorem liftToIntegralNormalization_unique {T U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral U]
+    [IsNormal T] (g : T ⟶ U) [AlgebraicGeometry.IsDominant g] (h : T ⟶ integralNormalization U)
     (hh : h ≫ integralNormalizationMap U = g) : h = liftToIntegralNormalization g :=
   (Scheme.existsUnique_lift_normalization (finite_irreducibleComponents_of_isIntegral U) g
     (fun η ↦ mapsTo_genericPoints_of_isDominant g η.property)).choose_spec.2 h hh
 
 /-- A morphism of irreducible schemes followed by a locally quasi-finite morphism is dominant
 only if it is dominant itself. -/
-theorem isDominant_of_comp_of_locallyQuasiFinite {T U V : Scheme.{u}} (g : T ⟶ U) (h : U ⟶ V)
-    [IsIntegral T] [IsIntegral U] [IsIntegral V] [LocallyQuasiFinite h] [IsDominant (g ≫ h)] :
-    IsDominant g := by
-  have : IsDominant h := IsDominant.of_comp g h
+theorem isDominant_of_comp_of_locallyQuasiFinite {T U V : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ U) (h : U ⟶ V)
+    [AlgebraicGeometry.IsIntegral T] [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsIntegral V] [AlgebraicGeometry.LocallyQuasiFinite h] [AlgebraicGeometry.IsDominant (g ≫ h)] :
+    AlgebraicGeometry.IsDominant g := by
+  have : AlgebraicGeometry.IsDominant h := AlgebraicGeometry.IsDominant.of_comp g h
   have heq : genericPoint U = g (genericPoint T) :=
     (h.isDiscrete_preimage_singleton (genericPoint V)).eq_of_specializes
       ((genericPoint_spec U).specializes (Set.mem_univ _))
@@ -324,18 +326,18 @@ theorem isDominant_of_comp_of_locallyQuasiFinite {T U V : Scheme.{u}} (g : T ⟶
 
 /-- The lift of a dominant morphism through a finite normalization of the target is
 dominant. -/
-private theorem isDominant_liftToIntegralNormalization {T U : Scheme.{u}} [IsIntegral T]
-    [IsIntegral U] [IsNormal T] (g : T ⟶ U) [IsDominant g]
-    [hfin : IsFinite (integralNormalizationMap U)] :
-    IsDominant (liftToIntegralNormalization g) := by
-  have : IsDominant (liftToIntegralNormalization g ≫ integralNormalizationMap U) := by
+private theorem isDominant_liftToIntegralNormalization {T U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
+    [AlgebraicGeometry.IsIntegral U] [IsNormal T] (g : T ⟶ U) [AlgebraicGeometry.IsDominant g]
+    [hfin : AlgebraicGeometry.IsFinite (integralNormalizationMap U)] :
+    AlgebraicGeometry.IsDominant (liftToIntegralNormalization g) := by
+  have : AlgebraicGeometry.IsDominant (liftToIntegralNormalization g ≫ integralNormalizationMap U) := by
     rwa [liftToIntegralNormalization_fac]
   exact isDominant_of_comp_of_locallyQuasiFinite _ (integralNormalizationMap U)
 
 /-- The normalizations of the stages of a system of integral schemes with dominant transition
 morphisms. -/
-def normalizedDiagram (D : I ⥤ Scheme.{u}) [∀ i, IsIntegral (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsDominant (D.map g)] : I ⥤ Scheme.{u} where
+def normalizedDiagram (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsDominant (D.map g)] : I ⥤ AlgebraicGeometry.Scheme.{u} where
   obj i := integralNormalization (D.obj i)
   map {i j} g := liftToIntegralNormalization (T := integralNormalization (D.obj i))
     (integralNormalizationMap (D.obj i) ≫ D.map g)
@@ -346,40 +348,40 @@ def normalizedDiagram (D : I ⥤ Scheme.{u}) [∀ i, IsIntegral (D.obj i)]
       liftToIntegralNormalization_fac, Category.assoc, D.map_comp]
 
 /-- The stages of `normalizedDiagram D` are integral. -/
-instance normalizedDiagram_obj_isIntegral (D : I ⥤ Scheme.{u}) [∀ i, IsIntegral (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsDominant (D.map g)] (i : I) :
-    IsIntegral ((normalizedDiagram D).obj i) :=
-  inferInstanceAs (IsIntegral (integralNormalization (D.obj i)))
+instance normalizedDiagram_obj_isIntegral (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsDominant (D.map g)] (i : I) :
+    AlgebraicGeometry.IsIntegral ((normalizedDiagram D).obj i) :=
+  inferInstanceAs (AlgebraicGeometry.IsIntegral (integralNormalization (D.obj i)))
 
 /-- The stages of `normalizedDiagram D` are normal. -/
-instance normalizedDiagram_obj_isNormal (D : I ⥤ Scheme.{u}) [∀ i, IsIntegral (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsDominant (D.map g)] (i : I) :
+instance normalizedDiagram_obj_isNormal (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsDominant (D.map g)] (i : I) :
     IsNormal ((normalizedDiagram D).obj i) :=
   inferInstanceAs (IsNormal (integralNormalization (D.obj i)))
 
 /-- The normalization morphisms of the stages, as a natural transformation. -/
-def normalizedDiagramι (D : I ⥤ Scheme.{u}) [∀ i, IsIntegral (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsDominant (D.map g)] : normalizedDiagram D ⟶ D where
+def normalizedDiagramι (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsDominant (D.map g)] : normalizedDiagram D ⟶ D where
   app i := integralNormalizationMap (D.obj i)
   naturality _ _ g := liftToIntegralNormalization_fac (T := integralNormalization _)
     (integralNormalizationMap _ ≫ D.map g)
 
 /-- The transition morphisms of `normalizedDiagram D` are affine when those of `D` are and the
 normalization morphisms are finite. -/
-private theorem normalizedDiagram_map_isAffineHom (D : I ⥤ Scheme.{u}) [∀ i, IsIntegral (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsDominant (D.map g)]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
-    [∀ i, IsFinite ((normalizedDiagramι D).app i)] {i j : I} (g : i ⟶ j) :
-    IsAffineHom ((normalizedDiagram D).map g) := by
-  have : IsAffineHom ((normalizedDiagram D).map g ≫ (normalizedDiagramι D).app j) := by
+private theorem normalizedDiagram_map_isAffineHom (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsDominant (D.map g)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
+    [∀ i, AlgebraicGeometry.IsFinite ((normalizedDiagramι D).app i)] {i j : I} (g : i ⟶ j) :
+    AlgebraicGeometry.IsAffineHom ((normalizedDiagram D).map g) := by
+  have : AlgebraicGeometry.IsAffineHom ((normalizedDiagram D).map g ≫ (normalizedDiagramι D).app j) := by
     rw [(normalizedDiagramι D).naturality]
     infer_instance
-  exact IsAffineHom.of_comp _ ((normalizedDiagramι D).app j)
+  exact AlgebraicGeometry.IsAffineHom.of_comp _ ((normalizedDiagramι D).app j)
 
 /-- The cone from an integral normal vertex to the normalized stages. -/
-def normalizedCone (D : I ⥤ Scheme.{u}) [∀ i, IsIntegral (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsDominant (D.map g)]
-    (c : Cone D) [IsIntegral c.pt] [IsNormal c.pt] [∀ i, IsDominant (c.π.app i)] :
+def normalizedCone (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsIntegral (D.obj i)]
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsDominant (D.map g)]
+    (c : Cone D) [AlgebraicGeometry.IsIntegral c.pt] [IsNormal c.pt] [∀ i, AlgebraicGeometry.IsDominant (c.π.app i)] :
     Cone (normalizedDiagram D) where
   pt := c.pt
   π :=
@@ -401,44 +403,44 @@ open NormalApproximation in
 [Stacks, Tag 0EZJ]). A quasi-compact and quasi-separated integral normal scheme `S` is the limit
 of a cofiltered system of integral normal Noetherian schemes with affine transition morphisms,
 with dominant projections from `S`. -/
-theorem exists_isLimit_isNoetherian_isIntegral_isNormal (S : Scheme.{u})
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsIntegral S] [IsNormal S] :
-    ∃ (I : Type u) (_ : Category.{u} I) (_ : IsCofiltered I) (D : I ⥤ Scheme.{u})
+theorem exists_isLimit_isNoetherian_isIntegral_isNormal (S : AlgebraicGeometry.Scheme.{u})
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsIntegral S] [IsNormal S] :
+    ∃ (I : Type u) (_ : Category.{u} I) (_ : IsCofiltered I) (D : I ⥤ AlgebraicGeometry.Scheme.{u})
       (π : (Functor.const I).obj S ⟶ D), Nonempty (IsLimit (Cone.mk S π)) ∧
-      (∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)) ∧ (∀ i, IsNoetherian (D.obj i)) ∧
-      (∀ i, IsIntegral (D.obj i)) ∧ (∀ i, IsNormal (D.obj i)) ∧ ∀ i, IsDominant (π.app i) := by
+      (∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)) ∧ (∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)) ∧
+      (∀ i, AlgebraicGeometry.IsIntegral (D.obj i)) ∧ (∀ i, IsNormal (D.obj i)) ∧ ∀ i, AlgebraicGeometry.IsDominant (π.app i) := by
   obtain ⟨J, _, _, _, F, p, hFaff, hFlft, hFqc, ⟨hF⟩⟩ :=
     Scheme.exists_isLimit_affine_locallyOfFiniteType S
   let c := Cone.mk S p
-  have : IsIntegral c.pt := inferInstanceAs (IsIntegral S)
+  have : AlgebraicGeometry.IsIntegral c.pt := inferInstanceAs (AlgebraicGeometry.IsIntegral S)
   have : IsNormal c.pt := inferInstanceAs (IsNormal S)
-  have : ∀ {i j : Jᵒᵈ} (g : i ⟶ j), IsAffineHom (F.map g) := hFaff
-  have hπaff (i) : IsAffineHom (c.π.app i) := isAffineHom_π_app F c hF i
-  have hπqc (i) : QuasiCompact (c.π.app i) := inferInstance
+  have : ∀ {i j : Jᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (F.map g) := hFaff
+  have hπaff (i) : AlgebraicGeometry.IsAffineHom (c.π.app i) := AlgebraicGeometry.isAffineHom_π_app F c hF i
+  have hπqc (i) : AlgebraicGeometry.QuasiCompact (c.π.app i) := inferInstance
   let E := imageDiagram F c
   let e := imageCone F c
-  have : IsIntegral e.pt := inferInstanceAs (IsIntegral S)
+  have : AlgebraicGeometry.IsIntegral e.pt := inferInstanceAs (AlgebraicGeometry.IsIntegral S)
   have : IsNormal e.pt := inferInstanceAs (IsNormal S)
-  have hEft (i) : LocallyOfFiniteType (terminal.from (E.obj i)) :=
-    terminal_from_imageDiagram_obj_mem @LocallyOfFiniteType F c i inferInstance (hFlft i)
-  have hEqc (i) : QuasiCompact (terminal.from (E.obj i)) :=
-    terminal_from_imageDiagram_obj_mem @QuasiCompact F c i inferInstance (hFqc i)
-  have hENoeth (i) : IsNoetherian (E.obj i) :=
+  have hEft (i) : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (E.obj i)) :=
+    terminal_from_imageDiagram_obj_mem @AlgebraicGeometry.LocallyOfFiniteType F c i inferInstance (hFlft i)
+  have hEqc (i) : AlgebraicGeometry.QuasiCompact (terminal.from (E.obj i)) :=
+    terminal_from_imageDiagram_obj_mem @AlgebraicGeometry.QuasiCompact F c i inferInstance (hFqc i)
+  have hENoeth (i) : AlgebraicGeometry.IsNoetherian (E.obj i) :=
     isNoetherian_of_locallyOfFiniteType_terminal_from (E.obj i)
-  have hEint (i) : IsIntegral (E.obj i) := imageDiagram_obj_isIntegral F c i
-  have hEdom (i) : IsDominant (e.π.app i) := imageCone_π_app_isDominant F c i
-  have : ∀ {i j : Jᵒᵈ} (g : i ⟶ j), IsDominant (E.map g) := imageDiagram_map_isDominant F c
-  have : ∀ {i j : Jᵒᵈ} (g : i ⟶ j), IsAffineHom (E.map g) := imageDiagram_map_isAffineHom F c
-  have hνfin (i) : IsFinite ((normalizedDiagramι E).app i) :=
+  have hEint (i) : AlgebraicGeometry.IsIntegral (E.obj i) := imageDiagram_obj_isIntegral F c i
+  have hEdom (i) : AlgebraicGeometry.IsDominant (e.π.app i) := imageCone_π_app_isDominant F c i
+  have : ∀ {i j : Jᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsDominant (E.map g) := imageDiagram_map_isDominant F c
+  have : ∀ {i j : Jᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (E.map g) := imageDiagram_map_isAffineHom F c
+  have hνfin (i) : AlgebraicGeometry.IsFinite ((normalizedDiagramι E).app i) :=
     isFinite_integralNormalizationMap _ (isNagataScheme_of_locallyOfFiniteType_terminal_from _)
   let N := normalizedDiagram E
   let n := normalizedCone E e
-  have hndom (i) : IsDominant (n.π.app i) :=
+  have hndom (i) : AlgebraicGeometry.IsDominant (n.π.app i) :=
     isDominant_liftToIntegralNormalization (T := e.pt) (e.π.app i) (hfin := hνfin i)
   have : ∀ i, CompactSpace (E.obj i) := fun _ ↦ inferInstance
   have : ∀ i, QuasiSeparatedSpace (E.obj i) := fun _ ↦ inferInstance
-  have : ∀ i, LocallyOfFinitePresentation ((normalizedDiagramι E).app i) := fun _ ↦ inferInstance
-  have : ∀ i, IsSeparated ((normalizedDiagramι E).app i) := fun _ ↦ inferInstance
+  have : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation ((normalizedDiagramι E).app i) := fun _ ↦ inferInstance
+  have : ∀ i, AlgebraicGeometry.IsSeparated ((normalizedDiagramι E).app i) := fun _ ↦ inferInstance
   have hn : IsLimit n := isLimit_of_finitePresentation_refinement E N (normalizedDiagramι E) e n
     (imageConeIsLimit F c hF) rfl (fun i ↦
       (liftToIntegralNormalization_fac (T := e.pt) (e.π.app i)).trans (Category.id_comp _).symm)
@@ -449,3 +451,4 @@ theorem exists_isLimit_isNoetherian_isIntegral_isNormal (S : Scheme.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

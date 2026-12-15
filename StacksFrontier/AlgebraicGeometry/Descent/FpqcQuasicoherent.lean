@@ -124,7 +124,7 @@ noncomputable def pushforwardSpecΓIso :
 noncomputable def extendScalarsCompTildeIso :
     ModuleCat.extendScalars φ.hom ⋙ tilde.functor S ≅
       tilde.functor R ⋙ Scheme.Modules.pullback (Spec.map φ) :=
-  (conjugateIsoEquiv
+  (CategoryTheory.conjugateIsoEquiv
       (tilde.adjunction.comp (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map φ)))
       ((ModuleCat.extendRestrictScalarsAdj φ.hom).comp tilde.adjunction)).symm
     (pushforwardSpecΓIso φ)
@@ -269,32 +269,32 @@ variable {I : Type v} {S : Scheme.{u}} {X : I → Scheme.{u}} {f : ∀ i, X i �
 /-- Effectivity of every quasi-coherent descent datum is exactly essential surjectivity of the
 canonical descent functor. -/
 theorem essSurj_canonicalDescentFunctor_iff :
-    (canonicalDescentFunctor f).EssSurj ↔
-      ∀ D : QuasicoherentDescentData f, D.IsEffective :=
+    (AlgebraicGeometry.canonicalDescentFunctor f).EssSurj ↔
+      ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective :=
   ⟨fun _ D ↦ Functor.EssSurj.mem_essImage _ D, fun h ↦ ⟨h⟩⟩
 
 /-- **The two halves of Stacks 023T assemble into an equivalence.**  If the canonical descent
 functor is fully faithful and every quasi-coherent descent datum is effective, then the canonical
 descent functor is an equivalence of categories. -/
 theorem isEquivalence_canonicalDescentFunctor
-    (hff : Nonempty (canonicalDescentFunctor f).FullyFaithful)
-    (heff : ∀ D : QuasicoherentDescentData f, D.IsEffective) :
-    (canonicalDescentFunctor f).IsEquivalence := by
+    (hff : Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful)
+    (heff : ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective) :
+    (AlgebraicGeometry.canonicalDescentFunctor f).IsEquivalence := by
   obtain ⟨h⟩ := hff
   have := h.full
   have := h.faithful
-  have : (canonicalDescentFunctor f).EssSurj := ⟨heff⟩
+  have : (AlgebraicGeometry.canonicalDescentFunctor f).EssSurj := ⟨heff⟩
   exact { }
 
 /-- Full faithfulness is one half of the conclusion of Stacks 023T. -/
-theorem nonempty_fullyFaithful_of_isEquivalence [(canonicalDescentFunctor f).IsEquivalence] :
-    Nonempty (canonicalDescentFunctor f).FullyFaithful :=
+theorem nonempty_fullyFaithful_of_isEquivalence [(AlgebraicGeometry.canonicalDescentFunctor f).IsEquivalence] :
+    Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful :=
   ⟨.ofFullyFaithful _⟩
 
 /-- Effectivity of every quasi-coherent descent datum is the other half of the conclusion of
 Stacks 023T. -/
-theorem isEffective_of_isEquivalence [(canonicalDescentFunctor f).IsEquivalence]
-    (D : QuasicoherentDescentData f) : D.IsEffective :=
+theorem isEffective_of_isEquivalence [(AlgebraicGeometry.canonicalDescentFunctor f).IsEquivalence]
+    (D : AlgebraicGeometry.QuasicoherentDescentData f) : D.IsEffective :=
   Functor.EssSurj.mem_essImage _ D
 
 /-- **Stacks 023T as a single statement.**  The conjunction of the two assertions of Stacks 023T
@@ -302,9 +302,9 @@ theorem isEffective_of_isEquivalence [(canonicalDescentFunctor f).IsEquivalence]
 descent datum — says exactly that the canonical descent functor is an equivalence between the
 quasi-coherent modules on the base and the quasi-coherent descent data for the family. -/
 theorem isEquivalence_canonicalDescentFunctor_iff :
-    (canonicalDescentFunctor f).IsEquivalence ↔
-      Nonempty (canonicalDescentFunctor f).FullyFaithful ∧
-        ∀ D : QuasicoherentDescentData f, D.IsEffective :=
+    (AlgebraicGeometry.canonicalDescentFunctor f).IsEquivalence ↔
+      Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful ∧
+        ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective :=
   ⟨fun _ ↦ ⟨nonempty_fullyFaithful_of_isEquivalence, isEffective_of_isEquivalence⟩,
     fun ⟨h₁, h₂⟩ ↦ isEquivalence_canonicalDescentFunctor h₁ h₂⟩
 
@@ -312,12 +312,12 @@ theorem isEquivalence_canonicalDescentFunctor_iff :
 quasi-coherent modules on `S` is equivalent to the category of quasi-coherent descent data for
 the family `f`, the equivalence being the canonical descent functor. -/
 noncomputable def canonicalDescentEquivalence
-    (hff : Nonempty (canonicalDescentFunctor f).FullyFaithful)
-    (heff : ∀ D : QuasicoherentDescentData f, D.IsEffective) :
+    (hff : Nonempty (AlgebraicGeometry.canonicalDescentFunctor f).FullyFaithful)
+    (heff : ∀ D : AlgebraicGeometry.QuasicoherentDescentData f, D.IsEffective) :
     (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory ≌
-      QuasicoherentDescentData f :=
+      AlgebraicGeometry.QuasicoherentDescentData f :=
   have := isEquivalence_canonicalDescentFunctor hff heff
-  (canonicalDescentFunctor f).asEquivalence
+  (AlgebraicGeometry.canonicalDescentFunctor f).asEquivalence
 
 /-- **Stacks 023T from descent for sheaves of modules.**  If descent of morphisms and of objects
 holds for all sheaves of modules along the family `f`, and quasi-coherence descends along `f`,
@@ -325,9 +325,9 @@ then the canonical descent functor on quasi-coherent modules is an equivalence. 
 theorem isEquivalence_canonicalDescentFunctor_of_essSurj
     (hqc : ∀ M : S.Modules,
       (∀ i, ((Scheme.Modules.pullback (f i)).obj M).IsQuasicoherent) → M.IsQuasicoherent)
-    (hff : (modulePullbackPseudofunctor.toDescentData f).FullyFaithful)
-    [(modulePullbackPseudofunctor.toDescentData f).EssSurj] :
-    (canonicalDescentFunctor f).IsEquivalence :=
+    (hff : (AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).FullyFaithful)
+    [(AlgebraicGeometry.modulePullbackPseudofunctor.toDescentData f).EssSurj] :
+    (AlgebraicGeometry.canonicalDescentFunctor f).IsEquivalence :=
   isEquivalence_canonicalDescentFunctor
     (nonempty_fullyFaithful_canonicalDescentFunctor_of_fullyFaithful hff)
     fun _ ↦ isEffective_of_essSurj hqc _
@@ -355,14 +355,14 @@ Faithfulness is checked after evaluating a descent datum at one index of the fam
 canonical descent functor becomes pullback along `Spec.map φ`; that functor is faithful by
 `Stacks.Descent.faithful_pullbackQcoh`. -/
 theorem faithful_canonicalDescentFunctor_specMap (hφ : φ.hom.FaithfullyFlat) {I : Type v}
-    (i : I) : (canonicalDescentFunctor (fun _ : I ↦ Spec.map φ)).Faithful := by
+    (i : I) : (AlgebraicGeometry.canonicalDescentFunctor (fun _ : I ↦ Spec.map φ)).Faithful := by
   have := faithful_pullbackQcoh φ hφ
-  have h : (canonicalDescentFunctor (fun _ : I ↦ Spec.map φ) ⋙
-      (ObjectProperty.ι _ ⋙ descentDataComponentFunctor modulePullbackPseudofunctor
+  have h : (AlgebraicGeometry.canonicalDescentFunctor (fun _ : I ↦ Spec.map φ) ⋙
+      (ObjectProperty.ι _ ⋙ descentDataComponentFunctor AlgebraicGeometry.modulePullbackPseudofunctor
         (fun _ : I ↦ Spec.map φ) i)).Faithful :=
     inferInstanceAs ((pullbackQcoh φ ⋙ ObjectProperty.ι _).Faithful)
-  exact Functor.Faithful.of_comp (F := canonicalDescentFunctor (fun _ : I ↦ Spec.map φ))
-    (ObjectProperty.ι _ ⋙ descentDataComponentFunctor modulePullbackPseudofunctor
+  exact Functor.Faithful.of_comp (F := AlgebraicGeometry.canonicalDescentFunctor (fun _ : I ↦ Spec.map φ))
+    (ObjectProperty.ι _ ⋙ descentDataComponentFunctor AlgebraicGeometry.modulePullbackPseudofunctor
       (fun _ : I ↦ Spec.map φ) i)
 
 end Affine

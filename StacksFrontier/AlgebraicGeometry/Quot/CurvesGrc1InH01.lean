@@ -22,26 +22,28 @@ A family of curves `f : X → S` whose geometric fibres are reduced, connected a
   properties of `Curves^{grc,1}` and `Curves^{h0,1}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- A proper algebraic space `X` over a field `k` which is geometrically reduced and
 geometrically connected has `k = H⁰(X, 𝒪_X)`: the algebra map `k → H⁰(X, 𝒪_X)` is bijective. -/
 theorem Space.bijective_algebraMap_globalFunctions_of_isGeometricallyConnected
-    (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : Space.IsProper B (Spec (.of k)) hk f)
+    (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk)))) (hf : Space.IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
     (hgr : Space.IsGeometricallyReduced k B hk X hX)
     (hconn : Space.IsGeometricallyConnected B k hk X) :
-    Function.Bijective (algebraMap k (Space.globalFunctions B (Spec (.of k)) hk X)) :=
+    Function.Bijective (algebraMap k (Space.globalFunctions B (AlgebraicGeometry.Spec (.of k)) hk X)) :=
   Space.bijective_baseToGlobalFunctions_of_isGeometricallyConnected k B hk X hX f hf hgr hconn
 
 /-- **`f_*𝒪_X = 𝒪_S` universally on `Curves^{grc,1}`.** For a family of curves `f : X → S` whose
@@ -64,3 +66,4 @@ theorem isGrc1CurveFamily_le_isH01CurveFamily : IsGrc1CurveFamily B hZ ≤ IsH01
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,13 +35,15 @@ their 2-cells by the defining property of `Φ_m`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 attribute [local irreducible] modulePullback
 
@@ -57,10 +59,11 @@ theorem heq_comp_of_heq {Z W₀ : AlgebraicSpaces C S hS} {e e' : Z ⟶ W₀} (h
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -114,13 +117,13 @@ theorem eq_of_comp_selfIntersectionMap {δ₁ δ₂ : η.ambient ⟶ η.selfInte
       F.map (η.selfIntersection.snd ≫ m.ambient) ≫ ξ.ambientMap :=
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ ξ.ambientMap) (F.map_comp _ _).symm)).trans
       (congrArg (fun g => F.map g ≫ ξ.ambientMap) (selfIntersectionMap_snd m))
-  have hΦspec := eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _
+  have hΦspec := CategoryTheory.eq_eqToHom_comp_comp_eqToHom_of_sandwich _ _ _ _
     ((selfIntersectionMapIso_hom m).symm.trans (selfIntersectionMap_spec m e₁ e₂)).symm
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     η.selfIntersection.isTwoFibreProduct.some hp hq
-    (F.map_comp_map_comp_eq_of_comp_eq hp η.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq η.ambientMap).symm ?_
-  exact whiskerLeft_eq_of_comp_eq_of_selfIntersection η.selfIntersection.iso.hom
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp η.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq η.ambientMap)).symm ?_
+  exact CategoryTheory.Bicategory.whiskerLeft_eq_of_comp_eq_of_selfIntersection η.selfIntersection.iso.hom
     ξ.selfIntersection.iso.hom m.comm _ _ hΦspec (hmap hp) (hmap hq) (hmap hΦ) _ _
 
 /-- The 0CK6 composition law at the diagonal of `η`: `Φ_m ∘ (θ · Δ'_η) = θ'' · (Φ_m ∘ Δ'_η)`. -/
@@ -199,3 +202,4 @@ theorem autParam_eq_of_comp_eq (τ τ' : Hom η η) (σ σ' : Hom ξ ξ) (hτ : 
   exact postcompParam_injective hι₁ m (eq_of_heq (r2.trans r3.symm))
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

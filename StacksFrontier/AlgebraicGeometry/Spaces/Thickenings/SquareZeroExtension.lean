@@ -34,16 +34,18 @@ This file reads the fields of that structure on sections over a single étale ch
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace SquareZeroExtension
 
@@ -96,3 +98,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

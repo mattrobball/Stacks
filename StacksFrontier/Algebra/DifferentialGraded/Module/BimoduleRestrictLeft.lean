@@ -41,9 +41,10 @@ unchanged: the restricted action in degree `n` at `a` is literally the original 
 * [Stacks Project, Tag 061X](https://stacks.math.columbia.edu/tag/061X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex
 
 universe u
 
@@ -141,3 +142,4 @@ theorem Bimodule.restrictLeft_action (φ : A'.Hom A) (N : Bimodule A B) (n : ℤ
 end DifferentialGraded
 
 end
+end Stacks

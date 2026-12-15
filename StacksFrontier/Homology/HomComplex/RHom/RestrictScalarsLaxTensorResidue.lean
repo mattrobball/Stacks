@@ -54,8 +54,8 @@ remaining content of the other hypothesis is two chain-level statements in a sin
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -90,7 +90,7 @@ Then the equation holds.  No K-flatness of `K`, no property of `q` and no proper
 used. -/
 public theorem tensor_map_comp_homEquiv_comp_eq_of_uncurry
     (XK XL MM : DerivedCategory (ModuleCat.{u} R))
-    (K P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (K P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (J : CochainComplex (ModuleCat.{u} A) ℤ) (I : CochainComplex (ModuleCat.{u} R) ℤ)
     [I.IsKInjective]
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} g).obj J ⟶ I)

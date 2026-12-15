@@ -40,15 +40,17 @@ the length-one target and conversely.
 * [Stacks Project, Tag 048T](https://stacks.math.columbia.edu/tag/048T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS} {R U : Over B} {j : PreRelation R U}
 
 /-- Both endpoint maps of the space of paths of each positive length are locally of finite type
@@ -154,3 +156,4 @@ theorem allPathsRelation_target_locallyOfFiniteType (P : PathConstruction j)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

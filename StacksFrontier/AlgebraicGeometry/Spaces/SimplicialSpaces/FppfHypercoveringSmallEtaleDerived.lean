@@ -56,17 +56,19 @@ wherever the derived unit is (the factorization `RΓ(U_étale, -) = RΓ(X_étale
 * [Stacks Project, Tag 08J6](https://stacks.math.columbia.edu/tag/08J6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor.IsDenseSubsite
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsDenseSubsite
 
 variable {C D : Type*} [Category* C] [Category* D] (J : GrothendieckTopology C)
   (K : GrothendieckTopology D) (G : C ⥤ D) [G.IsDenseSubsite J K] (A : Type*) [Category* A]
@@ -90,10 +92,11 @@ def sheafPushforwardContinuousCompGammaIso :
 end CategoryTheory.Functor.IsDenseSubsite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Topos.AbelianPushforward
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- Products of presheaves on the big fppf site (instance search times out without this
@@ -201,10 +204,10 @@ The isomorphism is the pullback on derived global sections: `RΓ(X_étale, -)` o
 def IsFppfHypercovering.smallEtaleDerivedGlobalSectionsIso (hA : IsFppfHypercovering A) :
     (Sheaf.Γ (SmallEtale.topology B S hS A.right.obj)
         AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus ≅
-      (((comparisonFunctor B S hS A.right).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (((comparisonFunctor B S hS A.right).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         (SmallEtale.topology B S hS A.right.obj)
         (SpacesEtale.topology B S hS A.right)).asEquivalence.symm.functor ⋙
-          etaleAugmentationAbelianInverseImage A).mapDerivedCategoryPlus ⋙
+          etaleAugmentationAbelianInverseImage A)) ⋙
         (Sheaf.Γ (etaleSimplicialSite A).totalTopology
           AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus :=
   let adj := ((comparisonFunctor B S hS A.right).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -231,3 +234,4 @@ def IsFppfHypercovering.smallEtaleDerivedGlobalSectionsIso (hA : IsFppfHypercove
 end AlgebraicGeometry.Space
 
 end
+end Stacks

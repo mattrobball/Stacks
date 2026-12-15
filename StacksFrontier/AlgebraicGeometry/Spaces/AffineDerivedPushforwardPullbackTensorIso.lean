@@ -27,6 +27,7 @@ exact functors of `E` commuting with direct sums, `𝒪_Y[0]` is a compact gener
 * `AlgebraicGeometry.Space.isIso_derivedPushforwardStructureTensorMap_of_isAffineSpace`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -34,19 +35,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
   Stacks.SmallDerivedCategory.hasColimitsOfShape_discrete_derivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- `𝒪_Y[0]⟦n⟧` is the structure sheaf placed in degree `-n`. -/
 def structureDerivedShiftIso (Y : AlgebraicSpaces B S hS) (n : ℤ) :
@@ -150,3 +152,4 @@ theorem isIso_derivedPushforwardStructureTensorMap_of_isAffineSpace (f : X ⟶ Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

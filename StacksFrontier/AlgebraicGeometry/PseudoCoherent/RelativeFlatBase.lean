@@ -38,13 +38,15 @@ same declaration.
 * [The Stacks Project, Lemma 37.60.6 (0695)](https://stacks.math.columbia.edu/tag/0695)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -54,11 +56,12 @@ locally of finite presentation, let `E` be an object of `D(𝒪_X)` and let `m` 
 to `T`. -/
 @[stacks 0CSP]
 public theorem isPseudoCoherentFrom_comp_iff_of_flat
-    {X T S : Scheme.{u}} (f : X ⟶ T) (g : T ⟶ S) [LocallyOfFiniteType f] [Flat g]
-    [LocallyOfFinitePresentation g] (E : DerivedCategory X.Modules) (m : ℤ) :
-    (f ≫ g).IsPseudoCoherentFrom E m ↔ f.IsPseudoCoherentFrom E m :=
+    {X T S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ T) (g : T ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g] (E : DerivedCategory X.Modules) (m : ℤ) :
+    (IsPseudoCoherentFrom (f ≫ g) E m) ↔ (IsPseudoCoherentFrom f E m) :=
   (isPseudoCoherentFrom_iff_comp f g E m).symm
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

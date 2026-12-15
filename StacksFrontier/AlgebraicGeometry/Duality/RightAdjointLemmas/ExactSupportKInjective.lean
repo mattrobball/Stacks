@@ -63,9 +63,10 @@ holds because `i_*` is a right adjoint by `modulePushforward_isRightAdjoint`.
 * [Stacks Project, Tag 0A76](https://stacks.math.columbia.edu/tag/0A76)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -186,3 +187,4 @@ theorem derivedSheafHomExactSupportKInjectiveIso_natural
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

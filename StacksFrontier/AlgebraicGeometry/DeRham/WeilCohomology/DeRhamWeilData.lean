@@ -67,7 +67,7 @@ abbrev baseSectionRing : Type u :=
 
 /-- The map `Γ(S, 𝒪_S) ⟶ Γ(X, p^{-1}𝒪_S)`. -/
 def baseScalarHom : Γ(S, ⊤) →+* baseSectionRing p :=
-  (Scheme.Hom.inverseImageGlobalSections p).hom
+  (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections p).hom
 
 /-- **The map on base scalars of a commutative square**: for `g' ≫ f = f' ≫ g`, the map
 `Γ(X, f^{-1}𝒪_S) ⟶ Γ(X', f'^{-1}𝒪_{S'})` of the inverse-image ringed spaces is compatible with the
@@ -92,7 +92,7 @@ def scalarHom {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) : k →+* baseSectionRin
 variable (X : (SmoothProjectiveScheme k).FullSubcategory)
 
 /-- The de Rham complex package of `X ⟶ Spec k`. -/
-abbrev algebras := Scheme.Hom.deRhamAlgebras X.obj.hom
+abbrev algebras := AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom
 
 /-- The de Rham differential of `X ⟶ Spec k`. -/
 abbrev differential := AlgebraicGeometry.SheafOfModules.deRhamDifferential (algebras X)
@@ -278,7 +278,7 @@ attribute [local instance] Stacks.Cohomology.Generators.picardGroupAddCommGroup
 
 /-- **`c₁^{dR} : Pic(X) ⟶ H^2_{dR}(X/k)`** (Section 0FLE): logarithmic differentiation on
 `Pic(X) = H^1(X, 𝒪_X^*)`, read in the realization of `H^2_{dR}` in which the cup product lives. -/
-def firstChernClassPiece : ((toScheme k).obj X).picardGroup →+ piece X 2 :=
+def firstChernClassPiece : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X)) →+ piece X 2 :=
   ((AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology (algebras X)
       (differential X) 2).hom.hom).comp
     ((AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (algebras X)
@@ -291,13 +291,13 @@ def untwist (V : Type u) [AddCommGroup V] [Module k V] (n : ℤ) : tateTwist k k
 
 /-- **The de Rham first Chern class** `c₁^{dR} : Pic(X) ⟶ H^2_{dR}(X/k)(1)`, the twist by the
 trivial line `F(1) = k` read through its canonical coordinate. -/
-def firstChernClass : ((toScheme k).obj X).picardGroup →+ tateTwist k k (cohomology X) 1 :=
+def firstChernClass : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X)) →+ tateTwist k k (cohomology X) 1 :=
   ((untwist (cohomology X) 1).symm.toLinearMap.toAddMonoidHom).comp
     (((DirectSum.of (piece X) 2)).comp (firstChernClassPiece X))
 
 /-- The first Chern class `firstChernClass X L` lies in the twist of the degree-`2` part
 `H^2_{dR}(X/k)(1)`. -/
-theorem firstChernClass_mem (L : ((toScheme k).obj X).picardGroup) :
+theorem firstChernClass_mem (L : (AlgebraicGeometry.Scheme.picardGroup ((toScheme k).obj X))) :
     firstChernClass X L ∈
       LinearMap.range (tateTwistMap (L := k) (grade X 2).subtype 1) := by
   refine ⟨(untwist (grade X 2) 1).symm ⟨_, of_mem_grade X 2 (firstChernClassPiece X L)⟩, ?_⟩

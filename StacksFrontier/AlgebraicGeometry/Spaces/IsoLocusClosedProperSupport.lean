@@ -34,17 +34,19 @@ first and last steps are
 * [Stacks Project, Tag 082T](https://stacks.math.columbia.edu/tag/082T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 083N.**  In Situation 083F, assume that
 1. `f` is locally of finite presentation,
@@ -89,3 +91,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

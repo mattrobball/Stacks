@@ -37,6 +37,7 @@ between a power of `g` and `f` and by the invertibility of `f` after localizing 
 * [Stacks Project, Tag 01HT](https://stacks.math.columbia.edu/tag/01HT)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -46,6 +47,7 @@ add_to_stacks 01HS "invertible_on_smaller_open"
 add_to_ega "I 1.3.2" "(a) ⇔ (f)" PrimeSpectrum.basicOpen_le_basicOpen_iff_algebraMap_isUnit
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 universe u v w
 
@@ -136,3 +138,4 @@ theorem exists_pow_eq_mul_of_basicOpen_le {R : Type*} [CommRing R] {f g : R}
 end PrimeSpectrum
 
 end
+end Stacks

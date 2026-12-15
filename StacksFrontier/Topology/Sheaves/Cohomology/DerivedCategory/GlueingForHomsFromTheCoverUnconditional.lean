@@ -32,7 +32,7 @@ the restriction of exactly one morphism `K|_O ⟶ L|_O`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.UnboundedHigherDirectImage (preimageRestrict
   derivedPreimageHomPresheafValueEquiv_map)
 open Stacks.SheafOfModules (homSheafObject ringedSite)
@@ -61,11 +61,11 @@ theorem exists_unique_restrictDerivedHom_on_isBasis
     (V₀ : Opens Y.carrier)
     (φ : ∀ V ∈ B, V ≤ V₀ → ((preimageRestrict f V).obj K ⟶ (preimageRestrict f V).obj L))
     (hφ : ∀ (V V' : Opens Y.carrier) (hV : V ∈ B) (hV' : V' ∈ B) (hle : V' ≤ V) (hVV₀ : V ≤ V₀),
-      RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hle.hom) K L
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hle.hom) K L
           (φ V hV hVV₀) = φ V' hV' (hle.trans hVV₀)) :
     ∃! ψ : (preimageRestrict f V₀).obj K ⟶ (preimageRestrict f V₀).obj L,
       ∀ (V : Opens Y.carrier) (hV : V ∈ B) (hVV₀ : V ≤ V₀),
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hVV₀.hom) K L ψ =
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) ((opensMap f).map hVV₀.hom) K L ψ =
           φ V hV hVV₀ :=
   exists_unique_restrictDerivedHom_of_isBasis f hB K L hExt
     (fun _ _ hV s => derivedPreimageHomPresheafValueEquiv_map f K L hV s) V₀ φ hφ
@@ -98,12 +98,12 @@ theorem exists_unique_restrictDerivedHom_on_sSup_covered
       ((SheafOfModules.overFunctor.{u} (structureSheafRing X) U).mapDerivedCategory.obj K ⟶
         (SheafOfModules.overFunctor.{u} (structureSheafRing X) U).mapDerivedCategory.obj L))
     (hφ : ∀ (U U' : Opens X.carrier) (hU : U ∈ ℬ) (hU' : U' ∈ ℬ) (hle : U' ≤ U) (hUO : U ≤ O),
-      RingedSite.restrictDerivedHom (ringedSite X.sheaf) hle.hom K L (φ U hU hUO) =
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hle.hom K L (φ U hU hUO) =
         φ U' hU' (hle.trans hUO)) :
     ∃! ψ : (SheafOfModules.overFunctor.{u} (structureSheafRing X) O).mapDerivedCategory.obj K ⟶
         (SheafOfModules.overFunctor.{u} (structureSheafRing X) O).mapDerivedCategory.obj L,
       ∀ (U : Opens X.carrier) (hU : U ∈ ℬ) (hUO : U ≤ O),
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) hUO.hom K L ψ = φ U hU hUO :=
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hUO.hom K L ψ = φ U hU hUO :=
   exists_unique_restrictDerivedHom_of_sSup_covered K L ℬ hcover hinter hExt
     (fun _ f _ _ hV s => derivedPreimageHomPresheafValueEquiv_map f K L hV s) O hO φ hφ
 
@@ -124,12 +124,12 @@ theorem existsUnique_hom_restrict_of_sSup_covered
         (SheafOfModules.overFunctor.{u} (structureSheafRing X) W).mapDerivedCategory.obj L))
     (hφ : ∀ (W : Opens X.carrier) (hW : W ∈ ℬ) (hWO : W ≤ O) (W' : Opens X.carrier)
         (hW' : W' ∈ ℬ) (h : W' ≤ W),
-      RingedSite.restrictDerivedHom (ringedSite X.sheaf) h.hom K L (φ W hW hWO) =
+      AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) h.hom K L (φ W hW hWO) =
         φ W' hW' (h.trans hWO)) :
     ∃! ψ : (SheafOfModules.overFunctor.{u} (structureSheafRing X) O).mapDerivedCategory.obj K ⟶
         (SheafOfModules.overFunctor.{u} (structureSheafRing X) O).mapDerivedCategory.obj L,
       ∀ (W : Opens X.carrier) (hW : W ∈ ℬ) (hWO : W ≤ O),
-        RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom K L ψ = φ W hW hWO :=
+        AlgebraicGeometry.RingedSite.restrictDerivedHom (ringedSite X.sheaf) hWO.hom K L ψ = φ W hW hWO :=
   existsUnique_hom_restrict_of_sSup_covered_of_valueEquivMap ℬ hcover hinter K L
     (fun {_Y} f {_V _V'} hV s => derivedPreimageHomPresheafValueEquiv_map f K L hV s) hExt O hO
     φ hφ

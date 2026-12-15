@@ -61,12 +61,12 @@ for every `n`. -/
 an invertible module: the power series whose `n`-th coefficient is `(1/n!) · c_1^H(ℒ)^n`. This
 is where `A(X)` being a `𝐐`-algebra, that is `F` having characteristic zero, is used. -/
 def expFirstChernClass (𝔚 : ChernSetup.{u, v, v₁, w} C S) [∀ X : C, Algebra ℚ (𝔚.A X)] (X : C)
-    (L : (S.obj X).picardGroup) : PowerSeries (𝔚.A X) :=
+    (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) : PowerSeries (𝔚.A X) :=
   PowerSeries.mk fun n => algebraMap ℚ (𝔚.A X) ((n.factorial : ℚ)⁻¹) * 𝔚.c₁ X L ^ n
 
 /-- The `n`-th coefficient of `expFirstChernClass 𝔚 X L` is `(1/n!) · c_1^H(ℒ)^n`. -/
 @[simp] theorem coeff_expFirstChernClass {𝔚 : ChernSetup.{u, v, v₁, w} C S}
-    [∀ X : C, Algebra ℚ (𝔚.A X)] (X : C) (L : (S.obj X).picardGroup) (n : ℕ) :
+    [∀ X : C, Algebra ℚ (𝔚.A X)] (X : C) (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) (n : ℕ) :
     PowerSeries.coeff n (expFirstChernClass 𝔚 X L) =
       algebraMap ℚ (𝔚.A X) ((n.factorial : ℚ)⁻¹) * 𝔚.c₁ X L ^ n := by
   simp [expFirstChernClass]
@@ -85,7 +85,7 @@ private theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank {X : C} {E : (S
     hE.isFiniteLocallyFree
 
 variable (𝔚 : ChernSetup.{u, v, v₁, w} C S) [∀ X : C, Algebra ℚ (𝔚.A X)]
-  (κ : ∀ {X Y : C}, (X ⟶ Y) → (VectorBundleKZero (S.obj Y) →+* VectorBundleKZero (S.obj X)))
+  (κ : ∀ {X Y : C}, (X ⟶ Y) → (AlgebraicGeometry.VectorBundleKZero (S.obj Y) →+* AlgebraicGeometry.VectorBundleKZero (S.obj X)))
 
 /-- The degree-`n` part of the pullback of a cohomological Chern character along the morphism the
 splitting principle produces, computed from the filtration: the class of `p^*ℰ` is the sum of the
@@ -98,32 +98,32 @@ class of a module; `pull_coeff_eq_sum'` is this statement with `κ` taken to be 
 private theorem pull_coeff_eq_sum
     (hκ : ∀ {X Y : C} (f : X ⟶ Y) (E : (S.obj Y).Modules),
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E →
-        κ f (VectorBundleKZero.classOf (S.obj Y) E) =
-          VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E))
-    {ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
-    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+        κ f (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) =
+          AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E))
+    {ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
+    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
       PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (κ f α))
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     {X P : C} (p : P ⟶ X) {E : (S.obj X).Modules}
     (hE : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E) {k : ℕ}
     (L : Fin k → (S.obj P).Modules)
     (hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
       (S.obj P).ringCatSheaf.property (L j))
-    (hsum : VectorBundleKZero.classOf (S.obj P)
+    (hsum : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P)
         ((Scheme.Modules.pullback (S.map p)).obj E) =
-      ∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) (n : ℕ) :
-    𝔚.pull p (PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) E))) =
+      ∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) (n : ℕ) :
+    𝔚.pull p (PowerSeries.coeff n (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E))) =
       ∑ j, algebraMap ℚ (𝔚.A P) ((n.factorial : ℚ)⁻¹) *
         𝔚.c₁ P (picardClassOf (S.obj P) (L j) (hL j)) ^ n := by
-  calc 𝔚.pull p (PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) E)))
+  calc 𝔚.pull p (PowerSeries.coeff n (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)))
       = PowerSeries.coeff n
-          (PowerSeries.map (𝔚.pull p) (ch X (VectorBundleKZero.classOf (S.obj X) E))) := by
+          (PowerSeries.map (𝔚.pull p) (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E))) := by
         simp
-    _ = ∑ j, PowerSeries.coeff n (ch P (VectorBundleKZero.classOf (S.obj P) (L j))) := by
+    _ = ∑ j, PowerSeries.coeff n (ch P (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j))) := by
         rw [hpull p _, hκ p E hE, hsum, map_sum]
         simp
     _ = ∑ j, algebraMap ℚ (𝔚.A P) ((n.factorial : ℚ)⁻¹) *
@@ -148,27 +148,27 @@ removed. -/
 theorem eq_of_cohomologicalChernCharacter
     (hκ : ∀ {X Y : C} (f : X ⟶ Y) (E : (S.obj Y).Modules),
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E →
-        κ f (VectorBundleKZero.classOf (S.obj Y) E) =
-          VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E))
-    {ch ch' : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
-    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+        κ f (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) =
+          AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E))
+    {ch ch' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
+    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
       PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (κ f α))
-    (hpull' : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+    (hpull' : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
       PowerSeries.map (𝔚.pull f) (ch' Y α) = ch' X (κ f α))
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     (hinv' : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch' X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     (X : C) (E : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) :
-    ch X (VectorBundleKZero.classOf (S.obj X) E) =
-      ch' X (VectorBundleKZero.classOf (S.obj X) E) := by
+    ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) =
+      ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) := by
   classical
   obtain ⟨P, p, -, hinj, hfil⟩ :=
     𝔚.exists_injective_hasInvertibleFiltration X Unit (fun _ => E) (fun _ => r) fun _ => hE
@@ -195,8 +195,8 @@ class of a module and `hflf` the stability of finite local freeness it needs;
 theorem exists_cohomologicalChernCharacter
     (hκ : ∀ {X Y : C} (f : X ⟶ Y) (E : (S.obj Y).Modules),
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E →
-        κ f (VectorBundleKZero.classOf (S.obj Y) E) =
-          VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E))
+        κ f (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) =
+          AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) ((Scheme.Modules.pullback (S.map f)).obj E))
     (chM : ∀ X : C, (S.obj X).Modules → PowerSeries (𝔚.A X))
     (hzero : ∀ (X : C) (M : (S.obj X).Modules),
       ¬ Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M → chM X M = 0)
@@ -209,7 +209,7 @@ theorem exists_cohomologicalChernCharacter
     (hmul : ∀ (X : C) (M N : (S.obj X).Modules),
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
         Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} N →
-          chM X (Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) = chM X M * chM X N)
+          chM X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) = chM X M * chM X N)
     (hone : ∀ X : C, chM X (SheafOfModules.unit (S.obj X).ringCatSheaf) = 1)
     (hgrade : ∀ (X : C) (M : (S.obj X).Modules), chM X M ∈ gradedPowerSeries 𝔚 X)
     (hinvM : ∀ (X : C) (L : (S.obj X).Modules)
@@ -224,17 +224,17 @@ theorem exists_cohomologicalChernCharacter
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E →
         Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u}
           ((Scheme.Modules.pullback (S.map f)).obj E)) :
-    ∃ ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X),
+    ∃ ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X),
       (∀ (X : C) (M : (S.obj X).Modules),
           Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
-          ch X (VectorBundleKZero.classOf (S.obj X) M) = chM X M) ∧
-        (∀ (X : C) (α : VectorBundleKZero (S.obj X)), ch X α ∈ gradedPowerSeries 𝔚 X) ∧
-          (∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+          ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) = chM X M) ∧
+        (∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)), ch X α ∈ gradedPowerSeries 𝔚 X) ∧
+          (∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
             PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (κ f α)) ∧
             ∀ (X : C) (L : (S.obj X).Modules)
               (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
                 (S.obj X).ringCatSheaf.property L),
-              ch X (VectorBundleKZero.classOf (S.obj X) L) =
+              ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
                 expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL) := by
   classical
   choose ch hch _hchuniq using fun X : C =>
@@ -244,17 +244,17 @@ theorem exists_cohomologicalChernCharacter
   · suffices hG : (QuotientAddGroup.mk' (gradedPowerSeries 𝔚 X)).comp
         (ch X).toAddMonoidHom = 0 by
       simpa [QuotientAddGroup.eq_zero_iff] using DFunLike.congr_fun hG α
-    refine VectorBundleKZero.addHom_ext fun M hM => ?_
+    refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun M hM => ?_
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, QuotientAddGroup.mk'_apply,
       AddMonoidHom.zero_apply, QuotientAddGroup.eq_zero_iff]
-    change ch X (VectorBundleKZero.classOf (S.obj X) M) ∈ gradedPowerSeries 𝔚 X
+    change ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) ∈ gradedPowerSeries 𝔚 X
     rw [hch X M hM]
     exact hgrade X M
-  · refine DFunLike.congr_fun (VectorBundleKZero.addHom_ext
+  · refine DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
       (φ := (PowerSeries.map (𝔚.pull f)).toAddMonoidHom.comp (ch Y).toAddMonoidHom)
       (ψ := (ch X).toAddMonoidHom.comp (κ f).toAddMonoidHom) fun E hE => ?_) α
-    change PowerSeries.map (𝔚.pull f) (ch Y (VectorBundleKZero.classOf (S.obj Y) E)) =
-      ch X (κ f (VectorBundleKZero.classOf (S.obj Y) E))
+    change PowerSeries.map (𝔚.pull f) (ch Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E)) =
+      ch X (κ f (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E))
     rw [hch Y E hE, hκ f E hE, hch X _ (hflf f E hE), hpullM f E hE]
   · have := hL
     rw [hch X L (isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank (r := 1) inferInstance),
@@ -265,27 +265,27 @@ splitting principle produces, computed from the filtration: the class of `p^*ℰ
 classes of the invertible successive quotients, so the character of `p^*ℰ` is the sum of their
 exponentials. -/
 private theorem pull_coeff_eq_sum'
-    {ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
-    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (VectorBundleKZero.pullbackRingHom (S.map f) α))
+    {ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
+    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     {X P : C} (p : P ⟶ X) {E : (S.obj X).Modules}
     (hE : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E) {k : ℕ}
     (L : Fin k → (S.obj P).Modules)
     (hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
       (S.obj P).ringCatSheaf.property (L j))
-    (hsum : VectorBundleKZero.classOf (S.obj P)
+    (hsum : AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P)
         ((Scheme.Modules.pullback (S.map p)).obj E) =
-      ∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) (n : ℕ) :
-    𝔚.pull p (PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) E))) =
+      ∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) (n : ℕ) :
+    𝔚.pull p (PowerSeries.coeff n (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E))) =
       ∑ j, algebraMap ℚ (𝔚.A P) ((n.factorial : ℚ)⁻¹) *
         𝔚.c₁ P (picardClassOf (S.obj P) (L j) (hL j)) ^ n :=
-  pull_coeff_eq_sum 𝔚 (fun {_ _} f => VectorBundleKZero.pullbackRingHom (S.map f))
-    (fun f E hE => VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
+  pull_coeff_eq_sum 𝔚 (fun {_ _} f => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f))
+    (fun f E hE => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
     hpull hinv p hE L hL hsum n
 
 /-- The uniqueness of Tag 0FIE on the class of a module of **constant** rank, which is the case
@@ -297,27 +297,27 @@ sum of classes of invertible modules in `K₀(Vect(P))`, where additivity and th
 determine the character; compatibility with pullbacks identifies the result with
 `p^*ch^H([ℰ])`, and `p^*` is injective. -/
 private theorem eq_classOf_of_isFiniteLocallyFreeOfRank
-    {ch ch' : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
-    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (VectorBundleKZero.pullbackRingHom (S.map f) α))
-    (hpull' : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      PowerSeries.map (𝔚.pull f) (ch' Y α) = ch' X (VectorBundleKZero.pullbackRingHom (S.map f) α))
+    {ch ch' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
+    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
+    (hpull' : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      PowerSeries.map (𝔚.pull f) (ch' Y α) = ch' X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     (hinv' : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch' X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     (X : C) (E : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) :
-    ch X (VectorBundleKZero.classOf (S.obj X) E) =
-      ch' X (VectorBundleKZero.classOf (S.obj X) E) :=
-  eq_of_cohomologicalChernCharacter 𝔚 (fun {_ _} f => VectorBundleKZero.pullbackRingHom (S.map f))
-    (fun f E hE => VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
+    ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) =
+      ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) :=
+  eq_of_cohomologicalChernCharacter 𝔚 (fun {_ _} f => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f))
+    (fun f E hE => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
     hpull hpull' hinv hinv' X E r hE
 
 /-- **The uniqueness half of Stacks Tag 0FIE.** Two rules assigning to every object `X` of `𝒞` a
@@ -332,34 +332,34 @@ reduced to that case by `Stacks.WeilCohomology.Weak.ChernSetup.exists_clopenRank
 restriction to the finitely many loci where the rank of `ℰ` is constant is injective on `A(X)` by
 condition (2) of the situation, and both rules commute with those restrictions. -/
 theorem eq_of_cohomologicalChernCharacter'
-    {ch ch' : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
-    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (VectorBundleKZero.pullbackRingHom (S.map f) α))
-    (hpull' : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      PowerSeries.map (𝔚.pull f) (ch' Y α) = ch' X (VectorBundleKZero.pullbackRingHom (S.map f) α))
+    {ch ch' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X)}
+    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
+    (hpull' : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      PowerSeries.map (𝔚.pull f) (ch' Y α) = ch' X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     (hinv' : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
-      ch' X (VectorBundleKZero.classOf (S.obj X) L) =
+      ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
-    (X : C) (α : VectorBundleKZero (S.obj X)) :
+    (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) :
     ch X α = ch' X α := by
   classical
-  refine DFunLike.congr_fun (VectorBundleKZero.addHom_ext
+  refine DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
     (φ := (ch X).toAddMonoidHom) (ψ := (ch' X).toAddMonoidHom) fun E hE => ?_) α
-  change ch X (VectorBundleKZero.classOf (S.obj X) E) =
-    ch' X (VectorBundleKZero.classOf (S.obj X) E)
+  change ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) =
+    ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)
   obtain ⟨ι, -, P, p, r, -, hrank, hinj⟩ := 𝔚.exists_clopenRankPieces X E
     ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry E).mp hE)
   refine PowerSeries.ext fun n => hinj (funext fun i => ?_)
-  have key : PowerSeries.map (𝔚.pull (p i)) (ch X (VectorBundleKZero.classOf (S.obj X) E)) =
-      PowerSeries.map (𝔚.pull (p i)) (ch' X (VectorBundleKZero.classOf (S.obj X) E)) := by
-    rw [hpull (p i) _, hpull' (p i) _, VectorBundleKZero.pullbackRingHom_classOf (S.map (p i)) E hE]
+  have key : PowerSeries.map (𝔚.pull (p i)) (ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)) =
+      PowerSeries.map (𝔚.pull (p i)) (ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)) := by
+    rw [hpull (p i) _, hpull' (p i) _, AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map (p i)) E hE]
     exact eq_classOf_of_isFiniteLocallyFreeOfRank 𝔚 hpull hpull' hinv hinv' (P i) _ (r i)
       (hrank i)
   simpa using congrArg (PowerSeries.coeff n) key
@@ -392,7 +392,7 @@ theorem exists_cohomologicalChernCharacter'
     (hmul : ∀ (X : C) (M N : (S.obj X).Modules),
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
         Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} N →
-          chM X (Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) = chM X M * chM X N)
+          chM X (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) M N) = chM X M * chM X N)
     (hone : ∀ X : C, chM X (SheafOfModules.unit (S.obj X).ringCatSheaf) = 1)
     (hgrade : ∀ (X : C) (M : (S.obj X).Modules), chM X M ∈ gradedPowerSeries 𝔚 X)
     (hinvM : ∀ (X : C) (L : (S.obj X).Modules)
@@ -403,21 +403,21 @@ theorem exists_cohomologicalChernCharacter'
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E →
         PowerSeries.map (𝔚.pull f) (chM Y E) =
           chM X ((Scheme.Modules.pullback (S.map f)).obj E)) :
-    ∃ ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X),
+    ∃ ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X),
       (∀ (X : C) (M : (S.obj X).Modules),
           Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
-          ch X (VectorBundleKZero.classOf (S.obj X) M) = chM X M) ∧
-        (∀ (X : C) (α : VectorBundleKZero (S.obj X)), ch X α ∈ gradedPowerSeries 𝔚 X) ∧
-          (∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+          ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) = chM X M) ∧
+        (∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)), ch X α ∈ gradedPowerSeries 𝔚 X) ∧
+          (∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
             PowerSeries.map (𝔚.pull f) (ch Y α) =
-              ch X (VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
+              ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
             ∀ (X : C) (L : (S.obj X).Modules)
               (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
                 (S.obj X).ringCatSheaf.property L),
-              ch X (VectorBundleKZero.classOf (S.obj X) L) =
+              ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
                 expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL) :=
-  exists_cohomologicalChernCharacter 𝔚 (fun {_ _} f => VectorBundleKZero.pullbackRingHom (S.map f))
-    (fun f E hE => VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
+  exists_cohomologicalChernCharacter 𝔚 (fun {_ _} f => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f))
+    (fun f E hE => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
     chM hzero hadd hmul hone hgrade hinvM hpullM fun f E hE =>
       (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry.{u, u, u} _).mpr
         (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.pullback_scheme (S.map f) E
@@ -483,20 +483,20 @@ beyond (D0) and (D1) is asked of the `𝐐`-structure. -/
 theorem ChernSituation.exists_cohomologicalChernCharacter
     (𝔗 : ChernSituation.{u, v, v₁, w} C S) [∀ X : C, Algebra ℚ (𝔗.A X)]
     (hgr : 𝔗.toChernSetup.IsRationallyGraded) :
-    ∃ ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔗.A X),
+    ∃ ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔗.A X),
       (∀ (X : C) (M : (S.obj X).Modules),
           Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
-          ch X (VectorBundleKZero.classOf (S.obj X) M) =
+          ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) =
             chernCharacterOfModule 𝔗.isTotalChernClass_totalChernClass X M) ∧
-        (∀ (X : C) (α : VectorBundleKZero (S.obj X)),
+        (∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)),
             ch X α ∈ gradedPowerSeries 𝔗.toChernSetup X) ∧
-          (∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+          (∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
             PowerSeries.map (𝔗.pull f) (ch Y α) =
-              ch X (VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
+              ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
             ∀ (X : C) (L : (S.obj X).Modules)
               (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
                 (S.obj X).ringCatSheaf.property L),
-              ch X (VectorBundleKZero.classOf (S.obj X) L) =
+              ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
                 expFirstChernClass 𝔗.toChernSetup X (picardClassOf (S.obj X) L hL) :=
   Stacks.WeilCohomology.Weak.exists_cohomologicalChernCharacter' 𝔗.toChernSetup
     (chernCharacterOfModule 𝔗.isTotalChernClass_totalChernClass)
@@ -544,20 +544,20 @@ read for `A`, so this is
 into `Stacks.WeilCohomology.Weak.ChernSetup.isRationallyGraded_of_algebraMap_mem_grade_zero`. -/
 theorem RationalChernSituation.exists_cohomologicalChernCharacter
     (𝔗 : RationalChernSituation.{u, v, v₁, w} C S) :
-    ∃ ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔗.A X),
+    ∃ ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔗.A X),
       (∀ (X : C) (M : (S.obj X).Modules),
           Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
-          ch X (VectorBundleKZero.classOf (S.obj X) M) =
+          ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) =
             chernCharacterOfModule 𝔗.isTotalChernClass_totalChernClass X M) ∧
-        (∀ (X : C) (α : VectorBundleKZero (S.obj X)),
+        (∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)),
             ch X α ∈ gradedPowerSeries 𝔗.toChernSetup X) ∧
-          (∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+          (∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
             PowerSeries.map (𝔗.pull f) (ch Y α) =
-              ch X (VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
+              ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
             ∀ (X : C) (L : (S.obj X).Modules)
               (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
                 (S.obj X).ringCatSheaf.property L),
-              ch X (VectorBundleKZero.classOf (S.obj X) L) =
+              ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
                 expFirstChernClass 𝔗.toChernSetup X (picardClassOf (S.obj X) L hL) :=
   𝔗.toChernSituation.exists_cohomologicalChernCharacter
     (𝔗.toChernSetup.isRationallyGraded_of_algebraMap_mem_grade_zero
@@ -617,20 +617,20 @@ theorem exists_cohomologicalChernCharacter_of_source (𝔚 : ChernSetup.{u, v, v
     [∀ X : C, Algebra ℚ (𝔚.A X)] (hgr : 𝔚.IsRationallyGraded)
     (hpull : PullbackFirstChernCondition 𝔚) (hcompare : BundleCompareClause 𝔚)
     (hdivisor : DivisorDatumClause 𝔚) :
-    ∃ ch : ∀ X : C, VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X),
+    ∃ ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* PowerSeries (𝔚.A X),
       (∀ (X : C) (M : (S.obj X).Modules),
           Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
-          ch X (VectorBundleKZero.classOf (S.obj X) M) =
+          ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M) =
             chernCharacterOfModule (𝔚 := 𝔚) (chernSituationOfSource 𝔚 hpull hcompare
               hdivisor).isTotalChernClass_totalChernClass X M) ∧
-        (∀ (X : C) (α : VectorBundleKZero (S.obj X)), ch X α ∈ gradedPowerSeries 𝔚 X) ∧
-          (∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
+        (∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)), ch X α ∈ gradedPowerSeries 𝔚 X) ∧
+          (∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
             PowerSeries.map (𝔚.pull f) (ch Y α) =
-              ch X (VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
+              ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α)) ∧
             ∀ (X : C) (L : (S.obj X).Modules)
               (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
                 (S.obj X).ringCatSheaf.property L),
-              ch X (VectorBundleKZero.classOf (S.obj X) L) =
+              ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
                 expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL) :=
   let : ∀ X : C, Algebra ℚ ((chernSituationOfSource 𝔚 hpull hcompare hdivisor).A X) :=
     fun X => (inferInstance : Algebra ℚ (𝔚.A X))

@@ -18,24 +18,26 @@ of the comparisons of Stacks 021J and Stacks 0F6T, `g_!` of the trace of `(f, w_
 of `(g, w_g)`, is the trace map of `(f ≫ g, w_{f ≫ g})` with `w_{f ≫ g}(x) = w_f(x) w_g(f(x))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Germ
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Moving the germ of a section along an equality of geometric points with the same residue
 field. -/
 public theorem eqToHom_etaleGerm (k : Type u) [Field k] [IsAlgClosed k]
-    {a₁ a₂ : Spec (CommRingCat.of k) ⟶ S} (h : a₁ = a₂)
+    {a₁ a₂ : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ S} (h : a₁ = a₂)
     (P : (SmallEtale B S hS)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) (V : SmallEtale B S hS)
     (q : (geometricPointFiber B S hS ⟨k, a₁⟩).obj V)
     (q' : (geometricPointFiber B S hS ⟨k, a₂⟩).obj V)
@@ -145,7 +147,7 @@ end PullbackStalk
 section Summand
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (s : GeometricPoint Y.obj)
 
 /-- A square of abelian group homomorphisms between isomorphic objects commutes after conjugating
@@ -178,11 +180,11 @@ end Summand
 section CompSummand
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   (s : GeometricPoint Z.obj)
 
-omit [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)] in
+omit [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)] in
 /-- The regrouping of the geometric fibre on a summand. -/
 public theorem compFiberStalksMap_of
     (G : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
@@ -220,8 +222,8 @@ end CompSummand
 section Abelian
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
   {w_f : X.obj → ℤ} {w_g : Y.obj → ℤ} (hw_f : IsWeighting (B.inclusion.map f) w_f)
   (hw_g : IsWeighting (B.inclusion.map g) w_g)
   (F : Sheaf (SmallEtale.topology B Z.obj Z.property) AddCommGrpCat.{max (u + 1) v})
@@ -378,3 +380,4 @@ end Abelian
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

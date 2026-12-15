@@ -64,13 +64,15 @@ preserves both.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 private theorem smallEtaleInclusion_lan_preservesFiniteLimits
     [RepresentablyFlat (SmallEtale.inclusion B S hS)] :
@@ -86,13 +88,13 @@ private theorem smallEtaleInclusion_lan_preservesFiniteLimits
     IsFiltered.of_equivalence
       (structuredArrowOpEquivalence (SmallEtale.inclusion B S hS) Y.unop)
   exact preservesLimitsOfShape_of_natIso
-    (lanEvaluationIsoColimit (Type (u + 1)) F Y).symm
+    (CategoryTheory.lanEvaluationIsoColimit (Type (u + 1)) F Y).symm
 
 /-- The full inclusion of the small étale site defines a morphism of sites
 from the big étale slice to the small étale site. -/
 @[stacks 021G "the morphism of sites"]
 public instance smallEtaleInclusion_isMorphismOfSites :
-    _root_.IsMorphismOfSites.{u + 1} (SmallEtale.inclusion B S hS)
+    IsMorphismOfSites.{u + 1} (SmallEtale.inclusion B S hS)
       (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS) := by
   let v := smallEtaleToBigEtaleFunctor B (B.obj S hS) (B.obj S hS)
     (𝟙 (B.obj S hS))
@@ -115,7 +117,7 @@ public instance smallEtaleInclusion_isMorphismOfSites :
     hasFiniteLimits_of_hasTerminal_and_pullbacks
   have : PreservesLimitsOfShape (Discrete PEmpty.{1})
       (SmallEtale.inclusion B S hS) :=
-    Functor.preservesLimitsOfShape_pempty_of_isTerminal
+    CategoryTheory.Functor.preservesLimitsOfShape_pempty_of_isTerminal
       (SmallEtale.inclusion B S hS)
       (SmallEtale.finalIsTerminal B S hS) hterm
   have : PreservesFiniteLimits (SmallEtale.inclusion B S hS) :=
@@ -192,7 +194,7 @@ public noncomputable def projectionCompInclusionPushforwardIso :
     infer_instance
   have : IsIso (v.sheafAdjunctionCocontinuous (Type (u + 1))
       (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS)).counit :=
-    Functor.isIso_sheafAdjunctionCocontinuous_counit v (Type (u + 1))
+    CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit v (Type (u + 1))
       (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS)
   let e' := Functor.sheafPushforwardContinuousIso (eqToIso e) (Type (u + 1))
     (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS)
@@ -228,8 +230,9 @@ public noncomputable def inclusionInverseImageIsoProjectionPushforward :
     (SmallEtale.topology B S hS) (BigEtaleOver.topology B S hS)
   simpa [smallEtaleToBigEtaleMorphism,
     smallEtaleToBigEtaleFunctor, bigEtaleToSmallEtaleMorphism] using
-    ((v.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+    (((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous v
         (Type (u + 1)) (SmallEtale.topology B S hS)
-        (BigEtaleOver.topology B S hS)).trans e')
+        (BigEtaleOver.topology B S hS))).trans e')
 
 end AlgebraicGeometry
+end Stacks

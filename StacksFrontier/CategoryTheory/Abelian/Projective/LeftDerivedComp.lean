@@ -81,13 +81,15 @@ form, so that the rewrites match.
 * [Stacks Project, Tag 08PH](https://stacks.math.columbia.edu/tag/08PH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe v u v₂ u₂ vT uT
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Bridge
 
@@ -134,7 +136,7 @@ stays a quasi-isomorphism, but it has no reason to preserve projectivity. -/
 abbrev mapAugOf {X : C} (P : ProjectiveResolution X) :
     (W.mapHomologicalComplex (ComplexShape.down ℕ)).obj P.complex ⟶
       (ChainComplex.single₀ D).obj (W.obj X) :=
-  W.mapAugmentation P.π
+  (mapAugmentation W P.π)
 
 /-- The lift of the identity of `W X` from a projective resolution of `W X` into the `W`-image of
 a projective resolution of `X`. -/
@@ -273,38 +275,39 @@ lemma leftDerivedComp_app (n : ℕ) (X : C) :
     (leftDerivedComp W G n).app X = leftDerivedCompApp W G n X :=
   rfl
 
-open ShortComplex in
+open _root_.CategoryTheory.ShortComplex in
 /-- **The comparison commutes with the connecting morphisms.** The lift used to compute it is the
 one produced by `CategoryTheory.ShortComplex.SplitResolutionSes.mapSesHom` from the chosen
 horseshoe of `S.map W` into the `W`-image of the chosen horseshoe of `S`, and the statement is
 then the naturality of the connecting morphism of the long exact homology sequence for that
 morphism of short exact sequences of complexes. -/
 theorem leftDerivedCompApp_δ {S : ShortComplex C} (hS : S.ShortExact) (n : ℕ) :
-    G.leftDerivedδ (hS.map_of_exact W) n ≫ leftDerivedCompApp W G n S.X₁ =
-      leftDerivedCompApp W G (n + 1) S.X₃ ≫ (W ⋙ G).leftDerivedδ hS n := by
-  have hδ : (W ⋙ G).leftDerivedδ hS n =
-      ((horseshoe hS).PC.isoLeftDerivedObj (W ⋙ G) (n + 1)).hom ≫
-        ((horseshoe hS).mapSes_shortExact (W ⋙ G)).δ (n + 1) n (down_rel_succ n) ≫
-          ((horseshoe hS).PA.isoLeftDerivedObj (W ⋙ G) n).inv :=
-    Horseshoe.δ_eq (horseshoe hS) (W ⋙ G) n
-  rw [← leftDerivedCompAppOf_eq_app W G n (horseshoe hS).PA
-      (horseshoe (hS.map_of_exact W)).PA,
-    ← leftDerivedCompAppOf_eq_app W G (n + 1) (horseshoe hS).PC
-      (horseshoe (hS.map_of_exact W)).PC,
-    leftDerivedCompAppOf_eq W G n (horseshoe hS).PA (horseshoe (hS.map_of_exact W)).PA
-      (SplitResolutionSes.mapτ₁ (horseshoe (hS.map_of_exact W))
-        ((horseshoe hS).toSplitResolutionSes.mapExact W) (𝟙 (S.map W)))
-      (SplitResolutionSes.mapτ₁_comm _ _ _),
-    leftDerivedCompAppOf_eq W G (n + 1) (horseshoe hS).PC (horseshoe (hS.map_of_exact W)).PC
-      (SplitResolutionSes.mapτ₃ (horseshoe (hS.map_of_exact W))
-        ((horseshoe hS).toSplitResolutionSes.mapExact W) (𝟙 (S.map W)))
-      (SplitResolutionSes.mapτ₃_comm _ _ _), hδ]
+    (leftDerivedδ G (hS.map_of_exact W) n) ≫ leftDerivedCompApp W G n S.X₁ =
+      leftDerivedCompApp W G (n + 1) S.X₃ ≫ (leftDerivedδ (W ⋙ G) hS n) := by
+  have hδ : (leftDerivedδ (W ⋙ G) hS n) =
+      ((CategoryTheory.ShortComplex.horseshoe hS).PC.isoLeftDerivedObj (W ⋙ G) (n + 1)).hom ≫
+        ((CategoryTheory.ShortComplex.horseshoe hS).mapSes_shortExact (W ⋙ G)).δ (n + 1) n (CategoryTheory.ShortComplex.down_rel_succ n) ≫
+          ((CategoryTheory.ShortComplex.horseshoe hS).PA.isoLeftDerivedObj (W ⋙ G) n).inv :=
+    CategoryTheory.ShortComplex.Horseshoe.δ_eq (CategoryTheory.ShortComplex.horseshoe hS) (W ⋙ G) n
+  rw [← leftDerivedCompAppOf_eq_app W G n (CategoryTheory.ShortComplex.horseshoe hS).PA
+      (CategoryTheory.ShortComplex.horseshoe (hS.map_of_exact W)).PA,
+    ← leftDerivedCompAppOf_eq_app W G (n + 1) (CategoryTheory.ShortComplex.horseshoe hS).PC
+      (CategoryTheory.ShortComplex.horseshoe (hS.map_of_exact W)).PC,
+    leftDerivedCompAppOf_eq W G n (CategoryTheory.ShortComplex.horseshoe hS).PA (CategoryTheory.ShortComplex.horseshoe (hS.map_of_exact W)).PA
+      (CategoryTheory.ShortComplex.SplitResolutionSes.mapτ₁ (CategoryTheory.ShortComplex.horseshoe (hS.map_of_exact W))
+        ((CategoryTheory.ShortComplex.horseshoe hS).toSplitResolutionSes.mapExact W) (𝟙 (S.map W)))
+      (CategoryTheory.ShortComplex.SplitResolutionSes.mapτ₁_comm _ _ _),
+    leftDerivedCompAppOf_eq W G (n + 1) (CategoryTheory.ShortComplex.horseshoe hS).PC (CategoryTheory.ShortComplex.horseshoe (hS.map_of_exact W)).PC
+      (CategoryTheory.ShortComplex.SplitResolutionSes.mapτ₃ (CategoryTheory.ShortComplex.horseshoe (hS.map_of_exact W))
+        ((CategoryTheory.ShortComplex.horseshoe hS).toSplitResolutionSes.mapExact W) (𝟙 (S.map W)))
+      (CategoryTheory.ShortComplex.SplitResolutionSes.mapτ₃_comm _ _ _), hδ]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
-  exact SplitResolutionSes.δ_comp_transfer (horseshoe (hS.map_of_exact W))
-    ((horseshoe hS).toSplitResolutionSes.mapExact W) G n _
+  exact CategoryTheory.ShortComplex.SplitResolutionSes.δ_comp_transfer (CategoryTheory.ShortComplex.horseshoe (hS.map_of_exact W))
+    ((CategoryTheory.ShortComplex.horseshoe hS).toSplitResolutionSes.mapExact W) G n _
 
 end Comparison
 
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -58,23 +58,23 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
 /-- **The unit of the adjunction of Stacks 03D3 at the unit module is the unit of `f⁻¹ ⊣ f_*`**
 on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_unit_app_unit :
-    (Sheaf.moduleSheafFunctor O).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor O).map
         ((inverseImageAdjDirectImageModules f O).unit.app (SheafOfModules.unit O)) =
-      f.adj.unit.app (Sheaf.ringSheaf O) :=
+      f.adj.unit.app (CategoryTheory.Sheaf.ringSheaf O) :=
   have h0 : (inverseImageAdjDirectImageModules f O).unit.app (SheafOfModules.unit O) =
       toposModulesHomEquiv f O (SheafOfModules.unit O)
         ((inverseImageModules f O).obj (SheafOfModules.unit O))
         (𝟙 ((inverseImageModules f O).obj (SheafOfModules.unit O))) := rfl
-  Eq.trans (congrArg (Sheaf.moduleSheafFunctor O).map h0)
+  Eq.trans (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor O).map h0)
     (Eq.trans (moduleSheafFunctor_map_toposModulesHomEquiv f O _)
       (Eq.trans
-        (congrArg (fun m ↦ f.adj.homEquiv (Sheaf.moduleSheaf O (SheafOfModules.unit O))
-            (Sheaf.moduleSheaf (inverseImageRingSheaf f O)
+        (congrArg (fun m ↦ f.adj.homEquiv (CategoryTheory.Sheaf.moduleSheaf O (SheafOfModules.unit O))
+            (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f O)
               ((inverseImageModules f O).obj (SheafOfModules.unit O))) m)
           (CategoryTheory.Functor.map_id
-            (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O))
+            (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O))
             ((inverseImageModules f O).obj (SheafOfModules.unit O))))
-        (f.adj.homEquiv_id (Sheaf.ringSheaf O))))
+        (f.adj.homEquiv_id (CategoryTheory.Sheaf.ringSheaf O))))
 
 /-! ### The module unit and the ring unit -/
 
@@ -92,7 +92,7 @@ theorem unit_app_unit_val_app_eq_commRingUnit (U : Dᵒᵖ) (b : ToType (A.obj.o
     ((inverseImageAdjDirectImageModules f (Stacks.SheafOfModules.Tensor.ringSheaf A)).unit.app
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf A))).val.app U b =
       ((commRingImageAdjunction f).unit.app A).hom.app U b :=
-  congrArg (fun m ↦ (Sheaf.sectionsFunctor K U).map m b)
+  congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor K U).map m b)
     ((moduleSheafFunctor_map_unit_app_unit f (Stacks.SheafOfModules.Tensor.ringSheaf A)).trans
       (forget_map_commRingImageAdjunction_unit_app f A).symm)
 
@@ -102,9 +102,9 @@ end CommRing
 
 section RingedSite
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]

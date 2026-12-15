@@ -55,21 +55,23 @@ Stacks 085B is used in the spelling of Stacks 03LU,
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sections of a composite -/
 
@@ -86,9 +88,9 @@ theorem range_comp_val_app {M N P : Modules.{u, u} B S hS X.obj X.property} (φ 
   ext z
   constructor
   · rintro ⟨x, rfl⟩
-    exact ⟨φ.val.app (op W) x, ⟨x, rfl⟩, (SheafOfModules.comp_val_app_apply φ ψ (op W) x).symm⟩
+    exact ⟨φ.val.app (op W) x, ⟨x, rfl⟩, (Root.SheafOfModules.comp_val_app_apply φ ψ (op W) x).symm⟩
   · rintro ⟨y, ⟨x, rfl⟩, rfl⟩
-    exact ⟨x, SheafOfModules.comp_val_app_apply φ ψ (op W) x⟩
+    exact ⟨x, Root.SheafOfModules.comp_val_app_apply φ ψ (op W) x⟩
 
 end Comp
 
@@ -149,7 +151,7 @@ variable {Y : AlgebraicSpaces B S hS}
 private theorem inv_hom_val_app_apply {M N : Modules.{u, u} B S hS Y.obj Y.property} (α : M ≅ N)
     (W : SmallEtale B S hS Y.obj) (x : M.val.obj (op W)) :
     α.inv.val.app (op W) (α.hom.val.app (op W) x) = x := by
-  rw [← SheafOfModules.comp_val_app_apply α.hom α.inv (op W) x, α.hom_inv_id]
+  rw [← Root.SheafOfModules.comp_val_app_apply α.hom α.inv (op W) x, α.hom_inv_id]
   rfl
 
 /-- **An isomorphism of `𝒪_Y`-modules preserves and reflects the support condition of
@@ -255,3 +257,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

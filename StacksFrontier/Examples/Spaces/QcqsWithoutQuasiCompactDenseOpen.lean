@@ -79,7 +79,7 @@ field of characteristic different from two would do.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.OpenInvolution
+open _root_.Stacks.AlgebraicGeometry.OpenInvolution
 
 universe u
 
@@ -114,15 +114,15 @@ noncomputable abbrev reflection : chart.{u} ⟶ chart.{u} := axesReflection grou
 /-- The relation scheme `R = U ⨿ D(x)` of the example: the diagonal summand together with the
 graph summand. -/
 noncomputable abbrev relationScheme : Scheme.{u} :=
-  OpenInvolution.relationScheme puncturedLine.{u}
+  AlgebraicGeometry.OpenInvolution.relationScheme puncturedLine.{u}
 
 /-- The target projection `R ⟶ U`. -/
 noncomputable abbrev target : relationScheme.{u} ⟶ chart.{u} :=
-  OpenInvolution.relationTarget puncturedLine.{u}
+  relationTarget puncturedLine.{u}
 
 /-- The source projection `R ⟶ U`. -/
 noncomputable abbrev source : relationScheme.{u} ⟶ chart.{u} :=
-  OpenInvolution.relationSource puncturedLine.{u} reflection.{u}
+  relationSource puncturedLine.{u} reflection.{u}
 
 /-- **The relation of the example is an étale equivalence relation.** The reflection is an
 involution which preserves the punctured line and acts freely on it, away from characteristic
@@ -158,12 +158,12 @@ private theorem comp_apply_eq_of_comp_eq {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g :
 /-- The target projection sends `graphGenericPoint` to the generic point of the `0`-th axis. -/
 theorem target_graphGenericPoint :
     target.{u} graphGenericPoint.{u} = axisPoint groundField.{u} 0 :=
-  comp_apply_eq_of_comp_eq _ _ (OpenInvolution.inr_comp_relationTarget puncturedLine.{u}) _
+  comp_apply_eq_of_comp_eq _ _ (inr_comp_relationTarget puncturedLine.{u}) _
 
 /-- The target projection sends `diagonalOrigin` to the origin of the chart. -/
 theorem target_diagonalOrigin :
     target.{u} diagonalOrigin.{u} = axisOrigin groundField.{u} :=
-  comp_apply_eq_of_comp_eq _ _ (OpenInvolution.inl_comp_relationTarget puncturedLine.{u}) _
+  comp_apply_eq_of_comp_eq _ _ (inl_comp_relationTarget puncturedLine.{u}) _
 
 /-- Downstairs the two points specialize: the generic point of the line specializes to the
 origin. -/
@@ -192,17 +192,17 @@ theorem specializes_prod_lift :
       prod.lift source.{u} target.{u} = puncturedLine.{u}.ι ≫ rf := by
     refine prod.hom_ext ?_ ?_
     · rw [hrf]
-      simp only [Category.assoc, prod.lift_fst, OpenInvolution.inr_comp_relationSource]
+      simp only [Category.assoc, prod.lift_fst, inr_comp_relationSource]
     · rw [hrf]
-      simp only [Category.assoc, prod.lift_snd, OpenInvolution.inr_comp_relationTarget,
+      simp only [Category.assoc, prod.lift_snd, inr_comp_relationTarget,
         Category.comp_id]
   have hinl : (coprod.inl : chart.{u} ⟶ relationScheme.{u}) ≫
       prod.lift source.{u} target.{u} = dg := by
     refine prod.hom_ext ?_ ?_
     · rw [hdg]
-      simp only [Category.assoc, prod.lift_fst, OpenInvolution.inl_comp_relationSource]
+      simp only [Category.assoc, prod.lift_fst, inl_comp_relationSource]
     · rw [hdg]
-      simp only [Category.assoc, prod.lift_snd, OpenInvolution.inl_comp_relationTarget]
+      simp only [Category.assoc, prod.lift_snd, inl_comp_relationTarget]
   have hx : (prod.lift source.{u} target.{u}) graphGenericPoint.{u} =
       rf (axisPoint groundField.{u} 0) := by
     exact (comp_apply_eq_of_comp_eq _ _ hinr _)
@@ -254,7 +254,7 @@ theorem not_isImmersion_comp_prod_lift {W L : Scheme.{u}} (i : W ⟶ chart.{u})
     (horigin : axisOrigin groundField.{u} ∈ Set.range i) :
     ¬ IsImmersion (e ≫ prod.lift source.{u} target.{u}) :=
   have := hi
-  not_isImmersion_comp_of_specializes_of_not_specializes
+  AlgebraicGeometry.not_isImmersion_comp_of_specializes_of_not_specializes
     (prod.lift source.{u} target.{u}) target.{u} i e p hsq
     graphGenericPoint diagonalOrigin specializes_target specializes_prod_lift
     not_specializes_graphGenericPoint_diagonalOrigin
@@ -264,37 +264,37 @@ theorem not_isImmersion_comp_prod_lift {W L : Scheme.{u}} (i : W ⟶ chart.{u})
 coproduct of the affine chart with the quasi-compact punctured line. -/
 theorem quasiCompact_source : QuasiCompact source.{u} :=
   have := compactSpace_axisOpen groundField.{u} 0
-  OpenInvolution.quasiCompact_relationSource puncturedLine.{u} reflection.{u}
+  quasiCompact_relationSource puncturedLine.{u} reflection.{u}
 
 /-! ### The algebraic space -/
 
 section Site
 
-variable (B : BigFppfSite.{u}) (hU : B.Contains chart.{u})
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hU : B.Contains chart.{u})
   (hR : B.Contains relationScheme.{u})
 
 /-- The chart, as an object of a big fppf site over the terminal scheme. -/
-noncomputable def chartObj : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
-  BigFppfOver.mk B _ B.contains_terminal hU (terminal.from chart.{u})
+noncomputable def chartObj : AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
+  AlgebraicGeometry.BigFppfOver.mk B _ B.contains_terminal hU (terminal.from chart.{u})
 
 /-- The relation scheme, as an object of a big fppf site over the terminal scheme. -/
-noncomputable def relationObj : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
-  BigFppfOver.mk B _ B.contains_terminal hR (terminal.from relationScheme.{u})
+noncomputable def relationObj : AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
+  AlgebraicGeometry.BigFppfOver.mk B _ B.contains_terminal hR (terminal.from relationScheme.{u})
 
 /-- The target projection, as a morphism of the site. -/
 noncomputable def targetHom : relationObj B hR ⟶ chartObj B hU :=
-  BigFppfOver.homMk B _ B.contains_terminal hU (terminal.from chart.{u}) target.{u}
+  AlgebraicGeometry.BigFppfOver.homMk B _ B.contains_terminal hU (terminal.from chart.{u}) target.{u}
     (terminal.hom_ext _ _)
 
 /-- The source projection, as a morphism of the site. -/
 noncomputable def sourceHom : relationObj B hR ⟶ chartObj B hU :=
-  BigFppfOver.homMk B _ B.contains_terminal hU (terminal.from chart.{u}) source.{u}
+  AlgebraicGeometry.BigFppfOver.homMk B _ B.contains_terminal hU (terminal.from chart.{u}) source.{u}
     (terminal.hom_ext _ _)
 
 /-- The pre-relation of the site attached to the two projections is the pre-relation of the
 free involution. -/
 theorem relation_eq_preRelation :
-    Space.relation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
+    AlgebraicGeometry.Space.relation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
         (targetHom B hU hR) =
       preRelation puncturedLine.{u} reflection.{u} := rfl
 
@@ -302,45 +302,45 @@ theorem relation_eq_preRelation :
 equivalence relation. -/
 theorem isEtaleEquivalenceRelation_relation :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
-      (Space.relation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
+      (AlgebraicGeometry.Space.relation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
         (targetHom B hU hR)) := by
   rw [relation_eq_preRelation]
   exact isEtaleEquivalenceRelation
 
 /-- The algebraic space of the example: the quotient of the chart by the relation. -/
 noncomputable abbrev space :
-    (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u :=
+    (AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u :=
   (Stacks.Groupoids.quotientSheaf
-    (BigFppfOver.topology B (⊤_ Scheme.{u}) B.contains_terminal) (Over.post B.inclusion)
-    (Space.relation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
+    (AlgebraicGeometry.BigFppfOver.topology B (⊤_ Scheme.{u}) B.contains_terminal) (Over.post B.inclusion)
+    (AlgebraicGeometry.Space.relation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
       (targetHom B hU hR))).obj
 
 /-- **The quotient is an algebraic space.** This is Stacks 02WW; the effective descent along the
 covering sieves at the monomorphisms locally of finite type which Stacks 0265 consumes is
 `AlgebraicGeometry.Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft`. -/
 theorem isAlgebraicSpace_space :
-    IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal (space B hU hR) :=
+    AlgebraicGeometry.IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal (space B hU hR) :=
   have := isEtaleEquivalenceRelation_relation B hU hR
-  have : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj
       (chartObj B hU)) := inferInstanceAs (IsAffine chart.{u})
-  Space.isAlgebraicSpace_quotientSheaf_of_diagDescent B (⊤_ Scheme.{u}) B.contains_terminal
+  AlgebraicGeometry.Space.isAlgebraicSpace_quotientSheaf_of_diagDescent B (⊤_ Scheme.{u}) B.contains_terminal
     (chartObj B hU) _
-    (Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (⊤_ Scheme.{u})
+    (AlgebraicGeometry.Space.isEffectiveDescentAlongCoveringSieve_monomorphisms_inf_lft B (⊤_ Scheme.{u})
       B.contains_terminal)
 
 /-- The presentation of the quotient by the chart and the relation, which is Stacks 02WV: the
 relation is the kernel pair of the chart, and the chart is surjective and étale. -/
 noncomputable def presentation :
-    Space.Presentation B (⊤_ Scheme.{u}) B.contains_terminal (space B hU hR)
+    AlgebraicGeometry.Space.Presentation B (⊤_ Scheme.{u}) B.contains_terminal (space B hU hR)
       (isAlgebraicSpace_space B hU hR) :=
   have := isEtaleEquivalenceRelation_relation B hU hR
-  Space.quotientPresentation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
+  AlgebraicGeometry.Space.quotientPresentation B (⊤_ Scheme.{u}) B.contains_terminal (sourceHom B hU hR)
     (targetHom B hU hR) (isAlgebraicSpace_space B hU hR)
 
 /-- **The quotient is quasi-compact**: its chart is an affine scheme. -/
 theorem isQuasiCompactSpace_space :
-    Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal (space B hU hR) :=
-  Space.isQuasiCompactSpace_of_presentation B (⊤_ Scheme.{u}) B.contains_terminal
+    AlgebraicGeometry.Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal (space B hU hR) :=
+  AlgebraicGeometry.Space.isQuasiCompactSpace_of_presentation B (⊤_ Scheme.{u}) B.contains_terminal
     (isAlgebraicSpace_space B hU hR) (presentation B hU hR)
     (inferInstanceAs (CompactSpace chart.{u}))
 
@@ -348,9 +348,9 @@ theorem isQuasiCompactSpace_space :
 quasi-separated, and the source projection of the relation is quasi-compact because the
 relation scheme is the coproduct of two quasi-compact schemes. -/
 theorem isAbsolutelyQuasiSeparated_space :
-    Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal
+    AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal
       B.contains_terminal (space B hU hR) :=
-  Space.isAbsolutelyQuasiSeparated_of_presentation B (⊤_ Scheme.{u}) B.contains_terminal
+  AlgebraicGeometry.Space.isAbsolutelyQuasiSeparated_of_presentation B (⊤_ Scheme.{u}) B.contains_terminal
     (isAlgebraicSpace_space B hU hR) (presentation B hU hR) B.contains_terminal
     (inferInstanceAs (QuasiSeparatedSpace chart.{u})) quasiCompact_source
 
@@ -362,41 +362,41 @@ open (Stacks 086H). The restriction of the relation over `W` is then an immersio
 self-product of the chart, which
 `Stacks.Examples.AxesReflection.not_isImmersion_comp_prod_lift` forbids. -/
 theorem not_exists_compactSpace_isOpenImmersion_dense :
-    ¬ ∃ (V : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)
+    ¬ ∃ (V : AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)
         (f : yoneda.obj V ⟶ space B hU hR),
-      CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V) ∧
-      Space.IsOpenImmersion B (⊤_ Scheme.{u}) B.contains_terminal f ∧
-      Dense (Set.range (Space.pointsMap B (⊤_ Scheme.{u}) B.contains_terminal
+      CompactSpace ((AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V) ∧
+      AlgebraicGeometry.Space.IsOpenImmersion B (⊤_ Scheme.{u}) B.contains_terminal f ∧
+      Dense (Set.range (AlgebraicGeometry.Space.pointsMap B (⊤_ Scheme.{u}) B.contains_terminal
         (yoneda.obj V) f)) := by
   rintro ⟨V, f, hV, hf, hdense⟩
   have hF := isAlgebraicSpace_space B hU hR
-  set T := BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal with hT
+  set T := AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal with hT
   set P := presentation B hU hR with hPdef
   set i : hf.rep.pullback P.toSpace ⟶ P.U := hf.rep.snd P.toSpace with hidef
   set g : hf.rep.pullback P.toSpace ⟶ V := hf.rep.fst' P.toSpace with hgdef
   have hsq : IsPullback (yoneda.map i) (yoneda.map g) P.toSpace f :=
     (hf.rep.isPullback' P.toSpace).flip
   have hiopen : IsOpenImmersion (T.map i) := hf.property_snd P.toSpace
-  have hqc := Space.presheaf_quasiCompact_toSpace_of_presentation B (⊤_ Scheme.{u})
+  have hqc := AlgebraicGeometry.Space.presheaf_quasiCompact_toSpace_of_presentation B (⊤_ Scheme.{u})
     B.contains_terminal hF P quasiCompact_source
   have hgqc : QuasiCompact (T.map g) := hqc.property f (yoneda.map i) g hsq
   have := hV
   have := hgqc
   have hWcompact : CompactSpace (T.obj (hf.rep.pullback P.toSpace)) :=
     QuasiCompact.compactSpace_of_compactSpace (T.map g)
-  have hWdense := Space.denseRange_toScheme_map_of_isPullback B (⊤_ Scheme.{u})
+  have hWdense := AlgebraicGeometry.Space.denseRange_toScheme_map_of_isPullback B (⊤_ Scheme.{u})
     B.contains_terminal i g P.toSpace f hsq P.etale hdense
   have := hiopen
   have := hWcompact
   have horigin : axisOrigin groundField.{u} ∈ Set.range (T.map i) :=
     mem_range_of_isOpenImmersion_of_denseRange (T.map i) hiopen hWcompact hWdense
-  obtain ⟨j, hji, hjg⟩ := exists_isKernelPair_restrict_of_isKernelPair
+  obtain ⟨j, hji, hjg⟩ := CategoryTheory.Limits.exists_isKernelPair_restrict_of_isKernelPair
     P.target P.source P.toSpace P.isPullback.flip i g f hsq
   have hpres : PreservesLimitsOfShape WalkingCospan T :=
-    Space.preservesLimitsOfShape_walkingCospan_toScheme B (⊤_ Scheme.{u}) B.contains_terminal
+    AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B (⊤_ Scheme.{u}) B.contains_terminal
   have hpair : IsImmersion (T.map (pullback.fst P.target i) ≫
       prod.lift (T.map P.source) (T.map P.target)) :=
-    isImmersion_comp_prod_lift_of_isPullback (T.map P.target) (T.map P.source) hiopen
+    AlgebraicGeometry.isImmersion_comp_prod_lift_of_isPullback (T.map P.target) (T.map P.source) hiopen
       (hjg.map T) (by rw [← Functor.map_comp, ← Functor.map_comp, hji])
       (by rw [← Functor.map_comp, ← Functor.map_comp, pullback.condition])
   exact not_isImmersion_comp_prod_lift (T.map i) hiopen (T.map (pullback.fst P.target i))
@@ -419,16 +419,16 @@ fppf site carrying it is produced inside the proof, and so is existentially quan
 @[stacks 087I "a quasi-compact quasi-separated algebraic space with no quasi-compact dense open \
 subscheme: the quotient of a line glued to countably many axes by a reflection"]
 theorem exists_quasiCompact_quasiSeparated_without_quasiCompact_dense_open_subscheme :
-    ∃ (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
-      (F : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ F),
-      Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ F ∧
-      Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ F ∧
-      ¬ ∃ (V : BigFppfOver B (⊤_ Scheme.{u}) hZ) (f : yoneda.obj V ⟶ F),
-        CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) ∧
-        Space.IsOpenImmersion B (⊤_ Scheme.{u}) hZ f ∧
-        Dense (Set.range (Space.pointsMap B (⊤_ Scheme.{u}) hZ (yoneda.obj V) f)) := by
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing {chart.{u}, relationScheme.{u}}
+    ∃ (B : AlgebraicGeometry.BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+      (F : (AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+      (_ : AlgebraicGeometry.IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ F),
+      AlgebraicGeometry.Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ F ∧
+      AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ F ∧
+      ¬ ∃ (V : AlgebraicGeometry.BigFppfOver B (⊤_ Scheme.{u}) hZ) (f : yoneda.obj V ⟶ F),
+        CompactSpace ((AlgebraicGeometry.BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj V) ∧
+        AlgebraicGeometry.Space.IsOpenImmersion B (⊤_ Scheme.{u}) hZ f ∧
+        Dense (Set.range (AlgebraicGeometry.Space.pointsMap B (⊤_ Scheme.{u}) hZ (yoneda.obj V) f)) := by
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigFppfSite.exists_containing {chart.{u}, relationScheme.{u}}
   have hU : B.Contains chart.{u} := hB _ (by simp)
   have hR : B.Contains relationScheme.{u} := hB _ (by simp)
   exact ⟨B, B.contains_terminal, space B hU hR,

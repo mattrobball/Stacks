@@ -58,17 +58,19 @@ every slice.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite limits and hypercovers -/
 
@@ -261,12 +263,13 @@ The corresponding statement for the small Zariski site is
 @[stacks 03DV "part (2) at τ = étale"]
 public theorem isQuasicoherentOnSite_associatedModule_of_isQuasicoherent (𝓕 : S.Modules)
     (h : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) 𝓕) :
-    ((associatedModule B S hS).obj 𝓕).IsQuasicoherentOnSite :=
-  (quasicoherentDataAssociatedModule B S hS
-    h.nonempty_quasicoherentData.some).isQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B S hS).obj 𝓕)) :=
+  (SheafOfModules.QuasicoherentData.isQuasicoherentOnSite (quasicoherentDataAssociatedModule B S hS
+    h.nonempty_quasicoherentData.some))
 
 end SmallEtale
 
 end AlgebraicGeometry
 
 end
+end Stacks

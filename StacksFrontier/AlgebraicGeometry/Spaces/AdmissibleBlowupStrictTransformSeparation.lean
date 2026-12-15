@@ -71,15 +71,17 @@ than on `U` followed by an extension by Stacks 0853.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 /-! ### The local algebra -/
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {W : Scheme.{u}}
+variable {W : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Two closed subschemes meeting in an effective Cartier divisor are locally contained in
 it, one at a time.**  Let `K₁, K₂` be sheaves of ideals on a scheme `W` whose sum is an effective
@@ -115,36 +117,37 @@ theorem exists_isOpen_inter_support_subset_of_isEffectiveCartierDivisor_sup
         (W.basicOpen a : Set W) ∩ K.support ⊆ (K₁ ⊔ K₂).support := by
     rintro a g K - hg hag q ⟨hqa, hqK⟩
     have hqA : q ∈ A := W.basicOpen_le a hqa
-    rw [SetLike.mem_coe, mem_support_iff_of_mem (U := ⟨A, hA⟩) hqA, Scheme.mem_zeroLocus_iff]
+    rw [SetLike.mem_coe, AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨A, hA⟩) hqA, AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
       at hqK ⊢
     intro c hc
     rw [hgen] at hc
     obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton'.1 hc
     intro hqdf
-    rw [Scheme.basicOpen_mul] at hqdf
+    rw [AlgebraicGeometry.Scheme.basicOpen_mul] at hqdf
     refine hqK g hg ?_
-    rw [← hag, Scheme.basicOpen_mul]
+    rw [← hag, AlgebraicGeometry.Scheme.basicOpen_mul]
     exact ⟨hqa, hqdf.2⟩
   have hwone : w ∈ W.basicOpen (a₁ + a₂) := by
-    rw [hone, Scheme.basicOpen_one]
+    rw [hone, AlgebraicGeometry.Scheme.basicOpen_one]
     exact hwA
   rcases (TopologicalSpace.Opens.mem_sup.1 (W.basicOpen_add_le a₁ a₂ hwone)) with hw | hw
   · refine ⟨W.basicOpen a₁, hw, Or.inl fun q hq => ?_⟩
     have := key a₁ g₁ K₁ le_sup_left hg₁ ha₁ hq
-    rw [support_sup] at this
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_sup] at this
     exact this.2
   · refine ⟨W.basicOpen a₂, hw, Or.inr fun q hq => ?_⟩
     have := key a₂ g₂ K₂ le_sup_right hg₂ ha₂ hq
-    rw [support_sup] at this
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_sup] at this
     exact this.1
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Two closed subspaces meeting in an effective Cartier divisor -/
 
@@ -241,7 +244,7 @@ theorem disjoint_subspacePointSet_of_definingIdealSheaf_eq_supportedSections
     have hwO : pointsToScheme B S hS W w ∈ O :=
       ⟨w, show pointsMap B S hS _ c w ∈ N from hw ▸ hxN, rfl⟩
     obtain ⟨z, hz⟩ := surjective_pointsToScheme B S hS (openSub W O)
-      (⟨pointsToScheme B S hS W w, hwO⟩ : (O : Scheme))
+      (⟨pointsToScheme B S hS W w, hwO⟩ : (O : AlgebraicGeometry.Scheme))
     refine ⟨z, injective_pointsToScheme B S hS W ?_⟩
     rw [pointsToScheme_pointsMap_yoneda, toScheme_map_openSubHom, hz]
     rfl
@@ -254,7 +257,7 @@ theorem disjoint_subspacePointSet_of_definingIdealSheaf_eq_supportedSections
   rw [definingIdealAt_eq_ker] at h1
   have h0 : (1 : Γ((BigFppfOver.toScheme B S hS).obj (H.property.2.rep.pullback A'.obj.hom), ⊤)) =
       0 := by
-    have h2 : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have h2 : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (H.property.2.rep.snd A'.obj.hom)).op).hom 1 = 0 := h1
     rwa [map_one] at h2
   have := Scheme.isEmpty_of_one_eq_zero h0
@@ -472,7 +475,7 @@ with `|Zᵢ| ∩ |U| = Tᵢ`.  Part (1) gives a `U`-admissible blowup in which t
 
 This is [Stacks, Tag 0F46], part (2). -/
 theorem exists_isAdmissibleBlowup_disjoint_closure
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U : OpenSubspaces B S hS X.obj) (hUqc : IsQuasiCompactSpace B S hS U.val.toFunctor)
     (T₁ T₂ : Set (points B S hS U.val.toFunctor)) (hT₁ : IsClosed T₁) (hT₂ : IsClosed T₂)
@@ -493,7 +496,7 @@ theorem exists_isAdmissibleBlowup_disjoint_closure
     intro T hT hc
     set W := pointsMap B S hS _ U.val.ι '' Tᶜ with hW
     have hWopen : IsOpen W := hemb.isOpenMap _ hT.isOpen_compl
-    have hWcpt : IsCompact W := hc.compl.isCompact.image (continuous_pointsMap B S hS _)
+    have hWcpt : IsCompact W := (Topology.IsConstructible.isCompact hc.compl).image (continuous_pointsMap B S hS _)
     have hO := isOpenSubspace_openSubspaceOfPoints B S hS X.property W hWopen
     have hOpts := range_pointsMap_ι_openSubspaceOfPoints B S hS W (F := X.obj)
     have hOqc := isQuasiCompactSpace_openSubspaceOfPoints hWopen hWcpt
@@ -541,3 +544,4 @@ theorem exists_isAdmissibleBlowup_disjoint_closure
   exact ⟨X', b, hadm, hST.mono (hsub T₁ Z₁ hZ₁) (hsub T₂ Z₂ hZ₂)⟩
 
 end AlgebraicGeometry.Space
+end Stacks

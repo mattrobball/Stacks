@@ -133,13 +133,15 @@ is why no universe inequality appears in the statement.
 * [Stacks Project, Tag 0657](https://stacks.math.columbia.edu/tag/0657)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w r
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheafification equivalences of presheaves of commutative rings are exactly the locally
 bijective morphisms, in every universe of sections containing the site. The companion of
@@ -153,6 +155,7 @@ lemma wEqualsLocallyBijective_commRingCat.{z, u', v'}
 end AlgebraicGeometry.SheafOfModules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fibres of constant sheaves and of inverse images
 
@@ -175,7 +178,7 @@ private def constantSheafFiberIso (p : J.Point.{z})
     {A : Type uA} [Category.{vA} A] [HasProducts.{z} A] [HasColimitsOfSize.{z, z} A]
     [HasWeakSheafify J A] (M : A) :
     p.sheafFiber.obj ((constantSheaf J A).obj M) ≅ M := by
-  have : IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
+  have : CategoryTheory.IsConnected p.fiber.Elementsᵒᵖ := IsFiltered.isConnected _
   exact (p.presheafToSheafCompSheafFiberIso A).app ((Functor.const _).obj M) ≪≫
     ((isColimitConstCocone p.fiber.Elementsᵒᵖ M).coconePointUniqueUpToIso
       (p.isColimitPresheafFiberCocone ((Functor.const _).obj M))).symm
@@ -279,10 +282,10 @@ public lemma univLE_of_coproducts {A : Type uA} [Category.{vA} A]
     intro i j h
     by_contra hij
     let g : I → (M ⟶ M) := fun k => if k = i then 𝟙 M else 0
-    exact hM (by simpa [g, Ne.symm hij] using congrArg (· ≫ Sigma.desc g) h)
+    exact hM (by simpa [g, Ne.symm hij] using congrArg (· ≫ Limits.Sigma.desc g) h)
 
 /-- A nontrivial module category with `z`-indexed coproducts has `UnivLE.{z, w}`. -/
-private lemma _root_.ModuleCat.univLE_of_not_subsingleton {R : Type r} [Ring R]
+private lemma _root_.Stacks.ModuleCat.univLE_of_not_subsingleton {R : Type r} [Ring R]
     [HasCoproducts.{z} (ModuleCat.{w} R)] {M : ModuleCat.{w} R} (hM : ¬Subsingleton M) :
     UnivLE.{z, w} :=
   univLE_of_coproducts M fun h => hM ⟨fun x y => (congrArg (fun f : M ⟶ M => f x) h).trans
@@ -294,7 +297,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-! ### The constant coefficient ring sheaf
@@ -481,10 +484,10 @@ def geometricSitePoint (s : GeometricPoint X.obj) :
       intro V R hR
       obtain ⟨E, rfl, hE⟩ := hR
       intro y
-      have hcover := (Scheme.presieve₀_mem_precoverage_iff _).mp hE.1
+      have hcover := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hE.1
       obtain ⟨i, z, hz⟩ := hcover.1 (y.val default)
-      have hi : Etale ((SmallEtale.toScheme B X.obj X.property).map (E.f i)) := hcover.2 i
-      obtain ⟨l, hl, _⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+      have hi : AlgebraicGeometry.Etale ((SmallEtale.toScheme B X.obj X.property).map (E.f i)) := hcover.2 i
+      obtain ⟨l, hl, _⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
         ((SmallEtale.toScheme B X.obj X.property).map (E.f i)) y.val z hz
       have hl' : l ≫ B.inclusion.map (E.f i).hom.left = y.val := hl
       refine ⟨E.X i, E.f i, Sieve.ofArrows_mk _ _ i, ⟨l, ?_⟩, ?_⟩
@@ -519,7 +522,7 @@ private lemma exists_constructible_stratum_through
           (((smallEtaleBaseChange B (σ.inclusion i)).sheafPullback
             (ModuleCat.{w} Λ) (SmallEtale.topology B X.obj X.property)
             (SmallEtale.topology B (σ.piece i).obj (σ.piece i).property)).obj F) := by
-  obtain ⟨V, hV, hxV, _⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hxV, _⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := X.obj) (x := x) (U := ⊤) (by simp)
   let U : X.obj.affineOpens := ⟨V, hV⟩
   obtain ⟨σ, hσ⟩ := hF U
@@ -530,8 +533,8 @@ private lemma exists_constructible_stratum_through
 
 /-- A preimmersion induces an isomorphism on residue fields: the map on stalks is surjective
 and the map of residue fields is injective. -/
-private lemma preimmersion_residueFieldMap_isIso {Y Z : Scheme.{u}}
-    (f : Y ⟶ Z) [IsPreimmersion f] (y : Y) : IsIso (f.residueFieldMap y) := by
+private lemma preimmersion_residueFieldMap_isIso {Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ Z) [AlgebraicGeometry.IsPreimmersion f] (y : Y) : IsIso (f.residueFieldMap y) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   constructor
   · exact (f.residueFieldMap y).hom.injective
@@ -546,14 +549,14 @@ private lemma preimmersion_residueFieldMap_isIso {Y Z : Scheme.{u}}
 /-- The embedding of residue fields recorded by a morphism `l` from the spectrum of a field that
 corresponds to the pair `⟨y, a⟩` is `a`, up to the identification of residue fields at `y`. -/
 private lemma descResidueField_stalkClosedPointTo_of_specToEquivOfField_eq {Ω : Type u} [Field Ω]
-    {Y : Scheme.{u}} (l : Spec (.of Ω) ⟶ Y) (y : Y) (a : Y.residueField y ⟶ CommRingCat.of Ω)
-    (hl : Scheme.SpecToEquivOfField Ω Y l = ⟨y, a⟩) (h : l (IsLocalRing.closedPoint Ω) = y) :
-    Y.descResidueField (Scheme.stalkClosedPointTo l) = (Y.residueFieldCongr h).hom ≫ a := by
-  obtain ⟨hfst, hsnd⟩ := Scheme.SpecToEquivOfField_eq_iff.mp hl
+    {Y : AlgebraicGeometry.Scheme.{u}} (l : AlgebraicGeometry.Spec (.of Ω) ⟶ Y) (y : Y) (a : Y.residueField y ⟶ CommRingCat.of Ω)
+    (hl : AlgebraicGeometry.Scheme.SpecToEquivOfField Ω Y l = ⟨y, a⟩) (h : l (IsLocalRing.closedPoint Ω) = y) :
+    Y.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo l) = (Y.residueFieldCongr h).hom ≫ a := by
+  obtain ⟨hfst, hsnd⟩ := AlgebraicGeometry.Scheme.SpecToEquivOfField_eq_iff.mp hl
   change l (IsLocalRing.closedPoint Ω) = y at hfst
   rw [Subsingleton.elim hfst h] at hsnd
   have hsource := congrArg (fun z : Y => Y.residueField z ⟶ CommRingCat.of Ω)
-    (Scheme.SpecToEquivOfField_apply_fst Ω Y l)
+    (AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst Ω Y l)
   convert hsnd using 1
   · exact hsource.symm
   · rfl
@@ -562,37 +565,37 @@ private lemma descResidueField_stalkClosedPointTo_of_specToEquivOfField_eq {Ω :
 /-- A morphism from the spectrum of a separably closed field whose image lies in the range of an
 immersion factors through that immersion. The lift is the morphism to the source determined by
 the point of the source and the induced embedding of its residue field. -/
-private theorem exists_fac_of_isImmersion_of_mem_range {Y Z : Scheme.{u}}
-    (f : Y ⟶ Z) [IsImmersion f] {Ω : Type u} [Field Ω] [IsSepClosed Ω]
-    (s : Spec (.of Ω) ⟶ Z) (hs : s (default : Spec (.of Ω)) ∈ Set.range f.base) :
-    ∃ l : Spec (.of Ω) ⟶ Y, l ≫ f = s := by
+private theorem exists_fac_of_isImmersion_of_mem_range {Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ Z) [AlgebraicGeometry.IsImmersion f] {Ω : Type u} [Field Ω] [IsSepClosed Ω]
+    (s : AlgebraicGeometry.Spec (.of Ω) ⟶ Z) (hs : s (default : AlgebraicGeometry.Spec (.of Ω)) ∈ Set.range f.base) :
+    ∃ l : AlgebraicGeometry.Spec (.of Ω) ⟶ Y, l ≫ f = s := by
   obtain ⟨y, hy⟩ := hs
-  let eZ := Scheme.SpecToEquivOfField Ω Z s
+  let eZ := AlgebraicGeometry.Scheme.SpecToEquivOfField Ω Z s
   have hy' : eZ.1 = f y := by
-    dsimp [eZ, Scheme.SpecToEquivOfField]
+    dsimp [eZ, AlgebraicGeometry.Scheme.SpecToEquivOfField]
     exact (congrArg s (Subsingleton.elim _ _)).trans hy.symm
   have hres : IsIso (f.residueFieldMap y) := preimmersion_residueFieldMap_isIso f y
   let aY : CommRingCat.of (Y.residueField y) ⟶ CommRingCat.of Ω :=
     (asIso (f.residueFieldMap y)).inv ≫ (Z.residueFieldCongr hy').inv ≫ eZ.2
-  let l := (Scheme.SpecToEquivOfField Ω Y).symm ⟨y, aY⟩
+  let l := (AlgebraicGeometry.Scheme.SpecToEquivOfField Ω Y).symm ⟨y, aY⟩
   have hlpoint : l (IsLocalRing.closedPoint Ω) = y := by
-    simpa only [l, Scheme.SpecToEquivOfField_apply_fst] using
-      congrArg (fun z => z.1) ((Scheme.SpecToEquivOfField Ω Y).apply_symm_apply ⟨y, aY⟩)
+    simpa only [l, AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst] using
+      congrArg (fun z => z.1) ((AlgebraicGeometry.Scheme.SpecToEquivOfField Ω Y).apply_symm_apply ⟨y, aY⟩)
   have hclosed : f (l (IsLocalRing.closedPoint Ω)) =
       s (IsLocalRing.closedPoint Ω) := by
     rw [hlpoint]
     exact hy.trans (congrArg s (Subsingleton.elim _ _))
   refine ⟨l, ?_⟩
-  apply (Scheme.SpecToEquivOfField Ω Z).injective
-  rw [Scheme.SpecToEquivOfField_eq_iff]
+  apply (AlgebraicGeometry.Scheme.SpecToEquivOfField Ω Z).injective
+  rw [AlgebraicGeometry.Scheme.SpecToEquivOfField_eq_iff]
   refine ⟨hclosed, ?_⟩
-  rw [Scheme.SpecToEquivOfField_apply_snd, Scheme.SpecToEquivOfField_apply_snd]
-  refine (Scheme.descResidueField_stalkClosedPointTo_comp (f := f) (g := l)).trans ?_
+  rw [AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_snd, AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_snd]
+  refine (AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_comp (f := f) (g := l)).trans ?_
   rw [descResidueField_stalkClosedPointTo_of_specToEquivOfField_eq l y aY
-      ((Scheme.SpecToEquivOfField Ω Y).apply_symm_apply ⟨y, aY⟩) hlpoint,
-    ← Category.assoc, Scheme.Hom.residueFieldMap_congr' hlpoint]
+      ((AlgebraicGeometry.Scheme.SpecToEquivOfField Ω Y).apply_symm_apply ⟨y, aY⟩) hlpoint,
+    ← Category.assoc, AlgebraicGeometry.Scheme.Hom.residueFieldMap_congr' hlpoint]
   simp only [Category.assoc, aY, asIso_inv, IsIso.hom_inv_id_assoc]
-  rw [Scheme.residueFieldCongr_inv, Scheme.residueFieldCongr_trans_hom_assoc]
+  rw [AlgebraicGeometry.Scheme.residueFieldCongr_inv, AlgebraicGeometry.Scheme.residueFieldCongr_trans_hom_assoc]
   rfl
 
 /-- Base change along `f : Y ⟶ X` identifies the lifts of a geometric point `t` of `Y` to the
@@ -1022,15 +1025,16 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SheafOfModules.hasSheafify_commRingCat
   SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 /-- **The stalks of the terms of a complex of sheaves of `Λ`-modules which are termwise flat over
@@ -1050,3 +1054,4 @@ public theorem etaleModuleStalk_flat_of_isFlat_terms (B : BigEtaleSite.{u}) (X :
 end AlgebraicGeometry
 
 end
+end Stacks

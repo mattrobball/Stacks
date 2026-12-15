@@ -87,7 +87,7 @@ theorem subsingleton_etaleH_constantZMod_of_finiteDimensional {p : ℕ} (hp : 0 
     [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
     (d : ℕ) (hd : topologicalKrullDim (X : Type u) = (d : WithBot ℕ∞))
     (hfin : FiniteDimensional k
-      (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d))
+      (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) d))
     (q : ℕ) (hq : d + 1 ≤ q) :
     Subsingleton (Sheaf.H.{w, u + 1} (etaleConstantZMod X p) q) := by
   have hpp : p.Prime := CharP.char_prime_of_ne_zero k hp.ne'

@@ -30,6 +30,7 @@ other.
 * [Stacks Project, Tag 01JD](https://stacks.math.columbia.edu/tag/01JD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -37,6 +38,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Helpers
 
@@ -133,8 +135,8 @@ theorem infinite_irreducibleClosed_closures (k : Type u) [Field k] (n : ℕ) (hn
     Set.Infinite
       { T : Set (affineSpaceWithDoubledZero k n) |
         IsClosed T ∧ IsIrreducible T ∧
-          ∃ x : Spec (.of (MvPolynomial (Fin n) k)),
-            ¬ IsClosed ({x} : Set (Spec (.of (MvPolynomial (Fin n) k)))) ∧
+          ∃ x : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)),
+            ¬ IsClosed ({x} : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)))) ∧
               T = closure ({(chartInclusion k n 0).base x} :
                 Set (affineSpaceWithDoubledZero k n)) } := by
   have hinj : Function.Injective (fun m : ℕ => curveClosure k n hn (m + 1)) :=
@@ -171,13 +173,13 @@ private theorem affineOrigin_isMaximal (k : Type u) [Field k] (n : ℕ) :
   exact ⟨MvPolynomial.C a, by simp⟩
 
 private theorem affineOrigin_specializes_eq (k : Type u) [Field k] (n : ℕ)
-    {y : Spec (.of (MvPolynomial (Fin n) k))} (h : affineOrigin k n ⤳ y) :
+    {y : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k))} (h : affineOrigin k n ⤳ y) :
     y = affineOrigin k n :=
   PrimeSpectrum.ext ((affineOrigin_isMaximal k n).eq_of_le y.isPrime.ne_top
     ((PrimeSpectrum.le_iff_specializes _ _).2 h)).symm
 
 private theorem mem_punctured_of_ne_origin (k : Type u) [Field k] (n : ℕ)
-    (x : Spec (.of (MvPolynomial (Fin n) k))) (hne : x ≠ affineOrigin k n) :
+    (x : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k))) (hne : x ≠ affineOrigin k n) :
     x ∈ puncturedAffineSpace k n := by
   change x ∈ (⨆ i, PrimeSpectrum.basicOpen (MvPolynomial.X i : MvPolynomial (Fin n) k))
   by_contra hx
@@ -197,7 +199,7 @@ private theorem mem_punctured_of_ne_origin (k : Type u) [Field k] (n : ℕ)
   exact hne (PrimeSpectrum.ext heq.symm)
 
 private lemma chart_origins_agree_on_punctured (k : Type u) [Field k] (n : ℕ)
-    (x : Spec (.of (MvPolynomial (Fin n) k)))
+    (x : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)))
     (hx : x ∈ puncturedAffineSpace k n) :
     chartInclusion k n 0 x = chartInclusion k n 1 x := by
   have hij : (ULift.up (0 : Fin 2) : ULift.{u} (Fin 2)) ≠ ULift.up 1 := by decide
@@ -205,7 +207,7 @@ private lemma chart_origins_agree_on_punctured (k : Type u) [Field k] (n : ℕ)
       x ∈ ((doubledZeroGlueData k n).toGlueData.f (ULift.up 0) (ULift.up 1)).opensRange := by
     rw [opensRange_glueData_f k n hij]; exact hx
   refine ((doubledZeroGlueData k n).ι_eq_iff (ULift.up 0) (ULift.up 1) x x).2 ⟨y, hy, ?_⟩
-  rw [Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, glueData_t_comp_f k n hij]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, glueData_t_comp_f k n hij]
   exact hy
 
 private theorem chart_origin_specializes_eq (k : Type u) [Field k] (n : ℕ) (i : Fin 2)
@@ -225,7 +227,7 @@ private theorem chart_origin_specializes_eq (k : Type u) [Field k] (n : ℕ) (i 
     exact ((origin_notMem_range_other_chart k n i c hic) hxiRange).elim
 
 private theorem chartInclusions_eq_of_mem_punctured (k : Type u) [Field k] (n : ℕ) (i j : Fin 2)
-    (hij : i ≠ j) (x : Spec (.of (MvPolynomial (Fin n) k)))
+    (hij : i ≠ j) (x : AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) k)))
     (hx : x ∈ puncturedAffineSpace k n) :
     chartInclusion k n i x = chartInclusion k n j x := by
   fin_cases i <;> fin_cases j
@@ -274,3 +276,4 @@ theorem mem_origin_iff_mem_origin (k : Type u) [Field k] (n : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

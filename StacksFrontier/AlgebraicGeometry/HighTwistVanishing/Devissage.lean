@@ -90,19 +90,19 @@ The three non-geometric hypotheses of 01YM are discharged here from
 are the ones the 01YM engine
 `Stacks.AlgebraicGeometry.Tag01YMHigherRank.property_higher_rank_of_criteria` itself still
 carries; they are properties of `X` alone and have nothing to do with `L`. -/
-theorem forall_of_hgeneric (X : Scheme.{u}) [IsNoetherian X] (L : X.Modules)
+theorem forall_of_hgeneric (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L]
     (h01YE : Stacks.AlgebraicGeometry.Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X)
     (h01YL : Stacks.AlgebraicGeometry.Tag01YMHigherRank.HasIrreducibleHigherRankCriterion X)
-    (hgeneric : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
-      ∃ G : X.Modules, G.IsCoherent ∧
+    (hgeneric : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         (∀ x : X, x ∈ I.support ↔ Nontrivial (G.presheaf.stalk x)) ∧
         Stacks.AlgebraicGeometry.Tag01YEStalkBridge.IsMaximalIdealAnnihilated G
           (I.subschemeι (genericPoint I.subscheme)) ∧
         (∀ J : X.IdealSheafData,
           I.subschemeι (genericPoint I.subscheme) ∉ J.support →
           ∃ G' : G.Submodule,
-            G'.toSheafOfModules.IsCoherent ∧
+            (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
             (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
               (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
                 J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
@@ -111,7 +111,7 @@ theorem forall_of_hgeneric (X : Scheme.{u}) [IsNoetherian X] (L : X.Modules)
                 (I.subschemeι (genericPoint I.subscheme))).map
                   (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
             HasHighTwistVanishing L G'.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → HasHighTwistVanishing L F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → HasHighTwistVanishing L F :=
   Stacks.AlgebraicGeometry.Tag01YMHigherRank.property_higher_rank_of_criteria X h01YE h01YL
     (HasHighTwistVanishing L) (terminal L)
     (fun _ hS _ _ _ h₁ h₃ => of_shortExact hS h₁ h₃)

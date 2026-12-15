@@ -22,9 +22,11 @@ composition rule with `δ`.
 
 @[expose] public section
 
+namespace Stacks
 open Finset
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 lemma primeGamma_factorial_mul {A : Type*} [CommRing A] {I : Ideal A} (p : ℕ)
     (hp : p.Prime) (hA : ∀ n : ℕ, ¬p ∣ n → IsUnit (n : A)) (δ : I → I)
@@ -610,3 +612,4 @@ lemma primeGamma_delta_comp {A : Type*} [CommRing A] {I : Ideal A} (p : ℕ)
                       primeGamma p hp hA δ (p * N) x := by rw [hrec0']
 
 end DividedPowers
+end Stacks

@@ -171,32 +171,32 @@ theorem closedSubschemeClass_diagProdDiag (X Y : (SmoothProjectiveScheme k).Full
 constant dimensions `d` and `e`, `[Δ_{X × Y}] = σ^!([Δ_X] × [Δ_Y])` in `CH^{d+e}((X × Y)²)`, for
 `σ` the shuffle, `σ^!` its Gysin map (Stacks 0FF3) and `×` the exterior product (Stacks 0FBV). -/
 theorem diagonalClass_prod (X Y : (SmoothProjectiveScheme k).FullSubcategory) {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) :
     diagonalClass (prod X Y) (d + e) =
       codimensionGysin (prod (prod X Y) (prod X Y)).obj.hom (prod (prod X X) (prod Y Y)).obj.hom
         (SmoothProjectiveScheme.w (prodShuffle X Y)) ((d + e : ℕ) : ℤ)
         (codimensionExteriorProduct k (prod X X).obj.hom (prod Y Y).obj.hom d e
           (diagonalClass X d) (diagonalClass Y e)) := by
   have hsq : ∀ {Z : (SmoothProjectiveScheme k).FullSubcategory} {n : ℕ},
-      RelativeDimension Z.obj.hom n → RelativeDimension (prod Z Z).obj.hom (n + n) :=
+      AlgebraicGeometry.RelativeDimension Z.obj.hom n → AlgebraicGeometry.RelativeDimension (prod Z Z).obj.hom (n + n) :=
     fun h ↦ relativeDimension_prodBase_add k _ _ h h
   have hdiag : ∀ {Z : (SmoothProjectiveScheme k).FullSubcategory} {n : ℕ},
-      RelativeDimension Z.obj.hom n →
-        RelativeDimension ((diag Z).hom.left ≫ (prod Z Z).obj.hom) n :=
-    fun h ↦ RelativeDimension.congr (diag_left_comp_hom _).symm h
+      AlgebraicGeometry.RelativeDimension Z.obj.hom n →
+        AlgebraicGeometry.RelativeDimension ((diag Z).hom.left ≫ (prod Z Z).obj.hom) n :=
+    fun h ↦ AlgebraicGeometry.RelativeDimension.congr (diag_left_comp_hom _).symm h
   have hXX := hsq hX
   have hYY := hsq hY
   have hP := hsq (Z := prod X Y) (relativeDimension_prodBase_add k _ _ hX hY)
-  have hQ : RelativeDimension (prod (prod X X) (prod Y Y)).obj.hom ((d + d) + (e + e)) :=
+  have hQ : AlgebraicGeometry.RelativeDimension (prod (prod X X) (prod Y Y)).obj.hom ((d + d) + (e + e)) :=
     relativeDimension_prodBase_add k _ _ hXX hYY
   -- `[Δ_X] × [Δ_Y] = [Δ_X × Δ_Y]`
   have hext := codimensionExteriorProduct_closedSubschemeClass k (prod X X).obj.hom
     (prod Y Y).obj.hom (diag X).hom.left (diag Y).hom.left hXX hYY (hdiag hX) (hdiag hY) d e
     (by push_cast; ring) (by push_cast; ring)
   -- the class of `Δ_X × Δ_Y` pulls back to the class of its inverse image
-  have hZ : RelativeDimension (diagProdDiag X Y ≫ prodBase (prod X X).obj.hom (prod Y Y).obj.hom)
+  have hZ : AlgebraicGeometry.RelativeDimension (diagProdDiag X Y ≫ prodBase (prod X X).obj.hom (prod Y Y).obj.hom)
       (d + e) := by
-    refine RelativeDimension.congr ?_ (relativeDimension_prodBase_add k _ _ hX hY)
+    refine AlgebraicGeometry.RelativeDimension.congr ?_ (relativeDimension_prodBase_add k _ _ hX hY)
     simp [prodBase, -diag_left]
   have hZ' : schemeDeltaDimension (fieldChowSituation k)
       (diagProdDiag X Y ≫ prodBase (prod X X).obj.hom (prod Y Y).obj.hom) ≤

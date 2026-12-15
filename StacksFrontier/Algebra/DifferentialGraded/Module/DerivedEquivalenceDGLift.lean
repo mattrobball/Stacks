@@ -79,9 +79,10 @@ case of a differential graded lift that is proved, not assumed.
   functor induced on homotopy categories.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -98,7 +99,7 @@ variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra.{u, u} R}
 categories of the two differential graded categories, read on `K(A, d)` and `K(B, d)` through the
 identifications `DifferentialGradedModule.homotopyCategoryEquivalence` of Tag 09LC. -/
 def homotopyFunctor (G : DGFunctor (dgCategory.{u, u, u} A) (dgCategory.{u, u, u} B)) :
-    HomotopyCategory A ⥤ HomotopyCategory B :=
+    Stacks.DifferentialGradedModule.HomotopyCategory A ⥤ Stacks.DifferentialGradedModule.HomotopyCategory B :=
   (homotopyCategoryEquivalence A).functor ⋙ G.onK ⋙ (homotopyCategoryEquivalence B).inverse
 
 end DGCategory.DGFunctor
@@ -253,7 +254,7 @@ end DifferentialGradedModule
 
 namespace DifferentialGraded.Bimodule
 
-open DifferentialGradedModule CategoryTheory.ObjectProperty
+open DifferentialGradedModule _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra.{u, u} R}
   (G : DGCategory.DGFunctor (dgCategory.{u, u, u} A) (dgCategory.{u, u, u} B))
@@ -400,17 +401,17 @@ regular module (`DifferentialGraded.Bimodule.ofDGLift`) makes `N` a differential
 Tag 09S7, giving the equivalence - ⊗_A^L N"]
 theorem isEquivalence_derivedTensorFunctor_ofDGLift [F.IsEquivalence] [F.Additive]
     [F.CommShift ℤ] :
-    IsCompactObject.{u}
+    CategoryTheory.IsCompactObject.{u}
         ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (ofDGLift G).rightModule) ∧
-      (ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
-        (ofDGLift G).rightModule)).IsWeakTriangulatedGenerator ∧
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
+        (ofDGLift G).rightModule))) ∧
       (∀ k : ℤ, Function.Bijective ((ofDGLift G).cohomologyEndomorphismComparison k)) ∧
       (derivedTensorFunctor (ofDGLift G)).IsEquivalence := by
   have hiso := objQRegularModuleIsoOfDGLift F e
-  have hc : IsCompactObject.{u}
+  have hc : CategoryTheory.IsCompactObject.{u}
       ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj (ofDGLift G).rightModule) :=
-    isCompactObject_of_iso hiso (isCompactObject_obj_q_regularModule A B F)
-  have hg := isWeakTriangulatedGenerator_singleton_of_iso hiso.symm
+    CategoryTheory.isCompactObject_of_iso hiso (isCompactObject_obj_q_regularModule A B F)
+  have hg := CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_of_iso hiso.symm
     (isWeakTriangulatedGenerator_singleton_obj_q_regularModule A B F)
   have h3 := bijective_cohomologyEndomorphismComparison_ofDGLift F e
   exact ⟨hc, hg, h3, isEquivalence_derivedTensorFunctor_of_isWeakTriangulatedGenerator _ hg h3⟩
@@ -433,18 +434,19 @@ theorem isEquivalence_derivedTensorFunctor_of_iso_obj_q_regularModule [F.IsEquiv
     (hN : ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule) ≅
       F.obj ((toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (regularModule A)))
     (h3 : ∀ k : ℤ, Function.Bijective (N.cohomologyEndomorphismComparison k)) :
-    IsCompactObject.{u}
+    CategoryTheory.IsCompactObject.{u}
         ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule) ∧
-      (ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
-        N.rightModule)).IsWeakTriangulatedGenerator ∧
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj
+        N.rightModule))) ∧
       (derivedTensorFunctor N).IsEquivalence := by
-  have hc : IsCompactObject.{u}
+  have hc : CategoryTheory.IsCompactObject.{u}
       ((toHomotopyCategory B ⋙ (quasiIsomorphisms' B).Q).obj N.rightModule) :=
-    isCompactObject_of_iso hN (isCompactObject_obj_q_regularModule A B F)
-  have hg := isWeakTriangulatedGenerator_singleton_of_iso hN.symm
+    CategoryTheory.isCompactObject_of_iso hN (isCompactObject_obj_q_regularModule A B F)
+  have hg := CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_of_iso hN.symm
     (isWeakTriangulatedGenerator_singleton_obj_q_regularModule A B F)
   exact ⟨hc, hg, isEquivalence_derivedTensorFunctor_of_isWeakTriangulatedGenerator _ hg h3⟩
 
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

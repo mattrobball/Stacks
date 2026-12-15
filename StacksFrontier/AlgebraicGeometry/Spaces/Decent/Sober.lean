@@ -60,9 +60,10 @@ point, and the closure in `|X|` of that point is the closure of `R`, namely `T`.
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -91,10 +92,11 @@ private theorem exists_isGenericPoint_of_quasiSober_of_closure_eq {α : Type*}
     exact closure_minimal hsub isClosed_closure
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 03K3.** The point space of a decent algebraic space over `S` is Kolmogorov: decency
@@ -160,3 +162,4 @@ theorem t0Space_and_quasiSober_points_of_isDecentSpace (hX : IsAlgebraicSpace B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

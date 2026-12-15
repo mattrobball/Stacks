@@ -32,9 +32,9 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **Stacks 0GL0.** Let `f : X ⟶ Y` be a separated morphism of finite presentation of schemes of
 `B`, with `Y` quasi-compact and quasi-separated (hence so is `X`), `j` a compactification of `f`
@@ -49,7 +49,7 @@ compactification j of f"]
 theorem isConstructibleTorsion_homology_derivedLowerShriek_of_isConstructible
     {X Y : B.Scheme} [CompactSpace Y.obj] [QuasiSeparatedSpace Y.obj] (f : X.obj ⟶ Y.obj)
     [IsSeparated f] [LocallyOfFinitePresentation f] [QuasiCompact f]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] :
     (∀ K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj),
       (∀ q : ℤ, IsBigSiteConstructibleEtaleModule B X Λ
           ((DerivedCategory.Plus.homologyFunctor _ q).obj K) ∧

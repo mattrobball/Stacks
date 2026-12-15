@@ -126,7 +126,7 @@ theorem homComponent_totalChern_pullbackModule :
   set S := (ShortComplex.mk (C := X.Modules) (inl 𝒞) (snd 𝒞) (inl_snd 𝒞)).map
     (Scheme.Modules.pullback (proj 𝒞)) with hS
   have := isFiniteLocallyFreeOfRank_unit (X := X)
-  have hSE : S.ShortExact := Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree (proj 𝒞)
+  have hSE : S.ShortExact := AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree (proj 𝒞)
     _ (shortExact_inl_snd 𝒞)
     (GenuineChern.isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank
       (SheafOfModules.unit X.ringCatSheaf) 1)
@@ -139,7 +139,7 @@ theorem homComponent_totalChern_pullbackModule :
   have hW := @totalChern_eq_mul_of_shortExact C _ sE _ S hSE r 1 h₁ h₃
   have h1 : totalChern C sE ((Scheme.Modules.pullback (proj 𝒞)).obj
       (SheafOfModules.unit X.ringCatSheaf)) 1 = 1 :=
-    totalChern_eq_one_of_iso_unit C sE _ (Scheme.Modules.pullbackUnitIso (proj 𝒞))
+    totalChern_eq_one_of_iso_unit C sE _ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (proj 𝒞))
   have key : totalChern C sE ((Scheme.Modules.pullback (proj 𝒞)).obj (module 𝒞)) (r + 1) =
       totalChern C sE ((Scheme.Modules.pullback (proj 𝒞)).obj 𝒞) r := by
     refine hW.trans ?_

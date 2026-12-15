@@ -28,18 +28,20 @@ it, with the same fraction field: `x = x³ / x²`. The map `𝔸² ⟶ Spec R` i
 * [Stacks Project, Tag 0BHL](https://stacks.math.columbia.edu/tag/0BHL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (k : Type*) [Field k]
 
 /-- **The subalgebra `k + (x, y)²` of `k[x, y]`**: the polynomials with no linear terms, that is,
 whose first partial derivatives all vanish at the origin. -/
 def noLinearTerms : Subalgebra k (MvPolynomial (Fin 2) k) where
-  carrier := {p | ∀ i, eval 0 (pderiv i p) = 0}
+  carrier := {p | ∀ i, _root_.MvPolynomial.eval 0 (_root_.MvPolynomial.pderiv i p) = 0}
   mul_mem' {p q} hp hq i := by
     simp only [Set.mem_ofPred_eq] at hp hq ⊢
     rw [Derivation.leibniz, map_add, smul_eq_mul, smul_eq_mul, map_mul, map_mul, hp i, hq i]
@@ -55,21 +57,21 @@ variable {k}
 /-- A polynomial lies in `k + (x, y)²` if and only if its first partial derivatives all vanish at
 the origin. -/
 theorem mem_noLinearTerms_iff (p : MvPolynomial (Fin 2) k) :
-    p ∈ noLinearTerms k ↔ ∀ i, eval 0 (pderiv i p) = 0 := Iff.rfl
+    p ∈ noLinearTerms k ↔ ∀ i, _root_.MvPolynomial.eval 0 (_root_.MvPolynomial.pderiv i p) = 0 := Iff.rfl
 
 /-- The coordinate functions `x` and `y` are not in `k + (x, y)²`. -/
-theorem X_notMem_noLinearTerms (i : Fin 2) : (X i : MvPolynomial (Fin 2) k) ∉ noLinearTerms k := by
+theorem X_notMem_noLinearTerms (i : Fin 2) : (_root_.MvPolynomial.X i : MvPolynomial (Fin 2) k) ∉ noLinearTerms k := by
   intro h
   have := h i
   simp at this
 
 /-- The powers `X i ^ m` with `m ≥ 2` of the coordinate functions lie in `k + (x, y)²`. -/
 theorem X_pow_mem_noLinearTerms (i : Fin 2) {m : ℕ} (hm : 2 ≤ m) :
-    (X i : MvPolynomial (Fin 2) k) ^ m ∈ noLinearTerms k := by
+    (_root_.MvPolynomial.X i : MvPolynomial (Fin 2) k) ^ m ∈ noLinearTerms k := by
   intro j
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hm
   rw [Derivation.leibniz_pow]
-  simp only [smul_eq_mul, nsmul_eq_mul, map_mul, map_natCast, map_pow, eval_X]
+  simp only [smul_eq_mul, nsmul_eq_mul, map_mul, map_natCast, map_pow, _root_.MvPolynomial.eval_X]
   simp
 
 /-- **`k[x, y]` is integral over `k + (x, y)²`.** -/
@@ -78,10 +80,10 @@ theorem isIntegral_noLinearTerms (p : MvPolynomial (Fin 2) k) :
   induction p using MvPolynomial.induction_on with
   | C a =>
     exact isIntegral_algebraMap (R := noLinearTerms k)
-      (x := ⟨C a, (noLinearTerms k).algebraMap_mem a⟩)
+      (x := ⟨_root_.MvPolynomial.C a, (noLinearTerms k).algebraMap_mem a⟩)
   | add p q hp hq => exact hp.add hq
   | mul_X p i hp =>
-    refine hp.mul ⟨Polynomial.X ^ 2 - Polynomial.C ⟨X i ^ 2, X_pow_mem_noLinearTerms i le_rfl⟩,
+    refine hp.mul ⟨Polynomial.X ^ 2 - Polynomial.C ⟨_root_.MvPolynomial.X i ^ 2, X_pow_mem_noLinearTerms i le_rfl⟩,
       monic_X_pow_sub_C _ two_ne_zero, ?_⟩
     simp [Polynomial.eval₂_sub]
 
@@ -90,8 +92,8 @@ theorem not_isIntegrallyClosed_noLinearTerms : ¬ IsIntegrallyClosed (noLinearTe
   intro hR
   set R := noLinearTerms k
   set K := FractionRing R
-  let a : R := ⟨X 0 ^ 3, X_pow_mem_noLinearTerms 0 (by norm_num)⟩
-  let b : R := ⟨X 0 ^ 2, X_pow_mem_noLinearTerms 0 le_rfl⟩
+  let a : R := ⟨_root_.MvPolynomial.X 0 ^ 3, X_pow_mem_noLinearTerms 0 (by norm_num)⟩
+  let b : R := ⟨_root_.MvPolynomial.X 0 ^ 2, X_pow_mem_noLinearTerms 0 le_rfl⟩
   have hb0 : b ≠ 0 := fun h => by
     have := congrArg Subtype.val h
     simp [b] at this
@@ -108,10 +110,10 @@ theorem not_isIntegrallyClosed_noLinearTerms : ¬ IsIntegrallyClosed (noLinearTe
   have hyb : y * b = a := by
     apply IsFractionRing.injective R K
     rw [map_mul, hy, IsLocalization.mk'_spec]
-  have hyX : (y : MvPolynomial (Fin 2) k) = X 0 := by
+  have hyX : (y : MvPolynomial (Fin 2) k) = _root_.MvPolynomial.X 0 := by
     have h := congrArg Subtype.val hyb
     simp only [MulMemClass.coe_mul, a, b] at h
-    have hX : (X 0 : MvPolynomial (Fin 2) k) ^ 2 ≠ 0 := pow_ne_zero _ (X_ne_zero 0)
+    have hX : (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 2) k) ^ 2 ≠ 0 := pow_ne_zero _ (_root_.MvPolynomial.X_ne_zero 0)
     refine mul_right_cancel₀ hX ?_
     rw [h]
     ring
@@ -120,3 +122,4 @@ theorem not_isIntegrallyClosed_noLinearTerms : ¬ IsIntegrallyClosed (noLinearTe
 end MvPolynomial
 
 end
+end Stacks

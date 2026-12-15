@@ -20,7 +20,8 @@ Tags covered: 08LZ.
 
 @[expose] public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe w v u
 
@@ -46,3 +47,4 @@ sheaf `F` whose map to the terminal object is a monomorphism — such that `E` i
 def IsClosedSubtopos (J : GrothendieckTopology C) (P : ObjectProperty (Sheaf J (Type w))) :
     Prop :=
   ∃ F : Sheaf J (Type w), Mono (terminal.from F) ∧ closedComplement F = P
+end Stacks

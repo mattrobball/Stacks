@@ -44,13 +44,15 @@ canonical homomorphism of étale local rings of Stacks 04NG.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type*} {D : Type*} [Category C] [Category D]
 
@@ -86,6 +88,7 @@ theorem conjugate_comp {E : Type*} [Category E] {F : C ⥤ D} {G : D ⥤ C} {P :
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} (Φ : Point.{u} J)
   {A : Type*} [Category A] [Limits.HasProducts.{u} A] [Limits.HasColimitsOfSize.{u, u} A]
@@ -107,9 +110,9 @@ theorem skyscraperSheafAdjunction_unit_π (F : Sheaf J A) (U : C) (w : Φ.fiber.
       Φ.toPresheafFiber U w F.obj := by
   have h1 : (Φ.skyscraperSheafAdjunction.homEquiv F (Φ.sheafFiber.obj F) (𝟙 _)).hom =
       Φ.skyscraperPresheafHomEquiv (𝟙 (Φ.sheafFiber.obj F)) :=
-    skyscraperSheafAdjunction_homEquiv_apply_hom Φ (𝟙 _)
+    Point.skyscraperSheafAdjunction_homEquiv_apply_hom Φ (𝟙 _)
   rw [h1]
-  exact (skyscraperPresheafHomEquiv_app_π Φ (𝟙 _) U w).trans (Category.comp_id _)
+  exact (Point.skyscraperPresheafHomEquiv_app_π Φ (𝟙 _) U w).trans (Category.comp_id _)
 
 /-- Transposing a homomorphism into a skyscraper sheaf across the skyscraper adjunction reads
 germs off its components: the germ map at a lift of the point, followed by the transpose, is
@@ -120,15 +123,16 @@ theorem toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm (F : Sheaf 
       c.hom.app (op U) ≫ Limits.Pi.π (fun _ : Φ.fiber.obj U => M) w := by
   have h1 : (Φ.skyscraperSheafAdjunction.homEquiv F M).symm c =
       Φ.skyscraperPresheafHomEquiv.symm c.hom :=
-    skyscraperSheafAdjunction_homEquiv_symm_apply Φ c
+    Point.skyscraperSheafAdjunction_homEquiv_symm_apply Φ c
   rw [h1]
-  exact toPresheafFiber_skyscraperPresheafHomEquiv_symm Φ c.hom U w
+  exact Point.toPresheafFiber_skyscraperPresheafHomEquiv_symm Φ c.hom U w
 
 end CategoryTheory.GrothendieckTopology.Point
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-! ### The chart correspondence against an arbitrary presentation of the source -/
@@ -148,7 +152,7 @@ theorem chartCorrespondence_postcomp
     (hh : HEq (((SpacesEtale.toSpaces B S hS X).map h) ≫
         (spacesBaseChange B S hS f).projection.app
           ((comparisonFunctor B S hS Y).obj d.V)).hom
-      (yoneda.map d.g))
+      (CategoryTheory.yoneda.map d.g))
     (s : G.obj.obj (op d.V)) :
     a.hom.app (op d.U) (ξ.app d s) =
       H.obj.map h.op
@@ -206,7 +210,7 @@ theorem structureSheafHom_postcomp_chart
     (hh : HEq (((SpacesEtale.toSpaces B S hS X).map h) ≫
         (spacesBaseChange B S hS f).projection.app
           ((comparisonFunctor B S hS Y).obj d.V)).hom
-      (yoneda.map d.g))
+      (CategoryTheory.yoneda.map d.g))
     (s : ((smallEtaleRingedTopos B S hS Y).forgetRing.obj
       (smallEtaleRingedTopos B S hS Y).O).obj.obj (op d.V)) :
     letI := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
@@ -214,7 +218,7 @@ theorem structureSheafHom_postcomp_chart
         (((smallEtaleRingedToposHom B S hS f).fSharp ≫
           (smallEtaleRingedToposHom B S hS f).toToposHom.pushforwardRing.map α ≫
           (smallEtaleRingedToposHom_pushforwardRing B S hS f).hom.app H).hom.app (op d.V) s) =
-      α.hom.app (op d.U) (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
+      α.hom.app (op d.U) (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
   have := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
   have hc := chartCorrespondence_postcomp B S hS f
     ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O)
@@ -234,7 +238,7 @@ theorem structureSheafHom_postcomp_chart
           (smallEtaleRingedTopos B S hS Y).O)).symm
       ((smallEtaleRingedTopos B S hS Y).forgetRing.map
         (smallEtaleRingedToposHom B S hS f).fSharp)).app d s =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s :=
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s :=
     smallEtaleRingedToposHom_chart B S hS f d s
   have he : fMapEquivPushforwardHom_ringUniverse B S hS f
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O)
@@ -372,7 +376,7 @@ theorem stalkStructureMap_eq :
   refine Eq.trans (congrArg
     (fun m => (smallEtaleInverseImageFiberRingIso B S hS f x).hom.app
       (smallEtaleRingedTopos B S hS Y).O ≫ m) (Category.comp_id _).symm) ?_
-  exact Adjunction.conjugate_comp (smallEtaleRingedToposHom B S hS f).toToposHom.ringAdjunction
+  exact CategoryTheory.Adjunction.conjugate_comp (smallEtaleRingedToposHom B S hS f).toToposHom.ringAdjunction
     ((etaleSitePoint B S hS X.obj x X.property).skyscraperSheafAdjunction (A := CommRingCat.{u}))
     ((etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property).skyscraperSheafAdjunction
       (A := CommRingCat.{u}))
@@ -413,7 +417,7 @@ theorem stalkStructureMap_toPresheafFiber (d : ChartDiagram B S hS X.obj Y.obj f
           (smallEtaleRingedTopos B S hS Y).O.obj s) =
       (etaleSitePoint B S hS X.obj x X.property).toPresheafFiber d.U p
         (smallEtaleRingedTopos B S hS X).O.obj
-        (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
+        (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s) := by
   have := (spacesBaseChange_isMorphismOfSites B S hS f).isContinuous
   have hgerm : (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x)
       Y.property).toPresheafFiber d.V q
@@ -422,7 +426,7 @@ theorem stalkStructureMap_toPresheafFiber (d : ChartDiagram B S hS X.obj Y.obj f
         Pi.π (fun _ : GeometricFiber B S hS Y.obj (geometricPointMap f.hom x) d.V =>
           geometricStalkRing B S hS x) q := by
     rw [stalkStructureMap_eq]
-    exact Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm
+    exact CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_comp_skyscraperSheafAdjunction_homEquiv_symm
       (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property)
       (smallEtaleRingedTopos B S hS Y).O (geometricStalkRing B S hS x)
       (stalkStructureSkyscraperHom B S hS f x) d.V q
@@ -433,7 +437,7 @@ theorem stalkStructureMap_toPresheafFiber (d : ChartDiagram B S hS X.obj Y.obj f
         (stalkSkyscraperUnit B S hS x)).hom.app (op d.V)
       ((smallEtaleRingedToposHom B S hS f).fSharp.hom.app (op d.V) s))) ?_
   rw [spacesBaseChangeFiberIso_inv_app B S hS f x d p q hpq]
-  refine Eq.trans (ConcreteCategory.congr_hom (Point.skyscraperPresheaf_map_π
+  refine Eq.trans (ConcreteCategory.congr_hom (CategoryTheory.GrothendieckTopology.Point.skyscraperPresheaf_map_π
     (spacesEtaleSitePoint x) (baseChangeArrowOfChartDiagram B S hS f d)
     (geometricStalkRing B S hS x) p) _).symm ?_
   refine Eq.trans (congrArg (fun z =>
@@ -441,9 +445,9 @@ theorem stalkStructureMap_toPresheafFiber (d : ChartDiagram B S hS X.obj Y.obj f
     (structureSheafHom_postcomp_chart B S hS f (stalkSkyscraperSheaf B S hS x)
       (stalkSkyscraperUnit B S hS x) d (baseChangeArrowOfChartDiagram B S hS f d)
       (heq_of_eq (yoneda_map_baseChangeArrowOfChartDiagram B S hS f d)) s)) ?_
-  exact ConcreteCategory.congr_hom (Point.skyscraperSheafAdjunction_unit_π
+  exact ConcreteCategory.congr_hom (CategoryTheory.GrothendieckTopology.Point.skyscraperSheafAdjunction_unit_π
     (etaleSitePoint B S hS X.obj x X.property) (smallEtaleRingedTopos B S hS X).O d.U p)
-    (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s)
+    (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s)
 
 /-- **The germ characterization of the fibre of the structure map.** The fibre at `x` of the
 inverse-image structure map of Stacks 03G8, transported to the étale local rings, pulls germs
@@ -457,7 +461,7 @@ theorem isEtaleLocalRingMap_stalkStructureMap :
   intro U V g hcomm hpoint
   refine RingHom.ext fun s => ?_
   have hX := pointStalkRingEquiv_germ_neighborhood B S hS X x U
-    (Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g)) s)
+    (AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g)) s)
   have hY := pointStalkRingEquiv_germ_neighborhood B S hS Y (geometricPointMap f.hom x) V s
   have hg := stalkStructureMap_toPresheafFiber B S hS f x ⟨U.chart, V.chart, g, hcomm⟩
     (⟨U.point, U.point_comp⟩ : GeometricFiber B S hS X.obj x U.chart)
@@ -488,3 +492,4 @@ theorem stalkStructureMapAsEtaleLocalRingMap_eq :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

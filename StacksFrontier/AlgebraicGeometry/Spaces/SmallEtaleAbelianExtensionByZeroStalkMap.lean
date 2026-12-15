@@ -25,13 +25,15 @@ the lifts, and it is invertible as soon as every one of those is.
 * [Stacks Project, Tag 08GU](https://stacks.math.columbia.edu/tag/08GU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace EtaleShriekStalk
 
@@ -41,7 +43,7 @@ def sigmaIso {I : Type u} (K K' : I → AddCommGrpCat.{u}) (m : (∐ K) ⟶ (∐
     (φ : ∀ i, K i ≅ K' i)
     (h : ∀ i, Sigma.ι K i ≫ m = (φ i).hom ≫ Sigma.ι K' i) : (∐ K) ≅ (∐ K') where
   hom := m
-  inv := Sigma.desc fun i => (φ i).inv ≫ Sigma.ι K i
+  inv := Limits.Sigma.desc fun i => (φ i).inv ≫ Sigma.ι K i
   hom_inv_id := by
     refine Sigma.hom_ext _ _ fun i => ?_
     rw [← Category.assoc, h i, Category.assoc, Sigma.ι_comp_desc, ← Category.assoc,
@@ -51,7 +53,7 @@ def sigmaIso {I : Type u} (K K' : I → AddCommGrpCat.{u}) (m : (∐ K) ⟶ (∐
     rw [← Category.assoc, Sigma.ι_comp_desc, Category.assoc, h i, ← Category.assoc,
       Iso.inv_hom_id, Category.id_comp, Category.comp_id]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
   (x : GeometricPoint B S hS Y.obj)
 
@@ -115,3 +117,4 @@ end EtaleShriekStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

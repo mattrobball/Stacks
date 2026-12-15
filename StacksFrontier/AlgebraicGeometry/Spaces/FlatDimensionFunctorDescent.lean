@@ -232,22 +232,24 @@ the condition the presheaf expresses.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace FlatDimensionSituation
 
 /-- The values of the scheme-level functor `F'_n` of Stacks 05MT are subsingletons: they are
 `PLift` of a proposition. -/
 private instance flatDimensionFunctor_obj_subsingleton'
-    (E : _root_.AlgebraicGeometry.FlatDimensionSituation.{u}) (T : (Over E.S)ᵒᵖ) :
+    (E : AlgebraicGeometry.FlatDimensionSituation.{u}) (T : (Over E.S)ᵒᵖ) :
     Subsingleton (E.flatDimensionFunctor.obj T) :=
   ⟨fun a b => by cases a; cases b; rfl⟩
 
@@ -266,10 +268,10 @@ theorem isSheaf_flatDimensionFunctor_iff (D : FlatDimensionSituation.{u} B S hS)
   constructor
   · intro hsh T R hR hT
     refine (D.nonempty_flatDimensionFunctor_obj_iff n T).1
-      ((Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).1 hsh T R hR fun T' g hg => ?_)
+      ((CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).1 hsh T R hR fun T' g hg => ?_)
     exact (D.nonempty_flatDimensionFunctor_obj_iff n T').2 (hT g hg)
   · intro hloc
-    refine (Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).2 fun T R hR hne => ?_
+    refine (CategoryTheory.Presheaf.isSheaf_iff_nonempty_of_subsingleton _ _).2 fun T R hR hne => ?_
     refine (D.nonempty_flatDimensionFunctor_obj_iff n T).2 (hloc T R hR fun T' g hg => ?_)
     exact (D.nonempty_flatDimensionFunctor_obj_iff n T').1 (hne g hg)
 
@@ -282,20 +284,20 @@ theorem limitPreserving_flatDimensionFunctor_iff (D : FlatDimensionSituation.{u}
     LimitPreserving.{u, u, w, w'} (testSchemeFunctor D.Y) (D.flatDimensionFunctor n) ↔
       ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] (G : I ⥤ SchemesOver D.Y)
         (c : Cone G), IsLimit ((testSchemeFunctor D.Y).mapCone c) →
-          (∀ i, IsAffine ((testSchemeFunctor D.Y).obj (G.obj i))) →
-          IsAffine ((testSchemeFunctor D.Y).obj c.pt) →
+          (∀ i, AlgebraicGeometry.IsAffine ((testSchemeFunctor D.Y).obj (G.obj i))) →
+          AlgebraicGeometry.IsAffine ((testSchemeFunctor D.Y).obj c.pt) →
           D.IsFlatInDimensionsGEAfterBaseChange c.pt n →
             ∃ i, D.IsFlatInDimensionsGEAfterBaseChange (G.obj i) n := by
   have : ∀ T : (SchemesOver D.Y)ᵒᵖ, Subsingleton ((D.flatDimensionFunctor n).obj T) :=
     fun T => D.flatDimensionFunctor_obj_subsingleton n T.unop
   constructor
   · intro hlp I _ _ G c hc haff hpt hT
-    obtain ⟨i, hi⟩ := (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+    obtain ⟨i, hi⟩ := (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
       (D.flatDimensionFunctor n) G c).1 (hlp I G c hc haff hpt)
       ((D.nonempty_flatDimensionFunctor_obj_iff n c.pt).2 hT)
     exact ⟨i, (D.nonempty_flatDimensionFunctor_obj_iff n (G.obj i)).1 hi⟩
   · intro hdes I _ _ G c hc haff hpt
-    refine (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+    refine (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
       (D.flatDimensionFunctor n) G c).2 fun hne => ?_
     obtain ⟨i, hi⟩ := hdes I G c hc haff hpt
       ((D.nonempty_flatDimensionFunctor_obj_iff n c.pt).1 hne)
@@ -305,7 +307,7 @@ theorem limitPreserving_flatDimensionFunctor_iff (D : FlatDimensionSituation.{u}
 small étale site. -/
 private theorem isFlatOverInDimensionsGEOnEveryChartDiagram_iff_hasTrdegLt_of_onSite
     {Xs Ys : AlgebraicSpaces B S hS} (f : Xs ⟶ Ys) (F : Modules.{u, u} B S hS Xs.obj Xs.property)
-    (hf : IsLocallyOfFiniteType B S hS f.hom) (hqc : F.IsQuasicoherentOnSite)
+    (hf : IsLocallyOfFiniteType B S hS f.hom) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (n : ℕ) :
     IsFlatOverInDimensionsGEOnEveryChartDiagram B S hS Xs.property f.hom F n ↔
       HasTrdegLtAtNonflatPoints B S hS Xs.property f.hom F n :=
@@ -340,7 +342,7 @@ theorem isFlatInDimensionsGEAfterBaseChange_of_mem_fpqcTopology
     (hT : ∀ ⦃T' : SchemesOver D.Y⦄ (g : T' ⟶ T), R.arrows g →
       D.IsFlatInDimensionsGEAfterBaseChange T' n) :
     D.IsFlatInDimensionsGEAfterBaseChange T n := by
-  have hqcT : (D.toFlatnessSituation.baseChangeModule T).IsQuasicoherentOnSite :=
+  have hqcT : (SheafOfModules.IsQuasicoherentOnSite (D.toFlatnessSituation.baseChangeModule T)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (baseChangeProjection D.f T) D.F D.quasicoherent
   obtain ⟨I, T', k, hk, hcov, hsurj⟩ :=
@@ -357,8 +359,8 @@ theorem isFlatInDimensionsGEAfterBaseChange_of_mem_fpqcTopology
     (fun i => AlgebraicSpaces.isPullback_hom B S hS (isPullback_baseChangeMap D.f (k i)))
     (fun i w => isFlatAt_of_isFlat B S hS _ (hcov.1 i) w)
     ((isJointlySurjective_iff B S hS _ _).1 hsurj) fun i => ?_
-  have hqcTi : ((modulePullback B S hS (baseChangeMap D.f (k i))).obj
-      (D.toFlatnessSituation.baseChangeModule T)).IsQuasicoherentOnSite :=
+  have hqcTi : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (baseChangeMap D.f (k i))).obj
+      (D.toFlatnessSituation.baseChangeModule T))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (baseChangeMap D.f (k i)) (D.toFlatnessSituation.baseChangeModule T) hqcT
   refine (isFlatOverInDimensionsGEOnEveryChartDiagram_iff_hasTrdegLt_of_onSite
@@ -389,7 +391,7 @@ theorem flatDimensionFunctor_isSheaf_fpqc (D : FlatDimensionSituation.{u} B S hS
 
 section LimitPreservation
 
-variable {B₁ : BigFppfSite.{max u w w'}} {S₁ : Scheme.{max u w w'}} {hS₁ : B₁.Contains S₁}
+variable {B₁ : BigFppfSite.{max u w w'}} {S₁ : AlgebraicGeometry.Scheme.{max u w w'}} {hS₁ : B₁.Contains S₁}
 
 /-- **Limit preservation of `F_n` from a chart presentation**, the tool out of which
 **Stacks 0CWW, clause (2)** is read off below once the presentation is constructed.
@@ -423,31 +425,31 @@ registered; this statement is only the step of the source's argument that applie
 Stacks 05MV. -/
 theorem flatDimensionFunctor_limitPreserving_of_presentation
     (D : FlatDimensionSituation.{max u w w'} B₁ S₁ hS₁) (n : ℕ)
-    (E : _root_.AlgebraicGeometry.FlatDimensionSituation.{max u w w'})
-    [QuasiCompact E.f] [LocallyOfFinitePresentation E.f] [E.F.IsFinitePresentation]
+    (E : AlgebraicGeometry.FlatDimensionSituation.{max u w w'})
+    [AlgebraicGeometry.QuasiCompact E.f] [AlgebraicGeometry.LocallyOfFinitePresentation E.f] [E.F.IsFinitePresentation]
     (Φ : SchemesOver D.Y ⥤ Over E.S)
     (hcond : ∀ T : SchemesOver D.Y, D.IsFlatInDimensionsGEAfterBaseChange T n ↔
       E.IsFlatInDimensionsGEAfterBaseChange (Φ.obj T))
     (hsys : ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I]
       (G : I ⥤ SchemesOver D.Y) (c : Cone G), IsLimit ((testSchemeFunctor D.Y).mapCone c) →
-        (∀ i, IsAffine ((testSchemeFunctor D.Y).obj (G.obj i))) →
-        IsAffine ((testSchemeFunctor D.Y).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((testSchemeFunctor D.Y).obj (G.obj i))) →
+        AlgebraicGeometry.IsAffine ((testSchemeFunctor D.Y).obj c.pt) →
         ∃ (J : Type (max w w')) (_ : Category.{w'} J) (_ : IsCofiltered J) (Ψ : J ⥤ I)
           (K : J ⥤ Over E.S) (d : Cone K) (_ : IsLimit ((Over.forget E.S).mapCone d))
           (_ : d.pt ⟶ Φ.obj c.pt),
-          (∀ j, IsAffine ((Over.forget E.S).obj (K.obj j))) ∧
-            IsAffine ((Over.forget E.S).obj d.pt) ∧
+          (∀ j, AlgebraicGeometry.IsAffine ((Over.forget E.S).obj (K.obj j))) ∧
+            AlgebraicGeometry.IsAffine ((Over.forget E.S).obj d.pt) ∧
             ∀ j, E.IsFlatInDimensionsGEAfterBaseChange (K.obj j) →
               D.IsFlatInDimensionsGEAfterBaseChange (G.obj (Ψ.obj j)) n) :
     LimitPreserving.{max u w w', max u w w', w, w'}
       (testSchemeFunctor D.Y) (D.flatDimensionFunctor n) := by
   have hE : LimitPreserving.{max u w w', 0, w, w'} (Over.forget E.S) E.flatDimensionFunctor :=
-    _root_.AlgebraicGeometry.FlatDimensionSituation.flatDimensionFunctor_limitPreserving.{u, w, w'}
+    AlgebraicGeometry.FlatDimensionSituation.flatDimensionFunctor_limitPreserving.{u, w, w'}
       E
   refine (D.limitPreserving_flatDimensionFunctor_iff n).2 ?_
   intro I _ _ G c hc hstage hpt hT
   obtain ⟨J, _, _, Ψ, K, d, hd, ι, hKaff, hdaff, htrans⟩ := hsys I G c hc hstage hpt
-  obtain ⟨j, hj⟩ := (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+  obtain ⟨j, hj⟩ := (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
     E.flatDimensionFunctor K d).1 (hE J K d hd hKaff hdaff)
       ⟨⟨E.isFlatInDimensionsGEAfterBaseChange_of_hom ι ((hcond c.pt).1 hT)⟩⟩
   exact ⟨Ψ.obj j, htrans j hj.some.down⟩
@@ -466,18 +468,18 @@ per-system hypothesis of the presentation form is implied by them, so the per-sy
 generalises the functorial one. -/
 theorem flatDimensionFunctor_limitPreserving_of_affinePresentation
     (D : FlatDimensionSituation.{max u w w'} B₁ S₁ hS₁) (n : ℕ)
-    (E : _root_.AlgebraicGeometry.FlatDimensionSituation.{max u w w'})
-    [QuasiCompact E.f] [LocallyOfFinitePresentation E.f] [E.F.IsFinitePresentation]
+    (E : AlgebraicGeometry.FlatDimensionSituation.{max u w w'})
+    [AlgebraicGeometry.QuasiCompact E.f] [AlgebraicGeometry.LocallyOfFinitePresentation E.f] [E.F.IsFinitePresentation]
     (Φ : SchemesOver D.Y ⥤ Over E.S)
     (hcond : ∀ T : SchemesOver D.Y, D.IsFlatInDimensionsGEAfterBaseChange T n ↔
       E.IsFlatInDimensionsGEAfterBaseChange (Φ.obj T))
     (hlim : ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I]
       (G : I ⥤ SchemesOver D.Y) (c : Cone G), IsLimit ((testSchemeFunctor D.Y).mapCone c) →
-        (∀ i, IsAffine ((testSchemeFunctor D.Y).obj (G.obj i))) →
-        IsAffine ((testSchemeFunctor D.Y).obj c.pt) →
+        (∀ i, AlgebraicGeometry.IsAffine ((testSchemeFunctor D.Y).obj (G.obj i))) →
+        AlgebraicGeometry.IsAffine ((testSchemeFunctor D.Y).obj c.pt) →
         IsLimit ((Over.forget E.S).mapCone (Φ.mapCone c)))
-    (haff : ∀ T : SchemesOver D.Y, IsAffine ((testSchemeFunctor D.Y).obj T) →
-      IsAffine ((Over.forget E.S).obj (Φ.obj T))) :
+    (haff : ∀ T : SchemesOver D.Y, AlgebraicGeometry.IsAffine ((testSchemeFunctor D.Y).obj T) →
+      AlgebraicGeometry.IsAffine ((Over.forget E.S).obj (Φ.obj T))) :
     LimitPreserving.{max u w w', max u w w', w, w'}
       (testSchemeFunctor D.Y) (D.flatDimensionFunctor n) := by
   refine flatDimensionFunctor_limitPreserving_of_presentation.{u, w, w'} D n E Φ hcond
@@ -533,25 +535,25 @@ theorem flatDimensionFunctor_limitPreserving
   refine (D.limitPreserving_flatDimensionFunctor_iff n).2 ?_
   intro I _ _ G c hc hstage hpt hT
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  have hTaff : IsAffine ((BigFppfOver.toScheme B₁ S₁ hS₁).obj (G.obj i₀).left) := hstage i₀
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B₁ S₁ hS₁).obj (G.obj i₀).left) := hstage i₀
   obtain ⟨U, hUaff, hUsurj⟩ := exists_isAffine_isSurjective_chart_baseChangeSpace
     B₁ S₁ hS₁ D.f hqc (G.obj i₀) hTaff
-  have hEqc : QuasiCompact (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).f :=
+  have hEqc : AlgebraicGeometry.QuasiCompact (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).f :=
     D.quasiCompact_stageSituation_f B₁ S₁ hS₁ n (G.obj i₀) hTaff U hUaff
-  have hElfp : LocallyOfFinitePresentation (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).f :=
+  have hElfp : AlgebraicGeometry.LocallyOfFinitePresentation (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).f :=
     D.locallyOfFinitePresentation_stageSituation_f B₁ S₁ hS₁ n hlfp (G.obj i₀) U
   have hEfp : (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).F.IsFinitePresentation :=
     D.isFinitePresentation_stageSituation_F B₁ S₁ hS₁ n hF (G.obj i₀) U
   have hE : LimitPreserving.{max u w w', 0, w, w'}
       (Over.forget (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).S)
       (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).flatDimensionFunctor :=
-    @_root_.AlgebraicGeometry.FlatDimensionSituation.flatDimensionFunctor_limitPreserving.{u, w, w'}
+    @AlgebraicGeometry.FlatDimensionSituation.flatDimensionFunctor_limitPreserving.{u, w, w'}
       (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U) hEqc hElfp hEfp
   have hd : IsLimit ((Over.forget (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).S).mapCone
       (((testSchemeFunctor D.Y).mapCone c).overPost i₀)) :=
     (Functor.Initial.isLimitWhiskerEquiv (Over.forget i₀)
       ((testSchemeFunctor D.Y).mapCone c)).symm hc
-  obtain ⟨k, hk⟩ := (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+  obtain ⟨k, hk⟩ := (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
     (D.stageSituation B₁ S₁ hS₁ n (G.obj i₀) U).flatDimensionFunctor
     (Over.post (X := i₀) (G ⋙ testSchemeFunctor D.Y))
     (((testSchemeFunctor D.Y).mapCone c).overPost i₀)).1
@@ -570,3 +572,4 @@ end FlatDimensionSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

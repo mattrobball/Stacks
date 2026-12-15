@@ -46,6 +46,7 @@ nonzerodivisor on the quotient by the remaining members, so `J` is already `f₀
 * [The Stacks Project, Tag 0BIQ](https://stacks.math.columbia.edu/tag/0BIQ)
 -/
 
+namespace Stacks
 namespace Koszul
 
 universe u
@@ -251,3 +252,4 @@ public theorem exists_affineBlowup_algEquiv_mvPolynomial_quotient_of_isH1Regular
   exact (Ideal.quotientKerEquivRange φ).symm.trans (Ideal.quotientEquivAlgOfEq R hkerJ)
 
 end Koszul
+end Stacks

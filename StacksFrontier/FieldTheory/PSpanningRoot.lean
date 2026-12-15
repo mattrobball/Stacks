@@ -47,6 +47,7 @@ If `K` is `p`-spanned by an element `t` that is not a `p`-th power, then for eve
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 variable {R : Type*} [CommRing R]
@@ -346,3 +347,4 @@ theorem exists_pow_eq_minpoly_eq_and_isSeparable_adjoin {K M : Type*} [Field K] 
   exact Algebra.IsSeparable.of_isPSpannedBy p
     (IsPSpannedBy.of_adjoin_root p ht hgenpow hgen)
     fun y hy => hnoroot y (by rwa [hgenmap] at hy)
+end Stacks

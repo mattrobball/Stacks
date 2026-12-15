@@ -29,18 +29,20 @@ on unbounded derived categories.
 * `AlgebraicGeometry.Space.isEtale_hom_of_isIso`: an isomorphism of algebraic spaces is étale.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w₁ w₂ u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of algebraic spaces over `S` is étale. -/
 theorem isEtale_hom_of_isIso {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) [IsIso f] :
@@ -122,3 +124,4 @@ lemma derivedEtaleModulePullbackEquivalenceOfIso_inverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

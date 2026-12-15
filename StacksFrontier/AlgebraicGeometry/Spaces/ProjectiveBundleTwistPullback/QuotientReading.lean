@@ -19,13 +19,15 @@ quotients with the same reading are isomorphic
 (`AlgebraicGeometry.Space.exists_iso_comp_eq_of_quotientReadingHyp`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- `CategoryTheory.catToReflQuiver` offers a second route from `Category` to `Quiver`, by which an
 -- arrow `M ⟶ N` of modules written in a statement would not match the arrows of the inverse-image
@@ -85,8 +87,8 @@ section Generic
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) (hE : E.IsQuasicoherentOnSite)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 
 /-- **The reading of a quotient is preserved by inverse images along a morphism of the site.**
 Let `q : N ⟶ L` on `T` read as `univ` through `ρ : T ⟶ Y`, and let `k : T' ⟶ T` sit in a
@@ -102,56 +104,56 @@ theorem quotientReadingHyp_modulePullback {T' T Y' Y : BigFppfOver B S hS} (k : 
     (wρ' : representedSpaceMap B S hS ρ' ≫ ψY' = ψR)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
     {TR : ((BigFppfOver.toScheme B S hS).obj T').Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
-    (univ' : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).obj
+    (univ' : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).obj
         (schemeReading E ψY') ⟶ TR)
-    (θ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj TU ≅
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj TU ≅
         TR)
-    (hspec : (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).map
+    (hspec : (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).map
           univ ≫ θ.hom =
-      (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             ρ.left)).hom.app (schemeReading E ψY) ≫
-        (Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq heq)).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq heq)).hom.app
           (schemeReading E ψY) ≫
-        (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             t.left)).inv.app (schemeReading E ψY) ≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
           (associatedBigEtaleSite B) ρ'.left)).map (schemeReadingPullbackIso E hE t wt).hom ≫
         univ')
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hL : L.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (εL : representedZariskiModule B S hS T L ≅ TU) (q : N ⟶ L)
     (κ₀ : N ≅ (modulePullback B S hS ψU).obj E)
     (hq : QuotientReadingHyp E hE wρ univ εL q κ₀) :
     QuotientReadingHyp E hE wρ' univ'
       ((representedZariskiModulePullbackIso B S hS k
           (relativelyRepresentable_yoneda_map B S hS k) L hL).symm ≪≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).mapIso
           εL ≪≫ θ)
       ((modulePullback B S hS (representedSpaceMap B S hS k)).map q)
       ((modulePullback B S hS (representedSpaceMap B S hS k)).mapIso κ₀ ≪≫
         (QuasiCoherentDescent.pullbackComparison B S hS (representedSpaceMap B S hS k) ψU ψR wk
           E).symm) := by
   unfold QuotientReadingHyp quotientReadingOf at hq ⊢
-  refine pullback_reading_shape (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left))
+  refine pullback_reading_shape (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left))
     _ _ _ univ εL _
     (representedZariskiModulePullbackIso B S hS k (relativelyRepresentable_yoneda_map B S hS k)
       N hN)
     (representedZariskiModulePullbackIso B S hS k (relativelyRepresentable_yoneda_map B S hS k)
       L hL) _ (schemeReadingPullbackIso E hE k wk)
     (squarePullbackIso (EU := schemeReading E ψY) (schemeHom_comp_eq_of_eq heq))
-    ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
       (associatedBigEtaleSite B) ρ'.left)).mapIso (schemeReadingPullbackIso E hE t wt))
     (schemeReadingPullbackIso E hE ρ' wρ') univ' θ hq
     (representedZariskiModulePullbackIso_naturality B S hS k
@@ -179,48 +181,48 @@ theorem quotientReadingHyp_modulePullback_of_comp {T' T Y' Y : BigFppfOver B S h
     (wρ' : representedSpaceMap B S hS ρ' ≫ ψY' = ψR)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
     {TR : ((BigFppfOver.toScheme B S hS).obj T').Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
     {M' : ((BigFppfOver.toScheme B S hS).obj Y').Modules}
     (v : schemeReading E ψY' ⟶ M')
-    (c : M' ≅ (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left)).obj
+    (c : M' ≅ (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) t.left)).obj
         (schemeReading E ψY))
     (hc : c.inv = (schemeReadingPullbackIso E hE t wt).hom ≫ v)
-    (univ₀ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).obj M' ⟶
+    (univ₀ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).obj M' ⟶
         TR)
-    (θ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj TU ≅
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).obj TU ≅
         TR)
-    (hspec : (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).map
+    (hspec : (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).map
           univ ≫ θ.hom =
-      (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             ρ.left)).hom.app (schemeReading E ψY) ≫
-        (Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq heq)).hom.app
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (schemeHom_comp_eq_of_eq heq)).hom.app
           (schemeReading E ψY) ≫
-        (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             t.left)).inv.app (schemeReading E ψY) ≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
           (associatedBigEtaleSite B) ρ'.left)).map c.inv ≫ univ₀)
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hL : L.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (εL : representedZariskiModule B S hS T L ≅ TU) (q : N ⟶ L)
     (κ₀ : N ≅ (modulePullback B S hS ψU).obj E)
     (hq : QuotientReadingHyp E hE wρ univ εL q κ₀) :
-    QuotientReadingHyp E hE wρ' ((Scheme.Modules.pullback
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).map v ≫
+    QuotientReadingHyp E hE wρ' ((AlgebraicGeometry.Scheme.Modules.pullback
+        (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).map v ≫
         univ₀)
       ((representedZariskiModulePullbackIso B S hS k
           (relativelyRepresentable_yoneda_map B S hS k) L hL).symm ≪≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) k.left)).mapIso
           εL ≪≫ θ)
       ((modulePullback B S hS (representedSpaceMap B S hS k)).map q)
       ((modulePullback B S hS (representedSpaceMap B S hS k)).mapIso κ₀ ≪≫
@@ -250,14 +252,14 @@ theorem schemeReadingPullbackIso_inv_comp_schemeReadingModulePullbackIso_inv
     (wρ : representedSpaceMap B S hS ρ ≫ ψY = ψU)
     (wρg : representedSpaceMap B S hS ρ ≫ (ψY ≫ g) = ψU ≫ g) :
     (schemeReadingPullbackIso E hE (ψ := ψY ≫ g) (ψ' := ψU ≫ g) ρ wρg).inv ≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).map
           (schemeReadingModulePullbackIso g E ψY).inv =
       (schemeReadingModulePullbackIso g E ψU).inv ≫
         (schemeReadingPullbackIso ((modulePullback B S hS g).obj E)
           (isQuasicoherentOnSite_modulePullback_obj_of_isQuasicoherentOnSite g E hE) ρ wρ).inv := by
-  have e : (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).mapIso
+  have e : (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).mapIso
         (schemeReadingModulePullbackIso g E ψY) ≪≫ schemeReadingPullbackIso E hE ρ wρg =
       schemeReadingPullbackIso ((modulePullback B S hS g).obj E)
           (isQuasicoherentOnSite_modulePullback_obj_of_isQuasicoherentOnSite g E hE) ρ wρ ≪≫
@@ -276,15 +278,15 @@ theorem quotientReadingHyp_modulePullback_obj {T Y : BigFppfOver B S hS} {ρ : T
     (wρ : representedSpaceMap B S hS ρ ≫ ψY = ψU)
     (wρg : representedSpaceMap B S hS ρ ≫ (ψY ≫ g) = ψU ≫ g)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading ((modulePullback B S hS g).obj E) ψY) ⟶ TU)
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
     (εL : representedZariskiModule B S hS T L ≅ TU) (q : N ⟶ L)
     (κ : N ≅ (modulePullback B S hS (ψU ≫ g)).obj E)
     (hq : QuotientReadingHyp E hE (ψY := ψY ≫ g) (ψU := ψU ≫ g) wρg
-      ((Scheme.Modules.pullback
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+        (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).map
           (schemeReadingModulePullbackIso g E ψY).inv ≫ univ) εL q κ) :
     QuotientReadingHyp ((modulePullback B S hS g).obj E)
       (isQuasicoherentOnSite_modulePullback_obj_of_isQuasicoherentOnSite g E hE) wρ univ εL q
@@ -303,8 +305,8 @@ theorem exists_iso_comp_eq_of_quotientReadingHyp {T Y : BigFppfOver B S hS} {ρ 
     {ψY : representedAlgebraicSpace B S hS Y ⟶ X} {ψU : representedAlgebraicSpace B S hS T ⟶ X}
     (wρ : representedSpaceMap B S hS ρ ≫ ψY = ψU)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
-    (univ : (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)).obj
         (schemeReading E ψY) ⟶ TU)
     {N₁ L₁ N₂ L₂ : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
     {ε₁ : representedZariskiModule B S hS T L₁ ≅ TU}
@@ -312,8 +314,8 @@ theorem exists_iso_comp_eq_of_quotientReadingHyp {T Y : BigFppfOver B S hS} {ρ 
     {κ₁ : N₁ ≅ (modulePullback B S hS ψU).obj E} {κ₂ : N₂ ≅ (modulePullback B S hS ψU).obj E}
     (h₁ : QuotientReadingHyp E hE wρ univ ε₁ q₁ κ₁)
     (h₂ : QuotientReadingHyp E hE wρ univ ε₂ q₂ κ₂)
-    (hN₁ : N₁.IsQuasicoherentOnSite) (hL₁ : L₁.IsQuasicoherentOnSite)
-    (hL₂ : L₂.IsQuasicoherentOnSite) :
+    (hN₁ : (SheafOfModules.IsQuasicoherentOnSite N₁)) (hL₁ : (SheafOfModules.IsQuasicoherentOnSite L₁))
+    (hL₂ : (SheafOfModules.IsQuasicoherentOnSite L₂)) :
     ∃ β : L₁ ≅ L₂, q₁ ≫ β.hom = (κ₁ ≪≫ κ₂.symm).hom ≫ q₂ := by
   unfold QuotientReadingHyp quotientReadingOf at h₁ h₂
   obtain ⟨u, hu⟩ := (QuasiCoherentDescent.bijective_representedZariski_map B S hS L₁ L₂ hL₁).2
@@ -325,7 +327,7 @@ theorem exists_iso_comp_eq_of_quotientReadingHyp {T Y : BigFppfOver B S hS} {ρ 
     SmallEtale.restrictModule (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj T)
       T.left.property
   have inv_comp : ∀ {P Q : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-      (hP : P.IsQuasicoherentOnSite) (a : P ⟶ Q) (b : Q ⟶ P)
+      (hP : (SheafOfModules.IsQuasicoherentOnSite P)) (a : P ⟶ Q) (b : Q ⟶ P)
       (εP : representedZariskiModule B S hS T P ≅ TU)
       (εQ : representedZariskiModule B S hS T Q ≅ TU),
       F.map a = εP.hom ≫ εQ.inv → F.map b = εQ.hom ≫ εP.inv → a ≫ b = 𝟙 P :=
@@ -345,3 +347,4 @@ end Generic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

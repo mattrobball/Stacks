@@ -39,7 +39,8 @@ the comparison `resComp` of Stacks 0D5S.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open ExtensionByZeroModules
 
@@ -52,7 +53,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- Sheaves of abelian groups on the slice site over `V` admit sheafification. -/
 local instance hasSheafifyOverSite (𝒳 : AlgebraicGeometry.RingedSite.{u, u, u}) (V : 𝒳.C) :
     HasSheafify (𝒳.J.over V) AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat (𝒳.J.over V)
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat (𝒳.J.over V)
 
 /-- On the slice site over `V`, the morphisms of presheaves of abelian groups inverted by
 sheafification are the locally bijective ones. -/
@@ -87,8 +88,9 @@ local instance preservesFiniteColimitsOverMapSite (𝒳 : AlgebraicGeometry.Ring
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteColimits g
 
 namespace AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Restriction to the slice site over `U`, on derived categories. -/
 abbrev sliceRes (U : X.Opens) :=
@@ -121,8 +123,8 @@ theorem jStarDerived_isLocalization (U : X.Opens) :
     (structureSheafRing X.toRingedSpace) U
   have := hff.full
   have := hff.faithful
-  exact (Adjunction.mapDerivedCategory
-    (jShriekAdjunction U (structureSheafRing X.toRingedSpace))).isLocalization'
+  exact (CategoryTheory.Adjunction.mapDerivedCategory
+    (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing X.toRingedSpace))).isLocalization'
 
 /-- `j^*` is restriction to the slice followed by passage to the open-subspace model. -/
 def jStarDerivedIso (U : X.Opens) : jStarDerived U ≅ sliceRes U ⋙ toSubspace U :=
@@ -147,7 +149,7 @@ def sliceIso (U : X.Opens) :
     Scheme.Modules.derivedRestrictIsoDerivedPullback U.ι
 
 /-- Derived pullback along equal morphisms of schemes is natural in the object. -/
-theorem derivedPullbackCongrObj_hom_naturality {Y Z : Scheme.{u}} {a b : Y ⟶ Z} (h : a = b)
+theorem derivedPullbackCongrObj_hom_naturality {Y Z : AlgebraicGeometry.Scheme.{u}} {a b : Y ⟶ Z} (h : a = b)
     {K L : DerivedCategory Z.Modules} (χ : K ⟶ L) :
     (derivedPullback a.toLRSHom.toShHom).map χ ≫ (Scheme.derivedPullbackCongrObj h L).hom =
       (Scheme.derivedPullbackCongrObj h K).hom ≫ (derivedPullback b.toLRSHom.toShHom).map χ := by
@@ -307,10 +309,10 @@ theorem conj_conj {𝒞 : Type*} [Category* 𝒞] {P Q P' Q' : 𝒞} (a : P ≅ 
 
 omit hVU in
 /-- The derived pullback along the inclusion of `⊤` is fully faithful. -/
-def topFullyFaithful (X : Scheme.{u}) :
+def topFullyFaithful (X : AlgebraicGeometry.Scheme.{u}) :
     (derivedPullback (⊤ : X.Opens).ι.toLRSHom.toShHom).FullyFaithful :=
   (Stacks.Cohomology.DerivedPullbackAlongIso.derivedPullbackEquivalence
-    ((Scheme.forgetToLocallyRingedSpace ⋙ LocallyRingedSpace.forgetToSheafedSpace).mapIso
+    ((AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace ⋙ AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace).mapIso
       X.topIso)).fullyFaithfulFunctor
 
 omit hVU in
@@ -386,3 +388,4 @@ theorem existsUnique_hom_of_derivedPullback_opens (B : Set X.Opens) (hcover : sS
       (congrArg (homTransport ⊤) h₁)).trans (fT.map_preimage _).symm)
 
 end AlgebraicGeometry.Scheme.DerivedPullbackOpensGlueing
+end Stacks

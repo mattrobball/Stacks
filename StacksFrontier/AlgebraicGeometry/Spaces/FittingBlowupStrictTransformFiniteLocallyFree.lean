@@ -42,17 +42,19 @@ divisor identifies the latter with the direct image of `𝒪_{U'}`.
 * [Stacks Project, Tag 0864](https://stacks.math.columbia.edu/tag/0864)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Blowing up the `k`-th Fitting ideal of `f_*𝒪_U` makes the strict transform of `U` finite
 locally free of rank `k`.**  Let `f : U ⟶ B'` be affine, `F = f_*𝒪_U` quasi-coherent with finite
@@ -66,9 +68,9 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_of_fittingIdeal
     (hZ : definingIdealSheaf B S hS Bsp Z =
       fittingIdeal B S hS Bsp.obj Bsp.property (pushforwardStructureModule B S hS f) k)
     {b : Bsp' ⟶ Bsp} (hb : IsBlowupAlong B S hS Z b)
-    (hFqc : (pushforwardStructureModule B S hS f).IsQuasicoherentOnSite)
+    (hFqc : (SheafOfModules.IsQuasicoherentOnSite (pushforwardStructureModule B S hS f)))
     (hFfin : ∀ W : SmallEtale B S hS Bsp.obj,
-      IsAffine ((SmallEtale.toOver B S hS Bsp.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Bsp.obj ⋙ BigFppfOver.toScheme B S hS).obj W) →
         Module.Finite (chartRing B S hS Bsp.obj Bsp.property W)
           ((pushforwardStructureModule B S hS f).val.obj (Opposite.op W)))
     (h : RingedSite.IsFiniteLocallyFreeOfRank
@@ -85,7 +87,7 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_of_fittingIdeal
   -- Stacks 0866: it is the direct image of the strict transform of `𝒪_U`
   obtain ⟨-, e₁, -⟩ := exists_modulePushforward_strictTransformSheaf_iso_unconditional B S hS f
     (𝟙 Bsp) b Z (SheafOfModules.unit (structureRingSheaf B S hS U))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) hb hf
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) hb hf
   -- Stacks 0864: the strict transform of `𝒪_U` is the direct image of the strict transform of
   -- `𝒪_U` relative to the blowup `U' ⟶ U`
   obtain ⟨e₂, -⟩ := exists_strictTransformSheafIso_modulePushforward_strictTransformSpace B S hS
@@ -131,3 +133,4 @@ theorem isFiniteLocallyFreeOfRank_strictTransform_of_fittingIdeal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

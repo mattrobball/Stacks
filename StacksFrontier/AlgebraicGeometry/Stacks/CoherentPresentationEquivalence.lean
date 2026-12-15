@@ -78,15 +78,17 @@ coherence under an isomorphism of `𝒪_U`-modules, `AlgebraicGeometry.Space.isC
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u t
 
 namespace AlgebraicGeometry.Space.QuasicoherentModule
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
 
 /-- **The coherent modules on a groupoid in algebraic spaces.**  The property of a quasi-coherent
@@ -125,8 +127,9 @@ instance : (coherentModules B S hS G).IsClosedUnderIsomorphisms where
 end AlgebraicGeometry.Space.QuasicoherentModule
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, t} B S hS)
 
 /-- **Coherence on a locally Noetherian algebraic stack is read at any flat chart.**  Let `𝒳` be
@@ -142,13 +145,13 @@ because `U` is locally Noetherian (Stacks 06R6, at
 `AlgebraicGeometry.Stack.hasEtaleLocalProperty_isLocallyNoetherian_of_chart`); and coherence of
 `f^*ℱ|_{U_étale}` is condition (4) at the chart `f`. -/
 theorem isCoherent_iff_isCoherent_spaceChartRestriction
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (f : algebraicSpaceStack.{u, t} B S hS F hF ⟶ 𝒳)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f)
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids B.topology le_rfl)) (hM : M.IsQuasicoherentOnSite) :
+      𝒳.val.isFiberedInGroupoids B.topology le_rfl)) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsCoherent B S hS 𝒳 M ↔
       Space.IsCoherent B S hS F hF (spaceChartRestriction B S hS 𝒳 F hF f M) := by
   have h := isCoherent_tfae B S hS 𝒳 h𝒳 M
@@ -165,7 +168,7 @@ theorem isCoherent_iff_isCoherent_spaceChartRestriction
 quasi-coherence. -/
 theorem IsCoherent.isQuasicoherentOnSite {M : SheafOfModules.{u} (ringStructureSheafCore B S hS
       𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl)}
-    (hM : IsCoherent B S hS 𝒳 M) : M.IsQuasicoherentOnSite :=
+    (hM : IsCoherent B S hS 𝒳 M) : (SheafOfModules.IsQuasicoherentOnSite M) :=
   hM.1.1
 
 /-- `Coh(𝒪_𝒳)` as a full subcategory of `QCoh(𝒪_𝒳)`: the quasi-coherent modules which are coherent
@@ -202,7 +205,7 @@ finite presentation from the algebraic stack of the object space `U` of the grou
 `𝒪_U`-module `f^*ℱ|_{U_étale}`, as the forward functor of the equivalence of Stacks 06WT does.
 Then `e.functor.obj ℱ` lies in `Coh(U, R, s, t, c)` exactly when `ℱ` is coherent. -/
 theorem inverseImage_coherentModules_eq_quasicoherentCoherentModules
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (f : algebraicSpaceStack.{u, t} B S hS G.objects.obj G.objects.property ⟶ 𝒳)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f)
@@ -230,7 +233,7 @@ carries no tag; Stacks 0GRC is registered on
 `AlgebraicGeometry.Stack.SelfIntersection.coherentFlatPresentationEquivalence`, which runs it at
 the constructed equivalence. -/
 noncomputable def coherentPresentationEquivalence
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
     (f : algebraicSpaceStack.{u, t} B S hS G.objects.obj G.objects.property ⟶ 𝒳)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hflat : AlgebraicStacks.IsFlat B S hS f) (hsurj : IsSurjective B S hS f)
@@ -248,8 +251,9 @@ end AlgebraicGeometry.Stack
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   {X : AlgebraicSpaces B S hS} (φ : G.objects ⟶ X)
 
@@ -311,3 +315,4 @@ noncomputable def coherentFromSpaceBaseEquivalence (hφet : IsEtale B S hS φ.ho
 end AlgebraicGeometry.Space
 
 end
+end Stacks

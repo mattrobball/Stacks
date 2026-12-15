@@ -12,6 +12,7 @@ over a not necessarily commutative semiring.
 
 @[expose] public section
 
+namespace Stacks
 variable {ι A M : Type*} [Fintype ι] [DecidableEq ι] [Semiring A] [AddCommMonoid M] [Module A M]
 
 /-- The `RingEquiv` version of `algEquivMatrix` over a not necessarily commutative semiring:
@@ -38,3 +39,4 @@ noncomputable def Module.Basis.endAlgEquivMatrixOpposite (b : Module.Basis ι A 
       simp [h, Finsupp.single_apply, Algebra.smul_def, Algebra.commutes, mul_ite]).trans
     (endVecAlgEquivMatrixEnd (ι := ι) (R := R) (A := A) (M := A))).trans
     (AlgEquiv.mapMatrix (AlgEquiv.moduleEndSelf R).symm)
+end Stacks

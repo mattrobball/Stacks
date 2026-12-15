@@ -75,9 +75,10 @@ second projection of a pullback fires once the flatness of the original family i
 * [Stacks Project, Tag 0E3X](https://stacks.math.columbia.edu/tag/0E3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -144,7 +145,7 @@ theorem schemeDeformationCategoryProjection_cofiberedInGroupoids
     (X : Over (Spec (.of k))) :
     IsCofiberedInGroupoids (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X) := by
   let p := schemeDeformationCategoryProjection (Λ := Λ) (k := k) X
-  change (p.op).IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids (p.op))
   refine ⟨?_, ?_⟩
   · intro V U f x hx
     cases hx
@@ -186,3 +187,4 @@ theorem schemeDeformationCategoryProjection_cofiberedInGroupoids
 end Deformation.Examples
 
 end
+end Stacks

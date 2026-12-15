@@ -31,13 +31,15 @@ degree (a right Kan extension) commutes with base change:
 
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z₁ Z₂ : AlgebraicSpaces B S hS} (f : Z₁ ⟶ Z₂)
 
 /-! ### The morphism of ringed topoi of a morphism of algebraic spaces -/
@@ -190,3 +192,4 @@ noncomputable def constExchangeIso :
     (constForgetTwoSquare f)
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

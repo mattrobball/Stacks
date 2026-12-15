@@ -85,12 +85,13 @@ map and no object of `D(C')` occurs in it.
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe w w' u
 
@@ -160,7 +161,7 @@ theorem isLE_of_isLE_restrictScalars (Z : DerivedCategory (ModuleCat.{u} C')) (n
   rw [DerivedCategory.isLE_iff]
   intro i hi
   refine isZero_of_isZero_restrictScalars f (Limits.IsZero.of_iso ?_
-    (((ModuleCat.restrictScalars f).mapDerivedCategoryCompHomologyFunctorIso i).app Z).symm)
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (ModuleCat.restrictScalars f) i)).app Z).symm)
   exact (DerivedCategory.isLE_iff _ n).1 inferInstance i hi
 
 /-- **Derived restriction of scalars reflects the lower bound of the canonical t-structure.** -/
@@ -169,7 +170,7 @@ theorem isGE_of_isGE_restrictScalars (Z : DerivedCategory (ModuleCat.{u} C')) (n
   rw [DerivedCategory.isGE_iff]
   intro i hi
   refine isZero_of_isZero_restrictScalars f (Limits.IsZero.of_iso ?_
-    (((ModuleCat.restrictScalars f).mapDerivedCategoryCompHomologyFunctorIso i).app Z).symm)
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (ModuleCat.restrictScalars f) i)).app Z).symm)
   exact (DerivedCategory.isGE_iff _ n).1 inferInstance i hi
 
 /-- **The descent lemma.**  Let `f : C →+* C'` be a *surjective* ring map, let `Z` be an object
@@ -385,3 +386,4 @@ end
 end Dualizing
 
 end
+end Stacks

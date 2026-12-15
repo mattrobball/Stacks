@@ -75,14 +75,16 @@ do.
 * [Stacks Project, Tag 07KC](https://stacks.math.columbia.edu/tag/07KC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 open Stacks.SmallDerivedCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -100,7 +102,7 @@ private theorem isLE_obj_single_of_vanishing {A B : Type*} [Category* A] [Catego
     (hcomp : ∀ I : CochainComplex A ℤ, I.IsKInjective →
       IsIso (β.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)))
     (M : A) (d : ℤ)
-    (hM : ∀ p : ℤ, d < p → IsZero ((F.rightDerivedPlus p).obj M)) (n : ℤ) :
+    (hM : ∀ p : ℤ, d < p → IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M)) (n : ℤ) :
     (R.obj ((DerivedCategory.singleFunctor A n).obj M)).IsLE (n + d) := by
   obtain ⟨e⟩ := Stacks.Perfect.CechAugmentation.nonempty_obj_iso_rightDerivedFunctorPlus
     F R β hcomp ((DerivedCategory.Plus.singleFunctor A 0).obj M) 0
@@ -256,7 +258,7 @@ private theorem isLE_obj_of_bounded {A B : Type*} [Category* A] [Category* B]
 
 /-- The tower of canonical truncations from below of an object of `D(𝒪_X)` has a product in
 `D(𝒪_X)`: each of its terms is bounded below. -/
-private theorem hasProduct_truncGETower (X : Scheme.{u}) (E : DerivedCategory X.Modules) :
+private theorem hasProduct_truncGETower (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory X.Modules) :
     HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower X.Modules E).obj ⟨n⟩ := by
   obtain ⟨hp, -⟩ := DerivedCategory.exists_isDerivedLimit_of_forall_isGE
     (Stacks.DerivedLimit.truncGETower X.Modules E)
@@ -271,7 +273,7 @@ This is `AlgebraicGeometry.isIso_to_isDerivedLimit_truncGETower` verbatim. The t
 the category are interchangeable up to unfolding `AlgebraicGeometry.Scheme.Modules`, so the
 restatement is discharged by the original; stating it once keeps that unfolding out of the
 proofs below, where it would otherwise have to happen inside instance search. -/
-private theorem isIso_to_isDerivedLimit_truncGETower_modules (X : Scheme.{u})
+private theorem isIso_to_isDerivedLimit_truncGETower_modules (X : AlgebraicGeometry.Scheme.{u})
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     [hp : HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower X.Modules E).obj ⟨n⟩]
@@ -295,10 +297,10 @@ projections.
 
 This is Stacks 08D3 turned from a statement about an arbitrary presentation of the derived limit
 into the Milnor triangle based at `E` itself. -/
-private theorem isDerivedLimit_truncGETower_modules (X : Scheme.{u}) (E : DerivedCategory X.Modules)
+private theorem isDerivedLimit_truncGETower_modules (X : AlgebraicGeometry.Scheme.{u}) (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     [HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower X.Modules E).obj ⟨n⟩] :
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower X.Modules E) E := by
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower X.Modules E) E := by
   obtain ⟨δ, hδ⟩ := Stacks.InverseSystem.exists_distTriang_milnor_of_isIso
     (Stacks.DerivedLimit.truncGETower X.Modules E)
     (fun n : ℕ ↦ (DerivedCategory.TStructure.t.truncGEπ (-(n : ℤ))).app E)
@@ -312,18 +314,18 @@ private theorem isDerivedLimit_truncGETower_modules (X : Scheme.{u}) (E : Derive
 /-! ### Quasi-coherence as a class of `𝒪_X`-modules -/
 
 /-- Quasi-coherence of `𝒪_X`-modules is stable under isomorphism. -/
-theorem isQuasicoherent_of_iso (X : Scheme.{u}) (M M' : X.Modules) (e : M ≅ M')
+theorem isQuasicoherent_of_iso (X : AlgebraicGeometry.Scheme.{u}) (M M' : X.Modules) (e : M ≅ M')
     (hM : M.IsQuasicoherent) : M'.IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso e hM
 
 /-- A zero `𝒪_X`-module is quasi-coherent. -/
-theorem isQuasicoherent_of_isZero (X : Scheme.{u}) (M : X.Modules) (hM : IsZero M) :
+theorem isQuasicoherent_of_isZero (X : AlgebraicGeometry.Scheme.{u}) (M : X.Modules) (hM : IsZero M) :
     M.IsQuasicoherent :=
   isQuasicoherent_of_iso X 0 M hM.isoZero.symm (AlgebraicGeometry.isQuasicoherent_zero X)
 
 /-- The cohomology of a truncation from above of a complex with quasi-coherent cohomology is
 quasi-coherent. -/
-theorem isQuasicoherent_homology_truncLE (X : Scheme.{u})
+theorem isQuasicoherent_homology_truncLE (X : AlgebraicGeometry.Scheme.{u})
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (a i : ℤ) : ((DerivedCategory.homologyFunctor X.Modules i).obj
@@ -333,7 +335,7 @@ theorem isQuasicoherent_homology_truncLE (X : Scheme.{u})
 
 /-- The cohomology of a truncation from below of a complex with quasi-coherent cohomology is
 quasi-coherent. -/
-theorem isQuasicoherent_homology_truncGE (X : Scheme.{u})
+theorem isQuasicoherent_homology_truncGE (X : AlgebraicGeometry.Scheme.{u})
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (a i : ℤ) : ((DerivedCategory.homologyFunctor X.Modules i).obj
@@ -356,7 +358,7 @@ each term of the tower is bounded and so bounded above by `c + N - 1` after appl
 (`AlgebraicGeometry.isLE_of_isDerivedLimit`). Splitting `E` by the canonical truncation triangle
 at `b` then recovers the sharp bound: the weaker estimate at `b - 1` and the pure-piece estimate
 at `b` both give `b + N - 1`. -/
-private theorem isLE_obj_of_quasicoherent (X : Scheme.{u})
+private theorem isLE_obj_of_quasicoherent (X : AlgebraicGeometry.Scheme.{u})
     {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
     [HasProductsOfShape ℕ B] [HasExactLimitsOfShape (Discrete ℕ) B]
     (F : X.Modules ⥤ B) [F.Additive]
@@ -367,7 +369,7 @@ private theorem isLE_obj_of_quasicoherent (X : Scheme.{u})
     [R.IsRightDerivedFunctor α (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
     (N : ℕ)
     (hv : ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-      IsZero ((F.rightDerivedPlus p).obj M))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory X.Modules)
     (hE : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj E).IsQuasicoherent)
     (b : ℤ) (hLE : E.IsLE b) : (R.obj E).IsLE (b + N - 1) := by
@@ -419,7 +421,7 @@ private theorem isLE_obj_of_quasicoherent (X : Scheme.{u})
 
 section Scheme
 
-variable (X : Scheme.{u}) {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
+variable (X : AlgebraicGeometry.Scheme.{u}) {B : Type*} [Category* B] [Abelian B] [HasDerivedCategory B]
   [HasProductsOfShape ℕ B] [HasExactLimitsOfShape (Discrete ℕ) B]
   (F : X.Modules ⥤ B) [F.Additive]
   [PreservesLimitsOfShape (Discrete ℕ) F]
@@ -443,7 +445,7 @@ The canonical truncation triangle `τ_{≤ a-1}E ⟶ E ⟶ τ_{≥ a}E` at `a = 
 theorem isIso_homologyFunctor_map_rightDerivedFunctor_truncGEπ_of_isZero
     (N : ℕ)
     (hRF : ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-      IsZero ((F.rightDerivedPlus p).obj M))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory X.Modules)
     (hE : ∀ j : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -473,7 +475,7 @@ living in degrees `≤ b + N - 1`. -/
 theorem isLE_rightDerivedFunctor_obj_of_isZero
     (N : ℕ)
     (hRF : ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℤ, (N : ℤ) ≤ p →
-      IsZero ((F.rightDerivedPlus p).obj M))
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus F p)).obj M))
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -485,3 +487,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,6 +33,7 @@ strict one.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 universe u v w
@@ -65,3 +66,4 @@ isomorphism. -/
   cone_connecting f := Subtype.ext (congrArg Subtype.val (s.cone_connecting f))
 
 end DGCategory
+end Stacks

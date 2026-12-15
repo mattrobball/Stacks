@@ -54,21 +54,21 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace LAdicSheaf.CoefficientSheaf
 
-variable {ℓ : ℕ} [Fact ℓ.Prime] {B : BigEtaleSite.{u}} {X : B.Scheme}
+variable {ℓ : ℕ} [Fact ℓ.Prime] {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O)
   {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar] (i : ℤ)
   (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [Algebra O E]
   [IsLocalization (Submonoid.powers (ℓ : O)) E]
 
@@ -114,11 +114,11 @@ Frobenius, an `E`-linear isomorphism with the coinvariants of `σ` under `π₁(
 to `q · σ(φ)`. -/
 theorem curveLinearCoinvariantsInput : CurveLinearCoinvariantsInput.{u} := by
   intro B U ℓ _ _ _ _ _ _ k _ _ f _ _ _ _ j kbar _ _ _ _ p n _ _ hcard hℓ x E _ _ _ d b m σ hσ φ hφ
-  have := compactSpace_etaleFundamentalGroup U.obj x
-  have : IsCurve k f := isCurve_of_smoothOfRelativeDimension_one_of_connectedSpace f
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup U.obj x
+  have : AlgebraicGeometry.IsCurve k f := AlgebraicGeometry.isCurve_of_smoothOfRelativeDimension_one_of_connectedSpace f
   have : IsAlgClosed kbar := IsAlgClosure.isAlgClosed k
   let τ := restrictScalarsRep b σ
-  let Hg := (etaleFundamentalGroupMap f x).toMonoidHom.ker
+  let Hg := (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker
   let P := representationSheafConj B U x τ hσ
   let α := restrictScalarsScalarAlgHom (F := ℚ_[ℓ]) b m
   let O := conjIntegralSubring P α
@@ -146,7 +146,7 @@ theorem curveLinearCoinvariantsInput : CurveLinearCoinvariantsInput.{u} := by
     (fun o => α (o : E)) (fun o g => restrictScalarsScalarAlgHom_commute b σ (o : E) g) hAB
     (LAdicSheaf.surjective_geometricCompactlySupportedCohomologySystem_map_two B U ℓ f j kbar
       (LAdicSheaf.representationSheaf B U x τ hσ)
-      (IsCurve.topologicalKrullDim_eq_one (f := f)).le)
+      (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le)
   let FS := restrictScalarsRepCoefficientSheaf B U x b σ hσ
   let Ξ := restrictScalarsCoinvariantsAddEquiv b Hg σ
   let Φ :

@@ -45,11 +45,13 @@ construction twice instead of repeating it.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- The identity morphism acts as the identity on the sections over any open. -/
 public lemma appLE_id_eq {S : Scheme.{u}} (U : S.Opens) :
@@ -370,3 +372,4 @@ public theorem exists_affineOpens_free_conormal_powerSeries
   exact ⟨hfreeJ', adicCompletion_algEquiv_mvPowerSeries sectionHom' hSmoothAB' hfreeJ'⟩
 
 end AlgebraicGeometry
+end Stacks

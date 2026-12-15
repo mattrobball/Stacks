@@ -128,7 +128,7 @@ private lemma isNormal_spec : AlgebraicGeometry.IsNormal (Spec (.of S.R)) :=
     (isNormalRing_of_isDiscreteValuationRing S.R)
 
 /-- The total space of a regular model is reduced, because a regular scheme is normal. -/
-private lemma isReduced_X : IsReduced S.X :=
+private lemma isReduced_X : AlgebraicGeometry.IsReduced S.X :=
   have : AlgebraicGeometry.IsNormal S.X := AlgebraicGeometry.isNormal_of_isRegular S.X S.regular
   inferInstance
 
@@ -189,17 +189,17 @@ private lemma isIso_appTop_fiberToSpecResidueField_genericPoint :
         (B := S.R) (L := S.K) (RingEquiv.quotientBot S.R) (Ideal.Quotient.mk ⊥ r))
   -- hence the fibre over `ξ` is the generic fibre, compatibly with the global sections
   let gK : S.genericFiber ⟶ Spec (.of S.K) := pullback.snd f qK
-  let gξ : pullback f qξ ⟶ Spec (.of ((Spec (.of S.R)).residueField ξ)) := pullback.snd f qξ
+  let gξ : Limits.pullback f qξ ⟶ Spec (.of ((Spec (.of S.R)).residueField ξ)) := pullback.snd f qξ
   have hq' : qξ = eSpec.inv ≫ qK := by
     calc
       qξ = (𝟙 _) ≫ qξ := by simp
       _ = (eSpec.inv ≫ eSpec.hom) ≫ qξ := by simp
       _ = eSpec.inv ≫ qK := by rw [Category.assoc, hq]
-  let pToGen : pullback f qξ ⟶ S.genericFiber :=
+  let pToGen : Limits.pullback f qξ ⟶ S.genericFiber :=
     pullback.map f qξ f qK (𝟙 S.X) eSpec.inv (𝟙 (Spec (.of S.R))) (by simp) hq'
   have : IsIso pToGen :=
     pullback.map_isIso f qξ f qK (𝟙 S.X) eSpec.inv (𝟙 (Spec (.of S.R))) (by simp) hq'
-  let eFiber : pullback f qξ ≅ S.genericFiber := asIso pToGen
+  let eFiber : Limits.pullback f qξ ≅ S.genericFiber := asIso pToGen
   have hbase : eFiber.hom ≫ gK = gξ ≫ eSpec.inv := by
     change pullback.map f qξ f qK (𝟙 S.X) eSpec.inv (𝟙 (Spec (.of S.R))) (by simp) hq' ≫
       pullback.snd f qK = pullback.snd f qξ ≫ eSpec.inv

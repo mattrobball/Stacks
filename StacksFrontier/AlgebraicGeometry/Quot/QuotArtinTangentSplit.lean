@@ -34,24 +34,26 @@ on the morphism of `D`, at the test schemes `Spec k` and `Spec k[V]`.
   `Spec k[W] ⟶ Spec k[V]` carries the square-zero function of `v` to that of `f v`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The spectra `Spec k[V]` as objects of the site -/
 
 section Objects
 
-variable (hS) {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
+variable (hS) {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- `Spec k[V]`, as an object of the site over `S`. -/
 abbrev sqObj (V : FGModuleCat.{u} k) : BigFppfOver B S hS :=
@@ -68,7 +70,7 @@ abbrev sqMap {V W : FGModuleCat.{u} k} (f : V ⟶ W) : sqObj hS toS hk W ⟶ sqO
 /-- The retraction `Spec k[V] ⟶ Spec k` of the inclusion `k ⟶ k[V]`. -/
 def sqRetraction (V : FGModuleCat.{u} k) : sqObj hS toS hk V ⟶ algebraOver k B S hS toS hk :=
   Over.homMk (ObjectProperty.homMk
-    (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj V).obj))) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj V).obj))) :
       B.obj ((fgSiteModule B hk).obj V).property ⟶ B.obj hk) (by
     apply ObjectProperty.hom_ext
     rfl)
@@ -78,28 +80,28 @@ theorem sqArrow_sqRetraction (V : FGModuleCat.{u} k) :
     sqArrow hS toS hk V ≫ sqRetraction hS toS hk V = 𝟙 _ := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom k k
       ((fgSiteModule B hk).obj V).obj).toRingHom) ≫
-    Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj V).obj)) = 𝟙 _
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj V).obj)) = 𝟙 _
+  rw [← AlgebraicGeometry.Spec.map_comp]
   have h : CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj V).obj) ≫
       CommRingCat.ofHom (TrivSqZeroExt.fstHom k k ((fgSiteModule B hk).obj V).obj).toRingHom =
         𝟙 (CommRingCat.of k) := by
     apply CommRingCat.hom_ext
     ext a
     simp
-  rw [h, Spec.map_id]
+  rw [h, AlgebraicGeometry.Spec.map_id]
 
 /-- The retractions commute with `Spec k[W] ⟶ Spec k[V]`. -/
 theorem sqMap_sqRetraction {V W : FGModuleCat.{u} k} (f : V ⟶ W) :
     sqMap hS toS hk f ≫ sqRetraction hS toS hk V = sqRetraction hS toS hk W := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (TrivSqZeroExt.map ((fgSiteModule B hk).map f).hom.hom).toRingHom) ≫
-    Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj V).obj)) =
-      Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj W).obj))
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj V).obj)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom k ((fgSiteModule B hk).obj W).obj))
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
   ext a
@@ -126,7 +128,7 @@ abbrev morphismCoherentSituation : CoherentSituation B S hS :=
 
 variable (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
   [hY : ∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
-  {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
+  {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-! ### The global functions of `Spec k` and `Spec k[V]` -/
 
@@ -151,13 +153,13 @@ def sqσ {V W : FGModuleCat.{u} k} (f : V ⟶ W) : D.sqT ι toS hk W ⟶ D.sqT �
 omit hY in
 /-- The scheme underlying the test scheme `Spec k` is `Spec k`. -/
 theorem toScheme_sq₀ :
-    (BigFppfOver.toScheme B S hS).obj (D.sq₀ ι toS hk).left = Spec (.of k) := rfl
+    (BigFppfOver.toScheme B S hS).obj (D.sq₀ ι toS hk).left = AlgebraicGeometry.Spec (.of k) := rfl
 
 omit hY in
 /-- The scheme underlying the test scheme `Spec k[V]` is `Spec k[V]`. -/
 theorem toScheme_sqT (V : FGModuleCat.{u} k) :
     (BigFppfOver.toScheme B S hS).obj (D.sqT ι toS hk V).left =
-      Spec (squareZeroRing k ((fgSiteModule B hk).obj V).obj) := rfl
+      AlgebraicGeometry.Spec (squareZeroRing k ((fgSiteModule B hk).obj V).obj) := rfl
 
 /-- The identification of `k` with the global functions of `Spec k`. -/
 def sqRing₀ : k ≃+* D.morphismCoherentSituation.testRing (D.sq₀ ι toS hk) :=
@@ -404,13 +406,13 @@ abbrev sqLinear : Linear k (Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).
   retractionLinear B S hS (X₀ := D.space (D.sq₀ ι toS hk)) (D.sqScalars₀ ι toS hk)
 
 /-- The scheme underlying the test scheme `Spec k` is affine. -/
-instance isAffine_sq₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj (D.sq₀ ι toS hk).left) :=
-  inferInstanceAs (IsAffine (Spec (.of k)))
+instance isAffine_sq₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.sq₀ ι toS hk).left) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))
 
 /-- The scheme underlying the test scheme `Spec k[V]` is affine. -/
 instance isAffine_sqT (V : FGModuleCat.{u} k) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (D.sqT ι toS hk V).left) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.sqT ι toS hk V).left) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 include hY in
 /-- `X_{k[V]}` is a split square-zero thickening of `X_k` by `V`. -/
@@ -431,7 +433,7 @@ def sqExtension (V : FGModuleCat.{u} k)
         (D.space (D.sqT ι toS hk V)).property)
     (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property)
     (ψ : (modulePullback B S hS (D.relativeMap (D.sqβ ι toS hk V))).obj G ≅ G₀)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).property
       (D.projection (D.sqT ι toS hk V)).hom G) :
     letI := D.sqLinear ι toS hk
@@ -449,7 +451,7 @@ theorem sqExtension_p (V : FGModuleCat.{u} k)
         (D.space (D.sqT ι toS hk V)).property)
     (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property)
     (ψ : (modulePullback B S hS (D.relativeMap (D.sqβ ι toS hk V))).obj G ≅ G₀)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).property
       (D.projection (D.sqT ι toS hk V)).hom G) :
     letI := D.sqLinear ι toS hk
@@ -465,7 +467,7 @@ theorem sqExtension_μ (V : FGModuleCat.{u} k)
         (D.space (D.sqT ι toS hk V)).property)
     (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property)
     (ψ : (modulePullback B S hS (D.relativeMap (D.sqβ ι toS hk V))).obj G ≅ G₀)
-    (hG : G.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).property
       (D.projection (D.sqT ι toS hk V)).hom G)
     (v : ↥V) :
@@ -517,3 +519,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

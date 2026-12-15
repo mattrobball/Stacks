@@ -2,11 +2,13 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.AdicQuotientKernelBound
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -19,14 +21,15 @@ For a coherent `𝓘`-adic system `(F_n)` and a quasi-coherent sheaf of ideals `
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 𝓚 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -76,10 +79,10 @@ abbrev C1573.quotientSystem (E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF) (e : 
     ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF :=
   E ⋙ smallEtaleAdicQuotientFunctor B S hS F hF 𝓚 e
 
-variable [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+variable [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
 
 /-- **`(F_n / 𝓚^e F_n)_n` is a coherent `𝓘`-adic system.** -/
-theorem C1573.isCoherentAdicSystem_quotientSystem (hK : 𝓚.toSheafOfModules.IsQuasicoherentOnSite)
+theorem C1573.isCoherentAdicSystem_quotientSystem (hK : (SheafOfModules.IsQuasicoherentOnSite 𝓚.toSheafOfModules))
     {E : ℕᵒᵖ ⥤ Modules.{u, u} B S hS F hF} (hE : IsCoherentAdicSystem B S hS F hF 𝓘 E) (e : ℕ) :
     IsCoherentAdicSystem B S hS F hF 𝓘 (quotientSystem B S hS F hF 𝓚 E e) := by
   refine ⟨fun n => isCoherent_idealPowerQuotient B S hS F hF 𝓚 hK _ (hE.1 n) e, fun n => ?_,
@@ -116,3 +119,4 @@ theorem C1573.isCoherentAdicSystem_quotientSystem (hK : 𝓚.toSheafOfModules.Is
 end AlgebraicGeometry.Space
 
 end
+end Stacks

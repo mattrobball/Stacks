@@ -94,18 +94,20 @@ general strictly larger than the index at which the kernel itself first descends
 * [Stacks Project, Tag 09UA](https://stacks.math.columbia.edu/tag/09UA)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -115,12 +117,12 @@ universe v u
 
 section Comparison
 
-variable {S₀ X₀ Y₀ T T' T'' : Scheme.{u}} {s : T ⟶ S₀} {s' : T' ⟶ S₀} {s'' : T'' ⟶ S₀}
+variable {S₀ X₀ Y₀ T T' T'' : AlgebraicGeometry.Scheme.{u}} {s : T ⟶ S₀} {s' : T' ⟶ S₀} {s'' : T'' ⟶ S₀}
   {u : T' ⟶ T} {v : T'' ⟶ T'} {w : T'' ⟶ T}
 
 /-- The comparison `X₀ ×_{S₀} T' ⟶ X₀ ×_{S₀} T` attached to a factorisation `u ≫ s = s'` of a
 morphism `s' : T' ⟶ S₀` through `s : T ⟶ S₀`. -/
-def baseChangeStage (x : X₀ ⟶ S₀) (hu : u ≫ s = s') : pullback x s' ⟶ pullback x s :=
+def baseChangeStage (x : X₀ ⟶ S₀) (hu : u ≫ s = s') : Limits.pullback x s' ⟶ Limits.pullback x s :=
   pullback.map x s' x s (𝟙 X₀) u (𝟙 S₀) (by simp) (by simp [hu])
 
 @[reassoc (attr := simp)]
@@ -142,8 +144,8 @@ lemma baseChangeStage_comp (x : X₀ ⟶ S₀) (hu : u ≫ s = s') (hv : v ≫ s
 /-- The comparison `X_{T'} ×_{T'} Y_{T'} ⟶ X_T ×_T Y_T` of the fibre products of two base
 changes, attached to a factorisation `u ≫ s = s'`. -/
 def baseChangeProduct (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀) (hu : u ≫ s = s') :
-    pullback (pullback.snd x s') (pullback.snd y s') ⟶
-      pullback (pullback.snd x s) (pullback.snd y s) :=
+    Limits.pullback (pullback.snd x s') (pullback.snd y s') ⟶
+      Limits.pullback (pullback.snd x s) (pullback.snd y s) :=
   pullback.map _ _ _ _ (baseChangeStage x hu) (baseChangeStage y hu) u
     (baseChangeStage_snd x hu).symm (baseChangeStage_snd y hu).symm
 
@@ -172,12 +174,12 @@ end Comparison
 
 section Functoriality
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- The complex `L pr_{12}^*K ⊗^𝐋 L pr_{23}^*K'` transported along isomorphisms of `K` and
 `K'`. -/
-def fourierMukaiConvolutionTensorMapIso {K₁ K₂ : DerivedCategory (pullback f g).Modules}
-    (eK : K₁ ≅ K₂) {K'₁ K'₂ : DerivedCategory (pullback g h).Modules} (eK' : K'₁ ≅ K'₂) :
+def fourierMukaiConvolutionTensorMapIso {K₁ K₂ : DerivedCategory (Limits.pullback f g).Modules}
+    (eK : K₁ ≅ K₂) {K'₁ K'₂ : DerivedCategory (Limits.pullback g h).Modules} (eK' : K'₁ ≅ K'₂) :
     fourierMukaiConvolutionTensor f g h K₁ K'₁ ≅ fourierMukaiConvolutionTensor f g h K₂ K'₂ :=
   ((derivedTensorProductFunctor (fourierMukaiTripleProduct f g h).toRingedSpace.sheaf).flip.obj
         ((derivedPullback (fourierMukaiPr23 f g h).toLRSHom.toShHom).obj K'₁)).mapIso
@@ -188,8 +190,8 @@ def fourierMukaiConvolutionTensorMapIso {K₁ K₂ : DerivedCategory (pullback f
 
 /-- **The convolution kernel of [Stacks, Tag 0FYS] transported along isomorphisms of its two
 arguments.** -/
-def fourierMukaiConvolutionMapIso {K₁ K₂ : DerivedCategory (pullback f g).Modules} (eK : K₁ ≅ K₂)
-    {K'₁ K'₂ : DerivedCategory (pullback g h).Modules} (eK' : K'₁ ≅ K'₂) :
+def fourierMukaiConvolutionMapIso {K₁ K₂ : DerivedCategory (Limits.pullback f g).Modules} (eK : K₁ ≅ K₂)
+    {K'₁ K'₂ : DerivedCategory (Limits.pullback g h).Modules} (eK' : K'₁ ≅ K'₂) :
     fourierMukaiConvolution f g h K₁ K'₁ ≅ fourierMukaiConvolution f g h K₂ K'₂ :=
   (derivedPushforward (fourierMukaiPr13 f g h).toLRSHom.toShHom).mapIso
     (fourierMukaiConvolutionTensorMapIso f g h eK eK')
@@ -204,15 +206,15 @@ object of `D(𝒪_{X ×_S Y})` is the derived pullback of a perfect object of
 `D(𝒪_{X_i ×_{S_i} Y_i})` for some stage `i ≥ 0`. -/
 abbrev PerfectDescendsAlongBaseChangedTower : Prop :=
   ∀ {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation.{v, u} I)
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base),
-    Smooth x → IsProper x → Smooth y → IsProper y →
-    ∀ E : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base),
+    AlgebraicGeometry.Smooth x → AlgebraicGeometry.IsProper x → AlgebraicGeometry.Smooth y → AlgebraicGeometry.IsProper y →
+    ∀ E : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules,
-      IsPerfect (X := (pullback (pullback.snd x (D.projection D.base))
+      IsPerfect (X := (Limits.pullback (pullback.snd x (D.projection D.base))
         (pullback.snd y (D.projection D.base))).toRingedSpace) E →
-      ∃ (i : I) (hi : D.base ≤ i) (Ei : DerivedCategory (pullback
+      ∃ (i : I) (hi : D.base ≤ i) (Ei : DerivedCategory (Limits.pullback
         (pullback.snd x (D.transition hi)) (pullback.snd y (D.transition hi))).Modules),
-        IsPerfect (X := (pullback (pullback.snd x (D.transition hi))
+        IsPerfect (X := (Limits.pullback (pullback.snd x (D.transition hi))
           (pullback.snd y (D.transition hi))).toRingedSpace) Ei ∧
           Nonempty ((derivedPullback (baseChangeProduct x y
             (D.projection_comp_transition hi)).toLRSHom.toShHom).obj Ei ≅ E)
@@ -223,13 +225,13 @@ objects of `D(𝒪_{X_i ×_{S_i} Y_i})` whose derived pullbacks to `X ×_S Y` ar
 have isomorphic derived pullbacks to `X_j ×_{S_j} Y_j` for some `j ≥ i`. -/
 abbrev PerfectIsoDescendsAlongBaseChangedTower : Prop :=
   ∀ {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation.{v, u} I)
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base),
-    Smooth x → IsProper x → Smooth y → IsProper y →
-    ∀ (i : I) (hi : D.base ≤ i) (E F : DerivedCategory (pullback
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base),
+    AlgebraicGeometry.Smooth x → AlgebraicGeometry.IsProper x → AlgebraicGeometry.Smooth y → AlgebraicGeometry.IsProper y →
+    ∀ (i : I) (hi : D.base ≤ i) (E F : DerivedCategory (Limits.pullback
       (pullback.snd x (D.transition hi)) (pullback.snd y (D.transition hi))).Modules),
-      IsPerfect (X := (pullback (pullback.snd x (D.transition hi))
+      IsPerfect (X := (Limits.pullback (pullback.snd x (D.transition hi))
         (pullback.snd y (D.transition hi))).toRingedSpace) E →
-      IsPerfect (X := (pullback (pullback.snd x (D.transition hi))
+      IsPerfect (X := (Limits.pullback (pullback.snd x (D.transition hi))
         (pullback.snd y (D.transition hi))).toRingedSpace) F →
       Nonempty ((derivedPullback (baseChangeProduct x y
             (D.projection_comp_transition hi)).toLRSHom.toShHom).obj E ≅
@@ -246,14 +248,14 @@ abbrev PerfectIsoDescendsAlongBaseChangedTower : Prop :=
 [Stacks, Tag 0G0K] performs, stated for a tower of base changes of two fixed smooth proper
 morphisms `X₀ ⟶ S₀` and `Y₀ ⟶ S₀`. -/
 abbrev DiagonalKernelAndConvolutionBaseChange : Prop :=
-  ∀ {S₀ X₀ Y₀ T T' : Scheme.{u}} (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀) {s : T ⟶ S₀} {s' : T' ⟶ S₀}
-    {u : T' ⟶ T} (hu : u ≫ s = s'), Smooth x → IsProper x → Smooth y → IsProper y →
+  ∀ {S₀ X₀ Y₀ T T' : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀) {s : T ⟶ S₀} {s' : T' ⟶ S₀}
+    {u : T' ⟶ T} (hu : u ≫ s = s'), AlgebraicGeometry.Smooth x → AlgebraicGeometry.IsProper x → AlgebraicGeometry.Smooth y → AlgebraicGeometry.IsProper y →
     Nonempty ((derivedPullback (baseChangeProduct x x hu).toLRSHom.toShHom).obj
         (diagonalKernel (pullback.snd x s)) ≅ diagonalKernel (pullback.snd x s')) ∧
-      ∀ (K : DerivedCategory (pullback (pullback.snd x s) (pullback.snd y s)).Modules)
-        (K' : DerivedCategory (pullback (pullback.snd y s) (pullback.snd x s)).Modules),
-        IsPerfect (X := (pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K →
-        IsPerfect (X := (pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K' →
+      ∀ (K : DerivedCategory (Limits.pullback (pullback.snd x s) (pullback.snd y s)).Modules)
+        (K' : DerivedCategory (Limits.pullback (pullback.snd y s) (pullback.snd x s)).Modules),
+        IsPerfect (X := (Limits.pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K →
+        IsPerfect (X := (Limits.pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K' →
         Nonempty ((derivedPullback (baseChangeProduct x x hu).toLRSHom.toShHom).obj
             (fourierMukaiConvolution (pullback.snd x s) (pullback.snd y s)
               (pullback.snd x s) K K') ≅
@@ -265,13 +267,13 @@ abbrev DiagonalKernelAndConvolutionBaseChange : Prop :=
 `f : X ⟶ S` and `g : Y ⟶ S` smooth and proper, the first assertion is [Stacks, Tag 0FDP]
 together with [Stacks, Tag 0B6G] and the second is [Stacks, Tag 0B91]. -/
 abbrev DiagonalKernelAndConvolutionPerfect : Prop :=
-  ∀ {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S), Smooth f → IsProper f → Smooth g → IsProper g →
-    IsPerfect (X := (pullback f f).toRingedSpace) (diagonalKernel f) ∧
-      ∀ (K : DerivedCategory (pullback f g).Modules)
-        (K' : DerivedCategory (pullback g f).Modules),
-        IsPerfect (X := (pullback f g).toRingedSpace) K →
-        IsPerfect (X := (pullback g f).toRingedSpace) K' →
-        IsPerfect (X := (pullback f f).toRingedSpace)
+  ∀ {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S), AlgebraicGeometry.Smooth f → AlgebraicGeometry.IsProper f → AlgebraicGeometry.Smooth g → AlgebraicGeometry.IsProper g →
+    IsPerfect (X := (Limits.pullback f f).toRingedSpace) (diagonalKernel f) ∧
+      ∀ (K : DerivedCategory (Limits.pullback f g).Modules)
+        (K' : DerivedCategory (Limits.pullback g f).Modules),
+        IsPerfect (X := (Limits.pullback f g).toRingedSpace) K →
+        IsPerfect (X := (Limits.pullback g f).toRingedSpace) K' →
+        IsPerfect (X := (Limits.pullback f f).toRingedSpace)
           (fourierMukaiConvolution f g f K K')
 
 /-! ### Transporting the first displayed isomorphism along the tower -/
@@ -281,13 +283,13 @@ section Transport
 /-- The base-change isomorphisms turn the comparison of the diagonal kernel with the convolution
 kernel after derived pullback into the same comparison one stage up, and conversely. -/
 private lemma nonempty_pullback_iso_iff
-    (hbc : DiagonalKernelAndConvolutionBaseChange.{u}) {S₀ X₀ Y₀ T T' : Scheme.{u}}
+    (hbc : DiagonalKernelAndConvolutionBaseChange.{u}) {S₀ X₀ Y₀ T T' : AlgebraicGeometry.Scheme.{u}}
     (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀) {s : T ⟶ S₀} {s' : T' ⟶ S₀} {u : T' ⟶ T} (hu : u ≫ s = s')
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    (K : DerivedCategory (pullback (pullback.snd x s) (pullback.snd y s)).Modules)
-    (K' : DerivedCategory (pullback (pullback.snd y s) (pullback.snd x s)).Modules)
-    (hK : IsPerfect (X := (pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K)
-    (hK' : IsPerfect (X := (pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K') :
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    (K : DerivedCategory (Limits.pullback (pullback.snd x s) (pullback.snd y s)).Modules)
+    (K' : DerivedCategory (Limits.pullback (pullback.snd y s) (pullback.snd x s)).Modules)
+    (hK : IsPerfect (X := (Limits.pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K)
+    (hK' : IsPerfect (X := (Limits.pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K') :
     Nonempty ((derivedPullback (baseChangeProduct x x hu).toLRSHom.toShHom).obj
         (diagonalKernel (pullback.snd x s)) ≅
       (derivedPullback (baseChangeProduct x x hu).toLRSHom.toShHom).obj
@@ -304,13 +306,13 @@ private lemma nonempty_pullback_iso_iff
 /-- **The two sides of the first displayed isomorphism of [Stacks, Tag 0G0I], compared after
 derived pullback along the comparison of the tower.** -/
 lemma nonempty_pullback_iso_of_diagonal_iso
-    (hbc : DiagonalKernelAndConvolutionBaseChange.{u}) {S₀ X₀ Y₀ T T' : Scheme.{u}}
+    (hbc : DiagonalKernelAndConvolutionBaseChange.{u}) {S₀ X₀ Y₀ T T' : AlgebraicGeometry.Scheme.{u}}
     (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀) {s : T ⟶ S₀} {s' : T' ⟶ S₀} {u : T' ⟶ T} (hu : u ≫ s = s')
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    (K : DerivedCategory (pullback (pullback.snd x s) (pullback.snd y s)).Modules)
-    (K' : DerivedCategory (pullback (pullback.snd y s) (pullback.snd x s)).Modules)
-    (hK : IsPerfect (X := (pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K)
-    (hK' : IsPerfect (X := (pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K')
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    (K : DerivedCategory (Limits.pullback (pullback.snd x s) (pullback.snd y s)).Modules)
+    (K' : DerivedCategory (Limits.pullback (pullback.snd y s) (pullback.snd x s)).Modules)
+    (hK : IsPerfect (X := (Limits.pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K)
+    (hK' : IsPerfect (X := (Limits.pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K')
     (e : Nonempty (diagonalKernel (pullback.snd x s') ≅
       fourierMukaiConvolution (pullback.snd x s') (pullback.snd y s') (pullback.snd x s')
         ((derivedPullback (baseChangeProduct x y hu).toLRSHom.toShHom).obj K)
@@ -325,13 +327,13 @@ lemma nonempty_pullback_iso_of_diagonal_iso
 /-- **The first displayed isomorphism of [Stacks, Tag 0G0I] descends through the comparison of
 the tower.** -/
 lemma nonempty_diagonal_iso_of_pullback_iso
-    (hbc : DiagonalKernelAndConvolutionBaseChange.{u}) {S₀ X₀ Y₀ T T' : Scheme.{u}}
+    (hbc : DiagonalKernelAndConvolutionBaseChange.{u}) {S₀ X₀ Y₀ T T' : AlgebraicGeometry.Scheme.{u}}
     (x : X₀ ⟶ S₀) (y : Y₀ ⟶ S₀) {s : T ⟶ S₀} {s' : T' ⟶ S₀} {u : T' ⟶ T} (hu : u ≫ s = s')
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    (K : DerivedCategory (pullback (pullback.snd x s) (pullback.snd y s)).Modules)
-    (K' : DerivedCategory (pullback (pullback.snd y s) (pullback.snd x s)).Modules)
-    (hK : IsPerfect (X := (pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K)
-    (hK' : IsPerfect (X := (pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K')
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    (K : DerivedCategory (Limits.pullback (pullback.snd x s) (pullback.snd y s)).Modules)
+    (K' : DerivedCategory (Limits.pullback (pullback.snd y s) (pullback.snd x s)).Modules)
+    (hK : IsPerfect (X := (Limits.pullback (pullback.snd x s) (pullback.snd y s)).toRingedSpace) K)
+    (hK' : IsPerfect (X := (Limits.pullback (pullback.snd y s) (pullback.snd x s)).toRingedSpace) K')
     (e : Nonempty ((derivedPullback (baseChangeProduct x x hu).toLRSHom.toShHom).obj
         (diagonalKernel (pullback.snd x s)) ≅
       (derivedPullback (baseChangeProduct x x hu).toLRSHom.toShHom).obj
@@ -358,15 +360,15 @@ for the derived pullbacks of `Ki` and `Ki'` to that stage. -/
 lemma exists_stage_diagonal_iso (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{v, u})
     (hbc : DiagonalKernelAndConvolutionBaseChange.{u})
     (hperf : DiagonalKernelAndConvolutionPerfect.{u})
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y] (i : I) (hi : D.base ≤ i)
-    (Ki : DerivedCategory (pullback (pullback.snd x (D.transition hi))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y] (i : I) (hi : D.base ≤ i)
+    (Ki : DerivedCategory (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).Modules)
-    (Ki' : DerivedCategory (pullback (pullback.snd y (D.transition hi))
+    (Ki' : DerivedCategory (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).Modules)
-    (hKi : IsPerfect (X := (pullback (pullback.snd x (D.transition hi))
+    (hKi : IsPerfect (X := (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).toRingedSpace) Ki)
-    (hKi' : IsPerfect (X := (pullback (pullback.snd y (D.transition hi))
+    (hKi' : IsPerfect (X := (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).toRingedSpace) Ki')
     (e : Nonempty (diagonalKernel (pullback.snd x (D.projection D.base)) ≅
       fourierMukaiConvolution (pullback.snd x (D.projection D.base))
@@ -398,7 +400,7 @@ lemma exists_stage_diagonal_iso (h09RFiso : PerfectIsoDescendsAlongBaseChangedTo
 
 /-- **The cocycle identity of the tower of fibre products along the situation.** Comparing the
 limit to the stage `j` and then the stage `j` to the stage `i` is comparing the limit to `i`. -/
-lemma baseChangeProduct_projection_transition {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base)
+lemma baseChangeProduct_projection_transition {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base)
     (y : Y₀ ⟶ D.stage D.base) {i j : I} (hi : D.base ≤ i) (hij : i ≤ j) :
     baseChangeProduct x y (D.projection_comp_transition (hi.trans hij)) ≫
         baseChangeProduct x y (D.transition_comp_transition hi hij) =
@@ -409,11 +411,11 @@ lemma baseChangeProduct_projection_transition {X₀ Y₀ : Scheme.{u}} (x : X₀
 
 /-- **Transporting an object from a stage to a later stage does not change its derived pullback
 to the limit.** -/
-lemma nonempty_limitPullback_iso_transition {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base)
+lemma nonempty_limitPullback_iso_transition {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base)
     (y : Y₀ ⟶ D.stage D.base) {i j : I} (hi : D.base ≤ i) (hij : i ≤ j)
-    (Ki : DerivedCategory (pullback (pullback.snd x (D.transition hi))
+    (Ki : DerivedCategory (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).Modules)
-    {K : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    {K : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules}
     (e : Nonempty ((derivedPullback (baseChangeProduct x y
       (D.projection_comp_transition hi)).toLRSHom.toShHom).obj Ki ≅ K)) :
@@ -433,20 +435,20 @@ lemma exists_isRelativeEquivalenceKernel_of_stage
     (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{v, u})
     (hbc : DiagonalKernelAndConvolutionBaseChange.{u})
     (hperf : DiagonalKernelAndConvolutionPerfect.{u})
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    {K : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    {K : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules}
-    {K' : DerivedCategory (pullback (pullback.snd y (D.projection D.base))
+    {K' : DerivedCategory (Limits.pullback (pullback.snd y (D.projection D.base))
       (pullback.snd x (D.projection D.base))).Modules}
     (i : I) (hi : D.base ≤ i)
-    (Ki : DerivedCategory (pullback (pullback.snd x (D.transition hi))
+    (Ki : DerivedCategory (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).Modules)
-    (Ki' : DerivedCategory (pullback (pullback.snd y (D.transition hi))
+    (Ki' : DerivedCategory (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).Modules)
-    (hKi : IsPerfect (X := (pullback (pullback.snd x (D.transition hi))
+    (hKi : IsPerfect (X := (Limits.pullback (pullback.snd x (D.transition hi))
       (pullback.snd y (D.transition hi))).toRingedSpace) Ki)
-    (hKi' : IsPerfect (X := (pullback (pullback.snd y (D.transition hi))
+    (hKi' : IsPerfect (X := (Limits.pullback (pullback.snd y (D.transition hi))
       (pullback.snd x (D.transition hi))).toRingedSpace) Ki')
     (eKi : Nonempty ((derivedPullback (baseChangeProduct x y
       (D.projection_comp_transition hi)).toLRSHom.toShHom).obj Ki ≅ K))
@@ -458,7 +460,7 @@ lemma exists_isRelativeEquivalenceKernel_of_stage
     (e₂ : Nonempty (diagonalKernel (pullback.snd y (D.projection D.base)) ≅
       fourierMukaiConvolution (pullback.snd y (D.projection D.base))
         (pullback.snd x (D.projection D.base)) (pullback.snd y (D.projection D.base)) K' K)) :
-    ∃ (j : I) (hj : D.base ≤ j) (Kj : DerivedCategory (pullback
+    ∃ (j : I) (hj : D.base ≤ j) (Kj : DerivedCategory (Limits.pullback
       (pullback.snd x (D.transition hj)) (pullback.snd y (D.transition hj))).Modules),
       IsRelativeEquivalenceKernel (pullback.snd x (D.transition hj))
         (pullback.snd y (D.transition hj)) Kj := by
@@ -537,13 +539,13 @@ theorem exists_isRelativeEquivalenceKernel_of_descentSituation
     (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{v, u})
     (hbc : DiagonalKernelAndConvolutionBaseChange.{u})
     (hperf : DiagonalKernelAndConvolutionPerfect.{u})
-    {X₀ Y₀ : Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
-    [Smooth x] [IsProper x] [Smooth y] [IsProper y]
-    {K : DerivedCategory (pullback (pullback.snd x (D.projection D.base))
+    {X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (x : X₀ ⟶ D.stage D.base) (y : Y₀ ⟶ D.stage D.base)
+    [AlgebraicGeometry.Smooth x] [AlgebraicGeometry.IsProper x] [AlgebraicGeometry.Smooth y] [AlgebraicGeometry.IsProper y]
+    {K : DerivedCategory (Limits.pullback (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base))).Modules}
     (hK : IsRelativeEquivalenceKernel (pullback.snd x (D.projection D.base))
       (pullback.snd y (D.projection D.base)) K) :
-    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (pullback
+    ∃ (i : I) (hi : D.base ≤ i) (Ki : DerivedCategory (Limits.pullback
       (pullback.snd x (D.transition hi)) (pullback.snd y (D.transition hi))).Modules),
       IsRelativeEquivalenceKernel (pullback.snd x (D.transition hi))
         (pullback.snd y (D.transition hi)) Ki := by
@@ -568,3 +570,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

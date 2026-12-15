@@ -35,15 +35,17 @@ The three implications are
 * [Stacks Project, Tag 0855](https://stacks.math.columbia.edu/tag/0855)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0855.** Let `X` be a quasi-compact and quasi-separated algebraic space over `S` and
 let `U ⊆ X` be an open subspace.  The following are equivalent:
@@ -53,7 +55,7 @@ let `U ⊆ X` be an open subspace.  The following are equivalent:
 3. there exists a finite type quasi-coherent sheaf of ideals `ℐ ⊆ 𝒪_X` such that
    `|X| ∖ |U| = |V(ℐ)|`. -/
 @[stacks 0855]
-theorem tfae_isQuasiCompact_openSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem tfae_isQuasiCompact_openSubspace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U) :
@@ -70,3 +72,4 @@ theorem tfae_isQuasiCompact_openSubspace (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

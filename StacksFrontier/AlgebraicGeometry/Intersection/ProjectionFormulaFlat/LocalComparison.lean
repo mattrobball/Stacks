@@ -84,7 +84,7 @@ attribute [local instance 100000] HasDerivedCategory.standard
 at a point of both supports the stalk of `Tor₀` is the tensor product of the two stalks over the
 local ring (Stacks 0AZT), which is nonzero by Nakayama's lemma. -/
 theorem supp_inter_subset_supp_torSheaf_zero {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F G : X.Modules) [F.IsCoherent] [G.IsCoherent] :
+    (F G : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] :
     SheafOfModules.supp F ∩ SheafOfModules.supp G ⊆ SheafOfModules.supp (torSheaf X F G 0) := by
   rintro x ⟨hxF, hxG⟩
   have : F.IsFiniteType := isFiniteType_of_isCoherent F
@@ -92,9 +92,9 @@ theorem supp_inter_subset_supp_torSheaf_zero {X : Scheme.{u}} [IsLocallyNoetheri
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   have hFfin : Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F x
+    SheafOfModules.finite_stalk X.sheaf F x
   have hGfin : Module.Finite (X.presheaf.stalk x) (G.presheaf.stalk x) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf G x
+    SheafOfModules.finite_stalk X.sheaf G x
   have hFnt : Nontrivial (F.presheaf.stalk x) :=
     (SheafOfModules.mem_supp_iff_nontrivial_stalk F x).mp hxF
   have hGnt : Nontrivial (G.presheaf.stalk x) :=
@@ -121,16 +121,16 @@ schemes, `ℱ` a coherent `𝒪_X`-module and `𝒢` a coherent `𝒪_Y`-module,
 over which the support of `ℱ` has finite fibre. Then `f_* Torᵢ^{𝒪_X}(ℱ, f^*𝒢)` and
 `Torᵢ^{𝒪_Y}(f_*ℱ, 𝒢)` have the same multiplicity at `y`. -/
 theorem sheafMultiplicity_pushforward_torSheaf_eq {X Y : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f] [IsProper f] (F : X.Modules) [F.IsCoherent]
-    (G : Y.Modules) [G.IsCoherent] (y : Y)
+    [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f] [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)] (y : Y)
     (hfin : {x : X | f x = y ∧ x ∈ SheafOfModules.supp F}.Finite) (i : ℕ) :
     sheafMultiplicity ((Scheme.Modules.pushforward f).obj
         (torSheaf X F ((Scheme.Modules.pullback f).obj G) i)) y =
       sheafMultiplicity (torSheaf Y ((Scheme.Modules.pushforward f).obj F) G i) y := by
-  obtain ⟨F'', hF'', ⟨e⟩⟩ := exists_isCoherent_pushforward_iso_subschemeι_annihilatorIdeal F
-  set ι := (annihilatorIdeal F).subschemeι with hι
+  obtain ⟨F'', hF'', ⟨e⟩⟩ := AlgebraicGeometry.exists_isCoherent_pushforward_iso_subschemeι_annihilatorIdeal F
+  set ι := (AlgebraicGeometry.annihilatorIdeal F).subschemeι with hι
   have hrange : Set.range ι.base = SheafOfModules.supp F := by
-    rw [hι, Scheme.IdealSheafData.range_subschemeι, supp_eq_support_annihilatorIdeal F]
+    rw [hι, Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.supp_eq_support_annihilatorIdeal F]
   -- the fibre of the scheme-theoretic support over `y` is finite
   have hfin' : ((ι ≫ f) ⁻¹' {y}).Finite := by
     refine Set.Finite.of_finite_image ?_ ι.isClosedEmbedding.injective.injOn
@@ -145,14 +145,14 @@ theorem sheafMultiplicity_pushforward_torSheaf_eq {X Y : Scheme.{u}} [IsLocallyN
   set j : (ι ⁻¹ᵁ U).toScheme ⟶ U.toScheme := ι ∣_ U with hj
   have hjf : j ≫ f' = (ι ≫ f) ∣_ V := (morphismRestrict_comp ι f V).symm
   have : IsAffineHom (j ≫ f') := by rw [hjf]; exact hV.toIsAffineHom
-  have : IsLocallyNoetherian (annihilatorIdeal F).subscheme :=
-    isLocallyNoetherian_of_isClosedImmersion ι
+  have : IsLocallyNoetherian (AlgebraicGeometry.annihilatorIdeal F).subscheme :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion ι
   set F₃ := (Scheme.Modules.pullback (ι ⁻¹ᵁ U).ι).obj F'' with hF₃
-  have : F''.IsCoherent := hF''
-  have hF₃c : F₃.IsCoherent := isCoherent_pullback _ F''
+  have : (Root.SheafOfModules.IsCoherent F'') := hF''
+  have hF₃c : (Root.SheafOfModules.IsCoherent F₃) := AlgebraicGeometry.isCoherent_pullback _ F''
   have hF₃q : F₃.IsQuasicoherent := isQuasicoherent_of_isCoherent F₃
   set G' := (Scheme.Modules.pullback V.ι).obj G with hG'
-  have hG'c : G'.IsCoherent := isCoherent_pullback _ G
+  have hG'c : (Root.SheafOfModules.IsCoherent G') := AlgebraicGeometry.isCoherent_pullback _ G
   have hG'q : G'.IsQuasicoherent := isQuasicoherent_of_isCoherent G'
   -- the restriction of `ℱ` is pushed forward from the scheme-theoretic support
   let e₁ : (Scheme.Modules.pullback U.ι).obj F ≅ (Scheme.Modules.pushforward j).obj F₃ :=
@@ -211,28 +211,28 @@ private theorem mem_supp_pullback_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (G : Y.Mo
 support of `Tor₀^{𝒪_X}(ℱ, f^*𝒢)` has delta-dimension at most `n`: that fibre lies in the support
 of `Tor₀`, whose points over `y` are generic points of its components. -/
 theorem finite_supportFibre_of_torSheaf_zero (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (hX : AlgebraicGeometry.IsRegular X) (f : X ⟶ Y) [IsProper f] (hbase : f ≫ sY = sX)
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) (G : Y.Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G) (n : ℤ)
-    (hT0 : haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) (G : Y.Modules)
+    (hG : Root.SheafOfModules.IsCoherent G) (n : ℤ)
+    (hT0 : haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
       haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
       haveI := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF
-        (isCoherent_pullback f G) 0
+        (AlgebraicGeometry.isCoherent_pullback f G) 0
       schemeDeltaDimension (fieldChowSituation K)
         ((reducedSupport (torSheaf X F ((Scheme.Modules.pullback f).obj G) 0)).subschemeι ≫ sX)
           ≤ (n : EInt))
     (y : Y) (hyG : y ∈ SheafOfModules.supp G)
     (hδ : relativeDimension (fieldChowSituation K).dimensionFunction sY y = n) :
     {x : X | f x = y ∧ x ∈ SheafOfModules.supp F}.Finite := by
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  have : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have := hF
   have := hG
   have : G.IsFiniteType := isFiniteType_of_isCoherent G
-  have : ((Scheme.Modules.pullback f).obj G).IsCoherent := isCoherent_pullback f G
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj G)) := AlgebraicGeometry.isCoherent_pullback f G
   have := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF
-    (isCoherent_pullback f G) 0
+    (AlgebraicGeometry.isCoherent_pullback f G) 0
   refine (finite_supportFibre (fieldChowSituation K) sX sY f hbase _ hT0 y hδ).subset ?_
   rintro x ⟨hxy, hxF⟩
   exact ⟨hxy, supp_inter_subset_supp_torSheaf_zero F _
@@ -245,15 +245,15 @@ nonsingular varieties over a field, `ℱ` and `𝒢` coherent, and suppose the s
 `Supp(ℱ) ∩ f⁻¹Supp(𝒢) = Supp Tor₀^{𝒪_X}(ℱ, f^*𝒢)`, and delta-dimension does not grow along `f`. -/
 theorem schemeDeltaDimension_reducedSupport_torSheaf_pushforward_le_of_bound (K : Type u)
     [Field K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
-    [IsVariety K sX] [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
     (hY : AlgebraicGeometry.IsRegular Y) (f : X ⟶ Y) [IsProper f] (hbase : f ≫ sY = sX)
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) (G : Y.Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G) (n : ℤ)
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) (G : Y.Modules)
+    (hG : Root.SheafOfModules.IsCoherent G) (n : ℤ)
     (hFn : ∀ i : ℕ,
-      haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+      haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
       haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
       haveI := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF
-        (isCoherent_pullback f G) i
+        (AlgebraicGeometry.isCoherent_pullback f G) i
       schemeDeltaDimension (fieldChowSituation K)
         ((reducedSupport (torSheaf X F ((Scheme.Modules.pullback f).obj G) i)).subschemeι ≫ sX)
           ≤ (n : EInt))
@@ -264,7 +264,7 @@ theorem schemeDeltaDimension_reducedSupport_torSheaf_pushforward_le_of_bound (K 
     schemeDeltaDimension (fieldChowSituation K)
       ((reducedSupport (torSheaf Y ((Scheme.Modules.pushforward f).obj F) G i)).subschemeι ≫ sY)
         ≤ (n : EInt) := by
-  have hlft : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  have hlft : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have := hF
@@ -272,7 +272,7 @@ theorem schemeDeltaDimension_reducedSupport_torSheaf_pushforward_le_of_bound (K 
   have : F.IsFiniteType := isFiniteType_of_isCoherent F
   have : G.IsFiniteType := isFiniteType_of_isCoherent G
   have hpF := AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f F
-  have hcG : ((Scheme.Modules.pullback f).obj G).IsCoherent := isCoherent_pullback f G
+  have hcG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj G)) := AlgebraicGeometry.isCoherent_pullback f G
   have := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF hcG 0
   have := isCoherent_torSheaf_of_isRegular Y hY ((Scheme.Modules.pushforward f).obj F) G hpF hG i
   refine schemeDeltaDimension_reducedSupport_le (fieldChowSituation K) sY _ fun y hy => ?_
@@ -296,25 +296,25 @@ At a point `y` of delta-dimension `n` outside `Supp 𝒢` both stalks vanish; at
 the fibre of `Supp ℱ` is finite and the multiplicities agree by
 `sheafMultiplicity_pushforward_torSheaf_eq`. -/
 theorem cycleAssociatedToCoherentSheaf_pushforward_torSheaf_eq (K : Type u) [Field K]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX]
-    [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
+    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX]
+    [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
     (f : X ⟶ Y) [Flat f] [IsProper f] (hbase : f ≫ sY = sX) (F : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent F) (G : Y.Modules)
-    (hG : _root_.SheafOfModules.IsCoherent G) (n : ℤ)
+    (hF : Root.SheafOfModules.IsCoherent F) (G : Y.Modules)
+    (hG : Root.SheafOfModules.IsCoherent G) (n : ℤ)
     (hFn : ∀ i : ℕ,
-      haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+      haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
       haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
       haveI := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF
-        (isCoherent_pullback f G) i
+        (AlgebraicGeometry.isCoherent_pullback f G) i
       schemeDeltaDimension (fieldChowSituation K)
         ((reducedSupport (torSheaf X F ((Scheme.Modules.pullback f).obj G) i)).subschemeι ≫ sX)
           ≤ (n : EInt))
     (i : ℕ) :
-    haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF
-      (isCoherent_pullback f G) i
+      (AlgebraicGeometry.isCoherent_pullback f G) i
     haveI := AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f
       (torSheaf X F ((Scheme.Modules.pullback f).obj G) i)
     haveI := isCoherent_torSheaf_of_isRegular Y hY ((Scheme.Modules.pushforward f).obj F) G
@@ -327,13 +327,13 @@ theorem cycleAssociatedToCoherentSheaf_pushforward_torSheaf_eq (K : Type u) [Fie
         (torSheaf Y ((Scheme.Modules.pushforward f).obj F) G i) n
         (schemeDeltaDimension_reducedSupport_torSheaf_pushforward_le_of_bound K sX sY hX hY f
           hbase F hF G hG n hFn i) := by
-  have hlft : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  have hlft : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have := hF
   have := hG
   have : G.IsFiniteType := isFiniteType_of_isCoherent G
-  have hcG : ((Scheme.Modules.pullback f).obj G).IsCoherent := isCoherent_pullback f G
+  have hcG : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj G)) := AlgebraicGeometry.isCoherent_pullback f G
   have hT := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF hcG i
   have hT0 := isCoherent_torSheaf_of_isRegular X hX F ((Scheme.Modules.pullback f).obj G) hF hcG 0
   have hpT := AlgebraicGeometry.ProperCoherenceWitness.isCoherent_pushforward f

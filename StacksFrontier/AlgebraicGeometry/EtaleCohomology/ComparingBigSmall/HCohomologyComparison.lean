@@ -45,13 +45,15 @@ and the comparison of the change of topology are stated.
 * [Stacks Project, Tag 0EWG](https://stacks.math.columbia.edu/tag/0EWG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ComparingTopologies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ComparingTopologies
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -96,3 +98,4 @@ public theorem isIso_hDerivedSmallEtaleUnit (X : (hAssociatedBigEtaleSite B).Sch
 end AlgebraicGeometry
 
 end
+end Stacks

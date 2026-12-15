@@ -65,7 +65,7 @@ comparison square of step (ii) of [Stacks, Tag 0G85] for `𝒪_X`-linear morphis
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.ModulePushforwardComparison (modulePushforwardCompToSheafIso)
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.AbelianFraction (abelianSheaf)
@@ -98,7 +98,7 @@ subset: `(i_*𝒢)(V) = 𝒢(i⁻¹V)`. -/
 public abbrev abelianClosedPushforward (Y : RingedSpace.{u, u}) (T : Set Y.carrier) :
     Sheaf (Opens.grothendieckTopology (TopCat.of T)) AddCommGrpCat.{u} ⥤
       Sheaf (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u} :=
-  (opensMap (closedSubsetInclusion Y T)).sheafPushforwardContinuous AddCommGrpCat.{u}
+  (RingedSpaceModuleAdjunction.opensMap (closedSubsetInclusion Y T)).sheafPushforwardContinuous AddCommGrpCat.{u}
     (Opens.grothendieckTopology Y.carrier)
     (Opens.grothendieckTopology (closedSubsetRingedSpace Y T).carrier)
 

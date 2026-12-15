@@ -40,9 +40,10 @@ so is the projection of each term to `𝒳`.
 * [Stacks Project, Tag 06X3](https://stacks.math.columbia.edu/tag/06X3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
@@ -55,14 +56,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 the category of tuples, fibred by the projection to `𝒳` followed by the structure functor. -/
 abbrev cechTermBased (n : ℕ) : BasedCategory.{u, u + 1} (BigFppfOver B S hS) :=
   BasedCategory.ofFunctor (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-    (CatFiberedInGroupoids.homFunctor c.hom) n ⋙ 𝒳.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n ⋙ 𝒳.val.val.p)
 
 /-- The structure functor of the degree `n` term is fibred in groupoids. -/
 theorem isFiberedInGroupoids_cechTermBased (n : ℕ) :
-    (cechTermBased B S hS c n).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (cechTermBased B S hS c n).p) :=
   Stacks.RelativeCech.tupleProjection_comp_isFiberedInGroupoids B S hS _ _ _
     𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-    (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
+    (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
       c.hom.hom.w) n
 
 /-- In degree `0`, the tuple consisting of a single object of `𝒰` with the identity comparison:
@@ -71,12 +72,12 @@ tuple is the image of the object in `𝒳`. -/
 def cechTermSingle : 𝒰.val.val ⥤ᵇ cechTermBased B S hS c 0 where
   toFunctor :=
     { obj := fun x =>
-        { target := (CatFiberedInGroupoids.homFunctor c.hom).obj x
+        { target := (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom).obj x
           source := fun _ => x
           comparison := fun _ => Iso.refl _
           comparison_lift := fun _ => IsHomLift.id rfl }
       map := fun {x y} k =>
-        { target := (CatFiberedInGroupoids.homFunctor c.hom).map k
+        { target := (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom).map k
           source := fun _ => k
           comparison_naturality := fun _ => by simp }
       map_id := fun _ => Stacks.Cech.tupleHom_ext (CategoryTheory.Functor.map_id _ _) rfl
@@ -87,17 +88,17 @@ def cechTermSingle : 𝒰.val.val ⥤ᵇ cechTermBased B S hS c 0 where
 theorem cechTermSingle_comp_coordinate :
     (cechTermSingle B S hS c).toFunctor ⋙
         Stacks.RelativeCech.Tuple.coordinate 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor c.hom) (0 : Fin 1) = 𝟭 _ :=
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) (0 : Fin 1) = 𝟭 _ :=
   rfl
 
 /-- `cechTermSingle` is an equivalence of categories. -/
 theorem isEquivalence_cechTermSingle :
     (cechTermSingle B S hS c).toFunctor.IsEquivalence := by
   have h0 := Stacks.RelativeCech.isEquivalence_coordinate_zero 𝒳.val.val.p
-    (CatFiberedInGroupoids.homFunctor c.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom)
   have h1 : ((cechTermSingle B S hS c).toFunctor ⋙
       Stacks.RelativeCech.Tuple.coordinate 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor c.hom) (0 : Fin 1)).IsEquivalence := by
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) (0 : Fin 1)).IsEquivalence := by
     rw [cechTermSingle_comp_coordinate]
     infer_instance
   exact @Functor.isEquivalence_of_comp_right _ _ _ _ _ _ _ _ h0 h1
@@ -105,20 +106,20 @@ theorem isEquivalence_cechTermSingle :
 /-- The 2-fibre product `𝒰 ×_𝒳 𝒰ₙ`, as a category over the base fibred by its canonical structure
 functor. -/
 abbrev cechTermFibreProductBased (n : ℕ) : BasedCategory.{u, u + 1} (BigFppfOver B S hS) :=
-  BasedCategory.ofFunctor (TwoFibreProductOver.structureFunctor
-    (CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p)
+  BasedCategory.ofFunctor (CategoryTheory.TwoFibreProductOver.structureFunctor
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p)
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor c.hom) n ⋙ 𝒳.val.val.p)
-    𝒳.val.val.p (CatFiberedInGroupoids.homFunctor c.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n ⋙ 𝒳.val.val.p)
+    𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom)
     (Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor c.hom) n))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n))
 
 /-- Prepending a coordinate is a 1-morphism over the base from `𝒰 ×_𝒳 𝒰ₙ` to `𝒰ₙ₊₁`. -/
 def cechTermPrepend (n : ℕ) :
     cechTermFibreProductBased B S hS c n ⥤ᵇ cechTermBased B S hS c (n + 1) where
   toFunctor := Stacks.RelativeCech.fibreProductToNerve 𝒳.val.val.p
-    (CatFiberedInGroupoids.homFunctor c.hom) n
-  w := TwoFibreProductOver.snd_comp_eq
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n
+  w := CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- **The terms of the relative Čech nerve of a 1-morphism of algebraic stacks are algebraic
 stacks.** -/
@@ -133,16 +134,16 @@ theorem isAlgebraicStack_cechTermBased (n : ℕ) :
   | succ n ih =>
     obtain ⟨_, h𝒳stack, h𝒳diag, -⟩ := 𝒳.property
     have h𝒰 : IsAlgebraicStack.{u, w} B S hS
-        (BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p)) := by
-      rw [CatFiberedInGroupoids.homFunctor_comp_p]
+        (BasedCategory.ofFunctor (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p)) := by
+      rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]
       exact 𝒰.property
     have hFP : IsAlgebraicStack.{u, w} B S hS (cechTermFibreProductBased B S hS c n) :=
       isAlgebraicStack_twoFibreProduct B S hS
-        (BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p))
+        (BasedCategory.ofFunctor (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p))
         (cechTermBased B S hS c n) 𝒳.val.val
-        ⟨CatFiberedInGroupoids.homFunctor c.hom, rfl⟩
+        ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom, rfl⟩
         ⟨Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor c.hom) n, rfl⟩
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n, rfl⟩
         h𝒳stack h𝒳diag h𝒰 ih
     exact (isAlgebraicStack_iff_of_isEquivalence.{u, u, u + 1, w} B S hS
       (cechTermPrepend B S hS c n) hFP.1
@@ -152,29 +153,29 @@ theorem isAlgebraicStack_cechTermBased (n : ℕ) :
 /-- The degree `n` term of the relative Čech nerve of `c`, as an algebraic stack over `S`. Its
 structure functor is literally the projection to `𝒳` followed by the structure functor of `𝒳`. -/
 abbrev cechTerm (n : ℕ) : AlgebraicStacks.{u, w} B S hS :=
-  ⟨CatFiberedInGroupoids.mk (cechTermBased B S hS c n)
+  ⟨CategoryTheory.CatFiberedInGroupoids.mk (cechTermBased B S hS c n)
     (isFiberedInGroupoids_cechTermBased B S hS c n), isAlgebraicStack_cechTermBased B S hS c n⟩
 
 /-- The projection of the degree `n` term of the relative Čech nerve of `c` to `𝒳`. -/
 abbrev cechProjection (n : ℕ) : cechTerm B S hS c n ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
     ⟨Stacks.RelativeCech.Tuple.projection 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor c.hom) n, rfl⟩)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom) n, rfl⟩)
 
 /-- **Smoothness cancels against an equivalence on the left.** If `e ≫ φ` is smooth and the
 functor underlying `e` is an equivalence, then `φ` is smooth. -/
 theorem isSmooth_of_isEquivalence_comp {𝒜 𝒦 𝒲 : AlgebraicStacks.{u, w} B S hS}
     (e : 𝒜 ⟶ 𝒦) (φ : 𝒦 ⟶ 𝒲)
-    (he : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom))
+    (he : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom))
     (heφ : AlgebraicStacks.IsSmooth B S hS (e ≫ φ)) : AlgebraicStacks.IsSmooth B S hS φ := by
   obtain ⟨F, hF, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒜.val.val.p 𝒦.val.val.p
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒜.val.val.p 𝒦.val.val.p
       𝒜.val.isFiberedInGroupoids 𝒦.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor e.hom) (CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p e.hom) he
   let j : 𝒦 ⟶ 𝒜 :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom ⟨F, hF⟩)
-  have hj : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor j.hom) :=
-    (CategoryTheory.Equivalence.mk (CatFiberedInGroupoids.homFunctor e.hom) F η.symm
+  have hj : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor j.hom) :=
+    (CategoryTheory.Equivalence.mk (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) F η.symm
       ε).isEquivalence_inverse
   have hje : j ≫ e ≅ 𝟙 𝒦 :=
     Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
@@ -188,9 +189,9 @@ theorem isSmooth_of_isEquivalence_comp {𝒜 𝒦 𝒲 : AlgebraicStacks.{u, w} 
 /-- The source of `c`, refibred over the base by the strict presentation
 `homFunctor c ⋙ 𝒳.val.val.p` of its structure functor. -/
 abbrev strictSource : AlgebraicStacks.{u, w} B S hS :=
-  ⟨CatFiberedInGroupoids.mk
-    (BasedCategory.ofFunctor (CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p))
-    (by rw [CatFiberedInGroupoids.homFunctor_comp_p]; exact 𝒰.val.isFiberedInGroupoids),
+  ⟨CategoryTheory.CatFiberedInGroupoids.mk
+    (BasedCategory.ofFunctor (CategoryTheory.CatFiberedInGroupoids.homFunctor c.hom ⋙ 𝒳.val.val.p))
+    (by rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p]; exact 𝒰.val.isFiberedInGroupoids),
     AlgebraicGeometry.Stack.isAlgebraicStack_ofFunctor_homFunctor_comp B S hS c⟩
 
 /-- `c`, out of the strict presentation of its source. -/
@@ -202,7 +203,7 @@ abbrev strictHom : strictSource B S hS c ⟶ 𝒳 :=
 the source of `c`. -/
 abbrev strictSourceEquiv : strictSource B S hS c ⟶ 𝒰 :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    ⟨𝟭 _, (CatFiberedInGroupoids.homFunctor_comp_p c.hom).symm⟩)
+    ⟨𝟭 _, (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p c.hom).symm⟩)
 
 /-- `c` out of the strict presentation of its source is smooth when `c` is. -/
 theorem isSmooth_strictHom (hc : AlgebraicStacks.IsSmooth B S hS c) :
@@ -238,7 +239,7 @@ theorem isSmooth_cechProjection (hc : AlgebraicStacks.IsSmooth B S hS c) (n : �
       AlgebraicStacks.isSmooth_baseChange B S hS (strictHom B S hS c)
         (cechProjection B S hS c n)
         (twoFibreProductSquareAlgebraicStacks B S hS _ _).swap
-        (Bicategory.isTwoFibreProduct_swap
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap
           (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _))
         (isSmooth_strictHom B S hS c hc)
     have hcomp := AlgebraicStacks.isSmooth_comp B S hS _ _ hsnd ih
@@ -250,3 +251,4 @@ theorem isSmooth_cechProjection (hc : AlgebraicStacks.IsSmooth B S hS c) (n : �
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

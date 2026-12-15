@@ -201,7 +201,7 @@ public theorem gradedHom_comp_pushforwardUnitRes {g' : X' ⟶ T} (hg : h ≫ g =
     (F : T.Modules) (κ : F ⟶ pushforwardUnit g) (κ' : F ⟶ pushforwardUnit g')
     (hκ : κ ≫ pushforwardUnitRes g h hg = κ') :
     gradedHom g' F κ' = (gradedHom g F κ).comp (pushforwardUnitResScale g h hg) :=
-  ((isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc_unique
+  ((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra T F).isUniversal.desc_unique
     (pushforwardUnitGradedAlgebra g') _ (pairwiseCommutes_pushforwardUnit g' F _)
     (((Category.assoc _ _ _).symm.trans
       (congrArg (· ≫ pushforwardUnitRes g h hg) (gradedHom_degree_one g F κ))).trans hκ)).symm
@@ -215,19 +215,19 @@ public theorem ofPushforwardUnit_gradedHom_app_res {g' : X' ⟶ T} (hg : h ≫ g
     (F : T.Modules) (κ : F ⟶ pushforwardUnit g) (κ' : F ⟶ pushforwardUnit g')
     (hκ : κ ≫ pushforwardUnitRes g h hg = κ')
     {U U' : T.Opens} (hU : U' ≤ U) (n : ℤ)
-    (y : ((Scheme.Modules.symmetricAlgebra T F).piece n).val.obj (op U)) :
+    (y : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F).piece n).val.obj (op U)) :
     ofPushforwardUnit g' (((gradedHom g' F κ').app n).val.app (op U')
-        (((Scheme.Modules.symmetricAlgebra T F).piece n).val.map (homOfLE hU).op y)) =
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F).piece n).val.map (homOfLE hU).op y)) =
       (h.appLE (g ⁻¹ᵁ U) (g' ⁻¹ᵁ U') (preimage_le_preimage_of_comp g h hg hU)).hom
         (ofPushforwardUnit g (((gradedHom g F κ).app n).val.app (op U) y)) := by
   refine Eq.trans (congrArg (fun Θ : SheafOfModules.GradedAlgebra.UnitalHom
-      (Scheme.Modules.symmetricAlgebra T F) (pushforwardUnitGradedAlgebra g') =>
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F) (pushforwardUnitGradedAlgebra g') =>
       ofPushforwardUnit g' ((Θ.app n).val.app (op U')
-        (((Scheme.Modules.symmetricAlgebra T F).piece n).val.map (homOfLE hU).op y)))
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F).piece n).val.map (homOfLE hU).op y)))
       (gradedHom_comp_pushforwardUnitRes g h hg F κ κ' hκ)) ?_
   refine Eq.trans (ofPushforwardUnit_pushforwardUnitRes_app g h hg (op U')
     (((gradedHom g F κ).app n).val.app (op U')
-      (((Scheme.Modules.symmetricAlgebra T F).piece n).val.map (homOfLE hU).op y))) ?_
+      (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra T F).piece n).val.map (homOfLE hU).op y))) ?_
   refine Eq.trans (congrArg (fun z => (resAppLE g h hg U').hom (ofPushforwardUnit g z))
     (PresheafOfModules.naturality_apply ((gradedHom g F κ).app n).val (homOfLE hU).op y)) ?_
   exact congrArg (fun φ : Γ(X, g ⁻¹ᵁ U) ⟶ Γ(X', g' ⁻¹ᵁ U') =>

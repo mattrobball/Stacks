@@ -73,13 +73,15 @@ than by composing the reader with the producer, which would be the same proof wi
 * [Stacks Project, Tag 0B3T](https://stacks.math.columbia.edu/tag/0B3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}}
 
@@ -142,7 +144,7 @@ of rank `r` over that open. -/
 theorem isFiniteLocallyFreeOfRank_over_of_forall_restrictIso (M : X.Modules) (V : X.Opens)
     (r : ℕ)
     (h : ∀ x : X, x ∈ V → ∃ (W : X.Opens) (_ : x ∈ W) (I : Type u) (_ : Nonempty (I ≃ Fin r)),
-      Nonempty ((restrictFunctor W.ι).obj M ≅ _root_.SheafOfModules.free.{u} I)) :
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M ≅ _root_.SheafOfModules.free.{u} I)) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (M.over V) r := by
   refine isFiniteLocallyFreeOfRank_over_of_forall_freeIso M V r fun x hx => ?_
   obtain ⟨W, hW, I, hI, ⟨e⟩⟩ := h x hx
@@ -173,7 +175,7 @@ theorem exists_restrictIso_of_isFiniteLocallyFreeOfRank_over (M : X.Modules) (V 
     (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (M.over V) r] {x : X}
     (hx : x ∈ V) :
     ∃ (W : X.Opens) (_ : x ∈ W) (I : Type u) (_ : Nonempty (I ≃ Fin r)),
-      Nonempty ((restrictFunctor W.ι).obj M ≅ _root_.SheafOfModules.free.{u} I) := by
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).obj M ≅ _root_.SheafOfModules.free.{u} I) := by
   obtain ⟨W, hW, I, hI, ⟨e⟩⟩ := exists_freeIso_of_isFiniteLocallyFreeOfRank_over M V r hx
   exact ⟨W, hW, I, hI, ⟨restrictIsoFreeOfOverIso M W I e⟩⟩
 
@@ -210,7 +212,7 @@ one of `q^*M` on `q ⁻¹ᵁ W`, which is
 theorem isFiniteLocallyFreeOfRank_over_pullback {T : Scheme.{u}} (M : X.Modules) (q : T ⟶ X)
     (V : X.Opens) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (M.over V) r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (((pullback q).obj M).over (q ⁻¹ᵁ V)) r := by
+    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (((AlgebraicGeometry.Scheme.Modules.pullback q).obj M).over (q ⁻¹ᵁ V)) r := by
   refine isFiniteLocallyFreeOfRank_over_of_forall_restrictIso _ _ r fun t ht => ?_
   obtain ⟨W, hW, I, hI, ⟨e⟩⟩ :=
     exists_restrictIso_of_isFiniteLocallyFreeOfRank_over M V r (x := q.base t) ht
@@ -219,3 +221,4 @@ theorem isFiniteLocallyFreeOfRank_over_pullback {T : Scheme.{u}} (M : X.Modules)
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

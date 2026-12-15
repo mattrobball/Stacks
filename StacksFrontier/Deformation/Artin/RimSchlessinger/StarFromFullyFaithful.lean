@@ -48,9 +48,10 @@ available there but are not used by either half.
 * [Stacks Project, Tag 0CXP](https://stacks.math.columbia.edu/tag/0CXP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -65,21 +66,21 @@ proved from the representable diagonal alone, and essential surjectivity — ass
 only remaining gap. No tag is claimed; in particular this is **not** [Stacks Project, Tag 0CXP],
 which asserts the comparison is an equivalence outright. -/
 public theorem satisfiesRSStar_of_hasRepresentableDiagonal_of_essSurj
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
-    (hdiag : Stack.HasRepresentableDiagonal B S hS 𝒳)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
+    (hdiag : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (hES :
       letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
-      ∀ {X X' Y Y' : BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
+      ∀ {X X' Y Y' : AlgebraicGeometry.BigFppfOver B S hS} (i : X ⟶ X') (f : X ⟶ Y) (a : X' ⟶ Y')
         (b : Y ⟶ Y') (w : i ≫ a = f ≫ b),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj X) →
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Y) →
-        Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i) →
-        IsPushout ((BigFppfOver.toScheme B S hS).map i)
-            ((BigFppfOver.toScheme B S hS).map f)
-            ((BigFppfOver.toScheme B S hS).map a)
-            ((BigFppfOver.toScheme B S hS).map b) →
-          (fiberSquareComparison 𝒳.val.p (chosenPullbacks 𝒳.val.p) f i b a w.symm).EssSurj) :
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj X) →
+        IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Y) →
+        Stacks.Thickenings.IsFirstOrderThickening ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) →
+        IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a)
+            ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b) →
+          (fiberSquareComparison 𝒳.val.p (CategoryTheory.Functor.chosenPullbacks 𝒳.val.p) f i b a w.symm).EssSurj) :
     SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   refine satisfiesRSStar_of_fiberSquareComparison_isEquivalence_of_isAffine_of_pair
@@ -95,3 +96,4 @@ public theorem satisfiesRSStar_of_hasRepresentableDiagonal_of_essSurj
 end Deformation.Artin
 
 end
+end Stacks

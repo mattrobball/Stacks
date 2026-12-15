@@ -35,23 +35,26 @@ consequences for K-flatness that the stalk arguments of [Stacks, Tag 06YB] and
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category C] [Abelian C] {ι : Type*} {c : ComplexShape ι}
 
 /-- A retract of an acyclic complex is acyclic: its homology is a retract of zero. -/
 theorem Acyclic.of_retract {K K' : HomologicalComplex C c} (hK' : K'.Acyclic) (i : K ⟶ K')
     (p : K' ⟶ K) (h : i ≫ p = 𝟙 K) : K.Acyclic := fun n => by
-  rw [exactAt_iff_isZero_homology]
-  have hz := (exactAt_iff_isZero_homology K' n).1 (hK' n)
-  rw [IsZero.iff_id_eq_zero, ← homologyMap_id, ← h, homologyMap_comp,
-    hz.eq_of_tgt (homologyMap i n) 0, zero_comp]
+  rw [_root_.HomologicalComplex.exactAt_iff_isZero_homology]
+  have hz := (_root_.HomologicalComplex.exactAt_iff_isZero_homology K' n).1 (hK' n)
+  rw [IsZero.iff_id_eq_zero, ← _root_.HomologicalComplex.homologyMap_id, ← h, _root_.HomologicalComplex.homologyMap_comp,
+    hz.eq_of_tgt (_root_.HomologicalComplex.homologyMap i n) 0, zero_comp]
 
 end HomologicalComplex
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D A' B' D' : Type*}
   [Category A] [Category B] [Category D] [Category A'] [Category B'] [Category D']
@@ -151,6 +154,7 @@ end Retract
 end CochainComplex.KFlatBifunctor
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 open MonoidalCategory
 
@@ -246,7 +250,7 @@ theorem kFlat_of_forall_kFlat_map_of_monoidal
     (fun i a b => (Functor.Monoidal.μIso (G i) a b).symm)
     (fun i _ _ f b => (Functor.OplaxMonoidal.δ_natural_left (G i) f b).symm)
     (fun i a _ _ g => (Functor.OplaxMonoidal.δ_natural_right (G i) a g).symm) hG
-    (fun i _ hN => hN.map (G i)) L hL
+    (fun i _ hN => (Stacks.HomologicalComplex.Acyclic.map (hM := hN) (G i))) L hL
 
 include hG in
 /-- **Left K-flatness is detected by a jointly conservative family of exact strong monoidal
@@ -271,10 +275,11 @@ theorem kFlatLeft_of_forall_kFlatLeft_map_of_monoidal
       (fun i a b => (Functor.Monoidal.μIso (G i) b a).symm)
       (fun i _ _ f b => (Functor.OplaxMonoidal.δ_natural_right (G i) b f).symm)
       (fun i a _ _ g => (Functor.OplaxMonoidal.δ_natural_left (G i) g a).symm) hG
-      (fun i _ hN => hN.map (G i)) L (fun i => (kFlatLeft_iff_kFlat_flip _ _).1 (hL i)))
+      (fun i _ hN => (Stacks.HomologicalComplex.Acyclic.map (hM := hN) (G i))) L (fun i => (kFlatLeft_iff_kFlat_flip _ _).1 (hL i)))
 
 end Family
 
 end Monoidal
 
 end CochainComplex.KFlatBifunctor
+end Stacks

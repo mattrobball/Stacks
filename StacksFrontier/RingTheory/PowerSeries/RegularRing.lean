@@ -22,11 +22,12 @@ remaining primes follows because a regular local ring is a regular ring (Tag 0AF
 * `PowerSeries.isRegularRing_of_isRegularRing`: `R⟦X⟧` is regular when `R` is.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open PowerSeries
+open _root_.PowerSeries
 
 /-- **Regularity need only be checked at the maximal ideals.** A Noetherian ring whose
 localization at every maximal ideal is a regular local ring is a regular ring: a localization at
@@ -146,3 +147,4 @@ public instance isRegularRing_of_isRegularRing [IsRegularRing R] : IsRegularRing
 end PowerSeries
 
 end
+end Stacks

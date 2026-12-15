@@ -44,27 +44,27 @@ def swapEquiv :
   (optionEquivRight k (Fin 3)).symm.trans (optionEquivLeft k (Fin 3))
 
 /-- `swapEquiv` sends the variable `Tᵢ` to the constant `Tᵢ`. -/
-theorem swapEquiv_X (i : Fin 3) : swapEquiv k (X i) = Polynomial.C (X i) := by
-  have h : (optionEquivRight k (Fin 3)).symm (X i) = X (some i) :=
+theorem swapEquiv_X (i : Fin 3) : swapEquiv k (MvPolynomial.X i) = Polynomial.C (MvPolynomial.X i) := by
+  have h : (optionEquivRight k (Fin 3)).symm (MvPolynomial.X i) = MvPolynomial.X (some i) :=
     (AlgEquiv.symm_apply_eq _).mpr (optionEquivRight_X_some k (Fin 3) i).symm
   rw [swapEquiv, AlgEquiv.trans_apply, h, optionEquivLeft_X_some]
 
 /-- `swapEquiv` sends the coefficient `t` to the variable `t`. -/
 theorem swapEquiv_C_X : swapEquiv k (C Polynomial.X) = Polynomial.X := by
-  have h : (optionEquivRight k (Fin 3)).symm (C Polynomial.X) = X none :=
+  have h : (optionEquivRight k (Fin 3)).symm (C Polynomial.X) = MvPolynomial.X none :=
     (AlgEquiv.symm_apply_eq _).mpr (optionEquivRight_X_none k (Fin 3)).symm
   rw [swapEquiv, AlgEquiv.trans_apply, h, optionEquivLeft_X_none]
 
 /-- Under `swapEquiv`, the equation of `Y` is `F₀ - t · T₀ T₁ T₂`, of degree one in `t`. -/
 theorem swapEquiv_cubicEquation :
     swapEquiv k (cubicEquation k) =
-      Polynomial.C (X 0 ^ 3 + X 1 ^ 3 + X 2 ^ 3) -
-        Polynomial.X * Polynomial.C (X 0 * X 1 * X 2) := by
+      Polynomial.C (MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 + MvPolynomial.X 2 ^ 3) -
+        Polynomial.X * Polynomial.C (MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2) := by
   simp [cubicEquation, swapEquiv_X, swapEquiv_C_X, map_sub, map_add, map_mul, map_pow]
 
 /-- No variable `Tᵢ` divides the Fermat cubic. -/
 theorem not_X_dvd_fermat (i : Fin 3) :
-    ¬ (X i : MvPolynomial (Fin 3) k) ∣ X 0 ^ 3 + X 1 ^ 3 + X 2 ^ 3 := by
+    ¬ (MvPolynomial.X i : MvPolynomial (Fin 3) k) ∣ MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 + MvPolynomial.X 2 ^ 3 := by
   rintro ⟨q, hq⟩
   -- evaluate at the point with `Tᵢ = 0` and the other two coordinates `1` and `0`
   fin_cases i
@@ -77,8 +77,8 @@ theorem not_X_dvd_fermat (i : Fin 3) :
 
 /-- The Fermat cubic and the monomial `T₀ T₁ T₂` have no common factor. -/
 theorem isRelPrime_fermat_monomial :
-    IsRelPrime (X 0 ^ 3 + X 1 ^ 3 + X 2 ^ 3 : MvPolynomial (Fin 3) k) (X 0 * X 1 * X 2) := by
-  have h : ∀ i : Fin 3, IsRelPrime (X 0 ^ 3 + X 1 ^ 3 + X 2 ^ 3 : MvPolynomial (Fin 3) k) (X i) :=
+    IsRelPrime (MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 + MvPolynomial.X 2 ^ 3 : MvPolynomial (Fin 3) k) (MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2) := by
+  have h : ∀ i : Fin 3, IsRelPrime (MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 + MvPolynomial.X 2 ^ 3 : MvPolynomial (Fin 3) k) (MvPolynomial.X i) :=
     fun i => ((MvPolynomial.prime_X (R := k) (i := i)).irreducible.isRelPrime_iff_not_dvd.mpr
       (not_X_dvd_fermat k i)).symm
   exact ((h 0).mul_right (h 1)).mul_right (h 2)
@@ -89,7 +89,7 @@ theorem prime_cubicEquation : Prime (cubicEquation k) := by
   refine (MulEquiv.irreducible_iff (swapEquiv k).toMulEquiv).mp ?_
   change Irreducible (swapEquiv k (cubicEquation k))
   rw [swapEquiv_cubicEquation]
-  have hm : (X 0 * X 1 * X 2 : MvPolynomial (Fin 3) k) ≠ 0 :=
+  have hm : (MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2 : MvPolynomial (Fin 3) k) ≠ 0 :=
     mul_ne_zero (mul_ne_zero (X_ne_zero 0) (X_ne_zero 1)) (X_ne_zero 2)
   refine Polynomial.irreducible_of_degree_eq_one_of_isRelPrime_coeff ?_ ?_
   · rw [sub_eq_add_neg, ← mul_neg, ← map_neg, mul_comm, add_comm]

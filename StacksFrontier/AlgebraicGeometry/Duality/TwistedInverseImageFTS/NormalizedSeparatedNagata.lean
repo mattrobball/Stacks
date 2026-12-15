@@ -31,7 +31,7 @@ normalization `α_W` of `ω_X^•` to the canonical `(p^! ω_S^•)|_W ≅ (W �
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ There is exactly one isomorphism `e : ω_X^• ≅ p^!_j ω_S^•` which, follow
 canonical `(p^! ω_S^•)|_W ≅ (W → S)^! ω_S^•` for every open `W` separated over `S`. -/
 theorem existsUnique_iso_upperShriekPlus_nagata
     (hωS : haveI := hp.base_noetherian; IsDualizingComplex ωS.obj.obj) (hps : IsShriekable p)
-    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : CompactificationOf (Over.mk p)) :
+    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : AlgebraicGeometry.CompactificationOf (Over.mk p)) :
     haveI := hps.target_noetherian
     ∃! e : 𝒦.complex ≅ (upperShriekPlus (ftsHomOf p hps.separatedFiniteType
         (isSeparatedFiniteType_id S) (Category.comp_id p)) j).obj ωS,
@@ -88,7 +88,7 @@ over `S`, a dualizing complex `ω_X^•` normalized relative to `ω_S^•` and a
 of the structure morphism `p`. -/
 def isoUpperShriekPlusNagata
     (hωS : haveI := hp.base_noetherian; IsDualizingComplex ωS.obj.obj) (hps : IsShriekable p)
-    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : CompactificationOf (Over.mk p)) :
+    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : AlgebraicGeometry.CompactificationOf (Over.mk p)) :
     haveI := hps.target_noetherian
     𝒦.complex ≅ (upperShriekPlus (ftsHomOf p hps.separatedFiniteType
       (isSeparatedFiniteType_id S) (Category.comp_id p)) j).obj ωS :=
@@ -98,7 +98,7 @@ def isoUpperShriekPlusNagata
 of `ω_X^•` to the canonical `(p^! ω_S^•)|_W ≅ (W → S)^! ω_S^•`. -/
 theorem isoUpperShriekPlusNagata_spec
     (hωS : haveI := hp.base_noetherian; IsDualizingComplex ωS.obj.obj) (hps : IsShriekable p)
-    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : CompactificationOf (Over.mk p))
+    (𝒦 : NormalizedOnOpens UpperShriek.nagata hp ωS) (j : AlgebraicGeometry.CompactificationOf (Over.mk p))
     (W : X.Opens) (hW : IsShriekable (W.ι ≫ p)) :
     haveI := hps.target_noetherian
     (UpperShriek.nagata.shriek W.ι (hp.isShriekable_ι W)).mapIso

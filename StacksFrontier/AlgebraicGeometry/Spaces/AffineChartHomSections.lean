@@ -26,9 +26,10 @@ quasi-coherent module is a linear map of global sections
   sections over the whole chart is the component of a morphism `M|_A ⟶ N|_A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -36,7 +37,7 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (M N : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
 
 /-- The global sections of the chart restriction of a quasi-coherent module, read as its sections
 over the étale chart that the whole chart scheme cuts out. -/
@@ -117,3 +118,4 @@ theorem exists_app_openChartOfComparisonOver_top (A : SmallEtale B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

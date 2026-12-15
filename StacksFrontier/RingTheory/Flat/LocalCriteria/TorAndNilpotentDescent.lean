@@ -394,7 +394,7 @@ If `Tor₁(κ, M) = 0`, then `Tor₁(N, M) = 0` for every `R`-module `N` of fini
 `Tor₁(N, M)` is `((Tor' (ModuleCat R) 1).obj N).obj M`, the first left derived functor of
 `- ⊗ M` evaluated at `N`. -/
 @[stacks 00MJ]
-theorem isZero_Tor'_one_of_isFiniteLength {R : Type u} [CommRing R] [IsLocalRing R]
+theorem _root_.Stacks.IsLocalRing.isZero_Tor'_one_of_isFiniteLength {R : Type u} [CommRing R] [IsLocalRing R]
     (M : ModuleCat.{u} R)
     (hM : IsZero (((Tor' (ModuleCat.{u} R) 1).obj (ModuleCat.of R (ResidueField R))).obj M))
     (N : ModuleCat.{u} R) (hN : IsFiniteLength R N) :
@@ -412,7 +412,7 @@ section
 
 namespace Stacks.Flatness.AwayAndQuotientCriterion
 
-open TensorProduct LinearMap Pointwise
+open _root_.TensorProduct LinearMap Pointwise
 
 variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M] {f : A}
 
@@ -667,7 +667,7 @@ at the powers of `f`, while `M/fM` is `QuotSMulTop f M` as a module over `A ⧸ 
 the hypotheses on `f`. `M_f` is an arbitrary localization away from `f` (`IsLocalization.Away`,
 `IsLocalizedModule`) rather than the model, `M/fM` is `QuotSMulTop f M` over `A ⧸ Ideal.span {f}`,
 and `f` a nonzerodivisor on `A` and on `M` is `IsSMulRegular A f` and `IsSMulRegular M f`."]
-theorem flat_and_faithfullyFlat_of_flat_away_of_flat_quotSMulTop
+theorem _root_.Stacks.Module.flat_and_faithfullyFlat_of_flat_away_of_flat_quotSMulTop
     {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M] (f : A)
     (Aₜ : Type*) [CommRing Aₜ] [Algebra A Aₜ] [IsLocalization.Away f Aₜ]
     (Mₜ : Type*) [AddCommGroup Mₜ] [Module A Mₜ] [Module Aₜ Mₜ] [IsScalarTower A Aₜ Mₜ]
@@ -886,7 +886,7 @@ criterion (Stacks 051I). -/
 @[stacks 051J "The ring map is `algebraMap R R'`; `M/IM` is `M ⧸ I • ⊤` with its canonical
 `R ⧸ I`-action and the base change is `R' ⊗[R] M`, acted on by `R'` through the left factor. See
 the module docstring.", ega "IV 11.4.1" "special case", ega "IV 11.4.9" "sufficiency (flat case)"]
-public theorem of_flat_quotient_of_flat_tensorProduct_of_isNilpotent_of_injective
+public theorem _root_.Stacks.Module.Flat.of_flat_quotient_of_flat_tensorProduct_of_isNilpotent_of_injective
     {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R']
     {M : Type*} [AddCommGroup M] [Module R M] (I : Ideal R)
     (hI : IsNilpotent I) (hφ : Function.Injective (algebraMap R R'))

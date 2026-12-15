@@ -84,9 +84,10 @@ again would record the same mathematics twice, and no label of the tag is unclai
 * [Stacks Project, Tag 01E5](https://stacks.math.columbia.edu/tag/01E5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
@@ -162,8 +163,8 @@ direct images, so it is the form a coherence argument on the base consumes.
 The comparison of the two indexings is `Stacks.DerivedIndexing.rightDerivedIso`. -/
 noncomputable def higherDirectImageRestrictPlusIso (f : X ⟶ S) (V : S.Opens) (p : ℕ) :
     Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι ⋙
-          (Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ) ≅
-        (Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ) ⋙
+          (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ)) ≅
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ)) ⋙
           Scheme.Modules.restrictFunctor V.ι :=
   Functor.isoWhiskerLeft _
       (Stacks.DerivedIndexing.rightDerivedIso (Scheme.Modules.pushforward (f ∣_ V)) p).symm ≪≫
@@ -176,10 +177,10 @@ along `f ∣_ V` of the restriction of `F` to `f⁻¹(V)` is the restriction to 
 higher direct image of `F` along `f`. -/
 noncomputable def higherDirectImageRestrictObjIso (f : X ⟶ S) (V : S.Opens) (F : X.Modules)
     (p : ℕ) :
-    ((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F) ≅
         (Scheme.Modules.restrictFunctor V.ι).obj
-          (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F) :=
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F) :=
   (higherDirectImageRestrictPlusIso f V p).app F
 
 end Plus
@@ -187,3 +188,4 @@ end Plus
 end AlgebraicGeometry.ProjectiveCoherentImage
 
 end
+end Stacks

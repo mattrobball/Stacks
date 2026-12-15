@@ -18,13 +18,15 @@ same residue field as `R`.
 
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- A local ring whose reduction is a normal domain is geometrically unibranch: the
@@ -64,3 +66,4 @@ public theorem isGeometricallyUnibranchRing_of_isIntegrallyClosed_quotient_nilra
 end AlgebraicGeometry
 
 end
+end Stacks

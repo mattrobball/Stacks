@@ -60,11 +60,11 @@ Stacks 05P3. Its underlying scheme is the fibre product `X ×_{Spec k} Y` and it
 morphism is `X ×_k Y ⟶ X ⟶ Spec k`. -/
 def prod (X Y : (SmoothProjective k).FullSubcategory) : (SmoothProjective k).FullSubcategory :=
   ⟨(SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).obj, by
-    have : IsVariety k X.obj.hom := X.property.1.toIsVariety
-    have : IsVariety k Y.obj.hom := Y.property.1.toIsVariety
-    exact ⟨(isSmoothVariety_iff k _).2 ⟨isVariety_pullback k X.obj.hom Y.obj.hom,
+    have : AlgebraicGeometry.IsVariety k X.obj.hom := X.property.1.toIsVariety
+    have : AlgebraicGeometry.IsVariety k Y.obj.hom := Y.property.1.toIsVariety
+    exact ⟨(AlgebraicGeometry.isSmoothVariety_iff k _).2 ⟨AlgebraicGeometry.isVariety_pullback k X.obj.hom Y.obj.hom,
         (SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).property.1⟩,
-      (isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+      (AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
         (SmoothProjectiveScheme.prod ((toSchemeCat k).obj X) ((toSchemeCat k).obj Y)).property.2⟩⟩
 
 /-- The first projection `pr₁ : X ×_k Y ⟶ X`. -/
@@ -126,8 +126,8 @@ theorem cycleClass_mul_iff_cycleClass_codimensionExteriorProduct
           (S.H X).evenCup r s (cycleClass X r α) (cycleClass X s β)) ↔
       ∀ (X : (SmoothProjective k).FullSubcategory) (r s : ℤ) (α : (chowCycleData k).group X r)
         (β : (chowCycleData k).group X s),
-        cycleClass (prod X X) (r + s) (codimensionExteriorProduct k _ _ r s α β) =
-          (S.H (prod X X)).evenCup r s (S.pullback (fst X X) (2 * r) (cycleClass X r α))
+        cycleClass (WeilCohomology.SmoothProjective.prod X X) (r + s) (codimensionExteriorProduct k _ _ r s α β) =
+          (S.H (WeilCohomology.SmoothProjective.prod X X)).evenCup r s (S.pullback (fst X X) (2 * r) (cycleClass X r α))
             (S.pullback (snd X X) (2 * s) (cycleClass X s β)) := by
   have hid : ∀ (V : (SmoothProjective k).FullSubcategory) (i : ℤ) (a : (S.H V).piece i),
       S.pullback (𝟙 V) i a = a := by
@@ -140,15 +140,15 @@ theorem cycleClass_mul_iff_cycleClass_codimensionExteriorProduct
     rw [S.pullback_comp]
     rfl
   refine ⟨fun hmul X r s α β ↦ ?_, fun hext X r s α β ↦ ?_⟩
-  · refine (congrArg (cycleClass (prod X X) (r + s))
+  · refine (congrArg (cycleClass (WeilCohomology.SmoothProjective.prod X X) (r + s))
       (codimensionExteriorProduct_eq_codimensionIntersectionProduct _ _ r s α β)).trans
-      ((hmul (prod X X) r s _ _).trans ?_)
-    exact congr_arg₂ (fun a b ↦ (S.H (prod X X)).evenCup r s a b)
+      ((hmul (WeilCohomology.SmoothProjective.prod X X) r s _ _).trans ?_)
+    exact congr_arg₂ (fun a b ↦ (S.H (WeilCohomology.SmoothProjective.prod X X)).evenCup r s a b)
       (cycleClass_gysin (fst X X) r α) (cycleClass_gysin (snd X X) s β)
   · refine (congrArg (cycleClass X (r + s))
       (codimensionIntersectionProduct_eq_codimensionGysin_diag _ r s α β)).trans
-      ((cycleClass_gysin (diag X) (r + s) (codimensionExteriorProduct k _ _ r s α β)).trans
-        ((congrArg (S.pullback (diag X) (2 * (r + s))) (hext X r s α β)).trans ?_))
+      ((cycleClass_gysin (WeilCohomology.SmoothProjective.diag X) (r + s) (codimensionExteriorProduct k _ _ r s α β)).trans
+        ((congrArg (S.pullback (WeilCohomology.SmoothProjective.diag X) (2 * (r + s))) (hext X r s α β)).trans ?_))
     rw [S.pullback_evenCup, ← hcomp, ← hcomp, diag_fst, diag_snd, hid, hid]
 
 namespace ClassicalWeilCohomologyTheory
@@ -159,8 +159,8 @@ theorem cycleClass_codimensionExteriorProduct
     (T : ChowClassicalWeilCohomologyTheory.{u, v, w} k F)
     (X : (SmoothProjective k).FullSubcategory) (r s : ℤ) (α : (chowCycleData k).group X r)
     (β : (chowCycleData k).group X s) :
-    T.cycleClass (prod X X) (r + s) (codimensionExteriorProduct k _ _ r s α β) =
-      (T.H (prod X X)).evenCup r s (T.pullback (fst X X) (2 * r) (T.cycleClass X r α))
+    T.cycleClass (WeilCohomology.SmoothProjective.prod X X) (r + s) (codimensionExteriorProduct k _ _ r s α β) =
+      (T.H (WeilCohomology.SmoothProjective.prod X X)).evenCup r s (T.pullback (fst X X) (2 * r) (T.cycleClass X r α))
         (T.pullback (snd X X) (2 * s) (T.cycleClass X s β)) :=
   (cycleClass_mul_iff_cycleClass_codimensionExteriorProduct T.toPoincareDualityPushforwardSetup
     T.cycleClass T.cycleClass_gysin).1 T.cycleClass_mul X r s α β

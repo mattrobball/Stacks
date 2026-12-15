@@ -84,7 +84,7 @@ namespace AlgebraicGeometry.SheafOfModules
 
 /-- The inverse image functor on sheaves of commutative rings is compatible with
 composition. -/
-noncomputable def pullbackCompIso {A B C : TopCat.{u}} (f : A ⟶ B) (g : B ⟶ C) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.pullbackCompIso {A B C : TopCat.{u}} (f : A ⟶ B) (g : B ⟶ C) :
     TopCat.Sheaf.pullback CommRingCat (f ≫ g) ≅
       TopCat.Sheaf.pullback CommRingCat g ⋙ TopCat.Sheaf.pullback CommRingCat f :=
   Adjunction.leftAdjointUniq
@@ -94,12 +94,12 @@ noncomputable def pullbackCompIso {A B C : TopCat.{u}} (f : A ⟶ B) (g : B ⟶ 
 
 /-- Transposing a composite of structural morphisms across the inverse-image/pushforward
 adjunctions is the composite of the transposes, up to the comparison of inverse images. -/
-private theorem pullbackTranspose_comp {A B C : TopCat.{u}} (f : A ⟶ B) (g : B ⟶ C)
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.pullbackTranspose_comp {A B C : TopCat.{u}} (f : A ⟶ B) (g : B ⟶ C)
     (F : TopCat.Sheaf CommRingCat.{u} C) (G : TopCat.Sheaf CommRingCat.{u} B)
     (H : TopCat.Sheaf CommRingCat.{u} A)
     (α : G ⟶ (TopCat.Sheaf.pushforward CommRingCat f).obj H)
     (β : F ⟶ (TopCat.Sheaf.pushforward CommRingCat g).obj G) :
-    (pullbackCompIso f g).hom.app F ≫
+    (Stacks.AlgebraicGeometry.SheafOfModules.pullbackCompIso f g).hom.app F ≫
       (TopCat.Sheaf.pullback CommRingCat f).map
         (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat g).homEquiv F G).symm β) ≫
       ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat f).homEquiv G H).symm α =
@@ -122,52 +122,52 @@ private theorem pullbackTranspose_comp {A B C : TopCat.{u}} (f : A ⟶ B) (g : B
 
 /-- The structural morphism is compatible with composition, through the comparison of
 inverse images. -/
-private theorem inverseImageStructureMap_comp {A B C : RingedSpace.{u, u}} (f : A ⟶ B)
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureMap_comp {A B C : RingedSpace.{u, u}} (f : A ⟶ B)
     (g : B ⟶ C) :
-    (pullbackCompIso f.hom.base g.hom.base).hom.app C.sheaf ≫
+    (Stacks.AlgebraicGeometry.SheafOfModules.pullbackCompIso f.hom.base g.hom.base).hom.app C.sheaf ≫
         (TopCat.Sheaf.pullback CommRingCat f.hom.base).map (inverseImageStructureMap g) ≫
         inverseImageStructureMap f =
       inverseImageStructureMap (f ≫ g) := by
   have hcomp : structureSheafMap g ≫
       (TopCat.Sheaf.pushforward CommRingCat g.hom.base).map (structureSheafMap f) =
       structureSheafMap (f ≫ g) := rfl
-  have h := pullbackTranspose_comp f.hom.base g.hom.base C.sheaf B.sheaf A.sheaf
+  have h := Stacks.AlgebraicGeometry.SheafOfModules.pullbackTranspose_comp f.hom.base g.hom.base C.sheaf B.sheaf A.sheaf
     (structureSheafMap f) (structureSheafMap g)
   exact h.trans (congrArg (fun q => ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat
     (f.hom.base ≫ g.hom.base)).homEquiv C.sheaf A.sheaf).symm q) hcomp)
 
 /-- The underlying continuous maps of a commutative square of ringed spaces commute. -/
-theorem comp_base_eq_of_comp_eq {X' X S' S : RingedSpace.{u, u}} (f : X' ⟶ X) (h : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.comp_base_eq_of_comp_eq {X' X S' S : RingedSpace.{u, u}} (f : X' ⟶ X) (h : X ⟶ S)
     (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     f.hom.base ≫ h.hom.base = h'.hom.base ≫ g.hom.base := by
   simpa only [AlgebraicGeometry.SheafedSpace.comp_hom_base] using
     congrArg (fun q => q.hom.base) hcomm
 
 /-- The base-change morphism `f⁻¹h⁻¹𝒪_S ⟶ h'⁻¹𝒪_{S'}` of a commutative square. -/
-noncomputable def inverseImageBaseChangeMap {X' X S' S : RingedSpace.{u, u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeMap {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     (TopCat.Sheaf.pullback CommRingCat f.hom.base).obj
         ((TopCat.Sheaf.pullback CommRingCat h.hom.base).obj S.sheaf) ⟶
       (TopCat.Sheaf.pullback CommRingCat h'.hom.base).obj S'.sheaf :=
-  (pullbackCompIso f.hom.base h.hom.base).inv.app S.sheaf ≫
+  (Stacks.AlgebraicGeometry.SheafOfModules.pullbackCompIso f.hom.base h.hom.base).inv.app S.sheaf ≫
     eqToHom (congrArg (fun q : X'.carrier ⟶ S.carrier =>
       (TopCat.Sheaf.pullback CommRingCat q).obj S.sheaf)
-      (comp_base_eq_of_comp_eq f h h' g hcomm)) ≫
-    (pullbackCompIso h'.hom.base g.hom.base).hom.app S.sheaf ≫
+      (Stacks.AlgebraicGeometry.SheafOfModules.comp_base_eq_of_comp_eq f h h' g hcomm)) ≫
+    (Stacks.AlgebraicGeometry.SheafOfModules.pullbackCompIso h'.hom.base g.hom.base).hom.app S.sheaf ≫
     (TopCat.Sheaf.pullback CommRingCat h'.hom.base).map (inverseImageStructureMap g)
 
 /-- The transpose of `inverseImageBaseChangeMap` across the adjunction for `f`. -/
-private noncomputable def inverseImageBaseChangeStructureMap
+private noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap
     {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     (TopCat.Sheaf.pullback CommRingCat h.hom.base).obj S.sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat f.hom.base).obj
         ((TopCat.Sheaf.pullback CommRingCat h'.hom.base).obj S'.sheaf) :=
   ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat f.hom.base).homEquiv _ _)
-    (inverseImageBaseChangeMap f h h' g hcomm)
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeMap f h h' g hcomm)
 
 /-- The structural morphism transports along an equality of morphisms of ringed spaces. -/
-private theorem inverseImageStructureMap_cast {X S : RingedSpace.{u, u}} (p q : X ⟶ S)
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureMap_cast {X S : RingedSpace.{u, u}} (p q : X ⟶ S)
     (hpq : p = q) :
     eqToHom (congrArg (fun b : X.carrier ⟶ S.carrier =>
       (TopCat.Sheaf.pullback CommRingCat b).obj S.sheaf)
@@ -185,24 +185,24 @@ ringed spaces commutes:
   h'⁻¹𝒪_{S'} --->  𝒪_{X'}
 ```
 -/
-theorem inverseImageBaseChangeMap_comm {X' X S' S : RingedSpace.{u, u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeMap_comm {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     (TopCat.Sheaf.pullback CommRingCat f.hom.base).map (inverseImageStructureMap h) ≫
         inverseImageStructureMap f =
-      inverseImageBaseChangeMap f h h' g hcomm ≫ inverseImageStructureMap h' := by
-  refine (cancel_epi ((pullbackCompIso f.hom.base h.hom.base).hom.app S.sheaf)).mp ?_
-  rw [inverseImageStructureMap_comp f h]
-  dsimp only [inverseImageBaseChangeMap]
+      Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeMap f h h' g hcomm ≫ inverseImageStructureMap h' := by
+  refine (cancel_epi ((Stacks.AlgebraicGeometry.SheafOfModules.pullbackCompIso f.hom.base h.hom.base).hom.app S.sheaf)).mp ?_
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureMap_comp f h]
+  dsimp only [Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeMap]
   simp only [Category.assoc, Iso.hom_inv_id_app_assoc]
-  rw [inverseImageStructureMap_comp h' g]
-  exact (inverseImageStructureMap_cast (f ≫ h) (h' ≫ g) hcomm).symm
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureMap_comp h' g]
+  exact (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureMap_cast (f ≫ h) (h' ≫ g) hcomm).symm
 
 /-- The base-change morphism of a commutative square makes the square of structural
 morphisms commute. -/
-private theorem inverseImageBaseChangeStructureMap_compat {X' X S' S : RingedSpace.{u, u}}
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap_compat {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
     inverseImageStructureMap h ≫ structureSheafMap f =
-    inverseImageBaseChangeStructureMap f h h' g hcomm ≫
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap f h h' g hcomm ≫
         (TopCat.Sheaf.pushforward CommRingCat f.hom.base).map
           (inverseImageStructureMap h') := by
   let adj := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat f.hom.base
@@ -214,145 +214,145 @@ private theorem inverseImageBaseChangeStructureMap_compat {X' X S' S : RingedSpa
         (inverseImageStructureMap h) ≫ inverseImageStructureMap f :=
     adj.homEquiv_naturality_left_symm (inverseImageStructureMap h)
       (structureSheafMap f)
-  have hright : E.symm (inverseImageBaseChangeStructureMap f h h' g hcomm ≫
+  have hright : E.symm (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap f h h' g hcomm ≫
       (TopCat.Sheaf.pushforward CommRingCat f.hom.base).map
         (inverseImageStructureMap h')) =
-      inverseImageBaseChangeMap f h h' g hcomm ≫ inverseImageStructureMap h' := by
+      Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeMap f h h' g hcomm ≫ inverseImageStructureMap h' := by
     calc
       _ = (adj.homEquiv ((TopCat.Sheaf.pullback CommRingCat h.hom.base).obj S.sheaf)
             ((TopCat.Sheaf.pullback CommRingCat h'.hom.base).obj S'.sheaf)).symm
-            (inverseImageBaseChangeStructureMap f h h' g hcomm) ≫
+            (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap f h h' g hcomm) ≫
           inverseImageStructureMap h' :=
         adj.homEquiv_naturality_right_symm
-          (inverseImageBaseChangeStructureMap f h h' g hcomm)
+          (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap f h h' g hcomm)
           (inverseImageStructureMap h')
       _ = _ := by
         congr 1
-        simp [inverseImageBaseChangeStructureMap, adj]
+        simp [Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap, adj]
   rw [hleft, hright]
-  exact inverseImageBaseChangeMap_comm f h h' g hcomm
+  exact Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeMap_comm f h h' g hcomm
 
 /-- The composite of `f^♯` with the pushforward of the universal derivation is an
 `S`-derivation, and it is the unique one whose value on every local section `a` is the
 universal derivation of `f^♯ a`. -/
 @[stacks 08RU "composite derivation"]
-theorem existsUnique_compositeDerivation {X' X S' S : RingedSpace.{u, u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_compositeDerivation {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S)
     (hcomm : f ≫ h = h' ≫ g) :
-    ∃! D : SheafDerivation (inverseImageStructureMap h)
-      ((RingedSpaceModuleAdjunction.modulePushforward f).obj
-        (moduleOfDifferentials (inverseImageStructureMap h'))),
+    ∃! D : Stacks.AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap h)
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj
+        (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h'))),
       ∀ (U : Opens X.carrier) (a : X.presheaf.obj (.op U)),
-        D.d a = (universalDerivation
+        D.d a = (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation
           (inverseImageStructureMap h')).d ((f.hom.c.app (.op U)).hom a) := by
-  let M' := moduleOfDifferentials (inverseImageStructureMap h')
+  let M' := Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h')
   have hsq' := congrArg (fun q => q.hom)
-    (inverseImageBaseChangeStructureMap_compat f h h' g hcomm)
+    (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap_compat f h h' g hcomm)
   let φ := (structureSheafMap f).hom
-  let ψ := (inverseImageBaseChangeStructureMap f h h' g hcomm).hom
+  let ψ := (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageBaseChangeStructureMap f h h' g hcomm).hom
   let ι' := ((TopCat.Sheaf.pushforward CommRingCat f.hom.base).map
     (inverseImageStructureMap h')).hom
   let Ωpush := PresheafOfModules.pushforward₀OfCommRingCat
     (Opens.map f.hom.base) X'.presheaf |>.obj M'.val
   let dpush : PresheafOfModulesOfCommRing.Derivation (F := 𝟭 (Opens X.carrier)) Ωpush ι' := {
-    d := fun {U} => (universalDerivation
+    d := fun {U} => (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation
       (inverseImageStructureMap h')).d (X := (Opens.map f.hom.base).op.obj U)
-    d_mul {U} a b := (universalDerivation (inverseImageStructureMap h')).d_mul
+    d_mul {U} a b := (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h')).d_mul
       (X := (Opens.map f.hom.base).op.obj U) a b
-    d_map i a := (universalDerivation (inverseImageStructureMap h')).d_map
+    d_map i a := (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h')).d_map
       ((Opens.map f.hom.base).op.map i) a
-    d_app {U} a := (universalDerivation (inverseImageStructureMap h')).d_app
+    d_app {U} a := (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h')).d_app
       (X := (Opens.map f.hom.base).op.obj U) a
   }
-  let D : SheafDerivation (inverseImageStructureMap h)
-      ((RingedSpaceModuleAdjunction.modulePushforward f).obj M') := by
+  let D : Stacks.AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap h)
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj M') := by
     change PresheafOfModulesOfCommRing.Derivation' ((PresheafOfModules.restrictScalars
       (Functor.whiskerRight φ (forget₂ CommRingCat RingCat))).obj Ωpush)
         (inverseImageStructureMap h).hom
-    exact SheafDifferentials.compDeriv dpush φ ψ hsq'
+    exact Stacks.SheafDifferentials.compDeriv dpush φ ψ hsq'
   refine ⟨D, ?_, ?_⟩
   · intro U a
-    change (SheafDifferentials.compDeriv dpush φ ψ
+    change (Stacks.SheafDifferentials.compDeriv dpush φ ψ
       hsq').d a = _
-    exact SheafDifferentials.compDeriv_d dpush φ ψ
+    exact Stacks.SheafDifferentials.compDeriv_d dpush φ ψ
       hsq' (U := .op U) a
   · intro D' hD'
     apply PresheafOfModulesOfCommRing.Derivation.ext
     ext U a
-    change D'.d a = (SheafDifferentials.compDeriv dpush φ ψ
+    change D'.d a = (Stacks.SheafDifferentials.compDeriv dpush φ ψ
       hsq').d a
     rw [hD' U.unop a]
-    exact (SheafDifferentials.compDeriv_d dpush φ ψ
+    exact (Stacks.SheafDifferentials.compDeriv_d dpush φ ψ
       hsq' (U := U) a).symm
 
 /-- The relative derivation obtained from the upper-left corner of the square. -/
-noncomputable def compositeDerivation {X' X S' S : RingedSpace.{u, u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
-    SheafDerivation (inverseImageStructureMap h)
-      ((RingedSpaceModuleAdjunction.modulePushforward f).obj
-        (moduleOfDifferentials (inverseImageStructureMap h'))) :=
-  Classical.choose (existsUnique_compositeDerivation f h h' g hcomm)
+    Stacks.AlgebraicGeometry.SheafOfModules.SheafDerivation (inverseImageStructureMap h)
+      ((Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj
+        (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h'))) :=
+  Classical.choose (Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_compositeDerivation f h h' g hcomm)
 
 /-- The composite derivation takes the expected value on local sections. -/
-private theorem compositeDerivation_d {X' X S' S : RingedSpace.{u, u}}
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation_d {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g)
     (U : Opens X.carrier) (a : X.presheaf.obj (.op U)) :
-    (compositeDerivation f h h' g hcomm).d a = (universalDerivation
+    (Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation f h h' g hcomm).d a = (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation
       (inverseImageStructureMap h')).d ((f.hom.c.app (.op U)).hom a) :=
-  (Classical.choose_spec (existsUnique_compositeDerivation f h h' g hcomm)).1 U a
+  (Classical.choose_spec (Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_compositeDerivation f h h' g hcomm)).1 U a
 
 /-- The universal map `Ω_{X/S} ⟶ f_* Ω_{X'/S'}`. -/
 @[stacks 08RU "map to pushforward differentials"]
-noncomputable def pushforwardDifferentialMap {X' X S' S : RingedSpace.{u, u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.pushforwardDifferentialMap {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
-    moduleOfDifferentials (inverseImageStructureMap h) ⟶
-      (RingedSpaceModuleAdjunction.modulePushforward f).obj
-        (moduleOfDifferentials (inverseImageStructureMap h')) :=
-  Classical.choose ((universalDerivation_isUniversal
-    (inverseImageStructureMap h)) _ (compositeDerivation f h h' g hcomm))
+    Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h) ⟶
+      (Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj
+        (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h')) :=
+  Classical.choose ((Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal
+    (inverseImageStructureMap h)) _ (Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation f h h' g hcomm))
 
 /-- A map of relative differentials is compatible with universal derivations on
 each open subset of the target space. -/
-def IsDifferentialMap {X' X S' S : RingedSpace.{u, u}} (f : X' ⟶ X) (h : X ⟶ S)
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.IsDifferentialMap {X' X S' S : RingedSpace.{u, u}} (f : X' ⟶ X) (h : X ⟶ S)
     (h' : X' ⟶ S')
-    (c : (RingedSpaceModuleAdjunction.modulePullback f).obj
-      (moduleOfDifferentials (inverseImageStructureMap h)) ⟶
-        moduleOfDifferentials (inverseImageStructureMap h')) : Prop :=
+    (c : (Stacks.RingedSpaceModuleAdjunction.modulePullback f).obj
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)) ⟶
+        Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h')) : Prop :=
   ∀ (U : Opens X.carrier) (a : X.presheaf.obj (.op U)),
-    (((RingedSpaceModuleAdjunction.homEquiv f
-      (moduleOfDifferentials (inverseImageStructureMap h'))
-      (moduleOfDifferentials (inverseImageStructureMap h))) c).val.app (.op U)).hom
-        ((universalDerivation (inverseImageStructureMap h)).d a) =
-      (universalDerivation (inverseImageStructureMap h')).d
+    (((Stacks.RingedSpaceModuleAdjunction.homEquiv f
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h'))
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h))) c).val.app (.op U)).hom
+        ((Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h)).d a) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h')).d
         ((f.hom.c.app (.op U)).hom a)
 
 /-- The canonical morphism of differentials for a commutative square of ringed spaces exists
 and is uniquely determined by its action on differentials of local sections. -/
 @[stacks 08RU "canonical map and uniqueness", ega "IV 16.4.3" "(16.4.3.6),(16.4.3.7)"]
-theorem existsUnique_differentialMap {X' X S' S : RingedSpace.{u, u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_differentialMap {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S)
     (hcomm : f ≫ h = h' ≫ g) :
-    ∃! c : (RingedSpaceModuleAdjunction.modulePullback f).obj
-        (moduleOfDifferentials (inverseImageStructureMap h)) ⟶
-      moduleOfDifferentials (inverseImageStructureMap h'),
-      IsDifferentialMap f h h' c := by
-  let Ω := moduleOfDifferentials (inverseImageStructureMap h)
-  let Ω' := moduleOfDifferentials (inverseImageStructureMap h')
-  let d := universalDerivation (inverseImageStructureMap h)
-  let D := compositeDerivation f h h' g hcomm
-  let e := RingedSpaceModuleAdjunction.homEquiv f Ω' Ω
-  obtain ⟨m, hm, hmunique⟩ := universalDerivation_isUniversal
-    (inverseImageStructureMap h) ((RingedSpaceModuleAdjunction.modulePushforward f).obj Ω') D
+    ∃! c : (Stacks.RingedSpaceModuleAdjunction.modulePullback f).obj
+        (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)) ⟶
+      Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h'),
+      Stacks.AlgebraicGeometry.SheafOfModules.IsDifferentialMap f h h' c := by
+  let Ω := Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)
+  let Ω' := Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h')
+  let d := Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h)
+  let D := Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation f h h' g hcomm
+  let e := Stacks.RingedSpaceModuleAdjunction.homEquiv f Ω' Ω
+  obtain ⟨m, hm, hmunique⟩ := Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal
+    (inverseImageStructureMap h) ((Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj Ω') D
   let c := e.symm m
   have hc : e c = m := Equiv.apply_symm_apply e m
   refine ⟨c, ?_, ?_⟩
   · intro U a
-    have hfac' : (m.val.app (.op U)).hom (d.d a) = D.d a := congrArg (fun δ : SheafDerivation
-        (inverseImageStructureMap h) ((RingedSpaceModuleAdjunction.modulePushforward f).obj Ω') =>
+    have hfac' : (m.val.app (.op U)).hom (d.d a) = D.d a := congrArg (fun δ : Stacks.AlgebraicGeometry.SheafOfModules.SheafDerivation
+        (inverseImageStructureMap h) ((Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj Ω') =>
           δ.d a) hm
-    have hcomp := compositeDerivation_d f h h' g hcomm U a
+    have hcomp := Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation_d f h h' g hcomm U a
     change (((e c).val.app (.op U)).hom) (d.d a) =
-      (universalDerivation (inverseImageStructureMap h')).d
+      (Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h')).d
         ((f.hom.c.app (.op U)).hom a)
     rw [hc]
     exact hfac'.trans hcomp
@@ -361,85 +361,85 @@ theorem existsUnique_differentialMap {X' X S' S : RingedSpace.{u, u}}
       ext U a
       have hc := hc' U.unop a
       change ((e c').val.app U).hom (d.d a) = D.d a
-      exact hc.trans (compositeDerivation_d f h h' g hcomm U.unop a).symm
+      exact hc.trans (Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation_d f h h' g hcomm U.unop a).symm
     exact e.injective ((hmunique (e c') hfac').trans hc.symm)
 
 /-- The canonical map `f^* Ω_{X/S} ⟶ Ω_{X'/S'}`. -/
-noncomputable def differentialMap {X' X S' S : RingedSpace.{u, u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.differentialMap {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
-    (RingedSpaceModuleAdjunction.modulePullback f).obj
-      (moduleOfDifferentials (inverseImageStructureMap h)) ⟶
-        moduleOfDifferentials (inverseImageStructureMap h') :=
-  Classical.choose (existsUnique_differentialMap f h h' g hcomm)
+    (Stacks.RingedSpaceModuleAdjunction.modulePullback f).obj
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)) ⟶
+        Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h') :=
+  Classical.choose (Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_differentialMap f h h' g hcomm)
 
 /-- The pullback map on differentials is adjoint to the canonical map into
 pushforward differentials. -/
 @[stacks 08RU "agreement under adjunction"]
-theorem differentialMap_adjoint {X' X S' S : RingedSpace.{u, u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.differentialMap_adjoint {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S)
     (hcomm : f ≫ h = h' ≫ g) :
-    (RingedSpaceModuleAdjunction.homEquiv f
-      (moduleOfDifferentials (inverseImageStructureMap h'))
-      (moduleOfDifferentials (inverseImageStructureMap h)))
-        (differentialMap f h h' g hcomm) =
-      pushforwardDifferentialMap f h h' g hcomm := by
-  let Ω := moduleOfDifferentials (inverseImageStructureMap h)
-  let Ω' := moduleOfDifferentials (inverseImageStructureMap h')
-  let d := universalDerivation (inverseImageStructureMap h)
-  let D := compositeDerivation f h h' g hcomm
-  have hfactor : d.postcomp (pushforwardDifferentialMap f h h' g hcomm).val = D := by
-    dsimp [D, pushforwardDifferentialMap]
-    exact (Classical.choose_spec ((universalDerivation_isUniversal
-      (inverseImageStructureMap h)) _ (compositeDerivation f h h' g hcomm))).1
-  have hAdjFactor : d.postcomp ((RingedSpaceModuleAdjunction.homEquiv f Ω' Ω)
-        (differentialMap f h h' g hcomm)).val = D := by
+    (Stacks.RingedSpaceModuleAdjunction.homEquiv f
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h'))
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)))
+        (Stacks.AlgebraicGeometry.SheafOfModules.differentialMap f h h' g hcomm) =
+      Stacks.AlgebraicGeometry.SheafOfModules.pushforwardDifferentialMap f h h' g hcomm := by
+  let Ω := Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)
+  let Ω' := Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h')
+  let d := Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation (inverseImageStructureMap h)
+  let D := Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation f h h' g hcomm
+  have hfactor : d.postcomp (Stacks.AlgebraicGeometry.SheafOfModules.pushforwardDifferentialMap f h h' g hcomm).val = D := by
+    dsimp [D, Stacks.AlgebraicGeometry.SheafOfModules.pushforwardDifferentialMap]
+    exact (Classical.choose_spec ((Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal
+      (inverseImageStructureMap h)) _ (Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation f h h' g hcomm))).1
+  have hAdjFactor : d.postcomp ((Stacks.RingedSpaceModuleAdjunction.homEquiv f Ω' Ω)
+        (Stacks.AlgebraicGeometry.SheafOfModules.differentialMap f h h' g hcomm)).val = D := by
     ext U a
     have hmap := (Classical.choose_spec
-      (existsUnique_differentialMap f h h' g hcomm)).1 U.unop a
-    change (((RingedSpaceModuleAdjunction.homEquiv f Ω' Ω)
-      (differentialMap f h h' g hcomm)).val.app U).hom
+      (Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_differentialMap f h h' g hcomm)).1 U.unop a
+    change (((Stacks.RingedSpaceModuleAdjunction.homEquiv f Ω' Ω)
+      (Stacks.AlgebraicGeometry.SheafOfModules.differentialMap f h h' g hcomm)).val.app U).hom
       (d.d a) = D.d a
-    simpa only [differentialMap, IsDifferentialMap, Ω, Ω', d] using
-      (hmap.trans (compositeDerivation_d f h h' g hcomm U.unop a).symm)
-  have hu := (Classical.choose_spec ((universalDerivation_isUniversal
+    simpa only [Stacks.AlgebraicGeometry.SheafOfModules.differentialMap, Stacks.AlgebraicGeometry.SheafOfModules.IsDifferentialMap, Ω, Ω', d] using
+      (hmap.trans (Stacks.AlgebraicGeometry.SheafOfModules.compositeDerivation_d f h h' g hcomm U.unop a).symm)
+  have hu := (Classical.choose_spec ((Stacks.AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal
     (inverseImageStructureMap h)) _ D)).2
   exact (hu _ hAdjFactor).trans (hu _ hfactor).symm
 
 /-- The canonical map `Ω_{X/S} ⟶ Ω_{X/Y}` of a composable pair `X ⟶ Y ⟶ S`, obtained from
 the canonical map of the square whose horizontal edges are the identity of `X` and `g`. -/
-noncomputable def toRelativeDifferentials {X Y S : RingedSpace.{u, u}} (f : X ⟶ Y)
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.toRelativeDifferentials {X Y S : RingedSpace.{u, u}} (f : X ⟶ Y)
     (g : Y ⟶ S) :
-    moduleOfDifferentials (inverseImageStructureMap (f ≫ g)) ⟶
-      moduleOfDifferentials (inverseImageStructureMap f) :=
-  ((_root_.SheafOfModules.pullbackId (structureSheafRing X)).inv.app
-      (moduleOfDifferentials (inverseImageStructureMap (f ≫ g)))) ≫
-    differentialMap (𝟙 X) (f ≫ g) f g (by simp)
+    Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap (f ≫ g)) ⟶
+      Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap f) :=
+  ((_root_.SheafOfModules.pullbackId (Stacks.structureSheafRing X)).inv.app
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap (f ≫ g)))) ≫
+    Stacks.AlgebraicGeometry.SheafOfModules.differentialMap (𝟙 X) (f ≫ g) f g (by simp)
 
 /-- The structural homomorphism `f⁻¹𝒪_X ⟶ 𝒪_{X'}` after forgetting commutativity. -/
-noncomputable def inverseImageStructureRingMap {X' X : RingedSpace.{u, u}} (f : X' ⟶ X) :
-    underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat f.hom.base).obj X.sheaf) ⟶
-      structureSheafRing X' :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap {X' X : RingedSpace.{u, u}} (f : X' ⟶ X) :
+    Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat f.hom.base).obj X.sheaf) ⟶
+      Stacks.structureSheafRing X' :=
   (CategoryTheory.sheafCompose (Opens.grothendieckTopology X'.carrier)
     (forget₂ CommRingCat.{u} RingCat.{u})).map
     (inverseImageStructureMap f)
 
 /-- `Ω_{X'/S'}` viewed as a module over `f⁻¹𝒪_X`. -/
-noncomputable abbrev inverseImageDifferentialTarget {X' X S' : RingedSpace.{u, u}}
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageDifferentialTarget {X' X S' : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h' : X' ⟶ S') :
-    _root_.SheafOfModules.{u} (underlyingRingSheaf
+    _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
       ((TopCat.Sheaf.pullback CommRingCat f.hom.base).obj X.sheaf)) :=
-  (_root_.SheafOfModules.restrictScalars (inverseImageStructureRingMap f)).obj
-    (moduleOfDifferentials (inverseImageStructureMap h'))
+  (_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap f)).obj
+    (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h'))
 
 /-- The inverse-image structural morphism of sheaves of rings is the pushforward transpose of
 the structure morphism of `f`. -/
-theorem inverseImageRingHom_comp_structureSheafHom {X' X : RingedSpace.{u, u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom_comp_structureSheafHom {X' X : RingedSpace.{u, u}}
     (f : X' ⟶ X) :
-    inverseImageRingHom f.hom.base X.sheaf ≫
-      ((RingedSpaceModuleAdjunction.opensMap f).sheafPushforwardContinuous RingCat
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base X.sheaf ≫
+      ((Stacks.RingedSpaceModuleAdjunction.opensMap f).sheafPushforwardContinuous RingCat
         (Opens.grothendieckTopology X.carrier)
-        (Opens.grothendieckTopology X'.carrier)).map (inverseImageStructureRingMap f) =
-      RingedSpaceModuleAdjunction.structureSheafHom f := by
+        (Opens.grothendieckTopology X'.carrier)).map (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap f) =
+      Stacks.RingedSpaceModuleAdjunction.structureSheafHom f := by
   let adj := TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat f.hom.base
   have hcomm :
       adj.unit.app X.sheaf ≫
@@ -479,31 +479,31 @@ theorem inverseImageRingHom_comp_structureSheafHom {X' X : RingedSpace.{u, u}}
 /-- The canonical morphism from the inverse image of a module to the restriction of its
 extension of scalars is characterized on local sections coming from the module. These
 sections locally generate the inverse-image sheaf. -/
-theorem existsUnique_inverseImageToPullback {X' X : RingedSpace.{u, u}} (f : X' ⟶ X)
-    (M : _root_.SheafOfModules.{u} (structureSheafRing X)) :
-    ∃! t : inverseImageModule f.hom.base X.sheaf M ⟶
-      (_root_.SheafOfModules.restrictScalars (inverseImageStructureRingMap f)).obj
-        ((RingedSpaceModuleAdjunction.modulePullback f).obj M),
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_inverseImageToPullback {X' X : RingedSpace.{u, u}} (f : X' ⟶ X)
+    (M : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X)) :
+    ∃! t : Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModule f.hom.base X.sheaf M ⟶
+      (_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap f)).obj
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullback f).obj M),
       ∀ (U : Opens X.carrier) (a : M.val.obj (.op U)),
         (t.val.app (.op ((Opens.map f.hom.base).obj U))).hom
-          (((inverseImageModuleUnit f.hom.base X.sheaf M).val.app (.op U)).hom a) =
-          (((RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f).unit.app
+          (((Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModuleUnit f.hom.base X.sheaf M).val.app (.op U)).hom a) =
+          (((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f).unit.app
             M).val.app (.op U)).hom a := by
-  let α := inverseImageRingHom f.hom.base X.sheaf
-  let γ := inverseImageStructureRingMap f
-  let β := RingedSpaceModuleAdjunction.structureSheafHom f
+  let α := Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom f.hom.base X.sheaf
+  let γ := Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap f
+  let β := Stacks.RingedSpaceModuleAdjunction.structureSheafHom f
   have hcompat : α ≫
-      ((RingedSpaceModuleAdjunction.opensMap f).sheafPushforwardContinuous RingCat
+      ((Stacks.RingedSpaceModuleAdjunction.opensMap f).sheafPushforwardContinuous RingCat
         (Opens.grothendieckTopology X.carrier)
         (Opens.grothendieckTopology X'.carrier)).map γ = β :=
-    inverseImageRingHom_comp_structureSheafHom f
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageRingHom_comp_structureSheafHom f
   let _ : (PresheafOfModules.pushforward α.hom).IsRightAdjoint :=
     PresheafOfModules.instIsRightAdjointPushforward _
   let _ : (_root_.SheafOfModules.pushforward α).IsRightAdjoint :=
     _root_.SheafOfModules.instIsRightAdjointPushforward α
-  let P := (RingedSpaceModuleAdjunction.modulePullback f).obj M
+  let P := (Stacks.RingedSpaceModuleAdjunction.modulePullback f).obj M
   let N := (_root_.SheafOfModules.restrictScalars γ).obj P
-  let Q := (RingedSpaceModuleAdjunction.modulePushforward f).obj P
+  let Q := (Stacks.RingedSpaceModuleAdjunction.modulePushforward f).obj P
   let R := (_root_.SheafOfModules.pushforward α).obj N
   let κval : Q.val ⟶ R.val := {
     app := fun U => by
@@ -520,8 +520,8 @@ theorem existsUnique_inverseImageToPullback {X' X : RingedSpace.{u, u}} (f : X' 
       rfl
   }
   let κ : Q ⟶ R := (_root_.SheafOfModules.fullyFaithfulForget _).preimage κval
-  let ηβ := (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f).unit.app M
-  let ηα := inverseImageModuleUnit f.hom.base X.sheaf M
+  let ηβ := (Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction f).unit.app M
+  let ηα := Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModuleUnit f.hom.base X.sheaf M
   let adjα := _root_.SheafOfModules.pullbackPushforwardAdjunction α
   let transposed := ηβ ≫ κ
   let t := (adjα.homEquiv M N).symm transposed
@@ -532,7 +532,7 @@ theorem existsUnique_inverseImageToPullback {X' X : RingedSpace.{u, u}} (f : X' 
     rfl
   have ht : (adjα.homEquiv M N) t = transposed := Equiv.apply_symm_apply _ _
   have hη : ηα = adjα.unit.app M := by
-    dsimp [ηα, inverseImageModuleUnit, adjα, inverseImageModule]
+    dsimp [ηα, Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModuleUnit, adjα, Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModule]
   have hunit (s : _) : (adjα.homEquiv M N) s =
       ηα ≫ (_root_.SheafOfModules.pushforward α).map s := by
     rw [hη]
@@ -567,12 +567,12 @@ theorem existsUnique_inverseImageToPullback {X' X : RingedSpace.{u, u}} (f : X' 
 
 /-- The tensor-unit map from the inverse image of a module to the restriction
 of its extension of scalars `f* M`. -/
-noncomputable def inverseImageToPullback {X' X : RingedSpace.{u, u}} (f : X' ⟶ X)
-    (M : _root_.SheafOfModules.{u} (structureSheafRing X)) :
-    inverseImageModule f.hom.base X.sheaf M ⟶
-      (_root_.SheafOfModules.restrictScalars (inverseImageStructureRingMap f)).obj
-        ((RingedSpaceModuleAdjunction.modulePullback f).obj M) :=
-  Classical.choose (existsUnique_inverseImageToPullback f M)
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageToPullback {X' X : RingedSpace.{u, u}} (f : X' ⟶ X)
+    (M : _root_.SheafOfModules.{u} (Stacks.structureSheafRing X)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModule f.hom.base X.sheaf M ⟶
+      (_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap f)).obj
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullback f).obj M) :=
+  Classical.choose (Stacks.AlgebraicGeometry.SheafOfModules.existsUnique_inverseImageToPullback f M)
 
 /-- The composite `f⁻¹Ω_{X/S} ⟶ f^*Ω_{X/S} ⟶ Ω_{X'/S'}` of `f⁻¹𝒪_X`-modules: the tensor-unit
 map `inverseImageToPullback` followed by the canonical map `c_f = differentialMap`, the target
@@ -580,23 +580,23 @@ carrying its scalars restricted along `f⁻¹𝒪_X ⟶ 𝒪_{X'}`. It is define
 that Stacks builds independently from Tags 08RR and 08RS is
 `inverseImageDifferentialMapOfFunctoriality`, and the two agree by
 `inverseImageToPullback_comp_differentialMap`. -/
-noncomputable def inverseImageDifferentialMap {X' X S' S : RingedSpace.{u, u}}
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageDifferentialMap {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
-    inverseImageModule f.hom.base X.sheaf
-      (moduleOfDifferentials (inverseImageStructureMap h)) ⟶
-        inverseImageDifferentialTarget f h' :=
-  inverseImageToPullback f (moduleOfDifferentials (inverseImageStructureMap h)) ≫
-    (_root_.SheafOfModules.restrictScalars (inverseImageStructureRingMap f)).map
-      (differentialMap f h h' g hcomm)
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageModule f.hom.base X.sheaf
+      (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)) ⟶
+        Stacks.AlgebraicGeometry.SheafOfModules.inverseImageDifferentialTarget f h' :=
+  Stacks.AlgebraicGeometry.SheafOfModules.inverseImageToPullback f (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)) ≫
+    (_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap f)).map
+      (Stacks.AlgebraicGeometry.SheafOfModules.differentialMap f h h' g hcomm)
 
 /-- Unfolding `inverseImageDifferentialMap`: it is, by definition, the tensor-unit map
 `f⁻¹Ω ⟶ f^*Ω` followed by `c_f`. This is a definitional restatement, not the agreement of
 Tag 08RU, which is `inverseImageToPullback_comp_differentialMap`. -/
-theorem inverseImageDifferentialMap_eq {X' X S' S : RingedSpace.{u, u}}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.inverseImageDifferentialMap_eq {X' X S' S : RingedSpace.{u, u}}
     (f : X' ⟶ X) (h : X ⟶ S) (h' : X' ⟶ S') (g : S' ⟶ S) (hcomm : f ≫ h = h' ≫ g) :
-    inverseImageDifferentialMap f h h' g hcomm =
-      inverseImageToPullback f (moduleOfDifferentials (inverseImageStructureMap h)) ≫
-      (_root_.SheafOfModules.restrictScalars (inverseImageStructureRingMap f)).map
-        (differentialMap f h h' g hcomm) := rfl
+    Stacks.AlgebraicGeometry.SheafOfModules.inverseImageDifferentialMap f h h' g hcomm =
+      Stacks.AlgebraicGeometry.SheafOfModules.inverseImageToPullback f (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials (inverseImageStructureMap h)) ≫
+      (_root_.SheafOfModules.restrictScalars (Stacks.AlgebraicGeometry.SheafOfModules.inverseImageStructureRingMap f)).map
+        (Stacks.AlgebraicGeometry.SheafOfModules.differentialMap f h h' g hcomm) := rfl
 
 end AlgebraicGeometry.SheafOfModules

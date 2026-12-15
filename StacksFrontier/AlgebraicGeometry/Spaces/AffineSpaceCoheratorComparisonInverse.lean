@@ -24,6 +24,7 @@ coherator `RQ_X : D(𝒪_X) ⥤ D(QCoh(𝒪_X))` of Stacks 08GZ, restricted to t
 * [Stacks Project, Tag 08F1](https://stacks.math.columbia.edu/tag/08F1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedCoherator_isRightDerivedFunctor
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,17 +33,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   isClosedUnderKernels_quasicoherentSheaves_schemeUniverse
   isClosedUnderCokernels_quasicoherentSheaves quasicoherentSheaves_abelian_of_closure
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 08H0 (3).**  On an affine algebraic space the derived coherator `RQ_X`, restricted
@@ -64,3 +66,4 @@ def derivedCoheratorIsoComparisonInv_of_isAffineSpace (hAffine : IsAffineSpace B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

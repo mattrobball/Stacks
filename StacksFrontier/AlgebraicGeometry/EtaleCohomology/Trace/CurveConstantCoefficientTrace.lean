@@ -202,7 +202,7 @@ section DegreeZero
 /-- A section `h` of the projection `pullback (𝟙 Y) π ⟶ X` composes with the other projection to
 `π`. -/
 theorem comp_pullbackFst_id_eq_of_comp_pullbackSnd {X Y : Scheme.{u}} (π : X ⟶ Y)
-    (h : X ⟶ pullback (𝟙 Y) π) (h1 : h ≫ pullback.snd (𝟙 Y) π = 𝟙 X) :
+    (h : X ⟶ Limits.pullback (𝟙 Y) π) (h1 : h ≫ pullback.snd (𝟙 Y) π = 𝟙 X) :
     h ≫ pullback.fst (𝟙 Y) π = π := by
   have hc : pullback.fst (𝟙 Y) π = pullback.snd (𝟙 Y) π ≫ π :=
     (Category.comp_id _).symm.trans pullback.condition
@@ -443,7 +443,7 @@ theorem h0EtaleConstantToRootsOfUnity_injective :
 include gX hζ hn in
 /-- `H⁰(X, ℤ/n)` is finite, of order at most `n`, on an integral scheme over a field with a
 primitive `n`-th root of unity. -/
-theorem finite_sheafH_zero_etaleConstantSheaf [IsIntegral X] :
+theorem finite_sheafH_zero_etaleConstantSheaf [AlgebraicGeometry.IsIntegral X] :
     Finite (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} X (ZMod n)) 0) := by
   have : NeZero n := ⟨hn⟩
   exact Finite.of_injective _ (h0EtaleConstantToRootsOfUnity_injective gX hζ hn)
@@ -451,7 +451,7 @@ theorem finite_sheafH_zero_etaleConstantSheaf [IsIntegral X] :
 include gX hζ hn in
 /-- `H⁰(X, ℤ/n)` has at most `n` elements on an integral scheme over a field with a primitive
 `n`-th root of unity. -/
-theorem natCard_sheafH_zero_etaleConstantSheaf_le [IsIntegral X] :
+theorem natCard_sheafH_zero_etaleConstantSheaf_le [AlgebraicGeometry.IsIntegral X] :
     Nat.card (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} X (ZMod n)) 0) ≤ n := by
   have : NeZero n := ⟨hn⟩
   exact (Nat.card_le_card_of_injective _ (h0EtaleConstantToRootsOfUnity_injective gX hζ hn)).trans
@@ -460,7 +460,7 @@ theorem natCard_sheafH_zero_etaleConstantSheaf_le [IsIntegral X] :
 include gX hζ hn in
 /-- **`H⁰(X, ℤ/n) = ℤ/n`** on an integral scheme over a field with a primitive `n`-th root of
 unity: every class is a constant class. -/
-theorem etaleConstantClass_bijective [IsIntegral X] :
+theorem etaleConstantClass_bijective [AlgebraicGeometry.IsIntegral X] :
     Function.Bijective (etaleConstantClass X (ZMod n)) := by
   have : NeZero n := ⟨hn⟩
   have := finite_sheafH_zero_etaleConstantSheaf gX hζ hn
@@ -507,7 +507,7 @@ private theorem isUnit_natCast_pow {R : Type*} [Semiring R] (ℓ m : ℕ) (hℓ 
 include f in
 /-- **The trace of `φ^*` on `H⁰(C, ℤ/n)` is `1`**: `H⁰(C, ℤ/n) = ℤ/n` is spanned by the constant
 classes, which every pullback fixes. -/
-theorem trace_etaleConstantCohomologyPullback_zero [IsIntegral C] {n : ℕ} (hn : IsUnit (n : k)) :
+theorem trace_etaleConstantCohomologyPullback_zero [AlgebraicGeometry.IsIntegral C] {n : ℕ} (hn : IsUnit (n : k)) :
     LinearMap.trace (ZMod n) _ ((etaleConstantCohomologyPullback φ (ZMod n) 0).toZModLinearMap n) =
       1 := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn
@@ -524,7 +524,7 @@ theorem trace_etaleConstantCohomologyPullback_zero [IsIntegral C] {n : ℕ} (hn 
   rw [etaleConstantCohomologyPullback_etaleConstantClass]
   rfl
 
-variable [IsCurve k f] [IsProper f]
+variable [AlgebraicGeometry.IsCurve k f] [IsProper f]
 
 include w in
 /-- **The trace of `φ^*` on `H¹(C, ℤ/ℓ^m)` is the trace of `φ^*` on `Pic(C)[ℓ^m]`**: the choice of
@@ -568,7 +568,7 @@ theorem trace_etaleConstantCohomologyPullback_two {n : ℕ} (hn : IsUnit (n : k)
       (AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ZMod n) := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn
   have hn0 := ne_zero_of_isUnit_natCast hn
-  have hdim : topologicalKrullDim C ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+  have hdim : topologicalKrullDim C ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le
   let E := (sheafHRootsOfUnityConstantAddEquiv f hζ hn0 2).trans (smoothProperCurveTrace f hn)
   rw [trace_toZModLinearMap_eq_of_addEquiv E _
     ((AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ℤ) • AddMonoidHom.id (ZMod n)) ?_,
@@ -608,7 +608,7 @@ theorem sum_trace_etaleConstantCohomologyPullback_eq_toZModPow (ℓ m : ℕ) [Fa
     ∑ i ∈ Finset.range 3, (-1 : ZMod (ℓ ^ m)) ^ i * LinearMap.trace (ZMod (ℓ ^ m)) _
         ((etaleConstantCohomologyPullback φ (ZMod (ℓ ^ m)) i).toZModLinearMap (ℓ ^ m)) =
       PadicInt.toZModPow m (1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace f
-        (IsCurve.topologicalKrullDim_eq_one (f := f)).le φ w ℓ +
+        (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le φ w ℓ +
           (AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ℤ_[ℓ])) := by
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   rw [sum_trace_etaleConstantCohomologyPullback f φ w ℓ m hℓ, map_add, map_sub, map_one,
@@ -628,7 +628,7 @@ theorem module_free_finite_sheafH_etaleConstantSheaf (ℓ m : ℕ) [Fact ℓ.Pri
   have hn := isUnit_natCast_pow ℓ m hℓ
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_of_isUnit hn
   have hn0 := ne_zero_of_isUnit_natCast hn
-  have hdim : topologicalKrullDim C ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (f := f)).le
+  have hdim : topologicalKrullDim C ≤ 1 := (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le
   match i with
   | 0 =>
     exact module_free_finite_of_addEquiv (AddEquiv.ofBijective (etaleConstantClass C _)
@@ -637,7 +637,7 @@ theorem module_free_finite_sheafH_etaleConstantSheaf (ℓ m : ℕ) [Fact ℓ.Pri
     have hX := isUnit_natCast_globalSections C (ℓ ^ m) f hn
     have hsurj := surjective_sheafH_map_powMap_zero.{u + 1, u, 0} C (n := ℓ ^ m)
       (exists_pow_eq_globalUnit C (ℓ ^ m) f (Nat.pos_of_ne_zero hn0))
-    obtain ⟨J, _, _, E, -⟩ := exists_jacobian_data f k hdim
+    obtain ⟨J, _, _, E, -⟩ := AlgebraicGeometry.exists_jacobian_data f k hdim
     let e := (Stacks.Groupoids.nonempty_torsionBy_pow_addEquiv J ℓ hℓ m).some
     exact module_free_finite_of_addEquiv ((sheafHRootsOfUnityConstantAddEquiv f hζ hn0 1).trans
       ((h1RootsOfUnityAddEquivPicardTorsion.{u + 1, 0, u} C (ℓ ^ m) hn0 hX hsurj).trans

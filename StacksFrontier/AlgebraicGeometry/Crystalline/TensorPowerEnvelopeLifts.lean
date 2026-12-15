@@ -31,6 +31,7 @@ out of these rings that the proof of [Stacks, Lemma 60.21.4, Tag 07LH] uses.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -40,7 +41,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers Simplicial
+open _root_.CategoryTheory _root_.DividedPowers Simplicial
 
 universe u
 
@@ -66,9 +67,9 @@ theorem tensorPowerEnvelope_prime_nilpotent (n : ℕ) :
 map is the transition map `Crystalline.CosimplicialDPAlgebra.completedRingMap` of the completed
 cosimplicial envelope. -/
 abbrev completedReindex {m n : SimplexCategory} (φ : m ⟶ n) :
-    AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope s f m.len).object) s.p)
+    AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s f m.len).object) s.p)
         (tensorPowerEnvelope s f m.len).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope s f n.len).object) s.p)
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s f n.len).object) s.p)
         (tensorPowerEnvelope s f n.len).object where
   toRingHom := (envelopeDPAlgebra s f).completedRingMap s.p φ
   commutes' c :=
@@ -165,14 +166,14 @@ private theorem completedTensorPowerOne_comp_const_eq (i : Fin 2)
     (w₀ : DPMorphism (tensorPowerEnvelope s f 1).object.dividedPowers
       (completionDPRing s.p hR hpR).dividedPowers)
     (hw₀ : ∀ c, w₀ ((tensorPowerEnvelope s f 1).structureMap c) =
-      algebraMap (s.A : Type u) (AdicCompletion (pAdicIdeal (A := R) s.p) R) c)
-    (w : AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope s f 1).object) s.p)
+      algebraMap (s.A : Type u) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R) c)
+    (w : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s f 1).object) s.p)
         (tensorPowerEnvelope s f 1).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := R) s.p) R)
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R)
     (hw : ∀ b, w (AdicCompletion.of _ _ b) = w₀ b)
-    (t : AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope s f 0).object) s.p)
+    (t : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s f 0).object) s.p)
         (tensorPowerEnvelope s f 0).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := R) s.p) R)
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R)
     (ht : IsDPMorphism (completionDividedPowers s.p (tensorPowerEnvelope s f 0).object.dividedPowers
         (tensorPowerEnvelope_prime_nilpotent s f hf 0))
       (completionDividedPowers s.p hR hpR) t.toRingHom)
@@ -183,7 +184,7 @@ private theorem completedTensorPowerOne_comp_const_eq (i : Fin 2)
   rw [AlgHom.comp_apply, completedReindex_of, hw]
   change (w₀.comp (envelopeReindex s f (SimplexCategory.const ⦋0⦌ ⦋1⦌ i)).val) b =
     ((dpMorphismOfAlgHom (h₂ := (completionDPRing s.p hR hpR).dividedPowers) t.toRingHom ht).comp
-      (completionDPMorphism _ _ s.p (tensorPowerEnvelope_prime_nilpotent s f hf 0))) b
+      (Stacks.DividedPowers.completionDPMorphism _ _ s.p (tensorPowerEnvelope_prime_nilpotent s f hf 0))) b
   congr 1
   refine envelope_dpMorphism_ext _ _ _ ?_ fun ⟨k, j⟩ ↦ ?_
   · refine DPMorphism.ext (funext fun c ↦ ?_)
@@ -205,19 +206,19 @@ into a completed divided power ring which are congruent modulo its divided power
 restrictions of one divided power `A`-algebra map `w : D(1) → D_R` along the two coprojections,
 `w ∘ σ = v` for the vertex `0` and `w ∘ δ = u` for the vertex `1`. -/
 theorem exists_completedTensorPowerOneLift
-    (u v : AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope s f 0).object) s.p)
+    (u v : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s f 0).object) s.p)
         (tensorPowerEnvelope s f 0).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := R) s.p) R)
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R)
     (hu : IsDPMorphism (completionDividedPowers s.p (tensorPowerEnvelope s f 0).object.dividedPowers
         (tensorPowerEnvelope_prime_nilpotent s f hf 0))
       (completionDividedPowers s.p hR hpR) u.toRingHom)
     (hv : IsDPMorphism (completionDividedPowers s.p (tensorPowerEnvelope s f 0).object.dividedPowers
         (tensorPowerEnvelope_prime_nilpotent s f hf 0))
       (completionDividedPowers s.p hR hpR) v.toRingHom)
-    (huv : ∀ x, u x - v x ∈ completionIdeal JR s.p hpR) :
-    ∃ w : AdicCompletion (pAdicIdeal (A := (tensorPowerEnvelope s f 1).object) s.p)
+    (huv : ∀ x, u x - v x ∈ Stacks.DividedPowers.completionIdeal JR s.p hpR) :
+    ∃ w : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (tensorPowerEnvelope s f 1).object) s.p)
         (tensorPowerEnvelope s f 1).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := R) s.p) R,
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R,
       IsDPMorphism (completionDividedPowers s.p (tensorPowerEnvelope s f 1).object.dividedPowers
           (tensorPowerEnvelope_prime_nilpotent s f hf 1))
         (completionDividedPowers s.p hR hpR) w.toRingHom ∧
@@ -229,7 +230,7 @@ theorem exists_completedTensorPowerOneLift
   set C : DividedPowerRing.{u} := completionDPRing s.p hR hpR
   set hp₀ := tensorPowerEnvelope_prime_nilpotent s f hf 0
   set hp₁ := tensorPowerEnvelope_prime_nilpotent s f hf 1
-  let ofDP₀ := completionDPMorphism E₀.object.ideal E₀.object.dividedPowers s.p hp₀
+  let ofDP₀ := Stacks.DividedPowers.completionDPMorphism E₀.object.ideal E₀.object.dividedPowers s.p hp₀
   let vDP : DPMorphism (completionDividedPowers s.p E₀.object.dividedPowers hp₀) C.dividedPowers :=
     dpMorphismOfAlgHom v.toRingHom hv
   let deg := (envelopeReindex s f (SimplexCategory.const ⦋1⦌ ⦋0⦌ 0)).val
@@ -251,14 +252,14 @@ theorem exists_completedTensorPowerOneLift
   obtain ⟨w₀, hw₀A, hw₀⟩ := exists_envelope_dpMorphism E₁ C (m₀.comp E₁.structureMap) vals
     (envelope_eval₂Hom_map_le_of_sub_mem E₁ C m₀ vals hvals)
   have hstr : ∀ c : (s.A : Type u), m₀ (E₁.structureMap c) =
-      algebraMap (s.A : Type u) (AdicCompletion (pAdicIdeal (A := R) s.p) R) c := fun c ↦ by
+      algebraMap (s.A : Type u) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R) c := fun c ↦ by
     change v (AdicCompletion.of _ _ (deg (E₁.structureMap c))) = _
     rw [envelopeReindex_structureMap s f (SimplexCategory.const ⦋1⦌ ⦋0⦌ 0)]
     exact v.commutes c
   have hw₀c : ∀ c, w₀ (E₁.structureMap c) =
-      algebraMap (s.A : Type u) (AdicCompletion (pAdicIdeal (A := R) s.p) R) c := fun c ↦
+      algebraMap (s.A : Type u) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R) c := fun c ↦
     (congrArg (fun q : DPMorphism _ _ ↦ q c) hw₀A).trans (hstr c)
-  let w₀Alg : E₁.object →ₐ[(s.A : Type u)] AdicCompletion (pAdicIdeal (A := R) s.p) R :=
+  let w₀Alg : E₁.object →ₐ[(s.A : Type u)] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) s.p) R :=
     { w₀.toRingHom with commutes' := hw₀c }
   obtain ⟨w, hwDP, hwof⟩ := exists_completedDPAlgHom s.p s.A E₁.object.dividedPowers hp₁ hR hpR
     w₀Alg w₀.isDPMorphism
@@ -296,13 +297,13 @@ theorem exists_completedEnvelopeRetractAlgHom {P P' : Type u} [CommRing P] [Alge
     (hgs : Function.Surjective g)
     (hg : IsNilpotent (Ideal.Quotient.mk (presentationEnvelope s g).object.ideal
       (s.p : (presentationEnvelope s g).object))) :
-    ∃ (a : AdicCompletion (pAdicIdeal (A := (presentationEnvelope s g).object) s.p)
+    ∃ (a : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s g).object) s.p)
           (presentationEnvelope s g).object →ₐ[(s.A : Type u)]
-        AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+        AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
           (presentationEnvelope s f').object)
-      (b : AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+      (b : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
           (presentationEnvelope s f').object →ₐ[(s.A : Type u)]
-        AdicCompletion (pAdicIdeal (A := (presentationEnvelope s g).object) s.p)
+        AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s g).object) s.p)
           (presentationEnvelope s g).object),
       IsDPMorphism (completionDividedPowers s.p (presentationEnvelope s g).object.dividedPowers hg)
         (completionDividedPowers s.p (presentationEnvelope s f').object.dividedPowers
@@ -329,14 +330,14 @@ theorem exists_completedEnvelopeRetractAlgHom {P P' : Type u} [CommRing P] [Alge
     congrArg (fun r : DPMorphism _ _ ↦ r c) hρstr
   have haρ' : ∀ x y, ρ x = y → a (AdicCompletion.of _ _ x) = AdicCompletion.of _ _ y :=
     fun x y h ↦ (haρ x).trans (congrArg _ h)
-  let aAlg : AdicCompletion (pAdicIdeal (A := (presentationEnvelope s (f'.comp q)).object) s.p)
+  let aAlg : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s (f'.comp q)).object) s.p)
         (presentationEnvelope s (f'.comp q)).object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
         (presentationEnvelope s f').object :=
     { a.toRingHom with commutes' := fun c ↦ haρ' _ _ (hρs c) }
-  let bAlg : AdicCompletion (pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
+  let bAlg : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s f').object) s.p)
         (presentationEnvelope s f').object →ₐ[(s.A : Type u)]
-      AdicCompletion (pAdicIdeal (A := (presentationEnvelope s (f'.comp q)).object) s.p)
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s (f'.comp q)).object) s.p)
         (presentationEnvelope s (f'.comp q)).object :=
     { b.toRingHom with
       commutes' := hbstr }
@@ -405,9 +406,9 @@ attribute [local instance] presentationEnvelopeAlgebraInst
 /-- **The augmentation kills the completed divided power ideal.** -/
 theorem completedEnvelopeAugmentation_eq_of_sub_mem {P : Type u} [CommRing P] [Algebra s.A P]
     (g : P →ₐ[s.A] s.C) (hg : Function.Surjective g)
-    {z w : AdicCompletion (pAdicIdeal (A := (presentationEnvelope s g).object) s.p)
+    {z w : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s g).object) s.p)
       (presentationEnvelope s g).object}
-    (h : z - w ∈ completionIdeal (presentationEnvelope s g).object.ideal s.p
+    (h : z - w ∈ Stacks.DividedPowers.completionIdeal (presentationEnvelope s g).object.ideal s.p
       (presentationEnvelope_prime_nilpotent s g hg)) :
     completedEnvelopeAugmentation s g hg z = completedEnvelopeAugmentation s g hg w := by
   refine completedEnvelopeAugmentation_congr s g hg ?_
@@ -419,9 +420,9 @@ theorem completedEnvelopeAugmentation_comp_of_algebraMap {P₁ P₂ : Type u} [C
     [Algebra s.A P₁] [CommRing P₂] [Algebra s.A P₂] (g₁ : P₁ →ₐ[s.A] s.C)
     (hg₁ : Function.Surjective g₁) (g₂ : P₂ →ₐ[s.A] s.C) (hg₂ : Function.Surjective g₂)
     (r : P₁ →ₐ[s.A] P₂) (hr : g₂.comp r = g₁)
-    (φ : AdicCompletion (pAdicIdeal (A := (presentationEnvelope s g₁).object) s.p)
+    (φ : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s g₁).object) s.p)
         (presentationEnvelope s g₁).object →+*
-      AdicCompletion (pAdicIdeal (A := (presentationEnvelope s g₂).object) s.p)
+      AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s g₂).object) s.p)
         (presentationEnvelope s g₂).object)
     (hφ : IsDPMorphism (completionDividedPowers s.p (presentationEnvelope s g₁).object.dividedPowers
         (presentationEnvelope_prime_nilpotent s g₁ hg₁))
@@ -435,19 +436,19 @@ theorem completedEnvelopeAugmentation_comp_of_algebraMap {P₁ P₂ : Type u} [C
     (presentationEnvelope s g₁).object.ideal s.p (presentationEnvelope_prime_nilpotent s g₁ hg₁) x
   obtain ⟨y, hy⟩ := exists_sub_algebraMap_mem_envelopeIdeal s g₁ hg₁ u
   have hof : ∀ t ∈ (presentationEnvelope s g₁).object.ideal,
-      AdicCompletion.of (pAdicIdeal (A := (presentationEnvelope s g₁).object) s.p) _ t ∈
-        completionIdeal (presentationEnvelope s g₁).object.ideal s.p
+      AdicCompletion.of (Stacks.DividedPowers.pAdicIdeal (A := (presentationEnvelope s g₁).object) s.p) _ t ∈
+        Stacks.DividedPowers.completionIdeal (presentationEnvelope s g₁).object.ideal s.p
           (presentationEnvelope_prime_nilpotent s g₁ hg₁) := fun t ht ↦
-    (completionDPMorphism _ (presentationEnvelope s g₁).object.dividedPowers s.p
+    (Stacks.DividedPowers.completionDPMorphism _ (presentationEnvelope s g₁).object.dividedPowers s.p
       (presentationEnvelope_prime_nilpotent s g₁ hg₁)).ideal_comp (Ideal.mem_map_of_mem _ ht)
   have hx : x - AdicCompletion.of _ _ ((presentationEnvelope s g₁).algebraMap.toRingHom y) ∈
-      completionIdeal (presentationEnvelope s g₁).object.ideal s.p
+      Stacks.DividedPowers.completionIdeal (presentationEnvelope s g₁).object.ideal s.p
         (presentationEnvelope_prime_nilpotent s g₁ hg₁) := by
     have := Ideal.add_mem _ hu (hof _ hy)
     rwa [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, map_sub,
       sub_add_sub_cancel] at this
   have hφx : φ x - φ (AdicCompletion.of _ _ ((presentationEnvelope s g₁).algebraMap.toRingHom y))
-      ∈ completionIdeal (presentationEnvelope s g₂).object.ideal s.p
+      ∈ Stacks.DividedPowers.completionIdeal (presentationEnvelope s g₂).object.ideal s.p
         (presentationEnvelope_prime_nilpotent s g₂ hg₂) := by
     rw [← map_sub]
     exact hφ.ideal_comp (Ideal.mem_map_of_mem _ hx)
@@ -463,3 +464,4 @@ end Augmentation
 end Crystalline
 
 end
+end Stacks

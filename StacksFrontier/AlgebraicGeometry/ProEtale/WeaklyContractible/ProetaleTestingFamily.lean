@@ -49,26 +49,28 @@ on `S_proét`.
 * [Stacks Project, Tag 0990](https://stacks.math.columbia.edu/tag/0990)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe t u
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The affine objects of `S_proét` whose ring of global sections is w-contractible. -/
 def IsAffineWContractible : ObjectProperty S.ProEt := fun W ↦
-  IsAffine W.left ∧ IsWContractible.{u, u} Γ(W.left, ⊤)
+  AlgebraicGeometry.IsAffine W.left ∧ IsWContractible.{u, u} Γ(W.left, ⊤)
 
 /-- **Stacks 098I for an affine object of `S_proét`.** An affine object `T` of `S_proét` is
 covered by a single affine object whose ring of global sections is w-contractible: the
 spectrum of a faithfully flat ind-étale w-contractible extension of `Γ(T, ⊤)` (Stacks 0983). -/
-theorem exists_isAffineWContractible_cover_of_isAffine (T : S.ProEt) [IsAffine T.left] :
+theorem exists_isAffineWContractible_cover_of_isAffine (T : S.ProEt) [AlgebraicGeometry.IsAffine T.left] :
     ∃ (V : S.ProEt) (p : V ⟶ T), IsAffineWContractible V ∧
-      Sieve.ofArrows (fun _ : PUnit.{u + 1} ↦ V) (fun _ ↦ p) ∈ ProEt.topology S T := by
+      Sieve.ofArrows (fun _ : PUnit.{u + 1} ↦ V) (fun _ ↦ p) ∈ AlgebraicGeometry.Scheme.ProEt.topology S T := by
   classical
   let A := Γ(T.left, ⊤)
   obtain ⟨D, hD, f, hff, hind, hwd⟩ := ProEtale.exists_faithfullyFlat_ind_etale_wContractible A
@@ -79,31 +81,31 @@ theorem exists_isAffineWContractible_cover_of_isAffine (T : S.ProEt) [IsAffine T
     (MorphismProperty.ind_iff_ind_underMk _).mpr hind
   have hweak : Algebra.WeaklyEtale A D := Algebra.weaklyEtale_of_ind_etale
     (StacksDraft.indEtale_iff.mpr (CommAlgCat.ind_etale_iff_ind_algebraMap.mpr hri))
-  let g₀ : Spec (CommRingCat.of D) ⟶ T.left := Spec.map r ≫ T.left.isoSpec.inv
-  obtain ⟨hflat, hsurj⟩ := (flat_and_surjective_SpecMap_iff r).mpr hff
-  have hdiag : Flat (pullback.diagonal (Spec.map r)) := by
-    change Flat (pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap A D))))
-    rw [diagonal_SpecMap A D]
-    have hm : Flat (Spec.map (CommRingCat.ofHom
+  let g₀ : AlgebraicGeometry.Spec (CommRingCat.of D) ⟶ T.left := AlgebraicGeometry.Spec.map r ≫ T.left.isoSpec.inv
+  obtain ⟨hflat, hsurj⟩ := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff r).mpr hff
+  have hdiag : AlgebraicGeometry.Flat (pullback.diagonal (AlgebraicGeometry.Spec.map r)) := by
+    change AlgebraicGeometry.Flat (pullback.diagonal (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A D))))
+    rw [AlgebraicGeometry.diagonal_SpecMap A D]
+    have hm : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.lmul' A (S := D)).toRingHom)) := by
-      rw [HasRingHomProperty.Spec_iff (P := @Flat)]
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)]
       exact ((Algebra.weaklyEtale_iff A D).mp hweak).2
     exact MorphismProperty.comp_mem _ _ _ hm inferInstance
-  have hwer : WeaklyEtale (Spec.map r) := ⟨hflat, hdiag⟩
-  have hweg : WeaklyEtale g₀ := inferInstance
-  have hsurjg : Surjective g₀ := inferInstance
-  have hqcg : QuasiCompact g₀ := quasiCompact_of_compactSpace _
-  have hT : WeaklyEtale T.hom := T.prop
-  let V : S.ProEt := ProEt.mk (g₀ ≫ T.hom)
-  let p : V ⟶ T := MorphismProperty.Over.homMk g₀ (by rw [ProEt.mk_hom]; rfl)
-  refine ⟨V, p, ⟨inferInstanceAs (IsAffine (Spec (CommRingCat.of D))),
-    isWContractible_of_isWeaklyContractible (Spec (CommRingCat.of D))
+  have hwer : AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map r) := ⟨hflat, hdiag⟩
+  have hweg : AlgebraicGeometry.WeaklyEtale g₀ := inferInstance
+  have hsurjg : AlgebraicGeometry.Surjective g₀ := inferInstance
+  have hqcg : AlgebraicGeometry.QuasiCompact g₀ := AlgebraicGeometry.quasiCompact_of_compactSpace _
+  have hT : AlgebraicGeometry.WeaklyEtale T.hom := T.prop
+  let V : S.ProEt := AlgebraicGeometry.Scheme.ProEt.mk (g₀ ≫ T.hom)
+  let p : V ⟶ T := MorphismProperty.Over.homMk g₀ (by rw [AlgebraicGeometry.Scheme.ProEt.mk_hom]; rfl)
+  refine ⟨V, p, ⟨inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of D))),
+    isWContractible_of_isWeaklyContractible (AlgebraicGeometry.Spec (CommRingCat.of D))
       (((main_theorem D).out 1 2).mp hwd)⟩, ?_⟩
-  have hmem : Presieve.map (ProEt.forget S ⋙ Over.forget S) (Presieve.singleton p) ∈
-      Scheme.proetalePrecoverage ((ProEt.forget S ⋙ Over.forget S).obj T) := by
-    have hmap : (ProEt.forget S ⋙ Over.forget S).map p = g₀ := rfl
+  have hmem : Presieve.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) (Presieve.singleton p) ∈
+      AlgebraicGeometry.Scheme.proetalePrecoverage ((AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).obj T) := by
+    have hmap : (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).map p = g₀ := rfl
     rw [Presieve.map_singleton, hmap]
-    exact @Scheme.Hom.singleton_mem_propQCPrecoverage @WeaklyEtale _ _ g₀ hweg hsurjg hqcg
+    exact @AlgebraicGeometry.Scheme.Hom.singleton_mem_propQCPrecoverage @AlgebraicGeometry.WeaklyEtale _ _ g₀ hweg hsurjg hqcg
   change Sieve.generate (Presieve.ofArrows _ _) ∈ _
   rw [Presieve.ofArrows_pUnit]
   exact Precoverage.generate_mem_toGrothendieck hmem
@@ -112,29 +114,29 @@ theorem exists_isAffineWContractible_cover_of_isAffine (T : S.ProEt) [IsAffine T
 rings of global sections are w-contractible: its affine opens cover it, and each of them is
 covered by a single such object. -/
 theorem hasEnoughObjects_isAffineWContractible :
-    (ProEt.topology S).HasEnoughObjects (IsAffineWContractible (S := S)) := by
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (AlgebraicGeometry.Scheme.ProEt.topology S) (IsAffineWContractible (S := S))) := by
   intro T
   classical
   let E : PreZeroHypercover T := {
     I₀ := T.left.affineCover.I₀
-    X i := ProEt.mk (T.left.affineCover.f i ≫ T.hom)
+    X i := AlgebraicGeometry.Scheme.ProEt.mk (T.left.affineCover.f i ≫ T.hom)
     f i := MorphismProperty.Over.homMk (T.left.affineCover.f i) (by
-      rw [ProEt.mk_hom]; rfl) }
-  have hmap : E.map (ProEt.forget S ⋙ Over.forget S) =
+      rw [AlgebraicGeometry.Scheme.ProEt.mk_hom]; rfl) }
+  have hmap : E.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) =
       T.left.affineCover.toPreZeroHypercover := by
     apply PreZeroHypercover.ext rfl
-    all_goals simp [E, ProEt.forget, MorphismProperty.Over.forget,
-      MorphismProperty.Comma.forget, Over.forget, ProEt.mk]
-  have hE : E.presieve₀ ∈ ProEt.precoverage S T := by
-    rw [ProEt.precoverage, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
-    change (E.map (ProEt.forget S ⋙ Over.forget S)).presieve₀ ∈
-      Scheme.proetalePrecoverage T.left
+    all_goals simp [E, AlgebraicGeometry.Scheme.ProEt.forget, MorphismProperty.Over.forget,
+      MorphismProperty.Comma.forget, Over.forget, AlgebraicGeometry.Scheme.ProEt.mk]
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S T := by
+    rw [AlgebraicGeometry.Scheme.ProEt.precoverage, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
+    change (E.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S)).presieve₀ ∈
+      AlgebraicGeometry.Scheme.proetalePrecoverage T.left
     rw [hmap]
     exact ProEtale.zariskiPrecoverage_le_proetalePrecoverage T.left T.left.affineCover.mem₀
-  have (j : E.I₀) : IsAffine (E.X j).left := inferInstanceAs (IsAffine (T.left.affineCover.X j))
+  have (j : E.I₀) : AlgebraicGeometry.IsAffine (E.X j).left := inferInstanceAs (AlgebraicGeometry.IsAffine (T.left.affineCover.X j))
   choose V p hV hp using fun j ↦ exists_isAffineWContractible_cover_of_isAffine (E.X j)
   refine ⟨E.I₀, V, fun j ↦ p j ≫ E.f j, ?_, hV⟩
-  refine (ProEt.topology S).transitive (Precoverage.generate_mem_toGrothendieck hE) _ ?_
+  refine (AlgebraicGeometry.Scheme.ProEt.topology S).transitive (Precoverage.generate_mem_toGrothendieck hE) _ ?_
   rintro Z _ ⟨W, i, q, ⟨j⟩, rfl⟩
   have hle : Sieve.ofArrows (fun _ : PUnit.{u + 1} ↦ V j) (fun _ ↦ p j) ≤
       (Sieve.ofArrows V fun j ↦ p j ≫ E.f j).pullback (E.f j) := by
@@ -143,8 +145,8 @@ theorem hasEnoughObjects_isAffineWContractible :
     change Sieve.ofArrows V _ (a ≫ E.f j)
     rw [hb, Category.assoc]
     exact Sieve.downward_closed _ (Sieve.ofArrows_mk V (fun j ↦ p j ≫ E.f j) j) b
-  have hpb := (ProEt.topology S).pullback_stable i
-    ((ProEt.topology S).superset_covering hle (hp j))
+  have hpb := (AlgebraicGeometry.Scheme.ProEt.topology S).pullback_stable i
+    ((AlgebraicGeometry.Scheme.ProEt.topology S).superset_covering hle (hp j))
   rwa [← Sieve.pullback_comp] at hpb
 
 variable (S) in
@@ -152,7 +154,7 @@ variable (S) in
 sections are w-contractible form a testing family of weakly contractible objects in every value
 universe `t`. -/
 def testingFamily : Stacks.WeaklyContractible.SliceTestingFamily.{t}
-    S.ProEt (ProEt.topology S) where
+    S.ProEt (AlgebraicGeometry.Scheme.ProEt.topology S) where
   B := IsAffineWContractible
   surjective_app_over W hW _ _ φ hφ :=
     haveI := hW.1
@@ -162,3 +164,4 @@ def testingFamily : Stacks.WeaklyContractible.SliceTestingFamily.{t}
 end AlgebraicGeometry.Scheme.ProEt
 
 end
+end Stacks

@@ -78,12 +78,12 @@ def blowupObj : (SmoothProjectiveScheme k).FullSubcategory :=
           Stacks.Blowup.blowUpToBase i.hom.left.ker ≫ X.obj.hom) := inferInstance
       simpa using this,
     by
-      have h := isProjective_blowUpToBase i.hom.left.ker
-        (Scheme.IdealSheafData.isFiniteType_of_isLocallyNoetherian _)
+      have h := AlgebraicGeometry.isProjective_blowUpToBase i.hom.left.ker
+        (AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_of_isLocallyNoetherian _)
       rw [← AlgebraicGeometry.blowUpIso_hom_blowUpToBase] at h
-      have h' : IsProjective (Stacks.Blowup.blowUpToBase i.hom.left.ker) := by
-        simpa using IsProjective.comp_iso (AlgebraicGeometry.blowUpIso i.hom.left.ker).symm h
-      exact IsProjective.comp h' X.property.2⟩
+      have h' : AlgebraicGeometry.IsProjective (Stacks.Blowup.blowUpToBase i.hom.left.ker) := by
+        simpa using AlgebraicGeometry.IsProjective.comp_iso (AlgebraicGeometry.blowUpIso i.hom.left.ker).symm h
+      exact AlgebraicGeometry.IsProjective.comp h' X.property.2⟩
 
 /-- The underlying scheme of `blowupObj i` is the blowup of `X` in the ideal sheaf of `i`. -/
 @[simp]

@@ -42,15 +42,17 @@ Both are instances of
 * [Stacks Project, Tag 05EL](https://stacks.math.columbia.edu/tag/05EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS) (y : GeometricPoint B S hS D.spaceY.obj)
 
 /-- The étale local ring `𝒪_{X, x̄}` at the image `x̄ = f(ȳ)`. -/
@@ -65,7 +67,7 @@ instance localAlgebra : Algebra (D.localRingX y) (D.localRingY y) :=
   (etaleLocalRingMap D.spaceY.property D.ambientMorphism.hom y).toAlgebra
 
 /-- The localization of a composite is the composite of the localizations. -/
-theorem _root_.LocalizedModule.map_comp_apply {R : Type*} [CommRing R] (T : Submonoid R)
+theorem _root_.Stacks.LocalizedModule.map_comp_apply {R : Type*} [CommRing R] (T : Submonoid R)
     {M N P : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [AddCommGroup P] [Module R P] (h : M →ₗ[R] N) (k : N →ₗ[R] P) (z : LocalizedModule T M) :
     LocalizedModule.map T (k ∘ₗ h) z = LocalizedModule.map T k (LocalizedModule.map T h z) := by
@@ -73,7 +75,7 @@ theorem _root_.LocalizedModule.map_comp_apply {R : Type*} [CommRing R] (T : Subm
   | h m c => simp only [LocalizedModule.map_mk, LinearMap.comp_apply]
 
 /-- The localization of a bijective linear map is bijective. -/
-theorem _root_.LocalizedModule.map_bijective {R : Type*} [CommRing R] (T : Submonoid R)
+theorem _root_.Stacks.LocalizedModule.map_bijective {R : Type*} [CommRing R] (T : Submonoid R)
     {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (e : M ≃ₗ[R] N) : Function.Bijective (LocalizedModule.map T e.toLinearMap) := by
   refine Function.bijective_iff_has_inverse.2 ⟨LocalizedModule.map T e.symm.toLinearMap, ?_, ?_⟩
@@ -128,7 +130,7 @@ theorem openImmersionOver_eq_homMk :
 chart the point set of `f⁻¹Z` is the zero locus of the `gᵢ`, then the stalk of the unit
 `𝒢 ⟶ j'_*𝒢|_V` becomes bijective after inverting the germ of any `gᵢ`. -/
 theorem bijective_localizedMap_localB (t : D.moduleGlueingComma)
-    (ht : t.right.IsQuasicoherentOnSite) (U₀ : SmallEtaleNeighborhood y) {ι : Type*}
+    (ht : (SheafOfModules.IsQuasicoherentOnSite t.right)) (U₀ : SmallEtaleNeighborhood y) {ι : Type*}
     (g : ι → chartRing B S hS D.spaceY.obj D.spaceY.property U₀.chart)
     (hg : chartPointsMap U₀.chart ⁻¹'
         Set.range (pointsMap B S hS (D.Z.preimage D.f).toFunctor (D.Z.preimage D.f).ι) =
@@ -136,8 +138,8 @@ theorem bijective_localizedMap_localB (t : D.moduleGlueingComma)
     Function.Bijective (LocalizedModule.map
       (Submonoid.powers (etaleLocalRingGerm B S hS D.spaceY.obj y (op U₀) (g i)))
       (geometricModuleStalkLinearMap B S hS D.spaceY y (D.overlapUnit t))) := by
-  have hqc' : ((modulePushforward B S hS D.openImmersionOver).obj
-      ((modulePullback B S hS D.openImmersionOver).obj t.right)).IsQuasicoherentOnSite :=
+  have hqc' : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS D.openImmersionOver).obj
+      ((modulePullback B S hS D.openImmersionOver).obj t.right))) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS D.openImmersionOver
       D.isQuasiCompact_openImmersionOver D.isQuasiSeparated_openImmersionOver _
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _ ht)
@@ -153,7 +155,7 @@ theorem bijective_localizedMap_localB (t : D.moduleGlueingComma)
 /-- **`a` is bijective after inverting a generator**, for a triple whose structure arrow is
 invertible. -/
 theorem bijective_localizedMap_localA (t : D.moduleGlueingComma) [IsIso t.hom]
-    (hl : t.left.IsQuasicoherentOnSite) (hr : t.right.IsQuasicoherentOnSite)
+    (hl : (SheafOfModules.IsQuasicoherentOnSite t.left)) (hr : (SheafOfModules.IsQuasicoherentOnSite t.right))
     (U₀ : SmallEtaleNeighborhood y) {ι : Type*}
     (g : ι → chartRing B S hS D.spaceY.obj D.spaceY.property U₀.chart)
     (hg : chartPointsMap U₀.chart ⁻¹'
@@ -162,13 +164,13 @@ theorem bijective_localizedMap_localA (t : D.moduleGlueingComma) [IsIso t.hom]
     Function.Bijective (LocalizedModule.map
       (Submonoid.powers (etaleLocalRingGerm B S hS D.spaceY.obj y (op U₀) (g i)))
       (D.localA y t).hom) := by
-  have hqc' : ((modulePushforward B S hS D.openImmersionOver).obj
-      ((modulePullback B S hS D.openImmersionOver).obj t.right)).IsQuasicoherentOnSite :=
+  have hqc' : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS D.openImmersionOver).obj
+      ((modulePullback B S hS D.openImmersionOver).obj t.right))) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS D.openImmersionOver
       D.isQuasiCompact_openImmersionOver D.isQuasiSeparated_openImmersionOver _
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _ hr)
-  have hqc : ((modulePullback B S hS D.ambientMorphism).obj
-      ((modulePushforward B S hS D.openImmersion).obj t.left)).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS D.ambientMorphism).obj
+      ((modulePushforward B S hS D.openImmersion).obj t.left))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ _
       (D.modulePushforwardPreservesQuasicoherence_openImmersion _ hl)
   have hpts := range_pointsMap_openChart_basicOpen_subset (D.Z.preimage D.f)
@@ -198,3 +200,4 @@ theorem bijective_localizedMap_localA (t : D.moduleGlueingComma) [IsIso t.hom]
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

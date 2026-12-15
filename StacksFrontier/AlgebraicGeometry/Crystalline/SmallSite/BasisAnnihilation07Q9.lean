@@ -51,14 +51,14 @@ Tags covered: none.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
 
 @[expose] public section
 
@@ -118,7 +118,7 @@ end Stacks.Triangulated
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
-variable (S : GlobalCrystallineSituation.{u})
+variable (S : Stacks.Crystalline.GlobalCrystallineSituation.{u})
 
 /-- **A cycle over an open where the sections have `q`-torsion cohomology becomes zero in the
 cohomology sheaf after multiplication by `q`.**  Let `K` be a complex of abelian sheaves on
@@ -126,18 +126,18 @@ cohomology sheaf after multiplication by `q`.**  Let `K` be a complex of abelian
 the cycles sheaf `Z^j(K)`, its image in `K^j(W)` is a cycle of `K(W)`, so `q` times it is a
 boundary `d y`; then `q • z` is the image of `y` under `K^{j-1} ⟶ Z^j(K)` (the map
 `Z^j(K) ⟶ K^j` being injective on sections), and so it dies in `H^j(K)`. -/
-theorem homologyπ_app_zsmul_eq_zero
-    (K : CochainComplex (Sheaf (opensTopology S) AddCommGrpCat.{u + 1}) ℤ) (j q : ℤ)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.homologyπ_app_zsmul_eq_zero
+    (K : CochainComplex (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}) ℤ) (j q : ℤ)
     (W : S.X.Opens)
-    (hW : q • 𝟙 (((((sheafSections (opensTopology S) AddCommGrpCat.{u + 1}).obj
+    (hW : q • 𝟙 (((((sheafSections (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}).obj
       (op W)).mapHomologicalComplex _).obj K).homology j) = 0)
-    (z : haveI := instHasSheafifyOpensAddCommGrpCat S; ToType ((K.sc j).cycles.obj.obj (op W))) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S
+    (z : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S; ToType ((K.sc j).cycles.obj.obj (op W))) :
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S
     (K.sc j).homologyπ.hom.app (op W) (q • z) = 0 := by
   have hmono : Function.Injective ((K.sc j).iCycles.hom.app (op W)) := by
     have : Mono (K.sc j).iCycles.hom := (sheafToPresheaf _ _).map_mono (K.sc j).iCycles
     exact (AddCommGrpCat.mono_iff_injective _).1 inferInstance
-  have hx : (((((sheafSections (opensTopology S) AddCommGrpCat.{u + 1}).obj
+  have hx : (((((sheafSections (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}).obj
       (op W)).mapHomologicalComplex _).obj K).sc j).g
       ((K.sc j).iCycles.hom.app (op W) z) = 0 := by
     change ((K.sc j).iCycles ≫ (K.sc j).g).hom.app (op W) z = 0
@@ -164,12 +164,12 @@ This is the statement that a presheaf whose sections over a basis are killed by 
 `q • (Z^j(K) ⟶ H^j(K))` vanishes on every section, by `homologyπ_app_zsmul_eq_zero` over the
 basic opens inside a given open and `TopCat.Sheaf.eq_of_locally_eq'`, and cancels the epimorphism
 `Z^j(K) ⟶ H^j(K)`. -/
-theorem smul_id_homology_eq_zero_of_isBasis
-    (K : CochainComplex (Sheaf (opensTopology S) AddCommGrpCat.{u + 1}) ℤ) (j q : ℤ)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.smul_id_homology_eq_zero_of_isBasis
+    (K : CochainComplex (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}) ℤ) (j q : ℤ)
     {ℬ : Set S.X.Opens} (hℬ : Opens.IsBasis ℬ)
-    (h : ∀ W ∈ ℬ, q • 𝟙 (((((sheafSections (opensTopology S) AddCommGrpCat.{u + 1}).obj
+    (h : ∀ W ∈ ℬ, q • 𝟙 (((((sheafSections (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}).obj
       (op W)).mapHomologicalComplex _).obj K).homology j) = 0) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S
     q • 𝟙 (K.homology j) = 0 := by
   have hπ : q • (K.sc j).homologyπ = 0 := by
     refine Sheaf.hom_ext ?_
@@ -183,7 +183,7 @@ theorem smul_id_homology_eq_zero_of_isBasis
       obtain ⟨U', hU'ℬ, hxU', hU'V⟩ := (Opens.isBasis_iff_nbhd.1 hℬ) hx
       exact Opens.mem_iSup.2 ⟨⟨U', hU'ℬ, hU'V⟩, hxU'⟩
     · rw [map_zero, ← NatTrans.naturality_apply, map_zsmul]
-      exact homologyπ_app_zsmul_eq_zero S K j q i.val (h i.val i.property.1) _
+      exact Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.homologyπ_app_zsmul_eq_zero S K j q i.val (h i.val i.property.1) _
   change q • 𝟙 (K.sc j).homology = 0
   rw [← cancel_epi (K.sc j).homologyπ, comp_zero, Preadditive.comp_zsmul, Category.comp_id]
   exact hπ
@@ -191,15 +191,15 @@ theorem smul_id_homology_eq_zero_of_isBasis
 /-- **The sections over an open of a mapping cone are the mapping cone of the sections.**  The
 sections functor at `W` is additive, so this is
 `CochainComplex.mappingCone.mapHomologicalComplexIso`. -/
-def sectionsMappingConeIso
-    {K L : CochainComplex (Sheaf (opensTopology S) AddCommGrpCat.{u + 1}) ℤ}
+def _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsMappingConeIso
+    {K L : CochainComplex (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}) ℤ}
     (φ : K ⟶ L) (W : S.X.Opens) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S
-    (((sheafSections (opensTopology S) AddCommGrpCat.{u + 1}).obj (op W)).mapHomologicalComplex
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S
+    (((sheafSections (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}).obj (op W)).mapHomologicalComplex
       _).obj (CochainComplex.mappingCone φ) ≅
-      CochainComplex.mappingCone ((((sheafSections (opensTopology S)
+      CochainComplex.mappingCone ((((sheafSections (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S)
         AddCommGrpCat.{u + 1}).obj (op W)).mapHomologicalComplex _).map φ) :=
-  haveI := instHasSheafifyOpensAddCommGrpCat S
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S
   CochainComplex.mappingCone.mapHomologicalComplexIso φ _
 
 /-- **The conclusion of [Stacks, Tag 07Q9] from sections over a basis.**  Let `α : A ⟶ B` be a
@@ -213,24 +213,24 @@ The sectionwise hypothesis is moved onto the sections of the mapping cone of `φ
 `sectionsMappingConeIso`, turned into the annihilation of the cohomology sheaves of that cone by
 `smul_id_homology_eq_zero_of_isBasis`, and transported to every cone of `α` by
 `Stacks.Triangulated.coneHomologyAnnihilation_of_arrowIso`. -/
-theorem annihilation07Q9_of_isBasis_mappingCone
-    [haveI := instHasSheafifyOpensAddCommGrpCat S;
-      HasDerivedCategory.{w} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})] (q : ℕ)
-    {A B : haveI := instHasSheafifyOpensAddCommGrpCat S;
-      DerivedCategory.Plus (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})} (α : A ⟶ B)
-    {K L : CochainComplex (Sheaf (opensTopology S) AddCommGrpCat.{u + 1}) ℤ} (φ : K ⟶ L)
-    (e : haveI := instHasSheafifyOpensAddCommGrpCat S;
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_of_isBasis_mappingCone
+    [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S;
+      HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1})] (q : ℕ)
+    {A B : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S;
+      DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1})} (α : A ⟶ B)
+    {K L : CochainComplex (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}) ℤ} (φ : K ⟶ L)
+    (e : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S;
       Arrow.mk (DerivedCategory.Plus.ι.map α) ≅ Arrow.mk (DerivedCategory.Q.map φ))
     {ℬ : Set S.X.Opens} (hℬ : Opens.IsBasis ℬ)
     (h : ∀ W ∈ ℬ, ∀ j : ℤ, (q : ℤ) • 𝟙 ((CochainComplex.mappingCone
-      ((((sheafSections (opensTopology S) AddCommGrpCat.{u + 1}).obj
+      ((((sheafSections (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1}).obj
         (op W)).mapHomologicalComplex _).map φ)).homology j) = 0) :
-    Annihilation07Q9 S q α :=
-  haveI := instHasSheafifyOpensAddCommGrpCat S
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S q α :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S
   Stacks.Triangulated.coneHomologyAnnihilation_of_arrowIso _ q α φ e fun j =>
-    smul_id_homology_eq_zero_of_isBasis S _ j (q : ℤ) hℬ fun W hW =>
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.smul_id_homology_eq_zero_of_isBasis S _ j (q : ℤ) hℬ fun W hW =>
       Stacks.Algebraization.smul_id_eq_zero_of_iso (q : ℤ)
-        (HomologicalComplex.homologyMapIso (sectionsMappingConeIso S φ W) j) (h W hW j)
+        (HomologicalComplex.homologyMapIso (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.sectionsMappingConeIso S φ W) j) (h W hW j)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 

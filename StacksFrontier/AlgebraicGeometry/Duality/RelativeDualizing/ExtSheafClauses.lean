@@ -72,7 +72,7 @@ For `F` coherent on a locally Noetherian scheme and `K` a dualizing complex, the
 `𝓔ⁱ = 𝓔xt^{-i}(F, K)` satisfies `Stacks.Duality.IsStalkwiseDualExt` with `δ` the shift function of
 `K`. -/
 theorem isStalkwiseDualExt_extSheafOf_of_isDualizingComplex (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
+    [Root.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) :
     IsStalkwiseDualExt F K (associatedShiftFunction K) (extSheafOf F K) :=
   isStalkwiseDualExt_extSheafOf F hK fun x i =>
@@ -85,7 +85,7 @@ dimension is finite. -/
 @[stacks 0ECM "clause (1): E^i_x ≠ 0 → δ(x) ≤ i ≤ δ(x) + dim Supp(F_x), for E^i the Ext sheaf \
 Ext^{-i}(F, K) of a dualizing complex K with its associated dimension function δ"]
 theorem extSheaf_stalk_degree_range_of_isDualizingComplex (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
+    [Root.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) (x : X) (i : ℤ)
     (hi : Nontrivial ↑((extSheafOf F K i).presheaf.stalk x)) :
     associatedShiftFunction K x ≤ i ∧ ∃ d : ℕ,
@@ -99,7 +99,7 @@ dimension at most `i`; for `i < 0` the bound is `⊥`, which says that the stalk
 @[stacks 0ECM "clause (2): dim Supp(E^{i + δ(x)}_x) ≤ i, for E^i the Ext sheaf Ext^{-i}(F, K) of \
 a dualizing complex K with its associated dimension function δ"]
 theorem supportDim_extSheaf_stalk_le_of_isDualizingComplex (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
+    [Root.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) (x : X) (i : ℤ) :
     Module.supportDim ↑(X.presheaf.stalk x)
         ↑((extSheafOf F K (i + associatedShiftFunction K x)).presheaf.stalk x) ≤
@@ -112,7 +112,7 @@ stalk of `𝓔^{i + δ(x)}` at `x` is nonzero. If all of these stalks vanish, bo
 @[stacks 0ECM "clause (3): depth(F_x) = least i ≥ 0 with E^{i + δ(x)}_x ≠ 0, for E^i the Ext \
 sheaf Ext^{-i}(F, K) of a dualizing complex K with its associated dimension function δ"]
 theorem depth_stalk_eq_iInf_nontrivial_extSheaf_stalk_of_isDualizingComplex (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
+    [Root.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) (x : X) :
     Module.depth ↑(X.presheaf.stalk x) (IsLocalRing.maximalIdeal ↑(X.presheaf.stalk x))
         ↑(F.presheaf.stalk x) =
@@ -127,7 +127,7 @@ finite and `depth(F_x) + δ(x) ≤ i`. -/
 @[stacks 0ECM "clause (4): x ∈ Supp(⊕_{j ≤ i} E^j) ↔ depth(F_x) + δ(x) ≤ i, for E^i the Ext \
 sheaf Ext^{-i}(F, K) of a dualizing complex K with its associated dimension function δ"]
 theorem exists_nontrivial_extSheaf_stalk_iff_depth_add_le_of_isDualizingComplex (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
+    [Root.SheafOfModules.IsCoherent F] {K : DerivedCategory X.Modules}
     (hK : IsDualizingComplex K) (x : X) (i : ℤ) :
     (∃ j : ℤ, j ≤ i ∧ Nontrivial ↑((extSheafOf F K j).presheaf.stalk x)) ↔
       ∃ n : ℕ, Module.depth ↑(X.presheaf.stalk x)

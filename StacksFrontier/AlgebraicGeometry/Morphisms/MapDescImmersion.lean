@@ -35,32 +35,35 @@ quasi-separated morphism and the stability of quasi-compact morphisms under base
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y T S : Scheme.{u}} (f : X ⟶ T) (g : Y ⟶ T) (h : T ⟶ S)
+variable {X Y T S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ T) (g : Y ⟶ T) (h : T ⟶ S)
 
 /-- The canonical morphism `X ×[T] Y ⟶ X ×[S] Y` is an immersion. -/
 @[stacks 01KR "immersion"]
-theorem isImmersion_pullbackMapDesc : IsImmersion (pullback.mapDesc f g h) :=
+theorem isImmersion_pullbackMapDesc : AlgebraicGeometry.IsImmersion (pullback.mapDesc f g h) :=
   inferInstance
 
 /-- If `h : T ⟶ S` is separated, the canonical morphism `X ×[T] Y ⟶ X ×[S] Y` is a closed
 immersion. -/
 @[stacks 01KR "closed immersion if T → S is separated"]
-theorem isClosedImmersion_pullbackMapDesc [IsSeparated h] :
-    IsClosedImmersion (pullback.mapDesc f g h) :=
+theorem isClosedImmersion_pullbackMapDesc [AlgebraicGeometry.IsSeparated h] :
+    AlgebraicGeometry.IsClosedImmersion (pullback.mapDesc f g h) :=
   inferInstance
 
 /-- If `h : T ⟶ S` is quasi-separated, the canonical morphism `X ×[T] Y ⟶ X ×[S] Y` is
 quasi-compact, being a base change of the quasi-compact diagonal of `h`. -/
 @[stacks 01KR "quasi-compact if T → S is quasi-separated"]
-theorem quasiCompact_pullbackMapDesc [QuasiSeparated h] :
-    QuasiCompact (pullback.mapDesc f g h) :=
-  MorphismProperty.of_isPullback (P := @QuasiCompact) (pullback_map_diagonal_isPullback f g h)
+theorem quasiCompact_pullbackMapDesc [AlgebraicGeometry.QuasiSeparated h] :
+    AlgebraicGeometry.QuasiCompact (pullback.mapDesc f g h) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) (pullback_map_diagonal_isPullback f g h)
     inferInstance
 
 end AlgebraicGeometry
+end Stacks

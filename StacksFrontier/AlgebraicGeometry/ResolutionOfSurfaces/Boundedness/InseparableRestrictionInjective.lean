@@ -45,13 +45,15 @@ map, and the cohomology class is detected on the open `U` over which `X` is the 
 * [Stacks Project, Tag 0B4U](https://stacks.math.columbia.edu/tag/0B4U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   {F₁ F₂ F₃ F₄ : Sheaf J AddCommGrpCat.{u}} {t : F₁ ⟶ F₂} {l : F₁ ⟶ F₃} {r : F₂ ⟶ F₄}
@@ -98,26 +100,27 @@ end CategoryTheory.Sheaf
 
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.RestrictionCover
 
 /-- The abelian sheaf underlying `π_* 𝒪_Y`. -/
-abbrev pushforwardUnitAb {X Y : Scheme.{u}} (π : Y ⟶ X) :
+abbrev pushforwardUnitAb {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) :
     Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   (SheafOfModules.toSheaf X.ringCatSheaf).obj
-    ((Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf))
+    ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj (SheafOfModules.unit Y.ringCatSheaf))
 
 /-- The abelian sheaf underlying `𝒪_X`. -/
-abbrev unitAb (X : Scheme.{u}) : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
+abbrev unitAb (X : AlgebraicGeometry.Scheme.{u}) : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
   (SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf)
 
-variable {X Y : Scheme.{u}} (π : Y ⟶ X) (p : ℕ) [Fact p.Prime]
-  [IsIntegral X] [IsIntegral Y] [IsFinite π] [Surjective π] [IsNormal X]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ X) (p : ℕ) [Fact p.Prime]
+  [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X]
   [CharP X.functionField p]
   (hpow : ∀ y : Y.functionField, ∃ k : X.functionField, dominantFunctionFieldMap π k = y ^ p)
   (U : X.Opens) [Nonempty U]
 
-omit [IsFinite π] [Surjective π] [IsNormal X] in
+omit [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X] in
 /-- The generic point of `X` lies in `W ∩ U` whenever it lies in `W`. -/
 theorem genericPoint_mem_openIntersection {W : X.Opens} (hW : genericPoint X ∈ W) :
     genericPoint X ∈ (openIntersection U).obj W := by
@@ -125,22 +128,22 @@ theorem genericPoint_mem_openIntersection {W : X.Opens} (hW : genericPoint X ∈
   rw [Opens.functor_map_eq_inf]
   exact ⟨hW, Stacks.Divisors.genericPoint_mem_of_nonempty U⟩
 
-omit [IsIntegral X] [IsIntegral Y] [IsFinite π] [Surjective π] [IsNormal X] [Nonempty U] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X] [Nonempty U] in
 /-- The preimage `π⁻¹(W ∩ U)` is contained in `π⁻¹ W`. -/
 theorem preimage_openIntersection_le (W : X.Opens) :
     π ⁻¹ᵁ (openIntersection U).obj W ≤ π ⁻¹ᵁ W :=
-  fun _ hz => Opens.openIntersection_obj_le U W hz
+  fun _ hz => TopologicalSpace.Opens.openIntersection_obj_le U W hz
 
 /-- Restriction of sections of `𝒪_Z` from `W` to a smaller `V` is injective when `V` contains the
 generic point whenever `W` does. -/
-private theorem restrict_injective_of_genericPoint {Z : Scheme.{u}} [IsIntegral Z] {V W : Z.Opens}
+private theorem restrict_injective_of_genericPoint {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Z] {V W : Z.Opens}
     (hVW : V ≤ W) (hV : genericPoint Z ∈ W → genericPoint Z ∈ V) (x y : Γ(Z, W))
     (h : Z.presheaf.map (homOfLE hVW).op x = Z.presheaf.map (homOfLE hVW).op y) : x = y := by
   refine sections_ext (X := Z) x y fun hW => ?_
   have h1 := congrArg (Z.presheaf.germ _ (genericPoint Z) (hV hW)) h
   rwa [Z.presheaf.germ_res_apply, Z.presheaf.germ_res_apply] at h1
 
-omit [IsFinite π] [IsNormal X] in
+omit [AlgebraicGeometry.IsFinite π] [IsNormal X] in
 /-- Restriction of sections of `𝒪_Y` from `π⁻¹ W` to `π⁻¹(W ∩ U)` is injective. -/
 theorem restrict_preimage_openIntersection_injective (W : X.Opens) (x y : Γ(Y, π ⁻¹ᵁ W))
     (h : Y.presheaf.map (homOfLE (preimage_openIntersection_le π U W)).op x =
@@ -157,7 +160,7 @@ with `p`-th power `x₃`, because `Y` is normal. -/
 theorem exists_extend_of_frobeniusApp_eq [IsNormal Y] (W : X.Opens)
     (x₂ : Γ(Y, π ⁻¹ᵁ (openIntersection U).obj W)) (x₃ : Γ(X, W))
     (h : frobeniusApp π p hpow ((openIntersection U).obj W) x₂ =
-      X.presheaf.map (homOfLE (Opens.openIntersection_obj_le U W)).op x₃) :
+      X.presheaf.map (homOfLE (TopologicalSpace.Opens.openIntersection_obj_le U W)).op x₃) :
     ∃ x₁ : Γ(Y, π ⁻¹ᵁ W),
       Y.presheaf.map (homOfLE (preimage_openIntersection_le π U W)).op x₁ = x₂ ∧
         frobeniusApp π p hpow W x₁ = x₃ := by
@@ -194,44 +197,44 @@ include hpow in
 /-- **The `p`-th power square is a pullback.** For `Y` normal, a section of `𝒪_Y` over
 `π⁻¹(W ∩ U)` whose `p`-th power extends to a section of `𝒪_X` over `W` extends to `π⁻¹ W`. -/
 theorem isPullback_frobeniusHom [IsNormal Y] :
-    IsPullback ((Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π))
-      (frobeniusHom π p hpow) ((Opens.restrictExtend U AddCommGrpCat.{u}).map
+    IsPullback ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π))
+      (frobeniusHom π p hpow) ((TopologicalSpace.Opens.restrictExtend U AddCommGrpCat.{u}).map
         (frobeniusHom π p hpow))
-      ((Opens.toRestrictExtend U AddCommGrpCat.{u}).app (unitAb X)) :=
-  Sheaf.isPullback_of_forall_app
-    ((Opens.toRestrictExtend U AddCommGrpCat.{u}).naturality (frobeniusHom π p hpow)).symm
+      ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (unitAb X)) :=
+  CategoryTheory.Sheaf.isPullback_of_forall_app
+    ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).naturality (frobeniusHom π p hpow)).symm
     (fun W x y hxy _ => restrict_preimage_openIntersection_injective π U W.unop x y hxy)
     (fun W x₂ x₃ h => exists_extend_of_frobeniusApp_eq π p hpow U W.unop x₂ x₃ h)
 
-omit [IsFinite π] [IsNormal X] in
+omit [AlgebraicGeometry.IsFinite π] [IsNormal X] in
 /-- The restriction `ℳ ⟶ j_* j⁻¹ ℳ` for `ℳ = π_* 𝒪_Y` is a monomorphism. -/
 theorem mono_toRestrictExtend_pushforwardUnitAb :
-    Mono ((Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π)) :=
-  Sheaf.mono_of_forall_app_injective fun W x y hxy =>
+    Mono ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π)) :=
+  CategoryTheory.Sheaf.mono_of_forall_app_injective fun W x y hxy =>
     restrict_preimage_openIntersection_injective π U W.unop x y hxy
 
-omit [IsFinite π] [Surjective π] [IsNormal X] in
+omit [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X] in
 /-- Restriction of sections of `𝒪_X` from `W` to `W ∩ U` is injective. -/
 theorem restrict_openIntersection_injective (W : X.Opens) (x y : Γ(X, W))
-    (h : X.presheaf.map (homOfLE (Opens.openIntersection_obj_le U W)).op x =
-      X.presheaf.map (homOfLE (Opens.openIntersection_obj_le U W)).op y) : x = y :=
-  restrict_injective_of_genericPoint (Opens.openIntersection_obj_le U W)
+    (h : X.presheaf.map (homOfLE (TopologicalSpace.Opens.openIntersection_obj_le U W)).op x =
+      X.presheaf.map (homOfLE (TopologicalSpace.Opens.openIntersection_obj_le U W)).op y) : x = y :=
+  restrict_injective_of_genericPoint (TopologicalSpace.Opens.openIntersection_obj_le U W)
     (genericPoint_mem_openIntersection U) x y h
 
-omit [IsFinite π] [Surjective π] [IsNormal X] in
+omit [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X] in
 /-- The restriction `𝒪_X ⟶ j_* j⁻¹ 𝒪_X` is a monomorphism. -/
 theorem mono_toRestrictExtend_unitAb :
-    Mono ((Opens.toRestrictExtend U AddCommGrpCat.{u}).app (unitAb X)) :=
-  Sheaf.mono_of_forall_app_injective fun W x y hxy =>
+    Mono ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (unitAb X)) :=
+  CategoryTheory.Sheaf.mono_of_forall_app_injective fun W x y hxy =>
     restrict_openIntersection_injective U W.unop x y hxy
 
-omit [IsIntegral X] [IsFinite π] [Surjective π] [IsNormal X] [Nonempty U] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.Surjective π] [IsNormal X] [Nonempty U] in
 /-- If every section of `𝒪_X` over `U` extends to `X`, then every section of `𝒪_X` over `X ∩ U`
 is the restriction of a global section. -/
 theorem exists_restrict_openIntersection_top_eq
     (hext : Function.Surjective (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op))
     (t : Γ(X, (openIntersection U).obj ⊤)) :
-    ∃ s : Γ(X, ⊤), X.presheaf.map (homOfLE (Opens.openIntersection_obj_le U ⊤)).op s = t := by
+    ∃ s : Γ(X, ⊤), X.presheaf.map (homOfLE (TopologicalSpace.Opens.openIntersection_obj_le U ⊤)).op s = t := by
   have he : (openIntersection U).obj ⊤ = U := by
     change U.isOpenEmbedding.functor.obj ((Opens.map U.inclusion').obj ⊤) = U
     rw [Opens.functor_map_eq_inf, top_inf_eq]
@@ -242,7 +245,7 @@ theorem exists_restrict_openIntersection_top_eq
   exact key _ he t
 
 /-- Global sections of abelian sheaves on `X`. -/
-abbrev sectionsAb (X : Scheme.{u}) :
+abbrev sectionsAb (X : AlgebraicGeometry.Scheme.{u}) :
     Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} ⥤ AddCommGrpCat.{u} :=
   (sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj (op ⊤)
 
@@ -253,7 +256,7 @@ theorem mono_rightDerived_one_toRestrictExtend [IsNormal Y]
     (hX : IsZero (((sectionsAb X).rightDerived 1).obj (unitAb X)))
     (hext : Function.Surjective (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op)) :
     Mono (((sectionsAb X).rightDerived 1).map
-      ((Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π))) := by
+      ((TopologicalSpace.Opens.toRestrictExtend U AddCommGrpCat.{u}).app (pushforwardUnitAb π))) := by
   have := mono_toRestrictExtend_pushforwardUnitAb π U
   have := mono_toRestrictExtend_unitAb U
   refine Stacks.DerivedIndexing.mono_rightDerived_one_map_of_isPullback (sectionsAb X)
@@ -264,3 +267,4 @@ theorem mono_rightDerived_one_toRestrictExtend [IsNormal Y]
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

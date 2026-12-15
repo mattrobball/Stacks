@@ -42,17 +42,19 @@ equivalence imply it, a stack in groupoids being fibred in groupoids by definiti
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {𝒳 : Type t} [Category.{v} 𝒳] (p : 𝒳 ⥤ BigHOver B S hS) [p.IsFibered]
 
 /-- **Stacks 0EX9.** A category fibred over the big h category over `S` is a stack in groupoids
@@ -67,7 +69,7 @@ and (3) are the source's. -/
 @[stacks 0EX9 "with condition (2) in its descent form: the source's literal condition (2) is \
 false for h stacks, see `AlgebraicGeometry.BigHOver.IsAffineFlatProperFinitePresentationDescent`"]
 public theorem isStackInGroupoids_iff_generatorSquares :
-    p.IsStackInGroupoids.{u + 1} (BigHOver.topology B S hS) ↔
+    (CategoryTheory.Functor.IsStackInGroupoids.{u + 1} p (BigHOver.topology B S hS)) ↔
       IsZariskiStackInGroupoids B S hS p ∧ IsAffineFlatProperFinitePresentationDescent B S hS p ∧
         IsOneGeneratorAlmostBlowUpStack B S hS p ∧ IsTwoGeneratorAlmostBlowUpStack B S hS p :=
   ⟨fun hp ↦ ⟨isZariskiStackInGroupoids_of_isStackInGroupoids B S hS p hp,
@@ -81,3 +83,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

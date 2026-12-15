@@ -36,9 +36,9 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] isCurve_scalarExtension smooth_scalarExtension
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-  [IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k']
+  [AlgebraicGeometry.IsCurve k g] [Smooth g] (k' : Type u) [Field k'] [Algebra k k']
 
-omit [IsCurve k g] in
+omit [AlgebraicGeometry.IsCurve k g] in
 /-- The fibre of `X_{k'} ⟶ X` over a closed point `x` is the closed point `x'` over it. -/
 theorem preimage_closedPoint_scalarExtensionFst (x : closedPoints X) :
     (scalarExtensionFst k k' g).base ⁻¹' {x.val} = {(scalarExtensionClosedPoint g k' x).val} := by
@@ -47,7 +47,7 @@ theorem preimage_closedPoint_scalarExtensionFst (x : closedPoints X) :
   exact ⟨eq_scalarExtensionClosedPoint g k' x, fun h => h ▸
     scalarExtensionFst_scalarExtensionClosedPoint g k' x⟩
 
-omit [IsCurve k g] in
+omit [AlgebraicGeometry.IsCurve k g] in
 /-- **The pullback of a closed point to `X_{k'}` is the closed point over it, with its reduced
 structure.** The pulled back subscheme is `x ×_k k'`, which is reduced because `x` is reduced and
 `k` is perfect, and its support is the single point `x'`. -/
@@ -59,15 +59,15 @@ theorem comap_vanishingIdeal_closedPoint_scalarExtensionFst (x : closedPoints X)
           Set (scalarExtension k k' g))) := by
   set D := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X))
   have : AlgebraicGeometry.IsIntegral D.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x.val
-  have hP := (isPullback_comap_subschemeι D (scalarExtensionFst k k' g)).paste_vert
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x.val
+  have hP := (AlgebraicGeometry.isPullback_comap_subschemeι D (scalarExtensionFst k k' g)).paste_vert
     (IsPullback.of_hasPullback g (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-  have : GeometricallyReduced (D.subschemeι ≫ g) := geometricallyReduced_of_isReduced _
-  have : IsReduced (pullback (D.subschemeι ≫ g) (Spec.map (CommRingCat.ofHom (algebraMap k k')))) :=
+  have : AlgebraicGeometry.GeometricallyReduced (D.subschemeι ≫ g) := AlgebraicGeometry.geometricallyReduced_of_isReduced _
+  have : AlgebraicGeometry.IsReduced (Limits.pullback (D.subschemeι ≫ g) (Spec.map (CommRingCat.ofHom (algebraMap k k')))) :=
     inferInstance
-  have : IsReduced (D.comap (scalarExtensionFst k k' g)).subscheme :=
+  have : AlgebraicGeometry.IsReduced (D.comap (scalarExtensionFst k k' g)).subscheme :=
     isReduced_of_isOpenImmersion hP.isoPullback.hom
-  refine Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ ?_
   ext y
   rw [Scheme.IdealSheafData.support_comap]
   change y ∈ (scalarExtensionFst k k' g).base ⁻¹' (D.support : Set X) ↔ _
@@ -94,7 +94,7 @@ comparison of the two models to the class `AlgebraicGeometry.divisorSchemePicard
 theorem picardModelAddEquiv_picardClass {Y : Scheme.{u}} (D : Y.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] :
     Stacks.GluePicard.picardModelAddEquiv Y.toRingedSpace (Stacks.Divisors.picardClass D) =
-      divisorSchemePicardClass D :=
+      AlgebraicGeometry.divisorSchemePicardClass D :=
   Stacks.GluePicard.picardModelAddEquiv_classOf Y.toRingedSpace _ _
 
 /-- **The pullback of `𝒪_X(x)` to `X_{k'}` is `𝒪_{X_{k'}}(x')`**, for `x'` the closed point over
@@ -106,9 +106,9 @@ theorem picardModelAddEquiv_schemePullbackClass_closedPoint (x : closedPoints X)
     Stacks.GluePicard.picardModelAddEquiv (scalarExtension k k' g).toRingedSpace
         (Stacks.Picard.schemePullbackClass (scalarExtensionFst k k' g)
           ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm
-            (divisorSchemePicardClass
+            (AlgebraicGeometry.divisorSchemePicardClass
               (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x.val} : Set X)))))) =
-      divisorSchemePicardClass (Scheme.IdealSheafData.vanishingIdeal
+      AlgebraicGeometry.divisorSchemePicardClass (Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({(scalarExtensionClosedPoint g k' x).val} :
           Set (scalarExtension k k' g)))) := by
   have := isEffectiveCartierDivisor_closedPoint g x

@@ -12,7 +12,8 @@ degree `d` over `K`, which gives the map from `PGLH1` back to `CentralSimpleAlge
 maps are mutually inverse, proving `centralSimpleAlgebraClassEquivPGLH1`.
 -/
 
-open scoped MatrixGroups TensorProduct
+namespace Stacks
+open scoped MatrixGroups _root_.TensorProduct
 
 universe u v
 
@@ -671,3 +672,4 @@ public noncomputable def centralSimpleAlgebraClassEquivPGLH1
           have h₂ := splitPGLCocycle_fixedMatrix_cohomologous K Ksep d hd f
           let hrel := pglCocycle_isCohomologous_equivalence K Ksep d
           exact hrel.trans h₁ (hrel.symm h₂) }
+end Stacks

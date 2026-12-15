@@ -33,15 +33,17 @@ statement of Stacks 0CQ7, following the source's last three paragraphs.
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The reduction of Stacks 0CQ8 to its Noetherian case.** Let `Y` be a quasi-compact and
 quasi-separated algebraic space and `f : 𝒳 ⟶ Y` a separated 1-morphism of finite type. The
@@ -179,7 +181,7 @@ steps of the source's proof are the reduction to the reduced case (Stacks 050C,
 (`hasChowCover_of_forall_isNoetherian`), with the quasi-separatedness of the stack of a
 quasi-separated algebraic space (`isAbsolutelyQuasiSeparated_algebraicSpaceStack`). -/
 theorem exists_isProper_isSurjective_cover_of_isSeparated_isFiniteType_of
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (h0CQ7 : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hY : IsAlgebraicSpace B S hS Y)
       (𝒳 : AlgebraicStacks.{u, w} B S hS) (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
       (V : Subfunctor Y) (hV : Space.IsOpenSubspace B S hS V),
@@ -262,3 +264,4 @@ theorem exists_isProper_isSurjective_cover_of_isSeparated_isFiniteType_of
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -30,6 +30,7 @@ Graded Sheaves, Section 0FU3, reads an `𝒜`-linear map out of the regular modu
 * [Stacks Project, Tag 0FU7](https://stacks.math.columbia.edu/tag/0FU7)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,7 +38,7 @@ attribute [local instance high]
 @[expose] public section
 
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.Tensor (ringSheaf sheafTensor)
 open scoped CategoryTheory.Prod Stacks.Topology.SheafTensorAdditiveOnOpens
 
@@ -46,11 +47,12 @@ open scoped Stacks.StandardDerivedModel
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
-variable {S : RingedSpace.{u, u}}
-  (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S.sheaf))
+variable {S : AlgebraicGeometry.RingedSpace.{u, u}}
+  (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf S.sheaf))
 
 /-- **The derived action precomposed in the first factor with a map of complexes** `u : K ⟶ 𝒜` is
 the canonical map `K ⊗^𝐋 𝒜 ⟶ Tot(K ⊗ 𝒜)` followed by `Tot(u ⊗ 1)` and the action of the regular
@@ -59,11 +61,11 @@ theorem map_derivedAction_regular
     {K : CochainComplex (_root_.SheafOfModules.{u} (ringSheaf S.sheaf)) ℤ} (u : K ⟶ 𝒜.complex) :
     (Functor.uncurry.obj (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).map
         (DerivedCategory.Q.map u ×ₘ 𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫
-        derivedAction 𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜) =
+        derivedAction 𝒜 (SheafOfModules.DifferentialGradedModule.regularModule 𝒜) =
       (Stacks.Cohomology.DerivedPullbackTensor.derivedToTensorNatTrans S).app (K, 𝒜.complex) ≫
         DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap u (𝟙 𝒜.complex)
           (sheafTensor S.sheaf) (ComplexShape.up ℤ) ≫
-          dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) := by
+          dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) := by
   have hn := (Stacks.Cohomology.DerivedPullbackTensor.derivedToTensorNatTrans S).naturality
     (X := (K, 𝒜.complex)) (Y := (𝒜.complex, 𝒜.complex)) (u ×ₘ 𝟙 𝒜.complex)
   have hid : DerivedCategory.Q.map (𝟙 𝒜.complex) = 𝟙 (DerivedCategory.Q.obj 𝒜.complex) :=
@@ -83,26 +85,26 @@ theorem isIso_map_derivedAction_regular
     (hK : Stacks.SheafOfModules.IsKFlat S.sheaf K) (u : K ⟶ 𝒜.complex)
     [IsIso (HomologicalComplex.mapBifunctorMap u (𝟙 𝒜.complex) (sheafTensor S.sheaf)
         (ComplexShape.up ℤ) ≫
-        dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))] :
+        dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))] :
     IsIso ((Functor.uncurry.obj
         (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor S.sheaf)).map
         (DerivedCategory.Q.map u ×ₘ 𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫
-        derivedAction 𝒜 (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) := by
+        derivedAction 𝒜 (SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) := by
   have h1 : IsIso ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct S.sheaf).toTensor
       K 𝒜.complex) :=
     (congrArg IsIso ((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
       S.sheaf).toTensor_eq_comparisonLeft K 𝒜.complex hK)).mpr inferInstance
   have h2 := Functor.map_isIso DerivedCategory.Q (HomologicalComplex.mapBifunctorMap u
     (𝟙 𝒜.complex) (sheafTensor S.sheaf) (ComplexShape.up ℤ) ≫
-    dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜))
+    dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜))
   exact (congrArg IsIso (map_derivedAction_regular 𝒜 u)).mpr (@IsIso.comp_isIso _ _ _ _ _ _ _ h1 h2)
 
 end Generic
 
 section Unit
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
-  (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf A))
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
+  (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u} (ringSheaf A))
 
 /-- **The unit law of the derived action**: for a sheaf of differential graded algebras `𝒜` over
 `A`, the unit `A ⟶ 𝒜` in the first factor followed by the derived action
@@ -113,10 +115,10 @@ instance isIso_dgaUnitHom_derivedAction :
         (baseRingedSpace A).sheaf)).map
         (dgaUnitHom 𝒜 ×ₘ 𝟙 (DerivedCategory.Q.obj 𝒜.complex)) ≫
         derivedAction (S := baseRingedSpace A) 𝒜
-          (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) := by
+          (SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) := by
   have hU : IsIso (HomologicalComplex.mapBifunctorMap (dgUnitComplexHom 𝒜) (𝟙 𝒜.complex)
       (sheafTensor A) (ComplexShape.up ℤ) ≫
-      dgAction (_root_.SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) :=
+      dgAction (SheafOfModules.DifferentialGradedModule.regularModule 𝒜)) :=
     (congrArg IsIso (dgAction_regular_unit 𝒜)).mpr (Iso.isIso_hom _)
   exact @isIso_map_derivedAction_regular (baseRingedSpace A) 𝒜 _
     (Stacks.SheafOfModules.isKFlat_single_obj_unit A 0) (dgUnitComplexHom 𝒜) hU
@@ -124,3 +126,5 @@ instance isIso_dgaUnitHom_derivedAction :
 end Unit
 
 end AlgebraicGeometry.SheafOfModules
+end
+end Stacks

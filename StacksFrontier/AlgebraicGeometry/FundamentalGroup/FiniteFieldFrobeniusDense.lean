@@ -37,11 +37,13 @@ detected by open subgroups containing the geometric fundamental group.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section FiniteField
 
@@ -49,13 +51,13 @@ variable {k : Type u} [Field k] [Fintype k]
 
 /-- The spectrum of a finite field extension `κ / k` as a finite étale cover of `Spec k`. -/
 def finiteFieldExtensionCover (κ : Type u) [Field κ] [Algebra k κ] [Module.Finite k κ] :
-    FiniteEtaleOver (Spec (.of k)) :=
-  MorphismProperty.Over.mk ⊤ (Spec.map (CommRingCat.ofHom (algebraMap k κ)))
+    FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)) :=
+  MorphismProperty.Over.mk ⊤ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ)))
     ⟨by
-      rw [IsFinite.SpecMap_iff, CommRingCat.hom_ofHom]
+      rw [AlgebraicGeometry.IsFinite.SpecMap_iff, CommRingCat.hom_ofHom]
       exact RingHom.finite_algebraMap.mpr inferInstance,
     by
-      rw [HasRingHomProperty.Spec_iff (P := @Etale), CommRingCat.hom_ofHom]
+      rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale), CommRingCat.hom_ofHom]
       have : Finite κ := Module.finite_of_finite k
       have : Algebra.IsSeparable k κ := inferInstance
       have : Algebra.FormallyEtale k κ := Algebra.FormallyEtale.of_isSeparable k κ
@@ -64,7 +66,7 @@ def finiteFieldExtensionCover (κ : Type u) [Field κ] [Algebra k κ] [Module.Fi
       exact RingHom.etale_algebraMap.mpr ⟨inferInstance, inferInstance⟩⟩
 
 variable (p n : ℕ) [Fact p.Prime] [CharP k p] (hq : Fintype.card k = p ^ n)
-  (z : GeometricPoint (Spec (.of k)))
+  (z : GeometricPoint (AlgebraicGeometry.Spec (.of k)))
 
 /-- **`Φ ^ d` fixes a point of the fibre of `Spec κ` iff `a ^ (q ^ d) = a` on `κ`.** -/
 theorem finiteFieldFrobenius_pow_smul_eq_iff (κ : Type u) [Field κ] [Algebra k κ]
@@ -72,25 +74,25 @@ theorem finiteFieldFrobenius_pow_smul_eq_iff (κ : Type u) [Field κ] [Algebra k
     (y : (finiteEtaleFiberFunctor z).obj (finiteFieldExtensionCover κ)) :
     (finiteFieldFrobenius p n hq z) ^ d • y = y ↔ ∀ a : κ, a ^ (p ^ n) ^ d = a := by
   have := z.charP_residueField p
-  let yv : Spec (.of z.residueField) ⟶ Spec (.of κ) := y.val
-  obtain ⟨e, he⟩ := Spec.map_surjective yv
+  let yv : AlgebraicGeometry.Spec (.of z.residueField) ⟶ AlgebraicGeometry.Spec (.of κ) := y.val
+  obtain ⟨e, he⟩ := AlgebraicGeometry.Spec.map_surjective yv
   have hy : (((finiteFieldFrobenius p n hq z) ^ d • y : (finiteEtaleFiberFunctor z).obj _) :
       finiteEtaleFiber z _).val =
-      Spec.map (CommRingCat.ofHom (iterateFrobenius z.residueField p (n * d))) ≫ y.val :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius z.residueField p (n * d))) ≫ y.val :=
     finiteFieldFrobenius_pow_app_coe_specMap p n hq z d _ y
   have hiff : (finiteFieldFrobenius p n hq z) ^ d • y = y ↔
-      (Spec.map (CommRingCat.ofHom (iterateFrobenius z.residueField p (n * d))) ≫ Spec.map e :
-        Spec (.of z.residueField) ⟶ Spec (.of κ)) = Spec.map e := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius z.residueField p (n * d))) ≫ AlgebraicGeometry.Spec.map e :
+        AlgebraicGeometry.Spec (.of z.residueField) ⟶ AlgebraicGeometry.Spec (.of κ)) = AlgebraicGeometry.Spec.map e := by
     rw [Subtype.ext_iff]
     change (((finiteFieldFrobenius p n hq z) ^ d • y : (finiteEtaleFiberFunctor z).obj _) :
       finiteEtaleFiber z _).val = yv ↔ _
     rw [hy]
-    change Spec.map (CommRingCat.ofHom (iterateFrobenius z.residueField p (n * d))) ≫ yv = yv ↔ _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius z.residueField p (n * d))) ≫ yv = yv ↔ _
     rw [← he]
-  rw [hiff, ← Spec.map_comp]
+  rw [hiff, ← AlgebraicGeometry.Spec.map_comp]
   constructor
   · intro h a
-    have h'' := congrArg (fun g => g.hom a) (Spec.map_injective h)
+    have h'' := congrArg (fun g => g.hom a) (AlgebraicGeometry.Spec.map_injective h)
     simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
       Function.comp_apply, iterateFrobenius_def] at h''
     apply e.hom.injective
@@ -128,16 +130,16 @@ theorem natCard_fiber_finiteFieldExtensionCover_le (κ : Type u) [Field κ] [Alg
     [Module.Finite k κ] :
     Nat.card ((finiteEtaleFiberFunctor z).obj (finiteFieldExtensionCover κ)) ≤
       Module.finrank k κ := by
-  obtain ⟨φz, hφz⟩ := Spec.map_surjective z.hom
+  obtain ⟨φz, hφz⟩ := AlgebraicGeometry.Spec.map_surjective z.hom
   let : Algebra k z.residueField := φz.hom.toAlgebra
   have hpt : ∀ y : (finiteEtaleFiberFunctor z).obj (finiteFieldExtensionCover κ),
       ∃ e : CommRingCat.of κ ⟶ CommRingCat.of z.residueField,
-        (y.val : Spec (.of z.residueField) ⟶ Spec (.of κ)) = Spec.map e ∧
+        (y.val : AlgebraicGeometry.Spec (.of z.residueField) ⟶ AlgebraicGeometry.Spec (.of κ)) = AlgebraicGeometry.Spec.map e ∧
           CommRingCat.ofHom (algebraMap k κ) ≫ e = φz := by
     intro y
-    obtain ⟨e, he⟩ := Spec.map_surjective (y.val : Spec (.of z.residueField) ⟶ Spec (.of κ))
-    refine ⟨e, he.symm, Spec.map_injective ?_⟩
-    rw [Spec.map_comp, hφz, he]
+    obtain ⟨e, he⟩ := AlgebraicGeometry.Spec.map_surjective (y.val : AlgebraicGeometry.Spec (.of z.residueField) ⟶ AlgebraicGeometry.Spec (.of κ))
+    refine ⟨e, he.symm, AlgebraicGeometry.Spec.map_injective ?_⟩
+    rw [AlgebraicGeometry.Spec.map_comp, hφz, he]
     exact y.property
   choose e he using hpt
   let emb : (finiteEtaleFiberFunctor z).obj (finiteFieldExtensionCover κ) →
@@ -147,7 +149,7 @@ theorem natCard_fiber_finiteFieldExtensionCover_le (κ : Type u) [Field κ] [Alg
   have hinj : Function.Injective emb := by
     intro y y' h
     apply Subtype.ext
-    show (y.val : Spec (.of z.residueField) ⟶ Spec (.of κ)) = y'.val
+    show (y.val : AlgebraicGeometry.Spec (.of z.residueField) ⟶ AlgebraicGeometry.Spec (.of κ)) = y'.val
     rw [(he y).1, (he y').1]
     congr 1
     ext a
@@ -186,17 +188,17 @@ theorem exists_finiteFieldFrobenius_pow_smul_eq (κ : Type u) [Field κ] [Algebr
 field**: for a finite étale cover `W` of `Spec k` and a point `y` of its fibre, there are a
 finite extension `κ` of `k`, a morphism of covers `Spec κ → W` and a point of the fibre of
 `Spec κ` mapping to `y`. -/
-theorem exists_finiteFieldExtensionCover_hom (W : FiniteEtaleOver (Spec (.of k)))
+theorem exists_finiteFieldExtensionCover_hom (W : FiniteEtaleOver (AlgebraicGeometry.Spec (.of k)))
     (y : (finiteEtaleFiberFunctor z).obj W) :
     ∃ (κ : Type u) (_ : Field κ) (_ : Algebra k κ) (_ : Module.Finite k κ)
       (ι : finiteFieldExtensionCover κ ⟶ W)
       (y' : (finiteEtaleFiberFunctor z).obj (finiteFieldExtensionCover κ)),
       (finiteEtaleFiberFunctor z).map ι y' = y := by
-  have hfac0 := (Scheme.SpecToEquivOfField z.residueField W.left).symm_apply_apply y.val
-  generalize (Scheme.SpecToEquivOfField z.residueField W.left) y.val = q at hfac0
+  have hfac0 := (AlgebraicGeometry.Scheme.SpecToEquivOfField z.residueField W.left).symm_apply_apply y.val
+  generalize (AlgebraicGeometry.Scheme.SpecToEquivOfField z.residueField W.left) y.val = q at hfac0
   obtain ⟨w, e⟩ := q
-  rw [Scheme.SpecToEquivOfField_symm_apply] at hfac0
-  have : IsFinite W.hom := W.prop.1
+  rw [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply] at hfac0
+  have : AlgebraicGeometry.IsFinite W.hom := W.prop.1
   let : Algebra k (W.left.residueField w) := (fieldToResidue W.hom w).hom.toAlgebra
   have : DiscreteTopology W.left := discreteTopology_of_isFinite_over_field k W.hom
   have hclosed : IsClosed ({w} : Set W.left) := isClosed_discrete _
@@ -205,33 +207,33 @@ theorem exists_finiteFieldExtensionCover_hom (W : FiniteEtaleOver (Spec (.of k))
   have : Module.Finite k (W.left.residueField w) :=
     finite_of_finite_type_of_isJacobsonRing k (W.left.residueField w)
   have hι : W.left.fromSpecResidueField w ≫ W.hom =
-      Spec.map (CommRingCat.ofHom (algebraMap k (W.left.residueField w))) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (W.left.residueField w))) := by
     have := (Stacks.EtaleCohomology.fromSpecResidueField_comp_eq_iff W.hom
       (W.left.residueField w) w (𝟙 (W.left.residueField w))).2 (by simp; rfl)
     calc W.left.fromSpecResidueField w ≫ W.hom =
-        (Spec.map (𝟙 (W.left.residueField w)) ≫ W.left.fromSpecResidueField w) ≫ W.hom := by
-          rw [Spec.map_id, Category.id_comp]
+        (AlgebraicGeometry.Spec.map (𝟙 (W.left.residueField w)) ≫ W.left.fromSpecResidueField w) ≫ W.hom := by
+          rw [AlgebraicGeometry.Spec.map_id, Category.id_comp]
       _ = _ := this
   let ι : finiteFieldExtensionCover (W.left.residueField w) ⟶ W :=
     MorphismProperty.Over.homMk (W.left.fromSpecResidueField w) hι
   refine ⟨W.left.residueField w, inferInstance, inferInstance, inferInstance, ι,
-    ⟨Spec.map e, ?_⟩, Subtype.ext hfac0⟩
-  change Spec.map e ≫ Spec.map (CommRingCat.ofHom (algebraMap k (W.left.residueField w))) = z.hom
-  refine (congrArg (Spec.map e ≫ ·) hι.symm).trans ?_
+    ⟨AlgebraicGeometry.Spec.map e, ?_⟩, Subtype.ext hfac0⟩
+  change AlgebraicGeometry.Spec.map e ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (W.left.residueField w))) = z.hom
+  refine (congrArg (AlgebraicGeometry.Spec.map e ≫ ·) hι.symm).trans ?_
   rw [← Category.assoc, hfac0, y.property]
 
 /-- **`⟨Φ⟩` is dense in `π₁(Spec k, z)`** for the topology of Stacks 0BMR. -/
 theorem dense_zpowers_finiteFieldFrobenius :
     Dense ((Subgroup.zpowers (finiteFieldFrobenius p n hq z) :
-      Subgroup (EtaleFundamentalGroup (Spec (.of k)) z)) :
-        Set (EtaleFundamentalGroup (Spec (.of k)) z)) := by
+      Subgroup (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z)) :
+        Set (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z)) := by
   set Φ := finiteFieldFrobenius p n hq z
   intro γ
   rw [mem_closure_iff_nhds]
   intro t ht
-  have ht1 : {g : EtaleFundamentalGroup (Spec (.of k)) z | γ * g ∈ t} ∈
-      nhds (1 : EtaleFundamentalGroup (Spec (.of k)) z) := by
-    have hc : Continuous fun g : EtaleFundamentalGroup (Spec (.of k)) z => γ * g :=
+  have ht1 : {g : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z | γ * g ∈ t} ∈
+      nhds (1 : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z) := by
+    have hc : Continuous fun g : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z => γ * g :=
       continuous_const.mul continuous_id
     have := hc.continuousAt (x := 1)
     simp only [ContinuousAt, mul_one] at this
@@ -240,7 +242,7 @@ theorem dense_zpowers_finiteFieldFrobenius :
     (EtaleFundamentalGroup.nhds_one_hasBasis_isOpenSubgroup _ z).mem_iff.1 ht1
   obtain ⟨κ, _, _, _, ι, y', rfl⟩ := exists_finiteFieldExtensionCover_hom z W y
   obtain ⟨i, hi⟩ := exists_finiteFieldFrobenius_pow_smul_eq p n hq z κ y' (γ • y')
-  have hnat : ∀ (σ : EtaleFundamentalGroup (Spec (.of k)) z) (a : (finiteEtaleFiberFunctor z).obj
+  have hnat : ∀ (σ : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z) (a : (finiteEtaleFiberFunctor z).obj
       (finiteFieldExtensionCover κ)),
       σ • (finiteEtaleFiberFunctor z).map ι a = (finiteEtaleFiberFunctor z).map ι (σ • a) :=
     fun σ a => by
@@ -248,7 +250,7 @@ theorem dense_zpowers_finiteFieldFrobenius :
         (finiteEtaleFiberFunctor z).map ι ((σ.asIso.hom.app _) a)
       exact NatTrans.naturality_apply σ.asIso.hom ι a
   refine ⟨Φ ^ i, ?_, pow_mem (Subgroup.mem_zpowers Φ) i⟩
-  have hmem : γ⁻¹ * Φ ^ i ∈ MulAction.stabilizer (EtaleFundamentalGroup (Spec (.of k)) z)
+  have hmem : γ⁻¹ * Φ ^ i ∈ MulAction.stabilizer (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z)
       ((finiteEtaleFiberFunctor z).map ι y') := by
     rw [MulAction.mem_stabilizer_iff, mul_smul, hnat, hi, ← hnat, inv_smul_smul]
   simpa only [Set.mem_ofPred_eq, mul_inv_cancel_left] using hO hmem
@@ -256,8 +258,8 @@ theorem dense_zpowers_finiteFieldFrobenius :
 /-- **The powers of `Φ` are detected by an open subgroup**: for `L > 0` the stabilizer of a point
 of the fibre of `Spec κ`, `κ` of degree `L` over `k`, contains `Φ ^ j` only when `L ∣ j`. -/
 theorem exists_isOpen_finiteFieldFrobenius_zpow_mem_dvd (L : ℕ) (hL : 0 < L) :
-    ∃ O : Subgroup (EtaleFundamentalGroup (Spec (.of k)) z),
-      IsOpen (O : Set (EtaleFundamentalGroup (Spec (.of k)) z)) ∧
+    ∃ O : Subgroup (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z),
+      IsOpen (O : Set (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z)) ∧
         ∀ j : ℤ, (finiteFieldFrobenius p n hq z) ^ j ∈ O → (L : ℤ) ∣ j := by
   have : NeZero L := ⟨hL.ne'⟩
   let E := FiniteField.Extension k p L
@@ -266,14 +268,14 @@ theorem exists_isOpen_finiteFieldFrobenius_zpow_mem_dvd (L : ℕ) (hL : 0 < L) :
   have : Module.Finite k κ := LinearEquiv.finiteDimensional ψ.equivFieldRange.toLinearEquiv
   have hκ : Module.finrank k κ = L := by
     rw [← ψ.equivFieldRange.toLinearEquiv.finrank_eq, FiniteField.finrank_extension]
-  obtain ⟨φz, hφz⟩ := Spec.map_surjective z.hom
+  obtain ⟨φz, hφz⟩ := AlgebraicGeometry.Spec.map_surjective z.hom
   let : Algebra k z.residueField := φz.hom.toAlgebra
   let ε : κ →ₐ[k] z.residueField := IsAlgClosed.lift
   let y : (finiteEtaleFiberFunctor z).obj (finiteFieldExtensionCover κ) :=
-    ⟨Spec.map (CommRingCat.ofHom ε.toRingHom), by
-      change Spec.map (CommRingCat.ofHom ε.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k κ)) = z.hom
-      rw [← Spec.map_comp, ← hφz]
+    ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom ε.toRingHom), by
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom ε.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k κ)) = z.hom
+      rw [← AlgebraicGeometry.Spec.map_comp, ← hφz]
       congr 1
       ext c
       exact ε.commutes c⟩
@@ -290,7 +292,7 @@ theorem exists_isOpen_finiteFieldFrobenius_zpow_mem_dvd (L : ℕ) (hL : 0 < L) :
 
 /-! ### Consequences for a scheme over `k` -/
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (f : X ⟶ Spec (.of k)) (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : GeometricPoint X)
   (φ : EtaleFundamentalGroup X x)
   (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p n hq (x.map f))⁻¹)
 
@@ -328,7 +330,7 @@ theorem dense_ker_sup_zpowers_of_etaleFundamentalGroupMap_eq_inv :
   have himage : IsClosed (F '' (S : Set (EtaleFundamentalGroup X x))) :=
     (hS.isCompact.image F.continuous).isClosed
   have hzp : ((Subgroup.zpowers (finiteFieldFrobenius p n hq (x.map f))) :
-      Set (EtaleFundamentalGroup (Spec (.of k)) (x.map f))) ⊆
+      Set (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) (x.map f))) ⊆
         F '' (S : Set (EtaleFundamentalGroup X x)) := by
     rintro _ ⟨j, rfl⟩
     refine ⟨φ ^ (-j), Subgroup.le_topologicalClosure _ (Subgroup.mem_sup_right
@@ -391,3 +393,4 @@ theorem encard_invariant_le_encard_extension_etaleFundamentalGroup {A : Type*} [
 end FiniteField
 
 end AlgebraicGeometry
+end Stacks

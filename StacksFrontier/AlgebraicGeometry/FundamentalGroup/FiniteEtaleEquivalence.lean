@@ -81,17 +81,19 @@ pointwise-convergence topology is needed.
 * [Stacks Project, Tag 0BN4](https://stacks.math.columbia.edu/tag/0BN4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.FundamentalGroup
+open _root_.CategoryTheory Stacks.FundamentalGroup
 open scoped FintypeCatDiscrete CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [ConnectedSpace X] (x : GeometricPoint X)
-  [hG : IsGaloisCategory (finiteEtaleFiberFunctor x)]
+variable (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X] (x : GeometricPoint X)
+  [hG : CategoryTheory.IsGaloisCategory (finiteEtaleFiberFunctor x)]
 
 /-- The geometric fibre functor of a connected scheme, with values in `FintypeCat`. It is defined
 whenever the Galois category axioms are available, since those record the finiteness of the
@@ -125,9 +127,9 @@ theorem continuous_autMulEquivEtaleFundamentalGroup :
   let _dF (Y : FiniteEtaleOver X) : DiscreteTopology (F.obj Y) := ⟨rfl⟩
   let _tP (Y : FiniteEtaleOver X) : TopologicalSpace (Equiv.Perm (F.obj Y)) := autTopology
   change @Continuous _ (EtaleFundamentalGroup X x) _
-    (TopologicalSpace.induced (componentEmbedding F) inferInstance) _
+    (TopologicalSpace.induced (CategoryTheory.componentEmbedding F) inferInstance) _
   refine continuous_induced_rng.mpr (continuous_pi fun Y ↦ ?_)
-  have key : (fun σ : Aut finF ↦ componentEmbedding F (autMulEquivEtaleFundamentalGroup X x σ) Y)
+  have key : (fun σ : Aut finF ↦ CategoryTheory.componentEmbedding F (autMulEquivEtaleFundamentalGroup X x σ) Y)
       = (fun τ : Aut (finF.obj Y) ↦ (FintypeCat.incl.mapIso τ.asIso).toEquiv) ∘
         (fun σ ↦ PreGaloisCategory.autEmbedding finF σ Y) :=
     rfl
@@ -155,10 +157,10 @@ category axioms of the geometric fibre functor, is always found: it is the insta
 def finiteEtaleEquivalenceOfIsGaloisCategory :
     FiniteEtaleOver X ≌ ContAction FintypeCat.{u} (EtaleFundamentalGroup X x) :=
   letI : CategoryTheory.GaloisCategory (FiniteEtaleOver X) :=
-    IsGaloisCategory.toGaloisCategory (finiteEtaleFiberFunctor x)
-  letI : IsGaloisCategory (finiteEtaleFiberFintypeFunctor X x ⋙ FintypeCat.incl) := hG
+    CategoryTheory.IsGaloisCategory.toGaloisCategory (finiteEtaleFiberFunctor x)
+  letI : CategoryTheory.IsGaloisCategory (finiteEtaleFiberFintypeFunctor X x ⋙ FintypeCat.incl) := hG
   letI : PreGaloisCategory.FiberFunctor (finiteEtaleFiberFintypeFunctor X x) :=
-    IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor X x)
+    CategoryTheory.IsGaloisCategory.fiberFunctor (finiteEtaleFiberFintypeFunctor X x)
   (PreGaloisCategory.functorToContAction
       (finiteEtaleFiberFintypeFunctor X x)).asEquivalence.trans
     (ContAction.resEquiv FintypeCat.{u} (autContinuousMulEquivEtaleFundamentalGroup X x).symm)
@@ -212,3 +214,4 @@ theorem exists_finiteEtaleEquivalence_of_isGaloisCategory :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -76,9 +76,10 @@ available here and no part of Stacks 0764 is claimed.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -86,7 +87,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- The restriction of **Stacks 06WJ** at an object `x` of `𝒳`, as a functor from the presheaves
@@ -242,3 +243,4 @@ theorem hasFlatBaseChangeProperty_of_iso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

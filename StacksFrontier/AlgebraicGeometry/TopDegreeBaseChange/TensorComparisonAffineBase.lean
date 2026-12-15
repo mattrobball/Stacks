@@ -93,13 +93,13 @@ attribute [local instance] HasDerivedCategory.standard
 the ring of functions. -/
 def qcohGlobalSections (Z : Scheme.{u}) :
     (SheafOfModules.isQuasicoherent Z.ringCatSheaf).FullSubcategory ⥤ ModuleCat.{u} Γ(Z, ⊤) :=
-  ObjectProperty.ι (SheafOfModules.isQuasicoherent Z.ringCatSheaf) ⋙ moduleGlobalSections Z
+  ObjectProperty.ι (SheafOfModules.isQuasicoherent Z.ringCatSheaf) ⋙ Cohomology.AffineBase.moduleGlobalSections Z
 
 variable (Z : Scheme.{u})
 
 /-- Global sections of quasi-coherent modules is additive. -/
 instance additive_qcohGlobalSections : (qcohGlobalSections Z).Additive where
-  map_add := (moduleGlobalSections Z).map_add
+  map_add := (Cohomology.AffineBase.moduleGlobalSections Z).map_add
 
 /-- **Every module over the ring of functions of an affine scheme is the module of sections of a
 quasi-coherent module**, namely of the associated one. -/

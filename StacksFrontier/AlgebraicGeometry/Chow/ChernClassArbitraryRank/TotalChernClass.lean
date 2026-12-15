@@ -262,7 +262,7 @@ theorem res_totalChernClassOfModule_of_rank {Y' : Scheme.{u}} {sY' : Y' ⟶ C.S}
   rcases isEmpty_or_nonempty (h ⁻¹ᵁ rankLociFamily E ρ : Scheme.{u}) with hW | ⟨⟨x⟩⟩
   · have := TotalChowClass.subsingleton_of_isEmpty (C := C) ((h ⁻¹ᵁ rankLociFamily E ρ).ι ≫ sY')
     exact Subsingleton.elim _ _
-  · exact totalChern_congr C _ e (Scheme.Modules.isFiniteLocallyFreeOfRank_unique _
+  · exact totalChern_congr C _ e (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _
       (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e h₁) h₂ x)
 
 /-- **On a module of constant rank `r`, `c(ℰ)` is the total Chern class of Stacks 0B7H** of the
@@ -318,7 +318,7 @@ theorem totalChern_eq_mul_of_shortExact (S : ShortComplex X.Modules) (hS : S.Sho
   refine TotalChowClass.ext_op fun g _ ↦ ?_
   rw [TotalChowClass.op_mul, op_totalChern, op_totalChern, op_totalChern]
   have hS' : (S.map (Scheme.Modules.pullback g)).ShortExact :=
-    Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree g S hS
+    AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree g S hS
       (GenuineChern.isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank S.X₃ r₂)
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (S.map (Scheme.Modules.pullback g)).X₁ r₁ :=
@@ -342,7 +342,7 @@ theorem totalChernClassOfModule_eq_mul_of_shortExact (S : ShortComplex X.Modules
       totalChernClassOfModule C sX S.X₁ * totalChernClassOfModule C sX S.X₃ := by
   refine TotalChowClass.eq_of_res_eq_of_rank S.X₁ S.X₃ fun V a b ha hb ↦ ?_
   have hS' : (S.map (Scheme.Modules.pullback V.ι)).ShortExact :=
-    Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree V.ι S hS
+    AlgebraicGeometry.Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree V.ι S hS
       hE₃
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (S.map (Scheme.Modules.pullback V.ι)).X₁ a := ha

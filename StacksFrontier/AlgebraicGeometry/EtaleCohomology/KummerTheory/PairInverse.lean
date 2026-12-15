@@ -47,9 +47,10 @@ is then true by construction.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 open Stacks.AlgebraicGeometry.ReflexiveModules (schemeRingedSite)
 open Stacks.Cohomology.Torsors.Generators
 open Stacks.SheafOfModules (IsInvertible)
@@ -58,6 +59,7 @@ open Stacks.SheafOfModules.Invertible (tensorPower tensorPowerSuccIso tensorPowe
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] ringedSiteModulesMonoidal ringedSiteModulesSymmetric
   isInvertible_tensorObj isInvertible_unitRingedSite isInvertible_tensorUnitRingedSite
@@ -114,7 +116,7 @@ theorem tensorTriv_tensorTrivSolve (X : RingedSite.{u, u, u})
 
 /-- **`L^{⊗ -1} ⊗ L ≅ 𝒪`**: the successor comparison of Tag 01CU at the exponent `-1`, whose
 target is the zeroth tensor power, that is the structure sheaf. -/
-def inverseSheafTensorIso (S : Scheme.{u}) (L : SheafOfModules.{u} (ringSheaf S))
+def inverseSheafTensorIso (S : AlgebraicGeometry.Scheme.{u}) (L : SheafOfModules.{u} (ringSheaf S))
     [IsInvertible S.presheaf (ringSheafCond S) L] :
     tensorSheafOfModules (schemeRingedSite S)
         (tensorPower S.presheaf (ringSheafCond S) L (-1)) L ≅
@@ -125,7 +127,7 @@ def inverseSheafTensorIso (S : Scheme.{u}) (L : SheafOfModules.{u} (ringSheaf S)
 /-- **The inverse of a pair**: the inverse tensor power of its invertible sheaf, with the
 trivialization solved so that the tensor product with the original pair carries the canonical
 trivialization of the structure sheaf. -/
-def inversePair (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) : TrivializedPower S n :=
+def inversePair (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) : TrivializedPower S n :=
   letI := P.invertible
   letI := isInvertible_tensorPower S P.sheaf (-1)
   letI : IsInvertible S.presheaf (ringSheafCond S)
@@ -149,7 +151,7 @@ def inversePair (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) : Triviali
 
 /-- The invertible sheaf of the inverse of a pair is the inverse tensor power of its invertible
 sheaf. -/
-theorem inversePair_sheaf (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) :
+theorem inversePair_sheaf (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) :
     letI := P.invertible
     (inversePair S n P).sheaf =
       tensorPower S.presheaf (ringSheafCond S) P.sheaf (-1) := rfl
@@ -158,7 +160,7 @@ theorem inversePair_sheaf (S : Scheme.{u}) (n : ℕ) (P : TrivializedPower S n) 
 isomorphism of pairs: the isomorphism of invertible sheaves is
 `AlgebraicGeometry.inverseSheafTensorIso`, and the compatibility with the trivializations holds
 because the trivialization of the inverse pair was solved to make it hold. -/
-def pairIsoTensorPairInverse {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) :
+def pairIsoTensorPairInverse {S : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (P : TrivializedPower S n) :
     PairIso (tensorPair S n (inversePair S n P) P) (unitPair S n 1) := by
   letI := P.invertible
   letI := isInvertible_tensorPower S P.sheaf (-1)
@@ -185,7 +187,7 @@ def pairIsoTensorPairInverse {S : Scheme.{u}} {n : ℕ} (P : TrivializedPower S 
       structureSheafTensorPowerIso S n)).symm
 
 /-- **Every isomorphism class of pairs has an inverse for the tensor product.** -/
-theorem exists_tensorPairClass_eq_unitPair (S : Scheme.{u}) (n : ℕ) (x : PairClasses S n) :
+theorem exists_tensorPairClass_eq_unitPair (S : AlgebraicGeometry.Scheme.{u}) (n : ℕ) (x : PairClasses S n) :
     ∃ y : PairClasses S n,
       tensorPairClass S n y x = pairClass (unitPair S n 1) := by
   refine Quotient.inductionOn x fun P => ?_
@@ -194,3 +196,4 @@ theorem exists_tensorPairClass_eq_unitPair (S : Scheme.{u}) (n : ℕ) (x : PairC
 end AlgebraicGeometry
 
 end
+end Stacks

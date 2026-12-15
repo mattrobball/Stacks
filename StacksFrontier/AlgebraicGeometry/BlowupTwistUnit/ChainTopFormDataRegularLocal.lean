@@ -76,7 +76,7 @@ two is `Stacks.Duality.isTildeModelOnAnyModel_shift`, and
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -112,7 +112,7 @@ open Stacks.Duality
 
 variable {S₀ S : Scheme.{u}} [IsAffine S] [AlgebraicGeometry.IsNoetherian S]
   [IsRegularLocalRing Γ(S, ⊤)] {p : S ⟶ S₀} {r : ℕ}
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r]
 
 /-! ### The top forms are trivial and reflexive -/
 
@@ -120,17 +120,17 @@ variable {S₀ S : Scheme.{u}} [IsAffine S] [AlgebraicGeometry.IsNoetherian S]
 `p`. -/
 private instance isFiniteLocallyFreeOfRank_relativeDifferentials_id_comp {S₀ S : Scheme.{u}}
     (p : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials (𝟙 S ≫ p)) r := by
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (𝟙 S ≫ p)) r := by
   rw [Category.id_comp]; infer_instance
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- **`Ω^r_{S/S₀} ≅ 𝒪_S` at the bottom stage**, the form in which the trivialization of the top
 forms over a local base is used below: the composite `𝟙 S ≫ p` is `p`. -/
 theorem nonempty_relativeDifferentialForms_id_comp_iso_unit (p : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
-    Nonempty (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ) ≅
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
+    Nonempty (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ) ≅
       SheafOfModules.unit S.ringCatSheaf) := by
   exact nonempty_relativeDifferentialForms_iso_unit_of_isLocalRing_sections (𝟙 S ≫ p) r
 
@@ -138,11 +138,11 @@ omit [IsAffine S] [AlgebraicGeometry.IsNoetherian S] [IsRegularLocalRing Γ(S, �
 /-- **`Ω^r_{S/S₀}` is finite locally free of rank one**, being the top exterior power of a module
 of rank `r`. -/
 theorem isFiniteLocallyFreeOfRank_one_relativeDifferentialForms_id_comp (p : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ)) 1 := by
-  have hfree := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
-    (Scheme.Hom.relativeDifferentials (𝟙 S ≫ p)) r r
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ)) 1 := by
+  have hfree := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (𝟙 S ≫ p)) r r
   rw [Nat.choose_self] at hfree
   exact hfree
 
@@ -150,11 +150,11 @@ omit [IsAffine S] [AlgebraicGeometry.IsNoetherian S] [IsRegularLocalRing Γ(S, �
 /-- **`Ω^r_{S/S₀}` is reflexive**, being finite locally free. This is the field
 `Stacks.BlowupTwistUnit.ChainTopFormData.isReflexive_base`, derived. -/
 theorem isReflexive_relativeDifferentialForms_id_comp (p : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
-    IsReflexive (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ)) := by
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
+    IsReflexive (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ)) := by
   have := isFiniteLocallyFreeOfRank_one_relativeDifferentialForms_id_comp p r
   exact Stacks.FundamentalGroup.ExtendedEtale.isReflexive_of_isFiniteLocallyFree' _
-    ((Scheme.Modules.isFiniteLocallyFree_iff _).mpr
+    ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr
       (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ 1))
 
 /-! ### The dualizing complex of the base -/
@@ -163,7 +163,7 @@ theorem isReflexive_relativeDifferentialForms_id_comp (p : S ⟶ S₀) (r : ℕ)
 0B4T] means: the tag *defines* `ω_A` to be `Ω^r_{A/A₀}`, and a scheme of dimension two carries
 its dualizing module in degree `-2`. -/
 def topFormDualizingComplex (p : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
     quasiCoherentDerivedCategory S :=
   singleQuasiCoherent (SheafOfModules.unit S.ringCatSheaf)
     (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit S) (-2)
@@ -181,7 +181,7 @@ degree zero (`Stacks.Duality.isTildeModelOnAnyModel_unit`); shifting by two is
 `Stacks.Duality.isTildeModelOnAnyModel_shift`; and `DerivedCategory.singleShiftIso` rewrites the
 shift of the degree-zero complex as the degree-`-2` complex. -/
 theorem isTildeModelOnAnyModel_topFormDualizingComplex (p : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
     IsTildeModelOnAnyModel (topFormDualizingComplex p r).obj ⊤ (isAffineOpen_top S)
       (topFormDualizingModel S) :=
   isTildeModelOnAnyModel_of_iso
@@ -210,7 +210,7 @@ theorem isNormalizedDualizingComplex_topFormDualizingModel (S : Scheme.{u}) [IsA
 The family is *defined*, not assumed. -/
 def chainDualizingModuleOfTopForms (hS : IsIntegralRegularSurface S) (T : Set S) (p : S ⟶ S₀)
     (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
     (W : Scheme.{u}) → (W ⟶ S) → W.Modules :=
   chainDualizingModule hS T (topFormDualizingComplex p r)
 
@@ -219,9 +219,9 @@ rather than assumed. At the bottom stage the family is the dualizing module of `
 (`Stacks.BlowupTwistUnit.relativeDualizingModuleIdIso`), which is the degree-`-2` cohomology of
 `ω_S^•`, and that is `Ω^r_{S/S₀}` by construction. -/
 def baseIsoOfTopForms (hS : IsIntegralRegularSurface S) (T : Set S) (p : S ⟶ S₀) (r : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r] :
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r] :
     chainDualizingModuleOfTopForms hS T p r S (𝟙 S) ≅
-      Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ) :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) (r : ℤ) :=
   eqToIso (chainDualizingModule_eq hS (topFormDualizingComplex p r) PointBlowupChain.refl) ≪≫
     relativeDualizingModuleIdIso hS.topologicalKrullDim_eq (topFormDualizingComplex p r) ≪≫
     (DerivedCategory.homologyFunctor S.Modules (-2 : ℤ)).mapIso
@@ -241,12 +241,12 @@ of global sections of dimension two and `Ω_{S/S₀}` is coherent and finite loc
 those hypotheses by
 `Stacks.BlowupTwistUnit.ringKrullDim_stalk_eq_two_of_pointBlowupChain`. -/
 def ChainTopFormData.ofTopForms (hS : IsIntegralRegularSurface S) (T : Set S) (p : S ⟶ S₀)
-    (r : ℕ) [(Scheme.Hom.relativeDifferentials p).IsCoherent]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r]
+    (r : ℕ) [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r]
     (hdimA : ringKrullDim Γ(S, ⊤) = 2) :
     ChainTopFormData p r T (chainDualizingModuleOfTopForms hS T p r) where
   isIntegralRegularSurface := hS
-  isCoherent_base := ‹(Scheme.Hom.relativeDifferentials p).IsCoherent›
+  isCoherent_base := ‹(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))›
   isFiniteLocallyFreeOfRank_base := ‹_›
   ringKrullDim_stalk hc w hw _ :=
     ringKrullDim_stalk_eq_two_of_pointBlowupChain hdimA hS hc w hw
@@ -258,7 +258,7 @@ def ChainTopFormData.ofTopForms (hS : IsIntegralRegularSurface S) (T : Set S) (p
     have := isLocallyNoetherian_of_pointBlowupChain hc
     have := isCoherent_relativeDifferentials_of_pointBlowupChain p hc
     exact isQuasicoherent_reflexiveHull_of_pointBlowupChain hc p (r : ℤ)
-      (Scheme.Modules.isCoherent_exteriorPower _ r)
+      (AlgebraicGeometry.Scheme.Modules.isCoherent_exteriorPower _ r)
   normalized hc :=
     normalizedChainDualizingModule hS (topFormDualizingComplex p r) (topFormDualizingModel S)
       (isNormalizedDualizingComplex_topFormDualizingModel S hdimA)
@@ -338,8 +338,8 @@ identification itself: the pullback of top forms, then `φ_X`, then the trace, i
 `(baseIsoOfTopForms hS T p r).inv`. -/
 theorem exists_extendsIdentification_hullForms_chainDualizingOfTopForms
     (hS : IsIntegralRegularSurface S) (T : Set S) (p : S ⟶ S₀) (r : ℕ)
-    [(Scheme.Hom.relativeDifferentials p).IsCoherent]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (Scheme.Hom.relativeDifferentials p) r]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p))]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) r]
     (hdimA : ringKrullDim Γ(S, ⊤) = 2)
     {X : Scheme.{u}} {f : X ⟶ S} (hf : PointBlowupChain S T X f) :
     ∃ φ : hullForms p (r : ℤ) f ⟶ chainDualizingModuleOfTopForms hS T p r X f,

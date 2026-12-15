@@ -75,25 +75,27 @@ isomorphism of the fibre product.
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_universallyClosedAffineSpaceTest
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Two auxiliary statements of point-set topology -/
 
@@ -114,22 +116,22 @@ private theorem isClosed_of_isOpenMap_of_surjective {α β : Type*} [Topological
 over the scheme underlying `V` in such a way that `a` becomes the projection. -/
 def IsAffineSpaceOver (V W : BigFppfOver B S hS) (n : ℕ) (a : W ⟶ V) : Prop :=
   ∃ e : (BigFppfOver.toScheme B S hS).obj W ≅
-      AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V),
+      AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V),
     (BigFppfOver.toScheme B S hS).map a =
-      e.hom ≫ (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V) ↘
+      e.hom ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V) ↘
         (BigFppfOver.toScheme B S hS).obj V)
 
 /-- Affine `n`-space over an object of the big fppf site of `S` is again an object of that
 site: its projection is of finite type, so the size bound of Stacks 000R applies. -/
 theorem exists_isAffineSpaceOver (V : BigFppfOver B S hS) (n : ℕ) :
     ∃ (W : BigFppfOver B S hS) (a : W ⟶ V), IsAffineSpaceOver B S hS V W n a := by
-  have hsize : (AffineSpace (ULift.{u} (Fin n))
-      ((BigFppfOver.toScheme B S hS).obj V)).size < B.cutoff :=
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n))
+      ((BigFppfOver.toScheme B S hS).obj V))) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-      (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V) ↘
+      (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V) ↘
         (BigFppfOver.toScheme B S hS).obj V) V.left.property
   refine ⟨Over.mk (B.inclusion.preimage (X := B.obj hsize) (Y := V.left)
-      (AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V) ↘
+      (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) ((BigFppfOver.toScheme B S hS).obj V) ↘
         (BigFppfOver.toScheme B S hS).obj V) ≫ V.hom),
     Over.homMk (B.inclusion.preimage (X := B.obj hsize) (Y := V.left) _) rfl, Iso.refl _, ?_⟩
   rw [Iso.refl_hom, Category.id_comp]
@@ -154,7 +156,7 @@ theorem isClosedMorphism_pullback_fst_of_isImmersion
     IsClosedMorphism B S hS (pullback.fst (j ≫ b) f) := by
   obtain ⟨m, sq⟩ := exists_isPullback_pullback_fst_comp B S hS f b j
   have hbc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hm : IsImmersion B S hS m := hbc.of_isPullback sq.flip hj
@@ -189,10 +191,10 @@ theorem isClosedMorphism_pullback_fst_of_isAffine_of_locallyOfFinitePresentation
     (htest : ∀ n : ℕ, ∃ (W : BigFppfOver B S hS) (a : W ⟶ V), IsAffineSpaceOver B S hS V W n a ∧
       IsClosedMorphism B S hS (pullback.fst (yoneda.map a ≫ g) f))
     (Z : BigFppfOver B S hS) (χ : Z ⟶ V)
-    (hZaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
-    (hχ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map χ)) :
+    (hZaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (hχ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map χ)) :
     IsClosedMorphism B S hS (pullback.fst (yoneda.map χ ≫ g) f) := by
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map χ) := inferInstance
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map χ) := inferInstance
   obtain ⟨n, i, hi, hiχ⟩ := exists_immersion_affineSpace ((BigFppfOver.toScheme B S hS).map χ)
   obtain ⟨W, a, ⟨e, hae⟩, hclosed⟩ := htest n
   -- the immersion into affine `n`-space, read as a morphism of the site into `W`
@@ -230,16 +232,16 @@ theorem isClosedMorphism_pullback_fst_of_yonedaMap_locallyOfFinitePresentation
     (htest : ∀ n : ℕ, ∃ (W : BigFppfOver B S hS) (a : W ⟶ V), IsAffineSpaceOver B S hS V W n a ∧
       IsClosedMorphism B S hS (pullback.fst (yoneda.map a ≫ g) f))
     (U : BigFppfOver B S hS) (ψ : U ⟶ V)
-    (hψ : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ψ)) :
+    (hψ : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ψ)) :
     IsClosedMorphism B S hS (pullback.fst (yoneda.map ψ ≫ g) f) := by
   refine isClosedMap_of_isOpenMap_family_cartesian
-    (pointsMap B S hS (pullback (yoneda.map ψ ≫ g) f) (pullback.fst (yoneda.map ψ ≫ g) f))
+    (pointsMap B S hS (Limits.pullback (yoneda.map ψ ≫ g) f) (pullback.fst (yoneda.map ψ ≫ g) f))
     (fun O : ((BigFppfOver.toScheme B S hS).obj U).affineOpens ↦ pointsMap B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U O.val)) (pullback.fst (yoneda.map ψ ≫ g) f))
+      (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U O.val)) (pullback.fst (yoneda.map ψ ≫ g) f))
       (pullback.snd (yoneda.map (openSiteObjectHom B S hS U O.val))
         (pullback.fst (yoneda.map ψ ≫ g) f)))
     (fun O ↦ pointsMap B S hS
-      (pullback (yoneda.map (openSiteObjectHom B S hS U O.val)) (pullback.fst (yoneda.map ψ ≫ g) f))
+      (Limits.pullback (yoneda.map (openSiteObjectHom B S hS U O.val)) (pullback.fst (yoneda.map ψ ≫ g) f))
       (pullback.fst (yoneda.map (openSiteObjectHom B S hS U O.val))
         (pullback.fst (yoneda.map ψ ≫ g) f)))
     (fun O ↦ pointsMap B S hS (yoneda.obj (openSiteObject B S hS U O.val))
@@ -262,7 +264,7 @@ theorem isClosedMorphism_pullback_fst_of_yonedaMap_locallyOfFinitePresentation
   refine isClosedMorphism_pullback_fst_congr B S hS f hmap ?_
   refine isClosedMorphism_pullback_fst_of_isAffine_of_locallyOfFinitePresentation B S hS hX hY f
     V g htest (openSiteObject B S hS U O.val) (openSiteObjectHom B S hS U O.val ≫ ψ) O.property ?_
-  have hopen : LocallyOfFinitePresentation (O.val).ι := inferInstance
+  have hopen : AlgebraicGeometry.LocallyOfFinitePresentation (O.val).ι := inferInstance
   rw [CategoryTheory.Functor.map_comp, map_openSiteObjectHom]
   exact MorphismProperty.comp_mem _ _ _ hopen hψ
 
@@ -302,19 +304,19 @@ theorem isClosedMorphism_pullback_fst_of_affineSpaceTest
     (hh : IsLocallyOfFinitePresentation B S hS h) :
     IsClosedMorphism B S hS (pullback.fst h f) := by
   have hV := isAlgebraicSpace_yoneda B S hS V
-  have hZv : IsAlgebraicSpace B S hS (pullback h g) :=
+  have hZv : IsAlgebraicSpace B S hS (Limits.pullback h g) :=
     isAlgebraicSpace_pullback B S hS h g hZ hV hY
   have hbcEt : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   -- the projection `Z ×_Y V ⟶ Z` is a base change of `g`, hence étale and surjective on points
   have hq₁et : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst h g) :=
     hbcEt.of_isPullback (IsPullback.of_hasPullback h g).flip
       (presheaf_etale_of_isEtale B S hS hgetale)
-  have hq₁surj : Function.Surjective (pointsMap B S hS (pullback h g) (pullback.fst h g)) :=
+  have hq₁surj : Function.Surjective (pointsMap B S hS (Limits.pullback h g) (pullback.fst h g)) :=
     surjective_pointsMap_of_isPullback B S hS (IsPullback.of_hasPullback h g).flip hgsurj
   -- an étale atlas of `Z ×_Y V`, composed with that projection
   obtain ⟨U, c, hcsurj₀, hcet⟩ := hZv.exists_atlas
@@ -339,7 +341,7 @@ theorem isClosedMorphism_pullback_fst_of_affineSpaceTest
       (isLocallyOfFinitePresentation_of_isEtale B S hS
         (isEtale_of_presheaf_etale B S hS hcet))
         (isLocallyOfFinitePresentation_pullback_snd B S hS hZ hV hY h g hh)
-  have hψsch : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ψ) := by
+  have hψsch : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map ψ) := by
     have := isMultiplicative_presheaf_etale B S hS
     exact hψlfp U V (𝟙 _) (𝟙 _) ψ (MorphismProperty.id_mem _ _) (MorphismProperty.id_mem _ _)
       (by simp)
@@ -384,11 +386,11 @@ homeomorphism on points carrying one projection to the other. -/
 private theorem isClosed_image_pointsMap_pullback_snd
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (h : Z ⟶ Y)
     (hc : IsClosedMorphism B S hS (pullback.fst h f))
-    (C : Set (points B S hS (pullback f h))) (hC : IsClosed C) :
-    IsClosed (pointsMap B S hS (pullback f h) (pullback.snd f h) '' C) := by
-  have himg : pointsMap B S hS (pullback f h) (pullback.snd f h) '' C =
-      pointsMap B S hS (pullback h f) (pullback.fst h f) ''
-        (pointsMap B S hS (pullback f h) (pullbackSymmetry f h).hom '' C) := by
+    (C : Set (points B S hS (Limits.pullback f h))) (hC : IsClosed C) :
+    IsClosed (pointsMap B S hS (Limits.pullback f h) (pullback.snd f h) '' C) := by
+  have himg : pointsMap B S hS (Limits.pullback f h) (pullback.snd f h) '' C =
+      pointsMap B S hS (Limits.pullback h f) (pullback.fst h f) ''
+        (pointsMap B S hS (Limits.pullback f h) (pullbackSymmetry f h).hom '' C) := by
     rw [← Set.image_comp, ← pointsMap_comp, pullbackSymmetry_hom_comp_fst]
   rw [himg]
   exact hc _ (isClosedMap_pointsMap_of_isIso B S hS (pullbackSymmetry f h).hom _ hC)
@@ -415,12 +417,12 @@ theorem universallyClosed_of_isClosedMorphism_of_isLocallyOfFinitePresentation
         IsClosedMorphism B S hS (pullback.fst h f)) :
     UniversallyClosed B S hS f := by
   intro Z hZ g T hT
-  have himg : pointsMap B S hS (pullback g f) (pullback.fst g f) '' T =
-      pointsMap B S hS (pullback f g) (pullback.snd f g) ''
-        (pointsMap B S hS (pullback g f) (pullbackSymmetry g f).hom '' T) := by
+  have himg : pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) '' T =
+      pointsMap B S hS (Limits.pullback f g) (pullback.snd f g) ''
+        (pointsMap B S hS (Limits.pullback g f) (pullbackSymmetry g f).hom '' T) := by
     rw [← Set.image_comp, ← pointsMap_comp, pullbackSymmetry_hom_comp_snd]
   rw [himg]
-  have hTsclosed : IsClosed (pointsMap B S hS (pullback g f) (pullbackSymmetry g f).hom '' T) :=
+  have hTsclosed : IsClosed (pointsMap B S hS (Limits.pullback g f) (pullbackSymmetry g f).hom '' T) :=
     isClosedMap_pointsMap_of_isIso B S hS (pullbackSymmetry g f).hom _ hT
   refine isClosed_of_closure_subset fun z hz ↦ ?_
   by_contra hzT
@@ -430,7 +432,7 @@ theorem universallyClosed_of_isClosedMorphism_of_isLocallyOfFinitePresentation
       hTsclosed hzT
   have hvclosure : v ∈ closure (pointsMap B S hS _ (pullback.snd f (p ≫ g)) ''
       (pointsMap B S hS _ r ⁻¹'
-        (pointsMap B S hS (pullback g f) (pullbackSymmetry g f).hom '' T))) := by
+        (pointsMap B S hS (Limits.pullback g f) (pullbackSymmetry g f).hom '' T))) := by
     rw [← preimage_image_pointsMap_of_isPullback B S hS sqr _]
     refine (isOpenMap_pointsMap_of_isEtale B S hS p (isAlgebraicSpace_yoneda B S hS V) hZ
       hp).preimage_closure_subset_closure_preimage ?_
@@ -438,9 +440,9 @@ theorem universallyClosed_of_isClosedMorphism_of_isLocallyOfFinitePresentation
     rwa [hpv]
   have hinc : pointsMap B S hS _ (pullback.snd f (p ≫ g)) ''
       (pointsMap B S hS _ r ⁻¹'
-        (pointsMap B S hS (pullback g f) (pullbackSymmetry g f).hom '' T)) ⊆
+        (pointsMap B S hS (Limits.pullback g f) (pullbackSymmetry g f).hom '' T)) ⊆
       pointsMap B S hS (yoneda.obj V) a ⁻¹'
-        (pointsMap B S hS (pullback f b) (pullback.snd f b) '' T') := by
+        (pointsMap B S hS (Limits.pullback f b) (pullback.snd f b) '' T') := by
     rintro _ ⟨s, hs, rfl⟩
     refine ⟨pointsMap B S hS _ q s, hsub ⟨s, hs, rfl⟩, ?_⟩
     rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, hq₂]
@@ -486,3 +488,4 @@ theorem universallyClosed_tfae_of_isQuasiCompact (hX : IsAlgebraicSpace B S hS X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,7 +35,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   etaleModules_ab5OfSize etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
 
 /-- Global sections over the spectrum of a separably closed field preserve homology, being an
 equivalence onto modules. -/
@@ -46,7 +46,7 @@ theorem etaleModuleGlobalSections_preservesHomology_of_isSepClosed (Ω : Type u)
 
 /-- **The derived stalk at a geometric point is the derived global sections of the inverse image**
 ([Stacks, Tag 04JN]), for a bounded below complex of sheaves of `Λ`-modules. -/
-theorem nonempty_derivedEtaleModuleStalkIsoGlobalSectionsInverseImage (s : GeometricPoint X.obj)
+theorem nonempty_derivedEtaleModuleStalkIsoGlobalSectionsInverseImage (s : AlgebraicGeometry.GeometricPoint X.obj)
     (C : CochainComplex.Plus (EtaleModules.{u, r} Λ X.obj)) :
     Nonempty ((derivedEtaleModuleStalk.{u, r} B X Λ s).obj (DerivedCategory.Q.obj C.obj) ≅
       (etaleModuleDerivedGlobalSectionsUnbounded.{u, r} Λ (Spec (.of s.residueField))).obj
@@ -57,7 +57,7 @@ theorem nonempty_derivedEtaleModuleStalkIsoGlobalSectionsInverseImage (s : Geome
   have : EnoughInjectives (EtaleModules.{u, r} Λ (Spec (.of s.residueField))) :=
     etaleModules_enoughInjectives.{u, r} Λ _
   let N := (etaleModuleInverseImage.{u, r} Λ s.hom).mapCochainComplexPlus.obj C
-  obtain ⟨T, ψ, hψ, hT, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨T, ψ, hψ, hT, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, r} Λ (Spec (.of s.residueField)))) N (𝟙 _)
   obtain ⟨b, _⟩ := T.property
   have := hT

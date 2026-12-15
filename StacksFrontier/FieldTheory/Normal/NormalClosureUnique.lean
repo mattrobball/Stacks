@@ -23,7 +23,8 @@ extensions of `E`.
 
 @[expose] public section
 
-open IntermediateField
+namespace Stacks
+open _root_.IntermediateField
 
 universe u v
 
@@ -95,7 +96,7 @@ noncomputable def IsNormalClosure.algEquivOfIsScalarTower [IsNormalClosure F E K
   have : Normal F K := IsNormalClosure.normal (K := E)
   have : Normal F K' := IsNormalClosure.normal (K := E)
   let g : K →ₐ[F] K' :=
-    (IsScalarTower.toAlgHom F E K').liftNormalClosure (IsScalarTower.toAlgHom F E K)
+    (AlgHom.liftNormalClosure (IsScalarTower.toAlgHom F E K') (IsScalarTower.toAlgHom F E K))
   AlgEquiv.ofBijective
     { g.toRingHom with commutes' := fun x ↦ AlgHom.liftNormalClosure_commutes' _ _ x }
     (Normal.toIsAlgebraic.algHom_bijective₂ g
@@ -124,3 +125,4 @@ theorem exists_finiteDimensional_normal_forall_normal_eq_top {F : Type u} {E : T
   refine ⟨NormalClosure F E, inferInstance, inferInstance, inferInstance, inferInstance,
     IsNormalClosure.finiteDimensional_of_isScalarTower F E _, IsNormalClosure.normal (K := E),
     fun M _ ↦ IsNormalClosure.eq_top_of_normal F E _ M⟩
+end Stacks

@@ -42,6 +42,7 @@ for every abelian group of coefficients.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -49,6 +50,7 @@ universe u v
 /-! ### Elements with a coordinate functional -/
 
 namespace AddMonoidHom
+open scoped _root_.AddMonoidHom
 
 /-- An element on which some additive map to `ℤ` takes the value `1` has infinite order. -/
 theorem injective_zsmul_of_eq_one {Q : Type*} [AddCommGroup Q] (r : Q →+ ℤ) {z : Q}
@@ -78,27 +80,28 @@ theorem injective_tmul_of_eq_one {M Q : Type*} [AddCommGroup M] [AddCommGroup Q]
 end AddMonoidHom
 
 namespace FreeAddCommGroup
+open scoped _root_.FreeAddCommGroup
 
 variable {G : Type u} [Group G] {α : Type v} (ρ : G →* Function.End α) (χ : G →* ℤˣ)
 
 /-- The subgroup of relations imposed by the character `χ` on the free abelian group on `α`:
 the generator at `g • a` is `χ g` times the generator at `a`. -/
 def characterSubgroup : AddSubgroup (FreeAddCommGroup α) :=
-  AddSubgroup.closure {x | ∃ (g : G) (a : α), x = of (ρ g a) - (χ g : ℤ) • of a}
+  AddSubgroup.closure {x | ∃ (g : G) (a : α), x = FreeAddCommGroup.of (ρ g a) - (χ g : ℤ) • FreeAddCommGroup.of a}
 
 /-- The character twist of the free abelian group on `α`: the free abelian group on `α` modulo
 the relations imposed by `χ`. -/
 abbrev CharacterTwist : Type v := FreeAddCommGroup α ⧸ characterSubgroup ρ χ
 
 /-- The class of a point of `α` in the character twist. -/
-def characterClass (a : α) : CharacterTwist ρ χ := QuotientAddGroup.mk (of a)
+def characterClass (a : α) : CharacterTwist ρ χ := QuotientAddGroup.mk (FreeAddCommGroup.of a)
 
 variable {ρ χ}
 
 /-- The class of `g • a` is `χ g` times the class of `a`. -/
 theorem characterClass_apply (g : G) (a : α) :
     characterClass ρ χ (ρ g a) = (χ g : ℤ) • characterClass ρ χ a := by
-  have h : of (ρ g a) - (χ g : ℤ) • of a ∈ characterSubgroup ρ χ :=
+  have h : FreeAddCommGroup.of (ρ g a) - (χ g : ℤ) • FreeAddCommGroup.of a ∈ characterSubgroup ρ χ :=
     AddSubgroup.subset_closure ⟨g, a, rfl⟩
   have h' := (QuotientAddGroup.eq_iff_sub_mem (N := characterSubgroup ρ χ)).mpr h
   rwa [QuotientAddGroup.mk_zsmul] at h'
@@ -161,7 +164,7 @@ noncomputable def characterWeightHom (a₀ : α) : FreeAddCommGroup α →+ ℤ 
 /-- The map `characterWeightHom a₀` sends the generator at `b` to the weight of `b`. -/
 @[simp]
 theorem characterWeightHom_of (a₀ b : α) :
-    characterWeightHom (ρ := ρ) (χ := χ) a₀ (of b) = characterWeight ρ χ a₀ b :=
+    characterWeightHom (ρ := ρ) (χ := χ) a₀ (FreeAddCommGroup.of b) = characterWeight ρ χ a₀ b :=
   FreeAddCommGroup.lift_apply_of _ _
 
 /-- If `a₀` has trivial stabiliser, the relations imposed by `χ` lie in the kernel of
@@ -217,3 +220,4 @@ end Coordinate
 end FreeAddCommGroup
 
 end
+end Stacks

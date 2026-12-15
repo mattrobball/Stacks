@@ -86,10 +86,10 @@ attribute [local instance] monoidalCategory
 theorem rightUnitor_eq_tensorSheafUnitRightIso
     (hO : Presheaf.IsSheaf J (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf
       R.obj))
-    (M : SheafOfModules.{max u v} (toRingCat J R)) :
+    (M : SheafOfModules.{max u v} (CategoryTheory.Sheaf.toRingCat J R)) :
     (ρ_ M).hom = (Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj hO M).hom :=
   PresheafOfModules.tensorSheaf_hom_ext
-    (Osharp := R) (F := M) (G := 𝟙_ (SheafOfModules.{max u v} (toRingCat J R))) (Q := M)
+    (Osharp := R) (F := M) (G := 𝟙_ (SheafOfModules.{max u v} (CategoryTheory.Sheaf.toRingCat J R))) (Q := M)
     (φ := (ρ_ M).hom)
     (ψ := (Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj hO M).hom)
     (fun V x y => (rightUnitor_hom_val_app_tensorSheafUnit R hO M V x y).trans
@@ -114,7 +114,7 @@ unitor of the monoidal structure of Tag 01CA.** -/
 theorem sheafTensorUnitNatIso_hom_app_eq
     (A : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     (Stacks.SheafOfModules.sheafTensorUnitNatIso R).hom.app A = (ρ_ A).hom :=
-  (_root_.SheafOfModules.rightUnitor_sheafTensor_eq R A).trans
+  (rightUnitor_sheafTensor_eq R A).trans
     (Stacks.TensorSheafWorld.rightUnitor_eq_tensorSheafUnitRightIso R
       (Stacks.SheafOfModules.Tensor.ringSheaf R).property A).symm
 

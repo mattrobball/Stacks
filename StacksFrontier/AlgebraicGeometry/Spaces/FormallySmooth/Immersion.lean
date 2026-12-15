@@ -60,20 +60,22 @@ string naming it.
 * [Stacks Project, Tag 0607](https://stacks.math.columbia.edu/tag/0607)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An immersion of schemes is unramified.
 
 An immersion is a monomorphism, so its relative diagonal is an isomorphism and it is formally
 unramified, and it is locally of finite type; now apply [Stacks Project, Tag 02HE]. -/
 @[ega "IV 17.1.3" "(i), special case", sga "1 I 3.5" "more general"]
-theorem unramified_of_isImmersion {X Y : Scheme.{u}} (g : X ⟶ Y) [IsImmersion g] :
+theorem unramified_of_isImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.IsImmersion g] :
     Unramified g :=
   (unramified_iff_locallyOfFiniteType_and_formallyUnramified g).mpr
     ⟨inferInstance, inferInstance⟩
@@ -87,7 +89,7 @@ An immersion is a representable morphism whose every represented base change is 
 schemes, hence unramified by `AlgebraicGeometry.unramified_of_isImmersion`; a representable
 unramified morphism is formally unramified by [Stacks Project, Tag 04AL]. -/
 @[stacks 0608 "formally unramified"]
-theorem formallyUnramified_of_isImmersion (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem formallyUnramified_of_isImmersion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (i : Z ⟶ X)
     (hi : IsImmersion B S hS i) :
     FormallyUnramified i :=
@@ -101,3 +103,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

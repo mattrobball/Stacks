@@ -68,8 +68,8 @@ intermediate point of the images lies in the (closed) range, being a specializat
 of the range, hence is the image of an intermediate point. -/
 private theorem isImmediateSpecialization_map_of_isClosedEmbedding {X : Type u} {Y : Type v}
     [TopologicalSpace X] [TopologicalSpace Y] {e : X → Y} (he : Topology.IsClosedEmbedding e)
-    {x y : X} (h : IsImmediateSpecialization x y) :
-    IsImmediateSpecialization (e x) (e y) := by
+    {x y : X} (h : Stacks.TopologicalSpace.IsImmediateSpecialization x y) :
+    Stacks.TopologicalSpace.IsImmediateSpecialization (e x) (e y) := by
   refine ⟨he.isInducing.specializes_iff.mpr h.1, fun eq => h.2.1 (he.injective eq), ?_⟩
   intro z hxz hzy
   obtain ⟨w, rfl⟩ : z ∈ Set.range e := hxz.mem_closed he.isClosed_range (Set.mem_range_self _)
@@ -82,7 +82,7 @@ private theorem isImmediateSpecialization_map_of_isClosedEmbedding {X : Type u} 
 because a closed embedding reflects specializations and preserves immediateness. -/
 private def dimensionFunctionComap {X : Type u} {Y : Type v} [TopologicalSpace X]
     [TopologicalSpace Y] {e : X → Y} (he : Topology.IsClosedEmbedding e)
-    (d : DimensionFunction Y) : DimensionFunction X where
+    (d : Stacks.TopologicalSpace.DimensionFunction Y) : Stacks.TopologicalSpace.DimensionFunction X where
   toFun := d ∘ e
   strictAnti_specializes := fun _ _ hxy hne =>
     d.strictAnti_specializes (he.isInducing.specializes_iff.mpr hxy)
@@ -93,8 +93,8 @@ private def dimensionFunctionComap {X : Type u} {Y : Type v} [TopologicalSpace X
 /-- A dimension function on a scheme restricts to the upper set of points specializing a given
 one. An intermediate point of a specialization between two points of that upper set is itself in
 the upper set, the specialization order being transitive. -/
-private def dimensionFunctionIci {Z : Scheme.{u}} (d : DimensionFunction Z) (z : Z) :
-    DimensionFunction (Set.Ici z) where
+private def dimensionFunctionIci {Z : Scheme.{u}} (d : Stacks.TopologicalSpace.DimensionFunction Z) (z : Z) :
+    Stacks.TopologicalSpace.DimensionFunction (Set.Ici z) where
   toFun x := d x.val
   strictAnti_specializes := fun _ _ hxy hne =>
     d.strictAnti_specializes ((subtype_specializes_iff _ _).mp hxy)
@@ -113,7 +113,7 @@ lower bound for the height of that point, the order being one in which a nontriv
 specialization strictly decreases. The bound is proved by induction on the value, stepping down
 along an immediate specialization. -/
 private theorem toNat_dimensionFunction_le_height {Z : Type u} [TopologicalSpace Z] [Preorder Z]
-    (hlt : ∀ {a b : Z}, a ⤳ b → a ≠ b → b < a) (d : DimensionFunction Z)
+    (hlt : ∀ {a b : Z}, a ⤳ b → a ≠ b → b < a) (d : Stacks.TopologicalSpace.DimensionFunction Z)
     {x z : Z} (hxz : x ⤳ z) (hz : d z = 0) :
     ((d x).toNat : ℕ∞) ≤ Order.height x := by
   have aux : ∀ (n : ℕ) (x : Z), x ⤳ z → (d x).toNat ≤ n →
@@ -155,8 +155,8 @@ private theorem topologicalKrullDim_eq_krullDim (Z : Scheme.{u}) :
 dimension the value of that function at a generic point. The upper bound comes from the
 strictly monotone map to `Fin (n + 1)` given by the dimension function, the lower bound from
 `Stacks.Chow.toNat_dimensionFunction_le_height` at the generic point. -/
-private theorem topologicalKrullDim_eq_toNat_of_isGenericPoint {Z : Scheme.{u}} [IsIntegral Z]
-    (d : DimensionFunction Z) (hnonneg : ∀ x : Z, 0 ≤ d x) (z : Z) (hzdim : d z = 0)
+private theorem topologicalKrullDim_eq_toNat_of_isGenericPoint {Z : Scheme.{u}} [AlgebraicGeometry.IsIntegral Z]
+    (d : Stacks.TopologicalSpace.DimensionFunction Z) (hnonneg : ∀ x : Z, 0 ≤ d x) (z : Z) (hzdim : d z = 0)
     (ξ : Z) (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     topologicalKrullDim Z = (d ξ).toNat := by
   have hξmax : ∀ x : Z, d x ≤ d ξ := by
@@ -185,7 +185,7 @@ private theorem topologicalKrullDim_eq_toNat_of_isGenericPoint {Z : Scheme.{u}} 
 dimension the dimension of its local ring at `z`. The local ring dimension is the coheight of
 `z`, which is bounded below by the height of the generic point in the upper set `Set.Ici z`. -/
 private theorem topologicalKrullDim_eq_ringKrullDim_stalk_of_dimensionFunction {Z : Scheme.{u}}
-    [IsIntegral Z] (d : DimensionFunction Z) (hnonneg : ∀ x : Z, 0 ≤ d x) (z : Z)
+    [AlgebraicGeometry.IsIntegral Z] (d : Stacks.TopologicalSpace.DimensionFunction Z) (hnonneg : ∀ x : Z, 0 ≤ d x) (z : Z)
     (hzdim : d z = 0) :
     topologicalKrullDim Z = ringKrullDim (Z.presheaf.stalk z) := by
   have hξ : IsGenericPoint (genericPoint Z) (Set.univ : Set Z) := genericPoint_spec Z
@@ -225,7 +225,7 @@ closed and the residue field extension is finite, hence of transcendence degree 
 theorem relativeDimension_eq_zero_of_isClosed {X : Scheme.{u}} (f : X ⟶ C.S)
     [LocallyOfFiniteType f] (x : X) (hx : IsClosed ({x} : Set X)) :
     relativeDimension C.dimensionFunction f x = 0 := by
-  have hmap := ((jacobsonSpace_finiteTypePoints_tfae C.S).out 1 4).mp ‹JacobsonSpace C.S›
+  have hmap := ((AlgebraicGeometry.jacobsonSpace_finiteTypePoints_tfae C.S).out 1 4).mp ‹JacobsonSpace C.S›
   obtain ⟨hbase, hfinite⟩ := hmap X f x hx
   let := (f.residueFieldMap x).hom.toAlgebra
   let : Module.Finite (C.S.residueField (f x)) (X.residueField x) := hfinite
@@ -258,7 +258,7 @@ latter is converted to a natural number; its nonnegativity is
 `Stacks.Chow.relativeDimension_nonneg`. -/
 @[stacks 02QO "relative dimension equals the dimension of the closed subscheme"]
 theorem topologicalKrullDim_eq_relativeDimension_toNat {X Z : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z] (ξ : Z)
+    [LocallyOfFiniteType f] (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : Z)
     (hξ : IsGenericPoint ξ (Set.univ : Set Z)) :
     topologicalKrullDim Z = (relativeDimension C.dimensionFunction f (i ξ)).toNat := by
   obtain ⟨d, hd⟩ := relativeDimension_isDimensionFunction
@@ -283,7 +283,7 @@ locally of finite type over a Jacobson base equals the dimension of its local ri
 closed point. -/
 @[stacks 02QO "dimension of the local ring at a closed point", ega "IV 10.6.1" "(i)"]
 theorem topologicalKrullDim_eq_ringKrullDim_stalk_of_isClosed {X Z : Scheme.{u}} (f : X ⟶ C.S)
-    [LocallyOfFiniteType f] (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z] (z : Z)
+    [LocallyOfFiniteType f] (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (z : Z)
     (hz : IsClosed ({z} : Set Z)) :
     topologicalKrullDim Z = ringKrullDim (Z.presheaf.stalk z) := by
   obtain ⟨d, hd⟩ := relativeDimension_isDimensionFunction

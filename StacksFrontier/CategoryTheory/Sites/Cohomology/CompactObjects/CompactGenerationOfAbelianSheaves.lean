@@ -203,11 +203,11 @@ theorem isCompactlyGenerated_of_equivalence
     {A D : Type*} [Category A] [Category D] [Preadditive A] [Preadditive D]
     [HasShift A ℤ] [HasShift D ℤ] (F : A ⥤ D)
     [F.IsEquivalence] [F.Additive] [F.CommShift ℤ]
-    (h : Pretriangulated.IsCompactlyGenerated.{w} A) :
-    Pretriangulated.IsCompactlyGenerated.{w} D := by
+    (h : CategoryTheory.Pretriangulated.IsCompactlyGenerated.{w} A) :
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{w} D := by
   obtain ⟨ι, E, hc, hg⟩ := h
   refine ⟨ι, fun i ↦ F.obj (E i), fun i ↦
-    (isCompactObject_iff_isCompactObject_obj F (E i)).mp (hc i), ?_⟩
+    (CategoryTheory.isCompactObject_iff_isCompactObject_obj F (E i)).mp (hc i), ?_⟩
   intro K hK
   have hz : IsZero (F.objPreimage K) := by
     apply hg
@@ -238,12 +238,12 @@ theorem isCompactlyGenerated_derivedCategory_abelianSheaves_of_hasEnoughObjects
     [HasSheafify J RingCat.{max u v w}]
     [J.WEqualsLocallyBijective RingCat.{max u v w}]
     (P : ObjectProperty C)
-    (hqc : ∀ U : C, P U → J.IsQuasiCompactObject U)
+    (hqc : ∀ U : C, P U → (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J U))
     (hwc : ∀ U : C, P U → ∀ (F G : Sheaf J (Type (max u v w))) (φ : F ⟶ G),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op U)))
     (hEnough : ∀ T : C, ∃ (I : Type s) (V : I → C) (p : (i : I) → V i ⟶ T),
       Sieve.ofArrows V p ∈ J T ∧ ∀ i, P (V i)) :
-    Pretriangulated.IsCompactlyGenerated.{max u v w}
+    CategoryTheory.Pretriangulated.IsCompactlyGenerated.{max u v w}
       (DerivedCategory (Sheaf J AddCommGrpCat.{max u v w})) := by
   have _ := isEquivalence_toSheaf_intSheaf.{max u v w} J
   have _ := isEquivalence_mapDerivedCategory

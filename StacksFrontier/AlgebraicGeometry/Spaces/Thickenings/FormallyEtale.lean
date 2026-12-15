@@ -72,15 +72,17 @@ applied to the formally unramified morphism underlying a formally étale one.
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Gluing transformations out of a representable presheaf -/
 
@@ -119,7 +121,7 @@ open immersions from affine objects, indexed by its affine opens. -/
 theorem exists_affineOpenFamily (T : BigFppfOver B S hS) :
     ∃ (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → BigFppfOver B S hS)
       (r : ∀ k, V k ⟶ T),
-      (∀ k, IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) ∧
+      (∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V k))) ∧
       (∀ k, _root_.AlgebraicGeometry.IsOpenImmersion
         ((BigFppfOver.toScheme B S hS).map (r k))) ∧
       ∀ x : (BigFppfOver.toScheme B S hS).obj T,
@@ -128,7 +130,7 @@ theorem exists_affineOpenFamily (T : BigFppfOver B S hS) :
   choose V r hoi hrange haff using fun k ↦ BigFppfOver.exists_affineOpen_restrict B S hS T k
   refine ⟨V, r, haff, hoi, fun x ↦ ?_⟩
   have hx : x ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens) := trivial
-  rw [← iSup_affineOpens_eq_top] at hx
+  rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hx
   obtain ⟨k, hk⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
   exact ⟨k, by rwa [hrange k]⟩
 
@@ -153,11 +155,11 @@ private theorem exists_baseChange_isSquareZeroClosedImmersion {P Q V : BigFppfOv
 again affine. -/
 private theorem isAffine_of_isSquareZeroClosedImmersion {P V : BigFppfOver B S hS}
     {i₀ : P ⟶ V} (hi₀ : IsSquareZeroClosedImmersion B S hS i₀)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj P) := by
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P) := by
   have hclosed : _root_.AlgebraicGeometry.IsClosedImmersion
     ((BigFppfOver.toScheme B S hS).map i₀) := hi₀.1
-  exact isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i₀)
+  exact AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map i₀)
 
 /-! ### Lifting across a square-zero closed immersion of affine test objects -/
 
@@ -177,8 +179,8 @@ arrow. -/
 private theorem exists_lift_arrow_of_isAffine {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : F ⟶ G} (ha : FormallySmooth a) {P Q : BigFppfOver B S hS} {i : P ⟶ Q}
     (hi : IsSquareZeroClosedImmersion B S hS i)
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
     (x : yoneda.obj P ⟶ F) (y : yoneda.obj Q ⟶ G) (hsq : x ≫ a = yoneda.map i ≫ y) :
     ∃ z : yoneda.obj Q ⟶ F, yoneda.map i ≫ z = x ∧ z ≫ a = y := by
   obtain ⟨z, hz₁, hz₂⟩ := ha P Q hP hQ i hi (yonedaEquiv x) (yonedaEquiv y)
@@ -193,8 +195,8 @@ most one dotted arrow. -/
 private theorem lift_arrow_unique_of_isAffine {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {a : F ⟶ G} (ha : FormallyUnramified a) {P Q : BigFppfOver B S hS} {i : P ⟶ Q}
     (hi : IsSquareZeroClosedImmersion B S hS i)
-    (hP : IsAffine ((BigFppfOver.toScheme B S hS).obj P))
-    (hQ : IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
+    (hP : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P))
+    (hQ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q))
     (x : yoneda.obj P ⟶ F) (y : yoneda.obj Q ⟶ G) (z₁ z₂ : yoneda.obj Q ⟶ F)
     (hz₁ : yoneda.map i ≫ z₁ = x) (hz₁' : z₁ ≫ a = y)
     (hz₂ : yoneda.map i ≫ z₂ = x) (hz₂' : z₂ ≫ a = y) :
@@ -335,12 +337,12 @@ theorem FormallyEtale.existsUnique_lift_of_firstOrderThickening
   let s : R ⟶ U := rep.fst' q
   let t : R ⟶ U := rep.snd q
   have hR : IsPullback (yoneda.map s) (yoneda.map t) q q := rep.isPullback' q
-  have hEs : Etale ((BigFppfOver.toScheme B S hS).map s) :=
+  have hEs : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map s) :=
     hqE.property q (yoneda.map t) s hR.flip
   have hinv : yoneda.map s ≫ c = yoneda.map t ≫ c := by
     have hmul := (isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
     have hρE : (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map s ≫ q) :=
       MorphismProperty.comp_mem _ _ _
         ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ s).2 hEs) hqE
@@ -396,11 +398,11 @@ theorem FormallyEtale.existsUnique_lift_of_firstOrderThickening
     rw [← Category.assoc, hqd, hc₂]
   have hd₁ : T.ι ≫ dsh.hom = a := by
     have hstabS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     have hstabE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     have hpS := MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hqS
@@ -458,3 +460,4 @@ theorem IsUniversalFirstOrderThickening.comp_formallyEtale {Z' Y X : AlgebraicSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

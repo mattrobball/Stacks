@@ -61,13 +61,15 @@ pushforward of its own restriction by `AlgebraicGeometry.isIso_unit_app_pushforw
 * [Stacks Project, Tag 0098](https://stacks.math.columbia.edu/tag/0098)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat morphism carries the bound `depth 𝒪_{X,f y}(G_{f y}) ≥ 2` on the stalk of a module of
 finite type to the bound `depth 𝒪_{Y,y}((f^*G)_y) ≥ 2` on the stalk of its pullback.
@@ -75,8 +77,8 @@ finite type to the bound `depth 𝒪_{Y,y}((f^*G)_y) ≥ 2` on the stalk of its 
 The stalk of `f^*G` at `y` is `𝒪_{Y,y} ⊗_{𝒪_{X,f y}} G_{f y}`, and the depth of that base change
 is `depth G_{f y}` plus the depth of the fibre `𝒪_{Y,y}/𝔪_{f y}𝒪_{Y,y}`, which is at least the
 former. Only finite type of `G` is used, through finiteness of the stalk downstairs. -/
-public theorem two_le_depth_stalk_pullback_of_flat {X Y : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : Y ⟶ X) [Flat f]
+public theorem two_le_depth_stalk_pullback_of_flat {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] (f : Y ⟶ X) [AlgebraicGeometry.Flat f]
     (G : X.Modules) [G.IsFiniteType] (y : Y)
     (hdepth :
       letI : Module (X.presheaf.stalk (f.base y))
@@ -88,23 +90,23 @@ public theorem two_le_depth_stalk_pullback_of_flat {X Y : Scheme.{u}}
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base y))) :
     letI : Module (Y.presheaf.stalk y)
         (TopCat.Presheaf.stalk (C := Ab.{u})
-          ((Scheme.Modules.pullback f).obj G).val.presheaf y) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+        (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
     (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (Y.presheaf.stalk y))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf y) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y) := by
   dsimp only at hdepth ⊢
   let R := X.presheaf.stalk (f.base y)
   let S := Y.presheaf.stalk y
   let M := TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f.base y)
   let N := TopCat.Presheaf.stalk (C := Ab.{u})
-    ((Scheme.Modules.pullback f).obj G).val.presheaf y
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf y
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
     (R := X.presheaf) G.val (f.base y)
   let := PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (R := Y.presheaf) ((Scheme.Modules.pullback f).obj G).val y
+    (R := Y.presheaf) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val y
   let : Algebra R S := (f.stalkMap y).hom.toAlgebra
   let : IsNoetherianRing R := inferInstance
   let : IsNoetherianRing S := inferInstance
@@ -112,7 +114,7 @@ public theorem two_le_depth_stalk_pullback_of_flat {X Y : Scheme.{u}}
   have : IsLocalHom (algebraMap R S) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  have : Module.Flat R S := Flat.stalkMap f y
+  have : Module.Flat R S := AlgebraicGeometry.Flat.stalkMap f y
   have hformula := Module.depth_tensorProduct_of_flat (R := R) (S := S) (M := M) (N := S)
   obtain ⟨E, -⟩ :=
     RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv f.toLRSHom.toShHom G y
@@ -132,13 +134,13 @@ The depth bound on the complement of `f^{-1}(U)` needed by
 bound on the complement of `U` by `AlgebraicGeometry.two_le_depth_stalk_pullback_of_flat`, so the
 hypothesis here is the one [Stacks, Tag 0DX4] states on `X` itself rather than on `Y`. -/
 public theorem existsUnique_iso_pullback_pushforward_restrict_of_depth
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    (f : Y ⟶ X) [Flat f] (F : X.Modules) [F.IsCoherent]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.Flat f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (U : X.Opens)
-    [((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj F)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)))]
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
-      let F' := (Scheme.Modules.pushforward U.ι).obj ((Scheme.Modules.pullback U.ι).obj F)
+      let F' := (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) F'.val.presheaf x) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -146,19 +148,19 @@ public theorem existsUnique_iso_pullback_pushforward_restrict_of_depth
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) F'.val.presheaf x)) :
-    ∃! e : (Scheme.Modules.pullback f).obj
-        ((Scheme.Modules.pushforward U.ι).obj
-          ((Scheme.Modules.pullback U.ι).obj F)) ≅
-        (Scheme.Modules.pushforward (f ⁻¹ᵁ U).ι).obj
-          ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
-            ((Scheme.Modules.pullback f).obj F)),
-      (Scheme.Modules.pullback f).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) ≫ e.hom =
-        (Scheme.Modules.pullbackPushforwardAdjunction (f ⁻¹ᵁ U).ι).unit.app
-          ((Scheme.Modules.pullback f).obj F) := by
-  have : ((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj F)).IsFiniteType :=
-    SheafOfModules.IsCoherent.isFiniteType
+    ∃! e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)) ≅
+        (AlgebraicGeometry.Scheme.Modules.pushforward (f ⁻¹ᵁ U).ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)),
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) ≫ e.hom =
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (f ⁻¹ᵁ U).ι).unit.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) := by
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)).IsFiniteType :=
+    Root.SheafOfModules.IsCoherent.isFiniteType
   refine existsUnique_iso_pullback_pushforward_restrict f F U fun y hy => ?_
   have hyU : f.base y ∉ (U : Set X) := by simpa using hy
   exact two_le_depth_stalk_pullback_of_flat f _ y (hdepth (f.base y) hyU)
@@ -170,21 +172,21 @@ of `f^*F`. -/
 @[stacks 0DX4 "flat pullback compatibility: the pullback of the canonical map is the canonical \
 map for the inverse image of U"]
 public theorem existsUnique_iso_pullback_pushforward_restrict_flat
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    (f : Y ⟶ X) [Flat f] (F : X.Modules) [F.IsCoherent]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.Flat f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (U : X.Opens)
-    [((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj F)).IsCoherent] :
-    ∃! e : (Scheme.Modules.pullback f).obj
-        ((Scheme.Modules.pushforward U.ι).obj
-          ((Scheme.Modules.pullback U.ι).obj F)) ≅
-        (Scheme.Modules.pushforward (f ⁻¹ᵁ U).ι).obj
-          ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
-            ((Scheme.Modules.pullback f).obj F)),
-      (Scheme.Modules.pullback f).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) ≫ e.hom =
-        (Scheme.Modules.pullbackPushforwardAdjunction (f ⁻¹ᵁ U).ι).unit.app
-          ((Scheme.Modules.pullback f).obj F) :=
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)))] :
+    ∃! e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)) ≅
+        (AlgebraicGeometry.Scheme.Modules.pushforward (f ⁻¹ᵁ U).ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)),
+      (AlgebraicGeometry.Scheme.Modules.pullback f).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) ≫ e.hom =
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (f ⁻¹ᵁ U).ι).unit.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) :=
   existsUnique_iso_pullback_pushforward_restrict_of_depth f F U
     (two_le_depth_stalk_pushforward_restrict X F U)
 
@@ -195,21 +197,21 @@ therefore applies to `f : Y ⟶ X`, `f^{-1}(U)` and `f^*F`. -/
 @[stacks 0DX4 "flat pullback compatibility: the coherence hypothesis of the source holds again \
 for the inverse image of U, so the lemma applies verbatim downstairs"]
 public theorem isCoherent_pushforward_restrict_pullback_of_flat
-    {X Y : Scheme.{u}} [IsNoetherian X] [IsNoetherian Y]
-    (f : Y ⟶ X) [Flat f] (F : X.Modules) [F.IsCoherent]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
+    (f : Y ⟶ X) [AlgebraicGeometry.Flat f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (U : X.Opens)
-    [((Scheme.Modules.pushforward U.ι).obj
-      ((Scheme.Modules.pullback U.ι).obj F)).IsCoherent] :
-    ((Scheme.Modules.pushforward (f ⁻¹ᵁ U).ι).obj
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
-        ((Scheme.Modules.pullback f).obj F))).IsCoherent := by
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)))] :
+    (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (f ⁻¹ᵁ U).ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)))) := by
   obtain ⟨e, -⟩ := existsUnique_iso_pullback_pushforward_restrict_flat f F U
-  have hc : ((Scheme.Modules.pullback f).obj
-      ((Scheme.Modules.pushforward U.ι).obj
-        ((Scheme.Modules.pullback U.ι).obj F))).IsCoherent := flat_pullback_coherent f F U
-  have hfp : ((Scheme.Modules.pullback f).obj
-      ((Scheme.Modules.pushforward U.ι).obj
-        ((Scheme.Modules.pullback U.ι).obj F))).IsFinitePresentation :=
+  have hc : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F)))) := flat_pullback_coherent f F U
+  have hfp : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
+      ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F))).IsFinitePresentation :=
     isFinitePresentation_of_isCoherent _
   exact Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFinitePresentation _
     ((SheafOfModules.isFinitePresentation Y.ringCatSheaf).prop_of_iso e hfp)
@@ -217,3 +219,4 @@ public theorem isCoherent_pushforward_restrict_pullback_of_flat
 end AlgebraicGeometry
 
 end
+end Stacks

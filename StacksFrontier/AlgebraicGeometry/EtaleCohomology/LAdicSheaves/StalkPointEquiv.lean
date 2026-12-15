@@ -25,7 +25,7 @@ endomorphism `ψ` of `F`, `Tr(ψ ∘ a | F_s ⊗ ℚ_ℓ) = Tr(ψ ∘ b | F_t �
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -43,21 +43,21 @@ public theorem trace_eq_of_linearEquiv_comm {K V W : Type*} [Field K] [AddCommGr
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply] using
     LinearMap.congr_fun h (L.symm w)
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
-variable (F : LAdicSheaf B X ℓ) {s t : GeometricPoint X.obj} (θ : GeometricPoint.Hom s t)
+variable (F : LAdicSheaf B X ℓ) {s t : AlgebraicGeometry.GeometricPoint X.obj} (θ : AlgebraicGeometry.GeometricPoint.Hom s t)
 
 /-- **The ℓ-adic stalks `F_t ≅ F_s` along a morphism `θ : s ⟶ t` of geometric points.** -/
 public def LAdicSheaf.stalkPointEquiv :
@@ -92,8 +92,8 @@ public def LAdicSheaf.stalkPointEquiv :
         (v.val n))
 
 /-- **The stalk isomorphism along `θ` intertwines endomorphisms related by `θ`.** -/
-public theorem LAdicSheaf.stalkPointEquiv_stalkEnd (a : GeometricPoint.Hom s s)
-    (b : GeometricPoint.Hom t t) (h : θ.comp b = a.comp θ) (v : LAdicSheaf.stalk B X ℓ F t) :
+public theorem LAdicSheaf.stalkPointEquiv_stalkEnd (a : AlgebraicGeometry.GeometricPoint.Hom s s)
+    (b : AlgebraicGeometry.GeometricPoint.Hom t t) (h : θ.comp b = a.comp θ) (v : LAdicSheaf.stalk B X ℓ F t) :
     LAdicSheaf.stalkPointEquiv B X ℓ F θ (LAdicSheaf.stalkEnd B X ℓ F b v) =
       LAdicSheaf.stalkEnd B X ℓ F a (LAdicSheaf.stalkPointEquiv B X ℓ F θ v) :=
   Subtype.ext (funext fun n => congrArg (fun g => g.hom (v.val n))
@@ -106,14 +106,14 @@ public theorem LAdicSheaf.stalkPointEquiv_stalkMap {G : LAdicSheaf B X ℓ} (φ 
     LAdicSheaf.stalkPointEquiv B X ℓ G θ (LAdicSheaf.stalkMap φ t v) =
       LAdicSheaf.stalkMap φ s (LAdicSheaf.stalkPointEquiv B X ℓ F θ v) :=
   Subtype.ext (funext fun n => congrArg (fun g => g.hom (v.val n))
-    ((geometricPointStalkMap B X.obj X.property θ
+    ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property θ
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).naturality (φ.app n).hom))
 
 /-- **Twisted traces are invariant under a change of geometric point**: if `θ : s ⟶ t` carries
 `a : s ⟶ s` to `b : t ⟶ t`, then `Tr(ψ ∘ a | F_s ⊗ ℚ_ℓ) = Tr(ψ ∘ b | F_t ⊗ ℚ_ℓ)` for every
 endomorphism `ψ` of `F`. -/
 public theorem LAdicSheaf.trace_rationalStalkMap_comp_rationalStalkEnd_eq_of_comm (ψ : F ⟶ F)
-    (a : GeometricPoint.Hom s s) (b : GeometricPoint.Hom t t) (h : θ.comp b = a.comp θ) (k : ℕ) :
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (b : AlgebraicGeometry.GeometricPoint.Hom t t) (h : θ.comp b = a.comp θ) (k : ℕ) :
     LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkMap ψ s ∘ₗ
         LAdicSheaf.rationalStalkEnd B X ℓ F a ^ k) =
       LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkMap ψ t ∘ₗ
@@ -126,7 +126,7 @@ public theorem LAdicSheaf.trace_rationalStalkMap_comp_rationalStalkEnd_eq_of_com
     LinearMap.ext fun v => by
       simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, pow_apply_eq_iterate]
       rw [LAdicSheaf.stalkPointEquiv_stalkMap B X ℓ θ ψ, hEk v]
-  have hbase (u : GeometricPoint X.obj) (c : GeometricPoint.Hom u u) :
+  have hbase (u : AlgebraicGeometry.GeometricPoint X.obj) (c : AlgebraicGeometry.GeometricPoint.Hom u u) :
       LAdicSheaf.rationalStalkMap ψ u ∘ₗ LAdicSheaf.rationalStalkEnd B X ℓ F c ^ k =
       (LAdicSheaf.stalkMap ψ u ∘ₗ LAdicSheaf.stalkEnd B X ℓ F c ^ k).baseChange ℚ_[ℓ] := by
     rw [LinearMap.baseChange_comp, LinearMap.baseChange_pow]

@@ -60,17 +60,19 @@ algebraic space, not about this site.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v m
 
 namespace AlgebraicGeometry.SmallAffineZariski
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf of rings of regular functions on the affine opens of `S`: the structure
 presheaf of the small affine Zariski ringed site. -/
@@ -87,13 +89,13 @@ theorem affineChartRings_map {U V : SmallAffineZariski B S hS} (f : U ⟶ V) :
 /-- The underlying morphism of schemes of a morphism of affine opens of `S` is an open
 immersion. -/
 theorem isOpenImmersion_toScheme_map {U V : SmallAffineZariski B S hS} (f : U ⟶ V) :
-    IsOpenImmersion ((SmallAffineZariski.toScheme B S hS).map f) :=
+    AlgebraicGeometry.IsOpenImmersion ((SmallAffineZariski.toScheme B S hS).map f) :=
   isOpenImmersion_smallZariski_toScheme_map B S hS
     ((SmallAffineZariski.inclusion B S hS).map f)
 
 /-- The underlying morphism of schemes of a morphism of affine opens of `S` is flat. -/
 theorem flat_toScheme_map {U V : SmallAffineZariski B S hS} (f : U ⟶ V) :
-    Flat ((SmallAffineZariski.toScheme B S hS).map f) :=
+    AlgebraicGeometry.Flat ((SmallAffineZariski.toScheme B S hS).map f) :=
   have := isOpenImmersion_toScheme_map B S hS f
   inferInstance
 
@@ -106,7 +108,7 @@ theorem flat_affineChartRings_map {U V : SmallAffineZariski B S hS} (f : U ⟶ V
 theorem faithfullyFlat_pi_affineChartRings {U : SmallAffineZariski B S hS}
     {I : Type v} [Finite I] (V : I → SmallAffineZariski B S hS) (g : ∀ i, V i ⟶ U)
     (hcover : ∀ x, ∃ i, x ∈ Set.range ((SmallAffineZariski.toScheme B S hS).map (g i)))
-    (hflat : ∀ i, Flat ((SmallAffineZariski.toScheme B S hS).map (g i))) :
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((SmallAffineZariski.toScheme B S hS).map (g i))) :
     (RingHom.pi
       (fun i => ((affineChartRings B S hS).map (g i).op).hom)).FaithfullyFlat := by
   have _ := hflat
@@ -133,11 +135,11 @@ schemes, a flat covering. -/
 private theorem finite_and_map_presieve₀_mem_flat {U : SmallAffineZariski B S hS}
     (E : PreZeroHypercover.{u + 1} U) (hE : SmallAffineZariski.IsCovering B S hS ⟨U, E⟩) :
     Finite E.I₀ ∧ (E.map (SmallAffineZariski.toScheme B S hS)).presieve₀ ∈
-      Scheme.precoverage @Flat ((SmallAffineZariski.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((SmallAffineZariski.toScheme B S hS).obj U) := by
   obtain ⟨_, hstd, hfin, _⟩ := hE
-  obtain ⟨hs, him⟩ := (Scheme.presieve₀_mem_precoverage_iff
+  obtain ⟨hs, him⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     (E.map (SmallAffineZariski.toScheme B S hS))).mp hstd
-  exact ⟨hfin, (Scheme.presieve₀_mem_precoverage_iff _).mpr
+  exact ⟨hfin, (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
     ⟨hs, fun i => by have := him i; infer_instance⟩⟩
 
 /-- The covering families of the small affine Zariski site of `S` are finite, and on the
@@ -145,7 +147,7 @@ underlying schemes they are flat coverings of affine schemes. -/
 theorem covering_finite_flat {U : SmallAffineZariski B S hS} (P : Presieve U)
     (hP : P ∈ SmallAffineZariski.precoverage B S hS U) :
     P.uncurry.Finite ∧ P.map (SmallAffineZariski.toScheme B S hS) ∈
-      Scheme.precoverage @Flat ((SmallAffineZariski.toScheme B S hS).obj U) := by
+      AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Flat ((SmallAffineZariski.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hP
   obtain ⟨hfin, hfl⟩ := finite_and_map_presieve₀_mem_flat B S hS E hE
   exact ⟨Precoverage.ofArrows_mem_finite _ _, by rwa [← PreZeroHypercover.presieve₀_map]⟩
@@ -166,7 +168,7 @@ theorem isSheaf_of_cartesian_affineChart
     (SmallAffineZariski.precoverage B S hS) ?_
   · intro U E hfin hE
     have _ := hfin
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (SmallAffineZariski.toScheme B S hS))).mp hE
     exact faithfullyFlat_pi_affineChartRings B S hS E.X E.f hcov hfl
   · intro _ _ _ _ _ _ _ _ h
@@ -213,7 +215,7 @@ theorem isSheaf_of_cartesian_affineChart_over (U : SmallAffineZariski B S hS)
     ((Over.forget U).op ⋙ affineChartRings B S hS) ?_ ?_ M hM _ ?_
   · intro V E hfin hE
     have _ := hfin
-    obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+    obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
       (E.map (Over.forget U ⋙ SmallAffineZariski.toScheme B S hS))).mp hE
     exact faithfullyFlat_pi_affineChartRings B S hS (fun k => (E.X k).left)
       (fun k => (E.f k).left) hcov hfl
@@ -231,7 +233,7 @@ there, for the chart rings. -/
 theorem isIso_restrictionBaseChange_chart_over_of_hasGlobalPresentation
     (M : SheafOfModules.{max m (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O))
-    (U : SmallAffineZariski B S hS) (hM : (M.over U).HasGlobalPresentation)
+    (U : SmallAffineZariski B S hS) (hM : (SheafOfModules.HasGlobalPresentation (M.over U)))
     {X Y : (Over U)ᵒᵖ} (f : X ⟶ Y) :
     IsIso (restrictionBaseChange.{u + 1, u, u, max m (u + 1)}
       (R := (Over.forget U).op ⋙ affineChartRings B S hS) (M.over U).val f) := by
@@ -293,7 +295,7 @@ of modules over the rings of regular functions on the affine opens of `S` is car
 theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
     (M : SheafOfModules.{max m (u + 1)} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallAffineZariskiRingedSite B S hS).O))
-    (hM : M.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {U V : SmallAffineZariski B S hS} (f : U ⟶ V) :
     IsIso (restrictionBaseChange.{u + 1, u, u, max m (u + 1)} M.val f.op) := by
   classical
@@ -315,3 +317,4 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
 end AlgebraicGeometry.SmallAffineZariski
 
 end
+end Stacks

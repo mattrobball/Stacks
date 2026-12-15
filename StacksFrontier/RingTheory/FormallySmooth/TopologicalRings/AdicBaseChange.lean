@@ -110,6 +110,7 @@ extended ideal is the image of `n` under the canonical map
 
 -/
 
+namespace Stacks
 section
 
 /-! ### Stacks Tag 07NJ -/
@@ -235,7 +236,7 @@ section
 
 section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 @[expose] public section
 
@@ -562,3 +563,4 @@ end
 end
 
 end
+end Stacks

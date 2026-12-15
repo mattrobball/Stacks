@@ -50,10 +50,11 @@ That is what turns `structureSheafHom_eq` into `modulePushforward_eq`.
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ), extension of scalars.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom opensMap)
+open _root_.CategoryTheory TopologicalSpace _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom opensMap)
 open Stacks.SheafOfModules (inverseImageMiddleRing ringedSpaceStructureMap towerExtendScalars
   towerExtendRestrictAdjunction)
 
@@ -187,3 +188,4 @@ noncomputable def modulePullbackIsoTwoStep : modulePullback f ≅ twoStepPullbac
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

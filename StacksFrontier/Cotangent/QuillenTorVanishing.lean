@@ -33,6 +33,7 @@ contraction lives.  See `StacksFrontier.RingTheory.RelativeKoszulResolution` and
 * [Stacks Project, Tag 08RE](https://stacks.math.columbia.edu/tag/08RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -41,6 +42,7 @@ open scoped TensorProduct
 universe u v
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- A composite whose middle factor vanishes is zero. -/
 private lemma comp_middle_eq_zero {C : Type*} [Category C]
@@ -130,3 +132,4 @@ theorem tor_map_variableIdeal_pow_succ_eq_zero
 end MvPolynomial
 
 end
+end Stacks

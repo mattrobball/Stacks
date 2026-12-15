@@ -28,13 +28,15 @@ source.
 * [Stacks Project, Tag 0BGE](https://stacks.math.columbia.edu/tag/0BGE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The first member of the sequence of Tag 0BGE is a stage.** For `A` as in
 [Stacks, Tag 0BGE], `Spec A` is a locally Noetherian normal scheme of dimension two whose
@@ -46,11 +48,11 @@ theorem isRationalDoublePointStage_spec (A : Type u) [CommRing A] [IsLocalRing A
     (hcompletion : IsNormalDomain (AdicCompletion (maximalIdeal A) A))
     (hgorenstein : letI : IsNoetherianRing A := hnagata.isNoetherianRing
       Dualizing.IsGorensteinLocalRing A) :
-    IsRationalDoublePointStage (Spec (.of A)) := by
+    IsRationalDoublePointStage (AlgebraicGeometry.Spec (.of A)) := by
   have : IsNoetherianRing A := hnagata.isNoetherianRing
   obtain ⟨hnorm, hfin, -, hrdp⟩ := isNormal_and_finite_singularLocus_and_exists_situation A
     hnagata hdim hrational hcompletion hgorenstein
-  refine ⟨isLocallyNoetherian_Spec.mpr inferInstance, hnorm, ?_, hfin, hrdp⟩
+  refine ⟨AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance, hnorm, ?_, hfin, hrdp⟩
   exact (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (R := A)).trans hdim |>.le
 
 /-- **Tag 0BGE from a levelled descent.** Granted the hypotheses of
@@ -84,8 +86,8 @@ theorem exists_singularPointBlowupChain_isRegular_of_levels
     (hcompletion : IsNormalDomain (AdicCompletion (maximalIdeal A) A))
     (hgorenstein : letI : IsNoetherianRing A := hnagata.isNoetherianRing
       Dualizing.IsGorensteinLocalRing A) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ Spec (.of A)),
-      SingularPointBlowupChain IsRationalDoublePointStage (Spec (.of A)) Y f ∧ IsRegular Y :=
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ AlgebraicGeometry.Spec (.of A)),
+      SingularPointBlowupChain IsRationalDoublePointStage (AlgebraicGeometry.Spec (.of A)) Y f ∧ IsRegular Y :=
   exists_singularPointBlowupChain_isRegular_of_forall_acc
     (acc_completionClass_of_levels Inv hiso hcompl hmem hstep hall) _
     (isRationalDoublePointStage_spec A hnagata hdim hrational hcompletion hgorenstein)
@@ -93,3 +95,4 @@ theorem exists_singularPointBlowupChain_isRegular_of_levels
 end AlgebraicGeometry
 
 end
+end Stacks

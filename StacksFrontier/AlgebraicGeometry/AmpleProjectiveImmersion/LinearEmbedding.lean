@@ -149,7 +149,7 @@ theorem irrelevant_le_span_image_linearGradedHom {n N : ℕ} (hnN : n ≤ N) :
 /-- **The linear embedding `ℙⁿ ↪ ℙᴺ` of the integral models**, for `n ≤ N`: `Proj` of the graded
 surjection `ℤ[T₀, …, T_N] → ℤ[T₀, …, Tₙ]`. -/
 def linearEmbeddingAtUniverse {n N : ℕ} (hnN : n ≤ N) :
-    projectiveSpaceAtUniverse.{u} n ⟶ projectiveSpaceAtUniverse.{u} N :=
+    AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N :=
   AlgebraicGeometry.Proj.map (linearGradedHom.{u} (n := n) (N := N))
     (irrelevant_le_map_linearGradedHom hnN)
 
@@ -177,9 +177,9 @@ theorem nonempty_pullback_linearEmbeddingAtUniverse_twistingSheaf {n N : ℕ} (h
 /-- **The linear embedding `ℙⁿ_S ↪ ℙᴺ_S`**, the base change along `S ⟶ Spec ℤ` of the linear
 embedding of the integral models. -/
 def linearEmbeddingOver (S : Scheme.{u}) {n N : ℕ} (hnN : n ≤ N) :
-    projectiveSpaceOver n S ⟶ projectiveSpaceOver N S :=
-  pullback.map (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n))
-    (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} N)) (𝟙 S)
+    AlgebraicGeometry.projectiveSpaceOver n S ⟶ AlgebraicGeometry.projectiveSpaceOver N S :=
+  pullback.map (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
+    (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) (𝟙 S)
     (linearEmbeddingAtUniverse.{u} hnN) (𝟙 _) (by simp) (by simp)
 
 /-- The linear embedding `ℙⁿ_S ↪ ℙᴺ_S` is an immersion. -/
@@ -196,14 +196,14 @@ theorem isImmersion_linearEmbeddingOver (S : Scheme.{u}) {n N : ℕ} (hnN : n �
 theorem linearEmbeddingOver_comp_fst (S : Scheme.{u}) {n N : ℕ} (hnN : n ≤ N) :
     linearEmbeddingOver S hnN ≫
         pullback.fst (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} N)) =
-      pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) =
+      pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) :=
   (pullback.lift_fst _ _ _).trans (Category.comp_id _)
 
 /-- The linear embedding is compatible with the projections to the integral models. -/
 theorem linearEmbeddingOver_comp_snd (S : Scheme.{u}) {n N : ℕ} (hnN : n ≤ N) :
-    linearEmbeddingOver S hnN ≫ projectiveSpaceOver.toIntegralAtUniverse N S =
-      projectiveSpaceOver.toIntegralAtUniverse n S ≫ linearEmbeddingAtUniverse.{u} hnN :=
+    linearEmbeddingOver S hnN ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse N S =
+      AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S ≫ linearEmbeddingAtUniverse.{u} hnN :=
   pullback.lift_snd _ _ _
 
 /-- **The hyperplane sheaf of `ℙᴺ_S` pulls back to the hyperplane sheaf of `ℙⁿ_S`** along the
@@ -216,11 +216,11 @@ theorem nonempty_pullback_linearEmbeddingOver_projectiveSpaceTwistingSheaf (S : 
         (projectiveSpaceTwistingSheaf N S) ≅ projectiveSpaceTwistingSheaf n S) := by
   obtain ⟨t⟩ := nonempty_pullback_linearEmbeddingAtUniverse_twistingSheaf.{u} hnN
   exact ⟨(Scheme.Modules.pullbackComp (linearEmbeddingOver S hnN)
-      (projectiveSpaceOver.toIntegralAtUniverse N S)).app _ ≪≫
+      (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse N S)).app _ ≪≫
     (Scheme.Modules.pullbackCongr (linearEmbeddingOver_comp_snd S hnN)).app _ ≪≫
-    ((Scheme.Modules.pullbackComp (projectiveSpaceOver.toIntegralAtUniverse n S)
+    ((Scheme.Modules.pullbackComp (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)
       (linearEmbeddingAtUniverse.{u} hnN)).app _).symm ≪≫
-    (Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse n S)).mapIso t⟩
+    (Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).mapIso t⟩
 
 /-! ### The lower bound on the dimension costs nothing -/
 
@@ -229,13 +229,13 @@ variable {X S : Scheme.{u}}
 /-- **An immersion witness at `n` gives one at every `N ≥ n`**: compose with the linear
 embedding. -/
 theorem hasImmersionTwistOver_exists_of_le (f : X ⟶ S) (M : X.Modules) {n N : ℕ} (hnN : n ≤ N)
-    (i : X ⟶ projectiveSpaceOver n S) (hi : IsImmersion i)
+    (i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) (hi : IsImmersion i)
     (hif : i ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f)
     (e : M ≅ (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S)) :
-    ∃ j : X ⟶ projectiveSpaceOver N S, IsImmersion j ∧
+    ∃ j : X ⟶ AlgebraicGeometry.projectiveSpaceOver N S, IsImmersion j ∧
       j ≫ pullback.fst (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} N)) = f ∧
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} N)) = f ∧
       Nonempty (M ≅ (Scheme.Modules.pullback j).obj (projectiveSpaceTwistingSheaf N S)) := by
   obtain ⟨t⟩ := nonempty_pullback_linearEmbeddingOver_projectiveSpaceTwistingSheaf S hnN
   have := hi
@@ -250,9 +250,9 @@ pulled back along an immersion `X ⟶ ℙⁿ_S` over `S`, for some `n ≥ 1`. Th
 `Stacks.AmpleProjectiveImmersion.HasImmersionTwistOver` with the source's `∃ n ≥ 1` in place of
 `∃ n : ℕ`. -/
 def HasImmersionTwistOverPos (f : X ⟶ S) (M : X.Modules) : Prop :=
-  ∃ n : ℕ, 1 ≤ n ∧ ∃ i : X ⟶ projectiveSpaceOver n S, IsImmersion i ∧
+  ∃ n : ℕ, 1 ≤ n ∧ ∃ i : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S, IsImmersion i ∧
     i ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f ∧
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f ∧
     Nonempty (M ≅ (Scheme.Modules.pullback i).obj (projectiveSpaceTwistingSheaf n S))
 
 /-- **The source's lower bound on the dimension of the projective space costs nothing.** A

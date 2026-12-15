@@ -30,7 +30,8 @@ ideal sheaves, as in the last step of the proof of Stacks 0D3X.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
@@ -42,8 +43,9 @@ theorem CategoryTheory.Functor.isIso_map_eqToHom_comp_comp_eqToHom {C D : Type*}
   simpa using (inferInstance : IsIso (F.map m))
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The canonical map of immersions at a square of closed subspaces is invertible when the
 inverse image along the inclusion of `Z` of the map `g^*𝓘' ⟶ 𝓘` of defining ideal sheaves is**:
@@ -63,7 +65,7 @@ theorem isIso_conormalMapOfImmersions_of_isIso_map_idealSheafMap {X X' : Algebra
   have hsqIso := Iso.isIso_hom ((squarePullbackCompIso B S hS (subspaceInclusion B S hS X Z)
       (subspaceInclusion B S hS X' Z') f g hsq).app
     (kernelIdealSheafZPow B S hS (subspaceInclusion B S hS X' Z') 1).toSheafOfModules)
-  have hideal := @Functor.isIso_map_eqToHom_comp_comp_eqToHom _ _ _ _
+  have hideal := @CategoryTheory.Functor.isIso_map_eqToHom_comp_comp_eqToHom _ _ _ _
     (modulePullback B S hS (subspaceInclusion B S hS X Z)) _ _ _ _
     (congrArg (modulePullback B S hS g).obj
       (kernelIdealSheafZPow_one_toSheafOfModules_eq B S hS X' Z'))
@@ -75,3 +77,4 @@ theorem isIso_conormalMapOfImmersions_of_isIso_map_idealSheafMap {X X' : Algebra
     (Iso.isIso_hom (conormalModuleOfImmersionZPowIso B S hS _ _)))
 
 end AlgebraicGeometry.Space
+end Stacks

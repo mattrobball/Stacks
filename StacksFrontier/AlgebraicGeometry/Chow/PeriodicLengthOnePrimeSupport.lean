@@ -64,11 +64,13 @@ concatenation descends to the quotient by the span of its first block, which is 
 
 * [Stacks Project, Tag 02QD](https://stacks.math.columbia.edu/tag/02QD)
 -/
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 /-- A function applied to a concatenation of two sequences is the concatenation of the two
 images. -/
@@ -363,6 +365,7 @@ theorem exists_symbol_scalar_localized_span
 end Module.FiniteLength
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Module.FiniteLength
 
@@ -929,3 +932,4 @@ theorem neg_periodicLength_eq_toAdd_unzero_ordFrac_periodicDeterminant_of_sequen
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,19 +40,19 @@ In the namespace `AlgebraicGeometry.TorFormula`:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula AlgebraicGeometry.ProjectiveSpaceOfModule
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule
 
 universe u
 
 namespace Stacks.Intersection.RationalEquivalenceProduct
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {Xb : Scheme.{u}} (N : ℕ)
-  (iX : Xb ⟶ projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
-  [IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))]
+  (iX : Xb ⟶ AlgebraicGeometry.projectiveSpaceOfModule k (Fin (N + 1) → k)) [IsClosedImmersion iX]
+  [AlgebraicGeometry.IsVariety k (iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k))]
   {n : ℕ} (hn : topologicalKrullDim Xb = (n : WithBot ℕ∞))
-  {Y : Scheme.{u}} (j₀ : Y ⟶ Xb) [IsOpenImmersion j₀] (hU : Set.range j₀.base ⊆ regularLocus Xb)
-  (p : Y ⟶ Spec (.of k)) [IsVariety k p]
-  (hp : j₀ ≫ iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p) (hY : IsRegular Y)
+  {Y : Scheme.{u}} (j₀ : Y ⟶ Xb) [IsOpenImmersion j₀] (hU : Set.range j₀.base ⊆ AlgebraicGeometry.regularLocus Xb)
+  (p : Y ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p]
+  (hp : j₀ ≫ iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k) = p) (hY : AlgebraicGeometry.IsRegular Y)
 
 include hn hU hp in
 open scoped Classical in
@@ -60,21 +60,21 @@ open scoped Classical in
 theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_isOpenImmersion (r s : ℕ)
     (α : CycleGroup (fieldChowSituation k) p r)
     (hα : α ∈ rationalEquivalences (fieldChowSituation k) p r)
-    (β : CycleGroup (fieldChowSituation k) p s) (hαβ : AlgebraicCycle.IntersectProperly
+    (β : CycleGroup (fieldChowSituation k) p s) (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         α.val β.val) :
-    haveI : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
+    haveI : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
     torFormulaCycleIntersectionProduct (fieldChowSituation k) p hY ((r : ℤ) + s - n) α.val β.val ∈
       ratCycles (fieldChowSituation k) p ((r : ℤ) + s - n) := by
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
+  have : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace p
-  have : IsVariety k (p ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
-    simpa using ‹IsVariety k p›
+  have : AlgebraicGeometry.IsVariety k (p ≫ eqToHom (rfl : (fieldChowSituation k).S = Spec (.of k))) := by
+    simpa using ‹AlgebraicGeometry.IsVariety k p›
   -- `Y` has the dimension of `X̄`
   have hdY : topologicalKrullDim Y = (n : WithBot ℕ∞) := by
     rcases isEmpty_or_nonempty Y with hY0 | ⟨⟨y₁⟩⟩
     · exact absurd (inferInstance : IrreducibleSpace Y).toNonempty (not_nonempty_iff.mpr hY0)
-    have h := ProjectiveSpaceOfModule.topologicalKrullDim_closure_image_of_isOpenImmersion k
-      (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) j₀ isClosed_univ
+    have h := topologicalKrullDim_closure_image_of_isOpenImmersion k
+      (iX ≫ AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) j₀ isClosed_univ
       (IrreducibleSpace.isIrreducible_univ Y)
     have hdense : closure (j₀.base '' (Set.univ : Set Y)) = Set.univ := by
       rw [Set.image_univ]
@@ -86,7 +86,7 @@ theorem torFormulaCycleIntersectionProduct_mem_ratCycles_of_isOpenImmersion (r s
     exists_fibreDifferences_sum (fieldChowSituation k) p k rfl (r : ℤ) α hα
   simp only [fibreDifferences, Set.mem_ofPred_eq] at hδ
   choose W hWint hWdim hW0 hWinf hWeq using hδ
-  have : ∀ i, IsIntegral (W i).subscheme := hWint
+  have : ∀ i, AlgebraicGeometry.IsIntegral (W i).subscheme := hWint
   have hα1 : α.val = ∑ i, cc i • ((cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
       (zeroFiber p (W i)).subschemeι r).val -
       (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
@@ -115,15 +115,15 @@ subvariety of dimension `n` and `Y ⊆ X̄` an open subvariety contained in the 
 properly, then `α · β` is a rationally trivial `(r + s - n)`-cycle. -/
 theorem torFormulaCycleIntersectionProduct_mem_rationalEquivalences_of_isOpenImmersion {r s : ℤ}
     (α : CycleGroup (fieldChowSituation k) p r) (β : CycleGroup (fieldChowSituation k) p s)
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val)
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val)
     (hα : α ∈ rationalEquivalences (fieldChowSituation k) p r) :
-    haveI : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
+    haveI : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
     (⟨torFormulaCycleIntersectionProduct (fieldChowSituation k) p hY (r + s - n) α.val β.val,
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (fieldChowSituation k) p hY
           (r + s - n) α.val β.val⟩ :
       CycleGroup (fieldChowSituation k) p (r + s - n)) ∈
       rationalEquivalences (fieldChowSituation k) p (r + s - n) := by
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isRegular hY
+  have : IsLocallyNoetherian Y := AlgebraicGeometry.isLocallyNoetherian_of_isRegular hY
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace p
   by_cases hneg : r < 0 ∨ s < 0
   · have h0 : torFormulaCycleIntersectionProduct (fieldChowSituation k) p hY (r + s - n) α.val β.val
@@ -158,25 +158,25 @@ The product is the intersection product of Tag 0B08, an `(r + s - n)`-cycle. -/
 an algebraically closed field: for an `r`-cycle `α` and an `s`-cycle `β` meeting properly (Tag \
 0AZQ) with `α` rationally equivalent to zero, the Tag 0B08 product `α · β` is a rationally \
 trivial `(r + s - n)`-cycle"]
-theorem torFormulaCycleIntersectionProduct_mem_rationalEquivalences (k : Type u) [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProjectiveVariety k p]
-    (hX : IsRegular X) {n : ℕ} (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) {r s : ℤ}
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.torFormulaCycleIntersectionProduct_mem_rationalEquivalences (k : Type u) [Field k]
+    [IsAlgClosed k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsProjectiveVariety k p]
+    (hX : Stacks.AlgebraicGeometry.IsRegular X) {n : ℕ} (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) {r s : ℤ}
     (α : CycleGroup (fieldChowSituation k) p r) (β : CycleGroup (fieldChowSituation k) p s)
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val)
+    (hαβ : Stacks.AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val)
     (hα : α ∈ rationalEquivalences (fieldChowSituation k) p r) :
-    haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    haveI : IsLocallyNoetherian X := Stacks.AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     (⟨torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX (r + s - n) α.val β.val,
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (fieldChowSituation k) p hX
           (r + s - n) α.val β.val⟩ :
       CycleGroup (fieldChowSituation k) p (r + s - n)) ∈
       rationalEquivalences (fieldChowSituation k) p (r + s - n) := by
   obtain ⟨N, iX, hiX, hiXp, -⟩ :=
-    exists_isClosedImmersion_projectiveSpaceOfModule_of_isProjectiveVariety k p
+    Stacks.AlgebraicGeometry.exists_isClosedImmersion_projectiveSpaceOfModule_of_isProjectiveVariety k p
   have := hiX
-  have : IsVariety k (iX ≫ projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) := by
+  have : Stacks.AlgebraicGeometry.IsVariety k (iX ≫ Stacks.AlgebraicGeometry.projectiveSpaceOfModuleToSpec k (Fin (N + 1) → k)) := by
     rw [hiXp]; infer_instance
-  have hU : Set.range (𝟙 X : X ⟶ X).base ⊆ regularLocus X := fun x _ =>
-    (((isRegular_tfae X).out 1 2 rfl rfl).mp hX).2 x
+  have hU : Set.range (𝟙 X : X ⟶ X).base ⊆ Stacks.AlgebraicGeometry.regularLocus X := fun x _ =>
+    (((Stacks.AlgebraicGeometry.isRegular_tfae X).out 1 2 rfl rfl).mp hX).2 x
   open Stacks.Intersection.RationalEquivalenceProduct in
   exact torFormulaCycleIntersectionProduct_mem_rationalEquivalences_of_isOpenImmersion
     k N iX hn (𝟙 X) hU p (by rw [Category.id_comp, hiXp]) hX α β hαβ hα
@@ -194,27 +194,27 @@ the Tag 0B08 product `α · β` is a rationally trivial `(r + s - n)`-cycle. Qua
 variety is `IsQuasiProjectiveVariety`; the argument is run on `X` as an open subset of the \
 nonsingular locus of its closure in projective space, the version of Tag 0B0E the remark \
 describes"]
-theorem torFormulaCycleIntersectionProduct_mem_rationalEquivalences_of_isQuasiProjectiveVariety
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.torFormulaCycleIntersectionProduct_mem_rationalEquivalences_of_isQuasiProjectiveVariety
     (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-    [IsQuasiProjectiveVariety k p] (hX : IsRegular X) {n : ℕ}
+    [Stacks.AlgebraicGeometry.IsQuasiProjectiveVariety k p] (hX : Stacks.AlgebraicGeometry.IsRegular X) {n : ℕ}
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) {r s : ℤ}
     (α : CycleGroup (fieldChowSituation k) p r) (β : CycleGroup (fieldChowSituation k) p s)
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val)
+    (hαβ : Stacks.AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val)
     (hα : α ∈ rationalEquivalences (fieldChowSituation k) p r) :
-    haveI : IsLocallyNoetherian X := isLocallyNoetherian_of_isRegular hX
+    haveI : IsLocallyNoetherian X := Stacks.AlgebraicGeometry.isLocallyNoetherian_of_isRegular hX
     (⟨torFormulaCycleIntersectionProduct (fieldChowSituation k) p hX (r + s - n) α.val β.val,
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (fieldChowSituation k) p hX
           (r + s - n) α.val β.val⟩ :
       CycleGroup (fieldChowSituation k) p (r + s - n)) ∈
       rationalEquivalences (fieldChowSituation k) p (r + s - n) := by
   obtain ⟨N, Xb, iX, j₀, hiX, hvar, hj₀, hj₀s, hdim, -⟩ :=
-    exists_isOpenImmersion_projectiveSpaceOfModule_of_isQuasiProjectiveVariety k p
+    Stacks.AlgebraicGeometry.exists_isOpenImmersion_projectiveSpaceOfModule_of_isQuasiProjectiveVariety k p
   have := hiX
   have := hvar
   have := hj₀
   open Stacks.Intersection.RationalEquivalenceProduct in
   exact torFormulaCycleIntersectionProduct_mem_rationalEquivalences_of_isOpenImmersion
-    k N iX (by rw [hdim, hn]) j₀ (range_subset_regularLocus_of_isRegular j₀ hX) p hj₀s hX α β
+    k N iX (by rw [hdim, hn]) j₀ (Stacks.AlgebraicGeometry.range_subset_regularLocus_of_isRegular j₀ hX) p hj₀s hX α β
     hαβ hα
 
 end AlgebraicGeometry.TorFormula

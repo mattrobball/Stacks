@@ -19,8 +19,8 @@ for `g ≫ h`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback.Composition
 
@@ -36,23 +36,23 @@ variable {X Y Z : RingedSpace.{u, u}}
 
 /-- The comparison on complexes of `derivedPullbackComplexComparison` is
 `derivedPullbackComparisonOnComplex`. -/
-theorem derivedPullbackComplexComparison_app_eq_onComplex (f : X ⟶ Y)
-    (N : CochainComplex (SheafOfModules.{u} (structureSheafRing Y)) ℤ) :
-    (derivedPullbackComplexComparison f).app N = derivedPullbackComparisonOnComplex f N := by
-  simp [derivedPullbackComplexComparison, derivedPullbackComparisonOnComplex]
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_onComplex (f : X ⟶ Y)
+    (N : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing Y)) ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison f).app N = derivedPullbackComparisonOnComplex f N := by
+  simp [Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison, derivedPullbackComparisonOnComplex]
 
 /-- **The composition isomorphism of Stacks 0D5S along a factorisation, read on complexes.** -/
-theorem factorIso_hom_app_comp_complexComparison (f : X ⟶ Y) (g : Y ⟶ Z) (k : X ⟶ Z)
-    (hk : f ≫ g = k) (N : CochainComplex (SheafOfModules.{u} (structureSheafRing Z)) ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.factorIso_hom_app_comp_complexComparison (f : X ⟶ Y) (g : Y ⟶ Z) (k : X ⟶ Z)
+    (hk : f ≫ g = k) (N : CochainComplex (SheafOfModules.{u} (Stacks.structureSheafRing Z)) ℤ) :
     (Stacks.DerivedPullback.factorIso f g k hk).hom.app (DerivedCategory.Q.obj N) ≫
-        (derivedPullbackComplexComparison k).app N =
-      (derivedPullback f).map ((derivedPullbackComplexComparison g).app N) ≫
-        (derivedPullbackComplexComparison f).app
+        (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison k).app N =
+      (derivedPullback f).map ((Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison g).app N) ≫
+        (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison f).app
           (((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) ≫
-        DerivedCategory.Q.map ((Functor.mapHomologicalComplexCompIso (modulePullbackComp f g)
+        DerivedCategory.Q.map ((Functor.mapHomologicalComplexCompIso (Stacks.DerivedPullback.Composition.modulePullbackComp f g)
             (ComplexShape.up ℤ)).hom.app N ≫ eqToHom (by rw [hk])) := by
   subst hk
-  simp only [derivedPullbackComplexComparison_app_eq_onComplex, eqToHom_refl, Category.comp_id]
+  simp only [Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_onComplex, eqToHom_refl, Category.comp_id]
   exact derivedPullbackComparisonOnComplex_comp f g N
 
 end Pullback
@@ -61,26 +61,26 @@ variable {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
 
 /-- The degreewise pullback-composition isomorphism of ringed spaces at spectra is the
 pullback-composition isomorphism of schemes. -/
-theorem modulePullbackComp_spec :
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.modulePullbackComp_spec :
     Stacks.DerivedPullback.Composition.modulePullbackComp (Spec.map h).toLRSHom.toShHom
         (Spec.map g).toLRSHom.toShHom =
       Scheme.Modules.pullbackComp (Spec.map h) (Spec.map g) := rfl
 
 /-- The composition isomorphism of Stacks 0D5S along `Spec T ⟶ Spec S ⟶ Spec R`. -/
-def specDerivedPullbackCompIso :
-    specDerivedPullback g ⋙ specDerivedPullback h ≅ specDerivedPullback (g ≫ h) :=
+def _root_.Stacks.AlgebraicGeometry.StandardModel.specDerivedPullbackCompIso :
+    Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback g ⋙ Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback h ≅ Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback (g ≫ h) :=
   Stacks.DerivedPullback.schemeFactorIso (Spec.map h) (Spec.map g) (Spec.map (g ≫ h))
     (Spec.map_comp g h).symm
 
 /-- The comparison `L~ ∘ L(S ⊗ -) ⟶ (S ⊗ -)~` at a complex, written out. -/
-theorem extendScalarsTildeComparison_app (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (extendScalarsTildeComparison R S g).app P =
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.extendScalarsTildeComparison_app (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.extendScalarsTildeComparison R S g).app P =
       (tilde.functor S).mapDerivedCategory.map
           ((totalDerivedExtensionScalars.{u, u, u} g.hom).comparison.app P) ≫
         (tilde.functor S).mapDerivedCategoryFactors.hom.app
           ((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
             (ComplexShape.up ℤ) |>.obj P) := by
-  simp only [extendScalarsTildeComparison, NatTrans.comp_app, Functor.associator_inv_app,
+  simp only [Stacks.AlgebraicGeometry.StandardModel.extendScalarsTildeComparison, NatTrans.comp_app, Functor.associator_inv_app,
     Functor.whiskerRight_app, Category.id_comp]
   exact congrArg _ (Category.id_comp _)
 
@@ -88,30 +88,30 @@ theorem extendScalarsTildeComparison_app (P : CochainComplex (ModuleCat.{u} R) �
 comparison for `g` followed by the two derived-functor comparisons of derived extension of
 scalars and derived sheafification is derived pullback of the comparison for derived
 sheafification, the comparison of derived pullback on complexes, and Stacks 01I9 on complexes. -/
-theorem affinePullbackComparison_fac' (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (affinePullbackComparison R S g).hom.app (DerivedCategory.Q.obj P) ≫
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.affinePullbackComparison_fac' (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.affinePullbackComparison R S g).hom.app (DerivedCategory.Q.obj P) ≫
         (tilde.functor S).mapDerivedCategory.map
           ((totalDerivedExtensionScalars.{u, u, u} g.hom).comparison.app P) ≫
         (tilde.functor S).mapDerivedCategoryFactors.hom.app
           ((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
             (ComplexShape.up ℤ) |>.obj P) =
-      (specDerivedPullback g).map ((tilde.functor R).mapDerivedCategoryFactors.hom.app P) ≫
-        (derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom).app
+      (Stacks.AlgebraicGeometry.StandardModel.specDerivedPullback g).map ((tilde.functor R).mapDerivedCategoryFactors.hom.app P) ≫
+        (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison (Spec.map g).toLRSHom.toShHom).app
           ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj P) ≫
-        DerivedCategory.Q.map ((tildePullbackComplexIso R S g).hom.app P) := by
-  have := affinePullbackComparison_fac R S g P
-  rw [extendScalarsTildeComparison_app] at this
-  simp only [tildeDerivedPullbackComparison, tildeDerivedPullbackFactor,
-    tildePullbackComplexCompQIso, NatTrans.comp_app, Iso.trans_hom, Functor.associator_hom_app,
+        DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.tildePullbackComplexIso R S g).hom.app P) := by
+  have := Stacks.AlgebraicGeometry.StandardModel.affinePullbackComparison_fac R S g P
+  rw [Stacks.AlgebraicGeometry.StandardModel.extendScalarsTildeComparison_app] at this
+  simp only [Stacks.AlgebraicGeometry.StandardModel.tildeDerivedPullbackComparison, Stacks.AlgebraicGeometry.StandardModel.tildeDerivedPullbackFactor,
+    Stacks.AlgebraicGeometry.StandardModel.tildePullbackComplexCompQIso, NatTrans.comp_app, Iso.trans_hom, Functor.associator_hom_app,
     Functor.associator_inv_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
     Category.id_comp, Category.comp_id, Iso.symm_hom] at this
   rw [Category.assoc] at this
   exact this
 
 /-- **The composition isomorphism of derived extension of scalars at a complex**, written out. -/
-theorem derivedExtensionScalarsComp_hom_app_comp_comparison
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.derivedExtensionScalarsComp_hom_app_comp_comparison
     (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    (PseudoCoherence.derivedExtensionScalarsComp.{u, u} g.hom h.hom).hom.app
+    (Stacks.PseudoCoherence.derivedExtensionScalarsComp.{u, u} g.hom h.hom).hom.app
           (DerivedCategory.Q.obj P) ≫
         (totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).comparison.app P =
       (totalDerivedExtensionScalars.{u, u, u} h.hom).functor.map
@@ -121,14 +121,14 @@ theorem derivedExtensionScalarsComp_hom_app_comp_comparison
             (ComplexShape.up ℤ) |>.obj P) ≫
         DerivedCategory.Q.map ((NatIso.mapHomologicalComplex
           (ModuleCat.extendScalarsComp g.hom h.hom) (ComplexShape.up ℤ)).inv.app P) := by
-  rw [PseudoCoherence.derivedExtensionScalarsComp_hom]
-  exact PseudoCoherence.derivedExtensionScalarsCompHom_fac.{u, u} g.hom h.hom P
+  rw [Stacks.PseudoCoherence.derivedExtensionScalarsComp_hom]
+  exact Stacks.PseudoCoherence.derivedExtensionScalarsCompHom_fac.{u, u} g.hom h.hom P
 
 /-- The degree `n` component of Stacks 01I9 on complexes is Stacks 01I9 at the degree `n`
 module. -/
-theorem tildePullbackComplexIso_hom_app_f (P : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
-    ((tildePullbackComplexIso R S g).hom.app P).f n = (pullbackTildeIso R S g).hom.app (P.X n) := by
-  simp only [tildePullbackComplexIso, HomologicalComplex.comp_f, Iso.trans_hom, Iso.symm_hom,
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.tildePullbackComplexIso_hom_app_f (P : CochainComplex (ModuleCat.{u} R) ℤ) (n : ℤ) :
+    ((Stacks.AlgebraicGeometry.tildePullbackComplexIso R S g).hom.app P).f n = (Stacks.AlgebraicGeometry.pullbackTildeIso R S g).hom.app (P.X n) := by
+  simp only [Stacks.AlgebraicGeometry.tildePullbackComplexIso, HomologicalComplex.comp_f, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, NatIso.mapHomologicalComplex_hom_app_f,
     Functor.mapHomologicalComplexCompIso_hom_app_f,
     Functor.mapHomologicalComplexCompIso_inv_app_f, Iso.refl_hom, Iso.refl_inv, NatTrans.id_app]
@@ -136,13 +136,13 @@ theorem tildePullbackComplexIso_hom_app_f (P : CochainComplex (ModuleCat.{u} R) 
 
 /-- **Stacks 01I9 is compatible with composition**, at a module, in the form used on
 complexes. -/
-theorem pullbackTildeIso_comp_app (N : ModuleCat.{u} R) :
-    (pullbackSpecMapCompIso R S T g h).inv.app ((tilde.functor R).obj N) ≫
-        (pullbackTildeIso R T (g ≫ h)).hom.app N =
-      (Scheme.Modules.pullback (Spec.map h)).map ((pullbackTildeIso R S g).hom.app N) ≫
-        (pullbackTildeIso S T h).hom.app ((ModuleCat.extendScalars g.hom).obj N) ≫
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.pullbackTildeIso_comp_app (N : ModuleCat.{u} R) :
+    (Stacks.AlgebraicGeometry.pullbackSpecMapCompIso R S T g h).inv.app ((tilde.functor R).obj N) ≫
+        (Stacks.AlgebraicGeometry.pullbackTildeIso R T (g ≫ h)).hom.app N =
+      (Scheme.Modules.pullback (Spec.map h)).map ((Stacks.AlgebraicGeometry.pullbackTildeIso R S g).hom.app N) ≫
+        (Stacks.AlgebraicGeometry.pullbackTildeIso S T h).hom.app ((ModuleCat.extendScalars g.hom).obj N) ≫
         (tilde.functor T).map ((ModuleCat.extendScalarsComp g.hom h.hom).inv.app N) := by
-  rw [pullbackTildeIso_comp]
+  rw [Stacks.AlgebraicGeometry.pullbackTildeIso_comp]
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom,
     Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
@@ -162,7 +162,7 @@ variable {𝒜 ℬ 𝒞 𝒟 𝒜' 𝒜'' : Type*} {_ : Category 𝒜} {_ : Cate
 `τ : t ⋙ p ≅ e ⋙ t''` is the composite of `τ₁ : t ⋙ p₁ ≅ e₁ ⋙ t'` and `τ₂ : t' ⋙ p₂ ≅ e₂ ⋙ t''`
 through `ν : p ≅ p₁ ⋙ p₂` and `ε : e ≅ e₁ ⋙ e₂`, where `ν` is an equality of functors followed by
 the inverse of `μ : p₁ ⋙ p₂ ≅ p₁₂`, then the same holds degreewise on complexes. -/
-theorem mapHomologicalComplex_comparison_cocycle (hp : p = p₁₂) (μ : p₁ ⋙ p₂ ≅ p₁₂)
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.mapHomologicalComplex_comparison_cocycle (hp : p = p₁₂) (μ : p₁ ⋙ p₂ ≅ p₁₂)
     (ν : p ≅ p₁ ⋙ p₂) (hν : ν = eqToIso hp ≪≫ μ.symm)
     (τ₁ : t ⋙ p₁ ≅ e₁ ⋙ t') (τ₂ : t' ⋙ p₂ ≅ e₂ ⋙ t'') (τ : t ⋙ p ≅ e ⋙ t'')
     (ε : e ≅ e₁ ⋙ e₂)
@@ -197,7 +197,7 @@ end Generic
 /-- **Stacks 01I9 on complexes is compatible with composition**, against the degreewise
 pullback-composition isomorphism through which the composition isomorphism of Stacks 0D5S acts
 on complexes. -/
-theorem tildePullbackComplexIso_comp (P : CochainComplex (ModuleCat.{u} R) ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.tildePullbackComplexIso_comp (P : CochainComplex (ModuleCat.{u} R) ℤ)
     (E : ((Scheme.Modules.pullback (Spec.map h ≫ Spec.map g)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
           ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj P) =
@@ -207,16 +207,16 @@ theorem tildePullbackComplexIso_comp (P : CochainComplex (ModuleCat.{u} R) ℤ)
     (Functor.mapHomologicalComplexCompIso
           (Scheme.Modules.pullbackComp (Spec.map h) (Spec.map g)) (ComplexShape.up ℤ)).hom.app
           ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj P) ≫
-        eqToHom E ≫ (tildePullbackComplexIso R T (g ≫ h)).hom.app P =
+        eqToHom E ≫ (Stacks.AlgebraicGeometry.tildePullbackComplexIso R T (g ≫ h)).hom.app P =
       ((Scheme.Modules.pullback (Spec.map h)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).map ((tildePullbackComplexIso R S g).hom.app P) ≫
-        (tildePullbackComplexIso S T h).hom.app
+          (ComplexShape.up ℤ)).map ((Stacks.AlgebraicGeometry.tildePullbackComplexIso R S g).hom.app P) ≫
+        (Stacks.AlgebraicGeometry.tildePullbackComplexIso S T h).hom.app
           ((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
             (ComplexShape.up ℤ) |>.obj P) ≫
         ((tilde.functor T).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((NatIso.mapHomologicalComplex
             (ModuleCat.extendScalarsComp g.hom h.hom) (ComplexShape.up ℤ)).inv.app P) := by
-  have key := mapHomologicalComplex_comparison_cocycle (tilde.functor R) (tilde.functor S)
+  have key := Stacks.AlgebraicGeometry.StandardModel.mapHomologicalComplex_comparison_cocycle (tilde.functor R) (tilde.functor S)
       (tilde.functor T)
       (Scheme.Modules.pullback (Spec.map g)) (Scheme.Modules.pullback (Spec.map h))
       (Scheme.Modules.pullback (Spec.map h ≫ Spec.map g))
@@ -224,10 +224,10 @@ theorem tildePullbackComplexIso_comp (P : CochainComplex (ModuleCat.{u} R) ℤ)
       (ModuleCat.extendScalars.{u, u, u} g.hom) (ModuleCat.extendScalars.{u, u, u} h.hom)
       (ModuleCat.extendScalars.{u, u, u} (g ≫ h).hom)
       (congrArg Scheme.Modules.pullback (Spec.map_comp g h))
-      (Scheme.Modules.pullbackComp (Spec.map h) (Spec.map g)) (pullbackSpecMapCompIso R S T g h)
-      rfl (pullbackTildeIso R S g) (pullbackTildeIso S T h) (pullbackTildeIso R T (g ≫ h))
-      (ModuleCat.extendScalarsComp g.hom h.hom) (pullbackTildeIso_comp R S T g h) P E
-  unfold tildePullbackComplexIso
+      (Scheme.Modules.pullbackComp (Spec.map h) (Spec.map g)) (Stacks.AlgebraicGeometry.pullbackSpecMapCompIso R S T g h)
+      rfl (Stacks.AlgebraicGeometry.pullbackTildeIso R S g) (Stacks.AlgebraicGeometry.pullbackTildeIso S T h) (Stacks.AlgebraicGeometry.pullbackTildeIso R T (g ≫ h))
+      (ModuleCat.extendScalarsComp g.hom h.hom) (Stacks.AlgebraicGeometry.pullbackTildeIso_comp R S T g h) P E
+  unfold Stacks.AlgebraicGeometry.tildePullbackComplexIso
   exact key
 
 /-! ### The cocycle -/
@@ -236,19 +236,19 @@ section Cocycle
 
 /-- Derived pullback along a morphism of schemes, with both derived categories spelled in the
 scheme form. -/
-def dpb {X Y : Scheme.{u}} (f : X ⟶ Y) : DerivedCategory Y.Modules ⥤ DerivedCategory X.Modules :=
+def _root_.Stacks.AlgebraicGeometry.StandardModel.dpb {X Y : Scheme.{u}} (f : X ⟶ Y) : DerivedCategory Y.Modules ⥤ DerivedCategory X.Modules :=
   derivedPullback f.toLRSHom.toShHom
 
 /-- The comparison of derived pullback on complexes, in the scheme spelling. -/
-def pcoc {X Y : Scheme.{u}} (f : X ⟶ Y) (N : CochainComplex Y.Modules ℤ) :
-    (dpb f).obj (DerivedCategory.Q.obj N) ⟶
+def _root_.Stacks.AlgebraicGeometry.StandardModel.pcoc {X Y : Scheme.{u}} (f : X ⟶ Y) (N : CochainComplex Y.Modules ℤ) :
+    (Stacks.AlgebraicGeometry.StandardModel.dpb f).obj (DerivedCategory.Q.obj N) ⟶
       DerivedCategory.Q.obj (((Scheme.Modules.pullback f).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj N) :=
-  pullbackComparisonOnComplex f N
+  Stacks.AlgebraicGeometry.pullbackComparisonOnComplex f N
 
 /-- The comparison of derived extension of scalars at a complex, with its target written as the
 localisation of the degreewise extension of scalars. -/
-def extComparison {R S : CommRingCat.{u}} (g : R ⟶ S) (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+def _root_.Stacks.AlgebraicGeometry.StandardModel.extComparison {R S : CommRingCat.{u}} (g : R ⟶ S) (P : CochainComplex (ModuleCat.{u} R) ℤ) :
     (totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj (DerivedCategory.Q.obj P) ⟶
       DerivedCategory.Q.obj
         (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -256,44 +256,44 @@ def extComparison {R S : CommRingCat.{u}} (g : R ⟶ S) (P : CochainComplex (Mod
   (totalDerivedExtensionScalars.{u, u, u} g.hom).comparison.app P
 
 /-- The comparison of derived sheafification at a complex. -/
-def tildeFactor (R : CommRingCat.{u}) (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+def _root_.Stacks.AlgebraicGeometry.StandardModel.tildeFactor (R : CommRingCat.{u}) (P : CochainComplex (ModuleCat.{u} R) ℤ) :
     (tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj P) ⟶
       DerivedCategory.Q.obj (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
   (tilde.functor R).mapDerivedCategoryFactors.hom.app P
 
 /-- The affine comparison square of Stacks 08DW at an object. -/
-def cmp {R S : CommRingCat.{u}} (g : R ⟶ S) (M : DerivedCategory (ModuleCat.{u} R)) :
-    (dpb (Spec.map g)).obj ((tilde.functor R).mapDerivedCategory.obj M) ⟶
+def _root_.Stacks.AlgebraicGeometry.StandardModel.cmp {R S : CommRingCat.{u}} (g : R ⟶ S) (M : DerivedCategory (ModuleCat.{u} R)) :
+    (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).obj ((tilde.functor R).mapDerivedCategory.obj M) ⟶
       (tilde.functor S).mapDerivedCategory.obj
         ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj M) :=
-  (affinePullbackComparison R S g).hom.app M
+  (Stacks.AlgebraicGeometry.StandardModel.affinePullbackComparison R S g).hom.app M
 
 /-- The composition isomorphism of Stacks 0D5S along `Spec T ⟶ Spec S ⟶ Spec R`, at an
 object. -/
-def fcomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.StandardModel.fcomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
     (X : DerivedCategory (Spec R).Modules) :
-    (dpb (Spec.map h)).obj ((dpb (Spec.map g)).obj X) ⟶ (dpb (Spec.map (g ≫ h))).obj X :=
-  (specDerivedPullbackCompIso g h).hom.app X
+    (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).obj ((Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).obj X) ⟶ (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map (g ≫ h))).obj X :=
+  (Stacks.AlgebraicGeometry.StandardModel.specDerivedPullbackCompIso g h).hom.app X
 
 /-- The composition isomorphism of derived extension of scalars, at an object. -/
-def extComp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.StandardModel.extComp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
     (M : DerivedCategory (ModuleCat.{u} R)) :
     (totalDerivedExtensionScalars.{u, u, u} h.hom).functor.obj
         ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj M) ⟶
       (totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).functor.obj M :=
-  (PseudoCoherence.derivedExtensionScalarsComp.{u, u} g.hom h.hom).hom.app M
+  (Stacks.PseudoCoherence.derivedExtensionScalarsComp.{u, u} g.hom h.hom).hom.app M
 
 /-- Stacks 01I9 on complexes, at a complex. -/
-def tpc {R S : CommRingCat.{u}} (g : R ⟶ S) (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+def _root_.Stacks.AlgebraicGeometry.StandardModel.tpc {R S : CommRingCat.{u}} (g : R ⟶ S) (P : CochainComplex (ModuleCat.{u} R) ℤ) :
     ((Scheme.Modules.pullback (Spec.map g)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ⟶
       ((tilde.functor S).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           P) :=
-  (tildePullbackComplexIso R S g).hom.app P
+  (Stacks.AlgebraicGeometry.tildePullbackComplexIso R S g).hom.app P
 
 /-- The degreewise composition isomorphism of extension of scalars, at a complex. -/
-def escomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.StandardModel.escomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
     (P : CochainComplex (ModuleCat.{u} R) ℤ) :
     ((ModuleCat.extendScalars.{u, u, u} h.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -305,7 +305,7 @@ def escomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
 
 /-- The degreewise composition isomorphism of pullbacks along `Spec T ⟶ Spec S ⟶ Spec R`, at a
 complex. -/
-def pbcomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
+def _root_.Stacks.AlgebraicGeometry.StandardModel.pbcomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
     (N : CochainComplex (Spec R).Modules ℤ) :
     ((Scheme.Modules.pullback (Spec.map h)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (((Scheme.Modules.pullback (Spec.map g)).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) ⟶
@@ -318,180 +318,180 @@ def pbcomp {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
 variable {R S T : CommRingCat.{u}} (g : R ⟶ S) (h : S ⟶ T)
 
 /-- The comparison of the standard model on complexes is `pcoc`. -/
-theorem derivedPullbackComplexComparison_app_eq_pcoc {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_pcoc {X Y : Scheme.{u}} (f : X ⟶ Y)
     (N : CochainComplex Y.Modules ℤ) :
-    (derivedPullbackComplexComparison f.toLRSHom.toShHom).app N = pcoc f N :=
-  (derivedPullbackComplexComparison_app_eq_onComplex f.toLRSHom.toShHom N).trans
-    (pullbackComparisonOnComplex_eq f N).symm
+    (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison f.toLRSHom.toShHom).app N = Stacks.AlgebraicGeometry.StandardModel.pcoc f N :=
+  (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_onComplex f.toLRSHom.toShHom N).trans
+    (Stacks.AlgebraicGeometry.pullbackComparisonOnComplex_eq f N).symm
 
 /-- On a complex `P`, the affine comparison `cmp g` composed with the comparisons of derived
 extension of scalars and derived sheafification equals the derived pullback of `tildeFactor R P`
 followed by `pcoc` and the image of `tpc g P`. -/
-theorem cmp_fac (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    cmp g (DerivedCategory.Q.obj P) ≫ (tilde.functor S).mapDerivedCategory.map (extComparison g P) ≫
-        tildeFactor S (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.cmp_fac (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+    Stacks.AlgebraicGeometry.StandardModel.cmp g (DerivedCategory.Q.obj P) ≫ (tilde.functor S).mapDerivedCategory.map (Stacks.AlgebraicGeometry.StandardModel.extComparison g P) ≫
+        Stacks.AlgebraicGeometry.StandardModel.tildeFactor S (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P) =
-      (dpb (Spec.map g)).map (tildeFactor R P) ≫
-        pcoc (Spec.map g) (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-        DerivedCategory.Q.map (tpc g P) :=
-  (affinePullbackComparison_fac' g P).trans
-    (congrArg (fun x => (dpb (Spec.map g)).map (tildeFactor R P) ≫ x ≫
-        DerivedCategory.Q.map (tpc g P))
-      (derivedPullbackComplexComparison_app_eq_pcoc (Spec.map g)
+      (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).map (Stacks.AlgebraicGeometry.StandardModel.tildeFactor R P) ≫
+        Stacks.AlgebraicGeometry.StandardModel.pcoc (Spec.map g) (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.StandardModel.tpc g P) :=
+  (Stacks.AlgebraicGeometry.StandardModel.affinePullbackComparison_fac' g P).trans
+    (congrArg (fun x => (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).map (Stacks.AlgebraicGeometry.StandardModel.tildeFactor R P) ≫ x ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.StandardModel.tpc g P))
+      (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_pcoc (Spec.map g)
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)))
 
 /-- On a complex `P`, `extComp g h` followed by `extComparison (g ≫ h) P` equals the composite of
 the comparisons for `g` and `h` followed by the image of `escomp g h P`. -/
-theorem extComp_fac (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    extComp g h (DerivedCategory.Q.obj P) ≫ extComparison (g ≫ h) P =
-      (totalDerivedExtensionScalars.{u, u, u} h.hom).functor.map (extComparison g P) ≫
-        extComparison h (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.extComp_fac (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+    Stacks.AlgebraicGeometry.StandardModel.extComp g h (DerivedCategory.Q.obj P) ≫ Stacks.AlgebraicGeometry.StandardModel.extComparison (g ≫ h) P =
+      (totalDerivedExtensionScalars.{u, u, u} h.hom).functor.map (Stacks.AlgebraicGeometry.StandardModel.extComparison g P) ≫
+        Stacks.AlgebraicGeometry.StandardModel.extComparison h (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P) ≫
-        DerivedCategory.Q.map (escomp g h P) :=
-  derivedExtensionScalarsComp_hom_app_comp_comparison g h P
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.StandardModel.escomp g h P) :=
+  Stacks.AlgebraicGeometry.StandardModel.derivedExtensionScalarsComp_hom_app_comp_comparison g h P
 
 /-- **Stacks 0D5S along a factorisation of morphisms of schemes, read on complexes.** -/
-theorem schemeFactorIso_hom_app_comp_pcoc {X Y Z : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.schemeFactorIso_hom_app_comp_pcoc {X Y Z : Scheme.{u}}
     (f : X ⟶ Y) (f' : Y ⟶ Z) (k : X ⟶ Z) (hk : f ≫ f' = k) (N : CochainComplex Z.Modules ℤ) :
     (Stacks.DerivedPullback.schemeFactorIso f f' k hk).hom.app (DerivedCategory.Q.obj N) ≫
-        pcoc k N =
-      (dpb f).map (pcoc f' N) ≫
-        pcoc f (((Scheme.Modules.pullback f').mapHomologicalComplex (ComplexShape.up ℤ)).obj N) ≫
+        Stacks.AlgebraicGeometry.StandardModel.pcoc k N =
+      (Stacks.AlgebraicGeometry.StandardModel.dpb f).map (Stacks.AlgebraicGeometry.StandardModel.pcoc f' N) ≫
+        Stacks.AlgebraicGeometry.StandardModel.pcoc f (((Scheme.Modules.pullback f').mapHomologicalComplex (ComplexShape.up ℤ)).obj N) ≫
         DerivedCategory.Q.map ((Functor.mapHomologicalComplexCompIso
             (Scheme.Modules.pullbackComp f f') (ComplexShape.up ℤ)).hom.app N ≫
           eqToHom (by rw [hk])) := by
   subst hk
-  simp only [← derivedPullbackComplexComparison_app_eq_pcoc]
-  exact factorIso_hom_app_comp_complexComparison f.toLRSHom.toShHom f'.toLRSHom.toShHom
+  simp only [← Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_pcoc]
+  exact Stacks.AlgebraicGeometry.StandardModel.factorIso_hom_app_comp_complexComparison f.toLRSHom.toShHom f'.toLRSHom.toShHom
     (f ≫ f').toLRSHom.toShHom rfl N
 
 /-- On a complex `N`, `fcomp g h` followed by `pcoc` for `Spec.map (g ≫ h)` equals the composite
 of the comparisons `pcoc` for `Spec.map g` and `Spec.map h` followed by the image of
 `pbcomp g h N`. -/
-theorem fcomp_fac (N : CochainComplex (Spec R).Modules ℤ) :
-    fcomp g h (DerivedCategory.Q.obj N) ≫ pcoc (Spec.map (g ≫ h)) N =
-      (dpb (Spec.map h)).map (pcoc (Spec.map g) N) ≫
-        pcoc (Spec.map h) (((Scheme.Modules.pullback (Spec.map g)).mapHomologicalComplex
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.fcomp_fac (N : CochainComplex (Spec R).Modules ℤ) :
+    Stacks.AlgebraicGeometry.StandardModel.fcomp g h (DerivedCategory.Q.obj N) ≫ Stacks.AlgebraicGeometry.StandardModel.pcoc (Spec.map (g ≫ h)) N =
+      (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map (Stacks.AlgebraicGeometry.StandardModel.pcoc (Spec.map g) N) ≫
+        Stacks.AlgebraicGeometry.StandardModel.pcoc (Spec.map h) (((Scheme.Modules.pullback (Spec.map g)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj N) ≫
-        DerivedCategory.Q.map (pbcomp g h N) :=
-  schemeFactorIso_hom_app_comp_pcoc (Spec.map h) (Spec.map g)
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.StandardModel.pbcomp g h N) :=
+  Stacks.AlgebraicGeometry.StandardModel.schemeFactorIso_hom_app_comp_pcoc (Spec.map h) (Spec.map g)
     (Spec.map (g ≫ h)) (Spec.map_comp g h).symm N
 
 /-- The isomorphisms `tpc` are compatible with composition: `pbcomp g h` followed by `tpc (g ≫ h)`
 equals the pullback of `tpc g` followed by `tpc h` and the sheafification of `escomp g h`. -/
-theorem tpc_comp (P : CochainComplex (ModuleCat.{u} R) ℤ) :
-    pbcomp g h (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-        tpc (g ≫ h) P =
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.tpc_comp (P : CochainComplex (ModuleCat.{u} R) ℤ) :
+    Stacks.AlgebraicGeometry.StandardModel.pbcomp g h (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+        Stacks.AlgebraicGeometry.StandardModel.tpc (g ≫ h) P =
       ((Scheme.Modules.pullback (Spec.map h)).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (tpc g P) ≫
-        tpc h (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
+          (Stacks.AlgebraicGeometry.StandardModel.tpc g P) ≫
+        Stacks.AlgebraicGeometry.StandardModel.tpc h (((ModuleCat.extendScalars.{u, u, u} g.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P) ≫
-        ((tilde.functor T).mapHomologicalComplex (ComplexShape.up ℤ)).map (escomp g h P) := by
-  rw [pbcomp, Category.assoc]
-  exact tildePullbackComplexIso_comp g h P _
+        ((tilde.functor T).mapHomologicalComplex (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.StandardModel.escomp g h P) := by
+  rw [Stacks.AlgebraicGeometry.StandardModel.pbcomp, Category.assoc]
+  exact Stacks.AlgebraicGeometry.StandardModel.tildePullbackComplexIso_comp g h P _
 
 /-- Naturality of the affine comparison `cmp h` in the derived-category object. -/
-theorem cmp_naturality {X Y : DerivedCategory (ModuleCat.{u} S)} (γ : X ⟶ Y) :
-    cmp h X ≫ (tilde.functor T).mapDerivedCategory.map
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.cmp_naturality {X Y : DerivedCategory (ModuleCat.{u} S)} (γ : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.StandardModel.cmp h X ≫ (tilde.functor T).mapDerivedCategory.map
         ((totalDerivedExtensionScalars.{u, u, u} h.hom).functor.map γ) =
-      (dpb (Spec.map h)).map ((tilde.functor S).mapDerivedCategory.map γ) ≫ cmp h Y :=
-  ((affinePullbackComparison S T h).hom.naturality γ).symm
+      (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map ((tilde.functor S).mapDerivedCategory.map γ) ≫ Stacks.AlgebraicGeometry.StandardModel.cmp h Y :=
+  ((Stacks.AlgebraicGeometry.StandardModel.affinePullbackComparison S T h).hom.naturality γ).symm
 
 /-- Naturality of the composition isomorphism `fcomp g h` in the derived-category object. -/
-theorem fcomp_naturality {X Y : DerivedCategory (Spec R).Modules} (φ : X ⟶ Y) :
-    fcomp g h X ≫ (dpb (Spec.map (g ≫ h))).map φ =
-      (dpb (Spec.map h)).map ((dpb (Spec.map g)).map φ) ≫ fcomp g h Y :=
-  ((specDerivedPullbackCompIso g h).hom.naturality φ).symm
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.fcomp_naturality {X Y : DerivedCategory (Spec R).Modules} (φ : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.StandardModel.fcomp g h X ≫ (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map (g ≫ h))).map φ =
+      (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map ((Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).map φ) ≫ Stacks.AlgebraicGeometry.StandardModel.fcomp g h Y :=
+  ((Stacks.AlgebraicGeometry.StandardModel.specDerivedPullbackCompIso g h).hom.naturality φ).symm
 
 /-- Naturality of `tildeFactor T` in the complex. -/
-theorem tildeFactor_naturality {P P' : CochainComplex (ModuleCat.{u} T) ℤ} (ι : P ⟶ P') :
-    (tilde.functor T).mapDerivedCategory.map (DerivedCategory.Q.map ι) ≫ tildeFactor T P' =
-      tildeFactor T P ≫
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.tildeFactor_naturality {P P' : CochainComplex (ModuleCat.{u} T) ℤ} (ι : P ⟶ P') :
+    (tilde.functor T).mapDerivedCategory.map (DerivedCategory.Q.map ι) ≫ Stacks.AlgebraicGeometry.StandardModel.tildeFactor T P' =
+      Stacks.AlgebraicGeometry.StandardModel.tildeFactor T P ≫
         DerivedCategory.Q.map
           (((tilde.functor T).mapHomologicalComplex (ComplexShape.up ℤ)).map ι) :=
   (tilde.functor T).mapDerivedCategoryFactors.hom.naturality ι
 
 /-- Naturality of the comparison `pcoc f` in the complex. -/
-theorem pcoc_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) {N N' : CochainComplex Y.Modules ℤ}
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.pcoc_naturality {X Y : Scheme.{u}} (f : X ⟶ Y) {N N' : CochainComplex Y.Modules ℤ}
     (φ : N ⟶ N') :
-    (dpb f).map (DerivedCategory.Q.map φ) ≫ pcoc f N' =
-      pcoc f N ≫ DerivedCategory.Q.map
+    (Stacks.AlgebraicGeometry.StandardModel.dpb f).map (DerivedCategory.Q.map φ) ≫ Stacks.AlgebraicGeometry.StandardModel.pcoc f N' =
+      Stacks.AlgebraicGeometry.StandardModel.pcoc f N ≫ DerivedCategory.Q.map
         (((Scheme.Modules.pullback f).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) := by
-  rw [← derivedPullbackComplexComparison_app_eq_pcoc,
-    ← derivedPullbackComplexComparison_app_eq_pcoc]
-  exact (derivedPullbackComplexComparison f.toLRSHom.toShHom).naturality φ
+  rw [← Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_pcoc,
+    ← Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison_app_eq_pcoc]
+  exact (Stacks.AlgebraicGeometry.StandardModel.derivedPullbackComplexComparison f.toLRSHom.toShHom).naturality φ
 
 /-- **The composition cocycle of the affine comparison square, on a K-flat complex.** -/
-theorem cmp_comp_of_kFlat (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) :
-    (dpb (Spec.map h)).map (cmp g (DerivedCategory.Q.obj P)) ≫
-        cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.cmp_comp_of_kFlat (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) :
+    (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map (Stacks.AlgebraicGeometry.StandardModel.cmp g (DerivedCategory.Q.obj P)) ≫
+        Stacks.AlgebraicGeometry.StandardModel.cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj
           (DerivedCategory.Q.obj P)) ≫
-        (tilde.functor T).mapDerivedCategory.map (extComp g h (DerivedCategory.Q.obj P)) =
-      fcomp g h ((tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫
-        cmp (g ≫ h) (DerivedCategory.Q.obj P) := by
-  have hc : IsIso (extComparison (g ≫ h) P) :=
+        (tilde.functor T).mapDerivedCategory.map (Stacks.AlgebraicGeometry.StandardModel.extComp g h (DerivedCategory.Q.obj P)) =
+      Stacks.AlgebraicGeometry.StandardModel.fcomp g h ((tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫
+        Stacks.AlgebraicGeometry.StandardModel.cmp (g ≫ h) (DerivedCategory.Q.obj P) := by
+  have hc : IsIso (Stacks.AlgebraicGeometry.StandardModel.extComparison (g ≫ h) P) :=
     (totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).comparison_isIso_of_kFlat P hP
-  have hf : IsIso (tildeFactor T
+  have hf : IsIso (Stacks.AlgebraicGeometry.StandardModel.tildeFactor T
       (((ModuleCat.extendScalars.{u, u, u} (g ≫ h).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P)) := by
-    rw [tildeFactor]; infer_instance
-  rw [← cancel_mono ((tilde.functor T).mapDerivedCategory.map (extComparison (g ≫ h) P) ≫
-    tildeFactor T (((ModuleCat.extendScalars.{u, u, u} (g ≫ h).hom).mapHomologicalComplex
+    rw [Stacks.AlgebraicGeometry.StandardModel.tildeFactor]; infer_instance
+  rw [← cancel_mono ((tilde.functor T).mapDerivedCategory.map (Stacks.AlgebraicGeometry.StandardModel.extComparison (g ≫ h) P) ≫
+    Stacks.AlgebraicGeometry.StandardModel.tildeFactor T (((ModuleCat.extendScalars.{u, u, u} (g ≫ h).hom).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj P))]
   simp only [Category.assoc]
-  rw [cmp_fac (g ≫ h) P, reassoc_of% fcomp_naturality, reassoc_of% fcomp_fac,
-    ← Functor.map_comp, tpc_comp, Functor.map_comp, Functor.map_comp,
-    ← Functor.map_comp_assoc, extComp_fac, Functor.map_comp, Functor.map_comp, Category.assoc,
-    Category.assoc, tildeFactor_naturality, reassoc_of% cmp_naturality,
-    reassoc_of% cmp_fac h, ← Functor.map_comp_assoc, ← Functor.map_comp_assoc]
+  rw [Stacks.AlgebraicGeometry.StandardModel.cmp_fac (g ≫ h) P, reassoc_of% Stacks.AlgebraicGeometry.StandardModel.fcomp_naturality, reassoc_of% Stacks.AlgebraicGeometry.StandardModel.fcomp_fac,
+    ← Functor.map_comp, Stacks.AlgebraicGeometry.StandardModel.tpc_comp, Functor.map_comp, Functor.map_comp,
+    ← Functor.map_comp_assoc, Stacks.AlgebraicGeometry.StandardModel.extComp_fac, Functor.map_comp, Functor.map_comp, Category.assoc,
+    Category.assoc, Stacks.AlgebraicGeometry.StandardModel.tildeFactor_naturality, reassoc_of% Stacks.AlgebraicGeometry.StandardModel.cmp_naturality,
+    reassoc_of% Stacks.AlgebraicGeometry.StandardModel.cmp_fac h, ← Functor.map_comp_assoc, ← Functor.map_comp_assoc]
   simp only [Category.assoc]
-  rw [cmp_fac g P, Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
-    reassoc_of% pcoc_naturality]
+  rw [Stacks.AlgebraicGeometry.StandardModel.cmp_fac g P, Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
+    reassoc_of% Stacks.AlgebraicGeometry.StandardModel.pcoc_naturality]
 
 /-- Naturality of the composition isomorphism `extComp g h` in the derived-category object. -/
-theorem extComp_naturality {X Y : DerivedCategory (ModuleCat.{u} R)} (γ : X ⟶ Y) :
-    extComp g h X ≫ (totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).functor.map γ =
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.extComp_naturality {X Y : DerivedCategory (ModuleCat.{u} R)} (γ : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.StandardModel.extComp g h X ≫ (totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).functor.map γ =
       (totalDerivedExtensionScalars.{u, u, u} h.hom).functor.map
-          ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.map γ) ≫ extComp g h Y :=
-  ((PseudoCoherence.derivedExtensionScalarsComp.{u, u} g.hom h.hom).hom.naturality γ).symm
+          ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.map γ) ≫ Stacks.AlgebraicGeometry.StandardModel.extComp g h Y :=
+  ((Stacks.PseudoCoherence.derivedExtensionScalarsComp.{u, u} g.hom h.hom).hom.naturality γ).symm
 
 /-- **The composition cocycle of the affine comparison square of Stacks 08DW.** For ring maps
 `g : R ⟶ S` and `h : S ⟶ T` and `M ∈ D(R)`, the comparison for `g` pulled back along `Spec h`,
 followed by the comparison for `h` and the composition isomorphism of derived extension of
 scalars, is the composition isomorphism of Stacks 0D5S followed by the comparison for
 `g ≫ h`. -/
-theorem cmp_comp (M : DerivedCategory (ModuleCat.{u} R)) :
-    (dpb (Spec.map h)).map (cmp g M) ≫
-        cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj M) ≫
-        (tilde.functor T).mapDerivedCategory.map (extComp g h M) =
-      fcomp g h ((tilde.functor R).mapDerivedCategory.obj M) ≫ cmp (g ≫ h) M := by
-  obtain ⟨P, hP, ⟨e⟩⟩ := CochainComplex.KFlat.exists_kFlat_representative M
-  have key := cmp_comp_of_kFlat g h P hP
-  rw [← cancel_epi ((dpb (Spec.map h)).map ((dpb (Spec.map g)).map
+theorem _root_.Stacks.AlgebraicGeometry.StandardModel.cmp_comp (M : DerivedCategory (ModuleCat.{u} R)) :
+    (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map (Stacks.AlgebraicGeometry.StandardModel.cmp g M) ≫
+        Stacks.AlgebraicGeometry.StandardModel.cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj M) ≫
+        (tilde.functor T).mapDerivedCategory.map (Stacks.AlgebraicGeometry.StandardModel.extComp g h M) =
+      Stacks.AlgebraicGeometry.StandardModel.fcomp g h ((tilde.functor R).mapDerivedCategory.obj M) ≫ Stacks.AlgebraicGeometry.StandardModel.cmp (g ≫ h) M := by
+  obtain ⟨P, hP, ⟨e⟩⟩ := Stacks.CochainComplex.KFlat.exists_kFlat_representative M
+  have key := Stacks.AlgebraicGeometry.StandardModel.cmp_comp_of_kFlat g h P hP
+  rw [← cancel_epi ((Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map ((Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).map
     ((tilde.functor R).mapDerivedCategory.map e.hom)))]
-  have hL : (dpb (Spec.map h)).map ((dpb (Spec.map g)).map
+  have hL : (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map ((Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).map
         ((tilde.functor R).mapDerivedCategory.map e.hom)) ≫
-      (dpb (Spec.map h)).map (cmp g M) ≫
-        cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj M) ≫
-        (tilde.functor T).mapDerivedCategory.map (extComp g h M) =
-      ((dpb (Spec.map h)).map (cmp g (DerivedCategory.Q.obj P)) ≫
-        cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj
+      (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map (Stacks.AlgebraicGeometry.StandardModel.cmp g M) ≫
+        Stacks.AlgebraicGeometry.StandardModel.cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj M) ≫
+        (tilde.functor T).mapDerivedCategory.map (Stacks.AlgebraicGeometry.StandardModel.extComp g h M) =
+      ((Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map (Stacks.AlgebraicGeometry.StandardModel.cmp g (DerivedCategory.Q.obj P)) ≫
+        Stacks.AlgebraicGeometry.StandardModel.cmp h ((totalDerivedExtensionScalars.{u, u, u} g.hom).functor.obj
           (DerivedCategory.Q.obj P)) ≫
-        (tilde.functor T).mapDerivedCategory.map (extComp g h (DerivedCategory.Q.obj P))) ≫
+        (tilde.functor T).mapDerivedCategory.map (Stacks.AlgebraicGeometry.StandardModel.extComp g h (DerivedCategory.Q.obj P))) ≫
         (tilde.functor T).mapDerivedCategory.map
           ((totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).functor.map e.hom) := by
     simp only [Category.assoc]
-    rw [← Functor.map_comp, extComp_naturality, Functor.map_comp, reassoc_of% cmp_naturality,
-      ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, cmp_naturality]
-  have hR : (dpb (Spec.map h)).map ((dpb (Spec.map g)).map
+    rw [← Functor.map_comp, Stacks.AlgebraicGeometry.StandardModel.extComp_naturality, Functor.map_comp, reassoc_of% Stacks.AlgebraicGeometry.StandardModel.cmp_naturality,
+      ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, Stacks.AlgebraicGeometry.StandardModel.cmp_naturality]
+  have hR : (Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map h)).map ((Stacks.AlgebraicGeometry.StandardModel.dpb (Spec.map g)).map
         ((tilde.functor R).mapDerivedCategory.map e.hom)) ≫
-      fcomp g h ((tilde.functor R).mapDerivedCategory.obj M) ≫ cmp (g ≫ h) M =
-      (fcomp g h ((tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫
-        cmp (g ≫ h) (DerivedCategory.Q.obj P)) ≫
+      Stacks.AlgebraicGeometry.StandardModel.fcomp g h ((tilde.functor R).mapDerivedCategory.obj M) ≫ Stacks.AlgebraicGeometry.StandardModel.cmp (g ≫ h) M =
+      (Stacks.AlgebraicGeometry.StandardModel.fcomp g h ((tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj P)) ≫
+        Stacks.AlgebraicGeometry.StandardModel.cmp (g ≫ h) (DerivedCategory.Q.obj P)) ≫
         (tilde.functor T).mapDerivedCategory.map
           ((totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).functor.map e.hom) := by
     simp only [Category.assoc]
-    rw [cmp_naturality, ← reassoc_of% fcomp_naturality]
+    rw [Stacks.AlgebraicGeometry.StandardModel.cmp_naturality, ← reassoc_of% Stacks.AlgebraicGeometry.StandardModel.fcomp_naturality]
   rw [hL, hR, key]
 
 end Cocycle

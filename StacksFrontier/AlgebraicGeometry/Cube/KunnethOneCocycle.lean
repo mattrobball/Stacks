@@ -41,15 +41,17 @@ carrying the `K`-algebra structure of the structure morphism `t`, so that tensor
 * [Stacks Project, Tag 0BED](https://stacks.math.columbia.edu/tag/0BED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Cube
+open scoped _root_.AlgebraicGeometry
 
-variable {K : Type u} [Field K] {X Y Q : Scheme.{u}}
+variable {K : Type u} [Field K] {X Y Q : AlgebraicGeometry.Scheme.{u}}
 
 /-- The product `pX⁻¹ U ∩ pY⁻¹ V` of an open of `X` and an open of `Y` inside `Q`. -/
 noncomputable def box (pX : Q ⟶ X) (pY : Q ⟶ Y) (U : X.Opens) (V : Y.Opens) : Q.Opens :=
@@ -71,35 +73,35 @@ theorem box_le_snd (pX : Q ⟶ X) (pY : Q ⟶ Y) (U : X.Opens) (V : Y.Opens) :
   inf_le_right
 
 /-- Restriction of sections of a scheme along an inclusion of opens. -/
-abbrev res {T : Scheme.{u}} {A B : T.Opens} (h : B ≤ A) (s : Γ(T, A)) : Γ(T, B) :=
+abbrev res {T : AlgebraicGeometry.Scheme.{u}} {A B : T.Opens} (h : B ≤ A) (s : Γ(T, A)) : Γ(T, B) :=
   (T.presheaf.map (homOfLE h).op).hom s
 
 /-- Restricting twice is restricting once. -/
-theorem res_res {T : Scheme.{u}} {A B C : T.Opens} (h : B ≤ A) (h' : C ≤ B) (s : Γ(T, A)) :
+theorem res_res {T : AlgebraicGeometry.Scheme.{u}} {A B C : T.Opens} (h : B ≤ A) (h' : C ≤ B) (s : Γ(T, A)) :
     res h' (res h s) = res (h'.trans h) s := by
   simp only [res, ← CommRingCat.comp_apply, ← Functor.map_comp]
   rfl
 
 /-- Restriction along an equality of opens is injective. -/
-theorem res_injective_of_eq {T : Scheme.{u}} {A B : T.Opens} (h : B ≤ A) (e : A = B) :
+theorem res_injective_of_eq {T : AlgebraicGeometry.Scheme.{u}} {A B : T.Opens} (h : B ≤ A) (e : A = B) :
     Function.Injective (res h : Γ(T, A) → Γ(T, B)) := by
   subst e
   intro s t hst
   simpa [res] using hst
 
 /-- The sections of a `K`-scheme over an open, as a `K`-algebra through its structure morphism. -/
-def Sec {T : Scheme.{u}} (_t : T ⟶ Spec (.of K)) (U : T.Opens) : Type u := Γ(T, U)
+def Sec {T : AlgebraicGeometry.Scheme.{u}} (_t : T ⟶ AlgebraicGeometry.Spec (.of K)) (U : T.Opens) : Type u := Γ(T, U)
 
 section Sec
 
-variable {T : Scheme.{u}} (t : T ⟶ Spec (.of K))
+variable {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ AlgebraicGeometry.Spec (.of K))
 
 /-- `Sec t U` is the commutative ring `Γ(T, U)`. -/
 instance (U : T.Opens) : CommRing (Sec t U) := inferInstanceAs (CommRing Γ(T, U))
 
 /-- The structure map `K → Γ(T, U)`. -/
 noncomputable def structMap (U : T.Opens) : K →+* Γ(T, U) :=
-  ((Scheme.ΓSpecIso (.of K)).inv ≫ t.appLE ⊤ U (by simp)).hom
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ t.appLE ⊤ U (by simp)).hom
 
 /-- The `K`-algebra structure of `Sec t U` given by the structure morphism. -/
 noncomputable instance (U : T.Opens) : Algebra K (Sec t U) := (structMap t U).toAlgebra
@@ -113,8 +115,8 @@ noncomputable def resA {A B : T.Opens} (h : B ≤ A) : Sec t A →ₐ[K] Sec t B
   toRingHom := (T.presheaf.map (homOfLE h).op).hom
   commutes' k := by
     change (T.presheaf.map (homOfLE h).op).hom
-      (((Scheme.ΓSpecIso (.of K)).inv ≫ t.appLE ⊤ A _).hom k) = _
-    rw [← CommRingCat.comp_apply, Category.assoc, Scheme.Hom.appLE_map]
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ t.appLE ⊤ A _).hom k) = _
+    rw [← CommRingCat.comp_apply, Category.assoc, AlgebraicGeometry.Scheme.Hom.appLE_map]
     rfl
 
 /-- `resA` is restriction of sections. -/
@@ -122,29 +124,29 @@ theorem resA_apply {A B : T.Opens} (h : B ≤ A) (s : Sec t A) :
     resA t h s = res (T := T) h s := rfl
 
 /-- Pulling back sections along a morphism over `K`, as a map of `K`-algebras. -/
-noncomputable def pullA {T' : Scheme.{u}} (t' : T' ⟶ Spec (.of K)) (φ : T' ⟶ T)
+noncomputable def pullA {T' : AlgebraicGeometry.Scheme.{u}} (t' : T' ⟶ AlgebraicGeometry.Spec (.of K)) (φ : T' ⟶ T)
     (hφ : φ ≫ t = t') {A : T.Opens} {B : T'.Opens} (h : B ≤ φ ⁻¹ᵁ A) :
     Sec t A →ₐ[K] Sec t' B where
   toRingHom := (φ.appLE A B h).hom
   commutes' k := by
     subst hφ
-    change (φ.appLE A B h).hom (((Scheme.ΓSpecIso (.of K)).inv ≫ t.appLE ⊤ A _).hom k) = _
-    rw [← CommRingCat.comp_apply, Category.assoc, Scheme.Hom.appLE_comp_appLE]
+    change (φ.appLE A B h).hom (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ t.appLE ⊤ A _).hom k) = _
+    rw [← CommRingCat.comp_apply, Category.assoc, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
     rfl
 
 /-- `pullA` is the map on sections of the morphism. -/
-theorem pullA_apply {T' : Scheme.{u}} (t' : T' ⟶ Spec (.of K)) (φ : T' ⟶ T)
+theorem pullA_apply {T' : AlgebraicGeometry.Scheme.{u}} (t' : T' ⟶ AlgebraicGeometry.Spec (.of K)) (φ : T' ⟶ T)
     (hφ : φ ≫ t = t') {A : T.Opens} {B : T'.Opens} (h : B ≤ φ ⁻¹ᵁ A) (s : Sec t A) :
     pullA t t' φ hφ h s = (φ.appLE A B h).hom s := rfl
 
 /-- Pulling back commutes with restriction. -/
-theorem pullA_resA {T' : Scheme.{u}} (t' : T' ⟶ Spec (.of K)) (φ : T' ⟶ T)
+theorem pullA_resA {T' : AlgebraicGeometry.Scheme.{u}} (t' : T' ⟶ AlgebraicGeometry.Spec (.of K)) (φ : T' ⟶ T)
     (hφ : φ ≫ t = t') {A A' : T.Opens} {B B' : T'.Opens} (hA : A' ≤ A) (hB : B' ≤ B)
     (h : B ≤ φ ⁻¹ᵁ A) (h' : B' ≤ φ ⁻¹ᵁ A') (s : Sec t A) :
     pullA t t' φ hφ h' (resA t hA s) = resA t' hB (pullA t t' φ hφ h s) := by
   change (T.presheaf.map (homOfLE hA).op ≫ φ.appLE A' B' h').hom s =
     (φ.appLE A B h ≫ T'.presheaf.map (homOfLE hB).op).hom s
-  rw [Scheme.Hom.map_appLE, Scheme.Hom.appLE_map]
+  rw [AlgebraicGeometry.Scheme.Hom.map_appLE, AlgebraicGeometry.Scheme.Hom.appLE_map]
 
 /-- Restricting twice is restricting once. -/
 theorem resA_resA {A B C : T.Opens} (h : B ≤ A) (h' : C ≤ B) (s : Sec t A) :
@@ -155,7 +157,7 @@ end Sec
 
 section Helpers
 
-variable {T : Scheme.{u}} (t : T ⟶ Spec (.of K))
+variable {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ AlgebraicGeometry.Spec (.of K))
 
 /-- Restriction to the same open is the identity. -/
 theorem resA_refl {A : T.Opens} (s : Sec t A) : resA t (le_refl A) s = s := by
@@ -168,7 +170,7 @@ private theorem resA_refl_eq_id {A : T.Opens} : resA t (le_refl A) = AlgHom.id K
   AlgHom.ext (resA_refl t)
 
 /-- Pulling back along equal morphisms gives the same sections. -/
-theorem pullA_congr {T' : Scheme.{u}} (t' : T' ⟶ Spec (.of K)) {φ φ' : T' ⟶ T}
+theorem pullA_congr {T' : AlgebraicGeometry.Scheme.{u}} (t' : T' ⟶ AlgebraicGeometry.Spec (.of K)) {φ φ' : T' ⟶ T}
     (hφ : φ ≫ t = t') (e : φ = φ') {A : T.Opens} {B : T'.Opens} (h : B ≤ φ ⁻¹ᵁ A)
     (s : Sec t A) :
     pullA t t' φ hφ h s = pullA t t' φ' (e ▸ hφ) (e ▸ h) s := by
@@ -181,32 +183,32 @@ theorem pullA_id {A B : T.Opens} (h : B ≤ (𝟙 T) ⁻¹ᵁ A) (s : Sec t A) :
   rfl
 
 /-- Pulling back twice is pulling back along the composite. -/
-theorem pullA_pullA {T' T'' : Scheme.{u}} (t' : T' ⟶ Spec (.of K)) (t'' : T'' ⟶ Spec (.of K))
+theorem pullA_pullA {T' T'' : AlgebraicGeometry.Scheme.{u}} (t' : T' ⟶ AlgebraicGeometry.Spec (.of K)) (t'' : T'' ⟶ AlgebraicGeometry.Spec (.of K))
     (φ : T' ⟶ T) (ψ : T'' ⟶ T') (hφ : φ ≫ t = t') (hψ : ψ ≫ t' = t'') {A : T.Opens}
     {B : T'.Opens} {C : T''.Opens} (h : B ≤ φ ⁻¹ᵁ A) (h' : C ≤ ψ ⁻¹ᵁ B) (s : Sec t A) :
     pullA t' t'' ψ hψ h' (pullA t t' φ hφ h s) =
       pullA t t'' (ψ ≫ φ) (by rw [Category.assoc, hφ, hψ])
         (h'.trans ((TopologicalSpace.Opens.map ψ.base).map (homOfLE h)).le) s := by
   change (φ.appLE A B h ≫ ψ.appLE B C h').hom s = _
-  rw [Scheme.Hom.appLE_comp_appLE]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
   rfl
 
 /-- Pulling back preserves the constants `K`. -/
-theorem pullA_algebraMap {T' : Scheme.{u}} (t' : T' ⟶ Spec (.of K)) (φ : T' ⟶ T)
+theorem pullA_algebraMap {T' : AlgebraicGeometry.Scheme.{u}} (t' : T' ⟶ AlgebraicGeometry.Spec (.of K)) (φ : T' ⟶ T)
     (hφ : φ ≫ t = t') {A : T.Opens} {B : T'.Opens} (h : B ≤ φ ⁻¹ᵁ A) (k : K) :
     pullA t t' φ hφ h (algebraMap K _ k) = algebraMap K _ k :=
   (pullA t t' φ hφ h).commutes k
 
 /-- On a separated `K`-scheme the intersection of two affine opens is affine. -/
-theorem isAffineOpen_inf [IsSeparated t] {A B : T.Opens} (hA : IsAffineOpen A)
-    (hB : IsAffineOpen B) : IsAffineOpen (A ⊓ B) :=
-  (isAffineHom_diagonal_iff (f := t)).mp inferInstance ⊤ (isAffineOpen_top _) A (by simp) B
+theorem isAffineOpen_inf [AlgebraicGeometry.IsSeparated t] {A B : T.Opens} (hA : AlgebraicGeometry.IsAffineOpen A)
+    (hB : AlgebraicGeometry.IsAffineOpen B) : AlgebraicGeometry.IsAffineOpen (A ⊓ B) :=
+  (AlgebraicGeometry.isAffineHom_diagonal_iff (f := t)).mp inferInstance ⊤ (AlgebraicGeometry.isAffineOpen_top _) A (by simp) B
     (by simp) hA hB
 
 /-- **A compatible family of sections of a proper geometrically integral `K`-scheme over an open
 cover is a constant.** It glues to a global section, and the global sections are `K`
 (Tag 0BUG). -/
-theorem exists_eq_algebraMap_of_compatible [IsProper t] [GeometricallyIntegral t] {I : Type*}
+theorem exists_eq_algebraMap_of_compatible [AlgebraicGeometry.IsProper t] [AlgebraicGeometry.GeometricallyIntegral t] {I : Type*}
     (A : I → T.Opens) (hA : (⊤ : T.Opens) = ⨆ i, A i) (e : ∀ i, Sec t (A i))
     (h : ∀ i j, resA t (inf_le_left : A i ⊓ A j ≤ A i) (e i) = resA t inf_le_right (e j)) :
     ∃ k : K, ∀ i, e i = algebraMap K _ k := by
@@ -214,35 +216,35 @@ theorem exists_eq_algebraMap_of_compatible [IsProper t] [GeometricallyIntegral t
     (fun i => homOfLE le_top) hA.le e (fun i j => h i j)
   have := isIso_globalSections_of_geometricallyIntegral K t
   obtain ⟨k, hk⟩ :=
-    (ConcreteCategory.bijective_of_isIso ((Scheme.ΓSpecIso (.of K)).inv ≫ t.appTop)).2 s
+    (ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ t.appTop)).2 s
   refine ⟨k, fun i => ?_⟩
   rw [← hs i, ← hk]
   rfl
 
 /-- The identification `Γ(Spec K, 𝒪) = K`, as a map of `K`-algebras. -/
-noncomputable def evalSpec : Sec (𝟙 (Spec (.of K))) ⊤ →ₐ[K] K where
-  toRingHom := (Scheme.ΓSpecIso (.of K)).hom.hom
+noncomputable def evalSpec : Sec (𝟙 (AlgebraicGeometry.Spec (.of K))) ⊤ →ₐ[K] K where
+  toRingHom := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom.hom
   commutes' k := by
-    change ((Scheme.ΓSpecIso (.of K)).inv ≫ (Spec (.of K)).presheaf.map (𝟙 _) ≫
-      (Scheme.ΓSpecIso (.of K)).hom).hom k = k
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (AlgebraicGeometry.Spec (.of K)).presheaf.map (𝟙 _) ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom).hom k = k
     rw [CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id]
     rfl
 
 /-- Every section of `Spec K` is the constant it evaluates to. -/
-theorem algebraMap_evalSpec (w : Sec (𝟙 (Spec (.of K))) ⊤) :
+theorem algebraMap_evalSpec (w : Sec (𝟙 (AlgebraicGeometry.Spec (.of K))) ⊤) :
     algebraMap K _ (evalSpec w) = w := by
-  change ((Scheme.ΓSpecIso (.of K)).hom ≫ (Scheme.ΓSpecIso (.of K)).inv ≫
-    (Spec (.of K)).presheaf.map (𝟙 _)).hom w = w
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫
+    (AlgebraicGeometry.Spec (.of K)).presheaf.map (𝟙 _)).hom w = w
   rw [CategoryTheory.Functor.map_id, Category.comp_id, Iso.hom_inv_id]
   rfl
 
 /-- Evaluation of sections at a `K`-point. -/
-noncomputable def evalAt (x : Spec (.of K) ⟶ T) (hx : x ≫ t = 𝟙 _) {A : T.Opens}
+noncomputable def evalAt (x : AlgebraicGeometry.Spec (.of K) ⟶ T) (hx : x ≫ t = 𝟙 _) {A : T.Opens}
     (hA : ⊤ ≤ x ⁻¹ᵁ A) : Sec t A →ₐ[K] K :=
   evalSpec.comp (pullA t (𝟙 _) x hx hA)
 
 /-- Pulling back along `T' ⟶ Spec K ⟶ T` through a `K`-point is evaluation at the point. -/
-theorem pullA_comp_point {T' : Scheme.{u}} (t' : T' ⟶ Spec (.of K)) (x : Spec (.of K) ⟶ T)
+theorem pullA_comp_point {T' : AlgebraicGeometry.Scheme.{u}} (t' : T' ⟶ AlgebraicGeometry.Spec (.of K)) (x : AlgebraicGeometry.Spec (.of K) ⟶ T)
     (hx : x ≫ t = 𝟙 _) {A : T.Opens} (hA : ⊤ ≤ x ⁻¹ᵁ A) {B : T'.Opens}
     (h : B ≤ (t' ≫ x) ⁻¹ᵁ A) (s : Sec t A) :
     pullA t t' (t' ≫ x) (by rw [Category.assoc, hx, Category.comp_id]) h s =
@@ -256,7 +258,7 @@ end Helpers
 
 section Cech
 
-variable {T : Scheme.{u}} (t : T ⟶ Spec (.of K)) {I : Type*} (U : I → T.Opens)
+variable {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ AlgebraicGeometry.Spec (.of K)) {I : Type*} (U : I → T.Opens)
 
 /-- The Čech differential `C⁰ → C¹` of `𝒪` on a family of opens. -/
 noncomputable def cechD₀ : (∀ a, Sec t (U a)) →ₗ[K] ∀ p : I × I, Sec t (U p.1 ⊓ U p.2) :=
@@ -312,7 +314,7 @@ theorem cechD₀_one : cechD₀ t U (fun _ => 1) = 0 := by
 
 /-- On a proper geometrically integral `K`-scheme, a Čech `0`-cocycle for an open cover is a
 constant. -/
-theorem exists_eq_smul_of_cechD₀_eq_zero [IsProper t] [GeometricallyIntegral t]
+theorem exists_eq_smul_of_cechD₀_eq_zero [AlgebraicGeometry.IsProper t] [AlgebraicGeometry.GeometricallyIntegral t]
     (hU : (⊤ : T.Opens) = ⨆ a, U a) (e : ∀ a, Sec t (U a)) (he : cechD₀ t U e = 0) :
     ∃ k : K, e = k • fun _ => 1 := by
   obtain ⟨k, hk⟩ := exists_eq_algebraMap_of_compatible t U hU e fun a a' => by
@@ -339,7 +341,7 @@ end Cech
 
 section Square
 
-variable {f : X ⟶ Spec (.of K)} {g : Y ⟶ Spec (.of K)} {pX : Q ⟶ X} {pY : Q ⟶ Y}
+variable {f : X ⟶ AlgebraicGeometry.Spec (.of K)} {g : Y ⟶ AlgebraicGeometry.Spec (.of K)} {pX : Q ⟶ X} {pY : Q ⟶ Y}
 
 /-- **The Künneth map on a box**, followed by restriction to an open `O` of the box:
 `s ⊗ t ↦ (p^* s · q^* t)|_O`. -/
@@ -374,8 +376,8 @@ theorem kunneth_map (hw : pX ≫ f = pY ≫ g) {U U' : X.Opens} {V V' : Y.Opens}
 
 /-- **The Künneth map is bijective on a product of affine opens.** -/
 theorem kunneth_bijective (hsq : IsPullback pX pY f g) {U : X.Opens} {V : Y.Opens}
-    (hU : IsAffineOpen U)
-    (hV : IsAffineOpen V) (O : Q.Opens) (hO : O = box pX pY U V) :
+    (hU : AlgebraicGeometry.IsAffineOpen U)
+    (hV : AlgebraicGeometry.IsAffineOpen V) (O : Q.Opens) (hO : O = box pX pY U V) :
     Function.Bijective (kunneth hsq.w U V O hO.le) := by
   have hw := hsq.w
   let : Algebra (Sec f U) (Sec (pX ≫ f) O) :=
@@ -390,12 +392,12 @@ theorem kunneth_bijective (hsq : IsPullback pX pY f g) {U : X.Opens} {V : Y.Open
     IsScalarTower.of_algebraMap_eq fun k =>
       ((pullA g (pX ≫ f) pY hw.symm _).commutes k).symm
   have H := isPushout_appLE_of_isPullback hsq
-    (isAffineOpen_top (Spec (.of K))) hU (by simp) hV (by simp) hO
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of K))) hU (by simp) hV (by simp) hO
   have H' : IsPushout (CommRingCat.ofHom (algebraMap K (Sec f U)))
       (CommRingCat.ofHom (algebraMap K (Sec g V)))
       (CommRingCat.ofHom (algebraMap (Sec f U) (Sec (pX ≫ f) O)))
       (CommRingCat.ofHom (algebraMap (Sec g V) (Sec (pX ≫ f) O))) :=
-    H.of_iso (Scheme.ΓSpecIso (.of K)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
+    H.of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
       (by ext; simp [algebraMap_sec, structMap]; rfl)
       (by ext; simp [algebraMap_sec, structMap]; rfl)
       (by ext; rfl) (by ext; rfl)
@@ -416,39 +418,39 @@ section Faces
 variable (hsq : IsPullback pX pY f g)
 
 /-- The face `X ≅ X × {y}` of `Q = X ×_K Y` through a `K`-point `y` of `Y`. -/
-noncomputable def faceX (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : X ⟶ Q :=
+noncomputable def faceX (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : X ⟶ Q :=
   hsq.lift (𝟙 X) (f ≫ y) (by rw [Category.id_comp, Category.assoc, hy, Category.comp_id])
 
 /-- The face `Y ≅ {x} × Y` of `Q = X ×_K Y` through a `K`-point `x` of `X`. -/
-noncomputable def faceY (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : Y ⟶ Q :=
+noncomputable def faceY (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : Y ⟶ Q :=
   hsq.lift (g ≫ x) (𝟙 Y) (by rw [Category.id_comp, Category.assoc, hx, Category.comp_id])
 
 /-- The face `X × {y}` is a section of the first projection. -/
-theorem faceX_fst (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : faceX hsq y hy ≫ pX = 𝟙 X :=
+theorem faceX_fst (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : faceX hsq y hy ≫ pX = 𝟙 X :=
   hsq.lift_fst _ _ _
 
 /-- The face `X × {y}` maps to `Y` through `y`. -/
-theorem faceX_snd (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : faceX hsq y hy ≫ pY = f ≫ y :=
+theorem faceX_snd (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : faceX hsq y hy ≫ pY = f ≫ y :=
   hsq.lift_snd _ _ _
 
 /-- The face `{x} × Y` maps to `X` through `x`. -/
-theorem faceY_fst (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : faceY hsq x hx ≫ pX = g ≫ x :=
+theorem faceY_fst (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : faceY hsq x hx ≫ pX = g ≫ x :=
   hsq.lift_fst _ _ _
 
 /-- The face `{x} × Y` is a section of the second projection. -/
-theorem faceY_snd (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : faceY hsq x hx ≫ pY = 𝟙 Y :=
+theorem faceY_snd (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : faceY hsq x hx ≫ pY = 𝟙 Y :=
   hsq.lift_snd _ _ _
 
 /-- The face `X × {y}` is a morphism over `K`. -/
-theorem faceX_pr (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : faceX hsq y hy ≫ pX ≫ f = f := by
+theorem faceX_pr (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) : faceX hsq y hy ≫ pX ≫ f = f := by
   rw [← Category.assoc, faceX_fst, Category.id_comp]
 
 /-- The face `{x} × Y` is a morphism over `K`. -/
-theorem faceY_pr (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : faceY hsq x hx ≫ pX ≫ f = g := by
+theorem faceY_pr (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) : faceY hsq x hx ≫ pX ≫ f = g := by
   rw [← Category.assoc, faceY_fst, Category.assoc, hx, Category.comp_id]
 
 /-- The face `X × {y}` meets a box `A × B` with `y ∈ B` in `A`. -/
-theorem le_faceX_preimage (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) {A : X.Opens}
+theorem le_faceX_preimage (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) {A : X.Opens}
     {B : Y.Opens} (hB : Set.range y ⊆ B) : A ≤ faceX hsq y hy ⁻¹ᵁ box pX pY A B := by
   intro p hp
   refine ⟨?_, ?_⟩
@@ -460,7 +462,7 @@ theorem le_faceX_preimage (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) {A : 
     exact hB ⟨_, rfl⟩
 
 /-- The face `{x} × Y` meets a box `A × B` with `x ∈ A` in `B`. -/
-theorem le_faceY_preimage (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) {A : X.Opens}
+theorem le_faceY_preimage (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) {A : X.Opens}
     {B : Y.Opens} (hA : Set.range x ⊆ A) : B ≤ faceY hsq x hx ⁻¹ᵁ box pX pY A B := by
   intro p hp
   refine ⟨?_, ?_⟩
@@ -472,13 +474,13 @@ theorem le_faceY_preimage (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) {A : 
     exact hp
 
 /-- A `K`-point lands in an open containing its image. -/
-theorem top_le_preimage_of_range {T : Scheme.{u}} (x : Spec (.of K) ⟶ T) {A : T.Opens}
+theorem top_le_preimage_of_range {T : AlgebraicGeometry.Scheme.{u}} (x : AlgebraicGeometry.Spec (.of K) ⟶ T) {A : T.Opens}
     (hA : Set.range x ⊆ A) : ⊤ ≤ x ⁻¹ᵁ A :=
   fun p _ => hA ⟨p, rfl⟩
 
 /-- **The Künneth map restricted to the face `X × {y}`** is evaluation of the second factor
 at `y`. -/
-theorem pullA_faceX_kunneth (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) {A A' : X.Opens}
+theorem pullA_faceX_kunneth (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) {A A' : X.Opens}
     {B : Y.Opens} (hB : Set.range y ⊆ B) {O : Q.Opens} (hO : O ≤ box pX pY A B)
     (hA' : A' ≤ faceX hsq y hy ⁻¹ᵁ O) (hA'A : A' ≤ A) (z : Sec f A ⊗[K] Sec g B) :
     pullA (pX ≫ f) f (faceX hsq y hy) (faceX_pr hsq y hy) hA' (kunneth hsq.w A B O hO z) =
@@ -497,7 +499,7 @@ theorem pullA_faceX_kunneth (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _) {A 
 
 /-- **The Künneth map restricted to the face `{x} × Y`** is evaluation of the first factor
 at `x`. -/
-theorem pullA_faceY_kunneth (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) {A : X.Opens}
+theorem pullA_faceY_kunneth (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) {A : X.Opens}
     {B B' : Y.Opens} (hA : Set.range x ⊆ A) {O : Q.Opens} (hO : O ≤ box pX pY A B)
     (hB' : B' ≤ faceY hsq x hx ⁻¹ᵁ O) (hB'B : B' ≤ B) (z : Sec f A ⊗[K] Sec g B) :
     pullA (pX ≫ f) g (faceY hsq x hx) (faceY_pr hsq x hx) hB' (kunneth hsq.w A B O hO z) =
@@ -536,8 +538,8 @@ theorem kunnethPi_apply (hw : pX ≫ f = pY ≫ g) {ι : Type*} (A : ι → X.Op
 /-- **The family Künneth map is bijective** on a finite family of products of affine opens. -/
 theorem kunnethPi_bijective (hsq : IsPullback pX pY f g) {ι : Type*} [Finite ι]
     (A : ι → X.Opens)
-    (B : Y.Opens) (O : ι → Q.Opens) (hA : ∀ i, IsAffineOpen (A i))
-    (hB : IsAffineOpen B) (hO : ∀ i, O i = box pX pY (A i) B) :
+    (B : Y.Opens) (O : ι → Q.Opens) (hA : ∀ i, AlgebraicGeometry.IsAffineOpen (A i))
+    (hB : AlgebraicGeometry.IsAffineOpen B) (hO : ∀ i, O i = box pX pY (A i) B) :
     Function.Bijective (kunnethPi hsq.w A B O fun i => (hO i).le) := by
   classical
   have := Fintype.ofFinite ι
@@ -651,11 +653,11 @@ theorem rid_lTensor_apply {ι : Type*} {M : ι → Type*} [∀ i, AddCommGroup (
 /-- The intersection of two opens `W` is a box. -/
 theorem W_inf_W {I J : Type*} (U : I → X.Opens) (V : J → Y.Opens) (s t : I × J) :
     W pX pY U V s ⊓ W pX pY U V t = box pX pY (U s.1 ⊓ U t.1) (V s.2 ⊓ V t.2) := by
-  simp only [W, box, Scheme.Hom.preimage_inf]
+  simp only [W, box, AlgebraicGeometry.Scheme.Hom.preimage_inf]
   ac_rfl
 
 /-- The face `X × {y}` meets `W (a, b₀) ∩ W (a', b₀)` in `U a ∩ U a'` when `y ∈ V b₀`. -/
-theorem le_faceX_preimage_W (hsq : IsPullback pX pY f g) {y : Spec (.of K) ⟶ Y}
+theorem le_faceX_preimage_W (hsq : IsPullback pX pY f g) {y : AlgebraicGeometry.Spec (.of K) ⟶ Y}
     (hy : y ≫ g = 𝟙 _) {I J : Type*}
     (U : I → X.Opens) (V : J → Y.Opens) {b₀ : J} (hyb : Set.range y ⊆ V b₀) (a a' : I) :
     U a ⊓ U a' ≤ faceX hsq y hy ⁻¹ᵁ (W pX pY U V (a, b₀) ⊓ W pX pY U V (a', b₀)) := by
@@ -663,7 +665,7 @@ theorem le_faceX_preimage_W (hsq : IsPullback pX pY f g) {y : Spec (.of K) ⟶ Y
   exact le_faceX_preimage hsq y hy hyb
 
 /-- The face `{x} × Y` meets `W (a₀, b) ∩ W (a₀, b')` in `V b ∩ V b'` when `x ∈ U a₀`. -/
-theorem le_faceY_preimage_W (hsq : IsPullback pX pY f g) {x : Spec (.of K) ⟶ X}
+theorem le_faceY_preimage_W (hsq : IsPullback pX pY f g) {x : AlgebraicGeometry.Spec (.of K) ⟶ X}
     (hx : x ≫ f = 𝟙 _) {I J : Type*}
     (U : I → X.Opens) (V : J → Y.Opens) {a₀ : I} (hxa : Set.range x ⊆ U a₀) (b b' : J) :
     V b ⊓ V b' ≤ faceY hsq x hx ⁻¹ᵁ (W pX pY U V (a₀, b) ⊓ W pX pY U V (a₀, b')) := by
@@ -674,7 +676,7 @@ end Components
 
 /-- Prove an equality of finite intersections of the opens `W` and boxes pointwise. -/
 macro "opens_eq" : tactic => `(tactic| (
-  simp only [W, box, Scheme.Hom.preimage_inf]
+  simp only [W, box, _root_.AlgebraicGeometry.Scheme.Hom.preimage_inf]
   ext p
   simp only [TopologicalSpace.Opens.coe_inf, Set.mem_inter_iff, SetLike.mem_coe]
   tauto))
@@ -683,7 +685,8 @@ macro "opens_eq" : tactic => `(tactic| (
 macro "opens_le" : tactic => `(tactic| (
   rw [IsMemLE.le_iff_mem_imp_mem]
   intro p hp
-  simp only [W, box, Scheme.Hom.preimage_inf, TopologicalSpace.Opens.mem_inf] at hp ⊢
+  simp only [W, box, _root_.AlgebraicGeometry.Scheme.Hom.preimage_inf,
+    TopologicalSpace.Opens.mem_inf] at hp ⊢
   tauto))
 
 section Boxes
@@ -720,12 +723,12 @@ section Main
 
 section Steps
 
-variable {f : X ⟶ Spec (.of K)} {g : Y ⟶ Spec (.of K)} {pX : Q ⟶ X} {pY : Q ⟶ Y}
+variable {f : X ⟶ AlgebraicGeometry.Spec (.of K)} {g : Y ⟶ AlgebraicGeometry.Spec (.of K)} {pX : Q ⟶ X} {pY : Q ⟶ Y}
   (hsq : IsPullback pX pY f g) {I J : Type*} (U : I → X.Opens) (V : J → Y.Opens)
 
 /-- The Künneth components over `V b` of a Čech `1`-cocycle are killed by `cechD₁`. -/
-theorem rTensor_cechD₁_eq_zero [Finite I] [IsSeparated f]
-    (hUa : ∀ a, IsAffineOpen (U a)) {b : J} (hVb : IsAffineOpen (V b))
+theorem rTensor_cechD₁_eq_zero [Finite I] [AlgebraicGeometry.IsSeparated f]
+    (hUa : ∀ a, AlgebraicGeometry.IsAffineOpen (U a)) {b : J} (hVb : AlgebraicGeometry.IsAffineOpen (V b))
     {c : ∀ s t : I × J, Sec (pX ≫ f) (W pX pY U V s ⊓ W pX pY U V t)}
     (hc : ∀ s t r,
       resA (pX ≫ f) (inf_le_left : W pX pY U V s ⊓ W pX pY U V t ⊓ W pX pY U V r ≤ _) (c s t) +
@@ -750,8 +753,8 @@ theorem rTensor_cechD₁_eq_zero [Finite I] [IsSeparated f]
 
 /-- The Künneth components of a Čech `1`-cocycle over `V b`, `V b'` and `V b ∩ V b'` satisfy the
 mixed cocycle condition of the double complex. -/
-theorem lTensor_sub_lTensor_eq_rTensor_cechD₀ [Finite I] [IsSeparated f]
-    (hUa : ∀ a, IsAffineOpen (U a)) {b b' : J} (hVbb' : IsAffineOpen (V b ⊓ V b'))
+theorem lTensor_sub_lTensor_eq_rTensor_cechD₀ [Finite I] [AlgebraicGeometry.IsSeparated f]
+    (hUa : ∀ a, AlgebraicGeometry.IsAffineOpen (U a)) {b b' : J} (hVbb' : AlgebraicGeometry.IsAffineOpen (V b ⊓ V b'))
     {c : ∀ s t : I × J, Sec (pX ≫ f) (W pX pY U V s ⊓ W pX pY U V t)}
     (hc : ∀ s t r,
       resA (pX ≫ f) (inf_le_left : W pX pY U V s ⊓ W pX pY U V t ⊓ W pX pY U V r ≤ _) (c s t) +
@@ -792,7 +795,7 @@ theorem lTensor_sub_lTensor_eq_rTensor_cechD₀ [Finite I] [IsSeparated f]
 
 /-- A Čech `1`-cocycle whose restriction to the face `X × {y}` is a coboundary has Künneth
 components over `V b₀` whose evaluation at `y` is a `cechD₀`-coboundary. -/
-theorem exists_lTensor_evalAt_eq_rTensor_cechD₀ (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _)
+theorem exists_lTensor_evalAt_eq_rTensor_cechD₀ (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _)
     {b₀ : J} (hyb : Set.range y ⊆ V b₀)
     {c : ∀ s t : I × J, Sec (pX ≫ f) (W pX pY U V s ⊓ W pX pY U V t)}
     (hX : ∃ e : ∀ a, Γ(X, U a), ∀ a a',
@@ -823,7 +826,7 @@ theorem exists_lTensor_evalAt_eq_rTensor_cechD₀ (y : Spec (.of K) ⟶ Y) (hy :
 
 /-- A Čech `1`-cocycle whose restriction to the face `{x} × Y` is a coboundary has Künneth
 components over `V b ∩ V b'` whose evaluation at `x` is a Čech coboundary on `Y`. -/
-theorem exists_lid_rTensor_evalAt_eq (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) {a₀ : I}
+theorem exists_lid_rTensor_evalAt_eq (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) {a₀ : I}
     (hxa : Set.range x ⊆ U a₀)
     {c : ∀ s t : I × J, Sec (pX ≫ f) (W pX pY U V s ⊓ W pX pY U V t)}
     (hY : ∃ e : ∀ b, Γ(Y, V b), ∀ b b',
@@ -912,12 +915,12 @@ cover by the boxes `W (a, b) = U_a × V_b` whose restrictions to the two faces `
 
 Restrictions are `AlgebraicGeometry.Cube.res`; the pullback of a section to a face is `appLE`
 along `faceX hsq y hy : X ⟶ X ×_K Y` and `faceY hsq x hx : Y ⟶ X ×_K Y`. -/
-theorem exists_coboundary_of_faces {f : X ⟶ Spec (.of K)} {g : Y ⟶ Spec (.of K)}
-    [IsProper f] [GeometricallyIntegral f] [IsProper g] [GeometricallyIntegral g]
+theorem exists_coboundary_of_faces {f : X ⟶ AlgebraicGeometry.Spec (.of K)} {g : Y ⟶ AlgebraicGeometry.Spec (.of K)}
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyIntegral f] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.GeometricallyIntegral g]
     {pX : Q ⟶ X} {pY : Q ⟶ Y} (hsq : IsPullback pX pY f g)
-    (x : Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _)
+    (x : AlgebraicGeometry.Spec (.of K) ⟶ X) (hx : x ≫ f = 𝟙 _) (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) (hy : y ≫ g = 𝟙 _)
     {I J : Type u} [Finite I] [Finite J] (U : I → X.Opens) (V : J → Y.Opens)
-    (hUa : ∀ a, IsAffineOpen (U a)) (hVa : ∀ b, IsAffineOpen (V b))
+    (hUa : ∀ a, AlgebraicGeometry.IsAffineOpen (U a)) (hVa : ∀ b, AlgebraicGeometry.IsAffineOpen (V b))
     (hU : (⊤ : X.Opens) = ⨆ a, U a) (hV : (⊤ : Y.Opens) = ⨆ b, V b)
     (a₀ : I) (hxa : Set.range x ⊆ U a₀) (b₀ : J) (hyb : Set.range y ⊆ V b₀)
     (c : ∀ s t : I × J, Γ(Q, W pX pY U V s ⊓ W pX pY U V t))
@@ -941,7 +944,7 @@ theorem exists_coboundary_of_faces {f : X ⟶ Spec (.of K)} {g : Y ⟶ Spec (.of
       resA (pX ≫ f) (inf_le_left : W pX pY U V s ⊓ W pX pY U V t ⊓ W pX pY U V r ≤ _) (c' s t) +
         resA (pX ≫ f) (le_inf (inf_le_left.trans inf_le_right) inf_le_right) (c' t r) =
       resA (pX ≫ f) (le_inf (inf_le_left.trans inf_le_left) inf_le_right) (c' s r) := hc
-  have hVV : ∀ b b', IsAffineOpen (V b ⊓ V b') := fun b b' =>
+  have hVV : ∀ b b', AlgebraicGeometry.IsAffineOpen (V b ⊓ V b') := fun b b' =>
     isAffineOpen_inf g (hVa b) (hVa b')
   choose c₁₀ hc₁₀ using fun b => (kunnethPi_bijective hsq (fun p : I × I => U p.1 ⊓ U p.2) (V b)
     _ (fun p => isAffineOpen_inf f (hUa p.1) (hUa p.2)) (hVa b) (W_inf_W_snd U V b)).2
@@ -976,3 +979,4 @@ end Main
 end AlgebraicGeometry.Cube
 
 end
+end Stacks

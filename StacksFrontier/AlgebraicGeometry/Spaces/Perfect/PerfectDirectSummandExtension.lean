@@ -32,6 +32,7 @@ is a summand of `Q₁|_W`, hence of `(Q₁ ⊕ Q₁[1])|_W = Q₂|_W`.
 * [Stacks Project, Tag 09IT](https://stacks.math.columbia.edu/tag/09IT)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -43,13 +44,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
@@ -114,7 +116,7 @@ theorem isSummandOfPerfectRestriction_self {X : AlgebraicSpaces B S hS} {W : Sub
 /-- **The inductive step of Stacks 09IX.** Let `(W₁ ⊆ W₂, f : V ⟶ W₂)` be an elementary
 distinguished square of quasi-compact opens of `X` containing `W`, with `V` affine. If `P` is a
 summand of the restriction of a perfect object on `W₁`, it is one of a perfect object on `W₂`. -/
-theorem isSummandOfPerfectRestriction_step (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isSummandOfPerfectRestriction_step (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X : AlgebraicSpaces B S hS} (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {W : Subfunctor X.obj} (hW : IsOpenSubspace B S hS W)
     (P : DerivedCategory (Modules.{u, u} B S hS (openSubspaceSpace B S hS W hW).obj
@@ -191,7 +193,7 @@ is a direct summand of the restriction `Q|_W` of a perfect object `Q` of `D(𝒪
 The induction of Stacks 09IT on the quasi-compact opens containing `W`, with
 `AlgebraicGeometry.Space.isSummandOfPerfectRestriction_step` as the inductive step. -/
 @[stacks 09IX]
-theorem exists_isPerfect_retract_restrict (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isPerfect_retract_restrict (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (W : Subfunctor X.obj)
     (hW : IsOpenSubspace B S hS W) (hWqc : IsQuasiCompactSpace B S hS W.toFunctor)
@@ -231,3 +233,4 @@ theorem exists_isPerfect_retract_restrict (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

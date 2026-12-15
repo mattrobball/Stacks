@@ -88,13 +88,15 @@ open of `S`, so they are not `AlgebraicGeometry.BigFppfOver.opensObj` of anythin
 * [Stacks Project, Tag 0E91](https://stacks.math.columbia.edu/tag/0E91)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Subterminal objects of the big fppf category over `S` -/
 
@@ -102,7 +104,7 @@ namespace BigFppfOver
 
 /-- **An object of the big fppf category over `S` whose structure morphism is a monomorphism is
 subterminal**: there is at most one morphism to it from any object. -/
-theorem subsingleton_hom_of_mono_hom (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem subsingleton_hom_of_mono_hom (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Z T : BigFppfOver B S hS) (hT : Mono T.hom.hom) : Subsingleton (Z ⟶ T) := by
   refine ⟨fun f g => ?_⟩
   apply Over.OverMorphism.ext
@@ -113,79 +115,79 @@ end BigFppfOver
 
 /-! ### The system of overlaps `W ∩ U`, as schemes -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : S)
   (W₀ : AffineOpenNhds S s) (U : S.Opens)
 
 /-- **The diagram of the overlaps `W ∩ U`**, `W` running over the affine open neighbourhoods of
 `s` contained in `W₀`: the preimages of the trace of `U` on `W₀` along the transition morphisms of
 `AlgebraicGeometry.affineOpenNhdsDiagram`. -/
-noncomputable abbrev opensSpecStalkDiagram : Over W₀ ⥤ Scheme.{u} :=
-  opensDiagram (affineOpenNhdsDiagram S s) W₀ (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)
+noncomputable abbrev opensSpecStalkDiagram : Over W₀ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.opensDiagram (affineOpenNhdsDiagram S s) W₀ (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)
 
 /-- The overlap `W ∩ U` at the stage indexed by `j`, as an open of `W`. -/
 noncomputable abbrev opensSpecStalkStageOpen (j : Over W₀) :
     ((affineOpenNhdsDiagram S s).obj j.left).Opens :=
-  (affineOpenNhdsDiagram S s).map j.hom ⁻¹ᵁ (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)
+  (affineOpenNhdsDiagram S s).map j.hom ⁻¹ᵁ (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)
 
 /-- The apex of the scheme-level limit cone, as an open of `Spec 𝒪_{S, s}`.  By
 `AlgebraicGeometry.specStalkCone_π_preimage` it is `S.fromSpecStalk s ⁻¹ᵁ U`, the `V` of the
 tag, but not by `rfl`. -/
-noncomputable abbrev opensSpecStalkApexOpen : (Spec (S.presheaf.stalk s)).Opens :=
-  (specStalkCone S s).π.app W₀ ⁻¹ᵁ (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)
+noncomputable abbrev opensSpecStalkApexOpen : (AlgebraicGeometry.Spec (S.presheaf.stalk s)).Opens :=
+  (specStalkCone S s).π.app W₀ ⁻¹ᵁ (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)
 
 /-- The structure morphism to `S` of a stage `W ∩ U`: its open immersion into `W`, followed by the
 open immersion of `W` into `S`. -/
 noncomputable def opensSpecStalkStageHom (j : Over W₀) :
     (opensSpecStalkDiagram S s W₀ U).obj j ⟶ S :=
-  Scheme.Opens.ι ((affineOpenNhdsDiagram S s).map j.hom ⁻¹ᵁ
-      (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)) ≫
-    Scheme.Opens.ι (X := S) j.left.obj.val
+  AlgebraicGeometry.Scheme.Opens.ι ((affineOpenNhdsDiagram S s).map j.hom ⁻¹ᵁ
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)) ≫
+    AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val
 
 /-- The structure morphism to `S` of the apex `V = Spec 𝒪_{S, s} ∩ U`: its open immersion into
 `Spec 𝒪_{S, s}`, followed by `AlgebraicGeometry.Scheme.fromSpecStalk`. -/
 noncomputable def opensSpecStalkApexHom :
     (opensSpecStalkApexOpen S s W₀ U).toScheme ⟶ S :=
-  Scheme.Opens.ι ((specStalkCone S s).π.app W₀ ⁻¹ᵁ
-      (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)) ≫ S.fromSpecStalk s
+  AlgebraicGeometry.Scheme.Opens.ι ((specStalkCone S s).π.app W₀ ⁻¹ᵁ
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)) ≫ S.fromSpecStalk s
 
 /-- The structure morphism of a stage is a monomorphism, being a composite of two open
 immersions. -/
 instance mono_opensSpecStalkStageHom (j : Over W₀) :
     Mono (opensSpecStalkStageHom S s W₀ U j) := by
-  have h₁ : Mono (Scheme.Opens.ι ((affineOpenNhdsDiagram S s).map j.hom ⁻¹ᵁ
-      (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U))) := inferInstance
-  have h₂ : Mono (Scheme.Opens.ι (X := S) j.left.obj.val) := inferInstance
+  have h₁ : Mono (AlgebraicGeometry.Scheme.Opens.ι ((affineOpenNhdsDiagram S s).map j.hom ⁻¹ᵁ
+      (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U))) := inferInstance
+  have h₂ : Mono (AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val) := inferInstance
   exact mono_comp' h₁ h₂
 
 /-- For `g : X ⟶ Y` and `h : Y ⟶ Z` with `g ≫ h = k`, the restriction `g.resLE V V' e` followed
 by the inclusion of `V` and by `h` equals the inclusion of `V'` followed by `k`. -/
-theorem resLE_comp_ι_comp {X Y Z : Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens) (V' : X.Opens)
+theorem resLE_comp_ι_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens) (V' : X.Opens)
     (e : V' ≤ g ⁻¹ᵁ V) (h : Y ⟶ Z) (k : X ⟶ Z) (hk : g ≫ h = k) :
-    g.resLE V V' e ≫ Scheme.Opens.ι V ≫ h = Scheme.Opens.ι V' ≫ k := by
-  rw [Scheme.Hom.resLE_comp_ι_assoc, hk]
+    g.resLE V V' e ≫ AlgebraicGeometry.Scheme.Opens.ι V ≫ h = AlgebraicGeometry.Scheme.Opens.ι V' ≫ k := by
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, hk]
 
 /-- A transition morphism of the system of overlaps is a morphism over `S`. -/
 theorem opensSpecStalkDiagram_map_comp_stageHom {j k : Over W₀} (f : j ⟶ k) :
     (opensSpecStalkDiagram S s W₀ U).map f ≫ opensSpecStalkStageHom S s W₀ U k =
       opensSpecStalkStageHom S s W₀ U j := by
-  have hι : (affineOpenNhdsDiagram S s).map f.left ≫ Scheme.Opens.ι (X := S) k.left.obj.val =
-      Scheme.Opens.ι (X := S) j.left.obj.val := by
+  have hι : (affineOpenNhdsDiagram S s).map f.left ≫ AlgebraicGeometry.Scheme.Opens.ι (X := S) k.left.obj.val =
+      AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val := by
     rw [affineOpenNhdsDiagram_map]
-    exact Scheme.homOfLE_ι S _
-  rw [opensSpecStalkStageHom, opensSpecStalkStageHom, opensDiagram_map]
+    exact AlgebraicGeometry.Scheme.homOfLE_ι S _
+  rw [opensSpecStalkStageHom, opensSpecStalkStageHom, AlgebraicGeometry.opensDiagram_map]
   exact resLE_comp_ι_comp _ _ _ _ _ _ hι
 
 /-- A leg of the scheme-level limit cone is a morphism over `S`. -/
 theorem opensCone_π_app_comp_stageHom (j : Over W₀) :
-    (opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
-          (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).π.app j ≫
+    (AlgebraicGeometry.opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
+          (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).π.app j ≫
         opensSpecStalkStageHom S s W₀ U j =
       opensSpecStalkApexHom S s W₀ U := by
-  have hι : (specStalkCone S s).π.app j.left ≫ Scheme.Opens.ι (X := S) j.left.obj.val =
+  have hι : (specStalkCone S s).π.app j.left ≫ AlgebraicGeometry.Scheme.Opens.ι (X := S) j.left.obj.val =
       S.fromSpecStalk s := by
     rw [specStalkCone_π_app]
-    exact Scheme.Opens.fromSpecStalkOfMem_ι _ s j.left.obj.property
-  rw [opensSpecStalkStageHom, opensSpecStalkApexHom, opensCone_π_app]
+    exact AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι _ s j.left.obj.property
+  rw [opensSpecStalkStageHom, opensSpecStalkApexHom, AlgebraicGeometry.opensCone_π_app]
   exact resLE_comp_ι_comp _ _ _ _ _ _ hι
 
 /-! ### The system of overlaps in the site -/
@@ -202,7 +204,7 @@ include hS in
 `Spec 𝒪_{S, s}`, which is itself one by
 `AlgebraicGeometry.BigFppfSite.contains_Spec_stalk_of_contains`. -/
 theorem contains_opensSpecStalkApexOpen :
-    B.Contains ((opensSpecStalkApexOpen S s W₀ U : Scheme.{u})) :=
+    B.Contains ((opensSpecStalkApexOpen S s W₀ U : AlgebraicGeometry.Scheme.{u})) :=
   B.contains_Spec_stalk_opens hS s (opensSpecStalkApexOpen S s W₀ U)
 
 /-- **The overlaps `W ∩ U` as a diagram in the big fppf category over `S`**: each is a scheme over
@@ -253,9 +255,9 @@ morphism in general.  It holds because the transition `W_j ∩ U ⟶ W_k ∩ U` 
 `W_j ⟶ W_k` along `W_k ∩ U ↪ W_k` — the pullback being `W_j ∩ (W_k ∩ U) = W_j ∩ U` because
 `W_j ⊆ W_k` — and `W_j ⟶ W_k` is a morphism of affine schemes. -/
 instance isAffineHom_toScheme_map_opensSpecStalkSiteDiagram_map {j k : Over W₀} (f : j ⟶ k) :
-    IsAffineHom ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map
       ((opensSpecStalkSiteDiagram B S hS s W₀ U).map f)) :=
-  inferInstanceAs (IsAffineHom ((opensSpecStalkDiagram S s W₀ U).map f))
+  inferInstanceAs (AlgebraicGeometry.IsAffineHom ((opensSpecStalkDiagram S s W₀ U).map f))
 
 /-- There is at most one morphism from an object of the big fppf category over `S` to a stage of
 the diagram of overlaps: the stage's structure morphism is a composite of open immersions. -/
@@ -288,7 +290,7 @@ canonical morphism `Spec 𝒪_{S, s} ⟶ S`.  This is the `V` of
 theorem toScheme_obj_opensSpecStalkSiteObj_eq :
     (BigFppfOver.toScheme B S hS).obj (opensSpecStalkSiteObj B S hS s W₀ U) =
       (S.fromSpecStalk s ⁻¹ᵁ U).toScheme :=
-  congrArg Scheme.Opens.toScheme (specStalkCone_π_preimage S s W₀ U)
+  congrArg AlgebraicGeometry.Scheme.Opens.toScheme (specStalkCone_π_preimage S s W₀ U)
 
 /-- The canonical morphism `V ⟶ W ∩ U` to a stage of the diagram of overlaps, as a morphism of the
 big fppf category over `S`. -/
@@ -298,8 +300,8 @@ noncomputable def opensSpecStalkSiteπ (j : Over W₀) :
     (ObjectProperty.homMk
       (X := B.obj (contains_opensSpecStalkApexOpen B S hS s W₀ U))
       (Y := B.obj (contains_opensSpecStalkDiagram_obj B S hS s W₀ U j))
-      ((opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
-        (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).π.app j))
+      ((AlgebraicGeometry.opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
+        (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).π.app j))
     (by
       apply ObjectProperty.hom_ext
       exact opensCone_π_app_comp_stageHom S s W₀ U j)
@@ -309,8 +311,8 @@ noncomputable def opensSpecStalkSiteπ (j : Over W₀) :
 @[simp]
 theorem toScheme_map_opensSpecStalkSiteπ (j : Over W₀) :
     (BigFppfOver.toScheme B S hS).map (opensSpecStalkSiteπ B S hS s W₀ U j) =
-      (opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
-        (Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).π.app j :=
+      (AlgebraicGeometry.opensCone (affineOpenNhdsDiagram S s) (specStalkCone S s) W₀
+        (AlgebraicGeometry.Scheme.Opens.ι (X := S) W₀.obj.val ⁻¹ᵁ U)).π.app j :=
   rfl
 
 /-- **The cone exhibiting `V = Spec 𝒪_{S, s} ∩ U` over the overlaps `W ∩ U` in the big fppf
@@ -435,3 +437,4 @@ noncomputable def isLimitMapConeOpensSpecStalkSiteCone :
 end AlgebraicGeometry
 
 end
+end Stacks

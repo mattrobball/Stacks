@@ -35,11 +35,13 @@ system constant at it over a one-object index.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The data and properties of an extension of a directed finite-type inverse system on a
 quasi-compact open subscheme `U ⊆ S`, with affine transition morphisms, to such a system on
@@ -50,8 +52,8 @@ reindexed original system, and `inclusion_compatibility`, `comparison_compatibil
 the two commutativities required in the Stacks statement. -/
 structure FiniteTypeApproximation
     {I : Type u} [Preorder I]
-    (D : Iᵒᵈ ⥤ Scheme.{u}) (S : Scheme.{u}) (U : S.Opens)
-    (p : (Functor.const Iᵒᵈ).obj (U : Scheme.{u}) ⟶ D) where
+    (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) (S : AlgebraicGeometry.Scheme.{u}) (U : S.Opens)
+    (p : (Functor.const Iᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ D) where
   /-- The directed preorder indexing the extended inverse system. -/
   indexType : Type u
   /-- The preorder on the new index type. -/
@@ -63,9 +65,9 @@ structure FiniteTypeApproximation
   /-- The order-preserving map from the new index preorder to the original one. -/
   index : indexType →o I
   /-- The inverse system approximating the ambient scheme. -/
-  ambient : indexTypeᵒᵈ ⥤ Scheme.{u}
+  ambient : indexTypeᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}
   /-- The compatible inverse system of open subschemes. -/
-  openPart : indexTypeᵒᵈ ⥤ Scheme.{u}
+  openPart : indexTypeᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}
   /-- The open immersion of the open subsystem into the ambient subsystem. -/
   inclusion : openPart ⟶ ambient
   /-- The stagewise identifications with the reindexed original inverse system. -/
@@ -73,22 +75,22 @@ structure FiniteTypeApproximation
   /-- The limiting cone from the ambient scheme. -/
   ambientCone : (Functor.const indexTypeᵒᵈ).obj S ⟶ ambient
   /-- The limiting cone from the given open subscheme. -/
-  openCone : (Functor.const indexTypeᵒᵈ).obj (U : Scheme.{u}) ⟶ openPart
+  openCone : (Functor.const indexTypeᵒᵈ).obj (U : AlgebraicGeometry.Scheme.{u}) ⟶ openPart
   /-- The transition morphisms of the ambient system are affine. -/
-  transition_affine : ∀ {j j' : indexTypeᵒᵈ} (f : j ⟶ j'), IsAffineHom (ambient.map f)
+  transition_affine : ∀ {j j' : indexTypeᵒᵈ} (f : j ⟶ j'), AlgebraicGeometry.IsAffineHom (ambient.map f)
   /-- Each stage of the ambient system is locally of finite type over the terminal scheme. -/
-  locallyOfFiniteType : ∀ j, LocallyOfFiniteType (terminal.from (ambient.obj j))
+  locallyOfFiniteType : ∀ j, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (ambient.obj j))
   /-- Each stage of the ambient system is quasi-compact over the terminal scheme. -/
-  quasiCompact : ∀ j, QuasiCompact (terminal.from (ambient.obj j))
+  quasiCompact : ∀ j, AlgebraicGeometry.QuasiCompact (terminal.from (ambient.obj j))
   /-- The components of the inclusion are open immersions. -/
-  inclusion_isOpenImmersion : ∀ j, IsOpenImmersion (inclusion.app j)
+  inclusion_isOpenImmersion : ∀ j, AlgebraicGeometry.IsOpenImmersion (inclusion.app j)
   /-- The open subschemes are the inverse images of one another. -/
   transition_isPullback : ∀ {j j' : indexTypeᵒᵈ} (f : j ⟶ j'),
     IsPullback (openPart.map f) (inclusion.app j) (inclusion.app j') (ambient.map f)
   /-- The ambient scheme is the inverse limit of the ambient system. -/
   ambientCone_isLimit : IsLimit (Cone.mk S ambientCone)
   /-- The open subscheme is the inverse limit of the open subsystem. -/
-  openCone_isLimit : IsLimit (Cone.mk (U : Scheme.{u}) openCone)
+  openCone_isLimit : IsLimit (Cone.mk (U : AlgebraicGeometry.Scheme.{u}) openCone)
   /-- The open immersions are compatible with the two limiting cones. -/
   inclusion_compatibility : ∀ j, U.ι ≫ ambientCone.app j = openCone.app j ≫ inclusion.app j
   /-- The identifications are compatible with the given cone on the original system. -/
@@ -100,12 +102,12 @@ structure FiniteTypeApproximation
 This is `@[reducible]` because the cone on it is written `𝟙 _`, whose type matches only after
 unfolding; a `FiniteTypeApproximation` over such a cone would otherwise be opaque to instance
 search, which unifies at reducible transparency only. -/
-@[reducible] def botDiagram (S : Scheme.{u}) : PUnit.{u + 1}ᵒᵈ ⥤ Scheme.{u} :=
-  (Functor.const _).obj ((⊥ : S.Opens) : Scheme.{u})
+@[reducible] def botDiagram (S : AlgebraicGeometry.Scheme.{u}) : PUnit.{u + 1}ᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (Functor.const _).obj ((⊥ : S.Opens) : AlgebraicGeometry.Scheme.{u})
 
 /-- The identity cone on a constant inverse system indexed by a single element is a limit
 cone. -/
-noncomputable def isLimitConstConePUnit (Z : Scheme.{u}) :
+noncomputable def isLimitConstConePUnit (Z : AlgebraicGeometry.Scheme.{u}) :
     IsLimit (Cone.mk Z (𝟙 ((Functor.const PUnit.{u + 1}ᵒᵈ).obj Z))) where
   lift s := s.π.app (OrderDual.toDual PUnit.unit)
   fac s j := by
@@ -114,3 +116,4 @@ noncomputable def isLimitConstConePUnit (Z : Scheme.{u}) :
   uniq s m h := by simpa using h (OrderDual.toDual PUnit.unit)
 
 end AlgebraicGeometry.Scheme
+end Stacks

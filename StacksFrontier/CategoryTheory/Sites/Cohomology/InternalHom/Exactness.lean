@@ -37,13 +37,15 @@ the connecting morphism enters the instance problem and the search for
 * [Stacks Project, Tag 079P](https://stacks.math.columbia.edu/tag/079P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
@@ -135,7 +137,7 @@ theorem exists_distinguished_derivedSheafHom_second_of_ses
   let _ := h₃
   obtain ⟨w, hSE⟩ := Stacks.Cohomology.InternalHom.internalHom_shortExact_second X S
     (fun n => ⟨σ n⟩) K
-  exact exists_distinguished_of_iso _ _ _ (DerivedCategory.triangleOfSES_distinguished hSE)
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ (DerivedCategory.triangleOfSES_distinguished hSE)
     (derivedSheafHomComparison X K S.X₁) (derivedSheafHomComparison X K S.X₂)
     (derivedSheafHomComparison X K S.X₃)
     (derivedSheafHomComparison_naturality_id_second X S.f)
@@ -162,7 +164,7 @@ theorem exists_distinguished_derivedSheafHom_second_of_ses_obj
   obtain ⟨δ, hδ⟩ := exists_distinguished_derivedSheafHom_second_of_ses X
     (DerivedCategory.Q.objPreimage E) S σ h₁ h₂ h₃
   let c := (derivedSheafHomBifunctor X).mapIso (DerivedCategory.Q.objObjPreimageIso E).op
-  exact exists_distinguished_of_iso _ _ _ hδ
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ hδ
     (c.app (DerivedCategory.Q.obj S.X₁)) (c.app (DerivedCategory.Q.obj S.X₂))
     (c.app (DerivedCategory.Q.obj S.X₃))
     (c.hom.naturality (DerivedCategory.Q.map S.f))
@@ -189,7 +191,7 @@ theorem exists_distinguished_derivedSheafHom_second
   obtain ⟨S, σ, h₁, h₂, h₃, ⟨e⟩⟩ := exists_kInjective_degreewiseSplit_presentation X T hT
   obtain ⟨δ, hδ⟩ := exists_distinguished_derivedSheafHom_second_of_ses_obj X E S σ h₁ h₂ h₃
   let H := (derivedSheafHomBifunctor X).obj (op E)
-  refine exists_distinguished_of_iso _ _ _ hδ (H.mapIso (Triangle.π₁.mapIso e))
+  refine CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ hδ (H.mapIso (Triangle.π₁.mapIso e))
     (H.mapIso (Triangle.π₂.mapIso e)) (H.mapIso (Triangle.π₃.mapIso e)) ?_ ?_
   · exact (H.map_comp _ _).symm.trans ((congrArg H.map e.hom.comm₁).trans (H.map_comp _ _))
   · exact (H.map_comp _ _).symm.trans ((congrArg H.map e.hom.comm₂).trans (H.map_comp _ _))
@@ -197,3 +199,4 @@ theorem exists_distinguished_derivedSheafHom_second
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

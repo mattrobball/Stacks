@@ -258,8 +258,8 @@ theorem unit_comp_unboundedComparison_comp_counit
             (totalDerivedColimitCounit C D).app X) =
       ((Functor.whiskeringLeft C'ᵒᵖ Cᵒᵖ D).obj f.op).mapDerivedCategory.map
           (DerivedCategory.Qh.map
-              (((colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ).mapHomotopyCategory
-                (ComplexShape.up ℤ)).unit.app X) ≫
+              (((CategoryTheory.Adjunction.mapHomotopyCategory (colimConstAdj : (colim : (Cᵒᵖ ⥤ D) ⥤ D) ⊣ Functor.const Cᵒᵖ)
+                (ComplexShape.up ℤ))).unit.app X) ≫
             (Functor.const Cᵒᵖ : D ⥤ (Cᵒᵖ ⥤ D)).mapDerivedCategoryFactorsh.inv.app
               (((colim : (Cᵒᵖ ⥤ D) ⥤ D).mapHomotopyCategory (ComplexShape.up ℤ)).obj X)) ≫
         (derivedConstRestrictionIso f D).hom.app

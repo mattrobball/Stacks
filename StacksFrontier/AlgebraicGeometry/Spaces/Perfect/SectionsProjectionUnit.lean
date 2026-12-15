@@ -26,22 +26,24 @@ with quasi-coherent cohomology, by [Stacks, Tag 08IN]. This is the map through w
 * `AlgebraicGeometry.Space.isIso_sectionsProjectionUnitNatTrans_app`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U X : AlgebraicSpaces B S hS} (T : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : U ⟶ X)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (f : U ⟶ X)
   (p : X ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
 
 /-- **`RΓ(X, Rf_*𝒪_U ⊗^𝐋 -) ⟶ RΓ(U, Lf^* -)`**: the projection formula at the unit
@@ -87,3 +89,4 @@ theorem isIso_sectionsProjectionUnitNatTrans_app (hfqc : IsQuasiCompact B S hS f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,26 +48,28 @@ objects over a stage, base changed along the projections of the system with
 * [Stacks Project, Tag 0H6W](https://stacks.math.columbia.edu/tag/0H6W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of schemes is completely decomposed: every point of the target is the image
 of its inverse image, and an isomorphism induces isomorphisms on residue fields. -/
-theorem isCompletelyDecomposed_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
+theorem isCompletelyDecomposed_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] :
     IsCompletelyDecomposed f := by
   intro y
   refine ⟨inv f y, ?_, inferInstance⟩
-  rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.inv_hom_id]
   rfl
 
 /-- Complete decomposition is stable under base change, in the form of a cartesian square: if
 `f` is completely decomposed then so is its base change `snd`. -/
-theorem IsCompletelyDecomposed.of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
+theorem IsCompletelyDecomposed.of_isPullback {P X Y Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (hf : IsCompletelyDecomposed f) :
     IsCompletelyDecomposed snd := by
   rw [← h.isoPullback_hom_snd]
@@ -75,22 +77,22 @@ theorem IsCompletelyDecomposed.of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶
     (isCompletelyDecomposed_pullback f g hf)
 
 /-- The first projection `pullback f g ⟶ X` is completely decomposed when `g` is. -/
-theorem isCompletelyDecomposed_pullback_fst {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
+theorem isCompletelyDecomposed_pullback_fst {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z)
     (hg : IsCompletelyDecomposed g) : IsCompletelyDecomposed (pullback.fst f g) :=
   IsCompletelyDecomposed.of_isPullback (IsPullback.of_hasPullback f g).flip hg
 
 /-- The base change along `h : T ⟶ S₀` of the morphism `Over.mk p ⟶ Over.mk (𝟙 S₀)` to the
 terminal object of the slice over `S₀`, followed by the isomorphism `pullback (𝟙 S₀) h ≅ T`, is
 the second projection `pullback.snd p h`. -/
-theorem overPullback_map_homMk_left_comp_snd {Y S₀ T : Scheme.{u}} (p : Y ⟶ S₀) (h : T ⟶ S₀) :
+theorem overPullback_map_homMk_left_comp_snd {Y S₀ T : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ S₀) (h : T ⟶ S₀) :
     ((Over.pullback h).map (Over.homMk p (by simp) : Over.mk p ⟶ Over.mk (𝟙 S₀))).left ≫
       pullback.snd (𝟙 S₀) h = pullback.snd p h :=
   Over.w ((Over.pullback h).map (Over.homMk p (by simp) : Over.mk p ⟶ Over.mk (𝟙 S₀)))
 
 /-- A property of morphisms respecting isomorphisms holds for the base change of the morphism
 `Over.mk p ⟶ Over.mk (𝟙 S₀)` along `h` exactly when it holds for `pullback.snd p h`. -/
-theorem overPullback_map_homMk_left_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {Y S₀ T : Scheme.{u}} (p : Y ⟶ S₀) (h : T ⟶ S₀) :
+theorem overPullback_map_homMk_left_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {Y S₀ T : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ S₀) (h : T ⟶ S₀) :
     P ((Over.pullback h).map (Over.homMk p (by simp) : Over.mk p ⟶ Over.mk (𝟙 S₀))).left ↔
       P (pullback.snd p h) := by
   rw [← overPullback_map_homMk_left_comp_snd p h]
@@ -98,7 +100,7 @@ theorem overPullback_map_homMk_left_iff (P : MorphismProperty Scheme.{u}) [P.Res
 
 /-- Complete decomposition holds for the base change of the morphism
 `Over.mk p ⟶ Over.mk (𝟙 S₀)` along `h` exactly when it holds for `pullback.snd p h`. -/
-theorem overPullback_map_homMk_left_isCompletelyDecomposed_iff {Y S₀ T : Scheme.{u}}
+theorem overPullback_map_homMk_left_isCompletelyDecomposed_iff {Y S₀ T : AlgebraicGeometry.Scheme.{u}}
     (p : Y ⟶ S₀) (h : T ⟶ S₀) :
     IsCompletelyDecomposed
         ((Over.pullback h).map (Over.homMk p (by simp) : Over.mk p ⟶ Over.mk (𝟙 S₀))).left ↔
@@ -113,8 +115,8 @@ theorem overPullback_map_homMk_left_isCompletelyDecomposed_iff {Y S₀ T : Schem
 /-- A cartesian square over a stage of a system stays cartesian over a later stage: if `S'` is the
 base change of `p : Y ⟶ D.obj i` along the projection `c.π.app i`, then it is the base change of
 `pullback.snd p (D.map u)` along `c.π.app j` for every `u : j ⟶ i`. -/
-theorem IsPullback.pullbackSnd_of_isLimit {I : Type*} [Category I] {D : I ⥤ Scheme.{u}}
-    (c : Cone D) {i j : I} (u : j ⟶ i) {S' Y : Scheme.{u}} {a : S' ⟶ Y} {g : S' ⟶ c.pt}
+theorem IsPullback.pullbackSnd_of_isLimit {I : Type*} [Category I] {D : I ⥤ AlgebraicGeometry.Scheme.{u}}
+    (c : Cone D) {i j : I} (u : j ⟶ i) {S' Y : AlgebraicGeometry.Scheme.{u}} {a : S' ⟶ Y} {g : S' ⟶ c.pt}
     {p : Y ⟶ D.obj i} (hpb : IsPullback a g p (c.π.app i)) :
     IsPullback (pullback.lift a (g ≫ c.π.app j) (by rw [hpb.w, Category.assoc, c.w u]))
       g (pullback.snd p (D.map u)) (c.π.app j) := by
@@ -135,20 +137,20 @@ morphism becomes proper over a later stage and by More on Morphisms, Lemma 0GTM 
 decomposed over a still later one. -/
 @[ega "IV 8.1.2" "partial"]
 theorem exists_isProper_isCompletelyDecomposed_model_of_isLimit {I : Type u} [Category.{u} I]
-    [IsCofiltered I] (D : I ⥤ Scheme.{u}) [∀ {i j : I} (v : i ⟶ j), IsAffineHom (D.map v)]
+    [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] (c : Cone D)
-    (hc : IsLimit c) {S' : Scheme.{u}} (g : S' ⟶ c.pt) [IsProper g]
-    [LocallyOfFinitePresentation g] (hg : IsCompletelyDecomposed g) (i₀ : I) :
-    ∃ (i : I) (_ : i ⟶ i₀) (T : Scheme.{u}) (gᵢ : T ⟶ D.obj i)
-      (e : S' ≅ pullback (c.π.app i) gᵢ),
-      IsProper gᵢ ∧ LocallyOfFinitePresentation gᵢ ∧ IsCompletelyDecomposed gᵢ ∧
+    (hc : IsLimit c) {S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ c.pt) [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation g] (hg : IsCompletelyDecomposed g) (i₀ : I) :
+    ∃ (i : I) (_ : i ⟶ i₀) (T : AlgebraicGeometry.Scheme.{u}) (gᵢ : T ⟶ D.obj i)
+      (e : S' ≅ Limits.pullback (c.π.app i) gᵢ),
+      AlgebraicGeometry.IsProper gᵢ ∧ AlgebraicGeometry.LocallyOfFinitePresentation gᵢ ∧ IsCompletelyDecomposed gᵢ ∧
         e.hom ≫ pullback.fst (c.π.app i) gᵢ = g := by
   have hfp : FinitePresentation g := ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨i₁, Y, p, a, hp, hpb⟩ :=
     LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall D c hc g hfp
-  have : LocallyOfFinitePresentation p := hp.1
-  have : QuasiCompact p := hp.2.1
-  have : QuasiSeparated p := hp.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation p := hp.1
+  have : AlgebraicGeometry.QuasiCompact p := hp.2.1
+  have : AlgebraicGeometry.QuasiSeparated p := hp.2.2
   have (k : I) : CompactSpace (Over.mk (𝟙 (D.obj k))).left :=
     inferInstanceAs (CompactSpace (D.obj k))
   have (k : I) : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj k))).left :=
@@ -159,22 +161,22 @@ theorem exists_isProper_isCompletelyDecomposed_model_of_isLimit {I : Type u} [Ca
   have hpb₁ := IsPullback.pullbackSnd_of_isLimit c (IsCofiltered.minToRight i₀ i₁) hpb
   -- Properness at a later stage (Tag 081F).
   have : CompactSpace (Over.mk p₁).left :=
-    QuasiCompact.compactSpace_of_compactSpace (X := pullback p _) p₁
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (X := Limits.pullback p _) p₁
   have : QuasiSeparatedSpace (Over.mk p₁).left :=
-    quasiSeparatedSpace_of_quasiSeparated (X := pullback p _) p₁
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (X := Limits.pullback p _) p₁
   let f₁ : Over.mk p₁ ⟶ Over.mk (𝟙 (D.obj k)) := Over.homMk p₁ (by simp)
-  have : LocallyOfFiniteType f₁.left := inferInstanceAs (LocallyOfFiniteType p₁)
-  have : IsProper ((Over.pullback (c.π.app k)).map f₁).left := by
-    refine (overPullback_map_homMk_left_iff @IsProper p₁ (c.π.app k)).mpr ?_
+  have : AlgebraicGeometry.LocallyOfFiniteType f₁.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType p₁)
+  have : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app k)).map f₁).left := by
+    refine (overPullback_map_homMk_left_iff @AlgebraicGeometry.IsProper p₁ (c.π.app k)).mpr ?_
     rw [← hpb₁.isoPullback_inv_snd]
     infer_instance
   obtain ⟨j₁, w₁, hprop⟩ := exists_isProper_baseChange_of_isLimit D c k hc _ _ f₁
   let p₂ := pullback.snd p₁ (D.map w₁)
-  have : IsProper p₂ := (overPullback_map_homMk_left_iff @IsProper p₁ (D.map w₁)).mp hprop
+  have : AlgebraicGeometry.IsProper p₂ := (overPullback_map_homMk_left_iff @AlgebraicGeometry.IsProper p₁ (D.map w₁)).mp hprop
   have hpb₂ := IsPullback.pullbackSnd_of_isLimit c w₁ hpb₁
   -- Complete decomposition at a later stage (Tag 0GTM).
   let f₂ : Over.mk p₂ ⟶ Over.mk (𝟙 (D.obj j₁)) := Over.homMk p₂ (by simp)
-  have : LocallyOfFinitePresentation f₂.left := inferInstanceAs (LocallyOfFinitePresentation p₂)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₂.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation p₂)
   have hcd₂ : IsCompletelyDecomposed ((Over.pullback (c.π.app j₁)).map f₂).left := by
     refine (overPullback_map_homMk_left_isCompletelyDecomposed_iff p₂ (c.π.app j₁)).mpr ?_
     rw [← hpb₂.isoPullback_inv_snd]
@@ -191,14 +193,14 @@ theorem exists_isProper_isCompletelyDecomposed_model_of_isLimit {I : Type u} [Ca
 
 section Comparison
 
-variable {I : Type*} [Category I] (D : I ⥤ Scheme.{u}) (c : Cone D) {i i₀ : I} (u : i ⟶ i₀)
-  {X₀ : Scheme.{u}} (f₀ : X₀ ⟶ D.obj i₀)
+variable {I : Type*} [Category I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) {i i₀ : I} (u : i ⟶ i₀)
+  {X₀ : AlgebraicGeometry.Scheme.{u}} (f₀ : X₀ ⟶ D.obj i₀)
 
 /-- The canonical morphism `(X₀ ×_{S₀} S_i) ×_{S_i} S ⟶ X₀ ×_{S₀} S` for a stage `u : i ⟶ i₀` of
 the system: it identifies the base change to the limit of `X_i = X₀ ×_{S₀} S_i` with
 `X = X₀ ×_{S₀} S`, over `S`. -/
 def limitComparison :
-    pullback (pullback.snd f₀ (D.map u)) (c.π.app i) ⟶ pullback f₀ (c.π.app i₀) :=
+    Limits.pullback (pullback.snd f₀ (D.map u)) (c.π.app i) ⟶ Limits.pullback f₀ (c.π.app i₀) :=
   pullback.lift (pullback.fst _ _ ≫ pullback.fst _ _) (pullback.snd _ _) (by
     rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
       Category.assoc, c.w u])
@@ -237,3 +239,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

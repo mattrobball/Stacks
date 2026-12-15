@@ -100,7 +100,7 @@ open Stacks.AlgebraicGeometry.SectionsBaseChange (le_preimage_top baseModule)
 universe u
 
 /-- Products of complexes of modules, found directly (instance search for them fails). -/
-local instance homologicalComplexModuleCatHasProducts {R : Type u} [Ring R] {ι : Type*}
+local instance _root_.Stacks.homologicalComplexModuleCatHasProducts {R : Type u} [Ring R] {ι : Type*}
     (c : ComplexShape ι) : HasProducts.{u} (HomologicalComplex (ModuleCat.{u} R) c) :=
   ⟨fun _ => ⟨fun F => ⟨⟨⟨_, HomologicalComplex.isLimitConeOfHasLimitEval F⟩⟩⟩⟩⟩
 
@@ -113,7 +113,7 @@ open Stacks.Cech.ChainHomotopy
 restriction maps of `F`. These are linear for these actions because pulling a global
 function of the base back along `f` and restricting it commutes with restriction
 (`Scheme.Hom.appLE_map`). -/
-public noncomputable def sectionsPresheaf {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.sectionsPresheaf {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) :
     (X.Opens)ᵒᵖ ⥤ ModuleCat.{u} ↑Γ(S, ⊤) :=
   letI inst : ∀ U : X.Opens, Module ↑Γ(S, ⊤) ↑Γ(F, U) := baseModule f F
   let res : ∀ {U V : (X.Opens)ᵒᵖ}, (U ⟶ V) →
@@ -148,7 +148,7 @@ public noncomputable def sectionsPresheaf {X S : Scheme.{u}} (f : X ⟶ S) (F : 
       rw [F.presheaf.map_comp]
       rfl }
 
-private lemma cechComplexFunctor_map_zero {X : Scheme.{u}} {R : Type u} [CommRing R]
+private lemma _root_.Stacks.AlgebraicGeometry.cechComplexFunctor_map_zero {X : Scheme.{u}} {R : Type u} [CommRing R]
     {I : Type u} (U : I → X.Opens) (P Q : (X.Opens)ᵒᵖ ⥤ ModuleCat.{u} R) :
     (CategoryTheory.cechComplexFunctor (A := ModuleCat.{u} R) U).map (0 : P ⟶ Q) = 0 := by
   apply HomologicalComplex.Hom.ext
@@ -164,22 +164,22 @@ section Cech
 variable {X : Scheme.{u}} {R : Type u} [CommRing R] {I : Type u} (U : I → X.Opens)
 
 /-- The Čech complex functor for the family `U` preserves zero morphisms. -/
-local instance :
+local instance _root_.Stacks.AlgebraicGeometry.instPreservesZeroMorphismsFunctorOppositeOpensModuleCatCochainComplexNatCechComplexFunctor_stacksFrontier :
     (CategoryTheory.cechComplexFunctor (A := ModuleCat.{u} R) U).PreservesZeroMorphisms where
   map_zero := by
     intro P Q
-    exact cechComplexFunctor_map_zero U P Q
+    exact Stacks.AlgebraicGeometry.cechComplexFunctor_map_zero U P Q
 
 /-- The Čech complex of a presheaf of `R`-modules on `X` for the family `U`, extended by
 zero from nonnegative to integer degrees. In degree `p ≥ 0` it is the product, over the
 `(p + 1)`-tuples `s` from the index set, of the sections over `U (s 0) ⊓ ⋯ ⊓ U (s p)`. -/
-public noncomputable def cechComplexInt :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.cechComplexInt :
     ((X.Opens)ᵒᵖ ⥤ ModuleCat.{u} R) ⥤ CochainComplex (ModuleCat.{u} R) ℤ :=
   CategoryTheory.cechComplexFunctor U ⋙
     ComplexShape.embeddingUpNat.extendFunctor (ModuleCat.{u} R)
 
 /-- The functor `cechComplexInt U` preserves zero morphisms. -/
-local instance : (cechComplexInt (R := R) U).PreservesZeroMorphisms := by
+local instance _root_.Stacks.AlgebraicGeometry.instPreservesZeroMorphismsFunctorOppositeOpensModuleCatCochainComplexIntCechComplexInt : (Stacks.AlgebraicGeometry.cechComplexInt (R := R) U).PreservesZeroMorphisms := by
   constructor
   intro P Q
   change (ComplexShape.embeddingUpNat.extendFunctor (ModuleCat.{u} R)).map
@@ -188,18 +188,18 @@ local instance : (cechComplexInt (R := R) U).PreservesZeroMorphisms := by
 
 /-- The Čech double complex of a complex of presheaves of `R`-modules: the first degree is
 the Čech degree and the second the degree in the given complex. -/
-public noncomputable def cechDoubleComplex :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.cechDoubleComplex :
     CochainComplex ((X.Opens)ᵒᵖ ⥤ ModuleCat.{u} R) ℤ ⥤
       HomologicalComplex₂ (ModuleCat.{u} R) (ComplexShape.up ℤ) (ComplexShape.up ℤ) :=
-  (cechComplexInt U).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+  (Stacks.AlgebraicGeometry.cechComplexInt U).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
     HomologicalComplex₂.flipFunctor (ModuleCat.{u} R) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ)
 
 /-- `Tot(Č^•(𝒰, -))`: the total complex of the Čech double complex of a complex of
 presheaves of `R`-modules, a complex of `R`-modules. -/
-public noncomputable def totalCechComplex :
+public noncomputable def _root_.Stacks.AlgebraicGeometry.totalCechComplex :
     CochainComplex ((X.Opens)ᵒᵖ ⥤ ModuleCat.{u} R) ℤ ⥤ CochainComplex (ModuleCat.{u} R) ℤ :=
-  cechDoubleComplex U ⋙
+  Stacks.AlgebraicGeometry.cechDoubleComplex U ⋙
     HomologicalComplex₂.totalFunctor (ModuleCat.{u} R) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)
 
@@ -208,49 +208,49 @@ end Cech
 open MonoidalCategory
 
 
-lemma sections_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
+lemma _root_.Stacks.AlgebraicGeometry.sections_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     (F : ℤ → X.Modules) (hqc : ∀ n, (F n).IsQuasicoherent)
-    (hflat : ∀ n, IsFlatOver f.toLRSHom.toShHom (F n))
+    (hflat : ∀ n, Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (F n))
     (n : ℤ) (U : X.Opens) (hU : IsAffineOpen U) :
     letI : Module ↑Γ(S, ⊤) ↑Γ(F n, U) := baseModule f (F n) U
     Module.Flat ↑Γ(S, ⊤) ↑Γ(F n, U) := by
   let : (F n).IsQuasicoherent := hqc n
-  let hsections := ((isFlatOver_tfae f (F n)).out 1 2).mp (hflat n)
+  let hsections := ((Stacks.AlgebraicGeometry.isFlatOver_tfae f (F n)).out 1 2).mp (hflat n)
   let h := hsections U hU ⊤ (isAffineOpen_top S) (le_preimage_top f U)
   simpa only [baseModule] using h
 
-private alias flat_pi_of_finite := Stacks.Cech.flat_pi_of_finite
+private alias _root_.Stacks.AlgebraicGeometry.flat_pi_of_finite := Stacks.Cech.flat_pi_of_finite
 
-private lemma flat_categorical_pi {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
+private lemma _root_.Stacks.AlgebraicGeometry.flat_categorical_pi {R : Type*} [CommRing R] {ι : Type*} [Finite ι]
     (M : ι → ModuleCat R) (hM : ∀ i, Module.Flat R (M i)) :
     Module.Flat R ↑(∏ᶜ M) := by
   classical
   let := Fintype.ofFinite ι
-  have : Module.Flat R (∀ i, (M i : Type _)) := flat_pi_of_finite fun i => (M i : Type _)
+  have : Module.Flat R (∀ i, (M i : Type _)) := Stacks.AlgebraicGeometry.flat_pi_of_finite fun i => (M i : Type _)
   exact Module.Flat.of_linearEquiv (ModuleCat.piIsoPi M).toLinearEquiv
 
-private lemma flat_evalOp_obj {C : Type u} [Category.{u} C] {R : Type u} [CommRing R]
+private lemma _root_.Stacks.AlgebraicGeometry.flat_evalOp_obj {C : Type u} [Category.{u} C] {R : Type u} [CommRing R]
     (P : Cᵒᵖ ⥤ ModuleCat.{u} R) (V : CategoryTheory.Limits.FormalCoproduct.{u} C)
     [Finite V.I] (hP : ∀ i, Module.Flat R (P.obj (Opposite.op (V.obj i)))) :
     Module.Flat R ↑(((CategoryTheory.Limits.FormalCoproduct.evalOp C (ModuleCat R)).obj P).obj
       (Opposite.op V)) := by
   change Module.Flat R ↑(∏ᶜ fun i : V.I => P.obj (Opposite.op (V.obj i)))
-  exact flat_categorical_pi _ hP
+  exact Stacks.AlgebraicGeometry.flat_categorical_pi _ hP
 
-private lemma flat_categorical_coprod {R : Type*} [CommRing R] {ι : Type*}
+private lemma _root_.Stacks.AlgebraicGeometry.flat_categorical_coprod {R : Type*} [CommRing R] {ι : Type*}
     (M : ι → ModuleCat R) (hM : ∀ i, Module.Flat R (M i)) :
     Module.Flat R ↑(∐ M) := by
   classical
   exact Module.Flat.of_linearEquiv (ModuleCat.coprodIsoDirectSum M).toLinearEquiv
 
-private lemma cech_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
+private lemma _root_.Stacks.AlgebraicGeometry.cech_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     {I : Type u} [Finite I] (U : I → X.Opens)
     (haffine : ∀ (p : ℕ) (s : Fin (p + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (F : ℤ → X.Modules) (hqc : ∀ n, (F n).IsQuasicoherent)
-    (hflat : ∀ n, IsFlatOver f.toLRSHom.toShHom (F n))
+    (hflat : ∀ n, Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (F n))
     (n : ℤ) (p : ℕ) :
     Module.Flat ↑Γ(S, ⊤)
-      (((CategoryTheory.cechComplexFunctor U).obj (sectionsPresheaf f (F n))).X p) := by
+      (((CategoryTheory.cechComplexFunctor U).obj (Stacks.AlgebraicGeometry.sectionsPresheaf f (F n))).X p) := by
   classical
   let E : CategoryTheory.Limits.FormalCoproduct.{u} X.Opens :=
     CategoryTheory.Limits.FormalCoproduct.mk _ U
@@ -261,8 +261,8 @@ private lemma cech_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     infer_instance
   change Module.Flat ↑Γ(S, ⊤)
     (((CategoryTheory.Limits.FormalCoproduct.evalOp X.Opens (ModuleCat ↑Γ(S, ⊤))).obj
-      (sectionsPresheaf f (F n))).obj (Opposite.op V))
-  apply flat_evalOp_obj
+      (Stacks.AlgebraicGeometry.sectionsPresheaf f (F n))).obj (Opposite.op V))
+  apply Stacks.AlgebraicGeometry.flat_evalOp_obj
   intro s
   have hs : V.obj s = ⨅ k, U (s k) := by
     calc
@@ -274,61 +274,61 @@ private lemma cech_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
           (Preorder.isLimitIInf Z)
         exact le_antisymm (leOfHom e.hom) (leOfHom e.inv)
   rw [hs]
-  exact sections_flat f F hqc hflat n _ (haffine p s)
+  exact Stacks.AlgebraicGeometry.sections_flat f F hqc hflat n _ (haffine p s)
 
-private lemma cechInt_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
+private lemma _root_.Stacks.AlgebraicGeometry.cechInt_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     {I : Type u} [Finite I] (U : I → X.Opens)
     (haffine : ∀ (p : ℕ) (s : Fin (p + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (F : ℤ → X.Modules) (hqc : ∀ n, (F n).IsQuasicoherent)
-    (hflat : ∀ n, IsFlatOver f.toLRSHom.toShHom (F n))
+    (hflat : ∀ n, Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (F n))
     (P : (X.Opens)ᵒᵖ ⥤ ModuleCat ↑Γ(S, ⊤))
-    (n : ℤ) (eP : P ≅ sectionsPresheaf f (F n)) (p : ℤ) :
-    Module.Flat ↑Γ(S, ⊤) ↑(((cechComplexInt U).obj P).X p) := by
+    (n : ℤ) (eP : P ≅ Stacks.AlgebraicGeometry.sectionsPresheaf f (F n)) (p : ℤ) :
+    Module.Flat ↑Γ(S, ⊤) ↑(((Stacks.AlgebraicGeometry.cechComplexInt U).obj P).X p) := by
   classical
   by_cases hp : ∃ m : ℕ, ComplexShape.embeddingUpNat.f m = p
   · obtain ⟨m, hm⟩ := hp
-    let e := (cechComplexInt U).mapIso eP
+    let e := (Stacks.AlgebraicGeometry.cechComplexInt U).mapIso eP
     let eQ := HomologicalComplex.extendXIso
-      ((CategoryTheory.cechComplexFunctor U).obj (sectionsPresheaf f (F n)))
+      ((CategoryTheory.cechComplexFunctor U).obj (Stacks.AlgebraicGeometry.sectionsPresheaf f (F n)))
       ComplexShape.embeddingUpNat hm
     let e := (asIso (e.hom.f p)).trans eQ
     have : Module.Flat ↑Γ(S, ⊤)
-        ↑(((CategoryTheory.cechComplexFunctor U).obj (sectionsPresheaf f (F n))).X m) :=
-      cech_term_flat f U haffine F hqc hflat n m
+        ↑(((CategoryTheory.cechComplexFunctor U).obj (Stacks.AlgebraicGeometry.sectionsPresheaf f (F n))).X m) :=
+      Stacks.AlgebraicGeometry.cech_term_flat f U haffine F hqc hflat n m
     exact Module.Flat.of_linearEquiv e.toLinearEquiv
-  · have hz : IsZero (((cechComplexInt U).obj P).X p) := by
+  · have hz : IsZero (((Stacks.AlgebraicGeometry.cechComplexInt U).obj P).X p) := by
       apply HomologicalComplex.isZero_extend_X
       exact fun m hm => hp ⟨m, hm⟩
-    have : Subsingleton ↑(((cechComplexInt U).obj P).X p) :=
+    have : Subsingleton ↑(((Stacks.AlgebraicGeometry.cechComplexInt U).obj P).X p) :=
       ModuleCat.isZero_iff_subsingleton.mp hz
     exact Module.Flat.of_free
 
-private lemma cechDouble_component_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
+private lemma _root_.Stacks.AlgebraicGeometry.cechDouble_component_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     {I : Type u} [Finite I] (U : I → X.Opens)
     (haffine : ∀ (p : ℕ) (s : Fin (p + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (K : CochainComplex ((X.Opens)ᵒᵖ ⥤ ModuleCat ↑Γ(S, ⊤)) ℤ)
     (F : ℤ → X.Modules) (hqc : ∀ n, (F n).IsQuasicoherent)
-    (hflat : ∀ n, IsFlatOver f.toLRSHom.toShHom (F n))
-    (hterm : ∀ n, K.X n ≅ sectionsPresheaf f (F n)) (p q : ℤ) :
-    Module.Flat ↑Γ(S, ⊤) ↑((((cechDoubleComplex U).obj K).X p).X q) := by
-  change Module.Flat ↑Γ(S, ⊤) ↑(((cechComplexInt U).obj (K.X q)).X p)
-  exact cechInt_term_flat f U haffine F hqc hflat (K.X q) q (hterm q) p
+    (hflat : ∀ n, Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (F n))
+    (hterm : ∀ n, K.X n ≅ Stacks.AlgebraicGeometry.sectionsPresheaf f (F n)) (p q : ℤ) :
+    Module.Flat ↑Γ(S, ⊤) ↑((((Stacks.AlgebraicGeometry.cechDoubleComplex U).obj K).X p).X q) := by
+  change Module.Flat ↑Γ(S, ⊤) ↑(((Stacks.AlgebraicGeometry.cechComplexInt U).obj (K.X q)).X p)
+  exact Stacks.AlgebraicGeometry.cechInt_term_flat f U haffine F hqc hflat (K.X q) q (hterm q) p
 
-private lemma totalCech_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
+private lemma _root_.Stacks.AlgebraicGeometry.totalCech_term_flat {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     {I : Type u} [Finite I] (U : I → X.Opens)
     (haffine : ∀ (p : ℕ) (s : Fin (p + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (K : CochainComplex ((X.Opens)ᵒᵖ ⥤ ModuleCat ↑Γ(S, ⊤)) ℤ)
     (F : ℤ → X.Modules) (hqc : ∀ n, (F n).IsQuasicoherent)
-    (hflat : ∀ n, IsFlatOver f.toLRSHom.toShHom (F n))
-    (hterm : ∀ n, K.X n ≅ sectionsPresheaf f (F n)) (n : ℤ) :
-    Module.Flat ↑Γ(S, ⊤) ↑(((totalCechComplex U).obj K).X n) := by
+    (hflat : ∀ n, Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (F n))
+    (hterm : ∀ n, K.X n ≅ Stacks.AlgebraicGeometry.sectionsPresheaf f (F n)) (n : ℤ) :
+    Module.Flat ↑Γ(S, ⊤) ↑(((Stacks.AlgebraicGeometry.totalCechComplex U).obj K).X n) := by
   classical
-  let B := (cechDoubleComplex U).obj K
+  let B := (Stacks.AlgebraicGeometry.cechDoubleComplex U).obj K
   change Module.Flat ↑Γ(S, ⊤)
     ↑(∐ B.toGradedObject.mapObjFun (ComplexShape.π (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)) n)
-  exact flat_categorical_coprod _ fun pq =>
-    cechDouble_component_flat f U haffine K F hqc hflat hterm pq.val.1 pq.val.2
+  exact Stacks.AlgebraicGeometry.flat_categorical_coprod _ fun pq =>
+    Stacks.AlgebraicGeometry.cechDouble_component_flat f U haffine K F hqc hflat hterm pq.val.1 pq.val.2
 
 
 namespace CategoricalCech
@@ -351,48 +351,48 @@ variable {X : TopCat.{u}} {I : Type u} [LinearOrder I]
   (U : I → Opens X)
   {C : Type*} [Category* C] [Preadditive C] [HasProducts.{u} C]
 
-private abbrev cochains (P : X.Presheaf C) (p : ℕ) : C :=
-  ∏ᶜ fun tuple : Fin (p + 1) → I => P.obj (op (CechCochains.inter U tuple))
+private abbrev _root_.Stacks.AlgebraicGeometry.CategoricalCech.cochains (P : X.Presheaf C) (p : ℕ) : C :=
+  ∏ᶜ fun tuple : Fin (p + 1) → I => P.obj (op (Stacks.CechCochains.inter U tuple))
 
-private def evaluation (P : X.Presheaf C) (V : Opens X) (p : ℕ) :
-    SupportedChain U V p →+ (cochains U P p ⟶ P.obj (op V)) :=
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.evaluation (P : X.Presheaf C) (V : Opens X) (p : ℕ) :
+    SupportedChain U V p →+ (Stacks.AlgebraicGeometry.CategoricalCech.cochains U P p ⟶ P.obj (op V)) :=
   FreeAddCommGroup.lift fun tuple =>
     Pi.π _ tuple.val ≫ P.map (homOfLE tuple.property).op
 
-private def differential (P : X.Presheaf C) (p : ℕ) :
-    cochains U P p ⟶ cochains U P (p + 1) :=
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.differential (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.cochains U P p ⟶ Stacks.AlgebraicGeometry.CategoricalCech.cochains U P (p + 1) :=
   Pi.lift fun tuple =>
     ∑ vertex : Fin (p + 2), (-1 : ℤ) ^ (vertex : ℕ) •
       (Pi.π _ (tuple ∘ vertex.succAbove) ≫
-        P.map (homOfLE (CechCochains.inter_le_omit U tuple vertex)).op)
+        P.map (homOfLE (Stacks.CechCochains.inter_le_omit U tuple vertex)).op)
 
-private def sorting (P : X.Presheaf C) (p : ℕ) :
-    cochains U P p ⟶ cochains U P p :=
-  Pi.lift fun tuple => evaluation U P (CechCochains.inter U tuple) p
-    (projection U (CechCochains.inter U tuple) p
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.sorting (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.cochains U P p ⟶ Stacks.AlgebraicGeometry.CategoricalCech.cochains U P p :=
+  Pi.lift fun tuple => Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P (Stacks.CechCochains.inter U tuple) p
+    (projection U (Stacks.CechCochains.inter U tuple) p
       (FreeAddCommGroup.of ⟨tuple, le_rfl⟩))
 
-private def homotopy (P : X.Presheaf C) (p : ℕ) :
-    cochains U P (p + 1) ⟶ cochains U P p :=
-  Pi.lift fun tuple => evaluation U P (CechCochains.inter U tuple) (p + 1)
-    (chainHomotopy U (CechCochains.inter U tuple) p
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.homotopy (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.cochains U P (p + 1) ⟶ Stacks.AlgebraicGeometry.CategoricalCech.cochains U P p :=
+  Pi.lift fun tuple => Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P (Stacks.CechCochains.inter U tuple) (p + 1)
+    (chainHomotopy U (Stacks.CechCochains.inter U tuple) p
       (FreeAddCommGroup.of ⟨tuple, le_rfl⟩))
 
 omit [LinearOrder I] in
-private lemma evaluation_boundary (P : X.Presheaf C) (V : Opens X) (p : ℕ)
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.evaluation_boundary (P : X.Presheaf C) (V : Opens X) (p : ℕ)
     (chain : SupportedChain U V (p + 1)) :
-    evaluation U P V p (boundary U V p chain) =
-      differential U P p ≫ evaluation U P V (p + 1) chain := by
-  suffices (evaluation U P V p).comp (boundary U V p) =
-      (Preadditive.leftComp _ (differential U P p)).comp (evaluation U P V (p + 1)) from
+    Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p (boundary U V p chain) =
+      Stacks.AlgebraicGeometry.CategoricalCech.differential U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V (p + 1) chain := by
+  suffices (Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p).comp (boundary U V p) =
+      (Preadditive.leftComp _ (Stacks.AlgebraicGeometry.CategoricalCech.differential U P p)).comp (Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V (p + 1)) from
     DFunLike.congr_fun this chain
   apply FreeAddCommGroup.lift_ext
   intro tuple
-  change evaluation U P V p (boundary U V p (FreeAddCommGroup.of tuple)) =
-    differential U P p ≫ evaluation U P V (p + 1) (FreeAddCommGroup.of tuple)
+  change Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p (boundary U V p (FreeAddCommGroup.of tuple)) =
+    Stacks.AlgebraicGeometry.CategoricalCech.differential U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V (p + 1) (FreeAddCommGroup.of tuple)
   simp only [boundary,
-    FreeAddCommGroup.lift_apply_of, map_sum, map_zsmul, evaluation,
-    face, differential,
+    FreeAddCommGroup.lift_apply_of, map_sum, map_zsmul, Stacks.AlgebraicGeometry.CategoricalCech.evaluation,
+    face, Stacks.AlgebraicGeometry.CategoricalCech.differential,
     Pi.lift_comp_π_assoc, Preadditive.sum_comp, Preadditive.zsmul_comp, Category.assoc]
   apply Finset.sum_congr rfl
   intro vertex _
@@ -400,123 +400,123 @@ private lemma evaluation_boundary (P : X.Presheaf C) (V : Opens X) (p : ℕ)
   rfl
 
 omit [LinearOrder I] in
-private lemma evaluation_chainMap (P : X.Presheaf C) {V W : Opens X}
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.evaluation_chainMap (P : X.Presheaf C) {V W : Opens X}
     (inclusion : V ≤ W) (p : ℕ) (chain : SupportedChain U W p) :
-    evaluation U P V p (chainMap U inclusion p chain) =
-      evaluation U P W p chain ≫ P.map (homOfLE inclusion).op := by
-  suffices (evaluation U P V p).comp (chainMap U inclusion p) =
+    Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p (chainMap U inclusion p chain) =
+      Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P W p chain ≫ P.map (homOfLE inclusion).op := by
+  suffices (Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p).comp (chainMap U inclusion p) =
       (Preadditive.rightComp _ (P.map (homOfLE inclusion).op)).comp
-        (evaluation U P W p) from DFunLike.congr_fun this chain
+        (Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P W p) from DFunLike.congr_fun this chain
   apply FreeAddCommGroup.lift_ext
   intro tuple
-  change evaluation U P V p (chainMap U inclusion p (FreeAddCommGroup.of tuple)) =
-    evaluation U P W p (FreeAddCommGroup.of tuple) ≫ P.map (homOfLE inclusion).op
+  change Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p (chainMap U inclusion p (FreeAddCommGroup.of tuple)) =
+    Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P W p (FreeAddCommGroup.of tuple) ≫ P.map (homOfLE inclusion).op
   simp only [chainMap,
-    FreeAddCommGroup.lift_apply_of, evaluation,
+    FreeAddCommGroup.lift_apply_of, Stacks.AlgebraicGeometry.CategoricalCech.evaluation,
     Category.assoc, ← P.map_comp, ← op_comp]
   rfl
 
 /-- A cochain map built from a family of natural chain maps `T` acts on evaluations through `T`. -/
-private lemma comp_evaluation_of_natural {J : Type u} (U : J → Opens X) (P : X.Presheaf C)
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.comp_evaluation_of_natural {J : Type u} (U : J → Opens X) (P : X.Presheaf C)
     {a b : ℕ}
-    (t : cochains U P b ⟶ cochains U P a) (T : ∀ V, SupportedChain U V a →+ SupportedChain U V b)
+    (t : Stacks.AlgebraicGeometry.CategoricalCech.cochains U P b ⟶ Stacks.AlgebraicGeometry.CategoricalCech.cochains U P a) (T : ∀ V, SupportedChain U V a →+ SupportedChain U V b)
     (hT : ∀ {V W : Opens X} (h : V ≤ W) (chain : SupportedChain U W a),
       chainMap U h b (T W chain) = T V (chainMap U h a chain))
     (ht : ∀ tuple : Fin (a + 1) → J, t ≫ Pi.π _ tuple =
-      evaluation U P (CechCochains.inter U tuple) b (T _ (FreeAddCommGroup.of ⟨tuple, le_rfl⟩)))
+      Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P (Stacks.CechCochains.inter U tuple) b (T _ (FreeAddCommGroup.of ⟨tuple, le_rfl⟩)))
     (V : Opens X) (chain : SupportedChain U V a) :
-    t ≫ evaluation U P V a chain = evaluation U P V b (T V chain) := by
-  suffices (Preadditive.leftComp _ t).comp (evaluation U P V a) =
-      (evaluation U P V b).comp (T V) from DFunLike.congr_fun this chain
+    t ≫ Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V a chain = Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V b (T V chain) := by
+  suffices (Preadditive.leftComp _ t).comp (Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V a) =
+      (Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V b).comp (T V) from DFunLike.congr_fun this chain
   apply FreeAddCommGroup.lift_ext
   intro tuple
-  change t ≫ evaluation U P V a (FreeAddCommGroup.of tuple) = _
-  simp only [evaluation, FreeAddCommGroup.lift_apply_of, ← Category.assoc, ht]
-  change evaluation U P (CechCochains.inter U tuple.val) b
+  change t ≫ Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V a (FreeAddCommGroup.of tuple) = _
+  simp only [Stacks.AlgebraicGeometry.CategoricalCech.evaluation, FreeAddCommGroup.lift_apply_of, ← Category.assoc, ht]
+  change Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P (Stacks.CechCochains.inter U tuple.val) b
       (T _ (FreeAddCommGroup.of ⟨tuple.val, le_rfl⟩)) ≫ P.map (homOfLE tuple.property).op = _
-  rw [← evaluation_chainMap, hT]
+  rw [← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_chainMap, hT]
   rfl
 
-private lemma evaluation_homotopy (P : X.Presheaf C) (V : Opens X) (p : ℕ)
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.evaluation_homotopy (P : X.Presheaf C) (V : Opens X) (p : ℕ)
     (chain : SupportedChain U V p) :
-    homotopy U P p ≫ evaluation U P V p chain =
-      evaluation U P V (p + 1) (chainHomotopy U V p chain) :=
-  comp_evaluation_of_natural U P _ (fun V => chainHomotopy U V p) (fun h => chainMap_homotopy U h p)
+    Stacks.AlgebraicGeometry.CategoricalCech.homotopy U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p chain =
+      Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V (p + 1) (chainHomotopy U V p chain) :=
+  Stacks.AlgebraicGeometry.CategoricalCech.comp_evaluation_of_natural U P _ (fun V => chainHomotopy U V p) (fun h => chainMap_homotopy U h p)
     (fun _ => Pi.lift_comp_π _ _) V chain
 
-private lemma homotopy_identity (P : X.Presheaf C) (p : ℕ) :
-    differential U P (p + 1) ≫ homotopy U P (p + 1) +
-      homotopy U P p ≫ differential U P p = 𝟙 _ - sorting U P (p + 1) := by
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.homotopy_identity (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.differential U P (p + 1) ≫ Stacks.AlgebraicGeometry.CategoricalCech.homotopy U P (p + 1) +
+      Stacks.AlgebraicGeometry.CategoricalCech.homotopy U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.differential U P p = 𝟙 _ - Stacks.AlgebraicGeometry.CategoricalCech.sorting U P (p + 1) := by
   apply Pi.hom_ext
   intro tuple
-  have identity := congrArg (evaluation U P (CechCochains.inter U tuple) (p + 1))
-    (chainHomotopy_identity U (CechCochains.inter U tuple) p
+  have identity := congrArg (Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P (Stacks.CechCochains.inter U tuple) (p + 1))
+    (chainHomotopy_identity U (Stacks.CechCochains.inter U tuple) p
       (FreeAddCommGroup.of ⟨tuple, le_rfl⟩))
-  simp only [map_add, map_sub, evaluation_boundary, ← evaluation_homotopy] at identity
-  simpa [homotopy, sorting, evaluation, Category.assoc] using identity
+  simp only [map_add, map_sub, Stacks.AlgebraicGeometry.CategoricalCech.evaluation_boundary, ← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_homotopy] at identity
+  simpa [Stacks.AlgebraicGeometry.CategoricalCech.homotopy, Stacks.AlgebraicGeometry.CategoricalCech.sorting, Stacks.AlgebraicGeometry.CategoricalCech.evaluation, Category.assoc] using identity
 
-private lemma evaluation_projection (P : X.Presheaf C) (V : Opens X) (p : ℕ)
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.evaluation_projection (P : X.Presheaf C) (V : Opens X) (p : ℕ)
     (chain : SupportedChain U V p) :
-    sorting U P p ≫ evaluation U P V p chain =
-      evaluation U P V p (projection U V p chain) :=
-  comp_evaluation_of_natural U P _ (fun V => projection U V p) (fun h => chainMap_projection U h p)
+    Stacks.AlgebraicGeometry.CategoricalCech.sorting U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p chain =
+      Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P V p (projection U V p chain) :=
+  Stacks.AlgebraicGeometry.CategoricalCech.comp_evaluation_of_natural U P _ (fun V => projection U V p) (fun h => chainMap_projection U h p)
     (fun _ => Pi.lift_comp_π _ _) V chain
 
 omit [LinearOrder I] in
-private lemma evaluation_self (P : X.Presheaf C) (p : ℕ) (tuple : Fin (p + 1) → I) :
-    evaluation U P (CechCochains.inter U tuple) p
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.evaluation_self (P : X.Presheaf C) (p : ℕ) (tuple : Fin (p + 1) → I) :
+    Stacks.AlgebraicGeometry.CategoricalCech.evaluation U P (Stacks.CechCochains.inter U tuple) p
       (FreeAddCommGroup.of ⟨tuple, le_rfl⟩) = Pi.π _ tuple := by
-  simp [evaluation]
+  simp [Stacks.AlgebraicGeometry.CategoricalCech.evaluation]
 
 omit [LinearOrder I] in
-private lemma differential_comp (P : X.Presheaf C) (p : ℕ) :
-    differential U P p ≫ differential U P (p + 1) = 0 := by
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.differential_comp (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.differential U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.differential U P (p + 1) = 0 := by
   apply Pi.hom_ext
   intro tuple
-  rw [← evaluation_self U P (p + 2) tuple, Category.assoc,
-    ← evaluation_boundary, ← evaluation_boundary, boundary_boundary]
+  rw [← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_self U P (p + 2) tuple, Category.assoc,
+    ← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_boundary, ← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_boundary, boundary_boundary]
   simp
 
-private lemma sorting_comm (P : X.Presheaf C) (p : ℕ) :
-    sorting U P p ≫ differential U P p = differential U P p ≫ sorting U P (p + 1) := by
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.sorting_comm (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.sorting U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.differential U P p = Stacks.AlgebraicGeometry.CategoricalCech.differential U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.sorting U P (p + 1) := by
   apply Pi.hom_ext
   intro tuple
-  rw [← evaluation_self U P (p + 1) tuple, Category.assoc, Category.assoc,
-    evaluation_projection, ← evaluation_boundary, evaluation_projection,
-    ← boundary_projection, evaluation_boundary]
+  rw [← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_self U P (p + 1) tuple, Category.assoc, Category.assoc,
+    Stacks.AlgebraicGeometry.CategoricalCech.evaluation_projection, ← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_boundary, Stacks.AlgebraicGeometry.CategoricalCech.evaluation_projection,
+    ← boundary_projection, Stacks.AlgebraicGeometry.CategoricalCech.evaluation_boundary]
 
-private lemma sorting_idempotent (P : X.Presheaf C) (p : ℕ) :
-    sorting U P p ≫ sorting U P p = sorting U P p := by
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.sorting_idempotent (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.sorting U P p ≫ Stacks.AlgebraicGeometry.CategoricalCech.sorting U P p = Stacks.AlgebraicGeometry.CategoricalCech.sorting U P p := by
   apply Pi.hom_ext
   intro tuple
-  rw [← evaluation_self U P p tuple, Category.assoc,
-    evaluation_projection, evaluation_projection, projection_idempotent]
+  rw [← Stacks.AlgebraicGeometry.CategoricalCech.evaluation_self U P p tuple, Category.assoc,
+    Stacks.AlgebraicGeometry.CategoricalCech.evaluation_projection, Stacks.AlgebraicGeometry.CategoricalCech.evaluation_projection, projection_idempotent]
 
-private lemma sorting_zero (P : X.Presheaf C) : sorting U P 0 = 𝟙 _ := by
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.sorting_zero (P : X.Presheaf C) : Stacks.AlgebraicGeometry.CategoricalCech.sorting U P 0 = 𝟙 _ := by
   apply Pi.hom_ext
   intro tuple
-  simp only [sorting, Pi.lift_comp_π, projection_zero, evaluation_self,
+  simp only [Stacks.AlgebraicGeometry.CategoricalCech.sorting, Pi.lift_comp_π, projection_zero, Stacks.AlgebraicGeometry.CategoricalCech.evaluation_self,
     Category.id_comp]
 
-private lemma sorting_eq_zero [Finite I] (P : X.Presheaf C) (p : ℕ)
-    (hp : Nat.card I ≤ p) : sorting U P p = 0 := by
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.sorting_eq_zero [Finite I] (P : X.Presheaf C) (p : ℕ)
+    (hp : Nat.card I ≤ p) : Stacks.AlgebraicGeometry.CategoricalCech.sorting U P p = 0 := by
   apply Pi.hom_ext
   intro tuple
-  simp [sorting, projection_eq_zero U _ p hp]
+  simp [Stacks.AlgebraicGeometry.CategoricalCech.sorting, projection_eq_zero U _ p hp]
 
-private abbrev complex (P : X.Presheaf C) : CochainComplex C ℕ :=
-  CochainComplex.of (cochains U P) (differential U P) (differential_comp U P)
+private abbrev _root_.Stacks.AlgebraicGeometry.CategoricalCech.complex (P : X.Presheaf C) : CochainComplex C ℕ :=
+  CochainComplex.of (Stacks.AlgebraicGeometry.CategoricalCech.cochains U P) (Stacks.AlgebraicGeometry.CategoricalCech.differential U P) (Stacks.AlgebraicGeometry.CategoricalCech.differential_comp U P)
 
-private def sortingMap (P : X.Presheaf C) : complex U P ⟶ complex U P :=
-  CochainComplex.ofHom (sorting U P) (by
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.sortingMap (P : X.Presheaf C) : Stacks.AlgebraicGeometry.CategoricalCech.complex U P ⟶ Stacks.AlgebraicGeometry.CategoricalCech.complex U P :=
+  CochainComplex.ofHom (Stacks.AlgebraicGeometry.CategoricalCech.sorting U P) (by
     intro degree
-    simpa [complex, CochainComplex.of_d] using (sorting_comm U P degree).symm)
+    simpa [Stacks.AlgebraicGeometry.CategoricalCech.complex, CochainComplex.of_d] using (Stacks.AlgebraicGeometry.CategoricalCech.sorting_comm U P degree).symm)
 
-private def sortingHomotopy (P : X.Presheaf C) :
-    Homotopy (𝟙 (complex U P)) (sortingMap U P) where
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.sortingHomotopy (P : X.Presheaf C) :
+    Homotopy (𝟙 (Stacks.AlgebraicGeometry.CategoricalCech.complex U P)) (Stacks.AlgebraicGeometry.CategoricalCech.sortingMap U P) where
   hom first second := if equality : second + 1 = first then
     eqToHom (by simp only [← equality]) ≫
-      homotopy U P second else 0
+      Stacks.AlgebraicGeometry.CategoricalCech.homotopy U P second else 0
   zero first second inequality := by
     change ¬ second + 1 = first at inequality
     simp [inequality]
@@ -525,41 +525,41 @@ private def sortingHomotopy (P : X.Presheaf C) :
     | zero =>
       rw [dNext_eq _ (show (ComplexShape.up ℕ).Rel 0 1 from rfl),
         prevD_eq_zero _ _ (by simp [ComplexShape.up])]
-      have zero_homotopy : homotopy U P 0 = 0 := by
+      have zero_homotopy : Stacks.AlgebraicGeometry.CategoricalCech.homotopy U P 0 = 0 := by
         apply Pi.hom_ext
         intro tuple
-        simp [homotopy, chainHomotopy]
-      simp [complex, sortingMap, zero_homotopy, sorting_zero, zero_add]
+        simp [Stacks.AlgebraicGeometry.CategoricalCech.homotopy, chainHomotopy]
+      simp [Stacks.AlgebraicGeometry.CategoricalCech.complex, Stacks.AlgebraicGeometry.CategoricalCech.sortingMap, zero_homotopy, Stacks.AlgebraicGeometry.CategoricalCech.sorting_zero, zero_add]
     | succ degree =>
-      have identity := homotopy_identity U P degree
+      have identity := Stacks.AlgebraicGeometry.CategoricalCech.homotopy_identity U P degree
       have rearranged := (eq_sub_iff_add_eq.mp identity).symm
       rw [dNext_eq _ (show (ComplexShape.up ℕ).Rel (degree + 1) (degree + 2) from rfl),
         prevD_eq _ (show (ComplexShape.up ℕ).Rel degree (degree + 1) from rfl)]
-      simp only [complex, sortingMap,
+      simp only [Stacks.AlgebraicGeometry.CategoricalCech.complex, Stacks.AlgebraicGeometry.CategoricalCech.sortingMap,
         eqToHom_refl, Category.id_comp]
-      change 𝟙 _ = CochainComplex.of.d (cochains U P) (differential U P)
-        (degree + 1) ((degree + 1) + 1) ≫ homotopy U P (degree + 1) +
-          homotopy U P degree ≫ CochainComplex.of.d (cochains U P) (differential U P)
-            degree (degree + 1) + sorting U P (degree + 1)
+      change 𝟙 _ = CochainComplex.of.d (Stacks.AlgebraicGeometry.CategoricalCech.cochains U P) (Stacks.AlgebraicGeometry.CategoricalCech.differential U P)
+        (degree + 1) ((degree + 1) + 1) ≫ Stacks.AlgebraicGeometry.CategoricalCech.homotopy U P (degree + 1) +
+          Stacks.AlgebraicGeometry.CategoricalCech.homotopy U P degree ≫ CochainComplex.of.d (Stacks.AlgebraicGeometry.CategoricalCech.cochains U P) (Stacks.AlgebraicGeometry.CategoricalCech.differential U P)
+            degree (degree + 1) + Stacks.AlgebraicGeometry.CategoricalCech.sorting U P (degree + 1)
       rw [CochainComplex.of_d, CochainComplex.of_d]
       exact rearranged
 
-private def intersectionIso {p : ℕ} (tuple : Fin p → I) :
-    ∏ᶜ (U ∘ tuple) ≅ CechCochains.inter U tuple :=
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso {p : ℕ} (tuple : Fin p → I) :
+    ∏ᶜ (U ∘ tuple) ≅ Stacks.CechCochains.inter U tuple :=
   limit.isoLimitCone ⟨_, Preorder.isLimitIInf (U ∘ tuple)⟩
 
-private def objectIso (P : X.Presheaf C) (p : ℕ) :
-    cochains U P p ≅ ((CategoryTheory.cechComplexFunctor U).obj P).X p where
-  hom := CategoryTheory.Limits.Pi.map fun tuple => P.map (intersectionIso U tuple).hom.op
-  inv := CategoryTheory.Limits.Pi.map fun tuple => P.map (intersectionIso U tuple).inv.op
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.objectIso (P : X.Presheaf C) (p : ℕ) :
+    Stacks.AlgebraicGeometry.CategoricalCech.cochains U P p ≅ ((CategoryTheory.cechComplexFunctor U).obj P).X p where
+  hom := CategoryTheory.Limits.Pi.map fun tuple => P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op
+  inv := CategoryTheory.Limits.Pi.map fun tuple => P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).inv.op
   hom_inv_id := by
     apply Pi.hom_ext
     intro tuple
     change (CategoryTheory.Limits.Pi.map
-      (fun tuple => P.map (intersectionIso U tuple).hom.op) ≫
+      (fun tuple => P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op) ≫
       CategoryTheory.Limits.Pi.map
-        (fun tuple => P.map (intersectionIso U tuple).inv.op)) ≫
-          Pi.π (fun tuple : Fin (p + 1) → I => P.obj (op (CechCochains.inter U tuple))) tuple = _
+        (fun tuple => P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).inv.op)) ≫
+          Pi.π (fun tuple : Fin (p + 1) → I => P.obj (op (Stacks.CechCochains.inter U tuple))) tuple = _
     simp only [Category.assoc, CategoryTheory.Limits.Pi.map_π,
       CategoryTheory.Limits.Pi.map_π_assoc, ← P.map_comp, ← op_comp,
       Iso.inv_hom_id, op_id, P.map_id, Category.comp_id, Category.id_comp]
@@ -567,9 +567,9 @@ private def objectIso (P : X.Presheaf C) (p : ℕ) :
     apply Pi.hom_ext
     intro tuple
     change (CategoryTheory.Limits.Pi.map
-      (fun tuple => P.map (intersectionIso U tuple).inv.op) ≫
+      (fun tuple => P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).inv.op) ≫
       CategoryTheory.Limits.Pi.map
-        (fun tuple => P.map (intersectionIso U tuple).hom.op)) ≫
+        (fun tuple => P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op)) ≫
           Pi.π (fun tuple : Fin (p + 1) → I => P.obj (op (∏ᶜ (U ∘ tuple)))) tuple = _
     simp only [Category.assoc, CategoryTheory.Limits.Pi.map_π,
       CategoryTheory.Limits.Pi.map_π_assoc, ← P.map_comp, ← op_comp,
@@ -578,28 +578,28 @@ private def objectIso (P : X.Presheaf C) (p : ℕ) :
 
 omit [LinearOrder I] in
 @[reassoc]
-private lemma objectIso_hom_π (P : X.Presheaf C) (p : ℕ) (tuple : Fin (p + 1) → I) :
-    (objectIso U P p).hom ≫
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.objectIso_hom_π (P : X.Presheaf C) (p : ℕ) (tuple : Fin (p + 1) → I) :
+    (Stacks.AlgebraicGeometry.CategoricalCech.objectIso U P p).hom ≫
       Pi.π (fun tuple : Fin (p + 1) → I => P.obj (op (∏ᶜ (U ∘ tuple)))) tuple =
-        Pi.π (fun tuple : Fin (p + 1) → I => P.obj (op (CechCochains.inter U tuple))) tuple ≫
-          P.map (intersectionIso U tuple).hom.op :=
-  Limits.Pi.map_π (fun tuple : Fin (p + 1) → I => P.map (intersectionIso U tuple).hom.op) tuple
+        Pi.π (fun tuple : Fin (p + 1) → I => P.obj (op (Stacks.CechCochains.inter U tuple))) tuple ≫
+          P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op :=
+  Limits.Pi.map_π (fun tuple : Fin (p + 1) → I => P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op) tuple
 
 omit [LinearOrder I] in
 /-- The components of `differential`: an alternating sum over the vertex that is omitted. -/
-private lemma differential_π (P : X.Presheaf C) (p : ℕ) (tuple : Fin (p + 2) → I) :
-    differential U P p ≫
-        Pi.π (fun other : Fin (p + 2) → I => P.obj (op (CechCochains.inter U other))) tuple =
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.differential_π (P : X.Presheaf C) (p : ℕ) (tuple : Fin (p + 2) → I) :
+    Stacks.AlgebraicGeometry.CategoricalCech.differential U P p ≫
+        Pi.π (fun other : Fin (p + 2) → I => P.obj (op (Stacks.CechCochains.inter U other))) tuple =
       ∑ vertex : Fin (p + 2), (-1 : ℤ) ^ (vertex : ℕ) •
-        (Pi.π (fun other : Fin (p + 1) → I => P.obj (op (CechCochains.inter U other)))
+        (Pi.π (fun other : Fin (p + 1) → I => P.obj (op (Stacks.CechCochains.inter U other)))
             (tuple ∘ vertex.succAbove) ≫
-          P.map (homOfLE (CechCochains.inter_le_omit U tuple vertex)).op) :=
+          P.map (homOfLE (Stacks.CechCochains.inter_le_omit U tuple vertex)).op) :=
   Pi.lift_comp_π _ tuple
 
 omit [LinearOrder I] in
 /-- The differential of Mathlib's Cech complex is the alternating sum of the maps that omit
 one vertex, read on the products `∏ᶜ (U ∘ tuple)`. -/
-private lemma cechComplexFunctor_obj_d (P : X.Presheaf C) (p : ℕ) :
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.cechComplexFunctor_obj_d (P : X.Presheaf C) (p : ℕ) :
     ((CategoryTheory.cechComplexFunctor U).obj P).d p (p + 1) =
       ∑ vertex : Fin (p + 2), (-1 : ℤ) ^ (vertex : ℕ) •
         Pi.lift (f := fun other : Fin (p + 2) → I => P.obj (op (∏ᶜ (U ∘ other))))
@@ -617,22 +617,22 @@ private lemma cechComplexFunctor_obj_d (P : X.Presheaf C) (p : ℕ) :
 omit [LinearOrder I] in
 /-- The square comparing `differential` with the alternating sum of the omit maps, stated
 entirely through products indexed by tuples. -/
-private lemma prodObjectIso_comm (P : X.Presheaf C) (p : ℕ) :
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.prodObjectIso_comm (P : X.Presheaf C) (p : ℕ) :
     (Limits.Pi.map fun tuple : Fin (p + 1) → I =>
-        P.map (intersectionIso U tuple).hom.op) ≫
+        P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op) ≫
       (∑ vertex : Fin (p + 2), (-1 : ℤ) ^ (vertex : ℕ) •
         Pi.lift (f := fun other : Fin (p + 2) → I => P.obj (op (∏ᶜ (U ∘ other))))
           fun other => Pi.π (fun tuple : Fin (p + 1) → I => P.obj (op (∏ᶜ (U ∘ tuple))))
               (other ∘ vertex.succAbove) ≫
             P.map (Pi.lift fun index => Pi.π (U ∘ other) (vertex.succAbove index)).op) =
-      differential U P p ≫ Limits.Pi.map fun tuple : Fin (p + 2) → I =>
-        P.map (intersectionIso U tuple).hom.op := by
+      Stacks.AlgebraicGeometry.CategoricalCech.differential U P p ≫ Limits.Pi.map fun tuple : Fin (p + 2) → I =>
+        P.map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op := by
   apply Pi.hom_ext
   intro tuple
   simp only [Category.assoc, Preadditive.sum_comp, Preadditive.comp_sum,
     Preadditive.zsmul_comp, Preadditive.comp_zsmul, Pi.lift_comp_π,
     CategoryTheory.Limits.Pi.map_π, CategoryTheory.Limits.Pi.map_π_assoc]
-  rw [← Category.assoc (differential U P p), differential, Pi.lift_comp_π]
+  rw [← Category.assoc (Stacks.AlgebraicGeometry.CategoricalCech.differential U P p), Stacks.AlgebraicGeometry.CategoricalCech.differential, Pi.lift_comp_π]
   simp only [Preadditive.sum_comp, Preadditive.zsmul_comp, Category.assoc]
   refine Finset.sum_congr rfl fun vertex _ => ?_
   congr 1
@@ -640,18 +640,18 @@ private lemma prodObjectIso_comm (P : X.Presheaf C) (p : ℕ) :
   congr 2
 
 omit [LinearOrder I] in
-private lemma objectIso_comm (P : X.Presheaf C) (p : ℕ) :
-    (objectIso U P p).hom ≫ ((CategoryTheory.cechComplexFunctor U).obj P).d p (p + 1) =
-      differential U P p ≫ (objectIso U P (p + 1)).hom := by
-  rw [cechComplexFunctor_obj_d]
-  exact prodObjectIso_comm U P p
+private lemma _root_.Stacks.AlgebraicGeometry.CategoricalCech.objectIso_comm (P : X.Presheaf C) (p : ℕ) :
+    (Stacks.AlgebraicGeometry.CategoricalCech.objectIso U P p).hom ≫ ((CategoryTheory.cechComplexFunctor U).obj P).d p (p + 1) =
+      Stacks.AlgebraicGeometry.CategoricalCech.differential U P p ≫ (Stacks.AlgebraicGeometry.CategoricalCech.objectIso U P (p + 1)).hom := by
+  rw [Stacks.AlgebraicGeometry.CategoricalCech.cechComplexFunctor_obj_d]
+  exact Stacks.AlgebraicGeometry.CategoricalCech.prodObjectIso_comm U P p
 
-private def complexIso (P : X.Presheaf C) :
-    complex U P ≅ (CategoryTheory.cechComplexFunctor U).obj P :=
-  HomologicalComplex.Hom.isoOfComponents (objectIso U P) (by
+private def _root_.Stacks.AlgebraicGeometry.CategoricalCech.complexIso (P : X.Presheaf C) :
+    Stacks.AlgebraicGeometry.CategoricalCech.complex U P ≅ (CategoryTheory.cechComplexFunctor U).obj P :=
+  HomologicalComplex.Hom.isoOfComponents (Stacks.AlgebraicGeometry.CategoricalCech.objectIso U P) (by
     intro first second relation
     obtain rfl : first + 1 = second := relation
-    simpa [complex, CochainComplex.of_d] using objectIso_comm U P first)
+    simpa [Stacks.AlgebraicGeometry.CategoricalCech.complex, CochainComplex.of_d] using Stacks.AlgebraicGeometry.CategoricalCech.objectIso_comm U P first)
 
 end CategoricalCech
 
@@ -671,68 +671,68 @@ variable {X : Scheme.{u}} {R : Type u} [CommRing R]
   (K : CochainComplex ((X.Opens)ᵒᵖ ⥤ ModuleCat.{u} R) ℤ)
 
 /-- The Čech complex functor for the family `U` preserves zero morphisms. -/
-local instance :
+local instance _root_.Stacks.AlgebraicGeometry.CechTotalization.instPreservesZeroMorphismsFunctorOppositeOpensModuleCatCochainComplexNatCechComplexFunctor_stacksFrontier :
     (CategoryTheory.cechComplexFunctor (A := ModuleCat.{u} R) U).PreservesZeroMorphisms where
   map_zero := by
     intro P Q
-    exact cechComplexFunctor_map_zero U P Q
+    exact Stacks.AlgebraicGeometry.cechComplexFunctor_map_zero U P Q
 
-private abbrev bicomplexNat :=
-  CategoricalCech.complex U K.asFunctor
+private abbrev _root_.Stacks.AlgebraicGeometry.CechTotalization.bicomplexNat :=
+  Stacks.AlgebraicGeometry.CategoricalCech.complex U K.asFunctor
 
-private abbrev usualBicomplexNat :=
+private abbrev _root_.Stacks.AlgebraicGeometry.CechTotalization.usualBicomplexNat :=
   ((HomologicalComplex₂.flipFunctor (ModuleCat.{u} R) (ComplexShape.up ℤ)
     (ComplexShape.up ℕ)).obj
       (((CategoryTheory.cechComplexFunctor U).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K))
 
-private def componentIso (p : ℕ) (q : ℤ) :
-    ((bicomplexNat U K).X p).X q ≅ ((usualBicomplexNat U K).X p).X q :=
+private def _root_.Stacks.AlgebraicGeometry.CechTotalization.componentIso (p : ℕ) (q : ℤ) :
+    ((Stacks.AlgebraicGeometry.CechTotalization.bicomplexNat U K).X p).X q ≅ ((Stacks.AlgebraicGeometry.CechTotalization.usualBicomplexNat U K).X p).X q :=
   (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) q)
-    (fun tuple : Fin (p + 1) → I => K.asFunctor.obj (op (CechCochains.inter U tuple)))).trans
-      (CategoricalCech.objectIso U (K.X q) p)
+    (fun tuple : Fin (p + 1) → I => K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple)))).trans
+      (Stacks.AlgebraicGeometry.CategoricalCech.objectIso U (K.X q) p)
 
 omit [LinearOrder I] in
 @[reassoc]
-private lemma componentIso_hom_π (p : ℕ) (q : ℤ) (tuple : Fin (p + 1) → I) :
-    (componentIso U K p q).hom ≫
+private lemma _root_.Stacks.AlgebraicGeometry.CechTotalization.componentIso_hom_π (p : ℕ) (q : ℤ) (tuple : Fin (p + 1) → I) :
+    (Stacks.AlgebraicGeometry.CechTotalization.componentIso U K p q).hom ≫
       Pi.π (fun tuple : Fin (p + 1) → I => (K.X q).obj (op (∏ᶜ (U ∘ tuple)))) tuple =
       (Pi.π (fun tuple : Fin (p + 1) → I =>
-        K.asFunctor.obj (op (CechCochains.inter U tuple))) tuple).f q ≫
-          (K.X q).map (CategoricalCech.intersectionIso U tuple).hom.op := by
+        K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))) tuple).f q ≫
+          (K.X q).map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op := by
   have projection :
-      (CategoricalCech.objectIso U (K.X q) p).hom ≫
+      (Stacks.AlgebraicGeometry.CategoricalCech.objectIso U (K.X q) p).hom ≫
           Pi.π (fun other : Fin (p + 1) → I => (K.X q).obj (op (∏ᶜ (U ∘ other)))) tuple =
         Pi.π (fun other : Fin (p + 1) → I =>
-            (K.X q).obj (op (CechCochains.inter U other))) tuple ≫
-          (K.X q).map (CategoricalCech.intersectionIso U tuple).hom.op :=
-    CategoricalCech.objectIso_hom_π U (K.X q) p tuple
+            (K.X q).obj (op (Stacks.CechCochains.inter U other))) tuple ≫
+          (K.X q).map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op :=
+    Stacks.AlgebraicGeometry.CategoricalCech.objectIso_hom_π U (K.X q) p tuple
   have comparison :
       (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) q)
             fun other : Fin (p + 1) → I =>
-              K.asFunctor.obj (op (CechCochains.inter U other))).hom ≫
+              K.asFunctor.obj (op (Stacks.CechCochains.inter U other))).hom ≫
           Pi.π (fun other : Fin (p + 1) → I =>
-            (K.X q).obj (op (CechCochains.inter U other))) tuple =
+            (K.X q).obj (op (Stacks.CechCochains.inter U other))) tuple =
         (Pi.π (fun other : Fin (p + 1) → I =>
-          K.asFunctor.obj (op (CechCochains.inter U other))) tuple).f q :=
+          K.asFunctor.obj (op (Stacks.CechCochains.inter U other))) tuple).f q :=
     piComparison_comp_π _ _ tuple
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun morphism =>
     (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) q)
       (fun other : Fin (p + 1) → I =>
-        K.asFunctor.obj (op (CechCochains.inter U other)))).hom ≫ morphism) projection).trans ?_
+        K.asFunctor.obj (op (Stacks.CechCochains.inter U other)))).hom ≫ morphism) projection).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   exact congrArg (fun morphism => morphism ≫
-    (K.X q).map (CategoricalCech.intersectionIso U tuple).hom.op) comparison
+    (K.X q).map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op) comparison
 
-private def columnIso (p : ℕ) :
-    (bicomplexNat U K).X p ≅ (usualBicomplexNat U K).X p :=
-  HomologicalComplex.Hom.isoOfComponents (componentIso U K p) (by
+private def _root_.Stacks.AlgebraicGeometry.CechTotalization.columnIso (p : ℕ) :
+    (Stacks.AlgebraicGeometry.CechTotalization.bicomplexNat U K).X p ≅ (Stacks.AlgebraicGeometry.CechTotalization.usualBicomplexNat U K).X p :=
+  HomologicalComplex.Hom.isoOfComponents (Stacks.AlgebraicGeometry.CechTotalization.componentIso U K p) (by
     intro first second relation
     apply Pi.hom_ext (f := fun tuple : Fin (p + 1) → I =>
       (K.X second).obj (op (∏ᶜ (U ∘ tuple))))
     intro tuple
-    have column : ((usualBicomplexNat U K).X p).d first second ≫
+    have column : ((Stacks.AlgebraicGeometry.CechTotalization.usualBicomplexNat U K).X p).d first second ≫
           Pi.π (fun other : Fin (p + 1) → I =>
             (K.X second).obj (op (∏ᶜ (U ∘ other)))) tuple =
         Pi.π (fun other : Fin (p + 1) → I =>
@@ -741,114 +741,114 @@ private def columnIso (p : ℕ) :
       CategoryTheory.Limits.Pi.map_π (fun other : Fin (p + 1) → I =>
         (K.d first second).app (op (∏ᶜ (U ∘ other)))) tuple
     have naturality : ((Pi.π (fun other : Fin (p + 1) → I =>
-              K.asFunctor.obj (op (CechCochains.inter U other))) tuple).f first ≫
-            (K.X first).map (CategoricalCech.intersectionIso U tuple).hom.op) ≫
+              K.asFunctor.obj (op (Stacks.CechCochains.inter U other))) tuple).f first ≫
+            (K.X first).map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op) ≫
           (K.d first second).app (op (∏ᶜ (U ∘ tuple))) =
-        ((bicomplexNat U K).X p).d first second ≫
+        ((Stacks.AlgebraicGeometry.CechTotalization.bicomplexNat U K).X p).d first second ≫
           (Pi.π (fun other : Fin (p + 1) → I =>
-              K.asFunctor.obj (op (CechCochains.inter U other))) tuple).f second ≫
-            (K.X second).map (CategoricalCech.intersectionIso U tuple).hom.op := by
+              K.asFunctor.obj (op (Stacks.CechCochains.inter U other))) tuple).f second ≫
+            (K.X second).map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op := by
       refine (Category.assoc _ _ _).trans ?_
       refine (congrArg (fun morphism =>
         (Pi.π (fun other : Fin (p + 1) → I =>
-          K.asFunctor.obj (op (CechCochains.inter U other))) tuple).f first ≫ morphism)
+          K.asFunctor.obj (op (Stacks.CechCochains.inter U other))) tuple).f first ≫ morphism)
         ((K.d first second).naturality
-          (CategoricalCech.intersectionIso U tuple).hom.op)).trans ?_
+          (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op)).trans ?_
       refine (Category.assoc _ _ _).symm.trans ?_
       refine (congrArg (fun morphism => morphism ≫
-        (K.X second).map (CategoricalCech.intersectionIso U tuple).hom.op)
+        (K.X second).map (Stacks.AlgebraicGeometry.CategoricalCech.intersectionIso U tuple).hom.op)
         ((Pi.π (fun other : Fin (p + 1) → I =>
-          K.asFunctor.obj (op (CechCochains.inter U other))) tuple).comm first second)).trans ?_
+          K.asFunctor.obj (op (Stacks.CechCochains.inter U other))) tuple).comm first second)).trans ?_
       exact Category.assoc _ _ _
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (fun morphism =>
-      (componentIso U K p first).hom ≫ morphism) column).trans ?_
+      (Stacks.AlgebraicGeometry.CechTotalization.componentIso U K p first).hom ≫ morphism) column).trans ?_
     refine (Category.assoc _ _ _).symm.trans ?_
     refine (congrArg (fun morphism =>
       morphism ≫ (K.d first second).app (op (∏ᶜ (U ∘ tuple))))
-      (componentIso_hom_π U K p first tuple)).trans ?_
+      (Stacks.AlgebraicGeometry.CechTotalization.componentIso_hom_π U K p first tuple)).trans ?_
     refine naturality.trans ?_
     refine (congrArg (fun morphism =>
-      ((bicomplexNat U K).X p).d first second ≫ morphism)
-      (componentIso_hom_π U K p second tuple).symm).trans ?_
+      ((Stacks.AlgebraicGeometry.CechTotalization.bicomplexNat U K).X p).d first second ≫ morphism)
+      (Stacks.AlgebraicGeometry.CechTotalization.componentIso_hom_π U K p second tuple).symm).trans ?_
     exact (Category.assoc _ _ _).symm)
 
 omit [LinearOrder I] in
 /-- The comparison maps `piComparison` for the products over tuples are compatible with the
 Cech differential of `CategoricalCech.complex`. -/
-private lemma comparison_differential (first : ℕ) (degree : ℤ) :
+private lemma _root_.Stacks.AlgebraicGeometry.CechTotalization.comparison_differential (first : ℕ) (degree : ℤ) :
     (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R)
           (ComplexShape.up ℤ) degree)
         fun other : Fin (first + 1) → I =>
-          K.asFunctor.obj (op (CechCochains.inter U other))).hom ≫
-        CategoricalCech.differential U (K.X degree) first =
-      ((CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫
+          K.asFunctor.obj (op (Stacks.CechCochains.inter U other))).hom ≫
+        Stacks.AlgebraicGeometry.CategoricalCech.differential U (K.X degree) first =
+      ((Stacks.AlgebraicGeometry.CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫
         (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R)
             (ComplexShape.up ℤ) degree)
           fun other : Fin (first + 2) → I =>
-            K.asFunctor.obj (op (CechCochains.inter U other))).hom := by
+            K.asFunctor.obj (op (Stacks.CechCochains.inter U other))).hom := by
   apply Pi.hom_ext (f := fun other : Fin (first + 2) → I =>
-    (K.X degree).obj (op (CechCochains.inter U other)))
+    (K.X degree).obj (op (Stacks.CechCochains.inter U other)))
   intro other
   have left : ((PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R)
             (ComplexShape.up ℤ) degree)
           fun tuple : Fin (first + 1) → I =>
-            K.asFunctor.obj (op (CechCochains.inter U tuple))).hom ≫
-          CategoricalCech.differential U (K.X degree) first) ≫
+            K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))).hom ≫
+          Stacks.AlgebraicGeometry.CategoricalCech.differential U (K.X degree) first) ≫
         Pi.π (fun tuple : Fin (first + 2) → I =>
-          (K.X degree).obj (op (CechCochains.inter U tuple))) other =
+          (K.X degree).obj (op (Stacks.CechCochains.inter U tuple))) other =
       ∑ vertex : Fin (first + 2), (-1 : ℤ) ^ (vertex : ℕ) •
         ((HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) degree).map
             (Pi.π (fun tuple : Fin (first + 1) → I =>
-              K.asFunctor.obj (op (CechCochains.inter U tuple))) (other ∘ vertex.succAbove)) ≫
-          (K.X degree).map (homOfLE (CechCochains.inter_le_omit U other vertex)).op) := by
+              K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))) (other ∘ vertex.succAbove)) ≫
+          (K.X degree).map (homOfLE (Stacks.CechCochains.inter_le_omit U other vertex)).op) := by
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (fun morphism =>
       (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R)
           (ComplexShape.up ℤ) degree)
         (fun tuple : Fin (first + 1) → I =>
-          K.asFunctor.obj (op (CechCochains.inter U tuple)))).hom ≫ morphism)
-      (CategoricalCech.differential_π U (K.X degree) first other)).trans ?_
+          K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple)))).hom ≫ morphism)
+      (Stacks.AlgebraicGeometry.CategoricalCech.differential_π U (K.X degree) first other)).trans ?_
     refine (Preadditive.comp_sum _ _ _).trans (Finset.sum_congr rfl fun vertex _ => ?_)
     refine (Preadditive.comp_zsmul _ _ _).trans ?_
     refine congrArg (fun morphism => (-1 : ℤ) ^ (vertex : ℕ) • morphism) ?_
     refine (Category.assoc _ _ _).symm.trans ?_
     exact congrArg (fun morphism => morphism ≫
-      (K.X degree).map (homOfLE (CechCochains.inter_le_omit U other vertex)).op)
+      (K.X degree).map (homOfLE (Stacks.CechCochains.inter_le_omit U other vertex)).op)
       (piComparison_comp_π (HomologicalComplex.eval (ModuleCat.{u} R)
           (ComplexShape.up ℤ) degree)
-        (fun tuple : Fin (first + 1) → I => K.asFunctor.obj (op (CechCochains.inter U tuple)))
+        (fun tuple : Fin (first + 1) → I => K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple)))
         (other ∘ vertex.succAbove))
-  have source : (CategoricalCech.complex U K.asFunctor).d first (first + 1) ≫
+  have source : (Stacks.AlgebraicGeometry.CategoricalCech.complex U K.asFunctor).d first (first + 1) ≫
         Pi.π (fun tuple : Fin (first + 2) → I =>
-          K.asFunctor.obj (op (CechCochains.inter U tuple))) other =
+          K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))) other =
       ∑ vertex : Fin (first + 2), (-1 : ℤ) ^ (vertex : ℕ) •
         (Pi.π (fun tuple : Fin (first + 1) → I =>
-            K.asFunctor.obj (op (CechCochains.inter U tuple))) (other ∘ vertex.succAbove) ≫
-          K.asFunctor.map (homOfLE (CechCochains.inter_le_omit U other vertex)).op) := by
-    rw [show (CategoricalCech.complex U K.asFunctor).d first (first + 1) =
-      CategoricalCech.differential U K.asFunctor first by
-        simp [CategoricalCech.complex, CochainComplex.of_d]]
-    exact CategoricalCech.differential_π U K.asFunctor first other
-  have right : (((CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫
+            K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))) (other ∘ vertex.succAbove) ≫
+          K.asFunctor.map (homOfLE (Stacks.CechCochains.inter_le_omit U other vertex)).op) := by
+    rw [show (Stacks.AlgebraicGeometry.CategoricalCech.complex U K.asFunctor).d first (first + 1) =
+      Stacks.AlgebraicGeometry.CategoricalCech.differential U K.asFunctor first by
+        simp [Stacks.AlgebraicGeometry.CategoricalCech.complex, CochainComplex.of_d]]
+    exact Stacks.AlgebraicGeometry.CategoricalCech.differential_π U K.asFunctor first other
+  have right : (((Stacks.AlgebraicGeometry.CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫
           (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R)
               (ComplexShape.up ℤ) degree)
             fun tuple : Fin (first + 2) → I =>
-              K.asFunctor.obj (op (CechCochains.inter U tuple))).hom) ≫
+              K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))).hom) ≫
         Pi.π (fun tuple : Fin (first + 2) → I =>
-          (K.X degree).obj (op (CechCochains.inter U tuple))) other =
+          (K.X degree).obj (op (Stacks.CechCochains.inter U tuple))) other =
       ∑ vertex : Fin (first + 2), (-1 : ℤ) ^ (vertex : ℕ) •
         ((HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) degree).map
             (Pi.π (fun tuple : Fin (first + 1) → I =>
-              K.asFunctor.obj (op (CechCochains.inter U tuple))) (other ∘ vertex.succAbove)) ≫
-          (K.X degree).map (homOfLE (CechCochains.inter_le_omit U other vertex)).op) := by
+              K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))) (other ∘ vertex.succAbove)) ≫
+          (K.X degree).map (homOfLE (Stacks.CechCochains.inter_le_omit U other vertex)).op) := by
     refine (Category.assoc _ _ _).trans ?_
     refine (congrArg (fun morphism =>
-      ((CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫ morphism)
+      ((Stacks.AlgebraicGeometry.CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫ morphism)
       (piComparison_comp_π (HomologicalComplex.eval (ModuleCat.{u} R)
           (ComplexShape.up ℤ) degree)
         (fun tuple : Fin (first + 2) → I =>
-          K.asFunctor.obj (op (CechCochains.inter U tuple))) other)).trans ?_
+          K.asFunctor.obj (op (Stacks.CechCochains.inter U tuple))) other)).trans ?_
     refine (congrArg (HomologicalComplex.eval (ModuleCat.{u} R)
       (ComplexShape.up ℤ) degree).map source).trans ?_
     rw [Functor.map_sum]
@@ -859,32 +859,32 @@ private lemma comparison_differential (first : ℕ) (degree : ℤ) :
 omit [LinearOrder I] in
 /-- In each degree, the comparison isomorphism `componentIso` commutes with the Cech
 differential. -/
-private lemma comparison_square (first : ℕ) (degree : ℤ) :
-    (componentIso U K first degree).hom ≫
+private lemma _root_.Stacks.AlgebraicGeometry.CechTotalization.comparison_square (first : ℕ) (degree : ℤ) :
+    (Stacks.AlgebraicGeometry.CechTotalization.componentIso U K first degree).hom ≫
         ((CategoryTheory.cechComplexFunctor U).obj (K.X degree)).d first (first + 1) =
-      ((CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫
-        (componentIso U K (first + 1) degree).hom := by
+      ((Stacks.AlgebraicGeometry.CategoricalCech.complex U K.asFunctor).d first (first + 1)).f degree ≫
+        (Stacks.AlgebraicGeometry.CechTotalization.componentIso U K (first + 1) degree).hom := by
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun morphism =>
     (PreservesProduct.iso (HomologicalComplex.eval (ModuleCat.{u} R)
       (ComplexShape.up ℤ) degree) (fun other : Fin (first + 1) → I =>
-        K.asFunctor.obj (op (CechCochains.inter U other)))).hom ≫ morphism)
-    (CategoricalCech.objectIso_comm U (K.X degree) first)).trans ?_
+        K.asFunctor.obj (op (Stacks.CechCochains.inter U other)))).hom ≫ morphism)
+    (Stacks.AlgebraicGeometry.CategoricalCech.objectIso_comm U (K.X degree) first)).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (fun morphism =>
-    morphism ≫ (CategoricalCech.objectIso U (K.X degree) (first + 1)).hom)
-    (comparison_differential U K first degree)).trans ?_
+    morphism ≫ (Stacks.AlgebraicGeometry.CategoricalCech.objectIso U (K.X degree) (first + 1)).hom)
+    (Stacks.AlgebraicGeometry.CechTotalization.comparison_differential U K first degree)).trans ?_
   exact Category.assoc _ _ _
 
-private def bicomplexNatIso : bicomplexNat U K ≅ usualBicomplexNat U K :=
-  HomologicalComplex.Hom.isoOfComponents (columnIso U K) (by
+private def _root_.Stacks.AlgebraicGeometry.CechTotalization.bicomplexNatIso : Stacks.AlgebraicGeometry.CechTotalization.bicomplexNat U K ≅ Stacks.AlgebraicGeometry.CechTotalization.usualBicomplexNat U K :=
+  HomologicalComplex.Hom.isoOfComponents (Stacks.AlgebraicGeometry.CechTotalization.columnIso U K) (by
     intro first second relation
     obtain rfl : first + 1 = second := relation
-    exact HomologicalComplex.Hom.ext (funext (comparison_square U K first)))
+    exact HomologicalComplex.Hom.ext (funext (Stacks.AlgebraicGeometry.CechTotalization.comparison_square U K first)))
 
 end CechTotalization
 
-private noncomputable def extendFlipComponentIso
+private noncomputable def _root_.Stacks.AlgebraicGeometry.extendFlipComponentIso
     {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
     {J : Type*} (shape : ComplexShape J)
     (double : HomologicalComplex₂ C shape (ComplexShape.up ℕ))
@@ -897,23 +897,23 @@ private noncomputable def extendFlipComponentIso
       ((HomologicalComplex.eval C shape index).map_isZero (isZero_zero _))
       (isZero_zero _)
 
-private lemma extendFlipComponentIso_comm
+private lemma _root_.Stacks.AlgebraicGeometry.extendFlipComponentIso_comm
     {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
     {J : Type*} (shape : ComplexShape J)
     (double : HomologicalComplex₂ C shape (ComplexShape.up ℕ))
     (position : Option ℕ) (first second : J) :
-    (extendFlipComponentIso shape double position first).hom ≫
+    (Stacks.AlgebraicGeometry.extendFlipComponentIso shape double position first).hom ≫
         HomologicalComplex.extend.mapX (double.d first second) position =
       (HomologicalComplex.extend.X double.flip position).d first second ≫
-        (extendFlipComponentIso shape double position second).hom := by
+        (Stacks.AlgebraicGeometry.extendFlipComponentIso shape double position second).hom := by
   cases position with
   | none =>
     exact ((HomologicalComplex.eval C shape first).map_isZero
       (isZero_zero _)).eq_of_src _ _
-  | some position => simp [extendFlipComponentIso, HomologicalComplex.extend.X,
+  | some position => simp [Stacks.AlgebraicGeometry.extendFlipComponentIso, HomologicalComplex.extend.X,
       HomologicalComplex.extend.mapX, HomologicalComplex₂.flip]
 
-private def extendFlipColumnIso {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
+private def _root_.Stacks.AlgebraicGeometry.extendFlipColumnIso {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
     {J : Type*} (shape : ComplexShape J)
     (double : HomologicalComplex₂ C shape (ComplexShape.up ℕ)) (degree : ℤ) :
     (double.flip.extend ComplexShape.embeddingUpNat).X degree ≅
@@ -921,20 +921,20 @@ private def extendFlipColumnIso {C : Type*} [Category* C] [Preadditive C] [HasZe
         (((ComplexShape.embeddingUpNat.extendFunctor C).mapHomologicalComplex shape).obj
           double)).X degree :=
   HomologicalComplex.Hom.isoOfComponents
-    (fun index => extendFlipComponentIso shape double
+    (fun index => Stacks.AlgebraicGeometry.extendFlipComponentIso shape double
       (ComplexShape.embeddingUpNat.r degree) index)
-    fun first second _ => extendFlipComponentIso_comm shape double
+    fun first second _ => Stacks.AlgebraicGeometry.extendFlipComponentIso_comm shape double
       (ComplexShape.embeddingUpNat.r degree) first second
 
-private lemma extendFlipComponentIso_d_comm
+private lemma _root_.Stacks.AlgebraicGeometry.extendFlipComponentIso_d_comm
     {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
     {J : Type*} (shape : ComplexShape J)
     (double : HomologicalComplex₂ C shape (ComplexShape.up ℕ))
     (first second : Option ℕ) (index : J) :
-    (extendFlipComponentIso shape double first index).hom ≫
+    (Stacks.AlgebraicGeometry.extendFlipComponentIso shape double first index).hom ≫
         HomologicalComplex.extend.d (double.X index) first second =
       (HomologicalComplex.extend.d double.flip first second).f index ≫
-        (extendFlipComponentIso shape double second index).hom := by
+        (Stacks.AlgebraicGeometry.extendFlipComponentIso shape double second index).hom := by
   cases first with
   | none =>
     exact ((HomologicalComplex.eval C shape index).map_isZero
@@ -942,25 +942,25 @@ private lemma extendFlipComponentIso_d_comm
   | some first =>
     cases second with
     | none => exact (isZero_zero C).eq_of_tgt _ _
-    | some second => simp [extendFlipComponentIso, HomologicalComplex.extend.d,
+    | some second => simp [Stacks.AlgebraicGeometry.extendFlipComponentIso, HomologicalComplex.extend.d,
         HomologicalComplex.extend.X, HomologicalComplex₂.flip]
 
-private def extendFlipIso {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
+private def _root_.Stacks.AlgebraicGeometry.extendFlipIso {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C]
     {J : Type*} (shape : ComplexShape J)
     (double : HomologicalComplex₂ C shape (ComplexShape.up ℕ)) :
     double.flip.extend ComplexShape.embeddingUpNat ≅
       HomologicalComplex₂.flip
         (((ComplexShape.embeddingUpNat.extendFunctor C).mapHomologicalComplex shape).obj
           double) :=
-  HomologicalComplex.Hom.isoOfComponents (extendFlipColumnIso shape double)
+  HomologicalComplex.Hom.isoOfComponents (Stacks.AlgebraicGeometry.extendFlipColumnIso shape double)
     fun first second _ => HomologicalComplex.Hom.ext (funext fun degree =>
-      extendFlipComponentIso_d_comm shape double
+      Stacks.AlgebraicGeometry.extendFlipComponentIso_d_comm shape double
         (ComplexShape.embeddingUpNat.r first) (ComplexShape.embeddingUpNat.r second) degree)
 
-private alias acyclic_of_homotopyEquiv :=
+private alias _root_.Stacks.AlgebraicGeometry.acyclic_of_homotopyEquiv :=
   Stacks.DerivedHom.KFlatHomComplex.acyclic_of_homotopyEquiv
 
-private noncomputable def tensorHomotopyEquiv0FMQ {R : Type u} [CommRing R]
+private noncomputable def _root_.Stacks.AlgebraicGeometry.tensorHomotopyEquiv0FMQ {R : Type u} [CommRing R]
     {K₁ K₂ L₁ L₂ : CochainComplex (ModuleCat.{u} R) ℤ}
     (e₁ : HomotopyEquiv K₁ L₁) (e₂ : HomotopyEquiv K₂ L₂) :
     HomotopyEquiv (K₁ ⊗ K₂) (L₁ ⊗ L₂) where
@@ -981,15 +981,15 @@ private noncomputable def tensorHomotopyEquiv0FMQ {R : Type u} [CommRing R]
         (curriedTensor (ModuleCat.{u} R)) (ComplexShape.up ℤ))).trans
       (Homotopy.ofEq (id_tensorHom_id L₁ L₂)))
 
-private alias kFlat_of_homotopyEquiv :=
+private alias _root_.Stacks.AlgebraicGeometry.kFlat_of_homotopyEquiv :=
   Stacks.DerivedHom.KFlatHomComplex.kFlat_of_homotopyEquiv
 
-private lemma kFlat_of_bounded_idempotent {R : Type u} [CommRing R]
+private lemma _root_.Stacks.AlgebraicGeometry.kFlat_of_bounded_idempotent {R : Type u} [CommRing R]
     (complex : CochainComplex (ModuleCat.{u} R) ℤ)
     (projection : complex ⟶ complex) (idempotent : projection ≫ projection = projection)
     (homotopy : Homotopy projection (𝟙 complex)) (bound : ℤ)
     (vanishing : ∀ degree, bound < degree → projection.f degree = 0)
-    (flatness : ∀ degree, Module.Flat R (complex.X degree)) : complex.KFlat := by
+    (flatness : ∀ degree, Module.Flat R (complex.X degree)) : (Stacks.CochainComplex.KFlat complex) := by
   obtain ⟨image, inclusion, retraction, split, factorization⟩ :=
     IsIdempotentComplete.idempotents_split complex projection idempotent
   have componentSplit (degree : ℤ) : inclusion.f degree ≫ retraction.f degree = 𝟙 _ := by
@@ -1016,10 +1016,10 @@ private lemma kFlat_of_bounded_idempotent {R : Type u} [CommRing R]
   let equivalence : HomotopyEquiv image complex :=
     ⟨inclusion, retraction, Homotopy.ofEq split,
       (Homotopy.ofEq factorization).trans homotopy⟩
-  exact kFlat_of_homotopyEquiv equivalence
-    (CochainComplex.KFlat.kFlat_of_flat image bound)
+  exact Stacks.AlgebraicGeometry.kFlat_of_homotopyEquiv equivalence
+    (Stacks.CochainComplex.KFlat.kFlat_of_flat image bound)
 
-private lemma extendMap_f_eq_zero_of_le {C : Type*} [Category* C] [HasZeroMorphisms C]
+private lemma _root_.Stacks.AlgebraicGeometry.extendMap_f_eq_zero_of_le {C : Type*} [Category* C] [HasZeroMorphisms C]
     [HasZeroObject C] {K L : CochainComplex C ℕ} (φ : K ⟶ L) (N : ℕ)
     (hφ : ∀ n, N ≤ n → φ.f n = 0) (m : ℤ) (hm : (N : ℤ) ≤ m) :
     (HomologicalComplex.extendMap φ ComplexShape.embeddingUpNat).f m = 0 := by
@@ -1031,7 +1031,7 @@ private lemma extendMap_f_eq_zero_of_le {C : Type*} [Category* C] [HasZeroMorphi
     rw [HomologicalComplex.extendMap_f φ _ hn, hφ n hN, zero_comp, comp_zero]
   · exact HomologicalComplex.extendMap_f_eq_zero φ _ m fun n hn => h ⟨n, hn⟩
 
-private lemma total_map_f_eq_zero_of_lt {C : Type*} [Category* C] [Preadditive C]
+private lemma _root_.Stacks.AlgebraicGeometry.total_map_f_eq_zero_of_lt {C : Type*} [Category* C] [Preadditive C]
     {K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
     [K.HasTotal (ComplexShape.up ℤ)] (φ : K ⟶ K) (N b : ℤ) (hφ : ∀ p, N < p → φ.f p = 0)
     (hK : ∀ p q, b < q → IsZero ((K.X p).X q)) (n : ℤ) (hn : N + b < n) :
@@ -1046,26 +1046,26 @@ private lemma total_map_f_eq_zero_of_lt {C : Type*} [Category* C] [Preadditive C
       omega
     simp only [hφ p hp, HomologicalComplex.zero_f, zero_comp, comp_zero]
 
-private lemma kFlat_total_extend_of_idempotent {R : Type u} [CommRing R]
+private lemma _root_.Stacks.AlgebraicGeometry.kFlat_total_extend_of_idempotent {R : Type u} [CommRing R]
     (natural : HomologicalComplex₂ (ModuleCat.{u} R) (ComplexShape.up ℕ) (ComplexShape.up ℤ))
     (φ : natural ⟶ natural) (idempotent : φ ≫ φ = φ) (homotopy : Homotopy (𝟙 natural) φ)
     (N : ℕ) (vanishing : ∀ n, N ≤ n → φ.f n = 0) (b : ℤ)
     (bounded : ∀ p q, b < q → IsZero (((natural.extend ComplexShape.embeddingUpNat).X p).X q))
     (flatness : ∀ n, Module.Flat R ((HomologicalComplex₂.total
       (natural.extend ComplexShape.embeddingUpNat) (ComplexShape.up ℤ)).X n)) :
-    CochainComplex.KFlat.{u, u} (HomologicalComplex₂.total
+    Stacks.CochainComplex.KFlat.{u, u} (HomologicalComplex₂.total
       (natural.extend ComplexShape.embeddingUpNat) (ComplexShape.up ℤ)) := by
   have extendedHomotopy : Homotopy (HomologicalComplex.extendMap φ ComplexShape.embeddingUpNat)
       (𝟙 _) := by
     simpa only [HomologicalComplex.extendMap_id] using
       homotopy.symm.extend ComplexShape.embeddingUpNat
-  refine kFlat_of_bounded_idempotent _ (HomologicalComplex₂.total.map
+  refine Stacks.AlgebraicGeometry.kFlat_of_bounded_idempotent _ (HomologicalComplex₂.total.map
     (HomologicalComplex.extendMap φ ComplexShape.embeddingUpNat) (ComplexShape.up ℤ)) ?_ ?_
-    ((N : ℤ) + b) (total_map_f_eq_zero_of_lt _ N b
-      (fun p hp => extendMap_f_eq_zero_of_le φ N vanishing p hp.le) bounded) flatness
+    ((N : ℤ) + b) (Stacks.AlgebraicGeometry.total_map_f_eq_zero_of_lt _ N b
+      (fun p hp => Stacks.AlgebraicGeometry.extendMap_f_eq_zero_of_le φ N vanishing p hp.le) bounded) flatness
   · rw [← HomologicalComplex₂.total.map_comp, ← HomologicalComplex.extendMap_comp, idempotent]
   · simpa only [HomologicalComplex₂.total.map_id] using
-      HomologicalComplex₂.totalMapHomotopy₁ extendedHomotopy (ComplexShape.up ℤ)
+      Stacks.HomologicalComplex₂.totalMapHomotopy₁ extendedHomotopy (ComplexShape.up ℤ)
 
 /-- **Stacks 0FMQ.** Let `f : X ⟶ S` be a morphism of schemes with `S` affine and
 `A = Γ(S, 𝒪_S)`, and let `U : I → X.Opens` be a finite family of opens all of whose
@@ -1073,52 +1073,52 @@ finite intersections are affine. Let `K` be a bounded complex of presheaves of `
 on `X` whose degree-`n` term is the presheaf of sections of a quasi-coherent `𝒪_X`-module
 `F n` that is flat over `S`. Then `Tot(Č^•(𝒰, K))` is K-flat as a complex of `A`-modules. -/
 @[stacks 0FMQ]
-public theorem kFlat_totalCechComplex {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
+public theorem _root_.Stacks.AlgebraicGeometry.kFlat_totalCechComplex {X S : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
     {I : Type u} [Finite I] (U : I → X.Opens)
     (haffine : ∀ (p : ℕ) (s : Fin (p + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (K : CochainComplex ((X.Opens)ᵒᵖ ⥤ ModuleCat.{u} ↑Γ(S, ⊤)) ℤ) (a b : ℤ)
     [CochainComplex.IsStrictlyGE K a] [CochainComplex.IsStrictlyLE K b]
     (F : ℤ → X.Modules) (hqc : ∀ n, (F n).IsQuasicoherent)
-    (hflat : ∀ n, IsFlatOver f.toLRSHom.toShHom (F n))
-    (hterm : ∀ n, K.X n ≅ sectionsPresheaf f (F n)) :
-    CochainComplex.KFlat.{u, u} ((totalCechComplex U).obj K) := by
+    (hflat : ∀ n, Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (F n))
+    (hterm : ∀ n, K.X n ≅ Stacks.AlgebraicGeometry.sectionsPresheaf f (F n)) :
+    Stacks.CochainComplex.KFlat.{u, u} ((Stacks.AlgebraicGeometry.totalCechComplex U).obj K) := by
   classical
   let := Fintype.ofFinite I
   let : LinearOrder I := LinearOrder.lift' (Fintype.equivFin I)
     (Fintype.equivFin I).injective
   let : (CategoryTheory.cechComplexFunctor
       (A := ModuleCat.{u} ↑Γ(S, ⊤)) U).PreservesZeroMorphisms :=
-    ⟨fun first second => cechComplexFunctor_map_zero U first second⟩
-  let : (cechComplexInt (R := ↑Γ(S, ⊤)) U).PreservesZeroMorphisms := by
-    dsimp [cechComplexInt]
+    ⟨fun first second => Stacks.AlgebraicGeometry.cechComplexFunctor_map_zero U first second⟩
+  let : (Stacks.AlgebraicGeometry.cechComplexInt (R := ↑Γ(S, ⊤)) U).PreservesZeroMorphisms := by
+    dsimp [Stacks.AlgebraicGeometry.cechComplexInt]
     infer_instance
-  let natural := CechTotalization.bicomplexNat U K
+  let natural := Stacks.AlgebraicGeometry.CechTotalization.bicomplexNat U K
   let comparison := ((ComplexShape.embeddingUpNat.extendFunctor
       (CochainComplex (ModuleCat.{u} ↑Γ(S, ⊤)) ℤ)).mapIso
-        (CechTotalization.bicomplexNatIso U K)).trans
-    (extendFlipIso (ComplexShape.up ℤ)
+        (Stacks.AlgebraicGeometry.CechTotalization.bicomplexNatIso U K)).trans
+    (Stacks.AlgebraicGeometry.extendFlipIso (ComplexShape.up ℤ)
       (((CategoryTheory.cechComplexFunctor U).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K))
   let totalComparison : HomologicalComplex₂.total
       (natural.extend ComplexShape.embeddingUpNat) (ComplexShape.up ℤ) ≅
-        (totalCechComplex U).obj K :=
+        (Stacks.AlgebraicGeometry.totalCechComplex U).obj K :=
     (HomologicalComplex₂.totalFunctor (ModuleCat.{u} ↑Γ(S, ⊤)) (ComplexShape.up ℤ)
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)).mapIso comparison
-  refine CochainComplex.KFlat.of_iso totalComparison
-    (kFlat_total_extend_of_idempotent natural (CategoricalCech.sortingMap U K.asFunctor)
-      ?_ (CategoricalCech.sortingHomotopy U K.asFunctor) (Nat.card I)
-      (CategoricalCech.sorting_eq_zero U K.asFunctor) b ?_ ?_)
-  · exact HomologicalComplex.Hom.ext (funext (CategoricalCech.sorting_idempotent U K.asFunctor))
+  refine Stacks.CochainComplex.KFlat.of_iso totalComparison
+    (Stacks.AlgebraicGeometry.kFlat_total_extend_of_idempotent natural (Stacks.AlgebraicGeometry.CategoricalCech.sortingMap U K.asFunctor)
+      ?_ (Stacks.AlgebraicGeometry.CategoricalCech.sortingHomotopy U K.asFunctor) (Nat.card I)
+      (Stacks.AlgebraicGeometry.CategoricalCech.sorting_eq_zero U K.asFunctor) b ?_ ?_)
+  · exact HomologicalComplex.Hom.ext (funext (Stacks.AlgebraicGeometry.CategoricalCech.sorting_idempotent U K.asFunctor))
   · intro first second secondBound
-    have actualZero : IsZero ((((cechDoubleComplex U).obj K).X first).X second) :=
-      ((cechComplexInt U) ⋙ HomologicalComplex.eval _ _ first).map_isZero
+    have actualZero : IsZero ((((Stacks.AlgebraicGeometry.cechDoubleComplex U).obj K).X first).X second) :=
+      ((Stacks.AlgebraicGeometry.cechComplexInt U) ⋙ HomologicalComplex.eval _ _ first).map_isZero
         (K.isZero_of_isStrictlyLE b second secondBound)
     exact actualZero.of_iso
       ((HomologicalComplex.eval (ModuleCat.{u} ↑Γ(S, ⊤)) (ComplexShape.up ℤ) second).mapIso
         ((HomologicalComplex.eval _ (ComplexShape.up ℤ) first).mapIso comparison))
   · intro degree
-    have := totalCech_term_flat f U haffine K F hqc hflat hterm degree
-    let equivalence : _ ≃ₗ[↑Γ(S, ⊤)] (((totalCechComplex U).obj K).X degree) :=
+    have := Stacks.AlgebraicGeometry.totalCech_term_flat f U haffine K F hqc hflat hterm degree
+    let equivalence : _ ≃ₗ[↑Γ(S, ⊤)] (((Stacks.AlgebraicGeometry.totalCechComplex U).obj K).X degree) :=
       ((HomologicalComplex.eval (ModuleCat.{u} ↑Γ(S, ⊤))
         (ComplexShape.up ℤ) degree).mapIso totalComparison).toLinearEquiv
     exact Module.Flat.of_linearEquiv equivalence

@@ -69,7 +69,7 @@ Chow chapter.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -242,7 +242,7 @@ Nothing pointwise is assumed: `W` is a closed subvariety of delta-dimension `k +
 image of the section properly, and `Stacks.Chow.localConditions_ker_pointSection` derives the
 local conditions of part (1)(a) from that. -/
 theorem properPushforward_intersectionProductCycle_eq_pointFiberCycle
-    [IsIntegral W.subscheme] (d : ℕ) (hY : IsRegular (projectiveLineProduct p))
+    [AlgebraicGeometry.IsIntegral W.subscheme] (d : ℕ) (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
@@ -289,14 +289,14 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
   (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
   (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
   [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-  (hX : IsRegular X) (t : Γ(C.S, ⊤)) (k : ℤ)
+  (hX : AlgebraicGeometry.IsRegular X) (t : Γ(C.S, ⊤)) (k : ℤ)
 
 /-- **Stacks 0B07, part (1)(b), at an arbitrary point, for a nonsingular variety.** The cycle
 `[W_a]_k` of the fibre of `W` at an arbitrary point `a` of the affine chart of `ℙ¹_S` is the
 proper pushforward along `pr : X ×_S ℙ¹_S ⟶ X` of the Section 43.14 intersection product
 `W · (X × a)`. Nothing is assumed about the ambient family. -/
 theorem properPushforward_intersectionProductCycle_eq_pointFiberCycle_of_isRegular
-    (W : (projectiveLineProduct p).IdealSheafData) [IsIntegral W.subscheme]
+    (W : (projectiveLineProduct p).IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫

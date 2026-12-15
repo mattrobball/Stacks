@@ -75,15 +75,17 @@ fpqc covering families.
 * [Stacks Project, Tag 03N0](https://stacks.math.columbia.edu/tag/03N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits TensorProduct _root_.AlgebraicGeometry
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- The underlying map of an isomorphism of schemes is surjective. -/
 private alias surjective_base_of_iso := AlgebraicGeometry.surjective_hom_base_of_iso
@@ -204,3 +206,4 @@ end ModuleCat
 end
 
 end
+end Stacks

@@ -58,15 +58,17 @@ the restriction of `𝒦` itself.
 * [Stacks Project, Tag 05AE](https://stacks.math.columbia.edu/tag/05AE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication (hyperplaneι)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isCoherent_projectiveTwist
 
@@ -81,30 +83,30 @@ attribute [local instance] isCoherent_projectiveTwist
 
 See the module documentation for the proof. -/
 theorem exists_kernelChainData_of_hyperplane (k : Type u) [Field k] [Infinite k] (n r : ℕ)
-    (Q : (projectiveSpaceOverRing (n + 1) (.of k)).Modules) [Q.IsCoherent]
+    (Q : (projectiveSpaceOverRing (n + 1) (.of k)).Modules) [(Root.SheafOfModules.IsCoherent Q)]
     (q : freeModules k (n + 1) r ⟶ Q) [Epi q] :
-    ∃ (G : (projectiveSpaceOverRing n (.of k)).Modules) (hGc : G.IsCoherent)
-      (Q' : (projectiveSpaceOverRing n (.of k)).Modules) (hQ'c : Q'.IsCoherent)
+    ∃ (G : (projectiveSpaceOverRing n (.of k)).Modules) (hGc : (Root.SheafOfModules.IsCoherent G))
+      (Q' : (projectiveSpaceOverRing n (.of k)).Modules) (hQ'c : (Root.SheafOfModules.IsCoherent Q'))
       (q' : freeModules k n r ⟶ Q') (_ : Epi q'),
       Nonempty (G ≅ kernel q') ∧
       (∀ d : ℤ, @hilbertPolynomial k _ n Q' hQ'c d
         = hilbertPolynomial k (n + 1) Q d - hilbertPolynomial k (n + 1) Q (d - 1)) ∧
       ∀ b : ℤ, @IsMRegular k _ n G hGc b →
         Nonempty (KernelChainData k (n + 1) (kernel q) b) := by
-  have : IsLocallyNoetherian (projectiveSpaceOverRing (n + 1) (.of k)) :=
-    projectiveSpaceOver_isLocallyNoetherian (n + 1) (Spec (.of k))
-  have : IsLocallyNoetherian (projectiveSpaceOverRing n (.of k)) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (.of k))
-  have hKc : (kernel q).IsCoherent := CoherentAbelian.isCoherent_kernel q
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing (n + 1) (.of k)) :=
+    projectiveSpaceOver_isLocallyNoetherian (n + 1) (AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (.of k)) :=
+    projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (.of k))
+  have hKc : (Root.SheafOfModules.IsCoherent (kernel q)) := CoherentAbelian.isCoherent_kernel q
   -- the sheaf whose associated points the hyperplane is chosen to avoid
   set fam : Bool → (projectiveSpaceOverRing (n + 1) (.of k)).Modules :=
     fun b => bif b then freeModules k (n + 1) r else Q with hfam
-  have hfamc : ∀ b : Bool, (fam b).IsCoherent := by
+  have hfamc : ∀ b : Bool, (Root.SheafOfModules.IsCoherent (fam b)) := by
     intro b
     cases b
-    · exact inferInstanceAs Q.IsCoherent
-    · exact inferInstanceAs (freeModules k (n + 1) r).IsCoherent
-  have hAc : (∐ fam).IsCoherent :=
+    · exact inferInstanceAs (Root.SheafOfModules.IsCoherent Q)
+    · exact inferInstanceAs (Root.SheafOfModules.IsCoherent (freeModules k (n + 1) r))
+  have hAc : (Root.SheafOfModules.IsCoherent (∐ fam)) :=
     CoherentAbelian.isCoherent_of_stacksIsCoherent
       (Stacks.SheafOfModules.isCoherent_sigma _ fun b =>
         CoherentAbelian.stacksIsCoherent_of_isCoherent (h := hfamc b))
@@ -129,10 +131,10 @@ theorem exists_kernelChainData_of_hyperplane (k : Type u) [Field k] [Infinite k]
   obtain ⟨hmE, -⟩ := hall (freeModules k (n + 1) r) inferInstance hAE
   obtain ⟨hmQ, hseqQ⟩ := hall Q inferInstance hAQ
   -- the restriction of the kernel sequence is short exact
-  have hmono_i : Mono ((Scheme.Modules.pullback
-      (hyperplaneι (n + 1) (Spec (.of k)) s)).map S.f) :=
+  have hmono_i : Mono ((AlgebraicGeometry.Scheme.Modules.pullback
+      (hyperplaneι (n + 1) (AlgebraicGeometry.Spec (.of k)) s)).map S.f) :=
     mono_pullback_hyperplaneι_map_f k (n + 1) s hS hmK hmE hmQ
-  have hmono_j : Mono ((Scheme.Modules.pullback j).map S.f) := by
+  have hmono_j : Mono ((AlgebraicGeometry.Scheme.Modules.pullback j).map S.f) := by
     rw [hjeq]
     exact mono_pullback_map_of_isoComp φ _ S.f hmono_i
   obtain ⟨hepi', ⟨eK⟩⟩ :=
@@ -141,28 +143,28 @@ theorem exists_kernelChainData_of_hyperplane (k : Type u) [Field k] [Infinite k]
   -- the identifications of the twists along `j`, in every degree
   obtain ⟨θ, hθ1, hθ⟩ :=
     Stacks.AlgebraicGeometry.PullbackTwistRegrouping.exists_regroupingFamily (n + 1) n
-      (Spec (.of k)) j θ1
-  have hGc : ((Scheme.Modules.pullback j).obj (kernel q)).IsCoherent :=
-    isCoherent_pullback j (kernel q)
-  have hQ'c : ((Scheme.Modules.pullback j).obj Q).IsCoherent := isCoherent_pullback j Q
+      (AlgebraicGeometry.Spec (.of k)) j θ1
+  have hGc : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback j).obj (kernel q))) :=
+    @isCoherent_pullback _ _ inferInstance j (kernel q) hKc
+  have hQ'c : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback j).obj Q)) := isCoherent_pullback j Q
   -- the square that the `liftSection` clause of the package reduces to
-  have hsq : ∀ σ : (twistOver n (Spec (.of k)) 1).sections,
-      ∃ σ' : (twistOver (n + 1) (Spec (.of k)) 1).sections, ∀ d : ℤ,
+  have hsq : ∀ σ : (twistOver n (AlgebraicGeometry.Spec (.of k)) 1).sections,
+      ∃ σ' : (twistOver (n + 1) (AlgebraicGeometry.Spec (.of k)) 1).sections, ∀ d : ℤ,
         Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.twistSectionMul (n + 1)
-            (Spec (.of k)) (kernel q) σ' d ≫ pullbackTwistUnitRes j (kernel q) θ (d + 1) =
-          pullbackTwistUnitRes j (kernel q) θ d ≫ (Scheme.Modules.pushforward j).map
+            (AlgebraicGeometry.Spec (.of k)) (kernel q) σ' d ≫ pullbackTwistUnitRes j (kernel q) θ (d + 1) =
+          pullbackTwistUnitRes j (kernel q) θ d ≫ (AlgebraicGeometry.Scheme.Modules.pushforward j).map
             (Stacks.AlgebraicGeometry.ProjectiveSpaceSectionMultiplication.twistSectionMul n
-              (Spec (.of k)) ((Scheme.Modules.pullback j).obj (kernel q)) σ d) := by
+              (AlgebraicGeometry.Spec (.of k)) ((AlgebraicGeometry.Scheme.Modules.pullback j).obj (kernel q)) σ d) := by
     intro σ
     obtain ⟨σ', hσ'⟩ := exists_sectionHom_eq_of_surjective_restriction k n θ1 hres σ
     rw [← hθ1] at hσ'
     refine ⟨σ', fun d => ?_⟩
     exact pushforward_square_pullbackTwistUnitRes k n (kernel q) θ σ' σ d
       (Stacks.AlgebraicGeometry.PullbackTwistSectionMul.pullback_twistSectionMul (n + 1) n
-        (Spec (.of k)) j (kernel q) d (θ d) (θ 1) (θ (d + 1)) (hθ d) σ' σ hσ')
+        (AlgebraicGeometry.Spec (.of k)) j (kernel q) d (θ d) (θ 1) (θ (d + 1)) (hθ d) σ' σ hσ')
   -- the hyperplane restriction package for the kernel, with `G` its restriction
   let P : HyperplaneRestrictionPackage k n (kernel q) :=
-    { G := (Scheme.Modules.pullback j).obj (kernel q)
+    { G := (AlgebraicGeometry.Scheme.Modules.pullback j).obj (kernel q)
       isCoherent := hGc
       j := j
       isAffineHom := hjaff
@@ -173,28 +175,28 @@ theorem exists_kernelChainData_of_hyperplane (k : Type u) [Field k] [Infinite k]
       shortExact' := fun d => exists_shortExact_of_index_eq k n (kernel q) θ s (d - 1) d
         (sub_add_cancel d 1) (hseqK θ (d - 1)).choose (hseqK θ (d - 1)).choose_spec
       compare := fun d => projectiveHPushforwardIso k j hjover
-        (projectiveTwist n ((Scheme.Modules.pullback j).obj (kernel q)) d) 0
+        (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback j).obj (kernel q)) d) 0
       liftSection := liftsSectionAlong_of_pushforward_square k n (kernel q)
-        ((Scheme.Modules.pullback j).obj (kernel q)) hjover
+        ((AlgebraicGeometry.Scheme.Modules.pullback j).obj (kernel q)) hjover
         (pullbackTwistUnitRes j (kernel q) θ) hsq }
-  have : IsClosedImmersion P.j := hjci
-  refine ⟨(Scheme.Modules.pullback j).obj (kernel q), hGc,
-    (Scheme.Modules.pullback j).obj Q, hQ'c, pullbackFreeQuotientHom j q, hepi',
+  have : AlgebraicGeometry.IsClosedImmersion P.j := hjci
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.pullback j).obj (kernel q), hGc,
+    (AlgebraicGeometry.Scheme.Modules.pullback j).obj Q, hQ'c, pullbackFreeQuotientHom j q, hepi',
     ⟨eK⟩, fun d => ?_, fun b hb =>
-      ⟨kernelChainDataOfPackage k n (kernel q) P hjover b hb⟩⟩
+      ⟨@kernelChainDataOfPackage k _ n (kernel q) hKc P hjci hjover b hb⟩⟩
   -- the Hilbert polynomial of the restricted quotient is the first difference
   obtain ⟨a, w, hSEd⟩ := exists_shortExact_of_index_eq k n Q θ s (d - 1) d (sub_add_cancel d 1)
     (hseqQ θ (d - 1)).choose (hseqQ θ (d - 1)).choose_spec
-  have : (projectiveTwist n ((Scheme.Modules.pullback j).obj Q) d).IsCoherent :=
-    isCoherent_projectiveTwist n ((Scheme.Modules.pullback j).obj Q) d
-  have : (projectiveTwist n ((Scheme.Modules.pullback j).obj Q) d).IsQuasicoherent :=
+  have : (Root.SheafOfModules.IsCoherent (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback j).obj Q) d)) :=
+    isCoherent_projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback j).obj Q) d
+  have : (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback j).obj Q) d).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
-  have : ((Scheme.Modules.pushforward j).obj
-      (projectiveTwist n ((Scheme.Modules.pullback j).obj Q) d)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj
+      (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback j).obj Q) d))) :=
     ProperCoherenceWitness.isCoherent_pushforward j
-      (projectiveTwist n ((Scheme.Modules.pullback j).obj Q) d)
+      (projectiveTwist n ((AlgebraicGeometry.Scheme.Modules.pullback j).obj Q) d)
   exact (hilbertPolynomial_sub_eq_of_restrictionSequence k n hjover Q
-    ((Scheme.Modules.pullback j).obj Q) hQ'c d hSEd (Iso.refl _) (Iso.refl _) (Iso.refl _)).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullback j).obj Q) hQ'c d hSEd (Iso.refl _) (Iso.refl _) (Iso.refl _)).symm
 
 /-! ### The induction on the dimension, and the descent to an arbitrary field -/
 
@@ -212,7 +214,7 @@ of the kernel upstairs at the degree `AlgebraicGeometry.kernelRegularityBound (n
 theorem exists_isMRegular_kernel_free_of_hilbertPolynomial_of_infinite (n r : ℕ)
     (P : Polynomial ℚ) :
     ∃ m : ℤ, ∀ (k : Type u) [Field k] [Infinite k]
-      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [Q.IsCoherent]
+      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent Q)]
       (q : freeModules k n r ⟶ Q) [Epi q],
       (∀ d : ℤ, (hilbertPolynomial k n Q d : ℚ) = P.eval (d : ℚ)) →
       @IsMRegular k _ n (kernel q) (CoherentAbelian.isCoherent_kernel q) m := by
@@ -273,7 +275,7 @@ at every integer"]
 theorem exists_isMRegular_kernel_free_of_hilbertPolynomial (n r : ℕ)
     (P : Polynomial ℚ) :
     ∃ m : ℤ, ∀ (k : Type u) [Field k]
-      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [Q.IsCoherent]
+      (Q : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent Q)]
       (q : freeModules k n r ⟶ Q) [Epi q],
       (∀ d : ℤ, (hilbertPolynomial k n Q d : ℚ) = P.eval (d : ℚ)) →
       @IsMRegular k _ n (kernel q) (CoherentAbelian.isCoherent_kernel q) m := by
@@ -283,22 +285,23 @@ theorem exists_isMRegular_kernel_free_of_hilbertPolynomial (n r : ℕ)
   have := hQ
   have := hq
   have : Infinite (RatFunc k) := infinite_ratFunc k
-  have : IsLocallyNoetherian (projectiveSpaceOverRing n (.of (RatFunc k))) :=
-    projectiveSpaceOver_isLocallyNoetherian n (Spec (.of (RatFunc k)))
-  have hQK : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj Q).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing n (.of (RatFunc k))) :=
+    projectiveSpaceOver_isLocallyNoetherian n (AlgebraicGeometry.Spec (.of (RatFunc k)))
+  have hQK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj Q)) :=
     isCoherent_pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n) Q
-  have hKc : (kernel q).IsCoherent := CoherentAbelian.isCoherent_kernel q
-  have hKK : ((Scheme.Modules.pullback
-      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj (kernel q)).IsCoherent :=
-    isCoherent_pullback (projectiveSpaceFieldExtensionMap k (RatFunc k) n) (kernel q)
+  have hKc : (Root.SheafOfModules.IsCoherent (kernel q)) := CoherentAbelian.isCoherent_kernel q
+  have hKK : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback
+      (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj (kernel q))) :=
+    @isCoherent_pullback _ _ inferInstance
+      (projectiveSpaceFieldExtensionMap k (RatFunc k) n) (kernel q) hKc
   have hS : (ShortComplex.mk (kernel.ι q) q (kernel.condition q)).ShortExact :=
     ⟨ShortComplex.kernelSequence_exact q⟩
-  have : PreservesFiniteLimits (Scheme.Modules.pullback
+  have : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k (RatFunc k) n)) :=
     preservesFiniteLimits_modulesPullback_of_flat
       (projectiveSpaceFieldExtensionMap k (RatFunc k) n)
-  have hmono : Mono ((Scheme.Modules.pullback
+  have hmono : Mono ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).map (kernel.ι q)) :=
     preserves_mono_of_preservesLimit _ _
   obtain ⟨hepi, ⟨eK⟩⟩ := epi_pullbackFreeQuotientHom_and_nonempty_iso
@@ -306,20 +309,21 @@ theorem exists_isMRegular_kernel_free_of_hilbertPolynomial (n r : ℕ)
     (shortExact_map_pullback_of_mono (projectiveSpaceFieldExtensionMap k (RatFunc k) n)
       hS hmono)
   have := hepi
-  have hPK : ∀ d : ℤ, (@hilbertPolynomial (RatFunc k) _ n ((Scheme.Modules.pullback
+  have hPK : ∀ d : ℤ, (@hilbertPolynomial (RatFunc k) _ n ((AlgebraicGeometry.Scheme.Modules.pullback
         (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj Q) hQK d : ℚ)
       = P.eval (d : ℚ) := by
     intro d
     rw [hilbertPolynomial_pullback_fieldExtension k (RatFunc k) n Q hQK d]
     exact hP d
-  have hreg := hm (RatFunc k) ((Scheme.Modules.pullback
+  have hreg := hm (RatFunc k) ((AlgebraicGeometry.Scheme.Modules.pullback
     (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj Q)
     (pullbackFreeQuotientHom (projectiveSpaceFieldExtensionMap k (RatFunc k) n) q) hPK
-  have hregK : @IsMRegular (RatFunc k) _ n ((Scheme.Modules.pullback
+  have hregK : @IsMRegular (RatFunc k) _ n ((AlgebraicGeometry.Scheme.Modules.pullback
       (projectiveSpaceFieldExtensionMap k (RatFunc k) n)).obj (kernel q)) hKK m :=
     isMRegular_of_iso (RatFunc k) n (CoherentAbelian.isCoherent_kernel _) hKK eK.symm hreg
-  exact (isMRegular_iff_fieldExtension k (RatFunc k) n (kernel q) m).mpr hregK
+  exact (@isMRegular_iff_fieldExtension k (RatFunc k) _ _ _ n (kernel q) hKc m).mpr hregK
 
 end AlgebraicGeometry
 
 end
+end Stacks

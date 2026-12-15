@@ -31,13 +31,15 @@ the graded ideal `ℐ ⊆ 𝒜` of Stacks 085L is, in degree `d`, the kernel of
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.C1359Bridge
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u})
   (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
@@ -80,8 +82,8 @@ applies to the quasi-compact quasi-separated `π`. -/
 theorem isQuasicoherentOnSite_psiTwistedStructureDirectImage
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.π.hom)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) (d : ℕ) :
-    (twistedStructureDirectImage (psiTwistSections s Px) i d).IsQuasicoherentOnSite := by
-  have : (closedSubspacePushforwardStructure i).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (twistedStructureDirectImage (psiTwistSections s Px) i d)) := by
+  have : (SheafOfModules.IsQuasicoherentOnSite (closedSubspacePushforwardStructure i)) :=
     isQuasicoherentOnSite_structureSheafPushforward s.site s.base s.containsBase i hi
   exact isQuasicoherentOnSite_modulePushforward_of_qcqs s.site s.base s.containsBase s.π hπ
     (isQuasiSeparated_of_isSeparated s.site s.base s.containsBase s.isSeparated_relativeProjπ)
@@ -92,7 +94,7 @@ every homogeneous piece `ℐ_d` is a quasi-coherent `𝒪_X`-module. -/
 theorem isQuasicoherentOnSite_psiClosedSubspaceIdeal
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.π.hom)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) (d : ℕ) :
-    (psiClosedSubspaceIdeal s Px i d).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (psiClosedSubspaceIdeal s Px i d).toSheafOfModules) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((Stacks.SheafOfModules.isLimitKernelForkKerSubmodule
         (closedSubspaceSectionMap (psiTwistSections s Px) i d)).conePointUniqueUpToIso
@@ -102,3 +104,4 @@ theorem isQuasicoherentOnSite_psiClosedSubspaceIdeal
 end AlgebraicGeometry.Space.C1359Bridge
 
 end
+end Stacks

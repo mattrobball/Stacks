@@ -23,19 +23,21 @@ Let `X` and `Y` be quasi-compact and quasi-separated schemes and let
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The glued functor -/
 
 section Glue
 
-variable {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y]
   [QuasiSeparatedSpace Y]
   (e : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ≌
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
@@ -53,11 +55,11 @@ include hcorr hUZ hVT hV
 `V i` are affine, there is a functor `F : QCoh(𝒪_X) ⥤ QCoh(𝒪_Y)` whose restriction to each `V i`
 is isomorphic to the local functor `AlgebraicGeometry.ReconstructionGlue.chartFunctor e U V i`. -/
 theorem exists_gluedQuasicoherentFunctor_restrictIso (hUcover : IsOpenCover U)
-    (hVaff : ∀ i, IsAffineOpen (V i)) :
+    (hVaff : ∀ i, AlgebraicGeometry.IsAffineOpen (V i)) :
     ∃ F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
         (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory,
       ∀ i, Nonempty ((F ⋙ (Stacks.AlgebraicGeometry.ModuleNatTransGlue.quasicoherent Y).ι) ⋙
-        Scheme.Modules.restrictFunctor ((V i).ι) ≅ ReconstructionGlue.chartFunctor e U V i) :=
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor ((V i).ι) ≅ ReconstructionGlue.chartFunctor e U V i) :=
   have hU : TopologicalSpace.IsOpenCover fun i => ((V i).ι).opensRange :=
     isOpenCover_opensRange_of_supportedCorrespondence e U V Z T hcorr hUZ hVT hUcover
   ⟨ReconstructionGlue.gluedQuasicoherentFunctor e U V Z T hcorr hUZ hVT hV hU hVaff,
@@ -68,3 +70,4 @@ end Glue
 end AlgebraicGeometry
 
 end
+end Stacks

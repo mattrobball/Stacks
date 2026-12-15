@@ -112,8 +112,8 @@ hypothesis of `Stacks.Cohomology.derivedMonoidalAbelianSheaves` below is availab
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -126,8 +126,8 @@ universe u v
 
 namespace AddCommGrpCat
 
-attribute [local instance] monoidalCategory uliftIntEquivalenceInverseMonoidal
-  uliftIntEquivalenceFunctorMonoidal
+attribute [local instance] Stacks.AddCommGrpCat.monoidalCategory Stacks.AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
+  Stacks.AddCommGrpCat.uliftIntEquivalenceFunctorMonoidal
 
 /-- **The tensor product of abelian groups is symmetric**, the symmetry being transported from
 the modules over a universe-lifted copy of the integers along
@@ -138,9 +138,9 @@ obtained from `CategoryTheory.Monoidal.Transported`, where the symmetry is built
 rather than beside it. It is wanted because the braided monoidal structure on cochain complexes,
 `CochainComplex.braidedCategory`, is deduced from the Koszul symmetry and therefore asks for the
 symmetry of the base category, not only for a braiding. -/
-@[instance_reducible] def symmetricCategoryTransported :
+@[instance_reducible] def _root_.Stacks.AddCommGrpCat.symmetricCategoryTransported :
     SymmetricCategory AddCommGrpCat.{v} := by
-  change SymmetricCategory (Monoidal.Transported (uliftIntEquivalence.{v}))
+  change SymmetricCategory (Monoidal.Transported (Stacks.AddCommGrpCat.uliftIntEquivalence.{v}))
   infer_instance
 
 end AddCommGrpCat
@@ -207,7 +207,7 @@ transport `CategoryTheory.monoidalPreadditive_of_additiveSection` along sheafifi
 additive section is the inclusion of sheaves into presheaves. -/
 instance monoidalPreadditive_abelianSheaves :
     MonoidalPreadditive (Sheaf J AddCommGrpCat.{u}) :=
-  monoidalPreadditive_of_additiveSection
+  CategoryTheory.monoidalPreadditive_of_additiveSection
     (presheafToSheaf J AddCommGrpCat.{u})
     (sheafToPresheaf J AddCommGrpCat.{u})
     inferInstance

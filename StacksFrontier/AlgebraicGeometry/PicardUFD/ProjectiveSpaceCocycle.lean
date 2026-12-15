@@ -55,7 +55,7 @@ namespace Stacks.SheafOfModules
 
 section Rescale
 
-open Opposite TopologicalSpace
+open Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 variable {X : RingedSpace.{u, u}} (L : _root_.SheafOfModules.{u} (structureSheaf X.sheaf))
@@ -79,8 +79,8 @@ namespace Stacks.PicardUFD
 
 section Constants
 
-open Stacks.ProjectiveChart TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open Stacks.ProjectiveChart _root_.TopologicalSpace Opposite
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible]
@@ -230,9 +230,9 @@ end Constants
 
 section Transition
 
-open Stacks.ProjectiveChart Stacks.SheafOfModules TopologicalSpace Opposite
+open Stacks.ProjectiveChart Stacks.SheafOfModules _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible]
@@ -333,7 +333,7 @@ end Transition
 
 section Monomials
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
@@ -341,8 +341,8 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 when their exponents and their coefficients do. -/
 theorem eq_of_C_mul_X_pow_two {i j : Fin (n + 1)} (hij : i ≠ j) {p₁ q₁ p₂ q₂ : ℕ} {r t : R}
     (hr : r ≠ 0)
-    (h : (C r * (X i ^ p₁ * X j ^ q₁) : MvPolynomial (Fin (n + 1)) R) =
-      C t * (X i ^ p₂ * X j ^ q₂)) :
+    (h : (C r * (MvPolynomial.X i ^ p₁ * MvPolynomial.X j ^ q₁) : MvPolynomial (Fin (n + 1)) R) =
+      C t * (MvPolynomial.X i ^ p₂ * MvPolynomial.X j ^ q₂)) :
     p₁ = p₂ ∧ q₁ = q₂ ∧ r = t := by
   simp only [X_pow_eq_monomial, ← monomial_zero', monomial_mul_monomial, mul_one,
     zero_add, monomial_eq_monomial_iff] at h
@@ -358,8 +358,8 @@ theorem eq_of_C_mul_X_pow_two {i j : Fin (n + 1)} (hij : i ≠ j) {p₁ q₁ p�
 when their exponents and their coefficients do. -/
 theorem eq_of_C_mul_X_pow_three {i j k : Fin (n + 1)} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
     {p₁ q₁ s₁ p₂ q₂ s₂ : ℕ} {r t : R} (hr : r ≠ 0)
-    (h : (C r * (X i ^ p₁ * X j ^ q₁ * X k ^ s₁) : MvPolynomial (Fin (n + 1)) R) =
-      C t * (X i ^ p₂ * X j ^ q₂ * X k ^ s₂)) :
+    (h : (C r * (MvPolynomial.X i ^ p₁ * MvPolynomial.X j ^ q₁ * MvPolynomial.X k ^ s₁) : MvPolynomial (Fin (n + 1)) R) =
+      C t * (MvPolynomial.X i ^ p₂ * MvPolynomial.X j ^ q₂ * MvPolynomial.X k ^ s₂)) :
     p₁ = p₂ ∧ q₁ = q₂ ∧ s₁ = s₂ ∧ r = t := by
   simp only [X_pow_eq_monomial, ← monomial_zero', monomial_mul_monomial, mul_one,
     zero_add, monomial_eq_monomial_iff] at h
@@ -379,9 +379,9 @@ end Monomials
 
 section Cocycle
 
-open Stacks.ProjectiveChart Stacks.SheafOfModules TopologicalSpace Opposite
+open Stacks.ProjectiveChart Stacks.SheafOfModules _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible]
@@ -510,9 +510,9 @@ end Cocycle
 
 section Surjectivity
 
-open Stacks.ProjectiveChart Stacks.SheafOfModules TopologicalSpace Opposite
+open Stacks.ProjectiveChart Stacks.SheafOfModules _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible]
@@ -595,9 +595,9 @@ end Surjectivity
 
 section Conclusion
 
-open Stacks.ProjectiveChart Stacks.SheafOfModules TopologicalSpace Opposite
+open Stacks.ProjectiveChart Stacks.SheafOfModules _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 attribute [local implicit_reducible]
@@ -612,9 +612,9 @@ theorem exists_iso_twistingSheaf_dim_zero
       (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R)).Modules)
     (hM : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj
           (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R)).presheaf
-        (AlgebraicGeometry.Proj
-          (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R)).ringCatIsSheaf M) :
-    Nonempty (M ≅ twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R) 0) := by
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.Proj
+          (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R))) M) :
+    Nonempty (M ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R) 0) := by
   have hMi := hM
   refine ⟨isoOfTransitionEq M
     (U := fun b : ULift.{u} (Fin (0 + 1)) =>
@@ -638,10 +638,10 @@ theorem exists_iso_twistingSheaf_general
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).Modules)
     (hL : Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj
           (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).presheaf
-        (AlgebraicGeometry.Proj
-          (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).ringCatIsSheaf L) :
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.Proj
+          (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))) L) :
     ∃ m : ℤ, Nonempty
-      (L ≅ twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) m) := by
+      (L ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) m) := by
   have hLi := hL
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · exact ⟨0, exists_iso_twistingSheaf_dim_zero R L hL⟩
@@ -670,8 +670,8 @@ theorem twistPicardHom_surjective_general :
   obtain ⟨M, hM, hMx⟩ := Stacks.SheafOfModules.exists_picardClass_eq
     (AlgebraicGeometry.Proj
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).presheaf
-    (AlgebraicGeometry.Proj
-      (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).ringCatIsSheaf x
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.Proj
+      (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))) x
   obtain ⟨m, ⟨e⟩⟩ := exists_iso_twistingSheaf_general R n M hM
   refine ⟨m, ?_⟩
   rw [twistPicardHom_apply, ← hMx]
@@ -687,8 +687,8 @@ theorem twistPicardHom_bijective_general (hn : 0 < n) :
 factorization domain and `0 < n`, the isomorphism sending `m` to the class of `𝒪(m)`. -/
 @[stacks 0BXJ "the isomorphism ℤ ≃+ Pic(ℙⁿ_R) carrying m to the class of 𝒪(m), for 0 < n"]
 def twistPicardAddEquiv (hn : 0 < n) :
-    ℤ ≃+ (AlgebraicGeometry.Proj
-      (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)).picardGroup :=
+    ℤ ≃+ (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.Proj
+      (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R))) :=
   AddEquiv.ofBijective (twistPicardHom R n) (twistPicardHom_bijective_general R n hn)
 
 @[simp] theorem twistPicardAddEquiv_apply (hn : 0 < n) (m : ℤ) :
@@ -698,7 +698,7 @@ def twistPicardAddEquiv (hn : 0 < n) :
 /-- At `n = 0` every twist is trivial: the class of `𝒪(m)` in `Pic(ℙ⁰_R)` vanishes. -/
 theorem twistPicardHom_dim_zero_apply (m : ℤ) : twistPicardHom R 0 m = 0 := by
   obtain ⟨e⟩ := exists_iso_twistingSheaf_dim_zero R
-    (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R) m)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R) m)
     (isInvertible_twistingSheaf R 0 m)
   rw [← map_zero (twistPicardHom R 0), twistPicardHom_apply, twistPicardHom_apply]
   exact (AlgebraicGeometry.Scheme.picardClass_eq_iff _ _ _
@@ -706,8 +706,8 @@ theorem twistPicardHom_dim_zero_apply (m : ℤ) : twistPicardHom R 0 m = 0 := by
 
 /-- **The Picard group of `ℙ⁰_R` is trivial.** -/
 theorem subsingleton_picardGroup_dim_zero :
-    Subsingleton (AlgebraicGeometry.Proj
-      (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R)).picardGroup := by
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup (AlgebraicGeometry.Proj
+      (MvPolynomial.homogeneousSubmodule (Fin (0 + 1)) R))) := by
   refine AlgebraicGeometry.Scheme.subsingleton_picardGroup _ fun M hM => ?_
   obtain ⟨e⟩ := exists_iso_twistingSheaf_dim_zero R M hM
   refine (AlgebraicGeometry.Scheme.picardClass_eq_zero_iff _ M hM).mp ?_

@@ -112,7 +112,7 @@ variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] [Fintype k] (Y : Over (S
 public abbrev fieldBaseChangeDerivedRestriction :
     DerivedCategory.Plus (EtaleModules.{u, r} Λ Y.left) ⥤
       DerivedCategory.Plus (EtaleModules.{u, r} Λ (fieldBaseChange Y kbar)) :=
-  (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlus
+  (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)))
 
 /-- The canonical morphism on bounded below homotopy categories: the base change twist
 `Stacks.EtaleCohomology.frobeniusBaseChangeTwist` applied degreewise, followed by the unit of
@@ -124,7 +124,7 @@ public def frobeniusBaseChangeHomotopyMap :
         DerivedCategory.Plus.Qh) ⋙
           etaleModuleDerivedDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard) :=
   Functor.whiskerRight
-      (Functor.mapHomotopyCategoryPlusNatTrans
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
           (frobeniusBaseChangeTwist.{u, r} Λ Y kbar p q hcard) ≫
         (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl _)).inv)
       DerivedCategory.Plus.Qh ≫
@@ -156,13 +156,13 @@ public theorem frobeniusBaseChangeDerivedMap_app_Qh
     (C : HomotopyCategory.Plus (EtaleModules.{u, r} Λ Y.left)) :
     (frobeniusBaseChangeDerivedMap.{u, r} Λ Y kbar p q hcard).app
         (DerivedCategory.Plus.Qh.obj C) =
-      ((etaleModuleInverseImage.{u, r} Λ
-          (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlusFactorsh.hom.app C) ≫
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, r} Λ
+          (fieldBaseChangeProj Y kbar))).hom.app C) ≫
         (frobeniusBaseChangeHomotopyMap.{u, r} Λ Y kbar p q hcard).app C ≫
         (etaleModuleDerivedDirectImage.{u, r} Λ
           (geometricFrobeniusBaseChange Y kbar p q hcard)).map
-          ((etaleModuleInverseImage.{u, r} Λ
-            (fieldBaseChangeProj Y kbar)).mapDerivedCategoryPlusFactorsh.inv.app C) := by
+          ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, r} Λ
+            (fieldBaseChangeProj Y kbar))).inv.app C) := by
   simp [frobeniusBaseChangeDerivedMap, Localization.liftNatTrans_app]
   rfl
 

@@ -53,13 +53,15 @@ plain equation between morphisms of `(dgCategory A).K`.
   of a cohomology class with a morphism of the homotopy category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Preadditive A] (K : CochainComplex A ℤ)
 
@@ -153,3 +155,4 @@ theorem coreRHS_mk (n : ℤ) (Y : HomotopyCategory A (ComplexShape.up ℤ))
 end CochainComplex
 
 end
+end Stacks

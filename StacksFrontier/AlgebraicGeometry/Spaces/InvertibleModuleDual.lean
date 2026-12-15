@@ -43,22 +43,24 @@ Hom out of an object with a two-sided inverse is tensoring by the inverse
 * [Stacks Project, Tag 0ESD](https://stacks.math.columbia.edu/tag/0ESD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] modulesMonoidalCategory modulesMonoidalClosed
 
 /-- The two-sided tensor inverse of an invertible `𝒪_Z`-module. -/
 def IsInvertibleModule.hasInverse {Z : AlgebraicSpaces B S hS}
     {L : Modules.{u, u} B S hS Z.obj Z.property}
-    (hL : IsInvertibleModule Z L) : HasInverse L :=
+    (hL : IsInvertibleModule Z L) : CategoryTheory.MonoidalCategory.HasInverse L :=
   let := hL
   Stacks.SheafOfModules.hasInverse_of_isInvertible (structureSheaf B S hS Z.obj Z.property).obj
     (structureRingPresheaf_isSheaf B S hS Z.obj Z.property) L
@@ -81,7 +83,7 @@ def selfTensorDualIso {Z : AlgebraicSpaces B S hS} {L : Modules.{u, u} B S hS Z.
 
 /-- An `𝒪_Z`-module with a two-sided tensor inverse is invertible. -/
 private theorem isInvertibleModule_of_hasInverse {Z : AlgebraicSpaces B S hS}
-    {L : Modules.{u, u} B S hS Z.obj Z.property} (h : HasInverse L) : IsInvertibleModule Z L :=
+    {L : Modules.{u, u} B S hS Z.obj Z.property} (h : CategoryTheory.MonoidalCategory.HasInverse L) : IsInvertibleModule Z L :=
   Stacks.SheafOfModules.isInvertible_of_hasInverse (structureSheaf B S hS Z.obj Z.property).obj
     (structureRingPresheaf_isSheaf B S hS Z.obj Z.property) h
 
@@ -96,7 +98,7 @@ theorem isInvertibleModule_tensorObj_dual {Z : AlgebraicSpaces B S hS}
     {L : Modules.{u, u} B S hS Z.obj Z.property} (hL : IsInvertibleModule Z L) :
     IsInvertibleModule Z (L ⊗ (ihom L).obj (𝟙_ _)) :=
   isInvertibleModule_of_hasInverse
-    (show HasInverse (L ⊗ (ihom L).obj (𝟙_ _)) from
+    (show CategoryTheory.MonoidalCategory.HasInverse (L ⊗ (ihom L).obj (𝟙_ _)) from
       { inv := 𝟙_ _
         isoLeft := ρ_ _ ≪≫ selfTensorDualIso hL
         isoRight := λ_ _ ≪≫ selfTensorDualIso hL })
@@ -116,10 +118,11 @@ theorem eq_neg_of_dual {G : Type*} [AddCommGroup G] {Z : AlgebraicSpaces B S hS}
     x ((ihom L).obj (𝟙_ _)) (isInvertibleModule_dual hL) = -x L hL := by
   have h := hadd L _ hL (isInvertibleModule_dual hL) (isInvertibleModule_tensorObj_dual hL)
   rw [hiso _ (𝟙_ _) _ (isInvertibleModule_of_hasInverse
-      (hasInverseUnit (C := Modules.{u, u} B S hS Z.obj Z.property))) ⟨selfTensorDualIso hL⟩,
+      (CategoryTheory.MonoidalCategory.hasInverseUnit (C := Modules.{u, u} B S hS Z.obj Z.property))) ⟨selfTensorDualIso hL⟩,
     hunit] at h
   exact (neg_eq_of_add_eq_zero_right h.symm).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

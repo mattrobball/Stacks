@@ -32,6 +32,7 @@ is a map of complexes, `ê ∘ ĉ = p`, `ĥ ∘ ĉ = 0`, `ĥ d = p - ĉ ê` in d
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -41,9 +42,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers Stacks.DeRham.DifferentialDescent
+open _root_.DividedPowers Stacks.DeRham.DifferentialDescent
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -69,7 +70,7 @@ abbrev baseLevelEquiv (q n : ℕ) :=
 abbrev primeLevelEquiv (q n : ℕ) :
     ((primeCarrier B p lam M ⊗[primeRing B p lam]
         completedDividedPowerForms p A (primeDividedPowers B p lam hp) q) ⧸
-      (pAdicIdeal (A := primeRing B p lam) p ^ n • ⊤ : Submodule (primeRing B p lam)
+      (DividedPowers.pAdicIdeal (A := primeRing B p lam) p ^ n • ⊤ : Submodule (primeRing B p lam)
         (primeCarrier B p lam M ⊗[primeRing B p lam]
           completedDividedPowerForms p A (primeDividedPowers B p lam hp) q))) ≃ₗ[primeRing B p lam]
       primeDeRhamTerm A B p lam hp (levelModule p (B : Type u) M n) q :=
@@ -100,15 +101,15 @@ theorem primeLevelModuleEquiv_transition (x : levelModule p (primeRing B p lam)
         (primeLevelModuleEquiv B p lam M k x) := by
   have key := tensor_addMonoidHom_ext
     (F := ((primeLevelModuleEquiv B p lam M m).toLinearMap.toAddMonoidHom.comp
-      (AdicCompletion.transitionMap (pAdicIdeal (A := primeRing B p lam) p)
+      (AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
         (primeCarrier B p lam M) hmk).toAddMonoidHom).comp
         ((Submodule.mkQ _).toAddMonoidHom.comp
-          (AdicCompletion.of (pAdicIdeal (A := primeRing B p lam) p)
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
             (primeRing B p lam ⊗[(B : Type u)] M)).toAddMonoidHom))
     (G := (((levelTransition B p M hmk).baseChange (primeRing B p lam)).toAddMonoidHom.comp
       (primeLevelModuleEquiv B p lam M k).toLinearMap.toAddMonoidHom).comp
         ((Submodule.mkQ _).toAddMonoidHom.comp
-          (AdicCompletion.of (pAdicIdeal (A := primeRing B p lam) p)
+          (AdicCompletion.of (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
             (primeRing B p lam ⊗[(B : Type u)] M)).toAddMonoidHom))
     (fun b' y ↦ by
       change primeLevelModuleEquiv B p lam M m (AdicCompletion.transitionMap _ _ hmk
@@ -116,10 +117,10 @@ theorem primeLevelModuleEquiv_transition (x : levelModule p (primeRing B p lam)
         (levelTransition B p M hmk).baseChange (primeRing B p lam) (b' ⊗ₜ Submodule.Quotient.mk y)
       rw [transitionMap_mk_eq, LinearMap.baseChange_tmul, transitionMap_mk_eq]
       rfl)
-  have := quotientAdicCompletion_addMonoidHom_ext (pAdicIdeal (A := primeRing B p lam) p) k
+  have := quotientAdicCompletion_addMonoidHom_ext (DividedPowers.pAdicIdeal (A := primeRing B p lam) p) k
     (primeRing B p lam ⊗[(B : Type u)] M) (CompletedConnection.pAdicIdeal_fg p _)
     (F := (primeLevelModuleEquiv B p lam M m).toLinearMap.toAddMonoidHom.comp
-      (AdicCompletion.transitionMap (pAdicIdeal (A := primeRing B p lam) p)
+      (AdicCompletion.transitionMap (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
         (primeCarrier B p lam M) hmk).toAddMonoidHom)
     (G := ((levelTransition B p M hmk).baseChange (primeRing B p lam)).toAddMonoidHom.comp
       (primeLevelModuleEquiv B p lam M k).toLinearMap.toAddMonoidHom)
@@ -131,7 +132,7 @@ theorem primeLevelEquiv_transition (q : ℕ) (y) :
     primeLevelEquiv A B p lam hp M q m (AdicCompletion.transitionMap _ _ hmk y) =
       primeTermMap A B p lam hp (levelTransition B p M hmk) q
         (primeLevelEquiv A B p lam hp M q k y) := by
-  have h1 := levelTensorEquiv_transitionMap (pAdicIdeal (A := primeRing B p lam) p)
+  have h1 := levelTensorEquiv_transitionMap (DividedPowers.pAdicIdeal (A := primeRing B p lam) p)
     (primeCarrier B p lam M) (dividedPowerDifferentialForms (A := A) (primeDividedPowers B p lam hp)
         q)
     (pAdicIdeal_fg_ring p (primeRing B p lam)) hmk y
@@ -155,7 +156,7 @@ section Completed
 
 variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A (B : Type u)] (p : ℕ)
   (lam : (B : Type u)) (hp : p ≠ 0) [Nontrivial (XiAlg B)] [Fact p.Prime]
-  [Algebra (IntegersAtPrime p) (B : Type u)] (M : Type u) [AddCommGroup M] [Module (B : Type u) M]
+  [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] (M : Type u) [AddCommGroup M] [Module (B : Type u) M]
   (nabla : CompletedConnection p (B : Type u) (completedDividedPowerForms p A B.dividedPowers 1)
     (completedDividedPowerDifferentialOnRing p A B.dividedPowers) M)
   (hint : IsCompletedIntegrable p A (B : Type u) B.dividedPowers M nabla)
@@ -165,7 +166,7 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A (B : Ty
 abbrev baseCompletedTerm (q : ℕ) : Type u :=
   CompletedTensor p (B : Type u) (completedDividedPowerForms p A B.dividedPowers q) M
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The integrating homotopy kills the image of the canonical map. -/
 theorem pthRootHomotopy_comparison {N : Type u} [AddCommGroup N] [Module (B : Type u) N] (q : ℕ)
     (c : RestrictScalars A (B : Type u) (baseDeRhamTerm A B N (q + 1)) →ₗ[A]
@@ -222,7 +223,7 @@ abbrev homotopyLevel (q k : ℕ) :=
         (pthRootHomotopy A B p lam hp (levelModule p (B : Type u) M k) q)).comp
       (primeLevelEquiv A B p lam hp M (q + 1) k).toAddEquiv.toAddMonoidHom)
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The level maps of the completed homotopy are compatible. -/
 theorem homotopyLevel_compat (q : ℕ) {m k : ℕ} (hmk : m ≤ k) (y) :
     AdicCompletion.transitionMap _ _ hmk (homotopyLevel A B p lam hp M q k y) =
@@ -306,7 +307,7 @@ theorem hn_dYn_succ (n q : ℕ)
     (congrArg (· - _) (restrictScalars_lsmul_algebraMap_natCast A (B : Type u) (primeRing B p lam)
       (X := primeDeRhamTerm A B p lam hp (levelModule p (B : Type u) M n) (q + 1)) p y))
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- `h_n ∘ c_n = 0`. -/
 theorem hn_cn (n q : ℕ) (x : baseDeRhamTerm A B (levelModule p (B : Type u) M n) (q + 1)) :
     hn A B p lam hp M n q (cn A B p lam hp M nabla hint S S' n (q + 1) x) = 0 :=
@@ -342,14 +343,14 @@ abbrev primeCompletedComparison (q : ℕ) :
     (completedDividedPowerForms p A (primeDividedPowers B p lam hp))
     (primeCompletedFormsMap A B p lam hp) q
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The level of the source differential is the extended level connection. -/
 theorem baseLevel_differential (n q : ℕ) (x : baseCompletedTerm A B p M q) :
     baseLevelEquiv A B p M (q + 1) n ((baseCompletedDifferential A B p M nabla q x).val n) =
       dXn A B p M nabla S n q (baseLevelEquiv A B p M q n (x.val n)) :=
   formsLevelEquiv_levelDifferential p A (B : Type u) B.dividedPowers M nabla S q n (x.val n)
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The level of the target differential is the extended level connection. -/
 theorem primeLevel_differential (n q : ℕ) (y : primeCompletedTerm A B p lam hp M q) :
     primeLevelEquiv A B p lam hp M (q + 1) n
@@ -357,7 +358,7 @@ theorem primeLevel_differential (n q : ℕ) (y : primeCompletedTerm A B p lam hp
       dYn A B p lam hp M nabla S' n q (primeLevelEquiv A B p lam hp M q n (y.val n)) :=
   primeLevel_levelDifferential A B p lam hp M nabla S' q n (y.val n)
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The level of the completed canonical map is the level canonical map. -/
 theorem primeLevel_comparison (n q : ℕ) (x : baseCompletedTerm A B p M q) :
     primeLevelEquiv A B p lam hp M q n ((primeCompletedComparison A B p lam hp M q x).val n) =
@@ -372,7 +373,7 @@ theorem completedReverse_val (n q : ℕ) (y : primeCompletedTerm A B p lam hp M 
         (en A B p lam hp M nabla hint S S' n q (primeLevelEquiv A B p lam hp M q n (y.val n))) :=
   rfl
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The levels of the completed homotopy. -/
 theorem completedHomotopy_val (n q : ℕ) (y : primeCompletedTerm A B p lam hp M (q + 1)) :
     (completedHomotopy A B p lam hp M q y).val n =
@@ -416,7 +417,7 @@ theorem completedReverse_comparison (q : ℕ) (x : baseCompletedTerm A B p M q) 
     (map_nsmul (AdicCompletion.eval _ _ n) p x)).symm
   exact (map_nsmul (baseLevelEquiv A B p M q n) p (x.val n)).symm
 
-omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Nontrivial (XiAlg B)] [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The level `pⁿ` of the completed canonical map, as the map `ψ_*` of the levels. -/
 theorem primeLevel_comparison_values (n q : ℕ) (x : baseCompletedTerm A B p M q) :
     primeLevelEquiv A B p lam hp M q n ((primeCompletedComparison A B p lam hp M q x).val n) =
@@ -427,7 +428,7 @@ theorem primeLevel_comparison_values (n q : ℕ) (x : baseCompletedTerm A B p M 
     (dividedPowerDifferentialForms (A := A) (primeDividedPowers B p lam hp) q)
     (primeFormsMapₛₗ A B p lam hp q) (x.val n)
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- The integrating homotopy kills the image of `ψ_*`. -/
 theorem hn_baseChangeValues (n q : ℕ)
     (t : baseDeRhamTerm A B (levelModule p (B : Type u) M n) (q + 1)) :
@@ -446,7 +447,7 @@ theorem hn_baseChangeValues (n q : ℕ)
         (theta B p lam hp) _ q 1 m v)
   exact DFunLike.congr_fun this t
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (B : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (B : Type u)] in
 /-- **`ĥ ∘ ĉ = 0`.** -/
 theorem completedHomotopy_comparison (q : ℕ) (x : baseCompletedTerm A B p M (q + 1)) :
     completedHomotopy A B p lam hp M q (primeCompletedComparison A B p lam hp M (q + 1) x) = 0 := by
@@ -554,3 +555,5 @@ end Completed
 end PthRootExtension
 
 end Crystalline
+end
+end Stacks

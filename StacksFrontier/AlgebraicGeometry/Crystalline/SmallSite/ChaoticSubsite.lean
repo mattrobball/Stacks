@@ -73,6 +73,7 @@ The cohomology instances are discharged exactly as for `Cris(X/S)`: the objects 
 * [Stacks Project, Tag 07JJ](https://stacks.math.columbia.edu/tag/07JJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -82,7 +83,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Abelian _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -168,18 +169,18 @@ the generic `WEqualsLocallyBijective` instance), so that the abelian structures 
 elaborated form; use it by name only where a term is wanted. -/
 theorem instHasSheafifyChaotic :
     HasSheafify (chaoticTopology S) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- Abelian sheaves on `𝒞` are locally `(u + 1)`-small. -/
 instance instLocallySmallChaotic :
     LocallySmall.{u + 1} (Sheaf (chaoticTopology S) AddCommGrpCat.{u + 1}) :=
-  Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} (chaoticTopology S)
+  CategoryTheory.Sheaf.locallySmall_of_small.{u + 1, u + 1, u, u + 1, u + 2} (chaoticTopology S)
     AddCommGrpCat.{u + 1}
 
 /-- **Abelian sheaves on `𝒞` have enough injectives.** -/
 instance instEnoughInjectivesChaotic :
     EnoughInjectives (Sheaf (chaoticTopology S) AddCommGrpCat.{u + 1}) :=
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (chaoticTopology S)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u + 1, u + 2} (chaoticTopology S)
     AddCommGrpCat.{u + 1}
 
 /-- **`Ext`-groups of abelian sheaves on `𝒞` exist in `Type (u + 1)`.** -/
@@ -231,3 +232,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

@@ -20,11 +20,13 @@ total complexes with `M[-a-b]` and `M'[-a-b]`.
   of total complexes which is `ε` on the summand `(a, b)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {A A' : Type*} [Category A] [Category A'] [Preadditive A] [Preadditive A']
   [HasZeroObject A] [HasZeroObject A']
@@ -170,3 +172,4 @@ theorem total_single_single_comp
 end CategoryTheory.Functor
 
 end
+end Stacks

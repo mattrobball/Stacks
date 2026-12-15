@@ -46,7 +46,7 @@ target being Noetherian and sober. An interior point `x'` of the preimage maps i
 generic point `η` of an irreducible component through `f x'` is not in `S` (Noetherian: a
 component inside the closed nowhere dense `S` would give `S` interior), and lifts to a
 generalization of `x'`, which lies in the open interior, hence maps into `S`. -/
-theorem IsNowhereDense.preimage_of_generalizingMap {X Y : Type*} [TopologicalSpace X]
+theorem _root_.Stacks.IsNowhereDense.preimage_of_generalizingMap {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [NoetherianSpace Y] [QuasiSober Y] {f : X → Y} (hf : Continuous f)
     (hg : GeneralizingMap f) {S : Set Y} (hS : IsClosed S) (hnd : IsNowhereDense S) :
     IsNowhereDense (f ⁻¹' S) := by
@@ -59,7 +59,7 @@ theorem IsNowhereDense.preimage_of_generalizingMap {X Y : Type*} [TopologicalSpa
   have hηS : (isIrreducible_irreducibleComponent (x := f x')).genericPoint ∈ S := by
     rw [← hfη']
     exact interior_subset (s := f ⁻¹' S) (hη'.mem_open isOpen_interior hx')
-  refine (hS.isNowhereDense_iff_forall_irreducibleComponents_not_subset.mp hnd) _ hZ ?_
+  refine ((Stacks.IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset hS).mp hnd) _ hZ ?_
   rw [← hgen.def]
   exact hS.closure_subset_iff.mpr (Set.singleton_subset_iff.mpr hηS)
 
@@ -106,7 +106,7 @@ theorem isNowhereDense_range_baseChange_map
     (hnd : IsNowhereDense (Set.range i.hom.left.base)) :
     IsNowhereDense (Set.range ((baseChange k k').map i).hom.left.base) := by
   have : CompactSpace ((toScheme k).obj X) := SmoothProjectiveScheme.compactSpace X
-  have : IsNoetherian ((toScheme k).obj X) :=
+  have : AlgebraicGeometry.IsNoetherian ((toScheme k).obj X) :=
     { toIsLocallyNoetherian := SmoothProjectiveScheme.isLocallyNoetherian X
       toCompactSpace := inferInstance }
   rw [range_baseChange_map]
@@ -167,15 +167,15 @@ injective for `(H')^*`, it is injective for `H^*`. -/
 theorem blowupAxiom (h : 𝔇'.BlowupAxiom) : 𝔇.BlowupAxiom := by
   intro Z X i _ hnd
   have := isClosedImmersion_baseChange_map (k' := k') i
-  have h1 := h _ _ ((baseChange k k').map i) (isNowhereDense_range_baseChange_map i hnd)
+  have h1 := h _ _ ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map i) (isNowhereDense_range_baseChange_map i hnd)
   obtain ⟨φ, hφ⟩ := exists_blowup_baseChange (k' := k') i
-  have h2 : Injective (𝔇'.pull ((baseChange k k').map
+  have h2 : Function.Injective (𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map
       (SmoothProjectiveScheme.blowupHom i))) := by
     rw [← hφ, 𝔇'.pull_comp, AlgHom.coe_comp] at h1
     exact h1.of_comp
   refine (LinearMap.baseChange_injective_iff _ _ (A := F')
     (f := (𝔇.pull (SmoothProjectiveScheme.blowupHom i)).toLinearMap)).1 ?_
-  have h4 : Injective ((Φ.iso _).toLinearMap ∘ₗ
+  have h4 : Function.Injective ((Φ.iso _).toLinearMap ∘ₗ
       (𝔇.pull (SmoothProjectiveScheme.blowupHom i)).toLinearMap.baseChange F') := by
     rw [Φ.iso_comp_baseChange_pull (SmoothProjectiveScheme.blowupHom i), LinearMap.coe_comp]
     exact h2.comp (Φ.iso X).injective

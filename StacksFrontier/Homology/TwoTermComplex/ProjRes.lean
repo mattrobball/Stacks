@@ -18,6 +18,7 @@ public import StacksCore.LinearAlgebra.Matrix.CommSemiring
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Termwise-surjective projective resolutions of complexes
@@ -907,3 +908,4 @@ theorem exists_projRes [Small.{v} R] (M : CochainComplex (ModuleCat.{v} R) ℤ)
   exact projRes_of_tower M hM_pos G hGproj pp dG hG0 hpp0 hcomplex hchain hcover0 hcover
 
 end TwoTermComplexExt
+end Stacks

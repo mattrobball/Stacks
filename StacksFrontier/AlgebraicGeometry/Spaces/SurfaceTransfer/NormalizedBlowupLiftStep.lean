@@ -29,15 +29,17 @@ Stacks 0BHL:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -59,12 +61,12 @@ theorem exists_iso_pullback_comp_of_isNormalizationOfBlowupAtClosedPoint
     {hz : IsClosed ({z} : Set (points B S hS Z.obj))} {g : Z' ⟶ Z}
     (hg : IsNormalizationOfBlowupAtClosedPoint B S hS z hz g)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P) (a : P ⟶ X.obj)
-    (ha : IsEtale B S hS a) (hnormal : Space.IsNormal B S hS (pullback f.hom a))
+    (ha : IsEtale B S hS a) (hnormal : Space.IsNormal B S hS (Limits.pullback f.hom a))
     (hfib : ∀ t, pointsMap B S hS _ (pullback.fst f.hom a) t ≠ z) :
-    ∃ e : pullback (g.hom ≫ f.hom) a ≅ pullback f.hom a,
+    ∃ e : Limits.pullback (g.hom ≫ f.hom) a ≅ Limits.pullback f.hom a,
       e.hom ≫ pullback.snd f.hom a = pullback.snd (g.hom ≫ f.hom) a := by
   let T : AlgebraicSpaces B S hS :=
-    ⟨pullback f.hom a, isAlgebraicSpace_pullback B S hS f.hom a Z.property hP X.property⟩
+    ⟨Limits.pullback f.hom a, isAlgebraicSpace_pullback B S hS f.hom a Z.property hP X.property⟩
   let φ : T ⟶ Z := ObjectProperty.homMk (pullback.fst f.hom a)
   have hφ : IsEtale B S hS φ.hom := isEtale_pullback_fst B S hS Z.property X.property hP _ _ ha
   have hiso : IsIso (pullback.fst φ.hom g.hom) :=
@@ -86,16 +88,16 @@ theorem exists_iso_pullback_comp_normalizedBlowUpScheme
     {hz : IsClosed ({z} : Set (points B S hS Z.obj))} {g : Z' ⟶ Z}
     (hg : IsNormalizationOfBlowupAtClosedPoint B S hS z hz g)
     {V W : BigFppfOver B S hS} (a : yoneda.obj V ⟶ X.obj) (ha : IsEtale B S hS a)
-    (q : W ⟶ V) (φ : pullback f.hom a ≅ yoneda.obj W)
+    (q : W ⟶ V) (φ : Limits.pullback f.hom a ≅ yoneda.obj W)
     (hφ : φ.hom ≫ yoneda.map q = pullback.snd f.hom a)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W)]
     (hW : ∀ U : ((BigFppfOver.toScheme B S hS).obj W).Opens,
       IsCompact (U : Set ((BigFppfOver.toScheme B S hS).obj W)) →
         (irreducibleComponents U).Finite)
     {w : (BigFppfOver.toScheme B S hS).obj W} (hw : IsClosed ({w} : Set _))
     (hfib : pointsMap B S hS _ (φ.inv ≫ pullback.fst f.hom a) ⁻¹' {z} =
       {schemeSpacePoint W w}) :
-    ∃ (N : BigFppfOver B S hS) (q' : N ⟶ W) (e : pullback (g.hom ≫ f.hom) a ≅ yoneda.obj N)
+    ∃ (N : BigFppfOver B S hS) (q' : N ⟶ W) (e : Limits.pullback (g.hom ≫ f.hom) a ≅ yoneda.obj N)
       (ψ : (BigFppfOver.toScheme B S hS).obj N ≅
         Stacks.Blowup.normalizedBlowUpScheme _ hW w hw),
       e.hom ≫ yoneda.map (q' ≫ q) = pullback.snd (g.hom ≫ f.hom) a ∧
@@ -111,7 +113,7 @@ theorem exists_iso_pullback_comp_normalizedBlowUpScheme
   obtain ⟨N, q', e₀, ψ, he₀, hq'⟩ :=
     exists_iso_schemeSpace_normalizedBlowUpScheme W hW hw hNBU
   -- the square exhibiting `Z' ×_X V` as `Z' ×_Z h_W`
-  let l : pullback (g.hom ≫ f.hom) a ⟶ pullback f.hom a :=
+  let l : Limits.pullback (g.hom ≫ f.hom) a ⟶ Limits.pullback f.hom a :=
     pullback.lift (pullback.fst _ _ ≫ g.hom) (pullback.snd _ _) (by
       rw [Category.assoc, pullback.condition])
   have hsq₁ : IsPullback (pullback.fst (g.hom ≫ f.hom) a) l g.hom (pullback.fst f.hom a) := by
@@ -127,7 +129,7 @@ theorem exists_iso_pullback_comp_normalizedBlowUpScheme
     · change pullback.fst f.hom a ≫ 𝟙 _ = φ.hom ≫ φ.inv ≫ pullback.fst f.hom a
       simp
   let ε := (IsPullback.of_hasPullback φ'.hom g.hom).isoIsPullback _ _ hsq₂.flip
-  let e₀' : pullback φ'.hom g.hom ≅ yoneda.obj N := (ObjectProperty.ι _).mapIso e₀
+  let e₀' : Limits.pullback φ'.hom g.hom ≅ yoneda.obj N := (ObjectProperty.ι _).mapIso e₀
   refine ⟨N, q', ε.symm ≪≫ e₀', ψ, ?_, hq'⟩
   have h2 : e₀'.hom ≫ yoneda.map q' = pullback.fst φ'.hom g.hom :=
     congrArg (fun k => k.hom) he₀
@@ -139,3 +141,4 @@ theorem exists_iso_pullback_comp_normalizedBlowUpScheme
     ((Category.assoc _ _ _).trans ((congrArg (l ≫ ·) hφ).trans (pullback.lift_snd _ _ _))))
 
 end AlgebraicGeometry.Space
+end Stacks

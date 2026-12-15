@@ -33,9 +33,10 @@ Then `K' ≅ K ⊗^L_A L` for an invertible object `L` of `D(A)`, namely `L = RH
 * [Stacks Project, Tag 0A7F](https://stacks.math.columbia.edu/tag/0A7F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory
 open CochainComplex.DerivedTensor
 
@@ -228,12 +229,12 @@ public noncomputable def derivedHomAdjunctionTensorIso
   let rP := CochainComplex.KFlat.exists_kFlat_resolution (q.objPreimage P)
   let K := rP.choose
   let f := rP.choose_spec.choose
-  have hK : K.KFlat := rP.choose_spec.choose_spec.1
+  have hK : (CochainComplex.KFlat K) := rP.choose_spec.choose_spec.1
   have hf : QuasiIso f := rP.choose_spec.choose_spec.2.2.1
   let rQ := CochainComplex.KFlat.exists_kFlat_resolution (q.objPreimage Q)
   let L := rQ.choose
   let g := rQ.choose_spec.choose
-  have hL : L.KFlat := rQ.choose_spec.choose_spec.1
+  have hL : (CochainComplex.KFlat L) := rQ.choose_spec.choose_spec.1
   have hg : QuasiIso g := rQ.choose_spec.choose_spec.2.2.1
   let eK : q.obj K ≅ P := asIso (q.map f) ≪≫ q.objObjPreimageIso P
   let eL : q.obj L ≅ Q := asIso (q.map g) ≪≫ q.objObjPreimageIso Q
@@ -287,7 +288,7 @@ private theorem isZero_homology_mapDerivedCategory
     {F : C ⥤ D} [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     {K : DerivedCategory C} {i : ℤ} (h : IsZero ((DerivedCategory.homologyFunctor C i).obj K)) :
     IsZero ((DerivedCategory.homologyFunctor D i).obj (F.mapDerivedCategory.obj K)) :=
-  (F.map_isZero h).of_iso ((F.mapDerivedCategoryHomologyIso i).app K)
+  (F.map_isZero h).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app K)
 
 /-- An exact functor preserves upper cohomological bounds. -/
 public theorem mapDerivedCategory_isLE
@@ -354,7 +355,7 @@ public theorem finiteCohomology_scalarEquivalence_inverse
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i ⋙ F).obj X) :=
     finite_restrictScalars_ringEquiv (ULift.ringEquiv.{u, v} (R := A))
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i).obj X)
-  exact Module.Finite.equiv ((F.mapDerivedCategoryHomologyIso i).app X).symm.toLinearEquiv
+  exact Module.Finite.equiv (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app X).symm.toLinearEquiv
 
 /-- The inverse of the scalar equivalence preserves cohomological boundedness. -/
 public theorem bounded_scalarEquivalence_inverse
@@ -476,7 +477,7 @@ public theorem isInvertible_derivedHom
     {K K' : DerivedCategory (ModuleCat.{max u v} A)}
     (hK : IsDualizingComplex K) (hK' : IsDualizingComplex K') :
     letI := canonicalDerivedMonoidalStructure.{u, v} A
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((StacksDraft.DerivedHom.derivedHomAdjunctionOverRing A).hom.obj
         (Opposite.op K, K')) := by
   let _ := canonicalDerivedMonoidalStructure.{u, v} A
@@ -511,7 +512,7 @@ public theorem IsDualizingComplex.exists_iso_derivedTensorProduct_invertible
             (DerivedCategory.singleFunctor (ModuleCat.{max u v} A) 0).obj
               (ModuleCat.of A (ULift.{v} A)))) ∧
           ∃ L : DerivedCategory (ModuleCat.{max u v} A),
-            MonoidalCategory.IsInvertible L ∧
+            CategoryTheory.MonoidalCategory.IsInvertible L ∧
               Nonempty (K' ≅ (T.tensor.obj K).obj L) := by
   let T := canonicalDerivedTensorProductGeneral.{u, v} A
   let m := canonicalDerivedMonoidalStructure.{u, v} A
@@ -524,3 +525,4 @@ public theorem IsDualizingComplex.exists_iso_derivedTensorProduct_invertible
 end Dualizing
 
 end
+end Stacks

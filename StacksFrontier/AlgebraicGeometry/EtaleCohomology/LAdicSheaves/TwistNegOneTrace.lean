@@ -20,8 +20,8 @@ under this isomorphism the geometric Frobenius `π_x` of `F(-1)` is `q` times th
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.LAdicTower
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale GrothendieckTopology Stacks.InverseSystem
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.LAdicTower
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale GrothendieckTopology Stacks.InverseSystem
 open Stacks.Frobenius
 
 universe u
@@ -79,35 +79,35 @@ section Levels
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- **The transition of an ℓ-adic sheaf on Mathlib's site, read back on Stacks 021B**: through
 the units of the two equivalences it is the transition of the ℓ-adic sheaf. -/
 theorem LAdicSheaf.unit_comp_inverse_map_etaleTransition (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) :
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).unit.app
+    (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).unit.app
         (F.level (n + 1)) ≫
-      (SmallEtale.sheafEquiv B X.obj X.property
+      (sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).inverse.map
           (LAdicSheaf.etaleTransition B X ℓ F n) =
-    F.transition n ≫ (sheafCompose (SmallEtale.topology B X.obj X.property)
+    F.transition n ≫ (sheafCompose (topology B X.obj X.property)
       (ModuleCat.restrictScalars.{u + 1} (levelCast ℓ n))).map
-        ((SmallEtale.sheafEquiv B X.obj X.property
+        ((sheafEquiv B X.obj X.property
             (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).unit.app
           (F.level n)) := by
-  let e' := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-  let sc := sheafCompose (SmallEtale.topology B X.obj X.property)
+  let e' := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
+  let e := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
+  let sc := sheafCompose (topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1} (levelCast ℓ n))
   have h := sheafEquiv_inverse_map_sheafEquivRestrictScalarsIso_hom_app.{u} B X.obj X.property
     (levelCast ℓ n) (F.level n)
@@ -129,38 +129,38 @@ theorem LAdicSheaf.unit_comp_inverse_map_etaleTransition (F : LAdicSheaf.{u, u +
 
 section Stalks
 
-variable (t : GeometricPoint X.obj)
+variable (t : AlgebraicGeometry.GeometricPoint X.obj)
 
 /-- The germ of a section of a level of an ℓ-adic sheaf, as an element of the finite-level
 stalk. -/
 def LAdicSheaf.levelGerm (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ)
-    (U : SmallEtale B X.obj X.property) (x : (geometricPointFiber B X.obj X.property t).obj U)
+    (U : AlgebraicGeometry.SmallEtale B X.obj X.property) (x : (AlgebraicGeometry.geometricPointFiber B X.obj X.property t).obj U)
     (σ : ToType ((F.level n).obj.obj (op U))) : finiteLevelStalk B X ℓ F t n :=
-  (geometricSitePoint B X t).toPresheafFiber U x (F.level n).obj σ
+  (AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x (F.level n).obj σ
 
 /-- **The transition between finite-level stalks on germs.** -/
 theorem LAdicSheaf.stalkTransition_germ (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ)
-    (U : SmallEtale B X.obj X.property) (x : (geometricPointFiber B X.obj X.property t).obj U)
+    (U : AlgebraicGeometry.SmallEtale B X.obj X.property) (x : (AlgebraicGeometry.geometricPointFiber B X.obj X.property t).obj U)
     (σ : ToType ((F.level (n + 1)).obj.obj (op U))) :
     LAdicSheaf.stalkTransition B X ℓ F t n
-        ((geometricSitePoint B X t).toPresheafFiber U x (F.level (n + 1)).obj σ) =
-      (geometricSitePoint B X t).toPresheafFiber U x (F.level n).obj
+        ((AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x (F.level (n + 1)).obj σ) =
+      (AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x (F.level n).obj
         ((F.transition n).hom.app (op U) σ) := by
-  have h3 : (geometricSitePoint B X t).toPresheafFiber U x (F.level (n + 1)).obj ≫
+  have h3 : (AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x (F.level (n + 1)).obj ≫
       finiteLevelStalkTransition B X ℓ F t n =
         (F.transition n).hom.app (op U) ≫ (ModuleCat.restrictScalars (finiteLevelRingHom ℓ n)).map
-          ((geometricSitePoint B X t).toPresheafFiber U x (F.level n).obj) := by
-    change colimit.ι ((Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op ⋙
-        (F.level (n + 1)).obj) (op ((geometricPointFiber B X.obj X.property t).elementsMk U x)) ≫
+          ((AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x (F.level n).obj) := by
+    change colimit.ι ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op ⋙
+        (F.level (n + 1)).obj) (op ((AlgebraicGeometry.geometricPointFiber B X.obj X.property t).elementsMk U x)) ≫
           finiteLevelStalkTransition B X ℓ F t n =
       (F.transition n).hom.app (op U) ≫ (ModuleCat.restrictScalars (finiteLevelRingHom ℓ n)).map
-        (colimit.ι ((Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op ⋙
-          (F.level n).obj) (op ((geometricPointFiber B X.obj X.property t).elementsMk U x)))
+        (colimit.ι ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op ⋙
+          (F.level n).obj) (op ((AlgebraicGeometry.geometricPointFiber B X.obj X.property t).elementsMk U x)))
     let R := ModuleCat.restrictScalars (finiteLevelRingHom ℓ n)
-    let E := (Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op ⋙ (F.level n).obj
+    let E := (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op ⋙ (F.level n).obj
     let w := Functor.whiskerLeft
-      (Functor.Elements.π (geometricPointFiber B X.obj X.property t)).op (F.transition n).hom
-    let L := op ((geometricPointFiber B X.obj X.property t).elementsMk U x)
+      (Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B X.obj X.property t)).op (F.transition n).hom
+    let L := op ((AlgebraicGeometry.geometricPointFiber B X.obj X.property t).elementsMk U x)
     exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ (preservesColimitIso R E).inv)
       (colimit.ι_map w L)).trans ((Category.assoc _ _ _).trans
         (congrArg (w.app L ≫ ·) (ι_preservesColimitIso_inv R E L))))
@@ -170,52 +170,52 @@ omit [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **The stalk comparison of the two small étale sites on germs**, in the direction from
 Mathlib's site. -/
 theorem sheafEquivCompSheafFiberIso_hom_germ (Λ : Type) [CommRing Λ]
-    (P : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (U : SmallEtale B X.obj X.property) (x : (geometricPointFiber B X.obj X.property t).obj U)
+    (P : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (U : AlgebraicGeometry.SmallEtale B X.obj X.property) (x : (AlgebraicGeometry.geometricPointFiber B X.obj X.property t).obj U)
     (σ : ToType (P.obj.obj (op U))) :
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P)
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P)
         ((Scheme.pointSmallEtale t.hom).toPresheafFiber
-          ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
-          ((toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj P).obj
-          (((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).unit.app P).hom.app
+          ((toEtaleSite B X.obj X.property).obj U)
+          ((AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
+          ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj P).obj
+          (((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).unit.app P).hom.app
             (op U) σ)) =
-      (geometricSitePoint B X t).toPresheafFiber U x P.obj σ := by
-  have h := toPresheafFiber_sheafEquivCompSheafFiberIso_inv.{u, u + 1, 0} B X Λ t P U x
+      (AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x P.obj σ := by
+  have h := AlgebraicGeometry.toPresheafFiber_sheafEquivCompSheafFiberIso_inv.{u, u + 1, 0} B X Λ t P U x
   have e1 := ConcreteCategory.congr_hom h σ
   have e2 := ConcreteCategory.congr_hom
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).app P).inv_hom_id
-    ((geometricSitePoint B X t).toPresheafFiber U x P.obj σ)
-  exact (congrArg ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) e1.symm).trans e2
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).app P).inv_hom_id
+    ((AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x P.obj σ)
+  exact (congrArg ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) e1.symm).trans e2
 
 omit [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **The stalk comparison intertwines the actions of an endomorphism of the geometric point.** -/
 theorem sheafEquivCompSheafFiberIso_hom_presheafFiber_hom (Λ : Type) [CommRing Λ]
-    (a : GeometricPoint.Hom t t)
-    (P : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (a : AlgebraicGeometry.GeometricPoint.Hom t t)
+    (P : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (y : ToType ((Scheme.pointSmallEtale t.hom).presheafFiber.obj
-      ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj P).obj)) :
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P)
-        ((Point.Hom.presheafFiber (smallEtalePointHom X.obj a)).app
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj P).obj y) =
-      ((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app P.obj)
-        (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y) := by
-  have hn := NatTrans.congr_app (sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X Λ a) P
+      ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj P).obj)) :
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P)
+        ((Point.Hom.presheafFiber (AlgebraicGeometry.smallEtalePointHom X.obj a)).app
+          ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj P).obj y) =
+      ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app P.obj)
+        (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y) := by
+  have hn := NatTrans.congr_app (AlgebraicGeometry.sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X Λ a) P
   have e1 := ConcreteCategory.congr_hom hn
-    (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y)
-  have e2 := ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).app P).hom_inv_id_apply y
-  have e3 := ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).app P).inv_hom_id_apply
-    (((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app P.obj)
-      (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y))
-  change ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P ≫ _) _ =
-    (_ ≫ (sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P) _ at e1
+    (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y)
+  have e2 := ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).app P).hom_inv_id_apply y
+  have e3 := ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).app P).inv_hom_id_apply
+    (((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app P.obj)
+      (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y))
+  change ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P ≫ _) _ =
+    (_ ≫ (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P) _ at e1
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at e1
-  change ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P)
-    (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y) = y at e2
-  change ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P)
-    (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P) _) = _ at e3
+  change ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P)
+    (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) y) = y at e2
+  change ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P)
+    (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app P) _) = _ at e3
   rw [e2] at e1
-  exact (congrArg ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) e1).trans e3
+  exact (congrArg ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).hom.app P) e1).trans e3
 
 /-- The transition `Fₙ₊₁ ⟶ res Fₙ` on Mathlib's site, on sections. -/
 def LAdicSheaf.etaleTransitionFun (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) (U : X.obj.Etale)
@@ -238,45 +238,45 @@ theorem LAdicSheaf.stalkTransition_sheafEquivCompSheafFiberIso (F : LAdicSheaf.{
     (n : ℕ) (y : ToType ((Scheme.pointSmallEtale t.hom).presheafFiber.obj
       (LAdicSheaf.etaleLevel B X ℓ F (n + 1)).obj)) :
     LAdicSheaf.stalkTransition B X ℓ F t n
-        (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1 + 1))) t).hom.app
+        (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1 + 1))) t).hom.app
           (F.level (n + 1))) y) =
-      ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
+      ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
         (fiberTransition (Scheme.pointSmallEtale t.hom) (LAdicSheaf.etaleTransitionFun F n) y) := by
   have := Stacks.Kummer.preservesFilteredColimitsOfSize_forget_moduleCat.{u, u}
     (ZMod (ℓ ^ (n + 1 + 1)))
-  obtain ⟨U, x, σ, hb⟩ := (geometricSitePoint B X t).toPresheafFiber_jointly_surjective
+  obtain ⟨U, x, σ, hb⟩ := (AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber_jointly_surjective
     (P := (F.level (n + 1)).obj)
-    (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1 + 1))) t).hom.app
+    (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1 + 1))) t).hom.app
       (F.level (n + 1))) y)
   have hy : y = (Scheme.pointSmallEtale t.hom).toPresheafFiber
-      ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
-      ((toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
-      ((SmallEtale.sheafEquiv B X.obj X.property
+      ((toEtaleSite B X.obj X.property).obj U)
+      ((AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
+      ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).functor.obj (F.level (n + 1))).obj
-      (((SmallEtale.sheafEquiv B X.obj X.property
+      (((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).unit.app (F.level (n + 1))).hom.app
           (op U) σ) := by
     apply (ConcreteCategory.bijective_of_isIso
-      ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1 + 1))) t).hom.app
+      ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1 + 1))) t).hom.app
         (F.level (n + 1)))).1
     exact hb.symm.trans (sheafEquivCompSheafFiberIso_hom_germ t _ (F.level (n + 1)) U x σ).symm
   have hs := ConcreteCategory.congr_hom (NatTrans.congr_app (congrArg InducedCategory.Hom.hom
     (LAdicSheaf.unit_comp_inverse_map_etaleTransition F n)) (op U)) σ
   have hs' : (LAdicSheaf.etaleTransition B X ℓ F n).hom.app
-      (op ((SmallEtale.toEtaleSite B X.obj X.property).obj U))
-      (((SmallEtale.sheafEquiv B X.obj X.property
+      (op ((toEtaleSite B X.obj X.property).obj U))
+      (((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).unit.app (F.level (n + 1))).hom.app
           (op U) σ) =
-      ((SmallEtale.sheafEquiv B X.obj X.property
+      ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).unit.app (F.level n)).hom.app (op U)
           ((F.transition n).hom.app (op U) σ) := hs
   have hf : fiberTransition (Scheme.pointSmallEtale t.hom) (LAdicSheaf.etaleTransitionFun F n) y =
         (Scheme.pointSmallEtale t.hom).toPresheafFiber
-          ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
-          ((toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
-          ((SmallEtale.sheafEquiv B X.obj X.property
+          ((toEtaleSite B X.obj X.property).obj U)
+          ((AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
+          ((sheafEquiv B X.obj X.property
             (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.obj (F.level n)).obj
-          (((SmallEtale.sheafEquiv B X.obj X.property
+          (((sheafEquiv B X.obj X.property
             (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).unit.app (F.level n)).hom.app (op U)
               ((F.transition n).hom.app (op U) σ)) := by
     rw [hy]
@@ -290,34 +290,34 @@ theorem LAdicSheaf.stalkTransition_sheafEquivCompSheafFiberIso (F : LAdicSheaf.{
 omit [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **A comparison of stalks through `P ⟶ e⁻¹ T` and the counit intertwines the actions of an
 endomorphism of the geometric point.** -/
-theorem stalkComparison_stalkEnd (Λ : Type) [CommRing Λ] (a : GeometricPoint.Hom t t)
-    (P : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+theorem stalkComparison_stalkEnd (Λ : Type) [CommRing Λ] (a : AlgebraicGeometry.GeometricPoint.Hom t t)
+    (P : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (T : Sheaf X.obj.smallEtaleTopology (ModuleCat.{u + 1} Λ))
-    (φ : P ⟶ (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj T)
-    (y : ToType ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).obj P)) :
+    (φ : P ⟶ (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).inverse.obj T)
+    (y : ToType ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).obj P)) :
     ((Scheme.pointSmallEtale t.hom).sheafFiber.map
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).counit.app T))
-      (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _)
-        (((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ)
-          (((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app P.obj) y))) =
-      (Point.Hom.presheafFiber (smallEtalePointHom X.obj a)).app T.obj
+        ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).counit.app T))
+      (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _)
+        (((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ)
+          (((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app P.obj) y))) =
+      (Point.Hom.presheafFiber (AlgebraicGeometry.smallEtalePointHom X.obj a)).app T.obj
         (((Scheme.pointSmallEtale t.hom).sheafFiber.map
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).counit.app T))
-          (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _)
-            (((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ) y))) := by
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)
+          ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).counit.app T))
+          (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _)
+            (((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ) y))) := by
+  let e := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)
   have hA := ConcreteCategory.congr_hom
-    ((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).naturality φ.hom) y
+    ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).naturality φ.hom) y
   have hB := ConcreteCategory.congr_hom (NatTrans.congr_app
-    (sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X Λ a) (e.inverse.obj T))
-    (((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ) y)
+    (AlgebraicGeometry.sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X Λ a) (e.inverse.obj T))
+    (((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ) y)
   have hC := ConcreteCategory.congr_hom
-    ((Point.Hom.presheafFiber (A := ModuleCat.{u + 1} Λ) (smallEtalePointHom X.obj a)).naturality
+    ((Point.Hom.presheafFiber (A := ModuleCat.{u + 1} Λ) (AlgebraicGeometry.smallEtalePointHom X.obj a)).naturality
       (e.counit.app T).hom)
-    (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _)
-      (((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ) y))
+    (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _)
+      (((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ t).map φ) y))
   exact (congrArg (fun z => ((Scheme.pointSmallEtale t.hom).sheafFiber.map (e.counit.app T))
-    (((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _) z)) hA.symm).trans
+    (((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ t).inv.app _) z)) hA.symm).trans
       ((congrArg ((Scheme.pointSmallEtale t.hom).sheafFiber.map (e.counit.app T)) hB.symm).trans
         hC.symm)
 
@@ -328,82 +328,82 @@ section Twist
 attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow
 
 variable {k : Type u} [Field k] (fX : X.obj ⟶ Spec (.of k)) [NeZero (ℓ : k)]
-  {F : LAdicSheaf.{u, u + 1} B X ℓ} (hF : F.IsLisse) (t : GeometricPoint X.obj)
+  {F : LAdicSheaf.{u, u + 1} B X ℓ} (hF : F.IsLisse) (t : AlgebraicGeometry.GeometricPoint X.obj)
 
 /-- **The level-`n` stalk of `F(-1)` is the stalk of `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` on Mathlib's site.** -/
 def LAdicSheaf.twistNegOneStalkIso (n : ℕ) :
     finiteLevelStalk B X ℓ (LAdicSheaf.twistNegOne fX hF) t n ≅
       (Scheme.pointSmallEtale t.hom).presheafFiber.obj (LAdicSheaf.twistNegOneLevel F n).obj :=
-  (etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).mapIso
+  (AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).mapIso
       (LAdicSheaf.strictTowerLevelTwistIso fX F n) ≪≫
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).app _).symm ≪≫
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).app _).symm ≪≫
     (Scheme.pointSmallEtale t.hom).sheafFiber.mapIso
-      ((SmallEtale.sheafEquiv B X.obj X.property
+      ((sheafEquiv B X.obj X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).counitIso.app
           (LAdicSheaf.twistNegOneLevel F n))
 
 /-- The germ formula for `Stacks.EtaleCohomology.LAdicSheaf.twistNegOneStalkIso`: the germ of a
 section `σ` of `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` at a neighbourhood of the bounded site goes to its germ at the
 same neighbourhood of Mathlib's site. -/
-theorem LAdicSheaf.twistNegOneStalkIso_hom_germ (n : ℕ) (U : SmallEtale B X.obj X.property)
-    (x : (geometricPointFiber B X.obj X.property t).obj U)
+theorem LAdicSheaf.twistNegOneStalkIso_hom_germ (n : ℕ) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (x : (AlgebraicGeometry.geometricPointFiber B X.obj X.property t).obj U)
     (σ : ToType ((LAdicSheaf.twistNegOneLevel F n).obj.obj
-      (op ((SmallEtale.toEtaleSite B X.obj X.property).obj U)))) :
+      (op ((toEtaleSite B X.obj X.property).obj U)))) :
     (LAdicSheaf.twistNegOneStalkIso fX hF t n).hom
-        ((geometricSitePoint B X t).toPresheafFiber U x
+        ((AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x
           ((LAdicSheaf.twistNegOne fX hF).level n).obj σ) =
       (Scheme.pointSmallEtale t.hom).toPresheafFiber
-        ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
-        ((toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
+        ((toEtaleSite B X.obj X.property).obj U)
+        ((AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
         (LAdicSheaf.twistNegOneLevel F n).obj σ := by
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
+  let e := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
   let T := LAdicSheaf.twistNegOneLevel F n
-  have e1 : ((etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).map
+  have e1 : ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).map
       (LAdicSheaf.strictTowerLevelTwistIso fX F n).hom)
-        ((geometricSitePoint B X t).toPresheafFiber U x
+        ((AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x
           ((LAdicSheaf.twistNegOne fX hF).level n).obj σ) =
-      (geometricSitePoint B X t).toPresheafFiber U x (e.inverse.obj T).obj σ :=
-    Point.toPresheafFiber_naturality_apply (geometricSitePoint B X t)
+      (AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x (e.inverse.obj T).obj σ :=
+    Point.toPresheafFiber_naturality_apply (AlgebraicGeometry.geometricSitePoint B X t)
       (LAdicSheaf.strictTowerLevelTwistIso fX F n).hom.hom U x σ
   have e2 := ConcreteCategory.congr_hom
-    (toPresheafFiber_sheafEquivCompSheafFiberIso_inv.{u, u + 1, 0}
+    (AlgebraicGeometry.toPresheafFiber_sheafEquivCompSheafFiberIso_inv.{u, u + 1, 0}
       B X (ZMod (ℓ ^ (n + 1))) t (e.inverse.obj T) U x) σ
   have e3 := Point.toPresheafFiber_naturality_apply (Scheme.pointSmallEtale t.hom)
-    (e.counit.app T).hom ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
-    ((toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
+    (e.counit.app T).hom ((toEtaleSite B X.obj X.property).obj U)
+    ((AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
     ((e.unit.app (e.inverse.obj T)).hom.app (op U) σ)
-  have e4 : (e.counit.app T).hom.app (op ((SmallEtale.toEtaleSite B X.obj X.property).obj U))
+  have e4 : (e.counit.app T).hom.app (op ((toEtaleSite B X.obj X.property).obj U))
       ((e.unit.app (e.inverse.obj T)).hom.app (op U) σ) = σ :=
     ConcreteCategory.congr_hom (NatTrans.congr_app
       (congrArg InducedCategory.Hom.hom (e.unit_inverse_comp T)) (op U)) σ
   exact (congrArg ((Scheme.pointSmallEtale t.hom).sheafFiber.map (e.counit.app T))
-    ((congrArg ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).inv.app
+    ((congrArg ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).inv.app
       (e.inverse.obj T)) e1).trans e2)).trans (e3.trans (congrArg _ e4))
 
 /-- The transition of `F(-1)` on sections is the transition of the twisted tower. -/
-theorem LAdicSheaf.twistNegOne_transition_app (n : ℕ) (U : SmallEtale B X.obj X.property)
+theorem LAdicSheaf.twistNegOne_transition_app (n : ℕ) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
     (σ : ToType (((LAdicSheaf.twistNegOne fX hF).level (n + 1)).obj.obj (op U))) :
     ((LAdicSheaf.twistNegOne fX hF).transition n).hom.app (op U) σ =
       (LAdicSheaf.twistNegOneTransition fX F n).hom.app
-        (op ((SmallEtale.toEtaleSite B X.obj X.property).obj U)) σ := by
+        (op ((toEtaleSite B X.obj X.property).obj U)) σ := by
   have h := congrArg (fun φ => (φ.hom.app (op U)).hom σ)
     (underlyingLevelFunctor_map_strictTowerTransition (LAdicSheaf.twistNegOneTower fX F)
       (LAdicSheaf.twistNegOneTower_isStrict fX F) n)
   refine h.trans ?_
   change ((LAdicSheaf.twistNegOneTower fX F).map (homOfLE (n.le_add_right 1)).op).hom.app
-    (op ((SmallEtale.toEtaleSite B X.obj X.property).obj U)) σ = _
+    (op ((toEtaleSite B X.obj X.property).obj U)) σ = _
   rw [LAdicSheaf.twistNegOneTower_map_succ fX F n]
   rfl
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 variable (ℓ) in
@@ -436,7 +436,7 @@ theorem LAdicSheaf.exists_twistGens :
 variable (ℓ) in
 /-- The lifts of the compatible germs of primitive roots of unity at `t`. -/
 noncomputable def LAdicSheaf.twistGenV (fX : X.obj ⟶
-    Spec (.of k)) (t : GeometricPoint X.obj) (n : ℕ) :
+    Spec (.of k)) (t : AlgebraicGeometry.GeometricPoint X.obj) (n : ℕ) :
     (Scheme.pointSmallEtale t.hom).fiber.obj
       (Stacks.Kummer.cyclotomicBaseChange fX (ℓ ^ (n + 1)) (Scheme.Etale.mk (𝟙 X.obj))) :=
   (LAdicSheaf.exists_twistGens ℓ fX t).choose n
@@ -444,18 +444,18 @@ noncomputable def LAdicSheaf.twistGenV (fX : X.obj ⟶
 variable (ℓ) in
 /-- The exponents of the compatible germs of primitive roots of unity at `t`. -/
 noncomputable def LAdicSheaf.twistGenJ (fX : X.obj ⟶
-    Spec (.of k)) (t : GeometricPoint X.obj) (n : ℕ) :
+    Spec (.of k)) (t : AlgebraicGeometry.GeometricPoint X.obj) (n : ℕ) :
     ℕ := (LAdicSheaf.exists_twistGens ℓ fX t).choose_spec.choose n
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 variable (ℓ) in
@@ -479,12 +479,12 @@ noncomputable def LAdicSheaf.twistGen (n : ℕ) :
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 variable (ℓ) in
@@ -513,12 +513,12 @@ def rootsPowFun (n : ℕ) (V : X.obj.Etale)
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] in
 variable (ℓ) in
@@ -606,38 +606,38 @@ Mathlib's site, pairing with the generator `eₙ` of the stalk of `μ_{ℓⁿ⁺
 def LAdicSheaf.twistStalkMap (n : ℕ)
     (a : finiteLevelStalk B X ℓ (LAdicSheaf.twistNegOne fX hF) t n) :
     finiteLevelStalk B X ℓ F t n :=
-  ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
+  ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
     (LAdicSheaf.twistPairingGen fX t n ((LAdicSheaf.twistNegOneStalkIso fX hF t n).hom a))
 
 /-- The germ formula for `Stacks.EtaleCohomology.LAdicSheaf.twistStalkMap`: on the germ of a
 section `σ` it is the stalk comparison applied to the pairing with `eₙ` of the germ of `σ` on
 Mathlib's site. -/
-theorem LAdicSheaf.twistStalkMap_germ (n : ℕ) (U : SmallEtale B X.obj X.property)
-    (x : (geometricPointFiber B X.obj X.property t).obj U)
+theorem LAdicSheaf.twistStalkMap_germ (n : ℕ) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (x : (AlgebraicGeometry.geometricPointFiber B X.obj X.property t).obj U)
     (σ : ToType ((LAdicSheaf.twistNegOneLevel F n).obj.obj
-      (op ((SmallEtale.toEtaleSite B X.obj X.property).obj U)))) :
+      (op ((toEtaleSite B X.obj X.property).obj U)))) :
     LAdicSheaf.twistStalkMap fX hF t n
-        ((geometricSitePoint B X t).toPresheafFiber U x
+        ((AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber U x
           ((LAdicSheaf.twistNegOne fX hF).level n).obj σ) =
-      ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
+      ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
         (LAdicSheaf.twistPairingGen fX t n ((Scheme.pointSmallEtale t.hom).toPresheafFiber
-          ((SmallEtale.toEtaleSite B X.obj X.property).obj U)
-          ((toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
+          ((toEtaleSite B X.obj X.property).obj U)
+          ((AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property t).inv.app U x)
           (LAdicSheaf.twistNegOneLevel F n).obj σ)) :=
-  congrArg (fun b => ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app
+  congrArg (fun b => ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app
     (F.level n)) (LAdicSheaf.twistPairingGen fX t n b))
     (LAdicSheaf.twistNegOneStalkIso_hom_germ fX hF t n U x σ)
 
 /-- The section of `F(-1)` over a neighbourhood of the bounded site, as a section of
 `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` on Mathlib's site. -/
-def LAdicSheaf.twistSectionCast (n : ℕ) (U : SmallEtale B X.obj X.property)
+def LAdicSheaf.twistSectionCast (n : ℕ) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
     (σ : ToType (((LAdicSheaf.twistNegOne fX hF).level n).obj.obj (op U))) :
     ToType ((LAdicSheaf.twistNegOneLevel F n).obj.obj
-      (op ((SmallEtale.toEtaleSite B X.obj X.property).obj U))) := σ
+      (op ((toEtaleSite B X.obj X.property).obj U))) := σ
 
 /-- The comparison commutes with the transitions, on germs. -/
-theorem LAdicSheaf.stalkTransition_twistStalkMap_germ (n : ℕ) (U : SmallEtale B X.obj X.property)
-    (x : (geometricPointFiber B X.obj X.property t).obj U)
+theorem LAdicSheaf.stalkTransition_twistStalkMap_germ (n : ℕ) (U : AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (x : (AlgebraicGeometry.geometricPointFiber B X.obj X.property t).obj U)
     (σ : ToType (((LAdicSheaf.twistNegOne fX hF).level (n + 1)).obj.obj (op U))) :
     LAdicSheaf.stalkTransition B X ℓ F t n (LAdicSheaf.twistStalkMap fX hF t (n + 1)
         (LAdicSheaf.levelGerm t (LAdicSheaf.twistNegOne fX hF) (n + 1) U x σ)) =
@@ -647,10 +647,10 @@ theorem LAdicSheaf.stalkTransition_twistStalkMap_germ (n : ℕ) (U : SmallEtale 
   have := Stacks.Kummer.preservesFilteredColimitsOfSize_forget_moduleCat.{u, u}
     (ZMod (ℓ ^ (n + 1 + 1)))
   let Φ := Scheme.pointSmallEtale t.hom
-  let Ut := (SmallEtale.toEtaleSite B X.obj X.property).obj U
-  let xt := (toEtaleSiteFiberIso B X.obj X.property t).inv.app U x
+  let Ut := (toEtaleSite B X.obj X.property).obj U
+  let xt := (AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property t).inv.app U x
   let c :=
-    (sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n)
+    (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n)
   let σc := LAdicSheaf.twistSectionCast fX hF (n + 1) U σ
   let ts := (LAdicSheaf.twistNegOneTransition fX F n).hom.app (op Ut) σc
   refine (congrArg (LAdicSheaf.stalkTransition B X ℓ F t n)
@@ -676,7 +676,7 @@ theorem LAdicSheaf.stalkTransition_twistStalkMap (n : ℕ)
         (LAdicSheaf.stalkTransition B X ℓ (LAdicSheaf.twistNegOne fX hF) t n a) := by
   have := Stacks.Kummer.preservesFilteredColimitsOfSize_forget_moduleCat.{u, u}
     (ZMod (ℓ ^ (n + 1 + 1)))
-  obtain ⟨U, x, σ, rfl⟩ := (geometricSitePoint B X t).toPresheafFiber_jointly_surjective
+  obtain ⟨U, x, σ, rfl⟩ := (AlgebraicGeometry.geometricSitePoint B X t).toPresheafFiber_jointly_surjective
     (P := ((LAdicSheaf.twistNegOne fX hF).level (n + 1)).obj) a
   exact LAdicSheaf.stalkTransition_twistStalkMap_germ fX hF t n U x σ
 
@@ -685,7 +685,7 @@ theorem LAdicSheaf.bijective_twistStalkMap (n : ℕ) :
     Function.Bijective (LAdicSheaf.twistStalkMap fX hF t n) := by
   have h1 := ConcreteCategory.bijective_of_isIso (LAdicSheaf.twistNegOneStalkIso fX hF t n).hom
   have h2 := ConcreteCategory.bijective_of_isIso
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
   have h3 := Stacks.Kummer.bijective_twistNegOneFiberPairing_root.{u, u}
     (Scheme.pointSmallEtale t.hom) (ℓ ^ (n + 1)) (LAdicSheaf.etaleLevel B X ℓ F n)
     (LAdicSheaf.twistGenV ℓ fX t n)
@@ -702,7 +702,7 @@ theorem LAdicSheaf.twistStalkMap_add (n : ℕ)
   rw [map_add, Stacks.Kummer.fiberPairing_add_left.{u, u} _ _
     (Stacks.Kummer.twistNegOneModulePairing_naturality.{u, 0} _ _ _)
     (fun U z z' s => (Stacks.Kummer.twistNegOneModulePairing.{u, 0} X.obj _ _ U).map_add₂ z z' s)]
-  exact map_add ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app
+  exact map_add ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app
     (F.level n)).hom _ _
 
 /-- The comparison of the level stalks is `ℤ_ℓ`-linear, being additive between `ℤ/ℓⁿ⁺¹`-modules. -/
@@ -754,20 +754,20 @@ theorem LAdicSheaf.twistStalkMap_finiteLevelStalkEnd (n : ℕ)
   let π := frobeniusPointHom X.obj x
   let φ := (residueGeometricFrobenius X.obj x).toAlgHom.toRingHom
   have hf : ∀ (U : X.obj.Etale) (u : (Scheme.pointSmallEtale t.hom).fiber.obj U),
-      Stacks.Kummer.fiberLift t.hom ((smallEtalePointHom X.obj π).hom.app U u) =
+      Stacks.Kummer.fiberLift t.hom ((AlgebraicGeometry.smallEtalePointHom X.obj π).hom.app U u) =
         Spec.map (CommRingCat.ofHom φ) ≫ Stacks.Kummer.fiberLift t.hom u := fun _ _ => rfl
   have hq : ∀ z, φ z ^ Nat.card (X.obj.residueField x) = z := fun z => by
     rw [← residueGeometricFrobenius_symm_apply]
     exact (residueGeometricFrobenius X.obj x).symm_apply_apply z
   have hκ : (LAdicSheaf.twistNegOneStalkIso fX hF t n).hom
       ((finiteLevelStalkEnd B X ℓ (LAdicSheaf.twistNegOne fX hF) π n).hom y) =
-        (Point.Hom.presheafFiber (smallEtalePointHom X.obj π)).app
+        (Point.Hom.presheafFiber (AlgebraicGeometry.smallEtalePointHom X.obj π)).app
           (LAdicSheaf.twistNegOneLevel F n).obj
           ((LAdicSheaf.twistNegOneStalkIso fX hF t n).hom y) :=
     stalkComparison_stalkEnd t (ZMod (ℓ ^ (n + 1))) π ((LAdicSheaf.twistNegOne fX hF).level n)
       (LAdicSheaf.twistNegOneLevel F n) (LAdicSheaf.strictTowerLevelTwistIso fX F n).hom y
   have hΦ := Stacks.Kummer.twistNegOneFiberPairing_presheafFiber_hom t.hom (ℓ ^ (n + 1))
-    (LAdicSheaf.etaleLevel B X ℓ F n) (smallEtalePointHom X.obj π) φ hf _ hq
+    (LAdicSheaf.etaleLevel B X ℓ F n) (AlgebraicGeometry.smallEtalePointHom X.obj π) φ hf _ hq
     (LAdicSheaf.twistGenV ℓ fX t n)
     (Stacks.Kummer.cyclotomicBaseChangeStructMap fX (ℓ ^ (n + 1)) (Scheme.Etale.mk (𝟙 X.obj)))
     (LAdicSheaf.twistGen_isPrimitiveRoot ℓ fX t n)
@@ -775,12 +775,12 @@ theorem LAdicSheaf.twistStalkMap_finiteLevelStalkEnd (n : ℕ)
   have hc := sheafEquivCompSheafFiberIso_hom_presheafFiber_hom t (ZMod (ℓ ^ (n + 1))) π (F.level n)
     (LAdicSheaf.twistPairingGen fX t n ((LAdicSheaf.twistNegOneStalkIso fX hF t n).hom y))
   change
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
       (LAdicSheaf.twistPairingGen fX t n ((LAdicSheaf.twistNegOneStalkIso fX hF t n).hom
         ((finiteLevelStalkEnd B X ℓ (LAdicSheaf.twistNegOne fX hF) π n).hom y))) = _
   rw [hκ]
-  exact ((congrArg ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app
-    (F.level n)) hΦ).trans (map_nsmul ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X
+  exact ((congrArg ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app
+    (F.level n)) hΦ).trans (map_nsmul ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X
       (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n)).hom _ _)).trans
     (congrArg (Nat.card (X.obj.residueField x) • ·) hc)
 

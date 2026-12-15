@@ -82,8 +82,8 @@ public theorem isInvertible_derivedStalk_iff_of_specModule_iso {X : Scheme.{u}}
       (X.presheaf.stalk x)).choose
     letI : Algebra Γ(X, U) (X.presheaf.stalk x) :=
       X.presheaf.algebra_section_stalk (⟨x, hxU⟩ : U)
-    MonoidalCategory.IsInvertible ((AlgebraicGeometry.derivedStalkFunctor x).obj K) ↔
-      MonoidalCategory.IsInvertible ((StacksDraft.PseudoCoherence.derivedExtensionScalars
+    CategoryTheory.MonoidalCategory.IsInvertible ((AlgebraicGeometry.derivedStalkFunctor x).obj K) ↔
+      CategoryTheory.MonoidalCategory.IsInvertible ((StacksDraft.PseudoCoherence.derivedExtensionScalars
         (algebraMap Γ(X, U) (X.presheaf.stalk x))).obj ω) := by
   let := HasDerivedCategory.standard (ModuleCat.{u} (X.presheaf.stalk x))
   let := HasDerivedCategory.standard (ModuleCat.{u} Γ(X, U))

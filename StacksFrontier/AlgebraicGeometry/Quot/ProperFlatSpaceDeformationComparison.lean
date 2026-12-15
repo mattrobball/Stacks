@@ -36,11 +36,13 @@ finitely presented, flat and proper algebraic space over `Spec A` with a cartesi
 * [Stacks Project, Tag 07T2](https://stacks.math.columbia.edu/tag/07T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.Examples
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.Examples
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,25 +56,25 @@ abbrev projection : CartesianProperFlatSpaces B integerBase hZ ⥤ Over integerB
 variable {B hZ} {k : Type u} [Field k] [Algebra (ULift.{u} ℤ) k]
   (x₀ : CartesianProperFlatSpaces B integerBase hZ)
   (hx₀ : (projection B hZ).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) k)) ≫ 𝟙 integerBase))
 
 include hx₀ in
 /-- The spectrum of the residue field lies in the site. -/
-theorem contains_spec_residueField : B.Contains (Spec (.of k)) := by
-  have h : ((projection B hZ).obj x₀).left = Spec (.of k) :=
+theorem contains_spec_residueField : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
+  have h : ((projection B hZ).obj x₀).left = AlgebraicGeometry.Spec (.of k) :=
     congrArg Over.left hx₀
   exact h ▸ ((cartesianProperFlatProjection B integerBase hZ).obj x₀).left.property
 
 include hx₀ in
 /-- The spectra of the objects of `𝒞_ℤ` lie in the site. -/
 theorem contains_spec (A : ArtinianLocalAlgCat.{u, u, u} (ULift.{u} ℤ) k) :
-    B.Contains (Spec (.of A)) :=
+    B.Contains (AlgebraicGeometry.Spec (.of A)) :=
   contains_spec_of_artinianLocalAlgCat A (contains_spec_residueField x₀ hx₀)
 
 /-- The image in schemes over `Spec ℤ` of the spectrum of an object of `𝒞_ℤ`. -/
 theorem post_spaceBaseOver (A : ArtinianLocalAlgCat.{u, u, u} (ULift.{u} ℤ) k) :
     (Over.post B.inclusion).obj (spaceBaseOver B hZ (contains_spec x₀ hx₀) A) =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase) := by
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase) := by
   rw [Category.comp_id]
   change Over.mk (B.inclusion.map (B.inclusion.preimage _)) = _
   rw [Functor.map_preimage]
@@ -89,7 +91,7 @@ abbrev Hom (a b : Obj x₀ hx₀) :=
 theorem base_eq_spaceBaseOver {y : CartesianProperFlatSpaces B integerBase hZ}
     {A : ArtinianLocalAlgCat.{u, u, u} (ULift.{u} ℤ) k}
     (hy : (projection B hZ).obj y =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase)) :
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase)) :
     (cartesianProperFlatProjection B integerBase hZ).obj y =
       spaceBaseOver B hZ (contains_spec x₀ hx₀) A :=
   BigFppfOver.obj_injective_post_inclusion B integerBase hZ
@@ -106,11 +108,11 @@ theorem base_eq_residueFieldBase :
 theorem map_eq_spaceBaseOverMap {y y' : CartesianProperFlatSpaces B integerBase hZ}
     {A A' : ArtinianLocalAlgCat.{u, u, u} (ULift.{u} ℤ) k} (φ : A ⟶ A') (f : y' ⟶ y)
     (hy : (projection B hZ).obj y =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase))
     (hy' : (projection B hZ).obj y' =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A')) ≫ 𝟙 integerBase))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A')) ≫ 𝟙 integerBase))
     (hf : eqToHom (congrArg Over.left hy').symm ≫ ((projection B hZ).map f).left ≫
-        eqToHom (congrArg Over.left hy) = Spec.map (CommRingCat.ofHom φ.hom.toRingHom)) :
+        eqToHom (congrArg Over.left hy) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.hom.toRingHom)) :
     eqToHom (base_eq_spaceBaseOver x₀ hx₀ hy').symm ≫
         (cartesianProperFlatProjection B integerBase hZ).map f ≫
           eqToHom (base_eq_spaceBaseOver x₀ hx₀ hy) =
@@ -323,9 +325,9 @@ theorem spec_eq_of_eq_spaceBaseOverMap {U U' : BigFppfOver B integerBase hZ} (r 
     (hU : U = spaceBaseOver B hZ (contains_spec x₀ hx₀) A)
     (hU' : U' = spaceBaseOver B hZ (contains_spec x₀ hx₀) A')
     (hr : r = eqToHom hU' ≫ spaceBaseOverMap B hZ (contains_spec x₀ hx₀) φ ≫ eqToHom hU.symm)
-    (h₁ : Spec (.of A') = B.inclusion.obj U'.left) (h₂ : B.inclusion.obj U.left = Spec (.of A)) :
+    (h₁ : AlgebraicGeometry.Spec (.of A') = B.inclusion.obj U'.left) (h₂ : B.inclusion.obj U.left = AlgebraicGeometry.Spec (.of A)) :
     eqToHom h₁ ≫ B.inclusion.map r.left ≫ eqToHom h₂ =
-      Spec.map (CommRingCat.ofHom φ.hom.toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.hom.toRingHom) := by
   subst hU hU' hr
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
   simp only [spaceBaseOverMap, Over.homMk_left, BigFppfSite.homOfContains, Functor.map_preimage]
@@ -335,15 +337,15 @@ site, lies over `Spec φ` in schemes over `Spec ℤ`. -/
 theorem spec_eq_of_map_eq {y y' : CartesianProperFlatSpaces B integerBase hZ}
     {A A' : ArtinianLocalAlgCat.{u, u, u} (ULift.{u} ℤ) k} (φ : A ⟶ A') (f : y' ⟶ y)
     (hy : (projection B hZ).obj y =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A)) ≫ 𝟙 integerBase))
     (hy' : (projection B hZ).obj y' =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A')) ≫ 𝟙 integerBase))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) A')) ≫ 𝟙 integerBase))
     (h : (cartesianProperFlatProjection B integerBase hZ).map f =
       eqToHom (base_eq_spaceBaseOver x₀ hx₀ hy') ≫
         spaceBaseOverMap B hZ (contains_spec x₀ hx₀) φ ≫
           eqToHom (base_eq_spaceBaseOver x₀ hx₀ hy).symm) :
     eqToHom (congrArg Over.left hy').symm ≫ ((projection B hZ).map f).left ≫
-        eqToHom (congrArg Over.left hy) = Spec.map (CommRingCat.ofHom φ.hom.toRingHom) :=
+        eqToHom (congrArg Over.left hy) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.hom.toRingHom) :=
   spec_eq_of_eq_spaceBaseOverMap x₀ hx₀ _ φ (base_eq_spaceBaseOver x₀ hx₀ hy)
     (base_eq_spaceBaseOver x₀ hx₀ hy') h _ _
 
@@ -473,9 +475,9 @@ theorem isFiniteOrderThickening_baseSpecial :
     Space.IsFiniteOrderThickening B integerBase hZ
       (schemeSpace (spaceBaseOver B hZ (contains_spec x₀ hx₀) P.left.base))
       (baseSpecial x₀ hx₀ P) := by
-  have : IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj
+  have : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj
       (spaceBaseOver B hZ (contains_spec x₀ hx₀) P.left.base)) := by
-    change IsNoetherian (Spec (.of P.left.base))
+    change AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.Spec (.of P.left.base))
     infer_instance
   refine Space.isFiniteOrderThickening_of_atlas B integerBase hZ (isThickening_baseSpecial x₀ hx₀ P)
     (spaceBaseOver B hZ (contains_spec x₀ hx₀) P.left.base) (yoneda.map (𝟙 _)) ?_ ?_
@@ -511,7 +513,7 @@ def specialDeformation : Space.CartesianFiniteOrderDeformation B integerBase hZ 
   comm_f := Subfunctor.fromPreimage_ι _ _
   comm_g := by simp
   isPullback_X := by
-    have h := (Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).flip
+    have h := (CategoryTheory.Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).flip
     rwa [← Category.comp_id ((baseSpecial x₀ hx₀ P).fromPreimage P.left.toBase),
       ← Category.comp_id P.left.toBase] at h
   isPullback_Y := IsPullback.id_vert _
@@ -521,7 +523,7 @@ def specialDeformation : Space.CartesianFiniteOrderDeformation B integerBase hZ 
 
 /-- The special fibre `X` maps to the inverse image of `Spec k` in the total space. -/
 def specialLift : space x₀ ⟶ ((baseSpecial x₀ hx₀ P).preimage P.left.toBase).toFunctor :=
-  (Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).lift
+  (CategoryTheory.Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).lift
     (toResidueField x₀ hx₀ ≫ Subfunctor.toRange (yoneda.map
       (spaceBaseOverMap B hZ (contains_spec x₀ hx₀) (specialBase x₀ hx₀ P))))
     P.hom.map (by
@@ -533,7 +535,7 @@ is the map `X ⟶ P.left.space` of the deformation. -/
 @[reassoc]
 theorem specialLift_ι : specialLift x₀ hx₀ P ≫ ((baseSpecial x₀ hx₀ P).preimage P.left.toBase).ι =
     P.hom.map :=
-  (Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).lift_snd _ _ _
+  (CategoryTheory.Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).lift_snd _ _ _
 
 /-- The composite of `specialLift x₀ hx₀ P` with the projection of the inverse image of `Spec k`
 to `Spec k` is the structure morphism `X ⟶ Spec k`. -/
@@ -541,7 +543,7 @@ theorem specialLift_fromPreimage :
     specialLift x₀ hx₀ P ≫ (baseSpecial x₀ hx₀ P).fromPreimage P.left.toBase =
       toResidueField x₀ hx₀ ≫ Subfunctor.toRange (yoneda.map
         (spaceBaseOverMap B hZ (contains_spec x₀ hx₀) (specialBase x₀ hx₀ P))) :=
-  (Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).lift_fst _ _ _
+  (CategoryTheory.Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).lift_fst _ _ _
 
 /-- The square formed by `specialLift x₀ hx₀ P`, the structure morphism `X ⟶ Spec k`, the
 projection of the inverse image of `Spec k` and the identification of `Spec k` with its image in
@@ -551,7 +553,7 @@ theorem isPullback_specialLift :
       ((baseSpecial x₀ hx₀ P).fromPreimage P.left.toBase) (Subfunctor.toRange (yoneda.map
         (spaceBaseOverMap B hZ (contains_spec x₀ hx₀) (specialBase x₀ hx₀ P)))) := by
   refine IsPullback.of_right ?_ (specialLift_fromPreimage x₀ hx₀ P)
-    (Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage P.left.toBase (baseSpecial x₀ hx₀ P)).flip
   rw [specialLift_ι, Subfunctor.toRange_ι]
   exact P.hom.cartesian
 
@@ -657,7 +659,7 @@ def toArrow : x₀ ⟶ toPoint x₀ hx₀ P where
 
 /-- `toPoint x₀ hx₀ P` lies over the spectrum of the base of `P`. -/
 theorem toPoint_base : (projection B hZ).obj (toPoint x₀ hx₀ P) =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) P.left.base)) ≫
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) P.left.base)) ≫
       𝟙 integerBase) :=
   post_spaceBaseOver x₀ hx₀ P.left.base
 
@@ -676,7 +678,7 @@ base of `P`. -/
 theorem toArrow_base :
     eqToHom (congrArg Over.left hx₀).symm ≫ ((projection B hZ).map (toArrow x₀ hx₀ P)).left ≫
         eqToHom (congrArg Over.left (toPoint_base x₀ hx₀ P)) =
-      Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap P.left.base)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap P.left.base)) := by
   have h := spec_eq_of_map_eq x₀ hx₀ (specialBase x₀ hx₀ P) (toArrow x₀ hx₀ P)
     (toPoint_base x₀ hx₀ P) hx₀ (toArrow_map x₀ hx₀ P)
   rwa [hom_toRingHom_eq_residueMap] at h
@@ -744,3 +746,4 @@ end EssSurj
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

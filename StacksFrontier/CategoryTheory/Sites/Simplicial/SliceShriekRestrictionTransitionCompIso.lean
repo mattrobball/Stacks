@@ -41,9 +41,10 @@ term `hasWeakSheafifyComponentOver` applied to the component topology, whose typ
 * [Stacks Project, Tag 0D8B](https://stacks.math.columbia.edu/tag/0D8B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -111,3 +112,4 @@ theorem shriekRestrictionTransition_app_sliceAbelianLowerShriekCompIso {m n : Si
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

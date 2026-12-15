@@ -30,6 +30,7 @@ by the uniqueness half of the universal property.
 * [Stacks Project, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -124,3 +125,4 @@ end DividedPowerEnvelope
 end Crystalline
 
 end
+end Stacks

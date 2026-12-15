@@ -49,15 +49,17 @@ induced map from the coproduct is a surjection of sheaves.
 * [Stacks Project, Tag 0GHV](https://stacks.math.columbia.edu/tag/0GHV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two soriteses -/
 
@@ -90,7 +92,7 @@ abbrev IsMonoOnSchemeBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :
 fppf site of `S` along an affine scheme over `S` in the site mapping to its target is a
 monomorphism. -/
 abbrev IsMonoOnAffineBaseChanges {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
-  ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+  ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
     ∀ (g : yonedaSheaf B S hS T ⟶ Y) (W : FppfSheaf B S hS)
       (p : W ⟶ yonedaSheaf B S hS T) (q : W ⟶ X), IsPullback p q g f → Mono p
 
@@ -212,7 +214,7 @@ theorem mono_of_hasMonoLocallySurjectiveFamily {X Y : FppfSheaf B S hS} {f : X �
     constructor
     intro U x y hxy
     obtain ⟨T, hT, hlocal⟩ :=
-      (Sheaf.isLocallySurjective_sigmaDesc_iff c).1 hsurj (f.hom.app U x)
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff c).1 hsurj (f.hom.app U x)
     refine (BigFppfOver.topology B S hS).superset_covering ?_ hT
     intro V a ha
     obtain ⟨i, z, hz⟩ := hlocal a ha
@@ -295,3 +297,4 @@ theorem mono_tfae' {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

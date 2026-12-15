@@ -88,15 +88,17 @@ disjointness of finite coproducts of sheaves of sets, i.e. extensivity of the to
 * [Stacks Project, Tag 04NW](https://stacks.math.columbia.edu/tag/04NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -130,7 +132,7 @@ theorem isOpenImmersion_and_isPullback_of_isIntegralHom
   have hVW : ∀ b : Bool, IsAlgebraicSpace B S hS (cond b V W).toFunctor := fun b => by
     cases b
     exacts [hWc.1, hV]
-  have hXc := Subfunctor.isColimitCofanOfSheafifySup (J := BigFppfOver.topology B S hS)
+  have hXc := CategoryTheory.Subfunctor.isColimitCofanOfSheafifySup (J := BigFppfOver.topology B S hS)
     (V := V) (W := W) hX.isSheaf (fun b => (hVW b).isSheaf)
     (by rwa [sup_comm]) (by rw [inf_comm, hinf])
   -- the normalization of `T` in `W`
@@ -169,7 +171,7 @@ theorem isOpenImmersion_and_isPullback_of_isIntegralHom
   have hPalg : IsAlgebraicSpace B S hS P.obj :=
     isAlgebraicSpace_finiteCoproduct B S hS N hN P (Sigma.ι Ns) hP
   let νP : P.obj ⟶ T :=
-    (Sigma.desc (fun b => (ObjectProperty.homMk (νs b) : Ns b ⟶ ⟨T, hT.isSheaf⟩))).hom
+    (Limits.Sigma.desc (fun b => (ObjectProperty.homMk (νs b) : Ns b ⟶ ⟨T, hT.isSheaf⟩))).hom
   have hν : ∀ b, (Sigma.ι Ns b).hom ≫ νP = νs b := fun b =>
     Sheaf.hom_ext_iff.1 (Sigma.ι_comp_desc _ b)
   let f'' : X ⟶ P.obj :=
@@ -230,8 +232,8 @@ theorem exists_isEtale_isPullback_of_isQuasiFiniteAt
     exists_etale_decomposition_isFinite_point_of_isQuasiFiniteAt B S hS hX hY f x _ rfl hft.1
       hsep hx
   have hU : IsAlgebraicSpace B S hS (yoneda.obj U) := isAlgebraicSpace_yoneda B S hS U
-  have hXU : IsAlgebraicSpace B S hS (pullback g f) := isAlgebraicSpace_pullback B S hS g f hU hX hY
-  have hY'U : IsAlgebraicSpace B S hS (pullback ν g) :=
+  have hXU : IsAlgebraicSpace B S hS (Limits.pullback g f) := isAlgebraicSpace_pullback B S hS g f hU hX hY
+  have hY'U : IsAlgebraicSpace B S hS (Limits.pullback ν g) :=
     isAlgebraicSpace_pullback B S hS ν g hY' hU hY
   have hnU := h.isRelativeNormalization_baseChange_of_isSmooth hY hU hX hY' hft.2
     (isQuasiSeparated_of_isSeparated B S hS hsep) (isSmooth_of_isEtale B S hS hY hgE)
@@ -251,7 +253,7 @@ theorem exists_isEtale_isPullback_of_isQuasiFiniteAt
     exact (IsPullback.of_hasPullback g f).flip
   have hlqf : IsLocallyQuasiFinite B S hS (V.ι ≫ pullback.fst g f) :=
     (isProper_and_isLocallyQuasiFinite_of_isFinite B S hS hVo.1 hU _ hVfin).2
-  let Y'Us : AlgebraicSpaces B S hS := ⟨pullback ν g, hY'U⟩
+  let Y'Us : AlgebraicSpaces B S hS := ⟨Limits.pullback ν g, hY'U⟩
   let Us : AlgebraicSpaces B S hS := ⟨yoneda.obj U, hU⟩
   have hprE : IsEtale B S hS (pullback.fst ν g) :=
     isEtale_of_isPullback B S hS (ObjectProperty.homMk (pullback.snd ν g) : Y'Us ⟶ Us)
@@ -337,7 +339,7 @@ theorem exists_isOpenSubspace_isIso_fromPreimage_and_range_pointsMap_preimage_eq
   let a' : ∀ i, Q i ⟶ (U'.preimage f').toFunctor := fun i => Subfunctor.lift (a i) (hlea i)
   have hpb' : ∀ i, IsPullback (a' i) (𝟙 (Q i)) (U'.fromPreimage f') (q' i) := fun i => by
     refine IsPullback.of_right (h₁₂ := (U'.preimage f').ι) (h₂₂ := U'.ι) ?_ ?_
-      (Subfunctor.isPullback_preimage f' U').flip
+      (CategoryTheory.Subfunctor.isPullback_preimage f' U').flip
     · rw [Subfunctor.lift_ι, hq']
       exact hpb i
     · rw [← cancel_mono U'.ι, Category.assoc, Subfunctor.fromPreimage_ι, Category.id_comp, hq',
@@ -406,3 +408,4 @@ theorem exists_isOpenSubspace_isIso_fromPreimage_toNormalizationInQcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

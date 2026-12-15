@@ -57,7 +57,8 @@ Tags covered: 04H4.
 
 @[expose] public section
 
-open CategoryTheory Opposite Limits GrothendieckTopology
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits GrothendieckTopology
 universe v u
 
 namespace CategoryTheory.OverShriek
@@ -215,3 +216,4 @@ def sheafFiberSigmaEquiv (F : Sheaf (J.over U) (Type v)) :
 end
 
 end CategoryTheory.OverShriek
+end Stacks

@@ -71,15 +71,17 @@ its Stacks 0ANV for the same reason.
 * [Stacks Project, Tag 0ANU](https://stacks.math.columbia.edu/tag/0ANU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C]
@@ -88,12 +90,12 @@ variable {A C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 /-- Being affine and locally of finite type respects isomorphisms. -/
 private theorem respectsIso_isAffineHom_inf_locallyOfFiniteType :
     MorphismProperty.RespectsIso
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u}) := by
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u}) := by
   have _ : MorphismProperty.RespectsIso
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.RespectsIso
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact MorphismProperty.RespectsIso.inf _ _
 
@@ -110,17 +112,17 @@ theorem exists_isPullback_affineFiniteType_formalSpectrumMap_of_isAffine
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
     (D : QuotientSystem B S hS A) (E : QuotientSystem B S hS C) (f : ContinuousHom D E)
     (hmod : TopologicalRing.FiniteTypeModuloEveryWeakIdeal f.toRingHom)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (ξ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (ξ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver B S hS)
-      (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum E)
       (q : V ⟶ U),
-      IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
+      IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q)
         (formalSpectrumMap hA f) ξ ∧
-      IsAffineHom ((BigFppfOver.toScheme B S hS).map q) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := by
+      AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let W := BigAffineFppf.inclusion B S hS
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : PreservesLimitsOfShape WalkingCospan F :=
@@ -143,27 +145,27 @@ theorem exists_isPullback_affineFiniteType_formalSpectrumMap_of_isAffine
   subst hKeq
   -- The stage map is the spectrum of a finite type homomorphism of rings.
   have hPk : (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS))
         (W.map (f.stageMap (OrderDual.ofDual j) ⟨_, hKw⟩ hIK)) := by
     refine ⟨?_, ?_⟩
-    · change IsAffineHom (Spec.map (CommRingCat.ofHom
+    · change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.quotientMap _ f.toRingHom hIK)))
       infer_instance
-    · change LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+    · change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.quotientMap _ f.toRingHom hIK)))
-      exact HasRingHomProperty.Spec_iff.mpr
+      exact AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr
         (hmod.2 (OrderDual.ofDual j).val (OrderDual.ofDual j).property)
   have _ := respectsIso_isAffineHom_inf_locallyOfFiniteType
   have _ : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have _ : MorphismProperty.IsStableUnderBaseChange (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)) :=
     Space.inverseImage_isStableUnderBaseChange B S hS
-      (P := (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      (P := (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       MorphismProperty.IsStableUnderBaseChange.inf
   have hrelk := MorphismProperty.relative_map (F := F) hPk
   refine ⟨hrelk.rep.pullback (F.map (W.map g)),
@@ -197,18 +199,18 @@ theorem isFiniteType_formalSpectrumMap_of_isTaut
     CartesianColimit.small_of_setTheoreticCondition B S hS _ hE.1
   have _ := respectsIso_isAffineHom_inf_locallyOfFiniteType
   have _ : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  have hzlA : IsZariskiLocalAtTarget (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
-  have hzlT : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _
+  have hzlA : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
+  have hzlT : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _
   -- The affine charts glue, being affine and of finite type over an affine open.
   have hrel : (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (formalSpectrumMap hA f) := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (formalSpectrumMap hA f) := by
     refine CartesianColimit.relative_of_affineBaseChanges B S hS _
       (MorphismProperty.IsLocalAtTarget.inf _ _) _ (κ := 0)
       (lt_of_lt_of_le Cardinal.aleph0_pos B.aleph0_lt_cutoff.le) fun U hU ξ => ?_
@@ -216,16 +218,16 @@ theorem isFiniteType_formalSpectrumMap_of_isTaut
       exists_isPullback_affineFiniteType_formalSpectrumMap_of_isAffine B S hS hA hC D E f
         hmod U hU ξ
     refine ⟨V, p, q, hq, ⟨hqa, hqt⟩, ?_⟩
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-    have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := hqa
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
-      isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q)
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := hqt
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := hqa
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
+      AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q)
+    have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := hqt
     exact (Scheme.size_le_of_locallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map q)).trans (le_max_right _ _)
   have hrel' := relative_ulift_of_relative_sheaf B S hS
     (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)) (formalSpectrumMap hA f) hrel
   refine ⟨isRepresentableByAlgebraicSpacesULift_of_relativelyRepresentable B S hS hrel'.rep,
     fun U ξ => ?_⟩
@@ -235,11 +237,11 @@ theorem isFiniteType_formalSpectrumMap_of_isTaut
     (Iso.inv_comp_eq _).mpr (hrel'.rep.isPullback ξ).flip.isoPullback_hom_fst.symm
   refine ⟨?_, ?_⟩
   · have h2 := Space.holdsOnEveryEtaleChartULift_precomp B S hS
-      (@LocallyOfFiniteType.{u}) (hrel'.rep.isPullback ξ).flip.isoPullback.inv
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (hrel'.rep.isPullback ξ).flip.isoPullback.inv
       (L.map (hrel'.rep.snd ξ))
       (Space.isLocallyOfFiniteTypeULift_uliftYoneda_map B S hS (hrel'.rep.snd ξ) hqt)
     rwa [hinv] at h2
-  · have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map (hrel'.rep.snd ξ)) := hqa
+  · have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (hrel'.rep.snd ξ)) := hqa
     have h2 : Space.IsQuasiCompactULift.{u + 1} B S hS
         ((hrel'.rep.isPullback ξ).flip.isoPullback.inv ≫ L.map (hrel'.rep.snd ξ)) :=
       Space.isQuasiCompactULift_precomp B S hS
@@ -250,3 +252,4 @@ theorem isFiniteType_formalSpectrumMap_of_isTaut
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -37,13 +37,15 @@ square are compactness maps.
 * [Stacks Project, Tag 09SQ](https://stacks.math.columbia.edu/tag/09SQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [Preadditive C] [Preadditive D] [HasZeroObject C] [HasZeroObject D]
@@ -58,7 +60,7 @@ shift, let `E` be a family of compact objects of the target of `R` which is a we
 suppose every `L (E i)` is compact. Then `R` preserves direct sums indexed by any type of the
 universe in which compactness is tested. -/
 theorem preservesColimitsOfShape_discrete_of_isCompactObject_map_ofObj (adj : L ⊣ R)
-    {ι : Type*} (E : ι → D) (hE : (ObjectProperty.ofObj E).IsWeakTriangulatedGenerator)
+    {ι : Type*} (E : ι → D) (hE : (ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.ofObj E)))
     (hcompact : ∀ i, IsCompactObject.{w} (E i)) (hmap : ∀ i, IsCompactObject.{w} (L.obj (E i)))
     (I : Type w) : PreservesColimitsOfShape (Discrete I) R := by
   classical
@@ -125,3 +127,4 @@ theorem preservesCoproducts_of_isCompactlyGenerated_of_isCompactObject_map (adj 
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

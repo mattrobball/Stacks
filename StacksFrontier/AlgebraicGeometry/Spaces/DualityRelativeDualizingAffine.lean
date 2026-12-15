@@ -25,6 +25,7 @@ trace maps by Stacks 0E5L.
   change maps `L(g')^* a(𝒪_Y) ⟶ a'(𝒪_{Y'})` are invertible by Stacks 0E5I (1).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
@@ -33,16 +34,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -171,3 +173,4 @@ end RelativeDualizingComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -85,33 +85,35 @@ without it, the non-normal locus of a reduced surface being a curve.
 * [Stacks Project, Tag 0C3B](https://stacks.math.columbia.edu/tag/0C3B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An affine morphism that is an isomorphism on sections over every affine open inside `U` is
 an isomorphism over `U`.** Being an isomorphism is Zariski-local on the target, and over an
 affine open an affine morphism is an isomorphism exactly when it is one on sections. -/
-theorem isIso_morphismRestrict_of_forall_isAffineOpen {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] (U : Y.Opens)
-    (h : ∀ V : Y.Opens, IsAffineOpen V → V ≤ U → IsIso (f.app V)) :
+theorem isIso_morphismRestrict_of_forall_isAffineOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] (U : Y.Opens)
+    (h : ∀ V : Y.Opens, AlgebraicGeometry.IsAffineOpen V → V ≤ U → IsIso (f.app V)) :
     IsIso (f ∣_ U) := by
   rw [← MorphismProperty.isomorphisms.iff]
-  refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
-    (P := .isomorphisms Scheme) fun y ↦ ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
+    (P := .isomorphisms AlgebraicGeometry.Scheme) fun y ↦ ?_
   obtain ⟨-, ⟨W, hW, rfl⟩, hyW, -⟩ :=
     U.toScheme.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
   refine ⟨W, hyW, ?_⟩
-  rw [MorphismProperty.arrow_mk_iso_iff (MorphismProperty.isomorphisms Scheme)
-    (morphismRestrictRestrict f U W), MorphismProperty.isomorphisms.iff]
-  exact (isIso_morphismRestrict_iff_isIso_app f (hW.image_of_isOpenImmersion U.ι)).mpr
+  rw [MorphismProperty.arrow_mk_iso_iff (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
+    (AlgebraicGeometry.morphismRestrictRestrict f U W), MorphismProperty.isomorphisms.iff]
+  exact (AlgebraicGeometry.isIso_morphismRestrict_iff_isIso_app f (hW.image_of_isOpenImmersion U.ι)).mpr
     (h _ (hW.image_of_isOpenImmersion U.ι) (U.ι_image_le W))
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 open Stacks.AlgebraicGeometry.NormalizationQuotient in
 /-- **At a regular point the stalk of `𝒪_X ⟶ ν_*𝒪_{X^ν}` is an isomorphism.** By [Stacks, Tag
@@ -119,7 +121,7 @@ open Stacks.AlgebraicGeometry.NormalizationQuotient in
 `𝒪_{X,x}` into its integral closure in its own total ring of fractions, which is injective
 always and surjective precisely when `𝒪_{X,x}` is integrally closed — as a regular local ring
 is. -/
-theorem isIso_stalkFunctor_map_normalization [IsReduced X]
+theorem isIso_stalkFunctor_map_normalization [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     {x : X} (hx : x ∈ regularLocus X) :
     IsIso ((TopCat.Presheaf.stalkFunctor CommRingCat x).map (Scheme.normalization X hX).c) := by
@@ -132,7 +134,7 @@ theorem isIso_stalkFunctor_map_normalization [IsReduced X]
 /-- **The normalization morphism is an isomorphism on sections over any open contained in the
 regular locus.** A morphism of sheaves whose stalk maps are isomorphisms at every point of an
 open is an isomorphism on sections over it. -/
-theorem isIso_app_normalization_of_subset_regularLocus [IsReduced X]
+theorem isIso_app_normalization_of_subset_regularLocus [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (V : X.Opens) (hV : (V : Set X) ⊆ regularLocus X) :
     IsIso ((Scheme.normalization X hX).app V) := by
@@ -145,7 +147,7 @@ theorem isIso_app_normalization_of_subset_regularLocus [IsReduced X]
 
 /-- **The normalization morphism is an isomorphism over any open contained in the regular
 locus.** -/
-theorem isIso_morphismRestrict_normalization_of_subset_regularLocus [IsReduced X]
+theorem isIso_morphismRestrict_normalization_of_subset_regularLocus [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (U : X.Opens) (hU : (U : Set X) ⊆ regularLocus X) :
     IsIso (Scheme.normalization X hX ∣_ U) :=
@@ -157,12 +159,12 @@ theorem isIso_morphismRestrict_normalization_of_subset_regularLocus [IsReduced X
 finite.** It is a closed subset of a Noetherian sober space of dimension at most one containing
 no irreducible component, since the generic point of a component of a reduced scheme is
 regular. -/
-theorem finite_singularLocus_of_compactSpace (X : Scheme.{u}) [IsReduced X] [CompactSpace X]
+theorem finite_singularLocus_of_compactSpace (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X] [CompactSpace X]
     (hNagata : IsNagataScheme X) (hdim : topologicalKrullDim X ≤ 1) :
     (singularLocus X).Finite := by
-  have _ : IsLocallyNoetherian X :=
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X :=
     ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme X).mp hNagata).1
-  have _ : IsNoetherian X := IsNoetherian.mk
+  have _ : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   exact Stacks.Topology.Dimension.finite_of_not_irreducibleComponent_subset hdim
     (isOpen_regularLocus_of_isNagataScheme X hNagata hdim).isClosed_compl
     fun _ hC ↦ not_subset_singularLocus_of_mem_irreducibleComponents X hC
@@ -174,11 +176,11 @@ This is the one clause of `Stacks.GlueSquishFactor.IsAlmostIso` that
 `AlgebraicGeometry.isAlmostIso_normalizationOverField_of_exists_isIso` leaves open. The open
 set is the regular locus. -/
 theorem exists_isIso_morphismRestrict_normalizationOverField (k : Type u) [Field k]
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [QuasiCompact p] [IsReduced X]
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) :
     ∃ U : X.Opens, Set.Finite ((U : Set X)ᶜ) ∧ IsIso (normalizationOverField k p ∣_ U) := by
   have hNagata : IsNagataScheme X := isNagataScheme_of_locallyOfFiniteType_over_field k p
-  have _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
+  have _ : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p
   exact ⟨⟨regularLocus X, isOpen_regularLocus_of_isNagataScheme X hNagata hdim⟩,
     finite_singularLocus_of_compactSpace X hNagata hdim,
     isIso_morphismRestrict_normalization_of_subset_regularLocus _ _ le_rfl⟩
@@ -193,7 +195,7 @@ All seven clauses of `Stacks.GlueSquishFactor.IsAlmostIso` are now discharged: s
 `Stacks.GlueSquishFactor.IsAlmostIso.isElementaryChain` this factors `ν` as an elementary
 chain. -/
 theorem isAlmostIso_normalizationOverField (k : Type u) [Field k] [IsAlgClosed k]
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [QuasiCompact p] [IsReduced X]
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) :
     Stacks.GlueSquishFactor.IsAlmostIso
       (Over.homMk (normalizationOverField k p) rfl :
@@ -208,7 +210,7 @@ form `Stacks.GlueSquishFactor.IsAlmostIso.isElementaryChain` carries it, applied
 normalization: the hypothesis `Stacks.GlueSquishFactor.IsAlmostIso` is now available for `ν`
 with nothing left over. -/
 theorem isElementaryChain_normalizationOverField (k : Type u) [Field k] [IsAlgClosed k]
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] [QuasiCompact p] [IsReduced X]
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) :
     Stacks.GlueSquishFactor.IsElementaryChain k
       (Over.homMk (normalizationOverField k p) rfl :
@@ -219,3 +221,4 @@ theorem isElementaryChain_normalizationOverField (k : Type u) [Field k] [IsAlgCl
 end AlgebraicGeometry
 
 end
+end Stacks

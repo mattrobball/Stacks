@@ -62,16 +62,18 @@ below feeds it the points of the small étale sites and Stacks 0DK3.
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- At each geometric point `y` of `Y`, for `π : X ⟶ Y` finite, the stalk at `y` of the direct
@@ -135,7 +137,7 @@ theorem preservesColimitsOfSize_pushforwardModules_of_isFinite (π : X ⟶ Y)
     (φ : ℬ ⟶ (pushforwardCommRingFunctor.{u, u, u, u + 1, u, u + 1}
       (smallToposMorphismTypeU B S hS π)).obj 𝒜) :
     PreservesColimitsOfSize.{0, 0}
-      (_root_.AlgebraicGeometry.RingedToposHom.pushforwardModules
+      (RingedToposHom.pushforwardModules
         (X := smallEtaleRingedToposOfRings B S hS X 𝒜)
         (Y := smallEtaleRingedToposOfRings B S hS Y ℬ) (ringedToposHomOfSharp B S hS π φ)) :=
   have :=
@@ -148,3 +150,4 @@ theorem preservesColimitsOfSize_pushforwardModules_of_isFinite (π : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

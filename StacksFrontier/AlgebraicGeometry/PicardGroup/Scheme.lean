@@ -50,17 +50,19 @@ hypothesis in any of the three spellings, since that is only elaboration.
 * [Stacks Project, Tag 01CX](https://stacks.math.columbia.edu/tag/01CX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The sheaf condition for the `RingCat`-valued structure sheaf of a scheme, in the one
 spelling that instance search can see through. -/
-noncomputable abbrev ringCatIsSheaf (X : Scheme.{u}) :
+noncomputable abbrev ringCatIsSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥X)
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf X.presheaf) :=
   Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) X.IsSheaf
@@ -68,50 +70,51 @@ noncomputable abbrev ringCatIsSheaf (X : Scheme.{u}) :
 /-- **Stacks Project, Tag 01CX.** The Picard group `Pic(X)` of a scheme: the abelian group of
 isomorphism classes of invertible `𝒪_X`-modules under tensor product. -/
 @[sga "4 IX 3.3", sga "4½ Arcata 2.2.3"]
-noncomputable abbrev picardGroup (X : Scheme.{u}) :=
-  Stacks.SheafOfModules.PicardGroup X.presheaf X.ringCatIsSheaf
+noncomputable abbrev picardGroup (X : AlgebraicGeometry.Scheme.{u}) :=
+  Stacks.SheafOfModules.PicardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
 
 /-- The class in `Pic(X)` of an invertible `𝒪_X`-module. -/
-noncomputable def picardClass (X : Scheme.{u}) (L : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L) : X.picardGroup :=
-  Stacks.SheafOfModules.picardClass X.presheaf X.ringCatIsSheaf L hL
+noncomputable def picardClass (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) : (AlgebraicGeometry.Scheme.picardGroup X) :=
+  Stacks.SheafOfModules.picardClass X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L hL
 
 /-- Two invertible `𝒪_X`-modules have the same class in `Pic(X)` exactly when they are
 isomorphic. -/
-theorem picardClass_eq_iff (X : Scheme.{u}) (L N : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N) :
-    X.picardClass L hL = X.picardClass N hN ↔ Nonempty (L ≅ N) :=
-  Stacks.SheafOfModules.picardClass_eq_iff X.presheaf X.ringCatIsSheaf L N hL hN
+theorem picardClass_eq_iff (X : AlgebraicGeometry.Scheme.{u}) (L N : X.Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N) :
+    (AlgebraicGeometry.Scheme.picardClass X L hL) = (AlgebraicGeometry.Scheme.picardClass X N hN) ↔ Nonempty (L ≅ N) :=
+  Stacks.SheafOfModules.picardClass_eq_iff X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L N hL hN
 
 /-- The class of an invertible `𝒪_X`-module in `Pic(X)` vanishes exactly when the module is
 trivial. -/
-theorem picardClass_eq_zero_iff (X : Scheme.{u}) (L : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L) :
-    X.picardClass L hL = 0 ↔ Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatIsSheaf L :=
-  Stacks.SheafOfModules.picardClass_eq_zero_iff X.presheaf X.ringCatIsSheaf L hL
+theorem picardClass_eq_zero_iff (X : AlgebraicGeometry.Scheme.{u}) (L : X.Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) :
+    (AlgebraicGeometry.Scheme.picardClass X L hL) = 0 ↔ Stacks.SheafOfModules.IsTrivial X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L :=
+  Stacks.SheafOfModules.picardClass_eq_zero_iff X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L hL
 
 /-- Addition in `Pic(X)` is the tensor product of invertible `𝒪_X`-modules. -/
-theorem picardClass_tensorSheaf (X : Scheme.{u}) (L N : X.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N)
-    (hLN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf
+theorem picardClass_tensorSheaf (X : AlgebraicGeometry.Scheme.{u}) (L N : X.Modules)
+    (hL : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N)
+    (hLN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
-          (X.ringCatIsSheaf)⟩).obj (L)).obj (N)))) :
-    X.picardClass L hL + X.picardClass N hN =
-      X.picardClass ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
+          ((AlgebraicGeometry.Scheme.ringCatIsSheaf X))⟩).obj (L)).obj (N)))) :
+    (AlgebraicGeometry.Scheme.picardClass X L hL) + (AlgebraicGeometry.Scheme.picardClass X N hN) =
+      (AlgebraicGeometry.Scheme.picardClass X ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
-          (X.ringCatIsSheaf)⟩).obj (L)).obj (N))) hLN :=
-  Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf X.ringCatIsSheaf L N hL hN hLN
+          ((AlgebraicGeometry.Scheme.ringCatIsSheaf X))⟩).obj (L)).obj (N))) hLN) :=
+  Stacks.SheafOfModules.picardClass_tensorSheaf X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L N hL hN hLN
 
 /-- **`Pic(X)` is trivial as soon as every invertible `𝒪_X`-module is trivial.** -/
-theorem subsingleton_picardGroup (X : Scheme.{u})
-    (h : ∀ L : X.Modules, Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf L →
-      Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatIsSheaf L) :
-    Subsingleton X.picardGroup :=
-  Stacks.SheafOfModules.subsingleton_picardGroup X.presheaf X.ringCatIsSheaf h
+theorem subsingleton_picardGroup (X : AlgebraicGeometry.Scheme.{u})
+    (h : ∀ L : X.Modules, Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L →
+      Stacks.SheafOfModules.IsTrivial X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) :
+    Subsingleton (AlgebraicGeometry.Scheme.picardGroup X) :=
+  Stacks.SheafOfModules.subsingleton_picardGroup X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) h
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

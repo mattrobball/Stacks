@@ -124,15 +124,17 @@ affine one is quasi-compact.
 * [Stacks Project, Tag 0ARS](https://stacks.math.columbia.edu/tag/0ARS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of presheaves is quasi-compact in the sense of Stacks 03HE as soon as its base
 changes along maps from compact represented objects are quasi-compact spaces. -/
@@ -140,12 +142,12 @@ private theorem isQuasiCompactULift_of_forall_compactSpace
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (p : F ⟶ G)
     (h : ∀ (V : BigFppfOver B S hS), CompactSpace ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ η : (uliftYoneda.{u + 1}).obj V ⟶ G,
-        Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (pullback η p)) :
+        Space.IsQuasiCompactSpaceULift.{u + 1} B S hS (Limits.pullback η p)) :
     Space.IsQuasiCompactULift.{u + 1} B S hS p := by
   intro Z _ hZqc g
   obtain ⟨V, c, hVc, hcSurj, hcEtale⟩ := hZqc
   have hcE := (Space.isEtaleULift_iff_relative_etale B S hS c).mp hcEtale
-  let k : pullback (c ≫ g) p ⟶ pullback g p :=
+  let k : Limits.pullback (c ≫ g) p ⟶ Limits.pullback g p :=
     pullback.lift (pullback.fst (c ≫ g) p ≫ c) (pullback.snd (c ≫ g) p)
       (by rw [Category.assoc, pullback.condition])
   have hbig : IsPullback (pullback.fst (c ≫ g) p) (k ≫ pullback.snd g p) (c ≫ g) p := by
@@ -179,7 +181,7 @@ theorem isQuasiCompact_iff_isQuasiCompactULift {X Y : FppfSheaf B S hS} (f : X �
     refine (isQuasiCompactSpace_iff_isQuasiCompactSpaceULift' B S hS hf sq).mpr ?_
     exact h _ (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS T)
       (Space.isQuasiCompactSpaceULift_uliftYoneda.{u + 1} B S hS T
-        (@Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T) hT)) g.hom
+        (@AlgebraicGeometry.Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj T) hT)) g.hom
 
 /-! ### Quasi-compactness of Stacks 0AJC as a represented condition -/
 
@@ -211,7 +213,7 @@ theorem isQuasiCompact_iff_relative_quasiCompact {X Y : FppfSheaf B S hS} (a : X
     (ha : (fppfYoneda B S hS).relativelyRepresentable a) :
     IsQuasiCompact B S hS a ↔
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS) a := by
   have _ := AlgebraicGeometry.isZariskiLocalAtTarget_quasiCompact'.{u}
   let L := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
@@ -221,7 +223,7 @@ theorem isQuasiCompact_iff_relative_quasiCompact {X Y : FppfSheaf B S hS} (a : X
   constructor
   · intro h
     refine relative_of_affine_test' B S hS
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) a ha ?_
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a ha ?_
     intro U V g p q hU sq
     refine AlgebraicGeometry.quasiCompact_of_compactSpace_of_isAffine _ hU ?_
     refine compactSpace_of_isQuasiCompactSpaceULift_uliftYoneda B S hS V ?_
@@ -232,7 +234,7 @@ theorem isQuasiCompact_iff_relative_quasiCompact {X Y : FppfSheaf B S hS} (a : X
         (Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS U))
       (Space.isQuasiCompactSpaceULift_of_iso B S hS (e.app U).symm
         (Space.isQuasiCompactSpaceULift_uliftYoneda.{u + 1} B S hS U
-          (@Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj U) hU)))
+          (@AlgebraicGeometry.Scheme.compactSpace_of_isAffine ((BigFppfOver.toScheme B S hS).obj U) hU)))
       g.hom
   · intro h
     have h' := (relative_fppfYoneda_iff_uliftYoneda' B S hS _ a).mp h
@@ -331,7 +333,7 @@ theorem hasQuasiCompactDiagonal_iff_forall_baseChange {X Y : FppfSheaf B S hS} (
       ∀ (U : BigFppfOver B S hS) (g : (fppfYoneda B S hS).obj U ⟶ Y),
         HasQuasiCompactDiagonal B S hS (pullback.snd f g) := by
   have _ := MorphismProperty.IsStableUnderBaseChange.respectsIso
-    (P := (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+    (P := (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   refine (hasQuasiCompactDiagonal_iff_hasRelativeDiagonal_quasiCompact B S hS f hf).trans
     ((hasRelativeDiagonal_iff_forall_baseChange B S hS
       (@AlgebraicGeometry.QuasiCompact.{u}) f).trans ?_)
@@ -381,7 +383,7 @@ representability hypothesis is discharged for a source which is a formal algebra
 theorem hasQuasiCompactDiagonal_iff_forall_affine_baseChange {X Y : FppfSheaf B S hS}
     (f : X ⟶ Y) (hf : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f)) :
     HasQuasiCompactDiagonal B S hS f ↔
-      ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         ∀ (g : (fppfYoneda B S hS).obj U ⟶ Y),
           HasQuasiCompactDiagonal B S hS (pullback.snd f g) := by
   have _ := AlgebraicGeometry.isZariskiLocalAtTarget_quasiCompact'.{u}
@@ -405,7 +407,7 @@ quasi-separated"]
 theorem hasQuasiCompactDiagonal_iff_forall_affine_baseChange_of_isFormalAlgebraicSpace
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hX : IsFormalAlgebraicSpace B S hS X) :
     HasQuasiCompactDiagonal B S hS f ↔
-      ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         ∀ (g : (fppfYoneda B S hS).obj U ⟶ Y),
           HasQuasiCompactDiagonal B S hS (pullback.snd f g) :=
   hasQuasiCompactDiagonal_iff_forall_affine_baseChange B S hS f
@@ -434,7 +436,7 @@ quasi-separated if and only if its source is a quasi-separated formal algebraic 
 representability hypothesis is discharged for a source which is a formal algebraic space in \
 `…hasQuasiCompactDiagonal_iff_isQuasiSeparated_of_isFormalAlgebraicSpace`"]
 theorem hasQuasiCompactDiagonal_iff_isQuasiSeparated {X : FppfSheaf B S hS}
-    {Z : BigFppfOver B S hS} (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (f : X ⟶ (fppfYoneda B S hS).obj Z)
     (hf : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f)) :
     HasQuasiCompactDiagonal B S hS f ↔ IsQuasiSeparated B S hS X := by
@@ -442,9 +444,9 @@ theorem hasQuasiCompactDiagonal_iff_isQuasiSeparated {X : FppfSheaf B S hS}
   let T := BigFppfOver.toScheme B S hS
   let F := fppfYoneda B S hS
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
   let _ : F.Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
   let _ : PreservesLimitsOfShape WalkingCospan F := fppfYoneda_preservesPullbacks' B S hS
   let _ := hZ
   rw [hasQuasiCompactDiagonal_iff_hasRelativeDiagonal_quasiCompact B S hS f hf]
@@ -455,8 +457,8 @@ theorem hasQuasiCompactDiagonal_iff_isQuasiSeparated {X : FppfSheaf B S hS}
     have hsq := (IsPullback.of_hasPullback (F.preimage (a ≫ f)) (F.preimage (b ≫ f))).map T
     let _ := hU
     let _ := hV
-    have _ : CompactSpace (T.obj (pullback (F.preimage (a ≫ f)) (F.preimage (b ≫ f)))) :=
-      @Scheme.compactSpace_of_isAffine _ (IsAffine.of_isPullback hsq)
+    have _ : CompactSpace (T.obj (Limits.pullback (F.preimage (a ≫ f)) (F.preimage (b ≫ f)))) :=
+      @AlgebraicGeometry.Scheme.compactSpace_of_isAffine _ (AlgebraicGeometry.IsAffine.of_isPullback hsq)
     have _ : AlgebraicGeometry.QuasiCompact (T.map l) := hrel.property _ _ _ sp
     exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (T.map l)
   · intro h
@@ -467,8 +469,8 @@ theorem hasQuasiCompactDiagonal_iff_isQuasiSeparated {X : FppfSheaf B S hS}
       diagonal_test_pair_square' F f hf γ t q hs
     have hW : CompactSpace (T.obj W) := h U U W _ _ p r hU hU sq
     let _ := hU
-    have _ : IsAffine (T.obj (pullback a₀ a₀)) :=
-      IsAffine.of_isPullback ((IsPullback.of_hasPullback a₀ a₀).map T)
+    have _ : AlgebraicGeometry.IsAffine (T.obj (Limits.pullback a₀ a₀)) :=
+      AlgebraicGeometry.IsAffine.of_isPullback ((IsPullback.of_hasPullback a₀ a₀).map T)
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (P := @AlgebraicGeometry.QuasiCompact.{u}) (sp.map T)
       (AlgebraicGeometry.quasiCompact_of_compactSpace_of_isAffine (T.map l) inferInstance hW)
@@ -486,7 +488,7 @@ scheme is quasi-separated if and only if its source is a quasi-separated formal 
 space"]
 theorem hasQuasiCompactDiagonal_iff_isQuasiSeparated_of_isFormalAlgebraicSpace
     {X : FppfSheaf B S hS} {Z : BigFppfOver B S hS}
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (f : X ⟶ (fppfYoneda B S hS).obj Z) (hX : IsFormalAlgebraicSpace B S hS X) :
     HasQuasiCompactDiagonal B S hS f ↔ IsQuasiSeparated B S hS X :=
   hasQuasiCompactDiagonal_iff_isQuasiSeparated B S hS hZ f
@@ -505,15 +507,15 @@ quasi-separatedness descends along a single locally surjective morphism onto the
 self-product, which is the atlas clause with the covering of Definition 0AIM replaced by one \
 locally surjective morphism, and is not the atlas form itself"]
 theorem hasQuasiCompactDiagonal_of_locallySurjective {X Y W : FppfSheaf B S hS} (f : X ⟶ Y)
-    (b : W ⟶ pullback f f) (hb : Sheaf.IsLocallySurjective b)
+    (b : W ⟶ Limits.pullback f f) (hb : Sheaf.IsLocallySurjective b)
     (hrep : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f))
     (hbase : (MorphismProperty.inverseImage (@AlgebraicGeometry.QuasiCompact.{u})
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.snd (pullback.diagonal f) b)) :
     HasQuasiCompactDiagonal B S hS f := by
   have _ : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact (hasQuasiCompactDiagonal_iff_hasRelativeDiagonal_quasiCompact B S hS f hrep).mpr
     (hasRelativeDiagonal_of_locallySurjective B S hS _ f b hb hrep hbase)
 
@@ -534,7 +536,7 @@ theorem exists_atlas_hasQuasiCompactDiagonal_pullback_snd {X Y : FppfSheaf B S h
       (∀ j, ∃ hgj : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g j).hom,
         Space.HasPropertyULift.{u + 1} B S hS
           (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g j).hom hgj) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc g) ∧
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g) ∧
       ∀ j, HasQuasiCompactDiagonal B S hS (pullback.snd f (g j)) := by
   obtain ⟨-, I, Yj, g, haffine, hetale, hsurj⟩ := hY
   exact ⟨I, Yj, g, haffine, hetale, hsurj, fun j ↦ HasQuasiCompactDiagonal.of_isPullback B S hS
@@ -561,13 +563,13 @@ theorem hasQuasiCompactDiagonal_of_atlas {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y)
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc g))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g))
     (hrep : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f))
     (hqs : ∀ j, HasQuasiCompactDiagonal B S hS (pullback.snd f (g j))) :
     HasQuasiCompactDiagonal B S hS f := by
   have _ : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   refine (hasQuasiCompactDiagonal_iff_hasRelativeDiagonal_quasiCompact B S hS f hrep).mpr
     (hasRelativeDiagonal_of_atlas B S hS _ f I Yj g hsurj hrep (fun j ↦ ?_))
   exact (hasQuasiCompactDiagonal_iff_hasRelativeDiagonal_quasiCompact B S hS
@@ -589,7 +591,7 @@ theorem hasQuasiCompactDiagonal_of_atlas_of_isFormalAlgebraicSpace {X Y : FppfSh
     (f : X ⟶ Y) (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y)
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc g))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g))
     (hX : IsFormalAlgebraicSpace B S hS X)
     (hqs : ∀ j, HasQuasiCompactDiagonal B S hS (pullback.snd f (g j))) :
     HasQuasiCompactDiagonal B S hS f :=
@@ -618,17 +620,17 @@ theorem hasQuasiCompactDiagonal_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
       [HasQuasiCompactDiagonal B S hS f,
         ∀ (Z : BigFppfOver B S hS) (g : (fppfYoneda B S hS).obj Z ⟶ Y),
           HasQuasiCompactDiagonal B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y),
             HasQuasiCompactDiagonal B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsQuasiSeparated B S hS (pullback f g),
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsQuasiSeparated B S hS (Limits.pullback f g),
         ∃ (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y),
           (∀ j, IsAffineFormalAlgebraicSpace B S hS (Yj j)) ∧
           (∀ j, ∃ hgj : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g j).hom,
             Space.HasPropertyULift.{u + 1} B S hS
               (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g j).hom hgj) ∧
-          Sheaf.IsLocallySurjective (Sigma.desc g) ∧
+          Sheaf.IsLocallySurjective (Limits.Sigma.desc g) ∧
           ∀ j, HasQuasiCompactDiagonal B S hS (pullback.snd f (g j))] := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have hrep := relativelyRepresentable_pullback_diagonal B S hS f
@@ -661,17 +663,17 @@ theorem isSeparatedMorphism_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
       [IsSeparatedMorphism B S hS f,
         ∀ (Z : BigFppfOver B S hS) (g : (fppfYoneda B S hS).obj Z ⟶ Y),
           IsSeparatedMorphism B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y),
             IsSeparatedMorphism B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsSeparated B S hS (pullback f g),
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsSeparated B S hS (Limits.pullback f g),
         ∃ (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y),
           (∀ j, IsAffineFormalAlgebraicSpace B S hS (Yj j)) ∧
           (∀ j, ∃ hgj : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g j).hom,
             Space.HasPropertyULift.{u + 1} B S hS
               (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g j).hom hgj) ∧
-          Sheaf.IsLocallySurjective (Sigma.desc g) ∧
+          Sheaf.IsLocallySurjective (Limits.Sigma.desc g) ∧
           ∀ j, IsSeparatedMorphism B S hS (pullback.snd f (g j))] := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have hrep := relativelyRepresentable_pullback_diagonal B S hS f
@@ -707,36 +709,37 @@ theorem separationAxiom_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
       [HasQuasiCompactDiagonal B S hS f,
         ∀ (Z : BigFppfOver B S hS) (g : (fppfYoneda B S hS).obj Z ⟶ Y),
           HasQuasiCompactDiagonal B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y),
             HasQuasiCompactDiagonal B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsQuasiSeparated B S hS (pullback f g),
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsQuasiSeparated B S hS (Limits.pullback f g),
         ∃ (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y),
           (∀ j, IsAffineFormalAlgebraicSpace B S hS (Yj j)) ∧
           (∀ j, ∃ hgj : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g j).hom,
             Space.HasPropertyULift.{u + 1} B S hS
               (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g j).hom hgj) ∧
-          Sheaf.IsLocallySurjective (Sigma.desc g) ∧
+          Sheaf.IsLocallySurjective (Limits.Sigma.desc g) ∧
           ∀ j, HasQuasiCompactDiagonal B S hS (pullback.snd f (g j))] ∧
     List.TFAE
       [IsSeparatedMorphism B S hS f,
         ∀ (Z : BigFppfOver B S hS) (g : (fppfYoneda B S hS).obj Z ⟶ Y),
           IsSeparatedMorphism B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y),
             IsSeparatedMorphism B S hS (pullback.snd f g),
-        ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
-          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsSeparated B S hS (pullback f g),
+        ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+          ∀ (g : (fppfYoneda B S hS).obj Z ⟶ Y), IsSeparated B S hS (Limits.pullback f g),
         ∃ (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y),
           (∀ j, IsAffineFormalAlgebraicSpace B S hS (Yj j)) ∧
           (∀ j, ∃ hgj : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g j).hom,
             Space.HasPropertyULift.{u + 1} B S hS
               (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g j).hom hgj) ∧
-          Sheaf.IsLocallySurjective (Sigma.desc g) ∧
+          Sheaf.IsLocallySurjective (Limits.Sigma.desc g) ∧
           ∀ j, IsSeparatedMorphism B S hS (pullback.snd f (g j))] :=
   ⟨hasQuasiCompactDiagonal_tfae B S hS f hX hY, isSeparatedMorphism_tfae B S hS f hX hY⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

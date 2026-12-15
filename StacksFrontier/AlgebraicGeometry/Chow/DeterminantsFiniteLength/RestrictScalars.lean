@@ -36,6 +36,7 @@ isomorphisms, and respects the determinant isomorphism of a short exact sequence
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 open scoped TensorProduct
@@ -44,6 +45,7 @@ attribute [local instance] RingHomInvPair.of_ringEquiv
 attribute [local instance] RingHomInvPair.of_ringEquiv_symm
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v w x
 
 /-- For a local homomorphism of local rings, the induced map of residue fields is the algebra
@@ -756,3 +758,4 @@ public theorem determinantRestrictScalarsEquiv_exact
 
 end Module.FiniteLength
 end
+end Stacks

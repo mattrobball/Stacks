@@ -114,15 +114,17 @@ members is
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u uI uX vX uY vY w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A family of 1-morphisms is jointly surjective on objects.** For a family
 `F i : 𝒳 i ⟶ 𝒴` of 1-morphisms of categories over the big fppf site of `S`, this is the
@@ -171,22 +173,22 @@ over `Over.map (j i)` applied to `x`: the two have the same underlying scheme, a
 of the 2-isomorphism at `x` lies over an identity by clause (3) of **Stacks 02XS**, so it does
 not change the arrow of the site the lift sits over. -/
 theorem isSurjectiveOnObjects_of_forall_comp_iso
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {I : Type uI} {Z : I → BigFppfOver B S hS} {W : BigFppfOver B S hS} (j : ∀ i, Z i ⟶ W)
     (g : schemeFibredCategory B S hS W ⟶ 𝒴)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴)
     (e : ∀ i, schemeFibredCategoryMap B S hS (j i) ≫ g ≅ f i)
     (hf : IsJointlySurjectiveOnObjects B S hS
       (fun i => (schemeFibredCategory B S hS (Z i)).val.p) 𝒴.val.p
-      (fun i => CatFiberedInGroupoids.homFunctor (f i))) :
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (f i))) :
     IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS W).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor g) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g) := by
   intro U hU y hy
   obtain ⟨i, V, hV, v, x, hx, α, hα⟩ := hf U hU y hy
   refine ⟨V, hV, v, (Over.map (j i)).obj x, hx, (e i).hom.hom.toNatTrans.app x ≫ α, ?_⟩
   have h₀ : 𝒴.val.p.IsHomLift (𝟙 ((schemeFibredCategory B S hS (Z i)).val.p.obj x))
       ((e i).hom.hom.toNatTrans.app x) :=
-    CatFiberedInGroupoids.isHomLift_app (e i).hom x
+    CategoryTheory.CatFiberedInGroupoids.isHomLift_app (e i).hom x
   have h₁ : 𝒴.val.p.IsHomLift v α := hα
   exact @IsHomLift.comp_lift_id_left' _ _ _ _ 𝒴.val.p _ _ _
     ((schemeFibredCategory B S hS (Z i)).val.p.obj x) ((e i).hom.hom.toNatTrans.app x) h₀ _ _ v α
@@ -202,14 +204,14 @@ This is `AlgebraicGeometry.Stack.isSurjectiveOnObjects_of_forall_comp_iso` at th
 family, whose joint surjectivity is
 `AlgebraicGeometry.Stack.isJointlySurjectiveOnObjects_of_member`. -/
 theorem isSurjectiveOnObjects_of_comp_iso
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {Z W : BigFppfOver B S hS} (j : Z ⟶ W)
     (g : schemeFibredCategory B S hS W ⟶ 𝒴) (f : schemeFibredCategory B S hS Z ⟶ 𝒴)
     (e : schemeFibredCategoryMap B S hS j ≫ g ≅ f)
     (hf : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS Z).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor f)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f)) :
     IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS W).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor g) :=
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g) :=
   isSurjectiveOnObjects_of_forall_comp_iso B S hS (fun _ : Unit => j) g (fun _ => f)
     (fun _ => e) (isJointlySurjectiveOnObjects_of_member B S hS _ _ _ () hf)
 
@@ -235,14 +237,14 @@ Joint surjectivity rather than surjectivity of a single member is what the proof
 field object varies with the field object, so the family of loci `𝓗_{d, lci}(𝒳/𝒴)` covers `𝒴`
 only jointly. -/
 theorem isAlgebraicStack_of_jointlySurjective_glued_schemePoints
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof) (Z : I → BigFppfOver B S hS)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴)
     (hsurj : IsJointlySurjectiveOnObjects B S hS
       (fun i => (schemeFibredCategory B S hS (Z i)).val.p) 𝒴.val.p
-      (fun i => CatFiberedInGroupoids.homFunctor (f i)))
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (f i)))
     (hrest : ∀ g : schemeFibredCategory B S hS
           (BigFppfOver.sigmaOver B S hS Z
             (B.contains_sigma_of_lt_cof hI _ fun i => (Z i).left.property)) ⟶ 𝒴,
@@ -287,13 +289,13 @@ This is
 `AlgebraicGeometry.Stack.isAlgebraicStack_of_jointlySurjective_glued_schemePoints`
 at a family one of whose members is surjective on objects. -/
 theorem isAlgebraicStack_of_onObjects_glued_schemePoints
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof) (Z : I → BigFppfOver B S hS)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴) (i₀ : I)
     (hsurj : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS (Z i₀)).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor (f i₀)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f i₀)))
     (hrest : ∀ g : schemeFibredCategory B S hS
           (BigFppfOver.sigmaOver B S hS Z
             (B.contains_sigma_of_lt_cof hI _ fun i => (Z i).left.property)) ⟶ 𝒴,
@@ -327,14 +329,14 @@ first-order lifting problem over an affine thickening into the pieces of the clo
 the arrow to the coproduct induces and glues the piecewise solutions; the rest is
 `AlgebraicGeometry.Stack.isAlgebraicStack_of_jointlySurjective_glued_schemePoints`. -/
 theorem isAlgebraicStack_of_jointlySurjective_forall_formallySmoothOnObjects
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof) (Z : I → BigFppfOver B S hS)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴)
     (hsurj : IsJointlySurjectiveOnObjects B S hS
       (fun i => (schemeFibredCategory B S hS (Z i)).val.p) 𝒴.val.p
-      (fun i => CatFiberedInGroupoids.homFunctor (f i)))
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (f i)))
     (hsm : ∀ i, IsFormallySmoothOnObjects B S hS
       (schemeFibredCategory B S hS (Z i)) 𝒴 (f i))
     (hlim : ∀ g : schemeFibredCategory B S hS
@@ -373,13 +375,13 @@ This is
 `AlgebraicGeometry.Stack.isAlgebraicStack_of_jointlySurjective_forall_formallySmoothOnObjects`
 at a family one of whose members is surjective on objects. -/
 theorem isAlgebraicStack_of_glued_schemePoints_of_forall_formallySmoothOnObjects
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof) (Z : I → BigFppfOver B S hS)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴) (i₀ : I)
     (hsurj : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS (Z i₀)).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor (f i₀)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f i₀)))
     (hsm : ∀ i, IsFormallySmoothOnObjects B S hS
       (schemeFibredCategory B S hS (Z i)) 𝒴 (f i))
     (hlim : ∀ g : schemeFibredCategory B S hS
@@ -415,14 +417,14 @@ through **Stacks 06DC** that forms no stackification, with the coproduct of the 
 underlying the charts in place of the disjoint union of the loci of Tag 04YD, and with the
 surjectivity the source actually proves: the loci cover `𝒴` jointly, not one degree at a time. -/
 theorem isAlgebraicStack_of_jointlySurjective_forall_onObjects
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof) (Z : I → BigFppfOver B S hS)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴)
     (hsurj : IsJointlySurjectiveOnObjects B S hS
       (fun i => (schemeFibredCategory B S hS (Z i)).val.p) 𝒴.val.p
-      (fun i => CatFiberedInGroupoids.homFunctor (f i)))
+      (fun i => CategoryTheory.CatFiberedInGroupoids.homFunctor (f i)))
     (hlim : ∀ i, BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (schemeFibredCategory B S hS (Z i)) 𝒴 (f i))
     (hsm : ∀ i, IsFormallySmoothOnObjects B S hS
@@ -455,13 +457,13 @@ This is
 `AlgebraicGeometry.Stack.isAlgebraicStack_of_jointlySurjective_forall_onObjects`
 at a family one of whose members is surjective on objects. -/
 theorem isAlgebraicStack_of_glued_schemePoints_of_forall_onObjects
-    {𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (h𝒴 : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (h𝒴 : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒴)
     {I : Type u} (hI : Cardinal.mk I < B.cutoff.ord.cof) (Z : I → BigFppfOver B S hS)
     (f : ∀ i, schemeFibredCategory B S hS (Z i) ⟶ 𝒴) (i₀ : I)
     (hsurj : IsSurjectiveOnObjects B S hS (schemeFibredCategory B S hS (Z i₀)).val.p 𝒴.val.p
-      (CatFiberedInGroupoids.homFunctor (f i₀)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f i₀)))
     (hlim : ∀ i, BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (schemeFibredCategory B S hS (Z i)) 𝒴 (f i))
     (hsm : ∀ i, IsFormallySmoothOnObjects B S hS
@@ -473,3 +475,4 @@ theorem isAlgebraicStack_of_glued_schemePoints_of_forall_onObjects
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

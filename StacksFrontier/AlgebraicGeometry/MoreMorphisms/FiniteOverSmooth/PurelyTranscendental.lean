@@ -41,9 +41,10 @@ inside `MvRatFunc σ k` and generate it.
 * [Stacks Project, Tag 0G1M](https://stacks.math.columbia.edu/tag/0G1M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IntermediateField
+open _root_.IntermediateField
 
 universe u
 
@@ -188,3 +189,4 @@ theorem PurelyTranscendental.of_ringEquiv_square {k K k' K' : Type u} [Field k] 
   exact hL (IntermediateField.mem_top : w ∈ (⊤ : IntermediateField k K))
 
 end
+end Stacks

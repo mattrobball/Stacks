@@ -74,50 +74,52 @@ quotient, neither of which is available in this library.
 * [Stacks Project, Tag 0483](https://stacks.math.columbia.edu/tag/0483)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An endomorphism of the spectrum of a field inducing the canonical isomorphism of residue
 fields at its unique point is the identity. -/
 theorem Scheme.spec_hom_eq_id_of_residueFieldMap_eq_id {K : Type} [Field K]
-    (f : Spec (.of K) ⟶ Spec (.of K))
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K))
     (hf : f.residueFieldMap (IsLocalRing.closedPoint K) =
-      (Scheme.residueFieldCongr
+      (AlgebraicGeometry.Scheme.residueFieldCongr
         (Subsingleton.elim _ (IsLocalRing.closedPoint K))).hom) : f = 𝟙 _ := by
-  apply (Scheme.SpecToEquivOfField K _).injective
-  apply Scheme.SpecToEquivOfField_eq_iff.mpr
+  apply (AlgebraicGeometry.Scheme.SpecToEquivOfField K _).injective
+  apply AlgebraicGeometry.Scheme.SpecToEquivOfField_eq_iff.mpr
   refine ⟨Subsingleton.elim _ _, ?_⟩
-  have hcomp := Scheme.descResidueField_stalkClosedPointTo_comp (f := f) (g := 𝟙 _)
+  have hcomp := AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_comp (f := f) (g := 𝟙 _)
   change _ = f.residueFieldMap (IsLocalRing.closedPoint K) ≫ _ at hcomp
-  grind [Scheme.SpecToEquivOfField_apply_fst,
-    Scheme.SpecToEquivOfField_apply_snd, CategoryTheory.id_apply]
+  grind [AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_fst,
+    AlgebraicGeometry.Scheme.SpecToEquivOfField_apply_snd, CategoryTheory.id_apply]
 
 /-- An endomorphism of the spectrum of a field which fixes a point and induces the canonical
 isomorphism of residue fields there is the identity. -/
 theorem Scheme.spec_hom_eq_id_of_residueFieldMap_eq_congr {K : Type} [Field K]
-    (f : Spec (.of K) ⟶ Spec (.of K)) (x : Spec (.of K)) (hx : f x = x)
-    (hf : f.residueFieldMap x = (Scheme.residueFieldCongr hx).hom) : f = 𝟙 _ := by
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K)) (x : AlgebraicGeometry.Spec (.of K)) (hx : f x = x)
+    (hf : f.residueFieldMap x = (AlgebraicGeometry.Scheme.residueFieldCongr hx).hom) : f = 𝟙 _ := by
   obtain rfl : x = IsLocalRing.closedPoint K := Subsingleton.elim _ _
   exact Scheme.spec_hom_eq_id_of_residueFieldMap_eq_id f (by simpa using hf)
 
 /-- A nonempty scheme locally of finite type over a field `K` receives a morphism from the
 spectrum of a finite extension of `K`: a maximal ideal of the coordinate ring of an affine
 open has residue field finite over `K` by Zariski's lemma. -/
-private theorem exists_finiteDimensional_point {K : Type} [Field K] {X : Scheme.{0}}
-    (p : X ⟶ Spec (.of K)) [LocallyOfFiniteType p] (x : X) :
+private theorem exists_finiteDimensional_point {K : Type} [Field K] {X : AlgebraicGeometry.Scheme.{0}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType p] (x : X) :
     ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L),
-      Nonempty (Spec (.of L) ⟶ X) := by
+      Nonempty (AlgebraicGeometry.Spec (.of L) ⟶ X) := by
   classical
-  obtain ⟨A, ι, hι, y, -⟩ := Scheme.exists_Spec_apply_eq x
-  let : IsOpenImmersion ι := hι
-  set φ : CommRingCat.of K ⟶ A := Spec.preimage (ι ≫ p)
+  obtain ⟨A, ι, hι, y, -⟩ := AlgebraicGeometry.Scheme.exists_Spec_apply_eq x
+  let : AlgebraicGeometry.IsOpenImmersion ι := hι
+  set φ : CommRingCat.of K ⟶ A := AlgebraicGeometry.Spec.preimage (ι ≫ p)
   let : Algebra K A := φ.hom.toAlgebra
-  have hmap : Spec.map φ = ι ≫ p := Spec.map_preimage _
+  have hmap : AlgebraicGeometry.Spec.map φ = ι ≫ p := AlgebraicGeometry.Spec.map_preimage _
   have hft : RingHom.FiniteType φ.hom :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mp (hmap ▸ inferInstance)
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mp (hmap ▸ inferInstance)
   let : Algebra.FiniteType K A := hft
   obtain ⟨m, hm, -⟩ := y.asIdeal.exists_le_maximal y.isPrime.ne_top
   let : m.IsMaximal := hm
@@ -125,16 +127,16 @@ private theorem exists_finiteDimensional_point {K : Type} [Field K] {X : Scheme.
   let : Algebra.FiniteType K (A ⧸ m) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ K m) Ideal.Quotient.mk_surjective
   exact ⟨A ⧸ m, inferInstance, inferInstance, finite_of_finite_type_of_isJacobsonRing K (A ⧸ m),
-    ⟨Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m)) ≫ ι⟩⟩
+    ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk m)) ≫ ι⟩⟩
 
 namespace RationalGaloisQuotient
 
 /-- The base `Spec ℚ`. -/
-abbrev base : Scheme := Spec (.of ℚ)
+abbrev base : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of ℚ)
 
 /-- The spectrum of the algebraic closure of `ℚ`, as a scheme over `Spec ℚ`. -/
 abbrev cover : Over base :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap ℚ (AlgebraicClosure ℚ))))
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ℚ (AlgebraicClosure ℚ))))
 
 variable (B : BigFppfSite.{0}) (hS : B.Contains base) (hU : B.Contains cover.left)
 
@@ -151,7 +153,7 @@ abbrev galoisGroup := AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
 /-- The action of the absolute Galois group of `ℚ` on `Spec ℚ̄` over `Spec ℚ`. Taking spectra
 is contravariant, so an automorphism acts through its inverse. -/
 def galoisAction : galoisGroup →* Aut (Space.underlyingOver B hS (siteCover B hS hU)) where
-  toFun σ := .of <| Over.isoMk (Scheme.Spec.mapIso ((σ⁻¹).toRingEquiv.toCommRingCatIso).op)
+  toFun σ := .of <| Over.isoMk (AlgebraicGeometry.Scheme.Spec.mapIso ((σ⁻¹).toRingEquiv.toCommRingCatIso).op)
     (specMapAlgAut_comp_structureMap ℚ (AlgebraicClosure ℚ) σ⁻¹)
   map_one' := Aut.ext <| Iso.ext <| Over.OverMorphism.ext <|
     specMapAlgAut_one ℚ (AlgebraicClosure ℚ)
@@ -171,12 +173,12 @@ theorem galoisAction_nontrivialOnFixedResidueFields :
     Space.ActsNontriviallyOnFixedResidueFields
       (Space.underlyingOver B hS (siteCover B hS hU)) galoisGroup (galoisAction B hS hU) := by
   intro g x hx hg h
-  have hs : Spec.map (CommRingCat.ofHom (g⁻¹).toRingEquiv.toRingHom) =
-      𝟙 (Spec (.of (AlgebraicClosure ℚ))) :=
+  have hs : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (g⁻¹).toRingEquiv.toRingHom) =
+      𝟙 (AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ))) :=
     Scheme.spec_hom_eq_id_of_residueFieldMap_eq_congr _ x hx h
   apply hg ∘ inv_eq_one.mp
   ext z
-  have hr := congrArg CommRingCat.Hom.hom (Spec.map_eq_id.mp hs)
+  have hr := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_eq_id.mp hs)
   simpa using congrArg (fun φ : AlgebraicClosure ℚ →+* AlgebraicClosure ℚ => φ z) hr
 
 /-- The part of **Stacks 02Z5** consumed here: a field-valued point of the Galois quotient
@@ -190,7 +192,7 @@ a finite extension of `K`.
 This is a private stand-in for tag 02Z5, stating only what is used below; delete it and use
 the lift supplied by 02Z5 once that tag lands. -/
 private theorem exists_finiteDimensional_hom_of_galoisQuotient_point
-    (K : Type) [Field K] (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ base)
+    (K : Type) [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ base)
     (ξ : (galoisQuotient B hS hU).obj
       (op (Over.mk (ObjectProperty.homMk b : B.obj hK ⟶ B.obj hS)))) :
     ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L),
@@ -210,11 +212,11 @@ private theorem exists_finiteDimensional_hom_of_galoisQuotient_point
     BigFppfOver.exists_mem_of_mem_topology B base hS hmem
       (show (BigFppfOver.toScheme B base hS).obj W from IsLocalRing.closedPoint K)
   obtain ⟨g, -⟩ := hq
-  let : LocallyOfFinitePresentation ((BigFppfOver.toScheme B base hS).map q) := hqlfp
+  let : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B base hS).map q) := hqlfp
   obtain ⟨x, -⟩ := hx
   obtain ⟨L, hLfield, hLalg, hLfin, ⟨ρ⟩⟩ :=
     exists_finiteDimensional_point ((BigFppfOver.toScheme B base hS).map q) x
-  exact ⟨L, hLfield, hLalg, hLfin, ⟨(Spec.preimage (ρ ≫ g.left)).hom⟩⟩
+  exact ⟨L, hLfield, hLalg, hLfin, ⟨(AlgebraicGeometry.Spec.preimage (ρ ≫ g.left)).hom⟩⟩
 
 /-- **Stacks 02Z6.** A field algebraic over `ℚ` carrying a point of the Galois quotient of
 `Spec ℚ̄` is isomorphic over `ℚ` either to `ℚ̄` itself or to the field `algebraicClosure ℚ ℝ`
@@ -227,7 +229,7 @@ and degree two, and the quadratic case is the real closure. -/
 @[stacks 02Z6 "qbar_quotient_field_points"]
 theorem fieldPoint_algEquiv_algebraicClosure_or_real
     (K : Type) [Field K] [Algebra ℚ K] [Algebra.IsAlgebraic ℚ K]
-    (hK : B.Contains (Spec (.of K))) (b : Spec (.of K) ⟶ base)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of K) ⟶ base)
     (ξ : (galoisQuotient B hS hU).obj
       (op (Over.mk (ObjectProperty.homMk b : B.obj hK ⟶ B.obj hS)))) :
     Nonempty (K ≃ₐ[ℚ] AlgebraicClosure ℚ) ∨
@@ -305,13 +307,13 @@ private theorem toGaloisQuotient_app_eq_of_orbit (T : BigFppfOver B base hS)
 
 /-- A morphism from the spectrum of a field to `Spec ℚ̄`, read as a `ℚ`-algebra map. -/
 private noncomputable def algHomOfSpecMap (K : Type) [Field K] [Algebra ℚ K]
-    (f : Spec (.of K) ⟶ Spec (.of (AlgebraicClosure ℚ))) : AlgebraicClosure ℚ →ₐ[ℚ] K :=
-  (Spec.preimage f).hom.toRatAlgHom
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ))) : AlgebraicClosure ℚ →ₐ[ℚ] K :=
+  (AlgebraicGeometry.Spec.preimage f).hom.toRatAlgHom
 
 /-- Taking spectra recovers the morphism a `ℚ`-algebra map was read off from. -/
 private theorem specMap_algHomOfSpecMap (K : Type) [Field K] [Algebra ℚ K]
-    (f : Spec (.of K) ⟶ Spec (.of (AlgebraicClosure ℚ))) :
-    Spec.map (CommRingCat.ofHom (algHomOfSpecMap K f).toRingHom) = f := by
+    (f : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of (AlgebraicClosure ℚ))) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algHomOfSpecMap K f).toRingHom) = f := by
   simp [algHomOfSpecMap]
 
 /-- Any two `ℚ`-embeddings of `ℚ̄` into a field differ by an element of the absolute Galois
@@ -372,17 +374,17 @@ theorem universallyInjective_galoisQuotientToBase :
         (Opposite.op (Over.mk (⟨s₂⟩ : B.obj hL₂ ⟶ B.obj hS))) v₂ := by
     rw [hv₂, op_comp, CategoryTheory.Functor.map_comp]
     rfl
-  let : Algebra ℚ L₂ := (Spec.preimage s₂).hom.toAlgebra
+  let : Algebra ℚ L₂ := (AlgebraicGeometry.Spec.preimage s₂).hom.toAlgebra
   obtain ⟨σ, hσ⟩ := exists_galoisGroup_comp L₂ (algHomOfSpecMap L₂ t₁.left)
     (algHomOfSpecMap L₂ v₂.left)
   have hact : (galoisAction B hS hU σ⁻¹).asIso.hom.left =
-      Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) :=
     rfl
-  have hcomp : Spec.map (CommRingCat.ofHom (algHomOfSpecMap L₂ v₂.left).toRingHom) =
-      Spec.map (CommRingCat.ofHom (algHomOfSpecMap L₂ t₁.left).toRingHom) ≫
-        Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) := by
-    rw [← Spec.map_comp]
-    exact congrArg (fun φ : AlgebraicClosure ℚ →ₐ[ℚ] L₂ ↦ Spec.map (CommRingCat.ofHom φ.toRingHom))
+  have hcomp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algHomOfSpecMap L₂ v₂.left).toRingHom) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algHomOfSpecMap L₂ t₁.left).toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg (fun φ : AlgebraicClosure ℚ →ₐ[ℚ] L₂ ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ.toRingHom))
       hσ
   have horbit : v₂ = t₁ ≫ (galoisAction B hS hU σ⁻¹).asIso.hom := by
     apply Over.OverMorphism.ext
@@ -405,3 +407,4 @@ end RationalGaloisQuotient
 end AlgebraicGeometry
 
 end
+end Stacks

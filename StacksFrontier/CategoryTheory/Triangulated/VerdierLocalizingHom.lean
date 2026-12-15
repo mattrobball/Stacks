@@ -34,20 +34,22 @@ with the shift is `CategoryTheory.Functor.commShiftOfLocalization`, introduced i
 definition rather than assumed as an instance.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.ObjectProperty
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
-variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
-  (A N : ObjectProperty C) [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] [CategoryTheory.IsTriangulated C]
+  (A N : CategoryTheory.ObjectProperty C) [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
   [N.IsClosedUnderIsomorphisms] [N.IsTriangulated]
-  {D : Type u₂} [Category.{v₂} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
+  {D : Type u₂} [CategoryTheory.Category.{v₂} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
   (L : A.FullSubcategory ⥤ D) [L.IsLocalization (N.inverseImage A.ι).trW] [L.CommShift ℤ]
   [L.IsTriangulated]
 
@@ -61,13 +63,14 @@ lies in `A ⊓ N` and let `Q : C ⥤ C/N` be the Verdier quotient functor. Then 
 noncomputable def homEquivVerdierEmbeddingShift [A.IsVerdierLeftLocalizing N]
     (x y : A.FullSubcategory) (n : ℤ) :
     (L.obj x ⟶ (L.obj y)⟦n⟧) ≃ (N.trW.Q.obj x.obj ⟶ (N.trW.Q.obj y.obj)⟦n⟧) :=
-  letI := Functor.commShiftOfLocalization L (N.inverseImage A.ι).trW ℤ
+  letI := CategoryTheory.Functor.commShiftOfLocalization L (N.inverseImage A.ι).trW ℤ
     (A.ι ⋙ N.trW.Q) (verdierEmbedding A N L)
   (fullyFaithfulVerdierEmbedding A N L).homEquiv.trans
-    (Iso.homCongr ((verdierEmbeddingCompIso A N L).app x)
+    (CategoryTheory.Iso.homCongr ((verdierEmbeddingCompIso A N L).app x)
       (((verdierEmbedding A N L).commShiftIso n).app (L.obj y) ≪≫
-        (shiftFunctor N.trW.Localization n).mapIso ((verdierEmbeddingCompIso A N L).app y)))
+        (CategoryTheory.shiftFunctor N.trW.Localization n).mapIso ((verdierEmbeddingCompIso A N L).app y)))
 
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

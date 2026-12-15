@@ -25,11 +25,13 @@ composition maps are therefore taken `ℕ`-linear.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open CategoryTheory Limits Opposite ModuleCat
+open _root_.CategoryTheory Limits Opposite ModuleCat
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {R : Type u} [Ring R] (S : ShortComplex (ModuleCat.{v} R)) (N : ModuleCat.{v} R)
 
@@ -85,3 +87,4 @@ lemma moduleCat_exact_op_map_preadditiveYoneda_iff :
     exact ⟨ModuleCat.ofHom φ, show S.g ≫ ModuleCat.ofHom φ = ψ from ModuleCat.hom_ext hφ⟩
 
 end CategoryTheory.ShortComplex
+end Stacks

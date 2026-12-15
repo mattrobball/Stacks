@@ -55,46 +55,48 @@ case to an affine base with `r` global generators.
 * [Stacks Project, Tag 0EV7](https://stacks.math.columbia.edu/tag/0EV7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Kernels of closed immersions which are isomorphisms away from a closed set -/
 
 /-- The ideal of a closed immersion which restricts to an isomorphism over an open vanishes on
 that open. -/
-theorem comap_ker_eq_bot_of_isIso_morphismRestrict {W Y : Scheme.{u}} (i : W ⟶ Y)
-    [IsClosedImmersion i] (U : Y.Opens) [IsIso (i ∣_ U)] : i.ker.comap U.ι = ⊥ := by
+theorem comap_ker_eq_bot_of_isIso_morphismRestrict {W Y : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] (U : Y.Opens) [IsIso (i ∣_ U)] : i.ker.comap U.ι = ⊥ := by
   rw [← ker_morphismRestrict_eq_comap]
-  exact IsClosedImmersion.isIso_iff_ker_eq_bot.mp inferInstance
+  exact AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mp inferInstance
 
 /-- The vanishing of the ideal of a closed immersion on an open is stable under base change. -/
-theorem comap_ker_pullback_fst_eq_bot {W Y Y' : Scheme.{u}} (i : W ⟶ Y) [IsClosedImmersion i]
+theorem comap_ker_pullback_fst_eq_bot {W Y Y' : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i]
     (U : Y.Opens) (h : i.ker.comap U.ι = ⊥) (f : Y' ⟶ Y) :
     (pullback.fst f i).ker.comap (f ⁻¹ᵁ U).ι = ⊥ := by
-  rw [Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, ← Scheme.IdealSheafData.comap_comp,
-    ← morphismRestrict_ι, Scheme.IdealSheafData.comap_comp, h,
-    Scheme.IdealSheafData.comap_bot]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
+    ← AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, h,
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 /-- The inverse image of the complement of the support of an ideal sheaf is the complement of the
 support of its inverse image. -/
-private theorem preimage_compl_support_eq {Y X : Scheme.{u}} (b : Y ⟶ X) (I : X.IdealSheafData) :
+private theorem preimage_compl_support_eq {Y X : AlgebraicGeometry.Scheme.{u}} (b : Y ⟶ X) (I : X.IdealSheafData) :
     b ⁻¹ᵁ ⟨(I.support : Set X)ᶜ, I.support.isClosed.isOpen_compl⟩ =
       ⟨((I.comap b).support : Set Y)ᶜ, (I.comap b).support.isClosed.isOpen_compl⟩ := by
   ext x
-  simp [Scheme.IdealSheafData.support_comap]
+  simp [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
 
 /-- Let `b₀` and `i ≫ b₀` be modifications of almost blowup squares with the same centre `I`,
 with `i` a closed immersion. Then the ideal of `i` vanishes away from the inverse image of the
 centre: both modifications are isomorphisms away from the centre. -/
-theorem comap_ker_eq_bot_of_isAlmostBlowUpSquare {W Y X : Scheme.{u}} (i : W ⟶ Y)
-    [IsClosedImmersion i] (b₀ : Y ⟶ X) (I : X.IdealSheafData) (h₀ : IsAlmostBlowUpSquare I b₀)
+theorem comap_ker_eq_bot_of_isAlmostBlowUpSquare {W Y X : AlgebraicGeometry.Scheme.{u}} (i : W ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion i] (b₀ : Y ⟶ X) (I : X.IdealSheafData) (h₀ : IsAlmostBlowUpSquare I b₀)
     (h : IsAlmostBlowUpSquare I (i ≫ b₀)) :
-    i.ker.comap (Scheme.Opens.ι (X := Y)
+    i.ker.comap (AlgebraicGeometry.Scheme.Opens.ι (X := Y)
       ⟨((I.comap b₀).support : Set Y)ᶜ, (I.comap b₀).support.isClosed.isOpen_compl⟩) = ⊥ := by
   let V : X.Opens := ⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩
   have : IsIso (b₀ ∣_ V) := isIso_restrict_compl_support I b₀ h₀
@@ -102,7 +104,7 @@ theorem comap_ker_eq_bot_of_isAlmostBlowUpSquare {W Y X : Scheme.{u}} (i : W ⟶
   have : IsIso (i ∣_ (b₀ ⁻¹ᵁ V)) := by
     have hcancel : IsIso (((i ≫ b₀) ∣_ V) ≫ inv (b₀ ∣_ V)) := inferInstance
     have heq : ((i ≫ b₀) ∣_ V) ≫ inv (b₀ ∣_ V) = i ∣_ (b₀ ⁻¹ᵁ V) := by
-      rw [morphismRestrict_comp]
+      rw [AlgebraicGeometry.morphismRestrict_comp]
       simp
     exact heq ▸ hcancel
   rw [← preimage_compl_support_eq b₀ I]
@@ -110,32 +112,32 @@ theorem comap_ker_eq_bot_of_isAlmostBlowUpSquare {W Y X : Scheme.{u}} (i : W ⟶
 
 /-- The closed subscheme cut out by an ideal sheaf pulls the ideal sheaf back to zero; so does
 anything isomorphic to it over the ambient scheme. -/
-theorem Scheme.IdealSheafData.comap_eq_bot_of_nonempty_overIso {X Z : Scheme.{u}} {z : Z ⟶ X}
+theorem Scheme.IdealSheafData.comap_eq_bot_of_nonempty_overIso {X Z : AlgebraicGeometry.Scheme.{u}} {z : Z ⟶ X}
     {I : X.IdealSheafData} (h : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) : I.comap z = ⊥ := by
   obtain ⟨e⟩ := h
   have hw : e.hom.left ≫ I.subschemeι = z := Over.w e.hom
-  rw [← hw, Scheme.IdealSheafData.comap_comp]
+  rw [← hw, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
   have h0 : I.comap I.subschemeι = ⊥ := by
     have := ker_comap_self I.subschemeι
-    rwa [Scheme.IdealSheafData.ker_subschemeι] at this
-  rw [h0, Scheme.IdealSheafData.comap_bot]
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι] at this
+  rw [h0, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 /-- Over an affine base, the identity is the modification of an almost blowup square whose centre
 is cut out by a single global section. -/
-private theorem isAlmostBlowUpSquare_id_of_eq_span_singleton {X Z : Scheme.{u}} [IsAffine X]
+private theorem isAlmostBlowUpSquare_id_of_eq_span_singleton {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (z : Z ⟶ X) (I : X.IdealSheafData) (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι))
     (t : Γ(X, ⊤))
-    (ht : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {t}) : IsAlmostBlowUpSquare I (𝟙 X) := by
-  have hker : Scheme.Hom.ker (𝟙 X) = ⊥ := IsClosedImmersion.isIso_iff_ker_eq_bot.mp inferInstance
+    (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {t}) : IsAlmostBlowUpSquare I (𝟙 X) := by
+  have hker : AlgebraicGeometry.Scheme.Hom.ker (𝟙 X) = ⊥ := AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mp inferInstance
   obtain ⟨I', hI', hZ'⟩ := exists_isAlmostBlowUpSquare_of_isOneGeneratorAlmostBlowUpModel _ _
     (isOneGeneratorAlmostBlowUpModel_of_isClosedImmersion (𝟙 X) z I hZ t ht
-      (by rw [hker, Scheme.IdealSheafData.comap_bot]))
+      (by rw [hker, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]))
   obtain rfl : I' = I := Scheme.IdealSheafData.eq_of_nonempty_overIso ⟨hZ'.some.symm ≪≫ hZ.some⟩
   exact hI'
 
 namespace BigHOver
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v)
 
 local notation "𝒦" => BigHOver.toScheme B S hS
@@ -164,7 +166,7 @@ private theorem nonempty_overIso_exceptional {X X' Z E : BigHOver B S hS} {b : X
       Over.mk ((𝒦).map p) ≅ Over.mk (pullback.fst ((𝒦).map b) ((𝒦).map z))) ≪≫
     pullbackOverIso ((𝒦).map b) ((𝒦).map z) I.subschemeι hZ.some ≪≫
     Over.isoMk (I.comapIso ((𝒦).map b)).symm
-      (Scheme.IdealSheafData.comapIso_inv_subschemeι I ((𝒦).map b))⟩
+      (AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι I ((𝒦).map b))⟩
 
 /-- Cartesianness at the inverse-image centre makes the image of the base change of an almost
 blowup square cartesian. -/
@@ -232,7 +234,7 @@ private theorem exists_of_isPullback_baseChange {X X' Z E V : BigHOver B S hS}
       pullback.condition
     rw [Category.assoc, ← c₁, ← Category.assoc, c₃, Category.assoc, c₂, ← Category.assoc]
   simpa only [op_comp, Functor.map_comp_apply] using
-    hsq.map_op_eq_map_op F hc hcomm
+    (CategoryTheory.IsPullback.map_op_eq_map_op (hsq := hsq) F hc hcomm)
 
 /-! ### One generator -/
 
@@ -242,30 +244,30 @@ by a single global section. Then `F` sends the base change along `g` of the squa
 `J` to a cartesian square, granted condition (3) of Stacks 0EVI. -/
 private theorem isPullback_baseChange_of_eq_span_singleton
     (h3 : IsOneGeneratorAlmostBlowUpSheaf B S hS F) {X' E X'' V : BigHOver B S hS} (p : E ⟶ X')
-    (io : X'' ⟶ X') [IsClosedImmersion ((𝒦).map io)] [LocallyOfFinitePresentation ((𝒦).map io)]
+    (io : X'' ⟶ X') [AlgebraicGeometry.IsClosedImmersion ((𝒦).map io)] [AlgebraicGeometry.LocallyOfFinitePresentation ((𝒦).map io)]
     (J : ((𝒦).obj X').IdealSheafData) (hE : Nonempty (Over.mk ((𝒦).map p) ≅ Over.mk J.subschemeι))
-    (hker : ((𝒦).map io).ker.comap (Scheme.Opens.ι (X := (𝒦).obj X')
+    (hker : ((𝒦).map io).ker.comap (AlgebraicGeometry.Scheme.Opens.ι (X := (𝒦).obj X')
       ⟨(J.support : Set _)ᶜ, J.support.isClosed.isOpen_compl⟩) = ⊥)
-    (g : V ⟶ X') [IsAffine ((𝒦).obj V)] (t' : Γ((𝒦).obj V, ⊤))
-    (ht' : (J.comap ((𝒦).map g)).ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {t'}) :
+    (g : V ⟶ X') [AlgebraicGeometry.IsAffine ((𝒦).obj V)] (t' : Γ((𝒦).obj V, ⊤))
+    (ht' : (J.comap ((𝒦).map g)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {t'}) :
     IsPullback (F.map (pullback.fst g p).op) (F.map (pullback.fst g io).op)
       (F.map (pullback.fst (pullback.fst g p) (pullback.fst g io)).op)
       (F.map (pullback.snd (pullback.fst g p) (pullback.fst g io)).op) := by
   have hcomp : (𝒦).map (pullback.fst g io) =
       pullbackComparison 𝒦 g io ≫ pullback.fst ((𝒦).map g) ((𝒦).map io) :=
     (pullbackComparison_comp_fst 𝒦 g io).symm
-  have : IsClosedImmersion ((𝒦).map (pullback.fst g io)) := by
+  have : AlgebraicGeometry.IsClosedImmersion ((𝒦).map (pullback.fst g io)) := by
     rw [hcomp]
     infer_instance
-  have : LocallyOfFinitePresentation ((𝒦).map (pullback.fst g io)) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((𝒦).map (pullback.fst g io)) := by
     rw [hcomp]
     infer_instance
   have hcen := nonempty_overIso_exceptional _ hE
     (isPullback_toScheme_map (IsPullback.of_hasPullback g p).flip)
-  have hker' : ((𝒦).map (pullback.fst g io)).ker.comap (Scheme.Opens.ι
+  have hker' : ((𝒦).map (pullback.fst g io)).ker.comap (AlgebraicGeometry.Scheme.Opens.ι
       ⟨(((J.comap ((𝒦).map g)).support : Set _))ᶜ,
         (J.comap ((𝒦).map g)).support.isClosed.isOpen_compl⟩) = ⊥ := by
-    rw [hcomp, Scheme.Hom.ker_comp_of_isIso]
+    rw [hcomp, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
     rw [← preimage_compl_support_eq]
     exact comap_ker_pullback_fst_eq_bot ((𝒦).map io) _ hker ((𝒦).map g)
   have hshape := isOneGeneratorAlmostBlowUpModel_of_isClosedImmersion
@@ -287,8 +289,8 @@ private theorem eq_of_map_exceptional_of_map_closedImmersion (hZsh : IsZariskiSh
     (hb : IsAlmostBlowUpSquare I ((𝒦).map b))
     (hZ : Nonempty (Over.mk ((𝒦).map z) ≅ Over.mk I.subschemeι))
     (hsq : IsPullback ((𝒦).map e) ((𝒦).map p) ((𝒦).map z) ((𝒦).map b)) (io : X'' ⟶ X')
-    [IsClosedImmersion ((𝒦).map io)] [LocallyOfFinitePresentation ((𝒦).map io)]
-    (hker : ((𝒦).map io).ker.comap (Scheme.Opens.ι (X := (𝒦).obj X')
+    [AlgebraicGeometry.IsClosedImmersion ((𝒦).map io)] [AlgebraicGeometry.LocallyOfFinitePresentation ((𝒦).map io)]
+    (hker : ((𝒦).map io).ker.comap (AlgebraicGeometry.Scheme.Opens.ι (X := (𝒦).obj X')
       ⟨((I.comap ((𝒦).map b)).support : Set _)ᶜ,
         (I.comap ((𝒦).map b)).support.isClosed.isOpen_compl⟩) = ⊥)
     {x y : F.obj (op X')} (hxp : F.map p.op x = F.map p.op y)
@@ -298,7 +300,7 @@ private theorem eq_of_map_exceptional_of_map_closedImmersion (hZsh : IsZariskiSh
         F.map t₀.op x = F.map t₀.op y := fun u hu T t₀ a ht₀ ↦ by
     simpa using ((map_map_eq_map_map ht₀ x).trans
       ((congrArg (F.map a.op) hu).trans (map_map_eq_map_map ht₀ y).symm))
-  have hloc : (I.comap ((𝒦).map b)).IsLocallyGeneratedByAtMost 1 :=
+  have hloc : (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost (I.comap ((𝒦).map b)) 1) :=
     Scheme.IdealSheafData.isLocallyGeneratedByAtMost_one_of_isLocallyPrincipal _
       hb.exceptional_locallyPrincipal
   refine eq_of_isPullback_map_pullback hZsh io p (𝟙 X') hloc.openCover.{u, u + 1}
@@ -306,7 +308,7 @@ private theorem eq_of_map_exceptional_of_map_closedImmersion (hZsh : IsZariskiSh
     (fun _ ↦ Category.comp_id _) (fun i ↦ ?_) ?_ ?_
   · obtain ⟨hV, s, hs, hIs⟩ := hloc.openCover_spec i
     obtain ⟨t', ht'⟩ := Scheme.IdealSheafData.exists_eq_span_singleton_of_card_le_one s hs hIs
-    have : IsAffine ((𝒦).obj ((preZeroHypercoverOfOpenCover hloc.openCover.{u, u + 1}).X i)) :=
+    have : AlgebraicGeometry.IsAffine ((𝒦).obj ((preZeroHypercoverOfOpenCover hloc.openCover.{u, u + 1}).X i)) :=
       hV
     exact isPullback_baseChange_of_eq_span_singleton h3 p io _
       (nonempty_overIso_exceptional I hZ hsq) hker _ t' ht'
@@ -324,39 +326,39 @@ cartesian; and the closed immersion `X'' ⟶ X'`, an isomorphism away from the l
 exceptional subscheme `E` of `X'`, is affine locally on `X'` a square of Example 0EVG, which
 makes `F(X') ⟶ F(E) × F(X'')` injective. A chase concludes. -/
 private theorem isCartesianAt_of_eq_span_singleton (hZsh : IsZariskiSheaf B S hS F)
-    (h3 : IsOneGeneratorAlmostBlowUpSheaf B S hS F) (X : BigHOver B S hS) [IsAffine ((𝒦).obj X)]
+    (h3 : IsOneGeneratorAlmostBlowUpSheaf B S hS F) (X : BigHOver B S hS) [AlgebraicGeometry.IsAffine ((𝒦).obj X)]
     (I : ((𝒦).obj X).IdealSheafData) (t : Γ((𝒦).obj X, ⊤))
-    (ht : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {t}) : IsCartesianAt B S hS F X I := by
+    (ht : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {t}) : IsCartesianAt B S hS F X I := by
   intro X' Z E b z p e hb hZ hsq
   have hsq' : IsPullback e p z b := IsPullback.of_map_of_faithful 𝒦 hsq
-  have hIft : I.IsFiniteType :=
+  have hIft : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I) :=
     (Stacks.Flatness.finitePresentation_subschemeι_iff I).mp hb.center_finitePresentation
   -- the identity of the base is a modification with centre `I`
   have hid := isAlmostBlowUpSquare_id_of_eq_span_singleton ((𝒦).map z) I hZ t ht
   -- the common refinement of Stacks 0EVB
   obtain ⟨X'', b'', i₁, i₂, hb'', hi₁, hi₂, hi₁b, hi₂b, -, -⟩ :=
     exists_isAlmostBlowUpSquare_closedImmersion_to_both I hIft ((𝒦).map b) (𝟙 _) hb hid
-  have : IsClosedImmersion b'' := by rwa [← hi₂b, Category.comp_id]
-  have : IsClosedImmersion i₁ := hi₁
-  have : LocallyOfFinitePresentation b'' := hb''.finitePresentation.locallyOfFinitePresentation
-  have : LocallyOfFiniteType ((𝒦).map b) := by
+  have : AlgebraicGeometry.IsClosedImmersion b'' := by rwa [← hi₂b, Category.comp_id]
+  have : AlgebraicGeometry.IsClosedImmersion i₁ := hi₁
+  have : AlgebraicGeometry.LocallyOfFinitePresentation b'' := hb''.finitePresentation.locallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFiniteType ((𝒦).map b) := by
     have := hb.finitePresentation.locallyOfFinitePresentation
     infer_instance
-  have : LocallyOfFinitePresentation (i₁ ≫ (𝒦).map b) := by rw [hi₁b]; infer_instance
-  have : LocallyOfFinitePresentation i₁ := locallyOfFinitePresentation_of_comp i₁ ((𝒦).map b)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (i₁ ≫ (𝒦).map b) := by rw [hi₁b]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation i₁ := locallyOfFinitePresentation_of_comp i₁ ((𝒦).map b)
   have hsize : B.Contains X'' :=
     Scheme.size_lt_of_isClosedImmersion i₂ ((BigHOver.forget B S hS).obj X).property
   let X''o : BigHOver B S hS := objOver B S hS hsize i₁
   let io : X''o ⟶ X' := objOverHom B S hS hsize i₁
   have hKiob : (𝒦).map (io ≫ b) = b'' := by rw [Functor.map_comp]; exact hi₁b
-  have : IsClosedImmersion ((𝒦).map io) := hi₁
-  have : LocallyOfFinitePresentation ((𝒦).map io) := ‹LocallyOfFinitePresentation i₁›
+  have : AlgebraicGeometry.IsClosedImmersion ((𝒦).map io) := hi₁
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((𝒦).map io) := ‹AlgebraicGeometry.LocallyOfFinitePresentation i₁›
   have hS2 : IsPullback (pullback.fst p io) (pullback.snd p io) p io :=
     IsPullback.of_hasPullback p io
   -- the dominating square has the shape of Example 0EVG
   have hF1 : IsPullback (F.map z.op) (F.map (io ≫ b).op) (F.map (pullback.fst p io ≫ e).op)
       (F.map (pullback.snd p io).op) := by
-    refine h3 X X''o Z (pullback p io) (io ≫ b) z (pullback.snd p io) (pullback.fst p io ≫ e) I
+    refine h3 X X''o Z (Limits.pullback p io) (io ≫ b) z (pullback.snd p io) (pullback.fst p io ≫ e) I
       inferInstance (by rw [hKiob]; exact hb'') hZ
       (isPullback_toScheme_map (hS2.paste_horiz hsq')) ?_
     rw [hKiob]
@@ -388,21 +390,21 @@ is generated by at most `r` global sections is sent to a cartesian square, then 
 almost blowup square whose centre is locally generated by at most `r` sections. -/
 private theorem isCartesianAt_of_isLocallyGeneratedByAtMost (hZsh : IsZariskiSheaf B S hS F)
     (r : ℕ)
-    (haff : ∀ (X : BigHOver B S hS) [IsAffine ((𝒦).obj X)] (I : ((𝒦).obj X).IdealSheafData)
+    (haff : ∀ (X : BigHOver B S hS) [AlgebraicGeometry.IsAffine ((𝒦).obj X)] (I : ((𝒦).obj X).IdealSheafData)
       (s : Finset Γ((𝒦).obj X, ⊤)), s.card ≤ r →
-      I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s → IsCartesianAt B S hS F X I)
-    (X : BigHOver B S hS) (I : ((𝒦).obj X).IdealSheafData) (hI : I.IsLocallyGeneratedByAtMost r) :
+      I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s → IsCartesianAt B S hS F X I)
+    (X : BigHOver B S hS) (I : ((𝒦).obj X).IdealSheafData) (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost I r)) :
     IsCartesianAt B S hS F X I := by
   intro X' Z E b z p e hb hZ hsq
   have hsq' : IsPullback e p z b := IsPullback.of_map_of_faithful 𝒦 hsq
   refine isPullback_map_of_isPullback_map_pullback hZsh hsq'
-    (fun {V} (g : V ⟶ X) ↦ ∃ _ : IsAffine ((𝒦).obj V), ∃ s : Finset Γ((𝒦).obj V, ⊤),
-      s.card ≤ r ∧ (I.comap ((𝒦).map g)).ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s)
+    (fun {V} (g : V ⟶ X) ↦ ∃ _ : AlgebraicGeometry.IsAffine ((𝒦).obj V), ∃ s : Finset Γ((𝒦).obj V, ⊤),
+      s.card ≤ r ∧ (I.comap ((𝒦).map g)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s)
     ?_ hI.openCover.{u, u + 1} (fun i ↦ ?_) ?_
   · rintro V V' k g hV' - ⟨hV, s, hs, hIs⟩
     classical
     refine ⟨hV', s.image ((𝒦).map k).appTop.hom, Finset.card_image_le.trans hs, ?_⟩
-    rw [Functor.map_comp, Scheme.IdealSheafData.comap_comp,
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
       Scheme.IdealSheafData.ideal_comap_top_eq_span_image _ _ _ hIs, Finset.coe_image]
   · obtain ⟨hV, s, hs, hIs⟩ := hI.openCover_spec i
     exact ⟨hV, hV, s, hs, hIs⟩
@@ -430,35 +432,35 @@ private theorem span_image_eq_sup {R R' : Type*} [CommRing R] [CommRing R'] [Dec
 /-- The inverse image along a morphism of affine schemes of an ideal sheaf generated by a finite
 set containing `f₁` and `f₂` is generated by the images of `f₁`, `f₂` and of the remaining
 elements. -/
-private theorem ideal_comap_top_eq_span_pair_sup {X V : Scheme.{u}} [IsAffine X] [IsAffine V]
+private theorem ideal_comap_top_eq_span_pair_sup {X V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine V]
     [DecidableEq Γ(X, ⊤)] (I : X.IdealSheafData) (s : Finset Γ(X, ⊤))
-    (hIs : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
+    (hIs : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
     (hf₂ : f₂ ∈ s) (g : V ⟶ X) :
-    (I.comap g).ideal ⟨⊤, isAffineOpen_top _⟩ =
+    (I.comap g).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ =
       Ideal.span {g.appTop.hom f₁, g.appTop.hom f₂} ⊔
         Ideal.span (g.appTop.hom '' (((s.erase f₁).erase f₂ : Finset _) : Set _)) := by
   rw [Scheme.IdealSheafData.ideal_comap_top_eq_span_image I g s hIs, span_image_eq_sup _ s hf₁ hf₂]
 
 /-- The inverse image along a morphism of affine schemes of the ideal sheaf generated by `f₁` and
 `f₂` is generated by their images. -/
-private theorem ideal_comap_top_eq_span_pair {X V : Scheme.{u}} [IsAffine X] [IsAffine V]
+private theorem ideal_comap_top_eq_span_pair {X V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine V]
     (J : X.IdealSheafData) {f₁ f₂ : Γ(X, ⊤)}
-    (hJ : J.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (g : V ⟶ X) :
-    (J.comap g).ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {g.appTop.hom f₁, g.appTop.hom f₂} := by
+    (hJ : J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (g : V ⟶ X) :
+    (J.comap g).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {g.appTop.hom f₁, g.appTop.hom f₂} := by
   rw [Scheme.IdealSheafData.ideal_comap_top_eq_span_image J g {f₁, f₂} hJ, Set.image_pair]
 
 /-- Where `f₁` and `f₂` vanish, an ideal sheaf generated by a finite set containing them is
 generated by the images of the remaining elements. -/
-private theorem isLocallyGeneratedByAtMost_comap_of_vanish {X W : Scheme.{u}} [IsAffine X]
-    [IsAffine W] [DecidableEq Γ(X, ⊤)] (I J : X.IdealSheafData) (s : Finset Γ(X, ⊤))
-    (hIs : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
-    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (w : W ⟶ X)
+private theorem isLocallyGeneratedByAtMost_comap_of_vanish {X W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine W] [DecidableEq Γ(X, ⊤)] (I J : X.IdealSheafData) (s : Finset Γ(X, ⊤))
+    (hIs : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
+    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (w : W ⟶ X)
     (hw : J.comap w = ⊥) :
-    (I.comap w).IsLocallyGeneratedByAtMost ((s.erase f₁).erase f₂).card := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost (I.comap w) ((s.erase f₁).erase f₂).card) := by
   classical
-  have h0 : (J.comap w).ideal ⟨⊤, isAffineOpen_top _⟩ = ⊥ := by
+  have h0 : (J.comap w).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = ⊥ := by
     rw [hw]
-    exact congrFun Scheme.IdealSheafData.ideal_bot _
+    exact congrFun AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot _
   rw [ideal_comap_top_eq_span_pair J hJ w] at h0
   have h₁ : w.appTop.hom f₁ = 0 := (Submodule.eq_bot_iff _).mp h0 _ (Ideal.subset_span (by simp))
   have h₂ : w.appTop.hom f₂ = 0 := (Submodule.eq_bot_iff _).mp h0 _ (Ideal.subset_span (by simp))
@@ -470,37 +472,37 @@ private theorem isLocallyGeneratedByAtMost_comap_of_vanish {X W : Scheme.{u}} [I
 /-- Where the ideal sheaf generated by `f₁` and `f₂` is locally generated by one section, an ideal
 sheaf generated by a finite set containing them is locally generated by one section more than
 the remaining elements. -/
-private theorem isLocallyGeneratedByAtMost_comap_of_pair_le_one {X Y : Scheme.{u}} [IsAffine X]
+private theorem isLocallyGeneratedByAtMost_comap_of_pair_le_one {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     [DecidableEq Γ(X, ⊤)] (I J : X.IdealSheafData) (s : Finset Γ(X, ⊤))
-    (hIs : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
-    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (m : Y ⟶ X)
-    (hm : (J.comap m).IsLocallyGeneratedByAtMost 1) :
-    (I.comap m).IsLocallyGeneratedByAtMost (((s.erase f₁).erase f₂).card + 1) := by
+    (hIs : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
+    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (m : Y ⟶ X)
+    (hm : (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost (J.comap m) 1)) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost (I.comap m) (((s.erase f₁).erase f₂).card + 1)) := by
   classical
   intro y
   obtain ⟨U, hyU, s12, hs12, h12⟩ := hm y
-  have : IsAffine U.val.toScheme := U.property
+  have : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
   let g : U.val.toScheme ⟶ X := U.val.ι ≫ m
   refine ⟨U, hyU, s12 ∪ ((s.erase f₁).erase f₂).image g.appTop.hom,
     (Finset.card_union_le _ _).trans ?_, ?_⟩
   · have := Finset.card_image_le (s := (s.erase f₁).erase f₂) (f := g.appTop.hom)
     omega
-  · rw [← Scheme.IdealSheafData.comap_comp, ideal_comap_top_eq_span_pair_sup I s hIs hf₁ hf₂ g,
-      ← ideal_comap_top_eq_span_pair J hJ g, Scheme.IdealSheafData.comap_comp, h12,
+  · rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ideal_comap_top_eq_span_pair_sup I s hIs hf₁ hf₂ g,
+      ← ideal_comap_top_eq_span_pair J hJ g, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, h12,
       Finset.coe_union, Finset.coe_image, Ideal.span_union]
 
 /-- Over the modification of an almost blowup square with centre generated by a finite set
 containing `f₁` and `f₂`, the ideal sheaf generated by `f₁` and `f₂` is locally generated by one
 section more than the remaining elements. -/
-private theorem isLocallyGeneratedByAtMost_comap_pair {X X' : Scheme.{u}} [IsAffine X]
+private theorem isLocallyGeneratedByAtMost_comap_pair {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     [DecidableEq Γ(X, ⊤)] (I J : X.IdealSheafData) (s : Finset Γ(X, ⊤))
-    (hIs : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
-    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (m : X' ⟶ X)
+    (hIs : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
+    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (m : X' ⟶ X)
     (hb : IsAlmostBlowUpSquare I m) :
-    (J.comap m).IsLocallyGeneratedByAtMost (((s.erase f₁).erase f₂).card + 1) := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost (J.comap m) (((s.erase f₁).erase f₂).card + 1)) := by
   rcases Nat.eq_zero_or_pos ((s.erase f₁).erase f₂).card with h | h
   · have hJI : J = I := by
-      apply Scheme.IdealSheafData.ext_of_isAffine
+      apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
       rw [hJ, hIs]
       congr 1
       rw [coe_eq_pair_union s hf₁ hf₂, Finset.card_eq_zero.mp h, Finset.coe_empty,
@@ -513,13 +515,13 @@ private theorem isLocallyGeneratedByAtMost_comap_pair {X X' : Scheme.{u}} [IsAff
 
 /-- Where an ideal sheaf generated by a finite set containing `f₁` and `f₂` vanishes, so does the
 ideal sheaf generated by `f₁` and `f₂`. -/
-private theorem isLocallyGeneratedByAtMost_comap_pair_of_comap_eq_bot {X W : Scheme.{u}}
-    [IsAffine X] (I J : X.IdealSheafData) (s : Finset Γ(X, ⊤))
-    (hIs : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
-    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (w : W ⟶ X)
-    (hw : I.comap w = ⊥) (n : ℕ) : (J.comap w).IsLocallyGeneratedByAtMost n := by
+private theorem isLocallyGeneratedByAtMost_comap_pair_of_comap_eq_bot {X W : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (I J : X.IdealSheafData) (s : Finset Γ(X, ⊤))
+    (hIs : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s) {f₁ f₂ : Γ(X, ⊤)} (hf₁ : f₁ ∈ s)
+    (hf₂ : f₂ ∈ s) (hJ : J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂}) (w : W ⟶ X)
+    (hw : I.comap w = ⊥) (n : ℕ) : (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost (J.comap w) n) := by
   have hle : J ≤ I := by
-    refine Scheme.IdealSheafData.le_of_isAffine ?_
+    refine AlgebraicGeometry.Scheme.IdealSheafData.le_of_isAffine ?_
     rw [hJ, hIs]
     refine Ideal.span_le.mpr ?_
     intro x hx
@@ -527,7 +529,7 @@ private theorem isLocallyGeneratedByAtMost_comap_pair_of_comap_eq_bot {X W : Sch
     · exact Ideal.subset_span hf₁
     · exact Ideal.subset_span hf₂
   have hbot : J.comap w = ⊥ :=
-    le_bot_iff.mp ((Scheme.IdealSheafData.comap_mono _ hle).trans hw.le)
+    le_bot_iff.mp ((AlgebraicGeometry.Scheme.IdealSheafData.comap_mono _ hle).trans hw.le)
   rw [hbot]
   exact Scheme.IdealSheafData.isLocallyGeneratedByAtMost_bot _
 
@@ -535,14 +537,14 @@ private theorem isLocallyGeneratedByAtMost_comap_pair_of_comap_eq_bot {X W : Sch
 in the site, with centre the ideal sheaf generated by `f₁, f₂`, and is sent to a cartesian square,
 granted condition (4) of Stacks 0EVI. -/
 private theorem exists_twoGeneratorSquare (h4 : IsTwoGeneratorAlmostBlowUpSheaf B S hS F)
-    (X : BigHOver B S hS) [IsAffine ((𝒦).obj X)] (f₁ f₂ : Γ((𝒦).obj X, ⊤)) :
+    (X : BigHOver B S hS) [AlgebraicGeometry.IsAffine ((𝒦).obj X)] (f₁ f₂ : Γ((𝒦).obj X, ⊤)) :
     ∃ (J : ((𝒦).obj X).IdealSheafData) (Y Z₁ : BigHOver B S hS) (b₁ : Y ⟶ X) (z₁ : Z₁ ⟶ X),
-      J.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂} ∧
+      J.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂} ∧
       IsAlmostBlowUpSquare J ((𝒦).map b₁) ∧
-      Nonempty (Over.mk ((𝒦).map z₁) ≅ Over.mk J.subschemeι) ∧ IsAffine ((𝒦).obj Z₁) ∧
+      Nonempty (Over.mk ((𝒦).map z₁) ≅ Over.mk J.subschemeι) ∧ AlgebraicGeometry.IsAffine ((𝒦).obj Z₁) ∧
       IsPullback (F.map z₁.op) (F.map b₁.op) (F.map (pullback.fst z₁ b₁).op)
         (F.map (pullback.snd z₁ b₁).op) := by
-  let iX : (𝒦).obj X ≅ Spec (.of Γ((𝒦).obj X, ⊤)) := ((𝒦).obj X).isoSpec
+  let iX : (𝒦).obj X ≅ AlgebraicGeometry.Spec (.of Γ((𝒦).obj X, ⊤)) := ((𝒦).obj X).isoSpec
   let := (Stacks.AlmostBlowUp.twoGeneratorSquare Γ((𝒦).obj X, ⊤) f₁ f₂).modificationGraded
   let bm := Stacks.AlmostBlowUp.modificationToBase Γ((𝒦).obj X, ⊤) f₁ f₂
   let Im := Stacks.AlmostBlowUp.centerIdealSheaf Γ((𝒦).obj X, ⊤) f₁ f₂
@@ -551,17 +553,17 @@ private theorem exists_twoGeneratorSquare (h4 : IsTwoGeneratorAlmostBlowUpSheaf 
   let I12 := Im.comap iX.hom
   have hb1s : IsAlmostBlowUpSquare I12 (pullback.fst iX.hom bm) :=
     isAlmostBlowUpSquare_baseChange Im bm iX.hom hm
-  have hI12 : I12.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {f₁, f₂} := by
-    change ((Scheme.IdealSheafData.ofIdealTop ((Ideal.span {f₁, f₂}).map
-      (Scheme.ΓSpecIso Γ((𝒦).obj X, ⊤)).inv.hom)).comap ((𝒦).obj X).isoSpec.hom).ideal _ = _
+  have hI12 : I12.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {f₁, f₂} := by
+    change ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop ((Ideal.span {f₁, f₂}).map
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ((𝒦).obj X, ⊤)).inv.hom)).comap ((𝒦).obj X).isoSpec.hom).ideal _ = _
     rw [Scheme.IdealSheafData.comap_isoSpec_hom_ofIdealTop]
-    exact Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply _
-  have hXsize : ((𝒦).obj X).size < B.cutoff := ((BigHOver.forget B S hS).obj X).property
-  have : LocallyOfFiniteType (pullback.fst iX.hom bm) := by
+    exact AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply _
+  have hXsize : (AlgebraicGeometry.Scheme.size ((𝒦).obj X)) < B.cutoff := ((BigHOver.forget B S hS).obj X).property
+  have : AlgebraicGeometry.LocallyOfFiniteType (pullback.fst iX.hom bm) := by
     have := hb1s.finitePresentation.locallyOfFinitePresentation
     infer_instance
-  have : QuasiCompact (pullback.fst iX.hom bm) := hb1s.finitePresentation.quasiCompact
-  have hYsize : B.Contains (pullback iX.hom bm) :=
+  have : AlgebraicGeometry.QuasiCompact (pullback.fst iX.hom bm) := hb1s.finitePresentation.quasiCompact
+  have hYsize : B.Contains (Limits.pullback iX.hom bm) :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.fst iX.hom bm) hXsize
   have hZ1size : B.Contains I12.subscheme :=
     Scheme.size_lt_of_isClosedImmersion I12.subschemeι hXsize
@@ -581,9 +583,9 @@ private theorem exists_twoGeneratorSquare (h4 : IsTwoGeneratorAlmostBlowUpSheaf 
     exact ⟨Γ((𝒦).obj X, ⊤), inferInstance, f₁, f₂, iX,
       @asIso _ _ _ _ (pullback.snd iX.hom bm) hsndIso,
       (Over.forget _).mapIso eZ, pullback.condition, (Over.w eZ.hom).symm⟩
-  have : IsAffine I12.subscheme := isAffine_of_isAffineHom I12.subschemeι
+  have : AlgebraicGeometry.IsAffine I12.subscheme := AlgebraicGeometry.isAffine_of_isAffineHom I12.subschemeι
   exact ⟨I12, Y, Z1, b1, z1, hI12, hb1s, hZ1, this,
-    h4 X Y Z1 (pullback z1 b1) b1 z1 (pullback.snd z1 b1) (pullback.fst z1 b1) I12
+    h4 X Y Z1 (Limits.pullback z1 b1) b1 z1 (pullback.snd z1 b1) (pullback.fst z1 b1) I12
       inferInstance hb1s hZ1 (isPullback_toScheme_map (IsPullback.of_hasPullback z1 b1)) hshape⟩
 
 /-- Two sections over `X` which agree over the centre and over the modification of a square agree
@@ -683,10 +685,10 @@ the base changes of the square of Example 0EVH to `X'` and to `Z`, cartesian; a 
 private theorem isCartesianAt_of_two_le_card (h4 : IsTwoGeneratorAlmostBlowUpSheaf B S hS F)
     (r : ℕ)
     (IH : ∀ (X : BigHOver B S hS) (I : ((𝒦).obj X).IdealSheafData),
-      I.IsLocallyGeneratedByAtMost (r + 1) → IsCartesianAt B S hS F X I)
-    (X : BigHOver B S hS) [IsAffine ((𝒦).obj X)] (I : ((𝒦).obj X).IdealSheafData)
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost I (r + 1)) → IsCartesianAt B S hS F X I)
+    (X : BigHOver B S hS) [AlgebraicGeometry.IsAffine ((𝒦).obj X)] (I : ((𝒦).obj X).IdealSheafData)
     (s : Finset Γ((𝒦).obj X, ⊤)) (hs : s.card ≤ r + 2) (h2 : 2 ≤ s.card)
-    (hIs : I.ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span s) : IsCartesianAt B S hS F X I := by
+    (hIs : I.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span s) : IsCartesianAt B S hS F X I := by
   classical
   intro X' Z E b z p e hb hZ hsq
   have hsq' : IsPullback e p z b := IsPullback.of_map_of_faithful 𝒦 hsq
@@ -708,9 +710,9 @@ private theorem isCartesianAt_of_two_le_card (h4 : IsTwoGeneratorAlmostBlowUpShe
       (Scheme.IdealSheafData.isLocallyGeneratedByAtMost_one_of_isLocallyPrincipal _
         hb1s.exceptional_locallyPrincipal)).mono (by omega)))
   -- over the exceptional corner `E₁` of the square of Example 0EVH
-  have hlocE1 : (I.comap ((𝒦).map (pullback.snd z1 b1 ≫ b1))).IsLocallyGeneratedByAtMost
-      (r + 1) := by
-    rw [← pullback.condition, Functor.map_comp, Scheme.IdealSheafData.comap_comp]
+  have hlocE1 : (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost (I.comap ((𝒦).map (pullback.snd z1 b1 ≫ b1)))
+      (r + 1)) := by
+    rw [← pullback.condition, Functor.map_comp, AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact (hlocZ1.comap ((𝒦).map (pullback.fst z1 b1))).mono (by omega)
   have hC := isPullback_baseChange_of_isCartesianAt b z I hb hZ (pullback.snd z1 b1 ≫ b1)
     (IH _ _ hlocE1)
@@ -733,7 +735,7 @@ private theorem isCartesianAt_of_isLocallyGeneratedByAtMost_of_conditions
     (hZsh : IsZariskiSheaf B S hS F) (h3 : IsOneGeneratorAlmostBlowUpSheaf B S hS F)
     (h4 : IsTwoGeneratorAlmostBlowUpSheaf B S hS F) (r : ℕ) :
     ∀ (X : BigHOver B S hS) (I : ((𝒦).obj X).IdealSheafData),
-      I.IsLocallyGeneratedByAtMost r → IsCartesianAt B S hS F X I := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsLocallyGeneratedByAtMost I r) → IsCartesianAt B S hS F X I := by
   induction r with
   | zero =>
     refine isCartesianAt_of_isLocallyGeneratedByAtMost hZsh 0 fun X _ I s hs hIs ↦ ?_
@@ -760,9 +762,9 @@ generated by a bounded number of sections, and the claim proved by induction on 
 applies. Condition (2) is not used. -/
 theorem generatorAlmostBlowUpSquaresSuffice : GeneratorAlmostBlowUpSquaresSuffice.{u, v} := by
   intro B S hS F hZsh _ h3 h4 X X' Z E b z p e I hX hb hZ hsq
-  have : IsAffine ((BigHOver.toScheme B S hS).obj X) := hX
+  have : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj X) := hX
   obtain ⟨s, hs⟩ := (Stacks.Flatness.finitePresentation_subschemeι_iff I).mp
-    hb.center_finitePresentation ⟨⊤, isAffineOpen_top _⟩
+    hb.center_finitePresentation ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   exact BigHOver.isCartesianAt_of_isLocallyGeneratedByAtMost_of_conditions hZsh h3 h4 s.card X I
     (Scheme.IdealSheafData.isLocallyGeneratedByAtMost_of_isAffine I _ s le_rfl hs.symm)
     X' Z E b z p e hb hZ hsq
@@ -784,7 +786,7 @@ Condition (2) in the source's equalizer form is
 -/
 @[stacks 0EVI]
 theorem isSheaf_iff_zariski_and_flatProper_and_generatorSquares
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigHOver B S hS)ᵒᵖ ⥤ Type v) :
     Presheaf.IsSheaf (BigHOver.topology B S hS) F ↔
       (BigHOver.IsZariskiSheaf B S hS F ∧
@@ -799,3 +801,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

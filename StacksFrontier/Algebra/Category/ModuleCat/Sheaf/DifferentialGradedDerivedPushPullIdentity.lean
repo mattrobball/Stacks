@@ -59,13 +59,15 @@ universal property of the localization, so they are proved by uniqueness of the 
 * [Stacks Project, Tag 0FTR](https://stacks.math.columbia.edu/tag/0FTR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe t a b m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -199,3 +201,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

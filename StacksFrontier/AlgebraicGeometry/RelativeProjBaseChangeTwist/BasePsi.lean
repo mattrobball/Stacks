@@ -25,7 +25,7 @@ of `ψ₀(a)`.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 
 universe u
 

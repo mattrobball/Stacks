@@ -39,13 +39,15 @@ and the family is isomorphic to the family `AlgebraicGeometry.curveFamilyOfSchem
 * [Stacks Project, Tag 0D4Z](https://stacks.math.columbia.edu/tag/0D4Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -78,7 +80,7 @@ def isoMk {F G : CurveFamily B hZ} (β : F.base ≅ G.base) (ε : F.total ≅ G.
 each of its points: over the spectrum of a field the relative dimension of the structure morphism
 at a point is the dimension of the total space there. -/
 theorem dimensionAtPoint_total_le_one_of_base_eq {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (F : CurveFamily B hZ)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (F : CurveFamily B hZ)
     (hF : F.base = integerSiteObject B hZ hK) (x : Space.points B integerBase hZ F.total.obj) :
     Space.dimensionAtPoint B integerBase hZ F.total.obj F.total.property x ≤ 1 := by
   cases F with
@@ -86,7 +88,7 @@ theorem dimensionAtPoint_total_le_one_of_base_eq {K : Type u} [Field K]
   change base = _ at hF
   subst hF
   let p : Space.FieldValuedPoint B integerBase hZ (yoneda.obj (integerSiteObject B hZ hK)) :=
-    ⟨K, hK, specULiftZIsTerminal.from _, 𝟙 _⟩
+    ⟨K, hK, AlgebraicGeometry.specULiftZIsTerminal.from _, 𝟙 _⟩
   obtain ⟨e, he, hx⟩ := hrel x
   have h := (Space.relativeDimensionAt_fieldTarget_iff_dimensionAtPoint B integerBase hZ
     total.property p toBase.hom x e).1 hx
@@ -101,9 +103,9 @@ structure morphism is, and of dimension at most one because the relative dimensi
 the dimension; the family is isomorphic to the family `AlgebraicGeometry.curveFamilyOfScheme` of
 `X ⟶ Spec K`. -/
 theorem exists_iso_curveFamilyOfScheme_of_base_eq {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (F : CurveFamily B hZ)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (F : CurveFamily B hZ)
     (hF : F.base = integerSiteObject B hZ hK) :
-    ∃ (X : Over (Spec (.of K))) (_ : IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
+    ∃ (X : Over (AlgebraicGeometry.Spec (.of K))) (_ : AlgebraicGeometry.IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1),
       Nonempty (F ≅ curveFamilyOfScheme X B hZ hK hdim) := by
   have hrep := F.isRepresentable_total_of_base_eq (K := K)
     (congrArg (BigFppfOver.toScheme B integerBase hZ).obj hF)
@@ -115,15 +117,15 @@ theorem exists_iso_curveFamilyOfScheme_of_base_eq {K : Type u} [Field K]
   obtain ⟨T, ⟨e⟩⟩ : ∃ T : BigFppfOver B integerBase hZ, Nonempty (total ≅ schemeSpace T) :=
     ⟨total.obj.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso total.obj.reprW.symm⟩⟩
   obtain ⟨⟨T, hT⟩, ⟨⟨⟩⟩, tHom⟩ := T
-  obtain rfl : tHom = ObjectProperty.homMk (specULiftZIsTerminal.from _) :=
-    ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _)
+  obtain rfl : tHom = ObjectProperty.homMk (AlgebraicGeometry.specULiftZIsTerminal.from _) :=
+    ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
   replace e : total ≅ schemeSpace (integerSiteObject B hZ hT) := e
   obtain ⟨g, hg⟩ : ∃ g : integerSiteObject B hZ hT ⟶ integerSiteObject B hZ hK,
       schemeSpaceMap g = e.inv ≫ toBase :=
     ⟨(schemeSpaceFunctorFullyFaithful _ _).preimage _,
       (schemeSpaceFunctorFullyFaithful _ _).map_preimage _⟩
-  let X : Over (Spec (.of K)) := Over.mk ((BigFppfOver.toScheme B integerBase hZ).map g)
-  have hXp : IsProper X.hom := by
+  let X : Over (AlgebraicGeometry.Spec (.of K)) := Over.mk ((BigFppfOver.toScheme B integerBase hZ).map g)
+  have hXp : AlgebraicGeometry.IsProper X.hom := by
     have h₁ : Space.IsProper B integerBase hZ (yoneda.map g) := by
       have : IsIso e.inv.hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).map e.inv))
       rw [show yoneda.map g = e.inv.hom ≫ toBase.hom from congrArg (fun φ => φ.hom) hg]
@@ -131,14 +133,14 @@ theorem exists_iso_curveFamilyOfScheme_of_base_eq {K : Type u} [Field K]
         total.property (isAlgebraicSpace_yoneda B integerBase hZ _) e.inv.hom toBase.hom
         (Space.isProper_of_isIso B integerBase hZ e.inv.hom) hproper
     have : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B integerBase hZ)).IsStableUnderBaseChange :=
       ⟨fun hsq hg ↦ MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (P := @_root_.AlgebraicGeometry.IsProper)
         (hsq.map (BigFppfOver.toScheme B integerBase hZ)) hg⟩
     exact (MorphismProperty.relative_map_iff (F := yoneda)
       (P := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsProper.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B integerBase hZ))).mp
       ((Space.presheaf_isProper_iff B integerBase hZ (yoneda.map g)
         (isAlgebraicSpace_yoneda B integerBase hZ _) (isAlgebraicSpace_yoneda B integerBase hZ _)
@@ -161,3 +163,4 @@ theorem exists_iso_curveFamilyOfScheme_of_base_eq {K : Type u} [Field K]
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

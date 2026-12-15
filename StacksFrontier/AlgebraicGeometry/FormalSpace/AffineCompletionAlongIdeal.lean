@@ -102,9 +102,10 @@ as `Spec A` does.
 * [Stacks Project, Tag 0GXF](https://stacks.math.columbia.edu/tag/0GXF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -547,7 +548,7 @@ public def completionAlongIdeal (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
     {A : Type u} [CommRing A] (f : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
     (I : Ideal A) : FppfSheaf B S hS :=
   colimit (infinitesimalNeighbourhoodDiagram B S hS f hA I ⋙
-    BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
 private theorem isThickening_infinitesimalNeighbourhood_map (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) {A : Type u} [CommRing A] (f : Spec (.of A) ⟶ S)
@@ -605,7 +606,7 @@ public theorem isCountablyIndexed_completionAlongIdeal (B : BigFppfSite.{u}) (S 
     fun ⦃_ _⦄ g ↦ isThickening_infinitesimalNeighbourhood_map B S hS f hA I (e.map g),
     ⟨(Functor.Final.colimitIso e (infinitesimalNeighbourhoodDiagram B S hS f hA I ⋙
       BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))).symm⟩⟩
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))).symm⟩⟩
 
 end Geometry
 
@@ -803,7 +804,7 @@ public def completionAlongIdealIsoFormalSpectrum (B : BigFppfSite.{u}) (S : Sche
   HasColimit.isoOfNatIso (Functor.isoWhiskerRight
       (infinitesimalNeighbourhoodDiagramIso B S hS f hA I)
       (BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ≪≫
     Functor.Final.colimitIso (adicCompletionKernelIndex I).monotone.functor
       (formalSpectrumDiagram (adicCompletionQuotientSystem B S hS f hA I))
 
@@ -956,3 +957,4 @@ end FinitelyGenerated
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

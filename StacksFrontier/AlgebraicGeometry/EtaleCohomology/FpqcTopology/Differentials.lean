@@ -40,13 +40,15 @@ identification of the sections of the structure sheaf of an affine scheme with i
 * [Stacks Project, Tag 03O2](https://stacks.math.columbia.edu/tag/03O2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The derivative of the polynomial ring in one variable, transported along ring equivalences
 identifying an algebra with a polynomial algebra in one variable over its base. -/
@@ -122,7 +124,7 @@ private theorem faithfullyFlat_frobenius (R : Type u) [CommRing R] [IsDomain R]
 
 /-- A section of a sheaf of abelian groups which restricts to zero along a morphism generating a
 covering sieve is zero. -/
-private theorem _root_.CategoryTheory.Presheaf.IsSheaf.eq_zero_of_map_eq_zero {C : Type*}
+private theorem _root_.Stacks.CategoryTheory.Presheaf.IsSheaf.eq_zero_of_map_eq_zero {C : Type*}
     [Category C] {J : GrothendieckTopology C} {F : Cᵒᵖ ⥤ AddCommGrpCat.{0}}
     (hF : Presheaf.IsSheaf J F) {X Y : C} {g : Y ⟶ X}
     (hg : Sieve.generate (Presieve.singleton g) ∈ J X)
@@ -147,7 +149,7 @@ private theorem _root_.CategoryTheory.Presheaf.IsSheaf.eq_zero_of_map_eq_zero {C
 /-- The map on global sections of relative differentials induced by a morphism `g` over `S` kills
 the universal differential of a global function `a` whenever it kills that of the pullback of
 `a` along `g`. -/
-private theorem differentialSectionsMap_d_eq_zero {S : Scheme.{u}} {X Y : Over S} (g : X ⟶ Y)
+private theorem differentialSectionsMap_d_eq_zero {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} (g : X ⟶ Y)
     {a : Γ(Y.left, ⊤)}
     (ha : (Scheme.Hom.universalRelativeDerivation X.hom).d (g.left.appTop.hom a) = 0) :
     differentialSectionsMap g ((Scheme.Hom.universalRelativeDerivation Y.hom).d a) = 0 := by
@@ -156,7 +158,7 @@ private theorem differentialSectionsMap_d_eq_zero {S : Scheme.{u}} {X Y : Over S
     _).mpr rfl ⊤ a).trans ha
   let N : Y.left.Modules := Scheme.Hom.relativeDifferentials Y.hom
   let M : X.left.Modules := Scheme.Hom.relativeDifferentials X.hom
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction g.left
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g.left
   change (((adj.homEquiv N M
     (Scheme.Hom.relativeDifferentialsMap g.left Y.hom X.hom (𝟙 S) hcomm)).val.app
       (Opposite.op ⊤)).hom ((Scheme.Hom.universalRelativeDerivation Y.hom).d a)) = 0 at hzero
@@ -170,28 +172,28 @@ private theorem differentialSectionsMap_d_eq_zero {S : Scheme.{u}} {X Y : Over S
 /-- The relative differential `du` of the affine line `Spec 𝔽ₚ[u]` over `Spec 𝔽ₚ` is nonzero. -/
 private theorem universalRelativeDerivation_d_X_ne_zero (p : ℕ) [Fact p.Prime] :
     (Scheme.Hom.universalRelativeDerivation
-      (Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) (Polynomial (ZMod p)))))).d
-        ((Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ZMod p)))).commRingCatIsoToRingEquiv.symm
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) (Polynomial (ZMod p)))))).d
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ZMod p)))).commRingCatIsoToRingEquiv.symm
           Polynomial.X) ≠ 0 := by
   let P := Polynomial (ZMod p)
-  let S : Scheme := Spec (.of (ZMod p))
-  let X : Scheme := Spec (.of P)
-  let b : X ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) P))
+  let S : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of (ZMod p))
+  let X : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of P)
+  let b : X ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) P))
   have hUV : (⊤ : X.Opens) ≤ b ⁻¹ᵁ (⊤ : S.Opens) := by simp
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (b.appLE ⊤ ⊤ hUV).hom.toAlgebra
   obtain ⟨e, he⟩ :=
     Stacks.AlgebraicGeometry.AffineDifferentialsIso.existsUnique_affineDifferentialsIso b
-      (isAffineOpen_top X) hUV (isAffineOpen_top S)
+      (AlgebraicGeometry.isAffineOpen_top X) hUV (AlgebraicGeometry.isAffineOpen_top S)
   let eS : Γ(S, ⊤) ≃+* ZMod p :=
-    (Scheme.ΓSpecIso (CommRingCat.of (ZMod p))).commRingCatIsoToRingEquiv
-  let eX : Γ(X, ⊤) ≃+* P := (Scheme.ΓSpecIso (CommRingCat.of P)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ZMod p))).commRingCatIsoToRingEquiv
+  let eX : Γ(X, ⊤) ≃+* P := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P)).commRingCatIsoToRingEquiv
   let a : Γ(X, ⊤) := eX.symm Polynomial.X
   have halg (r : Γ(S, ⊤)) :
       eX (algebraMap Γ(S, ⊤) Γ(X, ⊤) r) = algebraMap (ZMod p) P (eS r) := by
-    change (Scheme.ΓSpecIso (CommRingCat.of P)).hom.hom (b.appTop.hom r) =
-      (algebraMap (ZMod p) P) ((Scheme.ΓSpecIso (CommRingCat.of (ZMod p))).hom.hom r)
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P)).hom.hom (b.appTop.hom r) =
+      (algebraMap (ZMod p) P) ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ZMod p))).hom.hom r)
     exact congrArg (fun f : CommRingCat.Hom _ _ => f.hom r)
-      (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap (ZMod p) P)))
+      (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap (ZMod p) P)))
   have hΩd : CommRingCat.KaehlerDifferential.d (f := b.appLE ⊤ ⊤ hUV) a ≠ 0 :=
     kaehlerDifferential_D_ne_zero eS eX halg
   intro hz
@@ -202,28 +204,28 @@ private theorem universalRelativeDerivation_d_X_ne_zero (p : ℕ) [Fact p.Prime]
 differential `du`, since it sends `u` to `u ^ p` and `d(u ^ p) = p u ^ (p - 1) du = 0`. -/
 private theorem universalRelativeDerivation_d_frobenius_X (p : ℕ) [Fact p.Prime] :
     (Scheme.Hom.universalRelativeDerivation
-      (Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) (Polynomial (ZMod p)))))).d
-        ((Spec.map (CommRingCat.ofHom (frobenius (Polynomial (ZMod p)) p))).appTop.hom
-          ((Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ZMod p)))).commRingCatIsoToRingEquiv.symm
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) (Polynomial (ZMod p)))))).d
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobenius (Polynomial (ZMod p)) p))).appTop.hom
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Polynomial (ZMod p)))).commRingCatIsoToRingEquiv.symm
             Polynomial.X)) = 0 := by
   let P := Polynomial (ZMod p)
-  let S : Scheme := Spec (.of (ZMod p))
-  let X : Scheme := Spec (.of P)
-  let φ : X ⟶ X := Spec.map (CommRingCat.ofHom (frobenius P p))
-  let b : X ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) P))
+  let S : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of (ZMod p))
+  let X : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of P)
+  let φ : X ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobenius P p))
+  let b : X ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) P))
   have hUV : (⊤ : X.Opens) ≤ b ⁻¹ᵁ (⊤ : S.Opens) := by simp
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (b.appLE ⊤ ⊤ hUV).hom.toAlgebra
   obtain ⟨e, he⟩ :=
     Stacks.AlgebraicGeometry.AffineDifferentialsIso.existsUnique_affineDifferentialsIso b
-      (isAffineOpen_top X) hUV (isAffineOpen_top S)
-  let eX : Γ(X, ⊤) ≃+* P := (Scheme.ΓSpecIso (CommRingCat.of P)).commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.isAffineOpen_top X) hUV (AlgebraicGeometry.isAffineOpen_top S)
+  let eX : Γ(X, ⊤) ≃+* P := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P)).commRingCatIsoToRingEquiv
   let a : Γ(X, ⊤) := eX.symm Polynomial.X
   change (Scheme.Hom.universalRelativeDerivation b).d ((φ.appTop).hom a) = 0
   have hphi : (φ.appTop).hom a = a ^ p := by
     apply eX.injective
     rw [show eX ((φ.appTop).hom a) = (frobenius P p) (eX a) from
       congrArg (fun f : CommRingCat.Hom _ _ => f.hom a)
-        (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (frobenius P p))), map_pow, frobenius_def]
+        (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (frobenius P p))), map_pow, frobenius_def]
   have hp : (p : Γ(X, ⊤)) = 0 := eX.injective (by simp)
   have hΩphi :
       CommRingCat.KaehlerDifferential.d (f := b.appLE ⊤ ⊤ hUV) ((φ.appTop).hom a) = 0 := by
@@ -239,35 +241,35 @@ to the global sections of its sheaf of relative differentials is not a sheaf for
 topology. -/
 @[stacks 03O2 "not_fpqc_sheaf"]
 theorem relativeDifferentialsPresheaf_not_isSheaf_fpqc (p : ℕ) [Fact p.Prime] :
-    ¬ Presheaf.IsSheaf (Scheme.fpqcTopology.over (Spec (.of (ZMod p))))
-      (relativeDifferentialsPresheaf (Spec (.of (ZMod p)))).functor := by
+    ¬ Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over (AlgebraicGeometry.Spec (.of (ZMod p))))
+      (relativeDifferentialsPresheaf (AlgebraicGeometry.Spec (.of (ZMod p)))).functor := by
   let P := Polynomial (ZMod p)
-  let S : Scheme := Spec (.of (ZMod p))
-  let X : Scheme := Spec (.of P)
-  let φ : X ⟶ X := Spec.map (CommRingCat.ofHom (frobenius P p))
-  let b : X ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) P))
+  let S : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of (ZMod p))
+  let X : AlgebraicGeometry.Scheme := AlgebraicGeometry.Spec (.of P)
+  let φ : X ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobenius P p))
+  let b : X ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) P))
   have hbase : φ ≫ b = b := by
-    simpa only [CommRingCat.ofHom_comp, Spec.map_comp, φ, b] using
-      congrArg Spec.map (congrArg CommRingCat.ofHom (RingHom.ext_zmod
+    simpa only [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, φ, b] using
+      congrArg AlgebraicGeometry.Spec.map (congrArg CommRingCat.ofHom (RingHom.ext_zmod
         ((frobenius P p).comp (algebraMap (ZMod p) P)) (algebraMap (ZMod p) P)))
   let Xover : Over S := Over.mk b
   let g : Xover ⟶ Xover := Over.homMk φ hbase
-  have hcover : Presieve.singleton φ ∈ Scheme.fpqcPrecoverage X :=
+  have hcover : Presieve.singleton φ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X :=
     (singleton_specMap_mem_fpqcPrecoverage_iff_faithfullyFlat (frobenius P p)).2
       (faithfullyFlat_frobenius P p (Fact.out : p.Prime).pos)
   have hC : Sieve.ofArrows (X := Xover) (I := PUnit.{1}) (fun _ => Xover) (fun _ => g) ∈
-      (Scheme.fpqcTopology.over S) Xover := by
+      (AlgebraicGeometry.Scheme.fpqcTopology.over S) Xover := by
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
     simpa [Xover, g, φ, Sieve.ofArrows, Presieve.ofArrows_pUnit] using
       Precoverage.generate_mem_toGrothendieck hcover
-  have hg : Sieve.generate (Presieve.singleton g) ∈ (Scheme.fpqcTopology.over S) Xover := by
+  have hg : Sieve.generate (Presieve.singleton g) ∈ (AlgebraicGeometry.Scheme.fpqcTopology.over S) Xover := by
     simpa [Sieve.ofArrows, Presieve.ofArrows_pUnit] using hC
   let F : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{0} := (relativeDifferentialsPresheaf S).functor
   intro hF
   let i := (relativeDifferentialsPresheaf S).objIso (Opposite.op Xover)
   let tΓ : Γ(Scheme.Hom.relativeDifferentials b, ⊤) :=
     (Scheme.Hom.universalRelativeDerivation b).d
-      ((Scheme.ΓSpecIso (CommRingCat.of P)).commRingCatIsoToRingEquiv.symm Polynomial.X)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of P)).commRingCatIsoToRingEquiv.symm Polynomial.X)
   have hdiff : differentialSectionsMap g tΓ = 0 :=
     differentialSectionsMap_d_eq_zero g (universalRelativeDerivation_d_frobenius_X p)
   have hEq : i.hom (F.map g.op (i.inv tΓ)) = differentialSectionsMap g tΓ := by
@@ -276,9 +278,10 @@ theorem relativeDifferentialsPresheaf_not_isSheaf_fpqc (p : ℕ) [Fact p.Prime] 
   have hEq' : i.hom (F.map g.op (i.inv tΓ)) = 0 := hEq.trans hdiff
   have hmapzero : F.map g.op (i.inv tΓ) = 0 := by simpa [i] using congrArg i.inv.hom hEq'
   have htΓ : tΓ = 0 := by
-    simpa [i] using congrArg i.hom.hom (hF.eq_zero_of_map_eq_zero hg hmapzero)
+    simpa [i] using congrArg i.hom.hom ((CategoryTheory.Presheaf.IsSheaf.eq_zero_of_map_eq_zero hF hg hmapzero))
   exact universalRelativeDerivation_d_X_ne_zero p htΓ
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,7 +47,7 @@ then be checked on the four charts (`Stacks.Examples.HironakaLocalModel.le_of_co
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial
-open AlgebraicGeometry.TwoStepTower
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower
 
 universe u
 
@@ -119,7 +119,7 @@ theorem comap_specMap_idealSheafSpec {R S : Type u} [CommRing R] [CommRing S] (�
 /-- The kernel of `Spec φ` is the ideal sheaf of the kernel of `φ`. -/
 theorem ker_specMap_ofHom {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) :
     (Spec.map (CommRingCat.ofHom φ)).ker = idealSheafSpec (RingHom.ker φ) :=
-  Scheme.ker_SpecMap _
+  AlgebraicGeometry.Scheme.ker_SpecMap _
 
 variable (k : Type u) [Field k]
 
@@ -137,22 +137,22 @@ theorem idealSheafOf_inf_le {a b c : Ideal (Ring3 k)} (h : a ⊓ b ≤ c) :
 /-! ### The second blow-up over the chart `U₂` -/
 
 /-- The strict transform `J'` of `V(J)` on the first blow-up. -/
-abbrev strictCurve : (blowUp (centreIdeal k)).IdealSheafData :=
+abbrev strictCurve : (AlgebraicGeometry.blowUp (centreIdeal k)).IdealSheafData :=
   strictCentre (centreIdeal k) (curveIdeal k)
 
 /-- **The second blow-up over `U₂`**, with its composite to the first blow-up: the open
 immersion of `Bl_{(v,z)} Spec k[v, y, z]` into the source of the tower given by
 [Stacks, Tag 0805] and the change of coordinates `x₁ = v + y`. -/
 theorem exists_chartTwoBlowupι :
-    ∃ e : blowUp (idealSheafSpec (secondCentre k)) ⟶ blowUp (strictCurve k),
+    ∃ e : AlgebraicGeometry.blowUp (idealSheafSpec (secondCentre k)) ⟶ AlgebraicGeometry.blowUp (strictCurve k),
       IsOpenImmersion e ∧
-      e ≫ blowUpToBase (strictCurve k) = blowUpToBase (idealSheafSpec (secondCentre k)) ≫
+      e ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) = AlgebraicGeometry.blowUpToBase (idealSheafSpec (secondCentre k)) ≫
         Spec.map (CommRingCat.ofHom (shiftHom k : Ring3 k →+* Ring3 k)) ≫ chartι k 1 ∧
-      ∀ w, blowUpToBase (strictCurve k) w ∈ Set.range (chartι k 1) → w ∈ Set.range e := by
+      ∀ w, AlgebraicGeometry.blowUpToBase (strictCurve k) w ∈ Set.range (chartι k 1) → w ∈ Set.range e := by
   obtain ⟨h₂, sq₂⟩ := exists_isPullback_blowUp_of_comap_eq
     (strictCentre (centreIdeal k) (curveIdeal k)) (chartι k 1) _ (comap_chartι_one_strictCentre k)
   obtain ⟨h₁, sq₁⟩ := exists_isPullback_blowUp_of_comap_eq
-    (idealSheafOf k (Ideal.span {X 0 - X 1, X 2}))
+    (idealSheafOf k (Ideal.span {MvPolynomial.X 0 - MvPolynomial.X 1, MvPolynomial.X 2}))
     (Spec.map (CommRingCat.ofHom (shiftHom k : Ring3 k →+* Ring3 k))) _ (comap_shift_idealSheafOf k)
   have sq := sq₁.flip.paste_horiz sq₂.flip
   refine ⟨h₁ ≫ h₂, MorphismProperty.of_isPullback (P := @IsOpenImmersion) sq.flip inferInstance,
@@ -164,7 +164,7 @@ theorem exists_chartTwoBlowupι :
     exact ⟨u', by rw [Scheme.Hom.comp_apply, hu]⟩
 
 /-- The second blow-up over the chart `U₂`, as an open of the source of the tower. -/
-def chartTwoBlowupι : blowUp (idealSheafSpec (secondCentre k)) ⟶ blowUp (strictCurve k) :=
+def chartTwoBlowupι : AlgebraicGeometry.blowUp (idealSheafSpec (secondCentre k)) ⟶ AlgebraicGeometry.blowUp (strictCurve k) :=
   (exists_chartTwoBlowupι k).choose
 
 /-- The second blow-up over `U₂` is an open immersion into the source of the tower. -/
@@ -172,23 +172,23 @@ instance : IsOpenImmersion (chartTwoBlowupι k) := (exists_chartTwoBlowupι k).c
 
 /-- The second blow-up over `U₂` lies over `U₂`. -/
 theorem chartTwoBlowupι_comp :
-    chartTwoBlowupι k ≫ blowUpToBase (strictCurve k) =
-      blowUpToBase (idealSheafSpec (secondCentre k)) ≫
+    chartTwoBlowupι k ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) =
+      AlgebraicGeometry.blowUpToBase (idealSheafSpec (secondCentre k)) ≫
         Spec.map (CommRingCat.ofHom (shiftHom k : Ring3 k →+* Ring3 k)) ≫ chartι k 1 :=
   (exists_chartTwoBlowupι k).choose_spec.2.1
 
 /-- Every point of the source of the tower over `U₂` lies in the second blow-up over `U₂`. -/
-theorem mem_range_chartTwoBlowupι (w : blowUp (strictCurve k))
-    (hw : blowUpToBase (strictCurve k) w ∈ Set.range (chartι k 1)) :
+theorem mem_range_chartTwoBlowupι (w : AlgebraicGeometry.blowUp (strictCurve k))
+    (hw : AlgebraicGeometry.blowUpToBase (strictCurve k) w ∈ Set.range (chartι k 1)) :
     w ∈ Set.range (chartTwoBlowupι k) :=
   (exists_chartTwoBlowupι k).choose_spec.2.2 w hw
 
 /-- The chart `U₂₁ = Spec k[v, y, z₂]` (`z = v·z₂`) of the source of the tower. -/
-def towerChartOne : Spec (.of (Ring3 k)) ⟶ blowUp (strictCurve k) :=
+def towerChartOne : Spec (.of (Ring3 k)) ⟶ AlgebraicGeometry.blowUp (strictCurve k) :=
   secondChartOne k ≫ chartTwoBlowupι k
 
 /-- The chart `U₂₂ = Spec k[v₂, y, z]` (`v = z·v₂`) of the source of the tower. -/
-def towerChartTwo : Spec (.of (Ring3 k)) ⟶ blowUp (strictCurve k) :=
+def towerChartTwo : Spec (.of (Ring3 k)) ⟶ AlgebraicGeometry.blowUp (strictCurve k) :=
   secondChartTwo k ≫ chartTwoBlowupι k
 
 /-- The chart `U₂₁` is an open immersion into the source of the tower. -/
@@ -202,11 +202,11 @@ instance : IsOpenImmersion (towerChartTwo k) := by
 /-- A chart of the second blow-up over `Spec ψ`, composed with `chartTwoBlowupι`, lies over
 `Spec (ψ ∘ shiftHom)`. -/
 private theorem comp_chartTwoBlowupι_blowUpToBase
-    (c : Spec (.of (Ring3 k)) ⟶ blowUp (idealSheafSpec (secondCentre k)))
+    (c : Spec (.of (Ring3 k)) ⟶ AlgebraicGeometry.blowUp (idealSheafSpec (secondCentre k)))
     (ψ : Ring3 k →ₐ[k] Ring3 k)
-    (hc : c ≫ blowUpToBase (idealSheafSpec (secondCentre k)) =
+    (hc : c ≫ AlgebraicGeometry.blowUpToBase (idealSheafSpec (secondCentre k)) =
       Spec.map (CommRingCat.ofHom (ψ : Ring3 k →+* Ring3 k))) :
-    (c ≫ chartTwoBlowupι k) ≫ blowUpToBase (strictCurve k) =
+    (c ≫ chartTwoBlowupι k) ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) =
       Spec.map (CommRingCat.ofHom ((ψ.comp (shiftHom k) : Ring3 k →ₐ[k] Ring3 k) :
         Ring3 k →+* Ring3 k)) ≫ chartι k 1 := by
   rw [Category.assoc, chartTwoBlowupι_comp, ← Category.assoc, hc, ← Category.assoc,
@@ -215,8 +215,8 @@ private theorem comp_chartTwoBlowupι_blowUpToBase
 
 /-- A chart of the tower over `Spec (ψ ∘ shiftHom)` lies over `Spec (ψ ∘ towerMap)`. -/
 private theorem comp_strictTower_of_comp_blowUpToBase
-    (c : Spec (.of (Ring3 k)) ⟶ blowUp (strictCurve k)) (ψ : Ring3 k →ₐ[k] Ring3 k)
-    (hc : c ≫ blowUpToBase (strictCurve k) =
+    (c : Spec (.of (Ring3 k)) ⟶ AlgebraicGeometry.blowUp (strictCurve k)) (ψ : Ring3 k →ₐ[k] Ring3 k)
+    (hc : c ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) =
       Spec.map (CommRingCat.ofHom ((ψ.comp (shiftHom k) : Ring3 k →ₐ[k] Ring3 k) :
         Ring3 k →+* Ring3 k)) ≫ chartι k 1) :
     c ≫ strictTower (centreIdeal k) (curveIdeal k) =
@@ -228,14 +228,14 @@ private theorem comp_strictTower_of_comp_blowUpToBase
 
 /-- The chart `U₂₁` over the first blow-up: `x₁ ↦ v + y`, `y ↦ y`, `z ↦ v·z₂`. -/
 theorem towerChartOne_comp_blowUpToBase :
-    towerChartOne k ≫ blowUpToBase (strictCurve k) =
+    towerChartOne k ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) =
       Spec.map (CommRingCat.ofHom (((chartOneMap k).comp (shiftHom k) : Ring3 k →ₐ[k] Ring3 k) :
         Ring3 k →+* Ring3 k)) ≫ chartι k 1 :=
   comp_chartTwoBlowupι_blowUpToBase k _ _ secondChartOne_blowUpToBase
 
 /-- The chart `U₂₂` over the first blow-up: `x₁ ↦ z·v₂ + y`, `y ↦ y`, `z ↦ z`. -/
 theorem towerChartTwo_comp_blowUpToBase :
-    towerChartTwo k ≫ blowUpToBase (strictCurve k) =
+    towerChartTwo k ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) =
       Spec.map (CommRingCat.ofHom (((chartTwoMap k).comp (shiftHom k) : Ring3 k →ₐ[k] Ring3 k) :
         Ring3 k →+* Ring3 k)) ≫ chartι k 1 :=
   comp_chartTwoBlowupι_blowUpToBase k _ _ secondChartTwo_blowUpToBase
@@ -257,25 +257,25 @@ theorem towerChartTwo_comp_strictTower :
 /-! ### The second blow-up over basic opens of `U₁` -/
 
 /-- The equations `(1 - x·y₁², z)` of `V(J')` on `U₁`. -/
-abbrev strictSpan : Ideal (Ring3 k) := Ideal.span {1 - X 0 * X 1 ^ 2, (X 2 : Ring3 k)}
+abbrev strictSpan : Ideal (Ring3 k) := Ideal.span {1 - MvPolynomial.X 0 * MvPolynomial.X 1 ^ 2, (MvPolynomial.X 2 : Ring3 k)}
 
 /-- The equation `1 - x·y₁²` lies in the ideal `strictSpan`. -/
 theorem unitEq_mem_strictSpan : unitEq k ∈ strictSpan k :=
   Ideal.subset_span (Set.mem_insert _ _)
 
 /-- The equation `z` lies in the ideal `strictSpan`. -/
-theorem X_two_mem_strictSpan : (X 2 : Ring3 k) ∈ strictSpan k :=
+theorem X_two_mem_strictSpan : (MvPolynomial.X 2 : Ring3 k) ∈ strictSpan k :=
   Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
 
 /-- The basic open `D(f)` of `U₁`, as an open of the first blow-up. -/
 abbrev firstBasicι (f : Ring3 k) :
-    Spec (.of (Localization.Away f)) ⟶ blowUp (centreIdeal k) :=
+    Spec (.of (Localization.Away f)) ⟶ AlgebraicGeometry.blowUp (centreIdeal k) :=
   Spec.map (CommRingCat.ofHom (algebraMap (Ring3 k) (Localization.Away f))) ≫ chartι k 0
 
 /-- A basic open `D(f)` of `U₁` with `f` an equation of `V(J')` misses `V(J')`. -/
 theorem range_firstBasicι_subset (f : Ring3 k) (hf : f ∈ strictSpan k) :
-    ((firstBasicι k f).opensRange : Set (blowUp (centreIdeal k))) ⊆
-      ((strictCurve k).support : Set (blowUp (centreIdeal k)))ᶜ := by
+    ((firstBasicι k f).opensRange : Set (AlgebraicGeometry.blowUp (centreIdeal k))) ⊆
+      ((strictCurve k).support : Set (AlgebraicGeometry.blowUp (centreIdeal k)))ᶜ := by
   rintro _ ⟨d, rfl⟩ hd
   rw [Scheme.Hom.comp_apply] at hd
   have hd' : Spec.map (CommRingCat.ofHom (algebraMap (Ring3 k) (Localization.Away f))) d ∈
@@ -304,29 +304,29 @@ theorem chartι_zero_mem_range_firstBasicι (f : Ring3 k) (q : ambient k)
 ([Stacks, Tag 02OS]): an open immersion of `D(f) ⊆ U₁` into the source of the tower, lifting
 `D(f) ⟶ B₁`, whose range contains every point lying over `D(f)`. -/
 theorem exists_towerBasicChart (f : Ring3 k) (hf : f ∈ strictSpan k) :
-    ∃ e : Spec (.of (Localization.Away f)) ⟶ blowUp (strictCurve k), IsOpenImmersion e ∧
-      e ≫ blowUpToBase (strictCurve k) = firstBasicι k f ∧
-      ∀ w, blowUpToBase (strictCurve k) w ∈ Set.range (firstBasicι k f) → w ∈ Set.range e := by
+    ∃ e : Spec (.of (Localization.Away f)) ⟶ AlgebraicGeometry.blowUp (strictCurve k), IsOpenImmersion e ∧
+      e ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) = firstBasicι k f ∧
+      ∀ w, AlgebraicGeometry.blowUpToBase (strictCurve k) w ∈ Set.range (firstBasicι k f) → w ∈ Set.range e := by
   set J' := strictCurve k
   set W := (firstBasicι k f).opensRange
-  have := isIso_blowUpToBase_restrict_of_subset_compl_support J' W
+  have := AlgebraicGeometry.isIso_blowUpToBase_restrict_of_subset_compl_support J' W
     (range_firstBasicι_subset k f hf)
-  let e : Spec (CommRingCat.of (Localization.Away f)) ⟶ blowUp J' :=
-    (firstBasicι k f).isoOpensRange.hom ≫ inv (blowUpToBase J' ∣_ W) ≫ (blowUpToBase J' ⁻¹ᵁ W).ι
-  have he : e ≫ blowUpToBase J' = firstBasicι k f := by
+  let e : Spec (CommRingCat.of (Localization.Away f)) ⟶ AlgebraicGeometry.blowUp J' :=
+    (firstBasicι k f).isoOpensRange.hom ≫ inv (AlgebraicGeometry.blowUpToBase J' ∣_ W) ≫ (AlgebraicGeometry.blowUpToBase J' ⁻¹ᵁ W).ι
+  have he : e ≫ AlgebraicGeometry.blowUpToBase J' = firstBasicι k f := by
     simp only [e, Category.assoc]
     rw [← morphismRestrict_ι, IsIso.inv_hom_id_assoc, Scheme.Hom.isoOpensRange_hom_ι]
   refine ⟨e, inferInstance, he, fun w hw => ?_⟩
   obtain ⟨d, hd⟩ := hw
-  have h1 : blowUpToBase J' (e d) = firstBasicι k f d := by rw [← Scheme.Hom.comp_apply, he]
-  refine ⟨d, blowUpToBase_injective_of_notMem_support J' ?_ (h1.trans hd)⟩
+  have h1 : AlgebraicGeometry.blowUpToBase J' (e d) = firstBasicι k f d := by rw [← Scheme.Hom.comp_apply, he]
+  refine ⟨d, AlgebraicGeometry.blowUpToBase_injective_of_notMem_support J' ?_ (h1.trans hd)⟩
   rw [h1]
   exact range_firstBasicι_subset k f hf ⟨d, rfl⟩
 
 /-- The open `D(f)` of `U₁` (for `f` an equation of `V(J')`), as an open of the source of the
 tower. -/
 def towerBasicChart (f : Ring3 k) (hf : f ∈ strictSpan k) :
-    Spec (.of (Localization.Away f)) ⟶ blowUp (strictCurve k) :=
+    Spec (.of (Localization.Away f)) ⟶ AlgebraicGeometry.blowUp (strictCurve k) :=
   (exists_towerBasicChart k f hf).choose
 
 /-- The chart `D(f)` is an open immersion into the source of the tower. -/
@@ -335,13 +335,13 @@ instance (f : Ring3 k) (hf : f ∈ strictSpan k) : IsOpenImmersion (towerBasicCh
 
 /-- The chart `D(f)` lies over `D(f) ⊆ U₁`. -/
 theorem towerBasicChart_comp (f : Ring3 k) (hf : f ∈ strictSpan k) :
-    towerBasicChart k f hf ≫ blowUpToBase (strictCurve k) = firstBasicι k f :=
+    towerBasicChart k f hf ≫ AlgebraicGeometry.blowUpToBase (strictCurve k) = firstBasicι k f :=
   (exists_towerBasicChart k f hf).choose_spec.2.1
 
 /-- Every point of the source of the tower lying over `D(f) ⊆ U₁` lies in the chart `D(f)`. -/
 theorem mem_range_towerBasicChart (f : Ring3 k) (hf : f ∈ strictSpan k)
-    (w : blowUp (strictCurve k))
-    (hw : blowUpToBase (strictCurve k) w ∈ Set.range (firstBasicι k f)) :
+    (w : AlgebraicGeometry.blowUp (strictCurve k))
+    (hw : AlgebraicGeometry.blowUpToBase (strictCurve k) w ∈ Set.range (firstBasicι k f)) :
     w ∈ Set.range (towerBasicChart k f hf) :=
   (exists_towerBasicChart k f hf).choose_spec.2.2 w hw
 
@@ -355,23 +355,23 @@ theorem towerBasicChart_comp_strictTower (f : Ring3 k) (hf : f ∈ strictSpan k)
 
 /-- **The four charts cover the source of the tower**: `U₂₁`, `U₂₂`, and the parts of the source
 over `D(1 - x·y₁²)` and `D(z)` in `U₁`. -/
-theorem towerChart_cover (w : blowUp (strictCurve k)) :
+theorem towerChart_cover (w : AlgebraicGeometry.blowUp (strictCurve k)) :
     w ∈ Set.range (towerChartOne k) ∨ w ∈ Set.range (towerChartTwo k) ∨
       w ∈ Set.range (towerBasicChart k (unitEq k) (unitEq_mem_strictSpan k)) ∨
-      w ∈ Set.range (towerBasicChart k (X 2) (X_two_mem_strictSpan k)) := by
-  have hU₂ : blowUpToBase (strictCurve k) w ∈ Set.range (chartι k 1) →
+      w ∈ Set.range (towerBasicChart k (MvPolynomial.X 2) (X_two_mem_strictSpan k)) := by
+  have hU₂ : AlgebraicGeometry.blowUpToBase (strictCurve k) w ∈ Set.range (chartι k 1) →
       w ∈ Set.range (towerChartOne k) ∨ w ∈ Set.range (towerChartTwo k) := by
     intro h
     obtain ⟨u, rfl⟩ := mem_range_chartTwoBlowupι k w h
     rcases secondChart_cover u with ⟨a, rfl⟩ | ⟨a, rfl⟩
     · exact Or.inl ⟨a, rfl⟩
     · exact Or.inr ⟨a, rfl⟩
-  obtain ⟨i, q, hq⟩ := exists_chartι_eq k (blowUpToBase (strictCurve k) w)
+  obtain ⟨i, q, hq⟩ := exists_chartι_eq k (AlgebraicGeometry.blowUpToBase (strictCurve k) w)
   obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
   · by_cases hJ : strictSpan k ≤ (primeOf k q).asIdeal
     · obtain ⟨q', hq'⟩ := exists_chartι_one_eq_chartι_zero k q hJ
       exact (hU₂ ⟨q', hq'.trans hq⟩).imp_right Or.inl
-    · have hgen : unitEq k ∉ (primeOf k q).asIdeal ∨ (X 2 : Ring3 k) ∉ (primeOf k q).asIdeal := by
+    · have hgen : unitEq k ∉ (primeOf k q).asIdeal ∨ (MvPolynomial.X 2 : Ring3 k) ∉ (primeOf k q).asIdeal := by
         by_contra! hc
         apply hJ
         rw [Ideal.span_le]
@@ -387,19 +387,19 @@ theorem towerChart_cover (w : blowUp (strictCurve k)) :
 /-! ### The fibre over the origin on the charts -/
 
 /-- The ideal sheaf of the fibre of the tower over the origin. -/
-abbrev towerFibreIdeal : (blowUp (strictCurve k)).IdealSheafData :=
+abbrev towerFibreIdeal : (AlgebraicGeometry.blowUp (strictCurve k)).IdealSheafData :=
   (originIdealSheaf k).comap (strictTower (centreIdeal k) (curveIdeal k))
 
 /-- On `U₂₁` the fibre over the origin is `(y, v·z₂)`. -/
 theorem comap_towerChartOne_towerFibreIdeal :
     (towerFibreIdeal k).comap (towerChartOne k) =
-      idealSheafOf k (Ideal.span {X 1, X 0 * X 2}) := by
+      idealSheafOf k (Ideal.span {MvPolynomial.X 1, MvPolynomial.X 0 * MvPolynomial.X 2}) := by
   rw [towerFibreIdeal, ← Scheme.IdealSheafData.comap_comp, towerChartOne_comp_strictTower,
     comap_specMap_idealSheafOf, ← fibreIdeal_chartOne]
 
 /-- On `U₂₂` the fibre over the origin is `(y, z)`. -/
 theorem comap_towerChartTwo_towerFibreIdeal :
-    (towerFibreIdeal k).comap (towerChartTwo k) = idealSheafOf k (Ideal.span {X 1, X 2}) := by
+    (towerFibreIdeal k).comap (towerChartTwo k) = idealSheafOf k (Ideal.span {MvPolynomial.X 1, MvPolynomial.X 2}) := by
   rw [towerFibreIdeal, ← Scheme.IdealSheafData.comap_comp, towerChartTwo_comp_strictTower,
     comap_specMap_idealSheafOf, ← fibreIdeal_chartTwo]
 

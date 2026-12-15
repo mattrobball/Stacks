@@ -14,6 +14,7 @@ public import StacksFrontier.Homology.TensorComplex.SingleTensor
 public import StacksFrontier.Homology.Tor.DerivedTensorLargeUniverse
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -66,10 +67,11 @@ quasi-isomorphisms `CochainComplex.DerivedTensor.quasiIso_tright_map` are taken 
 * [The Stacks Project, Tag 064K](https://stacks.math.columbia.edu/tag/064K)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace CochainComplex.Tor.ChangeOfRingsSpectralSequence
+open scoped _root_.CochainComplex
 
 universe u v
 
@@ -160,7 +162,7 @@ noncomputable def restrictHomologyIso
 
 section Construction
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open TotalTensorComplex.SingleTensor
 
 -- Mathlib's monoidal instance on `ModuleCat` requires the module universe to equal the ring's.
@@ -179,7 +181,7 @@ is K-flat and `ε : P ⟶ Z` is a quasi-isomorphism onto the module `Z` placed i
 quasi-isomorphisms. -/
 noncomputable def tensorResolutionHomologyIso
     {R : Type u} [CommRing R]
-    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : K.KFlat)
+    (K : CochainComplex (ModuleCat.{max u v} R) ℤ) (hK : (KFlat K))
     (Z : ModuleCat.{max u v} R) {P : CochainComplex (ModuleCat.{max u v} R) ℤ}
     (ε : P ⟶ (single _ (ComplexShape.up ℤ) 0).obj Z) [QuasiIso ε] (n : ℤ) :
     (HomologicalComplex.mapBifunctor K P (moduleTensorBifunctor R) (ComplexShape.up ℤ)).homology n ≅
@@ -217,7 +219,7 @@ private theorem freeResolutionBridge
 private theorem kFlat_of_free_of_bounded {R : Type u} [CommRing R]
     (P : CochainComplex (ModuleCat.{max u v} R) ℤ)
     (hfree : ∀ i : ℤ, Module.Free R (P.X i)) (hle : ∀ i : ℤ, 0 < i → IsZero (P.X i)) :
-    P.KFlat := by
+    (KFlat P) := by
   have : P.IsStrictlyLE 0 := (CochainComplex.isStrictlyLE_iff P 0).2 hle
   have : ∀ n : ℤ, Module.Flat R (P.X n) := fun n ↦
     have := hfree n
@@ -243,7 +245,7 @@ see that both sides vanish. -/
 noncomputable def torIsoOfKFlatResolution_natCast {R : Type u} [CommRing R]
     {M : ModuleCat.{max u v} R} {P : CochainComplex (ModuleCat.{max u v} R) ℤ}
     (ε : P ⟶ (single _ (ComplexShape.up ℤ) 0).obj M) [QuasiIso ε]
-    (hP : P.KFlat) (X : ModuleCat.{max u v} R) (n : ℕ) :
+    (hP : (KFlat P)) (X : ModuleCat.{max u v} R) (n : ℕ) :
     (((tensorLeft X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology (-(n : ℤ)) ≅
       TorInDegree.{u, v} R (n : ℤ) M X := by
   have hn : (0 : ℤ) ≤ (n : ℤ) := Int.natCast_nonneg n
@@ -266,7 +268,7 @@ noncomputable def torIsoOfKFlatResolution_natCast {R : Type u} [CommRing R]
   have e := (tensorResolutionHomologyIso P hP X Q.π' (-(n : ℤ))).symm ≪≫
     homologyMapIso (CochainComplex.DerivedTensor.tensorFlipIso P Q.cochainComplex) (-(n : ℤ)) ≪≫
     tensorResolutionHomologyIso Q.cochainComplex
-      (_root_.CochainComplex.KFlat.kFlat_projectiveResolution Q) M ε (-(n : ℤ)) ≪≫
+      (KFlat.kFlat_projectiveResolution Q) M ε (-(n : ℤ)) ≪≫
     e₀ ≪≫ eT ≪≫ eP.symm
   simpa only [TorInDegree, dite_eq_left hn] using e
 
@@ -274,7 +276,7 @@ noncomputable def torIsoOfKFlatResolution_natCast {R : Type u} [CommRing R]
 private noncomputable def torIsoOfKFlatResolution {R : Type u} [CommRing R]
     {M : ModuleCat.{max u v} R} {P : CochainComplex (ModuleCat.{max u v} R) ℤ}
     (ε : P ⟶ (single _ (ComplexShape.up ℤ) 0).obj M) [QuasiIso ε] [P.IsStrictlyLE 0]
-    (hP : P.KFlat) (X : ModuleCat.{max u v} R) (n : ℤ) :
+    (hP : (KFlat P)) (X : ModuleCat.{max u v} R) (n : ℤ) :
     (((tensorLeft X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P).homology (-n) ≅
       TorInDegree.{u, v} R n M X := by
   by_cases hn : 0 ≤ n
@@ -296,7 +298,7 @@ Only `P` is required to be K-flat: the second resolution is contracted against i
 `tensorResolutionHomologyIso` does. -/
 noncomputable def mapBifunctorHomologyTorIso {R : Type u} [CommRing R]
     {M N : ModuleCat.{max u v} R} {P Q : CochainComplex (ModuleCat.{max u v} R) ℤ}
-    (εP : P ⟶ (single _ (ComplexShape.up ℤ) 0).obj M) [QuasiIso εP] (hP : P.KFlat)
+    (εP : P ⟶ (single _ (ComplexShape.up ℤ) 0).obj M) [QuasiIso εP] (hP : (KFlat P))
     (εQ : Q ⟶ (single _ (ComplexShape.up ℤ) 0).obj N) [QuasiIso εQ] (n : ℕ) :
     (HomologicalComplex.mapBifunctor P Q (moduleTensorBifunctor.{u, v} R)
         (ComplexShape.up ℤ)).homology (-(n : ℤ)) ≅
@@ -471,13 +473,13 @@ public theorem exists_tor_change_of_rings_spectral_sequence
   obtain ⟨P, ε, hε, hfree, hle, h0, hother⟩ := freeResolutionBridge R M
   have : QuasiIso ε := hε
   have : P.IsStrictlyLE 0 := (CochainComplex.isStrictlyLE_iff P 0).2 hle
-  have hPflat : P.KFlat := kFlat_of_free_of_bounded P hfree hle
+  have hPflat : (KFlat P) := kFlat_of_free_of_bounded P hfree hle
   refine ⟨P, ε, hε, hfree, hle, h0, hother,
     fun i ↦ ⟨restrictBaseChangeHomologyIso f P (-i) ≪≫ torIsoOfKFlatResolution ε hPflat _ i⟩,
     fun n ↦ ⟨restrictBaseChangeTensorHomologyIso f P N (-n) ≪≫
       torIsoOfKFlatResolution ε hPflat _ n⟩, ?_⟩
   let K := baseChangeComplex f P
-  have hKflat : K.KFlat :=
+  have hKflat : (KFlat K) :=
     kFlat_of_free_of_bounded K (baseChangeComplex_free f P hfree)
       (baseChangeComplex_isZero f P hle)
   let K' := ((ModuleCat.uliftFunctor.{max u v, max u v} S).mapHomologicalComplex
@@ -506,3 +508,4 @@ end Construction
 end CochainComplex.Tor.ChangeOfRingsSpectralSequence
 
 end
+end Stacks

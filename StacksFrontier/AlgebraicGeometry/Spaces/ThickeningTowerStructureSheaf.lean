@@ -43,15 +43,17 @@ sheaf of Stacks 0DEJ: `𝒪_X(U_red) = lim Γ(U ×_X Xₙ, 𝒪)`.
 * `AlgebraicGeometry.Space.isSheaf_towerRings_forget`: each `W ↦ Γ(Wₙ, 𝒪)` is a sheaf.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : BigFppfOver B S hS} (e : F ≅ yoneda.obj V)
   (T : ThickeningTower ((BigFppfOver.toScheme B S hS).obj V))
 
@@ -69,16 +71,16 @@ instance towerLift_preservesPullbacks (n : ℕ) :
 
 /-- The lift of an affine chart is affine. -/
 instance isAffine_towerLift_obj_left (n : ℕ) (W : AffineEtale B S hS F) :
-    IsAffine ((towerLift e T n).obj W).left :=
+    AlgebraicGeometry.IsAffine ((towerLift e T n).obj W).left :=
   T.isAffine_lift_obj_left n _
 
 /-- The scheme `Wₙ` underlying the lift of an affine chart, as a functor to schemes. -/
-noncomputable abbrev towerScheme (n : ℕ) : AffineEtale B S hS F ⥤ Scheme.{u} :=
-  towerLift e T n ⋙ Scheme.Etale.forget _ ⋙ Over.forget _
+noncomputable abbrev towerScheme (n : ℕ) : AffineEtale B S hS F ⥤ AlgebraicGeometry.Scheme.{u} :=
+  towerLift e T n ⋙ AlgebraicGeometry.Scheme.Etale.forget _ ⋙ Over.forget _
 
 /-- The scheme `Wₙ` is affine. -/
 instance isAffine_towerScheme_obj (n : ℕ) (W : AffineEtale B S hS F) :
-    IsAffine ((towerScheme e T n).obj W) :=
+    AlgebraicGeometry.IsAffine ((towerScheme e T n).obj W) :=
   isAffine_towerLift_obj_left e T n W
 
 /-- The functor `W ↦ Wₙ` to schemes preserves fibre products. -/
@@ -89,26 +91,26 @@ instance towerScheme_preservesPullbacks (n : ℕ) :
 
 /-- The presheaf of rings `W ↦ Γ(Wₙ, 𝒪)` on the affine étale site of `F`. -/
 noncomputable def towerRings (n : ℕ) : (AffineEtale B S hS F)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (towerScheme e T n).op ⋙ Scheme.Γ
+  (towerScheme e T n).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The restriction `Γ(Wₙ₊₁, 𝒪) ⟶ Γ(Wₙ, 𝒪)` along the closed immersion `Wₙ ⟶ Wₙ₊₁`. -/
 noncomputable def towerRingsTransition (n : ℕ) : towerRings e T (n + 1) ⟶ towerRings e T n where
-  app W := Scheme.Γ.map (T.transition n ((representedAffineChartEtale e).obj W.unop)).op
+  app W := AlgebraicGeometry.Scheme.Γ.map (T.transition n ((representedAffineChartEtale e).obj W.unop)).op
   naturality {W W'} g := by
-    change Scheme.Γ.map
+    change AlgebraicGeometry.Scheme.Γ.map
           (((T.lift (n + 1)).map ((representedAffineChartEtale e).map g.unop)).left.op)
-        ≫ Scheme.Γ.map (T.transition n ((representedAffineChartEtale e).obj W'.unop)).op =
-      Scheme.Γ.map (T.transition n ((representedAffineChartEtale e).obj W.unop)).op ≫
-        Scheme.Γ.map (((T.lift n).map ((representedAffineChartEtale e).map g.unop)).left.op)
-    rw [← Scheme.Γ.map_comp, ← Scheme.Γ.map_comp, ← op_comp, ← op_comp,
+        ≫ AlgebraicGeometry.Scheme.Γ.map (T.transition n ((representedAffineChartEtale e).obj W'.unop)).op =
+      AlgebraicGeometry.Scheme.Γ.map (T.transition n ((representedAffineChartEtale e).obj W.unop)).op ≫
+        AlgebraicGeometry.Scheme.Γ.map (((T.lift n).map ((representedAffineChartEtale e).map g.unop)).left.op)
+    rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← op_comp,
       T.transition_naturality]
 
 /-- The restriction `Γ(Wₙ₊₁, 𝒪) ⟶ Γ(Wₙ, 𝒪)` is surjective. -/
 theorem surjective_towerRingsTransition (n : ℕ) (W : (AffineEtale B S hS F)ᵒᵖ) :
     Function.Surjective ((towerRingsTransition e T n).app W) := by
-  have : IsAffine ((T.lift (n + 1)).obj ((representedAffineChartEtale e).obj W.unop)).left :=
+  have : AlgebraicGeometry.IsAffine ((T.lift (n + 1)).obj ((representedAffineChartEtale e).obj W.unop)).left :=
     T.isAffine_lift_obj_left (n + 1) _
-  exact (IsClosedImmersion.isAffine_surjective_of_isAffine
+  exact (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     (T.transition n ((representedAffineChartEtale e).obj W.unop))).2
 
 /-- The inverse system `n ↦ (W ↦ Γ(Wₙ, 𝒪))` of presheaves of rings. -/
@@ -135,7 +137,7 @@ theorem jointlySurjective_towerScheme_of_isCovering (n : ℕ) {W : AffineEtale B
     (E : PreZeroHypercover.{u + 1} W) (hE : AffineEtale.IsCovering B S hS F ⟨W, E⟩) :
     ∀ x : (towerScheme e T n).obj W, ∃ i, ∃ y : (towerScheme e T n).obj (E.X i),
       (towerScheme e T n).map (E.f i) y = x := by
-  have hcov := (Scheme.presieve₀_mem_precoverage_iff
+  have hcov := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
     ((E.map (AffineEtale.toSchemes B S hS F)).map B.inclusion)).mp hE.1.2
   refine T.lift_jointlySurjective n (fun i ↦ (representedAffineChartEtale e).map (E.f i))
     fun x ↦ ?_
@@ -144,8 +146,8 @@ theorem jointlySurjective_towerScheme_of_isCovering (n : ℕ) {W : AffineEtale B
 
 /-- The lift `Wₙ ⟶ W'ₙ` of a morphism of affine charts `W ⟶ W'` is étale. -/
 instance etale_towerScheme_map (n : ℕ) {W W' : AffineEtale B S hS F} (g : W ⟶ W') :
-    Etale ((towerScheme e T n).map g) :=
-  inferInstanceAs (Etale ((towerLift e T n).map g).left)
+    AlgebraicGeometry.Etale ((towerScheme e T n).map g) :=
+  inferInstanceAs (AlgebraicGeometry.Etale ((towerLift e T n).map g).left)
 
 /-! ### The sheaf condition -/
 
@@ -158,24 +160,24 @@ theorem isSheaf_towerRings_forget (n : ℕ) :
       (towerScheme e T n) (towerRings e T n)
       (fun {U} E hfin hE ↦ by
         have _ := hfin
-        obtain ⟨hcov, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff
+        obtain ⟨hcov, hfl⟩ := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
           (E.map (towerScheme e T n))).mp hE
-        have _ : ∀ i, Flat ((towerScheme e T n).map (E.f i)) := hfl
+        have _ : ∀ i, AlgebraicGeometry.Flat ((towerScheme e T n).map (E.f i)) := hfl
         exact Scheme.faithfullyFlat_pi_appTop (fun i ↦ (towerScheme e T n).obj (E.X i))
           (fun i ↦ (towerScheme e T n).map (E.f i)) (fun x ↦ by
             obtain ⟨i, y, hy⟩ := hcov x
             exact ⟨i, y, hy⟩))
       (fun {X Y Z P fst snd a b} h ↦ by
-        have (W : AffineEtale B S hS F) : IsAffine (unop ((towerScheme e T n).op.obj (op W))) :=
+        have (W : AffineEtale B S hS F) : AlgebraicGeometry.IsAffine (unop ((towerScheme e T n).op.obj (op W))) :=
           isAffine_towerScheme_obj e T n W
-        exact isPushout_appTop_of_isPullback (Functor.map_isPullback (towerScheme e T n) h))
+        exact AlgebraicGeometry.isPushout_appTop_of_isPullback (Functor.map_isPullback (towerScheme e T n) h))
       (Stacks.PresheafOfModules.largeUnit.{u + 1, u, u, u + 1} (towerRings e T n))
       (fun f ↦ Stacks.PresheafOfModules.isIso_restrictionBaseChange_largeUnit _ f)
       (AffineEtale.precoverage B S hS F)
       (fun {U P} hP ↦ by
         obtain ⟨E, rfl, hE⟩ := (AffineEtale.mem_precoverage_iff B S hS F).mp hP
-        refine ⟨E, rfl, hE.2, (Scheme.presieve₀_mem_precoverage_iff _).mpr
-          ⟨fun x ↦ ?_, fun i ↦ (inferInstance : Flat ((towerScheme e T n).map (E.f i)))⟩⟩
+        refine ⟨E, rfl, hE.2, (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
+          ⟨fun x ↦ ?_, fun i ↦ (inferInstance : AlgebraicGeometry.Flat ((towerScheme e T n).map (E.f i)))⟩⟩
         obtain ⟨i, y, hy⟩ := jointlySurjective_towerScheme_of_isCovering e T n E hE x
         exact ⟨i, y, hy⟩)
   have h₁ : Presieve.IsSheaf (AffineEtale.topology B S hS F)
@@ -188,3 +190,4 @@ theorem isSheaf_towerRings_forget (n : ℕ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

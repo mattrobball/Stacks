@@ -337,8 +337,8 @@ variable {𝒟 𝒟₁ 𝒟₂ 𝒟₀ 𝒲 𝒲₁ 𝒲₂ 𝒲₀ : Type*} {_ 
 
 /-- The conjugate `c⁻¹ : Ri ⋙ Rf' ⟶ Rf ⋙ Rj` of a 2-cell `σ : Lj ⋙ Lf ≅ Lf' ⋙ Li`, read under the
 counits of the two composite adjunctions. -/
-theorem map_glueingConjugateIso_inv_app_comp_counit (σ : Lj ⋙ Lf ≅ Lf' ⋙ Li) (N : 𝒟₀) :
-    Lf.map (Lj.map ((glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N)) ≫
+theorem _root_.Stacks.MilnorPatching.map_glueingConjugateIso_inv_app_comp_counit (σ : Lj ⋙ Lf ≅ Lf' ⋙ Li) (N : 𝒟₀) :
+    Lf.map (Lj.map ((Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N)) ≫
         Lf.map (adjJ.counit.app (Rf.obj N)) ≫ adjF.counit.app N =
       σ.hom.app (Rf'.obj (Ri.obj N)) ≫ Li.map (adjF'.counit.app (Ri.obj N)) ≫
         adjI.counit.app N := by
@@ -350,15 +350,15 @@ theorem map_glueingConjugateIso_inv_app_comp_counit (σ : Lj ⋙ Lf ≅ Lf' ⋙ 
 images agree (`h`), then the mates of the four vertical faces satisfy the cube condition of
 `MilnorPatching.map_glueingMap_comp_baseChange` with respect to the conjugates `c`, `c_W` of `σ`,
 `σ_W`. -/
-theorem mate_cube (σ : Lj ⋙ Lf ≅ Lf' ⋙ Li) (σW : LjW ⋙ LfW ≅ Lf'W ⋙ LiW)
+theorem _root_.Stacks.MilnorPatching.mate_cube (σ : Lj ⋙ Lf ≅ Lf' ⋙ Li) (σW : LjW ⋙ LfW ≅ Lf'W ⋙ LiW)
     (θj : TwoSquare Φ Lj LjW Φ₁) (θf : TwoSquare Φ₁ Lf LfW Φ₀) (θf' : TwoSquare Φ Lf' Lf'W Φ₂)
     (θi : TwoSquare Φ₂ Li LiW Φ₀)
     (h : ∀ N, LfW.map (θj.app N) ≫ θf.app (Lj.obj N) ≫ Φ₀.map (σ.hom.app N) =
       σW.hom.app (Φ.obj N) ≫ LiW.map (θf'.app N) ≫ θi.app (Lf'.obj N)) (N : 𝒟₀) :
-    Φ.map ((glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N) ≫
+    Φ.map ((Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N) ≫
         (mateEquiv adjJ adjJW θj).app (Rf.obj N) ≫ RjW.map ((mateEquiv adjF adjFW θf).app N) =
       (mateEquiv adjF' adjF'W θf').app (Ri.obj N) ≫ Rf'W.map ((mateEquiv adjI adjIW θi).app N) ≫
-        (glueingConjugateIso adjFW adjIW adjJW adjF'W σW).inv.app (Φ₀.obj N) := by
+        (Stacks.MilnorPatching.glueingConjugateIso adjFW adjIW adjJW adjF'W σW).inv.app (Φ₀.obj N) := by
   apply ((adjJW.comp adjFW).homEquiv _ _).symm.injective
   simp only [Adjunction.homEquiv_counit, Adjunction.comp_counit_app, Functor.comp_map,
     Functor.comp_obj, Functor.map_comp, Category.assoc]
@@ -367,15 +367,15 @@ theorem mate_cube (σ : Lj ⋙ Lf ≅ Lf' ⋙ Li) (σW : LjW ⋙ LfW ≅ Lf'W �
   have l₂ := mateEquiv_counit adjJ adjJW θj (Rf.obj N)
   have l₃ := mateEquiv_counit adjF adjFW θf N
   have l₄ := θf.naturality (adjJ.counit.app (Rf.obj N))
-  have l₅ := θj.naturality ((glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N)
-  have l₆ := θf.naturality (Lj.map ((glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N))
-  have l₇ := map_glueingConjugateIso_inv_app_comp_counit adjJ adjF' adjF adjI σ N
+  have l₅ := θj.naturality ((Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N)
+  have l₆ := θf.naturality (Lj.map ((Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ).inv.app N))
+  have l₇ := Stacks.MilnorPatching.map_glueingConjugateIso_inv_app_comp_counit adjJ adjF' adjF adjI σ N
   -- the right-hand side
   have r₁ := adjF'W.counit.naturality ((mateEquiv adjI adjIW θi).app N)
   have r₂ := mateEquiv_counit adjF' adjF'W θf' (Ri.obj N)
   have r₃ := mateEquiv_counit adjI adjIW θi N
   have r₄ := θi.naturality (adjF'.counit.app (Ri.obj N))
-  have r₅ := map_glueingConjugateIso_inv_app_comp_counit adjJW adjF'W adjFW adjIW σW (Φ₀.obj N)
+  have r₅ := Stacks.MilnorPatching.map_glueingConjugateIso_inv_app_comp_counit adjJW adjF'W adjFW adjIW σW (Φ₀.obj N)
   have r₆ := σW.hom.naturality
     ((mateEquiv adjF' adjF'W θf').app (Ri.obj N) ≫ Rf'W.map ((mateEquiv adjI adjIW θi).app N))
   simp only [Functor.id_obj, Functor.comp_obj, Functor.comp_map,
@@ -395,30 +395,30 @@ mates.** `MilnorPatching.map_glueingMap_comp_baseChange` with the base change ma
 the 2-cells `θj, θf, θf', θi` of the four vertical faces of the cube and `c`, `c_W` the conjugates
 of the 2-cells `σ`, `σ_W` of its bottom and top: the compatibility with the units holds for mates,
 and the cube condition reduces to the equality `h` of the two pastings of the six faces. -/
-theorem map_glueingMap_comp_mate {_ : Preadditive 𝒟} [HasBinaryBiproducts 𝒟] {_ : Preadditive 𝒲}
+theorem _root_.Stacks.MilnorPatching.map_glueingMap_comp_mate {_ : Preadditive 𝒟} [HasBinaryBiproducts 𝒟] {_ : Preadditive 𝒲}
     [HasBinaryBiproducts 𝒲] [Φ.Additive] (σ : Lj ⋙ Lf ≅ Lf' ⋙ Li) (σW : LjW ⋙ LfW ≅ Lf'W ⋙ LiW)
     (θj : TwoSquare Φ Lj LjW Φ₁) (θf : TwoSquare Φ₁ Lf LfW Φ₀) (θf' : TwoSquare Φ Lf' Lf'W Φ₂)
     (θi : Φ₂ ⋙ LiW ≅ Li ⋙ Φ₀)
     (h : ∀ N, LfW.map (θj.app N) ≫ θf.app (Lj.obj N) ≫ Φ₀.map (σ.hom.app N) =
       σW.hom.app (Φ.obj N) ≫ LiW.map (θf'.app N) ≫ θi.hom.app (Lf'.obj N))
     (M : 𝒟₁) (K' : 𝒟₂) (α : Lf.obj M ⟶ Li.obj K') :
-    (Φ.map biprod.inl ≫ Φ.map (glueingMap adjF adjI (glueingConjugateIso adjF adjI adjJ adjF' σ)
+    (Φ.map biprod.inl ≫ Φ.map (Stacks.MilnorPatching.glueingMap adjF adjI (Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ)
         M K' α) ≫ (mateEquiv adjJ adjJW θj).app (Rf.obj (Li.obj K')) ≫
         RjW.map ((mateEquiv adjF adjFW θf).app (Li.obj K')) ≫ RjW.map (RfW.map (θi.inv.app K')) =
       (mateEquiv adjJ adjJW θj).app M ≫ biprod.inl ≫
-        glueingMap adjFW adjIW (glueingConjugateIso adjFW adjIW adjJW adjF'W σW) (Φ₁.obj M)
+        Stacks.MilnorPatching.glueingMap adjFW adjIW (Stacks.MilnorPatching.glueingConjugateIso adjFW adjIW adjJW adjF'W σW) (Φ₁.obj M)
           (Φ₂.obj K') (θf.app M ≫ Φ₀.map α ≫ θi.inv.app K')) ∧
-    (Φ.map biprod.inr ≫ Φ.map (glueingMap adjF adjI (glueingConjugateIso adjF adjI adjJ adjF' σ)
+    (Φ.map biprod.inr ≫ Φ.map (Stacks.MilnorPatching.glueingMap adjF adjI (Stacks.MilnorPatching.glueingConjugateIso adjF adjI adjJ adjF' σ)
         M K' α) ≫ (mateEquiv adjJ adjJW θj).app (Rf.obj (Li.obj K')) ≫
         RjW.map ((mateEquiv adjF adjFW θf).app (Li.obj K')) ≫ RjW.map (RfW.map (θi.inv.app K')) =
       (mateEquiv adjF' adjF'W θf').app K' ≫ biprod.inr ≫
-        glueingMap adjFW adjIW (glueingConjugateIso adjFW adjIW adjJW adjF'W σW) (Φ₁.obj M)
+        Stacks.MilnorPatching.glueingMap adjFW adjIW (Stacks.MilnorPatching.glueingConjugateIso adjFW adjIW adjJW adjF'W σW) (Φ₁.obj M)
           (Φ₂.obj K') (θf.app M ≫ Φ₀.map α ≫ θi.inv.app K')) :=
-  map_glueingMap_comp_baseChange adjF adjI _ adjFW adjIW _ (mateEquiv adjJ adjJW θj)
+  Stacks.MilnorPatching.map_glueingMap_comp_baseChange adjF adjI _ adjFW adjIW _ (mateEquiv adjJ adjJW θj)
     (mateEquiv adjF' adjF'W θf') (mateEquiv adjF adjFW θf)
     (mateEquiv adjI adjIW θi.hom) θf θi.symm
     (fun M ↦ unit_mateEquiv adjF adjFW θf M) (fun K ↦ unit_mateEquiv adjI adjIW θi.hom K)
-    (mate_cube adjJ adjF' adjF adjI adjJW adjF'W adjFW adjIW σ σW θj θf θf' θi.hom h) M K' α
+    (Stacks.MilnorPatching.mate_cube adjJ adjF' adjF adjI adjJW adjF'W adjFW adjIW σ σW θj θf θf' θi.hom h) M K' α
 
 end MilnorPatching
 
@@ -451,7 +451,7 @@ top in the shape of `AlgebraicGeometry.Space.pushoutDerivedPullbackSquareIsoOfMo
 vertical faces through `Stacks.CategoryTheory.BaseChange.conjSquare`. If the cube condition `h`
 holds at the original models, then the glueing map read at the other models commutes with
 restriction, the base change maps being the mates read at the other models. -/
-theorem map_glueingMap_comp_conjSquare {_ : Preadditive 𝒟'} [HasBinaryBiproducts 𝒟']
+theorem _root_.Stacks.MilnorPatching.map_glueingMap_comp_conjSquare {_ : Preadditive 𝒟'} [HasBinaryBiproducts 𝒟']
     {_ : Preadditive 𝒲'} [HasBinaryBiproducts 𝒲'] [(e.inverse ⋙ Φ ⋙ eW.functor).Additive]
     {Lc Lc' : 𝒟 ⥤ 𝒟₀} (σ₁ : Lj ⋙ Lf ≅ Lc) (σ₂ : Lc ≅ Lc') (σ₃ : Lf' ⋙ Li ≅ Lc')
     {LcW LcW' : 𝒲 ⥤ 𝒲₀} (σW₁ : LjW ⋙ LfW ≅ LcW) (σW₂ : LcW ≅ LcW') (σW₃ : Lf'W ⋙ LiW ≅ LcW')
@@ -476,15 +476,15 @@ theorem map_glueingMap_comp_conjSquare {_ : Preadditive 𝒟'} [HasBinaryBiprodu
         Functor.isoWhiskerLeft Lf'W ((Functor.leftUnitor LiW).symm ≪≫
           Functor.isoWhiskerRight eW₂.unitIso LiW))
       eW₀.functor)
-    let c := glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
+    let c := Stacks.MilnorPatching.glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
       (conjAdj e e₂ adjF') σ
-    let cW := glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
+    let cW := Stacks.MilnorPatching.glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
       (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W) σW
     let α' := (conjSquare e₁ eW₁ e₀ eW₀ θf).app M ≫ (e₀.inverse ⋙ Φ₀ ⋙ eW₀.functor).map α ≫
       (conjSquareIso e₂ eW₂ e₀ eW₀ θi).inv.app K'
     ((e.inverse ⋙ Φ ⋙ eW.functor).map biprod.inl ≫
         (e.inverse ⋙ Φ ⋙ eW.functor).map
-          (glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) ≫
+          (Stacks.MilnorPatching.glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) ≫
         (conjSquare e₁ e eW₁ eW (mateEquiv adjJ adjJW θj)).app
           ((e₀.inverse ⋙ Rf ⋙ e₁.functor).obj ((e₂.inverse ⋙ Li ⋙ e₀.functor).obj K')) ≫
         (eW₁.inverse ⋙ RjW ⋙ eW.functor).map
@@ -493,11 +493,11 @@ theorem map_glueingMap_comp_conjSquare {_ : Preadditive 𝒟'} [HasBinaryBiprodu
         (eW₁.inverse ⋙ RjW ⋙ eW.functor).map ((eW₀.inverse ⋙ RfW ⋙ eW₁.functor).map
           ((conjSquareIso e₂ eW₂ e₀ eW₀ θi).inv.app K')) =
       (conjSquare e₁ e eW₁ eW (mateEquiv adjJ adjJW θj)).app M ≫ biprod.inl ≫
-        glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
+        Stacks.MilnorPatching.glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
           ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).obj M) ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).obj K') α') ∧
     ((e.inverse ⋙ Φ ⋙ eW.functor).map biprod.inr ≫
         (e.inverse ⋙ Φ ⋙ eW.functor).map
-          (glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) ≫
+          (Stacks.MilnorPatching.glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) ≫
         (conjSquare e₁ e eW₁ eW (mateEquiv adjJ adjJW θj)).app
           ((e₀.inverse ⋙ Rf ⋙ e₁.functor).obj ((e₂.inverse ⋙ Li ⋙ e₀.functor).obj K')) ≫
         (eW₁.inverse ⋙ RjW ⋙ eW.functor).map
@@ -506,7 +506,7 @@ theorem map_glueingMap_comp_conjSquare {_ : Preadditive 𝒟'} [HasBinaryBiprodu
         (eW₁.inverse ⋙ RjW ⋙ eW.functor).map ((eW₀.inverse ⋙ RfW ⋙ eW₁.functor).map
           ((conjSquareIso e₂ eW₂ e₀ eW₀ θi).inv.app K')) =
       (conjSquare e₂ e eW₂ eW (mateEquiv adjF' adjF'W θf')).app K' ≫ biprod.inr ≫
-        glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
+        Stacks.MilnorPatching.glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
           ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).obj M) ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).obj K') α') := by
   intro σ σW c cW α'
   have hσ : ∀ N, σ.hom.app N =
@@ -524,7 +524,7 @@ theorem map_glueingMap_comp_conjSquare {_ : Preadditive 𝒟'} [HasBinaryBiprodu
     intro N
     rw [hσ, hσW, conjSquareIso_hom]
     exact conjSquare_cube e e₁ e₂ e₀ eW eW₁ eW₂ eW₀ θj θf θf' θi.hom _ _ h N
-  have key := map_glueingMap_comp_mate (conjAdj e e₁ adjJ) (conjAdj e e₂ adjF')
+  have key := Stacks.MilnorPatching.map_glueingMap_comp_mate (conjAdj e e₁ adjJ) (conjAdj e e₂ adjF')
     (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W)
     (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) σ σW (conjSquare e eW e₁ eW₁ θj)
     (conjSquare e₁ eW₁ e₀ eW₀ θf) (conjSquare e eW e₂ eW₂ θf') (conjSquareIso e₂ eW₂ e₀ eW₀ θi)
@@ -535,18 +535,18 @@ theorem map_glueingMap_comp_conjSquare {_ : Preadditive 𝒟'} [HasBinaryBiprodu
 `Stacks.CategoryTheory.BaseChange.twoSquare`, by pairs of identifications `eg, ef` of the two
 composites around each face with a common functor; the base change maps are then the
 `Stacks.CategoryTheory.BaseChange.twoSquare`s read at the other models. -/
-theorem map_glueingMap_comp_conjBaseChange {pre𝒟 : Preadditive 𝒟'} [HasBinaryBiproducts 𝒟']
+theorem _root_.Stacks.MilnorPatching.map_glueingMap_comp_conjBaseChange {pre𝒟 : Preadditive 𝒟'} [HasBinaryBiproducts 𝒟']
     {pre𝒲 : Preadditive 𝒲'} [HasBinaryBiproducts 𝒲'] [hΦ : (e.inverse ⋙ Φ ⋙ eW.functor).Additive]
     {Lc Lc' : 𝒟 ⥤ 𝒟₀} (σ₁ : Lj ⋙ Lf ≅ Lc) (σ₂ : Lc ≅ Lc') (σ₃ : Lf' ⋙ Li ≅ Lc')
     {LcW LcW' : 𝒲 ⥤ 𝒲₀} (σW₁ : LjW ⋙ LfW ≅ LcW) (σW₂ : LcW ≅ LcW') (σW₃ : Lf'W ⋙ LiW ≅ LcW')
     {Mj : 𝒟 ⥤ 𝒲₁} {Mf : 𝒟₁ ⥤ 𝒲₀} {Mf' : 𝒟 ⥤ 𝒲₂} {Mi : 𝒟₂ ⥤ 𝒲₀}
     (egj : Φ ⋙ LjW ≅ Mj) (efj : Lj ⋙ Φ₁ ≅ Mj) (egf : Φ₁ ⋙ LfW ≅ Mf) (eff : Lf ⋙ Φ₀ ≅ Mf)
     (egf' : Φ ⋙ Lf'W ≅ Mf') (eff' : Lf' ⋙ Φ₂ ≅ Mf') (egi : Φ₂ ⋙ LiW ≅ Mi) (efi : Li ⋙ Φ₀ ≅ Mi)
-    (h : ∀ N, LfW.map ((pullbackComparison egj efj).app N) ≫
-      (pullbackComparison egf eff).app (Lj.obj N) ≫
+    (h : ∀ N, LfW.map ((Stacks.CategoryTheory.BaseChange.pullbackComparison egj efj).app N) ≫
+      (Stacks.CategoryTheory.BaseChange.pullbackComparison egf eff).app (Lj.obj N) ≫
         Φ₀.map ((σ₁ ≪≫ σ₂ ≪≫ σ₃.symm).hom.app N) =
-      (σW₁ ≪≫ σW₂ ≪≫ σW₃.symm).hom.app (Φ.obj N) ≫ LiW.map ((pullbackComparison egf' eff').app N) ≫
-        (pullbackComparison egi efi).app (Lf'.obj N))
+      (σW₁ ≪≫ σW₂ ≪≫ σW₃.symm).hom.app (Φ.obj N) ≫ LiW.map ((Stacks.CategoryTheory.BaseChange.pullbackComparison egf' eff').app N) ≫
+        (Stacks.CategoryTheory.BaseChange.pullbackComparison egi efi).app (Lf'.obj N))
     (M : 𝒟₁') (K' : 𝒟₂') (α : (e₁.inverse ⋙ Lf ⋙ e₀.functor).obj M ⟶
       (e₂.inverse ⋙ Li ⋙ e₀.functor).obj K') :
     let σ := Functor.isoWhiskerLeft e.inverse (Functor.isoWhiskerRight
@@ -563,9 +563,9 @@ theorem map_glueingMap_comp_conjBaseChange {pre𝒟 : Preadditive 𝒟'} [HasBin
         Functor.isoWhiskerLeft Lf'W ((Functor.leftUnitor LiW).symm ≪≫
           Functor.isoWhiskerRight eW₂.unitIso LiW))
       eW₀.functor)
-    let c := glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
+    let c := Stacks.MilnorPatching.glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
       (conjAdj e e₂ adjF') σ
-    let cW := glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
+    let cW := Stacks.MilnorPatching.glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
       (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W) σW
     let θi := conjSquareIso e₂ eW₂ e₀ eW₀ (egi ≪≫ efi.symm)
     let βj := conjSquare e₁ e eW₁ eW (twoSquare adjJ adjJW egj efj)
@@ -575,17 +575,17 @@ theorem map_glueingMap_comp_conjBaseChange {pre𝒟 : Preadditive 𝒟'} [HasBin
     let RjW' := eW₁.inverse ⋙ RjW ⋙ eW.functor
     let α' := (conjSquareIso e₁ eW₁ e₀ eW₀ (egf ≪≫ eff.symm)).hom.app M ≫
       (e₀.inverse ⋙ Φ₀ ⋙ eW₀.functor).map α ≫ θi.inv.app K'
-    let gW := glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
+    let gW := Stacks.MilnorPatching.glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
       ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).obj M) ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).obj K') α'
-    let rest := Φ'.map (glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) ≫
+    let rest := Φ'.map (Stacks.MilnorPatching.glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) ≫
       βj.app ((e₀.inverse ⋙ Rf ⋙ e₁.functor).obj ((e₂.inverse ⋙ Li ⋙ e₀.functor).obj K')) ≫
       RjW'.map (βf.app ((e₂.inverse ⋙ Li ⋙ e₀.functor).obj K')) ≫
       RjW'.map ((eW₀.inverse ⋙ RfW ⋙ eW₁.functor).map (θi.inv.app K'))
     (Φ'.map biprod.inl ≫ rest = βj.app M ≫ biprod.inl ≫ gW) ∧
       (Φ'.map biprod.inr ≫ rest = βf'.app K' ≫ biprod.inr ≫ gW) :=
-  map_glueingMap_comp_conjSquare e e₁ e₂ e₀ eW eW₁ eW₂ eW₀ adjJ adjF' adjF adjI adjJW adjF'W
-    adjFW adjIW σ₁ σ₂ σ₃ σW₁ σW₂ σW₃ (pullbackComparison egj efj) (pullbackComparison egf eff)
-    (pullbackComparison egf' eff') (egi ≪≫ efi.symm) h M K' α
+  Stacks.MilnorPatching.map_glueingMap_comp_conjSquare e e₁ e₂ e₀ eW eW₁ eW₂ eW₀ adjJ adjF' adjF adjI adjJW adjF'W
+    adjFW adjIW σ₁ σ₂ σ₃ σW₁ σW₂ σW₃ (Stacks.CategoryTheory.BaseChange.pullbackComparison egj efj) (Stacks.CategoryTheory.BaseChange.pullbackComparison egf eff)
+    (Stacks.CategoryTheory.BaseChange.pullbackComparison egf' eff') (egi ≪≫ efi.symm) h M K' α
 
 end Models
 
@@ -607,7 +607,7 @@ variable {𝒟 𝒟₁ 𝒟₂ 𝒲 𝒲₁ 𝒲₂ : Type*} {_ : Category.{v21}
 
 /-- The transpose of a map followed by a base change map which is a mate: under `LjW ⊣ RjW`, the
 map `Φ g` followed by the mate of `θ` is `θ` followed by `Φ₁` of the transpose of `g`. -/
-theorem homEquiv_symm_map_comp_mateEquiv_app (θ : TwoSquare Φ Lj LjW Φ₁) {N : 𝒟} {M : 𝒟₁}
+theorem _root_.Stacks.MilnorPatching.homEquiv_symm_map_comp_mateEquiv_app (θ : TwoSquare Φ Lj LjW Φ₁) {N : 𝒟} {M : 𝒟₁}
     (g : N ⟶ Rj.obj M) :
     (adjJW.homEquiv _ _).symm (Φ.map g ≫ (mateEquiv adjJ adjJW θ).app M) =
       θ.app N ≫ Φ₁.map ((adjJ.homEquiv _ _).symm g) := by
@@ -624,7 +624,7 @@ Let the glueing map `g` of `(M, K')` and the glueing map `gW` of `(Φ₁ M, Φ�
 the maps adjoint to the two components of its first map are isomorphisms (`hA`), then for the
 distinguished triangle `T` on `g` the maps adjoint to the two components of its first map become
 isomorphisms after `Φ₁` and `Φ₂`. -/
-theorem isIso_map_homEquiv_symm_of_restrict [Preadditive 𝒟] [Preadditive 𝒲]
+theorem _root_.Stacks.MilnorPatching.isIso_map_homEquiv_symm_of_restrict [Preadditive 𝒟] [Preadditive 𝒲]
     [HasBinaryBiproducts 𝒟] [HasBinaryBiproducts 𝒲] [HasShift 𝒟 ℤ] [HasShift 𝒲 ℤ]
     [HasZeroObject 𝒟] [HasZeroObject 𝒲] [∀ n : ℤ, (shiftFunctor 𝒟 n).Additive]
     [∀ n : ℤ, (shiftFunctor 𝒲 n).Additive] [Pretriangulated 𝒟] [Pretriangulated 𝒲]
@@ -682,8 +682,8 @@ theorem isIso_map_homEquiv_symm_of_restrict [Preadditive 𝒟] [Preadditive 𝒲
       Φ.map (u ≫ biprod.snd) ≫ (mateEquiv adjF' adjF'W θf').app K' := by
     simp only [φ, Iso.trans_hom, Functor.mapBiprod_hom, biprod.mapIso_hom, asIso_hom,
       Category.assoc, biprod.map_snd, biprod.lift_snd_assoc, Functor.map_comp]
-  rw [hfst, homEquiv_symm_map_comp_mateEquiv_app] at ha
-  rw [hsnd, homEquiv_symm_map_comp_mateEquiv_app] at hb
+  rw [hfst, Stacks.MilnorPatching.homEquiv_symm_map_comp_mateEquiv_app] at ha
+  rw [hsnd, Stacks.MilnorPatching.homEquiv_symm_map_comp_mateEquiv_app] at hb
   exact ⟨IsIso.of_isIso_comp_left (θj.app M') _, IsIso.of_isIso_comp_left (θf'.app M') _⟩
 
 end Chart
@@ -716,7 +716,7 @@ triangulated functor and the base change maps of the faces of `j`, `f`, `f'` inv
 isomorphism step holds for the glueing map `gW` of the restricted triple (`hA`), then for every
 distinguished triangle on the glueing map of `(M, K', α)` the maps adjoint to the two components
 of its first map become isomorphisms after restriction. -/
-theorem isIso_map_homEquiv_symm_of_conjBaseChange {_ : Preadditive 𝒟'} [HasBinaryBiproducts 𝒟']
+theorem _root_.Stacks.MilnorPatching.isIso_map_homEquiv_symm_of_conjBaseChange {_ : Preadditive 𝒟'} [HasBinaryBiproducts 𝒟']
     {_ : Preadditive 𝒲'} [HasBinaryBiproducts 𝒲'] [HasShift 𝒟' ℤ] [HasShift 𝒲' ℤ]
     [HasZeroObject 𝒟'] [HasZeroObject 𝒲'] [∀ n : ℤ, (shiftFunctor 𝒟' n).Additive]
     [∀ n : ℤ, (shiftFunctor 𝒲' n).Additive] [Pretriangulated 𝒟'] [Pretriangulated 𝒲']
@@ -727,14 +727,14 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange {_ : Preadditive 𝒟'} [HasBi
     {Mj : 𝒟 ⥤ 𝒲₁} {Mf : 𝒟₁ ⥤ 𝒲₀} {Mf' : 𝒟 ⥤ 𝒲₂} {Mi : 𝒟₂ ⥤ 𝒲₀}
     (egj : Φ ⋙ LjW ≅ Mj) (efj : Lj ⋙ Φ₁ ≅ Mj) (egf : Φ₁ ⋙ LfW ≅ Mf) (eff : Lf ⋙ Φ₀ ≅ Mf)
     (egf' : Φ ⋙ Lf'W ≅ Mf') (eff' : Lf' ⋙ Φ₂ ≅ Mf') (egi : Φ₂ ⋙ LiW ≅ Mi) (efi : Li ⋙ Φ₀ ≅ Mi)
-    (h : ∀ N, LfW.map ((pullbackComparison egj efj).app N) ≫
-      (pullbackComparison egf eff).app (Lj.obj N) ≫
+    (h : ∀ N, LfW.map ((Stacks.CategoryTheory.BaseChange.pullbackComparison egj efj).app N) ≫
+      (Stacks.CategoryTheory.BaseChange.pullbackComparison egf eff).app (Lj.obj N) ≫
         Φ₀.map ((σ₁ ≪≫ σ₂ ≪≫ σ₃.symm).hom.app N) =
-      (σW₁ ≪≫ σW₂ ≪≫ σW₃.symm).hom.app (Φ.obj N) ≫ LiW.map ((pullbackComparison egf' eff').app N) ≫
-        (pullbackComparison egi efi).app (Lf'.obj N))
-    (hisoj : ∀ K, @IsIso _ _ _ _ (map adjJ adjJW egj efj K))
-    (hisof : ∀ K, @IsIso _ _ _ _ (map adjF adjFW egf eff K))
-    (hisof' : ∀ K, @IsIso _ _ _ _ (map adjF' adjF'W egf' eff' K))
+      (σW₁ ≪≫ σW₂ ≪≫ σW₃.symm).hom.app (Φ.obj N) ≫ LiW.map ((Stacks.CategoryTheory.BaseChange.pullbackComparison egf' eff').app N) ≫
+        (Stacks.CategoryTheory.BaseChange.pullbackComparison egi efi).app (Lf'.obj N))
+    (hisoj : ∀ K, @IsIso _ _ _ _ (Stacks.CategoryTheory.BaseChange.map adjJ adjJW egj efj K))
+    (hisof : ∀ K, @IsIso _ _ _ _ (Stacks.CategoryTheory.BaseChange.map adjF adjFW egf eff K))
+    (hisof' : ∀ K, @IsIso _ _ _ _ (Stacks.CategoryTheory.BaseChange.map adjF' adjF'W egf' eff' K))
     (M : 𝒟₁') (K' : 𝒟₂') (α : (e₁.inverse ⋙ Lf ⋙ e₀.functor).obj M ⟶
       (e₂.inverse ⋙ Li ⋙ e₀.functor).obj K') :
     let σ := Functor.isoWhiskerLeft e.inverse (Functor.isoWhiskerRight
@@ -751,14 +751,14 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange {_ : Preadditive 𝒟'} [HasBi
         Functor.isoWhiskerLeft Lf'W ((Functor.leftUnitor LiW).symm ≪≫
           Functor.isoWhiskerRight eW₂.unitIso LiW))
       eW₀.functor)
-    let c := glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
+    let c := Stacks.MilnorPatching.glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
       (conjAdj e e₂ adjF') σ
-    let cW := glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
+    let cW := Stacks.MilnorPatching.glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
       (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W) σW
     let α' := (conjSquareIso e₁ eW₁ e₀ eW₀ (egf ≪≫ eff.symm)).hom.app M ≫
       (e₀.inverse ⋙ Φ₀ ⋙ eW₀.functor).map α ≫
         (conjSquareIso e₂ eW₂ e₀ eW₀ (egi ≪≫ efi.symm)).inv.app K'
-    let gW := glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
+    let gW := Stacks.MilnorPatching.glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
       ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).obj M) ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).obj K') α'
     (∀ {MW : 𝒲'} (uW : MW ⟶ (eW₁.inverse ⋙ RjW ⋙ eW.functor).obj
         ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).obj M) ⊞
@@ -768,14 +768,14 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange {_ : Preadditive 𝒟'} [HasBi
           IsIso (((conjAdj eW eW₂ adjF'W).homEquiv _ _).symm (uW ≫ biprod.snd))) →
     ∀ {M' : 𝒟'} (u : M' ⟶ (e₁.inverse ⋙ Rj ⋙ e.functor).obj M ⊞
         (e₂.inverse ⋙ Rf' ⋙ e.functor).obj K') (v : _ ⟶ M'⟦(1 : ℤ)⟧),
-      Triangle.mk u (glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) v ∈
+      Triangle.mk u (Stacks.MilnorPatching.glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) v ∈
         distTriang 𝒟' →
       IsIso ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).map
           (((conjAdj e e₁ adjJ).homEquiv _ _).symm (u ≫ biprod.fst))) ∧
         IsIso ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).map
           (((conjAdj e e₂ adjF').homEquiv _ _).symm (u ≫ biprod.snd))) := by
   intro σ σW c cW α' gW hA M' u v hT
-  obtain ⟨h₁, h₂⟩ := map_glueingMap_comp_conjBaseChange (pre𝒟 := ‹_›) (pre𝒲 := ‹_›) e e₁ e₂ e₀ eW
+  obtain ⟨h₁, h₂⟩ := Stacks.MilnorPatching.map_glueingMap_comp_conjBaseChange (pre𝒟 := ‹_›) (pre𝒲 := ‹_›) e e₁ e₂ e₀ eW
     eW₁ eW₂ eW₀ adjJ adjF' adjF adjI adjJW adjF'W adjFW adjIW σ₁ σ₂ σ₃ σW₁ σW₂ σW₃ egj efj egf eff
     egf' eff' egi efi h M K' α
   have : ∀ K, IsIso ((conjSquare e₁ e eW₁ eW (twoSquare adjJ adjJW egj efj)).app K) :=
@@ -784,20 +784,20 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange {_ : Preadditive 𝒟'} [HasBi
     fun K ↦ isIso_conjSquare_twoSquare_app _ _ _ _ _ _ _ _ K (hisof _)
   have : ∀ K, IsIso ((conjSquare e₂ e eW₂ eW (twoSquare adjF' adjF'W egf' eff')).app K) :=
     fun K ↦ isIso_conjSquare_twoSquare_app _ _ _ _ _ _ _ _ K (hisof' _)
-  have : ∀ N, IsIso ((conjSquare e eW e₁ eW₁ (pullbackComparison egj efj)).app N) := fun N ↦
+  have : ∀ N, IsIso ((conjSquare e eW e₁ eW₁ (Stacks.CategoryTheory.BaseChange.pullbackComparison egj efj)).app N) := fun N ↦
     isIso_conjSquare_app _ _ _ _ _ N (hθ := by
       dsimp [Stacks.CategoryTheory.BaseChange.pullbackComparison]; infer_instance)
-  have : ∀ N, IsIso ((conjSquare e eW e₂ eW₂ (pullbackComparison egf' eff')).app N) := fun N ↦
+  have : ∀ N, IsIso ((conjSquare e eW e₂ eW₂ (Stacks.CategoryTheory.BaseChange.pullbackComparison egf' eff')).app N) := fun N ↦
     isIso_conjSquare_app _ _ _ _ _ N (hθ := by
       dsimp [Stacks.CategoryTheory.BaseChange.pullbackComparison]; infer_instance)
-  refine isIso_map_homEquiv_symm_of_restrict (conjAdj e e₁ adjJ) (conjAdj e e₂ adjF')
+  refine Stacks.MilnorPatching.isIso_map_homEquiv_symm_of_restrict (conjAdj e e₁ adjJ) (conjAdj e e₂ adjF')
     (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W)
-    (conjSquare e eW e₁ eW₁ (pullbackComparison egj efj))
-    (conjSquare e eW e₂ eW₂ (pullbackComparison egf' eff'))
+    (conjSquare e eW e₁ eW₁ (Stacks.CategoryTheory.BaseChange.pullbackComparison egj efj))
+    (conjSquare e eW e₂ eW₂ (Stacks.CategoryTheory.BaseChange.pullbackComparison egf' eff'))
     (conjSquare e₁ e eW₁ eW (twoSquare adjJ adjJW egj efj))
     (conjSquare e₂ e eW₂ eW (twoSquare adjF' adjF'W egf' eff'))
     (conjSquare_mateEquiv _ _ _ _ _ _ _) (conjSquare_mateEquiv _ _ _ _ _ _ _)
-    (glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) gW
+    (Stacks.MilnorPatching.glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α) gW
     ((conjSquare e₁ e eW₁ eW (twoSquare adjJ adjJW egj efj)).app
         ((e₀.inverse ⋙ Rf ⋙ e₁.functor).obj ((e₂.inverse ⋙ Li ⋙ e₀.functor).obj K')) ≫
       (eW₁.inverse ⋙ RjW ⋙ eW.functor).map ((conjSquare e₀ e₁ eW₀ eW₁
@@ -811,7 +811,7 @@ hypothesis on the restricted glueing maps asked for every isomorphism
 `αW : LfW^* (Φ₁ M) ≅ LiW^* (Φ₂ K')`, in particular for the restriction of `α`. The objects are
 in the shape `G.obj (F.obj M)`, which a concrete instance unfolds to without comparing composite
 functors. -/
-theorem isIso_map_homEquiv_symm_of_conjBaseChange_iso {_ : Preadditive 𝒟'}
+theorem _root_.Stacks.MilnorPatching.isIso_map_homEquiv_symm_of_conjBaseChange_iso {_ : Preadditive 𝒟'}
     [HasBinaryBiproducts 𝒟'] {_ : Preadditive 𝒲'} [HasBinaryBiproducts 𝒲'] [HasShift 𝒟' ℤ]
     [HasShift 𝒲' ℤ] [HasZeroObject 𝒟'] [HasZeroObject 𝒲'] [∀ n : ℤ, (shiftFunctor 𝒟' n).Additive]
     [∀ n : ℤ, (shiftFunctor 𝒲' n).Additive] [Pretriangulated 𝒟'] [Pretriangulated 𝒲']
@@ -823,14 +823,14 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange_iso {_ : Preadditive 𝒟'}
     {Mj : 𝒟 ⥤ 𝒲₁} {Mf : 𝒟₁ ⥤ 𝒲₀} {Mf' : 𝒟 ⥤ 𝒲₂} {Mi : 𝒟₂ ⥤ 𝒲₀}
     (egj : Φ ⋙ LjW ≅ Mj) (efj : Lj ⋙ Φ₁ ≅ Mj) (egf : Φ₁ ⋙ LfW ≅ Mf) (eff : Lf ⋙ Φ₀ ≅ Mf)
     (egf' : Φ ⋙ Lf'W ≅ Mf') (eff' : Lf' ⋙ Φ₂ ≅ Mf') (egi : Φ₂ ⋙ LiW ≅ Mi) (efi : Li ⋙ Φ₀ ≅ Mi)
-    (h : ∀ N, LfW.map ((pullbackComparison egj efj).app N) ≫
-      (pullbackComparison egf eff).app (Lj.obj N) ≫
+    (h : ∀ N, LfW.map ((Stacks.CategoryTheory.BaseChange.pullbackComparison egj efj).app N) ≫
+      (Stacks.CategoryTheory.BaseChange.pullbackComparison egf eff).app (Lj.obj N) ≫
         Φ₀.map ((σ₁ ≪≫ σ₂ ≪≫ σ₃.symm).hom.app N) =
-      (σW₁ ≪≫ σW₂ ≪≫ σW₃.symm).hom.app (Φ.obj N) ≫ LiW.map ((pullbackComparison egf' eff').app N) ≫
-        (pullbackComparison egi efi).app (Lf'.obj N))
-    (hisoj : ∀ K, @IsIso _ _ _ _ (map adjJ adjJW egj efj K))
-    (hisof : ∀ K, @IsIso _ _ _ _ (map adjF adjFW egf eff K))
-    (hisof' : ∀ K, @IsIso _ _ _ _ (map adjF' adjF'W egf' eff' K))
+      (σW₁ ≪≫ σW₂ ≪≫ σW₃.symm).hom.app (Φ.obj N) ≫ LiW.map ((Stacks.CategoryTheory.BaseChange.pullbackComparison egf' eff').app N) ≫
+        (Stacks.CategoryTheory.BaseChange.pullbackComparison egi efi).app (Lf'.obj N))
+    (hisoj : ∀ K, @IsIso _ _ _ _ (Stacks.CategoryTheory.BaseChange.map adjJ adjJW egj efj K))
+    (hisof : ∀ K, @IsIso _ _ _ _ (Stacks.CategoryTheory.BaseChange.map adjF adjFW egf eff K))
+    (hisof' : ∀ K, @IsIso _ _ _ _ (Stacks.CategoryTheory.BaseChange.map adjF' adjF'W egf' eff' K))
     (M : 𝒟₁') (K' : 𝒟₂') (α : (e₁.inverse ⋙ Lf ⋙ e₀.functor).obj M ≅
       (e₂.inverse ⋙ Li ⋙ e₀.functor).obj K') :
     let σ := Functor.isoWhiskerLeft e.inverse (Functor.isoWhiskerRight
@@ -847,9 +847,9 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange_iso {_ : Preadditive 𝒟'}
         Functor.isoWhiskerLeft Lf'W ((Functor.leftUnitor LiW).symm ≪≫
           Functor.isoWhiskerRight eW₂.unitIso LiW))
       eW₀.functor)
-    let c := glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
+    let c := Stacks.MilnorPatching.glueingConjugateIso (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) (conjAdj e e₁ adjJ)
       (conjAdj e e₂ adjF') σ
-    let cW := glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
+    let cW := Stacks.MilnorPatching.glueingConjugateIso (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW)
       (conjAdj eW eW₁ adjJW) (conjAdj eW eW₂ adjF'W) σW
     (∀ (αW : (eW₁.inverse ⋙ LfW ⋙ eW₀.functor).obj ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).obj M) ≅
         (eW₂.inverse ⋙ LiW ⋙ eW₀.functor).obj ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).obj K'))
@@ -859,7 +859,7 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange_iso {_ : Preadditive 𝒟'}
       (vW : (eW₁.inverse ⋙ RjW ⋙ eW.functor).obj ((eW₀.inverse ⋙ RfW ⋙ eW₁.functor).obj
         ((eW₂.inverse ⋙ LiW ⋙ eW₀.functor).obj ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).obj K'))) ⟶
           MW⟦(1 : ℤ)⟧),
-      Triangle.mk uW (glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
+      Triangle.mk uW (Stacks.MilnorPatching.glueingMap (conjAdj eW₁ eW₀ adjFW) (conjAdj eW₂ eW₀ adjIW) cW
         ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).obj M) ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).obj K')
           αW.hom) vW ∈ distTriang 𝒲' →
         IsIso (((conjAdj eW eW₁ adjJW).homEquiv _ _).symm (uW ≫ biprod.fst)) ∧
@@ -868,14 +868,14 @@ theorem isIso_map_homEquiv_symm_of_conjBaseChange_iso {_ : Preadditive 𝒟'}
         (e₂.inverse ⋙ Rf' ⋙ e.functor).obj K')
       (v : (e₁.inverse ⋙ Rj ⋙ e.functor).obj ((e₀.inverse ⋙ Rf ⋙ e₁.functor).obj
         ((e₂.inverse ⋙ Li ⋙ e₀.functor).obj K')) ⟶ M'⟦(1 : ℤ)⟧),
-      Triangle.mk u (glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α.hom) v ∈
+      Triangle.mk u (Stacks.MilnorPatching.glueingMap (conjAdj e₁ e₀ adjF) (conjAdj e₂ e₀ adjI) c M K' α.hom) v ∈
         distTriang 𝒟' →
       IsIso ((e₁.inverse ⋙ Φ₁ ⋙ eW₁.functor).map
           (((conjAdj e e₁ adjJ).homEquiv _ _).symm (u ≫ biprod.fst))) ∧
         IsIso ((e₂.inverse ⋙ Φ₂ ⋙ eW₂.functor).map
           (((conjAdj e e₂ adjF').homEquiv _ _).symm (u ≫ biprod.snd))) := by
   intro σ σW c cW hA M' u v hT
-  exact isIso_map_homEquiv_symm_of_conjBaseChange e e₁ e₂ e₀ eW eW₁ eW₂ eW₀ adjJ adjF' adjF adjI
+  exact Stacks.MilnorPatching.isIso_map_homEquiv_symm_of_conjBaseChange e e₁ e₂ e₀ eW eW₁ eW₂ eW₀ adjJ adjF' adjF adjI
     adjJW adjF'W adjFW adjIW σ₁ σ₂ σ₃ σW₁ σW₂ σW₃ egj efj egf eff egf' eff' egi efi h hisoj hisof
     hisof' M K' α.hom
     (fun uW vW hW ↦ hA ((conjSquareIso e₁ eW₁ e₀ eW₀ (egf ≪≫ eff.symm)).app M ≪≫

@@ -43,6 +43,7 @@ other variable to `0` carries `xₙ ^ (n + 1)` to `0` for `n ≠ m` and to `t ^ 
 `t ^ (N + 1)`, which is not divisible by `t ^ (m + 1)` once `N + 1 ≤ m`, by degrees.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open MvPolynomial
@@ -111,3 +112,4 @@ theorem exists_powerIdealMk_X_pow_ne_zero (N : ℕ) :
 end MvPolynomial
 
 end
+end Stacks

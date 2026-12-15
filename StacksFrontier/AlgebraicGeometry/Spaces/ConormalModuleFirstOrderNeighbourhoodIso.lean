@@ -64,12 +64,13 @@ immersion into an open subspace; the closed case is the one stated here, as for
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -141,15 +142,16 @@ theorem Adjunction.isIso_map_of_forall_exists_comp_eq {C D : Type*} [Category C]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A submodule of a module on the small étale site is contained in another as soon as it is
 on every affine étale chart.** -/
 theorem submodule_le_of_forall_isAffine (X : AlgebraicSpaces B S hS)
     {M : Modules.{u, u} B S hS X.obj X.property} (N₁ N₂ : M.Submodule)
     (h : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       N₁.obj (op A) ≤ N₂.obj (op A)) :
     N₁ ≤ N₂ := by
   have : (AffineEtale.inclusion B S hS X.obj).IsCoverDense
@@ -248,7 +250,7 @@ theorem mem_definingIdealAt_of_idealSheafMapTranspose_eq_zero (Z N : ClosedSubsp
         ((definingIdealSheaf B S hS X Z).ι.val.app W x) :=
     SheafOfModules.hom_congr_app_apply hcomp W x
   rw [hx, map_zero] at h2
-  have h4 := Sheaf.hom_congr_app_apply
+  have h4 := CategoryTheory.Sheaf.hom_congr_app_apply
     (moduleSheafFunctor_map_homEquiv_structureModulePullbackMap B S hS
       (subspaceInclusion B S hS X N)) W ((definingIdealSheaf B S hS X Z).ι.val.app W x)
   exact (mem_definingIdealAt_iff B S hS X N W x.val).2 (h4.symm.trans h2.symm)
@@ -275,7 +277,7 @@ theorem ker_idealSheafMapTranspose_le (P : Modules.{u, u} B S hS X.obj X.propert
     x ∈ (SheafOfModules.Submodule.ker χ).obj W :=
   submodule_le_of_forall_isAffine B S hS X
       (M := (definingIdealSheaf B S hS X Z).toSheafOfModules) _ _ (fun A hA x hx => by
-    have hAaff : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+    have hAaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
     have h4 : x.val ∈ definingIdealAt B S hS X Z (op A) ^ 2 := by
       rw [← definingIdealAt_eq_pow_of_ker_eq_ker_pow B S hS Z N hN A]
       exact mem_definingIdealAt_of_idealSheafMapTranspose_eq_zero B S hS Z N (op A) x hx
@@ -319,7 +321,7 @@ theorem exists_idealSheafMap_comp_eq_of_ker_eq_ker_sq
         (subspaceInclusion B S hS X N)
         (preimageProjection B S hS (subspaceInclusion B S hS X N) Z)
         (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X N) Z))) :=
-    (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X N)).epi_homEquiv _ hunit hpe
+    (CategoryTheory.Adjunction.epi_homEquiv (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X N)) _ hunit hpe)
   have hker := ker_idealSheafMapTranspose_le B S hS hN _
     (annihilatedByKerIdeal_modulePushforward_preimageSubspace B S hS Z
       (subspaceInclusion B S hS X N) M)
@@ -333,7 +335,7 @@ theorem exists_idealSheafMap_comp_eq_of_ker_eq_ker_sq
         (modulePullbackAdjunction B S hS (subspaceInclusion B S hS X N)).homEquiv _ _ ψ = 0 := by
     ext W s
     exact hker W s.val s.property
-  obtain ⟨γ, hγ⟩ := Abelian.exists_comp_eq_of_isLimit _ _
+  obtain ⟨γ, hγ⟩ := CategoryTheory.Abelian.exists_comp_eq_of_isLimit _ _
     (SheafOfModules.Submodule.isLimitKernelFork
       ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X N)).homEquiv _ _
         (idealSheafMap B S hS (preimageSubspace B S hS (subspaceInclusion B S hS X N) Z) Z
@@ -343,8 +345,8 @@ theorem exists_idealSheafMap_comp_eq_of_ker_eq_ker_sq
   have hff := fullyFaithfulModulePushforward B S hS _ hgc
   have := hff.full
   have := hff.faithful
-  exact (modulePullbackAdjunction B S hS
-    (subspaceInclusion B S hS X N)).exists_comp_eq_of_homEquiv_comp_eq _ ψ γ hγ
+  exact (CategoryTheory.Adjunction.exists_comp_eq_of_homEquiv_comp_eq (modulePullbackAdjunction B S hS
+    (subspaceInclusion B S hS X N)) _ ψ γ hγ)
 
 include hN in
 /-- Let `Z` be a closed subspace of an algebraic space `X` and let `N ⊆ X` be its first order
@@ -365,8 +367,8 @@ theorem isIso_conormalMap_of_ker_eq_ker_sq :
         (subspaceInclusion B S hS X N)
         (preimageProjection B S hS (subspaceInclusion B S hS X N) Z)
         (conormalEtaleRestrictionSquare B S hS (subspaceInclusion B S hS X N) Z))) :=
-    (modulePullbackAdjunction B S hS _).isIso_map_of_forall_exists_comp_eq _
-      (exists_idealSheafMap_comp_eq_of_ker_eq_ker_sq B S hS hN)
+    (CategoryTheory.Adjunction.isIso_map_of_forall_exists_comp_eq (modulePullbackAdjunction B S hS _) _
+      (exists_idealSheafMap_comp_eq_of_ker_eq_ker_sq B S hS hN))
   rw [conormalMap_eq]
   exact IsIso.comp_isIso' (isIso_conormalPullbackComparison B S hS _ _ _ _ _) hj
 
@@ -375,3 +377,4 @@ end Neighbourhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,9 +61,10 @@ which the unit section of a power of `I j` is defined.
 * [Stacks Project, Tag 0F86](https://stacks.math.columbia.edu/tag/0F86)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ZeroObject
 open Stacks.AlgebraicGeometry.IdealPower
 open Stacks.AlgebraicGeometry.IdealPowerColimit
@@ -73,8 +74,9 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Collecting finitely many finite locally free modules -/
 
@@ -125,7 +127,7 @@ theorem exists_factor_isFiniteLocallyFree_sigma (F : X.Modules) {m : ℕ} (k : F
 and let `𝓕` be quasi-coherent.  Every section `s` of `𝓕` over the open complement of `V(I)` is
 the image of the unit section of `Iⁿ` under a morphism `Iⁿ ⟶ 𝓕`, for an `n` for which `Iⁿ` is a
 quotient of a finite locally free module. -/
-theorem exists_isFiniteLocallyFree_epi_hom_app_oneSection_of_epi [IsNoetherian X]
+theorem exists_isFiniteLocallyFree_epi_hom_app_oneSection_of_epi [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {E : X.Modules}
     (hE : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
     {e : E ⟶ idealPow I 1} (he : Epi e) (F : X.Modules) [F.IsQuasicoherent]
@@ -138,7 +140,7 @@ theorem exists_isFiniteLocallyFree_epi_hom_app_oneSection_of_epi [IsNoetherian X
   obtain ⟨P, hP, ε, hε⟩ :=
     exists_isFiniteLocallyFree_epi_idealPow_of_epi I hE he (n := n + 1) (Nat.succ_ne_zero n)
   refine ⟨n + 1, P, hP, ε, hε, idealPowMap I (Nat.le_succ n) ≫ ψ, ?_⟩
-  rw [Scheme.Modules.Hom.comp_app]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app]
   change ψ.app (I.support.compl : X.Opens)
     ((idealPowMap I (Nat.le_succ n)).app (I.support.compl : X.Opens) (oneSection I (n + 1))) = s
   rw [idealPowMap_app_oneSection, hψ]
@@ -151,7 +153,7 @@ given point, is the image under `φ` of a section of `𝓟`.
 The passage to a neighbourhood is necessary: `φ` is the composite of an epimorphism `𝓟 ⟶ Iⁿ`
 with a morphism `Iⁿ ⟶ 𝓕`, and an epimorphism of sheaves has preimages of sections only
 locally. -/
-theorem exists_isFiniteLocallyFree_hom_app_eq_smul_restrict_of_epi [IsNoetherian X]
+theorem exists_isFiniteLocallyFree_hom_app_eq_smul_restrict_of_epi [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {E : X.Modules}
     (hE : SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) E)
     {e : E ⟶ idealPow I 1} (he : Epi e) (F : X.Modules) [F.IsQuasicoherent]
@@ -172,7 +174,7 @@ theorem exists_isFiniteLocallyFree_hom_app_eq_smul_restrict_of_epi [IsNoetherian
   have h1 : (ε ≫ ψ).app W'' u = ψ.app W'' (ε.app W'' u) := rfl
   rw [h1, hu, app_map_homOfLE ψ h]
   refine congrArg (fun y ↦ (F.presheaf.map (homOfLE h).op) y) ?_
-  rw [Scheme.Modules.Hom.app_smul, app_map_homOfLE ψ hW', hψ]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.app_smul, app_map_homOfLE ψ hW', hψ]
 
 /-! ### The Noetherian case -/
 
@@ -180,9 +182,9 @@ theorem exists_isFiniteLocallyFree_hom_app_eq_smul_restrict_of_epi [IsNoetherian
 Noetherian scheme with a finite affine open covering `U`, let `I j` be quasi-coherent sheaves of
 ideals whose vanishing loci are the complements of the `U j`, and suppose each `I j` is the
 quotient of a finite locally free `𝒪_X`-module.  Then `X` has the resolution property. -/
-theorem hasResolutionProperty_of_epi_idealPow_of_isNoetherian [IsNoetherian X] {m : ℕ}
+theorem hasResolutionProperty_of_epi_idealPow_of_isNoetherian [AlgebraicGeometry.IsNoetherian X] {m : ℕ}
     (U : Fin m → X.Opens) (I : Fin m → X.IdealSheafData)
-    (hU : ∀ j, IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
+    (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
     (hsupp : ∀ j, ((I j).support.compl : X.Opens) = U j)
     (E : Fin m → X.Modules)
     (hE : ∀ j, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E j))
@@ -190,7 +192,7 @@ theorem hasResolutionProperty_of_epi_idealPow_of_isNoetherian [IsNoetherian X] {
     HasResolutionProperty X := by
   classical
   refine ⟨fun F _ _ ↦ ?_⟩
-  have : F.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType F
   choose k s hs using fun j : Fin m ↦
     exists_fin_sections_generating_of_isCoherent F ⟨U j, hU j⟩
@@ -217,7 +219,7 @@ theorem hasResolutionProperty_of_epi_idealPow_of_isNoetherian [IsNoetherian X] {
     have h4 : θ.app Wc ((ι j l).app Wc
           ((Pm j l).presheaf.map (homOfLE (hWcl l)).op (u l)))
         = (φ j l).app Wc ((Pm j l).presheaf.map (homOfLE (hWcl l)).op (u l)) :=
-      congrArg (fun χ ↦ Scheme.Modules.Hom.app χ Wc
+      congrArg (fun χ ↦ AlgebraicGeometry.Scheme.Modules.Hom.app χ Wc
         ((Pm j l).presheaf.map (homOfLE (hWcl l)).op (u l))) (hι j l)
     rw [h4, app_map_homOfLE (φ j l) (hWcl l), hu l, map_homOfLE_map_homOfLE]
   rw [Finset.sum_congr rfl fun l _ ↦ hterm l, ← map_sum (F.presheaf.map (homOfLE hWcW₂).op).hom,
@@ -228,3 +230,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

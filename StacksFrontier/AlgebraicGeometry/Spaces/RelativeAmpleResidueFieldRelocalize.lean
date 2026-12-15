@@ -35,15 +35,17 @@ scheme.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
 
 /-- **Ampleness on a base change does not depend on the chosen square, nor on an isomorphism of
 the base.** If the pullback of `L` is ample on one base change of `F` along `e ≫ g'` with `e`
@@ -71,15 +73,15 @@ theorem isPullback_relocalizeSpaceMap {P X Y Z : AlgebraicSpaces B W hW} {fst : 
     {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (hsq : IsPullback fst snd f g) :
     IsPullback (relocalizeSpaceMap h fst) (relocalizeSpaceMap h snd) (relocalizeSpaceMap h f)
       (relocalizeSpaceMap h g) := by
-  have _ : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_preservesConnectedLimits h
   refine IsPullback.of_map (ObjectProperty.ι _) ?_
-    ((AlgebraicSpaces.isPullback_hom B W hW hsq).map (OverShriek.relocalizePresheafFunctor h))
+    ((AlgebraicSpaces.isPullback_hom B W hW hsq).map (CategoryTheory.OverShriek.relocalizePresheafFunctor h))
   ext1
-  change (OverShriek.relocalizePresheafFunctor h).map fst.hom ≫
-      (OverShriek.relocalizePresheafFunctor h).map f.hom =
-    (OverShriek.relocalizePresheafFunctor h).map snd.hom ≫
-      (OverShriek.relocalizePresheafFunctor h).map g.hom
+  change (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map fst.hom ≫
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom =
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map snd.hom ≫
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map g.hom
   rw [← Functor.map_comp, ← Functor.map_comp]
   exact congrArg _ (congrArg (fun k => k.hom) hsq.w)
 
@@ -256,8 +258,8 @@ the terminal scheme `Spec ℤ`, there is an open subspace `V ⊆ Y` such that a 
 `g : Y' ⟶ Y` factors through `V` if and only if the pullback of `L` to the base change of `f`
 along `g` is ample. -/
 theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_ampleSpreadsOverIntegers
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hdesc : RelativeAmpleFpqcDescends B S hS)
-    (hcore : AmpleSpreadsFromResidueFieldsToOpens B (⊤_ Scheme.{u}) hZ)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hdesc : RelativeAmpleFpqcDescends B S hS)
+    (hcore : AmpleSpreadsFromResidueFieldsToOpens B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (hf : IsProper B S hS f.hom)
     {L : Modules.{u, u} B S hS X.obj X.property}
     (hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
@@ -276,3 +278,4 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_ampleSpreadsOverI
 end AlgebraicGeometry.Space
 
 end
+end Stacks

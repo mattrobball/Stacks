@@ -18,6 +18,7 @@ category of modules the product is the cartesian product.
   the sections of the `F i` over `U`, through the projections.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -25,6 +26,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe w v u u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -51,3 +53,4 @@ theorem bijective_pi_π_val_app {ι : Type} (F : ι → SheafOfModules.{w} R)
 end SheafOfModules
 
 end
+end Stacks

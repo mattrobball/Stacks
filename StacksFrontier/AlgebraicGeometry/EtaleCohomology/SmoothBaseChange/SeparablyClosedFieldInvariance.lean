@@ -98,7 +98,7 @@ theorem isIso_derivedUnit_baseChange_of_isSepClosed
     (E : DerivedCategory.Plus (Sheaf (smallEtaleTopology X) Ab.{u + 1}))
     (hE : ∀ q : ℤ, HasTorsionOrdersInvertibleOn (Spec (.of k))
       ((DerivedCategory.Plus.homologyFunctor (Sheaf (smallEtaleTopology X) Ab.{u + 1}) q).obj E)) :
-    IsIso ((smallEtaleAdjunctionAb p).rightDerivedFunctorPlus.unit.app E) :=
+    IsIso ((CategoryTheory.Adjunction.rightDerivedFunctorPlus (smallEtaleAdjunctionAb p)).unit.app E) :=
   isIso_derivedUnit_app_of_isSepClosed smoothLimitBaseChange_holds f p fK sq E hE
 
 end Stacks.EtaleCohomology

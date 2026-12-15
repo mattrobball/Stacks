@@ -33,7 +33,7 @@ variable {Y X : Scheme.{u}} (j : Y ⟶ X) [Etale j] (W : X.Etale) (r : Y ⟶ W.l
   (hr : r ≫ W.hom = j)
 
 /-- The morphism of étale schemes over `X` from `Y` to `W` given by `r`. -/
-def etaleSectionsMorphism : (smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 Y)) ⟶ W :=
+def etaleSectionsMorphism : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj (Scheme.Etale.mk (𝟙 Y)) ⟶ W :=
   MorphismProperty.Over.homMk r (by
     change r ≫ W.hom = 𝟙 Y ≫ j
     rw [hr, Category.id_comp]) trivial
@@ -43,7 +43,7 @@ projection `W ×_X Y ⟶ W`. -/
 theorem etaleRestrictionAbelianDirectImageAdj_unit_app_hom_app
     (F : Sheaf X.smallEtaleTopology Ab.{u + 1}) :
     ((etaleRestrictionAbelianDirectImageAdj.{u, 0} j).unit.app F).hom.app (op W) =
-      F.obj.map ((smallEtaleComposeBaseChangeAdj j).counit.app W).op := by
+      F.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).counit.app W).op := by
   simp only [etaleRestrictionAbelianDirectImageAdj, Adjunction.restrictFullyFaithful,
     Adjunction.whiskerLeft, Functor.FullyFaithful.homEquiv]
   simp
@@ -69,7 +69,7 @@ theorem smallEtaleSectionsPullbackAb_etale (F : Sheaf X.smallEtaleTopology Ab.{u
   have hnat := (e.hom.app F).hom.naturality L.op
   have hΓ := (Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology Ab.{u + 1}
     (isTerminalEtaleMkId Y)).inv.naturality (e.hom.app F)
-  have hm : (smallEtaleCompose j).map L ≫ (smallEtaleComposeBaseChangeAdj j).counit.app W =
+  have hm : (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).map L ≫ (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).counit.app W =
       etaleSectionsMorphism j W r hr :=
     MorphismProperty.Over.Hom.ext (pullback.lift_fst _ _ _)
   change ((smallEtaleAdjunctionAb j).unit.app F).hom.app (op W) ≫

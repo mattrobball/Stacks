@@ -87,9 +87,11 @@ statements hold in every such universe.
 -/
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory
 open scoped ChangeOfRings
 
 universe u
@@ -145,3 +147,4 @@ public theorem pullbackTildeIso_app_comp (R S T : CommRingCat.{u}) (f : R ⟶ S)
   Iso.ext (pullbackTildeIso_hom_app_comp R S T f g M)
 
 end AlgebraicGeometry
+end Stacks

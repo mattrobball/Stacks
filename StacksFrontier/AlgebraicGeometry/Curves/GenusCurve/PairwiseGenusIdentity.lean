@@ -69,12 +69,14 @@ hypothesis.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.Scheme.IdealSheafData
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -107,10 +109,10 @@ pieces and on `Q`.**  If `P i ⊔ P j ⊔ Q = ⊤` for distinct `i`, `j` in `t`,
 global functions on the intersection of `Q` with the union of the pieces indexed by `t` is the sum
 of the corresponding dimensions for the intersections of `Q` with each piece. -/
 private theorem finrank_structureSheafCohomology_zero_finsetInf_sup_eq_sum
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     {ι : Type*} (P : ι → X.IdealSheafData) (Q : X.IdealSheafData) (t : Finset ι)
     (hpairwise : ∀ i ∈ t, ∀ j ∈ t, i ≠ j → P i ⊔ P j ⊔ Q = ⊤)
-    (hp : IsProper ((t.inf P ⊔ Q).subschemeι ≫ f)) :
+    (hp : AlgebraicGeometry.IsProper ((t.inf P ⊔ Q).subschemeι ≫ f)) :
     Module.finrank k (structureSheafCohomology ((t.inf P ⊔ Q).subschemeι ≫ f) 0)
       = ∑ j ∈ t, Module.finrank k (structureSheafCohomology ((P j ⊔ Q).subschemeι ≫ f) 0) := by
   have hdistr := Scheme.IdealSheafData.finsetInf_sup_of_pairwise P Q t hpairwise
@@ -148,10 +150,10 @@ Properness is assumed of the union only, the pieces and the subfamily unions inh
 each intersection of a piece with a union of other pieces, which is what "the pieces meet in
 finitely many points" provides. -/
 theorem genus_finsetInf_pairwise
-    {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     {ι : Type*} [DecidableEq ι] (P : ι → X.IdealSheafData) (s : Finset ι)
     (hthree : ∀ i ∈ s, ∀ j ∈ s, ∀ l ∈ s, i ≠ j → i ≠ l → j ≠ l → P i ⊔ P j ⊔ P l = ⊤)
-    (hp : IsProper ((s.inf P).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper ((s.inf P).subschemeι ≫ f))
     (hint : ∀ t : Finset ι, t ⊆ s → ∀ a ∈ s, a ∉ t →
       IsZero (structureSheafCohomology ((P a ⊔ t.inf P).subschemeι ≫ f) 1)) :
     2 * Module.finrank k (structureSheafCohomology ((s.inf P).subschemeι ≫ f) 0)
@@ -173,8 +175,8 @@ theorem genus_finsetInf_pairwise
       have hsub : t ⊆ insert a t := Finset.subset_insert a t
       have hat : a ∈ insert a t := Finset.mem_insert_self a t
       have hinsert : (insert a t).inf P = P a ⊓ t.inf P := Finset.inf_insert
-      have hpinf : IsProper ((P a ⊓ t.inf P).subschemeι ≫ f) := by rwa [← hinsert]
-      have hpt : IsProper ((t.inf P).subschemeι ≫ f) :=
+      have hpinf : AlgebraicGeometry.IsProper ((P a ⊓ t.inf P).subschemeι ≫ f) := by rwa [← hinsert]
+      have hpt : AlgebraicGeometry.IsProper ((t.inf P).subschemeι ≫ f) :=
         isProper_subschemeι_comp_of_le k f (inf_le_right : P a ⊓ t.inf P ≤ t.inf P)
       -- No point lies on two pieces indexed by `t` and on the piece `P a`.
       have hpairwise : ∀ i ∈ t, ∀ j ∈ t, i ≠ j → P i ⊔ P j ⊔ P a = ⊤ := fun i hi j hj hij =>
@@ -204,3 +206,4 @@ theorem genus_finsetInf_pairwise
       omega
 
 end AlgebraicGeometry
+end Stacks

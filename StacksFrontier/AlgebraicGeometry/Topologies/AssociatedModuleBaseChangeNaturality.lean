@@ -178,7 +178,7 @@ is the shape in which the comparison below can be stated: the values of `Fᵃ` a
 *varying* coordinate rings, so only their underlying abelian groups form a presheaf. -/
 public abbrev coeffFunctor :
     CommAlgCat.{u} (ULift.{u} (coeffBase S toOver T)) ⥤ AddCommGrpCat.{u} :=
-  tensorModuleFunctor (ULift.{u} (coeffBase S toOver T)) (coeffModule S F toOver T) ⋙
+  AlgebraicTopology.tensorModuleFunctor (ULift.{u} (coeffBase S toOver T)) (coeffModule S F toOver T) ⋙
     ModuleCat.restrictScalars
         (algebraMap (coeffBase S toOver T) (ULift.{u} (coeffBase S toOver T))) ⋙
       forget₂ (ModuleCat.{u} (coeffBase S toOver T)) AddCommGrpCat.{u}
@@ -352,7 +352,7 @@ public def uliftBaseTensorAddEquiv (Rr : Type u) [CommRing Rr] (Aa : Type u) [Ad
 
 /-- The restriction maps of `Fᵃ` are the pullback maps on sections of [Stacks, Tag 03DS]. -/
 public theorem associatedPresheaf_map_eq {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    (associatedPresheaf S F toOver).map f = pullbackSectionsMap F (toOver.map f.unop) := rfl
+    (associatedPresheaf S F toOver).map f = AlgebraicGeometry.pullbackSectionsMap F (toOver.map f.unop) := rfl
 
 section AffineBaseChange
 
@@ -371,16 +371,16 @@ public def affineBaseChangeIsoOfEq (φ : Γ(B, ⊤) →+* Γ(W, ⊤))
     (ModuleCat.extendScalars φ).obj (ModuleCat.of Γ(B, ⊤) Γ(N, ⊤)) ≅
       ModuleCat.of Γ(W, ⊤) Γ((Scheme.Modules.pullback q).obj N, ⊤) := by
   subst hφ
-  exact affinePullbackSectionsBaseChangeIso q N (isAffineOpen_top B) (isAffineOpen_top W)
+  exact AlgebraicGeometry.affinePullbackSectionsBaseChangeIso q N (isAffineOpen_top B) (isAffineOpen_top W)
     (top_le_preimage_top q)
 
 /-- `Stacks.Sites.affineBaseChangeIsoOfEq` on the generators `1 ⊗ m`. -/
 public theorem affineBaseChangeIsoOfEq_one_tmul (φ : Γ(B, ⊤) →+* Γ(W, ⊤))
     (hφ : φ = (q.appLE ⊤ ⊤ (top_le_preimage_top q)).hom) (m : Γ(N, ⊤)) :
     (affineBaseChangeIsoOfEq N q φ hφ).hom ((1 : Γ(W, ⊤)) ⊗ₜ[Γ(B, ⊤), φ] m) =
-      Scheme.Modules.pullbackSection q N ⊤ ⊤ (top_le_preimage_top q) m := by
+      AlgebraicGeometry.Scheme.Modules.pullbackSection q N ⊤ ⊤ (top_le_preimage_top q) m := by
   subst hφ
-  exact affinePullbackSectionsBaseChangeIso_one_tmul q N (isAffineOpen_top B)
+  exact AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul q N (isAffineOpen_top B)
     (isAffineOpen_top W) (top_le_preimage_top q) m
 
 /-- `Stacks.Sites.affineBaseChangeIsoOfEq` on a general generator `a ⊗ m`: the comparison is
@@ -432,7 +432,7 @@ public theorem isIso_tensorToSectionsApp (Z : (Over T)ᵒᵖ)
   let iA : Module (Γ((toOver.obj T).left, ⊤) : Type u)
       (Γ((toOver.obj Z.unop.left).left, ⊤) : Type u) :=
     Module.compHom _ (coeffRingMap S toOver T Z)
-  let e := sectionsLinearEquivOfIso (pullbackSectionsComparison F (toOver.map Z.unop.hom)) ⊤
+  let e := AlgebraicGeometry.sectionsLinearEquivOfIso (pullbackSectionsComparison F (toOver.map Z.unop.hom)) ⊤
   let I := affineBaseChangeIsoOfEq ((Scheme.Modules.pullback (toOver.obj T).hom).obj F)
     (toOver.map Z.unop.hom).left (coeffRingMap S toOver T Z) (coeffRingMap_eq S toOver T Z)
   let E := uliftBaseTensorAddEquiv (Γ((toOver.obj T).left, ⊤))

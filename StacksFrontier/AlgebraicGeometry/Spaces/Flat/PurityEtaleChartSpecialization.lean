@@ -35,15 +35,17 @@ generalization of `v` into that chart, because the image of an étale morphism i
 * [Stacks Project, Tag 0CWC](https://stacks.math.columbia.edu/tag/0CWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -76,7 +78,7 @@ theorem exists_specializes_fibre_of_isPureAbove_of_isPullback
       pointsToScheme B S hS V v) :
     ∃ θ : points B S hS XV.obj, ξ ⤳ θ ∧ pointsMap B S hS XV.obj q.hom θ = v := by
   -- The comparison with the chosen fibre product `V ×_Y X`.
-  let e : XV.obj ≅ pullback b P.f := sq.flip.isoPullback
+  let e : XV.obj ≅ Limits.pullback b P.f := sq.flip.isoPullback
   have hefst : e.hom ≫ pullback.fst b P.f = q.hom := sq.flip.isoPullback_hom_fst
   let E : XV ⟶ P.baseChangeSpace V b := ObjectProperty.homMk e.hom
   -- Part (1) of Stacks 0CV2 at the isomorphism `e` carries `ξ` into the relative assassin of
@@ -103,7 +105,7 @@ theorem exists_specializes_fibre_of_isPureAbove_of_isPullback
     isRelativeWeaklyAssociatedPoint_of_baseChange B S hS
       (g := (𝟙 (schemeSpace V) : schemeSpace V ⟶ schemeSpace V)) sqE (P.baseChangeModule V b)
       ((isRelativeWeaklyAssociatedPoint_congr q hmod ξ).2 hξ)
-  have hlies : pointsMap B S hS (pullback b P.f) (pullback.fst b P.f)
+  have hlies : pointsMap B S hS (Limits.pullback b P.f) (pullback.fst b P.f)
       (pointsMap B S hS XV.obj e.hom ξ) = pointsMap B S hS XV.obj q.hom ξ := by
     rw [← pointsMap_comp_apply, hefst]
     rfl
@@ -116,7 +118,7 @@ theorem exists_specializes_fibre_of_isPureAbove_of_isPullback
   rw [ImpurityDiagram.isImpurity_iff] at hnot
   push Not at hnot
   obtain ⟨θ', hθ', hθ'v⟩ := hnot hξE
-  refine ⟨pointsMap B S hS (pullback b P.f) e.inv θ', ?_, ?_⟩
+  refine ⟨pointsMap B S hS (Limits.pullback b P.f) e.inv θ', ?_, ?_⟩
   · have h := hθ'.map (continuous_pointsMap B S hS e.inv)
     rwa [← pointsMap_comp_apply, e.hom_inv_id, pointsMap_id, id_eq] at h
   · have hcomp' : e.inv ≫ q.hom = pullback.fst b P.f := by
@@ -128,3 +130,4 @@ theorem exists_specializes_fibre_of_isPureAbove_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

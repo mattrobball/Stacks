@@ -50,9 +50,11 @@ is its ordinary length.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -180,3 +182,4 @@ public theorem symbol_swap {R : Type u} {M : Type v} [CommRing R] [IsLocalRing R
 end Module.FiniteLength
 
 end
+end Stacks

@@ -78,13 +78,13 @@ stalk at `Δ(x)` of the ideal sheaf `pr₁^* I ⊔ pr₂^* J` that cuts it out. 
 on the ideal sheaves is used; this is the local heart of part (2) of [Stacks, Tag 0B0U]. -/
 theorem localIntersectionMultiplicity_stalk_comap_diagonal_eq (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (I J : X.IdealSheafData) (x : X) :
-    (RingHom.ker ((pullback.diagonal f).stalkMap x).hom).localIntersectionMultiplicity
-        ((pullback f f : Scheme.{u}).presheaf.stalk (pullback.diagonal f x) ⧸
+    (Ideal.localIntersectionMultiplicity (RingHom.ker ((pullback.diagonal f).stalkMap x).hom)
+        ((Limits.pullback f f : Scheme.{u}).presheaf.stalk (pullback.diagonal f x) ⧸
           AlgebraicGeometry.IdealSheafData.stalk
             (I.comap (pullback.fst f f) ⊔ J.comap (pullback.snd f f))
-            (pullback.diagonal f x)) =
-      (AlgebraicGeometry.IdealSheafData.stalk I x).localIntersectionMultiplicity
-        (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk J x) := by
+            (pullback.diagonal f x))) =
+      (Ideal.localIntersectionMultiplicity (AlgebraicGeometry.IdealSheafData.stalk I x)
+        (X.presheaf.stalk x ⧸ AlgebraicGeometry.IdealSheafData.stalk J x)) := by
   let := (f.stalkMap x).hom.toAlgebra
   let : Field ((Spec (CommRingCat.of k)).presheaf.stalk (f.base x)) :=
     (isField_stalk_spec k (f.base x)).toField

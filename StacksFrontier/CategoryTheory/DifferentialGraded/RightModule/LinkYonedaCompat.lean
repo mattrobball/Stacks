@@ -79,21 +79,23 @@ needs.
   cohomology class of a Hom complex with a morphism into an `n`-fold shift.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃ v u v' u' r
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Pretriangulated
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 section Conj
 
-variable {S : Type u} [Category.{v} S] [HasShift S ℤ]
-  {D₁ : Type u₁} [Category.{v₁} D₁] [HasShift D₁ ℤ]
-  {D₂ : Type u₂} [Category.{v₂} D₂] [HasShift D₂ ℤ]
+variable {S : Type u} [CategoryTheory.Category.{v} S] [CategoryTheory.HasShift S ℤ]
+  {D₁ : Type u₁} [CategoryTheory.Category.{v₁} D₁] [CategoryTheory.HasShift D₁ ℤ]
+  {D₂ : Type u₂} [CategoryTheory.Category.{v₂} D₂] [CategoryTheory.HasShift D₂ ℤ]
   (q₁ : S ⥤ D₁) [q₁.CommShift ℤ] (q₂ : S ⥤ D₂) [q₂.CommShift ℤ]
-  (F : D₁ ⥤ D₂) [F.CommShift ℤ] (e : q₁ ⋙ F ≅ q₂) [NatTrans.CommShift e.hom ℤ]
+  (F : D₁ ⥤ D₂) [F.CommShift ℤ] (e : q₁ ⋙ F ≅ q₂) [CategoryTheory.NatTrans.CommShift e.hom ℤ]
 
 /-- **Conjugating the image of a morphism by a shift-compatible isomorphism of functors.** Let
 `q₁ : S ⥤ D₁` and `q₂ : S ⥤ D₂` commute with the shift, let `F : D₁ ⥤ D₂` commute with it, and let
@@ -107,38 +109,38 @@ nothing about localization enters. -/
 theorem conj_map_comp_commShiftIso (x y : S) (n : ℤ) (f : x ⟶ y⟦n⟧) :
     e.inv.app x ≫ F.map (q₁.map f ≫ (q₁.commShiftIso n).hom.app y) ≫
         (F.commShiftIso n).hom.app (q₁.obj y) ≫
-          (shiftFunctor D₂ n).map (e.hom.app y) =
+          (CategoryTheory.shiftFunctor D₂ n).map (e.hom.app y) =
       q₂.map f ≫ (q₂.commShiftIso n).hom.app y := by
   have hcs : F.map ((q₁.commShiftIso n).hom.app y) ≫
-      (F.commShiftIso n).hom.app (q₁.obj y) ≫ (shiftFunctor D₂ n).map (e.hom.app y) =
+      (F.commShiftIso n).hom.app (q₁.obj y) ≫ (CategoryTheory.shiftFunctor D₂ n).map (e.hom.app y) =
         e.hom.app (y⟦n⟧) ≫ (q₂.commShiftIso n).hom.app y := by
-    have h := NatTrans.shift_app_comm e.hom n y
-    rw [Functor.commShiftIso_comp_hom_app, assoc] at h
+    have h := CategoryTheory.NatTrans.shift_app_comm e.hom n y
+    rw [CategoryTheory.Functor.commShiftIso_comp_hom_app, assoc] at h
     exact h
   have hn : F.map (q₁.map f) ≫ e.hom.app (y⟦n⟧) = e.hom.app x ≫ q₂.map f :=
     e.hom.naturality f
-  rw [F.map_comp, assoc, hcs, reassoc_of% hn, Iso.inv_hom_id_app_assoc]
+  rw [F.map_comp, assoc, hcs, reassoc_of% hn, CategoryTheory.Iso.inv_hom_id_app_assoc]
 
 /-- **The image of a morphism under a composite of two functors commuting with the shift.** For
 `f : x ⟶ y⟦n⟧` the morphism `(Φ ⋙ Q)(f)` followed by the shift commutation of the composite is
 `Q` of `Φ(f)` followed by the shift commutation of `Φ`, followed by that of `Q`. Bookkeeping, but
 it is what lets a statement about `Φ ⋙ Q` be compared with one about `Q` alone. -/
-theorem comp_map_comp_commShiftIso {T : Type u₃} [Category.{v₃} T] [HasShift T ℤ]
+theorem comp_map_comp_commShiftIso {T : Type u₃} [CategoryTheory.Category.{v₃} T] [CategoryTheory.HasShift T ℤ]
     (Φ : S ⥤ T) [Φ.CommShift ℤ] (Q : T ⥤ D₂) [Q.CommShift ℤ] (x y : S) (n : ℤ)
     (f : x ⟶ y⟦n⟧) :
     (Φ ⋙ Q).map f ≫ ((Φ ⋙ Q).commShiftIso n).hom.app y =
       Q.map (Φ.map f ≫ (Φ.commShiftIso n).hom.app y) ≫
         (Q.commShiftIso n).hom.app (Φ.obj y) := by
-  simp [Functor.commShiftIso_comp_hom_app]
+  simp [CategoryTheory.Functor.commShiftIso_comp_hom_app]
 
 end Conj
 
 section Engine1
 
-variable {S : Type u} [Category.{v} S] [HasShift S ℤ]
-  {D₁ : Type u₁} [Category.{v₁} D₁] [HasShift D₁ ℤ]
-  {D₂ : Type u₂} [Category.{v₂} D₂] [HasShift D₂ ℤ]
-  (W : MorphismProperty S)
+variable {S : Type u} [CategoryTheory.Category.{v} S] [CategoryTheory.HasShift S ℤ]
+  {D₁ : Type u₁} [CategoryTheory.Category.{v₁} D₁] [CategoryTheory.HasShift D₁ ℤ]
+  {D₂ : Type u₂} [CategoryTheory.Category.{v₂} D₂] [CategoryTheory.HasShift D₂ ℤ]
+  (W : CategoryTheory.MorphismProperty S)
   (q₁ : S ⥤ D₁) [q₁.IsLocalization W] [q₁.CommShift ℤ]
   (q₂ : S ⥤ D₂) [q₂.IsLocalization W] [q₂.CommShift ℤ]
 
@@ -155,30 +157,31 @@ theorem homShiftEquivOfIsLocalization_map (x y : S) (n : ℤ) (f : x ⟶ y⟦n�
         (q₁.map f ≫ (q₁.commShiftIso n).hom.app y) =
       q₂.map f ≫ (q₂.commShiftIso n).hom.app y := by
   let := commShiftUniqFunctor W q₁ q₂
-  have : NatTrans.CommShift (Localization.compUniqFunctor q₁ q₂ W).hom ℤ :=
-    NatTrans.commShift_iso_hom_of_localization q₁ W ℤ q₂ (Localization.uniq q₁ q₂ W).functor
+  have : CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.compUniqFunctor q₁ q₂ W).hom ℤ :=
+    CategoryTheory.NatTrans.commShift_iso_hom_of_localization q₁ W ℤ q₂ (CategoryTheory.Localization.uniq q₁ q₂ W).functor
   rw [homShiftEquivOfIsLocalization_apply, uniqFunctorShiftIso]
-  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv]
-  exact conj_map_comp_commShiftIso q₁ q₂ (Localization.uniq q₁ q₂ W).functor
-    (Localization.compUniqFunctor q₁ q₂ W) x y n f
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.Iso.app_hom, CategoryTheory.Iso.app_inv]
+  exact conj_map_comp_commShiftIso q₁ q₂ (CategoryTheory.Localization.uniq q₁ q₂ W).functor
+    (CategoryTheory.Localization.compUniqFunctor q₁ q₂ W) x y n f
 
 end Engine1
 
 namespace ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 section Engine2
 
-variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] [IsTriangulated C]
-  (A N : ObjectProperty C) [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] [CategoryTheory.IsTriangulated C]
+  (A N : CategoryTheory.ObjectProperty C) [A.IsClosedUnderIsomorphisms] [A.IsTriangulated]
   [N.IsClosedUnderIsomorphisms] [N.IsTriangulated]
-  {D : Type u₂} [Category.{v₂} D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
-  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
+  {D : Type u₂} [CategoryTheory.Category.{v₂} D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ] [CategoryTheory.Preadditive D]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
   (L : A.FullSubcategory ⥤ D) [L.IsLocalization (N.inverseImage A.ι).trW] [L.CommShift ℤ]
   [L.IsTriangulated]
 
-omit [A.IsClosedUnderIsomorphisms] [HasZeroObject D] [Preadditive D]
-  [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D] [L.IsTriangulated] in
+omit [A.IsClosedUnderIsomorphisms] [HasZeroObject D] [CategoryTheory.Preadditive D]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D] [L.IsTriangulated] in
 /-- **The second engine of the fourth link on the image of a morphism.** The bijection
 `CategoryTheory.ObjectProperty.homEquivVerdierEmbeddingShift` carries the image of `f` under the
 quotient `L` of the subcategory to its image under `A.ι ⋙ Q`, the inclusion followed by the Verdier
@@ -192,23 +195,23 @@ theorem homEquivVerdierEmbeddingShift_map [A.IsVerdierLeftLocalizing N]
     (x y : A.FullSubcategory) (n : ℤ) (f : x ⟶ y⟦n⟧) :
     homEquivVerdierEmbeddingShift A N L x y n (L.map f ≫ (L.commShiftIso n).hom.app y) =
       (A.ι ⋙ N.trW.Q).map f ≫ ((A.ι ⋙ N.trW.Q).commShiftIso n).hom.app y := by
-  let := A.verdierEmbeddingCommShift N L
-  have : NatTrans.CommShift (verdierEmbeddingCompIso A N L).hom ℤ :=
-    NatTrans.commShift_iso_hom_of_localization L (N.inverseImage A.ι).trW ℤ
-      (A.ι ⋙ N.trW.Q) (A.verdierEmbedding N L)
+  let := (verdierEmbeddingCommShift A N L)
+  have : CategoryTheory.NatTrans.CommShift (verdierEmbeddingCompIso A N L).hom ℤ :=
+    CategoryTheory.NatTrans.commShift_iso_hom_of_localization L (N.inverseImage A.ι).trW ℤ
+      (A.ι ⋙ N.trW.Q) ((verdierEmbedding A N L))
   rw [homEquivVerdierEmbeddingShift_apply, verdierEmbeddingShiftIso]
-  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv]
-  exact conj_map_comp_commShiftIso L (A.ι ⋙ N.trW.Q) (A.verdierEmbedding N L)
+  simp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.Iso.app_hom, CategoryTheory.Iso.app_inv]
+  exact conj_map_comp_commShiftIso L (A.ι ⋙ N.trW.Q) ((verdierEmbedding A N L))
     (verdierEmbeddingCompIso A N L) x y n f
 
 end Engine2
 
 section Reflector
 
-variable {C : Type u} [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Preadditive C]
-  [∀ (n : ℤ), (shiftFunctor C n).Additive] [Pretriangulated C] (P : ObjectProperty C)
-  {D : Type u'} [Category.{v'} D] (Q : C ⥤ D)
-  [Q.IsLocalization P.localizingClosure.{w}.trW] [HasShift D ℤ] [IsTriangulated C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [HasZeroObject C] [CategoryTheory.HasShift C ℤ] [CategoryTheory.Preadditive C]
+  [∀ (n : ℤ), (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C] (P : CategoryTheory.ObjectProperty C)
+  {D : Type u'} [CategoryTheory.Category.{v'} D] (Q : C ⥤ D)
+  [Q.IsLocalization (localizingClosure.{w} P).trW] [CategoryTheory.HasShift D ℤ] [CategoryTheory.IsTriangulated C]
   [Q.CommShift ℤ] {L : C ⥤ C} {η : 𝟭 C ⟶ L}
 
 /-- **The second link of [Stacks, Tag 09LK] on a morphism factoring through the unit.** On a
@@ -221,16 +224,16 @@ unit.
 So the left fraction `Q(η)⟦n⟧⁻¹ ∘ Q(f)` is trivial exactly on the morphisms that come from the
 ambient category, which is where the compatibility of the chain is evaluated. -/
 theorem homEquivReflectorShift_apply_unit
-    (hL : ∀ X, P.localizingClosure.{w}.rightOrthogonal (L.obj X))
+    (hL : ∀ X, (localizingClosure.{w} P).rightOrthogonal (L.obj X))
     (hη : ∀ (X Z : C) (f : Z ⟶ X) (g : L.obj X ⟶ Z⟦(1 : ℤ)⟧),
-      Triangle.mk f (η.app X) g ∈ distTriang C → P.localizingClosure.{w} Z)
+      Triangle.mk f (η.app X) g ∈ distTriang C → (localizingClosure.{w} P Z))
     (A X : C) (n : ℤ) (u : A ⟶ X⟦n⟧) :
-    P.homEquivReflectorShift Q hL hη A X n (u ≫ (shiftFunctor C n).map (η.app X)) =
+    (homEquivReflectorShift P Q hL hη A X n (u ≫ (CategoryTheory.shiftFunctor C n).map (η.app X))) =
       Q.map u ≫ (Q.commShiftIso n).hom.app X := by
   rw [homEquivReflectorShift_apply]
-  simp only [Iso.app_hom]
-  rw [Q.map_comp, assoc, Q.commShiftIso_hom_naturality_assoc (η.app X) n, ← Functor.map_comp,
-    ← P.localizingClosureUnitIso_hom Q hη X, Iso.hom_inv_id, Functor.map_id, comp_id]
+  simp only [CategoryTheory.Iso.app_hom]
+  rw [Q.map_comp, assoc, Q.commShiftIso_hom_naturality_assoc (η.app X) n, ← CategoryTheory.Functor.map_comp,
+    ← (localizingClosureUnitIso_hom P Q hη X), CategoryTheory.Iso.hom_inv_id, CategoryTheory.Functor.map_id, comp_id]
   rfl
 
 end Reflector
@@ -241,8 +244,8 @@ end CategoryTheory
 
 namespace DGCategory
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty
 
 namespace RightModule
 
@@ -336,9 +339,9 @@ theorem homEquivDerivedYonedaOnK'_map {DA : Type u'} [Category.{v'} DA] [HasShif
     (x y : C.K) (n : ℤ) (f : x ⟶ y⟦n⟧) :
     homEquivDerivedYonedaOnK' C G q x y n (q.map f ≫ (q.commShiftIso n).hom.app y) =
       (((yonedaDGFunctor C).onK ⋙
-          (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q).map f) ≫
-        (((yonedaDGFunctor C).onK ⋙ (ofObj fun i ↦
-          yonedaObjK (G i)).localizingClosure.{v}.trW.Q).commShiftIso n).hom.app y :=
+          (localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q).map f) ≫
+        (((yonedaDGFunctor C).onK ⋙ (localizingClosure.{v} (ofObj fun i ↦
+          yonedaObjK (G i))).trW.Q).commShiftIso n).hom.app y :=
   homEquivDerivedYonedaOnK_map C G q x y n f
 
 end Link4
@@ -375,19 +378,19 @@ theorem chainEquivReflectorEvaluation_eq_iff
       (L.obj (yonedaObjK (y : C.Obj)))) e n) (f : x ⟶ y⟦n⟧) :
     chainEquivReflectorEvaluation C G hL hη q x y e n c =
         q.map f ≫ (q.commShiftIso n).hom.app y ↔
-      (ofObj fun i ↦ yonedaObjK (G i)).homEquivReflectorShift
-          (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q hL hη
+      (homEquivReflectorShift (ofObj fun i ↦ yonedaObjK (G i))
+          (localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q hL hη
           (yonedaObjK (x : C.Obj)) (yonedaObjK (y : C.Obj)) n
           ((homShiftEquivEvaluationGradedCohomology (L.obj (yonedaObjK (y : C.Obj)))
-            (x : C.Obj) e n).symm c) =
+            (x : C.Obj) e n).symm c)) =
         (((yonedaDGFunctor C).onK ⋙
-            (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q).map f) ≫
-          (((yonedaDGFunctor C).onK ⋙ (ofObj fun i ↦
-            yonedaObjK (G i)).localizingClosure.{v}.trW.Q).commShiftIso n).hom.app y := by
+            (localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q).map f) ≫
+          (((yonedaDGFunctor C).onK ⋙ (localizingClosure.{v} (ofObj fun i ↦
+            yonedaObjK (G i))).trW.Q).commShiftIso n).hom.app y := by
   rw [show chainEquivReflectorEvaluation C G hL hη q x y e n c =
         (homEquivDerivedYonedaOnK' C G q x y n).symm
-          ((ofObj fun i ↦ yonedaObjK (G i)).homEquivReflectorShift
-            (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q hL hη
+          (homEquivReflectorShift (ofObj fun i ↦ yonedaObjK (G i))
+            (localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q hL hη
             (yonedaObjK (x : C.Obj)) (yonedaObjK (y : C.Obj)) n
             ((homShiftEquivEvaluationGradedCohomology (L.obj (yonedaObjK (y : C.Obj)))
               (x : C.Obj) e n).symm c)) from rfl,
@@ -426,7 +429,7 @@ theorem chainEquivReflectorEvaluation_eq_of_link1
     Equiv.symm_apply_apply]
   exact (homEquivReflectorShift_apply_unit _ _ hL hη _ _ n _).trans
     (CategoryTheory.comp_map_comp_commShiftIso ((yonedaDGFunctor C).onK)
-      (ofObj fun i ↦ yonedaObjK (G i)).localizingClosure.{v}.trW.Q x y n f).symm
+      (localizingClosure.{v} (ofObj fun i ↦ yonedaObjK (G i))).trW.Q x y n f).symm
 
 /-- **The chain of [Stacks, Tag 09LK] carries the Yoneda image of a morphism to its localized
 class.** For every morphism `f : x ⟶ y⟦n⟧` of `K(C)`, the chain
@@ -467,3 +470,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

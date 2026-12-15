@@ -179,7 +179,7 @@ def pushforwardIsoOfIndexIso (h : φ ≫ Functor.whiskerRight (NatIso.op α).inv
     have key : ∀ y : M.obj (K.op.obj X),
         M.map ((NatIso.op α).hom.app X) (M.map ((NatIso.op α).inv.app X) y) = y := by
       intro y
-      rw [← M.map_comp_apply, (NatIso.op α).inv_hom_id_app, _root_.PresheafOfModules.map_id_apply]
+      rw [← M.map_comp_apply, (NatIso.op α).inv_hom_id_app, map_id_apply]
     exact key x
   inv_hom_id := by
     refine NatTrans.ext (funext fun M => PresheafOfModules.hom_ext fun X => ?_)
@@ -187,7 +187,7 @@ def pushforwardIsoOfIndexIso (h : φ ≫ Functor.whiskerRight (NatIso.op α).inv
     have key : ∀ y : M.obj (L.op.obj X),
         M.map ((NatIso.op α).inv.app X) (M.map ((NatIso.op α).hom.app X) y) = y := by
       intro y
-      rw [← M.map_comp_apply, (NatIso.op α).hom_inv_id_app, _root_.PresheafOfModules.map_id_apply]
+      rw [← M.map_comp_apply, (NatIso.op α).hom_inv_id_app, map_id_apply]
     exact key x
 
 /-- The forward direction of `pushforwardIsoOfIndexIso` is the restriction map of the presheaf

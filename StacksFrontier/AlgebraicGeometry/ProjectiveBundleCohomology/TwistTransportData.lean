@@ -57,7 +57,7 @@ variable {S : Scheme.{u}} {A : SheafGradedAlgebra S}
 private theorem mapSection_eq_of_hom_app_eq {algebra : SchemeGradedAlgebra (relativeProj A).scheme}
     (C : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (z : (twistingSheaf (A.grading U) n).val.obj (op V))
+    (z : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V))
     (w : (algebra.piece n).val.obj (op ((relativeProj A).chart U hU ''ᵁ V)))
     (h : (C.chartIso U hU n).hom.val.app (op V) w = z) : C.mapSection U hU n V z = w := by
   subst h
@@ -67,7 +67,7 @@ private theorem mapSection_eq_of_hom_app_eq {algebra : SchemeGradedAlgebra (rela
 private theorem hom_app_eq_of_mapSection_eq {algebra : SchemeGradedAlgebra (relativeProj A).scheme}
     (C : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (z : (twistingSheaf (A.grading U) n).val.obj (op V))
+    (z : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V))
     (w : (algebra.piece n).val.obj (op ((relativeProj A).chart U hU ''ᵁ V)))
     (h : C.mapSection U hU n V z = w) : (C.chartIso U hU n).hom.val.app (op V) w = z := by
   subst h
@@ -137,7 +137,7 @@ variable {A B : Type u} {σ τ : Type u}
 
 /-- Two sections of a twist agreeing at every point are equal. -/
 public theorem twist_ext {n : ℤ} {V : (AlgebraicGeometry.Proj ℬ).Opens}
-    {s t : (twistingSheaf ℬ n).val.obj (op V)} (h : ∀ y, s.val y = t.val y) : s = t :=
+    {s t : (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj (op V)} (h : ∀ y, s.val y = t.val y) : s = t :=
   Subtype.ext (funext h)
 
 variable (φ : 𝒜 →+*ᵍ ℬ) (χ : ℬ →+*ᵍ 𝒜) (hφχ : ∀ b, φ (χ b) = b) (hχφ : ∀ a, χ (φ a) = a)
@@ -145,9 +145,9 @@ variable (φ : 𝒜 →+*ᵍ ℬ) (χ : ℬ →+*ᵍ 𝒜) (hφχ : ∀ b, φ (�
 
 /-- The twist along a graded ring isomorphism respects products of twisted sections. -/
 public theorem absTwistIso_hom_mul (i j : ℤ) (V : (AlgebraicGeometry.Proj ℬ).Opens)
-    (a : (twistingSheaf 𝒜 i).val.obj
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 i).val.obj
       (op (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ) ''ᵁ V)))
-    (b : (twistingSheaf 𝒜 j).val.obj
+    (b : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 j).val.obj
       (op (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ) ''ᵁ V))) :
     (absTwistIso φ χ hφχ hχφ (i + j)).hom.val.app (op V)
         (absoluteTwistProduct 𝒜 i j (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ) ''ᵁ V) a b) =
@@ -310,11 +310,11 @@ public def transportPsi (n : ℕ) :
 public theorem mapSection_res {algebra : SchemeGradedAlgebra (relativeProj A).scheme}
     (C : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ)
     {V W : (AlgebraicGeometry.Proj (A.grading U)).Opens} (h : W ≤ V)
-    (z : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (z : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     letI := C.chart_isOpenImmersion U hU
     (algebra.piece n).val.map
         (homOfLE (((relativeProj A).chart U hU).image_mono h)).op (C.mapSection U hU n V z) =
-      C.mapSection U hU n W ((twistingSheaf (A.grading U) n).val.map (homOfLE h).op z) :=
+      C.mapSection U hU n W ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.map (homOfLE h).op z) :=
   (PresheafOfModules.naturality_apply (C.chartIso U hU n).inv.val (homOfLE h).op z).symm
 
 /-- The homogeneous section of a homogeneous element, localized along a graded ring isomorphism,
@@ -327,7 +327,7 @@ public theorem absTwistIso_degreeSection {A₀ B₀ : Type u} {σ₀ τ₀ : Typ
     [IsOpenImmersion (Proj.map φ (irrelevant_le_map_of_inverse φ χ hφχ))] (k : ℕ) (a : 𝒜 k)
     (b : ℬ k) (hab : φ a = b) :
     (absTwistIso φ χ hφχ hχφ k).hom.val.app (op ⊤)
-        ((twistingSheaf 𝒜 k).val.map (homOfLE le_top).op
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k).val.map (homOfLE le_top).op
           (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection 𝒜 k a)) =
       AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ℬ k b := by
   apply Subtype.ext
@@ -346,7 +346,7 @@ public theorem absTwistIso_degreeSection {A₀ B₀ : Type u} {σ₀ τ₀ : Typ
 public theorem mapSection_eq_of_chartIso_hom {algebra : SchemeGradedAlgebra (relativeProj A).scheme}
     (C : ChartData A algebra) (U : S.Opens) (hU : IsAffineOpen U) (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (z : (twistingSheaf (A.grading U) n).val.obj (op V))
+    (z : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V))
     (w : letI := C.chart_isOpenImmersion U hU
       (Scheme.Modules.restrict (algebra.piece n) ((relativeProj A).chart U hU)).val.obj (op V))
     (h : (C.chartIso U hU n).hom.val.app (op V) w = z) : C.mapSection U hU n V z = w :=
@@ -405,7 +405,7 @@ public theorem psiChart_transport :
   refine (congrArg (fun z => (absTwistIso (σ U) (τ.sectionHom U) (hσχ U) (hχσ U)
     (n : ℤ)).hom.val.app (op ⊤) z) hnat).trans ?_
   refine (congrArg (fun z => (absTwistIso (σ U) (τ.sectionHom U) (hσχ U) (hχσ U)
-    (n : ℤ)).hom.val.app (op ⊤) ((twistingSheaf (A.grading U) (n : ℤ)).val.map
+    (n : ℤ)).hom.val.app (op ⊤) ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) (n : ℤ)).val.map
       (homOfLE (le_top : isoChartMap σ (fun U => τ.sectionHom U) hσχ U ''ᵁ ⊤ ≤ ⊤)).op z))
     (chartIso_hom_psi D U hU n (τ.sectionPieceHom U n a'))).trans ?_
   refine absTwistIso_degreeSection (σ U) (τ.sectionHom U) (hσχ U) (hχσ U) n _ _ ?_

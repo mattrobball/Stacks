@@ -88,17 +88,19 @@ and the unconditional forms of Stacks 07VV and 07VU named above do not take thes
 * [Stacks Project, Tag 07VV](https://stacks.math.columbia.edu/tag/07VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -144,7 +146,7 @@ private theorem exists_affineChart_isOpenImmersion_mem_range
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : BigFppfOver B S hS) (e : yoneda.obj U ≅ F)
     (x : points B S hS F) :
     ∃ (V : BigFppfOver B S hS) (α : yoneda.obj V ⟶ F),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ IsOpenImmersion B S hS α ∧
         x ∈ Set.range (pointsMap B S hS (yoneda.obj V) α) := by
   obtain ⟨p, rfl⟩ := Quot.exists_rep x
   obtain ⟨i, q, hq⟩ := exists_affineChart_pointsMap_eq B S hS U e p
@@ -239,18 +241,18 @@ theorem isRepresentable_of_isIntegralHom_of_bijective (hF : IsAlgebraicSpace B S
   have hyW : y ∈ Set.range (pointsMap B S hS W.toFunctor W.ι) :=
     (hWmem y).2 ⟨x, ⟨v, hv⟩, hx⟩
   -- The base change of the morphism along that open subspace.
-  have hQalg : IsAlgebraicSpace B S hS (pullback f W.ι) :=
+  have hQalg : IsAlgebraicSpace B S hS (Limits.pullback f W.ι) :=
     isAlgebraicSpace_pullback B S hS f W.ι hF hW.1 hG
   have hfstopen : IsOpenImmersion B S hS (pullback.fst f W.ι) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (IsPullback.of_hasPullback f W.ι).flip hW.2
   have _ : Mono (pullback.fst f W.ι) := mono_of_presheaf_isOpenImmersion hfstopen
-  have hfstpts : Set.range (pointsMap B S hS (pullback f W.ι) (pullback.fst f W.ι)) =
+  have hfstpts : Set.range (pointsMap B S hS (Limits.pullback f W.ι) (pullback.fst f W.ι)) =
       Set.range (pointsMap B S hS (yoneda.obj V) α) := by
     refine subset_antisymm ?_ ?_
     · rintro z ⟨w, rfl⟩
       obtain ⟨z', hz', hfz'⟩ := (hWmem _).1 (pointsMap_apply_comm B S hS pullback.condition w ▸
-        ⟨_, rfl⟩ : pointsMap B S hS F f (pointsMap B S hS (pullback f W.ι)
+        ⟨_, rfl⟩ : pointsMap B S hS F f (pointsMap B S hS (Limits.pullback f W.ι)
           (pullback.fst f W.ι) w) ∈ Set.range (pointsMap B S hS W.toFunctor W.ι))
       exact hbij.1 hfz' ▸ hz'
     · rintro z ⟨w, rfl⟩
@@ -267,7 +269,7 @@ theorem isRepresentable_of_isIntegralHom_of_bijective (hF : IsAlgebraicSpace B S
         (isOpenSubspace_range_of_isAlgebraicSpace B S hS hQalg _ hfstopen) ?_)
     · rw [hP, hA, hfstpts]
     · rw [hP, hA, hfstpts]
-  have hQaff : IsAffineSpace B S hS (pullback f W.ι) := by
+  have hQaff : IsAffineSpace B S hS (Limits.pullback f W.ι) := by
     refine ⟨V, hVaff, ⟨?_⟩⟩
     refine rangeIsoOfMono B S hS (pullback.fst f W.ι) ≪≫ ?_
     rw [hrange]
@@ -358,3 +360,4 @@ add_to_stacks 049D "an algebraic space whose reduction is a scheme is a scheme, 
   AlgebraicGeometry.Space.isRepresentable_of_isRepresentable_reduction
 
 end
+end Stacks

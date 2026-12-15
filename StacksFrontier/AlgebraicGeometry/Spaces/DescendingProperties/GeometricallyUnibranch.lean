@@ -41,13 +41,15 @@ geometric unibranchness at a point of an algebraic space.
 * [Stacks Project, Tag 06DQ](https://stacks.math.columbia.edu/tag/06DQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Going down for minimal primes.** If `φ : R →+* T` is injective and `T` has a unique
 minimal prime, then so does `R`: every minimal prime of `R` is the contraction of a minimal
@@ -78,7 +80,7 @@ private theorem existsUnique_minimalPrimes_of_flat {R T : Type*} [CommRing R] [C
   have : Module.FaithfullyFlat R T := Module.FaithfullyFlat.of_flat_of_isLocalHom
   exact existsUnique_minimalPrimes_of_injective φ (FaithfulSMul.algebraMap_injective R T) hT
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 04KF.** The number of geometric branches of a chart at the point selected by a
@@ -149,3 +151,4 @@ theorem isGeometricallyUnibranchAt_of_isFlatAt (hF : IsAlgebraicSpace B S hS F)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

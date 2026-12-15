@@ -48,6 +48,7 @@ directions.
 * [Stacks Project, Tag 08L9](https://stacks.math.columbia.edu/tag/08L9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 
@@ -207,3 +208,4 @@ add_to_stacks 08LA "the split square-zero extension it lands in"
 end Deformation.RingThickening
 
 end
+end Stacks

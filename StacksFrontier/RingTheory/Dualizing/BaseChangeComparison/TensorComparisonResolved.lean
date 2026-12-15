@@ -33,7 +33,8 @@ of complexes of `R'`-modules.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -177,15 +178,15 @@ theorem tcAssembly_rhs
 theorem tcAssembly_conj {X X' Y W W' : C} (u : X ⟶ X') (u' : X' ⟶ X) (hu : u ≫ u' = 𝟙 X)
     (σ : X' ⟶ Y) (cR : Y ⟶ W) [IsIso cR] (cL : X' ⟶ W) (a : X ⟶ W') (b : W' ⟶ W)
     (hσc : σ ≫ cR = cL) (hcL : cL = u' ≫ a ≫ b) :
-    u ≫ σ = a ≫ b ≫ inv cR := by
+    u ≫ σ = a ≫ b ≫ CategoryTheory.inv cR := by
   rw [← cancel_mono cR, Category.assoc, Category.assoc, Category.assoc, IsIso.inv_hom_id,
     Category.comp_id, hσc, hcL, ← Category.assoc u u', hu, Category.id_comp]
 
 /-- If an isomorphism `c` factors as `x ≫ y ≫ z` and `z ≫ zi = 𝟙`, then `inv c ≫ x ≫ y = zi`. -/
 theorem tcAssembly_inv {X Y Z W : C} (c : X ⟶ W) [hc : IsIso c] (x : X ⟶ Y) (y : Y ⟶ Z)
     (z : Z ⟶ W) (zi : W ⟶ Z) (h : c = x ≫ y ≫ z) (hz : z ≫ zi = 𝟙 Z) :
-    inv c ≫ x ≫ y = zi := by
-  have : inv c ≫ x ≫ y = inv c ≫ (x ≫ y ≫ z) ≫ zi := by
+    CategoryTheory.inv c ≫ x ≫ y = zi := by
+  have : CategoryTheory.inv c ≫ x ≫ y = CategoryTheory.inv c ≫ (x ≫ y ≫ z) ≫ zi := by
     simp only [Category.assoc]; rw [hz, Category.comp_id]
   rw [this, ← h, IsIso.inv_hom_id_assoc]
 
@@ -198,7 +199,7 @@ theorem tcAssembly_nat {X Y Z W : C} (c : X ⟶ Y) (a : X ⟶ Z) (b : Z ⟶ W) (
 written with `bi = m` and `bh = inv q'`. -/
 theorem tcAssembly_alg {X Y Z W : C} (c : X ⟶ Y) [IsIso c] (q' : Y ⟶ W) [hq : IsIso q']
     (m : X ⟶ Z) (θ : Z ⟶ W) (bi : X ⟶ Z) (bh : W ⟶ Y) (h : c ≫ q' = m ≫ θ) (hbi : bi = m)
-    (hbh : bh = inv q') : (inv c ≫ bi) ≫ θ ≫ bh = 𝟙 Y := by
+    (hbh : bh = CategoryTheory.inv q') : (CategoryTheory.inv c ≫ bi) ≫ θ ≫ bh = 𝟙 Y := by
   rw [hbi, hbh, Category.assoc, ← Category.assoc m, ← h]
   simp
 
@@ -1395,3 +1396,4 @@ theorem exists_restrictScalars_map_derivedHomBaseChange_app_eq
     (hi := (canonicalExtensionModelIncludeRight.{uR, uA, uRp, max v uR} R A R').isLeftDerived) K
 
 end Dualizing
+end Stacks

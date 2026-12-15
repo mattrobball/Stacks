@@ -147,7 +147,7 @@ theorem affineLinePreimageIso_hom_ι {Y : Scheme.{u}} {U : Y.Opens} (hU : IsAffi
 /-- **The inclusion of the generic fibre of the affine line factors through the preimage of an
 affine open containing the generic point.** The factoring morphism is the one induced by the germ
 map `Γ(Y, U) → R(Y)` at the generic point. -/
-theorem specMap_comp_affineLinePreimageIso_hom_ι (Y : Scheme.{u}) [IsIntegral Y] {U : Y.Opens}
+theorem specMap_comp_affineLinePreimageIso_hom_ι (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] {U : Y.Opens}
     (hU : IsAffineOpen U) (hgU : genericPoint ↥Y ∈ U) :
     Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (germFunctionField Y hgU).hom)) ≫
         (affineLinePreimageIso hU).hom ≫ ((𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ⁻¹ᵁ U).ι =
@@ -252,7 +252,7 @@ private theorem germ_span_eq_maximalIdeal_of_primeIdealOf_eq_span {X : Scheme.{u
 containing the generic point, a nonzero polynomial `Q` over `Γ(Y, U)`, and a point of
 `Spec Γ(Y, U)[T]` whose prime is `(Q)` and which lies over `w` under the identification of
 `Spec Γ(Y, U)[T]` with the preimage of `U` in `𝔸¹_Y`. -/
-private theorem exists_affineOpen_point_span_singleton (Y : Scheme.{u}) [IsIntegral Y]
+private theorem exists_affineOpen_point_span_singleton (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     (w : ↥𝔸(ULift.{u} (Fin 1); Y))
     (hdom : (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) w = genericPoint ↥Y)
     (hne : w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) :
@@ -293,7 +293,7 @@ that
 
 This is the crux of the fourth paragraph of the proof of Stacks 02TT: `t` is the rational function
 whose principal divisor is `W` over `V`. -/
-theorem exists_opens_germ_span_eq_maximalIdeal (Y : Scheme.{u}) [IsIntegral Y]
+theorem exists_opens_germ_span_eq_maximalIdeal (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     (w : ↥𝔸(ULift.{u} (Fin 1); Y))
     (hdom : (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) w = genericPoint ↥Y)
     (hne : w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) :
@@ -325,7 +325,7 @@ is the purely algebraic form of the statement — `W ∩ f⁻¹(V)` is cut out b
 `Stacks.Chow.exists_opens_monic_isPrime_genericFibre`, read as an ideal of
 `Γ(f⁻¹(V), 𝒪) ≅ Γ(V, 𝒪_Y)[T]` — from which the germ statements follow by localizing at the
 point. -/
-theorem exists_opens_primeIdealOf_eq_span_restrict (Y : Scheme.{u}) [IsIntegral Y]
+theorem exists_opens_primeIdealOf_eq_span_restrict (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     (w : ↥𝔸(ULift.{u} (Fin 1); Y))
     (hdom : (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) w = genericPoint ↥Y)
     (hne : w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) :
@@ -359,7 +359,7 @@ open subscheme of `𝔸¹_Y` over the nonempty open of the base.** This is the f
 computation of Stacks 02TT consumes: the cycle whose rational equivalence to zero is being proved
 lives on `f⁻¹(V)` as a scheme in its own right, so the equation is a global section of that scheme
 and the three facts about it are read at its own points. -/
-theorem exists_opens_germ_span_eq_maximalIdeal_restrict (Y : Scheme.{u}) [IsIntegral Y]
+theorem exists_opens_germ_span_eq_maximalIdeal_restrict (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     (w : ↥𝔸(ULift.{u} (Fin 1); Y))
     (hdom : (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) w = genericPoint ↥Y)
     (hne : w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) :

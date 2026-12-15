@@ -104,10 +104,10 @@ theorem nonempty_iso_Q_derivedPullback_sigmaDesc
         (g i).toLRSHom.toShHom).obj E ≅
       DerivedCategory.Q.obj ((AlgebraicGeometry.sigmaComplexFunctor W).obj P i)) :
     Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-      (Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) := by
+      (Limits.Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) := by
   obtain ⟨K, ⟨eK⟩⟩ : ∃ K : CochainComplex (∐ W : Scheme.{u}).Modules ℤ,
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj K) :=
+        (Limits.Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj K) :=
     ⟨_, ⟨(DerivedCategory.Q.objObjPreimageIso _).symm⟩⟩
   obtain ⟨c⟩ := AlgebraicGeometry.nonempty_iso_Q_of_forall_iso_Q_sigmaι W K P fun i =>
     ((AlgebraicGeometry.derivedPullbackSigmaιFactors W i).app K).symm ≪≫
@@ -146,7 +146,7 @@ reports only local boundedness of `P`, this keeps the summands' complexes: that 
 theorem exists_boundedFiniteLocallyFree_sigma_of_isPerfect
     {I : Type u} {W : I → Scheme.{u}} {X : Scheme.{u}} (g : ∀ i, W i ⟶ X)
     [∀ i, CompactSpace (W i)] [∀ i, QuasiSeparatedSpace (W i)]
-    [∀ i, HasResolutionProperty (W i)]
+    [∀ i, AlgebraicGeometry.HasResolutionProperty (W i)]
     [∀ i, IsAffineHom (pullback.diagonal (terminal.from (W i)))]
     (E : DerivedCategory X.Modules) (hE : IsPerfect (X := X.toRingedSpace) E) :
     ∃ (Eb : ∀ i, CochainComplex (W i).Modules ℤ)
@@ -154,7 +154,7 @@ theorem exists_boundedFiniteLocallyFree_sigma_of_isPerfect
       (∀ i, boundedFiniteLocallyFreeComplex (W i) (Eb i)) ∧
         Nonempty ((AlgebraicGeometry.sigmaComplexFunctor W).obj P ≅ Eb) ∧
         Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-          (Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) := by
+          (Limits.Sigma.desc g).toLRSHom.toShHom).obj E ≅ DerivedCategory.Q.obj P) := by
   classical
   choose Eb hEb iEb using fun i =>
     exists_boundedFiniteLocallyFree_iso_of_affineDiagonal (W i) _
@@ -219,7 +219,7 @@ holds because it holds on every summand and the derived pullbacks to the summand
 faithful (`AlgebraicGeometry.eq_of_forall_derivedPullback_sigmaι_map_eq`). -/
 theorem exists_isLocallyBoundedFiniteLocallyFree_roof_sigma {I : Type u} (W : I → Scheme.{u})
     [∀ i, CompactSpace (W i)] [∀ i, QuasiSeparatedSpace (W i)]
-    [∀ i, HasResolutionProperty (W i)]
+    [∀ i, AlgebraicGeometry.HasResolutionProperty (W i)]
     [∀ i, IsAffineHom (pullback.diagonal (terminal.from (W i)))]
     {Pe Pf : CochainComplex (∐ W : Scheme.{u}).Modules ℤ}
     {Eb Fb : ∀ i, CochainComplex (W i).Modules ℤ}
@@ -287,7 +287,7 @@ the roof's left leg inverted presents `D₁`, and the right leg is the map of co
 wanted. -/
 theorem exists_isLocallyBoundedFiniteLocallyFree_square_sigma {I : Type u} (W : I → Scheme.{u})
     [∀ i, CompactSpace (W i)] [∀ i, QuasiSeparatedSpace (W i)]
-    [∀ i, HasResolutionProperty (W i)]
+    [∀ i, AlgebraicGeometry.HasResolutionProperty (W i)]
     [∀ i, IsAffineHom (pullback.diagonal (terminal.from (W i)))]
     {D₁ D₂ : DerivedCategory (∐ W : Scheme.{u}).Modules} (m : D₁ ⟶ D₂)
     {Pe Pf : CochainComplex (∐ W : Scheme.{u}).Modules ℤ}
@@ -359,12 +359,12 @@ theorem triangleChernAdditive_of_isCompact_irreducibleComponents
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   obtain ⟨I, W, g, henv, hWdata⟩ :=
     exists_isEnvelope_sigma_of_isCompact_irreducibleComponents X hqc
-  have hnoeth : ∀ i, IsNoetherian (W i) := fun i => (hWdata i).1
+  have hnoeth : ∀ i, AlgebraicGeometry.IsNoetherian (W i) := fun i => (hWdata i).1
   have : ∀ i, CompactSpace (W i) := fun i => (hnoeth i).toCompactSpace
   have : ∀ i, QuasiSeparatedSpace (W i) := fun i => by
     have := hnoeth i
     infer_instance
-  have : ∀ i, HasResolutionProperty (W i) := fun i => (hWdata i).2.1
+  have : ∀ i, AlgebraicGeometry.HasResolutionProperty (W i) := fun i => (hWdata i).2.1
   have : ∀ i, IsAffineHom (pullback.diagonal (terminal.from (W i))) :=
     fun i => (hWdata i).2.2
   obtain ⟨Eb, Pe, hEb, ⟨vep⟩, ⟨e₁⟩⟩ :=
@@ -374,9 +374,9 @@ theorem triangleChernAdditive_of_isCompact_irreducibleComponents
   obtain ⟨P₁, P₂, α, hP₁, hP₂, f₁, f₂, hα⟩ :=
     exists_isLocallyBoundedFiniteLocallyFree_square_sigma W
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        (Sigma.desc g).toLRSHom.toShHom).map T.mor₁) hEb hFb
+        (Limits.Sigma.desc g).toLRSHom.toShHom).map T.mor₁) hEb hFb
       (fun i => CategoryTheory.Pi.isoApp vep i) (fun i => CategoryTheory.Pi.isoApp vfp i) e₁ e₂
-  exact hasDefinedChernClasses_and_additive_of_envelope C sX T hT (Sigma.desc g) henv α
+  exact hasDefinedChernClasses_and_additive_of_envelope C sX T hT (Limits.Sigma.desc g) henv α
     hP₁ hP₂ f₁ f₂ hα
 
 end Stacks.Chow

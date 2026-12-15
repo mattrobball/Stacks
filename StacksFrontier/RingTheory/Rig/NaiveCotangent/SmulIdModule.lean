@@ -41,9 +41,10 @@ term isomorphisms `Rig.CompletedNaiveCotangentComplex.degreeZeroIso`,
 * [Stacks Project, Tag 0ALN](https://stacks.math.columbia.edu/tag/0ALN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Rig
 
@@ -163,3 +164,4 @@ public theorem exists_differential_section_of_smul_id_eq_zero (f : B.carrier)
 end Rig
 
 end
+end Stacks

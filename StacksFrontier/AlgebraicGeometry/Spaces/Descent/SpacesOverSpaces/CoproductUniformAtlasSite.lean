@@ -54,13 +54,15 @@ by `AlgebraicGeometry.BigFppfSite.isInaccessible_cutoff_of_isRegular`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Ordinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Ordinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A big fppf site with a prescribed cutoff.** Any cardinal satisfying the three cardinal
 axioms of `AlgebraicGeometry.BigFppfSite` — uncountable, a strong prelimit, of uncountable
@@ -74,10 +76,10 @@ applied to the fppf covering families of `Sch_κ`, whose site axioms
 prescribed coverings is empty. -/
 public theorem BigFppfSite.exists_cutoff_eq (κ : Cardinal.{u}) (hκ₀ : ℵ₀ < κ)
     (hκ₁ : Cardinal.IsStrongPrelimit κ) (hκ₂ : ℵ₀ < κ.ord.cof)
-    (S₀ : Set Scheme.{u}) [Small.{u} S₀] (hκS₀ : ∀ X ∈ S₀, X.size < κ) :
+    (S₀ : Set AlgebraicGeometry.Scheme.{u}) [Small.{u} S₀] (hκS₀ : ∀ X ∈ S₀, (AlgebraicGeometry.Scheme.size X) < κ) :
     ∃ B : BigFppfSite.{u}, B.cutoff = κ ∧ ∀ X ∈ S₀, B.Contains X := by
   let Cov₀ : Set.{u + 2} (Covering.{u + 1, u, u + 1} (AlgebraicGeometry.SchemeBelow κ)) := ∅
-  obtain ⟨κc, α, hα, -, hsiteκ, hrep⟩ := _root_.exists_covBounded_isSite
+  obtain ⟨κc, α, hα, -, hsiteκ, hrep⟩ := exists_covBounded_isSite
     (AlgebraicGeometry.IsFppfCovering (κ := κ)) (isSite_fppfCutoff κ) Cov₀ (fun _ h ↦ h.elim)
   exact ⟨{
     initialSchemes := S₀
@@ -110,21 +112,21 @@ that the members' sizes are cofinal in the cutoff. No atlas inside the site can 
 family, by
 `AlgebraicGeometry.Space.Descent.not_nonempty_algebraicSheafCoproduct_of_cofinal_size`. -/
 public theorem exists_family_lt_cutoff_not_nonempty_algebraicSheafCoproduct :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (I : Type u)
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (I : Type u)
       (T : I → BigFppfOver B S hS),
       #I < B.cutoff ∧ ¬ B.AdmitsCoproductIndex I ∧
         ¬ Nonempty (Space.Descent.AlgebraicSheafCoproduct (fun i => yoneda.obj (T i))
           (fun i => isAlgebraicSpace_yoneda B S hS (T i))) := by
   classical
-  have hbase : (Spec (CommRingCat.of (ULift.{u} ℤ))).size < singularCutoff.{u} := by
+  have hbase : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) < singularCutoff.{u} := by
     rw [Scheme.size_Spec]
     exact (max_le le_rfl (Cardinal.mk_le_aleph0)).trans_lt aleph0_lt_singularCutoff
   obtain ⟨B, hcut, hcontains⟩ := BigFppfSite.exists_cutoff_eq singularCutoff.{u}
     aleph0_lt_singularCutoff isStrongPrelimit_singularCutoff
     (cof_ord_singularCutoff.{u} ▸ Cardinal.aleph0_lt_aleph_one)
-    {Spec (CommRingCat.of (ULift.{u} ℤ))} (by rintro X rfl; exact hbase)
-  have hS : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))) := hcontains _ rfl
-  have hne : Nonempty (Spec (CommRingCat.of (ULift.{u} ℤ))) := inferInstance
+    {AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))} (by rintro X rfl; exact hbase)
+  have hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) := hcontains _ rfl
+  have hne : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) := inferInstance
   have hlt : ∀ a : Set.Iio (ω₁ : Ordinal.{u}),
       Cardinal.preBeth (a : Ordinal.{u}) < B.cutoff := by
     intro a
@@ -132,7 +134,7 @@ public theorem exists_family_lt_cutoff_not_nonempty_algebraicSheafCoproduct :
     exact Cardinal.preBeth_strictMono a.property
   choose T hT using fun i : Shrink.{u} (Set.Iio (ω₁ : Ordinal.{u})) =>
     BigFppfOver.exists_size_ge B _ hS hne
-      (max (Spec (CommRingCat.of (ULift.{u} ℤ))).size
+      (max (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
         (Cardinal.preBeth (((equivShrink.{u} (Set.Iio (ω₁ : Ordinal.{u}))).symm i :
           Set.Iio (ω₁ : Ordinal.{u})) : Ordinal.{u})))
       (le_max_left _ _) (max_lt hS (hlt _))
@@ -154,3 +156,4 @@ public theorem exists_family_lt_cutoff_not_nonempty_algebraicSheafCoproduct :
 end AlgebraicGeometry
 
 end
+end Stacks

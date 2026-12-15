@@ -26,14 +26,16 @@ cohomology sheaves vanishing above `b - m`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **A uniform upper bound for the dual on an affine Noetherian scheme.** -/
-theorem exists_bound_schemeDual (T : Scheme.{u}) [IsAffine T] [IsNoetherian T]
+theorem exists_bound_schemeDual (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsNoetherian T]
     (ω : SchemeStdDerived T)
     (hω : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω) :
@@ -41,11 +43,11 @@ theorem exists_bound_schemeDual (T : Scheme.{u}) [IsAffine T] [IsNoetherian T]
       (∀ i : ℤ, i < m → IsZero ((schemeStdHomology T i).obj Y)) →
         ∀ j : ℤ, b - m < j → IsZero ((schemeStdHomology T j).obj (schemeDual T ω Y)) := by
   let : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
-  have hV : IsAffineOpen (⊤ : T.Opens) := isAffineOpen_top T
-  have hR : IsNoetherianRing Γ(T, ⊤) := IsLocallyNoetherian.component_noetherian ⟨⊤, hV⟩
+  have hV : AlgebraicGeometry.IsAffineOpen (⊤ : T.Opens) := AlgebraicGeometry.isAffineOpen_top T
+  have hR : IsNoetherianRing Γ(T, ⊤) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, hV⟩
   let : HasDerivedCategory (ModuleCat.{u} Γ(T, ⊤)) := HasDerivedCategory.standard _
   let : HasDerivedCategory (⊤ : T.Opens).toScheme.Modules := HasDerivedCategory.standard _
-  let : HasDerivedCategory (Spec Γ(T, ⊤)).Modules := HasDerivedCategory.standard _
+  let : HasDerivedCategory (AlgebraicGeometry.Spec Γ(T, ⊤)).Modules := HasDerivedCategory.standard _
   have hω' := Stacks.Duality.exists_isDualizingComplex_iso_restrictFunctor ⊤ hV hω
   obtain ⟨a, b, hamp⟩ := hω'.choose_spec.1.finiteInjectiveDimension
   refine ⟨b, fun m Y hY hYge j hj => ?_⟩
@@ -66,7 +68,7 @@ theorem exists_bound_schemeDual (T : Scheme.{u}) [IsAffine T] [IsNoetherian T]
 
 /-- In a distinguished triangle, the third vertex has no cohomology in degree `n` when the second
 has none in degree `n` and the first none in degree `n + 1`. -/
-theorem isZero_schemeStdHomology_obj₃ {T : Scheme.{u}} (Tr : Triangle (SchemeStdDerived T))
+theorem isZero_schemeStdHomology_obj₃ {T : AlgebraicGeometry.Scheme.{u}} (Tr : Triangle (SchemeStdDerived T))
     (hTr : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Tr ∈ distTriang (SchemeStdDerived T)) (n : ℤ)
     (h₂ : IsZero ((schemeStdHomology T n).obj Tr.obj₂))
@@ -109,17 +111,17 @@ theorem ChartClass.bounded_isStable : ChartClass.IsStable ChartClass.bounded.{u}
 
 /-- **A dualizing complex on an affine Noetherian scheme is bounded above**: it has a module
 model of finite injective dimension. -/
-theorem exists_isZero_homology_of_isDualizingComplex (T : Scheme.{u}) [IsAffine T]
-    [IsNoetherian T] (ω : SchemeStdDerived T)
+theorem exists_isZero_homology_of_isDualizingComplex (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsNoetherian T] (ω : SchemeStdDerived T)
     (hω : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω) :
     ∃ b : ℤ, ∀ j : ℤ, b < j → IsZero ((schemeStdHomology T j).obj ω) := by
   let : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
-  have hV : IsAffineOpen (⊤ : T.Opens) := isAffineOpen_top T
-  have hR : IsNoetherianRing Γ(T, ⊤) := IsLocallyNoetherian.component_noetherian ⟨⊤, hV⟩
+  have hV : AlgebraicGeometry.IsAffineOpen (⊤ : T.Opens) := AlgebraicGeometry.isAffineOpen_top T
+  have hR : IsNoetherianRing Γ(T, ⊤) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, hV⟩
   let : HasDerivedCategory (ModuleCat.{u} Γ(T, ⊤)) := HasDerivedCategory.standard _
   let : HasDerivedCategory (⊤ : T.Opens).toScheme.Modules := HasDerivedCategory.standard _
-  let : HasDerivedCategory (Spec Γ(T, ⊤)).Modules := HasDerivedCategory.standard _
+  let : HasDerivedCategory (AlgebraicGeometry.Spec Γ(T, ⊤)).Modules := HasDerivedCategory.standard _
   have hω' := Stacks.Duality.exists_isDualizingComplex_iso_restrictFunctor ⊤ hV hω
   obtain ⟨a, b, I, _, hIle, -, ⟨eI⟩⟩ := hω'.choose_spec.1.finiteInjectiveDimension
   refine ⟨b, fun j hj => ?_⟩
@@ -133,7 +135,7 @@ theorem exists_isZero_homology_of_isDualizingComplex (T : Scheme.{u}) [IsAffine 
     (Set.mem_univ y) hres
 
 /-- A dualizing complex on an affine Noetherian scheme has bounded cohomology. -/
-theorem bounded_of_isDualizingComplex (T : Scheme.{u}) [IsAffine T] [IsNoetherian T]
+theorem bounded_of_isDualizingComplex (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsNoetherian T]
     (ω : SchemeStdDerived T)
     (hω : letI : HasDerivedCategory T.Modules := HasDerivedCategory.standard _
       Stacks.Duality.IsDualizingComplex ω) : ChartClass.bounded T ω := by
@@ -143,3 +145,4 @@ theorem bounded_of_isDualizingComplex (T : Scheme.{u}) [IsAffine T] [IsNoetheria
   exact ⟨n₀, b, fun i hi => hi.elim (hn₀ i) (hb i)⟩
 
 end AlgebraicGeometry.RingedSite
+end Stacks

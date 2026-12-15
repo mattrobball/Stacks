@@ -72,15 +72,17 @@ again takes values in `Type u` whatever the universe of `G`.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : Type v) [Group G]
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) [∀ T, MulAction G (X.obj T)]
 
@@ -245,3 +247,4 @@ theorem exists_mem_topology_existsUnique_smul_eq (hnat : IsNaturalAction B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

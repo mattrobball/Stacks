@@ -55,14 +55,16 @@ by gerbes exists, are not proved here.
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 /-- The degree of the variable `x_i` in the `p`-power grading of `k[x_0, x_1, x_2, …]`. -/
 def weight (p i : ℕ) : ℤ := (p : ℤ) ^ i
@@ -114,3 +116,4 @@ theorem isHomogeneous_coordinateIdeal (k : Type u) [CommRing k] (p : ℕ) (s : S
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

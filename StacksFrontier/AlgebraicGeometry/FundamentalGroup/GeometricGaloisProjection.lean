@@ -36,14 +36,16 @@ Hausdorff one.
 * `AlgebraicGeometry.ker_geometricGaloisProjection`: the kernel is the image of `π₁(X_k̄, η̄)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Restriction
 
@@ -69,7 +71,7 @@ end Restriction
 
 /-- The inverse of the transport of étale fundamental groups along an isomorphism of fibre
 functors is continuous: the fundamental groups are compact and Hausdorff. -/
-theorem continuous_etaleFundamentalGroupMulEquiv_symm {S : Scheme.{u}} [ConnectedSpace S]
+theorem continuous_etaleFundamentalGroupMulEquiv_symm {S : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace S]
     {x x' : GeometricPoint S} (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :
     Continuous (etaleFundamentalGroupMulEquiv t).symm := by
   have := compactSpace_etaleFundamentalGroup S x
@@ -79,8 +81,8 @@ theorem continuous_etaleFundamentalGroupMulEquiv_symm {S : Scheme.{u}} [Connecte
 
 section Projection
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
 
@@ -107,7 +109,7 @@ def geometricGaloisProjection :
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)) }
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- `π₁(X, η̄) ⟶ Aut(k̄/k)` is surjective. -/
 theorem surjective_geometricGaloisProjection :
     Function.Surjective (geometricGaloisProjection B X f kbar y) := by
@@ -116,7 +118,7 @@ theorem surjective_geometricGaloisProjection :
   exact (geometricQuotientGaloisEquiv B X f kbar y).surjective.comp
     (QuotientGroup.mk'_surjective _)
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **The kernel of `π₁(X, η̄) ⟶ Aut(k̄/k)` is the image of `π₁(X_k̄, η̄)`.** -/
 theorem ker_geometricGaloisProjection :
     letI := connectedSpace_of_isCurve B X f
@@ -130,7 +132,7 @@ theorem ker_geometricGaloisProjection :
   change geometricQuotientGaloisEquiv B X f kbar y (QuotientGroup.mk γ) = 1 ↔ _
   rw [MulEquiv.map_eq_one_iff, QuotientGroup.eq_one_iff]
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- The image of `γ` in `Aut(k̄/k)` is its class in `π₁(X, η̄) ⧸ π₁(X_k̄, η̄) ≃* Aut(k̄/k)`. -/
 theorem geometricGaloisProjection_apply
     (γ : letI := connectedSpace_of_isCurve B X f
@@ -147,3 +149,4 @@ end Projection
 end AlgebraicGeometry
 
 end
+end Stacks

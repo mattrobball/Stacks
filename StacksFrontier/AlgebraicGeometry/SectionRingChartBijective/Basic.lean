@@ -94,12 +94,12 @@ omit [Stacks.Ample.IsInvertibleModule X L] in
 `a · z` is homogeneous of degree `d (n + 1)`; this names it as a section of that degree, by
 reading a membership off the ring equation rather than transporting a section. -/
 theorem exists_shift_numerator {d : ℕ} (a : powSections L d) (n : ℕ) {z : sectionRing L}
-    (hz : z ∈ grading L (n * d)) :
+    (hz : z ∈ AmpleFiniteAvoidance.grading L (n * d)) :
     ∃ t : powSections L (d * (n + 1)),
       DirectSum.of (powSections L) (d * (n + 1)) t
         = DirectSum.of (powSections L) d a * z := by
-  have hmem : DirectSum.of (powSections L) d a * z ∈ grading L (d * (n + 1)) := by
-    have h : DirectSum.of (powSections L) d a * z ∈ grading L (d + n * d) :=
+  have hmem : DirectSum.of (powSections L) d a * z ∈ AmpleFiniteAvoidance.grading L (d * (n + 1)) := by
+    have h : DirectSum.of (powSections L) d a * z ∈ AmpleFiniteAvoidance.grading L (d + n * d) :=
       SetLike.mul_mem_graded (Stacks.ExternalGrading.of_mem_summand d a) hz
     rwa [show d * (n + 1) = d + n * d from by ring]
   exact Stacks.ExternalGrading.mem_summand_iff.mp hmem
@@ -112,7 +112,7 @@ family at `a`: the family sends a numerator to the ratio of `a · z` by a power 
 numerator restricts to zero on `X_a`, and
 `Stacks.SectionRingChartBijective.exists_pow_mul_of_eq_zero` annihilates it. -/
 theorem exists_pow_mul_of_chartFamily_eq_zero (hL : IsAmple X L) {d : ℕ} (hd : 1 ≤ d)
-    (a : powSections L d) (n : ℕ) (z : sectionRing L) (hz : z ∈ grading L (n * d))
+    (a : powSections L d) (n : ℕ) (z : sectionRing L) (hz : z ∈ AmpleFiniteAvoidance.grading L (n * d))
     (h0 : Stacks.SectionRingChartMap.chartFamily L a (le_refl (nvOpen L a)) n z = 0) :
     ∃ k : ℕ, DirectSum.of (powSections L) d a ^ k * z = 0 := by
   obtain ⟨t, ht⟩ := exists_shift_numerator L a n hz
@@ -145,7 +145,7 @@ generator by `a^{N₀ m}`, whose degree is the same number written differently, 
 `Stacks.SectionRingChartMap.numMapR_of_mul` absorbs the exponent shift of the family. -/
 theorem exists_chartFamily_eq (hL : IsAmple X L) {d : ℕ} (hd : 1 ≤ d) (a : powSections L d)
     (y : Γ(X, nvOpen L a)) :
-    ∃ (n : ℕ) (z : sectionRing L), z ∈ grading L (n * d) ∧
+    ∃ (n : ℕ) (z : sectionRing L), z ∈ AmpleFiniteAvoidance.grading L (n * d) ∧
       Stacks.SectionRingChartMap.chartFamily L a (le_refl (nvOpen L a)) n z = y := by
   obtain ⟨N₀, m, hN₀, hm, t, ht⟩ := exists_ratio_powSec L hL hd a y
   have hnm : 1 ≤ N₀ * m := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
@@ -170,10 +170,10 @@ theorem exists_chartFamily_eq (hL : IsAmple X L) {d : ℕ} (hd : 1 ≤ d) (a : p
       (DirectSum.of (powSections L) (d * N₀ * m) t) = y := by
     rw [← hcongr, Stacks.SectionRingChartMap.ratioR_of]
     exact hratio
-  have hz1 : DirectSum.of (powSections L) (d * N₀ * m) t ∈ grading L (d * (N₀ * m)) := by
+  have hz1 : DirectSum.of (powSections L) (d * N₀ * m) t ∈ AmpleFiniteAvoidance.grading L (d * (N₀ * m)) := by
     rw [← Nat.mul_assoc]
     exact Stacks.ExternalGrading.of_mem_summand _ _
-  have hz2 : DirectSum.of (powSections L) (d * N₀ * m) t ∈ grading L (N₀ * m * d) := by
+  have hz2 : DirectSum.of (powSections L) (d * N₀ * m) t ∈ AmpleFiniteAvoidance.grading L (N₀ * m * d) := by
     rw [show N₀ * m * d = d * N₀ * m from by ring]
     exact Stacks.ExternalGrading.of_mem_summand _ _
   refine ⟨N₀ * m, DirectSum.of (powSections L) (d * N₀ * m) t, hz2, ?_⟩
@@ -202,14 +202,14 @@ by nonvanishing opens that the proof of Tag 01PW runs over. -/
 theorem chartRingMap_bijective (hL : IsAmple X L) {d : ℕ} (hd : 1 ≤ d) (a : powSections L d) :
     Function.Bijective
       (Stacks.SectionRingChartMap.chartRingMap L a (le_refl (nvOpen L a))) :=
-  ⟨Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree_injective (grading L)
+  ⟨Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree_injective (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d a)
       (Stacks.SectionRingChartMap.chartFamily L a (le_refl (nvOpen L a)))
       (Stacks.SectionRingChartMap.chartFamily_pow_mul L a (le_refl (nvOpen L a)))
       (Stacks.SectionRingChartMap.chartFamily_one L a (le_refl (nvOpen L a)))
       (Stacks.SectionRingChartMap.chartFamily_mul L a (le_refl (nvOpen L a)))
       (fun n z hz h0 ↦ exists_pow_mul_of_chartFamily_eq_zero L hL hd a n z hz h0),
-    Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree_surjective (grading L)
+    Stacks.SheafOfModules.homogeneousLocalizationLiftOfDegree_surjective (AmpleFiniteAvoidance.grading L)
       (Stacks.ExternalGrading.of_mem_summand d a)
       (Stacks.SectionRingChartMap.chartFamily L a (le_refl (nvOpen L a)))
       (Stacks.SectionRingChartMap.chartFamily_pow_mul L a (le_refl (nvOpen L a)))

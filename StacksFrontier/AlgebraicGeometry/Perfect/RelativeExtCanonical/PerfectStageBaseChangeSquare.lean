@@ -29,7 +29,7 @@ All statements are at the standard model, through
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open RingedSpaceModuleAdjunction TopologicalSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex)
 
@@ -55,12 +55,12 @@ variable (G) in
 def squareBaseChangeMap :
     BaseChangeFamily f.toLRSHom.toShHom g.toLRSHom.toShHom f'.toLRSHom.toShHom g'.toLRSHom.toShHom
       G ((pullbackComplex g'.toLRSHom.toShHom).obj G) :=
-  fun E ↦ tensorFlatBaseChangeMap f g f' g' (toShHom_comm hsq) E G
+  fun E ↦ AlgebraicGeometry.tensorFlatBaseChangeMap f g f' g' (toShHom_comm hsq) E G
 
 /-- The base-change map of [Stacks, Tag 0A1D] is natural, in the form
 `PerfectStageBaseChangeCore` takes. -/
 theorem squareBaseChangeMap_isNatural : (squareBaseChangeMap hsq G).IsNatural :=
-  fun e ↦ tensorFlatBaseChangeMap_naturality f g f' g' (toShHom_comm hsq) e G
+  fun e ↦ AlgebraicGeometry.tensorFlatBaseChangeMap_naturality f g f' g' (toShHom_comm hsq) e G
 
 include hsq in
 /-- The base-change map of [Stacks, Tag 0A1D] is invertible at the dual of a perfect object. -/
@@ -69,8 +69,8 @@ theorem isIso_squareBaseChangeMap [QuasiCompact f] [QuasiSeparated f]
     (P : StdDerivedModules X.sheaf) (hP : IsPerfectStd P) :
     IsIso (squareBaseChangeMap hsq G (Stacks.SheafOfModules.derivedDual X.sheaf P)) := by
   have hD := Stacks.SheafOfModules.isPerfect_derivedDual X.sheaf P hP
-  refine isIso_tensorFlatBaseChangeMap_of_isPullback f g f' g' hsq inferInstance inferInstance
-    (toShHom_comm hsq) _ (fun n ↦ PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _
+  refine AlgebraicGeometry.isIso_tensorFlatBaseChangeMap_of_isPullback f g f' g' hsq inferInstance inferInstance
+    (toShHom_comm hsq) _ (fun n ↦ AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect X _
       (@Stacks.Cohomology.PerfectComplexes.isPerfect_of_ringedSite X.toRingedSpace
         (HasDerivedCategory.standard _) _ hD) n) G
     ?_ hGq hG.isFlatOver
@@ -80,7 +80,7 @@ theorem isIso_squareBaseChangeMap [QuasiCompact f] [QuasiSeparated f]
 /-- The derived pullback of a perfect object along a morphism of schemes is perfect. -/
 theorem isPerfectStd_stdPullback {Y Z : Scheme.{u}} (h : Y ⟶ Z) (P : StdDerivedModules Z.sheaf)
     (hP : IsPerfectStd P) : IsPerfectStd ((stdPullback h.toLRSHom.toShHom).obj P) :=
-  isPerfect_ringedSite_derivedPullback h P hP
+  AlgebraicGeometry.isPerfect_ringedSite_derivedPullback h P hP
 
 end Stacks.Cohomology.RelativeExtCanonical
 

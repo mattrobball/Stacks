@@ -119,9 +119,9 @@ theorem smul_pullbackModuleObj_restrictScalars (J : GrothendieckTopology C)
   have hid : ∀ z, (pullbackModuleObjRestrictScalarsInv J Φ α G).val.app U z = z := fun z ↦
     (moduleSheafFunctor_map_hom_app
         (pullbackModuleObjRestrictScalarsInv J Φ α G) U z).symm.trans
-      ((congrArg (fun k : Sheaf.moduleSheaf (pullbackRingSheaf J Φ S')
+      ((congrArg (fun k : CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ S')
             (pullbackModuleObj J Φ S' ((SheafOfModules.restrictScalars α).obj G)) ⟶
-              Sheaf.moduleSheaf (pullbackRingSheaf J Φ S')
+              CategoryTheory.Sheaf.moduleSheaf (pullbackRingSheaf J Φ S')
                 ((SheafOfModules.restrictScalars (pullbackRingSheafMap J Φ α)).obj
                   (pullbackModuleObj J Φ S G)) ↦ k.hom.app U z)
         (moduleSheafFunctor_map_pullbackModuleObjRestrictScalarsInv J Φ α G)).trans
@@ -214,26 +214,26 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
-  (g : X ⟶ subspaceSpace B S hS Z)
-  (hg : subspaceInclusion B S hS X Z ≫ g = 𝟙 (subspaceSpace B S hS Z))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
+  (g : X ⟶ Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z)
+  (hg : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ g = 𝟙 (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z))
 
 /-- **The coefficients of the derivation of Stacks 02HP for a closed subspace**: the direct image
 `i_*𝒞_{Z/X}` along the inclusion of the conormal module, taken over `i_*𝒪_Z`.
 
 This is the spelling for which the sheaf of commutative rings the split surjection of
 Stacks 02HP lives on is, on the nose, the sheaf of rings this is a module over. -/
-noncomputable abbrev conormalSplitTarget :=
-  (pushforwardModuleFunctor (subspaceToposHom B S hS X Z)
-      (structureRingSheaf B S hS (subspaceSpace B S hS Z))).obj (conormalModule B S hS X Z)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.conormalSplitTarget :=
+  (pushforwardModuleFunctor (Stacks.AlgebraicGeometry.Space.subspaceToposHom B S hS X Z)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z))).obj (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z)
 
 /-- The coefficient map `AlgebraicGeometry.Space.conormalDirectImageNu`, with values in the
 sections of the coefficients `AlgebraicGeometry.Space.conormalSplitTarget`. -/
-noncomputable abbrev conormalSplitNu (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (y : ToType ((directImageInverseImageIdeal B S hS X Z).val.obj U)) :
-    ToType ((conormalSplitTarget B S hS X Z).val.obj U) :=
-  conormalDirectImageNu B S hS X Z U y
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.conormalSplitNu (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (y : ToType ((Stacks.AlgebraicGeometry.Space.directImageInverseImageIdeal B S hS X Z).val.obj U)) :
+    ToType ((Stacks.AlgebraicGeometry.Space.conormalSplitTarget B S hS X Z).val.obj U) :=
+  Stacks.AlgebraicGeometry.Space.conormalDirectImageNu B S hS X Z U y
 
 /-- **The coefficient map is semilinear for the restricted coefficients.**  This is `hnuSmul`,
 the one new ingredient the derivation of Stacks 02HP needs here: the coefficient map
@@ -242,61 +242,61 @@ the one new ingredient the derivation of Stacks 02HP needs here: the coefficient
 stated over are the direct image `i_*𝒞_{Z/X}` with its scalars restricted along the split
 surjection, so the action has to be moved across
 `Stacks.Sheaves.RingedToposModules.smul_pullbackModuleObj_restrictScalars_commRing`. -/
-theorem conormalDirectImageNu_smul_structureSharp (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a : ToType ((directImageInverseImageStructureSheaf B S hS
-      (subspaceInclusion B S hS X Z)).obj.obj U))
-    (y : ToType ((directImageInverseImageIdeal B S hS X Z).val.obj U)) :
-    conormalDirectImageNu B S hS X Z U
-        (directImageInverseImageIdealSmul B S hS X Z U a y) =
-      (show ToType ((pushforwardRingSheaf (subspaceToposHom B S hS X Z)
-          (structureRingSheaf B S hS (subspaceSpace B S hS Z))).obj.obj U) from
-        ((directImageStructureSharpInverseImage B S hS
-          (subspaceInclusion B S hS X Z)).hom.app U) a) •
-        conormalSplitNu B S hS X Z U y :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_smul_structureSharp (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (a : ToType ((Stacks.AlgebraicGeometry.Space.directImageInverseImageStructureSheaf B S hS
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj.obj U))
+    (y : ToType ((Stacks.AlgebraicGeometry.Space.directImageInverseImageIdeal B S hS X Z).val.obj U)) :
+    Stacks.AlgebraicGeometry.Space.conormalDirectImageNu B S hS X Z U
+        (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealSmul B S hS X Z U a y) =
+      (show ToType ((pushforwardRingSheaf (Stacks.AlgebraicGeometry.Space.subspaceToposHom B S hS X Z)
+          (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.Space.subspaceSpace B S hS Z))).obj.obj U) from
+        ((Stacks.AlgebraicGeometry.Space.directImageStructureSharpInverseImage B S hS
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).hom.app U) a) •
+        Stacks.AlgebraicGeometry.Space.conormalSplitNu B S hS X Z U y :=
   -- The section the second step acts on is passed as `conormalSplitNu`, in the spelling of the
   -- statement, so that the conclusion of `smul_pushforwardModuleFunctor_restrictScalars`
   -- matches the right-hand side syntactically.  Passed as `conormalDirectImageNu`, its type is
   -- the direct image of the restriction of scalars of the conormal module, whose sections are
   -- sealed (it is an extension of scalars), and identifying that with the direct image the
   -- lemma expects costs several times the heartbeat budget.
-  Eq.trans (conormalDirectImageNu_smul B S hS X Z U a y)
-    (smul_pushforwardModuleFunctor_restrictScalars (subspaceToposHom B S hS X Z)
-      (structureSharpInverseImage B S hS (subspaceInclusion B S hS X Z))
-      (conormalModule B S hS X Z) U a (conormalSplitNu B S hS X Z U y))
+  Eq.trans (Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_smul B S hS X Z U a y)
+    (smul_pushforwardModuleFunctor_restrictScalars (Stacks.AlgebraicGeometry.Space.subspaceToposHom B S hS X Z)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+      (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z) U a (Stacks.AlgebraicGeometry.Space.conormalSplitNu B S hS X Z U y))
 
 /-- The derivation `a ↦ ν(a - g^♯(i^♯a))` of `i_*i⁻¹𝒪_X` relative to
 `AlgebraicGeometry.Space.conormalSplitBase`, with values in the direct image `i_*𝒞_{Z/X}` with
 its scalars restricted along the split surjection `i_*(i^♯) : i_*i⁻¹𝒪_X ⟶ i_*𝒪_Z`, where `ν` is
 `AlgebraicGeometry.Space.conormalDirectImageNu`. -/
-noncomputable def conormalSplitIdealDerivation :
-    PresheafOfModulesOfCommRing.Derivation' ((PresheafOfModules.splitCoefficients
-        (directImageStructureSharpInverseImage B S hS
-          (subspaceInclusion B S hS X Z)).hom
-        (conormalSplitTarget B S hS X Z).val))
-      (conormalSplitBase B S hS X Z g).hom := by
-  refine PresheafOfModules.splitIdealDerivation
-    (directImageStructureSharpInverseImage B S hS (subspaceInclusion B S hS X Z)).hom
-    (directImageInverseImageStructureSharpSection B S hS
-      (subspaceInclusion B S hS X Z) g hg).hom
-    (conormalSplitTarget B S hS X Z).val
-    (fun U ↦ ToType ((directImageInverseImageIdeal B S hS X Z).val.obj U))
-    (directImageInverseImageIdealIota B S hS X Z)
-    (directImageInverseImageStructureSharpSection_comp_hom B S hS X Z g hg)
-    (exists_directImageInverseImageIdealIota B S hS X Z)
-    (conormalDirectImageNu B S hS X Z)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.conormalSplitIdealDerivation :
+    PresheafOfModulesOfCommRing.Derivation' ((Stacks.PresheafOfModules.splitCoefficients
+        (Stacks.AlgebraicGeometry.Space.directImageStructureSharpInverseImage B S hS
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).hom
+        (Stacks.AlgebraicGeometry.Space.conormalSplitTarget B S hS X Z).val))
+      (Stacks.AlgebraicGeometry.Space.conormalSplitBase B S hS X Z g).hom := by
+  refine Stacks.PresheafOfModules.splitIdealDerivation
+    (Stacks.AlgebraicGeometry.Space.directImageStructureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).hom
+    (Stacks.AlgebraicGeometry.Space.directImageInverseImageStructureSharpSection B S hS
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) g hg).hom
+    (Stacks.AlgebraicGeometry.Space.conormalSplitTarget B S hS X Z).val
+    (fun U ↦ ToType ((Stacks.AlgebraicGeometry.Space.directImageInverseImageIdeal B S hS X Z).val.obj U))
+    (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealIota B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.directImageInverseImageStructureSharpSection_comp_hom B S hS X Z g hg)
+    (Stacks.AlgebraicGeometry.Space.exists_directImageInverseImageIdealIota B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.conormalDirectImageNu B S hS X Z)
     (fun _ y z ↦ y + z)
-    (directImageInverseImageIdealSmul B S hS X Z)
-    (fun {_ _} f y ↦ (directImageInverseImageIdeal B S hS X Z).val.map f y)
-    (injective_directImageInverseImageIdealIota B S hS X Z)
-    (directImageInverseImageIdealIota_add B S hS X Z)
-    (directImageInverseImageIdealIota_smul B S hS X Z)
-    (fun {_ _} f y ↦ directImageInverseImageIdealIota_map B S hS X Z f y)
-    (conormalDirectImageNu_add B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealSmul B S hS X Z)
+    (fun {_ _} f y ↦ (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdeal B S hS X Z).val.map f y)
+    (Stacks.AlgebraicGeometry.Space.injective_directImageInverseImageIdealIota B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealIota_add B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealIota_smul B S hS X Z)
+    (fun {_ _} f y ↦ Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealIota_map B S hS X Z f y)
+    (Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_add B S hS X Z)
     ?_
-    (fun {_ _} f y ↦ conormalDirectImageNu_map B S hS X Z f y)
-    (conormalSplitBase B S hS X Z g).hom
-    (conormalSplitBase_comp_apply B S hS X Z g hg)
-  exact conormalDirectImageNu_smul_structureSharp B S hS X Z
+    (fun {_ _} f y ↦ Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_map B S hS X Z f y)
+    (Stacks.AlgebraicGeometry.Space.conormalSplitBase B S hS X Z g).hom
+    (Stacks.AlgebraicGeometry.Space.conormalSplitBase_comp_apply B S hS X Z g hg)
+  exact Stacks.AlgebraicGeometry.Space.conormalDirectImageNu_smul_structureSharp B S hS X Z
 
 /-! ### Step 2: the derivation of `𝒪_X` -/
 
@@ -310,7 +310,7 @@ variable {E : Type u₀} [Category.{v₀} E] {S₀ R₀ : Eᵒᵖ ⥤ CommRingCa
 `h ▸ D`, named rather than written inline so that
 `AlgebraicGeometry.Space.derivationTransport_d` can describe its values; it is the plain
 counterpart of `AlgebraicGeometry.Space.derivationSubtypeTransport`. -/
-noncomputable def derivationTransport
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.derivationTransport
     {M N : PresheafOfModules.{w₀} (R₀ ⋙ forget₂ CommRingCat.{w₀} RingCat.{w₀})} (h : M = N)
     (D : PresheafOfModulesOfCommRing.Derivation' M φ) :
     PresheafOfModulesOfCommRing.Derivation' N φ :=
@@ -320,10 +320,10 @@ noncomputable def derivationTransport
 being the one the equality of the coefficients induces on sections.  At a concrete transport
 between two restrictions of scalars of one presheaf of modules the two section types are the same
 and the cast disappears. -/
-theorem derivationTransport_d
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivationTransport_d
     {M N : PresheafOfModules.{w₀} (R₀ ⋙ forget₂ CommRingCat.{w₀} RingCat.{w₀})} (h : M = N)
     (D : PresheafOfModulesOfCommRing.Derivation' M φ) (Y : Eᵒᵖ) (y : ToType (R₀.obj Y)) :
-    (derivationTransport h D).d y =
+    (Stacks.AlgebraicGeometry.Space.derivationTransport h D).d y =
       cast (congrArg (fun K : PresheafOfModules.{w₀}
           (R₀ ⋙ forget₂ CommRingCat.{w₀} RingCat.{w₀}) ↦ ToType (K.obj Y)) h) (D.d y) := by
   cases h
@@ -349,76 +349,76 @@ along the forgetful image of `AlgebraicGeometry.Space.structureSharpCommRing`, w
 irreducible, so the identification is not definitional.  It is
 `AlgebraicGeometry.Space.restrictModuleAlong_moduleDirectImage`, transported along by
 `AlgebraicGeometry.Space.derivationTransport`. -/
-noncomputable def conormalSplitDerivation :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.conormalSplitDerivation :
     PresheafOfModulesOfCommRing.Derivation'
-      (((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj
-        (conormalModule B S hS X Z)).val)
-      (structureSharpInverseImage B S hS g).hom :=
-  derivationTransport
-    (restrictModuleAlong_moduleDirectImage B S hS (subspaceInclusion B S hS X Z)
-      (conormalModule B S hS X Z))
+      (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z)).val)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS g).hom :=
+  Stacks.AlgebraicGeometry.Space.derivationTransport
+    (Stacks.AlgebraicGeometry.Space.restrictModuleAlong_moduleDirectImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+      (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z))
     (derivationPrecompRing
-      (directImageModuleOver B S hS (subspaceInclusion B S hS X Z)
-        (conormalModule B S hS X Z))
-      (directImageInverseImageStructureUnit B S hS X Z) rfl
-      (unit_comp_map_structureSharpInverseImage B S hS (subspaceInclusion B S hS X Z))
-      (conormalSplitIdealDerivation B S hS X Z g hg))
+      (Stacks.AlgebraicGeometry.Space.directImageModuleOver B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+        (Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z))
+      (Stacks.AlgebraicGeometry.Space.directImageInverseImageStructureUnit B S hS X Z) rfl
+      (Stacks.AlgebraicGeometry.Space.unit_comp_map_structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+      (Stacks.AlgebraicGeometry.Space.conormalSplitIdealDerivation B S hS X Z g hg))
 
 /-- **The value of the derivation of `𝒪_X`**: it is the derivation of `i_*i⁻¹𝒪_X` evaluated at
 the image of the section under the unit `η`.  The transport of the coefficients contributes a
 cast between two restrictions of scalars of one presheaf of modules, which have the same
 sections. -/
-theorem conormalSplitDerivation_d (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (a : ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj U)) :
-    (conormalSplitDerivation B S hS X Z g hg).d a =
-      (conormalSplitIdealDerivation B S hS X Z g hg).d
-        (((directImageInverseImageStructureUnit B S hS X Z).hom.app U) a) :=
-  derivationTransport_d _ _ U a
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSplitDerivation_d (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (a : ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj.obj U)) :
+    (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation B S hS X Z g hg).d a =
+      (Stacks.AlgebraicGeometry.Space.conormalSplitIdealDerivation B S hS X Z g hg).d
+        (((Stacks.AlgebraicGeometry.Space.directImageInverseImageStructureUnit B S hS X Z).hom.app U) a) :=
+  Stacks.AlgebraicGeometry.Space.derivationTransport_d _ _ U a
 
 /-- **The derivation restricted to the defining ideal sheaf is the coefficient map.**  This is
 `PresheafOfModules.splitIdealDerivation_d_iota` at the data above. -/
-theorem conormalSplitIdealDerivation_d_iota (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (y : ToType ((directImageInverseImageIdeal B S hS X Z).val.obj U)) :
-    (conormalSplitIdealDerivation B S hS X Z g hg).d
-        (directImageInverseImageIdealIota B S hS X Z U y) =
-      conormalDirectImageNu B S hS X Z U y :=
-  PresheafOfModules.splitIdealDerivation_d_iota _ _ _ _ _ _ _ _ _ _ _ _
-    (directImageInverseImageIdealIota_eq_zero B S hS X Z) _ _ _ _ _ _ _ _ U y
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSplitIdealDerivation_d_iota (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (y : ToType ((Stacks.AlgebraicGeometry.Space.directImageInverseImageIdeal B S hS X Z).val.obj U)) :
+    (Stacks.AlgebraicGeometry.Space.conormalSplitIdealDerivation B S hS X Z g hg).d
+        (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealIota B S hS X Z U y) =
+      Stacks.AlgebraicGeometry.Space.conormalDirectImageNu B S hS X Z U y :=
+  Stacks.PresheafOfModules.splitIdealDerivation_d_iota _ _ _ _ _ _ _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealIota_eq_zero B S hS X Z) _ _ _ _ _ _ _ _ U y
 
 /-- **The derivation of Stacks 02HP on a section of the defining ideal sheaf is the coefficient
 map at the unit of Stacks 03D3.**  The unit `η : 𝒪_X ⟶ i_*i⁻¹𝒪_X` carries a section of `𝓘` into
 `i_*i⁻¹𝓘` (`AlgebraicGeometry.Space.directImageInverseImageIdealIota_unit`), and the derivation
 restricted to `i_*i⁻¹𝓘` is the coefficient map
 (`AlgebraicGeometry.Space.conormalSplitIdealDerivation_d_iota`). -/
-theorem conormalSplitDerivation_d_definingIdeal (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
-    (conormalSplitDerivation B S hS X Z g hg).d x.val =
-      conormalDirectImageNu B S hS X Z U
-        (directImageInverseImageIdealUnit B S hS X Z U x) :=
-  Eq.trans (conormalSplitDerivation_d B S hS X Z g hg U x.val)
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSplitDerivation_d_definingIdeal (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
+    (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation B S hS X Z g hg).d x.val =
+      Stacks.AlgebraicGeometry.Space.conormalDirectImageNu B S hS X Z U
+        (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealUnit B S hS X Z U x) :=
+  Eq.trans (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation_d B S hS X Z g hg U x.val)
     (Eq.trans
-      (congrArg (conormalSplitIdealDerivation B S hS X Z g hg).d
-        (directImageInverseImageIdealIota_unit B S hS X Z U x).symm)
-      (conormalSplitIdealDerivation_d_iota B S hS X Z g hg U
-        (directImageInverseImageIdealUnit B S hS X Z U x)))
+      (congrArg (Stacks.AlgebraicGeometry.Space.conormalSplitIdealDerivation B S hS X Z g hg).d
+        (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealIota_unit B S hS X Z U x).symm)
+      (Stacks.AlgebraicGeometry.Space.conormalSplitIdealDerivation_d_iota B S hS X Z g hg U
+        (Stacks.AlgebraicGeometry.Space.directImageInverseImageIdealUnit B S hS X Z U x)))
 
 /-- **The derivation of Stacks 02HP restricted to the defining ideal sheaf is the unit of
 Stacks 03LU.**  This is the hypothesis Equation (0619) turns into a retraction of the first arrow:
 `AlgebraicGeometry.Space.conormalSplitDerivation_d_definingIdeal` together with
 `AlgebraicGeometry.Space.modulePullbackAdjunction_unit_definingIdealSheaf_val_app`. -/
-theorem conormalSplitDerivation_d_unit (U : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
-    (conormalSplitDerivation B S hS X Z g hg).d x.val =
-      ((modulePullbackAdjunction B S hS (subspaceInclusion B S hS X Z)).unit.app
-        (definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x :=
-  Eq.trans (conormalSplitDerivation_d_definingIdeal B S hS X Z g hg U x)
-    (modulePullbackAdjunction_unit_definingIdealSheaf_val_app B S hS X Z U x).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSplitDerivation_d_unit (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ)
+    (x : (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
+    (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation B S hS X Z g hg).d x.val =
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).unit.app
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules).val.app U x :=
+  Eq.trans (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation_d_definingIdeal B S hS X Z g hg U x)
+    (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction_unit_definingIdealSheaf_val_app B S hS X Z U x).symm
 
 /-! ### Step 4: monomorphy of the first arrow -/
 
 section Transposition
 
-variable {X' Y' Bb' : AlgebraicSpaces B S hS}
+variable {X' Y' Bb' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **Equation (0619) at the morphism it attaches to a derivation, read on sections.**  The
 direct image of `(0619)⁻¹ D` carries the value of
@@ -429,33 +429,33 @@ variables: the transposition is then applied to a variable, so
 `Equiv.apply_symm_apply` is available on the nose, while at a concrete inclusion identifying the
 transpose of a *named* retraction with the derivation it came from exhausts the heartbeat
 budget. -/
-theorem map_derivationDirectImageEquiv_symm_pullbackUnitDerivation (f : X' ⟶ Y')
-    (b : Y' ⟶ Bb') (C : Modules.{u, u} B S hS X'.obj X'.property)
-    (D : PresheafOfModulesOfCommRing.Derivation' (((modulePushforward B S hS f).obj C).val)
-      (structureSharpInverseImage B S hS b).hom)
-    (U : (SmallEtale B S hS Y'.obj)ᵒᵖ)
-    (t : ToType ((structureRingSheaf B S hS Y').obj.obj U)) :
-    (((modulePushforward B S hS f).map
-          ((derivationDirectImageEquiv B S hS f b C).symm D)).val.app U).hom
-        ((pullbackUnitDerivation B S hS f b).d t) = D.d t :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.map_derivationDirectImageEquiv_symm_pullbackUnitDerivation (f : X' ⟶ Y')
+    (b : Y' ⟶ Bb') (C : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (D : PresheafOfModulesOfCommRing.Derivation' (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj C).val)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom)
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj)ᵒᵖ)
+    (t : ToType ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y').obj.obj U)) :
+    (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+          ((Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS f b C).symm D)).val.app U).hom
+        ((Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f b).d t) = D.d t :=
   Eq.trans
-    (derivationDirectImageEquiv_d B S hS f b C
-      ((derivationDirectImageEquiv B S hS f b C).symm D) U t).symm
+    (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv_d B S hS f b C
+      ((Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS f b C).symm D) U t).symm
     (PresheafOfModulesOfCommRing.Derivation.congr_d
-      ((derivationDirectImageEquiv B S hS f b C).apply_symm_apply D) t)
+      ((Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS f b C).apply_symm_apply D) t)
 
 /-- The transpose across `f^* ⊣ f_*` of the composite of a transposed map with `r` is the map
 followed by `f_*r`. -/
-private theorem homEquiv_submoduleTranspose_comp (f : X' ⟶ Y')
-    (I : (SheafOfModules.unit (structureRingSheaf B S hS Y')).Submodule)
-    (M N : Modules.{u, u} B S hS X'.obj X'.property)
-    (u : I.toSheafOfModules ⟶ (modulePushforward B S hS f).obj M) (r : M ⟶ N) :
-    ((modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules N)
-        (submoduleTranspose B S hS f I M u ≫ r) =
-      u ≫ (modulePushforward B S hS f).map r :=
+private theorem _root_.Stacks.AlgebraicGeometry.Space.homEquiv_submoduleTranspose_comp (f : X' ⟶ Y')
+    (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')).Submodule)
+    (M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X'.obj X'.property)
+    (u : I.toSheafOfModules ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M) (r : M ⟶ N) :
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules N)
+        (Stacks.AlgebraicGeometry.Space.submoduleTranspose B S hS f I M u ≫ r) =
+      u ≫ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map r :=
   Eq.trans (Adjunction.homEquiv_naturality_right _ _ _)
-    (congrArg (fun t ↦ t ≫ (modulePushforward B S hS f).map r)
-      (homEquiv_submoduleTranspose B S hS f I M u))
+    (congrArg (fun t ↦ t ≫ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map r)
+      (Stacks.AlgebraicGeometry.Space.homEquiv_submoduleTranspose B S hS f I M u))
 
 /-- **A derivation restricting on a sheaf of ideals to the unit of Stacks 03LU transposes to a
 retraction of the transpose of that restriction.**  Let `f : X' ⟶ Y'` be a morphism of algebraic
@@ -478,77 +478,77 @@ with the transposes written out would make the elaborator identify them undernea
 heartbeat budget.  This is the device of
 `AlgebraicGeometry.Space.submoduleTranspose_comp_pullbackDifferentialsMap_eq_zero'`, for the same
 reason. -/
-theorem submoduleTranspose_comp_derivationDirectImageEquiv_symm_eq_id (f : X' ⟶ Y')
+theorem _root_.Stacks.AlgebraicGeometry.Space.submoduleTranspose_comp_derivationDirectImageEquiv_symm_eq_id (f : X' ⟶ Y')
     (b : Y' ⟶ Bb')
-    (I : (SheafOfModules.unit (structureRingSheaf B S hS Y')).Submodule)
-    (u : I.toSheafOfModules ⟶ (modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b)))
-    (E : PresheafOfModulesOfCommRing.Derivation' (((modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj
-        (sheafOfDifferentials B S hS b))).val)
-      (structureSharpInverseImage B S hS b).hom)
-    (hE : E = pullbackUnitDerivation B S hS f b)
-    (hu : ∀ (U : (SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
+    (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')).Submodule)
+    (u : I.toSheafOfModules ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b)))
+    (E : PresheafOfModulesOfCommRing.Derivation' (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b))).val)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom)
+    (hE : E = Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f b)
+    (hu : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
       (ModuleCat.Hom.hom (u.val.app U)) x = E.d x.val)
-    (D : PresheafOfModulesOfCommRing.Derivation' (((modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj I.toSheafOfModules)).val)
-      (structureSharpInverseImage B S hS b).hom)
-    (hD : ∀ (U : (SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
-      D.d x.val = ((modulePullbackAdjunction B S hS f).unit.app
+    (D : PresheafOfModulesOfCommRing.Derivation' (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules)).val)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b).hom)
+    (hD : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
+      D.d x.val = ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app
         I.toSheafOfModules).val.app U x)
-    {α : (modulePullback B S hS f).obj I.toSheafOfModules ⟶
-      (modulePullback B S hS f).obj (sheafOfDifferentials B S hS b)}
-    (hα : α = submoduleTranspose B S hS f I
-      ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b)) u)
-    {r : (modulePullback B S hS f).obj (sheafOfDifferentials B S hS b) ⟶
-      (modulePullback B S hS f).obj I.toSheafOfModules}
-    (hr : r = (derivationDirectImageEquiv B S hS f b
-      ((modulePullback B S hS f).obj I.toSheafOfModules)).symm D) :
-    α ≫ r = 𝟙 ((modulePullback B S hS f).obj I.toSheafOfModules) := by
+    {α : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b)}
+    (hα : α = Stacks.AlgebraicGeometry.Space.submoduleTranspose B S hS f I
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b)) u)
+    {r : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b) ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules}
+    (hr : r = (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS f b
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules)).symm D) :
+    α ≫ r = 𝟙 ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules) := by
   subst hE
   subst hα
   subst hr
-  refine ((modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules
-    ((modulePullback B S hS f).obj I.toSheafOfModules)).injective ?_
-  refine Eq.trans (homEquiv_submoduleTranspose_comp B S hS f I _ _ u _) ?_
-  refine Eq.trans ?_ (Adjunction.homEquiv_id (modulePullbackAdjunction B S hS f)
+  refine ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules)).injective ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.homEquiv_submoduleTranspose_comp B S hS f I _ _ u _) ?_
+  refine Eq.trans ?_ (Adjunction.homEquiv_id (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f)
     I.toSheafOfModules).symm
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦
     ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_))
   exact Eq.trans
     (congrArg (fun y ↦ ModuleCat.Hom.hom
-        (((modulePushforward B S hS f).map ((derivationDirectImageEquiv B S hS f b
-          ((modulePullback B S hS f).obj I.toSheafOfModules)).symm D)).val.app U) y)
+        (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map ((Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS f b
+          ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules)).symm D)).val.app U) y)
       (hu U x))
     (Eq.trans
-      (map_derivationDirectImageEquiv_symm_pullbackUnitDerivation B S hS f b
-        ((modulePullback B S hS f).obj I.toSheafOfModules) D U x.val)
+      (Stacks.AlgebraicGeometry.Space.map_derivationDirectImageEquiv_symm_pullbackUnitDerivation B S hS f b
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules) D U x.val)
       (hD U x))
 
 end Transposition
 
 section AnyBase
 
-variable {Bb : AlgebraicSpaces B S hS}
+variable {Bb : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The first arrow of Stacks 05ZA, at the reading whose source is `i^*𝓘`, is by definition the
 transpose of `AlgebraicGeometry.Space.conormalSequenceIdealDifferential`.  It is stated so that
 the instantiations below supply it as a proved equation instead of re-deciding it there; the
 heartbeat budget is per declaration. -/
-theorem conormalSequenceIdealPullbackMap_eq (b : X ⟶ Bb) :
-    conormalSequenceIdealPullbackMap B S hS Z b =
-      submoduleTranspose B S hS (subspaceInclusion B S hS X Z) (definingIdealSheaf B S hS X Z)
-        ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-          (sheafOfDifferentials B S hS b))
-        (conormalSequenceIdealDifferential B S hS Z b) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_eq (b : X ⟶ Bb) :
+    Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z b =
+      Stacks.AlgebraicGeometry.Space.submoduleTranspose B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+          (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b))
+        (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealDifferential B S hS Z b) :=
   rfl
 
 /-- The derivation that induces the first arrow of Stacks 05ZA is by definition `d_{X/Bb}`
 followed by the unit of `i^* ⊣ i_*`, that is,
 `AlgebraicGeometry.Space.pullbackUnitDerivation`. -/
-theorem conormalSequenceUnitDerivation_eq (b : X ⟶ Bb) :
-    conormalSequenceUnitDerivation B S hS Z b =
-      pullbackUnitDerivation B S hS (subspaceInclusion B S hS X Z) b :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation_eq (b : X ⟶ Bb) :
+    Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation B S hS Z b =
+      Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) b :=
   rfl
 
 end AnyBase
@@ -569,45 +569,45 @@ same term: behind a name — whether a semireducible definition or a reducible a
 becomes an equation whose two sides have to be identified underneath the transposition of
 Stacks 03LU, which does not fit the heartbeat budget.
 `AlgebraicGeometry.Space.conormalSplitRetraction` names it below, for consumers. -/
-theorem conormalSequenceIdealPullbackMap_comp_derivationDirectImageEquiv_symm :
-    conormalSequenceIdealPullbackMap B S hS Z g ≫
-        (derivationDirectImageEquiv B S hS (subspaceInclusion B S hS X Z) g
-            ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-              (definingIdealSheaf B S hS X Z).toSheafOfModules)).symm
-          (conormalSplitDerivation B S hS X Z g hg) =
-      𝟙 ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-        (definingIdealSheaf B S hS X Z).toSheafOfModules) :=
-  submoduleTranspose_comp_derivationDirectImageEquiv_symm_eq_id B S hS
-    (subspaceInclusion B S hS X Z) g (definingIdealSheaf B S hS X Z)
-    (conormalSequenceIdealDifferential B S hS Z g)
-    (conormalSequenceUnitDerivation B S hS Z g)
-    (conormalSequenceUnitDerivation_eq B S hS X Z g)
-    (conormalSequenceIdealDifferential_val_app_apply B S hS Z g)
-    (conormalSplitDerivation B S hS X Z g hg)
-    (conormalSplitDerivation_d_unit B S hS X Z g hg)
-    (conormalSequenceIdealPullbackMap_eq B S hS X Z g) rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_comp_derivationDirectImageEquiv_symm :
+    Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z g ≫
+        (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) g
+            ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+              (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules)).symm
+          (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation B S hS X Z g hg) =
+      𝟙 ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules) :=
+  Stacks.AlgebraicGeometry.Space.submoduleTranspose_comp_derivationDirectImageEquiv_symm_eq_id B S hS
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) g (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealDifferential B S hS Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation B S hS Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation_eq B S hS X Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealDifferential_val_app_apply B S hS Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation B S hS X Z g hg)
+    (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation_d_unit B S hS X Z g hg)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_eq B S hS X Z g) rfl
 
 /-- **The retraction of the first arrow of Stacks 05ZA over the base `Z`**, named: the morphism
 `i^*Ω_{X/Z} ⟶ 𝒞_{Z/X}` that Equation (0619) attaches to the derivation of Stacks 02HP.  Its
 target is written as `i^*𝓘`, which is the conormal module of Stacks 04CN by
 `AlgebraicGeometry.Space.conormalModule_eq`. -/
-noncomputable abbrev conormalSplitRetraction :
-    (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-        (sheafOfDifferentials B S hS g) ⟶
-      (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-        (definingIdealSheaf B S hS X Z).toSheafOfModules :=
-  (derivationDirectImageEquiv B S hS (subspaceInclusion B S hS X Z) g
-      ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-        (definingIdealSheaf B S hS X Z).toSheafOfModules)).symm
-    (conormalSplitDerivation B S hS X Z g hg)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.conormalSplitRetraction :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g) ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules :=
+  (Stacks.AlgebraicGeometry.Space.derivationDirectImageEquiv B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) g
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z).toSheafOfModules)).symm
+    (Stacks.AlgebraicGeometry.Space.conormalSplitDerivation B S hS X Z g hg)
 
 include hg in
 /-- **The first arrow of Stacks 05ZA over the base `Z` is a split monomorphism**, at the reading
 whose source is `i^*𝓘`. -/
-theorem isSplitMono_conormalSequenceIdealPullbackMap :
-    IsSplitMono (conormalSequenceIdealPullbackMap B S hS Z g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSplitMono_conormalSequenceIdealPullbackMap :
+    IsSplitMono (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z g) :=
   IsSplitMono.mk' ⟨_,
-    conormalSequenceIdealPullbackMap_comp_derivationDirectImageEquiv_symm B S hS X Z g hg⟩
+    Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_comp_derivationDirectImageEquiv_symm B S hS X Z g hg⟩
 
 include hg in
 /-- **Stacks 05ZB's injectivity clause over the base `Z`.**  At a bundled closed subspace
@@ -620,16 +620,16 @@ morphism.  This is
 `AlgebraicGeometry.Space.isSplitMono_conormalSequenceIdealPullbackMap` read at
 `AlgebraicGeometry.Space.conormalSequenceFirstMap`, which is that arrow with its source written as
 the conormal module of Stacks 04CN. -/
-theorem mono_conormalSequenceFirstMap_of_retraction :
-    Mono (conormalSequenceFirstMap B S hS Z g) :=
-  IsSplitMono.mono (conormalSequenceFirstMap B S hS Z g)
-    (hf := isSplitMono_conormalSequenceIdealPullbackMap B S hS X Z g hg)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mono_conormalSequenceFirstMap_of_retraction :
+    Mono (Stacks.AlgebraicGeometry.Space.conormalSequenceFirstMap B S hS Z g) :=
+  IsSplitMono.mono (Stacks.AlgebraicGeometry.Space.conormalSequenceFirstMap B S hS Z g)
+    (hf := Stacks.AlgebraicGeometry.Space.isSplitMono_conormalSequenceIdealPullbackMap B S hS X Z g hg)
 
 /-! ### The arbitrary base -/
 
 section BaseGeneric
 
-variable {X' Y' Bb₁ Bb₂ : AlgebraicSpaces B S hS}
+variable {X' Y' Bb₁ Bb₂ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The first arrows of Stacks 05ZA over two bases are carried to one another by the inverse
 image of a compatible comparison of the sheaves of differentials.**  Let `f : X' ⟶ Y'` be a
@@ -641,103 +641,103 @@ morphism of algebraic spaces, `b₁ : Y' ⟶ Bb₁` and `b₂ : Y' ⟶ Bb₂` tw
 
 Everything is a datum with its defining equation, for the reason recorded at
 `AlgebraicGeometry.Space.submoduleTranspose_comp_derivationDirectImageEquiv_symm_eq_id`. -/
-theorem submoduleTranspose_comp_map_eq_submoduleTranspose (f : X' ⟶ Y')
+theorem _root_.Stacks.AlgebraicGeometry.Space.submoduleTranspose_comp_map_eq_submoduleTranspose (f : X' ⟶ Y')
     (b₁ : Y' ⟶ Bb₁) (b₂ : Y' ⟶ Bb₂)
-    (I : (SheafOfModules.unit (structureRingSheaf B S hS Y')).Submodule)
-    (Φ : sheafOfDifferentials B S hS b₁ ⟶ sheafOfDifferentials B S hS b₂)
-    (E : PresheafOfModulesOfCommRing.Derivation' ((sheafOfDifferentials B S hS b₂).val)
-      (structureSharpInverseImage B S hS b₁).hom)
-    (hΦ : (universalDerivation B S hS b₁).postcomp Φ.val = E)
-    (hE : ∀ (U : (SmallEtale B S hS Y'.obj)ᵒᵖ)
-        (t : ToType ((structureRingSheaf B S hS Y').obj.obj U)),
-      E.d t = (universalDerivation B S hS b₂).d t)
-    (u₁ : I.toSheafOfModules ⟶ (modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₁)))
-    (D₁ : PresheafOfModulesOfCommRing.Derivation' (((modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj
-        (sheafOfDifferentials B S hS b₁))).val)
-      (structureSharpInverseImage B S hS b₁).hom)
-    (hD₁ : D₁ = pullbackUnitDerivation B S hS f b₁)
-    (hu₁ : ∀ (U : (SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
+    (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y')).Submodule)
+    (Φ : Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₁ ⟶ Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)
+    (E : PresheafOfModulesOfCommRing.Derivation' ((Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂).val)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b₁).hom)
+    (hΦ : (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b₁).postcomp Φ.val = E)
+    (hE : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj)ᵒᵖ)
+        (t : ToType ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Y').obj.obj U)),
+      E.d t = (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b₂).d t)
+    (u₁ : I.toSheafOfModules ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₁)))
+    (D₁ : PresheafOfModulesOfCommRing.Derivation' (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₁))).val)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b₁).hom)
+    (hD₁ : D₁ = Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f b₁)
+    (hu₁ : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
       (ModuleCat.Hom.hom (u₁.val.app U)) x = D₁.d x.val)
-    (u₂ : I.toSheafOfModules ⟶ (modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₂)))
-    (D₂ : PresheafOfModulesOfCommRing.Derivation' (((modulePushforward B S hS f).obj
-      ((modulePullback B S hS f).obj
-        (sheafOfDifferentials B S hS b₂))).val)
-      (structureSharpInverseImage B S hS b₂).hom)
-    (hD₂ : D₂ = pullbackUnitDerivation B S hS f b₂)
-    (hu₂ : ∀ (U : (SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
+    (u₂ : I.toSheafOfModules ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)))
+    (D₂ : PresheafOfModulesOfCommRing.Derivation' (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂))).val)
+      (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS b₂).hom)
+    (hD₂ : D₂ = Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f b₂)
+    (hu₂ : ∀ (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y'.obj)ᵒᵖ) (x : I.toSheafOfModules.val.obj U),
       (ModuleCat.Hom.hom (u₂.val.app U)) x = D₂.d x.val)
-    {α₁ : (modulePullback B S hS f).obj I.toSheafOfModules ⟶
-      (modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₁)}
-    (hα₁ : α₁ = submoduleTranspose B S hS f I
-      ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₁)) u₁)
-    {α₂ : (modulePullback B S hS f).obj I.toSheafOfModules ⟶
-      (modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₂)}
-    (hα₂ : α₂ = submoduleTranspose B S hS f I
-      ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₂)) u₂) :
-    α₁ ≫ (modulePullback B S hS f).map Φ = α₂ := by
+    {α₁ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₁)}
+    (hα₁ : α₁ = Stacks.AlgebraicGeometry.Space.submoduleTranspose B S hS f I
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₁)) u₁)
+    {α₂ : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj I.toSheafOfModules ⟶
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)}
+    (hα₂ : α₂ = Stacks.AlgebraicGeometry.Space.submoduleTranspose B S hS f I
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)) u₂) :
+    α₁ ≫ (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ = α₂ := by
   subst hD₁
   subst hD₂
   subst hα₁
   subst hα₂
-  refine ((modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules
-    ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₂))).injective ?_
-  refine Eq.trans (homEquiv_submoduleTranspose_comp B S hS f I _ _ u₁ _) ?_
-  refine Eq.trans ?_ (homEquiv_submoduleTranspose B S hS f I
-    ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS b₂)) u₂).symm
+  refine ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂))).injective ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.homEquiv_submoduleTranspose_comp B S hS f I _ _ u₁ _) ?_
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.Space.homEquiv_submoduleTranspose B S hS f I
+    ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)) u₂).symm
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦
     ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_))
   refine Eq.trans (congrArg (fun y ↦ ModuleCat.Hom.hom
-      (((modulePushforward B S hS f).map
-        ((modulePullback B S hS f).map Φ)).val.app U) y) (hu₁ U x)) ?_
+      (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ)).val.app U) y) (hu₁ U x)) ?_
   refine Eq.trans ?_ (hu₂ U x).symm
   refine Eq.trans (PresheafOfModulesOfCommRing.Derivation.postcomp_d_apply
-    (pullbackUnitDerivation B S hS f b₁)
-    ((modulePushforward B S hS f).map
-      ((modulePullback B S hS f).map Φ)).val x.val).symm ?_
+    (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation B S hS f b₁)
+    ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).map
+      ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).map Φ)).val x.val).symm ?_
   refine Eq.trans (PresheafOfModulesOfCommRing.Derivation.congr_d
-    (pullbackUnitDerivation_postcomp_map_map B S hS f b₁
-      (sheafOfDifferentials B S hS b₂) Φ E hΦ) x.val) ?_
+    (Stacks.AlgebraicGeometry.Space.pullbackUnitDerivation_postcomp_map_map B S hS f b₁
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂) Φ E hΦ) x.val) ?_
   refine Eq.trans (PresheafOfModulesOfCommRing.Derivation.postcomp_d_apply E
-    ((modulePullbackAdjunction B S hS f).unit.app
-      (sheafOfDifferentials B S hS b₂)).val x.val) ?_
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)).val x.val) ?_
   refine Eq.trans (congrArg (fun m ↦ ModuleCat.Hom.hom
-      (((modulePullbackAdjunction B S hS f).unit.app
-        (sheafOfDifferentials B S hS b₂)).val.app U) m) (hE U x.val)) ?_
-  exact (PresheafOfModulesOfCommRing.Derivation.postcomp_d_apply (universalDerivation B S hS b₂)
-    ((modulePullbackAdjunction B S hS f).unit.app
-      (sheafOfDifferentials B S hS b₂)).val x.val).symm
+      (((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)).val.app U) m) (hE U x.val)) ?_
+  exact (PresheafOfModulesOfCommRing.Derivation.postcomp_d_apply (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS b₂)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).unit.app
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS b₂)).val x.val).symm
 
 end BaseGeneric
 
 section Base
 
-variable {Bb : AlgebraicSpaces B S hS}
+variable {Bb : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The canonical map `Ω_{X/Bb} ⟶ Ω_{X/Z}` of Stacks 05Z8, for the factorization of the structure
 morphism of `X` through the left inverse `g`. -/
-noncomputable abbrev conormalSplitToRelativeDifferentials (b : X ⟶ Bb) :
-    sheafOfDifferentials B S hS (g ≫ subspaceInclusion B S hS X Z ≫ b) ⟶
-      sheafOfDifferentials B S hS g :=
-  toRelativeDifferentials B S hS g (subspaceInclusion B S hS X Z ≫ b)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.conormalSplitToRelativeDifferentials (b : X ⟶ Bb) :
+    Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g :=
+  Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS g (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b)
 
 /-- The map of Stacks 05Z8 carries `d_{X/Bb}` to `d_{X/Z}`, in the shape
 `AlgebraicGeometry.Space.pullbackUnitDerivation_postcomp_map_map` consumes.  It is the defining
 property of `AlgebraicGeometry.Space.toRelativeDifferentials`, read back through the bijection of
 Stacks 04CT it was built by. -/
-theorem postcomp_conormalSplitToRelativeDifferentials (b : X ⟶ Bb) :
-    (universalDerivation B S hS (g ≫ subspaceInclusion B S hS X Z ≫ b)).postcomp
-        (conormalSplitToRelativeDifferentials B S hS X Z g b).val =
-      relativeUniversalDerivation B S hS g (subspaceInclusion B S hS X Z ≫ b) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.postcomp_conormalSplitToRelativeDifferentials (b : X ⟶ Bb) :
+    (Stacks.AlgebraicGeometry.Space.universalDerivation B S hS (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b)).postcomp
+        (Stacks.AlgebraicGeometry.Space.conormalSplitToRelativeDifferentials B S hS X Z g b).val =
+      Stacks.AlgebraicGeometry.Space.relativeUniversalDerivation B S hS g (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b) :=
   Eq.trans
-    (differentialsHomEquiv_apply B S hS (g ≫ subspaceInclusion B S hS X Z ≫ b)
-      (sheafOfDifferentials B S hS g)
-      (conormalSplitToRelativeDifferentials B S hS X Z g b)).symm
-    ((differentialsHomEquiv B S hS (g ≫ subspaceInclusion B S hS X Z ≫ b)
-      (sheafOfDifferentials B S hS g)).apply_symm_apply
-        (relativeUniversalDerivation B S hS g (subspaceInclusion B S hS X Z ≫ b)))
+    (Stacks.AlgebraicGeometry.Space.differentialsHomEquiv_apply B S hS (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b)
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)
+      (Stacks.AlgebraicGeometry.Space.conormalSplitToRelativeDifferentials B S hS X Z g b)).symm
+    ((Stacks.AlgebraicGeometry.Space.differentialsHomEquiv B S hS (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b)
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g)).apply_symm_apply
+        (Stacks.AlgebraicGeometry.Space.relativeUniversalDerivation B S hS g (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b)))
 
 /-- **The first arrow over an ambient base, followed by the inverse image along `i` of the map of
 Stacks 05Z8, is the first arrow over `Z`**, at the reading of both arrows whose source is `i^*𝓘`.
@@ -746,31 +746,31 @@ This is `AlgebraicGeometry.Space.submoduleTranspose_comp_map_eq_submoduleTranspo
 structure morphisms `g ≫ i ≫ b` and `g`; `hE` holds because the `d` of
 `AlgebraicGeometry.Space.relativeUniversalDerivation` *is* that of
 `AlgebraicGeometry.Space.universalDerivation`. -/
-theorem conormalSequenceIdealPullbackMap_comp_map_conormalSplitToRelativeDifferentials
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_comp_map_conormalSplitToRelativeDifferentials
     (b : X ⟶ Bb) :
-    conormalSequenceIdealPullbackMap B S hS Z (g ≫ subspaceInclusion B S hS X Z ≫ b) ≫
-        (modulePullback B S hS (subspaceInclusion B S hS X Z)).map
-          (conormalSplitToRelativeDifferentials B S hS X Z g b) =
-      conormalSequenceIdealPullbackMap B S hS Z g :=
-  submoduleTranspose_comp_map_eq_submoduleTranspose B S hS
-    (subspaceInclusion B S hS X Z) (g ≫ subspaceInclusion B S hS X Z ≫ b) g
-    (definingIdealSheaf B S hS X Z)
-    (conormalSplitToRelativeDifferentials B S hS X Z g b)
-    (relativeUniversalDerivation B S hS g (subspaceInclusion B S hS X Z ≫ b))
-    (postcomp_conormalSplitToRelativeDifferentials B S hS X Z g b)
+    Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).map
+          (Stacks.AlgebraicGeometry.Space.conormalSplitToRelativeDifferentials B S hS X Z g b) =
+      Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z g :=
+  Stacks.AlgebraicGeometry.Space.submoduleTranspose_comp_map_eq_submoduleTranspose B S hS
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b) g
+    (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.conormalSplitToRelativeDifferentials B S hS X Z g b)
+    (Stacks.AlgebraicGeometry.Space.relativeUniversalDerivation B S hS g (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b))
+    (Stacks.AlgebraicGeometry.Space.postcomp_conormalSplitToRelativeDifferentials B S hS X Z g b)
     (fun _ _ ↦ rfl)
-    (conormalSequenceIdealDifferential B S hS Z (g ≫ subspaceInclusion B S hS X Z ≫ b))
-    (conormalSequenceUnitDerivation B S hS Z (g ≫ subspaceInclusion B S hS X Z ≫ b))
-    (conormalSequenceUnitDerivation_eq B S hS X Z (g ≫ subspaceInclusion B S hS X Z ≫ b))
-    (conormalSequenceIdealDifferential_val_app_apply B S hS Z
-      (g ≫ subspaceInclusion B S hS X Z ≫ b))
-    (conormalSequenceIdealDifferential B S hS Z g)
-    (conormalSequenceUnitDerivation B S hS Z g)
-    (conormalSequenceUnitDerivation_eq B S hS X Z g)
-    (conormalSequenceIdealDifferential_val_app_apply B S hS Z g)
-    (conormalSequenceIdealPullbackMap_eq B S hS X Z
-      (g ≫ subspaceInclusion B S hS X Z ≫ b))
-    (conormalSequenceIdealPullbackMap_eq B S hS X Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealDifferential B S hS Z (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b))
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation B S hS Z (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b))
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation_eq B S hS X Z (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b))
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealDifferential_val_app_apply B S hS Z
+      (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b))
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealDifferential B S hS Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation B S hS Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceUnitDerivation_eq B S hS X Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealDifferential_val_app_apply B S hS Z g)
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_eq B S hS X Z
+      (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b))
+    (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_eq B S hS X Z g)
 
 include hg in
 /-- **Stacks 05ZB's injectivity clause, at an arbitrary base.**  At a bundled closed subspace
@@ -783,16 +783,16 @@ The first arrow over `Bb`, followed by the inverse image along `i` of the canoni
 by `AlgebraicGeometry.Space.isSplitMono_conormalSequenceIdealPullbackMap`; so the first arrow over
 `Bb` is a monomorphism by `CategoryTheory.mono_of_mono_fac`.  The hypothesis that `g` is a
 morphism over `Bb` enters only to identify `Ω_{X/Bb}` with `Ω_{X/(g ≫ i ≫ b)}`. -/
-theorem mono_conormalSequenceFirstMap (b : X ⟶ Bb)
-    (hgb : g ≫ subspaceInclusion B S hS X Z ≫ b = b) :
-    Mono (conormalSequenceFirstMap B S hS Z b) :=
-  have : Mono (conormalSequenceIdealPullbackMap B S hS Z g) :=
-    IsSplitMono.mono (conormalSequenceIdealPullbackMap B S hS Z g)
-      (hf := isSplitMono_conormalSequenceIdealPullbackMap B S hS X Z g hg)
-  have : Mono (conormalSequenceIdealPullbackMap B S hS Z
-      (g ≫ subspaceInclusion B S hS X Z ≫ b)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.mono_conormalSequenceFirstMap (b : X ⟶ Bb)
+    (hgb : g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b = b) :
+    Mono (Stacks.AlgebraicGeometry.Space.conormalSequenceFirstMap B S hS Z b) :=
+  have : Mono (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z g) :=
+    IsSplitMono.mono (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z g)
+      (hf := Stacks.AlgebraicGeometry.Space.isSplitMono_conormalSequenceIdealPullbackMap B S hS X Z g hg)
+  have : Mono (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap B S hS Z
+      (g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b)) :=
     mono_of_mono_fac
-      (conormalSequenceIdealPullbackMap_comp_map_conormalSplitToRelativeDifferentials
+      (Stacks.AlgebraicGeometry.Space.conormalSequenceIdealPullbackMap_comp_map_conormalSplitToRelativeDifferentials
         B S hS X Z g b)
   hgb ▸ this
 
@@ -802,7 +802,7 @@ end Base
 
 section Full
 
-variable {X' Bb : AlgebraicSpaces B S hS}
+variable {X' Bb : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 include hg in
 /-- **Stacks 05ZB, the global clause in full.**  Let `Z ⊆ X` be a closed subspace of an algebraic
@@ -831,12 +831,12 @@ and at the registered first arrow, with no hypothesis beyond the tag's own left 
 `nonempty_conormalSequenceKernel_splitting`, and at the generality the tag is stated at, an \
 arbitrary immersion with a left inverse over `B`, it is \
 `nonempty_conormalSequenceOfImmersion_splitting`"]
-theorem nonempty_conormalSequence_splitting (b : X ⟶ Bb)
-    (hgb : g ≫ subspaceInclusion B S hS X Z ≫ b = b) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_conormalSequence_splitting (b : X ⟶ Bb)
+    (hgb : g ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z ≫ b = b) :
     Nonempty (ShortComplex.mk _ _
-      (conormalSequenceFirstMap_comp_pullbackDifferentialsMap_eq_zero B S hS Z b)).Splitting :=
-  (nonempty_conormalSequence_splitting_iff_mono B S hS Z b g hg hgb).2
-    (mono_conormalSequenceFirstMap B S hS X Z g hg b hgb)
+      (Stacks.AlgebraicGeometry.Space.conormalSequenceFirstMap_comp_pullbackDifferentialsMap_eq_zero B S hS Z b)).Splitting :=
+  (Stacks.AlgebraicGeometry.Space.nonempty_conormalSequence_splitting_iff_mono B S hS Z b g hg hgb).2
+    (Stacks.AlgebraicGeometry.Space.mono_conormalSequenceFirstMap B S hS X Z g hg b hgb)
 
 /-- **Stacks 05ZB, the étale-local clause in full.**  Let `Z ⊆ X` and `Z' ⊆ X'` be closed
 subspaces, let `φ : X' ⟶ X` be étale, let `a : Z' ⟶ Z` be étale with `i' ≫ φ = a ≫ i` for the two
@@ -858,25 +858,25 @@ middle term and its second arrow is a split epimorphism — and the inverse imag
 second arrow of the unrestricted sequence is a split epimorphism too, which is where the \
 étale-localization clause of 04CU is consumed.  Stated at the two canonical inclusions and at the \
 registered first arrow, with no hypothesis beyond the étale-local data of the tag"]
-theorem nonempty_conormalSequence_splitting_of_etale
-    (Z' : ClosedSubspaces B S hS X'.obj) (b : X ⟶ Bb) (φ : X' ⟶ X) (hφ : IsEtale B S hS φ.hom)
-    (a : (⟨Z'.val.toFunctor, Z'.property.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
-    (ha : IsEtale B S hS a.hom)
-    (hsq : subspaceInclusion B S hS X' Z' ≫ φ = a ≫ subspaceInclusion B S hS X Z)
-    (g' : X' ⟶ (⟨Z'.val.toFunctor, Z'.property.1⟩ : AlgebraicSpaces B S hS))
-    (hg' : subspaceInclusion B S hS X' Z' ≫ g' =
-      𝟙 (⟨Z'.val.toFunctor, Z'.property.1⟩ : AlgebraicSpaces B S hS))
-    (hg'b : g' ≫ subspaceInclusion B S hS X' Z' ≫ φ ≫ b = φ ≫ b) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_conormalSequence_splitting_of_etale
+    (Z' : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X'.obj) (b : X ⟶ Bb) (φ : X' ⟶ X) (hφ : Stacks.AlgebraicGeometry.Space.IsEtale B S hS φ.hom)
+    (a : (⟨Z'.val.toFunctor, Z'.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶
+      (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (hsq : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X' Z' ≫ φ = a ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+    (g' : X' ⟶ (⟨Z'.val.toFunctor, Z'.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (hg' : Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X' Z' ≫ g' =
+      𝟙 (⟨Z'.val.toFunctor, Z'.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+    (hg'b : g' ≫ Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X' Z' ≫ φ ≫ b = φ ≫ b) :
     Nonempty (ShortComplex.mk _ _
-          (conormalSequenceFirstMap_comp_pullbackDifferentialsMap_eq_zero B S hS Z'
+          (Stacks.AlgebraicGeometry.Space.conormalSequenceFirstMap_comp_pullbackDifferentialsMap_eq_zero B S hS Z'
             (φ ≫ b))).Splitting ∧
-      IsSplitEpi ((modulePullback B S hS a).map
-        (pullbackDifferentialsMap B S hS (subspaceInclusion B S hS X Z) b)) :=
-  ⟨(nonempty_conormalSequence_splitting_iff_mono B S hS Z' (φ ≫ b) g' hg' hg'b).2
-      (mono_conormalSequenceFirstMap B S hS X' Z' g' hg' (φ ≫ b) hg'b),
-    isSplitEpi_map_pullbackDifferentialsMap_of_etale B S hS
-      (subspaceInclusion B S hS X Z) b φ hφ (subspaceInclusion B S hS X' Z') a ha hsq g' hg'
+      IsSplitEpi ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).map
+        (Stacks.AlgebraicGeometry.Space.pullbackDifferentialsMap B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) b)) :=
+  ⟨(Stacks.AlgebraicGeometry.Space.nonempty_conormalSequence_splitting_iff_mono B S hS Z' (φ ≫ b) g' hg' hg'b).2
+      (Stacks.AlgebraicGeometry.Space.mono_conormalSequenceFirstMap B S hS X' Z' g' hg' (φ ≫ b) hg'b),
+    Stacks.AlgebraicGeometry.Space.isSplitEpi_map_pullbackDifferentialsMap_of_etale B S hS
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) b φ hφ (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X' Z') a ha hsq g' hg'
       hg'b⟩
 
 end Full

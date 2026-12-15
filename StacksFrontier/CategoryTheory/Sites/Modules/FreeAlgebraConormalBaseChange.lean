@@ -94,21 +94,21 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 /-- The morphism of sheaves of rings `𝒜₁[ℰ] ⟶ 𝒜₂[ℰ]` induced by a morphism `u : 𝒜₁ ⟶ 𝒜₂` of
 coefficient sheaves: it is `u` on coefficients and the identity on the variables. -/
 noncomputable def baseChange {A₁ A₂ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂)
-    (E : Functor Cᵒᵖ (Type w)) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     freeAlgebraSheaf J A₁ E ⟶ freeAlgebraSheaf J A₂ E :=
   freeAlgebraSheafDesc J A₁ (freeAlgebraSheaf J A₂ E) E
     (u ≫ freeAlgebraSheafCoefficientMap J A₂ E) (freeAlgebraSheafVariable J A₂ E)
 
 /-- Base change is `u` on coefficients. -/
 theorem freeAlgebraSheafCoefficientMap_comp_baseChange {A₁ A₂ : Sheaf J CommRingCat.{w}}
-    (u : A₁ ⟶ A₂) (E : Functor Cᵒᵖ (Type w)) :
+    (u : A₁ ⟶ A₂) (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     freeAlgebraSheafCoefficientMap J A₁ E ≫ baseChange J u E =
       u ≫ freeAlgebraSheafCoefficientMap J A₂ E :=
   freeAlgebraSheafCoefficientMap_comp_desc J A₁ (freeAlgebraSheaf J A₂ E) E _ _
 
 /-- Base change is the identity on the variables. -/
 theorem freeAlgebraSheafVariable_comp_baseChange {A₁ A₂ : Sheaf J CommRingCat.{w}}
-    (u : A₁ ⟶ A₂) (E : Functor Cᵒᵖ (Type w)) :
+    (u : A₁ ⟶ A₂) (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     freeAlgebraSheafVariable J A₁ E ≫ Functor.whiskerRight
         ((sheafToPresheaf J CommRingCat.{w}).map (baseChange J u E)) (forget CommRingCat.{w}) =
       freeAlgebraSheafVariable J A₂ E :=
@@ -117,7 +117,7 @@ theorem freeAlgebraSheafVariable_comp_baseChange {A₁ A₂ : Sheaf J CommRingCa
 /-- Base change along `u` factors the presentation of a family of generators with coefficients
 restricted along `u` through the presentation over `𝒜₂`. -/
 theorem baseChange_comp_desc {A₁ A₂ B : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂)
-    (E : Functor Cᵒᵖ (Type w)) (a₂ : A₂ ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a₂ : A₂ ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
     baseChange J u E ≫ freeAlgebraSheafDesc J A₂ B E a₂ e =
       freeAlgebraSheafDesc J A₁ B E (u ≫ a₂) e := by
   refine freeAlgebraSheaf_hom_ext J A₁ B E ?_ ?_
@@ -128,7 +128,7 @@ theorem baseChange_comp_desc {A₁ A₂ B : Sheaf J CommRingCat.{w}} (u : A₁ �
       freeAlgebraSheafVariable_comp_desc]
 
 /-- Base change along the identity is the identity. -/
-theorem baseChange_id (A : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w)) :
+theorem baseChange_id (A : Sheaf J CommRingCat.{w}) (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     baseChange J (𝟙 A) E = 𝟙 (freeAlgebraSheaf J A E) := by
   refine freeAlgebraSheaf_hom_ext J A (freeAlgebraSheaf J A E) E ?_ ?_
   · rw [freeAlgebraSheafCoefficientMap_comp_baseChange, Category.id_comp, Category.comp_id]
@@ -138,7 +138,7 @@ theorem baseChange_id (A : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w
 
 /-- Base change is compatible with composition of coefficient morphisms. -/
 theorem baseChange_comp {A₁ A₂ A₃ : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (v : A₂ ⟶ A₃)
-    (E : Functor Cᵒᵖ (Type w)) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     baseChange J (u ≫ v) E = baseChange J u E ≫ baseChange J v E := by
   have h := baseChange_comp_desc J u E (v ≫ freeAlgebraSheafCoefficientMap J A₃ E)
     (freeAlgebraSheafVariable J A₃ E)
@@ -153,7 +153,7 @@ open Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  {A₁ A₂ B : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : Functor Cᵒᵖ (Type w))
+  {A₁ A₂ B : Sheaf J CommRingCat.{w}} (u : A₁ ⟶ A₂) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (a₂ : A₂ ⟶ B) (e : E ⟶ underlyingPresheaf J B)
 
 /-- The presentation `𝒜₂[ℰ] ⟶ ℬ` of the family of generators `e` over `𝒜₂`. In the application

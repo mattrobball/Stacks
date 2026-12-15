@@ -36,9 +36,11 @@ they live here, with no hypothesis beyond locality of `A`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 namespace AdjoinRoot
+open scoped _root_.AdjoinRoot
 
 variable {A : Type*} [CommRing A] [IsLocalRing A] {p : A[X]}
 
@@ -104,3 +106,4 @@ theorem residue_algebraMap_eq_zero_of_mem_maximalIdeal
   exact Ideal.mem_map_of_mem _ hx
 
 end AdjoinRoot
+end Stacks

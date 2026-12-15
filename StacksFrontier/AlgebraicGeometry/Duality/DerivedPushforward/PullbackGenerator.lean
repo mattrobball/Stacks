@@ -100,7 +100,7 @@ introduced locally where the shift isomorphism of `Lf^*` is needed, exactly as
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -167,8 +167,8 @@ theorem rightOrthogonal_shiftClosure_singleton_quasiCoherentDerivedPullback_iff
       adj.homEquiv _ _ (((L.commShiftIso a).app E).hom ≫ g) = 0 ↔ g = 0 := fun a g ↦ by
     rw [← hz (E⟦a⟧) K, (adj.homEquiv _ _).apply_eq_iff_eq,
       ← cancel_epi ((L.commShiftIso a).app E).hom, comp_zero]
-  rw [rightOrthogonal_shiftClosure_ofObj_iff (fun _ : Unit ↦ L.obj E),
-    rightOrthogonal_shiftClosure_ofObj_iff (fun _ : Unit ↦ E)]
+  rw [CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff (fun _ : Unit ↦ L.obj E),
+    CategoryTheory.Pretriangulated.rightOrthogonal_shiftClosure_ofObj_iff (fun _ : Unit ↦ E)]
   refine forall_congr' fun _ ↦ forall_congr' fun a ↦ ⟨fun H h ↦ ?_, fun H g ↦ (key a g).1 (H _)⟩
   simpa using (key a (((L.commShiftIso a).app E).inv ≫ (adj.homEquiv _ _).symm h)).2 (H _)
 
@@ -196,13 +196,13 @@ exactly that `Rf_*K` is zero because `E` generates. -/
 @[stacks 0BQT]
 theorem tfae_isZero_quasiCoherentDerivedPushforward
     (E : Stacks.Duality.quasiCoherentDerivedCategory Y)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
     [∀ K : Stacks.Duality.quasiCoherentDerivedCategory X,
         IsZero ((qcqsRestrictedDerivedPushforward f).obj K) → IsZero K,
       (qcqsRestrictedDerivedPushforward f).ReflectsIsomorphisms,
-      (ObjectProperty.singleton
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
         ((Stacks.Duality.quasiCoherentDerivedPullback' f).obj E)
-        ).IsWeakTriangulatedGenerator].TFAE := by
+        ))].TFAE := by
   tfae_have 1 → 2 := by
     intro h₁
     refine ⟨fun {A B} α hα ↦ ?_⟩
@@ -256,10 +256,10 @@ schemes. -/
   affine schemes, where Lf^* carries a generator to a generator"]
 theorem isWeakTriangulatedGenerator_quasiCoherentDerivedPullback_specMap
     (E : Stacks.Duality.quasiCoherentDerivedCategory (Spec R))
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator) :
-    (ObjectProperty.singleton
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))) :
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton
         ((Stacks.Duality.quasiCoherentDerivedPullback' (Spec.map φ)).obj E)
-      ).IsWeakTriangulatedGenerator :=
+      )) :=
   ((tfae_isZero_quasiCoherentDerivedPushforward (Spec.map φ) E hE).out 2 3).1
     (reflectsIsomorphisms_qcqsRestrictedDerivedPushforward_specMap φ)
 

@@ -59,7 +59,7 @@ variable (X : Scheme.{u})
 
 /-- **[Stacks, Tag 01YE] in the form the dévissage consumes.** The annihilation hypothesis is
 the same definition under two names, so it transfers unchanged. -/
-theorem hasGenericStalkIdealCoproductSub [IsNoetherian X] :
+theorem hasGenericStalkIdealCoproductSub [AlgebraicGeometry.IsNoetherian X] :
     Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X := by
   intro W i hi hW ξ hξ F hF hann
   have := hi
@@ -79,21 +79,21 @@ alias hasIrreducibleHigherRankCriterion :=
 extensions, descending from a nonempty finite direct sum, and holding for a suitable coherent
 module at every integral closed subscheme, holds for every coherent module. -/
 @[stacks 01YM "plus P on the zero sheaf, which conditions (1) and (2) do not give"]
-theorem property_higher_rank [IsNoetherian X] (P : X.Modules → Prop)
+theorem property_higher_rank [AlgebraicGeometry.IsNoetherian X] (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hsum : ∀ F : X.Modules, F.IsCoherent →
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hsum : ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
       (∃ n : ℕ, P (∏ᶜ fun _ : Fin (n + 1) => F)) → P F)
-    (hgeneric : ∀ (I : X.IdealSheafData) [IsIntegral I.subscheme],
-      ∃ G : X.Modules, G.IsCoherent ∧
+    (hgeneric : ∀ (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme],
+      ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
         (∀ x : X, x ∈ I.support ↔ Nontrivial (G.presheaf.stalk x)) ∧
         Tag01YEStalkBridge.IsMaximalIdealAnnihilated G
           (I.subschemeι (genericPoint I.subscheme)) ∧
         (∀ J : X.IdealSheafData,
           I.subschemeι (genericPoint I.subscheme) ∉ J.support →
           ∃ G' : G.Submodule,
-            G'.toSheafOfModules.IsCoherent ∧
+            (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
             (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
               (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
                 J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
@@ -102,7 +102,7 @@ theorem property_higher_rank [IsNoetherian X] (P : X.Modules → Prop)
                 (I.subschemeι (genericPoint I.subscheme))).map
                   (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
             P G'.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   Tag01YMHigherRank.property_higher_rank_of_criteria X
     (hasGenericStalkIdealCoproductSub X) (hasIrreducibleHigherRankCriterion X)
     P hzero hext hsum hgeneric

@@ -59,11 +59,11 @@ universe w w' v v' u u'
 namespace CategoryTheory.ObjectProperty
 
 /-- **An intersection of weak Serre subcategories is a weak Serre subcategory.** -/
-theorem isWeakSerreClass_forall {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] {ι : Type*}
-    (P : ι → ObjectProperty 𝒞) [∀ i, (P i).IsWeakSerreClass] :
-    ObjectProperty.IsWeakSerreClass (fun X ↦ ∀ i, P i X) := by
-  refine (isWeakSerreClass_iff_prop_obj₂_of_exact _).2 ⟨⟨0, fun i ↦ ?_⟩,
-    fun S hS h₀ h₁ h₃ h₄ i ↦ (P i).prop_obj₂_of_exact S hS (h₀ i) (h₁ i) (h₃ i) (h₄ i)⟩
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_forall {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] {ι : Type*}
+    (P : ι → ObjectProperty 𝒞) [∀ i, (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (P i))] :
+    Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (fun X ↦ ∀ i, P i X) := by
+  refine (Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2 ⟨⟨0, fun i ↦ ?_⟩,
+    fun S hS h₀ h₁ h₃ h₄ i ↦ (Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact (P i) S hS (h₀ i) (h₁ i) (h₃ i) (h₄ i))⟩
   obtain ⟨Z, hZ, hPZ⟩ := (P i).exists_prop_of_containsZero
   exact (P i).prop_of_iso (hZ.iso (isZero_zero 𝒞)) hPZ
 
@@ -75,37 +75,37 @@ variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
 
 /-- The cartesian monoidal structure on sheaves of sets given by finite products. -/
-noncomputable local instance : CartesianMonoidalCategory (Sheaf J (Type w)) :=
+noncomputable local instance _root_.Stacks.CategoryTheory.Sites.instCartesianMonoidalCategorySheafType_stacksFrontier_1 : CartesianMonoidalCategory (Sheaf J (Type w)) :=
   .ofHasFiniteProducts
 /-- The braiding of the cartesian monoidal structure on sheaves of sets. -/
-noncomputable local instance : BraidedCategory (Sheaf J (Type w)) :=
+noncomputable local instance _root_.Stacks.CategoryTheory.Sites.instBraidedCategorySheafType_stacksFrontier_1 : BraidedCategory (Sheaf J (Type w)) :=
   .ofCartesianMonoidalCategory
 
 section NatTrans
 
-variable (f g : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
+variable (f g : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
 
 /-- The inverse image of a morphism of topoi preserves finite limits. -/
-noncomputable local instance (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w'))) :
+noncomputable local instance _root_.Stacks.CategoryTheory.Sites.instPreservesFiniteLimitsSheafTypeInverseImage_1 (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w'))) :
     PreservesFiniteLimits f.inverseImage :=
   f.preservesFiniteLimits
 /-- The inverse image of a morphism of topoi is a braided functor for the cartesian monoidal
 structures. -/
-noncomputable local instance (f : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w'))) :
+noncomputable local instance _root_.Stacks.CategoryTheory.Sites.instBraidedSheafTypeInverseImage_1 (f : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w'))) :
     f.inverseImage.Braided := .ofChosenFiniteProducts _
 
 /-- The abelian reading of a natural transformation between the inverse images of two morphisms
 of topoi: the transformation induced on commutative group objects, read on abelian sheaves. -/
-noncomputable def abelianInverseImageNatTrans (η : f.inverseImage ⟶ g.inverseImage) :
-    abelianInverseImage f ⟶ abelianInverseImage g :=
-  Functor.whiskerLeft (AbelianSheaf.internalSheaf K)
-    (Functor.whiskerRight (Functor.mapCommGrpNatTrans η) (AbelianSheaf.externalSheaf J))
+noncomputable def _root_.Stacks.CategoryTheory.Sites.abelianInverseImageNatTrans (η : f.inverseImage ⟶ g.inverseImage) :
+    Stacks.CategoryTheory.Sites.abelianInverseImage f ⟶ Stacks.CategoryTheory.Sites.abelianInverseImage g :=
+  Functor.whiskerLeft (Stacks.CategoryTheory.Sites.AbelianSheaf.internalSheaf K)
+    (Functor.whiskerRight (Functor.mapCommGrpNatTrans η) (Stacks.CategoryTheory.Sites.AbelianSheaf.externalSheaf J))
 
 /-- Forgetting the group operations turns the abelian reading of `η` back into `η`. -/
-theorem sheafCompose_forget_map_abelianInverseImageNatTrans_app
+theorem _root_.Stacks.CategoryTheory.Sites.sheafCompose_forget_map_abelianInverseImageNatTrans_app
     (η : f.inverseImage ⟶ g.inverseImage) (F : Sheaf K AddCommGrpCat.{w'}) :
     (sheafCompose J (forget AddCommGrpCat.{w})).map
-        ((abelianInverseImageNatTrans f g η).app F) =
+        ((Stacks.CategoryTheory.Sites.abelianInverseImageNatTrans f g η).app F) =
       η.app ((sheafCompose K (forget AddCommGrpCat.{w'})).obj F) :=
   rfl
 
@@ -118,24 +118,24 @@ subcategory.** Let `f, g` be morphisms of topoi with common source and target an
 `η : f⁻¹ ⟶ g⁻¹`. The abelian sheaves `F` on the target such that `η` is invertible at the
 underlying sheaf of sets of `F` form a weak Serre subcategory: the abelian reading of `η`
 compares two exact functors (Stacks 04JC), and the four lemma applies. -/
-theorem isWeakSerreClass_isIso_app_forget
-    (f g : MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
+theorem _root_.Stacks.CategoryTheory.Sites.isWeakSerreClass_isIso_app_forget
+    (f g : Stacks.MorphismOfTopoi (Sheaf J (Type w)) (Sheaf K (Type w')))
     (η : f.inverseImage ⟶ g.inverseImage) :
-    ObjectProperty.IsWeakSerreClass (fun F : Sheaf K AddCommGrpCat.{w'} ↦
+    Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (fun F : Sheaf K AddCommGrpCat.{w'} ↦
       IsIso (η.app ((sheafCompose K (forget AddCommGrpCat.{w'})).obj F))) := by
   have key : ∀ F : Sheaf K AddCommGrpCat.{w'},
       IsIso (η.app ((sheafCompose K (forget AddCommGrpCat.{w'})).obj F)) ↔
-        IsIso ((abelianInverseImageNatTrans f g η).app F) := fun F ↦ by
-    rw [← sheafCompose_forget_map_abelianInverseImageNatTrans_app]
+        IsIso ((Stacks.CategoryTheory.Sites.abelianInverseImageNatTrans f g η).app F) := fun F ↦ by
+    rw [← Stacks.CategoryTheory.Sites.sheafCompose_forget_map_abelianInverseImageNatTrans_app]
     exact isIso_iff_of_reflects_iso _ (sheafCompose J (forget AddCommGrpCat.{w}))
-  refine (ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2 ⟨⟨0, ?_⟩, ?_⟩
+  refine (Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2 ⟨⟨0, ?_⟩, ?_⟩
   · rw [key]
     exact IsZero.isIso (Functor.map_isZero _ (isZero_zero _))
       (Functor.map_isZero _ (isZero_zero _)) _
   · intro T hT h₀ h₁ h₃ h₄
     rw [key] at h₀ h₁ h₃ h₄ ⊢
-    exact SimplicialSiteSituation.isIso_app_obj'_two_of_exact _ _
-      (abelianInverseImageNatTrans f g η) T hT inferInstance h₁ h₃ inferInstance
+    exact Stacks.CategoryTheory.SimplicialSiteSituation.isIso_app_obj'_two_of_exact _ _
+      (Stacks.CategoryTheory.Sites.abelianInverseImageNatTrans f g η) T hT inferInstance h₁ h₃ inferInstance
 
 end CategoryTheory.Sites
 
@@ -162,8 +162,8 @@ def componentSheafFunctorIso (n : SimplexCategoryᵒᵖ) :
         SimplicialSheafSystem.componentFunctor Z (Type u) n :=
   have := levelFunctor_isContinuous Z n
   have := levelFunctor_isCocontinuous Z n
-  ((levelFunctor Z n).sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type u)
-      (Opens.grothendieckTopology (Z.obj n)) (SimplicialOpen.grothendieckTopology Z)).symm ≪≫
+  ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (levelFunctor Z n) (Type u)
+      (Opens.grothendieckTopology (Z.obj n)) (SimplicialOpen.grothendieckTopology Z))).symm ≪≫
     inverseImageIsoComponent Z n.unop.len
 
 /-- The morphism of topoi `Sh(Z_n) ⟶ Sh(Z_Zar)` of the inclusion of the opens of `Z_n` into the
@@ -198,8 +198,8 @@ def cartesianTransitionNatTrans {n m : SimplexCategoryᵒᵖ} (φ : n ⟶ m) :
 
 /-- **Stacks 0D7J (1) for the site of a simplicial space.** The cartesian abelian sheaves on
 `Z_Zar` form a weak Serre subcategory of `Ab(Z_Zar)`. -/
-instance isCartesianAb_isWeakSerreClass : ObjectProperty.IsWeakSerreClass (IsCartesianAb Z) := by
-  have h := @ObjectProperty.isWeakSerreClass_forall _ _ _ (Σ n m : SimplexCategoryᵒᵖ, n ⟶ m)
+instance isCartesianAb_isWeakSerreClass : CategoryTheory.ObjectProperty.IsWeakSerreClass (IsCartesianAb Z) := by
+  have h := @CategoryTheory.ObjectProperty.isWeakSerreClass_forall _ _ _ (Σ n m : SimplexCategoryᵒᵖ, n ⟶ m)
     (fun i G ↦ IsIso ((cartesianTransitionNatTrans Z i.2.2).app
       ((sheafCompose _ (forget AddCommGrpCat.{u})).obj G)))
     (fun i ↦ CategoryTheory.Sites.isWeakSerreClass_isIso_app_forget

@@ -71,12 +71,14 @@ The proof runs the brutal filtration `σ^{≥p}Kᵐ` of the Koszul complexes. Wr
 * [Stacks Project, Tag 0A0K](https://stacks.math.columbia.edu/tag/0A0K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-  HomologicalComplex ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+  _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -94,7 +96,7 @@ variable (X : RingedSite.{u, u, u})
 /-- The functor `HomologicalComplex.single` carries multiplication by a compatible family of
 local sections of `𝒪` to multiplication by the same family. -/
 theorem single_map_globalSectionToEnd_app
-    (a : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj ⋙ forget RingCat).sections) (p : ℤ)
+    (a : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj ⋙ CategoryTheory.forget RingCat).sections) (p : ℤ)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (up ℤ) p).map
         ((Stacks.SheafOfModules.globalSectionToEnd
@@ -173,7 +175,7 @@ the contravariant variable of the outer Hom, it is the map induced by multiplica
 on `E`. -/
 theorem derivedSheafHomIterated_map_smul_id_eq_zero
     (E K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (a : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj ⋙ forget RingCat).sections)
+    (a : ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj ⋙ CategoryTheory.forget RingCat).sections)
     (hE : Stacks.SheafOfModules.globalSectionToEnd (Stacks.SheafOfModules.Tensor.ringSheaf X.O) a •
       𝟙 E = 0)
     (C : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
@@ -200,7 +202,7 @@ end General
 section Koszul
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ CategoryTheory.forget CommRingCat.{u}))
 
 open CategoryTheory.AlternatingCech
 
@@ -453,3 +455,4 @@ end Koszul
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

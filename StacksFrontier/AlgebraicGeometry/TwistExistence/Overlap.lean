@@ -73,8 +73,8 @@ namespace TopCat.Sheaf.LocalModuleEquiv
 /-- **A local isomorphism commutes with transport of a section along an equality of opens.** The
 two containment proofs are proofs of the same proposition once the equality is substituted
 away. -/
-public theorem app_rec {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
-    {M N : PresheafOfModules.{u} 𝒪} {W₀ : Opens X} (e : LocalModuleEquiv M N W₀)
+public theorem _root_.Stacks.TopCat.Sheaf.LocalModuleEquiv.app_rec {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
+    {M N : PresheafOfModules.{u} 𝒪} {W₀ : Opens X} (e : Stacks.TopCat.Sheaf.LocalModuleEquiv M N W₀)
     {V V' : Opens X} (hh : V = V') (hV : V ≤ W₀) (hV' : V' ≤ W₀) (z : M.obj (op V)) :
     e.app V' hV' (hh ▸ z) = (hh ▸ e.app V hV z : N.obj (op V')) := by
   subst hh
@@ -86,7 +86,7 @@ namespace PresheafOfModules
 
 /-- **Transport along an equality of opens is a congruence.** Stated so that a consumer never has
 to elaborate a motive mentioning `▸`. -/
-public theorem rec_congr {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
+public theorem _root_.Stacks.PresheafOfModules.rec_congr {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}}
     (M : PresheafOfModules.{u} 𝒪) {W W' : Opens X} (hh : W = W') {z z' : M.obj (op W)}
     (hzz : z = z') : (hh ▸ z : M.obj (op W')) = hh ▸ z' := by
   subst hh
@@ -132,7 +132,7 @@ public def overlapIso (n : ℤ) :
 identifications over the smaller affine open. Relative rigidity will force it to be the
 identity. -/
 public def overlapEndo (n : ℤ) :
-    twistingSheaf (A.grading W) n ⟶ twistingSheaf (A.grading W) n :=
+    ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n :=
   (D.chartData.chartIso W hW n).inv ≫ (overlapIso D E W U h hW hU n).hom ≫
     (E.chartData.chartIso W hW n).hom
 
@@ -140,7 +140,7 @@ public def overlapEndo (n : ℤ) :
 open, the overlap endomorphism becomes the comparison attached to the larger one. -/
 public theorem mapSection_overlapEndo (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading W)).Opens)
-    (a : (twistingSheaf (A.grading W) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n).val.obj (op V)) :
     E.chartData.mapSection W hW n V
         ((overlapEndo D E W U h hW hU n).val.app (op V) a) =
       (cmp D E U hU n).app ((relativeProj A).chart W hW ''ᵁ V)
@@ -152,7 +152,7 @@ public theorem mapSection_overlapEndo (n : ℤ)
 open sends the section of `a` to the section of `b`. -/
 private theorem overlapEndo_app_eq_of_cmp_eq (n : ℤ)
     (V : (AlgebraicGeometry.Proj (A.grading W)).Opens)
-    (a b : (twistingSheaf (A.grading W) n).val.obj (op V))
+    (a b : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n).val.obj (op V))
     (hab : (cmp D E U hU n).app ((relativeProj A).chart W hW ''ᵁ V)
         ((((relativeProj A).chart W hW).image_mono le_top).trans (chart_image_le W U h hW))
         (D.chartData.mapSection W hW n V a) = E.chartData.mapSection W hW n V b) :
@@ -182,10 +182,10 @@ section carried, by both data's chart identifications, to the restriction of the
 larger open, where the comparison is already known to commute with the section maps. -/
 public theorem fixes_degreeSection_resPiece (k : ℕ) (b : A.sectionPieces U k) :
     (overlapEndo D E W U h hW hU (k : ℤ)).val.app (op ⊤)
-        (degreeSection (A.grading W) k
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k
           ⟨DirectSum.of (A.sectionPieces W) k (A.resPiece h k b),
             A.of_mem_grading W (A.resPiece h k b)⟩) =
-      degreeSection (A.grading W) k
+      ProjectiveSpectrum.Proj.degreeSection (A.grading W) k
         ⟨DirectSum.of (A.sectionPieces W) k (A.resPiece h k b),
           A.of_mem_grading W (A.resPiece h k b)⟩ := by
   refine overlapEndo_app_eq_of_cmp_eq D E W U h hW hU (k : ℤ) ⊤ _ _ ?_
@@ -218,13 +218,13 @@ public theorem fixesResDegreeSections_overlapEndo :
       (A.resRingHom_of h b))
   exact (congrArg (fun w : A.grading W k =>
       (overlapEndo D E W U h hW hU (k : ℤ)).val.app (op ⊤)
-        (degreeSection (A.grading W) k w)) hw).trans
+        (ProjectiveSpectrum.Proj.degreeSection (A.grading W) k w)) hw).trans
     ((fixes_degreeSection_resPiece D E W U h hW hU k b).trans
-      (congrArg (fun w : A.grading W k => degreeSection (A.grading W) k w) hw).symm)
+      (congrArg (fun w : A.grading W k => ProjectiveSpectrum.Proj.degreeSection (A.grading W) k w) hw).symm)
 
 /-- **The overlap endomorphism is the identity**, by relative rigidity. -/
 public theorem overlapEndo_eq_id (n : ℤ) :
-    overlapEndo D E W U h hW hU n = 𝟙 (twistingSheaf (A.grading W) n) :=
+    overlapEndo D E W U h hW hU n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n) :=
   RelativeTwistRigidity.eq_id_res A W U h hW hU
     (isMultiplicative_overlapEndo D E W U h hW hU)
     (fixesResDegreeSections_overlapEndo D E W U h hW hU) n
@@ -242,7 +242,7 @@ public theorem cmp_agreeOn_nested (n : ℤ) (V : (relativeProj A).scheme.Opens)
   have hid : (overlapEndo D E W U h hW hU n).val.app
       (op ((relativeProj A).chart W hW ⁻¹ᵁ V)) ((chartLoc D W hW n).app V hVW x) =
       (chartLoc D W hW n).app V hVW x :=
-    congrArg (fun φ : twistingSheaf (A.grading W) n ⟶ twistingSheaf (A.grading W) n =>
+    congrArg (fun φ : ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) n =>
       φ.val.app (op ((relativeProj A).chart W hW ⁻¹ᵁ V)) ((chartLoc D W hW n).app V hVW x))
       (overlapEndo_eq_id D E W U h hW hU n)
   have hkey := (congrArg

@@ -78,9 +78,10 @@ elaborating the structure expensive.
 * [Stacks Project, Lemma 60.6.6, Tag 07HW](https://stacks.math.columbia.edu/tag/07HW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 open scoped TensorProduct
 
 universe u v w
@@ -1078,3 +1079,4 @@ end CosimplicialHomotopy
 end Crystalline
 
 end
+end Stacks

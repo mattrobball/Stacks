@@ -143,12 +143,12 @@ theorem isPerfect_singleFunctor_shift (X : Scheme.{u}) (M : X.Modules)
   let P : ObjectProperty (DerivedCategory X.Modules) :=
     fun K => IsPerfect (X := X.toRingedSpace) K
   exact P.prop_of_iso (singleFunctorShiftIso X M b)
-    (P.le_shift (-b) _ (isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM))
+    (P.le_shift (-b) _ (AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM))
 
 /-- Perfect objects of `D(𝒪_X)` with isomorphic underlying objects have the same class in `K₀`. -/
 private theorem cls_eq_of_iso_obj (X : Scheme.{u}) {A B : PerfectDerivedCategory X}
-    (e : A.obj ≅ B.obj) : K0.cls A = K0.cls B :=
-  K0.cls_eq_of_iso (ObjectProperty.isoMk _ e)
+    (e : A.obj ≅ B.obj) : CategoryTheory.Pretriangulated.K0.cls A = CategoryTheory.Pretriangulated.K0.cls B :=
+  CategoryTheory.Pretriangulated.K0.cls_eq_of_iso (ObjectProperty.isoMk _ e)
 
 /-- **The class of a finite locally free module in degree `b` is `(-1)^b` times its class in
 degree zero.** The module in degree `b` is the shift by `-b` of the module in degree zero, and
@@ -157,47 +157,47 @@ theorem cls_single_eq_negOnePow_smul (X : Scheme.{u}) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M)
     (b : ℤ) (hb : IsPerfect (X := X.toRingedSpace)
       ((DerivedCategory.singleFunctor X.Modules b).obj M)) :
-    K0.cls (⟨_, hb⟩ : PerfectDerivedCategory X)
-      = (b.negOnePow : ℤ) • K0.cls (⟨_, isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩
+    CategoryTheory.Pretriangulated.K0.cls (⟨_, hb⟩ : PerfectDerivedCategory X)
+      = (b.negOnePow : ℤ) • CategoryTheory.Pretriangulated.K0.cls (⟨_, AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩
           : PerfectDerivedCategory X) := by
   let P : ObjectProperty (DerivedCategory X.Modules) :=
     fun K => IsPerfect (X := X.toRingedSpace) K
   let A : P.FullSubcategory := ⟨_, hb⟩
-  let B : P.FullSubcategory := ⟨_, isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩
-  calc K0.cls A = K0.cls (B⟦(-b : ℤ)⟧) :=
+  let B : P.FullSubcategory := ⟨_, AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩
+  calc CategoryTheory.Pretriangulated.K0.cls A = CategoryTheory.Pretriangulated.K0.cls (B⟦(-b : ℤ)⟧) :=
         cls_eq_of_iso_obj X ((singleFunctorShiftIso X M b).symm ≪≫
           ((P.ι.commShiftIso (-b : ℤ)).app B).symm)
-    _ = ((-b).negOnePow : ℤ) • K0.cls B := K0.cls_shift B (-b)
-    _ = (b.negOnePow : ℤ) • K0.cls B := by rw [Int.negOnePow_neg]
+    _ = ((-b).negOnePow : ℤ) • CategoryTheory.Pretriangulated.K0.cls B := CategoryTheory.Pretriangulated.K0.cls_shift B (-b)
+    _ = (b.negOnePow : ℤ) • CategoryTheory.Pretriangulated.K0.cls B := by rw [Int.negOnePow_neg]
 
 /-- **The class of a finite locally free module in degree `b` is `(-1)^b` times its class in
 degree zero**, with the perfectness of the module in degree `b` supplied by
 `Stacks.Perfect.BoundedLocallyFreeComplexes.isPerfect_singleFunctor_shift`. -/
 theorem cls_singleFunctor_eq_negOnePow_smul (X : Scheme.{u}) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) (b : ℤ) :
-    K0.cls (⟨(DerivedCategory.singleFunctor X.Modules b).obj M,
+    CategoryTheory.Pretriangulated.K0.cls (⟨(DerivedCategory.singleFunctor X.Modules b).obj M,
         isPerfect_singleFunctor_shift X M hM b⟩ : PerfectDerivedCategory X)
-      = (b.negOnePow : ℤ) • K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
-          isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩ : PerfectDerivedCategory X) :=
+      = (b.negOnePow : ℤ) • CategoryTheory.Pretriangulated.K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
+          AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩ : PerfectDerivedCategory X) :=
   cls_single_eq_negOnePow_smul X M hM b (isPerfect_singleFunctor_shift X M hM b)
 
 /-- **The two spellings of `K₀(D_perf(𝒪_X))` are the same type.** The full subcategory of
 `Stacks.Cohomology.PerfectComplexes.IsPerfect` at the standard derived-category level is
 `Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory`. -/
 theorem k0_isPerfect_eq_k0_perfectDerivedCategory (X : Scheme.{u}) :
-    K0 (ObjectProperty.FullSubcategory
+    CategoryTheory.Pretriangulated.K0 (ObjectProperty.FullSubcategory
         (Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} (X := X.toRingedSpace)))
-      = K0 (PerfectDerivedCategory X) :=
+      = CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) :=
   rfl
 
 /-- **The comparison homomorphism sends the class of a finite locally free module to the class of
 that module in degree zero**, with the target read as `K₀(PerfectDerivedCategory X)`. -/
 theorem comparisonAddHom_classOf' (X : Scheme.{u}) (M : X.Modules)
     (hM : IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M) :
-    comparisonAddHom X (VectorBundleKZero.classOf X M)
-      = K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
-          isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩ : PerfectDerivedCategory X) :=
-  comparisonAddHom_classOf X M hM _
+    AlgebraicGeometry.comparisonAddHom X (AlgebraicGeometry.VectorBundleKZero.classOf X M)
+      = CategoryTheory.Pretriangulated.K0.cls (⟨(DerivedCategory.singleFunctor X.Modules 0).obj M,
+          AlgebraicGeometry.isPerfect_singleFunctor_of_isFiniteLocallyFree X M hM⟩ : PerfectDerivedCategory X) :=
+  AlgebraicGeometry.comparisonAddHom_classOf X M hM _
 
 end Stacks.Perfect.BoundedLocallyFreeComplexes
 
@@ -214,7 +214,7 @@ open scoped ZeroObject
 universe u
 
 /-- A homological complex all of whose terms are zero objects is itself a zero object. -/
-theorem HomologicalComplex.isZero_of_forall_isZero_X {V : Type*} [Category V]
+theorem _root_.Stacks.HomologicalComplex.isZero_of_forall_isZero_X {V : Type*} [Category V]
     [HasZeroMorphisms V] {ι : Type*} {c : ComplexShape ι} (E : HomologicalComplex V c)
     (h : ∀ i, IsZero (E.X i)) : IsZero E := by
   rw [IsZero.iff_id_eq_zero]
@@ -222,7 +222,7 @@ theorem HomologicalComplex.isZero_of_forall_isZero_X {V : Type*} [Category V]
   exact (h i).eq_of_src _ _
 
 /-- Adjoining the right endpoint to `Finset.Icc a (b - 1)` gives `Finset.Icc a b`. -/
-theorem Finset.insert_Icc_sub_one_eq_Icc (a b : ℤ) (h : a ≤ b) :
+theorem _root_.Stacks.Finset.insert_Icc_sub_one_eq_Icc (a b : ℤ) (h : a ≤ b) :
     insert b (Finset.Icc a (b - 1)) = Finset.Icc a b := by
   ext i
   simp only [Finset.mem_insert, Finset.mem_Icc]
@@ -238,10 +238,10 @@ attribute [local instance 20000] hasDerivedCategoryStandardRingedSiteModules
 object of that subcategory. -/
 theorem cls_eq_zero_of_isZero (X : Scheme.{u}) (Y : DerivedCategory X.Modules)
     (hP : IsPerfect (X := X.toRingedSpace) Y) (hY : IsZero Y) :
-    K0.cls (⟨Y, hP⟩ : PerfectDerivedCategory X) = 0 := by
+    CategoryTheory.Pretriangulated.K0.cls (⟨Y, hP⟩ : PerfectDerivedCategory X) = 0 := by
   have hz0 : IsZero ((0 : PerfectDerivedCategory X).obj) :=
     (ObjectProperty.ι _).map_isZero (isZero_zero _)
-  exact (cls_eq_of_iso_obj X (hY.iso hz0)).trans K0.cls_zero
+  exact (cls_eq_of_iso_obj X (hY.iso hz0)).trans CategoryTheory.Pretriangulated.K0.cls_zero
 
 /-- **The alternating sum identity for an empty range of degrees.**  A complex strictly supported
 both in degrees `≥ a` and in degrees `≤ b` with `b < a` has every term zero, hence is a zero
@@ -250,17 +250,17 @@ alternating sum is zero as well. -/
 theorem comparisonAddHom_sum_eq_cls_of_lt (X : Scheme.{u}) (a b : ℤ) (hba : b < a)
     (E : CochainComplex X.Modules ℤ) (hge : E.IsStrictlyGE a) (hle : E.IsStrictlyLE b)
     (hP : IsPerfect (X := X.toRingedSpace) (DerivedCategory.Q.obj E)) :
-    comparisonAddHom X (∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) •
-        VectorBundleKZero.classOf X (E.X i))
-      = K0.cls (⟨DerivedCategory.Q.obj E, hP⟩ : PerfectDerivedCategory X) := by
+    AlgebraicGeometry.comparisonAddHom X (∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) •
+        AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i))
+      = CategoryTheory.Pretriangulated.K0.cls (⟨DerivedCategory.Q.obj E, hP⟩ : PerfectDerivedCategory X) := by
   have hzE : IsZero E := HomologicalComplex.isZero_of_forall_isZero_X E fun i => by
     by_cases hi : a ≤ i
     · exact E.isZero_of_isStrictlyLE b i (by omega)
     · exact E.isZero_of_isStrictlyGE a i (by omega)
-  have h0 : (∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i))
-      = (0 : VectorBundleKZero X) := by
+  have h0 : (∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i))
+      = (0 : AlgebraicGeometry.VectorBundleKZero X) := by
     rw [Finset.Icc_eq_empty (by omega : ¬ a ≤ b), Finset.sum_empty]
-  exact ((congrArg (comparisonAddHom X) h0).trans (comparisonAddHom X).map_zero).trans
+  exact ((congrArg (AlgebraicGeometry.comparisonAddHom X) h0).trans (AlgebraicGeometry.comparisonAddHom X).map_zero).trans
     (cls_eq_zero_of_isZero X _ hP (DerivedCategory.Q.map_isZero hzE)).symm
 
 /-- **The alternating sum identity, by induction on the length of the supporting range.**  The
@@ -272,9 +272,9 @@ theorem comparisonAddHom_sum_eq_cls_aux (X : Scheme.{u}) (a : ℤ) :
       E.IsStrictlyGE a → E.IsStrictlyLE b →
       (∀ i : ℤ, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) (E.X i)) →
       ∀ hP : IsPerfect (X := X.toRingedSpace) (DerivedCategory.Q.obj E),
-        comparisonAddHom X (∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) •
-            VectorBundleKZero.classOf X (E.X i))
-          = K0.cls (⟨DerivedCategory.Q.obj E, hP⟩ : PerfectDerivedCategory X) := by
+        AlgebraicGeometry.comparisonAddHom X (∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) •
+            AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i))
+          = CategoryTheory.Pretriangulated.K0.cls (⟨DerivedCategory.Q.obj E, hP⟩ : PerfectDerivedCategory X) := by
   intro n
   induction n with
   | zero =>
@@ -291,7 +291,7 @@ theorem comparisonAddHom_sum_eq_cls_aux (X : Scheme.{u}) (a : ℤ) :
       · rw [hi]
         exact @IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ (0 : X.Modules) _
           ((isZero_zero X.Modules).iso (CochainComplex.isZero_brutalTrunc_X_self E b))
-          (VectorBundleKZero.isFiniteLocallyFree_zero X)
+          (AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_zero X)
       · exact @IsFiniteLocallyFree.of_iso.{u, u, u} _ _ _ _ _ _ (E.X i) _
           (CochainComplex.brutalTruncXIso E b i hi).symm (hflf i)
     -- The three vertices of the brutal truncation triangle are perfect.
@@ -304,14 +304,14 @@ theorem comparisonAddHom_sum_eq_cls_aux (X : Scheme.{u}) (a : ℤ) :
         ⟨⟨⟨a, CochainComplex.isStrictlyGE_brutalTrunc E b a⟩,
           ⟨b - 1, CochainComplex.isStrictlyLE_brutalTrunc E b⟩⟩, hE'flf⟩
     -- The brutal truncation short exact sequence is a distinguished triangle, so the classes add.
-    have key := K0.cls_eq_add_of_distinguished_of_prop
+    have key := CategoryTheory.Pretriangulated.K0.cls_eq_add_of_distinguished_of_prop
       (show ObjectProperty (DerivedCategory X.Modules) from
         fun K => IsPerfect (X := X.toRingedSpace) K) h1 hP h3 _ _ _
       (DerivedCategory.triangleOfSES_distinguished
         (CochainComplex.brutalTruncShortComplex_shortExact E b))
     -- The top term contributes its degree-zero class with the sign `(-1)^b`.
-    have hsingle : K0.cls (⟨_, h1⟩ : PerfectDerivedCategory X)
-        = (b.negOnePow : ℤ) • comparisonAddHom X (VectorBundleKZero.classOf X (E.X b)) :=
+    have hsingle : CategoryTheory.Pretriangulated.K0.cls (⟨_, h1⟩ : PerfectDerivedCategory X)
+        = (b.negOnePow : ℤ) • AlgebraicGeometry.comparisonAddHom X (AlgebraicGeometry.VectorBundleKZero.classOf X (E.X b)) :=
       (cls_single_eq_negOnePow_smul X (E.X b) (hflf b) b h1).trans
         (congrArg ((b.negOnePow : ℤ) • ·)
           (comparisonAddHom_classOf' X (E.X b) (hflf b)).symm)
@@ -320,26 +320,26 @@ theorem comparisonAddHom_sum_eq_cls_aux (X : Scheme.{u}) (a : ℤ) :
       (CochainComplex.isStrictlyGE_brutalTrunc E b a)
       (CochainComplex.isStrictlyLE_brutalTrunc E b) hE'flf h3
     -- In the degrees it keeps, the brutal truncation has the terms of `E`.
-    have hsum : (∑ i ∈ Finset.Icc a (b - 1), (i.negOnePow : ℤ) • VectorBundleKZero.classOf X
+    have hsum : (∑ i ∈ Finset.Icc a (b - 1), (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X
           ((CochainComplex.brutalTrunc (V := X.Modules) E b).X i))
-        = ∑ i ∈ Finset.Icc a (b - 1), (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i) :=
+        = ∑ i ∈ Finset.Icc a (b - 1), (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i) :=
       Finset.sum_congr rfl fun i hi => by
         have hib : i ≠ b := by
           rw [Finset.mem_Icc] at hi
           omega
-        rw [VectorBundleKZero.classOf_eq_of_iso (CochainComplex.brutalTruncXIso E b i hib)
+        rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_of_iso (CochainComplex.brutalTruncXIso E b i hib)
           (hE'flf i)]
-    have hIH' := (congrArg (comparisonAddHom X) hsum.symm).trans hIH
+    have hIH' := (congrArg (AlgebraicGeometry.comparisonAddHom X) hsum.symm).trans hIH
     -- Split the degree `b` summand off the alternating sum.
     have hnot : b ∉ Finset.Icc a (b - 1) := by
       rw [Finset.mem_Icc]
       omega
     have hsplit := Finset.sum_insert (f := fun i : ℤ => (i.negOnePow : ℤ) •
-      VectorBundleKZero.classOf X (E.X i)) hnot
+      AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i)) hnot
     rw [Finset.insert_Icc_sub_one_eq_Icc a b (by omega)] at hsplit
-    have hL := congrArg (comparisonAddHom X) hsplit
+    have hL := congrArg (AlgebraicGeometry.comparisonAddHom X) hsplit
     simp only [map_add, map_zsmul] at hL
-    exact hL.trans ((congrArg₂ (fun s t : K0 (PerfectDerivedCategory X) => s + t) hsingle
+    exact hL.trans ((congrArg₂ (fun s t : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory X) => s + t) hsingle
       hIH'.symm).symm.trans key.symm)
 
 /-- **The class of a bounded complex of finite locally free modules is the alternating sum of the
@@ -352,9 +352,9 @@ theorem comparisonAddHom_sum_eq_cls (X : Scheme.{u}) (a b : ℤ)
     (E : CochainComplex X.Modules ℤ) (hge : E.IsStrictlyGE a) (hle : E.IsStrictlyLE b)
     (hflf : ∀ i : ℤ, IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) (E.X i))
     (hP : IsPerfect (X := X.toRingedSpace) (DerivedCategory.Q.obj E)) :
-    comparisonAddHom X (∑ i ∈ Finset.Icc a b,
-        (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i))
-      = K0.cls (⟨DerivedCategory.Q.obj E, hP⟩ : PerfectDerivedCategory X) :=
+    AlgebraicGeometry.comparisonAddHom X (∑ i ∈ Finset.Icc a b,
+        (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i))
+      = CategoryTheory.Pretriangulated.K0.cls (⟨DerivedCategory.Q.obj E, hP⟩ : PerfectDerivedCategory X) :=
   (lt_or_ge b a).elim
     (fun hba => comparisonAddHom_sum_eq_cls_of_lt X a b hba E hge hle hP)
     (fun hba => comparisonAddHom_sum_eq_cls_aux X a (b + 1 - a).toNat b (by omega) E hge hle
@@ -393,10 +393,10 @@ theorem surjective_comparisonAddHom (X : Scheme.{u})
     (hrep : ∀ K : DerivedCategory X.Modules, IsPerfect (X := X.toRingedSpace) K →
       ∃ E : CochainComplex X.Modules ℤ, boundedFiniteLocallyFreeComplex X E ∧
         Nonempty (DerivedCategory.Q.obj E ≅ K)) :
-    Function.Surjective (comparisonAddHom X) := by
-  refine K0.surjective_of_forall_cls_mem_range (C := PerfectDerivedCategory X) _ fun Y => ?_
+    Function.Surjective (AlgebraicGeometry.comparisonAddHom X) := by
+  refine CategoryTheory.Pretriangulated.K0.surjective_of_forall_cls_mem_range (C := PerfectDerivedCategory X) _ fun Y => ?_
   obtain ⟨E, ⟨⟨⟨a, hge⟩, ⟨b, hle⟩⟩, hflf⟩, ⟨e⟩⟩ := hrep Y.obj Y.property
-  exact ⟨∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) • VectorBundleKZero.classOf X (E.X i),
+  exact ⟨∑ i ∈ Finset.Icc a b, (i.negOnePow : ℤ) • AlgebraicGeometry.VectorBundleKZero.classOf X (E.X i),
     (comparisonAddHom_sum_eq_cls X a b E hge hle hflf
       (isPerfect_of_boundedFiniteLocallyFree X E ⟨⟨⟨a, hge⟩, ⟨b, hle⟩⟩, hflf⟩)).trans
     (cls_eq_of_iso_obj X e)⟩
@@ -434,7 +434,7 @@ theorem surjective_comparisonAddHom_of_exists_plusQuasicoherent (X : Scheme.{u})
     (hmodel : ∀ K : DerivedCategory X.Modules, IsPerfect (X := X.toRingedSpace) K →
       ∃ F : CochainComplex X.Modules ℤ, CochainComplex.plus X.Modules F ∧
         (∀ i : ℤ, (F.X i).IsQuasicoherent) ∧ Nonempty (DerivedCategory.Q.obj F ≅ K)) :
-    Function.Surjective (comparisonAddHom X) :=
+    Function.Surjective (AlgebraicGeometry.comparisonAddHom X) :=
   surjective_comparisonAddHom X fun K hK =>
     exists_boundedFiniteLocallyFree_iso_of_exists_plusQuasicoherent X K hK (hmodel K hK)
 
@@ -533,7 +533,7 @@ theorem surjective_comparisonAddHom_of_exists_quasicoherentModel (X : Scheme.{u}
     (hmodel : ∀ K : DerivedCategory X.Modules, IsPerfect (X := X.toRingedSpace) K →
       ∃ H : CochainComplex X.Modules ℤ, (∀ i : ℤ, (H.X i).IsQuasicoherent) ∧
         Nonempty (DerivedCategory.Q.obj H ≅ K)) :
-    Function.Surjective (comparisonAddHom X) :=
+    Function.Surjective (AlgebraicGeometry.comparisonAddHom X) :=
   surjective_comparisonAddHom X fun K hK =>
     exists_boundedFiniteLocallyFree_iso_of_exists_quasicoherentModel X K hK (hmodel K hK)
 
@@ -577,7 +577,7 @@ resolution property by the Noetherian case of Tag 0F8C", sga "6 IV 2.9" "(i)"]
 theorem surjective_comparisonAddHom_of_isNoetherian (X : Scheme.{u})
     [AlgebraicGeometry.IsNoetherian X] [QuasiSeparatedSpace X]
     [AlgebraicGeometry.HasResolutionProperty X] :
-    Function.Surjective (comparisonAddHom X) :=
+    Function.Surjective (AlgebraicGeometry.comparisonAddHom X) :=
   have := AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian X
   surjective_comparisonAddHom X (exists_boundedFiniteLocallyFree_iso_of_affineDiagonal X)
 

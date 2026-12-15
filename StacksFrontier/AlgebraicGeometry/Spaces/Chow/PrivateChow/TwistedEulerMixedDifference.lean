@@ -34,55 +34,57 @@ first difference `Δ(F ⊗ N; M) - Δ(F; M)`.
 * `AlgebraicGeometry.Space.intersectionNumber_eq_sub_twistedEulerMixedDifference_twistStep`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X : AlgebraicSpaces B (Spec (.of k)) hk) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
-    (hf : IsProper B (Spec (.of k)) hk f)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) (f : X.obj ⟶ yoneda.obj (baseObject k B hk))
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hk f)
 
 /-- **The mixed finite difference of the twisted Euler characteristics** of a coherent module
 `F` along `L₁, …, L_d`: `∑_{T ⊆ {1, …, d}} (-1)^{d - |T|} χ(X, F ⊗ ⨂_{j ∈ T} L_j)`. -/
-def twistedEulerMixedDifference {d : ℕ} (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    (hF : IsCoherent B (Spec (.of k)) hk X.obj X.property F)
-    (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+def twistedEulerMixedDifference {d : ℕ} (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F)
+    (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] : ℤ :=
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] : ℤ :=
   ∑ T : Finset (Fin d), (-1 : ℤ) ^ (d - T.card) *
     @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-      (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property F L fun j => if j ∈
+      (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F L fun j => if j ∈
           T then 1 else 0)
       (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L F hF _)
 
-variable {d : ℕ} (L : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+variable {d : ℕ} (L : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
 
 /-- The intersection number of a closed subspace is the mixed difference of `i_*𝒪_Z`. -/
-theorem intersectionNumber_eq_twistedEulerMixedDifference (Z : AlgebraicSpaces B (Spec (.of k)) hk)
-    (i : Z ⟶ X) (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d) :
+theorem intersectionNumber_eq_twistedEulerMixedDifference (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk)
+    (i : Z ⟶ X) (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d) :
     intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L =
       twistedEulerMixedDifference.{u, w} k B hk X f hf
-        (structureSheafPushforward B (Spec (.of k)) hk i)
-        (isCoherent_structureSheafPushforward B (Spec (.of k)) hk
+        (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i)
+        (isCoherent_structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
           (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property f hf)
               i hi) L :=
   rfl
 
 /-- The mixed difference is additive along short exact sequences of coherent modules. -/
 theorem twistedEulerMixedDifference_of_shortExact
-    {E : ShortComplex (Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)} (hE : E.ShortExact)
-    (h₁ : IsCoherent B (Spec (.of k)) hk X.obj X.property E.X₁)
-    (h₂ : IsCoherent B (Spec (.of k)) hk X.obj X.property E.X₂)
-    (h₃ : IsCoherent B (Spec (.of k)) hk X.obj X.property E.X₃) :
+    {E : ShortComplex (Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)} (hE : E.ShortExact)
+    (h₁ : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property E.X₁)
+    (h₂ : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property E.X₂)
+    (h₃ : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property E.X₃) :
     twistedEulerMixedDifference.{u, w} k B hk X f hf E.X₂ h₂ L =
       twistedEulerMixedDifference.{u, w} k B hk X f hf E.X₁ h₁ L +
         twistedEulerMixedDifference.{u, w} k B hk X f hf E.X₃ h₃ L := by
@@ -92,63 +94,63 @@ theorem twistedEulerMixedDifference_of_shortExact
   rw [hasAdditiveTwistedEulerOnCoherent_of_isProper.{u, w} k B hk X f hf L E hE h₁ h₂ h₃, mul_add]
 
 /-- The mixed difference only depends on the module up to isomorphism. -/
-theorem twistedEulerMixedDifference_congr {F G : Modules.{u, u} B (Spec
+theorem twistedEulerMixedDifference_congr {F G : Modules.{u, u} B (AlgebraicGeometry.Spec
     (.of k)) hk X.obj X.property}
-    (e : F ≅ G) (hF : IsCoherent B (Spec (.of k)) hk X.obj X.property F)
-    (hG : IsCoherent B (Spec (.of k)) hk X.obj X.property G) :
+    (e : F ≅ G) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F)
+    (hG : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property G) :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF L =
       twistedEulerMixedDifference.{u, w} k B hk X f hf G hG L := by
   unfold twistedEulerMixedDifference
   refine Finset.sum_congr rfl fun T _ => ?_
   congr 1
   exact @eulerCharacteristic_congr.{u, w} k _ B hk X.obj X.property f hf _ _
-    (twistedModuleUliftIsoOfIso.{u, w} B (Spec (.of k)) hk X.obj X.property F L _ L _
+    (twistedModuleUliftIsoOfIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F L _ L _
         (Iso.refl _) ≪≫
-      uliftForPresentationMapIso.{u, w} B (Spec (.of k)) hk X.obj X.property
-        (foldlTwistStepIso B (Spec (.of k)) hk X.obj X.property L _ (List.finRange d) e))
+      uliftForPresentationMapIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+        (foldlTwistStepIso B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property L _ (List.finRange d) e))
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L F hF _)
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L G hG _)
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 include hf in
 /-- A twisting step of a coherent module is coherent. -/
-theorem isCoherent_twistStep_of_isProper (N : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+theorem isCoherent_twistStep_of_isProper (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property N]
-    (a : ℤ) (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    (hF : IsCoherent B (Spec (.of k)) hk X.obj X.property F) :
-    IsCoherent B (Spec (.of k)) hk X.obj X.property (twistStep B (Spec (.of k)) hk X.obj X.property
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property N]
+    (a : ℤ) (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F) :
+    IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
         N a F) :=
-  have : Fact (HasEtaleLocalProperty B (Spec (.of k)) hk X.obj
-      (fun T : Scheme.{u} => IsLocallyNoetherian T)) :=
+  have : Fact (HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X.obj
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property f hf⟩
-  let := isCoherentOnSite_twistStep B (Spec (.of k)) hk X.obj X.property N a _ hF.toIsCoherentOnSite
-  isCoherent_of_isCoherentOnSite B (Spec (.of k)) hk X.obj X.property _
+  let := isCoherentOnSite_twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property N a _ hF.toIsCoherentOnSite
+  isCoherent_of_isCoherentOnSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
 
 
 /-- The first difference of mixed differences in the first module is the top coefficient of any
 polynomial of total degree at most `d + 1` interpolating the twisted Euler characteristics. -/
 private theorem cast_twistedEulerMixedDifference_sub_twistStep_eq_coeff
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    (L : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (L : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)]
     (P : MvPolynomial (Fin (d + 1)) ℚ)
     (hP : ∀ n : Fin (d + 1) → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property F L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F L n)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L F hF n) : ℤ) : ℚ))
     (hPdeg : P.totalDegree ≤ d + 1) :
     ((twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) 1 F)
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) 1 F)
           (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) 1 _ hF) (fun j => L j.succ) -
         twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) 0 F)
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) 0 F)
           (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) 0 _ hF) (fun j => L j.succ) : ℤ) :
         ℚ) = P.coeff (Finsupp.equivFunOnFinite.symm fun _ => 1) := by
   classical
@@ -165,8 +167,8 @@ private theorem cast_twistedEulerMixedDifference_sub_twistStep_eq_coeff
       MvPolynomial.eval
           (Fin.cons (m : ℚ) fun l => if l ∈ S then (1 : ℚ) else 0 : Fin (d + 1) → ℚ) P =
         ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property
-            (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) m F) (fun j => L j.succ)
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+            (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) m F) (fun j => L j.succ)
             (fun l => if l ∈ S then (1 : ℤ) else 0))
           (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf _ _
             (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) m _ hF) _) : ℤ) : ℚ) := by
@@ -177,7 +179,7 @@ private theorem cast_twistedEulerMixedDifference_sub_twistStep_eq_coeff
     congr 1
     exact @eulerCharacteristic_congr.{u, w} k _ B hk X.obj X.property f hf _ _
       (eqToIso (congrArg (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w})
-        (twistedModule_cons B (Spec (.of k)) hk _ L m _)))
+        (twistedModule_cons B (AlgebraicGeometry.Spec (.of k)) hk _ L m _)))
       (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L F hF _)
       (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf _ _
         (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) m _ hF) _)
@@ -195,31 +197,31 @@ private theorem cast_twistedEulerMixedDifference_sub_twistStep_eq_coeff
     norm_num, hval 1 S, hval 0 S]
   ring
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 /-- **The intersection number as a first difference in the first module.** For a closed
 subspace `i : Z ⟶ X` of dimension `d + 1` and `L₀, L₁, …, L_d`,
 `(L₀ L₁ ⋯ L_d · Z) = Δ(i_*𝒪_Z ⊗ L₀; L₁, …, L_d) - Δ(i_*𝒪_Z; L₁, …, L_d)`, both sides read with
 the twisting steps at exponents `1` and `0`. -/
 theorem intersectionNumber_eq_sub_twistedEulerMixedDifference_twistStep
-    (Z : AlgebraicSpaces B (Spec (.of k)) hk) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d + 1)
-    (L : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d + 1)
+    (L : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
-    have hM := isCoherent_structureSheafPushforward B (Spec (.of k)) hk
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+    have hM := isCoherent_structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isProper k B hk X.obj X.property f hf) i hi
     intersectionNumber.{u, w} k B hk X Z (d + 1) f hf i hi hd L =
       twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) 1
-            (structureSheafPushforward B (Spec (.of k)) hk i))
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) 1
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i))
           (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) 1 _ hM) (fun j => L j.succ) -
         twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) 0
-            (structureSheafPushforward B (Spec (.of k)) hk i))
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) 0
+            (structureSheafPushforward B (AlgebraicGeometry.Spec (.of k)) hk i))
           (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) 0 _ hM) (fun j => L j.succ) := by
   classical
   intro hM
@@ -234,17 +236,17 @@ theorem intersectionNumber_eq_sub_twistedEulerMixedDifference_twistStep
 `χ(F ⊗ L^n) - ∑_j m_j χ(G_j ⊗ L^n)` is a polynomial of total degree `< d`, then
 `Δ(F; L) = ∑_j m_j Δ(G_j; L)`. -/
 theorem twistedEulerMixedDifference_eq_finsum_of_eval {ι : Type*} [Finite ι]
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    (G : ι → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    (hG : ∀ j, IsCoherent B (Spec (.of k)) hk X.obj X.property (G j)) (m : ι → ℤ)
+    (G : ι → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    (hG : ∀ j, IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (G j)) (m : ι → ℤ)
     (P : MvPolynomial (Fin d) ℚ) (hPdeg : P = 0 ∨ P.totalDegree < d)
     (hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property F L n)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F L n)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L F hF n) : ℤ) : ℚ) -
         ∑ᶠ j, (m j : ℚ) * ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property (G j) L n)
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (G j) L n)
           (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L (G j) (hG j) n) :
             ℤ) : ℚ)) :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF L =
@@ -276,26 +278,26 @@ closed set `T ⊆ |X|` of dimension `d`, and `x̄_C` a geometric generic point o
 component `C` of `T`. Then `Δ(F; L₁, …, L_d) = ∑_C length_{x̄_C}(F) (L₁ ⋯ L_d · Z_C)`, the sum
 over the components of dimension `d`, `Z_C` the reduced closed subspace on `C`. -/
 theorem twistedEulerMixedDifference_eq_finsum_components
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    {T : Set (points B (Spec (.of k)) hk X.obj)} (hT : IsClosed T) (hTd : topologicalKrullDim T = d)
-    (x : irreducibleComponents T → GeometricPoint B (Spec (.of k)) hk X.obj)
+    {T : Set (points B (AlgebraicGeometry.Spec (.of k)) hk X.obj)} (hT : IsClosed T) (hTd : topologicalKrullDim T = d)
+    (x : irreducibleComponents T → GeometricPoint B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
     (hx : ∀ C, IsGenericPoint (x C).image (Subtype.val '' (C : Set T)))
-    (hFT : moduleSupportSet B (Spec (.of k)) hk X F ⊆ T) :
+    (hFT : moduleSupportSet B (AlgebraicGeometry.Spec (.of k)) hk X F ⊆ T) :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF L =
       ∑ᶠ (C : {C : irreducibleComponents T //
           topologicalKrullDim (Subtype.val '' (C : Set T)) = d}),
-        ((geometricLength B (Spec (.of k)) hk X (x C.val) F).toNat : ℤ) *
+        ((geometricLength B (AlgebraicGeometry.Spec (.of k)) hk X (x C.val) F).toNat : ℤ) *
           intersectionNumber.{u, w} k B hk X
-            (closedSubfunctorSpace B (Spec (.of k)) hk
-              (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-                (closedSetComponentPoints B (Spec (.of k)) hk T hT C.val).isClosed)) d f hf
-            (closedSubfunctorι B (Spec (.of k)) hk
-              (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-                (closedSetComponentPoints B (Spec (.of k)) hk T hT C.val).isClosed))
-            (isClosedSubspace_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property _
-              (closedSetComponentPoints B (Spec (.of k)) hk T hT C.val).isClosed).2
-            ((dimension_reducedClosedSubspace B (Spec (.of k)) hk X.obj X.property
+            (closedSubfunctorSpace B (AlgebraicGeometry.Spec (.of k)) hk
+              (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+                (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C.val).isClosed)) d f hf
+            (closedSubfunctorι B (AlgebraicGeometry.Spec (.of k)) hk
+              (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+                (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C.val).isClosed))
+            (isClosedSubspace_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property _
+              (closedSetComponentPoints B (AlgebraicGeometry.Spec (.of k)) hk T hT C.val).isClosed).2
+            ((dimension_reducedClosedSubspace B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
               (isDecentSpace_of_isProper_baseObject k B hk X.obj X.property f hf) _ _).trans
                   C.property) L := by
   have := noetherianSpace_points_of_isProper_baseObject k B hk X.obj X.property f hf
@@ -308,9 +310,9 @@ theorem twistedEulerMixedDifference_eq_finsum_components
     exact_mod_cast h
   rw [twistedEulerMixedDifference_eq_finsum_of_eval.{u, w} k B hk X f hf L F hF
     (ι := {C : irreducibleComponents T // topologicalKrullDim (Subtype.val '' (C : Set T)) = d})
-    (fun C => componentStructureSheaf B (Spec (.of k)) hk X hT C.val)
+    (fun C => componentStructureSheaf B (AlgebraicGeometry.Spec (.of k)) hk X hT C.val)
     (fun C => isCoherent_componentStructureSheaf k B hk X f hf hT C.val)
-    (fun C => ((geometricLength B (Spec (.of k)) hk X (x C.val) F).toNat : ℤ)) P hPdeg' ?_]
+    (fun C => ((geometricLength B (AlgebraicGeometry.Spec (.of k)) hk X (x C.val) F).toNat : ℤ)) P hPdeg' ?_]
   · rfl
   · intro n
     rw [hP n]
@@ -323,9 +325,9 @@ theorem twistedEulerMixedDifference_eq_finsum_components
 /-- **The mixed difference vanishes below the expected dimension**: if the support of `F` has
 dimension `< d`, then `Δ(F; L₁, …, L_d) = 0`, by Stacks 0DN4. -/
 theorem twistedEulerMixedDifference_eq_zero_of_lt
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    (h : topologicalKrullDim (moduleSupportSet B (Spec (.of k)) hk X F) < d) :
+    (h : topologicalKrullDim (moduleSupportSet B (AlgebraicGeometry.Spec (.of k)) hk X F) < d) :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF L = 0 := by
   obtain ⟨P, hP, hPdeg⟩ := exists_representsTwistedEuler_of_isCoherent.{u, w} k B hk X f hf L F hF
   have hPdeg' : P = 0 ∨ P.totalDegree < d :=
@@ -336,27 +338,27 @@ theorem twistedEulerMixedDifference_eq_zero_of_lt
   · intro n
     rw [hP n, finsum_of_isEmpty, sub_zero]
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 /-- **The mixed difference as a first difference in the first module.** For a coherent `F` whose
 support has dimension at most `d + 1`,
 `Δ(F; L₀, L₁, …, L_d) = Δ(F ⊗ L₀; L₁, …, L_d) - Δ(F; L₁, …, L_d)`, the two terms read with the
 twisting steps at exponents `1` and `0`. -/
 theorem twistedEulerMixedDifference_eq_sub_twistStep
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    (hdim : topologicalKrullDim (moduleSupportSet B (Spec (.of k)) hk X F) ≤ d + 1)
-    (L : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hdim : topologicalKrullDim (moduleSupportSet B (AlgebraicGeometry.Spec (.of k)) hk X F) ≤ d + 1)
+    (L : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF L =
       twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) 1 F)
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) 1 F)
           (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) 1 _ hF) (fun j => L j.succ) -
         twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property (L 0) 0 F)
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property (L 0) 0 F)
           (isCoherent_twistStep_of_isProper k B hk X f hf (L 0) 0 _ hF) (fun j => L j.succ) := by
   classical
   obtain ⟨P, hP, hPdeg⟩ := exists_representsTwistedEuler_of_isCoherent.{u, w} k B hk X f hf L F hF
@@ -368,7 +370,7 @@ theorem twistedEulerMixedDifference_eq_sub_twistStep
   have hP' : ∀ T : Finset (Fin (d + 1)),
       MvPolynomial.eval (fun j => if j ∈ T then (1 : ℚ) else 0) P =
         ((@eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-          (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property F L
+          (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F L
             fun j => if j ∈ T then 1 else 0)
           (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L F hF _) : ℤ) : ℚ) := by
     intro T
@@ -388,50 +390,50 @@ theorem twistedEulerMixedDifference_eq_sub_twistStep
     hPdeg').symm
 
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 /-- `AlgebraicGeometry.Space.twistedEulerMixedDifference_eq_sub_twistStep` for a family
 `Fin.cons N M`. -/
 theorem twistedEulerMixedDifference_cons_eq_sub_twistStep
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    (hdim : topologicalKrullDim (moduleSupportSet B (Spec (.of k)) hk X F) ≤ d + 1)
-    (N : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (hdim : topologicalKrullDim (moduleSupportSet B (AlgebraicGeometry.Spec (.of k)) hk X F) ≤ d + 1)
+    (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property N]
-    (M : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property N]
+    (M : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (M j)] :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (M j)] :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF (Fin.cons N M) =
       twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property N 1 F)
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property N 1 F)
           (isCoherent_twistStep_of_isProper k B hk X f hf N 1 _ hF) M -
         twistedEulerMixedDifference.{u, w} k B hk X f hf
-          (twistStep B (Spec (.of k)) hk X.obj X.property N 0 F)
+          (twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property N 0 F)
           (isCoherent_twistStep_of_isProper k B hk X f hf N 0 _ hF) M :=
   twistedEulerMixedDifference_eq_sub_twistStep.{u, w} k B hk X f hf F hF hdim (Fin.cons N M)
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 /-- Appending an invertible module to a family of invertible modules: every member of
 `Fin.snoc M N` is invertible. -/
-instance isInvertible_snoc (N : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+instance isInvertible_snoc (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property N]
-    (M : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property N]
+    (M : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (M j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (M j)]
     (p : Fin (d + 1)) :
-    Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property
-      ((Fin.snoc M N : Fin (d + 1) → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) p) := by
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property
+      ((Fin.snoc M N : Fin (d + 1) → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) p) := by
   induction p using Fin.lastCases with
   | last =>
     rw [Fin.snoc_last]
@@ -440,62 +442,62 @@ instance isInvertible_snoc (N : Modules.{u, u} B (Spec (.of k)) hk X.obj X.prope
     rw [Fin.snoc_castSucc]
     infer_instance
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 /-- Twisting by `Fin.snoc M N` is twisting by `M` and then by `N`. -/
-theorem twistedModule_snoc (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    (N : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+theorem twistedModule_snoc (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property N]
-    (M : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property N]
+    (M : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (M j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (M j)]
     (a : ℤ) (n : Fin d → ℤ) :
-    twistedModule B (Spec (.of k)) hk X.obj X.property F (Fin.snoc M N) (Fin.snoc n a) =
-      twistStep B (Spec (.of k)) hk X.obj X.property N a
-        (twistedModule B (Spec (.of k)) hk X.obj X.property F M n) := by
+    twistedModule B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F (Fin.snoc M N) (Fin.snoc n a) =
+      twistStep B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property N a
+        (twistedModule B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F M n) := by
   rw [twistedModule, List.finRange_succ_last, List.foldl_append, List.foldl_map]
   simp only [Fin.snoc_castSucc, Fin.snoc_last, List.foldl_cons, List.foldl_nil]
   rfl
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 /-- Twisting by `Fin.snoc M N` and by `Fin.cons N M` agree up to isomorphism. -/
-def twistedModuleSnocIsoCons (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    (N : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+def twistedModuleSnocIsoCons (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property N]
-    (M : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property N]
+    (M : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (M j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (M j)]
     (a : ℤ) (n : Fin d → ℤ) :
-    twistedModule B (Spec (.of k)) hk X.obj X.property F (Fin.snoc M N) (Fin.snoc n a) ≅
-      twistedModule B (Spec (.of k)) hk X.obj X.property F (Fin.cons N M) (Fin.cons a n) :=
+    twistedModule B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F (Fin.snoc M N) (Fin.snoc n a) ≅
+      twistedModule B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F (Fin.cons N M) (Fin.cons a n) :=
   eqToIso (twistedModule_snoc k B hk X F N M a n) ≪≫
-    foldlTwistStepCommIso B (Spec (.of k)) hk X.obj X.property N a M n (List.finRange d) F ≪≫
-    eqToIso (twistedModule_cons B (Spec (.of k)) hk F (Fin.cons N M) a n).symm
+    foldlTwistStepCommIso B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property N a M n (List.finRange d) F ≪≫
+    eqToIso (twistedModule_cons B (AlgebraicGeometry.Spec (.of k)) hk F (Fin.cons N M) a n).symm
 
-omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+omit [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L j)] in
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L j)] in
 /-- **The mixed difference is unchanged by moving the last module to the front.** -/
 theorem twistedEulerMixedDifference_snoc_eq_cons
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    (N : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    (N : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property N]
-    (M : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property)
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property N]
+    (M : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property)
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (M j)] :
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (M j)] :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF (Fin.snoc M N) =
       twistedEulerMixedDifference.{u, w} k B hk X f hf F hF (Fin.cons N M) := by
   classical
@@ -519,18 +521,18 @@ theorem twistedEulerMixedDifference_snoc_eq_cons
       rw [hs i, Fin.cons_succ]
   have hterm : ∀ T : Finset (Fin (d + 1)),
       @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property F (Fin.snoc M N)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F (Fin.snoc M N)
           fun j => if j ∈ T then 1 else 0)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf _ F hF _) =
       @eulerCharacteristic.{u, w} k _ B hk X.obj X.property f hf
-        (twistedModuleUlift.{u, w} B (Spec (.of k)) hk X.obj X.property F (Fin.cons N M)
+        (twistedModuleUlift.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property F (Fin.cons N M)
           fun j => if j ∈ T.map σ.toEmbedding then 1 else 0)
         (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf _ F hF _) := by
     intro T
     refine @eulerCharacteristic_congr.{u, w} k _ B hk X.obj X.property f hf _ _ ?_
       (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf _ F hF _)
       (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf _ F hF _)
-    refine uliftForPresentationMapIso.{u, w} B (Spec (.of k)) hk X.obj X.property ?_
+    refine uliftForPresentationMapIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property ?_
     refine eqToIso ?_ ≪≫ twistedModuleSnocIsoCons k B hk X F N M
       ((fun j => if j ∈ T then (1 : ℤ) else 0) (Fin.last d))
       (fun i => (fun j => if j ∈ T then (1 : ℤ) else 0) (Fin.castSucc i)) ≪≫ eqToIso ?_
@@ -545,20 +547,20 @@ theorem twistedEulerMixedDifference_snoc_eq_cons
 `L_j|_Z`: the direct image along a closed immersion does not change twisted Euler characteristics
 (`eulerCharacteristic_twistedModuleUlift_modulePushforward_of_isClosedImmersion`). -/
 theorem intersectionNumber_eq_twistedEulerMixedDifference_closedSubspace
-    (Z : AlgebraicSpaces B (Spec (.of k)) hk) (i : Z ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom)
-    (hd : dimension B (Spec (.of k)) hk Z.obj Z.property = d) :
-    have hfZ : IsProper B (Spec (.of k)) hk (i.hom ≫ f) :=
-      isProper_comp B (Spec (.of k)) hk Z.property X.property
-        (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)) i.hom f
-        (isProper_of_isClosedImmersion B (Spec (.of k)) hk Z.property X.property i.hom hi) hf
-    haveI := fun j => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk i (L j)
+    (Z : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) (i : Z ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property = d) :
+    have hfZ : IsProper B (AlgebraicGeometry.Spec (.of k)) hk (i.hom ≫ f) :=
+      isProper_comp B (AlgebraicGeometry.Spec (.of k)) hk Z.property X.property
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)) i.hom f
+        (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk Z.property X.property i.hom hi) hf
+    haveI := fun j => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk i (L j)
     intersectionNumber.{u, w} k B hk X Z d f hf i hi hd L =
       twistedEulerMixedDifference.{u, w} k B hk Z (i.hom ≫ f) hfZ
         (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B (Spec (.of k)) hk Z.obj Z.property).O))
+          (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk Z.obj Z.property).O))
         (isCoherent_unit_of_isClosedImmersion k B hk X Z f hf i hi)
-        (fun j => (modulePullback B (Spec (.of k)) hk i).obj (L j)) := by
+        (fun j => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L j)) := by
   intro hfZ
   rw [intersectionNumber_eq_twistedEulerMixedDifference]
   unfold twistedEulerMixedDifference
@@ -569,12 +571,12 @@ theorem intersectionNumber_eq_twistedEulerMixedDifference_closedSubspace
 
 /-- The mixed difference depends on the family of invertible modules only up to isomorphism. -/
 theorem twistedEulerMixedDifference_congr_family
-    (F : Modules.{u, u} B (Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (Spec (.of k)) hk
+    (F : Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property) (hF : IsCoherent B (AlgebraicGeometry.Spec (.of k)) hk
         X.obj X.property F)
-    {L' : Fin d → Modules.{u, u} B (Spec (.of k)) hk X.obj X.property}
-    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk X.obj)
+    {L' : Fin d → Modules.{u, u} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property}
+    [∀ j, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk X.obj X.property).O).property (L' j)]
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property).O).property (L' j)]
     (e : ∀ j, L j ≅ L' j) :
     twistedEulerMixedDifference.{u, w} k B hk X f hf F hF L =
       twistedEulerMixedDifference.{u, w} k B hk X f hf F hF L' := by
@@ -582,41 +584,42 @@ theorem twistedEulerMixedDifference_congr_family
   refine Finset.sum_congr rfl fun T _ => ?_
   congr 1
   exact @eulerCharacteristic_congr.{u, w} k _ B hk X.obj X.property f hf _ _
-    (uliftForPresentationMapIso.{u, w} B (Spec (.of k)) hk X.obj X.property
-      (twistedModuleCongrIndicatorIso B (Spec (.of k)) hk X e T F))
+    (uliftForPresentationMapIso.{u, w} B (AlgebraicGeometry.Spec (.of k)) hk X.obj X.property
+      (twistedModuleCongrIndicatorIso B (AlgebraicGeometry.Spec (.of k)) hk X e T F))
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L F hF _)
     (isCoherent_twistedModuleUlift_of_isProper.{u, w} k B hk X f hf L' F hF _)
 
 /-- **Intersection numbers of a closed subspace of a closed subspace.** For closed immersions
 `j : W' ⟶ W` and `i : W ⟶ X`, `(L₁ ⋯ L_d · W')` computed on `X` is `(L₁|_W ⋯ L_d|_W · W')`
 computed on `W`. -/
-theorem intersectionNumber_comp_eq (W W' : AlgebraicSpaces B (Spec (.of k)) hk) (i : W ⟶ X)
-    (hi : IsClosedImmersion B (Spec (.of k)) hk i.hom) (j : W' ⟶ W)
-    (hj : IsClosedImmersion B (Spec (.of k)) hk j.hom)
-    (hd : dimension B (Spec (.of k)) hk W'.obj W'.property = d) :
-    have hfW : IsProper B (Spec (.of k)) hk (i.hom ≫ f) :=
-      isProper_comp B (Spec (.of k)) hk W.property X.property
-        (isAlgebraicSpace_yoneda B (Spec (.of k)) hk (baseObject k B hk)) i.hom f
-        (isProper_of_isClosedImmersion B (Spec (.of k)) hk W.property X.property i.hom hi) hf
-    haveI := fun l => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk i (L l)
+theorem intersectionNumber_comp_eq (W W' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of k)) hk) (i : W ⟶ X)
+    (hi : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk i.hom) (j : W' ⟶ W)
+    (hj : IsClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk j.hom)
+    (hd : dimension B (AlgebraicGeometry.Spec (.of k)) hk W'.obj W'.property = d) :
+    have hfW : IsProper B (AlgebraicGeometry.Spec (.of k)) hk (i.hom ≫ f) :=
+      isProper_comp B (AlgebraicGeometry.Spec (.of k)) hk W.property X.property
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk (baseObject k B hk)) i.hom f
+        (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of k)) hk W.property X.property i.hom hi) hf
+    haveI := fun l => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk i (L l)
     intersectionNumber.{u, w} k B hk X W' d f hf (j ≫ i)
-        (isClosedImmersion_comp B (Spec (.of k)) hk j.hom i.hom hj hi) hd L =
+        (isClosedImmersion_comp B (AlgebraicGeometry.Spec (.of k)) hk j.hom i.hom hj hi) hd L =
       intersectionNumber.{u, w} k B hk W W' d (i.hom ≫ f) hfW j hj hd
-        (fun l => (modulePullback B (Spec (.of k)) hk i).obj (L l)) := by
+        (fun l => (modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L l)) := by
   intro hfW
-  have := fun l => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk i (L l)
+  have := fun l => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk i (L l)
   rw [intersectionNumber_eq_twistedEulerMixedDifference_closedSubspace,
     intersectionNumber_eq_twistedEulerMixedDifference_closedSubspace]
-  have := fun l => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk (j ≫ i) (L l)
-  have : ∀ l, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (Spec (.of k)) hk W'.obj)
+  have := fun l => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk (j ≫ i) (L l)
+  have : ∀ l, Stacks.SheafOfModules.IsInvertible (structurePresheaf B (AlgebraicGeometry.Spec (.of k)) hk W'.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of k)) hk W'.obj W'.property).O).property
-      ((modulePullback B (Spec (.of k)) hk i ⋙ modulePullback B (Spec (.of k)) hk j).obj (L l)) :=
-    fun l => stacksIsInvertible_modulePullback_obj B (Spec (.of k)) hk j
-      ((modulePullback B (Spec (.of k)) hk i).obj (L l))
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of k)) hk W'.obj W'.property).O).property
+      ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i ⋙ modulePullback B (AlgebraicGeometry.Spec (.of k)) hk j).obj (L l)) :=
+    fun l => stacksIsInvertible_modulePullback_obj B (AlgebraicGeometry.Spec (.of k)) hk j
+      ((modulePullback B (AlgebraicGeometry.Spec (.of k)) hk i).obj (L l))
   exact (twistedEulerMixedDifference_congr_family.{u, w} k B hk W' _ _ _ _ _
-    (fun l => (modulePullbackCompIso B (Spec (.of k)) hk j i).app (L l))).symm
+    (fun l => (modulePullbackCompIso B (AlgebraicGeometry.Spec (.of k)) hk j i).app (L l))).symm
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

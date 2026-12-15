@@ -31,6 +31,7 @@ finite:
   finite ring is injective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -38,6 +39,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v' v u
 
 namespace ModuleCat.FiniteFilteredColimit
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [Ring R] {J : Type v} [Category.{v'} J] [IsFiltered J]
   (F : J ⥤ ModuleCat.{w} R) [PreservesColimit F (forget (ModuleCat.{w} R))]
@@ -158,3 +160,4 @@ theorem injective_pt [Finite R] [Small.{w} R] (hF : ∀ j, Module.Injective R (F
 end ModuleCat.FiniteFilteredColimit
 
 end
+end Stacks

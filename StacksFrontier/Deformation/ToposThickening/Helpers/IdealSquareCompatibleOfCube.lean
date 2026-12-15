@@ -23,10 +23,11 @@ Stacks 08WA).
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -42,6 +43,7 @@ abbrev premise {P Q : Prop} (_ : P → Q) : Prop := P
 end Deformation.ToposThickening
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₀ u₀ v₁' u₁' v₂' u₂'
 
@@ -235,3 +237,4 @@ theorem homEquiv_comp_map_eq_comp_of_eq (φ : RingedToposHom Y₂ Y₁)
 end Deformation.ToposThickening.ThickeningTargetMorphism
 
 end
+end Stacks

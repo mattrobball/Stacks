@@ -76,7 +76,7 @@ private theorem scheme_lt_of_le_of_ne {a b : W} (hab : a ≤ b) (hne : a ≠ b) 
   lt_iff_le_not_ge.mpr ⟨hab, fun h => hne (scheme_eq_of_le_of_le hab h)⟩
 
 /-- On an integral scheme the top element of the specialization preorder is the generic point. -/
-theorem genericPoint_eq_top [IsIntegral W] : genericPoint W = (⊤ : W) := rfl
+theorem genericPoint_eq_top [AlgebraicGeometry.IsIntegral W] : genericPoint W = (⊤ : W) := rfl
 
 /-! ### Primes of a local ring and the generizations of the point -/
 
@@ -113,8 +113,8 @@ theorem coheight_fromSpecStalk_eq_height (x : W) (p : Spec (W.presheaf.stalk x))
 
 /-- A point of an integral scheme has coheight one exactly when the generic point specializes
 to it immediately. -/
-theorem coheight_eq_one_iff_isImmediateSpecialization_genericPoint [IsIntegral W] (z : W) :
-    Order.coheight z = 1 ↔ IsImmediateSpecialization (genericPoint W) z := by
+theorem coheight_eq_one_iff_isImmediateSpecialization_genericPoint [AlgebraicGeometry.IsIntegral W] (z : W) :
+    Order.coheight z = 1 ↔ TopologicalSpace.IsImmediateSpecialization (genericPoint W) z := by
   constructor
   · intro h
     have hle : Order.coheight z ≤ ((1 : ℕ) : ℕ∞) := by rw [h]; simp
@@ -143,7 +143,7 @@ theorem coheight_eq_one_iff_isImmediateSpecialization_genericPoint [IsIntegral W
 /-- A coheight-one generization of a coheight-two point is an immediate generization of it. -/
 theorem isImmediateSpecialization_of_coheight_eq_one_of_coheight_eq_two {x' x'' : W}
     (h'' : Order.coheight x'' = 2) (h' : Order.coheight x' = 1) (hle : x'' ≤ x') :
-    IsImmediateSpecialization x' x'' := by
+    TopologicalSpace.IsImmediateSpecialization x' x'' := by
   refine ⟨Scheme.le_iff_specializes.mp hle, ?_, ?_⟩
   · intro hx
     rw [hx, h''] at h'
@@ -167,10 +167,10 @@ theorem isImmediateSpecialization_of_coheight_eq_one_of_coheight_eq_two {x' x'' 
 
 /-- A prime of `𝒪_{W, x''}` has height one exactly when the generic point of the integral scheme
 `W` specializes immediately to the corresponding point. -/
-theorem height_eq_one_iff_isImmediateSpecialization_genericPoint [IsIntegral W] (x'' : W)
+theorem height_eq_one_iff_isImmediateSpecialization_genericPoint [AlgebraicGeometry.IsIntegral W] (x'' : W)
     (p : Spec (W.presheaf.stalk x'')) :
     p.asIdeal.height = 1 ↔
-      IsImmediateSpecialization (genericPoint W) (W.fromSpecStalk x'' p) := by
+      TopologicalSpace.IsImmediateSpecialization (genericPoint W) (W.fromSpecStalk x'' p) := by
   rw [← coheight_fromSpecStalk_eq_height x'' p,
     coheight_eq_one_iff_isImmediateSpecialization_genericPoint]
 
@@ -190,9 +190,9 @@ theorem injective_intermediatePointOfHeightOnePrime (x'' : W) :
 /-- The generic point of `W` specializes immediately to the point attached to a height-one prime
 of `𝒪_{W, x''}`. -/
 theorem isImmediateSpecialization_genericPoint_intermediatePointOfHeightOnePrime
-    [IsIntegral W] (x'' : W)
+    [AlgebraicGeometry.IsIntegral W] (x'' : W)
     (q : {q : Ideal (W.presheaf.stalk x'') // q.IsPrime ∧ q.height = 1}) :
-    IsImmediateSpecialization (genericPoint W) (intermediatePointOfHeightOnePrime x'' q) :=
+    TopologicalSpace.IsImmediateSpecialization (genericPoint W) (intermediatePointOfHeightOnePrime x'' q) :=
   (height_eq_one_iff_isImmediateSpecialization_genericPoint x'' ⟨q.val, q.property.1⟩).mp
       q.property.2
 
@@ -204,10 +204,10 @@ theorem specializes_intermediatePointOfHeightOnePrime (x'' : W)
 
 /-- When `𝒪_{W, x''}` is two-dimensional, the point attached to a height-one prime specializes
 *immediately* to `x''`. -/
-theorem isImmediateSpecialization_intermediatePointOfHeightOnePrime [IsIntegral W] {x'' : W}
+theorem isImmediateSpecialization_intermediatePointOfHeightOnePrime [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2)
     (q : {q : Ideal (W.presheaf.stalk x'') // q.IsPrime ∧ q.height = 1}) :
-    IsImmediateSpecialization (intermediatePointOfHeightOnePrime x'' q) x'' := by
+    TopologicalSpace.IsImmediateSpecialization (intermediatePointOfHeightOnePrime x'' q) x'' := by
   have h'' : Order.coheight x'' = 2 := by
     have h : ((Order.coheight x'' : ℕ∞) : WithBot ℕ∞) = ((2 : ℕ∞) : WithBot ℕ∞) := by
       rw [← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight x'', hdim]
@@ -221,17 +221,17 @@ theorem isImmediateSpecialization_intermediatePointOfHeightOnePrime [IsIntegral 
 
 /-- The map underlying the correspondence: a height-one prime of `𝒪_{W, x''}` goes to the
 intermediate point of `W` it cuts out. -/
-def heightOnePrimeToIntermediatePoint [IsIntegral W] {x'' : W}
+def heightOnePrimeToIntermediatePoint [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2)
     (q : {q : Ideal (W.presheaf.stalk x'') // q.IsPrime ∧ q.height = 1}) :
-    {x' : W // IsImmediateSpecialization (genericPoint W) x' ∧
-      IsImmediateSpecialization x' x''} :=
+    {x' : W // TopologicalSpace.IsImmediateSpecialization (genericPoint W) x' ∧
+      TopologicalSpace.IsImmediateSpecialization x' x''} :=
   ⟨intermediatePointOfHeightOnePrime x'' q,
     isImmediateSpecialization_genericPoint_intermediatePointOfHeightOnePrime x'' q,
     isImmediateSpecialization_intermediatePointOfHeightOnePrime hdim q⟩
 
 /-- The map from height-one primes of `𝒪_{W, x''}` to intermediate points is bijective. -/
-theorem bijective_heightOnePrimeToIntermediatePoint [IsIntegral W] {x'' : W}
+theorem bijective_heightOnePrimeToIntermediatePoint [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2) :
     Function.Bijective (heightOnePrimeToIntermediatePoint hdim) := by
   refine ⟨fun q q' hqq' => injective_intermediatePointOfHeightOnePrime x'' <|
@@ -246,16 +246,16 @@ local ring is two-dimensional. Then the height-one primes `𝔮` of `𝒪_{W, x'
 bijectively to the points `x'` of `W` with `x ⇝ x' ⇝ x''`, both steps immediate
 specializations; the point attached to `𝔮` is the one `𝔮` cuts out under
 `AlgebraicGeometry.Scheme.fromSpecStalk`. -/
-def heightOnePrimeEquivIntermediatePoint [IsIntegral W] {x'' : W}
+def heightOnePrimeEquivIntermediatePoint [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2) :
     {q : Ideal (W.presheaf.stalk x'') // q.IsPrime ∧ q.height = 1} ≃
-      {x' : W // IsImmediateSpecialization (genericPoint W) x' ∧
-        IsImmediateSpecialization x' x''} :=
+      {x' : W // TopologicalSpace.IsImmediateSpecialization (genericPoint W) x' ∧
+        TopologicalSpace.IsImmediateSpecialization x' x''} :=
   Equiv.ofBijective _ (bijective_heightOnePrimeToIntermediatePoint hdim)
 
 /-- The point attached to a height-one prime by `Stacks.Chow.heightOnePrimeEquivIntermediatePoint`
 is `Stacks.Chow.intermediatePointOfHeightOnePrime` of it. -/
-@[simp] theorem heightOnePrimeEquivIntermediatePoint_apply [IsIntegral W] {x'' : W}
+@[simp] theorem heightOnePrimeEquivIntermediatePoint_apply [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2)
     (q : {q : Ideal (W.presheaf.stalk x'') // q.IsPrime ∧ q.height = 1}) :
     (heightOnePrimeEquivIntermediatePoint hdim q : W) =
@@ -279,8 +279,8 @@ theorem isLocalization_stalk_heightOnePrime (x'' : W)
 
 /-- The local ring of an integral scheme at a point to which the generic point specializes
 immediately is one-dimensional. -/
-theorem ringKrullDim_stalk_intermediatePoint_eq_one [IsIntegral W] {x' : W}
-    (himm : IsImmediateSpecialization (genericPoint W) x') :
+theorem ringKrullDim_stalk_intermediatePoint_eq_one [AlgebraicGeometry.IsIntegral W] {x' : W}
+    (himm : TopologicalSpace.IsImmediateSpecialization (genericPoint W) x') :
     ringKrullDim (W.presheaf.stalk x') = 1 := by
   rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight x',
     (coheight_eq_one_iff_isImmediateSpecialization_genericPoint x').mpr himm]
@@ -292,27 +292,27 @@ variable [IsLocallyNoetherian W]
 
 /-- The order, along the quotient of `A = 𝒪_{W, x''}` by the height-one prime corresponding to
 the intermediate point `x'`, of the Milnor `K₂` tame-symbol boundary of `α` there. -/
-def intermediatePointMilnorBoundaryOrder [IsIntegral W] {x'' : W}
+def intermediatePointMilnorBoundaryOrder [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2)
     (α : MilnorKTheory (FractionRing (W.presheaf.stalk x'')) 2)
-    (x' : {x' : W // IsImmediateSpecialization (genericPoint W) x' ∧
-      IsImmediateSpecialization x' x''}) : ℤ :=
-  localMilnorBoundaryOrder hdim ((heightOnePrimeEquivIntermediatePoint hdim).symm x') α
+    (x' : {x' : W // TopologicalSpace.IsImmediateSpecialization (genericPoint W) x' ∧
+      TopologicalSpace.IsImmediateSpecialization x' x''}) : ℤ :=
+  AlgebraicGeometry.localMilnorBoundaryOrder hdim ((heightOnePrimeEquivIntermediatePoint hdim).symm x') α
 
 /-- Let `W` be an integral locally Noetherian scheme with generic point `x`, let `x''` be a
 point of `W` whose local ring is two-dimensional, and let `α` be a class in the degree-two
 Milnor K-group of the fraction field of that local ring. Then the orders of the tame-symbol
 boundaries of `α`, summed over the points `x'` with `x ⇝ x' ⇝ x''` and both steps immediate,
 give zero. -/
-theorem sum_intermediatePointMilnorBoundaryOrder_eq_zero [IsIntegral W] {x'' : W}
+theorem sum_intermediatePointMilnorBoundaryOrder_eq_zero [AlgebraicGeometry.IsIntegral W] {x'' : W}
     (hdim : ringKrullDim (W.presheaf.stalk x'') = 2)
     (α : MilnorKTheory (FractionRing (W.presheaf.stalk x'')) 2) :
-    (∑ᶠ x' : {x' : W // IsImmediateSpecialization (genericPoint W) x' ∧
-      IsImmediateSpecialization x' x''},
+    (∑ᶠ x' : {x' : W // TopologicalSpace.IsImmediateSpecialization (genericPoint W) x' ∧
+      TopologicalSpace.IsImmediateSpecialization x' x''},
         intermediatePointMilnorBoundaryOrder hdim α x') = 0 :=
   (finsum_comp_equiv (heightOnePrimeEquivIntermediatePoint hdim).symm
-    (f := fun q => localMilnorBoundaryOrder hdim q α)).trans
-    (sum_localMilnorBoundaryOrder_eq_zero hdim α)
+    (f := fun q => AlgebraicGeometry.localMilnorBoundaryOrder hdim q α)).trans
+    (AlgebraicGeometry.sum_localMilnorBoundaryOrder_eq_zero hdim α)
 
 /-! ### Reading the correspondence at the reduced closure of a point -/
 
@@ -320,13 +320,13 @@ theorem sum_intermediatePointMilnorBoundaryOrder_eq_zero [IsIntegral W] {x'' : W
 exactly when `x` specializes to it immediately. -/
 theorem coheight_eq_one_iff_isImmediateSpecialization_pointClosure {X : Scheme.{u}} (x : X)
     (z : (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X))).subscheme) :
-    Order.coheight z = 1 ↔ IsImmediateSpecialization
+    Order.coheight z = 1 ↔ TopologicalSpace.IsImmediateSpecialization
       (⟨x, subset_closure (Set.mem_singleton x)⟩ :
         (Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({x} : Set X))).subscheme) z := by
-  let : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  let : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set X))).subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   rw [coheight_eq_one_iff_isImmediateSpecialization_genericPoint,
     genericPoint_subscheme_vanishingIdeal_closure_singleton x]
   rfl

@@ -117,7 +117,7 @@ theorem exists_regular_sequence_flat_quotient_not_koszulRegular_fiber :
         simp [π₀]
   have hdenom : ∀ s : P.primeCompl, IsUnit (f s.val) := fun s => not_not.mp s.property
   let φ₀ : A₀ →+* R := IsLocalization.lift hdenom
-  have hlocal₀ : IsLocalHom φ₀ := _root_.lift_isLocalHom_of_comap f P rfl hdenom
+  have hlocal₀ : IsLocalHom φ₀ := lift_isLocalHom_of_comap f P rfl hdenom
   let A := ULift.{u} A₀
   let e : A ≃+* A₀ := ULift.ringEquiv
   let : CommRing A := inferInstance

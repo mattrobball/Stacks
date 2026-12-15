@@ -109,7 +109,7 @@ universe v₁ v₂ u₁ u₂
 induces a fully faithful functor on homological complexes: the preimage of a morphism of
 complexes is taken degreewise, and it commutes with the differentials because the functor is
 faithful. -/
-def Functor.FullyFaithful.mapHomologicalComplex {V : Type u₁} [Category.{v₁} V] [Preadditive V]
+def _root_.Stacks.CategoryTheory.Functor.FullyFaithful.mapHomologicalComplex {V : Type u₁} [Category.{v₁} V] [Preadditive V]
     {W : Type u₂} [Category.{v₂} W] [Preadditive W] {F : V ⥤ W} (hF : F.FullyFaithful)
     [F.PreservesZeroMorphisms] {ι : Type*} (c : ComplexShape ι) :
     (F.mapHomologicalComplex c).FullyFaithful where
@@ -125,7 +125,7 @@ def Functor.FullyFaithful.mapHomologicalComplex {V : Type u₁} [Category.{v₁}
 `CategoryTheory.Functor.epi_of_epi_map` for a functor which is assumed to reflect
 epimorphisms, and no instance deducing that from faithfulness. -/
 @[sga "4 I 6.2" "(ii)"]
-theorem Functor.epi_of_epi_map_of_faithful {V : Type u₁} [Category.{v₁} V] {W : Type u₂}
+theorem _root_.Stacks.CategoryTheory.Functor.epi_of_epi_map_of_faithful {V : Type u₁} [Category.{v₁} V] {W : Type u₂}
     [Category.{v₂} W] (F : V ⥤ W) [F.Faithful] {A B : V} {f : A ⟶ B} (h : Epi (F.map f)) :
     Epi f :=
   ⟨fun _ _ hab ↦ F.map_injective (h.left_cancellation _ _ (by
@@ -136,27 +136,27 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] {D : Type u₂} [Catego
 /-- An exact fully faithful functor *reflects* the property of being an isomorphism on cohomology
 in a given degree. This is the converse of
 `CategoryTheory.isIso_homologyMap_mapHomologicalComplex`. -/
-theorem isIso_homologyMap_of_mapHomologicalComplex (F : C ⥤ D) [F.Additive]
+theorem _root_.Stacks.CategoryTheory.isIso_homologyMap_of_mapHomologicalComplex (F : C ⥤ D) [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] (hF : F.FullyFaithful)
     {P Q : CochainComplex C ℤ} (f : P ⟶ Q) (i : ℤ)
     (hf : IsIso (HomologicalComplex.homologyMap
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map f) i)) :
     IsIso (HomologicalComplex.homologyMap f i) :=
   have : IsIso (F.map (HomologicalComplex.homologyMap f i)) :=
-    (NatIso.isIso_map_iff (mapHomologicalComplexHomologyNatIso F i) f).mp hf
+    (NatIso.isIso_map_iff (Stacks.CategoryTheory.mapHomologicalComplexHomologyNatIso F i) f).mp hf
   hF.isIso_of_isIso_map _
 
 /-- An exact fully faithful functor *reflects* the property of being an epimorphism on cohomology
 in a given degree. This is the converse of
 `CategoryTheory.epi_homologyMap_mapHomologicalComplex`. -/
-theorem epi_homologyMap_of_mapHomologicalComplex (F : C ⥤ D) [F.Additive]
+theorem _root_.Stacks.CategoryTheory.epi_homologyMap_of_mapHomologicalComplex (F : C ⥤ D) [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] [F.Faithful]
     {P Q : CochainComplex C ℤ} (f : P ⟶ Q) (i : ℤ)
     (hf : Epi (HomologicalComplex.homologyMap
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map f) i)) :
     Epi (HomologicalComplex.homologyMap f i) :=
-  F.epi_of_epi_map_of_faithful
-    ((NatIso.epi_map_iff (mapHomologicalComplexHomologyNatIso F i) f).mp hf)
+  (Stacks.CategoryTheory.Functor.epi_of_epi_map_of_faithful F
+    ((Stacks.CategoryTheory.NatIso.epi_map_iff (Stacks.CategoryTheory.mapHomologicalComplexHomologyNatIso F i) f).mp hf))
 
 end CategoryTheory
 
@@ -167,10 +167,10 @@ universe v u
 /-- `m`-pseudo-coherence travels along a morphism of `D(R)` which is an isomorphism on cohomology
 in every degree above `m` and an epimorphism on cohomology in degree `m`: compose the two
 approximating morphisms. -/
-theorem IsPseudoCoherentFrom.comp {R : Type u} [Ring R]
-    {K L : DerivedCategory (ModuleCat.{v} R)} {m : ℤ} (hK : IsPseudoCoherentFrom K m)
+theorem _root_.Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom.comp {R : Type u} [Ring R]
+    {K L : DerivedCategory (ModuleCat.{v} R)} {m : ℤ} (hK : Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom K m)
     (α : K ⟶ L) (hα : ∀ i : ℤ, m < i → IsIso ((DerivedCategory.homologyFunctor _ i).map α))
-    (hα₀ : Epi ((DerivedCategory.homologyFunctor _ m).map α)) : IsPseudoCoherentFrom L m := by
+    (hα₀ : Epi ((DerivedCategory.homologyFunctor _ m).map α)) : Stacks.StacksDraft.PseudoCoherence.IsPseudoCoherentFrom L m := by
   obtain ⟨E, hE, β, hβ, hβ₀⟩ := hK
   refine ⟨E, hE, β ≫ α, fun i hi ↦ ?_, ?_⟩
   · have := hβ i hi
@@ -188,12 +188,12 @@ Stated with the complex as a variable rather than inlined at the complex it is a
 states its two abbreviations with `let`, so projecting out of the conjunction has to weak-head
 normalize the complex, and doing that on a complex built by applying a functor exhausts the
 heartbeat budget. -/
-theorem isPseudoCoherent_of_isStrictlyLE_finiteProjective {R : Type u} [Ring R]
+theorem _root_.Stacks.StacksDraft.PseudoCoherence.isPseudoCoherent_of_isStrictlyLE_finiteProjective {R : Type u} [Ring R]
     (E : CochainComplex (ModuleCat.{max u v} R) ℤ) (b : ℤ)
     (hLE : CochainComplex.IsStrictlyLE E b)
     (hfp : ∀ i : ℤ, Module.Finite R (E.X i) ∧ Module.Projective R (E.X i)) :
-    IsPseudoCoherent (DerivedCategory.Q.obj E) := by
-  have h := pseudoCoherent_iff_pseudoCoherentFrom_all_iff_finiteProjective
+    Stacks.PseudoCoherence.IsPseudoCoherent (DerivedCategory.Q.obj E) := by
+  have h := Stacks.PseudoCoherence.pseudoCoherent_iff_pseudoCoherentFrom_all_iff_finiteProjective
     (DerivedCategory.Q.obj E) 0
   dsimp only at h
   exact h.2.1.mpr ⟨E, ⟨b, hLE⟩, hfp, ⟨Iso.refl _⟩⟩
@@ -202,7 +202,7 @@ end StacksDraft.PseudoCoherence
 
 namespace Stacks.AffineTilde
 
-open StacksDraft.PseudoCoherence
+open _root_.StacksDraft.PseudoCoherence
 
 universe u
 
@@ -288,10 +288,10 @@ Stacks 064U applies. -/
 theorem isPseudoCoherent_moduleSpecΓ_of_isStrictlyPerfect
     (P : CochainComplex (Spec S).Modules ℤ)
     (hP : StrictlyPerfect.IsStrictlyPerfect (X := (Spec S).toRingedSpace) P) :
-    IsPseudoCoherent (DerivedCategory.Q.obj
+    PseudoCoherence.IsPseudoCoherent (DerivedCategory.Q.obj
       ((moduleSpecΓFunctor.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) :=
   (exists_isStrictlyLE_moduleSpecΓ_of_isStrictlyPerfect P hP).elim fun b hb ↦
-    isPseudoCoherent_of_isStrictlyLE_finiteProjective _ b hb fun i ↦
+    StacksDraft.PseudoCoherence.isPseudoCoherent_of_isStrictlyLE_finiteProjective _ b hb fun i ↦
       finite_and_projective_moduleSpecΓ_of_isDirectSummandOfFiniteFree (hP.directSummand i)
 
 /-- A morphism from a strictly perfect complex on `Spec S` to `\widetilde{M^•}` comes from a
@@ -313,15 +313,15 @@ theorem exists_hom_moduleSpecΓ_of_strictlyPerfect_approximation
   obtain ⟨γ, hγ⟩ : ∃ γ : (moduleSpecΓFunctor.mapHomologicalComplex (ComplexShape.up ℤ)).obj P ⟶ M,
       ((tilde.functor S).mapHomologicalComplex (ComplexShape.up ℤ)).map γ =
         (tildeGammaComplexIso P hqc).hom ≫ β :=
-    ⟨_, ((tilde.fullyFaithfulFunctor (R := S)).mapHomologicalComplex
-      (ComplexShape.up ℤ)).map_preimage _⟩
-  refine ⟨γ, fun j hj ↦ isIso_homologyMap_of_mapHomologicalComplex (tilde.functor S)
+    ⟨_, ((CategoryTheory.Functor.FullyFaithful.mapHomologicalComplex (tilde.fullyFaithfulFunctor (R := S))
+      (ComplexShape.up ℤ))).map_preimage _⟩
+  refine ⟨γ, fun j hj ↦ CategoryTheory.isIso_homologyMap_of_mapHomologicalComplex (tilde.functor S)
     (tilde.fullyFaithfulFunctor (R := S)) γ j ?_,
-    epi_homologyMap_of_mapHomologicalComplex (tilde.functor S) γ m ?_⟩
+    CategoryTheory.epi_homologyMap_of_mapHomologicalComplex (tilde.functor S) γ m ?_⟩
   · rw [hγ]
-    exact isIso_homologyMap_comp _ _ j (isIso_homologyMap_iso_hom _ j) (hβ j hj)
+    exact CategoryTheory.isIso_homologyMap_comp _ _ j (CategoryTheory.isIso_homologyMap_iso_hom _ j) (hβ j hj)
   · rw [hγ]
-    exact epi_homologyMap_comp _ _ m (epi_homologyMap_iso_hom _ m) hβ₀
+    exact CategoryTheory.epi_homologyMap_comp _ _ m (CategoryTheory.epi_homologyMap_iso_hom _ m) hβ₀
 
 /-- **The affine heart of Stacks 08E7, from sheaves to modules.** If the complex
 `\widetilde{M^•}` of `𝒪_{Spec S}`-modules associated to a complex `M^•` of `S`-modules receives a
@@ -340,13 +340,13 @@ theorem isPseudoCoherentFrom_of_strictlyPerfect_approximation
     (β : P ⟶ tildeComplex M)
     (hβ : ∀ j : ℤ, m < j → IsIso (HomologicalComplex.homologyMap β j))
     (hβ₀ : Epi (HomologicalComplex.homologyMap β m)) :
-    IsPseudoCoherentFrom (DerivedCategory.Q.obj M) m := by
+    StacksDraft.PseudoCoherence.IsPseudoCoherentFrom (DerivedCategory.Q.obj M) m := by
   obtain ⟨γ, hγ₁, hγ₂⟩ := exists_hom_moduleSpecΓ_of_strictlyPerfect_approximation M m P
     (fun i ↦ isIso_fromTildeΓ_of_isDirectSummandOfFiniteFree (hP.directSummand i)) β hβ hβ₀
-  exact ((pseudoCoherent_iff_all _).1
+  exact ((PseudoCoherence.pseudoCoherent_iff_all _).1
     (isPseudoCoherent_moduleSpecΓ_of_isStrictlyPerfect P hP) m).comp (DerivedCategory.Q.map γ)
-    (fun j hj ↦ isIso_homologyFunctor_map_Q_map γ j (hγ₁ j hj))
-    (epi_homologyFunctor_map_Q_map γ m hγ₂)
+    (fun j hj ↦ CategoryTheory.isIso_homologyFunctor_map_Q_map γ j (hγ₁ j hj))
+    (CategoryTheory.epi_homologyFunctor_map_Q_map γ m hγ₂)
 
 end Stacks.AffineTilde
 

@@ -61,22 +61,22 @@ namespace AlgebraicGeometry.Space
 
 section LambdaSite
 
-variable (A : Type u) [CommRing A] [IsLocalRing A] (B : BigFppfSite.{u})
+variable (A : Type u) [CommRing A] [IsLocalRing A] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of A)))
 
-local notation "𝒯" => BigFppfOver.toScheme B (Spec (CommRingCat.of A)) hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B (Spec (CommRingCat.of A)) hS
 
 /-- The closed point of `Spec Λ` is the zeroth adic thickening along the maximal ideal. -/
-def residueFieldSpecIsoAdicThickeningZero :
-    Spec (.of (ResidueField A)) ≅ adicThickening A (maximalIdeal A) 0 :=
+def _root_.Stacks.AlgebraicGeometry.Space.residueFieldSpecIsoAdicThickeningZero :
+    Spec (.of (ResidueField A)) ≅ Stacks.AlgebraicGeometry.adicThickening A (maximalIdeal A) 0 :=
   Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
     (Ideal.quotEquivOfEq (pow_one (maximalIdeal A)))).op
 
 /-- The isomorphism `residueFieldSpecIsoAdicThickeningZero` followed by the closed immersion of
 the zeroth adic thickening into `Spec Λ` is the closed point of `Spec Λ`. -/
-theorem residueFieldSpecIsoAdicThickeningZero_hom_ι :
-    (residueFieldSpecIsoAdicThickeningZero A).hom ≫ adicThickeningι A (maximalIdeal A) 0 =
-      ContractionUniquenessComplete.closedPoint A := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.residueFieldSpecIsoAdicThickeningZero_hom_ι :
+    (Stacks.AlgebraicGeometry.Space.residueFieldSpecIsoAdicThickeningZero A).hom ≫ Stacks.AlgebraicGeometry.adicThickeningι A (maximalIdeal A) 0 =
+      Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint A := by
   change Spec.map _ ≫ Spec.map _ = Spec.map _
   rw [← Spec.map_comp]
   congr 1
@@ -85,45 +85,45 @@ theorem residueFieldSpecIsoAdicThickeningZero_hom_ι :
 of `X` over a point `k : K ⟶ Spec Λ` which is, through `ι`, the closed point is presented by an
 object `F` of the site, the zeroth adic fibre of `X` along the maximal ideal has the dimension of
 `F`. -/
-theorem dimension_adicFibre_zero_eq_of_isPullback
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B (Spec (.of A)) hS X)
-    (fX : X ⟶ yoneda.obj (baseObject A B hS)) {K F : BigFppfOver B (Spec (.of A)) hS}
-    (k : K ⟶ baseObject A B hS) (ι : Spec (.of (ResidueField A)) ≅ (𝒯).obj K)
-    (hι : ι.hom ≫ (𝒯).map k = ContractionUniquenessComplete.closedPoint A) (t : F ⟶ K)
+theorem _root_.Stacks.AlgebraicGeometry.Space.dimension_adicFibre_zero_eq_of_isPullback
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hS X)
+    (fX : X ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject A B hS)) {K F : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hS}
+    (k : K ⟶ Stacks.AlgebraicGeometry.Space.baseObject A B hS) (ι : Spec (.of (ResidueField A)) ≅ (𝒯).obj K)
+    (hι : ι.hom ≫ (𝒯).map k = Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint A) (t : F ⟶ K)
     (i : yoneda.obj F ⟶ X) (hi : IsPullback i (yoneda.map t) fX (yoneda.map k)) :
-    dimension B (Spec (.of A)) hS
-        (adicFibre A (maximalIdeal A) B hS (contains_adicThickening A _ B hS) fX 0)
-        (isAlgebraicSpace_adicFibre A _ B hS (contains_adicThickening A _ B hS) hX fX 0) =
+    Stacks.AlgebraicGeometry.Space.dimension B (Spec (.of A)) hS
+        (Stacks.AlgebraicGeometry.Space.adicFibre A (maximalIdeal A) B hS (Stacks.AlgebraicGeometry.Space.contains_adicThickening A _ B hS) fX 0)
+        (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_adicFibre A _ B hS (Stacks.AlgebraicGeometry.Space.contains_adicThickening A _ B hS) hX fX 0) =
       topologicalKrullDim ((𝒯).obj F) := by
-  set hSn := contains_adicThickening A (maximalIdeal A) B hS
-  set e : adicThickening A (maximalIdeal A) 0 ≅ (𝒯).obj K :=
-    (residueFieldSpecIsoAdicThickeningZero A).symm ≪≫ ι
-  have he : e.hom ≫ (𝒯).map k = adicThickeningι A (maximalIdeal A) 0 := by
+  set hSn := Stacks.AlgebraicGeometry.Space.contains_adicThickening A (maximalIdeal A) B hS
+  set e : Stacks.AlgebraicGeometry.adicThickening A (maximalIdeal A) 0 ≅ (𝒯).obj K :=
+    (Stacks.AlgebraicGeometry.Space.residueFieldSpecIsoAdicThickeningZero A).symm ≪≫ ι
+  have he : e.hom ≫ (𝒯).map k = Stacks.AlgebraicGeometry.adicThickeningι A (maximalIdeal A) 0 := by
     simp only [e, Iso.trans_hom, Iso.symm_hom, Category.assoc, hι, Iso.inv_comp_eq]
-    exact (residueFieldSpecIsoAdicThickeningZero_hom_ι A).symm
-  set θ : adicThickeningObject A (maximalIdeal A) B hS hSn 0 ≅ K :=
+    exact (Stacks.AlgebraicGeometry.Space.residueFieldSpecIsoAdicThickeningZero_hom_ι A).symm
+  set θ : Stacks.AlgebraicGeometry.Space.adicThickeningObject A (maximalIdeal A) B hS hSn 0 ≅ K :=
     Over.isoMk (ObjectProperty.isoMk _ e) (by
       have hk : k.left ≫ 𝟙 _ = K.hom := Over.w k
       rw [Category.comp_id] at hk
       rw [← hk]
       exact ObjectProperty.hom_ext _ he)
-  have hθ : θ.hom ≫ k = adicThickeningMap A (maximalIdeal A) B hS hSn 0 :=
+  have hθ : θ.hom ≫ k = Stacks.AlgebraicGeometry.Space.adicThickeningMap A (maximalIdeal A) B hS hSn 0 :=
     Over.OverMorphism.ext (ObjectProperty.hom_ext _ he)
   have hi' : IsPullback i (yoneda.map t ≫ yoneda.map θ.inv) fX
-      (yoneda.map (adicThickeningMap A (maximalIdeal A) B hS hSn 0)) := by
+      (yoneda.map (Stacks.AlgebraicGeometry.Space.adicThickeningMap A (maximalIdeal A) B hS hSn 0)) := by
     rw [← hθ, Functor.map_comp]
     exact IsPullback.of_iso hi (Iso.refl _) (Iso.refl _) (yoneda.mapIso θ.symm) (Iso.refl _)
       (by simp) (by simp) (by simp) (by simp [← Functor.map_comp])
-  rw [← dimension_eq_of_iso B _ hS (isAlgebraicSpace_yoneda B _ hS F) _ hi'.isoPullback,
-    dimension_yoneda_eq_topologicalKrullDim]
+  rw [← Stacks.AlgebraicGeometry.Space.dimension_eq_of_iso B _ hS (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B _ hS F) _ hi'.isoPullback,
+    Stacks.AlgebraicGeometry.Space.dimension_yoneda_eq_topologicalKrullDim]
 
 end LambdaSite
 
 section SiteObject
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-local notation "𝒯S" => BigFppfOver.toScheme B S hS
+local notation "𝒯S" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- **[Stacks, Tag 0AE7] over an object of a big fppf site which is the spectrum of a complete
 Noetherian local ring.** Let `W` be an object of the big fppf site of `S` whose underlying scheme
@@ -139,38 +139,38 @@ fibre to a cartesian square over `Spec Λ`. So it is a scheme by
 `AlgebraicGeometry.Space.exists_schemeModel_of_isProper_of_dimension_adicFibre_le_one`, with
 [Stacks, Tag 0A4Z] supplied by `AlgebraicGeometry.Space.existsUnique_adicFibreMap_eq`, and the
 lower-shriek extension carries representable presheaves to representable presheaves. -/
-theorem exists_iso_yoneda_of_isProper_of_closedFibre (Λ : Type u) [CommRing Λ] [IsLocalRing Λ]
-    [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ] (W : BigFppfOver B S hS)
-    (ε : (𝒯S).obj W ≅ Spec (.of Λ)) {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hP : IsAlgebraicSpace B S hS P) (p : P ⟶ yoneda.obj W) (hp : IsProper B S hS p)
-    {K F : BigFppfOver B S hS} (k : K ⟶ W) (ι : Spec (.of (ResidueField Λ)) ≅ (𝒯S).obj K)
-    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = ContractionUniquenessComplete.closedPoint Λ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_isProper_of_closedFibre (Λ : Type u) [CommRing Λ] [IsLocalRing Λ]
+    [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ] (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (ε : (𝒯S).obj W ≅ Spec (.of Λ)) {P : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hP : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS P) (p : P ⟶ yoneda.obj W) (hp : Stacks.AlgebraicGeometry.Space.IsProper B S hS p)
+    {K F : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : K ⟶ W) (ι : Spec (.of (ResidueField Λ)) ≅ (𝒯S).obj K)
+    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)
     (t : F ⟶ K) (i : yoneda.obj F ⟶ P) (hi : IsPullback i (yoneda.map t) p (yoneda.map k))
     (hdim : topologicalKrullDim ((𝒯S).obj F) ≤ 1) :
-    ∃ (Q : BigFppfOver B S hS) (q : Q ⟶ W) (e : yoneda.obj Q ≅ P), e.hom ≫ p = yoneda.map q := by
+    ∃ (Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (q : Q ⟶ W) (e : yoneda.obj Q ≅ P), e.hom ≫ p = yoneda.map q := by
   -- `W`, replaced by an isomorphic object whose underlying scheme is `Spec Λ`
-  have hA : B.Contains (Spec (.of Λ)) := (Scheme.size_congr ε.symm).trans_lt W.left.property
+  have hA : B.Contains (Spec (.of Λ)) := (Stacks.AlgebraicGeometry.Scheme.size_congr ε.symm).trans_lt W.left.property
   let εB : B.obj hA ≅ W.left := ObjectProperty.isoMk _ ε.symm
   let g₀ : B.obj hA ⟶ B.obj hS := εB.hom ≫ W.hom
-  let W' : BigFppfOver B S hS := Over.mk g₀
+  let W' : Stacks.AlgebraicGeometry.BigFppfOver B S hS := Over.mk g₀
   let θ : W' ≅ W := Over.isoMk εB rfl
   -- `P`, as a presheaf over `Spec Λ`
-  let E := smallerBasePresheafEquivalence B (Spec (.of Λ)) S hA hS g₀
+  let E := Stacks.AlgebraicGeometry.smallerBasePresheafEquivalence B (Spec (.of Λ)) S hA hS g₀
   let P' : Over (yoneda.obj W') := Over.mk (p ≫ yoneda.map θ.inv)
   let Pt := E.inverse.obj P'
-  have hPt : IsAlgebraicSpace B _ hA Pt :=
-    isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B _ S hA hS g₀ P' hP
+  have hPt : Stacks.AlgebraicGeometry.IsAlgebraicSpace B _ hA Pt :=
+    Stacks.AlgebraicGeometry.isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B _ S hA hS g₀ P' hP
   let OT : Over (yoneda.obj W') := Over.mk (𝟙 _)
   let hOT : IsTerminal (E.inverse.obj OT) := Over.mkIdTerminal.isTerminalObj E.inverse _
-  let τ : E.inverse.obj OT ≅ yoneda.obj (baseObject Λ B hA) :=
-    hOT.uniqueUpToIso (isTerminal_yoneda_obj_base B _ hA)
+  let τ : E.inverse.obj OT ≅ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject Λ B hA) :=
+    hOT.uniqueUpToIso (Stacks.AlgebraicGeometry.Space.isTerminal_yoneda_obj_base B _ hA)
   let term : P' ⟶ OT := Over.homMk (p ≫ yoneda.map θ.inv)
-  let fX : Pt ⟶ yoneda.obj (baseObject Λ B hA) := E.inverse.map term ≫ τ.hom
-  have hfX : IsProper B _ hA fX := by
-    refine (isProper_comp_isIso_iff B _ hA _ τ.hom).2 ?_
-    refine isProper_smallerBaseInverse_map B _ S hA hS g₀ term hP
-      (isAlgebraicSpace_yoneda B S hS W') ?_
-    exact (isProper_comp_isIso_iff B S hS p (yoneda.map θ.inv)).2 hp
+  let fX : Pt ⟶ yoneda.obj (Stacks.AlgebraicGeometry.Space.baseObject Λ B hA) := E.inverse.map term ≫ τ.hom
+  have hfX : Stacks.AlgebraicGeometry.Space.IsProper B _ hA fX := by
+    refine (Stacks.AlgebraicGeometry.Space.isProper_comp_isIso_iff B _ hA _ τ.hom).2 ?_
+    refine Stacks.AlgebraicGeometry.Space.isProper_smallerBaseInverse_map B _ S hA hS g₀ term hP
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W') ?_
+    exact (Stacks.AlgebraicGeometry.Space.isProper_comp_isIso_iff B S hS p (yoneda.map θ.inv)).2 hp
   -- the cartesian square presenting the closed fibre, read over `W'`
   let OF : Over (yoneda.obj W') := Over.mk (yoneda.map (t ≫ k ≫ θ.inv))
   let OK : Over (yoneda.obj W') := Over.mk (yoneda.map (k ≫ θ.inv))
@@ -189,84 +189,84 @@ theorem exists_iso_yoneda_of_isProper_of_closedFibre (Λ : Type u) [CommRing Λ]
       (by simp [iO]) (by simp [tO]) (by simp [term]) (by simp [kO])
   have hE := hO.map E.inverse
   -- the closed fibre over `Spec Λ`
-  let F' : BigFppfOver B (Spec (.of Λ)) hA := Over.mk (t ≫ k ≫ θ.inv).left
-  let K' : BigFppfOver B (Spec (.of Λ)) hA := Over.mk (k ≫ θ.inv).left
+  let F' : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hA := Over.mk (t ≫ k ≫ θ.inv).left
+  let K' : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hA := Over.mk (k ≫ θ.inv).left
   let φF : F ≅ (Over.map g₀).obj F' := Over.isoMk (Iso.refl _) (by
     rw [Iso.refl_hom, Category.id_comp]
     exact Over.w (t ≫ k ≫ θ.inv))
   let φK : K ≅ (Over.map g₀).obj K' := Over.isoMk (Iso.refl _) (by
     rw [Iso.refl_hom, Category.id_comp]
     exact Over.w (k ≫ θ.inv))
-  let isoOF : OF ≅ smallerBaseYonedaOver B _ S hA hS g₀ F' :=
+  let isoOF : OF ≅ Stacks.AlgebraicGeometry.Space.smallerBaseYonedaOver B _ S hA hS g₀ F' :=
     Over.isoMk (yoneda.mapIso φF) (by
       change yoneda.map φF.hom ≫ yoneda.map _ = yoneda.map _
       rw [← Functor.map_comp]
       congr 1)
-  let isoOK : OK ≅ smallerBaseYonedaOver B _ S hA hS g₀ K' :=
+  let isoOK : OK ≅ Stacks.AlgebraicGeometry.Space.smallerBaseYonedaOver B _ S hA hS g₀ K' :=
     Over.isoMk (yoneda.mapIso φK) (by
       change yoneda.map φK.hom ≫ yoneda.map _ = yoneda.map _
       rw [← Functor.map_comp]
       congr 1)
   let yF : yoneda.obj F' ≅ E.inverse.obj OF :=
-    smallerBaseInverseYonedaIso B _ S hA hS g₀ F' ≪≫ E.inverse.mapIso isoOF.symm
+    Stacks.AlgebraicGeometry.Space.smallerBaseInverseYonedaIso B _ S hA hS g₀ F' ≪≫ E.inverse.mapIso isoOF.symm
   let yK : yoneda.obj K' ≅ E.inverse.obj OK :=
-    smallerBaseInverseYonedaIso B _ S hA hS g₀ K' ≪≫ E.inverse.mapIso isoOK.symm
-  let k' : K' ⟶ baseObject Λ B hA := Over.homMk K'.hom (Category.comp_id _)
+    Stacks.AlgebraicGeometry.Space.smallerBaseInverseYonedaIso B _ S hA hS g₀ K' ≪≫ E.inverse.mapIso isoOK.symm
+  let k' : K' ⟶ Stacks.AlgebraicGeometry.Space.baseObject Λ B hA := Over.homMk K'.hom (Category.comp_id _)
   let t₀ : F' ⟶ K' := Yoneda.fullyFaithful.preimage (yF.hom ≫ E.inverse.map tO ≫ yK.inv)
   have hsq : IsPullback (yF.hom ≫ E.inverse.map iO) (yoneda.map t₀) fX (yoneda.map k') := by
     refine IsPullback.of_iso hE yF.symm (Iso.refl _) yK.symm τ (by simp) ?_ (by simp [fX])
-      ((isTerminal_yoneda_obj_base B _ hA).hom_ext _ _)
+      ((Stacks.AlgebraicGeometry.Space.isTerminal_yoneda_obj_base B _ hA).hom_ext _ _)
     simp [t₀]
-  have hdim' := dimension_adicFibre_zero_eq_of_isPullback Λ B hA hPt fX k' ι hι t₀ _ hsq
+  have hdim' := Stacks.AlgebraicGeometry.Space.dimension_adicFibre_zero_eq_of_isPullback Λ B hA hPt fX k' ι hι t₀ _ hsq
   -- `P` is a scheme over `Spec Λ`
   obtain ⟨Y, hY, fY, -, eY, -⟩ :=
-    exists_schemeModel_of_isProper_of_dimension_adicFibre_le_one Λ B hA
+    Stacks.AlgebraicGeometry.Space.exists_schemeModel_of_isProper_of_dimension_adicFibre_le_one Λ B hA
       (fun hX hY fX fY hpX hsY hfY g hg hgc =>
-        existsUnique_adicFibreMap_eq Λ (maximalIdeal Λ) B hA (contains_adicThickening Λ _ B hA)
+        Stacks.AlgebraicGeometry.Space.existsUnique_adicFibreMap_eq Λ (maximalIdeal Λ) B hA (Stacks.AlgebraicGeometry.Space.contains_adicThickening Λ _ B hA)
           hX hY fX fY hpX hsY hfY g hg hgc) hPt fX hfX (hdim'.trans_le hdim)
   -- back over `S`
-  let Q' : BigFppfOver B (Spec (.of Λ)) hA := siteObject B (Spec (.of Λ)) hA hY fY
+  let Q' : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hA := Stacks.AlgebraicGeometry.siteObject B (Spec (.of Λ)) hA hY fY
   let e₀ : yoneda.obj ((Over.map g₀).obj Q') ≅ P :=
-    (relocalizedYonedaIso B (B.obj hA) (B.obj hS) g₀ Q').symm ≪≫
-      (OverShriek.relocalizePresheafFunctor g₀).mapIso eY.symm ≪≫
-        smallerBaseInverseRelocalizeIso B (Spec (.of Λ)) S hA hS g₀ P'
+    (Stacks.AlgebraicGeometry.relocalizedYonedaIso B (B.obj hA) (B.obj hS) g₀ Q').symm ≪≫
+      (Stacks.CategoryTheory.OverShriek.relocalizePresheafFunctor g₀).mapIso eY.symm ≪≫
+        Stacks.AlgebraicGeometry.Space.smallerBaseInverseRelocalizeIso B (Spec (.of Λ)) S hA hS g₀ P'
   exact ⟨_, Yoneda.fullyFaithful.preimage (e₀.hom ≫ p), e₀,
     (Functor.FullyFaithful.map_preimage _ _).symm⟩
 
 /-- A proper (flat) morphism of algebraic spaces to `W` which is, through an isomorphism, the
 morphism of a morphism `q : Q ⟶ W` of the site makes the underlying morphism of schemes, read
 over `Spec Λ` through `ε`, proper (flat). -/
-theorem isProper_and_flat_of_iso_yoneda {R : CommRingCat.{u}} {W Q : BigFppfOver B S hS}
-    (ε : (𝒯S).obj W ≅ Spec R) {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : yoneda.obj Q ≅ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda {R : CommRingCat.{u}} {W Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (ε : (𝒯S).obj W ≅ Spec R) {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : yoneda.obj Q ≅ Z)
     {gZ : Z ⟶ yoneda.obj W} {q : Q ⟶ W} (he : e.hom ≫ gZ = yoneda.map q) :
-    (IsProper B S hS gZ → _root_.AlgebraicGeometry.IsProper ((𝒯S).map q ≫ ε.hom)) ∧
-      (IsFlat B S hS gZ → Flat ((𝒯S).map q ≫ ε.hom)) := by
+    (Stacks.AlgebraicGeometry.Space.IsProper B S hS gZ → _root_.AlgebraicGeometry.IsProper ((𝒯S).map q ≫ ε.hom)) ∧
+      (Stacks.AlgebraicGeometry.Space.IsFlat B S hS gZ → Flat ((𝒯S).map q ≫ ε.hom)) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · have : _root_.AlgebraicGeometry.IsProper ((𝒯S).map q) := by
-      rw [← isProper_yoneda_map_iff, ← he]
-      exact (isProper_isIso_comp_iff B S hS e.hom gZ).2 h
+      rw [← Stacks.AlgebraicGeometry.Space.isProper_yoneda_map_iff, ← he]
+      exact (Stacks.AlgebraicGeometry.Space.isProper_isIso_comp_iff B S hS e.hom gZ).2 h
     infer_instance
   · have : Flat ((𝒯S).map q) := by
-      refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS Flat.isEtaleLocalOnSourceAndTarget
+      refine (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS Stacks.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget
         _).1 ?_
       rw [← he]
-      exact (holdsOnEveryEtaleChart_iso_comp_iff B S hS _ e.hom gZ).2 h
+      exact (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_iso_comp_iff B S hS _ e.hom gZ).2 h
     infer_instance
 
 /-- **A scheme presentation of the closed fibre of the space of an object of the site.** If `Z`
 is, through `e`, the algebraic space of `q : Q ⟶ W`, a presentation by `F` of the fibre of `Z`
 over a point `k : K ⟶ W` which is, through `ι` and `ε`, the closed point of `Spec Λ`, makes `F`
 the closed fibre of the scheme `Q` over `Spec Λ`. -/
-theorem exists_isPullback_closedPoint_of_isPullback_of_iso (Λ : Type u) [CommRing Λ]
-    [IsLocalRing Λ] {W Q : BigFppfOver B S hS} (ε : (𝒯S).obj W ≅ Spec (.of Λ))
-    {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : yoneda.obj Q ≅ Z) {gZ : Z ⟶ yoneda.obj W}
-    {q : Q ⟶ W} (he : e.hom ≫ gZ = yoneda.map q) {K F : BigFppfOver B S hS} (k : K ⟶ W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_closedPoint_of_isPullback_of_iso (Λ : Type u) [CommRing Λ]
+    [IsLocalRing Λ] {W Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (ε : (𝒯S).obj W ≅ Spec (.of Λ))
+    {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : yoneda.obj Q ≅ Z) {gZ : Z ⟶ yoneda.obj W}
+    {q : Q ⟶ W} (he : e.hom ≫ gZ = yoneda.map q) {K F : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : K ⟶ W)
     (ι : Spec (.of (ResidueField Λ)) ≅ (𝒯S).obj K)
-    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = ContractionUniquenessComplete.closedPoint Λ)
+    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)
     (t : F ⟶ K) (i : yoneda.obj F ⟶ Z) (hi : IsPullback i (yoneda.map t) gZ (yoneda.map k)) :
     ∃ j : F ⟶ Q, yoneda.map j = i ≫ e.inv ∧
       IsPullback ((𝒯S).map j) ((𝒯S).map t ≫ ι.inv) ((𝒯S).map q ≫ ε.hom)
-        (ContractionUniquenessComplete.closedPoint Λ) := by
+        (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) := by
   set j := Yoneda.fullyFaithful.preimage (i ≫ e.inv)
   have hj : yoneda.map j = i ≫ e.inv := Functor.FullyFaithful.map_preimage _ _
   refine ⟨j, hj, ?_⟩
@@ -278,13 +278,13 @@ theorem exists_isPullback_closedPoint_of_isPullback_of_iso (Λ : Type u) [CommRi
     IsPullback.of_map yoneda (yoneda.map_injective (by simpa only [Functor.map_comp] using h₁.w))
       h₁
   have _ : PreservesLimitsOfShape WalkingCospan (𝒯S) :=
-    preservesLimitsOfShape_walkingCospan_toScheme B S hS
+    Stacks.AlgebraicGeometry.Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
   refine IsPullback.of_iso (h₂.map (𝒯S)) (Iso.refl _) (Iso.refl _) ι.symm ε (by simp) (by simp)
     (by simp) ?_
   simp only [Iso.symm_hom]
   rw [← hι, Iso.inv_hom_id_assoc]
 
-open Stacks.AlgebraicGeometry.TopDegreeBaseChange ContractionUniquenessComplete in
+open Stacks.AlgebraicGeometry.TopDegreeBaseChange _root_.Stacks.AlgebraicGeometry.ContractionUniquenessComplete in
 /-- **The complete Noetherian local case of [Stacks, Tag 0E89] over an object of a big fppf
 site.** Let `W` be an object of the big fppf site of `S` whose underlying scheme is, through `ε`,
 the spectrum of a complete Noetherian local ring `Λ`; let `X`, `Y₁`, `Y₂` be algebraic spaces
@@ -300,19 +300,19 @@ The three spaces are represented by objects of the site over `W`
 the statement is the scheme case
 `AlgebraicGeometry.exists_iso_comp_eq_of_specialFibre_of_isAdicComplete_holds`, read through the
 Yoneda embedding. -/
-theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) [CommRing Λ]
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) [CommRing Λ]
     [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ]
-    (W : BigFppfOver B S hS) (ε : (𝒯S).obj W ≅ Spec (.of Λ))
-    {X Y₁ Y₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B S hS X) (hY₁ : IsAlgebraicSpace B S hS Y₁)
-    (hY₂ : IsAlgebraicSpace B S hS Y₂)
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ε : (𝒯S).obj W ≅ Spec (.of Λ))
+    {X Y₁ Y₂ : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY₁ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y₁)
+    (hY₂ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y₂)
     (fX : X ⟶ yoneda.obj W) (g₁ : Y₁ ⟶ yoneda.obj W) (g₂ : Y₂ ⟶ yoneda.obj W)
-    (hpX : IsProper B S hS fX) (hp₁ : IsProper B S hS g₁) (hp₂ : IsProper B S hS g₂)
-    (hfX : IsFlat B S hS fX) (hf₁ : IsFlat B S hS g₁) (hf₂ : IsFlat B S hS g₂)
+    (hpX : Stacks.AlgebraicGeometry.Space.IsProper B S hS fX) (hp₁ : Stacks.AlgebraicGeometry.Space.IsProper B S hS g₁) (hp₂ : Stacks.AlgebraicGeometry.Space.IsProper B S hS g₂)
+    (hfX : Stacks.AlgebraicGeometry.Space.IsFlat B S hS fX) (hf₁ : Stacks.AlgebraicGeometry.Space.IsFlat B S hS g₁) (hf₂ : Stacks.AlgebraicGeometry.Space.IsFlat B S hS g₂)
     (c₁ : X ⟶ Y₁) (c₂ : X ⟶ Y₂) (hc₁ : c₁ ≫ g₁ = fX) (hc₂ : c₂ ≫ g₂ = fX)
-    {K : BigFppfOver B S hS} (k : K ⟶ W) (ι : Spec (.of (ResidueField Λ)) ≅ (𝒯S).obj K)
-    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = ContractionUniquenessComplete.closedPoint Λ)
-    {FX F₁ F₂ : BigFppfOver B S hS} (tX : FX ⟶ K) (t₁ : F₁ ⟶ K) (t₂ : F₂ ⟶ K)
+    {K : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : K ⟶ W) (ι : Spec (.of (ResidueField Λ)) ≅ (𝒯S).obj K)
+    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)
+    {FX F₁ F₂ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (tX : FX ⟶ K) (t₁ : F₁ ⟶ K) (t₂ : F₂ ⟶ K)
     (iX : yoneda.obj FX ⟶ X) (i₁ : yoneda.obj F₁ ⟶ Y₁) (i₂ : yoneda.obj F₂ ⟶ Y₂)
     (hiX : IsPullback iX (yoneda.map tX) fX (yoneda.map k))
     (hi₁ : IsPullback i₁ (yoneda.map t₁) g₁ (yoneda.map k))
@@ -323,30 +323,30 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
     (hia₁ : iX ≫ c₁ = yoneda.map a₁ ≫ i₁) (hia₂ : iX ≫ c₂ = yoneda.map a₂ ≫ i₂)
     (φ : F₁ ≅ F₂) (hφ : φ.hom ≫ t₂ = t₁) (hφa : a₁ ≫ φ.hom = a₂)
     (hdimF : ∀ y, topologicalKrullDim (((𝒯S).map a₁).fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
-    (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit ((𝒯S).map a₁)))
+    (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit ((𝒯S).map a₁)))
     (hR : IsZero (firstDirectImageStructureSheaf ((𝒯S).map a₁))) :
     ∃ ψ : Y₁ ≅ Y₂, ψ.hom ≫ g₂ = g₁ ∧ c₁ ≫ ψ.hom = c₂ ∧ i₁ ≫ ψ.hom = yoneda.map φ.hom ≫ i₂ := by
   -- the three spaces are represented (Stacks 0AE7)
   obtain ⟨QX, qX, eX, heX⟩ :=
-    exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hX fX hpX k ι hι tX iX hiX hdX
+    Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hX fX hpX k ι hι tX iX hiX hdX
   obtain ⟨Q₁, q₁, e₁, he₁⟩ :=
-    exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hY₁ g₁ hp₁ k ι hι t₁ i₁ hi₁ hd₁
+    Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hY₁ g₁ hp₁ k ι hι t₁ i₁ hi₁ hd₁
   obtain ⟨Q₂, q₂, e₂, he₂⟩ :=
-    exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hY₂ g₂ hp₂ k ι hι t₂ i₂ hi₂ hd₂
+    Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hY₂ g₂ hp₂ k ι hι t₂ i₂ hi₂ hd₂
   set fX' := (𝒯S).map qX ≫ ε.hom
   set fY₁' := (𝒯S).map q₁ ≫ ε.hom
   set fY₂' := (𝒯S).map q₂ ≫ ε.hom
   have : _root_.AlgebraicGeometry.IsProper fX' :=
-    (isProper_and_flat_of_iso_yoneda B S hS ε eX heX).1 hpX
+    (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε eX heX).1 hpX
   have : _root_.AlgebraicGeometry.IsProper fY₁' :=
-    (isProper_and_flat_of_iso_yoneda B S hS ε e₁ he₁).1 hp₁
+    (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε e₁ he₁).1 hp₁
   have : _root_.AlgebraicGeometry.IsProper fY₂' :=
-    (isProper_and_flat_of_iso_yoneda B S hS ε e₂ he₂).1 hp₂
-  have : Flat fX' := (isProper_and_flat_of_iso_yoneda B S hS ε eX heX).2 hfX
-  have : Flat fY₁' := (isProper_and_flat_of_iso_yoneda B S hS ε e₁ he₁).2 hf₁
-  have : Flat fY₂' := (isProper_and_flat_of_iso_yoneda B S hS ε e₂ he₂).2 hf₂
+    (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε e₂ he₂).1 hp₂
+  have : Flat fX' := (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε eX heX).2 hfX
+  have : Flat fY₁' := (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε e₁ he₁).2 hf₁
+  have : Flat fY₂' := (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε e₂ he₂).2 hf₂
   -- the morphisms of schemes
-  have hmor : ∀ {Q : BigFppfOver B S hS} {q : Q ⟶ W} {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+  have hmor : ∀ {Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {q : Q ⟶ W} {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       {gZ : Z ⟶ yoneda.obj W} (e : yoneda.obj Q ≅ Z) (_ : e.hom ≫ gZ = yoneda.map q) (c : X ⟶ Z)
       (_ : c ≫ gZ = fX), ∃ γ : QX ⟶ Q, yoneda.map γ = eX.hom ≫ c ≫ e.inv ∧
         (𝒯S).map γ ≫ (𝒯S).map q ≫ ε.hom = fX' := by
@@ -362,12 +362,12 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
   obtain ⟨γ₂, hγ₂, hγ₂b⟩ := hmor e₂ he₂ c₂ hc₂
   -- the closed fibres
   obtain ⟨jX, hjX, sqX⟩ :=
-    exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε eX heX k ι hι tX iX hiX
+    Stacks.AlgebraicGeometry.Space.exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε eX heX k ι hι tX iX hiX
   obtain ⟨j₁, hj₁, sq₁⟩ :=
-    exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε e₁ he₁ k ι hι t₁ i₁ hi₁
+    Stacks.AlgebraicGeometry.Space.exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε e₁ he₁ k ι hι t₁ i₁ hi₁
   obtain ⟨j₂, hj₂, sq₂⟩ :=
-    exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε e₂ he₂ k ι hι t₂ i₂ hi₂
-  have hja : ∀ {F Q : BigFppfOver B S hS} {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    Stacks.AlgebraicGeometry.Space.exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε e₂ he₂ k ι hι t₂ i₂ hi₂
+  have hja : ∀ {F Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (e : yoneda.obj Q ≅ Z) (c : X ⟶ Z) (γ : QX ⟶ Q) (_ : yoneda.map γ = eX.hom ≫ c ≫ e.inv)
       (a : FX ⟶ F) (i : yoneda.obj F ⟶ Z) (j : F ⟶ Q) (_ : yoneda.map j = i ≫ e.inv)
       (_ : iX ≫ c = yoneda.map a ≫ i), jX ≫ γ = a ≫ j := by
@@ -375,11 +375,11 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
     apply yoneda.map_injective
     rw [Functor.map_comp, Functor.map_comp, hjX, hj, hγ, Category.assoc, Iso.inv_hom_id_assoc,
       reassoc_of% hia]
-  have hθ : ∀ {F Q : BigFppfOver B S hS} {q : Q ⟶ W} (γ : QX ⟶ Q)
+  have hθ : ∀ {F Q : Stacks.AlgebraicGeometry.BigFppfOver B S hS} {q : Q ⟶ W} (γ : QX ⟶ Q)
       (hγb : (𝒯S).map γ ≫ (𝒯S).map q ≫ ε.hom = fX') (a : FX ⟶ F) (t : F ⟶ K)
       (ha : a ≫ t = tX) (j : F ⟶ Q)
       (sq : IsPullback ((𝒯S).map j) ((𝒯S).map t ≫ ι.inv) ((𝒯S).map q ≫ ε.hom)
-        (ContractionUniquenessComplete.closedPoint Λ))
+        (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ))
       (_ : jX ≫ γ = a ≫ j),
       sqX.isoPullback.hom ≫ specialMap fX' ((𝒯S).map q ≫ ε.hom) ((𝒯S).map γ) hγb =
         (𝒯S).map a ≫ sq.isoPullback.hom := by
@@ -400,10 +400,10 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
     exact _root_.AlgebraicGeometry.IsProper.of_comp _ fY₁'
   have : _root_.AlgebraicGeometry.IsProper sm₁ := by
     have : _root_.AlgebraicGeometry.IsProper
-        (sm₁ ≫ pullback.snd fY₁' (ContractionUniquenessComplete.closedPoint Λ)) := by
+        (sm₁ ≫ pullback.snd fY₁' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) := by
       rw [specialMap_snd]; infer_instance
     exact _root_.AlgebraicGeometry.IsProper.of_comp _
-      (pullback.snd fY₁' (ContractionUniquenessComplete.closedPoint Λ))
+      (pullback.snd fY₁' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ))
   have ha₁e : (𝒯S).map a₁ = sqX.isoPullback.hom ≫ sm₁ ≫ sq₁.isoPullback.inv := by
     rw [← Category.assoc, hθ₁, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   have : _root_.AlgebraicGeometry.IsProper ((𝒯S).map a₁) := by rw [ha₁e]; infer_instance
@@ -412,19 +412,19 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
   obtain ⟨hR', h0'⟩ := isZero_and_isIso_of_isPullback H hdimF hR h0
   have hR'' : IsZero (((Scheme.Modules.pushforward sm₁).rightDerived 1).obj
       (SheafOfModules.unit
-        (pullback fX' (ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf)) := by
+        (pullback fX' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).ringCatSheaf)) := by
     let := HasDerivedCategory.standard
-      (pullback fX' (ContractionUniquenessComplete.closedPoint Λ)).Modules
+      (pullback fX' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).Modules
     let := HasDerivedCategory.standard
-      (pullback fY₁' (ContractionUniquenessComplete.closedPoint Λ)).Modules
+      (pullback fY₁' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)).Modules
     exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff (Scheme.Modules.pushforward sm₁)
       (m := (1 : ℤ)) (n := 1) rfl _).1 hR'
   -- the identification of the closed fibres of `Y₁` and `Y₂`
-  set φ' : pullback fY₁' (ContractionUniquenessComplete.closedPoint Λ) ≅
-      pullback fY₂' (ContractionUniquenessComplete.closedPoint Λ) :=
+  set φ' : pullback fY₁' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) ≅
+      pullback fY₂' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) :=
     sq₁.isoPullback.symm ≪≫ (𝒯S).mapIso φ ≪≫ sq₂.isoPullback
-  have hφ' : φ'.hom ≫ pullback.snd fY₂' (ContractionUniquenessComplete.closedPoint Λ) =
-      pullback.snd fY₁' (ContractionUniquenessComplete.closedPoint Λ) := by
+  have hφ' : φ'.hom ≫ pullback.snd fY₂' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) =
+      pullback.snd fY₁' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ) := by
     change (sq₁.isoPullback.inv ≫ (𝒯S).map φ.hom ≫ sq₂.isoPullback.hom) ≫ _ = _
     rw [Category.assoc, Category.assoc, IsPullback.isoPullback_hom_snd,
       ← Category.assoc ((𝒯S).map φ.hom), ← Functor.map_comp, hφ, Iso.inv_comp_eq,
@@ -434,7 +434,7 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
     rw [← cancel_epi sqX.isoPullback.hom, hθ₂, ← Category.assoc, hθ₁, Category.assoc,
       Iso.hom_inv_id_assoc, ← Category.assoc ((𝒯S).map a₁), ← Functor.map_comp, hφa]
   -- the scheme case
-  obtain ⟨ψ', hψ'b, hψ'c, hψ'f⟩ := exists_iso_comp_eq_of_specialFibre_of_isAdicComplete_holds
+  obtain ⟨ψ', hψ'b, hψ'c, hψ'f⟩ := Stacks.AlgebraicGeometry.exists_iso_comp_eq_of_specialFibre_of_isAdicComplete_holds
     (Λ := Λ) inferInstance fX' fY₁' fY₂' ((𝒯S).map γ₁) hγ₁b ((𝒯S).map γ₂) hγ₂b φ' hφ' hφc' h0'
     hR''
   -- back to algebraic spaces
@@ -445,7 +445,7 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
     rw [← Over.w q₁, ← Over.w q₂, ← Category.assoc]
     congr 1
     exact ObjectProperty.hom_ext _ hψq)
-  have hΨ : ∀ {F : BigFppfOver B S hS} (u : F ⟶ Q₁) (v : F ⟶ Q₂),
+  have hΨ : ∀ {F : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (u : F ⟶ Q₁) (v : F ⟶ Q₂),
       (𝒯S).map u ≫ ψ'.hom = (𝒯S).map v → u ≫ Ψ.hom = v := by
     intro F u v h
     exact Over.OverMorphism.ext (ObjectProperty.hom_ext _ h)
@@ -471,44 +471,44 @@ theorem exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject (Λ : Type u) 
     simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom]
     rw [reassoc_of% hi₁', ← Functor.map_comp_assoc, h, Functor.map_comp, Category.assoc, hi₂']
 
-open Stacks.AlgebraicGeometry.TopDegreeBaseChange ContractionUniquenessComplete in
+open Stacks.AlgebraicGeometry.TopDegreeBaseChange _root_.Stacks.AlgebraicGeometry.ContractionUniquenessComplete in
 /-- **The contraction is scheme-theoretically dominant in the complete case.** Under the
 hypotheses of `AlgebraicGeometry.Space.exists_iso_of_closedFibre_of_isAdicComplete_of_siteObject`
 on `X`, `Y₁` and `c₁`, the scheme-theoretic image of `c₁` is all of `Y₁`: both spaces are
 represented by schemes over `Spec Λ` ([Stacks, Tag 0AE7]), and the morphism of schemes is
 scheme-theoretically dominant by
 `AlgebraicGeometry.isSchemeTheoreticallyDominant_of_closedFibre`. -/
-theorem schemeTheoreticImageSubfunctor_eq_top_of_closedFibre_of_isAdicComplete (Λ : Type u)
+theorem _root_.Stacks.AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor_eq_top_of_closedFibre_of_isAdicComplete (Λ : Type u)
     [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ]
-    (W : BigFppfOver B S hS) (ε : (𝒯S).obj W ≅ Spec (.of Λ))
-    {X Y₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B S hS X) (hY₁ : IsAlgebraicSpace B S hS Y₁)
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ε : (𝒯S).obj W ≅ Spec (.of Λ))
+    {X Y₁ : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X) (hY₁ : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS Y₁)
     (fX : X ⟶ yoneda.obj W) (g₁ : Y₁ ⟶ yoneda.obj W)
-    (hpX : IsProper B S hS fX) (hp₁ : IsProper B S hS g₁) (hfX : IsFlat B S hS fX)
+    (hpX : Stacks.AlgebraicGeometry.Space.IsProper B S hS fX) (hp₁ : Stacks.AlgebraicGeometry.Space.IsProper B S hS g₁) (hfX : Stacks.AlgebraicGeometry.Space.IsFlat B S hS fX)
     (c₁ : X ⟶ Y₁) (hc₁ : c₁ ≫ g₁ = fX)
-    {K : BigFppfOver B S hS} (k : K ⟶ W) (ι : Spec (.of (ResidueField Λ)) ≅ (𝒯S).obj K)
-    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = ContractionUniquenessComplete.closedPoint Λ)
-    {FX F₁ : BigFppfOver B S hS} (tX : FX ⟶ K) (t₁ : F₁ ⟶ K)
+    {K : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (k : K ⟶ W) (ι : Spec (.of (ResidueField Λ)) ≅ (𝒯S).obj K)
+    (hι : ι.hom ≫ (𝒯S).map k ≫ ε.hom = Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)
+    {FX F₁ : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (tX : FX ⟶ K) (t₁ : F₁ ⟶ K)
     (iX : yoneda.obj FX ⟶ X) (i₁ : yoneda.obj F₁ ⟶ Y₁)
     (hiX : IsPullback iX (yoneda.map tX) fX (yoneda.map k))
     (hi₁ : IsPullback i₁ (yoneda.map t₁) g₁ (yoneda.map k))
     (hdX : topologicalKrullDim ((𝒯S).obj FX) ≤ 1) (hd₁ : topologicalKrullDim ((𝒯S).obj F₁) ≤ 1)
     (a₁ : FX ⟶ F₁) (ha₁ : a₁ ≫ t₁ = tX) (hia₁ : iX ≫ c₁ = yoneda.map a₁ ≫ i₁)
     (hdimF : ∀ y, topologicalKrullDim (((𝒯S).map a₁).fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞))
-    (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit ((𝒯S).map a₁)))
+    (h0 : IsIso (Stacks.AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit ((𝒯S).map a₁)))
     (hR : IsZero (firstDirectImageStructureSheaf ((𝒯S).map a₁))) :
-    schemeTheoreticImageSubfunctor B S hS c₁ = ⊤ := by
+    Stacks.AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor B S hS c₁ = ⊤ := by
   obtain ⟨QX, qX, eX, heX⟩ :=
-    exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hX fX hpX k ι hι tX iX hiX hdX
+    Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hX fX hpX k ι hι tX iX hiX hdX
   obtain ⟨Q₁, q₁, e₁, he₁⟩ :=
-    exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hY₁ g₁ hp₁ k ι hι t₁ i₁ hi₁ hd₁
+    Stacks.AlgebraicGeometry.Space.exists_iso_yoneda_of_isProper_of_closedFibre B S hS Λ W ε hY₁ g₁ hp₁ k ι hι t₁ i₁ hi₁ hd₁
   set fX' := (𝒯S).map qX ≫ ε.hom
   set fY₁' := (𝒯S).map q₁ ≫ ε.hom
   have : _root_.AlgebraicGeometry.IsProper fX' :=
-    (isProper_and_flat_of_iso_yoneda B S hS ε eX heX).1 hpX
+    (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε eX heX).1 hpX
   have : _root_.AlgebraicGeometry.IsProper fY₁' :=
-    (isProper_and_flat_of_iso_yoneda B S hS ε e₁ he₁).1 hp₁
-  have : Flat fX' := (isProper_and_flat_of_iso_yoneda B S hS ε eX heX).2 hfX
+    (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε e₁ he₁).1 hp₁
+  have : Flat fX' := (Stacks.AlgebraicGeometry.Space.isProper_and_flat_of_iso_yoneda B S hS ε eX heX).2 hfX
   -- the morphism of schemes
   set γ₁ := Yoneda.fullyFaithful.preimage (eX.hom ≫ c₁ ≫ e₁.inv)
   have hγ₁ : yoneda.map γ₁ = eX.hom ≫ c₁ ≫ e₁.inv := Functor.FullyFaithful.map_preimage _ _
@@ -520,9 +520,9 @@ theorem schemeTheoreticImageSubfunctor_eq_top_of_closedFibre_of_isAdicComplete (
     rw [← Category.assoc, ← Functor.map_comp, hγ₁q]
   -- the closed fibres
   obtain ⟨jX, hjX, sqX⟩ :=
-    exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε eX heX k ι hι tX iX hiX
+    Stacks.AlgebraicGeometry.Space.exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε eX heX k ι hι tX iX hiX
   obtain ⟨j₁, hj₁, sq₁⟩ :=
-    exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε e₁ he₁ k ι hι t₁ i₁ hi₁
+    Stacks.AlgebraicGeometry.Space.exists_isPullback_closedPoint_of_isPullback_of_iso B S hS Λ ε e₁ he₁ k ι hι t₁ i₁ hi₁
   have hjγ : jX ≫ γ₁ = a₁ ≫ j₁ := by
     apply yoneda.map_injective
     rw [Functor.map_comp, Functor.map_comp, hjX, hj₁, hγ₁, Category.assoc, Iso.inv_hom_id_assoc,
@@ -541,10 +541,10 @@ theorem schemeTheoreticImageSubfunctor_eq_top_of_closedFibre_of_isAdicComplete (
     exact _root_.AlgebraicGeometry.IsProper.of_comp _ fY₁'
   have : _root_.AlgebraicGeometry.IsProper sm₁ := by
     have : _root_.AlgebraicGeometry.IsProper
-        (sm₁ ≫ pullback.snd fY₁' (ContractionUniquenessComplete.closedPoint Λ)) := by
+        (sm₁ ≫ pullback.snd fY₁' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ)) := by
       rw [specialMap_snd]; infer_instance
     exact _root_.AlgebraicGeometry.IsProper.of_comp _
-      (pullback.snd fY₁' (ContractionUniquenessComplete.closedPoint Λ))
+      (pullback.snd fY₁' (Stacks.AlgebraicGeometry.ContractionUniquenessComplete.closedPoint Λ))
   have ha₁e : (𝒯S).map a₁ = sqX.isoPullback.hom ≫ sm₁ ≫ sq₁.isoPullback.inv := by
     rw [← Category.assoc, hθ₁, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   have : _root_.AlgebraicGeometry.IsProper ((𝒯S).map a₁) := by rw [ha₁e]; infer_instance
@@ -559,22 +559,22 @@ theorem schemeTheoreticImageSubfunctor_eq_top_of_closedFibre_of_isAdicComplete (
     have e : sq₁.isoPullback.hom (sq₁.isoPullback.inv y) = y := by
       rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
     rwa [e] at h
-  have hdom := isSchemeTheoreticallyDominant_of_closedFibre fX' fY₁' ((𝒯S).map γ₁) hγ₁b hdim h0'
+  have hdom := Stacks.AlgebraicGeometry.isSchemeTheoreticallyDominant_of_closedFibre fX' fY₁' ((𝒯S).map γ₁) hγ₁b hdim h0'
     hR'
   -- back to algebraic spaces
-  have h₁ : schemeTheoreticImageSubfunctor B S hS (yoneda.map γ₁) = ⊤ :=
-    (schemeTheoreticImageSubfunctor_yoneda_eq_top_iff B S hS γ₁).2 hdom
-  have h₂ : schemeTheoreticImageSubfunctor B S hS (eX.inv ≫ yoneda.map γ₁) = ⊤ := by
+  have h₁ : Stacks.AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor B S hS (yoneda.map γ₁) = ⊤ :=
+    (Stacks.AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor_yoneda_eq_top_iff B S hS γ₁).2 hdom
+  have h₂ : Stacks.AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor B S hS (eX.inv ≫ yoneda.map γ₁) = ⊤ := by
     have : Epi eX.inv := IsIso.epi_of_iso _
-    rw [schemeTheoreticImageSubfunctor_congr_range B S hS _ (yoneda.map γ₁)
-      (isAlgebraicSpace_yoneda B S hS Q₁) (by
+    rw [Stacks.AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor_congr_range B S hS _ (yoneda.map γ₁)
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Q₁) (by
         rw [Subfunctor.range_comp, Subfunctor.range_eq_top eX.inv, Subfunctor.image_top])]
     exact h₁
   have hc : c₁ = (eX.inv ≫ yoneda.map γ₁) ≫ e₁.hom := by
     rw [hγ₁]
     simp
   rw [hc]
-  exact schemeTheoreticImageSubfunctor_comp_eq_top_of_isIso (isAlgebraicSpace_yoneda B S hS Q₁) hY₁
+  exact Stacks.AlgebraicGeometry.Space.schemeTheoreticImageSubfunctor_comp_eq_top_of_isIso (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Q₁) hY₁
     _ e₁.hom h₂
 
 end SiteObject

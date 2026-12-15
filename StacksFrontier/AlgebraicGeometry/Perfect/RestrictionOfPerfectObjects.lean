@@ -50,9 +50,10 @@ of the same class.
 * [Stacks Project, Definition 20.49.1 (Tag 08CM)](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -61,13 +62,14 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-- **The derived restriction of a perfect object to an open subspace is perfect.** The
 perfect-object companion of
 `AlgebraicGeometry.RingedSpace.isPseudoCoherent_derivedPullback`: restriction to `W` is the
 derived pullback along the inclusion of `W`, and the derived pullback of a perfect object is
 perfect by [Stacks, Tag 09UA]. -/
-public theorem isPerfect_derivedRestrictModules (X : RingedSpace.{u, u}) (W : Opens X.carrier)
+public theorem isPerfect_derivedRestrictModules (X : AlgebraicGeometry.RingedSpace.{u, u}) (W : Opens X.carrier)
     (E : DerivedCategory (OXMod.{u, u} X)) (hE : IsPerfect (X := X) E) :
     IsPerfect (X := X.restrict W.isOpenEmbedding) ((derivedRestrictModules X W).obj E) :=
   IsPerfect.of_iso (X := X.restrict W.isOpenEmbedding)
@@ -77,15 +79,16 @@ public theorem isPerfect_derivedRestrictModules (X : RingedSpace.{u, u}) (W : Op
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The restriction of a perfect object to an open subscheme is perfect**, in the
 `AlgebraicGeometry.Scheme.Modules.restrictFunctor` spelling that the local arguments on a scheme
 use. -/
-public theorem isPerfect_restrictFunctor_mapDerivedCategory (Z : Scheme.{u}) (U : Z.Opens)
+public theorem isPerfect_restrictFunctor_mapDerivedCategory (Z : AlgebraicGeometry.Scheme.{u}) (U : Z.Opens)
     (E : DerivedCategory (OXMod.{u, u} Z.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := Z.toRingedSpace) E) :
     RingedSpace.IsPerfect (X := U.toScheme.toRingedSpace)
-      ((restrictFunctor U.ι).mapDerivedCategory.obj E) :=
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj E) :=
   (RingedSpace.isPerfect_derivedRestrictModules Z.toRingedSpace U E hE).of_iso
     ((RingedSpace.derivedRestrictModulesIsoRestrictFunctor Z U).app E)
 
@@ -95,11 +98,11 @@ companion of
 perfectness of the derived pullback `Lg^*E` is [Stacks, Tag 09UA] and needs no hypothesis on
 `g`, and invertibility enters only through
 `AlgebraicGeometry.Scheme.Modules.derivedPullbackObjIsoRestrictFunctor`. -/
-public theorem isPerfect_restrictFunctor_mapDerivedCategory_of_isIso {A B : Scheme.{u}}
+public theorem isPerfect_restrictFunctor_mapDerivedCategory_of_isIso {A B : AlgebraicGeometry.Scheme.{u}}
     (g : A ⟶ B) [IsIso g] (E : DerivedCategory (OXMod.{u, u} B.toRingedSpace))
     (hE : RingedSpace.IsPerfect (X := B.toRingedSpace) E) :
     RingedSpace.IsPerfect (X := A.toRingedSpace)
-      ((restrictFunctor g).mapDerivedCategory.obj E) :=
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E) :=
   RingedSpace.IsPerfect.of_iso (X := A.toRingedSpace)
     (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback g.toLRSHom.toShHom E hE)
     (derivedPullbackObjIsoRestrictFunctor g E)
@@ -107,3 +110,4 @@ public theorem isPerfect_restrictFunctor_mapDerivedCategory_of_isIso {A B : Sche
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

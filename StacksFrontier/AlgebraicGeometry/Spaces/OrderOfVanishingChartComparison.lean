@@ -88,27 +88,29 @@ which is Divisors, Definition 02RJ; no declaration in this repository carries `@
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order
+open _root_.CategoryTheory _root_.Order
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-level order of vanishing as a difference of lengths -/
 
 /-- The order of vanishing at a point `z` of codimension one of a fraction `a / b` of
 nonzerodivisors of `𝒪_{X, z}` is `length(𝒪_{X, z}/a) - length(𝒪_{X, z}/b)`. -/
-theorem Scheme.ord_mk' {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+theorem Scheme.ord_mk' {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
     {z : X} (hz : coheight z = 1) (a b : (X.presheaf.stalk z)⁰) :
     X.ord (IsLocalization.mk' X.functionField (a : X.presheaf.stalk z) b) z =
       ((Ring.ord (X.presheaf.stalk z) (a : X.presheaf.stalk z)).toNat : ℤ) -
         ((Ring.ord (X.presheaf.stalk z) (b : X.presheaf.stalk z)).toNat : ℤ) := by
-  have : Ring.KrullDimLE 1 (X.presheaf.stalk z) := krullDimLE_of_coheight_le hz.le
-  rw [Scheme.ord_eq_ordHom_of_coheight_eq_one hz,
-    show Scheme.ordHom z hz = Ring.ordFrac (X.presheaf.stalk z) from rfl, Ring.ordFrac_eq_div,
+  have : Ring.KrullDimLE 1 (X.presheaf.stalk z) := AlgebraicGeometry.krullDimLE_of_coheight_le hz.le
+  rw [AlgebraicGeometry.Scheme.ord_eq_ordHom_of_coheight_eq_one hz,
+    show AlgebraicGeometry.Scheme.ordHom z hz = Ring.ordFrac (X.presheaf.stalk z) from rfl, Ring.ordFrac_eq_div,
     Ring.ordMonoidWithZeroHom_eq_coe _ a.property
         (ENat.natCast_toNat (Ring.ord_ne_top a.property)).symm,
     Ring.ordMonoidWithZeroHom_eq_coe _ b.property
@@ -119,7 +121,7 @@ namespace Space
 
 /-! ### The henselization comparison at the generic point of a prime divisor -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
@@ -177,7 +179,7 @@ theorem PrimeDivisor.functionFieldToTotalFractionRing_mk'
 
 variable [IsNoetherianRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     [Ring.KrullDimLE 1 ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
-    [IsLocallyNoetherian U.scheme.left.obj]
+    [AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj]
 
 /-- **The comparison step of the proof of Stacks 0ENM, on a given neighbourhood.** The order
 of vanishing along a prime divisor `Z` of the image of a nonzero
@@ -214,3 +216,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,17 +56,19 @@ transform of `X` with respect to `c ≫ b` when `c ≫ b` is the blowup of `A` i
 * [Stacks Project, Tag 085U](https://stacks.math.columbia.edu/tag/085U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {A X A' A'' : AlgebraicSpaces B S hS} (f : X ⟶ A) (b : A' ⟶ A) (c : A'' ⟶ A')
 variable (Z : ClosedSubspaces B S hS A.obj) (Z' : ClosedSubspaces B S hS A'.obj)
 
@@ -924,3 +926,4 @@ theorem exists_iteratedStrictTransformSpace_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

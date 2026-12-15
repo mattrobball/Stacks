@@ -52,17 +52,19 @@ For the same reason the morphisms of quasi-coherent modules are built with
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedBaseChangePasting (transportNatTrans transportNatTrans_app)
 
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section BaseChange
 
@@ -237,7 +239,7 @@ open GroupoidInAlgebraicSpaces
 
 /-- **The square of a morphism of groupoids over the second projections of the spaces of
 composable pairs is cartesian**, as soon as the square over the target morphisms is. -/
-theorem _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.isPullback_secondArrow_compPairsMap
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.isPullback_secondArrow_compPairsMap
     (φ : Hom G G') (hpb : IsPullback φ.arrowsMap G.target G'.target φ.objectsMap) :
     IsPullback (secondArrow G) φ.compPairsMap φ.arrowsMap (secondArrow G') := by
   have houter := (AlgebraicSpaces.isPullback_fiberProduct B S hS G.source G.target).paste_horiz
@@ -248,7 +250,7 @@ theorem _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.isPullback_second
 
 /-- The rectangle formed by the composition laws followed by the source morphisms of a morphism
 of groupoids is cartesian as soon as the square over the target morphisms is. -/
-theorem _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.isPullback_comp_source_compPairsMap
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.isPullback_comp_source_compPairsMap
     (φ : Hom G G') (hpb : IsPullback φ.arrowsMap G.target G'.target φ.objectsMap) :
     IsPullback (G.comp ≫ G.source) φ.compPairsMap φ.objectsMap (G'.comp ≫ G'.source) := by
   rw [comp_comp_source G, comp_comp_source G']
@@ -273,7 +275,7 @@ private theorem mono_moduleBaseChangeApp_of_isPullback {X Y V V' : AlgebraicSpac
     (f : X ⟶ Y) (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
     {g : V' ⟶ Y} {g' : V ⟶ X} {f' : V ⟶ V'} (w : g' ≫ f = f' ≫ g) (hpb : IsPullback g' f' f g)
     (hg : IsFlat B S hS g.hom) (F : Modules.{u, u} B S hS X.obj
-        X.property) (hF : F.IsQuasicoherentOnSite) :
+        X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Mono (moduleBaseChangeApp f f' w F) :=
   @IsIso.mono_of_iso _ _ _ _ _ (flatBaseChangeZero B S hS f hqc hqs g f' g' w hpb hg F hF)
 
@@ -290,7 +292,7 @@ morphism `α` of a quasi-coherent module on `(U, R, s, t, c)` satisfies the cocy
 space of composable pairs of arrows, then so does `f_*α` on the space of composable pairs of
 arrows of `(U', R', s', t', c')`. -/
 theorem groupoidModulePushforwardTransition_cocycle
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (α : (modulePullback B S hS G.target).obj F ⟶ (modulePullback B S hS G.source).obj F)
     (hcocycle : groupoidPullbackTransition B S hS G F α G.comp =
       groupoidTransitionComposite B S hS G F α) :
@@ -317,7 +319,7 @@ theorem groupoidModulePushforwardTransition_cocycle
 
 /-- The rectangle formed by the unit arrows followed by the source morphisms of a morphism of
 groupoids is cartesian. -/
-theorem _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.isPullback_identityArrow_source
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Hom.isPullback_identityArrow_source
     (φ : Hom G G') :
     IsPullback (identityArrow G ≫ G.source) φ.objectsMap φ.objectsMap
       (identityArrow G' ≫ G'.source) := by
@@ -329,7 +331,7 @@ morphism `α` of a quasi-coherent module on `(U, R, s, t, c)` restricts along th
 the canonical identification, then so does `f_*α` along the unit arrow of
 `(U', R', s', t', c')`. -/
 theorem groupoidModulePushforwardTransition_unit
-    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS G.objects.obj G.objects.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (α : (modulePullback B S hS G.target).obj F ⟶ (modulePullback B S hS G.source).obj F)
     (hunit : groupoidPullbackTransition B S hS G F α (identityArrow G) =
       pullbackTransport F ((identityArrow_comp_target G).trans
@@ -483,3 +485,4 @@ end Groupoid
 end AlgebraicGeometry.Space
 
 end
+end Stacks

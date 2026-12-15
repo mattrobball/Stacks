@@ -39,7 +39,7 @@ trace on the smooth projective model.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -230,7 +230,7 @@ end Twist
 section Trace
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
 
 /-- **The trace of a constant sheaf under a semilinear automorphism of the curve.** Let
@@ -240,7 +240,7 @@ variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec
 theorem curveConstantModuleTrace_integralSelfMapCohomologyEndo_of_twist (s : C ⟶ C) [IsIso s]
     (τ : K ≃+* K) (hs : s ≫ q = q ≫ Spec.map (CommRingCat.ofHom τ.toRingHom))
     (E : ModuleCat.{u + 1} Λ) [Finite E]
-    (y : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (y : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) :
     curveConstantModuleTrace q Λ hn (hζ.map_of_injective τ.injective) E
         ((integralSelfMapCohomologyEndo Λ s
@@ -285,34 +285,34 @@ section Boundary
 variable {U : Scheme.{u}} (jC : U ⟶ C) [IsOpenImmersion jC]
   (hfin : ((Set.range jC.base)ᶜ).Finite)
 
-omit [IsCurve K q] [Smooth q] [IsProper q] [Fintype Λ] in
+omit [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] [Fintype Λ] in
 /-- The map on `H²` induced by the counit `j_! j^{-1} E_C ⟶ E_C`, written with the index `2` as a
 literal or as the cast of `2 : ℕ`. -/
 private theorem counitTwoIndex_apply (E : ModuleCat.{u + 1} Λ)
-    (z : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (z : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((etaleModuleRestriction.{u, 0} Λ jC).obj (etaleModuleConstantSheaf Λ E C)))) :
-    (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus 2).map
+    (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) 2)).map
             ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app
               ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))).hom z =
-    (((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+    (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
             ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app
               ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))).hom z := rfl
 
-omit [IsCurve K q] [Smooth q] [IsProper q] in
+omit [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] in
 /-- `Stacks.EtaleCohomology.curveExtensionByZeroConstantTrace` is the trace of `E_C` after the
 map `H²(C, j_!(E_U)) ⟶ H²(C, E_C)` induced by `j_! E_U ≅ j_! j^{-1} E_C ⟶ E_C`. -/
-theorem curveExtensionByZeroConstantTrace_apply [IsCurve K q] [Smooth q] [IsProper q]
+theorem curveExtensionByZeroConstantTrace_apply [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q]
     (E : ModuleCat.{u + 1} Λ) [Finite E]
-    (y : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (y : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) :
     curveExtensionByZeroConstantTrace q Λ hn hζ jC hfin E y =
       curveConstantModuleTrace q Λ hn hζ E
-        ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+        ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
           ((etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app
             ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))).hom
-          ((((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).map
+          ((((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
               (((etaleModuleInverseImageConstantIso.{u, 0} Λ jC).app E).symm.hom ≫
                 ((etaleModuleInverseImageRestrictionIso.{u, 0} Λ jC).app
@@ -332,7 +332,7 @@ theorem curveExtensionByZeroConstantTrace_integralSelfMapCohomologyEndo_of_twist
     (s : C ⟶ C) [IsIso s] (sq : IsPullback sU jC jC s) (τ : K ≃+* K)
     (hs : s ≫ q = q ≫ Spec.map (CommRingCat.ofHom τ.toRingHom))
     (E : ModuleCat.{u + 1} Λ) [Finite E]
-    (y : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (y : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) :
     curveExtensionByZeroConstantTrace q Λ hn (hζ.map_of_injective τ.injective) jC hfin E
@@ -354,7 +354,7 @@ theorem curveExtensionByZeroConstantTrace_integralSelfMapCohomologyEndo_of_twist
       (etaleModuleExtensionByZeroAdj.{u, 0} Λ jC).counit.app
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))
     (extensionByZeroConstantSelfMapTwist_comp_counit Λ E jC sU s sq) ((2 : ℕ) : ℤ)
-  rw [Functor.map_comp ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ))
+  rw [Functor.map_comp ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ)))
     ((etaleModuleExtensionByZero.{u, 0} Λ jC).map
         (((etaleModuleInverseImageConstantIso.{u, 0} Λ jC).app E).symm.hom ≫
           ((etaleModuleInverseImageRestrictionIso.{u, 0} Λ jC).app

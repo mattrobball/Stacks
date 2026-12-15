@@ -101,15 +101,17 @@ ideals of the restricted chart.
 * [Stacks Project, Tag 0GSU](https://stacks.math.columbia.edu/tag/0GSU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction map `Γ(X, U) ⟶ Γ(X, V)` between the coordinate rings of two nested affine
 opens of a scheme induces an open immersion `Spec Γ(X, V) ⟶ Spec Γ(X, U)`.
@@ -117,13 +119,13 @@ opens of a scheme induces an open immersion `Spec Γ(X, V) ⟶ Spec Γ(X, U)`.
 Indeed `Spec` of the restriction map is the inclusion `V ⟶ U` of open subschemes conjugated by
 the two canonical isomorphisms `U ≅ Spec Γ(X, U)` and `V ≅ Spec Γ(X, V)`, by
 `AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map`. -/
-theorem isOpenImmersion_SpecMap_presheaf_map {X : Scheme.{u}} {U V : X.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hle : V ≤ U) :
-    IsOpenImmersion (Spec.map (X.presheaf.map (homOfLE hle).op)) := by
-  have hsq : hV.isoSpec.hom ≫ Spec.map (X.presheaf.map (homOfLE hle).op) =
+theorem isOpenImmersion_SpecMap_presheaf_map {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hle : V ≤ U) :
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE hle).op)) := by
+  have hsq : hV.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE hle).op) =
       X.homOfLE hle ≫ hU.isoSpec.hom :=
-    Scheme.Opens.toSpecΓ_SpecMap_presheaf_map _ _ hle
-  rw [show Spec.map (X.presheaf.map (homOfLE hle).op) =
+    AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map _ _ hle
+  rw [show AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE hle).op) =
       hV.isoSpec.inv ≫ X.homOfLE hle ≫ hU.isoSpec.hom from (Iso.eq_inv_comp _).2 hsq]
   infer_instance
 
@@ -134,10 +136,10 @@ The restriction map `Γ(X, U) ⟶ Γ(X, V)` is flat, being the ring map of an op
 spectra by `AlgebraicGeometry.isOpenImmersion_SpecMap_presheaf_map`, and multiplication by a
 nonzerodivisor is injective on a flat module by
 `Module.Flat.isSMulRegular_of_nonZeroDivisors`. -/
-theorem IsAffineOpen.isRegular_presheaf_map_of_le {X : Scheme.{u}} {U V : X.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hle : V ≤ U) {f : Γ(X, U)} (hf : IsRegular f) :
+theorem IsAffineOpen.isRegular_presheaf_map_of_le {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hle : V ≤ U) {f : Γ(X, U)} (hf : IsRegular f) :
     IsRegular ((X.presheaf.map (homOfLE hle).op) f) := by
-  have hoi : IsOpenImmersion (Spec.map (X.presheaf.map (homOfLE hle).op)) :=
+  have hoi : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (X.presheaf.map (homOfLE hle).op)) :=
     isOpenImmersion_SpecMap_presheaf_map hU hV hle
   let := (X.presheaf.map (homOfLE hle).op).hom.toAlgebra
   have : Module.Flat ↑Γ(X, U) ↑Γ(X, V) := AlgebraicGeometry.Flat.SpecMap_iff.1 inferInstance
@@ -167,109 +169,109 @@ def restrictRepresentsIso (C : AffineChart S) (V : S.X.affineOpens)
     (hle : (V : S.X.Opens) ≤ (C.U : S.X.Opens))
     (E : CochainComplex (OXMod.{u, u} S.X.toRingedSpace) ℤ)
     (e : DerivedCategory.Q.obj
-        (((Scheme.Modules.restrictFunctor (C.U : S.X.Opens).ι).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor (C.U : S.X.Opens).ι).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj E) ≅
       DerivedCategory.Q.obj
-        (((tilde.functor Γ(S.X, C.U) ⋙
-          Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
+        (((AlgebraicGeometry.tilde.functor Γ(S.X, C.U) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj C.complex.toCochainComplex)) :
     DerivedCategory.Q.obj
-        (((Scheme.Modules.restrictFunctor (V : S.X.Opens).ι).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V : S.X.Opens).ι).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj E) ≅
       DerivedCategory.Q.obj
-        (((tilde.functor Γ(S.X, (V : S.X.Opens)) ⋙
-          Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapHomologicalComplex
+        (((AlgebraicGeometry.tilde.functor Γ(S.X, (V : S.X.Opens)) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj
           (C.complex.baseChange
             (S.X.presheaf.map (homOfLE hle).op).hom).toCochainComplex) := by
-  have hV : IsAffineOpen (V : S.X.Opens) := V.property
-  have hsq : hV.isoSpec.hom ≫ Spec.map (S.X.presheaf.map (homOfLE hle).op) =
+  have hV : AlgebraicGeometry.IsAffineOpen (V : S.X.Opens) := V.property
+  have hsq : hV.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (S.X.presheaf.map (homOfLE hle).op) =
       S.X.homOfLE hle ≫ C.U.property.isoSpec.hom :=
-    Scheme.Opens.toSpecΓ_SpecMap_presheaf_map _ _ hle
-  have hoi : IsOpenImmersion (Spec.map (S.X.presheaf.map (homOfLE hle).op)) :=
+    AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_presheaf_map _ _ hle
+  have hoi : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (S.X.presheaf.map (homOfLE hle).op)) :=
     isOpenImmersion_SpecMap_presheaf_map C.U.property hV hle
   -- restriction to `V` factors through restriction to the chart
-  have a₁ : (((Scheme.Modules.restrictFunctor (V : S.X.Opens).ι).mapHomologicalComplex
+  have a₁ : (((AlgebraicGeometry.Scheme.Modules.restrictFunctor (V : S.X.Opens).ι).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj E) ≅
-      ((Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.restrictFunctor (C.U : S.X.Opens).ι).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor (C.U : S.X.Opens).ι).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj E) :=
     ((Functor.mapHomologicalComplexCompIso
-      ((Scheme.Modules.restrictFunctorComp (S.X.homOfLE hle) (C.U : S.X.Opens).ι).symm ≪≫
-        Scheme.Modules.restrictFunctorCongr (S.X.homOfLE_ι hle))
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (S.X.homOfLE hle) (C.U : S.X.Opens).ι).symm ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (S.X.homOfLE_ι hle))
       (ComplexShape.up ℤ)).app E).symm
   -- the chart's tilde complex, with the two functors applied one at a time
-  have a₂ : (((tilde.functor Γ(S.X, C.U) ⋙
-          Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
+  have a₂ : (((AlgebraicGeometry.tilde.functor Γ(S.X, C.U) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj C.complex.toCochainComplex) ≅
-      ((Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
-        (((tilde.functor Γ(S.X, C.U)).mapHomologicalComplex
+        (((AlgebraicGeometry.tilde.functor Γ(S.X, C.U)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj C.complex.toCochainComplex) :=
     ((Functor.mapHomologicalComplexCompIso
-      (Iso.refl (tilde.functor Γ(S.X, C.U) ⋙
-        Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom))
+      (Iso.refl (AlgebraicGeometry.tilde.functor Γ(S.X, C.U) ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom))
       (ComplexShape.up ℤ)).app C.complex.toCochainComplex).symm
   -- restricting along `U ≅ Spec A` and then to `V` is restricting along `Spec (A ⟶ B)`
-  have a₃ : ∀ Y : CochainComplex (OXMod.{u, u} (Spec Γ(S.X, C.U)).toRingedSpace) ℤ,
-      ((Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
+  have a₃ : ∀ Y : CochainComplex (OXMod.{u, u} (AlgebraicGeometry.Spec Γ(S.X, C.U)).toRingedSpace) ℤ,
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj Y) ≅
-      ((Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.restrictFunctor
-          (Spec.map (S.X.presheaf.map (homOfLE hle).op))).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor
+          (AlgebraicGeometry.Spec.map (S.X.presheaf.map (homOfLE hle).op))).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj Y) := fun Y =>
     (Functor.mapHomologicalComplexCompIso
-        ((Scheme.Modules.restrictFunctorComp (S.X.homOfLE hle) C.U.property.isoSpec.hom).symm ≪≫
-          Scheme.Modules.restrictFunctorCongr hsq.symm ≪≫
-          Scheme.Modules.restrictFunctorComp hV.isoSpec.hom
-            (Spec.map (S.X.presheaf.map (homOfLE hle).op)))
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (S.X.homOfLE hle) C.U.property.isoSpec.hom).symm ≪≫
+          AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hsq.symm ≪≫
+          AlgebraicGeometry.Scheme.Modules.restrictFunctorComp hV.isoSpec.hom
+            (AlgebraicGeometry.Spec.map (S.X.presheaf.map (homOfLE hle).op)))
         (ComplexShape.up ℤ)).app Y ≪≫
       ((Functor.mapHomologicalComplexCompIso
-        (Iso.refl (Scheme.Modules.restrictFunctor
-            (Spec.map (S.X.presheaf.map (homOfLE hle).op)) ⋙
-          Scheme.Modules.restrictFunctor hV.isoSpec.hom))
+        (Iso.refl (AlgebraicGeometry.Scheme.Modules.restrictFunctor
+            (AlgebraicGeometry.Spec.map (S.X.presheaf.map (homOfLE hle).op)) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom))
         (ComplexShape.up ℤ)).app Y).symm
   -- the affine dictionary, and base change of the bounded complex
-  have a₄ : ((Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
+  have a₄ : ((AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.restrictFunctor
-          (Spec.map (S.X.presheaf.map (homOfLE hle).op))).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor
+          (AlgebraicGeometry.Spec.map (S.X.presheaf.map (homOfLE hle).op))).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj
-          (((tilde.functor Γ(S.X, C.U)).mapHomologicalComplex
+          (((AlgebraicGeometry.tilde.functor Γ(S.X, C.U)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj C.complex.toCochainComplex)) ≅
-      (((tilde.functor Γ(S.X, (V : S.X.Opens)) ⋙
-          Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
+      (((AlgebraicGeometry.tilde.functor Γ(S.X, (V : S.X.Opens)) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj
           (C.complex.baseChange
             (S.X.presheaf.map (homOfLE hle).op).hom).toCochainComplex) :=
-    ((Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).mapIso
       (Stacks.AffineTilde.restrictTildeComplexIso (S.X.presheaf.map (homOfLE hle).op)
           C.complex.toCochainComplex ≪≫
-        ((tilde.functor Γ(S.X, (V : S.X.Opens))).mapHomologicalComplex
+        ((AlgebraicGeometry.tilde.functor Γ(S.X, (V : S.X.Opens))).mapHomologicalComplex
           (ComplexShape.up ℤ)).mapIso
           (Stacks.Eta.DeterminantalIdeal.baseChangeCochainIso
             (S.X.presheaf.map (homOfLE hle).op).hom C.complex)) ≪≫
       (Functor.mapHomologicalComplexCompIso
-        (Iso.refl (tilde.functor Γ(S.X, (V : S.X.Opens)) ⋙
-          Scheme.Modules.restrictFunctor hV.isoSpec.hom))
+        (Iso.refl (AlgebraicGeometry.tilde.functor Γ(S.X, (V : S.X.Opens)) ⋙
+          AlgebraicGeometry.Scheme.Modules.restrictFunctor hV.isoSpec.hom))
         (ComplexShape.up ℤ)).app _
   -- restriction along `j` is exact, hence descends to the derived categories
   have step : ∀ K L : CochainComplex (OXMod.{u, u} (C.U : S.X.Opens).toScheme.toRingedSpace) ℤ,
       (DerivedCategory.Q.obj K ≅ DerivedCategory.Q.obj L) →
       (DerivedCategory.Q.obj
-          (((Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
+          (((AlgebraicGeometry.Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K) ≅
         DerivedCategory.Q.obj
-          (((Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
+          (((AlgebraicGeometry.Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj L)) := fun K L i =>
-    ((Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapDerivedCategoryFactors.app K).symm ≪≫
-      (Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapDerivedCategory.mapIso i ≪≫
-      (Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapDerivedCategoryFactors.app L
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapDerivedCategoryFactors.app K).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapDerivedCategory.mapIso i ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor (S.X.homOfLE hle)).mapDerivedCategoryFactors.app L
   exact DerivedCategory.Q.mapIso a₁ ≪≫ step _ _ (e ≪≫ DerivedCategory.Q.mapIso a₂) ≪≫
     DerivedCategory.Q.mapIso (a₃ _ ≪≫ a₄)
 
@@ -384,3 +386,4 @@ end ComplexAndDivisorSituation.AffineChart
 end AlgebraicGeometry
 
 end
+end Stacks

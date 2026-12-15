@@ -207,7 +207,7 @@ theorem gysinOfInvertibleFactorsThroughRationalEquivalence_iff_exists :
 fundamental cycle of the scheme-theoretic intersection `W ∩ D`. -/
 theorem gysinHomomorphismOnChowOfInvertible_mk_cycleAssociatedToClosedSubscheme
     (h : GysinOfInvertibleFactorsThroughRationalEquivalence C p k L s) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hle : ¬ Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinHomomorphismOnChowOfInvertible C p k L s h
@@ -228,7 +228,7 @@ The instance of Stacks 02S2 that `Stacks.Chow.properChowPushforward` requires is
 inclusion of `W` into the zero scheme being a closed immersion. -/
 theorem gysinHomomorphismOnChowOfInvertible_mk_of_le
     (h : GysinOfInvertibleFactorsThroughRationalEquivalence C p k L s) (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hle : Stacks.Divisors.zeroScheme X L s ≤ W) :
     gysinHomomorphismOnChowOfInvertible C p k L s h
@@ -249,7 +249,7 @@ subschemes of delta-dimension `k + 1`, its value is the class of the cycle whose
 `∑ n_j` times the Gysin component cycles of the `W_j`. -/
 theorem gysinHomomorphismOnChowOfInvertible_finsum
     (h : GysinOfInvertibleFactorsThroughRationalEquivalence C p k L s) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ j, IsIntegral (W j).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme)
     (hDim : ∀ j, schemeDeltaDimension C ((W j).subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C p (k + 1))

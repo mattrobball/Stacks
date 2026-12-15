@@ -60,13 +60,15 @@ decomposition is available on it.
 * [Stacks Project, Tag 00NW](https://stacks.math.columbia.edu/tag/00NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- **The sections of a coproduct of `r` copies of the structure sheaf on a slice are free of
 rank `r`.**  If the restriction of a module `H` on a ringed site to the slice at an object `A` is
@@ -93,8 +95,9 @@ theorem nonempty_basis_sections_of_isColimitCofanUnit (X : RingedSite.{u + 1, u,
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The forward direction of the rank form of Descent, Proposition 03DX (2).**  If an
@@ -114,7 +117,7 @@ theorem freeRankPresieve_mem_topology_of_isFiniteLocallyFreeOfRank
     (h : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) H r)
     (U : SmallEtale B S hS F) :
     Sieve.generate (fun (V : SmallEtale B S hS F) (_ : V ⟶ U) =>
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) ∧
         Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF V)
           (H.val.obj (op V)) r) ∈ SmallEtale.topology B S hS F U := by
   refine smallEtale_sieve_of_pointwise_covering B S hS F U _ fun z => ?_
@@ -134,3 +137,4 @@ theorem freeRankPresieve_mem_topology_of_isFiniteLocallyFreeOfRank
 end AlgebraicGeometry.Space
 
 end
+end Stacks

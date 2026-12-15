@@ -77,6 +77,7 @@ in a single universe `u`, following the `DifferentialGradedAlgebra` encoding of 
   graded algebra, and [Tag 09JI](https://stacks.math.columbia.edu/tag/09JI) for its cohomology.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -341,3 +342,4 @@ theorem cohomologyZeroMk_surjective (A : DifferentialGradedAlgebra R) :
 end DifferentialGradedAlgebra
 
 end
+end Stacks

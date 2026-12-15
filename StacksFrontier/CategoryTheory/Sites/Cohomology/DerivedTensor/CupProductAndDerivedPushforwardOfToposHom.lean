@@ -94,7 +94,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -103,7 +103,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-! ## The comparison `f_* ⟶ Rf_*` at the localization functor -/
 
@@ -276,7 +276,7 @@ every class argument of `naiveCupProduct_relativeCupProduct_of_instances`. -/
   of Tag 01D3, part (2) (a morphism of the underlying topoi with its structure map, no functor \
   between the underlying sites and no morphism-of-sites hypothesis), at RingedSite.{u, u, u}, \
   for all unbounded complexes K, M; the statement carries no hypothesis or class argument"]
-theorem naiveCupProduct_relativeCupProduct {X Y : RingedSite.{u, u, u}} (f : RingedToposHom X Y)
+theorem naiveCupProduct_relativeCupProduct {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedToposHom X Y)
     (K M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (canonicalDerivedTensorProduct Y.O).toTensor ((pushforwardComplex f).obj K)
           ((pushforwardComplex f).obj M) ≫

@@ -67,20 +67,22 @@ the report accompanying this file for the exact signature that is wanted.
 * [Stacks Project, Tag 03N0](https://stacks.math.columbia.edu/tag/03N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of a subset `W` of `E` under the canonical map
 `j : (E, 𝒪_X|_E) ⟶ Spec Γ(E, 𝒪_X|_E)` of Stacks 0API, as a subset of the scheme
 `Spec Γ(E, 𝒪_X|_E)`. -/
-def subsetΓSpecImage (X : Scheme.{u}) (E W : Set X) : Set (Spec (X.sectionsRingOnSubset E)) :=
+def subsetΓSpecImage (X : AlgebraicGeometry.Scheme.{u}) (E W : Set X) : Set (AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset X E))) :=
   (subsetLocallyRingedSpace X.toLocallyRingedSpace E).toΓSpec.base '' { x : E | (x : X) ∈ W }
 
 /-- **The image of an open under the canonical embedding of an intersection, as an open
@@ -91,22 +93,22 @@ opens of `X`, and `W ⊆ E` open in `X`, the image `j(W)` is an open subscheme o
 Openness is `AlgebraicGeometry.isOpen_image_toΓSpec_of_isOpen`, which is Stacks 0API's last
 assertion; this is that assertion packaged as an `AlgebraicGeometry.Scheme.Opens`, which is what
 the descent of opens along a faithfully flat ring map consumes. -/
-def subsetΓSpecOpens (X : Scheme.{u}) [IsIndQuasiAffine X] {I : Type v} [Nonempty I]
+def subsetΓSpecOpens (X : AlgebraicGeometry.Scheme.{u}) [IsIndQuasiAffine X] {I : Type v} [Nonempty I]
     (U : I → X.Opens) (hU : ∀ i, IsCompact (U i : Set X)) (E W : Set X)
     (hE : E = ⋂ i, (U i : Set X)) (hWE : W ⊆ E) (hW : IsOpen W) :
-    (Spec (X.sectionsRingOnSubset E)).Opens :=
+    (AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset X E))).Opens :=
   ⟨subsetΓSpecImage X E W, isOpen_image_toΓSpec_of_isOpen X U hU E W hE hWE hW⟩
 
 /-- The underlying set of `AlgebraicGeometry.subsetΓSpecOpens` is the image `j(W)`. -/
-lemma coe_subsetΓSpecOpens (X : Scheme.{u}) [IsIndQuasiAffine X] {I : Type v} [Nonempty I]
+lemma coe_subsetΓSpecOpens (X : AlgebraicGeometry.Scheme.{u}) [IsIndQuasiAffine X] {I : Type v} [Nonempty I]
     (U : I → X.Opens) (hU : ∀ i, IsCompact (U i : Set X)) (E W : Set X)
     (hE : E = ⋂ i, (U i : Set X)) (hWE : W ⊆ E) (hW : IsOpen W) :
-    (subsetΓSpecOpens X U hU E W hE hWE hW : Set (Spec (X.sectionsRingOnSubset E))) =
+    (subsetΓSpecOpens X U hU E W hE hWE hW : Set (AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset X E)))) =
       subsetΓSpecImage X E W := rfl
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-- **Step 5 of the proof of [Stacks, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 receives `j(W)` as an open subscheme of `Spec Γ(E, 𝒪_V|_E)`.**  Let `D` be a descent datum
@@ -118,12 +120,12 @@ image of `W` under the canonical map `j` of Stacks 0API is an open subscheme of
 Ind-quasi-affineness of `V` itself — which is what Stacks 0API asks for — is read off the
 morphism `V ⟶ X` by `AlgebraicGeometry.isIndQuasiAffine_of_isIndQuasiAffineHom_hom`, exactly as
 in the step-3 statements. -/
-theorem exists_opens_coe_eq_subsetΓSpecImage [IsAffine X] [IsIndQuasiAffineHom D.over.hom]
+theorem exists_opens_coe_eq_subsetΓSpecImage [AlgebraicGeometry.IsAffine X] [IsIndQuasiAffineHom D.over.hom]
     {I : Type v} [Nonempty I] (U : I → D.over.left.Opens)
     (hU : ∀ i, IsCompact (U i : Set D.over.left)) (E W : Set D.over.left)
     (hE : E = ⋂ i, (U i : Set D.over.left)) (hWE : W ⊆ E) (hW : IsOpen W) :
-    ∃ W₀ : (Spec (D.over.left.sectionsRingOnSubset E)).Opens,
-      (W₀ : Set (Spec (D.over.left.sectionsRingOnSubset E))) =
+    ∃ W₀ : (AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))).Opens,
+      (W₀ : Set (AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) =
         subsetΓSpecImage D.over.left E W := by
   have : IsIndQuasiAffine D.over.left := isIndQuasiAffine_of_isIndQuasiAffineHom_hom D.over
   exact ⟨subsetΓSpecOpens D.over.left U hU E W hE hWE hW,
@@ -136,3 +138,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

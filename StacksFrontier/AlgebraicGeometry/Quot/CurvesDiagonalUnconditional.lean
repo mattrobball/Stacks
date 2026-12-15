@@ -42,11 +42,13 @@ from Euler characteristics of the fibres, which are locally constant on `T` (Sta
 * [Stacks Project, Tag 0DSQ](https://stacks.math.columbia.edu/tag/0DSQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -86,3 +88,4 @@ theorem isSeparated_and_isRelativelyFinitePresentation_diagonal_curves :
 end AlgebraicGeometry
 
 end
+end Stacks

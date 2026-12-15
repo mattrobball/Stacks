@@ -57,12 +57,12 @@ distributing inside the geometry-free theorem, where the categories are abstract
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.Stacks.RingedSpaceModuleAdjunction HomologicalComplex
 open Stacks.TopSingleProjection Stacks.RepresentativeHomology Stacks.RepresentativeSingle
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 universe u
 
@@ -78,7 +78,7 @@ variable {C₁ C₂ : Type*} [Category C₁] [Category C₂] [Abelian C₁] [Abe
 `CategoryTheory.Functor.mapHomotopyCategorySingleFunctor` is the image in the homotopy category
 of the component of `HomologicalComplex.singleMapHomologicalComplex`. -/
 theorem mapHomotopyCategorySingleFunctor_hom_app_eq (n : ℤ) (M : C₁) :
-    (T.mapHomotopyCategorySingleFunctor n).hom.app M =
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T n)).hom.app M =
       (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map
         ((singleMapHomologicalComplex T (ComplexShape.up ℤ) n).hom.app M) := by
   have h1 : (HomotopyCategory.singleFunctorPostcompQuotientIso C₁ n).hom.app M = 𝟙 _ := rfl
@@ -86,7 +86,7 @@ theorem mapHomotopyCategorySingleFunctor_hom_app_eq (n : ℤ) (M : C₁) :
       ((CochainComplex.singleFunctor C₁ n).obj M) = 𝟙 _ := rfl
   have h3 : (HomotopyCategory.singleFunctorPostcompQuotientIso C₂ n).inv.app (T.obj M)
       = 𝟙 _ := rfl
-  dsimp only [Functor.mapHomotopyCategorySingleFunctor]
+  dsimp only [CategoryTheory.Functor.mapHomotopyCategorySingleFunctor]
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom,
     Functor.whiskerRight_app, Functor.associator_hom_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.associator_inv_app, Iso.symm_hom, h1, h2, h3]
@@ -128,7 +128,7 @@ followed by the identification of `Hᵈ` of a single complex. -/
 theorem homologyDerivedPullbackSingleMap_eq (M : SheafOfModules.{u} (structureSheafRing Y))
     (d : ℤ) :
     homologyDerivedPullbackSingleMap f M d =
-      (homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
+      (_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).map
               ((singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing Y)) d).hom.app M) ≫
             (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).app
@@ -154,26 +154,26 @@ theorem derivedPullbackTopDegreeIsoPullback_hom
     (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))) (d : ℤ)
     (hK : TStructure.t.IsLE K d) :
     (derivedPullbackTopDegreeIsoPullback f K d hK).hom =
-      (homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
+      (_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).map
             ((TStructure.t.truncGEπ d).app K ≫ (truncGEIsoSingleHomology K d hK).hom)) ≫
         homologyDerivedPullbackSingleMap f
-          ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d := by
+          ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d := by
   have h0 : (derivedPullbackTopDegreeIsoPullback f K d hK).hom =
-      ((homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
+      ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
             ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).map
               ((TStructure.t.truncGEπ d).app K)) ≫
-          (homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
+          (_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map
             ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).map
               (truncGEIsoSingleHomology K d hK).hom)) ≫
         homologyDerivedPullbackSingleMap f
-          ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d := rfl
+          ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d := rfl
   rw [h0]
   exact congrArg (fun z => z ≫ homologyDerivedPullbackSingleMap f
-      ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d)
-    ((congrArg ((homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map)
+      ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d)
+    ((congrArg ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map)
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback f).map_comp _ _)).trans
-      ((homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map_comp _ _)).symm
+      ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X)) d).map_comp _ _)).symm
 
 /-- For a representative `P` of `K` with no terms above `d`, the pullback of the cohomology
 class of `P`, carried through the inverse of the top-degree comparison and the derived-pullback
@@ -205,10 +205,10 @@ theorem representativeClass_comp_eq_mapHomology
         (ComplexShape.up ℤ)).obj P))
     ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).app
       ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj
-        ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K)))
+        ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K)))
     ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison f).naturality _)
     (homologyDerivedPullbackSingleMap f
-      ((homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d)
+      ((_root_.DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).obj K) d)
     (homologyDerivedPullbackSingleMap_eq f _ d)
     ((TStructure.t.truncGEπ d).app K ≫ (truncGEIsoSingleHomology K d hK).hom)
     (eq_truncGEπ_comp P d e (truncGEIsoSingleHomology K d hK)

@@ -44,9 +44,10 @@ objects. That is all three statements below need.
 * [Stacks Project, Tag 02SC](https://stacks.math.columbia.edu/tag/02SC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -55,21 +56,21 @@ namespace KZero
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 /-- The comparison homomorphism from `KZero 𝒜` to `CategoryTheory.GrothendieckGroup 𝒜`. -/
-def toGrothendieckGroup : KZero 𝒜 →+ GrothendieckGroup 𝒜 :=
-  lift (fun X => GrothendieckGroup.of X) fun _ hS => GrothendieckGroup.additivity hS
+def toGrothendieckGroup : KZero 𝒜 →+ CategoryTheory.GrothendieckGroup 𝒜 :=
+  lift (fun X => CategoryTheory.GrothendieckGroup.of X) fun _ hS => CategoryTheory.GrothendieckGroup.additivity hS
 
 @[simp]
 theorem toGrothendieckGroup_mk (X : 𝒜) :
-    toGrothendieckGroup (mk 𝒜 X) = GrothendieckGroup.of X :=
+    toGrothendieckGroup (mk 𝒜 X) = CategoryTheory.GrothendieckGroup.of X :=
   lift_mk _ _ X
 
 /-- The comparison homomorphism from `CategoryTheory.GrothendieckGroup 𝒜` to `KZero 𝒜`. -/
-def ofGrothendieckGroup : GrothendieckGroup 𝒜 →+ KZero 𝒜 :=
-  GrothendieckGroup.lift (mk 𝒜) fun _ hS => mk_of_shortExact _ hS
+def ofGrothendieckGroup : CategoryTheory.GrothendieckGroup 𝒜 →+ KZero 𝒜 :=
+  CategoryTheory.GrothendieckGroup.lift (mk 𝒜) fun _ hS => mk_of_shortExact _ hS
 
 @[simp]
 theorem ofGrothendieckGroup_of (X : 𝒜) :
-    ofGrothendieckGroup (GrothendieckGroup.of X) = mk 𝒜 X :=
+    ofGrothendieckGroup (CategoryTheory.GrothendieckGroup.of X) = mk 𝒜 X :=
   rfl
 
 /-- The two comparison homomorphisms compose to the identity of `KZero 𝒜`. -/
@@ -82,7 +83,7 @@ theorem ofGrothendieckGroup_toGrothendieckGroup (x : KZero 𝒜) :
 /-- Two objects have the same class in `KZero 𝒜` exactly when they have the same class in
 `CategoryTheory.GrothendieckGroup 𝒜`. -/
 theorem mk_eq_mk_iff_of_eq_of {X Y : 𝒜} :
-    mk 𝒜 X = mk 𝒜 Y ↔ GrothendieckGroup.of X = GrothendieckGroup.of Y := by
+    mk 𝒜 X = mk 𝒜 Y ↔ CategoryTheory.GrothendieckGroup.of X = CategoryTheory.GrothendieckGroup.of Y := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · simpa using congrArg toGrothendieckGroup h
   · simpa using congrArg ofGrothendieckGroup h
@@ -96,11 +97,11 @@ theorem mk_eq_mk_iff_exists_homology_iso {X Y : 𝒜} :
     mk 𝒜 X = mk 𝒜 Y ↔ ∃ (M : 𝒜) (φ ψ : M ⟶ M) (hφψ : φ ≫ ψ = 0) (hψφ : ψ ≫ φ = 0),
       Nonempty ((ShortComplex.mk φ ψ hφψ).homology ≅ X) ∧
         Nonempty ((ShortComplex.mk ψ φ hψφ).homology ≅ Y) :=
-  mk_eq_mk_iff_of_eq_of.trans GrothendieckGroup.of_eq_of_iff_exists_homology_iso
+  mk_eq_mk_iff_of_eq_of.trans CategoryTheory.GrothendieckGroup.of_eq_of_iff_exists_homology_iso
 
 /-- Every element of `K₀(𝒜)` is a difference `[X] - [Y]` of the classes of two objects. -/
 theorem exists_eq_mk_sub_mk (x : KZero 𝒜) : ∃ X Y : 𝒜, x = mk 𝒜 X - mk 𝒜 Y := by
-  obtain ⟨X, Y, hXY⟩ := GrothendieckGroup.exists_eq_of_sub_of (toGrothendieckGroup x)
+  obtain ⟨X, Y, hXY⟩ := CategoryTheory.GrothendieckGroup.exists_eq_of_sub_of (toGrothendieckGroup x)
   refine ⟨X, Y, ?_⟩
   have := congrArg ofGrothendieckGroup hXY
   rwa [ofGrothendieckGroup_toGrothendieckGroup, map_sub, ofGrothendieckGroup_of,
@@ -109,3 +110,4 @@ theorem exists_eq_mk_sub_mk (x : KZero 𝒜) : ∃ X Y : 𝒜, x = mk 𝒜 X - m
 end KZero
 
 end
+end Stacks

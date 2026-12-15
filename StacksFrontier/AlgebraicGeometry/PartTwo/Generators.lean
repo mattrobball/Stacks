@@ -38,7 +38,7 @@ section of the coborder ideal sheaf serves both presentations.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -68,7 +68,7 @@ theorem affineConormalIsoCotangent_eq_conormalAffineSectionsIsoCotangent {Z X : 
   have hle : i ⁻¹ᵁ V ≤ i.liftCoborder ⁻¹ᵁ (i.coborderRange.ι ⁻¹ᵁ V) :=
     le_of_eq (Stacks.Tag01R3PartTwo.preimage_eq_liftCoborder_preimage i V)
   have hA := affineConormalIsoCotangent_hom_pullbackSection i V hV I e he hle a y₀
-    (by rw [← Scheme.Hom.appLE_preimage_self i.coborderRange.ι V]; exact hy₀)
+    (by rw [← AlgebraicGeometry.Scheme.Hom.appLE_preimage_self i.coborderRange.ι V]; exact hy₀)
   have hB := Stacks.Tag01R3PartTwo.conormalAffineSectionsIsoCotangent_toCotangent
     i V hV I e he a y₀ hy₀
   rw [inv_apply_eq_of_hom_apply_eq _ hA, inv_apply_eq_of_hom_apply_eq _ hB]

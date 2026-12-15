@@ -75,15 +75,17 @@ carries `@[stacks 0578]` and
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum Topology
+open _root_.PrimeSpectrum _root_.Topology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The generic point of a fibre locus, unfolded.** Over a domain `D` the generic point `(0)` of
 `Spec D` lies in the fibre locus of a property `P` exactly when `P (T ⊗[D] K)` holds for every
@@ -138,7 +140,7 @@ theorem exists_basicOpen_subset_fibreLocus_iff_isConstructible
     · exact (hgood D T hgen).imp fun _ h => ⟨h.1, .inl h.2⟩
     · exact (hbad D T hgen).imp fun _ h => ⟨h.1, .inr h.2⟩
   · exact fun hconstr D T _ _ _ _ _ _ hgen =>
-      exists_ne_zero_basicOpen_subset_of_isConstructible (hconstr D T) hgen
+      Stacks.PrimeSpectrum.exists_ne_zero_basicOpen_subset_of_isConstructible (hconstr D T) hgen
 
 /-- **The affine case of Stacks 0578 at the generic point is the affine case of Stacks 0579.** The
 good half of the generic-fibre dichotomy for geometric reducedness — over a Noetherian domain `D`
@@ -165,3 +167,4 @@ theorem exists_basicOpen_subset_geometricallyReducedFibreLocus_iff_isConstructib
 end Algebra
 
 end
+end Stacks

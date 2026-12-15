@@ -30,17 +30,19 @@ visible there, the kernel check of
 runs into a deterministic timeout.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X : AlgebraicSpaces B S hS} (M : Modules.{u, u} B S hS X.obj X.property)
 
@@ -70,7 +72,7 @@ def pointBundleSection (T : BigFppfOver B S hS)
     (σ : (globalSectionsFunctor.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).obj M) :
     Γ(pointBundle B S hS M T k, ⊤) :=
-  Scheme.Modules.Hom.app (pointBundleIso B S hS M T k).inv ⊤ (pointGlobalSection B S hS M T k σ)
+  AlgebraicGeometry.Scheme.Modules.Hom.app (pointBundleIso B S hS M T k).inv ⊤ (pointGlobalSection B S hS M T k σ)
 
 /-- The defining equation of `AlgebraicGeometry.Space.pointBundleSection`: the read global section,
 carried to the opaque copy of the read module. -/
@@ -79,7 +81,7 @@ theorem pointBundleSection_def (T : BigFppfOver B S hS)
     (σ : (globalSectionsFunctor.{u + 1, u, u, u}
       (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).obj M) :
     pointBundleSection B S hS M T k σ =
-      Scheme.Modules.Hom.app (pointBundleIso B S hS M T k).inv ⊤
+      AlgebraicGeometry.Scheme.Modules.Hom.app (pointBundleIso B S hS M T k).inv ⊤
         (pointGlobalSection B S hS M T k σ) :=
   (rfl)
 
@@ -91,9 +93,9 @@ exported (`@[no_expose]`). -/
 def pointBundleComparison {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
     (k : representedAlgebraicSpace B S hS T ⟶ X) (k' : representedAlgebraicSpace B S hS T' ⟶ X)
     (e : representedMap B S hS h ≫ k = k') :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
       (pointBundle B S hS M T k) ⟶ pointBundle B S hS M T' k' :=
-  (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+  (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
       (pointBundleIso B S hS M T k).hom ≫ pointModuleComparison B S hS M h k k' e ≫
         (pointBundleIso B S hS M T' k').inv
 
@@ -103,7 +105,7 @@ theorem pointBundleComparison_def {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
     (k : representedAlgebraicSpace B S hS T ⟶ X) (k' : representedAlgebraicSpace B S hS T' ⟶ X)
     (e : representedMap B S hS h ≫ k = k') :
     pointBundleComparison B S hS M h k k' e =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           (pointBundleIso B S hS M T k).hom ≫ pointModuleComparison B S hS M h k k' e ≫
         (pointBundleIso B S hS M T' k').inv :=
   (rfl)
@@ -111,3 +113,4 @@ theorem pointBundleComparison_def {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

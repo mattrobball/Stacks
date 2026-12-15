@@ -1122,7 +1122,7 @@ which is cofinal, is the diagram; `A = colim A_i` is `Limits.ColimitPresentation
 `CommAlgCat R` over a filtered `J` whose colimit is computed on underlying sets, and the base
 change of `φ` is Mathlib's `Algebra.TensorProduct.map (AlgHom.id R _) φ`. Smooth is
 `RingHom.Smooth`, the source's Definition 00T2. See the module docstring."]
-public theorem exists_baseChange_smooth_of_colimitPresentation
+public theorem _root_.Stacks.RingHom.Smooth.exists_baseChange_smooth_of_colimitPresentation
     {R : Type u} [CommRing R] {J : Type w} [Category.{t} J] [IsFiltered J]
     {A : CommAlgCat.{v} R} (pres : ColimitPresentation J A)
     [PreservesColimit (pres.diag ⋙ forget₂ (CommAlgCat.{v} R) CommRingCat.{v})
@@ -1207,7 +1207,7 @@ This is the ring-theoretic content of Stacks 10.127.3 (a map out of a finitely
 presented/finite-type ring into a filtered colimit factors through a finite
 stage), specialised to the categorical colimit `colimit F` in `CommRingCat`. -/
 @[sga "3 VIB 10.0" "(i)"]
-theorem exists_descent_of_finiteType
+theorem _root_.Stacks.exists_descent_of_finiteType
     {I : Type u} [SmallCategory I] [IsFiltered I] (F : I ⥤ CommRingCat.{u})
     {A₀ : Type u} [CommRing A₀] [Algebra ℤ A₀] [Algebra.FiniteType ℤ A₀]
     (ι₀ : A₀ →+* (colimit F : CommRingCat.{u})) :
@@ -1298,7 +1298,7 @@ theorem exists_descent_of_finiteType
 /-- Given a scalar tower `A₀ → A_i → A`, an `A₀`-algebra `B₀`, and a model ring `B_i`
 that is `A_i`-isomorphic to the base change `A_i ⊗_{A₀} B₀`, the base change of
 `B₀` to `A` is `A`-isomorphic to the base change `B_i ⊗_{A_i} A` of `B_i`. -/
-theorem nonempty_algEquiv_tensorProduct_of_algEquiv (A₀ Ai A B₀ Bi : Type*)
+theorem _root_.Stacks.nonempty_algEquiv_tensorProduct_of_algEquiv (A₀ Ai A B₀ Bi : Type*)
     [CommRing A₀] [CommRing Ai] [CommRing A] [CommRing B₀] [CommRing Bi] [Algebra A₀ Ai]
     [Algebra A₀ A] [Algebra Ai A] [Algebra A₀ B₀] [Algebra Ai Bi] [IsScalarTower A₀ Ai A]
     (eBi : Bi ≃ₐ[Ai] Ai ⊗[A₀] B₀) :
@@ -1322,7 +1322,7 @@ theorem nonempty_algEquiv_tensorProduct_of_algEquiv (A₀ Ai A B₀ Bi : Type*)
 
 /-- If `B₀` is a smooth `A₀`-algebra and `Ai` is any `A₀`-algebra, then the canonical
 ring map `Ai → Ai ⊗[A₀] B₀`, `a ↦ a ⊗ 1` (`includeLeftRingHom`), is smooth. -/
-theorem smooth_includeLeftRingHom (A₀ Ai B₀ : Type*) [CommRing A₀] [CommRing Ai] [CommRing B₀]
+theorem _root_.Stacks.smooth_includeLeftRingHom (A₀ Ai B₀ : Type*) [CommRing A₀] [CommRing Ai] [CommRing B₀]
     [Algebra A₀ Ai] [Algebra A₀ B₀] [Algebra.Smooth A₀ B₀] :
     (Algebra.TensorProduct.includeLeftRingHom (R := A₀) (A := Ai) (B := B₀)).Smooth := by
   have hAi : (Algebra.TensorProduct.includeLeftRingHom (R := A₀) (A := Ai) (B := B₀)).toAlgebra
@@ -1343,7 +1343,7 @@ a commutative ring `B_i`, and a smooth ring map `g : A_i → B_i`, such that `B`
 isomorphic, as an `A`-algebra, to the base change `B_i ⊗_{A_i} A` of `B_i` along
 the structure map `ψ_i : A_i → A`. -/
 @[stacks 0CAQ]
-theorem smooth_descends_to_filtered_colimit
+theorem _root_.Stacks.smooth_descends_to_filtered_colimit
     {I : Type u} [SmallCategory I] [IsFiltered I] (F : I ⥤ CommRingCat.{u})
     (B : CommRingCat.{u}) (f : colimit F ⟶ B) :
     letI : Algebra (↑(colimit F) : Type u) (↑B : Type u) := f.hom.toAlgebra
@@ -1382,7 +1382,7 @@ theorem smooth_descends_to_filtered_colimit
   -- finite stage: there are `i` and `φ : A₀ → F.obj i` with `ψ_i ∘ φ = ι₀`.
   ----------------------------------------------------------------------------
   obtain ⟨i, φ, hφ⟩ :=
-    exists_descent_of_finiteType F (algebraMap A₀ (↑(colimit F) : Type u))
+    Stacks.exists_descent_of_finiteType F (algebraMap A₀ (↑(colimit F) : Type u))
   -- Register `φ : A₀ → A_i` as the `A₀`-algebra structure on `A_i = F.obj i`,
   -- so the base change `A_i ⊗[A₀] B₀` is well-formed.
   let algA₀Ai : Algebra A₀ (↑(F.obj i) : Type u) := φ.toAlgebra
@@ -1404,7 +1404,7 @@ theorem smooth_descends_to_filtered_colimit
       -- (Stacks 00TP / 00T2). Need: the `A_i`-algebra structure on `B_i` here
       -- matches the `g.hom.toAlgebra` one, and the `A₀`-algebra structure on
       -- `A_i` is `φ`.
-      exact @smooth_includeLeftRingHom A₀ (↑(F.obj i) : Type u) B₀ _ _ _
+      exact @Stacks.smooth_includeLeftRingHom A₀ (↑(F.obj i) : Type u) B₀ _ _ _
         algA₀Ai _ hB₀smooth
     · -- (3b) The `A`-algebra isomorphism `B ≃ₐ[A] B_i ⊗_{A_i} A`.
       -- Reduced to `nonempty_algEquiv_tensorProduct_of_algEquiv` (cancelBaseChange +
@@ -1435,7 +1435,7 @@ theorem smooth_descends_to_filtered_colimit
           ((↑(F.obj i) : Type u) ⊗[A₀] B₀) _ _ _ algAiBi Algebra.TensorProduct.leftAlgebra
           (RingEquiv.refl _) (fun _ => rfl)
       -- Apply the abstract lemma with `B_i` and its goal-matching `A_i`-algebra `algAiBi`.
-      have hcore := @nonempty_algEquiv_tensorProduct_of_algEquiv A₀ (↑(F.obj i) : Type u)
+      have hcore := @Stacks.nonempty_algEquiv_tensorProduct_of_algEquiv A₀ (↑(F.obj i) : Type u)
         (↑(colimit F) : Type u) B₀
         (↑(CommRingCat.of ((↑(F.obj i) : Type u) ⊗[A₀] B₀)) : Type u)
         _ _ _ _ _ algA₀Ai _ algAiA _ algAiBi ist eBi

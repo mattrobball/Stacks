@@ -40,16 +40,18 @@ in `StacksFrontier/AlgebraicGeometry/Spaces/AbsoluteNoetherianApproximation/Main
 * [Stacks Project, Tag 07ST](https://stacks.math.columbia.edu/tag/07ST)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
 
 namespace QuotientApproximation
 
@@ -64,12 +66,12 @@ noncomputable def isLimitConstPUnit {C : Type*} [Category C] (Y : C) :
 
 /-- **An object of the site quasi-compact and locally of finite type over `Spec ℤ` presents
 itself**, by the constant system of the trivial relation on it. -/
-noncomputable def ofRepresentable (Y : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Y)]
-    [LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Y))] :
+noncomputable def ofRepresentable (Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Y)]
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Y))] :
     QuotientApproximation hZ (yoneda.obj Y) :=
-  have := isMultiplicative_presheaf_surjective B (⊤_ Scheme.{u}) hZ
-  have := isMultiplicative_presheaf_etale B (⊤_ Scheme.{u}) hZ
+  have := isMultiplicative_presheaf_surjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have := isMultiplicative_presheaf_etale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
   { I := PUnit.{u + 1}
     E :=
       { obj := (Functor.const _).obj Y
@@ -84,10 +86,10 @@ noncomputable def ofRepresentable (Y : BigFppfOver B (⊤_ Scheme.{u}) hZ)
     hobj := fun _ => by
       simp only [Functor.const_obj_obj, Functor.const_obj_map, CategoryTheory.Functor.map_id]
       infer_instance
-    hcpt := fun _ => ‹CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Y)›
-    hlft := fun _ => ‹LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Y))›
-    hrel := fun _ => ‹CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Y)›
+    hcpt := fun _ => ‹CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Y)›
+    hlft := fun _ => ‹AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Y))›
+    hrel := fun _ => ‹CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Y)›
     cV := Cone.mk Y (𝟙 _)
     hV := isLimitConstPUnit _
     cR := Cone.mk Y (𝟙 _)
@@ -103,19 +105,19 @@ noncomputable def ofRepresentable (Y : BigFppfOver B (⊤_ Scheme.{u}) hZ)
     hsurj := MorphismProperty.id_mem _ _
     hetale := MorphismProperty.id_mem _ _ }
 
-omit [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)] in
+omit [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)] in
 /-- **The empty open subspace is presented** by the constant system on the empty scheme: the
 sheafified bottom subfunctor of an algebraic space is represented by the empty object of the
 site. -/
-theorem nonempty_sheafify_bot {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X) :
+theorem nonempty_sheafify_bot {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X) :
     Nonempty (QuotientApproximation hZ
-      ((⊥ : Subfunctor X).sheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ)).toFunctor) := by
-  let J := BigFppfOver.topology B (⊤_ Scheme.{u}) hZ
-  let E0 := BigFppfOver.initialObj B (⊤_ Scheme.{u}) hZ
-  have hE : B.Contains (∅ : Scheme.{u}) :=
+      ((⊥ : Subfunctor X).sheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).toFunctor) := by
+  let J := BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  let E0 := BigFppfOver.initialObj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+  have hE : B.Contains (∅ : AlgebraicGeometry.Scheme.{u}) :=
     lt_of_le_of_lt AlgebraicGeometry.Scheme.size_empty_le_aleph0 B.aleph0_lt_cutoff
-  have hbot : (⊥ : Sieve E0) ∈ BigFppfOver.topology B (⊤_ Scheme.{u}) hZ E0 := by
+  have hbot : (⊥ : Sieve E0) ∈ BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ E0 := by
     have hb : (⊥ : Sieve E0.left) ∈ B.topology E0.left :=
       AlgebraicGeometry.BigFppfSite.bot_mem_topology_obj_contains_empty B hE
     rw [BigFppfOver.topology, GrothendieckTopology.mem_over_iff]
@@ -125,7 +127,7 @@ theorem nonempty_sheafify_bot {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ �
   have hX' : Presieve.IsSheaf J X := (isSheaf_iff_isSheaf_of_type J X).mp hX.isSheaf
   have hI : Presieve.IsSheaf J I.toFunctor := bot.sheafify_isSheaf hX'
   have hEY : Presheaf.IsSheaf J (yoneda.obj E0) :=
-    (isAlgebraicSpace_yoneda B (⊤_ Scheme.{u}) hZ E0).isSheaf
+    (isAlgebraicSpace_yoneda B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ E0).isSheaf
   have hE' : Presieve.IsSheaf J (yoneda.obj E0) := (isSheaf_iff_isSheaf_of_type J _).mp hEY
   let eI : Sheaf J (Type u) := ⟨I.toFunctor, (isSheaf_iff_isSheaf_of_type J _).mpr hI⟩
   let eE : Sheaf J (Type u) := ⟨yoneda.obj E0, hEY⟩
@@ -149,11 +151,11 @@ theorem nonempty_sheafify_bot {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ �
       Types.isTerminalEquivUnique _ (Sheaf.isTerminalOfBotCover eI _ hbot)
     exact default
   let g : eE.obj ⟶ eI.obj := yonedaEquiv.symm x
-  have : CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj E0) :=
-    inferInstanceAs (CompactSpace (∅ : Scheme.{u}))
-  have : LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj E0)) :=
-    inferInstanceAs (LocallyOfFiniteType (terminal.from (∅ : Scheme.{u})))
+  have : CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj E0) :=
+    inferInstanceAs (CompactSpace (∅ : AlgebraicGeometry.Scheme.{u}))
+  have : AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj E0)) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (terminal.from (∅ : AlgebraicGeometry.Scheme.{u})))
   exact ⟨(ofRepresentable E0).ofIso ⟨g, f, hEunique _ _, hIunique _ _⟩⟩
 
 end QuotientApproximation
@@ -172,13 +174,13 @@ noncomputable def subfunctorPreimageIsoOfLE {C : Type*} [Category C] {F : C ⥤ 
 of étale quotients of finite type over `Spec ℤ`** (the proof of Stacks 07SU): descending
 induction along the stratification of Stacks 07ST, from the empty open subspace, by the problem
 step `AlgebraicGeometry.Space.QuotientApproximation.problemStep`. -/
-theorem nonempty_quotientApproximation {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X)
-    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X) :
+theorem nonempty_quotientApproximation {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X) :
     Nonempty (QuotientApproximation hZ X) := by
   obtain ⟨n, U, hn, hU0, hUn, hUopen, hUmono, T, V, f, hdata⟩ :=
-    exists_finiteFiltration_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ X hX hqc hqs
+    exists_finiteFiltration_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X hX hqc hqs
   have key : ∀ m, m ≤ n → Nonempty (QuotientApproximation hZ (U (n - m)).toFunctor) := by
     intro m
     induction m with
@@ -194,32 +196,32 @@ theorem nonempty_quotientApproximation {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)
       rw [← hp1] at AU
       set p := n - (m + 1)
       obtain ⟨_, hTpts, _, hVc, hVsep, hfsurj, hfet, hiso⟩ := hdata ⟨p, hpn⟩
-      have hXp : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (U p).toFunctor := (hUopen p hpn.le).1
-      have hXpqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (U p).toFunctor :=
-        isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ hXp hqs
-          (isQuasiSeparated_of_mono B (⊤_ Scheme.{u}) hZ (U p).ι inferInstance)
+      have hXp : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (U p).toFunctor := (hUopen p hpn.le).1
+      have hXpqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (U p).toFunctor :=
+        isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hXp hqs
+          (isQuasiSeparated_of_mono B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (U p).ι inferInstance)
       let U' : Subfunctor (U p).toFunctor := (U (p + 1)).preimage (U p).ι
-      have hU' : IsOpenSubspace B (⊤_ Scheme.{u}) hZ U' :=
-        isOpenSubspace_preimage B (⊤_ Scheme.{u}) hZ (U p).ι (U (p + 1)) hX hXp
+      have hU' : IsOpenSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U' :=
+        isOpenSubspace_preimage B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (U p).ι (U (p + 1)) hX hXp
           (hUopen (p + 1) (by omega))
       let AU' := AU.ofIso (subfunctorPreimageIsoOfLE (hUmono p hpn)).symm
-      have hinj := pointsMap_injective_of_mono B (⊤_ Scheme.{u}) hZ (U p).ι
-      have hU'pts : Set.range (pointsMap B (⊤_ Scheme.{u}) hZ U'.toFunctor U'.ι) =
-          pointsMap B (⊤_ Scheme.{u}) hZ (U p).toFunctor (U p).ι ⁻¹'
-            Set.range (pointsMap B (⊤_ Scheme.{u}) hZ (U (p + 1)).toFunctor (U (p + 1)).ι) := by
-        have h := preimage_image_pointsMap_of_isPullback B (⊤_ Scheme.{u}) hZ
-          (Subfunctor.isPullback_preimage (U p).ι (U (p + 1))) Set.univ
+      have hinj := pointsMap_injective_of_mono B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (U p).ι
+      have hU'pts : Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U'.toFunctor U'.ι) =
+          pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (U p).toFunctor (U p).ι ⁻¹'
+            Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (U (p + 1)).toFunctor (U (p + 1)).ι) := by
+        have h := preimage_image_pointsMap_of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+          (CategoryTheory.Subfunctor.isPullback_preimage (U p).ι (U (p + 1))) Set.univ
         simpa [Set.image_univ] using h.symm
-      have hUZ : Set.range (pointsMap B (⊤_ Scheme.{u}) hZ (T ⟨p, hpn⟩).toFunctor
+      have hUZ : Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (T ⟨p, hpn⟩).toFunctor
           (T ⟨p, hpn⟩).ι) =
-          (Set.range (pointsMap B (⊤_ Scheme.{u}) hZ U'.toFunctor U'.ι))ᶜ := by
-        have himg : (pointsMap B (⊤_ Scheme.{u}) hZ (U p).toFunctor (U p).ι) ''
-            Set.range (pointsMap B (⊤_ Scheme.{u}) hZ (T ⟨p, hpn⟩).toFunctor
+          (Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U'.toFunctor U'.ι))ᶜ := by
+        have himg : (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (U p).toFunctor (U p).ι) ''
+            Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (T ⟨p, hpn⟩).toFunctor
               (T ⟨p, hpn⟩).ι) =
-            Set.range (pointsMap B (⊤_ Scheme.{u}) hZ (T ⟨p, hpn⟩).toFunctor
+            Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (T ⟨p, hpn⟩).toFunctor
               ((T ⟨p, hpn⟩).ι ≫ (U p).ι)) := by
           rw [← Set.range_comp]
-          exact congrArg _ (funext fun z => (pointsMap_comp_apply B (⊤_ Scheme.{u}) hZ _ _ z).symm)
+          exact congrArg _ (funext fun z => (pointsMap_comp_apply B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ z).symm)
         rw [hU'pts, ← hinj.preimage_image (Set.range _), himg, hTpts]
         ext y
         simp
@@ -232,3 +234,4 @@ theorem nonempty_quotientApproximation {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

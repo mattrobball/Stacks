@@ -87,7 +87,7 @@ scheme of topological Krull dimension at most `d`, then `Hᵖ(X, ℱ) = 0` for e
 structure morphism of `X` is needed: the comparison of [Stacks, Tag 01F1] (1) identifies the
 cohomology with that of the underlying abelian sheaf, where the statement is Grothendieck's
 theorem on a Noetherian space. -/
-theorem isZero_hgroup_of_topologicalKrullDim_le {X : Scheme.{u}} [IsNoetherian X]
+theorem isZero_hgroup_of_topologicalKrullDim_le {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (F : X.Modules) {d p : ℕ} (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞)) (hp : d < p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p F) := by
   rw [Stacks.Cohomology.ModuleComparison.isZero_schemeHgroupTop_iff_subsingleton_sheafH]
@@ -99,7 +99,7 @@ by `𝒥ⁿ`.** By [Stacks, Tag 0EL1] the quotient is the direct image of its ow
 the closed immersion `V(𝒥ⁿ) ⟶ X`, and cohomology does not change along a closed immersion
 ([Stacks, Tag 02UV]); on `V(𝒥ⁿ)` the vanishing is Grothendieck's theorem. -/
 theorem isZero_hgroup_idealPowerQuotient {X : Scheme.{u}} (J : X.IdealSheafData) (n : ℕ)
-    (F : X.Modules) [F.IsQuasicoherent] [IsNoetherian ((J ^ n).subscheme)] {d p : ℕ}
+    (F : X.Modules) [F.IsQuasicoherent] [AlgebraicGeometry.IsNoetherian ((J ^ n).subscheme)] {d p : ℕ}
     (hdim : topologicalKrullDim ((J ^ n).subscheme) ≤ (d : WithBot ℕ∞)) (hp : d < p) :
     IsZero (Hgroup X.ringCatSheaf ⊤ p (Stacks.Algebraization.idealPowerQuotient J n F)) := by
   have hv : ((J ^ n).subschemeι).ker = J ^ n := Scheme.IdealSheafData.ker_subschemeι _
@@ -148,9 +148,9 @@ theorem support_pow_baseIdealSheaf_subset {A : Type u} [CommRing A] {X : Scheme.
 Noetherian because a closed immersion is affine with surjective comorphism, and quasi-compact
 because a closed subspace of a compact space is compact. -/
 theorem isNoetherian_of_isClosedImmersion {V X : Scheme.{u}} (v : V ⟶ X)
-    [IsClosedImmersion v] [IsNoetherian X] : IsNoetherian V :=
+    [IsClosedImmersion v] [AlgebraicGeometry.IsNoetherian X] : AlgebraicGeometry.IsNoetherian V :=
   have : IsLocallyNoetherian V :=
-    _root_.AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion v
+    isLocallyNoetherian_of_isClosedImmersion v
   have : CompactSpace V := v.isClosedEmbedding.compactSpace
   { }
 
@@ -179,7 +179,7 @@ open Stacks.Cohomology.FormalFunctions in
 the geometric half of the proof of [Stacks, Tag 02V7] over an affine Noetherian base: the two
 previous statements composed. -/
 theorem isZero_hgroup_idealPowerQuotient_baseIdealSheaf
-    {A : Type u} [CommRing A] {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A))
+    {A : Type u} [CommRing A] {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A))
     (m : Ideal A) [m.IsMaximal] (y : Spec (.of A)) (hy : y.asIdeal = m)
     (n : ℕ) (F : X.Modules) [F.IsQuasicoherent] {d p : ℕ}
     (hdim : topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞)) (hp : d < p) :

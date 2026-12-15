@@ -36,13 +36,15 @@ has the initial object `V ⟶ T`, so it is representably flat.
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The punctual ringed topos of a commutative ring `R`: the one-point ringed site
 `Stacks.PointRingedSite.site R` (one object, the trivial topology and the constant structure
@@ -106,11 +108,12 @@ include hT in
 morphism of sites. -/
 theorem isMorphismOfSites_toPointRingedTopos {R : CommRingCat.{u}}
     (φ : R ⟶ X.O.obj.obj (op T)) :
-    (toPointRingedTopos X φ).u.IsMorphismOfSites (pointRingedTopos R).J X.J :=
+    (CategoryTheory.Functor.IsMorphismOfSites (toPointRingedTopos X φ).u (pointRingedTopos R).J X.J) :=
   have : RepresentablyFlat (toPointRingedTopos X φ).u :=
     representablyFlat_const_of_isTerminal X hT R
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

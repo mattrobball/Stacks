@@ -57,15 +57,17 @@ with the size estimate, which is not part of any source statement.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An open subspace of a representable algebraic space is representable by a scheme of the
 site, by a monomorphism into the representing chart and of bounded size.** Let `r : yoneda.obj
@@ -83,9 +85,9 @@ theorem exists_siteObject_iso_mono_of_isOpenSubspace {U₀ : BigFppfOver B S hS}
     ∃ (V₀ : BigFppfOver B S hS) (v : V₀ ⟶ U₀) (e : yoneda.obj V₀ ≅ V.toFunctor),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map v) ∧
         Mono v ∧ e.hom ≫ V.ι = yoneda.map v ≫ r.hom ∧
-          ((BigFppfOver.toScheme B S hS).obj V₀).size ≤
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V₀)) ≤
             (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-              ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+              (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   -- base-change the inclusion `V.ι`, which is representable by open immersions, along `r`
   have hpb := hV.2.rep.isPullback r.hom
   have _ : IsIso (hV.2.rep.fst r.hom) := hpb.isIso_fst_of_isIso
@@ -102,3 +104,4 @@ theorem exists_siteObject_iso_mono_of_isOpenSubspace {U₀ : BigFppfOver B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

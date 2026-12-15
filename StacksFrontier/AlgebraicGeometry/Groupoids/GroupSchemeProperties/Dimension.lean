@@ -40,9 +40,10 @@ Equidimensionality transports along a homeomorphism by
 * [Stacks Project, Tag 045X](https://stacks.math.columbia.edu/tag/045X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace MonoidalCategory
   CartesianMonoidalCategory
 open Stacks.Groupoids
 open scoped CategoryTheory.MonObj
@@ -50,37 +51,38 @@ open scoped CategoryTheory.MonObj
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A group scheme over a field is the arrow scheme of a groupoid scheme whose object scheme is
 the spectrum of that field, namely the action groupoid of its trivial action on the final
 object.  Both structure morphisms of that groupoid scheme inherit the finite type condition. -/
-theorem exists_groupoidScheme_arrows_iso (k : Type u) [Field k] (G : Scheme.{u})
-    [G.Over (Spec (.of k))] [GrpObj (G.asOver (Spec (.of k)))]
-    [LocallyOfFiniteType (G ↘ Spec (.of k))] :
-    ∃ H : GroupoidScheme (Spec (.of k)), Nonempty (H.objects.left ≅ Spec (.of k)) ∧
+theorem exists_groupoidScheme_arrows_iso (k : Type u) [Field k] (G : AlgebraicGeometry.Scheme.{u})
+    [G.Over (AlgebraicGeometry.Spec (.of k))] [GrpObj (G.asOver (AlgebraicGeometry.Spec (.of k)))]
+    [AlgebraicGeometry.LocallyOfFiniteType (G ↘ AlgebraicGeometry.Spec (.of k))] :
+    ∃ H : GroupoidScheme (AlgebraicGeometry.Spec (.of k)), Nonempty (H.objects.left ≅ AlgebraicGeometry.Spec (.of k)) ∧
       Nonempty (H.arrows.left ≅ G) ∧
-      LocallyOfFiniteType H.source.left ∧ LocallyOfFiniteType H.target.left := by
-  let S := Spec (.of k)
+      AlgebraicGeometry.LocallyOfFiniteType H.source.left ∧ AlgebraicGeometry.LocallyOfFiniteType H.target.left := by
+  let S := AlgebraicGeometry.Spec (.of k)
   let Y : Over S := Over.mk (𝟙 S)
   let A : Over Y.left := G.asOver S
   let B : Over Y.left := 𝟙_ (Over Y.left)
-  have : LocallyOfFiniteType A.hom := by
-    change LocallyOfFiniteType (G ↘ Spec (.of k))
+  have : AlgebraicGeometry.LocallyOfFiniteType A.hom := by
+    change AlgebraicGeometry.LocallyOfFiniteType (G ↘ AlgebraicGeometry.Spec (.of k))
     infer_instance
   let _ : ModObj A B := ModObj.trivialAction A B
-  have h : LocallyOfFiniteType (Limits.pullback.snd A.hom B.hom) := inferInstance
+  have h : AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd A.hom B.hom) := inferInstance
   exact ⟨(groupoidSchemeOfAction Y A B).groupoid, ⟨Iso.refl _⟩,
     ⟨(Over.forget _).mapIso (MonoidalCategory.rightUnitor A)⟩, h, h⟩
 
 /-- **Stacks Project, Tag 045X.** A group scheme locally of finite type over a field is
 equidimensional. -/
 @[stacks 045X "equidimensionality", sga "3 VIA 2.4.1" "special case", sga "3 VIB 1.5"]
-theorem equidimensional_of_groupScheme (k : Type u) [Field k] (G : Scheme.{u})
-    [G.Over (Spec (.of k))] [GrpObj (G.asOver (Spec (.of k)))]
-    [LocallyOfFiniteType (G ↘ Spec (.of k))] :
-    Equidimensional G := by
+theorem equidimensional_of_groupScheme (k : Type u) [Field k] (G : AlgebraicGeometry.Scheme.{u})
+    [G.Over (AlgebraicGeometry.Spec (.of k))] [GrpObj (G.asOver (AlgebraicGeometry.Spec (.of k)))]
+    [AlgebraicGeometry.LocallyOfFiniteType (G ↘ AlgebraicGeometry.Spec (.of k))] :
+    TopologicalSpace.Equidimensional G := by
   obtain ⟨H, ⟨e₀⟩, ⟨e⟩, h, h⟩ := exists_groupoidScheme_arrows_iso k G
-  exact Equidimensional.of_homeomorph e.symm.hom.homeomorph
+  exact TopologicalSpace.Equidimensional.of_homeomorph e.symm.hom.homeomorph
     (GroupoidScheme.equidimensional_arrows H e₀)
 
 /-- **Stacks Project, Tag 045X.** The dimension of a group scheme locally of finite type over a
@@ -90,8 +92,8 @@ field is its dimension at every point. -/
   sga "3 VIB 1.2" "partial",
   sga "3 VIB 1.5"]
 theorem topologicalKrullDim_eq_topologicalKrullDimAt_of_groupScheme (k : Type u) [Field k]
-    (G : Scheme.{u}) [G.Over (Spec (.of k))] [GrpObj (G.asOver (Spec (.of k)))]
-    [LocallyOfFiniteType (G ↘ Spec (.of k))] (g : G) :
+    (G : AlgebraicGeometry.Scheme.{u}) [G.Over (AlgebraicGeometry.Spec (.of k))] [GrpObj (G.asOver (AlgebraicGeometry.Spec (.of k)))]
+    [AlgebraicGeometry.LocallyOfFiniteType (G ↘ AlgebraicGeometry.Spec (.of k))] (g : G) :
     topologicalKrullDim G = topologicalKrullDimAt G g := by
   obtain ⟨H, ⟨e₀⟩, ⟨e⟩, h, h⟩ := exists_groupoidScheme_arrows_iso k G
   have h := GroupoidScheme.topologicalKrullDim_arrows_eq_topologicalKrullDimAt H e₀ (e.inv g)
@@ -103,12 +105,13 @@ theorem topologicalKrullDim_eq_topologicalKrullDimAt_of_groupScheme (k : Type u)
 over a field, the dimension of the scheme is the Krull dimension of the local ring. -/
 @[stacks 045X "dimension at a closed point"]
 theorem topologicalKrullDim_eq_ringKrullDim_stalk_of_groupScheme (k : Type u) [Field k]
-    (G : Scheme.{u}) [G.Over (Spec (.of k))] [GrpObj (G.asOver (Spec (.of k)))]
-    [LocallyOfFiniteType (G ↘ Spec (.of k))] (g : G) (hg : IsClosed ({g} : Set G)) :
+    (G : AlgebraicGeometry.Scheme.{u}) [G.Over (AlgebraicGeometry.Spec (.of k))] [GrpObj (G.asOver (AlgebraicGeometry.Spec (.of k)))]
+    [AlgebraicGeometry.LocallyOfFiniteType (G ↘ AlgebraicGeometry.Spec (.of k))] (g : G) (hg : IsClosed ({g} : Set G)) :
     topologicalKrullDim G = ringKrullDim (G.presheaf.stalk g) := by
   rw [topologicalKrullDim_eq_topologicalKrullDimAt_of_groupScheme k G g,
-    topologicalKrullDimAt_eq_krullDimOfRing_stalk k G (G ↘ Spec (.of k)) g hg]
+    topologicalKrullDimAt_eq_krullDimOfRing_stalk k G (G ↘ AlgebraicGeometry.Spec (.of k)) g hg]
 
 end AlgebraicGeometry
 
 end
+end Stacks

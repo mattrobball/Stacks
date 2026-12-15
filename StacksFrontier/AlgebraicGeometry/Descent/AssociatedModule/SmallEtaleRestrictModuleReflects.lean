@@ -38,15 +38,17 @@ No `stacks` attribute is attached: this is a formal consequence of clause (2) of
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Restriction along the inclusion of the small Zariski site reflects isomorphisms between
 quasi-coherent modules on the small étale site.**  Each module is the associated module of its
@@ -54,7 +56,7 @@ restriction, by the counit of Descent, Proposition 03DX (2) at `τ = étale`, so
 the restrictions becomes one of the modules. -/
 theorem nonempty_iso_of_iso_restrictModule
     (G G' : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : G.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hG' : (SheafOfModules.IsQuasicoherentOnSite G'))
     (e : (restrictModule B S hS).obj G ≅ (restrictModule B S hS).obj G') :
     Nonempty (G ≅ G') := by
   have := isIso_counit B S hS G hG (isQuasicoherent_restrictModule B S hS G hG)
@@ -66,3 +68,4 @@ theorem nonempty_iso_of_iso_restrictModule
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

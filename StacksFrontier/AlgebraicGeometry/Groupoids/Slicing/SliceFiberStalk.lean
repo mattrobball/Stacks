@@ -75,17 +75,19 @@ point of a fibre is ever transported along an equality of base points.
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SlicePoint
 
-variable {Y : Scheme.{u}} {V : Y.Opens} (hV : IsAffineOpen V) {y : Y} (hy : y ∈ V)
+variable {Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {y : Y} (hy : y ∈ V)
   {b : Γ(Y, V)} (hb : b ∈ (hV.primeIdealOf ⟨y, hy⟩).asIdeal)
 
 include hb in
@@ -104,7 +106,7 @@ This is the point of the slice as *data*: the slicing lemma needs it to build th
 cannot be used there, the slice morphism having to be the specific one the chart computation of
 `SliceBaseChangeChart.lean` is about. -/
 public noncomputable def IsAffineOpen.slicePoint :
-    ↥(Spec (CommRingCat.of (↥Γ(Y, V) ⧸ Ideal.span {b}))) :=
+    ↥(AlgebraicGeometry.Spec (CommRingCat.of (↥Γ(Y, V) ⧸ Ideal.span {b}))) :=
   ⟨Ideal.map (Ideal.Quotient.mk (Ideal.span {b})) (hV.primeIdealOf ⟨y, hy⟩).asIdeal,
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
       (by rw [Ideal.mk_ker]; exact span_singleton_le_primeIdealOf hV hy hb)⟩
@@ -112,7 +114,7 @@ public noncomputable def IsAffineOpen.slicePoint :
 include hb in
 /-- The point of the slice lies over the prime of `y` in `Spec Γ(Y, V)`. -/
 public theorem IsAffineOpen.specMap_mk_slicePoint :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) (hV.slicePoint hy hb) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ((slicePoint hV hy hb)) =
       hV.primeIdealOf ⟨y, hy⟩ := by
   refine PrimeSpectrum.ext ?_
   change Ideal.comap (Ideal.Quotient.mk (Ideal.span {b}))
@@ -125,18 +127,18 @@ public theorem IsAffineOpen.specMap_mk_slicePoint :
 include hb in
 /-- **The point of a slice lies over the point the slice is cut at.** -/
 public theorem IsAffineOpen.sliceMap_slicePoint :
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
-        (hV.slicePoint hy hb) = y := by
-  rw [Scheme.Hom.comp_apply, hV.specMap_mk_slicePoint hy hb]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b}))) ≫ hV.fromSpec)
+        ((slicePoint hV hy hb)) = y := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, (specMap_mk_slicePoint hV hy hb)]
   exact hV.fromSpec_primeIdealOf ⟨y, hy⟩
 
 end SlicePoint
 
 section FiberStalk
 
-variable {T X Y Z : Scheme.{u}} (f : X ⟶ Y) (t : X ⟶ T) (gL : Z ⟶ T) (y : Y)
-  {U : (f.fiber y).Opens} (hU : IsAffineOpen U)
-  (hW : IsAffineOpen (pullback.snd gL (f.fiberι y ≫ t) ⁻¹ᵁ U))
+variable {T X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (t : X ⟶ T) (gL : Z ⟶ T) (y : Y)
+  {U : (f.fiber y).Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+  (hW : AlgebraicGeometry.IsAffineOpen (pullback.snd gL (f.fiberι y ≫ t) ⁻¹ᵁ U))
   (hsurj : Function.Surjective ((pullback.snd gL (f.fiberι y ≫ t)).app U).hom)
   {w : Γ(f.fiber y, U)}
   (hker : RingHom.ker ((pullback.snd gL (f.fiberι y ≫ t)).app U).hom = Ideal.span {w})
@@ -182,10 +184,11 @@ injective. -/
 public theorem fiberι_fiberBaseChangeIso_hom :
     (pullback.snd gL t ≫ f).fiberι y ((fiberBaseChangeIso f t gL y).hom z) =
       fiberBaseChangeToBaseChange f t gL y z := by
-  rw [← Scheme.Hom.comp_apply, fiberBaseChangeIso_hom_fiberι]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, fiberBaseChangeIso_hom_fiberι]
 
 end FiberStalk
 
 end AlgebraicGeometry
 
 end
+end Stacks

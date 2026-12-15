@@ -22,6 +22,7 @@ unchanged.  This is `Crystalline.Pair.formsTransportEquivalence`.
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -31,8 +32,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -48,7 +49,7 @@ variable (p : ℕ) {D : Type u} [CommRing D] {Ω₁ Ω₂ : Type u} [AddCommGrou
 `(1 ⊗ e) ∘ ∇`. -/
 def CompletedConnection.transportForms {M : Type u} [AddCommGroup M] [Module D M]
     (nabla : CompletedConnection p D Ω₁ d₁ M) : CompletedConnection p D Ω₂ d₂ M where
-  toFun m := ((AdicCompletion.map (pAdicIdeal (A := D) p)
+  toFun m := ((AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
     (LinearMap.lTensor M e.toLinearMap)).restrictScalars D) (nabla m)
   map_add' m n := by rw [nabla.map_add, _root_.map_add]
   leibniz' f m := by
@@ -60,7 +61,7 @@ def CompletedConnection.transportForms {M : Type u} [AddCommGroup M] [Module D M
 /-- The value of a transported connection. -/
 theorem CompletedConnection.transportForms_apply {M : Type u} [AddCommGroup M] [Module D M]
     (nabla : CompletedConnection p D Ω₁ d₁ M) (m : M) :
-    nabla.transportForms p e hd m = AdicCompletion.map (pAdicIdeal (A := D) p)
+    nabla.transportForms p e hd m = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (LinearMap.lTensor M e.toLinearMap) (nabla m) := rfl
 
 variable {ι₁ ι₂ : Type u} [Fintype ι₁] [DecidableEq ι₁] [Fintype ι₂] [DecidableEq ι₂]
@@ -99,9 +100,9 @@ theorem CompletedConnection.transportForms_symm {M : Type u} [AddCommGroup M] [M
 theorem horizontal_transportForms {M N : Type u} [AddCommGroup M] [Module D M] [AddCommGroup N]
     [Module D N] {nablaM : CompletedConnection p D Ω₁ d₁ M}
     {nablaN : CompletedConnection p D Ω₁ d₁ N} (f : M →ₗ[D] N)
-    (hf : ∀ m, nablaN (f m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (hf : ∀ m, nablaN (f m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map f (LinearMap.id (R := D) (M := Ω₁))) (nablaM m)) (m : M) :
-    nablaN.transportForms p e hd (f m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    nablaN.transportForms p e hd (f m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map f (LinearMap.id (R := D) (M := Ω₂)))
         (nablaM.transportForms p e hd m) := by
   simp only [CompletedConnection.transportForms_apply]
@@ -154,7 +155,7 @@ def Pair.transportFormsFunctor :
 theorem horizontal_id_of_eq {Ω : Type u} [AddCommGroup Ω] [Module D Ω] {d : D → Ω}
     {M : Type u} [AddCommGroup M] [Module D M] {nabla nabla' : CompletedConnection p D Ω d M}
     (h : nabla' = nabla) (m : M) :
-    nabla' (LinearMap.id (R := D) m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    nabla' (LinearMap.id (R := D) m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map LinearMap.id (LinearMap.id (R := D) (M := Ω))) (nabla m) := by
   subst h
   rw [TensorProduct.map_id, AdicCompletion.map_id]
@@ -206,3 +207,4 @@ end Transport
 end Crystalline
 
 end
+end Stacks

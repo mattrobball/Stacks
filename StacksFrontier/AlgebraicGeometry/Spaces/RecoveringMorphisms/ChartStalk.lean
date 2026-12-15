@@ -29,13 +29,15 @@ into a fibre product of charts are pairs of germs.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The scheme-level factorization of a morphism into a chart scheme through an open containing
 its image. -/
@@ -44,7 +46,7 @@ def schemeLiftToOpen {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V : SmallEtale
     (w : T ⟶ V.obj.left) (h : Set.range ((BigFppfOver.toScheme B S hS).map w) ⊆ O) :
     (BigFppfOver.toScheme B S hS).obj T ⟶ O.toScheme :=
   AlgebraicGeometry.IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map w)
-    (by rwa [Scheme.Opens.range_ι])
+    (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι])
 
 /-- The factorization `schemeLiftToOpen` composed with the inclusion of the open is the original
 morphism. -/
@@ -141,7 +143,7 @@ theorem exists_chartStalkMap_eq_of_cover (V : SmallEtale B S hS Y.obj) {U : Smal
         rintro _ ⟨z, rfl⟩
         refine hi ⟨((BigFppfOver.toScheme B S hS).map k'.hom.left).base z, ?_⟩
         simp only [ObjectProperty.FullSubcategory.comp_hom, CostructuredArrow.comp_left,
-          Functor.map_comp, Scheme.Hom.comp_apply] }
+          Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] }
   have hT : T ∈ SmallEtale.topology B S hS X.obj U := by
     refine smallEtale_sieve_of_pointwise_covering B S hS X.obj U T fun z ↦ ?_
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.1 (hO z)
@@ -154,7 +156,7 @@ theorem exists_chartStalkMap_eq_of_cover (V : SmallEtale B S hS Y.obj) {U : Smal
     · rintro _ ⟨w, rfl⟩
       change ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map
         (chartOpenRestrictionHom B S hS X.obj U O') ≫ c.val)).base w ∈ O i
-      rw [Functor.map_comp, Scheme.Hom.comp_apply, hk]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hk]
       exact w.property
     · rw [hk]
       rfl
@@ -262,7 +264,7 @@ theorem chartStalk_prod_ext (V V' : SmallEtale B S hS Y.obj)
   have : Presheaf.IsLocallyInjective (SmallEtale.topology B S hS X.obj) φ :=
     Presheaf.isLocallyInjective_of_injective _ φ hinj
   apply (sitePt x).toPresheafFiber_map_injective φ
-  refine Functor.prodObjMk_ext (P := (sitePt x).presheafFiber (A := Type u)) ?_ ?_
+  refine CategoryTheory.Functor.prodObjMk_ext (P := (sitePt x).presheafFiber (A := Type u)) ?_ ?_
   · rwa [← types_comp_apply ((sitePt x).presheafFiber.map φ), ← Functor.map_comp,
       ← types_comp_apply ((sitePt x).presheafFiber.map φ), ← Functor.map_comp, prod.lift_fst]
   · rwa [← types_comp_apply ((sitePt x).presheafFiber.map φ), ← Functor.map_comp,
@@ -288,8 +290,8 @@ instance mono_toScheme_chartOpenRestrictionHom (V : SmallEtale B S hS Y.obj)
     Mono ((BigFppfOver.toScheme B S hS).map
         (chartOpenRestrictionHom B S hS Y.obj V O).hom.left) := by
   have h : (BigFppfOver.toScheme B S hS).map (chartOpenRestrictionHom B S hS Y.obj V O).hom.left =
-      Scheme.Opens.ι O := chartOpenRestrictionHom_toScheme B S hS Y.obj V O
-  have : Mono (Scheme.Opens.ι O) := AlgebraicGeometry.IsOpenImmersion.mono _
+      AlgebraicGeometry.Scheme.Opens.ι O := chartOpenRestrictionHom_toScheme B S hS Y.obj V O
+  have : Mono (AlgebraicGeometry.Scheme.Opens.ι O) := AlgebraicGeometry.IsOpenImmersion.mono _
   rw [h]
   exact this
 
@@ -352,3 +354,4 @@ theorem exists_rep_of_chartStalkMap_eq {V V' P : SmallEtale B S hS Y.obj} (j : V
     rwa [Category.assoc, Category.assoc]
 
 end AlgebraicGeometry.Space
+end Stacks

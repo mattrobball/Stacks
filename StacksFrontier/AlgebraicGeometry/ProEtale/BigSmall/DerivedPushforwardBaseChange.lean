@@ -44,10 +44,11 @@ shriek along the composition functor of sites, whose exactness is Tag 04BH.
 * [Stacks Project, Tag 0F68](https://stacks.math.columbia.edu/tag/0F68)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Functor
 open CategoryTheory.Sites
 
 attribute [local instance] HasDerivedCategory.standard
@@ -55,6 +56,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u})
 variable {T' T S' S : B.Scheme}
@@ -78,7 +80,7 @@ attribute [local instance] preservesBinaryBiproducts_of_preservesBinaryProducts
 
 public noncomputable instance bigCocontPush_additive {X Y : B.Scheme} (a : X ⟶ Y) :
     (bigCocontPush B a).Additive := by
-  let := ((Over.map a).sheafAdjunctionPullbackCocontinuous AddCommGrpCat.{u + 1}
+  let := ((CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (Over.map a) AddCommGrpCat.{u + 1})
     (BigProetaleOver.topology B X.obj X.property)
     (BigProetaleOver.topology B Y.obj Y.property)).isRightAdjoint
   exact Functor.additive_of_preservesBinaryBiproducts _
@@ -102,14 +104,14 @@ private noncomputable def bigCocontPushForgetIso {X Y : B.Scheme} (a : X ⟶ Y) 
       sheafCompose (BigProetaleOver.topology B X.obj X.property)
           (forget AddCommGrpCat.{u + 1}) ⋙
         (bigProetaleMorphism B X Y a).pushforward :=
-  isoWhiskerRight ((Over.mapPullbackAdj a).sheafPushforwardCocontinuousIso
-      AddCommGrpCat.{u + 1})
+  isoWhiskerRight ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj a))
+      AddCommGrpCat.{u + 1}))
       (sheafCompose (BigProetaleOver.topology B Y.obj Y.property)
         (forget AddCommGrpCat.{u + 1})) ≪≫
     isoWhiskerLeft
       (sheafCompose (BigProetaleOver.topology B X.obj X.property)
         (forget AddCommGrpCat.{u + 1}))
-      ((Over.mapPullbackAdj a).sheafPushforwardCocontinuousIso (Type (u + 1))).symm
+      ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj a)) (Type (u + 1)))).symm
 
 private noncomputable def abelianBaseChangeIso (h : IsPullback g' f' f g) :
     bigCocontPush B f ⋙ restriction g ≅ restriction g' ⋙ smallBaseChangePush B f' := by
@@ -179,7 +181,7 @@ private lemma complexDerivedUnit_isIso [IsGrothendieckAbelian.{w} A]
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (.up ℤ))]
     (I : CochainComplex A ℤ) [I.IsKInjective] :
     IsIso ((complexDerivedUnit F RF α).app I) := by
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (F.mapHomotopyCategory (.up ℤ) ⋙ DerivedCategory.Qh) exists_kInjectiveResolution).2
       DerivedCategory.Qh RF α I inferInstance
   dsimp [complexDerivedUnit]
@@ -287,9 +289,9 @@ private noncomputable def bigInverseImageIso {X Y : B.Scheme} (q : X ⟶ Y) :
     (isoWhiskerLeft
       (sheafCompose (BigProetaleOver.topology B Y.obj Y.property)
         (forget AddCommGrpCat.{u + 1}))
-      (F.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1))
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous F (Type (u + 1))
         (BigProetaleOver.topology B X.obj X.property)
-        (BigProetaleOver.topology B Y.obj Y.property)))
+        (BigProetaleOver.topology B Y.obj Y.property))))
 
 private lemma bigInverseImage_isKInjective {X Y : B.Scheme} (q : X ⟶ Y)
     (I : CochainComplex (BigAb B Y) ℤ) [I.IsKInjective] :
@@ -414,3 +416,4 @@ public theorem nonempty_derivedPushforward_bigSmall_baseChange_iso
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

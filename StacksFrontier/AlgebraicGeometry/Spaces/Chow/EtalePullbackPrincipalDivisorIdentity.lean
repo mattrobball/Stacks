@@ -79,13 +79,15 @@ below. Those files are not edited here; the correction is recorded in this docst
 * [Stacks Project, Tag 0EQ2](https://stacks.math.columbia.edu/tag/0EQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -154,18 +156,18 @@ theorem componentPushforwardCoeff_eq_apply_closureImage
   obtain ⟨Wobj, b, hWaff, hbet, w0, hw0⟩ := exists_affine_etale_chart_at_point D.site D.base
     D.base_mem X hX.1 ξ
   set W : SmallEtale D.site D.base D.base_mem X := ⟨CostructuredArrow.mk b, hbet⟩ with hWdef
-  have : IsAffine (chartScheme W) := hWaff
-  have : IsAffine W.obj.left.left.obj := hWaff
-  have hNW : IsLocallyNoetherian (chartScheme W) :=
+  have : AlgebraicGeometry.IsAffine (chartScheme W) := hWaff
+  have : AlgebraicGeometry.IsAffine W.obj.left.left.obj := hWaff
+  have hNW : AlgebraicGeometry.IsLocallyNoetherian (chartScheme W) :=
     isLocallyNoetherian_chartScheme_of_isGood D sX hX W
-  have : IsLocallyNoetherian W.obj.left.left.obj := hNW
-  have hredY : IsReduced
+  have : AlgebraicGeometry.IsLocallyNoetherian W.obj.left.left.obj := hNW
+  have hredY : AlgebraicGeometry.IsReduced
       (chartScheme (etaleChartComp D.site D.base D.base_mem hetale W)) :=
     isReduced_chartScheme_of_isIntegralSpace hY.1 hintY _
-  have : IsReduced W.obj.left.left.obj := hredY
-  have : IsAffine (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj := hWaff
-  have : IsReduced (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj := hredY
-  have : IsLocallyNoetherian
+  have : AlgebraicGeometry.IsReduced W.obj.left.left.obj := hredY
+  have : AlgebraicGeometry.IsAffine (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj := hWaff
+  have : AlgebraicGeometry.IsReduced (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj := hredY
+  have : AlgebraicGeometry.IsLocallyNoetherian
       (etaleChartComp D.site D.base D.base_mem hetale W).obj.left.left.obj := hNW
   -- the point of the chart over `ξ`
   set w : chartScheme W := pointsEquivScheme D.site D.base D.base_mem Wobj w0 with hwdef
@@ -372,3 +374,4 @@ theorem etalePullbackPrincipalDivisorCycle_apply_eq_componentPushforwardCoeff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

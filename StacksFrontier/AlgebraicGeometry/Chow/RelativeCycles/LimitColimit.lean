@@ -61,9 +61,9 @@ namespace Stacks.Chow
 
 /-- The vertex of a cone of schemes, read at an index, is the vertex: it inherits being
 Noetherian. -/
-instance isNoetherian_const_obj {I : Type*} [Category I] (X : Scheme.{u}) [IsNoetherian X]
-    (i : I) : IsNoetherian (((Functor.const I).obj X).obj i) :=
-  inferInstanceAs (IsNoetherian X)
+instance isNoetherian_const_obj {I : Type*} [Category I] (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    (i : I) : AlgebraicGeometry.IsNoetherian (((Functor.const I).obj X).obj i) :=
+  inferInstanceAs (AlgebraicGeometry.IsNoetherian X)
 
 section Maps
 
@@ -75,7 +75,7 @@ variable {I : Type*} [Category I] (D : I ⥤ Scheme.{u}) (c : Cone D) {i₀ : I}
 theorem isPullback_limitStage (a : Over i₀) :
     IsPullback (pullback.lift (pullback.fst _ _) (pullback.snd f₀ (c.π.app i₀) ≫ c.π.app a.left)
         (by rw [pullback.condition, Category.assoc, c.w a.hom]) :
-        pullback f₀ (c.π.app i₀) ⟶ pullback f₀ (D.map a.hom))
+        Limits.pullback f₀ (c.π.app i₀) ⟶ Limits.pullback f₀ (D.map a.hom))
       (pullback.snd f₀ (c.π.app i₀)) (pullback.snd f₀ (D.map a.hom)) (c.π.app a.left) := by
   refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback _ _)
   rw [pullback.lift_fst, c.w a.hom]
@@ -86,13 +86,13 @@ along `S_b ⟶ S_a`, for stages `m : b ⟶ a` over `i₀`. -/
 theorem isPullback_transitionStage {a b : Over i₀} (m : b ⟶ a) :
     IsPullback (pullback.lift (pullback.fst _ _) (pullback.snd f₀ (D.map b.hom) ≫ D.map m.left)
         (by rw [pullback.condition, Category.assoc, ← D.map_comp, Over.w m]) :
-        pullback f₀ (D.map b.hom) ⟶ pullback f₀ (D.map a.hom))
+        Limits.pullback f₀ (D.map b.hom) ⟶ Limits.pullback f₀ (D.map a.hom))
       (pullback.snd f₀ (D.map b.hom)) (pullback.snd f₀ (D.map a.hom)) (D.map m.left) := by
   refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback _ _)
   rw [pullback.lift_fst, ← D.map_comp, Over.w m]
   exact IsPullback.of_hasPullback _ _
 
-variable [LocallyOfFiniteType f₀] (r : ℕ) [∀ i, IsNoetherian (D.obj i)] [IsNoetherian c.pt]
+variable [LocallyOfFiniteType f₀] (r : ℕ) [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)] [AlgebraicGeometry.IsNoetherian c.pt]
 
 /-- The map `z(X_a/S_a, r) ⟶ z(X/S, r)` for a stage `a ≥ i₀`: base change of relative cycles
 along the projection `S ⟶ S_a`, read on `X = X₀ ×_{S₀} S`. -/
@@ -136,7 +136,7 @@ theorem limitMap_eq_of_baseChangeFamily_eq (a : Over i₀)
     (h : baseChangeFamily (pullback.snd f₀ (D.map a.hom)) (c.π.app a.left) r αₐ = fun s =>
       fiberCycleRestrict (pullback.snd f₀ (c.π.app i₀))
         (pullback.snd (pullback.snd f₀ (D.map a.hom)) (c.π.app a.left))
-        (limitComparison D c a.hom f₀) (limitComparison_snd D c a.hom f₀) s r (α.val s)) :
+        (AlgebraicGeometry.limitComparison D c a.hom f₀) (AlgebraicGeometry.limitComparison_snd D c a.hom f₀) s r (α.val s)) :
     limitMap D c f₀ r a αₐ = α := by
   apply Subtype.ext
   rw [limitMap_apply]
@@ -144,10 +144,10 @@ theorem limitMap_eq_of_baseChangeFamily_eq (a : Over i₀)
   simp only [baseChangeFamilyOfIsPullback]
   rw [h, fiberCycleRestrict_fiberCycleRestrict]
   refine fiberCycleRestrict_eq_self _ _ _ (pullback.hom_ext ?_ ?_) s r _
-  · rw [Category.assoc, limitComparison_fst, ← Category.assoc, IsPullback.isoPullback_hom_fst,
+  · rw [Category.assoc, AlgebraicGeometry.limitComparison_fst, ← Category.assoc, IsPullback.isoPullback_hom_fst,
       Category.id_comp]
     exact pullback.lift_fst _ _ _
-  · rw [Category.assoc, limitComparison_snd, IsPullback.isoPullback_hom_snd, Category.id_comp]
+  · rw [Category.assoc, AlgebraicGeometry.limitComparison_snd, IsPullback.isoPullback_hom_snd, Category.id_comp]
 
 /-- Two successive maps `X ×_Z A₃ ⟶ X ×_Z A₂ ⟶ X ×_Z A₁` induced by `A₃ ⟶ A₂ ⟶ A₁` compose to the
 map induced by the composite. -/
@@ -233,7 +233,7 @@ along the projections `S ⟶ S_a` is a colimit in the category of abelian groups
 @[stacks 0H5D]
 theorem nonempty_isColimit_relativeCyclesCocone {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ Scheme.{u}) [∀ {i j : I} (v : i ⟶ j), IsAffineHom (D.map v)]
-    [∀ i, IsNoetherian (D.obj i)] (c : Cone D) (hc : IsLimit c) [IsNoetherian c.pt] {i₀ : I}
+    [∀ i, AlgebraicGeometry.IsNoetherian (D.obj i)] (c : Cone D) (hc : IsLimit c) [AlgebraicGeometry.IsNoetherian c.pt] {i₀ : I}
     {X₀ : Scheme.{u}} (f₀ : X₀ ⟶ D.obj i₀) [LocallyOfFiniteType f₀] [QuasiCompact f₀] (r : ℕ) :
     Nonempty (IsColimit (relativeCyclesCocone D c f₀ r)) := by
   have : ReflectsColimit (relativeCyclesDiagram D f₀ r) (forget AddCommGrpCat.{u}) :=

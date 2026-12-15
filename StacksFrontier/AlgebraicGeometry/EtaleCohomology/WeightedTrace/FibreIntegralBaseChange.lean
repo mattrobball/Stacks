@@ -72,6 +72,7 @@ locally quasi-finite and that the section is supported on a closed subscheme fin
 * [Stacks Project, Tag 0F6M](https://stacks.math.columbia.edu/tag/0F6M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -79,10 +80,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section LevelOpens
 
-variable {U U' : Scheme.{u}}
+variable {U U' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The level sets of a pulled-back section are the preimages of the level sets.** For
 `p : U' ⟶ U` and a locally constant `s : U → ℤ`, the locus in `U'` where `s ∘ p` takes the value
@@ -95,19 +97,19 @@ public theorem levelOpens_preimage (p : U' ⟶ U) {s : U → ℤ} (hs : IsLocall
 /-- The weight of a level set, transported along the restriction of `p`, is the weight of the
 preimage level set. This is `AlgebraicGeometry.morphismRestrict_ι` read as an equality of
 functions on points. -/
-public theorem weight_comp_morphismRestrict {X : Scheme.{u}} (p : U' ⟶ U) (h : U ⟶ X)
+public theorem weight_comp_morphismRestrict {X : AlgebraicGeometry.Scheme.{u}} (p : U' ⟶ U) (h : U ⟶ X)
     (W : U.Opens) (w : X → ℤ) :
     (w ∘ ⇑(W.ι ≫ h)) ∘ ⇑(p ∣_ W) = w ∘ ⇑((p ⁻¹ᵁ W).ι ≫ (p ≫ h)) := by
-  have hmr : ⇑((p ∣_ W) ≫ W.ι) = ⇑((p ⁻¹ᵁ W).ι ≫ p) := by rw [morphismRestrict_ι]
+  have hmr : ⇑((p ∣_ W) ≫ W.ι) = ⇑((p ⁻¹ᵁ W).ι ≫ p) := by rw [AlgebraicGeometry.morphismRestrict_ι]
   funext x
-  simp only [Function.comp_apply, Scheme.Hom.comp_apply]
+  simp only [Function.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact congrArg (fun y => w (h y)) (congrFun hmr x)
 
 end LevelOpens
 
 section Squares
 
-variable {U U' V V' : Scheme.{u}}
+variable {U U' V V' : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Restricting a cartesian square to an open of the target of its top map.** Given a cartesian
 square with top map `p : U' ⟶ U` and an open `W ⊆ U`, the square with top map `p ∣_ W`, left map
@@ -116,7 +118,7 @@ restriction square of `p` along `W` on top of the given square. -/
 public theorem isPullback_morphismRestrict_comp {p : U' ⟶ U} {π : U ⟶ V} {π' : U' ⟶ V'}
     {g : V' ⟶ V} (sq : IsPullback p π' π g) (W : U.Opens) :
     IsPullback (p ∣_ W) ((p ⁻¹ᵁ W).ι ≫ π') (W.ι ≫ π) g :=
-  (isPullback_morphismRestrict p W).paste_vert sq
+  (AlgebraicGeometry.isPullback_morphismRestrict p W).paste_vert sq
 
 /-- **The square on level sets is cartesian.** If `U'` is the fibre product of `U` and `V'` over
 `V`, then the level set `{s ∘ p = n}` in `U'` is the fibre product of the level set `{s = n}` in
@@ -132,7 +134,7 @@ end Squares
 
 section BaseChange
 
-variable {X U U' V V' Z : Scheme.{u}}
+variable {X U U' V V' Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Base change for the weighted fibre sum over a single level set.** For `n ≠ 0` the level set
 `{s = n}` is finite over `V`, so it has finite fibres and Stacks 0F39 applies to it. This is the
@@ -140,15 +142,15 @@ step that the whole base-change statement for the fibre integral is assembled fr
 `π` itself has no finite fibres, and 0F39 cannot be applied to it. -/
 public theorem separableDegreeWeightedFiberSum_levelOpens_comp_of_isPullback {h : U ⟶ X}
     {π : U ⟶ V} {π' : U' ⟶ V'} {p : U' ⟶ U} {g : V' ⟶ V} (sq : IsPullback p π' π g) (w : X → ℤ)
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
-    (hs' : IsLocallyConstant (s ∘ ⇑p)) (i : Z ⟶ U) [IsClosedImmersion i]
-    (hZ : IsFinite (i ≫ π)) (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base)
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
+    (hs' : IsLocallyConstant (s ∘ ⇑p)) (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i]
+    (hZ : AlgebraicGeometry.IsFinite (i ≫ π)) (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base)
     {n : ℤ} (hn : n ≠ 0) :
     separableDegreeWeightedFiberSum ((levelOpens hs n).ι ≫ π)
         (w ∘ ⇑((levelOpens hs n).ι ≫ h)) ∘ ⇑g =
       separableDegreeWeightedFiberSum ((levelOpens hs' n).ι ≫ π')
         (w ∘ ⇑((levelOpens hs' n).ι ≫ (p ≫ h))) := by
-  have hfin : IsFinite ((levelOpens hs n).ι ≫ π) := isFinite_levelOpens_comp hs i hZ hsupp hn
+  have hfin : AlgebraicGeometry.IsFinite ((levelOpens hs n).ι ≫ π) := isFinite_levelOpens_comp hs i hZ hsupp hn
   have hfibres : ∀ v : V, ((⇑((levelOpens hs n).ι ≫ π)) ⁻¹' {v}).Finite :=
     fun v => ((levelOpens hs n).ι ≫ π).finite_preimage_singleton v
   have key := separableDegreeWeightedFiberSum_comp_of_isPullback ((levelOpens hs n).ι ≫ π)
@@ -164,9 +166,9 @@ integral on `U ⟶ V`, pulled back along `g`, is the summand indexed by `n` of t
 `U' ⟶ V'`. For `n = 0` both summands vanish; for `n ≠ 0` this is Stacks 0F39 on the level set. -/
 public theorem fibreIntegralTerm_comp_of_isPullback {h : U ⟶ X} {π : U ⟶ V} {π' : U' ⟶ V'}
     {p : U' ⟶ U} {g : V' ⟶ V} (sq : IsPullback p π' π g) (w : X → ℤ)
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
-    (hs' : IsLocallyConstant (s ∘ ⇑p)) (i : Z ⟶ U) [IsClosedImmersion i]
-    (hZ : IsFinite (i ≫ π)) (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) (n : ℤ) :
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
+    (hs' : IsLocallyConstant (s ∘ ⇑p)) (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i]
+    (hZ : AlgebraicGeometry.IsFinite (i ≫ π)) (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) (n : ℤ) :
     fibreIntegralTerm h π w hs n ∘ ⇑g = fibreIntegralTerm (p ≫ h) π' w hs' n := by
   rcases eq_or_ne n 0 with rfl | hn
   · funext v'
@@ -188,9 +190,9 @@ transformation of presheaves of abelian groups, which is what Stacks 0GKG assemb
 `Tr_{f, w}` out of. -/
 public theorem fibreIntegral_comp_of_isPullback {h : U ⟶ X} {π : U ⟶ V} {π' : U' ⟶ V'}
     {p : U' ⟶ U} {g : V' ⟶ V} (sq : IsPullback p π' π g) (w : X → ℤ)
-    [LocallyOfFiniteType π] [LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
-    (hs' : IsLocallyConstant (s ∘ ⇑p)) (i : Z ⟶ U) [IsClosedImmersion i]
-    (hZ : IsFinite (i ≫ π)) (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) :
+    [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.LocallyQuasiFinite π] {s : U → ℤ} (hs : IsLocallyConstant s)
+    (hs' : IsLocallyConstant (s ∘ ⇑p)) (i : Z ⟶ U) [AlgebraicGeometry.IsClosedImmersion i]
+    (hZ : AlgebraicGeometry.IsFinite (i ≫ π)) (hsupp : ∀ x : U, s x ≠ 0 → x ∈ Set.range i.base) :
     fibreIntegral h π w hs ∘ ⇑g = fibreIntegral (p ≫ h) π' w hs' := by
   funext v'
   change (∑ᶠ n : ℤ, fibreIntegralTerm h π w hs n (g v')) =
@@ -203,3 +205,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

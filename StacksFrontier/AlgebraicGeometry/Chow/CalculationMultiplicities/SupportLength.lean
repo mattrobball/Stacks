@@ -42,6 +42,7 @@ Localization at a point `q` is `Localization.AtPrime q.asIdeal` acting on
 
 @[expose] public section
 
+namespace Stacks
 open scoped Pointwise
 
 namespace AlgebraicGeometry
@@ -227,3 +228,4 @@ public lemma minimal_support_eq_nonclosed {R M : Type*} [CommRing R] [IsLocalRin
   exact (not_lt_of_ge (show b ≤ a from (hle b.val).trans (heq ▸ hqa))) hab
 
 end AlgebraicGeometry
+end Stacks

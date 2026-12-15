@@ -102,9 +102,10 @@ algebraic stacks — into scope, and the unqualified name then resolves to that 
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -159,11 +160,11 @@ theorem flat_schemeMap_completeLocalRestriction :
   have : IsLocallyNoetherian U.left := LocallyOfFiniteType.isLocallyNoetherian U.hom
   have he : Flat (Spec.map (CommRingCat.ofHom e.toRingHom)) :=
     Flat.SpecMap_iff.mpr (RingHom.Flat.of_bijective e.bijective)
-  have hc : Flat (U.left.fromSpecCompletedLocalRing u₀) :=
+  have hc : Flat ((AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing U.left u₀)) :=
     AlgebraicGeometry.Scheme.flat_fromSpecCompletedLocalRing u₀
   have hcomp : Flat (Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-      U.left.fromSpecCompletedLocalRing u₀) := Flat.comp _ _
-  have hdef : U.left.fromSpecCompletedLocalRing u₀ =
+      (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing U.left u₀)) := Flat.comp _ _
+  have hdef : (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing U.left u₀) =
       Spec.map (CommRingCat.ofHom (algebraMap (U.left.presheaf.stalk u₀)
         (AlgebraicGeometry.Scheme.completedLocalRing U.left u₀))) ≫
         U.left.fromSpecStalk u₀ := rfl
@@ -204,7 +205,7 @@ theorem isEffective_and_objectMorphism_completion_factors
             D.𝒳.val.val.p xR.obj).symm ≫ D.𝒳.val.val.p.map r).left.hom ≫
           eqToHom (congrArg Over.left hx)) =
         Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-          U.left.fromSpecCompletedLocalRing u₀ ∧
+          (AlgebraicGeometry.Scheme.fromSpecCompletedLocalRing U.left u₀) ∧
       Nonempty (objectMorphism D.B D.S D.hS D.𝒳.val
           (Functor.Fiber.mk (a := xR.obj.obj) rfl) ≅
         schemeFibredCategoryMap D.B D.S D.hS (D.𝒳.val.val.p.map r) ≫
@@ -314,3 +315,4 @@ theorem exists_flat_isVersalRingAt_completion_of_isVersalAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

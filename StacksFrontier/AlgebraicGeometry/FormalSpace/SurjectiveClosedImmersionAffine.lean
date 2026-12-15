@@ -22,13 +22,15 @@ affine. It follows from
 * [Stacks Project, Tag 07VS](https://stacks.math.columbia.edu/tag/07VS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic space over `S` receiving a surjective closed immersion from an object of the site
 with affine underlying scheme is affine. -/
@@ -40,3 +42,4 @@ theorem isAffineOfSurjectiveClosedImmersion : IsAffineOfSurjectiveClosedImmersio
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

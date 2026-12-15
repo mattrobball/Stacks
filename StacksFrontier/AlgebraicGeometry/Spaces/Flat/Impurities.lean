@@ -97,19 +97,21 @@ to form the condition, because weak association is defined for every module.
 * [Stacks Project, Tag 0CV0](https://stacks.math.columbia.edu/tag/0CV0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0CV6.** The standing situation for impurities: a finite type, decent morphism
 `f : X ⟶ Y` of algebraic spaces over `S`, a finite type quasi-coherent module `F` on the
 source, and a point `y` of the target. -/
 @[stacks 0CV6]
-structure PrePureSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure PrePureSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The source algebraic space. -/
   X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   /-- The target algebraic space. -/
@@ -129,13 +131,13 @@ structure PrePureSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
   /-- The module is of finite type. -/
   [moduleFiniteType : SheafOfModules.IsFiniteTypeOnSite F]
   /-- The module is quasi-coherent. -/
-  [moduleQuasicoherent : F.IsQuasicoherentOnSite]
+  [moduleQuasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)]
   /-- The chosen point of the target. -/
   y : points B S hS Y
 
 attribute [instance] PrePureSituation.moduleFiniteType PrePureSituation.moduleQuasicoherent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0CV7.** The diagram from which an impurity is defined: a scheme `T` with a
 morphism `g : T ⟶ Y` to the target, a specialization `t' ⤳ t` in `T` whose specialized point
@@ -282,3 +284,4 @@ end Impurity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

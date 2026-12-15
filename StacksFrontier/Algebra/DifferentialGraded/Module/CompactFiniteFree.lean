@@ -167,9 +167,10 @@ sums that `D(A, d)` has.
   sequences and their graded splittings.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -592,8 +593,8 @@ theorem isCompactObject_of_retract_isFiniteFreeAsGradedModule
         ((toHomotopyCategory A).obj P ⟶ (toHomotopyCategory A).obj M) → _))
     (i : E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P)
     (r : (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P ⟶ E) (hir : i ≫ r = 𝟙 E) :
-    IsCompactObject.{u} E :=
-  isCompactObject_of_retract
+    CategoryTheory.IsCompactObject.{u} E :=
+  CategoryTheory.isCompactObject_of_retract
     (isCompactObject_q_of_isFinite A (isFinite_of_isFiniteFreeAsGradedModule hP) hD) i r hir
 
 /-! ### Tag 09RB, the corrected implication from compactness to a finite free model -/
@@ -635,7 +636,7 @@ assembled into the tag's corrected equivalence,
 [Stacks, Tag 09RB]. -/
 theorem exists_retract_isFiniteFreeAsGradedModule_of_isCompactObject
     (A : DifferentialGradedAlgebra.{u, u} R) (E : derivedCategory' A)
-    (hE : IsCompactObject.{u} E) :
+    (hE : CategoryTheory.IsCompactObject.{u} E) :
     ∃ P : DifferentialGradedModule.{u, u, u} A, IsFiniteFreeAsGradedModule P ∧
       (∀ M : DifferentialGradedModule.{u, u, u} A, Function.Bijective
         (((quasiIsomorphisms' A).Q).map :
@@ -779,7 +780,7 @@ and `DifferentialGradedModule.isCompactObject_of_retract_isFiniteFreeAsGradedMod
 of `DifferentialGradedModule.isCompactObject_tfae_exists_retract`, [Stacks, Tag 09RB]. -/
 theorem isCompactObject_iff_exists_retract_isFiniteFreeAsGradedModule
     (A : DifferentialGradedAlgebra.{u, u} R) (E : derivedCategory' A) :
-    IsCompactObject.{u} E ↔
+    CategoryTheory.IsCompactObject.{u} E ↔
       ∃ P : DifferentialGradedModule.{u, u, u} A, IsFiniteFreeAsGradedModule P ∧
         (∀ M : DifferentialGradedModule.{u, u, u} A, Function.Bijective
           (((quasiIsomorphisms' A).Q).map :
@@ -837,7 +838,7 @@ the source's (2) as printed ⟹ (1). The boundedness of A is not needed and is d
 theorem isCompactObject_tfae_exists_retract
     (A : DifferentialGradedAlgebra.{u, u} R) (E : derivedCategory' A) :
     List.TFAE
-      [IsCompactObject.{u} E,
+      [CategoryTheory.IsCompactObject.{u} E,
         ∃ P : DifferentialGradedModule.{u, u, u} A, IsFiniteFreeAsGradedModule P ∧
           (∀ M : DifferentialGradedModule.{u, u, u} A, Function.Bijective
             (((quasiIsomorphisms' A).Q).map :
@@ -859,17 +860,18 @@ theorem isCompactObject_tfae_exists_retract
             (((quasiIsomorphisms' A).Q).map :
               ((toHomotopyCategory A).obj P ⟶ (toHomotopyCategory A).obj M) → _)) ∧
           Nonempty (E ≅ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj P)) →
-        IsCompactObject.{u} E) := by
-  refine ⟨?_, fun ⟨P, hP, _, hD, ⟨e⟩⟩ => isCompactObject_of_iso e
+        CategoryTheory.IsCompactObject.{u} E) := by
+  refine ⟨?_, fun ⟨P, hP, _, hD, ⟨e⟩⟩ => CategoryTheory.isCompactObject_of_iso e
     (isCompactObject_q_of_isFinite A hP hD)⟩
   tfae_have 1 → 2 := (isCompactObject_iff_exists_retract_isFiniteFreeAsGradedModule A E).1
   tfae_have 2 → 3 := fun ⟨P, hP, hD, i, r, hir⟩ =>
     ⟨P, isFinite_of_isFiniteFreeAsGradedModule hP,
       isProjectiveAsGradedModule_of_isFiniteFreeAsGradedModule hP, hD, i, r, hir⟩
   tfae_have 3 → 1 := fun ⟨P, hP, _, hD, i, r, hir⟩ =>
-    isCompactObject_of_retract (isCompactObject_q_of_isFinite A hP hD) i r hir
+    CategoryTheory.isCompactObject_of_retract (isCompactObject_q_of_isFinite A hP hD) i r hir
   tfae_finish
 
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -83,8 +83,8 @@ attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_s
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
 
 variable (Λ : Type (u + 1)) [CommRing Λ] [IsNoetherianRing Λ]
 
@@ -125,7 +125,7 @@ attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFinite
 scheme a constructible sheaf of `Λ`-modules is a quotient of a finite direct sum of the sheaves
 `j_! Λ` at affine étale `X`-schemes, whose kernel is again such a quotient: the kernel of a map
 between constructible sheaves is constructible (Stacks 03RZ). -/
-theorem exists_finitePresentation_extensionByZeroConstant {X : Scheme.{u}} [IsNoetherian X]
+theorem exists_finitePresentation_extensionByZeroConstant {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (F : EtaleModules.{u, u + 1} Λ X) (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (n : ℕ) (W : Fin n → Scheme.{u}) (e : ∀ k, W k ⟶ X) (_ : ∀ k, Etale (e k))
       (_ : ∀ k, IsAffine (W k)) (p : (∐ fun k => extensionByZeroConstant Λ (e k)) ⟶ F) (_ : Epi p)
@@ -180,38 +180,38 @@ attribute [local instance] AlgebraicGeometry.IntegralLimitPresentation.indexPreo
 /-- If `c : Y ⟶ Z` is universally closed with integral image, `s : Z ⟶ X` is finite and the
 residue field extension of `π = c ≫ s` at the generic point of `Y` is separable, then the image
 of `Y` in `Z` is generically finite étale onto its image in `X`. -/
-theorem isGenericallyFiniteEtaleOntoImage_imageι_comp {X Y Z : Scheme.{u}} [IsNoetherian X]
-    [IsIntegral Y] (c : Y ⟶ Z) (s : Z ⟶ X) [IsFinite s] [UniversallyClosed c]
-    [IsIntegral c.image] {π : Y ⟶ X} (hcs : c ≫ s = π)
+theorem isGenericallyFiniteEtaleOntoImage_imageι_comp {X Y Z : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsIntegral Y] (c : Y ⟶ Z) (s : Z ⟶ X) [IsFinite s] [UniversallyClosed c]
+    [AlgebraicGeometry.IsIntegral c.image] {π : Y ⟶ X} (hcs : c ≫ s = π)
     (hsep : letI := (π.residueFieldMap (genericPoint Y)).hom.toAlgebra
       Algebra.IsSeparable (X.residueField (π (genericPoint Y))) (Y.residueField (genericPoint Y))) :
-    IsGenericallyFiniteEtaleOntoImage (c.imageι ≫ s) := by
+    AlgebraicGeometry.IsGenericallyFiniteEtaleOntoImage (c.imageι ≫ s) := by
   let f₁ := c.imageι ≫ s
   have htf : c.toImage ≫ f₁ = π := by
     rwa [← Category.assoc, Scheme.Hom.toImage_imageι]
-  have : IsIntegral f₁.image := Stacks.Chow.isIntegral_image f₁
+  have : AlgebraicGeometry.IsIntegral f₁.image := Stacks.Chow.isIntegral_image f₁
   have : Surjective c.toImage := Surjective.of_universallyClosed_of_isDominant c.toImage
   have : Surjective f₁.toImage := Surjective.of_universallyClosed_of_isDominant f₁.toImage
   have : IsFinite (f₁.toImage ≫ f₁.imageι) := by
     rw [Scheme.Hom.toImage_imageι]
     infer_instance
   have : IsFinite f₁.toImage := IsFinite.of_comp f₁.toImage f₁.imageι
-  have : IsNoetherian f₁.image := isNoetherian_of_isClosedImmersion f₁.imageι
+  have : AlgebraicGeometry.IsNoetherian f₁.image := AlgebraicGeometry.isNoetherian_of_isClosedImmersion f₁.imageι
   have : LocallyOfFinitePresentation f₁.toImage :=
     LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance
-  have h₁ := Scheme.Hom.isSeparable_residueFieldMap_of_comp_right (c.toImage ≫ f₁.toImage)
+  have h₁ := AlgebraicGeometry.Scheme.Hom.isSeparable_residueFieldMap_of_comp_right (c.toImage ≫ f₁.toImage)
     f₁.imageι (p := π) (by rw [Category.assoc, Scheme.Hom.toImage_imageι, htf])
     (genericPoint Y) hsep
-  have h₂ := Scheme.Hom.isSeparable_residueFieldMap_of_comp_left c.toImage f₁.toImage rfl
+  have h₂ := AlgebraicGeometry.Scheme.Hom.isSeparable_residueFieldMap_of_comp_left c.toImage f₁.toImage rfl
     (genericPoint Y) h₁
   have key : ∀ y : c.image, y = genericPoint c.image →
       (let := (f₁.toImage.residueFieldMap y).hom.toAlgebra;
         Algebra.IsSeparable (f₁.image.residueField (f₁.toImage y)) (c.image.residueField y)) →
       ∃ U : f₁.image.Opens, (U : Set f₁.image).Nonempty ∧ Etale (f₁.toImage ∣_ U) := by
     rintro y rfl h
-    exact exists_nonempty_open_etale_restrict_of_isSeparable f₁.toImage
-      (genericPoint_eq_of_surjective f₁.toImage) h
-  obtain ⟨U, hU, hEt⟩ := key _ (genericPoint_eq_of_surjective c.toImage) h₂
+    exact AlgebraicGeometry.exists_nonempty_open_etale_restrict_of_isSeparable f₁.toImage
+      (AlgebraicGeometry.genericPoint_eq_of_surjective f₁.toImage) h
+  obtain ⟨U, hU, hEt⟩ := key _ (AlgebraicGeometry.genericPoint_eq_of_surjective c.toImage) h₂
   exact ⟨inferInstance, f₁.image, f₁.imageι, f₁.toImage, inferInstance, inferInstance,
     inferInstance, Scheme.Hom.toImage_imageι f₁, U, hU, inferInstance, hEt⟩
 
@@ -226,15 +226,15 @@ function field and `ℱ` a constructible sheaf of `Λ`-modules on `X_étale`. Fo
 there are a finite `Λ`-module `M` and a map `φ : ℱ ⟶ π_* 𝓛_Y(M)` such that the kernel of every
 first factor of `φ` vanishes after inverse image to the generic point of `Y`. If `ℱ` is killed
 by an integer `n`, so is `M`. -/
-theorem exists_genericPoint_embedding {X Y : Scheme.{u}} [IsIntegral Y] [IsNormal Y]
+theorem exists_genericPoint_embedding {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     [IsSepClosed Y.functionField] (π : Y ⟶ X) (F : EtaleModules.{u, u + 1} Λ X)
     (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (M : ModuleCat.{u + 1} Λ) (_ : Module.Finite Λ M)
       (φ : F ⟶ (etaleModuleDirectImage.{u, u + 1} Λ π).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)),
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)),
       (∀ (B : EtaleModules.{u, u + 1} Λ X) (ψ : F ⟶ B)
         (h : B ⟶ (etaleModuleDirectImage.{u, u + 1} Λ π).obj
-          (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)), ψ ≫ h = φ →
+          (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M)), ψ ≫ h = φ →
         IsZero ((etaleModuleInverseImage.{u, u + 1} Λ (genericPointInclusion Y ≫ π)).obj
           (kernel ψ))) ∧
       ∀ n : ℕ, n • 𝟙 F = 0 → ∀ m : M, n • m = 0 := by
@@ -250,8 +250,8 @@ theorem exists_genericPoint_embedding {X Y : Scheme.{u}} [IsIntegral Y] [IsNorma
   have := isEquivalence_globalSections_of_isSepClosed Ω (ModuleCat.{u + 1} Λ)
   let α : (constantSheaf _ (ModuleCat.{u + 1} Λ)).obj M ≅ G :=
     asIso ((constantSheafΓAdj (Spec (.of Ω)).smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)
-  let β : smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Spec (.of Ω)) M ≅ G :=
-    (smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ _ M).symm ≪≫ α
+  let β : AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ (Spec (.of Ω)) M ≅ G :=
+    (AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsModule.{u, u + 1} Λ _ M).symm ≪≫ α
   let ψ₀ := (etaleModuleInverseImageAdj.{u, u + 1} Λ g).homEquiv _ _ β.inv
   let φ₀ := (etaleModuleInverseImageAdj.{u, u + 1} Λ π).homEquiv _ _ ψ₀
   let θ := locallyConstantToDirectImage.{u, u + 1} Λ M g
@@ -280,18 +280,18 @@ finite morphism of finite presentation `f : Y ⟶ X`, a finite `Λ`-module `M` a
 constant sheaf `M̲`) whose kernel vanishes after inverse image to a geometric point `s` over `x`.
 If `ℱ` is killed by an integer `n`, so is `M`. Moreover `Y` is integral and maps onto an integral
 closed subscheme `Z` of `X`, finite étale over a nonempty open of `Z`. -/
-theorem exists_point_embedding {X : Scheme.{u}} [IsNoetherian X]
+theorem exists_point_embedding {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (F : EtaleModules.{u, u + 1} Λ X) (hF : IsConstructibleEtaleModule Λ F) (x : X) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsFinite f) (_ : FinitePresentation f)
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsFinite f) (_ : AlgebraicGeometry.FinitePresentation f)
       (M : ModuleCat.{u + 1} Λ) (_ : Module.Finite Λ M)
       (φ : F ⟶ (etaleModuleDirectImage.{u, u + 1} Λ f).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M))
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, u + 1} Λ Y M))
       (Ω : Type u) (_ : Field Ω) (_ : IsSepClosed Ω) (s : Spec (.of Ω) ⟶ X),
       (∀ y : Spec (.of Ω), s y = x) ∧
         IsZero ((etaleModuleInverseImage.{u, u + 1} Λ s).obj (kernel φ)) ∧
-        (∀ n : ℕ, n • 𝟙 F = 0 → ∀ m : M, n • m = 0) ∧ IsGenericallyFiniteEtaleOntoImage f := by
+        (∀ n : ℕ, n • 𝟙 F = 0 → ∀ m : M, n • m = 0) ∧ AlgebraicGeometry.IsGenericallyFiniteEtaleOntoImage f := by
   obtain ⟨Y', hY', π, hπ, hN, hS, hx, hsep⟩ :=
-    exists_isIntegralHom_isNormal_isSepClosed_functionField x
+    AlgebraicGeometry.exists_isIntegralHom_isNormal_isSepClosed_functionField x
   obtain ⟨M, hM, φ', hker, htors⟩ := exists_genericPoint_embedding Λ π F hF
   let P := (Stacks.AlgebraicGeometry.Tag0817PartTwo.nonempty_integralLimitPresentation π).some
   obtain ⟨n, W, e, he, hW, p, hp, m, W', e', he', hW', q, hq⟩ :=
@@ -305,9 +305,9 @@ theorem exists_point_embedding {X : Scheme.{u}} [IsNoetherian X]
     rw [hcs]
     infer_instance
   have : UniversallyClosed c := UniversallyClosed.of_comp_of_isSeparated c si
-  have : IsIntegral c.image := Stacks.Chow.isIntegral_image c
+  have : AlgebraicGeometry.IsIntegral c.image := Stacks.Chow.isIntegral_image c
   let f₁ := c.imageι ≫ si
-  have hf₁ : FinitePresentation f₁ :=
+  have hf₁ : AlgebraicGeometry.FinitePresentation f₁ :=
     ⟨LocallyOfFinitePresentation.iff_locallyOfFiniteType.2 inferInstance, inferInstance,
       inferInstance⟩
   have htf : c.toImage ≫ f₁ = π := by

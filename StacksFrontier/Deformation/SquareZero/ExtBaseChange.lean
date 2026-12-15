@@ -69,7 +69,7 @@ same complex.
 @[expose] public noncomputable section
 
 open CategoryTheory
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 universe u₁ u₂ u₃ u₄ v
 
@@ -95,10 +95,10 @@ public noncomputable def derivedExtRestrictionModuleEquiv
     {R : Type u₂} {S : Type u₃} [CommRing R] [CommRing S] (f : R →+* S)
     (E : DerivedCategory (ModuleCat.{max u₂ u₃ v} R))
     (M : ModuleCat.{max u₂ u₃ v} S) (i : ℤ) :
-    DerivedCategory.Ext E
+    CategoryTheory.DerivedCategory.Ext E
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₂ u₃ v} R) 0).obj
           ((ModuleCat.restrictScalars f).obj M)) i ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((totalDerivedExtensionScalars.{u₂, u₃, v} f).functor.obj E)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₂ u₃ v} S) 0).obj M) i := by
   let Res := ModuleCat.restrictScalars.{max u₂ u₃ v} f
@@ -156,11 +156,11 @@ adjunction of Stacks 0GMT. -/
 public noncomputable def naiveCotangentExtOneDerivedBaseChangeEquiv
     (A' : Type u₁) (A : Type u₂) (B : Type u₃) [CommRing A'] [CommRing A] [CommRing B]
     [Algebra A' A] [Algebra A B] (M : ModuleCat.{max u₁ u₂ u₃ v} B) :
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (naiveCotangentCochainComplex.{u₁, u₂, max u₃ v} A' A))
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ u₂ u₃ v} A) 0).obj
           ((ModuleCat.restrictScalars (algebraMap A B)).obj M)) 1 ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((totalDerivedExtensionScalars.{u₂, u₃, max u₁ v} (algebraMap A B)).functor.obj
           (DerivedCategory.Q.obj (naiveCotangentCochainComplex.{u₁, u₂, max u₃ v} A' A)))
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ u₂ u₃ v} B) 0).obj M) 1 :=
@@ -177,11 +177,11 @@ public noncomputable def naiveCotangentDerivedBaseChangeExtOneEquiv
     [Algebra A' A] [Algebra A B] (M : ModuleCat.{max u₁ u₂ u₃ v} B) :
     letI : (ModuleCat.extendScalars.{u₂, u₃, max u₁ u₂ u₃ v} (algebraMap A B)).IsLeftAdjoint :=
       ModuleCat.instIsLeftAdjointExtendScalars.{u₂, u₃, max u₁ u₂ v} (algebraMap A B)
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         ((totalDerivedExtensionScalars.{u₂, u₃, max u₁ v} (algebraMap A B)).functor.obj
           (DerivedCategory.Q.obj (naiveCotangentCochainComplex.{u₁, u₂, max u₃ v} A' A)))
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ u₂ u₃ v} B) 0).obj M) 1 ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj
           (((ModuleCat.extendScalars.{u₂, u₃, max u₁ u₂ u₃ v}
             (algebraMap A B)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -217,11 +217,11 @@ public noncomputable def naiveCotangentExtOneBaseChangeEquiv
     [Algebra A' A] [Algebra A B] (M : ModuleCat.{max u₁ u₂ u₃ v} B) :
     letI : (ModuleCat.extendScalars.{u₂, u₃, max u₁ u₂ u₃ v} (algebraMap A B)).IsLeftAdjoint :=
       ModuleCat.instIsLeftAdjointExtendScalars.{u₂, u₃, max u₁ u₂ v} (algebraMap A B)
-    DerivedCategory.Ext
+    CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj (naiveCotangentCochainComplex.{u₁, u₂, max u₃ v} A' A))
         ((DerivedCategory.singleFunctor (ModuleCat.{max u₁ u₂ u₃ v} A) 0).obj
           ((ModuleCat.restrictScalars (algebraMap A B)).obj M)) 1 ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj
           (((ModuleCat.extendScalars.{u₂, u₃, max u₁ u₂ u₃ v}
             (algebraMap A B)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -242,7 +242,7 @@ public noncomputable def naiveCotangentExtOneBaseChangeModuleEquiv
       ModuleCat.instIsLeftAdjointExtendScalars.{u₂, u₃, max u₁ u₂ u₄} (algebraMap A B)
     letI : Module A (ULift.{u₃} N) := Module.compHom _ (algebraMap A B)
     naiveCotangentExtOne A' A (ULift.{u₃} N) ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         (DerivedCategory.Q.obj
           (((ModuleCat.extendScalars.{u₂, u₃, max u₁ u₂ u₃ u₄}
             (algebraMap A B)).mapHomologicalComplex (ComplexShape.up ℤ)).obj

@@ -28,15 +28,17 @@ of `U` are the cover `W` and the chart `Z`.
 * [Stacks Project, Tag 03FX](https://stacks.math.columbia.edu/tag/03FX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two morphisms out of a coproduct of the site agreeing on the summands agree. -/
 theorem coproduct_hom_ext {σ : Type u} {T' : σ → BigFppfOver B S hS} {T : BigFppfOver B S hS}
@@ -61,9 +63,9 @@ private theorem etale_of_coproduct_desc {σ : Type u} {T' : σ → BigFppfOver B
     {d : T ⟶ M} (κ : ∀ a, T' a ⟶ M) (hd : ∀ a, c a ≫ d = κ a)
     (hκ : ∀ a, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (κ a))) :
     AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map d) := by
-  have : HasRingHomProperty @Etale RingHom.Etale := inferInstance
-  have : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale) (Q := RingHom.Etale)
+  have : AlgebraicGeometry.HasRingHomProperty @AlgebraicGeometry.Etale RingHom.Etale := inferInstance
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale) (Q := RingHom.Etale)
   have hmap : (BigFppfOver.toScheme B S hS).map d =
       e.inv ≫ Sigma.desc fun a => (BigFppfOver.toScheme B S hS).map (κ a) := by
     rw [Iso.eq_inv_comp]
@@ -71,20 +73,20 @@ private theorem etale_of_coproduct_desc {σ : Type u} {T' : σ → BigFppfOver B
     rw [← Category.assoc, hce a, ← Functor.map_comp, hd a, Sigma.ι_comp_desc]
   rw [hmap]
   exact MorphismProperty.comp_mem (@AlgebraicGeometry.Etale) _ _
-    (inferInstance : AlgebraicGeometry.Etale _) (IsZariskiLocalAtSource.sigmaDesc hκ)
+    (inferInstance : AlgebraicGeometry.Etale _) (AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc hκ)
 
 /-- **A section over an affine object factors through one affine étale chart on a surjective
 étale affine cover.** -/
 theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (g : yoneda.obj T ⟶ X) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (g : yoneda.obj T ⟶ X) :
     ∃ (Z W : BigFppfOver B S hS) (c : yoneda.obj Z ⟶ X) (m : W ⟶ Z) (π : W ⟶ T),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
-      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf c ∧
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map π) ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map π) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map π) ∧
       yoneda.map m ≫ c = yoneda.map π ≫ g := by
   classical
   obtain ⟨U, f, hfS, hfE⟩ := hX.exists_atlas
@@ -92,7 +94,7 @@ theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   set a : P ⟶ U := hfE.rep.fst' g with hadef
   set b : P ⟶ T := hfE.rep.snd g with hbdef
   have hsq : yoneda.map a ≫ f = yoneda.map b ≫ g := (hfE.rep.isPullback' g).w
-  have hbs : Surjective ((BigFppfOver.toScheme B S hS).map b) :=
+  have hbs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map b) :=
     hfS.property g (hfE.rep.fst g) (hfE.rep.snd g) (hfE.rep.isPullback g)
   have hbe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b) :=
     hfE.property g (hfE.rep.fst g) (hfE.rep.snd g) (hfE.rep.isPullback g)
@@ -101,13 +103,13 @@ theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hchoice : ∀ x : (BigFppfOver.toScheme B S hS).obj P,
       ∃ (A : ((BigFppfOver.toScheme B S hS).obj U).Opens)
         (C : ((BigFppfOver.toScheme B S hS).obj P).Opens),
-        IsAffineOpen A ∧ IsAffineOpen C ∧ x ∈ C ∧ C ≤ α ⁻¹ᵁ A := by
+        AlgebraicGeometry.IsAffineOpen A ∧ AlgebraicGeometry.IsAffineOpen C ∧ x ∈ C ∧ C ≤ α ⁻¹ᵁ A := by
     intro x
     obtain ⟨A, hA, hAx, -⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj U)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj U)
         (x := α.base x) (U := ⊤) trivial
     obtain ⟨C, hC, hCx, hCsub⟩ :=
-      exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj P)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := (BigFppfOver.toScheme B S hS).obj P)
         (x := x) (U := α ⁻¹ᵁ A) hAx
     exact ⟨A, C, hA, hC, hCx, hCsub⟩
   choose A C hA hC hCx hCle using hchoice
@@ -119,7 +121,7 @@ theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       ⋃ x, ((BigFppfOver.toScheme B S hS).map b).base '' (C x : Set _) := by
     intro t _
     have := hbs
-    obtain ⟨x, hx⟩ := Scheme.Hom.surjective ((BigFppfOver.toScheme B S hS).map b) t
+    obtain ⟨x, hx⟩ := AlgebraicGeometry.Scheme.Hom.surjective ((BigFppfOver.toScheme B S hS).map b) t
     exact Set.mem_iUnion.2 ⟨x, x, hCx x, hx⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover _
     (fun x => hbopen _ (C x).is_open') hcover
@@ -149,13 +151,13 @@ theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (α.resLE (A x) (C x) (hCle x)) ?_
     change α.resLE (A x) (C x) (hCle x) ≫ (A x).ι ≫ B.inclusion.map U.hom =
       (C x).ι ≫ B.inclusion.map P.hom
-    rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hPover]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, hPover]
   choose μ hμmap using hm
   have htri : ∀ x, μ x ≫ κ x = ρ x ≫ a := by
     intro x
     refine (BigFppfOver.toScheme B S hS).map_injective ?_
     rw [Functor.map_comp, Functor.map_comp, hμmap, hκmap, hρmap, ← hαdef]
-    exact Scheme.Hom.resLE_comp_ι α (hCle x)
+    exact AlgebraicGeometry.Scheme.Hom.resLE_comp_ι α (hCle x)
   -- the two disjoint unions
   let σ := {x // x ∈ s}
   have hσ : Cardinal.mk σ ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
@@ -169,10 +171,10 @@ theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   obtain ⟨dP, hdP⟩ := huW fun k : σ => ρ k.val
   obtain ⟨m, hm⟩ := huW fun k : σ => μ k.val ≫ cZ k
   -- affineness
-  have : ∀ k : σ, IsAffine ((BigFppfOver.toScheme B S hS).obj (Y k.val)) := fun k => hA k.val
-  have : ∀ k : σ, IsAffine ((BigFppfOver.toScheme B S hS).obj (V k.val)) := fun k => hC k.val
-  have hZaff : IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := IsAffine.of_isIso eZ.inv
-  have hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := IsAffine.of_isIso eW.inv
+  have : ∀ k : σ, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Y k.val)) := fun k => hA k.val
+  have : ∀ k : σ, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V k.val)) := fun k => hC k.val
+  have hZaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) := AlgebraicGeometry.IsAffine.of_isIso eZ.inv
+  have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := AlgebraicGeometry.IsAffine.of_isIso eW.inv
   -- étaleness of the two coproduct maps
   have hdUe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map dU) :=
     etale_of_coproduct_desc B S hS hZι (fun k : σ => κ k.val) hdU fun k => by
@@ -190,8 +192,8 @@ theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     obtain ⟨v, hv, rfl⟩ := ht
     obtain ⟨v', rfl⟩ : ∃ v' : (C x).toScheme, (C x).ι.base v' = v := ⟨⟨v, hv⟩, rfl⟩
     refine ⟨((BigFppfOver.toScheme B S hS).map (cW ⟨x, hx⟩)).base v', ?_⟩
-    rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, ← Category.assoc, hdP, Functor.map_comp,
-      Scheme.Hom.comp_apply, hρmap]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Functor.map_comp, ← Category.assoc, hdP, Functor.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_apply, hρmap]
   · have h1 : m ≫ dU = dP ≫ a := coproduct_hom_ext B S hS hWι fun k => by
       rw [← Category.assoc, hm k, Category.assoc, hdU k, htri k.val, ← Category.assoc, hdP k]
     rw [← Category.assoc, ← Functor.map_comp, h1, Functor.map_comp, Category.assoc, hsq,
@@ -200,3 +202,4 @@ theorem exists_affine_chart_cover {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

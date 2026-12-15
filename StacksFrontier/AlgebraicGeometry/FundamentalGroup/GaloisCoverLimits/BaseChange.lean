@@ -30,16 +30,18 @@ along a flat, surjective and quasi-compact base change.
 * [Stacks Project, Section 03SF](https://stacks.math.columbia.edu/tag/03SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison map lies over the first projection by the codiagonal. -/
-lemma galoisCoverComparison_fst {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}}
+lemma galoisCoverComparison_fst {G : Type v} [Group G] [Finite G] {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (a : Gᵐᵒᵖ →* Aut (Over.mk f)) :
     Stacks.Descent.galoisCoverComparison f a ≫ pullback.fst f f =
       Limits.Sigma.desc (fun _ : G ↦ 𝟙 X) := by
@@ -48,7 +50,7 @@ lemma galoisCoverComparison_fst {G : Type v} [Group G] [Finite G] {X Y : Scheme.
     Sigma.ι_comp_desc]
 
 /-- The comparison map lies over the base by the codiagonal followed by the structure map. -/
-lemma galoisCoverComparison_fst_comp {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}}
+lemma galoisCoverComparison_fst_comp {G : Type v} [Group G] [Finite G] {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (a : Gᵐᵒᵖ →* Aut (Over.mk f)) :
     Stacks.Descent.galoisCoverComparison f a ≫ pullback.fst f f ≫ f =
       Limits.Sigma.desc (fun _ : G ↦ f) := by
@@ -57,14 +59,14 @@ lemma galoisCoverComparison_fst_comp {G : Type v} [Group G] [Finite G] {X Y : Sc
   simp only [Sigma.ι_comp_desc_assoc, Category.id_comp, Sigma.ι_comp_desc]
 
 /-- The comparison map of a cover with an action, as a morphism of schemes over the base. -/
-def galoisCoverComparisonOver {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}}
+def galoisCoverComparisonOver {G : Type v} [Group G] [Finite G] {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (a : Gᵐᵒᵖ →* Aut (Over.mk f)) :
     Over.mk (Limits.Sigma.desc (fun _ : G ↦ f)) ⟶ Over.mk (pullback.fst f f ≫ f) :=
   Over.homMk (Stacks.Descent.galoisCoverComparison f a) (galoisCoverComparison_fst_comp f a)
 
 namespace GaloisCoverLimits
 
-variable {W V T S : Scheme.{u}} {p : W ⟶ V} {h : W ⟶ T} {f : V ⟶ S} {q : T ⟶ S}
+variable {W V T S : AlgebraicGeometry.Scheme.{u}} {p : W ⟶ V} {h : W ⟶ T} {f : V ⟶ S} {q : T ⟶ S}
 
 /-- In a cartesian square `W = V ×_S T`, the self-product `W ×_T W` is the base change of the
 self-product `V ×_S V` along `W ⟶ V`. -/
@@ -136,28 +138,28 @@ theorem isIso_galoisCoverComparison_of_isPullback {G : Type v} [Group G] [Finite
     (hab : ∀ g, (b g).asIso.hom.left ≫ p = p ≫ (a g).asIso.hom.left)
     [IsIso (Stacks.Descent.galoisCoverComparison f a)] :
     IsIso (Stacks.Descent.galoisCoverComparison h b) :=
-  MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms Scheme.{u})
+  MorphismProperty.of_isPullback (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
     (galoisCoverComparison_isPullback H a b hab).flip
     (inferInstanceAs (IsIso (Stacks.Descent.galoisCoverComparison f a)))
 
 /-- **The torsor condition descends along a flat, surjective, quasi-compact base change.** -/
 theorem isIso_galoisCoverComparison_of_isPullback_of_flat {G : Type v} [Group G] [Finite G]
-    [Flat q] [Surjective q] [QuasiCompact q]
+    [AlgebraicGeometry.Flat q] [AlgebraicGeometry.Surjective q] [AlgebraicGeometry.QuasiCompact q]
     (H : IsPullback p h f q)
     (a : Gᵐᵒᵖ →* Aut (Over.mk f)) (b : Gᵐᵒᵖ →* Aut (Over.mk h))
     (hab : ∀ g, (b g).asIso.hom.left ≫ p = p ≫ (a g).asIso.hom.left)
     [IsIso (Stacks.Descent.galoisCoverComparison h b)] :
     IsIso (Stacks.Descent.galoisCoverComparison f a) := by
   let r := pullback.map h h f f p p q H.w.symm H.w.symm
-  have step : ∀ {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange], P q → P r :=
+  have step : ∀ {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange], P q → P r :=
     fun hq ↦ MorphismProperty.of_isPullback (isPullback_pullbackMap_self H)
       (MorphismProperty.of_isPullback H.flip hq)
   exact MorphismProperty.of_isPullback_of_descendsAlong
-    (P := MorphismProperty.isomorphisms Scheme.{u})
-    (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
+    (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme.{u})
+    (Q := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)
     (galoisCoverComparison_isPullback H a b hab)
-    (show (Surjective r ∧ Flat r) ∧ QuasiCompact r from
-      ⟨⟨step (P := @Surjective) ‹_›, step (P := @Flat) ‹_›⟩, step (P := @QuasiCompact) ‹_›⟩)
+    (show (AlgebraicGeometry.Surjective r ∧ AlgebraicGeometry.Flat r) ∧ AlgebraicGeometry.QuasiCompact r from
+      ⟨⟨step (P := @AlgebraicGeometry.Surjective) ‹_›, step (P := @AlgebraicGeometry.Flat) ‹_›⟩, step (P := @AlgebraicGeometry.QuasiCompact) ‹_›⟩)
     (inferInstanceAs (IsIso (Stacks.Descent.galoisCoverComparison h b)))
 
 /-- **The torsor condition is the base change of the bottom one.** In a cartesian square
@@ -204,7 +206,7 @@ theorem isIso_galoisCoverComparison_iff_isIso_pullback_map {G : Type v} [Group G
 
 /-- An equivariant cartesian square of finite étale covers yields an equivariant isomorphism
 from the base change. -/
-theorem exists_equivariant_iso_of_isPullback {S T : Scheme.{u}} (q : T ⟶ S)
+theorem exists_equivariant_iso_of_isPullback {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S)
     (A : FiniteEtaleOver S) (B : FiniteEtaleOver T) (n : B.left ⟶ A.left)
     (hn : IsPullback n B.hom A.hom q) {ι : Type*} (α : ι → (A ⟶ A)) (β : ι → (B ⟶ B))
     (hact : ∀ g, (β g).left ≫ n = n ≫ (α g).left) :
@@ -229,7 +231,7 @@ theorem exists_equivariant_iso_of_isPullback {S T : Scheme.{u}} (q : T ⟶ S)
 
 /-- An equivariant isomorphism from the base change of a finite étale cover yields an
 equivariant cartesian square. -/
-theorem exists_equivariant_isPullback_of_iso {S T : Scheme.{u}} (q : T ⟶ S)
+theorem exists_equivariant_isPullback_of_iso {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S)
     (A : FiniteEtaleOver S) (B : FiniteEtaleOver T) (e : (finiteEtaleBaseChange q).obj A ≅ B)
     {ι : Type*} (α : ι → (A ⟶ A)) (β : ι → (B ⟶ B))
     (he : ∀ g, (finiteEtaleBaseChange q).map (α g) ≫ e.hom = e.hom ≫ β g) :
@@ -260,7 +262,7 @@ end GaloisCoverLimits
 /-- **The base change of a finite étale Galois cover.** Along `q : T ⟶ S`, a finite étale Galois
 cover of `S` with group `G` whose base change has connected total space gives a finite étale
 Galois cover of `T` with group `G`, acting through base change. -/
-def FiniteEtaleGaloisCover.baseChange {S T : Scheme.{u}} (q : T ⟶ S) {G : Type v} [Group G]
+def FiniteEtaleGaloisCover.baseChange {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S) {G : Type v} [Group G]
     [Finite G] (Z : FiniteEtaleGaloisCover S G)
     (hconn : ConnectedSpace ((finiteEtaleBaseChange q).obj Z.obj).left) :
     FiniteEtaleGaloisCover T G where
@@ -274,14 +276,14 @@ def FiniteEtaleGaloisCover.baseChange {S T : Scheme.{u}} (q : T ⟶ S) {G : Type
       fun g ↦ finiteEtaleBaseChange_map_left_fst q (Z.action g).asIso.hom
 
 /-- The underlying cover of the base change of a Galois cover is the base change. -/
-theorem FiniteEtaleGaloisCover.baseChange_obj {S T : Scheme.{u}} (q : T ⟶ S) {G : Type v}
+theorem FiniteEtaleGaloisCover.baseChange_obj {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S) {G : Type v}
     [Group G] [Finite G] (Z : FiniteEtaleGaloisCover S G)
     (hconn : ConnectedSpace ((finiteEtaleBaseChange q).obj Z.obj).left) :
     (Z.baseChange q hconn).obj = (finiteEtaleBaseChange q).obj Z.obj :=
   rfl
 
 /-- The projection from the base change of a Galois cover is equivariant. -/
-theorem FiniteEtaleGaloisCover.baseChange_action_fst {S T : Scheme.{u}} (q : T ⟶ S) {G : Type v}
+theorem FiniteEtaleGaloisCover.baseChange_action_fst {S T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ S) {G : Type v}
     [Group G] [Finite G] (Z : FiniteEtaleGaloisCover S G)
     (hconn : ConnectedSpace ((finiteEtaleBaseChange q).obj Z.obj).left) (g : Gᵐᵒᵖ) :
     ((Z.baseChange q hconn).action g).asIso.hom.left ≫ pullback.fst Z.obj.hom q =
@@ -291,3 +293,4 @@ theorem FiniteEtaleGaloisCover.baseChange_action_fst {S T : Scheme.{u}} (q : T �
 end AlgebraicGeometry
 
 end
+end Stacks

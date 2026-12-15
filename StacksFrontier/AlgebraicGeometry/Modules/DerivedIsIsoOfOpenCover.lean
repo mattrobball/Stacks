@@ -47,7 +47,7 @@ def derivedPullbackHomologyIso {X Y : RingedSpace.{u, u}} (g : X ⟶ Y)
       DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing Y)) n ⋙
         RingedSpaceModuleAdjunction.modulePullback g :=
   Functor.isoWhiskerRight (derivedPullbackIsoMapDerivedCategory g) _ ≪≫
-    (RingedSpaceModuleAdjunction.modulePullback g).mapDerivedCategoryHomologyIso n
+    (CategoryTheory.Functor.mapDerivedCategoryHomologyIso (RingedSpaceModuleAdjunction.modulePullback g) n)
 
 /-- **Invertibility of a morphism of `D(𝒪_Y)` is local on `Y`.** If the derived pullback of
 `φ` to every member of an open cover of `Y` is an isomorphism, then `φ` is an isomorphism. -/

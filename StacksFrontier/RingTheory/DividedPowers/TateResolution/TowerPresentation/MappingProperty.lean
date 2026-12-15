@@ -95,9 +95,11 @@ the successor step and the presentation in
 `StacksFrontier/RingTheory/DividedPowers/TateResolution/TowerPresentation/Presentation.lean`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w y z
 
@@ -757,3 +759,4 @@ end LiftMap
 end DividedPowers.TateResolution
 
 end
+end Stacks

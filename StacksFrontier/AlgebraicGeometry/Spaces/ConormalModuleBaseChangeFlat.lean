@@ -190,15 +190,17 @@ the chartwise universal property, exactly as in
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS}
 
 /-! ### The inverse image of modules along a flat morphism -/
@@ -227,11 +229,11 @@ noncomputable def structureUnitFMap (g : X ⟶ X') :
       (SheafOfModules.unit (structureRingSheaf B S hS X')) where
   app d s := chartDiagramPullback B S hS g d s
   naturality d d' i j hij s := by
-    have hcomm : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hcomm : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X'.obj).map j)).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS X.obj).map i)).op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, ← Functor.map_comp,
         ← Functor.map_comp, hij]
@@ -416,7 +418,7 @@ private theorem mono_of_epi_unitEndo
 /-- The modules on the small étale site of `X` form a balanced category.  The abelian structure is
 supplied as an explicit term, not by `inferInstance`. -/
 private theorem balanced_modules (X : AlgebraicSpaces B S hS) :
-    Balanced (Modules.{u, u} B S hS X.obj X.property) := by
+    CategoryTheory.Balanced (Modules.{u, u} B S hS X.obj X.property) := by
   let habelian : Abelian (Modules.{u, u} B S hS X.obj X.property) :=
     @SheafOfModules.instAbelian _ _ _ _ (smallEtaleRingedSite_hasSheafify B S hS X.obj X.property)
       (smallEtaleRingedSite_wEqualsLocallyBijective B S hS X.obj X.property)
@@ -428,7 +430,7 @@ structure sheaf onto itself; such a map is a monomorphism, and the modules on th
 site are a balanced category. -/
 theorem isIso_structureSheafMap (g : X ⟶ X') : IsIso (structureSheafMap B S hS g) := by
   have hbal := balanced_modules B S hS X
-  let hbalTopos : Balanced (SheafOfModules.{u}
+  let hbalTopos : CategoryTheory.Balanced (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS X).O)) := hbal
   set e := Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
@@ -818,3 +820,4 @@ theorem isIso_conormalMap_of_isFlat (g : X ⟶ X') (Z' : ClosedSubspaces B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

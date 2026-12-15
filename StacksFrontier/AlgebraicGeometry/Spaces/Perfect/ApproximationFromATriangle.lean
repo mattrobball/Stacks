@@ -105,6 +105,7 @@ against `ApproximationHolds` at a quasi-coherent `E₂` is immediate.
 * [Stacks Project, Tag 08HI](https://stacks.math.columbia.edu/tag/08HI)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -114,11 +115,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The four and five lemmas on the cohomology sequences of two triangles -/
 
@@ -227,7 +229,7 @@ end Diagram
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **An approximation of the third vertex of a distinguished triangle whose first vertex is
@@ -343,3 +345,4 @@ theorem approximationHolds_of_distinguished
 end AlgebraicGeometry.Space
 
 end
+end Stacks

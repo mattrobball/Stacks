@@ -180,7 +180,7 @@ private theorem inverseImage_inverseImage_mapHomotopyCategoryPlus_eq
 
 section Affine
 
-variable {A : CommRingCat.{u}} (B : BigFppfSite.{u}) (hS : B.Contains (Spec A))
+variable {A : CommRingCat.{u}} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec A))
 
 /-! ### The affine sections of `u 𝓖` -/
 
@@ -192,7 +192,7 @@ definitional unfolding: that is what the sections construction of [Stacks, Tag 0
 public theorem BigSite.affineSections_pullbackSectionsSheafFunctor_obj
     (F : (SheafOfModules.isQuasicoherent (Spec A).ringCatSheaf).FullSubcategory)
     (X : AdequateFunctor.AlgebrasInSite A
-      (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)) :
+      (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)) :
     (((((BigSite.pullbackSectionsSheafFunctor B hS ⋙
             affineSectionsFunctor.{u, u} (BigSite.ofBigFppfSite B (Spec A) hS) A
               (𝟙 (Spec A))).obj F).obj (op (op X))) : Type u)) =
@@ -243,7 +243,7 @@ public theorem BigSite.plus_subcategoryAcyclic_inverseImage_associatedModuleAdeq
       (HomotopyCategory.Plus.subcategoryAcyclic
           (AdequateFunctor.ModuleValuedFunctorOn.{u}
             (AdequateFunctor.siteAlgebraInclusion A
-              (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
+              (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
         (BigSite.pullbackSectionsSheafFunctor B hS ⋙
           affineSectionsFunctor.{u, u} (BigSite.ofBigFppfSite B (Spec A) hS) A
             (𝟙 (Spec A))).mapHomotopyCategoryPlus := by
@@ -278,7 +278,7 @@ public theorem BigSite.isLocalization_mapHomotopyCategoryPlus_associatedModuleAd
       (HomotopyCategory.Plus.subcategoryAcyclic
           (AdequateFunctor.ModuleValuedFunctorOn.{u}
             (AdequateFunctor.siteAlgebraInclusion A
-              (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
+              (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
         (BigSite.pullbackSectionsSheafFunctor B hS ⋙
           affineSectionsFunctor.{u, u} (BigSite.ofBigFppfSite B (Spec A) hS) A
             (𝟙 (Spec A))).mapHomotopyCategoryPlus) :
@@ -297,7 +297,7 @@ end Affine
 
 section SiteAlgebras
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- **A finite-type `A`-algebra is an algebra of the site.** The cutoff of a chosen big site is
 a strong prelimit cardinal above `ℵ₀` — `Stacks.Adequate.BigSite.cutoff_isStrongPrelimit` and
@@ -311,14 +311,14 @@ needs: the hypothesis of
 quantifies over the algebras of the site, and every finite-type algebra is one of them. -/
 public theorem BigSite.schemeSizeBelow_spec_of_finiteType
     (C : Type u) [CommRing C] [Algebra ↥A C] (hC : Algebra.FiniteType ↥A C) :
-    schemeSizeBelow B.cutoff (Spec (CommRingCat.of C)) :=
-  Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit ↥A C B.base_mem
+    AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (CommRingCat.of C)) :=
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit ↥A C B.base_mem
 
 /-- `Stacks.Adequate.BigSite.schemeSizeBelow_spec_of_finiteType` packaged as an object of the
 category of `A`-algebras of the site. -/
 public def BigSite.siteAlgebraOfFiniteType (C : CommAlgCat.{u} ↥A)
     (hC : Algebra.FiniteType ↥A ↥C) :
-    AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff) :=
+    AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff) :=
   ⟨C, BigSite.schemeSizeBelow_spec_of_finiteType B ↥C hC⟩
 
 /-- **The comparison of quantifiers of [Stacks, Tag 06ZR] on the affine side: for adequate
@@ -346,7 +346,7 @@ public theorem BigSite.exists_preimage_of_siteAlgebras
     {F G H : PresheafOfModules.{u} (AdequateFunctor.algebraRingDiagram.{u} ↥A)}
     (hG : AdequateFunctor.IsAdequate (𝟭 _) G)
     (hH : AdequateFunctor.IsAdequate (𝟭 _) H) (α : F ⟶ G) (β : G ⟶ H)
-    (hsite : ∀ (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (hsite : ∀ (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (w : G.obj (op (op X.obj))), β.app (op (op X.obj)) w = 0 →
         ∃ v : F.obj (op (op X.obj)), α.app (op (op X.obj)) v = w)
     (R : CommAlgCat.{u} ↥A) (y : G.obj (op (op R))) (hy : β.app (op (op R)) y = 0) :
@@ -361,7 +361,7 @@ functor vanishing on those vanishes, `Stacks.Adequate.eq_zero_of_finiteType`. -/
 public theorem BigSite.eq_zero_of_siteAlgebras
     (G : PresheafOfModules.{u} (AdequateFunctor.algebraRingDiagram.{u} ↥A))
     (hG : AdequateFunctor.IsAdequate (𝟭 _) G)
-    (hsite : ∀ (X : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (hsite : ∀ (X : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (w : G.obj (op (op X.obj))), w = 0)
     (R : CommAlgCat.{u} ↥A) (y : G.obj (op (op R))) : y = 0 :=
   eq_zero_of_finiteType R G hG
@@ -373,7 +373,7 @@ end SiteAlgebras
 
 section AllAlgebras
 
-variable {A : CommRingCat.{u}} (B : BigFppfSite.{u}) (hS : B.Contains (Spec A))
+variable {A : CommRingCat.{u}} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec A))
 
 attribute [local instance] BigSite.abelianAdequateAffine
 
@@ -384,9 +384,9 @@ it is literally one of the objects of that domain, by
 public theorem BigSite.exists_siteAlgebra_of_finiteType (C : CommAlgCat.{u} ↥A)
     (hC : Algebra.FiniteType ↥A ↥C) :
     ∃ X : AdequateFunctor.AlgebrasInSite ↥A
-        (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff),
+        (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff),
       (AdequateFunctor.siteAlgebraInclusion ↥A
-        (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).obj X = C :=
+        (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).obj X = C :=
   ⟨BigSite.siteAlgebraOfFiniteType (BigSite.ofBigFppfSite B (Spec A) hS) C hC, rfl⟩
 
 /-- `Stacks.Adequate.BigSite.qcohAllAlgebraSections` with values in the **adequate** module-valued
@@ -414,7 +414,7 @@ public noncomputable def BigSite.qcohAllAlgebraSectionsAdequateRestrictionIso :
         ((AdequateFunctor.adequate.{u, u, u} ↥A).ι ⋙
           PresheafOfModules.pushforward₀
             (AdequateFunctor.siteAlgebraInclusion ↥A
-              (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).op
+              (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).op
             (AdequateFunctor.algebraRingDiagram.{u} ↥A)) ≅
       BigSite.pullbackSectionsSheafFunctor B hS ⋙
         affineSectionsFunctor.{u, u} (BigSite.ofBigFppfSite B (Spec A) hS) A (𝟙 (Spec A)) :=
@@ -442,7 +442,7 @@ public theorem BigSite.plus_subcategoryAcyclic_inverseImage_qcohAllAlgebraSectio
     (HomotopyCategory.Plus.subcategoryAcyclic
           (AdequateFunctor.ModuleValuedFunctorOn.{u}
             (AdequateFunctor.siteAlgebraInclusion ↥A
-              (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
+              (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
         (BigSite.pullbackSectionsSheafFunctor B hS ⋙
           affineSectionsFunctor.{u, u} (BigSite.ofBigFppfSite B (Spec A) hS) A
             (𝟙 (Spec A))).mapHomotopyCategoryPlus =
@@ -452,10 +452,10 @@ public theorem BigSite.plus_subcategoryAcyclic_inverseImage_qcohAllAlgebraSectio
   let := AdequateFunctor.preservesHomology_adequateι.{u} (A := ↥A)
   let := AdequateFunctor.preservesHomology_adequateι_comp_restriction.{u}
     (AdequateFunctor.siteAlgebraInclusion ↥A
-      (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff))
+      (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff))
   let := AdequateFunctor.reflectsIsomorphisms_adequateι_comp_restriction.{u}
     (AdequateFunctor.siteAlgebraInclusion ↥A
-      (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff))
+      (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff))
     (BigSite.exists_siteAlgebra_of_finiteType B hS)
   let : (AdequateFunctor.adequate.{u, u, u} ↥A).ι.ReflectsIsomorphisms :=
     (AdequateFunctor.adequate.{u, u, u} ↥A).fullyFaithfulι.reflectsIsomorphisms
@@ -463,7 +463,7 @@ public theorem BigSite.plus_subcategoryAcyclic_inverseImage_qcohAllAlgebraSectio
     ((AdequateFunctor.adequate.{u, u, u} ↥A).ι ⋙
       PresheafOfModules.pushforward₀
         (AdequateFunctor.siteAlgebraInclusion ↥A
-          (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).op
+          (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)).op
         (AdequateFunctor.algebraRingDiagram.{u} ↥A))).symm
   have h₂ := plus_subcategoryAcyclic_eq_inverseImage (AdequateFunctor.adequate.{u, u, u} ↥A).ι
   refine Eq.trans (inverseImage_inverseImage_mapHomotopyCategoryPlus_eq _

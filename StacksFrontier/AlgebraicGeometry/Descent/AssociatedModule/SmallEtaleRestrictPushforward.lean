@@ -65,13 +65,15 @@ is needed, and in particular no property of `a` is used anywhere below.
 * [Stacks Project, Tag 03LC](https://stacks.math.columbia.edu/tag/03LC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -80,7 +82,7 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 of the morphism. -/
 public theorem pushforward_toRingCatSheafHom_eq :
     SheafOfModules.pushforward.{u} (schemeHom B a).toRingCatSheafHom =
-      Scheme.Modules.pushforward (schemeHom B a) :=
+      AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a) :=
   rfl
 
 /-- **The Zariski restriction of a direct image is the direct image of the Zariski
@@ -112,10 +114,11 @@ public def restrictModuleObjPushforwardIso
     (N : SheafOfModules.{u} (structureSheaf B X.obj X.property)) :
     (restrictModule B Y.obj Y.property).obj
         ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj N) ≅
-      (Scheme.Modules.pushforward (schemeHom B a)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).obj
         ((restrictModule B X.obj X.property).obj N) :=
   (restrictModulePushforwardIso B a).app N
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

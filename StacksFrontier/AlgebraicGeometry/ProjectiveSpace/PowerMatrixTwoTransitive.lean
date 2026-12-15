@@ -49,13 +49,15 @@ pair of distinct rational points of `ℙⁿ_K` to start from, and `xⱼ ≠ yⱼ
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The matrix action on rational points, read in the slice category -/
 
@@ -66,8 +68,8 @@ variable (K : Type u) [Field K] [IsAlgClosed K] (n : ℕ)
 /-- A morphism of the slice category is carried to another by the matrix action as soon as the
 underlying morphisms of schemes are. -/
 private theorem comp_matrixToAutOver_hom_eq_of_left (k : Type u) [Field k] (n : ℕ)
-    {a c : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶
-      (projectiveSpaceOverRing n (.of k)).asOver (Spec (.of k))}
+    {a c : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) ⟶
+      (projectiveSpaceOverRing n (.of k)).asOver (AlgebraicGeometry.Spec (.of k))}
     {M : Matrix.GeneralLinearGroup (Fin (n + 1)) k}
     (h : a.left ≫ (projectiveSpaceMatrixToAut k n M).asIso.hom = c.left) :
     a ≫ (projectiveSpaceMatrixToAutOver k n M).asIso.hom = c := by
@@ -79,8 +81,8 @@ private theorem comp_matrixToAutOver_hom_eq_of_left (k : Type u) [Field k] (n : 
 other**, with the rational points read as morphisms out of the terminal object of the slice
 category over `Spec K`. -/
 theorem exists_comp_matrixToAutOver_hom_eq_and_eq
-    (a b c d : Over.mk (𝟙 (Spec (CommRingCat.of K))) ⟶
-      (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K)))
+    (a b c d : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) ⟶
+      (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K)))
     (hab : a ≠ b) (hcd : c ≠ d) :
     ∃ M : Matrix.GeneralLinearGroup (Fin (n + 1)) K,
       a ≫ (projectiveSpaceMatrixToAutOver K n M).asIso.hom = c ∧
@@ -93,10 +95,10 @@ theorem exists_comp_matrixToAutOver_hom_eq_and_eq
 /-- **The matrix action is transitive on the rational points of `ℙⁿ_K`**, given a pair of distinct
 rational points to start from. -/
 theorem exists_comp_matrixToAutOver_hom_eq
-    {u v : Over.mk (𝟙 (Spec (CommRingCat.of K))) ⟶
-      (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))} (huv : u ≠ v)
-    (a b : Over.mk (𝟙 (Spec (CommRingCat.of K))) ⟶
-      (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) :
+    {u v : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) ⟶
+      (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))} (huv : u ≠ v)
+    (a b : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) ⟶
+      (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) :
     ∃ M : Matrix.GeneralLinearGroup (Fin (n + 1)) K,
       a ≫ (projectiveSpaceMatrixToAutOver K n M).asIso.hom = b := by
   obtain ⟨M, h⟩ := exists_comp_matrixToAut_hom_eq K n (u := u.left) (v := v.left)
@@ -120,46 +122,46 @@ This is the group-theoretic content of the exercise in the proof of [Stacks, Tag
 the rational points of `(ℙⁿ_K)^m ×_{(ℙⁿ_K)^I} (ℙⁿ_K)^m` off every partial diagonal, and all of
 them lie in the orbit of `(x, y)`. -/
 theorem exists_comp_powerMatrixAut_hom_eq_and_eq
-    (x y p q : Over.mk (𝟙 (Spec (CommRingCat.of K))) ⟶ projectiveSpacePowerOver K n m)
+    (x y p q : Over.mk (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of K))) ⟶ projectiveSpacePowerOver K n m)
     (hxy : x ≠ y)
     (hpat : ∀ i : Fin m,
-      (x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i =
+      (x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i =
           y ≫ Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i) ↔
-        (p ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i =
+            (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i) ↔
+        (p ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i =
           q ≫ Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i)) :
+            (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i)) :
     ∃ M : Fin m → Matrix.GeneralLinearGroup (Fin (n + 1)) K,
       x ≫ (projectiveSpacePowerMatrixAut K n m M).asIso.hom = p ∧
         y ≫ (projectiveSpacePowerMatrixAut K n m M).asIso.hom = q := by
   classical
   obtain ⟨j, hj⟩ : ∃ j : Fin m,
-      x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) j ≠
+      x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) j ≠
         y ≫ Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) j := by
+          (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) j := by
     by_contra hcon
     push Not at hcon
     exact hxy (Pi.hom_ext _ _ hcon)
   have key : ∀ i : Fin m, ∃ M : Matrix.GeneralLinearGroup (Fin (n + 1)) K,
-      (x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i) ≫
+      (x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i) ≫
           (projectiveSpaceMatrixToAutOver K n M).asIso.hom =
             p ≫ Pi.π (fun _ : Fin m =>
-              (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i ∧
+              (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i ∧
         (y ≫ Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i) ≫
+            (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i) ≫
           (projectiveSpaceMatrixToAutOver K n M).asIso.hom =
             q ≫ Pi.π (fun _ : Fin m =>
-              (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i := by
+              (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i := by
     intro i
     by_cases hi :
-        x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i =
+        x ≫ Pi.π (fun _ : Fin m => (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i =
           y ≫ Pi.π (fun _ : Fin m =>
-            (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i
+            (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i
     · obtain ⟨M, hM⟩ := exists_comp_matrixToAutOver_hom_eq K n hj
         (x ≫ Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i)
+          (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i)
         (p ≫ Pi.π (fun _ : Fin m =>
-          (projectiveSpaceOverRing n (.of K)).asOver (Spec (.of K))) i)
+          (projectiveSpaceOverRing n (.of K)).asOver (AlgebraicGeometry.Spec (.of K))) i)
       refine ⟨M, hM, ?_⟩
       rw [← hi, hM]
       exact (hpat i).1 hi
@@ -177,3 +179,4 @@ end Power
 end AlgebraicGeometry
 
 end
+end Stacks

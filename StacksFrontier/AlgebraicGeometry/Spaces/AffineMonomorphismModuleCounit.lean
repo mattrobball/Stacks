@@ -67,18 +67,20 @@ of the site underlying `Spec A ⟶ Spec R` along the projection of the test sche
 * [Stacks Project, Tag 0DM4](https://stacks.math.columbia.edu/tag/0DM4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_modulePullback_id
 attribute [local instance] AlgebraicGeometry.Space.reflectsIsomorphisms_modulePullback_id
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Inverse image after direct image along an affine monomorphism.**  For an affine
 monomorphism `j : X' ⟶ X` of algebraic spaces and a quasi-coherent `𝒪_{X'}`-module `F`, the
@@ -90,7 +92,7 @@ change map `j^*j_*F ⟶ (𝟙)_*(𝟙)^*F` invertible; under the adjunction of t
 the inverse image along the identity of the counit of `j`. -/
 theorem isIso_modulePullbackAdjunction_counit_app_of_mono_of_isAffineHom
     {X' X : AlgebraicSpaces B S hS} (j : X' ⟶ X) [Mono j] (hj : IsAffineHom B S hS j.hom)
-    (F : Modules.{u, u} B S hS X'.obj X'.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X'.obj X'.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((modulePullbackAdjunction B S hS j).counit.app F) := by
   have sq : IsPullback (𝟙 X') (𝟙 X') j j := IsKernelPair.id_of_mono j
   have := isIso_moduleBaseChangeMap_app_of_isAffineHom sq hj F hF
@@ -104,7 +106,7 @@ theorem isIso_modulePullbackAdjunction_counit_app_of_mono_of_isAffineHom
 Stacks 03LU, for every quasi-coherent `𝒪_{X'}`-module `F`. -/
 def modulePullbackModulePushforwardIsoOfMonoOfIsAffineHom
     {X' X : AlgebraicSpaces B S hS} (j : X' ⟶ X) [Mono j] (hj : IsAffineHom B S hS j.hom)
-    (F : Modules.{u, u} B S hS X'.obj X'.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X'.obj X'.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (modulePullback B S hS j).obj ((modulePushforward B S hS j).obj F) ≅ F :=
   haveI := isIso_modulePullbackAdjunction_counit_app_of_mono_of_isAffineHom j hj F hF
   asIso ((modulePullbackAdjunction B S hS j).counit.app F)
@@ -127,8 +129,8 @@ of test schemes over `Y` with affine underlying schemes is affine: it is the bas
 morphism of algebraic spaces represented by `h`, which is affine. -/
 theorem isAffineHom_baseChangeMap_of_isAffine {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     {U T : SchemesOver Y} (h : U ⟶ T)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)] :
     IsAffineHom B S hS (baseChangeMap f h).hom :=
   isAffineHom_of_isPullback' B S hS
     (AlgebraicSpaces.isPullback_hom B S hS (isPullback_baseChangeMap f h)).flip
@@ -150,11 +152,11 @@ schemes is a monomorphism.  Then for every quasi-coherent `𝒪_{X_U}`-module `F
 `X_h^*X_{h,*}F ⟶ F` along the morphism `X_h : X_U ⟶ X_T` of base changes is an isomorphism. -/
 theorem isIso_modulePullbackAdjunction_counit_app_baseChangeMap_of_mono
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {U T : SchemesOver Y} (h : U ⟶ T)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U.left)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.left)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)]
     [Mono ((BigFppfOver.toScheme B S hS).map h.left)]
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((modulePullbackAdjunction B S hS (baseChangeMap f h)).counit.app F) :=
   have := mono_baseChangeMap_of_mono f h
   isIso_modulePullbackAdjunction_counit_app_of_mono_of_isAffineHom _
@@ -166,35 +168,35 @@ section Generic
 
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
-  {hR : B.Contains (Spec (.of R))} {hA : B.Contains (Spec (.of A))} {b : Spec (.of R) ⟶ S}
+  {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} {b : AlgebraicGeometry.Spec (.of R) ⟶ S}
   {U T : SchemesOver Y} (h : U ⟶ T)
 
 /-- The underlying schemes of a morphism `h : U ⟶ T` of test schemes lying over
 `Spec A ⟶ Spec R` are affine. -/
 theorem isAffine_left_of_isHomLift
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj U.left) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := by
-  let φ : siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left) := by
+  let φ : siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
       siteObject B S hS hR b :=
-    Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))))
-  have hU : U.left = siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) :=
+    Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))
+  have hU : U.left = siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) :=
     IsHomLift.domain_eq (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y) φ h
   have hT : T.left = siteObject B S hS hR b :=
     IsHomLift.codomain_eq (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y) φ h
   rw [hU, hT]
-  exact ⟨inferInstanceAs (IsAffine (Spec (.of A))), inferInstanceAs (IsAffine (Spec (.of R)))⟩
+  exact ⟨inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A))), inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R)))⟩
 
 /-- **The inclusion of the generic fibre is affine.**  For a morphism `h : U ⟶ T` of test
 schemes over `Y` lying over `Spec A ⟶ Spec R`, the morphism `X_h : X_U ⟶ X_T` of base changes
 is affine, as a base change of the affine morphism `Spec A ⟶ Spec R`. -/
 theorem isAffineHom_baseChangeMap_of_isHomLift
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h) :
     IsAffineHom B S hS (baseChangeMap f h).hom :=
   have h₁ := isAffine_left_of_isHomLift R A h hh
@@ -209,12 +211,12 @@ morphism `h : U ⟶ T` of test schemes over `Y` lying over `Spec A ⟶ Spec R` a
 Stacks 07U8. -/
 theorem isQuasicoherentOnSite_modulePushforward_baseChangeMap_of_isHomLift
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hF : F.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS (baseChangeMap f h)).obj F).IsQuasicoherentOnSite :=
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (baseChangeMap f h)).obj F)) :=
   isQuasicoherentOnSite_modulePushforward_isAffineHom B S hS _
     (isAffineHom_baseChangeMap_of_isHomLift f R A h hh) F hF
 
@@ -224,22 +226,22 @@ morphism `X_h : X_U ⟶ X_T` of base changes is a monomorphism, as a base change
 monomorphism `Spec A ⟶ Spec R`. -/
 theorem mono_baseChangeMap_of_isHomLift [Algebra.IsEpi R A]
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h) :
     Mono (baseChangeMap f h) := by
   have : Epi (CommRingCat.ofHom (algebraMap R A)) := CommRingCat.epi_iff_epi.mpr inferInstance
-  have : Mono (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-    inferInstanceAs (Mono (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R A)).op))
+  have : Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+    inferInstanceAs (Mono (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R A)).op))
   have : Mono ((BigFppfOver.toScheme B S hS).map h.left) := by
-    let φ : siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+    let φ : siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
         siteObject B S hS hR b :=
-      Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))))
+      Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))
     have hfac := IsHomLift.fac' (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y) φ h
     change Mono ((BigFppfOver.toScheme B S hS).map
       ((CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).map h))
     rw [hfac, Functor.map_comp, Functor.map_comp, eqToHom_map, eqToHom_map]
-    exact inferInstanceAs (Mono (_ ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ _))
+    exact inferInstanceAs (Mono (_ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ _))
   exact mono_baseChangeMap_of_mono f h
 
 /-- **`j^*j_*F ≅ F` for the inclusion of the generic fibre**, the identification the proofs of
@@ -251,11 +253,11 @@ quasi-coherent `𝒪_{X_U}`-module `F` the counit `j^*j_*F ⟶ F` along `j = X_h
 isomorphism. -/
 theorem isIso_modulePullbackAdjunction_counit_app_baseChangeMap_of_epi [Algebra.IsEpi R A]
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
-        siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))) :
+        siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsIso ((modulePullbackAdjunction B S hS (baseChangeMap f h)).counit.app F) :=
   have := mono_baseChangeMap_of_isHomLift f R A h hh
   isIso_modulePullbackAdjunction_counit_app_of_mono_of_isAffineHom _
@@ -272,14 +274,14 @@ def baseChangeMapCounitIsoOfIsFractionRing
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (R : Type u) [CommRing R] [IsDomain R] (K : Type u) [Field K] [Algebra R K]
     [IsFractionRing R K]
-    (hR : B.Contains (Spec (.of R))) (hK : B.Contains (Spec (.of K))) (b : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (b : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {U T : SchemesOver Y} (h : U ⟶ T)
     (hh : (CostructuredArrow.proj (schemeSpaceFunctor B S hS) Y).IsHomLift
-      (Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
-        siteObject B S hS hK (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
+      (Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
+        siteObject B S hS hK (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ b) ⟶
           siteObject B S hS hR b) h)
     (F : Modules.{u, u} B S hS (baseChangeSpace f U).obj (baseChangeSpace f U).property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     (modulePullback B S hS (baseChangeMap f h)).obj
         ((modulePushforward B S hS (baseChangeMap f h)).obj F) ≅ F :=
   haveI := isIso_modulePullbackAdjunction_counit_app_baseChangeMap_of_epi f R K h hh F hF
@@ -288,3 +290,4 @@ def baseChangeMapCounitIsoOfIsFractionRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

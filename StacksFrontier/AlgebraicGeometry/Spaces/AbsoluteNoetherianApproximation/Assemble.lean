@@ -91,17 +91,19 @@ satisfies the chapter's convention because it has the chart system `V_j` with li
 * `AlgebraicGeometry.Space.hasConventionalNoetherianApproximation_of_relationSystem`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- Two maps `T ⟶ X`, `T ⟶ Y` whose Yoneda images agree over the cospan of a pullback square of
 representables factor through the pullback object. -/
@@ -117,21 +119,21 @@ private theorem exists_comp_eq_of_isPullback_yoneda {C : Type*} [Category C]
 /-- Two points of `V` are identified by a map `h_V ⟶ lim_j V_j / R_j` lying over the quotient
 charts exactly when they are related in every `R_j` (Stacks 02WV). -/
 private theorem yoneda_map_comp_limit_quotientSystem_eq_iff
-    {J : Type u} [Preorder J] {Vs R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ} (s t : R ⟶ Vs)
-    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ Scheme.{u}) hZ (s.app j) (t.app j))]
-    {V : BigFppfOver B (⊤_ Scheme.{u}) hZ} (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
-    (f' : yoneda.obj V ⟶ limit (relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t))
+    {J : Type u} [Preorder J] {Vs R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (s t : R ⟶ Vs)
+    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (s.app j) (t.app j))]
+    {V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
+    (f' : yoneda.obj V ⟶ limit (relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t))
     (hf'π : ∀ j, f' ≫ limit.π _ j =
-      yoneda.map (vπ.app j) ≫ (quotientSystemπ B (⊤_ Scheme.{u}) hZ s t).app j)
-    {T : BigFppfOver B (⊤_ Scheme.{u}) hZ} (x y : T ⟶ V) :
+      yoneda.map (vπ.app j) ≫ (quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t).app j)
+    {T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (x y : T ⟶ V) :
     yoneda.map x ≫ f' = yoneda.map y ≫ f' ↔
       ∀ j, ∃ r : T ⟶ R.obj j, r ≫ s.app j = x ≫ vπ.app j ∧ r ≫ t.app j = y ≫ vπ.app j := by
   constructor
   · intro hxy j
-    have hq := quotientMap_isPullback B (⊤_ Scheme.{u}) hZ (s.app j) (t.app j)
-    have hw : yoneda.map (y ≫ vπ.app j) ≫ (quotientSystemπ B (⊤_ Scheme.{u}) hZ s t).app j =
-        yoneda.map (x ≫ vπ.app j) ≫ (quotientSystemπ B (⊤_ Scheme.{u}) hZ s t).app j := by
-      have := congrArg (· ≫ limit.π (relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t) j) hxy
+    have hq := quotientMap_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (s.app j) (t.app j)
+    have hw : yoneda.map (y ≫ vπ.app j) ≫ (quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t).app j =
+        yoneda.map (x ≫ vπ.app j) ≫ (quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t).app j := by
+      have := congrArg (· ≫ limit.π (relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t) j) hxy
       simp only [Category.assoc, hf'π] at this
       simpa only [Functor.map_comp, Category.assoc] using this.symm
     obtain ⟨r, hrt, hrs⟩ := exists_comp_eq_of_isPullback_yoneda hq _ _ hw
@@ -139,7 +141,7 @@ private theorem yoneda_map_comp_limit_quotientSystem_eq_iff
   · intro h
     refine limit.hom_ext fun j => ?_
     obtain ⟨r, hrs, hrt⟩ := h j
-    have hq := quotientMap_isPullback B (⊤_ Scheme.{u}) hZ (s.app j) (t.app j)
+    have hq := quotientMap_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (s.app j) (t.app j)
     simp only [Category.assoc, hf'π]
     rw [← Functor.map_comp_assoc, ← Functor.map_comp_assoc, ← hrs, ← hrt, Functor.map_comp_assoc,
       Functor.map_comp_assoc]
@@ -149,17 +151,17 @@ private theorem yoneda_map_comp_limit_quotientSystem_eq_iff
 every base-change-stable property of a quotient chart `h_{V_j} ⟶ V_j / R_j`. -/
 private theorem presheaf_of_comp_limit_π_eq_quotientSystemπ
     {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
-    {Vs R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ} (s t : R ⟶ Vs)
-    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ Scheme.{u}) hZ (s.app j) (t.app j))]
+    {Vs R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (s t : R ⟶ Vs)
+    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (s.app j) (t.app j))]
     (hcartR : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'), IsPullback (R.map e) (s.app j) (s.app j') (Vs.map e))
-    {V : BigFppfOver B (⊤_ Scheme.{u}) hZ} (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
-    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
-    (f' : yoneda.obj V ⟶ limit (relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t))
+    {V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
+    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
+    (f' : yoneda.obj V ⟶ limit (relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t))
     (hf'π : ∀ j, f' ≫ limit.π _ j =
-      yoneda.map (vπ.app j) ≫ (quotientSystemπ B (⊤_ Scheme.{u}) hZ s t).app j)
-    (P : MorphismProperty ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) [P.RespectsIso]
+      yoneda.map (vπ.app j) ≫ (quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t).app j)
+    (P : MorphismProperty ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) [P.RespectsIso]
     [P.IsStableUnderBaseChange] (j₀ : Jᵒᵖ)
-    (hP : P ((quotientSystemπ B (⊤_ Scheme.{u}) hZ s t).app j₀)) : P f' := by
+    (hP : P ((quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t).app j₀)) : P f' := by
   have hVlim : IsLimit (yoneda.mapCone (Cone.mk V vπ)) :=
     BigFppfOver.isLimitYonedaMapConeOfIsLimitToScheme hvπ
   let ℓ : yoneda.obj V ⟶ limit (Vs ⋙ yoneda) :=
@@ -170,80 +172,80 @@ private theorem presheaf_of_comp_limit_π_eq_quotientSystemπ
       simp [ℓ]
     rw [this]
     infer_instance
-  have hf'eq : f' = ℓ ≫ limMap (quotientSystemπ B (⊤_ Scheme.{u}) hZ s t) := by
+  have hf'eq : f' = ℓ ≫ limMap (quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t) := by
     refine limit.hom_ext fun j => ?_
     rw [hf'π, Category.assoc, limMap_π, ← Category.assoc, limit.lift_π]
     rfl
   rw [hf'eq]
   exact MorphismProperty.RespectsIso.precomp _ ℓ _ (P.of_isPullback
-    (isPullback_limit_π_limMap_quotientSystemπ B (⊤_ Scheme.{u}) hZ s t hcartR j₀) hP)
+    (isPullback_limit_π_limMap_quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t hcartR j₀) hP)
 
 /-- If a surjective étale atlas `h_V ⟶ X` and a map `h_V ⟶ lim_j V_j / R_j` lying over the
 quotient charts have the same kernel pair, then `X` has a conventional Noetherian
 approximation (Stacks 0262). -/
 private theorem hasConventionalNoetherianApproximation_of_kernelPair_quotientSystem
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    {V : BigFppfOver B (⊤_ Scheme.{u}) hZ} (f : yoneda.obj V ⟶ X)
-    (hfs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf f)
-    (hfe' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf f)
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    {V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (f : yoneda.obj V ⟶ X)
+    (hfs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf f)
+    (hfe' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf f)
     {J : Type u} [Preorder J] [Nonempty J] [IsDirected J (· ≤ ·)]
-    {Vs R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ} (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
-    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
-    (hVsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j)))
-    (hVsft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j))))
-    (hVsqs : ∀ j, QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j)))
+    {Vs R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
+    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
+    (hVsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j)))
+    (hVsft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j))))
+    (hVsqs : ∀ j, QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j)))
     (hVsaff : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'),
       _root_.AlgebraicGeometry.IsAffineHom
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Vs.map e)))
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Vs.map e)))
     (s t : R ⟶ Vs)
     (hcartR : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'), IsPullback (R.map e) (s.app j) (s.app j') (Vs.map e))
-    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ Scheme.{u}) hZ (s.app j) (t.app j))]
-    (hsqc : ∀ j, QuasiCompact ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (s.app j)))
-    (f' : yoneda.obj V ⟶ limit (relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t))
+    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (s.app j) (t.app j))]
+    (hsqc : ∀ j, AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (s.app j)))
+    (f' : yoneda.obj V ⟶ limit (relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t))
     (hf'π : ∀ j, f' ≫ limit.π _ j =
-      yoneda.map (vπ.app j) ≫ (quotientSystemπ B (⊤_ Scheme.{u}) hZ s t).app j)
-    {K : BigFppfOver B (⊤_ Scheme.{u}) hZ} {k₁ k₂ : K ⟶ V}
+      yoneda.map (vπ.app j) ≫ (quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t).app j)
+    {K : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} {k₁ k₂ : K ⟶ V}
     (hk : IsPullback (yoneda.map k₁) (yoneda.map k₂) f f)
     (hk' : IsPullback (yoneda.map k₁) (yoneda.map k₂) f' f') :
     HasConventionalNoetherianApproximation B hZ X := by
   obtain ⟨j₀⟩ : Nonempty J := inferInstance
-  let PS := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)
-  let PE := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)
+  let PS := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+  let PE := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
   have : PS.presheaf.IsStableUnderBaseChange := PS.relative_isStableUnderBaseChange (F := yoneda)
   have : PE.presheaf.IsStableUnderBaseChange := PE.relative_isStableUnderBaseChange (F := yoneda)
   -- `f'` is a base change of a quotient chart, hence surjective and étale
   have hs' : PS.presheaf f' := presheaf_of_comp_limit_π_eq_quotientSystemπ s t hcartR vπ hvπ f'
-    hf'π PS.presheaf (op j₀) (quotientSystemπ_app_surjective B (⊤_ Scheme.{u}) hZ s t (op j₀))
+    hf'π PS.presheaf (op j₀) (quotientSystemπ_app_surjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t (op j₀))
   have he' : PE.presheaf f' := presheaf_of_comp_limit_π_eq_quotientSystemπ s t hcartR vπ hvπ f'
-    hf'π PE.presheaf (op j₀) (quotientSystemπ_app_etale B (⊤_ Scheme.{u}) hZ s t (op j₀))
+    hf'π PE.presheaf (op j₀) (quotientSystemπ_app_etale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t (op j₀))
   -- the limit is an algebraic space, presented by the same relation as `X`
-  have hL : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ
-      (limit (relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t)) :=
-    isAlgebraicSpace_of_surjective_etale_atlas B (⊤_ Scheme.{u}) hZ
-      (isSheaf_limit B (⊤_ Scheme.{u}) hZ _ fun j =>
-        (isAlgebraicSpace_quotientSystem_obj B (⊤_ Scheme.{u}) hZ s t j).isSheaf) V f' hs' he'
-  obtain ⟨e, -⟩ := exists_iso_of_common_presentation B (⊤_ Scheme.{u}) hZ hk hk' hX hL
+  have hL : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (limit (relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t)) :=
+    isAlgebraicSpace_of_surjective_etale_atlas B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (isSheaf_limit B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ fun j =>
+        (isAlgebraicSpace_quotientSystem_obj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t j).isSheaf) V f' hs' he'
+  obtain ⟨e, -⟩ := exists_iso_of_common_presentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hk hk' hX hL
     hfs hfe' hs' he'
   -- the limit is its own Noetherian approximation
-  refine ⟨(noetherianApproximationLimit B (⊤_ Scheme.{u}) hZ hZ
-    (relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t)
-    (isAlgebraicSpace_quotientSystem_obj B (⊤_ Scheme.{u}) hZ s t)
-    (fun e => isAffineHom_quotientSystem_map B (⊤_ Scheme.{u}) hZ s t e (hcartR e) (hVsaff e))
-    (fun j => isAbsolutelyQuasiSeparated_quotientSystem_obj B (⊤_ Scheme.{u}) hZ hZ s t j
+  refine ⟨(noetherianApproximationLimit B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ
+    (relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t)
+    (isAlgebraicSpace_quotientSystem_obj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t)
+    (fun e => isAffineHom_quotientSystem_map B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t e (hcartR e) (hVsaff e))
+    (fun j => isAbsolutelyQuasiSeparated_quotientSystem_obj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ s t j
       (hVsqs j) (hsqc j))
-    (fun j => isFiniteType_viewOverIntegers_quotientSystem_obj B (⊤_ Scheme.{u}) hZ hZ s t j
+    (fun j => isFiniteType_viewOverIntegers_quotientSystem_obj B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ s t j
       (hVsc j) (hVsft j))).ofIso e.symm, ?_⟩
   exact siteContainsBaseChangeLimits_of_chartSystem
-    (relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t) Vs (quotientSystemπ B (⊤_ Scheme.{u}) hZ s t)
-    (quotientSystemπ_app_surjective B (⊤_ Scheme.{u}) hZ s t)
-    (quotientSystemπ_app_etale B (⊤_ Scheme.{u}) hZ s t)
-    (fun e => isPullback_quotientSystemπ B (⊤_ Scheme.{u}) hZ s t e (hcartR e))
+    (relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t) Vs (quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t)
+    (quotientSystemπ_app_surjective B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t)
+    (quotientSystemπ_app_etale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t)
+    (fun e => isPullback_quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t e (hcartR e))
     _ hvπ V.left.property
 
 /-- **The limit of the glued system is `X`.** In the situation of the gluing step of the proof of
@@ -253,37 +255,37 @@ complement `Z` of the open `U`, a system `U_j` with limit `U`, a system `V_j` wi
 glued étale equivalence relations `R_j ⇉ V_j` — the quotients `V_j / R_j` form a Noetherian
 approximation of `X` satisfying the chapter's convention. -/
 theorem hasConventionalNoetherianApproximation_of_relationSystem
-    {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ X)
-    (U : Subfunctor X) (hU : IsOpenSubspace B (⊤_ Scheme.{u}) hZ U)
-    (Z : Subfunctor X) (hZc : IsClosedSubspace B (⊤_ Scheme.{u}) hZ Z)
-    (hcover : ∀ x : points B (⊤_ Scheme.{u}) hZ X,
-      x ∈ Set.range (pointsMap B (⊤_ Scheme.{u}) hZ U.toFunctor U.ι) ∨
-        x ∈ Set.range (pointsMap B (⊤_ Scheme.{u}) hZ Z.toFunctor Z.ι))
-    (V : BigFppfOver B (⊤_ Scheme.{u}) hZ) (f : yoneda.obj V ⟶ X)
-    (hfs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf f)
-    (hfe' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf f)
-    (hfe : IsEtale B (⊤_ Scheme.{u}) hZ f) (hfZ : IsIso (pullback.fst Z.ι f))
+    {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X)
+    (U : Subfunctor X) (hU : IsOpenSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U)
+    (Z : Subfunctor X) (hZc : IsClosedSubspace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z)
+    (hcover : ∀ x : points B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X,
+      x ∈ Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ U.toFunctor U.ι) ∨
+        x ∈ Set.range (pointsMap B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z.toFunctor Z.ι))
+    (V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (f : yoneda.obj V ⟶ X)
+    (hfs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf f)
+    (hfe' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf f)
+    (hfe : IsEtale B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f) (hfZ : IsIso (pullback.fst Z.ι f))
     {J : Type u} [Preorder J] [Nonempty J] [IsDirected J (· ≤ ·)]
-    (D : Jᵒᵖ ⥤ (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hD : ∀ j, IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (D.obj j))
+    (D : Jᵒᵖ ⥤ (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hD : ∀ j, IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (D.obj j))
     (uπ : (Functor.const Jᵒᵖ).obj U.toFunctor ⟶ D) (huπ : IsLimit (Cone.mk _ uπ))
-    (Vs Ws P R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ) (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
-    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
-    (hVsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j)))
-    (hVsft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j))))
-    (hVsqs : ∀ j, QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (Vs.obj j)))
+    (Vs Ws P R : Jᵒᵖ ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (vπ : (Functor.const Jᵒᵖ).obj V ⟶ Vs)
+    (hvπ : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone (Cone.mk V vπ)))
+    (hVsc : ∀ j, CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j)))
+    (hVsft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j))))
+    (hVsqs : ∀ j, QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (Vs.obj j)))
     (hVsaff : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'),
       _root_.AlgebraicGeometry.IsAffineHom
-        ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (Vs.map e)))
+        ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (Vs.map e)))
     (ι : Ws ⟶ Vs)
     (hι : ∀ j, _root_.AlgebraicGeometry.IsOpenImmersion
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (ι.app j)))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (ι.app j)))
     (g : Ws ⋙ yoneda ⟶ D)
-    (W : BigFppfOver B (⊤_ Scheme.{u}) hZ) (ιW : W ⟶ V) (gW : yoneda.obj W ⟶ U.toFunctor)
+    (W : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (ιW : W ⟶ V) (gW : yoneda.obj W ⟶ U.toFunctor)
     (hW : IsPullback (yoneda.map ιW) gW f U.ι)
     (wπ : (Functor.const Jᵒᵖ).obj W ⟶ Ws)
     (hwcart : ∀ j, IsPullback (wπ.app j) ιW (ι.app j) (vπ.app j))
@@ -292,33 +294,33 @@ theorem hasConventionalNoetherianApproximation_of_relationSystem
     (hP : ∀ j, IsPullback (yoneda.map (p₁.app j)) (yoneda.map (p₂.app j)) (g.app j) (g.app j))
     (δ : Ws ⟶ P)
     (hδ : ∀ j, _root_.AlgebraicGeometry.IsOpenImmersion
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (δ.app j)))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (δ.app j)))
     (a : Vs ⟶ R) (b : P ⟶ R) (s t : R ⟶ Vs)
-    (hR : ∀ j, IsPushout ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (ι.app j))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (δ.app j))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (a.app j))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (b.app j)))
+    (hR : ∀ j, IsPushout ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (ι.app j))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (δ.app j))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (a.app j))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (b.app j)))
     (has : ∀ j, a.app j ≫ s.app j = 𝟙 _) (hat : ∀ j, a.app j ≫ t.app j = 𝟙 _)
     (hbs : ∀ j, b.app j ≫ s.app j = p₁.app j ≫ ι.app j)
     (hbt : ∀ j, b.app j ≫ t.app j = p₂.app j ≫ ι.app j)
     (hcartR : ∀ {j j' : Jᵒᵖ} (e : j ⟶ j'), IsPullback (R.map e) (s.app j) (s.app j') (Vs.map e))
-    (hjm : ∀ j, JointlyMono₂ ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (t.app j))
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (s.app j)))
-    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ Scheme.{u}) hZ (s.app j) (t.app j))]
-    (hsqc : ∀ j, QuasiCompact ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (s.app j))) :
+    (hjm : ∀ j, JointlyMono₂ ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (t.app j))
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (s.app j)))
+    [∀ j, IsEtaleEquivalenceRelation (relation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (s.app j) (t.app j))]
+    (hsqc : ∀ j, AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (s.app j))) :
     HasConventionalNoetherianApproximation B hZ X := by
   -- the stages and their quotient charts
-  set Xs := relationQuotientSystem B (⊤_ Scheme.{u}) hZ s t
-  set π := quotientSystemπ B (⊤_ Scheme.{u}) hZ s t
+  set Xs := relationQuotientSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t
+  set π := quotientSystemπ B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ s t
   -- the map from `V` to the limit of the stages
   let f' : yoneda.obj V ⟶ limit Xs :=
     limit.lift Xs ⟨yoneda.obj V, (yoneda.mapCone (Cone.mk V vπ)).π ≫ π⟩
   have hf'π : ∀ j, f' ≫ limit.π Xs j = yoneda.map (vπ.app j) ≫ π.app j := fun j =>
     limit.lift_π _ j
   -- the kernel pair of `f`
-  let K := atlasKernelPair B (⊤_ Scheme.{u}) hZ f hX.diagonal_representable
+  let K := atlasKernelPair B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f hX.diagonal_representable
   -- the points identified by `f` are those related in every stage
-  have hiff : ∀ (T : BigFppfOver B (⊤_ Scheme.{u}) hZ) (x y : T ⟶ V),
+  have hiff : ∀ (T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (x y : T ⟶ V),
       yoneda.map x ≫ f = yoneda.map y ≫ f ↔
         ∀ j, ∃ r : T ⟶ R.obj j, r ≫ s.app j = x ≫ vπ.app j ∧ r ≫ t.app j = y ≫ vπ.app j := by
     intro T x y
@@ -337,7 +339,7 @@ theorem hasConventionalNoetherianApproximation_of_relationSystem
         g p₁ p₂ hP δ hδ a b s t hR has hat hbs hbt hcartR hjm vπ hvπ wπ hwcart hwg T x y h
   -- the points identified by `f'` are those related in every stage
   have hK' : IsPullback (yoneda.map K.s) (yoneda.map K.t) f' f' :=
-    isPullback_yoneda_of_isPullback_of_forall_iff K.s K.t f f' K.kernelPair fun T x y =>
+    CategoryTheory.isPullback_yoneda_of_isPullback_of_forall_iff K.s K.t f f' K.kernelPair fun T x y =>
       (hiff T x y).trans (yoneda_map_comp_limit_quotientSystem_eq_iff s t vπ f' hf'π x y).symm
   exact hasConventionalNoetherianApproximation_of_kernelPair_quotientSystem hX f hfs hfe' vπ hvπ
     hVsc hVsft hVsqs hVsaff s t hcartR hsqc f' hf'π K.kernelPair hK'
@@ -345,3 +347,4 @@ theorem hasConventionalNoetherianApproximation_of_relationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

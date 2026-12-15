@@ -59,14 +59,16 @@ the same generality and in the same style as part (1) here.
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Functoriality
 
@@ -94,7 +96,7 @@ commutes. -/
 public theorem weightedTraceStalkMap_natural (w : X.obj → ℤ)
     {F G : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v}}
     (φ : F ⟶ G) (s : GeometricPoint Y.obj)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] :
     AddCommGrpCat.ofHom (fiberStalksMap.{u, max (u + 1) v} B f s
           ((abPullback.{u, v} B f).map φ)) ≫
         weightedTraceStalkMap.{u, v} B f w G s =
@@ -125,7 +127,7 @@ public theorem weightedTraceStalkMap_natural (w : X.obj → ℤ)
     weightedTraceStalkMap_fiberStalkOf.{u, v} B f w F s x z, hnat]
   exact (map_zsmul _ _ _).symm
 
-variable [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+variable [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
 
 /-- The stalk of a morphism with the weighted behaviour on geometric stalks is the weighted sum,
 read through the decomposition of the stalk of `f_! f^{-1}F`. -/
@@ -205,3 +207,4 @@ end Functoriality
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

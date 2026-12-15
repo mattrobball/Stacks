@@ -43,13 +43,15 @@ for the complement of a quasi-compact open to be constructible.
 * [Stacks Project, Tag 05MA](https://stacks.math.columbia.edu/tag/05MA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter Opposite Topology TopologicalSpace
+open CategoryTheory CategoryTheory.Limits Filter Opposite _root_.Topology TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Descending a neighbourhood inside a locally constructible set.** Let `S` be the limit of a
 directed inverse system of affine schemes `S_k`, let `B` be an affine scheme over the stage
@@ -58,48 +60,48 @@ contains a neighbourhood of a point `z`, then for some `k ≥ i` the inverse ima
 `B ×_{S_i} S_k` contains a neighbourhood of the image of `z`. -/
 public theorem exists_stage_isOpen_subset_preimage_of_mem_nhds_preimage
     {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) [∀ k : Iᵒᵖ, IsAffine (D.obj k)]
-    (c : Cone D) (hc : IsLimit c) (i : I) {B : Scheme.{u}} [IsAffine B]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ k : Iᵒᵖ, AlgebraicGeometry.IsAffine (D.obj k)]
+    (c : Cone D) (hc : IsLimit c) (i : I) {B : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine B]
     (w : B ⟶ D.obj (op i)) {E : Set B} (hE : IsLocallyConstructible E)
-    (z : (pullback (c.π.app (op i)) w : Scheme.{u}))
+    (z : (pullback (c.π.app (op i)) w : AlgebraicGeometry.Scheme.{u}))
     (hz : pullback.snd (c.π.app (op i)) w ⁻¹' E ∈ 𝓝 z) :
     ∃ (k : I) (hik : i ≤ k)
-      (t : (pullback (c.π.app (op i)) w : Scheme.{u}) ⟶ pullback (D.map (homOfLE hik).op) w)
-      (V : Set (pullback (D.map (homOfLE hik).op) w : Scheme.{u})),
+      (t : (pullback (c.π.app (op i)) w : AlgebraicGeometry.Scheme.{u}) ⟶ pullback (D.map (homOfLE hik).op) w)
+      (V : Set (pullback (D.map (homOfLE hik).op) w : AlgebraicGeometry.Scheme.{u})),
       t ≫ pullback.fst (D.map (homOfLE hik).op) w =
           pullback.fst (c.π.app (op i)) w ≫ c.π.app (op k) ∧
         t ≫ pullback.snd (D.map (homOfLE hik).op) w = pullback.snd (c.π.app (op i)) w ∧
         IsOpen V ∧ t z ∈ V ∧ V ⊆ pullback.snd (D.map (homOfLE hik).op) w ⁻¹' E := by
   classical
-  have haff : ∀ {a b : Iᵒᵖ} (e : a ⟶ b), IsAffineHom (D.map e) := fun e =>
-    isAffineHom_of_isAffine _
+  have haff : ∀ {a b : Iᵒᵖ} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.map e) := fun e =>
+    AlgebraicGeometry.isAffineHom_of_isAffine _
   set Dsys := directedBaseChangeDiagram D i w with hDsys
   set cb := directedBaseChangeCone D i w c with hcbdef
   have hcb : IsLimit cb := isLimitDirectedBaseChangeCone D i w c hc
   have hstageAff : ∀ k : {k : I // i ≤ k},
-      IsAffine (pullback (D.map (homOfLE k.property).op) w : Scheme.{u}) := by
+      AlgebraicGeometry.IsAffine (pullback (D.map (homOfLE k.property).op) w : AlgebraicGeometry.Scheme.{u}) := by
     intro k
-    have h1 : IsAffineHom (D.map (homOfLE k.property).op) := haff _
-    have h2 : IsAffineHom (pullback.snd (D.map (homOfLE k.property).op) w) :=
-      isAffineHom_isStableUnderBaseChange.of_isPullback
+    have h1 : AlgebraicGeometry.IsAffineHom (D.map (homOfLE k.property).op) := haff _
+    have h2 : AlgebraicGeometry.IsAffineHom (pullback.snd (D.map (homOfLE k.property).op) w) :=
+      AlgebraicGeometry.isAffineHom_isStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback (D.map (homOfLE k.property).op) w) h1
-    exact isAffine_of_isAffineHom (pullback.snd (D.map (homOfLE k.property).op) w)
-  have hDsysAff : ∀ {a b : {k : I // i ≤ k}ᵒᵖ} (e : a ⟶ b), IsAffineHom (Dsys.map e) :=
+    exact AlgebraicGeometry.isAffine_of_isAffineHom (pullback.snd (D.map (homOfLE k.property).op) w)
+  have hDsysAff : ∀ {a b : {k : I // i ≤ k}ᵒᵖ} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dsys.map e) :=
     fun e => isAffineHom_directedBaseChangeDiagram_map D i w e
-  have hap : ∀ {X Y : Scheme.{u}} {f g : X ⟶ Y}, f = g → ∀ x, f x = g x := fun h x => h ▸ rfl
+  have hap : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y}, f = g → ∀ x, f x = g x := fun h x => h ▸ rfl
   -- An affine open neighbourhood of `z` inside the inverse image of `E`.
   obtain ⟨V₀, hV₀le, hV₀open, hV₀mem⟩ := mem_nhds_iff.mp hz
   obtain ⟨Vaff, hVaff, hzVaff, hVaffle⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := cb.pt) (x := z)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := cb.pt) (x := z)
       (U := ⟨V₀, hV₀open⟩) hV₀mem
   -- Tag 01Z4: the affine open comes from a finite stage.
   obtain ⟨jj, Vj, hVjcpt, hVjpre⟩ :=
-    have : ∀ {a b : {k : I // i ≤ k}ᵒᵖ} (e : a ⟶ b), IsAffineHom (Dsys.map e) := hDsysAff
-    exists_preimage_eq Dsys cb hcb Vaff hVaff.isCompact
+    have : ∀ {a b : {k : I // i ≤ k}ᵒᵖ} (e : a ⟶ b), AlgebraicGeometry.IsAffineHom (Dsys.map e) := hDsysAff
+    AlgebraicGeometry.exists_preimage_eq Dsys cb hcb Vaff hVaff.isCompact
   obtain ⟨j, hj⟩ : ∃ j : {k : I // i ≤ k}, jj = op j := ⟨jj.unop, rfl⟩
   subst hj
   -- Tag 05F4 applied to the inverse image of `E` together with the complement of `Vj`.
-  have hjAff : IsAffine (Dsys.obj (op j)) := hstageAff j
+  have hjAff : AlgebraicGeometry.IsAffine (Dsys.obj (op j)) := hstageAff j
   have hEjlc : Topology.IsLocallyConstructible
       (pullback.snd (D.map (homOfLE j.property).op) w ⁻¹' E ∪ (Vj : Set (Dsys.obj (op j)))ᶜ) := by
     refine (isLocallyConstructible_preimage
@@ -152,3 +154,4 @@ public theorem exists_stage_isOpen_subset_preimage_of_mem_nhds_preimage
 end AlgebraicGeometry
 
 end
+end Stacks

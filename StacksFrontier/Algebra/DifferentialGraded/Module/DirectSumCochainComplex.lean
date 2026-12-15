@@ -58,10 +58,11 @@ the final equivalence is read against `(⨁ᵢ Nᵢ)ⁿ`.
   differential graded modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 universe u
 
@@ -241,3 +242,4 @@ instance forgetToCochainComplex_preservesCoproducts (A : DifferentialGradedAlgeb
 end DifferentialGradedModule
 
 end
+end Stacks

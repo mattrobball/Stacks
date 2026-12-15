@@ -97,17 +97,19 @@ nothing.
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack `𝒳` over `S` has *fppf-locally flat and locally finitely presented
 inertia* when there are an algebraic stack `𝒵` over `S` and a surjective, flat, locally finitely
@@ -137,7 +139,7 @@ theorem isFlat_inertiaProjection_of_hasFlatLfpLocalInertia
     (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒳) g
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS
       (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒳) g).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (Stack.inertiaProjectionAlgebraicStacks B S hS 𝒳) g))
     hgsurj hgflat hflat
@@ -191,7 +193,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_inertiaProjection_of_isGerbe
       (fibredCategory B S hS Yo.obj).isFiberedInGroupoids e
   have hfF : CategoryTheory.IsGerbeOver J r fF.toFunctor :=
     CategoryTheory.IsGerbeOver.comp ((congrArg (fun q => CategoryTheory.IsGerbeOver J q
-      (CatFiberedInGroupoids.homFunctor f.hom)) eF.w).mpr hf) he
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)) eF.w).mpr hf) he
   have hΦ : CategoryTheory.IsGerbeOver J r Φ.toFunctor :=
     CategoryTheory.IsGerbeOver.comp ((congrArg (fun q => CategoryTheory.IsGerbeOver J q
       P.equivalence.hom.functor) fF.w).mpr
@@ -234,3 +236,4 @@ theorem isGerbe_iff_isFlat_and_isLocallyOfFinitePresentation_inertiaProjection
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

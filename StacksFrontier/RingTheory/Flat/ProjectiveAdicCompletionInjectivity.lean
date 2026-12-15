@@ -56,6 +56,7 @@ universe, whereas the statement here lets the module universe be independent of 
 * [Stacks Project, Tag 05DM](https://stacks.math.columbia.edu/tag/05DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -63,6 +64,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 /-- The source's `IsAssociatedPrimeStacks` agrees with Mathlib's `associatedPrimes`. -/
 private theorem isAssociatedPrimeStacks_iff_mem_associatedPrimes {S M : Type*} [CommRing S]
@@ -312,3 +314,4 @@ theorem universallyInjective_of_flat_of_fibre_associatedPrimes {R : Type u} {S :
 end AdicCompletion
 
 end
+end Stacks

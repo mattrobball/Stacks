@@ -52,13 +52,14 @@ Stacks 05SD(2) for `LF`, and parts (5) and (6) are the statements for a subcateg
   subcategories are Tag 05RB.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated Localization ZeroObject
+open _root_.CategoryTheory Limits Pretriangulated Localization ZeroObject
 
 namespace DerivedFunctorSubcategoryLeft
 
-open DerivedFunctorBiprodComputes (mem_of_isIso)
+open _root_.Stacks.DerivedFunctorBiprodComputes (mem_of_isIso)
 
 -- An index of `W/X` and its shift are the same object under two spellings, and the shift
 -- sections cross between them constantly; these are the structure literal and forgetful functors
@@ -80,7 +81,7 @@ private abbrev proDiagram (X : C) : W.Over ⊤ X ⥤ H :=
 
 /-- `LF` is defined at every zero object, with value `F(0)`. -/
 private lemma exists_value_of_isZero [W.ContainsIdentities] {Z : C} (hZ : IsZero Z)
-    (hFZ : IsZero (F.obj Z)) : ∃ c, F.IsLeftDerivedValueAt W Z c := by
+    (hFZ : IsZero (F.obj Z)) : ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W Z c) := by
   refine ⟨Cone.mk (F.obj Z)
     { app := fun _ => hFZ.to_ _
       naturality := fun _ _ _ => hFZ.eq_of_src _ _ },
@@ -117,7 +118,7 @@ private lemma isLeftDerivedMap_of_eq_id {X : C} {c : Cone (proDiagram F W X)} {f
 composites with the projections. -/
 private lemma eq_of_isLeftDerivedMap [W.HasRightCalculusOfFractions] {X Y : C} (f : X ⟶ Y)
     {c : Cone (proDiagram F W X)} {d : Cone (proDiagram F W Y)}
-    (hd : F.IsLeftDerivedValueAt W Y d) {u u' : c.pt ⟶ d.pt}
+    (hd : (CategoryTheory.Functor.IsLeftDerivedValueAt F W Y d)) {u u' : c.pt ⟶ d.pt}
     (hu : IsLeftDerivedMap f u) (hu' : IsLeftDerivedMap f u') : u = u' := by
   refine hd.isLimit.hom_ext fun b => ?_
   obtain ⟨X₀, g, t, ht, hsq⟩ := StacksDerivedFunctor.exists_ore_square_right W b.hom f b.prop
@@ -127,7 +128,7 @@ private lemma eq_of_isLeftDerivedMap [W.HasRightCalculusOfFractions] {X Y : C} (
 /-- **Stacks 05SA(2)**, existence. -/
 private lemma exists_isLeftDerivedMap [W.HasRightCalculusOfFractions] {X Y : C} (f : X ⟶ Y)
     (c : Cone (proDiagram F W X)) {d : Cone (proDiagram F W Y)}
-    (hd : F.IsLeftDerivedValueAt W Y d) : ∃ u : c.pt ⟶ d.pt, IsLeftDerivedMap f u := by
+    (hd : (CategoryTheory.Functor.IsLeftDerivedValueAt F W Y d)) : ∃ u : c.pt ⟶ d.pt, IsLeftDerivedMap f u := by
   obtain ⟨φ, hφ, -⟩ := StacksDerivedFunctor.main_LF_map_of_rightCalculus F W f c hd
   exact ⟨φ, fun a b g h => hφ a.left b.left a.hom b.hom g a.prop b.prop h⟩
 
@@ -178,8 +179,8 @@ private lemma IsLeftDerivedMap.comp_of_eq [W.HasRightCalculusOfFractions] {X Y Z
 
 /-- The map of Stacks 05SA(2) along an isomorphism, between two values, is an isomorphism. -/
 private lemma isIso_of_isLeftDerivedMap [W.HasRightCalculusOfFractions] {X Y : C} (e : X ≅ Y)
-    {c : Cone (proDiagram F W X)} (hc : F.IsLeftDerivedValueAt W X c)
-    {d : Cone (proDiagram F W Y)} (hd : F.IsLeftDerivedValueAt W Y d) {u : c.pt ⟶ d.pt}
+    {c : Cone (proDiagram F W X)} (hc : (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c))
+    {d : Cone (proDiagram F W Y)} (hd : (CategoryTheory.Functor.IsLeftDerivedValueAt F W Y d)) {u : c.pt ⟶ d.pt}
     (hu : IsLeftDerivedMap e.hom u) : IsIso u := by
   obtain ⟨v, hv⟩ := exists_isLeftDerivedMap e.inv d hc
   exact ⟨v, eq_of_isLeftDerivedMap (𝟙 X) hc (hu.comp_of_eq hv e.hom_inv_id.symm)
@@ -191,16 +192,16 @@ variable (F W)
 
 /-- **Stacks 05SE(3)** for `LF`, which is the first half of Stacks 05SB(2): an element of `W`
 with either source or target in `ℰ` has both in `ℰ`. -/
-private lemma prop_iff_of_mem (E : ObjectProperty C) (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) {X Y : C} {s : X ⟶ Y} (hs : W s) :
+private lemma prop_iff_of_mem (E : ObjectProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) {X Y : C} {s : X ⟶ Y} (hs : W s) :
     E X ↔ E Y := by
   let := hW.hasRightCalculusOfFractions
   rw [hE X, hE Y]
-  exact (F.exists_isLeftDerivedValueAt_iff_and_isIso_of_mem W hs).1
+  exact ((CategoryTheory.Functor.exists_isLeftDerivedValueAt_iff_and_isIso_of_mem F W hs)).1
 
 /-- `ℰ` is strictly full: a saturated multiplicative system contains every isomorphism. -/
-private lemma isClosedUnderIsomorphisms (E : ObjectProperty C) (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) : E.IsClosedUnderIsomorphisms :=
+private lemma isClosedUnderIsomorphisms (E : ObjectProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) : E.IsClosedUnderIsomorphisms :=
   ⟨fun {_ _} e hX => (prop_iff_of_mem F W E hW hE (mem_of_isIso hW e.hom)).1 hX⟩
 
 end Values
@@ -211,14 +212,14 @@ section Derived
 
 variable {C : Type u₁} [Category.{v₁} C] {H : Type u₂} [Category.{v₂} H]
   (F : C ⥤ H) (W : MorphismProperty C) (E : ObjectProperty C)
-  (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c)
+  (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c))
 
 /-- A value of `LF` at an object of `ℰ`, chosen once and for all (Stacks 05S9(2)). -/
 private noncomputable def valueCone (X : E.FullSubcategory) : Cone (proDiagram F W X.obj) :=
   ((hE X.obj).1 X.property).choose
 
 private lemma isLeftDerivedValueAt_valueCone (X : E.FullSubcategory) :
-    F.IsLeftDerivedValueAt W X.obj (valueCone F W E hE X) :=
+    (CategoryTheory.Functor.IsLeftDerivedValueAt F W X.obj (valueCone F W E hE X)) :=
   ((hE X.obj).1 X.property).choose_spec
 
 variable [W.HasRightCalculusOfFractions]
@@ -262,8 +263,8 @@ second half of Stacks 05SB(2), together with the uniqueness of the map of Stacks
 private lemma isInvertedBy :
     (W.inverseImage E.ι).IsInvertedBy (leftDerived F W E hE) := by
   intro X Y s hs
-  obtain ⟨φ, hφ, hiso⟩ := (F.exists_isLeftDerivedValueAt_iff_and_isIso_of_mem W
-    (s := s.hom) (by simpa using hs)).2 (isLeftDerivedValueAt_valueCone F W E hE X)
+  obtain ⟨φ, hφ, hiso⟩ := ((CategoryTheory.Functor.exists_isLeftDerivedValueAt_iff_and_isIso_of_mem F W
+    (s := s.hom) (by simpa using hs))).2 (isLeftDerivedValueAt_valueCone F W E hE X)
     (isLeftDerivedValueAt_valueCone F W E hE Y)
   rw [leftDerived_map, derivedMap_eq F W E hE s (fun a b f h => hφ a b f h)]
   exact hiso
@@ -281,8 +282,8 @@ variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] 
 
 /-- `LF` is defined at the zero object, with value `F(0)`. -/
 private lemma prop_zero (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated] (W : MorphismProperty C)
-    (E : ObjectProperty C) (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) : E (0 : C) := by
+    (E : ObjectProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) : E (0 : C) := by
   let := hW.isMultiplicative
   exact (hE 0).2 (exists_value_of_isZero F W (isZero_zero C)
     (Functor.map_isZero _ (isZero_zero C)))
@@ -293,27 +294,27 @@ variable (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
 /-- **Stacks 05SU(2)** for `n = 1`, in its definedness half: `LF` is defined at `X⟦1⟧` if and
 only if it is defined at `X`. This is Stacks 05SC for `LF` applied to the rotation `(X, 0, X⟦1⟧)`
 of the contractible triangle at `X`. -/
-private lemma prop_shift_iff (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) (X : C) :
+private lemma prop_shift_iff (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) (X : C) :
     E (X⟦(1 : ℤ)⟧) ↔ E X := by
   obtain ⟨h₁₂₃, h₂₃₁, -⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished
-      W hW _ (rot_of_distTriang _ (contractible_distinguished X))).2
+    ((CategoryTheory.Functor.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F
+      W hW _ (rot_of_distTriang _ (contractible_distinguished X)))).2
   have hz := (hE (0 : C)).1 (prop_zero F W E hW hE)
   exact ⟨fun h => (hE X).2 (h₂₃₁ hz ((hE _).1 h)), fun h => (hE _).2 (h₁₂₃ ((hE X).1 h) hz)⟩
 
 /-- Two of three: `ℰ` is closed under extensions, by Stacks 05SC for `LF`. -/
-private lemma isTriangulatedClosed₂ (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) : E.IsTriangulatedClosed₂ := by
+private lemma isTriangulatedClosed₂ (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) : E.IsTriangulatedClosed₂ := by
   let := isClosedUnderIsomorphisms F W E hW hE
   refine ObjectProperty.IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ => (hE _).2 ?_
-  exact (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished
-    W hW T hT).2.2.2.1 ((hE _).1 h₃) ((hE _).1 h₁)
+  exact ((CategoryTheory.Functor.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F
+    W hW T hT)).2.2.2.1 ((hE _).1 h₃) ((hE _).1 h₁)
 
 /-- **Stacks 05SU(2)**, definedness half: `LF` is defined at `X⟦n⟧` if and only if it is defined
 at `X`, for every `n : ℤ`, by induction on `n` from `prop_shift_iff`. -/
-private lemma prop_shift_iff_int (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) (n : ℤ) (X : C) :
+private lemma prop_shift_iff_int (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) (n : ℤ) (X : C) :
     E (X⟦n⟧) ↔ E X := by
   let := isClosedUnderIsomorphisms F W E hW hE
   induction n using Int.induction_on with
@@ -328,8 +329,8 @@ private lemma prop_shift_iff_int (hW : W.IsSaturated)
       ((shiftFunctorAdd' C (-(n : ℤ) - 1) 1 (-(n : ℤ)) (by omega)).app X)).symm
 
 /-- **Stacks 05SE(1)** for `LF`: `ℰ` is a triangulated subcategory of `C`. -/
-private lemma isTriangulated (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) : E.IsTriangulated := by
+private lemma isTriangulated (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) : E.IsTriangulated := by
   let : E.ContainsZero := ⟨0, isZero_zero C, prop_zero F W E hW hE⟩
   let : E.IsStableUnderShift ℤ :=
     ⟨fun n => ⟨fun X hX => (prop_shift_iff_int F W E hW hE n X).2 hX⟩⟩
@@ -338,15 +339,15 @@ private lemma isTriangulated (hW : W.IsSaturated)
 
 /-- **Stacks 05SE(8)** for `LF`: over a Karoubian target, `ℰ` is a saturated (thick)
 subcategory. This is Stacks 05SD(2) for `LF` together with strict fullness. -/
-private lemma isSaturated_of_isIdempotentComplete (hW : W.IsSaturated)
-    (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c) (hH : IsIdempotentComplete H) :
-    E.IsSaturated := by
+private lemma isSaturated_of_isIdempotentComplete (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
+    (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) (hH : IsIdempotentComplete H) :
+    (CategoryTheory.ObjectProperty.IsSaturated E) := by
   let := isClosedUnderIsomorphisms F W E hW hE
   have hself : ∀ Z : C, E.isoClosure Z → E Z := fun Z hZ => by
     rwa [E.isoClosure_eq_self] at hZ
   have key : ∀ X Y : C, E (X ⊞ Y) → E X ∧ E Y := fun X Y h => by
-    obtain ⟨hX, hY⟩ := (F.exists_isDerivedValueAt_biprod_and_isIso_biprod_lift W hW X
-      Y).2.2.2.1 hH ((hE _).1 h)
+    obtain ⟨hX, hY⟩ := ((CategoryTheory.Functor.exists_isDerivedValueAt_biprod_and_isIso_biprod_lift F W hW X
+      Y)).2.2.2.1 hH ((hE _).1 h)
     exact ⟨(hE X).2 hX, (hE Y).2 hY⟩
   constructor
   · intro X Y _ h
@@ -490,8 +491,8 @@ private lemma shiftCone_π_app_shift (hiso : MorphismProperty.isomorphisms C ≤
 /-- **Stacks 05SU(2)**, value half. If `c` is a value of `LF` at `X` (Stacks 05S9(2)), then
 `c.pt⟦n⟧` is a value of `LF` at `X⟦n⟧`, at the cone `shiftCone`. -/
 private lemma isLeftDerivedValueAt_shiftCone (hiso : MorphismProperty.isomorphisms C ≤ W)
-    (n : ℤ) {X : C} {c : Cone (proDiagram F W X)} (hc : F.IsLeftDerivedValueAt W X c) :
-    F.IsLeftDerivedValueAt W (X⟦n⟧) (shiftCone F W hiso n c) := by
+    (n : ℤ) {X : C} {c : Cone (proDiagram F W X)} (hc : (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c)) :
+    (CategoryTheory.Functor.IsLeftDerivedValueAt F W (X⟦n⟧) (shiftCone F W hiso n c)) := by
   obtain ⟨s₀, r, hr, hcof⟩ := hc
   refine ⟨(overShift W X n).obj s₀, (F.commShiftIso n).hom.app s₀.left ≫ r⟦n⟧', ?_,
     fun t => ?_⟩
@@ -635,12 +636,12 @@ variable {C : Type u₁} [Category.{v₁} C] [HasZeroObject C] [HasShift C ℤ] 
   (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
   (W : MorphismProperty C) [W.IsCompatibleWithTriangulation] [W.HasRightCalculusOfFractions]
   (E : ObjectProperty C) [E.IsTriangulated]
-  (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c)
+  (hE : ∀ X, E X ↔ ∃ c, (CategoryTheory.Functor.IsLeftDerivedValueAt F W X c))
 
 /-- The comparison morphism `LF(X⟦n⟧) ⟶ LF(X)⟦n⟧`: the map of Stacks 05SA(2) along the
 isomorphism `ι(X⟦n⟧) ≅ ι(X)⟦n⟧`, from the chosen value at `X⟦n⟧` to the value at `ι(X)⟦n⟧`
 provided by Stacks 05SU(2) (`isLeftDerivedValueAt_shiftCone`). -/
-private noncomputable def shiftComparison (hW : W.IsSaturated) (n : ℤ)
+private noncomputable def shiftComparison (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (n : ℤ)
     (X : E.FullSubcategory) :
     (leftDerived F W E hE).obj (X⟦n⟧) ⟶ ((leftDerived F W E hE).obj X)⟦n⟧ :=
   (exists_isLeftDerivedMap ((E.ι.commShiftIso n).hom.app X) (valueCone F W E hE (X⟦n⟧))
@@ -649,7 +650,7 @@ private noncomputable def shiftComparison (hW : W.IsSaturated) (n : ℤ)
 
 omit [HasZeroObject H] [Preadditive H] [∀ n : ℤ, (shiftFunctor H n).Additive] [Pretriangulated H]
   [F.IsTriangulated] in
-private lemma isLeftDerivedMap_shiftComparison (hW : W.IsSaturated) (n : ℤ)
+private lemma isLeftDerivedMap_shiftComparison (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (n : ℤ)
     (X : E.FullSubcategory) :
     IsLeftDerivedMap (c := valueCone F W E hE (X⟦n⟧))
       (d := shiftCone F W (DerivedFunctorValues.isomorphisms_le_of_isSaturated hW) n
@@ -663,7 +664,7 @@ private lemma isLeftDerivedMap_shiftComparison (hW : W.IsSaturated) (n : ℤ)
 isomorphism, being the map of Stacks 05SA(2) along an isomorphism; the family is natural because
 both sides are the map of Stacks 05SA(2) along the two sides of the naturality square of
 `E.ι.commShiftIso n`. -/
-private noncomputable def shiftIso (hW : W.IsSaturated) (n : ℤ) :
+private noncomputable def shiftIso (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) (n : ℤ) :
     shiftFunctor E.FullSubcategory n ⋙ leftDerived F W E hE ≅
       leftDerived F W E hE ⋙ shiftFunctor H n :=
   haveI : ∀ (m : ℤ) (Y : E.FullSubcategory), IsIso (shiftComparison F W E hE hW m Y) :=
@@ -689,7 +690,7 @@ private noncomputable def shiftIso (hW : W.IsSaturated) (n : ℤ) :
 isomorphisms are `shiftIso`; the two coherence axioms hold because each side is the map of
 Stacks 05SA(2) along the corresponding structural morphism of `C`, and that map is unique. -/
 @[instance_reducible]
-private noncomputable def leftDerivedCommShift (hW : W.IsSaturated) :
+private noncomputable def leftDerivedCommShift (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) :
     (leftDerived F W E hE).CommShift ℤ where
   commShiftIso n := shiftIso F W E hE hW n
   commShiftIso_zero := by
@@ -733,15 +734,15 @@ private noncomputable def leftDerivedCommShift (hW : W.IsSaturated) :
 values: the three morphisms it produces are the maps of Stacks 05SA(2) along the three morphisms
 of the triangle, hence, by uniqueness, are `LF` of them — the third after the isomorphism of
 `leftDerivedCommShift`. -/
-private lemma leftDerived_isTriangulated (hW : W.IsSaturated) :
+private lemma leftDerived_isTriangulated (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) :
     letI := leftDerivedCommShift F W E hE hW
     (leftDerived F W E hE).IsTriangulated := by
   let := leftDerivedCommShift F W E hE hW
   constructor
   intro T hT
   obtain ⟨u, v, w, hdist, hu, hv, hw⟩ :=
-    (F.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished W hW
-        (E.ι.mapTriangle.obj T) (E.ι.map_distinguished T hT)).2.2.2.2
+    ((CategoryTheory.Functor.exists_isRightDerivedValueAt_and_isLeftDerivedValueAt_and_triangle_distinguished F W hW
+        (E.ι.mapTriangle.obj T) (E.ι.map_distinguished T hT))).2.2.2.2
       (valueCone F W E hE T.obj₁) (isLeftDerivedValueAt_valueCone F W E hE T.obj₁)
       (valueCone F W E hE T.obj₂) (isLeftDerivedValueAt_valueCone F W E hE T.obj₂)
       (valueCone F W E hE T.obj₃) (isLeftDerivedValueAt_valueCone F W E hE T.obj₃)
@@ -776,6 +777,7 @@ end DerivedFunctorSubcategoryLeft
 /-! ### Tag 05SE for the left derived functor -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open DerivedFunctorSubcategoryLeft
 
@@ -816,8 +818,8 @@ statement for `RF` is `isTriangulated_and_exists_rightDerivedFunctor`. -/
   isTriangulated_and_exists_rightDerivedFunctor"]
 public theorem isTriangulated_and_exists_leftDerivedFunctor
     (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
-    (E : ObjectProperty C) (hE : ∀ X, E X ↔ ∃ c, F.IsLeftDerivedValueAt W X c)
+    (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
+    (E : ObjectProperty C) (hE : ∀ X, E X ↔ ∃ c, (IsLeftDerivedValueAt F W X c))
     (L : C ⥤ D) [L.IsLocalization W] [L.CommShift ℤ] [L.Additive] :
     letI := hW.hasLeftCalculusOfFractions
     letI := Triangulated.Localization.pretriangulated L W
@@ -826,9 +828,9 @@ public theorem isTriangulated_and_exists_leftDerivedFunctor
       -- (3) an element of `W` with source or target in `E` has both in `E`
       (∀ {X Y : C} (s : X ⟶ Y), W s → (E X ↔ E Y)) ∧
       -- (8) over a Karoubian target, `E` is saturated
-      (IsIdempotentComplete H → E.IsSaturated) ∧
+      (IsIdempotentComplete H → (CategoryTheory.ObjectProperty.IsSaturated E)) ∧
       -- (5) `S_E` is a saturated multiplicative system compatible with the triangulation
-      ∃ (hSE : (W.inverseImage E.ι).IsSaturated)
+      ∃ (hSE : (CategoryTheory.MorphismProperty.IsSaturated (W.inverseImage E.ι)))
         (_ : (W.inverseImage E.ι).IsCompatibleWithTriangulation)
         (LF : E.FullSubcategory ⥤ H) (_ : LF.CommShift ℤ)
         (π : ∀ X : E.FullSubcategory, (Functor.const (W.Over ⊤ X.obj)).obj (LF.obj X) ⟶
@@ -837,7 +839,7 @@ public theorem isTriangulated_and_exists_leftDerivedFunctor
         LF.IsTriangulated ∧
         -- its value at `X` is a value of `LF` at `X` (Stacks 05S9(2))
         (∀ X : E.FullSubcategory,
-          F.IsLeftDerivedValueAt W X.obj (Cone.mk (LF.obj X) (π X))) ∧
+          (IsLeftDerivedValueAt F W X.obj (Cone.mk (LF.obj X) (π X)))) ∧
         -- and its action on morphisms is the map of Stacks 05SA(2)
         (∀ {X Y : E.FullSubcategory} (f : X ⟶ Y) (a : W.Over ⊤ X.obj) (b : W.Over ⊤ Y.obj)
           (g : a.left ⟶ b.left), a.hom ≫ E.ι.map f = g ≫ b.hom →
@@ -894,3 +896,4 @@ public theorem isTriangulated_and_exists_leftDerivedFunctor
 end CategoryTheory.Functor
 
 end
+end Stacks

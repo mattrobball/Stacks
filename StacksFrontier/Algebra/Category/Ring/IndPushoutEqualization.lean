@@ -43,6 +43,7 @@ it is the property `P` — étaleness, in the application — that supplies fini
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -50,6 +51,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- **Two elements of the base change of a finitely presented stage which agree over a filtered
 colimit already agree over a later stage.** If the `R`-algebra `Λ` is a filtered colimit of
@@ -97,3 +99,4 @@ theorem exists_stage_eq_of_ind_pushout {R M : CommRingCat.{u}} (κ : R ⟶ M) {�
 end CommRingCat
 
 end
+end Stacks

@@ -67,9 +67,10 @@ for an arbitrary presheaf on the big fppf site of `S`, outside this file:
 * [Stacks Project, Tag 04SV](https://stacks.math.columbia.edu/tag/04SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.PresheafOfCategories
 
 namespace CategoryTheory.PresheafOfCategories
@@ -108,8 +109,8 @@ theorem nonempty_equivalenceOver_mapBase {𝒞 : Type uC} [Category.{vC} 𝒞]
     {ℬ : Type uB} [Category.{vB} ℬ] {𝒟 : Type uD} [Category.{vD} 𝒟]
     {pT : T ⥤ 𝒞} {p𝒜 : 𝒜 ⥤ 𝒞} {pℬ : ℬ ⥤ 𝒞} {p𝒟 : 𝒟 ⥤ 𝒞}
     (G : T ⥤ ℬ) (F : 𝒜 ⥤ ℬ) (b : ℬ ⥤ 𝒟) (hb : b ⋙ p𝒟 = pℬ) [Functor.IsEquivalence b]
-    (h : (fst pT p𝒜 pℬ G F).IsFiberedInGroupoids)
-    (h' : (fst pT p𝒜 p𝒟 (G ⋙ b) (F ⋙ b)).IsFiberedInGroupoids) :
+    (h : (Functor.IsFiberedInGroupoids (fst pT p𝒜 pℬ G F)))
+    (h' : (Functor.IsFiberedInGroupoids (fst pT p𝒜 p𝒟 (G ⋙ b) (F ⋙ b)))) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver (fst pT p𝒜 pℬ G F)
       (fst pT p𝒜 p𝒟 (G ⋙ b) (F ⋙ b))) :=
   StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h h'
@@ -119,10 +120,11 @@ theorem nonempty_equivalenceOver_mapBase {𝒞 : Type uC} [Category.{vC} 𝒞]
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Stack
 
@@ -150,10 +152,10 @@ theorem prop_identityPresentation
     (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hG : IsAlgebraicSpace B V.left.obj V.left.property G)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS X).val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS X).val.p
         (schemeFibredCategory B S hS X).val.p y
         (BasedFunctor.id (schemeFibredCategory B S hS X).val).toFunctor)
-      (presheafOfCategories (G ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)) :
     P (algebraicSpaceMap B S hS V
       ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)) := by
   have : Functor.IsEquivalence (sliceToElements X) :=
@@ -168,7 +170,7 @@ theorem prop_identityPresentation
     rw [Functor.assoc, Φ.w, hy]
   exact prop_presentationBasedFunctor B S hS P X (isAlgebraicSpace_yoneda B S hS X)
     (𝟙 (yoneda.obj X)) hP V (y ⋙ Φ.toFunctor) hy' G hG
-    (he.map fun e => (TwoFibreProductOver.nonempty_equivalenceOver_mapBase y
+    (he.map fun e => (CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_mapBase y
       (BasedFunctor.id (schemeFibredCategory B S hS X).val).toFunctor Φ.toFunctor Φ.w
       (fst_isFiberedInGroupoids_overMap V.hom _ _ y _
         (schemeFibredCategory B S hS X).isFiberedInGroupoids
@@ -243,3 +245,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

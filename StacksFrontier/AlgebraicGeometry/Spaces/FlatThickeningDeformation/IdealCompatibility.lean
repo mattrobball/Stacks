@@ -33,26 +33,27 @@ This is the step of the proof of [Stacks Project, Tag 0D17] identifying the idea
 * [Stacks Project, Tag 06BH](https://stacks.math.columbia.edu/tag/06BH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u v w
 
 section GenericIdealImage
 
-open Deformation Deformation.ToposThickening AlgebraicGeometry
+open Deformation Deformation.ToposThickening _root_.AlgebraicGeometry
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
-variable {X : RingedSite.{u₁, v₁, w₁}} {D : RingedSite.{u₂, v₂, w₂}}
+variable {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w₁}} {D : AlgebraicGeometry.RingedSite.{u₂, v₂, w₂}}
   [X.J.HasSheafCompose (forget RingCat.{w₁})] [D.J.HasSheafCompose (forget RingCat.{w₂})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
   [D.J.HasSheafCompose (forget₂ CommRingCat.{w₂} RingCat.{w₂})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w₁})]
   [D.J.HasSheafCompose (forget AddCommGrpCat.{w₂})]
-  (f : RingedToposHom X D) {A : Sheaf D.J CommRingCat.{w₂}} {a : A ⟶ D.O}
+  (f : AlgebraicGeometry.RingedToposHom X D) {A : Sheaf D.J CommRingCat.{w₂}} {a : A ⟶ D.O}
   {M : SheafOfModules.{w₂} ((sheafCompose D.J (forget₂ CommRingCat.{w₂} RingCat.{w₂})).obj D.O)}
   (E : AlgebraExtension a M)
   (G : SheafOfModules.{w₁} ((sheafCompose X.J (forget₂ CommRingCat.{w₁} RingCat.{w₁})).obj X.O))
@@ -72,7 +73,7 @@ theorem idealImage_ofBaseAlgebraExtension (U : X.Cᵒᵖ)
     (x : (inverseImageExtensionIdeal f (M := M)).val.obj U) :
     (RingedToposExtensionProblem.ofBaseAlgebraExtension f E G c).idealImage θ Q x =
       Q.algebraMap.hom.app U (θ.inv.hom.app U
-        ((Sheaf.sectionsFunctor X.J U).map (f.toToposHom.inverseImage.map E.inclSheafSets) x)) :=
+        ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map (f.toToposHom.inverseImage.map E.inclSheafSets) x)) :=
   congrArg (fun y ↦ Q.algebraMap.hom.app U (θ.inv.hom.app U y))
     (inverseImageExtensionIdealIncl_val_app f E U x)
 
@@ -80,7 +81,7 @@ theorem idealImage_ofBaseAlgebraExtension (U : X.Cᵒᵖ)
 whose value on each section `x` is the kernel inclusion of `e⁻¹(c(x))`, then the transport of
 `Q₀` along `e : N ≅ G` is compatible with `c` in the problem posed by `ofBaseAlgebraExtension`. -/
 theorem isCompatible_transportKernel_of_sheaf_eq (Q₀ : AlgebraExtension a₁ N) (e : N ≅ G)
-    {ψ : f.toToposHom.inverseImage.obj (Sheaf.moduleSheaf
+    {ψ : f.toToposHom.inverseImage.obj (CategoryTheory.Sheaf.moduleSheaf
         (Stacks.SheafOfModules.Tensor.ringSheaf E.extension)
         ((SheafOfModules.restrictScalars ((sheafCompose D.J
           (forget₂ CommRingCat.{w₂} RingCat.{w₂})).map E.reduction)).obj M)) ⟶
@@ -88,11 +89,11 @@ theorem isCompatible_transportKernel_of_sheaf_eq (Q₀ : AlgebraExtension a₁ N
     (h : f.toToposHom.inverseImage.map E.inclSheafSets ≫ X.forgetRing.map (θ.inv ≫ Q₀.algebraMap) =
       ψ)
     (h' : ∀ (U : X.Cᵒᵖ) (x : (inverseImageExtensionIdeal f (M := M)).val.obj U),
-      (Sheaf.sectionsFunctor X.J U).map ψ x = Q₀.incl (e.inv.val.app U (c.val.app U x))) :
+      (CategoryTheory.Sheaf.sectionsFunctor X.J U).map ψ x = Q₀.incl (e.inv.val.app U (c.val.app U x))) :
     (RingedToposExtensionProblem.ofBaseAlgebraExtension f E G c).IsCompatible θ c
       (Q₀.transportKernel e) := fun U x ↦
   (idealImage_ofBaseAlgebraExtension f E G c θ (Q₀.transportKernel e) U x).trans
-    ((congrArg (fun φ ↦ (Sheaf.sectionsFunctor X.J U).map φ x) h).trans (h' U x))
+    ((congrArg (fun φ ↦ (CategoryTheory.Sheaf.sectionsFunctor X.J U).map φ x) h).trans (h' U x))
 
 end GenericIdealImage
 
@@ -105,26 +106,27 @@ the underlying map of `a ≫ b` sends `x` to `b (a (p x))`. -/
 theorem sections_comp_forget_map_comp {T : Sheaf J (Type w)} {R₁ R₂ R₃ : Sheaf J CommRingCat.{w}}
     (p : T ⟶ (sheafCompose J (forget CommRingCat.{w})).obj R₁) (a : R₁ ⟶ R₂) (b : R₂ ⟶ R₃)
     (U : Cᵒᵖ) (x : T.obj.obj U) :
-    (Sheaf.sectionsFunctor J U).map (p ≫ (sheafCompose J (forget CommRingCat.{w})).map (a ≫ b)) x =
-      b.hom.app U (a.hom.app U ((Sheaf.sectionsFunctor J U).map p x)) :=
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map (p ≫ (sheafCompose J (forget CommRingCat.{w})).map (a ≫ b)) x =
+      b.hom.app U (a.hom.app U ((CategoryTheory.Sheaf.sectionsFunctor J U).map p x)) :=
   rfl
 
 /-- On sections over `U`, the composite `p ≫ q ≫ r` of morphisms of sheaves of sets sends `x` to
 `r (q (p x))`. -/
 theorem sections_comp_comp {T₁ T₂ T₃ T₄ : Sheaf J (Type w)} (p : T₁ ⟶ T₂) (q : T₂ ⟶ T₃)
     (r : T₃ ⟶ T₄) (U : Cᵒᵖ) (x : T₁.obj.obj U) :
-    (Sheaf.sectionsFunctor J U).map (p ≫ q ≫ r) x =
-      (Sheaf.sectionsFunctor J U).map r ((Sheaf.sectionsFunctor J U).map q
-        ((Sheaf.sectionsFunctor J U).map p x)) :=
+    (CategoryTheory.Sheaf.sectionsFunctor J U).map (p ≫ q ≫ r) x =
+      (CategoryTheory.Sheaf.sectionsFunctor J U).map r ((CategoryTheory.Sheaf.sectionsFunctor J U).map q
+        ((CategoryTheory.Sheaf.sectionsFunctor J U).map p x)) :=
   rfl
 
 end GenericSections
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
 section Restriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   {X' : AlgebraicSpaces B S hS} (Z₂ : ClosedSubspaces B S hS X'.obj) (g : X' ⟶ Y')
   (e₀ : (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -135,7 +137,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- `AlgebraicGeometry.Space.conormalSetInclusion_restriction_conormalModule`, with the direct
 image written as that of the morphism of small étale ringed topoi. -/
 theorem conormalSetInclusion_restriction_conormalModule_smallEtale :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
         ((modulePullbackAdjunction B S hS e₀).homEquiv (conormalModule B S hS Y' Z)
           (conormalModule B S hS X' Z₂) (conormalMap B S hS Z₂ Z g e₀ hsq)) ≫
@@ -148,7 +150,7 @@ theorem conormalSetInclusion_restriction_conormalModule_smallEtale :
 
 end Restriction
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val)
   {X' : AlgebraicSpaces B S hS} (Z₂ : ClosedSubspaces B S hS X'.obj)
@@ -159,7 +161,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The inclusion of the kernel of `Deformation.AlgebraExtension.ofKernelInclusion` is the given
 inclusion, on sections. -/
-theorem _root_.Deformation.AlgebraExtension.ofKernelInclusion_incl {C : Type v} [Category.{w} C]
+theorem _root_.Stacks.Deformation.AlgebraExtension.ofKernelInclusion_incl {C : Type v} [Category.{w} C]
     {J : GrothendieckTopology C} [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
     {M : SheafOfModules.{u} ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)}
@@ -183,7 +185,7 @@ theorem _root_.Deformation.AlgebraExtension.ofKernelInclusion_incl {C : Type v} 
 
 /-- The kernel inclusion of an extension transported along `e : ℳ ≅ 𝒩` is the original one
 after `e⁻¹`, on sections. -/
-theorem _root_.Deformation.AlgebraExtension.transportKernel_incl {C : Type v} [Category.{w} C]
+theorem _root_.Stacks.Deformation.AlgebraExtension.transportKernel_incl {C : Type v} [Category.{w} C]
     {J : GrothendieckTopology C} [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
     {M N : SheafOfModules.{u} ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)}
@@ -256,13 +258,13 @@ theorem squareBaseIso_hom_comp :
 omit hZ₂ in
 /-- The target of the prescribed map, on underlying sheaves of sets, written over `𝒪_{Z₂}`. -/
 theorem problemCSets_target_eq :
-    (Sheaf.moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS Z₂.val.toFunctor)
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS Z₂.val.toFunctor)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
           (inverseImageStructureSheaf B S hS e₀))).obj
         ((SheafOfModules.restrictScalars ((sheafCompose (SmallEtale.topology B S hS
           Z₂.val.toFunctor) (forget₂ CommRingCat.{u} RingCat.{u})).map
             (problem e₀ hZ).f.fSharpInverseImage)).obj (problem e₀ hZ).G) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
           AlgebraicSpaces B S hS))).obj
           ((modulePullback B S hS e₀).obj (conormalModule B S hS Y' Z)) := rfl
 
@@ -270,13 +272,13 @@ omit hZ₂ in
 /-- The prescribed map `c : e₀⁻¹𝒞_{Z/Y'} ⟶ e₀^*𝒞_{Z/Y'}` of the problem, on underlying sheaves of
 sets. -/
 def problemCSets :
-    (Sheaf.moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS Z₂.val.toFunctor)
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS Z₂.val.toFunctor)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
           (inverseImageStructureSheaf B S hS e₀))).obj (problem e₀ hZ).I ⟶
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
           AlgebraicSpaces B S hS))).obj
           ((modulePullback B S hS e₀).obj (conormalModule B S hS Y' Z)) :=
-  (Sheaf.moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS Z₂.val.toFunctor)
+  (CategoryTheory.Sheaf.moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS Z₂.val.toFunctor)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
           (inverseImageStructureSheaf B S hS e₀))).map (problem e₀ hZ).c ≫
     eqToHom (problemCSets_target_eq hZ Z₂ e₀)
@@ -297,14 +299,14 @@ direct image. -/
 theorem moduleSheafFunctor_map_homEquiv_modulePullbackAdjunction_generic (e : P₁ ⟶ Q₁)
     (M : Modules.{u, u} B S hS Q₁.obj Q₁.property) (N : Modules.{u, u} B S hS P₁.obj P₁.property)
     (φ : (modulePullback B S hS e).obj M ⟶ N) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Q₁)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Q₁)).map
         ((modulePullbackAdjunction B S hS e).homEquiv M N φ) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Q₁)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Q₁)).map
           ((modulePullbackAdjunction B S hS e).unit.app M) ≫
         (smallEtaleRingedToposHom B S hS e).toToposHom.pushforward.map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS P₁)).map φ) := by
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS P₁)).map φ) := by
   rw [Adjunction.homEquiv_unit]
-  exact Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  exact CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 end Generic
 
@@ -463,8 +465,8 @@ theorem homEquiv_homEquiv_forgetRing_squareBaseIso_inv_comp :
         (smallEtaleRingedToposHom B S hS g).toToposHom.pushforward.map
           ((smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS X'
               Z₂)).toToposHom.adj.unit.app
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
-                X').O).ringSheaf)) ≫
+            (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
+                X').O)))) ≫
         (smallToposMorphismTypeU_comp B S hS (subspaceInclusion B S hS X' Z₂) g).hom.app
           ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
               hS)).forgetRing.obj
@@ -513,7 +515,7 @@ omit hZ in
 written as the underlying sheaves of sets of the ringed topoi. -/
 theorem homEquiv_forget_map_restrictedSharpThroughThickening_forgetRing :
     (smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS Y' Z)).toToposHom.adj.homEquiv
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y').O).ringSheaf
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y').O))
         ((smallEtaleRingedToposHom B S hS e₀).toToposHom.pushforward.obj
           ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
               hS)).forgetRing.obj
@@ -556,13 +558,13 @@ theorem forget_map_pushforward_ringUnit_comp :
       (smallEtaleRingedToposHom B S hS g).toToposHom.pushforward.map
           ((smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS X'
               Z₂)).toToposHom.adj.unit.app
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
-                X').O).ringSheaf) ≫
+            (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
+                X').O))) ≫
         (smallToposMorphismTypeU_comp B S hS (subspaceInclusion B S hS X' Z₂) g).hom.app
           ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
               hS)).forgetRing.obj
             (inverseImageStructureSheaf B S hS (subspaceInclusion B S hS X' Z₂))) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit hZ in
 /-- The comparison `(e₀ ≫ t)_* ⟶ t_*e₀_*` of iterated direct images of rings, on underlying
@@ -582,7 +584,7 @@ theorem forget_map_pushforwardRingSheafCompInv_eq :
         ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
             hS)).forgetRing.obj
           (inverseImageStructureSheaf B S hS (subspaceInclusion B S hS X' Z₂))) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit hZ in
 /-- The comorphism of `g` read in the direct image along `e₀ ≫ t`, compared with the iterated
@@ -597,8 +599,8 @@ theorem forget_map_structureSharpThroughThickeningAt_comp :
         (smallEtaleRingedToposHom B S hS g).toToposHom.pushforward.map
           ((smallEtaleRingedToposHom B S hS (subspaceInclusion B S hS X'
               Z₂)).toToposHom.adj.unit.app
-            (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
-                X').O).ringSheaf)) ≫
+            (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS
+                X').O)))) ≫
         (smallToposMorphismTypeU_comp B S hS (subspaceInclusion B S hS X' Z₂) g).hom.app
           ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
               hS)).forgetRing.obj
@@ -640,7 +642,7 @@ sets, is the conormal inclusion `𝒞_{Z/Y'} ⟶ t⁻¹𝒪_{Y'}`. -/
 theorem inclSheafSets_baseExtension :
     (baseExtension hZ).inclSheafSets = conormalSetInclusion B S hS Z hZ := by
   rw [← moduleSheafFunctor_map_conormalInverseImageι B S hS Z hZ]
-  exact Sheaf.hom_ext_sections fun _ m ↦ firstOrderAlgebraExtension_incl Z hZ (𝟙 Y') m
+  exact CategoryTheory.Sheaf.hom_ext_sections fun _ m ↦ firstOrderAlgebraExtension_incl Z hZ (𝟙 Y') m
 
 omit hZ₂ in
 /-- The prescribed map of the problem is the change-of-rings half of the unit of the pullback
@@ -649,7 +651,7 @@ theorem problemCSets_eq_pullbackScalarUnit :
     problemCSets hZ Z₂ e₀ =
       Stacks.Sheaves.GradedAlgebraEssentiallySmall.pullbackScalarUnit
         (smallEtaleRingedToposHom B S hS e₀) (conormalModule B S hS Y' Z) := by
-  refine Sheaf.hom_ext_sections fun _ _ ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ ?_
   rfl
 
 omit hZ₂ in
@@ -657,7 +659,7 @@ omit hZ₂ in
 the target of the kernel inclusion of the base extension. -/
 theorem homEquiv_forgetRing_squareBaseIso_inv_comp_baseExtension :
     (smallEtaleRingedToposHom B S hS e₀).toToposHom.adj.homEquiv
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (baseExtension hZ).extension))
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (baseExtension hZ).extension))
         ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
             hS)).forgetRing.obj
           (inverseImageStructureSheaf B S hS (subspaceInclusion B S hS X' Z₂)))
@@ -682,7 +684,7 @@ theorem homEquiv_idealImageSets_naturality :
               inverseImageStructureSheafMap B S hS (subspaceInclusion B S hS X' Z₂) g)) =
       (baseExtension hZ).inclSheafSets ≫
         (smallEtaleRingedToposHom B S hS e₀).toToposHom.adj.homEquiv
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (baseExtension hZ).extension))
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (baseExtension hZ).extension))
           ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
               hS)).forgetRing.obj
             (inverseImageStructureSheaf B S hS (subspaceInclusion B S hS X' Z₂)))
@@ -719,24 +721,24 @@ omit hZ in
 sets. -/
 theorem moduleSheafFunctor_map_modulePushforward_map
     {N N' : Modules.{u, u} B S hS Z₂.val.toFunctor Z₂.property.1} (φ : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B
         S hS))).map
         ((modulePushforward B S hS e₀).map φ) =
       (smallEtaleRingedToposHom B S hS e₀).toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
             AlgebraicSpaces B S hS))).map φ) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 omit hZ₂ in
 /-- Naturality of the transpose along `e₀⁻¹ ⊣ e₀_*` at the target of the prescribed map. -/
 theorem homEquiv_problemCSets_comp
     {T : Sheaf (SmallEtale.topology B S hS Z₂.val.toFunctor) (Type u)}
-    (ν : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+    (ν : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
         AlgebraicSpaces B S hS))).obj
       ((modulePullback B S hS e₀).obj (conormalModule B S hS Y' Z)) ⟶ T) :
     (smallEtaleRingedToposHom B S hS e₀).toToposHom.adj.homEquiv _ _ (problemCSets hZ Z₂ e₀ ≫ ν) =
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
           (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces
           B S hS))).map
           ((modulePullbackAdjunction B S hS e₀).unit.app (conormalModule B S hS Y' Z)) ≫
@@ -756,16 +758,16 @@ theorem moduleSheafFunctor_map_homEquiv_modulePullbackAdjunction
         Z₂.val.toFunctor
         Z₂.property.1)
     (φ : (modulePullback B S hS e₀).obj M ⟶ N) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B
         S hS))).map
         ((modulePullbackAdjunction B S hS e₀).homEquiv M N φ) =
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
           (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces
           B S hS))).map
           ((modulePullbackAdjunction B S hS e₀).unit.app M) ≫
         (smallEtaleRingedToposHom B S hS e₀).toToposHom.pushforward.map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
               AlgebraicSpaces B S hS))).map φ) :=
   moduleSheafFunctor_map_homEquiv_modulePullbackAdjunction_generic e₀ M N φ
 
@@ -774,20 +776,12 @@ inclusion of `Z₂ ⊂ X'`, transposed along `e₀⁻¹ ⊣ e₀_*`, is the tran
 followed by the direct image of the conormal inclusion, with the objects of the adjunction
 written as those of the ideal-image side. -/
 theorem homEquiv_conormalSideSets :
-    (smallEtaleRingedToposHom B S hS e₀).toToposHom.adj.homEquiv
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (baseExtension hZ).extension).moduleSheaf
-          ((SheafOfModules.restrictScalars
-            ((sheafCompose (SmallEtale.topology B S hS Z.val.toFunctor)
-              (forget₂ CommRingCat.{u} RingCat.{u})).map (baseExtension hZ).reduction)).obj
-            (conormalModule B S hS Y' Z)))
-        ((smallEtaleRingedTopos B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ : AlgebraicSpaces B S
-            hS)).forgetRing.obj
-          (inverseImageStructureSheaf B S hS (subspaceInclusion B S hS X' Z₂)))
+    (smallEtaleRingedToposHom B S hS e₀).toToposHom.adj.homEquiv _ _
         (problemCSets hZ Z₂ e₀ ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
               AlgebraicSpaces B S hS))).map
             (conormalMap B S hS Z₂ Z g e₀ hsq) ≫ conormalSetInclusion B S hS Z₂ hZ₂) =
-      (Sheaf.moduleSheafFunctor
+      (CategoryTheory.Sheaf.moduleSheafFunctor
           (structureRingSheaf B S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces
           B S hS))).map
           ((modulePullbackAdjunction B S hS e₀).homEquiv (conormalModule B S hS Y' Z)
@@ -795,7 +789,7 @@ theorem homEquiv_conormalSideSets :
         (smallEtaleRingedToposHom B S hS e₀).toToposHom.pushforward.map
           (conormalSetInclusion B S hS Z₂ hZ₂) := by
   refine (homEquiv_problemCSets_comp hZ Z₂ e₀
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
         AlgebraicSpaces B S hS))).map
       (conormalMap B S hS Z₂ Z g e₀ hsq) ≫ conormalSetInclusion B S hS Z₂ hZ₂)).trans ?_
   exact (congrArg (_ ≫ ·) ((smallEtaleRingedToposHom B S hS e₀).toToposHom.pushforward.map_comp
@@ -816,7 +810,7 @@ theorem idealImageSets_eq :
         ((squareBaseIso hZ Z₂ g e₀ hsq).inv ≫
           inverseImageStructureSheafMap B S hS (subspaceInclusion B S hS X' Z₂) g) =
     problemCSets hZ Z₂ e₀ ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
           AlgebraicSpaces B S hS))).map
         (conormalMap B S hS Z₂ Z g e₀ hsq) ≫ conormalSetInclusion B S hS Z₂ hZ₂ := by
   -- `apply` rather than a term: a term also unifies its conclusion with the statement before
@@ -836,7 +830,7 @@ theorem idealImageSets_eq_firstOrderAlgebraMap :
         ((squareBaseIso hZ Z₂ g e₀ hsq).inv ≫
           (firstOrderAlgebraExtension B S hS Z₂ hZ₂ g).algebraMap) =
     problemCSets hZ Z₂ e₀ ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨Z₂.val.toFunctor, Z₂.property.1⟩ :
           AlgebraicSpaces B S hS))).map
         (conormalMap B S hS Z₂ Z g e₀ hsq) ≫ conormalSetInclusion B S hS Z₂ hZ₂ :=
   (congrArg (fun φ ↦ (smallEtaleRingedToposHom B S hS e₀).toToposHom.inverseImage.map
@@ -850,3 +844,4 @@ theorem idealImageSets_eq_firstOrderAlgebraMap :
 end AlgebraicGeometry.Space.FlatThickeningDeformation
 
 end
+end Stacks

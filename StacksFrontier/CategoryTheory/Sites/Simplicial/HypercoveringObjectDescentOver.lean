@@ -10,9 +10,10 @@ public import StacksFrontier.CategoryTheory.Sites.Simplicial.HypercoveringObject
 Descent of sheaves along hypercoverings over an object, from local lifts of edges and triangles.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -141,3 +142,4 @@ theorem descent_abelianSheaves_of_isHypercovering_over_hypercoveringObjectDescen
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

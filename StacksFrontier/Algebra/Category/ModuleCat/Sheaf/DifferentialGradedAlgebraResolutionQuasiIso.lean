@@ -40,15 +40,17 @@ The argument is run on `A` itself rather than on a colimit of cohomology sheaves
 
 * [Stacks Project, Tag 0FU2](https://stacks.math.columbia.edu/tag/0FU2)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Abelian
 
 universe t v u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -445,10 +447,10 @@ theorem stage_algD_eq_zero_of_stageIncl (m : ℤ) {V : Cᵒᵖ} {W : C} (f : W �
     (α : (algPiece (Osharp := Osharp) (resolutionStage B K).F (m + 1)).val.obj (Opposite.op W))
     (hαa : (stageIncl B K (m + 1)).val.app _ α =
       Stacks.sectionRestrict (algPiece (Osharp := Osharp) (resolutionGens B) (m + 1)).val f.op
-        (homSections ((resolutionAlgebra B).complex.iCycles (m + 1)) V c)) :
+        (Root.SheafOfModules.homSections ((resolutionAlgebra B).complex.iCycles (m + 1)) V c)) :
     (algD _ (resolutionStage B K).δ (m + 1)).val.app _ α = 0 := by
   have hda : (algD (resolutionGens B) (resolutionδ B) (m + 1)).val.app V
-      (homSections ((resolutionAlgebra B).complex.iCycles (m + 1)) V c) = 0 := by
+      (Root.SheafOfModules.homSections ((resolutionAlgebra B).complex.iCycles (m + 1)) V c) = 0 := by
     rw [← freeDGAlgebra_complex_d (resolutionGens B) (resolutionδ B) (resolution_hδ B)]
     exact (homSections_congr ((resolutionAlgebra B).complex.iCycles_d (m + 1) (m + 1 + 1)) V
       c).trans (homSections_zero V c)
@@ -464,21 +466,21 @@ theorem stage_algD_eq_zero_of_stageIncl (m : ℤ) {V : Cᵒᵖ} {W : C} (f : W �
 `(a, b)` of `A ⟶ B` maps, on cycles, to the coboundary of the restriction of `b`. -/
 theorem cyclesMap_stage_eq_toCycles (m : ℤ) {V : Cᵒᵖ} {W : C} (f : W ⟶ V.unop) (K : ℕ)
     (a : ((resolutionAlgebra B).complex.X (m + 1)).val.obj V) (b : (B.complex.X m).val.obj V)
-    (hdb : homSections (B.complex.d m (m + 1)) V b =
-      homSections ((resolutionHom B).toHomologicalComplex.f (m + 1)) V a)
+    (hdb : Root.SheafOfModules.homSections (B.complex.d m (m + 1)) V b =
+      Root.SheafOfModules.homSections ((resolutionHom B).toHomologicalComplex.f (m + 1)) V a)
     (α : (algPiece (Osharp := Osharp) (resolutionStage B K).F (m + 1)).val.obj (Opposite.op W))
     (hαa : (stageIncl B K (m + 1)).val.app _ α =
       Stacks.sectionRestrict (algPiece (Osharp := Osharp) (resolutionGens B) (m + 1)).val f.op a)
     (ξ : ((resolutionStage B K).A.complex.cycles (m + 1)).val.obj (Opposite.op W))
-    (hξ : homSections ((resolutionStage B K).A.complex.iCycles (m + 1)) _ ξ = α) :
-    homSections (HomologicalComplex.cyclesMap
+    (hξ : Root.SheafOfModules.homSections ((resolutionStage B K).A.complex.iCycles (m + 1)) _ ξ = α) :
+    Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap
         (resolutionStage B K).φ.toHomologicalComplex (m + 1)) _ ξ =
-      homSections (B.complex.toCycles m (m + 1)) _
+      Root.SheafOfModules.homSections (B.complex.toCycles m (m + 1)) _
         (Stacks.sectionRestrict (B.complex.X m).val f.op b) := by
   refine injective_iCycles_sections B.complex (m + 1) _ ?_
-  calc homSections (B.complex.iCycles (m + 1)) _ (homSections (HomologicalComplex.cyclesMap
+  calc Root.SheafOfModules.homSections (B.complex.iCycles (m + 1)) _ (Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap
           (resolutionStage B K).φ.toHomologicalComplex (m + 1)) _ ξ)
-      = homSections ((resolutionStage B K).A.complex.iCycles (m + 1) ≫
+      = Root.SheafOfModules.homSections ((resolutionStage B K).A.complex.iCycles (m + 1) ≫
           (resolutionStage B K).φ.toHomologicalComplex.f (m + 1)) _ ξ :=
         homSections_congr (HomologicalComplex.cyclesMap_i _ (m + 1)) _ ξ
     _ = ((resolutionStage B K).φ.toHomologicalComplex.f (m + 1)).val.app _ α := by
@@ -489,13 +491,13 @@ theorem cyclesMap_stage_eq_toCycles (m : ℤ) {V : Cᵒᵖ} {W : C} (f : W ⟶ V
         (stageIncl_resolutionMap_app B K (m + 1) _ α).symm.trans
           (congrArg (fun z => ((resolutionMap B).liftPiece (m + 1)).val.app _ z) hαa)
     _ = Stacks.sectionRestrict (B.complex.X (m + 1)).val f.op
-          (homSections ((resolutionHom B).toHomologicalComplex.f (m + 1)) V a) :=
+          (Root.SheafOfModules.homSections ((resolutionHom B).toHomologicalComplex.f (m + 1)) V a) :=
         (homSections_naturality ((resolutionHom B).toHomologicalComplex.f (m + 1)) f.op a).symm
     _ = Stacks.sectionRestrict (B.complex.X (m + 1)).val f.op
-          (homSections (B.complex.d m (m + 1)) V b) := by rw [hdb]
-    _ = homSections (B.complex.d m (m + 1)) _ (Stacks.sectionRestrict _ f.op b) :=
+          (Root.SheafOfModules.homSections (B.complex.d m (m + 1)) V b) := by rw [hdb]
+    _ = Root.SheafOfModules.homSections (B.complex.d m (m + 1)) _ (Stacks.sectionRestrict _ f.op b) :=
         homSections_naturality _ f.op b
-    _ = homSections (B.complex.iCycles (m + 1)) _ (homSections (B.complex.toCycles m (m + 1)) _
+    _ = Root.SheafOfModules.homSections (B.complex.iCycles (m + 1)) _ (Root.SheafOfModules.homSections (B.complex.toCycles m (m + 1)) _
           (Stacks.sectionRestrict (B.complex.X m).val f.op b)) :=
         (homSections_congr (HomologicalComplex.toCycles_i _ m (m + 1)) _ _).symm
 
@@ -508,12 +510,12 @@ theorem exists_local_boundary (m : ℤ) (V : Cᵒᵖ)
     ∃ S : Sieve V.unop, S ∈ J V.unop ∧ ∀ ⦃W : C⦄ (f : W ⟶ V.unop), S f →
       ∃ e : ((resolutionAlgebra B).complex.X m).val.obj (Opposite.op W),
         Stacks.sectionRestrict ((resolutionAlgebra B).complex.cycles (m + 1)).val f.op
-            (homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y) =
-          homSections ((resolutionAlgebra B).complex.toCycles m (m + 1)) (Opposite.op W) e := by
+            (Root.SheafOfModules.homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y) =
+          Root.SheafOfModules.homSections ((resolutionAlgebra B).complex.toCycles m (m + 1)) (Opposite.op W) e := by
   set A := resolutionAlgebra B
-  set c := homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y
-  set a := homSections (A.complex.iCycles (m + 1)) V c
-  set b := homSections (algPairPrimitive (resolutionHom B).toHomologicalComplex m) V y
+  set c := Root.SheafOfModules.homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y
+  set a := Root.SheafOfModules.homSections (A.complex.iCycles (m + 1)) V c
+  set b := Root.SheafOfModules.homSections (algPairPrimitive (resolutionHom B).toHomologicalComplex m) V y
   obtain ⟨S, hS, hS'⟩ := exists_local_algToSheaf_eq (resolutionGens B) (m + 1) V a
   refine ⟨S, hS, fun W f hf => ?_⟩
   obtain ⟨a₁, ha₁'⟩ := hS' f hf
@@ -533,16 +535,16 @@ theorem exists_local_boundary (m : ℤ) (V : Cᵒᵖ)
   let ℓ : Letter (resolutionGens B) (Opposite.op W) := ⟨⟨K⟩, familyIndex m _ yK⟩
   refine ⟨algGen (Osharp := Osharp) (resolutionGens B) ℓ, ?_⟩
   refine injective_iCycles_sections A.complex (m + 1) _ ?_
-  have e1 : homSections (A.complex.iCycles (m + 1)) (Opposite.op W)
+  have e1 : Root.SheafOfModules.homSections (A.complex.iCycles (m + 1)) (Opposite.op W)
       (Stacks.sectionRestrict (A.complex.cycles (m + 1)).val f.op c) =
         Stacks.sectionRestrict (A.complex.X (m + 1)).val f.op a :=
     (homSections_naturality (A.complex.iCycles (m + 1)) f.op c).symm
   have e2 : α = (resolutionStage B K).pairCycle (familyIndex m _ yK) := by
-    change α = homSections (algPairCycle _ m ≫ (resolutionStage B K).A.complex.iCycles (m + 1))
+    change α = Root.SheafOfModules.homSections (algPairCycle _ m ≫ (resolutionStage B K).A.complex.iCycles (m + 1))
       _ (familyPair (familyIndex m _ yK))
     rw [familyPair_familyIndex, homSections_comp, hyK₁, hξ]
-  have e3 : homSections (A.complex.iCycles (m + 1)) (Opposite.op W)
-      (homSections (A.complex.toCycles m (m + 1)) _
+  have e3 : Root.SheafOfModules.homSections (A.complex.iCycles (m + 1)) (Opposite.op W)
+      (Root.SheafOfModules.homSections (A.complex.toCycles m (m + 1)) _
         (algGen (Osharp := Osharp) (resolutionGens B) ℓ)) =
       (algD (resolutionGens B) (resolutionδ B) (letterDeg ℓ)).val.app _
         (algGen (Osharp := Osharp) (resolutionGens B) ℓ) :=
@@ -561,15 +563,15 @@ theorem algPairCycle_comp_homologyπ (m : ℤ) :
     fun W f hf => ?_
   obtain ⟨e, he⟩ := h f hf
   change Stacks.sectionRestrict ((resolutionAlgebra B).complex.homology (m + 1)).val f.op
-      (homSections ((resolutionAlgebra B).complex.homologyπ (m + 1)) V
-        (homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y)) =
+      (Root.SheafOfModules.homSections ((resolutionAlgebra B).complex.homologyπ (m + 1)) V
+        (Root.SheafOfModules.homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y)) =
     Stacks.sectionRestrict ((resolutionAlgebra B).complex.homology (m + 1)).val f.op 0
   rw [map_zero]
   refine (homSections_naturality ((resolutionAlgebra B).complex.homologyπ (m + 1)) f.op _).trans
     ?_
-  change homSections ((resolutionAlgebra B).complex.homologyπ (m + 1)) _
+  change Root.SheafOfModules.homSections ((resolutionAlgebra B).complex.homologyπ (m + 1)) _
     (Stacks.sectionRestrict _ f.op
-      (homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y)) = 0
+      (Root.SheafOfModules.homSections (algPairCycle (resolutionHom B).toHomologicalComplex m) V y)) = 0
   rw [he, ← homSections_comp]
   exact (homSections_congr ((resolutionAlgebra B).complex.toCycles_comp_homologyπ m (m + 1)) _
     e).trans (homSections_zero _ e)
@@ -606,9 +608,9 @@ theorem epi_homologyMap_resolutionHom (n : ℤ) :
     Epi (HomologicalComplex.homologyMap (resolutionHom B).toHomologicalComplex n) := by
   refine epi_homologyMap_of_epi_cyclesMap _ n
     (epi_cyclesMap_of_exists_closed_preimage _ n fun U b hb => ?_)
-  have hcond : homSections (HomologicalComplex.cyclesMap
+  have hcond : Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap
         (resolutionStage B 0).φ.toHomologicalComplex (n + 1)) U 0 =
-      homSections (B.complex.toCycles n (n + 1)) U b := by
+      Root.SheafOfModules.homSections (B.complex.toCycles n (n + 1)) U b := by
     rw [map_zero]
     refine injective_iCycles_sections B.complex (n + 1) U ?_
     rw [map_zero, ← homSections_comp,
@@ -622,14 +624,14 @@ theorem epi_homologyMap_resolutionHom (n : ℤ) :
     change (algD (resolutionGens B) (resolutionδ B) (letterDeg ℓ)).val.app U
       (algGen (Osharp := Osharp) (resolutionGens B) ℓ) = 0
     rw [algD_algGen, resolutionδ_app]
-    change (stageIncl B 0 (n + 1)).val.app U (homSections (algPairCycle _ n ≫
+    change (stageIncl B 0 (n + 1)).val.app U (Root.SheafOfModules.homSections (algPairCycle _ n ≫
       (resolutionStage B 0).A.complex.iCycles (n + 1)) U (familyPair (familyIndex n U p))) = 0
     rw [familyPair_familyIndex, homSections_comp, hp₁, map_zero]
     exact map_zero ((stageIncl B 0 (n + 1)).val.app U).hom
   · change ((resolutionMap B).liftPiece (letterDeg ℓ)).val.app U
       (algGen (Osharp := Osharp) (resolutionGens B) ℓ) = b
     rw [(resolutionMap B).liftPiece_algGen]
-    change homSections (algPairPrimitive _ n) U (familyPair (familyIndex n U p)) = b
+    change Root.SheafOfModules.homSections (algPairPrimitive _ n) U (familyPair (familyIndex n U p)) = b
     rw [familyPair_familyIndex, hp₂]
 
 /-- **The homomorphism `A ⟶ B` of Tag 0FU2 is a quasi-isomorphism.** -/
@@ -689,3 +691,4 @@ theorem resolutionδ_isTriangular :
 end SheafOfModules
 
 end
+end Stacks

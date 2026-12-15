@@ -36,20 +36,22 @@ concentrated in degree `-n`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace DiagonalResolution
 
-variable {k : Type u} [Field k] {A : Over (Spec (.of k))} (R : DiagonalResolution A.hom)
+variable {k : Type u} [Field k] {A : Over (AlgebraicGeometry.Spec (.of k))} (R : DiagonalResolution A.hom)
 
 /-- The identity functor of `D_perf(𝒪_X)` is `k`-linear. -/
 theorem id_linear :
@@ -65,10 +67,10 @@ theorem isPerfect_single_right (i : ℕ) :
   isPerfect_singleFunctor_of_isFiniteLocallyFree A.left (R.right i) (R.right_finiteLocallyFree i)
 
 /-- **The complex (0G09)** `⋯ → ℰ₁ ⊠ 𝒢₁ → ℰ₀ ⊠ 𝒢₀` of derived external products. -/
-abbrev origTerm (i : ℕ) : DerivedCategory (pullback A.hom A.hom).Modules :=
+abbrev origTerm (i : ℕ) : DerivedCategory (Limits.pullback A.hom A.hom).Modules :=
   AlgebraicGeometry.transformedTerm A A R (𝟭 _) R.isPerfect_single_right i
 
-variable [IsProper A.hom]
+variable [AlgebraicGeometry.IsProper A.hom]
 
 /-- The differentials of the complex (0G09). -/
 abbrev origDiff (i : ℕ) : R.origTerm (i + 1) ⟶ R.origTerm i :=
@@ -77,16 +79,16 @@ abbrev origDiff (i : ℕ) : R.origTerm (i + 1) ⟶ R.origTerm i :=
 
 /-! ### The terms are the external tensor products in degree zero -/
 
-variable [Smooth A.hom]
+variable [AlgebraicGeometry.Smooth A.hom]
 
-omit [IsProper A.hom] in
+omit [AlgebraicGeometry.IsProper A.hom] in
 /-- **The pure maps of the derived and of the module pairing correspond**: for every tensor `t`,
 `κ(t) ≫ h = h ≫ κ_mod(t)[0]` with `h : ℰ[0] ⊠ 𝒢[0] ⟶ (ℰ ⊠ 𝒢)[0]` the comparison. -/
 theorem kappa_comp_boxSingleHom (i j : ℕ)
     (t : letI := modulesLinear k A; (R.left i ⟶ R.left j) ⊗[k] (R.right i ⟶ R.right j)) :
     letI := modulesLinear k A
-    letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
-    letI : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+    letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
+    letI : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
     (transformedBoxPairing A A R (𝟭 _) R.isPerfect_single_right (id_linear (A := A))).κ i j t ≫
         boxSingleHom A.hom A.hom (R.left j) (R.right j) =
       boxSingleHom A.hom A.hom (R.left i) (R.right i) ≫
@@ -95,11 +97,11 @@ theorem kappa_comp_boxSingleHom (i j : ℕ)
   induction t using TensorProduct.inductionOn with
   | tmul a b =>
     have e₁ := by
-      let : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
+      let : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (overPullback k A A)
       exact (transformedBoxPairing A A R (𝟭 _) R.isPerfect_single_right
         (id_linear (A := A))).κ_tmul i j a b
     have e₂ := by
-      let : Linear k (pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
+      let : Linear k (Limits.pullback A.hom A.hom).Modules := modulesLinear k (externalTensorOver k A A)
       exact (moduleBoxPairing A R).κ_tmul i j a b
     rw [e₁, e₂]
     exact boxSingleHom_naturality A.hom A.hom a b
@@ -115,18 +117,18 @@ theorem origDiff_comp_boxSingleHom (i : ℕ) :
   rw [moduleBoxPairing_κ_resolutionTensor] at h
   exact h
 
-omit [IsProper A.hom] in
+omit [AlgebraicGeometry.IsProper A.hom] in
 /-- The comparison `ℰᵢ[0] ⊠ 𝒢ᵢ[0] ⟶ (ℰᵢ ⊠ 𝒢ᵢ)[0]` is an isomorphism. -/
 theorem isIso_boxSingleHom_right (i : ℕ) :
     IsIso (boxSingleHom A.hom A.hom (R.left i) (R.right i)) :=
   isIso_boxSingleHom A.hom A.hom _ _ (R.right_finiteLocallyFree i)
 
-omit [IsProper A.hom] in
+omit [AlgebraicGeometry.IsProper A.hom] in
 /-- The terms of (0G09) have cohomology only in degree zero. -/
 theorem isZero_homology_origTerm (n : ℕ) (i : ℤ) (hi : i ≠ 0) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj (R.origTerm n)) := by
   have := R.isIso_boxSingleHom_right n
-  have hz : IsZero ((DerivedCategory.homologyFunctor (pullback A.hom A.hom).Modules i).obj
+  have hz : IsZero ((DerivedCategory.homologyFunctor (Limits.pullback A.hom A.hom).Modules i).obj
       ((DerivedCategory.singleFunctor _ 0).obj (R.boxTerm n))) := by
     rcases lt_or_gt_of_ne hi with h | h
     · exact DerivedCategory.isZero_of_isGE _ 0 i h
@@ -147,16 +149,16 @@ differentials of the resolution. -/
 theorem homologyOrigTermIso_comm (n : ℕ) :
     (DerivedCategory.homologyFunctor _ 0).map (R.origDiff n) ≫ (R.homologyOrigTermIso n).hom =
       (R.homologyOrigTermIso (n + 1)).hom ≫ R.boxDifferential n := by
-  have h₁ := congrArg (DerivedCategory.homologyFunctor (pullback A.hom A.hom).Modules 0).map
+  have h₁ := congrArg (DerivedCategory.homologyFunctor (Limits.pullback A.hom A.hom).Modules 0).map
     (R.origDiff_comp_boxSingleHom n)
   rw [Functor.map_comp, Functor.map_comp] at h₁
   have h₂ := (DerivedCategory.singleFunctorCompHomologyFunctorIso
-    (pullback A.hom A.hom).Modules 0).hom.naturality (R.boxDifferential n)
+    (Limits.pullback A.hom A.hom).Modules 0).hom.naturality (R.boxDifferential n)
   dsimp only [homologyOrigTermIso, Iso.trans_hom, Functor.mapIso_hom, asIso_hom, Iso.app_hom]
   rw [← Category.assoc, h₁, Category.assoc, Category.assoc]
   exact congrArg (_ ≫ ·) h₂
 
-omit [IsProper A.hom] [Smooth A.hom] in
+omit [AlgebraicGeometry.IsProper A.hom] [AlgebraicGeometry.Smooth A.hom] in
 /-- The complex of external tensor products is exact in positive degrees. -/
 theorem exact_boxDifferential (n : ℕ) :
     (ShortComplex.mk (R.boxDifferential (n + 1)) (R.boxDifferential n)
@@ -175,11 +177,11 @@ theorem exact_boxDifferential (n : ℕ) :
 theorem exact_homology_origDiff (n : ℕ) :
     (ShortComplex.mk ((DerivedCategory.homologyFunctor _ 0).map (R.origDiff (n + 1)))
       ((DerivedCategory.homologyFunctor _ 0).map (R.origDiff n))
-      (Triangulated.homologyMap_comp_eq_zero (fun n => transformedDifferential_comp A A R (𝟭 _)
+      (CategoryTheory.Triangulated.homologyMap_comp_eq_zero (fun n => transformedDifferential_comp A A R (𝟭 _)
         R.isPerfect_single_right (id_linear (A := A)) n) n)).Exact := by
   let φ : ShortComplex.mk ((DerivedCategory.homologyFunctor _ 0).map (R.origDiff (n + 1)))
       ((DerivedCategory.homologyFunctor _ 0).map (R.origDiff n))
-      (Triangulated.homologyMap_comp_eq_zero (fun n => transformedDifferential_comp A A R (𝟭 _)
+      (CategoryTheory.Triangulated.homologyMap_comp_eq_zero (fun n => transformedDifferential_comp A A R (𝟭 _)
         R.isPerfect_single_right (id_linear (A := A)) n) n) ⟶
       ShortComplex.mk (R.boxDifferential (n + 1)) (R.boxDifferential n)
         (R.boxDifferential_comp n) :=
@@ -190,8 +192,8 @@ theorem exact_homology_origDiff (n : ℕ) :
   exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono φ).2 (R.exact_boxDifferential n)
 
 /-- `𝒪_Δ`, the structure sheaf of the diagonal. -/
-abbrev diagonalModule : (pullback A.hom A.hom).Modules :=
-  (Scheme.Modules.pushforward (pullback.diagonal A.hom)).obj (SheafOfModules.unit _)
+abbrev diagonalModule : (Limits.pullback A.hom A.hom).Modules :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.diagonal A.hom)).obj (SheafOfModules.unit _)
 
 /-- The augmentation `H⁰(ℰ₀ ⊠ 𝒢₀) ⟶ 𝒪_Δ`. -/
 def origAugmentation :
@@ -230,10 +232,10 @@ theorem exact_origAugmentation :
 
 /-! ### The Postnikov systems -/
 
-omit [IsProper A.hom] [Smooth A.hom] in
+omit [AlgebraicGeometry.IsProper A.hom] [AlgebraicGeometry.Smooth A.hom] in
 /-- A positive shift of an object in degrees `≤ 0` has no morphism to an object in degrees
 `≥ 0`. -/
-theorem subsingleton_hom_shift_of_isLE_of_isGE {W : Scheme.{u}} {K L : DerivedCategory W.Modules}
+theorem subsingleton_hom_shift_of_isLE_of_isGE {W : AlgebraicGeometry.Scheme.{u}} {K L : DerivedCategory W.Modules}
     (hK : K.IsLE 0) (hL : L.IsGE 0) (s : ℤ) (hs : 0 < s) : Subsingleton (K⟦s⟧ ⟶ L) := by
   have h : (K⟦s⟧).IsLE (-s) := DerivedCategory.TStructure.t.isLE_shift K 0 s (-s) (by omega)
   exact ⟨fun a b =>
@@ -241,7 +243,7 @@ theorem subsingleton_hom_shift_of_isLE_of_isGE {W : Scheme.{u}} {K L : DerivedCa
       (DerivedCategory.TStructure.t.zero_of_isLE_of_isGE b (-s) 0 (by omega) h hL).symm⟩
 
 /-- For `F` fully faithful, the terms `ℰᵢ ⊠ F(𝒢ᵢ)` have no negative `Ext` between each other. -/
-private theorem transformedTerm_hom_shift_eq_zero (B : Over (Spec (.of k)))
+private theorem transformedTerm_hom_shift_eq_zero (B : Over (AlgebraicGeometry.Spec (.of k)))
     (F : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory B.left)
     [F.Additive] [F.CommShift ℤ] (hFF : F.FullyFaithful) (i j t : ℕ) (ht : 0 < t)
     (φ : (AlgebraicGeometry.transformedTerm A B R F R.isPerfect_single_right i)⟦(t : ℤ)⟧ ⟶
@@ -280,14 +282,14 @@ theorem origTerm_hom_shift_eq_zero (i j t : ℕ) (ht : 0 < t)
   R.transformedTerm_hom_shift_eq_zero A (𝟭 _) (Functor.FullyFaithful.id _) i j t ht φ
 
 /-- **The Postnikov system `M₀, M₁, …` of the complex (0G09).** -/
-def origPostnikov : Triangulated.SequentialPostnikovSystem R.origTerm R.origDiff :=
-  Classical.choice (Triangulated.nonempty_sequentialPostnikovSystem _ _
+def origPostnikov : CategoryTheory.Triangulated.SequentialPostnikovSystem R.origTerm R.origDiff :=
+  Classical.choice (CategoryTheory.Triangulated.nonempty_sequentialPostnikovSystem _ _
     (fun n => transformedDifferential_comp A A R (𝟭 _) R.isPerfect_single_right
       (id_linear (A := A)) n) R.origTerm_hom_shift_eq_zero)
 
 /-- **`Mₙ⟦n⟧` is an extension of `𝒪_Δ[0]` by an object concentrated in degree `-n`.** -/
 theorem exists_distTriang_origPostnikov (n : ℕ) (hn : 1 ≤ n) :
-    ∃ T : Pretriangulated.Triangle (DerivedCategory (pullback A.hom A.hom).Modules),
+    ∃ T : Pretriangulated.Triangle (DerivedCategory (Limits.pullback A.hom A.hom).Modules),
       T ∈ distTriang _ ∧ Nonempty (T.obj₂ ≅ (R.origPostnikov.obj n)⟦(n : ℤ)⟧) ∧
         T.obj₁.IsLE (-(n : ℤ)) ∧ T.obj₁.IsGE (-(n : ℤ)) ∧
         Nonempty (T.obj₃ ≅ (DerivedCategory.singleFunctor _ 0).obj (diagonalModule (A := A))) :=
@@ -298,7 +300,7 @@ theorem exists_distTriang_origPostnikov (n : ℕ) (hn : 1 ≤ n) :
 
 section Image
 
-variable (B : Over (Spec (.of k)))
+variable (B : Over (AlgebraicGeometry.Spec (.of k)))
   (F : PerfectDerivedCategory A.left ⥤ PerfectDerivedCategory B.left)
   [F.Additive] [F.CommShift ℤ]
   (hF : letI := modulesLinear k A; letI := modulesLinear k B; F.Linear k)
@@ -312,10 +314,10 @@ theorem imgTerm_hom_shift_eq_zero (hFF : F.FullyFaithful) (i j t : ℕ) (ht : 0 
 
 /-- **The Postnikov system `K₀, K₁, …` of the transformed complex (0G0A).** -/
 def imgPostnikov (hFF : F.FullyFaithful) :
-    Triangulated.SequentialPostnikovSystem
+    CategoryTheory.Triangulated.SequentialPostnikovSystem
       (AlgebraicGeometry.transformedTerm A B R F R.isPerfect_single_right)
       (AlgebraicGeometry.transformedDifferential A B R F R.isPerfect_single_right hF) :=
-  Classical.choice (Triangulated.nonempty_sequentialPostnikovSystem _ _
+  Classical.choice (CategoryTheory.Triangulated.nonempty_sequentialPostnikovSystem _ _
     (fun n => transformedDifferential_comp A B R F R.isPerfect_single_right hF n)
     (R.imgTerm_hom_shift_eq_zero B F hFF))
 
@@ -324,3 +326,4 @@ end Image
 end DiagonalResolution
 
 end AlgebraicGeometry
+end Stacks

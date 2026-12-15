@@ -208,7 +208,7 @@ def singleDerivedUnit (q : ℤ) (X : C) :
     (DerivedCategory.Plus.singleFunctor D q).obj (P.obj X) ⟶
       P.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C q).obj X) :=
   DerivedCategory.Plus.Q.map ((mapSinglePlus P q).app X) ≫
-    (Functor.mapCochainComplexPlusDerivedUnit P).app ((singlePlusFunctor C q).obj X)
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit P).app ((singlePlusFunctor C q).obj X)
 
 /-- **The closed form of the degree-`q` unit**: the comparison of the two localizations at
 `(Pℱ)[-q]`, the class in the bounded-below homotopy category of the morphism of complexes
@@ -228,7 +228,7 @@ theorem singleDerivedUnit_eq (q : ℤ) (X : C) :
   have hnat := (DerivedCategory.Plus.quotientCompQhIso D).inv.naturality
     ((mapSinglePlus P q).app X)
   dsimp only [Functor.comp_map, Functor.comp_obj] at hnat
-  have hu := Functor.mapCochainComplexPlusDerivedUnit_app P ((singlePlusFunctor C q).obj X)
+  have hu := CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app P ((singlePlusFunctor C q).obj X)
   refine Eq.trans (congrArg (fun z =>
     DerivedCategory.Plus.Q.map ((mapSinglePlus P q).app X) ≫ z) hu) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_

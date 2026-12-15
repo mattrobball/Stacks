@@ -498,7 +498,7 @@ public lemma hom_ext_of_cover (F : Sheaf J AddCommGrpCat.{v}) {W : C}
 /-- Sieve form of **Stacks 090H**: a covering sieve `R` of a quasi-compact object `W` contains a
 family `𝒲` of morphisms to `W`, indexed by a finite type, which is refined by a covering family
 `𝒱` of `W`. -/
-private lemma exists_cover_factoring {W : C} (hW : J.IsQuasiCompactObject W) {R : Sieve W}
+private lemma exists_cover_factoring {W : C} (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W)) {R : Sieve W}
     (hR : R ∈ J W) :
     ∃ (𝒲 : PreZeroHypercover.{max u t} W) (_ : Finite 𝒲.I₀) (_ : ∀ b, R (𝒲.f b))
       (𝒱 : PreZeroHypercover.{max u t} W) (_ : 𝒱.Hom 𝒲), 𝒱.sieve₀ ∈ J W := by
@@ -697,7 +697,7 @@ theorem exists_finset_sum_eq_of_isQuasiCompactObject
     {C : Type u} [Category.{t} C] (J : GrothendieckTopology C)
     {ι : Type w} (D : Discrete ι ⥤ Sheaf J AddCommGrpCat.{v})
     (c : Cocone D) (hc : IsColimit c)
-    (W : C) (hW : J.IsQuasiCompactObject W)
+    (W : C) (hW : (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject J W))
     (s : c.pt.obj.obj (op W)) :
     ∃ (S : Finset ι) (t : ∀ j : ι, (D.obj ⟨j⟩).obj.obj (op W)),
       s = ∑ j ∈ S, (c.ι.app ⟨j⟩).hom.app (op W) (t j) := by

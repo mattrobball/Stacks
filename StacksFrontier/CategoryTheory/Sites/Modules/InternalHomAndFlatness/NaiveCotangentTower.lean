@@ -63,7 +63,7 @@ universe v u w z
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 open Stacks.Sites.Conormal Stacks.Sites.FreeAlgebra
 
 variable {S : Type u} [Category.{v} S] (J : GrothendieckTopology S)

@@ -297,13 +297,13 @@ variable {Z T : Scheme.{u}} {c : Z ⟶ T}
 
 /-- The underlying `𝒪_Z`-module of an object of the category of finite-order differential
 operators, at the spelling of the tensor product of sheaves of modules. -/
-abbrev underlyingModule (F : FiniteOrderDifferentialOperatorCategory c) :
+abbrev underlyingModule (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) :
     AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z.toRingedSpace :=
   F.module
 
 /-- The underlying graded module of a complex of finite-order differential operators, as a
 complex of `𝒪_Z`-modules with zero differential. -/
-def underlyingComplex (K : CochainComplex (FiniteOrderDifferentialOperatorCategory c) ℤ) :
+def underlyingComplex (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) ℤ) :
     CochainComplex
       (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules Z.toRingedSpace) ℤ where
   X n := underlyingModule (K.X n)
@@ -314,14 +314,14 @@ def underlyingComplex (K : CochainComplex (FiniteOrderDifferentialOperatorCatego
 /-- For a complex with zero differential, the direct image of its underlying graded module along
 `(Z, 𝒪_Z) ⟶ (Z, c^{-1}𝒪_T)` is the complex read over `c^{-1}𝒪_T`, by the identity in each
 degree. -/
-def underlyingComplexHom (K : CochainComplex (FiniteOrderDifferentialOperatorCategory c) ℤ)
+def underlyingComplexHom (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) ℤ)
     (hK : ∀ n m, K.d n m = 0) :
     (pushforwardComplex (toInverseImageBase c)).obj (underlyingComplex K) ⟶
-      ((FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).mapHomologicalComplex
+      ((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K where
-  f n := 𝟙 ((FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).obj (K.X n))
+  f n := 𝟙 ((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).obj (K.X n))
   comm' n m _ := by
-    change 𝟙 _ ≫ (FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).map (K.d n m) =
+    change 𝟙 _ ≫ (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).map (K.d n m) =
       (StacksDraft.KFlat.modulePushforward (toInverseImageBase c)).map 0 ≫ 𝟙 _
     rw [hK, Functor.map_zero]
     exact (Category.id_comp _).trans ((Functor.map_zero _ _ _).symm.trans (Category.comp_id _).symm)
@@ -340,10 +340,10 @@ theorem isZero_of_isZero_pushforward_toInverseImageBase
   exact congrArg (fun f => (f.val.app U).hom x) e
 
 /-- The underlying module of a zero object of the category of differential operators vanishes. -/
-private theorem isZero_underlyingModule_of_isZero {F : FiniteOrderDifferentialOperatorCategory c}
+private theorem isZero_underlyingModule_of_isZero {F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c}
     (h : IsZero F) : IsZero (underlyingModule F) :=
   isZero_of_isZero_pushforward_toInverseImageBase _
-    ((FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).map_isZero h)
+    ((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules c).map_isZero h)
 
 end Underlying
 
@@ -356,8 +356,8 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-  (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+  (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
   (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
   (E₀ : CochainComplex
     (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X.toRingedSpace) ℤ)
@@ -367,21 +367,21 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 /-- The complex `p^*𝓔₀` on `W = X ×_S Y`. -/
 abbrev fstPullbackComplex :
     CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules
-      (pullback a b).toRingedSpace) ℤ :=
+      (Limits.pullback a b).toRingedSpace) ℤ :=
   (pullbackComplex (pullback.fst a b).toLRSHom.toShHom).obj E₀
 
 /-- The complex `q^*𝓜₀` on `W = X ×_S Y`. -/
 abbrev sndPullbackComplex :
     CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules
-      (pullback a b).toRingedSpace) ℤ :=
+      (Limits.pullback a b).toRingedSpace) ℤ :=
   (pullbackComplex (pullback.snd a b).toLRSHom.toShHom).obj M₀
 
 /-- The total complex `Tot(p^*𝓔₀ ⊗_{𝒪_W} q^*𝓜₀)` on `W = X ×_S Y`. -/
 abbrev fstSndTotal :
     CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules
-      (pullback a b).toRingedSpace) ℤ :=
+      (Limits.pullback a b).toRingedSpace) ℤ :=
   (totalComplexPair
-      (Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf)).obj
+      (Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf)).obj
     (fstPullbackComplex a b E₀, sndPullbackComplex a b M₀)
 
 /-- The underived base change map `p⁻¹ι_{X*}𝓔₀ ⟶ ι_{W*}p^*𝓔₀` on complexes, for the first
@@ -500,7 +500,7 @@ theorem relativeBoxKunneth_chase
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
       (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-      (SheafedSpace.sheaf (pullback a b).toRingedSpace))
+      (SheafedSpace.sheaf (Limits.pullback a b).toRingedSpace))
     (derivedPushforward (toInverseImageBase (pullback.fst a b ≫ a)))
     (h1X := chase_pullbackNaturality_fst a b K E₀ α)
     (h1Y := chase_pullbackNaturality_snd a b L M₀ β) (h5X := chase_baseChange_fst a b E₀)
@@ -511,7 +511,7 @@ theorem relativeBoxKunneth_chase
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
       (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a))))
     (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-      (SheafedSpace.sheaf (pullback a b).toRingedSpace))
+      (SheafedSpace.sheaf (Limits.pullback a b).toRingedSpace))
     (derivedPushforward (toInverseImageBase (pullback.fst a b ≫ a)))
     (h1X := chase_pullbackNaturality_fst a b K E₀ α)
     (h1Y := chase_pullbackNaturality_snd a b L M₀ β) (h5X := chase_baseChange_fst a b E₀)
@@ -540,7 +540,7 @@ include hKz hLz in
 omit [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] in
 /-- Off the pair of degrees, the summands of `Tot(p^*𝓔₀ ⊗ q^*𝓜₀)` vanish. -/
 theorem isZero_fstSnd_summand (p q : ℤ) (h : ¬ (p = n₁ ∧ q = n₂)) :
-    IsZero (((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).obj
+    IsZero (((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).obj
       ((fstPullbackComplex a b (underlyingComplex K)).X p)).obj
         ((sndPullbackComplex a b (underlyingComplex L)).X q)) :=
   isZero_obj_obj_of_ne _
@@ -553,7 +553,7 @@ include hKz hLz in
 omit [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] in
 /-- Off the pair of degrees, the summands of `Tot(𝓕^• ⊠ 𝓖^•)` vanish. -/
 theorem isZero_box_summand (p q : ℤ) (h : ¬ (p = n₁ ∧ q = n₂)) :
-    IsZero (((FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj (K.X p)).obj
+    IsZero (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b).obj (K.X p)).obj
       (L.X q)) :=
   isZero_obj_obj_of_ne _ hKz hLz p q h
 
@@ -561,10 +561,10 @@ include hKz hLz in
 /-- The inclusion of the only summand of `Tot(𝓕^• ⊠ 𝓖^•)` is an isomorphism. -/
 theorem isIso_boxTotalι (n : ℤ) (h : n₁ + n₂ = n) :
     IsIso (boxTotalι a b K L n₁ n₂ n₁ n₂ n h) := by
-  have := FiniteOrderDifferentialOperatorCategory.hasMapBifunctor_up_ℤ K L n₁ n₂
+  have := AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.hasMapBifunctor_up_ℤ K L n₁ n₂
   rw [boxTotalι_eq]
   have := isIso_ιMapBifunctor_of_isZero
-    (FiniteOrderDifferentialOperatorCategory.boxProductCurried a b)
+    (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductCurried a b)
     K L n₁ n₂ n h (fun p q _ hpq => isZero_box_summand a b K L n₁ n₂ hKz hLz p q hpq)
   exact Functor.map_isIso _ _
 
@@ -574,7 +574,7 @@ omit [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] in
 theorem isIso_ιFstSnd (n : ℤ) (h : n₁ + n₂ = n) :
     IsIso (HomologicalComplex.ιMapBifunctor (fstPullbackComplex a b (underlyingComplex K))
       (sndPullbackComplex a b (underlyingComplex L))
-      (Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf)
+      (Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf)
       (ComplexShape.up ℤ) n₁ n₂ n h) :=
   isIso_ιMapBifunctor_of_isZero _ _ _ n₁ n₂ n h
     (fun p q _ hpq => isZero_fstSnd_summand a b K L n₁ n₂ hKz hLz p q hpq)
@@ -583,8 +583,8 @@ include hKz hLz in
 /-- `Tot(𝓕^• ⊠ 𝓖^•)` vanishes outside degree `n₁ + n₂`. -/
 theorem isZero_boxTotalModules_X (n : ℤ) (h : n₁ + n₂ ≠ n) :
     IsZero ((boxTotalModules a b K L n₁ n₂).X n) := by
-  have := FiniteOrderDifferentialOperatorCategory.hasMapBifunctor_up_ℤ K L n₁ n₂
-  refine (FiniteOrderDifferentialOperatorCategory.toInverseImageModules
+  have := AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.hasMapBifunctor_up_ℤ K L n₁ n₂
+  refine (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules
     (pullback.fst a b ≫ a)).map_isZero ?_
   rw [boxTotal_eq]
   exact isZero_mapBifunctor_X_of_isZero _ _ _ n fun p q hpq =>
@@ -602,11 +602,11 @@ theorem isZero_pushforward_fstSndTotal_X (n : ℤ) (h : n₁ + n₂ ≠ n) :
 
 /-- `𝓕 ⊠ 𝓖`, read over `f^{-1}𝒪_S`, is the direct image of `p^*𝓕 ⊗_{𝒪_W} q^*𝓖` along
 `(W, 𝒪_W) ⟶ (W, f^{-1}𝒪_S)`; this is the identity, written between the two spellings. -/
-abbrev boxProductRelativeToPushforward (F : FiniteOrderDifferentialOperatorCategory a)
-    (G : FiniteOrderDifferentialOperatorCategory b) :
-    (FiniteOrderDifferentialOperatorCategory.boxProductRelative a b).obj (F, G) ⟶
+abbrev boxProductRelativeToPushforward (F : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+    (G : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) :
+    (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductRelative a b).obj (F, G) ⟶
       (StacksDraft.KFlat.modulePushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        (((Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf).obj
+        (((Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf).obj
           ((StacksDraft.KFlat.modulePullback (pullback.fst a b).toLRSHom.toShHom).obj
             (underlyingModule F))).obj
           ((StacksDraft.KFlat.modulePullback (pullback.snd a b).toLRSHom.toShHom).obj
@@ -627,7 +627,7 @@ def boxTotalToFstSnd : boxTotalModules a b K L n₁ n₂ ⟶
         (StacksDraft.KFlat.modulePushforward _).map (HomologicalComplex.ιMapBifunctor
           (fstPullbackComplex a b (underlyingComplex K))
           (sndPullbackComplex a b (underlyingComplex L))
-          (Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf)
+          (Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf)
           (ComplexShape.up ℤ) n₁ n₂ n h)
     else 0
   comm' n m hnm := by
@@ -645,7 +645,7 @@ private theorem boxTotalToFstSnd_f_eq (n : ℤ) (h : n₁ + n₂ = n)
         (StacksDraft.KFlat.modulePushforward _).map (HomologicalComplex.ιMapBifunctor
           (fstPullbackComplex a b (underlyingComplex K))
           (sndPullbackComplex a b (underlyingComplex L))
-          (Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf)
+          (Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf)
           (ComplexShape.up ℤ) n₁ n₂ n h) :=
   dite_eq_left h
 
@@ -713,7 +713,7 @@ theorem isIso_pushforwardComparisonQ_toInverseImageBase
 
 section Concentrated
 
-variable {c} (K : CochainComplex (FiniteOrderDifferentialOperatorCategory c) ℤ) (n : ℤ)
+variable {c} (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) ℤ) (n : ℤ)
   (hKz : ∀ p, p ≠ n → IsZero (K.X p))
 
 include hKz in
@@ -893,8 +893,8 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
   Stacks.Topology.SheafTensorAdditiveOnOpens.hasMapBifunctorSheafTensor
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-  (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+  (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
   (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
   (hK0 : ∀ p q, K.d p q = 0) (hL0 : ∀ p q, L.d p q = 0)
   (hKz : ∀ p, p ≠ n₁ → IsZero (K.X p)) (hLz : ∀ q, q ≠ n₂ → IsZero (L.X q))
@@ -907,7 +907,7 @@ theorem boxTotalι_comp_boxTotalToFstSnd (n : ℤ) (h : n₁ + n₂ = n) :
         (StacksDraft.KFlat.modulePushforward _).map (HomologicalComplex.ιMapBifunctor
           (fstPullbackComplex a b (underlyingComplex K))
           (sndPullbackComplex a b (underlyingComplex L))
-          (Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf)
+          (Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf)
           (ComplexShape.up ℤ) n₁ n₂ n h) := by
   have := isIso_boxTotalι a b K L n₁ n₂ hKz hLz n h
   rw [boxTotalToFstSnd_f_eq a b K L n₁ n₂ hKz hLz n h]
@@ -955,7 +955,7 @@ theorem ι_boxTotalMap {W T : Scheme.{u}} {g : W ⟶ T}
 theorem iota_hom_box (n : ℤ) (hpq : n₁ + n₂ = n) :
     boxTotalIota (leftInverseImageComplex a b K) (rightInverseImageComplex a b L) n₁ n₂ n hpq ≫
       (boxTotalComparison a b K L n₁ n₂).hom.f n =
-    FiniteOrderDifferentialOperatorCategory.relativeBoxComparison a b (K.X n₁) (L.X n₂) ≫
+    AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeBoxComparison a b (K.X n₁) (L.X n₂) ≫
       boxTotalι a b K L n₁ n₂ n₁ n₂ n hpq :=
   (boxTotalComparison a b K L n₁ n₂).ι_hom n₁ n₂ n hpq
 
@@ -978,7 +978,7 @@ theorem naiveCup_summand_box (n : ℤ) (hpq : n₁ + n₂ = n) :
       (StacksDraft.KFlat.modulePushforward (toInverseImageBase (pullback.fst a b ≫ a))).map
         (HomologicalComplex.ιMapBifunctor (fstPullbackComplex a b (underlyingComplex K))
           (sndPullbackComplex a b (underlyingComplex L))
-          (Stacks.SheafOfModules.Tensor.sheafTensor (pullback a b).toRingedSpace.sheaf)
+          (Stacks.SheafOfModules.Tensor.sheafTensor (Limits.pullback a b).toRingedSpace.sheaf)
           (ComplexShape.up ℤ) n₁ n₂ n hpq) :=
   ιMapBifunctor_naiveCupProduct_f_toInverseImageBase (pullback.fst a b ≫ a)
     (fstPullbackComplex a b (underlyingComplex K)) (sndPullbackComplex a b (underlyingComplex L))
@@ -991,9 +991,9 @@ theorem underivedBaseChangeComplexMap_ofFactors_f {W X' S' : Scheme.{u}} (p : W 
     (M : CochainComplex
       (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X'.toRingedSpace) ℤ) (n : ℤ) :
     (underivedBaseChangeComplexMap p.toLRSHom.toShHom (toInverseImageBase g) (toInverseImageBase c)
-      (FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors p c g hg)
+      (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors p c g hg)
       (toInverseImageBase_comp_relativeInverseImageProjectionOfFactors p c g hg).symm M).f n =
-    FiniteOrderDifferentialOperatorCategory.relativeInverseImageToPullbackOfFactors p c g hg
+    AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeInverseImageToPullbackOfFactors p c g hg
       (M.X n) :=
   moduleBaseChangeSquare_app_relativeOfFactors p c g hg (M.X n)
 
@@ -1007,17 +1007,17 @@ theorem fstUnderivedBaseChange_f (n : ℤ) :
 theorem pullbackβ_comp_ofFactors {W Y' S' : Scheme.{u}} (q : W ⟶ Y') (c : Y' ⟶ S') (g : W ⟶ S')
     (hg : q ≫ c = g) (q₂ : inverseImageBase g ⟶ inverseImageBase c)
     (sq : q.toLRSHom.toShHom ≫ toInverseImageBase c = toInverseImageBase g ≫ q₂)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory c) ℤ) (hL0 : ∀ p q, L.d p q = 0)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) ℤ) (hL0 : ∀ p q, L.d p q = 0)
     (n : ℤ)
-    (r : (_root_.pullback q₂).obj ((pushforward (toInverseImageBase c)).obj (L.X n).module) ⟶
-      (pushforward (toInverseImageBase g)).obj ((_root_.pullback q.toLRSHom.toShHom).obj
+    (r : (pullback q₂).obj ((pushforward (toInverseImageBase c)).obj (L.X n).module) ⟶
+      (pushforward (toInverseImageBase g)).obj ((pullback q.toLRSHom.toShHom).obj
         (L.X n).module))
     (h : (⟨q₂, r⟩ : Σ q' : inverseImageBase g ⟶ inverseImageBase c,
-        (_root_.pullback q').obj ((pushforward (toInverseImageBase c)).obj (L.X n).module) ⟶
+        (pullback q').obj ((pushforward (toInverseImageBase c)).obj (L.X n).module) ⟶
           (pushforward (toInverseImageBase g)).obj
-            ((_root_.pullback q.toLRSHom.toShHom).obj (L.X n).module)) =
-      ⟨FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors q c g hg,
-        FiniteOrderDifferentialOperatorCategory.relativeInverseImageToPullbackOfFactors q c g hg
+            ((pullback q.toLRSHom.toShHom).obj (L.X n).module)) =
+      ⟨AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors q c g hg,
+        AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeInverseImageToPullbackOfFactors q c g hg
           (L.X n).module⟩) :
     (((RingedSpaceModuleAdjunction.modulePullback q₂).mapHomologicalComplex
       (ComplexShape.up ℤ)).map (underlyingComplexHom L hL0)).f n ≫ r =
@@ -1032,11 +1032,11 @@ theorem pullbackβ_comp_ofFactors {W Y' S' : Scheme.{u}} (q : W ⟶ Y') (c : Y' 
 theorem pullbackβ_comp_snd (n : ℤ) :
     (((RingedSpaceModuleAdjunction.modulePullback (sndProjection a b)).mapHomologicalComplex
       (ComplexShape.up ℤ)).map (underlyingComplexHom L hL0)).f n ≫
-      FiniteOrderDifferentialOperatorCategory.sndRelativeInverseImageToPullback a b (L.X n).module =
+      AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.sndRelativeInverseImageToPullback a b (L.X n).module =
     (sndUnderivedBaseChange a b (underlyingComplex L)).f n :=
   pullbackβ_comp_ofFactors (pullback.snd a b) b (pullback.fst a b ≫ a) pullback.condition.symm
     (sndProjection a b) (toInverseImageBase_comp_sndProjection a b) L hL0 n
-    (FiniteOrderDifferentialOperatorCategory.sndRelativeInverseImageToPullback a b (L.X n).module)
+    (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.sndRelativeInverseImageToPullback a b (L.X n).module)
     rfl
 
 /-- The first-projection half of the summand computation. -/
@@ -1079,15 +1079,15 @@ omit [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂] in
 /-- The first leg of the comparison on the summand, against the two underived base change maps. -/
 theorem chain_leg (n : ℤ) (hpq : n₁ + n₂ = n) :
     rhsFst (chain_ιLeft a b K L n₁ n₂ hK0 hL0 n hpq) ≫
-      FiniteOrderDifferentialOperatorCategory.relativeBoxComparisonLeg₁ a b (K.X n₁) (L.X n₂) =
+      AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeBoxComparisonLeg₁ a b (K.X n₁) (L.X n₂) =
     rhsFst (chain_ιRight a b K L n₁ n₂ n hpq) :=
   bifunctor_map_comp_map (Stacks.SheafOfModules.Tensor.sheafTensor (SheafedSpace.sheaf
       (inverseImageBase (pullback.fst a b ≫ a))))
       (B := (((RingedSpaceModuleAdjunction.modulePullback (sndProjection a b)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj ((pushforwardComplex (toInverseImageBase b)).obj
               (underlyingComplex L))).X n₂)
-      (B' := (_root_.pullback
-        (FiniteOrderDifferentialOperatorCategory.sndRelativeInverseImageProjection a b)).obj
+      (B' := (pullback
+        (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.sndRelativeInverseImageProjection a b)).obj
           ((pushforward (toInverseImageBase b)).obj (L.X n₂).module))
       (pullbackα_comp_fst a b K hK0 n₁) (pullbackβ_comp_snd a b L hL0 n₂)
 
@@ -1097,7 +1097,7 @@ theorem chain_legs (n : ℤ) (hpq : n₁ + n₂ = n) :
       rhsFst (boxTotalι_comp_boxTotalToFstSnd a b K L n₁ n₂ hKz hLz n hpq) =
     rhsFst (chain_ιRight a b K L n₁ n₂ n hpq) ≫ rhsFst (naiveCup_summand_box a b K L n₁ n₂ n hpq) :=
   comp_legs_eq
-    (FiniteOrderDifferentialOperatorCategory.relativeBoxComparison_eq a b (K.X n₁) (L.X n₂))
+    (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeBoxComparison_eq a b (K.X n₁) (L.X n₂))
     (chain_leg a b K L n₁ n₂ hK0 hL0 n hpq) (Category.comp_id _)
 
 /-- **The chain identity on the summand `(n₁, n₂)`.** -/
@@ -1252,10 +1252,10 @@ theorem concentrated_chase : type_of% (relativeBoxKunneth_chase a b K L n₁ n�
 
 /-- The comparison `ι_*𝓔₀ ⟶ 𝓕^•` of a complex with zero differential is an isomorphism. -/
 theorem isIso_underlyingComplexHom {Z T : Scheme.{u}} {c : Z ⟶ T}
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory c) ℤ) (hK : ∀ n m, K.d n m = 0) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) ℤ) (hK : ∀ n m, K.d n m = 0) :
     IsIso (underlyingComplexHom K hK) :=
   have : ∀ n, IsIso ((underlyingComplexHom K hK).f n) := fun n =>
-    (inferInstance : IsIso (𝟙 ((FiniteOrderDifferentialOperatorCategory.toInverseImageModules
+    (inferInstance : IsIso (𝟙 ((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules
       c).obj (K.X n))))
   HomologicalComplex.Hom.isIso_of_components _
 
@@ -1315,7 +1315,7 @@ theorem isIso_concentrated_pullbackTensor
 /-- The underlying graded module of a complex of finite-order differential operators has
 quasi-coherent cohomology sheaves. -/
 theorem isQCohAll_underlyingComplex {Z T : Scheme.{u}} {c : Z ⟶ T}
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory c) ℤ) :
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c) ℤ) :
     AlgebraicGeometry.IsQCohAll (W := Z) (DerivedCategory.Q.obj (underlyingComplex K)) := fun j =>
   (SheafOfModules.isQuasicoherent Z.ringCatSheaf).prop_of_iso
     ((DerivedCategory.homologyFunctorFactors Z.Modules j).app (underlyingComplex K) ≪≫
@@ -1333,14 +1333,14 @@ theorem derivedBaseChangeMap_eq_app {X' X'' S' S'' : RingedSpace.{u, u}} (g' : X
 /-- The derived base change map of the first projection, as a component of the square, spelled as
 in `Stacks.Cohomology.DerivedKunneth.isIso_kunnethMap_ringChange`. -/
 theorem concentrated_baseChange_fst :
-    type_of% (derivedBaseChangeMap_eq_app (X' := (pullback a b).toRingedSpace)
+    type_of% (derivedBaseChangeMap_eq_app (X' := (Limits.pullback a b).toRingedSpace)
     (X'' := X.toRingedSpace)
     (S' := inverseImageBase (pullback.fst a b ≫ a)) (S'' := inverseImageBase a)
     (pullback.fst a b).toLRSHom.toShHom
     (toInverseImageBase (pullback.fst a b ≫ a)) (toInverseImageBase a) (fstProjection a b)
     (toInverseImageBase_comp_fstProjection a b)
       (DerivedCategory.Q.obj (underlyingComplex K) : DerivedCategory X.Modules)) :=
-  derivedBaseChangeMap_eq_app (X' := (pullback a b).toRingedSpace) (X'' := X.toRingedSpace)
+  derivedBaseChangeMap_eq_app (X' := (Limits.pullback a b).toRingedSpace) (X'' := X.toRingedSpace)
     (S' := inverseImageBase (pullback.fst a b ≫ a)) (S'' := inverseImageBase a)
     (pullback.fst a b).toLRSHom.toShHom
     (toInverseImageBase (pullback.fst a b ≫ a)) (toInverseImageBase a) (fstProjection a b)
@@ -1350,14 +1350,14 @@ theorem concentrated_baseChange_fst :
 /-- The derived base change map of the second projection, as a component of the square, spelled as
 in `Stacks.Cohomology.DerivedKunneth.isIso_kunnethMap_ringChange`. -/
 theorem concentrated_baseChange_snd :
-    type_of% (derivedBaseChangeMap_eq_app (X' := (pullback a b).toRingedSpace)
+    type_of% (derivedBaseChangeMap_eq_app (X' := (Limits.pullback a b).toRingedSpace)
     (X'' := Y.toRingedSpace)
     (S' := inverseImageBase (pullback.fst a b ≫ a)) (S'' := inverseImageBase b)
     (pullback.snd a b).toLRSHom.toShHom
     (toInverseImageBase (pullback.fst a b ≫ a)) (toInverseImageBase b) (sndProjection a b)
     (toInverseImageBase_comp_sndProjection a b)
       (DerivedCategory.Q.obj (underlyingComplex L) : DerivedCategory Y.Modules)) :=
-  derivedBaseChangeMap_eq_app (X' := (pullback a b).toRingedSpace) (X'' := Y.toRingedSpace)
+  derivedBaseChangeMap_eq_app (X' := (Limits.pullback a b).toRingedSpace) (X'' := Y.toRingedSpace)
     (S' := inverseImageBase (pullback.fst a b ≫ a)) (S'' := inverseImageBase b)
     (pullback.snd a b).toLRSHom.toShHom
     (toInverseImageBase (pullback.fst a b ≫ a)) (toInverseImageBase b) (sndProjection a b)
@@ -1444,7 +1444,7 @@ Then the relative Künneth map of [Stacks, Tag 0G4B] at `𝓔[-i]` and `𝓔'[-j
 theorem isIso_relativeBoxKunnethMap_single {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
     (hTor : AlgebraicGeometry.TorIndependent a b)
-    (E : FiniteOrderDifferentialOperatorCategory a) (E' : FiniteOrderDifferentialOperatorCategory b)
+    (E : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) (E' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b)
     (i j : ℤ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) E.module)
     (hE' : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) E'.module) :

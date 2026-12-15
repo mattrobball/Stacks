@@ -78,16 +78,18 @@ naturality of `e.inv` at a morphism of the target.
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS}
 
 /-! ### Changing the source module -/
@@ -117,11 +119,11 @@ def moduleHomOverPrecomp {F F' : Modules.{u, u} B S hS X.obj X.property} (ψ : F
   app Z := ↾moduleHomOverPrecompApp (G := G) ψ Z.unop
   naturality W Z m :=
     ofHom_comp_eq_comp
-      (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
+      (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
       (moduleHomOverPrecompApp (G := G) ψ Z.unop)
       (moduleHomOverPrecompApp (G := G) ψ W.unop)
-      (Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
-      fun α ↦ (Functor.conjHom_map_comp
+      (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (Over.w m.unop)))
+      fun α ↦ (CategoryTheory.Functor.conjHom_map_comp
         (modulePullbackTriangle B S hS (Over.w m.unop)) ψ α).symm
 
 /-- The morphism of relative Hom functors induced by a morphism of the source modules acts by
@@ -331,3 +333,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

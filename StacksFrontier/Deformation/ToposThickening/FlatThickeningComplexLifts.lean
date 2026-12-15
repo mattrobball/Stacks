@@ -35,10 +35,11 @@ identity.
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -53,9 +54,9 @@ variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
 /-- **An extension with its middle term replaced by an isomorphic object**: for
 `0 ⟶ A ⟶ E ⟶ B ⟶ 0` and `κ : M ≅ E`, the extension `0 ⟶ A ⟶ M ⟶ B ⟶ 0` with maps `E.f ≫ κ⁻¹`
 and `κ ≫ E.g`. -/
-noncomputable def yonedaExtensionOfIso {A B : 𝒜} (E : Abelian.YonedaExtension B A 0) {M : 𝒜}
-    (κ : M ≅ E.Z.left) : Abelian.YonedaExtension B A 0 :=
-  Abelian.shortExactYonedaExtension (S := ShortComplex.mk (E.f ≫ κ.inv) (κ.hom ≫ E.g) (by
+noncomputable def yonedaExtensionOfIso {A B : 𝒜} (E : CategoryTheory.Abelian.YonedaExtension B A 0) {M : 𝒜}
+    (κ : M ≅ E.Z.left) : CategoryTheory.Abelian.YonedaExtension B A 0 :=
+  CategoryTheory.Abelian.shortExactYonedaExtension (S := ShortComplex.mk (E.f ≫ κ.inv) (κ.hom ≫ E.g) (by
       rw [Category.assoc, κ.inv_hom_id_assoc, yonedaExtension_comp_zero]))
     (ShortComplex.shortExact_of_iso
       (S₁ := ShortComplex.mk E.f E.g (yonedaExtension_comp_zero E))
@@ -99,7 +100,7 @@ omit [B'.J.HasSheafCompose (forget RingCat.{wB'})]
 /-- Replacing the middle term of an extension by an isomorphic object does not change its
 canonical action map. -/
 theorem extensionActionMap_yonedaExtensionOfIso
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)} (κ : M ≅ E.Z.left) :
@@ -116,7 +117,7 @@ variable (hstrict : IsStrictPullbackIdealMap i t f f' hi ht comm)
 /-- **The flat lift attached to an extension with action map the identity, on a module isomorphic
 to its middle term** (Stacks 08MQ): the module `M`, with the map `M ≅ E ⟶ i_*ℱ`. -/
 noncomputable def flatLiftOfIso
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -131,7 +132,7 @@ omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify X.J AddCom
   [B.J.HasSheafCompose (forget AddCommGrpCat.{wB})] in
 /-- The module of `flatLiftOfIso` is the given module. -/
 theorem flatLiftOfIso_module'
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -144,7 +145,7 @@ omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify X.J AddCom
   [B.J.HasSheafCompose (forget AddCommGrpCat.{wB})] in
 /-- The map to `i_*ℱ` of `flatLiftOfIso` is `M ≅ E ⟶ i_*ℱ`. -/
 theorem flatLiftOfIso_π
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -159,7 +160,7 @@ omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify X.J AddCom
 isomorphic over `ℱ`, and both action maps are the identity. -/
 theorem fixedActionExtensionClass_flatLiftOfIso
     [HasExt.{e} (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -249,3 +250,4 @@ end FlatThickeningComplexSituation
 end Deformation.ToposThickening
 
 end
+end Stacks

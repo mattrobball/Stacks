@@ -30,7 +30,7 @@ algebraic space.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe d c u
 
@@ -89,7 +89,7 @@ abbrev KFlatComplexes
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasDerivedCategory.{d} (Mod R)] :
     ObjectProperty (Complexes R) :=
-  ObjectProperty.complexSubcategory (kFlatObjects (curriedTensor (Mod R)))
+  CategoryTheory.ObjectProperty.complexSubcategory (kFlatObjects (curriedTensor (Mod R)))
 
 /-- The functor from the K-flat complexes of `O`-modules to `D(Mod(O))`. -/
 abbrev kFlatComplexQ
@@ -116,7 +116,7 @@ instance kFlatComplexQ_isLocalization
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasDerivedCategory.{d} (Mod R)] :
     (kFlatComplexQ R).IsLocalization (kFlatComplexQuasiIso R) :=
-  ObjectProperty.ι_comp_Q_isLocalization _
+  CategoryTheory.ObjectProperty.ι_comp_Q_isLocalization _
 
 /-- The bifunctor on K-flat complexes of `O`-modules that both the derived tensor product of
 Tag 06YU and `CochainComplex.KFlatBifunctor.derivedBifunctor` descend: the total tensor

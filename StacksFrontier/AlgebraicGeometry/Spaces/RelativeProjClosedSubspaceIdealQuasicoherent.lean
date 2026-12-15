@@ -57,13 +57,15 @@ its twists, which is one of its fields.  No `stacks` attribute is attached here.
 * [Stacks Project, Tag 03M1](https://stacks.math.columbia.edu/tag/03M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -88,8 +90,8 @@ theorem isQuasicoherentOnSite_twistedStructureDirectImage
     (hπ : IsQuasiCompact s.site s.base s.containsBase π.hom)
     (T : ClosedSubspaceTwistSections s P π) (i : Z ⟶ P)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) (d : ℕ) :
-    (twistedStructureDirectImage T i d).IsQuasicoherentOnSite := by
-  have : (closedSubspacePushforwardStructure i).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (twistedStructureDirectImage T i d)) := by
+  have : (SheafOfModules.IsQuasicoherentOnSite (closedSubspacePushforwardStructure i)) :=
     isQuasicoherentOnSite_structureSheafPushforward s.site s.base s.containsBase i hi
   exact isQuasicoherentOnSite_modulePushforward_of_qcqs s.site s.base s.containsBase π hπ
     (isQuasiSeparated_of_isSeparated s.site s.base s.containsBase
@@ -110,7 +112,7 @@ theorem isQuasicoherentOnSite_closedSubspaceGradedIdealObj_of_isQuasiCompact
     (hπ : IsQuasiCompact s.site s.base s.containsBase π.hom)
     (T : ClosedSubspaceTwistSections s P π) (i : Z ⟶ P)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) (d : ℕ) :
-    (closedSubspaceGradedIdealObj T i d).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (closedSubspaceGradedIdealObj T i d)) :=
   let : CategoryTheory.ObjectProperty.IsClosedUnderKernels
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (structureRingSheaf s.site s.base s.containsBase s.space)) :=
@@ -128,7 +130,7 @@ theorem isQuasicoherentOnSite_closedSubspaceGradedIdeal
     (hπ : IsQuasiCompact s.site s.base s.containsBase π.hom)
     (T : ClosedSubspaceTwistSections s P π) (i : Z ⟶ P)
     (hi : IsClosedImmersion s.site s.base s.containsBase i.hom) (d : ℕ) :
-    (closedSubspaceGradedIdeal T i d).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (closedSubspaceGradedIdeal T i d).toSheafOfModules) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((Stacks.SheafOfModules.isLimitKernelForkKerSubmodule
         (closedSubspaceSectionMap T i d)).conePointUniqueUpToIso
@@ -155,3 +157,4 @@ end Ideal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

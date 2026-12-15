@@ -29,18 +29,20 @@ nor the scheme structure is needed for this composition property.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsFlatOverAt
 
 /-- Flatness of a module over a ringed space at a point is transitive along a
 flat morphism of target ringed spaces. -/
 @[stacks 01U6]
-public lemma comp {X Y Z : RingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+public lemma comp {X Y Z : AlgebraicGeometry.RingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (F : SheafOfModules.{u}
       ((sheafCompose (Opens.grothendieckTopology X)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)) (x : X)
@@ -57,7 +59,7 @@ public lemma comp {X Y Z : RingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   let _ : Module S N := Module.compHom _ σ
   let _ : Algebra R S := ρ.toAlgebra
   let _ : Module R N := Module.compHom _ τ
-  have hmaps : τ = σ.comp ρ := congrArg (·.hom) (PresheafedSpace.stalkMap.comp f.hom g.hom x)
+  have hmaps : τ = σ.comp ρ := congrArg (·.hom) (AlgebraicGeometry.PresheafedSpace.stalkMap.comp f.hom g.hom x)
   let _ : IsScalarTower R S N := ⟨fun r s n => by
     change σ (ρ r * s) • n = τ r • (σ s • n)
     simp [hmaps, map_mul, RingHom.comp_apply, mul_smul]⟩
@@ -68,3 +70,4 @@ public lemma comp {X Y Z : RingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 end IsFlatOverAt
 
 end AlgebraicGeometry
+end Stacks

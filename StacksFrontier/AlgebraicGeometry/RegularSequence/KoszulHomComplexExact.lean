@@ -47,11 +47,11 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Rc r)}
   {φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)}
   (K : KoszulChainData.{u, u, u} A φ)
   (f : Fin r → ↑(Rc.obj.obj (op (⊤ : Opens ↥X))))
   (hφ : ∀ k : Fin r,
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
       (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
 
 include hφ in
@@ -70,7 +70,7 @@ theorem isKoszulRegular_germ [QuasiIso K.augmentation] (x : X) :
 
 /-- The structure sheaf as a module over itself. -/
 abbrev unitMod : StructureSheafModules Rc :=
-  SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)
+  SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)
 
 /-- The stalk of `O♯`, as a module over itself, is the stalk ring. -/
 abbrev unitStalkEquiv (x : X) : modStalk (unitMod Rc) x ≃ₗ[ringStalk Rc x] ringStalk Rc x :=
@@ -99,7 +99,7 @@ theorem sign_comp_symm_comp {R : Type*} [CommRing R] {P Q M N : Type*} [AddCommG
 Koszul differential is a boundary. -/
 private theorem exists_stalkLin_d_eq_unit
     (hφ : ∀ k : Fin r,
-      ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
+      ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
         (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k) (m : ℕ) (x : X)
     (z : modStalk ((homComplex Rc K (unitMod Rc)).X ((m + 1 : ℕ) : ℤ)) x)
     (χ : ⋀[ringStalk Rc x]^m (Fin r → ringStalk Rc x) →ₗ[ringStalk Rc x] ringStalk Rc x)
@@ -169,10 +169,10 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}]
   {r : ℕ}
   (φ : koszulFreeSheaf Rc r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc))
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc))
   (f : Fin r → ↑(Rc.obj.obj (op (⊤ : Opens ↥X))))
   (hφ : ∀ k : Fin r,
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Rc)).freeHomEquiv φ
       (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k)
 
 include hφ in
@@ -226,17 +226,17 @@ theorem exists_comp_eq_of_surjective {R : Type*} [CommRing R] {L M N : Type*} [A
 /-- The terms of `𝓗om^•(K, M[0])` above the length vanish. -/
 theorem isZero_homComplex_X_of_lt (M : StructureSheafModules Rc) {n : ℤ} (hn : (r : ℤ) < n) :
     IsZero ((homComplex Rc K M).X n) := by
-  refine IsZero.of_iso ?_ (RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M n)
-  refine RingedSite.internalHomSheaf_isZero_of_isZero (ringedSite Rc) ?_
+  refine IsZero.of_iso ?_ (AlgebraicGeometry.RingedSite.homDegreeIsoSingle (ringedSite Rc) (cochain Rc K) M n)
+  refine AlgebraicGeometry.RingedSite.internalHomSheaf_isZero_of_isZero (ringedSite Rc) ?_
   change IsZero (K.chain.X (-(-n)))
   rw [neg_neg]
-  exact IsZero.of_iso (RingedSite.isZero_exteriorPiece_of_card_lt (ringedSite Rc) A
+  exact IsZero.of_iso (AlgebraicGeometry.RingedSite.isZero_exteriorPiece_of_card_lt (ringedSite Rc) A
     (ULift.{u} (Fin r)) (Iso.refl _) n (by simpa using hn)) (eqToIso (K.chain_X n))
 
 /-- The map `𝓗om^•(K, O♯[0]) ⟶ 𝓗om^•(K, (O♯/I)[0])` induced by the quotient map. -/
 abbrev homComplexQuotientMap :
     homComplex Rc K (unitMod Rc) ⟶ homComplex Rc K (koszulQuotient.{u, u, u} φ) :=
-  RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
+  AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (𝟙 (cochain Rc K))
     ((single (StructureSheafModules Rc) (ComplexShape.up ℤ) 0).map (koszulQuotientπ φ))
 
 include hφ in

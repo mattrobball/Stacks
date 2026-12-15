@@ -64,9 +64,10 @@ sites, so no dense-subsite hypothesis on the small étale inclusion is needed.
 * [Stacks Project, Tag 0EM8](https://stacks.math.columbia.edu/tag/0EM8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -75,7 +76,7 @@ namespace AlgebraicGeometry.Stack
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The second clause of Stacks 06WJ, from quasi-coherence on the inherited étale site.**  If a
 sheaf of `𝒪_𝒳`-modules on the inherited étale site of `𝒳` is quasi-coherent there in the sense of
@@ -90,12 +91,12 @@ of `𝒳` by `AlgebraicGeometry.Stack.localStructurePresheafIso`. -/
 theorem isQuasicoherentOnSite_restrictModuleToSmallEtale
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)))
-    (hM : M.IsQuasicoherentOnSite) (x : 𝒳) :
-    (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (x : 𝒳) :
+    (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
         (etaleTopology_le_topology B) M.val,
       restrictModuleToSmallEtale_isSheaf B E h S hS p hp x M.val M.isSheaf⟩ :
       SheafOfModules.{m} (SmallEtale.structureSheaf E (p.obj x).left.obj
-        (contains_base B E h S hS p x))).IsQuasicoherentOnSite := by
+        (contains_base B E h S hS p x)))) := by
   let := isEquivalence_overPost B S hS p hp x
   let q := smallEtaleInclusion B E h (p.obj x).left.obj (contains_base B E h S hS p x) ⋙
       (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv ⋙ Over.forget x
@@ -105,7 +106,7 @@ theorem isQuasicoherentOnSite_restrictModuleToSmallEtale
   have : q.IsContinuous K J := h₁
   have : q.IsCocontinuous K J := h₂
   have : ∀ X, (Over.post (X := X) q).IsContinuous (K.over X) (J.over (q.obj X)) :=
-    fun X => Functor.isContinuous_overPost K J q X
+    fun X => CategoryTheory.Functor.isContinuous_overPost K J q X
   let φ : SmallEtale.structureSheaf E (p.obj x).left.obj (contains_base B E h S hS p x) ⟶
       (q.sheafPushforwardContinuous RingCat.{u} K J).obj
         (ringStructureSheafCore B S hS p hp (etaleTopology B)
@@ -131,7 +132,7 @@ theorem isQuasicoherentOnSite_restrictModuleToSmallEtale
     have sheafify : ∀ {C : Type (u + 1)} [Category.{u} C] (T : GrothendieckTopology C),
         HasWeakSheafify T AddCommGrpCat.{max (u + 1) m} ∧
           T.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) m} := fun T =>
-      ⟨(GrothendieckTopology.hasSheafify_addCommGrpCat T).isRightAdjoint,
+      ⟨(CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat T).isRightAdjoint,
         AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat T⟩
     obtain ⟨_, _⟩ := sheafify (K.over X)
     obtain ⟨_, _⟩ := sheafify (J.over Y)
@@ -148,7 +149,7 @@ restriction at each object is
 theorem isLocallyQuasicoherent_of_isQuasicoherentOnSite_etale
     (M : SheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsLocallyQuasicoherent B E h S hS p hp M.val :=
   ⟨M.isSheaf, fun x =>
     ⟨restrictModuleToSmallEtale_isSheaf B E h S hS p hp x M.val M.isSheaf,
@@ -169,3 +170,4 @@ theorem isLocallyQuasicoherent_toSiteModules_etale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

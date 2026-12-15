@@ -6,6 +6,7 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 
 @[expose] public section
 
+namespace Stacks
 /-- When a group `G` acts on a commutative monoid `M` by monoid automorphisms (i.e.
 `IsScalarTower G M M`), the orbit space `MulAction.orbitRel.Quotient G M` inherits a
 commutative monoid structure from `M`. -/
@@ -21,3 +22,4 @@ instance instCommMonoidOrbitRelQuotient (G M : Type*) [Group G] [CommMonoid M] [
   mul_one x := Quotient.inductionOn x fun _ ↦ show Quotient.mk'' _ = Quotient.mk'' _ by simp
   mul_comm x y := Quotient.inductionOn₂ x y fun _ _ ↦
     show Quotient.mk'' _ = Quotient.mk'' _ by rw [mul_comm]
+end Stacks

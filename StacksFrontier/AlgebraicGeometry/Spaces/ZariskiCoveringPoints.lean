@@ -47,16 +47,18 @@ transported members is the transported target exactly when the family covers.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 private theorem exists_sigma_component
@@ -102,11 +104,11 @@ private theorem exists_sigma_component
   simpa using congrArg (fun z ↦ eX.inv z) (hcomp.trans hx'.symm)
 
 private noncomputable def residueFieldTestObject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (y : (BigFppfOver.toScheme B S hS).obj T) :
     BigFppfOver B S hS := by
-  let K := Spec (((BigFppfOver.toScheme B S hS).obj T).residueField y)
+  let K := AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField y)
   have hK : B.Contains K := B.residueField_spec_contains T.left.property y
   let V := B.obj hK
   let a : K ⟶ (BigFppfOver.toScheme B S hS).obj T :=
@@ -116,11 +118,11 @@ private noncomputable def residueFieldTestObject
   exact Over.mk (B.inclusion.preimage fS)
 
 private noncomputable def residueFieldTestMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (y : (BigFppfOver.toScheme B S hS).obj T) :
     residueFieldTestObject B S hS T y ⟶ T := by
-  let K := Spec (((BigFppfOver.toScheme B S hS).obj T).residueField y)
+  let K := AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField y)
   have hK : B.Contains K := B.residueField_spec_contains T.left.property y
   let V := B.obj hK
   let a : K ⟶ (BigFppfOver.toScheme B S hS).obj T :=
@@ -148,7 +150,7 @@ private theorem schemePoint_fieldPointOfSectionAt
     (y : (BigFppfOver.toScheme B S hS).obj T) :
     schemePoint B S hS T
       (fieldPointOfSectionAt B S hS T (𝟙 T) y) = y := by
-  let K := Spec (((BigFppfOver.toScheme B S hS).obj T).residueField y)
+  let K := AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField y)
   have hK : B.Contains K := B.residueField_spec_contains T.left.property y
   let V := B.obj hK
   let a : B.inclusion.obj V ⟶ (BigFppfOver.toScheme B S hS).obj T :=
@@ -158,7 +160,7 @@ private theorem schemePoint_fieldPointOfSectionAt
         (((BigFppfOver.toScheme B S hS).obj T).residueField y)) = y
   rw [Functor.map_preimage]
   change ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField y _ = y
-  exact Scheme.fromSpecResidueField_apply y _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply y _
 
 private theorem schemePoint_eq_of_pointsMap_eq
     (U V : BigFppfOver B S hS) (f : U ⟶ V)
@@ -182,14 +184,14 @@ private theorem schemePoint_eq_of_pointsMap_eq
     have hs : Subsingleton ((BigFppfOver.toScheme B S hS).obj
         (FieldValuedPoint.siteObject B S hS (yoneda.obj V)
           (FieldValuedPoint.map B S hS (yoneda.obj U) (yoneda.map f) p))) := by
-      change Subsingleton (Spec (.of p.carrier))
+      change Subsingleton (AlgebraicGeometry.Spec (.of p.carrier))
       infer_instance
     exact hs.elim _ _
   have hclosedB : (BigFppfOver.toScheme B S hS).map b
       (IsLocalRing.closedPoint r.carrier) = IsLocalRing.closedPoint q.carrier := by
     have hs : Subsingleton ((BigFppfOver.toScheme B S hS).obj
         (FieldValuedPoint.siteObject B S hS (yoneda.obj V) q)) := by
-      change Subsingleton (Spec (.of q.carrier))
+      change Subsingleton (AlgebraicGeometry.Spec (.of q.carrier))
       infer_instance
     exact hs.elim _ _
   change (BigFppfOver.toScheme B S hS).map f
@@ -250,19 +252,19 @@ private theorem generated_scheme_fppf_family_mem_topology
     (V : I → B.Schemes) (f : ∀ i, V i ⟶ X)
     (hP : Presieve.ofArrows (fun i ↦ B.inclusion.obj (V i))
       (fun i ↦ B.inclusion.map (f i)) ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj X)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj X)) :
     Sieve.generate (Presieve.ofArrows V f) ∈ B.topology X := by
   let E : Covering.{u + 1, u, u + 1} B.Schemes := ⟨X,
     (⟨I, V, f⟩ : PreZeroHypercover.{u + 1} X)⟩
   have hE : IsFppfCovering E := by
     change E.2.presieve₀.map B.inclusion ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj X)
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj X)
     simpa [E, PreZeroHypercover.map] using hP
   obtain ⟨E', hE', hEquiv⟩ := B.fppf_has_representative E hE
   have hpre : E.2.presieve₀ ∈ B.precoverage X := by
     obtain ⟨hX, hComb⟩ := hEquiv
     cases hX
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hComb]
     exact ⟨E'.2, rfl, hE'⟩
   simpa [E] using Precoverage.generate_mem_toGrothendieck hpre
 
@@ -274,12 +276,12 @@ The sieve is transported between the site over `X` and the site of schemes by
 `CategoryTheory.Sieve.overEquiv`, under which it is the sieve generated by the underlying
 family. -/
 public theorem generated_over_fppf_family_mem_topology
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : BigFppfOver B S hS} {I : Type (u + 1)}
     (W : I → BigFppfOver B S hS) (q : ∀ i, W i ⟶ X)
     (hP : Presieve.ofArrows (fun i ↦ B.inclusion.obj (W i).left)
       (fun i ↦ B.inclusion.map (q i).left) ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj X.left)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj X.left)) :
     Sieve.generate (Presieve.ofArrows W q) ∈
       BigFppfOver.topology B S hS X := by
   rw [BigFppfOver.topology, GrothendieckTopology.mem_over_iff, Sieve.overEquiv_generate,
@@ -334,17 +336,17 @@ private theorem isLocallySurjective_sigma_desc_of_points_cover
   have hP : Presieve.ofArrows
       (fun i ↦ B.inclusion.obj (W' i).left)
       (fun i ↦ B.inclusion.map (q' i).left) ∈
-        Scheme.fppfPrecoverage (B.inclusion.obj T.left) := by
+        AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj T.left) := by
     have hz : Presieve.ofArrows
         (fun i ↦ (BigFppfOver.toScheme B S hS).obj (W' i))
         (fun i ↦ (BigFppfOver.toScheme B S hS).map (q' i)) ∈
-        Scheme.zariskiPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
-      rw [Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)]
+        AlgebraicGeometry.Scheme.zariskiPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
+      rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)]
       refine ⟨?_, fun j ↦ hopen j.down⟩
       intro y
       obtain ⟨i, z, hz⟩ := hpoints y
       exact ⟨ULift.up i, z, hz⟩
-    exact Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hz
+    exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ hz
   refine (BigFppfOver.topology B S hS).superset_covering ?_
     (generated_over_fppf_family_mem_topology B S hS W' q' hP)
   rw [Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
@@ -390,9 +392,9 @@ theorem points_cover_of_isLocallySurjective_sigma_desc
   have hfp : IsFppfCovering E₀ := B.isFppfCovering_of_isCovering hE
   let E₁ := (E.map (Over.forget (B.obj hS))).map B.inclusion
   have hfp' : E₁.presieve₀ ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj T.left) := by
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj T.left) := by
     simpa [E₁, E₀, IsFppfCovering, PreZeroHypercover.map] using hfp
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff E₁).mp hfp'
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff E₁).mp hfp'
   let y₀ : (BigFppfOver.toScheme B S hS).obj T :=
     IsLocalRing.closedPoint p.carrier
   obtain ⟨j₁, z, hz⟩ := hdata.1 y₀
@@ -534,7 +536,7 @@ theorem isCovering_iff_iSup_openSubspacesOrderIso
         obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hp
         obtain ⟨q, hq⟩ := Set.mem_range.mp hi
         obtain ⟨v, -, hv₂⟩ := exists_point_of_isPullback_presheaf B S hS
-          (hV i).1 (E.2.X i).property.1 hG hF (Subfunctor.isPullback_preimage G.ι (W i)) q p hq
+          (hV i).1 (E.2.X i).property.1 hG hF (CategoryTheory.Subfunctor.isPullback_preimage G.ι (W i)) q p hq
         exact Set.mem_iUnion.mpr ⟨i, Set.mem_range.mpr ⟨v, hv₂⟩⟩
   let e := openSubspacesOrderIso B S hS F hF
   have he_i (i : E.2.I₀) : (e (E.2.X i) : Set (points B S hS F)) =
@@ -616,3 +618,4 @@ theorem surjective_pointsMap_of_isLocallySurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,19 +28,21 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 * `representedZariskiModulePullback_exact_representedZariskiPullbackExact`: `ε^*` is exact.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasWeakSheafify_ringedTopos_J
 attribute [local instance] AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_ringedTopos_J
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- The direct image of sheaves of sets along the equivalence of small étale sites is an
 equivalence. -/
@@ -92,14 +94,14 @@ theorem representedSmallEtaleRingedToposHom_pullbackModules_exact_representedZar
 abbrev representedZariskiModulePullbackRepresentedZariskiPullbackExact :=
   Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
     (X := smallEtaleRingedTopos B S hS (representedSpace U))
-    (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U).toModulesHom
 
 /-- `ε_* : Mod(𝒪_X) ⥤ Mod(𝒪_{X_0})`, the direct image of sheaves of modules along
 `AlgebraicGeometry.Space.representedZariskiRingedToposHomRepresentedZariskiRingedToposHom`. -/
 abbrev representedZariskiModulePushforwardRepresentedZariskiPullbackExact :=
   RingedToposHom.pushforwardModules (X := smallEtaleRingedTopos B S hS (representedSpace U))
-    (Y := (representedSchemeRepresentedZariskiRingedToposHom B S hS U).zariskiRingedTopos)
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedTopos (representedSchemeRepresentedZariskiRingedToposHom B S hS U)))
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom B S hS U)
 
 /-- **`ε^*` is exact.**  It is the pullback along `ε_0 = id_{small, étale, Zar}`, exact by
@@ -107,22 +109,22 @@ Stacks 08H8, followed by the pullback along the equivalence of small étale site
 theorem representedZariskiModulePullback_exact_representedZariskiPullbackExact :
     exactFunctor _ _
       (representedZariskiModulePullbackRepresentedZariskiPullbackExact B S hS U) := by
-  have h₀ := _root_.AlgebraicGeometry.SmallEtale.exactFunctor_pullbackModules_toZariski
+  have h₀ := SmallEtale.exactFunctor_pullbackModules_toZariski
     (associatedBigEtaleSite B) (representedSchemeRepresentedZariskiRingedToposHom B S hS U)
     U.left.property
   have h₁ :=
     representedSmallEtaleRingedToposHom_pullbackModules_exact_representedZariskiPullbackExact
       B S hS U
   have h := RingedToposHom.pullbackModules_eq_pullbackModules_toRingedToposModulesHom
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
+    (SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property)
-  rw [_root_.AlgebraicGeometry.SmallEtale.toZariskiModulePullback, ← h] at h₀
+  rw [SmallEtale.toZariskiModulePullback, ← h] at h₀
   rw [exactFunctor_iff] at h₀ h₁ ⊢
   obtain ⟨_, _⟩ := h₀
   obtain ⟨_, _⟩ := h₁
   let e := RingedToposHom.pullbackModulesCompIso
     (representedSmallEtaleRingedToposHomRepresentedZariskiRingedToposHom B S hS U)
-    (_root_.AlgebraicGeometry.SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
+    (SmallEtale.toZariskiAbstractRingedToposHom (associatedBigEtaleSite B)
       (representedSchemeRepresentedZariskiRingedToposHom B S hS U) U.left.property)
   exact ⟨preservesFiniteLimits_of_natIso e.symm, preservesFiniteColimits_of_natIso e.symm⟩
 
@@ -132,10 +134,10 @@ def representedZariskiSectionsComparisonRepresentedZariskiPullbackExact
     (W : (representedSchemeRepresentedZariskiRingedToposHom B S hS U).Opens) :
     (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
           B S hS U).toToposHom.pushforward ⋙
-        Sheaf.sectionsFunctor
+        CategoryTheory.Sheaf.sectionsFunctor
           (Opens.grothendieckTopology ↥(representedSchemeRepresentedZariskiRingedToposHom B S hS U))
           (Opposite.op W) ⟶
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS (yoneda.obj U))
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS (yoneda.obj U))
         (Opposite.op ((representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom
           B S hS U).obj W)) where
   app _ := 𝟙 _
@@ -147,15 +149,15 @@ instance preservesFiniteProducts_representedZariski_pushforward_comp_sections_pu
     PreservesFiniteProducts
       ((representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
           B S hS U).toToposHom.pushforward ⋙
-        Sheaf.sectionsFunctor
+        CategoryTheory.Sheaf.sectionsFunctor
           (Opens.grothendieckTopology ↥(representedSchemeRepresentedZariskiRingedToposHom B S hS U))
           (Opposite.op W)) :=
   haveI := (representedZariskiRingedToposHomRepresentedZariskiRingedToposHom
     B S hS U).toToposHom.adj.rightAdjoint_preservesLimits
-  haveI h : PreservesFiniteProducts (Sheaf.sectionsFunctor.{u}
+  haveI h : PreservesFiniteProducts (CategoryTheory.Sheaf.sectionsFunctor.{u}
       (Opens.grothendieckTopology ↥(representedSchemeRepresentedZariskiRingedToposHom B S hS U))
       (Opposite.op W)) := by
-    delta Sheaf.sectionsFunctor
+    delta CategoryTheory.Sheaf.sectionsFunctor
     infer_instance
   @comp_preservesFiniteProducts _ _ _ _ _ _ _ _ inferInstance h
 
@@ -164,8 +166,8 @@ instance preservesFiniteProducts_representedZariski_pushforward_comp_sections_pu
 def representedZariskiPushforwardEvaluationIsoRepresentedZariskiPullbackExact
     (W : (representedSchemeRepresentedZariskiRingedToposHom B S hS U).Opens) :
     representedZariskiModulePushforwardRepresentedZariskiPullbackExact B S hS U ⋙
-        SheafOfModules.evaluation _ (Opposite.op W) ⋙ forget₂ _ AddCommGrpCat.{u} ≅
-      SheafOfModules.evaluation _
+        _root_.SheafOfModules.evaluation _ (Opposite.op W) ⋙ forget₂ _ AddCommGrpCat.{u} ≅
+      _root_.SheafOfModules.evaluation _
           (Opposite.op ((representedSchemeOpensToSmallEtaleRepresentedZariskiRingedToposHom
             B S hS U).obj W)) ⋙
         forget₂ _ AddCommGrpCat.{u} :=
@@ -174,8 +176,10 @@ def representedZariskiPushforwardEvaluationIsoRepresentedZariskiPullbackExact
       invFun := id
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl
-      map_add' := fun x y => Sheaf.app_moduleAddObj _ M
+      map_add' := fun x y => CategoryTheory.Sheaf.app_moduleAddObj _ M
         (representedZariskiSectionsComparisonRepresentedZariskiPullbackExact B S hS U W) x y })
     (fun _ => rfl)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

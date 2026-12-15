@@ -57,9 +57,10 @@ universal property is obtained.
   and its derived functor.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -109,7 +110,7 @@ theorem derivedTensorFunctor_comp_derivedRestriction_isLeftDerivedFunctor (ψ : 
           (derivedRestriction ψ)).inv ≫
         Functor.whiskerRight (derivedTensorFunctorCounit N) (derivedRestriction ψ))
       (quasiIsomorphisms' A) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions
     (quasiIsomorphisms' A) (acyclic' A).leftOrthogonal
     (exists_quasiIso_leftOrthogonal_acyclic_homotopy A)
     (tensorFunctorToDerivedCategory N)
@@ -139,3 +140,4 @@ def derivedTensorFunctorRestrictRightIso (ψ : C.Hom S) (N : Bimodule A S) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

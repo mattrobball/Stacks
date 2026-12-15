@@ -49,8 +49,8 @@ open Stacks.ModuleSkyscraper (modulesStalkFunctor)
 open Stacks.AlgebraicGeometry.SectionLocusAffine (IsStalkColimit isStalkColimitOfIsColimit
   specRes stalkLocus)
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-  [F.IsCoherent] (s : F.sections)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+  [(Root.SheafOfModules.IsCoherent F)] (s : F.sections)
   [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen X F s).toScheme]
 
 /-- At `0` the trivialization `ℱ^{[n]}|_U ≅ 𝒪_U` is the canonical isomorphism

@@ -46,15 +46,17 @@ of `O ⟶ B`, and the pairs `(0, b)` among them are exactly the cocycles `b` of 
 * [Stacks Project, Tag 0FU2](https://stacks.math.columbia.edu/tag/0FU2)
 * [Stacks Project, Tag 0FU1](https://stacks.math.columbia.edu/tag/0FU1)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -222,9 +224,9 @@ theorem algPair_condition (φ : K ⟶ L) (n : ℤ) :
 /-- **The defining condition of a boundary pair, on sections**: the differential of its primitive
 component is the image of its cocycle component. -/
 theorem algPairPrimitive_d (φ : K ⟶ L) (n : ℤ) (V : Cᵒᵖ) (y : (algPairObj φ n).val.obj V) :
-    homSections (L.d n (n + 1)) V (homSections (algPairPrimitive φ n) V y) =
-      homSections (φ.f (n + 1)) V
-        (homSections (K.iCycles (n + 1)) V (homSections (algPairCycle φ n) V y)) := by
+    Root.SheafOfModules.homSections (L.d n (n + 1)) V (Root.SheafOfModules.homSections (algPairPrimitive φ n) V y) =
+      Root.SheafOfModules.homSections (φ.f (n + 1)) V
+        (Root.SheafOfModules.homSections (K.iCycles (n + 1)) V (Root.SheafOfModules.homSections (algPairCycle φ n) V y)) := by
   have hmor : algPairPrimitive φ n ≫ L.d n (n + 1)
       = algPairCycle φ n ≫ K.iCycles (n + 1) ≫ φ.f (n + 1) := by
     rw [← HomologicalComplex.cyclesMap_i φ (n + 1), ← Category.assoc,
@@ -235,10 +237,10 @@ theorem algPairPrimitive_d (φ : K ⟶ L) (n : ℤ) (V : Cᵒᵖ) (y : (algPairO
 product are the compatible pairs of sections. -/
 theorem exists_algPair_section (φ : K ⟶ L) (n : ℤ) (V : Cᵒᵖ) (ξ : (K.cycles (n + 1)).val.obj V)
     (b : (L.X n).val.obj V)
-    (h : homSections (HomologicalComplex.cyclesMap φ (n + 1)) V ξ =
-      homSections (L.toCycles n (n + 1)) V b) :
-    ∃ y : (algPairObj φ n).val.obj V, homSections (algPairCycle φ n) V y = ξ ∧
-      homSections (algPairPrimitive φ n) V y = b := by
+    (h : Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap φ (n + 1)) V ξ =
+      Root.SheafOfModules.homSections (L.toCycles n (n + 1)) V b) :
+    ∃ y : (algPairObj φ n).val.obj V, Root.SheafOfModules.homSections (algPairCycle φ n) V y = ξ ∧
+      Root.SheafOfModules.homSections (algPairPrimitive φ n) V y = b := by
   let E := SheafOfModules.forget.{m} R ⋙ PresheafOfModules.evaluation R.obj V ⋙
     CategoryTheory.forget (ModuleCat.{m} (R.obj.obj V))
   have hl : IsLimit (PullbackCone.mk (E.map (algPairCycle φ n)) (E.map (algPairPrimitive φ n))
@@ -492,13 +494,13 @@ noncomputable abbrev pairs : SheafOfGradedSets.{t} J :=
 than the pair. -/
 noncomputable abbrev pairCycle {U : Cᵒᵖ} (y : s.pairs.Index U) :
     (algPiece (Osharp := Osharp) s.F (y.1 + 1)).val.obj U :=
-  homSections (algPairCycle s.φ.toHomologicalComplex y.1 ≫ s.A.complex.iCycles (y.1 + 1)) U
+  Root.SheafOfModules.homSections (algPairCycle s.φ.toHomologicalComplex y.1 ≫ s.A.complex.iCycles (y.1 + 1)) U
     (familyPair y)
 
 /-- The primitive component of a boundary pair: a section of `B` of the degree of the pair. -/
 noncomputable abbrev pairPrimitive {U : Cᵒᵖ} (y : s.pairs.Index U) :
     (B.complex.X y.1).val.obj U :=
-  homSections (algPairPrimitive s.φ.toHomologicalComplex y.1) U (familyPair y)
+  Root.SheafOfModules.homSections (algPairPrimitive s.φ.toHomologicalComplex y.1) U (familyPair y)
 
 /-- The cocycle component of a restricted boundary pair is the restriction of its cocycle
 component. -/
@@ -908,3 +910,4 @@ end Global
 end SheafOfModules
 
 end
+end Stacks

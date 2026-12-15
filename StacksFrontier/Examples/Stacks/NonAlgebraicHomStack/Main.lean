@@ -75,7 +75,7 @@ same.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open Deformation.Artin AlgebraicGeometry.Stack
+open _root_.Stacks.Deformation.Artin _root_.Stacks.AlgebraicGeometry.Stack
 
 universe w u
 
@@ -84,8 +84,8 @@ namespace Stacks.Examples.NonAlgebraicHomStack.Situation
 variable {k : Type u} [Field k] (sit : Situation k)
 
 /-- The thickening `Spec (k⟦t⟧ / (t)) ⟶ Spec k⟦t⟧` maps every point to the closed point. -/
-theorem adicThickeningι_zero_apply (y : adicThickening (PowerSeries k) (uniformizer k) 0) :
-    adicThickeningι (PowerSeries k) (uniformizer k) 0 y = closedPoint (PowerSeries k) := by
+theorem adicThickeningι_zero_apply (y : AlgebraicGeometry.adicThickening (PowerSeries k) (uniformizer k) 0) :
+    AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) 0 y = closedPoint (PowerSeries k) := by
   apply PrimeSpectrum.ext
   change Ideal.comap (Ideal.Quotient.mk (uniformizer k ^ (0 + 1))) y.asIdeal =
     maximalIdeal (PowerSeries k)
@@ -102,8 +102,8 @@ theorem adicThickeningι_zero_apply (y : adicThickening (PowerSeries k) (uniform
 subspace of the fibre of `f` over the closed point of `S`, which has dimension one. -/
 theorem topologicalKrullDim_specialFibre_le_one :
     topologicalKrullDim (thickening sit.f 0) ≤ 1 := by
-  have : IsClosedImmersion (adicThickeningι (PowerSeries k) (uniformizer k) 0) := by
-    unfold adicThickeningι
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.adicThickeningι (PowerSeries k) (uniformizer k) 0) := by
+    unfold AlgebraicGeometry.adicThickeningι
     exact IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   let s : base k := closedPoint (PowerSeries k)
   have hmem : ∀ x : thickening sit.f 0, thickeningToTotal sit.f 0 x ∈ sit.f ⁻¹' {s} := by
@@ -118,15 +118,15 @@ theorem topologicalKrullDim_specialFibre_le_one :
         (IsHomeomorph.topologicalKrullDim_eq _ (sit.f.fiberHomeo s).isHomeomorph).symm
     _ = 1 := sit.dim_fiber s
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (base k))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k))
 
 /-- **`H¹(X, A) ⟶ lim H¹(Xₙ, A)` is not surjective**, in the situation of Section 0AF8: the source's
 reduction of Stacks 0AFB, with its three inputs `H¹(X, A)` torsion (Stacks 0AF9 and 0AFA),
 `H¹(X_{n+1}, A) ⟶ H¹(Xₙ, A)` surjective (part (b)) and `H¹(X₀, A)` not torsion (part (a)) all
 proved. -/
 theorem not_surjective_toCompatibleSystems
-    [HasSheafify (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})] :
+    [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})] :
     ¬ Function.Surjective (toCompatibleSystems B hS sit.f (sit.contains_X hS)
       (sit.contains_thickening hS) (sit.pointsSheafA B hS (sit.contains_abelianScheme hS))) := by
   have := sit.isIntegral
@@ -143,7 +143,7 @@ theorem not_surjective_toCompatibleSystems
 /-- The Hom-stack `Mor_S(X, 𝒵)` into the small model `𝒵` of `[S/A]`
 (`Stacks.Examples.NonAlgebraicHomStack.Situation.classifyingStackModel`), which is equivalent over
 the site to `Mor_S(X, [S/A])`. -/
-abbrev homStackModel : BasedCategory.{u, u + 1} (BigFppfOver B (base k) hS) :=
+abbrev homStackModel : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B (base k) hS) :=
   homStack (totalObj B hS sit.f (sit.contains_X hS))
     (sit.classifyingStackModel B hS (sit.contains_abelianScheme hS))
 
@@ -162,8 +162,8 @@ theorem exists_not_restriction_homStack :
         ¬ ∀ n, (sit.homStackModel B hS).p.IsHomLift
           (restrictionToBase B (base k) hS (powerSeriesFormalBase k) hS
             (powerSeriesFormalBase_contains B hS) n) (r n) := by
-  let _hsh := BigFppfOver.hasSheafify_abelian B (base k) hS
-  let _hext := BigFppfOver.hasExt_abelian B (base k) hS
+  let _hsh := AlgebraicGeometry.BigFppfOver.hasSheafify_abelian B (base k) hS
+  let _hext := AlgebraicGeometry.BigFppfOver.hasExt_abelian B (base k) hS
   exact NonAlgebraicHomStack.exists_not_restriction_homStack B hS sit.f (sit.contains_X hS)
     (sit.contains_thickening hS) _ _
     (sit.isFiberedInGroupoids_classifyingStackModel B hS (sit.contains_abelianScheme hS))
@@ -175,9 +175,9 @@ theorem exists_not_restriction_homStack :
 object which is not effective (the proof of Stacks 0AFB),
 while every formal object of an algebraic stack is effective (Stacks 07X8). -/
 theorem not_isAlgebraicStack_homStack :
-    ¬ Stack.IsAlgebraicStack.{u, w} B (base k) hS (sit.homStackModel B hS) := by
-  let _hsh := BigFppfOver.hasSheafify_abelian B (base k) hS
-  let _hext := BigFppfOver.hasExt_abelian B (base k) hS
+    ¬ IsAlgebraicStack.{u, w} B (base k) hS (sit.homStackModel B hS) := by
+  let _hsh := AlgebraicGeometry.BigFppfOver.hasSheafify_abelian B (base k) hS
+  let _hext := AlgebraicGeometry.BigFppfOver.hasExt_abelian B (base k) hS
   exact NonAlgebraicHomStack.not_isAlgebraicStack_homStack B hS sit.f (sit.contains_X hS)
     (sit.contains_thickening hS) _ _
     (sit.isFiberedInGroupoids_classifyingStackModel B hS (sit.contains_abelianScheme hS))
@@ -188,15 +188,15 @@ theorem not_isAlgebraicStack_homStack :
 
 /-- The Hom-stack `𝒳 = Mor_S(X, [S/A])` of Section 0AF8, with `[S/A]` the quotient stack
 `AlgebraicGeometry.Stack.classifyingStackOfGroupScheme` of the trivial action of `A` on `S`. -/
-abbrev homStackClassifyingStack : BasedCategory (BigFppfOver B (base k) hS) :=
+abbrev homStackClassifyingStack : BasedCategory (AlgebraicGeometry.BigFppfOver B (base k) hS) :=
   homStack (totalObj B hS sit.f (sit.contains_X hS))
-    (Stack.classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme
+    (classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme
       (sit.contains_abelianScheme hS))
 
 /-- The quotient stack `[S/A]` is fibred in groupoids. -/
 theorem isFiberedInGroupoids_classifyingStack :
-    (Stack.classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme
-      (sit.contains_abelianScheme hS)).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme
+      (sit.contains_abelianScheme hS)).p) :=
   StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
     (sit.classifyingStackModelEquivalenceOver B hS (sit.contains_abelianScheme hS)).symm
     (sit.isFiberedInGroupoids_classifyingStackModel B hS (sit.contains_abelianScheme hS))
@@ -228,8 +228,8 @@ theorem exists_not_restriction_homStackClassifyingStack :
         ¬ ∀ n, (sit.homStackClassifyingStack B hS).p.IsHomLift
           (restrictionToBase B (base k) hS (powerSeriesFormalBase k) hS
             (powerSeriesFormalBase_contains B hS) n) (r n) := by
-  let _hsh := BigFppfOver.hasSheafify_abelian B (base k) hS
-  let _hext := BigFppfOver.hasExt_abelian B (base k) hS
+  let _hsh := AlgebraicGeometry.BigFppfOver.hasSheafify_abelian B (base k) hS
+  let _hext := AlgebraicGeometry.BigFppfOver.hasExt_abelian B (base k) hS
   let hA := sit.contains_abelianScheme hS
   let e := sit.classifyingStackModelEquivalenceOver B hS hA
   have := e.isEquivalence_inv_functor
@@ -260,10 +260,10 @@ is invariant under equivalence over the site (Stacks 03YQ). -/
   action of A on S. Derived from the proof of 0AFB and from Stacks 07X8 as proved in this \
   library (Deformation.Artin.isEquivalence_approximationFunctor_algebraicStacks)"]
 theorem not_isAlgebraicStack_homStackClassifyingStack :
-    ¬ Stack.IsAlgebraicStack.{u, w} B (base k) hS (sit.homStackClassifyingStack B hS) :=
+    ¬ IsAlgebraicStack.{u, w} B (base k) hS (sit.homStackClassifyingStack B hS) :=
   fun h => sit.not_isAlgebraicStack_homStack B hS
-    (Stack.isAlgebraicStack_of_equivalenceOver B (base k) hS
-      (BasedCategory.basePullbackEquivalenceOver _
+    (isAlgebraicStack_of_equivalenceOver B (base k) hS
+      (CategoryTheory.BasedCategory.basePullbackEquivalenceOver _
         (sit.classifyingStackModelEquivalenceOver B hS (sit.contains_abelianScheme hS)).symm) h)
 
 end Stacks.Examples.NonAlgebraicHomStack.Situation

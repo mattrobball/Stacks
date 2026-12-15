@@ -73,6 +73,7 @@ carrier of `M âŠ—_A N` lives in the maximum of the two module universes, as `M â
 * [Stacks Project, Tag 09LL](https://stacks.math.columbia.edu/tag/09LL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -295,3 +296,4 @@ end BalancedTensorProduct
 end StacksDraft
 
 end
+end Stacks

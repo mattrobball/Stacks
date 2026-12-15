@@ -26,19 +26,21 @@ tails and no rational bridges, then `p` is a stable family of curves of genus `g
 * `AlgebraicGeometry.isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre of `p : Y ⟶ S` over `s ∈ S` is a stable curve of genus `g` over `κ(s)`: its global
 functions are `κ(s)`, its genus is `g`, it has genus at least two and neither a rational tail nor
 a rational bridge. -/
-abbrev IsStableFibreOfGenus (g : ℕ) {Y S : Scheme.{u}} (p : Y ⟶ S) (s : S) : Prop :=
-  IsIso ((Scheme.ΓSpecIso (S.residueField s)).inv ≫ (p.fiberToSpecResidueField s).appTop) ∧
+abbrev IsStableFibreOfGenus (g : ℕ) {Y S : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ S) (s : S) : Prop :=
+  IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).inv ≫ (p.fiberToSpecResidueField s).appTop) ∧
     HasGenusTwoNoRationalTailNoRationalBridge (S.residueField s) (p.fiberToSpecResidueField s) ∧
     genus (p.fiberToSpecResidueField s) = g
 
@@ -47,17 +49,17 @@ presentation `p : Y ⟶ S`, at-worst-nodal of relative dimension one, onto a red
 Noetherian scheme `S` of the site, all of whose fibres are stable curves of genus `g`, is a stable
 family of curves of genus `g`. -/
 theorem isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) {Y S : Scheme.{u}} (p : Y ⟶ S) (hS : B.Contains S)
-    [IsReduced S] [IsLocallyNoetherian S] [IsProper p] [Flat p] [LocallyOfFinitePresentation p]
+    (hZ : B.Contains integerBase) {Y S : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ S) (hS : B.Contains S)
+    [AlgebraicGeometry.IsReduced S] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper p] [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFinitePresentation p]
     (hnodal : IsAtWorstNodalOfRelativeDimensionOne p) (g : ℕ)
     (hfib : ∀ s : S, IsStableFibreOfGenus g p s) :
     IsStableFamilyOfSchemesOfGenus B hZ g p hS := by
   -- the fibres are geometrically connected (Stacks 0FD1 at a fibre)
-  have hgc : GeometricallyConnected p :=
-    ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun s =>
+  have hgc : AlgebraicGeometry.GeometricallyConnected p :=
+    ⟨AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField.mpr fun s =>
       have := (hfib s).1
       have : IsIso (p.fiberToSpecResidueField s).appTop :=
-        IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (S.residueField s)).inv _
+        IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).inv _
       (Stacks.AlgebraicGeometry.geometricallyConnected_fiberToSpecResidueField_of_isIso_appTop p s
         inferInstance).geometrically_connectedSpace⟩
   -- (a) the fibres have dimension one
@@ -65,7 +67,7 @@ theorem isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus (B : BigFp
     rw [hnodal.1.2 y]
     rfl
   have hY := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact p hS
-  refine ⟨‹Flat p›, ‹IsProper p›, ‹LocallyOfFinitePresentation p›, hdim, ?_⟩
+  refine ⟨‹AlgebraicGeometry.Flat p›, ‹AlgebraicGeometry.IsProper p›, ‹AlgebraicGeometry.LocallyOfFinitePresentation p›, hdim, ?_⟩
   refine ⟨⟨⟨?_, ?_⟩, fun pt => ?_⟩, ?_⟩
   · -- (b) nodality on every étale chart
     exact (Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
@@ -98,3 +100,4 @@ theorem isStableFamilyOfSchemesOfGenus_of_forall_isStableFibreOfGenus (B : BigFp
 end AlgebraicGeometry
 
 end
+end Stacks

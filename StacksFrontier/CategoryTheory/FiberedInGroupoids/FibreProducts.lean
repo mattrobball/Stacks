@@ -68,11 +68,13 @@ Fibre products are expressed with `CategoryTheory.IsPullback` and
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {S : Type u₂} [Category.{v₂} S]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {S : Type u₂} [CategoryTheory.Category.{v₂} S]
 
 /-- Two morphisms into the source of a strongly Cartesian morphism `φ` with the same image under
 `p` are equal as soon as their composites with `φ` are. -/
@@ -80,18 +82,18 @@ private theorem eq_of_map_eq_of_comp_eq (p : S ⥤ C) {a b : S} (φ : a ⟶ b)
     [p.IsStronglyCartesian (p.map φ) φ] {T : S} {u u' : T ⟶ a} (hmap : p.map u' = p.map u)
     (h : u ≫ φ = u' ≫ φ) : u = u' := by
   have : p.IsHomLift (p.map u) u' := by rw [← hmap]; infer_instance
-  exact IsStronglyCartesian.ext p (p.map φ) φ (p.map u) h
+  exact CategoryTheory.Functor.IsStronglyCartesian.ext p (p.map φ) φ (p.map u) h
 
 /-- A category fibred in groupoids reflects fibre products: a commuting square of `S` whose
 image under `p` is a pullback square of `C` is itself a pullback square. -/
 theorem IsFiberedInGroupoids.isPullback_of_map_isPullback {p : S ⥤ C}
-    (hp : p.IsFiberedInGroupoids) {w x y z : S} {pr₁ : w ⟶ x} {pr₂ : w ⟶ z}
+    (hp : (IsFiberedInGroupoids p)) {w x y z : S} {pr₁ : w ⟶ x} {pr₂ : w ⟶ z}
     {gx : x ⟶ y} {gz : z ⟶ y} (hw : pr₁ ≫ gx = pr₂ ≫ gz)
-    (hC : IsPullback (p.map pr₁) (p.map pr₂) (p.map gx) (p.map gz)) :
-    IsPullback pr₁ pr₂ gx gz := by
+    (hC : CategoryTheory.IsPullback (p.map pr₁) (p.map pr₂) (p.map gx) (p.map gz)) :
+    CategoryTheory.IsPullback pr₁ pr₂ gx gz := by
   have := hp.isStronglyCartesian pr₁
   have := hp.isStronglyCartesian gz
-  refine IsPullback.mk' hw ?_ ?_
+  refine CategoryTheory.IsPullback.mk' hw ?_ ?_
   · intro T u u' h₁ h₂
     have hmap : p.map u' = p.map u := hC.hom_ext
       (by rw [← p.map_comp, ← p.map_comp, h₁]) (by rw [← p.map_comp, ← p.map_comp, h₂])
@@ -101,27 +103,27 @@ theorem IsFiberedInGroupoids.isPullback_of_map_isPullback {p : S ⥤ C}
       (hC.lift (p.map α) (p.map β) (by rw [← p.map_comp, ← p.map_comp, hαβ]))
       (hC.lift_fst _ _ _)
     exact ⟨h, hhcomp, eq_of_map_eq_of_comp_eq p gz (by rw [p.map_comp, hhmap, hC.lift_snd])
-      (by rw [Category.assoc, ← hw, ← Category.assoc, hhcomp, hαβ])⟩
+      (by rw [CategoryTheory.Category.assoc, ← hw, ← CategoryTheory.Category.assoc, hhcomp, hαβ])⟩
 
 /-- If the fibre product of `p.map gx` and `p.map gz` exists in `C`, then `gx` and `gz` have a
 fibre product in `S` whose image under `p` is a fibre product in `C`. -/
 private theorem IsFiberedInGroupoids.exists_isPullback
-    (p : S ⥤ C) (hp : p.IsFiberedInGroupoids)
+    (p : S ⥤ C) (hp : (IsFiberedInGroupoids p))
     {x y z : S} (gx : x ⟶ y) (gz : z ⟶ y)
-    [Limits.HasPullback (p.map gx) (p.map gz)] :
+    [CategoryTheory.Limits.HasPullback (p.map gx) (p.map gz)] :
     ∃ (w : S) (pr1 : w ⟶ x) (pr2 : w ⟶ z),
-      IsPullback pr1 pr2 gx gz ∧
-      IsPullback (p.map pr1) (p.map pr2) (p.map gx) (p.map gz) := by
+      CategoryTheory.IsPullback pr1 pr2 gx gz ∧
+      CategoryTheory.IsPullback (p.map pr1) (p.map pr2) (p.map gx) (p.map gz) := by
   obtain ⟨W, fst, snd, hpb⟩ : ∃ (W : C) (fst : W ⟶ p.obj x) (snd : W ⟶ p.obj z),
-      IsPullback fst snd (p.map gx) (p.map gz) :=
-    ⟨_, _, _, IsPullback.of_hasPullback _ _⟩
+      CategoryTheory.IsPullback fst snd (p.map gx) (p.map gz) :=
+    ⟨_, _, _, CategoryTheory.IsPullback.of_hasPullback _ _⟩
   obtain ⟨w, a, hlift⟩ := hp.exists_lift fst x rfl
   have := hlift
-  obtain rfl : p.obj w = W := IsHomLift.domain_eq p fst a
-  obtain rfl : fst = p.map a := by simpa using IsHomLift.fac p fst a
+  obtain rfl : p.obj w = W := CategoryTheory.IsHomLift.domain_eq p fst a
+  obtain rfl : fst = p.map a := by simpa using CategoryTheory.IsHomLift.fac p fst a
   obtain ⟨pr2, ⟨hpr2map, hpr2comp⟩, -⟩ :=
     hp.unique_lift gz (a ≫ gx) snd (by rw [p.map_comp]; exact hpb.w.symm)
-  have hC : IsPullback (p.map a) (p.map pr2) (p.map gx) (p.map gz) := by
+  have hC : CategoryTheory.IsPullback (p.map a) (p.map pr2) (p.map gx) (p.map gz) := by
     rw [hpr2map]; exact hpb
   exact ⟨w, a, pr2, hp.isPullback_of_map_isPullback hpr2comp.symm hC, hC⟩
 
@@ -130,10 +132,10 @@ the fibre product of `p.map gx` and `p.map gz` exists in `C`, then the fibre pro
 `gz` exists in `S`. -/
 @[stacks 06N6 "(1)"]
 theorem IsFiberedInGroupoids.hasPullback
-    (p : S ⥤ C) (hp : p.IsFiberedInGroupoids)
+    (p : S ⥤ C) (hp : (IsFiberedInGroupoids p))
     {x y z : S} (gx : x ⟶ y) (gz : z ⟶ y)
-    [Limits.HasPullback (p.map gx) (p.map gz)] :
-    Limits.HasPullback gx gz := by
+    [CategoryTheory.Limits.HasPullback (p.map gx) (p.map gz)] :
+    CategoryTheory.Limits.HasPullback gx gz := by
   obtain ⟨w, pr1, pr2, hS, -⟩ := IsFiberedInGroupoids.exists_isPullback p hp gx gz
   exact hS.hasPullback
 
@@ -143,20 +145,21 @@ projections `pr₁ : P ⟶ x`, `pr₂ : P ⟶ z`, the image `p.obj P` together w
 square of `S` to a pullback square of `C`. -/
 @[stacks 06N6 "(2)"]
 theorem IsFiberedInGroupoids.map_isPullback
-    (p : S ⥤ C) (hp : p.IsFiberedInGroupoids)
+    (p : S ⥤ C) (hp : (IsFiberedInGroupoids p))
     {x y z : S} (gx : x ⟶ y) (gz : z ⟶ y)
-    [Limits.HasPullback (p.map gx) (p.map gz)]
+    [CategoryTheory.Limits.HasPullback (p.map gx) (p.map gz)]
     {P : S} (pr₁ : P ⟶ x) (pr₂ : P ⟶ z)
-    (hP : IsPullback pr₁ pr₂ gx gz) :
-    IsPullback (p.map pr₁) (p.map pr₂) (p.map gx) (p.map gz) := by
+    (hP : CategoryTheory.IsPullback pr₁ pr₂ gx gz) :
+    CategoryTheory.IsPullback (p.map pr₁) (p.map pr₂) (p.map gx) (p.map gz) := by
   obtain ⟨w, pr1, pr2, hS, hSC⟩ := IsFiberedInGroupoids.exists_isPullback p hp gx gz
   set e : P ≅ w := hP.isoIsPullback x z hS
   have einv_fst : e.inv ≫ pr₁ = pr1 := hP.isoIsPullback_inv_fst x z hS
   have einv_snd : e.inv ≫ pr₂ = pr2 := hP.isoIsPullback_inv_snd x z hS
-  refine IsPullback.of_iso hSC (p.mapIso e).symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
+  refine CategoryTheory.IsPullback.of_iso hSC (p.mapIso e).symm (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _)
     ?_ ?_ ?_ ?_
   · simpa using (congrArg p.map einv_fst).symm
   · simpa using (congrArg p.map einv_snd).symm
   all_goals simp
 
 end CategoryTheory.Functor
+end Stacks

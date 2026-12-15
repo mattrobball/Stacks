@@ -63,15 +63,17 @@ resulting morphism of presheaves into a morphism of the site.
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 /-- **Over an affine étale chart of `X'`, a lift exists on an affine étale neighbourhood of
@@ -87,12 +89,12 @@ theorem exists_isChartLift_of_isAffine_at_point (p : X' ⟶ Bb) (q : Y ⟶ Bb)
     {Z : Subfunctor X'.obj} (a : Z.toFunctor ⟶ Y.obj)
     (hX : IsFirstOrderThickening C S hS X' Z) (ha : a ≫ q.hom = Z.ι ≫ p.hom)
     (hq : IsSmooth C S hS q.hom) (U' : SmallEtale C S hS X'.obj)
-    (hU' : IsAffine
+    (hU' : AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj U')))
     (x : (BigFppfOver.toScheme C S hS).obj ((SmallEtale.toOver C S hS X'.obj).obj U')) :
     ∃ (V' : SmallEtale C S hS X'.obj) (r : V' ⟶ U')
       (β : Y.obj.obj (op ((SmallEtale.toOver C S hS X'.obj).obj V'))),
-      IsAffine ((BigFppfOver.toScheme C S hS).obj
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj
           ((SmallEtale.toOver C S hS X'.obj).obj V')) ∧
         IsChartLift C S hS p q a V' (yonedaEquiv.symm β) ∧
         x ∈ Set.range ((BigFppfOver.toScheme C S hS).map
@@ -185,11 +187,11 @@ theorem exists_isChartLift_at_point (p : X' ⟶ Bb) (q : Y ⟶ Bb)
   -- An affine open neighbourhood of the point in the chart.
   obtain ⟨O, hO, hxO, -⟩ :=
     TopologicalSpace.Opens.isBasis_iff_nbhd.mp
-      (Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj
+      (AlgebraicGeometry.Scheme.isBasis_affineOpens ((BigFppfOver.toScheme C S hS).obj
         ((SmallEtale.toOver C S hS X'.obj).obj U')))
       (show x ∈ (⊤ : ((BigFppfOver.toScheme C S hS).obj
         ((SmallEtale.toOver C S hS X'.obj).obj U')).Opens) from trivial)
-  obtain ⟨x₀, hx₀⟩ := (Scheme.Opens.range_ι O).ge hxO
+  obtain ⟨x₀, hx₀⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι O).ge hxO
   obtain ⟨V', r₀, β, -, hlift, hmem⟩ :=
     exists_isChartLift_of_isAffine_at_point C S hS p q a hX ha hq
       (openChart C S hS X'.obj U' O) hO x₀
@@ -198,7 +200,7 @@ theorem exists_isChartLift_at_point (p : X' ⟶ Bb) (q : Y ⟶ Bb)
   refine ⟨y₀, ?_⟩
   rw [Functor.map_comp, Functor.map_comp,
     toScheme_map_toOver_map_openChartInclusion C S hS X'.obj U' O]
-  change (Scheme.Opens.ι O) ((BigFppfOver.toScheme C S hS).map
+  change (AlgebraicGeometry.Scheme.Opens.ι O) ((BigFppfOver.toScheme C S hS).map
     ((SmallEtale.toOver C S hS X'.obj).map r₀) y₀) = x
   rw [hy₀, hx₀]
 
@@ -232,3 +234,4 @@ theorem exists_isChartLift_ofArrows (p : X' ⟶ Bb) (q : Y ⟶ Bb)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

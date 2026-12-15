@@ -112,17 +112,19 @@ declared publicly here, since it occurs in the statements below.
 * [Stacks Project, Tag 0GVU](https://stacks.math.columbia.edu/tag/0GVU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points in the two value universes -/
 
@@ -329,7 +331,7 @@ end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -443,7 +445,7 @@ theorem isRepresentableThickeningULift_reducedSubspaceToCompletionAlong
     (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
       uliftFunctor.{u + 1}
   have _ : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hZc : Space.IsClosedSubspace B S hS
@@ -522,18 +524,18 @@ theorem isRepresentableThickeningULift_reducedSubspaceToCompletionAlong
     rw [Functor.map_comp]
     exact sq₂'.paste_vert sq₁
   refine ⟨b, H.map fst₂, snd₂ ≫ snd₁,
-    isPullback_of_comp_mono
+    CategoryTheory.isPullback_of_comp_mono
       (completionAlongInclusion i (liftedPointSet B S hS hXred₀ T)).hom
       (by rwa [← hcι]), ?_, ?_⟩
   · rw [Functor.map_comp]
-    have h1 : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd₂) := hci
-    have h2 : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd₁) := hth₁.1
+    have h1 : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd₂) := hci
+    have h2 : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd₁) := hth₁.1
     infer_instance
   · rw [Functor.map_comp]
     intro z
     obtain ⟨y, hy⟩ := hth₁.2 z
     obtain ⟨x, hx⟩ := hsurj y
-    exact ⟨x, by rw [Scheme.Hom.comp_apply, hx, hy]⟩
+    exact ⟨x, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hx, hy]⟩
 
 /-! ### The reduction of the completion -/
 
@@ -599,3 +601,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

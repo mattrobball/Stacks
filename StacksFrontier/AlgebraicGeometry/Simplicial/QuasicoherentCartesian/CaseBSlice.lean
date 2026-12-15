@@ -32,7 +32,8 @@ localized transition `h^*(M|_Q) ⟶ M|_c` for modules `M` on the total slice at 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -377,3 +378,4 @@ def sliceTransitionB :
   isIso_τ_app_unit := isIso_sliceTransitionModules_app_unit C P φ b
 
 end CategoryTheory.CocontinuousSimplicialSite.CartesianSlice
+end Stacks

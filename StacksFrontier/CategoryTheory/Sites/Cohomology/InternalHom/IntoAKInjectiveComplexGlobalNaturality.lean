@@ -51,9 +51,10 @@ greater universe generality.
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -187,3 +188,4 @@ theorem sheafHomGlobalHomotopyCategoryHom_eq_globalHomologyClassEquiv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

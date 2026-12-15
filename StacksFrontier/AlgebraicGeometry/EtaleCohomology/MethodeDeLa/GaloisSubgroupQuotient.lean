@@ -41,15 +41,17 @@ functor carries it to the orbit set of `P` on the fibre of `A`. Hence:
 * [Stacks Project, Tag 03SF](https://stacks.math.columbia.edu/tag/03SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PreGaloisCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PreGaloisCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (A : FiniteEtaleOver X) (P : Subgroup (Aut A))
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (A : FiniteEtaleOver X) (P : Subgroup (Aut A))
 
 /-- The action of a subgroup `P` of `Aut(A)` on `A`, as a diagram indexed by `P`. -/
 def galoisSubgroupDiagram : SingleObj P ⥤ FiniteEtaleOver X :=
@@ -201,7 +203,7 @@ theorem natCard_eq_natCard_orbitRel_mul_of_free {G α : Type*} [Group G] [MulAct
   rw [Nat.card_congr (MulAction.selfEquivSigmaOrbits G α), Nat.card_sigma]
   simp only [horb, Finset.sum_const, Finset.card_univ, smul_eq_mul, Nat.card_eq_fintype_card]
 
-variable [IsGalois A]
+variable [PreGaloisCategory.IsGalois A]
 
 /-- **The geometric fibres of `A/P` have cardinality the index of `P`.** -/
 theorem natCard_galoisSubgroupQuotient_fiber (x : GeometricPoint X) :
@@ -232,26 +234,26 @@ theorem isFiniteLocallyFreeOfRank_galoisSubgroupQuotient (x : GeometricPoint X) 
 section Covering
 
 /-- The projection `A ⟶ A/P` is étale. -/
-instance etale_galoisSubgroupQuotientπ_left : Etale (galoisSubgroupQuotientπ A P).left :=
-  MorphismProperty.of_postcomp @Etale (W' := @Etale) (galoisSubgroupQuotientπ A P).left
-    (galoisSubgroupQuotient A P).hom (inferInstanceAs (Etale (galoisSubgroupQuotient A P).hom))
+instance etale_galoisSubgroupQuotientπ_left : AlgebraicGeometry.Etale (galoisSubgroupQuotientπ A P).left :=
+  MorphismProperty.of_postcomp @AlgebraicGeometry.Etale (W' := @AlgebraicGeometry.Etale) (galoisSubgroupQuotientπ A P).left
+    (galoisSubgroupQuotient A P).hom (inferInstanceAs (AlgebraicGeometry.Etale (galoisSubgroupQuotient A P).hom))
     ((MorphismProperty.Over.w (galoisSubgroupQuotientπ A P)).symm ▸
-      inferInstanceAs (Etale A.hom))
+      inferInstanceAs (AlgebraicGeometry.Etale A.hom))
 
-omit [IsGalois A] in
+omit [PreGaloisCategory.IsGalois A] in
 /-- **The projection `A ⟶ A/P` is surjective.** -/
 theorem surjective_galoisSubgroupQuotientπ :
     Function.Surjective (galoisSubgroupQuotientπ A P).left.base := by
   intro t
   let T := galoisSubgroupQuotient A P
-  let x' := (T.left.algClosedPoint t).map T.hom
+  let x' := ((AlgebraicGeometry.Scheme.algClosedPoint T.left t)).map T.hom
   let tb : (finiteEtaleFiberFintypeFunctor X x').obj T :=
-    (⟨(T.left.algClosedPoint t).hom, rfl⟩ : finiteEtaleFiber x' T)
+    (⟨((AlgebraicGeometry.Scheme.algClosedPoint T.left t)).hom, rfl⟩ : finiteEtaleFiber x' T)
   obtain ⟨a, ha⟩ := exists_map_galoisSubgroupQuotientπ_eq A P x' tb
-  have ha' : a.val ≫ (galoisSubgroupQuotientπ A P).left = (T.left.algClosedPoint t).hom :=
+  have ha' : a.val ≫ (galoisSubgroupQuotientπ A P).left = ((AlgebraicGeometry.Scheme.algClosedPoint T.left t)).hom :=
     congrArg Subtype.val ha
   refine ⟨a.val.base default, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ha']
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ha']
   exact Scheme.algClosedPointHom_apply T.left t default
 
 variable [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X)
@@ -265,10 +267,10 @@ theorem irreducibleSpace_left_of_isGalois : IrreducibleSpace A.left :=
     inferInstanceAs (IrreducibleSpace X)
   irreducibleSpace_of_etale_of_isGeometricallyUnibranch (X := X) A.hom hX
 
-omit [IsGalois A] [IrreducibleSpace X] in
+omit [PreGaloisCategory.IsGalois A] [IrreducibleSpace X] in
 /-- **Two morphisms into `A` with the same composite to `A/P` differ by an element of `P` near
 every point.** -/
-theorem exists_mem_agreeLocus_galoisSubgroupQuotientπ {W : Scheme.{u}} (a b : W ⟶ A.left)
+theorem exists_mem_agreeLocus_galoisSubgroupQuotientπ {W : AlgebraicGeometry.Scheme.{u}} (a b : W ⟶ A.left)
     (hab : a ≫ (galoisSubgroupQuotientπ A P).left = b ≫ (galoisSubgroupQuotientπ A P).left)
     (w : W) :
     ∃ (p : P) (hw : (a ≫ (p : Aut A).asIso.hom.left) ≫ (galoisSubgroupQuotientπ A P).left =
@@ -278,19 +280,19 @@ theorem exists_mem_agreeLocus_galoisSubgroupQuotientπ {W : Scheme.{u}} (a b : W
     MorphismProperty.Over.w (galoisSubgroupQuotientπ A P)
   have hab' : a ≫ A.hom = b ≫ A.hom := by
     rw [← hw₀, ← Category.assoc, ← Category.assoc, hab]
-  let x' := (W.algClosedPoint w).map (a ≫ A.hom)
+  let x' := ((AlgebraicGeometry.Scheme.algClosedPoint W w)).map (a ≫ A.hom)
   let F := finiteEtaleFiberFintypeFunctor X x'
   let ea : F.obj A := fiberPointOfComp w a
-  let eb : F.obj A := (⟨(W.algClosedPoint w).hom ≫ b, by
+  let eb : F.obj A := (⟨((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b, by
       rw [Category.assoc, ← hab']; rfl⟩ : finiteEtaleFiber x' A)
   have hπ : F.map (galoisSubgroupQuotientπ A P) ea = F.map (galoisSubgroupQuotientπ A P) eb := by
     apply Subtype.ext
-    change ((W.algClosedPoint w).hom ≫ a) ≫ (galoisSubgroupQuotientπ A P).left =
-      ((W.algClosedPoint w).hom ≫ b) ≫ (galoisSubgroupQuotientπ A P).left
+    change (((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ a) ≫ (galoisSubgroupQuotientπ A P).left =
+      (((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b) ≫ (galoisSubgroupQuotientπ A P).left
     rw [Category.assoc, Category.assoc, hab]
   obtain ⟨p, hp⟩ := exists_smul_eq_of_map_galoisSubgroupQuotientπ_eq A P x' hπ
-  have hp' : (W.algClosedPoint w).hom ≫ a ≫ (p : Aut A).asIso.hom.left =
-      (W.algClosedPoint w).hom ≫ b := by
+  have hp' : ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ a ≫ (p : Aut A).asIso.hom.left =
+      ((AlgebraicGeometry.Scheme.algClosedPoint W w)).hom ≫ b := by
     rw [← finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp]
     exact congrArg Subtype.val hp
   have hw : (a ≫ (p : Aut A).asIso.hom.left) ≫ (galoisSubgroupQuotientπ A P).left =
@@ -306,7 +308,7 @@ theorem exists_mem_agreeLocus_galoisSubgroupQuotientπ {W : Scheme.{u}} (a b : W
 /-- **`A ⟶ A/P` is a Galois covering of `A/P` with group `P`**, for `X` irreducible and
 geometrically unibranch. -/
 def galoisSubgroupQuotientCovering : EtaleGaloisCovering (galoisSubgroupQuotient A P).left P where
-  cover := Scheme.Etale.mk (galoisSubgroupQuotientπ A P).left
+  cover := AlgebraicGeometry.Scheme.Etale.mk (galoisSubgroupQuotientπ A P).left
   act p := (p : Aut A).asIso.hom.left
   act_comp_hom p :=
     congrArg (fun f ↦ f.left) (hom_comp_galoisSubgroupQuotientπ A P p)
@@ -323,3 +325,4 @@ end Covering
 end AlgebraicGeometry
 
 end
+end Stacks

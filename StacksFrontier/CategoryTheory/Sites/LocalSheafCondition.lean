@@ -75,9 +75,10 @@ site and reading it through a second topology would only obscure it.
 * [Stacks Project, Tag 00ZB](https://stacks.math.columbia.edu/tag/00ZB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v u
 
@@ -86,6 +87,7 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 
 namespace Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 /-- **The `J`-sheaf condition at an object over `V`, from the `J.over V`-sheaf condition of the
 slice.**  If the restriction of `P` to the slice site `C/V` is a sheaf for the localized
@@ -95,11 +97,11 @@ topology `J.over V`, then for every object `A` of `C/V` and every `J`-covering s
 The sheaf condition for `S` matches, arrow by arrow, the sheaf condition on `C/V` at `A` for the
 transported sieve `(Sieve.overEquiv A).symm S`. -/
 public theorem isSheafFor_of_isSheaf_over {J : GrothendieckTopology C} {P : Cᵒᵖ ⥤ Type w}
-    {V : C} (h : IsSheaf (J.over V) ((Over.forget V).op ⋙ P)) (A : Over V)
+    {V : C} (h : CategoryTheory.Presieve.IsSheaf (J.over V) ((Over.forget V).op ⋙ P)) (A : Over V)
     {S : Sieve A.left} (hS : S ∈ J A.left) :
-    IsSheafFor P (S : Presieve A.left) := by
+    CategoryTheory.Presieve.IsSheafFor P (S : Presieve A.left) := by
   intro x hx
-  set x' : FamilyOfElements ((Over.forget V).op ⋙ P)
+  set x' : CategoryTheory.Presieve.FamilyOfElements ((Over.forget V).op ⋙ P)
       (((Sieve.overEquiv A).symm S : Sieve A) : Presieve A) :=
     fun _ g hg => x g.left ((Sieve.overEquiv_symm_iff S g).mp hg)
   have hx' : x'.Compatible := by
@@ -119,10 +121,10 @@ condition at the domain of every member of `T`.  Then `P` is a sheaf for `J`.
 
 `K ≤ J` is neither assumed nor used: the two topologies interact only through the hypotheses. -/
 public theorem isSheaf_of_locally_isSheafFor {J K : GrothendieckTopology C} {P : Cᵒᵖ ⥤ Type w}
-    (hK : IsSheaf K P)
+    (hK : CategoryTheory.Presieve.IsSheaf K P)
     (hloc : ∀ U : C, ∃ T : Sieve U, T ∈ K U ∧ ∀ ⦃W : C⦄ ⦃g : W ⟶ U⦄, T g →
-      ∀ {S : Sieve W}, S ∈ J W → IsSheafFor P (S : Presieve W)) :
-    IsSheaf J P := by
+      ∀ {S : Sieve W}, S ∈ J W → CategoryTheory.Presieve.IsSheafFor P (S : Presieve W)) :
+    CategoryTheory.Presieve.IsSheaf J P := by
   intro U R hR x hx
   obtain ⟨T, hTmem, hpt⟩ := hloc U
   have hpb : ∀ {V : C} (f : V ⟶ U), R.pullback f ∈ J V := fun f => J.pullback_stable f hR
@@ -136,7 +138,7 @@ public theorem isSheaf_of_locally_isSheafFor {J K : GrothendieckTopology C} {P :
   have hex : ∀ {V : C} {f : V ⟶ U}, T f →
       ∃! t : P.obj (op V), (x.pullback f).IsAmalgamation t :=
     fun {V f} hf => hpt hf (hpb f) (x.pullback f) (hx.pullback f)
-  set tfam : FamilyOfElements P (T : Presieve U) :=
+  set tfam : CategoryTheory.Presieve.FamilyOfElements P (T : Presieve U) :=
     fun _ f hf => (hex hf).exists.choose
   have htfam : ∀ {V : C} {f : V ⟶ U} (hf : T f),
       (x.pullback f).IsAmalgamation (tfam f hf) := fun hf => (hex hf).exists.choose_spec
@@ -146,7 +148,7 @@ public theorem isSheaf_of_locally_isSheafFor {J K : GrothendieckTopology C} {P :
     intro V W f hf a Z m hm
     have hm' : (R.pullback f) (m ≫ a) := by simpa using hm
     rw [← Functor.map_comp_apply, ← op_comp, htfam hf (m ≫ a) hm']
-    exact x.congr_arrow (Category.assoc m a f) _ _
+    exact (CategoryTheory.Presieve.FamilyOfElements.congr_arrow x (Category.assoc m a f) _ _)
   -- Hence the local amalgamations form a compatible family on `T`.
   have hcompat : tfam.Compatible := by
     intro V₁ V₂ Z g₁ g₂ f₁ f₂ h₁ h₂ hcomm
@@ -175,10 +177,10 @@ public theorem isSheaf_of_locally_isSheafFor {J K : GrothendieckTopology C} {P :
 `K`-covering sieve of each object is a sheaf for the localized topology `J.over V`, is a sheaf
 for `J`. -/
 public theorem isSheaf_of_locally_isSheaf_over {J K : GrothendieckTopology C} {P : Cᵒᵖ ⥤ Type w}
-    (hK : IsSheaf K P)
+    (hK : CategoryTheory.Presieve.IsSheaf K P)
     (hloc : ∀ U : C, ∃ T : Sieve U, T ∈ K U ∧
-      ∀ ⦃V : C⦄ ⦃f : V ⟶ U⦄, T f → IsSheaf (J.over V) ((Over.forget V).op ⋙ P)) :
-    IsSheaf J P := by
+      ∀ ⦃V : C⦄ ⦃f : V ⟶ U⦄, T f → CategoryTheory.Presieve.IsSheaf (J.over V) ((Over.forget V).op ⋙ P)) :
+    CategoryTheory.Presieve.IsSheaf J P := by
   refine isSheaf_of_locally_isSheafFor hK fun U => ?_
   obtain ⟨T, hTmem, hT⟩ := hloc U
   exact ⟨T, hTmem, fun {_W} {_g} hg _ hS =>
@@ -193,11 +195,11 @@ available at the `V i` only.
 A member of `Sieve.ofArrows V f` is an `a ≫ f i`, so the sheaf condition is needed at the
 domain of `a`; that is `isSheafFor_of_isSheaf_over` at the object `a` of the slice `C/(V i)`. -/
 public theorem isSheaf_of_locally_isSheaf_over_ofArrows {J K : GrothendieckTopology C}
-    {P : Cᵒᵖ ⥤ Type w} (hK : IsSheaf K P)
+    {P : Cᵒᵖ ⥤ Type w} (hK : CategoryTheory.Presieve.IsSheaf K P)
     (hloc : ∀ U : C, ∃ (I : Type*) (V : I → C) (f : ∀ i, V i ⟶ U),
       Sieve.ofArrows V f ∈ K U ∧
-        ∀ i, IsSheaf (J.over (V i)) ((Over.forget (V i)).op ⋙ P)) :
-    IsSheaf J P := by
+        ∀ i, CategoryTheory.Presieve.IsSheaf (J.over (V i)) ((Over.forget (V i)).op ⋙ P)) :
+    CategoryTheory.Presieve.IsSheaf J P := by
   refine isSheaf_of_locally_isSheafFor hK fun U => ?_
   obtain ⟨I, V, f, hmem, hT⟩ := hloc U
   refine ⟨Sieve.ofArrows V f, hmem, fun {W} {g} hg {S} hS => ?_⟩
@@ -207,6 +209,7 @@ public theorem isSheaf_of_locally_isSheaf_over_ofArrows {J K : GrothendieckTopol
 end Presieve
 
 namespace Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {A : Type*} [Category* A]
 
@@ -214,10 +217,10 @@ variable {A : Type*} [Category* A]
 category: the sheaf condition is the one of `CategoryTheory.Presieve` for every corepresentable
 presheaf of types, and the hypotheses are inherited by each of them. -/
 public theorem isSheaf_of_locally_isSheaf_over {J K : GrothendieckTopology C} {P : Cᵒᵖ ⥤ A}
-    (hK : IsSheaf K P)
+    (hK : CategoryTheory.Presheaf.IsSheaf K P)
     (hloc : ∀ U : C, ∃ T : Sieve U, T ∈ K U ∧
-      ∀ ⦃V : C⦄ ⦃f : V ⟶ U⦄, T f → IsSheaf (J.over V) ((Over.forget V).op ⋙ P)) :
-    IsSheaf J P := by
+      ∀ ⦃V : C⦄ ⦃f : V ⟶ U⦄, T f → CategoryTheory.Presheaf.IsSheaf (J.over V) ((Over.forget V).op ⋙ P)) :
+    CategoryTheory.Presheaf.IsSheaf J P := by
   intro E
   refine Presieve.isSheaf_of_locally_isSheaf_over (hK E) fun U => ?_
   obtain ⟨T, hTmem, hT⟩ := hloc U
@@ -226,11 +229,11 @@ public theorem isSheaf_of_locally_isSheaf_over {J K : GrothendieckTopology C} {P
 /-- **The sheaf condition for `J` is local for `K`** for a presheaf with values in an arbitrary
 category, with the local hypothesis given on a covering family. -/
 public theorem isSheaf_of_locally_isSheaf_over_ofArrows {J K : GrothendieckTopology C}
-    {P : Cᵒᵖ ⥤ A} (hK : IsSheaf K P)
+    {P : Cᵒᵖ ⥤ A} (hK : CategoryTheory.Presheaf.IsSheaf K P)
     (hloc : ∀ U : C, ∃ (I : Type*) (V : I → C) (f : ∀ i, V i ⟶ U),
       Sieve.ofArrows V f ∈ K U ∧
-        ∀ i, IsSheaf (J.over (V i)) ((Over.forget (V i)).op ⋙ P)) :
-    IsSheaf J P := by
+        ∀ i, CategoryTheory.Presheaf.IsSheaf (J.over (V i)) ((Over.forget (V i)).op ⋙ P)) :
+    CategoryTheory.Presheaf.IsSheaf J P := by
   intro E
   refine Presieve.isSheaf_of_locally_isSheaf_over_ofArrows (hK E) fun U => ?_
   obtain ⟨I, V, f, hmem, hT⟩ := hloc U
@@ -241,3 +244,4 @@ end Presheaf
 end CategoryTheory
 
 end
+end Stacks

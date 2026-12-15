@@ -72,17 +72,19 @@ it.
 * [Stacks Project, Tag 06CN](https://stacks.math.columbia.edu/tag/06CN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Finite presentation of the inclusion of an intersection -/
 
@@ -108,7 +110,7 @@ theorem isFinitePresentation_ι_inf (X : AlgebraicSpaces B S hS) (W U : Subfunct
   have hsq : IsPullback p q k i := IsPullback.of_map_of_faithful
     (F := ObjectProperty.ι fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
       IsAlgebraicSpace B S hS F)
-    (Subfunctor.isPullback_inf W U)
+    (CategoryTheory.Subfunctor.isPullback_inf W U)
   let P : MorphismProperty (AlgebraicSpaces B S hS) :=
     fun {_ _} f ↦ IsFinitePresentation B S hS f.hom
   let : P.IsStableUnderBaseChange := isFinitePresentation_isStableUnderBaseChange B S hS
@@ -132,7 +134,7 @@ immersion by Stacks 06CN; quasi-compact, which is
 `AlgebraicGeometry.Space.isQuasiCompact_ι_openComplement_fittingClosedSubspace`; and
 quasi-separated, which holds because the inclusion of a subfunctor is a monomorphism. -/
 theorem isFinitePresentation_ι_openComplement_fittingClosedSubspace
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r,
         definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) (r : ℕ) :
@@ -155,7 +157,7 @@ For `r = 0` the stratum is the open complement of `Z_0`.  For `r + 1` it is the 
 `AlgebraicGeometry.Space.isFinitePresentation_fittingClosedSubspace` — with the open complement
 of `Z_{r+1}`. -/
 theorem isFinitePresentation_ι_fittingRankStratum
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G)
     (Z : ℕ → ClosedSubspaces B S hS X.obj)
     (hZ : ∀ r,
         definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) (r : ℕ) :
@@ -193,7 +195,7 @@ clauses (2) and (3) are arbitrary algebraic spaces rather than only schemes over
 `Z_{r-1} ∖ Z_r` is `AlgebraicGeometry.Space.fittingRankStratum`, which for `r = 0` is
 `X ∖ Z_0`. -/
 @[stacks 0CZ9, ega "IV 1.4.5" "the closed subspaces"]
-theorem exists_fittingClosedSubspaces_spec (hGqc : G.IsQuasicoherentOnSite)
+theorem exists_fittingClosedSubspaces_spec (hGqc : (SheafOfModules.IsQuasicoherentOnSite G))
     (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
     ∃ Z : ℕ → ClosedSubspaces B S hS X.obj,
       (∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) ∧
@@ -202,7 +204,7 @@ theorem exists_fittingClosedSubspaces_spec (hGqc : G.IsQuasicoherentOnSite)
       (∀ (T : AlgebraicSpaces B S hS) (r : ℕ) (f : T ⟶ X),
         (∀ x : points B S hS T.obj, ∃ (U : SmallEtale B S hS T.obj)
             (s : Fin r → ((modulePullback B S hS f).obj G).val.obj (op U)),
-            IsAffine ((SmallEtale.toOver B S hS T.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
+            AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS T.obj ⋙ BigFppfOver.toScheme B S hS).obj U) ∧
               Submodule.span (chartRing B S hS T.obj T.property U) (Set.range s) = ⊤ ∧
                 x ∈ Set.range (pointsMap B S hS
                   (yoneda.obj ((SmallEtale.toOver B S hS T.obj).obj U)) U.obj.hom)) ↔
@@ -230,3 +232,4 @@ theorem exists_fittingClosedSubspaces_spec (hGqc : G.IsQuasicoherentOnSite)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

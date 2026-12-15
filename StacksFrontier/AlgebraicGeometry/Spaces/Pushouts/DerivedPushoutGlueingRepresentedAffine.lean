@@ -63,6 +63,7 @@ the kernel unfold the derived categories of the small étale sites, beyond its b
 * [Stacks Project, Tag 068R](https://stacks.math.columbia.edu/tag/068R)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -76,13 +77,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w₁ w₂ w₃ w₄ u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section PseudoCoherent
 
@@ -99,7 +101,7 @@ and `Lf^*` is triangulated and preserves `D^{≤ n}`. -/
 private theorem exists_approximation_pullback_of_approximation {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (m : ℤ)
     (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)) ℤ)
-    (hP : ∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
+    (hP : ∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y))
       (P.X j))
     (hb : ∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) :
     letI := HasDerivedCategory.standard
@@ -109,7 +111,7 @@ private theorem exists_approximation_pullback_of_approximation {X Y : AlgebraicS
     ∀ (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y)))
       (φ : DerivedCategory.Q.obj P ⟶ E), DerivedCategory.ApproximatesFrom φ m →
     ∃ P' : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ,
-      (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X))
+      (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS X))
         (P'.X j)) ∧
       (∃ a b : ℤ, P'.IsStrictlyGE a ∧ P'.IsStrictlyLE b) ∧
       ∃ φ' : DerivedCategory.Q.obj P' ⟶ (smallEtaleDerivedModulePullback B S hS f).obj E,
@@ -127,7 +129,7 @@ private theorem exists_approximation_pullback_of_approximation {X Y : AlgebraicS
       (n : ℤ), E'.IsLE n → ((smallEtaleDerivedModulePullback B S hS f).obj E').IsLE n :=
     fun E' n hE' ↦ isLE_smallEtaleDerivedModulePullback_obj f E' n hE'
   refine ⟨((modulePullback B S hS f).mapHomologicalComplex (ComplexShape.up ℤ)).obj P,
-    fun j ↦ IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
+    fun j ↦ CategoryTheory.IsRetractOfFiniteFree.map (F := modulePullback B S hS f)
       (modulePullbackUnitIso B S hS f) (hP j),
     ⟨a, b, ⟨fun i hi ↦ (modulePullback B S hS f).map_isZero (ha.isZero i hi)⟩,
       ⟨fun i hi ↦ (modulePullback B S hS f).map_isZero (hb.isZero i hi)⟩⟩,
@@ -143,7 +145,7 @@ strictly perfect complex, then `N ∈ D(R)` is `m`-pseudo-coherent. The strictly
 fully faithful, that morphism approximates `N` from `m`, and `N'`, being perfect, is
 pseudo-coherent. -/
 private theorem isPseudoCoherentFrom_of_approximatesFrom_associated (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (P : CochainComplex (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)) ℤ)
     (hP : IsStrictlyPerfect.{u + 1, u, u, u}
@@ -177,9 +179,9 @@ private theorem isPseudoCoherentFrom_of_approximatesFrom_associated (U : BigFppf
   -- `Φ` commutes with cohomology, and `Φ₀` is fully faithful
   have hH : ∀ j : ℤ, Arrow.mk ((DerivedCategory.homologyFunctor _ j).map (Φ.map β)) ≅
       Arrow.mk (Φ₀.map ((DerivedCategory.homologyFunctor _ j).map β)) := fun j ↦
-    Arrow.isoMk ((Φ₀.mapDerivedCategoryHomologyIso j).app _)
-      ((Φ₀.mapDerivedCategoryHomologyIso j).app _)
-      ((Φ₀.mapDerivedCategoryHomologyIso j).hom.naturality β).symm
+    Arrow.isoMk (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).app _)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Φ₀ j)).hom.naturality β).symm
   have hβ : DerivedCategory.ApproximatesFrom β m := by
     refine ⟨fun j hj ↦ ?_, ?_⟩
     · have : IsIso (Φ₀.map ((DerivedCategory.homologyFunctor _ j).map β)) :=
@@ -210,7 +212,7 @@ pullback of `Φ(K)` to `U_i` is `Φ_{R_i}` of the termwise base change `K ⊗_R 
 are flat), so every `K ⊗_R R_i` is `m`-pseudo-coherent; as `R → ∏ R_i` is faithfully flat, `K` is
 `m`-pseudo-coherent (Stacks 068R). -/
 private theorem isPseudoCoherentFrom_representedAffineDerivedSections_obj'
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (m : ℤ) :
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (m : ℤ) :
     letI := HasDerivedCategory.standard
       (Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
     letI := HasDerivedCategory.standard
@@ -241,11 +243,11 @@ private theorem isPseudoCoherentFrom_representedAffineDerivedSections_obj'
   obtain ⟨n, V, φ, haff, hmem, -, hpre⟩ := SmallEtale.exists_finite_affine_etale_ofArrows_le
     B S hS (yoneda.obj U) (isAffineChart_representedAffineFinalChart B S hS U) hR
   let Ui : Fin n → BigFppfOver B S hS := fun i => (SmallEtale.toOver B S hS _).obj (V i)
-  have hUi : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (Ui i)) := haff
+  have hUi : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Ui i)) := haff
   let g : ∀ i, Ui i ⟶ U := fun i => (SmallEtale.toOver B S hS _).map (φ i)
   let f : ∀ i, Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) →+*
       Γ((BigFppfOver.toScheme B S hS).obj (Ui i), ⊤) := fun i =>
-    (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map (g i))).hom
+    (AlgebraicGeometry.Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map (g i))).hom
   have hloc : ∀ i, @StacksDraft.PseudoCoherence.IsPseudoCoherentFrom _ _ (_)
       ((@DerivedCategory.Q _ _ _ (HasDerivedCategory.standard _)).obj
         (((ModuleCat.extendScalars.{u, u, u} (f i)).mapHomologicalComplex
@@ -346,7 +348,7 @@ pseudo-coherent in `D(𝒪_{yoneda.obj U})`, `M` lies in `D_QCoh` (Stacks 08JL),
 `Φ(RΓ(M)) ⟶ M` is invertible, and `RΓ(M)` is pseudo-coherent (Stacks 08E7 for algebraic
 spaces). -/
 private theorem exists_iso_representedAffineDerivedAssociated_of_isPseudoCoherent
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (M : @DerivedCategory _ _ _ (HasDerivedCategory.standard (SheafOfModules.{u}
         (ringedToposStructureRingSheaf B S hS (representedAlgebraicSpace B S hS U)))))
     (hM : letI := HasDerivedCategory.standard (SheafOfModules.{u}
@@ -581,3 +583,4 @@ end Registration
 end AlgebraicGeometry.Space
 
 end
+end Stacks

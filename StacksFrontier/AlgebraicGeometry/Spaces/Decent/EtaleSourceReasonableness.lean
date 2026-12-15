@@ -45,15 +45,17 @@ degrees comparable rather than merely the point sets.
 * [Stacks Project, Tag 05W1](https://stacks.math.columbia.edu/tag/05W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Fibre products of presheaves of types on `BigFppfOver B S hS`, supplied explicitly: instance
@@ -110,7 +112,7 @@ theorem isReasonableSpace_of_isEtale (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS
     (hreas : IsReasonableSpace B S hS Y) :
     IsReasonableSpace B S hS X := by
   have _ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hΔ : IsOpenImmersion B S hS (pullback.diagonal f) :=
@@ -154,3 +156,4 @@ theorem isReasonableSpace_of_isEtale (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

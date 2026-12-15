@@ -89,7 +89,7 @@ which is produced here as a comparison map rather than chosen as one.
   commutative square and its uniqueness.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
 
 @[expose] public section
 
@@ -145,8 +145,8 @@ end Stacks.Limits
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {X Y Z X' Y' W T : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {X Y Z X' Y' W T : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### A comparison map followed by a canonical map of the transitivity sequence -/
 
@@ -154,33 +154,33 @@ variable {X Y Z X' Y' W T : AlgebraicSpaces B S hS}
 transitivity sequence of Stacks 05Z8 is the universal derivation `d_{X/Y}`, as a morphism of the
 underlying sheaves of sets.  This is
 `AlgebraicGeometry.Space.toRelativeDifferentials_app_d` read globally. -/
-theorem universalDerivationHom_comp_toRelativeDifferentials (m : X' ⟶ Z) (n : Z ⟶ Y') :
-    universalDerivationHom B S hS (m ≫ n) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
-          (toRelativeDifferentials B S hS m n) =
-      universalDerivationHom B S hS m :=
-  Sheaf.hom_ext_sections fun U t ↦ toRelativeDifferentials_app_d B S hS m n U t
+theorem _root_.Stacks.AlgebraicGeometry.Space.universalDerivationHom_comp_toRelativeDifferentials (m : X' ⟶ Z) (n : Z ⟶ Y') :
+    Stacks.AlgebraicGeometry.Space.universalDerivationHom B S hS (m ≫ n) ≫
+        (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')).map
+          (Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS m n) =
+      Stacks.AlgebraicGeometry.Space.universalDerivationHom B S hS m :=
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun U t ↦ Stacks.AlgebraicGeometry.Space.toRelativeDifferentials_app_d B S hS m n U t
 
 /-- The composite `f_*d_{X'/B} ∘ f♯` of Stacks 04CX followed by the direct image of the canonical
 map `Ω_{X'/B} ⟶ Ω_{X'/Z}` of Stacks 05Z8 is the composite `f_*d_{X'/Z} ∘ f♯` of Stacks 04CX. -/
-theorem pushforwardUniversalDerivationHom_comp_toRelativeDifferentials (f : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivationHom_comp_toRelativeDifferentials (f : X' ⟶ X)
     (m : X' ⟶ Z) (n : Z ⟶ Y') :
-    pushforwardUniversalDerivationHom B S hS f (m ≫ n) ≫
-        (smallEtaleDirectImage B S hS f).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
-            (toRelativeDifferentials B S hS m n)) =
-      pushforwardUniversalDerivationHom B S hS f m := by
-  have h1 : structureSharpSet B S hS f ≫ (smallEtaleDirectImage B S hS f).map
-        (universalDerivationHom B S hS (m ≫ n) ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
-            (toRelativeDifferentials B S hS m n)) =
-      pushforwardUniversalDerivationHom B S hS f (m ≫ n) ≫
-        (smallEtaleDirectImage B S hS f).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
-            (toRelativeDifferentials B S hS m n)) := by
+    Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivationHom B S hS f (m ≫ n) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')).map
+            (Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS m n)) =
+      Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivationHom B S hS f m := by
+  have h1 : Stacks.AlgebraicGeometry.Space.structureSharpSet B S hS f ≫ (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+        (Stacks.AlgebraicGeometry.Space.universalDerivationHom B S hS (m ≫ n) ≫
+          (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')).map
+            (Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS m n)) =
+      Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivationHom B S hS f (m ≫ n) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+          ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')).map
+            (Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS m n)) := by
     rw [Functor.map_comp]
     rfl
-  rw [← h1, universalDerivationHom_comp_toRelativeDifferentials]
+  rw [← h1, Stacks.AlgebraicGeometry.Space.universalDerivationHom_comp_toRelativeDifferentials]
   rfl
 
 /-- **A comparison map of Stacks 04CX followed by a canonical map of Stacks 05Z8 is a comparison
@@ -191,23 +191,23 @@ the square with the same top edge `f` and with left edge the first factor `m`.
 
 Only the characterizing property is used: the adjunct is natural in its right argument, and the
 canonical map of Stacks 05Z8 carries `d_{X'/Y'}` to `d_{X'/Z}`. -/
-theorem isSheafOfDifferentialsMap_comp_toRelativeDifferentials (f : X' ⟶ X) (p : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_comp_toRelativeDifferentials (f : X' ⟶ X) (p : X ⟶ Y)
     (m : X' ⟶ Z) (n : Z ⟶ Y')
-    {c : (modulePullback B S hS f).obj (sheafOfDifferentials B S hS p) ⟶
-      sheafOfDifferentials B S hS (m ≫ n)}
-    (hc : IsSheafOfDifferentialsMap B S hS f p (m ≫ n) c) :
-    IsSheafOfDifferentialsMap B S hS f p m (c ≫ toRelativeDifferentials B S hS m n) := by
+    {c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (m ≫ n)}
+    (hc : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS f p (m ≫ n) c) :
+    Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS f p m (c ≫ Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS m n) := by
   intro U t
   rw [Adjunction.homEquiv_naturality_right]
-  change ((smallEtaleDirectImage B S hS f).map
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map
-        (toRelativeDifferentials B S hS m n))).hom.app U
-      ((((modulePullbackAdjunction B S hS f).homEquiv (sheafOfDifferentials B S hS p)
-        (sheafOfDifferentials B S hS (m ≫ n)) c).val.app U).hom
-          ((universalDerivation B S hS p).d t)) = _
+  change ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f).map
+      ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X')).map
+        (Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS m n))).hom.app U
+      ((((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f).homEquiv (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p)
+        (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (m ≫ n)) c).val.app U).hom
+          ((Stacks.AlgebraicGeometry.Space.universalDerivation B S hS p).d t)) = _
   rw [hc U t]
   exact congrArg (fun z ↦ z.hom.app U t)
-    (pushforwardUniversalDerivationHom_comp_toRelativeDifferentials B S hS f m n)
+    (Stacks.AlgebraicGeometry.Space.pushforwardUniversalDerivationHom_comp_toRelativeDifferentials B S hS f m n)
 
 /-! ### The canonical map of Stacks 05Z8 at another spelling of the structure morphism -/
 
@@ -216,48 +216,48 @@ structure morphism `π : X' ⟶ Y'` presented as `m ≫ n` rather than written t
 
 The two projections of a fibre product present its structure morphism in two ways, and a
 statement about both of them can be written at only one of the two. -/
-noncomputable def toRelativeDifferentialsOfEq (m : X' ⟶ Z) (n : Z ⟶ Y') (π : X' ⟶ Y')
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.toRelativeDifferentialsOfEq (m : X' ⟶ Z) (n : Z ⟶ Y') (π : X' ⟶ Y')
     (hπ : m ≫ n = π) :
-    sheafOfDifferentials B S hS π ⟶ sheafOfDifferentials B S hS m := by
+    Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS π ⟶ Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS m := by
   subst hπ
-  exact toRelativeDifferentials B S hS m n
+  exact Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS m n
 
 /-- `AlgebraicGeometry.Space.isSheafOfDifferentialsMap_comp_toRelativeDifferentials` at a
 structure morphism presented as a composite. -/
-theorem isSheafOfDifferentialsMap_comp_toRelativeDifferentialsOfEq (f : X' ⟶ X) (p : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_comp_toRelativeDifferentialsOfEq (f : X' ⟶ X) (p : X ⟶ Y)
     (m : X' ⟶ Z) (n : Z ⟶ Y') (π : X' ⟶ Y') (hπ : m ≫ n = π)
-    {c : (modulePullback B S hS f).obj (sheafOfDifferentials B S hS p) ⟶
-      sheafOfDifferentials B S hS π}
-    (hc : IsSheafOfDifferentialsMap B S hS f p π c) :
-    IsSheafOfDifferentialsMap B S hS f p m
-      (c ≫ toRelativeDifferentialsOfEq B S hS m n π hπ) := by
+    {c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS π}
+    (hc : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS f p π c) :
+    Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS f p m
+      (c ≫ Stacks.AlgebraicGeometry.Space.toRelativeDifferentialsOfEq B S hS m n π hπ) := by
   subst hπ
-  exact isSheafOfDifferentialsMap_comp_toRelativeDifferentials B S hS f p m n hc
+  exact Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_comp_toRelativeDifferentials B S hS f p m n hc
 
 /-- A comparison map of Stacks 04CX for the square with left edge `m ≫ n` is
 `AlgebraicGeometry.Space.pullbackDifferentialsMap`. -/
-private theorem eq_pullbackDifferentialsMap_of_isSheafOfDifferentialsMap (m : X' ⟶ Z)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eq_pullbackDifferentialsMap_of_isSheafOfDifferentialsMap (m : X' ⟶ Z)
     (n : Z ⟶ Y')
-    {c : (modulePullback B S hS m).obj (sheafOfDifferentials B S hS n) ⟶
-      sheafOfDifferentials B S hS (m ≫ n)}
-    (hc : IsSheafOfDifferentialsMap B S hS m n (m ≫ n) c) :
-    c = pullbackDifferentialsMap B S hS m n :=
-  eq_of_isSheafOfDifferentialsMap B S hS m n (m ≫ n) hc
-    (isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS m n (m ≫ n) (𝟙 Y') (by simp))
+    {c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS m).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS n) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (m ≫ n)}
+    (hc : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS m n (m ≫ n) c) :
+    c = Stacks.AlgebraicGeometry.Space.pullbackDifferentialsMap B S hS m n :=
+  Stacks.AlgebraicGeometry.Space.eq_of_isSheafOfDifferentialsMap B S hS m n (m ≫ n) hc
+    (Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS m n (m ≫ n) (𝟙 Y') (by simp))
 
 /-- **The two maps of the transitivity sequence of Stacks 05Z8 compose to zero**, at a structure
 morphism presented as a composite and at an arbitrary realization of the comparison map.  This is
 `AlgebraicGeometry.Space.pullbackDifferentialsMap_comp_toRelativeDifferentials` together with the
 uniqueness of the comparison map. -/
-theorem comp_toRelativeDifferentialsOfEq_eq_zero (m : X' ⟶ Z) (n : Z ⟶ Y') (π : X' ⟶ Y')
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_toRelativeDifferentialsOfEq_eq_zero (m : X' ⟶ Z) (n : Z ⟶ Y') (π : X' ⟶ Y')
     (hπ : m ≫ n = π)
-    {c : (modulePullback B S hS m).obj (sheafOfDifferentials B S hS n) ⟶
-      sheafOfDifferentials B S hS π}
-    (hc : IsSheafOfDifferentialsMap B S hS m n π c) :
-    c ≫ toRelativeDifferentialsOfEq B S hS m n π hπ = 0 := by
+    {c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS m).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS n) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS π}
+    (hc : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS m n π c) :
+    c ≫ Stacks.AlgebraicGeometry.Space.toRelativeDifferentialsOfEq B S hS m n π hπ = 0 := by
   subst hπ
-  rw [eq_pullbackDifferentialsMap_of_isSheafOfDifferentialsMap B S hS m n hc]
-  exact pullbackDifferentialsMap_comp_toRelativeDifferentials B S hS m n
+  rw [Stacks.AlgebraicGeometry.Space.eq_pullbackDifferentialsMap_of_isSheafOfDifferentialsMap B S hS m n hc]
+  exact Stacks.AlgebraicGeometry.Space.pullbackDifferentialsMap_comp_toRelativeDifferentials B S hS m n
 
 /-! ### Stacks 05ZD -/
 
@@ -284,33 +284,33 @@ Stacks 05ZC; the tag is registered on
 (`StacksFrontier/AlgebraicGeometry/Spaces/SheafOfDifferentialsSchemeSquareBijective.lean`), where
 the two instances are supplied from
 `AlgebraicGeometry.Space.schemeSquareDerivationRestriction`. -/
-theorem isIso_biprodDesc_of_isPullback (p : W ⟶ X) (q : W ⟶ Y) (f : X ⟶ T) (g : Y ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_biprodDesc_of_isPullback (p : W ⟶ X) (q : W ⟶ Y) (f : X ⟶ T) (g : Y ⟶ T)
     (h : IsPullback p q f g)
-    (a : (modulePullback B S hS p).obj (sheafOfDifferentials B S hS f) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (b : (modulePullback B S hS q).obj (sheafOfDifferentials B S hS g) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (ha : IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
-    (hb : IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b)
-    (h05ZC : ∀ c : (modulePullback B S hS q).obj (sheafOfDifferentials B S hS g) ⟶
-        sheafOfDifferentials B S hS p, IsSheafOfDifferentialsMap B S hS q g p c → IsIso c)
-    (h05ZCFlip : ∀ c : (modulePullback B S hS p).obj (sheafOfDifferentials B S hS f) ⟶
-        sheafOfDifferentials B S hS q, IsSheafOfDifferentialsMap B S hS p f q c → IsIso c) :
+    (a : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (b : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (ha : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
+    (hb : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b)
+    (h05ZC : ∀ c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g) ⟶
+        Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS p, Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS q g p c → IsIso c)
+    (h05ZCFlip : ∀ c : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) ⟶
+        Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS q, Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS p f q c → IsIso c) :
     IsIso (biprod.desc a b) := by
   have hπ' : q ≫ g = p ≫ f := h.w.symm
-  have hu : IsIso (b ≫ toRelativeDifferentials B S hS p f) :=
-    h05ZC _ (isSheafOfDifferentialsMap_comp_toRelativeDifferentials B S hS q g p f hb)
-  have hv : IsIso (a ≫ toRelativeDifferentialsOfEq B S hS q g (p ≫ f) hπ') :=
-    h05ZCFlip _ (isSheafOfDifferentialsMap_comp_toRelativeDifferentialsOfEq B S hS p f q g
+  have hu : IsIso (b ≫ Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS p f) :=
+    h05ZC _ (Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_comp_toRelativeDifferentials B S hS q g p f hb)
+  have hv : IsIso (a ≫ Stacks.AlgebraicGeometry.Space.toRelativeDifferentialsOfEq B S hS q g (p ≫ f) hπ') :=
+    h05ZCFlip _ (Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_comp_toRelativeDifferentialsOfEq B S hS p f q g
       (p ≫ f) hπ' ha)
-  have ha' : a = pullbackDifferentialsMap B S hS p f :=
-    eq_pullbackDifferentialsMap_of_isSheafOfDifferentialsMap B S hS p f ha
+  have ha' : a = Stacks.AlgebraicGeometry.Space.pullbackDifferentialsMap B S hS p f :=
+    Stacks.AlgebraicGeometry.Space.eq_pullbackDifferentialsMap_of_isSheafOfDifferentialsMap B S hS p f ha
   refine Stacks.Limits.isIso_biprodDesc_of_isIso_of_isCokernel a b
-    (toRelativeDifferentials B S hS p f) (toRelativeDifferentialsOfEq B S hS q g (p ≫ f) hπ')
-    (comp_toRelativeDifferentialsOfEq_eq_zero B S hS p f (p ≫ f) rfl ha)
-    (comp_toRelativeDifferentialsOfEq_eq_zero B S hS q g (p ≫ f) hπ' hb)
-    fun {F} k hk ↦ ⟨descOfCompEqZero B S hS p f k (ha' ▸ hk),
-      toRelativeDifferentials_comp_descOfCompEqZero B S hS p f k (ha' ▸ hk)⟩
+    (Stacks.AlgebraicGeometry.Space.toRelativeDifferentials B S hS p f) (Stacks.AlgebraicGeometry.Space.toRelativeDifferentialsOfEq B S hS q g (p ≫ f) hπ')
+    (Stacks.AlgebraicGeometry.Space.comp_toRelativeDifferentialsOfEq_eq_zero B S hS p f (p ≫ f) rfl ha)
+    (Stacks.AlgebraicGeometry.Space.comp_toRelativeDifferentialsOfEq_eq_zero B S hS q g (p ≫ f) hπ' hb)
+    fun {F} k hk ↦ ⟨Stacks.AlgebraicGeometry.Space.descOfCompEqZero B S hS p f k (ha' ▸ hk),
+      Stacks.AlgebraicGeometry.Space.toRelativeDifferentials_comp_descOfCompEqZero B S hS p f k (ha' ▸ hk)⟩
 
 /-- **Stacks 05ZD from the étale-local step of Stacks 05ZC.**  The same statement as
 `AlgebraicGeometry.Space.isIso_biprodDesc_of_isPullback`, with the base change of Stacks 05ZC
@@ -333,26 +333,26 @@ reduces the direct-sum statement to the base-change statement.
 `AlgebraicGeometry.Space.isIso_biprodDesc_sheafOfDifferentialsMap_of_isPullback`
 (`StacksFrontier/AlgebraicGeometry/Spaces/SheafOfDifferentialsSchemeSquareBijective.lean`), which
 takes a cartesian square and the characterizing property of the two maps and nothing else. -/
-theorem isIso_biprodDesc_of_isEtaleLocalBaseChangeMap (p : W ⟶ X) (q : W ⟶ Y) (f : X ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_biprodDesc_of_isEtaleLocalBaseChangeMap (p : W ⟶ X) (q : W ⟶ Y) (f : X ⟶ T)
     (g : Y ⟶ T) (h : IsPullback p q f g)
-    (a : (modulePullback B S hS p).obj (sheafOfDifferentials B S hS f) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (b : (modulePullback B S hS q).obj (sheafOfDifferentials B S hS g) ⟶
-      sheafOfDifferentials B S hS (p ≫ f))
-    (ha : IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
-    (hb : IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b)
-    (hetale : IsEtaleLocalBaseChangeMap B S hS q p g f h.flip
-      (sheafOfDifferentialsMap B S hS q g p f h.w.symm))
-    (hetaleFlip : IsEtaleLocalBaseChangeMap B S hS p q f g h
-      (sheafOfDifferentialsMap B S hS p f q g h.w)) :
+    (a : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS p).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS f) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (b : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS q).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS g) ⟶
+      Stacks.AlgebraicGeometry.Space.sheafOfDifferentials B S hS (p ≫ f))
+    (ha : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS p f (p ≫ f) a)
+    (hb : Stacks.AlgebraicGeometry.Space.IsSheafOfDifferentialsMap B S hS q g (p ≫ f) b)
+    (hetale : Stacks.AlgebraicGeometry.Space.IsEtaleLocalBaseChangeMap B S hS q p g f h.flip
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentialsMap B S hS q g p f h.w.symm))
+    (hetaleFlip : Stacks.AlgebraicGeometry.Space.IsEtaleLocalBaseChangeMap B S hS p q f g h
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentialsMap B S hS p f q g h.w)) :
     IsIso (biprod.desc a b) :=
-  isIso_biprodDesc_of_isPullback B S hS p q f g h a b ha hb
-    (fun c hc ↦ isIso_of_isSheafOfDifferentialsMap_of_isPullback B S hS q p g f h.flip c
-      (sheafOfDifferentialsMap B S hS q g p f h.w.symm) hc
-      (isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS q g p f h.w.symm) hetale)
-    fun c hc ↦ isIso_of_isSheafOfDifferentialsMap_of_isPullback B S hS p q f g h c
-      (sheafOfDifferentialsMap B S hS p f q g h.w) hc
-      (isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS p f q g h.w) hetaleFlip
+  Stacks.AlgebraicGeometry.Space.isIso_biprodDesc_of_isPullback B S hS p q f g h a b ha hb
+    (fun c hc ↦ Stacks.AlgebraicGeometry.Space.isIso_of_isSheafOfDifferentialsMap_of_isPullback B S hS q p g f h.flip c
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentialsMap B S hS q g p f h.w.symm) hc
+      (Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS q g p f h.w.symm) hetale)
+    fun c hc ↦ Stacks.AlgebraicGeometry.Space.isIso_of_isSheafOfDifferentialsMap_of_isPullback B S hS p q f g h c
+      (Stacks.AlgebraicGeometry.Space.sheafOfDifferentialsMap B S hS p f q g h.w) hc
+      (Stacks.AlgebraicGeometry.Space.isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS p f q g h.w) hetaleFlip
 
 end AlgebraicGeometry.Space
 

@@ -17,15 +17,17 @@ product over the root extension.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe u v w x y z
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
-open Polynomial
+open _root_.Polynomial
 
 private theorem ramificationIndex_integralClosure_root_uniformizer
     {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -629,3 +631,4 @@ private theorem exists_integralClosure_localization_of_isIntegral
 end
 
 end IsDiscreteValuationRing
+end Stacks

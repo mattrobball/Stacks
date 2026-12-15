@@ -87,27 +87,29 @@ the restriction functor.
 * [Stacks Project, Tag 08V9](https://stacks.math.columbia.edu/tag/08V9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry.AffineEmptyChart
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry.AffineEmptyChart
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u w
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 noncomputable section
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-    (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+    (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-! ### The inherited topology -/
 
 /-- The topology on the category of polynomial charts inherited from the Zariski site of `X`:
 a family covers when each member is strongly cartesian over its image and the images cover. -/
 abbrev topology : GrothendieckTopology (PolynomialChart Λ X structureMap) :=
-  (openFunctor (Λ := Λ) (X := X) (structureMap := structureMap)).inheritedTopology
-    (Opens.grothendieckTopology X.carrier)
+  (CategoryTheory.Functor.inheritedTopology (openFunctor (Λ := Λ) (X := X) (structureMap := structureMap))
+    (Opens.grothendieckTopology X.carrier))
 
 /-- Presheaves of commutative rings on the chart site admit sheafification in the coefficient
 universe: the chart category has objects in `Type (u + 1)` and arrows in `Type u`. -/
@@ -156,7 +158,7 @@ inclusion of `U` followed by the structure morphism of `X` and the map `Spec Λ 
 def trivialChart (U : X.Opens) : PolynomialChart Λ X structureMap where
   openPart := U
   variableIndex := PEmpty.{u + 1}
-  affineSpace := Spec (CommRingCat.of (MvPolynomial PEmpty.{u + 1} Λ))
+  affineSpace := AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial PEmpty.{u + 1} Λ))
   affineEquiv := Iso.refl _
   toAffine := U.ι ≫ structureMap ≫ specEmptyEval Λ
   comm := by
@@ -190,7 +192,7 @@ def toTrivialChart (P : PolynomialChart Λ X structureMap) (U : X.Opens)
         specEmptyConstants Λ = _
       simp only [Category.assoc]
       rw [specEmptyEval_comp_specEmptyConstants, Category.comp_id, ← Category.assoc,
-        Scheme.homOfLE_ι]
+        AlgebraicGeometry.Scheme.homOfLE_ι]
     exact hL.trans hR.symm
   base_comm := by
     change (P.affineEquiv.hom ≫ specEmptyToVariables (Λ := Λ) (σ := P.variableIndex)) ≫
@@ -297,7 +299,7 @@ def chartStructureSheaf : Sheaf (topology Λ X structureMap) CommRingCat.{max w 
 /-! ### The two presheaves of rings on the category of polynomial charts -/
 
 /-- The affine space of a polynomial chart, functorially in the chart. -/
-def affineFunctor : PolynomialChart Λ X structureMap ⥤ Scheme.{u} where
+def affineFunctor : PolynomialChart Λ X structureMap ⥤ AlgebraicGeometry.Scheme.{u} where
   obj P := P.affineSpace
   map f := f.affine
   map_id _ := rfl
@@ -306,7 +308,7 @@ def affineFunctor : PolynomialChart Λ X structureMap ⥤ Scheme.{u} where
 /-- The presheaf `(U ⟶ A) ↦ Γ(A, 𝒪_A)` of global functions on the affine space of a chart,
 denoted `𝒪` in the source. -/
 def affineSectionsPresheaf : (PolynomialChart Λ X structureMap)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (affineFunctor Λ X structureMap).op ⋙ Scheme.Γ
+  (affineFunctor Λ X structureMap).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- The presheaf `(U ⟶ A) ↦ 𝒪_X(U)`, the structure sheaf of the Zariski site of `X` restricted
 along the forgetful functor. -/
@@ -316,20 +318,20 @@ def zariskiSectionsPresheaf : (PolynomialChart Λ X structureMap)ᵒᵖ ⥤ Comm
 /-- The presheaf of global functions on the open subscheme underlying each chart. -/
 abbrev openSectionsPresheaf : (PolynomialChart Λ X structureMap)ᵒᵖ ⥤ CommRingCat.{u} :=
   (openFunctor (Λ := Λ) (X := X) (structureMap := structureMap)).op ⋙
-    (X.restrictFunctor.op ⋙ (Over.forget X).op ⋙ Scheme.Γ)
+    (X.restrictFunctor.op ⋙ (Over.forget X).op ⋙ AlgebraicGeometry.Scheme.Γ)
 
 /-- Pullback of functions along the arrow `U ⟶ A` of a polynomial chart, landing in the global
 functions of the open subscheme. -/
 def evaluationToOpenSections :
     affineSectionsPresheaf Λ X structureMap ⟶ openSectionsPresheaf Λ X structureMap where
-  app P := Scheme.Γ.map P.unop.toAffine.op
+  app P := AlgebraicGeometry.Scheme.Γ.map P.unop.toAffine.op
   naturality := by
     intro P Q f
-    change Scheme.Γ.map f.unop.affine.op ≫ Scheme.Γ.map Q.unop.toAffine.op =
-      Scheme.Γ.map P.unop.toAffine.op ≫
-        Scheme.Γ.map (X.homOfLE f.unop.open_le).op
-    rw [← Scheme.Γ.map_comp, ← Scheme.Γ.map_comp]
-    exact congrArg Scheme.Γ.map (congrArg Quiver.Hom.op f.unop.map_comm)
+    change AlgebraicGeometry.Scheme.Γ.map f.unop.affine.op ≫ AlgebraicGeometry.Scheme.Γ.map Q.unop.toAffine.op =
+      AlgebraicGeometry.Scheme.Γ.map P.unop.toAffine.op ≫
+        AlgebraicGeometry.Scheme.Γ.map (X.homOfLE f.unop.open_le).op
+    rw [← AlgebraicGeometry.Scheme.Γ.map_comp, ← AlgebraicGeometry.Scheme.Γ.map_comp]
+    exact congrArg AlgebraicGeometry.Scheme.Γ.map (congrArg Quiver.Hom.op f.unop.map_comm)
 
 /-- Pullback of functions along `U ⟶ A`, as a map to the restricted structure sheaf. This is
 the map denoted `i♯` in the source, before lifting and sheafification. -/
@@ -451,21 +453,21 @@ along the structural arrow `A ⟶ Spec Λ` of its affine space. -/
 def baseSectionsMap :
     (Functor.const (PolynomialChart Λ X structureMap)ᵒᵖ).obj (CommRingCat.of Λ) ⟶
       affineSectionsPresheaf Λ X structureMap where
-  app P := (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ Scheme.Γ.map P.unop.toBase.op
+  app P := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ AlgebraicGeometry.Scheme.Γ.map P.unop.toBase.op
   naturality := by
     intro P Q f
     have hbase : f.unop.affine ≫ P.unop.toBase = Q.unop.toBase := f.unop.base_comm
-    have hΓ : Scheme.Γ.map P.unop.toBase.op ≫ Scheme.Γ.map f.unop.affine.op =
-        Scheme.Γ.map Q.unop.toBase.op := by
-      rw [← Scheme.Γ.map_comp]
-      exact congrArg Scheme.Γ.map (congrArg Quiver.Hom.op hbase)
+    have hΓ : AlgebraicGeometry.Scheme.Γ.map P.unop.toBase.op ≫ AlgebraicGeometry.Scheme.Γ.map f.unop.affine.op =
+        AlgebraicGeometry.Scheme.Γ.map Q.unop.toBase.op := by
+      rw [← AlgebraicGeometry.Scheme.Γ.map_comp]
+      exact congrArg AlgebraicGeometry.Scheme.Γ.map (congrArg Quiver.Hom.op hbase)
     change (𝟙 (CommRingCat.of Λ)) ≫
-        ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ Scheme.Γ.map Q.unop.toBase.op) =
-      ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ Scheme.Γ.map P.unop.toBase.op) ≫
-        Scheme.Γ.map f.unop.affine.op
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ AlgebraicGeometry.Scheme.Γ.map Q.unop.toBase.op) =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ AlgebraicGeometry.Scheme.Γ.map P.unop.toBase.op) ≫
+        AlgebraicGeometry.Scheme.Γ.map f.unop.affine.op
     rw [Category.id_comp]
     refine Eq.trans ?_ (Category.assoc _ _ _).symm
-    exact congrArg (fun t => (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ t) hΓ.symm
+    exact congrArg (fun t => (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ t) hΓ.symm
 
 /-- The map from the constant presheaf `Λ` to the affine functions, in the coefficient
 universe. -/
@@ -506,8 +508,8 @@ theorem baseSheafMap_canonical (P : PolynomialChart Λ X structureMap) :
           ((Functor.const (PolynomialChart Λ X structureMap)ᵒᵖ).obj
             (liftRing.{u, w}.obj (CommRingCat.of Λ)))).app (Opposite.op P) ≫
         (baseSheafMap.{u, w} Λ X structureMap).hom.app (Opposite.op P) =
-      liftRing.{u, w}.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-          Scheme.Γ.map P.toBase.op) ≫
+      liftRing.{u, w}.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+          AlgebraicGeometry.Scheme.Γ.map P.toBase.op) ≫
         (toSheafify (topology Λ X structureMap)
           (affinePresheaf.{u, w} Λ X structureMap)).app (Opposite.op P) := by
   exact toSheafify_app_comp_sheafifyMap.{u, w} Λ X structureMap
@@ -518,19 +520,19 @@ pullback along the structure morphism `U ⟶ Spec Λ`. -/
 theorem baseSectionsMap_evaluation (P : PolynomialChart Λ X structureMap) :
     (baseSectionsMap Λ X structureMap).app (Opposite.op P) ≫
         (evaluationSections Λ X structureMap).app (Opposite.op P) =
-      (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-        Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+        AlgebraicGeometry.Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
           (X.restrictFunctorΓ.hom.app (Opposite.op P.openPart)) := by
   have hcomm : P.toAffine ≫ P.toBase = P.openPart.ι ≫ structureMap := P.comm
-  have hΓ : Scheme.Γ.map P.toBase.op ≫ Scheme.Γ.map P.toAffine.op =
-      Scheme.Γ.map (P.openPart.ι ≫ structureMap).op := by
-    rw [← Scheme.Γ.map_comp]
-    exact congrArg Scheme.Γ.map (congrArg Quiver.Hom.op hcomm)
+  have hΓ : AlgebraicGeometry.Scheme.Γ.map P.toBase.op ≫ AlgebraicGeometry.Scheme.Γ.map P.toAffine.op =
+      AlgebraicGeometry.Scheme.Γ.map (P.openPart.ι ≫ structureMap).op := by
+    rw [← AlgebraicGeometry.Scheme.Γ.map_comp]
+    exact congrArg AlgebraicGeometry.Scheme.Γ.map (congrArg Quiver.Hom.op hcomm)
   have hbs : (baseSectionsMap Λ X structureMap).app (Opposite.op P) =
-      (Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ Scheme.Γ.map P.toBase.op := rfl
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫ AlgebraicGeometry.Scheme.Γ.map P.toBase.op := rfl
   have hev : (evaluationSections Λ X structureMap).app (Opposite.op P) =
-      Scheme.Γ.map P.toAffine.op ≫
-        Scheme.restrictFunctorΓ.hom.app (Opposite.op P.openPart) := rfl
+      AlgebraicGeometry.Scheme.Γ.map P.toAffine.op ≫
+        AlgebraicGeometry.Scheme.restrictFunctorΓ.hom.app (Opposite.op P.openPart) := rfl
   rw [hbs, hev]
   exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·)
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hΓ)))
@@ -544,15 +546,15 @@ theorem baseSheafMap_horizontal (P : PolynomialChart Λ X structureMap) :
         (baseSheafMap.{u, w} Λ X structureMap).hom.app (Opposite.op P) ≫
         ((presheafToSheaf (topology Λ X structureMap) CommRingCat.{max w (u + 1)}).map
           (evaluation.{u, w} Λ X structureMap)).hom.app (Opposite.op P) =
-      liftRing.{u, w}.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-          Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
+      liftRing.{u, w}.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+          AlgebraicGeometry.Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
             (X.restrictFunctorΓ.hom.app (Opposite.op P.openPart))) ≫
         (toSheafify (topology Λ X structureMap)
           (zariskiPresheaf.{u, w} Λ X structureMap)).app (Opposite.op P) := by
-  have hsec : liftRing.{u, w}.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-        Scheme.Γ.map P.toBase.op) ≫ (evaluation.{u, w} Λ X structureMap).app (Opposite.op P) =
-      liftRing.{u, w}.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-        Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
+  have hsec : liftRing.{u, w}.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+        AlgebraicGeometry.Scheme.Γ.map P.toBase.op) ≫ (evaluation.{u, w} Λ X structureMap).app (Opposite.op P) =
+      liftRing.{u, w}.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+        AlgebraicGeometry.Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
           (X.restrictFunctorΓ.hom.app (Opposite.op P.openPart))) := by
     exact (Functor.map_comp _ _ _).symm.trans
       (congrArg liftRing.{u, w}.map (baseSectionsMap_evaluation Λ X structureMap P))
@@ -622,8 +624,8 @@ structure PiSchemesDiagram where
           ((Functor.const (PolynomialChart Λ X structureMap)ᵒᵖ).obj
             (liftRing.{u, w}.obj (CommRingCat.of Λ)))).app (Opposite.op P) ≫
         baseStructureMap.hom.app (Opposite.op P) =
-      liftRing.{u, w}.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-          Scheme.Γ.map P.toBase.op) ≫
+      liftRing.{u, w}.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+          AlgebraicGeometry.Scheme.Γ.map P.toBase.op) ≫
         (toSheafify (topology Λ X structureMap)
           (affinePresheaf.{u, w} Λ X structureMap)).app (Opposite.op P)
   /-- The morphism of ringed topoi `π`. -/
@@ -682,9 +684,9 @@ structure PiSchemesDiagram where
         baseStructureMap.hom.app (Opposite.op P) ≫
         ((presheafToSheaf (topology Λ X structureMap) CommRingCat.{max w (u + 1)}).map
           (evaluation.{u, w} Λ X structureMap)).hom.app (Opposite.op P) =
-      liftRing.{u, w}.map ((Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
-          Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
-            Scheme.restrictFunctorΓ.hom.app (Opposite.op P.openPart)) ≫
+      liftRing.{u, w}.map ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of Λ)).inv ≫
+          AlgebraicGeometry.Scheme.Γ.map (P.openPart.ι ≫ structureMap).op ≫
+            AlgebraicGeometry.Scheme.restrictFunctorΓ.hom.app (Opposite.op P.openPart)) ≫
         (toSheafify (topology Λ X structureMap)
           (zariskiPresheaf.{u, w} Λ X structureMap)).app (Opposite.op P)
 
@@ -719,3 +721,4 @@ end
 end AlgebraicGeometry.PolynomialChart
 
 end
+end Stacks

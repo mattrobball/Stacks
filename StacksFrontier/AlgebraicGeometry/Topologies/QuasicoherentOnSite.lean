@@ -54,6 +54,7 @@ applies to the fibred categories of Stacks 06WG.
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -61,6 +62,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{r}}
@@ -109,8 +111,9 @@ abbrev isQuasicoherentOnSite (R : Sheaf J RingCat.{r}) :
 /-- An object of the full subcategory cut out by `isQuasicoherentOnSite` is quasi-coherent. -/
 instance instIsQuasicoherentOnSiteFullSubcategoryObj
     (M : (isQuasicoherentOnSite R).FullSubcategory) :
-    M.obj.IsQuasicoherentOnSite := M.property
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite M.obj) := M.property
 
 end SheafOfModules
 
 end
+end Stacks

@@ -35,11 +35,12 @@ the case `r = 1`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra DividedPowers.TateResolution
 
@@ -87,3 +88,4 @@ theorem nonempty_koszulArrowData {n t N : ℕ} (ht : 1 ≤ t) (htn : t ≤ n) (h
       exact ⟨D.append (koszulArrowDataOne (f (Fin.last p)) ht htn hnN hN)⟩
 
 end Koszul
+end Stacks

@@ -15,7 +15,7 @@ for the diagonal `Δ : X ⟶ X ×_Y X`. Then `c(Lpr₁^*ω) ≅ 𝒪_X ≅ c(Lpr
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ def pullbackTwistedInverseImageIsoOfFlat {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X
       (twistedInverseImage f' (isQuasicoherent_homology_derivedPushforward_of_qcqs f')).obj
         ((quasiCoherentDerivedPullback' g).obj K) :=
   haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-    (torIndependent_of_flat_left f g)
+    (AlgebraicGeometry.torIndependent_of_flat_left f g)
   haveI := isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat sq K
   asIso ((twistedInverseImageBaseChangeMap g' f' f g
     (isQuasicoherent_homology_derivedPushforward_of_qcqs g')
@@ -136,9 +136,9 @@ def relativeDualizingComplexRigidity {X Y : Scheme.{u}} [CompactSpace Y] [QuasiS
     (f : X ⟶ Y) [IsProper f] [Flat f] [LocallyOfFinitePresentation f] :
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-    haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+    haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
       QuasiCompact.compactSpace_of_compactSpace (pullback.snd f f)
-    haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) :=
+    haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) :=
       quasiSeparatedSpace_of_quasiSeparated (pullback.snd f f)
     ((DerivedPushforward.derivedStructureSheaf X ≅
         (twistedInverseImage (pullback.diagonal f)
@@ -156,7 +156,7 @@ def relativeDualizingComplexRigidity {X Y : Scheme.{u}} [CompactSpace Y] [QuasiS
           (DerivedPushforward.derivedStructureSheaf Y)) ≅
         (twistedInverseImage (pullback.diagonal f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs (pullback.diagonal f))).obj
-          (((quasiCoherentDerivedTensor (pullback f f)).obj
+          (((quasiCoherentDerivedTensor (Limits.pullback f f)).obj
             ((quasiCoherentDerivedPullback' (pullback.fst f f)).obj
               ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
               (DerivedPushforward.derivedStructureSheaf Y)))).obj
@@ -165,9 +165,9 @@ def relativeDualizingComplexRigidity {X Y : Scheme.{u}} [CompactSpace Y] [QuasiS
               (DerivedPushforward.derivedStructureSheaf Y))))) :=
   haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  haveI : CompactSpace (pullback f f : Scheme.{u}) :=
+  haveI : CompactSpace (Limits.pullback f f : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f f)
-  haveI : QuasiSeparatedSpace (pullback f f : Scheme.{u}) :=
+  haveI : QuasiSeparatedSpace (Limits.pullback f f : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd f f)
   let sq := IsPullback.of_hasPullback f f
   (((twistedInverseImageSectionPullbackRelativeDualizingIso sq (pullback.diagonal f)

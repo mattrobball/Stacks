@@ -111,7 +111,7 @@ section Unitors
 omit [HasWeakSheafify J AddCommGrpCat] [J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- `Stacks.SheafOfModules.Tensor.forgetCompRestrictScalarsIdIso` is the identity at each sheaf
 of modules. -/
-private theorem forgetCompRestrictScalarsIdIso_inv_app
+private theorem _root_.Stacks.SheafOfModules.forgetCompRestrictScalarsIdIso_inv_app
     (M : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     (Stacks.SheafOfModules.Tensor.forgetCompRestrictScalarsIdIso R).inv.app M = 𝟙 _ := by
   ext
@@ -119,13 +119,13 @@ private theorem forgetCompRestrictScalarsIdIso_inv_app
 
 /-- The counit of `Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction` is that of
 `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`. -/
-private theorem sheafificationForgetAdjunction_counit_app
+private theorem _root_.Stacks.SheafOfModules.sheafificationForgetAdjunction_counit_app
     (M : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction R).counit.app M =
       (Stacks.SheafOfModules.Tensor.sheafificationAdjunction R).counit.app M := by
   rw [← Adjunction.homEquiv_symm_id, Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction,
     Adjunction.homEquiv_ofNatIsoRight_symm_apply, Category.id_comp,
-    forgetCompRestrictScalarsIdIso_inv_app]
+    Stacks.SheafOfModules.forgetCompRestrictScalarsIdIso_inv_app]
   exact (Stacks.SheafOfModules.Tensor.sheafificationAdjunction R).homEquiv_symm_id M
 
 variable (A : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R))
@@ -134,46 +134,46 @@ variable (A : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ring
 sealed sheafification of the presheaf left unitor followed by a counit, of
 `Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction` for the first and of
 `Stacks.SheafOfModules.Tensor.sheafificationAdjunction` for the second. -/
-private theorem tensorSheafUnitLeftIso_eq_tensorSheafLeftUnitor :
+private theorem _root_.Stacks.SheafOfModules.tensorSheafUnitLeftIso_eq_tensorSheafLeftUnitor :
     Stacks.SheafOfModules.tensorSheafUnitLeftIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A =
       Stacks.SheafOfModules.tensorSheafLeftUnitor R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R) A :=
-  Iso.ext (congrArg (_ ≫ ·) (sheafificationForgetAdjunction_counit_app R A))
+  Iso.ext (congrArg (_ ≫ ·) (Stacks.SheafOfModules.sheafificationForgetAdjunction_counit_app R A))
 
 /-- The two spellings of the right unit constraint of the tensor product sheaf agree. -/
-private theorem tensorSheafUnitRightIso_eq_tensorLeftFunctorObjUnitIso :
+private theorem _root_.Stacks.SheafOfModules.tensorSheafUnitRightIso_eq_tensorLeftFunctorObjUnitIso :
     Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A =
       Stacks.SheafOfModules.tensorLeftFunctorObjUnitIso R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R) A :=
-  Iso.ext (congrArg (_ ≫ ·) (sheafificationForgetAdjunction_counit_app R A))
+  Iso.ext (congrArg (_ ≫ ·) (Stacks.SheafOfModules.sheafificationForgetAdjunction_counit_app R A))
 
 /-- **The two monoidal structures on `Mod(𝒪)` have the same left unitor.**  Each is the left
 unit constraint `𝒪 ⊗_𝒪 ℱ ≅ ℱ` of the tensor product sheaf: for the re-seated structure that is
 `SheafOfModules.leftUnitor_sheafTensor_eq_iso`, for the strict one
 `Stacks.SheafOfModules.leftUnitor_eq_tensorSheafLeftUnitor`; the two spellings of that constraint
 differ only in the counit they end with, and the counits agree. -/
-theorem leftUnitor_eq_strict :
+theorem _root_.Stacks.SheafOfModules.leftUnitor_eq_strict :
     (@MonoidalCategoryStruct.leftUnitor _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
       (@MonoidalCategoryStruct.leftUnitor _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)).toMonoidalCategoryStruct A) :=
-  ((leftUnitor_sheafTensor_eq_iso R A).trans
-    (tensorSheafUnitLeftIso_eq_tensorSheafLeftUnitor R A)).trans
+  ((Stacks.SheafOfModules.leftUnitor_sheafTensor_eq_iso R A).trans
+    (Stacks.SheafOfModules.tensorSheafUnitLeftIso_eq_tensorSheafLeftUnitor R A)).trans
     (Stacks.SheafOfModules.leftUnitor_eq_tensorSheafLeftUnitor R.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R) A).symm
 
 /-- **The two monoidal structures on `Mod(𝒪)` have the same right unitor.** -/
-theorem rightUnitor_eq_strict :
+theorem _root_.Stacks.SheafOfModules.rightUnitor_eq_strict :
     (@MonoidalCategoryStruct.rightUnitor _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A) =
       (@MonoidalCategoryStruct.rightUnitor _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)).toMonoidalCategoryStruct A) :=
-  ((rightUnitor_sheafTensor_eq_iso R A).trans
-    (tensorSheafUnitRightIso_eq_tensorLeftFunctorObjUnitIso R A)).trans
+  ((Stacks.SheafOfModules.rightUnitor_sheafTensor_eq_iso R A).trans
+    (Stacks.SheafOfModules.tensorSheafUnitRightIso_eq_tensorLeftFunctorObjUnitIso R A)).trans
     (Stacks.SheafOfModules.rightUnitor_eq_tensorSheafRightUnitor R.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R) A).symm
 
@@ -185,19 +185,19 @@ variable (A B D : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.
 
 /-- The comparison `Stacks.SheafOfModules.tensorObjIso` of the strict structure is the component
 of `SheafOfModules.sheafTensorNatIso` through which the re-seated structure is built. -/
-private theorem tensorObjIso_eq_sheafTensorNatIso_app_app :
+private theorem _root_.Stacks.SheafOfModules.tensorObjIso_eq_sheafTensorNatIso_app_app :
     Stacks.SheafOfModules.tensorObjIso R.obj (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)
         A B =
-      ((sheafTensorNatIso R).app A).app B :=
+      ((Stacks.SheafOfModules.sheafTensorNatIso R).app A).app B :=
   Iso.ext ((Stacks.SheafOfModules.tensorObjIso_hom_eq R.obj
     (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R) A B).trans
-      (sheafTensorNatIso_hom_app_app R A B).symm)
+      (Stacks.SheafOfModules.sheafTensorNatIso_hom_app_app R A B).symm)
 
 /-- The two monoidal structures on `Mod(𝒪)` have the same tensor product on objects: both are
 the tensor product sheaf of Tag 01CA. -/
-theorem tensorObj_eq_strict :
+theorem _root_.Stacks.SheafOfModules.tensorObj_eq_strict :
     @MonoidalCategoryStruct.tensorObj _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A B =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A B =
       @MonoidalCategoryStruct.tensorObj _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)).toMonoidalCategoryStruct A B :=
@@ -205,9 +205,9 @@ theorem tensorObj_eq_strict :
 
 /-- The two monoidal structures on `Mod(𝒪)` have the same unit: both are
 `SheafOfModules.unit`. -/
-theorem tensorUnit_eq_strict :
+theorem _root_.Stacks.SheafOfModules.tensorUnit_eq_strict :
     @MonoidalCategoryStruct.tensorUnit _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct =
       @MonoidalCategoryStruct.tensorUnit _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)).toMonoidalCategoryStruct :=
@@ -215,23 +215,23 @@ theorem tensorUnit_eq_strict :
 
 /-- The two monoidal structures on `Mod(𝒪)` have the same associator: both are the localized
 associator conjugated by the same comparison isomorphism. -/
-theorem associator_eq_strict :
+theorem _root_.Stacks.SheafOfModules.associator_eq_strict :
     (@MonoidalCategoryStruct.associator _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct A B D) =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct A B D) =
       (@MonoidalCategoryStruct.associator _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)).toMonoidalCategoryStruct
         A B D) :=
   by
   apply Iso.ext
-  have reseatedFormula := @CategoryTheory.MonoidalCategory.reseat_associator _ _
-    (_root_.SheafOfModules.monoidalCategory R) _ _
-    (_root_.SheafOfModules.sheafTensorNatIso R)
-    (_root_.SheafOfModules.unitIso R) A B D
+  have reseatedFormula := @Stacks.CategoryTheory.MonoidalCategory.reseat_associator _ _
+    (Stacks.Root.SheafOfModules.monoidalCategory R) _ _
+    (Stacks.SheafOfModules.sheafTensorNatIso R)
+    (Stacks.SheafOfModules.unitIso R) A B D
   have strictFormula := congrArg Iso.hom
     (Stacks.SheafOfModules.Strict.associator_eq R.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R) A B D)
-  simp only [tensorObjIso_eq_sheafTensorNatIso_app_app, Iso.trans_hom, Category.assoc]
+  simp only [Stacks.SheafOfModules.tensorObjIso_eq_sheafTensorNatIso_app_app, Iso.trans_hom, Category.assoc]
     at strictFormula
   refine reseatedFormula.trans ?_
   refine Eq.trans ?_ strictFormula.symm
@@ -245,11 +245,11 @@ section Whiskerings
 variable {P Q : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)}
 
 /-- The two monoidal structures on `Mod(𝒪)` have the same left whiskering. -/
-theorem whiskerLeft_eq_strict
+theorem _root_.Stacks.SheafOfModules.whiskerLeft_eq_strict
     (X : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R))
     (g : P ⟶ Q) :
     @MonoidalCategoryStruct.whiskerLeft _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct X P Q g =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct X P Q g =
       @MonoidalCategoryStruct.whiskerLeft _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)).toMonoidalCategoryStruct
@@ -257,10 +257,10 @@ theorem whiskerLeft_eq_strict
   (Stacks.SheafOfModules.Strict.whiskerLeft_eq_sheafTensor R X g).symm
 
 /-- The two monoidal structures on `Mod(𝒪)` have the same right whiskering. -/
-theorem whiskerRight_eq_strict (g : P ⟶ Q)
+theorem _root_.Stacks.SheafOfModules.whiskerRight_eq_strict (g : P ⟶ Q)
     (X : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     @MonoidalCategoryStruct.whiskerRight _ _
-        (monoidalCategorySheafTensor R).toMonoidalCategoryStruct P Q g X =
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor R).toMonoidalCategoryStruct P Q g X =
       @MonoidalCategoryStruct.whiskerRight _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)).toMonoidalCategoryStruct
@@ -274,12 +274,12 @@ section Identity
 /-- The monoidal data of the identity functor from the strict structure of Tag 01CA to the
 re-seated structure: the identity on tensor products and on units, which typechecks because the
 two agree on the nose, together with the agreement of the four remaining structural morphisms. -/
-def idCoreMonoidalStrictToSheafTensor :
+def _root_.Stacks.SheafOfModules.idCoreMonoidalStrictToSheafTensor :
     @Functor.CoreMonoidal (Stacks.SheafOfModules.Strict.Mod R) _
       (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) (Stacks.SheafOfModules.Strict.Mod R) _
-      (monoidalCategorySheafTensor R) (𝟭 (Stacks.SheafOfModules.Strict.Mod R)) :=
-  letI := monoidalCategorySheafTensor R
+      (Stacks.SheafOfModules.monoidalCategorySheafTensor R) (𝟭 (Stacks.SheafOfModules.Strict.Mod R)) :=
+  letI := Stacks.SheafOfModules.monoidalCategorySheafTensor R
   have hwr : ∀ (X Y W : Stacks.SheafOfModules.Strict.Mod R) (a : X ⊗ Y ⟶ W),
       𝟙 X ▷ Y ≫ 𝟙 (X ⊗ Y) ≫ a = a := fun _ _ _ _ => by
     rw [MonoidalCategory.id_whiskerRight, Category.id_comp, Category.id_comp]
@@ -292,46 +292,46 @@ def idCoreMonoidalStrictToSheafTensor :
   @Functor.CoreMonoidal.mk (Stacks.SheafOfModules.Strict.Mod R) _
     (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) (Stacks.SheafOfModules.Strict.Mod R) _
-    (monoidalCategorySheafTensor R) (𝟭 (Stacks.SheafOfModules.Strict.Mod R))
+    (Stacks.SheafOfModules.monoidalCategorySheafTensor R) (𝟭 (Stacks.SheafOfModules.Strict.Mod R))
     (Iso.refl _) (fun _ _ => Iso.refl _)
     (fun f X' => (Category.comp_id _).trans
-      ((whiskerRight_eq_strict R f X').trans (Category.id_comp _).symm))
+      ((Stacks.SheafOfModules.whiskerRight_eq_strict R f X').trans (Category.id_comp _).symm))
     (fun X' f => (Category.comp_id _).trans
-      ((whiskerLeft_eq_strict R X' f).trans (Category.id_comp _).symm))
+      ((Stacks.SheafOfModules.whiskerLeft_eq_strict R X' f).trans (Category.id_comp _).symm))
     (fun X Y Z => (hwr (X ⊗ Y) Z _ _).trans
-      ((congrArg Iso.hom (associator_eq_strict R X Y Z)).symm.trans
+      ((congrArg Iso.hom (Stacks.SheafOfModules.associator_eq_strict R X Y Z)).symm.trans
         (hwl' X (Y ⊗ Z) _ _).symm))
-    (fun X => (congrArg Iso.hom (leftUnitor_eq_strict R X)).trans
+    (fun X => (congrArg Iso.hom (Stacks.SheafOfModules.leftUnitor_eq_strict R X)).trans
       (hwr (𝟙_ (Stacks.SheafOfModules.Strict.Mod R)) X X _).symm)
-    (fun X => (congrArg Iso.hom (rightUnitor_eq_strict R X)).trans
+    (fun X => (congrArg Iso.hom (Stacks.SheafOfModules.rightUnitor_eq_strict R X)).trans
       (hwl X (𝟙_ (Stacks.SheafOfModules.Strict.Mod R)) X _).symm)
 
 /-- **The identity functor from the strict structure of Tag 01CA to the re-seated structure is
 monoidal.** -/
 @[instance_reducible]
-def idMonoidalStrictToSheafTensor :
+def _root_.Stacks.SheafOfModules.idMonoidalStrictToSheafTensor :
     @Functor.Monoidal _ _ (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) _ _
-      (monoidalCategorySheafTensor R) (𝟭 _) :=
+      (Stacks.SheafOfModules.monoidalCategorySheafTensor R) (𝟭 _) :=
   @Functor.CoreMonoidal.toMonoidal _ _
     (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) _ _
-    (monoidalCategorySheafTensor R) _ (idCoreMonoidalStrictToSheafTensor R)
+    (Stacks.SheafOfModules.monoidalCategorySheafTensor R) _ (Stacks.SheafOfModules.idCoreMonoidalStrictToSheafTensor R)
 
 /-- **The identity functor from the re-seated structure to the strict structure of Tag 01CA is
 monoidal.**  This is the direction `CategoryTheory.Monoidal.induced` does not supply; it is the
 inverse of the identity equivalence, whose forward direction is
 `SheafOfModules.idMonoidalStrictToSheafTensor`. -/
 @[instance_reducible]
-def idMonoidalSheafTensorToStrict :
-    @Functor.Monoidal _ _ (monoidalCategorySheafTensor R) _ _
+def _root_.Stacks.SheafOfModules.idMonoidalSheafTensorToStrict :
+    @Functor.Monoidal _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor R) _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) (𝟭 _) :=
   @CategoryTheory.Equivalence.inverseMonoidal _ _
     (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R)) _ _
-    (monoidalCategorySheafTensor R) CategoryTheory.Equivalence.refl
-    (idMonoidalStrictToSheafTensor R)
+    (Stacks.SheafOfModules.monoidalCategorySheafTensor R) CategoryTheory.Equivalence.refl
+    (Stacks.SheafOfModules.idMonoidalStrictToSheafTensor R)
 
 end Identity
 
@@ -349,20 +349,20 @@ site-level `SheafOfModules.rightUnitor_eq_strict` read at the ringed space: the
 statement is an instance of the site-level one and needs no section formula of its own. -/
 theorem rightUnitor_eq_strict :
     (@MonoidalCategoryStruct.rightUnitor _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct
         A).hom =
       (@MonoidalCategoryStruct.rightUnitor _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct A).hom :=
-  congrArg Iso.hom (_root_.SheafOfModules.rightUnitor_eq_strict Z.sheaf A)
+  congrArg Iso.hom (SheafOfModules.rightUnitor_eq_strict Z.sheaf A)
 
 /-- **The two monoidal structures on `Mod(𝒪_Z)` have the same left unitor.** -/
 theorem leftUnitor_eq_strict :
     (@MonoidalCategoryStruct.leftUnitor _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct
         A).hom =
       (@MonoidalCategoryStruct.leftUnitor _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct A).hom :=
-  congrArg Iso.hom (_root_.SheafOfModules.leftUnitor_eq_strict Z.sheaf A)
+  congrArg Iso.hom (SheafOfModules.leftUnitor_eq_strict Z.sheaf A)
 
 /-- **The right unitor of `Stacks.PullbackGradedAlgebra.monoidalCategory` is the right unitor of
 the tensor product sheaf**: both carry a local pure tensor `x ⊗ r` to `r • x`. -/
@@ -386,7 +386,7 @@ variable {Z}
 theorem tensorObj_eq_strict
     (A B : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) :
     @MonoidalCategoryStruct.tensorObj _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A B =
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A B =
       @MonoidalCategoryStruct.tensorObj _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct A B :=
   rfl
@@ -394,7 +394,7 @@ theorem tensorObj_eq_strict
 /-- The two monoidal structures on `Mod(𝒪_Z)` have the same unit. -/
 theorem tensorUnit_eq_strict :
     @MonoidalCategoryStruct.tensorUnit _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct =
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct =
       @MonoidalCategoryStruct.tensorUnit _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct :=
   rfl
@@ -403,11 +403,11 @@ theorem tensorUnit_eq_strict :
 theorem associator_eq_strict
     (A B D : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) :
     (@MonoidalCategoryStruct.associator _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A B
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A B
         D).hom =
       (@MonoidalCategoryStruct.associator _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct A B D).hom :=
-  congrArg Iso.hom (_root_.SheafOfModules.associator_eq_strict Z.sheaf A B D)
+  congrArg Iso.hom (SheafOfModules.associator_eq_strict Z.sheaf A B D)
 
 /-- The two monoidal structures on `Mod(𝒪_Z)` have the same left whiskering. -/
 theorem whiskerLeft_eq_strict
@@ -415,7 +415,7 @@ theorem whiskerLeft_eq_strict
     {B B' : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)}
     (w : B ⟶ B') :
     @MonoidalCategoryStruct.whiskerLeft _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A B
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A B
         B' w =
       @MonoidalCategoryStruct.whiskerLeft _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct A B B' w :=
@@ -427,7 +427,7 @@ theorem whiskerRight_eq_strict
     (v : A ⟶ A')
     (B : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf)) :
     @MonoidalCategoryStruct.whiskerRight _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A A'
+        (SheafOfModules.monoidalCategorySheafTensor Z.sheaf).toMonoidalCategoryStruct A A'
         v B =
       @MonoidalCategoryStruct.whiskerRight _ _
         (Stacks.PullbackGradedAlgebra.monoidalCategory Z).toMonoidalCategoryStruct A A' v B :=

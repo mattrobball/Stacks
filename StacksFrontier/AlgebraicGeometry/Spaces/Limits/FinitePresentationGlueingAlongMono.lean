@@ -49,13 +49,15 @@ condition is checked on the projections of those fibre products.
 * [Stacks Project, Tag 0E90](https://stacks.math.columbia.edu/tag/0E90)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type*} [Category C] [HasPullbacks C]
 
@@ -278,8 +280,9 @@ end Square
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.FinitePresentationSpacesOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Extension along a morphism of finite presentation.** For a morphism `j : X ⟶ Y` of the big
 fppf site of `S` whose Yoneda image is of finite presentation, an algebraic space of finite
@@ -351,10 +354,10 @@ theorem faithful_glueingFunctor_of_mono (hT : (glueingFunctor B S hS wT).Faithfu
       congrArg (fun t => t.hom.right.hom) h
     refine extend_map_injective B S hS j hj (hT.map_injective ?_)
     refine ObjectProperty.hom_ext _ (Comma.hom_ext _ _ ?_ ?_)
-    · exact (ObjectProperty.ι _).map_injective (Over.pullback_map_map_eq_of_isPullback hy hu)
+    · exact (ObjectProperty.ι _).map_injective (CategoryTheory.Over.pullback_map_map_eq_of_isPullback hy hu)
     · exact (ObjectProperty.ι _).map_injective
-        (Over.pullback_map_map_eq_of_isPullback
-          (Over.isPullback_id_of_mono (j := yoneda.map j) (mZ := yoneda.map mZ)
+        (CategoryTheory.Over.pullback_map_map_eq_of_isPullback
+          (CategoryTheory.Over.isPullback_id_of_mono (j := yoneda.map j) (mZ := yoneda.map mZ)
             (by rw [← Functor.map_comp, hm])) hmZ)
 
 include hj H hm hn in
@@ -366,7 +369,7 @@ theorem full_glueingFunctor_of_mono (hT : (glueingFunctor B S hS wT).Full) :
   map_surjective {Y Y'} g := by
     have hy := isPullback_yoneda_map_of_isPullback B S hS H
     have hmy : yoneda.map mZ ≫ yoneda.map j = yoneda.map m := by rw [← Functor.map_comp, hm]
-    have hdeg := Over.isPullback_id_of_mono (j := yoneda.map j) hmy
+    have hdeg := CategoryTheory.Over.isPullback_id_of_mono (j := yoneda.map j) hmy
     have wZy : yoneda.map nU ≫ yoneda.map u = yoneda.map nM ≫ yoneda.map mZ := by
       rw [← Functor.map_comp, ← Functor.map_comp, wZ]
     have wTy : yoneda.map nU' ≫ yoneda.map u' = yoneda.map nM ≫ yoneda.map m := by
@@ -376,31 +379,31 @@ theorem full_glueingFunctor_of_mono (hT : (glueingFunctor B S hS wT).Full) :
     let α : (baseChange B S hS u).obj Y ⟶ (baseChange B S hS u).obj Y' := g.hom.left
     let β : (baseChange B S hS mZ).obj Y ⟶ (baseChange B S hS mZ).obj Y' := g.hom.right
     have hZ : (Over.pullback (yoneda.map nU)).map α.hom ≫
-        (Over.pullbackSquareObjIso wZy Y'.obj).hom =
-          (Over.pullbackSquareObjIso wZy Y.obj).hom ≫
+        (CategoryTheory.Over.pullbackSquareObjIso wZy Y'.obj).hom =
+          (CategoryTheory.Over.pullbackSquareObjIso wZy Y.obj).hom ≫
             (Over.pullback (yoneda.map nM)).map β.hom := by
       have h₀ : (baseChange B S hS nU).map α ≫ (baseChangeSquareIso B S hS wZ).hom.app Y' =
           (baseChangeSquareIso B S hS wZ).hom.app Y ≫ (baseChange B S hS nM).map β := g.hom.w
       have h :=
         congrArg (fun t => (ObjectProperty.ι (IsFinitePresentationSpaceOver B S hS N)).map t) h₀
       simp only [Functor.map_comp, baseChangeSquareIso_hom_app_left, ι_map_baseChange_map,
-        Over.pullbackSquareIso_hom_app] at h
+        CategoryTheory.Over.pullbackSquareIso_hom_app] at h
       exact h
-    have hT' := Over.squareCondition_transportAlong hy hmy hny wZy wTy _ _ hZ
+    have hT' := CategoryTheory.Over.squareCondition_transportAlong hy hmy hny wZy wTy _ _ hZ
     -- the transported morphism of glueing data over `T`
     let αT : (baseChange B S hS u').obj ((extend B S hS j hj).obj Y) ⟶
         (baseChange B S hS u').obj ((extend B S hS j hj).obj Y') :=
-      ObjectProperty.homMk (Over.transportAlong hy α.hom)
+      ObjectProperty.homMk (CategoryTheory.Over.transportAlong hy α.hom)
     let βT : (baseChange B S hS m).obj ((extend B S hS j hj).obj Y) ⟶
         (baseChange B S hS m).obj ((extend B S hS j hj).obj Y') :=
-      ObjectProperty.homMk (Over.transportAlong hdeg β.hom)
+      ObjectProperty.homMk (CategoryTheory.Over.transportAlong hdeg β.hom)
     have hw : (baseChange B S hS nU').map αT ≫
         (baseChangeSquareIso B S hS wT).hom.app ((extend B S hS j hj).obj Y') =
           (baseChangeSquareIso B S hS wT).hom.app ((extend B S hS j hj).obj Y) ≫
             (baseChange B S hS nM).map βT :=
       (ObjectProperty.ι _).map_injective (by
         simp only [Functor.map_comp, baseChangeSquareIso_hom_app_left, ι_map_baseChange_map,
-          Over.pullbackSquareIso_hom_app]
+          CategoryTheory.Over.pullbackSquareIso_hom_app]
         exact hT')
     let g₀ : (glueingFunctor B S hS wT).obj ((extend B S hS j hj).obj Y) ⟶
         (glueingFunctor B S hS wT).obj ((extend B S hS j hj).obj Y') :=
@@ -408,11 +411,11 @@ theorem full_glueingFunctor_of_mono (hT : (glueingFunctor B S hS wT).Full) :
     obtain ⟨h₀, hh₀⟩ := hT.map_surjective g₀
     obtain ⟨h, rfl⟩ := extend_map_surjective B S hS j hj h₀
     refine ⟨h, ObjectProperty.hom_ext _ (Comma.hom_ext _ _ ?_ ?_)⟩
-    · exact (ObjectProperty.ι _).map_injective (Over.transportAlong_injective hy
-        ((Over.pullback_map_map_eq_transportAlong hy h.hom).symm.trans
+    · exact (ObjectProperty.ι _).map_injective (CategoryTheory.Over.transportAlong_injective hy
+        ((CategoryTheory.Over.pullback_map_map_eq_transportAlong hy h.hom).symm.trans
           (congrArg (fun t => t.hom.left.hom) hh₀)))
-    · exact (ObjectProperty.ι _).map_injective (Over.transportAlong_injective hdeg
-        ((Over.pullback_map_map_eq_transportAlong hdeg h.hom).symm.trans
+    · exact (ObjectProperty.ι _).map_injective (CategoryTheory.Over.transportAlong_injective hdeg
+        ((CategoryTheory.Over.pullback_map_map_eq_transportAlong hdeg h.hom).symm.trans
           (congrArg (fun t => t.hom.right.hom) hh₀)))
 
 include hk H hm hn in
@@ -431,15 +434,15 @@ theorem essSurj_glueingFunctor_of_mono (hT : (glueingFunctor B S hS wT).EssSurj)
     -- the extended glueing datum over `T`
     let A' := (extend B S hS k hk).obj A
     let ε : (baseChange B S hS k).obj A' ≅ A :=
-      ObjectProperty.isoMk _ (Over.pullbackMapObjIsoOfMono (yoneda.map k) A.obj)
+      ObjectProperty.isoMk _ (CategoryTheory.Over.pullbackMapObjIsoOfMono (yoneda.map k) A.obj)
     let F₁ := baseChangeFactorIso B S hS hn
     let φ₀ : (baseChange B S hS nU').obj A' ⟶ (baseChange B S hS nM).obj Bm :=
       F₁.hom.app A' ≫ (baseChange B S hS nU).map ε.hom ≫ φ
     have hφ₀ : IsIso φ₀ := by dsimp only [φ₀]; infer_instance
     obtain ⟨X', ⟨Ξ⟩⟩ := hT.mem_essImage
-      (⟨⟨A', Bm, φ₀⟩, hφ₀⟩ : IsoComma (baseChange B S hS nU') (baseChange B S hS nM))
-    let a' : (baseChange B S hS u').obj X' ≅ A' := (IsoComma.fst _ _).mapIso Ξ
-    let b' : (baseChange B S hS m).obj X' ≅ Bm := (IsoComma.snd _ _).mapIso Ξ
+      (⟨⟨A', Bm, φ₀⟩, hφ₀⟩ : CategoryTheory.IsoComma (baseChange B S hS nU') (baseChange B S hS nM))
+    let a' : (baseChange B S hS u').obj X' ≅ A' := (CategoryTheory.IsoComma.fst _ _).mapIso Ξ
+    let b' : (baseChange B S hS m).obj X' ≅ Bm := (CategoryTheory.IsoComma.snd _ _).mapIso Ξ
     have hΞ : (baseChange B S hS nU').map a'.hom ≫ φ₀ =
         (baseChangeSquareIso B S hS wT).hom.app X' ≫ (baseChange B S hS nM).map b'.hom :=
       Ξ.hom.hom.w
@@ -507,3 +510,4 @@ end AlongMono
 end AlgebraicGeometry.FinitePresentationSpacesOver
 
 end
+end Stacks

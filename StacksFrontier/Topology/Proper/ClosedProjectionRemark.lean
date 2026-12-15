@@ -25,6 +25,7 @@ their combination.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- The two ingredients of Stacks Lemma 005P, which Stacks Remark 005Q attributes to Bourbaki
@@ -60,3 +61,4 @@ theorem compactSpace_iff_isClosedMap_fst (X : Type) [TopologicalSpace X] :
       ∀ (Z : Type) [TopologicalSpace Z], IsClosedMap (Prod.fst : Z × X → Z) :=
   let h := isClosedMap_fst_of_compactSpace_and_compactSpace_of_forall_isClosedMap_fst.{0, 0} X
   ⟨h.1, h.2⟩
+end Stacks

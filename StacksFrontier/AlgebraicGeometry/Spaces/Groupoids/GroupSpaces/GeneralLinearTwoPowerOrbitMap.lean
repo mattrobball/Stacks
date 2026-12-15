@@ -57,16 +57,18 @@ product decomposition together with the two already proved components of
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
   (x : baseFunctor k B hk ⟶ projectiveLinePower k B hk (Fin m))
 
 /-- **The section `g ↦ (g, x)` of the projection `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m ⟶ (GL₂)^m`**
@@ -155,3 +157,4 @@ theorem comp_generalLinearTwoPowerOrbitMap :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

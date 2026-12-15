@@ -59,9 +59,11 @@ All the total categories share one hom universe with the base, which is what
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 namespace IsFibredOneMorphism
 
@@ -79,10 +81,10 @@ for every `U` and all `x`, `y` in the fibre over `U` the induced map of presheav
 source — it is locally injective and locally surjective — and every object of a fibre of `p'` is,
 along a covering sieve of the base, in the essential image of the functor induced by `G` on
 fibres. -/
-structure IsStackification (hG : p.IsFibredOneMorphism p' G) (J : GrothendieckTopology 𝒞) :
+structure IsStackification (hG : (IsFibredOneMorphism p p' G)) (J : GrothendieckTopology 𝒞) :
     Prop where
   /-- The target is a stack. -/
-  isStack : p'.IsStack J
+  isStack : (IsStack p' J)
   /-- Clause (1) of Stacks 02ZN. -/
   isLocallyBijective_morPresheafMap : ∀ (U : 𝒞) (x y : p.Fiber U),
     Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
@@ -99,7 +101,7 @@ stackification in the sense of `CategoryTheory.Functor.IsFibredOneMorphism.IsSta
 theorem isStackification_toStageThree {𝒞 : Type t₁} [Category.{vb} 𝒞] {𝒴 : Type t₂}
     [Category.{max t₁ t₂ w vb} 𝒴] (q : 𝒴 ⥤ 𝒞) [q.IsFibered] (J : GrothendieckTopology 𝒞) :
     (isFibredOneMorphism_toStageThree q J).IsStackification J :=
-  have h := _root_.CategoryTheory.Functor.isStackification_toStageThree q J
+  have h := Functor.isStackification_toStageThree q J
   ⟨h.1, h.2.1, h.2.2⟩
 
 end IsFibredOneMorphism
@@ -122,7 +124,7 @@ the maps of morphism presheaves induced by `G` are locally injective and locally
 so are those induced by `G ⋙ E` for an equivalence `E` over the site: the map of `E` is bijective
 over every object. -/
 theorem isLocallyBijective_morPresheafMap_comp_of_isEquivalenceOver_right
-    (hG : p.IsFibredOneMorphism p' G) (hE : p'.IsFibredOneMorphism q' E)
+    (hG : (IsFibredOneMorphism p p' G)) (hE : (IsFibredOneMorphism p' q' E))
     (hEeq : IsEquivalenceOver p' q' E)
     (hGmor : ∀ (U : 𝒞) (a b : p.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap a b) ∧
@@ -146,8 +148,8 @@ omit [p'.IsFibered] in
 /-- **Clause (1) of Stacks 02ZN cancels.** If the maps of morphism presheaves induced by `F ⋙ H`
 are locally injective and locally surjective, and those induced by `H` are locally injective,
 then those induced by `F` are locally injective and locally surjective. -/
-theorem isLocallyBijective_morPresheafMap_of_comp (hF : p.IsFibredOneMorphism q F)
-    (hH : q.IsFibredOneMorphism q' H)
+theorem isLocallyBijective_morPresheafMap_of_comp (hF : (IsFibredOneMorphism p q F))
+    (hH : (IsFibredOneMorphism q q' H))
     (hHmor : ∀ (U : 𝒞) (a b : q.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hH.morPresheafMap a b) ∧
         Presheaf.IsLocallySurjective (J.over U) (hH.morPresheafMap a b))
@@ -174,8 +176,8 @@ along a covering sieve of `V`, in the essential image of `F` on fibres.
 An isomorphism `H (F a) ≅ H z` is, along a covering sieve, the image under `H` of a morphism
 `(F a)|_W ⟶ z|_W` of the fibre over `W`, which is an isomorphism because `𝒴` is fibred in
 groupoids, and `(F a)|_W` is isomorphic to `F (a|_W)`. -/
-theorem locally_essImage_of_essImage_comp (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F) (hH : q.IsFibredOneMorphism q' H)
+theorem locally_essImage_of_essImage_comp (hq : (IsFiberedInGroupoids q))
+    (hF : (IsFibredOneMorphism p q F)) (hH : (IsFibredOneMorphism q q' H))
     (hHmor : ∀ (U : 𝒞) (a b : q.Fiber U),
       Presheaf.IsLocallyInjective (J.over U) (hH.morPresheafMap a b) ∧
         Presheaf.IsLocallySurjective (J.over U) (hH.morPresheafMap a b))
@@ -189,12 +191,12 @@ theorem locally_essImage_of_essImage_comp (hq : q.IsFiberedInGroupoids)
     (a := (fiberFunctorOfCompEq hF.comp_eq V).obj a) (b := z) φ.hom
   refine ⟨R, hR, fun W g hg => ?_⟩
   obtain ⟨u, -⟩ := hlift g hg
-  have hu : q.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map u) := u.property
-  have := hq.isStronglyCartesian_homLift (𝟙 W) (Fiber.fiberInclusion.map u)
-  have hiso : IsIso (Fiber.fiberInclusion.map u) :=
-    IsStronglyCartesian.isIso_of_base_isIso q (𝟙 W) (Fiber.fiberInclusion.map u)
+  have hu : q.IsHomLift (𝟙 W) (Functor.Fiber.fiberInclusion.map u) := u.property
+  have := hq.isStronglyCartesian_homLift (𝟙 W) (Functor.Fiber.fiberInclusion.map u)
+  have hiso : IsIso (Functor.Fiber.fiberInclusion.map u) :=
+    Functor.IsStronglyCartesian.isIso_of_base_isIso q (𝟙 W) (Functor.Fiber.fiberInclusion.map u)
   exact ⟨pullbackFiber p a g, ⟨(hF.mapPullbackFiberIso a g).symm ≪≫
-    Fiber.isoMk (@asIso _ _ _ _ (Fiber.fiberInclusion.map u) hiso) hu⟩⟩
+    Fiber.isoMk (@asIso _ _ _ _ (Functor.Fiber.fiberInclusion.map u) hiso) hu⟩⟩
 
 omit [p.IsFibered] [q.IsFibered] in
 /-- **Clause (2) of Stacks 02ZN transports along an equivalence over the site on the target.**
@@ -202,7 +204,7 @@ If every object of a fibre of `p'` is locally in the essential image of `G` on f
 object of a fibre of `q'` is locally in the essential image of `G ⋙ E`, for an equivalence `E`
 over the site. -/
 theorem locally_essImage_comp_of_isEquivalenceOver_right
-    (hG : p.IsFibredOneMorphism p' G) (hE : p'.IsFibredOneMorphism q' E)
+    (hG : (IsFibredOneMorphism p p' G)) (hE : (IsFibredOneMorphism p' q' E))
     (hEeq : IsEquivalenceOver p' q' E)
     (hGobj : ∀ (U : 𝒞) (x : p'.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber p' x f))
@@ -211,7 +213,7 @@ theorem locally_essImage_comp_of_isEquivalenceOver_right
       (fiberFunctorOfCompEq (hG.comp hE).comp_eq V).essImage (pullbackFiber q' x f) :=
   locallyEssSurj_comp hG hE J hGobj (fun U _ => ⟨⊤, J.top_mem U, fun V _ _ =>
     have := essSurj_fiberFunctorOfCompEq_of_isEquivalenceOver hE.comp_eq hEeq V
-    EssSurj.mem_essImage (fiberFunctorOfCompEq hE.comp_eq V) _⟩) U x
+    Functor.EssSurj.mem_essImage (fiberFunctorOfCompEq hE.comp_eq V) _⟩) U x
 
 variable {J}
 
@@ -220,9 +222,9 @@ Stacks 02ZN.** Let `G : 𝒳 ⥤ 𝒳'` and `H : 𝒴 ⥤ 𝒴'` be stackificati
 equivalence over the site with a vertical 2-isomorphism `F ⋙ H ≅ G ⋙ E`. Then the maps of
 morphism presheaves induced by `F` are locally injective and locally surjective. -/
 theorem isLocallyBijective_morPresheafMap_of_isEquivalenceOver
-    (hF : p.IsFibredOneMorphism q F) (hG : p.IsFibredOneMorphism p' G)
-    (hH : q.IsFibredOneMorphism q' H) (hGst : hG.IsStackification J)
-    (hHst : hH.IsStackification J) (hE : p'.IsFibredOneMorphism q' E)
+    (hF : (IsFibredOneMorphism p q F)) (hG : (IsFibredOneMorphism p p' G))
+    (hH : (IsFibredOneMorphism q q' H)) (hGst : hG.IsStackification J)
+    (hHst : hH.IsStackification J) (hE : (IsFibredOneMorphism p' q' E))
     (hEeq : IsEquivalenceOver p' q' E) (α : F ⋙ H ≅ G ⋙ E)
     (hα : ∀ a : 𝒳, q'.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) (U : 𝒞) (a b : p.Fiber U) :
     Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap a b) ∧
@@ -237,10 +239,10 @@ Stacks 02ZN**, when its target is fibred in groupoids. Let `G : 𝒳 ⥤ 𝒳'` 
 stackifications and let `E : 𝒳' ⥤ 𝒴'` be an equivalence over the site with a vertical
 2-isomorphism `F ⋙ H ≅ G ⋙ E`. Then every object of a fibre of `𝒴` is, along a covering sieve,
 in the essential image of `F` on fibres. -/
-theorem locally_essImage_of_isEquivalenceOver (hq : q.IsFiberedInGroupoids)
-    (hF : p.IsFibredOneMorphism q F) (hG : p.IsFibredOneMorphism p' G)
-    (hH : q.IsFibredOneMorphism q' H) (hGst : hG.IsStackification J)
-    (hHst : hH.IsStackification J) (hE : p'.IsFibredOneMorphism q' E)
+theorem locally_essImage_of_isEquivalenceOver (hq : (IsFiberedInGroupoids q))
+    (hF : (IsFibredOneMorphism p q F)) (hG : (IsFibredOneMorphism p p' G))
+    (hH : (IsFibredOneMorphism q q' H)) (hGst : hG.IsStackification J)
+    (hHst : hH.IsStackification J) (hE : (IsFibredOneMorphism p' q' E))
     (hEeq : IsEquivalenceOver p' q' E) (α : F ⋙ H ≅ G ⋙ E)
     (hα : ∀ a : 𝒳, q'.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) (U : 𝒞) (y : q.Fiber U) :
     ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
@@ -266,3 +268,4 @@ theorem locally_essImage_of_isEquivalenceOver (hq : q.IsFiberedInGroupoids)
 end Stackification
 
 end CategoryTheory.Functor
+end Stacks

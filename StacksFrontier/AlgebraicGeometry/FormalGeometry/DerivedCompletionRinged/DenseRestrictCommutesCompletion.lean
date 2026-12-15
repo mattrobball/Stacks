@@ -84,17 +84,19 @@ registrations stay where they are.
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -240,3 +242,4 @@ theorem nonempty_iso_mapDerivedCategory_derivedCompletion_denseReplacement
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

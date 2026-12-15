@@ -78,15 +78,17 @@ depends on it, and nothing here supplies it.
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pseudofunctor
-open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor
+open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe t v' v u' u
 
 namespace CategoryTheory.Pseudofunctor.DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor.DescentData
 
 variable {C : Type u} [Category.{v} C]
   {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
@@ -111,15 +113,16 @@ theorem pullHom_hom_eq_of_toDescentData
     {Z : C} (q : Z ⟶ S) {i₁ i₂ : ι} (t₁ : Z ⟶ X i₁) (t₂ : Z ⟶ X i₂)
     (h₁ : t₁ ≫ f i₁ = q) (h₂ : t₂ ≫ f i₂ = q) :
     pullHom (θ.hom i₁) t₁ q q h₁ h₁ = pullHom (θ.hom i₂) t₂ q q h₂ h₂ :=
-  ((subtypeCompatibleHomEquiv F f).symm θ).property i₁ i₂ (Over.mk q)
+  ((DescentData.subtypeCompatibleHomEquiv F f).symm θ).property i₁ i₂ (Over.mk q)
     (Over.homMk t₁ h₁) (Over.homMk t₂ h₂)
     (Over.OverMorphism.ext (by simpa using h₁.trans h₂.symm))
 
 end CategoryTheory.Pseudofunctor.DescentData
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -178,3 +181,4 @@ theorem frobeniusColimitModulePseudofunctor_mapComp'_inv_app
 end AlgebraicGeometry
 
 end
+end Stacks

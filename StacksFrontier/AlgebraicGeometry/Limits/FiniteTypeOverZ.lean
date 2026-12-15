@@ -56,9 +56,10 @@ and that predicate has no inhabitant in this repository.
 * [Stacks Project, Tag 01ZA](https://stacks.math.columbia.edu/tag/01ZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe v u
 
@@ -76,6 +77,7 @@ theorem exists_factorsThrough_of_range_subset {X Z : Scheme.{u}} (U : X.Opens) (
   ⟨IsOpenImmersion.lift U.ι g (by simpa using h), IsOpenImmersion.lift_fac _ _ _⟩
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
@@ -129,3 +131,4 @@ end Scheme.Modules
 end AlgebraicGeometry
 
 end
+end Stacks

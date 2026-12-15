@@ -55,7 +55,7 @@ omit [Smooth sX] in
 /-- The cycle of a closed subscheme `Y` of pure dimension `e` vanishes in every other
 dimension. -/
 theorem cycleAssociatedToClosedSubscheme_eq_zero_of_relativeDimension [LocallyOfFiniteType sX]
-    {e : ℕ} (hY : RelativeDimension (i ≫ sX) e) {m : ℤ} (hm : m ≠ e) :
+    {e : ℕ} (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) {m : ℤ} (hm : m ≠ e) :
     cycleAssociatedToClosedSubscheme (fieldChowSituation k) sX i m = 0 := by
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
   refine cycleAssociatedToClosedSubscheme_apply_eq_zero _ sX i m x ?_
@@ -78,7 +78,7 @@ theorem properChowPushforward_fundamentalChowClass_eq_mk (m : ℤ) :
 /-- **`i_*[Y]_e` read in codimension `c` is the class `[Y] ∈ CH^c(X)`**, for `Y` of pure
 dimension `e`. -/
 theorem chowGroupToCodimension_properChowPushforward_fundamentalChowClass {e : ℕ}
-    (hY : RelativeDimension (i ≫ sX) e) (c : ℤ) :
+    (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (c : ℤ) :
     chowGroupToCodimension sX e c
         (properChowPushforward (fieldChowSituation k) (i ≫ sX) sX i rfl e
           (properPushforwardDescends _ _ _ _ _ _)
@@ -104,7 +104,7 @@ every `θ ∈ CH^q(X)`, the intersection product (Stacks 0FC0, part by part) of 
 `i^! : CH^q(X) ⟶ CH_{e-q}(Y)` is the Gysin map of `i` (`Stacks.Chow.regularImmersionGysin`). -/
 theorem codimensionIntersectionProduct_closedSubschemeClass
     (hreg : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion i) (e : ℕ)
-    (hY : RelativeDimension (i ≫ sX) e) (c q : ℤ) (θ : codimensionChowGroup k sX q) :
+    (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (c q : ℤ) (θ : codimensionChowGroup k sX q) :
     codimensionIntersectionProduct k sX c q (closedSubschemeClass sX i c) θ =
       chowGroupToCodimension sX (e - q) (c + q)
         (properChowPushforward (fieldChowSituation k) (i ≫ sX) sX i rfl (e - q)
@@ -135,7 +135,7 @@ dimension `e` (a closed immersion of smooth schemes is regular, Tag 067U). For e
 `θ ∈ CH^q(X)`, the product of the class `[D] ∈ CH^1(X)` with `θ` is `i_*(i^!θ)` read in
 `CH^{1+q}(X)`. -/
 theorem codimensionIntersectionProduct_closedSubschemeClass_one_of_smooth [Smooth (i ≫ sX)]
-    (e : ℕ) (hY : RelativeDimension (i ≫ sX) e) (q : ℤ) (θ : codimensionChowGroup k sX q) :
+    (e : ℕ) (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (q : ℤ) (θ : codimensionChowGroup k sX q) :
     codimensionIntersectionProduct k sX 1 q (closedSubschemeClass sX i 1) θ =
       chowGroupToCodimension sX (e - q) (1 + q)
         (properChowPushforward (fieldChowSituation k) (i ≫ sX) sX i rfl (e - q)

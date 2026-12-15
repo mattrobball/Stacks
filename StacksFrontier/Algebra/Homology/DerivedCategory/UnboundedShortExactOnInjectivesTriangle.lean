@@ -330,7 +330,7 @@ public lemma derivedUnit_isIso_of_isKInjective
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (I : CochainComplex A ℤ) [I.IsKInjective] :
     IsIso (a.app ((HomotopyCategory.quotient _ _).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F (exists_quasiIso_kInjective A)).2
     DerivedCategory.Qh R a I inferInstance
 

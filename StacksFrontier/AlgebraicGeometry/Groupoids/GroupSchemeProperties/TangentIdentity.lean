@@ -36,9 +36,10 @@ first coordinate, and symmetrically on the second factor.
 * [Stacks Project, Tag 0BF5](https://stacks.math.columbia.edu/tag/0BF5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -628,3 +629,4 @@ end AlgebraicGeometry
 
 end
 
+end Stacks

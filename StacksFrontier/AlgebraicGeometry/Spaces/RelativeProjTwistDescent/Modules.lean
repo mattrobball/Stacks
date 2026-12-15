@@ -37,11 +37,12 @@ so they descend through Stacks 03M3 to a quasi-coherent `𝒪_P`-module `𝒪_P(
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
 
@@ -64,7 +65,7 @@ def twistModule (n : ℤ) :
 
 /-- **The twist `𝒪_P(n)` is quasi-coherent** on the small étale site of `P`. -/
 theorem isQuasicoherentOnSite_twistModule (n : ℤ) :
-    (s.twistModule Px n).obj.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (s.twistModule Px n).obj) :=
   isQuasicoherentOnSite_presentationDescendedModule _ _ _ _ _
 
 /-- **The inverse image of `𝒪_P(n)` along the chart `P_U ⟶ P` is the twist `𝒪(n)` of Stacks 01NR on
@@ -102,3 +103,4 @@ theorem twistModuleChartIso_comm (n : ℤ) :
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

@@ -66,7 +66,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -75,7 +75,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 private instance : (derivedPushforward (X := X) (Y := Y) f).CommShift ℤ :=
   (derivedAdjunction f).rightAdjointCommShift ℤ
@@ -103,14 +103,14 @@ full (closed under isomorphisms), saturated and triangulated, and `Lf^* : D' ⥤
 and faithful. -/
 @[stacks 0D7Q]
 theorem unitIsIso_saturated_triangulated_fullyFaithful :
-    (derivedAdjunction f).unitIsIso.IsClosedUnderIsomorphisms ∧
-      (derivedAdjunction f).unitIsIso.IsSaturated ∧
-      (derivedAdjunction f).unitIsIso.IsTriangulated ∧
-      ((derivedAdjunction f).unitIsIso.ι ⋙ derivedPullback f).Full ∧
-      ((derivedAdjunction f).unitIsIso.ι ⋙ derivedPullback f).Faithful := by
-  exact ⟨(derivedAdjunction f).isClosedUnderIsomorphisms_unitIsIso, inferInstance,
-    inferInstance, (derivedAdjunction f).fullyFaithfulιCompLeftAdjoint.full,
-    (derivedAdjunction f).fullyFaithfulιCompLeftAdjoint.faithful⟩
+    (CategoryTheory.Adjunction.unitIsIso (derivedAdjunction f)).IsClosedUnderIsomorphisms ∧
+      (CategoryTheory.ObjectProperty.IsSaturated (CategoryTheory.Adjunction.unitIsIso (derivedAdjunction f))) ∧
+      (CategoryTheory.Adjunction.unitIsIso (derivedAdjunction f)).IsTriangulated ∧
+      ((CategoryTheory.Adjunction.unitIsIso (derivedAdjunction f)).ι ⋙ derivedPullback f).Full ∧
+      ((CategoryTheory.Adjunction.unitIsIso (derivedAdjunction f)).ι ⋙ derivedPullback f).Faithful := by
+  exact ⟨(CategoryTheory.Adjunction.isClosedUnderIsomorphisms_unitIsIso (derivedAdjunction f)), inferInstance,
+    inferInstance, (CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjoint (derivedAdjunction f)).full,
+    (CategoryTheory.Adjunction.fullyFaithfulιCompLeftAdjoint (derivedAdjunction f)).faithful⟩
 
 /-- **The subcategory of `D(O_C)` on which the counit of `Lf^* ⊣ Rf_*` is invertible.** For a
 morphism of ringed topoi `f : (Sh(C), O_C) ⟶ (Sh(D), O_D)`, the full subcategory `D'` of
@@ -119,14 +119,14 @@ full (closed under isomorphisms), saturated and triangulated, and `Rf_* : D' ⥤
 and faithful. -/
 @[stacks 0D7R]
 theorem counitIsIso_saturated_triangulated_fullyFaithful :
-    (derivedAdjunction f).counitIsIso.IsClosedUnderIsomorphisms ∧
-      (derivedAdjunction f).counitIsIso.IsSaturated ∧
-      (derivedAdjunction f).counitIsIso.IsTriangulated ∧
-      ((derivedAdjunction f).counitIsIso.ι ⋙ derivedPushforward (X := X) (Y := Y) f).Full ∧
-      ((derivedAdjunction f).counitIsIso.ι ⋙ derivedPushforward (X := X) (Y := Y) f).Faithful := by
-  exact ⟨(derivedAdjunction f).isClosedUnderIsomorphisms_counitIsIso, inferInstance,
-    inferInstance, (derivedAdjunction f).fullyFaithfulιCompRightAdjoint.full,
-    (derivedAdjunction f).fullyFaithfulιCompRightAdjoint.faithful⟩
+    (CategoryTheory.Adjunction.counitIsIso (derivedAdjunction f)).IsClosedUnderIsomorphisms ∧
+      (CategoryTheory.ObjectProperty.IsSaturated (CategoryTheory.Adjunction.counitIsIso (derivedAdjunction f))) ∧
+      (CategoryTheory.Adjunction.counitIsIso (derivedAdjunction f)).IsTriangulated ∧
+      ((CategoryTheory.Adjunction.counitIsIso (derivedAdjunction f)).ι ⋙ derivedPushforward (X := X) (Y := Y) f).Full ∧
+      ((CategoryTheory.Adjunction.counitIsIso (derivedAdjunction f)).ι ⋙ derivedPushforward (X := X) (Y := Y) f).Faithful := by
+  exact ⟨(CategoryTheory.Adjunction.isClosedUnderIsomorphisms_counitIsIso (derivedAdjunction f)), inferInstance,
+    inferInstance, (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjoint (derivedAdjunction f)).full,
+    (CategoryTheory.Adjunction.fullyFaithfulιCompRightAdjoint (derivedAdjunction f)).faithful⟩
 
 end Stacks.Cohomology.CohomologicalDescent
 

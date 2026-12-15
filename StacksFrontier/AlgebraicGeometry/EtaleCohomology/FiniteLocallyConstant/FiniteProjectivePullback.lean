@@ -35,32 +35,32 @@ open Stacks.ConstantSheaf
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 attribute [local instance] Stacks.Sites.overPost_isDenseSubsite
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
 
 /-- **Local constancy with finite projective values transports between the two small étale
 sites.** The restriction along the embedding of a sheaf of `Λ`-modules on Mathlib's small étale
 site is locally constant with finite projective values exactly when the sheaf is. -/
-public theorem isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff
     (F : Sheaf X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)) :
-    IsFiniteProjectiveLocallyConstant Λ (topology B X.obj X.property)
-        ((sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).inverse.obj F) ↔
+    IsFiniteProjectiveLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).inverse.obj F) ↔
       IsFiniteProjectiveLocallyConstant Λ X.obj.smallEtaleTopology F :=
   Stacks.Sites.forall_exists_cover_iff_of_isDenseSubsite
-    (topology B X.obj X.property) X.obj.smallEtaleTopology (toEtaleSite B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property)
     (T := fun V => ∃ E : ModuleCat.{max (u + 1) r} Λ, Module.Finite Λ E ∧ Module.Projective Λ E ∧
-      Nonempty ((constantSheaf ((topology B X.obj X.property).over V) _).obj E ≅
-        ((topology B X.obj X.property).overPullback _ V).obj
-          ((sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).inverse.obj F)))
+      Nonempty ((constantSheaf ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over V) _).obj E ≅
+        ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).overPullback _ V).obj
+          ((Stacks.AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max (u + 1) r} Λ)).inverse.obj F)))
     (T' := fun W => ∃ E : ModuleCat.{max (u + 1) r} Λ, Module.Finite Λ E ∧ Module.Projective Λ E ∧
       Nonempty ((constantSheaf (X.obj.smallEtaleTopology.over W) _).obj E ≅
         (X.obj.smallEtaleTopology.overPullback _ W).obj F))
     (fun g ⟨E, h1, h2, ⟨φ⟩⟩ => ⟨E, h1, h2, ⟨(mapPullbackConstantSheafIso _ _ g).app E ≪≫
-      ((topology B X.obj X.property).overMapPullback _ g).mapIso φ⟩⟩)
+      ((Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property).overMapPullback _ g).mapIso φ⟩⟩)
     (fun g ⟨E, h1, h2, ⟨φ⟩⟩ => ⟨E, h1, h2, ⟨(mapPullbackConstantSheafIso _ _ g).app E ≪≫
       (X.obj.smallEtaleTopology.overMapPullback _ g).mapIso φ⟩⟩)
     (fun V => exists_congr fun E => and_congr_right fun _ => and_congr_right fun _ =>
       nonempty_constantSheaf_iso_overPullback_sheafPushforward_iff
-        (topology B X.obj X.property) X.obj.smallEtaleTopology (toEtaleSite B X.obj X.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) X.obj.smallEtaleTopology (Stacks.AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property)
         (ModuleCat.{max (u + 1) r} Λ) V E F)
 
 end AlgebraicGeometry.SmallEtale
@@ -83,13 +83,13 @@ public theorem isFiniteProjectiveLocallyConstant_etaleModuleInverseImage {X Y : 
     IsFiniteProjectiveLocallyConstant Λ Y.smallEtaleTopology
       ((etaleModuleInverseImage.{u, r} Λ g).obj F) := by
   have : Small.{u} ({X, Y} : Set Scheme.{u}) := inferInstance
-  let B := BigEtaleSite.ofSet ({X, Y} : Set Scheme.{u})
-  let X' : B.Scheme := B.obj X (BigEtaleSite.contains_ofSet _ (by simp))
-  let Y' : B.Scheme := B.obj Y (BigEtaleSite.contains_ofSet _ (by simp))
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet ({X, Y} : Set Scheme.{u})
+  let X' : B.Scheme := B.obj X (AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp))
+  let Y' : B.Scheme := B.obj Y (AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp))
   let g' : Y' ⟶ X' := ObjectProperty.homMk g
-  have hB := (SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B X' Λ F).2 hF
-  have hP := isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ g' _ hB
-  refine (SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B Y' Λ _).1 ?_
+  have hB := (AlgebraicGeometry.SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B X' Λ F).2 hF
+  have hP := AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ g' _ hB
+  refine (AlgebraicGeometry.SmallEtale.isFiniteProjectiveLocallyConstant_sheafEquiv_inverse_iff B Y' Λ _).1 ?_
   exact isFiniteProjectiveLocallyConstant_congr _ _
     (etaleModulesToSmallEtalePullbackIso B Λ g' F).symm hP
 

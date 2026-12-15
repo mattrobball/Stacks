@@ -34,9 +34,10 @@ that concerns `b^*ℱ`.
 * [Stacks Project, Tag 05JM](https://stacks.math.columbia.edu/tag/05JM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.PerfectComplexes Stacks.Cohomology.TorAmplitude
 
 universe u
@@ -44,6 +45,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.CoherentTFAE (specModule restrictIsoSpecTilde)
 open Stacks.AlgebraicGeometry.FiniteDirectImageCoherent (specModuleIsoSections)
@@ -77,35 +79,35 @@ theorem exists_shortExact_finite_projective_of_hasProjectiveDimensionLE_one
 /-- **A quasi-coherent module whose sections over an affine open are the cokernel of an injection
 of finite projective modules is perfect of Tor dimension at most one there.** Its restriction
 to `V`, placed in degree zero, is perfect of Tor amplitude in `[-1, 0]`. -/
-theorem isPerfect_and_hasTorAmplitude_restrict_of_shortExact_sections {Y : Scheme.{u}}
+theorem isPerfect_and_hasTorAmplitude_restrict_of_shortExact_sections {Y : AlgebraicGeometry.Scheme.{u}}
     (M : Y.Modules) [M.IsQuasicoherent] (V : Y.affineOpens)
     (T : ShortComplex (ModuleCat.{u} Γ(Y, V.val))) (hT : T.ShortExact)
     [Module.Finite Γ(Y, V.val) T.X₁] [Module.Projective Γ(Y, V.val) T.X₁]
     [Module.Finite Γ(Y, V.val) T.X₂] [Module.Projective Γ(Y, V.val) T.X₂]
     (e : T.X₃ ≅ ModuleCat.of Γ(Y, V.val) Γ(M, V.val)) :
     IsPerfect.{u, u, u + 1} (X := V.val.toScheme.toRingedSpace)
-        ((Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor Y.Modules 0).obj M)) ∧
       HasTorAmplitude V.val.toScheme.toRingedSpace
-        ((Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor Y.Modules 0).obj M)) (-1) 0 := by
   let j := V.property.isoSpec.hom
-  let N := (tilde.functor Γ(Y, V.val)).obj T.X₃
+  let N := (AlgebraicGeometry.tilde.functor Γ(Y, V.val)).obj T.X₃
   obtain ⟨hperf, htor⟩ := isPerfect_and_hasTorAmplitude_of_hasTwoTermFiniteLocallyFreeResolution N
     (hasTwoTermFiniteLocallyFreeResolution_tilde T hT)
-  let eM : (Scheme.Modules.restrictFunctor V.val.ι).obj M ≅
-      (Scheme.Modules.restrictFunctor j).obj N :=
+  let eM : (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.val.ι).obj M ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).obj N :=
     restrictIsoSpecTilde M V.property ≪≫
-      ((Scheme.Modules.restrictFunctorIsoPullback j).app (tilde (specModule M V.property))).symm ≪≫
-      (Scheme.Modules.restrictFunctor j).mapIso
-        ((tilde.functor Γ(Y, V.val)).mapIso (specModuleIsoSections M V ≪≫ e.symm))
-  let eK : (Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app (AlgebraicGeometry.tilde (specModule M V.property))).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapIso
+        ((AlgebraicGeometry.tilde.functor Γ(Y, V.val)).mapIso (specModuleIsoSections M V ≪≫ e.symm))
+  let eK : (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj
         ((DerivedCategory.singleFunctor Y.Modules 0).obj M) ≅
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
-        ((DerivedCategory.singleFunctor (Spec Γ(Y, V.val)).Modules 0).obj N) :=
-    ((Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategorySingleFunctor 0).app M ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.Spec Γ(Y, V.val)).Modules 0).obj N) :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategorySingleFunctor 0).app M ≪≫
       (DerivedCategory.singleFunctor V.val.toScheme.Modules 0).mapIso eM ≪≫
-      (((Scheme.Modules.restrictFunctor j).mapDerivedCategorySingleFunctor 0).app N).symm
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategorySingleFunctor 0).app N).symm
   refine ⟨Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
       (X := V.val.toScheme.toRingedSpace) eK.symm
       (ComplexAndDivisorSituation.isPerfect_restrictFunctor_mapDerivedCategory j hperf), ?_⟩
@@ -121,22 +123,22 @@ theorem isPerfect_and_hasTorAmplitude_restrict_of_shortExact_sections {Y : Schem
 presented module on a scheme `X` which is finite locally free of constant rank `r` on a
 scheme-theoretically dense open `U`. The pullback of `ℱ` to the blowup of `X` in the `r`-th
 Fitting ideal of `ℱ` is a perfect `𝒪_{X'}`-module of Tor amplitude in `[-1, 0]`. -/
-theorem isPerfect_and_hasTorAmplitude_modulePullback_fittingBlowUp {X : Scheme.{u}}
+theorem isPerfect_and_hasTorAmplitude_modulePullback_fittingBlowUp {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) [F.IsFinitePresentation] (U : X.Opens) (r : ℕ)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
     (hrank : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback U.ι).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj F) r) :
     IsPerfect.{u, u, u + 1}
         ((DerivedCategory.singleFunctor (blowUp (fittingIdeal F (r : ℤ))).Modules 0).obj
-          ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)) ∧
+          ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)) ∧
       HasTorAmplitude (blowUp (fittingIdeal F (r : ℤ))).toRingedSpace
         ((DerivedCategory.singleFunctor (blowUp (fittingIdeal F (r : ℤ))).Modules 0).obj
-          ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)) (-1) 0 := by
-  have hGfp : ((Scheme.Modules.pullback
+          ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F)) (-1) 0 := by
+  have hGfp : ((AlgebraicGeometry.Scheme.Modules.pullback
       (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F).IsFinitePresentation :=
     @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _
       (blowUpToBase (fittingIdeal F (r : ℤ))).toLRSHom.toShHom F ‹_›
-  have hGqc : ((Scheme.Modules.pullback
+  have hGqc : ((AlgebraicGeometry.Scheme.Modules.pullback
       (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F).IsQuasicoherent :=
     SheafOfModules.instIsQuasicoherentOfIsFinitePresentation.{u, u, u} _
   refine isPerfect_and_hasTorAmplitude_of_forall_restrict _ (-1) 0 fun y => ?_
@@ -144,10 +146,10 @@ theorem isPerfect_and_hasTorAmplitude_modulePullback_fittingBlowUp {X : Scheme.{
     exists_affineOpen_hasProjectiveDimensionLE_one_pullback_fittingBlowUp F U r hU hrank y
   have hpd' : HasProjectiveDimensionLE
       (ModuleCat.of Γ(blowUp (fittingIdeal F (r : ℤ)), V)
-        Γ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F, V)) 1 :=
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F, V)) 1 :=
     hasProjectiveDimensionLT_of_iso ULift.moduleEquiv.toModuleIso _
   have hfpV : Module.FinitePresentation Γ(blowUp (fittingIdeal F (r : ℤ)), V)
-      Γ((Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F, V) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback (blowUpToBase (fittingIdeal F (r : ℤ)))).obj F, V) :=
     finitePresentation_sections_on_affine _ ⟨V, hV⟩
   obtain ⟨T, hT, h₁, h₂, h₃, h₄, ⟨e⟩⟩ :=
     exists_shortExact_finite_projective_of_hasProjectiveDimensionLE_one _ hpd'
@@ -156,3 +158,4 @@ theorem isPerfect_and_hasTorAmplitude_modulePullback_fittingBlowUp {X : Scheme.{
 end AlgebraicGeometry
 
 end
+end Stacks

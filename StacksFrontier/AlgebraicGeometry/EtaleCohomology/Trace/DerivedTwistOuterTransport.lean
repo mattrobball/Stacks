@@ -25,13 +25,15 @@ isomorphism `RF₂ ∘ RF₁ ≅ R(F₂ ∘ F₁) ≅ R(G₂ ∘ G₁) ≅ RG₂
   endomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u₁ v₁
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -167,3 +169,4 @@ end Outer
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -57,9 +57,10 @@ All names are in the namespace `CategoryTheory.SimplicialSemiRepresentable`.
 * [Stacks Project, Tag 09X8](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation Opposite
 
 universe u
 
@@ -166,3 +167,4 @@ theorem derivedTotalInverseImageEquivalenceAugmented_inverse'
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -44,11 +44,13 @@ same universe levels, so it is no less general than its second component.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.FlatDimensionSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05MV.** In Situation 05MT:
 
@@ -62,11 +64,12 @@ situation alone. -/
 @[stacks 05MV "parts (1) and (2)"]
 public theorem flatDimensionFunctor_isSheaf_fpqc_and_limitPreserving
     (D : FlatDimensionSituation.{max u v w}) :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over D.S) D.flatDimensionFunctor ∧
-      (QuasiCompact D.f → LocallyOfFinitePresentation D.f → D.F.IsFinitePresentation →
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over D.S) D.flatDimensionFunctor ∧
+      (AlgebraicGeometry.QuasiCompact D.f → AlgebraicGeometry.LocallyOfFinitePresentation D.f → D.F.IsFinitePresentation →
         LimitPreserving.{max u v w, 0, v, w, max u v w + 1, max u v w}
           (Over.forget D.S) D.flatDimensionFunctor) :=
   ⟨D.flatDimensionFunctor_isSheaf_fpqc,
     fun hqc hfp hFfp ↦ @flatDimensionFunctor_limitPreserving.{u, v, w} D hqc hfp hFfp⟩
 
 end AlgebraicGeometry.FlatDimensionSituation
+end Stacks

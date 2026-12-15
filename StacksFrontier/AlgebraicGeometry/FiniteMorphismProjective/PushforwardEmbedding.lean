@@ -77,7 +77,7 @@ universe u
 
 section AwayEval
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 variable {A T : Type u} [CommRing A] [CommRing T] {σ : Type u} [SetLike σ A]
   [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜] (μ : A →+* T) {s : A} (hμ : μ s = 1)
@@ -174,7 +174,7 @@ instance isQuasicoherent_structurePushforward : (structurePushforward f).IsQuasi
 open `V`, as an additive equivalence. -/
 def symPieceAddEquiv {V : S.Opens} (hV : IsAffineOpen V) (n : ℤ) :
     (Stacks.SymGraded.siteGradedPiece (structurePushforward f).val n).obj (op V) ≃+
-      ((Scheme.Modules.symmetricAlgebra S (structurePushforward f)).piece n).val.obj (op V) :=
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S (structurePushforward f)).piece n).val.obj (op V) :=
   AddEquiv.ofBijective
     ((PresheafOfModules.sheafifyUnit (R := S.ringCatSheaf) (𝟙 S.ringCatSheaf.obj)
       (Stacks.SymGraded.siteGradedPiece (structurePushforward f).val n)).app
@@ -370,7 +370,7 @@ theorem res_oneSection {U V : S.Opens} (h : U ≤ V) :
 `D₊(1)` cut out by the surjection `Γ(V, Sym(f_*𝒪_X))_{(1)} → Γ(X, f⁻¹(V))`, followed by the open
 immersion of that chart. -/
 def chartEmbedding {V : S.Opens} (hV : IsAffineOpen V) :
-    Spec Γ(X, f ⁻¹ᵁ V) ⟶ Proj ((𝒮).grading V) :=
+    Spec Γ(X, f ⁻¹ᵁ V) ⟶ AlgebraicGeometry.Proj ((𝒮).grading V) :=
   Spec.map (CommRingCat.ofHom
       (awayEvalOfEqOne ((𝒮).grading V) (sectionLift f hV) (sectionLift_oneSection f hV))) ≫
     Proj.awayι ((𝒮).grading V) (oneSection f V) (oneSection_mem f V) Nat.one_pos

@@ -88,6 +88,7 @@ inclusions are needed, each being what lifting through an open immersion asks fo
 * [Stacks Project, Tag 023W](https://stacks.math.columbia.edu/tag/023W)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -95,61 +96,63 @@ noncomputable section
 universe u v
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {C : Type*} [Category C] [HasBinaryProducts C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Limits.HasBinaryProducts C]
 
 /-- Applying a map to the first factor of a binary product is a base change of that map. -/
 @[ega "I 3.3.2" "partial"]
 lemma isPullback_prodMap_id {A B : C} (h : A ⟶ B) (Z : C) :
-    IsPullback (prod.map h (𝟙 Z)) prod.fst prod.fst h := by
-  refine IsPullback.of_isLimit' ⟨by simp⟩ ?_
-  refine PullbackCone.IsLimit.mk _ (fun s ↦ prod.lift s.snd (s.fst ≫ prod.snd)) ?_ ?_ ?_
+    CategoryTheory.IsPullback (CategoryTheory.Limits.prod.map h (𝟙 Z)) CategoryTheory.Limits.prod.fst CategoryTheory.Limits.prod.fst h := by
+  refine CategoryTheory.IsPullback.of_isLimit' ⟨by simp⟩ ?_
+  refine CategoryTheory.Limits.PullbackCone.IsLimit.mk _ (fun s ↦ CategoryTheory.Limits.prod.lift s.snd (s.fst ≫ CategoryTheory.Limits.prod.snd)) ?_ ?_ ?_
   · intro s
-    apply prod.hom_ext
+    apply CategoryTheory.Limits.prod.hom_ext
     · simpa using s.condition.symm
     · simp
   · intro s; simp
   · intro s m h₁ h₂
-    apply prod.hom_ext
+    apply CategoryTheory.Limits.prod.hom_ext
     · simpa using h₂
-    · simpa using congrArg (fun t ↦ t ≫ prod.snd) h₁
+    · simpa using congrArg (fun t ↦ t ≫ CategoryTheory.Limits.prod.snd) h₁
 
 /-- Applying a map to the second factor of a binary product is a base change of that map. -/
 @[ega "I 3.3.2" "partial"]
 lemma isPullback_id_prodMap {A B : C} (h : A ⟶ B) (Z : C) :
-    IsPullback (prod.map (𝟙 Z) h) prod.snd prod.snd h := by
-  refine IsPullback.of_isLimit' ⟨by simp⟩ ?_
-  refine PullbackCone.IsLimit.mk _ (fun s ↦ prod.lift (s.fst ≫ prod.fst) s.snd) ?_ ?_ ?_
+    CategoryTheory.IsPullback (CategoryTheory.Limits.prod.map (𝟙 Z) h) CategoryTheory.Limits.prod.snd CategoryTheory.Limits.prod.snd h := by
+  refine CategoryTheory.IsPullback.of_isLimit' ⟨by simp⟩ ?_
+  refine CategoryTheory.Limits.PullbackCone.IsLimit.mk _ (fun s ↦ CategoryTheory.Limits.prod.lift (s.fst ≫ CategoryTheory.Limits.prod.fst) s.snd) ?_ ?_ ?_
   · intro s
-    apply prod.hom_ext
+    apply CategoryTheory.Limits.prod.hom_ext
     · simp
     · simpa using s.condition.symm
   · intro s; simp
   · intro s m h₁ h₂
-    apply prod.hom_ext
-    · simpa using congrArg (fun t ↦ t ≫ prod.fst) h₁
+    apply CategoryTheory.Limits.prod.hom_ext
+    · simpa using congrArg (fun t ↦ t ≫ CategoryTheory.Limits.prod.fst) h₁
     · simpa using h₂
 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits
 
-variable {S X : Scheme.{u}} (f : X ⟶ S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- A morphism of schemes over `S` whose underlying morphism of schemes is an open immersion is
 a monomorphism. -/
-lemma mono_of_isOpenImmersion_left {A B : Over S} (m : A ⟶ B) [IsOpenImmersion m.left] :
+lemma mono_of_isOpenImmersion_left {A B : Over S} (m : A ⟶ B) [AlgebraicGeometry.IsOpenImmersion m.left] :
     Mono m :=
   (Over.forget S).mono_of_mono_map (inferInstanceAs (Mono m.left))
 
 /-- In a pullback square whose top map and right map are open immersions, the image of the top
 map is the inverse image of the image of the right map. -/
-private lemma range_eq_preimage_range_of_isPullback {P A B C : Scheme.{u}} {fst : P ⟶ A}
-    {snd : P ⟶ B} {f : A ⟶ C} {g : B ⟶ C} [IsOpenImmersion fst] [IsOpenImmersion g]
+private lemma range_eq_preimage_range_of_isPullback {P A B C : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ A}
+    {snd : P ⟶ B} {f : A ⟶ C} {g : B ⟶ C} [AlgebraicGeometry.IsOpenImmersion fst] [AlgebraicGeometry.IsOpenImmersion g]
     (h : IsPullback fst snd f g) : Set.range ⇑fst = ⇑f ⁻¹' Set.range ⇑g := by
-  simpa using congr(($(IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback h.flip
+  simpa using congr(($(AlgebraicGeometry.IsOpenImmersion.image_preimage_eq_preimage_image_of_isPullback h.flip
       ⊤)).carrier)
 
 /-- Base-changing a morphism of schemes over `X` to `S` and multiplying it by a fixed scheme
@@ -170,28 +173,28 @@ lemma isPullback_id_prodMap_map_left {V V' : Over X} (u : V' ⟶ V) (Z : Over S)
 
 /-- If `u` is an open immersion, then so is `u ×_S 𝟙 Z` on underlying schemes. -/
 instance isOpenImmersion_prodMap_map_left {V V' : Over X} (u : V' ⟶ V) (Z : Over S)
-    [IsOpenImmersion u.left] :
-    IsOpenImmersion (prod.map ((Over.map f).map u) (𝟙 Z)).left := by
+    [AlgebraicGeometry.IsOpenImmersion u.left] :
+    AlgebraicGeometry.IsOpenImmersion (prod.map ((Over.map f).map u) (𝟙 Z)).left := by
   rw [← (isPullback_prodMap_map_left f u Z).isoPullback_hom_fst]
   infer_instance
 
 /-- If `u` is an open immersion, then so is `𝟙 Z ×_S u` on underlying schemes. -/
 instance isOpenImmersion_id_prodMap_map_left {V V' : Over X} (u : V' ⟶ V) (Z : Over S)
-    [IsOpenImmersion u.left] :
-    IsOpenImmersion (prod.map (𝟙 Z) ((Over.map f).map u)).left := by
+    [AlgebraicGeometry.IsOpenImmersion u.left] :
+    AlgebraicGeometry.IsOpenImmersion (prod.map (𝟙 Z) ((Over.map f).map u)).left := by
   rw [← (isPullback_id_prodMap_map_left f u Z).isoPullback_hom_fst]
   infer_instance
 
 /-- The image of `V' ×_S Z` in `V ×_S Z` is the inverse image of the image of `V'` in `V`. -/
 lemma range_prodMap_map_left {V V' : Over X} (u : V' ⟶ V) (Z : Over S)
-    [IsOpenImmersion u.left] :
+    [AlgebraicGeometry.IsOpenImmersion u.left] :
     Set.range ⇑(prod.map ((Over.map f).map u) (𝟙 Z)).left =
       ⇑(prod.fst : (Over.map f).obj V ⨯ Z ⟶ _).left ⁻¹' Set.range ⇑u.left := by
   exact range_eq_preimage_range_of_isPullback (isPullback_prodMap_map_left f u Z)
 
 /-- The image of `Z ×_S V'` in `Z ×_S V` is the inverse image of the image of `V'` in `V`. -/
 lemma range_id_prodMap_map_left {V V' : Over X} (u : V' ⟶ V) (Z : Over S)
-    [IsOpenImmersion u.left] :
+    [AlgebraicGeometry.IsOpenImmersion u.left] :
     Set.range ⇑(prod.map (𝟙 Z) ((Over.map f).map u)).left =
       ⇑(prod.snd : Z ⨯ (Over.map f).obj V ⟶ _).left ⁻¹' Set.range ⇑u.left := by
   exact range_eq_preimage_range_of_isPullback (isPullback_id_prodMap_map_left f u Z)
@@ -199,10 +202,11 @@ lemma range_id_prodMap_map_left {V V' : Over X} (u : V' ⟶ V) (Z : Over S)
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
 section Gluing
 
@@ -230,14 +234,14 @@ lemma gluing_inv_left_comp_hom_left :
 lemma gluing_inv_apply_hom_apply
     (x : ((Over.map (f i)).obj (D.obj i) ⨯ Over.mk (f j)).left) :
     (D.gluing i j).inv.left.left ((D.gluing i j).hom.left.left x) = x := by
-  rw [← Scheme.Hom.comp_apply, ← Over.comp_left, D.gluing_hom_left_comp_inv_left i j]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, D.gluing_hom_left_comp_inv_left i j]
   simp
 
 /-- On points, a gluing isomorphism undoes its inverse. -/
 lemma gluing_hom_apply_inv_apply
     (x : (Over.mk (f i) ⨯ (Over.map (f j)).obj (D.obj j)).left) :
     (D.gluing i j).hom.left.left ((D.gluing i j).inv.left.left x) = x := by
-  rw [← Scheme.Hom.comp_apply, ← Over.comp_left, D.gluing_inv_left_comp_hom_left i j]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Over.comp_left, D.gluing_inv_left_comp_hom_left i j]
   simp
 
 /-- A gluing isomorphism is injective on points. -/
@@ -271,14 +275,14 @@ lemma isInvariantOpens_iff_gluing :
       (prod.fst : (Over.map (f i)).obj (D.obj i) ⨯ Over.mk (f j) ⟶ _).left =
       pullback.fst ((D.obj i).hom ≫ f i) (f j) :=
     Over.prodLeftIsoPullback_inv_fst _ _
-  rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, ← e₁]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← e₁]
   simp only [gluingPullbackIso, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Over.forget_map,
     Category.assoc, e₂]
-  rw [Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage, Scheme.Hom.comp_preimage]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h]⟩
   have h₂ := congrArg (fun T ↦ (((Over.map (f i)).obj (D.obj i)).prodLeftIsoPullback
     (Over.mk (f j))).hom ⁻¹ᵁ T) h
-  simpa only [← Scheme.Hom.comp_preimage, Iso.hom_inv_id_assoc] using h₂
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_preimage, Iso.hom_inv_id_assoc] using h₂
 
 /-- The inclusion of the open subscheme `W i` into the `i`-th component of `D`, as a morphism
 of schemes over `X i`. -/
@@ -292,8 +296,8 @@ lemma openInclusion_left (i : ι) : (D.openInclusion W i).left = (W i).ι := rfl
 
 /-- The inclusion of `W i` into the `i`-th component is an open immersion. -/
 instance isOpenImmersion_openInclusion (i : ι) :
-    IsOpenImmersion (D.openInclusion W i).left :=
-  inferInstanceAs (IsOpenImmersion (W i).ι)
+    AlgebraicGeometry.IsOpenImmersion (D.openInclusion W i).left :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (W i).ι)
 
 /-- The inclusion `W i ×_S X j ⟶ V i ×_S X j` of the source of a gluing isomorphism, as a
 morphism of schemes over `S`. -/
@@ -330,10 +334,10 @@ lemma targetInclusion_comp_structureMap (i j : ι) :
   simp [D.openInclusion_comp_structureMap W j]
 
 /-- The image of a composite is the image under the second map of the image of the first. -/
-private lemma range_comp_eq_image {A B T : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ T) :
+private lemma range_comp_eq_image {A B T : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ B) (b : B ⟶ T) :
     Set.range ⇑(a ≫ b) = ⇑b '' Set.range ⇑a := by
   rw [← Set.range_comp]
-  exact congrArg Set.range (funext fun x ↦ Scheme.Hom.comp_apply a b x)
+  exact congrArg Set.range (funext fun x ↦ AlgebraicGeometry.Scheme.Hom.comp_apply a b x)
 
 /-- Invariance says exactly that the gluing isomorphism identifies the image of `W i ×_S X j`
 with the image of `X i ×_S W j`. -/
@@ -367,7 +371,7 @@ family of opens, as a morphism `W i ×_S X j ⟶ X i ×_S W j` of schemes over `
 def restrictGluing (hW : D.IsInvariantOpens W) (i j : ι) :
     (Over.map (f i)).obj (Over.mk ((W i).ι ≫ (D.obj i).hom)) ⨯ Over.mk (f j) ⟶
       Over.mk (f i) ⨯ (Over.map (f j)).obj (Over.mk ((W j).ι ≫ (D.obj j).hom)) :=
-  Over.homMk (IsOpenImmersion.lift (D.targetInclusion W i j).left
+  Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift (D.targetInclusion W i j).left
       ((D.sourceInclusion W i j).left ≫ (D.gluing i j).hom.left.left)
       (D.range_sourceInclusion_comp_le W hW i j))
     (by
@@ -375,14 +379,14 @@ def restrictGluing (hW : D.IsInvariantOpens W) (i j : ι) :
           (Over.mk (f i) ⨯ (Over.map (f j)).obj (D.obj j)).hom =
           ((Over.map (f i)).obj (D.obj i) ⨯ Over.mk (f j)).hom :=
         Over.w ((D.gluing i j).hom.left)
-      rw [← Over.w (D.targetInclusion W i j), ← Category.assoc, IsOpenImmersion.lift_fac,
+      rw [← Over.w (D.targetInclusion W i j), ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac,
         Category.assoc, hg, Over.w (D.sourceInclusion W i j)])
 
 /-- The restriction of the inverse gluing isomorphism to an invariant family of opens. -/
 def restrictGluingInv (hW : D.IsInvariantOpens W) (i j : ι) :
     Over.mk (f i) ⨯ (Over.map (f j)).obj (Over.mk ((W j).ι ≫ (D.obj j).hom)) ⟶
       (Over.map (f i)).obj (Over.mk ((W i).ι ≫ (D.obj i).hom)) ⨯ Over.mk (f j) :=
-  Over.homMk (IsOpenImmersion.lift (D.sourceInclusion W i j).left
+  Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift (D.sourceInclusion W i j).left
       ((D.targetInclusion W i j).left ≫ (D.gluing i j).inv.left.left)
       (D.range_targetInclusion_comp_le W hW i j))
     (by
@@ -390,7 +394,7 @@ def restrictGluingInv (hW : D.IsInvariantOpens W) (i j : ι) :
           ((Over.map (f i)).obj (D.obj i) ⨯ Over.mk (f j)).hom =
           (Over.mk (f i) ⨯ (Over.map (f j)).obj (D.obj j)).hom :=
         Over.w ((D.gluing i j).inv.left)
-      rw [← Over.w (D.sourceInclusion W i j), ← Category.assoc, IsOpenImmersion.lift_fac,
+      rw [← Over.w (D.sourceInclusion W i j), ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac,
         Category.assoc, hg, Over.w (D.targetInclusion W i j)])
 
 /-- The restricted gluing map followed by the target inclusion equals the source inclusion
@@ -399,7 +403,7 @@ followed by the gluing isomorphism. -/
 lemma restrictGluing_comp_targetInclusion (hW : D.IsInvariantOpens W) (i j : ι) :
     D.restrictGluing W hW i j ≫ D.targetInclusion W i j =
       D.sourceInclusion W i j ≫ (D.gluing i j).hom.left :=
-  Over.OverMorphism.ext (IsOpenImmersion.lift_fac _ _ _)
+  Over.OverMorphism.ext (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _)
 
 /-- The inverse restricted gluing map followed by the source inclusion equals the target
 inclusion followed by the inverse gluing isomorphism. -/
@@ -407,7 +411,7 @@ inclusion followed by the inverse gluing isomorphism. -/
 lemma restrictGluingInv_comp_sourceInclusion (hW : D.IsInvariantOpens W) (i j : ι) :
     D.restrictGluingInv W hW i j ≫ D.sourceInclusion W i j =
       D.targetInclusion W i j ≫ (D.gluing i j).inv.left :=
-  Over.OverMorphism.ext (IsOpenImmersion.lift_fac _ _ _)
+  Over.OverMorphism.ext (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _)
 
 /-- The restricted gluing map is an isomorphism `W i ×_S X j ≅ X i ×_S W j`. -/
 def restrictGluingIso (hW : D.IsInvariantOpens W) (i j : ι) :
@@ -518,8 +522,8 @@ lemma restrictHom_hom (hW : D.IsInvariantOpens W) (i : ι) :
 
 /-- The components of the inclusion of the restricted descent datum are open immersions. -/
 instance isOpenImmersion_restrictHom (hW : D.IsInvariantOpens W) (i : ι) :
-    IsOpenImmersion ((D.restrictHom W hW).hom i).left :=
-  inferInstanceAs (IsOpenImmersion (W i).ι)
+    AlgebraicGeometry.IsOpenImmersion ((D.restrictHom W hW).hom i).left :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (W i).ι)
 
 /-- The components of the inclusion of the restricted datum have the given opens as images. -/
 @[simp]
@@ -530,16 +534,17 @@ lemma opensRange_restrictHom (hW : D.IsInvariantOpens W) (i : ι) :
 end AlgebraicGeometry.DescentData
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits
 
-variable {ι : Type v} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {X : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
   {D E : DescentData f} (φ : E ⟶ D)
 
 /-- A morphism of descent data carries the image of its source at `i`, times `X j`, onto the
 image of its source at `j`, times `X i`, along the gluing isomorphism. -/
-lemma preimage_range_prodMap_hom (i j : ι) [IsOpenImmersion (φ.hom i).left]
-    [IsOpenImmersion (φ.hom j).left] :
+lemma preimage_range_prodMap_hom (i j : ι) [AlgebraicGeometry.IsOpenImmersion (φ.hom i).left]
+    [AlgebraicGeometry.IsOpenImmersion (φ.hom j).left] :
     ⇑(D.gluing i j).hom.left.left ⁻¹'
         Set.range ⇑(prod.map (𝟙 (Over.mk (f i)))
           ((Over.map (f j)).map (φ.hom j))).left =
@@ -552,7 +557,7 @@ lemma preimage_range_prodMap_hom (i j : ι) [IsOpenImmersion (φ.hom i).left]
     intro w
     have h := congrArg (fun m : (Over.map (f i)).obj (E.obj i) ⨯ Over.mk (f j) ⟶
       Over.mk (f i) ⨯ (Over.map (f j)).obj (D.obj j) ↦ m.left w) (φ.comm i j)
-    simp only [Over.comp_left, Scheme.Hom.comp_apply] at h
+    simp only [Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     exact h
   refine Set.ext fun x ↦ ⟨fun hx ↦ ?_, ?_⟩
   · obtain ⟨z, hz⟩ := hx
@@ -594,7 +599,7 @@ def mkIso (e : ∀ i, D.obj i ≅ E.obj i)
 invariant family of opens.
 
 **Stacks Project, Tag 023W.** -/
-lemma isInvariantOpens_opensRange [∀ i, IsOpenImmersion (φ.hom i).left] :
+lemma isInvariantOpens_opensRange [∀ i, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left] :
     D.IsInvariantOpens fun i ↦ (φ.hom i).left.opensRange := by
   rw [isInvariantOpens_iff_gluing]
   intro i j
@@ -610,27 +615,27 @@ lemma isInvariantOpens_opensRange [∀ i, IsOpenImmersion (φ.hom i).left] :
 
 /-- The component of an open-immersion morphism of descent data, as an isomorphism onto the
 open subscheme which is its image. -/
-def openImmersionComponentIso [∀ i, IsOpenImmersion (φ.hom i).left] (i : ι) :
+def openImmersionComponentIso [∀ i, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left] (i : ι) :
     E.obj i ≅ Over.mk (((φ.hom i).left.opensRange).ι ≫ (D.obj i).hom) :=
   Over.isoMk (φ.hom i).left.isoOpensRange (by
     change (φ.hom i).left.isoOpensRange.hom ≫
       ((φ.hom i).left.opensRange).ι ≫ (D.obj i).hom = (E.obj i).hom
-    rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
     exact Over.w (φ.hom i))
 
 /-- The isomorphism `openImmersionComponentIso φ i` followed by the inclusion of the image of
 `φ.hom i` is `φ.hom i`. -/
 @[reassoc]
-lemma openImmersionComponentIso_hom_comp [∀ i, IsOpenImmersion (φ.hom i).left] (i : ι) :
+lemma openImmersionComponentIso_hom_comp [∀ i, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left] (i : ι) :
     (openImmersionComponentIso φ i).hom ≫
         D.openInclusion (fun i ↦ (φ.hom i).left.opensRange) i = φ.hom i :=
-  Over.OverMorphism.ext (Scheme.Hom.isoOpensRange_hom_ι _)
+  Over.OverMorphism.ext (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι _)
 
 /-- **A morphism of descent data with open-immersion components is the inclusion of the
 restriction to the invariant family of its images.**
 
 **Stacks Project, Tag 023W.** -/
-def openImmersionIsoRestrict [∀ i, IsOpenImmersion (φ.hom i).left] :
+def openImmersionIsoRestrict [∀ i, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left] :
     E ≅ D.restrict (fun i ↦ (φ.hom i).left.opensRange) (isInvariantOpens_opensRange φ) :=
   mkIso (openImmersionComponentIso φ) (by
     intro i j
@@ -652,12 +657,12 @@ def openImmersionIsoRestrict [∀ i, IsOpenImmersion (φ.hom i).left] :
 
 /-- The `i`-th component of `openImmersionIsoRestrict φ` is `openImmersionComponentIso φ i`. -/
 @[simp]
-lemma openImmersionIsoRestrict_hom_hom [∀ i, IsOpenImmersion (φ.hom i).left] (i : ι) :
+lemma openImmersionIsoRestrict_hom_hom [∀ i, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left] (i : ι) :
     (openImmersionIsoRestrict φ).hom.hom i = (openImmersionComponentIso φ i).hom := rfl
 
 /-- The inclusion of the restriction recovers the original morphism. -/
 lemma openImmersionIsoRestrict_hom_comp_restrictHom
-    [∀ i, IsOpenImmersion (φ.hom i).left] :
+    [∀ i, AlgebraicGeometry.IsOpenImmersion (φ.hom i).left] :
     (openImmersionIsoRestrict φ).hom ≫
         D.restrictHom (fun i ↦ (φ.hom i).left.opensRange) (isInvariantOpens_opensRange φ) =
       φ :=
@@ -668,3 +673,4 @@ end AlgebraicGeometry.DescentData
 end
 
 end
+end Stacks

@@ -139,9 +139,10 @@ This costs nothing: the chapter's statements quantify over models anyway, and
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 open scoped MonoidalCategory
 open CochainComplex.DerivedTensor
 open CochainComplex.DerivedExtensionScalars
@@ -250,3 +251,4 @@ theorem isIso_derivedTensorBaseChange_of_unit
 end Dualizing
 
 end
+end Stacks

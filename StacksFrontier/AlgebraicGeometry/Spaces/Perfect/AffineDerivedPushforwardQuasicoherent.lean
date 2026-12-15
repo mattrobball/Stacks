@@ -50,20 +50,22 @@ and the vanishing of the higher cohomology of a quasi-coherent module on an affi
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.HypercohomologyEdge Stacks.Cohomology.HypercohomologyEdge.HomologyComparison
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The base change of an affine étale chart along an affine morphism is an affine étale
 chart.**  The chart `V ×_A Y` and the affine scheme that affineness of `h` produces over `V` are
@@ -76,8 +78,8 @@ theorem isAffineChart_smallBaseChange_of_isAffineHom {Y A : AlgebraicSpaces B S 
   let e : yoneda.obj (hr.pullback V.obj.hom) ≅ yoneda.obj W.obj :=
     (hr.isPullback V.obj.hom).isoIsPullback _ _ hpb
   let e' : hr.pullback V.obj.hom ≅ W.obj := Yoneda.fullyFaithful.preimageIso e
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj) := W.property
-  exact @IsAffine.of_isIso _ _ ((BigFppfOver.toScheme B S hS).mapIso e').hom (Iso.isIso_hom _) this
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj) := W.property
+  exact @AlgebraicGeometry.IsAffine.of_isIso _ _ ((BigFppfOver.toScheme B S hS).mapIso e').hom (Iso.isIso_hom _) this
 
 /-- The chart diagram formed by an étale chart `V` of `A` and its base change along a
 representable morphism `h : Y ⟶ A`. -/
@@ -95,7 +97,7 @@ isomorphism. -/
 theorem isIso_homologyComparison_modulePushforward_of_isAffineHom {Y A : AlgebraicSpaces B S hS}
     (h : Y ⟶ A) (hh : IsAffineHom B S hS h.hom)
     (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ) (hI : I.IsKInjective)
-    (hqc : ∀ m, (I.homology m).IsQuasicoherentOnSite) (q : ℤ) :
+    (hqc : ∀ m, (SheafOfModules.IsQuasicoherentOnSite (I.homology m))) (q : ℤ) :
     IsIso (homologyComparison (modulePushforward B S hS h) I q) := by
   have hr := relativelyRepresentable_of_isAffineHom B S hS h hh
   have := isGrothendieckAbelian_modules B S hS Y.obj Y.property
@@ -171,7 +173,7 @@ theorem qcohDerivedProp_derivedPushforward_of_isAffineHom {Y A : AlgebraicSpaces
     rwa [DerivedCategory.isIso_Q_map_iff_quasiIso]
   let e : L ≅ DerivedCategory.Q.obj I :=
     (DerivedCategory.Q.objObjPreimageIso L).symm ≪≫ asIso (DerivedCategory.Q.map f)
-  have hIqc : ∀ m, (I.homology m).IsQuasicoherentOnSite := fun m =>
+  have hIqc : ∀ m, (SheafOfModules.IsQuasicoherentOnSite (I.homology m)) := fun m =>
     (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
       ((DerivedCategory.homologyFunctor _ m).mapIso e ≪≫
         (DerivedCategory.homologyFunctorFactors _ m).app I) (hL m)
@@ -197,3 +199,4 @@ theorem qcohDerivedProp_derivedPushforward_of_isAffineHom {Y A : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

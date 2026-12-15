@@ -72,23 +72,23 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)} (A : TensorExteriorSymmetricAlgebras J F)
+  {F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras J F)
 
 /-- **The Koszul differential of `⋀(F)` takes a degree-one local section to the scalar the
 functional assigns to it, times the algebra unit.** This is the defining equation of Stacks tag
 062K with the degree-zero identification `⋀⁰F ≅ O♯` moved to the other side: a degree-zero
 section of the realized exterior algebra is determined by the scalar that identification assigns
 to it. -/
-theorem koszulD_sheafifiedExteriorGenerator
-    (ξ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) (U : Cᵒᵖ) (e : F.val.obj U) :
-    (SheafOfModules.koszulD J F ξ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
-        ((SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e) =
-      ξ.dual U e • (SheafOfModules.sheafifiedExteriorAlgebra J F).one.eval U :=
-  (SheafOfModules.GradedAlgebra.eq_smul_one_of_isoUnit
-    (SheafOfModules.sheafifiedExteriorAlgebra J F)
-    (SheafOfModules.sheafifiedExteriorPieceZeroIso J F)
-    (SheafOfModules.sheafifiedExteriorPieceZeroIso_one J F) U _ _
-    (SheafOfModules.koszulD_exteriorGenerator J F ξ U e)).symm
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD_sheafifiedExteriorGenerator
+    (ξ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) (U : Cᵒᵖ) (e : F.val.obj U) :
+    (Stacks.SheafOfModules.koszulD J F ξ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
+        ((Stacks.SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e) =
+      ξ.dual U e • (Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F).one.eval U :=
+  (Stacks.SheafOfModules.GradedAlgebra.eq_smul_one_of_isoUnit
+    (Stacks.SheafOfModules.sheafifiedExteriorAlgebra J F)
+    (Stacks.SheafOfModules.sheafifiedExteriorPieceZeroIso J F)
+    (Stacks.SheafOfModules.sheafifiedExteriorPieceZeroIso_one J F) U _ _
+    (Stacks.SheafOfModules.koszulD_exteriorGenerator J F ξ U e)).symm
 
 /-- **The Koszul differential of a functional on the exterior powers of a bundle of algebras
 takes a degree-one local section to the scalar the functional assigns to it.** The scalar is read
@@ -97,25 +97,25 @@ off by the degree-zero identification `⋀⁰F ≅ O♯` of the bundle.
 The comparison with the realized exterior algebra matches the two degree-one generators,
 intertwines the two differentials and matches the two units, so the equation of
 `koszulD_sheafifiedExteriorGenerator` transports verbatim. -/
-theorem exteriorPieceZeroIsoUnit_koszulD_exteriorGenerator
-    (ξ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) (U : Cᵒᵖ) (e : F.val.obj U) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.exteriorPieceZeroIsoUnit_koszulD_exteriorGenerator
+    (ξ : Stacks.PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val) (U : Cᵒᵖ) (e : F.val.obj U) :
     A.exteriorPieceZeroIsoUnit.hom.val.app U
         ((A.koszulD ξ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
           (A.exteriorGenerator.val.app U e)) = ξ.dual U e := by
   have hgen : (A.sheafifiedExteriorPieceIso 1).hom.val.app U
-      ((SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e) =
+      ((Stacks.SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e) =
         A.exteriorGenerator.val.app U e :=
-    SheafOfModules.hom_congr_app_apply A.sheafifiedExteriorPieceIso_generator U e
+    Stacks.SheafOfModules.hom_congr_app_apply A.sheafifiedExteriorPieceIso_generator U e
   have hinter : (A.koszulD ξ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
       ((A.sheafifiedExteriorPieceIso 1).hom.val.app U
-        ((SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e)) =
+        ((Stacks.SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e)) =
       (A.sheafifiedExteriorPieceIso 0).hom.val.app U
-        ((SheafOfModules.koszulD J F ξ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
-          ((SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e)) :=
-    SheafOfModules.hom_congr_app_apply
+        ((Stacks.SheafOfModules.koszulD J F ξ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
+          ((Stacks.SheafOfModules.sheafifiedExteriorGenerator J F).val.app U e)) :=
+    Stacks.SheafOfModules.hom_congr_app_apply
       (A.exterior_isExteriorAlgebra.sheafifiedPieceIso_hom_comp_koszulD ξ
         (show (0 : ℤ) + 1 = 1 by norm_num)) U _
-  rw [← hgen, hinter, koszulD_sheafifiedExteriorGenerator,
+  rw [← hgen, hinter, Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.koszulD_sheafifiedExteriorGenerator,
     map_smul (ConcreteCategory.hom ((A.sheafifiedExteriorPieceIso 0).hom.val.app U)),
     A.sheafifiedExteriorPieceIso_one U]
   exact Stacks.RegularSequence.exteriorPieceZeroIsoUnit_smul_one_apply A U _
@@ -130,9 +130,9 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify J AddCommGrpCat.{w}]
   {ι : Type w} [DecidableEq ι] [Finite ι]
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras J
-    (SheafOfModules.free (R := toRingCat J Osharp) ι)}
-  {g : SheafOfModules.free (R := toRingCat J Osharp) ι ⟶
-    SheafOfModules.unit (toRingCat J Osharp)} (K : KoszulChainData A g)
+    (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι)}
+  {g : SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι ⟶
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)} (K : KoszulChainData A g)
 
 /-- **The coordinate contraction from degree one to degree zero of a Koszul chain complex is the
 coordinate contraction of the exterior powers**, the identifications of the two extreme terms
@@ -150,15 +150,15 @@ free sheaf of modules**: reading a local section of `(O♯)^ι` as a section of 
 of the complex, contracting by the `j`-th coordinate functional and reading the result in `O♯`
 returns the `j`-th coordinate of the section. -/
 theorem chainXZeroIsoUnit_coordKoszulD_chainXOneIso_inv (j : ι) (U : Cᵒᵖ)
-    (e : (SheafOfModules.free (R := toRingCat J Osharp) ι).val.obj U) :
+    (e : (SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) ι).val.obj U) :
     K.chainXZeroIsoUnit.hom.val.app U
         ((K.coordKoszulD j (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
           (K.chainXOneIso.inv.val.app U e)) =
       (Stacks.SheafOfModules.coordExteriorFunctional j).dual U e := by
-  rw [← SheafOfModules.comp_val_app_apply, ← SheafOfModules.comp_val_app_apply,
+  rw [← Root.SheafOfModules.comp_val_app_apply, ← Root.SheafOfModules.comp_val_app_apply,
     SheafOfModules.hom_congr_app_apply
       (K.chainXOneIso_inv_comp_coordKoszulD_comp_chainXZeroIsoUnit j) U e,
-    SheafOfModules.comp_val_app_apply, SheafOfModules.comp_val_app_apply,
+    Root.SheafOfModules.comp_val_app_apply, Root.SheafOfModules.comp_val_app_apply,
     SheafOfModules.TensorExteriorSymmetricAlgebras.coordKoszulD_eq_koszulD,
     A.exteriorPieceZeroIsoUnit_koszulD_exteriorGenerator]
 

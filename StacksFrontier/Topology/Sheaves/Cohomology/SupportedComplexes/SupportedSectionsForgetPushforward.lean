@@ -63,7 +63,7 @@ two units, or the statements below do not meet them.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AbelianSupportedCounit
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.SheafOfModules.SupportedSections

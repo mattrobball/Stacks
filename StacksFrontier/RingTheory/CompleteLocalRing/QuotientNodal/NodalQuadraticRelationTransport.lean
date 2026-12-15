@@ -67,10 +67,10 @@ theorem hasNodalQuadraticRelation_of_ker_le_sq
     fun z => le_of_eq (maximalIdeal_comap (algebraMap A B)).symm z.property
   refine (hasNodalQuadraticRelation_iff_exists_basis B).2
     ⟨⟨algebraMap A B x, hmem x⟩, ⟨algebraMap A B y, hmem y⟩,
-      basisCotangentSpaceOfKerLeSq hsurj hker e,
+      Stacks.IsLocalRing.basisCotangentSpaceOfKerLeSq hsurj hker e,
       algebraMap A B a, algebraMap A B b, algebraMap A B c, ?_, ?_, ?_, ?_⟩
-  · rw [basisCotangentSpaceOfKerLeSq_apply, hx, cotangentSpaceEquivOfKerLeSq_toCotangent]
-  · rw [basisCotangentSpaceOfKerLeSq_apply, hy, cotangentSpaceEquivOfKerLeSq_toCotangent]
+  · rw [Stacks.IsLocalRing.basisCotangentSpaceOfKerLeSq_apply, hx, Stacks.IsLocalRing.cotangentSpaceEquivOfKerLeSq_toCotangent]
+  · rw [Stacks.IsLocalRing.basisCotangentSpaceOfKerLeSq_apply, hy, Stacks.IsLocalRing.cotangentSpaceEquivOfKerLeSq_toCotangent]
   · rw [← map_four_mul_mul_sub_sq, ← ResidueField.map_residue (algebraMap A B)]
     exact fun hzero => hnd
       ((ResidueField.map (algebraMap A B)).injective (by rw [hzero, map_zero]))
@@ -100,14 +100,14 @@ theorem hasNodalQuadraticRelation_of_ker_le_cube
   have hx' : xA ∈ maximalIdeal A := hmemA xA (by rw [hxA]; exact x.property)
   have hy' : yA ∈ maximalIdeal A := hmemA yA (by rw [hyA]; exact y.property)
   refine (hasNodalQuadraticRelation_iff_exists_basis A).2
-    ⟨⟨xA, hx'⟩, ⟨yA, hy'⟩, basisCotangentSpaceSymmOfKerLeSq hsurj hker2 e, aA, bA, cA, ?_, ?_,
+    ⟨⟨xA, hx'⟩, ⟨yA, hy'⟩, Stacks.IsLocalRing.basisCotangentSpaceSymmOfKerLeSq hsurj hker2 e, aA, bA, cA, ?_, ?_,
       ?_, ?_⟩
-  · rw [basisCotangentSpaceSymmOfKerLeSq_apply, LinearEquiv.symm_apply_eq, hx,
-      cotangentSpaceEquivOfKerLeSq_toCotangent]
+  · rw [Stacks.IsLocalRing.basisCotangentSpaceSymmOfKerLeSq_apply, LinearEquiv.symm_apply_eq, hx,
+      Stacks.IsLocalRing.cotangentSpaceEquivOfKerLeSq_toCotangent]
     congr 1
     exact Subtype.ext hxA.symm
-  · rw [basisCotangentSpaceSymmOfKerLeSq_apply, LinearEquiv.symm_apply_eq, hy,
-      cotangentSpaceEquivOfKerLeSq_toCotangent]
+  · rw [Stacks.IsLocalRing.basisCotangentSpaceSymmOfKerLeSq_apply, LinearEquiv.symm_apply_eq, hy,
+      Stacks.IsLocalRing.cotangentSpaceEquivOfKerLeSq_toCotangent]
     congr 1
     exact Subtype.ext hyA.symm
   · refine fun hzero => hnd ?_

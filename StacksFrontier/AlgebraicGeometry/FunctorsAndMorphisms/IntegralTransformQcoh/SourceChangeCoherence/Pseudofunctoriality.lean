@@ -44,10 +44,11 @@ morphism `f`.
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry AlgebraicGeometry.IntegralTransformQcoh
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry AlgebraicGeometry.IntegralTransformQcoh
 open RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjectionFormula
 open Stacks.SheafOfModules.TensorStalkRingedSpace
@@ -154,19 +155,19 @@ morphism of Tag 0FZE, the inverse braiding and the normalisation of the two comp
 images. -/
 theorem integralTransformFormulaSourceChangeIso_hom (R : Type u) [CommRing R]
     (X X' Y : Over (Spec (.of R))) (f : X' ⟶ X) [IsAffineHom f.left]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     (integralTransformFormulaSourceChangeIso R X X' Y f K).hom =
       Functor.whiskerLeft (SheafOfModules.isQuasicoherent X'.left.ringCatSheaf).ι
         (Functor.whiskerRight (baseChangeNatTrans (isPullback_sourceChangeMap R X X' Y f).w)
             (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-                (pullback X.hom Y.hom).toRingedSpace.sheaf).obj (K.obj)) ⋙
+                (Limits.pullback X.hom Y.hom).toRingedSpace.sheaf).obj (K.obj)) ⋙
               Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)) ≫
           Functor.whiskerLeft (Scheme.Modules.pullback (pullback.fst X'.hom Y.hom))
             (Functor.whiskerLeft (Scheme.Modules.pushforward (sourceChangeMap R X X' Y f))
                 (Functor.whiskerRight
                   ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-                      ((pullback X.hom Y.hom)).presheaf
-                          ((pullback X.hom Y.hom)).ringCatSheaf.property
+                      ((Limits.pullback X.hom Y.hom)).presheaf
+                          ((Limits.pullback X.hom Y.hom)).ringCatSheaf.property
                       (K.obj))).hom
                   (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom))) ≫
               Functor.whiskerRight
@@ -174,13 +175,13 @@ theorem integralTransformFormulaSourceChangeIso_hom (R : Type u) [CommRing R]
                 (Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)) ≫
               Functor.whiskerRight
                 ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight
-                    ((pullback X'.hom Y.hom)).presheaf
-                        ((pullback X'.hom Y.hom)).ringCatSheaf.property
+                    ((Limits.pullback X'.hom Y.hom)).presheaf
+                        ((Limits.pullback X'.hom Y.hom)).ringCatSheaf.property
                     (((Scheme.Modules.pullback (sourceChangeMap R X X' Y f)).obj K.obj)))).inv
                 (Scheme.Modules.pushforward (sourceChangeMap R X X' Y f) ⋙
                   Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)) ≫
               Functor.whiskerLeft (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-                  (pullback X'.hom Y.hom).toRingedSpace.sheaf).obj (((Scheme.Modules.pullback
+                  (Limits.pullback X'.hom Y.hom).toRingedSpace.sheaf).obj (((Scheme.Modules.pullback
                   (sourceChangeMap R X X' Y f)).obj K.obj))))
                 (Scheme.Modules.pushforwardComp (sourceChangeMap R X X' Y f)
                     (pullback.snd X.hom Y.hom) ≪≫
@@ -208,7 +209,7 @@ section Comp
 
 variable (R : Type u) [CommRing R] (X X' X'' Y : Over (Spec (.of R)))
   (f' : X' ⟶ X) (f'' : X'' ⟶ X') [IsAffineHom f'.left] [IsAffineHom f''.left]
-  (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+  (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
 
 omit [IsAffineHom f'.left] [IsAffineHom f''.left] in
 /-- The comparison of the two iterated inverse images of a kernel along a composite of
@@ -662,7 +663,7 @@ values**, is affine change of source for the pullback--tensor--pushforward formu
 conjugated by the two comparison isomorphisms. -/
 theorem whiskerRight_quasicoherentIntegralTransformSourceChangeIso_hom (R : Type u) [CommRing R]
     (X X' Y : Over (Spec (.of R))) [IsAffine X.left] (f : X' ⟶ X) [IsAffineHom f.left]
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     let : IsAffine X'.left := isAffine_of_isAffineHom f.left
     Functor.whiskerRight (quasicoherentIntegralTransformSourceChangeIso R X X' Y f K).hom
         (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι =
@@ -680,7 +681,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.integralTransformQcohFunc
 
 variable (R : Type u) [CommRing R] (X X' X'' Y : Over (Spec (.of R))) [IsAffine X.left]
   (f' : X' ⟶ X) (f'' : X'' ⟶ X') [IsAffineHom f'.left] [IsAffineHom f''.left]
-  (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+  (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
 
 /-- **Pseudo-functoriality of the source-change isomorphism of Tag 0FZF**, granted the
 corresponding identity for the pullback--tensor--pushforward formula of Tag 0FZB: change of
@@ -764,3 +765,4 @@ end Iterated
 end AlgebraicGeometry
 
 end
+end Stacks

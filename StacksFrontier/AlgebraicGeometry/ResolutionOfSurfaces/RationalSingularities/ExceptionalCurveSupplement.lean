@@ -38,15 +38,17 @@ Results about the objects of
 need imports beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Order
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Dimension
 
@@ -70,12 +72,12 @@ theorem isCohenMacaulay_exceptionalDivisor_residuePoint_of_situation
     rw [ker_residuePoint_eq_ofIdealTop_map]
     exact isNormal_blowUp_maximalIdeal_rationalSingularitySituation S
   have := hnormal
-  have : IsProper (blowUpToBase (residuePoint S.A).ker) :=
+  have : AlgebraicGeometry.IsProper (blowUpToBase (residuePoint S.A).ker) :=
     isProper_blowUpToBase (residuePoint S.A).ker
-  have : IsLocallyNoetherian (blowUp (residuePoint S.A).ker) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (residuePoint S.A).ker)
-  have : IsLocallyNoetherian (exceptionalDivisor (residuePoint S.A).ker) :=
-    LocallyOfFiniteType.isLocallyNoetherian (exceptionalIdeal (residuePoint S.A).ker).subschemeι
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp (residuePoint S.A).ker) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase (residuePoint S.A).ker)
+  have : AlgebraicGeometry.IsLocallyNoetherian (exceptionalDivisor (residuePoint S.A).ker) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (exceptionalIdeal (residuePoint S.A).ker).subschemeι
   have hsk : HasPropertySk (exceptionalDivisor (residuePoint S.A).ker) 1 :=
     isNormal_effectiveCartierDivisor_hasPropertySk_one _
       (exceptionalIdeal (residuePoint S.A).ker) inferInstance
@@ -93,3 +95,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

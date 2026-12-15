@@ -56,7 +56,7 @@ inherited along the faithful functor forgetting the twist.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.GradedCategory MonoidalCategory Opposite
+open CategoryTheory _root_.Stacks.CategoryTheory.GradedCategory MonoidalCategory Opposite
 
 universe u
 
@@ -204,11 +204,11 @@ def hTensorTateIso (X : (SmoothProjectiveScheme k).FullSubcategory) (m : ℤ) :
     (twistIso ((h k).obj (op X)) m).symm
 
 /-- `𝟏(n)` is invertible, with inverse `𝟏(n')` for `n + n' = 0`. -/
-def tateHasInverse (n n' : ℤ) (h : n + n' = 0) : HasInverse (tate k n) :=
+def tateHasInverse (n n' : ℤ) (h : n + n' = 0) : CategoryTheory.MonoidalCategory.HasInverse (tate k n) :=
   TwistedKaroubi.unitTwistHasInverse n n' h
 
 /-- `𝟏(n)` is invertible. -/
-theorem isInvertible_tate (n : ℤ) : IsInvertible (tate k n) :=
+theorem isInvertible_tate (n : ℤ) : CategoryTheory.MonoidalCategory.IsInvertible (tate k n) :=
   TwistedKaroubi.isInvertible_unitTwist n
 
 /-- `𝟏(m)` is a right dual of `𝟏(-m)`. -/

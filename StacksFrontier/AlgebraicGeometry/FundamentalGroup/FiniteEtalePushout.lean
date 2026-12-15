@@ -69,13 +69,15 @@ because every finite étale cover of the pushout is the pushout of its two base 
 * [Stacks Project, Tag 0EK4](https://stacks.math.columbia.edu/tag/0EK4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism of pushouts attached to a cartesian diagram with finite étale morphisms over
 `X` and over `Y` is itself finite étale.  Étaleness is [Stacks Project, Tag 0ECL]; finiteness
@@ -86,24 +88,24 @@ those two morphisms are jointly surjective. -/
 theorem finiteEtale_pushoutMap (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
     (d : CartesianDiagram s) (hf : finiteEtale d.f) (hg : finiteEtale d.g) :
     finiteEtale (pushoutMap s d) := by
-  have : IsFinite d.f := hf.1
-  have : IsFinite d.g := hg.1
-  have : Etale d.f := hf.2
-  have : Etale d.g := hg.2
-  have : IsFinite d.h := MorphismProperty.of_isPullback d.left_isPullback hf.1
-  have : Etale d.h := MorphismProperty.of_isPullback d.left_isPullback hf.2
+  have : AlgebraicGeometry.IsFinite d.f := hf.1
+  have : AlgebraicGeometry.IsFinite d.g := hg.1
+  have : AlgebraicGeometry.Etale d.f := hf.2
+  have : AlgebraicGeometry.Etale d.g := hg.2
+  have : AlgebraicGeometry.IsFinite d.h := MorphismProperty.of_isPullback d.left_isPullback hf.1
+  have : AlgebraicGeometry.Etale d.h := MorphismProperty.of_isPullback d.left_isPullback hf.2
   refine ⟨?_, etale_pushoutMap s d⟩
-  have : UniversallyClosed (pushoutInl (inducedSituation s d) ≫ pushoutMap s d) := by
+  have : AlgebraicGeometry.UniversallyClosed (pushoutInl (inducedSituation s d) ≫ pushoutMap s d) := by
     rw [pushoutMap, IsPushout.inl_desc]
     infer_instance
-  have : UniversallyClosed (pushoutInr (inducedSituation s d) ≫ pushoutMap s d) := by
+  have : AlgebraicGeometry.UniversallyClosed (pushoutInr (inducedSituation s d) ≫ pushoutMap s d) := by
     rw [pushoutMap, IsPushout.inr_desc]
     infer_instance
-  have : UniversallyClosed (pushoutMap s d) :=
+  have : AlgebraicGeometry.UniversallyClosed (pushoutMap s d) :=
     universallyClosed_of_jointly_surjective _ _ (pushoutMap s d)
       (pushoutInl_inr_jointly_surjective (inducedSituation s d))
-  have : IsProper (pushoutMap s d) := ⟨⟩
-  exact IsFinite.of_isProper_of_locallyQuasiFinite (pushoutMap s d)
+  have : AlgebraicGeometry.IsProper (pushoutMap s d) := ⟨⟩
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite (pushoutMap s d)
 
 /-- The cartesian diagrams over a pushout situation whose three vertical morphisms are finite
 étale.  Together with `AlgebraicGeometry.CartesianTripleHom` these are one side of the
@@ -130,7 +132,7 @@ morphisms it is the morphism of pushouts induced by the three components. -/
 noncomputable def finiteEtaleTripleToOver
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     FiniteEtaleCartesianTriple s ⥤ FiniteEtaleOver (pushoutScheme s) where
-  obj d := MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) (pushoutMap s d.val)
+  obj d := MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) (pushoutMap s d.val)
     (finiteEtale_pushoutMap s d.val d.property.1 d.property.2.1)
   map {d e} m := MorphismProperty.Over.homMk (triplePushoutMap m)
     (triplePushoutMap_comp_pushoutMap m)
@@ -142,9 +144,9 @@ cover `Y' ⟶ Y`, because the right-hand square of the triple is cartesian. -/
 noncomputable def finiteEtaleTripleIsoRight
     {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}}
     (d : CartesianDiagram s) (hg : finiteEtale d.g) (hh : finiteEtale d.h) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.h hh) ≅
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.h hh) ≅
       (finiteEtaleBaseChange s.j).obj
-        (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.g hg) :=
+        (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.g hg) :=
   MorphismProperty.Over.isoMk
     ((CategoryTheory.Over.forget d.Y').mapIso d.right_isPullback.isoOverPullback)
     d.right_isPullback.isoOverPullback_hom_left_comp_snd
@@ -154,9 +156,9 @@ cover `X' ⟶ X`, because the left-hand square of the triple is cartesian. -/
 noncomputable def finiteEtaleTripleIsoLeft
     {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}}
     (d : CartesianDiagram s) (hf : finiteEtale d.f) (hh : finiteEtale d.h) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.h hh) ≅
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.h hh) ≅
       (finiteEtaleBaseChange s.i).obj
-        (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.f hf) :=
+        (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.f hf) :=
   MorphismProperty.Over.isoMk
     ((CategoryTheory.Over.forget d.X').mapIso d.left_isPullback.isoOverPullback)
     d.left_isPullback.isoOverPullback_hom_left_comp_snd
@@ -179,7 +181,7 @@ theorem finiteEtaleTripleIsoLeft_hom_left_fst
 
 /-- A morphism into a base change of finite étale covers is determined by its first
 projection: the second projection is the structure morphism on both sides. -/
-theorem finiteEtaleBaseChange_hom_ext {X Y : Scheme.{u}} (g : X ⟶ Y) {B : FiniteEtaleOver Y}
+theorem finiteEtaleBaseChange_hom_ext {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) {B : FiniteEtaleOver Y}
     {P : FiniteEtaleOver X} {u v : P ⟶ (finiteEtaleBaseChange g).obj B}
     (h : u.left ≫ pullback.fst B.hom g = v.left ≫ pullback.fst B.hom g) : u = v :=
   MorphismProperty.Over.Hom.ext
@@ -187,7 +189,7 @@ theorem finiteEtaleBaseChange_hom_ext {X Y : Scheme.{u}} (g : X ⟶ Y) {B : Fini
       ((MorphismProperty.Over.w u).trans (MorphismProperty.Over.w v).symm))
 
 /-- The first projection of a morphism followed by a base-changed morphism. -/
-theorem comp_finiteEtaleBaseChange_map_left_fst {X Y : Scheme.{u}} (g : X ⟶ Y)
+theorem comp_finiteEtaleBaseChange_map_left_fst {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     {A B : FiniteEtaleOver Y} {P : FiniteEtaleOver X}
     (α : P ⟶ (finiteEtaleBaseChange g).obj A) (φ : A ⟶ B) :
     (α ≫ (finiteEtaleBaseChange g).map φ).left ≫ pullback.fst B.hom g
@@ -197,7 +199,7 @@ theorem comp_finiteEtaleBaseChange_map_left_fst {X Y : Scheme.{u}} (g : X ⟶ Y)
       (congrArg (α.left ≫ ·) (finiteEtaleBaseChange_map_left_fst g φ)))
 
 /-- The first projection of a composite of morphisms of finite étale covers. -/
-theorem comp_left_comp_fst {X Y : Scheme.{u}} (g : X ⟶ Y) {B : FiniteEtaleOver Y}
+theorem comp_left_comp_fst {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) {B : FiniteEtaleOver Y}
     {P Q : FiniteEtaleOver X} (u : P ⟶ Q) (v : Q ⟶ (finiteEtaleBaseChange g).obj B) :
     (u ≫ v).left ≫ pullback.fst B.hom g = u.left ≫ v.left ≫ pullback.fst B.hom g :=
   (congrArg (· ≫ pullback.fst B.hom g) (MorphismProperty.Comma.comp_left u v)).trans
@@ -205,7 +207,7 @@ theorem comp_left_comp_fst {X Y : Scheme.{u}} (g : X ⟶ Y) {B : FiniteEtaleOver
 
 /-- A square of morphisms of finite étale covers over a base change commutes if and only if it
 does after composing with the first projections. -/
-private theorem comp_baseChange_map_eq_iff {X Y : Scheme.{u}} (g : X ⟶ Y)
+private theorem comp_baseChange_map_eq_iff {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     {A B : FiniteEtaleOver Y} {P Q : FiniteEtaleOver X} (α : P ⟶ (finiteEtaleBaseChange g).obj A)
     (β : Q ⟶ (finiteEtaleBaseChange g).obj B) (φ : A ⟶ B) (ψ : P ⟶ Q) :
     α ≫ (finiteEtaleBaseChange g).map φ = ψ ≫ β ↔
@@ -219,25 +221,25 @@ private theorem comp_baseChange_map_eq_iff {X Y : Scheme.{u}} (g : X ⟶ Y)
 /-- A morphism of finite étale cartesian triples, read on the covers of `Y`. -/
 noncomputable def tripleHomY {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}}
     {d e : FiniteEtaleCartesianTriple s} (m : d ⟶ e) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.val.g d.property.2.1 :
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.val.g d.property.2.1 :
         FiniteEtaleOver s.Y) ⟶
-      MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) e.val.g e.property.2.1 :=
+      MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) e.val.g e.property.2.1 :=
   MorphismProperty.Over.homMk m.y m.overY
 
 /-- A morphism of finite étale cartesian triples, read on the covers of `X`. -/
 noncomputable def tripleHomX {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}}
     {d e : FiniteEtaleCartesianTriple s} (m : d ⟶ e) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.val.f d.property.1 :
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.val.f d.property.1 :
         FiniteEtaleOver s.X) ⟶
-      MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) e.val.f e.property.1 :=
+      MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) e.val.f e.property.1 :=
   MorphismProperty.Over.homMk m.x m.overX
 
 /-- A morphism of finite étale cartesian triples, read on the covers of `Z`. -/
 noncomputable def tripleHomZ {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}}
     {d e : FiniteEtaleCartesianTriple s} (m : d ⟶ e) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.val.h d.property.2.2 :
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.val.h d.property.2.2 :
         FiniteEtaleOver s.Z) ⟶
-      MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) e.val.h e.property.2.2 :=
+      MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) e.val.h e.property.2.2 :=
   MorphismProperty.Over.homMk m.z m.overZ
 
 /-- The identification of `Z'` with the base change of `Y'` along `j` is natural in the
@@ -279,8 +281,8 @@ noncomputable def finiteEtaleTripleToCategoricalPullback
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     FiniteEtaleCartesianTriple s ⥤
       CategoricalPullback (finiteEtaleBaseChange s.j) (finiteEtaleBaseChange s.i) where
-  obj d := ⟨MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.val.g d.property.2.1,
-    MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.val.f d.property.1,
+  obj d := ⟨MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.val.g d.property.2.1,
+    MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.val.f d.property.1,
     (finiteEtaleTripleIsoRight d.val d.property.2.1 d.property.2.2).symm ≪≫
       finiteEtaleTripleIsoLeft d.val d.property.1 d.property.2.2⟩
   map {d e} m :=
@@ -328,12 +330,12 @@ instance finiteEtaleTripleToOver_essSurj
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     (finiteEtaleTripleToOver s).EssSurj where
   mem_essImage U := by
-    have hfin : IsFinite U.hom := U.prop.1
-    have hEt : Etale U.hom := U.prop.2
+    have hfin : AlgebraicGeometry.IsFinite U.hom := U.prop.1
+    have hEt : AlgebraicGeometry.Etale U.hom := U.prop.2
     let W : Over (pushoutScheme s) :=
       (MorphismProperty.Over.forget finiteEtale ⊤ (pushoutScheme s)).obj U
-    have hw : Flat U.hom ∧ IsSeparated U.hom ∧
-        LocallyOfFiniteType U.hom ∧ LocallyQuasiFinite U.hom :=
+    have hw : AlgebraicGeometry.Flat U.hom ∧ AlgebraicGeometry.IsSeparated U.hom ∧
+        AlgebraicGeometry.LocallyOfFiniteType U.hom ∧ AlgebraicGeometry.LocallyQuasiFinite U.hom :=
       ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
     have hdf : finiteEtale (pushoutBaseChangeDiagram s W hw).f := by
       dsimp [pushoutBaseChangeDiagram]
@@ -416,14 +418,14 @@ theorem comp_inv_eq_inv_comp {C : Type*} [Category C] {A A' B B' : C} (α : A �
 
 /-- The underlying morphism of schemes of the inverse of an isomorphism of finite étale covers is
 inverse to that of the isomorphism. -/
-theorem finiteEtaleOver_iso_inv_left_comp_hom_left {X : Scheme.{u}} {A B : FiniteEtaleOver X}
+theorem finiteEtaleOver_iso_inv_left_comp_hom_left {X : AlgebraicGeometry.Scheme.{u}} {A B : FiniteEtaleOver X}
     (e : A ≅ B) : e.inv.left ≫ e.hom.left = 𝟙 B.left :=
   congrArg (fun q : B ⟶ B ↦ q.left) (Iso.inv_hom_id e)
 
 /-- A morphism into a base change of finite étale covers, followed by the first projection and
 then the structure morphism of the cover, is the structure morphism followed by the base-change
 morphism. -/
-theorem finiteEtaleBaseChange_hom_left_fst_comp {X Y : Scheme.{u}} (g : X ⟶ Y)
+theorem finiteEtaleBaseChange_hom_left_fst_comp {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     {B : FiniteEtaleOver Y} {P : FiniteEtaleOver X} (u : P ⟶ (finiteEtaleBaseChange g).obj B) :
     u.left ≫ pullback.fst B.hom g ≫ B.hom = P.hom ≫ g :=
   (congrArg (u.left ≫ ·) pullback.condition).trans
@@ -431,7 +433,7 @@ theorem finiteEtaleBaseChange_hom_left_fst_comp {X Y : Scheme.{u}} (g : X ⟶ Y)
 
 /-- A morphism into an iterated base change of finite étale covers is determined by its
 projection to the cover one started from: the remaining components are structure morphisms. -/
-theorem finiteEtaleBaseChange_hom_ext_fst {X Y V : Scheme.{u}} (g : X ⟶ Y) (b : Y ⟶ V)
+theorem finiteEtaleBaseChange_hom_ext_fst {X Y V : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (b : Y ⟶ V)
     {W : FiniteEtaleOver V} {P : FiniteEtaleOver X}
     {u v : P ⟶ (finiteEtaleBaseChange g).obj ((finiteEtaleBaseChange b).obj W)}
     (h : u.left ≫ pullback.fst (pullback.snd W.hom b) g ≫ pullback.fst W.hom b
@@ -443,7 +445,7 @@ theorem finiteEtaleBaseChange_hom_ext_fst {X Y V : Scheme.{u}} (g : X ⟶ Y) (b 
 
 /-- The projection to the original cover of an iterated base change of a morphism of finite étale
 covers. -/
-theorem finiteEtaleBaseChange_map_left_fst_fst {S X Z : Scheme.{u}} (b : X ⟶ S) (c : Z ⟶ X)
+theorem finiteEtaleBaseChange_map_left_fst_fst {S X Z : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ S) (c : Z ⟶ X)
     {A : FiniteEtaleOver X} {W : FiniteEtaleOver S}
     (e : A ⟶ (finiteEtaleBaseChange b).obj W) :
     ((finiteEtaleBaseChange c).map e).left ≫
@@ -512,9 +514,9 @@ theorem finiteEtalePushoutGluingIso_hom_left_fst_fst
 noncomputable def pushoutRestrictionIsoRight
     {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}} (d : CartesianDiagram s)
     (hp : finiteEtale (pushoutMap s d)) (hg : finiteEtale d.g) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.g hg : FiniteEtaleOver s.Y) ≅
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.g hg : FiniteEtaleOver s.Y) ≅
       (finiteEtaleBaseChange (pushoutInr s)).obj
-        (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) (pushoutMap s d) hp) :=
+        (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) (pushoutMap s d) hp) :=
   MorphismProperty.Over.isoMk
     ((CategoryTheory.Over.forget _).mapIso (pushoutMap_right_isPullback s d).isoOverPullback)
     (pushoutMap_right_isPullback s d).isoOverPullback_hom_left_comp_snd
@@ -534,9 +536,9 @@ theorem pushoutRestrictionIsoRight_hom_left_fst
 noncomputable def pushoutRestrictionIsoLeft
     {s : PushoutAlongClosedImmersionAndIntegralSituation.{u}} (d : CartesianDiagram s)
     (hp : finiteEtale (pushoutMap s d)) (hf : finiteEtale d.f) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.f hf : FiniteEtaleOver s.X) ≅
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.f hf : FiniteEtaleOver s.X) ≅
       (finiteEtaleBaseChange (pushoutInl s)).obj
-        (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) (pushoutMap s d) hp) :=
+        (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) (pushoutMap s d) hp) :=
   MorphismProperty.Over.isoMk
     ((CategoryTheory.Over.forget _).mapIso (pushoutMap_left_isPullback s d).isoOverPullback)
     (pushoutMap_left_isPullback s d).isoOverPullback_hom_left_comp_snd
@@ -582,7 +584,7 @@ theorem pushoutRestrictionIso_compatibility
       (finiteEtaleBaseChange s.j).map
           (pushoutRestrictionIsoRight d (finiteEtale_pushoutMap s d hf hg) hg).hom ≫
         ((finiteEtalePushoutGluingIso s).app
-          (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) (pushoutMap s d)
+          (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) (pushoutMap s d)
             (finiteEtale_pushoutMap s d hf hg))).hom := by
   refine finiteEtaleBaseChange_hom_ext_fst s.i (pushoutInl s) ?_
   rw [MorphismProperty.Comma.comp_left, MorphismProperty.Comma.comp_left,
@@ -675,9 +677,9 @@ integral side. -/
 noncomputable def categoricalPullbackHomZ {d e : FiniteEtaleCartesianTriple s}
     (φ : (finiteEtaleTripleToCategoricalPullback s).obj d ⟶
       (finiteEtaleTripleToCategoricalPullback s).obj e) :
-    (MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) d.val.h d.property.2.2 :
+    (MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) d.val.h d.property.2.2 :
         FiniteEtaleOver s.Z) ⟶
-      MorphismProperty.Over.mk (⊤ : MorphismProperty Scheme.{u}) e.val.h e.property.2.2 :=
+      MorphismProperty.Over.mk (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) e.val.h e.property.2.2 :=
   (finiteEtaleTripleIsoRight d.val d.property.2.1 d.property.2.2).hom ≫
     (finiteEtaleBaseChange s.j).map φ.fst ≫
       (finiteEtaleTripleIsoRight e.val e.property.2.1 e.property.2.2).inv
@@ -763,14 +765,14 @@ which makes the square on the closed-immersion side cartesian. -/
 noncomputable def cartesianDiagramOfCategoricalPullback
     (c : CategoricalPullback (finiteEtaleBaseChange s.j) (finiteEtaleBaseChange s.i)) :
     CartesianDiagram s :=
-  have _hAf : IsFinite c.fst.hom := c.fst.prop.1
-  have _hAe : Etale c.fst.hom := c.fst.prop.2
-  have _hBf : IsFinite c.snd.hom := c.snd.prop.1
-  have _hBe : Etale c.snd.hom := c.snd.prop.2
+  have _hAf : AlgebraicGeometry.IsFinite c.fst.hom := c.fst.prop.1
+  have _hAe : AlgebraicGeometry.Etale c.fst.hom := c.fst.prop.2
+  have _hBf : AlgebraicGeometry.IsFinite c.snd.hom := c.snd.prop.1
+  have _hBe : AlgebraicGeometry.Etale c.snd.hom := c.snd.prop.2
   have hh : finiteEtale (pullback.snd c.fst.hom s.j) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback c.fst.hom s.j) c.fst.prop
-  have _hhf : IsFinite (pullback.snd c.fst.hom s.j) := hh.1
-  have _hhe : Etale (pullback.snd c.fst.hom s.j) := hh.2
+  have _hhf : AlgebraicGeometry.IsFinite (pullback.snd c.fst.hom s.j) := hh.1
+  have _hhe : AlgebraicGeometry.Etale (pullback.snd c.fst.hom s.j) := hh.2
   { X' := c.snd.left
     Y' := c.fst.left
     Z' := pullback c.fst.hom s.j
@@ -782,7 +784,7 @@ noncomputable def cartesianDiagramOfCategoricalPullback
     left_isPullback :=
       IsPullback.of_iso_pullback
         ⟨(Category.assoc _ _ _).trans (finiteEtaleBaseChange_hom_left_fst_comp s.i c.iso.hom)⟩
-        ((MorphismProperty.Over.forget finiteEtale (⊤ : MorphismProperty Scheme.{u}) s.Z ⋙
+        ((MorphismProperty.Over.forget finiteEtale (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) s.Z ⋙
           CategoryTheory.Over.forget s.Z).mapIso c.iso) rfl
         (MorphismProperty.Over.w c.iso.hom)
     right_isPullback := IsPullback.of_hasPullback c.fst.hom s.j }
@@ -925,3 +927,4 @@ end Equivalence
 end AlgebraicGeometry
 
 end
+end Stacks

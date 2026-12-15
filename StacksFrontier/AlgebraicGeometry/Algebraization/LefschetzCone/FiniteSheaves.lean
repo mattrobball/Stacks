@@ -61,12 +61,12 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
 
 /-- **`M̃|_X` is coherent for a finite graded module `M`** over a Noetherian section ring. -/
 public theorem isCoherent_restrictedTilde [IsNoetherianRing (sectionRing L)]
-    [IsLocallyNoetherian X] (M : GradedModuleCat.{u, u, u} (grading L))
+    [IsLocallyNoetherian X] (M : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
     [Module.Finite (sectionRing L) M.carrier] :
-    (restrictedTilde L hL M).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (restrictedTilde L hL M)) :=
   AlgebraicGeometry.isCoherent_restrict_of_isOpenImmersion (projHomOfIsAmple L hL) _
     (AlgebraicGeometry.ProjectiveSpectrum.Proj.isCoherent_associatedModuleSheafFunctor_obj
-      (grading L) M)
+      (AmpleFiniteAvoidance.grading L) M)
 
 end Monoidal
 

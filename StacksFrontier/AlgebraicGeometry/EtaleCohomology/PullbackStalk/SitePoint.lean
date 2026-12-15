@@ -37,15 +37,17 @@ the category of pointed étale neighborhoods is cofiltered to combine two lifts.
 * [Stacks Project, Tag 04FM](https://stacks.math.columbia.edu/tag/04FM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 -- The cofilteredness of the category of étale neighbourhoods of a geometric point, and the
 -- affine refinement it rests on, come from `EtaleCohomology.GeometricPointFiber`, which this
@@ -66,16 +68,16 @@ public theorem geometricPointFiber_exists_lift_of_mem_precoverage
   have hEt :
       (PreZeroHypercover.map (schemeBelowInclusion B.cutoff)
         (PreZeroHypercover.map u E)).presieve₀ ∈
-        Scheme.etalePrecoverage
+        AlgebraicGeometry.Scheme.etalePrecoverage
           ((schemeBelowInclusion B.cutoff).obj (u.obj X)) :=
     BigEtaleSite.IsCovering.etale hB
-  have hcov := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hEt
+  have hcov := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mp hEt
   obtain ⟨i, y, hy⟩ := hcov.1 (x.val default)
   change E.I₀ at i
   change (SmallEtale.toScheme B S hS).obj (E.X i) at y
   change ((SmallEtale.toScheme B S hS).map (E.f i)) y = x.val default at hy
-  have hfi : Etale ((SmallEtale.toScheme B S hS).map (E.f i)) := hcov.2 i
-  obtain ⟨l, hl, _⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+  have hfi : AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map (E.f i)) := hcov.2 i
+  obtain ⟨l, hl, _⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
     ((SmallEtale.toScheme B S hS).map (E.f i)) x.val y hy
   refine ⟨E.X i, E.f i, ?_,
     (⟨l, ?_⟩ : (geometricPointFiber B S hS s).obj (E.X i)), ?_⟩
@@ -182,3 +184,4 @@ public theorem etaleStalk_eq_presheafFiber {A : Type v} [Category.{w} A]
 end AlgebraicGeometry
 
 end
+end Stacks

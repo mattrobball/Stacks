@@ -73,7 +73,7 @@ the polynomial's values are their casts (`Computes.isHilbertSamuelPoly`, and
 
 namespace Stacks.HilbertSamuel.ShortExactDegree
 
-open Filter _root_.HilbertSamuel IsLocalRing Polynomial
+open Filter _root_.Stacks.HilbertSamuel IsLocalRing _root_.Polynomial
 open _root_.Stacks.HilbertFunction.NumericalPoly
 
 /-! ### Elementary facts about rational polynomials -/
@@ -123,7 +123,7 @@ private lemma degree_le_of_eventually_eval_le {p q : ℚ[X]}
     (hp : ∀ᶠ n : ℕ in atTop, 0 ≤ p.eval (n : ℚ))
     (h : ∀ᶠ n : ℕ in atTop, p.eval (n : ℚ) ≤ q.eval (n : ℚ)) : p.degree ≤ q.degree := by
   rcases eq_or_ne q 0 with rfl | hq
-  · refine le_of_eq (congrArg Polynomial.degree (eq_of_eventually_eval_natCast_eq ?_))
+  · refine le_of_eq (congrArg Polynomial.degree (Polynomial.eq_of_eventually_eval_natCast_eq ?_))
     filter_upwards [hp, h] with n h1 h2
     simp only [eval_zero] at h2 ⊢
     linarith
@@ -180,14 +180,14 @@ private lemma Computes.leadingCoeff_nonneg (h : Computes I N P) : 0 ≤ P.leadin
 
 /-- A computing polynomial is unique: two polynomials agreeing at all large naturals agree. -/
 private lemma Computes.unique (hP : Computes I N P) (hQ : Computes I N Q) : P = Q := by
-  refine eq_of_eventually_eval_natCast_eq ?_
+  refine Polynomial.eq_of_eventually_eval_natCast_eq ?_
   filter_upwards [hP.isHilbertSamuelPoly, hQ.isHilbertSamuelPoly] with n h1 h2
   rw [h1, h2]
 
 /-- Definition 00KA reads `Ideal.hilbertSamuelDegree I N` off a computing polynomial chosen by
 `Classical.choose`; by uniqueness it is the degree of *any* computing polynomial. -/
 private lemma hilbertSamuelDegree_eq_degree (h : Computes I N P) :
-    I.hilbertSamuelDegree N = P.degree := by
+    (Stacks.Ideal.hilbertSamuelDegree I N) = P.degree := by
   have hex : ∃ Q : ℚ[X], ∀ᶠ n : ℕ in atTop, ∃ p : ℕ,
       Module.length R (N ⧸ (I ^ (n + 1) • (⊤ : Submodule R N))) = p ∧
         Q.eval (n : ℚ) = (p : ℚ) := ⟨P, h⟩
@@ -312,7 +312,7 @@ private lemma eq_add_comp_add_C_of_charFn_eq (c l : ℕ)
     (hchi : ∀ n ≥ c, charFn R I M n = charFn R I M'' n + charFn R I N (n - c) + (l : ℕ∞))
     (hP : Computes I M P) (hP'' : Computes I M'' P'') (hQ : Computes I N Q) :
     P = P'' + Q.comp (X - C (c : ℚ)) + C (l : ℚ) := by
-  refine eq_of_eventually_eval_natCast_eq ?_
+  refine Polynomial.eq_of_eventually_eval_natCast_eq ?_
   filter_upwards [hP, hP'', hQ.eventually_shift c]
     with n ⟨p, hp, he⟩ ⟨p'', hp'', he''⟩ ⟨hge, q, hq, heq⟩
   rw [eval_add, eval_add, eval_C, he, he'', heq]
@@ -402,8 +402,8 @@ public theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRi
             P''.eval (n : ℚ) = (p : ℚ)) →
         (¬ IsFiniteLength R M' → (P - P'' - P').degree < P'.degree) ∧
           max P'.degree P''.degree = P.degree) ∧
-      max (I.hilbertSamuelDegree M') (I.hilbertSamuelDegree M'') =
-        I.hilbertSamuelDegree M := by
+      max ((Stacks.Ideal.hilbertSamuelDegree I M')) ((Stacks.Ideal.hilbertSamuelDegree I M'')) =
+        (Stacks.Ideal.hilbertSamuelDegree I M) := by
   refine ⟨fun P' P P'' hP' hP hP'' =>
     ⟨fun hM' => degree_error_lt I hI hfg hf hg hM' hP' hP hP'',
       degree_max_eq I hfg hf hg hP' hP hP''⟩, ?_⟩
@@ -546,7 +546,7 @@ three Hilbert–Samuel functions as in Tags 00K8 and 00K9, so `χ_{I,M} - χ_{I,
 the three polynomials, and the degree bound is the content. The second conjunct is part (2) for
 the invariant of Definition 00KA, and part (3) of the tag is its case `I = maximalIdeal R`. See
 the module docstring.", ega "0 16.2.2.2" "(1) deg bound, (2)"]
-public theorem Ideal.max_degree_eq_degree_of_exact
+public theorem _root_.Stacks.Ideal.max_degree_eq_degree_of_exact
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     (I : Ideal R) (hI : I.radical = maximalIdeal R)
     {M' M M'' : Type*} [AddCommGroup M'] [Module R M'] [Module.Finite R M']
@@ -566,6 +566,6 @@ public theorem Ideal.max_degree_eq_degree_of_exact
             P''.eval (n : ℚ) = (p : ℚ)) →
         (¬ IsFiniteLength R M' → (P - P'' - P').degree < P'.degree) ∧
           max P'.degree P''.degree = P.degree) ∧
-      max (I.hilbertSamuelDegree M') (I.hilbertSamuelDegree M'') =
-        I.hilbertSamuelDegree M :=
+      max ((Stacks.Ideal.hilbertSamuelDegree I M')) ((Stacks.Ideal.hilbertSamuelDegree I M'')) =
+        (Stacks.Ideal.hilbertSamuelDegree I M) :=
           by exact Stacks.HilbertSamuel.ShortExactDegree.solution (g := g) (f := f) I hI hfg hf hg

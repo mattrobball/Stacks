@@ -91,14 +91,14 @@ public theorem projInclusionMap_comp (U V W : s.base.Opens) (hUV : U ≤ V) (hVW
     projInclusionMap s U W (hUV.trans hVW) hU hW =
       projInclusionMap s U V hUV hU hV ≫ projInclusionMap s V W hVW hV hW := by
   rw [projInclusionMap, projInclusionMap, projInclusionMap, ← Proj.map_comp]
-  exact Proj.map_congr (gradedSectionRestriction_comp s U V W hUV hVW) _ _
+  exact AlgebraicGeometry.Proj.map_congr (gradedSectionRestriction_comp s U V W hUV hVW) _ _
 
 /-- The comparison morphism of charts is a morphism over the base. -/
 public theorem projInclusionMap_comp_projInclusionToOpen (U V : s.base.Opens) (h : U ≤ V)
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     projInclusionMap s U V h hU hV ≫ projInclusionToOpen s V hV =
       projInclusionToOpen s U hU ≫ s.base.homOfLE h := by
-  rw [projInclusionToOpen, projInclusionToOpen, projInclusionMap, Proj.map_toSpecZero_assoc,
+  rw [projInclusionToOpen, projInclusionToOpen, projInclusionMap, AlgebraicGeometry.Proj.map_toSpecZero_assoc,
     Category.assoc, Category.assoc,
     Stacks.RelativeProj.isoSpec_inv_homOfLE hU hV h, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc]
   exact congrArg

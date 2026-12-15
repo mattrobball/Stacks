@@ -47,7 +47,8 @@ after shrinking. Gluing `a` and that morphism along `U ∩ W` gives the morphism
 
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -331,3 +332,4 @@ theorem existsUnique_hom_of_punctured_and_stalk
   · exact ⟨U, hzx, hg.2.1.trans hfU.symm⟩
 
 end AlgebraicGeometry
+end Stacks

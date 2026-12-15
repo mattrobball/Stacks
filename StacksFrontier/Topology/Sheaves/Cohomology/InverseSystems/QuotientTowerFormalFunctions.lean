@@ -65,7 +65,7 @@ induced maps on `R¹lim` are mutually inverse.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsOverBase (baseSmul derivedSectionsOver)
 
 universe u
@@ -330,8 +330,8 @@ theorem nonempty_iso_isDerivedLimit_koszulTower_quotientTower (f : A)
     (ℱ : SheafOfModules.{u} (structureSheafRing X))
     (hstab : Stabilizes ((baseSmul X ρ f).asHom.app ℱ))
     (Ehat Fhat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hEhat : IsDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ)) Ehat)
-    (hFhat : IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat) :
+    (hEhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ)) Ehat)
+    (hFhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat) :
     Nonempty (Ehat ≅ Fhat) := by
   obtain ⟨a⟩ := nonempty_proIso_koszulTower_quotientTower X ρ f ℱ hstab
   exact Rlim.Pro.nonempty_iso_of_isDerivedLimit_of_pro_isomorphism _ _ _ _ hEhat hFhat a
@@ -355,8 +355,8 @@ theorem exists_shortExact_homology_derivedSections_quotientTower (f : A)
     (ℱ : SheafOfModules.{u} (structureSheafRing X))
     (hstab : Stabilizes ((baseSmul X ρ f).asHom.app ℱ))
     (Fhat Ehat : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hFhat : IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat)
-    (hEhat : IsDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ)) Ehat) :
+    (hFhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Csys ((baseSmul X ρ f).asHom.app ℱ)) Fhat)
+    (hEhat : CategoryTheory.Pretriangulated.IsDerivedLimit (Ksys ((baseSmul X ρ f).asHom.app ℱ)) Ehat) :
     let F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) :=
       Csys ((baseSmul X ρ f).asHom.app ℱ) ⋙ derivedSectionsOver X ρ
     let G : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A) :=

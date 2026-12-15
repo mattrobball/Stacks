@@ -172,12 +172,12 @@ by `rightAcyclic_pushforward_inverseImage_of_injective`. -/
 def inverseImageCompDerivedPushforwardPlusIso (hsq : v ⋙ u = u' ⋙ v')
     (hcomm : f'Sharp = restrictStructureMap J' J K' K u u' v v' OC OD fSharp hsq)
     (hacyclic : ∀ I : _root_.SheafOfModules.{m} OC, Injective I →
-      (_root_.SheafOfModules.pushforward.{m} f'Sharp).rightAcyclic
-        ((inverseImage.{m} J' J v' OC).obj I)) :
-    (inverseImage.{m} J' J v' OC).mapDerivedCategoryPlus ⋙
+      (CategoryTheory.Functor.rightAcyclic (_root_.SheafOfModules.pushforward.{m} f'Sharp)
+        ((inverseImage.{m} J' J v' OC).obj I))) :
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (inverseImage.{m} J' J v' OC)) ⋙
         (_root_.SheafOfModules.pushforward.{m} f'Sharp).rightDerivedFunctorPlus ≅
       (_root_.SheafOfModules.pushforward.{m} fSharp).rightDerivedFunctorPlus ⋙
-        (inverseImage.{m} K' K v OD).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (inverseImage.{m} K' K v OD)) :=
   derivedBaseChangePlusIso (inverseImage.{m} J' J v' OC) (inverseImage.{m} K' K v OD)
     (_root_.SheafOfModules.pushforward.{m} fSharp)
     (_root_.SheafOfModules.pushforward.{m} f'Sharp)
@@ -264,8 +264,8 @@ of `C'`, in particular over the objects `u'(V')`; and by Stacks 072W the higher 
 `R^p f'_*` is the sheafification of the presheaf `V' ↦ H^p(u'(V'), -)`, so it vanishes too. -/
 theorem rightAcyclic_pushforward_inverseImage_of_injective
     (I : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) [Injective I] :
-    (_root_.SheafOfModules.pushforward.{w} f'Sharp).rightAcyclic
-      ((inverseImage.{w} J' Y.J v' (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (_root_.SheafOfModules.pushforward.{w} f'Sharp)
+      ((inverseImage.{w} J' Y.J v' (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj I)) :=
   ContinuousPushforward.rightAcyclic_pushforward_of_isZero u'
     (inverseImageRing J' Y.J v' (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) OD' f'Sharp _
     fun V n hn ↦
@@ -339,11 +339,11 @@ def inverseImageCompDerivedPushforwardPlusIsoOfRingedSite (hsq : v ⋙ u = u' �
     (hcomm : f'Sharp =
       restrictStructureMap J' Y.J K' K u u' v v' (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) OD
         fSharp hsq) :
-    (inverseImage.{w} J' Y.J v'
-      (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (inverseImage.{w} J' Y.J v'
+      (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) ⋙
         (_root_.SheafOfModules.pushforward.{w} f'Sharp).rightDerivedFunctorPlus ≅
       (_root_.SheafOfModules.pushforward.{w} fSharp).rightDerivedFunctorPlus ⋙
-        (inverseImage.{w} K' K v OD).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (inverseImage.{w} K' K v OD)) :=
   inverseImageCompDerivedPushforwardPlusIso J' Y.J K' K u u' v v'
     (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) OD fSharp f'Sharp
     hsq hcomm fun I hI ↦

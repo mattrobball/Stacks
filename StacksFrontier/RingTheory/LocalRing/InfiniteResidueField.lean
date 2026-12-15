@@ -31,6 +31,7 @@ explicit localization of the polynomial ring is used here.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 universe u
@@ -71,3 +72,4 @@ theorem exists_flat_isNoetherianRing_infinite_residueField (A : Type u) [CommRin
     exact (maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).mpr hcoeff)
 
 end IsLocalRing
+end Stacks

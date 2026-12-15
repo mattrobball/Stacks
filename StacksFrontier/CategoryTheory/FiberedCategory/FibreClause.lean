@@ -39,14 +39,16 @@ that a consumer needs in their place.
 * [Stacks Project, Tag 02XY](https://stacks.math.columbia.edu/tag/02XY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒮 : Type u₃} [Category.{v₃} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v₃} 𝒮]
 
 /-- **An isomorphism of two objects of a fibre.** -/
 def FiberIso {p : 𝒳 ⥤ 𝒞} {U : 𝒞} (a b : p.Fiber U) : Type v₂ := a ≅ b
@@ -62,7 +64,7 @@ def FiberIso.iso {p : 𝒳 ⥤ 𝒞} {U : 𝒞} {a b : p.Fiber U} (e : FiberIso 
 
 /-- An equality of objects of a fibre is an isomorphism of the fibre. -/
 def FiberIso.ofEq {p : 𝒳 ⥤ 𝒞} {U : 𝒞} {a b : p.Fiber U} (hab : a = b) : FiberIso a b :=
-  eqToIso hab
+  CategoryTheory.eqToIso hab
 
 /-- The inverse of an isomorphism of a fibre. -/
 def FiberIso.symm {p : 𝒳 ⥤ 𝒞} {U : 𝒞} {a b : p.Fiber U} (e : FiberIso a b) : FiberIso b a :=
@@ -103,14 +105,14 @@ theorem fiberMapObj_val {p : 𝒳 ⥤ 𝒞} {r : 𝒮 ⥤ 𝒞} {F : 𝒳 ⥤ �
 /-- **Clause (2) of Stacks 02ZN.** Every object of a fibre of the target is, along a covering
 sieve of the base, in the essential image of the functor induced on fibres. -/
 def IsLocallyEssImageOnFibers {p : 𝒳 ⥤ 𝒞} {r : 𝒮 ⥤ 𝒞} (hr : r.IsPreFibered) {F : 𝒳 ⥤ 𝒮}
-    (hF : F ⋙ r = p) (J : GrothendieckTopology 𝒞) : Prop :=
+    (hF : F ⋙ r = p) (J : CategoryTheory.GrothendieckTopology 𝒞) : Prop :=
   letI := hr
   ∀ (U : 𝒞) (x : r.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
     (fiberFunctorOfCompEq hF V).essImage (pullbackFiber r x f)
 
 /-- Clause (2) of Stacks 02ZN holds as soon as it holds at every object of every fibre. -/
 theorem IsLocallyEssImageOnFibers.mk' {p : 𝒳 ⥤ 𝒞} {r : 𝒮 ⥤ 𝒞} {hr : r.IsPreFibered}
-    {F : 𝒳 ⥤ 𝒮} {hF : F ⋙ r = p} {J : GrothendieckTopology 𝒞}
+    {F : 𝒳 ⥤ 𝒮} {hF : F ⋙ r = p} {J : CategoryTheory.GrothendieckTopology 𝒞}
     (hyp : letI := hr
       ∀ (U : 𝒞) (x : r.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
         (fiberFunctorOfCompEq hF V).essImage (pullbackFiber r x f)) :
@@ -118,7 +120,7 @@ theorem IsLocallyEssImageOnFibers.mk' {p : 𝒳 ⥤ 𝒞} {r : 𝒮 ⥤ 𝒞} {h
 
 /-- Clause (2) of Stacks 02ZN, read at every object of every fibre. -/
 theorem IsLocallyEssImageOnFibers.out {p : 𝒳 ⥤ 𝒞} {r : 𝒮 ⥤ 𝒞} {hr : r.IsPreFibered}
-    {F : 𝒳 ⥤ 𝒮} {hF : F ⋙ r = p} {J : GrothendieckTopology 𝒞}
+    {F : 𝒳 ⥤ 𝒮} {hF : F ⋙ r = p} {J : CategoryTheory.GrothendieckTopology 𝒞}
     (hyp : IsLocallyEssImageOnFibers hr hF J) :
     letI := hr
     ∀ (U : 𝒞) (x : r.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
@@ -127,3 +129,4 @@ theorem IsLocallyEssImageOnFibers.out {p : 𝒳 ⥤ 𝒞} {r : 𝒮 ⥤ 𝒞} {h
 end CategoryTheory.Functor
 
 end
+end Stacks

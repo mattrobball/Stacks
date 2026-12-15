@@ -34,13 +34,15 @@ is exact. Finally `F` is bijective on morphisms of homotopy categories, being fu
   `Hom_{D(𝒞)}(K, G[0]⟦n⟧) ≃+ Hom_{D(𝒟)}(F K, (F G)[0]⟦n⟧)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe t t' v v' u u'
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u} [Category.{v} 𝒞] [Abelian 𝒞] {𝒟 : Type u'} [Category.{v'} 𝒟] [Abelian 𝒟]
 
@@ -131,3 +133,4 @@ noncomputable def shiftedHomSingleAddEquivOfPreservesInjectives [EnoughInjective
 end CategoryTheory.Functor
 
 end
+end Stacks

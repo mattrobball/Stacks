@@ -35,18 +35,20 @@ The chart `P` used in the proof of Stacks 0EQV is the base change
 * [Stacks Project, Section 0EQU](https://stacks.math.columbia.edu/tag/0EQU)
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X) (Z : PrimeDivisor B S hS X)
     (V : SmallEtale B S hS X) (q' : chartScheme (Z.baseChangeChart B S hS hX V))
@@ -66,7 +68,7 @@ variable (L : Modules.{u, u} B S hS X hX) (hL : IsInvertibleModule (B := B) ⟨X
       (L.val.map g.op).hom (e W₁ k) = e W₂ (g ≫ k))
     (hfree : ∀ (W₁ : SmallEtale B S hS X) (k : W₁ ⟶ V),
       Function.Bijective fun r : chartRing B S hS X hX W₁ ↦ r • e W₁ k)
-    (hW : IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme (Z.baseChangeChart B S hS hX V)))
     (hK : @IsFractionRing ((structurePresheaf B S hS (Z.space B S hS).obj).obj
         (op (Z.baseChangeChart B S hS hX V))) _
       ((meromorphicFunctionSheaf B S hS (Z.space B S hS).obj (Z.space B S hS).property).obj.obj
@@ -95,14 +97,14 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_eq_of_point
     (hφ : (BigFppfOver.toScheme B S hS).map (t ≫ (SmallEtale.toOver B S hS _).map
         (chartToIdEtaleChart B S hS
           P)) =
-      Spec.map (CommRingCat.ofHom φ))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (ψ' : (chartScheme (Z.baseChangeChart B S hS hX V)).residueField q' ⟶ .of p.carrier)
     (hψ' : (BigFppfOver.toScheme B S hS).map (t ≫
         g) =
-      Spec.map ψ' ≫ (chartScheme (Z.baseChangeChart B S hS hX V)).fromSpecResidueField q') :
+      AlgebraicGeometry.Spec.map ψ' ≫ (chartScheme (Z.baseChangeChart B S hS hX V)).fromSpecResidueField q') :
     ψ' (Z.baseChangeChartSectionReading B S hS hX L hL V e hcompat hfree hW hK q' hz σ) *
-        (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
-          ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+          ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom
             (Z.genericFieldChartRatio B S hS hX hdec L hL V e P g hg)) =
       φ (Z.genericFieldValue B S hS hX hdec L hL σ) := by
   have := hW
@@ -123,8 +125,8 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_eq_of_point
       (Z.genericFieldSpace B S hS hX hdec).property
       P →+*
         p.carrier :=
-    (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom.comp
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom with hev
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom.comp
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op).hom with hev
   have hev_d : ∀ a : (structurePresheaf B S hS (Z.space B S hS).obj).obj
       (op (Z.baseChangeChart B S hS hX V)),
       ev (chartDiagramRestrict B S hS (Z.genericFieldMorphism B S hS hX hdec)
@@ -142,31 +144,31 @@ theorem PrimeDivisor.baseChangeChartSectionReading_mul_eq_of_point
     refine Eq.trans ?_ h
     have hΓ : ((BigFppfOver.toScheme B S hS).map (t ≫
         g)).appLE
-          ⊤ ⊤ hle = Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          ⊤ ⊤ hle = AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op := by
-      rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp, Scheme.Γ_map_op]
-      simp only [Scheme.Hom.appLE]
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op := by
+      rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp, AlgebraicGeometry.Scheme.Γ_map_op]
+      simp only [AlgebraicGeometry.Scheme.Hom.appLE]
       exact (congrArg (_ ≫ ·) (CategoryTheory.Functor.map_id _ _)).trans (Category.comp_id _)
-    exact congrArg (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+    exact congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
       (ConcreteCategory.congr_hom hΓ a).symm
   have hev_k : ev (((structurePresheaf B S hS (Z.genericFieldSpace B S hS hX hdec).obj).map
         (chartToIdEtaleChart B S hS
           P).op).hom
-        ((Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
           (Z.genericFieldValue B S hS hX hdec L hL σ))) =
       φ (Z.genericFieldValue B S hS hX hdec L hL σ) := by
-    have hΓ : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map
+    have hΓ : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS _).map
           (chartToIdEtaleChart B S hS
             P))).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op =
-        (Spec.map (CommRingCat.ofHom φ)).appTop := by
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map t).op =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop := by
       rw [← Functor.map_comp, ← op_comp, ← Functor.map_comp, hφ]
       rfl
-    have hnat := ConcreteCategory.congr_hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ))
-      ((Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
+    have hnat := ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom φ))
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Z.genericResidueField B S hS hX hdec))).inv.hom
         (Z.genericFieldValue B S hS hX hdec L hL σ))
-    refine (congrArg (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
+    refine (congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).hom.hom
       (ConcreteCategory.congr_hom hΓ _)).trans (hnat.trans ?_)
     exact congrArg φ (CommRingCat.inv_hom_apply _ _)
   have hread : Z.baseChangeChartSectionReading B S hS hX L hL V e hcompat hfree hW hK q' hz σ *
@@ -290,3 +292,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

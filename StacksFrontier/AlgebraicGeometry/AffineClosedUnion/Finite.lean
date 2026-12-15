@@ -109,8 +109,8 @@ theorem isRadical_ideal_of_radical_eq {J : X.IdealSheafData} (hJ : J.radical = J
 
 /-- The closed subscheme cut out by an ideal sheaf equal to its own radical is reduced. -/
 theorem isReduced_subscheme_of_radical_eq {J : X.IdealSheafData} (hJ : J.radical = J) :
-    IsReduced J.subscheme :=
-  isReduced_subscheme J (isRadical_ideal_of_radical_eq hJ)
+    AlgebraicGeometry.IsReduced J.subscheme :=
+  AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme J (isRadical_ideal_of_radical_eq hJ)
 
 /-- A finite intersection of radical ideal sheaves is radical. -/
 theorem radical_finsetInf {ι : Type*} (I : ι → X.IdealSheafData)
@@ -136,7 +136,7 @@ section Induction
 `Stacks.AffineClosedUnion.isAffine_of_isClosedImmersion_union` applied inside the union itself:
 the two pieces are closed subschemes of it, they cover it by
 `Stacks.AffineClosedUnion.range_inclusion_union`, and it is the ambient reduced scheme. -/
-theorem isAffine_subscheme_inf (A B : X.IdealSheafData) [IsReduced (A ⊓ B).subscheme]
+theorem isAffine_subscheme_inf (A B : X.IdealSheafData) [AlgebraicGeometry.IsReduced (A ⊓ B).subscheme]
     [IsAffine A.subscheme] [IsAffine B.subscheme] : IsAffine (A ⊓ B).subscheme :=
   isAffine_of_isClosedImmersion_union (inclusion (inf_le_left : A ⊓ B ≤ A))
     (inclusion (inf_le_right : A ⊓ B ≤ B)) (range_inclusion_union A B)
@@ -153,7 +153,7 @@ theorem isAffine_subscheme_finsetInf {ι : Type*} (I : ι → X.IdealSheafData)
   | empty => rw [Finset.inf_empty]; infer_instance
   | insert a s _ ih =>
       rw [Finset.inf_insert]
-      have hred : IsReduced (I a ⊓ s.inf I).subscheme :=
+      have hred : AlgebraicGeometry.IsReduced (I a ⊓ s.inf I).subscheme :=
         isReduced_subscheme_of_radical_eq
           (by rw [radical_inf, hrad a, radical_finsetInf I hrad s])
       have := haff a
@@ -169,7 +169,7 @@ finitely many affine closed subschemes is affine.
 The tag itself has no reducedness hypothesis; it holds without one as
 `Stacks.AffineClosedUnion.isAffine_of_isClosedImmersion_iUnion_unconditional`. The
 reduced case is the one [Stacks, Tag 09NX] applies. -/
-theorem isAffine_of_isClosedImmersion_iUnion [IsReduced X] {ι : Type*} [Finite ι]
+theorem isAffine_of_isClosedImmersion_iUnion [AlgebraicGeometry.IsReduced X] {ι : Type*} [Finite ι]
     {Z : ι → Scheme.{u}} (f : ∀ i, Z i ⟶ X) [∀ i, IsClosedImmersion (f i)] [∀ i, IsAffine (Z i)]
     (hcov : ⋃ i, Set.range (f i).base = Set.univ) : IsAffine X := by
   classical

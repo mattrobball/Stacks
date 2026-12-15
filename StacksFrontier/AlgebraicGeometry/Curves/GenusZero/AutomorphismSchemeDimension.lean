@@ -46,11 +46,13 @@ isomorphism the dimension statement is made for every representing object.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GenusZero
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -63,7 +65,7 @@ Moebius map, and PGL_{2,k} has dimension three"]
 theorem autFunctor_projectiveLine_representableBy_projectiveGeneralLinearTwo :
     (∃ R : (Scheme.autFunctor (projectiveLineOver k)).RepresentableBy
         (projectiveGeneralLinearTwoScheme k),
-      ∀ {A : Type u} [CommRing A] (h : Spec (.of A) ⟶ Spec (.of k))
+      ∀ {A : Type u} [CommRing A] (h : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k))
         (M : Matrix (Fin 2) (Fin 2) A) (hM : IsUnit M.det),
         R.homEquiv (evaluationOver h M hM) = mobiusAutFunctor h M hM) ∧
       topologicalKrullDim (projectiveGeneralLinearTwoScheme k).left = 3 :=
@@ -74,10 +76,10 @@ theorem autFunctor_projectiveLine_representableBy_projectiveGeneralLinearTwo :
 /-- **The automorphism group scheme of a `k`-scheme isomorphic to the projective line has
 dimension three**: its automorphism functor is representable, and every scheme representing it
 has dimension three. -/
-theorem autScheme_topologicalKrullDim_eq_three_of_iso_projectiveLine {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (e : Over.mk f ≅ projectiveLineOver k) :
-    (∃ G : Over (Spec (.of k)), Nonempty ((Scheme.autFunctor (Over.mk f)).RepresentableBy G)) ∧
-      ∀ G : Over (Spec (.of k)), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
+theorem autScheme_topologicalKrullDim_eq_three_of_iso_projectiveLine {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (e : Over.mk f ≅ projectiveLineOver k) :
+    (∃ G : Over (AlgebraicGeometry.Spec (.of k)), Nonempty ((Scheme.autFunctor (Over.mk f)).RepresentableBy G)) ∧
+      ∀ G : Over (AlgebraicGeometry.Spec (.of k)), (Scheme.autFunctor (Over.mk f)).RepresentableBy G →
         topologicalKrullDim G.left = 3 := by
   let R := (projectiveLineAutFunctorRepresentableBy k).ofIso (Scheme.autFunctorIsoOfIso e).symm
   refine ⟨⟨_, ⟨R⟩⟩, fun G R' ↦ ?_⟩
@@ -85,3 +87,4 @@ theorem autScheme_topologicalKrullDim_eq_three_of_iso_projectiveLine {X : Scheme
     topologicalKrullDim_projectiveGeneralLinearTwoScheme]
 
 end AlgebraicGeometry.GenusZero
+end Stacks

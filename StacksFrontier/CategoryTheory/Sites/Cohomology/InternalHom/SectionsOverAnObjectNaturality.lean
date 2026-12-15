@@ -43,13 +43,14 @@ unfoldings with `Eq.trans` and `congrArg` instead gives the same proof in a few 
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -201,3 +202,4 @@ theorem derivedSheafHomSectionsEquiv_naturality_target
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

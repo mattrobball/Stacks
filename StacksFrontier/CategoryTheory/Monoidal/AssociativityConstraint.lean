@@ -41,9 +41,11 @@ reassociation.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category
+open _root_.CategoryTheory.Category
 
 universe v u
 
@@ -51,14 +53,14 @@ namespace AssociativityConstraint
 
 namespace UnitPair
 
-variable {C : Type u} [Category.{v} C] {T : C × C ⥤ C} (φ : AssociativityConstraint T)
+variable {C : Type u} [CategoryTheory.Category.{v} C] {T : C × C ⥤ C} (φ : AssociativityConstraint T)
   (p : UnitPair T)
 
 /-- Stacks Lemma 0HAY (1), for `r`: `r_𝟏 = 1 : 𝟏 ⊗ 𝟏 ≅ 𝟏`. -/
 @[stacks 0HAY "(1) the arrows `1` and `r_𝟏` agree"]
 theorem r_self_eq_iso : p.r φ p.obj = p.iso := by
   ext
-  refine p.tensorMap_r_injective ((cancel_epi (φ.iso p.obj p.obj p.obj).hom).1 ?_)
+  refine p.tensorMap_r_injective ((CategoryTheory.cancel_epi (φ.iso p.obj p.obj p.obj).hom).1 ?_)
   rw [p.triangle φ, p.tensorMap_l φ]
 
 /-- Stacks Lemma 0HAY (1), for `l`: `l_𝟏 = 1 : 𝟏 ⊗ 𝟏 ≅ 𝟏`. -/
@@ -75,7 +77,7 @@ Lemma 0HAY: `(C, ⊗, φ, 𝟏, 1)` satisfies the assumptions of Mac Lane's cohe
 category. -/
 @[stacks 0HAY "final statement: `(C, ⊗, φ, 𝟏, 1)` with `l`, `r` satisfies the assumptions of \
 Mac Lane's coherence theorem, i.e. is a monoidal category", implicit_reducible]
-def monoidalCategory : MonoidalCategory C :=
+def monoidalCategory : CategoryTheory.MonoidalCategory C :=
   (p.toUnit φ).monoidalCategory
 
 /-- Mac Lane's coherence theorem for `(C, ⊗, φ, 𝟏, 1)`, the conclusion of the theorem whose
@@ -85,9 +87,9 @@ of tensor products of the constraints `φ`, `l`, `r` and their inverses with the
 target, are sent to the same morphism of `C`. -/
 @[stacks 0HAY "final statement: Mac Lane's coherence theorem for `(C, ⊗, φ, 𝟏, 1)`, every \
 diagram built from `φ`, `l`, `r` commutes"]
-theorem coherence {X Y : FreeMonoidalCategory C} (f g : X ⟶ Y) :
+theorem coherence {X Y : CategoryTheory.FreeMonoidalCategory C} (f g : X ⟶ Y) :
     letI := p.monoidalCategory φ
-    FreeMonoidalCategory.projectMap id X Y f = FreeMonoidalCategory.projectMap id X Y g := by
+    CategoryTheory.FreeMonoidalCategory.projectMap id X Y f = CategoryTheory.FreeMonoidalCategory.projectMap id X Y g := by
   rw [Subsingleton.elim f g]
 
 /-- Stacks Lemma 0HAY (2): `(l_X ⊗ id_Y) ∘ φ_{𝟏,X,Y} = l_{X ⊗ Y} : 𝟏 ⊗ (X ⊗ Y) ⟶ X ⊗ Y`. -/
@@ -95,17 +97,17 @@ theorem coherence {X Y : FreeMonoidalCategory C} (f g : X ⟶ Y) :
 theorem assoc_hom_comp_tensorMap_l_id (X Y : C) :
     (φ.iso p.obj X Y).hom ≫ tensorMap T (p.l φ X).hom (𝟙 Y) = (p.l φ (T.obj (X, Y))).hom := by
   let := p.monoidalCategory φ
-  exact (MonoidalCategory.leftUnitor_tensor_hom X Y).symm
+  exact (CategoryTheory.MonoidalCategory.leftUnitor_tensor_hom X Y).symm
 
 /-- Stacks Lemma 0HAY (3): `id_X ⊗ r_Y = r_{X ⊗ Y} ∘ φ_{X,Y,𝟏} : X ⊗ (Y ⊗ 𝟏) ⟶ X ⊗ Y`. -/
 @[stacks 0HAY "(3) `id_X ⊗ r_Y = r_{X ⊗ Y}`, with the associativity constraint written out"]
 theorem tensorMap_id_r_eq (X Y : C) :
     tensorMap T (𝟙 X) (p.r φ Y).hom = (φ.iso X Y p.obj).hom ≫ (p.r φ (T.obj (X, Y))).hom := by
   let := p.monoidalCategory φ
-  have h := MonoidalCategory.rightUnitor_tensor_hom X Y
+  have h := CategoryTheory.MonoidalCategory.rightUnitor_tensor_hom X Y
   change (p.r φ (T.obj (X, Y))).hom = (φ.iso X Y p.obj).inv ≫ tensorMap T (𝟙 X) (p.r φ Y).hom
     at h
-  rw [h, Iso.hom_inv_id_assoc]
+  rw [h, CategoryTheory.Iso.hom_inv_id_assoc]
 
 /-- Stacks Lemma 0HAX (1): `1 ⊗ id_𝟏 = id_𝟏 ⊗ 1`, as arrows `𝟏 ⊗ (𝟏 ⊗ 𝟏) ⟶ 𝟏 ⊗ 𝟏` once the
 associativity constraint is written out. -/
@@ -137,7 +139,7 @@ lemma tensorMap_id_right_comp_iso (a : p.obj ⟶ p.obj) :
 theorem eq_iso_inv_comp_tensorMap_comp_iso (a : p.obj ⟶ p.obj) :
     a = p.iso.inv ≫ tensorMap T a (𝟙 p.obj) ≫ p.iso.hom ∧
       a = p.iso.inv ≫ tensorMap T (𝟙 p.obj) a ≫ p.iso.hom := by
-  rw [p.tensorMap_id_right_comp_iso φ, p.tensorMap_id_left_comp_iso φ, Iso.inv_hom_id_assoc]
+  rw [p.tensorMap_id_right_comp_iso φ, p.tensorMap_id_left_comp_iso φ, CategoryTheory.Iso.inv_hom_id_assoc]
   exact ⟨rfl, rfl⟩
 
 /-- `1 ∘ (a ⊗ a) = a² ∘ 1` for `a ∈ Mor(𝟏, 𝟏)`. -/
@@ -158,13 +160,13 @@ theorem comp_comm (a b : p.obj ⟶ p.obj) : a ≫ b = b ≫ a := by
     rw [← p.tensorMap_id_left_comp_iso_assoc φ b a, ← p.tensorMap_id_right_comp_iso φ a,
       tensorMap_comp_tensorMap_assoc]
     simp
-  rw [← cancel_epi p.iso.hom, h₁, h₂]
+  rw [← CategoryTheory.cancel_epi p.iso.hom, h₁, h₂]
 
 /-- Stacks Lemma 0HAX (2): `Γ = Mor(𝟏, 𝟏)` is a commutative monoid under composition. -/
 @[stacks 0HAX "(2) `Γ = Mor(𝟏, 𝟏)` is a commutative monoid", implicit_reducible]
-def endCommMonoid : CommMonoid (End p.obj) where
-  __ := End.monoid
-  mul_comm a b := End.ext (p.comp_comm φ b.asHom a.asHom)
+def endCommMonoid : CommMonoid (CategoryTheory.End p.obj) where
+  __ := CategoryTheory.End.monoid
+  mul_comm a b := CategoryTheory.End.ext (p.comp_comm φ b.asHom a.asHom)
 
 /-- Two isomorphisms of pairs `(𝟏', 1') ≅ (𝟏, 1)` agree. -/
 private lemma iso_eq_of_comm {p' : UnitPair T} (s t : p'.obj ≅ p.obj)
@@ -173,9 +175,9 @@ private lemma iso_eq_of_comm {p' : UnitPair T} (s t : p'.obj ≅ p.obj)
   let c : p.obj ≅ p.obj := t.symm ≪≫ s
   have hst : s.hom = t.hom ≫ c.hom := by simp [c]
   rw [hst, ← tensorMap_comp_tensorMap, assoc, p.tensorMap_self_comp_iso φ, ← reassoc_of% ht,
-    cancel_epi, cancel_epi] at hs
+    CategoryTheory.cancel_epi, CategoryTheory.cancel_epi] at hs
   have hc : c.hom = 𝟙 _ := by
-    rw [← cancel_epi c.hom, comp_id]
+    rw [← CategoryTheory.cancel_epi c.hom, comp_id]
     exact hs.symm
   ext
   rw [hst, hc, comp_id]
@@ -191,7 +193,7 @@ theorem existsUnique_iso (p' : UnitPair T) :
     simp [b]
   have ht : p'.iso.hom ≫ (t₀ ≪≫ b.symm).hom =
       tensorMap T (t₀ ≪≫ b.symm).hom (t₀ ≪≫ b.symm).hom ≫ p.iso.hom := by
-    dsimp only [Iso.trans_hom, Iso.symm_hom]
+    dsimp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom]
     rw [← tensorMap_comp_tensorMap, assoc, p.tensorMap_self_comp_iso φ, reassoc_of% hb]
     simp
   exact ⟨t₀ ≪≫ b.symm, ht, fun s hs => p.iso_eq_of_comm φ s _ hs ht⟩
@@ -203,3 +205,4 @@ end UnitPair
 end AssociativityConstraint
 
 end CategoryTheory
+end Stacks

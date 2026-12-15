@@ -45,12 +45,14 @@ morphisms.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The `A`-module structure on `F(A)` through functoriality: `a` acts as `F` of
 multiplication by `a`. -/
@@ -309,3 +311,4 @@ theorem bijective_tensorUnitComparison_of_flat [PreservesFilteredColimitsOfSize.
   exact hFE.comp (hL.comp hE)
 
 end CategoryTheory.Functor
+end Stacks

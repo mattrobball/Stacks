@@ -36,7 +36,7 @@ attached to the morphism of ringed spaces `π : (S, 𝒪_S) ⟶ ({*}, Γ(S, 𝒪
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedRelativeCupProduct
 open Stacks.Cohomology.DerivedSectionsOnAPoint

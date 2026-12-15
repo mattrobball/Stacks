@@ -165,14 +165,14 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-! ### The pullback of `𝒪(1)` along a morphism with constant image is trivial -/
 
 /-- Every point of `𝐏ⁿ_S` lies in one of the standard charts. -/
-private theorem exists_mem_standardChart (n : ℕ) (S : Scheme.{u}) (y : projectiveSpaceOver n S) :
-    ∃ i : Fin (n + 1), y ∈ projectiveSpaceOver.standardChart n S i :=
+private theorem exists_mem_standardChart (n : ℕ) (S : Scheme.{u}) (y : AlgebraicGeometry.projectiveSpaceOver n S) :
+    ∃ i : Fin (n + 1), y ∈ AlgebraicGeometry.projectiveSpaceOver.standardChart n S i :=
   TopologicalSpace.Opens.mem_iSup.mp
-    ((projectiveSpaceOver.iSup_standardChart n S).ge (Set.mem_univ y))
+    ((AlgebraicGeometry.projectiveSpaceOver.iSup_standardChart n S).ge (Set.mem_univ y))
 
 /-- The pulled-back coordinate `g ^* Tᵢ` does not vanish at the points mapping into `D₊(Tᵢ)`. -/
 private theorem mem_nonvanishingLocus_pullbackCoordSection {n : ℕ} {X : Scheme.{u}}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) {x : X}
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) {x : X}
     (hx : g.base x ∈ AlgebraicGeometry.Proj.basicOpen
       (Stacks.SectionsToProjectiveSpace.coordGrading.{u} n) (MvPolynomial.X i)) :
     x ∈ Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace)
@@ -189,7 +189,7 @@ every stalk of `𝒪(1)` over `D₊(Tᵢ)` ([Stacks, Tag 01MV]) and nonvanishing
 pullback ([Stacks, Tag 0H78]). Multiplication by a nowhere vanishing global section of an
 invertible module is an isomorphism `𝒪_X ⟶ g ^* 𝒪(1)` ([Stacks, Tag 01CY]). -/
 theorem nonempty_pullback_twistingSheafAtUniverse_iso_unit {n : ℕ} {X : Scheme.{u}}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
     (hg : ∀ x : X, g.base x ∈ AlgebraicGeometry.Proj.basicOpen
       (Stacks.SectionsToProjectiveSpace.coordGrading.{u} n) (MvPolynomial.X i)) :
     Nonempty ((Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n) ≅
@@ -201,7 +201,7 @@ theorem nonempty_pullback_twistingSheafAtUniverse_iso_unit {n : ℕ} {X : Scheme
     (Stacks.NonvanishingSpelling.sectionsEquiv X L).symm (pullbackCoordSection.{u} g i)
   have hs : Stacks.SheafOfModules.nonvanishingLocus (X := X.toRingedSpace) L s = Set.univ :=
     Set.eq_univ_of_forall fun x => mem_nonvanishingLocus_pullbackCoordSection g i (hg x)
-  have := isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ L s hs
+  have := AlgebraicGeometry.isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ L s hs
   exact ⟨(asIso (L.unitHomEquiv.symm s)).symm⟩
 
 /-- **The pullback of `𝒪(1)` along a morphism to `𝐏ⁿ_S` whose image is a single point is
@@ -212,14 +212,14 @@ it to. The image point lies in one of the standard charts
 `D₊(Tᵢ)` for that `i` and
 `Stacks.LinearSeriesMorphism.nonempty_pullback_twistingSheafAtUniverse_iso_unit` applies. -/
 theorem nonempty_pullback_projectiveSpaceTwistingSheaf_iso_unit {n : ℕ} {X S : Scheme.{u}}
-    (p : X ⟶ projectiveSpaceOver n S) {y : projectiveSpaceOver n S} (hy : ∀ x : X, p.base x = y) :
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) {y : AlgebraicGeometry.projectiveSpaceOver n S} (hy : ∀ x : X, p.base x = y) :
     Nonempty ((Scheme.Modules.pullback
-        (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).obj
+        (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).obj
       (twistingSheafAtUniverse.{u} n) ≅ SheafOfModules.unit X.ringCatSheaf) := by
   obtain ⟨i, hi⟩ := exists_mem_standardChart n S y
   refine nonempty_pullback_twistingSheafAtUniverse_iso_unit _ i fun x => ?_
-  rw [show (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S).base x =
-    (projectiveSpaceOver.toIntegralAtUniverse n S).base (p.base x) from rfl, hy x]
+  rw [show (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S).base x =
+    (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S).base (p.base x) from rfl, hy x]
   exact hi
 
 /-! ### The degree of `𝒪(1)` on the projective line is positive -/
@@ -238,38 +238,38 @@ and `𝒪(1)` is ample over the affine base `Spec k`
 proper curve is not (`AlgebraicGeometry.not_isAmple_unit_of_isCurve`), ampleness being an
 isomorphism invariant. A nonzero global section with a zero forces positive degree. -/
 theorem invertibleCurveDegree_projectiveSpaceTwistingSheaf_one_pos (k : Type u) [Field k] :
-    0 < @invertibleCurveDegree k _ (projectiveSpaceOver 1 (Spec (.of k)))
-      (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) inferInstance
-      (topologicalKrullDim_projectiveSpace_one k).le
+    0 < @AlgebraicGeometry.invertibleCurveDegree k _ (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)))
+      (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) inferInstance
+      (AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one k).le
       (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) inferInstance := by
   classical
-  have hint : IsIntegral (projectiveSpaceOver 1 (Spec (.of k))) := isIntegral_projectiveSpace_one k
-  obtain ⟨x⟩ : Nonempty (projectiveSpaceOver 1 (Spec (.of k))) := inferInstance
+  have hint : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) := AlgebraicGeometry.isIntegral_projectiveSpace_one k
+  obtain ⟨x⟩ : Nonempty (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) := inferInstance
   obtain ⟨i, hi⟩ := exists_mem_standardChart 1 (Spec (.of k)) x
-  set s := (Stacks.NonvanishingSpelling.sectionsEquiv (projectiveSpaceOver 1 (Spec (.of k)))
+  set s := (Stacks.NonvanishingSpelling.sectionsEquiv (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)))
       (projectiveSpaceTwistingSheaf 1 (Spec (.of k)))).symm
-    (pullbackCoordSection.{u} (projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i)
+    (pullbackCoordSection.{u} (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i)
   have hx : x ∈ Stacks.SheafOfModules.nonvanishingLocus
-      (X := (projectiveSpaceOver 1 (Spec (.of k))).toRingedSpace)
+      (X := (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))).toRingedSpace)
       (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) s := by
     exact mem_nonvanishingLocus_pullbackCoordSection _ i hi
   let hLinv : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (projectiveSpaceOver 1 (Spec (.of k))).sheaf.obj
-      (projectiveSpaceOver 1 (Spec (.of k))).ringCatSheaf.property
+      (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))).sheaf.obj
+      (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))).ringCatSheaf.property
       (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback
-      (projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) (twistingSheafAtUniverse.{u} 1)
-  refine invertibleCurveDegree_pos_of_eval_top_ne_zero k
-    (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
-    (topologicalKrullDim_projectiveSpace_one k).le
+      (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) (twistingSheafAtUniverse.{u} 1)
+  refine AlgebraicGeometry.invertibleCurveDegree_pos_of_eval_top_ne_zero k
+    (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+    (AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one k).le
     (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) s
-    (eval_top_ne_zero_of_mem_nonvanishingLocus _ s hx) ?_
+    (AlgebraicGeometry.eval_top_ne_zero_of_mem_nonvanishingLocus _ s hx) ?_
   by_contra hall
   push Not at hall
-  have hiso := isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ
+  have hiso := AlgebraicGeometry.isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ
     (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) s (Set.eq_univ_of_forall hall)
-  exact not_isAmple_unit_of_isCurve k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
-    (Scheme.Modules.isAmple_of_iso
+  exact AlgebraicGeometry.not_isAmple_unit_of_isCurve k (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+    (AlgebraicGeometry.Scheme.Modules.isAmple_of_iso
       (@asIso _ _ _ _ _ hiso).symm
       ((Stacks.AmpleBridge.isAmple_iff_isAmple _ _).mp
         (Stacks.ProjectiveSpace.isAmple_projectiveSpaceTwistingSheaf 1 (Spec (.of k)))))
@@ -278,13 +278,13 @@ theorem invertibleCurveDegree_projectiveSpaceTwistingSheaf_one_pos (k : Type u) 
 `Stacks.LinearSeriesMorphism.invertibleCurveDegree_projectiveSpaceTwistingSheaf_one_pos`. This is
 the shape [Stacks, Tag 0AYZ] produces, and the form [Stacks, Tag 0CCR] consumes. -/
 theorem one_le_curveDegree_projectiveSpaceTwistingSheaf_one (k : Type u) [Field k] :
-    1 ≤ curveDegree k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
-      (topologicalKrullDim_projectiveSpace_one k).le
+    1 ≤ AlgebraicGeometry.curveDegree k (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+      (AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one k).le
       (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) 1 := by
   have h := invertibleCurveDegree_projectiveSpaceTwistingSheaf_one_pos k
-  rw [invertibleCurveDegree_eq_curveDegree_one k
-    (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
-    (topologicalKrullDim_projectiveSpace_one k).le
+  rw [AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree_one k
+    (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+    (AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one k).le
     (projectiveSpaceTwistingSheaf 1 (Spec (.of k)))] at h
   omega
 
@@ -321,35 +321,35 @@ satisfy `H⁰(α)(c i) = b i`. The family `b` is linearly independent in `H⁰(X
 and the rank is an isomorphism invariant. -/
 theorem one_lt_rank_cohomologyOverField_unit_of_iso_unit {k : Type u} [Field k]
     {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [IsProper f]
-    {hdim : topologicalKrullDim X ≤ 1} {d : ℕ} (E : LinearSeries k f hdim d 1)
+    {hdim : topologicalKrullDim X ≤ 1} {d : ℕ} (E : AlgebraicGeometry.LinearSeries k f hdim d 1)
     (b : Module.Basis (Fin 2) k E.V) {L' : X.Modules} (α : L' ⟶ E.L) (t : Fin 2 → Γ(L', ⊤))
     (hα : ∀ i, α.app ⊤ (t i) = seriesSections E b i)
     (e : L' ≅ SheafOfModules.unit X.ringCatSheaf) :
-    1 < Module.rank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) := by
+    1 < Module.rank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) := by
   classical
   have hAc : ∀ i : Fin 2,
-      (cohomologyOverFieldMap k f α 0).hom
-          ((cohomologyOverFieldZeroEquivSections k f L').symm (t i)) =
-        (b i : cohomologyOverField k f E.L 0) := by
+      (AlgebraicGeometry.cohomologyOverFieldMap k f α 0).hom
+          ((AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f L').symm (t i)) =
+        (b i : AlgebraicGeometry.cohomologyOverField k f E.L 0) := by
     intro i
-    refine (cohomologyOverFieldZeroEquivSections k f E.L).injective ?_
-    refine (cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap k f α
-      ((cohomologyOverFieldZeroEquivSections k f L').symm (t i))).trans ?_
+    refine (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f E.L).injective ?_
+    refine (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections_cohomologyOverFieldMap k f α
+      ((AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f L').symm (t i))).trans ?_
     rw [Equiv.apply_symm_apply]
     exact hα i
   have hb : LinearIndependent k fun i : Fin 2 =>
-      ((b i : E.V) : cohomologyOverField k f E.L 0) :=
+      ((b i : E.V) : AlgebraicGeometry.cohomologyOverField k f E.L 0) :=
     b.linearIndependent.map' E.V.subtype (Submodule.ker_subtype _)
   have hcomp : LinearIndependent k
-      ((cohomologyOverFieldMap k f α 0).hom ∘
-        fun i : Fin 2 => (cohomologyOverFieldZeroEquivSections k f L').symm (t i)) := by
+      ((AlgebraicGeometry.cohomologyOverFieldMap k f α 0).hom ∘
+        fun i : Fin 2 => (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k f L').symm (t i)) := by
     convert hb using 1
     exact funext hAc
-  have h2 : (2 : Cardinal.{u}) ≤ Module.rank k (cohomologyOverField k f L' 0) := by
-    simpa using (hcomp.of_comp (cohomologyOverFieldMap k f α 0).hom).cardinal_lift_le_rank
-  have hrank : Module.rank k (cohomologyOverField k f L' 0) =
-      Module.rank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) :=
-    (cohomologyOverFieldIso k f e 0).toLinearEquiv.rank_eq
+  have h2 : (2 : Cardinal.{u}) ≤ Module.rank k (AlgebraicGeometry.cohomologyOverField k f L' 0) := by
+    simpa using (hcomp.of_comp (AlgebraicGeometry.cohomologyOverFieldMap k f α 0).hom).cardinal_lift_le_rank
+  have hrank : Module.rank k (AlgebraicGeometry.cohomologyOverField k f L' 0) =
+      Module.rank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) :=
+    (AlgebraicGeometry.cohomologyOverFieldIso k f e 0).toLinearEquiv.rank_eq
   rw [← hrank]
   exact lt_of_lt_of_le (by exact_mod_cast one_lt_two) h2
 
@@ -361,11 +361,11 @@ module Tag 0AYZ is applied to is
 `Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n S` on `𝐏ⁿ_S`. They are identified
 by `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
 def pullbackProjectiveSpaceTwistingSheafIso {n : ℕ} {S X : Scheme.{u}}
-    (p : X ⟶ projectiveSpaceOver n S) :
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S) :
     (Scheme.Modules.pullback p).obj (projectiveSpaceTwistingSheaf n S) ≅
       (Scheme.Modules.pullback
-        (p ≫ projectiveSpaceOver.toIntegralAtUniverse n S)).obj (twistingSheafAtUniverse.{u} n) :=
-  (Scheme.Modules.pullbackComp p (projectiveSpaceOver.toIntegralAtUniverse n S)).app
+        (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).obj (twistingSheafAtUniverse.{u} n) :=
+  (Scheme.Modules.pullbackComp p (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).app
     (twistingSheafAtUniverse.{u} n)
 
 /-! ### The two alternatives are exclusive, and the second one's conclusion is `H⁰ ≠ k` -/
@@ -413,33 +413,33 @@ tag is registered on
 `Stacks.LinearSeriesMorphism.degreeOver_le_or_constant_of_isRegular`, which universally
 quantifies this and adds Tag 0CCP's existence. -/
 theorem degreeOver_le_or_constant (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f]
-    {hdim : topologicalKrullDim X ≤ 1} {d : ℕ} (E : LinearSeries k f hdim d 1)
+    (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.IsCurve k f]
+    {hdim : topologicalKrullDim X ≤ 1} {d : ℕ} (E : AlgebraicGeometry.LinearSeries k f hdim d 1)
     (b : Module.Basis (Fin 2) k E.V)
-    (p : X ⟶ projectiveSpaceOver 1 (Spec (.of k)))
-    (hp : p ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f)
+    (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)))
+    (hp : p ≫ (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f)
     (α : (Scheme.Modules.pullback
-        (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+        (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
           (twistingSheafAtUniverse.{u} 1) ⟶ E.L)
     (hα : ∀ i, α.app ⊤ (pullbackCoordSection.{u}
-      (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) = seriesSections E b i) :
-    (∃ _hnc : ¬ ∃ y : projectiveSpaceOver 1 (Spec (.of k)), ∀ x : X, p.base x = y,
-        @degreeOver X (projectiveSpaceOver 1 (Spec (.of k))) p inferInstance inferInstance
-          (locallyOfFiniteType_of_isCurve_comp k f
-            (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp)
-          (isDominant_of_not_constant k f
-            (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p _hnc) ≤ d) ∨
-      ((∃ y : projectiveSpaceOver 1 (Spec (.of k)),
-            IsClosed ({y} : Set (projectiveSpaceOver 1 (Spec (.of k)))) ∧
+      (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) = seriesSections E b i) :
+    (∃ _hnc : ¬ ∃ y : AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)), ∀ x : X, p.base x = y,
+        @AlgebraicGeometry.degreeOver X (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) p inferInstance inferInstance
+          (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k f
+            (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp)
+          (AlgebraicGeometry.isDominant_of_not_constant k f
+            (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p _hnc) ≤ d) ∨
+      ((∃ y : AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)),
+            IsClosed ({y} : Set (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)))) ∧
             ∀ x : X, p.base x = y) ∧
-        1 < Module.rank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0)) := by
+        1 < Module.rank k (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0)) := by
   classical
   have hL'inv : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       ((Scheme.Modules.pullback
-        (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+        (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
           (twistingSheafAtUniverse.{u} 1)) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback
-      (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))
+      (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))
       (twistingSheafAtUniverse.{u} 1)
   have hLinv : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
       X.ringCatSheaf.property E.L :=
@@ -451,41 +451,41 @@ theorem degreeOver_le_or_constant (k : Type u) [Field k] {X : Scheme.{u}}
     rw [← hα 0, h0, Scheme.Modules.Hom.zero_app]
     rfl
   -- part (5) of Tag 0B40 at `α`, and the degree of `ℒ`
-  have hle : @invertibleCurveDegree k _ X f _ hdim _ hL'inv ≤ (d : ℤ) :=
-    (invertibleCurveDegree_le_of_hom_ne_zero k f hdim _ E.L α hαne
+  have hle : @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim _ hL'inv ≤ (d : ℤ) :=
+    (AlgebraicGeometry.invertibleCurveDegree_le_of_hom_ne_zero k f hdim _ E.L α hαne
       (hN := hL'inv) (hL := hLinv)).trans (le_of_eq E.degree_eq)
-  by_cases hnc : ∃ y : projectiveSpaceOver 1 (Spec (.of k)), ∀ x : X, p.base x = y
+  by_cases hnc : ∃ y : AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)), ∀ x : X, p.base x = y
   · -- constant: the image is a closed point, and `p ^* 𝒪(1)` is trivial
     right
     obtain ⟨y, hy⟩ := hnc
     refine ⟨⟨y, isClosed_singleton_of_constant k f
-      (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp hy, hy⟩, ?_⟩
+      (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp hy, hy⟩, ?_⟩
     obtain ⟨e0⟩ := nonempty_pullback_projectiveSpaceTwistingSheaf_iso_unit p hy
     exact one_lt_rank_cohomologyOverField_unit_of_iso_unit E b α
       (fun i => pullbackCoordSection.{u}
-        (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) (fun i => hα i) e0
+        (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) (fun i => hα i) e0
   · -- nonconstant: Tag 0AYZ computes the degree of `p ^* 𝒪(1)`
     left
     refine ⟨hnc, ?_⟩
-    have hAYZ := curveDegree_pullback_eq_degreeOver_mul k f
-      (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp hnc
+    have hAYZ := AlgebraicGeometry.curveDegree_pullback_eq_degreeOver_mul k f
+      (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp hnc
       (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) 1
-    have hiso : curveDegree k f hdim ((Scheme.Modules.pullback p).obj
+    have hiso : AlgebraicGeometry.curveDegree k f hdim ((Scheme.Modules.pullback p).obj
           (projectiveSpaceTwistingSheaf 1 (Spec (.of k)))) 1 =
-        curveDegree k f hdim ((Scheme.Modules.pullback
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+        AlgebraicGeometry.curveDegree k f hdim ((Scheme.Modules.pullback
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
             (twistingSheafAtUniverse.{u} 1)) 1 :=
-      curveDegree_eq_of_iso k f hdim 1 (pullbackProjectiveSpaceTwistingSheafIso p)
-    have hdeg : @invertibleCurveDegree k _ X f _ hdim _ hL'inv =
-        (@degreeOver X (projectiveSpaceOver 1 (Spec (.of k))) p inferInstance inferInstance
-          (locallyOfFiniteType_of_isCurve_comp k f
-            (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp)
-          (isDominant_of_not_constant k f
-            (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hnc) : ℤ) *
-          curveDegree k (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
-            (topologicalKrullDim_projectiveSpace_one k).le
+      AlgebraicGeometry.curveDegree_eq_of_iso k f hdim 1 (pullbackProjectiveSpaceTwistingSheafIso p)
+    have hdeg : @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim _ hL'inv =
+        (@AlgebraicGeometry.degreeOver X (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) p inferInstance inferInstance
+          (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k f
+            (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp)
+          (AlgebraicGeometry.isDominant_of_not_constant k f
+            (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hnc) : ℤ) *
+          AlgebraicGeometry.curveDegree k (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k))
+            (AlgebraicGeometry.topologicalKrullDim_projectiveSpace_one k).le
             (projectiveSpaceTwistingSheaf 1 (Spec (.of k))) 1 := by
-      rw [invertibleCurveDegree_eq_curveDegree_one k f hdim _, ← hiso]
+      rw [AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree_one k f hdim _, ← hiso]
       exact hAYZ
     rw [hdeg] at hle
     exact Nat.cast_le.mp
@@ -533,35 +533,35 @@ satisfies the alternative. `factors through a closed point` is rendered as const
 morphism with closed image, nothing being asked of the residue field of that point, and \
 `H⁰(X, 𝒪_X) ≠ k` as `1 < Module.rank k H⁰(X, 𝒪_X)`"]
 theorem degreeOver_le_or_constant_of_isRegular (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f] (hreg : IsRegular X)
-    {hdim : topologicalKrullDim X ≤ 1} {d : ℕ} (E : LinearSeries k f hdim d 1) :
-    (∃ (b : Module.Basis (Fin 2) k E.V) (p : X ⟶ projectiveSpaceOver 1 (Spec (.of k))),
-        p ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f ∧
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [AlgebraicGeometry.IsCurve k f] (hreg : AlgebraicGeometry.IsRegular X)
+    {hdim : topologicalKrullDim X ≤ 1} {d : ℕ} (E : AlgebraicGeometry.LinearSeries k f hdim d 1) :
+    (∃ (b : Module.Basis (Fin 2) k E.V) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))),
+        p ≫ (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f ∧
         ∃ α : (Scheme.Modules.pullback
-            (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+            (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
               (twistingSheafAtUniverse.{u} 1) ⟶ E.L,
           ∀ i, α.app ⊤ (pullbackCoordSection.{u}
-            (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) =
+            (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) =
             seriesSections E b i) ∧
-      ∀ (b : Module.Basis (Fin 2) k E.V) (p : X ⟶ projectiveSpaceOver 1 (Spec (.of k)))
-        (hp : p ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f)
+      ∀ (b : Module.Basis (Fin 2) k E.V) (p : X ⟶ AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)))
+        (hp : p ≫ (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f)
         (α : (Scheme.Modules.pullback
-            (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
+            (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k)))).obj
               (twistingSheafAtUniverse.{u} 1) ⟶ E.L),
         (∀ i, α.app ⊤ (pullbackCoordSection.{u}
-          (p ≫ projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) =
+          (p ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse 1 (Spec (.of k))) i) =
           seriesSections E b i) →
-        (∃ _hnc : ¬ ∃ y : projectiveSpaceOver 1 (Spec (.of k)), ∀ x : X, p.base x = y,
-            @degreeOver X (projectiveSpaceOver 1 (Spec (.of k))) p inferInstance inferInstance
-              (locallyOfFiniteType_of_isCurve_comp k f
-                (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp)
-              (isDominant_of_not_constant k f
-                (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p _hnc) ≤ d) ∨
-          ((∃ y : projectiveSpaceOver 1 (Spec (.of k)),
-                IsClosed ({y} : Set (projectiveSpaceOver 1 (Spec (.of k)))) ∧
+        (∃ _hnc : ¬ ∃ y : AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)), ∀ x : X, p.base x = y,
+            @AlgebraicGeometry.degreeOver X (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k))) p inferInstance inferInstance
+              (AlgebraicGeometry.locallyOfFiniteType_of_isCurve_comp k f
+                (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p hp)
+              (AlgebraicGeometry.isDominant_of_not_constant k f
+                (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) p _hnc) ≤ d) ∨
+          ((∃ y : AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)),
+                IsClosed ({y} : Set (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of k)))) ∧
                 ∀ x : X, p.base x = y) ∧
             1 < Module.rank k
-              (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0)) := by
+              (AlgebraicGeometry.cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0)) := by
   refine ⟨?_, fun b p hp α hα => degreeOver_le_or_constant k f E b p hp α hα⟩
   exact exists_hom_over_and_hom_pullback_twistingSheafAtUniverse_of_isRegular hreg E
 

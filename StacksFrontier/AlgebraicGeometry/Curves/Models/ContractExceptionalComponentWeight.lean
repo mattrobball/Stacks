@@ -53,7 +53,7 @@ variable (S : RegularProperModelSituation.{u}) {N : irreducibleComponents S.spec
 /-- **The weight of a contracted component divides the old weight**: `C_i ⟶ C'_i` is a morphism
 over `k`, so `κ'ᵢ ⟶ κᵢ` makes `κᵢ` a vector space over `κ'ᵢ` and `w'ᵢ ∣ wᵢ`. -/
 public theorem contractedComponentWeight_dvd
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     (S.contractedSituation hf).specialFiberComponentWeight (S.contractedComponentEquiv hf Z) ∣
       S.specialFiberComponentWeight Z.val :=
@@ -64,7 +64,7 @@ public theorem contractedComponentWeight_dvd
 /-- **The weight of a contracted component meeting `C_n` divides the weight of `C_n`**: the
 contraction carries `C_n` to a point of `C'_i`, which gives a morphism `C_n ⟶ C'_i` over `k`. -/
 public theorem contractedComponentWeight_dvd_of_inter_nonempty
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N})
     (hmeet : ((Z.val.val : Set S.specialFiber) ∩ N.val).Nonempty) :
     (S.contractedSituation hf).specialFiberComponentWeight (S.contractedComponentEquiv hf Z) ∣
@@ -98,9 +98,9 @@ theorem finrank_globalSections_fibreSubscheme_eq_weight {I : S.X.IdealSheafData}
 /-- **A contracted component missing `C_n` keeps its weight**: if `C_i ∩ C_n = ∅` then
 `(C_i · C_n) = 0` forces `f⁻¹C'_i = C_i`, and `H⁰(f⁻¹C'_i, 𝒪) ≅ H⁰(C'_i, 𝒪)` gives `w'ᵢ = wᵢ`. -/
 public theorem contractedComponentWeight_eq_of_inter_eq_empty
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
-    (κ : Type u) [Field κ] {ε : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
-    (hE : (S.specialFiberComponentIdeal N).IsExceptionalCurveOfFirstKind κ ε)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (κ : Type u) [Field κ] {ε : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal N) κ ε))
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N})
     (hdisj : (Z.val.val : Set S.specialFiber) ∩ N.val = ∅) :
     (S.contractedSituation hf).specialFiberComponentWeight (S.contractedComponentEquiv hf Z) =
@@ -124,8 +124,8 @@ public theorem contractedComponentWeight_eq_of_inter_eq_empty
       linarith
   rw [he0, pow_zero, mul_one] at he
   have h0 := S.finrank_cohomologyOverField_comap_contractedComponent_eq hf Z 0
-  rw [finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections,
-    finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections] at h0
+  rw [AlgebraicGeometry.finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections,
+    AlgebraicGeometry.finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections] at h0
   rw [← S.finrank_globalSections_fibreSubscheme_eq_weight _ Z.val he]
   exact h0.symm
 
@@ -146,10 +146,10 @@ geometric part of Tag 0CA9, whose full statement is
 `associatedNumericalType_contraction_comparison`. -/
 public theorem isContractionUpToWeight_associatedNumericalType
     [DecidableEq (irreducibleComponents S.specialFiber)]
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     [DecidableEq (irreducibleComponents (S.contractedSituation hf).specialFiber)]
-    (κ : Type u) [Field κ] {ε : projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
-    (hE : (S.specialFiberComponentIdeal N).IsExceptionalCurveOfFirstKind κ ε)
+    (κ : Type u) [Field κ] {ε : AlgebraicGeometry.projectiveLineProj κ ≅ (S.specialFiberComponentIdeal N).subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (S.specialFiberComponentIdeal N) κ ε))
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
     (e' : Fin (n - 1) ≃ irreducibleComponents (S.contractedSituation hf).specialFiber)
     (hN : e (lastIndex (S.associatedNumericalType n e)) = N)

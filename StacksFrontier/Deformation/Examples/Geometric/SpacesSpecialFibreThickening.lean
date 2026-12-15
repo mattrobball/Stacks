@@ -42,9 +42,10 @@ maps of algebraic spaces ([Stacks Project, Tag 0617]) is stated in:
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.Space
 
 universe u
@@ -107,7 +108,7 @@ theorem maximalIdeal_sq_eq_bot_of_isCanonicalDualNumberPair
   · simp [hm x hx]
   · simp [TrivSqZeroExt.snd_mul, hm x hx, hm y hy]
 
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
 
 /-- **`Spec k ⊂ Spec A` is a square-zero closed immersion** for an object `A` of `𝒞_Λ` whose
@@ -124,7 +125,7 @@ theorem isSquareZeroClosedImmersion_spaceBaseOverMap {A : ArtinianLocalAlgCat.{u
 morphism `A ⟶ k` of `𝒞_Λ`. -/
 def spaceBaseSpecialSubspace {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
     (f : A ⟶ residueFieldBase Λ k) :
-    ClosedSubspaces B (Spec (.of Λ)) hΛ (schemeSpace
+    ClosedSubspaces B (Spec (.of Λ)) hΛ (AlgebraicGeometry.schemeSpace
       (spaceBaseOver B hΛ hSpec A)).obj :=
   ⟨Subfunctor.range (yoneda.map (spaceBaseOverMap B hΛ hSpec f)),
     isClosedSubspace_range_yoneda_map B (Spec (.of Λ)) hΛ _ (by
@@ -136,7 +137,7 @@ zero. -/
 theorem isFirstOrderThickening_spaceBaseSpecialSubspace {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
     (f : A ⟶ residueFieldBase Λ k) (hA : IsLocalRing.maximalIdeal A ^ 2 = ⊥) :
     IsFirstOrderThickening B (Spec (.of Λ)) hΛ
-      (schemeSpace (spaceBaseOver B hΛ hSpec A))
+      (AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec A))
       (spaceBaseSpecialSubspace B hΛ hSpec f).val :=
   isFirstOrderThickening_range_yoneda_map B (Spec (.of Λ)) hΛ _
     (isSquareZeroClosedImmersion_spaceBaseOverMap B hΛ hSpec f hA)
@@ -145,12 +146,12 @@ theorem isFirstOrderThickening_spaceBaseSpecialSubspace {A : ArtinianLocalAlgCat
 
 /-- The total space of a flat family of algebraic spaces, as an algebraic space. -/
 abbrev spaceTotalSpace (P : FlatAlgebraicSpaceFamily B hΛ hSpec) :
-    AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
+    AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
   ⟨P.space, P.algebraic⟩
 
 /-- The structure morphism of a flat family, as a morphism of algebraic spaces. -/
 abbrev spaceTotalToBase (P : FlatAlgebraicSpaceFamily B hΛ hSpec) :
-    spaceTotalSpace B hΛ hSpec P ⟶ schemeSpace (spaceBaseOver B hΛ hSpec P.base) :=
+    spaceTotalSpace B hΛ hSpec P ⟶ AlgebraicGeometry.schemeSpace (spaceBaseOver B hΛ hSpec P.base) :=
   ObjectProperty.homMk P.toBase
 
 /-- **The special fibre `G ⊆ X'` of a flat family over `A`**, for a morphism `A ⟶ k`: the
@@ -173,3 +174,4 @@ theorem isFirstOrderThickening_spaceSpecialSubspace (P : FlatAlgebraicSpaceFamil
 end Deformation.Examples
 
 end
+end Stacks

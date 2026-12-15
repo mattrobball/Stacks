@@ -52,9 +52,10 @@ in the original.
 * [Stacks Project, Tag 05D7](https://stacks.math.columbia.edu/tag/05D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w u₁ v₁ u₂ v₂
 
@@ -142,3 +143,4 @@ theorem isLocallyRinged_denseRestrict (hX : IsLocallyRinged X) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

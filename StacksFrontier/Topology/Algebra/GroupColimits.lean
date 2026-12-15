@@ -35,6 +35,7 @@ is a left adjoint, its right adjoint `TopGrp.indiscrete` equipping a group with 
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory CategoryTheory.Limits Topology
@@ -226,3 +227,4 @@ noncomputable instance hasColimits : HasColimits TopGrp.{u} where
 end Colimits
 
 end TopGrp
+end Stacks

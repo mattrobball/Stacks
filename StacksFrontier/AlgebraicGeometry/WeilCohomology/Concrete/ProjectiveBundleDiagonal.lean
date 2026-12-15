@@ -74,10 +74,10 @@ namespace Stacks.WeilCohomology
 then `q` has relative dimension `r + s`. -/
 private theorem relativeDimension_of_eq_comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     {q : X ⟶ Z} [LocallyOfFiniteType q] [LocallyOfFiniteType f] [Flat f] [LocallyOfFiniteType g]
-    {r s : ℕ} (hf : RelativeDimension f r) (hg : RelativeDimension g s) (e : q = f ≫ g) :
-    RelativeDimension q (r + s) := by
+    {r s : ℕ} (hf : AlgebraicGeometry.RelativeDimension f r) (hg : AlgebraicGeometry.RelativeDimension g s) (e : q = f ≫ g) :
+    AlgebraicGeometry.RelativeDimension q (r + s) := by
   subst e
-  exact RelativeDimension.comp_of_flat _ _ hf hg
+  exact AlgebraicGeometry.RelativeDimension.comp_of_flat _ _ hf hg
 
 /-- `f_d : Y_d ⟶ X_d` is locally of finite type, being a base change of `f`. -/
 private theorem locallyOfFiniteType_dimPartOverHom {k : Type u} [Field k] {X Y : Scheme.{u}}
@@ -94,15 +94,15 @@ private theorem flat_dimPartOverHom {k : Type u} [Field k] {X Y : Scheme.{u}}
 /-- `f_d : Y_d ⟶ X_d` has the same relative dimension as `f`. -/
 private theorem relativeDimension_dimPartOverHom {k : Type u} [Field k] {X Y : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] (f : Y ⟶ X) [LocallyOfFiniteType f]
-    {r : ℕ} (hr : RelativeDimension f r) (d : ℕ) [LocallyOfFiniteType (dimPartOverHom sX f d)] :
-    RelativeDimension (dimPartOverHom sX f d) r :=
-  RelativeDimension.of_isPullback (isPullback_morphismRestrict f _).flip hr
+    {r : ℕ} (hr : AlgebraicGeometry.RelativeDimension f r) (d : ℕ) [LocallyOfFiniteType (dimPartOverHom sX f d)] :
+    AlgebraicGeometry.RelativeDimension (dimPartOverHom sX f d) r :=
+  AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_morphismRestrict f _).flip hr
 
 section FundamentalClass
 
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX]
   (sY : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType sY] (f : Y ⟶ X)
-  [LocallyOfFiniteType f] [Flat f] (hf : f ≫ sX = sY) (r : ℕ) (hr : RelativeDimension f r)
+  [LocallyOfFiniteType f] [Flat f] (hf : f ≫ sX = sY) (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension f r)
 
 include hf in
 /-- On the part `Y_d = f⁻¹(X_d)` over the part of `X` of dimension `d`, the restriction of `f^*α`
@@ -119,7 +119,7 @@ theorem chowGroupRestrict_flatPullbackChow_heq (d : ℕ) (m : ℤ)
       flatPullbackChowOfRelativeDimension (fieldChowSituation k) ((dimPartOver sX f d).ι ≫ sY)
         (partBase sX d) (dimPartOverHom sX f d)
         (by rw [dimPartOverHom_comp_partBase, hf]) r
-        (RelativeDimension.of_isPullback (isPullback_morphismRestrict f _).flip hr) m
+        (AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_morphismRestrict f _).flip hr) m
         (chowGroupRestrict (fieldChowSituation k) sX (partBase sX d) (dimPart sX d).ι rfl m α) := by
   have := locallyOfFiniteType_dimPartOverHom sX f d
   have := flat_dimPartOverHom sX f d
@@ -139,7 +139,7 @@ theorem chowGroupRestrict_flatPullbackChow_heq (d : ℕ) (m : ℤ)
   have h3 : ∀ (g g' : (dimPartOver sX f d).toScheme ⟶ X) [LocallyOfFiniteType g] [Flat g]
       [LocallyOfFiniteType g'] [Flat g'] (e : g = g') (hg : g ≫ sX = (dimPartOver sX f d).ι ≫ sY)
       (hg' : g' ≫ sX = (dimPartOver sX f d).ι ≫ sY) {s s' : ℕ} (es : s = s')
-      (hs : RelativeDimension g s) (hs' : RelativeDimension g' s'),
+      (hs : AlgebraicGeometry.RelativeDimension g s) (hs' : AlgebraicGeometry.RelativeDimension g' s'),
       flatPullbackChowOfRelativeDimension (fieldChowSituation k) ((dimPartOver sX f d).ι ≫ sY) sX
           g hg s hs m α ≍
         flatPullbackChowOfRelativeDimension (fieldChowSituation k) ((dimPartOver sX f d).ι ≫ sY)
@@ -204,14 +204,14 @@ theorem flatPullbackChow_fundamentalChowClass_of_smooth (m : ℤ) :
         (relativeDimension_partBase sX d)))
   · -- `X_d` is equidimensional of dimension `d ≠ m`, and `Y_d` of dimension `d + r ≠ m + r`
     have hX0 : fundamentalChowClass (fieldChowSituation k) (partBase sX d) m = 0 := by
-      have hY : RelativeDimension (𝟙 _ ≫ partBase sX d) d := by
+      have hY : AlgebraicGeometry.RelativeDimension (𝟙 _ ≫ partBase sX d) d := by
         simpa using relativeDimension_partBase sX d
       rw [fundamentalChowClass, fundamentalCycle,
         cycleAssociatedToClosedSubscheme_eq_zero_of_relativeDimension (k := k) (partBase sX d)
           (𝟙 _) hY (Ne.symm hdm), map_zero]
     have hY0 :
         fundamentalChowClass (fieldChowSituation k) ((dimPartOver sX f d).ι ≫ sY) (m + r) = 0 := by
-      have hYd : RelativeDimension (𝟙 _ ≫ (dimPartOver sX f d).ι ≫ sY) (r + d) :=
+      have hYd : AlgebraicGeometry.RelativeDimension (𝟙 _ ≫ (dimPartOver sX f d).ι ≫ sY) (r + d) :=
         relativeDimension_of_eq_comp hfd (relativeDimension_partBase sX d)
           (by rw [Category.id_comp, dimPartOverHom_comp_partBase, hf])
       rw [fundamentalChowClass, fundamentalCycle,
@@ -232,8 +232,8 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (sX : X ⟶ (fieldChowSituati
 `ℰ' ≅ g^*ℰ`, `c_i(ℰ) ∩ g_*α = g_*(c_i(ℰ') ∩ α)` for every `i`, both sides vanishing above the
 rank. -/
 theorem chernFamily_properChowPushforward (g : X ⟶ Y) [IsProper g] (hg : g ≫ sY = sX)
-    (F : Y.Modules) (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
-    (F' : X.Modules) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F' r]
+    (F : Y.Modules) (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F r]
+    (F' : X.Modules) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} F' r]
     (eF : F' ≅ (Scheme.Modules.pullback g).obj F) (a : ℤ) (i : ℕ)
     (α : chowGroup (fieldChowSituation k) sX a) :
     GenuineChern.chernFamily (fieldChowSituation k) sY F r a i
@@ -298,8 +298,8 @@ section Diagonal
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX]
   [IsSeparated sX] (E : X.Modules) (n : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
 
 attribute [local instance] AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback
 
@@ -307,12 +307,12 @@ attribute [local instance] AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback
 rank `n`. -/
 @[ega "IV 19.4.11"]
 instance instIsFiniteLocallyFreeOfRankKernelBundleTautological :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (kernel (bundleTautological E)) n :=
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (kernel (bundleTautological E)) n :=
   isFiniteLocallyFreeOfRank_kernel_bundleTautological E n inferInstance
 
 /-- The dual `𝒮^∨` of the tautological kernel has rank `n`. -/
 instance isFiniteLocallyFreeOfRank_dualSheaf_kernel_bundleTautological :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (kernel (bundleTautological E)))
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (dualSheaf (kernel (bundleTautological E)))
       n :=
   Stacks.AlgebraicGeometry.ReflexiveModules.isFiniteLocallyFreeOfRank_dualSheaf _ n
     (instIsFiniteLocallyFreeOfRankKernelBundleTautological E n)
@@ -347,7 +347,7 @@ omit [Smooth sX] [IsSeparated sX] in
 /-- `p × p` has relative dimension `n + n`. -/
 theorem relativeDimension_bundleProdMap :
     letI := locallyOfFiniteType_bundleProdMap sX E n
-    RelativeDimension (pullback.map (bundleProj E ≫ sX) (bundleProj E ≫ sX) sX sX (bundleProj E)
+    AlgebraicGeometry.RelativeDimension (pullback.map (bundleProj E ≫ sX) (bundleProj E ≫ sX) sX sX (bundleProj E)
       (bundleProj E) (𝟙 _) (Category.comp_id _) (Category.comp_id _)) (n + n) := by
   let := flat_bundleProj E n
   let := locallyOfFiniteType_bundleProj E n
@@ -356,9 +356,9 @@ theorem relativeDimension_bundleProdMap :
   have := locallyOfFiniteType_prodMapLeft sX (bundleProj E)
   have := locallyOfFiniteType_bundleProdMap sX E n
   exact relativeDimension_of_eq_comp
-    (RelativeDimension.of_isPullback (isPullback_prodMapRight _ _ _ _ rfl).flip
+    (AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_prodMapRight _ _ _ _ rfl).flip
       (relativeDimension_bundleProj E n))
-    (RelativeDimension.of_isPullback (isPullback_prodMapLeft sX _).flip
+    (AlgebraicGeometry.RelativeDimension.of_isPullback (isPullback_prodMapLeft sX _).flip
       (relativeDimension_bundleProj E n))
     (prodMap_eq_comp sX _)
 
@@ -431,8 +431,8 @@ theorem diagonal_projectiveBundle_eq_sum (m : ℤ) :
     MorphismProperty.of_isPullback hW inferInstance
   have : IsProper (pullback.snd (bundleProj E) (bundleProj E)) :=
     MorphismProperty.of_isPullback hW inferInstance
-  have hπ : RelativeDimension (pullback.snd (bundleProj E) (bundleProj E)) n :=
-    RelativeDimension.of_isPullback hW (relativeDimension_bundleProj E n)
+  have hπ : AlgebraicGeometry.RelativeDimension (pullback.snd (bundleProj E) (bundleProj E)) n :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback hW (relativeDimension_bundleProj E n)
   have hsq := pullback_map_diagonal_isPullback (bundleProj E) (bundleProj E) sX
   have : IsProper (pullback.map (bundleProj E) (bundleProj E) (bundleProj E ≫ sX)
       (bundleProj E ≫ sX) (𝟙 _) (𝟙 _) sX (Category.id_comp _).symm (Category.id_comp _).symm) :=
@@ -485,9 +485,9 @@ theorem diagonal_projectiveBundle_eq_sum (m : ℤ) :
       (((bundleTautologicalSequence E).map
         (Scheme.Modules.pullback (pullback.fst (bundleProj E) (bundleProj E)))).X₃) :=
     GenuineChern.isInvertible_pullback _ _
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (bundleTautologicalSequence E).X₁ n :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (bundleTautologicalSequence E).X₁ n :=
     instIsFiniteLocallyFreeOfRankKernelBundleTautological E n
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((bundleTautologicalSequence E).map
         (Scheme.Modules.pullback (pullback.fst (bundleProj E) (bundleProj E)))).X₁) n :=
     AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback _ _ n
@@ -529,7 +529,7 @@ theorem diagonal_projectiveBundle_eq_sum (m : ℤ) :
       [Flat g] [LocallyOfFiniteType g'] [Flat g'] (e : g = g')
       (hg : g ≫ sX = pullback.snd (bundleProj E) (bundleProj E) ≫ bundleProj E ≫ sX)
       (hg2 : g' ≫ sX = pullback.snd (bundleProj E) (bundleProj E) ≫ bundleProj E ≫ sX)
-      (hs : RelativeDimension g (n + n)) (hs' : RelativeDimension g' (n + n)) hfac hfac',
+      (hs : AlgebraicGeometry.RelativeDimension g (n + n)) (hs' : AlgebraicGeometry.RelativeDimension g' (n + n)) hfac hfac',
       flatPullbackChow (fieldChowSituation k) _ sX g hg (n + n) hs m hfac
           (fundamentalChowClass (fieldChowSituation k) sX m) ≍
         flatPullbackChow (fieldChowSituation k) _ sX g' hg2 (n + n) hs' m hfac'
@@ -538,8 +538,8 @@ theorem diagonal_projectiveBundle_eq_sum (m : ℤ) :
     subst e
     rfl
   have hB := (hhom _ _ pullback.condition hg' (Category.assoc _ _ _)
-    (RelativeDimension.of_isPullback hsq.flip (relativeDimension_bundleProdMap sX E n))
-    (RelativeDimension.comp_of_flat _ _ hπ hpn) (flatPullbackDescends _ _ _ _ _ _ _ _)
+    (AlgebraicGeometry.RelativeDimension.of_isPullback hsq.flip (relativeDimension_bundleProdMap sX E n))
+    (AlgebraicGeometry.RelativeDimension.comp_of_flat _ _ hπ hpn) (flatPullbackDescends _ _ _ _ _ _ _ _)
     (flatPullbackDescends _ _ _ _ _ _ _ _)).trans hc.symm
   -- the terms, one by one
   refine Finset.sum_congr rfl fun i _ ↦ ?_

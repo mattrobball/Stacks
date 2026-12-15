@@ -69,22 +69,24 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03MQ](https://stacks.math.columbia.edu/tag/03MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-! ### A morphism of contained schemes as a morphism of the site -/
 
 section Terminal
 
-variable (hterminal : IsTerminal S) {T T' : Scheme.{u}}
+variable (hterminal : IsTerminal S) {T T' : AlgebraicGeometry.Scheme.{u}}
   (hT : B.Contains T) (hT' : B.Contains T') (f : T ⟶ T')
 
 /-- A morphism of two schemes contained in the site, read as a morphism of the site over a
@@ -191,3 +193,4 @@ theorem isAffineSpace_of_isAffineSpace_pullback_of_fpqcSingleton
 end AlgebraicGeometry.Space
 
 end
+end Stacks

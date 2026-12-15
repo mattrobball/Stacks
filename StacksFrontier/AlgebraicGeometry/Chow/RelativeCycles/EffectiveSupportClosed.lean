@@ -232,7 +232,7 @@ theorem mem_supportOfFamily_of_specializes (f : X ⟶ S) [LocallyOfFiniteType f]
   have hcomm : h ≫ f =
       (𝟙 (Spec (.of R) : Scheme.{u}) : (Spec (.of R) : Scheme.{u}) ⟶ _) ≫ g := by
     rw [hgf, Category.id_comp]
-  obtain ⟨l, hl₁, hl₂⟩ : ∃ l : (Spec (.of R) : Scheme.{u}) ⟶ (pullback f g : Scheme.{u}),
+  obtain ⟨l, hl₁, hl₂⟩ : ∃ l : (Spec (.of R) : Scheme.{u}) ⟶ (Limits.pullback f g : Scheme.{u}),
       (∀ t, pullback.fst f g (l t) = h t) ∧ ∀ t, pullback.snd f g (l t) = t := by
     refine ⟨pullback.lift h (𝟙 _) hcomm, fun t ↦ ?_, fun t ↦ ?_⟩
     · rw [← Scheme.Hom.comp_apply, pullback.lift_fst]

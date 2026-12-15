@@ -30,14 +30,16 @@ They differ by a sign, which comes from the third map of the triangle of a mappi
 * [Stacks Project, Tag 08UJ](https://stacks.math.columbia.edu/tag/08UJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Pretriangulated HomologicalComplex CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Category CategoryTheory.Limits
+  _root_.CategoryTheory.Pretriangulated _root_.HomologicalComplex CochainComplex.HomComplex
 
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {X₀ X₁ : C} (f : X₀ ⟶ X₁)
@@ -45,14 +47,14 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 /-- The third map of the triangle of the mapping cone of `φ`, with source written
 `mappingCone φ`. -/
 abbrev mappingConeTriangleδ {K L : CochainComplex C ℤ} (φ : K ⟶ L) :
-    mappingCone φ ⟶ K⟦(1 : ℤ)⟧ :=
-  Cocycle.homOf ((-mappingCone.fst φ).rightShift 1 0 (zero_add 1))
+    _root_.CochainComplex.mappingCone φ ⟶ K⟦(1 : ℤ)⟧ :=
+  Cocycle.homOf ((-_root_.CochainComplex.mappingCone.fst φ).rightShift 1 0 (zero_add 1))
 
 omit [HasDerivedCategory C] in
 /-- `CochainComplex.mappingConeTriangleδ φ` is the third map of the triangle of the mapping cone
 of `φ`. -/
 theorem mappingConeTriangleδ_eq {K L : CochainComplex C ℤ} (φ : K ⟶ L) :
-    (mappingCone.triangle φ).mor₃ = mappingConeTriangleδ φ :=
+    (_root_.CochainComplex.mappingCone.triangle φ).mor₃ = mappingConeTriangleδ φ :=
   rfl
 
 /-- The chain map `double f ⟶ G[-1]` which is `g` in degree `-1`. -/
@@ -79,16 +81,16 @@ theorem doubleToSingleNegOne_comp_shiftIso_inv {G : C} (g : X₀ ⟶ G) :
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   by_cases hn : n = -1
   · subst hn
-    have h3 : (mappingCone.inl ((single C (ComplexShape.up ℤ) 0).map f)).v 0 (-1) (by decide) ≫
+    have h3 : (_root_.CochainComplex.mappingCone.inl ((single C (ComplexShape.up ℤ) 0).map f)).v 0 (-1) (by decide) ≫
         (mappingConeTriangleδ ((single C (ComplexShape.up ℤ) 0).map f)).f (-1) =
         -(CochainComplex.shiftFunctorObjXIso ((single C (ComplexShape.up ℤ) 0).obj X₀) 1 (-1) 0
           (by decide)).inv :=
-      mappingCone.inl_v_triangle_mor₃_f ((single C (ComplexShape.up ℤ) 0).map f) 0 (-1)
+      _root_.CochainComplex.mappingCone.inl_v_triangle_mor₃_f ((single C (ComplexShape.up ℤ) 0).map f) 0 (-1)
         (by decide)
     simp only [HomologicalComplex.comp_f, HomologicalComplex.neg_f_apply, doubleToMappingCone,
       mkHomFromDouble_f₀, assoc]
     rw [reassoc_of% h3]
-    simp [CochainComplex.singleFunctor, shiftFunctorObjXIso, singleObjXSelf, singleObjXIsoOfEq,
+    simp [CochainComplex.singleFunctor, _root_.CochainComplex.shiftFunctorObjXIso, singleObjXSelf, singleObjXIsoOfEq,
       single]
   · exact (isZero_single_obj_X (ComplexShape.up ℤ) 0 G (n + 1) (by omega)).eq_of_tgt _ _
 
@@ -126,3 +128,4 @@ theorem Q_map_doubleToSingleNegOne_comp_shiftIso_inv {G : C} (g : X₀ ⟶ G) :
 end CochainComplex
 
 end
+end Stacks

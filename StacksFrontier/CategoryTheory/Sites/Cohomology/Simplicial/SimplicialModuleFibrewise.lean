@@ -70,8 +70,8 @@ variable {D : Type u₃} [Category.{v₃} D] {C : Type u₄} [Category.{v₄} C]
 assembled into a functor `D ⥤ (C ⥤ D × C)`: a morphism `f : d ⟶ d'` goes to the natural
 transformation with components `(f, 𝟙 U)`. -/
 @[simps]
-def Functor.prodSectionSndFunctor : D ⥤ (C ⥤ D × C) where
-  obj d := Functor.prodSectionSnd d
+def _root_.Stacks.CategoryTheory.Functor.prodSectionSndFunctor : D ⥤ (C ⥤ D × C) where
+  obj d := Stacks.CategoryTheory.Functor.prodSectionSnd d
   map f :=
     { app := fun U => (f, 𝟙 U)
       naturality := fun _ _ g => Prod.ext
@@ -95,7 +95,7 @@ variable (C : Type w) [SmallCategory C] (J : GrothendieckTopology C)
 attached to a morphism `α : n ⟶ m` of `Δ`. -/
 abbrev fibreInclusionMap {m n : SimplexCategory} (α : n ⟶ m) :
     fibreInclusion C n ⟶ fibreInclusion C m :=
-  (Functor.prodSectionSndFunctor (D := SimplexCategory) (C := C)).map α
+  (CategoryTheory.Functor.prodSectionSndFunctor (D := SimplexCategory) (C := C)).map α
 
 /-- **`i_n^{-1}(π^{-1}O) = O`, and the identity is the identification.** The fibre inclusion
 followed by the projection is the identity functor, so restricting `π^{-1}O` along `i_n` gives

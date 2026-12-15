@@ -98,18 +98,20 @@ complexes are built; it is `AlgebraicGeometry.RingedSite.isColimitKoszulCechComp
 * [Stacks Project, Tag 0A0E](https://stacks.math.columbia.edu/tag/0A0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open scoped IsMulCommutative
 
 variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-! ## Multiplication by a monomial on an arbitrary sheaf of modules -/
 
@@ -280,7 +282,7 @@ theorem koszulCechTrans_app (n : ℕ) (S : Finset (Fin r)) :
 
 section Shift
 
-variable (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (a : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⟶
     SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
@@ -489,3 +491,4 @@ def isColimitKoszulPowerFunctorCocone : IsColimit (koszulPowerFunctorCocone X f)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

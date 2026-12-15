@@ -63,62 +63,62 @@ end Stacks.Module
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- The structure map of small-chart base change on sections over an étale chart `A` of `Y`:
 the ring homomorphism `𝒪_Y(A) ⟶ 𝒪_X(A ×_Y X)` given by pullback of regular functions along
 the cartesian projection. -/
-noncomputable abbrev smallBaseChangeChartRingHom (f : X ⟶ Y)
-    (hrep : yoneda.relativelyRepresentable f.hom) (A : SmallEtale B S hS Y.obj) :
-    chartRing B S hS Y.obj Y.property A →+*
-      chartRing B S hS X.obj X.property ((smallBaseChange B S hS f hrep).obj A) :=
-  ((smallBaseChangeSharp B S hS f hrep).hom.app (op A)).hom
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeChartRingHom (f : X ⟶ Y)
+    (hrep : yoneda.relativelyRepresentable f.hom) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property A →+*
+      Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hrep).obj A) :=
+  ((Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f hrep).hom.app (op A)).hom
 
 /-- The chart-level structure map is pullback of regular functions along the cartesian
 projection of the representing square. -/
-theorem smallBaseChangeChartRingHom_eq (f : X ⟶ Y)
-    (hrep : yoneda.relativelyRepresentable f.hom) (A : SmallEtale B S hS Y.obj) :
-    smallBaseChangeChartRingHom B S hS f hrep A =
-      ((BigFppfOver.toScheme B S hS).map (hrep.snd A.obj.hom)).appTop.hom := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeChartRingHom_eq (f : X ⟶ Y)
+    (hrep : yoneda.relativelyRepresentable f.hom) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Stacks.AlgebraicGeometry.Space.smallBaseChangeChartRingHom B S hS f hrep A =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrep.snd A.obj.hom)).appTop.hom := by
   rw [← Scheme.Γ_map_op]
   rfl
 
 /-- The chart-level structure map of a finite morphism is module-finite: for a finite morphism
 `f : X ⟶ Y` of algebraic spaces and an étale chart `A` of `Y` whose underlying scheme is affine,
 the ring `𝒪_X(A ×_Y X)` is a finite `𝒪_Y(A)`-module. -/
-theorem finite_smallBaseChangeChartRingHom (f : X ⟶ Y) (hf : IsFinite B S hS f.hom)
-    (hrep : yoneda.relativelyRepresentable f.hom) (A : SmallEtale B S hS Y.obj)
-    (hA : IsAffine (chartScheme A)) :
-    (smallBaseChangeChartRingHom B S hS f hrep A).Finite := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.finite_smallBaseChangeChartRingHom (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom)
+    (hrep : yoneda.relativelyRepresentable f.hom) (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (hA : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme A)) :
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeChartRingHom B S hS f hrep A).Finite := by
   have : _root_.AlgebraicGeometry.IsFinite
-      ((BigFppfOver.toScheme B S hS).map (hrep.snd A.obj.hom)) :=
-    (presheaf_isFinite_of_isFinite f.hom hrep hf).property A.obj.hom (hrep.fst A.obj.hom)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrep.snd A.obj.hom)) :=
+    (Stacks.AlgebraicGeometry.Space.presheaf_isFinite_of_isFinite f.hom hrep hf).property A.obj.hom (hrep.fst A.obj.hom)
       (hrep.snd A.obj.hom) (hrep.isPullback A.obj.hom)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
-  rw [smallBaseChangeChartRingHom_eq]
-  exact Scheme.Hom.finite_appTop ((BigFppfOver.toScheme B S hS).map (hrep.snd A.obj.hom))
+  have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
+  rw [Stacks.AlgebraicGeometry.Space.smallBaseChangeChartRingHom_eq]
+  exact Scheme.Hom.finite_appTop ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hrep.snd A.obj.hom))
 
 /-- Let `f : X ⟶ Y` be a finite morphism of algebraic spaces over `S`, let `𝓕` be a coherent
 `𝒪_X`-module and let `A` be an étale scheme chart of `Y` with affine underlying scheme. Then
 `(f_*𝓕)(A)` is a finite `𝒪_Y(A)`-module. -/
-theorem moduleFinite_sections_modulePushforward_of_isFinite (f : X ⟶ Y)
-    (hf : IsFinite B S hS f.hom) (hrep : yoneda.relativelyRepresentable f.hom)
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : IsCoherent B S hS X.obj X.property G)
-    (A : SmallEtale B S hS Y.obj) (hA : IsAffine (chartScheme A)) :
-    Module.Finite (chartRing B S hS Y.obj Y.property A)
-      (((modulePushforward B S hS f).obj G).val.obj (op A)) := by
-  let : Algebra (chartRing B S hS Y.obj Y.property A)
-      (chartRing B S hS X.obj X.property ((smallBaseChange B S hS f hrep).obj A)) :=
-    (smallBaseChangeChartRingHom B S hS f hrep A).toAlgebra
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleFinite_sections_modulePushforward_of_isFinite (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom) (hrep : yoneda.relativelyRepresentable f.hom)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property G)
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (hA : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme A)) :
+    Module.Finite (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property A)
+      (((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj G).val.obj (op A)) := by
+  let : Algebra (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property A)
+      (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hrep).obj A)) :=
+    (Stacks.AlgebraicGeometry.Space.smallBaseChangeChartRingHom B S hS f hrep A).toAlgebra
   refine Stacks.SheafOfModules.moduleFinite_sections_of_iso
-    ((modulePushforwardChartIso B S hS f hrep).app G) A ?_
-  refine @Stacks.Module.finite_of_tower (chartRing B S hS Y.obj Y.property A)
-    (chartRing B S hS X.obj X.property ((smallBaseChange B S hS f hrep).obj A)) _ _ _ _ _ _
-    (G.val.obj (op ((smallBaseChange B S hS f hrep).obj A))).isModule (fun _ _ => rfl) ?_ ?_
-  · exact finite_smallBaseChangeChartRingHom B S hS f hf hrep A hA
-  · exact moduleFinite_sections_of_isCoherent B S hS X.obj X.property G hG
-      (isAffine_smallBaseChange_obj B S hS f hrep hf.isAffineHom A hA)
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f hrep).app G) A ?_
+  refine @Stacks.Module.finite_of_tower (Stacks.AlgebraicGeometry.Space.chartRing B S hS Y.obj Y.property A)
+    (Stacks.AlgebraicGeometry.Space.chartRing B S hS X.obj X.property ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hrep).obj A)) _ _ _ _ _ _
+    (G.val.obj (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hrep).obj A))).isModule (fun _ _ => rfl) ?_ ?_
+  · exact Stacks.AlgebraicGeometry.Space.finite_smallBaseChangeChartRingHom B S hS f hf hrep A hA
+  · exact Stacks.AlgebraicGeometry.Space.moduleFinite_sections_of_isCoherent B S hS X.obj X.property G hG
+      (Stacks.AlgebraicGeometry.Space.isAffine_smallBaseChange_obj B S hS f hrep hf.isAffineHom A hA)
 
 end AlgebraicGeometry.Space
 

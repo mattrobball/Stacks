@@ -42,13 +42,15 @@ that site. Every algebraic extension of `k` does
 * [Stacks Project, Tag 0E03](https://stacks.math.columbia.edu/tag/0E03)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section BaseChange
 
@@ -56,60 +58,60 @@ section BaseChange
 `Spec k`, the perfect closure being purely inseparable, hence algebraic, over `k`. -/
 theorem contains_spec_of_isPerfectClosure (B : BigFppfSite.{u}) (k K : Type u) [Field k]
     [Field K] [Algebra k K] (p : ℕ) [ExpChar k p] [ExpChar K p] [PerfectRing K p]
-    [IsPerfectClosure (algebraMap k K) p] (hk : B.Contains (Spec (.of k))) :
-    B.Contains (Spec (.of K)) :=
+    [IsPerfectClosure (algebraMap k K) p] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    B.Contains (AlgebraicGeometry.Spec (.of K)) :=
   have : IsPurelyInseparable k K := IsPRadical.isPurelyInseparable k K p
   contains_spec_of_isAlgebraic B k K hk
 
 variable (k k' : Type u) [Field k] [Field k'] [Algebra k k'] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (.of k))) (hk' : B.Contains (Spec (.of k')))
-  (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hk' : B.Contains (AlgebraicGeometry.Spec (.of k')))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
 
 /-- The scheme of the base change along `k ⊆ k'` of a chart `U` of `X` is reduced exactly when
 the fibre product of schemes `U ×_{Spec k} Spec k'` is. -/
-private theorem isReduced_baseChangeChart_iff (U : BigFppfOver B (Spec (.of k)) hk) :
-    IsReduced ((BigFppfOver.toScheme B (Spec (.of k')) hk').obj
+private theorem isReduced_baseChangeChart_iff (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) :
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k')) hk').obj
         ((Over.pullback (fieldExtensionMap B k k' hk hk')).obj U)) ↔
-      IsReduced (pullback (B.inclusion.map U.hom)
-        (Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
+      AlgebraicGeometry.IsReduced (pullback (B.inclusion.map U.hom)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
   let e := (isPullback_baseChangeChart k k' B hk hk' U).isoPullback
-  exact ⟨fun h ↦ @isReduced_of_isOpenImmersion _ _ e.inv inferInstance h,
-    fun h ↦ @isReduced_of_isOpenImmersion _ _ e.hom inferInstance h⟩
+  exact ⟨fun h ↦ @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ e.inv inferInstance h,
+    fun h ↦ @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ e.hom inferInstance h⟩
 
 /-- The base change `X_{k'}` of an algebraic space `X` over `k` along a field extension `k'/k`
 is reduced exactly when every étale scheme chart `U → X` has `U ×_{Spec k} Spec k'` reduced:
 the base changes of the étale charts of `X` are étale charts of `X_{k'}`, and the base change
 of a surjective étale atlas of `X` is a surjective étale atlas of `X_{k'}`. -/
 theorem hasEtaleLocalProperty_isReduced_relocalizeRestrict_iff
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X) :
-    HasEtaleLocalProperty B (Spec (.of k')) hk'
-        ((OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).obj X)
-        (fun Y : Scheme.{u} => IsReduced Y) ↔
-      ∀ (U : BigFppfOver B (Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
-        IsEtale B (Spec (.of k)) hk a →
-          IsReduced (pullback (B.inclusion.map U.hom)
-            (Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
-  have hX' := isAlgebraicSpace_relocalizeRestrict B (Spec (.of k')) (Spec (.of k)) hk' hk
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k')) hk'
+        ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).obj X)
+        (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ↔
+      ∀ (U : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) (a : yoneda.obj U ⟶ X),
+        IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a →
+          AlgebraicGeometry.IsReduced (pullback (B.inclusion.map U.hom)
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))) := by
+  have hX' := isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of k')) (AlgebraicGeometry.Spec (.of k)) hk' hk
     (fieldExtensionMap B k k' hk hk') X hX
   constructor
   · intro h U a ha
-    have hall := (exists_atlas_iff_forall_etale B (Spec (.of k')) hk' _
-      (fun Y : Scheme.{u} => IsReduced Y) hX').mp h
+    have hall := (exists_atlas_iff_forall_etale B (AlgebraicGeometry.Spec (.of k')) hk' _
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) hX').mp h
     have hetale := presheaf_relocalizeRestrict_chart k k' B hk hk' X
       (@AlgebraicGeometry.Etale.{u}) AlgebraicGeometry.etale_respectsIso U a
-      (presheaf_etale_of_isEtale B (Spec (.of k)) hk ha)
+      (presheaf_etale_of_isEtale B (AlgebraicGeometry.Spec (.of k)) hk ha)
     exact (isReduced_baseChangeChart_iff k k' B hk hk' U).mp (hall _ _ hetale)
   · intro h
     obtain ⟨U, a, hasurj, haetale⟩ := hX.exists_atlas
     refine ⟨(Over.pullback (fieldExtensionMap B k k' hk hk')).obj U,
-      (OverShriek.restrictYonedaIso (fieldExtensionMap B k k' hk hk') U).hom ≫
-        (OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).map a,
+      (CategoryTheory.OverShriek.restrictYonedaIso (fieldExtensionMap B k k' hk hk') U).hom ≫
+        (CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).map a,
       presheaf_relocalizeRestrict_chart k k' B hk hk' X
         (@AlgebraicGeometry.Surjective.{u}) inferInstance U a hasurj,
       presheaf_relocalizeRestrict_chart k k' B hk hk' X
         (@AlgebraicGeometry.Etale.{u}) AlgebraicGeometry.etale_respectsIso U a haetale, ?_⟩
     exact (isReduced_baseChangeChart_iff k k' B hk hk' U).mpr
-      (h U a (isEtale_of_presheaf_etale B (Spec (.of k)) hk haetale))
+      (h U a (isEtale_of_presheaf_etale B (AlgebraicGeometry.Spec (.of k)) hk haetale))
 
 end BaseChange
 
@@ -133,41 +135,41 @@ The exponential characteristic is used in place of the source's `p > 0`; in char
 the statement remains true, with `k^{1/p} = k`. -/
 @[stacks 0E03]
 theorem isGeometricallyReduced_tfae_isReduced_baseChange (k : Type u) [Field k] (p : ℕ)
-    [ExpChar k p] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
+    [ExpChar k p] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
     (kperf : Type u) [Field kperf] [Algebra k kperf] [ExpChar kperf p] [PerfectRing kperf p]
     [IsPerfectClosure (algebraMap k kperf) p]
     (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] :
     List.TFAE
       [ IsGeometricallyReduced k B hk X hX,
-        ∀ (k' : Type u) [Field k'] [Algebra k k'] (hk' : B.Contains (Spec (.of k'))),
-          HasEtaleLocalProperty B (Spec (.of k')) hk'
-            ((OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).obj X)
-            (fun Y : Scheme.{u} => IsReduced Y),
+        ∀ (k' : Type u) [Field k'] [Algebra k k'] (hk' : B.Contains (AlgebraicGeometry.Spec (.of k'))),
+          HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k')) hk'
+            ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk hk')).obj X)
+            (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y),
         ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
           [IsPurelyInseparable k k'],
-          HasEtaleLocalProperty B (Spec (.of k')) (contains_spec_of_isAlgebraic B k k' hk)
-            ((OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk
+          HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k')) (contains_spec_of_isAlgebraic B k k' hk)
+            ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k k' hk
               (contains_spec_of_isAlgebraic B k k' hk))).obj X)
-            (fun Y : Scheme.{u} => IsReduced Y),
-        HasEtaleLocalProperty B (Spec (.of (AdjoinPthRoots k)))
+            (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y),
+        HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of (AdjoinPthRoots k)))
           (contains_spec_of_isAlgebraic B k (AdjoinPthRoots k) hk)
-          ((OverShriek.relocalizeRestrict (fieldExtensionMap B k (AdjoinPthRoots k) hk
+          ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k (AdjoinPthRoots k) hk
             (contains_spec_of_isAlgebraic B k (AdjoinPthRoots k) hk))).obj X)
-          (fun Y : Scheme.{u} => IsReduced Y),
-        HasEtaleLocalProperty B (Spec (.of kperf))
+          (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y),
+        HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of kperf))
           (contains_spec_of_isPerfectClosure B k kperf p hk)
-          ((OverShriek.relocalizeRestrict (fieldExtensionMap B k kperf hk
+          ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k kperf hk
             (contains_spec_of_isPerfectClosure B k kperf p hk))).obj X)
-          (fun Y : Scheme.{u} => IsReduced Y),
-        HasEtaleLocalProperty B (Spec (.of kbar)) (contains_spec_of_isAlgebraic B k kbar hk)
-          ((OverShriek.relocalizeRestrict (fieldExtensionMap B k kbar hk
+          (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y),
+        HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of kbar)) (contains_spec_of_isAlgebraic B k kbar hk)
+          ((CategoryTheory.OverShriek.relocalizeRestrict (fieldExtensionMap B k kbar hk
             (contains_spec_of_isAlgebraic B k kbar hk))).obj X)
-          (fun Y : Scheme.{u} => IsReduced Y) ] := by
+          (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) ] := by
   have hT := isGeometricallyReduced_tfae k p B hk X hX kperf kbar
   dsimp only at hT
-  have hb := fun (k' : Type u) [Field k'] [Algebra k k'] (hk' : B.Contains (Spec (.of k'))) ↦
+  have hb := fun (k' : Type u) [Field k'] [Algebra k k'] (hk' : B.Contains (AlgebraicGeometry.Spec (.of k'))) ↦
     hasEtaleLocalProperty_isReduced_relocalizeRestrict_iff k k' B hk hk' X hX
   tfae_have 1 ↔ 6 := by
     rw [hb]
@@ -196,3 +198,4 @@ theorem isGeometricallyReduced_tfae_isReduced_baseChange (k : Type u) [Field k] 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -67,7 +67,7 @@ restriction differ.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.PushforwardRestriction
 open ZeroObject
 
@@ -89,19 +89,19 @@ exactness instances are supplied as terms. -/
 def derivedJStarIsoRestrictFunctor (X : Scheme.{u}) (U : X.Opens)
     [hX : HasDerivedCategory.{w} X.Modules] [hU : HasDerivedCategory.{w'} U.toScheme.Modules] :
     @Functor.mapDerivedCategory _ _ _ hX _ _ _ hU (jStar U X.ringCatSheaf)
-        (RingedSpace.restrictModules_additive X.toRingedSpace U)
-        (RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace U)
-        (RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace U) ≅
+        (AlgebraicGeometry.RingedSpace.restrictModules_additive X.toRingedSpace U)
+        (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace U)
+        (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace U) ≅
       @Functor.mapDerivedCategory _ _ _ hX _ _ _ hU
         (Scheme.Modules.restrictFunctor U.ι) _ _ _ :=
   have hL : PreservesFiniteLimits (Scheme.Modules.restrictFunctor U.ι) := inferInstance
   have hC : PreservesFiniteColimits (Scheme.Modules.restrictFunctor U.ι) := inferInstance
-  @Functor.mapDerivedCategoryCongr _ _ _ hX _ _ _ hU _ _
-    (RingedSpace.restrictModules_additive X.toRingedSpace U)
-    (RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace U)
-    (RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace U)
-    (Scheme.Modules.restrictFunctor_additive U.ι) hL hC
-    (RingedSpace.restrictModulesIsoRestrictFunctor X U)
+  @CategoryTheory.Functor.mapDerivedCategoryCongr _ _ _ hX _ _ _ hU _ _
+    (AlgebraicGeometry.RingedSpace.restrictModules_additive X.toRingedSpace U)
+    (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace U)
+    (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace U)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor_additive U.ι) hL hC
+    (AlgebraicGeometry.RingedSpace.restrictModulesIsoRestrictFunctor X U)
 
 variable {X : Scheme.{u}} (U V : X.Opens) (hUV : ∀ x : X, x ∈ U ∨ x ∈ V)
   [hX : HasDerivedCategory.{w} X.Modules] [hU : HasDerivedCategory.{w} U.toScheme.Modules]
@@ -121,12 +121,12 @@ theorem isIso_of_isIso_derivedRestrict_of_cover
     (hfV : IsIso ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.map f)) :
     IsIso f :=
   @isIso_derived_of_isIso_restrictions_on_cover_of_exact_jStar _ X.ringCatSheaf U V hUV hX hU hV
-    (RingedSpace.restrictModules_additive X.toRingedSpace U)
-    (RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace U)
-    (RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace U)
-    (RingedSpace.restrictModules_additive X.toRingedSpace V)
-    (RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace V)
-    (RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace V)
+    (AlgebraicGeometry.RingedSpace.restrictModules_additive X.toRingedSpace U)
+    (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace U)
+    (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace U)
+    (AlgebraicGeometry.RingedSpace.restrictModules_additive X.toRingedSpace V)
+    (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits X.toRingedSpace V)
+    (AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits X.toRingedSpace V)
     E F f
     ((NatIso.isIso_map_iff (derivedJStarIsoRestrictFunctor X U) f).mpr hfU)
     ((NatIso.isIso_map_iff (derivedJStarIsoRestrictFunctor X V) f).mpr hfV)

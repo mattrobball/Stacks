@@ -23,6 +23,7 @@ system of `f⁻¹(W)` is `vanishingOnLevels07Q9_chainCechSystem` and
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -35,7 +36,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -46,7 +47,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 variable (S : GlobalCrystallineSituation.{u}) {V : S.S.scheme.Opens} {W : S.X.Opens}
   (hV : IsAffineOpen V) (hW : IsAffineOpen W) (hVW : W ≤ sourceToBase S ⁻¹ᵁ V)
   {X' : Scheme.{u}} (f : X' ⟶ S.X) (hW₂ : IsAffineOpen (f ⁻¹ᵁ W)) {p n : ℕ}
-  (ch : AlphaPChain p Γ(S.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
+  (ch : AlgebraicGeometry.AlphaPChain p Γ(S.X, W) n) (e : Γ(X', f ⁻¹ᵁ W) ≅ ch.top)
   (he : f.app W ≫ e.hom = ch.toTop)
 
 /-- **The local step over a chain open.**  For a crystal in quasi-coherent modules `ℱ` on
@@ -79,3 +80,6 @@ theorem chainConeAnnihilation_of_chainOpen07Q9 (F : SheafOfModules.{u} (structur
     (injectiveResolution _) (injectiveResolution _) q h
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

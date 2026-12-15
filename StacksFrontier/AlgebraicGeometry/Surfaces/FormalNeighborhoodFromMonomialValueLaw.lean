@@ -58,15 +58,17 @@ premise retracted above.
 * [Stacks Project, Tag 02OD](https://stacks.math.columbia.edu/tag/02OD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace AlgebraicGeometry.SemistableReduction Stacks.Divisors
+open _root_.CategoryTheory _root_.TopologicalSpace AlgebraicGeometry.SemistableReduction Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme}
 
 /-- **Three clauses of [Stacks, Tag 0C2K] from the monomial value law alone.** For an exceptional
@@ -82,7 +84,7 @@ between this development and the tag. It is not a hypothesis of the tag, so no a
 placed here. -/
 public theorem
     isNoetherianCompleteLocalRing_and_isRegular_and_dim_formalNeighborhoodRing_of_monomialValueLaw
-    [IsNoetherian X] [IsEffectiveCartierDivisor D]
+    [AlgebraicGeometry.IsNoetherian X] [IsEffectiveCartierDivisor D]
     (hE : IsExceptionalCurveOfFirstKind D k e)
     (hmono : ∃ x y : formalNeighborhoodRing D,
       x ∈ formalNeighborhoodFiltration D 1 ∧ y ∈ formalNeighborhoodFiltration D 1 ∧
@@ -100,3 +102,4 @@ public theorem
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

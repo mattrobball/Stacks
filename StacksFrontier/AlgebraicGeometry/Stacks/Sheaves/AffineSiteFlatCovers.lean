@@ -57,7 +57,7 @@ universe u v w i
 
 /-- Flatness of morphisms of schemes, named as a `MorphismProperty` so that instance search finds
 the stability instances of its precoverage. -/
-private abbrev AlgebraicGeometry.flatSchemeMorphisms :
+private abbrev _root_.Stacks.AlgebraicGeometry.flatSchemeMorphisms :
     MorphismProperty AlgebraicGeometry.Scheme.{u} :=
   @AlgebraicGeometry.Flat
 
@@ -122,7 +122,7 @@ theorem exists_finite_flat_covering_refinement
 end Stacks.Sites
 
 /-- A finite family whose image under `L` is a flat covering is a finite flat covering family. -/
-private theorem finite_flat_presieve₀ {C : Type v} [Category.{w} C]
+private theorem _root_.Stacks.finite_flat_presieve₀ {C : Type v} [Category.{w} C]
     (L : C ⥤ AlgebraicGeometry.Scheme.{u}) {U : C} (E : PreZeroHypercover.{max v w} U)
     [Finite E.I₀]
     (h : (E.map L).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage
@@ -135,16 +135,16 @@ namespace AlgebraicGeometry.BigAffineEtale
 
 /-- The covering families of the big affine étale site are finite, and on the underlying schemes
 they are flat coverings. -/
-theorem finite_flat_of_mem_precoverage (B : BigEtaleSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {U : BigAffineEtale B S hS} (R : Presieve U)
-    (hR : R ∈ precoverage B S hS U) :
+theorem _root_.Stacks.AlgebraicGeometry.BigAffineEtale.finite_flat_of_mem_precoverage (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {U : Stacks.AlgebraicGeometry.BigAffineEtale B S hS} (R : Presieve U)
+    (hR : R ∈ Stacks.AlgebraicGeometry.BigAffineEtale.precoverage B S hS U) :
     R.uncurry.Finite ∧
-      R.map (toScheme B S hS) ∈ Scheme.precoverage @Flat ((toScheme B S hS).obj U) := by
+      R.map (Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS) ∈ Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hR
   have : Finite E.I₀ := hE.2.2.1
-  obtain ⟨hs, het⟩ := (Scheme.presieve₀_mem_precoverage_iff (E.map (toScheme B S hS))).mp
-    (BigEtaleSite.IsCovering.etale hE.1)
-  exact finite_flat_presieve₀ _ E ((Scheme.presieve₀_mem_precoverage_iff _).mpr
+  obtain ⟨hs, het⟩ := (Scheme.presieve₀_mem_precoverage_iff (E.map (Stacks.AlgebraicGeometry.BigAffineEtale.toScheme B S hS))).mp
+    (Stacks.AlgebraicGeometry.BigEtaleSite.IsCovering.etale hE.1)
+  exact Stacks.finite_flat_presieve₀ _ E ((Scheme.presieve₀_mem_precoverage_iff _).mpr
     ⟨hs, fun i => by have := het i; infer_instance⟩)
 
 end AlgebraicGeometry.BigAffineEtale
@@ -153,15 +153,15 @@ namespace AlgebraicGeometry.BigAffineZariski
 
 /-- The covering families of the big affine Zariski site are finite, and on the underlying
 schemes they are flat coverings. -/
-theorem finite_flat_of_mem_precoverage (B : BigZariskiSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {U : BigAffineZariski B S hS} (R : Presieve U)
-    (hR : R ∈ precoverage B S hS U) :
+theorem _root_.Stacks.AlgebraicGeometry.BigAffineZariski.finite_flat_of_mem_precoverage (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {U : Stacks.AlgebraicGeometry.BigAffineZariski B S hS} (R : Presieve U)
+    (hR : R ∈ Stacks.AlgebraicGeometry.BigAffineZariski.precoverage B S hS U) :
     R.uncurry.Finite ∧
-      R.map (toScheme B S hS) ∈ Scheme.precoverage @Flat ((toScheme B S hS).obj U) := by
+      R.map (Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS) ∈ Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineZariski.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hR
   obtain ⟨h, hstd⟩ := hE.2
   have : Finite E.I₀ := hstd.1
-  exact finite_flat_presieve₀ _ E
+  exact Stacks.finite_flat_presieve₀ _ E
     (Scheme.precoverage_mono (fun _ _ f (_ : IsOpenImmersion f) => (inferInstance : Flat f)) _ h)
 
 end AlgebraicGeometry.BigAffineZariski
@@ -170,15 +170,15 @@ namespace AlgebraicGeometry.BigAffineSmooth
 
 /-- The covering families of the big affine smooth site are finite, and on the underlying
 schemes they are flat coverings. -/
-theorem finite_flat_of_mem_precoverage (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) {U : BigAffineSmooth B S hS} (R : Presieve U)
-    (hR : R ∈ precoverage B S hS U) :
+theorem _root_.Stacks.AlgebraicGeometry.BigAffineSmooth.finite_flat_of_mem_precoverage (B : Stacks.AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
+    (hS : (Stacks.AlgebraicGeometry.Scheme.size S) < B.cutoff) {U : Stacks.AlgebraicGeometry.BigAffineSmooth B S hS} (R : Presieve U)
+    (hR : R ∈ Stacks.AlgebraicGeometry.BigAffineSmooth.precoverage B S hS U) :
     R.uncurry.Finite ∧
-      R.map (toScheme B S hS) ∈ Scheme.precoverage @Flat ((toScheme B S hS).obj U) := by
+      R.map (Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS) ∈ Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hR
   obtain ⟨hI, -⟩ := hE.2
-  have hs : (E.map (toScheme B S hS)).presieve₀ ∈ Scheme.precoverage @Smooth _ := hE.1.1
-  exact finite_flat_presieve₀ _ E
+  have hs : (E.map (Stacks.AlgebraicGeometry.BigAffineSmooth.toScheme B S hS)).presieve₀ ∈ Scheme.precoverage @Smooth _ := hE.1.1
+  exact Stacks.finite_flat_presieve₀ _ E
     (Scheme.precoverage_mono (fun _ _ f (_ : Smooth f) => (inferInstance : Flat f)) _ hs)
 
 end AlgebraicGeometry.BigAffineSmooth
@@ -187,110 +187,110 @@ namespace AlgebraicGeometry.BigAffineSyntomic
 
 /-- The covering families of the big affine syntomic site are finite, and on the underlying
 schemes they are flat coverings. -/
-theorem finite_flat_of_mem_precoverage (B : BigSyntomicSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) {U : BigAffineSyntomic B S hS} (R : Presieve U)
-    (hR : R ∈ precoverage B S hS U) :
+theorem _root_.Stacks.AlgebraicGeometry.BigAffineSyntomic.finite_flat_of_mem_precoverage (B : Stacks.AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
+    (hS : B.Contains S) {U : Stacks.AlgebraicGeometry.BigAffineSyntomic B S hS} (R : Presieve U)
+    (hR : R ∈ Stacks.AlgebraicGeometry.BigAffineSyntomic.precoverage B S hS U) :
     R.uncurry.Finite ∧
-      R.map (toScheme B S hS) ∈ Scheme.precoverage @Flat ((toScheme B S hS).obj U) := by
+      R.map (Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS) ∈ Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS).obj U) := by
   obtain ⟨E, rfl, hE⟩ := hR
   have : Finite E.I₀ := hE.2.finite_index
-  have hs : (E.map (toScheme B S hS)).presieve₀ ∈ Scheme.precoverage @Syntomic _ :=
-    isSyntomicCovering_iff_mem_precoverage.mp hE.1.1
-  exact finite_flat_presieve₀ _ E
-    (Scheme.precoverage_mono (fun _ _ _ hf => AlgebraicGeometry.flat hf) _ hs)
+  have hs : (E.map (Stacks.AlgebraicGeometry.BigAffineSyntomic.toScheme B S hS)).presieve₀ ∈ Scheme.precoverage @Stacks.AlgebraicGeometry.Syntomic _ :=
+    Stacks.AlgebraicGeometry.isSyntomicCovering_iff_mem_precoverage.mp hE.1.1
+  exact Stacks.finite_flat_presieve₀ _ E
+    (Scheme.precoverage_mono (fun _ _ _ hf => Stacks.AlgebraicGeometry.flat hf) _ hs)
 
 end AlgebraicGeometry.BigAffineSyntomic
 
 namespace AlgebraicGeometry.BigAffineFppf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The five big affine topologies of Stacks 0H0A on the affine schemes over `S`, all on the
 category `AlgebraicGeometry.BigAffineFppf` they share. -/
-def siteKindPrecoverage : SiteKind → Precoverage (BigAffineFppf B S hS)
-  | .zariski => BigAffineZariski.precoverage B.toBigZariskiSite S hS
-  | .etale => BigAffineEtale.precoverage B.toBigEtaleSite S hS
-  | .smooth => BigAffineSmooth.precoverage B.toBigSmoothSite S hS
-  | .syntomic => BigAffineSyntomic.precoverage B.toBigSyntomicSite S hS
-  | .fppf => BigAffineFppf.precoverage B S hS
+def _root_.Stacks.AlgebraicGeometry.BigAffineFppf.siteKindPrecoverage : Stacks.AlgebraicGeometry.SiteKind → Precoverage (Stacks.AlgebraicGeometry.BigAffineFppf B S hS)
+  | .zariski => Stacks.AlgebraicGeometry.BigAffineZariski.precoverage B.toBigZariskiSite S hS
+  | .etale => Stacks.AlgebraicGeometry.BigAffineEtale.precoverage B.toBigEtaleSite S hS
+  | .smooth => Stacks.AlgebraicGeometry.BigAffineSmooth.precoverage B.toBigSmoothSite S hS
+  | .syntomic => Stacks.AlgebraicGeometry.BigAffineSyntomic.precoverage B.toBigSyntomicSite S hS
+  | .fppf => Stacks.AlgebraicGeometry.BigAffineFppf.precoverage B S hS
 
 /-- **The five big affine sites of Stacks 0H0A**, as topologies on the affine schemes over `S`:
 the topologies generated by the standard Zariski, étale, smooth, syntomic and fppf coverings. -/
-abbrev siteKindTopology (τ : SiteKind) : GrothendieckTopology (BigAffineFppf B S hS) :=
-  (siteKindPrecoverage B S hS τ).toGrothendieck
+abbrev _root_.Stacks.AlgebraicGeometry.BigAffineFppf.siteKindTopology (τ : Stacks.AlgebraicGeometry.SiteKind) : GrothendieckTopology (Stacks.AlgebraicGeometry.BigAffineFppf B S hS) :=
+  (Stacks.AlgebraicGeometry.BigAffineFppf.siteKindPrecoverage B S hS τ).toGrothendieck
 
 /-- The covering families of each of the five big affine sites are finite, and on the
 underlying schemes they are flat coverings. -/
-theorem finite_flat_of_mem_siteKindPrecoverage (τ : SiteKind) {U : BigAffineFppf B S hS}
-    (R : Presieve U) (hR : R ∈ siteKindPrecoverage B S hS τ U) :
+theorem _root_.Stacks.AlgebraicGeometry.BigAffineFppf.finite_flat_of_mem_siteKindPrecoverage (τ : Stacks.AlgebraicGeometry.SiteKind) {U : Stacks.AlgebraicGeometry.BigAffineFppf B S hS}
+    (R : Presieve U) (hR : R ∈ Stacks.AlgebraicGeometry.BigAffineFppf.siteKindPrecoverage B S hS τ U) :
     R.uncurry.Finite ∧
-      R.map (toScheme B S hS) ∈ Scheme.precoverage @Flat ((toScheme B S hS).obj U) := by
+      R.map (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS) ∈ Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U) := by
   cases τ with
   | fppf =>
     obtain ⟨E, rfl, hE⟩ := hR
     have : Finite E.I₀ := hE.2.finite_index
-    refine finite_flat_presieve₀ _ E ((Scheme.presieve₀_mem_precoverage_iff _).mpr
+    refine Stacks.finite_flat_presieve₀ _ E ((Scheme.presieve₀_mem_precoverage_iff _).mpr
       ⟨fun x => ?_, hE.2.flat⟩)
-    have hx : x ∈ ⋃ i, Set.range ((toScheme B S hS).map (E.f i)) := by
+    have hx : x ∈ ⋃ i, Set.range ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (E.f i)) := by
       rw [hE.2.jointly_surjective]
       exact Set.mem_univ x
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
     exact ⟨i, hi⟩
   | etale =>
-    exact BigAffineEtale.finite_flat_of_mem_precoverage B.toBigEtaleSite S hS R hR
+    exact Stacks.AlgebraicGeometry.BigAffineEtale.finite_flat_of_mem_precoverage B.toBigEtaleSite S hS R hR
   | zariski =>
-    exact BigAffineZariski.finite_flat_of_mem_precoverage B.toBigZariskiSite S hS R hR
+    exact Stacks.AlgebraicGeometry.BigAffineZariski.finite_flat_of_mem_precoverage B.toBigZariskiSite S hS R hR
   | smooth =>
-    exact BigAffineSmooth.finite_flat_of_mem_precoverage B.toBigSmoothSite S hS R hR
+    exact Stacks.AlgebraicGeometry.BigAffineSmooth.finite_flat_of_mem_precoverage B.toBigSmoothSite S hS R hR
   | syntomic =>
-    exact BigAffineSyntomic.finite_flat_of_mem_precoverage B.toBigSyntomicSite S hS R hR
+    exact Stacks.AlgebraicGeometry.BigAffineSyntomic.finite_flat_of_mem_precoverage B.toBigSyntomicSite S hS R hR
 
 end AlgebraicGeometry.BigAffineFppf
 
 namespace AlgebraicGeometry.Stack.AffineCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The underlying affine scheme of an object of the affine subcategory. -/
-abbrev toScheme : AffineCategory B S hS p ⥤ Scheme.{u} :=
-  toAffine B S hS p ⋙ BigAffineFppf.toScheme B S hS
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p ⥤ Scheme.{u} :=
+  Stacks.AlgebraicGeometry.Stack.AffineCategory.toAffine B S hS p ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS
 
 /-- The underlying scheme of an object of the affine subcategory is affine. -/
-instance isAffine_toScheme_obj (x : AffineCategory B S hS p) :
-    IsAffine ((toScheme B S hS p).obj x) :=
+instance _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.isAffine_toScheme_obj (x : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p) :
+    IsAffine ((Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p).obj x) :=
   x.property
 
 /-- **Stacks 06WY for the affine subcategory.** The affine subcategory of a category fibred in
 groupoids has fibre products: it is fibred in groupoids over the affine schemes over `S`, which
 have them. -/
-theorem hasPullbacks (hp : p.IsFiberedInGroupoids) : HasPullbacks (AffineCategory B S hS p) :=
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.hasPullbacks (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) : HasPullbacks (Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p) :=
   @hasPullbacks_of_hasLimit_cospan _ _ fun {_ _ _} {f g} =>
-    (isFiberedInGroupoids_toAffine B S hS p hp).hasPullback (toAffine B S hS p) f g
+    (Stacks.AlgebraicGeometry.Stack.AffineCategory.isFiberedInGroupoids_toAffine B S hS p hp).hasPullback (Stacks.AlgebraicGeometry.Stack.AffineCategory.toAffine B S hS p) f g
 
 /-- The structure functor of the affine subcategory carries fibre products to fibre products. -/
-theorem preservesPullbacks_toAffine (hp : p.IsFiberedInGroupoids) :
-    PreservesLimitsOfShape WalkingCospan (toAffine B S hS p) := by
-  have := hasPullbacks B S hS p hp
-  have hq := isFiberedInGroupoids_toAffine B S hS p hp
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.preservesPullbacks_toAffine (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Stack.AffineCategory.toAffine B S hS p) := by
+  have := Stacks.AlgebraicGeometry.Stack.AffineCategory.hasPullbacks B S hS p hp
+  have hq := Stacks.AlgebraicGeometry.Stack.AffineCategory.isFiberedInGroupoids_toAffine B S hS p hp
   refine ⟨fun {K} => ?_⟩
-  have key : ∀ {X Y Z : AffineCategory B S hS p} (g : X ⟶ Z) (h : Y ⟶ Z),
-      PreservesLimit (cospan g h) (toAffine B S hS p) := by
+  have key : ∀ {X Y Z : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p} (g : X ⟶ Z) (h : Y ⟶ Z),
+      PreservesLimit (cospan g h) (Stacks.AlgebraicGeometry.Stack.AffineCategory.toAffine B S hS p) := by
     intro X Y Z g h
     have hX : IsPullback (pullback.fst g h) (pullback.snd g h) g h :=
       IsPullback.of_hasPullback g h
-    have hBase := hq.map_isPullback (toAffine B S hS p) g h
+    have hBase := hq.map_isPullback (Stacks.AlgebraicGeometry.Stack.AffineCategory.toAffine B S hS p) g h
       (pullback.fst g h) (pullback.snd g h) hX
     exact preservesLimit_of_preserves_limit_cone hX.isLimit
-      ((isLimitMapConePullbackConeEquiv (toAffine B S hS p) hX.w).symm hBase.isLimit)
+      ((isLimitMapConePullbackConeEquiv (Stacks.AlgebraicGeometry.Stack.AffineCategory.toAffine B S hS p) hX.w).symm hBase.isLimit)
   have := key (K.map WalkingCospan.Hom.inl) (K.map WalkingCospan.Hom.inr)
   exact preservesLimit_of_iso_diagram _ (diagramIsoCospan K).symm
 
 /-- The underlying scheme functor of the affine subcategory carries fibre products to fibre
 products. -/
-theorem preservesPullbacks_toScheme (hp : p.IsFiberedInGroupoids) :
-    PreservesLimitsOfShape WalkingCospan (toScheme B S hS p) := by
-  have := preservesPullbacks_toAffine B S hS p hp
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.preservesPullbacks_toScheme (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    PreservesLimitsOfShape WalkingCospan (Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p) := by
+  have := Stacks.AlgebraicGeometry.Stack.AffineCategory.preservesPullbacks_toAffine B S hS p hp
   exact comp_preservesLimitsOfShape _ _
 
 /-- **The coverings of the five associated affine sites are refined by finite flat coverings.**
@@ -301,24 +301,24 @@ surjective.
 The family is obtained by refining the image sieve downstairs, which is a covering sieve of the
 big affine `τ`-site, by a finite standard `τ`-covering, and lifting its members back to
 `𝒳_{affine}` along the structure functor, which is fibred in groupoids. -/
-theorem exists_finite_flat_covering (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
-    {x : AffineCategory B S hS p} (T : Sieve x)
-    (hT : T ∈ associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ) x) :
+theorem _root_.Stacks.AlgebraicGeometry.Stack.AffineCategory.exists_finite_flat_covering (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : Stacks.AlgebraicGeometry.SiteKind)
+    {x : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p} (T : Sieve x)
+    (hT : T ∈ Stacks.AlgebraicGeometry.Stack.associatedAffineTopology B S hS p (Stacks.AlgebraicGeometry.BigAffineFppf.siteKindTopology B S hS τ) x) :
     ∃ E : PreZeroHypercover.{u + 1} x, Finite E.I₀ ∧
-      (E.map (toScheme B S hS p)).presieve₀ ∈
-        Scheme.precoverage @Flat ((toScheme B S hS p).obj x) ∧
-      E.sieve₀ ∈ associatedAffineTopology B S hS p (BigAffineFppf.siteKindTopology B S hS τ) x ∧
+      (E.map (Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p)).presieve₀ ∈
+        Scheme.precoverage @Flat ((Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p).obj x) ∧
+      E.sieve₀ ∈ Stacks.AlgebraicGeometry.Stack.associatedAffineTopology B S hS p (Stacks.AlgebraicGeometry.BigAffineFppf.siteKindTopology B S hS τ) x ∧
       E.sieve₀ ≤ T := by
   classical
-  let q := toAffine B S hS p
-  let L := BigAffineFppf.toScheme B S hS
-  have hq := isFiberedInGroupoids_toAffine B S hS p hp
-  have hT' : T.functorPushforward q ∈ BigAffineFppf.siteKindTopology B S hS τ (q.obj x) :=
-    (Functor.mem_inheritedTopology_iff_functorPushforward q _ hq T).mp hT
+  let q := Stacks.AlgebraicGeometry.Stack.AffineCategory.toAffine B S hS p
+  let L := Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS
+  have hq := Stacks.AlgebraicGeometry.Stack.AffineCategory.isFiberedInGroupoids_toAffine B S hS p hp
+  have hT' : T.functorPushforward q ∈ Stacks.AlgebraicGeometry.BigAffineFppf.siteKindTopology B S hS τ (q.obj x) :=
+    (Stacks.CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward q _ hq T).mp hT
   obtain ⟨E, hfin, hflat, hcov, hle⟩ := Stacks.Sites.exists_finite_flat_covering_refinement
-    L (BigAffineFppf.siteKindPrecoverage B S hS τ)
-    (fun R hR => BigAffineFppf.finite_flat_of_mem_siteKindPrecoverage B S hS τ R hR) _ hT'
-  have hmem : ∀ k : E.I₀, ∃ (y : AffineCategory B S hS p) (g : y ⟶ x) (h : E.X k ⟶ q.obj y),
+    L (Stacks.AlgebraicGeometry.BigAffineFppf.siteKindPrecoverage B S hS τ)
+    (fun R hR => Stacks.AlgebraicGeometry.BigAffineFppf.finite_flat_of_mem_siteKindPrecoverage B S hS τ R hR) _ hT'
+  have hmem : ∀ k : E.I₀, ∃ (y : Stacks.AlgebraicGeometry.Stack.AffineCategory B S hS p) (g : y ⟶ x) (h : E.X k ⟶ q.obj y),
       T g ∧ E.f k = h ≫ q.map g := fun k => hle _ (Sieve.ofArrows_mk _ _ k)
   choose y g h hg hfac using hmem
   choose z φ hφ using fun k => hq.exists_lift (h k) (y k) rfl
@@ -331,7 +331,7 @@ theorem exists_finite_flat_covering (hp : p.IsFiberedInGroupoids) (τ : SiteKind
   let E' : PreZeroHypercover.{u + 1} x := ⟨E.I₀, z, fun k => φ k ≫ g k⟩
   obtain ⟨hsurj, hfl⟩ := (Scheme.presieve₀_mem_precoverage_iff (E.map L)).mp hflat
   refine ⟨E', hfin, ?_, ?_, ?_⟩
-  · refine (Scheme.presieve₀_mem_precoverage_iff (E'.map (toScheme B S hS p))).mpr ⟨?_, ?_⟩
+  · refine (Scheme.presieve₀_mem_precoverage_iff (E'.map (Stacks.AlgebraicGeometry.Stack.AffineCategory.toScheme B S hS p))).mpr ⟨?_, ?_⟩
     · intro a
       obtain ⟨k, b, rfl⟩ := hsurj a
       have := hφ k
@@ -347,7 +347,7 @@ theorem exists_finite_flat_covering (hp : p.IsFiberedInGroupoids) (τ : SiteKind
       have := hfl k
       change Flat (L.map (E.f k)) at this
       infer_instance
-  · apply (Functor.mem_inheritedTopology_iff_functorPushforward q _ hq _).mpr
+  · apply (Stacks.CategoryTheory.Functor.mem_inheritedTopology_iff_functorPushforward q _ hq _).mpr
     refine GrothendieckTopology.superset_covering _ ?_ hcov
     rintro _ _ ⟨_, a, _, ⟨k⟩, rfl⟩
     refine ⟨z k, φ k ≫ g k, a ≫ eqToHom (IsHomLift.domain_eq q (h k) (φ k)).symm,

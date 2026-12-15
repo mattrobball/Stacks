@@ -37,15 +37,17 @@ Tag 0EXE over the base and `G` its inverse image along the given morphism `X ⟶
 * [Stacks Project, Tag 026F](https://stacks.math.columbia.edu/tag/026F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v' u' v u
 
 namespace CategoryTheory.Pseudofunctor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor
 
-open Opposite Limits
+open Opposite _root_.CategoryTheory.Limits
 
-variable {C : Type u} [Category.{v} C] {F G : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'}}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {F G : CategoryTheory.Pseudofunctor (CategoryTheory.LocallyDiscrete Cᵒᵖ) CategoryTheory.Cat.{v', u'}}
   (τ : F.StrongTrans G) {X S : C} {f : X ⟶ S} (sq : ChosenPullback f f)
   (sq₃ : ChosenPullback₃ sq sq sq)
 
@@ -59,7 +61,7 @@ def ofAppIsoCan [(τ.app (.mk (op sq.pullback))).toFunctor.Full] (N : G.obj (.mk
     SinglePreDatum sq F where
   obj := M
   hom := (τ.app (.mk (op sq.pullback))).toFunctor.preimage
-    ((τ.pullIso sq.p₁ M).hom ≫ ((can sq₃ N).ofIso e).hom ≫ (τ.pullIso sq.p₂ M).inv)
+    (((StrongTrans.pullIso τ sq.p₁ M)).hom ≫ ((can sq₃ N).ofIso e).hom ≫ ((StrongTrans.pullIso τ sq.p₂ M)).inv)
 
 /-- The gluing morphism of the transport of `SinglePreDatum.ofAppIsoCan` along `τ` is that of the
 canonical pre-descent datum of `N` carried to `τ_X(M)`. -/
@@ -104,27 +106,27 @@ theorem exists_app_obj_iso_of_map_obj_iso
   have hDτ : (D.map τ).IsDatum sq₃ :=
     (ofAppIsoCanMapIso τ sq sq₃ N M e).symm.isDatum (isDatum_can sq₃ N)
   have hD : D.IsDatum sq₃ :=
-    { self := τ.mapPullHom_injective
-        ((D.map_pull τ _ _ _ _ _).symm.trans (hDτ.self.trans τ.mapPullHom_id.symm))
-      comp := τ.mapPullHom_injective (by
-        rw [← τ.mapPullHom_comp, ← D.map_pull, ← D.map_pull, ← D.map_pull]
-        exact hDτ.comp) }
+    { self := (StrongTrans.mapPullHom_injective τ
+        ((D.map_pull τ _ _ _ _ _).symm.trans (hDτ.self.trans (StrongTrans.mapPullHom_id τ).symm)))
+      comp := (StrongTrans.mapPullHom_injective τ (by
+        rw [← (StrongTrans.mapPullHom_comp τ), ← D.map_pull, ← D.map_pull, ← D.map_pull]
+        exact hDτ.comp)) }
   obtain ⟨L, ⟨ε⟩⟩ := hF.mem_essImage
-    ((DescentData'.toDescentDataFunctor F (sqF sq) (sq₃F sq sq₃)).obj (D.toDescentData' hD))
-  let ε' := (DescentData'.fromDescentDataFunctor F (sqF sq) (sq₃F sq sq₃)).mapIso ε ≪≫
-    ((DescentData'.descentDataEquivalence F (sqF sq) (sq₃F sq sq₃)).unitIso.app
+    ((CategoryTheory.Pseudofunctor.DescentData'.toDescentDataFunctor F (sqF sq) (sq₃F sq sq₃)).obj (D.toDescentData' hD))
+  let ε' := (CategoryTheory.Pseudofunctor.DescentData'.fromDescentDataFunctor F (sqF sq) (sq₃F sq sq₃)).mapIso ε ≪≫
+    ((CategoryTheory.Pseudofunctor.DescentData'.descentDataEquivalence F (sqF sq) (sq₃F sq sq₃)).unitIso.app
       (D.toDescentData' hD)).symm
   let isoL : (can sq₃ L).Iso D := isoOfIso' ε'
   let Ξ : (can sq₃ ((τ.app (.mk (op S))).toFunctor.obj L)).Iso (can sq₃ N) :=
     (canMapIso sq₃ τ L).symm.trans ((isoL.map τ).trans (ofAppIsoCanMapIso τ sq sq₃ N M e))
-  refine ⟨L, ⟨(Functor.FullyFaithful.ofFullyFaithful
+  refine ⟨L, ⟨(CategoryTheory.Functor.FullyFaithful.ofFullyFaithful
     (G.toDescentData (fun _ : PUnit.{1} ↦ f))).preimageIso
       { hom := descentDataHomOfIsMor sq₃ Ξ.e.hom Ξ.comm
         inv := descentDataHomOfIsMor sq₃ Ξ.symm.e.hom Ξ.symm.comm
         hom_inv_id := ?_, inv_hom_id := ?_ }⟩⟩
   all_goals
     ext ⟨⟩
-    rw [DescentData.comp_hom, DescentData.id_hom]
+    rw [CategoryTheory.Pseudofunctor.DescentData.comp_hom, CategoryTheory.Pseudofunctor.DescentData.id_hom]
     refine (congrArg₂ (· ≫ ·) (descentDataHomOfIsMor_hom sq₃ _ _)
       (descentDataHomOfIsMor_hom sq₃ _ _)).trans ?_
   exacts [Ξ.e.hom_inv_id, Ξ.e.inv_hom_id]
@@ -134,3 +136,4 @@ end SinglePreDatum
 end CategoryTheory.Pseudofunctor
 
 end
+end Stacks

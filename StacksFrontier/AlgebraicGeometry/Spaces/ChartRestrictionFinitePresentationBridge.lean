@@ -50,18 +50,20 @@ rests on, is false without it.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Finite presentation of sheaves of modules is invariant under isomorphism, as an `iff`. -/
 private theorem isFinitePresentation_iff_of_iso {C : Type*} [Category C]
@@ -85,7 +87,7 @@ reading by `AlgebraicGeometry.Space.isFinitePresentation_representedSmallEtaleMo
 theorem isFinitePresentation_restrictToChartScheme_idEtaleChart_iff (A : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj A)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS A))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     (restrictToChartScheme B S hS (yoneda.obj A)
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS A) N
         (idEtaleChart B S hS A)).IsFinitePresentation ↔
@@ -93,12 +95,12 @@ theorem isFinitePresentation_restrictToChartScheme_idEtaleChart_iff (A : BigFppf
   set M := (representedSmallEtaleModuleEquivalence B S hS A).inverse.obj N with hMdef
   have eN : (representedSmallEtaleModuleEquivalence B S hS A).functor.obj M ≅ N :=
     (representedSmallEtaleModuleEquivalence B S hS A).counitIso.app N
-  have hM : M.IsQuasicoherentOnSite :=
+  have hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS A M).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso eN.symm hN)
   refine Iff.trans (isFinitePresentation_iff_of_iso
     (restrictToChartSchemeIdEtaleChartIso B S hS A N)) ?_
-  refine Iff.trans (_root_.AlgebraicGeometry.SmallEtale.isFinitePresentation_restrictModule_iff
+  refine Iff.trans (AlgebraicGeometry.SmallEtale.isFinitePresentation_restrictModule_iff
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj A) A.left.property M hM) ?_
   refine Iff.trans (isFinitePresentation_representedSmallEtaleModule_iff B S hS A M) ?_
   exact isFinitePresentation_iff_of_iso eN
@@ -115,7 +117,7 @@ quasi-coherent by Stacks 03GA, so
 it, and it is the 04M0 reading of `F.over V` by
 `AlgebraicGeometry.Space.isFinitePresentation_etaleModulePullback_chartToSpace_iff`. -/
 theorem isFinitePresentation_restrictToChart_iff (X : AlgebraicSpaces B S hS)
-    (F : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hF : F.IsQuasicoherentOnSite)
+    (F : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
     (V : SmallEtale B S hS X.obj) :
     (restrictToChart B S hS X.property F V).IsFinitePresentation ↔
       (F.over V).IsFinitePresentation := by
@@ -132,3 +134,5 @@ theorem isFinitePresentation_restrictToChart_iff (X : AlgebraicSpaces B S hS)
   exact isFinitePresentation_etaleModulePullback_chartToSpace_iff B S hS X F V
 
 end AlgebraicGeometry.Space
+end
+end Stacks

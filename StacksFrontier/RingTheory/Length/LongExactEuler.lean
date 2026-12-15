@@ -63,9 +63,11 @@ subtractions of the alternating sum are honest.
 * [Stacks Project, Tag 00IV](https://stacks.math.columbia.edu/tag/00IV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 universe u
 
@@ -263,3 +265,4 @@ theorem finsum_alternating_length_add_of_exact
 end Module
 
 end
+end Stacks

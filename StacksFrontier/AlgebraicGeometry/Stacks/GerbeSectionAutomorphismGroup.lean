@@ -55,20 +55,22 @@ isomorphism of group objects over `Z`, `AlgebraicGeometry.Stack.sectionAutomorph
 * [Stacks Project, Tag 06QG](https://stacks.math.columbia.edu/tag/06QG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS}
 variable (π : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Z hZ)
@@ -84,19 +86,19 @@ theorem map_eq_id_of_isHomLift_id_algebraicSpaceStack
     (hφ : 𝒳.val.val.p.IsHomLift
       (𝟙 ((algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.obj a)) φ) :
     π.hom.hom.toFunctor.map φ = 𝟙 _ := by
-  have hset : (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.IsFiberedInSetoids :=
+  have hset : (CategoryTheory.Functor.IsFiberedInSetoids (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p) :=
     SelfIntersection.isFiberedInSetoids_source
       (algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ)
   have h₁ : (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.IsHomLift
       (𝟙 ((algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.obj a))
       (π.hom.hom.toFunctor.map φ) :=
-    Functor.isHomLift_map_of_comp_eq' π.hom.hom.w
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq' π.hom.hom.w
       (𝟙 ((algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.obj a)) φ hφ
   have h₂ : (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.IsHomLift
       (𝟙 ((algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.obj a))
       (𝟙 (π.hom.hom.toFunctor.obj (x.hom.hom.toFunctor.obj a))) :=
     IsHomLift.id ((Functor.congr_obj π.hom.hom.w _).trans (Functor.congr_obj x.hom.hom.w a))
-  exact Functor.hom_unique_of_fiber_isThin _ _ (hset.fiber_isThin _) _ _ h₁ h₂
+  exact CategoryTheory.Functor.hom_unique_of_fiber_isThin _ _ (hset.fiber_isThin _) _ _ h₁ h₂
 
 /-- The comparison on sections: a relative automorphism of `x` at a point `z` of `Z` is an
 automorphism of `x(z)` in the fibre of `𝒳`. -/
@@ -122,7 +124,7 @@ noncomputable def relativeAutomorphismToIsomSpace :
 /-- The comparison is over `Z`. -/
 theorem relativeAutomorphismToIsomSpace_comp_proj :
     relativeAutomorphismToIsomSpace B S hS Z hZ π x ≫ isomSpaceOverSpaceProj B S hS Z hZ x x =
-      PresheafOfCategories.elementsTotalProj Z (relativeAutomorphismPresheaf B S hS Z hZ π x) :=
+      CategoryTheory.PresheafOfCategories.elementsTotalProj Z (relativeAutomorphismPresheaf B S hS Z hZ π x) :=
   rfl
 
 /-- **`Isom_{𝒳/𝒰}(x, x) = Isom_𝒳(x, x)` for `𝒰` an algebraic space**: the comparison is an
@@ -145,7 +147,7 @@ variable {R : AlgebraicSpaces B S hS}
 variable (eR : StacksRepresentableCFG.EquivalenceOver
   (SelfIntersection.relation B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val
     𝒳.val x.hom.hom).val.p
-  (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+  (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- **Composition of the arrows named by two automorphisms.** In the self-intersection groupoid
 of Stacks 04T4 (4), the composite of the arrows `(z, z, φ)` and `(z, z, ψ)` named by two
@@ -213,7 +215,7 @@ theorem compositionLaw_isomSpaceToRelationSpace (W : BigFppfOver B S hS)
         ((Category.comp_id _).trans
           (congrArg (Functor.Fiber.fiberInclusion.map φ ≫ ·) (Category.id_comp _)))
     exact (congrArg (_ ≫ ·) h₁).trans (e₁.trans (e₂.symm.trans (congrArg (· ≫ _) h₂.symm)))
-  let e := TwoFibreProductOver.isoMkVertical (U := W)
+  let e := CategoryTheory.TwoFibreProductOver.isoMkVertical (U := W)
     (P := (SelfIntersection.composition B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val
         𝒳.val x.hom.hom).toFunctor.obj c) (Q := r s₃)
     (Iso.refl (spacePoint.{u, w} B S hS Z hZ W z)) (Iso.refl (spacePoint.{u, w} B S hS Z hZ W z))
@@ -221,17 +223,17 @@ theorem compositionLaw_isomSpaceToRelationSpace (W : BigFppfOver B S hS)
   have hpair : (⟨((isomSpaceToRelationSpace B S hS Z hZ x eR).app (op W) s₁,
         (isomSpaceToRelationSpace B S hS Z hZ x eR).app (op W) s₂), h⟩ :
         (Deformation.composableArrows _ R.obj _ _).obj (op W)) =
-      ⟨(PresheafOfCategories.sectionOfObj eR c.x c.hx,
-        PresheafOfCategories.sectionOfObj eR c.y c.hy),
+      ⟨(CategoryTheory.PresheafOfCategories.sectionOfObj eR c.x c.hx,
+        CategoryTheory.PresheafOfCategories.sectionOfObj eR c.y c.hy),
         SelfIntersection.composable_sectionOfObj_compatible eU eR c⟩ :=
     Subtype.ext (Prod.ext (isomSpaceToRelationSpace_app B S hS Z hZ x eR W s₁)
       (isomSpaceToRelationSpace_app B S hS Z hZ x eR W s₂))
   refine (congrArg _ hpair).trans ?_
   refine (SelfIntersection.compositionLaw_app_sectionOfObj eU eR _ c).trans ?_
   refine Eq.trans ?_ (isomSpaceToRelationSpace_app B S hS Z hZ x eR W s₃).symm
-  exact PresheafOfCategories.sectionOfObj_eq_of_fiberIso eR
+  exact CategoryTheory.PresheafOfCategories.sectionOfObj_eq_of_fiberIso eR
     (SelfIntersection.composition_obj_over rfl) rfl
-    (Functor.Fiber.isoMk e (TwoFibreProductOver.structureFunctor_isHomLift e.hom (𝟙 W) hU))
+    (CategoryTheory.Functor.Fiber.isoMk e (CategoryTheory.TwoFibreProductOver.structureFunctor_isHomLift e.hom (𝟙 W) hU))
 
 /-! ### The comparison with the arrow space and the group law -/
 
@@ -247,7 +249,7 @@ theorem relativeAutomorphismToArrows_comp_relationSourceMap :
     relativeAutomorphismToArrows B S hS Z hZ π x eR ≫
         SelfIntersection.relationSourceMap
           (algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ) eR =
-      PresheafOfCategories.elementsTotalProj Z (relativeAutomorphismPresheaf B S hS Z hZ π x) :=
+      CategoryTheory.PresheafOfCategories.elementsTotalProj Z (relativeAutomorphismPresheaf B S hS Z hZ π x) :=
   (Category.assoc _ _ _).trans
     (congrArg (relativeAutomorphismToIsomSpace B S hS Z hZ π x ≫ ·)
       (isomSpaceToRelationSpace_comp_relationSourceMap B S hS Z hZ x eR))
@@ -265,7 +267,7 @@ theorem sectionSelfIntersectionGroupoid_source_eq_target
       (sectionSelfIntersectionGroupoid B S hS Z hZ x eR).target :=
   SelfIntersection.source_eq_target_selfIntersectionPresentation
     (algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ) eR 𝒳.property π.hom
-    (Bicategory.InducedBicategory.isoHom (f := x ≫ π)
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (f := x ≫ π)
       (g := 𝟙 (algebraicSpaceStack.{u, w} B S hS Z hZ)) hx)
 
 /-- The stabilizer group of Stacks 0447 of the self-intersection groupoid, read as an object of
@@ -327,14 +329,14 @@ theorem relativeAutomorphismStabilizerIso_hom_left_comp_stabilizerArrow
 presheaf functor followed by the image of the multiplication of the presheaf of groups of
 relative automorphisms. -/
 theorem relativeAutomorphismGroupAlgebraicSpace_mul :
-    letI := PresheafOfCategories.elementsTotalFunctorMonoidal Z
+    letI := CategoryTheory.PresheafOfCategories.elementsTotalFunctorMonoidal Z
     letI := relativeAutomorphismPresheafGrpObj B S hS Z hZ π x
     (μ : (relativeAutomorphismGroupAlgebraicSpace B S hS Z hZ π x).obj.X ⊗
       (relativeAutomorphismGroupAlgebraicSpace B S hS Z hZ π x).obj.X ⟶ _) =
-    Functor.LaxMonoidal.μ (PresheafOfCategories.elementsTotalFunctor Z)
+    Functor.LaxMonoidal.μ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z)
       (relativeAutomorphismPresheaf B S hS Z hZ π x)
       (relativeAutomorphismPresheaf B S hS Z hZ π x) ≫
-      (PresheafOfCategories.elementsTotalFunctor Z).map
+      (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
         μ[relativeAutomorphismPresheaf B S hS Z hZ π x] :=
   rfl
 
@@ -348,7 +350,7 @@ theorem relativeAutomorphismStabilizerIso_mul
     (a * b) ≫ (relativeAutomorphismStabilizerIso B S hS Z hZ π x eR hx).hom =
       (b ≫ (relativeAutomorphismStabilizerIso B S hS Z hZ π x eR hx).hom) *
         (a ≫ (relativeAutomorphismStabilizerIso B S hS Z hZ π x eR hx).hom) := by
-  let _ := PresheafOfCategories.elementsTotalFunctorMonoidal Z
+  let _ := CategoryTheory.PresheafOfCategories.elementsTotalFunctorMonoidal Z
   let _ := relativeAutomorphismPresheafGrpObj B S hS Z hZ π x
   set 𝒢 := sectionSelfIntersectionGroupoid B S hS Z hZ x eR
   set hst := sectionSelfIntersectionGroupoid_source_eq_target B S hS Z hZ π x eR hx
@@ -356,26 +358,26 @@ theorem relativeAutomorphismStabilizerIso_mul
   set J := relativeAutomorphismToArrows B S hS Z hZ π x eR
   have hΦJ : Φ.hom.left ≫ GroupoidInAlgebraicSpaces.stabilizerArrow 𝒢 = J :=
     relativeAutomorphismStabilizerIso_hom_left_comp_stabilizerArrow B S hS Z hZ π x eR hx
-  let m : T ⟶ (PresheafOfCategories.elementsTotalFunctor Z).obj
+  let m : T ⟶ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).obj
       (relativeAutomorphismPresheaf B S hS Z hZ π x ⊗
         relativeAutomorphismPresheaf B S hS Z hZ π x) :=
-    lift a b ≫ Functor.LaxMonoidal.μ (PresheafOfCategories.elementsTotalFunctor Z)
+    lift a b ≫ Functor.LaxMonoidal.μ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z)
       (relativeAutomorphismPresheaf B S hS Z hZ π x) (relativeAutomorphismPresheaf B S hS Z hZ π x)
-  have hma : m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+  have hma : m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
       (fst (relativeAutomorphismPresheaf B S hS Z hZ π x)
         (relativeAutomorphismPresheaf B S hS Z hZ π x)) = a :=
     (Category.assoc _ _ _).trans ((congrArg (lift a b ≫ ·)
-      (Functor.Monoidal.μ_fst (PresheafOfCategories.elementsTotalFunctor Z)
+      (Functor.Monoidal.μ_fst (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z)
         (relativeAutomorphismPresheaf B S hS Z hZ π x)
         (relativeAutomorphismPresheaf B S hS Z hZ π x))).trans (lift_fst a b))
-  have hmb : m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+  have hmb : m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
       (snd (relativeAutomorphismPresheaf B S hS Z hZ π x)
         (relativeAutomorphismPresheaf B S hS Z hZ π x)) = b :=
     (Category.assoc _ _ _).trans ((congrArg (lift a b ≫ ·)
-      (Functor.Monoidal.μ_snd (PresheafOfCategories.elementsTotalFunctor Z)
+      (Functor.Monoidal.μ_snd (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z)
         (relativeAutomorphismPresheaf B S hS Z hZ π x)
         (relativeAutomorphismPresheaf B S hS Z hZ π x))).trans (lift_snd a b))
-  have hab : a * b = m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+  have hab : a * b = m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
       μ[relativeAutomorphismPresheaf B S hS Z hZ π x] :=
     (Hom.mul_def a b).trans ((congrArg (lift a b ≫ ·)
       (relativeAutomorphismGroupAlgebraicSpace_mul B S hS Z hZ π x)).trans
@@ -383,33 +385,33 @@ theorem relativeAutomorphismStabilizerIso_mul
   obtain ⟨w, hw⟩ :=
     GroupoidInAlgebraicSpaces.stabilizer_mul_comp_arrow 𝒢 T (b ≫ Φ.hom) (a ≫ Φ.hom)
   have hb' : (b ≫ Φ.hom).left ≫ GroupoidInAlgebraicSpaces.stabilizerArrow 𝒢 =
-      (m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+      (m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
         (snd (relativeAutomorphismPresheaf B S hS Z hZ π x)
           (relativeAutomorphismPresheaf B S hS Z hZ π x))).left ≫ J :=
     (congrArg (b.left ≫ ·) hΦJ).trans (congrArg (fun k : T ⟶ _ => k.left ≫ J) hmb.symm)
   have ha' : (a ≫ Φ.hom).left ≫ GroupoidInAlgebraicSpaces.stabilizerArrow 𝒢 =
-      (m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+      (m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
         (fst (relativeAutomorphismPresheaf B S hS Z hZ π x)
           (relativeAutomorphismPresheaf B S hS Z hZ π x))).left ≫ J :=
     (congrArg (a.left ≫ ·) hΦJ).trans (congrArg (fun k : T ⟶ _ => k.left ≫ J) hma.symm)
-  have hw' : ((m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+  have hw' : ((m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
         (snd (relativeAutomorphismPresheaf B S hS Z hZ π x)
           (relativeAutomorphismPresheaf B S hS Z hZ π x))).left ≫ J) ≫ 𝒢.source.hom =
-      ((m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+      ((m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
         (fst (relativeAutomorphismPresheaf B S hS Z hZ π x)
           (relativeAutomorphismPresheaf B S hS Z hZ π x))).left ≫ J) ≫ 𝒢.target.hom :=
     (congrArg (· ≫ 𝒢.source.hom) hb'.symm).trans (w.trans (congrArg (· ≫ 𝒢.target.hom) ha'))
   have key : ∀ (V : BigFppfOver B S hS)
-      (q : ((PresheafOfCategories.elementsTotalFunctor Z).obj
+      (q : ((CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).obj
         (relativeAutomorphismPresheaf B S hS Z hZ π x ⊗
           relativeAutomorphismPresheaf B S hS Z hZ π x)).left.obj (op V)) (h),
-      J.app (op V) (((PresheafOfCategories.elementsTotalFunctor Z).map
+      J.app (op V) (((CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
           μ[relativeAutomorphismPresheaf B S hS Z hZ π x]).left.app (op V) q) =
         𝒢.toGroupoidInFunctors.compose (op V)
-          (J.app (op V) (((PresheafOfCategories.elementsTotalFunctor Z).map
+          (J.app (op V) (((CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
             (snd (relativeAutomorphismPresheaf B S hS Z hZ π x)
               (relativeAutomorphismPresheaf B S hS Z hZ π x))).left.app (op V) q))
-          (J.app (op V) (((PresheafOfCategories.elementsTotalFunctor Z).map
+          (J.app (op V) (((CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
             (fst (relativeAutomorphismPresheaf B S hS Z hZ π x)
               (relativeAutomorphismPresheaf B S hS Z hZ π x))).left.app (op V) q)) h := by
     rintro V ⟨z, p₁, p₂⟩ h
@@ -435,19 +437,19 @@ theorem relativeAutomorphismStabilizerIso_mul
     (lift (b ≫ Φ.hom) (a ≫ Φ.hom) ≫ μ).left ≫ GroupoidInAlgebraicSpaces.stabilizerArrow 𝒢
   refine Eq.trans ?_ hw.symm
   calc ((a * b) ≫ Φ.hom).left ≫ GroupoidInAlgebraicSpaces.stabilizerArrow 𝒢
-      = ((m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+      = ((m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
           μ[relativeAutomorphismPresheaf B S hS Z hZ π x]).left ≫ J :
             T.left ⟶ 𝒢.arrows.obj) :=
         (congrArg ((a * b).left ≫ ·) hΦJ).trans (congrArg (fun k : T ⟶ _ => k.left ≫ J) hab)
     _ = (GroupoidInAlgebraicSpaces.groupoidCompose 𝒢
-          ((m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+          ((m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
             (snd (relativeAutomorphismPresheaf B S hS Z hZ π x)
               (relativeAutomorphismPresheaf B S hS Z hZ π x))).left ≫ J)
-          ((m ≫ (PresheafOfCategories.elementsTotalFunctor Z).map
+          ((m ≫ (CategoryTheory.PresheafOfCategories.elementsTotalFunctor Z).map
             (fst (relativeAutomorphismPresheaf B S hS Z hZ π x)
               (relativeAutomorphismPresheaf B S hS Z hZ π x))).left ≫ J) hw' :
             T.left ⟶ 𝒢.arrows.obj) := by
-        refine Functor.presheafHom_ext fun V t => ?_
+        refine CategoryTheory.Functor.presheafHom_ext fun V t => ?_
         obtain ⟨V⟩ := V
         rw [GroupoidInAlgebraicSpaces.groupoidCompose_eval]
         exact key V (m.left.app (op V) t) _
@@ -494,3 +496,4 @@ theorem isMonHom_sectionAutomorphismStabilizerIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -48,21 +48,23 @@ quantifies the statement over every shift of its first argument.
 * [Stacks Project, Lemma 75.13.6 (Tag 08H1)](https://stacks.math.columbia.edu/tag/08H1)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The two spellings of the canonical pseudofunctoriality of derived pullback as a pullback
 pseudofunctor datum agree, on the nose.**  `AlgebraicGeometry.Space.canonicalPullbackData` is
@@ -74,7 +76,7 @@ as `AlgebraicGeometry.Space.DerivedPullbackComposition.toPullbackData`, over the
 This is what lets `AlgebraicGeometry.Space.isColim_canonicalPullbackData_iff` be applied to the
 statements proved for `DerivedPullbackComposition.canonical`. -/
 theorem derivedPullbackComposition_canonical_toPullbackData_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (DerivedPullbackComposition.canonical B S hS).toPullbackData =
       canonicalPullbackData B S hS :=
   rfl
@@ -84,15 +86,15 @@ statement for the two pullback-pseudofunctor data of derived pullback.**  This i
 `AlgebraicGeometry.Space.isColim_canonicalPullbackData_iff` at each shift `A⟦n⟧`; the shift is
 taken in the derived category of the base, which the two data share. -/
 theorem shiftedIsColim_canonicalPullbackData_iff {b : AlgebraicSpaces B S hS} {J : Type w}
-    [Preorder J] (Sys : PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
+    [Preorder J] (Sys : CategoryTheory.PullbackData.LimitSystem (A := AlgebraicSpaces B S hS) b J)
     (A C : derivedModules B S hS b) :
-    PullbackData.LimitSystem.ShiftedIsColim Sys (canonicalPullbackData B S hS) A C ↔
-      PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS) A C :=
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (canonicalPullbackData B S hS) A C ↔
+      CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys (smallEtaleDerivedPullbackData B S hS) A C :=
   forall_congr' fun n => isColim_canonicalPullbackData_iff Sys (A⟦n⟧) C
 
 namespace RepresentedAffineSystem
 
-variable {V₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+variable {V₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
   {J : Type w} [Preorder J] [IsDirected J (· ≤ ·)] [Nonempty J]
   (Sys : RepresentedAffineSystem V₀ J)
 
@@ -110,7 +112,7 @@ This is `AlgebraicGeometry.Space.RepresentedAffineSystem.isColim_unitObj` — st
 `AlgebraicGeometry.Space.representedAffineUnitObjShiftIso`, which identifies the `n`-th shift of
 the structure sheaf in degree `0` with the structure sheaf in degree `-n`. -/
 theorem shiftedIsColim_unitObj (hring : Sys.IsRingColimit) (q : ℤ) :
-    PullbackData.LimitSystem.ShiftedIsColim Sys.toLimitSystem
+    CategoryTheory.PullbackData.LimitSystem.ShiftedIsColim Sys.toLimitSystem
       (smallEtaleDerivedPullbackData B S hS) (representedAffineUnitObj B S hS V₀ 0)
       (representedAffineUnitObj B S hS V₀ q) := by
   refine (shiftedIsColim_canonicalPullbackData_iff Sys.toLimitSystem _ _).1 fun n => ?_
@@ -132,7 +134,7 @@ such an object.
 The hypothesis is `AlgebraicGeometry.Space.QcohDerived`, which unfolds to the quasi-coherence of
 every cohomology sheaf of `E`. -/
 theorem exists_iso_representedAffineDerivedAssociated_of_qcohDerived
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (E : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)))
     (hE : QcohDerived B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ E) :
@@ -147,3 +149,4 @@ end Qcoh
 end AlgebraicGeometry.Space
 
 end
+end Stacks

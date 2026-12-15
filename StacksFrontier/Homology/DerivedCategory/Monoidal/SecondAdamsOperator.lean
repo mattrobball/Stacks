@@ -68,7 +68,7 @@ stays short exact after tensoring with any complex. The three-step filtration of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Pretriangulated CochainComplex.KFlatBifunctor
+open CategoryTheory.Pretriangulated _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w v u
 
@@ -147,13 +147,13 @@ variable (P : ObjectProperty (DerivedCategory A)) [P.IsTriangulated]
 open Classical in
 variable {P} in
 /-- The class `[Q(K)]` of a complex whose image lies in `P`, and `0` otherwise. -/
-def derivedClass (K : CochainComplex A ℤ) : K0 P.FullSubcategory :=
-  if h : P (DerivedCategory.Q.obj K) then K0.cls ⟨DerivedCategory.Q.obj K, h⟩ else 0
+def derivedClass (K : CochainComplex A ℤ) : CategoryTheory.Pretriangulated.K0 P.FullSubcategory :=
+  if h : P (DerivedCategory.Q.obj K) then CategoryTheory.Pretriangulated.K0.cls ⟨DerivedCategory.Q.obj K, h⟩ else 0
 
 variable {A} in
 /-- `derivedClass` of a complex whose image lies in `P` is the class of that image. -/
 theorem derivedClass_of_prop {K : CochainComplex A ℤ} (h : P (DerivedCategory.Q.obj K)) :
-    derivedClass A (P := P) K = K0.cls ⟨DerivedCategory.Q.obj K, h⟩ :=
+    derivedClass A (P := P) K = CategoryTheory.Pretriangulated.K0.cls ⟨DerivedCategory.Q.obj K, h⟩ :=
   dite_eq_left h
 
 variable [P.IsClosedUnderIsomorphisms]
@@ -162,9 +162,9 @@ variable [P.IsClosedUnderIsomorphisms]
 object. -/
 private theorem derivedClass_eq_cls_of_iso {K : CochainComplex A ℤ} {W : DerivedCategory A}
     (e : DerivedCategory.Q.obj K ≅ W) (hW : P W) :
-    derivedClass A (P := P) K = K0.cls ⟨W, hW⟩ := by
+    derivedClass A (P := P) K = CategoryTheory.Pretriangulated.K0.cls ⟨W, hW⟩ := by
   rw [derivedClass_of_prop P (P.prop_of_iso e.symm hW)]
-  exact K0.cls_eq_of_iso (P.isoMk e)
+  exact CategoryTheory.Pretriangulated.K0.cls_eq_of_iso (P.isoMk e)
 
 variable {A} in
 /-- `derivedClass` only depends on the image in `D(A)` up to isomorphism. -/
@@ -181,7 +181,7 @@ theorem derivedClass_eq_of_iso {K L : CochainComplex A ℤ}
 exact sequences of complexes give distinguished triangles of `D(A)`, along which classes add,
 and `P` has the two-out-of-three property along them. -/
 def derivedExactClass (hsum : ∀ K L : DerivedCategory A, P (K ⊞ L) → P K) :
-    ExactClass (CochainComplex A ℤ) (K0 P.FullSubcategory) where
+    ExactClass (CochainComplex A ℤ) (CategoryTheory.Pretriangulated.K0 P.FullSubcategory) where
   P K := P (DerivedCategory.Q.obj K)
   χ := derivedClass A
   of_iso e h := P.prop_of_iso (DerivedCategory.Q.mapIso e) h
@@ -192,14 +192,14 @@ def derivedExactClass (hsum : ∀ K L : DerivedCategory A, P (K ⊞ L) → P K) 
     P.ext_of_isTriangulatedClosed₂ _ (DerivedCategory.triangleOfSES_distinguished hS) h₁ h₃
   χ_shortExact S hS h₁ h₂ h₃ := by
     rw [derivedClass_of_prop P h₁, derivedClass_of_prop P h₂, derivedClass_of_prop P h₃]
-    exact K0.cls_eq_add_of_distinguished_of_prop P h₁ h₂ h₃ _ _ _
+    exact CategoryTheory.Pretriangulated.K0.cls_eq_add_of_distinguished_of_prop P h₁ h₂ h₃ _ _ _
       (DerivedCategory.triangleOfSES_distinguished hS)
   of_biprod_fst X Y h := hsum _ _ (P.prop_of_iso (mapBiprodIso X Y) h)
 
 variable {A} in
 /-- The difference `[Q(V^τ)] - [Q(V^{-τ})]` of the classes of the invariants and the
 anti-invariants of an endomorphism of a complex. -/
-def derivedTrace {V : CochainComplex A ℤ} (τ : V ⟶ V) : K0 P.FullSubcategory :=
+def derivedTrace {V : CochainComplex A ℤ} (τ : V ⟶ V) : CategoryTheory.Pretriangulated.K0 P.FullSubcategory :=
   derivedClass A (P := P) (invariants τ) - derivedClass A (P := P) (invariants (-τ))
 
 /-- `derivedTrace` is the trace of `derivedExactClass`. -/
@@ -396,7 +396,7 @@ theorem derivedTrace_eq {K : CochainComplex A ℤ} (hK : KFlat (curriedTensor A)
       (sm : IdempotentSplitting (antiInvariantIdempotent ((β_ L L).hom : L ⊗ L ⟶ L ⊗ L)))
       (hp : P sp.obj) (hm : P sm.obj),
       derivedTrace P (β_ K K).hom =
-        K0.cls (⟨sp.obj, hp⟩ : P.FullSubcategory) - K0.cls (⟨sm.obj, hm⟩ : P.FullSubcategory) := by
+        CategoryTheory.Pretriangulated.K0.cls (⟨sp.obj, hp⟩ : P.FullSubcategory) - CategoryTheory.Pretriangulated.K0.cls (⟨sm.obj, hm⟩ : P.FullSubcategory) := by
   let _ := CochainComplex.KFlatMonoidal.derivedMonoidal A hres
   let _ := CochainComplex.KFlatMonoidal.derivedSymmetric A hres
   intro sp sm hp hm
@@ -409,7 +409,7 @@ theorem derivedTrace_eq {K : CochainComplex A ℤ} (hK : KFlat (curriedTensor A)
 /-- **The value `[(L ⊗^L L)^+] - [(L ⊗^L L)^-]` of `ψ²` on an object `L`**, computed from a
 chosen K-flat model `K` of `L` as the trace of the Koszul switch of `Tot(K ⊗ K)`. By
 `Stacks.SecondAdamsPerfect.secondAdamsValue_eq` it does not depend on that choice. -/
-def secondAdamsValue (L : P.FullSubcategory) : K0 P.FullSubcategory :=
+def secondAdamsValue (L : P.FullSubcategory) : CategoryTheory.Pretriangulated.K0 P.FullSubcategory :=
   derivedTrace P (β_ (exists_kFlat_iso A hres L.obj).choose
     (exists_kFlat_iso A hres L.obj).choose).hom
 
@@ -424,7 +424,7 @@ theorem secondAdamsValue_eq (L : P.FullSubcategory) :
         (antiInvariantIdempotent ((β_ L.obj L.obj).hom : L.obj ⊗ L.obj ⟶ L.obj ⊗ L.obj)))
       (hp : P sp.obj) (hm : P sm.obj),
       secondAdamsValue A hres P L =
-        K0.cls (⟨sp.obj, hp⟩ : P.FullSubcategory) - K0.cls (⟨sm.obj, hm⟩ : P.FullSubcategory) :=
+        CategoryTheory.Pretriangulated.K0.cls (⟨sp.obj, hp⟩ : P.FullSubcategory) - CategoryTheory.Pretriangulated.K0.cls (⟨sm.obj, hm⟩ : P.FullSubcategory) :=
   derivedTrace_eq A hres P (exists_kFlat_iso A hres L.obj).choose_spec.1
     (exists_kFlat_iso A hres L.obj).choose_spec.2.some
 
@@ -537,7 +537,7 @@ theorem secondAdamsValue_distinguished (T : Triangle P.FullSubcategory)
 /-- **The second Adams operator `ψ² : K₀(P) ⟶ K₀(P)`**, `[L] ↦ [(L ⊗^L L)^+] - [(L ⊗^L L)^-]`.
 It is well defined because the value is additive along distinguished triangles
 (`Stacks.SecondAdamsPerfect.secondAdamsValue_distinguished`). -/
-def secondAdams : K0 P.FullSubcategory →+ K0 P.FullSubcategory :=
+def secondAdams : CategoryTheory.Pretriangulated.K0 P.FullSubcategory →+ CategoryTheory.Pretriangulated.K0 P.FullSubcategory :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift (secondAdamsValue A hres P)) fun x hx => by
     refine (AddSubgroup.closure_le
       (K := (FreeAddCommGroup.lift (secondAdamsValue A hres P)).ker)).2 ?_ hx
@@ -548,7 +548,7 @@ def secondAdams : K0 P.FullSubcategory →+ K0 P.FullSubcategory :=
 
 /-- `ψ²` sends the class of an object to its value. -/
 theorem secondAdams_cls (L : P.FullSubcategory) :
-    secondAdams A hres P hsum htensor (K0.cls L) = secondAdamsValue A hres P L :=
+    secondAdams A hres P hsum htensor (CategoryTheory.Pretriangulated.K0.cls L) = secondAdamsValue A hres P L :=
   FreeAddCommGroup.lift_apply_of _ _
 
 end Monoidal

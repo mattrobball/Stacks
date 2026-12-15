@@ -52,7 +52,7 @@ universe u v w
 
 section SpecMapProof
 
-open Topology CategoryTheory Opposite
+open _root_.Topology _root_.CategoryTheory Opposite
 
 /-- A ring map whose induced map on prime spectra is an open embedding, and whose away
 localizations over basic opens inside the image are bijective, induces an open immersion on

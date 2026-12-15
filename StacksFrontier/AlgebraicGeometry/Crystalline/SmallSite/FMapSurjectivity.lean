@@ -99,16 +99,18 @@ What is **not** proved.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 noncomputable section
 
 namespace TopologicalSpace.Opens
+open scoped _root_.TopologicalSpace.Opens
 
 /-- **The functor of preimages on open sets of a surjective continuous map is full.**  If
 `f : X ⟶ Y` is surjective and `f^{-1}U ≤ f^{-1}V` for opens `U`, `V` of `Y`, then `U ≤ V`: a point
@@ -196,7 +198,7 @@ theorem range_moduleComparison_app_eq_range_map_restrictOpenMap
     {W : B.obj.thickening.target.scheme.Opens} (hW : IsAffineOpen W) :
     Set.range ((moduleComparison M g).app (op (g.hom.targetHom.hom ⁻¹ᵁ W))).hom =
       Set.range ((M.map (CrystallineThickening.restrictOpenMap g W).op).hom) :=
-  have := Opens.full_map_of_surjective hsurj
+  have := TopologicalSpace.Opens.full_map_of_surjective hsurj
   PresheafOfModules.range_homEquivSymm_app_eq_range_appₛₗ (restrictionFMap (crisRing S) g)
     (moduleFMap M g) (X₀ := op W) (surjective_restrictionFMap_app g hg hW)
 
@@ -225,7 +227,7 @@ theorem isLocallySurjective_moduleFMap_of_isLocallySurjective_moduleComparison
       (Opens.grothendieckTopology B.obj.thickening.target.scheme)
       ((PresheafOfModules.toPresheaf (ringRestriction B)).map (moduleFMap M g)) := by
   have := hg
-  have := Opens.full_map_of_surjective hsurj
+  have := TopologicalSpace.Opens.full_map_of_surjective hsurj
   refine ⟨fun {W'} s x hx ↦ ?_⟩
   obtain ⟨x₀, hx₀⟩ := hsurj x
   have hcov := hc.imageSieve_mem
@@ -287,3 +289,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite.CohomologyRestriction
 end
 
 end
+end Stacks

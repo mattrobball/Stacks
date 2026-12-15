@@ -37,15 +37,17 @@ conclusion is the source's "`u ×_𝒰 u ⟶ u ×_𝒳 u` is an isomorphism", th
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u vT uT
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **`[φ]` is surjective on the morphisms between two objects presented by good points.** With
@@ -69,14 +71,14 @@ theorem quotientStackMap_map_surjective_of_good {G H : GroupoidInAlgebraicSpaces
             G.toGroupoidInFunctors.target.app (op T) a = y ∧
             φ.toGroupoidHom.mapArrows.app (op T) a = b)
     {Z₁ Z₂ : (quotientStack G).obj}
-    (h₁ : ∃ X : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj,
+    (h₁ : ∃ X : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj,
       Good X.base X.fiber ∧ Nonempty (Z₁ ≅ (pointwiseToQuotientStack G).obj X))
-    (h₂ : ∃ X : (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj,
+    (h₂ : ∃ X : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj,
       Good X.base X.fiber ∧ Nonempty (Z₂ ≅ (pointwiseToQuotientStack G).obj X)) :
     Function.Surjective ((quotientStackMap φ).toFunctor.map : (Z₁ ⟶ Z₂) → _) := by
   obtain ⟨X, hX, ⟨eX⟩⟩ := h₁
   obtain ⟨Y, hY, ⟨eY⟩⟩ := h₂
-  refine Functor.map_surjective_of_iso _ eX.symm eY.symm ?_
+  refine CategoryTheory.Functor.map_surjective_of_iso _ eX.symm eY.symm ?_
   refine quotientStackMap_map_surjective φ ?_
   intro g r hr₁ hr₂
   exact harrow X.base X.fiber _ hX (hpull g Y.fiber hY) r hr₁ hr₂
@@ -106,18 +108,19 @@ theorem isEquivalence_mapBase_quotientStackMap {G H : GroupoidInAlgebraicSpaces 
             φ.toGroupoidHom.mapArrows.app (op T) a = b)
     {𝒯 : Type uT} [Category.{vT} 𝒯] {pT : 𝒯 ⥤ BigFppfOver C S hS}
     (q : 𝒯 ⥤ (quotientStack G).obj)
-    (hq : ∀ a : 𝒯, ∃ X : (presheafOfGroupoids
+    (hq : ∀ a : 𝒯, ∃ X : (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G.toGroupoidInFunctors)).obj,
       Good X.base X.fiber ∧ Nonempty (q.obj a ≅ (pointwiseToQuotientStack G).obj X)) :
-    (TwoFibreProductOver.mapBase (pT := pT) (p𝒜 := pT) q q (quotientStackMap φ).toFunctor
+    (CategoryTheory.TwoFibreProductOver.mapBase (pT := pT) (p𝒜 := pT) q q (quotientStackMap φ).toFunctor
       (quotientStackMap φ).w).IsEquivalence := by
   have := faithful_quotientStackMap_of_mono φ hmono
   have hsurj : ∀ a b : 𝒯, Function.Surjective ((quotientStackMap φ).toFunctor.map :
       (q.obj a ⟶ q.obj b) → _) := fun a b =>
     quotientStackMap_map_surjective_of_good φ Good hpull harrow (hq a) (hq b)
-  exact TwoFibreProductOver.isEquivalence_mapBase_of_surjective _
+  exact CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase_of_surjective _
     (fun a b => hsurj a b) (fun a b => hsurj b a)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

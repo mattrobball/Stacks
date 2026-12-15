@@ -37,13 +37,15 @@ is fpqc local on the target (Stacks 0420), so the diagonal of `Y` is a closed im
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The quotient by a closed flat equivalence relation is separated.** Let `j` be an
 equivalence relation of algebraic spaces `R ⟶ U ×_Z U` whose target and source maps are flat
@@ -55,7 +57,7 @@ immersion `W ⟶ T ×_X T`: the diagonal of the quotient base-changes along the 
 `U ⨯ U ⟶ Y ⨯ Y` to `(t, s)`, and closed immersions descend (Stacks 0420). -/
 @[sga "3 VIB 9.2.1" "(ii), special case"]
 theorem isSeparatedOver_quotientSheaf_of_isClosedImmersion
-    (site : BigFppfSite.{u}) (S : Scheme.{u}) (hS : site.Contains S)
+    (site : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : site.Contains S)
     [HasSheafify (BigFppfOver.topology site S hS) (Type u)]
     {Z : (BigFppfOver site S hS)ᵒᵖ ⥤ Type u} {R U : Over Z} (j : PreRelation R U)
     (hR : IsAlgebraicSpace site S hS R.left) (hU : IsAlgebraicSpace site S hS U.left)
@@ -77,17 +79,17 @@ theorem isSeparatedOver_quotientSheaf_of_isClosedImmersion
   -- the quotient map is flat, locally of finite presentation and surjective
   have hπF : IsFlat site S hS π.hom :=
     holdsOnEveryEtaleChart_toQuotientSheaf j hrel hR hU hY
-      (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       Flat.isEtaleLocalOnSourceAndTarget
       (holdsOnEveryEtaleChart_isStableUnderBaseChange site S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         Flat.isEtaleLocalOnSourceAndTarget) htF
   have hπL : IsLocallyOfFinitePresentation site S hS π.hom :=
     holdsOnEveryEtaleChart_toQuotientSheaf j hrel hR hU hY
-      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
       (holdsOnEveryEtaleChart_isStableUnderBaseChange site S hS
-        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget) htL
   have hπS : IsSurjective site S hS π.hom := isSurjective_toQuotientSheaf j
   -- hence so is `π ⨯ π`
@@ -129,7 +131,7 @@ theorem isSeparatedOver_quotientSheaf_of_isClosedImmersion
     AlgebraicSpaces.isPullback_hom site S hS (IsPullback.of_hasPullback π π)
   have hpbR : IsPullback j.target.left j.source.left (toQuotientSheaf j) (toQuotientSheaf j) :=
     (isPullback_toQuotientSheaf j hrel hR.isSheaf hU.isSheaf).flip
-  let e : R.left ≅ (pullback π π).obj := hpbR.isoIsPullback _ _ hpbP
+  let e : R.left ≅ (Limits.pullback π π).obj := hpbR.isoIsPullback _ _ hpbP
   have he₁ : e.hom ≫ (pullback.fst π π).hom = j.target.left :=
     hpbR.isoIsPullback_hom_fst _ _ hpbP
   have he₂ : e.hom ≫ (pullback.snd π π).hom = j.source.left :=
@@ -151,3 +153,4 @@ theorem isSeparatedOver_quotientSheaf_of_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

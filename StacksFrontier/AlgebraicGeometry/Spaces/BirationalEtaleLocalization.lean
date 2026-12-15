@@ -54,15 +54,17 @@ exhibits the induced map of local rings as a stalk map of a morphism which is a 
 * [Stacks Project, Tag 0B4D](https://stacks.math.columbia.edu/tag/0B4D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -78,7 +80,7 @@ private theorem chartEtale_of_isEtale (U : BigFppfOver B S hS)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : yoneda.obj U ⟶ F} (hf : IsEtale B S hS f) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f :=
   presheaf_etale_of_isEtale B S hS hf
 
@@ -140,8 +142,8 @@ private noncomputable def genericStalkFieldPoint
   let G := genericStalkSpec B S hS hY hdenseY hfiniteY y hy
   let P : BigFppfOver B S hS := p.siteObject B S hS (yoneda.obj U)
   let s : B.inclusion.obj P.left ⟶ B.inclusion.obj G.left := by
-    change Spec (.of p.carrier) ⟶ Spec R
-    exact Spec.map (Scheme.stalkClosedPointTo a)
+    change AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec R
+    exact AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a)
   let s' := B.inclusion.preimage s
   let q : G.left ⟶ U.left := B.inclusion.preimage (T.fromSpecStalk z)
   have hqMap : B.inclusion.map q = T.fromSpecStalk z := B.inclusion.map_preimage _
@@ -161,9 +163,9 @@ private noncomputable def genericStalkFieldPoint
       _ = p.toBase := hP
   letI : Field p.carrier := p.field
   have hfactor : s ≫ T.fromSpecStalk z = a := by
-    change Spec.map (Scheme.stalkClosedPointTo a) ≫
+    change AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a) ≫
       T.fromSpecStalk (a (IsLocalRing.closedPoint p.carrier)) = a
-    exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk (R := .of p.carrier) (f := a)
+    exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk (R := .of p.carrier) (f := a)
   have hcompat : B.inclusion.map (s' ≫ G.hom) = B.inclusion.map P.hom := by
     calc
       B.inclusion.map (s' ≫ G.hom) = B.inclusion.map s' ≫ B.inclusion.map G.hom := by
@@ -203,15 +205,15 @@ private theorem pointsMap_genericStalkFieldPoint
   let q : G.left ⟶ U.left := B.inclusion.preimage (T.fromSpecStalk z)
   have hqMap : B.inclusion.map q = T.fromSpecStalk z := B.inclusion.map_preimage _
   let s : B.inclusion.obj P.left ⟶ B.inclusion.obj G.left := by
-    change Spec (.of p.carrier) ⟶ Spec R
+    change AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec R
     let : Field p.carrier := p.field
-    exact Spec.map (Scheme.stalkClosedPointTo a)
+    exact AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a)
   let qOver : G ⟶ U := Over.homMk q rfl
-  have hfactor : Spec.map (Scheme.stalkClosedPointTo a) ≫ T.fromSpecStalk z = a := by
-    change Spec.map (Scheme.stalkClosedPointTo a) ≫
+  have hfactor : AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a) ≫ T.fromSpecStalk z = a := by
+    change AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a) ≫
       T.fromSpecStalk (a (IsLocalRing.closedPoint p.carrier)) = a
     let : Field p.carrier := p.field
-    exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk (R := .of p.carrier) (f := a)
+    exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk (R := .of p.carrier) (f := a)
   have hleft :
       (genericStalkFieldPoint B S hS hY hdenseY hfiniteY y hy).value.left ≫ q =
         p.value.left := by
@@ -257,11 +259,11 @@ private theorem genericStalkFieldPoint_closedPoint
   let G := genericStalkSpec B S hS hF hd hn x hx
   let a := (BigFppfOver.toScheme B S hS).map p.value
   let s : B.inclusion.obj (p.siteObject B S hS (yoneda.obj U)).left ⟶
-      B.inclusion.obj G.left := Spec.map (Scheme.stalkClosedPointTo a)
+      B.inclusion.obj G.left := AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo a)
   change B.inclusion.map (B.inclusion.preimage s) _ = _
   rw [B.inclusion.map_preimage]
-  exact @Spec_closedPoint _ _ _ _ (Scheme.stalkClosedPointTo a)
-    (Scheme.isLocalHom_stalkClosedPointTo (R := .of p.carrier) a)
+  exact @AlgebraicGeometry.Spec_closedPoint _ _ _ _ (AlgebraicGeometry.Scheme.stalkClosedPointTo a)
+    (AlgebraicGeometry.Scheme.isLocalHom_stalkClosedPointTo (R := .of p.carrier) a)
 
 private theorem isIso_pullback_snd_comp {C : Type*} [Category C] [HasPullbacks C]
     {X Y T Z : C} (f : X ⟶ Y) (h : T ⟶ Y) (a : Z ⟶ T)
@@ -299,7 +301,7 @@ private theorem exists_point_pullback
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H)
     (x : points B S hS F) (y : points B S hS G)
     (hxy : pointsMap B S hS F f x = pointsMap B S hS G g y) :
-    ∃ w : points B S hS (pullback f g),
+    ∃ w : points B S hS (Limits.pullback f g),
       pointsMap B S hS _ (pullback.fst f g) w = x ∧
       pointsMap B S hS _ (pullback.snd f g) w = y :=
   exists_point_of_isPullback_presheaf B S hS (IsPullback.of_hasPullback f g) x y hxy
@@ -344,14 +346,14 @@ private theorem lift_open_of_local
     apply schemePoint_eq_of_class_eq
     simpa only [← pointsMap_class, hpA] using hwA
   have : AlgebraicGeometry.IsOpenImmersion (Q.map r) := hj.property_snd f
-  have hrange : (Q.map r).opensRange = ⊤ := hp _ (hpt ▸ Scheme.Hom.mem_opensRange.mpr ⟨_, rfl⟩)
-  have : Surjective (Q.map r) := ⟨by
+  have hrange : (Q.map r).opensRange = ⊤ := hp _ (hpt ▸ AlgebraicGeometry.Scheme.Hom.mem_opensRange.mpr ⟨_, rfl⟩)
+  have : AlgebraicGeometry.Surjective (Q.map r) := ⟨by
     intro x
-    apply Scheme.Hom.mem_opensRange.mp
+    apply AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp
     rw [hrange]
     trivial⟩
   have : IsIso (Q.map r) :=
-    (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, inferInstance⟩
+    (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, inferInstance⟩
   have : IsIso r := isIso_of_reflects_iso r Q
   refine ⟨inv r ≫ hj.1.fst' f, ?_⟩
   rw [Functor.map_comp, Category.assoc, hj.1.map_fst', hj.1.w]
@@ -375,7 +377,7 @@ private theorem isIso_schematicChart_yoneda (V : BigFppfOver B S hS) :
     isAlgebraicSpace_of_iso B S hS e.symm hF
   have htopOpen : IsOpenImmersion B S hS topSub.ι := by
     let P := (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
     exact MorphismProperty.RespectsIso.postcomp P topSub.ι (𝟙 _) (P.id_mem _)
   have : topSub.toFunctor.IsRepresentable := isRepresentable_of_natIso F e.symm
@@ -389,11 +391,11 @@ private theorem isIso_schematicChart_yoneda (V : BigFppfOver B S hS) :
   exact IsIso.comp_isIso' (Iso.isIso_hom _) hι
 
 private theorem exists_lift_fromSpecStalk
-    {Z : Scheme.{u}} (R : CommRingCat.{u}) [IsLocalRing R]
-    (m : Spec R ⟶ Z) (z : Z) (hz : m (IsLocalRing.closedPoint R) = z) :
-    ∃ n : Spec R ⟶ Spec (Z.presheaf.stalk z), n ≫ Z.fromSpecStalk z = m := by
+    {Z : AlgebraicGeometry.Scheme.{u}} (R : CommRingCat.{u}) [IsLocalRing R]
+    (m : AlgebraicGeometry.Spec R ⟶ Z) (z : Z) (hz : m (IsLocalRing.closedPoint R) = z) :
+    ∃ n : AlgebraicGeometry.Spec R ⟶ AlgebraicGeometry.Spec (Z.presheaf.stalk z), n ≫ Z.fromSpecStalk z = m := by
   subst z
-  exact ⟨Spec.map (Scheme.stalkClosedPointTo m), Scheme.Spec_stalkClosedPointTo_fromSpecStalk m⟩
+  exact ⟨AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.stalkClosedPointTo m), AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk m⟩
 
 /-- A morphism of representing objects sends the scheme point of a field-valued point to that of
 another one when their images agree along a monomorphic chart. -/
@@ -412,8 +414,8 @@ private theorem map_schemePoint_eq_of_pointsMap_eq
 
 /-- In a scheme isomorphic to the spectrum of a local ring, every open containing the point
 over the closed point is everything. -/
-theorem eq_top_of_mem_of_iso_spec_closedPoint {X : Scheme.{u}} {R : CommRingCat.{u}}
-    [IsLocalRing R] (e : X ≅ Spec R) {x : X} (hx : e.hom x = IsLocalRing.closedPoint R)
+theorem eq_top_of_mem_of_iso_spec_closedPoint {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    [IsLocalRing R] (e : X ≅ AlgebraicGeometry.Spec R) {x : X} (hx : e.hom x = IsLocalRing.closedPoint R)
     {O : X.Opens} (hO : x ∈ O) : O = ⊤ := by
   have hpre : IsLocalRing.closedPoint R ∈ O.comap e.inv.base.hom := by
     change e.inv (IsLocalRing.closedPoint R) ∈ O
@@ -438,7 +440,7 @@ private theorem exists_factor_genericStalk_of_local
     (hy : letI := pointTopology B S hS Y
       y ∈ genericPoints (points B S hS Y))
     (T : BigFppfOver B S hS) (R : CommRingCat.{u}) [IsLocalRing R]
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
     (p : FieldValuedPoint B S hS (yoneda.obj T))
     (hp : e.hom (schemePoint B S hS T p) = IsLocalRing.closedPoint R)
     (f : yoneda.obj T ⟶ Y)
@@ -495,14 +497,14 @@ private theorem isPullback_inv_snd_fst {C : Type*} [Category C] [HasPullbacks C]
   · simp
 
 private theorem isIso_stalkMap_of_isPullback_fromSpecStalk
-    {C D : Scheme} (r : C ⟶ D) (z : C)
-    (t : Spec (D.presheaf.stalk (r z)) ⟶ C)
+    {C D : AlgebraicGeometry.Scheme} (r : C ⟶ D) (z : C)
+    (t : AlgebraicGeometry.Spec (D.presheaf.stalk (r z)) ⟶ C)
     (ht : t (IsLocalRing.closedPoint (D.presheaf.stalk (r z))) = z)
     (sq : IsPullback t (𝟙 _) r (D.fromSpecStalk (r z))) : IsIso (r.stalkMap z) := by
-  let a := Spec.map (r.stalkMap z)
+  let a := AlgebraicGeometry.Spec.map (r.stalkMap z)
   have ha : a ≫ t = C.fromSpecStalk z := by
     have hcomm : C.fromSpecStalk z ≫ r = a ≫ D.fromSpecStalk (r z) :=
-      (Scheme.SpecMap_stalkMap_fromSpecStalk r).symm
+      (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk r).symm
     have h₁ := sq.lift_fst _ _ hcomm
     have h₂ := sq.lift_snd _ _ hcomm
     simpa using h₂ ▸ h₁
@@ -512,16 +514,16 @@ private theorem isIso_stalkMap_of_isPullback_fromSpecStalk
     simpa only [Category.assoc, hn, Category.id_comp] using ha
   have hna : n ≫ a = 𝟙 _ := by
     apply (cancel_mono (D.fromSpecStalk (r z))).mp
-    rw [Category.assoc, Scheme.SpecMap_stalkMap_fromSpecStalk, ← Category.assoc, hn]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk, ← Category.assoc, hn]
     simpa using sq.w
   have haIso : IsIso a := ⟨⟨n, han, hna⟩⟩
-  have : IsIso (Scheme.Spec.map (r.stalkMap z).op) := haIso
-  have hi : IsIso (r.stalkMap z).op := isIso_of_reflects_iso (r.stalkMap z).op Scheme.Spec
+  have : IsIso (AlgebraicGeometry.Scheme.Spec.map (r.stalkMap z).op) := haIso
+  have hi : IsIso (r.stalkMap z).op := isIso_of_reflects_iso (r.stalkMap z).op AlgebraicGeometry.Scheme.Spec
   exact @isIso_unop _ _ _ _ (r.stalkMap z).op hi
 
 private theorem isIso_stalkMap_of_isPullback_fromSpecStalk_at
-    {C D : Scheme.{u}} (r : C ⟶ D) (z : C) (zD : D) (hzD : r z = zD)
-    (t : Spec (D.presheaf.stalk zD) ⟶ C)
+    {C D : AlgebraicGeometry.Scheme.{u}} (r : C ⟶ D) (z : C) (zD : D) (hzD : r z = zD)
+    (t : AlgebraicGeometry.Spec (D.presheaf.stalk zD) ⟶ C)
     (ht : t (IsLocalRing.closedPoint (D.presheaf.stalk zD)) = z)
     (sq : IsPullback t (𝟙 _) r (D.fromSpecStalk zD)) : IsIso (r.stalkMap z) := by
   subst zD
@@ -564,7 +566,7 @@ theorem isDecentSpace_pullback_of_isEtale
     (hdecentX : IsDecentSpace B S hS X)
     (V : BigFppfOver B S hS)
     (f : X ⟶ Y) (g : yoneda.obj V ⟶ Y) (hg : IsEtale B S hS g) :
-    IsDecentSpace B S hS (pullback f g) :=
+    IsDecentSpace B S hS (Limits.pullback f g) :=
   isDecentSpace_of_isEtale B S hS (pullback.fst f g)
     (isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS V) hY) hX
     (isEtale_pullback_fst B S hS hX (isAlgebraicSpace_yoneda B S hS V) hY f g hg) hdecentX
@@ -577,7 +579,7 @@ theorem finite_irreducibleComponents_of_isEtale_of_isAffine
     (hdecentY : IsDecentSpace B S hS Y)
     (hfiniteY : (letI := pointTopology B S hS Y
       (irreducibleComponents (points B S hS Y)).Finite))
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (g : yoneda.obj V ⟶ Y) (hg : IsEtale B S hS g) :
     letI := pointTopology B S hS (yoneda.obj V)
     (irreducibleComponents (points B S hS (yoneda.obj V))).Finite := by
@@ -630,12 +632,12 @@ theorem pointsMap_pullback_snd_mem_genericPoints
       (irreducibleComponents (points B S hS Y)).Finite))
     (f : X ⟶ Y)
     (hf : IsBirational B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY f)
-    (g : V ⟶ Y) (hg : IsEtale B S hS g) (w : points B S hS (pullback f g))
-    (hw : letI := pointTopology B S hS (pullback f g)
-      w ∈ genericPoints (points B S hS (pullback f g))) :
+    (g : V ⟶ Y) (hg : IsEtale B S hS g) (w : points B S hS (Limits.pullback f g))
+    (hw : letI := pointTopology B S hS (Limits.pullback f g)
+      w ∈ genericPoints (points B S hS (Limits.pullback f g))) :
     letI := pointTopology B S hS V
     pointsMap B S hS _ (pullback.snd f g) w ∈ genericPoints (points B S hS V) := by
-  let W := pullback f g
+  let W := Limits.pullback f g
   let p := pullback.fst f g
   let q := pullback.snd f g
   let : TopologicalSpace (points B S hS X) := pointTopology B S hS X
@@ -667,14 +669,14 @@ private theorem bijOn_genericPoints_pullback_snd
     (f : X ⟶ Y)
     (hf : IsBirational B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY f)
     (g : V ⟶ Y) (hg : IsEtale B S hS g) :
-    letI := pointTopology B S hS (pullback f g)
+    letI := pointTopology B S hS (Limits.pullback f g)
     letI := pointTopology B S hS V
     Set.BijOn (pointsMap B S hS _ (pullback.snd f g))
-      (genericPoints (points B S hS (pullback f g)))
+      (genericPoints (points B S hS (Limits.pullback f g)))
       (genericPoints (points B S hS V)) := by
   classical
   have hdenseY := hasDenseRepresentableOpenSubspace_of_isDecentSpace B S hS hY hdecentY
-  let W := pullback f g
+  let W := Limits.pullback f g
   let hW : IsAlgebraicSpace B S hS W := isAlgebraicSpace_pullback B S hS f g hX hV hY
   let : TopologicalSpace (points B S hS W) := pointTopology B S hS W
   let : TopologicalSpace (points B S hS X) := pointTopology B S hS X
@@ -736,11 +738,11 @@ theorem finite_irreducibleComponents_pullback_of_isEtale
       (irreducibleComponents (points B S hS Y)).Finite))
     (f : X ⟶ Y)
     (hf : IsBirational B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY f)
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (g : yoneda.obj V ⟶ Y) (hg : IsEtale B S hS g) :
-    letI := pointTopology B S hS (pullback f g)
-    (irreducibleComponents (points B S hS (pullback f g))).Finite := by
-  let W := pullback f g
+    letI := pointTopology B S hS (Limits.pullback f g)
+    (irreducibleComponents (points B S hS (Limits.pullback f g))).Finite := by
+  let W := Limits.pullback f g
   let hW := isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS V) hY
   let := pointTopology B S hS W
   let := pointTopology B S hS (yoneda.obj V)
@@ -955,7 +957,7 @@ theorem isBirational_pullback_snd_of_isEtale
       (irreducibleComponents (points B S hS Y)).Finite))
     (f : X ⟶ Y)
     (hf : IsBirational B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY f)
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (g : yoneda.obj V ⟶ Y) (hg : IsEtale B S hS g) :
     IsBirational B S hS
       (isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS V) hY)
@@ -967,7 +969,7 @@ theorem isBirational_pullback_snd_of_isEtale
       (finite_irreducibleComponents_of_isEtale_of_isAffine B S hS hY hdecentY hfiniteY V g hg)
       (pullback.snd f g) := by
   classical
-  let W := pullback f g
+  let W := Limits.pullback f g
   let hV := isAlgebraicSpace_yoneda B S hS V
   let hW := isAlgebraicSpace_pullback B S hS f g hX hV hY
   let hdW := isDecentSpace_pullback_of_isEtale B S hS hX hY hdecentX V f g hg
@@ -1007,3 +1009,4 @@ theorem isBirational_pullback_snd_of_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

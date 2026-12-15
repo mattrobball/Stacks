@@ -25,15 +25,17 @@ of a set `Ω` of points of `|𝒳|`: if every point of `|T₂|` is a specializat
 * [Stacks Project, Tag 0E86](https://stacks.math.columbia.edu/tag/0E86)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) {V : BigFppfOver B S hS}
   (z : BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.val.obj)
   (hz : z ⋙ 𝒳.val.val.p = Over.map V.hom)
@@ -144,3 +146,4 @@ end ObjectSpecialization
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

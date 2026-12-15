@@ -43,9 +43,10 @@ and `δ` is a product of nonzero `ρ_i × ρ_i` minors over the finitely many de
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u v
 
-open CategoryTheory Stacks.CokernelRank
+open _root_.CategoryTheory Stacks.CokernelRank
 
 namespace BoundedComplex
 
@@ -196,3 +197,4 @@ theorem exists_isFiniteLocallyFreeOfRank_homology_of_isLocalization_away [IsDoma
   · rw [minorIdeal_baseChange_d, hρ' i, Ideal.map_bot]
 
 end BoundedComplex
+end Stacks

@@ -32,6 +32,7 @@ between abelian categories commutes with homology on derived categories.
   preserves the vanishing of `Hʲ` of an object of the derived category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -39,6 +40,7 @@ open CategoryTheory Category Limits
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w₁} C]
 
@@ -46,33 +48,34 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{w�
 is isomorphic to its degree-`n` homology, placed in degree `n`. -/
 public theorem nonempty_iso_singleFunctor_homologyFunctor
     (X : DerivedCategory C) (n : ℤ) [X.IsGE n] [X.IsLE n] :
-    Nonempty (X ≅ (singleFunctor C n).obj ((homologyFunctor C n).obj X)) := by
+    Nonempty (X ≅ (_root_.DerivedCategory.singleFunctor C n).obj ((_root_.DerivedCategory.homologyFunctor C n).obj X)) := by
   obtain ⟨Y, ⟨e⟩⟩ := X.exists_iso_singleFunctor_obj_of_isGE_of_isLE n
-  exact ⟨e ≪≫ (singleFunctor C n).mapIso
-    (((singleFunctorCompHomologyFunctorIso C n).app Y).symm ≪≫ (homologyFunctor C n).mapIso e.symm)⟩
+  exact ⟨e ≪≫ (_root_.DerivedCategory.singleFunctor C n).mapIso
+    (((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C n).app Y).symm ≪≫ (_root_.DerivedCategory.homologyFunctor C n).mapIso e.symm)⟩
 
 /-- An object of the derived category whose homology vanishes in every degree other than `n` is
 isomorphic to its degree-`n` homology, placed in degree `n`. -/
 public theorem nonempty_iso_singleFunctor_homologyFunctor_of_isZero
     (X : DerivedCategory C) (n : ℤ)
-    (hX : ∀ j : ℤ, j ≠ n → IsZero ((homologyFunctor C j).obj X)) :
-    Nonempty (X ≅ (singleFunctor C n).obj ((homologyFunctor C n).obj X)) := by
+    (hX : ∀ j : ℤ, j ≠ n → IsZero ((_root_.DerivedCategory.homologyFunctor C j).obj X)) :
+    Nonempty (X ≅ (_root_.DerivedCategory.singleFunctor C n).obj ((_root_.DerivedCategory.homologyFunctor C n).obj X)) := by
   have : X.IsGE n := (X.isGE_iff n).2 fun j hj ↦ hX j hj.ne
   have : X.IsLE n := (X.isLE_iff n).2 fun j hj ↦ hX j hj.ne'
-  exact X.nonempty_iso_singleFunctor_homologyFunctor n
+  exact (nonempty_iso_singleFunctor_homologyFunctor X n)
 
 /-- The homology functor on the derived category lifts the homology functor on cochain complexes
 through the localization functor `DerivedCategory.Q`. -/
 public instance liftingHomologyFunctor (j : ℤ) :
-    Localization.Lifting (Q (C := C))
+    Localization.Lifting (_root_.DerivedCategory.Q (C := C))
       (HomologicalComplex.quasiIso C (ComplexShape.up ℤ))
       (HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) j)
-      (homologyFunctor C j) :=
-  ⟨homologyFunctorFactors C j⟩
+      (_root_.DerivedCategory.homologyFunctor C j) :=
+  ⟨_root_.DerivedCategory.homologyFunctorFactors C j⟩
 
 end DerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCategory.{w₁} C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Abelian C₂] [HasDerivedCategory.{w₂} C₂]
@@ -96,9 +99,9 @@ public def mapDerivedCategoryHomologyFunctorIso (j : ℤ) :
     ((F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q) ⋙
       DerivedCategory.homologyFunctor C₂ j)
     (HomologicalComplex.homologyFunctor C₁ (ComplexShape.up ℤ) j ⋙ F) _ _
-    (associator _ _ _ ≪≫
-      isoWhiskerLeft _ (DerivedCategory.homologyFunctorFactors C₂ j) ≪≫
-      F.mapHomologicalComplexHomologyFunctorIso j)
+    (Functor.associator _ _ _ ≪≫
+      Functor.isoWhiskerLeft _ (DerivedCategory.homologyFunctorFactors C₂ j) ≪≫
+      (Functor.mapHomologicalComplexHomologyFunctorIso F j))
 
 /-- For an exact functor `F`, if `Hʲ(X)` vanishes for an object `X` of the derived category, then
 so does `Hʲ(F.mapDerivedCategory.obj X)`. -/
@@ -106,8 +109,9 @@ public theorem isZero_homologyFunctor_mapDerivedCategory_obj
     (X : DerivedCategory C₁) (j : ℤ)
     (hX : IsZero ((DerivedCategory.homologyFunctor C₁ j).obj X)) :
     IsZero ((DerivedCategory.homologyFunctor C₂ j).obj (F.mapDerivedCategory.obj X)) :=
-  IsZero.of_iso (F.map_isZero hX) ((F.mapDerivedCategoryHomologyFunctorIso j).app X)
+  IsZero.of_iso (F.map_isZero hX) (((Functor.mapDerivedCategoryHomologyFunctorIso F j)).app X)
 
 end CategoryTheory.Functor
 
 end
+end Stacks

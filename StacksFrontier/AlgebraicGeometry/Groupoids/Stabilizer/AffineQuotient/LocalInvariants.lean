@@ -14,10 +14,11 @@ invariant ring, a basis of the object ring (Tag 03C8) making the comparison map 
 This is the core of the argument for Tag 03BM.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 noncomputable section
 
@@ -52,7 +53,7 @@ private lemma local_rank_iso_of_local_generators
 
 private lemma scheme_modules_rank_of_card_rank {X : Scheme.{u}} (M : X.Modules) (r : ℕ)
     [h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
-    M.IsFiniteLocallyFreeOfRank r := by
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank M r) := by
   intro x
   obtain ⟨q, hfree, hrank⟩ := h.exists_isFiniteLocallyFreeOfRankData
   obtain ⟨i, hi⟩ :=
@@ -716,3 +717,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

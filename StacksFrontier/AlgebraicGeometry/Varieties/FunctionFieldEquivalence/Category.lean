@@ -26,6 +26,7 @@ finite generation as a field extension rather than as an algebra.
 * [Stacks Project, Tag 0BXN](https://stacks.math.columbia.edu/tag/0BXN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -33,20 +34,21 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A variety over `k`, including its structure morphism to `Spec k`. -/
 structure Variety (k : Type u) [Field k] where
   /-- The underlying scheme. -/
-  toScheme : Scheme.{u}
+  toScheme : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to the spectrum of the base field. -/
-  structureMap : toScheme ⟶ Spec (.of k)
+  structureMap : toScheme ⟶ AlgebraicGeometry.Spec (.of k)
   /-- The variety hypotheses on the structure morphism. -/
   [isVariety : IsVariety k structureMap]
 
 attribute [instance] Variety.isVariety
 
 /-- A variety over `k` is a scheme over `Spec k` via its structure morphism. -/
-instance {k : Type u} [Field k] (X : Variety k) : X.toScheme.Over (Spec (.of k)) where
+instance {k : Type u} [Field k] (X : Variety k) : X.toScheme.Over (AlgebraicGeometry.Spec (.of k)) where
   hom := X.structureMap
 
 /-- A dominant rational map of varieties over `k`. -/
@@ -74,15 +76,15 @@ lemma Variety.Hom.ext {k : Type u} [Field k] {X Y : Variety k} (f g : X.Hom Y)
 noncomputable instance {k : Type u} [Field k] : Category (Variety k) where
   Hom := Variety.Hom
   id X :=
-    { toRationalMap := Scheme.RationalMap.id X.toScheme
-      isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Category.id_comp X.structureMap), rfl⟩ }
+    { toRationalMap := AlgebraicGeometry.Scheme.RationalMap.id X.toScheme
+      isOver := ⟨_, AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap (Category.id_comp X.structureMap), rfl⟩ }
   comp f g :=
     { toRationalMap := f.toRationalMap.comp g.toRationalMap
-      isOver := Scheme.RationalMap.isOver_comp _ f.isOver _ g.isOver }
-  id_comp f := Variety.Hom.ext _ _ (Scheme.RationalMap.id_comp f.toRationalMap)
-  comp_id f := Variety.Hom.ext _ _ (Scheme.RationalMap.comp_id f.toRationalMap)
+      isOver := AlgebraicGeometry.Scheme.RationalMap.isOver_comp _ f.isOver _ g.isOver }
+  id_comp f := Variety.Hom.ext _ _ (AlgebraicGeometry.Scheme.RationalMap.id_comp f.toRationalMap)
+  comp_id f := Variety.Hom.ext _ _ (AlgebraicGeometry.Scheme.RationalMap.comp_id f.toRationalMap)
   assoc f g h := Variety.Hom.ext _ _
-    (Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
+    (AlgebraicGeometry.Scheme.RationalMap.comp_assoc f.toRationalMap g.toRationalMap h.toRationalMap)
 
 /-- The category of finitely generated field extensions of `k` and `k`-algebra maps. -/
 abbrev FinitelyGeneratedFieldExtension (k : Type u) [Field k] :=
@@ -92,3 +94,4 @@ abbrev FinitelyGeneratedFieldExtension (k : Type u) [Field k] :=
 end AlgebraicGeometry
 
 end
+end Stacks

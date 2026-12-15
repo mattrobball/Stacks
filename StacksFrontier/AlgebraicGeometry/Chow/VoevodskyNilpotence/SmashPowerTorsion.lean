@@ -59,7 +59,7 @@ relation is `Stacks.SheafOfModules.pullbackPicardClass_normInvertible_symmetricP
 projections). -/
 theorem isOfFinAddOrder_smashPointDifference_of_isOfFinAddOrder_normChern (k : Type u) [Field k]
     [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f]
-    [IsVariety k f] (hdim : topologicalKrullDim X = 1) [IsNoetherian X] (A : X.Modules)
+    [AlgebraicGeometry.IsVariety k f] (hdim : topologicalKrullDim X = 1) [AlgebraicGeometry.IsNoetherian X] (A : X.Modules)
     [Stacks.Ample.IsInvertibleModule X A] (hA : Stacks.Ample.IsAmple X A)
     (x x' : (fieldChowSituation k).S ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _)
     (L : X.Modules)

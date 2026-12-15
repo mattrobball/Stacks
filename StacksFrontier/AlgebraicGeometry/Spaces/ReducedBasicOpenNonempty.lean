@@ -16,6 +16,7 @@ This is a statement about schemes alone; it lives in `AlgebraicGeometry` rather 
 have to import each other's closures to get it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -23,14 +24,16 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The non-vanishing locus of a nonzero global regular function on a reduced scheme is
 nonempty. -/
-public theorem nonempty_basicOpen_of_ne_zero (Y : Scheme.{u}) [IsReduced Y] {r : Γ(Y, ⊤)}
+public theorem nonempty_basicOpen_of_ne_zero (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced Y] {r : Γ(Y, ⊤)}
     (hr : r ≠ 0) : ((Y.basicOpen r : Y.Opens) : Set Y).Nonempty := by
   by_contra hn
-  exact hr (eq_zero_of_basicOpen_eq_bot r ((Opens.not_nonempty_iff_eq_bot _).mp hn))
+  exact hr (AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot r ((Opens.not_nonempty_iff_eq_bot _).mp hn))
 
 end AlgebraicGeometry
 
 end
+end Stacks

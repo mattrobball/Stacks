@@ -42,9 +42,11 @@ needs.
 * [Stacks Project, Tag 02QD](https://stacks.math.columbia.edu/tag/02QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w
 
@@ -272,3 +274,4 @@ theorem length_quotient_eq_add_of_isFiniteLength_map_mkQ {R : Type u} {M : Type 
 end Module.FiniteLength
 
 end
+end Stacks

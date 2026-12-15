@@ -24,9 +24,10 @@ sheaves of modules `a^*` is restriction along the localization functor `j_total`
   that restriction applied to complexes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -214,3 +215,4 @@ def derivedPullbackIsoTotalRestriction :
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

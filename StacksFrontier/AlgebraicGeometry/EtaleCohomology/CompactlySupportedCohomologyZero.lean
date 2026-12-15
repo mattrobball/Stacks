@@ -160,30 +160,30 @@ Grothendieck's axiom AB4. -/
 theorem mono_etaleModuleLan_map_app
     {F F' : (U.Etale)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} Λ} (α : F ⟶ F') (hα : Mono α)
     (V : X.Etale) :
-    Mono (((smallEtaleCompose j).op.lan.map α).app (op V)) := by
+    Mono (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.map α).app (op V)) := by
   have hnat : (extensionByZeroPresheafSectionIso j F V).hom ≫
-      ((smallEtaleCompose j).op.lan.map α).app (op V) =
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.map α).app (op V) =
         Limits.Sigma.map
-          (g := fun φ : V ⟶ smallEtaleSource j => F.obj (op (sourceDescend j φ)))
-          (f := fun φ : V ⟶ smallEtaleSource j => F'.obj (op (sourceDescend j φ)))
-          (fun φ => α.app (op (sourceDescend j φ))) ≫
+          (g := fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))
+          (f := fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F'.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))
+          (fun φ => α.app (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ))) ≫
         (extensionByZeroPresheafSectionIso j F' V).hom := by
     refine Limits.Sigma.hom_ext _ _ fun φ => ?_
     have hι : ∀ (H : (U.Etale)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} Λ),
         Limits.Sigma.ι
-          (fun ψ : V ⟶ smallEtaleSource j => H.obj (op (sourceDescend j ψ))) φ ≫
+          (fun ψ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => H.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j ψ))) φ ≫
           (extensionByZeroPresheafSectionIso j H V).hom = extensionByZeroSummandInclusion j H φ :=
       fun H => Limits.Sigma.ι_comp_desc (fun ψ => extensionByZeroSummandInclusion j H ψ) φ
     rw [← Category.assoc, hι, extensionByZeroSummandInclusion_naturality, ← hι F',
       Limits.Sigma.ι_map_assoc]
   have hσ : Mono (Limits.Sigma.map
-      (g := fun φ : V ⟶ smallEtaleSource j => F.obj (op (sourceDescend j φ)))
-      (f := fun φ : V ⟶ smallEtaleSource j => F'.obj (op (sourceDescend j φ)))
-      (fun φ => α.app (op (sourceDescend j φ)))) :=
+      (g := fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))
+      (f := fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F'.obj (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))
+      (fun φ => α.app (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))) :=
     Stacks.Sites.OverModules.mono_sigmaMap.{u, r, max (u + 1) r} _ fun φ =>
-      (NatTrans.mono_iff_mono_app α).1 hα (op (sourceDescend j φ))
+      (NatTrans.mono_iff_mono_app α).1 hα (op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ))
   have : Mono ((extensionByZeroPresheafSectionIso j F V).hom ≫
-      ((smallEtaleCompose j).op.lan.map α).app (op V)) := by
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.map α).app (op V)) := by
     rw [hnat]
     infer_instance
   exact (mono_comp_iff_of_isIso _ _).1 this
@@ -191,11 +191,11 @@ theorem mono_etaleModuleLan_map_app
 /-- The left Kan extension along composition with `j` preserves monomorphisms of presheaves of
 `Λ`-modules. -/
 instance etaleModuleLan_preservesMonomorphisms :
-    Functor.PreservesMonomorphisms ((smallEtaleCompose j).op.lan :
+    Functor.PreservesMonomorphisms ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan :
       ((U.Etale)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} Λ) ⥤
         ((X.Etale)ᵒᵖ ⥤ ModuleCat.{max (u + 1) r} Λ)) where
   preserves {_ _} α hα :=
-    have happ : ∀ W, Mono (((smallEtaleCompose j).op.lan.map α).app W) := fun W =>
+    have happ : ∀ W, Mono (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.map α).app W) := fun W =>
       mono_etaleModuleLan_map_app j Λ α hα W.unop
     @NatTrans.mono_of_mono_app _ _ _ _ _ _ _ happ
 
@@ -206,7 +206,7 @@ instance etaleModuleExtensionByZero_preservesMonomorphisms :
     Functor.PreservesMonomorphisms (etaleModuleExtensionByZero.{u, r} Λ j) := by
   change Functor.PreservesMonomorphisms
     (sheafToPresheaf U.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ) ⋙
-      (smallEtaleCompose j).op.lan ⋙
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan ⋙
         presheafToSheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ))
   infer_instance
 
@@ -261,7 +261,7 @@ used.  Tag 0GK1 itself is
 @[stacks 0GK1 "the Definition 0GJZ side only: H^0_c(X, F) is H^0 of the extension by zero on a \
 compactification"]
 theorem nonempty_compactlySupportedCohomologyGroup_zero_iso
-    (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
     (F : EtaleModules.{u, r} Λ X) :
     Nonempty ((compactlySupportedCohomologyGroup.{u, r} k f j Λ 0).obj
         ((DerivedCategory.Plus.singleFunctor (EtaleModules.{u, r} Λ X) 0).obj F) ≅

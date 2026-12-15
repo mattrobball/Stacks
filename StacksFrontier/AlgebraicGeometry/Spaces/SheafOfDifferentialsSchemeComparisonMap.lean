@@ -72,15 +72,17 @@ Stacks 03LC (1) — natural in the module, hence silent about a morphism out of 
 * [Stacks Project, Tag 04CU](https://stacks.math.columbia.edu/tag/04CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section SchemeComparison
 
@@ -91,7 +93,7 @@ of schemes of the site over the identity of the target**, `ψ^*Ω_{V/W} ⟶ Ω_{
 is spelled as the composite of the morphisms of schemes underlying `ψ` and `χ`, which is the
 morphism of schemes underlying `ψ ≫ χ`. -/
 abbrev schemeChartDifferentialsMap (ψ : U ⟶ V) (χ : V ⟶ W) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map ψ)).obj
         (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map χ)) ⟶
       Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map (ψ ≫ χ)) :=
   Scheme.Hom.relativeDifferentialsMap ((BigFppfOver.toScheme B S hS).map ψ)
@@ -215,3 +217,4 @@ end SchemeComparison
 end AlgebraicGeometry.Space
 
 end
+end Stacks

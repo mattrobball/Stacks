@@ -51,7 +51,8 @@ being a `d`-th root of one, and `d` is invertible in `ℚ`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 namespace AlgebraicGeometry
 
@@ -389,3 +390,4 @@ theorem specializedFiberRing_mem_universalQuasiFiniteOpen
   exact (quasiFiniteAt_tfae f b).out 2 1 |>.mp hi
 
 end AlgebraicGeometry
+end Stacks

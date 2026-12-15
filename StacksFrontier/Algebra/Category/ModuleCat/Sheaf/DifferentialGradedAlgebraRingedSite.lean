@@ -145,8 +145,8 @@ the sheaf of differential graded algebras `f_*A` of
 direct image of that of `A` degreewise and whose differential is `f_*d`; on a homomorphism it is
 the direct image degreewise. -/
 noncomputable def pushforwardAlgebraFunctor :
-    SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp) ⥤
-      SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp) :=
+    SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp) ⥤
+      SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   SheafOfModules.DifferentialGradedAlgebra.pushforwardDifferentialGradedAlgebra
     (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)) hP hO
 
@@ -154,7 +154,7 @@ noncomputable def pushforwardAlgebraFunctor :
 `Stacks.DifferentialGradedPullbackConstruction.pushforwardAlgebra α hO hP A`. -/
 @[simp]
 theorem pushforwardAlgebraFunctor_obj
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) :
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
     (pushforwardAlgebraFunctor α hO hP).obj A = pushforwardAlgebra α hO hP A :=
   rfl
 
@@ -162,7 +162,7 @@ theorem pushforwardAlgebraFunctor_obj
 algebras is the direct image of the degree `n` component of `φ`. -/
 @[simp]
 theorem pushforwardAlgebraFunctor_map_f
-    {A B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)} (φ : A ⟶ B)
+    {A B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)} (φ : A ⟶ B)
     (n : ℤ) :
     ((pushforwardAlgebraFunctor α hO hP).map φ).toHomologicalComplex.f n =
       (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).map
@@ -173,7 +173,7 @@ theorem pushforwardAlgebraFunctor_map_f
 sense of the functoriality of sheaves of graded algebras: its homogeneous pieces are the direct
 images of those of `A`. -/
 theorem pushforwardAlgebraFunctor_obj_toGradedAlgebra
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) :
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
     ((pushforwardAlgebraFunctor α hO hP).obj A).toGradedAlgebra =
       SheafOfModules.GradedAlgebra.transport
         (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)) A.toGradedAlgebra hP hO :=
@@ -182,7 +182,7 @@ theorem pushforwardAlgebraFunctor_obj_toGradedAlgebra
 /-- The underlying sheaf of graded algebras of `f^*B` is the inverse image of that of `B` in the
 sense of the functoriality of sheaves of graded algebras. -/
 theorem inverseImageAlgebraFunctor_obj_toGradedAlgebra
-    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)) :
+    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     ((inverseImageAlgebraFunctor α hO hP).obj B).toGradedAlgebra =
       SheafOfModules.GradedAlgebra.transport
         (inverseImageModules α hO hP) B.toGradedAlgebra hO hP :=
@@ -201,8 +201,8 @@ noncomputable def inverseImagePushforwardAlgebraAdjunction :
 `Stacks.DifferentialGradedPullbackConstruction.structureMapEquiv`: a homomorphism `f^*B ⟶ A` of
 sheaves of differential graded algebras is a homomorphism `B ⟶ f_*A`. -/
 theorem inverseImagePushforwardAlgebraAdjunction_homEquiv
-    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp))
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) :
+    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
     (inverseImagePushforwardAlgebraAdjunction α hO hP).homEquiv B A =
       structureMapEquiv α hO hP B A :=
   congrFun (congrFun
@@ -219,12 +219,12 @@ namespace AlgebraicGeometry.RingedSite.Hom
 
 open Stacks.DifferentialGradedRingedSite
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} (f : Stacks.AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- The structure map `f^♯ : O_Y ⟶ f_*O_X` of a morphism of ringed sites, read as a morphism of
 the underlying presheaves of commutative rings, which is the datum the inverse image and direct
 image of sheaves of modules consume. -/
-def structureMapPresheaf : Y.O.obj ⟶ f.u.op ⋙ X.O.obj :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf : Y.O.obj ⟶ f.u.op ⋙ X.O.obj :=
   f.fsharp.hom
 
 section
@@ -241,7 +241,7 @@ variable [RepresentablyFlat f.u] [f.u.Final]
   (hX : Presheaf.IsSheaf X.J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf X.O.obj))
   [(SheafOfModules.pushforward.{u}
-    (Stacks.PullbackMonoidalSite.sheafRingHom (structureMapPresheaf f) hY hX)).IsRightAdjoint]
+    (Stacks.PullbackMonoidalSite.sheafRingHom (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX)).IsRightAdjoint]
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 attribute [local instance] Stacks.DifferentialGradedInverseImage.inverseImageMonoidal
@@ -253,61 +253,61 @@ sites.** Its underlying sheaf of graded algebras is the direct image of that of 
 differential is `f_*d`; this is part (1) of the functoriality of sheaves of differential graded
 algebras. -/
 @[stacks 0FRG "part (1) at a morphism of ringed sites: `(f_*A, f_*d)`, functorially"]
-noncomputable def dgaPushforward :
-    SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat X.J X.O) ⥤
-      SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat Y.J Y.O) :=
-  pushforwardAlgebraFunctor (structureMapPresheaf f) hY hX
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward :
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O) ⥤
+      Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O) :=
+  pushforwardAlgebraFunctor (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX
 
 /-- **The inverse image of a sheaf of differential graded algebras along a morphism of ringed
 sites.** Its underlying sheaf of graded algebras is the inverse image of that of `B` and its
 differential is `f^*d`; this is part (2) of the functoriality of sheaves of differential graded
 algebras. -/
 @[stacks 0FRG "part (2) at a morphism of ringed sites: `(f^*B, f^*d)`, functorially"]
-noncomputable def dgaPullback :
-    SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat Y.J Y.O) ⥤
-      SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat X.J X.O) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback :
+    Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O) ⥤
+      Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O) :=
   Stacks.DifferentialGradedInverseImage.inverseImageAlgebraFunctor
-    (structureMapPresheaf f) hY hX
+    (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX
 
 /-- The direct image of `A` along a morphism of ringed sites is the sheaf of differential graded
 algebras `Stacks.DifferentialGradedPullbackConstruction.pushforwardAlgebra` of `A`. -/
 @[simp]
-theorem dgaPushforward_obj
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat X.J X.O)) :
-    (dgaPushforward f hY hX).obj A =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward_obj
+    (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O)) :
+    (Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward f hY hX).obj A =
       Stacks.DifferentialGradedPullbackConstruction.pushforwardAlgebra
-        (structureMapPresheaf f) hY hX A :=
+        (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX A :=
   rfl
 
 /-- The inverse image of `B` along a morphism of ringed sites is the sheaf of differential graded
 algebras `Stacks.DifferentialGradedInverseImage.inverseImageAlgebra` of `B`. -/
 @[simp]
-theorem dgaPullback_obj
-    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat Y.J Y.O)) :
-    (dgaPullback f hY hX).obj B =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback_obj
+    (B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O)) :
+    (Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback f hY hX).obj B =
       Stacks.DifferentialGradedInverseImage.inverseImageAlgebra
-        (structureMapPresheaf f) hY hX B :=
+        (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX B :=
   rfl
 
 /-- **The differential of `f_*A` is `f_*d`**: its cochain complex is the direct image of the
 cochain complex of `A` degreewise. -/
 @[stacks 0FRG "part (1) at a morphism of ringed sites: `(f_*A, f_*d)`, functorially"]
-theorem dgaPushforward_obj_complex
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat X.J X.O)) :
-    ((dgaPushforward f hY hX).obj A).complex =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward_obj_complex
+    (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O)) :
+    ((Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward f hY hX).obj A).complex =
       ((SheafOfModules.pushforward.{u} (Stacks.DifferentialGradedInverseImage.inverseImageRingHom
-            (structureMapPresheaf f) hY hX)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+            (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX)).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         A.complex :=
   rfl
 
 /-- **The differential of `f^*B` is `f^*d`**: its cochain complex is the inverse image of the
 cochain complex of `B` degreewise. -/
 @[stacks 0FRG "part (2) at a morphism of ringed sites: `(f^*B, f^*d)`, functorially"]
-theorem dgaPullback_obj_complex
-    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat Y.J Y.O)) :
-    ((dgaPullback f hY hX).obj B).complex =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback_obj_complex
+    (B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O)) :
+    ((Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback f hY hX).obj B).complex =
       ((Stacks.DifferentialGradedInverseImage.inverseImageModules
-          (structureMapPresheaf f) hY hX).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+          (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         B.complex :=
   rfl
 
@@ -315,52 +315,52 @@ theorem dgaPullback_obj_complex
 the sense of the functoriality of sheaves of graded algebras: so `f_*A` really is the sheaf of
 graded algebras of that remark, equipped with the differential `f_*d`. -/
 @[stacks 0FRG "part (1) at a morphism of ringed sites: `(f_*A, f_*d)`, functorially"]
-theorem dgaPushforward_obj_toGradedAlgebra
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat X.J X.O)) :
-    ((dgaPushforward f hY hX).obj A).toGradedAlgebra =
-      SheafOfModules.GradedAlgebra.transport
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward_obj_toGradedAlgebra
+    (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O)) :
+    ((Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward f hY hX).obj A).toGradedAlgebra =
+      Stacks.SheafOfModules.GradedAlgebra.transport
         (SheafOfModules.pushforward.{u} (Stacks.DifferentialGradedInverseImage.inverseImageRingHom
-          (structureMapPresheaf f) hY hX)) A.toGradedAlgebra hX hY :=
-  pushforwardAlgebraFunctor_obj_toGradedAlgebra (structureMapPresheaf f) hY hX A
+          (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX)) A.toGradedAlgebra hX hY :=
+  pushforwardAlgebraFunctor_obj_toGradedAlgebra (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX A
 
 /-- **The underlying sheaf of graded algebras of `f^*B` is the inverse image of that of `B`**, in
 the sense of the functoriality of sheaves of graded algebras: so `f^*B` really is the sheaf of
 graded algebras of that remark, equipped with the differential `f^*d`. -/
 @[stacks 0FRG "part (2) at a morphism of ringed sites: `(f^*B, f^*d)`, functorially"]
-theorem dgaPullback_obj_toGradedAlgebra
-    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat Y.J Y.O)) :
-    ((dgaPullback f hY hX).obj B).toGradedAlgebra =
-      SheafOfModules.GradedAlgebra.transport
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback_obj_toGradedAlgebra
+    (B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O)) :
+    ((Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback f hY hX).obj B).toGradedAlgebra =
+      Stacks.SheafOfModules.GradedAlgebra.transport
         (Stacks.DifferentialGradedInverseImage.inverseImageModules
-          (structureMapPresheaf f) hY hX) B.toGradedAlgebra hY hX :=
-  inverseImageAlgebraFunctor_obj_toGradedAlgebra (structureMapPresheaf f) hY hX B
+          (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX) B.toGradedAlgebra hY hX :=
+  inverseImageAlgebraFunctor_obj_toGradedAlgebra (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX B
 
 /-- **The inverse image of sheaves of differential graded algebras along a morphism of ringed
 sites is left adjoint to the direct image.** This is part (3) of the functoriality of sheaves of
 differential graded algebras, its two functors being those of parts (2) and (1). -/
 @[stacks 0FRG "part (3) at a morphism of ringed sites: `(f^*B ⟶ A) ≃ (B ⟶ f_*A)`"]
-noncomputable def dgaAdjunction : dgaPullback f hY hX ⊣ dgaPushforward f hY hX :=
-  inverseImagePushforwardAlgebraAdjunction (structureMapPresheaf f) hY hX
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaAdjunction : Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback f hY hX ⊣ Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward f hY hX :=
+  inverseImagePushforwardAlgebraAdjunction (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX
 
 /-- **Homomorphisms `f^*B ⟶ A` of sheaves of differential graded `O_X`-algebras are in
 bijection with homomorphisms `B ⟶ f_*A` of sheaves of differential graded `O_Y`-algebras**, the
 bijection being the hom-set bijection of `dgaAdjunction`. -/
-noncomputable def dgaHomEquiv
-    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat Y.J Y.O))
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat X.J X.O)) :
-    ((dgaPullback f hY hX).obj B ⟶ A) ≃ (B ⟶ (dgaPushforward f hY hX).obj A) :=
-  (dgaAdjunction f hY hX).homEquiv B A
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaHomEquiv
+    (B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O))
+    (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O)) :
+    ((Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPullback f hY hX).obj B ⟶ A) ≃ (B ⟶ (Stacks.AlgebraicGeometry.RingedSite.Hom.dgaPushforward f hY hX).obj A) :=
+  (Stacks.AlgebraicGeometry.RingedSite.Hom.dgaAdjunction f hY hX).homEquiv B A
 
 /-- The bijection of part (3) is
 `Stacks.DifferentialGradedPullbackConstruction.structureMapEquiv`, the bijection along which the
 pullback of a differential graded module extends scalars. -/
-theorem dgaHomEquiv_eq
-    (B : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat Y.J Y.O))
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (Sheaf.toRingCat X.J X.O)) :
-    dgaHomEquiv f hY hX B A =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Hom.dgaHomEquiv_eq
+    (B : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat Y.J Y.O))
+    (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.CategoryTheory.Sheaf.toRingCat X.J X.O)) :
+    Stacks.AlgebraicGeometry.RingedSite.Hom.dgaHomEquiv f hY hX B A =
       Stacks.DifferentialGradedPullbackConstruction.structureMapEquiv
-        (structureMapPresheaf f) hY hX B A :=
-  inverseImagePushforwardAlgebraAdjunction_homEquiv (structureMapPresheaf f) hY hX B A
+        (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX B A :=
+  inverseImagePushforwardAlgebraAdjunction_homEquiv (Stacks.AlgebraicGeometry.RingedSite.Hom.structureMapPresheaf f) hY hX B A
 
 end
 

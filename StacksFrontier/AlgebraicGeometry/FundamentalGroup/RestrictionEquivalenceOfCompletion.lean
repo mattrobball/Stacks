@@ -82,7 +82,7 @@ open AlgebraicGeometry CategoryTheory Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
   Stacks.Algebraization.sectionsModuleΓ Stacks.Algebraization.sectionsModuleΓSheaf
   Stacks.Algebraization.sectionsSMulCommClassΓ Stacks.Algebraization.monoSubmoduleι
   Stacks.Algebraization.sectionsModuleΓPresheaf Stacks.Algebraization.epi_cokernelπ_submodule
@@ -388,7 +388,7 @@ private lemma finiteEtaleTowerModules_isCoherent {X : Scheme.{u}}
     (p : ∀ n, Y n ⟶ X) [∀ n, IsFinite (p n)]
     (hp : ∀ n, j n ≫ p (n + 1) = p n)
     (A : AlgebraicGeometry.FiniteEtaleOver (Y 0)) (n : ℕ) :
-    ((finiteEtaleTowerModules j hj p hp A).obj (op n)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((finiteEtaleTowerModules j hj p hp A).obj (op n))) := by
   let B := finiteEtaleTower j hj A n
   let : IsFinite B.hom := B.prop.1
   let f := B.hom ≫ p n
@@ -444,7 +444,7 @@ private lemma idealPowerTowerModules_annihilated {X : Scheme.{u}}
 private lemma idealPowerTowerModules_coherent {X : Scheme.{u}}
     [IsLocallyNoetherian X] (I : X.IdealSheafData)
     (A : AlgebraicGeometry.FiniteEtaleOver (I ^ 1).subscheme) (n : ℕ) :
-    ((idealPowerTowerModules I A).obj (op n)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((idealPowerTowerModules I A).obj (op n))) :=
   finiteEtaleTowerModules_isCoherent (idealPowerInclusion I)
     (idealPowerInclusion_isThickening I) (fun n => (I ^ (n + 1)).subschemeι)
     (idealPowerInclusion_comp I) A n
@@ -461,7 +461,7 @@ private lemma idealPowerTowerModules_finiteLocallyFree {X : Scheme.{u}}
 
 section
 
-open TopologicalSpace CategoryTheory.Limits
+open _root_.TopologicalSpace _root_.CategoryTheory.Limits
 
 private lemma moduleSection_ext_affine {X : Scheme.{u}} (F : X.Modules)
     {U : X.Opens} {s t : F.val.obj (op U)}
@@ -1082,7 +1082,7 @@ private theorem existsUnique_algebraizedTowerUnit
   exact (congrArg (_ ≫ ·) (pushforwardStructureSheafMap_tower_map I A n).symm).trans
     (pushforwardStructureSheafMap_unit (T.map (homOfLE (Nat.le_succ n))))
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The structure sheaf of `X` as a sheaf of commutative rings on the opens of `X`, the
 coefficient sheaf of `Stacks.SheafOfModules.Tensor.sheafTensor` on `X`-modules. -/
@@ -2010,7 +2010,7 @@ private theorem exists_finiteLocallyFree_lift_tower
     ⟨⟨idealPowerTowerModules I A, idealPowerTowerModules_isCoherentAdicSystem I A⟩,
       fun n => by
         obtain ⟨M, hM, hiso⟩ := idealPowerTowerModules_finiteLocallyFree I A n
-        exact ⟨M, (Scheme.Modules.isFiniteLocallyFree_iff M).2 hM, hiso⟩⟩
+        exact ⟨M, (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff M).2 hM, hiso⟩⟩
   obtain ⟨E, ⟨eE⟩⟩ := finiteLocallyFreeCompletion_essSurj X I F
   obtain ⟨d, hd⟩ := exists_algebraizedTowerData X I A E eE
   let B := algebraSheafOfModule E.obj.obj d
@@ -2971,7 +2971,7 @@ end
 /-- Restriction of finite étale covers to the closed subscheme cut out by `I` is essentially
 surjective when completion is an equivalence on finite locally free objects. -/
 private theorem essSurj_finiteEtaleBaseChange_subschemeι_of_completion
-    (X : Scheme.{u}) [IsNoetherian X] (I : X.IdealSheafData)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     [(finiteLocallyFreeCompletion X I).IsEquivalence] :
     (AlgebraicGeometry.finiteEtaleBaseChange I.subschemeι).EssSurj := by
   constructor
@@ -3009,7 +3009,7 @@ objects, then restriction of finite étale covers to the closed subscheme cut ou
 equivalence. The tag is carried by the form for an arbitrary closed immersion,
 `Stacks.FundamentalGroup.finiteEtaleBaseChange_isEquivalence_of_completionEquivalence`. -/
 public theorem finiteEtaleBaseChange_isEquivalence_of_completion
-    (X : Scheme.{u}) [IsNoetherian X] (I : X.IdealSheafData)
+    (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
     [(finiteLocallyFreeCompletion X I).IsEquivalence] :
     (AlgebraicGeometry.finiteEtaleBaseChange I.subschemeι).IsEquivalence := by
   obtain ⟨hFF⟩ :=
@@ -3033,7 +3033,7 @@ a thickening ([Stacks, Tag 0BQB]); the first is
 @[stacks 0EL9 "completion an equivalence on finite locally free objects implies restriction \
 FEt_X to FEt_Y an equivalence"]
 public theorem finiteEtaleBaseChange_isEquivalence_of_completionEquivalence
-    {X Y : Scheme.{u}} (i : Y ⟶ X) [IsNoetherian X] [IsClosedImmersion i]
+    {X Y : Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsNoetherian X] [IsClosedImmersion i]
     [(finiteLocallyFreeCompletion X i.ker).IsEquivalence] :
     (AlgebraicGeometry.finiteEtaleBaseChange i).IsEquivalence := by
   have h₁ : (AlgebraicGeometry.finiteEtaleBaseChange i.ker.subschemeι).IsEquivalence :=

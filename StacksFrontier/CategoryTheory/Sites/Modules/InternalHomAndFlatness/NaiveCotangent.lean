@@ -178,7 +178,7 @@ variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
 
 /-- The polynomial presentation of `B` over `A` attached to a family of generators
 `α : E ⟶ B`: the `A`-algebra morphism `A[E] ⟶ B` sending the variable `[x]` to `α(x)`. -/
-noncomputable abbrev presentation (E : Functor Cᵒᵖ (Type w))
+noncomputable abbrev presentation (E : CategoryTheory.Functor Cᵒᵖ (Type w))
     (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B) :
     Stacks.Sites.FreeAlgebra.freeAlgebraSheaf J A E ⟶ B :=
   Stacks.Sites.FreeAlgebra.freeAlgebraSheafDesc J A B E a α
@@ -206,7 +206,7 @@ instance presentation_id_isLocallySurjective :
   exact (Presheaf.isLocallySurjective_iff_whisker_forget J _).mpr
     (Stacks.Sites.FreeAlgebra.canonicalPresentation_isLocallySurjective J A B a)
 
-variable (E : Functor Cᵒᵖ (Type w))
+variable (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
 
 /-- The conormal sequence of the presentation `A[E] ⟶ B`. Writing `K` for the kernel of that
@@ -314,7 +314,7 @@ end Presentation
 
 section MorphismOfPresentations
 
-variable (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
+variable (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
 
 /-- The morphism of `A`-algebras `A[E₁] ⟶ A[E₂]` induced by a morphism `h : E₁ ⟶ E₂` of
 presheaves of sets: it is the identity on coefficients and sends the variable `[x]` to the
@@ -357,7 +357,7 @@ theorem freeAlgebraMap_id :
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The morphism `A[E₁] ⟶ A[E₃]` induced by a composition of morphisms of presheaves of sets is
 the composition of the induced morphisms. -/
-theorem freeAlgebraMap_comp (E₃ : Functor Cᵒᵖ (Type w)) (k : E₂ ⟶ E₃) :
+theorem freeAlgebraMap_comp (E₃ : CategoryTheory.Functor Cᵒᵖ (Type w)) (k : E₂ ⟶ E₃) :
     freeAlgebraMap J A E₁ E₂ h ≫ freeAlgebraMap J A E₂ E₃ k =
       freeAlgebraMap J A E₁ E₃ (h ≫ k) := by
   refine Stacks.Sites.FreeAlgebra.freeAlgebraSheaf_hom_ext J A _ E₁ ?_ ?_
@@ -505,7 +505,7 @@ end MorphismOfPresentations
 
 section Comparison
 
-variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : Functor Cᵒᵖ (Type w))
+variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]
 
@@ -525,7 +525,7 @@ end Comparison
 
 section Ext
 
-variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E₁ E₂ : Functor Cᵒᵖ (Type w))
+variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α₁ : E₁ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   (α₂ : E₂ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E₁ α₁).hom]
@@ -552,7 +552,7 @@ end Ext
 
 section CanonicalComparison
 
-variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : Functor Cᵒᵖ (Type w))
+variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]
 
@@ -630,7 +630,7 @@ end CanonicalComparison
 section ComparisonFunctoriality
 
 variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
-  (E₁ E₂ E₃ : Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂) (k : E₂ ⟶ E₃)
+  (E₁ E₂ E₃ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂) (k : E₂ ⟶ E₃)
   (α₁ : E₁ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   (α₂ : E₂ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   (α₃ : E₃ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
@@ -762,9 +762,9 @@ end ComparisonFunctoriality
 
 section Cohomology
 
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 
-variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : Functor Cᵒᵖ (Type w))
+variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]
   [HasSheafify J AddCommGrpCat.{max w u v z}]
@@ -824,7 +824,7 @@ end Cohomology
 section ComparisonDegreeZero
 
 variable (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
-  (E₁ E₂ : Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
+  (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
   (α₁ : E₁ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   (α₂ : E₂ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E₁ α₁).hom]

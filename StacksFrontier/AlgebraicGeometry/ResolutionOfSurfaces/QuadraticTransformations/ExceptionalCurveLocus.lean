@@ -168,12 +168,12 @@ birational morphism with reduced source is an isomorphism contains every point w
 fibre, the target being regular: a regular local ring is a normal domain. -/
 @[ega "III 4.4.9" "special case"]
 public theorem mem_isomorphismLocus_of_finite_fiber {X Y : Scheme.{u}}
-    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f] [IsReduced X]
-    (hf : IsBirational f) (U : Y.Opens) (hU : IsGreatest { V : Y.Opens | IsIso (f ∣_ V) } U)
-    (hY : IsRegular Y) (y : Y) (hfin : (f ⁻¹' {y} : Set X).Finite) : y ∈ U := by
-  obtain ⟨_, _⟩ := (isNormal_iff_stalk_normal Y).mp (isNormal_of_isRegular Y hY) y
-  exact mem_maximal_isomorphism_open_of_exists_isIso_restrict f U hU y
-    (exists_isIso_restrict_of_finite_fiber_of_normal f hf y hfin)
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [IsProper f] [AlgebraicGeometry.IsReduced X]
+    (hf : AlgebraicGeometry.IsBirational f) (U : Y.Opens) (hU : IsGreatest { V : Y.Opens | IsIso (f ∣_ V) } U)
+    (hY : AlgebraicGeometry.IsRegular Y) (y : Y) (hfin : (f ⁻¹' {y} : Set X).Finite) : y ∈ U := by
+  obtain ⟨_, _⟩ := (AlgebraicGeometry.isNormal_iff_stalk_normal Y).mp (AlgebraicGeometry.isNormal_of_isRegular Y hY) y
+  exact AlgebraicGeometry.mem_maximal_isomorphism_open_of_exists_isIso_restrict f U hU y
+    (AlgebraicGeometry.exists_isIso_restrict_of_finite_fiber_of_normal f hf y hfin)
 
 /-! ### Step 5(i): the exceptional curve lies in the isomorphism locus -/
 
@@ -203,12 +203,12 @@ morphism `f'` is quasi-finite at every point of `E`, so item (4) of [Stacks, Tag
 every point of `E'`, the target being regular and hence normal. -/
 public theorem mem_isomorphismLocus_of_exceptionalCurvePair (k : Type u) [Field k]
     (hsec : ConormalSequenceSecondArrow.{u}) {X' Y' : Scheme.{u}}
-    [AlgebraicGeometry.IsNoetherian Y'] [IsReduced X'] (f' : X' ⟶ Y') [IsProper f']
-    (hf' : IsBirational f') (hY' : IsRegular Y')
+    [AlgebraicGeometry.IsNoetherian Y'] [AlgebraicGeometry.IsReduced X'] (f' : X' ⟶ Y') [IsProper f']
+    (hf' : AlgebraicGeometry.IsBirational f') (hY' : AlgebraicGeometry.IsRegular Y')
     (U' : Y'.Opens) (hU' : IsGreatest { V : Y'.Opens | IsIso (f' ∣_ V) } U')
     {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} {e' : projectiveLineProj k ≅ D'.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (hE' : D'.IsExceptionalCurveOfFirstKind k e')
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e'))
     (g : D.subscheme ⟶ D'.subscheme) (he : e.hom ≫ g = e'.hom)
     (j : D.subscheme ⟶ Y') [IsImmersion j] (hj : g ≫ D'.subschemeι = j)
     (h : D.subschemeι ≫ f' = j)
@@ -219,8 +219,8 @@ public theorem mem_isomorphismLocus_of_exceptionalCurvePair (k : Type u) [Field 
   obtain ⟨z, hy⟩ := exists_apply_eq_of_isIso_of_comp_eq g D.subschemeι D'.subschemeι f'
     (h.trans hj.symm) w
   obtain ⟨_, _⟩ :=
-    (isNormal_iff_stalk_normal Y').mp (isNormal_of_isRegular Y' hY') (D'.subschemeι w)
-  exact mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal f' hf' U' hU'
+    (AlgebraicGeometry.isNormal_iff_stalk_normal Y').mp (AlgebraicGeometry.isNormal_of_isRegular Y' hY') (D'.subschemeι w)
+  exact AlgebraicGeometry.mem_maximal_isomorphism_open_of_quasiFiniteAt_of_isNormal f' hf' U' hU'
     (D'.subschemeι w) (IsNormalRing.of_isIntegrallyClosed _) (D.subschemeι z) hy
     ⟨AlgebraicGeometry.finiteTypeAt_of_locallyOfFiniteType f' _,
       quasiFiniteAt_of_exceptionalCurvePair k hsec f' hE hE' g he j hj h hne z⟩
@@ -246,15 +246,15 @@ over a point of `E'` is a single point, so the fibre of `f` over `y` is the sing
 `U` (step 5(iii)) — contradicting the choice of `y`. -/
 public theorem false_of_exceptionalCurvePair_of_notMem_isomorphismLocus
     (k : Type u) [Field k] (hsec : ConormalSequenceSecondArrow.{u})
-    {X Y X' Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [IsReduced X]
-    [AlgebraicGeometry.IsNoetherian Y'] [IsReduced X']
-    (f : X ⟶ Y) [IsProper f] (hf : IsBirational f) (hY : IsRegular Y)
+    {X Y X' Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsReduced X]
+    [AlgebraicGeometry.IsNoetherian Y'] [AlgebraicGeometry.IsReduced X']
+    (f : X ⟶ Y) [IsProper f] (hf : AlgebraicGeometry.IsBirational f) (hY : AlgebraicGeometry.IsRegular Y)
     (U : Y.Opens) (hU : IsGreatest { V : Y.Opens | IsIso (f ∣_ V) } U) {y : Y} (hyU : y ∉ U)
-    (b : Y' ⟶ Y) (π : X' ⟶ X) (f' : X' ⟶ Y') [IsProper f'] (hf' : IsBirational f')
-    (hY' : IsRegular Y') (hsq : f' ≫ b = π ≫ f) (hπ : Function.Surjective π.base)
+    (b : Y' ⟶ Y) (π : X' ⟶ X) (f' : X' ⟶ Y') [IsProper f'] (hf' : AlgebraicGeometry.IsBirational f')
+    (hY' : AlgebraicGeometry.IsRegular Y') (hsq : f' ≫ b = π ≫ f) (hπ : Function.Surjective π.base)
     {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} {e' : projectiveLineProj k ≅ D'.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (hE' : D'.IsExceptionalCurveOfFirstKind k e')
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e'))
     (g : D.subscheme ⟶ D'.subscheme) (he : e.hom ≫ g = e'.hom)
     (j : D.subscheme ⟶ Y') [IsImmersion j] (hj : g ≫ D'.subschemeι = j)
     (h : D.subschemeι ≫ f' = j)
@@ -299,16 +299,16 @@ In [Stacks, Tag 0C5R] this is the conclusion of step 1 which the induction consu
 through the blowup `b : Y' ⟶ Y` of `Y` at the chosen closed point. -/
 public theorem exists_comp_eq_of_isContraction_of_const_on_exceptionalCurve
     {X X' Y Y' : Scheme.{u}} {D : X'.IdealSheafData} {π : X' ⟶ X}
-    (hπ : IsContractionOfExceptionalCurve D π)
+    (hπ : AlgebraicGeometry.IsContractionOfExceptionalCurve D π)
     (f : X ⟶ Y) (b : Y' ⟶ Y) (f' : X' ⟶ Y') (hsq : f' ≫ b = π ≫ f)
     (hconst : ∃ w : Y', ∀ z : D.subscheme, f' (D.subschemeι z) = w) :
     ∃ ψ : X ⟶ Y', π ≫ ψ = f' ∧ ψ ≫ b = f := by
   obtain ⟨w, hw⟩ := hconst
   obtain ⟨ψ, hψ, -⟩ :=
-    existsUnique_comp_eq_of_isContractionOfExceptionalCurve D π hπ f' ⟨w, hw⟩
+    AlgebraicGeometry.existsUnique_comp_eq_of_isContractionOfExceptionalCurve D π hπ f' ⟨w, hw⟩
   refine ⟨ψ, hψ, ?_⟩
   obtain ⟨χ, -, huniq⟩ : ∃! χ : X ⟶ Y, π ≫ χ = f' ≫ b :=
-    existsUnique_comp_eq_of_isContractionOfExceptionalCurve D π hπ (f' ≫ b)
+    AlgebraicGeometry.existsUnique_comp_eq_of_isContractionOfExceptionalCurve D π hπ (f' ≫ b)
       ⟨b w, fun z => by rw [Scheme.Hom.comp_apply, hw z]⟩
   exact (huniq (ψ ≫ b) (by change π ≫ ψ ≫ b = f' ≫ b; rw [← Category.assoc, hψ])).trans
     (huniq f hsq.symm).symm
@@ -329,16 +329,16 @@ against its choice. So the curve collapses, and
 produces the factorization out of [Stacks, Tag 0C5J]. -/
 public theorem exists_comp_eq_of_exceptionalCurveDichotomy
     (k : Type u) [Field k] (hsec : ConormalSequenceSecondArrow.{u})
-    {X Y X' Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [IsReduced X]
-    [AlgebraicGeometry.IsNoetherian Y'] [IsReduced X']
-    (f : X ⟶ Y) [IsProper f] (hf : IsBirational f) (hY : IsRegular Y)
+    {X Y X' Y' : Scheme.{u}} [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.IsReduced X]
+    [AlgebraicGeometry.IsNoetherian Y'] [AlgebraicGeometry.IsReduced X']
+    (f : X ⟶ Y) [IsProper f] (hf : AlgebraicGeometry.IsBirational f) (hY : AlgebraicGeometry.IsRegular Y)
     (U : Y.Opens) (hU : IsGreatest { V : Y.Opens | IsIso (f ∣_ V) } U) {y : Y} (hyU : y ∉ U)
-    (b : Y' ⟶ Y) {π : X' ⟶ X} (f' : X' ⟶ Y') [IsProper f'] (hf' : IsBirational f')
-    (hY' : IsRegular Y') (hsq : f' ≫ b = π ≫ f) (hπ : Function.Surjective π.base)
+    (b : Y' ⟶ Y) {π : X' ⟶ X} (f' : X' ⟶ Y') [IsProper f'] (hf' : AlgebraicGeometry.IsBirational f')
+    (hY' : AlgebraicGeometry.IsRegular Y') (hsq : f' ≫ b = π ≫ f) (hπ : Function.Surjective π.base)
     {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    (hcontr : IsContractionOfExceptionalCurve D π)
-    {e : projectiveLineProj k ≅ D.subscheme} {e' : projectiveLineProj k ≅ D'.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (hE' : D'.IsExceptionalCurveOfFirstKind k e')
+    (hcontr : AlgebraicGeometry.IsContractionOfExceptionalCurve D π)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e'))
     (hbfib : (b ⁻¹' {y} : Set Y') ⊆ Set.range D'.subschemeι.base)
     (x : X) (hx : ∀ t : D.subscheme, π (D.subschemeι t) = x)
     (hdich : (∃ w : Y', ∀ z : D.subscheme, f' (D.subschemeι z) = w) ∨

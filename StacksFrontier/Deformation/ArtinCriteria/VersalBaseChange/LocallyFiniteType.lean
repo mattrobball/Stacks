@@ -64,9 +64,10 @@ product over the big fppf site of `S`.
 
 * [Stacks Project, Tag 0CXM](https://stacks.math.columbia.edu/tag/0CXM)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin.BaseChange
 
@@ -99,7 +100,7 @@ attribute [local implicit_reducible]
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
     (AlgebraicGeometry.BigFppfOver B S hS))
 
 attribute [local instance] schemeCutoff_isClosedUnderIsomorphisms
@@ -126,17 +127,17 @@ attribute [local implicit_reducible] CategoryTheory.Over.forgetCocone
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F) :
-    (presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
       (Functor.const _).obj U := by
-  let R := e.inv.functor ⋙ TwoFibreProductOver.snd (Over.map V.hom)
+  let R := e.inv.functor ⋙ CategoryTheory.TwoFibreProductOver.snd (Over.map V.hom)
     (Over.forget U) 𝒳.val.p y
-    (Functor.TwoYoneda.liftBased 𝒳.val.p
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p
       𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor
   have hR : R ⋙ Over.forget U =
-      (presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom := by
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom := by
     dsimp [R]
-    rw [Functor.assoc, TwoFibreProductOver.snd_comp_eq,
-      ← TwoFibreProductOver.fst_comp_eq, ← Functor.assoc, e.inv.w]
+    rw [Functor.assoc, CategoryTheory.TwoFibreProductOver.snd_comp_eq,
+      ← CategoryTheory.TwoFibreProductOver.fst_comp_eq, ← Functor.assoc, e.inv.w]
   exact eqToHom hR.symm ≫ Functor.whiskerLeft R (Over.forgetCocone U).ι
 
 private lemma baseChangeProjection_app
@@ -145,7 +146,7 @@ private lemma baseChangeProjection_app
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    (a : (presheafOfCategories (F ⋙ typeToCat)).obj)
+    (a : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     (hP : (e.inv.functor.obj a).x = a.base) :
     (baseChangeProjection B S hS 𝒳 U V x hx y F e).app a =
       eqToHom (congrArg (Over.map V.hom).obj hP.symm) ≫
@@ -163,9 +164,9 @@ schemes. -/
 private lemma projection_point_naturality
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
-    (η : (presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
+    (η : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
       (Functor.const _).obj U)
-    {X Y : (presheafOfCategories (F ⋙ typeToCat)).obj} (f : X ⟶ Y)
+    {X Y : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj} (f : X ⟶ Y)
     (z : B.inclusion.obj X.base.left) :
     B.inclusion.map (η.app Y).left (B.inclusion.map f.base.left z) =
       B.inclusion.map (η.app X).left z := by
@@ -178,7 +179,7 @@ private lemma projection_point_naturality
 private lemma projection_point_eq_of_dominates
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
-    (η : (presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
+    (η : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
       (Functor.const _).obj U)
     (p q : AlgebraicGeometry.Space.FieldValuedPoint B V.left.obj V.left.property F)
     (h : AlgebraicGeometry.Space.FieldValuedPoint.Dominates B V.left.obj V.left.property F p q) :
@@ -201,7 +202,7 @@ private lemma projection_point_eq_of_dominates
 private lemma projection_point_eq_of_commonExtension
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
-    (η : (presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
+    (η : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
       (Functor.const _).obj U)
     (p q : AlgebraicGeometry.Space.FieldValuedPoint B V.left.obj V.left.property F)
     (h : AlgebraicGeometry.Space.FieldValuedPoint.HasCommonExtension B V.left.obj
@@ -217,7 +218,7 @@ private lemma projection_point_eq_of_commonExtension
 private lemma projection_point_eq_chartPoint
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
-    (η : (presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
+    (η : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ Over.map V.hom ⟶
       (Functor.const _).obj U)
     (W : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)
     (a : yoneda.obj W ⟶ F)
@@ -336,18 +337,18 @@ private lemma baseChangeHom_b_forget
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    {X₀ X₁ : (presheafOfCategories (F ⋙ typeToCat)).obj} (m : X₀ ⟶ X₁)
+    {X₀ X₁ : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj} (m : X₀ ⟶ X₁)
     (h₀ : (e.inv.functor.obj X₀).x = X₀.base)
     (h₁ : (e.inv.functor.obj X₁).x = X₁.base) :
     (Over.forget U).map (e.inv.functor.map m).b =
       eqToHom (e.inv.functor.obj X₀).hy ≫ eqToHom (e.inv.functor.obj X₀).hx.symm ≫
         (Over.map V.hom).map (eqToHom h₀ ≫
-          (presheafOfCategories (F ⋙ typeToCat)).p.map m ≫ eqToHom h₁.symm) ≫
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.map m ≫ eqToHom h₁.symm) ≫
         eqToHom (e.inv.functor.obj X₁).hx ≫ eqToHom (e.inv.functor.obj X₁).hy.symm := by
   have ha : (e.inv.functor.map m).a = eqToHom h₀ ≫
-      (presheafOfCategories (F ⋙ typeToCat)).p.map m ≫ eqToHom h₁.symm := by
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.map m ≫ eqToHom h₁.symm := by
     have h := Functor.congr_hom e.inv.w m
-    simpa only [Functor.comp_map, TwoFibreProductOver.fst_map] using h
+    simpa only [Functor.comp_map, CategoryTheory.TwoFibreProductOver.fst_map] using h
   let := (e.inv.functor.map m).hb
   have hfac : (Over.forget U).map (e.inv.functor.map m).b =
       eqToHom (e.inv.functor.obj X₀).hy ≫ (e.inv.functor.map m).hbase ≫
@@ -364,13 +365,13 @@ private lemma baseChangeHom_b_left
     (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    {X₀ X₁ : (presheafOfCategories (F ⋙ typeToCat)).obj} (m : X₀ ⟶ X₁)
+    {X₀ X₁ : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj} (m : X₀ ⟶ X₁)
     (h₀ : (e.inv.functor.obj X₀).x = X₀.base)
     (h₁ : (e.inv.functor.obj X₁).x = X₁.base)
     (k₀ : (e.inv.functor.obj X₀).y.left.left = X₀.base.left)
     (k₁ : X₁.base.left = (e.inv.functor.obj X₁).y.left.left) :
     ((Over.forget U).map (e.inv.functor.map m).b).left =
-      eqToHom k₀ ≫ ((presheafOfCategories (F ⋙ typeToCat)).p.map m).left ≫ eqToHom k₁ := by
+      eqToHom k₀ ≫ ((CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.map m).left ≫ eqToHom k₁ := by
   have h := congrArg Over.Hom.left
     (baseChangeHom_b_forget B S hS 𝒳 U V x hx y F e m h₀ h₁)
   simp only [Over.comp_left, Over.eqToHom_left, Over.map_map_left, Category.assoc,
@@ -410,7 +411,7 @@ private lemma isLocallyOfFiniteType_relocalize
     (hG : AlgebraicGeometry.Space.IsLocallyOfFiniteType B T hT
       (terminal.from G : G ⟶ ⊤_ ((AlgebraicGeometry.BigFppfOver B T hT)ᵒᵖ ⥤ Type u)))
     (F : (AlgebraicGeometry.BigFppfOver B V hV)ᵒᵖ ⥤ Type u)
-    (κ : (OverShriek.relocalizePresheafFunctor g).obj G ≅ F) :
+    (κ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G ≅ F) :
     AlgebraicGeometry.Space.IsLocallyOfFiniteType B V hV
       (terminal.from F : F ⟶ ⊤_ ((AlgebraicGeometry.BigFppfOver B V hV)ᵒᵖ ⥤ Type u)) := by
   let _ := hg
@@ -435,7 +436,7 @@ private lemma isLocallyOfFiniteType_relocalize
     schemeProperty_presheaf_id B V hV (@Etale.{u} : MorphismProperty Scheme.{u})
       (fun f hf => by let _ := hf; infer_instance) (Over.mk g)
   obtain ⟨k, hk⟩ : ∃ k : W ⟶ (Over.mk g : AlgebraicGeometry.BigFppfOver B V hV),
-      yoneda.map k = (a ≫ κ.inv) ≫ OverShriek.relocalizeToYoneda g G :=
+      yoneda.map k = (a ≫ κ.inv) ≫ CategoryTheory.OverShriek.relocalizeToYoneda g G :=
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
   have hk' : LocallyOfFiniteType (B.inclusion.map k.left) :=
     h2 W (Over.mk g) (a ≫ κ.inv) (𝟙 _) k ha' hb
@@ -460,7 +461,7 @@ private lemma isLocallyOfFiniteType_of_isomSpaceRelocalizes
         (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
         AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+          ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
             uliftFunctor.{u, v}) →
         AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
@@ -477,9 +478,9 @@ private lemma isLocallyOfFiniteType_of_isomSpaceRelocalizes
       letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
       ∀ (G : (AlgebraicGeometry.BigFppfOver B T₀.left.obj T₀.left.property)ᵒᵖ ⥤ Type u),
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T₀).op ⋙ 𝒳.val.p.isomPresheaf a₀ b₀) ⋙
+          ((Over.iteratedSliceBackward T₀).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a₀ b₀)) ⋙
             uliftFunctor.{u, v}) →
-        Nonempty ((OverShriek.relocalizePresheafFunctor g).obj G ≅ F)) :
+        Nonempty ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj G ≅ F)) :
     AlgebraicGeometry.Space.IsLocallyOfFiniteType B V.left.obj V.left.property
       (terminal.from F : F ⟶
         ⊤_ ((AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)) := by
@@ -528,7 +529,7 @@ private lemma locallyOfFiniteType_prodFst (U V : AlgebraicGeometry.BigFppfOver B
     H ⋙ uliftFunctor.{u, u} ≅ H :=
   Functor.isoWhiskerLeft H uliftFunctorTrivial ≪≫ Functor.rightUnitor H
 
-open TwoFibreProductOver.DiagonalFibre in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver.DiagonalFibre in
 /-- Local finiteness of type of the two-fibre product, reduced to a single comparison of
 categories: it suffices to exhibit a scheme-valued point `Y` of `𝒳 ×_S 𝒳` with values in
 `T₀ = V ×_S U`
@@ -543,7 +544,7 @@ private lemma isLocallyOfFiniteType_of_point
         (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
         AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+          ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
             uliftFunctor.{u, v}) →
         AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
@@ -556,35 +557,35 @@ private lemma isLocallyOfFiniteType_of_point
       Prod' 𝒳.val.p)
     (hY : Y ⋙ ProdP 𝒳.val.p = Over.map (prodObj B S hS U V).hom)
     (comparison : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
           (ProdP 𝒳.val.p) Y (Diag 𝒳.val.p) ⋙
         Over.map (prodFst B S hS U V))
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     AlgebraicGeometry.Space.IsLocallyOfFiniteType B V.left.obj V.left.property
       (terminal.from F : F ⟶
         ⊤_ ((AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)) := by
   have hfib : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   refine isLocallyOfFiniteType_of_isomSpaceRelocalizes B S hS 𝒳 hΔ hΔlft V F (prodObj B S hS U V)
     (prodFst B S hS U V) (locallyOfFiniteType_prodFst B S hS U V)
-    (Functor.sliceValue 𝒳.val.p (prodObj B S hS U V) (Y₁' Y) (h1' hY))
-    (Functor.sliceValue 𝒳.val.p (prodObj B S hS U V) (Y₂' Y) (h2' hY)) ?_
+    (CategoryTheory.Functor.sliceValue 𝒳.val.p (prodObj B S hS U V) (Y₁' Y) (h1' hY))
+    (CategoryTheory.Functor.sliceValue 𝒳.val.p (prodObj B S hS U V) (Y₂' Y) (h2' hY)) ?_
   intro G hGiso
   obtain ⟨i⟩ := hGiso
-  have hvh := Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒳.val.p
+  have hvh := CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfPoint 𝒳.val.p
     𝒳.isFiberedInGroupoids (prodObj B S hS U V) Y hY
   have hiso2 : vertHomPresheaf 𝒳.isFiberedInGroupoids hY ⋙ uliftFunctor.{u, v} ≅
       G ⋙ uliftFunctor.{v, u} :=
     Functor.isoWhiskerRight hvh uliftFunctor.{u, v} ≪≫ i.symm
   obtain ⟨E⟩ := (nonempty_equivalenceOver_fst_iff 𝒳.isFiberedInGroupoids hY G).2 ⟨hiso2⟩
-  obtain ⟨j⟩ := (PresheafOfCategories.nonempty_equivalenceOver_iff
-    ((OverShriek.relocalizePresheafFunctor (prodFst B S hS U V)).obj G) F).1
+  obtain ⟨j⟩ := (CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor (prodFst B S hS U V)).obj G) F).1
     ⟨(((E.compRight (Over.map (prodFst B S hS U V))).trans
-      (PresheafOfCategories.relocalizeElementsEquivalenceOver
+      (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver
         (prodFst B S hS U V) G)).symm).trans comparison⟩
   exact ⟨(uliftTrivialIso _).symm ≪≫ j ≪≫ uliftTrivialIso _⟩
 
 
-open TwoFibreProductOver.DiagonalFibre in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver.DiagonalFibre in
 /-- Local finiteness of type of the two-fibre product, from the mere existence of the
 comparison: it suffices to exhibit a scheme-valued point `Y` of `𝒳 ×_S 𝒳`
 with values in `T₀ = V ×_S U` such that the 2-fibre product of `Y` with the diagonal of `𝒳`,
@@ -599,7 +600,7 @@ private lemma isLocallyOfFiniteType_of_exists_point
         (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
         AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
-          ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
+          ((Over.iteratedSliceBackward T).op ⋙ (CategoryTheory.Functor.isomPresheaf 𝒳.val.p a b)) ⋙
             uliftFunctor.{u, v}) →
         AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
@@ -611,10 +612,10 @@ private lemma isLocallyOfFiniteType_of_exists_point
           (prodObj B S hS U V).left.property ⥤ Prod' 𝒳.val.p)
         (_hY : Y ⋙ ProdP 𝒳.val.p = Over.map (prodObj B S hS U V).hom),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map (prodObj B S hS U V).hom) 𝒳.val.p
               (ProdP 𝒳.val.p) Y (Diag 𝒳.val.p) ⋙
             Over.map (prodFst B S hS U V))
-          (presheafOfCategories (F ⋙ typeToCat)).p)) :
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     AlgebraicGeometry.Space.IsLocallyOfFiniteType B V.left.obj V.left.property
       (terminal.from F : F ⟶
         ⊤_ ((AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)) := by
@@ -631,7 +632,7 @@ private lemma sliceProdCmp_hx (U V : AlgebraicGeometry.BigFppfOver B S hS)
       (Over.map (prodObj B S hS U V).hom).obj c :=
   (Functor.congr_obj (Over.mapComp_eq (prodFst B S hS U V) V.hom) c).symm
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The first component of the comparison is a morphism over the big fppf site of `S`. -/
 private lemma sliceProdCmp_ha (U V : AlgebraicGeometry.BigFppfOver B S hS)
     {c c' : AlgebraicGeometry.BigFppfOver B (prodObj B S hS U V).left.obj
@@ -662,7 +663,7 @@ the big fppf site of `S` at `U`. -/
   Over.homMk ((Over.map (prodObj B S hS U V).hom).map f)
     (by apply Over.OverMorphism.ext; simp [sliceProdCmpSnd, Over.w_assoc])
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The second component of the comparison is a morphism over the big fppf site of `S`. -/
 private lemma sliceProdCmp_hb (U V : AlgebraicGeometry.BigFppfOver B S hS)
     {c c' : AlgebraicGeometry.BigFppfOver B (prodObj B S hS U V).left.obj
@@ -671,7 +672,7 @@ private lemma sliceProdCmp_hb (U V : AlgebraicGeometry.BigFppfOver B S hS)
       (sliceProdCmpSndMap B S hS U V f) :=
   IsHomLift.map (Over.forget U) (sliceProdCmpSndMap B S hS U V f)
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- **The big fppf site over `V ×_S U` is the product, over the big fppf site of `S`, of the
 big fppf site over `V` with the slice at `U`.**  An object `c : T ⟶ V ×_S U` goes to the pair
 of its two components, with the canonical comparison isomorphism. -/
@@ -679,7 +680,7 @@ of its two components, with the canonical comparison isomorphism. -/
     (U V : AlgebraicGeometry.BigFppfOver B S hS) :
     AlgebraicGeometry.BigFppfOver B (prodObj B S hS U V).left.obj (prodObj B S hS U
         V).left.property ⥤
-      TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+      CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
         (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U) where
   obj c :=
     { base := (Over.map (prodObj B S hS U V).hom).obj c
@@ -708,57 +709,57 @@ of its two components, with the canonical comparison isomorphism. -/
     refine Over.OverMorphism.ext ?_
     exact (Over.map (prodObj B S hS U V).hom).map_comp f g
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The comparison functor is strictly a 1-morphism over the big fppf site of `S`. -/
 private lemma sliceProdCmp_comp_structureFunctor (U V : AlgebraicGeometry.BigFppfOver B S hS) :
     sliceProdCmp B S hS U V ⋙ structureFunctor (Over.map V.hom) (Over.forget U)
         (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U) =
       Over.map (prodObj B S hS U V).hom := rfl
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The first projection of the comparison functor is the first projection `V ×_S U ⟶ V`. -/
 private lemma sliceProdCmp_comp_fst (U V : AlgebraicGeometry.BigFppfOver B S hS) :
     sliceProdCmp B S hS U V ⋙ fst (Over.map V.hom) (Over.forget U)
         (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U) =
       Over.map (prodFst B S hS U V) := rfl
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The base of an object of the product and its first component have the same underlying
 object. -/
 private lemma sliceProdCmp_eP (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     P.x.left = P.base.left := congrArg Over.left P.hx
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The base of an object of the product and its second component have the same underlying
 object. -/
 private lemma sliceProdCmp_eQ (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     P.y.left.left = P.base.left := congrArg Over.left P.hy
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The first component of an object of the product factors its structure morphism to `S`. -/
 private lemma sliceProdCmp_hPx (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     eqToHom (sliceProdCmp_eP B S hS U V P) ≫ P.base.hom = P.x.hom ≫ V.hom := by
   simpa [Over.eqToHom_left] using Over.w (eqToHom P.hx)
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The second component of an object of the product factors its structure morphism to `S`. -/
 private lemma sliceProdCmp_hPy (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     eqToHom (sliceProdCmp_eQ B S hS U V P) ≫ P.base.hom = P.y.left.hom := by
   simpa [Over.eqToHom_left] using Over.w (eqToHom P.hy)
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The two components of an object of the product agree over `S`, so they induce a morphism
 to the fibre product `V ×_S U`. -/
 private lemma sliceProdCmp_cond (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     P.x.hom ≫ V.hom = (eqToHom ((sliceProdCmp_eP B S hS U V P).trans
       (sliceProdCmp_eQ B S hS U V P).symm) ≫ P.y.hom.left) ≫ U.hom :=
@@ -774,39 +775,39 @@ private lemma sliceProdCmp_cond (U V : AlgebraicGeometry.BigFppfOver B S hS)
           (sliceProdCmp_eQ B S hS U V P).symm) ≫ P.y.hom.left) ≫ U.hom := by
         rw [Category.assoc, Over.w]
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- **The morphism to `V ×_S U` induced by an object of the product.** -/
 @[implicit_reducible] private noncomputable def sliceProdCmpPoint
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     AlgebraicGeometry.BigFppfOver B (prodObj B S hS U V).left.obj
       (prodObj B S hS U V).left.property :=
   Over.mk (pullback.lift P.x.hom (eqToHom ((sliceProdCmp_eP B S hS U V P).trans
     (sliceProdCmp_eQ B S hS U V P).symm) ≫ P.y.hom.left) (sliceProdCmp_cond B S hS U V P))
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- Its first component is the first component of `P`. -/
 private lemma sliceProdCmpPoint_fst (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     (sliceProdCmpPoint B S hS U V P).hom ≫ prodFst B S hS U V = P.x.hom :=
   pullback.lift_fst _ _ _
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- Its second component is the second component of `P`. -/
 private lemma sliceProdCmpPoint_snd (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     (sliceProdCmpPoint B S hS U V P).hom ≫ (prodSnd B S hS U V).left =
       eqToHom ((sliceProdCmp_eP B S hS U V P).trans
         (sliceProdCmp_eQ B S hS U V P).symm) ≫ P.y.hom.left :=
   pullback.lift_snd _ _ _
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- Its structure morphism to `S` is that of `P`. -/
 private lemma sliceProdCmpPoint_base (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     eqToHom (sliceProdCmp_eP B S hS U V P) ≫ P.base.hom =
       (sliceProdCmpPoint B S hS U V P).hom ≫ (prodObj B S hS U V).hom :=
@@ -822,7 +823,7 @@ private lemma over_mk_eq_of_eq {T : Type*} [Category T] {X A A' : T}
   simp only [eqToHom_refl, Category.id_comp] at h
   rw [h]
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The comparison isomorphism of the image of an object is the canonical `eqToHom`. -/
 private lemma sliceProdCmp_obj_iso_hom (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (c : AlgebraicGeometry.BigFppfOver B (prodObj B S hS U V).left.obj
@@ -830,16 +831,16 @@ private lemma sliceProdCmp_obj_iso_hom (U V : AlgebraicGeometry.BigFppfOver B S 
     ((sliceProdCmp B S hS U V).obj c).iso.hom =
       eqToHom (sliceProdCmp_hx B S hS U V c) := rfl
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The base object of the induced morphism is the base of `P`. -/
 private lemma sliceProdCmpPoint_obj (U V : AlgebraicGeometry.BigFppfOver B S hS)
-    (P : TwoFibreProductOver (Over.map V.hom) (Over.forget U)
+    (P : CategoryTheory.TwoFibreProductOver (Over.map V.hom) (Over.forget U)
       (𝟭 (AlgebraicGeometry.BigFppfOver B S hS)) (Over.map V.hom) (Over.forget U)) :
     (Over.map (prodObj B S hS U V).hom).obj (sliceProdCmpPoint B S hS U V P) = P.base :=
   (congrArg Over.mk ((Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ V.hom) (sliceProdCmpPoint_fst B S hS U V P)))).trans P.hx
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The underlying morphism of the first component of a morphism of the product is the one the
 base morphism induces. -/
 private lemma sliceProdCmp_hom_a_left (U V : AlgebraicGeometry.BigFppfOver B S hS)
@@ -856,7 +857,7 @@ private lemma sliceProdCmp_hom_a_left (U V : AlgebraicGeometry.BigFppfOver B S h
     Category.id_comp] at h
   exact h
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- The underlying morphism of the second component of a morphism of the product is the one the
 base morphism induces. -/
 private lemma sliceProdCmp_hom_b_left (U V : AlgebraicGeometry.BigFppfOver B S hS)
@@ -869,7 +870,7 @@ private lemma sliceProdCmp_hom_b_left (U V : AlgebraicGeometry.BigFppfOver B S h
     exact IsHomLift.fac' (Over.forget U) φ.hbase φ.b
   simpa using hfb
 
-open TwoFibreProductOver in
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver in
 /-- **The comparison functor is an equivalence.**  It is fully faithful because a morphism of
 the product is determined by its base morphism, and essentially surjective because the two
 components of an object of the product induce a morphism to the fibre product `V ×_S U`. -/
@@ -907,7 +908,7 @@ private lemma isEquivalence_sliceProdCmp (U V : AlgebraicGeometry.BigFppfOver B 
         refine Over.OverMorphism.ext ?_
         simp only [Over.comp_left, Over.eqToHom_left]
         exact sliceProdCmpPoint_snd B S hS U V P)
-    refine ⟨sliceProdCmpPoint B S hS U V P, ⟨TwoFibreProductOver.isoMkVertical
+    refine ⟨sliceProdCmpPoint B S hS U V P, ⟨isoMkVertical
       (U := P.base) (eqToIso hxx) (eqToIso hyy) ?_ ?_ ?_⟩⟩
     · refine IsHomLift.of_fac' (Over.map V.hom) (𝟙 P.base) _
         (show (Over.map V.hom).obj ((sliceProdCmp B S hS U V).obj
@@ -929,3 +930,4 @@ private lemma isEquivalence_sliceProdCmp (U V : AlgebraicGeometry.BigFppfOver B 
 end Deformation.Artin.BaseChange
 
 end
+end Stacks

@@ -72,17 +72,19 @@ universal cover.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.FiniteFreeAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ) [NeZero d]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ) [NeZero d]
 
 /-! ### The universal family over the integers -/
 
@@ -90,8 +92,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ) [N
 structures. This is the base over which
 `AlgebraicGeometry.FiniteFreeAlgebra.universalStructure` has its cover, and it is canonically
 isomorphic to `AlgebraicGeometry.FiniteFreeAlgebra.scheme` itself. -/
-noncomputable abbrev structureConstantsSpec : Scheme.{u} :=
-  Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤))
+noncomputable abbrev structureConstantsSpec : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤))
 
 /-- The spectrum of the ring of global sections of the scheme of structure constants lies in
 every big fppf site: it has the same ring of global sections as that scheme, which lies in every
@@ -100,7 +102,7 @@ theorem contains_structureConstantsSpec : B.Contains (structureConstantsSpec.{u}
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     (AlgebraicGeometry.Space.contains_specULiftZ B)
     (le_trans (le_of_eq (Cardinal.mk_congr
-        (Scheme.ΓSpecIso
+        (AlgebraicGeometry.Scheme.ΓSpecIso
           (.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv.toEquiv))
       (le_trans (by
           rw [Cardinal.mk_uLift]
@@ -120,35 +122,35 @@ noncomputable abbrev universalFiniteCoverMap :
 /-- The projection of the base change to `S` of the scheme of structure constants onto the
 scheme of structure constants. -/
 noncomputable abbrev structureConstantsBaseChangeFst :
-    pullback (specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
-      (specULiftZIsTerminal.from S) ⟶ structureConstantsSpec.{u} d :=
+    Limits.pullback (AlgebraicGeometry.specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
+      (AlgebraicGeometry.specULiftZIsTerminal.from S) ⟶ structureConstantsSpec.{u} d :=
   pullback.fst _ _
 
 /-- The structure morphism to `S` of the base change to `S` of the scheme of structure
 constants. -/
 noncomputable abbrev structureConstantsBaseChangeSnd :
-    pullback (specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
-      (specULiftZIsTerminal.from S) ⟶ S :=
+    Limits.pullback (AlgebraicGeometry.specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
+      (AlgebraicGeometry.specULiftZIsTerminal.from S) ⟶ S :=
   pullback.snd _ _
 
 /-- The structure morphism of the base change to `S` of the universal degree-`d` cover. -/
 noncomputable abbrev universalFiniteCoverBaseChangeSnd :
-    pullback (universalFiniteCoverMap.{u} d) (structureConstantsBaseChangeFst.{u} S d) ⟶
-      pullback (specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
-        (specULiftZIsTerminal.from S) :=
+    Limits.pullback (universalFiniteCoverMap.{u} d) (structureConstantsBaseChangeFst.{u} S d) ⟶
+      Limits.pullback (AlgebraicGeometry.specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
+        (AlgebraicGeometry.specULiftZIsTerminal.from S) :=
   pullback.snd _ _
 
 include hS in
 /-- The base change to `S` of the scheme of structure constants lies in the big fppf site. -/
 theorem contains_structureConstantsBaseChange :
-    B.Contains (pullback (specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
-      (specULiftZIsTerminal.from S)) :=
+    B.Contains (Limits.pullback (AlgebraicGeometry.specULiftZIsTerminal.from (structureConstantsSpec.{u} d))
+      (AlgebraicGeometry.specULiftZIsTerminal.from S)) :=
   Scheme.size_pullback_lt _ _ (contains_structureConstantsSpec B d) hS
 
 include hS in
 /-- The base change to `S` of the universal degree-`d` cover lies in the big fppf site. -/
 theorem contains_universalFiniteCoverBaseChange :
-    B.Contains (pullback (universalFiniteCoverMap.{u} d)
+    B.Contains (Limits.pullback (universalFiniteCoverMap.{u} d)
       (structureConstantsBaseChangeFst.{u} S d)) :=
   Scheme.size_pullback_lt _ _
     (FiniteFreeAlgebra.contains_specCover_universalStructure B)
@@ -201,3 +203,4 @@ noncomputable def finiteCoverUniversalAtlas :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

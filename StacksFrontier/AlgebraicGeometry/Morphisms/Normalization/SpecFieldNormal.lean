@@ -19,24 +19,26 @@ fields.
 * `AlgebraicGeometry.isNormal_normalization_of_spec_field`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem isUnit_or_eq_zero_of_sections_spec_field (L : Type u) [Field L]
-    (V : (Spec (.of L)).Opens) (x : Γ(Spec (.of L), V)) : x = 0 ∨ IsUnit x := by
+    (V : (AlgebraicGeometry.Spec (.of L)).Opens) (x : Γ(AlgebraicGeometry.Spec (.of L), V)) : x = 0 ∨ IsUnit x := by
   rcases eq_or_ne V ⊥ with rfl | hV
   · exact Or.inl (Subsingleton.elim _ _)
-  · obtain ⟨z, hz⟩ : (V : Set (Spec (.of L))).Nonempty :=
+  · obtain ⟨z, hz⟩ : (V : Set (AlgebraicGeometry.Spec (.of L))).Nonempty :=
       Set.ne_empty_iff_nonempty.mp fun h ↦ hV (Opens.coe_eq_empty.mp h)
     have hVtop : V = ⊤ :=
       Opens.ext (Set.eq_univ_of_forall fun y ↦ Subsingleton.elim y z ▸ hz)
     subst hVtop
-    let e := (Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv
+    let e := (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv
     rcases eq_or_ne (e x) 0 with h | h
     · exact Or.inl (e.injective (by rw [h, map_zero]))
     · refine Or.inr ?_
@@ -47,8 +49,8 @@ private theorem isUnit_or_eq_zero_of_sections_spec_field (L : Type u) [Field L]
 `U` of `X` it is the spectrum of the integral closure of `Γ(X, U)` in `Γ(Spec L, π⁻¹U)`, a ring
 whose elements are all zero or units, so that integral closure is a normal ring. -/
 @[ega "II 6.3.6" "partial"]
-theorem isNormal_normalization_of_spec_field {X : Scheme.{u}} (L : Type u) [Field L]
-    (f : Spec (.of L) ⟶ X) [QuasiCompact f] [QuasiSeparated f] :
+theorem isNormal_normalization_of_spec_field {X : AlgebraicGeometry.Scheme.{u}} (L : Type u) [Field L]
+    (f : AlgebraicGeometry.Spec (.of L) ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
     IsNormal f.normalization := by
   have h : IsNormal f.normalization ↔
       ∃ (I : Type u) (U : I → f.normalization.Opens),
@@ -60,13 +62,14 @@ theorem isNormal_normalization_of_spec_field {X : Scheme.{u}} (L : Type u) [Fiel
       X.isBasis_affineOpens.exists_subset_of_mem_open
         (Set.mem_univ (f.fromNormalization z)) isOpen_univ
     exact Opens.mem_iSup.2 ⟨⟨U, hU⟩, hzU⟩
-  · let : Algebra Γ(X, U.val) Γ(Spec (.of L), f ⁻¹ᵁ U.val) := (f.app U.val).hom.toAlgebra
+  · let : Algebra Γ(X, U.val) Γ(AlgebraicGeometry.Spec (.of L), f ⁻¹ᵁ U.val) := (f.app U.val).hom.toAlgebra
     let := isNormal_spec_of_isNormalRing
       (isNormalRing_integralClosure_of_isUnit_or_eq_zero Γ(X, U.val)
-        Γ(Spec (.of L), f ⁻¹ᵁ U.val)
+        Γ(AlgebraicGeometry.Spec (.of L), f ⁻¹ᵁ U.val)
         (isUnit_or_eq_zero_of_sections_spec_field L _))
     exact isNormal_of_iso (relativeNormalizationPreimageIso f U.val U.property)
 
 end AlgebraicGeometry
 
 end
+end Stacks

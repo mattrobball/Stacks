@@ -69,15 +69,17 @@ private theorem in `StacksFrontier.AlgebraicGeometry.Spaces.PresentationFromQuot
 * [Stacks Project, Tag 0459](https://stacks.math.columbia.edu/tag/0459)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03YQ, the algebraic-stack assertion.** Two categories over the big fppf site of `S`
 which are equivalent as categories over the site are algebraic stacks at the same time.
@@ -88,16 +90,16 @@ assertion for categories in arbitrary universes. -/
 @[stacks 03YQ "algebraic stacks"]
 theorem isAlgebraicStack_iff_of_equivalence'
     (𝒳 𝒴 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
-    (e : BasedCategory.Equivalence 𝒳 𝒴) :
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴) :
     IsAlgebraicStack.{u, w} B S hS 𝒳 ↔ IsAlgebraicStack.{u, w} B S hS 𝒴 := by
   have forward : ∀ (𝒳 𝒴 : BasedCategory.{u, u + 1} (BigFppfOver B S hS))
-      (e : BasedCategory.Equivalence 𝒳 𝒴),
+      (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴),
       IsAlgebraicStack.{u, w} B S hS 𝒳 → IsAlgebraicStack.{u, w} B S hS 𝒴 := by
     intro 𝒳 𝒴 e h𝒳
     obtain ⟨h𝒳fib, ⟨hst, -⟩, h𝒳diag, U, f, hf, hAtlas⟩ := h𝒳
-    have h𝒴fib : 𝒴.p.IsFiberedInGroupoids := e.isFiberedInGroupoids h𝒳fib
-    have h𝒴st : 𝒴.p.IsStack (BigFppfOver.topology B S hS) :=
-      (BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).mp hst
+    have h𝒴fib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p) := e.isFiberedInGroupoids h𝒳fib
+    have h𝒴st : (CategoryTheory.Functor.IsStack 𝒴.p (BigFppfOver.topology B S hS)) :=
+      (CategoryTheory.BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).mp hst
     have hequiv : Functor.IsEquivalence e.functor.toFunctor := e.equiv.isEquivalence_functor
     have hid : Functor.IsEquivalence
         (BasedFunctor.id (schemeFibredCategory B S hS U).val).toFunctor := by
@@ -108,13 +110,13 @@ theorem isAlgebraicStack_iff_of_equivalence'
     have hfNew : IsRepresentableByAlgebraicSpaces B S hS (BasedFunctor.comp f e.functor) :=
       (isRepresentableByAlgebraicSpaces_iff_of_equivalences B S hS
         (𝒳' := schemeFibredCategory B S hS U) (𝒳 := schemeFibredCategory B S hS U)
-        (𝒴' := CatFiberedInGroupoids.mk 𝒳 h𝒳fib) (𝒴 := CatFiberedInGroupoids.mk 𝒴 h𝒴fib)
+        (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳fib) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 h𝒴fib)
         f (BasedFunctor.comp f e.functor)
         (BasedFunctor.id (schemeFibredCategory B S hS U).val) e.functor hα).mpr hf
     refine ⟨h𝒴fib, ⟨h𝒴st, h𝒴st.isStackInGroupoids h𝒴fib⟩, ?_, U,
       BasedFunctor.comp f e.functor, hfNew, ?_⟩
     · exact (isRepresentableByAlgebraicSpaces_diagonalBasedFunctor_iff_of_equivalence B S hS
-        (𝒳 := CatFiberedInGroupoids.mk 𝒳 h𝒳fib) (𝒴 := CatFiberedInGroupoids.mk 𝒴 h𝒴fib)
+        (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳fib) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 h𝒴fib)
         e).mp h𝒳diag
     · have : (Space.surjectiveMorphismProperty B S hS ⊓
           Space.smoothMorphismProperty B S hS).IsStableUnderBaseChange := inferInstance
@@ -124,9 +126,9 @@ theorem isAlgebraicStack_iff_of_equivalence'
       exact (hasRelativeProperty_iff_of_equivalences.{u, u, u, u + 1, u + 1, u + 1} B S hS
         (Space.surjectiveMorphismProperty B S hS ⊓ Space.smoothMorphismProperty B S hS)
         (Bicategory.InducedBicategory.mkHom
-          (X := schemeFibredCategory B S hS U) (Y := CatFiberedInGroupoids.mk 𝒳 h𝒳fib) f)
+          (X := schemeFibredCategory B S hS U) (Y := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 h𝒳fib) f)
         (Bicategory.InducedBicategory.mkHom
-          (X := schemeFibredCategory B S hS U) (Y := CatFiberedInGroupoids.mk 𝒴 h𝒴fib)
+          (X := schemeFibredCategory B S hS U) (Y := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 h𝒴fib)
           (BasedFunctor.comp f e.functor))
         (BasedFunctor.id (schemeFibredCategory B S hS U).val) e.functor hα hfNew).mpr hAtlas
   exact ⟨forward 𝒳 𝒴 e, forward 𝒴 𝒳 e.symm⟩
@@ -134,3 +136,4 @@ theorem isAlgebraicStack_iff_of_equivalence'
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -48,23 +48,25 @@ to a function coming from a unique function on `T`.
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section Chart
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of global functions is contravariantly functorial, for sections typed as values of
 `Scheme.Γ`. -/
-theorem gamma_map_comp_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (s : Scheme.Γ.obj (op Z)) :
-    (Scheme.Γ.map f.op).hom ((Scheme.Γ.map g.op).hom s) = (Scheme.Γ.map (f ≫ g).op).hom s := by
+theorem gamma_map_comp_apply {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (s : AlgebraicGeometry.Scheme.Γ.obj (op Z)) :
+    (AlgebraicGeometry.Scheme.Γ.map f.op).hom ((AlgebraicGeometry.Scheme.Γ.map g.op).hom s) = (AlgebraicGeometry.Scheme.Γ.map (f ≫ g).op).hom s := by
   rw [op_comp, Functor.map_comp]
   rfl
 
@@ -73,7 +75,7 @@ schemes over a chart to its value on the composite chart. -/
 theorem chartFunctions_restrict {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : Space.chartFunctions B S hS F) {T T' : BigFppfOver B S hS} (j : yoneda.obj T ⟶ F)
     (h : T' ⟶ T) :
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map h).op).hom
         (s.val (op (CostructuredArrow.mk j))) =
       s.val (op (CostructuredArrow.mk (yoneda.map h ≫ j))) :=
   s.property (CostructuredArrow.homMk h rfl :
@@ -90,7 +92,7 @@ theorem chartFunctionsMap_bijective_of_isPullback {F G : (BigFppfOver B S hS)ᵒ
       (pr : P ⟶ T) (c : yoneda.obj P ⟶ G), IsPullback c (yoneda.map pr) π j)
     (hΓ : ∀ {T P : BigFppfOver B S hS} (j : yoneda.obj T ⟶ F) (pr : P ⟶ T)
       (c : yoneda.obj P ⟶ G), IsPullback c (yoneda.map pr) π j →
-        Function.Bijective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pr).op).hom) :
+        Function.Bijective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pr).op).hom) :
     Function.Bijective (Space.chartFunctionsMap B S hS π) := by
   set Fs := BigFppfOver.toScheme B S hS
   choose P pr c sq using hpb
@@ -99,7 +101,7 @@ theorem chartFunctionsMap_bijective_of_isPullback {F G : (BigFppfOver B S hS)ᵒ
     funext J
     obtain ⟨⟨T, ⟨⟨⟩⟩, j⟩⟩ := J
     have key : ∀ s : Space.chartFunctions B S hS F,
-        (Scheme.Γ.map (Fs.map (pr T j)).op).hom (s.val (op (CostructuredArrow.mk j))) =
+        (AlgebraicGeometry.Scheme.Γ.map (Fs.map (pr T j)).op).hom (s.val (op (CostructuredArrow.mk j))) =
           (Space.chartFunctionsMap B S hS π s).val (op (CostructuredArrow.mk (c T j))) := by
       intro s
       rw [chartFunctions_restrict]
@@ -107,15 +109,15 @@ theorem chartFunctionsMap_bijective_of_isPullback {F G : (BigFppfOver B S hS)ᵒ
       rw [(sq T j).w]
     exact (hΓ j _ _ (sq T j)).1 ((key s).trans
       ((congrArg (fun z => z.val (op (CostructuredArrow.mk (c T j)))) hss').trans (key s').symm))
-  · let s1 : ∀ (T : BigFppfOver B S hS) (j : yoneda.obj T ⟶ F), Scheme.Γ.obj (op (Fs.obj T)) :=
+  · let s1 : ∀ (T : BigFppfOver B S hS) (j : yoneda.obj T ⟶ F), AlgebraicGeometry.Scheme.Γ.obj (op (Fs.obj T)) :=
       fun T j => Function.surjInv (hΓ j _ _ (sq T j)).2 (t.val (op (CostructuredArrow.mk (c T j))))
     have hs1 : ∀ (T : BigFppfOver B S hS) (j : yoneda.obj T ⟶ F),
-        (Scheme.Γ.map (Fs.map (pr T j)).op).hom (s1 T j) =
+        (AlgebraicGeometry.Scheme.Γ.map (Fs.map (pr T j)).op).hom (s1 T j) =
           t.val (op (CostructuredArrow.mk (c T j))) := fun T j =>
       Function.surjInv_eq _ _
     have hrest : ∀ (T : BigFppfOver B S hS) (j : yoneda.obj T ⟶ F) {W : BigFppfOver B S hS}
         (c0 : yoneda.obj W ⟶ G) (p : W ⟶ T), c0 ≫ π = yoneda.map p ≫ j →
-          (Scheme.Γ.map (Fs.map p).op).hom (s1 T j) = t.val (op (CostructuredArrow.mk c0)) := by
+          (AlgebraicGeometry.Scheme.Γ.map (Fs.map p).op).hom (s1 T j) = t.val (op (CostructuredArrow.mk c0)) := by
       intro T j W c0 p hw
       let l0 := Yoneda.fullyFaithful.preimage ((sq T j).lift c0 (yoneda.map p) hw)
       have hl0 : yoneda.map l0 = (sq T j).lift c0 (yoneda.map p) hw :=
@@ -124,7 +126,7 @@ theorem chartFunctionsMap_bijective_of_isPullback {F G : (BigFppfOver B S hS)ᵒ
         yoneda.map_injective (by rw [Functor.map_comp, hl0, (sq T j).lift_snd])
       have hc : yoneda.map l0 ≫ c T j = c0 := by rw [hl0, (sq T j).lift_fst]
       rw [← hfac, Functor.map_comp, ← gamma_map_comp_apply, hs1 T j]
-      change (Scheme.Γ.map (Fs.map l0).op).hom (t.val (op (CostructuredArrow.mk (c T j)))) = _
+      change (AlgebraicGeometry.Scheme.Γ.map (Fs.map l0).op).hom (t.val (op (CostructuredArrow.mk (c T j)))) = _
       rw [chartFunctions_restrict, hc]
     refine ⟨⟨fun J => s1 J.unop.left J.unop.hom, fun {J J'} g => ?_⟩, ?_⟩
     · obtain ⟨⟨T, ⟨⟨⟩⟩, j⟩⟩ := J
@@ -133,7 +135,7 @@ theorem chartFunctionsMap_bijective_of_isPullback {F G : (BigFppfOver B S hS)ᵒ
       simp only [Functor.const_obj_obj, Discrete.functor_map_id, Category.comp_id] at w
       have hw : c T' j' ≫ π = yoneda.map (pr T' j' ≫ h) ≫ j := by
         rw [(sq T' j').w, Functor.map_comp, Category.assoc, w]
-      change (Scheme.Γ.map (Fs.map h).op).hom (s1 T j) = s1 T' j'
+      change (AlgebraicGeometry.Scheme.Γ.map (Fs.map h).op).hom (s1 T j) = s1 T' j'
       refine (hΓ j' _ _ (sq T' j')).1 ?_
       rw [hs1 T' j', gamma_map_comp_apply, ← Functor.map_comp]
       exact hrest T j _ _ hw
@@ -162,7 +164,7 @@ functions along the projection `T ×_U Y ⟶ Y` is bijective. -/
 theorem bijective_globalFunctionsMap_fiberProduct_snd {T U : BigFppfOver B S hS} (g : T ⟶ U)
     (hg : ∀ {P T' : BigFppfOver B S hS} (a : P ⟶ T) (pr : P ⟶ T') (m : T' ⟶ U),
       IsPullback a pr g m →
-        Function.Bijective (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pr).op).hom)
+        Function.Bijective (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map pr).op).hom)
     (Y : AlgebraicSpaces B S hS) (g' : Y ⟶ schemeSpace U) :
     Function.Bijective (Space.globalFunctionsMap B S hS
       (ObjectProperty.homMk (pullback.snd (schemeSpaceMap g).hom g'.hom) :
@@ -174,12 +176,12 @@ theorem bijective_globalFunctionsMap_fiberProduct_snd {T U : BigFppfOver B S hS}
     IsPullback.of_hasPullback _ _
   refine chartFunctionsMap_bijective_of_isPullback _ (fun T' j => ?_) (fun {T' P} j pr c hsq => ?_)
   · obtain ⟨m, hm⟩ : ∃ m : T' ⟶ U, yoneda.map m = j ≫ g'.hom := yoneda.map_surjective _
-    let a0 : yoneda.obj (pullback g m) ⟶ (schemeSpace T).obj := yoneda.map (pullback.fst g m)
+    let a0 : yoneda.obj (Limits.pullback g m) ⟶ (schemeSpace T).obj := yoneda.map (pullback.fst g m)
     have hbig : IsPullback a0 (yoneda.map (pullback.snd g m)) (schemeSpaceMap g).hom
         (j ≫ g'.hom) := by
       rw [← hm]
       exact (IsPullback.of_hasPullback g m).map yoneda
-    refine ⟨pullback g m, pullback.snd g m,
+    refine ⟨Limits.pullback g m, pullback.snd g m,
       hR.lift a0 (yoneda.map (pullback.snd g m) ≫ j)
         (by rw [Category.assoc]; exact hbig.w), ?_⟩
     exact IsPullback.of_right (by rw [hR.lift_fst]; exact hbig) (hR.lift_snd _ _ _) hR
@@ -213,14 +215,14 @@ quasi-compact quasi-separated morphism `f : X ⟶ Spec k` with `Γ(X, 𝒪_X) = 
 square with `m : T ⟶ Spec k`, pullback of global functions along the projection `pr : P ⟶ T` is
 bijective. Every scheme over a field is flat over it, so this is flat base change in degree zero
 ([Stacks, Tag 02KH]). -/
-theorem bijective_appTop_of_isPullback {k : Type u} [Field k] {X P T : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [QuasiCompact f] [QuasiSeparated f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] {a : P ⟶ X} {pr : P ⟶ T}
-    {m : T ⟶ Spec (.of k)} (h : IsPullback a pr f m) :
-    Function.Bijective (Scheme.Γ.map pr.op).hom := by
-  have : IsIso f.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv f.appTop
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+theorem bijective_appTop_of_isPullback {k : Type u} [Field k] {X P T : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] {a : P ⟶ X} {pr : P ⟶ T}
+    {m : T ⟶ AlgebraicGeometry.Spec (.of k)} (h : IsPullback a pr f m) :
+    Function.Bijective (AlgebraicGeometry.Scheme.Γ.map pr.op).hom := by
+  have : IsIso f.appTop := IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv f.appTop
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hs := Stacks.Groupoids.isIso_structureSheafHom_pullback_snd_of_isIso_appTop f m
   have h1 : IsIso ((sheafToPresheaf _ _).map (RingedSpaceModuleAdjunction.structureSheafHom
       (pullback.snd f m).toLRSHom.toShHom)) := Functor.map_isIso _ _
@@ -229,9 +231,9 @@ theorem bijective_appTop_of_isPullback {k : Type u} [Field k] {X P T : Scheme.{u
   have h3 : IsIso ((forget₂ CommRingCat RingCat).map ((pullback.snd f m).app ⊤)) := h2
   have : IsIso ((pullback.snd f m).app ⊤) := isIso_of_reflects_iso _ (forget₂ CommRingCat RingCat)
   have hpr : pr = h.isoPullback.hom ≫ pullback.snd f m := h.isoPullback_hom_snd.symm
-  have : IsIso (Scheme.Γ.map pr.op) := by
+  have : IsIso (AlgebraicGeometry.Scheme.Γ.map pr.op) := by
     rw [hpr, op_comp, Functor.map_comp]
-    have : IsIso (Scheme.Γ.map (pullback.snd f m).op) :=
+    have : IsIso (AlgebraicGeometry.Scheme.Γ.map (pullback.snd f m).op) :=
       inferInstanceAs (IsIso ((pullback.snd f m).app ⊤))
     infer_instance
   exact ConcreteCategory.bijective_of_isIso _
@@ -247,11 +249,11 @@ bijective on global functions by flat base change
 to an algebraic space
 (`AlgebraicGeometry.C1590Private.bijective_globalFunctionsMap_fiberProduct_snd`). -/
 theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff {k : Type u} [Field k]
-    (X : Over (Spec (.of k))) [IsProper X.hom] (B : BigFppfSite.{u})
-    (hZ : B.Contains integerBase) (hk : B.Contains (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (B : BigFppfSite.{u})
+    (hZ : B.Contains integerBase) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hdim : topologicalKrullDim X.left ≤ 1) :
     HasUniversallyBijectiveGlobalFunctions B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
   let g := integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk) hk
     X.hom
   have hPB : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B integerBase hZ) := by
@@ -274,3 +276,4 @@ theorem hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff {k : Type
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

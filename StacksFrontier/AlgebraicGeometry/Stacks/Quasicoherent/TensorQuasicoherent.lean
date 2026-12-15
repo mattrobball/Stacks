@@ -129,7 +129,7 @@ namespace CategoryTheory.Limits
 
 /-- A cofan stays a colimit after precomposing every injection with a fixed isomorphism of the
 constant summand. -/
-noncomputable def isColimit_cofan_comp_iso {D : Type u} [Category.{v} D] {I : Type*} {A B Z : D}
+noncomputable def _root_.Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso {D : Type u} [Category.{v} D] {I : Type*} {A B Z : D}
     (e : A ≅ B) (f : I → (B ⟶ Z)) (h : IsColimit (Cofan.mk Z f)) :
     IsColimit (Cofan.mk Z (fun i ↦ e.hom ≫ f i)) := by
   refine Cofan.IsColimit.mk _
@@ -143,13 +143,13 @@ noncomputable def isColimit_cofan_comp_iso {D : Type u} [Category.{v} D] {I : Ty
     simpa [Category.assoc] using congrArg (fun g ↦ e.inv ≫ g) hi
 
 /-- A cofan over a one-element index type whose injection is the identity is a colimit. -/
-noncomputable def isColimitCofanPUnit {D : Type u} [Category.{v} D] (X : D) :
+noncomputable def _root_.Stacks.CategoryTheory.Limits.isColimitCofanPUnit {D : Type u} [Category.{v} D] (X : D) :
     IsColimit (Cofan.mk X (fun _ : PUnit.{m + 1} ↦ 𝟙 X)) :=
   Cofan.IsColimit.mk _ (fun s ↦ s.inj PUnit.unit) (fun _ _ ↦ Category.id_comp _)
     (fun _ n hn ↦ (Category.id_comp n).symm.trans (hn PUnit.unit))
 
 /-- An isomorphism exhibits its target as a cokernel of the zero morphism into its source. -/
-noncomputable def isColimitCokernelCoforkOfIso {D : Type u} [Category.{v} D]
+noncomputable def _root_.Stacks.CategoryTheory.Limits.isColimitCokernelCoforkOfIso {D : Type u} [Category.{v} D]
     [HasZeroMorphisms D] {Q P N : D} (e : P ≅ N) :
     IsColimit (CokernelCofork.ofπ (f := (0 : Q ⟶ P)) e.hom (by simp)) :=
   Cofork.IsColimit.mk _ (fun s ↦ e.inv ≫ s.π) (fun s ↦ by simp)
@@ -164,8 +164,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- The universe lift `SheafOfModules.uliftForPresentation` of a sheaf of modules whose sections
 already lie in the target universe is isomorphic to the sheaf itself. -/
-noncomputable def uliftForPresentationSelfIso (M : SheafOfModules.{m} R) :
-    uliftForPresentation.{u, v, r, m, m} M ≅ M :=
+noncomputable def _root_.Stacks.SheafOfModules.uliftForPresentationSelfIso (M : SheafOfModules.{m} R) :
+    Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, m} M ≅ M :=
   (SheafOfModules.fullyFaithfulForget R).preimageIso
     (PresheafOfModules.isoMk
       (fun X ↦ (ULift.moduleEquiv (R := R.obj.obj X) (M := M.val.obj X)).toModuleIso)
@@ -182,21 +182,21 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- A global presentation in the sense of Stacks 03DE(6) yields a presentation by generators and
 relations. -/
-theorem HasGlobalPresentation.nonempty_presentation {M : SheafOfModules.{max u v w} R}
-    (hM : M.HasGlobalPresentation) : Nonempty M.Presentation := by
+theorem _root_.Stacks.SheafOfModules.HasGlobalPresentation.nonempty_presentation {M : SheafOfModules.{max u v w} R}
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) : Nonempty M.Presentation := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := hM
   set eU : SheafOfModules.unit R ≅
-      uliftForPresentation.{u, v, max u v w, max u v w, max u v w} (SheafOfModules.unit R) :=
-    (uliftForPresentationSelfIso _).symm with heU
+      Stacks.SheafOfModules.uliftForPresentation.{u, v, max u v w, max u v w, max u v w} (SheafOfModules.unit R) :=
+    (Stacks.SheafOfModules.uliftForPresentationSelfIso _).symm with heU
   have hP' : IsColimit (Cofan.mk P (fun i ↦ eU.hom ≫ ι i)) :=
-    isColimit_cofan_comp_iso eU ι hP
+    Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso eU ι hP
   have hQ' : IsColimit (Cofan.mk Q (fun k ↦ eU.hom ≫ κ k)) :=
-    isColimit_cofan_comp_iso eU κ hQ
+    Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso eU κ hQ
   set eP : (free I : SheafOfModules.{max u v w} R) ≅ P :=
     (isColimitFreeCofan I).coconePointUniqueUpToIso hP' with heP
   set eQ : (free K : SheafOfModules.{max u v w} R) ≅ Q :=
     (isColimitFreeCofan K).coconePointUniqueUpToIso hQ' with heQ
-  set eM := uliftForPresentationSelfIso.{u, v, max u v w, max u v w} M with heM
+  set eM := Stacks.SheafOfModules.uliftForPresentationSelfIso.{u, v, max u v w, max u v w} M with heM
   have hfg : (eQ.hom ≫ a ≫ eP.inv) ≫ (eP.hom ≫ b ≫ eM.hom) = 0 := by
     rw [Category.assoc, Category.assoc, Iso.inv_hom_id_assoc, ← Category.assoc a b, hab,
       zero_comp, comp_zero]
@@ -211,21 +211,21 @@ theorem HasGlobalPresentation.nonempty_presentation {M : SheafOfModules.{max u v
 
 /-- A presentation by generators and relations yields a global presentation in the sense of
 Stacks 03DE(6). -/
-theorem HasGlobalPresentation.of_presentation {M : SheafOfModules.{max u v w} R}
-    (p : M.Presentation) : M.HasGlobalPresentation := by
-  set eU := uliftForPresentationSelfIso.{u, v, max u v w, max u v w} (SheafOfModules.unit R)
+theorem _root_.Stacks.SheafOfModules.HasGlobalPresentation.of_presentation {M : SheafOfModules.{max u v w} R}
+    (p : M.Presentation) : (Stacks.SheafOfModules.HasGlobalPresentation M) := by
+  set eU := Stacks.SheafOfModules.uliftForPresentationSelfIso.{u, v, max u v w, max u v w} (SheafOfModules.unit R)
     with heU
-  set eM := uliftForPresentationSelfIso.{u, v, max u v w, max u v w} M with heM
+  set eM := Stacks.SheafOfModules.uliftForPresentationSelfIso.{u, v, max u v w, max u v w} M with heM
   exact ⟨p.generators.I, p.relations.I, free p.generators.I, free p.relations.I,
     fun i ↦ eU.hom ≫ ιFree i, fun k ↦ eU.hom ≫ ιFree k,
-    ⟨isColimit_cofan_comp_iso eU _ (isColimitFreeCofan _)⟩,
-    ⟨isColimit_cofan_comp_iso eU _ (isColimitFreeCofan _)⟩,
+    ⟨Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso eU _ (isColimitFreeCofan _)⟩,
+    ⟨Stacks.CategoryTheory.Limits.isColimit_cofan_comp_iso eU _ (isColimitFreeCofan _)⟩,
     (freeHomEquiv _).symm p.relations.s ≫ kernel.ι _, p.generators.π ≫ eM.inv, by simp,
     ⟨p.isColimit.ofIsoColimit (Cofork.ext eM.symm rfl)⟩⟩
 
 /-- **The two encodings of a global presentation agree.** -/
-theorem hasGlobalPresentation_iff_nonempty_presentation (M : SheafOfModules.{max u v w} R) :
-    M.HasGlobalPresentation ↔ Nonempty M.Presentation :=
+theorem _root_.Stacks.SheafOfModules.hasGlobalPresentation_iff_nonempty_presentation (M : SheafOfModules.{max u v w} R) :
+    (Stacks.SheafOfModules.HasGlobalPresentation M) ↔ Nonempty M.Presentation :=
   ⟨fun h ↦ h.nonempty_presentation, fun ⟨p⟩ ↦ .of_presentation p⟩
 
 end SheafOfModules
@@ -235,24 +235,24 @@ namespace SheafOfModules
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 /-- Sheafification of abelian groups exists on every slice site. -/
-private theorem hasSheafify_over_addCommGrpCat (J : GrothendieckTopology C) (X : C) :
+private theorem _root_.Stacks.SheafOfModules.hasSheafify_over_addCommGrpCat (J : GrothendieckTopology C) (X : C) :
     HasSheafify (J.over X) AddCommGrpCat.{max u v w} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over X)
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, max u v} (J.over X)
 
 /-- Every slice site has `WEqualsLocallyBijective` for abelian groups. -/
-private theorem wEqualsLocallyBijective_over_addCommGrpCat (J : GrothendieckTopology C) (X : C) :
+private theorem _root_.Stacks.SheafOfModules.wEqualsLocallyBijective_over_addCommGrpCat (J : GrothendieckTopology C) (X : C) :
     (J.over X).WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
-  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
+  Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w,
     max u v, v} (J.over X)
 
 /-- Restriction along `Over.map` preserves colimits. -/
-theorem preservesColimitsOfSize_overMap (R : Sheaf J RingCat.{max u v w}) {X Y : C} (f : X ⟶ Y) :
+theorem _root_.Stacks.Root.SheafOfModules.preservesColimitsOfSize_overMap (R : Sheaf J RingCat.{max u v w}) {X Y : C} (f : X ⟶ Y) :
     PreservesColimitsOfSize.{max u v w, max u v w}
       (SheafOfModules.overMap.{max u v w} R f) := by
-  have := hasSheafify_over_addCommGrpCat.{u, v, w} J X
-  have := hasSheafify_over_addCommGrpCat.{u, v, w} J Y
-  have := wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J X
-  have := wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J Y
+  have := Stacks.SheafOfModules.hasSheafify_over_addCommGrpCat.{u, v, w} J X
+  have := Stacks.SheafOfModules.hasSheafify_over_addCommGrpCat.{u, v, w} J Y
+  have := Stacks.SheafOfModules.wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J X
+  have := Stacks.SheafOfModules.wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J Y
   let Φ := SheafOfModules.overMap.{max u v w} R f
   let G := SheafOfModules.toSheaf.{max u v w} (R.over X)
   let H := (Over.map f).sheafPushforwardContinuous AddCommGrpCat.{max u v w}
@@ -268,17 +268,17 @@ theorem preservesColimitsOfSize_overMap (R : Sheaf J RingCat.{max u v w}) {X Y :
   exact preservesColimits_of_reflects_of_preserves Φ G
 
 /-- Having a global presentation is stable under restriction along a morphism of the site. -/
-theorem HasGlobalPresentation.overMap {R : Sheaf J RingCat.{max u v w}}
+theorem _root_.Stacks.SheafOfModules.HasGlobalPresentation.overMap {R : Sheaf J RingCat.{max u v w}}
     (M : SheafOfModules.{max u v w} R) {X Y : C} (f : X ⟶ Y)
-    (h : (M.over Y).HasGlobalPresentation) : (M.over X).HasGlobalPresentation := by
-  have := hasSheafify_over_addCommGrpCat.{u, v, w} J X
-  have := hasSheafify_over_addCommGrpCat.{u, v, w} J Y
-  have := wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J X
-  have := wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J Y
+    (h : (Stacks.SheafOfModules.HasGlobalPresentation (M.over Y))) : (Stacks.SheafOfModules.HasGlobalPresentation (M.over X)) := by
+  have := Stacks.SheafOfModules.hasSheafify_over_addCommGrpCat.{u, v, w} J X
+  have := Stacks.SheafOfModules.hasSheafify_over_addCommGrpCat.{u, v, w} J Y
+  have := Stacks.SheafOfModules.wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J X
+  have := Stacks.SheafOfModules.wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J Y
   have : PreservesColimitsOfSize.{max u v w, max u v w}
-      (SheafOfModules.overMap.{max u v w} R f) := preservesColimitsOfSize_overMap.{u, v, w} R f
-  obtain ⟨p⟩ := (hasGlobalPresentation_iff_nonempty_presentation.{max u v, v, w} _).mp h
-  refine (hasGlobalPresentation_iff_nonempty_presentation.{max u v, v, w} _).mpr
+      (SheafOfModules.overMap.{max u v w} R f) := Stacks.Root.SheafOfModules.preservesColimitsOfSize_overMap.{u, v, w} R f
+  obtain ⟨p⟩ := (Stacks.SheafOfModules.hasGlobalPresentation_iff_nonempty_presentation.{max u v, v, w} _).mp h
+  refine (Stacks.SheafOfModules.hasGlobalPresentation_iff_nonempty_presentation.{max u v, v, w} _).mpr
     ⟨Presentation.ofIsIso ((SheafOfModules.overFunctorMap R f).app M).hom
       (p.map (SheafOfModules.overMap R f)
         (SheafOfModules.overMapUnitIso f).symm)⟩
@@ -478,9 +478,9 @@ encodings of a global presentation are matched by
 `SheafOfModules.hasGlobalPresentation_iff_nonempty_presentation`. -/
 theorem hasGlobalPresentation_tensorSheaf
     {F G : SheafOfModules.{max u v w} (TensorSheafification.structureSheaf 𝒪 h𝒪)}
-    (hF : F.HasGlobalPresentation) (hG : G.HasGlobalPresentation) :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪)
-        (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj (F)).obj (G))).HasGlobalPresentation := by
+    (hF : (Stacks.SheafOfModules.HasGlobalPresentation F)) (hG : (Stacks.SheafOfModules.HasGlobalPresentation G)) :
+    (Stacks.SheafOfModules.HasGlobalPresentation ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪)
+        (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj (F)).obj (G)))) := by
   obtain ⟨p⟩ := hF.nonempty_presentation
   obtain ⟨q⟩ := hG.nonempty_presentation
   exact SheafOfModules.HasGlobalPresentation.of_presentation
@@ -492,9 +492,9 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
 restrictions of the two factors are. -/
 theorem hasGlobalPresentation_tensorSheaf_over (Z : C)
     {F G : SheafOfModules.{max u v w} (TensorSheafification.structureSheaf 𝒪 h𝒪)}
-    (hF : (F.over Z).HasGlobalPresentation) (hG : (G.over Z).HasGlobalPresentation) :
-    (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪)
-        (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj (F)).obj (G))).over Z).HasGlobalPresentation := by
+    (hF : (Stacks.SheafOfModules.HasGlobalPresentation (F.over Z))) (hG : (Stacks.SheafOfModules.HasGlobalPresentation (G.over Z))) :
+    (Stacks.SheafOfModules.HasGlobalPresentation (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪)
+        (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj (F)).obj (G))).over Z)) := by
   have := SheafOfModules.hasSheafify_over_addCommGrpCat.{u, v, w} J Z
   have := SheafOfModules.wEqualsLocallyBijective_over_addCommGrpCat.{u, v, w} J Z
   have hpf : PreservesFilteredColimitsOfSize.{max u v, max u v}
@@ -516,9 +516,9 @@ on each member of that refinement the tensored presentation presents the tensor 
 @[ega "I 9.1.1" "more general"]
 theorem isQuasicoherentOnSite_tensorSheaf
     (F G : SheafOfModules.{max u v w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite] :
-    ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪)
-        (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj (F)).obj (G))).IsQuasicoherentOnSite where
+    [(IsQuasicoherentOnSite F)] [(IsQuasicoherentOnSite G)] :
+    (IsQuasicoherentOnSite ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ (𝒪)
+        (forget₂ CommRingCat RingCat) (h𝒪)⟩).obj (F)).obj (G)))) where
   locally_hasGlobalPresentation W := by
     obtain ⟨I₁, V₁, g₁, hc₁, hp₁⟩ :=
       SheafOfModules.IsQuasicoherentOnSite.locally_hasGlobalPresentation (M := F) W
@@ -553,7 +553,7 @@ theorem isQuasicoherentOnSite_tensorSheaf
 presented on the trivial covering of every object, being a coproduct of one copy of itself with
 no relations. -/
 instance isQuasicoherentOnSite_unit :
-    (SheafOfModules.unit (TensorSheafification.structureSheaf 𝒪 h𝒪)).IsQuasicoherentOnSite where
+    (IsQuasicoherentOnSite (SheafOfModules.unit (TensorSheafification.structureSheaf 𝒪 h𝒪))) where
   locally_hasGlobalPresentation U := by
     refine ⟨PUnit.{max u v + 1}, fun _ ↦ U, fun _ ↦ 𝟙 U, ?_, fun _ ↦ ?_⟩
     · have htop : Sieve.ofArrows (fun _ : PUnit.{max u v + 1} ↦ U) (fun _ ↦ 𝟙 U) = ⊤ := by
@@ -563,9 +563,9 @@ instance isQuasicoherentOnSite_unit :
       rw [htop]
       exact J.top_mem U
     · exact ⟨PUnit.{max u v w + 1}, PUnit.{max u v w + 1}, _, _, fun _ ↦ 𝟙 _,
-        fun _ ↦ 𝟙 _, ⟨isColimitCofanPUnit _⟩, ⟨isColimitCofanPUnit _⟩, 0, 𝟙 _,
+        fun _ ↦ 𝟙 _, ⟨CategoryTheory.Limits.isColimitCofanPUnit _⟩, ⟨CategoryTheory.Limits.isColimitCofanPUnit _⟩, 0, 𝟙 _,
         Category.comp_id _,
-        ⟨isColimitCokernelCoforkOfIso (Iso.refl _)⟩⟩
+        ⟨CategoryTheory.Limits.isColimitCokernelCoforkOfIso (Iso.refl _)⟩⟩
 
 end Quasicoherent
 

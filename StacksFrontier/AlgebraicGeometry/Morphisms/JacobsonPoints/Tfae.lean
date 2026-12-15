@@ -30,11 +30,13 @@ canonical residue field map. Closed points are expressed by closed singleton sub
 * [Stacks Project, Tag 01TB](https://stacks.math.columbia.edu/tag/01TB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -42,13 +44,13 @@ universe u
 closed points under every locally finite type morphism to it have closed image, and the induced
 residue field extensions are finite. -/
 @[stacks 01TB, ega "IV 10.4.7" "(1) => (3)", ega "IV 10.9.2" "more general"]
-public theorem jacobsonSpace_finiteTypePoints_tfae (S : Scheme.{u}) :
+public theorem jacobsonSpace_finiteTypePoints_tfae (S : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       JacobsonSpace S,
-      S.finiteTypePoints = {s | IsClosed ({s} : Set S)},
-      ∀ (T : Scheme.{u}) (f : T ⟶ S) [LocallyOfFiniteType f] (t : T),
+      (AlgebraicGeometry.Scheme.finiteTypePoints S) = {s | IsClosed ({s} : Set S)},
+      ∀ (T : AlgebraicGeometry.Scheme.{u}) (f : T ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (t : T),
         IsClosed ({t} : Set T) → IsClosed ({f t} : Set S),
-      ∀ (T : Scheme.{u}) (f : T ⟶ S) [LocallyOfFiniteType f] (t : T),
+      ∀ (T : AlgebraicGeometry.Scheme.{u}) (f : T ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (t : T),
         IsClosed ({t} : Set T) → (
           IsClosed ({f t} : Set S) ∧
             letI := (f.residueFieldMap t).hom.toAlgebra
@@ -71,10 +73,10 @@ public theorem jacobsonSpace_finiteTypePoints_tfae (S : Scheme.{u}) :
   tfae_have 3 → 2 := by
     refine fun h ↦ Set.ext fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
     · change AlgebraicGeometry.IsFiniteTypePoint x at hx
-      have : LocallyOfFiniteType (S.fromSpecResidueField x) := hx.1
+      have : AlgebraicGeometry.LocallyOfFiniteType (S.fromSpecResidueField x) := hx.1
       change IsClosed ({x} : Set S)
-      simpa only [Scheme.fromSpecResidueField_apply x (IsLocalRing.closedPoint _)] using
-        h (Spec (.of (S.residueField x))) (S.fromSpecResidueField x)
+      simpa only [AlgebraicGeometry.Scheme.fromSpecResidueField_apply x (IsLocalRing.closedPoint _)] using
+        h (AlgebraicGeometry.Spec (.of (S.residueField x))) (S.fromSpecResidueField x)
           (IsLocalRing.closedPoint (S.residueField x))
           (IsLocalRing.isClosed_singleton_closedPoint _)
     · obtain ⟨y, hy, hfin⟩ := inter_finiteTypePoints_nonempty hx.isLocallyClosed ⟨x, rfl⟩
@@ -89,3 +91,4 @@ public theorem jacobsonSpace_finiteTypePoints_tfae (S : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

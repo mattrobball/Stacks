@@ -132,9 +132,9 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X))
 
 /-! ### The composite comparison functor -/
 
@@ -143,204 +143,204 @@ chart's scheme into its small étale site, followed by the inverse of the compar
 with the small étale site of the chart space, the comparison equivalence of Stacks 04M0, and the
 projection of the slice at the chart. It sends a Zariski open of the chart's scheme to the étale
 chart of `X` which that open cuts out. -/
-noncomputable abbrev chartComparisonFunctor (A : SmallEtale B S hS X.obj) :
-    (chartScheme A).Opens ⥤ SmallEtale B S hS X.obj :=
-  ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-      (chartScheme A) (chartFppfObject B S hS X A).left.property) ⋙
-    (representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X A)).inverse) ⋙
-    ((SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor ⋙ Over.forget A)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartComparisonFunctor (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens ⥤ Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj :=
+  ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property) ⋙
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)).inverse) ⋙
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor ⋙ Over.forget A)
 
 /-- The composite comparison functor sends a Zariski open of the chart's scheme to the étale
 chart of `X` which it cuts out. -/
-theorem chartComparisonFunctor_obj (A : SmallEtale B S hS X.obj) (V : (chartScheme A).Opens) :
-    (chartComparisonFunctor B S hS X A).obj V = openChartOfComparison B S hS X A V := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartComparisonFunctor_obj (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    (Stacks.AlgebraicGeometry.Space.chartComparisonFunctor B S hS X A).obj V = Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V := rfl
 
 /-- The morphism of étale charts of `X` which an inclusion of Zariski opens of a chart's scheme
 induces, through the comparison of the two small étale sites and the localization of Stacks 04M0
 at the chart. -/
-noncomputable abbrev openChartOfComparisonHom (A : SmallEtale B S hS X.obj)
-    {V' V : (chartScheme A).Opens} (h : V' ≤ V) :
-    openChartOfComparison B S hS X A V' ⟶ openChartOfComparison B S hS X A V :=
-  (chartComparisonFunctor B S hS X A).map (homOfLE h)
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {V' V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} (h : V' ≤ V) :
+    Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V' ⟶ Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V :=
+  (Stacks.AlgebraicGeometry.Space.chartComparisonFunctor B S hS X A).map (homOfLE h)
 
 /-- The composite comparison functor acts on an inclusion of Zariski opens as the induced
 morphism of étale charts. -/
-theorem chartComparisonFunctor_map (A : SmallEtale B S hS X.obj)
-    {V' V : (chartScheme A).Opens} (h : V' ≤ V) :
-    (chartComparisonFunctor B S hS X A).map (homOfLE h)
-      = openChartOfComparisonHom B S hS X A h := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartComparisonFunctor_map (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {V' V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} (h : V' ≤ V) :
+    (Stacks.AlgebraicGeometry.Space.chartComparisonFunctor B S hS X A).map (homOfLE h)
+      = Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A h := rfl
 
 /-- A morphism of étale charts is determined by its underlying morphism of schemes. -/
-theorem hom_ext_of_toScheme_map_eq {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {P Q : SmallEtale B S hS F} {a b : P ⟶ Q}
-    (hab : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map a)
-      = (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS F).map b)) : a = b :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.hom_ext_of_toScheme_map_eq {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    {P Q : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} {a b : P ⟶ Q}
+    (hab : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).map a)
+      = (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F).map b)) : a = b :=
   ObjectProperty.hom_ext _ <| CostructuredArrow.hom_ext _ _ <| Over.OverMorphism.ext <|
     B.inclusion.map_injective hab
 
 /-- The scheme of the étale chart which the comparison equivalences attach to a Zariski open of a
 chart's scheme is, definitionally, that open subscheme. -/
-theorem chartScheme_openChartOfComparison (A : SmallEtale B S hS X.obj)
-    (V : (chartScheme A).Opens) :
-    chartScheme (openChartOfComparison B S hS X A V) = V.toScheme := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartScheme_openChartOfComparison (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    Stacks.AlgebraicGeometry.Space.chartScheme (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V) = V.toScheme := rfl
 
 /-- The morphism of schemes underlying the morphism of étale charts induced by an inclusion of
 Zariski opens is, definitionally, the inclusion of the open subschemes. -/
-theorem toScheme_map_toOver_map_openChartOfComparisonHom (A : SmallEtale B S hS X.obj)
-    {V' V : (chartScheme A).Opens} (h : V' ≤ V) :
-    (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map
-        (openChartOfComparisonHom B S hS X A h))
-      = (chartScheme A).homOfLE h := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_map_toOver_map_openChartOfComparisonHom (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {V' V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} (h : V' ≤ V) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map
+        (Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A h))
+      = (Stacks.AlgebraicGeometry.Space.chartScheme A).homOfLE h := rfl
 
 /-! ### Continuity of the composite comparison functor -/
 
 /-- The comparison functor of Stacks 04M0 at a chart is continuous, for the topology of the chart
 space spelled as the small étale topology of `yoneda.obj` of the chart's object. -/
-instance isContinuous_chartLocalizationEquivalence_yoneda (A : SmallEtale B S hS X.obj) :
-    (SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor.IsContinuous
-      (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))
-      ((SmallEtale.topology B S hS X.obj).over A) :=
-  isContinuous_chartLocalization_chartSpace B S hS X A
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalizationEquivalence_yoneda (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor.IsContinuous
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A) :=
+  Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalization_chartSpace B S hS X A
 
 /-- The comparison equivalence of Stacks 04M0 followed by the projection of the slice at the
 chart is continuous. -/
-instance isContinuous_chartLocalizationEquivalence_comp_forget (A : SmallEtale B S hS X.obj) :
-    ((SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor ⋙
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_chartLocalizationEquivalence_comp_forget (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor ⋙
       Over.forget A).IsContinuous
-      (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))
-      (SmallEtale.topology B S hS X.obj) :=
-  Functor.isContinuous_comp _ _ _ ((SmallEtale.topology B S hS X.obj).over A) _
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) :=
+  Functor.isContinuous_comp _ _ _ ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A) _
 
 /-- The inclusion of the small Zariski site of the chart's scheme followed by the inverse of the
 comparison of the two small étale sites is continuous. -/
-instance isContinuous_opensToSmallEtale_comp_representedInverse (A : SmallEtale B S hS X.obj) :
-    ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-        (chartScheme A) (chartFppfObject B S hS X A).left.property) ⋙
-      (representedSmallEtaleEquivalence B S hS
-        (chartFppfObject B S hS X A)).inverse).IsContinuous
-      (Opens.grothendieckTopology ↥(chartScheme A))
-      (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A))) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_opensToSmallEtale_comp_representedInverse (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property) ⋙
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS
+        (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)).inverse).IsContinuous
+      (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.Space.chartScheme A))
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A))) :=
   Functor.isContinuous_comp _ _ _
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B) (chartScheme A)
-      (chartFppfObject B S hS X A).left.property) _
+    (Stacks.AlgebraicGeometry.SmallEtale.topology (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (Stacks.AlgebraicGeometry.Space.chartScheme A)
+      (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property) _
 
 /-- The composite comparison functor of a chart is continuous from the small Zariski site of the
 chart's scheme to the small étale site of `X`. -/
-instance isContinuous_chartComparisonFunctor (A : SmallEtale B S hS X.obj) :
-    (chartComparisonFunctor B S hS X A).IsContinuous
-      (Opens.grothendieckTopology ↥(chartScheme A)) (SmallEtale.topology B S hS X.obj) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.isContinuous_chartComparisonFunctor (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartComparisonFunctor B S hS X A).IsContinuous
+      (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.Space.chartScheme A)) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) :=
   Functor.isContinuous_comp _ _ _
-    (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A))) _
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A))) _
 
 /-! ### The composite structure map -/
 
 /-- The first half of the composite structure map of a chart: the comparison of structure sheaves
 of the small étale site of the chart's scheme, followed by the structure map of the inverse of the
 comparison of the two small étale sites. -/
-noncomputable def chartComparisonRingMapZariski (A : SmallEtale B S hS X.obj) :
-    (chartScheme A).ringCatSheaf ⟶
-      (((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-          (chartScheme A) (chartFppfObject B S hS X A).left.property) ⋙
-        (representedSmallEtaleEquivalence B S hS
-          (chartFppfObject B S hS X A)).inverse).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥(chartScheme A))
-        (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))).obj
-          (chartStructureRingSheaf B S hS X A) :=
-  (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) (chartScheme A)
-      (chartFppfObject B S hS X A).left.property) ≫
-    ((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-          (chartScheme A)
-          (chartFppfObject B S hS X A).left.property).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥(chartScheme A))
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
-          (chartScheme A) (chartFppfObject B S hS X A).left.property)).map
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartComparisonRingMapZariski (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartScheme A).ringCatSheaf ⟶
+      (((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property) ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS
+          (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)).inverse).sheafPushforwardContinuous RingCat.{u}
+        (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.Space.chartScheme A))
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))).obj
+          (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X A) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.structureMap (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) (Stacks.AlgebraicGeometry.Space.chartScheme A)
+      (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property) ≫
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.chartScheme A)
+          (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property).sheafPushforwardContinuous RingCat.{u}
+        (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.Space.chartScheme A))
+        (Stacks.AlgebraicGeometry.SmallEtale.topology (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property)).map
       (Stacks.SheafOfModules.reindexBackSharp
-        (J' := SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))
-        (representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X A))
-        (representedSchemeStructureSheaf B S hS (chartFppfObject B S hS X A)))
+        (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A))
+        (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
 
 /-- The second half of the composite structure map of a chart: the two steps of the localization
 of Stacks 04M0, both of which carry the identity as their structure map. -/
-noncomputable def chartComparisonRingMapEtale (A : SmallEtale B S hS X.obj) :
-    chartStructureRingSheaf B S hS X A ⟶
-      (((SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor ⋙
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartComparisonRingMapEtale (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X A ⟶
+      (((Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor ⋙
         Over.forget A).sheafPushforwardContinuous RingCat.{u}
-        (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))
-        (SmallEtale.topology B S hS X.obj)).obj (structureRingSheaf B S hS X) :=
-  (𝟙 (chartStructureRingSheaf B S hS X A)) ≫
-    ((SmallEtale.chartLocalizationEquivalence B S hS X.obj
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) :=
+  (𝟙 (Stacks.AlgebraicGeometry.Space.chartStructureRingSheaf B S hS X A)) ≫
+    ((Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj
           A).functor.sheafPushforwardContinuous RingCat.{u}
-        (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))
-        ((SmallEtale.topology B S hS X.obj).over A)).map
-      (𝟙 ((structureRingSheaf B S hS X).over A))
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
+        ((Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A)).map
+      (𝟙 ((Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over A))
 
 /-- The composite structure map of a chart: the morphism of sheaves of rings along which the
 chart restriction is the direct image of `M`. -/
-noncomputable def chartComparisonRingMap (A : SmallEtale B S hS X.obj) :
-    (chartScheme A).ringCatSheaf ⟶
-      ((chartComparisonFunctor B S hS X A).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥(chartScheme A))
-        (SmallEtale.topology B S hS X.obj)).obj (structureRingSheaf B S hS X) :=
-  chartComparisonRingMapZariski B S hS X A ≫
-    (((_root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
-          (chartScheme A) (chartFppfObject B S hS X A).left.property) ⋙
-        (representedSmallEtaleEquivalence B S hS
-          (chartFppfObject B S hS X A)).inverse).sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥(chartScheme A))
-        (SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))).map
-      (chartComparisonRingMapEtale B S hS X A)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartComparisonRingMap (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartScheme A).ringCatSheaf ⟶
+      ((Stacks.AlgebraicGeometry.Space.chartComparisonFunctor B S hS X A).sheafPushforwardContinuous RingCat.{u}
+        (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.Space.chartScheme A))
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)).obj (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) :=
+  Stacks.AlgebraicGeometry.Space.chartComparisonRingMapZariski B S hS X A ≫
+    (((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property) ⋙
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS
+          (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)).inverse).sheafPushforwardContinuous RingCat.{u}
+        (Opens.grothendieckTopology ↥(Stacks.AlgebraicGeometry.Space.chartScheme A))
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))).map
+      (Stacks.AlgebraicGeometry.Space.chartComparisonRingMapEtale B S hS X A)
 
 /-- The component of the composite structure map over a Zariski open of the chart's scheme is
 `AlgebraicGeometry.Space.chartSectionsRingHom`. -/
-theorem chartComparisonRingMap_hom_app (A : SmallEtale B S hS X.obj)
-    (V : (chartScheme A).Opens) :
-    ((chartComparisonRingMap B S hS X A).hom.app (op V)).hom
-      = chartSectionsRingHom B S hS X A V := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartComparisonRingMap_hom_app (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    ((Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A).hom.app (op V)).hom
+      = Stacks.AlgebraicGeometry.Space.chartSectionsRingHom B S hS X A V := rfl
 
 /-! ### The chart restriction as a direct image -/
 
 /-- The chart restriction of `M` to the small Zariski site of the chart's scheme is the direct
 image of `M` along the composite comparison functor, with the composite structure map. -/
-theorem restrictModule_chartSchemeEtaleModule_eq_pushforward (hM : M.IsQuasicoherentOnSite)
-    (A : SmallEtale B S hS X.obj) :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
-        (chartScheme A) (chartFppfObject B S hS X A).left.property).obj
-          (chartSchemeEtaleModule B S hS X M hM A)
-      = (SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).obj M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.restrictModule_chartSchemeEtaleModule_eq_pushforward (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
+    (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+        (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property).obj
+          (Stacks.AlgebraicGeometry.Space.chartSchemeEtaleModule B S hS X M hM A)
+      = (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A)).obj M :=
   Stacks.SheafOfModules.pushforward_four_obj
-    (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
-      (chartScheme A) (chartFppfObject B S hS X A).left.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.structureMap (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      (Stacks.AlgebraicGeometry.Space.chartScheme A) (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A).left.property)
     (Stacks.SheafOfModules.reindexBackSharp
-      (J' := SmallEtale.topology B S hS (yoneda.obj (chartFppfObject B S hS X A)))
-      (representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X A))
-      (representedSchemeStructureSheaf B S hS (chartFppfObject B S hS X A)))
-    (G₃ := (SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor)
+      (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A))
+      (Stacks.AlgebraicGeometry.Space.representedSchemeStructureSheaf B S hS (Stacks.AlgebraicGeometry.Space.chartFppfObject B S hS X A)))
+    (G₃ := (Stacks.AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor)
     (G₄ := Over.forget A)
-    (L₄ := (SmallEtale.topology B S hS X.obj).over A)
-    (L₅ := SmallEtale.topology B S hS X.obj)
-    (Q₄ := (structureRingSheaf B S hS X).over A)
-    (Q₅ := structureRingSheaf B S hS X)
+    (L₄ := (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj).over A)
+    (L₅ := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Q₄ := (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X).over A)
+    (Q₅ := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
     (𝟙 _) (𝟙 _) M
 
 /-- Over a Zariski open `V` of the chart's scheme, the sections of the direct image of `M` along
 the composite comparison functor are the sections of `M` over the étale chart which `V` cuts out,
 with scalars restricted along the composite structure map. -/
-theorem chartComparisonPushforward_obj_val_obj (A : SmallEtale B S hS X.obj)
-    (V : (chartScheme A).Opens) :
-    ((SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).obj M).val.obj (op V)
-      = (ModuleCat.restrictScalars ((chartComparisonRingMap B S hS X A).hom.app (op V)).hom).obj
-          (M.val.obj (op (openChartOfComparison B S hS X A V))) :=
-  Stacks.SheafOfModules.pushforward_obj_val_obj (chartComparisonRingMap B S hS X A) M V
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartComparisonPushforward_obj_val_obj (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A)).obj M).val.obj (op V)
+      = (ModuleCat.restrictScalars ((Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A).hom.app (op V)).hom).obj
+          (M.val.obj (op (Stacks.AlgebraicGeometry.Space.openChartOfComparison B S hS X A V))) :=
+  Stacks.SheafOfModules.pushforward_obj_val_obj (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A) M V
 
 /-- The restriction map of the direct image of `M` along the composite comparison functor, along
 an inclusion `V' ≤ V` of Zariski opens of the chart's scheme, is the restriction map of `M` along
 the induced morphism of étale charts. -/
-theorem chartComparisonPushforward_presheaf_map (A : SmallEtale B S hS X.obj)
-    {V' V : (chartScheme A).Opens} (h : V' ≤ V) :
-    ((SheafOfModules.pushforward.{u} (chartComparisonRingMap B S hS X A)).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartComparisonPushforward_presheaf_map (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {V' V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} (h : V' ≤ V) :
+    ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A)).obj
         M).val.presheaf.map (homOfLE h).op
-      = M.val.presheaf.map (openChartOfComparisonHom B S hS X A h).op :=
-  Stacks.SheafOfModules.pushforward_obj_val_presheaf_map (chartComparisonRingMap B S hS X A) M
+      = M.val.presheaf.map (Stacks.AlgebraicGeometry.Space.openChartOfComparisonHom B S hS X A h).op :=
+  Stacks.SheafOfModules.pushforward_obj_val_presheaf_map (Stacks.AlgebraicGeometry.Space.chartComparisonRingMap B S hS X A) M
     (homOfLE h)
 
 end AlgebraicGeometry.Space

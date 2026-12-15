@@ -29,7 +29,7 @@ triangles may be carried out after completion.
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
-  Dualizing.hasProductsOfShape_nat_derivedCategory
+  Stacks.Dualizing.hasProductsOfShape_nat_derivedCategory
 
 universe u
 

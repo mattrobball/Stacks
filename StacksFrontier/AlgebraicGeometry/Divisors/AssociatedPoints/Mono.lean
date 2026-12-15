@@ -34,14 +34,16 @@ has no weakly associated point, hence is zero by Stacks tag 05AP.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A monomorphism of sheaves of modules on a scheme is injective on every stalk. -/
-lemma stalk_map_injective_of_mono {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) [Mono f]
+lemma stalk_map_injective_of_mono {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (f : F ⟶ G) [Mono f]
     (x : X) :
     Function.Injective (((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map f.val)).hom) := by
@@ -53,7 +55,7 @@ lemma stalk_map_injective_of_mono {X : Scheme.{u}} {F G : X.Modules} (f : F ⟶ 
 
 /-- A monomorphism of sheaves of modules carries weakly associated points to weakly associated
 points. -/
-lemma weaklyAssociatedPoints_subset_of_mono {X : Scheme.{u}} {F G : X.Modules} (i : F ⟶ G)
+lemma weaklyAssociatedPoints_subset_of_mono {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} (i : F ⟶ G)
     [Mono i] :
     Stacks.Divisors.weaklyAssociatedPoints F ⊆ Stacks.Divisors.weaklyAssociatedPoints G := by
   intro x hx
@@ -66,7 +68,7 @@ lemma weaklyAssociatedPoints_subset_of_mono {X : Scheme.{u}} {F G : X.Modules} (
 /-- **Stacks Project, Tag 0AVP.** A map of quasi-coherent modules is a monomorphism if its map
 on stalks is injective at every weakly associated point of its source. -/
 @[stacks 0AVP]
-theorem mono_of_stalk_injective_on_weaklyAssociatedPoints {X : Scheme.{u}} {F G : X.Modules}
+theorem mono_of_stalk_injective_on_weaklyAssociatedPoints {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G)
     (hf : ∀ x : X,
       (Function.Injective
@@ -106,3 +108,4 @@ theorem mono_of_stalk_injective_on_weaklyAssociatedPoints {X : Scheme.{u}} {F G 
     ((isZero_iff_weaklyAssociatedPoints_eq_empty K).2 hempty)
 
 end AlgebraicGeometry
+end Stacks

@@ -46,9 +46,10 @@ These are the site counterparts of `Stacks.Cohomology.InvertibleDerived.assocGam
 * [Stacks Project, Tag 0FPY](https://stacks.math.columbia.edu/tag/0FPY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.SiteModules MonoidalCategory
 
 universe u
@@ -137,9 +138,9 @@ theorem isIso_assocAdj_counit_free (n : ℕ) :
 /-- **The counit of `assocF ⊣ gammaF` is an isomorphism at a direct summand of a finite free
 module.** -/
 theorem isIso_assocAdj_counit (F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hF : _root_.IsDirectSummandOfFiniteFree _ F) :
+    (hF : IsDirectSummandOfFiniteFree _ F) :
     IsIso ((assocAdj X).counit.app F) := by
-  obtain ⟨n, i, r, h⟩ := (_root_.isDirectSummandOfFiniteFree_iff_free _ F).mp hF
+  obtain ⟨n, i, r, h⟩ := (isDirectSummandOfFiniteFree_iff_free _ F).mp hF
   have := isIso_assocAdj_counit_free X n
   exact Stacks.AssociatedSheaf.isIso_counit_of_retract (assocAdj X) ⟨i, r, h⟩
 
@@ -377,7 +378,7 @@ def assocTotIso (P P' : CochainComplex (ModuleCat.{u} (GammaRing X)) ℤ) :
         (((assocF X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
         (((assocF X).mapHomologicalComplex (ComplexShape.up ℤ)).obj P')
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O) (ComplexShape.up ℤ) :=
-  Functor.mapBifunctorTotalIso (curriedTensor _)
+  CategoryTheory.Functor.mapBifunctorTotalIso (curriedTensor _)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)
     (assocF X) (assocF X) (assocF X) assocTensorIso
     (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
@@ -387,3 +388,4 @@ def assocTotIso (P P' : CochainComplex (ModuleCat.{u} (GammaRing X)) ℤ) :
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

@@ -31,18 +31,20 @@ through `Z`, Stacks 03MB), so `i^*m` is the cokernel of a zero map.
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Y : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS Y.obj)
 
 /-- **The inverse image along the inclusion of a closed subspace kills the inclusion of its
@@ -88,3 +90,4 @@ def conormalModuleIsoUnitOfIsColimit (hc : IsColimit (CokernelCofork.ofπ m hm))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

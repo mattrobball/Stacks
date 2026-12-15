@@ -44,13 +44,15 @@ two remaining conditions on the glued triple are proved here:
 * [Stacks Project, Tag 0GI1](https://stacks.math.columbia.edu/tag/0GI1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Artin
 
@@ -58,7 +60,7 @@ attribute [local instance] Space.pointTopology
 
 namespace ContractionSituation
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A compatible family of triples on an étale covering family of the locally Noetherian site
 over `S` has an amalgamation. -/
@@ -70,7 +72,7 @@ theorem exists_mapTriple_eq_of_isEtaleCovering (c : ContractionSituation B S hS)
       (gj : Y ⟶ E.2.X j), gi ≫ E.2.f i = gj ≫ E.2.f j →
         mapTriple c gi.hom (t i) = mapTriple c gj.hom (t j)) :
     ∃ s : Triple c E.1.obj, ∀ i, mapTriple c (E.2.f i).hom s = t i := by
-  have hetale : ∀ i, Etale ((BigFppfOver.toScheme B S hS).map (E.2.f i).hom) := fun i =>
+  have hetale : ∀ i, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (E.2.f i).hom) := fun i =>
     LocallyNoetherianOver.etale_of_isEtaleCovering B S hS hE i
   have hcov : Sieve.ofArrows (fun i => (E.2.X i).obj) (fun i => (E.2.f i).hom) ∈
       BigFppfOver.topology B S hS E.1.obj :=
@@ -202,3 +204,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

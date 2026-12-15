@@ -91,15 +91,17 @@ The union of open substacks the existence statement takes is that of **Stacks 05
 * [Stacks Project, Tag 0DZR](https://stacks.math.columbia.edu/tag/0DZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The restriction of a representable 1-morphism to an open substack is representable.** The
 inclusion of an open substack is representable by algebraic spaces by **Stacks 04YL**, and
@@ -212,18 +214,18 @@ theorem hasRelativeProperty_baseChange_algebraicStacks
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (hfst : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom.hom)
     (hPf : HasRelativeProperty B S hS P f.hom hf) :
     HasRelativeProperty B S hS P Q.fst.hom hfst := by
-  have hQc : Bicategory.IsTwoFibreProduct (Bicategory.TwoCommSq.underlying Q) :=
-    Bicategory.isTwoFibreProduct_underlying
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.TwoCommSq.underlying Q) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (twoFibreProductSquareAlgebraicStacks B S hS g f) hQ
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         g.hom f.hom)
   exact hasRelativeProperty_baseChange.{u, u, u + 1} B S hS P 𝒳.val 𝒴.val 𝒵.val f.hom g.hom
-    (Bicategory.TwoCommSq.underlying Q) hQc hf hPf
+    (CategoryTheory.Bicategory.TwoCommSq.underlying Q) hQc hf hPf
 
 /-- **Stacks 0302 for a 2-fibre product square of algebraic stacks.** In a 2-fibre product square
 over a cospan `g : 𝒵 ⟶ 𝒴`, `f : 𝒳 ⟶ 𝒴` of algebraic stacks over `S`, the projection to `𝒵` is
@@ -234,28 +236,28 @@ underlying square, exactly as in
 `AlgebraicGeometry.Stack.hasRelativeProperty_baseChange_algebraicStacks`. -/
 theorem isRepresentableByAlgebraicSpaces_baseChange_algebraicStacks
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom) :
     IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom.hom := by
-  have hQc : Bicategory.IsTwoFibreProduct (Bicategory.TwoCommSq.underlying Q) :=
-    Bicategory.isTwoFibreProduct_underlying
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct (CategoryTheory.Bicategory.TwoCommSq.underlying Q) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (twoFibreProductSquareAlgebraicStacks B S hS g f) hQ
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         g.hom f.hom)
   exact isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS 𝒳.val 𝒴.val 𝒵.val
-    f.hom g.hom (Bicategory.TwoCommSq.underlying Q) hQc hf
+    f.hom g.hom (CategoryTheory.Bicategory.TwoCommSq.underlying Q) hQc hf
 
 /-- The base change of the inclusion of an open substack along `g` is representable by algebraic
 spaces and is an open immersion. -/
 private theorem isRepresentableByAlgebraicSpaces_and_isOpenImmersion_twoFibreProductSquare
     {𝒳' 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒳' ⟶ 𝒳) (W : OpenSubstack 𝒳) :
     IsRepresentableByAlgebraicSpaces B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
         (fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic).hom).fst.hom ∧
     Stack.IsOpenImmersion B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
         (fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic).hom).fst :=
-  have hQc := CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have hQc := CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
     g.hom (fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic).hom
   ⟨isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ _ g.hom _ hQc
       W.isOpenImmersion.1,
@@ -279,7 +281,7 @@ theorem exists_openSubstack_comap_isEquivalence
           (fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic)).pt ⟶
         fullSubcategoryAlgebraicStack 𝒳' W'.property W'.isAlgebraic),
       (∀ x : 𝒳'.val.val.obj, W'.property x ↔ W.property (g.hom.hom.toFunctor.obj x)) ∧
-      Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor e.hom) ∧
+      Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom) ∧
       Nonempty (e ≫ fullSubcategoryInclusion 𝒳' W'.property W'.isAlgebraic ≅
         (twoFibreProductSquareAlgebraicStacks B S hS g
           (fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic)).fst) := by
@@ -293,7 +295,7 @@ theorem exists_openSubstack_comap_isEquivalence
       Space.isImmersion_of_isOpenImmersion B S hS (hoi U y hy F hF he)⟩
   have hPalg := AlgebraicStacks.isAlgebraicStack_essImage Q.fst himm
   obtain ⟨e, he, hθ⟩ := AlgebraicStacks.exists_isEquivalence_to_essImage Q.fst himm hPalg
-  refine ⟨⟨(CatFiberedInGroupoids.homFunctor Q.fst.hom).essImage, inferInstance, hPalg,
+  refine ⟨⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor Q.fst.hom).essImage, inferInstance, hPalg,
     AlgebraicStacks.isOpenImmersion_essImageInclusion Q.fst ⟨hrepr, hoi⟩ himm hPalg⟩,
     e, fun x => ?_, he, hθ⟩
   constructor
@@ -332,7 +334,7 @@ theorem isRelativePropertyLocus_baseChange_apply
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ 𝒴} {g : 𝒵 ⟶ 𝒴}
     {hf : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom}
-    (Q : Bicategory.TwoCommSq g f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq g f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     {hfst : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom.hom}
     {W : OpenSubstack 𝒳} {W' : OpenSubstack Q.pt}
     (hW : IsRelativePropertyLocus B S hS P f hf W)
@@ -340,10 +342,10 @@ theorem isRelativePropertyLocus_baseChange_apply
     {x : Q.pt.val.val.obj} (hx : W.property (Q.snd.hom.hom.toFunctor.obj x)) :
     W'.property x := by
   obtain ⟨V, e, hprop, he, ⟨θ⟩⟩ := exists_openSubstack_comap_isEquivalence B S hS Q.snd W
-  have hpaste : Bicategory.IsTwoFibreProduct
+  have hpaste : CategoryTheory.Bicategory.IsTwoFibreProduct
       (Q.pasteSnd (twoFibreProductSquareAlgebraicStacks B S hS Q.snd
         (fullSubcategoryInclusion 𝒳 W.property W.isAlgebraic))) :=
-    Bicategory.isTwoFibreProduct_pasteSnd Q hQ _
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd Q hQ _
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS Q.snd _)
   -- the restriction of the base change to `𝒵 ×_𝒴 W` is a base change of `f|_W`, so it has `P`
   have hbc := hasRelativeProperty_baseChange_algebraicStacks B S hS P
@@ -360,10 +362,11 @@ theorem isRelativePropertyLocus_baseChange_apply
   exact relativeProperty_of_equivalences_symm B S hS P _
     (fullSubcategoryInclusion Q.pt V.property V.isAlgebraic ≫ Q.fst).hom.hom e.hom.hom
     (BasedFunctor.id 𝒵.val.val)
-    (Bicategory.InducedBicategory.isoHom (Bicategory.InducedBicategory.isoHom
+    (CategoryTheory.Bicategory.InducedBicategory.isoHom (CategoryTheory.Bicategory.InducedBicategory.isoHom
       ((Bicategory.associator e (fullSubcategoryInclusion Q.pt V.property V.isAlgebraic)
           Q.fst).symm ≪≫ Bicategory.whiskerRightIso θ Q.fst))) hbc
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

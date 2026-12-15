@@ -48,6 +48,7 @@ this changes nothing in the statement.
 * [Stacks Project, Tag 08HM](https://stacks.math.columbia.edu/tag/08HM)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -57,13 +58,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -82,8 +84,8 @@ theorem approximationByPerfectComplexes_of_eds {W : AlgebraicSpaces B S hS}
     (hU : ApproximationByPerfectComplexes.{u, u} B S hS U.toFunctor hsq'.isOpenSubspace.1) :
     ApproximationByPerfectComplexes.{u, u} B S hS W.obj W.property := by
   have hUVqc' : IsQuasiCompactSpace B S hS (edsInter B S hS hsq').obj :=
-    isQuasiCompactSpace_of_iso B S hS ((Subfunctor.isPullback_preimage f U).isoPullback ≪≫
-      (Iso.refl _ : pullback U.ι f ≅ (edsInter B S hS hsq').obj)) hUVqc
+    isQuasiCompactSpace_of_iso B S hS ((CategoryTheory.Subfunctor.isPullback_preimage f U).isoPullback ≪≫
+      (Iso.refl _ : Limits.pullback U.ι f ≅ (edsInter B S hS hsq').obj)) hUVqc
   refine approximationByPerfectComplexes_of_amplitudeInduction B S hS W.obj W.property
     (edsComplementPoints B S hS U)
     ⟨fun T Tri hTri h₁ h₃ =>
@@ -116,7 +118,7 @@ theorem approximationByPerfectComplexes_of_eds {W : AlgebraicSpaces B S hS}
         (edsEtaleHom B S hS hsq') (isEtale_edsEtaleHom B S hS hsq') E.obj _ hin.1) (by omega))
       (fun i hi p hp => by
         have hp' := (supportOfSheaf_eq_of_iso B S hS (edsEtale B S hS hsq')
-          (((edsRestrictEtale B S hS hsq').mapDerivedCategoryHomologyIso i).app E.obj)).le hp
+          (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (edsRestrictEtale B S hS hsq') i)).app E.obj)).le hp
         have hp'' := (Set.ext_iff.1 (supportOfSheaf_toSheaf_etaleModulePullback B S hS
           (edsEtaleHom B S hS hsq') (isEtale_edsEtaleHom B S hS hsq')
           ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS W.obj W.property) i).obj E.obj))
@@ -154,3 +156,5 @@ theorem approximationByPerfectComplexes_of_isElementaryDistinguishedSquare
   approximationByPerfectComplexes_of_eds B S hS (W := ⟨X, hX⟩) hsq hUqc hVaff hUVqc hU
 
 end AlgebraicGeometry.Space
+end
+end Stacks

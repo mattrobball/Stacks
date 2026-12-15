@@ -60,7 +60,7 @@ variable [HasColimits.{v} C] (i : Z ⟶ X) {F : Z.Presheaf C} (hF : F.IsSheaf)
 omit [HasColimits.{v} C] in
 /-- If `V ⊆ X` is open with `i⁻¹(V) = ∅`, then the sections `(i_* F)(V) = F(∅)` of the
 pushforward over `V` form a terminal object: a sheaf has terminal sections over `∅`. -/
-noncomputable def isTerminalPushforwardObj (V : Opens X) (hV : (Opens.map i).obj V = ⊥) :
+noncomputable def _root_.Stacks.ClosedImmersionSheaves.isTerminalPushforwardObj (V : Opens X) (hV : (Opens.map i).obj V = ⊥) :
     IsTerminal ((i _* F).obj (op V)) :=
   TopCat.Sheaf.isTerminalOfEqEmpty (⟨F, hF⟩ : Z.Sheaf C) hV
 
@@ -72,12 +72,12 @@ neighbourhood `V` of `x` is the unique morphism `(i_* F)(V) ⟶ (i_* F)(W)` into
 object `(i_* F)(W)`; its naturality is automatic. That this inverse is a section of the germ
 map is checked neighbourhood by neighbourhood after restricting to `V ⊓ W`, whose sections
 are terminal too, so the two competing morphisms `(i_* F)(V) ⟶ (i_* F)(V ⊓ W)` coincide. -/
-noncomputable def pushforwardStalkIsoOfEmptyPreimage
+noncomputable def _root_.Stacks.ClosedImmersionSheaves.pushforwardStalkIsoOfEmptyPreimage
     (x : X) (W : Opens X) (hxW : x ∈ W) (hW : (Opens.map i).obj W = ⊥) :
     (i _* F).obj (op W) ≅ stalk (i _* F) x := by
   have hT : ∀ V : Opens X, V ≤ W → IsTerminal ((i _* F).obj (op V)) := by
     intro V hVW
-    refine isTerminalPushforwardObj i hF V (le_antisymm ?_ bot_le)
+    refine Stacks.ClosedImmersionSheaves.isTerminalPushforwardObj i hF V (le_antisymm ?_ bot_le)
     intro z hz
     have h2 : z ∈ (Opens.map i).obj W := hVW hz
     rw [hW] at h2
@@ -113,7 +113,7 @@ The complement of the (closed) image is an open neighbourhood `W` of `x` with `i
 so `pushforwardStalkIsoOfEmptyPreimage` identifies the stalk with the terminal object
 `(i_* F)(W) = F(∅)`. -/
 @[stacks 00AE, ega "0 4.2.5" "zero stalks outside X"]
-noncomputable def isTerminalStalkPushforwardOfNotMemRange
+noncomputable def _root_.Stacks.ClosedImmersionSheaves.isTerminalStalkPushforwardOfNotMemRange
     (hi : IsClosedEmbedding (ConcreteCategory.hom i)) (x : X)
     (hx : x ∉ Set.range (ConcreteCategory.hom i)) :
     IsTerminal (stalk (i _* F) x) := by
@@ -122,8 +122,8 @@ noncomputable def isTerminalStalkPushforwardOfNotMemRange
     refine le_antisymm ?_ bot_le
     intro z hz
     exact absurd (Set.mem_range_self z) hz
-  exact IsTerminal.ofIso (isTerminalPushforwardObj i hF W hW)
-    (pushforwardStalkIsoOfEmptyPreimage i hF x W hx hW)
+  exact IsTerminal.ofIso (Stacks.ClosedImmersionSheaves.isTerminalPushforwardObj i hF W hW)
+    (Stacks.ClosedImmersionSheaves.pushforwardStalkIsoOfEmptyPreimage i hF x W hx hW)
 
 end Stalks
 
@@ -143,7 +143,7 @@ isomorphism because `Opens.map i` undoes `IsInducing.functor` on the nose
 fully faithful and the opposite adjunction `IsInducing.functor.op ⊣ (Opens.map i).op` has an
 invertible unit. Whiskering that adjunction into presheaves keeps the unit invertible — its
 components are images of isomorphisms under a functor — and its left adjoint is `i_*`. -/
-noncomputable def presheafPushforwardFullyFaithful
+noncomputable def _root_.Stacks.ClosedImmersionSheaves.presheafPushforwardFullyFaithful
     (hi : IsInducing (ConcreteCategory.hom i)) :
     (Presheaf.pushforward C i).FullyFaithful := by
   have hcounitApp : ∀ V : Opens Z, IsIso (hi.adjunction.counit.app V) := fun V =>
@@ -171,10 +171,10 @@ The underlying presheaf of `i_* F` is the presheaf pushforward of the underlying
 `F`, so `i_* ⋙ sheafToPresheaf` is the composite of the fully faithful functors
 `sheafToPresheaf` and `Presheaf.pushforward`; a functor whose composite with a faithful
 functor is fully faithful is itself fully faithful. -/
-noncomputable def sheafPushforwardFullyFaithful
+noncomputable def _root_.Stacks.ClosedImmersionSheaves.sheafPushforwardFullyFaithful
     (hi : IsInducing (ConcreteCategory.hom i)) :
     (Sheaf.pushforward C i).FullyFaithful := by
-  have ffp := presheafPushforwardFullyFaithful (C := C) hi
+  have ffp := Stacks.ClosedImmersionSheaves.presheafPushforwardFullyFaithful (C := C) hi
   have hcomp : (Sheaf.pushforward C i ⋙ sheafToPresheaf _ _).FullyFaithful :=
     (CategoryTheory.fullyFaithfulSheafToPresheaf _ _).comp ffp
   have hF : (sheafToPresheaf (Opens.grothendieckTopology (X : TopCat)) C).Faithful :=
@@ -199,10 +199,10 @@ inclusion of a closed subset — the counit `i⁻¹ i_* ⟶ 𝟭` of the adjunct
 `i⁻¹ ⊣ i_*` between categories of sheaves is a natural isomorphism, because its right
 adjoint `i_*` is fully faithful. -/
 @[stacks 00AE]
-theorem sheaf_pullback_pushforward_counit_isIso
+theorem _root_.Stacks.ClosedImmersionSheaves.sheaf_pullback_pushforward_counit_isIso
     (hi : IsInducing (ConcreteCategory.hom i)) :
     IsIso (Sheaf.pullbackPushforwardAdjunction A i).counit := by
-  have ff := sheafPushforwardFullyFaithful (C := A) hi
+  have ff := Stacks.ClosedImmersionSheaves.sheafPushforwardFullyFaithful (C := A) hi
   have := ff.full
   have := ff.faithful
   exact Adjunction.counit_isIso_of_R_fully_faithful _

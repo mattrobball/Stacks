@@ -62,7 +62,7 @@ with its bijectivity hypothesis read in the spelling `DerivedCategory X.Modules`
 structure `Stacks.Duality.StandardModel.monoidal`. -/
 theorem isIso_derivedSheafHomothety_of_bijective_monoidal {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (W : DerivedCategory X.Modules)
-    (hW : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) W)
+    (hW : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) W)
     (hWb : DerivedCategoryB.IsBoundedBelow W)
     (h : letI := monoidal X
       ∀ E : DerivedCategory X.Modules,
@@ -98,7 +98,7 @@ theorem isPerfect_derivedPushforward_dual (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace)
       ((derivedPushforward f).obj (dual E)) :=
-  (ProperFlatBaseChange.isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat f
+  (AlgebraicGeometry.ProperFlatBaseChange.isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap_of_flat f
     ⟨inferInstance, inferInstance, inferInstance⟩ inferInstance inferInstance _
     (Stacks.DerivedQCoh.isPerfect_derivedDual X E hE)).1
 
@@ -130,7 +130,7 @@ def endHomEquiv (E : DerivedCategory X.Modules)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) (E ⊗ (relativeDualizingComplex f).obj) :=
     AlgebraicGeometry.isQuasicoherent_homology_derivedTensor_obj_obj X _ _
       (isQuasicoherent_homology_of_isPerfect E hE) (relativeDualizingComplex f).property
-  exact RelativeDuality.endHomEquivOfEq (pullbackAdjunction f)
+  exact CategoryTheory.MonoidalCategory.RelativeDuality.endHomEquivOfEq (pullbackAdjunction f)
     (isQuasicoherent_homology_derivedPushforward f)
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward f))
     (structureSheaf Y) (Iso.refl _) (pullbackUnitIso f) (curriedTensor_monoidal X)
@@ -165,7 +165,7 @@ theorem endHomEquiv_naturality {E E' : DerivedCategory X.Modules}
       (isQuasicoherent_homology_of_isPerfect F hF) (relativeDualizingComplex f).property
   have hEω := hEω_aux E hE
   have hEω' := hEω_aux E' hE'
-  exact RelativeDuality.endHomEquivOfEq_naturality (pullbackAdjunction f)
+  exact CategoryTheory.MonoidalCategory.RelativeDuality.endHomEquivOfEq_naturality (pullbackAdjunction f)
     (isQuasicoherent_homology_derivedPushforward f)
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward f))
     (structureSheaf Y) (Iso.refl _) (pullbackUnitIso f) (curriedTensor_monoidal X)
@@ -194,11 +194,11 @@ theorem bijective_whiskerRight_relativeDualizingComplex
   have h1 : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       (𝟙_ (DerivedCategory X.Modules)) := by
     have hp := Stacks.SheafOfModules.isPerfect_derivedStructureSheaf_space.{u} X.toRingedSpace
-    rw [show 𝟙_ (DerivedCategory X.Modules) = RingedSite.derivedStructureSheaf
+    rw [show 𝟙_ (DerivedCategory X.Modules) = AlgebraicGeometry.RingedSite.derivedStructureSheaf
       (Stacks.SheafOfModules.ringedSite X.sheaf) from
         Stacks.SheafOfModules.tensorUnit_derivedMonoidalStructure X.sheaf]
     exact hp
-  exact MonoidalCategory.bijective_whiskerRight_comp_leftUnitor_of_equiv
+  exact CategoryTheory.MonoidalCategory.bijective_whiskerRight_comp_leftUnitor_of_equiv
     (C := DerivedCategory X.Modules)
     (fun E => Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) h1
     (relativeDualizingComplex f).obj (fun E hE => (endHomEquiv f E hE).symm)
@@ -220,11 +220,11 @@ theorem isIso_derivedSheafHomothety_relativeDualizingComplex :
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   have hRP := isRelativelyPerfect_relativeDualizingComplex f
   have hloc := AlgebraicGeometry.isLocallyBoundedBelow_of_isPerfectRelativeTo f
-    (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-      (RingedSpace.inverseImage Y.toRingedSpace f.base))
-    (Scheme.Hom.isGenuineRelativeTensorFamily_canonicalFamily f) _
-    ((Scheme.Hom.isPerfectRelativeTo_canonicalFamily_iff f _).mpr hRP)
-  obtain ⟨N, hN⟩ := RingedSpace.exists_isGE_of_isLocallyBoundedBelow X.toRingedSpace _ hloc
+    (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (AlgebraicGeometry.RingedSpace.inverseImage Y.toRingedSpace f.base))
+    (AlgebraicGeometry.Scheme.Hom.isGenuineRelativeTensorFamily_canonicalFamily f) _
+    ((AlgebraicGeometry.Scheme.Hom.isPerfectRelativeTo_canonicalFamily_iff f _).mpr hRP)
+  obtain ⟨N, hN⟩ := AlgebraicGeometry.RingedSpace.exists_isGE_of_isLocallyBoundedBelow X.toRingedSpace _ hloc
   have hb : DerivedCategoryB.IsBoundedBelow (relativeDualizingComplex f).obj :=
     ⟨N, fun n hn => (DerivedCategory.isGE_iff _ N).1 hN n hn⟩
   exact isIso_derivedSheafHomothety_of_bijective_monoidal _ hRP.1 hb

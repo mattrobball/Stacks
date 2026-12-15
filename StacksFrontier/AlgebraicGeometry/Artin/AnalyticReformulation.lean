@@ -176,13 +176,15 @@ below, so it is not carried.
 * [Stacks Project, Tag 0GID](https://stacks.math.columbia.edu/tag/0GID)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -209,7 +211,7 @@ analytification of Y_{/Z} ⟶ Y is an open immersion and induces an open immersi
 isomorphism. The remark's closing claim, that under assumptions of faithfulness the resulting \
 requirement is equivalent to compatibility condition (4), is \
 ContractionSituation.analyticSquareCommutes_iff_nonempty_compatibilityWitness"]
-structure Analytification (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure Analytification (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (An : Type v) [Category.{w} An] where
   /-- The analytification functor `Y ↦ Y^an`. -/
   anFunctor : FormalSpace.FppfSheaf B S hS ⥤ An
@@ -265,7 +267,7 @@ structure Analytification (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A triple `(Z, u', x̂)` over an object `V` of the big fppf site over `S`, satisfying
 conditions (1), (2) and (3) of the prose following Situation 0GH8: `Z` is a closed subset of
@@ -401,3 +403,4 @@ end ContractionSituation
 end AlgebraicGeometry.Artin
 
 end
+end Stacks

@@ -48,6 +48,7 @@ nonempty, and the corresponding idempotents are orthogonal and sum to `1`.
 * [Stacks Project, Section 0FJ9](https://stacks.math.columbia.edu/tag/0FJ9)
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 /-! ### The determinant line and the determinant of an endomorphism -/
@@ -435,3 +436,4 @@ end
 end
 
 end ProjectiveDeterminant
+end Stacks

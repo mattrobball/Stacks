@@ -46,18 +46,20 @@ of Stacks 0B3V and 0B4I.
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-variable {𝒳 𝒞₀ 𝒞₁ : Type*} [Category 𝒳] [Category 𝒞₀] [Category 𝒞₁]
+variable {𝒳 𝒞₀ 𝒞₁ : Type*} [CategoryTheory.Category 𝒳] [CategoryTheory.Category 𝒞₀] [CategoryTheory.Category 𝒞₁]
 
 /-- **A bifunctor is functorial in both variables at once.** -/
 theorem bifunctor_map_app_comp_obj_map (F : 𝒞₁ ⥤ 𝒞₁ ⥤ 𝒞₁) {A A' A'' B B' B'' : 𝒞₁}
     (f : A ⟶ A') (f' : A' ⟶ A'') (g : B ⟶ B') (g' : B' ⟶ B'') :
     ((F.map f).app B ≫ (F.obj A').map g) ≫ ((F.map f').app B' ≫ (F.obj A'').map g') =
       (F.map (f ≫ f')).app B ≫ (F.obj A'').map (g ≫ g') := by
-  simp only [Category.assoc, Functor.map_comp, NatTrans.comp_app, NatTrans.naturality_assoc]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Functor.map_comp, CategoryTheory.NatTrans.comp_app, CategoryTheory.NatTrans.naturality_assoc]
 
 variable (Fx : 𝒳 ⥤ 𝒳 ⥤ 𝒳) (F₀ : 𝒞₀ ⥤ 𝒞₀ ⥤ 𝒞₀) (F₁ : 𝒞₁ ⥤ 𝒞₁ ⥤ 𝒞₁)
   (ρ : 𝒳 ⥤ 𝒞₀) (ρ' : 𝒳 ⥤ 𝒞₁) (P : 𝒞₀ ⥤ 𝒞₁)
@@ -83,10 +85,10 @@ theorem bifunctor_baseChange_tensor (A B : 𝒳) {A₀ B₀ : 𝒞₀} {A₁ B�
     cAB ≫ P.map (μ ≫ ((F₀.map k).app (ρ.obj B) ≫ (F₀.obj A₀).map i)) ≫
         κ A₀ B₀ ≫ ((F₁.map kb).app (P.obj B₀) ≫ (F₁.obj A₁).map ib) =
       μ' ≫ ((F₁.map k').app (ρ'.obj B) ≫ (F₁.obj A₁).map i') := by
-  rw [P.map_comp, Category.assoc, reassoc_of% (hκ k i), reassoc_of% hT, ← hk, ← hi]
+  rw [P.map_comp, CategoryTheory.Category.assoc, reassoc_of% (hκ k i), reassoc_of% hT, ← hk, ← hi]
   congr 1
   rw [← bifunctor_map_app_comp_obj_map, ← bifunctor_map_app_comp_obj_map]
-  simp only [Category.assoc]
+  simp only [CategoryTheory.Category.assoc]
 
 /-- **The base change of a tensor inverse is forced by the evaluation.**
 
@@ -135,14 +137,14 @@ theorem bifunctor_baseChange_inverse
         ((F₁.map (P.map i)).app (P.obj (ρ.obj L)) ≫
           (F₁.obj (P.obj Λ₀)).map (P.map (𝟙 _))) ≫
         ((F₁.map b).app (P.obj (ρ.obj L)) ≫ (F₁.obj Λ₁).map cL.inv) ≫ ev₁ := by
-          rw [hT]; simp only [Category.assoc, Iso.inv_hom_id_assoc]
+          rw [hT]; simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_assoc]
     _ = μ'.inv ≫ cΛL ≫
         P.map (μ.hom ≫ (F₀.map i).app (ρ.obj L) ≫ ev₀) ≫ ν := by
-          simp only [Category.assoc] at hb ⊢
+          simp only [CategoryTheory.Category.assoc] at hb ⊢
           rw [← reassoc_of% (hκ i (𝟙 (ρ.obj L))), hb]
-          simp only [Functor.map_id, Category.comp_id, Functor.map_comp, Category.assoc]
+          simp only [CategoryTheory.Functor.map_id, CategoryTheory.Category.comp_id, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
     _ = μ'.inv ≫ ρ'.map e ≫ u' := by
-          rw [hi, Iso.hom_inv_id_assoc, P.map_comp, ← hU, Category.assoc, reassoc_of% hc]
+          rw [hi, CategoryTheory.Iso.hom_inv_id_assoc, P.map_comp, ← hU, CategoryTheory.Category.assoc, reassoc_of% hc]
 
 /-- **The base change of a tensor inverse is forced by the evaluation**, for identifications
 given as isomorphisms with evaluations stated between isomorphisms
@@ -175,14 +177,14 @@ theorem bifunctor_baseChange_inverse_iso
       (F₁.map α).app (ρ'.obj L) ≫ ev₁.hom = (F₁.map β).app (ρ'.obj L) ≫ ev₁.hom → α = β) :
     cΛ ≪≫ P.mapIso i ≪≫ b = i' := by
   have hi₀ : (F₀.map i.hom).app (ρ.obj L) ≫ ev₀.hom = μ.inv ≫ ρ.map e.hom ≫ u.hom := by
-    simpa using congrArg Iso.hom hi
+    simpa using congrArg CategoryTheory.Iso.hom hi
   have hi₁ : (F₁.map i'.hom).app (ρ'.obj L) ≫ ev₁.hom = μ'.inv ≫ ρ'.map e.hom ≫ u'.hom := by
-    simpa using congrArg Iso.hom hi'
-  exact Iso.ext (bifunctor_baseChange_inverse Fx F₀ F₁ ρ ρ' P Λ L Ux U₀ U₁ cΛ.hom cL cΛL cU μ μ'
+    simpa using congrArg CategoryTheory.Iso.hom hi'
+  exact CategoryTheory.Iso.ext (bifunctor_baseChange_inverse Fx F₀ F₁ ρ ρ' P Λ L Ux U₀ U₁ cΛ.hom cL cΛL cU μ μ'
     κ hκ hT e.hom hc u.hom u'.hom ν hU i.hom i'.hom b.hom ev₀.hom ev₁.hom hi₀ hi₁ hb huniq)
 
 /-- The core of the pasting lemmas below, in terms of the images of the morphisms involved. -/
-private theorem bifunctor_tensor_paste_aux {ℬ : Type*} [Category ℬ] (F : ℬ ⥤ ℬ ⥤ ℬ)
+private theorem bifunctor_tensor_paste_aux {ℬ : Type*} [CategoryTheory.Category ℬ] (F : ℬ ⥤ ℬ ⥤ ℬ)
     {A B C X X' Q E E' Y₁ Y₂ W₁ W₂ V₁ V₂ : ℬ} {pm : A ⟶ B} {pZ : B ⟶ C}
     {κ : C ⟶ (F.obj Y₁).obj Y₂} {a : Y₁ ⟶ W₁} {b : Y₂ ⟶ W₂} {a' : W₁ ⟶ V₁} {b' : W₂ ⟶ V₂}
     {θ' : B ⟶ X'} {θ : A ⟶ X} {rg : X ⟶ X'} {rφ : X' ⟶ E} {Z' : E ⟶ (F.obj W₁).obj W₂}
@@ -193,16 +195,16 @@ private theorem bifunctor_tensor_paste_aux {ℬ : Type*} [Category ℬ] (F : ℬ
     (pm ≫ pZ) ≫ κ ≫ ((F.map (a ≫ a')).app Y₂ ≫ (F.obj V₁).map (b ≫ b')) =
       θ ≫ rc ≫ rm' ≫ Z'' := by
   rw [← bifunctor_map_app_comp_obj_map]
-  simp only [Category.assoc]
-  rw [reassoc_of% t, ← Category.assoc, n, reassoc_of% hc]
-  simp only [Category.assoc, n']
+  simp only [CategoryTheory.Category.assoc]
+  rw [reassoc_of% t, ← CategoryTheory.Category.assoc, n, reassoc_of% hc]
+  simp only [CategoryTheory.Category.assoc, n']
 
 /-- **Pasting a monoidality square with two naturality squares**, the shape of the monoidality of
 the identification of two point readings: if `P(Z) ≫ κ ≫ (a ⊗ b) = θ' ≫ R'(m_φ) ≫ Z'`,
 `P(R(m)) ≫ θ' = θ ≫ R'(G(m))`, `c ≫ m' = G(m) ≫ m_φ ≫ d` and `R'(d) ≫ Z'' = Z' ≫ (a' ⊗ b')`,
 then `P(R(m) ≫ Z) ≫ κ ≫ ((a ≫ a') ⊗ (b ≫ b')) = θ ≫ R'(c) ≫ R'(m') ≫ Z''`. -/
-theorem bifunctor_tensor_paste {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜] [Category ℬ] [Category 𝒞]
-    [Category 𝒟] (P : 𝒞 ⥤ ℬ) (R : 𝒟 ⥤ 𝒞) (R' : 𝒜 ⥤ ℬ) (G : 𝒟 ⥤ 𝒜) (F : ℬ ⥤ ℬ ⥤ ℬ)
+theorem bifunctor_tensor_paste {𝒜 ℬ 𝒞 𝒟 : Type*} [CategoryTheory.Category 𝒜] [CategoryTheory.Category ℬ] [CategoryTheory.Category 𝒞]
+    [CategoryTheory.Category 𝒟] (P : 𝒞 ⥤ ℬ) (R : 𝒟 ⥤ 𝒞) (R' : 𝒜 ⥤ ℬ) (G : 𝒟 ⥤ 𝒜) (F : ℬ ⥤ ℬ ⥤ ℬ)
     {D D' : 𝒟} {C' : 𝒞} {Y₁ Y₂ W₁ W₂ V₁ V₂ : ℬ} {E' E'' Ex : 𝒜}
     (m : D ⟶ D') (Z : R.obj D' ⟶ C') (κ : P.obj C' ⟶ (F.obj Y₁).obj Y₂) (a : Y₁ ⟶ W₁)
     (b : Y₂ ⟶ W₂) (θ' : P.obj (R.obj D') ⟶ R'.obj (G.obj D')) (mφ : G.obj D' ⟶ E')
@@ -216,12 +218,12 @@ theorem bifunctor_tensor_paste {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜] [Cat
     P.map (R.map m ≫ Z) ≫ κ ≫ ((F.map (a ≫ a')).app Y₂ ≫ (F.obj V₁).map (b ≫ b')) =
       θ ≫ R'.map c ≫ R'.map m' ≫ Z'' := by
   rw [P.map_comp]
-  exact bifunctor_tensor_paste_aux F t n (by simp only [← Functor.map_comp, hc]) n'
+  exact bifunctor_tensor_paste_aux F t n (by simp only [← CategoryTheory.Functor.map_comp, hc]) n'
 
 /-- `CategoryTheory.Functor.bifunctor_tensor_paste` with the image `gm` of `m` under the middle
 functor given as a morphism, read off the naturality square `n`. -/
-theorem bifunctor_tensor_paste_of_map {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜] [Category ℬ]
-    [Category 𝒞] [Category 𝒟] (P : 𝒞 ⥤ ℬ) (R : 𝒟 ⥤ 𝒞) (R' : 𝒜 ⥤ ℬ) (F : ℬ ⥤ ℬ ⥤ ℬ)
+theorem bifunctor_tensor_paste_of_map {𝒜 ℬ 𝒞 𝒟 : Type*} [CategoryTheory.Category 𝒜] [CategoryTheory.Category ℬ]
+    [CategoryTheory.Category 𝒞] [CategoryTheory.Category 𝒟] (P : 𝒞 ⥤ ℬ) (R : 𝒟 ⥤ 𝒞) (R' : 𝒜 ⥤ ℬ) (F : ℬ ⥤ ℬ ⥤ ℬ)
     {D D' : 𝒟} {C' : 𝒞} {Y₁ Y₂ W₁ W₂ V₁ V₂ : ℬ} {GD GD' E' E'' Ex : 𝒜}
     (m : D ⟶ D') (Z : R.obj D' ⟶ C') (κ : P.obj C' ⟶ (F.obj Y₁).obj Y₂) (a : Y₁ ⟶ W₁)
     (b : Y₂ ⟶ W₂) (θ' : P.obj (R.obj D') ⟶ R'.obj GD') (gm : GD ⟶ GD') (mφ : GD' ⟶ E')
@@ -235,12 +237,12 @@ theorem bifunctor_tensor_paste_of_map {𝒜 ℬ 𝒞 𝒟 : Type*} [Category �
     P.map (R.map m ≫ Z) ≫ κ ≫ ((F.map (a ≫ a')).app Y₂ ≫ (F.obj V₁).map (b ≫ b')) =
       θ ≫ R'.map c ≫ R'.map m' ≫ Z'' := by
   rw [P.map_comp]
-  exact bifunctor_tensor_paste_aux F t n (by simp only [← Functor.map_comp, hc]) n'
+  exact bifunctor_tensor_paste_aux F t n (by simp only [← CategoryTheory.Functor.map_comp, hc]) n'
 
 /-- The paste of `CategoryTheory.Functor.bifunctor_tensor_paste_of_map`, with the middle square
 `hc` given after applying `R'`. -/
-theorem bifunctor_tensor_paste_of_map_map {𝒜 ℬ 𝒞 𝒟 : Type*} [Category 𝒜] [Category ℬ]
-    [Category 𝒞] [Category 𝒟] (P : 𝒞 ⥤ ℬ) (R : 𝒟 ⥤ 𝒞) (R' : 𝒜 ⥤ ℬ) (F : ℬ ⥤ ℬ ⥤ ℬ)
+theorem bifunctor_tensor_paste_of_map_map {𝒜 ℬ 𝒞 𝒟 : Type*} [CategoryTheory.Category 𝒜] [CategoryTheory.Category ℬ]
+    [CategoryTheory.Category 𝒞] [CategoryTheory.Category 𝒟] (P : 𝒞 ⥤ ℬ) (R : 𝒟 ⥤ 𝒞) (R' : 𝒜 ⥤ ℬ) (F : ℬ ⥤ ℬ ⥤ ℬ)
     {D D' : 𝒟} {C' : 𝒞} {Y₁ Y₂ W₁ W₂ V₁ V₂ : ℬ} {GD GD' E' E'' Ex : 𝒜}
     (m : D ⟶ D') (Z : R.obj D' ⟶ C') (κ : P.obj C' ⟶ (F.obj Y₁).obj Y₂) (a : Y₁ ⟶ W₁)
     (b : Y₂ ⟶ W₂) (θ' : P.obj (R.obj D') ⟶ R'.obj GD') (gm : GD ⟶ GD') (mφ : GD' ⟶ E')
@@ -259,3 +261,4 @@ theorem bifunctor_tensor_paste_of_map_map {𝒜 ℬ 𝒞 𝒟 : Type*} [Category
 end CategoryTheory.Functor
 
 end
+end Stacks

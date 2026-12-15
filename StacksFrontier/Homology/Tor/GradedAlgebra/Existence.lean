@@ -10,13 +10,14 @@ Base change of tensor products of resolutions along `R → A`, and the existence
 the unital associative graded algebra structure on Tor, `GradedTor.existsUnique_algebra`.
 -/
 
+namespace Stacks
 universe u uR uA v
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
 open scoped MonoidalCategory
-open TorCrossProduct (extC)
+open _root_.Stacks.TorCrossProduct (extC)
 
 section
 
@@ -782,3 +783,4 @@ public theorem GradedTor.existsUnique_algebra (R : Type uR) (A : Type uA)
   exact ⟨X, trivial, fun Y _ => Subsingleton.elim Y X⟩
 
 end
+end Stacks

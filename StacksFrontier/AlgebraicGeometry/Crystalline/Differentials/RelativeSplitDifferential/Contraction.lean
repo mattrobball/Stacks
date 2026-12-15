@@ -19,6 +19,7 @@ contraction identity `d_rel h + h d_rel + ψ ε = id`, and the `D`-module struct
 forms of `D'` (`Crystalline.DividedPowerPolynomial.moduleCompletedPolynomialForms`).
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -28,8 +29,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe uA uB uW uM
 
@@ -74,9 +75,9 @@ private theorem map_smul_of_decompositionGenerator {N : Type*} [AddCommGroup N] 
       f (decompositionGenerator A B W i j n hij L J (b • omega)) =
         b • f (decompositionGenerator A B W i j n hij L J omega))
     (x : dividedPowerPolynomialForms A B W n) : f (b • x) = b • f x := by
-  have key : f ∘ₗ ((LinearMap.lsmul (setIndexedDividedPowerPolynomialAlgebra B W)
+  have key : f ∘ₗ ((LinearMap.lsmul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (dividedPowerPolynomialForms A B W n)
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b)).restrictScalars
+        (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)).restrictScalars
           A) = ((LinearMap.lsmul (B : Type uB) N b).restrictScalars A) ∘ₗ f := by
     refine dividedPowerPolynomialForms_linearMap_ext A B W n ?_
     intro i j hij L J omega
@@ -154,10 +155,10 @@ theorem decompositionGenerator_one_zero (L : W →₀ ℕ) (hn : 1 + 0 = 1)
     (J : Set.powersetCard W 0)
     (omega : dividedPowerDifferentialForms (A := A) B.dividedPowers 1) :
     decompositionGenerator A B W 1 0 1 hn L J omega =
-      dividedPowerPolynomialMonomial (B : Type uB) L • coefficientFormsMap A B W 1 omega :=
+      DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L • coefficientFormsMap A B W 1 omega :=
   (decompositionGenerator_self A B W 1 0 L J omega).trans
     (congrArg (fun z : dividedPowerPolynomialForms A B W 1 ↦
-        dividedPowerPolynomialMonomial (B : Type uB) L • z)
+        DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L • z)
       (wedgeMul_variableWedge_zero A B W 1 (coefficientFormsMap A B W 1 omega) _))
 
 /-- **The retraction `ε` reads only the top coefficient degree**: it kills every other bidegree
@@ -244,10 +245,10 @@ omit [LinearOrder W] in
 theorem formsBidegreeProjection_smul (n i : ℕ) (b : (B : Type uB))
     (x : dividedPowerPolynomialForms A B W n) :
     formsBidegreeProjection A B W n i (b • x) = b • formsBidegreeProjection A B W n i x := by
-  rw [← algebraMap_smul (setIndexedDividedPowerPolynomialAlgebra B W) b x,
+  rw [← algebraMap_smul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b x,
     map_smul (formsBidegreeProjection A B W n i)
-      (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b) x,
-    algebraMap_smul (setIndexedDividedPowerPolynomialAlgebra B W) b
+      (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) x,
+    algebraMap_smul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b
       (formsBidegreeProjection A B W n i x)]
 
 /-- Moving the first summand of a sum to the other side, in an abstract abelian group; stated
@@ -286,11 +287,11 @@ omit [LinearOrder W] in
 `Crystalline.mapDifferentialsOfDPMorphism_d`. -/
 theorem coefficientFormsMap_dividedPowerOneForm (b : (B : Type uB)) :
     coefficientFormsMap A B W 1 (dividedPowerOneForm A B.dividedPowers b) =
-      dividedPowerOneForm A (setIndexedDividedPowerPolynomialDividedPowers B W)
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b) := by
-  refine (exteriorPower.oneEquiv (setIndexedDividedPowerPolynomialAlgebra B W)
+      dividedPowerOneForm A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+        (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) := by
+  refine (exteriorPower.oneEquiv (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowers B W))).injective ?_
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))).injective ?_
   rw [coefficientFormsMap_apply, mapDifferentialFormsOfDPMorphism_oneEquiv,
     dividedPowerOneForm_apply, LinearEquiv.apply_symm_apply, dividedPowerOneForm_apply,
     LinearEquiv.apply_symm_apply, mapDifferentialsOfDPMorphism_d]
@@ -302,10 +303,10 @@ differential, which is `B`-linear. -/
 private theorem formsBidegreeProjection_deRham_smul_of_eq (n l i : ℕ) (hl : l = i)
     (b : (B : Type uB)) (x : dividedPowerPolynomialForms A B W n) :
     formsBidegreeProjection A B W (n + 1) l
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i (b • x))) =
       b • formsBidegreeProjection A B W (n + 1) l
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)) := by
   subst hl
   refine Eq.trans (formsRelDifferentialAux_formsBidegreeProjection A B W n l (b • x)).symm ?_
@@ -325,40 +326,40 @@ and for `l = i` they are both `b · d_rel ω` because the relative differential 
 theorem formsBidegreeProjection_wedge_dividedPowerOneForm_eq_zero (n l i : ℕ) (hli : l ≤ i)
     (b : (B : Type uB)) (x : dividedPowerPolynomialForms A B W n) :
     formsBidegreeProjection A B W (n + 1) l
-        (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)
-          (dividedPowerOneForm A (setIndexedDividedPowerPolynomialDividedPowers B W)
-            (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b))) = 0 := by
-  have hwedge : dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (dividedPowerOneForm A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+            (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b))) = 0 := by
+  have hwedge : dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
         (formsBidegreeProjection A B W n i x)
-        (dividedPowerOneForm A (setIndexedDividedPowerPolynomialDividedPowers B W)
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b)) =
-      dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
-          ((algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b) •
+        (dividedPowerOneForm A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
+          (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)) =
+      dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
+          ((algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) •
             formsBidegreeProjection A B W n i x) -
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b) •
-          dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) •
+          dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x) :=
     (congrArg (fun z : dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W) ↦
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) ↦
         leftWedge n z (formsBidegreeProjection A B W n i x))
-      ((exteriorPower.oneEquiv (setIndexedDividedPowerPolynomialAlgebra B W)
+      ((exteriorPower.oneEquiv (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowers B W))).apply_symm_apply _)).trans
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))).apply_symm_apply _)).trans
       (eq_sub_of_eq_add_left _ _ _
-        (dividedPowerDeRham_smul (A := A) (setIndexedDividedPowerPolynomialDividedPowers B W) n
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b)
+        (dividedPowerDeRham_smul (A := A) (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)
           (formsBidegreeProjection A B W n i x)))
   rw [hwedge, map_sub (formsBidegreeProjection A B W (n + 1) l),
     map_smul (formsBidegreeProjection A B W (n + 1) l)
-      (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) b)
-      (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+      (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b)
+      (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
         (formsBidegreeProjection A B W n i x)),
-    algebraMap_smul (setIndexedDividedPowerPolynomialAlgebra B W) b
+    algebraMap_smul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b
       (formsBidegreeProjection A B W n i x),
-    algebraMap_smul (setIndexedDividedPowerPolynomialAlgebra B W) b
+    algebraMap_smul (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b
       (formsBidegreeProjection A B W (n + 1) l
-        (dividedPowerDeRham (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerDeRham (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x))),
     ← formsBidegreeProjection_smul A B W n i b x]
   rcases Nat.lt_or_ge l i with hlt | hge
@@ -379,26 +380,26 @@ the one-forms of `B` are spanned by the exact ones, where the previous statement
 theorem formsBidegreeProjection_wedge_formsBidegreeProjection_eq_zero (n l i : ℕ) (hli : l ≤ i)
     (x : dividedPowerPolynomialForms A B W n) (y : dividedPowerPolynomialForms A B W 1) :
     formsBidegreeProjection A B W (n + 1) l
-        (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)
           (formsBidegreeProjection A B W 1 1 y)) = 0 := by
   classical
   have hPhi : ∀ {z z' : dividedPowerPolynomialForms A B W 1}, z = z' →
       formsBidegreeProjection A B W (n + 1) l
-          (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x) z) =
         formsBidegreeProjection A B W (n + 1) l
-          (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x) z') :=
     fun h ↦ congrArg _ (congrArg _ h)
   have hcoeff : ∀ omega : dividedPowerDifferentialForms (A := A) B.dividedPowers 1,
       formsBidegreeProjection A B W (n + 1) l
-        (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (formsBidegreeProjection A B W n i x)
           (coefficientFormsMap A B W 1 omega)) = 0 := by
     have hzero : ((formsBidegreeProjection A B W (n + 1) l).restrictScalars
             (B : Type uB)) ∘ₗ
-          (((dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (((dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
               (formsBidegreeProjection A B W n i x)).restrictScalars (B : Type uB)) ∘ₗ
             coefficientFormsMap A B W 1) =
         0 :=
@@ -410,7 +411,7 @@ theorem formsBidegreeProjection_wedge_formsBidegreeProjection_eq_zero (n l i : �
     simpa only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearMap.zero_apply] using
       DFunLike.congr_fun hzero omega
   have key : ((formsBidegreeProjection A B W (n + 1) l).restrictScalars A) ∘ₗ
-        (((dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (((dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x)).restrictScalars A) ∘ₗ
           ((formsBidegreeProjection A B W 1 1).restrictScalars A)) =
       0 := by
@@ -426,21 +427,21 @@ theorem formsBidegreeProjection_wedge_formsBidegreeProjection_eq_zero (n l i : �
           (decompositionGenerator_one_zero A B W L hij J omega))) ?_
       refine Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W (n + 1) ↦
           formsBidegreeProjection A B W (n + 1) l z)
-        (map_smul (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (map_smul (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x))
-          (dividedPowerPolynomialMonomial (B : Type uB) L)
+          (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L)
           (coefficientFormsMap A B W 1 omega))) ?_
       refine Eq.trans (map_smul (formsBidegreeProjection A B W (n + 1) l)
-        (dividedPowerPolynomialMonomial (B : Type uB) L) _) ?_
+        (DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L) _) ?_
       refine Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W (n + 1) ↦
-        dividedPowerPolynomialMonomial (B : Type uB) L • z) (hcoeff omega)) ?_
+        DividedPowers.dividedPowerPolynomialMonomial (B : Type uB) L • z) (hcoeff omega)) ?_
       exact smul_zero _
     · refine Eq.trans (hPhi
         ((formsBidegreeProjection_decompositionGenerator A B W 1 1 i' j' hij L J omega).trans
           (ite_eq_right hi'))) ?_
       exact Eq.trans (congrArg (fun z : dividedPowerPolynomialForms A B W (n + 1) ↦
           formsBidegreeProjection A B W (n + 1) l z)
-          (map_zero (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n
+          (map_zero (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
             (formsBidegreeProjection A B W n i x))))
         (map_zero (formsBidegreeProjection A B W (n + 1) l))
   simpa only [LinearMap.comp_apply, LinearMap.coe_restrictScalars, LinearMap.zero_apply] using
@@ -665,15 +666,15 @@ theorem completedCoefficientRingHom_apply
     (c : completedDividedPowerRing p (B := (B : Type uB))) :
     completedCoefficientRingHom A B W p c =
       PAdicCompletion.mapRingHom p (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)) c :=
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) c :=
   completedRingHom_apply_eq_mapRingHom p (coefficientAlgHom A B W) c
 
 /-- The ring map `D → D'` on the image of `B`. -/
 @[simp] theorem completedCoefficientRingHom_of (b : (B : Type uB)) :
     completedCoefficientRingHom A B W p (AdicCompletion.of _ _ b) =
       AdicCompletion.of _ _ (algebraMap (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W) b) :=
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) b) :=
   completedRingHom_of p (coefficientAlgHom A B W) b
 
 /-- **`Ω̂ⁿ_{D'}` is a `D`-module**, by restriction of scalars along the completed coefficient
@@ -705,8 +706,8 @@ theorem completedPolynomialForms_smul_mapRingHom (n : ℕ)
     (x : completedPolynomialForms A B W p n) :
     c • x =
       PAdicCompletion.mapRingHom p (B : Type uB)
-          (setIndexedDividedPowerPolynomialAlgebra B W)
-          (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)) c • x :=
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+          (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) c • x :=
   (completedPolynomialForms_smul A B W p n c x).trans
     (congrArg (fun y : completedDividedPowerPolynomialRing B W p ↦ y • x)
       (completedCoefficientRingHom_apply A B W p c))
@@ -718,3 +719,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

@@ -34,9 +34,10 @@ case; repetitions are allowed. The hypothesis on `X` is phrased as finiteness of
 * [Stacks Project, Tag 09NN](https://stacks.math.columbia.edu/tag/09NN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
@@ -54,7 +55,7 @@ private theorem isNoetherianRing_and_krullDimLE_one_of_surjective {A B : Type*} 
 rings are Noetherian of Krull dimension at most one. For a closed immersion `f : Y ⟶ S` with `Y`
 integral, the part of the family lying on `Y` is contained in an affine open of `Y`. -/
 private theorem exists_isAffineOpen_inter_range_of_stalk_krullDimLE_one
-    {S Y : Scheme.{u}} (f : Y ⟶ S) [IsClosedImmersion f] [IsIntegral Y] [S.IsSeparated]
+    {S Y : Scheme.{u}} (f : Y ⟶ S) [IsClosedImmersion f] [AlgebraicGeometry.IsIntegral Y] [S.IsSeparated]
     {ι : Type v} [Finite ι] (y : ι → S)
     (h_noetherian : ∀ i, IsNoetherianRing (S.presheaf.stalk (y i)))
     (h_dimension : ∀ i, Ring.KrullDimLE 1 (S.presheaf.stalk (y i))) :
@@ -109,7 +110,7 @@ theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_compone
     have : IrreducibleSpace (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
       Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ (by
         rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]; exact hZ.1)
-    have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
+    have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
       isIntegral_of_irreducibleSpace_of_isReduced _
     obtain ⟨V, hVaff, hVsub⟩ :=
       exists_isAffineOpen_inter_range_of_stalk_krullDimLE_one
@@ -125,3 +126,4 @@ theorem exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_compone
 end AlgebraicGeometry
 
 end
+end Stacks

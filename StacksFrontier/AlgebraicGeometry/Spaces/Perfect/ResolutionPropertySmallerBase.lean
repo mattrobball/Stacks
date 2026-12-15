@@ -86,15 +86,17 @@ apply to any other proof of it a caller may be holding.
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B T hT X)
 
@@ -105,7 +107,7 @@ This is Stacks 03DM for clause (5) of Stacks 03DL, read at the equivalence of sm
 sites of `X` and of `Λ X`; it is the finite-type companion of
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_relocalizeModulesEquivalence_iff`. -/
 theorem isFiniteTypeOnSite_relocalizeModulesEquivalence_iff
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) :
     SheafOfModules.IsFiniteTypeOnSite
         ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M) ↔
@@ -120,7 +122,7 @@ A module on `Λ X` is finite locally free exactly when the module on `X` it corr
 This is Stacks 03DM for clause (2) of Stacks 03DL, read at the equivalence of small étale ringed
 sites of `X` and of `Λ X`. -/
 theorem isFiniteLocallyFreeOnSite_relocalizeModulesEquivalence_iff
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) :
     SheafOfModules.IsFiniteLocallyFreeOnSite
         ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M) ↔
@@ -148,7 +150,7 @@ local freeness are each invariant under such an equivalence — three instances 
 epimorphism from a finite locally free module onto a quasi-coherent module of finite type
 therefore crosses the equivalence in either direction. -/
 theorem hasResolutionProperty_relocalize_iff :
-    HasResolutionProperty.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    HasResolutionProperty.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
         (isAlgebraicSpace_relocalize' B hT hS g X hX) ↔
       HasResolutionProperty.{u, u} B T hT X hX := by
   refine ⟨fun hΛ => ⟨fun N hNft => ?_⟩, fun hXres => ⟨fun M hMft => ?_⟩⟩
@@ -164,7 +166,7 @@ theorem hasResolutionProperty_relocalize_iff :
           ((relocalizeModulesEquivalence B hT hS g X hX).unitIso.app N.obj) hNft)
     obtain ⟨E, hE, f, hf⟩ := hΛ.exists_finiteLocallyFree_quotient
       (⟨(relocalizeModulesEquivalence B hT hS g X hX).functor.obj N.obj, hqc⟩ :
-        QuasicoherentSheaves.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+        QuasicoherentSheaves.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
           (isAlgebraicSpace_relocalize' B hT hS g X hX))
     have := hf
     exact ⟨(relocalizeModulesEquivalence B hT hS g X hX).inverse.obj E,
@@ -193,9 +195,9 @@ space over `S` has the resolution property exactly when its view over the termin
 This is `AlgebraicGeometry.Space.hasResolutionProperty_relocalize_iff` at the structure morphism of
 `S` to the terminal scheme, which is the morphism
 `AlgebraicGeometry.Space.viewOverIntegers` is the lower-shriek extension along. -/
-theorem hasResolutionProperty_viewOverIntegers_iff (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_viewOverIntegers_iff (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hY : IsAlgebraicSpace B S hS Y) :
-    HasResolutionProperty.{u, u} B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ Y)
+    HasResolutionProperty.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ Y)
         (isAlgebraicSpace_relocalize' B hS hZ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) Y hY) ↔
       HasResolutionProperty.{u, u} B S hS Y hY :=
   hasResolutionProperty_relocalize_iff B hS hZ
@@ -212,10 +214,10 @@ needs in order to be read over a general base `S`.  The algebraicity hypothesis 
 explicit binder here rather than
 `AlgebraicGeometry.Space.isAlgebraicSpace_relocalize'`, so that it applies to whatever proof a
 caller is holding; being a `Prop`, the two agree. -/
-theorem hasResolutionProperty_of_viewOverIntegers (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_of_viewOverIntegers (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hY : IsAlgebraicSpace B S hS Y)
-    (hY' : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ Y))
-    (hres : HasResolutionProperty.{u, u} B (⊤_ Scheme.{u}) hZ
+    (hY' : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ Y))
+    (hres : HasResolutionProperty.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (viewOverIntegers B S hS hZ Y) hY') :
     HasResolutionProperty.{u, u} B S hS Y hY :=
   (hasResolutionProperty_viewOverIntegers_iff B hS hZ Y hY).1 hres
@@ -223,3 +225,4 @@ theorem hasResolutionProperty_of_viewOverIntegers (hZ : B.Contains (⊤_ Scheme.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

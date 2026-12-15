@@ -74,9 +74,10 @@ universe parameters rather than a change of content.
   [Tag 0FQQ](https://stacks.math.columbia.edu/tag/0FQQ).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -106,7 +107,7 @@ structure DerivedHomData where
   comparison : homToDerivedCategory A B N L ⟶ (quasiIsomorphisms' B).Q ⋙ functor
   /-- The right derived functor is defined at every object of `K(B)`, in the sense of
   Tag 05SV. -/
-  derivable : (homToDerivedCategory A B N L).IsRightDerivable (quasiIsomorphisms' B)
+  derivable : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A B N L) (quasiIsomorphisms' B))
   /-- The comparison exhibits `functor` as the right derived functor: it is a left Kan extension
   of `homToDerivedCategory` along the localization at the quasi-isomorphisms of `B`-modules. -/
   isRightDerived : functor.IsRightDerivedFunctor comparison (quasiIsomorphisms' B)
@@ -136,3 +137,4 @@ end DerivedHomData
 end DifferentialGradedModule
 
 end
+end Stacks

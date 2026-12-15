@@ -47,15 +47,17 @@ through small lemmas about abstract morphisms.
 * [Stacks Project, Tag 0F6S](https://stacks.math.columbia.edu/tag/0F6S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open scoped DirectSum
 
 universe u v w t
 
 namespace AlgebraicGeometry.SmallEtale.OpenCoverShriek
+open scoped _root_.AlgebraicGeometry
 
 section Reassociation
 
@@ -132,7 +134,7 @@ end Coproducts
 section Summand
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {I : Type (max (u + 1) v)} (U : I → (B.inclusion.obj X).Opens)
   (s : GeometricPoint Y.obj)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
@@ -269,7 +271,7 @@ private theorem ι_comp_cechStalkSuccIso_hom (n : ℕ) (t : Fin (n + 1) → I)
       (sigmaSigmaIso (fun t' : Fin (n + 1) → I =>
           GeometricFiberPoint B (openSchemeι B (coverOpen B U t') ≫ f) s)
         (fun t' y' => cechSummandStalkFamily.{u, v} B f U s F t' y')).hom =
-      Sigma.desc fun y' => Sigma.ι (fun p : Σ t' : Fin (n + 1) → I,
+      Limits.Sigma.desc fun y' => Sigma.ι (fun p : Σ t' : Fin (n + 1) → I,
           GeometricFiberPoint B (openSchemeι B (coverOpen B U t') ≫ f) s =>
         cechSummandStalkFamily.{u, v} B f U s F p.1 p.2) ⟨t, y'⟩ :=
     Sigma.ι_comp_desc _ t
@@ -418,7 +420,7 @@ end Summand
 section Exactness
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   {I : Type (max (u + 1) v)} (U : I → (B.inclusion.obj X).Opens)
 
 /-- **Stacks 0F5H, exactness.** For a family of open subschemes covering `X`, the Čech complex
@@ -440,3 +442,4 @@ end Exactness
 end AlgebraicGeometry.SmallEtale.OpenCoverShriek
 
 end
+end Stacks

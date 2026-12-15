@@ -31,7 +31,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 namespace Stacks.LinearSystemScheme
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+  [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
 
 /-- **The only global functions on `X ×_k T` are those of `T`.** -/
 theorem isIso_appTop_pullback_snd {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) :
@@ -39,7 +39,7 @@ theorem isIso_appTop_pullback_snd {T : Scheme.{u}} (g : T ⟶ Spec (.of k)) :
   have : CompactSpace X := compactSpace_of_curve k f
   have : Nonempty X := inferInstance
   obtain ⟨σ, hσ⟩ := Stacks.PicardFunctor.exists_section_of_isAlgClosed k f
-  have := isIso_c_baseChange_of_isCurve_of_section f σ hσ g
+  have := AlgebraicGeometry.isIso_c_baseChange_of_isCurve_of_section f σ hσ g
   exact (inferInstance : IsIso ((pullback.snd f g).toLRSHom.toHom.c.app (op ⊤)))
 
 variable (L : X.Modules) [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
@@ -60,7 +60,7 @@ theorem coordMor_eq_of_coordDivisor_eq {V : Scheme.{u}} [IsAffine V] (h : V ⟶ 
   have hbij := ConcreteCategory.bijective_of_isIso (pullback.snd f h).appTop
   obtain ⟨a, rfl⟩ := hbij.2 u
   have ha : IsUnit a := by
-    obtain ⟨b, hb⟩ := hbij.2 (↑hu.unit⁻¹ : Γ(pullback f h, ⊤))
+    obtain ⟨b, hb⟩ := hbij.2 (↑hu.unit⁻¹ : Γ(Limits.pullback f h, ⊤))
     refine IsUnit.of_mul_eq_one b (hbij.1 ?_)
     rw [map_mul, map_one, hb]
     exact hu.mul_val_inv

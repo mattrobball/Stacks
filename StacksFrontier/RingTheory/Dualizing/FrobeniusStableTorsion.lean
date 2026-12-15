@@ -62,9 +62,10 @@ splits on each step of the filtration and the comparison map is onto.
 
 @[expose] public section
 
-open CategoryTheory
-open scoped DirectSum
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory
+open scoped _root_.DirectSum
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -641,3 +642,4 @@ public theorem isIPowerTorsion_frobeniusStable_exists_equiv_directSum_injectiveH
   exact ⟨J, ⟨LinearEquiv.ofBijective f ⟨hf, hsurj⟩⟩⟩
 
 end Dualizing
+end Stacks

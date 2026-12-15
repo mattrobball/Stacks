@@ -83,64 +83,66 @@ for an instance of `IsFinite` would not.
 * [Stacks Project, Tag 07RP](https://stacks.math.columbia.edu/tag/07RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite étale morphism is of finite presentation. -/
-private lemma finitePresentation_of_finiteEtaleOver {X : Scheme.{u}} (A : FiniteEtaleOver X) :
+private lemma finitePresentation_of_finiteEtaleOver {X : AlgebraicGeometry.Scheme.{u}} (A : FiniteEtaleOver X) :
     FinitePresentation A.hom := by
   have := A.prop.1
   have := A.prop.2
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- The underlying morphism of schemes over the base of a morphism of finite étale covers. -/
-private def overHomOfFiniteEtaleHom {X : Scheme.{u}} {A B : FiniteEtaleOver X} (φ : A ⟶ B) :
+private def overHomOfFiniteEtaleHom {X : AlgebraicGeometry.Scheme.{u}} {A B : FiniteEtaleOver X} (φ : A ⟶ B) :
     Over.mk A.hom ⟶ Over.mk B.hom :=
   Over.homMk φ.left (MorphismProperty.Over.w φ)
 
 /-- Base change of finite étale covers and base change in the over category agree on the
 underlying morphisms of schemes. -/
-private lemma finiteEtaleBaseChange_map_left_eq {X Y : Scheme.{u}} (u : X ⟶ Y)
+private lemma finiteEtaleBaseChange_map_left_eq {X Y : AlgebraicGeometry.Scheme.{u}} (u : X ⟶ Y)
     {A B : FiniteEtaleOver Y} (φ : A ⟶ B) :
     ((finiteEtaleBaseChange u).map φ).left
       = ((Over.pullback u).map (overHomOfFiniteEtaleHom φ)).left := rfl
 
 /-- The structure morphism of an object of `Over T`, read as a morphism to the terminal object
 `𝟙 T` of `Over T`. -/
-private def overToTerminal {T : Scheme.{u}} (A : Over T) : A ⟶ Over.mk (𝟙 T) :=
+private def overToTerminal {T : AlgebraicGeometry.Scheme.{u}} (A : Over T) : A ⟶ Over.mk (𝟙 T) :=
   Over.homMk A.hom (by simp)
 
 /-- A base change of the morphism to the terminal object differs from the corresponding base
 change of the structure morphism by the projection out of a pullback along an identity. -/
-private lemma overToTerminal_pullback_comp {T S : Scheme.{u}} (g : S ⟶ T) (A : Over T) :
+private lemma overToTerminal_pullback_comp {T S : AlgebraicGeometry.Scheme.{u}} (g : S ⟶ T) (A : Over T) :
     ((Over.pullback g).map (overToTerminal A)).left ≫ pullback.snd (𝟙 T) g
       = pullback.snd A.hom g :=
   pullback.lift_snd _ _ _
 
 /-- A property stable under isomorphism holds of a base change of the morphism to the terminal
 object exactly when it holds of the corresponding base change of the structure morphism. -/
-private lemma prop_overToTerminal_pullback_iff (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {T S : Scheme.{u}} (g : S ⟶ T) (A : Over T) :
+private lemma prop_overToTerminal_pullback_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {T S : AlgebraicGeometry.Scheme.{u}} (g : S ⟶ T) (A : Over T) :
     P ((Over.pullback g).map (overToTerminal A)).left ↔ P (pullback.snd A.hom g) := by
   rw [← overToTerminal_pullback_comp g A]
   exact (P.cancel_right_of_respectsIso _ _).symm
 
 /-- A property stable under base change, holding of the base change of a structure morphism along
 one morphism, holds of its base change along any precomposition of that morphism. -/
-private lemma prop_pullback_snd_comp (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] {T S S' : Scheme.{u}} (A : Over T) (w : S ⟶ T) (v : S' ⟶ S)
+private lemma prop_pullback_snd_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] {T S S' : AlgebraicGeometry.Scheme.{u}} (A : Over T) (w : S ⟶ T) (v : S' ⟶ S)
     (h : P (pullback.snd A.hom w)) : P (pullback.snd A.hom (v ≫ w)) := by
   have : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [← MorphismProperty.cancel_left_of_respectsIso P
         (pullbackLeftPullbackSndIso A.hom w v).hom, pullbackLeftPullbackSndIso_hom_snd]
   exact MorphismProperty.pullback_snd _ _ h
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-- **The comparison isomorphism of the system of finite étale categories.** Base change of finite
 étale covers along the projection of the cone at a stage `i` is isomorphic to base change along a
@@ -182,7 +184,7 @@ private lemma eq_finiteEtaleLimitCompIso_inv_app_left {i j : I} (e : j ⟶ i)
   · exact hfst.trans key.symm
   · exact hsnd.trans (MorphismProperty.Over.w ((finiteEtaleLimitCompIso D c e).inv.app A)).symm
 
-variable [IsCofiltered I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+variable [IsCofiltered I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 /-- If the base change to the limit of the structure morphism of an object of finite presentation
@@ -191,39 +193,39 @@ private theorem exists_finiteEtale_pullback_stage (hc : IsLimit c) (i : I) (A : 
     (hA : FinitePresentation A.hom)
     (hlim : finiteEtale (pullback.snd A.hom (c.π.app i))) :
     ∃ (j : I) (e : j ⟶ i), finiteEtale (pullback.snd A.hom (D.map e)) := by
-  have hRF : MorphismProperty.RespectsIso (@IsFinite : MorphismProperty Scheme.{u}) :=
+  have hRF : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hRE : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+  have hRE : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hlfp : LocallyOfFinitePresentation A.hom := hA.1
-  have : QuasiCompact A.hom := hA.2.1
-  have : QuasiSeparated A.hom := hA.2.2
-  have : CompactSpace A.left := QuasiCompact.compactSpace_of_compactSpace A.hom
-  have : QuasiSeparatedSpace A.left := quasiSeparatedSpace_of_quasiSeparated A.hom
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation A.hom := hA.1
+  have : AlgebraicGeometry.QuasiCompact A.hom := hA.2.1
+  have : AlgebraicGeometry.QuasiSeparated A.hom := hA.2.2
+  have : CompactSpace A.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace A.hom
+  have : QuasiSeparatedSpace A.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated A.hom
   have : CompactSpace (Over.mk (𝟙 (D.obj i))).left := inferInstanceAs (CompactSpace (D.obj i))
   have : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj i))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i))
-  have hlfp' : LocallyOfFinitePresentation (overToTerminal A).left := hlfp
-  have hlft : LocallyOfFiniteType (overToTerminal A).left := inferInstance
-  have hfin : IsFinite ((Over.pullback (c.π.app i)).map (overToTerminal A)).left :=
-    (prop_overToTerminal_pullback_iff (@IsFinite) _ A).mpr hlim.1
-  have het : Etale ((Over.pullback (c.π.app i)).map (overToTerminal A)).left :=
-    (prop_overToTerminal_pullback_iff (@Etale) _ A).mpr hlim.2
+  have hlfp' : AlgebraicGeometry.LocallyOfFinitePresentation (overToTerminal A).left := hlfp
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType (overToTerminal A).left := inferInstance
+  have hfin : AlgebraicGeometry.IsFinite ((Over.pullback (c.π.app i)).map (overToTerminal A)).left :=
+    (prop_overToTerminal_pullback_iff (@AlgebraicGeometry.IsFinite) _ A).mpr hlim.1
+  have het : AlgebraicGeometry.Etale ((Over.pullback (c.π.app i)).map (overToTerminal A)).left :=
+    (prop_overToTerminal_pullback_iff (@AlgebraicGeometry.Etale) _ A).mpr hlim.2
   obtain ⟨j₁, e₁, h₁⟩ := exists_isFinite_baseChange_of_isLimit D c hc i A
     (Over.mk (𝟙 (D.obj i))) (overToTerminal A)
   obtain ⟨ii, h₂⟩ := exists_etale_pullback_of_isLimit D c hc i A
     (Over.mk (𝟙 (D.obj i))) (overToTerminal A)
   obtain ⟨k, k₁, k₂, hfac⟩ := IsCofiltered.cospan e₁ ii.hom
   refine ⟨k, k₁ ≫ e₁, ?_⟩
-  have hF : IsFinite (pullback.snd A.hom (D.map e₁)) :=
-    (prop_overToTerminal_pullback_iff (@IsFinite) _ A).mp h₁
-  have hE : Etale (pullback.snd A.hom (D.map ii.hom)) :=
-    (prop_overToTerminal_pullback_iff (@Etale) _ A).mp h₂
+  have hF : AlgebraicGeometry.IsFinite (pullback.snd A.hom (D.map e₁)) :=
+    (prop_overToTerminal_pullback_iff (@AlgebraicGeometry.IsFinite) _ A).mp h₁
+  have hE : AlgebraicGeometry.Etale (pullback.snd A.hom (D.map ii.hom)) :=
+    (prop_overToTerminal_pullback_iff (@AlgebraicGeometry.Etale) _ A).mp h₂
   constructor
   · rw [D.map_comp]
-    exact prop_pullback_snd_comp (@IsFinite) A (D.map e₁) (D.map k₁) hF
+    exact prop_pullback_snd_comp (@AlgebraicGeometry.IsFinite) A (D.map e₁) (D.map k₁) hF
   · rw [hfac, D.map_comp]
-    exact prop_pullback_snd_comp (@Etale) A (D.map ii.hom) (D.map k₂) hE
+    exact prop_pullback_snd_comp (@AlgebraicGeometry.Etale) A (D.map ii.hom) (D.map k₂) hE
 
 /-- **Every finite étale cover of the limit comes from a stage.** A scheme finite étale over the
 limit of a cofiltered inverse system of quasi-compact and quasi-separated schemes with affine
@@ -233,18 +235,18 @@ transition morphisms is isomorphic, as a cover of the limit, to the base change 
 theorem exists_finiteEtale_model (hc : IsLimit c) (Y : FiniteEtaleOver c.pt) :
     ∃ (j : I) (B : FiniteEtaleOver (D.obj j)),
       Nonempty (Y ≅ (finiteEtaleBaseChange (c.π.app j)).obj B) := by
-  have hfin : IsFinite Y.hom := Y.prop.1
-  have het : Etale Y.hom := Y.prop.2
+  have hfin : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
+  have het : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have hfp : FinitePresentation Y.hom := ⟨inferInstance, inferInstance, inferInstance⟩
   obtain ⟨i, A, hA, ⟨ε⟩⟩ :=
     LimitFPObjectDescent.exists_model_of_finitePresentation D c hc (Over.mk Y.hom) hfp
   have hw : ε.hom.left ≫ pullback.snd A.hom (c.π.app i) = Y.hom := Over.w ε.hom
   have hisoleft : IsIso ε.hom.left := inferInstanceAs (IsIso ((Over.forget _).map ε.hom))
   have hlim : finiteEtale (pullback.snd A.hom (c.π.app i)) := by
-    have hR : MorphismProperty.RespectsIso (finiteEtale : MorphismProperty Scheme.{u}) :=
+    have hR : MorphismProperty.RespectsIso (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
     rw [← MorphismProperty.cancel_left_of_respectsIso
-      (finiteEtale : MorphismProperty Scheme.{u}) ε.hom.left, hw]
+      (finiteEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) ε.hom.left, hw]
     exact ⟨hfin, het⟩
   obtain ⟨j, e, hj⟩ := exists_finiteEtale_pullback_stage D c hc i A hA hlim
   refine ⟨j, MorphismProperty.Over.mk ⊤ (pullback.snd A.hom (D.map e)) hj, ⟨?_⟩⟩
@@ -265,8 +267,8 @@ morphisms whose structure morphism is finite and étale is isomorphic, as a sche
 to the pullback along one of the projections of a scheme over a stage whose structure morphism is
 again finite and étale. -/
 theorem exists_finiteEtale_model_of_isLimit (hc : IsLimit c) (X : Over c.pt)
-    [IsFinite X.hom] [Etale X.hom] :
-    ∃ (j : I) (Xj : Over (D.obj j)), IsFinite Xj.hom ∧ Etale Xj.hom ∧
+    [AlgebraicGeometry.IsFinite X.hom] [AlgebraicGeometry.Etale X.hom] :
+    ∃ (j : I) (Xj : Over (D.obj j)), AlgebraicGeometry.IsFinite Xj.hom ∧ AlgebraicGeometry.Etale Xj.hom ∧
       Nonempty (X ≅ (Over.pullback (c.π.app j)).obj Xj) := by
   obtain ⟨j, B, ⟨ε⟩⟩ := exists_finiteEtale_model D c hc
     (MorphismProperty.Over.mk ⊤ X.hom ⟨inferInstance, inferInstance⟩)
@@ -284,27 +286,27 @@ The stages are not assumed quasi-compact here; compactness of `V` is what makes 
 system `AlgebraicGeometry.opensDiagram` a system of quasi-compact schemes, which is all the
 descent needs. -/
 theorem exists_finiteEtale_model_over_open_of_isLimit (hc : IsLimit c) (V : c.pt.Opens)
-    (hV : IsCompact (V : Set c.pt)) (X : Over V.toScheme) [IsFinite X.hom] [Etale X.hom] :
+    (hV : IsCompact (V : Set c.pt)) (X : Over V.toScheme) [AlgebraicGeometry.IsFinite X.hom] [AlgebraicGeometry.Etale X.hom] :
     ∃ (i : I) (Vi : (D.obj i).Opens) (g : V.toScheme ⟶ Vi.toScheme),
       IsCompact (Vi : Set (D.obj i)) ∧ IsPullback V.ι g (c.π.app i) Vi.ι ∧
-      ∃ Xi : Over Vi.toScheme, IsFinite Xi.hom ∧ Etale Xi.hom ∧
+      ∃ Xi : Over Vi.toScheme, AlgebraicGeometry.IsFinite Xi.hom ∧ AlgebraicGeometry.Etale Xi.hom ∧
         Nonempty (X ≅ (Over.pullback g).obj Xi) := by
-  obtain ⟨i, Vi, hVi, rfl⟩ := exists_preimage_eq D c hc V hV
-  have (j : Over i) : CompactSpace ((opensDiagram D i Vi).obj j) :=
-    isCompact_iff_compactSpace.mp (QuasiCompact.isCompact_preimage _ Vi.is_open' hVi)
-  have (j : Over i) : QuasiSeparatedSpace ((opensDiagram D i Vi).obj j) :=
+  obtain ⟨i, Vi, hVi, rfl⟩ := AlgebraicGeometry.exists_preimage_eq D c hc V hV
+  have (j : Over i) : CompactSpace ((AlgebraicGeometry.opensDiagram D i Vi).obj j) :=
+    isCompact_iff_compactSpace.mp (AlgebraicGeometry.QuasiCompact.isCompact_preimage _ Vi.is_open' hVi)
+  have (j : Over i) : QuasiSeparatedSpace ((AlgebraicGeometry.opensDiagram D i Vi).obj j) :=
     (isQuasiSeparated_iff_quasiSeparatedSpace _ (D.map j.hom ⁻¹ᵁ Vi).is_open').mp
       (.of_quasiSeparatedSpace _)
-  obtain ⟨j, B, ⟨ε⟩⟩ := exists_finiteEtale_model (opensDiagram D i Vi) (opensCone D c i Vi)
-    (isLimitOpensCone D c hc i Vi)
-    (MorphismProperty.Over.mk ⊤ X.hom ⟨‹IsFinite X.hom›, ‹Etale X.hom›⟩)
-  refine ⟨j.left, D.map j.hom ⁻¹ᵁ Vi, (opensCone D c i Vi).π.app j,
-    QuasiCompact.isCompact_preimage _ Vi.is_open' hVi, IsPullback.flip ?_,
+  obtain ⟨j, B, ⟨ε⟩⟩ := exists_finiteEtale_model (AlgebraicGeometry.opensDiagram D i Vi) (AlgebraicGeometry.opensCone D c i Vi)
+    (AlgebraicGeometry.isLimitOpensCone D c hc i Vi)
+    (MorphismProperty.Over.mk ⊤ X.hom ⟨‹AlgebraicGeometry.IsFinite X.hom›, ‹AlgebraicGeometry.Etale X.hom›⟩)
+  refine ⟨j.left, D.map j.hom ⁻¹ᵁ Vi, (AlgebraicGeometry.opensCone D c i Vi).π.app j,
+    AlgebraicGeometry.QuasiCompact.isCompact_preimage _ Vi.is_open' hVi, IsPullback.flip ?_,
     Over.mk B.hom, B.prop.1, B.prop.2,
-    ⟨(MorphismProperty.Over.forget finiteEtale ⊤ (opensCone D c i Vi).pt).mapIso ε⟩⟩
-  refine IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
-  · simp [opensCone]
-  · simp [← Scheme.Hom.comp_preimage, c.w]
+    ⟨(MorphismProperty.Over.forget finiteEtale ⊤ (AlgebraicGeometry.opensCone D c i Vi).pt).mapIso ε⟩⟩
+  refine AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
+  · simp [AlgebraicGeometry.opensCone]
+  · simp [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w]
 
 /-- **Every morphism of finite étale covers over the limit comes from a stage.** A morphism between
 the base changes to the limit of two finite étale covers of a stage is, after transport along the
@@ -336,7 +338,7 @@ theorem exists_finiteEtale_hom_model (hc : IsLimit c) (i : I) (A B : FiniteEtale
   have hmapχ : ((finiteEtaleBaseChange (c.π.app j)).map χ).left
       = ((Over.pullback (c.π.app j)).map g).left := rfl
   have hepi : IsIso α.hom.left := inferInstanceAs (IsIso ((Over.forget _).map α.hom))
-  have hvu2 : ∀ {Z : Scheme.{u}}
+  have hvu2 : ∀ {Z : AlgebraicGeometry.Scheme.{u}}
       (X : ((finiteEtaleBaseChange (D.map e) ⋙ finiteEtaleBaseChange (c.π.app j)).obj A).left
         ⟶ Z),
       ((finiteEtaleLimitCompIso D c e).inv.app A).left
@@ -382,3 +384,4 @@ theorem eventually_eq_of_finiteEtaleBaseChange_eq (hc : IsLimit c) (i : I)
 end AlgebraicGeometry
 
 end
+end Stacks

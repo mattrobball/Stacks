@@ -41,6 +41,7 @@ by `AlgebraicGeometry.Space.isWeakTriangulatedGenerator_singleton_quasicoherentD
 * [Stacks Project, Tag 09SR](https://stacks.math.columbia.edu/tag/09SR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_cohomologySupportedOn
 attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
@@ -53,18 +54,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `S` be a scheme, `X` a quasi-compact and quasi-separated algebraic space over `S`, and
 `T ⊆ |X|` a closed subset such that `|X| ∖ T` is quasi-compact. Let `G` be a perfect object of
@@ -101,7 +103,7 @@ theorem triangEnvelope_singleton_eq_isPerfect_of_supported (X : AlgebraicSpaces 
     hasColimitsOfShape_of_closedUnderColimits (Discrete J) _⟩
   let G' : (quasicoherentDerivedSupportedOn X T).FullSubcategory := ⟨⟨G, hGq⟩, hGs⟩
   have hcp := isCompactObject_iff_isPerfect_of_supported X hXqc hXqs T hT hTc
-  rw [triangEnvelope_eq_isCompactObject_of_locallySmall G' ((hcp G').2 hG)
+  rw [CategoryTheory.Pretriangulated.triangEnvelope_eq_isCompactObject_of_locallySmall G' ((hcp G').2 hG)
     (isWeakTriangulatedGenerator_singleton_quasicoherentDerivedSupportedOn X T G' hgen)]
   funext K
   exact propext (hcp K)
@@ -109,3 +111,4 @@ theorem triangEnvelope_singleton_eq_isPerfect_of_supported (X : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -16,18 +16,20 @@ preserves it.
   scheme functor preserves it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SiteDiagram
 
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The size-bounded subcategory of schemes creates the limit of the diagram of schemes
 underlying a diagram in the big fppf site of `S`, as soon as that diagram of schemes has a limit
@@ -38,7 +40,7 @@ private noncomputable def createsLimitInclusionOfIsLimit (V : J ⥤ BigFppfOver 
     CreatesLimit (V ⋙ BigFppfOver.forget B S hS) B.inclusion :=
   have _hlim : HasLimit (underlyingDiagram V) := ⟨⟨⟨c, hc⟩⟩⟩
   have hsize : schemeSizeBelow B.cutoff (limit (underlyingDiagram V)) := by
-    change (limit (underlyingDiagram V)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (limit (underlyingDiagram V))) < B.cutoff
     exact (Scheme.size_congr ((limit.isLimit (underlyingDiagram V)).conePointUniqueUpToIso
       hc)).trans_lt hcont
   Limits.createsLimitFullSubcategoryInclusion _ hsize
@@ -48,7 +50,7 @@ scheme functor. -/
 private theorem hasLimit_and_preservesLimit_toScheme_of_isLimit_contains
     (V : J ⥤ BigFppfOver B S hS) {c : Cone (V ⋙ BigFppfOver.toScheme B S hS)} (hc : IsLimit c)
     (hcont : B.Contains c.pt) : HasLimit V ∧ PreservesLimit V (BigFppfOver.toScheme B S hS) := by
-  have hconn : IsConnected J := IsCofiltered.isConnected J
+  have hconn : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hcr := createsLimitInclusionOfIsLimit V hc hcont
   have : HasLimit (underlyingDiagram V) := ⟨⟨⟨c, hc⟩⟩⟩
   have : HasLimit (V ⋙ BigFppfOver.forget B S hS) := hasLimit_of_created _ B.inclusion
@@ -73,3 +75,4 @@ end SiteDiagram
 end AlgebraicGeometry
 
 end
+end Stacks

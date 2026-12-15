@@ -29,15 +29,17 @@ factorization.
 * [Stacks Project, Tag 0E0D](https://stacks.math.columbia.edu/tag/0E0D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pulling back global functions along `e ≫ g` with `e` an isomorphism of algebraic spaces is
 bijective exactly when pulling back along `g` is. -/
@@ -63,7 +65,7 @@ theorem bijective_pullbackToGlobalFunctions_of_bijective_fSharp_app
       Function.Bijective ((smallEtaleRingedToposHom B S hS f').fSharp.hom.app (op W)).hom)
     (V : BigFppfOver B S hS) (c : yoneda.obj V ⟶ Y'.obj)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
     (a : P ⟶ X.obj) (b : P ⟶ yoneda.obj V) (sq : IsPullback a b f'.hom c) :
@@ -112,7 +114,7 @@ theorem bijective_pullbackToGlobalFunctions_of_isIso_fSharp {X Y' : AlgebraicSpa
     (f' : X ⟶ Y') (hiso : IsIso (smallEtaleRingedToposHom B S hS f').fSharp)
     (V : BigFppfOver B S hS) (c : yoneda.obj V ⟶ Y'.obj)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
     (a : P ⟶ X.obj) (b : P ⟶ yoneda.obj V) (sq : IsPullback a b f'.hom c) :
@@ -131,7 +133,7 @@ theorem bijective_pullbackToGlobalFunctions_of_isIso_structureSharp
     (f' : X ⟶ Y') (hiso : IsIso (structureSharp B S hS f'))
     (V : BigFppfOver B S hS) (c : yoneda.obj V ⟶ Y'.obj)
     (hc : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf c)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
     (a : P ⟶ X.obj) (b : P ⟶ yoneda.obj V) (sq : IsPullback a b f'.hom c) :
@@ -147,3 +149,4 @@ theorem bijective_pullbackToGlobalFunctions_of_isIso_structureSharp
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

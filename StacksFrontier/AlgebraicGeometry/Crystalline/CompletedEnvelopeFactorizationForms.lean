@@ -111,6 +111,7 @@ No tag attribute is placed on anything here: these are steps towards the proof o
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -122,7 +123,7 @@ attribute [local instance high]
 
 namespace Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 universe u
 
@@ -381,7 +382,7 @@ public theorem envelopeCompletionIdAlgHom_eq :
 
 section Instances
 
-variable [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)]
+variable [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)]
 
 /-- **`σ` as an `A`-algebra homomorphism**, by
 `Crystalline.envelopeCompletionSigma_comp_structureMap`. -/
@@ -639,7 +640,7 @@ public def envelopeCompletionVariableIdAlgHom :
   dpMorphismAlgHom (DPMorphism.id (envelopeCompletionVariableRing E p hp).dividedPowers)
     (fun _ ↦ rfl)
 
-omit [Fact p.Prime] [Algebra (IntegersAtPrime p) (E.object : Type u)] in
+omit [Fact p.Prime] [Algebra (DividedPowers.IntegersAtPrime p) (E.object : Type u)] in
 /-- The identity algebra homomorphism of `D⟨ξ_i⟩^∧` is `AlgHom.id`. -/
 public theorem envelopeCompletionVariableIdAlgHom_eq :
     envelopeCompletionVariableIdAlgHom E p hp =
@@ -668,3 +669,4 @@ end FormComparison
 end Crystalline
 
 end
+end Stacks

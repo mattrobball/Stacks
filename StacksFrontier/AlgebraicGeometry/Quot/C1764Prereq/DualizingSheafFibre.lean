@@ -27,11 +27,13 @@ Stacks 0BS2 of the fibre: formation of `ω_{X/S}` commutes with base change to t
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -47,3 +49,4 @@ theorem C1764Prereq.isDualizingOnFibres_dualizingSheafOfComplex {X : CurveFamily
   fun _ _ _ _ h => C1764Prereq.nonempty_baseChangeModule_dualizingSheafOfComplex_iso hX D h
 
 end AlgebraicGeometry
+end Stacks

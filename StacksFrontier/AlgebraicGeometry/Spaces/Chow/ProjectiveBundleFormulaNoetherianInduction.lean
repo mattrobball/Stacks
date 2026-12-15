@@ -52,13 +52,15 @@ which argues as in Stacks 0ERG.
 * [Stacks Project, Tag 0EP9](https://stacks.math.columbia.edu/tag/0EP9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -506,7 +508,7 @@ theorem HasGenericallySurjectiveBundleFormula.closedSubspace
     h sT hT (g ≫ Z.ι) (by rw [Category.assoc, hgB]) hint
   have hc := isClosedSubspace_preimage_of_isClosedSubspace D sP hP sX hX π Z hZ
   have t : IsPullback (Z.preimage π).ι (Z.fromPreimage π) π Z.ι :=
-    (Subfunctor.isPullback_preimage π Z).flip
+    (CategoryTheory.Subfunctor.isPullback_preimage π Z).flip
   have hw : j' ≫ π = (πU ≫ j ≫ g) ≫ Z.ι := by
     rw [sq.w]
     simp only [Category.assoc]
@@ -690,3 +692,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

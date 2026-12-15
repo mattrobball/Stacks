@@ -32,18 +32,20 @@ stated for an arbitrary category with zero morphisms.
 * [Stacks Project, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- **The degree zero homology of a cochain complex indexed by `ℕ` whose degree zero differential
 vanishes is the degree zero term itself.** -/
 def homologyZeroIso {C : Type*} [Category* C] [Limits.HasZeroMorphisms C]
     (K : CochainComplex C ℕ) [K.HasHomology 0] (h : K.d 0 1 = 0) :
     K.homology 0 ≅ K.X 0 :=
-  (isoHomologyπ₀ K).symm ≪≫ K.iCyclesIso 0 1 (by simp) h
+  (_root_.CochainComplex.isoHomologyπ₀ K).symm ≪≫ K.iCyclesIso 0 1 (by simp) h
 
 /-- `CochainComplex.homologyZeroIso` is the canonical identification: it carries the class of a
 degree zero cycle to that cycle. -/
@@ -74,3 +76,4 @@ def homologyZeroIsoOfKerEq (K : CochainComplex AddCommGrpCat.{0} ℕ)
 end CochainComplex
 
 end
+end Stacks

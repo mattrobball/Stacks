@@ -23,6 +23,7 @@ and computes the relative dimension of an algebra all of whose fibres have the s
   fibres have dimension `d` has relative dimension `d`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Algebra.TensorProduct
@@ -77,7 +78,7 @@ theorem Algebra.relativeDimensionAt_comap_eq {R S : Type*} [CommRing R] [CommRin
       = topologicalKrullDimAt F (F.restrictPreimage (PrimeSpectrum.comap (algebraMap S Sg))
           ⟨x, rfl⟩) := rfl
     _ = topologicalKrullDimAt (PrimeSpectrum.comap (algebraMap S Sg) ⁻¹' F) ⟨x, rfl⟩ :=
-        (hoe.restrictPreimage F).topologicalKrullDimAt_eq _
+        (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (hoe.restrictPreimage F) _)
     _ = Algebra.relativeDimensionAt R Q :=
         topologicalKrullDimAt_eq_of_homeomorph (Homeomorph.setCongr hB) _
 
@@ -168,3 +169,4 @@ theorem Algebra.relativeDimension_eq_of_forall_topologicalKrullDim_fiber {R S : 
     exact le_iSup (fun q : PrimeSpectrum S => Algebra.relativeDimensionAt R q.asIdeal) w.val
 
 end
+end Stacks

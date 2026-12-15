@@ -51,9 +51,10 @@ geometric inputs are stated.
 * [Stacks Project, Tag 07YH](https://stacks.math.columbia.edu/tag/07YH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,7 +64,7 @@ variable {S : Scheme.{u}} {A' A : CommRingCat.{u}} (φ : A' ⟶ A) (t : Spec A' 
   {W : Scheme.{u}} (q : W ⟶ S) (𝓕 : W.Modules)
 
 /-- `W_{A'} = Spec A' ×_S W`. -/
-def topScheme : Scheme.{u} := pullback (Over.mk t).hom q
+def topScheme : Scheme.{u} := Limits.pullback (Over.mk t).hom q
 
 /-- The structure morphism `W_{A'} → Spec A'`. -/
 def topProj : topScheme t q ⟶ Spec A' := pullback.fst (Over.mk t).hom q
@@ -73,7 +74,7 @@ def topSheaf : SheafOfModules.{u} (topScheme t q).ringCatSheaf :=
   (Scheme.Modules.pullback (pullback.snd (Over.mk t).hom q)).obj 𝓕
 
 /-- `W_A = Spec A ×_S W`. -/
-def botScheme : Scheme.{u} := pullback (quotOver φ t).hom q
+def botScheme : Scheme.{u} := Limits.pullback (quotOver φ t).hom q
 
 /-- The structure morphism `W_A → Spec A`. -/
 def botProj : botScheme φ t q ⟶ Spec A := pullback.fst (quotOver φ t).hom q
@@ -86,10 +87,10 @@ def botSheaf : SheafOfModules.{u} (botScheme φ t q).ringCatSheaf :=
 def immersion : botScheme φ t q ⟶ topScheme t q := baseChangeMap q (quotHom φ t)
 
 /-- `topScheme` is the fibre product. -/
-theorem topScheme_eq : topScheme t q = pullback (Over.mk t).hom q := rfl
+theorem topScheme_eq : topScheme t q = Limits.pullback (Over.mk t).hom q := rfl
 
 /-- `botScheme` is the fibre product. -/
-theorem botScheme_eq : botScheme φ t q = pullback (quotOver φ t).hom q := rfl
+theorem botScheme_eq : botScheme φ t q = Limits.pullback (quotOver φ t).hom q := rfl
 
 /-- `immersion` is the base-change morphism. -/
 theorem immersion_eq : immersion φ t q = baseChangeMap q (quotHom φ t) := rfl
@@ -162,3 +163,4 @@ end Cohomology
 end Deformation.Artin.SectionsSheaf
 
 end
+end Stacks

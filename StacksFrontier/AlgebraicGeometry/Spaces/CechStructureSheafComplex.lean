@@ -32,52 +32,54 @@ local degree-zero base change for proper flat families (towards Stacks 0E6I, 0E0
 No declaration of this file carries a `stacks` attribute.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] CategoryTheory.Limits.hasProduct_fin_succ_of_hasBinaryProducts
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec (.of A)))
-  (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- **The Čech complex of the structure sheaf** of an algebraic space `X` over `Spec A` for an
 étale chart `U`: `Γ(U, 𝒪) → Γ(U ×_X U, 𝒪) → ⋯` as `A`-modules, graded by `ℤ`, zero in negative
 degrees. -/
-abbrev cechStructureComplex (U : SmallEtale B (Spec (.of A)) hA X) :
+abbrev cechStructureComplex (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) :
     CochainComplex (ModuleCat.{u} A) ℤ :=
-  (Stacks.CechTop.cechComplexOverBase (C := (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C)
-    (show (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C from U)
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
+  (Stacks.CechTop.cechComplexOverBase (C := (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).C)
+    (show (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).C from U)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)
     (baseRingHom A B hA X hX) (SheafOfModules.unit _)).extend ComplexShape.embeddingUpNat
 
 /-- The degree-`n` term of the Čech complex of the structure sheaf is the module of sections of
 the structure sheaf over the `(n+1)`-fold power of the chart. -/
-abbrev cechStructureComplexXIso (U : SmallEtale B (Spec (.of A)) hA X) (n : ℕ) :
+abbrev cechStructureComplexXIso (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) (n : ℕ) :
     (cechStructureComplex A B hA X hX U).X n ≅
       (Stacks.CechTop.sectionsOverBase
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)
         (baseRingHom A B hA X hX) (SheafOfModules.unit _)).obj
           (op ((Stacks.CechTop.cechNerve
-            (show (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C from U)).obj (op ⦋n⦌))) :=
+            (show (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).C from U)).obj (op ⦋n⦌))) :=
   HomologicalComplex.extendXIso _ ComplexShape.embeddingUpNat rfl
 
 /-- **The sections of the structure sheaf over an affine chart flat over `Spec A` are a flat
 `A`-module**, for the `A`-module structure of the Čech complex. -/
-theorem flat_sectionsOverBase_unit (V : SmallEtale B (Spec (.of A)) hA X)
-    (hV : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj
-      ((SmallEtale.toOver B (Spec (.of A)) hA X).obj V)))
-    (hVf : Flat (B.inclusion.map ((SmallEtale.toOver B (Spec (.of A)) hA X).obj V).hom)) :
+theorem flat_sectionsOverBase_unit (V : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj
+      ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X).obj V)))
+    (hVf : AlgebraicGeometry.Flat (B.inclusion.map ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X).obj V).hom)) :
     Module.Flat A ((Stacks.CechTop.sectionsOverBase
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)
         (baseRingHom A B hA X hX) (SheafOfModules.unit _)).obj (op V)) := by
-  let := siteObjectAlgebra B A ((SmallEtale.toOver B (Spec (.of A)) hA X).obj V)
+  let := siteObjectAlgebra B A ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X).obj V)
   exact flat_siteObjectAlgebra B hV hVf
 
 include hX in
@@ -85,8 +87,8 @@ include hX in
 `Spec A` with affine intersections and the chart is affine: every power of the chart is then an
 affine chart whose structure morphism to `Spec A` is flat. -/
 theorem flat_cechStructureComplex_X (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hflat : IsFlat B (Spec (.of A)) hA f) (hsep : HasAffineIntersections B (Spec (.of A)) hA X)
-    (U : SmallEtale B (Spec (.of A)) hA X) (hU : IsAffineChart B (Spec (.of A)) hA X U) (p : ℤ) :
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f) (hsep : HasAffineIntersections B (AlgebraicGeometry.Spec (.of A)) hA X)
+    (U : SmallEtale B (AlgebraicGeometry.Spec (.of A)) hA X) (hU : IsAffineChart B (AlgebraicGeometry.Spec (.of A)) hA X U) (p : ℤ) :
     Module.Flat A ((cechStructureComplex A B hA X hX U).X p) := by
   rcases lt_or_ge p 0 with hp | hp
   · have := ModuleCat.subsingleton_of_isZero
@@ -94,12 +96,13 @@ theorem flat_cechStructureComplex_X (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj 
     infer_instance
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, (n : ℤ) = p := ⟨p.toNat, by omega⟩
     let V := (Stacks.CechTop.cechNerve
-      (show (smallEtaleRingedSite B (Spec (.of A)) hA X hX).C from U)).obj (op ⦋n⦌)
+      (show (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).C from U)).obj (op ⦋n⦌)
     have := flat_sectionsOverBase_unit A B hA X hX V
-      (isAffineChart_cechNerve B (Spec (.of A)) hA X hsep hU n)
+      (isAffineChart_cechNerve B (AlgebraicGeometry.Spec (.of A)) hA X hsep hU n)
       (holdsOnEveryEtaleChart_structure_chart B _ f hflat V.obj.hom V.property)
     exact Module.Flat.of_linearEquiv (cechStructureComplexXIso A B hA X hX U n).toLinearEquiv
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

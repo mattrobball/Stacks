@@ -35,7 +35,7 @@ section Vanishing
 
 /-- The zero objects of an abelian category form a weak Serre class. -/
 theorem isWeakSerreClass_isZero (C : Type*) [Category* C] [Abelian C] :
-    ObjectProperty.IsWeakSerreClass (fun X : C => IsZero X) := by
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun X : C => IsZero X) := by
   let P : ObjectProperty C := fun X => IsZero X
   obtain ⟨Z, hZ⟩ := Limits.HasZeroObject.zero (C := C)
   have : P.ContainsZero := ⟨⟨Z, hZ, hZ⟩⟩
@@ -71,17 +71,17 @@ theorem isZero_etaleModuleDerivedInverseImagePlus_derivedDirectImage_of_rightDer
   let Z : ObjectProperty (EtaleModules.{u, w} Λ W) := fun X => IsZero X
   let Q : ObjectProperty (EtaleModules.{u, w} Λ B) :=
     Z.inverseImage (etaleModuleInverseImage.{u, w} Λ c)
-  have : Q.IsWeakSerreClass :=
-    ObjectProperty.isWeakSerreClass_inverseImage Z (etaleModuleInverseImage.{u, w} Λ c)
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) :=
+    CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage Z (etaleModuleInverseImage.{u, w} Λ c)
   let P : ObjectProperty (EtaleModules.{u, w} Λ A) := fun M =>
     ∀ p : ℕ, Q (((etaleModuleDirectImage.{u, w} Λ g).rightDerived p).obj M)
   have : P.IsClosedUnderIsomorphisms := ⟨fun e h p =>
     (h p).of_iso ((etaleModuleInverseImage.{u, w} Λ c).mapIso
       (((etaleModuleDirectImage.{u, w} Λ g).rightDerived p).mapIso e)).symm⟩
-  have h := ((etaleModuleDirectImage.{u, w} Λ g).derivedCategoryBPlus_rightDerivedFunctorPlus_obj
-    P Q (fun M hM p => hM p) L (fun q p => hL q p)).2
+  have h := ((CategoryTheory.Functor.derivedCategoryBPlus_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, w} Λ g)
+    P Q (fun M hM p => hM p) L (fun q p => hL q p))).2
   exact isZero_of_forall_isZero_homology_plus _ fun q =>
-    (h q).of_iso (((etaleModuleInverseImage.{u, w} Λ c).mapDerivedCategoryHomologyIso q).app
+    (h q).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleInverseImage.{u, w} Λ c) q)).app
       (DerivedCategory.Plus.ι.obj ((etaleModuleDerivedDirectImage.{u, w} Λ g).obj L)))
 
 end Vanishing
@@ -109,7 +109,7 @@ def etaleModuleDerivedExtensionByZeroHomologyIsoUniv {U X : Scheme.{u}} (j : U �
       (etaleModuleExtensionByZero.{u, w} Λ j).obj
         ((DerivedCategory.Plus.homologyFunctor _ q).obj K) :=
   (DerivedCategory.Plus.homologyFunctor _ q).mapIso
-      ((Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus
         (etaleModuleExtensionByZero.{u, w} Λ j)).app K) ≪≫
     (Stacks.Homology.derivedHomologyIso (etaleModuleExtensionByZero.{u, w} Λ j) q).app
       (DerivedCategory.Plus.ι.obj K)
@@ -166,19 +166,19 @@ variable {U X : Scheme.{u}} (j : U ⟶ X)
 /-- On `D⁺`, derived restriction along an étale morphism is the inverse image. -/
 def etaleModuleDerivedRestrictionIsoInverseImagePlusUniv [Etale j] :
     etaleModuleDerivedRestriction.{u, w} Λ j ≅ etaleModuleDerivedInverseImagePlus.{u, w} Λ j :=
-  Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleRestriction.{u, w} Λ j) ≪≫
+  CategoryTheory.Functor.rightDerivedFunctorPlusIsoMapDerivedCategoryPlus (etaleModuleRestriction.{u, w} Λ j) ≪≫
     (Functor.rightUnitor _).symm ≪≫
-    Functor.isoWhiskerLeft _ Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
-    Functor.mapDerivedCategoryPlusCompIsoh
+    Functor.isoWhiskerLeft _ CategoryTheory.Functor.mapDerivedCategoryPlusIdIso.symm ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh
       (Functor.rightUnitor _ ≪≫ (etaleModuleInverseImageRestrictionIso.{u, w} Λ j).symm)
 
 /-- `j^{-1} ∘ Rj_! ≅ 𝟭` on `D⁺(U_étale, Λ)` for an open immersion `j`. -/
 def etaleModuleDerivedExtensionByZeroCompRestrictionIsoUniv [IsOpenImmersion j] :
     etaleModuleDerivedExtensionByZero.{u, w} Λ j ⋙ etaleModuleDerivedRestriction.{u, w} Λ j ≅
       𝟭 _ :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, w} Λ j)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, w} Λ j)
       (etaleModuleRestriction.{u, w} Λ j) _ (Iso.refl _) ≪≫
-    Functor.rightDerivedFunctorPlusIdIsoOf _
+    CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf _
       (asIso (etaleModuleExtensionByZeroAdj.{u, w} Λ j).unit).symm
 
 /-- The unit of `Rj_! ⊣ j^{-1}` on `D⁺` is invertible for an open immersion `j`. -/

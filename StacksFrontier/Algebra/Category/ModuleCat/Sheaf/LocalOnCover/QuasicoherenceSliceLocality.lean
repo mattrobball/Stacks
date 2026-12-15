@@ -51,8 +51,8 @@ quasi-coherent, then so is the restriction of `F` to the iterated slice `(C/V)/T
 identified on the nose by the equivalence `(C/V)/T ≌ C/T.left`. -/
 theorem isQuasicoherentOnSite_over_of_overMap (R : Sheaf J RingCat.{w}) {V : C}
     (F : SheafOfModules.{w} (R.over V)) (T : Over V)
-    (h : ((SheafOfModules.overMap R T.hom).obj F).IsQuasicoherentOnSite) :
-    (F.over T).IsQuasicoherentOnSite := by
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.overMap R T.hom).obj F))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (F.over T)) := by
   let e := T.iteratedSliceEquiv.symm
   have : e.inverse.IsDenseSubsite ((J.over V).over T) (J.over T.left) := by
     change T.iteratedSliceEquiv.functor.IsDenseSubsite ((J.over V).over T) (J.over T.left)
@@ -68,8 +68,8 @@ restrictions to the slices `C/U_i` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_iff_forall_overMap (R : Sheaf J RingCat.{w}) {V : C}
     (𝒰 : PreZeroHypercover.{max u v} V) (h𝒰 : 𝒰.sieve₀ ∈ J V)
     (F : SheafOfModules.{w} (R.over V)) :
-    F.IsQuasicoherentOnSite ↔
-      ∀ i, ((SheafOfModules.overMap R (𝒰.f i)).obj F).IsQuasicoherentOnSite := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
+      ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.overMap R (𝒰.f i)).obj F)) := by
   refine ⟨fun hF i => isQuasicoherentOnSite_overMap R (𝒰.f i) F hF, fun hF => ?_⟩
   refine (isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite F).2
     ⟨𝒰.I₀, fun i => Over.mk (𝒰.f i), ?_, fun i =>

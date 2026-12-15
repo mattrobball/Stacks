@@ -92,7 +92,7 @@ universe u
 
 namespace Stacks.RingedSpace
 
-open RingedSpaceModuleAdjunction PresheafOfModules CategoryTheory.Sheaf
+open RingedSpaceModuleAdjunction _root_.PresheafOfModules _root_.CategoryTheory.Sheaf
 open Stacks.Cech.ModuleCupProduct Stacks.Cech.SheafTensorPairing
 
 /-- **The ring of sections of the structure sheaf on an open is commutative**, at the
@@ -159,7 +159,7 @@ private theorem counit_pullbackUnit (V : (Opens Y.carrier)ᵒᵖ)
     (x : ((pushforwardFunctor f).obj F).val.obj V) :
     Hom.app ((pullbackAdjunction f).counit.app F).val ((opensMap f).op.obj V)
         (pullbackUnit f ((pushforwardFunctor f).obj F) V x) = x :=
-  hom_congr_apply' (congrArg (fun h ↦ SheafOfModules.Hom.val h)
+  PresheafOfModules.hom_congr_apply' (congrArg (fun h ↦ SheafOfModules.Hom.val h)
     ((pullbackAdjunction f).right_triangle_components F)) V x
 
 /-- **The degreewise naive cup product on local sections.**  Over an open `V ⊆ Y` it carries the
@@ -179,7 +179,7 @@ theorem pushforwardTensorMap_unit_tmul (V : (Opens Y.carrier)ᵒᵖ)
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction X.sheaf).unit.app
           (PresheafOfModules.tensorObj (O := (X).presheaf) (F).val (G).val))
         ((opensMap f).op.obj V) (x ⊗ₜ y) := by
-  refine (hom_congr_apply' (congrArg (fun h ↦ SheafOfModules.Hom.val h)
+  refine (PresheafOfModules.hom_congr_apply' (congrArg (fun h ↦ SheafOfModules.Hom.val h)
     (pushforwardTensorMap_eq f F G)) V _).trans ?_
   refine (congrArg (fun sectionValue => Hom.app
     ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -210,7 +210,7 @@ theorem pushforwardTensorMap_unique
             (PresheafOfModules.tensorObj (O := (X).presheaf) (F).val (G).val))
           ((opensMap f).op.obj V) (x ⊗ₜ y)) :
     θ = pushforwardTensorMap f F G :=
-  Stacks.SheafOfModules.Tensor.sheafification_hom_ext (tensorObj_hom_ext fun V x y ↦
+  Stacks.SheafOfModules.Tensor.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext fun V x y ↦
     (hθ V x y).trans (pushforwardTensorMap_unit_tmul f F G V x y).symm)
 
 end Degreewise

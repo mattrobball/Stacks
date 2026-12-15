@@ -37,7 +37,7 @@ fibres.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (eulerSum)
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic (eulerSum)
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 
 universe u
@@ -65,13 +65,13 @@ theorem not_isProjective_of_eulerSum_add_eq_two {V Y : Scheme.{u}} (f : V ⟶ Y)
       eulerSum k (j₁ ≫ g₁) ((Scheme.Modules.pullback j₁).obj ((Scheme.Modules.pullback q₁).obj H)) +
         eulerSum k (j₂ ≫ g₂)
           ((Scheme.Modules.pullback j₂).obj ((Scheme.Modules.pullback q₂).obj H)) = 2) :
-    ¬ IsProjective f := by
+    ¬ AlgebraicGeometry.IsProjective f := by
   intro hf
   obtain ⟨H, hH, hamp⟩ := hf.exists_isAmple_pullback_of_isPullback
   obtain ⟨_, -, hL⟩ := hamp k y₁ q₁ g₁ h₁
   obtain ⟨_, -, hM⟩ := hamp k y₂ q₂ g₂ h₂
-  have a₁ := two_le_eulerSum_of_isAmple_of_iso_projectiveLine (j₁ ≫ g₁) e₁ he₁ _ (hL j₁)
-  have a₂ := two_le_eulerSum_of_isAmple_of_iso_projectiveLine (j₂ ≫ g₂) e₂ he₂ _ (hM j₂)
+  have a₁ := AlgebraicGeometry.two_le_eulerSum_of_isAmple_of_iso_projectiveLine (j₁ ≫ g₁) e₁ he₁ _ (hL j₁)
+  have a₂ := AlgebraicGeometry.two_le_eulerSum_of_isAmple_of_iso_projectiveLine (j₂ ≫ g₂) e₂ he₂ _ (hM j₂)
   have := hrel H
   omega
 

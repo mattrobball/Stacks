@@ -50,6 +50,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -62,7 +63,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -149,13 +150,13 @@ theorem crisDirectImageCompCell_app_hom_app_comp_ranCounit
               (comp_closedFiber_compat h₁ h₂)).op.ranCounit.app
             ((CrystallineThickening.ι S₂).op.ran.obj ℋ.obj)).app
           ((CrystallineThickening.ι S₂).op.obj (op D)) := by
-  have hA := Functor.rightAdjointUniq_sheafAdjunctionCocontinuous_inv_app_hom_app_comp_ranCounit
+  have hA := CategoryTheory.Functor.rightAdjointUniq_sheafAdjunctionCocontinuous_inv_app_hom_app_comp_ranCounit
     (A := AddCommGrpCat.{u + 1}) (changeBaseComp h₁ h₂) (topology S₂) (topology S₁) (topology S₀)
     ((bigDirectImage S₂).obj ℋ)
-  have hB := Functor.sheafAdjunctionCocontinuous_unit_app_hom_app_comp_ranCounit
+  have hB := CategoryTheory.Functor.sheafAdjunctionCocontinuous_unit_app_hom_app_comp_ranCounit
     (A := AddCommGrpCat.{u + 1}) (ι := CrystallineThickening.ι S₁) (J := smallTopology S₁)
     (K := topology S₁) ((changeBaseDirectImage S₂ S₁ f₁S f₁X h₁).obj ((bigDirectImage S₂).obj ℋ))
-  have hgen := Functor.ran_comp_unit_ranCounit_chain
+  have hgen := CategoryTheory.Functor.ran_comp_unit_ranCounit_chain
     (changeBase S₂ S₁ f₁S f₁X h₁).op (changeBase S₁ S₀ f₂S f₂X h₂).op
     (changeBase S₂ S₀ (f₁S ≫ f₂S) (f₁X ≫ f₂X) (comp_closedFiber_compat h₁ h₂)).op
     (NatIso.op (changeBaseComp h₁ h₂)).symm (CrystallineThickening.ι S₁).op
@@ -173,3 +174,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

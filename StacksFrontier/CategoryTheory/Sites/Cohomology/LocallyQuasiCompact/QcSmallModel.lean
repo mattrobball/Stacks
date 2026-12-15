@@ -160,7 +160,7 @@ instance hasPullbacks_smallSite : HasPullbacks S.smallSite :=
 /-- The quasi-compact topology carried over to the small model, as the finest topology making
 the comparison with `LC_qc` continuous. -/
 abbrev smallTopology : GrothendieckTopology S.smallSite :=
-  GrothendieckTopology.smallModelTopology.{u} S.grothendieckTopology
+  CategoryTheory.GrothendieckTopology.smallModelTopology.{u} S.grothendieckTopology
 
 /-- A pretopology on the small model generating the quasi-compact topology there: the maximal
 one, whose coverings are the presieves generating a covering sieve. -/
@@ -322,7 +322,7 @@ directions. -/
 def smallOverSheafEquiv (Y : S.category) (A : Type t₁) [Category.{t₂} A] :
     Sheaf (S.grothendieckTopology.over Y) A ≌ Sheaf (S.smallOverTopology Y) A := by
   rw [S.smallOverTopology_eq Y]
-  exact Over.postEquivSheafCongr S.smallEquivalence Y A
+  exact CategoryTheory.Over.postEquivSheafCongr S.smallEquivalence Y A
 
 /-- **Stacks 0D8K (1) for a hypercovering augmentation of `LC_qc`.** Let `a : U ⟶ Y` be a
 hypercovering augmentation of an object `Y` of the quasi-compact site, in the sense of

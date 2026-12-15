@@ -50,16 +50,18 @@ semilinear over the structure morphism of `f`, and compatible with restriction t
 * [Stacks Project, Tag 0FL5](https://stacks.math.columbia.edu/tag/0FL5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 open Stacks.Tag01VSPullbackTensor Stacks.PullbackExteriorAlgebra
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S' S W : Scheme.{u}} (f : W ⟶ X) (a : X ⟶ S) (a' : W ⟶ S')
+variable {X S' S W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) (a : X ⟶ S) (a' : W ⟶ S')
 
 /-- **Stacks Project, Tag 01CI for the sheaf of relative differentials.** The comparison between
 the pullback of the exterior algebra of `Ω_{X/S}` and the exterior algebra of `f^*Ω_{X/S}`,
@@ -68,15 +70,15 @@ noncomputable def relativeDifferentialFormsPullbackIso :
     ExteriorAlgebraPullbackIso f.toLRSHom.toShHom
       (relativeDifferentialFormsAlgebra a)
       (Scheme.Modules.exteriorGenerator (relativeDifferentials a))
-      (Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj (relativeDifferentials a)))
+      (Scheme.Modules.exteriorAlgebra ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials a)))
       (Scheme.Modules.exteriorGenerator
-        ((Scheme.Modules.pullback f).obj (relativeDifferentials a))) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials a))) :=
   exteriorAlgebraPullbackIso f.toLRSHom.toShHom
     (relativeDifferentialFormsAlgebra a)
     (Scheme.Modules.exteriorGenerator (relativeDifferentials a))
-    (Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj (relativeDifferentials a)))
+    (Scheme.Modules.exteriorAlgebra ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials a)))
     (Scheme.Modules.exteriorGenerator
-      ((Scheme.Modules.pullback f).obj (relativeDifferentials a)))
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials a)))
     (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials a))
     (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
 
@@ -88,7 +90,7 @@ section of `Ω^n_{X/S}` over an open `U` of `X` is carried to a local section of
 `f^*Ω^n_{X/S} ⟶ Ω^n_{W/S'}`. -/
 noncomputable def relativeDifferentialFormsPullback (n : ℤ) (U : X.Opens)
     (ω : Γ(relativeDifferentialForms a n, U)) : Γ(relativeDifferentialForms a' n, f ⁻¹ᵁ U) :=
-  Scheme.Modules.Hom.app (relativeDifferentialFormsMap f a a' g hcomm n) (f ⁻¹ᵁ U)
+  AlgebraicGeometry.Scheme.Modules.Hom.app (relativeDifferentialFormsMap f a a' g hcomm n) (f ⁻¹ᵁ U)
     (modulesPullbackUnit f (relativeDifferentialForms a n) U ω)
 
 /-- The pullback of a local differential form is the comparison of Tag 01CI followed by the
@@ -130,11 +132,11 @@ theorem relativeDifferentialFormsPullback_one (U : X.Opens) :
 /-- Pulling back a form whose pullback-unit image is `z` is the canonical map applied to `z`. -/
 private theorem relativeDifferentialFormsPullback_eq_app (n : ℤ) (U : X.Opens)
     {ω : Γ(relativeDifferentialForms a n, U)}
-    {z : Γ((Scheme.Modules.pullback f).obj (relativeDifferentialForms a n), f ⁻¹ᵁ U)}
+    {z : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentialForms a n), f ⁻¹ᵁ U)}
     (h : Stacks.RingedSpace.pullbackUnit f.toLRSHom.toShHom
       (relativeDifferentialForms a n) (op U) ω = z) :
     relativeDifferentialFormsPullback f a a' g hcomm n U ω =
-      Scheme.Modules.Hom.app (relativeDifferentialFormsMap f a a' g hcomm n) (f ⁻¹ᵁ U) z :=
+      AlgebraicGeometry.Scheme.Modules.Hom.app (relativeDifferentialFormsMap f a a' g hcomm n) (f ⁻¹ᵁ U) z :=
   congrArg _ h
 
 /-- **Pulling back a differential form is semilinear** over the structure morphism of `f`. -/
@@ -145,7 +147,7 @@ theorem relativeDifferentialFormsPullback_smul (n : ℤ) (U : X.Opens) (r : Γ(X
   (relativeDifferentialFormsPullback_eq_app f a a' g hcomm n U
       (Stacks.RingedSpace.pullbackUnit_smul f.toLRSHom.toShHom
         (relativeDifferentialForms a n) (op U) r ω)).trans
-    (Scheme.Modules.Hom.app_smul ..)
+    (AlgebraicGeometry.Scheme.Modules.Hom.app_smul ..)
 
 /-- Pulling back the zero form gives the zero form. -/
 theorem relativeDifferentialFormsPullback_zero (n : ℤ) (U : X.Opens) :
@@ -180,7 +182,7 @@ theorem relativeDifferentialFormsPullback_map (n : ℤ) {U V : X.Opens} (hVU : V
         (relativeDifferentialFormsPullback f a a' g hcomm n U ω) :=
   Eq.trans
     (congrArg
-      (Scheme.Modules.Hom.app (relativeDifferentialFormsMap f a a' g hcomm n) (f ⁻¹ᵁ V))
+      (AlgebraicGeometry.Scheme.Modules.Hom.app (relativeDifferentialFormsMap f a a' g hcomm n) (f ⁻¹ᵁ V))
       (modulesPullbackUnit_map f (relativeDifferentialForms a n) hVU ω))
     (homApp_presheaf_map (relativeDifferentialFormsMap f a a' g hcomm n) _ _)
 
@@ -199,7 +201,7 @@ theorem relativeDifferentialFormsPullback_heq {i j : ℤ} (hij : i = j) (U : X.O
 carries the pullback-unit image of the exact differential `d x` of a local section `x` of `𝒪_X`
 to the exact differential `d (f^# x)` of its pullback. -/
 theorem relativeDifferentialsMap_modulesPullbackUnit_d (U : X.Opens) (x : Γ(X, U)) :
-    Scheme.Modules.Hom.app (relativeDifferentialsMap f a a' g hcomm) (f ⁻¹ᵁ U)
+    AlgebraicGeometry.Scheme.Modules.Hom.app (relativeDifferentialsMap f a a' g hcomm) (f ⁻¹ᵁ U)
         (modulesPullbackUnit f (relativeDifferentials a) U
           ((universalRelativeDerivation a).d x))
       = (universalRelativeDerivation a').d ((f.app U).hom x) := by
@@ -211,9 +213,9 @@ theorem relativeDifferentialsMap_modulesPullbackUnit_d (U : X.Opens) (x : Γ(X, 
 degree one, the pullback of the generator `d b` is the generator `d (f^# b)`. -/
 theorem relativeDifferentialFormsPullback_exteriorGenerator_d (U : X.Opens) (b : Γ(X, U)) :
     relativeDifferentialFormsPullback f a a' g hcomm 1 U
-        (Scheme.Modules.Hom.app (Scheme.Modules.exteriorGenerator (relativeDifferentials a)) U
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (Scheme.Modules.exteriorGenerator (relativeDifferentials a)) U
           ((universalRelativeDerivation a).d b)) =
-      Scheme.Modules.Hom.app
+      AlgebraicGeometry.Scheme.Modules.Hom.app
         (Scheme.Modules.exteriorGenerator (relativeDifferentials a')) (f ⁻¹ᵁ U)
         ((universalRelativeDerivation a').d ((f.app U).hom b)) :=
   Eq.trans
@@ -222,15 +224,16 @@ theorem relativeDifferentialFormsPullback_exteriorGenerator_d (U : X.Opens) (b :
       ((relativeDifferentialFormsPullbackIso f a).map_generator (op U)
         ((universalRelativeDerivation a).d b)))
     (Eq.trans
-      (_root_.SheafOfModules.hom_congr_app_apply
+      (SheafOfModules.hom_congr_app_apply
         (relativeDifferentialFormsComparison_generator f a a' g hcomm) (op (f ⁻¹ᵁ U))
         (modulesPullbackUnit f (relativeDifferentials a) U
           ((universalRelativeDerivation a).d b)))
       (congrArg
-        (Scheme.Modules.Hom.app
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
           (Scheme.Modules.exteriorGenerator (relativeDifferentials a')) (f ⁻¹ᵁ U))
         (relativeDifferentialsMap_modulesPullbackUnit_d f a a' g hcomm U b)))
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

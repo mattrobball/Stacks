@@ -38,9 +38,10 @@ module whatsoever.
   [Tag 09LS](https://stacks.math.columbia.edu/tag/09LS).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -152,3 +153,4 @@ theorem isIso_towerMap_iff_quasiIso (φ : A.Hom A') (P : Bimodule A B) (P' : Bim
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

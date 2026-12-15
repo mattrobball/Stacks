@@ -65,7 +65,7 @@ notes that it only depends on `S`. This library states the defining property on 
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
 open Stacks.AlgebraicGeometry.PullbackUnit (pullbackSection)
 
 universe u
@@ -137,7 +137,7 @@ end Presentation
 
 section Chart
 
-open Polynomial HomogeneousLocalization Stacks.Blowup
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial _root_.HomogeneousLocalization Stacks.Blowup
 
 variable {C : Type u} [CommRing C] {𝔠 : Ideal C} {b : C} (hb : b ∈ 𝔠)
 
@@ -366,7 +366,7 @@ end Chart
 
 section ExceptionalChart
 
-open HomogeneousLocalization Stacks.Blowup
+open _root_.HomogeneousLocalization Stacks.Blowup
 
 variable {C : Type u} [CommRing C] (𝔠 : Ideal C)
 
@@ -464,7 +464,7 @@ end ExceptionalChart
 
 section GrQuotient
 
-open Polynomial HomogeneousLocalization Stacks.Blowup
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial _root_.HomogeneousLocalization Stacks.Blowup
 
 variable {C : Type u} [CommRing C] (𝔠 : Ideal C)
   {G σ : Type u} [CommRing G] [SetLike σ G] [AddSubgroupClass σ G] {𝒢 : ℕ → σ} [GradedRing 𝒢]
@@ -497,11 +497,11 @@ variable (π) (hπs : Function.Surjective π)
 /-- **The closed immersion `Proj(Gr_𝔠(C)) ⟶ X`** of the exceptional divisor into the blowup,
 induced by a surjection of graded rings out of the Rees algebra. -/
 abbrev grImmersion : AlgebraicGeometry.Proj 𝒢 ⟶ blowupScheme 𝔠 :=
-  Proj.map π (Proj.irrelevant_le_map_of_surjective π hπs)
+  Proj.map π (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective π hπs)
 
 /-- `grImmersion π hπs` is a closed immersion. -/
 instance isClosedImmersion_grImmersion : IsClosedImmersion (grImmersion π hπs) :=
-  Proj.isClosedImmersion_map_of_surjective' π hπs
+  AlgebraicGeometry.Proj.isClosedImmersion_map_of_surjective' π hπs
 
 variable {π}
 
@@ -554,7 +554,7 @@ end GrQuotient
 
 section GrIdeal
 
-open Polynomial Stacks.Blowup
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial Stacks.Blowup
 
 variable {C : Type u} [CommRing C] (𝔠 : Ideal C)
 
@@ -743,7 +743,7 @@ def grTwistIso (q : ℕ) :
   kerTensorIso (grImmersion π hπs) (thickeningIdeal 𝔠 1) (ker_grImmersion hπs hπ)
     (blowupTwist 𝔠 q) (twistingSheaf 𝒢 (q : ℤ))
       (Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection.pullbackTwistIso π
-        (Proj.irrelevant_le_map_of_surjective π hπs) hπs
+        (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective π hπs) hπs
         (adjoin_reesGradingZero_reesGrading_one_eq_top 𝔠) (q : ℤ))
 
 /-- The canonical section of `𝒪_Y(q)` attached to `x ∈ 𝔠^q` is `1 ⊗ s`, `s` the canonical
@@ -766,7 +766,7 @@ identification `pullbackTwistIso` of the pulled-back twist. -/
 theorem grTwistIso_eq (q : ℕ) : grTwistIso hπs hπ q = kerTensorIso (grImmersion π hπs)
     (thickeningIdeal 𝔠 1) (ker_grImmersion hπs hπ) (blowupTwist 𝔠 q) (twistingSheaf 𝒢 (q : ℤ))
       (Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection.pullbackTwistIso π
-        (Proj.irrelevant_le_map_of_surjective π hπs) hπs
+        (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective π hπs) hπs
         (adjoin_reesGradingZero_reesGrading_one_eq_top 𝔠) (q : ℤ)) := rfl
 
 /-- **The canonical section of `𝒪_Y(q)` attached to `x ∈ 𝔠^q` is the canonical section of
@@ -779,14 +779,14 @@ theorem grTwistIso_thickeningSections (q : ℕ) (x : (𝔠 ^ q : Ideal C)) :
   exact (congrArg (fun t => ((kerTensorIso (grImmersion π hπs)
     (thickeningIdeal 𝔠 1) (ker_grImmersion hπs hπ) (blowupTwist 𝔠 q) (twistingSheaf 𝒢 (q : ℤ))
       (Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection.pullbackTwistIso π
-        (Proj.irrelevant_le_map_of_surjective π hπs) hπs
+        (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective π hπs) hπs
         (adjoin_reesGradingZero_reesGrading_one_eq_top 𝔠) (q : ℤ))).hom.val.app (op ⊤)).hom t)
     (thickeningSections_eq_tensorObjTmul q x)).trans
     ((pushforwardUnitIsoOfKerEq_tensor_app_top_one_tmul (grImmersion π hπs)
       (thickeningIdeal 𝔠 1) (ker_grImmersion hπs hπ) (blowupTwist 𝔠 q)
       (twistingSheaf 𝒢 (q : ℤ)) _ _).trans
     (Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection.pullbackTwistIso_degreeSection π
-      (Proj.irrelevant_le_map_of_surjective π hπs) hπs
+      (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective π hπs) hπs
       (adjoin_reesGradingZero_reesGrading_one_eq_top 𝔠) q _))
 
 end Twist
@@ -848,7 +848,7 @@ theorem subsingleton_blowupHmod_thickeningTwist_iff (i q : ℕ) :
 
 /-- The canonical section map of [Stacks, Tag 0AG2] in degree `q`, as an additive map. -/
 def degreeSectionAddHom' (q : ℕ) :
-    𝒢 q →+ ProjectiveSpectrum.Proj.twistGlobalSections 𝒢 q where
+    𝒢 q →+ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGlobalSections 𝒢 q where
   toFun := degreeSection _ q
   map_zero' := by unfold degreeSection; exact map_zero _
   map_add' a b := by
@@ -866,7 +866,7 @@ theorem bijective_cdivMod_iff (q : ℕ) :
     π.map_mem (reesGradingEquivPow 𝔠 q x).property⟩
   have hρs : Function.Surjective ρ := by
     intro y
-    obtain ⟨a, ha⟩ := Proj.gradedAddHom_surjective_of_surjective π hπs q y
+    obtain ⟨a, ha⟩ := AlgebraicGeometry.Proj.gradedAddHom_surjective_of_surjective π hπs q y
     obtain ⟨x, rfl⟩ := (reesGradingEquivPow 𝔠 q).surjective a
     exact ⟨x, ha⟩
   have hρ0 : ∀ x, ρ x = 0 ↔ (x : C) ∈ 𝔠 ^ (q + 1) := by

@@ -55,20 +55,22 @@ determines it, and it is what the realization of solutions by flat deformations 
 * [Stacks Project, Tag 0D4W](https://stacks.math.columbia.edu/tag/0D4W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Deformation.Artin Stacks.Thickenings Stacks.Thickenings.FlatDeformation
 
 universe u
 
 namespace AlgebraicGeometry.PairDeformation
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The canonical map `c` of the ring part -/
 
 section Canonical
 
-variable {X S' S'' : Scheme.{u}} (t : S' ⟶ S'') [IsClosedImmersion t] (hst : t.ker ^ 2 = ⊥)
+variable {X S' S'' : AlgebraicGeometry.Scheme.{u}} (t : S' ⟶ S'') [AlgebraicGeometry.IsClosedImmersion t] (hst : t.ker ^ 2 = ⊥)
   (f : X ⟶ S')
 
 /-- The maps `c` of the deformation problem of `f` over `S' ⊂ S''`: from the ideal of the
@@ -95,7 +97,7 @@ public theorem idealMap_eq_of_isCanonicalIdealMap {c : IdealMap t hst f}
 
 end Canonical
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (hT : IsTerminal (B.obj hS))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (hT : IsTerminal (B.obj hS))
   (P : AffineObject B S hS (polarizedSliceProjection B hS hT))
   (t : DeformationSituation B S hS P.alg)
 
@@ -138,7 +140,7 @@ public def polarizedPairProblem
 
 /-- The structure morphism of a polarized family in a fibre is flat. -/
 public instance flat_fiberStructure {V : BigFppfOver B S hS}
-    (x : (polarizedSliceProjection B hS hT).Fiber V) : Flat (fiberStructure hT x) := by
+    (x : (polarizedSliceProjection B hS hT).Fiber V) : AlgebraicGeometry.Flat (fiberStructure hT x) := by
   have := x.val.flat
   infer_instance
 
@@ -194,3 +196,4 @@ public def ringIsoOfSolution
 end AlgebraicGeometry.PairDeformation
 
 end
+end Stacks

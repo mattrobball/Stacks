@@ -45,13 +45,15 @@ the local dimension at `𝔪` is `𝔪.height`, because `𝔪` is the only maxim
 * [StacksProject 00OV](https://stacks.math.columbia.edu/tag/00OV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- The product half of Stacks 00OV: a Cohen-Macaulay finite type `k`-algebra `S` is, as a
 `k`-algebra, the product of the rings `S ⧸ (1 - e_d)` over `d = 0, …, dim S`, where `e_d` is the
@@ -82,14 +84,14 @@ private theorem exists_algEquiv_pi_of_isMaximalCohenMacaulay
   have : Fintype I := Fintype.ofFinite I
   -- every point lies in some `T_d` with `d` in the index set
   have hmem : ∀ p : PrimeSpectrum S, ∃ d : I,
-      localKrullDim (PrimeSpectrum S) p = (d.val : WithBot ℕ∞) := by
+      TopologicalSpace.localKrullDim (PrimeSpectrum S) p = (d.val : WithBot ℕ∞) := by
     intro p
     obtain ⟨q, hq, hqp⟩ := Stacks.CohenMacaulay.Equidimensional.exists_isMin_le p
     have hfp := Stacks.CohenMacaulay.Equidimensional.localKrullDim_eq_coheight k hS hq hqp
-    have hle : localKrullDim (PrimeSpectrum S) p ≤ ringKrullDim S := by
+    have hle : TopologicalSpace.localKrullDim (PrimeSpectrum S) p ≤ ringKrullDim S := by
       rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
-        topologicalKrullDim_eq_iSup_localKrullDim]
-      exact le_iSup (localKrullDim (PrimeSpectrum S)) p
+        TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
+      exact le_iSup (TopologicalSpace.localKrullDim (PrimeSpectrum S)) p
     rw [hfp] at hle ⊢
     have hle' := hle.trans hn
     induction hc : Order.coheight q using ENat.recTopCoe with
@@ -102,11 +104,11 @@ private theorem exists_algEquiv_pi_of_isMaximalCohenMacaulay
       exact ⟨⟨m, by exact_mod_cast hle⟩, rfl⟩
   -- the idempotents cutting out the `T_d`
   have hex : ∀ d : I, ∃ e : S, IsIdempotentElem e ∧
-      localKrullDim (PrimeSpectrum S) ⁻¹' {(d.val : WithBot ℕ∞)} = PrimeSpectrum.basicOpen e :=
+      TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {(d.val : WithBot ℕ∞)} = PrimeSpectrum.basicOpen e :=
     fun d => PrimeSpectrum.exists_idempotent_basicOpen_eq_of_isClopen (hlc.isClopen_fiber _)
   choose e he heT using hex
   have hmemT : ∀ (d : I) (p : PrimeSpectrum S),
-      e d ∉ p.asIdeal ↔ localKrullDim (PrimeSpectrum S) p = (d.val : WithBot ℕ∞) :=
+      e d ∉ p.asIdeal ↔ TopologicalSpace.localKrullDim (PrimeSpectrum S) p = (d.val : WithBot ℕ∞) :=
     fun d p => by
       rw [← PrimeSpectrum.mem_basicOpen, ← SetLike.mem_coe, ← heT d]
       rfl
@@ -169,12 +171,12 @@ public theorem
     {k : Type*} {S : Type v} [Field k] [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (hS : ∀ (p : Ideal S) [p.IsPrime],
       Module.IsMaximalCohenMacaulay (Localization.AtPrime p) (Localization.AtPrime p)) :
-    IsLocallyConstant (localKrullDim (PrimeSpectrum S)) ∧
+    IsLocallyConstant (TopologicalSpace.localKrullDim (PrimeSpectrum S)) ∧
       (∀ d : WithBot ℕ∞,
-        Equidimensional ↥(localKrullDim (PrimeSpectrum S) ⁻¹' {d}) ∧
-          ((localKrullDim (PrimeSpectrum S) ⁻¹' {d}).Nonempty →
-            topologicalKrullDim ↥(localKrullDim (PrimeSpectrum S) ⁻¹' {d}) = d)) ∧
-        (Set.range (localKrullDim (PrimeSpectrum S))).Finite ∧
+        TopologicalSpace.Equidimensional ↥(TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) ∧
+          ((TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}).Nonempty →
+            topologicalKrullDim ↥(TopologicalSpace.localKrullDim (PrimeSpectrum S) ⁻¹' {d}) = d)) ∧
+        (Set.range (TopologicalSpace.localKrullDim (PrimeSpectrum S))).Finite ∧
         ∃ (R : {d : ℕ // (d : WithBot ℕ∞) ≤ ringKrullDim S} → Type v)
           (_ : ∀ d, CommRing (R d)) (_ : ∀ d, Algebra k (R d)),
           Nonempty (S ≃ₐ[k] ((d : {d : ℕ // (d : WithBot ℕ∞) ≤ ringKrullDim S}) → R d)) ∧
@@ -185,3 +187,4 @@ public theorem
 end PrimeSpectrum
 
 end
+end Stacks

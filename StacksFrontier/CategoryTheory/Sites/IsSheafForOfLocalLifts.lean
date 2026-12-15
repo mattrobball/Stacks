@@ -27,6 +27,7 @@ two conditions are exactly what makes this well defined.
   `Φ.op ⋙ yoneda.obj G` along `S`, under the two local conditions.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -34,6 +35,7 @@ open CategoryTheory Opposite
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] {K : GrothendieckTopology 𝒜}
   {G : 𝒜ᵒᵖ ⥤ Type w} {D : Type u₂} [Category.{v₂} D] (Φ : D ⥤ (𝒜ᵒᵖ ⥤ Type w))
@@ -55,14 +57,14 @@ def liftSieve {T : 𝒜} (a : (Φ.obj Y).obj (op T)) : Sieve T where
 variable {Φ S}
 
 /-- The value of a family at a chosen lift of `a` at an arrow of its lift sieve. -/
-noncomputable def liftValue (x : FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows) {T : 𝒜}
+noncomputable def liftValue (x : Presieve.FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows) {T : 𝒜}
     {a : (Φ.obj Y).obj (op T)} {T' : 𝒜} {t : T' ⟶ T} (ht : liftSieve Φ S a t) : G.obj (op T') :=
   (x ht.choose_spec.choose ht.choose_spec.choose_spec.1).app (op T')
     ht.choose_spec.choose_spec.2.choose
 
 /-- The family, on the lift sieve of `a`, of the values of `x` at chosen lifts. -/
-noncomputable def liftFamily (x : FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows) {T : 𝒜}
-    (a : (Φ.obj Y).obj (op T)) : FamilyOfElements G (liftSieve Φ S a).arrows :=
+noncomputable def liftFamily (x : Presieve.FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows) {T : 𝒜}
+    (a : (Φ.obj Y).obj (op T)) : Presieve.FamilyOfElements G (liftSieve Φ S a).arrows :=
   fun _ _ ht => liftValue x ht
 
 end LocalLifts
@@ -81,7 +83,7 @@ theorem LocalLifts.value_eq (hG : Presieve.IsSheaf K G)
           ∃ (Z : D) (h₁ : Z ⟶ Z₁) (h₂ : Z ⟶ Z₂), h₁ ≫ g₁ = h₂ ≫ g₂ ∧
             ∃ c : (Φ.obj Z).obj (op T'), (Φ.map h₁).app (op T') c = (Φ.obj Z₁).map t.op b₁ ∧
               (Φ.map h₂).app (op T') c = (Φ.obj Z₂).map t.op b₂)
-    {x : FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows} (hx : x.Compatible)
+    {x : Presieve.FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows} (hx : x.Compatible)
     {Z₁ Z₂ : D} {g₁ : Z₁ ⟶ Y} {g₂ : Z₂ ⟶ Y} (hg₁ : S g₁) (hg₂ : S g₂) {T : 𝒜}
     {b₁ : (Φ.obj Z₁).obj (op T)} {b₂ : (Φ.obj Z₂).obj (op T)}
     (hb : (Φ.map g₁).app (op T) b₁ = (Φ.map g₂).app (op T) b₂) :
@@ -106,7 +108,7 @@ private theorem LocalLifts.liftValue_eq (hG : Presieve.IsSheaf K G)
           ∃ (Z : D) (h₁ : Z ⟶ Z₁) (h₂ : Z ⟶ Z₂), h₁ ≫ g₁ = h₂ ≫ g₂ ∧
             ∃ c : (Φ.obj Z).obj (op T'), (Φ.map h₁).app (op T') c = (Φ.obj Z₁).map t.op b₁ ∧
               (Φ.map h₂).app (op T') c = (Φ.obj Z₂).map t.op b₂)
-    {x : FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows} (hx : x.Compatible)
+    {x : Presieve.FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows} (hx : x.Compatible)
     {T T' : 𝒜} {a : (Φ.obj Y).obj (op T)} {t : T' ⟶ T} (ht : liftSieve Φ S a t)
     {Z : D} {g : Z ⟶ Y} (hg : S g) (b : (Φ.obj Z).obj (op T'))
     (hb : (Φ.map g).app (op T') b = (Φ.obj Y).map t.op a) :
@@ -123,9 +125,9 @@ private theorem LocalLifts.liftFamily_compatible (hG : Presieve.IsSheaf K G)
           ∃ (Z : D) (h₁ : Z ⟶ Z₁) (h₂ : Z ⟶ Z₂), h₁ ≫ g₁ = h₂ ≫ g₂ ∧
             ∃ c : (Φ.obj Z).obj (op T'), (Φ.map h₁).app (op T') c = (Φ.obj Z₁).map t.op b₁ ∧
               (Φ.map h₂).app (op T') c = (Φ.obj Z₂).map t.op b₂)
-    {x : FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows} (hx : x.Compatible)
+    {x : Presieve.FamilyOfElements (Φ.op ⋙ yoneda.obj G) S.arrows} (hx : x.Compatible)
     {T : 𝒜} (a : (Φ.obj Y).obj (op T)) : (liftFamily x a).Compatible := by
-  rw [compatible_iff_sieveCompatible]
+  rw [Presieve.compatible_iff_sieveCompatible]
   intro T' T'' t s ht
   dsimp only [liftFamily]
   obtain ⟨Z, g, hg, b, hb⟩ := id ht
@@ -149,7 +151,7 @@ theorem isSheafFor_op_comp_yoneda_of_localLifts (hG : Presieve.IsSheaf K G)
           ∃ (Z : D) (h₁ : Z ⟶ Z₁) (h₂ : Z ⟶ Z₂), h₁ ≫ g₁ = h₂ ≫ g₂ ∧
             ∃ c : (Φ.obj Z).obj (op T'), (Φ.map h₁).app (op T') c = (Φ.obj Z₁).map t.op b₁ ∧
               (Φ.map h₂).app (op T') c = (Φ.obj Z₂).map t.op b₂) :
-    IsSheafFor (Φ.op ⋙ yoneda.obj G) S.arrows := by
+    Presieve.IsSheafFor (Φ.op ⋙ yoneda.obj G) S.arrows := by
   intro x hx
   have hval := @liftValue_eq _ _ _ _ _ _ _ _ _ hG hinj _ hx
   have hcomp := @liftFamily_compatible _ _ _ _ _ _ _ _ _ hG hinj _ hx
@@ -198,3 +200,4 @@ theorem isSheafFor_op_comp_yoneda_of_localLifts (hG : Presieve.IsSheaf K G)
 end CategoryTheory.Presieve
 
 end
+end Stacks

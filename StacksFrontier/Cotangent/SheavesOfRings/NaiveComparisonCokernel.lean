@@ -44,13 +44,15 @@ complex into degree `-1`, and that the degree-zero component
 * [Stacks Project, Tag 08UP](https://stacks.math.columbia.edu/tag/08UP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -521,3 +523,4 @@ instance isIso_naiveComparisonZero : IsIso (naiveComparisonZero J f) := by
 end CategoryTheory.Sheaf
 
 end
+end Stacks

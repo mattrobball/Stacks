@@ -28,7 +28,8 @@ stability of syntomicity for ring maps through
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -41,3 +42,4 @@ instance syntomic_isStableUnderBaseChange :
   HasRingHomProperty.isStableUnderBaseChange RingHom.syntomic_isStableUnderBaseChange
 
 end AlgebraicGeometry
+end Stacks

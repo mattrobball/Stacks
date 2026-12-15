@@ -64,7 +64,7 @@ finitely many members already cover, and the statement follows from Tag 0D6A dir
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.SheafOfModules (ringedSite)
 
 namespace Stacks.DerivedGlueing

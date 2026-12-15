@@ -82,20 +82,22 @@ is needed here in a form those private copies cannot supply.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {F F' : C ⥤ Type w}
 
 /-- The inclusion of subfunctors is functorial in the containment. -/
 @[reassoc]
 theorem homOfLe_comp {G₁ G₂ G₃ : Subfunctor F} (h : G₁ ≤ G₂) (h' : G₂ ≤ G₃) :
-    homOfLe h ≫ homOfLe h' = homOfLe (h.trans h') := rfl
+    CategoryTheory.Subfunctor.homOfLe h ≫ CategoryTheory.Subfunctor.homOfLe h' = CategoryTheory.Subfunctor.homOfLe (h.trans h') := rfl
 
 /-- Taking the inverse image of subfunctors along a fixed morphism is monotone. -/
 theorem preimage_le_preimage {G G' : Subfunctor F} (h : G ≤ G') (p : F' ⟶ F) :
@@ -104,8 +106,9 @@ theorem preimage_le_preimage {G G' : Subfunctor F} (h : G ≤ G') (p : F' ⟶ F)
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The universal property for a representable ambient space -/
 
@@ -163,9 +166,9 @@ theorem existsUnique_desc_of_eq_schemeTheoreticUnion (V : BigFppfOver B S hS)
   have hunion : Ws = Subfunctor.range (yoneda.map j₄) :=
     hW.symm.trans (schemeTheoreticUnion_eq_range_yoneda_map B S hS j₁ j₂ j₄ hj₁ hj₂ hj₄ hk₄)
   have : IsIso (Subfunctor.lift (yoneda.map j₃) hinter.ge) :=
-    Subfunctor.isIso_lift hinter.ge hinter.le
+    CategoryTheory.Subfunctor.isIso_lift hinter.ge hinter.le
   have : IsIso (Subfunctor.lift (yoneda.map j₄) hunion.ge) :=
-    Subfunctor.isIso_lift hunion.ge hunion.le
+    CategoryTheory.Subfunctor.isIso_lift hunion.ge hunion.le
   -- the four comparison identities between the site morphisms and the subfunctor inclusions
   have ha₁e : yoneda.map a₁ ≫ Subfunctor.toRange (yoneda.map j₁) =
       Subfunctor.lift (yoneda.map j₃) hinter.ge ≫ Subfunctor.homOfLe
@@ -237,6 +240,7 @@ end AlgebraicGeometry.Space
 /-! ### The general case -/
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] {A₀ B₀ C₀ : C ⥤ Type w}
 
@@ -249,8 +253,9 @@ theorem range_le_preimage_iff (p : A₀ ⟶ B₀) (q : B₀ ⟶ C₀) (G : Subfu
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section General
 
@@ -268,7 +273,7 @@ theorem range_preimage_ι_comp_le (W : Subfunctor X.obj) {A A' : BigFppfOver B S
     (m : yoneda.obj A ⟶ X.obj) (n : A' ⟶ A) (m' : yoneda.obj A' ⟶ X.obj)
     (hnm : yoneda.map n ≫ m = m') :
     Subfunctor.range ((W.preimage m').ι ≫ yoneda.map n) ≤ W.preimage m := by
-  rw [Subfunctor.range_le_preimage_iff, Category.assoc, hnm,
+  rw [CategoryTheory.Subfunctor.range_le_preimage_iff, Category.assoc, hnm,
     show (W.preimage m').ι ≫ m' = W.fromPreimage m' ≫ W.ι from
       (Subfunctor.fromPreimage_ι W m').symm]
   exact (Subfunctor.range_comp_le _ _).trans (le_of_eq (Subfunctor.range_ι W))
@@ -291,9 +296,9 @@ theorem existsUnique_desc_preimage
       Subfunctor.homOfLe (inf_le_right : Y.val ⊓ Z.val ≤ Z.val) ≫ g)
     {A : BigFppfOver B S hS} (m : yoneda.obj A ⟶ X.obj) (hm : IsEtale B S hS m) :
     ∃! h : (W.val.preimage m).toFunctor ⟶ G,
-      Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hYW m) ≫ h =
+      Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hYW m) ≫ h =
           Subfunctor.fromPreimage Y.val m ≫ f ∧
-        Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hZW m) ≫ h =
+        Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hZW m) ≫ h =
           Subfunctor.fromPreimage Z.val m ≫ g := by
   refine existsUnique_desc_of_eq_schemeTheoreticUnion B S hS A
     ⟨Y.val.preimage m, isClosedSubspace_preimage_yoneda B S hS X m Y⟩
@@ -302,13 +307,13 @@ theorem existsUnique_desc_preimage
     ((preimage_schemeTheoreticUnion B S hS
         (ObjectProperty.homMk m : yonedaSpace B S hS A ⟶ X) hm Y Z).symm.trans
       (congrArg (fun T : Subfunctor X.obj => T.preimage m) hW))
-    (Subfunctor.preimage_le_preimage hYW m)
-    (Subfunctor.preimage_le_preimage hZW m) hG _ _ ?_
+    (CategoryTheory.Subfunctor.preimage_le_preimage hYW m)
+    (CategoryTheory.Subfunctor.preimage_le_preimage hZW m) hG _ _ ?_
   have hρ : Subfunctor.range ((Y.val.preimage m ⊓ Z.val.preimage m).ι ≫ m) ≤ Y.val ⊓ Z.val := by
     refine le_inf ?_ ?_
-    · rw [← Subfunctor.range_le_preimage_iff, Subfunctor.range_ι]
+    · rw [← CategoryTheory.Subfunctor.range_le_preimage_iff, Subfunctor.range_ι]
       exact inf_le_left
-    · rw [← Subfunctor.range_le_preimage_iff, Subfunctor.range_ι]
+    · rw [← CategoryTheory.Subfunctor.range_le_preimage_iff, Subfunctor.range_ι]
       exact inf_le_right
   have hV : ∀ (V : Subfunctor X.obj) (h₁ : Y.val.preimage m ⊓ Z.val.preimage m ≤ V.preimage m)
       (h₂ : Y.val ⊓ Z.val ≤ V), Subfunctor.homOfLe h₁ ≫ Subfunctor.fromPreimage V m =
@@ -336,17 +341,17 @@ theorem desc_preimage_comp_eq
     (hnm : yoneda.map n ≫ m = m')
     (h : (W.val.preimage m).toFunctor ⟶ G)
     (hh₁ : Subfunctor.homOfLe
-        (Subfunctor.preimage_le_preimage hYW m) ≫ h =
+        (CategoryTheory.Subfunctor.preimage_le_preimage hYW m) ≫ h =
       Subfunctor.fromPreimage Y.val m ≫ f)
     (hh₂ : Subfunctor.homOfLe
-        (Subfunctor.preimage_le_preimage hZW m) ≫ h =
+        (CategoryTheory.Subfunctor.preimage_le_preimage hZW m) ≫ h =
       Subfunctor.fromPreimage Z.val m ≫ g)
     (h' : (W.val.preimage m').toFunctor ⟶ G)
     (hh'₁ : Subfunctor.homOfLe
-        (Subfunctor.preimage_le_preimage hYW m') ≫ h' =
+        (CategoryTheory.Subfunctor.preimage_le_preimage hYW m') ≫ h' =
       Subfunctor.fromPreimage Y.val m' ≫ f)
     (hh'₂ : Subfunctor.homOfLe
-        (Subfunctor.preimage_le_preimage hZW m') ≫ h' =
+        (CategoryTheory.Subfunctor.preimage_le_preimage hZW m') ≫ h' =
       Subfunctor.fromPreimage Z.val m' ≫ g)
     (θ : (W.val.preimage m').toFunctor ⟶ (W.val.preimage m).toFunctor)
     (hθ : θ ≫ (W.val.preimage m).ι = (W.val.preimage m').ι ≫ yoneda.map n) :
@@ -354,17 +359,17 @@ theorem desc_preimage_comp_eq
   obtain ⟨w, -, huniq⟩ :=
     existsUnique_desc_preimage B S hS X Y Z W hG f g hW hYW hZW hfg m' hm'
   have key : ∀ (V : Subfunctor X.obj) (hVW : V ≤ W.val) (f' : V.toFunctor ⟶ G),
-      Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hVW m) ≫ h =
+      Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hVW m) ≫ h =
         Subfunctor.fromPreimage V m ≫ f' →
-      Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hVW m') ≫ θ ≫ h =
+      Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hVW m') ≫ θ ≫ h =
         Subfunctor.fromPreimage V m' ≫ f' := by
     intro V hVW f' hh
     have hρ : Subfunctor.range ((V.preimage m').ι ≫ yoneda.map n) ≤ V.preimage m :=
       range_preimage_ι_comp_le B S hS X V m n m' hnm
     have hstep : Subfunctor.homOfLe
-          (Subfunctor.preimage_le_preimage hVW m') ≫ θ =
+          (CategoryTheory.Subfunctor.preimage_le_preimage hVW m') ≫ θ =
         Subfunctor.lift ((V.preimage m').ι ≫ yoneda.map n) hρ ≫ Subfunctor.homOfLe
-          (Subfunctor.preimage_le_preimage hVW m) :=
+          (CategoryTheory.Subfunctor.preimage_le_preimage hVW m) :=
       (cancel_mono (W.val.preimage m).ι).1 (by
         rw [Category.assoc, hθ, Category.assoc, Subfunctor.homOfLe_ι_assoc,
           Subfunctor.homOfLe_ι, Subfunctor.lift_ι])
@@ -437,7 +442,7 @@ theorem existsUnique_desc_schemeTheoreticUnion
   have : Mono (yoneda.map (W.property.2.1.snd φ)) :=
     mono_yoneda_map_of_mono_toScheme_map B S hS _ inferInstance
   have : IsIso (Subfunctor.lift (yoneda.map (W.property.2.1.snd φ)) hrangeq.le) :=
-    Subfunctor.isIso_lift hrangeq.le hrangeq.ge
+    CategoryTheory.Subfunctor.isIso_lift hrangeq.le hrangeq.ge
   have hLq : inv (Subfunctor.lift (yoneda.map (W.property.2.1.snd φ)) hrangeq.le) ≫
       yoneda.map (W.property.2.1.snd φ) ≫ φ = (W.val.preimage φ).ι ≫ φ := by
     rw [← Category.assoc, (IsIso.inv_comp_eq _).2 (Subfunctor.lift_ι _ _).symm]
@@ -485,7 +490,7 @@ theorem existsUnique_desc_schemeTheoreticUnion
             rw [Category.assoc]
   have hc : Subfunctor.range (hQpb.lift _ _ hcw) ≤
       W.val.preimage (yoneda.map (hsurj.1.snd φ) ≫ φ) := by
-    rw [Subfunctor.range_le_preimage_iff, ← Category.assoc, hQpb.lift_snd _ _ hcw,
+    rw [CategoryTheory.Subfunctor.range_le_preimage_iff, ← Category.assoc, hQpb.lift_snd _ _ hcw,
       Category.assoc, ← hWpb.w]
     exact (Subfunctor.range_comp_le _ _).trans
       ((Subfunctor.range_comp_le _ _).trans (le_of_eq (Subfunctor.range_ι W.val)))
@@ -515,7 +520,7 @@ theorem existsUnique_desc_schemeTheoreticUnion
   -- the two restriction identities, checked on charts of the two subspaces
   have hrestrict : ∀ (Y' : ClosedSubspaces B S hS X.obj) (hY'W : Y'.val ≤ W.val)
       (f' : Y'.val.toFunctor ⟶ G),
-      Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hY'W φ) ≫ hφdesc =
+      Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hY'W φ) ≫ hφdesc =
         Subfunctor.fromPreimage Y'.val φ ≫ f' →
       Subfunctor.homOfLe hY'W ≫ d = f' := by
     intro Y' hY'W f' hf'
@@ -527,7 +532,7 @@ theorem existsUnique_desc_schemeTheoreticUnion
         (Subfunctor.range (yoneda.map (W.property.2.1.snd φ))).obj (op
             (Y'.property.2.1.pullback φ)) := by
       rw [hrangeq]
-      refine Subfunctor.preimage_le_preimage hY'W φ _ ?_
+      refine CategoryTheory.Subfunctor.preimage_le_preimage hY'W φ _ ?_
       rw [← hrangeqY]
       exact ⟨𝟙 (Y'.property.2.1.pullback φ), Category.id_comp (Y'.property.2.1.snd φ)⟩
     obtain ⟨e, he⟩ := hmem
@@ -539,7 +544,7 @@ theorem existsUnique_desc_schemeTheoreticUnion
         rw [Subfunctor.fromPreimage_ι, Subfunctor.lift_ι_assoc, hYpb.w])
     have heL : yoneda.map e ≫ Subfunctor.lift (yoneda.map (W.property.2.1.snd φ)) hrangeq.le =
         Subfunctor.lift (yoneda.map (Y'.property.2.1.snd φ)) hrangeqY.le ≫
-          Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hY'W φ) :=
+          Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hY'W φ) :=
       (cancel_mono (W.val.preimage φ).ι).1 (by
         simp only [Category.assoc, Subfunctor.lift_ι, Subfunctor.homOfLe_ι]
         rw [← Functor.map_comp, he'])
@@ -559,7 +564,7 @@ theorem existsUnique_desc_schemeTheoreticUnion
       _ = (yoneda.map e ≫ Subfunctor.lift (yoneda.map (W.property.2.1.snd φ)) hrangeq.le) ≫
             hφdesc := by rw [Category.assoc]
       _ = (Subfunctor.lift (yoneda.map (Y'.property.2.1.snd φ)) hrangeqY.le ≫
-            Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hY'W φ)) ≫ hφdesc := by
+            Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hY'W φ)) ≫ hφdesc := by
             rw [heL]
       _ = Subfunctor.lift (yoneda.map (Y'.property.2.1.snd φ)) hrangeqY.le ≫
             Subfunctor.fromPreimage Y'.val φ ≫ f' := by rw [Category.assoc, hf']
@@ -574,12 +579,12 @@ theorem existsUnique_desc_schemeTheoreticUnion
     have key : ∀ (V : ClosedSubspaces B S hS X.obj) (hVW : V.val ≤
         W.val) (f' : V.val.toFunctor ⟶ G),
         Subfunctor.homOfLe hVW ≫ h = f' →
-        Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hVW φ) ≫
+        Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hVW φ) ≫
           inv (Subfunctor.lift (yoneda.map (W.property.2.1.snd φ))
               hrangeq.le) ≫ W.property.2.1.fst φ ≫ h =
         Subfunctor.fromPreimage V.val φ ≫ f' := by
       intro V hVW f' hh
-      have hs : Subfunctor.homOfLe (Subfunctor.preimage_le_preimage hVW φ) ≫
+      have hs : Subfunctor.homOfLe (CategoryTheory.Subfunctor.preimage_le_preimage hVW φ) ≫
           inv (Subfunctor.lift (yoneda.map (W.property.2.1.snd φ))
               hrangeq.le) ≫ W.property.2.1.fst φ =
           Subfunctor.fromPreimage V.val φ ≫ Subfunctor.homOfLe hVW :=
@@ -640,7 +645,7 @@ theorem isPushout_schemeTheoreticUnion (X : AlgebraicSpaces B S hS)
         Subfunctor.homOfLe (le_schemeTheoreticUnion_left B S hS X.property Y Z) =
       Subfunctor.homOfLe (inf_le_right : Y.val ⊓ Z.val ≤ Z.val) ≫
         Subfunctor.homOfLe (le_schemeTheoreticUnion_right B S hS X.property Y Z)
-    rw [Subfunctor.homOfLe_comp, Subfunctor.homOfLe_comp]
+    rw [CategoryTheory.Subfunctor.homOfLe_comp, CategoryTheory.Subfunctor.homOfLe_comp]
   have h := existsUnique_desc_schemeTheoreticUnion B S hS X Y Z
     (schemeTheoreticUnion B S hS X.obj X.property Y Z) t.pt.property t.inl.hom t.inr.hom rfl
     (le_schemeTheoreticUnion_left B S hS X.property Y Z)
@@ -652,3 +657,4 @@ theorem isPushout_schemeTheoreticUnion (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

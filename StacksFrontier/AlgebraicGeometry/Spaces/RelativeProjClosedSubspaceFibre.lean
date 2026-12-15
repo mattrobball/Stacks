@@ -60,36 +60,39 @@ an affine étale chart of `X`.
 * [Stacks Project, Tag 084B](https://stacks.math.columbia.edu/tag/084B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjGradedIdeal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Zariski reading of a quasi-coherent module of finite type on a represented space is of
 finite type**: it is the chart restriction of the module along the identity chart. -/
-theorem isFiniteType_zariskiReading_piece {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem isFiniteType_zariskiReading_piece {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T)
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T))
-    (hqc : N.IsQuasicoherentOnSite) (hft : N.IsFiniteTypeOnSite) :
+      (isAlgebraicSpace_yoneda B S hS T))
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite N)) (hft : (SheafOfModules.IsFiniteTypeOnSite N)) :
     SheafOfModules.IsFiniteType.{u, u, u}
       ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj
         N : (chartScheme (idEtaleChart B S hS T)).Modules) := by
   have h5 := isFiniteType_restrictToChart B S hS (X := yonedaSpace B S hS T) N hqc hft
     (idEtaleChart B S hS T)
   let e := restrictToChartIsoRestrictToChartScheme B S hS
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) N (idEtaleChart B S hS T) ≪≫
+      (isAlgebraicSpace_yoneda B S hS T) N (idEtaleChart B S hS T) ≪≫
     restrictToChartSchemeIdEtaleChartIso B S hS T N ≪≫ selfOpensPushforwardIso B S hS T N
   exact Stacks.SheafOfModules.isFiniteType_of_epi e.hom h5
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, u})
     {Z : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {i : Z ⟶ s.relativeProjFunctor}
@@ -147,7 +150,7 @@ theorem quasiCompact_fibre_toBase
     _root_.AlgebraicGeometry.QuasiCompact (relativeProj (s.shrink.pointAlgebra T f)).toBase := by
   have hTq := isQuasiCompactSpace_yoneda_of_isAffine s.site s.base s.containsBase T hT
   have hpb := hπ (yoneda.obj T)
-    (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda s.site s.base s.containsBase T) hTq f
+    (isAlgebraicSpace_yoneda s.site s.base s.containsBase T) hTq f
   have hfib : IsQuasiCompactSpace s.site s.base s.containsBase
       (yoneda.obj (s.relativeProjPoints.fibre T f)) :=
     IsQuasiCompactSpace.of_iso s.site s.base s.containsBase hpb
@@ -164,10 +167,10 @@ variable {T f} in
 the base change of the point along `π`. -/
 theorem presheaf_etale_fibreToSpace
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
       (s.relativeProjPoints.fibreToSpace T f) := by
   exact (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -177,10 +180,10 @@ variable {T f} in
 /-- Over an étale scheme point of `X`, the morphism from `Z ×_P (T ×_X P)` to `Z` is étale. -/
 theorem presheaf_etale_fibreClosedSubspaceToSpace
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
       (s.fibreClosedSubspaceToSpace hi T f) := by
   exact (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -193,10 +196,10 @@ formed by the fibre `T ×_X P ⟶ P` and its base change `Z ×_P (T ×_X P) ⟶ 
 and quasi-separatedness hold for every closed immersion of schemes. -/
 theorem finitePresentation_fibreClosedImmersion
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
     (hfp : IsFinitePresentation s.site s.base s.containsBase i) :
-    _root_.AlgebraicGeometry.FinitePresentation (s.fibreClosedImmersion hi T f) := by
+    FinitePresentation (s.fibreClosedImmersion hi T f) := by
   have hl : _root_.AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme s.site s.base s.containsBase).map
         (s.fibreClosedSubspaceHom hi T f)) :=
@@ -206,7 +209,7 @@ theorem finitePresentation_fibreClosedImmersion
   have hiso : IsIso (s.relativeProjPoints.fibreIso T f).hom := Iso.isIso_hom _
   have h' : _root_.AlgebraicGeometry.LocallyOfFinitePresentation
       (s.relativeProjPoints.fibreIso T f).hom := inferInstance
-  exact _root_.AlgebraicGeometry.FinitePresentation.mk
+  exact FinitePresentation.mk
     (MorphismProperty.comp_mem _ _ _ hl h') inferInstance inferInstance
 
 /-- **Hypothesis (5) of Stacks 085N passes to the restriction `f^*𝒜` at a scheme point**, for an
@@ -246,7 +249,7 @@ theorem exists_fibre_finiteType_presentation_supp
     (hT : _root_.AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T))
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.relativeProjπ)
     (hfp : IsFinitePresentation s.site s.base s.containsBase i)
@@ -322,7 +325,7 @@ attribute [local instance] pointTopology in
 there is a quasi-compact open `V` of the scheme of `T` lying over `U` whose image covers `U`. -/
 theorem exists_isCompact_opens_image_cover
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
     (hsurj : Function.Surjective (pointsMap s.site s.base s.containsBase (yoneda.obj T) f))
     {U : Set (points s.site s.base s.containsBase s.space.obj)} (hU : IsOpen U)
@@ -389,7 +392,7 @@ theorem exists_chart_finiteType_presentation_supp
     (hT : _root_.AlgebraicGeometry.IsAffine
       ((BigFppfOver.toScheme s.site s.base s.containsBase).obj T))
     (hf : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf f)
     (hsurj : Function.Surjective (pointsMap s.site s.base s.containsBase (yoneda.obj T) f))
     (hπ : IsQuasiCompact s.site s.base s.containsBase s.relativeProjπ)
@@ -422,3 +425,4 @@ theorem exists_chart_finiteType_presentation_supp
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

@@ -68,9 +68,10 @@ of rank one.
 * [Stacks Project, Tag 071H](https://stacks.math.columbia.edu/tag/071H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped IsMulCommutative
 
 namespace AlgebraicGeometry.RingedSite
@@ -252,3 +253,4 @@ instance scalarSectionsGlobalSectionRing :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

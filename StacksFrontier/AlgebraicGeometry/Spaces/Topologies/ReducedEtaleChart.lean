@@ -48,26 +48,28 @@ paragraph belongs to — is already formalized as
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A reduced algebraic space has a reduced surjective étale chart at which evaluation of
 compatible families of regular functions on its small étale site is injective. -/
 theorem exists_reduced_etale_chart_injective_globalSections
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (hred : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsReduced X)) :
+    (hred : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X)) :
     ∃ V : SmallEtale B S hS F,
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) V.obj.hom ∧
-      IsReduced ((BigFppfOver.toScheme B S hS).obj
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS F).obj V)) ∧
       Function.Injective (fun s : (structurePresheaf B S hS F ⋙
         forget CommRingCat.{u}).sections => s.val (op V)) := by
@@ -84,9 +86,9 @@ theorem exists_reduced_etale_chart_injective_globalSections
   have hpHom : yoneda.map pHom = p := Yoneda.fullyFaithful.map_preimage p
   have hpb' : IsPullback (yoneda.map pHom) (yoneda.map α) q cop.unop.obj.hom := by
     rw [hpHom]; exact hpb
-  have hαEtale : Etale (Tscheme.map α) := hqEtale.2 cop.unop.obj.hom p α hpb
-  have hαSurj : Surjective (Tscheme.map α) := hqSurj.2 cop.unop.obj.hom p α hpb
-  have hpEtale : Etale (Tscheme.map pHom) :=
+  have hαEtale : AlgebraicGeometry.Etale (Tscheme.map α) := hqEtale.2 cop.unop.obj.hom p α hpb
+  have hαSurj : AlgebraicGeometry.Surjective (Tscheme.map α) := hqSurj.2 cop.unop.obj.hom p α hpb
+  have hpEtale : AlgebraicGeometry.Etale (Tscheme.map pHom) :=
     cop.unop.property.2 q (yoneda.map α) pHom hpb'.flip
   let PChart : SmallEtale B S hS F :=
     ⟨CostructuredArrow.mk (yoneda.map pHom ≫ q),
@@ -98,11 +100,12 @@ theorem exists_reduced_etale_chart_injective_globalSections
   let gp : PChart ⟶ AChart := ObjectProperty.homMk <| CostructuredArrow.homMk pHom rfl
   refine gamma_injective_of_etale_surjection B S hS α hαSurj hαEtale ?_
   have key : ∀ u : (structurePresheaf B S hS F ⋙ forget CommRingCat.{u}).sections,
-      (Scheme.Γ.map (Tscheme.map α).op).hom (u.val cop) =
-        (Scheme.Γ.map (Tscheme.map pHom).op).hom (u.val (op AChart)) :=
+      (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map α).op).hom (u.val cop) =
+        (AlgebraicGeometry.Scheme.Γ.map (Tscheme.map pHom).op).hom (u.val (op AChart)) :=
     fun u => (u.property gα.op).trans (u.property gp.op).symm
   rw [key s, key t, show s.val (op AChart) = t.val (op AChart) from hst]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

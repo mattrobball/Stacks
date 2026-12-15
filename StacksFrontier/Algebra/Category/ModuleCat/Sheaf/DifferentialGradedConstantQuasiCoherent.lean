@@ -28,11 +28,13 @@ sheaf of commutative rings on the nose, so that instance search finds the pretri
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule.Chaotic
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{u} C] {R : Type u} [CommRing R]
   (A : SheafOfModules.DifferentialGradedAlgebra.{u, u}
@@ -54,3 +56,4 @@ example : Linear R (QC A).FullSubcategory := inferInstance
 example : IsTriangulated (QC A).FullSubcategory := inferInstance
 
 end SheafOfModules.DifferentialGradedModule.Chaotic
+end Stacks

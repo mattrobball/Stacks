@@ -83,16 +83,18 @@ explicitly to `CategoryTheory.Limits.comp_preservesFiniteColimits`, as
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sections over an open with at most one point are exact -/
 
@@ -150,26 +152,26 @@ variable {A : Type u} [CommRing A]
 
 section OnePoint
 
-variable [Subsingleton (Spec (.of A))] [Nonempty (Spec (.of A))]
+variable [Subsingleton (AlgebraicGeometry.Spec (.of A))] [Nonempty (AlgebraicGeometry.Spec (.of A))]
 
-omit [Nonempty (Spec (.of A))] in
+omit [Nonempty (AlgebraicGeometry.Spec (.of A))] in
 /-- The whole space of `Spec A` has at most one point when `Spec A` does. -/
 public theorem subsingleton_top_opens_spec :
-    Subsingleton ↥(⊤ : Opens ↑(Spec (.of A))) :=
+    Subsingleton ↥(⊤ : Opens ↑(AlgebraicGeometry.Spec (.of A))) :=
   ⟨fun a b => Subtype.ext (Subsingleton.elim a.val b.val)⟩
 
-omit [Subsingleton (Spec (.of A))] in
+omit [Subsingleton (AlgebraicGeometry.Spec (.of A))] in
 /-- The whole space of `Spec A` is nonempty when `Spec A` is. -/
-public theorem nonempty_top_opens_spec : Nonempty ↥(⊤ : Opens ↑(Spec (.of A))) :=
+public theorem nonempty_top_opens_spec : Nonempty ↥(⊤ : Opens ↑(AlgebraicGeometry.Spec (.of A))) :=
   ⟨⟨Classical.arbitrary _, trivial⟩⟩
 
 /-- **`A`-linear global sections on `Spec A` are exact when `Spec A` is a single point.**
 Sections over an open with at most one point are exact, and restriction of scalars along
 `A ≅ Γ(Spec A, 𝒪)` is exact. -/
 public theorem preservesFiniteColimits_globalSectionsOver_id :
-    PreservesFiniteColimits (globalSectionsOver (𝟙 (Spec (.of A)))) :=
+    PreservesFiniteColimits (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A)))) :=
   @comp_preservesFiniteColimits _ _ _ _ _ _ _ _
-    (@preservesFiniteColimits_evaluation_of_subsingleton _ _ (Spec (.of A)).ringCatSheaf ⊤
+    (@preservesFiniteColimits_evaluation_of_subsingleton _ _ (AlgebraicGeometry.Spec (.of A)).ringCatSheaf ⊤
       subsingleton_top_opens_spec nonempty_top_opens_spec)
     (StacksDraft.PseudoCoherence.restrictScalars_preservesFiniteColimits _)
 
@@ -183,33 +185,33 @@ right derived functor, with an *invertible* comparison ([Stacks, Tag 015F] part 
 canonical unit of `AlgebraicGeometry.derivedGlobalSectionsOver` differs from it by the
 comparison of two right derived functors, which is invertible, so it is invertible too. -/
 public theorem isIso_derivedGlobalSectionsOverUnit_app_of_exact
-    [PreservesFiniteColimits (globalSectionsOver (𝟙 (Spec (.of A))))]
-    (K : HomotopyCategory (Spec (.of A)).Modules (ComplexShape.up ℤ)) :
-    IsIso ((derivedGlobalSectionsOverUnit (𝟙 (Spec (.of A)))).app K) := by
+    [PreservesFiniteColimits (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))]
+    (K : HomotopyCategory (AlgebraicGeometry.Spec (.of A)).Modules (ComplexShape.up ℤ)) :
+    IsIso ((derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec (.of A)))).app K) := by
   have hRD := (Stacks.DerivedFunctor.HigherDerivedOfExact.everywhere_defined
-    (globalSectionsOver (𝟙 (Spec (.of A))))).2
-  have hdesc : IsIso ((derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).rightDerivedDesc
-      (derivedGlobalSectionsOverUnit (𝟙 (Spec (.of A))))
-      (HomotopyCategory.quasiIso (Spec (.of A)).Modules (ComplexShape.up ℤ)) _
+    (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))).2
+  have hdesc : IsIso ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A)))).rightDerivedDesc
+      (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec (.of A))))
+      (HomotopyCategory.quasiIso (AlgebraicGeometry.Spec (.of A)).Modules (ComplexShape.up ℤ)) _
       (Stacks.DerivedFunctor.HigherDerivedOfExact.canonical
-        (globalSectionsOver (𝟙 (Spec (.of A)))))) :=
+        (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A)))))) :=
     (Functor.isRightDerivedFunctor_iff_isIso_rightDerivedDesc _ _ _ _ _).1 hRD
-  have hfac := (derivedGlobalSectionsOver (𝟙 (Spec (.of A)))).rightDerived_fac_app
-    (derivedGlobalSectionsOverUnit (𝟙 (Spec (.of A))))
-    (HomotopyCategory.quasiIso (Spec (.of A)).Modules (ComplexShape.up ℤ)) _
+  have hfac := (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A)))).rightDerived_fac_app
+    (derivedGlobalSectionsOverUnit (𝟙 (AlgebraicGeometry.Spec (.of A))))
+    (HomotopyCategory.quasiIso (AlgebraicGeometry.Spec (.of A)).Modules (ComplexShape.up ℤ)) _
     (Stacks.DerivedFunctor.HigherDerivedOfExact.canonical
-      (globalSectionsOver (𝟙 (Spec (.of A))))) K
+      (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))) K
   have hcan : IsIso ((Stacks.DerivedFunctor.HigherDerivedOfExact.canonical
-      (globalSectionsOver (𝟙 (Spec (.of A))))).app K) := by
+      (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))).app K) := by
     have : IsIso (Stacks.DerivedFunctor.HigherDerivedOfExact.canonical
-        (globalSectionsOver (𝟙 (Spec (.of A))))) :=
+        (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))) :=
       @Iso.isIso_inv _ _ _ _
-        (globalSectionsOver (𝟙 (Spec (.of A)))).mapDerivedCategoryFactorsh
+        (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A)))).mapDerivedCategoryFactorsh
     infer_instance
   have := hdesc
   exact (isIso_comp_right_iff _ _).mp (hfac ▸ hcan)
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **[Stacks, Tag 0D5W] over a base whose global sections are exact.** The comparison
 `RΓ(X, -) ⟶ RΓ(Spec A, -) ∘ Rf_*` is an isomorphism, with no hypothesis on `f`: the condition
@@ -217,7 +219,7 @@ that `AlgebraicGeometry.isIso_baseLerayComparison_iff` reduces it to is the inve
 unit of `RΓ(Spec A, -)` at the direct image of a K-injective complex, and when global sections
 on `Spec A` are exact that unit is invertible at every complex. -/
 public theorem isIso_baseLerayComparison_of_exact
-    [PreservesFiniteColimits (globalSectionsOver (𝟙 (Spec (.of A))))] :
+    [PreservesFiniteColimits (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))] :
     IsIso (baseLerayComparison f) := by
   rw [isIso_baseLerayComparison_iff]
   intro I _
@@ -226,9 +228,9 @@ public theorem isIso_baseLerayComparison_of_exact
 /-- **Derived global sections over the base are derived pushforward to the base**, over a base
 whose `A`-linear global sections are exact and with no hypothesis on `f`. -/
 public def derivedGlobalSectionsOverIsoDerivedPushforwardOfExact
-    [PreservesFiniteColimits (globalSectionsOver (𝟙 (Spec (.of A))))] :
+    [PreservesFiniteColimits (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))))] :
     derivedGlobalSectionsOver f ≅
-      Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (Spec (.of A))) :=
+      Stacks.Duality.derivedPushforward f ⋙ derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of A))) :=
   have := isIso_baseLerayComparison_of_exact f
   asIso (baseLerayComparison f)
 
@@ -246,13 +248,14 @@ This identifies the two spellings of derived global sections over the base: the
 `D_QCoh` development are stated for. `Spec k` is a single point, so global sections there are
 exact and [Stacks, Tag 0D5W] needs nothing of `f`. -/
 public def derivedGlobalSectionsOverIsoDerivedPushforwardOfField (k : Type u) [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     derivedGlobalSectionsOver g ≅
-      Stacks.Duality.derivedPushforward g ⋙ derivedGlobalSectionsOver (𝟙 (Spec (.of k))) :=
-  have : PreservesFiniteColimits (globalSectionsOver (𝟙 (Spec (.of k)))) :=
+      Stacks.Duality.derivedPushforward g ⋙ derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of k))) :=
+  have : PreservesFiniteColimits (globalSectionsOver (𝟙 (AlgebraicGeometry.Spec (.of k)))) :=
     preservesFiniteColimits_globalSectionsOver_id
   derivedGlobalSectionsOverIsoDerivedPushforwardOfExact g
 
 end AlgebraicGeometry
 
 end
+end Stacks

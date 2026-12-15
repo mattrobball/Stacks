@@ -45,9 +45,9 @@ open scoped CategoryTheory.Obj
 
 universe v u u' w
 
-attribute [local instance] cartesianMonoidalContinuousGSet braidedContinuousGSet
-  cartesianMonoidalSheafType braidedSheafType discreteForget₂Type discreteForget₂AddCommGrpCat
-  CategoryTheory.braidedContinuousGSetIsFinite CategoryTheory.braidedι_continuousGSetIsFinite
+attribute [local instance] Stacks.cartesianMonoidalContinuousGSet Stacks.braidedContinuousGSet
+  Stacks.cartesianMonoidalSheafType Stacks.braidedSheafType Stacks.discreteForget₂Type Stacks.discreteForget₂AddCommGrpCat
+  Stacks.CategoryTheory.braidedContinuousGSetIsFinite Stacks.CategoryTheory.braidedι_continuousGSetIsFinite
   Stacks.ConstantSheaf.braidedFiniteLocallyConstantSetSheaf
   Stacks.ConstantSheaf.braidedι_finiteLocallyConstantSetSheaf
 
@@ -65,8 +65,8 @@ locally constant abelian sheaf**: the internal group of the abelian sheaf, read 
 subcategory. -/
 abbrev setCommGrp (𝒢 : (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory) :
     CommGrp (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory :=
-  (isFiniteLocallyConstantSetSheaf.{v, u, u} J).commGrpEquivalence.inverse.obj
-    (((Sites.AbelianSheaf.equivalence J).congrFullSubcategory
+  (CategoryTheory.ObjectProperty.commGrpEquivalence (isFiniteLocallyConstantSetSheaf.{v, u, u} J)).inverse.obj
+    (((CategoryTheory.Sites.AbelianSheaf.equivalence J).congrFullSubcategory
       (commGrpProp_inverseImage_internalSheaf J)).functor.obj 𝒢)
 
 /-- **The multiplication of `setCommGrp`, read on presheaves, is the sectionwise addition** of
@@ -75,11 +75,11 @@ lemma mul_sheafToPresheaf_ι_setCommGrp
     (𝒢 : (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory) :
     MonObj.mul (X := (sheafToPresheaf J (Type (max u v))).obj
         ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).ι.obj (setCommGrp J 𝒢).X)) =
-      (Sites.AbelianSheaf.presheafGrpObj 𝒢.obj.obj).mul := by
+      (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj 𝒢.obj.obj).mul := by
   let P := isFiniteLocallyConstantSetSheaf.{v, u, u} J
   let A : P.FullSubcategory := (setCommGrp J 𝒢).X
   let S := sheafToPresheaf J (Type (max u v))
-  let R : CommGrp (Sheaf J (Type (max u v))) := Sites.AbelianSheaf.internalSheafObj J 𝒢.obj
+  let R : CommGrp (Sheaf J (Type (max u v))) := CategoryTheory.Sites.AbelianSheaf.internalSheafObj J 𝒢.obj
   let m₁ : P.ι.obj A ⊗ P.ι.obj A ⟶ P.ι.obj A := @MonObj.mul _ _ _ R.X R.grp.toMonObj
   change Functor.LaxMonoidal.μ S (P.ι.obj A) (P.ι.obj A) ≫
       S.map (Functor.LaxMonoidal.μ P.ι A A ≫
@@ -87,7 +87,7 @@ lemma mul_sheafToPresheaf_ι_setCommGrp
             (Functor.OplaxMonoidal.δ P.ι A A ≫ m₁))) = _
   rw [Functor.FullyFaithful.map_preimage, Functor.Monoidal.μ_δ_assoc]
   let m₂ : S.obj (P.ι.obj A) ⊗ S.obj (P.ι.obj A) ⟶ S.obj (P.ι.obj A) :=
-    (Sites.AbelianSheaf.presheafGrpObj 𝒢.obj.obj).mul
+    (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj 𝒢.obj.obj).mul
   change Functor.LaxMonoidal.μ S (P.ι.obj A) (P.ι.obj A) ≫
       S.map ((fullyFaithfulSheafToPresheaf J (Type (max u v))).preimage
           (X := P.ι.obj A ⊗ P.ι.obj A) (Y := P.ι.obj A)
@@ -99,14 +99,14 @@ pairings of presheaves additive in the second variable.** -/
 noncomputable def mulRightPairingEquiv
     (T : (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory)
     (𝒢 ℱ : (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory) :
-    {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // IsMulRight β} ≃
+    {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // CategoryTheory.IsMulRight β} ≃
       {β' : T.obj.obj ⊗ (𝒢.obj.obj ⋙ forget AddCommGrpCat) ⟶ ℱ.obj.obj ⋙ forget AddCommGrpCat //
         IsAddRightPairing _ _ _ β'} :=
-  (((isFiniteLocallyConstantSetSheaf.{v, u, u} J).fullyFaithfulι.mulRightEquiv T _ _).trans
-    ((fullyFaithfulSheafToPresheaf J (Type (max u v))).mulRightEquiv _ _ _)).trans
+  (((CategoryTheory.Functor.FullyFaithful.mulRightEquiv (isFiniteLocallyConstantSetSheaf.{v, u, u} J).fullyFaithfulι T _ _)).trans
+    ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv (fullyFaithfulSheafToPresheaf J (Type (max u v))) _ _ _))).trans
     (Equiv.subtypeEquivRight fun β' ↦
-      ((isMulRight_congr _ (Sites.AbelianSheaf.presheafGrpObj 𝒢.obj.obj).toMonObj _
-        (Sites.AbelianSheaf.presheafGrpObj ℱ.obj.obj).toMonObj
+      ((CategoryTheory.isMulRight_congr _ (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj 𝒢.obj.obj).toMonObj _
+        (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj ℱ.obj.obj).toMonObj
         (mul_sheafToPresheaf_ι_setCommGrp J 𝒢) (mul_sheafToPresheaf_ι_setCommGrp J ℱ) β').trans
         (isMulRight_iff_isAddRightPairing _ _ _ β')))
 
@@ -115,7 +115,7 @@ the inclusion and `sheafToPresheaf`, precomposed with their lax monoidal structu
 lemma mulRightPairingEquiv_apply
     (T : (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory)
     (𝒢 ℱ : (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory)
-    (β : {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // IsMulRight β}) :
+    (β : {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // CategoryTheory.IsMulRight β}) :
     (mulRightPairingEquiv J T 𝒢 ℱ β).val =
       Functor.LaxMonoidal.μ (sheafToPresheaf J (Type (max u v))) _ _ ≫
         (sheafToPresheaf J (Type (max u v))).map
@@ -129,21 +129,21 @@ private theorem mulRightEquiv_comp_comp {C D E : Type*} [Category* C] [Category*
     [CartesianMonoidalCategory C] [CartesianMonoidalCategory D] [CartesianMonoidalCategory E]
     {F : C ⥤ D} {F' : D ⥤ E} [F.Monoidal] [F'.Monoidal] (hF : F.FullyFaithful)
     (hF' : F'.FullyFaithful) {T' T A B : C} [MonObj A] [MonObj B] (h : T' ⟶ T)
-    (β : {β : T ⊗ A ⟶ B // IsMulRight β}) :
-    (hF'.mulRightEquiv _ _ _
-        (hF.mulRightEquiv T' A B ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩)).val =
-      F'.map (F.map h) ▷ _ ≫ (hF'.mulRightEquiv _ _ _ (hF.mulRightEquiv T A B β)).val := by
-  rw [show hF.mulRightEquiv T' A B ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩ =
-    ⟨F.map h ▷ _ ≫ (hF.mulRightEquiv T A B β).val,
-      (hF.mulRightEquiv T A B β).property.whiskerRight_comp _⟩ from
-    Subtype.ext (hF.mulRightEquiv_comp h β)]
-  exact hF'.mulRightEquiv_comp _ _
+    (β : {β : T ⊗ A ⟶ B // CategoryTheory.IsMulRight β}) :
+    ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv hF' _ _ _
+        ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv hF T' A B ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩)))).val =
+      F'.map (F.map h) ▷ _ ≫ ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv hF' _ _ _ ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv hF T A B β)))).val := by
+  rw [show (CategoryTheory.Functor.FullyFaithful.mulRightEquiv hF) T' A B ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩ =
+    ⟨F.map h ▷ _ ≫ ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv hF T A B β)).val,
+      ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv hF T A B β)).property.whiskerRight_comp _⟩ from
+    Subtype.ext ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv_comp hF h β))]
+  exact (CategoryTheory.Functor.FullyFaithful.mulRightEquiv_comp hF' _ _)
 
 /-- The bijection `mulRightPairingEquiv` is natural in the sheaf of sets. -/
 lemma mulRightPairingEquiv_comp
     {T' T : (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory} (h : T' ⟶ T)
     (𝒢 ℱ : (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory)
-    (β : {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // IsMulRight β}) :
+    (β : {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // CategoryTheory.IsMulRight β}) :
     (mulRightPairingEquiv J T' 𝒢 ℱ ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩).val =
       h.hom.hom ▷ (𝒢.obj.obj ⋙ forget AddCommGrpCat) ≫ (mulRightPairingEquiv J T 𝒢 ℱ β).val := by
   exact mulRightEquiv_comp_comp (isFiniteLocallyConstantSetSheaf.{v, u, u} J).fullyFaithfulι
@@ -154,18 +154,18 @@ the first variable is additivity in the first variable of the corresponding pair
 -/
 lemma isMulLeft_iff_mulRightPairingEquiv
     (𝒢 ℱ 𝒦 : (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory)
-    (β : {β : (setCommGrp J 𝒦).X ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // IsMulRight β}) :
-    IsMulLeft β.val ↔ ∀ (X : Cᵒᵖ) (t t' : 𝒦.obj.obj.obj X) (g : 𝒢.obj.obj.obj X),
+    (β : {β : (setCommGrp J 𝒦).X ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // CategoryTheory.IsMulRight β}) :
+    CategoryTheory.IsMulLeft β.val ↔ ∀ (X : Cᵒᵖ) (t t' : 𝒦.obj.obj.obj X) (g : 𝒢.obj.obj.obj X),
       (mulRightPairingEquiv J (setCommGrp J 𝒦).X 𝒢 ℱ β).val.app X (t + t', g) =
         (mulRightPairingEquiv J (setCommGrp J 𝒦).X 𝒢 ℱ β).val.app X (t, g) +
           (mulRightPairingEquiv J (setCommGrp J 𝒦).X 𝒢 ℱ β).val.app X (t', g) := by
   let P := isFiniteLocallyConstantSetSheaf.{v, u, u} J
-  rw [← Functor.isMulLeft_μ_comp_map_iff_of_faithful P.ι β.val,
-    ← Functor.isMulLeft_μ_comp_map_iff_of_faithful (sheafToPresheaf J (Type (max u v)))]
-  exact (isMulLeft_congr _ (Sites.AbelianSheaf.presheafGrpObj 𝒦.obj.obj).toMonObj _
-    (Sites.AbelianSheaf.presheafGrpObj ℱ.obj.obj).toMonObj
+  rw [← CategoryTheory.Functor.isMulLeft_μ_comp_map_iff_of_faithful P.ι β.val,
+    ← CategoryTheory.Functor.isMulLeft_μ_comp_map_iff_of_faithful (sheafToPresheaf J (Type (max u v)))]
+  exact (CategoryTheory.isMulLeft_congr _ (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj 𝒦.obj.obj).toMonObj _
+    (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj ℱ.obj.obj).toMonObj
     (mul_sheafToPresheaf_ι_setCommGrp J 𝒦) (mul_sheafToPresheaf_ι_setCommGrp J ℱ) _).trans
-    (isMulLeft_functorToTypes_iff _)
+    (CategoryTheory.isMulLeft_functorToTypes_iff _)
 
 section GSet
 
@@ -173,7 +173,7 @@ variable (G : Type u') [Group G] [TopologicalSpace G]
 
 /-- The functor `gsetPresheaf` from continuous `G`-sets to presheaves of sets on the one-object
 category of `G` is braided for the cartesian monoidal structures. -/
-local instance : (gsetPresheaf.{u', w} (G := G)).Braided := .ofChosenFiniteProducts _
+local instance : (CategoryTheory.gsetPresheaf.{u', w} (G := G)).Braided := .ofChosenFiniteProducts _
 
 /-- **The multiplication of a commutative group object of finite continuous `G`-sets, read on the
 one-object category of `G`, is the addition of the corresponding discrete `G`-module.** -/
@@ -181,14 +181,14 @@ lemma mul_gsetPresheaf_ι_eq
     (B : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory) :
     letI : MonObj ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B.X) :=
       Functor.monObjObj B.X
-    letI : (gsetPresheaf.{u', w} (G := G)).LaxMonoidal :=
+    letI : (CategoryTheory.gsetPresheaf.{u', w} (G := G)).LaxMonoidal :=
       (Functor.Braided.ofChosenFiniteProducts _).toMonoidal.toLaxMonoidal
-    letI : MonObj ((gsetPresheaf (G := G)).obj
+    letI : MonObj ((CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B.X)) :=
       Functor.monObjObj _
-    MonObj.mul (X := (gsetPresheaf (G := G)).obj
+    MonObj.mul (X := (CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B.X)) =
-      (Sites.AbelianSheaf.presheafGrpObj ((gmodulePresheaf (G := G)).obj (externalGModule.obj
+      (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj ((CategoryTheory.gmodulePresheaf (G := G)).obj (CategoryTheory.externalGModule.obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B)))).mul := by
   ext x ⟨a, b⟩
   rfl
@@ -197,13 +197,13 @@ lemma mul_gsetPresheaf_ι_eq
 lemma mul_gsetPresheaf_ι_eq_of_monoidal
     (B : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory)
     (iι : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.Monoidal)
-    (ig : (gsetPresheaf.{u', w} (G := G)).Monoidal) :
-    @MonObj.mul _ _ _ ((gsetPresheaf (G := G)).obj
+    (ig : (CategoryTheory.gsetPresheaf.{u', w} (G := G)).Monoidal) :
+    @MonObj.mul _ _ _ ((CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B.X))
-      (@Functor.monObjObj _ _ _ _ _ _ (gsetPresheaf (G := G)) ig.toLaxMonoidal _
+      (@Functor.monObjObj _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G)) ig.toLaxMonoidal _
         (@Functor.monObjObj _ _ _ _ _ _ (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι
           iι.toLaxMonoidal B.X B.grp.toMonObj)) =
-      (Sites.AbelianSheaf.presheafGrpObj ((gmodulePresheaf (G := G)).obj (externalGModule.obj
+      (CategoryTheory.Sites.AbelianSheaf.presheafGrpObj ((CategoryTheory.gmodulePresheaf (G := G)).obj (CategoryTheory.externalGModule.obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B)))).mul := by
   obtain rfl : iι = (Functor.Braided.ofChosenFiniteProducts _).toMonoidal := Subsingleton.elim _ _
   obtain rfl : ig = (Functor.Braided.ofChosenFiniteProducts _).toMonoidal := Subsingleton.elim _ _
@@ -214,10 +214,10 @@ lemma mul_gsetPresheaf_ι_eq_of_monoidal
 finite continuous `G`-sets is the `G`-set itself. -/
 lemma gmodulePresheaf_externalGModule_forget
     (B : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory) :
-    (gmodulePresheaf (G := G)).obj (externalGModule.obj
+    (CategoryTheory.gmodulePresheaf (G := G)).obj (CategoryTheory.externalGModule.obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B)) ⋙
         forget AddCommGrpCat =
-      (gsetPresheaf (G := G)).obj
+      (CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B.X) :=
   rfl
 
@@ -229,26 +229,26 @@ lemma isMulRight_gsetPresheaf_iff_isAddRightPairing
     (S : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory)
     (B₁ B₂ : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory)
     (iι : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.Monoidal)
-    (ig : (gsetPresheaf.{u', w} (G := G)).Monoidal)
-    (β : (gsetPresheaf (G := G)).obj S.obj ⊗ (gsetPresheaf (G := G)).obj
+    (ig : (CategoryTheory.gsetPresheaf.{u', w} (G := G)).Monoidal)
+    (β : (CategoryTheory.gsetPresheaf (G := G)).obj S.obj ⊗ (CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₁.X) ⟶
-      (gsetPresheaf (G := G)).obj
+      (CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₂.X)) :
-    @IsMulRight _ _ _ _ _ _
-      (@Functor.monObjObj _ _ _ _ _ _ (gsetPresheaf (G := G)) ig.toLaxMonoidal _
+    @CategoryTheory.IsMulRight _ _ _ _ _ _
+      (@Functor.monObjObj _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G)) ig.toLaxMonoidal _
         (@Functor.monObjObj _ _ _ _ _ _ (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι
           iι.toLaxMonoidal B₁.X B₁.grp.toMonObj))
-      (@Functor.monObjObj _ _ _ _ _ _ (gsetPresheaf (G := G)) ig.toLaxMonoidal _
+      (@Functor.monObjObj _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G)) ig.toLaxMonoidal _
         (@Functor.monObjObj _ _ _ _ _ _ (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι
           iι.toLaxMonoidal B₂.X B₂.grp.toMonObj)) β ↔
-      IsAddRightPairing ((gsetPresheaf (G := G)).obj S.obj)
-        ((gmodulePresheaf (G := G)).obj (externalGModule.obj
+      IsAddRightPairing ((CategoryTheory.gsetPresheaf (G := G)).obj S.obj)
+        ((CategoryTheory.gmodulePresheaf (G := G)).obj (CategoryTheory.externalGModule.obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B₁)))
-        ((gmodulePresheaf (G := G)).obj (externalGModule.obj
+        ((CategoryTheory.gmodulePresheaf (G := G)).obj (CategoryTheory.externalGModule.obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B₂))) β := by
   obtain rfl : iι = (Functor.Braided.ofChosenFiniteProducts _).toMonoidal := Subsingleton.elim _ _
   obtain rfl : ig = (Functor.Braided.ofChosenFiniteProducts _).toMonoidal := Subsingleton.elim _ _
-  rw [isMulRight_functorToTypes_iff]
+  rw [CategoryTheory.isMulRight_functorToTypes_iff]
   rfl
 
 variable {G}
@@ -258,43 +258,43 @@ the corresponding discrete `G`-modules, for any monoidal structures on the funct
 lemma isMulLeft_gsetPresheaf_iff
     (B₀ B₁ B₂ : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory)
     (iι : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.Monoidal)
-    (ig : (gsetPresheaf.{u', w} (G := G)).Monoidal)
-    (β : (gsetPresheaf (G := G)).obj
+    (ig : (CategoryTheory.gsetPresheaf.{u', w} (G := G)).Monoidal)
+    (β : (CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₀.X) ⊗
-      (gsetPresheaf (G := G)).obj
+      (CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₁.X) ⟶
-      (gsetPresheaf (G := G)).obj
+      (CategoryTheory.gsetPresheaf (G := G)).obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₂.X)) :
-    @IsMulLeft _ _ _ _ _ _
-      (@Functor.monObjObj _ _ _ _ _ _ (gsetPresheaf (G := G)) ig.toLaxMonoidal _
+    @CategoryTheory.IsMulLeft _ _ _ _ _ _
+      (@Functor.monObjObj _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G)) ig.toLaxMonoidal _
         (@Functor.monObjObj _ _ _ _ _ _ (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι
           iι.toLaxMonoidal B₀.X B₀.grp.toMonObj))
-      (@Functor.monObjObj _ _ _ _ _ _ (gsetPresheaf (G := G)) ig.toLaxMonoidal _
+      (@Functor.monObjObj _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G)) ig.toLaxMonoidal _
         (@Functor.monObjObj _ _ _ _ _ _ (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι
           iι.toLaxMonoidal B₂.X B₂.grp.toMonObj)) β ↔
-      ∀ (t t' : (externalGModule.obj
+      ∀ (t t' : (CategoryTheory.externalGModule.obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B₀)).obj.obj.V)
-        (m : (externalGModule.obj
+        (m : (CategoryTheory.externalGModule.obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B₁)).obj.obj.V),
-        (show (externalGModule.obj
+        (show (CategoryTheory.externalGModule.obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj
             B₂)).obj.obj.V from
           β.app (SingleObj.star G) (t + t', m)) =
-          (show (externalGModule.obj
+          (show (CategoryTheory.externalGModule.obj
             ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj
               B₂)).obj.obj.V from
             β.app (SingleObj.star G) (t, m)) +
-          (show (externalGModule.obj
+          (show (CategoryTheory.externalGModule.obj
             ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj
               B₂)).obj.obj.V from
             β.app (SingleObj.star G) (t', m)) := by
   obtain rfl : iι = (Functor.Braided.ofChosenFiniteProducts _).toMonoidal := Subsingleton.elim _ _
   obtain rfl : ig = (Functor.Braided.ofChosenFiniteProducts _).toMonoidal := Subsingleton.elim _ _
-  rw [isMulLeft_functorToTypes_iff]
+  rw [CategoryTheory.isMulLeft_functorToTypes_iff]
   exact ⟨fun h t t' m ↦ h _ t t' m, fun h x t t' m ↦ h t t' m⟩
 
 /-- The monoidal structure on `gsetPresheaf` given by its preservation of finite products. -/
-abbrev gsetPresheafMonoidal : (gsetPresheaf.{u', w} (G := G)).Monoidal :=
+abbrev gsetPresheafMonoidal : (CategoryTheory.gsetPresheaf.{u', w} (G := G)).Monoidal :=
   (Functor.Braided.ofChosenFiniteProducts _).toMonoidal
 
 /-- The monoidal structure on the inclusion of finite continuous `G`-sets given by its
@@ -307,9 +307,9 @@ abbrev ιContinuousGSetIsFiniteMonoidal :
 one-object category of `G`. -/
 abbrev gsetPresheafMonObj
     (B : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory) :
-    MonObj ((gsetPresheaf (G := G)).obj
+    MonObj ((CategoryTheory.gsetPresheaf (G := G)).obj
       ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B.X)) :=
-  @Functor.monObjObj _ _ _ _ _ _ (gsetPresheaf (G := G))
+  @Functor.monObjObj _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G))
     (gsetPresheafMonoidal (G := G)).toLaxMonoidal _
     (@Functor.monObjObj _ _ _ _ _ _ (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι
       (ιContinuousGSetIsFiniteMonoidal (G := G)).toLaxMonoidal B.X B.grp.toMonObj)
@@ -320,22 +320,22 @@ category multiplicative in the second variable. -/
 noncomputable def mulRightGSetPushEquiv
     (S : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory)
     (B₁ B₂ : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory) :
-    {β : S ⊗ B₁.X ⟶ B₂.X // IsMulRight β} ≃
-      {β' : (gsetPresheaf (G := G)).obj S.obj ⊗ (gsetPresheaf (G := G)).obj
+    {β : S ⊗ B₁.X ⟶ B₂.X // CategoryTheory.IsMulRight β} ≃
+      {β' : (CategoryTheory.gsetPresheaf (G := G)).obj S.obj ⊗ (CategoryTheory.gsetPresheaf (G := G)).obj
             ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₁.X) ⟶
-          (gsetPresheaf (G := G)).obj
+          (CategoryTheory.gsetPresheaf (G := G)).obj
             ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₂.X) //
-        @IsMulRight _ _ _ _ _ _ (gsetPresheafMonObj (G := G) B₁) (gsetPresheafMonObj (G := G) B₂)
+        @CategoryTheory.IsMulRight _ _ _ _ _ _ (gsetPresheafMonObj (G := G) B₁) (gsetPresheafMonObj (G := G) B₂)
           β'} :=
   letI := gsetPresheafMonoidal (G := G)
   letI := ιContinuousGSetIsFiniteMonoidal (G := G)
-  (@Functor.FullyFaithful.mulRightEquiv _ _ _ _ _ _
+  (@CategoryTheory.Functor.FullyFaithful.mulRightEquiv _ _ _ _ _ _
     (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι
     (ιContinuousGSetIsFiniteMonoidal (G := G))
     (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).fullyFaithfulι S B₁.X B₂.X
     B₁.grp.toMonObj B₂.grp.toMonObj).trans
-    (@Functor.FullyFaithful.mulRightEquiv _ _ _ _ _ _ (gsetPresheaf (G := G))
-      (gsetPresheafMonoidal (G := G)) gsetPresheafFullyFaithful
+    (@CategoryTheory.Functor.FullyFaithful.mulRightEquiv _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G))
+      (gsetPresheafMonoidal (G := G)) CategoryTheory.gsetPresheafFullyFaithful
       ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj S)
       ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₁.X)
       ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.obj B₂.X)
@@ -349,11 +349,11 @@ additive in the second variable of the corresponding discrete `G`-modules.** -/
 noncomputable def mulRightGPairingEquiv
     (S : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory)
     (B₁ B₂ : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory) :
-    {β : S ⊗ B₁.X ⟶ B₂.X // IsMulRight β} ≃
-      {β' : (gsetPresheaf (G := G)).obj S.obj ⊗ ((gmodulePresheaf (G := G)).obj (externalGModule.obj
+    {β : S ⊗ B₁.X ⟶ B₂.X // CategoryTheory.IsMulRight β} ≃
+      {β' : (CategoryTheory.gsetPresheaf (G := G)).obj S.obj ⊗ ((CategoryTheory.gmodulePresheaf (G := G)).obj (CategoryTheory.externalGModule.obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B₁)) ⋙
             forget AddCommGrpCat) ⟶
-        (gmodulePresheaf (G := G)).obj (externalGModule.obj
+        (CategoryTheory.gmodulePresheaf (G := G)).obj (CategoryTheory.externalGModule.obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).ι.mapCommGrp.obj B₂)) ⋙
           forget AddCommGrpCat //
         IsAddRightPairing _ _ _ β'} :=
@@ -366,11 +366,11 @@ lemma mulRightGPairingEquiv_comp
     {S' S : (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory}
     (h : S' ⟶ S)
     (B₁ B₂ : CommGrp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).FullSubcategory)
-    (β : {β : S ⊗ B₁.X ⟶ B₂.X // IsMulRight β}) :
+    (β : {β : S ⊗ B₁.X ⟶ B₂.X // CategoryTheory.IsMulRight β}) :
     (mulRightGPairingEquiv S' B₁ B₂ ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩).val =
-      (gsetPresheaf (G := G)).map h.hom ▷ _ ≫ (mulRightGPairingEquiv S B₁ B₂ β).val := by
+      (CategoryTheory.gsetPresheaf (G := G)).map h.hom ▷ _ ≫ (mulRightGPairingEquiv S B₁ B₂ β).val := by
   exact mulRightEquiv_comp_comp (AlgebraicGeometry.ContinuousGSet.isFinite.{u', w} G).fullyFaithfulι
-    gsetPresheafFullyFaithful h β
+    CategoryTheory.gsetPresheafFullyFaithful h β
 
 variable (e : (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory ≌
     (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).FullSubcategory)
@@ -381,7 +381,7 @@ lemma finiteLocallyConstantAbelianEquivalenceOfSetEquivalence_functor_obj
     (𝒢 : (isFiniteLocallyConstantAbelianSheaf.{v, u, u} J).FullSubcategory) :
     letI : e.functor.Braided := .ofChosenFiniteProducts _
     ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj 𝒢).obj =
-      externalGModule.obj
+      CategoryTheory.externalGModule.obj
         ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι.mapCommGrp.obj
           (e.functor.mapCommGrp.obj (setCommGrp J 𝒢))) :=
   rfl
@@ -402,8 +402,8 @@ abbrev internalHomFiniteLocallyConstant :
   ⟨internalHomSheaf J 𝒢.obj ℱ.obj, hℋ⟩
 
 /-- `Hom_ℤ(E 𝒢, E ℱ)` with the conjugation action, as a finite discrete `G`-module. -/
-abbrev homTransport : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory :=
-  ContinuousGAddCommGrp.homIsFinite
+abbrev homTransport : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory :=
+  CategoryTheory.ContinuousGAddCommGrp.homIsFinite
     ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj 𝒢)
     ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj ℱ)
 
@@ -414,7 +414,7 @@ noncomputable def internalHomYonedaEquiv
     (T : (isFiniteLocallyConstantSetSheaf.{v, u, u} J).FullSubcategory) :
     (T ⟶ (forgetFiniteLocallyConstantAbelianSheaf J).obj
         (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ)) ≃
-      (T ⟶ e.inverse.obj ((ContinuousGAddCommGrp.forgetActionIsFinite G).obj
+      (T ⟶ e.inverse.obj ((CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj
         (homTransport J e 𝒢 ℱ))) :=
   letI : e.functor.Braided := .ofChosenFiniteProducts _
   haveI : Finite ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj
@@ -424,22 +424,22 @@ noncomputable def internalHomYonedaEquiv
   ((fullyFaithfulSheafToPresheaf J (Type (max u v))).homEquiv).trans <|
   (internalHomPresheafPairingEquiv T.obj.obj 𝒢.obj.obj ℱ.obj.obj).trans <|
   (mulRightPairingEquiv J T 𝒢 ℱ).symm.trans <|
-  (e.fullyFaithfulFunctor.mulRightEquiv T (setCommGrp J 𝒢).X (setCommGrp J ℱ).X).trans <|
+  ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor T (setCommGrp J 𝒢).X (setCommGrp J ℱ).X)).trans <|
   (mulRightGPairingEquiv (e.functor.obj T) (e.functor.mapCommGrp.obj (setCommGrp J 𝒢))
     (e.functor.mapCommGrp.obj (setCommGrp J ℱ))).trans <|
-  (ContinuousGAddCommGrp.homPairingEquiv
+  (CategoryTheory.ContinuousGAddCommGrp.homPairingEquiv
     ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj 𝒢).obj
     ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj ℱ).obj
     (e.functor.obj T).obj).symm.trans <|
   ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).fullyFaithfulι.homEquiv
       (X := e.functor.obj T)
-      (Y := (ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ))).symm.trans
+      (Y := (CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ))).symm.trans
     (e.toAdjunction.homEquiv T
-      ((ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)))
+      ((CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)))
 
 omit [IsTopologicalGroup G] in
 /-- Naturality of a family of bijections passes to the inverse bijections. -/
-lemma _root_.Equiv.symm_apply_eq_of_naturality {α α' β β' : Sort*} (e : α ≃ β) (e' : α' ≃ β')
+lemma _root_.Stacks.Equiv.symm_apply_eq_of_naturality {α α' β β' : Sort*} (e : α ≃ β) (e' : α' ≃ β')
     (f : α → α') (g : β → β') (h : ∀ a, e' (f a) = g (e a)) (b : β) :
     e'.symm (g b) = f (e.symm b) := by
   rw [← e.apply_symm_apply b, ← h, Equiv.symm_apply_apply, Equiv.symm_apply_apply]
@@ -473,17 +473,17 @@ lemma internalHomYonedaEquiv_comp
     (fun β' ↦
         ⟨h.hom.hom ▷ _ ≫ β'.val, IsAddRightPairing.whiskerRight_comp _ _ _ h.hom.hom β'.property⟩)
     (fun β ↦ Subtype.ext (mulRightPairingEquiv_comp J h 𝒢 ℱ β))
-  have s₃ : ∀ β : {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // IsMulRight β},
-      e.fullyFaithfulFunctor.mulRightEquiv T' _ _ ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩ =
-        ⟨e.functor.map h ▷ _ ≫ (e.fullyFaithfulFunctor.mulRightEquiv T _ _ β).val,
-          (e.fullyFaithfulFunctor.mulRightEquiv T _ _ β).property.whiskerRight_comp _⟩ :=
-    fun β ↦ Subtype.ext (e.fullyFaithfulFunctor.mulRightEquiv_comp h β)
+  have s₃ : ∀ β : {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // CategoryTheory.IsMulRight β},
+      (CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor T' _ _ ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩) =
+        ⟨e.functor.map h ▷ _ ≫ ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor T _ _ β)).val,
+          ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor T _ _ β)).property.whiskerRight_comp _⟩ :=
+    fun β ↦ Subtype.ext ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv_comp e.fullyFaithfulFunctor h β))
   have s₄ : ∀ β : {β : e.functor.obj T ⊗ (e.functor.mapCommGrp.obj (setCommGrp J 𝒢)).X ⟶
-      (e.functor.mapCommGrp.obj (setCommGrp J ℱ)).X // IsMulRight β},
+      (e.functor.mapCommGrp.obj (setCommGrp J ℱ)).X // CategoryTheory.IsMulRight β},
       mulRightGPairingEquiv (e.functor.obj T') (e.functor.mapCommGrp.obj (setCommGrp J 𝒢))
           (e.functor.mapCommGrp.obj (setCommGrp J ℱ))
           ⟨e.functor.map h ▷ _ ≫ β.val, β.property.whiskerRight_comp _⟩ =
-        ⟨(gsetPresheaf (G := G)).map (e.functor.map h).hom ▷ _ ≫
+        ⟨(CategoryTheory.gsetPresheaf (G := G)).map (e.functor.map h).hom ▷ _ ≫
             (mulRightGPairingEquiv (e.functor.obj T) (e.functor.mapCommGrp.obj (setCommGrp J 𝒢))
               (e.functor.mapCommGrp.obj (setCommGrp J ℱ)) β).val,
           IsAddRightPairing.whiskerRight_comp _ _ _ _
@@ -492,15 +492,15 @@ lemma internalHomYonedaEquiv_comp
     fun β ↦ Subtype.ext (mulRightGPairingEquiv_comp (e.functor.map h)
       (e.functor.mapCommGrp.obj (setCommGrp J 𝒢)) (e.functor.mapCommGrp.obj (setCommGrp J ℱ)) β)
   have s₅ := Equiv.symm_apply_eq_of_naturality
-    (ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj (EE.functor.obj ℱ).obj
+    (CategoryTheory.ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj (EE.functor.obj ℱ).obj
       (e.functor.obj T).obj)
-    (ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj (EE.functor.obj ℱ).obj
+    (CategoryTheory.ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj (EE.functor.obj ℱ).obj
       (e.functor.obj T').obj)
     (fun f ↦ (e.functor.map h).hom ≫ f)
-    (fun β' ↦ ⟨(gsetPresheaf (G := G)).map (e.functor.map h).hom ▷ _ ≫ β'.val,
+    (fun β' ↦ ⟨(CategoryTheory.gsetPresheaf (G := G)).map (e.functor.map h).hom ▷ _ ≫ β'.val,
       IsAddRightPairing.whiskerRight_comp _ _ _ _ β'.property⟩)
-    (fun f ↦ Subtype.ext (ContinuousGAddCommGrp.pairingOfGSetHom_comp _ (e.functor.map h).hom f))
-  let Z := (ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)
+    (fun f ↦ Subtype.ext (CategoryTheory.ContinuousGAddCommGrp.pairingOfGSetHom_comp _ (e.functor.map h).hom f))
+  let Z := (CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)
   let B₁ := e.functor.mapCommGrp.obj (setCommGrp J 𝒢)
   let B₂ := e.functor.mapCommGrp.obj (setCommGrp J ℱ)
   let tail₅ : ∀ T : P.FullSubcategory, (Q.ι.obj (e.functor.obj T) ⟶ Q.ι.obj Z) →
@@ -514,25 +514,25 @@ lemma internalHomYonedaEquiv_comp
     rw [← e.toAdjunction.homEquiv_naturality_left]
     congr 1
   let tail₄ : ∀ T : P.FullSubcategory,
-      {β : (gsetPresheaf (G := G)).obj (e.functor.obj T).obj ⊗
-          ((gmodulePresheaf (G := G)).obj (EE.functor.obj 𝒢).obj ⋙ forget AddCommGrpCat) ⟶
-        (gmodulePresheaf (G := G)).obj (EE.functor.obj ℱ).obj ⋙ forget AddCommGrpCat //
+      {β : (CategoryTheory.gsetPresheaf (G := G)).obj (e.functor.obj T).obj ⊗
+          ((CategoryTheory.gmodulePresheaf (G := G)).obj (EE.functor.obj 𝒢).obj ⋙ forget AddCommGrpCat) ⟶
+        (CategoryTheory.gmodulePresheaf (G := G)).obj (EE.functor.obj ℱ).obj ⋙ forget AddCommGrpCat //
           IsAddRightPairing _ _ _ β} → (T ⟶ e.inverse.obj Z) :=
-    fun T q ↦ tail₅ T ((ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj
+    fun T q ↦ tail₅ T ((CategoryTheory.ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj
       (EE.functor.obj ℱ).obj (e.functor.obj T).obj).symm q)
-  have n₄ : ∀ q, tail₄ T' ⟨(gsetPresheaf (G := G)).map (e.functor.map h).hom ▷ _ ≫ q.val,
+  have n₄ : ∀ q, tail₄ T' ⟨(CategoryTheory.gsetPresheaf (G := G)).map (e.functor.map h).hom ▷ _ ≫ q.val,
       IsAddRightPairing.whiskerRight_comp _ _ _ _ q.property⟩ = h ≫ tail₄ T q := fun q ↦
     (congrArg (tail₅ T') (s₅ q)).trans (n₅ _)
   let tail₃ : ∀ T : P.FullSubcategory,
-      {β : e.functor.obj T ⊗ B₁.X ⟶ B₂.X // IsMulRight β} → (T ⟶ e.inverse.obj Z) :=
+      {β : e.functor.obj T ⊗ B₁.X ⟶ B₂.X // CategoryTheory.IsMulRight β} → (T ⟶ e.inverse.obj Z) :=
     fun T β ↦ tail₄ T (mulRightGPairingEquiv (e.functor.obj T) B₁ B₂ β)
   have n₃ : ∀ β, tail₃ T' ⟨e.functor.map h ▷ _ ≫ β.val, β.property.whiskerRight_comp _⟩ =
       h ≫ tail₃ T β := fun β ↦
     (congrArg (tail₄ T') (s₄ β)).trans (n₄ _)
   let tail₂ : ∀ T : P.FullSubcategory,
-      {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // IsMulRight β} →
+      {β : T ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // CategoryTheory.IsMulRight β} →
         (T ⟶ e.inverse.obj Z) :=
-    fun T β ↦ tail₃ T (e.fullyFaithfulFunctor.mulRightEquiv T _ _ β)
+    fun T β ↦ tail₃ T ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor T _ _ β))
   have n₂ : ∀ β, tail₂ T' ⟨h ▷ _ ≫ β.val, β.property.whiskerRight_comp h⟩ = h ≫ tail₂ T β := fun β ↦
     (congrArg (tail₃ T') (s₃ β)).trans (n₃ _)
   let tail₁ : ∀ T : P.FullSubcategory,
@@ -547,7 +547,7 @@ lemma internalHomYonedaEquiv_comp
 /-- **`ℋom(𝒢, ℱ)` is `e⁻¹ Hom_ℤ(E 𝒢, E ℱ)` on underlying sheaves of sets.** -/
 noncomputable def internalHomForgetIso :
     (forgetFiniteLocallyConstantAbelianSheaf J).obj (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ) ≅
-      e.inverse.obj ((ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)) :=
+      e.inverse.obj ((CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)) :=
   Yoneda.ext _ _ (fun {T} φ ↦ internalHomYonedaEquiv J e 𝒢 ℱ hℋ T φ)
     (fun {T} ψ ↦ (internalHomYonedaEquiv J e 𝒢 ℱ hℋ T).symm ψ)
     (fun {_} φ ↦ Equiv.symm_apply_apply _ φ) (fun {_} ψ ↦ Equiv.apply_symm_apply _ ψ)
@@ -555,34 +555,34 @@ noncomputable def internalHomForgetIso :
 
 /-- **`E ℋom(𝒢, ℱ)` and `Hom_ℤ(E 𝒢, E ℱ)` have isomorphic underlying finite `G`-sets.** -/
 noncomputable def internalHomForgetActionIso :
-    (ContinuousGAddCommGrp.forgetActionIsFinite G).obj
+    (CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj
         ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj
           (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ)) ≅
-      (ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ) :=
+      (CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ) :=
   e.functor.mapIso (internalHomForgetIso J e 𝒢 ℱ hℋ) ≪≫ e.counitIso.app _
 
 /-- The evaluation pairing `ℋom(𝒢, ℱ) × 𝒢 ⟶ ℱ`, read on the side of finite `G`-sets: the image
 under the Yoneda bijection of the identity of `ℋom(𝒢, ℱ)`, as a pairing
 `E ℋom(𝒢, ℱ) × E 𝒢 ⟶ E ℱ`. -/
 noncomputable def internalHomEvalTransport :
-    (gsetPresheaf (G := G)).obj (e.functor.obj ((forgetFiniteLocallyConstantAbelianSheaf J).obj
+    (CategoryTheory.gsetPresheaf (G := G)).obj (e.functor.obj ((forgetFiniteLocallyConstantAbelianSheaf J).obj
         (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ))).obj ⊗
-      ((gmodulePresheaf (G := G)).obj
+      ((CategoryTheory.gmodulePresheaf (G := G)).obj
         ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj 𝒢).obj ⋙
         forget AddCommGrpCat) ⟶
-      (gmodulePresheaf (G := G)).obj
+      (CategoryTheory.gmodulePresheaf (G := G)).obj
         ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj ℱ).obj ⋙
         forget AddCommGrpCat :=
   letI : e.functor.Braided := .ofChosenFiniteProducts _
   (mulRightGPairingEquiv _ (e.functor.mapCommGrp.obj (setCommGrp J 𝒢))
     (e.functor.mapCommGrp.obj (setCommGrp J ℱ))
-    (e.fullyFaithfulFunctor.mulRightEquiv _ (setCommGrp J 𝒢).X (setCommGrp J ℱ).X
+    ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor _ (setCommGrp J 𝒢).X (setCommGrp J ℱ).X
       ((mulRightPairingEquiv J _ 𝒢 ℱ).symm
         (internalHomPresheafPairingEquiv _ 𝒢.obj.obj ℱ.obj.obj
           ((fullyFaithfulSheafToPresheaf J (Type (max u v))).homEquiv
             ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).fullyFaithfulι.homEquiv
               (𝟙 ((forgetFiniteLocallyConstantAbelianSheaf J).obj
-                (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ))))))))).val
+                (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ)))))))))).val
 
 /-- **The isomorphism `E ℋom(𝒢, ℱ) ≅ Hom_ℤ(E 𝒢, E ℱ)` on elements**: `x` is sent to
 `m ↦ ev(x, m)`, the transported evaluation pairing. -/
@@ -591,31 +591,31 @@ lemma internalHomForgetActionIso_hom_apply
       (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ)).obj.obj.obj.V)
     (m : ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj
       𝒢).obj.obj.obj.V) :
-    ContinuousGAddCommGrp.homOfElem
+    CategoryTheory.ContinuousGAddCommGrp.homOfElem
         ((internalHomForgetActionIso J e 𝒢 ℱ hℋ).hom.hom.hom.hom x) m =
       (internalHomEvalTransport J e 𝒢 ℱ hℋ).app (SingleObj.star G) (x, m) := by
   let : e.functor.Braided := .ofChosenFiniteProducts _
   let EE := finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e
   let T₀ := (forgetFiniteLocallyConstantAbelianSheaf J).obj
     (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ)
-  let Z := (ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)
+  let Z := (CategoryTheory.ContinuousGAddCommGrp.forgetActionIsFinite G).obj (homTransport J e 𝒢 ℱ)
   let q' := mulRightGPairingEquiv _ (e.functor.mapCommGrp.obj (setCommGrp J 𝒢))
     (e.functor.mapCommGrp.obj (setCommGrp J ℱ))
-    (e.fullyFaithfulFunctor.mulRightEquiv T₀ (setCommGrp J 𝒢).X (setCommGrp J ℱ).X
+    ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor T₀ (setCommGrp J 𝒢).X (setCommGrp J ℱ).X
       ((mulRightPairingEquiv J T₀ 𝒢 ℱ).symm
         (internalHomPresheafPairingEquiv _ 𝒢.obj.obj ℱ.obj.obj
           ((fullyFaithfulSheafToPresheaf J (Type (max u v))).homEquiv
-            ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).fullyFaithfulι.homEquiv (𝟙 T₀))))))
+            ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).fullyFaithfulι.homEquiv (𝟙 T₀)))))))
   let f' : e.functor.obj T₀ ⟶ Z :=
     (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).fullyFaithfulι.preimage
-      ((ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj (EE.functor.obj ℱ).obj
+      ((CategoryTheory.ContinuousGAddCommGrp.homPairingEquiv (EE.functor.obj 𝒢).obj (EE.functor.obj ℱ).obj
         (e.functor.obj T₀).obj).symm q')
   have hθ : (internalHomForgetActionIso J e 𝒢 ℱ hℋ).hom = f' := by
     change e.functor.map (e.toAdjunction.homEquiv T₀ Z f') ≫ e.toAdjunction.counit.app Z = f'
     exact (e.toAdjunction.homEquiv_counit (g := e.toAdjunction.homEquiv T₀ Z f')).symm.trans
       (Equiv.symm_apply_apply _ f')
   exact congrArg (fun φ : e.functor.obj T₀ ⟶ Z ↦
-    ContinuousGAddCommGrp.homOfElem (φ.hom.hom.hom.hom x) m) hθ
+    CategoryTheory.ContinuousGAddCommGrp.homOfElem (φ.hom.hom.hom.hom x) m) hθ
 
 omit [IsTopologicalGroup G] in
 /-- **The transported evaluation pairing is additive in its first variable.** -/
@@ -639,26 +639,26 @@ lemma internalHomEvalTransport_add_left
     ((fullyFaithfulSheafToPresheaf J (Type (max u v))).homEquiv
       ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).fullyFaithfulι.homEquiv
         (𝟙 ((forgetFiniteLocallyConstantAbelianSheaf J).obj ℋ))))
-  let βD : {β : (setCommGrp J ℋ).X ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // IsMulRight β} :=
+  let βD : {β : (setCommGrp J ℋ).X ⊗ (setCommGrp J 𝒢).X ⟶ (setCommGrp J ℱ).X // CategoryTheory.IsMulRight β} :=
     (mulRightPairingEquiv J _ 𝒢 ℱ).symm p₀
-  have h₀ : IsMulLeft βD.val := by
+  have h₀ : CategoryTheory.IsMulLeft βD.val := by
     rw [isMulLeft_iff_mulRightPairingEquiv J 𝒢 ℱ ℋ βD]
     intro X a a' g
     rw [show mulRightPairingEquiv J (setCommGrp J ℋ).X 𝒢 ℱ βD = p₀ from
       Equiv.apply_symm_apply _ _]
     rfl
-  have h₁ : IsMulLeft (e.fullyFaithfulFunctor.mulRightEquiv _ (setCommGrp J 𝒢).X
-      (setCommGrp J ℱ).X βD).val :=
-    (Functor.isMulLeft_μ_comp_map_iff_of_faithful e.functor βD.val).mpr h₀
-  let βC := e.fullyFaithfulFunctor.mulRightEquiv _ (setCommGrp J 𝒢).X (setCommGrp J ℱ).X βD
-  have h₂ := (@Functor.isMulLeft_μ_comp_map_iff_of_faithful _ _ _ _ _ _
+  have h₁ : CategoryTheory.IsMulLeft ((CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor _ (setCommGrp J 𝒢).X
+      (setCommGrp J ℱ).X βD)).val :=
+    (CategoryTheory.Functor.isMulLeft_μ_comp_map_iff_of_faithful e.functor βD.val).mpr h₀
+  let βC := (CategoryTheory.Functor.FullyFaithful.mulRightEquiv e.fullyFaithfulFunctor _ (setCommGrp J 𝒢).X (setCommGrp J ℱ).X βD)
+  have h₂ := (@CategoryTheory.Functor.isMulLeft_μ_comp_map_iff_of_faithful _ _ _ _ _ _
     (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι
     (ιContinuousGSetIsFiniteMonoidal (G := G))
     (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).fullyFaithfulι.faithful _ _ _
     (e.functor.mapCommGrp.obj (setCommGrp J ℋ)).grp.toMonObj
     (e.functor.mapCommGrp.obj (setCommGrp J ℱ)).grp.toMonObj βC.val).mpr h₁
-  have h₃ := (@Functor.isMulLeft_μ_comp_map_iff_of_faithful _ _ _ _ _ _ (gsetPresheaf (G := G))
-    (gsetPresheafMonoidal (G := G)) gsetPresheafFullyFaithful.faithful _ _ _ _ _ _).mpr h₂
+  have h₃ := (@CategoryTheory.Functor.isMulLeft_μ_comp_map_iff_of_faithful _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G))
+    (gsetPresheafMonoidal (G := G)) CategoryTheory.gsetPresheafFullyFaithful.faithful _ _ _ _ _ _).mpr h₂
   exact (isMulLeft_gsetPresheaf_iff (e.functor.mapCommGrp.obj (setCommGrp J ℋ))
     (e.functor.mapCommGrp.obj (setCommGrp J 𝒢)) (e.functor.mapCommGrp.obj (setCommGrp J ℱ))
     (ιContinuousGSetIsFiniteMonoidal (G := G)) (gsetPresheafMonoidal (G := G)) _).mp h₃ t t' m
@@ -671,7 +671,7 @@ sent to the map `m ↦ ev(x, m)` given by evaluation
 noncomputable def internalHomTransportIso :
     (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj
         (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ) ≅ homTransport J e 𝒢 ℱ :=
-  ContinuousGAddCommGrp.isoOfForgetActionIsFiniteIso (internalHomForgetActionIso J e 𝒢 ℱ hℋ)
+  CategoryTheory.ContinuousGAddCommGrp.isoOfForgetActionIsFiniteIso (internalHomForgetActionIso J e 𝒢 ℱ hℋ)
     (fun x y ↦ AddMonoidHom.ext fun m ↦
       ((internalHomForgetActionIso_hom_apply J e 𝒢 ℱ hℋ (x + y) m).trans
         (internalHomEvalTransport_add_left J e 𝒢 ℱ hℋ x y m)).trans
@@ -684,7 +684,7 @@ lemma internalHomTransportIso_hom_apply
       (internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ)).obj.obj.obj.V)
     (m : ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj
       𝒢).obj.obj.obj.V) :
-    ContinuousGAddCommGrp.homOfElem
+    CategoryTheory.ContinuousGAddCommGrp.homOfElem
         ((internalHomTransportIso J e 𝒢 ℱ hℋ).hom.hom.hom.hom.hom x) m =
       (internalHomEvalTransport J e 𝒢 ℱ hℋ).app (SingleObj.star G) (x, m) :=
   internalHomForgetActionIso_hom_apply J e 𝒢 ℱ hℋ x m
@@ -749,46 +749,46 @@ lemma internalHomEvalTransport_naturality
     apply hΦ
     change Functor.LaxMonoidal.μ S _ _ ≫ S.map (Functor.LaxMonoidal.μ P.ι _ _ ≫ P.ι.map _) =
       Functor.LaxMonoidal.μ S _ _ ≫ S.map (Functor.LaxMonoidal.μ P.ι _ _ ≫ P.ι.map _)
-    rw [Functor.μ_comp_map_whiskerRight_comp, Functor.μ_comp_map_whiskerRight_comp,
-      Functor.μ_comp_map_whiskerLeft_comp, Functor.μ_comp_map_whiskerLeft_comp]
+    rw [CategoryTheory.Functor.μ_comp_map_whiskerRight_comp, CategoryTheory.Functor.μ_comp_map_whiskerRight_comp,
+      CategoryTheory.Functor.μ_comp_map_whiskerLeft_comp, CategoryTheory.Functor.μ_comp_map_whiskerLeft_comp]
     refine (congrArg (fun φ ↦ S.map (P.ι.map h) ▷ _ ≫ φ) hev').trans
       (Eq.trans ?_ (congrArg (fun φ ↦ _ ◁ S.map (P.ι.map k) ≫ φ) hev).symm)
     ext X ⟨α, g⟩
     rfl
   let Tr : ∀ {T A : P.FullSubcategory}, (T ⊗ A ⟶ (setCommGrp J ℱ).X) →
-      ((gsetPresheaf (G := G)).obj
+      ((CategoryTheory.gsetPresheaf (G := G)).obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι.obj (e.functor.obj T)) ⊗
-        (gsetPresheaf (G := G)).obj
+        (CategoryTheory.gsetPresheaf (G := G)).obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι.obj (e.functor.obj A)) ⟶
-        (gsetPresheaf (G := G)).obj
+        (CategoryTheory.gsetPresheaf (G := G)).obj
           ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι.obj
             (e.functor.obj (setCommGrp J ℱ).X))) :=
-    fun β ↦ @Functor.LaxMonoidal.μ _ _ _ _ _ _ (gsetPresheaf (G := G))
+    fun β ↦ @Functor.LaxMonoidal.μ _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G))
         (gsetPresheafMonoidal (G := G)).toLaxMonoidal _ _ ≫
-      (gsetPresheaf (G := G)).map (@Functor.LaxMonoidal.μ _ _ _ _ _ _
+      (CategoryTheory.gsetPresheaf (G := G)).map (@Functor.LaxMonoidal.μ _ _ _ _ _ _
           (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι
           (ιContinuousGSetIsFiniteMonoidal (G := G)).toLaxMonoidal _ _ ≫
         (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι.map
           (Functor.LaxMonoidal.μ e.functor _ _ ≫ e.functor.map β))
-  have hT : Tr (h ▷ _ ≫ evD') = (gsetPresheaf (G := G)).map
+  have hT : Tr (h ▷ _ ≫ evD') = (CategoryTheory.gsetPresheaf (G := G)).map
       ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι.map (e.functor.map h)) ▷ _ ≫
       Tr evD' := by
     change _ ≫ _ = _
-    rw [Functor.μ_comp_map_whiskerRight_comp e.functor,
-      @Functor.μ_comp_map_whiskerRight_comp _ _ _ _ _ _
+    rw [CategoryTheory.Functor.μ_comp_map_whiskerRight_comp e.functor,
+      @CategoryTheory.Functor.μ_comp_map_whiskerRight_comp _ _ _ _ _ _
         (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι
         (ιContinuousGSetIsFiniteMonoidal (G := G)),
-      @Functor.μ_comp_map_whiskerRight_comp _ _ _ _ _ _ (gsetPresheaf (G := G))
+      @CategoryTheory.Functor.μ_comp_map_whiskerRight_comp _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G))
         (gsetPresheafMonoidal (G := G))]
-  have hA : Tr (T₀ ◁ k ≫ evD) = _ ◁ (gsetPresheaf (G := G)).map
+  have hA : Tr (T₀ ◁ k ≫ evD) = _ ◁ (CategoryTheory.gsetPresheaf (G := G)).map
       ((AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι.map (e.functor.map k)) ≫
       Tr evD := by
     change _ ≫ _ = _
-    rw [Functor.μ_comp_map_whiskerLeft_comp e.functor,
-      @Functor.μ_comp_map_whiskerLeft_comp _ _ _ _ _ _
+    rw [CategoryTheory.Functor.μ_comp_map_whiskerLeft_comp e.functor,
+      @CategoryTheory.Functor.μ_comp_map_whiskerLeft_comp _ _ _ _ _ _
         (AlgebraicGeometry.ContinuousGSet.isFinite.{u', max u v} G).ι
         (ιContinuousGSetIsFiniteMonoidal (G := G)),
-      @Functor.μ_comp_map_whiskerLeft_comp _ _ _ _ _ _ (gsetPresheaf (G := G))
+      @CategoryTheory.Functor.μ_comp_map_whiskerLeft_comp _ _ _ _ _ _ (CategoryTheory.gsetPresheaf (G := G))
         (gsetPresheafMonoidal (G := G))]
   exact congrArg (fun φ ↦ φ.app (SingleObj.star G) (t, m))
     ((hT.symm.trans (congrArg Tr hD)).trans hA)
@@ -799,7 +799,7 @@ theorem internalHomTransportIso_naturality :
         (internalHomFiniteLocallyConstantMap J ℱ hℋ hℋ' w) ≫
         (internalHomTransportIso J e 𝒢' ℱ hℋ').hom =
       (internalHomTransportIso J e 𝒢 ℱ hℋ).hom ≫
-        ContinuousGAddCommGrp.homIsFiniteMap
+        CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap
           ((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.map w)
           (𝟙 _) := by
   apply ObjectProperty.hom_ext; apply ObjectProperty.hom_ext; apply ObjectProperty.hom_ext
@@ -811,7 +811,7 @@ theorem internalHomTransportIso_naturality :
 
 section Congr
 
-variable {M M' N : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory}
+variable {M M' N : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory}
 
 /-- **`ℋom(𝒢, ℱ) ≅ E⁻¹ Hom_ℤ(M, N)`** for `E 𝒢 ≅ M` and `E ℱ ≅ N`: the isomorphism
 `internalHomTransportIso` transported along the two given isomorphisms and the unit of `E`. -/
@@ -820,10 +820,10 @@ def internalHomTransportCongrIso
     (b : (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).functor.obj ℱ ≅ N) :
     internalHomFiniteLocallyConstant J 𝒢 ℱ hℋ ≅
       (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.obj
-        (ContinuousGAddCommGrp.homIsFinite M N) :=
+        (CategoryTheory.ContinuousGAddCommGrp.homIsFinite M N) :=
   (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).unitIso.app _ ≪≫
     (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.mapIso
-      (internalHomTransportIso J e 𝒢 ℱ hℋ ≪≫ ContinuousGAddCommGrp.homIsFiniteCongr a b)
+      (internalHomTransportIso J e 𝒢 ℱ hℋ ≪≫ CategoryTheory.ContinuousGAddCommGrp.homIsFiniteCongr a b)
 
 /-- **`internalHomTransportCongrIso` is natural in the first variable.** -/
 theorem internalHomTransportCongrIso_naturality
@@ -837,11 +837,11 @@ theorem internalHomTransportCongrIso_naturality
         (internalHomTransportCongrIso J e ℱ hℋ' a' b).hom =
       (internalHomTransportCongrIso J e ℱ hℋ a b).hom ≫
         (finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.map
-          (ContinuousGAddCommGrp.homIsFiniteMap v (𝟙 N)) := by
+          (CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap v (𝟙 N)) := by
   let E := finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e
   have h₁ := CommSq.mk (E.unitIso.hom.naturality (internalHomFiniteLocallyConstantMap J ℱ hℋ hℋ' w))
   have h₂ := CommSq.mk (internalHomTransportIso_naturality J e ℱ hℋ hℋ' w)
-  have h₃ := CommSq.mk (ContinuousGAddCommGrp.homIsFiniteMap_comp_homIsFiniteCongr a a' b _ v hv)
+  have h₃ := CommSq.mk (CategoryTheory.ContinuousGAddCommGrp.homIsFiniteMap_comp_homIsFiniteCongr a a' b _ v hv)
   exact (h₁.vert_comp ((h₂.vert_comp h₃).map E.inverse)).w
 
 end Congr

@@ -202,9 +202,9 @@ off the nilpotence of `Stacks.SectionRingProjQuasiCompact.exists_pow_eq_zero_of_
 theorem projBasicOpen_eq_bot_of_nvOpen_eq_bot [CompactSpace X]
     (hcov : Stacks.SectionRingProjMorphism.nvUnion L = ⊤) {d : ℕ} (hd : 1 ≤ d)
     (a : powSections L d) (ha : nvOpen L a = ⊥) :
-    Proj.basicOpen (grading L) (DirectSum.of (powSections L) d a) = ⊥ := by
+    Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) = ⊥ := by
   obtain ⟨k, hk1, hk⟩ := exists_pow_eq_zero_of_nvOpen_eq_bot L hcov hd a ha
-  rw [← Proj.basicOpen_pow (grading L) (DirectSum.of (powSections L) d a) k hk1, hk,
+  rw [← Proj.basicOpen_pow (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) d a) k hk1, hk,
     Proj.basicOpen_zero]
 
 /-! ### Stacks Tag 01Q0 -/
@@ -238,7 +238,7 @@ theorem denseRange_projHomOfCovers [CompactSpace X]
   rw [denseRange_iff_closure_range, ← Set.univ_subset_iff]
   intro y _
   by_contra hy
-  obtain ⟨Ω, hΩopen, hyΩ, hΩ⟩ : ∃ Ω : Set ↥(AlgebraicGeometry.Proj (grading L)), IsOpen Ω ∧ y ∈ Ω ∧
+  obtain ⟨Ω, hΩopen, hyΩ, hΩ⟩ : ∃ Ω : Set ↥(AlgebraicGeometry.Proj (AmpleFiniteAvoidance.grading L)), IsOpen Ω ∧ y ∈ Ω ∧
       Ω ∩ Set.range (Stacks.SectionRingProjMorphism.projHomOfCovers L hcov).base = ∅ := by
     refine ⟨(closure (Set.range
         (Stacks.SectionRingProjMorphism.projHomOfCovers L hcov).base))ᶜ,
@@ -247,13 +247,13 @@ theorem denseRange_projHomOfCovers [CompactSpace X]
     intro z hz
     exact hz.1 (subset_closure hz.2)
   obtain ⟨j, s, hj, hsmem, hys, hsΩ⟩ :=
-    Stacks.AlgebraicGeometry.ProjBasis.exists_pos_basicOpen_le (grading L)
+    Stacks.AlgebraicGeometry.ProjBasis.exists_pos_basicOpen_le (AmpleFiniteAvoidance.grading L)
       ⟨Ω, hΩopen⟩ hyΩ
   obtain ⟨a, rfl⟩ := Stacks.ExternalGrading.mem_summand_iff.mp hsmem
   have hempty : nvOpen L a = ⊥ := by
     refine TopologicalSpace.Opens.ext (Set.eq_empty_iff_forall_notMem.mpr fun z hz ↦ ?_)
     have hz' : z ∈ Stacks.SectionRingProjMorphism.projHomOfCovers L hcov
-        ⁻¹ᵁ Proj.basicOpen (grading L) (DirectSum.of (powSections L) j a) := by
+        ⁻¹ᵁ Proj.basicOpen (AmpleFiniteAvoidance.grading L) (DirectSum.of (powSections L) j a) := by
       rw [Stacks.SectionRingProjMorphism.projHomOfCovers_preimage_projBasicOpen L hcov a hj]
       exact hz
     have hmem : (Stacks.SectionRingProjMorphism.projHomOfCovers L hcov).base z ∈ Ω := hsΩ hz'

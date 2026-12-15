@@ -48,8 +48,9 @@ the sign `(-1)^p` appears only in the differential of the tensor product.
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CochainComplex CochainComplex.HomComplex MonoidalCategory TensorProduct
+open CategoryTheory _root_.CochainComplex CochainComplex.HomComplex MonoidalCategory TensorProduct
 
 variable {R : Type*} [CommRing R]
 
@@ -71,16 +72,16 @@ noncomputable def cochainCompMap (p q n : ℤ) (h : p + q = n) :
 /-- The degree-`n` component of the composition morphism, induced on the total complex by the maps
 `cochainCompMap` on the summands indexed by `(p, q)` with `p + q = n`. -/
 noncomputable def compFun (n : ℤ) :
-    (HomologicalComplex.tensorObj (HomComplexR R L M) (HomComplexR R K L)).X n
-      ⟶ (HomComplexR R K M).X n :=
+    (HomologicalComplex.tensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L)).X n
+      ⟶ (CochainComplex.HomComplexR R K M).X n :=
   HomologicalComplex.mapBifunctorDesc (fun p q (hpq : p + q = n) => cochainCompMap K L M p q n hpq)
 
 /-- The components `compFun` commute with the differentials of
 `tensorObj (HomComplexR R L M) (HomComplexR R K L)` and `HomComplexR R K M`. -/
 @[sga "4 XVII 1.1.10" "(iii), special case"]
 theorem compFun_comm (n n' : ℤ) :
-    compFun K L M n ≫ (HomComplexR R K M).d n n'
-      = (HomologicalComplex.tensorObj (HomComplexR R L M) (HomComplexR R K L)).d n n'
+    compFun K L M n ≫ (CochainComplex.HomComplexR R K M).d n n'
+      = (HomologicalComplex.tensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L)).d n n'
           ≫ compFun K L M n' := by
   apply HomologicalComplex.mapBifunctor.hom_ext
   intro p q hpq
@@ -100,20 +101,20 @@ theorem compFun_comm (n n' : ℤ) :
       HomologicalComplex.ι_mapBifunctorDesc, HomologicalComplex.ι_mapBifunctorDesc]
     refine ModuleCat.hom_ext (TensorProduct.ext' fun β γ => ?_)
     have hw₁ : (ModuleCat.Hom.hom (((curriedTensor (ModuleCat R)).map
-        ((HomComplexR R L M).d p (p+1))).app
-        ((HomComplexR R K L).X q))) (β ⊗ₜ[R] γ) = δ p (p+1) β ⊗ₜ[R] γ := by
+        ((CochainComplex.HomComplexR R L M).d p (p+1))).app
+        ((CochainComplex.HomComplexR R K L).X q))) (β ⊗ₜ[R] γ) = δ p (p+1) β ⊗ₜ[R] γ := by
       rw [curriedTensor_map_app]
-      exact ModuleCat.MonoidalCategory.whiskerRight_apply ((HomComplexR R L M).d p (p+1)) _ β γ
-    have hw₂ : (ModuleCat.Hom.hom (((curriedTensor (ModuleCat R)).obj ((HomComplexR R L M).X p)).map
-        ((HomComplexR R K L).d q (q+1)))) (β ⊗ₜ[R] γ) = β ⊗ₜ[R] δ q (q+1) γ := by
+      exact ModuleCat.MonoidalCategory.whiskerRight_apply ((CochainComplex.HomComplexR R L M).d p (p+1)) _ β γ
+    have hw₂ : (ModuleCat.Hom.hom (((curriedTensor (ModuleCat R)).obj ((CochainComplex.HomComplexR R L M).X p)).map
+        ((CochainComplex.HomComplexR R K L).d q (q+1)))) (β ⊗ₜ[R] γ) = β ⊗ₜ[R] δ q (q+1) γ := by
       rw [curriedTensor_obj_map]
-      exact ModuleCat.MonoidalCategory.whiskerLeft_apply _ ((HomComplexR R K L).d q (q+1)) β γ
+      exact ModuleCat.MonoidalCategory.whiskerLeft_apply _ ((CochainComplex.HomComplexR R K L).d q (q+1)) β γ
     simp only [ComplexShape.ε₁_def, ComplexShape.ε₂_def, ComplexShape.ε_up_ℤ, one_smul,
       ModuleCat.hom_comp, ModuleCat.hom_add, ModuleCat.hom_smul, LinearMap.comp_apply,
       LinearMap.add_apply, LinearMap.smul_apply, cochainCompMap, ModuleCat.hom_ofHom]
     exact δ_comp γ β (show q + p = n by omega) (q+1) (p+1) (n+1) (by omega) rfl rfl
-  · rw [(HomComplexR R K M).shape n n' hn,
-      (HomologicalComplex.tensorObj (HomComplexR R L M) (HomComplexR R K L)).shape n n' hn]
+  · rw [(CochainComplex.HomComplexR R K M).shape n n' hn,
+      (HomologicalComplex.tensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L)).shape n n' hn]
     simp
 
 /-- The composition morphism of complexes
@@ -121,16 +122,16 @@ theorem compFun_comm (n n' : ℤ) :
 `compFun`. -/
 @[sga "4 XVII 1.1.10" "(iii), special case"]
 noncomputable def compMor :
-    HomologicalComplex.tensorObj (HomComplexR R L M) (HomComplexR R K L) ⟶ HomComplexR R K M where
+    HomologicalComplex.tensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L) ⟶ CochainComplex.HomComplexR R K M where
   f n := compFun K L M n
   comm' n n' _ := compFun_comm K L M n n'
 
 /-- On the `(p, q)`-summand, the composition morphism `compMor` sends `β ⊗ₜ γ` to `γ.comp β`. -/
 theorem compMor_tmul (p q n : ℤ) (h : p + q = n) (β : Cochain L M p) (γ : Cochain K L q) :
-    (HomologicalComplex.ιTensorObj (HomComplexR R L M) (HomComplexR R K L) p q n h
+    (HomologicalComplex.ιTensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L) p q n h
         ≫ (compMor K L M).f n).hom (β ⊗ₜ[R] γ)
       = γ.comp β (by rw [add_comm]; exact h) := by
-  change ((HomologicalComplex.ιTensorObj (HomComplexR R L M) (HomComplexR R K L) p q n h
+  change ((HomologicalComplex.ιTensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L) p q n h
       ≫ compFun K L M n)).hom (β ⊗ₜ[R] γ) = _
   rw [compFun, HomologicalComplex.ι_mapBifunctorDesc]
   rfl
@@ -141,9 +142,10 @@ theorem compMor_tmul (p q n : ℤ) (h : p + q = n) (β : Cochain L M p) (γ : Co
 `β ⊗ₜ γ` to the composite cochain `γ.comp β`. -/
 @[stacks 0A8I, sga "4 XVII 1.1.10" "(iii), special case"]
 theorem composition_morphism_exists :
-    ∃ c : HomologicalComplex.tensorObj (HomComplexR R L M) (HomComplexR R K L) ⟶ HomComplexR R K M,
+    ∃ c : HomologicalComplex.tensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L) ⟶ CochainComplex.HomComplexR R K M,
       ∀ (p q n : ℤ) (h : p + q = n) (β : Cochain L M p) (γ : Cochain K L q),
-        (HomologicalComplex.ιTensorObj (HomComplexR R L M) (HomComplexR R K L) p q n h ≫ c.f n).hom
+        (HomologicalComplex.ιTensorObj (CochainComplex.HomComplexR R L M) (CochainComplex.HomComplexR R K L) p q n h ≫ c.f n).hom
             (β ⊗ₜ[R] γ)
           = γ.comp β (by rw [add_comm]; exact h) :=
   ⟨compMor K L M, fun p q n h β γ => compMor_tmul K L M p q n h β γ⟩
+end Stacks

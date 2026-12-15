@@ -43,6 +43,7 @@ Mathlib knows that weakly étale morphisms are multiplicative, but the parent
 * [Stacks Project, Tag 098K](https://stacks.math.columbia.edu/tag/098K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -50,20 +51,21 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Weakly étale morphisms are stable under composition. -/
 instance weaklyEtale_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition
-      (@WeaklyEtale : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- Composition with a weakly étale morphism on small pro-étale sites. -/
-def proetalePostcompose {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
+def proetalePostcompose {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     U.ProEt ⥤ X.ProEt :=
-  MorphismProperty.Over.map (P := (@WeaklyEtale : MorphismProperty Scheme.{u}))
-    ⊤ (inferInstance : WeaklyEtale j)
+  MorphismProperty.Over.map (P := (@AlgebraicGeometry.WeaklyEtale : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    ⊤ (inferInstance : AlgebraicGeometry.WeaklyEtale j)
 
-variable {X : Scheme.{u}} (j : X.ProEt)
+variable {X : AlgebraicGeometry.Scheme.{u}} (j : X.ProEt)
 
 /-- The canonical equivalence between the site of a weakly étale `U ⟶ X`
 and the localization of the site of `X` at `U`. -/
@@ -78,34 +80,34 @@ noncomputable def localizationEquivalence : j.left.ProEt ≌ Over j := by
         · simp }
   let Gobj : Over j → j.left.ProEt := fun V => by
     have hcomp : V.hom.left ≫ j.hom = V.left.hom := V.hom.w
-    letI : WeaklyEtale (V.hom.left ≫ j.hom) := by rw [hcomp]; exact V.left.prop
-    letI : WeaklyEtale j.hom := j.prop
-    letI : WeaklyEtale V.hom.left := WeaklyEtale.of_comp V.hom.left j.hom
-    exact Scheme.ProEt.mk V.hom.left
+    letI : AlgebraicGeometry.WeaklyEtale (V.hom.left ≫ j.hom) := by rw [hcomp]; exact V.left.prop
+    letI : AlgebraicGeometry.WeaklyEtale j.hom := j.prop
+    letI : AlgebraicGeometry.WeaklyEtale V.hom.left := AlgebraicGeometry.WeaklyEtale.of_comp V.hom.left j.hom
+    exact AlgebraicGeometry.Scheme.ProEt.mk V.hom.left
   let G : Over j ⥤ j.left.ProEt := {
     obj := Gobj
     map := fun {V W} f => by
-      apply (Scheme.ProEt.forgetFullyFaithful j.left).preimage
+      apply (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful j.left).preimage
       refine Over.homMk f.left.left ?_
       change f.left.left ≫ W.hom.left = V.hom.left
       exact congrArg (fun g : V.left ⟶ j => g.left) f.w
     map_id := by
       intro V
-      apply (Scheme.ProEt.forgetFullyFaithful j.left).map_injective
+      apply (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful j.left).map_injective
       apply (Over.forget j.left).map_injective
       rfl
     map_comp := by
       intro V W Z f g
-      apply (Scheme.ProEt.forgetFullyFaithful j.left).map_injective
+      apply (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful j.left).map_injective
       apply (Over.forget j.left).map_injective
       rfl }
   let counit : ∀ V : Over j, (G ⋙ F).obj V ≅ V := fun V => by
-    let eOver : (Scheme.ProEt.forget X).obj (((G ⋙ F).obj V).left) ≅
-        (Scheme.ProEt.forget X).obj V.left :=
+    let eOver : (AlgebraicGeometry.Scheme.ProEt.forget X).obj (((G ⋙ F).obj V).left) ≅
+        (AlgebraicGeometry.Scheme.ProEt.forget X).obj V.left :=
       Over.isoMk (Iso.refl V.left.left) V.hom.w.symm
-    let e := (Scheme.ProEt.forgetFullyFaithful X).preimageIso eOver
+    let e := (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).preimageIso eOver
     exact Over.isoMk e (by
-      apply (Scheme.ProEt.forgetFullyFaithful X).map_injective
+      apply (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective
       apply (Over.forget X).map_injective
       rfl)
   exact {
@@ -169,18 +171,18 @@ lemma localizationEquivalence_forget :
 /-- The canonical equivalence identifies pro-étale coverings in the
 localization with pro-étale coverings over `U`. -/
 lemma localizationEquivalence_inducedTopology :
-    Scheme.ProEt.topology j.left =
+    AlgebraicGeometry.Scheme.ProEt.topology j.left =
       (localizationEquivalence j).functor.inducedTopology
-        ((Scheme.ProEt.topology X).over j) := by
+        ((AlgebraicGeometry.Scheme.ProEt.topology X).over j) := by
   let e := localizationEquivalence j
-  have hS (S : Scheme.{u}) : Scheme.ProEt.topology S =
-      (Scheme.ProEt.forget S).restrictedTopology (Scheme.proetaleTopology.over S) := by
-    rw [Scheme.ProEt.topology, Scheme.ProEt.precoverage]
+  have hS (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.ProEt.topology S =
+      (AlgebraicGeometry.Scheme.ProEt.forget S).restrictedTopology (AlgebraicGeometry.Scheme.proetaleTopology.over S) := by
+    rw [AlgebraicGeometry.Scheme.ProEt.topology, AlgebraicGeometry.Scheme.ProEt.precoverage]
     exact MorphismProperty.toGrothendieck_comap_forget_eq_restrictedTopology
-      Scheme.proetalePrecoverage Scheme.proetalePrecoverage_le_precoverage_weaklyEtale
-  have hcomp : e.functor ⋙ Over.forget j ⋙ Scheme.ProEt.forget X ⋙ Over.forget X =
-      Scheme.ProEt.forget j.left ⋙ Over.forget j.left :=
-    congrArg (· ⋙ Scheme.ProEt.forget X ⋙ Over.forget X) (localizationEquivalence_forget j)
+      AlgebraicGeometry.Scheme.proetalePrecoverage AlgebraicGeometry.Scheme.proetalePrecoverage_le_precoverage_weaklyEtale
+  have hcomp : e.functor ⋙ Over.forget j ⋙ AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X =
+      AlgebraicGeometry.Scheme.ProEt.forget j.left ⋙ Over.forget j.left :=
+    congrArg (· ⋙ AlgebraicGeometry.Scheme.ProEt.forget X ⋙ Over.forget X) (localizationEquivalence_forget j)
   ext V S
   rw [hS j.left, Functor.mem_restrictedTopology_iff,
     Functor.mem_inducedTopology_iff_of_isCoverDense]
@@ -189,15 +191,15 @@ lemma localizationEquivalence_inducedTopology :
   conv_lhs => rw [GrothendieckTopology.mem_over_iff]
   conv_rhs => rw [GrothendieckTopology.mem_over_iff]
   have hsieve :
-      Sieve.overEquiv ((Scheme.ProEt.forget j.left).obj V)
-          (S.functorPushforward (Scheme.ProEt.forget j.left)) =
-        Sieve.overEquiv ((Scheme.ProEt.forget X).obj (e.functor.obj V).left)
+      Sieve.overEquiv ((AlgebraicGeometry.Scheme.ProEt.forget j.left).obj V)
+          (S.functorPushforward (AlgebraicGeometry.Scheme.ProEt.forget j.left)) =
+        Sieve.overEquiv ((AlgebraicGeometry.Scheme.ProEt.forget X).obj (e.functor.obj V).left)
           ((Sieve.overEquiv (e.functor.obj V) (S.functorPushforward e.functor)).functorPushforward
-            (Scheme.ProEt.forget X)) := by
+            (AlgebraicGeometry.Scheme.ProEt.forget X)) := by
     change Sieve.functorPushforward (Over.forget j.left)
-        (S.functorPushforward (Scheme.ProEt.forget j.left)) =
+        (S.functorPushforward (AlgebraicGeometry.Scheme.ProEt.forget j.left)) =
       Sieve.functorPushforward (Over.forget X)
-        (Sieve.functorPushforward (Scheme.ProEt.forget X)
+        (Sieve.functorPushforward (AlgebraicGeometry.Scheme.ProEt.forget X)
           (Sieve.functorPushforward (Over.forget j) (S.functorPushforward e.functor)))
     simp only [← Sieve.functorPushforward_comp]
     cases hcomp
@@ -207,22 +209,23 @@ lemma localizationEquivalence_inducedTopology :
 
 /-- Composition with a weakly étale morphism is continuous for the small
 pro-étale topologies. -/
-theorem proetalePostcompose_isContinuous {U X : Scheme.{u}}
-    (j : U ⟶ X) [WeaklyEtale j] :
+theorem proetalePostcompose_isContinuous {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     (proetalePostcompose j).IsContinuous
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) := by
-  let e := localizationEquivalence (Scheme.ProEt.mk j)
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) := by
+  let e := localizationEquivalence (AlgebraicGeometry.Scheme.ProEt.mk j)
   have : e.functor.IsContinuous
-      (Scheme.ProEt.topology U)
-      ((Scheme.ProEt.topology X).over (Scheme.ProEt.mk j)) := by
-    change (localizationEquivalence (Scheme.ProEt.mk j)).functor.IsContinuous
-      (Scheme.ProEt.topology (Scheme.ProEt.mk j).left) _
+      (AlgebraicGeometry.Scheme.ProEt.topology U)
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).over (AlgebraicGeometry.Scheme.ProEt.mk j)) := by
+    change (localizationEquivalence (AlgebraicGeometry.Scheme.ProEt.mk j)).functor.IsContinuous
+      (AlgebraicGeometry.Scheme.ProEt.topology (AlgebraicGeometry.Scheme.ProEt.mk j).left) _
     rw [localizationEquivalence_inducedTopology]
     infer_instance
-  exact Functor.isContinuous_comp e.functor (Over.forget (Scheme.ProEt.mk j))
-    (Scheme.ProEt.topology U) ((Scheme.ProEt.topology X).over (Scheme.ProEt.mk j))
-    (Scheme.ProEt.topology X)
+  exact Functor.isContinuous_comp e.functor (Over.forget (AlgebraicGeometry.Scheme.ProEt.mk j))
+    (AlgebraicGeometry.Scheme.ProEt.topology U) ((AlgebraicGeometry.Scheme.ProEt.topology X).over (AlgebraicGeometry.Scheme.ProEt.mk j))
+    (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

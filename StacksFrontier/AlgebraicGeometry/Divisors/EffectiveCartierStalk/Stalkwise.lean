@@ -159,9 +159,9 @@ section Stalk
 /-- The stalk ideal at `x` consists of non-units exactly when `x` lies in the support of the
 ideal sheaf. -/
 theorem stalk_le_maximalIdeal_iff_mem_support {X : Scheme.{u}} (I : X.IdealSheafData) (x : X) :
-    IdealSheafData.stalk I x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) ↔
+    AlgebraicGeometry.IdealSheafData.stalk I x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) ↔
       x ∈ I.support := by
-  simp only [IdealSheafData.stalk, iSup_le_iff]
+  simp only [AlgebraicGeometry.IdealSheafData.stalk, iSup_le_iff]
   refine ⟨fun h ↦ ?_, fun h U hx ↦ ?_⟩
   · rw [Scheme.IdealSheafData.mem_support_iff]
     intro U
@@ -182,7 +182,7 @@ theorem stalk_le_maximalIdeal_iff_mem_support {X : Scheme.{u}} (I : X.IdealSheaf
 /-- The stalk ideal at `x` is the unit ideal exactly when `x` lies outside the support of the
 ideal sheaf. -/
 theorem stalk_eq_top_iff_notMem_support {X : Scheme.{u}} (I : X.IdealSheafData) (x : X) :
-    IdealSheafData.stalk I x = ⊤ ↔ x ∉ I.support := by
+    AlgebraicGeometry.IdealSheafData.stalk I x = ⊤ ↔ x ∉ I.support := by
   rw [← stalk_le_maximalIdeal_iff_mem_support]
   refine ⟨fun h hle ↦ ?_, Not.imp_symm IsLocalRing.le_maximalIdeal⟩
   exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top (top_le_iff.mp (h ▸ hle))
@@ -202,7 +202,7 @@ finitely generated there, so finitely many denominators clear at once and the id
 principal on a basic open neighbourhood. -/
 theorem exists_affineOpens_isPrincipal_of_stalk_isPrincipal {X : Scheme.{u}}
     [IsLocallyNoetherian X] (I : X.IdealSheafData) (x : X)
-    (hstalk : (IdealSheafData.stalk I x).IsPrincipal) :
+    (hstalk : (AlgebraicGeometry.IdealSheafData.stalk I x).IsPrincipal) :
     ∃ U : X.affineOpens, x ∈ (U : Set X) ∧ (I.ideal U).IsPrincipal := by
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (Set.mem_univ x)
   let V : X.affineOpens := ⟨U, hU⟩
@@ -255,7 +255,7 @@ conclusion to an effective Cartier divisor when the stalk generators are nonzero
 @[stacks 0AG8]
 theorem isLocallyPrincipal_of_stalk_isPrincipal {X : Scheme.{u}} [IsLocallyNoetherian X]
     (I : X.IdealSheafData)
-    (hI : ∀ x : X, x ∈ I.support → (IdealSheafData.stalk I x).IsPrincipal) :
+    (hI : ∀ x : X, x ∈ I.support → (AlgebraicGeometry.IdealSheafData.stalk I x).IsPrincipal) :
     IsLocallyPrincipal I := fun x =>
   exists_affineOpens_isPrincipal_of_stalk_isPrincipal I x <| by
     by_cases hx : x ∈ I.support

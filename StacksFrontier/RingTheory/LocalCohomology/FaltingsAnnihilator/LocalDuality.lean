@@ -24,14 +24,14 @@ universe u v w
 
 namespace Stacks.LocalCohomology
 
-open CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 private noncomputable def homologyExtEquiv
     {A : Type u} [CommRing A]
     (K : DerivedCategory (ModuleCat.{u} A))
     (hK : StacksDraft.InjectiveDimension.HasFiniteInjectiveDimension K)
     (L : CochainComplex (ModuleCat.{u} A) ℤ) (i : ℤ) :
-    DerivedCategory.Ext (DerivedCategory.Q.obj L) K i ≃ₗ[A]
+    CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K i ≃ₗ[A]
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
         ((Dualizing.dualizingDerivedHomFunctor.{u, u} A K).obj
           (.op (DerivedCategory.Q.obj L))) : Type (u)) := by
@@ -111,7 +111,7 @@ private noncomputable def homologyExtEquiv
       (CochainComplex.IsKInjective.Qh_map_bijective (qUL.obj L') (I'⟦i⟧))).trans
       (CategoryTheory.Iso.homCongr eLQh eIQh)
   let eExtUL : CochainComplex.HomComplex.CohomologyClass L' I' i ≃
-      DerivedCategory.Ext (DerivedCategory.Q.obj L') (DerivedCategory.Q.obj I') i :=
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L') (DerivedCategory.Q.obj I') i :=
     (CochainComplex.HomComplex.CohomologyClass.homAddEquiv
       (K := L') (L := I') (n := i)).toEquiv.trans eQhUL
   letI : eMod.functor.mapDerivedCategory.CommShift ℤ := inferInstance
@@ -126,13 +126,13 @@ private noncomputable def homologyExtEquiv
       (DerivedCategory.Q.obj I') ≪≫
     (shiftFunctor (DerivedCategory (ModuleCat.{u} A)) i).mapIso eKI
   let eExt : CochainComplex.HomComplex.CohomologyClass L' I' i ≃
-      DerivedCategory.Ext (DerivedCategory.Q.obj L) K i :=
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K i :=
     eExtUL.trans <|
       (Functor.FullyFaithful.homEquiv (F := eDer.functor)
         (hF := eDer.fullyFaithfulFunctor)).trans
         (CategoryTheory.Iso.homCongr eL eShift)
   let eExtAdd : CochainComplex.HomComplex.CohomologyClass L' I' i ≃+
-      DerivedCategory.Ext (DerivedCategory.Q.obj L) K i := by
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K i := by
     let eQhIsoAdd : _ ≃+ _ := by
       let φ : _ →+ _ := {
         toFun := fun f => eLQh.inv ≫ f ≫ eIQh.hom
@@ -266,10 +266,10 @@ private noncomputable def homologyExtEquiv
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
         (d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), K)) : Type (u)) :=
     eHCLinear.symm.trans eHUL
-  letI : Module (ULift.{u} A) (DerivedCategory.Ext (DerivedCategory.Q.obj L) K i) :=
+  letI : Module (ULift.{u} A) (CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K i) :=
     Module.compHom _ (ULift.ringEquiv.toRingHom)
   let eExtLin : CochainComplex.HomComplex.CohomologyClass L' I' i ≃ₗ[ULift.{u} A]
-      DerivedCategory.Ext (DerivedCategory.Q.obj L) K i :=
+      CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K i :=
     eExtAdd.toLinearEquiv (by
       intro r f
       have hsClass :
@@ -287,7 +287,7 @@ private noncomputable def homologyExtEquiv
       dsimp [eQhUL]
       simp [Functor.map_smul, Linear.comp_smul, Linear.smul_comp]
       rfl)
-  let eLinearUL : DerivedCategory.Ext (DerivedCategory.Q.obj L) K i ≃ₗ[ULift.{u} A]
+  let eLinearUL : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) K i ≃ₗ[ULift.{u} A]
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
         (d.hom.obj (Opposite.op (DerivedCategory.Q.obj L), K)) : Type (u)) :=
     eExtLin.symm.trans eCoh
@@ -299,7 +299,7 @@ private noncomputable def extDualCohomologyLinearEquiv
     {A : Type u} [CommRing A]
     (K ω : DerivedCategory (ModuleCat.{u} A))
     (hω : StacksDraft.InjectiveDimension.HasFiniteInjectiveDimension ω) (i : ℤ) :
-    DerivedCategory.Ext K ω i ≃ₗ[A]
+    CategoryTheory.DerivedCategory.Ext K ω i ≃ₗ[A]
       (DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
         ((Dualizing.dualizingDerivedHomFunctor.{u, u} A ω).obj (.op K)) := by
   let L := DerivedCategory.Q.objPreimage K
@@ -315,10 +315,10 @@ private theorem finite_ext_of_isDualizingComplex
     (K : DerivedCategory (ModuleCat.{u} A))
     (hK : ∀ j : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj K))
-    (i : ℤ) : Module.Finite A (DerivedCategory.Ext K ω i) := by
+    (i : ℤ) : Module.Finite A (CategoryTheory.DerivedCategory.Ext K ω i) := by
   let L := DerivedCategory.Q.objPreimage K
   let e : DerivedCategory.Q.obj L ≅ K := DerivedCategory.Q.objObjPreimageIso K
-  let φ : DerivedCategory.Ext K ω i ≃ₗ[A] DerivedCategory.Ext (DerivedCategory.Q.obj L) ω i :=
+  let φ : CategoryTheory.DerivedCategory.Ext K ω i ≃ₗ[A] CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L) ω i :=
     CategoryTheory.Linear.homCongr A e.symm (Iso.refl _)
   have hL : ∀ j : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) j).obj
@@ -347,7 +347,7 @@ theorem nonempty_adicCompletion_ext_linearEquiv_matlisDual_localCohomology
       (ModuleCat.of A (IsLocalRing.ResidueField A)) ⟶ E)
     [Mono e] (he : Module.IsInjectiveHull e) (i : ℤ) :
     Nonempty
-      (AdicCompletion (maximalIdeal A) (DerivedCategory.Ext K ω (-i)) ≃ₗ[A]
+      (AdicCompletion (maximalIdeal A) (CategoryTheory.DerivedCategory.Ext K ω (-i)) ≃ₗ[A]
         (localCohomologyWithSupportIn
           A (PrimeSpectrum.zeroLocus (maximalIdeal A : Set A)) K i →ₗ[A] E)) := by
   have : Injective E := he.1
@@ -386,7 +386,7 @@ theorem nonempty_adicCompletion_ext_linearEquiv_matlisDual_localCohomologyPlus
       (ModuleCat.of A (IsLocalRing.ResidueField A)) ⟶ E)
     [Mono e] (he : Module.IsInjectiveHull e) (i : ℤ) :
     Nonempty
-      (AdicCompletion (maximalIdeal A) (DerivedCategory.Ext K.obj ω (-i)) ≃ₗ[A]
+      (AdicCompletion (maximalIdeal A) (CategoryTheory.DerivedCategory.Ext K.obj ω (-i)) ≃ₗ[A]
         (localCohomologyWithSupportInPlus
           A (PrimeSpectrum.zeroLocus (maximalIdeal A : Set A)) K i →ₗ[A] E)) := by
   obtain ⟨φ⟩ := nonempty_adicCompletion_ext_linearEquiv_matlisDual_localCohomology
@@ -405,7 +405,7 @@ private theorem annihilator_ext_eq_localCohomology
     (e : (ModuleCat.uliftFunctor.{u} A).obj
       (ModuleCat.of A (IsLocalRing.ResidueField A)) ⟶ E)
     [Mono e] (he : Module.IsInjectiveHull e) (i : ℤ) :
-    Module.annihilator A (DerivedCategory.Ext K ω (-i)) =
+    Module.annihilator A (CategoryTheory.DerivedCategory.Ext K ω (-i)) =
       Module.annihilator A
         (localCohomologyWithSupportIn
           A (PrimeSpectrum.zeroLocus (maximalIdeal A : Set A)) K i) := by
@@ -427,7 +427,7 @@ private theorem annihilator_ext_eq_localCohomologyPlus
     (e : (ModuleCat.uliftFunctor.{u} A).obj
       (ModuleCat.of A (IsLocalRing.ResidueField A)) ⟶ E)
     [Mono e] (he : Module.IsInjectiveHull e) (i : ℤ) :
-    Module.annihilator A (DerivedCategory.Ext K.obj ω (-i)) =
+    Module.annihilator A (CategoryTheory.DerivedCategory.Ext K.obj ω (-i)) =
       Module.annihilator A
         (localCohomologyWithSupportInPlus
           A (PrimeSpectrum.zeroLocus (maximalIdeal A : Set A)) K i) :=
@@ -643,7 +643,7 @@ private noncomputable def localizedDualCohomologyLinearEquiv
     LocalizedModule q.asIdeal.primeCompl
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
         ((Dualizing.dualizingDerivedHomFunctor.{u, u} A ω).obj (.op K.obj))) ≃ₗ[B]
-      DerivedCategory.Ext (localizedComplex.{u, u} q K).obj
+      CategoryTheory.DerivedCategory.Ext (localizedComplex.{u, u} q K).obj
         ((ModuleCat.extendScalars.{u, u, u} (algebraMap A B)).mapDerivedCategory.obj ω) i := by
   let B := Localization.AtPrime q.asIdeal
   have : IsNoetherianRing B := IsLocalization.isNoetherianRing q.asIdeal.primeCompl B inferInstance
@@ -668,7 +668,7 @@ private noncomputable def localizedDualCohomologyLinearEquiv
 private noncomputable def extShiftLinearEquiv
     {B : Type u} [CommRing B] (X ω ω' : DerivedCategory (ModuleCat.{u} B)) (e : ω ≅ ω')
     (δ n i : ℤ) (h : -δ + -i = n) :
-    DerivedCategory.Ext X ω n ≃ₗ[B] DerivedCategory.Ext X (ω'⟦-δ⟧) (-i) :=
+    CategoryTheory.DerivedCategory.Ext X ω n ≃ₗ[B] CategoryTheory.DerivedCategory.Ext X (ω'⟦-δ⟧) (-i) :=
   CategoryTheory.Linear.homCongr B (Iso.refl _)
     ((shiftFunctor (DerivedCategory (ModuleCat.{u} B)) n).mapIso e ≪≫
       (shiftFunctorAdd' (DerivedCategory (ModuleCat.{u} B)) (-δ) (-i) n h).app ω')

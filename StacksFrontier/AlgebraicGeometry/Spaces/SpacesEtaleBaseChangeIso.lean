@@ -45,15 +45,17 @@ is cartesian by `CategoryTheory.IsPullback.of_horiz_isIso`.
 * [Stacks Project, Tag 05ZH](https://stacks.math.columbia.edu/tag/05ZH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space étale over `X` is étale over `Y` along an isomorphism `f : X ⟶ Y`.**
 Its structure morphism to `Y` is the composite of its structure morphism to `X` with `f`, and an
@@ -98,3 +100,4 @@ theorem isEquivalence_spacesBaseChange_of_isIso {X Y : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

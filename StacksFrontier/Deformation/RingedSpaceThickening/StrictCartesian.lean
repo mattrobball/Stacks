@@ -40,9 +40,10 @@ and `exists_factorization_of_comp_idealι_eq_zero` then factors `g` through `i`.
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -107,3 +108,4 @@ end MorphismOfThickenings
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

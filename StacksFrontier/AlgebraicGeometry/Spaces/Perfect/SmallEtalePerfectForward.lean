@@ -102,30 +102,32 @@ pinned to `RingedSite.{0, 0, 0}`.
 * [Stacks Project, Tag 08HG](https://stacks.math.columbia.edu/tag/08HG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
 
 /-- **Clause (1) of Stacks 08HG**: the object `E` of `D(𝒪_S)` is perfect, in the sense of
 Stacks 08G5 on the small Zariski ringed site of `S`. -/
 public abbrev IsPerfectZariski
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) :
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))) :
     Prop :=
-  S.zariskiRingedSite.IsPerfect E
+  (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPerfect E
 
 /-- **Clause (2) of Stacks 08HG**: the pullback `ε^*E` of `E` along the morphism of ringed sites
 `ε : (S_étale, 𝒪) ⟶ (S_Zar, 𝒪_S)` of Stacks 08H7 is perfect on the small étale site of `S`.
@@ -137,10 +139,10 @@ defines a pullback on complexes of modules", and it is the reading of `ε^*` tha
 Stacks 08HE also takes. -/
 public abbrev IsPerfectSmallEtale
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) :
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))) :
     Prop :=
   let associated :
-      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) ⥤
+      SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) ⥤
         SheafOfModules.{u} (structureSheaf B S hS) := associatedModuleOfSheaf B S hS
   letI : associated.Additive := additive_associatedModuleOfSheaf B S hS
   letI : PreservesFiniteLimits associated := preservesFiniteLimits_associatedModuleOfSheaf B S hS
@@ -172,7 +174,7 @@ of Stacks 03DV (`associatedModuleOverIso`), the unit comparison, and the coverin
   Stacks 08HE does not exist in this tree."]
 public theorem perfectToAssociatedModule_of_slice_exact
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
     (hE : IsPerfectZariski S E) :
     IsPerfectSmallEtale B S hS E := by
   let G : ∀ V : S.Opens, _ := fun V => SheafOfModules.pullback.{u} (sliceStructureMap B S hS V)
@@ -180,7 +182,7 @@ public theorem perfectToAssociatedModule_of_slice_exact
     fun V => asIso (SheafOfModules.pullbackObjUnitToUnit.{u} (sliceStructureMap B S hS V))
   exact RingedSite.isPerfect_mapDerivedCategory_of_hypotheses
     (X := smallEtaleRingedSite B S hS)
-    (Y := S.zariskiRingedSite)
+    (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S))
     (opensToSmallEtale B S hS) (associatedModuleOfSheaf B S hS)
     G
     (additive_associatedModuleOfSheaf B S hS)
@@ -198,3 +200,4 @@ public theorem perfectToAssociatedModule_of_slice_exact
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -61,18 +61,20 @@ the site, and `AlgebraicGeometry.Space.Modules` leaves that universe free.
 * [Stacks Project, Tag 0A4K](https://stacks.math.columbia.edu/tag/0A4K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheaves of abelian groups on the small étale site of a presheaf on the big fppf category
 over `S` have enough injectives: the site is essentially small, so its category of abelian
 sheaves is a Grothendieck abelian category. -/
-instance smallEtaleAbelianSheaf_enoughInjectives (B : BigFppfSite.{u}) (S : Scheme.{u})
+instance smallEtaleAbelianSheaf_enoughInjectives (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     EnoughInjectives (Sheaf (SmallEtale.topology B S hS F) Ab.{u + 1}) := by
   let : EssentiallySmall.{u + 1} (SmallEtale B S hS F) := inferInstance
@@ -83,9 +85,9 @@ instance smallEtaleAbelianSheaf_enoughInjectives (B : BigFppfSite.{u}) (S : Sche
   exact IsGrothendieckAbelian.enoughInjectives
 
 variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 /-- The canonical action of the base ring on global functions of an algebraic space over
 `Spec A`: a scalar is sent to the family of its pullbacks along the structure morphisms of
@@ -94,26 +96,26 @@ morphism over `Spec A`. -/
 def baseRingHom :
     A →+* Stacks.Cohomology.SiteModules.GlobalSectionRing
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) where
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)) where
   toFun a := ⟨(fun U =>
-    (((Scheme.ΓSpecIso (.of A)).inv ≫
-      Scheme.Γ.map ((B.inclusion.map
-        ((SmallEtale.toOver B (Spec (.of A)) hA X).obj U.unop).hom).op)).hom a)),
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
+      AlgebraicGeometry.Scheme.Γ.map ((B.inclusion.map
+        ((SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X).obj U.unop).hom).op)).hom a)),
     by
       intro U V g
-      let T := SmallEtale.toOver B (Spec (.of A)) hA X
+      let T := SmallEtale.toOver B (AlgebraicGeometry.Spec (.of A)) hA X
       have hw :
           B.inclusion.map (T.map g.unop).left ≫
               B.inclusion.map (T.obj U.unop).hom =
             B.inclusion.map (T.obj V.unop).hom := by
         simpa only [← Functor.map_comp] using
           congrArg B.inclusion.map (Over.w (T.map g.unop))
-      change (((Scheme.ΓSpecIso (.of A)).inv ≫
+      change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
         (B.inclusion.map (T.obj U.unop).hom).appTop ≫
         (B.inclusion.map (T.map g.unop).left).appTop).hom a) =
-        (((Scheme.ΓSpecIso (.of A)).inv ≫
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
           (B.inclusion.map (T.obj V.unop).hom).appTop).hom a)
-      rw [← Scheme.Hom.comp_appTop, hw]⟩
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hw]⟩
   map_one' := Subtype.ext <| funext fun _ => RingHom.map_one _
   map_mul' a b := Subtype.ext <| funext fun _ => RingHom.map_mul _ a b
   map_zero' := Subtype.ext <| funext fun _ => RingHom.map_zero _
@@ -121,13 +123,14 @@ def baseRingHom :
 
 /-- Cohomology of an `𝒪_X`-module on the small étale ringed site of an algebraic space over
 `Spec A`, regarded as an `A`-module along `AlgebraicGeometry.Space.baseRingHom`. -/
-abbrev cohomologyOverBase (M : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX) (i : ℕ) :
+abbrev cohomologyOverBase (M : Modules.{u, max (u + 1) w} B (AlgebraicGeometry.Spec (.of A)) hA X hX) (i : ℕ) :
     ModuleCat.{max (u + 1) w} A :=
   (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
     ((Stacks.Cohomology.SiteModules.globalModuleCohomology.{u + 1, u, u, max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) i).obj M)
+        (smallEtaleRingedSite B (AlgebraicGeometry.Spec (.of A)) hA X hX).O)) i).obj M)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

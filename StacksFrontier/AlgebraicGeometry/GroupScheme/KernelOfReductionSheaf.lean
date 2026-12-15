@@ -37,9 +37,10 @@ because the difference is (`AlgebraicGeometry.Scheme.Hom.stalkDiff_comp`). Addit
 `AlgebraicGeometry.GrpObj.stalkDiff_mul`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite MonoidalCategory
   CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -80,20 +81,20 @@ private theorem pointsSheafHom_map {T T' : BigFppfOver B S hS} (f : T' ⟶ T)
 
 private theorem mem_ker_pointsSheaf_iff (T : BigFppfOver B S hS)
     (a : (pointsSheaf B S hS G hG).obj.obj (op T)) :
-    a ∈ (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T)).hom.ker ↔
-      (Over.post B.inclusion).map (Sheaf.baseChangeFst z T) ≫ pointsSheafHom B hS G hG a = 1 := by
+    a ∈ (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T)).hom.ker ↔
+      (Over.post B.inclusion).map (CategoryTheory.Sheaf.baseChangeFst z T) ≫ pointsSheafHom B hS G hG a = 1 := by
   have e : pointsSheafSection B hS G hG
-      ((Over.post B.inclusion).map (Sheaf.baseChangeFst z T) ≫ pointsSheafHom B hS G hG a) =
-      ((pointsSheaf B S hS G hG).obj.map (Sheaf.baseChangeFst z T).op).hom a := rfl
-  rw [AddMonoidHom.mem_ker, Sheaf.toBaseChangePushforward_hom_app]
+      ((Over.post B.inclusion).map (CategoryTheory.Sheaf.baseChangeFst z T) ≫ pointsSheafHom B hS G hG a) =
+      ((pointsSheaf B S hS G hG).obj.map (CategoryTheory.Sheaf.baseChangeFst z T).op).hom a := rfl
+  rw [AddMonoidHom.mem_ker, CategoryTheory.Sheaf.toBaseChangePushforward_hom_app]
   exact (Eq.congr_left e).symm.trans (ofMul_eq_zero
     (A := (Over.post B.inclusion).obj ((Over.map z).obj ((Over.pullback z).obj T)) ⟶ G))
 
 private theorem mem_ker_additiveGroupSheaf_iff (T : BigFppfOver B S hS)
     (x : (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T)) :
-    x ∈ (((BigFppfOver.additiveGroupSheaf S B hS).toBaseChangePushforward z).hom.app
+    x ∈ (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (BigFppfOver.additiveGroupSheaf S B hS)) z)).hom.app
         (op T)).hom.ker ↔
-      (B.inclusion.map (Sheaf.baseChangeFst z T).left).appTop.hom x = 0 :=
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left).appTop.hom x = 0 :=
   Iff.rfl
 
 private theorem appTop_eq_additiveGroupSheaf_map {T T' : BigFppfOver B S hS} (f : T' ⟶ T)
@@ -112,16 +113,16 @@ of points to its base change along `z`) is isomorphic to `I_T ^ g`, where `I_T` 
 theorem exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf [IsAffine S]
     [IsLocalRing Γ(S, ⊤)] [Smooth G.hom] (U : BigFppfOver B S hS)
     (hU : Stacks.Thickenings.IsFirstOrderThickening
-      (B.inclusion.map (Sheaf.baseChangeFst z U).left)) :
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z U).left)) :
     ∃ (g : ℕ) (θ : ∀ (T : BigFppfOver B S hS) (_ : T ⟶ U),
-        (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T)).hom.ker ≃+
-        (Fin g → (((BigFppfOver.additiveGroupSheaf S B hS).toBaseChangePushforward z).hom.app
+        (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T)).hom.ker ≃+
+        (Fin g → (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (BigFppfOver.additiveGroupSheaf S B hS)) z)).hom.app
           (op T)).hom.ker)),
       ∀ (T T' : BigFppfOver B S hS) (t : T ⟶ U) (f : T' ⟶ T)
         (a : (pointsSheaf B S hS G hG).obj.obj (op T))
-        (ha : a ∈ (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T)).hom.ker)
+        (ha : a ∈ (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T)).hom.ker)
         (ha' : ((pointsSheaf B S hS G hG).obj.map f.op).hom a ∈
-          (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T')).hom.ker)
+          (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T')).hom.ker)
         (k : Fin g),
         ((θ T' (f ≫ t) ⟨_, ha'⟩ k : _) : (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T')) =
           ((BigFppfOver.additiveGroupSheaf S B hS).obj.map f.op).hom (θ T t ⟨a, ha⟩ k).val := by
@@ -134,38 +135,38 @@ theorem exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf [IsAffine S]
   obtain ⟨hfs, hef⟩ :=
     Scheme.Hom.formallySmooth_essFiniteType_stalk G.hom ((GrpObj.unitSection G).base s₀)
   let ε : G.left.presheaf.stalk ((GrpObj.unitSection G).base s₀) →ₐ[Γ(S, ⊤)] Γ(S, ⊤) :=
-    { ((GrpObj.unitSection G).stalkToΓOfSpecializes _ hy).hom with
+    { ((AlgebraicGeometry.Scheme.Hom.stalkToΓOfSpecializes (GrpObj.unitSection G) _ hy)).hom with
       commutes' := fun r ↦ by
-        change ((GrpObj.unitSection G).stalkToΓOfSpecializes _ hy).hom
+        change ((AlgebraicGeometry.Scheme.Hom.stalkToΓOfSpecializes (GrpObj.unitSection G) _ hy)).hom
           ((G.left.presheaf.germ ⊤ _ trivial).hom (G.hom.appTop.hom r)) = r
         rw [Scheme.Hom.stalkToΓOfSpecializes_germ_appTop (𝟙 S) _ _ hy
           (GrpObj.unitSection_comp_hom G)]
         rfl }
-  have hε : ∀ f, ε f = ((GrpObj.unitSection G).stalkToΓOfSpecializes _ hy).hom f := fun _ ↦ rfl
+  have hε : ∀ f, ε f = ((AlgebraicGeometry.Scheme.Hom.stalkToΓOfSpecializes (GrpObj.unitSection G) _ hy)).hom f := fun _ ↦ rfl
   obtain ⟨g, v, hv⟩ := KaehlerDifferential.exists_derivation_coordinates.{u, u} ε
   -- the first-order thickenings `T ×_S Z ⟶ T`
   have hthick : ∀ (T : BigFppfOver B S hS) (_ : T ⟶ U),
-      Function.Surjective ((Over.post B.inclusion).map (Sheaf.baseChangeFst z T)).left.base ∧
+      Function.Surjective ((Over.post B.inclusion).map (CategoryTheory.Sheaf.baseChangeFst z T)).left.base ∧
       ∀ c d : Γ(((Over.post B.inclusion).obj T).left, ⊤),
-        ((Over.post B.inclusion).map (Sheaf.baseChangeFst z T)).left.appTop.hom c = 0 →
-        ((Over.post B.inclusion).map (Sheaf.baseChangeFst z T)).left.appTop.hom d = 0 →
+        ((Over.post B.inclusion).map (CategoryTheory.Sheaf.baseChangeFst z T)).left.appTop.hom c = 0 →
+        ((Over.post B.inclusion).map (CategoryTheory.Sheaf.baseChangeFst z T)).left.appTop.hom d = 0 →
         c * d = 0 := by
     intro T t
     have hT := isFirstOrderThickening_baseChangeFst_of_hom B hS hZ z t hU
     have := hT.1
     have hsq := Scheme.ker_appTop_pow_eq_bot
-      (B.inclusion.map (Sheaf.baseChangeFst z T).left) inferInstance hT.2
+      (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left) inferInstance hT.2
     refine ⟨hT.isThickening.2, fun c d hc hd ↦ ?_⟩
     have hm : c * d ∈
-        RingHom.ker (B.inclusion.map (Sheaf.baseChangeFst z T).left).appTop.hom ^ 2 := by
+        RingHom.ker (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z T).left).appTop.hom ^ 2 := by
       rw [pow_two]
       exact Ideal.mul_mem_mul hc hd
     rw [hsq] at hm
     exact hm
   -- the isomorphisms, one object at a time
   have key : ∀ (T : BigFppfOver B S hS) (t : T ⟶ U),
-      ∃ e : (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T)).hom.ker ≃+
-        (Fin g → (((BigFppfOver.additiveGroupSheaf S B hS).toBaseChangePushforward z).hom.app
+      ∃ e : (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T)).hom.ker ≃+
+        (Fin g → (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (BigFppfOver.additiveGroupSheaf S B hS)) z)).hom.app
           (op T)).hom.ker),
       ∀ a k, (((e a k : (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T)) :
           Γ(((Over.post B.inclusion).obj T).left, ⊤))) =
@@ -175,12 +176,12 @@ theorem exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf [IsAffine S]
             ((mem_ker_pointsSheaf_iff B hS hZ z G hG T a.val).1 a.property)) (v k) := by
     intro T t
     obtain ⟨hi, h2⟩ := hthick T t
-    have hker : ∀ a : (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app
-        (op T)).hom.ker, (Over.post B.inclusion).map (Sheaf.baseChangeFst z T) ≫
+    have hker : ∀ a : (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app
+        (op T)).hom.ker, (Over.post B.inclusion).map (CategoryTheory.Sheaf.baseChangeFst z T) ≫
           pointsSheafHom B hS G hG a.val = 1 :=
       fun a ↦ (mem_ker_pointsSheaf_iff B hS hZ z G hG T a.val).1 a.property
-    let φ : (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T)).hom.ker →+
-        (Fin g → (((BigFppfOver.additiveGroupSheaf S B hS).toBaseChangePushforward z).hom.app
+    let φ : (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (pointsSheaf B S hS G hG)) z)).hom.app (op T)).hom.ker →+
+        (Fin g → (((CategoryTheory.Sheaf.toBaseChangePushforward (F := (BigFppfOver.additiveGroupSheaf S B hS)) z)).hom.app
           (op T)).hom.ker) :=
       AddMonoidHom.mk' (fun a k ↦ ⟨(Scheme.Hom.stalkDiff ((Over.post B.inclusion).obj T).hom
             (GrpObj.unitSection G) _ hy (pointsSheafHom B hS G hG a.val).left
@@ -232,3 +233,4 @@ theorem exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf [IsAffine S]
 end AlgebraicGeometry
 
 end
+end Stacks

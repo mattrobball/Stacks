@@ -44,9 +44,11 @@ properties of the exterior product. The comparison includes the equality between
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v
 
 /-- For a module whose `R`-action is induced by the residue map, the length over `R` is the
@@ -285,3 +287,4 @@ public noncomputable def determinantExteriorPowerComparison
 end Module.FiniteLength
 
 end
+end Stacks

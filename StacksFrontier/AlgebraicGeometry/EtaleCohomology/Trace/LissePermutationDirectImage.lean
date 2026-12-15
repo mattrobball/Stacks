@@ -180,20 +180,20 @@ end Reciprocity
 
 section Pullback
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} [ConnectedSpace X.obj] [ConnectedSpace Y.obj]
-  (f : Y ⟶ X) (y : GeometricPoint Y.obj) (Λ : Type) [CommRing Λ] [Finite Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} [ConnectedSpace X.obj] [ConnectedSpace Y.obj]
+  (f : Y ⟶ X) (y : AlgebraicGeometry.GeometricPoint Y.obj) (Λ : Type) [CommRing Λ] [Finite Λ]
 
 /-- **Tag 0DV6 for lisse sheaves, naturally in the module**: `f⁻¹ ℱ_P ≅ ℱ_{P|_{π₁(Y, ȳ)}}`. -/
 theorem nonempty_lisseEtaleSheaf_comp_etaleModuleInverseImage_iso :
     Nonempty (lisseEtaleSheaf B X (y.map f.hom) Λ ⋙ etaleModuleInverseImage.{u, 0} Λ f.hom ≅
-      finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupMap f.hom y) ⋙
+      finiteTypeContinuousModuleRes Λ (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y) ⋙
         lisseEtaleSheaf B Y y Λ) := by
   obtain ⟨α⟩ :=
-    nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso B f Λ y
-  let EX := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X (y.map f.hom) Λ
-  let EY := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ
-  let pull := etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ
-  let res := finiteTypeContinuousModuleRes Λ (etaleFundamentalGroupMap f.hom y)
+    AlgebraicGeometry.nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso B f Λ y
+  let EX := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X (y.map f.hom) Λ
+  let EY := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ
+  let pull := AlgebraicGeometry.etaleSiteFiniteTypeLocallyConstantModuleSheafPullback B f Λ
+  let res := finiteTypeContinuousModuleRes Λ (AlgebraicGeometry.etaleFundamentalGroupMap f.hom y)
   let β : EX.inverse ⋙ pull ≅ res ⋙ EY.inverse :=
     Functor.isoWhiskerLeft EX.inverse
         (pull.rightUnitor.symm ≪≫ Functor.isoWhiskerLeft pull EY.unitIso ≪≫
@@ -218,33 +218,33 @@ attribute [local instance] moduleCat_hasLimitsOfSize
 /-- **The fibre of a connected finite étale cover is transitive** (the converse of
 `AlgebraicGeometry.connectedSpace_left_of_exists_smul_eq`). -/
 theorem exists_smul_eq_of_connectedSpace_left {S : Scheme.{u}} [ConnectedSpace S]
-    {s : GeometricPoint S} (T : FiniteEtaleOver S) [ConnectedSpace T.left]
-    (a b : (finiteEtaleFiberFunctor s).obj T) :
-    ∃ σ : EtaleFundamentalGroup S s, σ • a = b := by
-  have : PreGaloisCategory.IsConnected T := (isConnected_iff_connectedSpace_left T).2 ‹_›
-  let _ : IsGaloisCategory (setValuedFiberFunctor (finiteEtaleFiberFintypeFunctor S s)) :=
+    {s : AlgebraicGeometry.GeometricPoint S} (T : AlgebraicGeometry.FiniteEtaleOver S) [ConnectedSpace T.left]
+    (a b : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj T) :
+    ∃ σ : AlgebraicGeometry.EtaleFundamentalGroup S s, σ • a = b := by
+  have : PreGaloisCategory.IsConnected T := (AlgebraicGeometry.isConnected_iff_connectedSpace_left T).2 ‹_›
+  let _ : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S s)) :=
     Stacks.FundamentalGroup.isGaloisCategory_finiteEtaleFiberFunctor s
   have := Stacks.FundamentalGroup.isPretransitive_fiber_of_isConnected
-    (finiteEtaleFiberFintypeFunctor S s) T
-  obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq (Aut (finiteEtaleFiberFintypeFunctor S s))
-    (show (finiteEtaleFiberFintypeFunctor S s).obj T from a)
-    (show (finiteEtaleFiberFintypeFunctor S s).obj T from b)
-  exact ⟨autMulEquivEtaleFundamentalGroup S s σ, hσ⟩
+    (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S s) T
+  obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq (Aut (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S s))
+    (show (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S s).obj T from a)
+    (show (AlgebraicGeometry.finiteEtaleFiberFintypeFunctor S s).obj T from b)
+  exact ⟨AlgebraicGeometry.autMulEquivEtaleFundamentalGroup S s σ, hσ⟩
 
-variable (B : BigEtaleSite.{u}) {X V : B.Scheme} [ConnectedSpace X.obj] [ConnectedSpace V.obj]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X V : B.Scheme} [ConnectedSpace X.obj] [ConnectedSpace V.obj]
   (g : V ⟶ X) [IsFinite (B.inclusion.map g)] [Etale (B.inclusion.map g)]
-  (y : GeometricPoint V.obj) (m : ℕ) [NeZero m] (hg : finiteEtale g.hom)
-  [Fintype ((finiteEtaleFiberFunctor (y.map g.hom)).obj (finiteEtaleOverSource hg))]
-  (hY : ∀ z : (finiteEtaleFiberFunctor (y.map g.hom)).obj (finiteEtaleOverSource hg),
-    IsOpen (MulAction.stabilizer (EtaleFundamentalGroup X.obj (y.map g.hom)) z :
-      Set (EtaleFundamentalGroup X.obj (y.map g.hom))))
+  (y : AlgebraicGeometry.GeometricPoint V.obj) (m : ℕ) [NeZero m] (hg : AlgebraicGeometry.finiteEtale g.hom)
+  [Fintype ((AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)).obj (AlgebraicGeometry.finiteEtaleOverSource hg))]
+  (hY : ∀ z : (AlgebraicGeometry.finiteEtaleFiberFunctor (y.map g.hom)).obj (AlgebraicGeometry.finiteEtaleOverSource hg),
+    IsOpen (MulAction.stabilizer (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom)) z :
+      Set (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom))))
 
 /-- `ℱ_P ↦ ℱ_P` is fully faithful. -/
-def lisseEtaleSheafFullyFaithful (Z : B.Scheme) [ConnectedSpace Z.obj] (z : GeometricPoint Z.obj)
+def lisseEtaleSheafFullyFaithful (Z : B.Scheme) [ConnectedSpace Z.obj] (z : AlgebraicGeometry.GeometricPoint Z.obj)
     (Λ : Type) [CommRing Λ] [Finite Λ] : (lisseEtaleSheaf B Z z Λ).FullyFaithful :=
-  ((finiteTypeLocallyConstantModuleSheafEquivalence B Z z Λ).fullyFaithfulInverse.comp
+  ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B Z z Λ).fullyFaithfulInverse.comp
       (ObjectProperty.fullyFaithfulι _)).comp
-    (SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).fullyFaithfulFunctor
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B Z.obj Z.property (ModuleCat.{u + 1} Λ)).fullyFaithfulFunctor
 
 /-- **The lisse sheaf of the permutation module of the fibre of `g` is `g_* ℤ/m`**, for a
 connected finite étale cover `g : V ⟶ X` and a geometric point `ȳ` of `V`. -/
@@ -253,37 +253,37 @@ theorem nonempty_lisseEtaleSheaf_permModule_iso :
       (etaleModuleDirectImage.{u, 0} (ZMod m) g.hom).obj
         ((lisseEtaleSheaf B V y (ZMod m)).obj (trivialContinuousModule m))) := by
   let Λ := ZMod m
-  let EX := finiteTypeLocallyConstantModuleSheafEquivalence B X (y.map g.hom) Λ
-  let EV := finiteTypeLocallyConstantModuleSheafEquivalence B V y Λ
-  let Λt : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup V.obj y) :=
+  let EX := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X (y.map g.hom) Λ
+  let EV := AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B V y Λ
+  let Λt : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup V.obj y) :=
     trivialContinuousModule m
   let LV := (lisseSheaf B V y Λ).obj Λt
   have hLV : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-      (SmallEtale.topology B V.obj V.property) LV := (EV.inverse.obj Λt).property
+      (AlgebraicGeometry.SmallEtale.topology B V.obj V.property) LV := (EV.inverse.obj Λt).property
   let H := (B.smallPushforward g (ModuleCat.{u + 1} Λ)).obj LV
   have hH := isFiniteTypeLocallyConstant_smallPushforward_of_isFinite_of_etale B g Λ LV hLV
   obtain ⟨Q', ⟨ε⟩⟩ : ∃ Q' : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-      (EtaleFundamentalGroup X.obj (y.map g.hom)),
+      (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom)),
       Nonempty ((lisseEtaleSheaf B X (y.map g.hom) Λ).obj Q' ≅
         (etaleModuleDirectImage.{u, 0} Λ g.hom).obj ((lisseEtaleSheaf B V y Λ).obj Λt)) :=
     ⟨EX.functor.obj ⟨H, hH⟩,
-      ⟨(SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.mapIso
+      ⟨(AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.mapIso
         ((ObjectProperty.ι _).mapIso (EX.unitIso.app ⟨H, hH⟩).symm) ≪≫
-      (SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B g (ModuleCat.{u + 1} Λ)).app LV⟩⟩
+      (AlgebraicGeometry.SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B g (ModuleCat.{u + 1} Λ)).app LV⟩⟩
   obtain ⟨α⟩ := nonempty_lisseEtaleSheaf_comp_etaleModuleInverseImage_iso B g y Λ
   let FX := lisseEtaleSheafFullyFaithful B X (y.map g.hom) Λ
   let FV := lisseEtaleSheafFullyFaithful B V y Λ
   let adj := etaleModuleInverseImageAdj.{u, 0} Λ g.hom
-  let φ := etaleFundamentalGroupMap g.hom y
-  have hstab : φ.toMonoidHom.range = MulAction.stabilizer _ (finiteEtaleOverSourcePoint hg y) :=
-    range_etaleFundamentalGroupMap_eq_stabilizer hg y
-  have : ConnectedSpace (finiteEtaleOverSource hg).left := inferInstanceAs (ConnectedSpace V.obj)
-  have htrans : ∀ z, ∃ σ : EtaleFundamentalGroup X.obj (y.map g.hom),
-      σ • finiteEtaleOverSourcePoint hg y = z :=
+  let φ := AlgebraicGeometry.etaleFundamentalGroupMap g.hom y
+  have hstab : φ.toMonoidHom.range = MulAction.stabilizer _ (AlgebraicGeometry.finiteEtaleOverSourcePoint hg y) :=
+    AlgebraicGeometry.range_etaleFundamentalGroupMap_eq_stabilizer hg y
+  have : ConnectedSpace (AlgebraicGeometry.finiteEtaleOverSource hg).left := inferInstanceAs (ConnectedSpace V.obj)
+  have htrans : ∀ z, ∃ σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom),
+      σ • AlgebraicGeometry.finiteEtaleOverSourcePoint hg y = z :=
     exists_smul_eq_of_connectedSpace_left _ _
   let R := resTrivialHomEquiv m φ hY hstab htrans
   let Ψ : ∀ Z : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-      (EtaleFundamentalGroup X.obj (y.map g.hom)),
+      (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom)),
       (Z ⟶ Q') ≃ ((finiteTypeContinuousModuleRes Λ φ).obj Z ⟶ Λt) := fun Z =>
     ((((FX.homEquiv).trans ((Iso.refl _).homCongr ε)).trans (adj.homEquiv _ _).symm).trans
       ((α.app Z).homCongr (Iso.refl _))).trans FV.homEquiv.symm
@@ -300,7 +300,7 @@ theorem nonempty_lisseEtaleSheaf_permModule_iso :
     congr 1
     exact (α.inv.naturality f).symm
   have hR : ∀ {Z Z' : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-      (EtaleFundamentalGroup X.obj (y.map g.hom))} (f : Z' ⟶ Z)
+      (AlgebraicGeometry.EtaleFundamentalGroup X.obj (y.map g.hom))} (f : Z' ⟶ Z)
       (l : (finiteTypeContinuousModuleRes Λ φ).obj Z ⟶ Λt),
       R Z' ((finiteTypeContinuousModuleRes Λ φ).map f ≫ l) = f ≫ R Z l :=
     fun f l => resTrivialHomEquiv_naturality m φ hY hstab htrans f l

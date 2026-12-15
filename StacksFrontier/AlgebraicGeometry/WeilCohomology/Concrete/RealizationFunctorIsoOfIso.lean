@@ -35,7 +35,7 @@ map. This is the step "isomorphic data give isomorphic functors" of the proof of
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory AlgebraicGeometry Stacks.Chow CategoryTheory.GradedCategory
+open CategoryTheory MonoidalCategory AlgebraicGeometry Stacks.Chow _root_.Stacks.CategoryTheory.GradedCategory
 
 universe u w
 
@@ -122,9 +122,9 @@ instance corrFunctorIso_isMonoidal :
     exact Subtype.ext ((e.equiv (point k)).commutes _)
   tensor X Y := by
     rw [corrFunctor_μ, corrFunctor_μ]
-    refine GradedObject.hom_ext _ _ fun n ↦ tensorObj_hom_ext fun p q hpq a b ↦ ?_
+    refine GradedObject.hom_ext _ _ fun n ↦ CategoryTheory.GradedObject.Monoidal.tensorObj_hom_ext fun p q hpq a b ↦ ?_
     simp only [GradedObject.categoryOfGradedObjects_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
-    rw [tensorHom_apply_ιTensorObj, corrFunctorμIso_hom_apply, corrFunctorμIso_hom_apply]
+    rw [CategoryTheory.GradedObject.Monoidal.tensorHom_apply_ιTensorObj, corrFunctorμIso_hom_apply, corrFunctorμIso_hom_apply]
     exact Subtype.ext ((map_mul (e.equiv _) _ _).trans
       (congrArg₂ (· * ·) (e.equiv_pull _ _) (e.equiv_pull _ _)))
 

@@ -31,17 +31,19 @@ the second is Stacks 03H4 read at the base change of a morphism over `A`.
 * [Stacks Project, Tag 083X](https://stacks.math.columbia.edu/tag/083X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Exceptional
 
@@ -62,10 +64,10 @@ complement is affine by Stacks 083X followed by Stacks 083D, hence quasi-compact
 theorem isQuasicoherentOnSite_supportedSections_exceptionalPreimage (E : Subfunctor A'.obj)
     (hE : IsClosedSubspace B S hS E) (hlp : IsLocallyPrincipal B S hS A' ⟨E, hE⟩)
     (G : Modules.{u, u} B S hS (strictTransformPullback B S hS f b).obj
-      (strictTransformPullback B S hS f b).property) (hG : G.IsQuasicoherentOnSite) :
-    (supportedSectionsSubmodule B S hS (strictTransformPullback B S hS f b).obj
+      (strictTransformPullback B S hS f b).property) (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite (supportedSectionsSubmodule B S hS (strictTransformPullback B S hS f b).obj
         (strictTransformPullback B S hS f b).property (exceptionalPreimageSet B S hS f b E)
-        G).toSheafOfModules.IsQuasicoherentOnSite := by
+        G).toSheafOfModules) := by
   have hcl : IsClosedSubspace B S hS (exceptionalPreimage B S hS f b E) :=
     exceptionalPreimage_isClosedSubspace B S hS f b E hE
   have hTclosed : IsClosed (exceptionalPreimageSet B S hS f b E) :=
@@ -110,3 +112,4 @@ end Composite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

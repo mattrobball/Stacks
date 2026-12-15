@@ -63,18 +63,18 @@ first projections to `V`. -/
 @[reassoc]
 lemma smallEtaleComposeBaseChangeIsoOfIsPullback_hom_app_left_fst (upper : IsPullback hU pY j h)
     (V : U.Etale) :
-    haveI := etale_of_isPullback_snd upper
-    ((smallEtaleComposeBaseChangeIsoOfIsPullback upper).hom.app V).left ≫
+    haveI := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback upper).hom.app V).left ≫
       pullback.fst V.hom hU = pullback.fst (V.hom ≫ j) h := by
-  have := etale_of_isPullback_snd upper
-  have h1 : ((smallEtaleComposeBaseChangeIsoOfIsPullback upper).hom.app V).left =
-      ((overPullbackBaseChangeIso pY hU h j upper.flip).hom.app ((Etale.forget U).obj V)).left := by
+  have := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
+  have h1 : ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback upper).hom.app V).left =
+      ((CategoryTheory.overPullbackBaseChangeIso pY hU h j upper.flip).hom.app ((Etale.forget U).obj V)).left := by
     change ((Etale.forget Y).map _).left = _
-    rw [smallEtaleComposeBaseChangeIsoOfIsPullback, Functor.fullyFaithfulCancelRight_hom_app,
+    rw [AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback, Functor.fullyFaithfulCancelRight_hom_app,
       Functor.map_preimage]
     rfl
   rw [h1]
-  simp only [overPullbackBaseChangeIso, NatIso.ofComponents_hom_app, Over.isoMk_hom_left]
+  simp only [CategoryTheory.overPullbackBaseChangeIso, NatIso.ofComponents_hom_app, Over.isoMk_hom_left]
   exact IsPullback.isoIsPullback_hom_fst _ _ _ _
 
 omit [Etale j] in
@@ -82,7 +82,7 @@ omit [Etale j] in
 determined by its first component. -/
 lemma compose_baseChange_hom_ext (upper : IsPullback hU pY j h) [Etale pY] {V : U.Etale}
     {A : Y.Etale}
-    {p q : A ⟶ (smallEtaleCompose pY).obj ((smallEtaleBaseChange hU).obj V)}
+    {p q : A ⟶ (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose pY).obj ((smallEtaleBaseChange hU).obj V)}
     (hpq : p.left ≫ pullback.fst V.hom hU = q.left ≫ pullback.fst V.hom hU) : p = q := by
   refine MorphismProperty.Over.Hom.ext (pullback.hom_ext hpq (upper.hom_ext ?_ ?_))
   · have hc := pullback.condition (f := V.hom) (g := hU)
@@ -114,7 +114,7 @@ lemma etaleRestrictionPushforwardIsoOfIsPullback_hom_app_hom_app (A : Type*) [Ca
     (upper : IsPullback hU pY j h)
     (M : Sheaf Y.smallEtaleTopology A) (V : U.Etaleᵒᵖ) :
     ((etaleRestrictionPushforwardIsoOfIsPullback A upper).hom.app M).hom.app V =
-      M.obj.map ((smallEtaleComposeBaseChangeIsoOfIsPullback upper).hom.app V.unop).op := by
+      M.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback upper).hom.app V.unop).op := by
   simp only [Functor.comp_obj, etaleRestrictionPushforwardIsoOfIsPullback, Iso.trans_hom,
     Iso.symm_hom, NatTrans.comp_app, ObjectProperty.FullSubcategory.comp_hom,
     Functor.sheafPushforwardContinuousComp'_hom_app_hom_app, Iso.symm_inv,
@@ -171,13 +171,13 @@ section EpsilonBaseChange
 lemma smallEtaleComposeBaseChangeIsoOfIsPullback_inv_app_left_fst {X Y U YU : Scheme.{u}}
     {h : Y ⟶ X} {j : U ⟶ X} [Etale j] {hU : YU ⟶ U} {pY : YU ⟶ Y} (upper : IsPullback hU pY j h)
     (V : U.Etale) :
-    haveI := etale_of_isPullback_snd upper
-    ((smallEtaleComposeBaseChangeIsoOfIsPullback upper).inv.app V).left ≫
+    haveI := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback upper).inv.app V).left ≫
       pullback.fst (V.hom ≫ j) h = pullback.fst V.hom hU := by
-  have := etale_of_isPullback_snd upper
-  have hi := congrArg (fun z : (smallEtaleBaseChange hU ⋙ smallEtaleCompose pY).obj V ⟶
-      (smallEtaleBaseChange hU ⋙ smallEtaleCompose pY).obj V => z.left)
-    ((smallEtaleComposeBaseChangeIsoOfIsPullback upper).inv_hom_id_app V)
+  have := AlgebraicGeometry.Scheme.Etale.etale_of_isPullback_snd upper
+  have hi := congrArg (fun z : (smallEtaleBaseChange hU ⋙ AlgebraicGeometry.Scheme.Etale.smallEtaleCompose pY).obj V ⟶
+      (smallEtaleBaseChange hU ⋙ AlgebraicGeometry.Scheme.Etale.smallEtaleCompose pY).obj V => z.left)
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback upper).inv_hom_id_app V)
   rw [← smallEtaleComposeBaseChangeIsoOfIsPullback_hom_app_left_fst upper V]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (fun z => z ≫ _) hi).trans
     (Category.id_comp _))
@@ -187,8 +187,8 @@ first projection. -/
 @[reassoc]
 lemma smallEtaleComposeBaseChangeAdj_unit_app_left_fst {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
     (V : U.Etale) :
-    ((smallEtaleComposeBaseChangeAdj j).unit.app V).left ≫ pullback.fst (V.hom ≫ j) j = 𝟙 _ := by
-  simp only [smallEtaleComposeBaseChangeAdj]
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).unit.app V).left ≫ pullback.fst (V.hom ≫ j) j = 𝟙 _ := by
+  simp only [AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj]
   exact pullback.lift_fst _ _ _
 
 /-- On sections, the counit of restriction against direct image along an étale `j` is
@@ -196,7 +196,7 @@ restriction along the unit of composition against base change. -/
 lemma etaleModuleRestrictionDirectImageAdj_counit_app_hom_app {U X : Scheme.{u}} (j : U ⟶ X)
     [Etale j] (G : EtaleModules.{u, r} Λ U) (V : U.Etaleᵒᵖ) :
     ((etaleModuleRestrictionDirectImageAdj.{u, r} Λ j).counit.app G).hom.app V =
-      G.obj.map ((smallEtaleComposeBaseChangeAdj j).unit.app V.unop).op := by
+      G.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).unit.app V.unop).op := by
   rfl
 
 /-- On sections, the inverse of
@@ -207,7 +207,7 @@ lemma etaleRestrictionPushforwardIsoOfIsPullback_inv_app_hom_app {X Y U YU : Sch
     (upper : IsPullback hU pY j h)
     (M : Sheaf Y.smallEtaleTopology A) (V : U.Etaleᵒᵖ) :
     ((etaleRestrictionPushforwardIsoOfIsPullback A upper).inv.app M).hom.app V =
-      M.obj.map ((smallEtaleComposeBaseChangeIsoOfIsPullback upper).inv.app V.unop).op := by
+      M.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback upper).inv.app V.unop).op := by
   simp only [Functor.comp_obj, etaleRestrictionPushforwardIsoOfIsPullback, Iso.trans_inv,
     Iso.symm_inv, NatTrans.comp_app, ObjectProperty.FullSubcategory.comp_hom,
     Functor.sheafPushforwardContinuousComp_hom_app_hom_app,
@@ -265,30 +265,30 @@ variable {X X' Xb Xb' : Scheme.{u}} {g' : X' ⟶ X} {j : X ⟶ Xb} {j' : X' ⟶ 
 /-- The identity of morphisms of small étale sites behind
 `Stacks.EtaleCohomology.ExtensionByZeroPasting.restriction_map_directImageComp_comp_counit`. -/
 lemma smallEtale_unit_comp_baseChange_eq (hc : IsPullback g' j' j φ) (V : X.Etale) :
-    (smallEtaleComposeBaseChangeAdj j').unit.app ((smallEtaleBaseChange g').obj V) ≫
-      (smallEtaleBaseChange j').map ((smallEtaleComposeBaseChangeIsoOfIsPullback hc).inv.app V) ≫
-      (smallEtaleBaseChangeComp' j' φ (j' ≫ φ) rfl).inv.app ((smallEtaleCompose j).obj V) ≫
-      (smallEtaleBaseChangeComp' g' j (j' ≫ φ) hc.w.symm).hom.app ((smallEtaleCompose j).obj V) =
-    (smallEtaleBaseChange g').map ((smallEtaleComposeBaseChangeAdj j).unit.app V) := by
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j').unit.app ((smallEtaleBaseChange g').obj V) ≫
+      (smallEtaleBaseChange j').map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback hc).inv.app V) ≫
+      (smallEtaleBaseChangeComp' j' φ (j' ≫ φ) rfl).inv.app ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V) ≫
+      (smallEtaleBaseChangeComp' g' j (j' ≫ φ) hc.w.symm).hom.app ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V) =
+    (smallEtaleBaseChange g').map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).unit.app V) := by
   refine smallEtaleBaseChange_hom_ext₂ g' j ?_
   refine (congrArg (fun z => z ≫ _) (comp_comp_comp_left _ _ _ _)).trans ?_
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun z => _ ≫ z) (Category.assoc _ _ _)).trans ?_
   refine (congrArg (fun z => _ ≫ _ ≫ z) (Category.assoc _ _ _)).trans ?_
   refine (congrArg (fun z => _ ≫ _ ≫ _ ≫ z) (smallEtaleBaseChangeComp'_fst_fst g' j (j' ≫ φ)
-    hc.w.symm ((smallEtaleCompose j).obj V))).trans ?_
+    hc.w.symm ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V))).trans ?_
   refine (congrArg (fun z => _ ≫ _ ≫ z)
     (smallEtaleBaseChangeComp'_inv_fst j' φ (j' ≫ φ) rfl
-      ((smallEtaleCompose j).obj V))).trans ?_
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V))).trans ?_
   refine (congrArg (fun z => _ ≫ z) (smallEtaleBaseChange_map_left_fst_assoc j'
-    ((smallEtaleComposeBaseChangeIsoOfIsPullback hc).inv.app V)
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback hc).inv.app V)
     (pullback.fst (V.hom ≫ j) φ))).trans ?_
   refine (congrArg (fun z => _ ≫ _ ≫ z)
     (smallEtaleComposeBaseChangeIsoOfIsPullback_inv_app_left_fst hc V)).trans ?_
   refine (smallEtaleComposeBaseChangeAdj_unit_app_left_fst_assoc j'
     ((smallEtaleBaseChange g').obj V) _).trans ?_
   refine (Eq.trans (smallEtaleBaseChange_map_left_fst_assoc g'
-    ((smallEtaleComposeBaseChangeAdj j).unit.app V)
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).unit.app V)
     (pullback.fst (V.hom ≫ j) j)) ?_).symm
   exact (congrArg (fun z => _ ≫ z) (smallEtaleComposeBaseChangeAdj_unit_app_left_fst j V)).trans
     (Category.comp_id _)
@@ -376,12 +376,12 @@ namespace ExtensionByZeroPasting
 /-- The comparison of site functors of the horizontally pasted square is the pasting of the
 comparisons of the two squares. -/
 lemma smallEtaleComposeBaseChangeIsoOfIsPullback_pasteHoriz (V : X.Etale) :
-    (smallEtaleBaseChangeComp' φ₂ φ₁ (φ₂ ≫ φ₁) rfl).hom.app ((smallEtaleCompose j).obj V) ≫
-      (smallEtaleBaseChange φ₂).map ((smallEtaleComposeBaseChangeIsoOfIsPullback hc₁).hom.app V) ≫
-      (smallEtaleComposeBaseChangeIsoOfIsPullback hc₂).hom.app
+    (smallEtaleBaseChangeComp' φ₂ φ₁ (φ₂ ≫ φ₁) rfl).hom.app ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V) ≫
+      (smallEtaleBaseChange φ₂).map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback hc₁).hom.app V) ≫
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback hc₂).hom.app
         ((smallEtaleBaseChange g₁').obj V) ≫
-      (smallEtaleCompose j'').map ((smallEtaleBaseChangeComp' g₂' g₁' (g₂' ≫ g₁') rfl).inv.app V) =
-    (smallEtaleComposeBaseChangeIsoOfIsPullback (hc₂.paste_horiz hc₁)).hom.app V := by
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j'').map ((smallEtaleBaseChangeComp' g₂' g₁' (g₂' ≫ g₁') rfl).inv.app V) =
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback (hc₂.paste_horiz hc₁)).hom.app V := by
   refine compose_baseChange_hom_ext (hc₂.paste_horiz hc₁) ?_
   refine Eq.trans ?_
     (smallEtaleComposeBaseChangeIsoOfIsPullback_hom_app_left_fst (hc₂.paste_horiz hc₁) V).symm
@@ -391,11 +391,11 @@ lemma smallEtaleComposeBaseChangeIsoOfIsPullback_pasteHoriz (V : X.Etale) :
     (smallEtaleComposeBaseChangeIsoOfIsPullback_hom_app_left_fst_assoc hc₂
       ((smallEtaleBaseChange g₁').obj V) (pullback.fst V.hom g₁'))).trans ?_
   refine (congrArg (fun z => _ ≫ z) (smallEtaleBaseChange_map_left_fst_assoc φ₂
-    ((smallEtaleComposeBaseChangeIsoOfIsPullback hc₁).hom.app V)
+    ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback hc₁).hom.app V)
     (pullback.fst V.hom g₁'))).trans ?_
   refine (congrArg (fun z => _ ≫ _ ≫ z)
     (smallEtaleComposeBaseChangeIsoOfIsPullback_hom_app_left_fst hc₁ V)).trans ?_
-  exact smallEtaleBaseChangeComp'_fst_fst φ₂ φ₁ (φ₂ ≫ φ₁) rfl ((smallEtaleCompose j).obj V)
+  exact smallEtaleBaseChangeComp'_fst_fst φ₂ φ₁ (φ₂ ≫ φ₁) rfl ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj V)
 
 /-- The identification `(h_* G)|_U = h_{U,*}(G|_{YU})` for the horizontally pasted square is the
 pasting of the identifications for the two squares, read through the composition isomorphisms

@@ -30,6 +30,7 @@ a fraction-field criterion records when a submodule of `Ω[K⁄k]` is everything
 * [Stacks Project, Tag 0C1E](https://stacks.math.columbia.edu/tag/0C1E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing
@@ -37,6 +38,7 @@ open IsLocalRing
 open scoped TensorProduct
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 /-- Let `R` be a local `k`-algebra whose residue field is formally unramified over `k` and whose
 module of differentials is finite. If `s` generates the maximal ideal, then `d s` spans
@@ -46,14 +48,14 @@ theorem span_D_eq_top_of_maximalIdeal_eq_span
     [Algebra k (ResidueField R)] [IsScalarTower k R (ResidueField R)]
     [Algebra.FormallyUnramified k (ResidueField R)] [Module.Finite R Ω[R⁄k]]
     (s : R) (hs : maximalIdeal R = Ideal.span {s}) :
-    Submodule.span R {D k R s} = ⊤ := by
+    Submodule.span R {KaehlerDifferential.D k R s} = ⊤ := by
   let κ := ResidueField R
   have hker : RingHom.ker (algebraMap R κ) = maximalIdeal R := Ideal.mk_ker
   have hsI : s ∈ RingHom.ker (algebraMap R κ) := hker ▸ hs ▸ Ideal.mem_span_singleton_self s
-  let t := kerCotangentToTensor k R κ
-  have htc : t (Ideal.toCotangent _ ⟨s, hsI⟩) = (1 : κ) ⊗ₜ[R] D k R s := rfl
+  let t := KaehlerDifferential.kerCotangentToTensor k R κ
+  have htc : t (Ideal.toCotangent _ ⟨s, hsI⟩) = (1 : κ) ⊗ₜ[R] KaehlerDifferential.D k R s := rfl
   have hsurj : Function.Surjective t := fun z =>
-    (exact_kerCotangentToTensor_mapBaseChange k R κ Ideal.Quotient.mk_surjective z).mp
+    (KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange k R κ Ideal.Quotient.mk_surjective z).mp
       (Subsingleton.elim _ _)
   apply IsLocalRing.map_tensorProduct_mk_eq_top.mp
   apply top_unique
@@ -81,32 +83,32 @@ theorem exists_D_eq_smul_D_of_maximalIdeal_eq_span
     [Algebra.FormallyUnramified k (ResidueField R)] [Module.Finite R Ω[R⁄k]]
     (f : R →+* K) (hf : ∀ a : k, f (algebraMap k R a) = algebraMap k K a)
     (s : R) (hs : maximalIdeal R = Ideal.span {s}) (u : R) :
-    ∃ h : R, D k K (f u) = f h • D k K (f s) := by
+    ∃ h : R, KaehlerDifferential.D k K (f u) = f h • KaehlerDifferential.D k K (f s) := by
   let := f.toAlgebra
   have : IsScalarTower k R K := IsScalarTower.of_algebraMap_eq fun a => (hf a).symm
-  have hu : D k R u ∈ Submodule.span R {D k R s} := by
+  have hu : KaehlerDifferential.D k R u ∈ Submodule.span R {KaehlerDifferential.D k R s} := by
     rw [span_D_eq_top_of_maximalIdeal_eq_span k R s hs]
     trivial
   obtain ⟨h, hh⟩ := Submodule.mem_span_singleton.mp hu
   refine ⟨h, ?_⟩
-  have := congrArg (map k k R K) hh
-  rw [LinearMap.map_smul, map_D, map_D] at this
-  calc D k K (f u) = D k K (algebraMap R K u) := rfl
-    _ = h • D k K (algebraMap R K s) := this.symm
-    _ = f h • D k K (f s) := (algebraMap_smul K h _).symm
+  have := congrArg (KaehlerDifferential.map k k R K) hh
+  rw [LinearMap.map_smul, KaehlerDifferential.map_D, KaehlerDifferential.map_D] at this
+  calc KaehlerDifferential.D k K (f u) = KaehlerDifferential.D k K (algebraMap R K u) := rfl
+    _ = h • KaehlerDifferential.D k K (algebraMap R K s) := this.symm
+    _ = f h • KaehlerDifferential.D k K (f s) := (algebraMap_smul K h _).symm
 
 /-- Let `f : R → K` be a ring map into a field such that every element of `K` is a quotient of
 elements of the image of `f`. A `K`-submodule of `Ω[K⁄k]` containing the differential of every
 element of the image of `f` is all of `Ω[K⁄k]`. -/
 theorem eq_top_of_forall_D_mem {k R K : Type*} [CommRing k] [CommRing R] [Field K] [Algebra k K]
     (f : R →+* K) (hfrac : ∀ y : K, ∃ a b : R, f b ≠ 0 ∧ y * f b = f a)
-    (W : Submodule K Ω[K⁄k]) (hW : ∀ b : R, D k K (f b) ∈ W) : W = ⊤ := by
-  rw [eq_top_iff, ← span_range_derivation, Submodule.span_le]
+    (W : Submodule K Ω[K⁄k]) (hW : ∀ b : R, KaehlerDifferential.D k K (f b) ∈ W) : W = ⊤ := by
+  rw [eq_top_iff, ← KaehlerDifferential.span_range_derivation, Submodule.span_le]
   rintro _ ⟨y, rfl⟩
   obtain ⟨a, b, hb, hy⟩ := hfrac y
-  have h1 : D k K (f a) = y • D k K (f b) + f b • D k K y := by
+  have h1 : KaehlerDifferential.D k K (f a) = y • KaehlerDifferential.D k K (f b) + f b • KaehlerDifferential.D k K y := by
     rw [← hy, Derivation.leibniz]
-  have h2 : D k K y = (f b)⁻¹ • (D k K (f a) - y • D k K (f b)) := by
+  have h2 : KaehlerDifferential.D k K y = (f b)⁻¹ • (KaehlerDifferential.D k K (f a) - y • KaehlerDifferential.D k K (f b)) := by
     rw [h1, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hb, one_smul]
   rw [h2]
   exact W.smul_mem _ (W.sub_mem (hW a) (W.smul_mem _ (hW b)))
@@ -114,3 +116,4 @@ theorem eq_top_of_forall_D_mem {k R K : Type*} [CommRing k] [CommRing R] [Field 
 end KaehlerDifferential
 
 end
+end Stacks

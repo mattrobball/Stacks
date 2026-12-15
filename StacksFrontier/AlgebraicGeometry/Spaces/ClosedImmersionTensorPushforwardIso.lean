@@ -72,17 +72,19 @@ inverse-image factor alone, which a closed immersion makes invertible whatever `
 * [Stacks Project, Tag 04E5](https://stacks.math.columbia.edu/tag/04E5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Z X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Z X : AlgebraicSpaces B S hS}
 
 /-- **The unit of the adjunction of Stacks 03D4 is invertible at `𝓕 ⊗_𝒜 f_*𝓖`.** The second
 factor is a direct image along `i`, which has only the zero section over an étale chart of `X`
@@ -151,3 +153,4 @@ theorem isIso_tensorPushforwardMap_of_isClosedImmersion (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

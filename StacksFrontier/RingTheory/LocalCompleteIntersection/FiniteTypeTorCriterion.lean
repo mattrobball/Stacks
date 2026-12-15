@@ -48,14 +48,15 @@ from the finite-type hypothesis and is introduced where it is needed rather than
 * [Stacks Project, Tag 09QF](https://stacks.math.columbia.edu/tag/09QF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LocalCompleteIntersection
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open IsLocalRing StacksDraft.TorAmplitude
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.IsLocalRing StacksDraft.TorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -83,7 +84,7 @@ public theorem isLocalCompleteIntersectionRing_and_hasFiniteTorDimension_iff
          (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor
          (canonicalTensorComparison A) (canonicalTensorIsLeftDerived A)
          (ModuleCat.of A B)) ↔
-      (IsLocalCompleteIntersectionRing A ∧ f.IsLocalCompleteIntersection) := by
+      (IsLocalCompleteIntersectionRing A ∧ (RingHom.IsLocalCompleteIntersection f)) := by
   classical
   let : Algebra A B := f.toAlgebra
   let : Algebra.FiniteType A B := hf
@@ -271,3 +272,4 @@ public theorem isLocalCompleteIntersectionRing_and_hasFiniteTorDimension_iff
 end LocalCompleteIntersection
 
 end
+end Stacks

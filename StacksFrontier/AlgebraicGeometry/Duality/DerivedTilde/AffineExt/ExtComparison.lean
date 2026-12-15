@@ -18,12 +18,14 @@ The Hom complex out of an extension of scalars is the Hom complex into a restric
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -64,3 +66,4 @@ def adjHomComplexIso (P : CochainComplex (ModuleCat.{u} A) ℤ)
       (P.d p' p) f)
 
 end AlgebraicGeometry.AffineExt
+end Stacks

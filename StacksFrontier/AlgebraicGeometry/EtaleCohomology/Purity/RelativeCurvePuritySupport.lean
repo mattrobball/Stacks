@@ -43,7 +43,7 @@ theorem isZero_restriction_rightDerived_directImage_of_isOpenImmersion
     IsZero ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj
       (((etaleModuleDirectImage.{u, 0} (ZMod N) j).rightDerived q).obj F)) := by
   let Fa := (etaleModuleForgetAb.{u, 0} (ZMod N) U₀).obj F
-  have htors : ∀ (t : GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj Fa),
+  have htors : ∀ (t : AlgebraicGeometry.GeometricPoint U₀) (a : (smallEtaleStalkAb t.hom).obj Fa),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(U, ⊤)) ∧ n • a = 0 := fun t a =>
     ⟨N, hN0, hN, nsmul_eq_zero_stalk_of_nsmul_id (nsmul_id_etaleModuleForgetUniv_zmod F) t a⟩
   exact (isZero_etaleModuleInverseImage_rightDerived_of_ab (ZMod N) j j F q

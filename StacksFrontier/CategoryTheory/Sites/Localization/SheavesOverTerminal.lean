@@ -62,13 +62,15 @@ small étale site of a scheme, where the objects are in `Type (u + 1)` and the m
 `Type u`, nothing is lost.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t w v u
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 section General
 
@@ -166,3 +168,4 @@ end SheafifiedYoneda
 end CategoryTheory.GrothendieckTopology
 
 end
+end Stacks

@@ -31,6 +31,7 @@ of `Complexes_{X/T}` with `Complexes_{X₁/T}` needs of it:
 * [Stacks Project, Tag 0DLD](https://stacks.math.columbia.edu/tag/0DLD)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -39,16 +40,17 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- From `a ≫ x = y ≫ c` for isomorphisms `a` and `c`, `x ≫ c⁻¹ = a⁻¹ ≫ y`. -/
-theorem _root_.CategoryTheory.Iso.comp_inv_eq_inv_comp_of_hom_comp_eq_comp_hom {𝒞 : Type*}
+theorem _root_.Stacks.CategoryTheory.Iso.comp_inv_eq_inv_comp_of_hom_comp_eq_comp_hom {𝒞 : Type*}
     [Category* 𝒞]
     {X Y Z W : 𝒞} (α : X ≅ Y) (x : Y ⟶ Z) (γ : W ≅ Z) (y : X ⟶ W)
     (h : α.hom ≫ x = y ≫ γ.hom) : x ≫ γ.inv = α.inv ≫ y := by
@@ -58,18 +60,18 @@ theorem _root_.CategoryTheory.Iso.comp_inv_eq_inv_comp_of_hom_comp_eq_comp_hom {
 
 section Triangle
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS) {Z₁ Z₂ Z₃ : AlgebraicSpaces B W hW}
   {Y₁ Y₂ Y₃ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
-  (ε₃ : (OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
+  (ε₁ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₃ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
   {f : Z₁ ⟶ Z₂} {f' : Z₂ ⟶ Z₃} {f₃ : Z₁ ⟶ Z₃} {k : Y₁ ⟶ Y₂} {k' : Y₂ ⟶ Y₃} {k₃ : Y₁ ⟶ Y₃}
-  (hfk : ε₁.hom ≫ k.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
+  (hfk : ε₁.hom ≫ k.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
   (hf : yoneda.relativelyRepresentable f.hom) (hk : yoneda.relativelyRepresentable k.hom)
-  (hfk' : ε₂.hom ≫ k'.hom = (OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
+  (hfk' : ε₂.hom ≫ k'.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f'.hom ≫ ε₃.hom)
   (hf' : yoneda.relativelyRepresentable f'.hom) (hk' : yoneda.relativelyRepresentable k'.hom)
-  (hfk₃ : ε₁.hom ≫ k₃.hom = (OverShriek.relocalizePresheafFunctor h).map f₃.hom ≫ ε₃.hom)
+  (hfk₃ : ε₁.hom ≫ k₃.hom = (CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f₃.hom ≫ ε₃.hom)
   (hf₃ : yoneda.relativelyRepresentable f₃.hom) (hk₃ : yoneda.relativelyRepresentable k₃.hom)
 
 /-- **The comparison of derived pullbacks with the change of base is compatible with the
@@ -88,10 +90,10 @@ theorem smallerBaseDerivedPullbackIso_triangle (hff : f ≫ f' = f₃) (hkk : k 
         ((smallEtaleDerivedPullbackData B W hW).pull f).map
           ((smallerBaseDerivedPullbackIso B h ε₂ ε₃ hfk' hf' hk').hom.app K) := by
   subst hff hkk
-  rw [PullbackData.triangle_eq, PullbackData.triangle_eq, eqToIso_refl, eqToIso_refl,
+  rw [CategoryTheory.PullbackData.triangle_eq, CategoryTheory.PullbackData.triangle_eq, eqToIso_refl, eqToIso_refl,
     Iso.refl_trans, Iso.refl_trans, smallEtaleDerivedPullbackData_compIso_eq,
     smallEtaleDerivedPullbackData_compIso_eq, Iso.symm_hom, Iso.symm_hom]
-  exact Iso.comp_inv_eq_inv_comp_of_hom_comp_eq_comp_hom
+  exact CategoryTheory.Iso.comp_inv_eq_inv_comp_of_hom_comp_eq_comp_hom
     ((smallerBaseDerivedEquivalence B h ε₁).functor.mapIso
     ((smallEtaleDerivedModulePullbackCompIso B S hS k k').app K)) _
     ((smallEtaleDerivedModulePullbackCompIso B W hW f f').app
@@ -123,11 +125,11 @@ end Shift
 
 namespace ComplexesSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChangeOfBaseDatum
 
-variable {T : Scheme.{u}} {hT : B.Contains T} {g : B.obj hT ⟶ B.obj hS}
+variable {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T} {g : B.obj hT ⟶ B.obj hS}
   {C : ChangeOfBaseDatum B hT hS g}
 
 /-! ### The equivalence of derived categories along a match -/
@@ -351,3 +353,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

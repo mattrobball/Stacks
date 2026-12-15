@@ -32,23 +32,25 @@ algebraic spaces is an immersion.
 * [Stacks Project, Tag 03KK](https://stacks.math.columbia.edu/tag/03KK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A closed immersion of algebraic spaces is an immersion -/
 
 /-- A closed immersion of schemes is an immersion, as an inequality of morphism
 properties. -/
 theorem isClosedImmersion_le_isImmersion :
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   fun _ _ f (_ : AlgebraicGeometry.IsClosedImmersion f) ↦ inferInstance
 
 /-- A closed immersion of algebraic spaces over `S` is an immersion. -/
@@ -80,22 +82,22 @@ theorem isQuasiSeparated_of_isSeparated
 properties. -/
 @[ega "I 6.6.4"]
 private theorem isClosedImmersion_le_quasiCompact :
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) ≤
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   fun _ _ f (_ : AlgebraicGeometry.IsClosedImmersion f) ↦ inferInstance
 
 /-- A separated algebraic space is locally separated. -/
 @[stacks 03DY "part (1): locally separated"]
 theorem isAbsolutelyLocallySeparated_of_isAbsolutelySeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAbsolutelySeparated B S hS hZ F) :
     IsAbsolutelyLocallySeparated B S hS hZ F :=
-  isImmersion_of_isClosedImmersion B (⊤_ Scheme.{u}) hZ hF
+  isImmersion_of_isClosedImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hF
 
 /-- A separated algebraic space is quasi-separated. -/
 @[stacks 03DY "part (1): quasi-separated"]
 theorem isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAbsolutelySeparated B S hS hZ F) :
     IsAbsolutelyQuasiSeparated B S hS hZ F :=
   MorphismProperty.relative_monotone
@@ -104,3 +106,4 @@ theorem isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

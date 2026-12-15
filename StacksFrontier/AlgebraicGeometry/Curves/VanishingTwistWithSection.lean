@@ -93,15 +93,17 @@ the tensor power, which is coherent because it is invertible on a locally Noethe
 * [Stacks Project, Tag 01F1](https://stacks.math.columbia.edu/tag/01F1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The starting line bundle of the induction of [Stacks, Tag 0B8Z].** On a proper curve over a
 field there is an invertible `𝒪_X`-module `ℒ` with `H¹(X, ℒ) = 0` and `dim_k H⁰(X, ℒ) > 0`.
@@ -112,7 +114,7 @@ exponent and a global section of `L^{⊗ n}` furnished by ampleness at a point o
 higher cohomology of the twists of `𝒪_X`. Then `H¹(X, ℒ) = 0` because `n j ≥ d₀`, and `s^j` is a
 nonzero global section of `ℒ` because `X_{s^j} = X_s` is nonempty. -/
 public theorem exists_invertible_isZero_cohomologyOverField_one_and_zero_lt_finrank
-    [IsProper f] [IsCurve k f] :
+    [AlgebraicGeometry.IsProper f] [IsCurve k f] :
     ∃ L₀ : X.Modules,
       SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₀ ∧
         IsZero (cohomologyOverField k f L₀ 1) ∧
@@ -124,7 +126,7 @@ public theorem exists_invertible_isZero_cohomologyOverField_one_and_zero_lt_finr
   obtain ⟨L, hLinv, hLamp⟩ := Scheme.Modules.exists_isAmple_of_topologicalKrullDim_one X
     (IsCurve.topologicalKrullDim_eq_one (k := k) f)
   have _ := hLinv
-  have hunit : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+  have hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist f
@@ -138,7 +140,7 @@ public theorem exists_invertible_isZero_cohomologyOverField_one_and_zero_lt_finr
   have hMinv : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M :=
     Scheme.Modules.algebraicGeometryIsInvertible_tensorPowerModules L (m : ℤ)
   have _ := hMinv
-  have hMcoh : SheafOfModules.IsCoherent M :=
+  have hMcoh : Root.SheafOfModules.IsCoherent M :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X M
   refine ⟨M, hMinv, ?_, ?_⟩
   · -- `H¹(X, M) = 0`, since `m ≥ d₀`.
@@ -163,3 +165,4 @@ public theorem exists_invertible_isZero_cohomologyOverField_one_and_zero_lt_finr
 end AlgebraicGeometry
 
 end
+end Stacks

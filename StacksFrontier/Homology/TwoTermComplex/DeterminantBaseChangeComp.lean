@@ -17,11 +17,12 @@ scalars.
 * `TwoTermDeterminant.baseChangeMap_comp`: the base change map along `g ∘ f` is the composite.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars
 open scoped ChangeOfRings
 
 namespace TwoTermDeterminant
@@ -246,3 +247,4 @@ end
 end TwoTermDeterminant
 
 end
+end Stacks

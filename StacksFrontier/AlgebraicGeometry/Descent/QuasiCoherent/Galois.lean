@@ -192,8 +192,8 @@ section Coherence
 `AlgebraicGeometry.Scheme.Modules.pullbackComp`. -/
 lemma galoisMapComp'_inv_app {X₁ X₂ X₃ : Scheme.{u}} (p : X₂ ⟶ X₃) (q : X₁ ⟶ X₂)
     (r : X₁ ⟶ X₃) (h : q ≫ p = r)
-    (M : modulePullbackPseudofunctor.{u}.obj (.mk (op X₃))) :
-    (modulePullbackPseudofunctor.mapComp' p.op.toLoc q.op.toLoc r.op.toLoc
+    (M : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.obj (.mk (op X₃))) :
+    (AlgebraicGeometry.modulePullbackPseudofunctor.mapComp' p.op.toLoc q.op.toLoc r.op.toLoc
         (by simp [← h])).inv.toNatTrans.app M =
       ((Scheme.Modules.pullbackComp q p).hom ≫ (Scheme.Modules.pullbackCongr h).hom).app M := by
   subst h; rfl
@@ -201,11 +201,11 @@ lemma galoisMapComp'_inv_app {X₁ X₂ X₃ : Scheme.{u}} (p : X₂ ⟶ X₃) (
 /-- The comparison `Pseudofunctor.mapComp'` at an identity first leg, in terms of
 `AlgebraicGeometry.Scheme.Modules.pullbackId`. -/
 lemma galoisMapComp'_id_hom_app {X₁ X₃ : Scheme.{u}} (q : X₁ ⟶ X₃)
-    (M : modulePullbackPseudofunctor.{u}.obj (.mk (op X₃))) :
-    (modulePullbackPseudofunctor.mapComp' (𝟙 X₃).op.toLoc q.op.toLoc q.op.toLoc
+    (M : AlgebraicGeometry.modulePullbackPseudofunctor.{u}.obj (.mk (op X₃))) :
+    (AlgebraicGeometry.modulePullbackPseudofunctor.mapComp' (𝟙 X₃).op.toLoc q.op.toLoc q.op.toLoc
         (by simp)).hom.toNatTrans.app M =
       (Scheme.Modules.pullback q).map ((Scheme.Modules.pullbackId X₃).inv.app M) :=
-  Pseudofunctor.mapComp'_id_comp_hom_app (F := modulePullbackPseudofunctor.{u}) q.op.toLoc M
+  Pseudofunctor.mapComp'_id_comp_hom_app (F := AlgebraicGeometry.modulePullbackPseudofunctor.{u}) q.op.toLoc M
 
 /-- Reassociation of the composite `(A ≫ B) ≫ P.map (A ≫ B') ≫ c` for a functor `P`. -/
 lemma galoisRearrangeCocycle {C : Type*} [Category C] (P : C ⥤ C) {U V W Z : C}
@@ -276,7 +276,7 @@ variable {G : Type v} [Group G] {X Y : Scheme.{u}} {f : X ⟶ Y}
 
 /-- The isomorphism `ℱ ≅ f_σ^* ℱ` carried by a descent datum for the one-element family
 `{f}`. -/
-def galoisIso (D : modulePullbackPseudofunctor.DescentData (galoisFamily f)) (σ : G) :
+def galoisIso (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (galoisFamily f)) (σ : G) :
     D.obj .unit ≅ (Scheme.Modules.pullback (twist G f a σ)).obj (D.obj .unit) :=
   ((Scheme.Modules.pullbackId X).app (D.obj .unit)).symm ≪≫
     D.iso f (𝟙 X) (twist G f a σ) (by simp) (twist_comp G f a σ)
@@ -284,7 +284,7 @@ def galoisIso (D : modulePullbackPseudofunctor.DescentData (galoisFamily f)) (σ
 /-- The Galois cocycle identity for `Stacks.Descent.galoisIso`, on underlying morphisms, with
 each `Stacks.Descent.galoisIso` written as the inverse of `Scheme.Modules.pullbackId` followed by
 `D.hom`. -/
-lemma galoisIso_mul_hom (D : modulePullbackPseudofunctor.DescentData (galoisFamily f))
+lemma galoisIso_mul_hom (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (galoisFamily f))
     (σ τ : G) :
     ((Scheme.Modules.pullbackId X).app (D.obj .unit)).inv ≫
         D.hom f (𝟙 X) (twist G f a (σ * τ)) (by simp) (twist_comp G f a (σ * τ)) =
@@ -307,7 +307,7 @@ lemma galoisIso_mul_hom (D : modulePullbackPseudofunctor.DescentData (galoisFami
 
 /-- **The Galois cocycle identity** `φ_(στ) = f_σ^*(φ_τ) ∘ φ_σ` for
 `Stacks.Descent.galoisIso`. -/
-lemma galoisIso_mul (D : modulePullbackPseudofunctor.DescentData (galoisFamily f)) (σ τ : G) :
+lemma galoisIso_mul (D : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (galoisFamily f)) (σ τ : G) :
     galoisIso D (σ * τ) = galoisIso (a := a) D σ ≪≫
       (Scheme.Modules.pullback (twist G f a σ)).mapIso (galoisIso D τ) ≪≫
         (pullbackMulIso G f a σ τ).app (D.obj .unit) := by
@@ -325,7 +325,7 @@ lemma galoisIso_mul (D : modulePullbackPseudofunctor.DescentData (galoisFamily f
 
 /-- A morphism of descent data for the one-element family `{f}` is compatible with the Galois
 isomorphisms. -/
-lemma galoisIso_comm {D₁ D₂ : modulePullbackPseudofunctor.DescentData (galoisFamily f)}
+lemma galoisIso_comm {D₁ D₂ : AlgebraicGeometry.modulePullbackPseudofunctor.DescentData (galoisFamily f)}
     (ψ : D₁ ⟶ D₂) (σ : G) :
     (galoisIso (a := a) D₁ σ).hom ≫
         (Scheme.Modules.pullback (twist G f a σ)).map (ψ.hom .unit) =
@@ -345,7 +345,7 @@ variable (G) (f) (a) in
 the one-element family `{f}` to the Galois descent datum given by the isomorphisms
 `D.iso f (𝟙 X) f_σ`. -/
 def galoisDescentFunctor :
-    QuasicoherentDescentData (galoisFamily f) ⥤ GaloisDescentData G f a where
+    AlgebraicGeometry.QuasicoherentDescentData (galoisFamily f) ⥤ GaloisDescentData G f a where
   obj D :=
     { module := D.obj.obj .unit
       isQuasicoherent := D.property .unit
@@ -357,19 +357,19 @@ def galoisDescentFunctor :
 
 /-- The module underlying the image of `D` under `Stacks.Descent.galoisDescentFunctor`. -/
 @[simp]
-lemma galoisDescentFunctor_obj_module (D : QuasicoherentDescentData (galoisFamily f)) :
+lemma galoisDescentFunctor_obj_module (D : AlgebraicGeometry.QuasicoherentDescentData (galoisFamily f)) :
     ((galoisDescentFunctor G f a).obj D).module = D.obj.obj .unit := rfl
 
 /-- The isomorphisms of the image of `D` under `Stacks.Descent.galoisDescentFunctor` are the
 `Stacks.Descent.galoisIso D.obj σ`. -/
 @[simp]
-lemma galoisDescentFunctor_obj_φ (D : QuasicoherentDescentData (galoisFamily f)) (σ : G) :
+lemma galoisDescentFunctor_obj_φ (D : AlgebraicGeometry.QuasicoherentDescentData (galoisFamily f)) (σ : G) :
     ((galoisDescentFunctor G f a).obj D).φ σ = galoisIso D.obj σ := rfl
 
 /-- The module morphism underlying the image of `ψ` under `Stacks.Descent.galoisDescentFunctor`
 is the component of `ψ`. -/
 @[simp]
-lemma galoisDescentFunctor_map_hom {D₁ D₂ : QuasicoherentDescentData (galoisFamily f)}
+lemma galoisDescentFunctor_map_hom {D₁ D₂ : AlgebraicGeometry.QuasicoherentDescentData (galoisFamily f)}
     (ψ : D₁ ⟶ D₂) :
     Hom.hom ((galoisDescentFunctor G f a).map ψ) = ψ.hom.hom .unit := rfl
 
@@ -391,12 +391,12 @@ variable {G : Type v} [Group G] [Finite G] {X Y : Scheme.{u}} (f : X ⟶ Y)
 functor for the one-element family `{f}` is an equivalence. -/
 lemma isEquivalence_canonicalDescentFunctor_galoisFamily
     [qcohPseudofunctor.IsStack Scheme.fpqcTopology.{u}] :
-    (canonicalDescentFunctor (galoisFamily f)).IsEquivalence := by
+    (AlgebraicGeometry.canonicalDescentFunctor (galoisFamily f)).IsEquivalence := by
   obtain ⟨hff⟩ := nonempty_fullyFaithful_canonicalDescentFunctor_of_isPrestack
     (ofArrows_galoisFamily_mem_fpqcPrecoverage f)
   have := hff.full
   have := hff.faithful
-  have : (canonicalDescentFunctor (galoisFamily f)).EssSurj :=
+  have : (AlgebraicGeometry.canonicalDescentFunctor (galoisFamily f)).EssSurj :=
     ⟨fun D ↦ isEffective_of_isStack (ofArrows_galoisFamily_mem_fpqcPrecoverage f) D⟩
   exact { }
 
@@ -412,7 +412,7 @@ theorem nonempty_equivalence_galoisDescentData_of_isStack
     Nonempty ((SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory ≌
       GaloisDescentData G f a) := by
   have := isEquivalence_canonicalDescentFunctor_galoisFamily f
-  exact ⟨(canonicalDescentFunctor (galoisFamily f) ⋙ galoisDescentFunctor G f a).asEquivalence⟩
+  exact ⟨(AlgebraicGeometry.canonicalDescentFunctor (galoisFamily f) ⋙ galoisDescentFunctor G f a).asEquivalence⟩
 
 end Reduction
 

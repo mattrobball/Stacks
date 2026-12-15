@@ -31,16 +31,18 @@ over every object over `S` is commutative. An abelian variety over a field `k` i
 * [Stacks Project, Tag 03RP](https://stacks.math.columbia.edu/tag/03RP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupAlgebraicSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
 
 /-- **The group algebraic space over `S` of a group scheme over `S`** lying in the big fppf
 site (Stacks 043I): `AlgebraicGeometry.Space.GroupAlgebraicSpace.ofGroupSchemeInSite` over the
@@ -58,24 +60,25 @@ instance isCommutative_ofGroupScheme (G : Over S) [GrpObj G] [IsCommMonObj G]
     let P := pointsOnSite 𝒞 S hS (groupSchemeObj 𝒞 S hS G hG) (inferInstanceAs (GrpObj G)) ⋙
       forget GrpCat
     let e : (Z ⟶ (ofGroupScheme (hS := hS) G hG).obj.X) ≃* (Z.left ⟶ P) :=
-      overProdFstHomMulEquiv _ _ Z
+      CategoryTheory.overProdFstHomMulEquiv _ _ Z
     apply e.injective
     rw [map_mul, map_mul, Hom.mul_def, Hom.mul_def]
     ext T z
     change (MonObj.mul (X := P)).app T ((CartesianMonoidalCategory.lift (e x) (e y)).app T z) =
       (MonObj.mul (X := P)).app T ((CartesianMonoidalCategory.lift (e y) (e x)).app T z)
-    rw [lift_app_apply, lift_app_apply]
+    rw [CategoryTheory.lift_app_apply, CategoryTheory.lift_app_apply]
     exact mul_comm (G := (toSchemeOver 𝒞 S hS).obj T.unop ⟶ G) _ _
 
 /-- **The group algebraic space of an abelian variety over `k` is commutative**, since an
 abelian variety is a commutative group scheme (Stacks 03RP,
 `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`). -/
 instance isCommutative_ofGroupScheme_of_isAbelianVariety {k : Type u} [Field k]
-    {hk : 𝒞.Contains (Spec (.of k))} (A : Over (Spec (.of k))) [GrpObj A] [IsAbelianVariety k A]
+    {hk : 𝒞.Contains (AlgebraicGeometry.Spec (.of k))} (A : Over (AlgebraicGeometry.Spec (.of k))) [GrpObj A] [IsAbelianVariety k A]
     (hA : 𝒞.Contains A.left) : (ofGroupScheme (hS := hk) A hA).IsCommutative :=
-  have : IsCommMonObj A := isCommMonObj_of_isProper_of_geometricallyIntegral A
+  have : IsCommMonObj A := AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral A
   isCommutative_ofGroupScheme A hA
 
 end AlgebraicGeometry.Space.GroupAlgebraicSpace
 
 end
+end Stacks

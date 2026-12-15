@@ -123,18 +123,20 @@ Tag 03JI is not proved.
 * [Stacks Project, Tag 03BZ](https://stacks.math.columbia.edu/tag/03BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Being finite locally free of a fixed rank entails being finite locally free, read through
 the forgetful functor to schemes. This is the one monotonicity used below: the universal
@@ -143,7 +145,7 @@ local freeness. -/
 private theorem inverseImage_isFiniteLocallyFreeOfRank_le (r : ℕ) :
     MorphismProperty.inverseImage (IsFiniteLocallyFreeOfRank.property.{u} r)
         (BigFppfOver.toScheme B S hS) ≤
-      MorphismProperty.inverseImage (@IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      MorphismProperty.inverseImage (@IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) := fun _ _ f hf =>
   IsFiniteLocallyFreeOfRank.isFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map f) r (h := hf)
 
@@ -180,10 +182,10 @@ which is Tag 07S6 together with Tag 01ZY, makes it representable. Its point set 
 part (1) of Tag 03BZ. -/
 theorem exists_isRepresentable_isOpenSubspace_of_isClosed_of_restriction_flf
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    {V : BigFppfOver B S hS} (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (b : yoneda.obj V ⟶ X)
     (hbsurj : Function.Surjective (pointsMap B S hS (yoneda.obj V) b))
-    (hbetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hbetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (C : Set (points B S hS X)) (hCclosed : IsClosed C)
     (hCne : (Cᶜ : Set (points B S hS X)).Nonempty)
@@ -191,7 +193,7 @@ theorem exists_isRepresentable_isOpenSubspace_of_isClosed_of_restriction_flf
       (pr₂ : P ⟶ (openSubspaceOfPoints B S hS X Cᶜ).toFunctor),
       IsPullback pr₁ pr₂ b (openSubspaceOfPoints B S hS X Cᶜ).ι →
       (MorphismProperty.inverseImage
-        (@IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+        (@IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf pr₂) :
     ∃ H : Subfunctor X, IsOpenSubspace B S hS H ∧ H.toFunctor.IsRepresentable ∧
       (Set.range (pointsMap B S hS H.toFunctor H.ι)).Nonempty := by
@@ -206,8 +208,8 @@ theorem exists_isRepresentable_isOpenSubspace_of_isClosed_of_restriction_flf
   have hsq : IsPullback (hGrep.fst b) (yoneda.map (hGrep.snd b)) G.ι b := hGrep.isPullback b
   have _hjmopen : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (hGrep.snd b)) := hG.2.property_snd b
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
-  have hbase : ∀ (Q : MorphismProperty Scheme.{u}) [Q.IsStableUnderBaseChange],
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
+  have hbase : ∀ (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsStableUnderBaseChange],
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf b →
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf (hGrep.fst b) :=
     fun Q _ hb => by
@@ -251,7 +253,7 @@ theorem exists_isRepresentable_isOpenSubspace_of_bound_of_h07S8
       IsLocallyQuasiFinite B S hS g →
       ∀ n : ℕ,
         (∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-          ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k)) →
+          ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) →
           ∀ ξ : yoneda.obj T ⟶ X,
             ∃ (P : BigFppfOver B S hS) (p : P ⟶ T) (i : yoneda.obj P ⟶ yoneda.obj W) (r : ℕ),
               r ≤ n ∧ IsFiniteLocallyFreeOfRank
@@ -268,12 +270,12 @@ theorem exists_isRepresentable_isOpenSubspace_of_bound_of_h07S8
                 Set.range (pointsMap B S hS T h) ⊆ Z (r + 1) \ Z r)) :
     ∀ (n : ℕ) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS)
       (b : yoneda.obj V ⟶ X), IsAlgebraicSpace B S hS X →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       Function.Surjective (pointsMap B S hS (yoneda.obj V) b) →
       (∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-        ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k)) →
+        ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) →
         ∀ ξ : yoneda.obj T ⟶ X,
           ∃ (P : BigFppfOver B S hS) (p : P ⟶ T) (i : yoneda.obj P ⟶ yoneda.obj V) (r : ℕ),
             r ≤ n ∧ IsFiniteLocallyFreeOfRank
@@ -340,7 +342,7 @@ theorem exists_isRepresentable_isOpenSubspace_of_bound_of_h07S8
           (MorphismProperty.relative_map
             (P := MorphismProperty.inverseImage (IsFiniteLocallyFreeOfRank.property.{u} r)
               (BigFppfOver.toScheme B S hS)) hr)
-        obtain ⟨x⟩ : Nonempty (Spec (CommRingCat.of k)) := inferInstance
+        obtain ⟨x⟩ : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)) := inferInstance
         have hmem : pointsMap B S hS (yoneda.obj T) ξ
             ((pointsEquivScheme B S hS T).symm (e.inv.base x)) ∈ Z (r + 1) \ Z r :=
           hsub ⟨_, rfl⟩
@@ -364,7 +366,7 @@ theorem exists_isRepresentable_isOpenSubspace_of_h07S8
       IsLocallyQuasiFinite B S hS g →
       ∀ n : ℕ,
         (∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-          ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k)) →
+          ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) →
           ∀ ξ : yoneda.obj T ⟶ X,
             ∃ (P : BigFppfOver B S hS) (p : P ⟶ T) (i : yoneda.obj P ⟶ yoneda.obj W) (r : ℕ),
               r ≤ n ∧ IsFiniteLocallyFreeOfRank
@@ -381,8 +383,8 @@ theorem exists_isRepresentable_isOpenSubspace_of_h07S8
                 Set.range (pointsMap B S hS T h) ⊆ Z (r + 1) \ Z r))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS)
     (b : yoneda.obj V ⟶ X) (hX : IsAlgebraicSpace B S hS X)
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (hbetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (hbetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hbsurj : Function.Surjective (pointsMap B S hS (yoneda.obj V) b))
     (hbfib : HasUniversallyBoundedFibers B S hS V b)
@@ -415,7 +417,7 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_h07S8
       IsLocallyQuasiFinite B S hS g →
       ∀ n : ℕ,
         (∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-          ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k)) →
+          ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) →
           ∀ ξ : yoneda.obj T ⟶ X,
             ∃ (P : BigFppfOver B S hS) (p : P ⟶ T) (i : yoneda.obj P ⟶ yoneda.obj W) (r : ℕ),
               r ≤ n ∧ IsFiniteLocallyFreeOfRank
@@ -443,3 +445,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_h07S8
 end AlgebraicGeometry.Space
 
 end
+end Stacks

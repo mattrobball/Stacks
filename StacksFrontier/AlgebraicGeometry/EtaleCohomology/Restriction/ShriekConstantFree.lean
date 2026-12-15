@@ -122,15 +122,17 @@ this is one step.
 * [Stacks Project, Tag 095N](https://stacks.math.columbia.edu/tag/095N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v' u' v u r w
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C' : Type u'} [Category.{v'} C'] {C : Type u} [Category.{v} C]
 
@@ -142,22 +144,22 @@ sheaves of sets. -/
 public def freeSectionEquiv (J : GrothendieckTopology C) (R : Type max u v) [Ring R]
     [HasWeakSheafify J (ModuleCat.{max u v} R)] (U : C)
     (F : Sheaf J (ModuleCat.{max u v} R)) :
-    ((composeAndSheafify J (ModuleCat.free R)).obj ((sheafifiedYoneda J).obj U) ⟶ F) ≃
+    ((CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).obj ((sheafifiedYoneda J).obj U) ⟶ F) ≃
       (forget (ModuleCat.{max u v} R)).obj (F.obj.obj (op U)) :=
-  ((adjunction J (ModuleCat.adj R)).homEquiv _ F).trans (sectionEquiv J)
+  ((CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv _ F).trans (sectionEquiv J)
 
 /-- **The free module sheaf on `h_U^#` corepresents sections over `U`.** The isomorphism of
 corepresented functors underlying `CategoryTheory.Sheaf.freeSectionEquiv`. -/
 public def coyonedaComposeAndSheafifyFreeIso (J : GrothendieckTopology C) (R : Type max u v)
     [Ring R] [HasWeakSheafify J (ModuleCat.{max u v} R)] (U : C) :
-    coyoneda.obj (op ((composeAndSheafify J (ModuleCat.free R)).obj
+    coyoneda.obj (op ((CategoryTheory.Sheaf.composeAndSheafify J (ModuleCat.free R)).obj
         ((sheafifiedYoneda J).obj U))) ≅
       (sheafSections J (ModuleCat.{max u v} R)).obj (op U) ⋙ forget (ModuleCat.{max u v} R) :=
   NatIso.ofComponents (fun F => Equiv.toIso (freeSectionEquiv J R U F)) (by
     intro F G φ
     ext α
-    change sectionEquiv J ((adjunction J (ModuleCat.adj R)).homEquiv _ _ (α ≫ φ)) = _
-    rw [(adjunction J (ModuleCat.adj R)).homEquiv_naturality_right, sectionEquiv_comp]
+    change sectionEquiv J ((CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv _ _ (α ≫ φ)) = _
+    rw [(CategoryTheory.Sheaf.adjunction J (ModuleCat.adj R)).homEquiv_naturality_right, sectionEquiv_comp]
     rfl)
 
 /-- **The sheaf pullback of a constant sheaf corepresents maps out of its value.** For a
@@ -200,7 +202,7 @@ public def sheafPullbackConstantSheafIsoComposeAndSheafifyFree (π : C' ⥤ C)
     (Functor.sheafPullbackConstruction.sheafPullback π (ModuleCat.{max u v} R) JC' JC).obj
         ((constantSheaf JC' (ModuleCat.{max u v} R)).obj
           (ModuleCat.of R (ULift.{max u v} R))) ≅
-      (composeAndSheafify JC (ModuleCat.free R)).obj ((sheafifiedYoneda JC).obj (π.obj T)) :=
+      (CategoryTheory.Sheaf.composeAndSheafify JC (ModuleCat.free R)).obj ((sheafifiedYoneda JC).obj (π.obj T)) :=
   (Coyoneda.fullyFaithful.preimageIso
     ((coyonedaComposeAndSheafifyFreeIso JC R (π.obj T)).trans
       ((Functor.isoWhiskerLeft _
@@ -219,7 +221,7 @@ public theorem exists_sheafPullbackConstantSheafIsoComposeAndSheafifyFree_bot
               (ModuleCat.{max u v} R) ⊥ ⊥).obj
             ((constantSheaf ⊥ (ModuleCat.{max u v} R)).obj
               (ModuleCat.of R (ULift.{max u v} R))) ≅
-          (composeAndSheafify ⊥ (ModuleCat.free R)).obj ((sheafifiedYoneda ⊥).obj T)) :=
+          (CategoryTheory.Sheaf.composeAndSheafify ⊥ (ModuleCat.free R)).obj ((sheafifiedYoneda ⊥).obj T)) :=
   ⟨hasWeakSheafify_moduleCat.{max u v, v, u} (⊥ : GrothendieckTopology C) R,
     ⟨sheafPullbackConstantSheafIsoComposeAndSheafifyFree (𝟭 C) ⊥ ⊥ R hT⟩⟩
 
@@ -274,6 +276,7 @@ public theorem epi_desc_of_coyonedaSections (J : GrothendieckTopology C) (R : Ty
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The generator of a finite shriek presentation is the free module sheaf on a sheafified
 representable.** `AlgebraicGeometry.moduleShriekConstant` at `U` is the free module sheaf on
@@ -286,15 +289,15 @@ public def moduleShriekConstantIsoFree (B : BigEtaleSite.{u}) (X : B.Scheme)
     (R : Type (u + 1)) [CommRing R] (U : SmallEtale B X.obj X.property) :
     moduleShriekConstant.{u, u + 1, u + 1} B X R U ≅
       (Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.free R)).obj
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
   letI := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B X R
   letI := SmallEtale.hasSheafify_moduleCat.{u, u + 1, u + 1} B U.obj.left R
-  exact (Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyFree
+  exact (CategoryTheory.Sheaf.sheafPullbackConstantSheafIsoComposeAndSheafifyFree
       (smallEtalePostcompose B X.obj X.property U) _ _ R
       (SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property)).trans
     ((Sheaf.composeAndSheafify (SmallEtale.topology B X.obj X.property)
       (ModuleCat.free R)).mapIso
-        ((Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).mapIso
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).mapIso
           (smallEtalePostcomposeFinalIso B X U)))
 
 /-- **`j_{U!}\underline{\Lambda}_U` corepresents sections over `U`.** A morphism out of the
@@ -317,7 +320,7 @@ public def moduleShriekConstantCoyonedaIso (B : BigEtaleSite.{u}) (X : B.Scheme)
         forget (ModuleCat.{max (u + 1) r w} R) := by
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, w} B X R
   letI := SmallEtale.hasSheafify_moduleCat.{u, r, w} B U.obj.left R
-  refine (Sheaf.coyonedaSheafPullbackConstantSheafIso.{u, u + 1, u, u + 1, r, max r w}
+  refine (CategoryTheory.Sheaf.coyonedaSheafPullbackConstantSheafIso.{u, u + 1, u, u + 1, r, max r w}
     (smallEtalePostcompose B X.obj X.property U)
     (SmallEtale.topology B U.obj.left.obj U.obj.left.property)
     (SmallEtale.topology B X.obj X.property) R
@@ -354,14 +357,15 @@ public theorem epi_desc_moduleShriekConstant (B : BigEtaleSite.{u}) (X : B.Schem
     (R : Type (u + 1)) [CommRing R]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} R))
     [HasColimit (Discrete.functor fun p :
-        Sheaf.Sections (SmallEtale.topology B X.obj X.property) R F =>
+        CategoryTheory.Sheaf.Sections (SmallEtale.topology B X.obj X.property) R F =>
       moduleShriekConstant.{u, u + 1, u + 1} B X R p.1)] :
     Epi (Limits.Sigma.desc (fun p :
-        Sheaf.Sections (SmallEtale.topology B X.obj X.property) R F =>
+        CategoryTheory.Sheaf.Sections (SmallEtale.topology B X.obj X.property) R F =>
       (moduleShriekConstantSectionEquiv.{u, u + 1, u + 1} B X R p.1 F).symm p.2)) :=
-  Sheaf.epi_desc_of_coyonedaSections (SmallEtale.topology B X.obj X.property) R _
+  CategoryTheory.Sheaf.epi_desc_of_coyonedaSections (SmallEtale.topology B X.obj X.property) R _
     (fun U => moduleShriekConstantCoyonedaIso.{u, u + 1, u + 1} B X R U) F
 
 end AlgebraicGeometry
 
 end
+end Stacks

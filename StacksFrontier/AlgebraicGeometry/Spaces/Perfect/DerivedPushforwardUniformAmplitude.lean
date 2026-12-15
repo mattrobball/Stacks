@@ -29,6 +29,7 @@ in low degrees after the derived direct image.
 * [Stacks Project, Tag 08IS](https://stacks.math.columbia.edu/tag/08IS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
@@ -37,9 +38,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -49,26 +51,26 @@ attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjec
 
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The derived direct image of a bounded complex with quasi-coherent cohomology has bounded
 amplitude above.**  If `R^p f_* 𝓕 = 0` for all quasi-coherent `𝓕` and `p ≥ N`, and `L` is bounded
 with quasi-coherent cohomology vanishing above `c`, then `H^i(Rf_*L) = 0` for `i ≥ c + N`. -/
 theorem isZero_homology_derivedModulePushforward_of_isLE (f : X ⟶ Y) (N : ℕ)
-    (hN : ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite → ∀ p : ℕ, N ≤ p →
+    (hN : ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) → ∀ p : ℕ, N ≤ p →
       have := hasInjectiveResolutions_modules B S hS X.obj X.property
       IsZero (((modulePushforward B S hS f).rightDerived p).obj F))
     (a : ℤ) : ∀ (n : ℕ) (L : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)), L.IsGE a →
       L.IsLE (a + n) →
-      (∀ q : ℤ, ((DerivedCategory.homologyFunctor _ q).obj L).IsQuasicoherentOnSite) →
+      (∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ q).obj L))) →
       ∀ i : ℤ, a + n + N ≤ i →
         IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).obj
           ((Stacks.DerivedFunctor.totalRightDerived (modulePushforward B S hS f)).obj L)) := by
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
   -- the case of one module placed in degree `c`
   have hsingle : ∀ (M : Modules.{u, u} B S hS X.obj
-      X.property), M.IsQuasicoherentOnSite → ∀ (c i : ℤ),
+      X.property), (SheafOfModules.IsQuasicoherentOnSite M) → ∀ (c i : ℤ),
       c + N ≤ i → IsZero ((DerivedCategory.homologyFunctor
           (Modules.{u, u} B S hS Y.obj Y.property) i).obj
         ((Stacks.DerivedFunctor.totalRightDerived (modulePushforward B S hS f)).obj
@@ -79,13 +81,13 @@ theorem isZero_homology_derivedModulePushforward_of_isLE (f : X ⟶ Y) (N : ℕ)
       (homologyDerivedModulePushforwardSingleIso B S hS f M c i p hp)
   -- an object concentrated in degree `c`
   have hconc : ∀ (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (c : ℤ), K.IsGE c →
-      K.IsLE c → ((DerivedCategory.homologyFunctor _ c).obj K).IsQuasicoherentOnSite →
+      K.IsLE c → (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ c).obj K)) →
       ∀ i : ℤ, c + N ≤ i →
         IsZero ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) i).obj
           ((Stacks.DerivedFunctor.totalRightDerived (modulePushforward B S hS f)).obj K)) := by
     intro K c hGE hLE hqc i hi
     obtain ⟨M, ⟨e⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE K c
-    have hM : M.IsQuasicoherentOnSite :=
+    have hM : (SheafOfModules.IsQuasicoherentOnSite M) :=
       SheafOfModules.IsQuasicoherentOnSite.of_iso
         ((DerivedCategory.homologyFunctor _ c).mapIso e ≪≫
           (DerivedCategory.singleFunctorCompHomologyFunctorIso _ c).app M) hqc
@@ -145,3 +147,4 @@ theorem isZero_homology_derivedModulePushforward_of_isLE (f : X ⟶ Y) (N : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

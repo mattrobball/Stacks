@@ -78,7 +78,7 @@ counits `jₐ! jₐ⁻¹ (j_! 𝒦) ⟶ j_! 𝒦` is an isomorphism `⨁ₐ jₐ
 theorem isIso_biproductDesc_counit_etaleModuleExtensionByZero {X V : Scheme.{u}}
     {ι : Type} [Finite ι] {U : ι → Scheme.{u}} (j : ∀ a, U a ⟶ X)
     [∀ a, IsOpenImmersion (j a)] (jV : V ⟶ X) [IsOpenImmersion jV]
-    (hdisj : Pairwise fun a b => Disjoint (Set.range (j a).base) (Set.range (j b).base))
+    (hdisj : _root_.Pairwise fun a b => Disjoint (Set.range (j a).base) (Set.range (j b).base))
     (hcov : ⋃ a, Set.range (j a).base = Set.range jV.base) (K : EtaleModules.{u, r} Λ V) :
     IsIso (biproduct.desc fun a => (etaleModuleExtensionByZeroAdj.{u, r} Λ (j a)).counit.app
       ((etaleModuleExtensionByZero.{u, r} Λ jV).obj K)) := by

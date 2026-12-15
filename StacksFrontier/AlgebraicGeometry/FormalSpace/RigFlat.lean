@@ -47,11 +47,13 @@ universal-quantifier interface directly to consumers with no unfolding lemma.
 * [Stacks Project, Tag 0GGX](https://stacks.math.columbia.edu/tag/0GGX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,7 +61,7 @@ universe u
 morphism between affine, representable, étale charts of its source and target is induced by a
 rig-flat continuous homomorphism of adic Noetherian topological rings. -/
 @[stacks 0GGX]
-abbrev IsRigFlat (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsRigFlat (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) : Prop :=
   ∀ (U V : FppfSheaf B S hS)
     (_hU : IsAffineFormalAlgebraicSpace B S hS U)
@@ -86,3 +88,4 @@ abbrev IsRigFlat (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

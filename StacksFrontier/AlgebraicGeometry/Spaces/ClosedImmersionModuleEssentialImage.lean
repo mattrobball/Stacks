@@ -237,11 +237,11 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Unconditional
 
-variable {Z X : AlgebraicSpaces B S hS}
+variable {Z X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- **The inverse image of the unit is invertible.** For a closed immersion `i : Z ⟶ X` of
 algebraic spaces and any `𝒪_X`-module `𝒢`, the inverse image `i^*η_𝒢` of the unit of the
@@ -250,11 +250,11 @@ adjunction of Stacks 03LU is an isomorphism.
 The counit is an isomorphism by Stacks 04CJ, part (2), and the triangle identity
 `i^*(η_𝒢) ≫ ε_{i^*𝒢} = 𝟙` then exhibits `i^*η_𝒢` as a left factor of an isomorphism whose right
 factor is one. -/
-theorem isIso_modulePullback_map_modulePullbackAdjunction_unit (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (M : Modules.{u, u} B S hS X.obj X.property) :
-    IsIso ((modulePullback B S hS i).map ((modulePullbackAdjunction B S hS i).unit.app M)) :=
-  Stacks.isIso_leftAdjoint_map_unit_app (modulePullbackAdjunction B S hS i) M
-    (isIso_modulePullbackAdjunction_counit B S hS i hi ((modulePullback B S hS i).obj M))
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_modulePullback_map_modulePullbackAdjunction_unit (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).map ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i).unit.app M)) :=
+  Stacks.isIso_leftAdjoint_map_unit_app (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i) M
+    (Stacks.AlgebraicGeometry.Space.isIso_modulePullbackAdjunction_counit B S hS i hi ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).obj M))
 
 /-- **The unit is invertible on the fibre at a geometric point of the closed subspace.** For a
 closed immersion `i : Z ⟶ X` of algebraic spaces, an `𝒪_X`-module `𝒢` annihilated by the ideal
@@ -265,33 +265,33 @@ The inverse image of the unit is invertible, the functorial form of Stacks 05VQ 
 fibre of an inverse image with the base change of the fibre at the image point, and extension of
 scalars along the surjective homomorphism of stalk rings reflects isomorphisms between modules
 annihilated by its kernel. -/
-theorem isIso_sheafModuleFiber_map_unit_of_mem_range (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : AnnihilatedByKerIdeal B S hS i M) (z : GeometricPoint B S hS Z.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_sheafModuleFiber_map_unit_of_mem_range (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M) (z : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Z.obj) :
     IsIso ((Stacks.sheafModuleFiber
-      (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property)
-      (structureRingSheaf B S hS X)).map ((modulePullbackAdjunction B S hS i).unit.app M)) := by
-  have htgt : IsIso ((ModuleCat.extendScalars (smallEtaleStalkPullbackRingMap B S hS i z)).map
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).map ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i).unit.app M)) := by
+  have htgt : IsIso ((ModuleCat.extendScalars (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS i z)).map
       ((Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property)
-        (smallEtaleRingedTopos B S hS X).O).map
-          ((modulePullbackAdjunction B S hS i).unit.app M))) :=
-    Stacks.isIso_map_of_natIso_of_isIso (modulePullbackFiberIso B S hS i z)
-      ((modulePullbackAdjunction B S hS i).unit.app M)
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).map
+          ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i).unit.app M))) :=
+    Stacks.isIso_map_of_natIso_of_isIso (Stacks.AlgebraicGeometry.Space.modulePullbackFiberIso B S hS i z)
+      ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i).unit.app M)
       (Stacks.isIso_functor_map
-        (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS Z.obj z Z.property)
-          (smallEtaleRingedTopos B S hS Z).O)
-        ((modulePullback B S hS i).map ((modulePullbackAdjunction B S hS i).unit.app M))
-        (isIso_modulePullback_map_modulePullbackAdjunction_unit B S hS i hi M))
-  refine isIso_sheafModuleFiber_map_of_isIso_moduleStalkFunctor_map B S hS _ _ ?_
+        (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Z.obj z Z.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Z).O)
+        ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).map ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i).unit.app M))
+        (Stacks.AlgebraicGeometry.Space.isIso_modulePullback_map_modulePullbackAdjunction_unit B S hS i hi M))
+  refine Stacks.AlgebraicGeometry.Space.isIso_sheafModuleFiber_map_of_isIso_moduleStalkFunctor_map B S hS _ _ ?_
   refine Stacks.ModuleCat.isIso_of_isIso_extendScalars_map
-    (smallEtaleStalkPullbackRingMap B S hS i z)
-    (surjective_smallEtaleStalkPullbackRingMap_of_isClosedImmersion B S hS i z hi) _
-    (fun a ha m ↦ smul_eq_zero_of_mem_ker_smallEtaleStalkPullbackRingMap B S hS i hi z M hM
+    (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS i z)
+    (Stacks.AlgebraicGeometry.Space.surjective_smallEtaleStalkPullbackRingMap_of_isClosedImmersion B S hS i z hi) _
+    (fun a ha m ↦ Stacks.AlgebraicGeometry.Space.smul_eq_zero_of_mem_ker_smallEtaleStalkPullbackRingMap B S hS i hi z M hM
       a ha m)
-    (fun a ha n ↦ smul_eq_zero_of_mem_ker_smallEtaleStalkPullbackRingMap B S hS i hi z
-      ((modulePushforward B S hS i).obj ((modulePullback B S hS i).obj M))
-      (annihilatedByKerIdeal_modulePushforward B S hS i ((modulePullback B S hS i).obj M))
+    (fun a ha n ↦ Stacks.AlgebraicGeometry.Space.smul_eq_zero_of_mem_ker_smallEtaleStalkPullbackRingMap B S hS i hi z
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).obj M))
+      (Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_modulePushforward B S hS i ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).obj M))
       a ha n) htgt
 
 /-- The missing inclusion of the essential-image clause of Stacks 08KS for algebraic spaces.
@@ -300,21 +300,21 @@ by the ideal `ℐ = ker(i♯)` cutting out `Z` is isomorphic to a direct image a
 
 The tag is carried by the next statement, which assembles this with the other inclusion into the
 clause whole. -/
-theorem essImage_modulePushforward_of_annihilatedByKerIdeal (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : AnnihilatedByKerIdeal B S hS i M) :
-    (modulePushforward B S hS i).essImage M := by
-  refine (essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS i hi M).2 ?_
-  refine isIso_of_isIso_geometricModuleStalk B S hS X.obj X.property (structureRingSheaf B S hS X)
-    ((modulePullbackAdjunction B S hS i).unit.app M) fun x ↦ ?_
-  by_cases hx : x.image ∈ Set.range (pointsMap B S hS Z.obj i.hom)
-  · obtain ⟨z, rfl⟩ := exists_geometricPoint_map_eq_of_mem_range B S hS i hi x hx
-    exact isIso_sheafModuleFiber_map_unit_of_mem_range B S hS i hi M hM z
+theorem _root_.Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_of_annihilatedByKerIdeal (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).essImage M := by
+  refine (Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit B S hS i hi M).2 ?_
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_isIso_geometricModuleStalk B S hS X.obj X.property (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+    ((Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS i).unit.app M) fun x ↦ ?_
+  by_cases hx : x.image ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.obj i.hom)
+  · obtain ⟨z, rfl⟩ := Stacks.AlgebraicGeometry.Space.exists_geometricPoint_map_eq_of_mem_range B S hS i hi x hx
+    exact Stacks.AlgebraicGeometry.Space.isIso_sheafModuleFiber_map_unit_of_mem_range B S hS i hi M hM z
   · exact Stacks.isIso_of_subsingleton
-      (subsingleton_sheafModuleFiber_of_annihilatedByKerIdeal_of_notMem B S hS i hi M hM x hx)
-      (subsingleton_sheafModuleFiber_of_annihilatedByKerIdeal_of_notMem B S hS i hi
-        ((modulePushforward B S hS i).obj ((modulePullback B S hS i).obj M))
-        (annihilatedByKerIdeal_modulePushforward B S hS i ((modulePullback B S hS i).obj M))
+      (Stacks.AlgebraicGeometry.Space.subsingleton_sheafModuleFiber_of_annihilatedByKerIdeal_of_notMem B S hS i hi M hM x hx)
+      (Stacks.AlgebraicGeometry.Space.subsingleton_sheafModuleFiber_of_annihilatedByKerIdeal_of_notMem B S hS i hi
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).obj ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).obj M))
+        (Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_modulePushforward B S hS i ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS i).obj M))
         x hx) _
 
 /-- **The essential-image clause of Stacks 08KS for algebraic spaces.** For a closed immersion
@@ -327,17 +327,17 @@ substrate: it states the clause as the source does, so neither inclusion does. T
 `StacksFrontier/AlgebraicGeometry/Spaces/ClosedImmersionModulePushforwardExactness.lean`, in its
 containment form, and the reverse one is the previous statement. -/
 @[stacks 08KS "essential image of the direct image: exactly the annihilated modules"]
-theorem essImage_modulePushforward_iff (i : Z ⟶ X) (hi : IsClosedImmersion B S hS i.hom)
-    (M : Modules.{u, u} B S hS X.obj X.property) :
-    (modulePushforward B S hS i).essImage M ↔ AnnihilatedByKerIdeal B S hS i M :=
-  ⟨annihilatedByKerIdeal_of_essImage_modulePushforward B S hS i,
-    essImage_modulePushforward_of_annihilatedByKerIdeal B S hS i hi M⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff (i : Z ⟶ X) (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).essImage M ↔ Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS i M :=
+  ⟨Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_of_essImage_modulePushforward B S hS i,
+    Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_of_annihilatedByKerIdeal B S hS i hi M⟩
 
 end Unconditional
 
 section Conditional
 
-variable {X Y : AlgebraicSpaces B S hS}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### The embedding clause, and the lift to the annihilated modules -/
 
@@ -349,11 +349,11 @@ This is part (1) of Stacks 04E5,
 `AlgebraicGeometry.Space.fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion`, read as the
 first clause of the definition of a closed immersion of topoi. The tag `04E5` is carried there
 and the tag `08LU` by the definition itself, so none is carried here. -/
-theorem isEmbedding_smallToposMorphismTypeU (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom) :
-    (smallToposMorphismTypeU B S hS f).IsEmbedding :=
-  ⟨(fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS f hf).full,
-    (fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS f hf).faithful⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEmbedding_smallToposMorphismTypeU (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).IsEmbedding :=
+  ⟨(Stacks.AlgebraicGeometry.Space.fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS f hf).full,
+    (Stacks.AlgebraicGeometry.Space.fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS f hf).faithful⟩
 
 /-- Direct image as a functor `Mod(𝒪_X) ⥤ {𝓕 ∈ Mod(𝒪_Y) | 𝓘𝓕 = 0}`, the lift of
 `AlgebraicGeometry.Space.modulePushforward` along
@@ -364,17 +364,17 @@ part (3). `AlgebraicGeometry.Space.quasicoherentModulePushforward` and
 `AlgebraicGeometry.Space.coherentModulePushforward` are its restrictions to the quasi-coherent,
 resp. coherent, modules; the source's quasi-coherence hypothesis is not needed for either half of
 the equivalence, which is why it is dropped here. -/
-def modulePushforwardAnnihilated (f : X ⟶ Y) :
-    Modules.{u, u} B S hS X.obj X.property ⥤ (annihilatedByKerIdeal B S hS f).FullSubcategory :=
-  (annihilatedByKerIdeal B S hS f).lift (modulePushforward B S hS f)
-    fun M ↦ annihilatedByKerIdeal_modulePushforward B S hS f M
+def _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilated (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property ⥤ (Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal B S hS f).FullSubcategory :=
+  (Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal B S hS f).lift (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f)
+    fun M ↦ Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal_modulePushforward B S hS f M
 
 /-- Composing `AlgebraicGeometry.Space.modulePushforwardAnnihilated` with the inclusion of the
 annihilated modules is direct image. This holds by definition: the functor *is* that lift. -/
-def modulePushforwardAnnihilatedCompIso (f : X ⟶ Y) :
-    modulePushforwardAnnihilated B S hS f ⋙
-        ObjectProperty.ι (annihilatedByKerIdeal B S hS f) ≅
-      modulePushforward B S hS f :=
+def _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilatedCompIso (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilated B S hS f ⋙
+        ObjectProperty.ι (Stacks.AlgebraicGeometry.Space.annihilatedByKerIdeal B S hS f) ≅
+      Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f :=
   Iso.refl _
 
 /-- **Stacks 04CJ, part (3), the full-faithfulness assertion with the source unrestricted.**
@@ -386,15 +386,15 @@ It is fully faithful into all `𝒪_Y`-modules by
 fully faithful. The tag is carried by
 `AlgebraicGeometry.Space.fullyFaithfulQuasicoherentModulePushforward`, of which this is the
 restriction-free form. -/
-def fullyFaithfulModulePushforwardAnnihilated (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom) :
-    (modulePushforwardAnnihilated B S hS f).FullyFaithful :=
-  have := (fullyFaithfulModulePushforward B S hS f hf).full
-  have := (fullyFaithfulModulePushforward B S hS f hf).faithful
-  have : (modulePushforwardAnnihilated B S hS f).Faithful :=
-    Functor.Faithful.of_comp_iso (modulePushforwardAnnihilatedCompIso B S hS f)
-  have : (modulePushforwardAnnihilated B S hS f).Full :=
-    Functor.Full.of_comp_faithful_iso (modulePushforwardAnnihilatedCompIso B S hS f)
+def _root_.Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforwardAnnihilated (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilated B S hS f).FullyFaithful :=
+  have := (Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforward B S hS f hf).full
+  have := (Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforward B S hS f hf).faithful
+  have : (Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilated B S hS f).Faithful :=
+    Functor.Faithful.of_comp_iso (Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilatedCompIso B S hS f)
+  have : (Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilated B S hS f).Full :=
+    Functor.Full.of_comp_faithful_iso (Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilatedCompIso B S hS f)
   Functor.FullyFaithful.ofFullyFaithful _
 
 /-! ### The essential image, from the set-level input -/
@@ -410,17 +410,17 @@ This is
 hypotheses are full faithfulness of the direct image on sheaves of sets, available from
 `AlgebraicGeometry.Space.isEmbedding_smallToposMorphismTypeU`. The hypothesis assumes strictly
 less than its conclusion: the same sheaves, with their module structure forgotten. -/
-theorem essSurj_moduleDirectImage_of_moduleSheafEssImage (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hsets : ∀ M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f),
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheafDirectImage B S hS f) M))
-    (M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f)) :
-    (moduleDirectImage B S hS f).essImage M :=
-  have := (isEmbedding_smallToposMorphismTypeU B S hS f hf).full
-  have := (isEmbedding_smallToposMorphismTypeU B S hS f hf).faithful
+theorem _root_.Stacks.AlgebraicGeometry.Space.essSurj_moduleDirectImage_of_moduleSheafEssImage (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hsets : ∀ M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f),
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f) M))
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f)) :
+    (Stacks.AlgebraicGeometry.Space.moduleDirectImage B S hS f).essImage M :=
+  have := (Stacks.AlgebraicGeometry.Space.isEmbedding_smallToposMorphismTypeU B S hS f hf).full
+  have := (Stacks.AlgebraicGeometry.Space.isEmbedding_smallToposMorphismTypeU B S hS f hf).faithful
   Stacks.Sheaves.PushforwardEssentialImage.essImage_pushforwardModuleFunctor
-    (f := smallToposMorphismTypeU B S hS f) (O := structureRingSheaf B S hS X) M (hsets M)
+    (f := Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f) (O := Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X) M (hsets M)
 
 /-- **The essential-image assertion of Stacks 04CJ, part (3) on all modules, from sheaves of
 sets.** An `𝒪_Y`-module is a direct image along the closed immersion `f` exactly when the ideal
@@ -432,15 +432,15 @@ The forward implication is unconditional, being
 whole content of the converse, so **no tag is carried here.** For the same statement with no
 hypothesis beyond the closed immersion, proved by the fibrewise route rather than through the
 topos theory, see `AlgebraicGeometry.Space.essImage_modulePushforward_iff` above. -/
-theorem essImage_modulePushforward_iff_of_moduleSheafEssImage (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hsets : ∀ M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f),
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheafDirectImage B S hS f) M))
-    (G : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePushforward B S hS f).essImage G ↔ AnnihilatedByKerIdeal B S hS f G :=
-  essImage_modulePushforward_iff_of_essSurj B S hS f hf
-    (essSurj_moduleDirectImage_of_moduleSheafEssImage B S hS f hf hsets) G
+theorem _root_.Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_of_moduleSheafEssImage (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hsets : ∀ M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f),
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f) M))
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).essImage G ↔ Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS f G :=
+  Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_of_essSurj B S hS f hf
+    (Stacks.AlgebraicGeometry.Space.essSurj_moduleDirectImage_of_moduleSheafEssImage B S hS f hf hsets) G
 
 /-- **Essential surjectivity of the direct image onto the annihilated modules, from sheaves of
 sets.** Granted `hsets`, every `𝒪_Y`-module annihilated by the ideal cutting out `X` is a direct
@@ -450,14 +450,14 @@ surjective.
 Membership of the essential image of the lift is membership of the essential image of direct
 image itself, the lift being a lift along a full subcategory inclusion; the latter is
 `AlgebraicGeometry.Space.essImage_modulePushforward_iff_of_moduleSheafEssImage`. -/
-theorem essSurj_modulePushforwardAnnihilated_of_moduleSheafEssImage (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hsets : ∀ M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f),
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheafDirectImage B S hS f) M)) :
-    (modulePushforwardAnnihilated B S hS f).EssSurj where
+theorem _root_.Stacks.AlgebraicGeometry.Space.essSurj_modulePushforwardAnnihilated_of_moduleSheafEssImage (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hsets : ∀ M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f),
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f) M)) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilated B S hS f).EssSurj where
   mem_essImage G := by
-    obtain ⟨M, ⟨e⟩⟩ := (essImage_modulePushforward_iff_of_moduleSheafEssImage B S hS f hf hsets
+    obtain ⟨M, ⟨e⟩⟩ := (Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_of_moduleSheafEssImage B S hS f hf hsets
       G.obj).2 G.property
     exact ⟨M, ⟨ObjectProperty.isoMk _ e⟩⟩
 
@@ -470,15 +470,15 @@ Full faithfulness is unconditional
 is `AlgebraicGeometry.Space.essSurj_modulePushforwardAnnihilated_of_moduleSheafEssImage`. This is
 the shape in which Stacks 08BC consumes Stacks 08AM, with the coherence of both sides still
 missing; **no tag is carried.** -/
-theorem isEquivalence_modulePushforwardAnnihilated_of_moduleSheafEssImage (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hsets : ∀ M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f),
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheafDirectImage B S hS f) M)) :
-    (modulePushforwardAnnihilated B S hS f).IsEquivalence :=
-  have := (fullyFaithfulModulePushforwardAnnihilated B S hS f hf).full
-  have := (fullyFaithfulModulePushforwardAnnihilated B S hS f hf).faithful
-  have := essSurj_modulePushforwardAnnihilated_of_moduleSheafEssImage B S hS f hf hsets
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEquivalence_modulePushforwardAnnihilated_of_moduleSheafEssImage (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hsets : ∀ M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f),
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage
+        (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f) M)) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforwardAnnihilated B S hS f).IsEquivalence :=
+  have := (Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforwardAnnihilated B S hS f hf).full
+  have := (Stacks.AlgebraicGeometry.Space.fullyFaithfulModulePushforwardAnnihilated B S hS f hf).faithful
+  have := Stacks.AlgebraicGeometry.Space.essSurj_modulePushforwardAnnihilated_of_moduleSheafEssImage B S hS f hf hsets
   Functor.IsEquivalence.mk
 
 /-! ### The essential image, from the closed-subtopos clause of Stacks 08M0 -/
@@ -491,12 +491,12 @@ image on sheaves of sets is a closed subtopos.
 Only the closed-subtopos clause is assumed: the embedding clause is part (1) of Stacks 04E5, by
 `AlgebraicGeometry.Space.isEmbedding_smallToposMorphismTypeU`. The hypothesis `hcl` is the input
 this topos-theoretic route is missing; see the implementation notes. -/
-theorem isClosedImmersionTopoi_of_isClosedSubtopos (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hcl : IsClosedSubtopos (SmallEtale.topology B S hS Y.obj)
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage) :
-    MorphismOfTopoi.IsClosedImmersion (smallToposMorphismTypeU B S hS f) :=
-  ⟨isEmbedding_smallToposMorphismTypeU B S hS f hf, hcl⟩
+theorem _root_.Stacks.AlgebraicGeometry.Space.isClosedImmersionTopoi_of_isClosedSubtopos (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hcl : Stacks.IsClosedSubtopos (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage) :
+    Stacks.MorphismOfTopoi.IsClosedImmersion (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f) :=
+  ⟨Stacks.AlgebraicGeometry.Space.isEmbedding_smallToposMorphismTypeU B S hS f hf, hcl⟩
 
 /-- **The hypothesis `hsurj` of
 `AlgebraicGeometry.Space.essImage_modulePushforward_iff_of_essSurj`, from the closed-subtopos
@@ -508,15 +508,15 @@ closed-immersion hypothesis of which is assembled by
 `AlgebraicGeometry.Space.isClosedImmersionTopoi_of_isClosedSubtopos`. The route through
 `AlgebraicGeometry.Space.essSurj_moduleDirectImage_of_moduleSheafEssImage` assumes less; this one
 is the form in which the general theory states the input. -/
-theorem essSurj_moduleDirectImage_of_isClosedSubtopos (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hcl : IsClosedSubtopos (SmallEtale.topology B S hS Y.obj)
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage)
-    (M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f)) :
-    (moduleDirectImage B S hS f).essImage M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.essSurj_moduleDirectImage_of_isClosedSubtopos (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hcl : Stacks.IsClosedSubtopos (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage)
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f)) :
+    (Stacks.AlgebraicGeometry.Space.moduleDirectImage B S hS f).essImage M :=
   Stacks.Sheaves.PushforwardEssentialImage.essSurj_pushforwardModuleFunctor
-    (smallToposMorphismTypeU B S hS f) (structureRingSheaf B S hS X)
-    (isClosedImmersionTopoi_of_isClosedSubtopos B S hS f hf hcl) M
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f) (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)
+    (Stacks.AlgebraicGeometry.Space.isClosedImmersionTopoi_of_isClosedSubtopos B S hS f hf hcl) M
 
 /-- **The essential-image assertion of Stacks 04CJ, part (3) on all modules, from the
 closed-subtopos clause.** An `𝒪_Y`-module is a direct image along the closed immersion `f` exactly
@@ -527,14 +527,14 @@ on sheaves of sets is a closed subtopos.
 input named in the implementation notes. For the same statement with no hypothesis beyond the
 closed immersion, proved by the fibrewise route, see
 `AlgebraicGeometry.Space.essImage_modulePushforward_iff` above. -/
-theorem essImage_modulePushforward_iff_of_isClosedSubtopos (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hcl : IsClosedSubtopos (SmallEtale.topology B S hS Y.obj)
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage)
-    (G : Modules.{u, u} B S hS Y.obj Y.property) :
-    (modulePushforward B S hS f).essImage G ↔ AnnihilatedByKerIdeal B S hS f G :=
-  essImage_modulePushforward_iff_of_essSurj B S hS f hf
-    (essSurj_moduleDirectImage_of_isClosedSubtopos B S hS f hf hcl) G
+theorem _root_.Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_of_isClosedSubtopos (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hcl : Stacks.IsClosedSubtopos (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) :
+    (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).essImage G ↔ Stacks.AlgebraicGeometry.Space.AnnihilatedByKerIdeal B S hS f G :=
+  Stacks.AlgebraicGeometry.Space.essImage_modulePushforward_iff_of_essSurj B S hS f hf
+    (Stacks.AlgebraicGeometry.Space.essSurj_moduleDirectImage_of_isClosedSubtopos B S hS f hf hcl) G
 
 /-- **The set-level input, from the closed-subtopos clause.** If the essential image of the direct
 image on sheaves of sets is a closed subtopos, the underlying sheaf of sets of every sheaf of
@@ -544,15 +544,15 @@ This is `Stacks.Sheaves.PushforwardEssentialImage.moduleSheaf_mem_essImage_pushf
 uses the closed-subtopos clause alone, and it is what makes the hypothesis of
 `AlgebraicGeometry.Space.essSurj_moduleDirectImage_of_moduleSheafEssImage` the weaker of the
 two. -/
-theorem moduleSheafEssImage_of_isClosedSubtopos (f : X ⟶ Y)
-    (hf : IsClosedImmersion B S hS f.hom)
-    (hcl : IsClosedSubtopos (SmallEtale.topology B S hS Y.obj)
-      (smallToposMorphismTypeU B S hS f).pushforward.essImage)
-    (M : SheafOfModules.{u} (structureRingSheafDirectImage B S hS f)) :
-    (smallToposMorphismTypeU B S hS f).pushforward.essImage
-      (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheafDirectImage B S hS f) M) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafEssImage_of_isClosedSubtopos (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom)
+    (hcl : Stacks.IsClosedSubtopos (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage)
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f)) :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS f).pushforward.essImage
+      (Stacks.CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (Stacks.AlgebraicGeometry.Space.structureRingSheafDirectImage B S hS f) M) :=
   Stacks.Sheaves.PushforwardEssentialImage.moduleSheaf_mem_essImage_pushforward
-    (isClosedImmersionTopoi_of_isClosedSubtopos B S hS f hf hcl) M
+    (Stacks.AlgebraicGeometry.Space.isClosedImmersionTopoi_of_isClosedSubtopos B S hS f hf hcl) M
 
 end Conditional
 

@@ -73,14 +73,14 @@ namespace Stacks.Sites.FibredCategory
 -- a fibre or about a chosen pullback are not type-correct at `implicit` transparency; see the
 -- implementation notes. (Mathlib already marks `Over.post` `[implicit_reducible]`.)
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.chosenPullbacks
+  CategoryTheory.Functor.chosenPullbacks
 
 universe uD vD uC vC w
 
 variable (s : FibredCategorySituation.{uD, vD, uC, vC, w}) (U : s.C)
 
 private noncomputable def cartesianLiftFunctor : Over (s.p.obj U) ⥤ Over U := by
-  let c := Functor.chosenPullbacks s.p
+  let c := CategoryTheory.Functor.chosenPullbacks s.p
   let x : s.p.Fiber (s.p.obj U) := ⟨U, rfl⟩
   refine
     { obj := fun V => Over.mk (c.map V.hom x)
@@ -113,7 +113,7 @@ attribute [local implicit_reducible] cartesianLiftFunctor
 /-- The structure arrow of the lift of `V` is the chosen pullback of `V.hom` along `U`. -/
 private lemma cartesianLiftFunctor_obj_hom (V : Over (s.p.obj U)) :
     ((cartesianLiftFunctor s U).obj V).hom =
-      (Functor.chosenPullbacks s.p).map V.hom ⟨U, rfl⟩ := rfl
+      (CategoryTheory.Functor.chosenPullbacks s.p).map V.hom ⟨U, rfl⟩ := rfl
 
 /-- The structure arrow of the lift of `V` is strongly cartesian over `V.hom`: it is a chosen
 pullback, and those are strongly cartesian by construction. This is the hypothesis every
@@ -121,17 +121,17 @@ universal property used below needs, so it is supplied as an instance. -/
 private instance cartesianLiftFunctor_isStronglyCartesian (V : Over (s.p.obj U)) :
     s.p.IsStronglyCartesian V.hom ((cartesianLiftFunctor s U).obj V).hom := by
   rw [cartesianLiftFunctor_obj_hom]
-  exact (Functor.chosenPullbacks s.p).isStronglyCartesian V.hom ⟨U, rfl⟩
+  exact (CategoryTheory.Functor.chosenPullbacks s.p).isStronglyCartesian V.hom ⟨U, rfl⟩
 
 private lemma cartesianLiftFunctor_isStronglyCartesian_map_self (V : Over (s.p.obj U)) :
     s.p.IsStronglyCartesian (s.p.map ((cartesianLiftFunctor s U).obj V).hom)
       ((cartesianLiftFunctor s U).obj V).hom :=
-  Functor.isStronglyCartesian_map_self s.p V.hom _
+  CategoryTheory.Functor.isStronglyCartesian_map_self s.p V.hom _
 
 private noncomputable def cartesianLiftFunctor_base :
     cartesianLiftFunctor s U ⋙ (Over.post s.p : Over U ⥤ Over (s.p.obj U)) ≅
       𝟭 (Over (s.p.obj U)) := by
-  let c := Functor.chosenPullbacks s.p
+  let c := CategoryTheory.Functor.chosenPullbacks s.p
   let x : s.p.Fiber (s.p.obj U) := ⟨U, rfl⟩
   refine NatIso.ofComponents (fun V => Over.isoMk (eqToIso (c.obj V.hom x).property) ?_) ?_
   · change eqToHom (c.obj V.hom x).property ≫ V.hom = s.p.map (c.map V.hom x)
@@ -184,7 +184,7 @@ private lemma cartesianLiftFunctor_lift_comp {X : Over U} {V V' : Over (s.p.obj 
     cartesianLiftFunctor_lift s U (f ≫ g) =
       cartesianLiftFunctor_lift s U f ≫ (cartesianLiftFunctor s U).map g := by
   apply Over.OverMorphism.ext
-  let c := Functor.chosenPullbacks s.p
+  let c := CategoryTheory.Functor.chosenPullbacks s.p
   let x : s.p.Fiber (s.p.obj U) := ⟨U, rfl⟩
   let l := (cartesianLiftFunctor_lift s U f).left
   have hfac : s.p.map X.hom = (f.left ≫ g.left) ≫ V'.hom := by
@@ -205,7 +205,7 @@ private lemma cartesianLiftFunctor_lift_comp {X : Over U} {V V' : Over (s.p.obj 
 
 private noncomputable def cartesianLiftFunctor_adj :
     (Over.post s.p : Over U ⥤ Over (s.p.obj U)) ⊣ cartesianLiftFunctor s U := by
-  let c := Functor.chosenPullbacks s.p
+  let c := CategoryTheory.Functor.chosenPullbacks s.p
   let x : s.p.Fiber (s.p.obj U) := ⟨U, rfl⟩
   let e := cartesianLiftFunctor_base s U
   refine Adjunction.mkOfHomEquiv
@@ -271,11 +271,11 @@ private lemma projectionSliceContinuous :
                 O := s.base.O.over (s.p.obj U) }
       C := Over U
       p := Over.post s.p
-      isFibered := Functor.isFibered_overPost s.p U }
+      isFibered := CategoryTheory.Functor.isFibered_overPost s.p U }
   have h := FibredCategorySituation.isContinuous t
   change (Over.post s.p : Over U ⥤ Over (s.p.obj U)).IsContinuous
-    ((Over.post s.p).inheritedTopology (s.base.J.over (s.p.obj U))) _ at h
-  rwa [Functor.inheritedTopology_overPost s.p s.base.J U] at h
+    ((CategoryTheory.Functor.inheritedTopology (Over.post s.p) (s.base.J.over (s.p.obj U)))) _ at h
+  rwa [CategoryTheory.Functor.inheritedTopology_overPost s.p s.base.J U] at h
 
 private lemma coverage_contains_presieve {C : Type*} [Category* C] (K : Coverage C)
     [K.toPrecoverage.HasIsos] [K.toPrecoverage.IsStableUnderComposition]
@@ -307,7 +307,7 @@ private lemma cartesianLiftFunctor_unit_isIso (X : Over U)
     IsIso ((cartesianLiftFunctor_adj s U).unit.app X) := by
   let Y := (cartesianLiftFunctor s U).obj ((Over.post s.p).obj X)
   have hc : s.p.IsStronglyCartesian (s.p.map X.hom) Y.hom :=
-    (chosenPullbacks s.p).isStronglyCartesian (s.p.map X.hom) ⟨U, rfl⟩
+    (CategoryTheory.Functor.chosenPullbacks s.p).isStronglyCartesian (s.p.map X.hom) ⟨U, rfl⟩
   let e : X ≅ Y := Over.isoMk
     (IsCartesian.domainUniqueUpToIso s.p (s.p.map X.hom) Y.hom X.hom)
     (IsCartesian.fac s.p (s.p.map X.hom) Y.hom X.hom)
@@ -341,34 +341,34 @@ private lemma cartesianSectionCocontinuous :
   let q : Over U ⥤ Over (s.p.obj U) := Over.post s.p
   let v := cartesianLiftFunctor s U
   let adj := cartesianLiftFunctor_adj s U
-  have : q.IsFibered := Functor.isFibered_overPost s.p U
+  have : q.IsFibered := CategoryTheory.Functor.isFibered_overPost s.p U
   constructor
   intro V S hS
-  rw [← Functor.inheritedTopology_overPost s.p s.base.J U] at hS
-  have : (Functor.inheritedCoverage q (s.base.J.over (s.p.obj U))).toPrecoverage.HasIsos :=
-    inferInstanceAs (q.inheritedPrecoverage (s.base.J.over (s.p.obj U)).toPrecoverage).HasIsos
-  have : (Functor.inheritedCoverage q
+  rw [← CategoryTheory.Functor.inheritedTopology_overPost s.p s.base.J U] at hS
+  have : (CategoryTheory.Functor.inheritedCoverage q (s.base.J.over (s.p.obj U))).toPrecoverage.HasIsos :=
+    inferInstanceAs ((CategoryTheory.Functor.inheritedPrecoverage q (s.base.J.over (s.p.obj U)).toPrecoverage)).HasIsos
+  have : (CategoryTheory.Functor.inheritedCoverage q
       (s.base.J.over (s.p.obj U))).toPrecoverage.IsStableUnderComposition :=
     inferInstanceAs
-      (q.inheritedPrecoverage (s.base.J.over (s.p.obj U)).toPrecoverage).IsStableUnderComposition
+      ((CategoryTheory.Functor.inheritedPrecoverage q (s.base.J.over (s.p.obj U)).toPrecoverage)).IsStableUnderComposition
   obtain ⟨R, hR, hRS⟩ := coverage_contains_presieve
-    (Functor.inheritedCoverage q (s.base.J.over (s.p.obj U))) hS
+    (CategoryTheory.Functor.inheritedCoverage q (s.base.J.over (s.p.obj U))) hS
   have : IsIso (adj.counit.app V) := by
     rw [NatTrans.congr_app (cartesianLiftFunctor_adj_counit s U) V]
     infer_instance
   apply (s.base.J.over (s.p.obj U)).superset_covering _
-    ((s.base.J.over (s.p.obj U)).pullback_stable (inv (adj.counit.app V)) hR.2)
+    ((s.base.J.over (s.p.obj U)).pullback_stable (CategoryTheory.inv (adj.counit.app V)) hR.2)
   intro W f hf
   rcases hf with ⟨Z, a, b, hb, hab⟩
   rcases hb with ⟨hb⟩
   rename_i X b
   have hb' : s.p.IsStronglyCartesian (s.p.map b.left) b.left := by
-    apply (Functor.isStronglyCartesian_overForget_comp_iff s.p U b).1
-    have h := (isStronglyCartesian_comp_forget_iff q b).1 (hR.1 b hb)
+    apply (CategoryTheory.Functor.isStronglyCartesian_overForget_comp_iff s.p U b).1
+    have h := (CategoryTheory.Functor.isStronglyCartesian_comp_forget_iff q b).1 (hR.1 b hb)
     simpa only [q, Over.post_forget_eq_forget_comp] using h
   have := isStronglyCartesian_hom_of_isStronglyCartesian_left s U b
   have := cartesianLiftFunctor_unit_isIso s U X
-  have hfactor : v.map f = v.map a ≫ inv (adj.unit.app X) ≫ b := by
+  have hfactor : v.map f = v.map a ≫ CategoryTheory.inv (adj.unit.app X) ≫ b := by
     have heq : f = a ≫ q.map b ≫ adj.counit.app V := by
       simpa only [Category.assoc, IsIso.inv_hom_id, Category.comp_id] using
         (congrArg (fun k => k ≫ adj.counit.app V) hab).symm
@@ -380,11 +380,11 @@ private lemma cartesianSectionCocontinuous :
     simp only [Category.assoc]
     rw [show adj.unit.app (v.obj V) ≫ v.map (adj.counit.app V) = 𝟙 _ from
       adj.right_triangle_components V]
-    exact congrArg (fun k => v.map a ≫ inv (adj.unit.app X) ≫ k) (Category.comp_id b)
+    exact congrArg (fun k => v.map a ≫ CategoryTheory.inv (adj.unit.app X) ≫ k) (Category.comp_id b)
   change S (v.map f)
   rw [hfactor]
   simpa only [Category.assoc] using
-    S.downward_closed (hRS _ _ hb) (v.map a ≫ inv (adj.unit.app X))
+    S.downward_closed (hRS _ _ hb) (v.map a ≫ CategoryTheory.inv (adj.unit.app X))
 
 /-- The data specifying the section of the projection localized at `U`. -/
 public structure LocalizedProjectionSection where
@@ -482,7 +482,7 @@ private theorem nonempty_localizedProjectionSection :
   have : v.IsCocontinuous K J := cartesianSectionCocontinuous s U
   let e : q.sheafPushforwardCocontinuous A J K ≅
       v.sheafPushforwardContinuous A K J :=
-    (cartesianLiftFunctor_adj s U).sheafPushforwardCocontinuousIso A
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (cartesianLiftFunctor_adj s U)) A)
   have : (q.sheafPushforwardContinuous A J K).IsRightAdjoint :=
     (q.sheafAdjunctionContinuous A J K).isRightAdjoint
   have : (q.sheafPushforwardCocontinuous A J K).IsRightAdjoint :=

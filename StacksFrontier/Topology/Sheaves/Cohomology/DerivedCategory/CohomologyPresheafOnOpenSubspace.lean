@@ -26,7 +26,7 @@ and of `H^q(U, K) = H^q(U, K|_U)` (Tag 0D5V).
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
-open ExtensionByZeroModules (resRing)
+open _root_.Stacks.ExtensionByZeroModules (resRing)
 open Stacks.Cohomology.OpenSubspace (derivedRestriction derivedSectionsOnOpenSubspace
   cohomologyOnOpenIsoRestriction)
 

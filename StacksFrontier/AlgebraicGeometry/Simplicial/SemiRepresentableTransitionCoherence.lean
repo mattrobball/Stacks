@@ -61,6 +61,7 @@ unaffordable, while each commutation isomorphism is checked at one functor only.
 * [Stacks Project, Tag 0D9W](https://stacks.math.columbia.edu/tag/0D9W)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSemiRepresentable.transitionSiteFunctor_isCocontinuous
 attribute [local instance]
@@ -68,7 +69,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open CategoryTheory.SemiRepresentable
 
 universe u
@@ -97,7 +98,7 @@ end CategoryTheory
 
 namespace CategoryTheory.SimplicialSemiRepresentable
 
-variable (X : RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.toCoverage.HasPullbacks]
   (K : SimplicialObject (FormalCoproduct.{u} X.C))
 
 /-- **Restriction along `r_φ` is left adjoint to the direct image along `f_φ`.** -/
@@ -312,7 +313,7 @@ theorem transitionSheafPushforward_map_moduleSheafTransitionPushforwardIso_inv_a
     SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) (N : SheafOfModules.{u} (componentRing X K n)) :
     (transitionSheafPushforward X K ψ).map ((moduleSheafTransitionPushforwardIso X K φ).inv.app N) =
         𝟙 _ :=
-  Functor.map_id _ _
+  CategoryTheory.Functor.map_id _ _
 
 /-- The commutation isomorphism of the direct image is the identity. -/
 theorem moduleSheafTransitionPushforwardIso_inv_app {l m : SimplexCategory} (ψ : l ⟶ m) (N :
@@ -482,3 +483,5 @@ theorem transitionPullbackModulesCompIso_comm {l m n : SimplexCategory} (ψ : l 
   exact leftAdjointCompIso_hom_app_comp_leftAdjointUniq_hom_app _ _ _ _ _ _ _ M
 
 end CategoryTheory.SimplicialSemiRepresentable
+end
+end Stacks

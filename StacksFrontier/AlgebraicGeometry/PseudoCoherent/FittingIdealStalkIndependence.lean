@@ -72,10 +72,11 @@ unfolding.
 * [Stacks Project, Tag 0ESP](https://stacks.math.columbia.edu/tag/0ESP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -87,7 +88,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace DerivedFreeModel
 
-variable {X : Scheme.{u}} {K : CochainComplex X.Modules ℤ} {U : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {K : CochainComplex X.Modules ℤ} {U : X.Opens}
 
 /-- The stalk at a point `x` of `U` of an `𝒪_U`-module, read over `𝒪_{X,x}` through the stalk map
 of the inclusion of `U`. This is the second factor of the presentation
@@ -123,7 +124,7 @@ instance openStalkFunctor_preservesFiniteColimits (U : X.Opens) (x : X) (hx : x 
 /-- **The stalk functor at a point `x` of `U` factors through the restriction to `U`.** This is
 `Stacks.Duality.affineRestrictStalkNatIso`, read with the second factor named. -/
 def openStalkFunctorIso (U : X.Opens) (x : X) (hx : x ∈ U) :
-    Scheme.Modules.restrictFunctor U.ι ⋙ openStalkFunctor U x hx ≅
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ openStalkFunctor U x hx ≅
       Stacks.Duality.modulesStalkFunctor x :=
   Stacks.Duality.affineRestrictStalkNatIso x hx
 
@@ -132,7 +133,7 @@ the complex of stalk modules.** This is `Stacks.Duality.affineRestrictStalkNatIs
 degreewise. -/
 def stalkRestrictComplexIso (U : X.Opens) (x : X) (hx : x ∈ U) (C : CochainComplex X.Modules ℤ) :
     ((openStalkFunctor U x hx).mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        (((Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex
+        (((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj C) ≅
       ((Stacks.Duality.modulesStalkFunctor x).mapHomologicalComplex (ComplexShape.up ℤ)).obj C :=
   HomologicalComplex.Hom.isoOfComponents
@@ -207,7 +208,7 @@ theorem map_germ_fittingIdeal_eq (E : DerivedCategory X.Modules)
 
 /-- **The ideal of minors of a finite free model over an affine open does not depend on the model
 nor on the representing complex.** -/
-theorem fittingIdeal_eq_of_isAffineOpen (hU : IsAffineOpen U) (E : DerivedCategory X.Modules)
+theorem fittingIdeal_eq_of_isAffineOpen (hU : AlgebraicGeometry.IsAffineOpen U) (E : DerivedCategory X.Modules)
     {K₁ K₂ : CochainComplex X.Modules ℤ} (h₁ : DerivedCategory.Q.obj K₁ ≅ E)
     (h₂ : DerivedCategory.Q.obj K₂ ≅ E) (M₁ : DerivedFreeModel K₁ U) (M₂ : DerivedFreeModel K₂ U)
     (p k : ℤ) : M₁.fittingIdeal p k = M₂.fittingIdeal p k := by
@@ -250,3 +251,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

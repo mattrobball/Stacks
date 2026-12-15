@@ -32,28 +32,30 @@ many irreducible components. This file builds the situation from `A` and `f` alo
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace VanishingSituation
 
 /-- The special fibre of a morphism of finite type to the spectrum of a Noetherian local ring has
 finitely many irreducible components. -/
 theorem finite_irreducibleComponents_fiber_closedPoint {A : Type u} [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] [QuasiCompact f] :
+    [IsLocalRing A] [IsNoetherianRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     (irreducibleComponents (f.fiber (IsLocalRing.closedPoint A))).Finite := by
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   have : TopologicalSpace.NoetherianSpace (f ⁻¹' {IsLocalRing.closedPoint A}) :=
     TopologicalSpace.NoetherianSpace.set _
   have : TopologicalSpace.NoetherianSpace (f.fiber (IsLocalRing.closedPoint A)) :=
@@ -64,9 +66,9 @@ theorem finite_irreducibleComponents_fiber_closedPoint {A : Type u} [CommRing A]
 /-- **Situation [Stacks, Tag 0AX8] from a modification.** The enumeration of the irreducible
 components of the special fibre is any enumeration of that finite set. -/
 def ofModification (A : Type u) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    [IsNormalDomain A] (hdim : ringKrullDim A = 2) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+    [IsNormalDomain A] (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (hf : IsModification f) : VanishingSituation.{u} :=
-  haveI : IsProper f := hf.isProper
+  haveI : AlgebraicGeometry.IsProper f := hf.isProper
   haveI := (finite_irreducibleComponents_fiber_closedPoint f).to_subtype
   { A := A
     dimension_two := hdim
@@ -104,3 +106,4 @@ end VanishingSituation
 end AlgebraicGeometry
 
 end
+end Stacks

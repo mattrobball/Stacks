@@ -100,9 +100,9 @@ chart, is the image of its pullback along `𝔸^r_U → 𝔸^r_k`. -/
 theorem chartMvPolynomialEquiv_parameterBaseMap_appLE (b : Γ(D.parameterBase, ⊤)) :
     D.chartMvPolynomialEquiv U
         (D.parameterBaseMap.appLE ⊤ (D.chartOpen U : D.parameterSpace.Opens) le_top b) =
-      (AffineSpace.ΓIso D.basisIndex U.toScheme).hom
+      (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex U.toScheme).hom
         ((AffineSpace.map D.basisIndex (U.ι ≫ D.toBase)).appTop b) := by
-  change (AffineSpace.ΓIso D.basisIndex U.toScheme).hom
+  change (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex U.toScheme).hom
       ((D.chartΓEquiv U).symm
         (D.parameterBaseMap.appLE ⊤ (D.chartOpen U : D.parameterSpace.Opens) le_top b)) = _
   congr 1
@@ -133,7 +133,7 @@ theorem universalFamily_appLE_chartDivisorOpen :
 /-- The ring map of the universal family over a chart, read in the polynomial ring. -/
 theorem chartDivisorParameterMap_apply (b : Γ(D.parameterBase, ⊤)) :
     D.chartDivisorParameterMap c b =
-      Ideal.Quotient.mk _ ((AffineSpace.ΓIso D.basisIndex c.U.toScheme).hom
+      Ideal.Quotient.mk _ ((AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex c.U.toScheme).hom
         ((AffineSpace.map D.basisIndex (c.U.ι ≫ D.toBase)).appTop b)) := by
   change D.chartSubschemeΓEquiv c.U c.triv
       ((D.universalFamily.appLE ⊤ (D.chartDivisorOpen c.U) le_top) b) = _
@@ -157,10 +157,10 @@ theorem chartDivisorParameterMap_parameterBaseΓEquiv (p : MvPolynomial D.basisI
     refine MvPolynomial.ringHom_ext (fun a ↦ ?_) (fun j ↦ ?_) <;>
       rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.coe_coe,
         D.chartDivisorParameterMap_apply c]
-    · rw [D.parameterBaseΓEquiv_C, AffineSpace.map_appTop_over_appTop,
-        AffineSpace.ΓIso_hom_appTop, MvPolynomial.map_C]
+    · rw [D.parameterBaseΓEquiv_C, AlgebraicGeometry.AffineSpace.map_appTop_over_appTop,
+        AlgebraicGeometry.AffineSpace.ΓIso_hom_appTop, MvPolynomial.map_C]
       rfl
-    · rw [D.parameterBaseΓEquiv_X, AffineSpace.map_appTop_coord, AffineSpace.ΓIso_hom_coord,
+    · rw [D.parameterBaseΓEquiv_X, AffineSpace.map_appTop_coord, AlgebraicGeometry.AffineSpace.ΓIso_hom_coord,
         MvPolynomial.map_X]
   exact DFunLike.congr_fun h p
 

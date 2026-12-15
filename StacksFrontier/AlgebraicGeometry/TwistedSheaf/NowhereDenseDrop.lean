@@ -48,11 +48,13 @@ instead for a `𝒢` of smaller support.
 
 @[expose] public section
 
-open CategoryTheory Topology TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.Topology _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A coherent sheaf supported on a nowhere dense closed part of `Supp 𝒢` has strictly
 smaller support dimension.** This is the shape in which the inductive step of
@@ -64,9 +66,9 @@ Nowhere density is asked for *inside* `Supp 𝒢`, which is the only form in whi
 information: a subset nowhere dense in the whole of `X` need not be nowhere dense in a
 positive-dimensional closed subset, and conversely `Supp 𝒢` itself is typically nowhere dense
 in `X`. -/
-theorem natDimSupp_lt_natDimSupp_of_isNowhereDense (k : Type u) [Field k] {X : Scheme.{u}}
-    [NoetherianSpace X] (f : X ⟶ Spec (.of k)) [IsProper f] (G F : X.Modules)
-    (hF : SheafOfModules.IsCoherent F)
+theorem natDimSupp_lt_natDimSupp_of_isNowhereDense (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    [NoetherianSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (G F : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (hsub : SheafOfModules.supp F ⊆ SheafOfModules.supp G)
     (hnd : IsNowhereDense
       ((Subtype.val : SheafOfModules.supp G → X) ⁻¹' SheafOfModules.supp F))
@@ -74,7 +76,7 @@ theorem natDimSupp_lt_natDimSupp_of_isNowhereDense (k : Type u) [Field k] {X : S
     natDimSupp F < natDimSupp G :=
   have := hF.isFiniteType
   toNat_unbotD_topologicalKrullDim_lt_of_isNowhereDense_subspace hsub
-    (_root_.SheafOfModules.isClosed_supp F) hnd (topologicalKrullDim_supp_ne_top k f G) hG0
+    (SheafOfModules.isClosed_supp F) hnd (topologicalKrullDim_supp_ne_top k f G) hG0
 
 /-- **The support-dimension drop from the irreducible components of `Supp 𝒢`.** This is
 `AlgebraicGeometry.natDimSupp_lt_natDimSupp_of_isNowhereDense` with its relative
@@ -84,8 +86,8 @@ actually check: no irreducible component of `Supp 𝒢` lies inside `Supp ℱ`. 
 space the two are equivalent for a closed `Supp ℱ`, and this is the form in which a
 generic-point argument discharges the hypothesis. -/
 theorem natDimSupp_lt_natDimSupp_of_forall_irreducibleComponents (k : Type u) [Field k]
-    {X : Scheme.{u}} [NoetherianSpace X] (f : X ⟶ Spec (.of k)) [IsProper f] (G F : X.Modules)
-    (hF : SheafOfModules.IsCoherent F)
+    {X : AlgebraicGeometry.Scheme.{u}} [NoetherianSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (G F : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (hsub : SheafOfModules.supp F ⊆ SheafOfModules.supp G)
     (hcomp : ∀ Z ∈ irreducibleComponents (SheafOfModules.supp G),
       ¬ (Subtype.val '' Z ⊆ SheafOfModules.supp F))
@@ -94,7 +96,7 @@ theorem natDimSupp_lt_natDimSupp_of_forall_irreducibleComponents (k : Type u) [F
   have := hF.isFiniteType
   natDimSupp_lt_natDimSupp_of_isNowhereDense k f G F hF hsub
     ((isNowhereDense_preimage_val_iff_forall_irreducibleComponents
-      (_root_.SheafOfModules.isClosed_supp F)).2 hcomp) hG0
+      (SheafOfModules.isClosed_supp F)).2 hcomp) hG0
 
 /-- **The support-dimension drop for a sheaf of full support, from nowhere density in the
 scheme.** When `Supp 𝒢` is everything, `natDimSupp 𝒢` is the dimension of the scheme and the
@@ -110,21 +112,22 @@ The Noetherian and locally Noetherian hypotheses are not asked of the caller: a 
 over a field is locally of finite type over a Noetherian base and quasi-compact, hence
 Noetherian. -/
 theorem natDimSupp_lt_natDimSupp_of_isNowhereDense_of_supp_eq_univ (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (G F : X.Modules)
-    (hF : SheafOfModules.IsCoherent F)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (G F : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent F)
     (hG : SheafOfModules.supp G = Set.univ)
     (hnd : IsNowhereDense (SheafOfModules.supp F))
     (hG0 : natDimSupp G ≠ 0) :
     natDimSupp F < natDimSupp G := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := IsNoetherian.mk
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   have := hF.isFiniteType
   have hdimG : natDimSupp G = ((topologicalKrullDim X).unbotD 0).toNat := by
     unfold natDimSupp
     rw [hG, topologicalKrullDim_univ]
   rw [hdimG] at hG0 ⊢
-  exact hnd.toNat_unbotD_topologicalKrullDim_lt (_root_.SheafOfModules.isClosed_supp F)
-    (topologicalKrullDim_ne_top_of_isProper k f) hG0
+  exact (IsNowhereDense.toNat_unbotD_topologicalKrullDim_lt hnd (SheafOfModules.isClosed_supp F)
+    (topologicalKrullDim_ne_top_of_isProper k f) hG0)
 
 end AlgebraicGeometry
+end Stacks

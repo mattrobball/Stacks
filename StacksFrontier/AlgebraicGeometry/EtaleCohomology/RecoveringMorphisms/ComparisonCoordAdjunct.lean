@@ -47,27 +47,29 @@ section of
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.EtaleCohomology AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Coord
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (g : RingedToposHom
     (RingedSite.toRingedTopos (smallEtaleRingedSite B X hX))
     (RingedSite.toRingedTopos (smallEtaleRingedSite B Y hY)))
-  [IsAffine Y] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)}
-  (V : SmallEtale B Y hY) [IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
+  [AlgebraicGeometry.IsAffine Y] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)}
+  (V : SmallEtale B Y hY) [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
   (pres : StandardPresentationOver ((SmallEtale.toScheme B Y hY).obj V)
     (schemeStructureHom B Y hY V) P)
 
-omit [IsAffine Y] [IsAffine ((toScheme B Y hY).obj V)] in
+omit [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine ((toScheme B Y hY).obj V)] in
 /-- **The `i`-th coordinate of the comparison is `g⁻¹` of a Yoneda morphism followed by `g^♯`.**
 
 `AlgebraicGeometry.comparisonCoord` is defined by transporting `g^♯(xᵢ)` across the ring
@@ -91,7 +93,7 @@ theorem comparisonCoord_eq_inverseImage_yoneda (i : Fin n) :
     comparisonCoord B hX hY g V pres i =
       g.toToposHom.inverseImage.map
           (((SmallEtale.topology B Y hY).yonedaEquiv
-            (F := Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm
+            (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm
             (presCoord B hY V pres i)) ≫
         (RingedSite.toRingedTopos (smallEtaleRingedSite B X hX)).forgetRing.map
           g.fSharpInverseImage := by
@@ -101,18 +103,18 @@ theorem comparisonCoord_eq_inverseImage_yoneda (i : Fin n) :
     (smallEtaleRingSheaf B hX) V _).symm
   refine Eq.trans ?_ (congrArg (SmallEtale.topology B Y hY).yonedaEquiv
     (g.toToposHom.adj.homEquiv_naturality_left (((SmallEtale.topology B Y hY).yonedaEquiv
-        (F := Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm (presCoord B hY V pres i))
+        (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm (presCoord B hY V pres i))
       ((RingedSite.toRingedTopos (smallEtaleRingedSite B X hX)).forgetRing.map
         g.fSharpInverseImage))).symm
   refine Eq.trans ?_ (congrArg (fun z => (SmallEtale.topology B Y hY).yonedaEquiv
       ((((SmallEtale.topology B Y hY).yonedaEquiv
-        (F := Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm (presCoord B hY V pres i)) ≫ z))
+        (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm (presCoord B hY V pres i)) ≫ z))
     ((congrArg (g.toToposHom.adj.homEquiv _ _)
         (RingedToposHom.fSharpInverseImage_forget_homEquiv g)).trans
       (Equiv.apply_symm_apply _ _))).symm
   refine Eq.trans ?_ ((SmallEtale.topology B Y hY).yonedaEquiv_comp
     (((SmallEtale.topology B Y hY).yonedaEquiv
-        (F := Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm (presCoord B hY V pres i))
+        (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B hY))).symm (presCoord B hY V pres i))
     ((RingedSite.toRingedTopos (smallEtaleRingedSite B Y hY)).forgetRing.map g.fSharp)).symm
   exact congrArg _ (Equiv.apply_symm_apply _ _).symm
 
@@ -128,9 +130,9 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (hf : (B.inclusion.map f).appTop =
     g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
       (SmallEtale.finalIsTerminal B Y.obj Y.property))
-  [IsAffine Y.obj] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
+  [AlgebraicGeometry.IsAffine Y.obj] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y.obj, ⊤)}
   (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
   (pres : StandardPresentationOver ((SmallEtale.toScheme B Y.obj Y.property).obj V)
     (schemeStructureHom B Y.obj Y.property V) P)
 
@@ -165,18 +167,18 @@ theorem comparisonSheafHom_comp_yoneda_elt
     (t : Γ((SmallEtale.toScheme B Y.obj Y.property).obj V, ⊤)) :
     comparisonSheafHom B g f hf V ≫
         ((SmallEtale.topology B X.obj X.property).yonedaEquiv
-          (F := Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
+          (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
           ((SmallEtale.baseChangeProj B f V).appTop.hom t) =
       comparisonElt B X.property Y.property g V t := by
-  refine Sheaf.hom_ext_sections fun U s => ?_
-  rw [(sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map_comp_apply,
-    comparisonSheafHom_app_apply, Sheaf.sectionsFunctor_map_apply]
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s => ?_
+  rw [(CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X.obj X.property) U).map_comp_apply,
+    comparisonSheafHom_app_apply, CategoryTheory.Sheaf.sectionsFunctor_map_apply]
   change ((SmallEtale.toScheme B X.obj X.property).map
         (comparisonChartHom B g f hf V U s)).appTop.hom
       ((SmallEtale.baseChangeProj B f V).appTop.hom t) = _
   have h2 := toScheme_map_comparisonChartHom_comp_baseChangeProj B g f hf V U s
   have h3 := appTop_comparisonSchemeHom B g V U s
-  rw [← h2, Scheme.Hom.comp_appTop] at h3
+  rw [← h2, AlgebraicGeometry.Scheme.Hom.comp_appTop] at h3
   refine Eq.trans (ConcreteCategory.congr_hom h3 t) ?_
   exact comparisonRingHom_apply B X.property Y.property g V U s t
 
@@ -197,7 +199,7 @@ the `i`-th coordinate of the comparison being the generalized element of that fu
 theorem comparisonSheafHom_comp_yoneda (i : Fin n) :
     comparisonSheafHom B g f hf V ≫
         ((SmallEtale.topology B X.obj X.property).yonedaEquiv
-          (F := Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
+          (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
           ((SmallEtale.baseChangeProj B f V).appTop.hom
             (presCoord B Y.property V pres i)) =
       comparisonCoord B X.property Y.property g V pres i :=
@@ -209,3 +211,4 @@ end SheafHom
 end AlgebraicGeometry
 
 end
+end Stacks

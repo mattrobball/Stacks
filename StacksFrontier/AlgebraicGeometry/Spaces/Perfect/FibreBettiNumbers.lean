@@ -47,6 +47,7 @@ the representable `yoneda.obj U`. The fibre `X_y` is the fibre product of `X` wi
 `RΓ(Spec κ(y), Rf_{y,*}𝓕_y)`, a module over `Γ(Spec κ(y), 𝒪) = κ(y)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -56,25 +57,26 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Set.Notation
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open ProperFlatStein
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The scheme underlying the site object `residueFieldSiteObj B S hS U y` is affine: it is
 `Spec κ(y)`, the spectrum of the residue field of the scheme underlying `U` at the point `y`. -/
 instance isAffine_residueFieldSiteObj (U : BigFppfOver B S hS)
     (y : (BigFppfOver.toScheme B S hS).obj U) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObj B S hS U y)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (residueFieldSiteObj B S hS U y)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 variable {U : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
   (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
@@ -171,7 +173,7 @@ theorem fibreBetti_baseChange (hf : IsProper B S hS f.hom)
 
 section Affine
 
-variable [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 /-- **The Betti numbers over an affine base.** For `Y` affine with `A = Γ(Y, 𝒪)`,
 `β_i(y) = dim_{κ(𝔭)} Hⁱ(K ⊗^L_A κ(𝔭))`, where `K = RΓ(Y, Rf_*𝓕)` and `𝔭` is the prime of `A`
@@ -189,20 +191,20 @@ theorem fibreBetti_eq_comp_isoSpec (hf : IsProper B S hS f.hom)
   let k : residueFieldSiteObj B S hS U y ⟶ residueFieldSiteObject B hS
       (specGlobalSectionsPoint B S hS U q.asIdeal)
       (contains_spec_residueField_specGlobalSectionsPoint B S hS U q.asIdeal) :=
-    Over.homMk ⟨Spec.map (Y.isoSpec.hom.residueFieldMap y)⟩ (by
+    Over.homMk ⟨AlgebraicGeometry.Spec.map (Y.isoSpec.hom.residueFieldMap y)⟩ (by
       ext1
-      change Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
-          ((Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv ≫ B.inclusion.map U.hom) =
+      change AlgebraicGeometry.Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
+          ((AlgebraicGeometry.Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv ≫ B.inclusion.map U.hom) =
         Y.fromSpecResidueField y ≫ U.hom.hom
-      rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id_assoc]
+      rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id_assoc]
       rfl)
   have hk : k ≫ residueFieldSiteMapOfIsAffine B S hS U q.asIdeal =
       residueFieldSiteHom B S hS U y := by
     ext1
     ext1
-    change Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
-        ((Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv) = Y.fromSpecResidueField y
-    rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id,
+    change AlgebraicGeometry.Spec.map (Y.isoSpec.hom.residueFieldMap y) ≫
+        ((AlgebraicGeometry.Spec Γ(Y, ⊤)).fromSpecResidueField q ≫ Y.isoSpec.inv) = Y.fromSpecResidueField y
+    rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc, Iso.hom_inv_id,
       Category.comp_id]
   exact (finrank_homology_baseChangeDerivedSections_eq f hf hfp F hFfp hF _ _ k hk
     (isField_residueFieldSiteObj U y)
@@ -231,12 +233,12 @@ theorem exists_isOpenEmbedding_fibreBetti_comp_eq (hf : IsProper B S hS f.hom)
   let T := siteOpenObject B S hS U W
   let g : T ⟶ U := Over.homMk (B.inclusion.preimage
     (X := B.obj ((Scheme.size_coe_opens_le _ W).trans_lt U.left.property))
-    (Y := U.left) (Scheme.Opens.ι W)) (by rfl)
-  have hg : (BigFppfOver.toScheme B S hS).map g = (Scheme.Opens.ι W) :=
+    (Y := U.left) (AlgebraicGeometry.Scheme.Opens.ι W)) (by rfl)
+  have hg : (BigFppfOver.toScheme B S hS).map g = (AlgebraicGeometry.Scheme.Opens.ι W) :=
     B.inclusion.map_preimage
       (X := B.obj ((Scheme.size_coe_opens_le _ W).trans_lt U.left.property)) (Y := U.left)
-      (Scheme.Opens.ι W)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hW
+      (AlgebraicGeometry.Scheme.Opens.ι W)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hW
   let gS := representedSpaceMap B S hS g
   let f' := pullback.snd f gS
   let F' := (modulePullback B S hS (pullback.fst f gS)).obj F
@@ -246,7 +248,7 @@ theorem exists_isOpenEmbedding_fibreBetti_comp_eq (hf : IsProper B S hS f.hom)
   have := isQuasicoherentOnSite_of_isFinitePresentation F' hF'fp
   let M := (representedAffineDerivedSections B S hS T).obj
     ((derivedModulePushforward B S hS f').obj ((DerivedCategory.singleFunctor _ 0).obj F'))
-  let h := Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).obj T).isoSpec
+  let h := AlgebraicGeometry.Scheme.homeoOfIso ((BigFppfOver.toScheme B S hS).obj T).isoSpec
   refine ⟨Γ((BigFppfOver.toScheme B S hS).obj T, ⊤), M,
     ((BigFppfOver.toScheme B S hS).map g).base ∘ h.symm, ?_, ?_,
     StacksDraft.Perfect.isPseudoCoherent_of_isPerfect.{u, u} _
@@ -254,7 +256,7 @@ theorem exists_isOpenEmbedding_fibreBetti_comp_eq (hf : IsProper B S hS f.hom)
         (isPerfect_derivedModulePushforward_single_and_isIso_baseChange f' hf' hfp' F' hF'fp
           hF').1), ?_⟩
   · rw [hg]
-    exact (Scheme.Opens.ι W).isOpenEmbedding.comp h.symm.isOpenEmbedding
+    exact (AlgebraicGeometry.Scheme.Opens.ι W).isOpenEmbedding.comp h.symm.isOpenEmbedding
   · let w : (BigFppfOver.toScheme B S hS).obj T := ⟨x, hxW⟩
     refine ⟨h w, ?_⟩
     change ((BigFppfOver.toScheme B S hS).map g).base (h.symm (h w)) = x
@@ -306,3 +308,5 @@ theorem isLocallyConstructible_fibreBetti_preimage (hf : IsProper B S hS f.hom)
     congrArg Subtype.val (e.apply_symm_apply u)]
 
 end AlgebraicGeometry.Space
+end
+end Stacks

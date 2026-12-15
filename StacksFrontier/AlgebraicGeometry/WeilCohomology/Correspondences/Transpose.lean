@@ -77,7 +77,7 @@ theorem pullbackSymmetry_hom_comp_base {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY :
 `Y ×_S X ≅ X ×_S Y` is the identity of `X ×_S Y`. -/
 theorem pullbackSymmetry_hom_comp_pullbackSymmetry_hom {S X Y : Scheme.{u}} (sX : X ⟶ S)
     (sY : Y ⟶ S) :
-    (pullbackSymmetry sX sY).hom ≫ (pullbackSymmetry sY sX).hom = 𝟙 (pullback sX sY) := by
+    (pullbackSymmetry sX sY).hom ≫ (pullbackSymmetry sY sX).hom = 𝟙 (Limits.pullback sX sY) := by
   apply pullback.hom_ext <;> simp
 
 /-- The inverse of the factor switch `X ×_S Y ≅ Y ×_S X` is the factor switch
@@ -116,7 +116,7 @@ theorem cycleTranspose_cycleTranspose (n : ℤ)
     (pullbackSymmetry_hom_comp_base sY sX) n) α
   rw [Function.comp_apply, properPushforward_congr C (pullback.fst sX sY ≫ sX)
       (pullback.fst sX sY ≫ sX) ((pullbackSymmetry sX sY).hom ≫ (pullbackSymmetry sY sX).hom)
-      (𝟙 (pullback sX sY)) (pullbackSymmetry_hom_comp_pullbackSymmetry_hom sX sY) _
+      (𝟙 (Limits.pullback sX sY)) (pullbackSymmetry_hom_comp_pullbackSymmetry_hom sX sY) _
       (Category.id_comp _) n, properPushforward_id] at hcomp
   exact hcomp
 

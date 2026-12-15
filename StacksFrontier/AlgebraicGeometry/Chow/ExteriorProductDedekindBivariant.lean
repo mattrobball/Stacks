@@ -55,7 +55,7 @@ def baseFundamentalChowClass : chowGroup C (𝟙 C.S ≫ 𝟙 C.S) 1 :=
 
 /-- The first projection `X ×_S S ⟶ X` of the pullback of `sX` along the identity, an
 isomorphism. -/
-abbrev basePullbackProjection : pullback sX (𝟙 C.S) ⟶ X := pullback.fst sX (𝟙 C.S)
+abbrev basePullbackProjection : Limits.pullback sX (𝟙 C.S) ⟶ X := pullback.fst sX (𝟙 C.S)
 
 /-- Proper pushforward of Chow classes along the isomorphism `X ×_S S ⟶ X`. -/
 def basePullbackPushforward (k : ℤ) :

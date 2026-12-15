@@ -106,6 +106,7 @@ coordinates are its variables, a pair's worth of data recorded in the field
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -115,8 +116,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v v₁ w uI uA uB uW uM
 
@@ -156,7 +157,7 @@ theorem isSquareZero_of_commute (hext : IsGradedExterior D Om wedge deRham)
   refine AddMonoidHom.ext fun x ↦ ?_
   refine AdicCompletion.ext fun n ↦ ?_
   obtain ⟨z, hz⟩ := Submodule.Quotient.mk_surjective
-    ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val n)
+    ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (M ⊗[D] Om i)) (x.val n)
   have hxz : x.val n = (toCompletedTensor p D (Om i) M z).val n := hz.symm
   rw [AddMonoidHom.comp_apply, AddMonoidHom.zero_apply, AdicCompletion.val_zero_apply,
     differential_val_congr p D Om wedge deRham M nabla hleib (i + 1) n _ _
@@ -220,13 +221,13 @@ the same equations. -/
 theorem isGradedExterior_completedPolynomialForms :
     CompletedDeRham.IsGradedExterior (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) where
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) where
   deRham_deRham := (isGradedExterior_completedDividedPower p A
-    (setIndexedDividedPowerPolynomialDividedPowers B W)).deRham_deRham
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)).deRham_deRham
   wedge_self := (isGradedExterior_completedDividedPower p A
-    (setIndexedDividedPowerPolynomialDividedPowers B W)).wedge_self
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)).wedge_self
   deRham_wedge := (isGradedExterior_completedDividedPower p A
-    (setIndexedDividedPowerPolynomialDividedPowers B W)).deRham_wedge
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)).deRham_wedge
 
 end Exterior
 
@@ -253,7 +254,7 @@ theorem completedCoefficientFormsMapₗ_completedDividedPowerWedge (i : ℕ)
       completedPolynomialFormsWedge A B W p i (completedCoefficientFormsMapₗ A B W p i omega)
         (completedCoefficientFormsMapₗ A B W p 1 eta) := by
   have h := completedMapDifferentialForms_wedge p A B.dividedPowers
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W) i omega eta
   simp only [completedCoefficientFormsMapₗ_apply]
   exact h
@@ -264,11 +265,11 @@ theorem completedCoefficientFormsMapₗ_completedDividedPowerDeRham (i : ℕ)
     (omega : completedDividedPowerForms p A B.dividedPowers i) :
     completedCoefficientFormsMapₗ A B W p (i + 1)
         (completedDividedPowerDeRham p A B.dividedPowers i omega) =
-      completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W) i
+      completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) i
         (completedCoefficientFormsMapₗ A B W p i omega) := by
   rw [completedCoefficientFormsMapₗ_apply, completedCoefficientFormsMapₗ_apply]
   exact completedMapDifferentialForms_deRham p A B.dividedPowers
-    (setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) (coefficientAlgHom A B W)
     (coefficientAlgHom_isDPMorphism A B W) i omega
 
 /-- **Above the exterior degree there is no coefficient degree to project onto**, after
@@ -282,8 +283,8 @@ theorem completedFormsBidegreeProjectionₗ_eq_zero (n : ℕ) :
     rfl
   refine LinearMap.ext fun z ↦ ?_
   rw [LinearMap.zero_apply]
-  change PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-      (setIndexedDividedPowerPolynomialAlgebra B W)
+  change PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
       (formsBidegreeProjection A B W n (n + 1)).toAddMonoidHom z = 0
   rw [h0, PAdicCompletion.mapAddHom_zero, AddMonoidHom.zero_apply]
 
@@ -331,7 +332,7 @@ def polynomialDeRhamDifferential (M : Type uM) [AddCommGroup M]
         (completedPolynomialForms A B W p (i + 1)) M :=
   CompletedDeRham.differential p (completedDividedPowerRing p (B := (B : Type uB)))
     (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
     (isGradedLeibniz_completedPolynomialForms A B W p) i
 
 /-- **The canonical comparison `M ⊗̂_D Ω̂^i_D → M ⊗̂_D Ω̂^i_{D'}`**, that is `1_M ⊗ ψ̂`: the map of
@@ -372,7 +373,7 @@ theorem polynomialDeRhamDifferential_moduleCoefficientFormsMap (M : Type uM) [Ad
     (completedDividedPowerForms p A B.dividedPowers) (completedPolynomialForms A B W p)
     (completedDividedPowerWedge p A B.dividedPowers) (completedPolynomialFormsWedge A B W p)
     (completedDividedPowerDeRham p A B.dividedPowers)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
     (isGradedLeibniz_completedDividedPower p A B.dividedPowers)
     (isGradedLeibniz_completedPolynomialForms A B W p) (completedCoefficientFormsMapₗ A B W p)
     (completedCoefficientFormsMapₗ_completedFormsDifferential A B W p)
@@ -420,14 +421,14 @@ theorem isSquareZero_pushedConnection (M : Type uM) [AddCommGroup M]
       (fun j ↦ completedFormsDifferential p A B.dividedPowers (x j)) nabla) :
     CompletedDeRham.IsSquareZero p (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
       (pushedConnection A B W p M nabla)
       (isGradedLeibniz_completedPolynomialForms A B W p) := by
   have := Fintype.ofFinite iota
   exact CompletedDeRham.isSquareZero_of_commute p
     (completedDividedPowerRing p (B := (B : Type uB)))
     (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
     (pushedConnection A B W p M nabla) (isGradedLeibniz_completedPolynomialForms A B W p)
     (fun j ↦ completedPolynomialFormsDifferential A B W p (x j)) theta Finset.univ
     (isGradedExterior_completedPolynomialForms A B W p)
@@ -441,7 +442,7 @@ theorem isSquareZero_pushedConnection (M : Type uM) [AddCommGroup M]
         (completedDividedPowerRing p (B := (B : Type uB)))
             (completedDividedPowerForms p A B.dividedPowers 1) hco))
     (fun j ↦ deRham_completedFormsDifferential p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
       (completedCoefficientRingHom A B W p (x j)))
     (hint theta hco)
 
@@ -523,7 +524,7 @@ theorem exists_homotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup M]
       (completedFormsDifferential p A B.dividedPowers) M)
     (hsq : CompletedDeRham.IsSquareZero p (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
       (pushedConnection A B W p M nabla)
       (isGradedLeibniz_completedPolynomialForms A B W p)) :
     ∃ (pi' : ∀ i, CompletedTensor p (completedDividedPowerRing p (B := (B : Type uB)))
@@ -557,7 +558,7 @@ theorem exists_homotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup M]
   refine CompletedDeRham.exists_twistedHomotopyEquivOfInclusion p
     (completedDividedPowerRing p (B := (B : Type uB))) (completedPolynomialForms A B W p)
     (completedDividedPowerForms p A B.dividedPowers) (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (completedFormsRelDifferentialₗ A B W p) (completedFormsBaseDifferential A B W p) M
     (pushedConnection A B W p M nabla)
     (isGradedLeibniz_completedPolynomialForms A B W p)
@@ -662,7 +663,7 @@ theorem exists_homotopyEquiv_isIntegrable (M : Type uM) [AddCommGroup M]
         (isGradedLeibniz_completedDividedPower p A B.dividedPowers) ∧
       CompletedDeRham.IsSquareZero p (completedDividedPowerRing p (B := (B : Type uB)))
           (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-          (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+          (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
           (pushedConnection A B W p M nabla)
           (isGradedLeibniz_completedPolynomialForms A B W p) ∧
         (∀ (i : ℕ) (z : CompletedTensor p (completedDividedPowerRing p (B := (B : Type uB)))
@@ -713,3 +714,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

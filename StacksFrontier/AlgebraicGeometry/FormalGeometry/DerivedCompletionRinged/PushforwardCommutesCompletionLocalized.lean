@@ -87,15 +87,17 @@ gets the transport from `CategoryTheory.isIso_comp_left_iff` and
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.Cohomology.Localization
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -231,3 +233,4 @@ theorem derivedCompletionPushforwardComparison_localized
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

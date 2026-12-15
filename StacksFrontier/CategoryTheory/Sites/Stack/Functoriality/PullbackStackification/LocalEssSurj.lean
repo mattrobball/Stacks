@@ -23,10 +23,12 @@ surjective, and the stackification of `u_p 𝒮'` is the stackification of `u_p 
 * [Stacks Project, Tag 04WR](https://stacks.math.columbia.edu/tag/04WR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
@@ -36,16 +38,16 @@ section Local
 
 universe w v
 
-variable {𝒞 : Type u₁} [Category.{v} 𝒞] {𝒟 : Type u₂} [Category.{max u₂ u₃ u₄ v w} 𝒟]
-  {𝒮 : Type u₃} [Category.{v} 𝒮] {𝒮' : Type u₄} [Category.{v} 𝒮']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v} 𝒞] {𝒟 : Type u₂} [CategoryTheory.Category.{max u₂ u₃ u₄ v w} 𝒟]
+  {𝒮 : Type u₃} [CategoryTheory.Category.{v} 𝒮] {𝒮' : Type u₄} [CategoryTheory.Category.{v} 𝒮']
   (u : 𝒞 ⥤ 𝒟) (p : 𝒮 ⥤ 𝒞) (p' : 𝒮' ⥤ 𝒞) {G : 𝒮 ⥤ 𝒮'}
 
 /-- The fibre functor induced by `Ψ` sends `Q(V, a, ψ)` to `Q(V, G a, ψ)`. -/
-lemma fiberFunctorOfCompEq_obj_fiberObj (hGG : p.IsFibredOneMorphism p' G) (V : 𝒟) (a : 𝒮)
+lemma fiberFunctorOfCompEq_obj_fiberObj (hGG : (Functor.IsFibredOneMorphism p p' G)) (V : 𝒟) (a : 𝒮)
     (ψ : V ⟶ u.obj (p.obj a)) :
     (Functor.fiberFunctorOfCompEq (pullbackLocalizationMap_comp_pullbackProj u hGG) V).obj
         (Comma.fiberObj p u V a ψ) =
-      Comma.fiberObj p' u V (G.obj a) (ψ ≫ eqToHom (comp_obj_eq u p p' hGG.comp_eq a)) := by
+      Comma.fiberObj p' u V (G.obj a) (ψ ≫ CategoryTheory.eqToHom (comp_obj_eq u p p' hGG.comp_eq a)) := by
   refine Subtype.ext ?_
   rw [Functor.fiberFunctorOfCompEq_obj_val, Comma.fiberObj_val, Comma.fiberObj_val,
     pullbackLocalizationMap_obj, commaMapOver_obj_mk u p p']
@@ -54,12 +56,12 @@ lemma fiberFunctorOfCompEq_obj_fiberObj (hGG : p.IsFibredOneMorphism p' G) (V : 
 along the members of a `K`-covering sieve.** -/
 theorem locallyEqual_pullbackFiberHom
     [p.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
-    (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) [u.IsContinuous J K]
-    (hu : ∀ (J' : Type) [SmallCategory J'] [FinCategory J'] [Nonempty J'],
-      Limits.PreservesLimitsOfShape J' u)
-    (hGG : p.IsFibredOneMorphism p' G)
+    (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) [u.IsContinuous J K]
+    (hu : ∀ (J' : Type) [CategoryTheory.SmallCategory J'] [CategoryTheory.FinCategory J'] [Nonempty J'],
+      CategoryTheory.Limits.PreservesLimitsOfShape J' u)
+    (hGG : (Functor.IsFibredOneMorphism p p' G))
     (hinj : ∀ (U : 𝒞) (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y)) (W : 𝒟) :
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y)) (W : 𝒟) :
     haveI : (Comma.pullbackProj p u).IsFibered := Comma.isFibered_pullbackProj p u hu
     ∀ {A B : (Comma.pullbackProj p u).Fiber W} (m₁ m₂ : A ⟶ B),
       (Functor.fiberFunctorOfCompEq (pullbackLocalizationMap_comp_pullbackProj u hGG) W).map m₁ =
@@ -71,34 +73,34 @@ theorem locallyEqual_pullbackFiberHom
   intro A B m₁ m₂ h
   obtain ⟨a, ψ, rfl⟩ := Comma.exists_fiberObj_eq p u W A
   obtain ⟨b, ω, rfl⟩ := Comma.exists_fiberObj_eq p u W B
-  have hΨn : (pullbackLocalizationMap u hGG).map (Functor.Fiber.fiberInclusion.map m₁) =
-      (pullbackLocalizationMap u hGG).map (Functor.Fiber.fiberInclusion.map m₂) :=
-    congrArg Functor.Fiber.fiberInclusion.map h
+  have hΨn : (pullbackLocalizationMap u hGG).map (CategoryTheory.Functor.Fiber.fiberInclusion.map m₁) =
+      (pullbackLocalizationMap u hGG).map (CategoryTheory.Functor.Fiber.fiberInclusion.map m₂) :=
+    congrArg CategoryTheory.Functor.Fiber.fiberInclusion.map h
   obtain ⟨T, hT, hTeq⟩ := locallyEqual_of_pullbackLocalizationMap_map_eq u p p' J K hu hGG hinj
-    ψ ω (Functor.Fiber.fiberInclusion.map m₁) (Functor.Fiber.fiberInclusion.map m₂) m₁.property
+    ψ ω (CategoryTheory.Functor.Fiber.fiberInclusion.map m₁) (CategoryTheory.Functor.Fiber.fiberInclusion.map m₂) m₁.property
     m₂.property hΨn
   refine ⟨T, hT, ?_⟩
   intro W' β hβ
   refine (Functor.pullbackFiberHom_uniq m₁ β (Functor.pullbackFiberHom m₂ β) ?_).symm
   rw [Functor.pullbackFiberHom_fac,
-    ← Comma.pullbackFiberObjIso_hom_fac p u hu W a ψ β, Category.assoc, Category.assoc,
+    ← Comma.pullbackFiberObjIso_hom_fac p u hu W a ψ β, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
     hTeq hβ]
 
 /-- **Clause (1) of Stacks 02ZN for `Ψ`, injectivity half.** The map of morphism presheaves on
 `𝒟/V` induced by `Ψ` is locally injective. -/
 theorem isLocallyInjective_morPresheafMap_pullbackLocalizationMap
     [p.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
-    (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) [u.IsContinuous J K]
-    (hu : ∀ (J' : Type) [SmallCategory J'] [FinCategory J'] [Nonempty J'],
-      Limits.PreservesLimitsOfShape J' u)
-    (hGG : p.IsFibredOneMorphism p' G)
+    (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) [u.IsContinuous J K]
+    (hu : ∀ (J' : Type) [CategoryTheory.SmallCategory J'] [CategoryTheory.FinCategory J'] [Nonempty J'],
+      CategoryTheory.Limits.PreservesLimitsOfShape J' u)
+    (hGG : (Functor.IsFibredOneMorphism p p' G))
     (hinj : ∀ (U : 𝒞) (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y))
     (V : 𝒟) :
     haveI : (Comma.pullbackProj p u).IsFibered := Comma.isFibered_pullbackProj p u hu
     haveI : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
     ∀ (x y : (Comma.pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V)
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V)
         ((Comma.isFibredOneMorphism_pullbackLocalizationMap p u hu hGG).morPresheafMap x y) := by
   have : (Comma.pullbackProj p u).IsFibered := Comma.isFibered_pullbackProj p u hu
   have : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
@@ -115,24 +117,24 @@ theorem isLocallyInjective_morPresheafMap_pullbackLocalizationMap
   refine (K.over V).superset_covering ?_ (K.overEquiv_symm_mem_over g.unop T hT)
   intro Z h hh
   exact Functor.morRestrict_eq_of_pullbackFiberHom_eq (Comma.pullbackProj p u) x y h m₁ m₂
-    (hTeq ((Sieve.overEquiv_symm_iff T h).1 hh))
+    (hTeq ((CategoryTheory.Sieve.overEquiv_symm_iff T h).1 hh))
 
 /-- **Clause (1) of Stacks 02ZN for `Ψ`, surjectivity half.** The map of morphism presheaves on
 `𝒟/V` induced by `Ψ` is locally surjective. -/
 theorem isLocallySurjective_morPresheafMap_pullbackLocalizationMap
     [p.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
-    (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) [u.IsContinuous J K]
-    (hu : ∀ (J' : Type) [SmallCategory J'] [FinCategory J'] [Nonempty J'],
-      Limits.PreservesLimitsOfShape J' u)
-    (hGG : p.IsFibredOneMorphism p' G)
+    (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) [u.IsContinuous J K]
+    (hu : ∀ (J' : Type) [CategoryTheory.SmallCategory J'] [CategoryTheory.FinCategory J'] [Nonempty J'],
+      CategoryTheory.Limits.PreservesLimitsOfShape J' u)
+    (hGG : (Functor.IsFibredOneMorphism p p' G))
     (hmor : ∀ (U : 𝒞) (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (J.over U) (hGG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hGG.morPresheafMap x y))
     (V : 𝒟) :
     haveI : (Comma.pullbackProj p u).IsFibered := Comma.isFibered_pullbackProj p u hu
     haveI : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
     ∀ (x y : (Comma.pullbackProj p u).Fiber V),
-      Presheaf.IsLocallySurjective (K.over V)
+      CategoryTheory.Presheaf.IsLocallySurjective (K.over V)
         ((Comma.isFibredOneMorphism_pullbackLocalizationMap p u hu hGG).morPresheafMap x y) := by
   have : (Comma.pullbackProj p u).IsFibered := Comma.isFibered_pullbackProj p u hu
   have : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
@@ -144,19 +146,19 @@ theorem isLocallySurjective_morPresheafMap_pullbackLocalizationMap
 locally injective and locally surjective. -/
 theorem isLocallyBijective_morPresheafMap_pullbackLocalizationMap
     [p.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
-    (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) [u.IsContinuous J K]
-    (hu : ∀ (J' : Type) [SmallCategory J'] [FinCategory J'] [Nonempty J'],
-      Limits.PreservesLimitsOfShape J' u)
-    (hGG : p.IsFibredOneMorphism p' G)
+    (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) [u.IsContinuous J K]
+    (hu : ∀ (J' : Type) [CategoryTheory.SmallCategory J'] [CategoryTheory.FinCategory J'] [Nonempty J'],
+      CategoryTheory.Limits.PreservesLimitsOfShape J' u)
+    (hGG : (Functor.IsFibredOneMorphism p p' G))
     (hmor : ∀ (U : 𝒞) (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (J.over U) (hGG.morPresheafMap x y)) :
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hGG.morPresheafMap x y)) :
     haveI : (Comma.pullbackProj p u).IsFibered := Comma.isFibered_pullbackProj p u hu
     haveI : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
     ∀ (V : 𝒟) (x y : (Comma.pullbackProj p u).Fiber V),
-      Presheaf.IsLocallyInjective (K.over V)
+      CategoryTheory.Presheaf.IsLocallyInjective (K.over V)
           ((Comma.isFibredOneMorphism_pullbackLocalizationMap p u hu hGG).morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (K.over V)
+        CategoryTheory.Presheaf.IsLocallySurjective (K.over V)
           ((Comma.isFibredOneMorphism_pullbackLocalizationMap p u hu hGG).morPresheafMap x y) :=
   fun V x y ↦
     ⟨isLocallyInjective_morPresheafMap_pullbackLocalizationMap u p p' J K hu hGG
@@ -168,10 +170,10 @@ theorem isLocallyBijective_morPresheafMap_pullbackLocalizationMap
 object of a fibre of `u_p 𝒮'` is, along a `K`-covering sieve, in the essential image of `Ψ`. -/
 theorem localEssSurj_pullbackLocalizationMap
     [p.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
-    (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) [u.IsContinuous J K]
-    (hu : ∀ (J' : Type) [SmallCategory J'] [FinCategory J'] [Nonempty J'],
-      Limits.PreservesLimitsOfShape J' u)
-    (hGG : p.IsFibredOneMorphism p' G)
+    (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) [u.IsContinuous J K]
+    (hu : ∀ (J' : Type) [CategoryTheory.SmallCategory J'] [CategoryTheory.FinCategory J'] [Nonempty J'],
+      CategoryTheory.Limits.PreservesLimitsOfShape J' u)
+    (hGG : (Functor.IsFibredOneMorphism p p' G))
     (hobj : ∀ (U : 𝒞) (x' : p'.Fiber U), ∃ R ∈ J U, ∀ ⦃U₁ : 𝒞⦄ ⦃d : U₁ ⟶ U⦄, R.arrows d →
       (Functor.fiberFunctorOfCompEq hGG.comp_eq U₁).essImage
         (Functor.pullbackFiber p' x' d)) :
@@ -184,48 +186,48 @@ theorem localEssSurj_pullbackLocalizationMap
   have : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
   rintro V ⟨W, hW⟩
   obtain ⟨Y, rfl⟩ : ∃ Y, (Comma.idBaseStronglyCartesian p' u).Q.obj Y = W :=
-    ⟨_, Localization.Construction.objEquiv_apply_symm_apply _ W⟩
+    ⟨_, CategoryTheory.Localization.Construction.objEquiv_apply_symm_apply _ W⟩
   obtain ⟨V₀, a, ψ⟩ := Y
-  have hV : V₀ = V := (Comma.pullbackProj_obj p' u (Comma.mk V₀ a ψ)).symm.trans hW
+  have hV : V₀ = V := (Comma.pullbackProj_obj p' u (CategoryTheory.Comma.mk V₀ a ψ)).symm.trans hW
   subst hV
-  have hz : (⟨(Comma.idBaseStronglyCartesian p' u).Q.obj (Comma.mk V₀ a ψ), hW⟩ :
+  have hz : (⟨(Comma.idBaseStronglyCartesian p' u).Q.obj (CategoryTheory.Comma.mk V₀ a ψ), hW⟩ :
       (Comma.pullbackProj p' u).Fiber V₀) = Comma.fiberObj p' u V₀ a ψ := rfl
   rw [hz]
-  obtain ⟨R, hR, hRess⟩ := hobj (p'.obj a) (Functor.Fiber.mk rfl)
-  refine ⟨Sieve.pullback ψ (Sieve.functorPushforward u R),
+  obtain ⟨R, hR, hRess⟩ := hobj (p'.obj a) (CategoryTheory.Functor.Fiber.mk rfl)
+  refine ⟨CategoryTheory.Sieve.pullback ψ (CategoryTheory.Sieve.functorPushforward u R),
     mem_pullback_functorPushforward u J K hR ψ, ?_⟩
   intro V₁ β hβ
   obtain ⟨U₁, d, χ, hd, hfac⟩ :=
     exists_factorisation_of_mem_pullback_functorPushforward u ψ hβ
-  set b : p'.Fiber U₁ := Functor.pullbackFiber p' (Functor.Fiber.mk (rfl : p'.obj a = _)) d
+  set b : p'.Fiber U₁ := Functor.pullbackFiber p' (CategoryTheory.Functor.Fiber.mk (rfl : p'.obj a = _)) d
     with hbdef
   obtain ⟨y, ⟨θ⟩⟩ := hRess hd
   set α : b.val ⟶ a :=
-    Functor.IsPreFibered.pullbackMap (Functor.Fiber.mk (rfl : p'.obj a = _)).property d with hαdef
+    CategoryTheory.Functor.IsPreFibered.pullbackMap (CategoryTheory.Functor.Fiber.mk (rfl : p'.obj a = _)).property d with hαdef
   have hαcart : p'.IsStronglyCartesian d α := inferInstance
   have hα : stronglyCartesianOver p' α :=
     Comma.stronglyCartesianOver_of_isStronglyCartesian p' hαcart
-  set θ' : G.obj y.val ⟶ b.val := Functor.Fiber.fiberInclusion.map θ.hom with hθdef
-  have hθiso : IsIso θ' := by rw [hθdef]; infer_instance
+  set θ' : G.obj y.val ⟶ b.val := CategoryTheory.Functor.Fiber.fiberInclusion.map θ.hom with hθdef
+  have hθiso : CategoryTheory.IsIso θ' := by rw [hθdef]; infer_instance
   have hθlift : p'.IsHomLift (𝟙 U₁) θ' := θ.hom.property
-  set χb : V₁ ⟶ u.obj (p'.obj b.val) := χ ≫ eqToHom (congrArg u.obj b.property.symm) with hχb
+  set χb : V₁ ⟶ u.obj (p'.obj b.val) := χ ≫ CategoryTheory.eqToHom (congrArg u.obj b.property.symm) with hχb
   set χG : V₁ ⟶ u.obj (p'.obj (G.obj y.val)) :=
-    χ ≫ eqToHom (congrArg u.obj ((Functor.fiberFunctorOfCompEq hGG.comp_eq U₁).obj y).property.symm)
+    χ ≫ CategoryTheory.eqToHom (congrArg u.obj ((Functor.fiberFunctorOfCompEq hGG.comp_eq U₁).obj y).property.symm)
     with hχG
-  set χy : V₁ ⟶ u.obj (p.obj y.val) := χ ≫ eqToHom (congrArg u.obj y.property.symm) with hχy
+  set χy : V₁ ⟶ u.obj (p.obj y.val) := χ ≫ CategoryTheory.eqToHom (congrArg u.obj y.property.symm) with hχy
   have hE1 : β ≫ ψ = χb ≫ (p' ⋙ u).map α := by
-    rw [hχb, Category.assoc, show (p' ⋙ u).map α = u.map (p'.map α) from rfl,
-      IsHomLift.fac' p' d α]
-    simp only [eqToHom_map, Functor.map_comp, eqToHom_trans_assoc, eqToHom_refl,
-      Category.id_comp, Category.comp_id]
+    rw [hχb, CategoryTheory.Category.assoc, show (p' ⋙ u).map α = u.map (p'.map α) from rfl,
+      CategoryTheory.IsHomLift.fac' p' d α]
+    simp only [CategoryTheory.eqToHom_map, CategoryTheory.Functor.map_comp, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl,
+      CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
     simpa using hfac
   have hE2 : χb = χG ≫ (p' ⋙ u).map θ' := by
     have := hθlift
-    rw [hχb, hχG, Category.assoc, show (p' ⋙ u).map θ' = u.map (p'.map θ') from rfl,
-      IsHomLift.fac' p' (𝟙 U₁) θ']
-    simp [eqToHom_map]
-  have hE3 : χy ≫ eqToHom (comp_obj_eq u p p' hGG.comp_eq y.val) = χG := by
-    rw [hχy, hχG, Category.assoc, eqToHom_trans]
+    rw [hχb, hχG, CategoryTheory.Category.assoc, show (p' ⋙ u).map θ' = u.map (p'.map θ') from rfl,
+      CategoryTheory.IsHomLift.fac' p' (𝟙 U₁) θ']
+    simp [CategoryTheory.eqToHom_map]
+  have hE3 : χy ≫ CategoryTheory.eqToHom (comp_obj_eq u p p' hGG.comp_eq y.val) = χG := by
+    rw [hχy, hχG, CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans]
   refine ⟨Comma.fiberObj p u V₁ y.val χy, ⟨?_⟩⟩
   rw [fiberFunctorOfCompEq_obj_fiberObj u p p' hGG, hE3]
   refine ?_ ≪≫ (Comma.pullbackFiberObjIso p' u hu V₀ a ψ β).symm
@@ -236,7 +238,7 @@ theorem localEssSurj_pullbackLocalizationMap
 
 /-! ### Stacks 04WR -/
 
-variable {𝒯 : Type u₅} [Category.{max u₂ u₃ u₄ v w} 𝒯]
+variable {𝒯 : Type u₅} [CategoryTheory.Category.{max u₂ u₃ u₄ v w} 𝒯]
 
 /-- Let `f : 𝒟 ⟶ 𝒞` be the morphism of sites given by a continuous
 `u : 𝒞 ⥤ 𝒟` satisfying the hypotheses of Sites 00X6, let `p : 𝒮 ⥤ 𝒞` be a fibred category and let
@@ -249,24 +251,24 @@ Then `H` exhibits `𝒯` as the stackification of `u_p 𝒮`: `f⁻¹𝒮'` is t
 @[stacks 04WR]
 theorem pullback_stackification
     [p.IsFibered] [p'.IsFibered] [HasNonemptyFiniteLimits 𝒞]
-    (J : GrothendieckTopology 𝒞) (K : GrothendieckTopology 𝒟) [u.IsContinuous J K]
-    (hu : ∀ (J' : Type) [SmallCategory J'] [FinCategory J'] [Nonempty J'],
-      Limits.PreservesLimitsOfShape J' u)
-    (hGG : p.IsFibredOneMorphism p' G)
+    (J : CategoryTheory.GrothendieckTopology 𝒞) (K : CategoryTheory.GrothendieckTopology 𝒟) [u.IsContinuous J K]
+    (hu : ∀ (J' : Type) [CategoryTheory.SmallCategory J'] [CategoryTheory.FinCategory J'] [Nonempty J'],
+      CategoryTheory.Limits.PreservesLimitsOfShape J' u)
+    (hGG : (Functor.IsFibredOneMorphism p p' G))
     (hmor : ∀ (U : 𝒞) (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y) ∧
-        Presheaf.IsLocallySurjective (J.over U) (hGG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hGG.morPresheafMap x y) ∧
+        CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hGG.morPresheafMap x y))
     (hobj : ∀ (U : 𝒞) (x' : p'.Fiber U), ∃ R ∈ J U, ∀ ⦃U₁ : 𝒞⦄ ⦃d : U₁ ⟶ U⦄, R.arrows d →
       (Functor.fiberFunctorOfCompEq hGG.comp_eq U₁).essImage (Functor.pullbackFiber p' x' d))
-    {q : 𝒯 ⥤ 𝒟} (hq : q.IsStack K)
+    {q : 𝒯 ⥤ 𝒟} (hq : (Functor.IsStack q K))
     {G' : Comma.pullbackLocalization p' u ⥤ 𝒯}
     (hG' : haveI : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
-      (Comma.pullbackProj p' u).IsFibredOneMorphism q G')
+      (Functor.IsFibredOneMorphism (Comma.pullbackProj p' u)) q G')
     (hmor' : haveI : (Comma.pullbackProj p' u).IsFibered := Comma.isFibered_pullbackProj p' u hu
       haveI : q.IsFibered := hq.isFibered
       ∀ (V : 𝒟) (x y : (Comma.pullbackProj p' u).Fiber V),
-        Presheaf.IsLocallyInjective (K.over V) (hG'.morPresheafMap x y) ∧
-          Presheaf.IsLocallySurjective (K.over V) (hG'.morPresheafMap x y))
+        CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hG'.morPresheafMap x y) ∧
+          CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hG'.morPresheafMap x y))
     (hobj' : haveI : q.IsFibered := hq.isFibered
       ∀ (V : 𝒟) (z : q.Fiber V), ∃ T ∈ K V, ∀ ⦃V₁ : 𝒟⦄ ⦃β : V₁ ⟶ V⦄, T.arrows β →
         (Functor.fiberFunctorOfCompEq hG'.comp_eq V₁).essImage (Functor.pullbackFiber q z β))
@@ -275,10 +277,10 @@ theorem pullback_stackification
       commaMapOver u hGG.comp_eq ⋙ (Comma.idBaseStronglyCartesian p' u).Q ⋙ G') :
     haveI : (Comma.pullbackProj p u).IsFibered := Comma.isFibered_pullbackProj p u hu
     haveI : q.IsFibered := hq.isFibered
-    ∃ hH' : (Comma.pullbackProj p u).IsFibredOneMorphism q H,
+    ∃ hH' : (Functor.IsFibredOneMorphism (Comma.pullbackProj p u) q H),
       (∀ (V : 𝒟) (x y : (Comma.pullbackProj p u).Fiber V),
-          Presheaf.IsLocallyInjective (K.over V) (hH'.morPresheafMap x y) ∧
-            Presheaf.IsLocallySurjective (K.over V) (hH'.morPresheafMap x y)) ∧
+          CategoryTheory.Presheaf.IsLocallyInjective (K.over V) (hH'.morPresheafMap x y) ∧
+            CategoryTheory.Presheaf.IsLocallySurjective (K.over V) (hH'.morPresheafMap x y)) ∧
         ∀ (V : 𝒟) (z : q.Fiber V), ∃ T ∈ K V, ∀ ⦃V₁ : 𝒟⦄ ⦃β : V₁ ⟶ V⦄, T.arrows β →
           (Functor.fiberFunctorOfCompEq hH'.comp_eq V₁).essImage
             (Functor.pullbackFiber q z β) := by
@@ -297,8 +299,8 @@ theorem pullback_stackification
       ((Functor.fiberFunctorOfCompEq hΨ.comp_eq V).obj y)).1
     have h4 := (hmor' V ((Functor.fiberFunctorOfCompEq hΨ.comp_eq V).obj x)
       ((Functor.fiberFunctorOfCompEq hΨ.comp_eq V).obj y)).2
-    exact ⟨hcomp ▸ Presheaf.isLocallyInjective_comp (K.over V) _ _,
-      hcomp ▸ Presheaf.isLocallySurjective_comp (K.over V) _ _⟩
+    exact ⟨hcomp ▸ CategoryTheory.Presheaf.isLocallyInjective_comp (K.over V) _ _,
+      hcomp ▸ CategoryTheory.Presheaf.isLocallySurjective_comp (K.over V) _ _⟩
   · exact locallyEssSurj_comp hΨ hG' K
       (localEssSurj_pullbackLocalizationMap u p p' J K hu hGG hobj) hobj'
 
@@ -307,3 +309,4 @@ end Local
 end CategoryTheory
 
 end
+end Stacks

@@ -83,15 +83,17 @@ to `𝒪_X`; the first is proved here from very ampleness and the second follows
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Ample (nonvanishingLocus)
 open Stacks.SheafOfModules.Invertible (tensorPowerModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -120,7 +122,7 @@ were they all equal to `y` the space would be a single point, which `not_subsing
 excludes. -/
 public theorem exists_isClosed_singleton_ne (y : S.X) (hy : IsClosed ({y} : Set S.X)) :
     ∃ x : S.X, IsClosed ({x} : Set S.X) ∧ x ≠ y :=
-  have : JacobsonSpace S.X := LocallyOfFiniteType.jacobsonSpace S.f
+  have : JacobsonSpace S.X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace S.f
   AlgebraicGeometry.exists_isClosed_singleton_ne S.not_subsingleton y hy
 
 /-! ### Nonvanishing of a global section at an arbitrary point -/
@@ -137,7 +139,7 @@ public theorem exists_mem_nonvanishingLocus [IsAlgClosed S.k] (L : S.X.Modules)
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L) (y : S.X) :
     ∃ s : Γ(L, ⊤), y ∈ nonvanishingLocus L s := by
-  have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.f
+  have : CompactSpace S.X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace S.f
   obtain ⟨w, hwy, hwcl⟩ := Stacks.SerreAffinenessCriterion.exists_isClosed_singleton_mem
     (isClosed_closure (s := ({y} : Set S.X))) ⟨y, subset_closure rfl⟩
   obtain ⟨x, hxcl, hxw⟩ := S.exists_isClosed_singleton_ne w hwcl
@@ -219,3 +221,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

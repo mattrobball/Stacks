@@ -74,9 +74,10 @@ file-local one of the model file, switched on here as it is there.
 * [Stacks Project, Lemma 36.10.11 (Tag 0ATN)](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -333,3 +334,4 @@ theorem tensorHomInterchange_quasiIso_of_isFiniteFreeSummand
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

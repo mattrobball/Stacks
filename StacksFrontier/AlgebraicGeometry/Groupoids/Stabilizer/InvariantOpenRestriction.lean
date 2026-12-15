@@ -40,14 +40,16 @@ restriction are finite locally free. The arrow scheme of the restriction is affi
 * [Stacks Project, Tag 04MV](https://stacks.math.columbia.edu/tag/04MV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two categorical facts about pullbacks along a monomorphism -/
 
@@ -72,7 +74,7 @@ private theorem isIso_pullback_snd_of_fac {C : Type*} [Category C] {A B R : C} {
 
 /-! ### The arrow scheme of a restriction to an invariant open -/
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S) {U' : Over S} (g : U' ⟶ G.objects)
 
 /-- If `V` is an invariant open of the objects and the image of `g` is `V`, then every arrow
 whose source lies in the image of `g` has its target in the image of `g`. -/
@@ -85,12 +87,12 @@ theorem forall_mem_range_of_isInvariantOpen {V : G.objects.left.Opens}
 
 /-- An open immersion of schemes over `S` is a monomorphism in the category of schemes over
 `S`. -/
-private theorem mono_of_isOpenImmersion_left [IsOpenImmersion g.left] : Mono g :=
+private theorem mono_of_isOpenImmersion_left [AlgebraicGeometry.IsOpenImmersion g.left] : Mono g :=
   (Over.forget S).mono_of_mono_map (inferInstanceAs (Mono g.left))
 
 /-- For an open immersion `g` with invariant image, the source preimage maps into the image of
 `g` under the target map. -/
-private theorem range_comp_target_subset [IsOpenImmersion g.left]
+private theorem range_comp_target_subset [AlgebraicGeometry.IsOpenImmersion g.left]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
     Set.range ((pullback.fst G.source g).left ≫ G.target.left) ⊆ Set.range g.left := by
@@ -100,25 +102,25 @@ private theorem range_comp_target_subset [IsOpenImmersion g.left]
     simpa using congrArg Over.Hom.left (pullback.condition (f := G.source) (g := g))
   refine hinv ((pullback.fst G.source g).left.base x) ?_
   refine ⟨(pullback.snd G.source g).left.base x, ?_⟩
-  simpa [Scheme.Hom.comp_apply] using
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using
     (congrArg (fun k : _ ⟶ G.objects.left => k.base x) hcond).symm
 
 /-- For an open immersion `g` with invariant image, the source preimage is a cone over the
 cospan defining the target preimage, compatibly with the projections to the arrow scheme. -/
-private theorem exists_fac_pullback_snd [IsOpenImmersion g.left]
+private theorem exists_fac_pullback_snd [AlgebraicGeometry.IsOpenImmersion g.left]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
     ∃ k : pullback G.source g ⟶ pullback g G.target,
       k ≫ pullback.snd g G.target = pullback.fst G.source g := by
   have hrange := range_comp_target_subset G g hinv
-  have hfac : IsOpenImmersion.lift g.left
+  have hfac : AlgebraicGeometry.IsOpenImmersion.lift g.left
       ((pullback.fst G.source g).left ≫ G.target.left) hrange ≫ g.left =
         (pullback.fst G.source g).left ≫ G.target.left :=
-    IsOpenImmersion.lift_fac _ _ _
-  refine ⟨pullback.lift (Over.homMk (IsOpenImmersion.lift g.left
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  refine ⟨pullback.lift (Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift g.left
     ((pullback.fst G.source g).left ≫ G.target.left) hrange) ?_)
       (pullback.fst G.source g) ?_, pullback.lift_snd _ _ _⟩
-  · calc _ = IsOpenImmersion.lift g.left ((pullback.fst G.source g).left ≫ G.target.left)
+  · calc _ = AlgebraicGeometry.IsOpenImmersion.lift g.left ((pullback.fst G.source g).left ≫ G.target.left)
             hrange ≫ g.left ≫ G.objects.hom := by rw [Over.w g]
       _ = ((pullback.fst G.source g).left ≫ G.target.left) ≫ G.objects.hom := by
             rw [← Category.assoc, hfac]
@@ -129,7 +131,7 @@ private theorem exists_fac_pullback_snd [IsOpenImmersion g.left]
 /-- **The arrow scheme of a restriction to an invariant open is the source preimage.** For an
 open immersion `g` with invariant image the second projection out of
 `AlgebraicGeometry.restrictionArrows` is an isomorphism onto `pullback G.source g`. -/
-theorem isIso_restrictionArrows_snd [IsOpenImmersion g.left]
+theorem isIso_restrictionArrows_snd [AlgebraicGeometry.IsOpenImmersion g.left]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
     IsIso (pullback.snd (pullback.snd g G.target) (pullback.fst G.source g)) := by
@@ -154,7 +156,7 @@ private theorem pullback_snd_isFiniteLocallyFree [IsFiniteLocallyFree G.source.l
 
 /-- The source map of the canonical arrow scheme of the restriction along an invariant open
 immersion is finite locally free. -/
-theorem restrictionSource_isFiniteLocallyFree [IsOpenImmersion g.left]
+theorem restrictionSource_isFiniteLocallyFree [AlgebraicGeometry.IsOpenImmersion g.left]
     [IsFiniteLocallyFree G.source.left]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
@@ -170,7 +172,7 @@ theorem restrictionSource_isFiniteLocallyFree [IsOpenImmersion g.left]
 /-- The source map of any groupoid scheme realizing the restriction along an invariant open
 immersion is finite locally free. -/
 theorem restriction_source_isFiniteLocallyFree (R : GroupoidScheme.Restriction G g)
-    [IsOpenImmersion g.left] [IsFiniteLocallyFree G.source.left]
+    [AlgebraicGeometry.IsOpenImmersion g.left] [IsFiniteLocallyFree G.source.left]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
     IsFiniteLocallyFree R.groupoid.source.left := by
@@ -185,7 +187,7 @@ theorem restriction_source_isFiniteLocallyFree (R : GroupoidScheme.Restriction G
 /-- The target map of any groupoid scheme realizing the restriction along an invariant open
 immersion is finite locally free. -/
 theorem restriction_target_isFiniteLocallyFree (R : GroupoidScheme.Restriction G g)
-    [IsOpenImmersion g.left] [IsFiniteLocallyFree G.source.left]
+    [AlgebraicGeometry.IsOpenImmersion g.left] [IsFiniteLocallyFree G.source.left]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
     IsFiniteLocallyFree R.groupoid.target.left := by
@@ -198,16 +200,17 @@ theorem restriction_target_isFiniteLocallyFree (R : GroupoidScheme.Restriction G
 /-- The arrow scheme of a restriction along an invariant open immersion with affine source is
 affine. -/
 theorem restriction_isAffine_arrows (R : GroupoidScheme.Restriction G g)
-    [IsOpenImmersion g.left] [IsFiniteLocallyFree G.source.left] [IsAffine U'.left]
+    [AlgebraicGeometry.IsOpenImmersion g.left] [IsFiniteLocallyFree G.source.left] [AlgebraicGeometry.IsAffine U'.left]
     (hinv : ∀ r : G.arrows.left, G.source.left.base r ∈ Set.range g.left.base →
       G.target.left.base r ∈ Set.range g.left.base) :
-    IsAffine R.groupoid.arrows.left := by
+    AlgebraicGeometry.IsAffine R.groupoid.arrows.left := by
   have hobj : R.groupoid.objects.left = U'.left := congrArg Over.left R.objects_eq
-  have _ : IsAffine R.groupoid.objects.left := by rw [hobj]; infer_instance
-  have _ : IsAffineHom R.groupoid.source.left :=
+  have _ : AlgebraicGeometry.IsAffine R.groupoid.objects.left := by rw [hobj]; infer_instance
+  have _ : AlgebraicGeometry.IsAffineHom R.groupoid.source.left :=
     (restriction_source_isFiniteLocallyFree G g R hinv).toIsAffineHom
-  exact isAffine_of_isAffineHom R.groupoid.source.left
+  exact AlgebraicGeometry.isAffine_of_isAffineHom R.groupoid.source.left
 
 end AlgebraicGeometry
 
 end
+end Stacks

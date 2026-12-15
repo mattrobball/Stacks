@@ -185,12 +185,12 @@ theorem cechCoord_mem (x : ToType ((Stacks.Cohomology.CechSheaf.abSections
         (coneFormsRestriction R m n (a : ℤ)))) :
       TopCat.Presheaf AddCommGrpCat (TopCat.of (coneBundle R m n))).obj
         (op (inter (bundleCover R m n) i.val)))) :
-    cechCoord[R, m, n, a, i, hj, hV] x ∈ posPart R m n a (supp coverOrder i.val) :=
+    cechCoord[R, m, n, a, i, hj, hV] x ∈ Cech.WeightedVariables.posPart R m n a (supp coverOrder i.val) :=
   formChart_kernel_mem a hj _ _ _
 
 /-- Every element of the positive-weight part is the coordinate `cechCoord` of a section of `K`. -/
 theorem cechCoord_surj (z : Cech.cechMod (yVar R m n) (Forms R m n a) (supp coverOrder i.val))
-    (hz : z ∈ posPart R m n a (supp coverOrder i.val)) :
+    (hz : z ∈ Cech.WeightedVariables.posPart R m n a (supp coverOrder i.val)) :
     ∃ x : ToType ((Stacks.Cohomology.CechSheaf.abSections
       (kernel ((Scheme.Modules.pushforward (coneProjection R m n)).map
         (coneFormsRestriction R m n (a : ℤ)))) :
@@ -240,12 +240,12 @@ theorem isQuasicoherent_coneFormsKernel :
     (kernel ((Scheme.Modules.pushforward (coneProjection R m n)).map
       (coneFormsRestriction R m n (a : ℤ)))).IsQuasicoherent := by
   have h1 := Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom (coneProjection R m n)
-    (Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ)) inferInstance
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneToBase R m n) (a : ℤ)) inferInstance
   have h2 := Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom (coneProjection R m n) _
     (Stacks.Modules.isQuasicoherent_pushforward_of_isAffineHom
-      (zeroSection (truncationConeData (yGrading R m n)))
-      (Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) (a : ℤ))
-      (Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ _))
+      (AlgebraicGeometry.ProjAndSpec.zeroSection (truncationConeData (yGrading R m n)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (coneBundleToBase R m n) (a : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms _ _))
   exact Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel _
 
 /-- **(V) of clause (3) of [Stacks, Tag 0FUR]: `K` has no cohomology on `P` in positive
@@ -261,7 +261,7 @@ theorem isZero_rightDerived_coneFormsKernel (p : ℕ) (hp : 1 ≤ p) :
   refine isZero_rightDerived_bundle_of_exact R m n _ q fun c hc => ?_
   exact exists_ordD_eq_of_exists_cechD_eq
     (Ψ := fun p i => cechCoord[R, m, n, a, i, mem_supp i, chartOpen_eq_preimage_inter i])
-    (fun s => posPart R m n a s)
+    (fun s => Cech.WeightedVariables.posPart R m n a s)
     (fun p i j x => cechCoord_restr a i j (mem_supp i)
       (mem_supp (⟨i.val ∘ j.succAbove, strictMono_omit i.property j⟩ :
         OrdIndex (I := ULift.{u} (Fin n)) p)) x)
@@ -276,8 +276,8 @@ theorem isZero_rightDerived_coneFormsKernel (p : ℕ) (hp : 1 ≤ p) :
 /-- The comparison map is surjective on the chart of `D₊(yⱼ h)`. -/
 theorem surjective_comparison_app (j : Fin n) {h : MvPolynomial (Fin m ⊕ Fin n) R} {d : ℕ}
     (hh : h ∈ yGrading R m n d) :
-    Function.Surjective (Scheme.Modules.Hom.app (Scheme.Hom.formsDirectImageComparison
-        (zeroSection (truncationConeData (yGrading R m n))) (coneToBase R m n) (a : ℤ))
+    Function.Surjective (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison
+        (AlgebraicGeometry.ProjAndSpec.zeroSection (truncationConeData (yGrading R m n))) (coneToBase R m n) (a : ℤ))
         (chartOpen (yGrading R m n) (yVar R m n j * h))) :=
   surjective_formsDirectImageComparison_zeroSection_app (coneToBase R m n) rfl
     (yVar_mem_yGrading j) hh rfl a

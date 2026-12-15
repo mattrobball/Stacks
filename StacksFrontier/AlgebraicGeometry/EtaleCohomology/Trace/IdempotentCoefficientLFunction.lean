@@ -36,7 +36,7 @@ universe u w r
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {Λ : Type r} [CommRing Λ] {e : Λ}
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {Λ : Type r} [CommRing Λ] {e : Λ}
   (he : IsIdempotentElem e)
 
 /-! ### Constructibility -/
@@ -46,31 +46,31 @@ section Constructible
 variable
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{max w r} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max w r} Λ)]
+      (ModuleCat.{max w r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max w r} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e})) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e})) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e}))]
 
 /-- **`e F` is constructible flat** when `F` is: the same stratifications work, since base change
 commutes with restriction to the strata and preserves local constancy with finite projective
 values. -/
 public theorem isConstructibleFlatModuleSheaf_sheafBaseChange
-    {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ)}
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
-    IsConstructibleFlatModuleSheaf B X (Λ ⧸ Ideal.span {1 - e})
-      ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F) := by
+    {F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ)}
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
+    AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X (Λ ⧸ Ideal.span {1 - e})
+      (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F) := by
   intro U
   obtain ⟨s, hs⟩ := hF U
   exact ⟨s, fun i => Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr _ _
-    ((he.sheafPullbackBaseChangeIso.{w} _ _ (smallEtaleBaseChange B (s.inclusion i))).app F)
-    (he.isFiniteProjectiveLocallyConstant_sheafBaseChange.{w} _ (hs i))⟩
+    (((IsIdempotentElem.sheafPullbackBaseChangeIso.{w} he _ _ (AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)))).app F)
+    ((IsIdempotentElem.isFiniteProjectiveLocallyConstant_sheafBaseChange.{w} he _ (hs i)))⟩
 
 end Constructible
 
@@ -85,58 +85,58 @@ variable [HasColimitsOfSize.{u, u} (ModuleCat.{max w r} Λ)]
 
 /-- Base change commutes with the identification of the two small étale sites. -/
 public def sheafEquivSheafBaseChangeIso :
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max w r} Λ)).functor ⋙
-        he.sheafBaseChange.{w} X.obj.smallEtaleTopology ≅
-      he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property) ⋙
-        (SmallEtale.sheafEquiv B X.obj X.property
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max w r} Λ)).functor ⋙
+        (IsIdempotentElem.sheafBaseChange.{w} he X.obj.smallEtaleTopology) ≅
+      (IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)) ⋙
+        (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property
           (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e}))).functor :=
-  Equivalence.functorCompIsoOfInverseComp _ _ (Iso.refl _)
+  CategoryTheory.Equivalence.functorCompIsoOfInverseComp _ _ (Iso.refl _)
 
 /-- **The stalks of `e F` are the base changes of the stalks of `F`.** -/
 public def frobeniusStalkModuleSheafBaseChangeIso
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ)) (x : X.obj) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ)) (x : X.obj) :
     frobeniusStalkModule B X (Λ ⧸ Ideal.span {1 - e})
-        ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F) x ≅
+        (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F) x ≅
       (Stacks.ModuleCat.baseChangeFunctor.{max w r} Λ (Λ ⧸ Ideal.span {1 - e})).obj
         (frobeniusStalkModule B X Λ F x) :=
-  haveI := (he.restrictScalarsBaseChangeAdj.{w}).rightAdjoint_preservesLimits
+  haveI := ((IsIdempotentElem.restrictScalarsBaseChangeAdj.{w} he)).rightAdjoint_preservesLimits
   haveI := (Stacks.ModuleCat.baseChangeRestrictScalarsAdj.{w} Λ
     (Λ ⧸ Ideal.span {1 - e})).leftAdjoint_preservesColimits
   (Scheme.pointSmallEtale (geometricPointAt X.obj x).hom).sheafFiber.mapIso
       ((sheafEquivSheafBaseChangeIso B X he).app F).symm ≪≫
     ((Scheme.pointSmallEtale (geometricPointAt X.obj x).hom).sheafFiberCompIso
       (Stacks.ModuleCat.baseChangeFunctor.{max w r} Λ (Λ ⧸ Ideal.span {1 - e}))).app
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max w r} Λ)).functor.obj F)
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max w r} Λ)).functor.obj F)
 
 /-- **The identification of the stalks commutes with the geometric Frobenius.** -/
 public theorem frobeniusStalk_sheafBaseChange
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ)) (x : X.obj)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ)) (x : X.obj)
     [Finite (X.obj.residueField x)] :
     frobeniusStalk (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e})) X.obj x
-        ((SmallEtale.sheafEquiv B X.obj X.property
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property
           (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e}))).functor.obj
-          ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F)) ≫
+          (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)) ≫
         (frobeniusStalkModuleSheafBaseChangeIso B X he F x).hom =
       (frobeniusStalkModuleSheafBaseChangeIso B X he F x).hom ≫
         (Stacks.ModuleCat.baseChangeFunctor.{max w r} Λ (Λ ⧸ Ideal.span {1 - e})).map
           (frobeniusStalk (ModuleCat.{max w r} Λ) X.obj x
-            ((SmallEtale.sheafEquiv B X.obj X.property
+            ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property
               (ModuleCat.{max w r} Λ)).functor.obj F)) := by
-  have := (he.restrictScalarsBaseChangeAdj.{w}).rightAdjoint_preservesLimits
+  have := ((IsIdempotentElem.restrictScalarsBaseChangeAdj.{w} he)).rightAdjoint_preservesLimits
   have := (Stacks.ModuleCat.baseChangeRestrictScalarsAdj.{w} Λ
     (Λ ⧸ Ideal.span {1 - e})).leftAdjoint_preservesColimits
-  let F' := (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max w r} Λ)).functor.obj F
+  let F' := (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{max w r} Λ)).functor.obj F
   let p := Scheme.pointSmallEtale (geometricPointAt X.obj x).hom
   let G := Stacks.ModuleCat.baseChangeFunctor.{max w r} Λ (Λ ⧸ Ideal.span {1 - e})
   have h1 := frobeniusStalk_naturality (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e}))
     X.obj x ((sheafEquivSheafBaseChangeIso B X he).inv.app F)
   have h2 : frobeniusStalk (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e})) X.obj x
-        ((he.sheafBaseChange.{w} X.obj.smallEtaleTopology).obj F') ≫
+        (((IsIdempotentElem.sheafBaseChange.{w} he X.obj.smallEtaleTopology)).obj F') ≫
         (p.sheafFiberCompIso G).hom.app F' =
       (p.sheafFiberCompIso G).hom.app F' ≫
         G.map (frobeniusStalk (ModuleCat.{max w r} Λ) X.obj x F') := by
     simp only [GrothendieckTopology.Point.sheafFiberCompIso_hom_app]
-    exact GrothendieckTopology.Point.Hom.presheafFiber_app_comp_presheafFiberCompIso_hom
+    exact CategoryTheory.GrothendieckTopology.Point.Hom.presheafFiber_app_comp_presheafFiberCompIso_hom
       (J := X.obj.smallEtaleTopology) G _ _
   change _ ≫ (p.sheafFiber.map ((sheafEquivSheafBaseChangeIso B X he).inv.app F) ≫
       (p.sheafFiberCompIso G).hom.app F') =
@@ -154,32 +154,32 @@ variable {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [Locally
 
 /-- **The local factors of `e F` are the images of those of `F`.** -/
 public theorem map_finiteProjectiveLocalCharSeries_sheafBaseChange
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ))
-    (hfin : ∀ s : GeometricPoint X.obj, Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-    (hproj : ∀ s : GeometricPoint X.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-    (hfin' : ∀ s : GeometricPoint X.obj, Module.Finite (Λ ⧸ Ideal.span {1 - e})
-      ((etaleModuleStalkFunctor B X (Λ ⧸ Ideal.span {1 - e}) s).obj
-        ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F)))
-    (hproj' : ∀ s : GeometricPoint X.obj, Module.Projective (Λ ⧸ Ideal.span {1 - e})
-      ((etaleModuleStalkFunctor B X (Λ ⧸ Ideal.span {1 - e}) s).obj
-        ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F)))
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ))
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+    (hfin' : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Finite (Λ ⧸ Ideal.span {1 - e})
+      ((AlgebraicGeometry.etaleModuleStalkFunctor B X (Λ ⧸ Ideal.span {1 - e}) s).obj
+        (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)))
+    (hproj' : ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Projective (Λ ⧸ Ideal.span {1 - e})
+      ((AlgebraicGeometry.etaleModuleStalkFunctor B X (Λ ⧸ Ideal.span {1 - e}) s).obj
+        (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)))
     (x : closedPoints X.obj) :
     PowerSeries.map (algebraMap Λ (Λ ⧸ Ideal.span {1 - e}))
         (finiteProjectiveLocalCharSeries B X Λ F f hfin hproj x) =
       finiteProjectiveLocalCharSeries B X (Λ ⧸ Ideal.span {1 - e})
-        ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F)
+        (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F)
         f hfin' hproj' x := by
   have := finite_residueField f x.val x.property
-  have := finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X Λ (geometricPointAt X.obj x.val) F (hfin _)
   have := projective_sheafFiber_sheafEquiv B X Λ F (geometricPointAt X.obj x.val) (hproj _)
-  have := finite_sheafFiber_sheafEquiv B X (Λ ⧸ Ideal.span {1 - e}) (geometricPointAt X.obj x.val)
+  have := AlgebraicGeometry.finite_sheafFiber_sheafEquiv B X (Λ ⧸ Ideal.span {1 - e}) (geometricPointAt X.obj x.val)
     _ (hfin' _)
   have := projective_sheafFiber_sheafEquiv B X (Λ ⧸ Ideal.span {1 - e}) _
     (geometricPointAt X.obj x.val) (hproj' _)
   let ψ := (frobeniusStalkModuleSheafBaseChangeIso B X he F x.val).toLinearEquiv
   have hconj : ψ.conj (closedPointFrobenius B X (Λ ⧸ Ideal.span {1 - e})
-      ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F) f x) =
+      (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F) f x) =
       (closedPointFrobenius B X Λ F f x).baseChange (Λ ⧸ Ideal.span {1 - e}) := by
     refine LinearMap.ext fun y => ?_
     rw [LinearEquiv.conj_apply_apply]
@@ -197,27 +197,27 @@ variable [QuasiCompact f]
 variable
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{max w r} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max w r} Λ)]
+      (ModuleCat.{max w r} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{max w r} Λ)]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e})) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e})) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{max w r} (Λ ⧸ Ideal.span {1 - e}))]
 
 /-- **`L(X, e F)` is the image of `L(X, F)` under `Λ⟦T⟧ → (Λ ⧸ (1 - e))⟦T⟧`** (Tag 03UV), for a
 constructible flat `F`. -/
 public theorem map_constructibleFlatLFunction_sheafBaseChange
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max w r} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) :
     PowerSeries.map (algebraMap Λ (Λ ⧸ Ideal.span {1 - e}))
         (constructibleFlatLFunction B X Λ F f hF) =
       constructibleFlatLFunction B X (Λ ⧸ Ideal.span {1 - e})
-        ((he.sheafBaseChange.{w} (SmallEtale.topology B X.obj X.property)).obj F) f
+        (((IsIdempotentElem.sheafBaseChange.{w} he (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))).obj F) f
         (isConstructibleFlatModuleSheaf_sheafBaseChange B X he hF) := by
   ext j
   let t := (finite_setOf_closedPoints_residueDegree_le f j).toFinset

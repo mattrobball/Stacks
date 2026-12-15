@@ -69,7 +69,7 @@ comparison of Tag 03EL.
 
 open CategoryTheory AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor (sheafTensor)
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 open Stacks.Cohomology.RelativeCupProductOnRingedTopoi
 open Stacks.Sheaves.RingedToposModules
 open scoped CategoryTheory.Prod
@@ -123,7 +123,7 @@ end Abstract
 
 universe w w' v u v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -221,7 +221,7 @@ end Coherator
 /-- The data carried in place of the coherator is realized by the pullback-pushforward
 adjunction of a second morphism of ringed topoi together with the comparison of Tag 03EL, for
 which neither of the two functors is an equivalence. -/
-example {Z : RingedSite.{u', v', w'}}
+example {Z : AlgebraicGeometry.RingedSite.{u', v', w'}}
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
     [Z.J.HasSheafCompose (forget RingCat.{w'})] [Z.J.HasSheafCompose (forget AddCommGrpCat.{w'})]
     [HasWeakSheafify Z.J AddCommGrpCat.{w'}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{w'}]

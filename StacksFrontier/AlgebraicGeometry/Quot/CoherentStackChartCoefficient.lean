@@ -22,12 +22,13 @@ the coefficient `f̃^*t̃^*𝒥̃ ⊗ ℱ` with `ℱ ⊗ p^*Ĩ`, the coefficient
 This module is a helper and carries no `@[stacks]` attribute.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules
 open Deformation.ToposThickening
@@ -39,15 +40,16 @@ attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {x : CoherentObject D}
   (hx : (coherentCFG D).val.p.obj x = Deformation.Artin.algebraOver A B S hS toS hA)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj x.T.left)]
   {A' : Type u} [CommRing A'] (T : Deformation.Artin.SquareZeroThickening A B S hS toS hA A')
 
 /-- The pullback of modules along `X_T ⟶ T` of the relative square is the one along the
@@ -81,7 +83,7 @@ def chartKernelIso :
 
 /-- The test scheme of a square-zero thickening is affine. -/
 instance isAffine_thickeningTestScheme :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (D.thickeningTestScheme hY T).left) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.thickeningTestScheme hY T).left) :=
   isAffine_thickeningOver T
 
 /-- **`p^*t^*𝒥 ≅ p^*Ĩ`** for the thickening `Spec A ⊂ Spec A'` of test schemes. -/
@@ -182,3 +184,4 @@ end Obstruction
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

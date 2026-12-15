@@ -33,9 +33,10 @@ a pair of parallel arrows `(f, g)` to the stabilizer is the arrow `f⁻¹ ∘ g`
 * [Stacks Project, Tag 02YH](https://stacks.math.columbia.edu/tag/02YH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory
 open Stacks.Groupoids
 
@@ -690,3 +691,4 @@ lemma rightSquare_isPullback {S : Scheme.{u}} (G : GroupoidScheme S) :
 end AlgebraicGeometry
 
 end
+end Stacks

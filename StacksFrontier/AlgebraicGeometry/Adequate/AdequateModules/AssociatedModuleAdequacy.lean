@@ -52,7 +52,7 @@ namespace Stacks.Adequate
 
 section AssociatedModule
 
-variable {A : CommRingCat.{u}} (B : BigFppfSite.{u}) (hS : B.Contains (Spec A))
+variable {A : CommRingCat.{u}} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec A))
 
 /-- On the chosen big fppf site attached to a chosen big fppf site of schemes, the isomorphism
 between `u G`, the pullback of a quasi-coherent `𝒪_U`-module `G` along the morphism of ringed
@@ -68,7 +68,7 @@ end AssociatedModule
 
 section AnyTopology
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- Every adequate `𝒪`-module on a chosen big `τ`-site over `U = Spec A` admits a monomorphism
 into `u G` for some quasi-coherent `𝒪_U`-module `G`: the implication (1) ⇒ (2) of
@@ -95,7 +95,7 @@ section AffineGeneral
 -- assumed abelian structure, not the one induced from the ambient category.
 attribute [-instance] CategoryTheory.Preadditive.fullSubcategory
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- Over an affine scheme `U = Spec A`, on a chosen big `τ`-site over `U`, the bounded below
 derived category `D⁺(Adeq(𝒪))` is the localization of `K⁺(QCoh(𝒪_U))` at the universal
@@ -120,7 +120,7 @@ public theorem BigSite.isLocalization_mapHomotopyCategoryPlus_associatedModuleAd
       (universalQuasiIso (Spec A)) := by
   have := B.full_associatedModuleAdeq
   have := B.faithful_associatedModuleAdeq
-  exact Functor.isLocalization_mapHomotopyCategoryPlus_comp'
+  exact CategoryTheory.Functor.isLocalization_mapHomotopyCategoryPlus_comp'
     B.associatedModuleAdeq hmono _ (universalQuasiIso (Spec A)) huniv
 
 end AffineGeneral
@@ -133,7 +133,7 @@ section Affine
 -- assumed abelian structure, not the one induced from the ambient category.
 attribute [-instance] CategoryTheory.Preadditive.fullSubcategory
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- Over an affine scheme `U = Spec A`, on a chosen big `τ`-site over `U`, the bounded below
 derived category `D⁺(Adeq(𝒪))` is the localization of `K⁺(QCoh(𝒪_U))` at the universal

@@ -68,9 +68,10 @@ not done here.
   [Tag 09LM](https://stacks.math.columbia.edu/tag/09LM).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 namespace DifferentialGraded.Bimodule
 
@@ -81,7 +82,7 @@ variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra R}
 /-- Ordinary tensoring with the bimodule `N`, viewed as a functor from the homotopy category of
 differential graded `A`-modules to the derived category of differential graded `B`-modules. -/
 abbrev tensorFunctorToDerivedCategory (N : Bimodule A B) :
-    HomotopyCategory A ⥤ (quasiIsomorphisms' B).Localization :=
+    Stacks.DifferentialGradedModule.HomotopyCategory A ⥤ (quasiIsomorphisms' B).Localization :=
   tensorHomotopyFunctor N ⋙ (quasiIsomorphisms' B).Q
 
 /-- **Stacks 09LS** from its input, in the pro-object sense. Tensoring with `N` is left
@@ -93,7 +94,7 @@ theorem tensorFunctorToDerivedCategory_isLeftDerivable_of_resolutions (N : Bimod
       ∃ (P : DifferentialGradedModule.{u, u, u} A) (f : P ⟶ M),
       QuasiIso ((forgetToCochainComplex A).map f) ∧
         (acyclic' A).leftOrthogonal ((toHomotopyCategory A).obj P)) :
-    (tensorFunctorToDerivedCategory N).IsLeftDerivable (quasiIsomorphisms' A) :=
+    (CategoryTheory.Functor.IsLeftDerivable (tensorFunctorToDerivedCategory N) (quasiIsomorphisms' A)) :=
   isLeftDerivable_of_exists_quasiIso_leftOrthogonal A _ hres
 
 /-- **Stacks 09LS** from its input, in the Kan extension sense. Tensoring with `N` has a total
@@ -111,3 +112,4 @@ theorem tensorFunctorToDerivedCategory_hasLeftDerivedFunctor_of_resolutions (N :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

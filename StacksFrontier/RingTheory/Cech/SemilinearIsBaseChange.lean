@@ -84,7 +84,7 @@ theorem locMap_eq_modMap (φ : A →+* B) (f : Fin r → A) (t : Finset (Fin r))
 /-- **The two spellings agree on the degree-`p` term.** -/
 theorem termMap_eq_termMap (φ : A →+* B) (f : Fin r → A)
     (hfg : ∀ i, φ (f i) = CechRingBaseChange.mapFamily φ f i) (p : ℕ)
-    (x : Cech.cechTerm f A p) :
+    (x : Root.Cech.cechTerm f A p) :
     termMap φ f (CechRingBaseChange.mapFamily φ f) hfg p x =
       CechRingBaseChange.termMap φ f p x := by
   ext t
@@ -99,7 +99,7 @@ comparison maps assembled out of `Cech.cechGenRingMap` are `Cech.genRingTerm`. -
 theorem genTerm_comp_termMap (φ : A →+* B) (f : Fin r → A) (g : Fin r → B)
     (hfg : ∀ i, φ (f i) = g i) (hg : CechRingBaseChange.mapFamily φ f = g) {t : ℕ}
     (u : Fin t → B) (α : Fin t → Fin r) (hα : ∀ j, ∃ n : ℕ, g (α j) ∣ u j ^ n)
-    (hα' : ∀ j, ∃ n : ℕ, φ (f (α j)) ∣ u j ^ n) (p : ℕ) (x : Cech.cechTerm f A p) :
+    (hα' : ∀ j, ∃ n : ℕ, φ (f (α j)) ∣ u j ^ n) (p : ℕ) (x : Root.Cech.cechTerm f A p) :
     Cech.genTerm g u α hα B p (termMap φ f g hfg p x) = Cech.genRingTerm φ f u α hα' p x := by
   subst hg
   exact congrArg (Cech.genTerm (CechRingBaseChange.mapFamily φ f) u α hα B p)

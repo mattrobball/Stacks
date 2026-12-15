@@ -86,7 +86,7 @@ hypothesis on `M` serves both clauses.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 universe u d
 
@@ -106,11 +106,11 @@ namespace AlgebraicGeometry.ComplexAndDivisorSituation
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {S : ComplexAndDivisorSituation.{u, d}}
+variable {S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}}
 
 /-- The open subscheme `X ∖ D` of `X`, the complement of the support of the effective Cartier
 divisor. -/
-abbrev divisorComplement (S : ComplexAndDivisorSituation.{u, d}) : S.X.Opens :=
+abbrev _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.divisorComplement (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}) : S.X.Opens :=
   S.D.support.compl
 
 /-- A morphism whose image misses the support of `D` is **good for the triple**: the pulled-back
@@ -119,7 +119,7 @@ divisor has no points, so it is an effective Cartier divisor by
 a good triple by
 `AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_of_isEmpty_supportSet`, both for want
 of a point at which anything has to be produced. -/
-theorem isGoodOver_of_forall_notMem_supportSet {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_of_forall_notMem_supportSet {Y : Scheme.{u}} (h : Y ⟶ S.X)
     (hh : ∀ y : Y, h.base y ∉ S.D.supportSet) : S.IsGoodOver h := by
   have hempty : ∀ y : Y, y ∉ (S.D.comap h).supportSet := by
     intro y hy
@@ -128,27 +128,27 @@ theorem isGoodOver_of_forall_notMem_supportSet {Y : Scheme.{u}} (h : Y ⟶ S.X)
       Scheme.IdealSheafData.support_comap] at hy
     exact Scheme.IdealSheafData.mem_supportSet_iff_mem_support.2 hy
   refine ⟨Stacks.Divisors.isEffectiveCartierDivisor_of_supportSet_eq_empty _ hempty, ?_⟩
-  refine isGoodTriple_of_isEmpty_supportSet _ ?_
+  refine Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_of_isEmpty_supportSet _ ?_
   exact Set.eq_empty_iff_forall_notMem.2 hempty
 
 /-- The inclusion of `X ∖ D` is good for the triple. -/
-theorem isGoodOver_divisorComplement_ι (S : ComplexAndDivisorSituation.{u, d}) :
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_divisorComplement_ι (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}) :
     S.IsGoodOver S.divisorComplement.ι :=
-  isGoodOver_of_forall_notMem_supportSet _ fun y =>
+  Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_of_forall_notMem_supportSet _ fun y =>
     Scheme.IdealSheafData.mem_supportSet_iff_mem_support.not.2 y.property
 
 /-- The restriction of any `b : X' ⟶ X` to `b⁻¹(X ∖ D) ⟶ X` is good for the triple: its image
 misses the support of `D`. -/
-theorem isGoodOver_preimage_divisorComplement_ι_comp {X' : Scheme.{u}} (b : X' ⟶ S.X) :
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_preimage_divisorComplement_ι_comp {X' : Scheme.{u}} (b : X' ⟶ S.X) :
     S.IsGoodOver ((b ⁻¹ᵁ S.divisorComplement).ι ≫ b) :=
-  isGoodOver_of_forall_notMem_supportSet _ fun y =>
+  Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_of_forall_notMem_supportSet _ fun y =>
     Scheme.IdealSheafData.mem_supportSet_iff_mem_support.not.2 y.property
 
 /-- The object `Q = Lη_{ℐ'}Lb^*M` is the derived décalage functor of the pulled-back divisor
 applied to `Lb^*M`; this names that unfolding, so that the statements of Stacks tag 0GU0, which
 spell out the functor, can be read against statements written in terms of `Q`. -/
-theorem etaDerivedPullbackObject_eq_derivedEtaData_obj
-    (S : ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}} (b : X' ⟶ S.X)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.etaDerivedPullbackObject_eq_derivedEtaData_obj
+    (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}) {X' : Scheme.{u}} (b : X' ⟶ S.X)
     (hb : Stacks.Divisors.IsPullbackDefined b S.D) :
     S.etaDerivedPullbackObject b hb =
       (@Stacks.Divisors.Eta.derivedEtaData X' (S.D.comap b) hb).functor.obj
@@ -166,10 +166,10 @@ The inclusion of `X ∖ D` and the restriction `b⁻¹(X ∖ D) ⟶ X` of `b` ar
 triple, because the divisor pulled back along either has no points at all; so the universal
 property of `b` identifies `b⁻¹(X ∖ D)` with `X ∖ D` by
 `AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowup.isIso_resLE_of_isGoodOver`. -/
-theorem isIso_resLE_divisorComplement (hb : S.IsGoodBlowup b) :
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowup.isIso_resLE_divisorComplement (hb : S.IsGoodBlowup b) :
     IsIso (b.resLE S.divisorComplement (b ⁻¹ᵁ S.divisorComplement) le_rfl) :=
   hb.isIso_resLE_of_isGoodOver _ S.isGoodOver_divisorComplement_ι
-    (isGoodOver_preimage_divisorComplement_ι_comp b)
+    (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_preimage_divisorComplement_ι_comp b)
 
 /-- Clauses (1), (5) and (9) of Stacks tag 0F9Y, for a representable `M`.  Let `(X, D, M)` be
 a triple as in Situation 0F8S and let `b : X' ⟶ X` have properties (1) and (2) of Stacks tag
@@ -185,12 +185,12 @@ clause (9) is tag 0GU0 as
 (5) follows from clause (9) because a locally bounded complex of finite locally free modules is
 perfect.  The complete statement of tag 0F9Y is
 `AlgebraicGeometry.ComplexAndDivisorSituation.goodBlowupToBase_modification`. -/
-theorem isIso_and_isPerfect_and_exists_rep (hb : S.IsGoodBlowup b)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowup.isIso_and_isPerfect_and_exists_rep (hb : S.IsGoodBlowup b)
     (hrep : ∃ ℳ : CochainComplex (OXMod.{u, u} S.X.toRingedSpace) ℤ,
       Stacks.Chow.IsLocallyBoundedFiniteLocallyFree ℳ ∧
         Nonempty ((@DerivedCategory.Q _ _ _ S.hasDerivedCategory).obj ℳ ≅ S.M)) :
     IsIso (b.resLE S.divisorComplement (b ⁻¹ᵁ S.divisorComplement) le_rfl) ∧
-      RingedSpace.IsPerfect (X := X'.toRingedSpace)
+      Stacks.AlgebraicGeometry.RingedSpace.IsPerfect (X := X'.toRingedSpace)
         (S.etaDerivedPullbackObject b hb.isGoodOver.pullbackDefined) ∧
       ∃ 𝒬 : CochainComplex X'.Modules ℤ,
         Stacks.Chow.IsLocallyBoundedFiniteLocallyFree 𝒬 ∧

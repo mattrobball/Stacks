@@ -40,15 +40,17 @@ function on a suitable affine chart.
 * [Stacks Project, Tag 04CD](https://stacks.math.columbia.edu/tag/04CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points in the image of a morphism of the site -/
 
@@ -82,15 +84,15 @@ theorem mem_range_pointsMap_ι_iff (X : AlgebraicSpaces B S hS)
 
 /-- The image of a closed immersion `m : T' ⟶ T` into an affine scheme is the zero locus of the
 kernel of `m.appTop`, the pullback of global regular functions. -/
-theorem range_eq_zeroLocus_ker_appTop {T T' : Scheme.{u}} (m : T' ⟶ T)
-    [_root_.AlgebraicGeometry.IsClosedImmersion m] (hT : IsAffineOpen (⊤ : T.Opens)) :
+theorem range_eq_zeroLocus_ker_appTop {T T' : AlgebraicGeometry.Scheme.{u}} (m : T' ⟶ T)
+    [_root_.AlgebraicGeometry.IsClosedImmersion m] (hT : AlgebraicGeometry.IsAffineOpen (⊤ : T.Opens)) :
     Set.range m = T.zeroLocus (RingHom.ker m.appTop.hom : Set Γ(T, ⊤)) := by
   have hclosed : IsClosed (Set.range m) :=
     (_root_.AlgebraicGeometry.IsClosedImmersion.iff_isPreimmersion.mp ‹_›).2
   have h1 : (m.ker.support : Set T) = Set.range m := by
     rw [m.support_ker, hclosed.closure_eq]
   have h2 := m.ker.coe_support_inter ⟨⊤, hT⟩
-  rw [Scheme.Hom.ker_apply] at h2
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply] at h2
   simp only [TopologicalSpace.Opens.coe_top, Set.inter_univ] at h2
   rw [← h1, h2]
   rfl
@@ -101,7 +103,7 @@ theorem range_eq_zeroLocus_ker_appTop {T T' : Scheme.{u}} (m : T' ⟶ T)
 `Z ×_X W ⟶ W` of a closed subspace `Z` is the zero locus of the defining ideal of `Z` on `W`. -/
 theorem range_rep_snd_eq_zeroLocus_definingIdealAt (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (W : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left)] :
     Set.range ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd W.obj.hom)) =
       ((BigFppfOver.toScheme B S hS).obj W.obj.left).zeroLocus
         {k : Γ((BigFppfOver.toScheme B S hS).obj W.obj.left, ⊤) |
@@ -110,7 +112,7 @@ theorem range_rep_snd_eq_zeroLocus_definingIdealAt (X : AlgebraicSpaces B S hS)
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd W.obj.hom)) :=
     Z.property.2.property_snd W.obj.hom
   rw [range_eq_zeroLocus_ker_appTop _
-    (isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj W.obj.left))]
+    (AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj W.obj.left))]
   congr 1
   refine Set.ext fun k => ?_
   simp only [Set.mem_ofPred_eq, SetLike.mem_coe, definingIdealAt_eq_ker B S hS X Z W]
@@ -126,7 +128,7 @@ theorem exists_affine_chart_mem_range_pointsMap_iff (X : AlgebraicSpaces B S hS)
     (Z : ClosedSubspaces B S hS X.obj) (hZ : IsLocallyPrincipal B S hS X Z)
     (U : SmallEtale B S hS X.obj) (x : (BigFppfOver.toScheme B S hS).obj U.obj.left) :
     ∃ (W : SmallEtale B S hS X.obj) (g : W ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
       (∃ x' : (BigFppfOver.toScheme B S hS).obj W.obj.left,
         ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X.obj).map g)) x' = x) ∧
@@ -146,3 +148,4 @@ theorem exists_affine_chart_mem_range_pointsMap_iff (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

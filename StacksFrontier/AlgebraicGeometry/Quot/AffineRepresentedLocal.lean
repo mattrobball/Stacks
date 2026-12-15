@@ -24,15 +24,17 @@ restriction to every affine test scheme `Z ⟶ Y` is represented by an affine sc
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {Y : AlgebraicSpaces B S hS}
 
 /-- An fpqc sheaf on the test schemes over `Y` represented over every affine test scheme `Z` by an
 affine scheme of size at most `2 ^ 2 ^ max λ (size Z)`, with `λ` below the cutoff, is an algebraic
@@ -40,14 +42,14 @@ space affine over `Y`. -/
 theorem isAffineAlgebraicSpaceOver_of_isAffineRepresentedOver
     (R : (SchemesOver Y)ᵒᵖ ⥤ Type (u + 1)) (hR : Presheaf.IsSheaf (fpqcTopology Y) R)
     {lam : Cardinal.{u}} (hlam : lam < B.cutoff)
-    (hloc : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+    (hloc : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       IsAffineRepresentedOver Z.left
         ((2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max lam
-          ((BigFppfOver.toScheme B S hS).obj Z.left).size)
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z.left)))
         ((CostructuredArrow.map Z.hom).op ⋙ R)) :
     IsAffineAlgebraicSpaceOver Y R := by
   classical
-  have hsmAff : ∀ Z : SchemesOver Y, IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
+  have hsmAff : ∀ Z : SchemesOver Y, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z.left) →
       Small.{u} (R.obj (op Z)) := by
     intro Z hZ
     obtain ⟨W, w, -, -, ⟨ψ⟩⟩ := hloc Z hZ
@@ -75,7 +77,7 @@ theorem isAffineAlgebraicSpaceOver_of_isAffineRepresentedOver
     isSheaf_of_isSheaf_presheafPointsOver p₀ ((Presheaf.isSheaf_of_iso_iff e₀).2 hR')
   obtain ⟨U, a, hs, he⟩ := Y.property.exists_atlas
   have hμ : (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^ max lam
-      ((BigFppfOver.toScheme B S hS).obj U).size < B.cutoff :=
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) < B.cutoff :=
     B.cutoff_isStrongPrelimit (B.cutoff_isStrongPrelimit (max_lt hlam U.left.property))
   obtain ⟨hH₀alg, hπ⟩ := isAlgebraicSpace_and_presheaf_isAffineHom_of_atlas B S hS Y.property hH₀ p₀
     hs he
@@ -98,3 +100,4 @@ theorem isAffineAlgebraicSpaceOver_of_isAffineRepresentedOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

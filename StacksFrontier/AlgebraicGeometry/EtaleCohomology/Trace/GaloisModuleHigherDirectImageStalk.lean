@@ -81,11 +81,11 @@ theorem isIso_fibreComparisonNatTrans [QuasiCompact X.hom] [QuasiSeparated X.hom
     fibreSectionsComparisonAb_def]
   have := isIso_geometricFibreToStrictHenselizationBaseChange_fieldGeometricPoint K
     fieldBigEtaleSite fieldBigEtaleSite_contains X
-  have : ∀ F, IsIso ((pushforwardStalkToStrictHenselizationSectionsAb fieldBigEtaleSite
+  have : ∀ F, IsIso ((AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb fieldBigEtaleSite
       fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K)).app F) := fun F =>
     LimitExt.isIso_pushforwardStalkToStrictHenselizationSectionsAb_app fieldBigEtaleSite
       fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K) F
-  have := NatIso.isIso_of_isIso_app (pushforwardStalkToStrictHenselizationSectionsAb
+  have := NatIso.isIso_of_isIso_app (AlgebraicGeometry.pushforwardStalkToStrictHenselizationSectionsAb
     fieldBigEtaleSite fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K))
   infer_instance
 
@@ -101,32 +101,32 @@ theorem acyclic_fieldBaseChangePullbackAb_of_injective [QuasiCompact X.hom] [Qua
   have := isIso_geometricFibreToStrictHenselizationBaseChange_fieldGeometricPoint K
     fieldBigEtaleSite fieldBigEtaleSite_contains X
   have := isEquivalence_smallEtalePullbackAb_of_isIso
-    (geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite fieldBigEtaleSite_contains
+    (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite fieldBigEtaleSite_contains
       X.hom (fieldGeometricPoint K))
   have hN := (rightAcyclic_iff_acyclic _ _).1
     (LimitExt.rightAcyclic_strictHenselizationPullback_of_injective fieldBigEtaleSite
       fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K) Z)
   have hι : acyclic (Sheaf.Γ (smallEtaleTopology (fieldBaseChange X K)) Ab.{u + 1})
-      ((smallEtalePullbackAb (geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite
+      ((smallEtalePullbackAb (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite
         fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K))).obj
-        ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource fieldBigEtaleSite
+        ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource fieldBigEtaleSite
           fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K))).obj Z)) :=
     fun n hn => (hN n hn).of_iso
       ((objIsoOfAcyclicImage
-          (smallEtalePullbackAb (geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite
+          (smallEtalePullbackAb (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite
             fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K)))
           (Sheaf.Γ (smallEtaleTopology (fieldBaseChange X K)) Ab.{u + 1})
           (fun m hm => isZero_rightDerived_obj_of_exact _ _ m hm)
           (fun Y hY => have := hY
-            have := (smallEtalePullbackAb (geometricFibreToStrictHenselizationBaseChange
+            have := (smallEtalePullbackAb (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange
               fieldBigEtaleSite fieldBigEtaleSite_contains X.hom
                 (fieldGeometricPoint K))).injective_obj Y
             acyclic_of_injective _ _) n).symm ≪≫
         ((Stacks.DerivedFunctor.rightDerivedIso
           (asIso (smallEtaleGlobalSectionsRestrictionAb
-            (geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite
+            (AlgebraicGeometry.geometricFibreToStrictHenselizationBaseChange fieldBigEtaleSite
               fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K)))) n).app _).symm)
-  exact acyclic_of_iso _ ((geometricFibrePullbackAbCompIso fieldBigEtaleSite
+  exact acyclic_of_iso _ ((AlgebraicGeometry.geometricFibrePullbackAbCompIso fieldBigEtaleSite
     fieldBigEtaleSite_contains X.hom (fieldGeometricPoint K)).app Z) hι
 
 section GaloisModule

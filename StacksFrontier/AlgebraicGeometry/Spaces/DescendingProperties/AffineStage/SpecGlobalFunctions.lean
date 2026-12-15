@@ -31,15 +31,17 @@ functions (Stacks 05Z1), polynomial presentations at a later stage of a directed
 rings, morphisms out of an algebraic space determined on a surjective étale chart, and
 invertibility of a base change to the limit from two Cartesian squares.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine surjective étale chart of an affine algebraic space is étale over the global
 functions, with surjective spectrum.** Over a terminal base scheme, let `X` be an affine
@@ -50,7 +52,7 @@ surjective. -/
 theorem etale_globalFunctionsChartRestriction (hterminal : IsTerminal S)
     (X : AlgebraicSpaces B S hS) (M : GlobalFunctionsModel B S hS X.obj)
     (hX : IsAffineSpace B S hS X.obj) (V : SmallEtale B S hS X.obj)
-    (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X.obj).obj V)))
     (hVsurj : IsSurjective B S hS V.obj.hom) :
     RingHom.Etale ((globalFunctionsChartRestriction B S hS X V).comp M.equiv.toRingHom) ∧
@@ -71,7 +73,7 @@ theorem etale_globalFunctionsChartRestriction (hterminal : IsTerminal S)
     rw [← pullbackToGlobalFunctions_toSpecGlobalFunctions B S hS X M hterminal,
       affineChartMap_eq_pullback B S hS X ZA hterminal tsg V]
   have hdeltaTop : ((BigFppfOver.toScheme B S hS).map gmap).appTop
-      = CommRingCat.ofHom (rinf.comp (Scheme.ΓSpecIso M.ring).hom.hom) := by
+      = CommRingCat.ofHom (rinf.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom) := by
     rw [hdelta]
     refine (affineChartMap_appTop B S hS X ZA hterminal _ V).trans ?_
     refine congrArg CommRingCat.ofHom ?_
@@ -89,51 +91,51 @@ theorem etale_globalFunctionsChartRestriction (hterminal : IsTerminal S)
     exact isSurjective_comp B S hS hVsurj (isSurjective_of_isIso B S hS tsg.hom)
   have hSu : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map gmap) :=
     surjective_of_surjective_pointsMap_yoneda_map B S hS gmap hSu0
-  have hbetaid : (Scheme.ΓSpecIso M.ring).hom.hom.comp (Scheme.ΓSpecIso M.ring).inv.hom
+  have hbetaid : (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv.hom
       = RingHom.id M.ring := by
-    have h := (Scheme.ΓSpecIso M.ring).inv_hom_id
-    calc (Scheme.ΓSpecIso M.ring).hom.hom.comp (Scheme.ΓSpecIso M.ring).inv.hom
-        = ((Scheme.ΓSpecIso M.ring).inv ≫ (Scheme.ΓSpecIso M.ring).hom).hom := rfl
+    have h := (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv_hom_id
+    calc (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv.hom
+        = ((AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv ≫ (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom).hom := rfl
       _ = (𝟙 M.ring : M.ring ⟶ M.ring).hom := by rw [h]
       _ = RingHom.id M.ring := rfl
   refine ⟨?_, ?_⟩
   · have h0 : RingHom.Etale (((BigFppfOver.toScheme B S hS).map gmap).appTop).hom :=
-      HasRingHomProperty.appTop (@AlgebraicGeometry.Etale.{u}) _ hEt
+      AlgebraicGeometry.HasRingHomProperty.appTop (@AlgebraicGeometry.Etale.{u}) _ hEt
     rw [hdeltaTop] at h0
-    have h0' : RingHom.Etale (rinf.comp (Scheme.ΓSpecIso M.ring).hom.hom) := h0
-    have h2 : RingHom.Etale ((Scheme.ΓSpecIso M.ring).inv.hom) :=
+    have h0' : RingHom.Etale (rinf.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom) := h0
+    have h2 : RingHom.Etale ((AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv.hom) :=
       RingHom.Etale.of_bijective
-        (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso M.ring).inv)
-    have h3 : RingHom.Etale ((rinf.comp (Scheme.ΓSpecIso M.ring).hom.hom).comp
-        (Scheme.ΓSpecIso M.ring).inv.hom) :=
+        (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv)
+    have h3 : RingHom.Etale ((rinf.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom).comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv.hom) :=
       RingHom.Etale.stableUnderComposition _ _ h2 h0'
-    have h4 : (rinf.comp (Scheme.ΓSpecIso M.ring).hom.hom).comp
-          (Scheme.ΓSpecIso M.ring).inv.hom
-        = rinf.comp ((Scheme.ΓSpecIso M.ring).hom.hom.comp
-            (Scheme.ΓSpecIso M.ring).inv.hom) := rfl
+    have h4 : (rinf.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom).comp
+          (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv.hom
+        = rinf.comp ((AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom.comp
+            (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).inv.hom) := rfl
     rw [h4, hbetaid] at h3
     exact h3
   · have hinj : Function.Injective
-        (PrimeSpectrum.comap (Scheme.ΓSpecIso M.ring).hom.hom) := by
-      have : IsIso (Spec.map (Scheme.ΓSpecIso M.ring).hom) := inferInstance
-      exact (Spec.map (Scheme.ΓSpecIso M.ring).hom).homeomorph.injective
+        (PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom) := by
+      have : IsIso (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom) := inferInstance
+      exact (AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom).homeomorph.injective
     have := hSu
-    have hnat := Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map gmap)
+    have hnat := AlgebraicGeometry.Scheme.isoSpec_hom_naturality ((BigFppfOver.toScheme B S hS).map gmap)
     have hleft : AlgebraicGeometry.Surjective
         ((BigFppfOver.toScheme B S hS).map gmap ≫
-          (Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj ZA)).hom) := inferInstance
+          (AlgebraicGeometry.Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj ZA)).hom) := inferInstance
     rw [← hnat] at hleft
     have := hleft
     have hs2 : AlgebraicGeometry.Surjective
-        (Spec.map ((BigFppfOver.toScheme B S hS).map gmap).appTop) :=
+        (AlgebraicGeometry.Spec.map ((BigFppfOver.toScheme B S hS).map gmap).appTop) :=
       AlgebraicGeometry.Surjective.of_comp
-        ((Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj
+        ((AlgebraicGeometry.Scheme.isoSpec ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS X.obj).obj V))).hom) _
     rw [hdeltaTop] at hs2
     have hs3 : Function.Surjective
-        (PrimeSpectrum.comap (rinf.comp (Scheme.ΓSpecIso M.ring).hom.hom)) := hs2.surj
+        (PrimeSpectrum.comap (rinf.comp (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom)) := hs2.surj
     intro q
-    obtain ⟨r, hr⟩ := hs3 (PrimeSpectrum.comap (Scheme.ΓSpecIso M.ring).hom.hom q)
+    obtain ⟨r, hr⟩ := hs3 (PrimeSpectrum.comap (AlgebraicGeometry.Scheme.ΓSpecIso M.ring).hom.hom q)
     exact ⟨r, hinj hr⟩
 
 
@@ -141,7 +143,7 @@ theorem etale_globalFunctionsChartRestriction (hterminal : IsTerminal S)
 
 section ModelSystem
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- The identification of the `u`-model of the ring of global functions of a stage with that
@@ -234,7 +236,7 @@ end ModelSystem
 
 section ChartRestrictionCoherence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Chart restriction intertwines pullback of global functions with restriction along a
 morphism of charts.** Let `f : V ⟶ U` be a morphism of algebraic spaces, `W` an étale chart of
@@ -266,25 +268,25 @@ section SpecIdentification
 /-- **The action on global functions of the morphism to a spectrum attached to a homomorphism
 into them.** The morphism `Y ⟶ Spec A` of `AlgebraicGeometry.Space.specMapOfGlobalHom` pulls a
 regular function on `Spec A` back by the `Γ`–`Spec` unit followed by the given homomorphism. -/
-theorem specMapOfGlobalHom_appTop {Y : Scheme.{u}} (A : Type u) [CommRing A]
+theorem specMapOfGlobalHom_appTop {Y : AlgebraicGeometry.Scheme.{u}} (A : Type u) [CommRing A]
     (ψ : A →+* Γ(Y, ⊤)) :
     (specMapOfGlobalHom A ψ).appTop
-      = (Scheme.ΓSpecIso (CommRingCat.of A)).hom ≫ CommRingCat.ofHom ψ := by
+      = (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom ≫ CommRingCat.ofHom ψ := by
   have h1 : (specMapOfGlobalHom A ψ).appTop
-      = (Spec.map (CommRingCat.ofHom ψ)).appTop ≫ (Scheme.ΓSpecIso Γ(Y, ⊤)).hom := by
-    rw [specMapOfGlobalHom, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop]
-  exact h1.trans (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ψ))
+      = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)).appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Y, ⊤)).hom := by
+    rw [specMapOfGlobalHom, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+  exact h1.trans (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ψ))
 
 /-- **The morphism to a spectrum attached to a homomorphism into the global functions, composed
 with the spectrum of a homomorphism of the coefficients.** -/
-theorem specMapOfGlobalHom_comp_Spec_map {Y : Scheme.{u}} (A A' : Type u) [CommRing A]
+theorem specMapOfGlobalHom_comp_Spec_map {Y : AlgebraicGeometry.Scheme.{u}} (A A' : Type u) [CommRing A]
     [CommRing A'] (ψ : A →+* Γ(Y, ⊤)) (φ : A' →+* A) :
-    specMapOfGlobalHom A ψ ≫ Spec.map (CommRingCat.ofHom φ)
+    specMapOfGlobalHom A ψ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
       = specMapOfGlobalHom A' (ψ.comp φ) := by
-  rw [specMapOfGlobalHom, specMapOfGlobalHom, Category.assoc, ← Spec.map_comp,
+  rw [specMapOfGlobalHom, specMapOfGlobalHom, Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine algebraic space over a terminal base is the functor of points of the spectrum of
 a model of its global functions, by the canonical morphism of Stacks 05Z1.** For an affine
@@ -302,9 +304,9 @@ Stacks 084U — asks of its left vertical, so this is what makes that square's l
 invertible over the limit in the proof of Stacks 07SQ. -/
 theorem exists_isIso_specMapOfGlobalHom_of_isAffineSpace (hterminal : IsTerminal S)
     (X : AlgebraicSpaces B S hS) (A : Type u) [CommRing A]
-    (hA : B.Contains (Spec (CommRingCat.of A)))
+    (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
     (e : A ≃+* globalFunctions B S hS X.obj) (hX : IsAffineSpace B S hS X.obj) :
-    ∃ p : X.obj ⟶ schemePoints B S hS (Spec (CommRingCat.of A)), IsIso p ∧
+    ∃ p : X.obj ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A)), IsIso p ∧
       ∀ V : SmallEtale B S hS X.obj, yonedaEquiv (V.obj.hom ≫ p)
         = specMapOfGlobalHom A
             ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom) := by
@@ -331,7 +333,7 @@ theorem exists_isIso_specMapOfGlobalHom_of_isAffineSpace (hterminal : IsTerminal
       yonedaEquiv_schemePointsUnit]
     exact Category.id_comp _
   refine (congrArg yonedaEquiv hstep).trans (hu.trans ?_)
-  refine ext_of_isAffine ?_
+  refine AlgebraicGeometry.ext_of_isAffine ?_
   refine Eq.trans ?_ (specMapOfGlobalHom_appTop A
     ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom)).symm
   refine CommRingCat.hom_ext (RingHom.ext fun t => ?_)
@@ -348,11 +350,11 @@ proof of Stacks 07SQ: there the homomorphism is
 `AlgebraicGeometry.Space.coordinateHom`, bijective by
 `AlgebraicGeometry.Space.bijective_coordinateHom_of_algEquiv`. -/
 theorem isIso_yonedaEquiv_symm_specMapOfGlobalHom (hterminal : IsTerminal S)
-    (W : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
+    (W : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)]
     (A : Type u) [CommRing A]
     (χ : A →+* Γ((BigFppfOver.toScheme B S hS).obj W, ⊤)) (hχ : Function.Bijective χ) :
     IsIso (yonedaEquiv.symm (specMapOfGlobalHom A χ) :
-      yoneda.obj W ⟶ schemePoints B S hS (Spec (CommRingCat.of A))) := by
+      yoneda.obj W ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A))) := by
   have : IsIso (CommRingCat.ofHom χ) :=
     (ConcreteCategory.isIso_iff_bijective (CommRingCat.ofHom χ)).mpr hχ
   have : IsIso (specMapOfGlobalHom A χ) := by
@@ -393,11 +395,11 @@ theorem surjective_comap_presentationStructureHom_map {R A : Type u} [CommRing R
     Function.Surjective (PrimeSpectrum.comap
       (presentationStructureHom fun k => MvPolynomial.map φ (g k))) := by
   have hpb := ((isPushout_presentationAlgebra_baseChange φ g
-    (span_range_le_comap_map_span_range φ g)).op).map Scheme.Spec
+    (span_range_le_comap_map_span_range φ g)).op).map AlgebraicGeometry.Scheme.Spec
   have hS : AlgebraicGeometry.Surjective
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := ⟨hsurj⟩
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g))) := ⟨hsurj⟩
   have hT : AlgebraicGeometry.Surjective
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (presentationStructureHom fun k => MvPolynomial.map φ (g k)))) :=
     MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Surjective) hpb hS
   exact hT.surj
@@ -491,7 +493,7 @@ theorem bijective_coordinateHom_of_algEquiv {A R : Type u} [CommRing A] [CommRin
 
 section HomExt
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism from an algebraic space to a sheaf is determined by its restriction to a
 surjective étale chart.** The chart exhibits the algebraic space as the coequalizer of its own
@@ -502,10 +504,10 @@ theorem hom_ext_of_etale_surjective_chart {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ 
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ F)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     {u v : F ⟶ G} (h : a ≫ u = a ≫ v) : u = v := by
   classical
@@ -523,8 +525,8 @@ end HomExt
 
 section MapLimit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -608,7 +610,7 @@ source of an affine morphism with affine target is affine. -/
 theorem MorphismDescentSystem.isAffineSpace_base_obj_of_isIso_mapAt
     (M : MorphismDescentSystem B S hS hZ I)
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (pZ : M.base.obj (op M.initial) ⟶ Z)
-    {W : BigFppfOver B S hS} (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    {W : BigFppfOver B S hS} (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (aW : yoneda.obj W ⟶ Z) (haWsurj : IsSurjective B S hS aW)
     (haWetale : IsEtale B S hS aW) (hZalg : IsAlgebraicSpace B S hS Z)
     (hZaff : IsAffineSpace B S hS Z) (q : M.target₀ ⟶ yoneda.obj W)
@@ -622,7 +624,7 @@ theorem MorphismDescentSystem.isAffineSpace_base_obj_of_isIso_mapAt
       (pullback.snd (M.baseAtToInitial k hk) M.targetToBase ≫ q)
       (M.baseAtToInitial k hk ≫ pZ) aW :=
     isPullback_pullback_fst_snd_comp _ _ q pZ aW hq
-  have hpbAff : IsAffineSpace B S hS (pullback (M.baseAtToInitial k hk ≫ pZ) aW) :=
+  have hpbAff : IsAffineSpace B S hS (Limits.pullback (M.baseAtToInitial k hk ≫ pZ) aW) :=
     htgtAff.of_iso (h4.isoIsPullback _ _
       (IsPullback.of_hasPullback (M.baseAtToInitial k hk ≫ pZ) aW))
   exact (isAffineHom_of_isAffineSpace_pullback_of_etaleChart B S hS
@@ -634,3 +636,4 @@ end MapLimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

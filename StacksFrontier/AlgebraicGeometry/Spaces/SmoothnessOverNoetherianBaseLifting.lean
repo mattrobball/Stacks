@@ -68,15 +68,17 @@ smoothness holds with either condition.
 * [Stacks Project, Tag 0APP](https://stacks.math.columbia.edu/tag/0APP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Commutation of a square of presheaf maps, read on the elements given by Yoneda. -/
 private theorem app_yonedaEquiv_eq_map_of_comp_eq {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -112,16 +114,16 @@ theorem FormallySmooth.exists_lift_of_isSquareZeroSurjection
     {R' R : CommRingCat.{u}} (φ : R' ⟶ R)
     (hφ : InfinitesimalLifting.IsSquareZeroSurjection φ)
     {T T' : BigFppfOver B S hS} (i : T ⟶ T')
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R')
-    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv)
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R')
+    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv)
     (α : yoneda.obj T ⟶ X) (β : yoneda.obj T' ⟶ Y)
     (hcomm : α ≫ f = yoneda.map i ≫ β) :
     ∃ γ : yoneda.obj T' ⟶ X, yoneda.map i ≫ γ = α ∧ γ ≫ f = β := by
   have hsite : IsSquareZeroClosedImmersion B S hS i :=
     isSquareZeroClosedImmersion_of_specMap B S hS φ hφ.2.2.1 hφ.2.2.2 T T' i e e' hi
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := IsAffine.of_isIso e.hom
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := IsAffine.of_isIso e'.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := AlgebraicGeometry.IsAffine.of_isIso e'.hom
   obtain ⟨z, hz⟩ := hformal T T' ‹_› ‹_› i hsite (yonedaEquiv α) (yonedaEquiv β)
     (app_yonedaEquiv_eq_map_of_comp_eq B S hS f i α β hcomm)
   exact ⟨yonedaEquiv.symm z, map_comp_symm_eq B S hS i α z hz.1, symm_comp_eq B S hS f β z hz.2⟩
@@ -135,9 +137,9 @@ theorem IsSmooth.exists_lift_of_isSquareZeroSurjection
     {R' R : CommRingCat.{u}} (φ : R' ⟶ R)
     (hφ : InfinitesimalLifting.IsSquareZeroSurjection φ)
     {T T' : BigFppfOver B S hS} (i : T ⟶ T')
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R')
-    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv)
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R')
+    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv)
     (α : yoneda.obj T ⟶ X) (β : yoneda.obj T' ⟶ Y)
     (hcomm : α ≫ f = yoneda.map i ≫ β) :
     ∃ γ : yoneda.obj T' ⟶ X, yoneda.map i ≫ γ = α ∧ γ ≫ f = β :=
@@ -157,9 +159,9 @@ def LiftsAgainstFiniteTypeSmallExtensions {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   ∀ ⦃R' R : CommRingCat.{u}⦄ (φ : R' ⟶ R),
     InfinitesimalLifting.IsSmallExtension φ →
     ∀ (T T' : BigFppfOver B S hS) (i : T ⟶ T')
-      (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-      (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R'),
-      (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv →
+      (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+      (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R'),
+      (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv →
       ∀ (α : yoneda.obj T ⟶ X) (β : yoneda.obj T' ⟶ Y),
         IsFiniteType B S hS β →
         α ≫ f = yoneda.map i ≫ β →
@@ -186,14 +188,14 @@ theorem exists_lift_chart_of_isSquareZeroClosedImmersion
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {U V : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     {T T' : BigFppfOver B S hS} (i : T ⟶ T')
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (hsite : IsSquareZeroClosedImmersion B S hS i)
     (α : yoneda.obj T ⟶ yoneda.obj U) (β : yoneda.obj T' ⟶ yoneda.obj V)
     (hαβ : α ≫ yoneda.map h = yoneda.map i ≫ β)
@@ -244,14 +246,14 @@ theorem exists_lift_site_of_isSquareZeroClosedImmersion
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {U V : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     {T T' : BigFppfOver B S hS} (i : T ⟶ T')
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (hsite : IsSquareZeroClosedImmersion B S hS i)
     (aT : T ⟶ U) (bT' : T' ⟶ V) (hsq : aT ≫ h = i ≫ bT')
     (γX : yoneda.obj T' ⟶ X) (hγX₁ : yoneda.map i ≫ γX = yoneda.map aT ≫ a)
@@ -270,21 +272,21 @@ locally of finite type: the identity of `T` is a surjective étale chart of its 
 Stacks 03MJ computes the property on the square it forms with `b`. -/
 theorem isLocallyOfFiniteType_yoneda_map_comp {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : IsAlgebraicSpace B S hS Y) {T V : BigFppfOver B S hS} (b : yoneda.obj V ⟶ Y)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
-    (g : T ⟶ V) (hg : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)) :
+    (g : T ⟶ V) (hg : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)) :
     IsLocallyOfFiniteType B S hS (yoneda.map g ≫ b) := by
   let F := BigFppfOver.toScheme B S hS
-  have : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : MorphismProperty.RespectsIso (@Surjective.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Surjective.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : (MorphismProperty.inverseImage (@Etale.{u}) F).RespectsIso :=
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) F).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ F
-  have : (MorphismProperty.inverseImage (@Surjective.{u}) F).RespectsIso :=
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) F).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ F
   apply (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@LocallyOfFiniteType : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     (isAlgebraicSpace_yoneda B S hS T) hY (yoneda.map g ≫ b)).mpr
   refine ⟨T, V, 𝟙 _, b, g, ?_, hb, ?_, ?_, hg⟩
@@ -292,14 +294,14 @@ theorem isLocallyOfFiniteType_yoneda_map_comp {Y : (BigFppfOver B S hS)ᵒᵖ �
     intro W g
     refine ⟨W, g, 𝟙 W, ?_, ?_⟩
     · simpa only [yoneda.map_id] using CategoryTheory.IsPullback.of_id_snd
-    · change Etale (F.map (𝟙 W))
+    · change AlgebraicGeometry.Etale (F.map (𝟙 W))
       rw [F.map_id]
       infer_instance
   · apply MorphismProperty.relative.of_exists
     intro W g
     refine ⟨W, g, 𝟙 W, ?_, ?_⟩
     · simpa only [yoneda.map_id] using CategoryTheory.IsPullback.of_id_snd
-    · change Surjective (F.map (𝟙 W))
+    · change AlgebraicGeometry.Surjective (F.map (𝟙 W))
       rw [F.map_id]
       infer_instance
   · simp
@@ -314,44 +316,44 @@ theorem exists_lift_chart_of_forall_exists_lift
     (hlift : ∀ ⦃R' R : CommRingCat.{u}⦄ (φ : R' ⟶ R),
       InfinitesimalLifting.IsSmallExtension φ →
       ∀ (T T' : BigFppfOver B S hS) (i : T ⟶ T')
-        (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-        (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R'),
-        (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv →
+        (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+        (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R'),
+        (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv →
         ∀ (α : yoneda.obj T ⟶ X) (β : yoneda.obj T' ⟶ Y),
           IsLocallyOfFiniteType B S hS β →
           α ≫ f = yoneda.map i ≫ β →
           ∃ γ : yoneda.obj T' ⟶ X, yoneda.map i ≫ γ = α ∧ γ ≫ f = β)
     {U V : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hchart : yoneda.map h ≫ b = a ≫ f)
     {R' R : CommRingCat.{u}} (φ : R' ⟶ R) (hφ : InfinitesimalLifting.IsSmallExtension φ)
-    (α : Spec R ⟶ (BigFppfOver.toScheme B S hS).obj U)
-    (β : Spec R' ⟶ (BigFppfOver.toScheme B S hS).obj V)
-    (hβ : LocallyOfFiniteType β ∧ QuasiCompact β)
-    (hcomm : α ≫ (BigFppfOver.toScheme B S hS).map h = Spec.map φ ≫ β) :
-    ∃ γ : Spec R' ⟶ (BigFppfOver.toScheme B S hS).obj U,
-      Spec.map φ ≫ γ = α ∧ γ ≫ (BigFppfOver.toScheme B S hS).map h = β := by
+    (α : AlgebraicGeometry.Spec R ⟶ (BigFppfOver.toScheme B S hS).obj U)
+    (β : AlgebraicGeometry.Spec R' ⟶ (BigFppfOver.toScheme B S hS).obj V)
+    (hβ : AlgebraicGeometry.LocallyOfFiniteType β ∧ AlgebraicGeometry.QuasiCompact β)
+    (hcomm : α ≫ (BigFppfOver.toScheme B S hS).map h = AlgebraicGeometry.Spec.map φ ≫ β) :
+    ∃ γ : AlgebraicGeometry.Spec R' ⟶ (BigFppfOver.toScheme B S hS).obj U,
+      AlgebraicGeometry.Spec.map φ ≫ γ = α ∧ γ ≫ (BigFppfOver.toScheme B S hS).map h = β := by
   let F := BigFppfOver.toScheme B S hS
-  have : LocallyOfFiniteType β := hβ.1
-  have : QuasiCompact β := hβ.2
-  have : _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map φ) :=
-    IsClosedImmersion.spec_of_surjective φ hφ.2.2.2.2.1
-  have hR' : B.Contains (Spec R') :=
+  have : AlgebraicGeometry.LocallyOfFiniteType β := hβ.1
+  have : AlgebraicGeometry.QuasiCompact β := hβ.2
+  have : _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective φ hφ.2.2.2.2.1
+  have hR' : B.Contains (AlgebraicGeometry.Spec R') :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact β V.left.property
-  have hR : B.Contains (Spec R) := Scheme.size_lt_of_isClosedImmersion (Spec.map φ) hR'
+  have hR : B.Contains (AlgebraicGeometry.Spec R) := Scheme.size_lt_of_isClosedImmersion (AlgebraicGeometry.Spec.map φ) hR'
   let T₀ : B.Schemes := B.obj hR
   let T'₀ : B.Schemes := B.obj hR'
   let tU : T₀ ⟶ U.left := B.inclusion.preimage α
   let tV : T'₀ ⟶ V.left := B.inclusion.preimage β
-  let i₀ : T₀ ⟶ T'₀ := B.inclusion.preimage (Spec.map φ)
+  let i₀ : T₀ ⟶ T'₀ := B.inclusion.preimage (AlgebraicGeometry.Spec.map φ)
   have hiBase : i₀ ≫ tV ≫ V.hom = tU ≫ U.hom := by
     apply B.inclusion.map_injective
     simp only [Functor.map_comp, i₀, tU, tV, B.inclusion.map_preimage]
-    change Spec.map φ ≫ β ≫ B.inclusion.map V.hom = α ≫ B.inclusion.map U.hom
+    change AlgebraicGeometry.Spec.map φ ≫ β ≫ B.inclusion.map V.hom = α ≫ B.inclusion.map U.hom
     rw [← reassoc_of% hcomm]
     change α ≫ B.inclusion.map h.left ≫ _ = _
     rw [← B.inclusion.map_comp, h.w]
@@ -366,17 +368,17 @@ theorem exists_lift_chart_of_forall_exists_lift
     change B.inclusion.map tU ≫ B.inclusion.map h.left = B.inclusion.map i₀ ≫ B.inclusion.map tV
     simp only [tU, tV, i₀, B.inclusion.map_preimage]
     exact hcomm
-  let e : F.obj T ≅ Spec R := Iso.refl _
-  let e' : F.obj T' ≅ Spec R' := Iso.refl _
-  have hi' : F.map i = Spec.map φ := B.inclusion.map_preimage _
-  have hi : F.map i = e.hom ≫ Spec.map φ ≫ e'.inv := by
+  let e : F.obj T ≅ AlgebraicGeometry.Spec R := Iso.refl _
+  let e' : F.obj T' ≅ AlgebraicGeometry.Spec R' := Iso.refl _
+  have hi' : F.map i = AlgebraicGeometry.Spec.map φ := B.inclusion.map_preimage _
+  have hi : F.map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv := by
     rw [hi']
-    change Spec.map φ = 𝟙 (Spec R) ≫ Spec.map φ ≫ 𝟙 (Spec R')
+    change AlgebraicGeometry.Spec.map φ = 𝟙 (AlgebraicGeometry.Spec R) ≫ AlgebraicGeometry.Spec.map φ ≫ 𝟙 (AlgebraicGeometry.Spec R')
     simp
   have haT : F.map aT = α := B.inclusion.map_preimage _
   have hbT' : F.map bT' = β := B.inclusion.map_preimage _
-  have : IsAffine (F.obj T) := IsAffine.of_isIso e.hom
-  have : IsAffine (F.obj T') := IsAffine.of_isIso e'.hom
+  have : AlgebraicGeometry.IsAffine (F.obj T) := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  have : AlgebraicGeometry.IsAffine (F.obj T') := AlgebraicGeometry.IsAffine.of_isIso e'.hom
   have hsq := InfinitesimalLifting.IsSmallExtension.isSquareZeroSurjection φ hφ
   obtain ⟨γX, hγX₁, hγX₂⟩ := hlift φ hφ T T' i e e' hi (yoneda.map aT ≫ a) (yoneda.map bT' ≫ b)
     (isLocallyOfFiniteType_yoneda_map_comp B S hS hY b hb bT' (by rw [hbT']; exact hβ.1))
@@ -408,15 +410,15 @@ not_forall_isSmooth_iff_liftsAgainstFiniteTypeSmallExtensions", sga "1 III 3.1" 
 theorem isSmooth_iff_forall_exists_lift_isSmallExtension
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (hFiniteType : IsLocallyOfFiniteType B S hS f) :
     IsSmooth B S hS f ↔
       ∀ ⦃R' R : CommRingCat.{u}⦄ (φ : R' ⟶ R),
         InfinitesimalLifting.IsSmallExtension φ →
         ∀ (T T' : BigFppfOver B S hS) (i : T ⟶ T')
-          (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-          (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R'),
-          (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv →
+          (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+          (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R'),
+          (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv →
           ∀ (α : yoneda.obj T ⟶ X) (β : yoneda.obj T' ⟶ Y),
             IsLocallyOfFiniteType B S hS β →
             α ≫ f = yoneda.map i ≫ β →
@@ -427,10 +429,10 @@ theorem isSmooth_iff_forall_exists_lift_isSmallExtension
       (InfinitesimalLifting.IsSmallExtension.isSquareZeroSurjection φ hφ) i e e' hi α β hcomm
   · intro hlift U V a b h ha hb hchart
     let F := BigFppfOver.toScheme B S hS
-    have hV : IsLocallyNoetherian (F.obj V) :=
+    have hV : AlgebraicGeometry.IsLocallyNoetherian (F.obj V) :=
       (exists_atlas_iff_forall_etale B S hS Y
-        (fun Z : Scheme.{u} => IsLocallyNoetherian Z) hY).mp hNoeth V b hb
-    have hh : LocallyOfFiniteType (F.map h) := hFiniteType U V a b h ha hb hchart
+        (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z) hY).mp hNoeth V b hb
+    have hh : AlgebraicGeometry.LocallyOfFiniteType (F.map h) := hFiniteType U V a b h ha hb hchart
     apply (AlgebraicGeometry.smooth_iff_lifts_finiteType_smallExtensions (F.map h)).mpr
     exact fun _ _ φ hφ α β hβ hcomm => exists_lift_chart_of_forall_exists_lift B S hS hY f
       hlift a b h ha hb hchart φ hφ α β hβ hcomm
@@ -438,3 +440,4 @@ theorem isSmooth_iff_forall_exists_lift_isSmallExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -55,15 +55,17 @@ specialization found there back to the fibre product of the original schemes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes which is flat at `x` is generalizing at `x`: every generalization `y`
 of the image of `x` is the image of a generalization of `x`. -/
-public theorem exists_specializes_of_isFlatAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+public theorem exists_specializes_of_isFlatAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (hflat : IsFlatAt f.toLRSHom.toShHom x) {y : Y} (hy : y ⤳ f.base x) :
     ∃ x' : X, x' ⤳ x ∧ f.base x' = y := by
   let A := Y.presheaf.stalk (f.base x)
@@ -73,7 +75,7 @@ public theorem exists_specializes_of_isFlatAt {X Y : Scheme.{u}} (f : X ⟶ Y) (
   have hgen : GeneralizingMap (PrimeSpectrum.comap φ.hom) :=
     RingHom.Flat.generalizingMap_comap hφ
   obtain ⟨p, hp⟩ : y ∈ Set.range (Y.fromSpecStalk (f.base x)) := by
-    rwa [Scheme.range_fromSpecStalk]
+    rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   have hclosed : PrimeSpectrum.comap φ.hom (IsLocalRing.closedPoint B) =
       IsLocalRing.closedPoint A := IsLocalRing.comap_closedPoint φ.hom
   have hbase : p ⤳ PrimeSpectrum.comap φ.hom (IsLocalRing.closedPoint B) :=
@@ -81,20 +83,20 @@ public theorem exists_specializes_of_isFlatAt {X Y : Scheme.{u}} (f : X ⟶ Y) (
   obtain ⟨q, hq, hqmap⟩ := hgen hbase
   refine ⟨X.fromSpecStalk x q, ?_, ?_⟩
   · exact ((IsLocalRing.specializes_closedPoint q).map (X.fromSpecStalk x).continuous).trans
-      (specializes_of_eq Scheme.fromSpecStalk_closedPoint)
-  · have hmap := Scheme.SpecMap_stalkMap_fromSpecStalk (f := f) (x := x)
+      (specializes_of_eq AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint)
+  · have hmap := AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk (f := f) (x := x)
     calc
       f.base (X.fromSpecStalk x q) = (X.fromSpecStalk x ≫ f) q := rfl
-      _ = (Spec.map φ ≫ Y.fromSpecStalk (f.base x)) q :=
-        congrArg (fun g : Spec B ⟶ Y => g q) hmap.symm
-      _ = Y.fromSpecStalk (f.base x) ((Spec.map φ) q) := rfl
+      _ = (AlgebraicGeometry.Spec.map φ ≫ Y.fromSpecStalk (f.base x)) q :=
+        congrArg (fun g : AlgebraicGeometry.Spec B ⟶ Y => g q) hmap.symm
+      _ = Y.fromSpecStalk (f.base x) ((AlgebraicGeometry.Spec.map φ) q) := rfl
       _ = Y.fromSpecStalk (f.base x) p := by
-        have hmapPoint : (Spec.map φ) q = p := by
-          change (specOrderIsoPrimeSpectrum A).symm
+        have hmapPoint : (AlgebraicGeometry.Spec.map φ) q = p := by
+          change (AlgebraicGeometry.specOrderIsoPrimeSpectrum A).symm
               (OrderDual.toDual (PrimeSpectrum.comap φ.hom q)) =
-            (specOrderIsoPrimeSpectrum A).symm (OrderDual.toDual p)
+            (AlgebraicGeometry.specOrderIsoPrimeSpectrum A).symm (OrderDual.toDual p)
           exact congrArg (fun z : PrimeSpectrum A =>
-            (specOrderIsoPrimeSpectrum A).symm (OrderDual.toDual z)) hqmap
+            (AlgebraicGeometry.specOrderIsoPrimeSpectrum A).symm (OrderDual.toDual z)) hqmap
         exact congrArg (Y.fromSpecStalk (f.base x)) hmapPoint
       _ = y := hp
 
@@ -102,10 +104,10 @@ public theorem exists_specializes_of_isFlatAt {X Y : Scheme.{u}} (f : X ⟶ Y) (
 let `s'` be a point of `S'` with the same image as `t`, at which `g` is flat. Then the
 specialization is realized in `T ×_S S'` over `s'`: there are points `z' ⤳ z` of the fibre
 product projecting to `t'` and `t` and with `z` projecting to `s'`. -/
-public theorem exists_specializes_pullback_of_isFlatAt {T S S' : Scheme.{u}} (f : T ⟶ S)
+public theorem exists_specializes_pullback_of_isFlatAt {T S S' : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S)
     (g : S' ⟶ S) (t' t : T) (s' : S') (ht : t' ⤳ t) (hpoint : f.base t = g.base s')
     (hflat : IsFlatAt g.toLRSHom.toShHom s') :
-    ∃ z' z : ↑(pullback f g),
+    ∃ z' z : ↑(Limits.pullback f g),
       pullback.fst f g z' = t' ∧ pullback.fst f g z = t ∧ pullback.snd f g z = s' ∧ z' ⤳ z := by
   let R := S.presheaf.stalk (f.base t)
   let A := S'.presheaf.stalk s'
@@ -120,50 +122,50 @@ public theorem exists_specializes_pullback_of_isFlatAt {T S S' : Scheme.{u}} (f 
   have hγflat : γ.hom.Flat := by
     change (g.stalkMap s').hom.comp σ.hom |>.Flat
     exact RingHom.Flat.comp hσflat hflat
-  let α : Spec A ⟶ Spec R := Spec.map γ
-  let β : Spec B ⟶ Spec R := Spec.map (f.stalkMap t)
-  have : Flat α := Flat.SpecMap_iff.2 hγflat
-  have : Flat (pullback.snd α β) := inferInstance
-  let Z := pullback α β
+  let α : AlgebraicGeometry.Spec A ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.Spec.map γ
+  let β : AlgebraicGeometry.Spec B ⟶ AlgebraicGeometry.Spec R := AlgebraicGeometry.Spec.map (f.stalkMap t)
+  have : AlgebraicGeometry.Flat α := AlgebraicGeometry.Flat.SpecMap_iff.2 hγflat
+  have : AlgebraicGeometry.Flat (pullback.snd α β) := inferInstance
+  let Z := Limits.pullback α β
   have hclosed : α (IsLocalRing.closedPoint A) = β (IsLocalRing.closedPoint B) := by
     simp [α, β]
     rfl
-  obtain ⟨z, hzA, hzB⟩ := Scheme.Pullback.exists_preimage_pullback (f := α) (g := β)
+  obtain ⟨z, hzA, hzB⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := α) (g := β)
     (IsLocalRing.closedPoint A) (IsLocalRing.closedPoint B) hclosed
   obtain ⟨q, hq⟩ : t' ∈ Set.range (T.fromSpecStalk t) := by
-    rwa [Scheme.range_fromSpecStalk]
+    rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk]
   have hqSpec : q ⤳ pullback.snd α β z := hzB ▸ IsLocalRing.specializes_closedPoint q
-  have hzflat' : IsFlatAt (pullback.snd α β).toLRSHom.toShHom z := Flat.stalkMap _ z
+  have hzflat' : IsFlatAt (pullback.snd α β).toLRSHom.toShHom z := AlgebraicGeometry.Flat.stalkMap _ z
   obtain ⟨z', hz'z, hz'q⟩ := exists_specializes_of_isFlatAt (pullback.snd α β) z hzflat' hqSpec
-  let m : Z ⟶ pullback f g := pullback.lift (pullback.snd α β ≫ T.fromSpecStalk t)
+  let m : Z ⟶ Limits.pullback f g := pullback.lift (pullback.snd α β ≫ T.fromSpecStalk t)
     (pullback.fst α β ≫ S'.fromSpecStalk s') (by
       calc
         pullback.snd α β ≫ T.fromSpecStalk t ≫ f =
             pullback.snd α β ≫ β ≫ S.fromSpecStalk (f.base t) := by
-          rw [← Scheme.SpecMap_stalkMap_fromSpecStalk (f := f) (x := t)]
+          rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk (f := f) (x := t)]
         _ = pullback.fst α β ≫ α ≫ S.fromSpecStalk (f.base t) := by
           rw [← pullback.condition_assoc]
-        _ = pullback.fst α β ≫ Spec.map (g.stalkMap s') ≫
-              Spec.map σ ≫ S.fromSpecStalk (f.base t) := by
-          simp [α, γ, Spec.map_comp]
-        _ = pullback.fst α β ≫ Spec.map (g.stalkMap s') ≫ S.fromSpecStalk (g.base s') := by
-          rw [hσeq, Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := S) e.le]
+        _ = pullback.fst α β ≫ AlgebraicGeometry.Spec.map (g.stalkMap s') ≫
+              AlgebraicGeometry.Spec.map σ ≫ S.fromSpecStalk (f.base t) := by
+          simp [α, γ, AlgebraicGeometry.Spec.map_comp]
+        _ = pullback.fst α β ≫ AlgebraicGeometry.Spec.map (g.stalkMap s') ≫ S.fromSpecStalk (g.base s') := by
+          rw [hσeq, AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk (X := S) e.le]
         _ = pullback.fst α β ≫ S'.fromSpecStalk s' ≫ g := by
-          rw [Scheme.SpecMap_stalkMap_fromSpecStalk (f := g) (x := s')])
+          rw [AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk (f := g) (x := s')])
   have hmfst : m ≫ pullback.fst f g = pullback.snd α β ≫ T.fromSpecStalk t :=
     pullback.lift_fst _ _ _
   have hmsnd : m ≫ pullback.snd f g = pullback.fst α β ≫ S'.fromSpecStalk s' :=
     pullback.lift_snd _ _ _
-  refine ⟨m z', m z, ?_, ?_, ?_, hz'z.map (Scheme.Hom.continuous m)⟩
+  refine ⟨m z', m z, ?_, ?_, ?_, hz'z.map (AlgebraicGeometry.Scheme.Hom.continuous m)⟩
   · change (m ≫ pullback.fst f g) z' = t'
     rw [hmfst]
     simp [hz'q, hq]
   · change (m ≫ pullback.fst f g) z = t
-    rw [hmfst, Scheme.Hom.comp_apply, hzB]
-    exact Scheme.fromSpecStalk_closedPoint
+    rw [hmfst, AlgebraicGeometry.Scheme.Hom.comp_apply, hzB]
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   · change (m ≫ pullback.snd f g) z = s'
-    rw [hmsnd, Scheme.Hom.comp_apply, hzA]
-    exact Scheme.fromSpecStalk_closedPoint
+    rw [hmsnd, AlgebraicGeometry.Scheme.Hom.comp_apply, hzA]
+    exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
 
 /-- The pre-pure situation underlying a flat pointed base change: the finite type morphism, the
 module and the distinguished point of the base, with the base change forgotten. -/
@@ -183,9 +185,9 @@ public theorem exists_impurity_after_flatPointedBaseChange
     (D : ImpurityDiagram H.toPrePureSituation)
     (hD : IsImpurity H.toPrePureSituation D) :
     ∃ (P' : PrePureSituation.{u}) (D₁ : ImpurityDiagram P') (eS : P'.S = H.S')
-      (eX : P'.X = pullback H.f H.g) (eT : D₁.T = pullback D.g H.g),
+      (eX : P'.X = Limits.pullback H.f H.g) (eT : D₁.T = Limits.pullback D.g H.g),
       (eqToHom eX.symm ≫ P'.f ≫ eqToHom eS = pullback.snd H.f H.g) ∧
-      HEq P'.F ((Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F) ∧
+      HEq P'.F ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F) ∧
       (eS ▸ P'.s = H.s') ∧
       (D₁.g ≫ eqToHom eS = eqToHom eT ≫ pullback.snd D.g H.g) ∧
       IsImpurity P' D₁ ∧
@@ -195,22 +197,22 @@ public theorem exists_impurity_after_flatPointedBaseChange
       (pullback.fst H.f H.g) ((eqToHom eX) (D₁.toX D₁.xi)) = D.toX D.xi := by
   let P' : PrePureSituation :=
     { S := H.S'
-      X := pullback H.f H.g
+      X := Limits.pullback H.f H.g
       f := pullback.snd H.f H.g
-      F := (Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F
+      F := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst H.f H.g)).obj H.F
       isFiniteType := SheafOfModules.pullback_isFiniteType
         (pullback.fst H.f H.g).toLRSHom.toShHom H.F
       isQuasicoherent := @SheafOfModules.modulePullback_isQuasicoherent
-        (pullback H.f H.g).toRingedSpace H.X.toRingedSpace
+        (Limits.pullback H.f H.g).toRingedSpace H.X.toRingedSpace
         (pullback.fst H.f H.g).toLRSHom.toShHom H.F H.FIsQuasicoherent
       s := H.s' }
-  let T₁ := pullback D.g H.g
+  let T₁ := Limits.pullback D.g H.g
   let π := pullback.fst D.g H.g
   let ρ := pullback.snd D.g H.g
-  let q : pullback D.toT π ⟶ T₁ := pullback.snd D.toT π
-  let r : pullback D.toT π ⟶ D.X_T := pullback.fst D.toT π
-  let Q := pullback D.toT π
-  let xmap : Q ⟶ pullback H.f H.g := pullback.lift (f := H.f) (g := H.g)
+  let q : Limits.pullback D.toT π ⟶ T₁ := pullback.snd D.toT π
+  let r : Limits.pullback D.toT π ⟶ D.X_T := pullback.fst D.toT π
+  let Q := Limits.pullback D.toT π
+  let xmap : Q ⟶ Limits.pullback H.f H.g := pullback.lift (f := H.f) (g := H.g)
     (r ≫ D.toX) (q ≫ ρ) (by
       calc
         r ≫ D.toX ≫ H.f = r ≫ D.toT ≫ D.g := by rw [D.isPullback.w]
@@ -226,7 +228,7 @@ public theorem exists_impurity_after_flatPointedBaseChange
     exists_specializes_pullback_of_isFlatAt D.g H.g D.t' D.t H.s' D.specializes
       (by simpa [ρ] using hpoint) H.flatAt
   have hxi' : D.toT.base D.xi = π.base t₁' := by rw [D.xi_liesOver, htproj]
-  let Tr : Scheme.Pullback.Triplet D.toT π := Scheme.Pullback.Triplet.mk' D.xi t₁' hxi'
+  let Tr : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT π := AlgebraicGeometry.Scheme.Pullback.Triplet.mk' D.xi t₁' hxi'
   obtain ⟨p, Z, hZ, hp⟩ := exists_isGenericPoint_mem_irreducibleComponents Tr.tensor
   let xi₁ : Q := Tr.SpecTensorTo p
   have hmap : xmap ≫ pullback.fst H.f H.g = r ≫ D.toX := pullback.lift_fst _ _ _
@@ -251,30 +253,30 @@ public theorem exists_impurity_after_flatPointedBaseChange
     exact IsPullback.of_right houter' (pullback.lift_snd _ _ _)
       (IsPullback.of_hasPullback H.f H.g)
   let Fold := D.pulledBack H.toPrePureSituation
-  let eQ : D₁.pulledBack P' ≅ (Scheme.Modules.pullback r).obj Fold :=
-    (Scheme.Modules.pullbackComp xmap (pullback.fst H.f H.g)).app H.F ≪≫
-      (Scheme.Modules.pullbackCongr hmap).app H.F ≪≫
-        (Scheme.Modules.pullbackComp r D.toX).symm.app H.F
-  have : LocallyOfFiniteType D.toT :=
-    locallyOfFiniteType_isStableUnderBaseChange.of_isPullback D.isPullback H.fLocallyOfFiniteType
-  have : LocallyOfFiniteType q := inferInstance
+  let eQ : D₁.pulledBack P' ≅ (AlgebraicGeometry.Scheme.Modules.pullback r).obj Fold :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp xmap (pullback.fst H.f H.g)).app H.F ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hmap).app H.F ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp r D.toX).symm.app H.F
+  have : AlgebraicGeometry.LocallyOfFiniteType D.toT :=
+    AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback D.isPullback H.fLocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType q := inferInstance
   have : Fold.IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent D.X_T.toRingedSpace H.X.toRingedSpace
       D.toX.toLRSHom.toShHom H.F H.FIsQuasicoherent
   have hrxi : r xi₁ = D.xi := Tr.fst_SpecTensorTo_apply p
   have hxiNested : xi₁ ∈ Stacks.Divisors.relativeAssassin q
-      ((Scheme.Modules.pullback r).obj Fold) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback r).obj Fold) := by
     rw [mem_relativeAssassin_pullback_iff]
     refine ⟨?_, ?_⟩
     · change r xi₁ ∈ Stacks.Divisors.relativeAssassin D.toT Fold
       rw [hrxi]
       exact hD.1
-    · have he : (⟨Scheme.Pullback.Triplet.ofPoint xi₁, Scheme.Pullback.SpecOfPoint xi₁⟩ :
-          Σ T : Scheme.Pullback.Triplet D.toT π, Spec T.tensor) = ⟨Tr, p⟩ :=
-        (Scheme.Pullback.carrierEquiv (f := D.toT) (g := π)).apply_symm_apply ⟨Tr, p⟩
-      let Good : (Σ T : Scheme.Pullback.Triplet D.toT π, Spec T.tensor) → Prop :=
-        fun z => ∃ Z ∈ irreducibleComponents (Spec z.1.tensor), IsGenericPoint z.2 Z
-      change Good ⟨Scheme.Pullback.Triplet.ofPoint xi₁, Scheme.Pullback.SpecOfPoint xi₁⟩
+    · have he : (⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint xi₁, AlgebraicGeometry.Scheme.Pullback.SpecOfPoint xi₁⟩ :
+          Σ T : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT π, AlgebraicGeometry.Spec T.tensor) = ⟨Tr, p⟩ :=
+        (AlgebraicGeometry.Scheme.Pullback.carrierEquiv (f := D.toT) (g := π)).apply_symm_apply ⟨Tr, p⟩
+      let Good : (Σ T : AlgebraicGeometry.Scheme.Pullback.Triplet D.toT π, AlgebraicGeometry.Spec T.tensor) → Prop :=
+        fun z => ∃ Z ∈ irreducibleComponents (AlgebraicGeometry.Spec z.1.tensor), IsGenericPoint z.2 Z
+      change Good ⟨AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint xi₁, AlgebraicGeometry.Scheme.Pullback.SpecOfPoint xi₁⟩
       exact he.symm ▸ (show Good ⟨Tr, p⟩ from ⟨Z, hZ, hp⟩)
   have hxiMem : xi₁ ∈ Stacks.Divisors.relativeAssassin q (D₁.pulledBack P') :=
     relativeAssassin_eq_of_moduleIso q eQ.symm ▸ hxiNested
@@ -303,7 +305,8 @@ public theorem exists_impurity_after_flatPointedBaseChange
     htsnd, ?_⟩
   calc
     pullback.fst H.f H.g (xmap xi₁) = D.toX (r xi₁) := by
-      simpa [Scheme.Hom.comp_apply] using congrArg (fun f : Q ⟶ H.X => f xi₁) hmap
+      simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun f : Q ⟶ H.X => f xi₁) hmap
     _ = D.toX D.xi := congrArg D.toX hrxi
 
 end AlgebraicGeometry
+end Stacks

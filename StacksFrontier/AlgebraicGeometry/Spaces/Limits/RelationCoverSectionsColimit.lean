@@ -45,15 +45,17 @@ behaviour this avoids.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The presentation over a cover of the relation, for a module that is a variable -/
 
@@ -110,7 +112,7 @@ end Generic
 
 namespace LimitSituation
 
-variable {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (A : LimitSituation B S hS hZ X)
   {U₀ W₀ : BigAffineFppf B S hS}
   {f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ A.system.obj (op A.base)}
@@ -309,3 +311,4 @@ end LimitSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

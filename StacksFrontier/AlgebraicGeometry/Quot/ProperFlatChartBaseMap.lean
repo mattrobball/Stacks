@@ -33,18 +33,19 @@ of `X` (`AlgebraicGeometry.Space.ProperFlatLift.problemOnChartIdealMap`). These 
 * [Stacks Project, Remark 0D1P](https://stacks.math.columbia.edu/tag/0D1P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe u
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {A : Type u} [CommRing A] {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))} {A₁ A₂ : Type u} [CommRing A₁]
   [CommRing A₂] {D₁ : SquareZeroThickening A B S hS toS hA A₁}
   {D₂ : SquareZeroThickening A B S hS toS hA A₂}
@@ -70,13 +71,14 @@ theorem SquareZeroThickening.Hom.arrow_comp_overMap (h : SquareZeroThickening.Ho
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin Deformation.ToposThickening
 
 attribute [local instance] restrictedFirstOrderExtension_isContinuous
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂] {D₁ : SquareZeroThickening A B S hS toS hA A₁}
   {D₂ : SquareZeroThickening A B S hS toS hA A₂} (h : SquareZeroThickening.Hom D₁ D₂)
 
@@ -157,3 +159,4 @@ theorem problemOnChartIdealMap_spec (U : (modelTopos x.obj.obj.left).Cᵒᵖ)
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

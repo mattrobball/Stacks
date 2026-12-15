@@ -26,24 +26,26 @@ the fibre over any field-valued point of the target.
 * [Stacks Project, Tag 03E8](https://stacks.math.columbia.edu/tag/03E8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The maximal ideal of a local ring of the scheme of an étale chart of a locally Noetherian
 algebraic space is finitely generated: the chart scheme is locally Noetherian, so that local
 ring is Noetherian. -/
 theorem fg_maximalIdeal_stalk_chartScheme (X : AlgebraicSpaces B S hS)
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (V : SmallEtale B S hS X.obj) (v : chartScheme V) :
     (IsLocalRing.maximalIdeal ((chartScheme V).presheaf.stalk v)).FG :=
-  have : IsLocallyNoetherian (chartScheme V) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) :=
     isLocallyNoetherian_chartScheme B S hS X hLN V
   Ideal.fg_of_isNoetherianRing _
 
@@ -61,3 +63,4 @@ theorem fg_maximalIdeal_stalk_chartScheme_fibre {X Y : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,16 +49,18 @@ order of the class into torsion of the transition cocycle of the `s_i`
   the class of `x` has finite order only if `c` is torsion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonoidalCategory CategoryTheory.MonObj
 
 universe w' w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS)}
   [G.IsCommutative]
 
@@ -193,7 +195,7 @@ lemma trivialCoord_injective {V : BigFppfOver 𝒞 S hS}
     (hb : (trivialTorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G U b).total.hom.app (op V) y =
       (trivialTorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G U b).total.hom.app (op V) y')
     (hc : trivialCoord U b y = trivialCoord U b y') : y = y' := by
-  have key : ∀ z z' : (pullback G.obj.X.hom b).obj (op V),
+  have key : ∀ z z' : (Limits.pullback G.obj.X.hom b).obj (op V),
       (pullback.fst G.obj.X.hom b).app (op V) z = (pullback.fst G.obj.X.hom b).app (op V) z' →
       (pullback.snd G.obj.X.hom b).app (op V) z = (pullback.snd G.obj.X.hom b).app (op V) z' →
         z = z' := by
@@ -369,7 +371,7 @@ end Pointwise
 
 section Presented
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable (G)
 
@@ -384,70 +386,70 @@ followed by the chosen lift of `b` and `ζ_j` is the chosen lift of `a` followed
 lemma toQuotientStack_map_descentDatum_hom {T : BigFppfOver 𝒞 S hS}
     {𝒰 : PreZeroHypercover.{w} T}
     (x : (Stack.quotientStack (baseTrivialActionGroupoid G)).p.Fiber T)
-    (D : FamilyDescentDatum (Stack.quotientPrestack (baseTrivialActionGroupoid G)).p 𝒰)
-    (e : (toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p 𝒰).obj x ≅
+    (D : CategoryTheory.Functor.FamilyDescentDatum (Stack.quotientPrestack (baseTrivialActionGroupoid G)).p 𝒰)
+    (e : (CategoryTheory.Functor.toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p 𝒰).obj x ≅
       (Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj D)
     {Y : BigFppfOver 𝒞 S hS} {i j : 𝒰.I₀} (a : Y ⟶ 𝒰.X i) (b : Y ⟶ 𝒰.X j)
     (h : a ≫ 𝒰.f i = b ≫ 𝒰.f j) :
     (Stack.toQuotientStack (baseTrivialActionGroupoid G)).map
         (Fiber.fiberInclusion.map
-          (show pullbackFiber _ (D.obj i) a ⟶ pullbackFiber _ (D.obj j) b from
+          (show CategoryTheory.Functor.pullbackFiber _ (D.obj i) a ⟶ CategoryTheory.Functor.pullbackFiber _ (D.obj j) b from
             D.hom (a ≫ 𝒰.f i) a b rfl h.symm)) ≫
       (Stack.toQuotientStack (baseTrivialActionGroupoid G)).map
         (IsPreFibered.pullbackMap (D.obj j).property b) ≫
       Fiber.fiberInclusion.map
-        (show _ ⟶ pullbackFiber _ x (𝒰.f j) from e.inv.hom j) ≫
+        (show _ ⟶ CategoryTheory.Functor.pullbackFiber _ x (𝒰.f j) from e.inv.hom j) ≫
       IsPreFibered.pullbackMap x.property (𝒰.f j) =
     (Stack.toQuotientStack (baseTrivialActionGroupoid G)).map
         (IsPreFibered.pullbackMap (D.obj i).property a) ≫
       Fiber.fiberInclusion.map
-        (show _ ⟶ pullbackFiber _ x (𝒰.f i) from e.inv.hom i) ≫
+        (show _ ⟶ CategoryTheory.Functor.pullbackFiber _ x (𝒰.f i) from e.inv.hom i) ≫
       IsPreFibered.pullbackMap x.property (𝒰.f i) := by
   let r := (Stack.quotientStack (baseTrivialActionGroupoid G)).p
   let hF := Stack.isFibredOneMorphism_toQuotientStack (baseTrivialActionGroupoid G)
   let F := Stack.toQuotientStack (baseTrivialActionGroupoid G)
   let q := a ≫ 𝒰.f i
   have hq : b ≫ 𝒰.f j = q := h.symm
-  let zi := (fiberFunctorOfCompEq hF.comp_eq (𝒰.X i)).obj (D.obj i)
-  let zj := (fiberFunctorOfCompEq hF.comp_eq (𝒰.X j)).obj (D.obj j)
-  let εi : zi ⟶ pullbackFiber r x (𝒰.f i) := e.inv.hom i
-  let εj : zj ⟶ pullbackFiber r x (𝒰.f j) := e.inv.hom j
-  let Dh : pullbackFiber _ (D.obj i) a ⟶ pullbackFiber _ (D.obj j) b := D.hom q a b rfl hq
-  let Ph : pullbackFiber r zi a ⟶ pullbackFiber r zj b :=
+  let zi := (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X i)).obj (D.obj i)
+  let zj := (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq (𝒰.X j)).obj (D.obj j)
+  let εi : zi ⟶ CategoryTheory.Functor.pullbackFiber r x (𝒰.f i) := e.inv.hom i
+  let εj : zj ⟶ CategoryTheory.Functor.pullbackFiber r x (𝒰.f j) := e.inv.hom j
+  let Dh : CategoryTheory.Functor.pullbackFiber _ (D.obj i) a ⟶ CategoryTheory.Functor.pullbackFiber _ (D.obj j) b := D.hom q a b rfl hq
+  let Ph : CategoryTheory.Functor.pullbackFiber r zi a ⟶ CategoryTheory.Functor.pullbackFiber r zj b :=
     ((Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj D).hom q a b rfl hq
   have hPh : Ph = (hF.mapPullbackFiberIso (D.obj i) a).hom ≫
-      (fiberFunctorOfCompEq hF.comp_eq Y).map Dh ≫ (hF.mapPullbackFiberIso (D.obj j) b).inv := rfl
-  have hcomm : pullbackFiberHom εi a ≫ (pullbackFiberCompIso' x (𝒰.f i) a q rfl).hom ≫
-      (pullbackFiberCompIso' x (𝒰.f j) b q hq).inv = Ph ≫ pullbackFiberHom εj b := by
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq Y).map Dh ≫ (hF.mapPullbackFiberIso (D.obj j) b).inv := rfl
+  have hcomm : CategoryTheory.Functor.pullbackFiberHom εi a ≫ (CategoryTheory.Functor.pullbackFiberCompIso' x (𝒰.f i) a q rfl).hom ≫
+      (CategoryTheory.Functor.pullbackFiberCompIso' x (𝒰.f j) b q hq).inv = Ph ≫ CategoryTheory.Functor.pullbackFiberHom εj b := by
     have h0 := e.inv.comm q a b rfl hq
-    rw [pullbackPseudofunctor_map_map r a (e.inv.hom i),
-      pullbackPseudofunctor_map_map r b (e.inv.hom j)] at h0
-    have hdd : ((toFamilyDescentDatum r 𝒰).obj x).hom q a b rfl hq =
-        (pullbackFiberCompIso' x (𝒰.f i) a q rfl).hom ≫
-          (pullbackFiberCompIso' x (𝒰.f j) b q hq).inv := by
-      change ((IsFibered.pullbackPseudofunctor r).mapComp' (𝒰.f i).op.toLoc a.op.toLoc
+    rw [CategoryTheory.Functor.pullbackPseudofunctor_map_map r a (e.inv.hom i),
+      CategoryTheory.Functor.pullbackPseudofunctor_map_map r b (e.inv.hom j)] at h0
+    have hdd : ((CategoryTheory.Functor.toFamilyDescentDatum r 𝒰).obj x).hom q a b rfl hq =
+        (CategoryTheory.Functor.pullbackFiberCompIso' x (𝒰.f i) a q rfl).hom ≫
+          (CategoryTheory.Functor.pullbackFiberCompIso' x (𝒰.f j) b q hq).inv := by
+      change ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor r).mapComp' (𝒰.f i).op.toLoc a.op.toLoc
           q.op.toLoc _).inv.toNatTrans.app x ≫
-        ((IsFibered.pullbackPseudofunctor r).mapComp' (𝒰.f j).op.toLoc b.op.toLoc
+        ((CategoryTheory.Functor.IsFibered.pullbackPseudofunctor r).mapComp' (𝒰.f j).op.toLoc b.op.toLoc
           q.op.toLoc _).hom.toNatTrans.app x = _
-      rw [pullbackPseudofunctor_mapComp'_inv_app r (𝒰.f i) a q rfl x,
-        pullbackPseudofunctor_mapComp'_hom_app r (𝒰.f j) b q hq x]
+      rw [CategoryTheory.Functor.pullbackPseudofunctor_mapComp'_inv_app r (𝒰.f i) a q rfl x,
+        CategoryTheory.Functor.pullbackPseudofunctor_mapComp'_hom_app r (𝒰.f j) b q hq x]
       rfl
     rw [hdd] at h0
     exact h0
-  have H : pullbackFiberHom εi a ≫ (pullbackFiberCompIso' x (𝒰.f i) a q rfl).hom =
-      Ph ≫ pullbackFiberHom εj b ≫ (pullbackFiberCompIso' x (𝒰.f j) b q hq).hom := by
+  have H : CategoryTheory.Functor.pullbackFiberHom εi a ≫ (CategoryTheory.Functor.pullbackFiberCompIso' x (𝒰.f i) a q rfl).hom =
+      Ph ≫ CategoryTheory.Functor.pullbackFiberHom εj b ≫ (CategoryTheory.Functor.pullbackFiberCompIso' x (𝒰.f j) b q hq).hom := by
     rw [← reassoc_of% hcomm, Iso.inv_hom_id, Category.comp_id]
-  have f1 := IsFibredOneMorphism.mapPullbackFiberIso_hom_fac hF (D.obj i) a
-  have f2 := IsFibredOneMorphism.mapPullbackFiberIso_inv_fac hF (D.obj j) b
-  have f3 := pullbackFiberHom_fac εi a
-  have f3' := pullbackFiberHom_fac εj b
-  have f4 := pullbackFiberCompIso'_hom_fac x (𝒰.f i) a q rfl
-  have f4' := pullbackFiberCompIso'_hom_fac x (𝒰.f j) b q hq
+  have f1 := CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_hom_fac hF (D.obj i) a
+  have f2 := CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_inv_fac hF (D.obj j) b
+  have f3 := CategoryTheory.Functor.pullbackFiberHom_fac εi a
+  have f3' := CategoryTheory.Functor.pullbackFiberHom_fac εj b
+  have f4 := CategoryTheory.Functor.pullbackFiberCompIso'_hom_fac x (𝒰.f i) a q rfl
+  have f4' := CategoryTheory.Functor.pullbackFiberCompIso'_hom_fac x (𝒰.f j) b q hq
   have H' := congrArg (fun φ => Fiber.fiberInclusion.map φ) H
   simp only [Functor.map_comp, hPh] at H'
   refine (cancel_epi (Fiber.fiberInclusion.map (hF.mapPullbackFiberIso (D.obj i) a).hom)).1 ?_
-  dsimp only [Fiber.fiberInclusion, Functor.pullbackFiber, fiberFunctorOfCompEq] at f1 f2 f3 f3'
-  dsimp only [Fiber.fiberInclusion, Functor.pullbackFiber, fiberFunctorOfCompEq] at f4 f4' H' ⊢
+  dsimp only [Fiber.fiberInclusion, CategoryTheory.Functor.pullbackFiber, CategoryTheory.Functor.fiberFunctorOfCompEq] at f1 f2 f3 f3'
+  dsimp only [Fiber.fiberInclusion, CategoryTheory.Functor.pullbackFiber, CategoryTheory.Functor.fiberFunctorOfCompEq] at f4 f4' H' ⊢
   rw [reassoc_of% f1, ← reassoc_of% f2, ← reassoc_of% f3', ← f4', ← reassoc_of% f3, ← f4]
   simp only [← Category.assoc] at H' ⊢
   rw [H']
@@ -458,7 +460,7 @@ end Presented
 
 section Points
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 variable (G) in
 /-- The equivalence of Stacks 04WM between `[S/G]` and the category of fppf `G`-torsors with a
@@ -473,8 +475,8 @@ variable (α : Stack.pointwiseToQuotientStack (baseTrivialActionGroupoid G) ⋙
       (isAlgebraicSpace_baseS 𝒞 S hS))
   {T : BigFppfOver 𝒞 S hS} {𝒰 : PreZeroHypercover.{w} T}
   (x : (Stack.quotientStack (baseTrivialActionGroupoid G)).p.Fiber T)
-  (c : FamilyCocycle (GroupAlgebraicSpace.pointsGrpPresheaf G) 𝒰.f)
-  (e : (toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p 𝒰).obj x ≅
+  (c : CategoryTheory.Functor.FamilyCocycle (GroupAlgebraicSpace.pointsGrpPresheaf G) 𝒰.f)
+  (e : (CategoryTheory.Functor.toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p 𝒰).obj x ≅
     (Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj
       ((trivialActionRigidification G).descentDatumOfCocycle
         (fun i ↦ trivialActionPoint G (𝒰.X i)) c))
@@ -494,10 +496,10 @@ abbrev memberBase (i : 𝒰.I₀) : yoneda.obj (𝒰.X i) ⟶ baseS 𝒞 S hS :=
 /-- The component over `U_i` of the identification of descent data, as a morphism of the fibre
 over `U_i`. -/
 def memberFiberHom (i : 𝒰.I₀) :
-    (fiberFunctorOfCompEq
+    (CategoryTheory.Functor.fiberFunctorOfCompEq
         (Stack.isFibredOneMorphism_toQuotientStack (baseTrivialActionGroupoid G)).comp_eq
         (𝒰.X i)).obj (trivialActionPoint G (𝒰.X i)) ⟶
-      pullbackFiber (Stack.quotientStack (baseTrivialActionGroupoid G)).p x (𝒰.f i) :=
+      CategoryTheory.Functor.pullbackFiber (Stack.quotientStack (baseTrivialActionGroupoid G)).p x (𝒰.f i) :=
   e.inv.hom i
 
 /-- The morphism of `[S/G]` from the image of the point over `U_i` to `x`: the component of the
@@ -543,7 +545,7 @@ lemma memberTorsorHom_f
   have h2 : (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) G
       (𝟙_ (Over (baseS 𝒞 S hS)))).IsHomLift (𝒰.f i)
         ((trivialActionTorsorEquivalence G).hom.functor.map (memberHom x c e i)) :=
-    isHomLift_map_of_comp_eq (trivialActionTorsorEquivalence G).hom.w (𝒰.f i) _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (trivialActionTorsorEquivalence G).hom.w (𝒰.f i) _
   have h12 : (TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) G
       (𝟙_ (Over (baseS 𝒞 S hS)))).IsHomLift (𝒰.f i)
         (α.inv.app (memberPoint (G := G) (𝒰 := 𝒰) i) ≫
@@ -553,7 +555,7 @@ lemma memberTorsorHom_f
       (α.inv.app (memberPoint (G := G) (𝒰 := 𝒰) i)) h1
   have h3 : (torsorProjection (isAlgebraicSpace_baseS 𝒞 S hS) G).IsHomLift (𝒰.f i)
       (memberTorsorHom α x c e i) :=
-    isHomLift_map_of_comp_eq (p := TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) G
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq (p := TorsorWithMap.projection (isAlgebraicSpace_baseS 𝒞 S hS) G
       (𝟙_ (Over (baseS 𝒞 S hS)))) (G := TorsorWithMap.forget _ G _) rfl (𝒰.f i) _
   have := IsHomLift.fac' (torsorProjection (isAlgebraicSpace_baseS 𝒞 S hS) G) (𝒰.f i)
     (memberTorsorHom α x c e i)
@@ -651,8 +653,8 @@ lemma memberPt_relation
     (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)
   let q := a ≫ 𝒰.f i
   have hq : b ≫ 𝒰.f j = q := h.symm
-  let zA := pullbackFiber qp (D.obj i) a
-  let Dh : pullbackFiber qp (D.obj i) a ⟶ pullbackFiber qp (D.obj j) b := D.hom q a b rfl hq
+  let zA := CategoryTheory.Functor.pullbackFiber qp (D.obj i) a
+  let Dh : CategoryTheory.Functor.pullbackFiber qp (D.obj i) a ⟶ CategoryTheory.Functor.pullbackFiber qp (D.obj j) b := D.hom q a b rfl hq
   let B : (actionPointwiseCategory (isAlgebraicSpace_baseS 𝒞 S hS) G
       (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).obj := zA.val
   let ca : B ⟶ memberPoint (G := G) (𝒰 :=
@@ -762,7 +764,7 @@ lemma memberPt_relation
   have hel : ρ.eltOver b (Dh.val ≫ IsPreFibered.pullbackMap (D.obj j).property b) =
       ρ.fiberElt Dh * ρ.cartElt (D.obj j) b := by
     rw [ρ.eltOver_congr (Category.id_comp b).symm rfl, ρ.eltOver_comp,
-      Rigidification.map_op_id_apply (𝒜 := GroupAlgebraicSpace.pointsGrpPresheaf G)]
+      CategoryTheory.Functor.Rigidification.map_op_id_apply (𝒜 := GroupAlgebraicSpace.pointsGrpPresheaf G)]
     rfl
   have key6 := (TorsorObj.act_congr _ rfl (hκj.trans (congrArg _ hel)) rfl).symm.trans
     (key5.trans (TorsorObj.act_congr _ rfl hκi rfl))
@@ -793,7 +795,7 @@ end Points
 
 section Torsion
 
-open CategoryTheory.Functor Stacks.Cohomology.Torsors
+open _root_.CategoryTheory.Functor Stacks.Cohomology.Torsors
 
 omit [G.IsCommutative] in
 /-- A covering family transported along an equality of its target is a covering family. -/
@@ -875,8 +877,8 @@ with the image of the Čech class under an injective group homomorphism. -/
 theorem isTorsionClass_of_isOfFinAddOrder_quotientStackTrivialActionClass {T : BigFppfOver 𝒞 S hS}
     (𝒰 : PreZeroHypercover.{w} T) (h𝒰 : 𝒰.sieve₀ ∈ BigFppfOver.topology 𝒞 S hS T)
     (x : (Stack.quotientStack (baseTrivialActionGroupoid G)).p.Fiber T)
-    (c : FamilyCocycle (GroupAlgebraicSpace.pointsGrpPresheaf G) 𝒰.f)
-    (e : (toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p 𝒰).obj x ≅
+    (c : CategoryTheory.Functor.FamilyCocycle (GroupAlgebraicSpace.pointsGrpPresheaf G) 𝒰.f)
+    (e : (CategoryTheory.Functor.toFamilyDescentDatum (Stack.quotientStack (baseTrivialActionGroupoid G)).p 𝒰).obj x ≅
       (Stack.presentingDescentFunctor (baseTrivialActionGroupoid G) 𝒰).obj
         ((trivialActionRigidification G).descentDatumOfCocycle
           (fun i ↦ trivialActionPoint G (𝒰.X i)) c))
@@ -938,3 +940,4 @@ end Torsion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

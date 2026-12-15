@@ -51,13 +51,15 @@ hypothesis on `u` is vacuous and `B.functorPullback (𝟭 𝒞)` is `B`.
 * [Stacks Project, Tag 08PA](https://stacks.math.columbia.edu/tag/08PA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   {𝒳' : Type u₃} [Category.{v₃} 𝒳']
@@ -96,7 +98,7 @@ theorem generate_arrows_map_iff (r : 𝒜 ⥤ 𝒞) {X Y : 𝒜} (R : Presieve X
       simp
     have := hcart g hg
     obtain ⟨k, ⟨-, hk⟩, -⟩ :=
-      IsStronglyCartesian.universal_property r (r.map g) g a (r.map f) hbase f
+      Functor.IsStronglyCartesian.universal_property r (r.map g) g a (r.map f) hbase f
     exact ⟨Z, k, g, hg, hk⟩
 
 end Auxiliary
@@ -104,15 +106,15 @@ end Auxiliary
 section Transfer
 
 variable (p : 𝒳 ⥤ 𝒞) (u : 𝒳' ⥤ 𝒳) [(u ⋙ p).IsFibered]
-  (hu : (u ⋙ p).IsFibredOneMorphism p u)
+  (hu : (Functor.IsFibredOneMorphism (u ⋙ p) p u))
 
 variable {X' : 𝒳'}
 
 /-- The chosen strongly cartesian lift in `𝒳'`, at an object `X'`, of a morphism of the base with
 target `(u ⋙ p).obj X'`. It exists because `u ⋙ p` is a fibred category. -/
 noncomputable abbrev cartLift {V : 𝒞} (w : V ⟶ p.obj (u.obj X')) :
-    IsPreFibered.pullbackObj (p := u ⋙ p) (a := X') rfl w ⟶ X' :=
-  IsPreFibered.pullbackMap (p := u ⋙ p) (a := X') rfl w
+    Functor.IsPreFibered.pullbackObj (p := u ⋙ p) (a := X') rfl w ⟶ X' :=
+  Functor.IsPreFibered.pullbackMap (p := u ⋙ p) (a := X') rfl w
 
 /-- The chosen lift is strongly cartesian for `u ⋙ p` over the morphism it lifts. -/
 theorem cartLift_isStronglyCartesian {V : 𝒞} (w : V ⟶ p.obj (u.obj X')) :
@@ -139,34 +141,34 @@ theorem map_cartLift_isStronglyCartesian {V : 𝒞} (w : V ⟶ p.obj (u.obj X'))
 /-- The comparison of a morphism `h` of `𝒳` with the `u`-image of the chosen cartesian lift of its
 base morphism: the unique morphism over the identity of the base through which `h` factors. -/
 noncomputable def toCartLift {V : 𝒳} (h : V ⟶ u.obj X') :
-    V ⟶ u.obj (IsPreFibered.pullbackObj (p := u ⋙ p) (a := X') rfl (p.map h)) :=
+    V ⟶ u.obj (Functor.IsPreFibered.pullbackObj (p := u ⋙ p) (a := X') rfl (p.map h)) :=
   haveI := map_cartLift_isStronglyCartesian p u hu (X' := X') (p.map h)
-  IsStronglyCartesian.map p (p.map h) (u.map (cartLift p u (X' := X') (p.map h)))
+  Functor.IsStronglyCartesian.map p (p.map h) (u.map (cartLift p u (X' := X') (p.map h)))
     (g := 𝟙 _) (Category.id_comp _).symm h
 
 /-- The comparison morphism lies over the identity of the base. -/
 theorem toCartLift_isHomLift {V : 𝒳} (h : V ⟶ u.obj X') :
     p.IsHomLift (𝟙 (p.obj V)) (toCartLift p u hu h) := by
   have := map_cartLift_isStronglyCartesian p u hu (X' := X') (p.map h)
-  exact IsStronglyCartesian.map_isHomLift p _ _ _ _
+  exact Functor.IsStronglyCartesian.map_isHomLift p _ _ _ _
 
 /-- The comparison morphism factors the given morphism through the `u`-image of the chosen lift. -/
 @[simp] theorem toCartLift_comp {V : 𝒳} (h : V ⟶ u.obj X') :
     toCartLift p u hu h ≫ u.map (cartLift p u (X' := X') (p.map h)) = h := by
   have := map_cartLift_isStronglyCartesian p u hu (X' := X') (p.map h)
-  exact IsStronglyCartesian.fac p _ _ _ _
+  exact Functor.IsStronglyCartesian.fac p _ _ _ _
 
 /-- The comparison morphism is the only morphism over the identity of the base which factors the
 given morphism through the `u`-image of the chosen lift. -/
 theorem toCartLift_uniq {V : 𝒳} (h : V ⟶ u.obj X')
-    (c : V ⟶ u.obj (IsPreFibered.pullbackObj (p := u ⋙ p) (a := X') rfl (p.map h)))
+    (c : V ⟶ u.obj (Functor.IsPreFibered.pullbackObj (p := u ⋙ p) (a := X') rfl (p.map h)))
     (hcHom : p.IsHomLift (𝟙 (p.obj V)) c)
     (hc : c ≫ u.map (cartLift p u (X' := X') (p.map h)) = h) :
     c = toCartLift p u hu h := by
   have := map_cartLift_isStronglyCartesian p u hu (X' := X') (p.map h)
   have := hcHom
   have := toCartLift_isHomLift p u hu h
-  exact IsStronglyCartesian.ext p (p.map h) _ (𝟙 (p.obj V)) (by rw [hc, toCartLift_comp])
+  exact Functor.IsStronglyCartesian.ext p (p.map h) _ (𝟙 (p.obj V)) (by rw [hc, toCartLift_comp])
 
 omit hu in
 /-- The chosen cartesian lift of the base morphism of a member of the `p`-pullback of a sieve of
@@ -205,18 +207,18 @@ theorem isSheafFor_functorPullback_of_isFibredOneMorphism
     have := cartLift_isStronglyCartesian p u (X' := X') (p.map h)
     have := map_cartLift_isStronglyCartesian p u hu (X' := X') (p.map hV)
     have hbase : p.map h = p.map a ≫ p.map hV := by rw [← p.map_comp, ha]
-    let k := IsStronglyCartesian.map (u ⋙ p) (p.map hV) (cartLift p u (X' := X') (p.map hV))
+    let k := Functor.IsStronglyCartesian.map (u ⋙ p) (p.map hV) (cartLift p u (X' := X') (p.map hV))
       hbase (cartLift p u (X' := X') (p.map h))
     have hk : k ≫ cartLift p u (X' := X') (p.map hV) = cartLift p u (X' := X') (p.map h) :=
-      IsStronglyCartesian.fac (u ⋙ p) _ _ _ _
+      Functor.IsStronglyCartesian.fac (u ⋙ p) _ _ _ _
     have hcompat : G.map (u.map k).op (x _ (lift_mem hV hhV)) = x _ (lift_mem h hmem) :=
       compat k _ _ _ _ hk
     have hroute : a ≫ toCartLift p u hu hV = toCartLift p u hu h ≫ u.map k := by
       have := toCartLift_isHomLift p u hu hV
       have := toCartLift_isHomLift p u hu h
-      have : (u ⋙ p).IsHomLift (p.map a) k := IsStronglyCartesian.map_isHomLift (u ⋙ p) _ _ _ _
+      have : (u ⋙ p).IsHomLift (p.map a) k := Functor.IsStronglyCartesian.map_isHomLift (u ⋙ p) _ _ _ _
       have : p.IsHomLift (p.map a) (u.map k) := isHomLift_map_of_comp_eq (q := p) rfl _ k
-      refine IsStronglyCartesian.ext p (p.map hV)
+      refine Functor.IsStronglyCartesian.ext p (p.map hV)
         (u.map (cartLift p u (X' := X') (p.map hV))) (p.map a) ?_
       rw [Category.assoc, Category.assoc, toCartLift_comp, ← u.map_comp, hk,
         toCartLift_comp, ha]
@@ -250,16 +252,16 @@ theorem isSheafFor_functorPullback_of_isFibredOneMorphism
   intro Y' g hg
   have hug : (B.functorPullback p).arrows (u.map g) := hg
   have := cartLift_isStronglyCartesian p u (X' := X') ((u ⋙ p).map g)
-  let χ := IsStronglyCartesian.map (u ⋙ p) ((u ⋙ p).map g)
+  let χ := Functor.IsStronglyCartesian.map (u ⋙ p) ((u ⋙ p).map g)
     (cartLift p u (X' := X') ((u ⋙ p).map g)) (g := 𝟙 _) (Category.id_comp _).symm g
   have hχ : χ ≫ cartLift p u (X' := X') (p.map (u.map g)) = g :=
-    IsStronglyCartesian.fac (u ⋙ p) ((u ⋙ p).map g)
+    Functor.IsStronglyCartesian.fac (u ⋙ p) ((u ⋙ p).map g)
       (cartLift p u (X' := X') ((u ⋙ p).map g)) (Category.id_comp _).symm g
   have hcompat : G.map (u.map χ).op (x _ (lift_mem (u.map g) hug)) = x g hg :=
     compat χ _ _ _ _ hχ
   have hid : u.map χ = toCartLift p u hu (u.map g) := by
     have : (u ⋙ p).IsHomLift (𝟙 ((u ⋙ p).obj Y')) χ :=
-      IsStronglyCartesian.map_isHomLift (u ⋙ p) _ _ _ _
+      Functor.IsStronglyCartesian.map_isHomLift (u ⋙ p) _ _ _ _
     exact toCartLift_uniq p u hu (u.map g) (u.map χ)
       (isHomLift_map_of_comp_eq (q := p) rfl (𝟙 _) χ)
       ((u.map_comp χ _).symm.trans (congrArg u.map hχ))
@@ -278,7 +280,7 @@ variable {p : 𝒳 ⥤ 𝒞} {p' : 𝒳' ⥤ 𝒞} {u : 𝒳' ⥤ 𝒳}
 /-- The `u`-image of a presieve of strongly cartesian morphisms for `u ⋙ p` is a presieve of
 strongly cartesian morphisms for `p`. -/
 theorem IsFibredOneMorphism.map_isStronglyCartesian_of_mem_map
-    (hu : (u ⋙ p).IsFibredOneMorphism p u) {X' : 𝒳'} (R : Presieve X')
+    (hu : (Functor.IsFibredOneMorphism (u ⋙ p) p u)) {X' : 𝒳'} (R : Presieve X')
     (hR : ∀ ⦃Y' : 𝒳'⦄ (g : Y' ⟶ X'), R g → (u ⋙ p).IsStronglyCartesian ((u ⋙ p).map g) g)
     ⦃V : 𝒳⦄ (m : V ⟶ u.obj X') (hm : (R.map u) m) : p.IsStronglyCartesian (p.map m) m := by
   obtain ⟨hg⟩ := hm
@@ -290,15 +292,15 @@ theorem IsFibredOneMorphism.map_isStronglyCartesian_of_mem_map
 sheaves on `𝒳` to sheaves on `𝒳'`. No fibre products of the base are assumed. -/
 @[stacks 06NW "continuity of `u` for the inherited topologies; no fibre products in the base"]
 theorem IsFibredOneMorphism.isContinuous_inheritedTopology (J : GrothendieckTopology 𝒞)
-    [p'.IsFibered] (hu : p'.IsFibredOneMorphism p u) :
-    u.IsContinuous (p'.inheritedTopology J) (p.inheritedTopology J) := by
+    [p'.IsFibered] (hu : (Functor.IsFibredOneMorphism p' p u)) :
+    u.IsContinuous ((inheritedTopology p' J)) ((inheritedTopology p J)) := by
   obtain ⟨rfl, hcart⟩ := hu
-  have hu : (u ⋙ p).IsFibredOneMorphism p u := ⟨rfl, hcart⟩
+  have hu : (Functor.IsFibredOneMorphism (u ⋙ p) p u) := ⟨rfl, hcart⟩
   constructor
   intro G
-  change Presieve.IsSheaf ((u ⋙ p).inheritedPrecoverage J.toPrecoverage).toGrothendieck
+  change Presieve.IsSheaf ((inheritedPrecoverage (u ⋙ p) J.toPrecoverage)).toGrothendieck
     (u.op ⋙ G.obj)
-  rw [((u ⋙ p).inheritedPrecoverage J.toPrecoverage).isSheaf_toGrothendieck_iff]
+  rw [((inheritedPrecoverage (u ⋙ p) J.toPrecoverage)).isSheaf_toGrothendieck_iff]
   intro X' Y' f R hR
   have hcartR : ∀ ⦃Z' : 𝒳'⦄ (g : Z' ⟶ X'),
       R g → (u ⋙ p).IsStronglyCartesian ((u ⋙ p).map g) g :=
@@ -306,11 +308,11 @@ theorem IsFibredOneMorphism.isContinuous_inheritedTopology (J : GrothendieckTopo
   have hcartu : ∀ ⦃V : 𝒳⦄ (m : V ⟶ u.obj X'),
       (R.map u) m → p.IsStronglyCartesian (p.map m) m :=
     fun _ m hm ↦ hu.map_isStronglyCartesian_of_mem_map R hcartR m hm
-  have hmapR : R.map u ∈ p.inheritedPrecoverage J.toPrecoverage (u.obj X') :=
+  have hmapR : R.map u ∈ (inheritedPrecoverage p J.toPrecoverage (u.obj X')) :=
     ⟨hcartu, by rw [Presieve.map_comp_eq]; exact hR.2⟩
   have hcovpb : (Sieve.generate (R.map u)).pullback (u.map f) ∈
-      p.inheritedTopology J (u.obj Y') :=
-    (p.inheritedTopology J).pullback_stable (u.map f)
+      (inheritedTopology p J (u.obj Y')) :=
+    ((inheritedTopology p J)).pullback_stable (u.map f)
       (Precoverage.generate_mem_toGrothendieck hmapR)
   let B : Sieve (p.obj (u.obj Y')) :=
     (Sieve.generate (R.map (u ⋙ p))).pullback ((u ⋙ p).map f)
@@ -340,16 +342,16 @@ topology `𝒳'` inherits from `(𝒞, J)` to the one `𝒳` inherits from it: a
 assumed. -/
 @[stacks 06NW "cocontinuity of `u` for the inherited topologies; no fibre products in the base"]
 theorem IsFibredOneMorphism.isCocontinuous_inheritedTopology (J : GrothendieckTopology 𝒞)
-    [p'.IsFibered] (hu : p'.IsFibredOneMorphism p u) :
-    u.IsCocontinuous (p'.inheritedTopology J) (p.inheritedTopology J) := by
+    [p'.IsFibered] (hu : (Functor.IsFibredOneMorphism p' p u)) :
+    u.IsCocontinuous ((inheritedTopology p' J)) ((inheritedTopology p J)) := by
   obtain ⟨rfl, hcart⟩ := hu
   constructor
   -- The induction has to be generalised over the morphisms into the object carrying the sieve,
   -- because `u` need not be surjective on objects: the statement proved is that the pullback of
   -- the sieve along any morphism out of a `u`-image pulls back to a covering sieve.
-  suffices H : ∀ (V : 𝒳) (S : Sieve V), (p.inheritedPrecoverage J.toPrecoverage).Saturate V S →
+  suffices H : ∀ (V : 𝒳) (S : Sieve V), ((inheritedPrecoverage p J.toPrecoverage)).Saturate V S →
       ∀ (Z' : 𝒳') (m : u.obj Z' ⟶ V),
-        (S.pullback m).functorPullback u ∈ (u ⋙ p).inheritedTopology J Z' by
+        (S.pullback m).functorPullback u ∈ (inheritedTopology (u ⋙ p) J Z') by
     intro X' S hS
     simpa using H _ S hS X' (𝟙 _)
   intro V S hS
@@ -364,7 +366,7 @@ theorem IsFibredOneMorphism.isCocontinuous_inheritedTopology (J : GrothendieckTo
     let R' : Presieve Z' := fun _ e =>
       ((Sieve.generate (R.map p)).pullback (p.map m)).arrows ((u ⋙ p).map e) ∧
         (u ⋙ p).IsStronglyCartesian ((u ⋙ p).map e) e
-    have hR' : R' ∈ (u ⋙ p).inheritedPrecoverage J.toPrecoverage Z' := by
+    have hR' : R' ∈ (inheritedPrecoverage (u ⋙ p) J.toPrecoverage Z') := by
       refine ⟨fun _ _ he ↦ he.2, ?_⟩
       rw [GrothendieckTopology.mem_toPrecoverage_iff]
       refine J.superset_covering ?_ hBJ
@@ -407,3 +409,4 @@ end Main
 end CategoryTheory.Functor
 
 end
+end Stacks

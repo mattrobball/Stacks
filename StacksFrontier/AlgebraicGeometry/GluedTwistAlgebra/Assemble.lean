@@ -416,7 +416,7 @@ transport along in the statement makes the general case the same `rfl`. -/
 public theorem restrictAppIso_chartSectionEquiv_symm (n : ℤ) (hc : IsNestedCocycle A n)
     (m : S.affineOpens) (W : (AlgebraicGeometry.Proj (A.grading (m.val : S.Opens))).Opens)
     (hW : (relativeProj A).chart (m.val : S.Opens) m.property ''ᵁ W ≤ cover A m)
-    (a : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op W)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op W)) :
     (Scheme.Modules.restrictAppIso ((relativeProj A).chart (m.val : S.Opens) m.property)
           (gluedTwist A n hc) W).hom
         ((SchemeModuleGlue.chartSectionEquiv (modelData A n hc).toChartGlueData m
@@ -424,7 +424,7 @@ public theorem restrictAppIso_chartSectionEquiv_symm (n : ℤ) (hc : IsNestedCoc
           (RelativeProjTwistGlue.chart_image_top (relativeProj A) (m.val : S.Opens) m.property).le
           W).symm a)
       = ofChart A n hc m hW
-          ((twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
+          ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
             (eqToHom
                 (((relativeProj A).chart (m.val : S.Opens) m.property).preimage_image_eq
                 W)).op a) :=
@@ -434,10 +434,10 @@ public theorem restrictAppIso_chartSectionEquiv_symm (n : ℤ) (hc : IsNestedCoc
 public theorem gluedMapSection_eq (n : ℤ) (hc : IsNestedCocycle A n) (m : S.affineOpens)
     (W : (AlgebraicGeometry.Proj (A.grading (m.val : S.Opens))).Opens)
     (hW : (relativeProj A).chart (m.val : S.Opens) m.property ''ᵁ W ≤ cover A m)
-    (a : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op W)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op W)) :
     GluedTwistSectionMap.gluedMapSection n hc (m.val : S.Opens) m.property W a
       = ofChart A n hc m hW
-          ((twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
+          ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
             (eqToHom
                 (((relativeProj A).chart (m.val : S.Opens) m.property).preimage_image_eq
                 W)).op a) :=
@@ -450,11 +450,11 @@ public theorem gluedMapSection_eq (n : ℤ) (hc : IsNestedCocycle A n) (m : S.af
 public theorem mapSection_eq (n : ℤ) (m : S.affineOpens)
     (W : (AlgebraicGeometry.Proj (A.grading (m.val : S.Opens))).Opens)
     (hW : (relativeProj A).chart (m.val : S.Opens) m.property ''ᵁ W ≤ cover A m)
-    (a : (twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op W)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.obj (op W)) :
     (GluedTwistChartData.chartData hcoc (gluedTwistAlgebra A hcoc)
           (pieceIso A hcoc)).mapSection (m.val : S.Opens) m.property n W a
       = ofChart A n (hcoc n) m hW
-          ((twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
+          ((ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
             (eqToHom
                 (((relativeProj A).chart (m.val : S.Opens) m.property).preimage_image_eq
                 W)).op a) :=

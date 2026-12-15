@@ -29,11 +29,13 @@ the assertion that the chosen relations generate its kernel.
 * [Stacks Project, Tag 09D4](https://stacks.math.columbia.edu/tag/09D4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w x
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A presentation of a ring homomorphism `A →+* B` by a polynomial ring `A[u_i]`,
 together with a chosen family `f_t` generating the kernel of the presentation map. -/
@@ -73,3 +75,4 @@ end PolynomialPresentationWithKernelGenerators
 end Algebra
 
 end
+end Stacks

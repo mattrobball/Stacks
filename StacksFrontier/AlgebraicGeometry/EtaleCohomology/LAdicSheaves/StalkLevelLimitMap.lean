@@ -31,25 +31,25 @@ Let `F` be an ℓ-adic sheaf and `s̄` a geometric point. Additive maps `Sₙ : 
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime] {r : ℕ}
-  {F : LAdicSheaf B X ℓ} {s : GeometricPoint X.obj}
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] {r : ℕ}
+  {F : LAdicSheaf B X ℓ} {s : AlgebraicGeometry.GeometricPoint X.obj}
   (S : ∀ n, finiteLevelStalk B X ℓ F s n →+ (Fin r → ZMod (ℓ ^ (n + 1))))
   (hS : ∀ n (c : ℤ_[ℓ]) (w : finiteLevelStalk B X ℓ F s n),
     S n (c • w) = PadicInt.toZModPow (n + 1) c • S n w)

@@ -48,13 +48,15 @@ image with `M`. Neither factor may be dropped — the resolution resolves the *r
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.DerivedTensor.ExtensionByZero (restriction)
@@ -118,8 +120,9 @@ theorem exists_presieve_isLE (V : X.C)
       congrArg (fun ψ => ψ.val.app (op W) (a i))
         (@IsIso.inv_hom_id _ _ _ _ _ (hiso i))⟩
   exact DerivedCategory.isLE_of_retract r _
-    ((restriction X W).isLE_mapDerivedCategory_obj_Q_obj (Mc.truncLE (c + 1)) (c + 1))
+    ((CategoryTheory.Functor.isLE_mapDerivedCategory_obj_Q_obj (restriction X W) (Mc.truncLE (c + 1)) (c + 1)))
 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

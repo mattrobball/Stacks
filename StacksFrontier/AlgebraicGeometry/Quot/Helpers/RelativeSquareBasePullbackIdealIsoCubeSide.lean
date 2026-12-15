@@ -36,6 +36,7 @@ Stacks 08WA). This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.QuotientSituation.relBaseTop_hasSheafCompose_forget
 attribute [local instance 10000]
@@ -45,7 +46,7 @@ attribute [local instance 10000]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -106,8 +107,9 @@ theorem Iso.hom_eq_of_eq_trans_mapIso {𝒯₁ 𝒳 𝒯 𝒱 : Type*} [Category
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The two readings of `AlgebraicGeometry.Space.modulePullbackSquare` at an object**: in the
 categories of `Modules` (`Iso.app`), and in the categories of the adjunctions
@@ -142,6 +144,7 @@ theorem heq_modulePullbackSquare_app {V W X Z X' Z' : AlgebraicSpaces B S hS} {e
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -158,7 +161,7 @@ attribute [local instance 10000] relBaseTop_hasSheafCompose_forget_ringCat
   smallEtaleRingedTopos_hasSheafify_addCommGrpCat
   smallEtaleRingedTopos_wEqualsLocallyBijective_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T' : SchemesOver D.Y} (h : ξ.T ⟶ T')
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
 
@@ -277,3 +280,5 @@ theorem relativeSquareBasePullbackIdealIso_hom_eq_cubeSide :
       (relativeSquareBasePullbackIdealIso_eq_trans_cubeSide h hh)
 
 end AlgebraicGeometry.Space.CoherentSituation
+end
+end Stacks

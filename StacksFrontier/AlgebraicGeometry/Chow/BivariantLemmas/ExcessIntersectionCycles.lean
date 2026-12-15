@@ -88,7 +88,7 @@ theorem notMem_range_of_mem_genericPoints_of_isEffectiveCartierDivisor {D W : Sc
     (hj : Stacks.Divisors.IsEffectiveCartierDivisor j.ker) {x : W}
     (hx : x ∈ genericPoints W) : x ∉ Set.range j.base := by
   rw [← Stacks.AffineClosedUnion.support_ker_eq_range j]
-  exact notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor j.ker hj hx
+  exact AlgebraicGeometry.notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor j.ker hj hx
 
 /-- The generic point of an irreducible component is a generic point of the scheme. -/
 private theorem genericPoint_mem_genericPoints_of_mem {W : Scheme.{u}} {Z : Set W}

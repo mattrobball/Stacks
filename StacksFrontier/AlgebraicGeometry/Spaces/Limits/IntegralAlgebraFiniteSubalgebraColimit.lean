@@ -49,15 +49,17 @@ colimit cocone of quasi-coherent algebras.
 * [Stacks Project, Tag 073E](https://stacks.math.columbia.edu/tag/073E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The finite quasi-coherent subalgebras of an integral quasi-coherent sheaf of commutative
 `𝒪_Y`-algebras on an algebraic space `Y` form a filtered category. -/
@@ -104,7 +106,7 @@ theorem nonempty_isColimit_finiteSubalgebraCocone (Y : AlgebraicSpaces B S hS)
     (hgen : IsQuasiCompactSpace B S hS Y.obj →
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
       ∀ U : SmallEtale B S hS Y.obj,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
         ∀ x : A.right.obj.obj (op U),
           ∃ C : FiniteSubalgebra B S hS Y.obj Y.property A,
             x ∈ Set.range ((C.obj.arrow.right.hom.app (op U)).hom)) :
@@ -146,7 +148,7 @@ theorem nonempty_isColimit_finiteSubalgebraQcohCocone (Y : AlgebraicSpaces B S h
     (hgen : IsQuasiCompactSpace B S hS Y.obj →
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
       ∀ U : SmallEtale B S hS Y.obj,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
         ∀ x : A.obj.right.obj.obj (op U),
           ∃ C : FiniteSubalgebra B S hS Y.obj Y.property A.obj,
             x ∈ Set.range ((C.obj.arrow.right.hom.app (op U)).hom)) :
@@ -197,7 +199,7 @@ theorem exists_directed_isFinite_isFinitePresentation (Y : AlgebraicSpaces B S h
     (hgen : IsQuasiCompactSpace B S hS Y.obj →
       IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
       ∀ U : SmallEtale B S hS Y.obj,
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
         ∀ x : A.obj.right.obj.obj (op U),
           ∃ C : FiniteSubalgebra B S hS Y.obj Y.property A.obj,
             x ∈ Set.range ((C.obj.arrow.right.hom.app (op U)).hom))
@@ -256,3 +258,4 @@ theorem exists_directed_isFinite_isFinitePresentation (Y : AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

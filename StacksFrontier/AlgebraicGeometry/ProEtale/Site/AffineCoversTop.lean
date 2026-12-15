@@ -43,13 +43,15 @@ open immersion is weakly étale and weak étaleness is stable under composition.
 * [Stacks Project, Tag 098K](https://stacks.math.columbia.edu/tag/098K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- **A Zariski covering of schemes is a pro-étale covering.** Weak étaleness contains the
 identities and is Zariski local at the source, so `AlgebraicGeometry.Scheme.proetalePrecoverage`,
@@ -57,7 +59,7 @@ being the quasi-compact precoverage attached to it, is coarser than the Zariski 
 theorem zariskiPrecoverage_le_proetalePrecoverage :
     AlgebraicGeometry.Scheme.zariskiPrecoverage.{u} ≤
       AlgebraicGeometry.Scheme.proetalePrecoverage.{u} := by
-  have : MorphismProperty.ContainsIdentities @WeaklyEtale :=
+  have : MorphismProperty.ContainsIdentities @AlgebraicGeometry.WeaklyEtale :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_propQCPrecoverage
 
@@ -83,8 +85,8 @@ def affineCoverSchemeHom (i : ((toScheme B T.obj T.property).obj X).affineCover.
 /-- The `i`-th map of the chosen affine cover of the underlying scheme of `X`, viewed in the
 chosen big pro-étale site, is an open immersion. -/
 instance (i : ((toScheme B T.obj T.property).obj X).affineCover.I₀) :
-    IsOpenImmersion (B.inclusion.map (affineCoverSchemeHom B T X i)) :=
-  inferInstanceAs (IsOpenImmersion (((toScheme B T.obj T.property).obj X).affineCover.f i))
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (affineCoverSchemeHom B T X i)) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (((toScheme B T.obj T.property).obj X).affineCover.f i))
 
 /-- An affine open of the underlying scheme of an object `X` of the small pro-étale site of `T`,
 as an object of that site: its structure morphism to `T` is the open immersion into `X` followed
@@ -92,8 +94,8 @@ by the structure morphism of `X`, which is weakly étale because an open immersi
 def affineCoverObject (i : ((toScheme B T.obj T.property).obj X).affineCover.I₀) :
     SmallProetale B T.obj T.property :=
   ⟨Over.mk (affineCoverSchemeHom B T X i ≫ X.obj.hom), by
-    change WeaklyEtale (B.inclusion.map (affineCoverSchemeHom B T X i ≫ X.obj.hom))
-    have h : WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
+    change AlgebraicGeometry.WeaklyEtale (B.inclusion.map (affineCoverSchemeHom B T X i ≫ X.obj.hom))
+    have h : AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom) := X.property
     rw [Functor.map_comp]
     infer_instance⟩
 
@@ -106,8 +108,8 @@ def affineCoverMap (i : ((toScheme B T.obj T.property).obj X).affineCover.I₀) 
 /-- The underlying scheme of `affineCoverObject B T X i` is affine. -/
 instance isAffine_affineCoverObject
     (i : ((toScheme B T.obj T.property).obj X).affineCover.I₀) :
-    IsAffine ((toScheme B T.obj T.property).obj (affineCoverObject B T X i)) :=
-  inferInstanceAs (IsAffine (((toScheme B T.obj T.property).obj X).affineCover.X i))
+    AlgebraicGeometry.IsAffine ((toScheme B T.obj T.property).obj (affineCoverObject B T X i)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (((toScheme B T.obj T.property).obj X).affineCover.X i))
 
 /-- **The affine opens of an object of the small pro-étale site cover it.** The presieve generated
 by the chosen affine cover of the underlying scheme of `X` is a covering presieve of `X` in the
@@ -134,7 +136,7 @@ the direct image along a closed immersion is the affine case of Stacks 09BL. -/
 theorem coversTop_affine :
     (topology B T.obj T.property).CoversTop
       (Subtype.val : {Y : SmallProetale B T.obj T.property //
-        IsAffine ((toScheme B T.obj T.property).obj Y)} →
+        AlgebraicGeometry.IsAffine ((toScheme B T.obj T.property).obj Y)} →
           SmallProetale B T.obj T.property) := by
   intro X
   refine (topology B T.obj T.property).superset_covering
@@ -150,3 +152,4 @@ end SmallProetale
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

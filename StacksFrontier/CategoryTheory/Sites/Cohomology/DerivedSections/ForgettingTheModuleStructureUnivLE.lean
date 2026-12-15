@@ -206,7 +206,7 @@ omit [EnoughInjectives (SheafOfModules.{max u v r t} O)] in
 positive `Ext` into the underlying abelian sheaf of an injective module (Stacks 03FD). -/
 lemma extAcyclic_of_isTorsionFree {F : Sheaf J Ab.{max u v r t}}
     (hF : ∀ V, Module.IsTorsionFree ℤ (F.obj.obj V)) :
-    (tensorSheafAdjunction.{t, r, v, u} J O).extAcyclic F := fun I _ n hn => by
+    (CategoryTheory.Adjunction.extAcyclic (tensorSheafAdjunction.{t, r, v, u} J O) F) := fun I _ n hn => by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   have h := Stacks.SheafOfModules.ext_eq_zero_of_isTorsionFree.{max u v r t, max u v t, r, v, u}
     J O I F hF m
@@ -223,10 +223,10 @@ lemma tensorSheaf_map_acyclic (K : CochainComplex (Sheaf J Ab.{max u v r t}) ℤ
     have := hP j V
     exact Function.Injective.moduleIsTorsionFree ((K.iCycles j).hom.app V)
       ((AddCommGrpCat.mono_iff_injective _).mp inferInstance) (map_zsmul _)
-  exact ((tensorSheafAdjunction.{t, r, v, u} J O).extAcyclic_shortExact _
-      (K.cyclesShortComplex_shortExact hij (hK j))
+  exact ((CategoryTheory.Adjunction.extAcyclic_shortExact (tensorSheafAdjunction.{t, r, v, u} J O) _
+      ((HomologicalComplex.cyclesShortComplex_shortExact K hij (hK j)))
       (extAcyclic_of_isTorsionFree.{t, r, v, u} J O (hP i))
-      (extAcyclic_of_isTorsionFree.{t, r, v, u} J O hc)).2
+      (extAcyclic_of_isTorsionFree.{t, r, v, u} J O hc))).2
 
 /-- Extension of scalars preserves a quasi-isomorphism between complexes of abelian sheaves with
 sectionwise torsion-free terms. -/
@@ -234,9 +234,9 @@ lemma tensorSheaf_map_quasiIso {K L : CochainComplex (Sheaf J Ab.{max u v r t}) 
     [QuasiIso q] (hK : ∀ i V, Module.IsTorsionFree ℤ ((K.X i).obj.obj V))
     (hL : ∀ i V, Module.IsTorsionFree ℤ ((L.X i).obj.obj V)) :
     QuasiIso (((tensorSheaf.{t, r, v, u} J O).mapHomologicalComplex (.up ℤ)).map q) := by
-  apply Functor.quasiIso_of_acyclic_mappingCone
+  apply CategoryTheory.Functor.quasiIso_of_acyclic_mappingCone
   have h := tensorSheaf_map_acyclic.{t, r, v, u} J O (CochainComplex.mappingCone q)
-    (Functor.acyclic_mappingCone q inferInstance) (fun i =>
+    (CategoryTheory.Functor.acyclic_mappingCone q inferInstance) (fun i =>
       let e := HomologicalComplex.homotopyCofiber.XIsoBiprod q i (i + 1) rfl
       @ModuleSheafCohomology.isTorsionFree_of_mono _ _ _ _ _ _ e.hom (IsIso.mono_of_iso e.hom)
         (torsionFree_biprod J (K.X (i + 1)) (L.X i) (hK (i + 1)) (hL i)))
@@ -260,7 +260,7 @@ lemma toSheaf_precomp_bijective_of_torsionFree
   let F := (tensorSheaf.{t, r, v, u} J O).mapHomotopyCategory (.up ℤ)
   let Q := HomotopyCategory.quotient (Sheaf J Ab.{max u v r t}) (.up ℤ)
   apply adjunction_precomp_bijective
-    ((tensorSheafAdjunction.{t, r, v, u} J O).mapHomotopyCategory (.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (tensorSheafAdjunction.{t, r, v, u} J O) (.up ℤ)))
   have hiso : IsIso (DerivedCategory.Qh.map (F.map (Q.map q))) := by
     apply Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ (.up ℤ))
     change HomotopyCategory.quasiIso _ (.up ℤ)

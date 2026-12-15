@@ -372,9 +372,9 @@ theorem gysinMapExists_snd_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f]
 
 section Composite
 
-variable (G : GysinSystem C) {Y : Scheme.{u}} (f : X ⟶ Y) (sP : pullback f f ⟶ C.S)
+variable (G : GysinSystem C) {Y : Scheme.{u}} (f : X ⟶ Y) (sP : Limits.pullback f f ⟶ C.S)
   [LocallyOfFiniteType sP] [LocallyOfFiniteType (pullback.diagonal f)]
-  (pr : pullback f f ⟶ X) [LocallyOfFiniteType pr]
+  (pr : Limits.pullback f f ⟶ X) [LocallyOfFiniteType pr]
   (hdiag : pullback.diagonal f ≫ pr = 𝟙 X) (hΔ : pullback.diagonal f ≫ sP = sX)
   (hpr : pr ≫ sX = sP) (hpp : ProperPushforwardDescends C) {p q : ℤ} (hpq : p + q = 0)
 

@@ -189,10 +189,10 @@ model in which `Stacks.EtaleCohomology.derivedLowerShriek` is defined. -/
 def etaleModuleDerivedExtensionByZeroDirectImageIso (sq : IsPullback f j' j fb) :
     etaleModuleDerivedExtensionByZero.{u, 0} Λ j' ⋙ etaleModuleDerivedDirectImage.{u, 0} Λ fb ≅
       etaleModuleDerivedDirectImage.{u, 0} Λ f ⋙ etaleModuleDerivedExtensionByZero.{u, 0} Λ j :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, 0} Λ j')
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleExtensionByZero.{u, 0} Λ j')
       (etaleModuleDirectImage.{u, 0} Λ fb) _
       (etaleModuleExtensionByZeroDirectImageIsoOfIsIntegralHom Λ j j' f fb sq).symm ≪≫
-    (Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleDirectImage.{u, 0} Λ f)
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact (etaleModuleDirectImage.{u, 0} Λ f)
       (etaleModuleExtensionByZero.{u, 0} Λ j) _ (Iso.refl _)).symm
 
 end Derived
@@ -203,22 +203,22 @@ end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry.CompactificationOf
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : CompactificationOf (Over.mk g))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk g))
 
 /-- **A compactification finite over the base.** For `f : X ⟶ Y` finite and a compactification
 `Y ⟶ Ȳ` of `Y` over `Z`, with `Z` quasi-compact and quasi-separated and `g` quasi-compact, the
 quasi-finite separated morphism `X ⟶ Y ⟶ Ȳ` factors as an open immersion followed by a finite
 morphism, by Zariski's Main Theorem ([Stacks, Tag 05K0]). -/
-theorem exists_isFinite_toBase [IsFinite f] [QuasiCompact g] [CompactSpace Z]
+theorem _root_.Stacks.AlgebraicGeometry.CompactificationOf.exists_isFinite_toBase [IsFinite f] [QuasiCompact g] [CompactSpace Z]
     [QuasiSeparatedSpace Z] :
-    ∃ jX : CompactificationOf (Over.mk (f ≫ jg.immersion)), IsFinite jX.toBase := by
+    ∃ jX : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)), IsFinite jX.toBase := by
   have : CompactSpace jg.space := QuasiCompact.compactSpace_of_compactSpace jg.toBase
   have hsep : IsSeparated jg.toBase := (inferInstance : IsProper jg.toBase).toIsSeparated
   have hqs : QuasiSeparated jg.toBase := @IsSeparated.instQuasiSeparated _ _ jg.toBase hsep
   have : QuasiSeparatedSpace jg.space :=
     @quasiSeparatedSpace_of_quasiSeparated _ _ jg.toBase ‹QuasiSeparatedSpace Z› hqs
   have : QuasiCompact (jg.immersion ≫ jg.toBase) := by
-    rw [CompactificationOf.immersion_toBase]
+    rw [Stacks.AlgebraicGeometry.CompactificationOf.immersion_toBase]
     infer_instance
   have : QuasiCompact jg.immersion := QuasiCompact.of_comp jg.immersion jg.toBase
   have : IsOpenImmersion jg.immersion := jg.property.1
@@ -255,17 +255,17 @@ attribute [local instance] HasDerivedCategory.standard
 section FiniteComposition
 
 variable (Λ : Type) [Ring Λ] {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-  (jg : CompactificationOf (Over.mk g))
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
 
 /-- The compactification `X ⟶ X̄ ×_Ȳ Y` of `f` induced by a compactification of `X` over `Ȳ`
 receives the trivial compactification of the finite morphism `f`, through the open immersion
 `X ⟶ X̄ ×_Ȳ Y`. -/
 def ofProperToRestrictBase [IsFinite f]
-    (jX : CompactificationOf (Over.mk (f ≫ jg.immersion))) :
-    CompactificationOf.ofProper f ⟶ CompactificationOf.restrictBase jg jX :=
+    (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion))) :
+    AlgebraicGeometry.CompactificationOf.ofProper f ⟶ AlgebraicGeometry.CompactificationOf.restrictBase jg jX :=
   ObjectProperty.homMk (StructuredArrow.homMk
-    (Over.homMk (CompactificationOf.restrictBase jg jX).immersion
-      (CompactificationOf.immersion_toBase _)) (by ext; rfl))
+    (Over.homMk (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+      (AlgebraicGeometry.CompactificationOf.immersion_toBase _)) (by ext; rfl))
 
 /-- **`R(g ∘ f)_! ≅ Rg_! ∘ Rf_!` for a finite `f`, through a compactification of `X` finite over
 `Ȳ`**, on `D⁺_tors(X_étale, Λ)` for an arbitrary ring `Λ`, with `Rf_!` computed through the
@@ -274,14 +274,14 @@ trivial compactification of `f`. This is the assembly of the proof of [Stacks, T
 open-immersion base change it needs is Tag 0GJ1 for the finite morphism `X̄ ⟶ Ȳ`, so that no
 proper base change enters. -/
 def derivedLowerShriekCompOverIsoOfIsFinite [IsFinite f]
-    (jX : CompactificationOf (Over.mk (f ≫ jg.immersion))) [IsFinite jX.toBase] :
+    (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion))) [IsFinite jX.toBase] :
     (isTorsionPlus.{u, 0} Λ X).ι ⋙
-        derivedLowerShriek.{u, 0} (f ≫ g) (CompactificationOf.compOver jg jX) Λ ≅
-      (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} f (CompactificationOf.ofProper f) Λ ⋙
+        derivedLowerShriek.{u, 0} (f ≫ g) (AlgebraicGeometry.CompactificationOf.compOver jg jX) Λ ≅
+      (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.ofProper f) Λ ⋙
         derivedLowerShriek.{u, 0} g jg Λ :=
   derivedLowerShriekCompOverIsoOfBaseChange Λ jg jX
       (Functor.isoWhiskerLeft _ (etaleModuleDerivedExtensionByZeroDirectImageIso Λ jg.immersion
-        (CompactificationOf.restrictBaseι jg jX) (CompactificationOf.restrictBase jg jX).toBase
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase
         jX.toBase (IsPullback.of_hasPullback jX.toBase jg.immersion).flip))
       (fun K hK => isTorsionPlus_etaleModuleDerivedExtensionByZero_obj Λ _ K hK) ≪≫
     Functor.isoWhiskerRight (derivedLowerShriekHomIso Λ (ofProperToRestrictBase f g jg jX))
@@ -302,9 +302,9 @@ identification of the proof of [Stacks, Tag 0F7J] needs only Tag 0GJ1
 arbitrary separated morphism of finite type. -/
 def derivedLowerShriekCompIsoOfIsFinite [IsFinite f] [IsSeparated g] [LocallyOfFiniteType g]
     [QuasiCompact g] [CompactSpace Z] [QuasiSeparatedSpace Z]
-    (j : CompactificationOf (Over.mk (f ≫ g))) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) :
     (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} (f ≫ g) j Λ ≅
-      (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} f (CompactificationOf.ofProper f) Λ ⋙
+      (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.ofProper f) Λ ⋙
         derivedLowerShriek.{u, 0} g jg Λ :=
   haveI : LocallyOfFiniteType f :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).1 ‹_›).2
@@ -316,11 +316,11 @@ def derivedLowerShriekCompIsoOfIsFinite [IsFinite f] [IsSeparated g] [LocallyOfF
   haveI : IsSeparated f := inferInstance
   haveI : IsSeparated (f ≫ g) :=
     MorphismProperty.comp_mem _ _ _ ‹IsSeparated f› ‹IsSeparated g›
-  haveI : IsFinite (CompactificationOf.exists_isFinite_toBase (f := f) jg).choose.toBase :=
-    (CompactificationOf.exists_isFinite_toBase (f := f) jg).choose_spec
+  haveI : IsFinite (AlgebraicGeometry.CompactificationOf.exists_isFinite_toBase (f := f) jg).choose.toBase :=
+    (AlgebraicGeometry.CompactificationOf.exists_isFinite_toBase (f := f) jg).choose_spec
   derivedLowerShriekCompactificationIso (f ≫ g) j
-      (CompactificationOf.compOver jg
-        (CompactificationOf.exists_isFinite_toBase (f := f) jg).choose)
+      (AlgebraicGeometry.CompactificationOf.compOver jg
+        (AlgebraicGeometry.CompactificationOf.exists_isFinite_toBase (f := f) jg).choose)
       Λ ≪≫
     derivedLowerShriekCompOverIsoOfIsFinite Λ f g jg _
 
@@ -328,10 +328,10 @@ def derivedLowerShriekCompIsoOfIsFinite [IsFinite f] [IsSeparated g] [LocallyOfF
 along the identity is the identity (`Stacks.EtaleCohomology.etaleModuleExtensionByZeroIdIso`), so
 its derived functor is the identity of `D⁺(X_étale, Λ)`. -/
 def derivedLowerShriekOfProperIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] :
-    derivedLowerShriek.{u, 0} f (CompactificationOf.ofProper f) Λ ≅
+    derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.ofProper f) Λ ≅
       etaleModuleDerivedDirectImage.{u, 0} Λ f :=
   Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusIdIsoOf _ (etaleModuleExtensionByZeroIdIso.{u, 0} Λ X)) _ ≪≫
+      (CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf _ (etaleModuleExtensionByZeroIdIso.{u, 0} Λ X)) _ ≪≫
     Functor.leftUnitor _
 
 /-- **`R(g ∘ f)_! ≅ Rg_! ∘ Rf_*` for a finite morphism `f`**, on `D⁺_tors(X_étale, Λ)`:
@@ -341,7 +341,7 @@ compactification read as `Rf_*` (`Stacks.EtaleCohomology.derivedLowerShriekOfPro
 the two morphisms is finite. -/
 def derivedLowerShriekCompDirectImageIsoOfIsFinite [IsFinite f] [IsSeparated g]
     [LocallyOfFiniteType g] [QuasiCompact g] [CompactSpace Z] [QuasiSeparatedSpace Z]
-    (j : CompactificationOf (Over.mk (f ≫ g))) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g))) :
     (isTorsionPlus.{u, 0} Λ X).ι ⋙ derivedLowerShriek.{u, 0} (f ≫ g) j Λ ≅
       (isTorsionPlus.{u, 0} Λ X).ι ⋙ etaleModuleDerivedDirectImage.{u, 0} Λ f ⋙
         derivedLowerShriek.{u, 0} g jg Λ :=

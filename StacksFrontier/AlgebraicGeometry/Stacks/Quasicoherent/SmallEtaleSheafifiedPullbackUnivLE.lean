@@ -49,13 +49,15 @@ modules along the structure map of the morphism of ringed sites `ε_a` of **Stac
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m r u₁ v₁ u₂ v₂
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {F : C ⥤ D} {R : Dᵒᵖ ⥤ RingCat.{r}} {S : Cᵒᵖ ⥤ RingCat.{r}}
@@ -65,16 +67,16 @@ a universe `m` of the module sections unrelated to the universe `r` of the rings
 `φ = ψ` of presheaves of rings have isomorphic pullback functors, a left adjoint being determined
 by its right adjoint. `PresheafOfModules.pullbackCongr` is the case `m = r`. -/
 noncomputable def pullbackCongrUniv {φ ψ : S ⟶ F.op ⋙ R} (hφψ : φ = ψ)
-    [(pushforward.{m} φ).IsRightAdjoint] [(pushforward.{m} ψ).IsRightAdjoint] :
-    pullback.{m} φ ≅ pullback.{m} ψ :=
-  Adjunction.leftAdjointUniq (pullbackPushforwardAdjunction.{m} φ)
-    ((pullbackPushforwardAdjunction.{m} ψ).ofNatIsoRight
-      (eqToIso (congrArg (fun k => pushforward.{m} k) hφψ.symm)))
+    [(_root_.PresheafOfModules.pushforward.{m} φ).IsRightAdjoint] [(_root_.PresheafOfModules.pushforward.{m} ψ).IsRightAdjoint] :
+    _root_.PresheafOfModules.pullback.{m} φ ≅ _root_.PresheafOfModules.pullback.{m} ψ :=
+  Adjunction.leftAdjointUniq (_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} φ)
+    ((_root_.PresheafOfModules.pullbackPushforwardAdjunction.{m} ψ).ofNatIsoRight
+      (eqToIso (congrArg (fun k => _root_.PresheafOfModules.pushforward.{m} k) hφψ.symm)))
 
 /-- `PresheafOfModules.pullbackCongr` is `PresheafOfModules.pullbackCongrUniv` at module universe
 the universe of the rings. -/
 theorem pullbackCongr_eq_pullbackCongrUniv {φ ψ : S ⟶ F.op ⋙ R} (hφψ : φ = ψ)
-    [(pushforward.{r} φ).IsRightAdjoint] [(pushforward.{r} ψ).IsRightAdjoint] :
+    [(_root_.PresheafOfModules.pushforward.{r} φ).IsRightAdjoint] [(_root_.PresheafOfModules.pushforward.{r} ψ).IsRightAdjoint] :
     pullbackCongr hφψ = pullbackCongrUniv.{r} hφψ :=
   rfl
 
@@ -95,10 +97,10 @@ instance (priority := low) presheafPushforward_smallEtaleStructureMapRing_isRigh
     (PresheafOfModules.pushforward.{m}
       (smallEtaleStructureMapRing E a).hom).IsRightAdjoint :=
   haveI : EssentiallySmall.{m} (SmallEtale E Y.obj Y.property) :=
-    essentiallySmall_trans_univLE (inferInstance : EssentiallySmall.{u} (SmallEtale E Y.obj
+    CategoryTheory.essentiallySmall_trans_univLE (inferInstance : EssentiallySmall.{u} (SmallEtale E Y.obj
       Y.property))
   haveI : LocallySmall.{m} (SmallEtale E X.obj X.property) :=
-    locallySmall_trans_univLE (inferInstance : LocallySmall.{u} (SmallEtale E X.obj X.property))
+    CategoryTheory.locallySmall_trans_univLE (inferInstance : LocallySmall.{u} (SmallEtale E X.obj X.property))
   PresheafOfModules.isRightAdjoint_pushforward_of_essentiallySmall_univLE.{m}
     (show (structureSheaf E Y.obj Y.property).obj ⟶
         (smallEtaleBaseChange E a).op ⋙ (structureSheaf E X.obj X.property).obj from
@@ -110,7 +112,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Comparison
 
@@ -190,3 +192,4 @@ end Comparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

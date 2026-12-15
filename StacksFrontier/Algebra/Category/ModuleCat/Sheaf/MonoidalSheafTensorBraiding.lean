@@ -78,7 +78,7 @@ namespace CategoryTheory
 
 /-- If `i.hom ≫ q = p` then `i.inv ≫ p = q`: cancelling an isomorphism off the front of an
 equation. -/
-theorem Iso.inv_comp_of_hom_comp_eq {E : Type*} [Category E] {a b c : E} (i : a ≅ b)
+theorem _root_.Stacks.CategoryTheory.Iso.inv_comp_of_hom_comp_eq {E : Type*} [Category E] {a b c : E} (i : a ≅ b)
     (p : a ⟶ c) (q : b ⟶ c) (h : i.hom ≫ q = p) : i.inv ≫ p = q := by
   rw [← h, i.inv_hom_id_assoc]
 
@@ -90,7 +90,7 @@ objects with given objects of the target.
 
 The braided condition itself is the hypothesis `h`; see the implementation notes of this
 module for why it is not taken as an instance. -/
-theorem braiding_conj_of_laxBraided {A B : Type*} [Category A] [Category B]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.braiding_conj_of_laxBraided {A B : Type*} [Category A] [Category B]
     [MonoidalCategory A] [MonoidalCategory B] [BraidedCategory A] [BraidedCategory B]
     (F : A ⥤ B) [F.LaxMonoidal] {M N : B} {P Q : A}
     (cM : F.obj P ≅ M) (cN : F.obj Q ≅ N)
@@ -110,8 +110,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] monoidalCategory
-  symmetricCategory
+attribute [local instance] Stacks.Root.SheafOfModules.monoidalCategory
+  Stacks.Root.SheafOfModules.symmetricCategory
 
 /-- **Module sheafification is a braided monoidal functor.**  `Mod(O)` is the localization of
 presheaves of modules at the local isomorphisms, with the localized monoidal structure, and the
@@ -120,7 +120,7 @@ localization functor of a braided monoidal category is braided
 `Stacks.SheafOfModules.Tensor.sheafifyMod`, exactly as
 `SheafOfModules.sheafification_monoidal` does for the monoidal structure. -/
 @[instance_reducible]
-def sheafifyMod_braided : (PresheafOfModules.sheafification
+def _root_.Stacks.SheafOfModules.sheafifyMod_braided : (PresheafOfModules.sheafification
     (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
     (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
     (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).Braided := by
@@ -135,7 +135,7 @@ def sheafifyMod_braided : (PresheafOfModules.sheafification
     (W := J.W.inverseImage (PresheafOfModules.toPresheaf
       (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)) (Iso.refl _)).Braided)
 
-attribute [local instance] sheafifyMod_braided
+attribute [local instance] Stacks.SheafOfModules.sheafifyMod_braided
 
 /-- **The re-seating isomorphism `SheafOfModules.sheafTensorIso` is compatible with the two
 braidings**: following it by the sheafification of the sectionwise symmetry is the same as
@@ -145,29 +145,29 @@ Both are `CategoryTheory.MonoidalCategory.braiding_conj_of_laxBraided` for sheaf
 the counit isomorphisms, `sheafTensorIso` being by construction the inverse of the tensor
 product of those counits followed by the monoidality isomorphism. -/
 @[reassoc]
-theorem sheafTensorIso_braiding
+theorem _root_.Stacks.SheafOfModules.sheafTensorIso_braiding
     (M N : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
-    (sheafTensorIso R M N).hom ≫
+    (Stacks.SheafOfModules.sheafTensorIso R M N).hom ≫
         ((PresheafOfModules.sheafification (R := Stacks.SheafOfModules.Tensor.ringSheaf (R))
             (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf (R)).obj))).map
           (((Stacks.SheafOfModules.Tensor.presheafTensorBraiding R).hom.app
             ((forget _).obj M)).app ((forget _).obj N)) =
-      (β_ M N).hom ≫ (sheafTensorIso R N M).hom := by
-  simp only [sheafTensorIso, Iso.trans_hom, Iso.symm_hom, tensorIso_inv, μIso_hom,
+      (β_ M N).hom ≫ (Stacks.SheafOfModules.sheafTensorIso R N M).hom := by
+  simp only [Stacks.SheafOfModules.sheafTensorIso, Iso.trans_hom, Iso.symm_hom, tensorIso_inv, μIso_hom,
     Category.assoc, Stacks.SheafOfModules.Tensor.presheafTensorBraiding,
     BraidedCategory.curriedBraidingNatIso, NatIso.ofComponents_hom_app]
-  exact braiding_conj_of_laxBraided
+  exact Stacks.CategoryTheory.MonoidalCategory.braiding_conj_of_laxBraided
       (PresheafOfModules.sheafification
         (R₀ := (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)
         (R := Stacks.SheafOfModules.Tensor.ringSheaf R)
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj))
-      (counitIso R M) (counitIso R N) (Functor.LaxBraided.braided _ _)
+      (Stacks.SheafOfModules.counitIso R M) (Stacks.SheafOfModules.counitIso R N) (Functor.LaxBraided.braided _ _)
 
 /-- `Stacks.SheafOfModules.Tensor.sheafTensorBraiding` read through
 `Stacks.SheafOfModules.Tensor.sheafTensorObjIso`: it is Mathlib's sheafification of the
 sectionwise symmetry.  This is the naturality of `Stacks.SheafOfModules.Tensor.sheafificationIso`,
 since `sheafTensorBraiding` is the sealed sheafification of the sectionwise symmetry. -/
-theorem sheafTensorObjIso_inv_comp_sheafTensorBraiding
+theorem _root_.Stacks.SheafOfModules.sheafTensorObjIso_inv_comp_sheafTensorBraiding
     (M N : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
     (Stacks.SheafOfModules.Tensor.sheafTensorObjIso R M N).inv ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding R).hom.app M).app N =
@@ -189,15 +189,15 @@ conjugated by `SheafOfModules.sheafTensorNatIso`
 `Stacks.SheafOfModules.Tensor.sheafTensorObjIso`.  `sheafTensorIso_braiding` says that conjugating
 by `sheafTensorIso` gives Mathlib's sheafification of the sectionwise symmetry, and
 `sheafTensorObjIso_inv_comp_sheafTensorBraiding` identifies that with `sheafTensorBraiding`. -/
-theorem braiding_eq_sheafTensorBraiding
+theorem _root_.Stacks.SheafOfModules.braiding_eq_sheafTensorBraiding
     (M N : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :
-    (@BraidedCategory.braiding _ _ (monoidalCategorySheafTensor R)
-        (symmetricCategorySheafTensor R).toBraidedCategory M N).hom =
+    (@BraidedCategory.braiding _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor R)
+        (Stacks.SheafOfModules.symmetricCategorySheafTensor R).toBraidedCategory M N).hom =
       ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding R).hom.app M).app N :=
-  (reseatSymmetric_braiding (sheafTensorNatIso R) (unitIso R) M N).trans
-    (Iso.inv_comp_of_hom_comp_eq _ _ _ ((Category.assoc _ _ _).trans
-      ((congrArg (_ ≫ ·) (sheafTensorObjIso_inv_comp_sheafTensorBraiding R M N)).trans
-        (sheafTensorIso_braiding_assoc R M N _))))
+  (Stacks.CategoryTheory.MonoidalCategory.reseatSymmetric_braiding (Stacks.SheafOfModules.sheafTensorNatIso R) (Stacks.SheafOfModules.unitIso R) M N).trans
+    (Stacks.CategoryTheory.Iso.inv_comp_of_hom_comp_eq _ _ _ ((Category.assoc _ _ _).trans
+      ((congrArg (_ ≫ ·) (Stacks.SheafOfModules.sheafTensorObjIso_inv_comp_sheafTensorBraiding R M N)).trans
+        (Stacks.SheafOfModules.sheafTensorIso_braiding_assoc R M N _))))
 
 end SheafOfModules
 

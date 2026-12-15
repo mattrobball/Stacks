@@ -23,6 +23,7 @@ localizations by the axiom of a chart module system.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace Opposite
@@ -30,34 +31,35 @@ open Stacks.AlgebraicGeometry.AffinePushforward
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Quasi-coherence on `Spec R` from localization on a basis of basic opens.** If the basic opens
 `D(a)`, `a ∈ s`, form a basis of the topology of `Spec R` and the sections of `M` over each of
 them are the localization of its global sections away from `a`, then `M` is quasi-coherent. -/
 theorem isQuasicoherent_spec_of_isLocalizedModule_of_isBasis {R : CommRingCat.{u}}
-    (M : (Spec R).Modules) (s : Set R)
+    (M : (AlgebraicGeometry.Spec R).Modules) (s : Set R)
     (hs : Opens.IsBasis (Set.range fun a : s => PrimeSpectrum.basicOpen (a : R)))
-    (h : ∀ (a : R) (W : (Spec R).Opens), a ∈ s → W = PrimeSpectrum.basicOpen a →
+    (h : ∀ (a : R) (W : (AlgebraicGeometry.Spec R).Opens), a ∈ s → W = PrimeSpectrum.basicOpen a →
       IsLocalizedModule.Away a (specRestrictₗ M (le_top (a := W)))) :
     M.IsQuasicoherent := by
-  refine (isQuasicoherent_iff_isIso_fromTildeΓ M).mpr ?_
-  rw [← isIso_iff_of_reflects_iso _ modulesSpecToSheaf]
-  let φ := modulesSpecToSheaf.map M.fromTildeΓ
+  refine (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ M).mpr ?_
+  rw [← isIso_iff_of_reflects_iso _ AlgebraicGeometry.modulesSpecToSheaf]
+  let φ := AlgebraicGeometry.modulesSpecToSheaf.map M.fromTildeΓ
   have htop : IsIso (φ.hom.app (op ⊤)) := by
-    rw [← isIso_comp_left_iff (tilde.toOpen ((modulesSpecToSheaf.obj M).presheaf.obj (op ⊤)) ⊤),
-      Scheme.Modules.toOpen_fromTildeΓ_app]
+    rw [← isIso_comp_left_iff (AlgebraicGeometry.tilde.toOpen ((AlgebraicGeometry.modulesSpecToSheaf.obj M).presheaf.obj (op ⊤)) ⊤),
+      AlgebraicGeometry.Scheme.Modules.toOpen_fromTildeΓ_app]
     simpa using IsIso.id _
   refine TopCat.Sheaf.isIso_iff_isIso_basis (φ := φ) hs fun a => ?_
-  refine ModuleCat.isIso_of_isLocalizedModule_comp (isLocalizing_tilde _ a.val) ?_
+  refine ModuleCat.isIso_of_isLocalizedModule_comp (AlgebraicGeometry.isLocalizing_tilde _ a.val) ?_
   rw [φ.hom.naturality]
   have : IsLocalizedModule (Submonoid.powers a.val)
-      ((modulesSpecToSheaf.obj M).obj.map (PrimeSpectrum.basicOpen a.val).leTop.op).hom :=
+      ((AlgebraicGeometry.modulesSpecToSheaf.obj M).obj.map (PrimeSpectrum.basicOpen a.val).leTop.op).hom :=
     h a.val _ a.property rfl
   exact IsLocalizedModule.of_linearEquiv_right _ _ (asIso (φ.hom.app (op ⊤))).toLinearEquiv
 
 section Basis
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Localization transfers along a commuting square with linear equivalences as horizontal maps. -/
 private theorem isLocalizedModule_iff_of_comp_equiv_eq {R : Type*} [CommSemiring R]
@@ -73,7 +75,7 @@ private theorem isLocalizedModule_iff_of_comp_equiv_eq {R : Type*} [CommSemiring
 localizations of its sections over `U`, and those basic opens form a basis of the topology of
 `U`, then the restriction of `N` to `Spec Γ(X, U)` is quasi-coherent. -/
 theorem isQuasicoherent_restrict_fromSpec_of_basis (N : X.Modules) {U : X.Opens}
-    (hU : IsAffineOpen U) (s : Set Γ(X, U))
+    (hU : AlgebraicGeometry.IsAffineOpen U) (s : Set Γ(X, U))
     (hs : ∀ y ∈ U, ∀ W : X.Opens, y ∈ W → ∃ a ∈ s, y ∈ X.basicOpen a ∧ X.basicOpen a ≤ W)
     (h : ∀ a ∈ s, letI := moduleOfLE N (X.basicOpen_le a)
       IsLocalizedModule.Away a (restrictₗ N (X.basicOpen_le a))) :
@@ -85,20 +87,20 @@ theorem isQuasicoherent_restrict_fromSpec_of_basis (N : X.Modules) {U : X.Opens}
       rwa [hU.range_fromSpec] at hp'
     obtain ⟨a, has, hya, haW⟩ := hs _ hpU (hU.fromSpec ''ᵁ W) ⟨p, hp, rfl⟩
     refine ⟨_, ⟨⟨a, has⟩, rfl⟩, ?_, ?_⟩
-    · change p ∈ (PrimeSpectrum.basicOpen a : (Spec Γ(X, U)).Opens)
+    · change p ∈ (PrimeSpectrum.basicOpen a : (AlgebraicGeometry.Spec Γ(X, U)).Opens)
       rw [← hU.fromSpec_preimage_basicOpen]
       exact hya
-    · change (PrimeSpectrum.basicOpen a : (Spec Γ(X, U)).Opens) ≤ W
+    · change (PrimeSpectrum.basicOpen a : (AlgebraicGeometry.Spec Γ(X, U)).Opens) ≤ W
       rw [← hU.fromSpec_preimage_basicOpen]
-      exact (Scheme.Hom.preimage_mono _ haW).trans (hU.fromSpec.preimage_image_eq W).le
+      exact (AlgebraicGeometry.Scheme.Hom.preimage_mono _ haW).trans (hU.fromSpec.preimage_image_eq W).le
   have hWb : (hU.fromSpec ⁻¹ᵁ X.basicOpen a) = PrimeSpectrum.basicOpen a :=
     hU.fromSpec_preimage_basicOpen a
   obtain rfl := hW.trans hWb.symm
   let := moduleOfLE N (X.basicOpen_le a)
   have hWimg : hU.fromSpec ''ᵁ (hU.fromSpec ⁻¹ᵁ X.basicOpen a) = X.basicOpen a := by
     rw [hWb, hU.fromSpec_image_basicOpen]
-  have hTop : hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U :=
-    (Scheme.Hom.image_top_eq_opensRange _).trans hU.opensRange_fromSpec
+  have hTop : hU.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) = U :=
+    (AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange _).trans hU.opensRange_fromSpec
   set ι₁ := (restrictSectionsEquiv N hU ⊤).trans
     (sectionsCongrSelf N hTop (fromSpec_image_le hU ⊤)) with hι₁
   set ι₂ := (restrictSectionsEquiv N hU (hU.fromSpec ⁻¹ᵁ X.basicOpen a)).trans
@@ -108,7 +110,7 @@ theorem isQuasicoherent_restrict_fromSpec_of_basis (N : X.Modules) {U : X.Opens}
         (le_top (a := hU.fromSpec ⁻¹ᵁ X.basicOpen a)) =
       restrictₗ N (X.basicOpen_le a) ∘ₗ ι₁.toLinearMap := by
     refine LinearMap.ext fun x ↦ ?_
-    obtain ⟨y, rfl⟩ : ∃ y : Γ(N, hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X, U)).Opens)), y = x := ⟨x, rfl⟩
+    obtain ⟨y, rfl⟩ : ∃ y : Γ(N, hU.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)), y = x := ⟨x, rfl⟩
     change N.presheaf.map _ (N.presheaf.map _ y) = N.presheaf.map _ (N.presheaf.map _ y)
     rw [← Functor.map_comp_apply, ← Functor.map_comp_apply]
     rfl
@@ -119,7 +121,7 @@ of `X` lies in an affine open `U` carrying a set `s` of functions whose basic op
 the topology of `U`, and over each of which the sections of `N` are the localization of the
 sections over `U`, then `N` is quasi-coherent. -/
 theorem isQuasicoherent_of_forall_exists_basis (N : X.Modules)
-    (h : ∀ x : X, ∃ U : X.Opens, ∃ _ : IsAffineOpen U, x ∈ U ∧ ∃ s : Set Γ(X, U),
+    (h : ∀ x : X, ∃ U : X.Opens, ∃ _ : AlgebraicGeometry.IsAffineOpen U, x ∈ U ∧ ∃ s : Set Γ(X, U),
       (∀ y ∈ U, ∀ W : X.Opens, y ∈ W → ∃ a ∈ s, y ∈ X.basicOpen a ∧ X.basicOpen a ≤ W) ∧
       ∀ a ∈ s, letI := moduleOfLE N (X.basicOpen_le a)
         IsLocalizedModule.Away a (restrictₗ N (X.basicOpen_le a))) :
@@ -130,8 +132,8 @@ theorem isQuasicoherent_of_forall_exists_basis (N : X.Modules)
   have h1 : (N.restrict (hU x).fromSpec).IsQuasicoherent :=
     isQuasicoherent_restrict_fromSpec_of_basis N (hU x) (s x) (hs x) (hloc x)
   have iso : (N.restrict (hU x).fromSpec).restrict (hU x).isoSpec.hom ≅ N.restrict (U x).ι :=
-    ((Scheme.Modules.restrictFunctorComp (hU x).isoSpec.hom (hU x).fromSpec).app N).symm ≪≫
-      (Scheme.Modules.restrictFunctorCongr (hU x).isoSpec_hom_fromSpec).app N
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (hU x).isoSpec.hom (hU x).fromSpec).app N).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (hU x).isoSpec_hom_fromSpec).app N
   have : (N.restrict (U x).ι).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent (U x).toScheme.ringCatSheaf).prop_of_iso iso inferInstance
   exact (nonempty_presentation_of_isoSpec (hU x).isoSpec _).some
@@ -140,7 +142,7 @@ end Basis
 
 namespace ChartModuleSystem
 
-variable {Y : Scheme.{u}} {I : Y.AffineChartIndex} (S : ChartModuleSystem I)
+variable {Y : AlgebraicGeometry.Scheme.{u}} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)} (S : ChartModuleSystem I)
 
 /-- The restriction of sections of the glued sheaf from a chart to a refinement `V e = D(a)` is
 the localization away from `a`. -/
@@ -155,7 +157,7 @@ theorem isLocalizedModule_restrictₗ {e c : I.ι} (h : I.Refines e c) (a : Γ(Y
     { (S.sectionsEquiv e).symm with
       map_smul' := fun r x => (S.sectionsEquiv e).symm.map_smul (I.res h r) x }
   have heq : restrictₗ S.sheaf (I.le_of_refines h) ∘ₗ (S.sectionsEquiv c).symm.toLinearMap =
-      σe.toLinearMap ∘ₗ (S.ρ h).restrictScalarsAlong := by
+      σe.toLinearMap ∘ₗ (LinearMap.restrictScalarsAlong (S.ρ h)) := by
     refine LinearMap.ext fun x => (S.sectionsEquiv e).injective ?_
     change S.sectionsEquiv e (S.sheaf.presheaf.map _ ((S.sectionsEquiv c).symm x)) =
       S.sectionsEquiv e ((S.sectionsEquiv e).symm (S.ρ h x))
@@ -188,3 +190,4 @@ instance isQuasicoherent_sheaf : S.sheaf.IsQuasicoherent := by
 end ChartModuleSystem
 
 end AlgebraicGeometry
+end Stacks

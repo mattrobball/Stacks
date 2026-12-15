@@ -83,15 +83,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 * [Stacks Project, Tag 03G4](https://stacks.math.columbia.edu/tag/03G4)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (pU : X' ⟶ X) (hU : IsEtale B S hS pU.hom)
 
 /-- **A chart diagram over an étale `p_U` is a morphism of charts of `X`** from the
@@ -125,9 +127,9 @@ theorem chartDiagramPullback_etaleUnit (W : SmallEtale B S hS X'.obj) :
       (ChartDiagram.etaleUnit B S hS pU hU W).g).op = 𝟙 _ :=
     (congrArg Quiver.Hom.op ((BigFppfOver.toScheme B S hS).map_id _)).trans op_id
   refine Eq.trans (congrArg
-    (fun k ↦ (forget₂ CommRingCat.{u} RingCat.{u}).map (Scheme.Γ.map k)) h) ?_
+    (fun k ↦ (forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Scheme.Γ.map k)) h) ?_
   refine Eq.trans (congrArg (fun k ↦ (forget₂ CommRingCat.{u} RingCat.{u}).map k)
-    (Scheme.Γ.map_id _)) ?_
+    (AlgebraicGeometry.Scheme.Γ.map_id _)) ?_
   exact (forget₂ CommRingCat.{u} RingCat.{u}).map_id _
 
 /-- `AlgebraicGeometry.Space.chartDiagramPullback_etaleUnit` on a section. -/
@@ -316,3 +318,4 @@ end Equiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

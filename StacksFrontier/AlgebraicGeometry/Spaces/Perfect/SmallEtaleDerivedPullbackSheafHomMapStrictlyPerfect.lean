@@ -41,12 +41,15 @@ connecting maps of the two image triangles, and invertibility at every shift is 
 * [Stacks Project, Tag 0GM7](https://stacks.math.columbia.edu/tag/0GM7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pretriangulated.Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pretriangulated.Opposite
 open Stacks.Cohomology.DerivedInternalHomPullback
+open scoped Stacks.CategoryTheory.Pretriangulated.Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,7 +57,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 attribute [local instance 2000] abelian_ringedToposStructureRingSheafModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- The components of `smallEtaleDerivedPullbackSheafHomNatTrans` are the map of Stacks 08I3. -/
 theorem smallEtaleDerivedPullbackSheafHomNatTrans_app (f : X ⟶ Y)
@@ -121,3 +124,4 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_of_hasStrictlyPerfectModel (f
 end AlgebraicGeometry.Space
 
 end
+end Stacks

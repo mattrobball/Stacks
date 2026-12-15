@@ -80,7 +80,7 @@ The braiding on a composite of functors obtained from instance search and the on
 open scoped Stacks.SheafLimitsProd
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor CategoryTheory.MonoidalCategory
-open CategoryTheory.Sites CategoryTheory.Sites.RingSheaf Opposite
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.RingSheaf Opposite
 
 universe u v w
 
@@ -97,8 +97,8 @@ attribute [local instance] Stacks.Sites.AbelianPullback.cartesianPresheafTypes
 noncomputable def mapRingBraidedIso {A : Type*} [Category* A]
     [CartesianMonoidalCategory A] [BraidedCategory A] {B : Type*} [Category* B]
     [CartesianMonoidalCategory B] [BraidedCategory B] (G : A ⥤ B) (b₁ b₂ : G.Braided) :
-    (letI := b₁; G.mapRing) ≅ (letI := b₂; G.mapRing) :=
-  @Functor.mapRingNatIso _ _ _ _ _ _ _ _ G b₁ G b₂ (Iso.refl _)
+    (letI := b₁; (CategoryTheory.Functor.mapRing G)) ≅ (letI := b₂; (CategoryTheory.Functor.mapRing G)) :=
+  @CategoryTheory.Functor.mapRingNatIso _ _ _ _ _ _ _ _ G b₁ G b₂ (Iso.refl _)
 
 section MapRing
 
@@ -110,7 +110,7 @@ open scoped Obj in
 homomorphism of ring objects is a homomorphism of ring objects, because it is one for the
 multiplicative and for the additive structure separately. -/
 noncomputable def fullyFaithfulMapRing {F : A ⥤ B} [F.Braided] (hF : F.FullyFaithful) :
-    F.mapRing.FullyFaithful where
+    (CategoryTheory.Functor.mapRing F).FullyFaithful where
   preimage {R S} f :=
     haveI : IsMonHom (show F.obj R.X ⟶ F.obj S.X from f.hom) := f.isRingHom.toIsMonHom
     haveI : IsAddMonHom (show F.obj R.X ⟶ F.obj S.X from f.hom) := f.isRingHom.toIsAddMonHom
@@ -124,27 +124,27 @@ noncomputable def fullyFaithfulMapRing {F : A ⥤ B} [F.Braided] (hF : F.FullyFa
   preimage_map f := RingObjCat.hom_ext (hF.preimage_map f.hom)
 
 /-- A faithful braided functor is faithful on ring objects. -/
-instance faithful_mapRing {F : A ⥤ B} [F.Braided] [F.Faithful] : F.mapRing.Faithful where
+instance faithful_mapRing {F : A ⥤ B} [F.Braided] [F.Faithful] : (CategoryTheory.Functor.mapRing F).Faithful where
   map_injective h := RingObjCat.hom_ext (F.map_injective (congrArg RingObjCat.Hom.hom h))
 
 /-- A fully faithful braided functor is full on ring objects. -/
-instance full_mapRing {F : A ⥤ B} [F.Braided] [F.Full] [F.Faithful] : F.mapRing.Full :=
+instance full_mapRing {F : A ⥤ B} [F.Braided] [F.Full] [F.Faithful] : (CategoryTheory.Functor.mapRing F).Full :=
   (fullyFaithfulMapRing (Functor.FullyFaithful.ofFullyFaithful F)).full
 
 /-- The unit of a ring object is unchanged by the identity functor. -/
-lemma id_mapRing_one (R : RingObjCat A) : η[((𝟭 A).mapRing.obj R).X] = η[R.X] :=
+lemma id_mapRing_one (R : RingObjCat A) : η[((CategoryTheory.Functor.mapRing (𝟭 A)).obj R).X] = η[R.X] :=
   Category.id_comp _
 
 /-- The multiplication of a ring object is unchanged by the identity functor. -/
-lemma id_mapRing_mul (R : RingObjCat A) : μ[((𝟭 A).mapRing.obj R).X] = μ[R.X] :=
+lemma id_mapRing_mul (R : RingObjCat A) : μ[((CategoryTheory.Functor.mapRing (𝟭 A)).obj R).X] = μ[R.X] :=
   Category.id_comp _
 
 /-- The zero of a ring object is unchanged by the identity functor. -/
-lemma id_mapRing_zero (R : RingObjCat A) : ζ[((𝟭 A).mapRing.obj R).X] = ζ[R.X] :=
+lemma id_mapRing_zero (R : RingObjCat A) : ζ[((CategoryTheory.Functor.mapRing (𝟭 A)).obj R).X] = ζ[R.X] :=
   Category.id_comp _
 
 /-- The addition of a ring object is unchanged by the identity functor. -/
-lemma id_mapRing_add (R : RingObjCat A) : σ[((𝟭 A).mapRing.obj R).X] = σ[R.X] :=
+lemma id_mapRing_add (R : RingObjCat A) : σ[((CategoryTheory.Functor.mapRing (𝟭 A)).obj R).X] = σ[R.X] :=
   Category.id_comp _
 
 /-- **A natural transformation of braided functors acts on ring objects.** Its components are
@@ -152,53 +152,53 @@ the components of the given transformation, which are homomorphisms of ring obje
 natural transformation of braided functors respects the four transported structure
 morphisms. -/
 noncomputable def mapRingNatTrans {F F' : A ⥤ B} [F.Braided] [F'.Braided] (e : F ⟶ F') :
-    F.mapRing ⟶ F'.mapRing where
+    (CategoryTheory.Functor.mapRing F) ⟶ (CategoryTheory.Functor.mapRing F') where
   app R :=
     { hom := e.app R.X
       isRingHom :=
-        { one_hom := Functor.natTrans_one e R.X
-          mul_hom := Functor.natTrans_mul e R.X
-          zero_hom := Functor.natTrans_zero e R.X
-          add_hom := Functor.natTrans_add e R.X } }
+        { one_hom := CategoryTheory.Functor.natTrans_one e R.X
+          mul_hom := CategoryTheory.Functor.natTrans_mul e R.X
+          zero_hom := CategoryTheory.Functor.natTrans_zero e R.X
+          add_hom := CategoryTheory.Functor.natTrans_add e R.X } }
   naturality _ _ f := RingObjCat.hom_ext (e.naturality f.hom)
 
 /-- **An adjunction of braided functors acts on ring objects.** The unit and counit are those of
 the given adjunction, which are homomorphisms of ring objects, so the triangle identities are
 the triangle identities of the given adjunction. -/
 noncomputable def mapRingAdjunction {F : A ⥤ B} {G : B ⥤ A} [F.Braided] [G.Braided]
-    (a : F ⊣ G) : F.mapRing ⊣ G.mapRing where
+    (a : F ⊣ G) : (CategoryTheory.Functor.mapRing F) ⊣ (CategoryTheory.Functor.mapRing G) where
   unit :=
     { app R :=
         { hom := a.unit.app R.X
           isRingHom :=
             { one_hom := (congrArg (· ≫ a.unit.app R.X) (id_mapRing_one R)).symm.trans
-                ((Functor.natTrans_one a.unit R.X).trans (Functor.comp_mapRing_one R))
+                ((CategoryTheory.Functor.natTrans_one a.unit R.X).trans (CategoryTheory.Functor.comp_mapRing_one R))
               mul_hom := (congrArg (· ≫ a.unit.app R.X) (id_mapRing_mul R)).symm.trans
-                ((Functor.natTrans_mul a.unit R.X).trans
+                ((CategoryTheory.Functor.natTrans_mul a.unit R.X).trans
                   (congrArg (fun t ↦ (a.unit.app R.X ⊗ₘ a.unit.app R.X) ≫ t)
-                    (Functor.comp_mapRing_mul R)))
+                    (CategoryTheory.Functor.comp_mapRing_mul R)))
               zero_hom := (congrArg (· ≫ a.unit.app R.X) (id_mapRing_zero R)).symm.trans
-                ((Functor.natTrans_zero a.unit R.X).trans (Functor.comp_mapRing_zero R))
+                ((CategoryTheory.Functor.natTrans_zero a.unit R.X).trans (CategoryTheory.Functor.comp_mapRing_zero R))
               add_hom := (congrArg (· ≫ a.unit.app R.X) (id_mapRing_add R)).symm.trans
-                ((Functor.natTrans_add a.unit R.X).trans
+                ((CategoryTheory.Functor.natTrans_add a.unit R.X).trans
                   (congrArg (fun t ↦ (a.unit.app R.X ⊗ₘ a.unit.app R.X) ≫ t)
-                    (Functor.comp_mapRing_add R))) } }
+                    (CategoryTheory.Functor.comp_mapRing_add R))) } }
       naturality _ _ f := RingObjCat.hom_ext (a.unit.naturality f.hom) }
   counit :=
     { app S :=
         { hom := a.counit.app S.X
           isRingHom :=
-            { one_hom := (congrArg (· ≫ a.counit.app S.X) (Functor.comp_mapRing_one S)).symm.trans
-                ((Functor.natTrans_one a.counit S.X).trans (id_mapRing_one S))
-              mul_hom := (congrArg (· ≫ a.counit.app S.X) (Functor.comp_mapRing_mul S)).symm.trans
-                ((Functor.natTrans_mul a.counit S.X).trans
+            { one_hom := (congrArg (· ≫ a.counit.app S.X) (CategoryTheory.Functor.comp_mapRing_one S)).symm.trans
+                ((CategoryTheory.Functor.natTrans_one a.counit S.X).trans (id_mapRing_one S))
+              mul_hom := (congrArg (· ≫ a.counit.app S.X) (CategoryTheory.Functor.comp_mapRing_mul S)).symm.trans
+                ((CategoryTheory.Functor.natTrans_mul a.counit S.X).trans
                   (congrArg (fun t ↦ (a.counit.app S.X ⊗ₘ a.counit.app S.X) ≫ t)
                     (id_mapRing_mul S)))
               zero_hom :=
-                (congrArg (· ≫ a.counit.app S.X) (Functor.comp_mapRing_zero S)).symm.trans
-                  ((Functor.natTrans_zero a.counit S.X).trans (id_mapRing_zero S))
-              add_hom := (congrArg (· ≫ a.counit.app S.X) (Functor.comp_mapRing_add S)).symm.trans
-                ((Functor.natTrans_add a.counit S.X).trans
+                (congrArg (· ≫ a.counit.app S.X) (CategoryTheory.Functor.comp_mapRing_zero S)).symm.trans
+                  ((CategoryTheory.Functor.natTrans_zero a.counit S.X).trans (id_mapRing_zero S))
+              add_hom := (congrArg (· ≫ a.counit.app S.X) (CategoryTheory.Functor.comp_mapRing_add S)).symm.trans
+                ((CategoryTheory.Functor.natTrans_add a.counit S.X).trans
                   (congrArg (fun t ↦ (a.counit.app S.X ⊗ₘ a.counit.app S.X) ≫ t)
                     (id_mapRing_add S))) } }
       naturality _ _ f := RingObjCat.hom_ext (a.counit.naturality f.hom) }
@@ -212,11 +212,11 @@ as internalizing them on the sheaf and then passing to the underlying presheaf o
 noncomputable def sheafToPresheafInternalIso {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) :
     sheafToPresheaf J RingCat.{w} ⋙ presheafRing ≅
-      internalSheaf J ⋙ (sheafToPresheaf J (Type w)).mapRing :=
+      internalSheaf J ⋙ (CategoryTheory.Functor.mapRing (sheafToPresheaf J (Type w))) :=
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight (internalExternalIso J).symm
       (sheafToPresheaf J RingCat.{w} ⋙ presheafRing) ≪≫
-    Functor.isoWhiskerLeft (internalSheaf J ⋙ (sheafToPresheaf J (Type w)).mapRing)
+    Functor.isoWhiskerLeft (internalSheaf J ⋙ (CategoryTheory.Functor.mapRing (sheafToPresheaf J (Type w))))
       (RingSheaf.presheafEquivalence _).counitIso ≪≫
     Functor.rightUnitor _
 
@@ -229,8 +229,9 @@ sets, carrying the induced ring operations.  Both are left adjoint to the inclus
 rings into presheaves of rings. -/
 noncomputable def sheafificationInternalIso (J : GrothendieckTopology C)
     [HasSheafify J (Type u)] [HasWeakSheafify J RingCat.{u}] :
-    letI : (presheafToSheaf J (Type u)).Braided := .ofChosenFiniteProducts _
-    presheafRing ⋙ (presheafToSheaf J (Type u)).mapRing ⋙ externalSheaf J ≅
+    let b : (presheafToSheaf J (Type u)).Braided := .ofChosenFiniteProducts _
+    presheafRing ⋙ (@CategoryTheory.Functor.mapRing _ _ _ _ _ _ _ _ (presheafToSheaf J (Type u)) b) ⋙
+      externalSheaf J ≅
       presheafToSheaf J RingCat.{u} := by
   let L := presheafToSheaf J (Type u)
   let R := sheafToPresheaf J (Type u)
@@ -240,7 +241,7 @@ noncomputable def sheafificationInternalIso (J : GrothendieckTopology C)
   let a := (E.toAdjunction.comp (mapRingAdjunction (sheafificationAdjunction J (Type u)))).comp
     E'.symm.toAdjunction
   let e : sheafToPresheaf J RingCat.{u} ≅
-      internalSheaf J ⋙ R.mapRing ⋙ ringPresheaves :=
+      internalSheaf J ⋙ (CategoryTheory.Functor.mapRing R) ⋙ ringPresheaves :=
     (Functor.rightUnitor _).symm ≪≫
       Functor.isoWhiskerLeft _ E.unitIso ≪≫
       (Functor.associator _ _ _).symm ≪≫
@@ -259,14 +260,15 @@ variable {C : Type u} [Category.{u} C] {D : Type u} [Category.{u} D]
 the comparison is the identity on sections, and it is multiplicative and additive because the
 monoidal structure of a restriction functor is computed sectionwise. -/
 noncomputable def precompInternalIso (F : C ⥤ D) :
-    letI : ((Functor.whiskeringLeft C D (Type u)).obj F).Braided := .ofChosenFiniteProducts _
+    let b : ((Functor.whiskeringLeft C D (Type u)).obj F).Braided := .ofChosenFiniteProducts _
     (Functor.whiskeringLeft C D RingCat.{u}).obj F ⋙ presheafRing ≅
-      presheafRing ⋙ ((Functor.whiskeringLeft C D (Type u)).obj F).mapRing := by
+      presheafRing ⋙ (@CategoryTheory.Functor.mapRing _ _ _ _ _ _ _ _
+        ((Functor.whiskeringLeft C D (Type u)).obj F) b) := by
   let R := (Functor.whiskeringLeft C D (Type u)).obj F
   letI : R.Braided := .ofChosenFiniteProducts _
   letI : R.Monoidal := (inferInstance : R.Braided).toMonoidal
   letI : R.LaxMonoidal := (inferInstance : R.Braided).toLaxBraided.toLaxMonoidal
-  refine NatIso.ofComponents (fun A => RingObjCat.mkIso (Iso.refl _) ?_ ?_ ?_ ?_) ?_
+  refine NatIso.ofComponents (fun A => CategoryTheory.RingObjCat.mkIso (Iso.refl _) ?_ ?_ ?_ ?_) ?_
   · ext U x
     rfl
   · let A' := presheafRing.obj A

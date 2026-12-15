@@ -61,28 +61,31 @@ the shape of `MvPolynomial.prod_X_pow_eq_monomial`. The `Fintype` form over all 
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Finsupp
+open scoped _root_.Finsupp
 
 /-- The product of a multiset obtained by relabelling `Finsupp.toMultiset` along `g` is the
 product of the `g`-images raised to the multiplicities. -/
 theorem prod_map_toMultiset {κ : Type*} {β : Type*} [CommMonoid β] (d : κ →₀ ℕ) (g : κ → β) :
     (d.toMultiset.map g).prod = d.prod fun i e => g i ^ e := by
-  rw [toMultiset_map, prod_toMultiset,
-    prod_mapDomain_index (h := fun (x : β) (e : ℕ) => x ^ e) (fun _ => pow_zero _)
+  rw [_root_.Finsupp.toMultiset_map, _root_.Finsupp.prod_toMultiset,
+    _root_.Finsupp.prod_mapDomain_index (h := fun (x : β) (e : ℕ) => x ^ e) (fun _ => pow_zero _)
       fun _ _ _ => pow_add _ _ _]
 
 end Finsupp
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (σ R : Type*) [CommRing R] (n : ℕ)
 
 /-- A constant is homogeneous of degree `0`. -/
 theorem C_mem_homogeneousSubmodule_zero (r : R) :
-    (C r : MvPolynomial σ R) ∈ homogeneousSubmodule σ R 0 :=
-  (mem_homogeneousSubmodule _ _).2 (isHomogeneous_C _ _)
+    (MvPolynomial.C r : MvPolynomial σ R) ∈ MvPolynomial.homogeneousSubmodule σ R 0 :=
+  (MvPolynomial.mem_homogeneousSubmodule _ _).2 (MvPolynomial.isHomogeneous_C _ _)
 
 end MvPolynomial
 
@@ -159,3 +162,4 @@ theorem exists_prod_ι_eq_coe_basisSymmetricPower {κ : Type*} (b : Module.Basis
 end SymPow
 
 end
+end Stacks

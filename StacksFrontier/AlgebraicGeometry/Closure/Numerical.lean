@@ -99,7 +99,7 @@ universe u v
 
 namespace Stacks.Tag01V9Closure
 
-open _root_.Module Submodule in
+open _root_.Module _root_.Submodule in
 /-- **A bound on the number of generators of a vector space is a bound on its rank.**  If a
 module over a division ring has a finite spanning set of at most `d` elements then its
 `Module.finrank` is at most `d`.  No finiteness hypothesis is needed: the spanning set supplies

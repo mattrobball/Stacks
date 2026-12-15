@@ -38,6 +38,7 @@ the shifted third morphism of a triangle, so their composite does.
 * [Stacks Project, Tag 08JR](https://stacks.math.columbia.edu/tag/08JR)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -53,11 +54,12 @@ attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- One standard-model line, scoped to this file: the base declarations
 -- `AlgebraicGeometry.Space.smallEtaleTensorCohomology` and
@@ -67,7 +69,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 attribute [local instance 20000] ModuleCat.hasDerivedCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {Y : AlgebraicSpaces B S hS}
 
 /-- **`H^i(Y, K ⊗^L ℱ) ≃+ Ext^i(K^∨, ℱ)` for a perfect `K`**: the cohomology of `RΓ(Y, -)` is
 corepresented by `𝒪_Y` (`AlgebraicGeometry.Space.cohomologyIsoUnitHomShift`), and
@@ -217,3 +219,4 @@ theorem exists_smallEtaleTensorCohomology_addEquiv_dualExt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,15 +52,17 @@ structure sheaves are the structure sheaves of the targets on the nose
 * [Stacks Project, Tag 05VG](https://stacks.math.columbia.edu/tag/05VG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Finite local freeness is invariant under the comparison of Stacks 04M0.**  The restriction
 of an `𝒪_X`-module to an étale scheme chart, read on the small étale site of the chart, is finite
@@ -106,7 +108,7 @@ theorem isFiniteFree_representedSmallEtaleModule_iff (U : BigFppfOver B S hS)
 quasi-coherent `𝒪_X`-module, read on the small étale site of the chart *space*, is the reading on
 the chart space of its restriction to the small étale site of the chart *scheme*. -/
 noncomputable def representedSmallEtaleChartSchemeEtaleModuleIso (X : AlgebraicSpaces B S hS)
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     (A : SmallEtale B S hS X.obj) :=
   (ObjectProperty.ι _).mapIso
     ((representedQuasicoherentEquivalence B S hS
@@ -122,7 +124,7 @@ The chain is Stacks 05VG for the clause 03DL (2) at `τ = étale`
 then the two reindexings above. -/
 theorem isFiniteLocallyFreeOnSite_over_of_isFiniteLocallyFree_chartSchemeModule
     (X : AlgebraicSpaces B S hS) (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj)
     (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (chartSchemeModule B S hS X M hM A)) :
     SheafOfModules.IsFiniteLocallyFreeOnSite (M.over A) := by
@@ -132,10 +134,11 @@ theorem isFiniteLocallyFreeOnSite_over_of_isFiniteLocallyFree_chartSchemeModule
   refine (isFiniteLocallyFreeOnSite_representedSmallEtaleModule_iff B S hS _ _).2 ?_
   exact SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso
     (associatedModuleChartSchemeModuleIso B S hS X M hM A)
-    (_root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
+    (AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
       (associatedBigEtaleSite B) (chartScheme A)
       ((SmallEtale.toOver B S hS X.obj).obj A).left.property _ h)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

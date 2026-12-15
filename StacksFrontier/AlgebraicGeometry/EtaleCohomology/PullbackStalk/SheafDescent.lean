@@ -41,9 +41,10 @@ base change. The section supplies the inverse functor by inverse image along the
 * [Stacks Project, Tag 0GEY](https://stacks.math.columbia.edu/tag/0GEY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v u' v'
 
@@ -329,6 +330,7 @@ public noncomputable def smallEtaleSheafDescentFunctor
 end AlgebraicGeometry
 
 namespace CategoryTheory.Pseudofunctor.DescentData
+open scoped _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.DescentData
 
 /-- The single-member family consisting of the identity of `Y`. -/
 private def identityFamily {C : Type u} [Category.{v} C] (Y : C) :=
@@ -437,7 +439,7 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_section
     (smallEtaleSheafDescentFunctor B f).IsEquivalence := by
   let P := (smallEtaleSheafPullbackSystem B).pseudofunctor
   have : (P.toDescentData (fun _ : Unit ↦ f)).IsEquivalence :=
-    Pseudofunctor.DescentData.isEquivalence_toDescentData_of_section P f s hs
+    CategoryTheory.Pseudofunctor.DescentData.isEquivalence_toDescentData_of_section P f s hs
   have : ((eqToHom ((smallEtaleSheafPullbackSystem B).fiber Y).symm).toFunctor).IsEquivalence :=
     eqToHomFunctor_isEquivalence _
   dsimp [smallEtaleSheafDescentFunctor]
@@ -446,3 +448,4 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_section
 end AlgebraicGeometry
 
 end
+end Stacks

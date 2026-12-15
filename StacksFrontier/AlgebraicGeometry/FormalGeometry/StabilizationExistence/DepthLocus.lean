@@ -183,7 +183,7 @@ private theorem exists_nontrivial_ext_ge_iff_depth_le
     {N : Type u} [AddCommGroup N] [Module B N] [Module.Finite B N]
     (omega : DerivedCategory (ModuleCat.{u} B))
     (homega : Dualizing.IsNormalizedDualizingComplex omega) (c : ℤ) :
-    (∃ j : ℤ, -c ≤ j ∧ Nontrivial (DerivedCategory.Ext
+    (∃ j : ℤ, -c ≤ j ∧ Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj (ModuleCat.of B N)) omega j)) ↔
       ∃ n : ℕ, Module.depth B (maximalIdeal B) N = (n : ℕ∞) ∧ (n : ℤ) ≤ c := by
   rcases subsingleton_or_nontrivial N with hN | hN
@@ -206,7 +206,7 @@ private theorem exists_nontrivial_ext_ge_iff_depth_le
       have hj' : -(((-j).toNat : ℕ) : ℤ) = j := by omega
       have hnle : n ≤ (-j).toNat := by
         refine hn.2 ?_
-        change Nontrivial (DerivedCategory.Ext _ omega (-(((-j).toNat : ℕ) : ℤ)))
+        change Nontrivial (CategoryTheory.DerivedCategory.Ext _ omega (-(((-j).toNat : ℕ) : ℤ)))
         rwa [hj']
       exact ⟨n, hdepth, by omega⟩
     · rintro ⟨m, hm, hmc⟩
@@ -226,7 +226,7 @@ private theorem exists_nontrivial_localized_ext_iff_depth_add_dualizingDimension
     (K : DerivedCategory (ModuleCat.{u} A)) (hK : Dualizing.IsDualizingComplex K)
     (hKge : ∃ b : ℤ, K.IsGE b) (p : PrimeSpectrum A) (c : ℤ) :
     (∃ j : ℤ, -c ≤ j ∧ Nontrivial (LocalizedModule p.asIdeal.primeCompl
-        (DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
+        (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A M)) K j))) ↔
       ∃ n : ℕ, Module.depth (Localization.AtPrime p.asIdeal)
           (maximalIdeal (Localization.AtPrime p.asIdeal))
@@ -244,13 +244,13 @@ private theorem exists_nontrivial_localized_ext_iff_depth_add_dualizingDimension
   have eK : Kp ≅ G.mapDerivedCategory.obj K :=
     Dualizing.pseudoCoherenceLocalizationDerivedIso p.asIdeal K
   have hbridge : ∀ j : ℤ, Nontrivial (LocalizedModule T
-      (DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
-        (ModuleCat.of A M)) K j)) ↔ Nontrivial (DerivedCategory.Ext Xloc Kp j) := by
+      (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
+        (ModuleCat.of A M)) K j)) ↔ Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc Kp j) := by
     intro j
     refine (Dualizing.localized_ext_nontrivial_iff K hKge j).trans ?_
     exact ((Iso.refl Xloc).homCongr ((shiftFunctor _ j).mapIso eK)).nontrivial_congr.symm
-  have hshift : ∀ j : ℤ, Nontrivial (DerivedCategory.Ext Xloc Kp j) ↔
-      Nontrivial (DerivedCategory.Ext Xloc (Kp⟦-d⟧) (j + d)) := fun j =>
+  have hshift : ∀ j : ℤ, Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc Kp j) ↔
+      Nontrivial (CategoryTheory.DerivedCategory.Ext Xloc (Kp⟦-d⟧) (j + d)) := fun j =>
     ((Iso.refl Xloc).homCongr
       ((shiftFunctorAdd' _ (-d) (j + d) j (by omega)).app Kp)).nontrivial_congr
   have hlocdepth : Module.depth B (maximalIdeal B) (Mloc : Type u) =
@@ -297,7 +297,7 @@ theorem isClosed_depth_add_dualizingDimension_sublevel
   have hD := Dualizing.dualizingDerivedHom_finiteCohomology A K hK X hX
   obtain ⟨b', hb'⟩ := (Dualizing.dualizingDerivedHom_plus_iff_minus A K hK X hX).mp
     ⟨0, inferInstance⟩
-  let E := fun j : ℤ => DerivedCategory.Ext X K j
+  let E := fun j : ℤ => CategoryTheory.DerivedCategory.Ext X K j
   have hE : ∀ j : ℤ, Module.Finite A (E j) := by
     intro j
     let := hD j

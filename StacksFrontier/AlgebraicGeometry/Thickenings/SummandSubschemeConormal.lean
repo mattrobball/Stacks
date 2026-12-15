@@ -49,7 +49,7 @@ That identification is the second half of the paragraph of [Stacks Project, Tag 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Immersion Stacks.ClosedImmersion
 
 universe u
@@ -57,13 +57,13 @@ universe u
 namespace Stacks.Thickenings
 
 variable {Z Y W : Scheme.{u}} (a : Z ⟶ Y) (b : Y ⟶ W)
-  [IsClosedImmersion a] [IsClosedImmersion b]
+  [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b]
 
-omit [IsClosedImmersion a] [IsClosedImmersion b] in
+omit [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b] in
 /-- The square with horizontal maps `a ≫ b` and `b` and vertical maps `a` and `𝟙_W`. -/
 theorem comp_id_square : (a ≫ b) ≫ (𝟙 W : W ⟶ W) = a ≫ b := Category.comp_id _
 
-omit [IsClosedImmersion a] [IsClosedImmersion b] in
+omit [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b] in
 /-- The pushforward comparison of the square with right edge `𝟙_W` is the identity. -/
 theorem modulePushforwardSquareIso_hom_app_comp_id
     (N : SheafOfModules.{u} (structureSheafRing Z.toLocallyRingedSpace.toRingedSpace)) :
@@ -101,7 +101,7 @@ theorem canonicalConormalQuotientMap_comp_pushforwardConormalLeftMap :
   canonicalConormalQuotientMap_comp_pushforward_homEquiv (a ≫ b) b a (𝟙 W)
     (toShHom_square (comp_id_square a b))
 
-omit [IsClosedImmersion a] [IsClosedImmersion b] in
+omit [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b] in
 /-- `Stacks.ClosedImmersion.unit_comp_pushforward_idealSheafMap_comp_ι` at the same square. -/
 theorem unitIdIdealSheaf_comp_idealSheafMap_comp_ι :
     unitIdIdealSheaf b ≫
@@ -147,7 +147,7 @@ def pushforwardChainUnit (M : SheafOfModules.{u}
   (modulePushforward b.toLRSHom.toShHom).map
     ((modulePullbackPushforwardAdjunction a.toLRSHom.toShHom).unit.app M)
 
-omit [IsClosedImmersion a] [IsClosedImmersion b] in
+omit [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b] in
 /-- `Stacks.Thickenings.pushforwardChainUnit` is invertible whenever the unit it is the pushforward
 of is. -/
 theorem isIso_pushforwardChainUnit
@@ -157,7 +157,7 @@ theorem isIso_pushforwardChainUnit
   inferInstanceAs (IsIso ((modulePushforward b.toLRSHom.toShHom).map
     ((modulePullbackPushforwardAdjunction a.toLRSHom.toShHom).unit.app M)))
 
-omit [IsClosedImmersion a] [IsClosedImmersion b] in
+omit [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b] in
 /-- `b_*` of a transpose along `a^* ⊣ a_*` splits into the unit and the pushforward along the
 composite. -/
 theorem pushforward_homEquiv_eq (φ : (modulePullback a.toLRSHom.toShHom).obj M ⟶ N) :
@@ -270,7 +270,7 @@ section Transport
 
 variable {X X' : Scheme.{u}}
 
-omit [IsClosedImmersion a] [IsClosedImmersion b] in
+omit [AlgebraicGeometry.IsClosedImmersion a] [AlgebraicGeometry.IsClosedImmersion b] in
 /-- The square with horizontal maps `a` and `a ≫ b` and vertical maps `𝟙_Z` and `b`, which is the
 one the right-hand map of the conormal sequence of [Stacks Project, Tag 062S] is attached to. -/
 theorem id_comp_square : a ≫ b = 𝟙 Z ≫ (a ≫ b) := (Category.id_comp _).symm
@@ -341,7 +341,7 @@ map is the canonical map of [Stacks Project, Tag 01R4] for the square `(Z ⊆ W)
 identification of the pushforward of `C` with the conormal sheaf of `Y ⊆ W` compatible with the
 inclusions into `𝒪_W`. -/
 theorem isIso_immersionConormalSheafMap_of_splitting
-    (i : Z ⟶ W) (hab : a ≫ b = i) [IsClosedImmersion i]
+    (i : Z ⟶ W) (hab : a ≫ b = i) [AlgebraicGeometry.IsClosedImmersion i]
     (hsq : i.ker ^ 2 = ⊥) (hsqb : b.ker ^ 2 = ⊥)
     (iX : X ⟶ X') [IsImmersion iX] (fZ : Z ⟶ X) (g : W ⟶ X') (comm : i ≫ g = fZ ≫ iX)
     {C : SheafOfModules.{u} (structureSheafRing Z.toLocallyRingedSpace.toRingedSpace)}

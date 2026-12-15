@@ -62,15 +62,17 @@ over it.
 * [Stacks Project, Tag 0CVM](https://stacks.math.columbia.edu/tag/0CVM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ModuleMapSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The situation of Stacks 0CV6 formed by the morphism `f` of Stacks 083F and the **source**
 module `ℱ` of the map, at a point `y` of the base, when `f` and `ℱ` are of finite presentation:
@@ -118,7 +120,7 @@ theorem isoLocusRepresentation_of_isPureRelative
     (D : ModuleMapSituation.{u, u} B S hS)
     (hf : IsFinitePresentation B S hS D.f.hom)
     (hFfp : SheafOfModules.IsFinitePresentationOnSite D.F)
-    (hFflat : _root_.AlgebraicGeometry.Space.IsFlatOver B S hS D.X.property D.f.hom D.F)
+    (hFflat : IsFlatOver B S hS D.X.property D.f.hom D.F)
     (hpure : ∀ y : points B S hS D.Y.obj, IsPureRelative (D.fpSourcePrePureSituation hf hFfp y))
     [Epi D.u] :
     D.IsoLocusRepresentation :=
@@ -133,3 +135,4 @@ theorem isoLocusRepresentation_of_isPureRelative
 end AlgebraicGeometry.Space.ModuleMapSituation
 
 end
+end Stacks

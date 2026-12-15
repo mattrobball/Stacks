@@ -121,7 +121,7 @@ theorem isIso_residueFieldMap_unit_of_isMonHom (s : S) :
     IsIso (β.left.residueFieldMap ((η[G]).left s)) := by
   have : IsIso (G.hom.residueFieldMap ((η[G]).left s)) :=
     AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section G.hom (η[G]).left (η[G]).w s
-  rw [residueFieldMap_eq_residueFieldCongr_of_fixed G.hom _ β.w
+  rw [AlgebraicGeometry.residueFieldMap_eq_residueFieldCongr_of_fixed G.hom _ β.w
     ((η[G]).left s) (left_unit_apply_of_isMonHom G β s)]
   infer_instance
 
@@ -129,19 +129,19 @@ theorem isIso_residueFieldMap_unit_of_isMonHom (s : S) :
 the identity as the `d`-th power, is multiplication by `d`. -/
 @[sga "3 II 4.1.1.2" "b), special case"]
 theorem tangentMap_unit_eq_zsmul_of_comp (s : S) (d : ℤ)
-    (hβ : ∀ v : DottedTangentArrow G.hom ((η[G]).left s),
+    (hβ : ∀ v : AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s),
       (Over.homMk v.val v.property.2 :
-        Over.mk (dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) ≫ β =
+        Over.mk (AlgebraicGeometry.dualNumberBasePoint G.hom ((η[G]).left s)) ⟶ G) ≫ β =
         (Over.homMk v.val v.property.2) ^ d)
-    (v : DottedTangentArrow G.hom ((η[G]).left s)) :
+    (v : AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s)) :
     letI := isIso_residueFieldMap_unit_of_isMonHom G β s
-    (left_unit_apply_of_isMonHom G β s ▸ tangentMap β.left G.hom G.hom β.w ((η[G]).left s) v :
-        DottedTangentArrow G.hom ((η[G]).left s)) = d • v := by
+    (left_unit_apply_of_isMonHom G β s ▸ AlgebraicGeometry.tangentMap β.left G.hom G.hom β.w ((η[G]).left s) v :
+        AlgebraicGeometry.DottedTangentArrow G.hom ((η[G]).left s)) = d • v := by
   have := isIso_residueFieldMap_unit_of_isMonHom G β s
   have := AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section G.hom (η[G]).left
     (η[G]).w s
   apply Subtype.ext
-  rw [tangentMap_fixed_apply G.hom _ β.w ((η[G]).left s) (left_unit_apply_of_isMonHom G β s) v,
+  rw [AlgebraicGeometry.tangentMap_fixed_apply G.hom _ β.w ((η[G]).left s) (left_unit_apply_of_isMonHom G β s) v,
     tangentArrow_zsmul_val]
   exact congrArg Over.Hom.left (hβ v)
 
@@ -172,9 +172,9 @@ section AbelianVariety
 variable (k : Type u) [Field k] (A : Over (Spec (.of k))) [GrpObj A]
   [AlgebraicGeometry.IsAbelianVariety k A] (β : A ⟶ A) [IsMonHom β] (d : ℤ)
   (hd : IsUnit ((d : ℤ) : k))
-  (hβ : ∀ (s : Spec (.of k)) (v : DottedTangentArrow A.hom ((η[A]).left s)),
+  (hβ : ∀ (s : Spec (.of k)) (v : AlgebraicGeometry.DottedTangentArrow A.hom ((η[A]).left s)),
     (Over.homMk v.val v.property.2 :
-      Over.mk (dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ β =
+      Over.mk (AlgebraicGeometry.dualNumberBasePoint A.hom ((η[A]).left s)) ⟶ A) ≫ β =
       (Over.homMk v.val v.property.2) ^ d)
 
 include hd hβ
@@ -182,17 +182,17 @@ include hd hβ
 /-- A homomorphism of an abelian variety whose derivative at the identity is multiplication by
 an invertible integer is unramified at the identity (Tag 0B2G). -/
 theorem unramifiedAt_unit_of_comp_tangent_eq_zpow (s : Spec (.of k)) :
-    UnramifiedAt β.left ((η[A]).left s) := by
+    AlgebraicGeometry.UnramifiedAt β.left ((η[A]).left s) := by
   let e : A.left := (η[A]).left s
   have := AlgebraicGeometry.isIso_residueFieldMap_of_mem_range_section A.hom (η[A]).left
     (η[A]).w s
   have := isIso_residueFieldMap_unit_of_isMonHom A β s
   have := locallyOfFiniteType_left_of_isMonHom A β
   have hfix : β.left e = e := left_unit_apply_of_isMonHom A β s
-  refine (injective_tangentMap_iff_unramifiedAt β.left A.hom A.hom e β.w).mp
+  refine (AlgebraicGeometry.injective_tangentMap_iff_unramifiedAt β.left A.hom A.hom e β.w).mp
     fun first second hEq => ?_
   have htransport := congrArg
-    (fun vector => (hfix ▸ vector : DottedTangentArrow A.hom e)) hEq
+    (fun vector => (hfix ▸ vector : AlgebraicGeometry.DottedTangentArrow A.hom e)) hEq
   have hsmul : d • first = d • second :=
     (tangentMap_unit_eq_zsmul_of_comp A β s d (hβ s) first).symm.trans
       (htransport.trans (tangentMap_unit_eq_zsmul_of_comp A β s d (hβ s) second))
@@ -211,9 +211,9 @@ theorem etaleAt_unit_of_comp_tangent_eq_zpow (s : Spec (.of k)) :
   have := locallyOfFiniteType_left_of_isMonHom A β
   have hfix : β.left ((η[A]).left s) = (η[A]).left s := left_unit_apply_of_isMonHom A β s
   have : IsRegularLocalRing (A.left.presheaf.stalk ((η[A]).left s)) :=
-    isRegularLocalRing_stalk_of_smooth_over_field A.hom ((η[A]).left s)
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom ((η[A]).left s)
   have : IsRegularLocalRing (A.left.presheaf.stalk (β.left.base ((η[A]).left s))) :=
-    isRegularLocalRing_stalk_of_smooth_over_field A.hom _
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field A.hom _
   exact AlgebraicGeometry.etaleAt_of_unramifiedAt_of_ringKrullDim_eq β.left ((η[A]).left s)
     (unramifiedAt_unit_of_comp_tangent_eq_zpow k A β d hd hβ s)
     (congrArg (fun y : A.left => ringKrullDim (A.left.presheaf.stalk y)) hfix.symm)
@@ -248,7 +248,7 @@ its image contains the generic point, and a generization of the generic point is
 point. -/
 theorem left_genericPoint_of_comp_tangent_eq_zpow :
     β.left (genericPoint A.left) = genericPoint A.left := by
-  obtain ⟨U, -, heU, hEt⟩ := exists_isAffineOpen_etale_comp_ι_of_etaleAt β.left _
+  obtain ⟨U, -, heU, hEt⟩ := AlgebraicGeometry.exists_isAffineOpen_etale_comp_ι_of_etaleAt β.left _
     (etaleAt_unit_of_comp_tangent_eq_zpow k A β d hd hβ (IsLocalRing.closedPoint k))
   have hopen : IsOpen (Set.range (U.ι ≫ β.left)) := (U.ι ≫ β.left).isOpenMap.isOpen_range
   obtain ⟨w, hw⟩ : genericPoint A.left ∈ Set.range (U.ι ≫ β.left) :=
@@ -282,11 +282,11 @@ theorem isFiniteLocallyFreeOfRank_endDegree_of_comp_tangent_eq_zpow [IsAlgClosed
     rw [AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite]
     exact ⟨inferInstance, inferInstance⟩
   have := isFiniteLocallyFree_of_isFinite_of_flat A β.left
-  have : IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
+  have : AlgebraicGeometry.IsIntegral A.left := GeometricallyIntegral.isIntegral_of_subsingleton A.hom
   have hdom := isDominant_left_of_comp_tangent_eq_zpow k A β d hd hβ
   have hgen := left_genericPoint_of_comp_tangent_eq_zpow k A β d hd hβ
-  have hrank := isFiniteLocallyFreeOfRank_degreeOver β.left hgen
-    (preimage_genericPoint_of_locallyQuasiFinite β.left hgen)
+  have hrank := AlgebraicGeometry.isFiniteLocallyFreeOfRank_degreeOver β.left hgen
+    (AlgebraicGeometry.preimage_genericPoint_of_locallyQuasiFinite β.left hgen)
   rwa [endDegree, dite_eq_left hdom]
 
 /-- **The `k`-points of the kernel of a homomorphism whose derivative at the identity is

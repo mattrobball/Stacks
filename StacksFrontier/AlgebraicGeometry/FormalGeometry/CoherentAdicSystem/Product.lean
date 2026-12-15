@@ -75,7 +75,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -173,10 +173,10 @@ they are closed under binary biproducts; a binary product in an additive categor
 biproduct, and finite products are built from binary products and the terminal object. -/
 public theorem isClosedUnderFiniteProducts_isCoherent :
     ObjectProperty.IsClosedUnderFiniteProducts
-      (fun M : X.Modules => _root_.SheafOfModules.IsCoherent.{u} M) := by
-  set P : ObjectProperty X.Modules := fun M => _root_.SheafOfModules.IsCoherent.{u} M
-  have : P.IsWeakSerreClass :=
-    _root_.SheafOfModules.coherentModules_isWeakSerreClass
+      (fun M : X.Modules => Root.SheafOfModules.IsCoherent.{u} M) := by
+  set P : ObjectProperty X.Modules := fun M => Root.SheafOfModules.IsCoherent.{u} M
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
+    Root.SheafOfModules.coherentModules_isWeakSerreClass
   have : P.IsClosedUnderBinaryProducts :=
     ObjectProperty.IsClosedUnderLimitsOfShape.mk' (by
       rintro _ ⟨F, hF⟩
@@ -189,11 +189,11 @@ public theorem isClosedUnderFiniteProducts_isCoherent :
 /-- **A finite product of coherent sheaves of modules is coherent.** -/
 public theorem isCoherent_of_isLimit {J : Type*} [Finite J] {D : Discrete J ⥤ X.Modules}
     {c : Cone D} (hc : IsLimit c)
-    (h : ∀ j, _root_.SheafOfModules.IsCoherent.{u} (D.obj j)) :
-    _root_.SheafOfModules.IsCoherent.{u} c.pt := by
+    (h : ∀ j, Root.SheafOfModules.IsCoherent.{u} (D.obj j)) :
+    Root.SheafOfModules.IsCoherent.{u} c.pt := by
   have := isClosedUnderFiniteProducts_isCoherent X
   exact (show ObjectProperty X.Modules from
-    fun M => _root_.SheafOfModules.IsCoherent.{u} M).prop_of_isLimit hc h
+    fun M => Root.SheafOfModules.IsCoherent.{u} M).prop_of_isLimit hc h
 
 end Coherence
 
@@ -213,7 +213,7 @@ public def isLimitMapConeEvaluation (hc : IsLimit c) (n : ℕ) :
 
 /-- Every term of the levelwise product of finitely many coherent adic systems is coherent. -/
 public theorem isCoherent_of_product (hc : IsLimit c) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} (c.pt.obj (op n)) :=
+    Root.SheafOfModules.IsCoherent.{u} (c.pt.obj (op n)) :=
   isCoherent_of_isLimit X (isLimitMapConeEvaluation I D c hc n)
     fun j => (D.obj j).property.isCoherent n
 

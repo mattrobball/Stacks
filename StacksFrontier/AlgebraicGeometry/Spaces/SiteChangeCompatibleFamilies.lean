@@ -26,6 +26,7 @@ is Stacks 08B9 read on the space over `S`.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.isEquivalence_siteChangeModules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -33,41 +34,42 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
-  {hR : B.Contains (Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
+  {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
   (X : AlgebraicSpaces B S hS) (π : X ⟶ schemeSpace (Over.mk h)) (I : Ideal R)
 
 /-- **Stacks 08B9 for a space over `S` with a morphism to `Spec R`, on compatible families.** -/
 theorem existsUnique_hom_of_compatible_siteChange [IsNoetherianRing R] [IsAdicComplete I R]
-    (hf : IsLocallyOfFiniteType B (Spec (.of R)) hR (siteChangeStructure X π).hom)
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeStructure X π).hom)
     (M N : Modules.{u, u} B S hS X.obj X.property)
-    (hM : IsCoherent B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+    (hM : IsCoherent B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
         (siteChangeSpace B X π).property
       ((siteChangeModules B X π).obj M))
-    (hN : IsCoherent B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+    (hN : IsCoherent B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
         (siteChangeSpace B X π).property
       ((siteChangeModules B X π).obj N))
-    (hMp : HasProperSupport B (Spec (.of R)) hR (siteChangeSpace B X π).property
+    (hMp : HasProperSupport B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).property
       (schemeSpace (baseObject R B hR)).property (siteChangeStructure X π).hom hf
       ((SheafOfModules.toSheaf _).obj ((siteChangeModules B X π).obj M)))
-    (hNp : HasProperSupport B (Spec (.of R)) hR (siteChangeSpace B X π).property
+    (hNp : HasProperSupport B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).property
       (schemeSpace (baseObject R B hR)).property (siteChangeStructure X π).hom hf
       ((SheafOfModules.toSheaf _).obj ((siteChangeModules B X π).obj N)))
     (Q : ℕ → Modules.{u, u} B S hS X.obj X.property) (u : ∀ n, N ⟶ Q n)
     (κ : ∀ n, (siteChangeModules B X π).obj (Q n) ≅
-      idealPowerQuotient B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+      idealPowerQuotient B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
           (siteChangeSpace B X π).property
         (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
             I) (n + 1)
         ((siteChangeModules B X π).obj N))
     (hκ : ∀ n, (siteChangeModules B X π).map (u n) ≫ (κ n).hom =
-      cokernel.π (idealPowerMultiple B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+      cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
         (siteChangeSpace B X π).property
         (C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property
             I) (n + 1)
@@ -78,16 +80,16 @@ theorem existsUnique_hom_of_compatible_siteChange [IsNoetherianRing R] [IsAdicCo
   let Ψ := siteChangeModules B X π
   let hΨ : Ψ.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful Ψ
   let 𝓘 := C1573.baseIdealSubmodule (siteChangeSpace B X π).obj (siteChangeSpace B X π).property I
-  let p : ∀ n, Ψ.obj N ⟶ idealPowerQuotient B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+  let p : ∀ n, Ψ.obj N ⟶ idealPowerQuotient B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
       (siteChangeSpace B X π).property 𝓘 (n + 1) (Ψ.obj N) := fun n =>
-    cokernel.π (idealPowerMultiple B (Spec (.of R)) hR (siteChangeSpace B X π).obj
+    cokernel.π (idealPowerMultiple B (AlgebraicGeometry.Spec (.of R)) hR (siteChangeSpace B X π).obj
       (siteChangeSpace B X π).property 𝓘 (n + 1) (Ψ.obj N)).ι
   have hu : ∀ n, Ψ.map (u n) = p n ≫ (κ n).inv := fun n => (Iso.eq_comp_inv _).2 (hκ n)
   have hepi : ∀ n, Epi (Ψ.map (u n)) := fun n => by
     rw [hu n]
     have : Epi (p n) := coequalizer.π_epi
     exact @epi_comp _ _ _ _ _ _ this _ (IsIso.epi_of_iso _)
-  have hκt : ∀ n, (κ (n + 1)).hom ≫ idealPowerQuotientMapOfLE B (Spec (.of R)) hR
+  have hκt : ∀ n, (κ (n + 1)).hom ≫ idealPowerQuotientMapOfLE B (AlgebraicGeometry.Spec (.of R)) hR
       (siteChangeSpace B X π).obj (siteChangeSpace B X π).property 𝓘 (Nat.le_succ
           (n + 1)) (Ψ.obj N) =
       Ψ.map (t n) ≫ (κ n).hom := fun n => by
@@ -96,7 +98,7 @@ theorem existsUnique_hom_of_compatible_siteChange [IsNoetherianRing R] [IsAdicCo
     rw [reassoc_of% (hκ (n + 1)), π_comp_idealPowerQuotientMapOfLE, ← Functor.map_comp_assoc,
       ht n, hκ n]
   let a : ∀ n, Ψ.obj M ⟶ _ := fun n => Ψ.map (c n) ≫ (κ n).hom
-  have ha : ∀ n, a (n + 1) ≫ idealPowerQuotientMapOfLE B (Spec (.of R)) hR
+  have ha : ∀ n, a (n + 1) ≫ idealPowerQuotientMapOfLE B (AlgebraicGeometry.Spec (.of R)) hR
       (siteChangeSpace B X π).obj (siteChangeSpace B X π).property 𝓘 (Nat.le_succ
           (n + 1)) (Ψ.obj N) =
       a n := fun n => by
@@ -118,3 +120,4 @@ theorem existsUnique_hom_of_compatible_siteChange [IsNoetherianRing R] [IsAdicCo
 end AlgebraicGeometry.Space
 
 end
+end Stacks

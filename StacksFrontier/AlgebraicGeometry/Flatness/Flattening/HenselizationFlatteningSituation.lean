@@ -113,13 +113,13 @@ theorem essFiniteType_localizationTensorPrime [Algebra.EssFiniteType A B] :
 
 /-- **`A^h → B'` is essentially of finite presentation when `A → B` is.** -/
 theorem essentiallyOfFinitePresentation_algebraMap_localizationTensorPrime
-    (hB : (algebraMap A B).EssentiallyOfFinitePresentation) :
-    (algebraMap Ah
-      (Localization.AtPrime (tensorPrime (A := A) (B := B) Ah))).EssentiallyOfFinitePresentation :=
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap A B))) :
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap Ah
+      (Localization.AtPrime (tensorPrime (A := A) (B := B) Ah)))) :=
   by
   have : (tensorPrime (A := A) (B := B) Ah).IsPrime := (tensorPrime_isMaximal Ah).isPrime
-  have hloc : (algebraMap (Ah ⊗[A] B)
-      (Localization.AtPrime (tensorPrime (A := A) (B := B) Ah))).EssentiallyOfFinitePresentation :=
+  have hloc : (RingHom.EssentiallyOfFinitePresentation (algebraMap (Ah ⊗[A] B)
+      (Localization.AtPrime (tensorPrime (A := A) (B := B) Ah)))) :=
     RingHom.EssentiallyOfFinitePresentation.of_isLocalization (C := Ah ⊗[A] B)
       (tensorPrime (A := A) (B := B) Ah).primeCompl
   rw [IsScalarTower.algebraMap_eq Ah (Ah ⊗[A] B)

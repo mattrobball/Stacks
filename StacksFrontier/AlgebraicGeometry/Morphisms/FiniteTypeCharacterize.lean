@@ -35,20 +35,22 @@ universe of the schemes.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- A morphism of schemes is locally of finite type in Mathlib's sense (finite-type maps on all
 compatible pairs of affine opens) if and only if it is of finite type at every point of its
 source, which is the definition of Stacks 01T1 (2). -/
 @[stacks 01T2 "(1) ⇔ (2): with (1) the pointwise definition 01T1 (2)"]
 theorem locallyOfFiniteType_iff_forall_finiteTypeAt :
-    LocallyOfFiniteType f ↔ ∀ x : X, finiteTypeAt f x :=
+    AlgebraicGeometry.LocallyOfFiniteType f ↔ ∀ x : X, finiteTypeAt f x :=
   ⟨fun _ ↦ finiteTypeAt_of_locallyOfFiniteType f, LocallyOfFiniteType.of_forall_finiteTypeAt f⟩
 
 /-- **Stacks 01T2.** For a morphism of schemes `f : X ⟶ S` the following are equivalent:
@@ -64,22 +66,22 @@ theorem locallyOfFiniteType_iff_forall_finiteTypeAt :
 @[stacks 01T2 "(1) ⇔ (2) ⇔ (3) ⇔ (4), with (1) the pointwise definition 01T1 (2)"]
 theorem locallyOfFiniteType_tfae : List.TFAE
     [∀ x : X, finiteTypeAt f x,
-      ∀ (U : X.Opens), IsAffineOpen U → ∀ (V : S.Opens), IsAffineOpen V →
+      ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
         ∀ (e : U ≤ f ⁻¹ᵁ V), (f.appLE V U e).hom.FiniteType,
       ∃ (J : Type u) (V : J → S.Opens) (I : J → Type u) (U : ∀ j, I j → X.Opens)
         (e : ∀ j i, U j i ≤ f ⁻¹ᵁ V j), ⨆ j, V j = ⊤ ∧ (∀ j, ⨆ i, U j i = f ⁻¹ᵁ V j) ∧
           ∀ j i, ∀ y, finiteTypeAt (f.resLE (V j) (U j i) (e j i)) y,
       ∃ (J : Type u) (V : J → S.Opens) (I : J → Type u) (U : ∀ j, I j → X.Opens)
-        (e : ∀ j i, U j i ≤ f ⁻¹ᵁ V j), (∀ j, IsAffineOpen (V j)) ∧
-          (∀ j i, IsAffineOpen (U j i)) ∧ ⨆ j, V j = ⊤ ∧ (∀ j, ⨆ i, U j i = f ⁻¹ᵁ V j) ∧
+        (e : ∀ j i, U j i ≤ f ⁻¹ᵁ V j), (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
+          (∀ j i, AlgebraicGeometry.IsAffineOpen (U j i)) ∧ ⨆ j, V j = ⊤ ∧ (∀ j, ⨆ i, U j i = f ⁻¹ᵁ V j) ∧
           ∀ j i, (f.appLE (V j) (U j i) (e j i)).hom.FiniteType] := by
   tfae_have 1 ↔ 2 := by
-    rw [← locallyOfFiniteType_iff_forall_finiteTypeAt, locallyOfFiniteType_iff]
+    rw [← locallyOfFiniteType_iff_forall_finiteTypeAt, AlgebraicGeometry.locallyOfFiniteType_iff]
     exact ⟨fun h U hU V hV e ↦ h hV hU e, fun h _ hV _ hU e ↦ h _ hU _ hV e⟩
   tfae_have 2 → 4 := fun h ↦ by
     refine ⟨S.affineOpens, fun V ↦ V.val, fun V ↦ {U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V.val},
       fun _ U ↦ U.val.val, fun _ U ↦ U.property, fun V ↦ V.property, fun _ U ↦ U.val.property,
-          iSup_affineOpens_eq_top S,
+          AlgebraicGeometry.iSup_affineOpens_eq_top S,
       fun V ↦ le_antisymm (iSup_le fun U ↦ U.property) fun x hx ↦ ?_,
           fun V U ↦ h _ U.val.property _ V.property _⟩
     obtain ⟨-, ⟨W, hW, rfl⟩, hxW, hWV⟩ :=
@@ -92,21 +94,21 @@ theorem locallyOfFiniteType_tfae : List.TFAE
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp hx
     exact ⟨⟨V j, hV j⟩, ⟨U j i, hU j i⟩, hi, e j i, h j i⟩
   tfae_have 2 → 3 := fun h ↦ by
-    have : LocallyOfFiniteType f := ⟨fun hV _ hU e ↦ h _ hU _ hV e⟩
+    have : AlgebraicGeometry.LocallyOfFiniteType f := ⟨fun hV _ hU e ↦ h _ hU _ hV e⟩
     exact ⟨PUnit, fun _ ↦ ⊤, fun _ ↦ PUnit, fun _ _ ↦ ⊤, fun _ _ ↦ by simp,
       by simp, fun _ ↦ by simp, fun _ _ ↦ finiteTypeAt_of_locallyOfFiniteType _⟩
   tfae_have 3 → 2 := fun ⟨J, V, I, U, e, hVcov, hUcov, h⟩ ↦ by
-    have : LocallyOfFiniteType f := by
-      have _ : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-        HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
-      have _ : IsZariskiLocalAtTarget (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
-        HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
-      have _ : MorphismProperty.RespectsRight @LocallyOfFiniteType @IsOpenImmersion :=
+    have : AlgebraicGeometry.LocallyOfFiniteType f := by
+      have _ : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+        AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType)
+      have _ : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+        AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.FiniteType)
+      have _ : MorphismProperty.RespectsRight @AlgebraicGeometry.LocallyOfFiniteType @AlgebraicGeometry.IsOpenImmersion :=
         ⟨fun i hi g hg ↦ by
           have := hi
           have := hg
           infer_instance⟩
-      refine (IsZariskiLocalAtSource.iff_exists_resLE (P := @LocallyOfFiniteType)).mpr
+      refine (AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
         fun x ↦ ?_
       have hfx : f x ∈ ⨆ j, V j := hVcov ▸ trivial
       obtain ⟨j, hj⟩ := Opens.mem_iSup.mp hfx
@@ -122,7 +124,8 @@ the restriction `f.resLE V U e : U ⟶ V` is again of finite type at every point
 @[stacks 01T2 "moreover clause, in the pointwise sense of 01T1 (2)"]
 theorem finiteTypeAt_resLE (h : ∀ x : X, finiteTypeAt f x) (U : X.Opens) (V : S.Opens)
     (e : U ≤ f ⁻¹ᵁ V) (y : U.toScheme) : finiteTypeAt (f.resLE V U e) y := by
-  have : LocallyOfFiniteType f := LocallyOfFiniteType.of_forall_finiteTypeAt f h
+  have : AlgebraicGeometry.LocallyOfFiniteType f := LocallyOfFiniteType.of_forall_finiteTypeAt f h
   exact finiteTypeAt_of_locallyOfFiniteType _ y
 
 end AlgebraicGeometry
+end Stacks

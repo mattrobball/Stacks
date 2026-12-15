@@ -21,11 +21,13 @@ there is a ring map `A → C`, and `M ↦ F(g_{QCoh,*} M~)` is `M ↦ M ⊗_A C`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -37,7 +39,7 @@ local notation "𝒪c[" Y "]" => AlgebraicStacks.fppfStructureSheaf _ _ _ Y
 
 section Symmetric
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The symmetric monoidal structure on `QCoh(𝒪_𝒴)`**: the full symmetric monoidal subcategory
 of `Mod(𝒪_𝒴)` cut out by quasi-coherence. -/
@@ -51,7 +53,7 @@ end Symmetric
 
 attribute [local instance] AlgebraicStacks.quasicoherentSymmetricCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
   (g : schemeStack.{u, w} B S hS U ⟶ 𝒳) (hg : AlgebraicStacks.IsAffineHom B S hS g)
 
@@ -59,7 +61,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 noncomputable abbrev quasicoherentStructureSheaf :
     AlgebraicStacks.quasicoherentModules B S hS (schemeStack.{u, w} B S hS U) :=
   ⟨SheafOfModules.unit 𝒪[schemeStack.{u, w} B S hS U],
-    SheafOfModules.isQuasicoherentOnSite_unit _⟩
+    Root.SheafOfModules.isQuasicoherentOnSite_unit _⟩
 
 /-- **`g_{QCoh,*}𝒪_U`**, an object of `QCoh(𝒪_𝒳)`. -/
 noncomputable abbrev affineQuasicoherentStructureSheaf :
@@ -70,7 +72,7 @@ noncomputable abbrev affineQuasicoherentStructureSheaf :
 @[instance_reducible]
 noncomputable def monObjAffineQuasicoherentStructureSheaf :
     MonObj (affineQuasicoherentStructureSheaf g hg) :=
-  @ObjectProperty.monObjOfObj _ _ _ _ _ (affineQuasicoherentStructureSheaf g hg)
+  @CategoryTheory.ObjectProperty.monObjOfObj _ _ _ _ _ (affineQuasicoherentStructureSheaf g hg)
     (monObjAffinePushforwardStructureSheaf g hg)
 
 attribute [local instance] monObjAffineQuasicoherentStructureSheaf
@@ -78,7 +80,7 @@ attribute [local instance] monObjAffineQuasicoherentStructureSheaf
 /-- **`g_{QCoh,*}𝒪_U` is a commutative monoid object of `QCoh(𝒪_𝒳)`.** -/
 theorem isCommMonObjAffineQuasicoherentStructureSheaf :
     IsCommMonObj (affineQuasicoherentStructureSheaf g hg) :=
-  @ObjectProperty.isCommMonObjOfObj _ _ _ _ _ _ (affineQuasicoherentStructureSheaf g hg)
+  @CategoryTheory.ObjectProperty.isCommMonObjOfObj _ _ _ _ _ _ (affineQuasicoherentStructureSheaf g hg)
     (monObjAffinePushforwardStructureSheaf g hg) (isCommMonObjAffinePushforwardStructureSheaf g hg)
 
 /-- **`κ(a)`: multiplication by `a ∈ A` on `g_{QCoh,*}𝒪_U`.** -/
@@ -90,7 +92,7 @@ noncomputable def affineGlobalMul (a : schemeGlobalRing U) :
 theorem affineGlobalMul_whiskerRight_mul (a : schemeGlobalRing U) :
     affineGlobalMul g hg a ▷ affineQuasicoherentStructureSheaf g hg ≫ MonObj.mul =
       MonObj.mul ≫ affineGlobalMul g hg a :=
-  @ObjectProperty.whiskerRight_mul_monObjOfObj _ _ _ _ _ (affineQuasicoherentStructureSheaf g hg)
+  @CategoryTheory.ObjectProperty.whiskerRight_mul_monObjOfObj _ _ _ _ _ (affineQuasicoherentStructureSheaf g hg)
     (monObjAffinePushforwardStructureSheaf g hg) (affineGlobalMul g hg a)
     (affinePushforward_map_globalMul_whiskerRight_mul g hg a)
 
@@ -219,11 +221,11 @@ def affineTensorAlgebra : Type u := F.obj (affineQuasicoherentStructureSheaf g h
 commutative monoid of `Mod_R`. -/
 noncomputable instance instCommRingAffineTensorAlgebra : CommRing (affineTensorAlgebra g hg F) :=
   haveI := isCommMonObjAffineQuasicoherentStructureSheaf g hg
-  Functor.tensorFunctorCommRing F (affineQuasicoherentStructureSheaf g hg)
+  CategoryTheory.Functor.tensorFunctorCommRing F (affineQuasicoherentStructureSheaf g hg)
 
 /-- `C` is an `R`-algebra. -/
 noncomputable instance instAlgebraAffineTensorAlgebra : Algebra R (affineTensorAlgebra g hg F) :=
-  Functor.tensorFunctorAlgebraStr F (affineQuasicoherentStructureSheaf g hg)
+  CategoryTheory.Functor.tensorFunctorAlgebraStr F (affineQuasicoherentStructureSheaf g hg)
 
 omit [F.Additive] in
 /-- **`κ'(a) = F(κ(a))` is multiplication by `F(κ(a))(1)`** on `C`. -/
@@ -231,7 +233,7 @@ theorem map_affineGlobalMul_apply (a : schemeGlobalRing U) (c : affineTensorAlge
     @id (affineTensorAlgebra g hg F) ((F.map (affineGlobalMul g hg a)).hom c) =
       @id (affineTensorAlgebra g hg F)
         ((F.map (affineGlobalMul g hg a)).hom (1 : affineTensorAlgebra g hg F)) * c :=
-  Functor.tensorFunctor_map_eq_mul F _ _ (affineGlobalMul_whiskerRight_mul g hg a) c
+  CategoryTheory.Functor.tensorFunctor_map_eq_mul F _ _ (affineGlobalMul_whiskerRight_mul g hg a) c
 
 /-- **The ring map `A → C`, `a ↦ F(κ(a))(1)`** of Stacks 0GRK. -/
 noncomputable def affineTensorRingHom : schemeGlobalRing U →+* affineTensorAlgebra g hg F where
@@ -428,3 +430,4 @@ noncomputable def affineTensorFunctorIso :
 end Main
 
 end AlgebraicGeometry.Stack
+end Stacks

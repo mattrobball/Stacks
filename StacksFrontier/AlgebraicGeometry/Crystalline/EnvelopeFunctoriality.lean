@@ -63,6 +63,7 @@ allow.  In particular nothing about completions appears: these are the *uncomple
 * [Stacks Project, Tag 07MM](https://stacks.math.columbia.edu/tag/07MM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -424,3 +425,4 @@ end Completion
 end Crystalline
 
 end
+end Stacks

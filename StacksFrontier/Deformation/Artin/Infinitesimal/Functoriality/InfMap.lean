@@ -15,9 +15,10 @@ between the trivial deformation of `F x` and the image of the trivial deformatio
 naturality in `M`, and its `A`-linearity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -28,16 +29,16 @@ namespace Deformation.Artin
 /-! ### The infinitesimal automorphisms along a 1-morphism -/
 
 section InfOneMorphism
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v₁ w₁ v₂ w₂
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable {X : Type v₁} [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y]
-  (p : X ⥤ BigFppfOver B S hS) (q : Y ⥤ BigFppfOver B S hS)
+  (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (F : X ⥤ Y) (hF : F ⋙ q = p)
   (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 include hF in
 /-- The image under `F` of the retraction of the trivial deformation of `x` lies over the
@@ -275,16 +276,16 @@ end InfOneMorphism
 /-! ### Restriction of endomorphisms of lifts along a 1-morphism -/
 
 section InfLinearity
-open Functor
+open _root_.Functor _root_.CategoryTheory.Functor
 universe u v₁ w₁ v₂ w₂
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 variable {X : Type v₁} [Category.{w₁} X] {Y : Type v₂} [Category.{w₂} Y]
-  (p : X ⥤ BigFppfOver B S hS) (q : Y ⥤ BigFppfOver B S hS)
+  (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (q : Y ⥤ AlgebraicGeometry.BigFppfOver B S hS)
   (F : X ⥤ Y) (hF : F ⋙ q = p)
   (x : X) (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- The image under a `1`-morphism of an arrow of lifts of `x` over the trivial square-zero
 extensions, read at the spelling `Deformation.Artin.squareZeroLiftPost` gives to its objects.
@@ -456,3 +457,4 @@ end InfLinearity
 end Deformation.Artin
 
 end
+end Stacks

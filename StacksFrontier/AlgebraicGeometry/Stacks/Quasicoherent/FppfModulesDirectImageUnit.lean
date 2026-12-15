@@ -34,13 +34,15 @@ identifications of the inverse images are one `eqToIso`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
 
 /-- The two identifications of the inverse image of modules on the fppf sites with
@@ -70,7 +72,7 @@ theorem stackModuleDirectImageIsoModuleDirectImage_fppf :
 
 /-- The two sections formulas for the fppf direct image at a terminal arrow agree. -/
 theorem stackModuleDirectImageSectionsIsoOfIsTerminal_fppf {y : 𝒴.val.val.obj}
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
     stackModuleDirectImageSectionsIsoOfIsTerminal B S hS f .fppf ht =
       fppfModulesPushforwardSectionsIsoOfIsTerminal B S hS f ht := by
   unfold stackModuleDirectImageSectionsIsoOfIsTerminal
@@ -81,11 +83,11 @@ theorem stackModuleDirectImageSectionsIsoOfIsTerminal_fppf {y : 𝒴.val.val.obj
 /-- The sections formula `Γ(y, f_* N) ≅ Γ(x₀, N)` is the comparison with the canonical direct
 image followed by the leg of the right Kan extension at the terminal arrow. -/
 theorem fppfModulesPushforwardSectionsIsoOfIsTerminal_hom_app_apply
-    {y : 𝒴.val.val.obj} {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y}
+    {y : 𝒴.val.val.obj} {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y}
     (ht : IsTerminal t) (N : Stack.fppfModules B S hS 𝒳)
     (x : ((fppfModulesPushforward B S hS f).obj N).val.obj (op y)) :
     ((fppfModulesPushforwardSectionsIsoOfIsTerminal B S hS f ht).hom.app N).hom x =
-      (Stacks.SheafOfModules.ranπ (CatFiberedInGroupoids.homFunctor f.hom).op N.val.presheaf (op y)
+      (Stacks.SheafOfModules.ranπ (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op N.val.presheaf (op y)
         (StructuredArrow.mk (Y := op t.left) t.hom.op)).hom
         ((((fppfModulesPushforwardIsoModuleDirectImage B S hS f).hom.app N).val.app (op y)).hom
           x) :=
@@ -97,7 +99,7 @@ theorem fppfModulesPushforwardSectionsIsoOfIsTerminal_hom_app_apply
 restriction map of `M` along `f(x₀) ⟶ y`. -/
 theorem fppfModulesPushforwardSectionsIsoOfIsTerminal_hom_app_unit
     (M : Stack.fppfModules B S hS 𝒴) {y : 𝒴.val.val.obj}
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t)
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t)
     (z : M.val.obj (op y)) :
     ((fppfModulesPushforwardSectionsIsoOfIsTerminal B S hS f ht).hom.app
         ((fppfModulesPullback B S hS f).obj M)).hom
@@ -107,14 +109,14 @@ theorem fppfModulesPushforwardSectionsIsoOfIsTerminal_hom_app_unit
     (fppfModulesPullbackPushforwardAdjunction B S hS f)
     (moduleDirectImageAdjunction.{u, u + 1, u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
       𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
       B.topology le_rfl) M
   have h1 := congrArg (fun φ => (φ.val.app (op y)).hom z) hu
   simp only [SheafOfModules.comp_val, PresheafOfModules.comp_app, ModuleCat.hom_comp,
     LinearMap.comp_apply] at h1
   have h2 := moduleDirectImageAdjunction_unit_app_ranπ.{u, u + 1, u, u + 1, u, u} B S hS
     𝒳.val.val.p 𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
     B.topology le_rfl M (op y) (StructuredArrow.mk (Y := op t.left) t.hom.op)
   refine (fppfModulesPushforwardSectionsIsoOfIsTerminal_hom_app_apply B S hS f ht _ _).trans ?_
   unfold fppfModulesPushforwardIsoModuleDirectImage
@@ -122,3 +124,4 @@ theorem fppfModulesPushforwardSectionsIsoOfIsTerminal_hom_app_unit
   exact ConcreteCategory.congr_hom h2 z
 
 end AlgebraicGeometry.Stack
+end Stacks

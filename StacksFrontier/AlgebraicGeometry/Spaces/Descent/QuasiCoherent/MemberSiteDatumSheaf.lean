@@ -99,13 +99,15 @@ by an existence statement, which costs nothing because every statement downstrea
 * [Stacks Project, Tag 03DG](https://stacks.math.columbia.edu/tag/03DG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scalar multiple, through the direct-application coercion, with the two arguments carried
 as variables.**  The companion of
@@ -134,7 +136,7 @@ theorem smul_eq_of_eq_hom {R₀ R₁ : Type u} [Ring R₀] [Ring R₁] (φ : R�
   hF₁.trans ((map_smul (ModuleCat.Hom.hom A) r m).trans
     (congrArg (fun y => φ r • y) hF₂.symm))
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Yi i ⟶ X) (hf : ∀ i, IsEtale B S hS (f i).hom)
 
@@ -199,7 +201,7 @@ theorem map_eq_map_of_compatible (P : (MemberSite B S hS Yi f hf)ᵒᵖ ⥤ Type
 INVERSE IMAGES OF ONE QUASI-COHERENT MODULE, COMPATIBLY WITH THE PAIRWISE ISOMORPHISMS.**  This
 is `.DescentDatum.isoMk` at the canonical descent datum of that module. -/
 theorem isEtaleEffective_of_forall_iso (D : DescentDatum B S hS Yi f)
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (θ : ∀ i, D.F i ≅ (etaleCanonicalDescentDatum B S hS Yi f hf M hM).F i)
     (hθ : ∀ i j, (modulePullback B S hS (pairFst B S hS Yi f i j)).map (θ i).hom ≫
         ((etaleCanonicalDescentDatum B S hS Yi f hf M hM).transition i j).hom =
@@ -497,3 +499,4 @@ end CoverDense
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

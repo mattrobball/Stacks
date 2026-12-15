@@ -40,13 +40,14 @@ row).
 * [Stacks Project, Lemma 21.14.5 (Tag 0734)](https://stacks.math.columbia.edu/tag/0734)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 
 attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallEtale
   AlgebraicGeometry.Space.hasExt_sheaf_smallEtale
@@ -56,13 +57,14 @@ attribute [local instance] AlgebraicGeometry.Space.enoughInjectives_sheaf_smallE
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- In a short exact sequence, `Ext` into the quotient vanishes in degree `n` as soon as it
 vanishes into the kernel in degree `n + 1` and into the middle term in degree `n`. -/
 private lemma subsingleton_ext_X₃_of_shortExact {A : Type*} [Category A] [Abelian A] [HasExt A]
     (T : A) {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ)
-    (h₁ : Subsingleton (Ext T S.X₁ (n + 1))) (h₂ : Subsingleton (Ext T S.X₂ n)) :
-    Subsingleton (Ext T S.X₃ n) := by
+    (h₁ : Subsingleton (Abelian.Ext T S.X₁ (n + 1))) (h₂ : Subsingleton (Abelian.Ext T S.X₂ n)) :
+    Subsingleton (Abelian.Ext T S.X₃ n) := by
   refine subsingleton_of_forall_eq 0 fun e => ?_
   obtain ⟨y, hy⟩ := Ext.covariant_sequence_exact₃ T hS e rfl (h₁.elim _ _)
   rw [← hy, h₂.elim y 0, Ext.zero_comp]
@@ -71,7 +73,7 @@ private lemma subsingleton_ext_X₃_of_shortExact {A : Type*} [Category A] [Abel
 out of its source into the kernel vanishes. -/
 private lemma exists_lift_of_shortExact' {A : Type*} [Category A] [Abelian A] [HasExt A]
     (T : A) {S : ShortComplex A} (hS : S.ShortExact)
-    (h₁ : Subsingleton (Ext T S.X₁ 1)) (φ : T ⟶ S.X₃) :
+    (h₁ : Subsingleton (Abelian.Ext T S.X₁ 1)) (φ : T ⟶ S.X₃) :
     ∃ ψ : T ⟶ S.X₂, ψ ≫ S.g = φ := by
   obtain ⟨y, hy⟩ := Ext.covariant_sequence_exact₃ T hS (Ext.mk₀ φ) (zero_add 1) (h₁.elim _ _)
   obtain ⟨ψ, rfl⟩ := (Ext.mk₀_bijective T S.X₂).2 y
@@ -85,7 +87,7 @@ private lemma exists_shortExact_of_injective {A : Type*} [Category A] [Abelian A
   ⟨ShortComplex.mk (Injective.ι M) (cokernel.π (Injective.ι M)) (cokernel.condition _),
     { exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _) }, inferInstance, rfl⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An injective `𝒪_X`-module has totally acyclic underlying abelian sheaf.** -/
 theorem isTotallyAcyclic_toSheaf_of_injective_of_modulePushforwardId (X : AlgebraicSpaces B S hS)
@@ -119,16 +121,16 @@ theorem epi_modulePushforward_map_of_isTotallyAcyclic (f : X ⟶ Y)
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
   have hAb : (T.map Ab).ShortExact := hT.map_of_exact Ab
   let K : Sheaf J (Type u) := (sheafCompose J (forget AddCommGrpCat.{u})).obj (Ab.obj T.X₃)
-  let adj := Presheaf.freeAbelianSheafAdj.{u} J
-  let a : (Presheaf.freeAbelianSheaf J).obj K.obj ⟶ Ab.obj T.X₃ :=
+  let adj := CategoryTheory.Presheaf.freeAbelianSheafAdj.{u} J
+  let a : (CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj ⟶ Ab.obj T.X₃ :=
     (adj.homEquiv K.obj (Ab.obj T.X₃)).symm (𝟙 K.obj)
-  obtain ⟨b, hb⟩ := exists_lift_of_shortExact' ((Presheaf.freeAbelianSheaf J).obj K.obj) hAb
+  obtain ⟨b, hb⟩ := exists_lift_of_shortExact' ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj K.obj) hAb
     (h₁ K 1 le_rfl) a
   let s : SplitEpi ((sheafCompose J (forget AddCommGrpCat.{u})).map (Ab.map T.g)) := by
     refine ⟨⟨adj.homEquiv K.obj (Ab.obj T.X₂) b⟩, ?_⟩
     apply Sheaf.hom_ext
     change adj.homEquiv K.obj (Ab.obj T.X₂) b ≫
-        (sheafToPresheaf J AddCommGrpCat.{u} ⋙ Presheaf.forgetAbelian).map (Ab.map T.g) =
+        (sheafToPresheaf J AddCommGrpCat.{u} ⋙ CategoryTheory.Presheaf.forgetAbelian).map (Ab.map T.g) =
       𝟙 K.obj
     rw [← adj.homEquiv_naturality_right]
     change adj.homEquiv K.obj (Ab.obj T.X₃) (b ≫ (T.map Ab).g) = 𝟙 K.obj
@@ -238,7 +240,7 @@ def rightDerivedModulePushforwardCompIsoOfAcyclic {U : AlgebraicSpaces B S hS} (
   have := modulePushforward_additive B S hS g
   have := modulePushforward_additive B S hS f
   have := modulePushforward_additive B S hS (g ≫ f)
-  (Functor.rightDerivedIsoOfNatIso (modulePushforwardCompIso B S hS g f).symm n).app H ≪≫
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso (modulePushforwardCompIso B S hS g f).symm n).app H ≪≫
     Stacks.RightDerivedComp.objIsoOfAcyclicImage (modulePushforward B S hS g)
       (modulePushforward B S hS f) hH
       (isZero_rightDerived_modulePushforward_modulePushforward_of_injective B S hS g f) n
@@ -246,3 +248,4 @@ def rightDerivedModulePushforwardCompIsoOfAcyclic {U : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

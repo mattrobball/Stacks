@@ -65,38 +65,40 @@ formalized as `AlgebraicGeometry.syntomic_of_lci_fibers`.
 * [Stacks Project, Tag 0DWG](https://stacks.math.columbia.edu/tag/0DWG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The spectrum of a residue field of a scheme is a Gorenstein scheme: it is covered by the
 single affine open `⊤`, whose ring of sections is a field and hence a regular ring, so the
 scheme is regular and Stacks 0DWG applies. -/
-public theorem isGorenstein_Spec_residueField (S : Scheme.{u}) (s : S) :
-    IsGorenstein (Spec (S.residueField s)) := by
-  refine isGorenstein_of_isRegular _ fun _ => ⟨⟨⊤, isAffineOpen_top _⟩, trivial, ?_⟩
+public theorem isGorenstein_Spec_residueField (S : AlgebraicGeometry.Scheme.{u}) (s : S) :
+    IsGorenstein (AlgebraicGeometry.Spec (S.residueField s)) := by
+  refine isGorenstein_of_isRegular _ fun _ => ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, trivial, ?_⟩
   exact IsRegularRing.of_ringEquiv
-    (Scheme.ΓSpecIso (S.residueField s)).symm.commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (S.residueField s)).symm.commRingCatIsoToRingEquiv
 
 /-- Every fibre of a syntomic morphism is locally Noetherian: a syntomic morphism is locally of
 finite presentation, so the fibre is locally of finite type over the residue field of its base
 point. -/
-public theorem isLocallyNoetherian_fiber_of_syntomic {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : Syntomic f) (s : S) : IsLocallyNoetherian (f.fiber s) := by
-  let : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
-    locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
+public theorem isLocallyNoetherian_fiber_of_syntomic {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (hf : Syntomic f) (s : S) : AlgebraicGeometry.IsLocallyNoetherian (f.fiber s) := by
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hf
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
+    AlgebraicGeometry.locallyOfFiniteType_isStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f (S.fromSpecResidueField s)) inferInstance
-  exact LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField s)
 
 /-- Every fibre of a syntomic morphism is a Gorenstein scheme: the fibre is syntomic over the
 residue field of its base point, hence a local complete intersection morphism over a Gorenstein
 scheme. -/
-public theorem isGorenstein_fiber_of_syntomic {X S : Scheme.{u}} {f : X ⟶ S} (hf : Syntomic f)
+public theorem isGorenstein_fiber_of_syntomic {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hf : Syntomic f)
     (s : S) : IsGorenstein (f.fiber s) := by
   have hfs : Syntomic (f.fiberToSpecResidueField s) :=
     syntomic_isStableUnderBaseChange.of_isPullback
@@ -107,9 +109,9 @@ public theorem isGorenstein_fiber_of_syntomic {X S : Scheme.{u}} {f : X ⟶ S} (
 
 /-- **Stacks 0C15.** A syntomic morphism of schemes is a Gorenstein morphism. -/
 @[stacks 0C15 "a syntomic morphism is Gorenstein"]
-public theorem isGorenstein_of_syntomic {X S : Scheme.{u}} (f : X ⟶ S) (hf : Syntomic f) :
-    f.IsGorenstein (isLocallyNoetherian_fiber_of_syntomic hf) := by
-  let : Flat f := flat hf
+public theorem isGorenstein_of_syntomic {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hf : Syntomic f) :
+    (AlgebraicGeometry.Scheme.Hom.IsGorenstein f (isLocallyNoetherian_fiber_of_syntomic hf)) := by
+  let : AlgebraicGeometry.Flat f := flat hf
   exact Scheme.Hom.isGorensteinAt_of_flat_of_isGorenstein_fiber f
     (isLocallyNoetherian_fiber_of_syntomic hf) (isGorenstein_fiber_of_syntomic hf)
 
@@ -117,12 +119,13 @@ public theorem isGorenstein_of_syntomic {X S : Scheme.{u}} (f : X ⟶ S) (hf : S
 morphism; this is the second formulation of the lemma, equivalent to the first by Stacks
 069K. -/
 @[stacks 0C15 "a flat local complete intersection morphism is Gorenstein"]
-public theorem isGorenstein_of_flat_of_isLocalCompleteIntersectionMorphism {X S : Scheme.{u}}
-    (f : X ⟶ S) (hflat : Flat f) (hlci : IsLocalCompleteIntersectionMorphism f) :
-    f.IsGorenstein (isLocallyNoetherian_fiber_of_syntomic
-      (syntomic_of_flat_of_isLocalCompleteIntersectionMorphism hflat hlci)) :=
+public theorem isGorenstein_of_flat_of_isLocalCompleteIntersectionMorphism {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (hflat : AlgebraicGeometry.Flat f) (hlci : IsLocalCompleteIntersectionMorphism f) :
+    (AlgebraicGeometry.Scheme.Hom.IsGorenstein f (isLocallyNoetherian_fiber_of_syntomic
+      (syntomic_of_flat_of_isLocalCompleteIntersectionMorphism hflat hlci))) :=
   isGorenstein_of_syntomic f (syntomic_of_flat_of_isLocalCompleteIntersectionMorphism hflat hlci)
 
 end AlgebraicGeometry
 
 end
+end Stacks

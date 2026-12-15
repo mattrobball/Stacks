@@ -83,11 +83,13 @@ statements downstream, not a clause of either tag's statement.
 * [Stacks Project, Tag 0FNG](https://stacks.math.columbia.edu/tag/0FNG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite _root_.CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -193,3 +195,4 @@ theorem structureSheafHomIso_inv_comp_sheafHomTensorCurryIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

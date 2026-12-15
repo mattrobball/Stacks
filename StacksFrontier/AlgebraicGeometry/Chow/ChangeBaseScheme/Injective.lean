@@ -88,21 +88,21 @@ the base change of the reduced closure of `x`, a scheme of delta-dimension `k`. 
 private theorem exists_flatPullbackWeight_ne_zero_of_eq (B : FlatBaseChangeSituation.{u})
     {X : Scheme.{u}} (f : X ⟶ B.base.S) [LocallyOfFiniteType f] (k : ℤ)
     (x : X) (hx : relativeDimension B.base.dimensionFunction f x = k)
-    (w : (pullback f B.g : Scheme.{u})) (hw : (pullback.fst f B.g).base w = x) :
-    ∃ y : (pullback f B.g : Scheme.{u}), (pullback.fst f B.g).base y = x ∧
+    (w : (Limits.pullback f B.g : Scheme.{u})) (hw : (pullback.fst f B.g).base w = x) :
+    ∃ y : (Limits.pullback f B.g : Scheme.{u}), (pullback.fst f B.g).base y = x ∧
       flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g) (k + B.c) y
         ≠ 0 := by
   classical
-  set q : (pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g with hq
+  set q : (Limits.pullback f B.g : Scheme.{u}) ⟶ X := pullback.fst f B.g with hq
   set I := Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({x} : Set X)) with hI
-  have : IsIntegral I.subscheme :=
-    Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
+  have : AlgebraicGeometry.IsIntegral I.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure x
   obtain ⟨ξ, -, hξ⟩ := exists_comap_genericPoint_over q x w hw
   refine ⟨(I.comap q).subschemeι.base ξ.val, hξ, ?_⟩
-  set Z : Scheme.{u} := pullback (I.subschemeι ≫ f) B.g with hZ
+  set Z : Scheme.{u} := Limits.pullback (I.subschemeι ≫ f) B.g with hZ
   set e : (I.comap q).subscheme ≅ Z := I.comapIso q ≪≫ pullbackSymmetry _ _ ≪≫
     pullbackRightPullbackFstIso f B.g I.subschemeι with he
-  set j : Z ⟶ (pullback f B.g : Scheme.{u}) := e.inv ≫ (I.comap q).subschemeι with hj
+  set j : Z ⟶ (Limits.pullback f B.g : Scheme.{u}) := e.inv ≫ (I.comap q).subschemeι with hj
   have : IsClosedImmersion j := by rw [hj]; infer_instance
   have hjsnd : j ≫ pullback.snd f B.g = pullback.snd (I.subschemeι ≫ f) B.g := by
     simp only [hj, he, Iso.trans_inv, Category.assoc,

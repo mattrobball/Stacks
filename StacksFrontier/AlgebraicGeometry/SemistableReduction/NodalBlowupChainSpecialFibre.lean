@@ -55,7 +55,7 @@ attribute [local instance 2000] HasDerivedCategory.standard
 
 /-- The fibres of an at-worst-nodal morphism of relative dimension one are reduced. -/
 theorem isReduced_fiber_of_isAtWorstNodal {X S : Scheme.{u}} (q : X ⟶ S)
-    (hq : IsAtWorstNodalOfRelativeDimensionOne q) (s : S) : IsReduced (q.fiber s) := by
+    (hq : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) (s : S) : AlgebraicGeometry.IsReduced (q.fiber s) := by
   obtain ⟨-, hlfp, h⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff q).mpr hq
   have : LocallyOfFinitePresentation q := hlfp
   by_cases hne : Nonempty (q.fiber s)
@@ -69,7 +69,7 @@ theorem isReduced_fiber_of_isAtWorstNodal {X S : Scheme.{u}} (q : X ⟶ S)
 /-- The fibres of an at-worst-nodal morphism of relative dimension one have dimension at most
 one. -/
 theorem topologicalKrullDim_fiber_le_one_of_isAtWorstNodal {X S : Scheme.{u}} (q : X ⟶ S)
-    (hq : IsAtWorstNodalOfRelativeDimensionOne q) (s : S) :
+    (hq : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne q) (s : S) :
     topologicalKrullDim (q.fiber s) ≤ ((1 : ℕ) : WithBot ℕ∞) := by
   obtain ⟨-, -, h⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff q).mpr hq
   by_cases hne : Nonempty (q.fiber s)
@@ -117,7 +117,7 @@ blowups in singular closed points. Then `W` is regular away from its special fib
 `𝒪_X = h_*𝒪_W`, and for every cartesian square `Wₛ ⟶ W`, `hₛ : Wₛ ⟶ Xₛ` over `h` and
 `Xₛ ⟶ X`, `𝒪_{Xₛ} = hₛ,*𝒪_{Wₛ}` and `Rⁱhₛ,*𝒪_{Wₛ} = 0` for `i > 0`. -/
 theorem NodalBlowupChain.specialFibre {X : Scheme.{u}} [CompactSpace X]
-    {f : X ⟶ Spec (.of R)} (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    {f : X ⟶ Spec (.of R)} (hf : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne f)
     (hgen : ∀ y : X, ¬ IsRegularLocalRing (X.presheaf.stalk y) → f.base y = closedPoint R)
     {Xs : Scheme.{u}} {jX : Xs ⟶ X}
     {gX : Xs ⟶ Spec ((Spec (.of R)).residueField (closedPoint R))}
@@ -129,7 +129,7 @@ theorem NodalBlowupChain.specialFibre {X : Scheme.{u}} [CompactSpace X]
       IsIso (SheafOfModules.unitToPushforwardObjUnit hs.toRingCatSheafHom) ∧
       ∀ i : ℕ, 0 < i → IsZero (((Scheme.Modules.pushforward hs).rightDerived i).obj
         (SheafOfModules.unit Ws.ringCatSheaf)) := by
-  have hlfp : LocallyOfFinitePresentation f := locallyOfFinitePresentation hf.1.1
+  have hlfp : LocallyOfFinitePresentation f := AlgebraicGeometry.locallyOfFinitePresentation hf.1.1
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : QuasiCompact jX := MorphismProperty.of_isPullback hXs.flip inferInstance
   have : CompactSpace Xs := QuasiCompact.compactSpace_of_compactSpace jX
@@ -143,21 +143,21 @@ theorem NodalBlowupChain.specialFibre {X : Scheme.{u}} [CompactSpace X]
       isZero_rightDerived_of_isIso hs⟩
   | @step W h hh w hw hsing hnodal ih =>
     obtain ⟨hgenW, hOW, hsW⟩ := ih
-    have hfW : IsAtWorstNodalOfRelativeDimensionOne (h ≫ f) :=
+    have hfW : AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne (h ≫ f) :=
       hh.isAtWorstNodalOfRelativeDimensionOne hf
-    have : LocallyOfFinitePresentation (h ≫ f) := locallyOfFinitePresentation hfW.1.1
+    have : LocallyOfFinitePresentation (h ≫ f) := AlgebraicGeometry.locallyOfFinitePresentation hfW.1.1
     have : IsLocallyNoetherian W := LocallyOfFiniteType.isLocallyNoetherian (h ≫ f)
     have : IsProper h := hh.isProper
     have : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace h
     set I := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
-    set b := blowUpToBase I
+    set b := AlgebraicGeometry.blowUpToBase I
     obtain ⟨n, ⟨c⟩⟩ := nonempty_nodalChartAt_of_not_isRegularLocalRing (h ≫ f) hfW hgenW w hsing
     have hn := c.two_le_of_not_isRegularLocalRing hsing
-    have hR : ∀ q : ℕ, 0 < q → IsZero (((Scheme.Modules.pushforward b).rightDerivedPlus q).obj
-        (SheafOfModules.unit (blowUp I).ringCatSheaf)) := fun q hq =>
+    have hR : ∀ q : ℕ, 0 < q → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward b) q)).obj
+        (SheafOfModules.unit (AlgebraicGeometry.blowUp I).ringCatSheaf)) := fun q hq =>
       isZero_rightDerivedPlus_pushforward_blowUp_of_nodalChartAt hw c hn q hq
-    have : Flat (h ≫ f) := flat hfW.1.1
-    have : Flat (b ≫ h ≫ f) := flat hnodal.1.1
+    have : Flat (h ≫ f) := AlgebraicGeometry.flat hfW.1.1
+    have : Flat (b ≫ h ≫ f) := AlgebraicGeometry.flat hnodal.1.1
     have hred := isReduced_fiber_of_isAtWorstNodal (h ≫ f) hfW (closedPoint R)
     have hpw : (h ≫ f) w = closedPoint R := hgenW w hsing
     have hOb : IsIso (SheafOfModules.unitToPushforwardObjUnit b.toRingCatSheafHom) :=
@@ -173,20 +173,20 @@ theorem NodalBlowupChain.specialFibre {X : Scheme.{u}} [CompactSpace X]
       · exact hgenW _ (by rwa [← isRegularLocalRing_stalk_blowUp_iff_of_ne hw y hyx])
     · let t := IsPullback.of_hasPullback h jX
       obtain ⟨hOs, hRs⟩ := hsW t
-      let l : Ws' ⟶ pullback h jX := pullback.lift (g' ≫ b) hs' (by
+      let l : Ws' ⟶ Limits.pullback h jX := pullback.lift (g' ≫ b) hs' (by
         rw [Category.assoc, sq'.w])
       have hl : l ≫ pullback.snd h jX = hs' := pullback.lift_snd _ _ _
       have sqb : IsPullback g' l b (pullback.fst h jX) :=
         IsPullback.of_bot (by rw [hl]; exact sq') (pullback.lift_fst _ _ _).symm t
       have hfib : IsPullback (pullback.fst h jX) (pullback.snd h jX ≫ gX) (h ≫ f)
           ((Spec (.of R)).fromSpecResidueField (closedPoint R)) := t.paste_vert hXs
-      have : IsReduced (pullback h jX) :=
+      have : AlgebraicGeometry.IsReduced (Limits.pullback h jX) :=
         @isReduced_of_isOpenImmersion _ _ hfib.isoPullback.hom _ hred
       have : Surjective l := MorphismProperty.of_isPullback sqb inferInstance
       have : IsProper l := MorphismProperty.of_isPullback sqb inferInstance
       have : IsProper (pullback.snd h jX) :=
         MorphismProperty.of_isPullback t inferInstance
-      have : CompactSpace (pullback h jX : Scheme.{u}) :=
+      have : CompactSpace (Limits.pullback h jX : Scheme.{u}) :=
         QuasiCompact.compactSpace_of_compactSpace (pullback.snd h jX)
       have hdim : ∀ y, topologicalKrullDim (b.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) := fun y =>
         (Stacks.AlgebraicGeometry.TopDegreeBaseChange.topologicalKrullDim_fiber_le_fiber_comp
@@ -198,7 +198,7 @@ theorem NodalBlowupChain.specialFibre {X : Scheme.{u}} [CompactSpace X]
       have hOl :=
         Stacks.AlgebraicGeometry.TopDegreeBaseChange.isIso_unitToPushforwardObjUnit_of_isPullback
           b sqb hdim hR1 (h0 := by
-            have : IsIso (Scheme.Modules.unitToPushforwardUnit b) := hOb
+            have : IsIso (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit b) := hOb
             infer_instance)
       have hRl :=
         Stacks.AlgebraicGeometry.TopDegreeBaseChange.isZero_rightDerived_of_isPullback

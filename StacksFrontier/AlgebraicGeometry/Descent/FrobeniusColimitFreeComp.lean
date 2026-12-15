@@ -60,24 +60,26 @@ hypothesis on one fixed morphism and the same expression does not elaborate.
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 /-- **Transporting the unit identification along an equality of morphisms of Frobenius-colimit
 sheaves.** Both morphisms are parameters and the equality is a hypothesis, so that the transport
 can be substituted away. -/
-theorem eqToHom_comp_pullbackObjUnitToUnit_frobeniusColimit {X Z : Scheme.{u}} (g : X ⟶ Z)
+theorem eqToHom_comp_pullbackObjUnitToUnit_frobeniusColimit {X Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Z)
     (hX : IsInCharacteristic X p) (hZ : IsInCharacteristic Z p)
     {χ χ' : frobeniusColimitRingSheaf Z p hZ ⟶
-      (g.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX)} (h : χ = χ') :
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).obj (frobeniusColimitRingSheaf X p hX)} (h : χ = χ') :
     (eqToIso (congrArg (fun m => _root_.SheafOfModules.pullback.{u} m) h)).hom.app
         (_root_.SheafOfModules.unit (frobeniusColimitRingSheaf Z p hZ)) ≫
       _root_.SheafOfModules.pullbackObjUnitToUnit χ' =
@@ -87,16 +89,16 @@ theorem eqToHom_comp_pullbackObjUnitToUnit_frobeniusColimit {X Z : Scheme.{u}} (
 
 /-- **The composition comparison of the transition functors is compatible with the unit
 identifications.** -/
-theorem frobeniusColimitPullbackCompOfEq_unit {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem frobeniusColimitPullbackCompOfEq_unit {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p)
     (a : frobeniusColimitRingSheaf Z p hZ ⟶
-      (g.ringSheafPushforward).obj (frobeniusColimitRingSheaf Y p hY))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).obj (frobeniusColimitRingSheaf Y p hY))
     (b : frobeniusColimitRingSheaf Y p hY ⟶
-      (f.ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward f)).obj (frobeniusColimitRingSheaf X p hX))
     (c : frobeniusColimitRingSheaf Z p hZ ⟶
-      ((f ≫ g).ringSheafPushforward).obj (frobeniusColimitRingSheaf X p hX))
-    (hc : c = a ≫ (g.ringSheafPushforward).map b) :
+      ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward (f ≫ g))).obj (frobeniusColimitRingSheaf X p hX))
+    (hc : c = a ≫ ((AlgebraicGeometry.Scheme.Hom.ringSheafPushforward g)).map b) :
     (frobeniusColimitPullbackCompOfEq p f g hX hY hZ a b c hc).hom.app
           (_root_.SheafOfModules.unit (frobeniusColimitRingSheaf Z p hZ)) ≫
         _root_.SheafOfModules.pullbackObjUnitToUnit c =
@@ -110,7 +112,7 @@ theorem frobeniusColimitPullbackCompOfEq_unit {X Y Z : Scheme.{u}} (f : X ⟶ Y)
 /-- **The composition comparison of the transition functors at the canonical morphisms is
 compatible with the free identifications.** The free statement is deduced from the unit statement
 by `Stacks.SheafOfModules.free_comp_pullbackObjFreeIso_hom_of_unit` rather than proved again. -/
-theorem frobeniusColimitPullbackComp_free {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem frobeniusColimitPullbackComp_free {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p) (I : Type u) :
     (frobeniusColimitPullbackComp p f g hX hY hZ).hom.app
@@ -133,7 +135,7 @@ theorem frobeniusColimitPullbackComp_free {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g 
 /-- **Transporting the free identification along an equality of morphisms of schemes.** Both
 morphisms are parameters and the equality is a hypothesis, so that the transport the square
 comparison carries along the square's commutativity can be substituted away. -/
-theorem eqToHom_comp_pullbackObjFreeIso_hom_frobeniusColimit {E X : Scheme.{u}}
+theorem eqToHom_comp_pullbackObjFreeIso_hom_frobeniusColimit {E X : AlgebraicGeometry.Scheme.{u}}
     {w w' : E ⟶ X} (hE : IsInCharacteristic E p) (hX : IsInCharacteristic X p)
     (h : w = w') (I : Type u) :
     (eqToIso (congrArg (fun m : E ⟶ X => _root_.SheafOfModules.pullback.{u}
@@ -148,7 +150,7 @@ theorem eqToHom_comp_pullbackObjFreeIso_hom_frobeniusColimit {E X : Scheme.{u}}
 
 /-- The transport of the transition functors along an equality of morphisms of schemes, read on
 the underlying sheaves of modules. -/
-theorem eqToIso_frobeniusColimitVectorBundlesPullback_hom_app_hom {E X : Scheme.{u}}
+theorem eqToIso_frobeniusColimitVectorBundlesPullback_hom_app_hom {E X : AlgebraicGeometry.Scheme.{u}}
     {w w' : E ⟶ X} (hE : IsInCharacteristic E p) (hX : IsInCharacteristic X p)
     (h : w = w') (M : frobeniusColimitVectorBundles X p hX) :
     ((eqToIso (congrArg (fun m : E ⟶ X =>
@@ -160,14 +162,14 @@ theorem eqToIso_frobeniusColimitVectorBundlesPullback_hom_app_hom {E X : Scheme.
 
 /-- The composition comparison of the transition functors on finite locally free modules, read on
 the underlying sheaves of modules. -/
-theorem frobeniusColimitVectorBundlesPullbackComp_hom_app_hom {X Y Z : Scheme.{u}}
+theorem frobeniusColimitVectorBundlesPullbackComp_hom_app_hom {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p) (M : frobeniusColimitVectorBundles Z p hZ) :
     ((frobeniusColimitVectorBundlesPullbackComp p f g hX hY hZ).hom.app M).hom =
       (frobeniusColimitPullbackComp p f g hX hY hZ).hom.app M.obj := rfl
 
 /-- The inverse of the composition comparison, read on the underlying sheaves of modules. -/
-theorem frobeniusColimitVectorBundlesPullbackComp_inv_app_hom {X Y Z : Scheme.{u}}
+theorem frobeniusColimitVectorBundlesPullbackComp_inv_app_hom {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p)
     (hZ : IsInCharacteristic Z p) (M : frobeniusColimitVectorBundles Z p hZ) :
     ((frobeniusColimitVectorBundlesPullbackComp p f g hX hY hZ).inv.app M).hom =
@@ -175,7 +177,7 @@ theorem frobeniusColimitVectorBundlesPullbackComp_inv_app_hom {X Y Z : Scheme.{u
 
 section Square
 
-variable {X X' Z E : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
 
@@ -289,3 +291,4 @@ end Square
 end AlgebraicGeometry
 
 end
+end Stacks

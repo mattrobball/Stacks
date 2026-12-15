@@ -63,8 +63,8 @@ and `(a_i) ↦ ∑ ξ_i ∪ f^*a_i` is bijective in every degree.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -72,7 +72,7 @@ attribute [local instance high]
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules (dgaCohomology)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (dgaCohomology)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwardComparisonQ)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
@@ -80,7 +80,7 @@ open scoped CategoryTheory.Prod Stacks.StandardDerivedModel
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePushforward
+attribute [local implicit_reducible] Stacks.structureSheafRing Stacks.StacksDraft.KFlat.modulePushforward
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.HodgeWeil
@@ -89,7 +89,7 @@ namespace Stacks.HodgeWeil
 
 section ClassMorphismSquare
 
-open AlgebraicGeometry.SheafOfModules (baseRingedSpace baseSite dgaCohomology
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (baseRingedSpace baseSite dgaCohomology
   dgaUnitHom dgaClassMorphism dgaShiftHomologyIso structureSheafEval)
 
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
@@ -99,21 +99,21 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
 variable {X X' : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier}
   {A' : TopCat.Sheaf CommRingCat.{u} X'.carrier}
   (h : baseRingedSpace A' ⟶ baseRingedSpace A)
-  {𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+  {𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u}
     (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)}
-  {𝒜' : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+  {𝒜' : SheafOfModules.DifferentialGradedAlgebra.{u, u}
     (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A')}
   (d : 𝒜.complex ⟶ (pushforwardComplex h).obj 𝒜'.complex)
 
 /-- The unit `A ⟶ 𝒜` carries the global section `1` of `A` to the global section `1` of `𝒜`. -/
 private theorem unitComplexRingHom_f_app_unitSection
-    (𝒜 : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u}
+    (𝒜 : SheafOfModules.DifferentialGradedAlgebra.{u, u}
       (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) :
-    ((_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+    ((SheafOfModules.DifferentialGradedModule.unitComplexRingHom
       (X := baseSite A) 𝒜).f 0).val.app (op ⊤)
         (Stacks.Cohomology.DerivedGlobalCupProduct.unitSection (baseRingedSpace A) 0) =
       𝒜.one.eval (op ⊤) := by
-  have h₁ := _root_.SheafOfModules.DifferentialGradedAlgebra.unitAlgebraHomF_app_zero 𝒜 (op ⊤)
+  have h₁ := SheafOfModules.DifferentialGradedAlgebra.unitAlgebraHomF_app_zero 𝒜 (op ⊤)
     (Stacks.Cohomology.DerivedGlobalCupProduct.unitSection (baseRingedSpace A) 0)
   have h₂ := Stacks.Cohomology.DerivedGlobalCupProduct.singleObjXSelf_hom_unitSection
     (X := baseRingedSpace A) 0
@@ -125,11 +125,11 @@ global section `1` of `𝒜` to `1`, then `d` composed with the unit `A ⟶ 𝒜
 `A ⟶ h_*A'` followed by the direct image of the unit `A' ⟶ 𝒜'`. -/
 theorem unitComplexRingHom_comp_eq_of_one
     (hone : ((d.f 0).val.app (op ⊤)) (𝒜.one.eval (op ⊤)) = 𝒜'.one.eval (op ⊤)) :
-    Eq (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+    Eq (SheafOfModules.DifferentialGradedModule.unitComplexRingHom
         (X := baseSite A) 𝒜 ≫ d)
       (Stacks.Cohomology.UnitClassPullback.unitToPushforward h 0 ≫
         (pushforwardComplex h).map
-          (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+          (SheafOfModules.DifferentialGradedModule.unitComplexRingHom
             (X := baseSite A') 𝒜')) := by
   refine Stacks.Cohomology.DerivedGlobalCupProduct.unitComplex_hom_ext
     (X := baseRingedSpace A) _ _ ?_
@@ -141,7 +141,7 @@ theorem unitComplexRingHom_comp_eq_of_one
   have e₃ := unitComplexRingHom_f_app_unitSection 𝒜'
   refine (congrArg (fun z => ((d.f 0).val.app (op ⊤)) z) e₁).trans ?_
   refine Eq.trans ?_ (congrArg (fun z =>
-      ((_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom
+      ((SheafOfModules.DifferentialGradedModule.unitComplexRingHom
         (X := baseSite A') 𝒜').f 0).val.app (op ⊤) z) e₂).symm
   exact hone.trans e₃.symm
 
@@ -157,7 +157,7 @@ theorem dgaUnitHom_comp_comparisonQ_eq_of_one
   have h₁ := congrArg DerivedCategory.Q.map (unitComplexRingHom_comp_eq_of_one h d hone)
   have h₂ :=
     Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces.pushforwardComparisonQ_naturality
-    h (_root_.SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A') 𝒜')
+    h (SheafOfModules.DifferentialGradedModule.unitComplexRingHom (X := baseSite A') 𝒜')
   have h₃ := (DerivedCategory.Q.map_comp _ _).symm.trans (h₁.trans (DerivedCategory.Q.map_comp _ _))
   have h₄ := congrArg (DerivedCategory.Q.map
     (Stacks.Cohomology.UnitClassPullback.unitToPushforward h 0) ≫ ·) h₂
@@ -262,7 +262,7 @@ theorem isIso_derivedSectionsOverOpen_map_comparisonQ_of_isIso_app
     (U : Opens X.carrier) (hU : (U : Set X.carrier) ⊆ Set.range h.hom.base) :
     IsIso ((Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen X U).map
       (DerivedCategory.Q.map d ≫ pushforwardComparisonQ h N)) := by
-  let adj := Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
+  let adj := CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction h)
     (ComplexShape.up ℤ)
   let d' := (adj.homEquiv _ _).symm d
   have hdd : d = adj.unit.app M ≫
@@ -314,19 +314,19 @@ def hodgeComparisonQ :
     hodgeObject p ⟶ (derivedPushforward (inverseImageBaseMap ι p' p h₀ w)).obj (hodgeObject p') :=
   DerivedCategory.Q.map (hodgeDgaPushforward ι p' p h₀ w) ≫
     pushforwardComparisonQ (inverseImageBaseMap ι p' p h₀ w)
-      (hodgeDGA (Scheme.Hom.deRhamAlgebras p')).complex
+      (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')).complex
 
 /-- The pullback `H^m(X, ℋ_{X/S}) ⟶ H^m(X', ℋ_{X'/S'})` of a commutative square, along the
 canonical map of Hodge complexes. -/
-abbrev hodgePullbackSquare (m : ℤ) (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras p)) m) :
-    dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras p')) m :=
+abbrev hodgePullbackSquare (m : ℤ) (ξ : dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) m) :
+    dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p')) m :=
   (cohomologyPullback (inverseImageBaseMap ι p' p h₀ w) (hodgeDgaPushforward ι p' p h₀ w) m).hom ξ
 
 /-- **The formation of `ξ'` commutes with pullback along a commutative square**, for Hodge
 cohomology (Remark 0FU7): for `ξ ∈ H^n(X, ℋ_{X/S})`, the canonical map
 `c : ℋ_{X/S} ⟶ Rh_*ℋ_{X'/S'}` satisfies `c ≫ Rh_*((ι^*ξ)') = ξ' ≫ c[n]`. -/
 theorem hodgeComparisonQ_comp_hodgeClassMorphism (n : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras p)) n) :
+    (ξ : dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) n) :
     hodgeComparisonQ ι p' p h₀ w ≫ (derivedPushforward (inverseImageBaseMap ι p' p h₀ w)).map
         (hodgeClassMorphism p' n (hodgePullbackSquare ι p' p h₀ w n ξ)) =
       hodgeClassMorphism p n ξ ≫ (hodgeComparisonQ ι p' p h₀ w)⟦n⟧' ≫
@@ -385,12 +385,12 @@ theorem hodgeComparisonQ_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
   subst hc ht
   by_cases hn : 0 ≤ n
   · obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-    let x' : Γ(Scheme.Hom.relativeDifferentialForms s (q : ℤ), V.unop) :=
+    let x' : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms s (q : ℤ), V.unop) :=
       cast (congrArg (fun M : _root_.SheafOfModules.{u}
         (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf
           ((TopCat.Sheaf.pullback CommRingCat.{u} s.base).obj S.sheaf)) =>
             (M.val.obj V : Type u))
-        (hodgeComplexInt_X_of_nonneg (Scheme.Hom.deRhamAlgebras s) (q : ℤ)
+        (hodgeComplexInt_X_of_nonneg (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras s) (q : ℤ)
           (Int.natCast_nonneg q))) x
     have hx : HEq x x' := (cast_heq _ x).symm
     have hL := hodgeDgaPushforward_f_app_heq (a ≫ b) s'' s (g₂ ≫ g₁) h₃ q q rfl V x x' hx
@@ -400,9 +400,9 @@ theorem hodgeComparisonQ_comp (hc : a ≫ b = c) (ht : g₂ ≫ g₁ = t) :
     have hC := Stacks.Gysin.relativeDifferentialFormsPullback_comp b a s s' s'' g₁ g₂ (g₂ ≫ g₁)
       h₁ h₂ h₃ (q : ℤ) V.unop x'
     exact hL.trans ((heq_of_eq hC).trans hR.symm)
-  · exact heq_of_eq ((hodgeComplexInt_section_eq_zero (Scheme.Hom.deRhamAlgebras s'') n
+  · exact heq_of_eq ((hodgeComplexInt_section_eq_zero (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras s'') n
       (by omega) _ _).trans
-      (hodgeComplexInt_section_eq_zero (Scheme.Hom.deRhamAlgebras s'') n (by omega) _ _).symm)
+      (hodgeComplexInt_section_eq_zero (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras s'') n (by omega) _ _).symm)
 
 end Composite
 
@@ -410,7 +410,7 @@ end Composite
 
 section Restrict
 
-open AlgebraicGeometry.DeRhamLerayHirsch (restrictBase_w restrict_w restrictOuter_w restrictMapX
+open _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch (restrictBase_w restrict_w restrictOuter_w restrictMapX
   restrictMapY restrictMapOuter restrictMapX_comp baseMap_comp_restrictMapY baseMap
   relativeDirectImage cohomologyFunctor)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforwardCompIso)
@@ -421,8 +421,8 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (V : Y.Opens) (W : S.O
 /-- The restriction of a class of `H^m(X, ℋ_{X/S})` to `H^m(f⁻¹V, ℋ_{f⁻¹V/W})`: the pullback
 along the square of open immersions `(f⁻¹V ⟶ X, W ⟶ S)`. -/
 abbrev hodgeRestrictClass (m : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
-    dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW))) m :=
+    (ξ : dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
+    dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW))) m :=
   hodgePullbackSquare (f ⁻¹ᵁ V).ι (f ∣_ V ≫ g.resLE W V hVW) (f ≫ g) W.ι
     (restrict_w f g V W hVW) m ξ
 
@@ -479,7 +479,7 @@ theorem hodgeRestrictComparisonY_comp_hodgeDirectImageMap :
 /-- **`ξ̃` followed by the canonical map of `(f⁻¹V ⟶ X, W ⟶ S)`** is the canonical map of the
 outer square followed by `(ξ|_{f⁻¹V})'`, by Remark 0FU7 for the square. -/
 theorem hodgeClassDirectImageMorphism_comp_hodgeRestrictComparisonX (m : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
+    (ξ : dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
     Eq (hodgeClassDirectImageMorphism f g m ξ ≫
         ((relativeDirectImage f g).map (hodgeRestrictComparisonX f g V W hVW) ≫
           hodgeRestrictCompX f g V W hVW)⟦m⟧' :
@@ -492,7 +492,7 @@ theorem hodgeClassDirectImageMorphism_comp_hodgeRestrictComparisonX (m : ℤ)
         ((derivedPushforward (restrictMapOuter f g V W hVW)).commShiftIso m).hom.app _) := by
   have hstar := hodgeComparisonQ_comp_hodgeClassMorphism (f ⁻¹ᵁ V).ι (f ∣_ V ≫ g.resLE W V hVW)
     (f ≫ g) W.ι (restrict_w f g V W hVW) m ξ
-  have e₁ := comp_map_commShiftIso_hom_app_shift_eq
+  have e₁ := CategoryTheory.comp_map_commShiftIso_hom_app_shift_eq
     (derivedPushforwardCompIso (restrictMapX f g V W hVW) (baseMap f g)).hom
     (hodgeDirectImageMap f g ≫ (relativeDirectImage f g).map
       (hodgeRestrictComparisonX f g V W hVW)) _ rfl m
@@ -504,18 +504,18 @@ theorem hodgeClassDirectImageMorphism_comp_hodgeRestrictComparisonX (m : ℤ)
       (derivedPushforwardCompIso (restrictMapX f g V W hVW) (baseMap f g)).hom.app _) m
     (hodgeClassMorphism (f ∣_ V ≫ g.resLE W V hVW) m (hodgeRestrictClass f g V W hVW m ξ))
   have hDC := hodgeDirectImageMap_comp_hodgeRestrictComparisonX f g V W hVW
-  have hs := map_comp_eq_of_eq_comp_inv (relativeDirectImage f g) _ _ _ _
+  have hs := CategoryTheory.map_comp_eq_of_eq_comp_inv (relativeDirectImage f g) _ _ _ _
     (((derivedPushforward (restrictMapX f g V W hVW)).commShiftIso m).app
       (hodgeObject (f ∣_ V ≫ g.resLE W V hVW))) hstar
   have h'' := Functor.commShiftIso_comp_hom_app (derivedPushforward (restrictMapX f g V W hVW))
     (relativeDirectImage f g) m (hodgeObject (f ∣_ V ≫ g.resLE W V hVW))
-  refine restrict_paste _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  refine CategoryTheory.restrict_paste _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (by simp only [Functor.map_comp]) (Functor.commShiftIso_hom_naturality _ _ _) hs h'' e₁ e₂ hDC
 
 /-- **The canonical map of `(V ⟶ Y, W ⟶ S)` followed by the direct image of the morphism `ξ̃` of
 `f ∣_ V`** is the canonical map of the outer square followed by `(ξ|_{f⁻¹V})'`. -/
 theorem hodgeRestrictComparisonY_comp_hodgeClassDirectImageMorphism (m : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
+    (ξ : dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
     Eq (hodgeRestrictComparisonY g V W hVW ≫ (derivedPushforward (restrictMapY g V W hVW)).map
           (hodgeClassDirectImageMorphism (f ∣_ V) (g.resLE W V hVW) m
             (hodgeRestrictClass f g V W hVW m ξ)) ≫
@@ -528,7 +528,7 @@ theorem hodgeRestrictComparisonY_comp_hodgeClassDirectImageMorphism (m : ℤ)
           (hodgeClassMorphism (f ∣_ V ≫ g.resLE W V hVW) m
             (hodgeRestrictClass f g V W hVW m ξ)) ≫
         ((derivedPushforward (restrictMapOuter f g V W hVW)).commShiftIso m).hom.app _) := by
-  have e₁ := comp_map_commShiftIso_hom_app_shift_eq
+  have e₁ := CategoryTheory.comp_map_commShiftIso_hom_app_shift_eq
     (derivedPushforwardCompIso (baseMap (f ∣_ V) (g.resLE W V hVW)) (restrictMapY g V W hVW)).hom
     (hodgeRestrictComparisonY g V W hVW ≫ (derivedPushforward (restrictMapY g V W hVW)).map
       (hodgeDirectImageMap (f ∣_ V) (g.resLE W V hVW))) _ rfl m
@@ -544,7 +544,7 @@ theorem hodgeRestrictComparisonY_comp_hodgeClassDirectImageMorphism (m : ℤ)
   have h'' := Functor.commShiftIso_comp_hom_app (derivedPushforward (baseMap (f ∣_ V)
     (g.resLE W V hVW))) (derivedPushforward (restrictMapY g V W hVW)) m
     (hodgeObject (f ∣_ V ≫ g.resLE W V hVW))
-  exact restrict_paste₂ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact CategoryTheory.restrict_paste₂ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (by simp only [hodgeClassDirectImageMorphism, Functor.map_comp, Functor.comp_map]) h''
     (Functor.map_comp _ _ _) e₁ e₂ hDC
 
@@ -552,7 +552,7 @@ theorem hodgeRestrictComparisonY_comp_hodgeClassDirectImageMorphism (m : ℤ)
 canonical map of `(V ⟶ Y, W ⟶ S)` followed by the direct image of the corresponding summand of the
 morphism `ξ̃` of `f ∣_ V` for the restricted class. -/
 theorem hodgeClassDirectImageSummand_comp_restrict (m : ℤ)
-    (ξ : dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
+    (ξ : dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) m) :
     hodgeClassDirectImageSummand f g m ξ ≫
         (relativeDirectImage f g).map (hodgeRestrictComparisonX f g V W hVW) ≫
         hodgeRestrictCompX f g V W hVW =
@@ -562,15 +562,15 @@ theorem hodgeClassDirectImageSummand_comp_restrict (m : ℤ)
           (hodgeClassDirectImageSummand (f ∣_ V) (g.resLE W V hVW) m
             (hodgeRestrictClass f g V W hVW m ξ)) ≫
         hodgeRestrictCompY f g V W hVW := by
-  have l2a := shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m
+  have l2a := CategoryTheory.shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m
     (hodgeClassDirectImageMorphism f g m ξ)
     ((relativeDirectImage f g).map (hodgeRestrictComparisonX f g V W hVW) ≫
       hodgeRestrictCompX f g V W hVW)
-  have l3 := shift_comp_shiftFunctorCompIsoId_hom_app_eq_map
+  have l3 := CategoryTheory.shift_comp_shiftFunctorCompIsoId_hom_app_eq_map
     (derivedPushforward (restrictMapY g V W hVW)) m
     (hodgeClassDirectImageMorphism (f ∣_ V) (g.resLE W V hVW) m
       (hodgeRestrictClass f g V W hVW m ξ))
-  have l2b := shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m
+  have l2b := CategoryTheory.shift_map_comp_shiftFunctorCompIsoId_hom_app_comp m
     ((derivedPushforward (restrictMapY g V W hVW)).map
       (hodgeClassDirectImageMorphism (f ∣_ V) (g.resLE W V hVW) m
         (hodgeRestrictClass f g V W hVW m ξ)) ≫
@@ -580,10 +580,10 @@ theorem hodgeClassDirectImageSummand_comp_restrict (m : ℤ)
   have hB := hodgeRestrictComparisonY_comp_hodgeClassDirectImageMorphism f g V W hVW m ξ
   refine (Category.assoc _ _ _).trans (l2a.trans ((congrArg (fun z => z⟦-m⟧' ≫
     (shiftFunctorCompIsoId _ m (-m) (add_neg_cancel m)).hom.app _) (hT.trans hB.symm)).trans ?_))
-  exact summand_paste (shiftFunctor _ (-m)) _ _ _ _ _ _ _ _ _ l3 l2b
+  exact CategoryTheory.summand_paste (shiftFunctor _ (-m)) _ _ _ _ _ _ _ _ _ l3 l2b
 
 variable {N : ℕ} (n : Fin N → ℕ)
-  (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
+  (ξ : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
 
 /-- **The morphism `ξ̃` of `f`, followed by the canonical map of `(f⁻¹V ⟶ X, W ⟶ S)`**, is the
 canonical map of `(V ⟶ Y, W ⟶ S)` followed by the direct image of the morphism `ξ̃` of `f ∣_ V` for
@@ -593,13 +593,13 @@ theorem hodgeLerayHirschMorphism_comp_restrict :
         (relativeDirectImage f g).map (hodgeRestrictComparisonX f g V W hVW) ≫
         hodgeRestrictCompX f g V W hVW =
       biproduct.map (fun i => (hodgeRestrictComparisonY g V W hVW)⟦-(n i : ℤ)⟧') ≫
-        biproductShiftComparison (derivedPushforward (restrictMapY g V W hVW))
+        CategoryTheory.biproductShiftComparison (derivedPushforward (restrictMapY g V W hVW))
           (fun i => -(n i : ℤ)) (hodgeObject (g.resLE W V hVW)) ≫
         (derivedPushforward (restrictMapY g V W hVW)).map
           (hodgeLerayHirschMorphism (f ∣_ V) (g.resLE W V hVW) n
             fun i => hodgeRestrictClass f g V W hVW (n i) (ξ i)) ≫
         hodgeRestrictCompY f g V W hVW :=
-  biproduct_desc_comp_eq (derivedPushforward (restrictMapY g V W hVW)) (fun i => -(n i : ℤ)) _ _ _
+  CategoryTheory.biproduct_desc_comp_eq (derivedPushforward (restrictMapY g V W hVW)) (fun i => -(n i : ℤ)) _ _ _
     _ _ fun i => hodgeClassDirectImageSummand_comp_restrict f g V W hVW (n i) (ξ i)
 
 include hVW in
@@ -637,7 +637,7 @@ theorem bijective_homology_hodgeLerayHirschMorphism_of_restrict
   have hX := isIso_derivedSectionsOverOpen_map_hodgeRestrictComparisonX f g V W hVW
   have h₁ : Function.Bijective (H.map (biproduct.map fun i =>
       (hodgeRestrictComparisonY g V W hVW)⟦-(n i : ℤ)⟧')) := by
-    refine bijective_map_biproduct_map H _ fun i => ?_
+    refine CategoryTheory.bijective_map_biproduct_map H _ fun i => ?_
     have := AlgebraicGeometry.DeRhamLerayHirsch.isIso_derivedSectionsOverOpen_map_shift
       (Z := inverseImageBase g) V _ hY (-(n i : ℤ))
     exact (ConcreteCategory.isIso_iff_bijective _).1 (Functor.map_isIso
@@ -645,7 +645,7 @@ theorem bijective_homology_hodgeLerayHirschMorphism_of_restrict
         (ModuleCat.{u} ((structureSheafRing (inverseImageBase g)).obj.obj (op V))) k)
       ((Stacks.Cohomology.DerivedSectionsLeray.derivedSectionsOverOpen (inverseImageBase g) V).map
         ((hodgeRestrictComparisonY g V W hVW)⟦-(n i : ℤ)⟧')))
-  have h₂ : Function.Bijective (H.map (biproductShiftComparison
+  have h₂ : Function.Bijective (H.map (CategoryTheory.biproductShiftComparison
       (derivedPushforward (restrictMapY g V W hVW)) (fun i => -(n i : ℤ))
         (hodgeObject (g.resLE W V hVW)))) :=
     ConcreteCategory.bijective_of_isIso _
@@ -670,7 +670,7 @@ theorem bijective_homology_hodgeLerayHirschMorphism_of_restrict
       (baseMap f g) V _ k).2 (ConcreteCategory.bijective_of_isIso _)
   have h₆ : Function.Bijective (H.map (hodgeRestrictCompX f g V W hVW)) :=
     ConcreteCategory.bijective_of_isIso _
-  exact bijective_map_of_comp_eq H _ _ _ _ _ _ _
+  exact CategoryTheory.bijective_map_of_comp_eq H _ _ _ _ _ _ _
     (hodgeLerayHirschMorphism_comp_restrict f g V W hVW n ξ) h₅ h₆ h₁ h₂ h₃ h₄
 
 end Restrict
@@ -679,10 +679,10 @@ end Restrict
 
 section Basis
 
-open AlgebraicGeometry.DeRhamLerayHirsch (cohomologyFunctor)
+open _root_.Stacks.AlgebraicGeometry.DeRhamLerayHirsch (cohomologyFunctor)
 
 variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) {N : ℕ} (n : Fin N → ℕ)
-  (ξ : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
+  (ξ : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i : ℤ))
   {𝔅 : Set Y.Opens}
 
 /-- **The Hodge morphism `ξ̃` is an isomorphism if it is so on cohomology over a basis**: let `𝔅`
@@ -707,12 +707,12 @@ let `𝔅` be a basis of the topology of `Y` such that each `V ∈ 𝔅` lies in
 bijective. Then `ξ̃ : ⨁ ℋ_{Y/S}[-n_i] ⟶ Rf_*ℋ_{X/S}` is an isomorphism in `D(Y, g⁻¹𝒪_S)`. -/
 theorem isIso_hodgeLerayHirschMorphism_of_isBasis_of_bijective (h𝔅 : Opens.IsBasis 𝔅)
     (h : ∀ V ∈ 𝔅, ∃ (W : S.Opens) (hVW : V ≤ g ⁻¹ᵁ W), ∀ k, Function.Bijective
-      (fun a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (g.resLE W V hVW)))
+      (fun a : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (g.resLE W V hVW)))
           (k - n i) =>
         ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA
-            (Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW))))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW))))
             (add_sub_cancel (n i : ℤ) k))).hom
-          (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW)))
+          (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW)))
             (n i) (k - n i) (hodgeRestrictClass f g V W hVW (n i) (ξ i))
             (hodgeDgaPullback (f ∣_ V) (g.resLE W V hVW) (k - n i) (a i))))) :
     IsIso (hodgeLerayHirschMorphism f g n ξ) := by
@@ -730,20 +730,20 @@ degree `k` the map
 is bijective. -/
 theorem bijective_sum_dgaCohomologyCup_of_isBasis (h𝔅 : Opens.IsBasis 𝔅)
     (h : ∀ V ∈ 𝔅, ∃ (W : S.Opens) (hVW : V ≤ g ⁻¹ᵁ W), ∀ k, Function.Bijective
-      (fun a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (g.resLE W V hVW)))
+      (fun a : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (g.resLE W V hVW)))
           (k - n i) =>
         ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA
-            (Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW))))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW))))
             (add_sub_cancel (n i : ℤ) k))).hom
-          (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW)))
+          (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ∣_ V ≫ g.resLE W V hVW)))
             (n i) (k - n i) (hodgeRestrictClass f g V W hVW (n i) (ξ i))
             (hodgeDgaPullback (f ∣_ V) (g.resLE W V hVW) (k - n i) (a i)))))
     (k : ℤ) :
     Function.Bijective
-      (fun a : ∀ i, dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
-        ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))))
+      (fun a : ∀ i, dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras g)) (k - n i) =>
+        ∑ i, (eqToHom (congrArg (dgaCohomology (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))
             (add_sub_cancel (n i : ℤ) k))).hom
-          (dgaCohomologyCup (hodgeDGA (Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
+          (dgaCohomologyCup (hodgeDGA (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))) (n i) (k - n i)
             (ξ i) (hodgeDgaPullback f g (k - n i) (a i)))) :=
   have := isIso_hodgeLerayHirschMorphism_of_isBasis_of_bijective f g n ξ h𝔅 h
   bijective_sum_dgaCohomologyCup_of_isIso f g n ξ k

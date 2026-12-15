@@ -36,11 +36,13 @@ lifting problem over `D' ⟶ D` with residue field `l` is reduced to one over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
@@ -114,7 +116,7 @@ end Ring
 
 section Geometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism into `V` all of whose points map to a point `v` of the image of `Z` has
 point-set image in `Z`. -/
@@ -148,12 +150,12 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
     (hvZ : v ∈ Space.pointsToScheme B S hS V '' Z)
     [IsNoetherianRing (S.presheaf.stalk
       (Deformation.Artin.basePoint ((Over.post B.inclusion).obj V) v))]
-    (hk : (Scheme.stalkClosedPointTo (Deformation.Artin.residueFieldBasePoint
+    (hk : (AlgebraicGeometry.Scheme.stalkClosedPointTo (Deformation.Artin.residueFieldBasePoint
       ((Over.post B.inclusion).obj V) v)).hom.Finite)
     (hvft : AlgebraicGeometry.LocallyOfFiniteType
         (((Over.post B.inclusion).obj V : Over S).left.fromSpecResidueField v ≫
           ((Over.post B.inclusion).obj V : Over S).hom) ∧
-      QuasiCompact (((Over.post B.inclusion).obj V : Over S).left.fromSpecResidueField v ≫
+      AlgebraicGeometry.QuasiCompact (((Over.post B.inclusion).obj V : Over S).left.fromSpecResidueField v ≫
           ((Over.post B.inclusion).obj V : Over S).hom))
     (hvers : IsVersalAtCompletion B S hS V Z W g v) :
     LiftsAtCompletion B S hS V Z W g v := by
@@ -172,60 +174,60 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
   have := hArtD
   have : IsLocalHom φ.hom := IsLocalHom.of_surjective φ.hom hsurj
   -- the image of the closed point in `S`
-  have hcp : (Spec.map φ) (IsLocalRing.closedPoint D) = IsLocalRing.closedPoint D' :=
-    Spec_closedPoint
+  have hcp : (AlgebraicGeometry.Spec.map φ) (IsLocalRing.closedPoint D) = IsLocalRing.closedPoint D' :=
+    AlgebraicGeometry.Spec_closedPoint
   have hs0 : s (IsLocalRing.closedPoint D') = s₀ := by
     have h1 : s (IsLocalRing.closedPoint D') =
-        (Spec.map φ ≫ s) (IsLocalRing.closedPoint D) := (congrArg s hcp).symm
+        (AlgebraicGeometry.Spec.map φ ≫ s) (IsLocalRing.closedPoint D) := (congrArg s hcp).symm
     have h2 : s₀ = U.hom (α (IsLocalRing.closedPoint D)) :=
-      congrArg U.hom (Scheme.fromSpecResidueField_apply _ _)
+      congrArg U.hom (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)
     exact h1.trans ((congrArg (fun f => f (IsLocalRing.closedPoint D)) hα.symm).trans h2.symm)
   -- the `Λ`-algebra structures
   let ψ' : CommRingCat.of Λ ⟶ D' :=
-    S.presheaf.stalkSpecializes (Inseparable.of_eq hs0).specializes ≫ Scheme.stalkClosedPointTo s
-  have hsψ : Spec.map ψ' ≫ S.fromSpecStalk s₀ = s := by
-    rw [Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk,
-      Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
+    S.presheaf.stalkSpecializes (Inseparable.of_eq hs0).specializes ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo s
+  have hsψ : AlgebraicGeometry.Spec.map ψ' ≫ S.fromSpecStalk s₀ = s := by
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk,
+      AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk]
   let : Algebra Λ D' := ψ'.hom.toAlgebra
   let : Algebra Λ D := (φ.hom.comp ψ'.hom).toAlgebra
   -- the residue field `l` of `D`
-  let cpD : (Spec (.of D) : Scheme) := IsLocalRing.closedPoint D
-  let l := (Spec (.of D)).residueField cpD
+  let cpD : (AlgebraicGeometry.Spec (.of D) : AlgebraicGeometry.Scheme) := IsLocalRing.closedPoint D
+  let l := (AlgebraicGeometry.Spec (.of D)).residueField cpD
   let ρ : CommRingCat.of D ⟶ l :=
     CommRingCat.ofHom (algebraMap D cpD.asIdeal.ResidueField) ≫
-      (Scheme.Spec.residueFieldIso (.of D) cpD).inv
-  have hρ : Spec.map ρ = (Spec (.of D)).fromSpecResidueField cpD := by
-    rw [Spec.map_comp]
-    exact Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of D) _
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of D) cpD).inv
+  have hρ : AlgebraicGeometry.Spec.map ρ = (AlgebraicGeometry.Spec (.of D)).fromSpecResidueField cpD := by
+    rw [AlgebraicGeometry.Spec.map_comp]
+    exact AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField (.of D) _
   let κα : k ⟶ l := α.residueFieldMap cpD
   let : Algebra k l := κα.hom.toAlgebra
   let : Algebra Λ l := ((algebraMap k l).comp (algebraMap Λ k)).toAlgebra
   have : IsScalarTower Λ k l := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have : Module.Finite k l := hfin
-  let iΛ : Spec (.of Λ) ⟶ S := S.fromSpecStalk s₀
-  have hkΛ : Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ =
+  let iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S := S.fromSpecStalk s₀
+  have hkΛ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ =
       U.left.fromSpecResidueField (α (IsLocalRing.closedPoint D)) ≫ U.hom :=
-    Scheme.Spec_stalkClosedPointTo_fromSpecStalk _
+    AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk _
   have hcompat : ∀ a : Λ, ρ.hom (φ.hom (ψ'.hom a)) = algebraMap Λ l a := by
-    have hSpec : Spec.map (ψ' ≫ φ ≫ ρ) = Spec.map (CommRingCat.ofHom (algebraMap Λ k) ≫ κα) := by
+    have hSpec : AlgebraicGeometry.Spec.map (ψ' ≫ φ ≫ ρ) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k) ≫ κα) := by
       rw [← cancel_mono (S.fromSpecStalk s₀)]
-      have hL : Spec.map (ψ' ≫ φ ≫ ρ) ≫ S.fromSpecStalk s₀ =
-          (Spec (.of D)).fromSpecResidueField cpD ≫ α ≫ U.hom := by
-        rw [Spec.map_comp ψ' (φ ≫ ρ), Spec.map_comp φ ρ, hρ, Category.assoc, Category.assoc, hsψ,
+      have hL : AlgebraicGeometry.Spec.map (ψ' ≫ φ ≫ ρ) ≫ S.fromSpecStalk s₀ =
+          (AlgebraicGeometry.Spec (.of D)).fromSpecResidueField cpD ≫ α ≫ U.hom := by
+        rw [AlgebraicGeometry.Spec.map_comp ψ' (φ ≫ ρ), AlgebraicGeometry.Spec.map_comp φ ρ, hρ, Category.assoc, Category.assoc, hsψ,
           hα]
-      have hR : Spec.map (CommRingCat.ofHom (algebraMap Λ k) ≫ κα) ≫ S.fromSpecStalk s₀ =
-          Spec.map κα ≫ U.left.fromSpecResidueField (α (IsLocalRing.closedPoint D)) ≫ U.hom := by
-        rw [Spec.map_comp, Category.assoc, hkΛ]
+      have hR : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k) ≫ κα) ≫ S.fromSpecStalk s₀ =
+          AlgebraicGeometry.Spec.map κα ≫ U.left.fromSpecResidueField (α (IsLocalRing.closedPoint D)) ≫ U.hom := by
+        rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, hkΛ]
       rw [hL, hR, ← Category.assoc, ← Category.assoc]
       exact (congrArg (· ≫ U.hom)
-        (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField α _)).symm
+        (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField α _)).symm
     intro a
-    exact congrArg (fun χ => χ.hom a) (Spec.map_injective hSpec)
+    exact congrArg (fun χ => χ.hom a) (AlgebraicGeometry.Spec.map_injective hSpec)
   -- the objects `D`, `D'` of `𝒞_{Λ,l}` and the morphism between them
   have hρs : Function.Surjective ρ.hom := by
     have : cpD.asIdeal.IsMaximal := IsLocalRing.maximalIdeal.isMaximal D
     exact (ConcreteCategory.bijective_of_isIso
-      (Scheme.Spec.residueFieldIso (.of D) cpD).inv).2.comp
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of D) cpD).inv).2.comp
       (Ideal.algebraMap_residueField_surjective _)
   have hρ's : Function.Surjective (φ ≫ ρ).hom := hρs.comp hsurj
   have : IsLocalHom ρ.hom := IsLocalHom.of_surjective ρ.hom hρs
@@ -277,46 +279,46 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
   have hpo1 := Stacks.Pushout.isPushout_spec_map_of_isPullback_of_surjective _ _ _ _
     (Deformation.Artin.comparisonRing_isPullback T (𝟙 A))
     (Deformation.Artin.residueMap_surjective T C)
-  have hcomp1 : Spec.map (CommRingCat.ofHom (Deformation.residueMap T C)) ≫ α =
-      Spec.map (CommRingCat.ofHom (algebraMap T.k T.l)) ≫
+  have hcomp1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.residueMap T C)) ≫ α =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.k T.l)) ≫
         U.left.fromSpecResidueField (α cpD) := by
     have e1 : CommRingCat.ofHom (Deformation.residueMap T C) = ρ := by
       rw [hresC]
       rfl
     have e2 : CommRingCat.ofHom (algebraMap T.k T.l) = κα := rfl
     rw [e1, e2, hρ]
-    exact (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField α cpD).symm
-  let α₀ : Spec (.of A) ⟶ U.left := hpo1.desc α (U.left.fromSpecResidueField (α cpD)) hcomp1
-  have hα₀l : Spec.map (CommRingCat.ofHom cof) ≫ α₀ = α := hpo1.inl_desc _ _ _
-  have hα₀r : Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫ α₀ =
+    exact (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField α cpD).symm
+  let α₀ : AlgebraicGeometry.Spec (.of A) ⟶ U.left := hpo1.desc α (U.left.fromSpecResidueField (α cpD)) hcomp1
+  have hα₀l : AlgebraicGeometry.Spec.map (CommRingCat.ofHom cof) ≫ α₀ = α := hpo1.inl_desc _ _ _
+  have hα₀r : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫ α₀ =
       U.left.fromSpecResidueField (α cpD) := hpo1.inr_desc _ _ _
   -- the objects `Spec A`, `Spec A'` of the site, over `Spec 𝒪_{S,s}`
   have hmk : ∀ E : Deformation.ArtinianLocalAlgCat.{u, u, u} T.Λ T.k,
-      Cardinal.mk (IsLocalRing.ResidueField E) ≤ (V.left.obj).size := fun E =>
+      Cardinal.mk (IsLocalRing.ResidueField E) ≤ (AlgebraicGeometry.Scheme.size (V.left.obj)) := fun E =>
     (Cardinal.mk_congr E.residueEquiv.toEquiv).trans_le
       (Scheme.mk_residueField_le_size U.left (α cpD))
-  have hAc : B.Contains (Spec (.of A)) :=
+  have hAc : B.Contains (AlgebraicGeometry.Spec (.of A)) :=
     B.contains_spec_of_isArtinianRing V.left.property (.of A) (hmk A)
-  have hA'c : B.Contains (Spec (.of A')) :=
+  have hA'c : B.Contains (AlgebraicGeometry.Spec (.of A')) :=
     B.contains_spec_of_isArtinianRing V.left.property (.of A') (hmk A')
-  let tA : Spec (.of A) ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap T.Λ A)) ≫ iΛ
-  let tA' : Spec (.of A') ⟶ S := Spec.map (CommRingCat.ofHom (algebraMap T.Λ A')) ≫ iΛ
+  let tA : AlgebraicGeometry.Spec (.of A) ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ A)) ≫ iΛ
+  let tA' : AlgebraicGeometry.Spec (.of A') ⟶ S := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ A')) ≫ iΛ
   let TA := affineOver B S hS hAc tA
   let TA' := affineOver B S hS hA'c tA'
   -- `Spec` of a `Λ`-algebra map is a morphism over `Spec Λ`
   have hΛ : ∀ {E E' : CommRingCat.{u}} (a : Λ →+* E) (a' : Λ →+* E') (f : E ⟶ E'),
-      f.hom.comp a = a' → Spec.map f ≫ Spec.map (CommRingCat.ofHom a) ≫ iΛ =
-        Spec.map (CommRingCat.ofHom a') ≫ iΛ := by
+      f.hom.comp a = a' → AlgebraicGeometry.Spec.map f ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom a) ≫ iΛ =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom a') ≫ iΛ := by
     rintro E E' a - f rfl
-    rw [← Category.assoc, ← Spec.map_comp]
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     rfl
-  have eXD : Spec.map φ ≫ s = Spec.map (CommRingCat.ofHom (algebraMap T.Λ C)) ≫ iΛ := by
+  have eXD : AlgebraicGeometry.Spec.map φ ≫ s = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ C)) ≫ iΛ := by
     rw [← hsψ]
     exact hΛ _ _ φ rfl
-  have hj₁ : Spec.map (CommRingCat.ofHom cof) ≫ tA = Spec.map φ ≫ s :=
+  have hj₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom cof) ≫ tA = AlgebraicGeometry.Spec.map φ ≫ s :=
     (hΛ _ _ _ rfl).trans eXD.symm
   let i : TA ⟶ TA' := affineOverHom B S hS hAc tA (V := TA')
-    (Spec.map (CommRingCat.ofHom fA.hom.toRingHom))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom fA.hom.toRingHom))
     (hΛ _ _ _ rfl)
   -- the morphism `a₀ : Spec A ⟶ V`
   have hα₀ : α₀ ≫ U.hom = tA := by
@@ -324,9 +326,9 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
     · rw [← Category.assoc, hα₀l, hα]
       exact hj₁.symm
     · rw [← Category.assoc, hα₀r]
-      change _ = Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap T.Λ A)) ≫ iΛ
-      rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ A)) ≫ iΛ
+      rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
         Deformation.Artin.residueMap_comp_algebraMap_self]
       exact hkΛ.symm
   let a₀ : TA ⟶ V := affineOverHom B S hS hAc tA (V := V) α₀ hα₀
@@ -334,28 +336,28 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
     (A.residueEquiv.surjective.comp IsLocalRing.residue_surjective)
   have ha₀ : Space.HasImageIn B S hS (yoneda.obj V) Z TA a₀ := by
     refine hasImageIn_of_forall_eq B S hS a₀ (α cpD) (fun t => ?_) hvZ
-    have ht : t = (Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)))
+    have ht : t = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Deformation.Artin.residueMap A)))
         (IsLocalRing.closedPoint k) :=
-      (eq_closedPoint_of_isArtinianRing (.of A) t).trans Spec_closedPoint.symm
+      (eq_closedPoint_of_isArtinianRing (.of A) t).trans AlgebraicGeometry.Spec_closedPoint.symm
     change α₀ t = _
     rw [ht]
     exact (congrArg (fun f => f (IsLocalRing.closedPoint k)) hα₀r).trans
-      (Scheme.fromSpecResidueField_apply _ _)
+      (AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _)
   -- the pushout `Spec A' = Spec D' ⨿_{Spec D} Spec A` and condition (RS)
-  let XD := affineOver B S hS hD (Spec.map φ ≫ s)
+  let XD := affineOver B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s)
   let XD' := affineOver B S hS hD' s
-  let i₁ : XD ⟶ XD' := affineOverHom B S hS hD (Spec.map φ ≫ s) (V := XD') (Spec.map φ) rfl
-  let j₁ : XD ⟶ TA := affineOverHom B S hS hD _ (V := TA) (Spec.map (CommRingCat.ofHom cof)) hj₁
-  let i'₁ : XD' ⟶ TA' := affineOverHom B S hS hD' s (V := TA') (Spec.map (CommRingCat.ofHom cof'))
+  let i₁ : XD ⟶ XD' := affineOverHom B S hS hD (AlgebraicGeometry.Spec.map φ ≫ s) (V := XD') (AlgebraicGeometry.Spec.map φ) rfl
+  let j₁ : XD ⟶ TA := affineOverHom B S hS hD _ (V := TA) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom cof)) hj₁
+  let i'₁ : XD' ⟶ TA' := affineOverHom B S hS hD' s (V := TA') (AlgebraicGeometry.Spec.map (CommRingCat.ofHom cof'))
     ((hΛ _ _ _ rfl).trans hsψ)
   have hsq := isPullback_comparisonFunctor_map T fC
   have hcomm : i₁ ≫ i'₁ = j₁ ≫ i := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map φ ≫ Spec.map (CommRingCat.ofHom cof') =
-      Spec.map (CommRingCat.ofHom cof) ≫ Spec.map (CommRingCat.ofHom fA.hom.toRingHom)
-    rw [← Spec.map_comp, ← Spec.map_comp]
-    exact congrArg Spec.map hsq.w
+    change AlgebraicGeometry.Spec.map φ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom cof') =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom cof) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom fA.hom.toRingHom)
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg AlgebraicGeometry.Spec.map hsq.w
   have hpo : IsPushout ((BigFppfOver.toScheme B S hS).map i₁) ((BigFppfOver.toScheme B S hS).map j₁)
       ((BigFppfOver.toScheme B S hS).map i'₁) ((BigFppfOver.toScheme B S hS).map i) :=
     Stacks.Pushout.isPushout_spec_map_of_isPullback_of_surjective φ (CommRingCat.ofHom cof)
@@ -363,39 +365,39 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
   have hcl : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i₁) :=
     AlgebraicGeometry.IsClosedImmersion.spec_of_surjective φ hsurj
   have hAL : ∀ (E : CommRingCat.{u}) [IsLocalRing E] [IsArtinianRing E]
-      (hE : B.Contains (Spec (.of E))) (t : Spec (.of E) ⟶ S),
+      (hE : B.Contains (AlgebraicGeometry.Spec (.of E))) (t : AlgebraicGeometry.Spec (.of E) ⟶ S),
       Deformation.Artin.IsArtinianLocal B S hS (affineOver B S hS hE t) := by
     intro E _ _ hE t
-    refine ⟨inferInstanceAs (IsAffine (Spec (.of E))), ?_, ?_⟩
-    · exact (Scheme.ΓSpecIso (CommRingCat.of E)).commRingCatIsoToRingEquiv.symm.isLocalRing
-    · exact (Scheme.ΓSpecIso (CommRingCat.of E)).commRingCatIsoToRingEquiv.symm.isArtinianRing
+    refine ⟨inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of E))), ?_, ?_⟩
+    · exact (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).commRingCatIsoToRingEquiv.symm.isLocalRing
+    · exact (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of E)).commRingCatIsoToRingEquiv.symm.isArtinianRing
   have hkft : AlgebraicGeometry.LocallyOfFiniteType
-        (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ) :=
     hkΛ ▸ hvft
   have hlft : AlgebraicGeometry.LocallyOfFiniteType
-        (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ) := by
-    have : IsFinite (Spec.map κα) := (IsFinite.SpecMap_iff κα).mpr hfin
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ) := by
+    have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map κα) := (AlgebraicGeometry.IsFinite.SpecMap_iff κα).mpr hfin
     have := hkft.1
     have := hkft.2
-    have e : Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ =
-        Spec.map κα ≫ Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ := by
+    have e : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ =
+        AlgebraicGeometry.Spec.map κα ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.k)) ≫ iΛ := by
       rw [show CommRingCat.ofHom (algebraMap T.Λ T.l) =
-        CommRingCat.ofHom (algebraMap T.Λ T.k) ≫ κα from rfl, Spec.map_comp, Category.assoc]
+        CommRingCat.ofHom (algebraMap T.Λ T.k) ≫ κα from rfl, AlgebraicGeometry.Spec.map_comp, Category.assoc]
       rfl
     rw [e]
-    have h1 : AlgebraicGeometry.LocallyOfFiniteType (Spec.map κα) := inferInstance
-    have h2 : QuasiCompact (Spec.map κα) := inferInstance
+    have h1 : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map κα) := inferInstance
+    have h2 : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map κα) := inferInstance
     exact ⟨MorphismProperty.comp_mem (W := @AlgebraicGeometry.LocallyOfFiniteType) _ _ h1 hkft.1,
-      MorphismProperty.comp_mem (W := @QuasiCompact) _ _ h2 hkft.2⟩
+      MorphismProperty.comp_mem (W := @AlgebraicGeometry.QuasiCompact) _ _ h2 hkft.2⟩
   have hFT : ∀ (κ : Type u) [Field κ] [Algebra T.Λ κ]
-      (E : Deformation.ArtinianLocalAlgCat.{u, u, u} T.Λ κ) (hE : B.Contains (Spec (.of E))),
+      (E : Deformation.ArtinianLocalAlgCat.{u, u, u} T.Λ κ) (hE : B.Contains (AlgebraicGeometry.Spec (.of E))),
       (AlgebraicGeometry.LocallyOfFiniteType
-        (Spec.map (CommRingCat.ofHom (algebraMap T.Λ κ)) ≫ iΛ) ∧
-        QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap T.Λ κ)) ≫ iΛ)) →
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ κ)) ≫ iΛ) ∧
+        AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ κ)) ≫ iΛ)) →
       Deformation.Artin.IsFiniteTypeOver B S hS
-        (affineOver B S hS hE (Spec.map (CommRingCat.ofHom (algebraMap T.Λ E)) ≫ iΛ)) :=
+        (affineOver B S hS hE (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.Λ E)) ≫ iΛ)) :=
     fun κ _ _ E hE h => Deformation.Artin.spec_finiteType_of_residueField_point E iΛ h.1 h.2
   have hRS : Deformation.Artin.SatisfiesRSFunctor B S hS W.obj :=
     satisfiesRSFunctor_of_isFormalAlgebraicSpace hW
@@ -424,12 +426,12 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
     (hAL D hD _) (hAL D' hD' _) (hAL (.of A) hAc _) (hAL (.of A') hA'c _)
     (by
       have h := hFT T.l C hD hlft
-      change AlgebraicGeometry.LocallyOfFiniteType (Spec.map φ ≫ s) ∧ QuasiCompact (Spec.map φ ≫ s)
+      change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ ≫ s) ∧ AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map φ ≫ s)
       rw [eXD]
       exact h)
     (by
       have h := hFT T.l C' hD' hlft
-      change AlgebraicGeometry.LocallyOfFiniteType s ∧ QuasiCompact s
+      change AlgebraicGeometry.LocallyOfFiniteType s ∧ AlgebraicGeometry.QuasiCompact s
       rw [← hsψ]
       exact h)
     (hFT T.k A hAc hkft) (hFT T.k A' hA'c hkft) hcl hpo _ z hab
@@ -438,7 +440,7 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
     rfl a₀ ha₀
     hα₀r z₀ hz₀a
   -- the solution over `D'`
-  let β : Spec (.of D') ⟶ U.left := ((Over.post B.inclusion).map (i'₁ ≫ b)).left
+  let β : AlgebraicGeometry.Spec (.of D') ⟶ U.left := ((Over.post B.inclusion).map (i'₁ ≫ b)).left
   have hβ : β ≫ U.hom = s := congrArg B.inclusion.map (Over.w (i'₁ ≫ b))
   have hβI : Space.HasImageIn B S hS (yoneda.obj V) Z XD' ((yoneda.obj V).map i'₁.op b) :=
     (Space.completionSubfunctor B S hS (yoneda.obj V) Z).map i'₁.op (a := ULift.up b) hb
@@ -456,3 +458,4 @@ theorem liftsAtCompletion_of_isVersalAtCompletion (V : BigFppfOver B S hS)
 end Geometry
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

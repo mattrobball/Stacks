@@ -87,7 +87,8 @@ as an equality of closures, which also records the containment.
 
 public section
 
-open CategoryTheory AlgebraicGeometry Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry Limits
 
 universe u
 
@@ -1127,7 +1128,7 @@ private lemma eq_comap_of_isMaximal_of_comap_le {C F : Type u} [CommRing C] [Com
   exact (IsLocalization.under_map_of_isPrime_disjoint M F inferInstance hQ).symm
 
 private lemma injective_appTop_comp_ΓSpecIso_inv {A : Type u} [CommRing A] [IsDomain A]
-    {Z : Scheme.{u}} (pZ : Z ⟶ Spec (.of A)) [IsIntegral Z] [IsAffine Z] [IsDominant pZ] :
+    {Z : Scheme.{u}} (pZ : Z ⟶ Spec (.of A)) [AlgebraicGeometry.IsIntegral Z] [IsAffine Z] [IsDominant pZ] :
     Function.Injective ((pZ.appTop.hom).comp (Scheme.ΓSpecIso (.of A)).inv.hom) := by
   have : IsAffineHom pZ := isAffineHom_of_isAffine pZ
   have : IsSchemeTheoreticallyDominant pZ := IsSchemeTheoreticallyDominant.of_isDominant pZ
@@ -1211,7 +1212,7 @@ Stacks 053S. -/
 private lemma exists_closed_specialization_affine_integral
     {A₁ : Type u} [CommRing A₁] [IsDomain A₁] [ValuationRing A₁] [IsLocalRing A₁]
     {Z : Scheme.{u}} (pZ : Z ⟶ Spec (.of A₁))
-    [IsIntegral Z] [IsAffine Z] [IsDominant pZ] [LocallyOfFiniteType pZ]
+    [AlgebraicGeometry.IsIntegral Z] [IsAffine Z] [IsDominant pZ] [LocallyOfFiniteType pZ]
     (ηA : Spec (.of A₁)) (hηA : ηA = genericPoint (Spec (.of A₁)))
     (zv zv' : Z) (hzg : IsGenericPoint zv (Set.univ : Set Z)) (hspecz : zv ⤳ zv')
     (hpZgeneric : pZ zv = ηA)
@@ -1449,8 +1450,8 @@ private lemma exists_closed_specialization_over_valuationRing
   let I : Y.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal
     ⟨closure ({xv} : Set Y), isClosed_closure⟩
   let Z : Scheme.{u} := I.subscheme
-  have : IsIntegral Z := by
-    have : IsReduced Z :=
+  have : AlgebraicGeometry.IsIntegral Z := by
+    have : AlgebraicGeometry.IsReduced Z :=
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
     have : IrreducibleSpace Z := by
       apply Scheme.IdealSheafData.irreducibleSpace_subscheme Y I
@@ -1774,3 +1775,4 @@ public theorem closure_closedPoints_between_fiber_eq_iff
   · exact Or.inr hfe
 
 end AlgebraicGeometry
+end Stacks

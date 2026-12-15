@@ -73,10 +73,11 @@ instead of being transported through every statement.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPullback (pullbackModuleObj pullbackRingSheaf pullbackRingSheafMap
   pullbackModuleUnitIso isPullback_terminal_of_sections existsUnique_sections_of_isPullback
   sections_comp_eq_zero_of_isPullback isPullback_map_pullbackRingSheafMap)
@@ -103,11 +104,11 @@ sheaf of sets of that sheaf of rings, and the declared target here is the second
 composite written with the first is not type-correct at the `implicit` transparency level, so
 the spelling is crossed once, inside this definition. -/
 noncomputable def FirstOrderThickening.inclSheafSets (ht : FirstOrderThickening t) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)
         ((SheafOfModules.restrictScalars ((sheafCompose S'.J
           (forget₂ CommRingCat.{wS'} RingCat.{wS'})).map t.fSharp)).obj ht.I) ⟶
-      Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf S'.O) :=
-  (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map ht.incl
+      CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf S'.O) :=
+  (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map ht.incl
 
 /-- **The square-zero ideal of a first order thickening is the kernel of its structure map**, as
 a pullback square of sheaves of sets: the ideal is the fibre of the structure map over the zero
@@ -119,12 +120,12 @@ theorem FirstOrderThickening.isPullback_incl (ht : FirstOrderThickening t) :
     IsPullback ht.inclSheafSets (terminal.from _)
       ((sheafCompose S'.J (forget RingCat.{wS'})).map
         ((Stacks.forgetCommRingSheaf S'.J).map t.fSharp))
-      (Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf
+      (CategoryTheory.Sheaf.ringZeroHom (Stacks.SheafOfModules.Tensor.ringSheaf
         ((pushforwardCommRingFunctor t.toToposHom).obj S.O))) := by
   refine isPullback_terminal_of_sections _ _ _ ?_ (fun U b b' h ↦ ht.injective U h)
     fun U a ha ↦ ht.exists_ideal_section U a ha
-  refine hom_ext_sections fun U b ↦ ?_
-  rw [(Sheaf.sectionsFunctor S'.J U).map_comp_apply]
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U b ↦ ?_
+  rw [(CategoryTheory.Sheaf.sectionsFunctor S'.J U).map_comp_apply]
   exact (ht.kernel U _).2 ⟨b, rfl⟩
 
 end Kernel
@@ -242,7 +243,7 @@ the transport along the two spellings of the reduction does nothing to a section
 theorem inverseImageBaseIdealIncl_val_app (ht : FirstOrderThickening t) (U : X'.Cᵒᵖ)
     (a : (inverseImageBaseIdeal t f' ht).val.obj U) :
     (inverseImageBaseIdealIncl t f' ht).val.app U a =
-      (Sheaf.sectionsFunctor X'.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor X'.J U).map
         (f'.toToposHom.inverseImage.map ht.inclSheafSets) a :=
   congrArg (fun y ↦ (((pullbackModuleObjRestrictScalarsIso X'.J f'.toToposHom.inverseImage
       ((Stacks.forgetCommRingSheaf S'.J).map t.fSharp) ht.I).hom ≫
@@ -377,3 +378,4 @@ end StructureMap
 end Deformation.ToposThickening
 
 end
+end Stacks

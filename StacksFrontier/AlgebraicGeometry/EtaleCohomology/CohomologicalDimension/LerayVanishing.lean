@@ -84,7 +84,7 @@ public theorem subsingleton_sheafH_of_forall_rightDerived_etaleAbelianDirectImag
     (Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) F n
     (fun q hq => (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{v}
       _ _ _).1 (h q hq))
-  exact hc.of_iso ((Functor.rightDerivedIsoOfNatIso
+  exact hc.of_iso ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
     (etaleAbelianDirectImageCompΓIso.{u, v} f) n).app F).symm
 
 /-- **Leray, as a vanishing criterion** (Stacks 0732). For `f : X ⟶ Y` and an abelian sheaf `𝓕`
@@ -108,7 +108,7 @@ public theorem isZero_rightDerived_comp_of_forall_isZero (f : X ⟶ Y) (g : Y �
     IsZero (((smallEtaleDirectImageAb.{u + 1} (f ≫ g)).rightDerived n).obj F) :=
   (Stacks.CompositeDegreeVanishing.isZero_rightDerived_comp_obj_of_isZero
     (smallEtaleDirectImageAb.{u + 1} f) (smallEtaleDirectImageAb.{u + 1} g) F n h).of_iso
-    ((Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso f g) n).app F).symm
+    ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso f g) n).app F).symm
 
 /-- **Relative Leray at a geometric point, as a vanishing criterion.** For `f : X ⟶ Y`,
 `g : Y ⟶ Z`, an abelian sheaf `𝓕` on `X_étale` and a geometric point `z` of `Z`, the stalk of
@@ -116,7 +116,7 @@ public theorem isZero_rightDerived_comp_of_forall_isZero (f : X ⟶ Y) (g : Y �
 for every `q ≤ n`: the stalk functor is exact, so it commutes with the right derived functors of
 `g_*`, and the antidiagonal criterion applies to `f_*` followed by `g_*` and the stalk. -/
 public theorem isZero_stalk_rightDerived_comp_of_forall_isZero (f : X ⟶ Y) (g : Y ⟶ Z)
-    (z : GeometricPoint Z) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (n : ℕ)
+    (z : AlgebraicGeometry.GeometricPoint Z) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (n : ℕ)
     (h : ∀ q : ℕ, q ≤ n → IsZero ((smallEtaleStalkAb z.hom).obj
       (((smallEtaleDirectImageAb.{u + 1} g).rightDerived (n - q)).obj
         (((smallEtaleDirectImageAb.{u + 1} f).rightDerived q).obj F)))) :
@@ -126,13 +126,13 @@ public theorem isZero_stalk_rightDerived_comp_of_forall_isZero (f : X ⟶ Y) (g 
   have hc := Stacks.CompositeDegreeVanishing.isZero_rightDerived_comp_obj_of_isZero
     (smallEtaleDirectImageAb.{u + 1} f) (smallEtaleDirectImageAb.{u + 1} g ⋙ E) F n
     (fun q hq => (h q hq).of_iso
-      (((smallEtaleDirectImageAb.{u + 1} g).rightDerivedCompIso E (n - q)).app _))
+      (((CategoryTheory.Functor.rightDerivedCompIso (smallEtaleDirectImageAb.{u + 1} g) E (n - q))).app _))
   exact hc.of_iso <|
-    E.mapIso ((Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso f g) n).app
+    E.mapIso ((CategoryTheory.Functor.rightDerivedIsoOfNatIso (smallEtalePushforwardAbCompIso f g) n).app
       F).symm ≪≫
-    (((smallEtaleDirectImageAb.{u + 1} f ⋙ smallEtaleDirectImageAb.{u + 1} g).rightDerivedCompIso
-      E n).app F).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso (Functor.associator _ _ _) n).app F
+    (((CategoryTheory.Functor.rightDerivedCompIso (smallEtaleDirectImageAb.{u + 1} f ⋙ smallEtaleDirectImageAb.{u + 1} g)
+      E n)).app F).symm ≪≫
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (Functor.associator _ _ _) n).app F
 
 end Stacks.EtaleCohomology.LerayVanishing
 

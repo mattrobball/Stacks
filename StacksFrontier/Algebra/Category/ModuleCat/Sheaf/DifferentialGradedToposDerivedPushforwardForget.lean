@@ -78,11 +78,13 @@ setting in which the derived pushforward of differential graded modules is const
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open DifferentialGradedAlgebra
 
@@ -93,7 +95,7 @@ section Site
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J (Type u)]
-  (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
+  (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
 
 /-- A right differential graded `(O, 0)`-module is *flat* when it is flat as a graded module and
 K-flat. -/
@@ -107,9 +109,9 @@ right differential graded `A`-module. -/
 theorem exists_quasiIso_bijective_precomp_of_isUnitFlat
     {I : DifferentialGradedModule.{u, u, u} A} (hI : IsKInjective I) (hI' : GradedInjective I)
     {Q : DifferentialGradedModule.{u, u, u} (unitDGAlgebra X.O)} (hQ : IsUnitFlat Q)
-    {P : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ}
+    {P : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ}
     (s : P ⟶ Q.complex) (hs : QuasiIso s) :
-    ∃ (P' : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ) (t : P' ⟶ P),
+    ∃ (P' : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ) (t : P' ⟶ P),
       QuasiIso t ∧
         (∀ f : P' ⟶ I.complex, ∃ g : Q.complex ⟶ I.complex,
           (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (t ≫ s ≫ g) =
@@ -172,11 +174,11 @@ theorem bijective_Qh_map_of_isUnitFlat
     Function.Bijective (fun g : (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         Q.complex ⟶ (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           I.complex => DerivedCategory.Qh.map g) := by
-  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (toRingCat X.J X.O))
+  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
-  let W := _root_.HomotopyCategory.quasiIso (SheafOfModules.{u} (toRingCat X.J X.O))
+  let W := _root_.HomotopyCategory.quasiIso (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
-  have hq : ∀ {P R : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ} (s : P ⟶ R),
+  have hq : ∀ {P R : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ} (s : P ⟶ R),
       W (q.map s) → QuasiIso s := fun s hs =>
     (HomologicalComplex.mem_quasiIso_iff _).1
       ((_root_.HomotopyCategory.quotient_map_mem_quasiIso_iff s).1 hs)
@@ -217,13 +219,13 @@ K-injective module into a K-injective complex is bijective on homotopy classes o
 a flat `(O, 0)`-module**: both ends are morphisms of `D(O)`. -/
 theorem bijective_comp_quotient_map_of_isUnitFlat
     {I : DifferentialGradedModule.{u, u, u} A} (hI : IsKInjective I) (hI' : GradedInjective I)
-    {J : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ} [J.IsKInjective]
+    {J : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ} [J.IsKInjective]
     (t : I.complex ⟶ J) (ht : QuasiIso t)
     {Q : DifferentialGradedModule.{u, u, u} (unitDGAlgebra X.O)} (hQ : IsUnitFlat Q) :
     Function.Bijective (fun g : (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         Q.complex ⟶ (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I.complex =>
       g ≫ (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map t) := by
-  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (toRingCat X.J X.O))
+  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
   have h₁ := bijective_Qh_map_of_isUnitFlat A hI hI' hQ
   have h₂ := CochainComplex.IsKInjective.Qh_map_bijective (q.obj Q.complex) J
@@ -244,7 +246,7 @@ underlying complex of a flat `(O, 0)`-module: through the shift equivalence it i
 with the class of `t` on morphisms out of the translate of the module by `-1`, which is flat. -/
 theorem injective_comp_shift_quotient_map_of_isUnitFlat
     {I : DifferentialGradedModule.{u, u, u} A} (hI : IsKInjective I) (hI' : GradedInjective I)
-    {J : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ} [J.IsKInjective]
+    {J : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ} [J.IsKInjective]
     (t : I.complex ⟶ J) (ht : QuasiIso t)
     {Q : DifferentialGradedModule.{u, u, u} (unitDGAlgebra X.O)} (hQ : IsUnitFlat Q)
     (a b : (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Q.complex ⟶
@@ -252,7 +254,7 @@ theorem injective_comp_shift_quotient_map_of_isUnitFlat
     (hab : a ≫ ((_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map t)⟦(1 : ℤ)⟧' =
       b ≫ ((_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map t)⟦(1 : ℤ)⟧') :
     a = b := by
-  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (toRingCat X.J X.O))
+  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
   let Q' : DifferentialGradedModule.{u, u, u} (unitDGAlgebra X.O) :=
     translate (unitDGAlgebra X.O) (-1) Q
@@ -261,7 +263,7 @@ theorem injective_comp_shift_quotient_map_of_isUnitFlat
       isKFlat_translate (unitDGAlgebra X.O) (-1) Q hQ.2⟩
   let eQ : q.obj Q'.complex ≅ (q.obj Q.complex)⟦(-1 : ℤ)⟧ :=
     eqToIso (congrArg q.obj (translate_complex (-1) Q)) ≪≫ (q.commShiftIso (-1 : ℤ)).app Q.complex
-  let ε := shiftFunctorCompIsoId (_root_.HomotopyCategory (SheafOfModules.{u} (toRingCat X.J X.O))
+  let ε := shiftFunctorCompIsoId (_root_.HomotopyCategory (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)) (1 : ℤ) (-1) (by omega)
   have hinj := (bijective_comp_quotient_map_of_isUnitFlat A hI hI' t ht hQ').1
   have key : ∀ c : q.obj Q.complex ⟶ (q.obj I.complex)⟦(1 : ℤ)⟧,
@@ -285,13 +287,13 @@ K-injective complex is null-homotopic**: postcomposition with the quasi-isomorph
 shift are bijective on such morphisms, and the mapping cone triangle is distinguished. -/
 theorem eq_zero_of_isUnitFlat_mappingCone
     {I : DifferentialGradedModule.{u, u, u} A} (hI : IsKInjective I) (hI' : GradedInjective I)
-    {J : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ} [J.IsKInjective]
+    {J : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ} [J.IsKInjective]
     (t : I.complex ⟶ J) (ht : QuasiIso t)
     {Q : DifferentialGradedModule.{u, u, u} (unitDGAlgebra X.O)} (hQ : IsUnitFlat Q)
     (g : (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Q.complex ⟶
       (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj (CochainComplex.mappingCone t)) :
     g = 0 := by
-  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (toRingCat X.J X.O))
+  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
   have hT := _root_.HomotopyCategory.mappingCone_triangleh_distinguished t
   have h31 : (CochainComplex.mappingCone.triangleh t).mor₃ ≫ (q.map t)⟦(1 : ℤ)⟧' = 0 :=
@@ -326,7 +328,7 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
 `(O, 0)`-module is null-homotopic is acyclic**: a good module resolving it (Tag 0FSH) maps to it
 by a quasi-isomorphism which is null-homotopic, so its homology vanishes. -/
 theorem acyclic_of_forall_isGoodToposBaseChange
-    (C : CochainComplex (SheafOfModules.{u} (toRingCat Y.J Y.O)) ℤ)
+    (C : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) ℤ)
     (h : ∀ P : DifferentialGradedModule.{u, u, u} (unitDGAlgebra Y.O),
       IsGoodToposBaseChange.{u, u, u} P → ∀ g : P.complex ⟶ C,
         (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map g = 0) :
@@ -361,7 +363,7 @@ up to homotopy to a complex into which no good `(O_Y, 0)`-module maps nontrivial
 homotopy.** A good module has a pullback along `(f, (O_X, 0), (O_Y, 0) ⟶ f_*(O_X, 0))` which is
 flat, and two morphisms out of a pullback are homotopic exactly when their transposes are. -/
 theorem quotient_map_eq_zero_of_isGoodToposBaseChange
-    {K : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ}
+    {K : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ}
     (hK : ∀ T : DifferentialGradedModule.{u, u, u} (unitDGAlgebra X.O),
       IsUnitFlat (X := X) T →
       ∀ g : T.complex ⟶ K, (_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map g = 0)
@@ -395,9 +397,9 @@ receives no nonzero morphism up to homotopy from a flat `(O_X, 0)`-module, so it
 receives none from a good `(O_Y, 0)`-module and is therefore acyclic; it is the mapping cone of
 the direct image of the quasi-isomorphism. -/
 theorem quasiIso_mapHomologicalComplex_map_of_isDGInjective
-    {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+    {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     {I : DifferentialGradedModule.{u, u, u} A} (hI : IsKInjective I) (hI' : GradedInjective I)
-    {J : CochainComplex (SheafOfModules.{u} (toRingCat X.J X.O)) ℤ} [J.IsKInjective]
+    {J : CochainComplex (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ℤ} [J.IsKInjective]
     (t : I.complex ⟶ J) (ht : QuasiIso t) :
     QuasiIso (((toposDirectImageModules f).mapHomologicalComplex (ComplexShape.up ℤ)).map t) := by
   have hE : ((toposDirectImageModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -418,8 +420,8 @@ attribute [local instance] HasDerivedCategory.standard
 /-- The direct image of sheaves of modules on homotopy categories followed by the localization
 `K(O_Y) ⥤ D(O_Y)`: the functor whose right derived functor is `Rf_* : D(O_X) ⥤ D(O_Y)`. -/
 noncomputable abbrev modulePushforwardToDerived :
-    _root_.HomotopyCategory (SheafOfModules.{u} (toRingCat X.J X.O)) (ComplexShape.up ℤ) ⥤
-      DerivedCategory (SheafOfModules.{u} (toRingCat Y.J Y.O)) :=
+    _root_.HomotopyCategory (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) (ComplexShape.up ℤ) ⥤
+      DerivedCategory (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) :=
   (toposDirectImageModules f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- The direct image followed by the localization has a pointwise right derived functor
@@ -427,7 +429,7 @@ noncomputable abbrev modulePushforwardToDerived :
 theorem modulePushforwardToDerived_hasPointwiseRightDerivedFunctor :
     (modulePushforwardToDerived f).HasPointwiseRightDerivedFunctor
       (_root_.HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u, u + 1,
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u, u + 1,
     u + 1, u + 1, u + 1, u + 1} _
     (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian _)).1
 
@@ -442,8 +444,8 @@ instance modulePushforwardToDerived_hasRightDerivedFunctor :
 of ringed topoi: the right derived functor of the direct image, which exists because every
 complex of sheaves of modules has a K-injective resolution. -/
 noncomputable def derivedModulePushforward :
-    DerivedCategory (SheafOfModules.{u} (toRingCat X.J X.O)) ⥤
-      DerivedCategory (SheafOfModules.{u} (toRingCat Y.J Y.O)) :=
+    DerivedCategory (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O)) ⥤
+      DerivedCategory (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)) :=
   (modulePushforwardToDerived f).totalRightDerived DerivedCategory.Qh
     (_root_.HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
 
@@ -471,18 +473,18 @@ invertible there. Resolve the complex by a K-injective one; the comparison map i
 the resolution, and the direct image of the resolving quasi-isomorphism is a quasi-isomorphism by
 `quasiIso_mapHomologicalComplex_map_of_isDGInjective`. -/
 theorem isIso_derivedModulePushforwardUnit_app_of_isDGInjective
-    {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+    {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     {I : DifferentialGradedModule.{u, u, u} A} (hI : IsKInjective I) (hI' : GradedInjective I) :
     IsIso ((derivedModulePushforwardUnit f).app
       ((_root_.HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I.complex)) := by
-  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (toRingCat X.J X.O))
+  let q := _root_.HomotopyCategory.quotient (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ComplexShape.up ℤ)
   let t := (Stacks.Injectives.kInjectiveResolutionInclusion
-    (SheafOfModules.{u} (toRingCat X.J X.O))).app I.complex
+    (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))).app I.complex
   have h₁ : IsIso ((derivedModulePushforwardUnit f).app (q.obj
       ((Stacks.Injectives.kInjectiveResolutionFunctor
-        (SheafOfModules.{u} (toRingCat X.J X.O))).obj I.complex))) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
+        (SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat X.J X.O))).obj I.complex))) :=
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{u,
       u + 1, u + 1, u + 1, u + 1, u + 1} _
       (Stacks.Injectives.exists_quasiIso_isKInjective_of_isGrothendieckAbelian _)).2
       DerivedCategory.Qh (derivedModulePushforward f) (derivedModulePushforwardUnit f) _
@@ -510,8 +512,8 @@ section Square
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-  (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
+variable (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+  (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
   (φ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hφ : φ.IsUnital)
 
 /-- Every object of the homotopy category has a quasi-isomorphism into an object on whose
@@ -532,7 +534,7 @@ instance isRightDerivedFunctor_derivedToposPushforward_comp_derivedForget :
     (derivedToposPushforward f A B φ hφ ⋙ derivedForget B).IsRightDerivedFunctor
       (Functor.whiskerRight (derivedToposPushforwardUnit f A B φ hφ) (derivedForget B) ≫
         (Functor.associator _ _ _).hom) (quasiIsomorphisms.{u, u, u} A) :=
-  Functor.isRightDerivedFunctor_comp_of_coresolutions _ _ _
+  CategoryTheory.Functor.isRightDerivedFunctor_comp_of_coresolutions _ _ _
     (exists_quasiIso_bijective_toDerivedCategory_map_topos A)
 
 /-- The comparison `f_* ⋙ Q ⟶ Q ⋙ Rf_*` on complexes of sheaves of modules: the comparison
@@ -585,7 +587,7 @@ which is invertible by `isIso_derivedModulePushforwardUnit_app_of_isDGInjective`
 instance isRightDerivedFunctor_derivedForget_comp_derivedModulePushforward :
     (derivedForget A ⋙ derivedModulePushforward f).IsRightDerivedFunctor
       (forgetPushforwardUnit f A B φ hφ) (quasiIsomorphisms.{u, u, u} A) :=
-  Functor.isRightDerivedFunctor_of_coresolutions _ _
+  CategoryTheory.Functor.isRightDerivedFunctor_of_coresolutions _ _
     (fun I : HomotopyCategory.{u, u, u} A => IsKInjective I.as ∧ GradedInjective I.as)
     (exists_quasiIso_isDGInjective_topos X A)
     (fun I hI K => bijective_toDerivedCategory_map_topos I hI K)
@@ -601,7 +603,7 @@ with sheaves. Tag 0FTW, with that instance discharged, is
 noncomputable def derivedToposPushforwardForgetIso :
     derivedToposPushforward f A B φ hφ ⋙ derivedForget B ≅
       derivedForget A ⋙ derivedModulePushforward (X := X) (Y := Y) f :=
-  Functor.rightDerivedIso (quasiIsomorphisms.{u, u, u} A)
+  CategoryTheory.Functor.rightDerivedIso (quasiIsomorphisms.{u, u, u} A)
     (Functor.whiskerRight (derivedToposPushforwardUnit f A B φ hφ) (derivedForget B) ≫
       (Functor.associator _ _ _).hom) (forgetPushforwardUnit f A B φ hφ)
 
@@ -612,7 +614,7 @@ theorem derivedToposPushforwardForgetIso_fac :
       Functor.whiskerLeft (toDerivedCategory A)
         (derivedToposPushforwardForgetIso f A B φ hφ).hom =
       forgetPushforwardUnit f A B φ hφ :=
-  Functor.rightDerivedIso_fac _ _ _
+  CategoryTheory.Functor.rightDerivedIso_fac _ _ _
 
 end Square
 
@@ -645,8 +647,8 @@ comparison maps. -/
 @[stacks 0FTW]
 noncomputable def derivedToposPushforwardForgetIsoTopos
     {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-    (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O))
-    (B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O))
+    (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O))
+    (B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O))
     (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
       (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital) :
     derivedToposPushforward f A B φ hφ ⋙ derivedForget B ≅
@@ -656,3 +658,4 @@ noncomputable def derivedToposPushforwardForgetIsoTopos
 end Tag
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

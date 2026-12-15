@@ -31,8 +31,9 @@ instance never compares sections of modules over different sheaves of rings.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.SheafOfModules.ChangeOfRings (unitToRestrictScalarsUnit
   unitToRestrictScalarsUnit_val_app_one)
@@ -315,3 +316,4 @@ end RingedToposExtensionProblem
 end SiteTransport
 
 end Deformation.ToposThickening
+end Stacks

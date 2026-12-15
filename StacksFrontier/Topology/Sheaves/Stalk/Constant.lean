@@ -45,6 +45,7 @@ goes through `stalkToFiber_cX`, which exhibits `cX` as a section of Mathlib's bi
 
 @[expose] public section
 
+namespace Stacks
 open TopCat CategoryTheory Opposite TopologicalSpace
 
 universe u
@@ -80,7 +81,7 @@ noncomputable def constSheafUnit :
 /-- The map `α_x : A → (A_p)_x`, `a ↦ (U, a)_x`, realized as the germ at `x` of the
 constant section `a` over `U = ⊤ = X` (which always contains `x`). -/
 noncomputable def alphaX : A → (constPresheaf X A).stalk x :=
-  fun a => (constPresheaf X A).germ ⊤ x trivial a
+  fun a => (constPresheaf X A).germ ⊤ x _root_.trivial a
 
 /-- The map on stalks `(A_p)_x → (A_p^#)_x` induced by the sheafification unit
 `constSheafUnit`, obtained by applying the stalk functor of Stacks 0078 to it. -/
@@ -106,7 +107,7 @@ theorem alphaX_germ_eq (a : A) (U : Opens X) (hx : x ∈ U) :
 @[stacks 007B]
 theorem alphaX_bijective : Function.Bijective (alphaX X A x) := by
   refine ⟨fun a b hab => ?_, fun t => ?_⟩
-  · have hxtop : x ∈ (⊤ : Opens X) := trivial
+  · have hxtop : x ∈ (⊤ : Opens X) := _root_.trivial
     have heq : (ConcreteCategory.hom ((constPresheaf X A).germ ⊤ x hxtop)) a
         = (ConcreteCategory.hom ((constPresheaf X A).germ ⊤ x hxtop)) b := hab
     obtain ⟨W, hW, iU, iV, hmap⟩ :=
@@ -157,3 +158,4 @@ Stacks 007B, for the sheaf of locally constant functions of 006W, is
 `locallyConstantStalkMap_comp_alphaX_bijective`. -/
 theorem betaX_bijective : Function.Bijective (betaX X A x) :=
   (cX_bijective X A x).comp (alphaX_bijective X A x)
+end Stacks

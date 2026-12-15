@@ -87,13 +87,15 @@ shrunken affine open being the basic open of `g`.
 * [Stacks Project, Tag 01UK](https://stacks.math.columbia.edu/tag/01UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The presentation condition -/
 
@@ -101,7 +103,7 @@ namespace AlgebraicGeometry
 there is an affine open `x ∈ U = Spec(A)` of the target, an integer `n` and
 `f_1, …, f_n ∈ A[x_1, …, x_n]` such that the whole preimage of `U` is the spectrum of
 `A[x_1, …, x_n]/(f_1, …, f_n)`, stated on rings of sections. -/
-def HasAffineSquarePresentation {Y X : Scheme.{u}} (f : Y ⟶ X) : Prop :=
+def HasAffineSquarePresentation {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) : Prop :=
   ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧
     letI : Algebra Γ(X, U.val) Γ(Y, f ⁻¹ᵁ U.val) :=
       (f.appLE U.val (f ⁻¹ᵁ U.val) le_rfl).hom.toAlgebra
@@ -112,8 +114,8 @@ def HasAffineSquarePresentation {Y X : Scheme.{u}} (f : Y ⟶ X) : Prop :=
 /-- A presentation of the preimage of an affine open by as many relations as variables is, read
 on that preimage as an affine neighbourhood of any of its points, a local presentation in the
 sense of part (4) of Stacks 0BWE, with the unit `1` inverted. -/
-private theorem hasLocalSquarePresentation_of_hasAffineSquarePresentation {Y X : Scheme.{u}}
-    {f : Y ⟶ X} [IsAffineHom f] (h : HasAffineSquarePresentation f) :
+private theorem hasLocalSquarePresentation_of_hasAffineSquarePresentation {Y X : AlgebraicGeometry.Scheme.{u}}
+    {f : Y ⟶ X} [AlgebraicGeometry.IsAffineHom f] (h : HasAffineSquarePresentation f) :
     HasLocalSquarePresentation f := by
   intro y
   obtain ⟨U, hxU, n, p, ⟨e⟩⟩ := h (f.base y)
@@ -145,14 +147,14 @@ private theorem hasLocalSquarePresentation_of_hasAffineSquarePresentation {Y X :
 @[stacks 0FKY "the equivalence of (1), (2) and (3). Parts (5) and (6), the conditions on the
 naive cotangent complex, are not among the three conditions of this equivalence; for those see
 `StacksFrontier/AlgebraicGeometry/Morphisms/Syntomic/FiniteNaiveCotangent.lean`."]
-theorem finite_syntomic_tfae {Y X : Scheme.{u}} (f : Y ⟶ X) :
+theorem finite_syntomic_tfae {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) :
     List.TFAE [
-      IsFinite f ∧ Syntomic f,
-      (IsFinite f ∧ Flat f) ∧ IsLocalCompleteIntersectionMorphism f,
-      ((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+      AlgebraicGeometry.IsFinite f ∧ Syntomic f,
+      (AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ IsLocalCompleteIntersectionMorphism f,
+      ((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
         ∀ x : X, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x)] := by
   have key := locallyQuasiFinite_syntomic_tfae f
-  have lqf : IsFinite f → LocallyQuasiFinite f := fun _ => inferInstance
+  have lqf : AlgebraicGeometry.IsFinite f → AlgebraicGeometry.LocallyQuasiFinite f := fun _ => inferInstance
   tfae_have 1 → 2 := fun h => by
     obtain ⟨⟨-, h2⟩, h3⟩ := (key.out 1 2).mp (by exact ⟨lqf h.1, h.2⟩)
     exact ⟨⟨h.1, h2⟩, h3⟩
@@ -166,18 +168,18 @@ theorem finite_syntomic_tfae {Y X : Scheme.{u}} (f : Y ⟶ X) :
 
 /-- A finite syntomic morphism of schemes is flat and a local complete intersection morphism. -/
 @[stacks 0FKY "the implication (1) ⟹ (2)"]
-theorem flat_and_isLocalCompleteIntersectionMorphism_of_finite_syntomic {Y X : Scheme.{u}}
-    {f : Y ⟶ X} (h : IsFinite f ∧ Syntomic f) :
-    (IsFinite f ∧ Flat f) ∧ IsLocalCompleteIntersectionMorphism f :=
+theorem flat_and_isLocalCompleteIntersectionMorphism_of_finite_syntomic {Y X : AlgebraicGeometry.Scheme.{u}}
+    {f : Y ⟶ X} (h : AlgebraicGeometry.IsFinite f ∧ Syntomic f) :
+    (AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ IsLocalCompleteIntersectionMorphism f :=
   (finite_syntomic_tfae f).out 1 2 |>.mp h
 
 /-- A finite flat local complete intersection morphism of schemes is locally of finite presentation
 and all of its fibres are local complete intersections over the residue fields of their base
 points. -/
 @[stacks 0FKY "the implication (2) ⟹ (3)", sga "6 VIII 1.4" "special case"]
-theorem locallyOfFinitePresentation_and_lci_fibers_of_finite_flat_lci {Y X : Scheme.{u}}
-    {f : Y ⟶ X} (h : (IsFinite f ∧ Flat f) ∧ IsLocalCompleteIntersectionMorphism f) :
-    ((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+theorem locallyOfFinitePresentation_and_lci_fibers_of_finite_flat_lci {Y X : AlgebraicGeometry.Scheme.{u}}
+    {f : Y ⟶ X} (h : (AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ IsLocalCompleteIntersectionMorphism f) :
+    ((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       ∀ x : X, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x) :=
   (finite_syntomic_tfae f).out 2 3 |>.mp h
 
@@ -185,10 +187,10 @@ theorem locallyOfFinitePresentation_and_lci_fibers_of_finite_flat_lci {Y X : Sch
 fibres are local complete intersections over the residue fields of their base points is
 syntomic. -/
 @[stacks 0FKY "the implication (3) ⟹ (1)"]
-theorem finite_syntomic_of_finite_flat_lci_fibers {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (h : ((IsFinite f ∧ Flat f) ∧ LocallyOfFinitePresentation f) ∧
+theorem finite_syntomic_of_finite_flat_lci_fibers {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (h : ((AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Flat f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) ∧
       ∀ x : X, IsLocalCompleteIntersectionOverField (f.fiberToSpecResidueField x)) :
-    IsFinite f ∧ Syntomic f :=
+    AlgebraicGeometry.IsFinite f ∧ Syntomic f :=
   (finite_syntomic_tfae f).out 3 1 |>.mp h
 
 /-! ### The presentation condition and syntomicity -/
@@ -196,8 +198,8 @@ theorem finite_syntomic_of_finite_flat_lci_fibers {Y X : Scheme.{u}} {f : Y ⟶ 
 /-- A finite morphism of schemes whose preimages of suitable affine opens of the target are cut out
 by as many equations as variables is syntomic. -/
 @[stacks 0FKY "the implication (4) ⟹ (1)"]
-theorem finite_syntomic_of_hasAffineSquarePresentation {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (h : IsFinite f ∧ HasAffineSquarePresentation f) : IsFinite f ∧ Syntomic f := by
+theorem finite_syntomic_of_hasAffineSquarePresentation {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (h : AlgebraicGeometry.IsFinite f ∧ HasAffineSquarePresentation f) : AlgebraicGeometry.IsFinite f ∧ Syntomic f := by
   have := h.1
   exact ⟨h.1, (locallyQuasiFinite_and_syntomic_of_hasLocalSquarePresentation
     ⟨inferInstance, hasLocalSquarePresentation_of_hasAffineSquarePresentation h.2⟩).2⟩
@@ -205,20 +207,20 @@ theorem finite_syntomic_of_hasAffineSquarePresentation {Y X : Scheme.{u}} {f : Y
 /-! ### The converse implication (1) ⟹ (4) -/
 
 /-- On affine opens, a syntomic morphism induces a syntomic algebra. -/
-theorem algebra_syntomic_appLE {Y X : Scheme.{u}} {f : Y ⟶ X} (hf : Syntomic f)
+theorem algebra_syntomic_appLE {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} (hf : Syntomic f)
     (U : X.affineOpens) (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) :
     letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
     Algebra.Syntomic Γ(X, U.val) Γ(Y, V.val) :=
-  (HasRingHomProperty.iff_appLE (P := @Syntomic) (Q := RingHom.Syntomic)).mp hf U V hVU
+  (AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @Syntomic) (Q := RingHom.Syntomic)).mp hf U V hVU
 
 /-- For a finite morphism, the sections over the preimage of an affine open form a module-finite
 algebra, also when that preimage is presented as another open. -/
-private theorem moduleFinite_appLE_of_eq {Y X : Scheme.{u}} {f : Y ⟶ X} [IsFinite f]
-    {U : X.Opens} (hU : IsAffineOpen U) {V : Y.Opens} (hV : f ⁻¹ᵁ U = V) :
+private theorem moduleFinite_appLE_of_eq {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} [AlgebraicGeometry.IsFinite f]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : Y.Opens} (hV : f ⁻¹ᵁ U = V) :
     letI : Algebra Γ(X, U) Γ(Y, V) := (f.appLE U V hV.ge).hom.toAlgebra
     Module.Finite Γ(X, U) Γ(Y, V) := by
   have hfin : (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom.Finite := by
-    rw [Scheme.Hom.appLE_eq_app]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
     exact f.finite_app U hU
   exact (f.appLE_congr le_rfl rfl hV (fun {_ _} g => g.hom.Finite)).mp hfin
 
@@ -246,14 +248,14 @@ private theorem nonempty_algEquiv_quotient_of_subsingleton (R S : Type u) [CommR
 /-- A finite syntomic morphism of schemes is, over a suitable affine open neighbourhood of every
 point of the target, cut out of a polynomial ring by as many equations as variables. -/
 @[stacks 0FKY "the implication (1) ⟹ (4)"]
-theorem hasAffineSquarePresentation_of_finite_syntomic {Y X : Scheme.{u}} {f : Y ⟶ X}
-    (h : IsFinite f ∧ Syntomic f) : IsFinite f ∧ HasAffineSquarePresentation f := by
+theorem hasAffineSquarePresentation_of_finite_syntomic {Y X : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X}
+    (h : AlgebraicGeometry.IsFinite f ∧ Syntomic f) : AlgebraicGeometry.IsFinite f ∧ HasAffineSquarePresentation f := by
   classical
   have := h.1
   refine ⟨h.1, fun x => ?_⟩
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
-  have hVY : IsAffineOpen (f ⁻¹ᵁ V) := IsAffineHom.isAffine_preimage V hV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
+  have hVY : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V) := AlgebraicGeometry.IsAffineHom.isAffine_preimage V hV
   let : Algebra Γ(X, V) Γ(Y, f ⁻¹ᵁ V) := (f.appLE V (f ⁻¹ᵁ V) le_rfl).hom.toAlgebra
   have : Module.Finite Γ(X, V) Γ(Y, f ⁻¹ᵁ V) := moduleFinite_appLE_of_eq hV rfl
   have : Algebra.Syntomic Γ(X, V) Γ(Y, f ⁻¹ᵁ V) :=
@@ -264,11 +266,11 @@ theorem hasAffineSquarePresentation_of_finite_syntomic {Y X : Scheme.{u}} {f : Y
   have hxa : x ∈ X.basicOpen a := by
     rw [← hV.fromSpec_image_basicOpen]
     exact ⟨hV.primeIdealOf ⟨x, hxV⟩, haV, hV.fromSpec_primeIdealOf ⟨x, hxV⟩⟩
-  have hVa : IsAffineOpen (X.basicOpen a) := hV.basicOpen a
+  have hVa : AlgebraicGeometry.IsAffineOpen (X.basicOpen a) := hV.basicOpen a
   refine ⟨⟨X.basicOpen a, hVa⟩, hxa, ?_⟩
   have hb : f.app V a = algebraMap Γ(X, V) Γ(Y, f ⁻¹ᵁ V) a := by
-    rw [RingHom.algebraMap_toAlgebra, Scheme.Hom.appLE_eq_app]
-  refine (f.appLE_congr le_rfl rfl (Scheme.preimage_basicOpen f a)
+    rw [RingHom.algebraMap_toAlgebra, AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+  refine (f.appLE_congr le_rfl rfl (AlgebraicGeometry.Scheme.preimage_basicOpen f a)
     (fun {R S} g => let := g.hom.toAlgebra
       ∃ (n : ℕ) (p : Fin n → MvPolynomial (Fin n) R),
         Nonempty (S ≃ₐ[R] (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range p))))).mpr ?_
@@ -284,7 +286,7 @@ theorem hasAffineSquarePresentation_of_finite_syntomic {Y X : Scheme.{u}} {f : Y
     IsScalarTower.of_algebraMap_eq' (by ext r; rfl)
   let : Algebra Γ(X, X.basicOpen a) Γ(Y, Y.basicOpen (f.app V a)) :=
     (f.appLE (X.basicOpen a) (Y.basicOpen (f.app V a))
-      (Scheme.preimage_basicOpen f a).ge).hom.toAlgebra
+      (AlgebraicGeometry.Scheme.preimage_basicOpen f a).ge).hom.toAlgebra
   let : IsScalarTower Γ(X, V) Γ(X, X.basicOpen a) Γ(Y, Y.basicOpen (f.app V a)) := by
     refine IsScalarTower.of_algebraMap_eq' ?_
     have hX : f.appLE V (f ⁻¹ᵁ V) le_rfl ≫
@@ -293,7 +295,7 @@ theorem hasAffineSquarePresentation_of_finite_syntomic {Y X : Scheme.{u}} {f : Y
       rw [f.appLE_map]
     have hY : X.presheaf.map (homOfLE (X.basicOpen_le a)).op ≫
         f.appLE (X.basicOpen a) (Y.basicOpen (f.app V a))
-          (Scheme.preimage_basicOpen f a).ge =
+          (AlgebraicGeometry.Scheme.preimage_basicOpen f a).ge =
         f.appLE V (Y.basicOpen (f.app V a)) (Y.basicOpen_le (f.app V a)) := by
       rw [f.map_appLE]
     have hcg := congrArg CommRingCat.Hom.hom (hX.trans hY.symm)
@@ -304,7 +306,7 @@ theorem hasAffineSquarePresentation_of_finite_syntomic {Y X : Scheme.{u}} {f : Y
     exact hVY.isLocalization_basicOpen (f.app V a)
   have := hrgci Γ(X, X.basicOpen a) Γ(Y, Y.basicOpen (f.app V a))
   have : Module.Finite Γ(X, X.basicOpen a) Γ(Y, Y.basicOpen (f.app V a)) :=
-    moduleFinite_appLE_of_eq hVa (Scheme.preimage_basicOpen f a)
+    moduleFinite_appLE_of_eq hVa (AlgebraicGeometry.Scheme.preimage_basicOpen f a)
   rcases subsingleton_or_nontrivial Γ(Y, Y.basicOpen (f.app V a)) with hsub | hnt
   · exact nonempty_algEquiv_quotient_of_subsingleton _ _
   obtain ⟨q⟩ : Nonempty (PrimeSpectrum Γ(Y, Y.basicOpen (f.app V a))) := inferInstance
@@ -317,3 +319,4 @@ theorem hasAffineSquarePresentation_of_finite_syntomic {Y X : Scheme.{u}} {f : Y
 end AlgebraicGeometry
 
 end
+end Stacks

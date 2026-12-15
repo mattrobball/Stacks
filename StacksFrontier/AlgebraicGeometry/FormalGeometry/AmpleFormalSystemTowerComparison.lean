@@ -73,7 +73,7 @@ universe u
 namespace Stacks.AmpleFormalSystemTowerComparison
 
 open Stacks.CoherentTower
-open AlgebraicGeometry.Scheme.Modules (pullback pullbackComp pullbackCongr)
+open _root_.AlgebraicGeometry.Scheme.Modules (pullback pullbackComp pullbackCongr)
 
 /-! ### Identifications among iterated pullback functors -/
 
@@ -95,8 +95,8 @@ attribute [local simp] associator_hom_eq_id associator_inv_eq_id
 @[reassoc]
 public lemma whiskerLeft_pullbackCongr {P Q R : Scheme.{u}} {u u' : P ⟶ Q} (h : u = u')
     (v : Q ⟶ R) :
-    Functor.whiskerLeft (pullback v) (pullbackCongr h).hom ≫ (pullbackComp u' v).hom =
-      (pullbackComp u v).hom ≫
+    Functor.whiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback v) (pullbackCongr h).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp u' v).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp u v).hom ≫
         (pullbackCongr (show u ≫ v = u' ≫ v by rw [h])).hom := by
   subst h
   simp [pullbackCongr]
@@ -104,20 +104,20 @@ public lemma whiskerLeft_pullbackCongr {P Q R : Scheme.{u}} {u u' : P ⟶ Q} (h 
 /-- **Pulling back along `v` and then along `u` is pulling back along a morphism `w = u ≫ v`.**
 This is `Scheme.Modules.pullbackComp` followed by the identification of `u ≫ v` with `w`. -/
 public def pullbackCompIso {A B C : Scheme.{u}} {u : A ⟶ B} {v : B ⟶ C} {w : A ⟶ C}
-    (h : u ≫ v = w) : pullback v ⋙ pullback u ≅ pullback w :=
-  pullbackComp u v ≪≫ pullbackCongr h
+    (h : u ≫ v = w) : AlgebraicGeometry.Scheme.Modules.pullback v ⋙ AlgebraicGeometry.Scheme.Modules.pullback u ≅ AlgebraicGeometry.Scheme.Modules.pullback w :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp u v ≪≫ pullbackCongr h
 
 /-- For the reflexive equation `u ≫ v = u ≫ v`, `pullbackCompIso` is `pullbackComp u v`. -/
 @[simp]
 public lemma pullbackCompIso_rfl {A B C : Scheme.{u}} (u : A ⟶ B) (v : B ⟶ C) :
-    pullbackCompIso (rfl : u ≫ v = u ≫ v) = pullbackComp u v := by
+    pullbackCompIso (rfl : u ≫ v = u ≫ v) = AlgebraicGeometry.Scheme.Modules.pullbackComp u v := by
   simp [pullbackCompIso, pullbackCongr]
 
 /-- **Two factorisations of one morphism give isomorphic iterated pullback functors.** -/
 public def pullbackCompIso₂ {A B B' C : Scheme.{u}} {u : A ⟶ B} {v : B ⟶ C} {u' : A ⟶ B'}
     {v' : B' ⟶ C} (h : u ≫ v = u' ≫ v') :
-    pullback v ⋙ pullback u ≅ pullback v' ⋙ pullback u' :=
-  pullbackComp u v ≪≫ pullbackCongr h ≪≫ (pullbackComp u' v').symm
+    AlgebraicGeometry.Scheme.Modules.pullback v ⋙ AlgebraicGeometry.Scheme.Modules.pullback u ≅ AlgebraicGeometry.Scheme.Modules.pullback v' ⋙ AlgebraicGeometry.Scheme.Modules.pullback u' :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp u v ≪≫ pullbackCongr h ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackComp u' v').symm
 
 variable {X₁ X₂ Y₁ Y₂ W : Scheme.{u}} (i : X₁ ⟶ X₂) (c₁ : X₁ ⟶ Y₁) (c₂ : X₂ ⟶ Y₂)
   (j : Y₁ ⟶ Y₂) (l : Y₂ ⟶ W)
@@ -125,23 +125,23 @@ variable {X₁ X₂ Y₁ Y₂ W : Scheme.{u}} (i : X₁ ⟶ X₂) (c₁ : X₁ �
 /-- **The iterated pullback along a three-step factorisation `i ≫ c₂ ≫ l`**, assembled by
 combining `c₂` with `l` first and then with `i`. -/
 public def pullbackAssocIso :
-    (pullback l ⋙ pullback c₂) ⋙ pullback i ≅ pullback (i ≫ c₂ ≫ l) :=
-  Functor.isoWhiskerRight (pullbackComp c₂ l) (pullback i) ≪≫ pullbackComp i (c₂ ≫ l)
+    (AlgebraicGeometry.Scheme.Modules.pullback l ⋙ AlgebraicGeometry.Scheme.Modules.pullback c₂) ⋙ AlgebraicGeometry.Scheme.Modules.pullback i ≅ AlgebraicGeometry.Scheme.Modules.pullback (i ≫ c₂ ≫ l) :=
+  Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackComp c₂ l) (AlgebraicGeometry.Scheme.Modules.pullback i) ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackComp i (c₂ ≫ l)
 
 /-- The forward map of `pullbackAssocIso i c₂ l` is the whiskered forward map of
 `pullbackComp c₂ l` followed by the forward map of `pullbackComp i (c₂ ≫ l)`. -/
 @[simp]
 public lemma pullbackAssocIso_hom :
     (pullbackAssocIso i c₂ l).hom =
-      Functor.whiskerRight (pullbackComp c₂ l).hom (pullback i) ≫
-        (pullbackComp i (c₂ ≫ l)).hom := rfl
+      Functor.whiskerRight (AlgebraicGeometry.Scheme.Modules.pullbackComp c₂ l).hom (AlgebraicGeometry.Scheme.Modules.pullback i) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp i (c₂ ≫ l)).hom := rfl
 
 /-- **The associativity axiom of the pullback pseudofunctor**, in the form used below: combining
 `i` with `c₂` first and then with `l` agrees with combining `c₂` with `l` first. -/
 @[reassoc]
 public lemma whiskerLeft_pullbackComp_hom :
-    Functor.whiskerLeft (pullback l) (pullbackComp i c₂).hom ≫
-        (pullbackComp (i ≫ c₂) l).hom =
+    Functor.whiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback l) (AlgebraicGeometry.Scheme.Modules.pullbackComp i c₂).hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (i ≫ c₂) l).hom =
       (pullbackAssocIso i c₂ l).hom ≫ eqToHom (by simp) := by
   rw [← Iso.inv_comp_eq]
   simpa [pullbackAssocIso] using
@@ -150,8 +150,8 @@ public lemma whiskerLeft_pullbackComp_hom :
 /-- `whiskerLeft_pullbackComp_hom` with the first factor inverted. -/
 @[reassoc]
 public lemma whiskerLeft_pullbackComp_inv :
-    Functor.whiskerLeft (pullback l) (pullbackComp i c₂).inv ≫ (pullbackAssocIso i c₂ l).hom =
-      (pullbackComp (i ≫ c₂) l).hom ≫ eqToHom (by simp) := by
+    Functor.whiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback l) (AlgebraicGeometry.Scheme.Modules.pullbackComp i c₂).inv ≫ (pullbackAssocIso i c₂ l).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (i ≫ c₂) l).hom ≫ eqToHom (by simp) := by
   rw [← Functor.isoWhiskerLeft_inv, Iso.inv_comp_eq, Functor.isoWhiskerLeft_hom,
     whiskerLeft_pullbackComp_hom_assoc]
   simp
@@ -162,7 +162,7 @@ public lemma whiskerLeft_pullbackComp_inv :
 public lemma pullbackAssocIso_hom_eq (hc : i ≫ c₂ = c₁ ≫ j)
     (h₁ : c₁ ≫ j ≫ l = i ≫ c₂ ≫ l) :
     (pullbackAssocIso i c₂ l).hom =
-      Functor.whiskerLeft (pullback l) (pullbackCompIso₂ hc).hom ≫
+      Functor.whiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback l) (pullbackCompIso₂ hc).hom ≫
         (pullbackAssocIso c₁ j l).hom ≫ (pullbackCongr h₁).hom := by
   simp only [pullbackCompIso₂, Iso.trans_hom, Iso.symm_hom, Functor.whiskerLeft_comp,
     Category.assoc]
@@ -182,9 +182,9 @@ public lemma pullbackCoherence {X₁ X₂ Y₁ Y₂ W : Scheme.{u}} {i : X₁ �
     {c₂ : X₂ ⟶ Y₂} {j : Y₁ ⟶ Y₂} {l₁ : Y₁ ⟶ W} {l₂ : Y₂ ⟶ W} {k₁ : X₁ ⟶ W} {k₂ : X₂ ⟶ W}
     (hc : i ≫ c₂ = c₁ ≫ j) (hl : j ≫ l₂ = l₁) (hk : i ≫ k₂ = k₁)
     (h₁ : c₁ ≫ l₁ = k₁) (h₂ : c₂ ≫ l₂ = k₂) :
-    Functor.whiskerRight (pullbackCompIso h₂).hom (pullback i) ≫ (pullbackCompIso hk).hom =
-      Functor.whiskerLeft (pullback l₂) (pullbackCompIso₂ hc).hom ≫
-        Functor.whiskerRight (pullbackCompIso hl).hom (pullback c₁) ≫
+    Functor.whiskerRight (pullbackCompIso h₂).hom (AlgebraicGeometry.Scheme.Modules.pullback i) ≫ (pullbackCompIso hk).hom =
+      Functor.whiskerLeft (AlgebraicGeometry.Scheme.Modules.pullback l₂) (pullbackCompIso₂ hc).hom ≫
+        Functor.whiskerRight (pullbackCompIso hl).hom (AlgebraicGeometry.Scheme.Modules.pullback c₁) ≫
           (pullbackCompIso h₁).hom := by
   subst hl
   subst h₂
@@ -211,7 +211,7 @@ public def transport [∀ n : ℕ, IsLocallyNoetherian (Xn n)]
     { obj := fun n => (Scheme.Modules.pullback (c n)).obj (F.obj n)
       isCoherent := fun n =>
         haveI := F.isCoherent n
-        isCoherent_pullback (c n) (F.obj n)
+        AlgebraicGeometry.isCoherent_pullback (c n) (F.obj n)
       transitionIso := fun n =>
         (pullbackCompIso₂ (hc n)).app (F.obj (n + 1)) ≪≫
           (Scheme.Modules.pullback (c n)).mapIso (F.transitionIso n) }

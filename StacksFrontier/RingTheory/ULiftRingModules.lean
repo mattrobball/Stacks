@@ -274,12 +274,12 @@ def tensorUliftCongr (E : (T₂ ⊗[T₁] X) ≃ₗ[T₂] (T₂ ⊗[R₀] Y)) :
       (ULift.{u} T₂ ⊗[ULift.{u} R₀] ULift.{u} Y) :=
   (tensorBaseCongr (ULift.ringEquiv.symm : T₁ ≃+* ULift.{u} T₁)
       (fun _ => rfl) (fun _ _ => rfl)).trans
-    ((congr (LinearEquiv.refl (ULift.{u} T₂) (ULift.{u} T₂))
+    ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl (ULift.{u} T₂) (ULift.{u} T₂))
         (ULift.moduleEquiv : ULift.{u} X ≃ₗ[T₁] X)).trans
       ((cancelBaseChange T₁ T₂ (ULift.{u} T₂) (ULift.{u} T₂) X).symm.trans
-        ((congr (LinearEquiv.refl (ULift.{u} T₂) (ULift.{u} T₂)) E).trans
+        ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl (ULift.{u} T₂) (ULift.{u} T₂)) E).trans
           ((cancelBaseChange R₀ T₂ (ULift.{u} T₂) (ULift.{u} T₂) Y).trans
-            ((congr (LinearEquiv.refl (ULift.{u} T₂) (ULift.{u} T₂))
+            ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl (ULift.{u} T₂) (ULift.{u} T₂))
                 (ULift.moduleEquiv : ULift.{u} Y ≃ₗ[R₀] Y).symm).trans
               (tensorBaseCongr (ULift.ringEquiv.symm : R₀ ≃+* ULift.{u} R₀)
                 (fun _ => rfl) (fun _ _ => rfl)).symm)))))
@@ -299,7 +299,7 @@ def tensorUliftCongrOfRingEquiv (γ : ULift.{u} T₁ ≃+* R₁)
     (R₂ ⊗[R₁] ULift.{u} X) ≃ₗ[R₂] (R₂ ⊗[ULift.{u} R₀] ULift.{u} Y) :=
   (tensorBaseCongr γ hC hX).trans
     ((cancelBaseChange (ULift.{u} T₁) (ULift.{u} T₂) R₂ R₂ (ULift.{u} X)).symm.trans
-      ((congr (LinearEquiv.refl R₂ R₂) (tensorUliftCongr E)).trans
+      ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl R₂ R₂) (tensorUliftCongr E)).trans
         (cancelBaseChange (ULift.{u} R₀) (ULift.{u} T₂) R₂ R₂ (ULift.{u} Y))))
 
 end Chain

@@ -59,7 +59,7 @@ open Stacks.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
   {r : ℕ}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Osharp r))
 
 /-- **The germ of a combination of ordered exterior products is the corresponding combination of

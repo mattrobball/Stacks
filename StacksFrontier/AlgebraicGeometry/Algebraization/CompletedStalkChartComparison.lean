@@ -62,10 +62,10 @@ theorem formalStalkQuotientEquivStalk_apply_mk (n : ℕ) (z : formalStalk G x) :
 
 /-- **The level identifications of the formal stalk are compatible with the transition maps.** -/
 theorem formalStalkQuotientEquivStalk_transitionMap {m n : ℕ} (h : m ≤ n)
-    (z : formalStalk G x ⧸ (IdealSheafData.stalk J x ^ (n + 1) •
+    (z : formalStalk G x ⧸ (AlgebraicGeometry.IdealSheafData.stalk J x ^ (n + 1) •
       (⊤ : Submodule (X.presheaf.stalk x) (formalStalk G x)))) :
     formalStalkQuotientEquivStalk G x m
-        (AdicCompletion.transitionMap (IdealSheafData.stalk J x) (formalStalk G x)
+        (AdicCompletion.transitionMap (AlgebraicGeometry.IdealSheafData.stalk J x) (formalStalk G x)
           (Nat.succ_le_succ h) z) =
       ((modulesStalkFunctor X x).map (G.obj.map (homOfLE h).op)).hom
         (formalStalkQuotientEquivStalk G x n z) := by
@@ -174,7 +174,7 @@ include halg in
 with its `A`-module structure through `baseToPointStalk`. -/
 def formalStalkLevelEquiv (n : ℕ) :
     (formalStalk (coherentAdicSystemOfFiniteModuleModel S M hM) y ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ (n + 1) •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             (formalStalk (coherentAdicSystemOfFiniteModuleModel S M hM) y)))) ≃ₗ[S.A]
       (ModuleCat.restrictScalars.{u} (baseToPointStalk S y)).obj
@@ -264,7 +264,7 @@ include hf halg in
 `A`-linearly. -/
 def completedStalkChartLevelEquiv : ∀ n : ℕ,
     (formalStalk (coherentAdicSystemOfFiniteModuleModel S M hM) y ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ n •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ n •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             (formalStalk (coherentAdicSystemOfFiniteModuleModel S M hM) y)))) ≃ₗ[S.A]
       (Nq ⧸ (((S.I.map (algebraMap S.A (Localization.Away f))).map (algebraMap
@@ -272,7 +272,7 @@ def completedStalkChartLevelEquiv : ∀ n : ℕ,
           (Localization.Away f)))).map (algebraMap _ Rq) ^ n • (⊤ : Submodule Rq Nq)))
   | 0 =>
     haveI := subsingleton_quotient_idealPow_zero_smul_top
-      (IdealSheafData.stalk (idealOnOpen S) y)
+      (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y)
       (formalStalk (coherentAdicSystemOfFiniteModuleModel S M hM) y)
     haveI := subsingleton_quotient_idealPow_zero_smul_top
       (((S.I.map (algebraMap S.A (Localization.Away f))).map (algebraMap
@@ -289,7 +289,7 @@ theorem completedStalkChartLevelEquiv_transitionMap
       AdicCompletion.transitionMap _ N (Nat.succ_le_succ h) (e n z) =
         e m (LocalizedModule.map (Submonoid.powers f) (M.map (homOfLE h).op).hom z))
     {m n : ℕ} (h : m ≤ n) (x : formalStalk (coherentAdicSystemOfFiniteModuleModel S M hM) y ⧸
-        (IdealSheafData.stalk (idealOnOpen S) y ^ n •
+        (AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ n •
           (⊤ : Submodule (S.U.toScheme.presheaf.stalk y)
             (formalStalk (coherentAdicSystemOfFiniteModuleModel S M hM) y)))) :
     AdicCompletion.transitionMap _ Nq h
@@ -336,7 +336,7 @@ theorem completedStalkChartAddEquiv_smul
         (Localization.Away f) (AdicCompletion (S.I.map (algebraMap S.A (Localization.Away f)))
           (Localization.Away f)))).map (algebraMap _ Rq)) Rq)
     (ψ : ∀ n : ℕ, (S.U.toScheme.presheaf.stalk y ⧸
-        IdealSheafData.stalk (idealOnOpen S) y ^ n) →ₐ[S.A]
+        AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ n) →ₐ[S.A]
       (Rq ⧸ (((S.I.map (algebraMap S.A (Localization.Away f))).map (algebraMap
         (Localization.Away f) (AdicCompletion (S.I.map (algebraMap S.A (Localization.Away f)))
           (Localization.Away f)))).map (algebraMap _ Rq)) ^ n))
@@ -396,7 +396,7 @@ theorem exists_completedLocalRing_chartRingEquiv
           (Localization.Away f) (AdicCompletion (S.I.map (algebraMap S.A (Localization.Away f)))
             (Localization.Away f)))).map (algebraMap _ Rq)) Rq)
       (ψ : ∀ n : ℕ, (S.U.toScheme.presheaf.stalk y ⧸
-          IdealSheafData.stalk (idealOnOpen S) y ^ n) →ₐ[S.A]
+          AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y ^ n) →ₐ[S.A]
         (Rq ⧸ (((S.I.map (algebraMap S.A (Localization.Away f))).map (algebraMap
           (Localization.Away f) (AdicCompletion (S.I.map (algebraMap S.A (Localization.Away f)))
             (Localization.Away f)))).map (algebraMap _ Rq)) ^ n)),
@@ -406,7 +406,7 @@ theorem exists_completedLocalRing_chartRingEquiv
   have hfg : (S.I.map (algebraMap S.A (Localization.Away f))).FG := Ideal.fg_of_isNoetherianRing _
   have h1 : (S.I.map (algebraMap S.A (Localization.Away f))).map
       (algebraMap (Localization.Away f) (S.U.toScheme.presheaf.stalk y)) =
-      IdealSheafData.stalk (idealOnOpen S) y :=
+      AlgebraicGeometry.IdealSheafData.stalk (idealOnOpen S) y :=
     map_map_chartIdeal_eq_stalk_idealOnOpen S y f halg
   have h2 : ((S.I.map (algebraMap S.A (Localization.Away f))).map (algebraMap (Localization.Away f)
       (AdicCompletion (S.I.map (algebraMap S.A (Localization.Away f))) (Localization.Away f)))).map

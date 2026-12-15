@@ -114,10 +114,10 @@ public instance sheafHomFunctor_preservesLimitsOfShape (X : Scheme.{u}) (G : X.M
 public noncomputable def internalHomCoherent (X : Scheme.{u})
     (G F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf := by
-  have hG : _root_.SheafOfModules.IsCoherent G.obj := G.property
+  have hG : Root.SheafOfModules.IsCoherent G.obj := G.property
   have hFs : Stacks.SheafOfModules.IsCoherent F.obj :=
     (Stacks.AlgebraicGeometry.ProperMapping.isCoherent_iff F.obj).mp F.property
-  letI : G.obj.IsCoherent := hG
+  letI : (Root.SheafOfModules.IsCoherent G.obj) := hG
   letI hfp : G.obj.IsFinitePresentation := isFinitePresentation_of_isCoherent G.obj
   refine ⟨(sheafHomFunctor X (coherentObj G)).obj F.obj, ?_⟩
   exact (Stacks.AlgebraicGeometry.ProperMapping.isCoherent_iff _).mpr

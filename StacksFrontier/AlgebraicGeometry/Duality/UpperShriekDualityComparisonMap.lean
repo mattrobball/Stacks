@@ -37,15 +37,15 @@ compactification.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -91,13 +91,13 @@ theorem comparison_map_pullTensorIso_hom (P Q : Std B) :
 
 /-- The tensor product of `pullModelIso` at the locally small model, as two whiskerings. -/
 theorem canonicalTensor_map_pullModelIso_hom (P Q : Std B) :
-    (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal A)).map
+    (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal A)).map
         ((pullModelIso g).hom.app P ×ₘ (pullModelIso g).hom.app Q) =
       ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor A.sheaf).map
           ((StacksDraft.DerivedModel.derivedPullbackModelIso g.toLRSHom.toShHom).hom.app P)).app _ ≫
         ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor A.sheaf).obj _).map
           ((StacksDraft.DerivedModel.derivedPullbackModelIso g.toLRSHom.toShHom).hom.app Q) := by
-  let := Scheme.Modules.canonicalDerivedMonoidal A
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal A
   exact MonoidalCategory.tensorHom_def _ _
 
 /-- The comparison of the two derived tensor products of `D(𝒪_A)`, there and back. -/
@@ -126,14 +126,14 @@ theorem pullTensorIso_hom_model (P Q : Std B) :
         ((comparison A).functor.map (((ProjectionFormulaLocallySmall.standardTensorIso A).inv.app
           ((pull g).obj P)).app ((pull g).obj Q)) ≫
           (tensorModelIso A).inv.app ((pull g).obj P, (pull g).obj Q)) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal A)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal A)).map
           ((pullModelIso g).hom.app P ×ₘ (pullModelIso g).hom.app Q) =
-      (pullModelIso g).hom.app (((tensor B).obj P).obj Q) ≫
+      (pullModelIso g).hom.app (((TwistedInverseImageDuality.tensor B).obj P).obj Q) ≫
         (Stacks.Duality.derivedPullback g).map ((comparison B).functor.map
           (((ProjectionFormulaLocallySmall.standardTensorIso B).inv.app P).app Q)) ≫
         (Stacks.Duality.derivedPullback g).map ((tensorModelIso B).inv.app (P, Q)) ≫
-        @Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal B) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal A) (Stacks.Duality.derivedPullback g)
+        @Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal B) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal A) (Stacks.Duality.derivedPullback g)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             g.toLRSHom.toShHom).toOplaxMonoidal
           ((comparison B).functor.obj P) ((comparison B).functor.obj Q) := by
@@ -149,13 +149,13 @@ theorem pullTensorIso_hom_model (P Q : Std B) :
     ((comparison A).functor.map (((ProjectionFormulaLocallySmall.standardTensorIso A).inv.app
           ((pull g).obj P)).app ((pull g).obj Q)))
     ((tensorModelIso A).inv.app ((pull g).obj P, (pull g).obj Q))
-    ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal A)).map
+    ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal A)).map
         ((pullModelIso g).hom.app P ×ₘ (pullModelIso g).hom.app Q))
     (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor A.sheaf).map
           ((StacksDraft.DerivedModel.derivedPullbackModelIso g.toLRSHom.toShHom).hom.app P)).app _ ≫
         ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor A.sheaf).obj _).map
           ((StacksDraft.DerivedModel.derivedPullbackModelIso g.toLRSHom.toShHom).hom.app Q))
-    ((pullModelIso g).hom.app (((tensor B).obj P).obj Q))
+    ((pullModelIso g).hom.app (((TwistedInverseImageDuality.tensor B).obj P).obj Q))
     ((pullModelIso g).app ((ProjectionFormulaMonoidal.standardTensor B).obj (P, Q)))
     ((Stacks.Duality.derivedPullback g).map ((comparison B).functor.map
         (((ProjectionFormulaLocallySmall.standardTensorIso B).inv.app P).app Q)))
@@ -163,8 +163,8 @@ theorem pullTensorIso_hom_model (P Q : Std B) :
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctorModelIso B.sheaf).hom.app
           P).app Q))
     ((Stacks.Duality.derivedPullback g).map ((tensorModelIso B).inv.app (P, Q)))
-    (@Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal B) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal A) (Stacks.Duality.derivedPullback g)
+    (@Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal B) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal A) (Stacks.Duality.derivedPullback g)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             g.toLRSHom.toShHom).toOplaxMonoidal
           ((comparison B).functor.obj P) ((comparison B).functor.obj Q))
@@ -259,8 +259,8 @@ theorem tensor_three_chase {C : Type*} [Category C] [MonoidalCategory C] {P₀ P
     R : C}
     (a : P₀ ⟶ P₁) (c : P₁ ⟶ P₂) (e : P₂ ⟶ P₃) (ε : P₀ ⟶ P₃) (b : Q₀ ⟶ Q₁) (d : Q₁ ⟶ Q₂)
     (f : Q₂ ⟶ Q₃) (p : Q₀ ⟶ R) (k : R ⟶ Q₃) (h₁ : a ≫ c ≫ e = ε) (h₂ : b ≫ d ≫ f = p ≫ k) :
-    (tensor C).map (a ×ₘ b) ≫ (tensor C).map (c ×ₘ d) ≫ (tensor C).map (e ×ₘ f) =
-      (tensor C).map (ε ×ₘ p) ≫ P₃ ◁ k := by
+    (CategoryTheory.MonoidalCategory.tensor C).map (a ×ₘ b) ≫ (CategoryTheory.MonoidalCategory.tensor C).map (c ×ₘ d) ≫ (CategoryTheory.MonoidalCategory.tensor C).map (e ×ₘ f) =
+      (CategoryTheory.MonoidalCategory.tensor C).map (ε ×ₘ p) ≫ P₃ ◁ k := by
   change (a ⊗ₘ b) ≫ (c ⊗ₘ d) ≫ (e ⊗ₘ f) = (ε ⊗ₘ p) ≫ P₃ ◁ k
   rw [tensorHom_comp_tensorHom, tensorHom_comp_tensorHom, h₁, h₂, MonoidalCategory.tensorHom_def,
     MonoidalCategory.tensorHom_def,
@@ -291,15 +291,15 @@ comparisons of the models and of `L(ι)^*` of a tensor product, the one for `f` 
 followed by `Lι^*Lf₁^* ≅ Lf^*` and the tensorator of `Lι^*` on `D_QCoh`. -/
 theorem tensorPullComparison_restriction (A : quasiCoherentDerivedCategory X₁) (D : Std Y₀)
     (hD : qcoh Y₀ D) :
-    (comparison X₀).functor.map (((tensor X₀).map ((pullModelConj ι).hom.app A.obj)).app
+    (comparison X₀).functor.map (((TwistedInverseImageDuality.tensor X₀).map ((pullModelConj ι).hom.app A.obj)).app
         ((pull f).obj D)) ≫
       (comparison X₀).functor.map
-        (((tensor X₀).obj ((pull ι).obj ((comparison X₁).inverse.obj A.obj))).map
+        (((TwistedInverseImageDuality.tensor X₀).obj ((pull ι).obj ((comparison X₁).inverse.obj A.obj))).map
           ((pullCompIso ι f₁ f w).inv.app D)) ≫
       (comparison X₀).functor.map
         (pullTensorIso ι ((comparison X₁).inverse.obj A.obj) ((pull f₁).obj D)).inv ≫
       (pullModelIso ι).hom.app
-        (((tensor X₁).obj ((comparison X₁).inverse.obj A.obj)).obj ((pull f₁).obj D)) ≫
+        (((TwistedInverseImageDuality.tensor X₁).obj ((comparison X₁).inverse.obj A.obj)).obj ((pull f₁).obj D)) ≫
       (Stacks.Duality.derivedPullback ι).map (tensorPullComparison f₁ A D hD) =
     tensorPullComparison f ((quasiCoherentDerivedPullback' ι).obj A) D hD ≫
       (((quasiCoherentDerivedTensorIsoCurriedTensor X₀).hom.app
@@ -316,7 +316,7 @@ theorem tensorPullComparison_restriction (A : quasiCoherentDerivedCategory X₁)
       (Stacks.Duality.derivedPullback ι).map ((tensorModelIso X₁).inv.app (((comparison
           X₁).inverse.obj A.obj), ((pull f₁).obj D))) ≫
       (Stacks.Duality.derivedPullback ι).map ((@MonoidalCategory.tensor _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X₁)).map
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₁)).map
         ((comparison X₁).counitIso.hom.app A.obj ×ₘ
           (StacksDraft.DerivedModel.derivedPullbackModelIso f₁.toLRSHom.toShHom).hom.app D)) ≫
       (Stacks.Duality.derivedPullback ι).map ((swapIso X₁).hom.app (A,
@@ -329,28 +329,28 @@ theorem tensorPullComparison_restriction (A : quasiCoherentDerivedCategory X₁)
         f₁).obj D)).hom)
     ((comparison X₀).functor.map (pullTensorIso ι ((comparison X₁).inverse.obj A.obj) ((pull
         f₁).obj D)).inv) _ _ _ _ _ _
-    (@Functor.OplaxMonoidal.δ _ _ (Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
+    (@Functor.OplaxMonoidal.δ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             ι.toLRSHom.toShHom).toOplaxMonoidal
           ((comparison X₁).functor.obj ((comparison X₁).inverse.obj A.obj)) ((comparison
               X₁).functor.obj ((pull f₁).obj D)))
-    (@Functor.LaxMonoidal.μ _ _ (Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
+    (@Functor.LaxMonoidal.μ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             ι.toLRSHom.toShHom).toLaxMonoidal
           ((comparison X₁).functor.obj ((comparison X₁).inverse.obj A.obj)) ((comparison
               X₁).functor.obj ((pull f₁).obj D)))
     (Functor.map_inv_hom' _ _)
-    (@Functor.Monoidal.δ_μ _ _ (Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
+    (@Functor.Monoidal.δ_μ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
           (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
             ι.toLRSHom.toShHom) ((comparison X₁).functor.obj ((comparison X₁).inverse.obj A.obj))
                 ((comparison X₁).functor.obj ((pull f₁).obj D)))
     (pullTensorIso_hom_model ι ((comparison X₁).inverse.obj A.obj) ((pull f₁).obj D))
   have h₂ := nat_two_chase (comparison X₀).functor
-    (((tensor X₀).map ((pullModelConj ι).hom.app A.obj)).app ((pull f).obj D))
-    (((tensor X₀).obj ((pull ι).obj ((comparison X₁).inverse.obj A.obj))).map ((pullCompIso ι f₁ f
+    (((TwistedInverseImageDuality.tensor X₀).map ((pullModelConj ι).hom.app A.obj)).app ((pull f).obj D))
+    (((TwistedInverseImageDuality.tensor X₀).obj ((pull ι).obj ((comparison X₁).inverse.obj A.obj))).map ((pullCompIso ι f₁ f
         w).inv.app D))
     (((ProjectionFormulaLocallySmall.standardTensorIso X₀).inv.app ((pull ι).obj ((comparison
         X₁).inverse.obj A.obj))).app
@@ -365,7 +365,7 @@ theorem tensorPullComparison_restriction (A : quasiCoherentDerivedCategory X₁)
         ((pull f₁).obj D)))
     ((tensorModelIso X₀).inv.app (((comparison X₀).inverse.obj ((quasiCoherentDerivedPullback'
         ι).obj A).obj), ((pull f).obj D)))
-    ((@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X₀)).map
+    ((@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₀)).map
       ((comparison X₀).functor.map ((pullModelConj ι).hom.app A.obj) ×ₘ
         (comparison X₀).functor.map ((pullCompIso ι f₁ f w).inv.app D)))
     ((Functor.uncurry.map (ProjectionFormulaLocallySmall.standardTensorIso X₀).inv).naturality
@@ -377,8 +377,8 @@ theorem tensorPullComparison_restriction (A : quasiCoherentDerivedCategory X₁)
         ((quasiCoherentDerivedPullback' ι).obj A).obj), ((pull f).obj D)))
       (Y := ((pull ι).obj ((comparison X₁).inverse.obj A.obj), (pull ι).obj ((pull f₁).obj D)))
       ((pullModelConj ι).hom.app A.obj, (pullCompIso ι f₁ f w).inv.app D))
-  have h₃ := (@Functor.LaxMonoidal.μ_natural _ _ (Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
-    (Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
+  have h₃ := (@Functor.LaxMonoidal.μ_natural _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
+    (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
     (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
       ι.toLRSHom.toShHom).toLaxMonoidal _ _ _ _ ((comparison X₁).counitIso.hom.app A.obj)
     ((StacksDraft.DerivedModel.derivedPullbackModelIso f₁.toLRSHom.toShHom).hom.app D)).symm
@@ -417,7 +417,7 @@ theorem tensorPullComparison_restriction (A : quasiCoherentDerivedCategory X₁)
     (quasiCoherentDerivedPullback' ι) A ((quasiCoherentDerivedPullback' f₁).obj (toQCoh ⟨D, hD⟩))
     ((quasiCoherentDerivedPullbackCompIso ι f₁ ≪≫ quasiCoherentDerivedPullbackCongr w).inv.app
         (toQCoh ⟨D, hD⟩)))
-  have h₄ := @tensor_three_chase _ _ (Scheme.Modules.canonicalDerivedMonoidal X₀) _ _ _ _ _ _ _ _ _
+  have h₄ := @tensor_three_chase _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₀) _ _ _ _ _ _ _ _ _
     ((comparison X₀).functor.map ((pullModelConj ι).hom.app A.obj))
     ((pullModelIso ι).hom.app ((comparison X₁).inverse.obj A.obj))
     ((Stacks.Duality.derivedPullback ι).map ((comparison X₁).counitIso.hom.app A.obj))
@@ -430,14 +430,14 @@ theorem tensorPullComparison_restriction (A : quasiCoherentDerivedCategory X₁)
         (toQCoh ⟨D, hD⟩)).hom hP1 (by rwa [hκ])
   have e₁ : (((quasiCoherentDerivedPullback' ι).obj A) ◁ (quasiCoherentDerivedPullbackCompIso ι f₁
       ≪≫ quasiCoherentDerivedPullbackCongr w).inv.app (toQCoh ⟨D, hD⟩)).hom =
-      @MonoidalCategoryStruct.whiskerLeft _ _ (Scheme.Modules.canonicalDerivedMonoidal
+      @MonoidalCategoryStruct.whiskerLeft _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal
           X₀).toMonoidalCategoryStruct
         ((quasiCoherentDerivedPullback' ι).obj A).obj _ _ ((quasiCoherentDerivedPullbackCompIso ι
             f₁ ≪≫ quasiCoherentDerivedPullbackCongr w).inv.app (toQCoh ⟨D, hD⟩)).hom := rfl
   have e₂ : (Functor.LaxMonoidal.μ (quasiCoherentDerivedPullback' ι) A
       ((quasiCoherentDerivedPullback' f₁).obj (toQCoh ⟨D, hD⟩))).hom =
-      @Functor.LaxMonoidal.μ _ _ (Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
-          (Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
+      @Functor.LaxMonoidal.μ _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₁) _ _
+          (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X₀) (Stacks.Duality.derivedPullback ι)
         (Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalMonoidal
           ι.toLRSHom.toShHom).toLaxMonoidal A.obj ((quasiCoherentDerivedPullback' f₁).obj (toQCoh
               ⟨D, hD⟩)).obj ≫
@@ -474,8 +474,8 @@ theorem bridge_chase {C D : Type*} [Category C] [Category D] (L : D ⥤ C)
 
 section Bridge
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left)) {K : Std Y.left} (hK : IsDualizing K)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) {K : Std Y.left} (hK : IsDualizing K)
 
 /-- **The transpose of the duality formula of [Stacks, Tag 0AU2] through the comparison
 map.** Under the tensor–internal-Hom bijection and the comparison of the models, the isomorphism
@@ -484,25 +484,25 @@ tensorator of `Lι^*` and `Lι^*` of the comparison map of Equation 48.8.0.1 for
 `ā` of the evaluation. -/
 theorem comparison_map_curry_upperShriekDualityIso_hom_app (M : (plusCoh Y.left).FullSubcategory) :
     (comparison X.left).functor.map (curry X.left ((upperShriekStd f j).obj M)
-        ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K)) (upperShriekDualizing f j hK)
+        ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K)) (upperShriekDualizing f j hK)
         ((upperShriekDualityIso f j hK).hom.app M)) =
       tensorPullComparison f.left ((quasiCoherentDerivedPullback' j.immersion).obj
           ((twistedInverseImage j.toBase (isQuasicoherent_homology_derivedPushforward_of_qcqs
-              j.toBase)).obj (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩))) (((sheafHom
+              j.toBase)).obj (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩))) (((TwistedInverseImageDuality.sheafHom
                   Y.left).obj (op M.obj)).obj K) (qcoh_dual hK M.obj M.property) ≫
         (((quasiCoherentDerivedTensorIsoCurriedTensor X.left).hom.app
-          ((quasiCoherentDerivedPullback' f.left).obj (toQCoh ⟨(((sheafHom Y.left).obj (op
+          ((quasiCoherentDerivedPullback' f.left).obj (toQCoh ⟨(((TwistedInverseImageDuality.sheafHom Y.left).obj (op
               M.obj)).obj K), qcoh_dual hK M.obj M.property⟩))).app
                   ((quasiCoherentDerivedPullback' j.immersion).obj ((twistedInverseImage j.toBase
                       (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)).obj (toQCoh
                           ⟨M.obj, plusCoh_le_qcoh _ M.property⟩)))).hom ≫
-        ((quasiCoherentDerivedPullbackCompactificationIsoOfComp f j).inv.app (toQCoh ⟨(((sheafHom
+        ((quasiCoherentDerivedPullbackCompactificationIsoOfComp f j).inv.app (toQCoh ⟨(((TwistedInverseImageDuality.sheafHom
             Y.left).obj (op M.obj)).obj K), qcoh_dual hK M.obj M.property⟩) ▷
                 ((quasiCoherentDerivedPullback' j.immersion).obj ((twistedInverseImage j.toBase
                     (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)).obj (toQCoh
                         ⟨M.obj, plusCoh_le_qcoh _ M.property⟩))) ≫
           Functor.LaxMonoidal.μ (quasiCoherentDerivedPullback' j.immersion)
-            ((quasiCoherentDerivedPullback' j.toBase).obj (toQCoh ⟨(((sheafHom Y.left).obj (op
+            ((quasiCoherentDerivedPullback' j.toBase).obj (toQCoh ⟨(((TwistedInverseImageDuality.sheafHom Y.left).obj (op
                 M.obj)).obj K), qcoh_dual hK M.obj M.property⟩)) ((twistedInverseImage j.toBase
                     (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)).obj (toQCoh
                         ⟨M.obj, plusCoh_le_qcoh _ M.property⟩)) ≫
@@ -510,13 +510,13 @@ theorem comparison_map_curry_upperShriekDualityIso_hom_app (M : (plusCoh Y.left)
                   (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)
           (quasiCoherentDerivedPullbackTensorIso j.toBase).hom
           (twistedInverseImageAdjunction j.toBase
-              (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)) (toQCoh ⟨(((sheafHom
+              (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)) (toQCoh ⟨(((TwistedInverseImageDuality.sheafHom
                   Y.left).obj (op M.obj)).obj (dualizingObject hK).obj), qcoh_dual hK M.obj
                       M.property⟩)
           (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩) ≫
         (twistedInverseImage j.toBase (isQuasicoherent_homology_derivedPushforward_of_qcqs
             j.toBase)).map
-          (dualEvaluation ⟨M.obj, plusCoh_le_qcoh _ M.property⟩ (((sheafHom Y.left).obj (op
+          (dualEvaluation ⟨M.obj, plusCoh_le_qcoh _ M.property⟩ (((TwistedInverseImageDuality.sheafHom Y.left).obj (op
               M.obj)).obj (dualizingObject hK).obj)
             (qcoh_dual hK M.obj M.property) (dualizingObject hK)
             (bidual Y.left (dualizingObject hK).obj M.obj)))).hom ≫
@@ -536,7 +536,7 @@ theorem comparison_map_curry_upperShriekDualityIso_hom_app (M : (plusCoh Y.left)
   have hB := tensorPullComparison_restriction (X₀ := X.left) j.immersion j.toBase f.left
     (immersion_comp_toBase f j) ((twistedInverseImage j.toBase
         (isQuasicoherent_homology_derivedPushforward_of_qcqs j.toBase)).obj (toQCoh ⟨M.obj,
-            plusCoh_le_qcoh _ M.property⟩)) (((sheafHom Y.left).obj (op M.obj)).obj K)
+            plusCoh_le_qcoh _ M.property⟩)) (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K)
     (qcoh_dual hK M.obj M.property)
   exact bridge_chase (Stacks.Duality.derivedPullback (X := X.left) j.immersion)
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ hG hA hB
@@ -564,12 +564,12 @@ omit [QuasiCompact f] [QuasiSeparated f] [CompactSpace X] [QuasiSeparatedSpace X
 /-- **Naturality of `tensorPullComparison` in the object of `D_QCoh(𝒪_X)`.** -/
 theorem tensorPullComparison_naturality {A₁ A₂ : quasiCoherentDerivedCategory X} (α : A₁ ⟶ A₂)
     (D : Std Y) (hD : qcoh Y D) :
-    (comparison X).functor.map (((tensor X).map ((comparison X).inverse.map α.hom)).app
+    (comparison X).functor.map (((TwistedInverseImageDuality.tensor X).map ((comparison X).inverse.map α.hom)).app
         ((pull f).obj D)) ≫ tensorPullComparison f A₂ D hD =
       tensorPullComparison f A₁ D hD ≫
         (((quasiCoherentDerivedTensor X).obj ((quasiCoherentDerivedPullback' f).obj
           (toQCoh ⟨D, hD⟩))).map α).hom := by
-  have h₁ : (comparison X).functor.map (((tensor X).map ((comparison X).inverse.map α.hom)).app
+  have h₁ : (comparison X).functor.map (((TwistedInverseImageDuality.tensor X).map ((comparison X).inverse.map α.hom)).app
         ((pull f).obj D)) ≫ (comparison X).functor.map
           (((ProjectionFormulaLocallySmall.standardTensorIso X).inv.app
             ((comparison X).inverse.obj A₂.obj)).app ((pull f).obj D)) =
@@ -586,7 +586,7 @@ theorem tensorPullComparison_naturality {A₁ A₂ : quasiCoherentDerivedCategor
             ((comparison X).inverse.map α.hom)).app ((pull f).obj D)) ≫
         (tensorModelIso X).inv.app ((comparison X).inverse.obj A₂.obj, (pull f).obj D) =
       (tensorModelIso X).inv.app ((comparison X).inverse.obj A₁.obj, (pull f).obj D) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).functor.map ((comparison X).inverse.map α.hom) ×ₘ
             𝟙 ((comparison X).functor.obj ((pull f).obj D))) := by
     have e := (tensorModelIso X).inv.naturality
@@ -609,34 +609,34 @@ theorem tensorPullComparison_naturality {A₁ A₂ : quasiCoherentDerivedCategor
       rw [CategoryTheory.Functor.map_id, Category.comp_id]
     have e₂ : ((ProjectionFormulaMonoidal.modelFunctor X).prod
         (ProjectionFormulaMonoidal.modelFunctor X) ⋙
-          @MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+          @MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           (((comparison X).inverse.map α.hom, 𝟙 _) :
             ((comparison X).inverse.obj A₁.obj, (pull f).obj D) ⟶
               ((comparison X).inverse.obj A₂.obj, (pull f).obj D)) =
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).functor.map ((comparison X).inverse.map α.hom) ×ₘ
             𝟙 ((comparison X).functor.obj ((pull f).obj D))) := by
-      change (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+      change (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).functor.map ((comparison X).inverse.map α.hom) ×ₘ
             (comparison X).functor.map (𝟙 _)) = _
       rw [CategoryTheory.Functor.map_id]
     exact (congrArg (· ≫ _) e₁.symm).trans (e.trans (congrArg (_ ≫ ·) e₂))
-  have h₃ : (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+  have h₃ : (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).functor.map ((comparison X).inverse.map α.hom) ×ₘ
             𝟙 ((comparison X).functor.obj ((pull f).obj D))) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).counitIso.hom.app A₂.obj ×ₘ
             (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).hom.app D) =
-      (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+      (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           ((comparison X).counitIso.hom.app A₁.obj ×ₘ
             (StacksDraft.DerivedModel.derivedPullbackModelIso f.toLRSHom.toShHom).hom.app D) ≫
-        (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+        (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           (α.hom ×ₘ 𝟙 _) := by
     refine ((Functor.map_comp _ _ _).symm.trans ?_).trans (Functor.map_comp _ _ _)
     refine congrArg _ (Prod.hom_ext ?_ ?_)
     · exact (comparison X).counitIso.hom.naturality α.hom
     · exact (Category.id_comp _).trans (Category.comp_id _).symm
-  have h₄ : (@MonoidalCategory.tensor _ _ (Scheme.Modules.canonicalDerivedMonoidal X)).map
+  have h₄ : (@MonoidalCategory.tensor _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)).map
           (α.hom ×ₘ 𝟙 _) ≫
         (swapIso X).hom.app (A₂, (quasiCoherentDerivedPullback' f).obj (toQCoh ⟨D, hD⟩)) =
       (swapIso X).hom.app (A₁, (quasiCoherentDerivedPullback' f).obj (toQCoh ⟨D, hD⟩)) ≫
@@ -684,8 +684,8 @@ theorem evaluation_compactification_chase {C C₁ C₂ : Type*} [Category C] [Ca
 
 section CompactificationMap
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : FTS S} (f : X ⟶ Y)
-  (c₁ c₂ : CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
   (hg : g ≫ c₂.toBase = c₁.toBase) (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
 
 /-- **The comparison map followed by an evaluation, for two compactifications.** For `E`, `L`, `Z`
@@ -718,7 +718,7 @@ theorem comparisonMap_evaluation_compactificationMap (E L Z : quasiCoherentDeriv
         (twistedInverseImage c₁.toBase
           (isQuasicoherent_homology_derivedPushforward_of_qcqs c₁.toBase)).map ev)) ≫
       (upperShriekCompactificationMap f c₁ c₂ g hg sq).app Z := by
-  have key := fun c : CompactificationOf (Over.mk f.left) =>
+  have key := fun c : AlgebraicGeometry.CompactificationOf (Over.mk f.left) =>
     (congrArg (· ≫ (twistedInverseImage c.toBase
       (isQuasicoherent_homology_derivedPushforward_of_qcqs c.toBase)).map ev)
       (compareWithPullbackTensor_eq_comparisonMap c.toBase
@@ -736,8 +736,8 @@ end CompactificationMap
 
 section CompactificationData
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (c₁ c₂ : CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (g : c₁.space ⟶ c₂.space)
   (hg : g ≫ c₂.toBase = c₁.toBase) (sq : IsPullback c₁.immersion (𝟙 X.left) g c₂.immersion)
   {K : Std Y.left} (hK : IsDualizing K)
 
@@ -756,16 +756,16 @@ abbrev upperShriekDualizingMap :
 theorem upperShriekDualityIso_compactificationMap_app (M : (plusCoh Y.left).FullSubcategory) :
     (upperShriekStdMap f c₁ c₂ g hg sq).app M ≫ (upperShriekDualityIso f c₂ hK).hom.app M =
       (upperShriekDualityIso f c₁ hK).hom.app M ≫
-        ((sheafHom X.left).obj (op ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj
+        ((TwistedInverseImageDuality.sheafHom X.left).obj (op ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj
           K)))).map (upperShriekDualizingMap f c₁ c₂ g hg sq hK) := by
   have b₁ := comparison_map_curry_upperShriekDualityIso_hom_app f c₁ hK M
   have b₂ := comparison_map_curry_upperShriekDualityIso_hom_app f c₂ hK M
   have hL := curry_naturality_left (X := X.left)
-    ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))
+    ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
     (upperShriekDualizing f c₂ hK) ((upperShriekStdMap f c₁ c₂ g hg sq).app M)
     ((upperShriekDualityIso f c₂ hK).hom.app M)
   have hR := curry_naturality_right X.left ((upperShriekStd f c₁).obj M)
-    ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))
+    ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
     (upperShriekDualizingMap f c₁ c₂ g hg sq hK) ((upperShriekDualityIso f c₁ hK).hom.app M)
   have h₁ := tensorPullComparison_naturality f.left
     (A₁ := (quasiCoherentDerivedPullback' c₁.immersion).obj ((twistedInverseImage c₁.toBase
@@ -776,11 +776,11 @@ theorem upperShriekDualityIso_compactificationMap_app (M : (plusCoh Y.left).Full
         (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩)))
     ((upperShriekCompactificationMap f c₁ c₂ g hg sq).app
       (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩))
-    (((sheafHom Y.left).obj (op M.obj)).obj K) (qcoh_dual hK M.obj M.property)
+    (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K) (qcoh_dual hK M.obj M.property)
   have h₂ := (ObjectProperty.FullSubcategory.comp_hom _ _ _).symm.trans
     ((congrArg InducedCategory.Hom.hom
       (((quasiCoherentDerivedTensorIsoCurriedTensor X.left).hom.app
-        ((quasiCoherentDerivedPullback' f.left).obj (toQCoh ⟨(((sheafHom Y.left).obj (op
+        ((quasiCoherentDerivedPullback' f.left).obj (toQCoh ⟨(((TwistedInverseImageDuality.sheafHom Y.left).obj (op
           M.obj)).obj K), qcoh_dual hK M.obj M.property⟩))).naturality
         ((upperShriekCompactificationMap f c₁ c₂ g hg sq).app
           (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩)))).trans
@@ -788,10 +788,10 @@ theorem upperShriekDualityIso_compactificationMap_app (M : (plusCoh Y.left).Full
   have h₃ := (ObjectProperty.FullSubcategory.comp_hom _ _ _).symm.trans
     ((congrArg InducedCategory.Hom.hom
       (comparisonMap_evaluation_compactificationMap f c₁ c₂ g hg sq
-        (toQCoh ⟨(((sheafHom Y.left).obj (op M.obj)).obj (dualizingObject hK).obj),
+        (toQCoh ⟨(((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj (dualizingObject hK).obj),
           qcoh_dual hK M.obj M.property⟩)
         (toQCoh ⟨M.obj, plusCoh_le_qcoh _ M.property⟩) (toQCoh (dualizingObject hK))
-        (dualEvaluation ⟨M.obj, plusCoh_le_qcoh _ M.property⟩ (((sheafHom
+        (dualEvaluation ⟨M.obj, plusCoh_le_qcoh _ M.property⟩ (((TwistedInverseImageDuality.sheafHom
             Y.left).obj (op M.obj)).obj (dualizingObject hK).obj)
           (qcoh_dual hK M.obj M.property) (dualizingObject hK)
           (bidual Y.left (dualizingObject hK).obj M.obj)))).trans
@@ -800,7 +800,7 @@ theorem upperShriekDualityIso_compactificationMap_app (M : (plusCoh Y.left).Full
     ((upperShriekCompactificationMap f c₁ c₂ g hg sq).app (dualizingQCoh hK)).hom
   dsimp only [dualizingObject] at b₁ b₂ h₃ ⊢
   apply (curry X.left ((upperShriekStd f c₁).obj M)
-    ((pull f.left).obj (((sheafHom Y.left).obj (op M.obj)).obj K))
+    ((pull f.left).obj (((TwistedInverseImageDuality.sheafHom Y.left).obj (op M.obj)).obj K))
     (upperShriekDualizing f c₂ hK)).injective
   refine hL.trans (Eq.trans ?_ hR.symm)
   apply (comparison X.left).functor.map_injective
@@ -816,9 +816,9 @@ the one for `X̄₂`, followed by `α_g` at `K`. -/
 theorem upperShriekDualityIso_compactificationMap :
     upperShriekStdMap f c₁ c₂ g hg sq ≫ (upperShriekDualityIso f c₂ hK).hom =
       (upperShriekDualityIso f c₁ hK).hom ≫
-        Functor.whiskerLeft ((plusCoh Y.left).ι ⋙ ((sheafHom Y.left).flip.obj K).rightOp ⋙
+        Functor.whiskerLeft ((plusCoh Y.left).ι ⋙ ((TwistedInverseImageDuality.sheafHom Y.left).flip.obj K).rightOp ⋙
           (pull f.left).op)
-          ((sheafHom X.left).flip.map (upperShriekDualizingMap f c₁ c₂ g hg sq hK)) := by
+          ((TwistedInverseImageDuality.sheafHom X.left).flip.map (upperShriekDualizingMap f c₁ c₂ g hg sq hK)) := by
   ext M
   exact upperShriekDualityIso_compactificationMap_app f c₁ c₂ g hg sq hK M
 

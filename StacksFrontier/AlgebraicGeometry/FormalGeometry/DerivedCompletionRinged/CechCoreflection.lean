@@ -204,11 +204,11 @@ file does not reach. So neither tag is claimed.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-attribute [local instance] AlgebraicGeometry.RingedSite.preservesFiniteColimits_awayRestrictScalars
-attribute [local instance] AlgebraicGeometry.RingedSite.preservesFiniteLimits_awayRestrictScalars
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_awayRestrictScalars
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.preservesFiniteLimits_awayRestrictScalars
 
 @[expose] public noncomputable section
 
@@ -227,7 +227,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{u}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-open RingedToposSiteHom (coefficientChange)
+open _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom (coefficientChange)
 
 /-- **An object killed by the derived change of coefficients admits no nonzero morphism into a
 complex of `𝒪'`-modules.** For `α : 𝒪 ⟶ 𝒪'` and `T` in `D(𝒪)` with `T ⊗^𝐋_𝒪 𝒪' = 0`, every
@@ -249,11 +249,11 @@ theorem subsingleton_hom_restrictScalars_of_isZero_derivedCoefficientChange
     Subsingleton (T ⟶ (_root_.SheafOfModules.restrictScalars.{u}
       ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map α)).mapDerivedCategory.obj
         N) := by
-  have hmos : (coefficientChange J α).u.IsMorphismOfSites
-      (Cohomology.ringedTopos J O).J (Cohomology.ringedTopos J O').J :=
+  have hmos : (CategoryTheory.Functor.IsMorphismOfSites (coefficientChange J α).u
+      (Cohomology.ringedTopos J O).J (Cohomology.ringedTopos J O').J) :=
     isMorphismOfSites_id J
   have hadd : (coefficientChange J α).pushforwardTopos.Additive :=
-    RingedToposSiteHom.pushforwardTopos_additive _
+    AlgebraicGeometry.RingedToposSiteHom.pushforwardTopos_additive _
   have hlim : PreservesFiniteLimits (coefficientChange J α).pushforwardTopos :=
     inferInstanceAs (PreservesFiniteLimits
       (_root_.SheafOfModules.restrictScalars.{u} (coefficientChange J α).fSharpRing))
@@ -268,7 +268,7 @@ theorem subsingleton_hom_restrictScalars_of_isZero_derivedCoefficientChange
     Cohomology.DerivedPullbackPushforwardAdjunction.hasResolutions_isKFlat
     (Cohomology.DerivedPullbackOnRingedTopoi.pullbackInvertsQuasiIso_isKFlat
       (coefficientChange J α) hmos)
-  have hrd := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
+  have hrd := CategoryTheory.Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact
     (coefficientChange J α).pushforwardTopos
   have e : Cohomology.DerivedPullbackPushforwardAdjunction.derivedPushforward
         (coefficientChange J α) ≅
@@ -357,10 +357,10 @@ end Stacks.SheafOfModules.DerivedRestrictScalars
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] hasMapBifunctor
-attribute [local instance] linearCatCenterRingSheaf
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasMapBifunctor
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.linearCatCenterRingSheaf
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 
 /-- **The derived base change of `M` to `𝒪_g` vanishes as soon as `𝒪_g ⊗^𝐋_𝒪 M` does.**
 
@@ -370,92 +370,92 @@ The projection formula of [Stacks, Tag 0942]'s dévissage,
 constraint of [Stacks, Tag 0FPT] collapses to the restriction of the derived base change; and
 restriction of scalars reflects the zero object. The two factors are exchanged by the
 commutativity constraint, `AlgebraicGeometry.RingedSite.derivedTensorBraidingIso`. -/
-theorem isZero_derivedCoefficientChange_of_isZero_derivedTensor
-    (g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isZero_derivedCoefficientChange_of_isZero_derivedTensor
+    (g : Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (h : IsZero (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj
-      (DerivedCategory.Q.obj (awaySingleComplex X g))).obj M)) :
-    IsZero ((Stacks.Cohomology.derivedCoefficientChange (toAwaySheaf g)).obj M) := by
+      (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X g))).obj M)) :
+    IsZero ((Stacks.Cohomology.derivedCoefficientChange (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf g)).obj M) := by
   have h1 : IsZero (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj M).obj
-      (DerivedCategory.Q.obj (awaySingleComplex X g))) :=
-    h.of_iso (derivedTensorBraidingIso X M (DerivedCategory.Q.obj (awaySingleComplex X g)))
+      (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X g))) :=
+    h.of_iso (Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraidingIso X M (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X g)))
   refine
     Stacks.SheafOfModules.DerivedRestrictScalars.isZero_of_isZero_restrictScalars_mapDerivedCategory
-      (toAwayRingSheaf X g) (h1.of_iso ?_)
-  exact (Stacks.Cohomology.CoefficientChange.projectionFormulaIso (toAwaySheaf g)
-      (derivedTensorProductDatumOfSite X (Stacks.SheafOfModules.canonicalDerivedTensorProduct X))
-      (derivedTensorProductDatumOfSite (awayRingedSite X g)
-        (Stacks.SheafOfModules.canonicalDerivedTensorProduct (awayRingedSite X g)))
-      M (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X g).O)) ≪≫
+      (Stacks.AlgebraicGeometry.RingedSite.toAwayRingSheaf X g) (h1.of_iso ?_)
+  exact (Stacks.Cohomology.CoefficientChange.projectionFormulaIso (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf g)
+      (Stacks.AlgebraicGeometry.RingedSite.derivedTensorProductDatumOfSite X (Stacks.SheafOfModules.canonicalDerivedTensorProduct X))
+      (Stacks.AlgebraicGeometry.RingedSite.derivedTensorProductDatumOfSite (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X g)
+        (Stacks.SheafOfModules.canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X g)))
+      M (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X g).O)) ≪≫
     (SheafOfModules.restrictScalars.{u}
-        (toAwayRingSheaf X g)).mapDerivedCategory.mapIso
-      ((derivedTensorProductDatumOfSite (awayRingedSite X g)
+        (Stacks.AlgebraicGeometry.RingedSite.toAwayRingSheaf X g)).mapDerivedCategory.mapIso
+      ((Stacks.AlgebraicGeometry.RingedSite.derivedTensorProductDatumOfSite (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X g)
         (Stacks.SheafOfModules.canonicalDerivedTensorProduct
-          (awayRingedSite X g))).rightUnitIso (awayRingedSite X g)
-        ((Stacks.Cohomology.derivedCoefficientChange (toAwaySheaf g)).obj M))).symm
+          (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X g))).rightUnitIso (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X g)
+        ((Stacks.Cohomology.derivedCoefficientChange (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf g)).obj M))).symm
 
 /-- **Every power of `f_j` with `j ∈ S` becomes invertible in `𝒪_{f_S}`**, `f_j` being one of the
 factors of `f_S`. This is
 `AlgebraicGeometry.RingedSite.isUnit_toAwaySheaf_prodGlobalSection_of_subset` at the singleton
 `{j}`, whose subproduct is `f_j`. -/
-theorem isUnit_toAwaySheaf_prodGlobalSection_of_mem {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isUnit_toAwaySheaf_prodGlobalSection_of_mem {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {j : Fin r} {S : Finset (Fin r)} (hj : j ∈ S) (U : X.Cᵒᵖ) (n : ℕ) :
-    IsUnit (((toAwaySheaf (prodGlobalSection f S)).hom.app U).hom
-      (globalSectionVal (f j) U ^ n)) := by
-  have h := isUnit_toAwaySheaf_prodGlobalSection_of_subset f
+    IsUnit (((Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)).hom.app U).hom
+      (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal (f j) U ^ n)) := by
+  have h := Stacks.AlgebraicGeometry.RingedSite.isUnit_toAwaySheaf_prodGlobalSection_of_subset f
     (Finset.singleton_subset_iff.mpr hj) U n
-  rwa [globalSectionVal_prodGlobalSection, Finset.prod_singleton] at h
+  rwa [Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_prodGlobalSection, Finset.prod_singleton] at h
 
 open Stacks.SheafOfModules.DerivedRestrictScalars in
 /-- **A localization `𝒪_{f_S}`, placed in any degree, receives no nonzero morphism from an object
 killed by the derived base change to `𝒪_{f_j}`, for any `j ∈ S`.** The canonical map
 `𝒪 ⟶ 𝒪_{f_S}` factors through `𝒪_{f_j}`, uniquely, because `f_j` is invertible in `𝒪_{f_S}`; so
 `𝒪_{f_S}` lies in the image of `D(𝒪_{f_j})` and the base-change adjunction applies. -/
-theorem subsingleton_hom_singleFunctor_awayModule_prodGlobalSection {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.subsingleton_hom_singleFunctor_awayModule_prodGlobalSection {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     {j : Fin r}
-    (hT : IsZero ((Stacks.Cohomology.derivedCoefficientChange (toAwaySheaf (f j))).obj T))
+    (hT : IsZero ((Stacks.Cohomology.derivedCoefficientChange (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf (f j))).obj T))
     {S : Finset (Fin r)} (hj : j ∈ S) (q : ℤ) :
     Subsingleton (T ⟶ (DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) q).obj
-      (awayModule X (prodGlobalSection f S))) := by
-  obtain ⟨φ, hφ, -⟩ := existsUnique_lift_toAwaySheaf (f j)
-    (awaySheaf (prodGlobalSection f S)) (toAwaySheaf (prodGlobalSection f S))
-    (isUnit_toAwaySheaf_prodGlobalSection_of_mem X f hj)
+      (Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S))) := by
+  obtain ⟨φ, hφ, -⟩ := Stacks.AlgebraicGeometry.RingedSite.existsUnique_lift_toAwaySheaf (f j)
+    (Stacks.AlgebraicGeometry.RingedSite.awaySheaf (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)) (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S))
+    (Stacks.AlgebraicGeometry.RingedSite.isUnit_toAwaySheaf_prodGlobalSection_of_mem X f hj)
   have H := subsingleton_hom_restrictScalars_of_factorization
-    (toAwayRingSheaf X (f j)) (awayRingSheafMap X φ) (toAwayRingSheaf X (prodGlobalSection f S))
-    (toAwayRingSheaf_comp_awayRingSheafMap X φ hφ)
+    (Stacks.AlgebraicGeometry.RingedSite.toAwayRingSheaf X (f j)) (Stacks.AlgebraicGeometry.RingedSite.awayRingSheafMap X φ) (Stacks.AlgebraicGeometry.RingedSite.toAwayRingSheaf X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S))
+    (Stacks.AlgebraicGeometry.RingedSite.toAwayRingSheaf_comp_awayRingSheafMap X φ hφ)
     (fun L => subsingleton_hom_restrictScalars_of_isZero_derivedCoefficientChange
-      (toAwaySheaf (f j)) hT L)
+      (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf (f j)) hT L)
     ((DerivedCategory.singleFunctor
       (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X (prodGlobalSection f S)).O))
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)).O))
         q).obj
       (SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X (prodGlobalSection f S)).O)))
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)).O)))
   have e : (SheafOfModules.restrictScalars.{u}
-        (toAwayRingSheaf X (prodGlobalSection f S))).mapDerivedCategory.obj
+        (Stacks.AlgebraicGeometry.RingedSite.toAwayRingSheaf X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S))).mapDerivedCategory.obj
           ((DerivedCategory.singleFunctor
             (SheafOfModules.{u}
               (Stacks.SheafOfModules.Tensor.ringSheaf
-                (awayRingedSite X (prodGlobalSection f S)).O)) q).obj
+                (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)).O)) q).obj
             (SheafOfModules.unit
               (Stacks.SheafOfModules.Tensor.ringSheaf
-                (awayRingedSite X (prodGlobalSection f S)).O))) ≅
+                (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)).O))) ≅
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) q).obj
-        (awayModule X (prodGlobalSection f S)) :=
+        (Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)) :=
     ((SheafOfModules.restrictScalars.{u}
-      (toAwayRingSheaf X (prodGlobalSection f S))).mapDerivedCategorySingleFunctor q).app
+      (Stacks.AlgebraicGeometry.RingedSite.toAwayRingSheaf X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S))).mapDerivedCategorySingleFunctor q).app
       (SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (awayRingedSite X (prodGlobalSection f S)).O))
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.awayRingedSite X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S)).O))
   exact Stacks.LocalCohomology.subsingleton_hom_of_iso e H
 
 /-- Every subset of `Fin r` of nonzero cardinality is nonempty. -/
-private theorem nonempty_of_idx {r : ℕ} {i : ℤ} (hi : i ≠ 0)
-    (S : CategoryTheory.AlternatingCech.Idx r i) : S.val.Nonempty := by
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.nonempty_of_idx {r : ℕ} {i : ℤ} (hi : i ≠ 0)
+    (S : Stacks.CategoryTheory.AlternatingCech.Idx r i) : S.val.Nonempty := by
   rw [← Finset.card_pos]
   have h := S.property
   rcases Nat.eq_zero_or_pos S.val.card with hc | hc
@@ -466,24 +466,24 @@ private theorem nonempty_of_idx {r : ℕ} {i : ℤ} (hi : i ≠ 0)
 degree-`i` term is the product of the `𝒪_{f_S}` over the subsets `S` of cardinality `i`; the
 index type is finite, so morphisms into the product are detected on each factor, and for
 `i ≠ 0` every such `S` contains an index. -/
-theorem subsingleton_hom_singleFunctor_extendedAlternatingCech_X {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.subsingleton_hom_singleFunctor_extendedAlternatingCech_X {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
     (hT : ∀ i : Fin r,
-      IsZero ((Stacks.Cohomology.derivedCoefficientChange (toAwaySheaf (f i))).obj T))
+      IsZero ((Stacks.Cohomology.derivedCoefficientChange (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf (f i))).obj T))
     {i : ℤ} (hi : i ≠ 0) (q : ℤ) :
     Subsingleton (T ⟶ (DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) q).obj
-      ((extendedAlternatingCech X f).X i)) := by
+      ((Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f).X i)) := by
   classical
   refine Stacks.LocalCohomology.subsingleton_hom_of_iso
     (PreservesProduct.iso (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) q)
-      (fun S : CategoryTheory.AlternatingCech.Idx r i =>
-        awayModule X (prodGlobalSection f S.val))).symm ?_
+      (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r i =>
+        Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f S.val))).symm ?_
   refine Stacks.LocalCohomology.subsingleton_hom_pi T _ fun S => ?_
-  obtain ⟨j, hj⟩ := nonempty_of_idx hi S
-  exact subsingleton_hom_singleFunctor_awayModule_prodGlobalSection X f (hT j) hj q
+  obtain ⟨j, hj⟩ := Stacks.AlgebraicGeometry.RingedSite.nonempty_of_idx hi S
+  exact Stacks.AlgebraicGeometry.RingedSite.subsingleton_hom_singleFunctor_awayModule_prodGlobalSection X f (hT j) hj q
 
 /-- **The Čech augmentation is universal among morphisms from a torsion object**, with the
 torsion hypothesis in the form the proof consumes: the derived base change of `T` to each
@@ -493,28 +493,28 @@ torsion hypothesis in the form the proof consumes: the derived base change of `T
 `AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation_of_derivedPowerTorsion` is the
 same statement with the hypothesis read as the vanishing of the derived localizations
 `𝒪_{f_i} ⊗^𝐋_𝒪 T`, which is the form `Č(f)` itself is known to satisfy. -/
-theorem bijective_comp_cechAugmentation {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hT : ∀ i : Fin r,
-      IsZero ((Stacks.Cohomology.derivedCoefficientChange (toAwaySheaf (f i))).obj T)) :
+      IsZero ((Stacks.Cohomology.derivedCoefficientChange (Stacks.AlgebraicGeometry.RingedSite.toAwaySheaf (f i))).obj T)) :
     Function.Bijective
-      (fun g : T ⟶ DerivedCategory.Q.obj (extendedAlternatingCech X f) =>
-        g ≫ DerivedCategory.Q.map (cechAugmentation X f)) :=
-  Stacks.LocalCohomology.bijective_comp_toSingle T (extendedAlternatingCech X f)
+      (fun g : T ⟶ DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f) =>
+        g ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)) :=
+  Stacks.LocalCohomology.bijective_comp_toSingle T (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f)
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0 0 (r + 1)
-    (cechAugmentation X f)
+    (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
     (by
-      rw [cechAugmentation_f_zero]
-      have := isIso_cechAugmentationZero X f
+      rw [Stacks.AlgebraicGeometry.RingedSite.cechAugmentation_f_zero]
+      have := Stacks.AlgebraicGeometry.RingedSite.isIso_cechAugmentationZero X f
       infer_instance)
     (fun i hi => by
       rcases hi with h | h
-      · exact isZero_extendedAlternatingCech_X_of_neg X f h
-      · refine isZero_extendedAlternatingCech_X_of_lt X f ?_
+      · exact Stacks.AlgebraicGeometry.RingedSite.isZero_extendedAlternatingCech_X_of_neg X f h
+      · refine Stacks.AlgebraicGeometry.RingedSite.isZero_extendedAlternatingCech_X_of_lt X f ?_
         push_cast at h
         omega)
-    (fun i hi q => subsingleton_hom_singleFunctor_extendedAlternatingCech_X X f hT hi q)
+    (fun i hi q => Stacks.AlgebraicGeometry.RingedSite.subsingleton_hom_singleFunctor_extendedAlternatingCech_X X f hT hi q)
 
 /-! ### The torsion condition, and the coreflection -/
 
@@ -527,12 +527,12 @@ This is the sheaf-level form of the ring-level `Dualizing.derivedPowerTorsionPro
 vanishing of the derived localization at each element of a generating family. That it is a
 condition on the cohomology *sheaves* of `T`, namely that inverting any one of the `f_i` kills
 every `H^q(T)`, is `AlgebraicGeometry.RingedSite.derivedPowerTorsion_iff`. -/
-def DerivedPowerTorsion {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+def _root_.Stacks.AlgebraicGeometry.RingedSite.DerivedPowerTorsion {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     Prop :=
   ∀ i : Fin r, IsZero (((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj
-    (DerivedCategory.Q.obj (awaySingleComplex X (f i)))).obj T)
+    (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X (f i)))).obj T)
 
 /-- **The torsion condition is a condition on the cohomology sheaves**: the derived localization
 `𝒪_{f_i} ⊗^𝐋_𝒪 T` vanishes for every `i` exactly when `𝒪_{f_i} ⊗_𝒪 H^q(T)` vanishes for every
@@ -542,32 +542,32 @@ sheaf of `T`.
 `𝒪_{f_i}` is flat over `𝒪` by `AlgebraicGeometry.RingedSite.isFlatMap_toAwaySheaf`, so tensoring
 with it commutes with cohomology — `Stacks.DerivedTensor.RingedSite.homologyTensorFlatIso` — and
 an object of the derived category is zero exactly when all its cohomology is. -/
-theorem derivedPowerTorsion_iff {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedPowerTorsion_iff {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    DerivedPowerTorsion X f T ↔ ∀ (i : Fin r) (q : ℤ),
+    Stacks.AlgebraicGeometry.RingedSite.DerivedPowerTorsion X f T ↔ ∀ (i : Fin r) (q : ℤ),
       IsZero (((Stacks.SheafOfModules.Tensor.sheafTensor X.O).obj
         ((DerivedCategory.homologyFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) q).obj T)).obj
-        (awayModule X (f i))) := by
+        (Stacks.AlgebraicGeometry.RingedSite.awayModule X (f i))) := by
   refine forall_congr' fun i => ?_
   set L := DerivedCategory.Q.objPreimage T with hL
   have eL : DerivedCategory.Q.obj L ≅ T := DerivedCategory.Q.objObjPreimageIso T
   have e1 : ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj
-      (DerivedCategory.Q.obj (awaySingleComplex X (f i)))).obj T ≅
+      (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X (f i)))).obj T ≅
       (((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).tensor.obj
         (DerivedCategory.Q.obj L)).obj
-        (DerivedCategory.Q.obj (awaySingleComplex X (f i)))) :=
-    derivedTensorBraidingIso X (DerivedCategory.Q.obj (awaySingleComplex X (f i))) T ≪≫
-      derivedTensorObjIso X T (DerivedCategory.Q.obj (awaySingleComplex X (f i))) ≪≫
+        (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X (f i)))) :=
+    Stacks.AlgebraicGeometry.RingedSite.derivedTensorBraidingIso X (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X (f i))) T ≪≫
+      Stacks.AlgebraicGeometry.RingedSite.derivedTensorObjIso X T (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X (f i))) ≪≫
       (((Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct X.O).tensor.mapIso
-        eL.symm).app (DerivedCategory.Q.obj (awaySingleComplex X (f i))))
-  rw [e1.isZero_iff, DerivedCategory.isZero_iff_forall_isZero_homology]
+        eL.symm).app (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.awaySingleComplex X (f i))))
+  rw [e1.isZero_iff, Stacks.DerivedCategory.isZero_iff_forall_isZero_homology]
   refine forall_congr' fun q => ?_
   refine Iso.isZero_iff ?_
-  refine Stacks.DerivedTensor.RingedSite.homologyTensorFlatIso X.O (awayModule X (f i))
-      (isFlatMap_toAwaySheaf (f i)) L q ≪≫
-    ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).mapIso ?_).app (awayModule X (f i))
+  refine Stacks.DerivedTensor.RingedSite.homologyTensorFlatIso X.O (Stacks.AlgebraicGeometry.RingedSite.awayModule X (f i))
+      (Stacks.AlgebraicGeometry.RingedSite.isFlatMap_toAwaySheaf (f i)) L q ≪≫
+    ((Stacks.SheafOfModules.Tensor.sheafTensor X.O).mapIso ?_).app (Stacks.AlgebraicGeometry.RingedSite.awayModule X (f i))
   exact ((DerivedCategory.homologyFunctorFactors
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) q).app L).symm ≪≫
     (DerivedCategory.homologyFunctor
@@ -577,13 +577,13 @@ theorem derivedPowerTorsion_iff {r : ℕ}
 `𝒪_{f_i}` kills it, `f_i` becoming invertible there; this is
 `isZero_derivedTensor_awayComplex_extendedAlternatingCech_prodGlobalSection`
 at the singleton `{i}`, whose subproduct is `f_i`. -/
-theorem derivedPowerTorsion_extendedAlternatingCech {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
-    DerivedPowerTorsion X f (DerivedCategory.Q.obj (extendedAlternatingCech X f)) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedPowerTorsion_extendedAlternatingCech {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
+    Stacks.AlgebraicGeometry.RingedSite.DerivedPowerTorsion X f (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f)) := by
   intro i
-  have h := isZero_derivedTensor_awayComplex_extendedAlternatingCech_prodGlobalSection X f {i} i
+  have h := Stacks.AlgebraicGeometry.RingedSite.isZero_derivedTensor_awayComplex_extendedAlternatingCech_prodGlobalSection X f {i} i
     (Finset.mem_singleton_self i)
-  rwa [prodGlobalSection_singleton] at h
+  rwa [Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection_singleton] at h
 
 /-- **The Čech augmentation is universal among morphisms from an `ℐ`-power-torsion object.** For
 every `T` in `D(𝒪)` all of whose derived localizations `𝒪_{f_i} ⊗^𝐋_𝒪 T` vanish, composing with
@@ -595,15 +595,15 @@ Together with `AlgebraicGeometry.RingedSite.derivedPowerTorsion_extendedAlternat
 says that `Č(f)` is itself `ℐ`-power-torsion, this exhibits `Č(f) ⟶ 𝒪` as a coreflection of
 `D(𝒪)` onto the `ℐ`-power-torsion objects. It is the sheaf-level counterpart of the ring-level
 `Stacks.LocalCohomology.bijective_comp_extendedCechAugmentationHom`. -/
-theorem bijective_comp_cechAugmentation_of_derivedPowerTorsion {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation_of_derivedPowerTorsion {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hT : DerivedPowerTorsion X f T) :
+    (hT : Stacks.AlgebraicGeometry.RingedSite.DerivedPowerTorsion X f T) :
     Function.Bijective
-      (fun g : T ⟶ DerivedCategory.Q.obj (extendedAlternatingCech X f) =>
-        g ≫ DerivedCategory.Q.map (cechAugmentation X f)) :=
-  bijective_comp_cechAugmentation X f T
-    fun i => isZero_derivedCoefficientChange_of_isZero_derivedTensor X (f i) T (hT i)
+      (fun g : T ⟶ DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f) =>
+        g ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)) :=
+  Stacks.AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation X f T
+    fun i => Stacks.AlgebraicGeometry.RingedSite.isZero_derivedCoefficientChange_of_isZero_derivedTensor X (f i) T (hT i)
 
 /-- **The coreflection is unique: anything with the same universal property is `Č(f)`.** If
 `κ : K ⟶ 𝒪` is a morphism of `D(𝒪)` with `K` an `ℐ`-power-torsion object and with the universal
@@ -614,21 +614,21 @@ This is the form in which [Stacks, Tag 099E] needs the universal property: a com
 produced by any construction whatever is identified with `Č(f)` over `𝒪` as soon as it is
 power-torsion and universal, with no natural map between the two constructions to be
 built. -/
-theorem exists_iso_extendedAlternatingCech_of_universal {r : ℕ}
-    (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.exists_iso_extendedAlternatingCech_of_universal {r : ℕ}
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (κ : K ⟶ DerivedCategory.Q.obj (structureSheafComplex X))
-    (hK : DerivedPowerTorsion X f K)
+    (κ : K ⟶ DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X))
+    (hK : Stacks.AlgebraicGeometry.RingedSite.DerivedPowerTorsion X f K)
     (hκ : ∀ T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
-      DerivedPowerTorsion X f T →
+      Stacks.AlgebraicGeometry.RingedSite.DerivedPowerTorsion X f T →
       Function.Bijective (fun g : T ⟶ K => g ≫ κ)) :
-    ∃ e : DerivedCategory.Q.obj (extendedAlternatingCech X f) ≅ K,
-      e.hom ≫ κ = DerivedCategory.Q.map (cechAugmentation X f) :=
+    ∃ e : DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech X f) ≅ K,
+      e.hom ≫ κ = DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f) :=
   Stacks.LocalCohomology.exists_iso_over_of_universal _ _
-    (hκ _ (derivedPowerTorsion_extendedAlternatingCech X f))
-    (bijective_comp_cechAugmentation_of_derivedPowerTorsion X f K hK)
-    (bijective_comp_cechAugmentation_of_derivedPowerTorsion X f _
-      (derivedPowerTorsion_extendedAlternatingCech X f)).1
+    (hκ _ (Stacks.AlgebraicGeometry.RingedSite.derivedPowerTorsion_extendedAlternatingCech X f))
+    (Stacks.AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation_of_derivedPowerTorsion X f K hK)
+    (Stacks.AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation_of_derivedPowerTorsion X f _
+      (Stacks.AlgebraicGeometry.RingedSite.derivedPowerTorsion_extendedAlternatingCech X f)).1
     (hκ _ hK).1
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
@@ -641,17 +641,17 @@ morphisms from an object of `D(𝒪_U)` whose derived localizations at the `f_i`
 This is `AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation_of_derivedPowerTorsion`
 read on the localized ringed site `AlgebraicGeometry.RingedSite.over` of [Stacks, Tag 04IX];
 the hypothesis on the slice topology is the one the neighbouring slice statements take. -/
-theorem bijective_comp_cechAugmentation_over (U : X.C)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation_over (U : X.C)
     [HasWeakSheafify (X.J.over U) CommRingCat.{u}] {r : ℕ}
-    (f : Fin r → Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
+    (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}))
     (T : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (X.over U).O)))
-    (hT : DerivedPowerTorsion (X.over U) f T) :
+    (hT : Stacks.AlgebraicGeometry.RingedSite.DerivedPowerTorsion (X.over U) f T) :
     Function.Bijective
-      (fun g : T ⟶ DerivedCategory.Q.obj (extendedAlternatingCech (X.over U) f) =>
-        g ≫ DerivedCategory.Q.map (cechAugmentation (X.over U) f)) := by
+      (fun g : T ⟶ DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.extendedAlternatingCech (X.over U) f) =>
+        g ≫ DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation (X.over U) f)) := by
   have : HasWeakSheafify (X.over U).J CommRingCat.{u} :=
     inferInstanceAs (HasWeakSheafify (X.J.over U) CommRingCat.{u})
-  exact bijective_comp_cechAugmentation_of_derivedPowerTorsion (X.over U) f T hT
+  exact Stacks.AlgebraicGeometry.RingedSite.bijective_comp_cechAugmentation_of_derivedPowerTorsion (X.over U) f T hT
 
 end AlgebraicGeometry.RingedSite
 

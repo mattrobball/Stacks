@@ -59,14 +59,14 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 cohomological purity. -/
 def IsPurityClass {T Y : Scheme.{u}} (i : T ⟶ Y) [IsClosedImmersion i]
     (A : EtaleModules.{u, 0} (ZMod ℓ) Y) {c : ℕ}
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c) :
+    (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c) :
     Prop :=
   (∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ),
-    Function.Bijective (fun y : Ext G (unitSheaf (X := T) ℓ) q =>
+    Function.Bijective (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q =>
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ
         (rfl : q + c = q + c))) ∧
   ∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ), q < c →
-    Subsingleton (Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj G) A q)
+    Subsingleton (Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj G) A q)
 
 variable (k : Type u) [Field k] (ℓ) in
 /-- **Local purity for smooth pairs over `k`**: for `p : Y → Spec k` smooth of relative dimension
@@ -77,14 +77,14 @@ def LocalPurity : Prop :=
   ∀ (Y T : Scheme.{u}) (p : Y ⟶ Spec (.of k)) (i : T ⟶ Y) [IsClosedImmersion i] (d c : ℕ)
     [SmoothOfRelativeDimension (d + c) p] [SmoothOfRelativeDimension d (i ≫ p)] (x : T),
     ∃ N : Y.Opens, i.base x ∈ N ∧
-      ∃ γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ∣_ N)).obj
+      ∃ γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ∣_ N)).obj
           (unitSheaf (X := (i ⁻¹ᵁ N).toScheme) ℓ)) (unitSheaf (X := N.toScheme) ℓ) (2 * c),
         IsPurityClass (i ∣_ N) (unitSheaf (X := N.toScheme) ℓ) γ
 
 /-- A purity class transports along an isomorphism of its target. -/
 theorem IsPurityClass.comp_mk₀ {T Y : Scheme.{u}} {i : T ⟶ Y} [IsClosedImmersion i]
     {A B : EtaleModules.{u, 0} (ZMod ℓ) Y} {c : ℕ}
-    {γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c}
+    {γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ)) A c}
     (hγ : IsPurityClass i A γ) (e : A ≅ B) :
     IsPurityClass i B (γ.comp (Ext.mk₀ e.hom) (add_zero c)) := by
   refine ⟨fun G q => ?_, fun G q hq =>
@@ -98,7 +98,7 @@ theorem IsPurityClass.comp_mk₀ {T Y : Scheme.{u}} {i : T ⟶ Y} [IsClosedImmer
 section InducedClosed
 
 variable {k : Type u} [Field k] {W : Scheme.{u}} (f : W ⟶ Spec (.of k))
-  (jc : CompactificationOf (Over.mk f))
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The closed immersion `T̄ → X̄` of the compactification of `T ⊆ N` induced through an open
 immersion `n : N → W`, with codomain the compactification `X̄` of `W` itself. -/
@@ -160,7 +160,7 @@ section Smooth
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {W : Scheme.{u}} (f : W ⟶ Spec (.of k)) {e : ℕ}
   [SmoothOfRelativeDimension e f] [TopologicalSpace.NoetherianSpace W]
-  (jc : CompactificationOf (Over.mk f)) (L : EtaleModules.{u, 0} (ZMod ℓ) W)
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)) (L : EtaleModules.{u, 0} (ZMod ℓ) W)
 
 /-- `Λ_N ≅ (n ≫ j)^{-1} j_! Λ_W` for open immersions `n : N → W` and `j : W → X̄`. -/
 def unitSheafIsoRestrictionExtensionByZero {N X : Scheme.{u}} (n : N ⟶ W) [IsOpenImmersion n]
@@ -183,33 +183,33 @@ a purity class `γ`, duality and the vanishing above `2e'` hold on the compactif
 induced by `j` (with `H^q_c(T, G) = 0` for `q > 2e'`), at the inverse image `G` of `L`, for the
 trace induced by `t` and `γ`. -/
 theorem isDualityPerfect_of_dense_open_of_smooth
-    (t : Ext (unitSheaf (X := jc.space) ℓ)
+    (t : Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * e) →+ ZMod ℓ)
     (W₀ : W.Opens) (hW₀ : Dense (W₀ : Set W)) (hpurity : LocalPurity ℓ k)
-    (hvan : ∀ M : EtaleModules.{u, 0} (ZMod ℓ) W, Subsingleton (Ext (unitSheaf (X := jc.space) ℓ)
+    (hvan : ∀ M : EtaleModules.{u, 0} (ZMod ℓ) W, Subsingleton (Abelian.Ext (unitSheaf (X := jc.space) ℓ)
       ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj M) (2 * e + 1)))
-    (h₀ : Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
+    (h₀ : CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * e) t ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj L)) ∧
-      ∀ q, 2 * e < q → Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
+      ∀ q, 2 * e < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
         jc.immersion).obj ((etaleModuleExtensionByZeroOfRestriction.{u, 0} (ZMod ℓ) W₀.ι).obj L))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ)) q))
     (hlow : ∀ (N T : Scheme.{u}) (n : N ⟶ W) [IsOpenImmersion n] (i : T ⟶ N)
       [IsClosedImmersion i] [IrreducibleSpace T] (e' c : ℕ) (hc : e' + c = e) (_ : 0 < c)
       [SmoothOfRelativeDimension e' (i ≫ n ≫ f)] [QuasiCompact (n ≫ f)]
-      (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
+      (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
         ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
             (unitSheaf (X := W) ℓ))) (2 * c)),
       IsPurityClass i _ γ →
-      (∀ q, 2 * e' < q → Subsingleton (Ext (unitSheaf (X := (jc.restrictOpen n).closedSpace i) ℓ)
+      (∀ q, 2 * e' < q → Subsingleton (Abelian.Ext (unitSheaf (X := (jc.restrictOpen n).closedSpace i) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
           ((jc.restrictOpen n).closedImmersion i).toImage).obj
           ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (𝟙 T)).obj
             ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) (i ≫ n)).obj L))) q)) ∧
-      Ext.IsDualityPerfect (unitSheaf (X := (jc.restrictOpen n).closedSpace i) ℓ)
+      CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := (jc.restrictOpen n).closedSpace i) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
           ((jc.restrictOpen n).closedImmersion i).toImage).obj (unitSheaf (X := T) ℓ)) (2 * e')
         (stratumTrace i ((jc.restrictOpen n).closedImmersion i).toImage (n ≫ jc.immersion)
@@ -220,16 +220,16 @@ theorem isDualityPerfect_of_dense_open_of_smooth
           ((jc.restrictOpen n).closedImmersion i).toImage).obj
           ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (𝟙 T)).obj
             ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) (i ≫ n)).obj L))) ∧
-      ∀ q, 2 * e' < q → Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
+      ∀ q, 2 * e' < q → Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
           ((jc.restrictOpen n).closedImmersion i).toImage).obj
           ((etaleModuleRestriction.{u, 0} (ZMod ℓ) (𝟙 T)).obj
             ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) (i ≫ n)).obj L)))
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ)
           ((jc.restrictOpen n).closedImmersion i).toImage).obj (unitSheaf (X := T) ℓ)) q)) :
-    Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := jc.space) ℓ)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj (unitSheaf (X := W) ℓ))
         (2 * e) t ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj L) ∧
-      ∀ q, 2 * e < q → Subsingleton (Ext
+      ∀ q, 2 * e < q → Subsingleton (Abelian.Ext
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj L)
         ((etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) jc.immersion).obj
           (unitSheaf (X := W) ℓ)) q) := by
@@ -246,12 +246,12 @@ theorem isDualityPerfect_of_dense_open_of_smooth
     exact hVtop (TopologicalSpace.Opens.ext (h.trans TopologicalSpace.Opens.coe_top.symm))
   have hint : interior Z = ∅ := (hW₀.mono hV).interior_compl
   obtain ⟨Y, T, i, hiC, e', hsm, hT, hTirr, hrange⟩ :=
-    exists_smoothOfRelativeDimension_closedImmersion_of_isClosed f Z hZc hZne
+    AlgebraicGeometry.exists_smoothOfRelativeDimension_closedImmersion_of_isClosed f Z hZc hZne
   have : Nonempty W := ⟨hZne.some⟩
   have hdimW : topologicalKrullDim W ≤ e :=
-    (topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field e f).le
-  have hdimT := topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field e' (i ≫ Y.ι ≫ f)
-  have hlt := topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty hZc hint hdimW
+    (AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field e f).le
+  have hdimT := AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field e' (i ≫ Y.ι ≫ f)
+  have hlt := AlgebraicGeometry.topologicalKrullDim_lt_of_isClosed_of_interior_eq_empty hZc hint hdimW
     (i ≫ Y.ι).isEmbedding.isInducing (hrange.subset.trans Set.inter_subset_left)
   rw [hdimT] at hlt
   have hlt' : e' < e := mod_cast hlt
@@ -293,7 +293,7 @@ theorem isDualityPerfect_of_dense_open_of_smooth
     let E : Φ.obj S.X₃ ≅ (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) (n ≫ jc.immersion)).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i₂).obj G) :=
       Φ.mapIso e₃ ≪≫ ((etaleModuleExtensionByZeroCompIso.{u, 0} (ZMod ℓ) n jc.immersion).app _).symm
-    refine ⟨Ext.isDualityPerfect_of_iso E.symm ((isDualityPerfect_stratum_iff i₂
+    refine ⟨CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso E.symm ((isDualityPerfect_stratum_iff i₂
       ((jc.restrictOpen n).closedImmersion i₂).toImage (n ≫ jc.immersion)
       ((jc.restrictOpen n).closedSpaceι i₂) ((jc.restrictOpen n).isPullback_restrictClosed i₂) D
       (show 2 * e' + 2 * c = 2 * e by omega) _ t G (hγ.1 G) (hγ.2 G) hvanT).2 hPD), fun q hq => ?_⟩

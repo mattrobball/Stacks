@@ -65,7 +65,7 @@ private theorem exists_eq_coe {x : EInt} (hbot : x ≠ ⊥) (htop : x < ⊤) :
 /-- A closed subscheme of an integral scheme of finite delta-dimension that misses the generic
 point has strictly smaller delta-dimension. -/
 theorem schemeDeltaDimension_lt_of_notMem_range (C : ChowSituation.{u})
-    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y]
+    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y]
     (i : Z ⟶ Y) [IsClosedImmersion i] {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt))
     (hi : genericPoint Y ∉ Set.range i.base) :
@@ -77,7 +77,7 @@ theorem schemeDeltaDimension_lt_of_notMem_range (C : ChowSituation.{u})
 /-- A closed subscheme of an integral scheme of finite delta-dimension whose range is the
 complement of a nonempty open subscheme has strictly smaller delta-dimension. -/
 theorem schemeDeltaDimension_lt_of_range_eq_compl (C : ChowSituation.{u})
-    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral Y]
+    {Y Z : Scheme.{u}} (p : Y ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral Y]
     (i : Z ⟶ Y) [IsClosedImmersion i] (V : Y.Opens)
     (hcomplement : Set.range i.base = (Set.range V.ι.base)ᶜ)
     (hV : (V : Set Y).Nonempty) {n : ℤ} (hn : schemeDeltaDimension C p = (n : EInt)) :

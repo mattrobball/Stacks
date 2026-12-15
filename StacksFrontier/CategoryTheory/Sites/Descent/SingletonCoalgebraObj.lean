@@ -119,17 +119,20 @@ of projections, and the identity between them is `D.hom_comp`.
 Everything in this file is stated for a general pseudofunctor and belongs upstream in Mathlib.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t v' v u' u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Opposite Bicategory Limits Pseudofunctor.LocallyDiscreteOpToCat
+open Opposite _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {F : CategoryTheory.LocallyDiscrete Cᵒᵖ ⥤ᵖ CategoryTheory.Cat.{v', u'}}
   {X S : C} {f : X ⟶ S} (sq : ChosenPullback f f) {ι : Type t}
 
 /-- **The object-level reduction to one chosen pullback.**  Let `D` be a descent datum for the
@@ -148,7 +151,7 @@ noncomputable def descentDataIsoOfDescentSquareApp_comm
         D.hom (i₁ := i₁) (i₂ := i₂) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ =
       descentSquareApp sq M ≫ (F.map sq.p₂.op.toLoc).toFunctor.map (e i₂).hom) :
     (F.toDescentData (fun _ : ι ↦ f)).obj M ≅ D := by
-  refine DescentData.isoMk e ?_
+  refine CategoryTheory.Pseudofunctor.DescentData.isoMk e ?_
   intro Y q i₁ i₂ f₁ f₂ hf₁ hf₂
   change (F.map f₁.op.toLoc).toFunctor.map (e i₁).hom ≫
       D.hom (i₁ := i₁) (i₂ := i₂) q f₁ f₂ hf₁ hf₂ =
@@ -159,10 +162,10 @@ noncomputable def descentDataIsoOfDescentSquareApp_comm
   rw [← D.pullHom_hom g sq.p q hq sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ f₁ f₂ h₁ h₂,
     ← pullHom_descentComparison M g sq.p q hq sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ f₁ f₂ h₁ h₂]
   dsimp only [pullHom]
-  rw [NatTrans.naturality_assoc]
+  rw [CategoryTheory.NatTrans.naturality_assoc]
   dsimp
-  rw [← Functor.map_comp_assoc, he i₁ i₂, Functor.map_comp_assoc, mapComp'_inv_naturality]
-  simp only [Category.assoc]
+  rw [← CategoryTheory.Functor.map_comp_assoc, he i₁ i₂, CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Pseudofunctor.mapComp'_inv_naturality]
+  simp only [CategoryTheory.Category.assoc]
 
 /-- `CategoryTheory.Pseudofunctor.descentDataIsoOfDescentSquareApp_comm` for a one-element
 family, where a single isomorphism of the component is all that is needed. -/
@@ -174,7 +177,7 @@ noncomputable def descentDataIsoOfDescentSquareApp_comm_of_unique [Unique ι]
       descentSquareApp sq M ≫ (F.map sq.p₂.op.toLoc).toFunctor.map e.hom) :
     (F.toDescentData (fun _ : ι ↦ f)).obj M ≅ D := by
   refine descentDataIsoOfDescentSquareApp_comm sq
-    (fun j ↦ e ≪≫ eqToIso (congrArg D.obj (Subsingleton.elim default j))) ?_
+    (fun j ↦ e ≪≫ CategoryTheory.eqToIso (congrArg D.obj (Subsingleton.elim default j))) ?_
   intro i₁ i₂
   obtain rfl := Subsingleton.elim i₁ (default : ι)
   obtain rfl := Subsingleton.elim i₂ (default : ι)
@@ -204,8 +207,8 @@ lemma pullHom_map_comp_comp_map ⦃X₁ X₂ : C⦄ {M₁ N₁ : F.obj (.mk (op 
       (F.map gf₁.op.toLoc).toFunctor.map a ≫ pullHom γ g gf₁ gf₂ hgf₁ hgf₂ ≫
         (F.map gf₂.op.toLoc).toFunctor.map b := by
   dsimp only [pullHom]
-  simp only [Functor.map_comp, Category.assoc]
-  rw [← mapComp'_hom_naturality_assoc, mapComp'_inv_naturality]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+  rw [← CategoryTheory.Pseudofunctor.mapComp'_hom_naturality_assoc, CategoryTheory.Pseudofunctor.mapComp'_inv_naturality]
 
 /-- `CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.pullHom` is multiplicative: pulling
 back a composite is the composite of the pullbacks. -/
@@ -219,7 +222,7 @@ lemma pullHom_comp ⦃X₁ X₂ X₃ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ �
     pullHom (α ≫ β) g gf₁ gf₃ hgf₁ hgf₃ =
       pullHom α g gf₁ gf₂ hgf₁ hgf₂ ≫ pullHom β g gf₂ gf₃ hgf₂ hgf₃ := by
   dsimp only [pullHom]
-  simp only [Functor.map_comp, Category.assoc, Cat.Hom.inv_hom_id_toNatTrans_app_assoc]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Cat.Hom.inv_hom_id_toNatTrans_app_assoc]
 
 /-- Pulling back an inverse image of a morphism gives the inverse image along the composite. -/
 lemma pullHom_map ⦃X₁ : C⦄ ⦃M₁ N₁ : F.obj (.mk (op X₁))⦄ ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄
@@ -227,8 +230,8 @@ lemma pullHom_map ⦃X₁ : C⦄ ⦃M₁ N₁ : F.obj (.mk (op X₁))⦄ ⦃Y : 
     pullHom ((F.map f₁.op.toLoc).toFunctor.map x) g gf₁ gf₁ hgf₁ hgf₁ =
       (F.map gf₁.op.toLoc).toFunctor.map x := by
   dsimp only [pullHom]
-  simp only [← Functor.comp_map]
-  exact mapComp'_naturality_2 F f₁.op.toLoc g.op.toLoc gf₁.op.toLoc _ x
+  simp only [← CategoryTheory.Functor.comp_map]
+  exact CategoryTheory.Pseudofunctor.mapComp'_naturality_2 F f₁.op.toLoc g.op.toLoc gf₁.op.toLoc _ x
 
 /-- **The cocycle identity for the canonical comparisons.**  For three morphisms `f₁, f₂, f₃`
 from `Y` to `X` over `S`, the comparisons of the inverse images of an object of `F.obj (op S)`
@@ -242,7 +245,7 @@ lemma descentComparison_comp (M : F.obj (.mk (op S))) ⦃Y : C⦄ (q : Y ⟶ S)
   rw [← ofObj_hom_eq_descentComparison (ι := Unit) M q () (),
     ← ofObj_hom_eq_descentComparison (ι := Unit) M q () (),
     ← ofObj_hom_eq_descentComparison (ι := Unit) M q () ()]
-  exact (DescentData.ofObj (f := fun _ : Unit ↦ f) M).hom_comp q f₁ f₂ f₃ hf₁ hf₂ hf₃
+  exact (CategoryTheory.Pseudofunctor.DescentData.ofObj (f := fun _ : Unit ↦ f) M).hom_comp q f₁ f₂ f₃ hf₁ hf₂ hf₃
 
 /-- The canonical comparison of an inverse image with itself is the identity.  This is
 `CategoryTheory.Pseudofunctor.DescentData.hom_self` for the canonical descent datum. -/
@@ -251,7 +254,7 @@ lemma descentComparison_self (M : F.obj (.mk (op S))) ⦃Y : C⦄ (q : Y ⟶ S)
     (g : Y ⟶ X) (hg : g ≫ f = q) :
     descentComparison M q g g hg hg = 𝟙 _ := by
   rw [← ofObj_hom_eq_descentComparison (ι := Unit) M q () ()]
-  exact (DescentData.ofObj (f := fun _ : Unit ↦ f) M).hom_self q g hg
+  exact (CategoryTheory.Pseudofunctor.DescentData.ofObj (f := fun _ : Unit ↦ f) M).hom_self q g hg
 
 /-- The canonical comparison `p₂^* f^* M ⟶ p₁^* f^* M` is a right inverse of
 `CategoryTheory.Pseudofunctor.descentSquareApp`. -/
@@ -289,10 +292,10 @@ lemma unit_comp_map_descentSquareApp_counit {A : F.obj (.mk (op X))}
   dsimp at hun
   have hnat := (descentBaseChange sq adj adjp).naturality (adj.counit.app A)
   dsimp at hnat
-  simp only [Functor.map_comp]
+  simp only [CategoryTheory.Functor.map_comp]
   rw [← reassoc_of% hun, ← reassoc_of% (unit_descentBaseChange sq adj adjp (Rf.obj A)),
-    ← hnat, ← Functor.map_comp_assoc, adj.right_triangle_components, Functor.map_id,
-    Category.id_comp]
+    ← hnat, ← CategoryTheory.Functor.map_comp_assoc, adj.right_triangle_components, CategoryTheory.Functor.map_id,
+    CategoryTheory.Category.id_comp]
 
 /-- **A transition morphism is the transposition of a structure map.**  For
 `a : A ⟶ f^* f_* A` and `θ : p₁^* A ⟶ p₂^* A`, this says that `θ` is the composite of `p₁^* a`
@@ -318,8 +321,8 @@ lemma isTransposeOf_iff_descentBaseChange_app_eq {A : F.obj (.mk (op X))}
       (F.map sq.p₂.op.toLoc).toFunctor.obj A} :
     IsTransposeOf sq adj a θ ↔
       a ≫ (descentBaseChange sq adj adjp).app A = adjp.unit.app A ≫ Rp.map θ := by
-  rw [IsTransposeOf, ← (adjp.homEquiv _ _).apply_eq_iff_eq, Adjunction.homEquiv_unit,
-    Adjunction.homEquiv_unit, unit_comp_map_descentSquareApp_counit]
+  rw [IsTransposeOf, ← (adjp.homEquiv _ _).apply_eq_iff_eq, CategoryTheory.Adjunction.homEquiv_unit,
+    CategoryTheory.Adjunction.homEquiv_unit, unit_comp_map_descentSquareApp_counit]
 
 include adjp in
 /-- **A morphism of coalgebras is compatible with the transition morphisms.**  Let
@@ -348,14 +351,14 @@ lemma descentSquareApp_comm_of_coalgebraHom {M : F.obj (.mk (op S))} {A : F.obj 
   have hL : adjp.unit.app ((F.map f.op.toLoc).toFunctor.obj M) ≫
         Rp.map ((F.map sq.p₁.op.toLoc).toFunctor.map e) ≫ Rp.map θ =
       e ≫ a ≫ (descentBaseChange sq adj adjp).app A := by
-    conv_lhs => rw [← Category.assoc, ← hun, Category.assoc, ← ha]
+    conv_lhs => rw [← CategoryTheory.Category.assoc, ← hun, CategoryTheory.Category.assoc, ← ha]
   have hR : adjp.unit.app ((F.map f.op.toLoc).toFunctor.obj M) ≫
         Rp.map (descentSquareApp sq M) ≫ Rp.map ((F.map sq.p₂.op.toLoc).toFunctor.map e) =
       e ≫ a ≫ (descentBaseChange sq adj adjp).app A := by
-    conv_lhs => rw [← Category.assoc, ← unit_descentBaseChange sq adj adjp M, Category.assoc,
-      ← hnat, ← Category.assoc, he, Category.assoc]
-  rw [← (adjp.homEquiv _ _).apply_eq_iff_eq, Adjunction.homEquiv_unit,
-    Adjunction.homEquiv_unit, Functor.map_comp, Functor.map_comp, hL, hR]
+    conv_lhs => rw [← CategoryTheory.Category.assoc, ← unit_descentBaseChange sq adj adjp M, CategoryTheory.Category.assoc,
+      ← hnat, ← CategoryTheory.Category.assoc, he, CategoryTheory.Category.assoc]
+  rw [← (adjp.homEquiv _ _).apply_eq_iff_eq, CategoryTheory.Adjunction.homEquiv_unit,
+    CategoryTheory.Adjunction.homEquiv_unit, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, hL, hR]
 
 include adjp in
 /-- **Effectivity of a descent datum for a one-element family, from an isomorphism of
@@ -425,14 +428,14 @@ lemma counit_of_descentData [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
   obtain ⟨Δ, hΔ₁, hΔ₂⟩ := sq.isPullback.exists_lift (𝟙 X) (𝟙 X) rfl
   have hΔ : Δ ≫ sq.p = f := by rw [← sq.hp₁, reassoc_of% hΔ₁]
   have h2 := hom_eq_aux sq adj D ha Δ f (𝟙 X) (𝟙 X) hΔ hΔ₁ hΔ₂ (by simp) (by simp)
-  rw [descentComparison_self, Category.id_comp, ← Functor.map_comp,
+  rw [descentComparison_self, CategoryTheory.Category.id_comp, ← CategoryTheory.Functor.map_comp,
     D.hom_self f (𝟙 X) (by simp)] at h2
-  have hid : ((𝟙 X).op.toLoc : LocallyDiscrete.mk (op X) ⟶ _) = 𝟙 _ := by simp
-  have hiso : IsIso ((Cat.Hom.toNatIso
+  have hid : ((𝟙 X).op.toLoc : CategoryTheory.LocallyDiscrete.mk (op X) ⟶ _) = 𝟙 _ := by simp
+  have hiso : CategoryTheory.IsIso ((CategoryTheory.Cat.Hom.toNatIso
       (F.mapId' ((𝟙 X).op.toLoc) hid)).hom.app (D.obj default)) := inferInstance
-  rw [Cat.Hom.toNatIso_hom] at hiso
-  rw [← cancel_epi ((F.mapId' ((𝟙 X).op.toLoc) hid).hom.toNatTrans.app (D.obj default)),
-    ← mapId'_hom_naturality, h2]
+  rw [CategoryTheory.Cat.Hom.toNatIso_hom] at hiso
+  rw [← CategoryTheory.cancel_epi ((F.mapId' ((𝟙 X).op.toLoc) hid).hom.toNatTrans.app (D.obj default)),
+    ← CategoryTheory.Pseudofunctor.mapId'_hom_naturality, h2]
   simp
 
 /-- **The coassociativity axiom, from compatibility of the transition morphism with the structure
@@ -452,7 +455,7 @@ lemma coassoc_of_descentDataCoassoc {A : F.obj (.mk (op X))}
     {a : A ⟶ (F.map f.op.toLoc).toFunctor.obj (Rf.obj A)}
     (ha : IsTransposeOf sq adj a θ)
     {Z : F.obj (.mk (op X))} (hZ : (F.map f.op.toLoc).toFunctor.obj (Rf.obj A) = Z)
-    (hiso : IsIso ((descentBaseChange sq adj adjp).app Z))
+    (hiso : CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app Z))
     (hco : (F.map sq.p₁.op.toLoc).toFunctor.map a ≫ descentSquareApp sq (Rf.obj A) =
       θ ≫ (F.map sq.p₂.op.toLoc).toFunctor.map a) :
     a ≫ (F.map f.op.toLoc).toFunctor.map (adj.unit.app (Rf.obj A)) =
@@ -463,12 +466,12 @@ lemma coassoc_of_descentDataCoassoc {A : F.obj (.mk (op X))}
   dsimp at hnat
   have hun := adjp.unit.naturality a
   dsimp at hun
-  have hmono : Mono ((descentBaseChange sq adj adjp).app
+  have hmono : CategoryTheory.Mono ((descentBaseChange sq adj adjp).app
     ((F.map f.op.toLoc).toFunctor.obj (Rf.obj A))) := inferInstance
-  rw [← cancel_mono ((descentBaseChange sq adj adjp).app
-    ((F.map f.op.toLoc).toFunctor.obj (Rf.obj A))), Category.assoc, Category.assoc,
+  rw [← CategoryTheory.cancel_mono ((descentBaseChange sq adj adjp).app
+    ((F.map f.op.toLoc).toFunctor.obj (Rf.obj A))), CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
     unit_descentBaseChange sq adj adjp (Rf.obj A), hnat, reassoc_of% hun, reassoc_of% ha,
-    ← Functor.map_comp, ← Functor.map_comp, hco]
+    ← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, hco]
 
 /-- **The coalgebra structure map that a descent datum induces on its component.**  For a
 one-element family whose base-change morphism is invertible on the component of `D`, this is the
@@ -476,11 +479,11 @@ transposition of the transition morphism of `D` over the chosen pullback.  It is
 morphism satisfying
 `CategoryTheory.Pseudofunctor.descentCoalgebraMap_comp_descentBaseChange`. -/
 noncomputable def descentCoalgebraMap [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
     D.obj default ⟶ (F.map f.op.toLoc).toFunctor.obj (Rf.obj (D.obj default)) :=
   (adjp.unit.app (D.obj default) ≫ Rp.map
       (D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂)) ≫
-    inv ((descentBaseChange sq adj adjp).app (D.obj default))
+    CategoryTheory.inv ((descentBaseChange sq adj adjp).app (D.obj default))
 
 /-- The composite of `descentCoalgebraMap` with the base-change morphism at the component of `D`
 is the unit of `adjp` followed by the image under `Rp` of the transition morphism of `D` over the
@@ -488,16 +491,16 @@ chosen pullback. -/
 @[simp]
 lemma descentCoalgebraMap_comp_descentBaseChange [Unique ι]
     (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
     descentCoalgebraMap sq adj adjp D ≫ (descentBaseChange sq adj adjp).app (D.obj default) =
       adjp.unit.app (D.obj default) ≫ Rp.map
         (D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂) := by
-  rw [descentCoalgebraMap, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
+  rw [descentCoalgebraMap, CategoryTheory.Category.assoc, CategoryTheory.IsIso.inv_hom_id, CategoryTheory.Category.comp_id]
 
 /-- The morphism `descentCoalgebraMap` transposes to the transition morphism of `D` over the
 chosen pullback. -/
 lemma isTransposeOf_descentCoalgebraMap [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
     IsTransposeOf sq adj (descentCoalgebraMap sq adj adjp D)
       (D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂) :=
   (isTransposeOf_iff_descentBaseChange_app_eq sq adj adjp).2
@@ -511,7 +514,7 @@ This is `CategoryTheory.Pseudofunctor.isTransposeOf_descentCoalgebraMap` read ex
 that a consumer which only needs *some* such morphism never has to mention
 `descentCoalgebraMap` — whose value depends on the inverse of the base-change morphism. -/
 theorem exists_isTransposeOf [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] :
     ∃ a : D.obj default ⟶ (F.map f.op.toLoc).toFunctor.obj (Rf.obj (D.obj default)),
       IsTransposeOf sq adj a
         (D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂) :=
@@ -527,7 +530,7 @@ for a one-element family lives over a threefold fibre product — transposed ont
 pullback, and by `CategoryTheory.Pseudofunctor.coassoc_of_descentDataCoassoc` it is what
 coassociativity of the structure map amounts to. -/
 def DescentDataCoassoc [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] : Prop :=
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))] : Prop :=
   (F.map sq.p₁.op.toLoc).toFunctor.map (descentCoalgebraMap sq adj adjp D) ≫
       descentSquareApp sq (Rf.obj (D.obj default)) =
     D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ ≫
@@ -547,12 +550,12 @@ This is the object-level content of the comparison between
 effectivity half of a descent statement needs. -/
 theorem essImage_toDescentData_of_descentDataCoassoc [Unique ι]
     (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))]
-    (hiso' : IsIso ((descentBaseChange sq adj adjp).app
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))]
+    (hiso' : CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app
       ((F.map f.op.toLoc).toFunctor.obj (Rf.obj (D.obj default)))))
-    (hco : DescentDataCoassoc sq adj adjp D) [(Comonad.comparison adj).EssSurj] :
+    (hco : DescentDataCoassoc sq adj adjp D) [(CategoryTheory.Comonad.comparison adj).EssSurj] :
     (F.toDescentData (fun _ : ι ↦ f)).essImage D := by
-  obtain ⟨M, ⟨i⟩⟩ := Functor.EssSurj.mem_essImage (F := Comonad.comparison adj)
+  obtain ⟨M, ⟨i⟩⟩ := CategoryTheory.Functor.EssSurj.mem_essImage (F := CategoryTheory.Comonad.comparison adj)
     { A := D.obj default
       a := descentCoalgebraMap sq adj adjp D
       counit := counit_of_descentData sq adj D
@@ -576,7 +579,7 @@ lemma counit_descentBaseChange (A : F.obj (.mk (op X))) :
         adjp.counit.app ((F.map sq.p₂.op.toLoc).toFunctor.obj A) =
       descentSquareApp sq (Rf.obj A) ≫
         (F.map sq.p₂.op.toLoc).toFunctor.map (adj.counit.app A) :=
-  mateEquiv_counit adj adjp (descentSquare sq) A
+  CategoryTheory.mateEquiv_counit adj adjp (descentSquare sq) A
 
 /-- **The transposed transition morphism, pulled back along a lift.**  If the structure map `a`
 on the component of a descent datum for a one-element family transposes to the transition
@@ -640,13 +643,13 @@ lemma map_comp_descentSquareApp_comp_map {A N A' : F.obj (.mk (op X))}
     (F.map sq'.p₁.op.toLoc).toFunctor.map u ≫ descentSquareApp sq' N ≫
         (F.map sq'.p₂.op.toLoc).toFunctor.map v =
       (F.mapComp' sq.p₁.op.toLoc sq'.p₁.op.toLoc sq'.p.op.toLoc
-          (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq'.hp₁])).inv.toNatTrans.app A ≫
+          (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq'.hp₁])).inv.toNatTrans.app A ≫
         (pullHom u sq'.p₁ sq'.p sq'.p sq'.hp₁ sq'.hp₁ ≫
           pullHom v sq'.p₂ sq'.p (sq'.p₂ ≫ sq.p₂) sq'.hp₂ rfl) ≫
         (F.mapComp' sq.p₂.op.toLoc sq'.p₂.op.toLoc (sq'.p₂ ≫ sq.p₂).op.toLoc
-          (by rw [← Quiver.Hom.comp_toLoc, ← op_comp])).hom.toNatTrans.app A' := by
+          (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp])).hom.toNatTrans.app A' := by
   dsimp only [pullHom, descentSquareApp, descentPullbackIso₁, descentPullbackIso₂]
-  simp only [Category.assoc, Cat.Hom.inv_hom_id_toNatTrans_app_assoc]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.Cat.Hom.inv_hom_id_toNatTrans_app_assoc]
   simp
 
 /-- **The transposition of the double base-change morphism.**  Pulled back along `s₁` and
@@ -666,13 +669,13 @@ lemma map_descentDoubleBaseChange_comp_counit (A : F.obj (.mk (op X))) :
         (F.map sq'.p₂.op.toLoc).toFunctor.map
           (descentSquareApp sq (Rf.obj A) ≫
             (F.map sq.p₂.op.toLoc).toFunctor.map (adj.counit.app A)) := by
-  rw [descentDoubleBaseChange, Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
+  rw [descentDoubleBaseChange, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc,
     counit_descentBaseChange sq' adjp adjs ((F.map sq.p₂.op.toLoc).toFunctor.obj A),
     descentSquareApp_naturality_assoc sq'
       (M := (F.map f.op.toLoc).toFunctor.obj (Rf.obj A))
       (N := Rp.obj ((F.map sq.p₂.op.toLoc).toFunctor.obj A))
       ((descentBaseChange sq adj adjp).app A),
-    ← Functor.map_comp, counit_descentBaseChange sq adj adjp A]
+    ← CategoryTheory.Functor.map_comp, counit_descentBaseChange sq adj adjp A]
 
 /-- Pulled back along the second projection of `sq'`, the transposed counit description over `sq`
 is the canonical comparison over the threefold fibre product followed by the counit. -/
@@ -694,8 +697,8 @@ invertible, two morphisms `p₁^* A ⟶ p₂^* f^* f_* A` are equal as soon as t
 transported to the threefold fibre product, because
 `CategoryTheory.Pseudofunctor.descentDoubleBaseChange` is then a monomorphism. -/
 private lemma eq_of_pullHom_comp_descentComparison_eq {A : F.obj (.mk (op X))}
-    [IsIso ((descentBaseChange sq adj adjp).app A)]
-    [IsIso ((descentBaseChange sq' adjp adjs).app ((F.map sq.p₂.op.toLoc).toFunctor.obj A))]
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app A)]
+    [CategoryTheory.IsIso ((descentBaseChange sq' adjp adjs).app ((F.map sq.p₂.op.toLoc).toFunctor.obj A))]
     {x y : (F.map sq.p₁.op.toLoc).toFunctor.obj A ⟶
       (F.map sq.p₂.op.toLoc).toFunctor.obj ((F.map f.op.toLoc).toFunctor.obj (Rf.obj A))}
     (h : pullHom (x ≫ descentComparison (Rf.obj A) sq.p sq.p₂ sq.p₁ sq.hp₂ sq.hp₁)
@@ -709,20 +712,20 @@ private lemma eq_of_pullHom_comp_descentComparison_eq {A : F.obj (.mk (op X))}
           (F.map sq.p₂.op.toLoc).toFunctor.map (adj.counit.app A))
           sq'.p₂ sq'.p (sq'.p₂ ≫ sq.p₂) sq'.hp₂ rfl) :
     x = y := by
-  have : IsIso (descentComparison (Rf.obj A) sq.p sq.p₂ sq.p₁ sq.hp₂ sq.hp₁) :=
+  have : CategoryTheory.IsIso (descentComparison (Rf.obj A) sq.p sq.p₂ sq.p₁ sq.hp₂ sq.hp₁) :=
     ⟨descentSquareApp sq (Rf.obj A), descentComparison_comp_descentSquareApp sq _,
       descentSquareApp_comp_descentComparison sq _⟩
-  have : IsIso (descentDoubleBaseChange sq adj adjp sq' adjs A) := by
+  have : CategoryTheory.IsIso (descentDoubleBaseChange sq adj adjp sq' adjs A) := by
     dsimp only [descentDoubleBaseChange]
     infer_instance
-  rw [← cancel_mono (descentDoubleBaseChange sq adj adjp sq' adjs A)]
+  rw [← CategoryTheory.cancel_mono (descentDoubleBaseChange sq adj adjp sq' adjs A)]
   apply (adjs.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit]
-  conv_lhs => rw [Functor.map_comp, Category.assoc,
-    map_descentDoubleBaseChange_comp_counit, ← Functor.map_comp_assoc,
+  rw [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit]
+  conv_lhs => rw [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+    map_descentDoubleBaseChange_comp_counit, ← CategoryTheory.Functor.map_comp_assoc,
     map_comp_descentSquareApp_comp_map]
-  conv_rhs => rw [Functor.map_comp, Category.assoc,
-    map_descentDoubleBaseChange_comp_counit, ← Functor.map_comp_assoc,
+  conv_rhs => rw [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+    map_descentDoubleBaseChange_comp_counit, ← CategoryTheory.Functor.map_comp_assoc,
     map_comp_descentSquareApp_comp_map]
   rw [h]
 
@@ -745,8 +748,8 @@ transition morphism being described by
 theorem descentDataCoassoc_of_isTransposeOf [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
     {a : D.obj default ⟶ (F.map f.op.toLoc).toFunctor.obj (Rf.obj (D.obj default))}
     (ha : IsTransposeOf sq adj a (D.hom sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂))
-    (h₁ : IsIso ((descentBaseChange sq adj adjp).app (D.obj default)))
-    (h₂ : IsIso ((descentBaseChange sq' adjp adjs).app
+    (h₁ : CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default)))
+    (h₂ : CategoryTheory.IsIso ((descentBaseChange sq' adjp adjs).app
       ((F.map sq.p₂.op.toLoc).toFunctor.obj (D.obj default)))) :
     (F.map sq.p₁.op.toLoc).toFunctor.map a ≫ descentSquareApp sq (Rf.obj (D.obj default)) =
       D.hom (i₁ := default) (i₂ := default) sq.p sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ ≫
@@ -754,15 +757,15 @@ theorem descentDataCoassoc_of_isTransposeOf [Unique ι] (D : F.DescentData (fun 
   have := h₁
   have := h₂
   have hq1 : (sq'.p₁ ≫ sq.p₂) ≫ f = sq'.p ≫ f := by
-    rw [Category.assoc, sq.hp₂, ← sq.hp₁, ← Category.assoc, sq'.hp₁]
+    rw [CategoryTheory.Category.assoc, sq.hp₂, ← sq.hp₁, ← CategoryTheory.Category.assoc, sq'.hp₁]
   have hq2 : (sq'.p₂ ≫ sq.p₂) ≫ f = sq'.p ≫ f := by
-    rw [Category.assoc, sq.hp₂, ← sq.hp₁, ← Category.assoc, sq'.hp₂]
+    rw [CategoryTheory.Category.assoc, sq.hp₂, ← sq.hp₁, ← CategoryTheory.Category.assoc, sq'.hp₂]
   have hp1 : sq'.p₁ ≫ sq.p = sq'.p ≫ f := by rw [← sq.hp₁, reassoc_of% sq'.hp₁]
   have hp2 : sq'.p₂ ≫ sq.p = sq'.p ≫ f := by rw [← sq.hp₁, reassoc_of% sq'.hp₂]
   obtain ⟨l, hl₁, hl₂⟩ := sq.isPullback.exists_lift (sq'.p₁ ≫ sq.p₂) (sq'.p₂ ≫ sq.p₂)
     (by rw [hq1, hq2])
   have hlp : l ≫ sq.p = sq'.p ≫ f := by
-    rw [← sq.hp₁, reassoc_of% hl₁, ← Category.assoc, hq1]
+    rw [← sq.hp₁, reassoc_of% hl₁, ← CategoryTheory.Category.assoc, hq1]
   -- the second projection of `sq'` is a lift of the outer pair of projections
   have T02 := hom_eq_of_isTransposeOf sq adj D ha sq'.p₂ (sq'.p ≫ f) sq'.p
     (sq'.p₂ ≫ sq.p₂) hp2 sq'.hp₂ rfl rfl hq2
@@ -780,18 +783,18 @@ theorem descentDataCoassoc_of_isTransposeOf [Unique ι] (D : F.DescentData (fun 
           (F.map sq.p₂.op.toLoc).toFunctor.map (adj.counit.app (D.obj default)))
           sq'.p₂ sq'.p (sq'.p₂ ≫ sq.p₂) sq'.hp₂ rfl =
       D.hom (i₁ := default) (i₂ := default) (sq'.p ≫ f) sq'.p (sq'.p₂ ≫ sq.p₂) rfl hq2 := by
-    rw [Category.assoc, pullHom_comp (gf₂ := sq'.p₁ ≫ sq.p₂) (hgf₂ := rfl),
+    rw [CategoryTheory.Category.assoc, pullHom_comp (gf₂ := sq'.p₁ ≫ sq.p₂) (hgf₂ := rfl),
       D.pullHom_hom sq'.p₁ sq.p (sq'.p ≫ f) hp1 sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ sq'.p
         (sq'.p₁ ≫ sq.p₂) sq'.hp₁ rfl,
       pullHom_comp (gf₂ := sq'.p₁ ≫ sq.p₂) (hgf₂ := rfl), pullHom_map,
       pullHom_descentComparison _ sq'.p₁ sq.p (sq'.p ≫ f) hp1 sq.p₂ sq.p₁ sq.hp₂ sq.hp₁
         (sq'.p₁ ≫ sq.p₂) sq'.p rfl sq'.hp₁, hQ]
-    simp only [Category.assoc]
+    simp only [CategoryTheory.Category.assoc]
     rw [descentComparison_comp_assoc (Rf.obj (D.obj default)) (sq'.p ≫ f) (sq'.p₁ ≫ sq.p₂) sq'.p
       (sq'.p₂ ≫ sq.p₂) hq1 rfl hq2, T12]
     exact D.hom_comp (sq'.p ≫ f) sq'.p (sq'.p₁ ≫ sq.p₂) (sq'.p₂ ≫ sq.p₂) rfl hq1 hq2
   refine eq_of_pullHom_comp_descentComparison_eq sq adj adjp sq' adjs (Eq.trans ?_ hR.symm)
-  rw [Category.assoc, descentSquareApp_comp_descentComparison, Category.comp_id, pullHom_map, hQ]
+  rw [CategoryTheory.Category.assoc, descentSquareApp_comp_descentComparison, CategoryTheory.Category.comp_id, pullHom_map, hQ]
   exact T02
 
 /-- **`CategoryTheory.Pseudofunctor.DescentDataCoassoc` holds.**  The one equation that the
@@ -799,8 +802,8 @@ object-level comparison of `CategoryTheory.Pseudofunctor.DescentData` with Eilen
 coalgebras was reduced to is a consequence of the descent datum's own cocycle condition, as soon
 as a threefold fibre product exists and the two base-change morphisms are invertible. -/
 theorem descentDataCoassoc [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))]
-    (h₂ : IsIso ((descentBaseChange sq' adjp adjs).app
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))]
+    (h₂ : CategoryTheory.IsIso ((descentBaseChange sq' adjp adjs).app
       ((F.map sq.p₂.op.toLoc).toFunctor.obj (D.obj default)))) :
     DescentDataCoassoc sq adj adjp D :=
   descentDataCoassoc_of_isTransposeOf sq adj adjp sq' adjs D
@@ -819,12 +822,12 @@ remaining equation discharged by `CategoryTheory.Pseudofunctor.descentDataCoasso
 object-level content of the comparison between `CategoryTheory.Pseudofunctor.DescentData` and
 `CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra` for a one-element family. -/
 theorem essImage_toDescentData [Unique ι] (D : F.DescentData (fun _ : ι ↦ f))
-    [IsIso ((descentBaseChange sq adj adjp).app (D.obj default))]
-    (hiso' : IsIso ((descentBaseChange sq adj adjp).app
+    [CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app (D.obj default))]
+    (hiso' : CategoryTheory.IsIso ((descentBaseChange sq adj adjp).app
       ((F.map f.op.toLoc).toFunctor.obj (Rf.obj (D.obj default)))))
-    (h₂ : IsIso ((descentBaseChange sq' adjp adjs).app
+    (h₂ : CategoryTheory.IsIso ((descentBaseChange sq' adjp adjs).app
       ((F.map sq.p₂.op.toLoc).toFunctor.obj (D.obj default))))
-    [(Comonad.comparison adj).EssSurj] :
+    [(CategoryTheory.Comonad.comparison adj).EssSurj] :
     (F.toDescentData (fun _ : ι ↦ f)).essImage D :=
   essImage_toDescentData_of_descentDataCoassoc sq adj adjp D hiso'
     (descentDataCoassoc sq adj adjp sq' adjs D h₂)
@@ -838,3 +841,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

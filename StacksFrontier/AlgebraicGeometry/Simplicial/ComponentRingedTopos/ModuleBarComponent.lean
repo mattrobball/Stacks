@@ -45,9 +45,10 @@ which is where restriction of scalars along the identity of the component struct
 invisible.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
 open scoped Simplicial
 
 universe u
@@ -262,3 +263,4 @@ end Decomposition
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

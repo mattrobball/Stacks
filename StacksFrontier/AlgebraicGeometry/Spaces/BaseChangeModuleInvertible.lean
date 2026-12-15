@@ -32,17 +32,19 @@ tensor inverse of the reading of the pullback of `L`.
 * [Stacks Project, Tag 0B8P](https://stacks.math.columbia.edu/tag/0B8P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The pullback of an invertible module to a scheme over an algebraic space is invertible.**
 For an invertible `𝒪_X`-module `L`, a scheme `U` of the site and a morphism `p` from the algebraic
@@ -69,8 +71,8 @@ theorem isInvertibleModule_baseChangeModule {X : AlgebraicSpaces B S hS}
     ((modulesTensorObjIso B S hS _ _ N' N).symm ≪≫
       (modulesBraidedCategory B S hS U'.obj U'.property).braiding N' N ≪≫
       modulesTensorObjIso B S hS _ _ N N' ≪≫ e)
-  have qN : N.IsQuasicoherentOnSite := isQuasicoherentOnSite_modulePullback_of_isInvertible f L hL
-  have qN' : N'.IsQuasicoherentOnSite :=
+  have qN : (SheafOfModules.IsQuasicoherentOnSite N) := isQuasicoherentOnSite_modulePullback_of_isInvertible f L hL
+  have qN' : (SheafOfModules.IsQuasicoherentOnSite N') :=
     isQuasicoherentOnSite_of_isInvertible B S hS _ _ (hN'.toAlgebraicGeometry _ _ _)
   let t := restrictToChartSchemeIdEtaleChartTensorIso B S hS U N N' qN qN'
   let r := restrictToChartSchemeFunctor B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
@@ -85,3 +87,4 @@ theorem isInvertibleModule_baseChangeModule {X : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

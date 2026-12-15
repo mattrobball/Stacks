@@ -95,19 +95,21 @@ over the same squares.
 * [Stacks Project, Tag 01V0](https://stacks.math.columbia.edu/tag/01V0)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The one input of Stacks 05ZC and Stacks 05ZD, with no inverse image of modules in it.**
 For morphisms `k : U' ⟶ U`, `r : U ⟶ V`, `r' : U' ⟶ V'`, `l : V' ⟶ V` of schemes of the big fppf
@@ -188,3 +190,4 @@ theorem isIso_biprodDesc_of_isPullback_of_derivationRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

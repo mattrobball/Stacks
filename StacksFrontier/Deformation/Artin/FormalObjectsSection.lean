@@ -34,14 +34,15 @@ formally smooth `1`-morphism (Tag 07X5), the restriction functor (Tag 07X6), eff
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)) (p : 𝒳 ⟶ 𝒴)
 
 /-- The functor between categories of formal objects induced by a `1`-morphism of categories
 fibred in groupoids: every level and every level map is pushed forward. -/
@@ -49,12 +50,12 @@ fibred in groupoids: every level and every level map is pushed forward. -/
 def FormalObject.mapFunctor : FormalObject B S hS 𝒳.val.p ⥤ FormalObject B S hS 𝒴.val.p where
   obj := FormalObject.map B S hS 𝒳 𝒴 p
   map f :=
-    { app := fun n ↦ (CatFiberedInGroupoids.homFunctor p).map (f.app n)
-      naturality := fun n ↦ ((CatFiberedInGroupoids.homFunctor p).map_comp _ _).symm.trans
-        ((congrArg (CatFiberedInGroupoids.homFunctor p).map (f.naturality n)).trans
-          ((CatFiberedInGroupoids.homFunctor p).map_comp _ _)) }
-  map_id _ := FormalObject.Hom.ext fun _ ↦ (CatFiberedInGroupoids.homFunctor p).map_id _
-  map_comp _ _ := FormalObject.Hom.ext fun _ ↦ (CatFiberedInGroupoids.homFunctor p).map_comp _ _
+    { app := fun n ↦ (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map (f.app n)
+      naturality := fun n ↦ ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map_comp _ _).symm.trans
+        ((congrArg (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map (f.naturality n)).trans
+          ((CategoryTheory.CatFiberedInGroupoids.homFunctor p).map_comp _ _)) }
+  map_id _ := FormalObject.Hom.ext fun _ ↦ (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map_id _
+  map_comp _ _ := FormalObject.Hom.ext fun _ ↦ (CategoryTheory.CatFiberedInGroupoids.homFunctor p).map_comp _ _
 
 end Deformation.Artin
 
@@ -68,3 +69,4 @@ add_to_stacks 07X3 "the functor to formal objects" Deformation.Artin.approximati
 add_to_stacks 07X3 "effective formal objects" Deformation.Artin.FormalObject.IsEffective
 add_to_stacks 07X3 "for an algebraic stack every formal object is effective"
   Deformation.Artin.isEquivalence_approximationFunctor_algebraicStacks
+end Stacks

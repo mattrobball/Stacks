@@ -140,13 +140,13 @@ for derived pullback and Situation 0D67 for restriction functors), and of
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Homology
@@ -506,7 +506,7 @@ theorem derivedPullbackIsoMapDerivedCategory_comp :
         Functor.whiskerLeft (modulePullback g).mapDerivedCategory
           (derivedPullbackIsoMapDerivedCategory f).hom ≫
         (mapDerivedCategoryCompIso (modulePullback g) (modulePullback f)
-          (modulePullback (f ≫ g)) (modulePullbackComp f g)).hom := by
+          (modulePullback (f ≫ g)) (DerivedPullback.Composition.modulePullbackComp f g)).hom := by
   refine Functor.leftDerived_ext (modulePullback (f ≫ g)).mapDerivedCategory
     (modulePullback (f ≫ g)).mapDerivedCategoryFactorsh.hom
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Z)) (ComplexShape.up ℤ))
@@ -523,7 +523,7 @@ theorem derivedPullbackIsoMapDerivedCategory_comp :
   have h0 := DerivedPushforwardComposition.derivedPullbackCompIsoCanonical_hom_app_comp_comparison
     f g K
   have hcomp := mapDerivedCategoryCompIso_hom_app (modulePullback g) (modulePullback f)
-    (modulePullback (f ≫ g)) (modulePullbackComp f g) K
+    (modulePullback (f ≫ g)) (DerivedPullback.Composition.modulePullbackComp f g) K
   dsimp only [Functor.whiskerLeft_app, NatTrans.comp_app, Functor.whiskerRight_app]
   rw [Category.assoc, key (f ≫ g) K]
   refine h0.trans ?_
@@ -558,7 +558,7 @@ theorem derivedPullbackOpenImmersionIso_comp :
         Functor.isoWhiskerLeft ((modulePullback g).mapDerivedCategory)
           (derivedPullbackOpenImmersionIso f) ≪≫
         mapDerivedCategoryCompIso (modulePullback g) (modulePullback f)
-          (modulePullback (f ≫ g)) (modulePullbackComp f g) :=
+          (modulePullback (f ≫ g)) (DerivedPullback.Composition.modulePullbackComp f g) :=
   Iso.ext ((Iso.inv_comp_eq (derivedPullbackCompIsoCanonical f g)).2
     (derivedPullbackIsoMapDerivedCategory_comp f g).symm).symm
 
@@ -598,7 +598,7 @@ theorem derivedPullbackOpenImmersionIso_ofRestrict_comp (X : RingedSpace.{u, u})
           (modulePullback
             ((X.restrict V.isOpenEmbedding).ofRestrict W.isOpenEmbedding ≫
               X.ofRestrict V.isOpenEmbedding))
-          (modulePullbackComp
+          (DerivedPullback.Composition.modulePullbackComp
             ((X.restrict V.isOpenEmbedding).ofRestrict W.isOpenEmbedding)
             (X.ofRestrict V.isOpenEmbedding)) :=
   derivedPullbackOpenImmersionIso_comp _ _

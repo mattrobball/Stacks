@@ -53,7 +53,8 @@ transported along the canonical ring homomorphism `ℤᵐᵒᵖ →+* ℤ` and t
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -76,38 +77,38 @@ private def unopHomInt : ℤᵐᵒᵖ →+* ℤ where
   map_zero' := by simp
   map_add' x y := rfl
 
-private instance : Module ℤᵐᵒᵖ M₀ := Module.compHom M₀ unopHomInt
+private instance : Module ℤᵐᵒᵖ AlgebraicGeometry.flatCounterexampleModule := Module.compHom AlgebraicGeometry.flatCounterexampleModule unopHomInt
 
-private instance : IsCentralScalar ℤ M₀ where
+private instance : IsCentralScalar ℤ AlgebraicGeometry.flatCounterexampleModule where
   op_smul_eq_smul _ _ := rfl
 
-private instance : SMulCommClass ℤ ℤᵐᵒᵖ M₀ where
+private instance : SMulCommClass ℤ ℤᵐᵒᵖ AlgebraicGeometry.flatCounterexampleModule where
   smul_comm := by
     intro r s m
     change r • (MulOpposite.unop s • m) = MulOpposite.unop s • (r • m)
     exact smul_comm _ _ _
 
 /-- The trivial square-zero extension of `ℤ` by `M₀`. -/
-private abbrev flatCounterexampleRing := TrivSqZeroExt ℤ M₀
+private abbrev flatCounterexampleRing := TrivSqZeroExt ℤ AlgebraicGeometry.flatCounterexampleModule
 
 local notation3 "S₀" => flatCounterexampleRing
 
-private instance : CommRing S₀ :=
-  @TrivSqZeroExt.commRing ℤ M₀ (inferInstance : CommRing ℤ) (inferInstance : AddCommGroup M₀)
-    (inferInstance : Module ℤ M₀) (inferInstance : Module ℤᵐᵒᵖ M₀)
-    (inferInstance : IsCentralScalar ℤ M₀)
+private instance : CommRing flatCounterexampleRing :=
+  @TrivSqZeroExt.commRing ℤ AlgebraicGeometry.flatCounterexampleModule (inferInstance : CommRing ℤ) (inferInstance : AddCommGroup AlgebraicGeometry.flatCounterexampleModule)
+    (inferInstance : Module ℤ AlgebraicGeometry.flatCounterexampleModule) (inferInstance : Module ℤᵐᵒᵖ AlgebraicGeometry.flatCounterexampleModule)
+    (inferInstance : IsCentralScalar ℤ AlgebraicGeometry.flatCounterexampleModule)
 
 /-- The inclusion of `ℤ` into the square-zero extension. -/
-private def inc₀ : ℤ →+* S₀ := TrivSqZeroExt.inlHom ℤ M₀
+private def inc₀ : ℤ →+* flatCounterexampleRing := TrivSqZeroExt.inlHom ℤ AlgebraicGeometry.flatCounterexampleModule
 
 /-- The projection of the square-zero extension onto `ℤ`. -/
-private def proj₀ : S₀ →+* ℤ := (TrivSqZeroExt.fstHom ℤ ℤ M₀).toRingHom
+private def proj₀ : flatCounterexampleRing →+* ℤ := (TrivSqZeroExt.fstHom ℤ ℤ AlgebraicGeometry.flatCounterexampleModule).toRingHom
 
 /-- The base ring of the counterexample, a copy of `ℤ` in universe `u`. -/
 private abbrev baseRing : Type u := ULift.{u} ℤ
 
 /-- The square-zero extension of the counterexample, in universe `u`. -/
-private abbrev extensionRing : Type u := ULift.{u} S₀
+private abbrev extensionRing : Type u := ULift.{u} flatCounterexampleRing
 
 /-- The morphism of rings whose spectrum is the counterexample. -/
 private def inc : baseRing.{u} →+* extensionRing.{u} := RingHom.ulift inc₀
@@ -204,7 +205,7 @@ private def badPoint (p : Nat.Primes) : PrimeSpectrum (extensionRing.{u}) := by
 
 /-- The square-zero element of the extension supported on the summand `ℤ/p`. -/
 private def eps (p : Nat.Primes) : extensionRing.{u} :=
-  ULift.up (TrivSqZeroExt.inr (DirectSum.of (fun q : Nat.Primes => ZMod q.val) p 1) : S₀)
+  ULift.up (TrivSqZeroExt.inr (DirectSum.of (fun q : Nat.Primes => ZMod q.val) p 1) : flatCounterexampleRing)
 
 private lemma eps_ne_zero (p : Nat.Primes) : eps.{u} p ≠ 0 := by
   intro h
@@ -371,3 +372,4 @@ public theorem exists_flat_locus_not_open :
 end
 
 end AlgebraicGeometry
+end Stacks

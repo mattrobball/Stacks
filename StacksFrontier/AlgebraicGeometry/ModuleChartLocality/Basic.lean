@@ -191,8 +191,8 @@ public theorem moduleDegreeZeroMap_smul (a : A) (r : Away 𝒜 a)
 `f m / (ψ a) ^ k`. -/
 public theorem moduleDegreeZeroMap_degreeZeroFraction {a : A} {d : ℕ} (ha : a ∈ 𝒜 d) (k : ℕ)
     (m : M) (hm : m ∈ 𝒨 (k • (d : ℤ))) :
-    moduleDegreeZeroMap ψ f hf a (degreeZeroFraction 𝒜 𝒨 ha k m hm) =
-      degreeZeroFraction ℬ 𝒩 (ψ.map_mem ha) k (f m) (hf _ hm) := by
+    moduleDegreeZeroMap ψ f hf a (ProjectiveSpectrum.Proj.degreeZeroFraction 𝒜 𝒨 ha k m hm) =
+      ProjectiveSpectrum.Proj.degreeZeroFraction ℬ 𝒩 (ψ.map_mem ha) k (f m) (hf _ hm) := by
   exact Subtype.ext (moduleAwayMap_mk_pow ψ f a k m)
 
 /-- The chart comparison as a semilinear map: a morphism into the restriction of scalars of its

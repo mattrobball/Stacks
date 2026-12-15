@@ -52,25 +52,27 @@ separatedness, already follows from quasi-affineness of `X` and quasi-separatedn
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-compact immersion into a scheme proper over `S` compactifies its source: the
 scheme-theoretic image of the immersion is proper over `S` and the source is open in it. -/
 theorem exists_quasiCompact_compactificationOf_of_isImmersion_isProper
-    {X Y S : Scheme.{u}} (i : X ⟶ Y) (p : Y ⟶ S)
-    [IsImmersion i] [QuasiCompact i] [IsProper p] :
-    ∃ j : CompactificationOf (Over.mk (i ≫ p)), QuasiCompact j.immersion := by
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) (p : Y ⟶ S)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.IsProper p] :
+    ∃ j : CompactificationOf (Over.mk (i ≫ p)), AlgebraicGeometry.QuasiCompact j.immersion := by
   let obj : StructuredArrow (Over.mk (i ≫ p)) (𝟭 (Over S)) :=
     StructuredArrow.mk (Over.homMk i.toImage (by
       change i.toImage ≫ (i.imageι ≫ p) = i ≫ p
-      rw [← Category.assoc, Scheme.Hom.toImage_imageι]) :
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]) :
         Over.mk (i ≫ p) ⟶ Over.mk (i.imageι ≫ p))
-  exact ⟨⟨obj, inferInstanceAs (IsOpenImmersion i.toImage),
-    inferInstanceAs (IsProper (i.imageι ≫ p))⟩, inferInstanceAs (QuasiCompact i.toImage)⟩
+  exact ⟨⟨obj, inferInstanceAs (AlgebraicGeometry.IsOpenImmersion i.toImage),
+    inferInstanceAs (AlgebraicGeometry.IsProper (i.imageι ≫ p))⟩, inferInstanceAs (AlgebraicGeometry.QuasiCompact i.toImage)⟩
 
 /-- **Nagata compactification for a quasi-affine source (Stacks Project, Tag 0F41).** A
 separated morphism of finite type from a quasi-affine scheme to a quasi-compact and
@@ -84,15 +86,16 @@ the source immerses into relative projective space directly, with no gluing alon
   sga "4½ Th_finitude 2.8" "more general",
   sga "7 XIII 2.1.6" "2.1.6 c), special case"]
 theorem exists_quasiCompact_compactificationOf_of_isQuasiAffine
-    {X S : Scheme.{u}} (f : X ⟶ S)
-    [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] [X.IsQuasiAffine] :
-    ∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion := by
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [X.IsQuasiAffine] :
+    ∃ j : CompactificationOf (Over.mk f), AlgebraicGeometry.QuasiCompact j.immersion := by
   obtain ⟨n, i, _, hif⟩ := exists_immersion_projectiveSpace f
   have : QuasiSeparatedSpace (ProjectiveSpace n S) :=
-    quasiSeparatedSpace_of_quasiSeparated (ProjectiveSpace n S ↘ S)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (ProjectiveSpace n S ↘ S)
   rw [← hif]
   exact exists_quasiCompact_compactificationOf_of_isImmersion_isProper i
     (ProjectiveSpace n S ↘ S)
 
 end AlgebraicGeometry
+end Stacks

@@ -130,13 +130,15 @@ Chow group for `X` is applied to the result.
 * [Stacks Project, Tag 083B](https://stacks.math.columbia.edu/tag/083B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -663,3 +665,4 @@ end ZeroScheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

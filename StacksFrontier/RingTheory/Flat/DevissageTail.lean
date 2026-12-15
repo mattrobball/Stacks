@@ -63,6 +63,7 @@ independent of Stacks 05FT.
 * [Stacks Project, Tag 05I4](https://stacks.math.columbia.edu/tag/05I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped DirectSum
@@ -70,6 +71,7 @@ open scoped DirectSum
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- Restricting scalars along an `R`-algebra map `φ : A →ₐ[R] B` and along `algebraMap R B`
 turns a `B`-module into a scalar tower over `R`. -/
@@ -238,3 +240,4 @@ end CompleteDevissage
 end Module
 
 end
+end Stacks

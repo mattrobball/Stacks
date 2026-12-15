@@ -79,10 +79,10 @@ theorem isIso_unitHomEquiv_symm_of_bijective_smul_of_coversTop (L : SheafOfModul
     change Function.Bijective fun r : R.obj.obj (op W) ↦ r • s.eval (op W)
     exact hs i W g
   have hinj : PresheafOfModules.IsLocallyInjective J φ.val :=
-    Presheaf.isLocallyInjective_of_exists_mem_sieve J _
+    CategoryTheory.Presheaf.isLocallyInjective_of_exists_mem_sieve J _
       fun V ↦ (hbij V).imp fun _ h ↦ ⟨h.1, fun _ f hf ↦ (h.2 f hf).injective⟩
   have hsurj : PresheafOfModules.IsLocallySurjective J φ.val :=
-    Presheaf.isLocallySurjective_of_exists_mem_sieve J _
+    CategoryTheory.Presheaf.isLocallySurjective_of_exists_mem_sieve J _
       fun V ↦ (hbij V).imp fun _ h ↦ ⟨h.1, fun _ f hf ↦ (h.2 f hf).surjective⟩
   exact isIso_of_isLocallyBijective φ
 

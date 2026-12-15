@@ -68,9 +68,10 @@ without the `Eq.mpr` a rewrite of the `of`-equation leaves behind, `whnf` exhaus
 differential is that lemma transported along the `of`-equation by `congrArg`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -248,3 +249,4 @@ end
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

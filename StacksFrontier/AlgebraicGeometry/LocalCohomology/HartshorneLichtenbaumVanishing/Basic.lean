@@ -33,7 +33,9 @@ the containment sought.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A : Type*} [CommRing A]
 
@@ -218,3 +220,4 @@ theorem exists_symbolicPower_le_pow [IsNoetherianRing A] [IsLocalRing A] [IsDoma
   simpa [Ideal.symbolicDefectTransition] using congrArg Subtype.val (hmapzero ⟨_, hxdef⟩)
 
 end Ideal
+end Stacks

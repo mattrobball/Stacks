@@ -41,16 +41,16 @@ compatible with pullback on the classes of modules, and it takes the value `exp(
 invertible module. -/
 structure IsChernCharacter (𝔚 : ChernSetup.{u, v, v₁, w} C S)
     [∀ X : C, Algebra ℚ (𝔚.A X)]
-    (ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X) : Prop where
+    (ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X) : Prop where
   /-- The `n`-th component lies in `A^n(X)`, so that `ch` lands in `∏_{i ≥ 0} A^i(X)`. -/
-  mem_grade : ∀ (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ), ch X α n ∈ 𝔚.grade X n
+  mem_grade : ∀ (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ), ch X α n ∈ 𝔚.grade X n
   /-- **Property (1).** `ch^A` is additive, the addition of `∏_{i ≥ 0} A^i(X)` being
   componentwise. -/
-  map_add : ∀ (X : C) (α β : VectorBundleKZero (S.obj X)) (n : ℕ),
+  map_add : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ),
     ch X (α + β) n = ch X α n + ch X β n
   /-- **Property (1).** `ch^A` is multiplicative, the multiplication of `∏_{i ≥ 0} A^i(X)` being
   the convolution. -/
-  map_mul : ∀ (X : C) (α β : VectorBundleKZero (S.obj X)) (n : ℕ),
+  map_mul : ∀ (X : C) (α β : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ),
     ch X (α * β) n = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, ch X α p.1 * ch X β p.2
   /-- **Property (1).** `ch^A` sends the unit `[𝒪_X]` of `K₀(Vect(X))` to the unit. -/
   map_one : ∀ (X : C) (n : ℕ), ch X 1 n = if n = 0 then 1 else 0
@@ -59,22 +59,22 @@ structure IsChernCharacter (𝔚 : ChernSetup.{u, v, v₁, w} C S)
   `Stacks.WeilCohomology.IsChernCharacterOnLocallyFree.map_pull_kzero`. -/
   map_pull : ∀ {X Y : C} (f : X ⟶ Y) (E : (S.obj Y).Modules),
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E → ∀ n : ℕ,
-    𝔚.pull f (ch Y (VectorBundleKZero.classOf (S.obj Y) E) n) =
-      ch X (VectorBundleKZero.classOf (S.obj X)
+    𝔚.pull f (ch Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) n) =
+      ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X)
         ((Scheme.Modules.pullback (S.map f)).obj E)) n
   /-- **Property (3).** `ch^A([ℒ]) = exp(c₁^A(ℒ))` for an invertible module `ℒ`, read
   coefficientwise. -/
   invertible : ∀ (X : C) (L : (S.obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
       (S.obj X).ringCatSheaf.property L) (n : ℕ),
-    ch X (VectorBundleKZero.classOf (S.obj X) L) n =
+    ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) n =
       algebraMap ℚ (𝔚.A X) ((n.factorial : ℚ)⁻¹) *
         𝔚.c₁ X (picardClassOf (S.obj X) L hL) ^ n
 
 namespace IsChernCharacter
 
 variable {𝔚 : ChernSetup.{u, v, v₁, w} C S} [∀ X : C, Algebra ℚ (𝔚.A X)]
-  {ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X}
+  {ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X}
 
 /-- The Chern character of the zero class vanishes in every degree. -/
 theorem map_zero (h : IsChernCharacter 𝔚 ch) (X : C) (n : ℕ) : ch X 0 n = 0 := by
@@ -82,7 +82,7 @@ theorem map_zero (h : IsChernCharacter 𝔚 ch) (X : C) (n : ℕ) : ch X 0 n = 0
 
 /-- **A Chern character is additive on a finite sum of classes**, componentwise. -/
 theorem map_sum (h : IsChernCharacter 𝔚 ch) (X : C) {ι : Type*} (s : Finset ι)
-    (α : ι → VectorBundleKZero (S.obj X)) (n : ℕ) :
+    (α : ι → AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     ch X (∑ i ∈ s, α i) n = ∑ i ∈ s, ch X (α i) n := by
   classical
   induction s using Finset.induction_on with
@@ -92,12 +92,12 @@ theorem map_sum (h : IsChernCharacter 𝔚 ch) (X : C) {ι : Type*} (s : Finset 
 
 /-- The degree-`n` component of a Chern character, as an additive map out of `K₀(Vect(X))`. -/
 def componentHom (h : IsChernCharacter 𝔚 ch) (X : C) (n : ℕ) :
-    VectorBundleKZero (S.obj X) →+ 𝔚.A X :=
+    AlgebraicGeometry.VectorBundleKZero (S.obj X) →+ 𝔚.A X :=
   AddMonoidHom.mk' (fun α => ch X α n) fun α β => h.map_add X α β n
 
 /-- The degree-`n` component homomorphism sends a class `α` to `ch X α n`. -/
 @[simp] theorem componentHom_apply (h : IsChernCharacter 𝔚 ch) (X : C) (n : ℕ)
-    (α : VectorBundleKZero (S.obj X)) : h.componentHom X n α = ch X α n := rfl
+    (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) : h.componentHom X n α = ch X α n := rfl
 
 /-- **Property (2) of Tag 0FI9 in the source's own form**, `f^* ∘ ch^A = ch^A ∘ f^*` with the
 right-hand `f^*` the induced ring map on `K₀(Vect(-))`, on all of `K₀(Vect(X))`.
@@ -110,15 +110,15 @@ uses. The pullback homomorphism of `K₀(Vect(-))` is not a hypothesis here: it 
 0FEJ, 0FIA and 0FIC take as given. Read against it the two forms agree: both sides of the equation
 are additive in `α` and the classes of the finite locally free modules generate `K₀(Vect(X))`. -/
 theorem map_pull_kzero (h : IsChernCharacter 𝔚 ch)
-    {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)) (n : ℕ) :
-    𝔚.pull f (ch Y α n) = ch X (VectorBundleKZero.pullbackRingHom (S.map f) α) n := by
-  refine DFunLike.congr_fun (VectorBundleKZero.addHom_ext
+    {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)) (n : ℕ) :
+    𝔚.pull f (ch Y α n) = ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α) n := by
+  refine DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
     (φ := (𝔚.pull f).toAddMonoidHom.comp (h.componentHom Y n))
     (ψ := (h.componentHom X n).comp
-      (VectorBundleKZero.pullbackRingHom (S.map f)).toAddMonoidHom) fun E hE => ?_) α
-  change 𝔚.pull f (ch Y (VectorBundleKZero.classOf (S.obj Y) E) n) =
-    ch X (VectorBundleKZero.pullbackRingHom (S.map f) (VectorBundleKZero.classOf (S.obj Y) E)) n
-  rw [VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE, h.map_pull f E hE n]
+      (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f)).toAddMonoidHom) fun E hE => ?_) α
+  change 𝔚.pull f (ch Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E) n) =
+    ch X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) E)) n
+  rw [AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE, h.map_pull f E hE n]
 
 end IsChernCharacter
 
@@ -133,12 +133,12 @@ invertible module determine the Chern character; property (2) identifies the res
 `p^*ch^A([ℰ])`, and `p^*` is injective. -/
 theorem eq_of_isChernCharacter {𝔚 : ChernSetup.{u, v, v₁, w} C S}
     [∀ X : C, Algebra ℚ (𝔚.A X)]
-    {ch ch' : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X}
+    {ch ch' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X}
     (hch : IsChernCharacter 𝔚 ch) (hch' : IsChernCharacter 𝔚 ch') (X : C)
     (E : (S.obj X).Modules) (r : ℕ)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) (n : ℕ) :
-    ch X (VectorBundleKZero.classOf (S.obj X) E) n =
-      ch' X (VectorBundleKZero.classOf (S.obj X) E) n := by
+    ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n =
+      ch' X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n := by
   obtain ⟨P, p, -, hinj, hfil⟩ :=
     𝔚.exists_injective_hasInvertibleFiltration X Unit (fun _ => E) (fun _ => r) fun _ => hE
   obtain ⟨-, L, hL, hsum⟩ := (hfil ()).exists_classOf_eq_sum
@@ -161,14 +161,14 @@ restriction to the pieces on which the rank is constant; and all of `K₀(Vect(X
 generating it and both rules being additive. -/
 theorem eq_of_isChernCharacter' {𝔚 : ChernSetup.{u, v, v₁, w} C S}
     [∀ X : C, Algebra ℚ (𝔚.A X)]
-    {ch ch' : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X}
+    {ch ch' : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔚.A X}
     (hch : IsChernCharacter 𝔚 ch) (hch' : IsChernCharacter 𝔚 ch') (X : C)
-    (α : VectorBundleKZero (S.obj X)) (n : ℕ) :
+    (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     ch X α n = ch' X α n := by
   have hgen : ∀ (Y : C) (M : (S.obj Y).Modules),
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} M →
-      ch Y (VectorBundleKZero.classOf (S.obj Y) M) n =
-        ch' Y (VectorBundleKZero.classOf (S.obj Y) M) n := by
+      ch Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) M) n =
+        ch' Y (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj Y) M) n := by
     intro Y M hM
     obtain ⟨ι, -, P, p, r, -, hr, hinj⟩ := 𝔚.exists_clopenRankPieces Y M
       ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry M).mp hM)
@@ -176,7 +176,7 @@ theorem eq_of_isChernCharacter' {𝔚 : ChernSetup.{u, v, v₁, w} C S}
     dsimp only
     rw [hch.map_pull (p i) M hM n, hch'.map_pull (p i) M hM n]
     exact eq_of_isChernCharacter hch hch' (P i) _ (r i) (hr i) n
-  exact DFunLike.congr_fun (VectorBundleKZero.addHom_ext
+  exact DFunLike.congr_fun (AlgebraicGeometry.VectorBundleKZero.addHom_ext
     (φ := hch.componentHom X n) (ψ := hch'.componentHom X n) fun M hM => hgen X M hM) α
 
 end Stacks.WeilCohomology.Weak

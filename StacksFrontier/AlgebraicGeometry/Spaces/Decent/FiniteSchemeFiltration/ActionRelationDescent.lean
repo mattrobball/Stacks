@@ -15,9 +15,10 @@ This is the third part of
 `StacksFrontier.AlgebraicGeometry.Spaces.Decent.FiniteSchemeFiltration`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁ v₁
 
@@ -553,10 +554,10 @@ theorem exists_perm_or_distinctFiberPower_succ
 private theorem surjective_diagonal_of_fieldValuedPoint_lifts
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
-    (hl : ∀ z : AlgebraicGeometry.Space.FieldValuedPoint B S hS (pullback f f),
-      ∃ (w : AlgebraicGeometry.Space.FieldValuedPoint B S hS (pullback f f))
+    (hl : ∀ z : AlgebraicGeometry.Space.FieldValuedPoint B S hS (Limits.pullback f f),
+      ∃ (w : AlgebraicGeometry.Space.FieldValuedPoint B S hS (Limits.pullback f f))
         (e : w.siteObject B S hS _ ⟶ z.siteObject B S hS _),
-        (pullback f f).map e.op z.value = w.value ∧
+        (Limits.pullback f f).map e.op z.value = w.value ∧
         yonedaEquiv.symm w.value ≫ pullback.fst f f =
           yonedaEquiv.symm w.value ≫ pullback.snd f f) :
     AlgebraicGeometry.Space.IsSurjective B S hS (pullback.diagonal f) := by
@@ -569,7 +570,7 @@ private theorem surjective_diagonal_of_fieldValuedPoint_lifts
       contained := w.contained
       toBase := w.toBase
       value := (pullback.fst f f).app
-        (Opposite.op (w.siteObject B S hS (pullback f f))) w.value }
+        (Opposite.op (w.siteObject B S hS (Limits.pullback f f))) w.value }
   have hα : (yonedaEquiv.symm w.value ≫ pullback.fst f f) ≫ pullback.diagonal f =
       yonedaEquiv.symm w.value := by
     apply pullback.hom_ext
@@ -584,7 +585,7 @@ private theorem surjective_diagonal_of_fieldValuedPoint_lifts
   apply AlgebraicGeometry.Space.FieldValuedPoint.class_eq_class_of_hasCommonExtension
   refine ⟨w, ?_, e, he⟩
   refine ⟨𝟙 _, ?_⟩
-  change (pullback f f).map (𝟙 _) ((pullback.diagonal f).app _ wf.value) = w.value
+  change (Limits.pullback f f).map (𝟙 _) ((pullback.diagonal f).app _ wf.value) = w.value
   simpa only [CategoryTheory.Functor.map_id, types_id_apply] using hval
 
 /-- A surjective étale map is locally surjective on the fppf site, as can be
@@ -631,10 +632,10 @@ theorem isIso_of_etale_surjective_of_fieldValuedPoint_lifts
     (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (he : AlgebraicGeometry.Space.IsEtale B S hS f)
     (hs : AlgebraicGeometry.Space.IsSurjective B S hS f)
-    (hl : ∀ z : AlgebraicGeometry.Space.FieldValuedPoint B S hS (pullback f f),
-      ∃ (w : AlgebraicGeometry.Space.FieldValuedPoint B S hS (pullback f f))
+    (hl : ∀ z : AlgebraicGeometry.Space.FieldValuedPoint B S hS (Limits.pullback f f),
+      ∃ (w : AlgebraicGeometry.Space.FieldValuedPoint B S hS (Limits.pullback f f))
         (e : w.siteObject B S hS _ ⟶ z.siteObject B S hS _),
-        (pullback f f).map e.op z.value = w.value ∧
+        (Limits.pullback f f).map e.op z.value = w.value ∧
         yonedaEquiv.symm w.value ≫ pullback.fst f f =
           yonedaEquiv.symm w.value ≫ pullback.snd f f) : IsIso f := by
   have hdiagOpen :=
@@ -772,3 +773,4 @@ theorem mem_range_pointsMap_of_isIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

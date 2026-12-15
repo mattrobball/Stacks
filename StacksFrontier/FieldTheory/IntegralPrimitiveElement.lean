@@ -34,6 +34,7 @@ can occur.
 * [Stacks Project, Tag 0551](https://stacks.math.columbia.edu/tag/0551)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial IntermediateField
@@ -46,9 +47,9 @@ public theorem adjoin_simple_smul {K L : Type*} [Field K] [Field L] [Algebra K L
     (hc : c ≠ 0) (x : L) : K⟮c • x⟯ = K⟮x⟯ := by
   refine le_antisymm ?_ ?_ <;> rw [adjoin_simple_le_iff]
   · rw [Algebra.smul_def]
-    exact mul_mem (algebraMap_mem _ c) (mem_adjoin_simple_self K x)
+    exact mul_mem (IntermediateField.algebraMap_mem _ c) (mem_adjoin_simple_self K x)
   · have hmem : algebraMap K L c⁻¹ * (c • x) ∈ K⟮c • x⟯ :=
-      mul_mem (algebraMap_mem _ c⁻¹) (mem_adjoin_simple_self K (c • x))
+      mul_mem (IntermediateField.algebraMap_mem _ c⁻¹) (mem_adjoin_simple_self K (c • x))
     rwa [← Algebra.smul_def, smul_smul, inv_mul_cancel₀ hc, one_smul] at hmem
 
 end IntermediateField
@@ -77,6 +78,7 @@ public theorem minpoly_scaleRoots_smul {K L : Type*} [Field K] [Field L] [Algebr
 end Polynomial
 
 namespace Field
+open scoped _root_.Field
 
 variable {R K L : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]
@@ -117,9 +119,10 @@ public theorem exists_integral_primitive_element_of_isFractionRing :
   obtain ⟨F, hFmap, -, hFmonic⟩ :=
     lifts_and_natDegree_eq_and_monic hlifts ((monic_scaleRoots_iff c).mpr hPmonic)
   refine ⟨F, c • α, hFmonic, ?_, ?_⟩
-  · rw [hFmap, hPdef, minpoly_scaleRoots_smul hc0 hint]
+  · rw [hFmap, hPdef, Polynomial.minpoly_scaleRoots_smul hc0 hint]
   · rw [IntermediateField.adjoin_simple_smul hc0, hα]
 
 end Field
 
 end
+end Stacks

@@ -28,13 +28,15 @@ of the coefficient rings as `AlgebraicGeometry.RingedSite.internalHomSheafSmall`
 * [Stacks Project, Tag 0E8H](https://stacks.math.columbia.edu/tag/0E8H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Small
 
@@ -97,7 +99,7 @@ Stacks 03DL(7) and `𝒢` an `𝒪_X`-module coherent in the sense of Stacks 03D
 `𝓗om_{𝒪_X}(ℱ, 𝒢)` is coherent in the sense of Stacks 03DL(8). -/
 theorem isCoherentOnSite_internalHomSheafSmall
     (M N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hM : M.IsFinitePresentationOnSite) (hN : SheafOfModules.IsCoherentOnSite N) :
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : SheafOfModules.IsCoherentOnSite N) :
     SheafOfModules.IsCoherentOnSite (internalHomSheafSmall X M N) := by
   refine
     (Stacks.SheafOfModules.isCoherentOnSite_iff_exists_cover_isCoherentOnSite.{max u w, v, w, w}
@@ -116,3 +118,4 @@ end Small
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

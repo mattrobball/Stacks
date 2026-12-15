@@ -49,7 +49,7 @@ so it is the model the assembly of [Stacks, Tag 08EK] runs in.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.PushforwardRestriction
 
 universe u

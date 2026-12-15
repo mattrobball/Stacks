@@ -89,14 +89,14 @@ mention of the chart morphism; the chart morphism supplies `χ` in
 theorem map_eq_ker_of_comp_eq_id (φ : 𝒜 →+*ᵍ ℬ)
     (hφ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map φ)
     {m : ℕ} {s : A} (hs : s ∈ 𝒜 m) (hm : 0 < m)
-    (χ : Γ(Proj 𝒜, Proj.basicOpen 𝒜 s) ⟶ CommRingCat.of (Away 𝒜 s))
+    (χ : Γ(AlgebraicGeometry.Proj 𝒜, Proj.basicOpen 𝒜 s) ⟶ CommRingCat.of (Away 𝒜 s))
     (hχ : Proj.awayToSection 𝒜 s ≫ χ = 𝟙 _) :
     Ideal.map χ.hom (RingHom.ker ((Proj.map φ hφ).app (Proj.basicOpen 𝒜 s)).hom) =
       RingHom.ker (Away.map φ s) := by
   have hiso : IsIso (Proj.awayToSection 𝒜 s) := ProjQuotientChartIdeal.isIso_awayToSection hs hm
   have hχ' := IsIso.eq_inv_of_hom_inv_id hχ
   have hleft (z : Away 𝒜 s) : χ.hom ((Proj.awayToSection 𝒜 s).hom z) = z := by simp [hχ']
-  have hright (y : Γ(Proj 𝒜, Proj.basicOpen 𝒜 s)) :
+  have hright (y : Γ(AlgebraicGeometry.Proj 𝒜, Proj.basicOpen 𝒜 s)) :
       (Proj.awayToSection 𝒜 s).hom (χ.hom y) = y := by simp [hχ']
   refine le_antisymm (Ideal.map_le_iff_le_comap.2 fun y hy => ?_) fun z hz => ?_
   · refine Ideal.mem_comap.2 ?_

@@ -60,7 +60,7 @@ which contracts homogeneous primes of `S` to `S⁽ᵈ⁾`, carries the standard 
 
 namespace Stacks.Veronese
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u w
 
@@ -73,7 +73,7 @@ inclusion of the standard open `D₊(f ᵈ)` of `Proj S⁽ᵈ⁾`. -/
 public noncomputable def veroneseChart (d : ℕ) [GradedRing (veroneseGrading 𝒮 d)] (hd : 0 < d)
     (f : S) {e : ℕ} (he : 0 < e) (hf : f ∈ 𝒮 e) :
     Spec (.of (HomogeneousLocalization.Away 𝒮 f)) ⟶
-      Proj (veroneseGrading 𝒮 d) := by
+      AlgebraicGeometry.Proj (veroneseGrading 𝒮 d) := by
   let vf := veronesePower 𝒮 d f hf
   have hvf : vf ∈ veroneseGrading 𝒮 d e := by
     change f ^ d ∈ 𝒮 (e * d)
@@ -107,7 +107,7 @@ public noncomputable def veroneseChartInv (d : ℕ) [GradedRing (veroneseGrading
     (f : S) {e : ℕ} (he : 0 < e) (hf : f ∈ 𝒮 e) :
     Spec (.of (HomogeneousLocalization.Away
       (veroneseGrading 𝒮 d)
-      (veronesePower 𝒮 d f hf))) ⟶ Proj 𝒮 := by
+      (veronesePower 𝒮 d f hf))) ⟶ AlgebraicGeometry.Proj 𝒮 := by
   let vf := veronesePower 𝒮 d f hf
   have hvf : vf ∈ veroneseGrading 𝒮 d e := by
     change f ^ d ∈ 𝒮 (e * d)
@@ -348,7 +348,7 @@ elements `f` of positive degree of `S`. -/
 @[instance_reducible]
 public noncomputable def veroneseTargetOpenCover (d : ℕ)
     [GradedRing (veroneseGrading 𝒮 d)] (hd : 0 < d) :
-    Scheme.OpenCover (Proj (veroneseGrading 𝒮 d)) := by
+    Scheme.OpenCover (AlgebraicGeometry.Proj (veroneseGrading 𝒮 d)) := by
   classical
   refine Scheme.Cover.mkOfCovers
     ((Proj.affineOpenCover 𝒮).I₀)

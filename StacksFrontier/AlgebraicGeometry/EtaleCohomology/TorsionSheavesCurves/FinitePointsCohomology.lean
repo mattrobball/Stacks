@@ -57,8 +57,8 @@ ground field, Tags 0A5A and 0A58.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -73,7 +73,7 @@ variable {T : Type*} [TopologicalSpace T]
 
 /-- Two strict specializations in a row in a Kolmogorov space bound its Krull dimension below by
 two: the three point closures form a strictly increasing chain of irreducible closed sets. -/
-theorem two_le_topologicalKrullDim_of_specializes [T0Space T] {x y z : T} (hxy : x ⤳ y)
+theorem _root_.Stacks.TopologicalSpace.two_le_topologicalKrullDim_of_specializes [T0Space T] {x y z : T} (hxy : x ⤳ y)
     (hyz : y ⤳ z) (h₁ : x ≠ y) (h₂ : y ≠ z) : (2 : WithBot ℕ∞) ≤ topologicalKrullDim T := by
   let c : T → IrreducibleCloseds T := fun a =>
     ⟨closure {a}, isIrreducible_singleton.closure, isClosed_closure⟩
@@ -97,7 +97,7 @@ closed.** A generic point of an irreducible component lies in every dense open, 
 outside one is not generic: it is a strict specialization of the generic point of a component
 containing it. If `x` were not closed it would in turn strictly specialize to some point of its
 closure, and the resulting chain of length two contradicts the dimension bound. -/
-theorem NoetherianSpace.isClosed_singleton_of_not_mem_of_dense [NoetherianSpace T]
+theorem _root_.Stacks.TopologicalSpace.NoetherianSpace.isClosed_singleton_of_not_mem_of_dense [NoetherianSpace T]
     [QuasiSober T] [T0Space T] (hdim : topologicalKrullDim T ≤ 1) {D : Set T} (hD : IsOpen D)
     (hd : Dense D) {x : T} (hx : x ∉ D) : IsClosed ({x} : Set T) := by
   by_contra hcl
@@ -117,8 +117,8 @@ theorem NoetherianSpace.isClosed_singleton_of_not_mem_of_dense [NoetherianSpace 
     rw [specializes_iff_mem_closure, hη.def]
     exact hxC (subset_closure rfl)
   by_cases hEq : η = x
-  · exact hx (hEq ▸ NoetherianSpace.mem_of_mem_genericPoints_of_dense hD hd hηgen)
-  · exact absurd ((two_le_topologicalKrullDim_of_specializes hηx
+  · exact hx (hEq ▸ Stacks.TopologicalSpace.NoetherianSpace.mem_of_mem_genericPoints_of_dense hD hd hηgen)
+  · exact absurd ((Stacks.TopologicalSpace.two_le_topologicalKrullDim_of_specializes hηx
       (specializes_iff_mem_closure.mpr hy) hEq hyx.symm).trans hdim) (by decide)
 
 end TopologicalSpace
@@ -151,7 +151,7 @@ theorem isAffine_and_isClosed_and_isSepClosed_of_finite {K : Type u} [Field K] [
       ∀ z : Z, IsSepClosed ↥(Z.residueField z) := by
   have := discreteTopology_of_finite f
   have hcl : ∀ z : Z, IsClosed ({z} : Set Z) := fun z => isClosed_discrete _
-  exact ⟨inferInstance, hcl, fun z => isSepClosed_residueField_of_isClosed f z (hcl z)⟩
+  exact ⟨inferInstance, hcl, fun z => AlgebraicGeometry.isSepClosed_residueField_of_isClosed f z (hcl z)⟩
 
 /-- The base change of the complement of a closed immersion is the complement of its base
 change: for `f : Y ⟶ X`, the open immersion `Y ×_X U ⟶ Y` has image the complement of the image
@@ -205,7 +205,7 @@ private theorem subsingleton_sheafH_of_isZero_etaleRestriction_aux {Z U X : Sche
     hS.isIso_g_iff.mpr ((extensionByZero.{u, v} j).map_isZero hC)
   have h₀ : Subsingleton (Sheaf.H.{max (u + 1) v}
       ((etaleAbelianInverseImage.{u, v} i).obj C) q) :=
-    subsingleton_etaleCohomology_of_closed_points.{u, max (u + 1) v, max (u + 1) v}
+    AlgebraicGeometry.subsingleton_etaleCohomology_of_closed_points.{u, max (u + 1) v, max (u + 1) v}
       Z hclosed hsep _ q hq
   have h₁ : Subsingleton (Sheaf.H.{max (u + 1) v} ((etaleAbelianDirectImage.{u, v} i).obj
       ((etaleAbelianInverseImage.{u, v} i).obj C)) q) :=

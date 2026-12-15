@@ -83,17 +83,19 @@ No separatedness is needed for that, and none is needed for étaleness either; s
 * [Stacks Project, Tag 04CD](https://stacks.math.columbia.edu/tag/04CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -162,7 +164,7 @@ theorem isEtale_graph (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B 
     (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z) (hf : IsEtale B S hS f)
     (hfg : IsEtale B S hS (f ≫ g)) :
     IsEtale B S hS (graph B S hS f g) :=
-  have hP : IsAlgebraicSpace B S hS (pullback (f ≫ g) g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (f ≫ g) g) :=
     isAlgebraicSpace_pullback B S hS (f ≫ g) g hX hY hZ
   isEtale_of_isEtale_over B S hS hX hP hY (graph B S hS f g) f
     (pullback.snd (f ≫ g) g) hf
@@ -199,7 +201,7 @@ private theorem range_graph_eq_openSubspaceOfPoints (hX : IsAlgebraicSpace B S h
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsEtale B S hS f) (hfg : IsEtale B S hS (f ≫ g)) :
     Subfunctor.range (graph B S hS f g) =
-      openSubspaceOfPoints B S hS (pullback (f ≫ g) g)
+      openSubspaceOfPoints B S hS (Limits.pullback (f ≫ g) g)
         (Set.range (pointsMap B S hS X (graph B S hS f g))) :=
   range_eq_openSubspaceOfPoints_of_isOpenImmersion_of_isAlgebraicSpace B S hS hX
     (isOpenImmersion_graph B S hS hX hY hZ f g hf hfg)
@@ -211,7 +213,7 @@ theorem isOpenSubspace_isClosedSubspace_range_graph (hX : IsAlgebraicSpace B S h
     IsOpenSubspace B S hS (Subfunctor.range (graph B S hS f g)) ∧
       IsClosedSubspace B S hS (Subfunctor.range (graph B S hS f g)) := by
   have hclopen := isClopen_range_pointsMap_graph B S hS hX hY hZ f g hf hfg hg
-  have hP : IsAlgebraicSpace B S hS (pullback (f ≫ g) g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (f ≫ g) g) :=
     isAlgebraicSpace_pullback B S hS (f ≫ g) g hX hY hZ
   have hrange := range_graph_eq_openSubspaceOfPoints B S hS hX hY hZ f g hf hfg
   rw [hrange]
@@ -233,21 +235,21 @@ decomposition for the diagonal of a separated étale morphism. -/
 theorem exists_graphComplement_decomposition (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : IsEtale B S hS f) (hfg : IsEtale B S hS (f ≫ g)) (hg : IsSeparated B S hS g) :
-    ∃ C : Subfunctor (pullback (f ≫ g) g),
+    ∃ C : Subfunctor (Limits.pullback (f ≫ g) g),
       IsOpenSubspace B S hS C ∧ IsClosedSubspace B S hS C ∧
       IsOpenSubspace B S hS (Subfunctor.range (graph B S hS f g)) ∧
       IsClosedSubspace B S hS (Subfunctor.range (graph B S hS f g)) ∧
       (C ⊔ Subfunctor.range (graph B S hS f g)).sheafify
         (BigFppfOver.topology B S hS) = ⊤ ∧
       C ⊓ Subfunctor.range (graph B S hS f g) =
-        (⊥ : Subfunctor (pullback (f ≫ g) g)).sheafify (BigFppfOver.topology B S hS) ∧
+        (⊥ : Subfunctor (Limits.pullback (f ≫ g) g)).sheafify (BigFppfOver.topology B S hS) ∧
       Set.range (pointsMap B S hS C.toFunctor C.ι) =
         (Set.range (pointsMap B S hS X (graph B S hS f g)))ᶜ := by
   have hclopen := isClopen_range_pointsMap_graph B S hS hX hY hZ f g hf hfg hg
-  have hP : IsAlgebraicSpace B S hS (pullback (f ≫ g) g) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (f ≫ g) g) :=
     isAlgebraicSpace_pullback B S hS (f ≫ g) g hX hY hZ
   have hrange := range_graph_eq_openSubspaceOfPoints B S hS hX hY hZ f g hf hfg
-  refine ⟨openSubspaceOfPoints B S hS (pullback (f ≫ g) g)
+  refine ⟨openSubspaceOfPoints B S hS (Limits.pullback (f ≫ g) g)
       (Set.range (pointsMap B S hS X (graph B S hS f g)))ᶜ, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact isOpenSubspace_openSubspaceOfPoints B S hS hP _ hclopen.1.isOpen_compl
   · exact isClosedSubspace_openSubspaceOfPoints B S hS hP _ hclopen.1.isOpen_compl
@@ -270,7 +272,7 @@ complementary piece `W` contains `Y ∖ j(U)`: the two images cover `|Y|`, becau
 of `X ×_Z Y` is covered by the graph and its complement and the projection is surjective. -/
 theorem union_range_pointsMap_graph_range_pointsMap_comp_eq_univ (f : X ⟶ Y) (g : Y ⟶ Z)
     (hsurj : IsSurjective B S hS (pullback.snd (f ≫ g) g))
-    (C : Subfunctor (pullback (f ≫ g) g))
+    (C : Subfunctor (Limits.pullback (f ≫ g) g))
     (hC : Set.range (pointsMap B S hS C.toFunctor C.ι) =
       (Set.range (pointsMap B S hS X (graph B S hS f g)))ᶜ) :
     Set.range (pointsMap B S hS X f) ∪
@@ -291,3 +293,4 @@ end Graph
 end AlgebraicGeometry.Space
 
 end
+end Stacks

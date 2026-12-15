@@ -54,7 +54,8 @@ is proved for it as well, since MS4 is all that the argument uses.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MorphismProperty
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.MorphismProperty
 
@@ -86,7 +87,7 @@ def invertedClosure (W : MorphismProperty C) : MorphismProperty C :=
 
 /-- A morphism lies in `Ŝ` exactly when `Q` sends it to an isomorphism. -/
 lemma mem_invertedClosure_iff (W : MorphismProperty C) {X Y : C} (f : X ⟶ Y) :
-    W.invertedClosure f ↔ IsIso (W.Q.map f) := by
+    (CategoryTheory.MorphismProperty.invertedClosure W f) ↔ IsIso (W.Q.map f) := by
   rw [invertedClosure, inverseImage_iff, isomorphisms.iff]
 
 /-- `S'`: the morphisms `f` admitting both a left witness `g` with `f ≫ g ∈ W` and a right
@@ -113,7 +114,7 @@ private lemma isIso_of_isIso_comp_of_isIso_comp {D : Type*} [Category D]
 /-- If `f ∈ satClosure W`, then `W.Q.map f` is an isomorphism. -/
 private lemma isIso_Q_map_of_satClosure
     (W : MorphismProperty C) [W.IsMultiplicative]
-    {X Y : C} (f : X ⟶ Y) (hf : W.satClosure f) :
+    {X Y : C} (f : X ⟶ Y) (hf : (CategoryTheory.MorphismProperty.satClosure W f)) :
     IsIso (W.Q.map f) := by
   obtain ⟨⟨_, g, hg⟩, ⟨_, h, hh⟩⟩ := hf
   refine isIso_of_isIso_comp_of_isIso_comp (W.Q.map h) (W.Q.map f) (W.Q.map g) ?_ ?_
@@ -169,7 +170,7 @@ variable (W : MorphismProperty C)
 /-- `Ŝ = S'`: a morphism becomes invertible in the localization exactly
 when it has a `W`-partner on each side. -/
 @[stacks 05Q9]
-theorem invertedClosure_eq_satClosure : W.invertedClosure = W.satClosure := by
+theorem invertedClosure_eq_satClosure : (CategoryTheory.MorphismProperty.invertedClosure W) = (CategoryTheory.MorphismProperty.satClosure W) := by
   ext X Y f
   exact ⟨fun hf => ⟨exists_postcomp_mem_of_isIso_Q_map W f hf,
     exists_precomp_mem_of_isIso_Q_map W f hf⟩, isIso_Q_map_of_satClosure W f⟩
@@ -177,13 +178,13 @@ theorem invertedClosure_eq_satClosure : W.invertedClosure = W.satClosure := by
 omit [W.HasLeftCalculusOfFractions] [W.HasRightCalculusOfFractions] in
 /-- `W ≤ Ŝ`: every morphism of `W` is inverted by `Q`. -/
 @[stacks 05Q9]
-theorem le_invertedClosure : W ≤ W.invertedClosure :=
+theorem le_invertedClosure : W ≤ (CategoryTheory.MorphismProperty.invertedClosure W) :=
   fun _ _ f hf => Localization.inverts W.Q W f hf
 
 omit [W.HasLeftCalculusOfFractions] [W.HasRightCalculusOfFractions] in
 /-- `Ŝ` is multiplicative and satisfies MS4. -/
 theorem isSaturatedMultiplicative_invertedClosure :
-    IsSaturatedMultiplicative W.invertedClosure := by
+    IsSaturatedMultiplicative (CategoryTheory.MorphismProperty.invertedClosure W) := by
   refine { id_mem := ?_, comp_mem := ?_, mem_of_comp_mem_comp := ?_ }
   · intro X
     rw [mem_invertedClosure_iff, W.Q.map_id]
@@ -199,13 +200,13 @@ theorem isSaturatedMultiplicative_invertedClosure :
 
 /-- `Ŝ` has a left calculus of fractions. -/
 theorem hasLeftCalculusOfFractions_invertedClosure :
-    W.invertedClosure.HasLeftCalculusOfFractions := by
-  have : W.invertedClosure.IsMultiplicative :=
+    (CategoryTheory.MorphismProperty.invertedClosure W).HasLeftCalculusOfFractions := by
+  have : (CategoryTheory.MorphismProperty.invertedClosure W).IsMultiplicative :=
     (isSaturatedMultiplicative_invertedClosure W).toIsMultiplicative
-  have hchar : W.invertedClosure = W.satClosure := invertedClosure_eq_satClosure W
+  have hchar : (CategoryTheory.MorphismProperty.invertedClosure W) = (CategoryTheory.MorphismProperty.satClosure W) := invertedClosure_eq_satClosure W
   apply MorphismProperty.HasLeftCalculusOfFractions.mk
   · intro X Y φ
-    have hs : W.satClosure φ.s := hchar ▸ φ.hs
+    have hs : (CategoryTheory.MorphismProperty.satClosure W φ.s) := hchar ▸ φ.hs
     obtain ⟨⟨Z, p, hp⟩, -⟩ := hs
     let ψ₀ : W.RightFraction Z Y := MorphismProperty.RightFraction.mk (φ.s ≫ p) hp φ.f
     obtain ⟨ψ, hψ⟩ := MorphismProperty.HasLeftCalculusOfFractions.exists_leftFraction ψ₀
@@ -215,7 +216,7 @@ theorem hasLeftCalculusOfFractions_invertedClosure :
     rw [← Category.assoc]
     exact hψ
   · intro X' X Y f₁ f₂ s hs hcomp
-    have hs' : W.satClosure s := hchar ▸ hs
+    have hs' : (CategoryTheory.MorphismProperty.satClosure W s) := hchar ▸ hs
     obtain ⟨-, ⟨T, h, hh⟩⟩ := hs'
     have hu : (h ≫ s) ≫ f₁ = (h ≫ s) ≫ f₂ := by
       rw [Category.assoc, Category.assoc, hcomp]
@@ -225,13 +226,13 @@ theorem hasLeftCalculusOfFractions_invertedClosure :
 
 /-- `Ŝ` has a right calculus of fractions. -/
 theorem hasRightCalculusOfFractions_invertedClosure :
-    W.invertedClosure.HasRightCalculusOfFractions := by
-  have : W.invertedClosure.IsMultiplicative :=
+    (CategoryTheory.MorphismProperty.invertedClosure W).HasRightCalculusOfFractions := by
+  have : (CategoryTheory.MorphismProperty.invertedClosure W).IsMultiplicative :=
     (isSaturatedMultiplicative_invertedClosure W).toIsMultiplicative
-  have hchar : W.invertedClosure = W.satClosure := invertedClosure_eq_satClosure W
+  have hchar : (CategoryTheory.MorphismProperty.invertedClosure W) = (CategoryTheory.MorphismProperty.satClosure W) := invertedClosure_eq_satClosure W
   apply MorphismProperty.HasRightCalculusOfFractions.mk
   · intro X Y φ
-    have hs : W.satClosure φ.s := hchar ▸ φ.hs
+    have hs : (CategoryTheory.MorphismProperty.satClosure W φ.s) := hchar ▸ φ.hs
     obtain ⟨-, ⟨T, h, hh⟩⟩ := hs
     let χ₀ : W.LeftFraction X T := MorphismProperty.LeftFraction.mk φ.f (h ≫ φ.s) hh
     obtain ⟨χ, hχ⟩ := MorphismProperty.HasRightCalculusOfFractions.exists_rightFraction χ₀
@@ -241,7 +242,7 @@ theorem hasRightCalculusOfFractions_invertedClosure :
     rw [Category.assoc]
     exact hχ
   · intro X Y Y' f₁ f₂ s hs hcomp
-    have hs' : W.satClosure s := hchar ▸ hs
+    have hs' : (CategoryTheory.MorphismProperty.satClosure W s) := hchar ▸ hs
     obtain ⟨⟨Z, p, hp⟩, -⟩ := hs'
     have hu : f₁ ≫ (s ≫ p) = f₂ ≫ (s ≫ p) := by
       rw [← Category.assoc, ← Category.assoc, hcomp]
@@ -252,7 +253,7 @@ theorem hasRightCalculusOfFractions_invertedClosure :
 /-- `Ŝ` is itself a saturated multiplicative system: it has a left and a right calculus of
 fractions and satisfies MS4. -/
 @[stacks 05Q9]
-theorem isSaturated_invertedClosure : IsSaturated W.invertedClosure where
+theorem isSaturated_invertedClosure : IsSaturated (CategoryTheory.MorphismProperty.invertedClosure W) where
   hasLeftCalculusOfFractions := hasLeftCalculusOfFractions_invertedClosure W
   hasRightCalculusOfFractions := hasRightCalculusOfFractions_invertedClosure W
   mem_of_comp_mem_comp := (isSaturatedMultiplicative_invertedClosure W).mem_of_comp_mem_comp
@@ -260,7 +261,7 @@ theorem isSaturated_invertedClosure : IsSaturated W.invertedClosure where
 /-- Minimality of `Ŝ`, in the strongest form the argument gives: `Ŝ` is contained in every
 `W'` containing `W` that is multiplicative and satisfies MS4. -/
 theorem invertedClosure_le_of_isSaturatedMultiplicative (W' : MorphismProperty C)
-    (hW' : IsSaturatedMultiplicative W') (hWW' : W ≤ W') : W.invertedClosure ≤ W' := by
+    (hW' : IsSaturatedMultiplicative W') (hWW' : W ≤ W') : (CategoryTheory.MorphismProperty.invertedClosure W) ≤ W' := by
   intro X Y f hf
   rw [invertedClosure_eq_satClosure] at hf
   obtain ⟨⟨Z, g, hg⟩, ⟨T, h, hh⟩⟩ := hf
@@ -270,13 +271,14 @@ theorem invertedClosure_le_of_isSaturatedMultiplicative (W' : MorphismProperty C
 it is contained in every saturated multiplicative system containing `W`. -/
 @[stacks 05Q9]
 theorem invertedClosure_le_of_isSaturated (W' : MorphismProperty C)
-    (hW' : IsSaturated W') (hWW' : W ≤ W') : W.invertedClosure ≤ W' :=
+    (hW' : IsSaturated W') (hWW' : W ≤ W') : (CategoryTheory.MorphismProperty.invertedClosure W) ≤ W' :=
   invertedClosure_le_of_isSaturatedMultiplicative W W' hW'.isSaturatedMultiplicative hWW'
 
 /-- If `W` is already saturated then `Ŝ = W`. -/
 @[stacks 05Q9]
 theorem IsSaturated.invertedClosure_eq (hW : IsSaturated W) :
-    W.invertedClosure = W :=
+    (CategoryTheory.MorphismProperty.invertedClosure W) = W :=
   le_antisymm (invertedClosure_le_of_isSaturated W W hW le_rfl) (le_invertedClosure W)
 
 end CategoryTheory.MorphismProperty
+end Stacks

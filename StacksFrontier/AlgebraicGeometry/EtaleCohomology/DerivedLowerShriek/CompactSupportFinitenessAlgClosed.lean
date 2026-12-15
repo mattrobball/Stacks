@@ -36,8 +36,8 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [-instance] hasSheafifyEtale
 
@@ -52,9 +52,9 @@ scheme of a big étale site `B`, with structure morphism `f`), `j` a compactific
 (m = 0 in Λ for some m > 0; H^i_c on D(X, Λ) is compactlySupportedCohomologyGroupUnbounded); \
 H^i_c through any compactification j of X over k", sga "4 XVII 5.3.8" "special case"]
 theorem module_finite_compactlySupportedCohomologyGroup_of_isConstructible
-    {k : Type u} [Field k] [IsAlgClosed k] (B : BigEtaleSite.{u}) (X : B.Scheme)
+    {k : Type u} [Field k] [IsAlgClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (f : X.obj ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (j : CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] :
     (∀ K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X.obj),
       (∀ q : ℤ, IsBigSiteConstructibleEtaleModule B X Λ
           ((DerivedCategory.Plus.homologyFunctor _ q).obj K) ∧

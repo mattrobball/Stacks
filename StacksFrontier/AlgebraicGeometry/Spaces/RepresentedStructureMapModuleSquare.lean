@@ -62,17 +62,19 @@ structure comparison of the identification of the two sites, which is
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isContinuous_smallBaseChange
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
 
@@ -111,3 +113,4 @@ theorem unitToPushforwardObjUnit_representedStructureMapRing_square :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

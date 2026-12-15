@@ -64,17 +64,19 @@ isomorphic to an image.
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.additive_smallModelModulesEquivalence
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
 attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe c u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -304,3 +306,4 @@ theorem isPerfect_essentiallySmallDerivedDual
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

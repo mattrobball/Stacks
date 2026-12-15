@@ -86,18 +86,20 @@ this one.
 * [Stacks Project, Tag 0345](https://stacks.math.columbia.edu/tag/0345)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleCodimensionOne
+open scoped _root_.AlgebraicGeometry
 
 /-- On a normal locally Noetherian scheme, a local ring of dimension at least two has depth at
 least two: this is the half of Serre's criterion asserting condition `(S₂)`. -/
 @[ega "IV 5.8.6" "necessity of clause (ii)", sga "2 XI 3.11" "necessity: (ii)"]
-public theorem two_le_depth_stalk_of_isNormal {S : Scheme.{u}} [IsLocallyNoetherian S]
+public theorem two_le_depth_stalk_of_isNormal {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
     [IsNormal S] (s : S) (h : (2 : ℕ∞) ≤ ringKrullDim (S.presheaf.stalk s)) :
     (2 : ℕ∞) ≤ Module.depth (S.presheaf.stalk s)
       (IsLocalRing.maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s) := by
@@ -113,24 +115,24 @@ public theorem two_le_depth_stalk_of_isNormal {S : Scheme.{u}} [IsLocallyNoether
 
 /-- The stalk of the direct image of a module flat over the base has depth at least two
 wherever the base local ring does. -/
-public theorem two_le_depth_stalk_pushforward {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
-    [QuasiSeparated f] (E : X.Modules) [E.IsQuasicoherent]
+public theorem two_le_depth_stalk_pushforward {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f] (E : X.Modules) [E.IsQuasicoherent]
     (hflat : IsFlatOver f.toLRSHom.toShHom E) (s : S)
     (hdepth : (2 : ℕ∞) ≤ Module.depth (S.presheaf.stalk s)
       (IsLocalRing.maximalIdeal (S.presheaf.stalk s)) (S.presheaf.stalk s))
     (hfinite : Module.Finite (S.presheaf.stalk s) (TopCat.Presheaf.stalk (C := Ab.{u})
-      ((Scheme.Modules.pushforward f).obj E).val.presheaf s)) :
+      ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E).val.presheaf s)) :
     (2 : ℕ∞) ≤ Module.depth (S.presheaf.stalk s)
       (IsLocalRing.maximalIdeal (S.presheaf.stalk s))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pushforward f).obj E).val.presheaf s) := by
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E).val.presheaf s) := by
   have h := Stacks.AlgebraicGeometry.PushforwardRegularity.min_depth_le_depth_stalk_pushforward
     f E hflat s hfinite
   rwa [min_eq_left hdepth] at h
 
 /-- The stalk of a module pullback is the tensor product of the base stalk with the local ring
 of the source. -/
-private lemma nonempty_modulePullback_stalk_linearEquiv {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+private lemma nonempty_modulePullback_stalk_linearEquiv {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : SheafOfModules.{u} (structureSheafRing Y)) (x : X) :
     let G' : PresheafOfModules (Y.presheaf ⋙ forget₂ CommRingCat RingCat) := G.val
     let P' : PresheafOfModules (X.presheaf ⋙ forget₂ CommRingCat RingCat) :=
@@ -145,8 +147,8 @@ private lemma nonempty_modulePullback_stalk_linearEquiv {X Y : RingedSpace.{u, u
 
 /-- Depth at least two passes from a module on the base to its pullback along a flat morphism,
 by the depth formula for a flat local homomorphism. -/
-public theorem two_le_depth_stalk_pullback {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [IsLocallyNoetherian X] [IsLocallyNoetherian S] (F : S.Modules) [F.IsQuasicoherent] (x : X)
+public theorem two_le_depth_stalk_pullback {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian S] (F : S.Modules) [F.IsQuasicoherent] (x : X)
     (hdepth : (2 : ℕ∞) ≤ Module.depth (S.presheaf.stalk (f x))
       (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x)))
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf (f x)))
@@ -155,7 +157,7 @@ public theorem two_le_depth_stalk_pullback {X S : Scheme.{u}} (f : X ⟶ S) [Fla
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj F).val.presheaf x) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.presheaf x) := by
   let A := S.presheaf.stalk (f x)
   let B := X.presheaf.stalk x
   let M := TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf (f x)
@@ -165,13 +167,13 @@ public theorem two_le_depth_stalk_pullback {X S : Scheme.{u}} (f : X ⟶ S) [Fla
   let _ : IsLocalHom (algebraMap A B) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
-  let _ : Module.Flat A B := Flat.stalkMap f x
+  let _ : Module.Flat A B := AlgebraicGeometry.Flat.stalkMap f x
   let _ : Module.Finite A M := hfinite
   have hformula := Module.depth_tensorProduct_of_flat (R := A) (S := B) (M := M) (N := B)
   obtain ⟨e⟩ := nonempty_modulePullback_stalk_linearEquiv f.toLRSHom.toShHom F x
   have hdepthEq : Module.depth B (IsLocalRing.maximalIdeal B)
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj F).val.presheaf x) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.presheaf x) =
       Module.depth B (IsLocalRing.maximalIdeal B) (TensorProduct A B M) :=
     Module.depth_eq_depth_of_linearEquiv (IsLocalRing.maximalIdeal B) e
   have hfiber : 0 ≤ Module.depth B (IsLocalRing.maximalIdeal B)
@@ -182,7 +184,7 @@ public theorem two_le_depth_stalk_pullback {X S : Scheme.{u}} (f : X ⟶ S) [Fla
 
 /-- A point is not associated to a module that is flat over the base at that point, provided
 the base local ring below it has positive depth. -/
-public theorem notMem_associatedPoints_of_isFlatOverAt {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
+public theorem notMem_associatedPoints_of_isFlatOverAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
     (E : X.Modules) (x : X)
     (hdepth : (1 : ℕ∞) ≤ Module.depth (S.presheaf.stalk (f x))
       (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))) (S.presheaf.stalk (f x)))
@@ -223,7 +225,7 @@ public theorem notMem_associatedPoints_of_isFlatOverAt {X S : Scheme.{u}} (f : X
   exact (IsLocalRing.maximalIdeal.isMaximal B).ne_top hmaxTop
 
 /-- A finite locally free module on a scheme flat over a base is flat over that base. -/
-public theorem isFlatOver_of_isFiniteLocallyFree {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
+public theorem isFlatOver_of_isFiniteLocallyFree {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
     (E : X.Modules) [E.IsQuasicoherent]
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     IsFlatOver f.toLRSHom.toShHom E := by
@@ -240,20 +242,20 @@ public theorem isFlatOver_of_isFiniteLocallyFree {X S : Scheme.{u}} (f : X ⟶ S
   have hEflatAt := (SheafOfModules.isFlat_iff_stalk_flat X.sheaf E).mp hpair.1 x
   have hId : IsFlatOverAt (𝟙 X.toRingedSpace) E x := by
     change @Module.Flat R N _ _
-      (Module.compHom N (PresheafedSpace.Hom.stalkMap
+      (Module.compHom N (AlgebraicGeometry.PresheafedSpace.Hom.stalkMap
         (𝟙 X.toRingedSpace.toPresheafedSpace) x).hom)
     have hmod : (Module.compHom N (RingHom.id R) : Module R N) =
         (inferInstance : Module R N) := by
       apply Module.ext
       funext r n
       rfl
-    have hmap : (PresheafedSpace.Hom.stalkMap
+    have hmap : (AlgebraicGeometry.PresheafedSpace.Hom.stalkMap
         (𝟙 X.toRingedSpace.toPresheafedSpace) x).hom = RingHom.id R := by
       change ((𝟙 X : X ⟶ X).stalkMap x).hom = _
-      exact congrArg CommRingCat.Hom.hom (Scheme.Hom.stalkMap_id X x)
+      exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.stalkMap_id X x)
     rw [hmap, hmod]
     exact hEflatAt
-  have hf : IsFlatAt f.toLRSHom.toShHom x := (Flat.iff_flat_stalkMap f).mp inferInstance x
+  have hf : IsFlatAt f.toLRSHom.toShHom x := (AlgebraicGeometry.Flat.iff_flat_stalkMap f).mp inferInstance x
   have hcomp := IsFlatOverAt.comp (𝟙 X.toRingedSpace) f.toLRSHom.toShHom E x hId hf
   change IsFlatOverAt f.toLRSHom.toShHom E x
   simpa using hcomp
@@ -261,8 +263,8 @@ public theorem isFlatOver_of_isFiniteLocallyFree {X S : Scheme.{u}} (f : X ⟶ S
 /-- A universally closed morphism whose comparison map `𝒪_S ⟶ f_*𝒪_X` is invertible is
 surjective: over a point outside the image the target sections vanish, forcing `1 = 0` in the
 local ring there. -/
-public theorem surjective_of_isIso_cMap {X S : Scheme.{u}} (f : X ⟶ S) [UniversallyClosed f]
-    (hO : IsIso f.toLRSHom.toHom.c) : Surjective f := by
+public theorem surjective_of_isIso_cMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.UniversallyClosed f]
+    (hO : IsIso f.toLRSHom.toHom.c) : AlgebraicGeometry.Surjective f := by
   constructor
   intro s
   by_contra hs
@@ -275,7 +277,7 @@ public theorem surjective_of_isIso_cMap {X S : Scheme.{u}} (f : X ⟶ S) [Univer
     simp
   have hOXterm : IsTerminal (X.toRingedSpace.sheaf.obj.obj (op (⊥ : X.Opens))) :=
     X.toRingedSpace.sheaf.isTerminalOfEmpty
-  have htarget : Subsingleton (((Scheme.Modules.pushforward f).obj
+  have htarget : Subsingleton (((AlgebraicGeometry.Scheme.Modules.pushforward f).obj
       (SheafOfModules.unit X.ringCatSheaf)).val.presheaf.obj (op U)) := by
     change Subsingleton (X.toRingedSpace.presheaf.obj
       (op ((TopologicalSpace.Opens.map f.toLRSHom.toHom.base).obj U)))
@@ -294,23 +296,23 @@ public theorem surjective_of_isIso_cMap {X S : Scheme.{u}} (f : X ⟶ S) [Univer
 /-- A flat, quasi-compact, quasi-separated surjection along which the counit `f^*f_*ℰ ⟶ ℰ` is
 invertible exhibits `ℰ` as the pullback of the finite locally free module `f_*ℰ`: the single
 morphism `f` is an fpqc covering, and finite local freeness descends along it. -/
-public theorem exists_isFiniteLocallyFree_pullback_iso_of_isIso_counit {X S : Scheme.{u}}
-    (f : X ⟶ S) [Flat f] [QuasiCompact f] [QuasiSeparated f] [Surjective f] (E : X.Modules)
+public theorem exists_isFiniteLocallyFree_pullback_iso_of_isIso_counit {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.Surjective f] (E : X.Modules)
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    (hε : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)) :
+    (hε : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)) :
     ∃ M : S.Modules, SheafOfModules.IsFiniteLocallyFree.{u, u, u} M ∧
-      Nonempty ((Scheme.Modules.pullback f).obj M ≅ E) := by
+      Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ E) := by
   let _ : E.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree E
-  let M := (Scheme.Modules.pushforward f).obj E
-  let ε := (Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E
-  let 𝒰 : S.Cover.{u} Scheme.fpqcPrecoverage :=
+  let M := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj E
+  let ε := (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E
+  let 𝒰 : S.Cover.{u} AlgebraicGeometry.Scheme.fpqcPrecoverage :=
     { __ := PreZeroHypercover.singleton f
       mem₀ := by
-        rw [PreZeroHypercover.presieve₀_singleton, Scheme.fpqcPrecoverage]
-        exact Scheme.Hom.singleton_mem_propQCPrecoverage inferInstance }
+        rw [PreZeroHypercover.presieve₀_singleton, AlgebraicGeometry.Scheme.fpqcPrecoverage]
+        exact AlgebraicGeometry.Scheme.Hom.singleton_mem_propQCPrecoverage inferInstance }
   have hcover : ∀ i, SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      ((Scheme.Modules.pullback (𝒰.f i)).obj M) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullback (𝒰.f i)).obj M) := by
     intro i
     cases i
     dsimp [𝒰]
@@ -324,26 +326,26 @@ as soon as it is an isomorphism on stalks over the points of codimension at most
 point of codimension at least two the source stalk has depth at least two, by Serre's condition
 `(S₂)` on the base together with the depth bounds for a flat pushforward and for a flat base
 change, and the point is not associated to `ℰ`; this is the criterion of Tag 0AVM. -/
-public theorem isIso_counit_of_isIso_stalk_of_codim_le_one {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [QuasiCompact f] [QuasiSeparated f] [IsLocallyNoetherian X]
-    [IsLocallyNoetherian S] [IsNormal S] (E : X.Modules) [E.IsQuasicoherent]
+public theorem isIso_counit_of_isIso_stalk_of_codim_le_one {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsLocallyNoetherian X]
+    [AlgebraicGeometry.IsLocallyNoetherian S] [IsNormal S] (E : X.Modules) [E.IsQuasicoherent]
     [SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
-    [((Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj E).IsCoherent]
-    [((Scheme.Modules.pushforward f ⋙ Scheme.Modules.pullback f).obj E).IsQuasicoherent]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.Scheme.Modules.pullback f).obj E))]
+    [((AlgebraicGeometry.Scheme.Modules.pushforward f ⋙ AlgebraicGeometry.Scheme.Modules.pullback f).obj E).IsQuasicoherent]
     [((𝟭 X.Modules).obj E).IsQuasicoherent]
     (hstalkFinite : ∀ s : S, Module.Finite (S.presheaf.stalk s)
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pushforward f).obj E).val.presheaf s))
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E).val.presheaf s))
     (hcodim : ∀ x : X, ringKrullDim (S.presheaf.stalk (f x)) ≤ 1 →
       IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
         ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-          ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val))) :
-    IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E).val))) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E) := by
   have hflat : IsFlatOver f.toLRSHom.toShHom E := isFlatOver_of_isFiniteLocallyFree f E
-  let _ : ((Scheme.Modules.pushforward f).obj E).IsQuasicoherent :=
+  let _ : ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E).IsQuasicoherent :=
     AlgebraicGeometry.pushforward_isQuasicoherent f E
   apply isIso_of_stalk_isIso_or_depth_two_and_not_associated
-    ((Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).counit.app E)
   intro x
   by_cases hdim : ringKrullDim (S.presheaf.stalk (f x)) ≤ 1
   · exact Or.inl (hcodim x hdim)
@@ -352,7 +354,7 @@ public theorem isIso_counit_of_isIso_stalk_of_codim_le_one {X S : Scheme.{u}} (f
       exact ENat.WithBot.add_one_le_iff.mpr (lt_of_not_ge hdim)
     have hbase := two_le_depth_stalk_of_isNormal (f x) hdim2
     refine Or.inr ⟨?_, ?_⟩
-    · exact two_le_depth_stalk_pullback f ((Scheme.Modules.pushforward f).obj E) x
+    · exact two_le_depth_stalk_pullback f ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj E) x
         (two_le_depth_stalk_pushforward f E hflat (f x) hbase (hstalkFinite (f x)))
         (hstalkFinite (f x))
     · exact notMem_associatedPoints_of_isFlatOverAt f E x
@@ -361,3 +363,4 @@ public theorem isIso_counit_of_isIso_stalk_of_codim_le_one {X S : Scheme.{u}} (f
 end AlgebraicGeometry.VectorBundleCodimensionOne
 
 end
+end Stacks

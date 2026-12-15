@@ -69,7 +69,7 @@ theorem subsingleton_sheafH_multiplicativeSheaf_spec_of_trdeg_eq_one (k : Type u
     (q : ℕ) (hq : 1 ≤ q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of K))) q) := by
-  refine subsingleton_sheafH_multiplicativeSheaf_of_forall_brauer K (fun K' _ _ _ y ↦ ?_) q hq
+  refine AlgebraicGeometry.subsingleton_sheafH_multiplicativeSheaf_of_forall_brauer K (fun K' _ _ _ y ↦ ?_) q hq
   let _ : Algebra k K' := ((algebraMap K K').comp (algebraMap k K)).toAlgebra
   have _ : IsScalarTower k K K' := .of_algebraMap_eq' rfl
   exact brauerGroup_eq_one_of_module_finite_of_trdeg_eq_one k K hK K' y
@@ -93,11 +93,11 @@ closed field `k`. Then `H^q_étale(Spec k(X), 𝐆_m) = 0` for every `q ≥ 1`. 
 the criterion is `Stacks.EtaleCohomology.brauerGroup_eq_one_of_module_finite_functionField`. -/
 @[sga "4 IX 4.4" "(4.4.1) for Spec R(X)", sga "4½ Arcata 3.2.4" "K = k(X)"]
 theorem subsingleton_sheafH_multiplicativeSheaf_spec_functionField (k : Type u) [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
+    [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
     (q : ℕ) (hq : 1 ≤ q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1}
       (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField)) q) :=
-  subsingleton_sheafH_multiplicativeSheaf_of_forall_brauer ↥X.functionField
+  AlgebraicGeometry.subsingleton_sheafH_multiplicativeSheaf_of_forall_brauer ↥X.functionField
     (fun K' _ _ _ y ↦ brauerGroup_eq_one_of_module_finite_functionField k f K' y) q hq
 
 /-- **Stacks Project, Tag 03RG**, under its earlier name: an alias of

@@ -31,14 +31,16 @@ Let `f : X ⟶ S` be a morphism of schemes and `D ⊆ X` a relative effective Ca
 * [Stacks Project, Tag 02OO](https://stacks.math.columbia.edu/tag/02OO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits LinearMap
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.LinearMap
 open Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- Let `t ∈ B`, let `L` be the localization of `B` away from `t` and let
@@ -139,31 +141,31 @@ theorem flat_of_flat_quotient_and_localization
 
 /-- The composite of an open immersion with a morphism flat at the image point is flat at the
 point. -/
-private theorem flat_stalkMap_comp_of_isOpenImmersion {X Y S : Scheme.{u}} (g : Y ⟶ X)
-    [IsOpenImmersion g] (f : X ⟶ S) (y : Y) (h : IsFlatAt f.toLRSHom.toShHom (g y)) :
+private theorem flat_stalkMap_comp_of_isOpenImmersion {X Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion g] (f : X ⟶ S) (y : Y) (h : IsFlatAt f.toLRSHom.toShHom (g y)) :
     ((g ≫ f).stalkMap y).hom.Flat := by
-  rw [Scheme.Hom.stalkMap_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   exact RingHom.Flat.comp (h : (f.stalkMap (g y)).hom.Flat)
     (RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso (g.stalkMap y)))
 
 /-- **Flatness on an open where the morphism is flat at every point.**  If `f` is flat at every
 point of an open `U ⊆ X`, then the restriction `U ⟶ S` of `f` to `U` is flat. -/
 theorem flat_restrict_open_of_flatAt
-    {X S : Scheme.{u}} (f : X ⟶ S) (U : X.Opens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : X.Opens)
     (hU : ∀ x : X, x ∈ U → IsFlatAt f.toLRSHom.toShHom x) :
-    Flat (U.ι ≫ f) :=
-  Flat.of_stalkMap _ fun y => flat_stalkMap_comp_of_isOpenImmersion U.ι f y (hU y.val y.property)
+    AlgebraicGeometry.Flat (U.ι ≫ f) :=
+  AlgebraicGeometry.Flat.of_stalkMap _ fun y => flat_stalkMap_comp_of_isOpenImmersion U.ι f y (hU y.val y.property)
 
 /-- **The basic open of a local equation misses the divisor.** If on an affine open `U` the divisor
 `I` is presented as the vanishing locus of `t ∈ Γ(X, U)`, then no point of `X.basicOpen t` lies in
 the support of `I`. -/
 theorem notMem_supportSet_of_mem_basicOpen_of_chart
-    {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.Opens)
-    (hU : IsAffineOpen U) (t : Γ(X, U))
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (t : Γ(X, U))
     (e : pullback I.subschemeι U.ι ≅
-      Spec (.of (Γ(X, U) ⧸ Ideal.span {t})))
+      AlgebraicGeometry.Spec (.of (Γ(X, U) ⧸ Ideal.span {t})))
     (he : pullback.snd I.subschemeι U.ι ≫ hU.isoSpec.hom =
-      e.hom ≫ Spec.map
+      e.hom ≫ AlgebraicGeometry.Spec.map
         (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {t})))) :
     ∀ x : X, x ∈ X.basicOpen t → x ∉ I.supportSet := by
   intro x hx hxI
@@ -171,23 +173,23 @@ theorem notMem_supportSet_of_mem_basicOpen_of_chart
   let xU : U := ⟨x, hxU⟩
   have hxRange : x ∈ Set.range I.subschemeι := by
     rw [I.range_subschemeι]
-    exact Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hxI
+    exact AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hxI
   obtain ⟨y, hy⟩ := hxRange
-  have hz := Scheme.Pullback.exists_preimage_pullback
+  have hz := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := I.subschemeι) (g := U.ι) y xU (by simpa [xU] using hy)
   let z := Classical.choose hz
   have hzU : pullback.snd I.subschemeι U.ι z = xU :=
     (Classical.choose_spec hz).2
   let m := Ideal.Quotient.mk (Ideal.span {t})
-  let qSpec : Spec (.of (Γ(X, U) ⧸ Ideal.span {t})) := e.hom z
+  let qSpec : AlgebraicGeometry.Spec (.of (Γ(X, U) ⧸ Ideal.span {t})) := e.hom z
   let q : PrimeSpectrum (Γ(X, U) ⧸ Ideal.span {t}) := qSpec
   have hpoint := congrArg
-    (fun k : pullback I.subschemeι U.ι ⟶ Spec (.of (Γ(X, U))) => k z) he
-  have hpoint' : (Spec.map (CommRingCat.ofHom m)) qSpec = hU.isoSpec.hom xU := by
+    (fun k : pullback I.subschemeι U.ι ⟶ AlgebraicGeometry.Spec (.of (Γ(X, U))) => k z) he
+  have hpoint' : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom m)) qSpec = hU.isoSpec.hom xU := by
     simpa [qSpec, hzU] using hpoint.symm
   have hqIdeal : Ideal.comap m q.asIdeal = (hU.isoSpec.hom xU).asIdeal := by
-    have h := congrArg (fun w : Spec (.of (Γ(X, U))) => w.asIdeal) hpoint'
-    change (Spec.map (CommRingCat.ofHom m) qSpec).asIdeal =
+    have h := congrArg (fun w : AlgebraicGeometry.Spec (.of (Γ(X, U))) => w.asIdeal) hpoint'
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom m) qSpec).asIdeal =
       (hU.isoSpec.hom xU).asIdeal at h
     rw [AlgebraicGeometry.Spec.map_apply] at h
     change Ideal.comap m q.asIdeal = (hU.isoSpec.hom xU).asIdeal at h
@@ -212,12 +214,12 @@ theorem notMem_supportSet_of_mem_basicOpen_of_chart
 /-- A morphism flat away from a relative effective Cartier divisor is flat. -/
 @[stacks 062W]
 theorem flat_of_flat_off_relativeEffectiveCartierDivisor
-    {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
     (hI : IsRelativeEffectiveCartierDivisor f I)
     (hf : ∀ x : X, x ∉ I.supportSet →
       IsFlatAt f.toLRSHom.toShHom x) :
-    Flat f := by
-  refine Flat.of_stalkMap f fun x => ?_
+    AlgebraicGeometry.Flat f := by
+  refine AlgebraicGeometry.Flat.of_stalkMap f fun x => ?_
   by_cases hx : x ∈ I.supportSet
   · obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
       S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
@@ -229,38 +231,38 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
       change IsPullbackDefined j I
       exact isPullbackDefined_of_flat j I hI.1
     have hsupp : ∀ z : Y.toScheme, j z ∈ I.supportSet → z ∈ IY.supportSet := fun z hz =>
-      Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr (by
-        rw [Scheme.IdealSheafData.support_comap]
-        exact Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hz)
+      AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr (by
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
+        exact AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hz)
     obtain ⟨U, hU, hxU, t, ht, e, he⟩ :=
       (isEffectiveCartierDivisor_iff_affineLocal IY).mp hIY
         ⟨x, hxY⟩ (hsupp _ hx)
     let k : IY.subscheme ⟶ I.subscheme :=
       (I.comapIso j).hom ≫ pullback.snd j I.subschemeι
-    have hk : Flat k := by
+    have hk : AlgebraicGeometry.Flat k := by
       dsimp [k]
       infer_instance
     have hkcomp : IY.subschemeι ≫ j = k ≫ I.subschemeι := by
       dsimp [k]
-      rw [← Scheme.IdealSheafData.comapIso_hom_fst]
+      rw [← AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst]
       simp only [Category.assoc, pullback.condition]
-    have hflatIY : Flat (IY.subschemeι ≫ j ≫ f) := by
+    have hflatIY : AlgebraicGeometry.Flat (IY.subschemeι ≫ j ≫ f) := by
       rw [show IY.subschemeι ≫ j ≫ f = k ≫ I.subschemeι ≫ f by
         rw [← Category.assoc, hkcomp, Category.assoc]]
-      let : Flat k := hk
-      let : Flat (I.subschemeι ≫ f) := hI.2
+      let : AlgebraicGeometry.Flat k := hk
+      let : AlgebraicGeometry.Flat (I.subschemeι ≫ f) := hI.2
       infer_instance
     let P := pullback IY.subschemeι U.ι
-    have hflatP : Flat (pullback.fst IY.subschemeι U.ι ≫ IY.subschemeι ≫ j ≫ f) := by
-      let : Flat (pullback.fst IY.subschemeι U.ι) := inferInstance
-      let : Flat (IY.subschemeι ≫ j ≫ f) := hflatIY
+    have hflatP : AlgebraicGeometry.Flat (pullback.fst IY.subschemeι U.ι ≫ IY.subschemeι ≫ j ≫ f) := by
+      let : AlgebraicGeometry.Flat (pullback.fst IY.subschemeι U.ι) := inferInstance
+      let : AlgebraicGeometry.Flat (IY.subschemeι ≫ j ≫ f) := hflatIY
       infer_instance
-    have hflatQ : Flat
+    have hflatQ : AlgebraicGeometry.Flat
         (e.inv ≫ pullback.fst IY.subschemeι U.ι ≫ IY.subschemeι ≫ j ≫ f) := by
-      let : Flat (pullback.fst IY.subschemeι U.ι ≫ IY.subschemeι ≫ j ≫ f) := hflatP
+      let : AlgebraicGeometry.Flat (pullback.fst IY.subschemeι U.ι ≫ IY.subschemeι ≫ j ≫ f) := hflatP
       infer_instance
     let Z : (Y.toScheme).Opens := Y.toScheme.basicOpen t
-    let hZ : IsAffineOpen Z := hU.basicOpen t
+    let hZ : AlgebraicGeometry.IsAffineOpen Z := hU.basicOpen t
     let gS : Y.toScheme ⟶ S := j ≫ f
     have hZoffX : ∀ z : Y.toScheme, z ∈ Z →
         j z ∉ I.supportSet := by
@@ -269,7 +271,7 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
     have hflatgS : ∀ z : Y.toScheme, z ∈ Z →
         IsFlatAt gS.toLRSHom.toShHom z := fun z hz =>
       flat_stalkMap_comp_of_isOpenImmersion j f z (hf (j z) (hZoffX z hz))
-    have hflatZ : Flat (Z.ι ≫ gS) :=
+    have hflatZ : AlgebraicGeometry.Flat (Z.ι ≫ gS) :=
       flat_restrict_open_of_flatAt gS Z hflatgS
     have hYV : (⊤ : (Y.toScheme).Opens) ≤ gS ⁻¹ᵁ V := by
       intro z hz
@@ -281,12 +283,12 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
     let L := Γ(Y.toScheme, Z)
     let ψ : A →+* L := (gS.appLE V Z hZV).hom
     have hψflat : ψ.Flat := by
-      let : IsAffine Z.toScheme := hZ
+      let : AlgebraicGeometry.IsAffine Z.toScheme := hZ
       have hflatφ :
           (((Z.ι ≫ gS).appLE V ⊤ (by
             intro z hz
             exact hZV z.property)).hom).Flat :=
-        Flat.flat_appLE (Z.ι ≫ gS) hV (isAffineOpen_top Z.toScheme) (by
+        AlgebraicGeometry.Flat.flat_appLE (Z.ι ≫ gS) hV (AlgebraicGeometry.isAffineOpen_top Z.toScheme) (by
           intro z hz
           exact hZV z.property)
       have hmap : Z.topIso.symm.hom.hom.comp ψ =
@@ -296,12 +298,12 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
         dsimp [ψ]
         have htop : Z.topIso.inv = Z.ι.appLE Z ⊤ (by simp) := by
           ext s
-          simp only [Scheme.Opens.topIso, Scheme.Opens.ι_appLE,
-            Scheme.Opens.toScheme_presheaf_map]
+          simp only [AlgebraicGeometry.Scheme.Opens.topIso, AlgebraicGeometry.Scheme.Opens.ι_appLE,
+            AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_map]
           congr 1
         rw [htop]
         exact congrArg CommRingCat.Hom.hom
-          (Scheme.Hom.appLE_comp_appLE Z.ι gS V Z ⊤ hZV (by simp))
+          (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE Z.ι gS V Z ⊤ hZV (by simp))
       apply (RingHom.Flat.comp_iff_of_bijective_left
         (ConcreteCategory.bijective_of_isIso Z.topIso.symm.hom)).mp
       rw [hmap]
@@ -322,7 +324,7 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
     let ρcat : B ⟶ CommRingCat.of Q := CommRingCat.ofHom ρ
     let αcat : A ⟶ B := CommRingCat.ofHom α
     let βcat : A ⟶ CommRingCat.of Q := CommRingCat.ofHom β
-    let gQ : Spec (.of Q) ⟶ S :=
+    let gQ : AlgebraicGeometry.Spec (.of Q) ⟶ S :=
       e.inv ≫ pullback.fst IY.subschemeι U.ι ≫ IY.subschemeι ≫ j ≫ f
     have hgQV : ⊤ ≤ gQ ⁻¹ᵁ V := by
       intro z hz
@@ -330,23 +332,23 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
       exact hYV (Set.mem_univ _)
     have hρchart :
         e.inv ≫ pullback.snd IY.subschemeι U.ι ≫ hU.isoSpec.hom =
-            Spec.map ρcat := by
+            AlgebraicGeometry.Spec.map ρcat := by
       calc
         e.inv ≫ pullback.snd IY.subschemeι U.ι ≫ hU.isoSpec.hom =
-            e.inv ≫ e.hom ≫ Spec.map ρcat := by rw [he]; rfl
-        _ = Spec.map ρcat := by simp
-    have hαchart : Spec.map αcat ≫ hV.fromSpec =
+            e.inv ≫ e.hom ≫ AlgebraicGeometry.Spec.map ρcat := by rw [he]; rfl
+        _ = AlgebraicGeometry.Spec.map ρcat := by simp
+    have hαchart : AlgebraicGeometry.Spec.map αcat ≫ hV.fromSpec =
         hU.fromSpec ≫ gS :=
-      IsAffineOpen.SpecMap_appLE_fromSpec gS hV hU (by
+      AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec gS hV hU (by
         intro z hz
         exact hYV (Set.mem_univ z))
-    have hβspec : Spec.map βcat = Spec.map ρcat ≫ Spec.map αcat := by
-      change Spec.map (CommRingCat.ofHom (ρ.comp α)) =
-        Spec.map (CommRingCat.ofHom ρ) ≫ Spec.map (CommRingCat.ofHom α)
-      rw [CommRingCat.ofHom_comp, ← Spec.map_comp]
-    have hρlift : Spec.map ρcat ≫ hU.fromSpec ≫ gS = gQ := by
+    have hβspec : AlgebraicGeometry.Spec.map βcat = AlgebraicGeometry.Spec.map ρcat ≫ AlgebraicGeometry.Spec.map αcat := by
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ.comp α)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom ρ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom α)
+      rw [CommRingCat.ofHom_comp, ← AlgebraicGeometry.Spec.map_comp]
+    have hρlift : AlgebraicGeometry.Spec.map ρcat ≫ hU.fromSpec ≫ gS = gQ := by
       calc
-        Spec.map ρcat ≫ hU.fromSpec ≫ gS =
+        AlgebraicGeometry.Spec.map ρcat ≫ hU.fromSpec ≫ gS =
             e.inv ≫ pullback.snd IY.subschemeι U.ι ≫ hU.isoSpec.hom ≫
               hU.fromSpec ≫ gS := by
                 rw [← hρchart]
@@ -357,29 +359,29 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
               simpa only [Category.assoc] using
                 congrArg (fun k : U.toScheme ⟶ Y.toScheme =>
                   e.inv ≫ pullback.snd IY.subschemeι U.ι ≫ k ≫ gS)
-                  (IsAffineOpen.isoSpec_hom_fromSpec hU)
+                  (AlgebraicGeometry.IsAffineOpen.isoSpec_hom_fromSpec hU)
             _ = e.inv ≫ pullback.fst IY.subschemeι U.ι ≫ IY.subschemeι ≫ gS := by
               simpa only [Category.assoc] using
                 congrArg (fun k : P ⟶ Y.toScheme => e.inv ≫ k ≫ gS)
                   pullback.condition.symm
         _ = gQ := by simp [gQ, gS]
-    let gV := (Scheme.topIso (Spec (.of Q))).inv ≫ gQ.resLE V ⊤ hgQV
-    have hG : gV = Spec.map βcat ≫ hV.isoSpec.inv := by
-      apply (cancel_mono (Scheme.Opens.ι V)).1
+    let gV := (AlgebraicGeometry.Scheme.topIso (AlgebraicGeometry.Spec (.of Q))).inv ≫ gQ.resLE V ⊤ hgQV
+    have hG : gV = AlgebraicGeometry.Spec.map βcat ≫ hV.isoSpec.inv := by
+      apply (cancel_mono (AlgebraicGeometry.Scheme.Opens.ι V)).1
       calc
-        gV ≫ Scheme.Opens.ι V = gQ := by
-          simp [gV, Scheme.Hom.resLE_comp_ι]
-        _ = Spec.map βcat ≫ hV.fromSpec := by
+        gV ≫ AlgebraicGeometry.Scheme.Opens.ι V = gQ := by
+          simp [gV, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
+        _ = AlgebraicGeometry.Spec.map βcat ≫ hV.fromSpec := by
           rw [hβspec, Category.assoc, hαchart]
           exact hρlift.symm
-        _ = Spec.map βcat ≫ hV.isoSpec.inv ≫ Scheme.Opens.ι V := by
-          rw [IsAffineOpen.isoSpec_inv_ι hV]
-    let : Flat gQ := hflatQ
-    let : Flat gV := by dsimp [gV]; infer_instance
+        _ = AlgebraicGeometry.Spec.map βcat ≫ hV.isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι V := by
+          rw [AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι hV]
+    let : AlgebraicGeometry.Flat gQ := hflatQ
+    let : AlgebraicGeometry.Flat gV := by dsimp [gV]; infer_instance
     have hQflat : Module.Flat A Q := by
       change β.Flat
-      apply (Flat.SpecMap_iff (f := βcat)).mp
-      have heq : Spec.map βcat = gV ≫ hV.isoSpec.hom := by
+      apply (AlgebraicGeometry.Flat.SpecMap_iff (f := βcat)).mp
+      have heq : AlgebraicGeometry.Spec.map βcat = gV ≫ hV.isoSpec.hom := by
         rw [hG]
         simp
       rw [heq]
@@ -419,23 +421,23 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
     have hUV : U ≤ gS ⁻¹ᵁ V := by
       intro z hz
       exact hYV (Set.mem_univ z)
-    have hflatRestrict : Flat (gS.resLE V U hUV) := by
-      let : IsAffine U.toScheme := hU
-      let : IsAffine (Scheme.Opens.toScheme (X := S) V) := hV
-      rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
+    have hflatRestrict : AlgebraicGeometry.Flat (gS.resLE V U hUV) := by
+      let : AlgebraicGeometry.IsAffine U.toScheme := hU
+      let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.Opens.toScheme (X := S) V) := hV
+      rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)]
       apply (RingHom.Flat.propertyIsLocal.respectsIso.arrow_mk_iso_iff
-        (arrowResLEAppIso gS V U hUV)).mpr
+        (AlgebraicGeometry.arrowResLEAppIso gS V U hUV)).mpr
       exact hαflat
-    let : Flat (gS.resLE V U hUV) := hflatRestrict
-    have hflatUg : Flat (U.ι ≫ gS) := by
-      rw [← Scheme.Hom.resLE_comp_ι gS hUV]
+    let : AlgebraicGeometry.Flat (gS.resLE V U hUV) := hflatRestrict
+    have hflatUg : AlgebraicGeometry.Flat (U.ι ≫ gS) := by
+      rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι gS hUV]
       infer_instance
     let i : U.toScheme ⟶ X := U.ι ≫ j
     let xU : U.toScheme := ⟨⟨x, hxY⟩, hxU⟩
-    let : Flat (i ≫ f) := by
+    let : AlgebraicGeometry.Flat (i ≫ f) := by
       simpa only [i, gS, Category.assoc] using hflatUg
-    have hflatAt := Flat.stalkMap (i ≫ f) xU
-    rw [Scheme.Hom.stalkMap_comp] at hflatAt
+    have hflatAt := AlgebraicGeometry.Flat.stalkMap (i ≫ f) xU
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at hflatAt
     exact (RingHom.Flat.comp_iff_of_bijective_left
       (ConcreteCategory.bijective_of_isIso (i.stalkMap xU))).mp hflatAt
   · exact hf x hx
@@ -444,3 +446,4 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -48,32 +48,34 @@ integral and not proper over `K`; that is what the vanishing of `H⁰_c` uses.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.Frobenius
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.Frobenius
 open Stacks.EtaleCohomology
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f]
   (K : Type u) [Field K] [Algebra k K] [Algebra.IsAlgebraic k K] (Λ : Type r) [Ring Λ] [Finite Λ]
 
-omit [Smooth f] [GeometricallyConnected f] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] in
 include f in
 /-- A curve is connected, being integral. -/
 theorem connectedSpace_of_isCurve : ConnectedSpace X.obj :=
-  have : IsIntegral X.obj := (inferInstance : IsCurve k f).toIsIntegral
+  have : AlgebraicGeometry.IsIntegral X.obj := (inferInstance : IsCurve k f).toIsIntegral
   inferInstance
 
-omit [Smooth f] [GeometricallyConnected f] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] in
 include f in
 /-- A curve is nonempty, being integral. -/
 theorem nonempty_of_isCurve : Nonempty X.obj :=
-  have : IsIntegral X.obj := (inferInstance : IsCurve k f).toIsIntegral
+  have : AlgebraicGeometry.IsIntegral X.obj := (inferInstance : IsCurve k f).toIsIntegral
   inferInstance
 
-omit [Smooth f] [GeometricallyConnected f] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] in
 /-- The base change `X_K` of a curve to an algebraic extension lies in every big étale site
 containing the curve. -/
 theorem contains_fieldBaseChange_of_isCurve : B.Contains (fieldBaseChange (Over.mk f) K) :=
@@ -104,14 +106,14 @@ def curveGlobalSectionsIsoInvariants (y : GeometricPoint (fieldBaseChange (Over.
   letI := connectedSpace_fieldBaseChange f K
   geometricGlobalSectionsIsoInvariants B X Λ f K (contains_fieldBaseChange_of_isCurve B X f K) y
 
-omit [Smooth f] [GeometricallyConnected f] [Algebra.IsAlgebraic k K] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] [Algebra.IsAlgebraic k K] in
 /-- **A curve which is not projective has a base change which is not proper.** A proper curve
 is H-projective (Tag 0A26), hence projective, and properness descends along `K / k`
 (Tag 02L1). -/
 theorem not_isProper_fieldBaseChange_of_not_isProjective (hnp : ¬ IsProjective f) :
-    ¬ IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k K)) := by
+    ¬ AlgebraicGeometry.IsProper (pullback.snd (Over.mk f).hom (specAlgebraMap k K)) := by
   intro hK
-  have hf : IsProper f := isProper_of_isProper_fieldBaseChange f K hK
+  have hf : AlgebraicGeometry.IsProper f := isProper_of_isProper_fieldBaseChange f K hK
   refine hnp ?_
   have hdim : topologicalKrullDim (X.obj : Type u) ≤ 1 :=
     (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le
@@ -146,9 +148,9 @@ theorem isZero_curveCompactlySupportedCohomologyZero_of_not_isProjective
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f K
   have := isIntegral_fieldBaseChange f K
-  have : LocallyOfFiniteType (Over.mk f).hom := inferInstanceAs (LocallyOfFiniteType f)
-  have : QuasiCompact (Over.mk f).hom := inferInstanceAs (QuasiCompact f)
-  have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
+  have : AlgebraicGeometry.LocallyOfFiniteType (Over.mk f).hom := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType f)
+  have : AlgebraicGeometry.QuasiCompact (Over.mk f).hom := inferInstanceAs (AlgebraicGeometry.QuasiCompact f)
+  have : AlgebraicGeometry.IsSeparated (Over.mk f).hom := inferInstanceAs (AlgebraicGeometry.IsSeparated f)
   let : ConnectedSpace (fieldBaseChangeObj B X f K
       (contains_fieldBaseChange_of_isCurve B X f K)).obj :=
     connectedSpace_fieldBaseChange f K
@@ -177,3 +179,4 @@ theorem isZero_curveCompactlySupportedCohomologyZero_of_not_isProjective
     ((DerivedCategory.Plus.singleFunctor _ 0).mapIso e))
 
 end AlgebraicGeometry
+end Stacks

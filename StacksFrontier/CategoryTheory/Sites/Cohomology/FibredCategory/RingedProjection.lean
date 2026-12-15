@@ -61,7 +61,7 @@ independent universes here do not provide.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.Stacks.AlgebraicGeometry
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.RingedToposModules
 
 namespace Stacks.Sites.FibredCategory
@@ -97,8 +97,8 @@ def ringedProjection : RingedToposHom s.totalRingedTopos s.baseRingedTopos where
     change (sheafCompose s.base.J (forget RingCat.{max w uD vD uC vC})).map
         (ringUnit s.projection (Stacks.SheafOfModules.Tensor.ringSheaf s.baseRingedTopos.O)) =
       s.projection.adj.homEquiv
-          (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.baseRingedTopos.O))
-          (Sheaf.ringSheaf (inverseImageRingSheaf s.projection
+          (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf s.baseRingedTopos.O))
+          (CategoryTheory.Sheaf.ringSheaf (inverseImageRingSheaf s.projection
             (Stacks.SheafOfModules.Tensor.ringSheaf s.baseRingedTopos.O)))
         ((sheafCompose s.topology (forget RingCat.{max w uD vD uC vC})).map
           (𝟙 (inverseImageRingSheaf s.projection

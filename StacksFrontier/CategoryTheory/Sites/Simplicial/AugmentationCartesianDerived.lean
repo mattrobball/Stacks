@@ -28,9 +28,10 @@ on its bounded below part.
 * [Stacks Project, Tag 0D6Z](https://stacks.math.columbia.edu/tag/0D6Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -61,3 +62,4 @@ theorem isCartesianDerived_derivedTotalInverseImage
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

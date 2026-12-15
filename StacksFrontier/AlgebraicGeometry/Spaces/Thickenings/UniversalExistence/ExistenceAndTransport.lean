@@ -143,7 +143,7 @@ private lemma mono_yoneda_map_of_isFirstOrderThickening
     (hfo : Stacks.Thickenings.IsFirstOrderThickening
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)) :
     Mono (yoneda.map i) := by
-  have : IsClosedImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := hfo.1
+  have : AlgebraicGeometry.IsClosedImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) := hfo.1
   have : Mono i := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).mono_of_mono_map
     (inferInstanceAs (Mono ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i)))
   infer_instance
@@ -314,7 +314,7 @@ that isomorphism. -/
 public lemma isUniversalFirstOrderThickening_map_of_range_yoneda_map
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {W V' U : AlgebraicGeometry.BigFppfOver B S hS} (i : W ⟶ V') (p : V' ⟶ U)
-    [FormallyUnramified ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p))]
+    [AlgebraicGeometry.FormallyUnramified ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (i ≫ p))]
     (hfo : Stacks.Thickenings.IsFirstOrderThickening
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i))
     (h : AlgebraicGeometry.Space.IsUniversalFirstOrderThickening B S hS
@@ -345,11 +345,11 @@ namespace AlgebraicGeometry.Space
 `S` admits a universal first order thickening `Z ⊂ Z'` of `Z` over `X`, in the sense of
 Stacks 0602. -/
 @[stacks 0606]
-theorem nonempty_universalFirstOrderThickening
-    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Z X : AlgebraicGeometry.AlgebraicSpaces B S hS} (h : Z ⟶ X)
-    (hh : FormallyUnramified h.hom) :
-    Nonempty (UniversalFirstOrderThickening B S hS h) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_universalFirstOrderThickening
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Z X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (h : Z ⟶ X)
+    (hh : Stacks.AlgebraicGeometry.Space.FormallyUnramified h.hom) :
+    Nonempty (Stacks.AlgebraicGeometry.Space.UniversalFirstOrderThickening B S hS h) := by
   obtain ⟨t, hbase, huniv⟩ :=
     Stacks.Spaces.UniversalThickening.exists_universalFirstOrderThickening_with_spec
       B S hS h hh

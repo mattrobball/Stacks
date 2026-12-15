@@ -53,9 +53,10 @@ annihilator of `M`, whose contraction is the annihilator downstairs.
 * [Stacks Project, Tag 02JF](https://stacks.math.columbia.edu/tag/02JF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 /-- A closed map restricts to a closed map from a closed subset of its source to any subset of
 its target that contains the image of that closed subset. -/
@@ -73,6 +74,7 @@ theorem IsClosedMap.restrictOfIsClosed {X Y : Type*} [TopologicalSpace X] [Topol
     fun ⟨z, hzC, hzw⟩ ↦ ⟨z.val, ⟨by rwa [← hCeq] at hzC, z.property⟩, congrArg Subtype.val hzw⟩⟩
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- A continuous closed surjection between sober Kolmogorov spaces which is injective on
 specialisations preserves the local Krull dimension at any point whose fibre is that single
@@ -130,6 +132,7 @@ theorem topologicalKrullDimAt_eq_of_isClosedMap_of_specializes_injective
 end Topology
 
 namespace Module
+open scoped _root_.Module
 
 variable {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M]
   [Module R M] [Module S M] [IsScalarTower R S M]
@@ -209,3 +212,4 @@ theorem topologicalKrullDimAt_support_eq_of_isIntegral [Module.Finite R M] [Modu
 end Module
 
 end
+end Stacks

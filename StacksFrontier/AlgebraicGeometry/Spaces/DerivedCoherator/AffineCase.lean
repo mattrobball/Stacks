@@ -25,6 +25,7 @@ These are the three clauses of `AlgebraicGeometry.Space.AffineCoheratorCase` at 
 * `AlgebraicGeometry.Space.affineCoreflection_of_equivalence`: the three clauses.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp
 attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
@@ -33,11 +34,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Orthogonal
 
@@ -91,7 +93,7 @@ theorem rightOrthogonal_obj₃_of_bijective_comp_mor₁ (P : ObjectProperty C)
 
 end Orthogonal
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The affine case of the coherator, from a derived equivalence.** Let `T ⊣ G` with
 `T : A ⥤ D(𝒪_Y)`, unit invertible and counit invertible on `D_QCoh(𝒪_Y)`, and suppose `T` lands
@@ -109,7 +111,7 @@ theorem affineCoreflection_of_equivalence (Y : AlgebraicSpaces B S hS)
     (hcounit : ∀ E, spaceQuasicoherentProp B S hS Y E → IsIso (adj.counit.app E))
     (hTqc : ∀ M, spaceQuasicoherentProp B S hS Y (T.obj M))
     (hTrep : ∀ M, ∃ (C : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ)
-      (_ : ∀ n, (C.X n).IsQuasicoherentOnSite), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ T.obj M))
+      (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ T.obj M))
     (IsLEA : A → ℤ → Prop)
     (hTle : ∀ M b, IsLEA M b → SpaceCohomologyVanishesAbove B S hS Y b (T.obj M))
     (hGamp : ∀ (b : ℤ) (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ),
@@ -118,7 +120,7 @@ theorem affineCoreflection_of_equivalence (Y : AlgebraicSpaces B S hS)
     (∀ K, spaceCoreflective B S hS Y K) ∧
     (∀ E, spaceQuasicoherentProp B S hS Y E →
       ∃ (C : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ)
-        (_ : ∀ n, (C.X n).IsQuasicoherentOnSite), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E)) ∧
+        (_ : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (C.X n))), Nonempty ((spaceDerivedQ B S hS Y).obj C ≅ E)) ∧
     ∀ (b : ℤ) (I : CochainComplex (Modules.{u, u} B S hS Y.obj Y.property) ℤ), I.IsKInjective →
       SectionsAmplitudeLE B S hS Y b I →
         ∃ (E Q' : spaceDerivedCategory B S hS Y) (a : E ⟶ (spaceDerivedQ B S hS Y).obj I)
@@ -161,3 +163,4 @@ theorem affineCoreflection_of_equivalence (Y : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

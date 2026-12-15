@@ -142,29 +142,29 @@ once, in the type of `equationHom`, puts the whole degreewise argument inside an
 
 /-- The equation map in degree `n`: a homogeneous element of degree `n` is sent to the
 pullback to `Z` of the global section of `𝒪(n)` it determines. -/
-private def equationHom {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) (n : ℕ) :
-    𝒮 n →+ Γ((Scheme.Modules.pullback i).obj (twistingSheaf 𝒮 (n : ℤ)), ⊤) :=
+private def equationHom {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) (n : ℕ) :
+    𝒮 n →+ Γ((Scheme.Modules.pullback i).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)), ⊤) :=
   AddMonoidHom.comp
-    (AddMonoidHom.mk' (fun s => pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) s)
+    (AddMonoidHom.mk' (fun s => pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) s)
       (fun s t => map_add (ConcreteCategory.hom
-        (pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)))) s t))
-    (degreeSectionHom 𝒮 n)
+        (pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)))) s t))
+    (ProjectiveSpectrum.Proj.degreeSectionHom 𝒮 n)
 
-private theorem equationHom_apply {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) (n : ℕ) (a : 𝒮 n) :
+private theorem equationHom_apply {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) (n : ℕ) (a : 𝒮 n) :
     equationHom 𝒮 i n a =
-      pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a) := rfl
+      pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) := rfl
 
 /-- An element of `S` all of whose homogeneous components are equations for `Z`. -/
-private def ComponentsVanish {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) (a : S) : Prop :=
+private def ComponentsVanish {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) (a : S) : Prop :=
   ∀ n : ℕ, equationHom 𝒮 i n ((DirectSum.decompose 𝒮 a) n) = 0
 
-private theorem componentsVanish_zero {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) :
+private theorem componentsVanish_zero {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) :
     ComponentsVanish 𝒮 i (0 : S) := by
   intro n
   rw [decompose_zero, DFinsupp.zero_apply]
   exact map_zero _
 
-private theorem componentsVanish_add {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) {a b : S}
+private theorem componentsVanish_add {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) {a b : S}
     (ha : ComponentsVanish 𝒮 i a) (hb : ComponentsVanish 𝒮 i b) :
     ComponentsVanish 𝒮 i (a + b) := by
   intro n
@@ -177,21 +177,21 @@ This is the naturality of `degreeZeroToGlobalSections` (Tag 01M7) along multipli
 homogeneous element, which is a degree-preserving map from the `p`-th shift of the regular
 graded module to its `k`-th shift, followed by `pullbackGlobalSections_naturality`. -/
 private theorem equationHom_mul_left {Z : Scheme.{u}}
-    (i : Z ⟶ Proj 𝒮) (b : S) (m p k : ℕ) (hb : b ∈ 𝒮 m) (hpk : p + m = k) (x : 𝒮 p)
+    (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) (b : S) (m p k : ℕ) (hb : b ∈ 𝒮 m) (hpk : p + m = k) (x : 𝒮 p)
     (y : 𝒮 k) (hy : (y : S) = b * x) (hx : equationHom 𝒮 i p x = 0) :
     equationHom 𝒮 i k y = 0 := by
   obtain ⟨y, hyk⟩ := y
   obtain rfl : y = b * x := hy
-  have hx' : pullbackGlobalSections i (twistingSheaf 𝒮 (p : ℤ)) (degreeSection 𝒮 p x) = 0 := hx
-  set M : ℤ → Submodule ℤ S := twistGrading (S := S) 𝒮 (p : ℤ) with hM
-  set N : ℤ → Submodule ℤ S := twistGrading (S := S) 𝒮 (k : ℤ) with hN
+  have hx' : pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (p : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 p x) = 0 := hx
+  set M : ℤ → Submodule ℤ S := ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (p : ℤ) with hM
+  set N : ℤ → Submodule ℤ S := ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 (k : ℤ) with hN
   -- multiplication by `b`, as a degree-preserving map from the `p`-th to the `k`-th shift
   have hφ : ∀ (j : ℤ) (y : S), y ∈ M j → LinearMap.mulLeft S b y ∈ N j := by
     intro j y hy
     have h := SetLike.GradedSMul.smul_mem (A := 𝒮) (B := M) hb hy
     have hidx : M ((m : ℕ) +ᵥ j) = N j := by
-      change integerGrading (S := S) 𝒮 ((m : ℤ) + j + (p : ℤ)) =
-        integerGrading (S := S) 𝒮 (j + (k : ℤ))
+      change ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 ((m : ℤ) + j + (p : ℤ)) =
+        ProjectiveSpectrum.Proj.integerGrading (S := S) 𝒮 (j + (k : ℤ))
       congr 1
       omega
     rw [← hidx]
@@ -199,14 +199,14 @@ private theorem equationHom_mul_left {Z : Scheme.{u}}
   have hnat := degreeZeroToGlobalSections_naturality (𝒮 := 𝒮) (𝒨 := M) (𝒩 := N)
     (LinearMap.mulLeft S b) hφ ⟨(x : S), by simp [hM]⟩
   have hmap : (associatedModuleSheafMap 𝒮 M N (LinearMap.mulLeft S b) hφ).val.app (op ⊤)
-      (degreeSection 𝒮 p x) =
-      degreeSection 𝒮 k ⟨b * x, hyk⟩ := by
-    simpa [degreeSection, hM, hN, LinearMap.mulLeft_apply] using hnat
+      (ProjectiveSpectrum.Proj.degreeSection 𝒮 p x) =
+      ProjectiveSpectrum.Proj.degreeSection 𝒮 k ⟨b * x, hyk⟩ := by
+    simpa [ProjectiveSpectrum.Proj.degreeSection, hM, hN, LinearMap.mulLeft_apply] using hnat
   have hpull := pullbackGlobalSections_naturality i
-    (associatedModuleSheafMap 𝒮 M N (LinearMap.mulLeft S b) hφ) (degreeSection 𝒮 p x)
-  rw [equationHom_apply, ← hmap, show pullbackGlobalSections i (twistingSheaf 𝒮 (k : ℤ))
+    (associatedModuleSheafMap 𝒮 M N (LinearMap.mulLeft S b) hφ) (ProjectiveSpectrum.Proj.degreeSection 𝒮 p x)
+  rw [equationHom_apply, ← hmap, show pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (k : ℤ))
       ((associatedModuleSheafMap 𝒮 M N (LinearMap.mulLeft S b) hφ).val.app (op ⊤)
-        (degreeSection 𝒮 p x)) = _ from hpull, hx']
+        (ProjectiveSpectrum.Proj.degreeSection 𝒮 p x)) = _ from hpull, hx']
   exact map_zero _
 
 /-! ### Homogeneous components of a product -/
@@ -229,7 +229,7 @@ private theorem proj_mul_of_lt (a b : S) (j n : ℕ) (hb : b ∈ 𝒮 j) (hlt : 
     (SetLike.mul_mem_graded (SetLike.coe_mem ((DirectSum.decompose 𝒮 a) p)) hb)
     (j := n) (by omega)
 
-private theorem componentsVanish_mul_homogeneous {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) {a b : S}
+private theorem componentsVanish_mul_homogeneous {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) {a b : S}
     (ha : ComponentsVanish 𝒮 i a) (m : ℕ) (hb : b ∈ 𝒮 m) :
     ComponentsVanish 𝒮 i (b * a) := by
   classical
@@ -247,7 +247,7 @@ private theorem componentsVanish_mul_homogeneous {Z : Scheme.{u}} (i : Z ⟶ Pro
     rw [hcomp]
     exact map_zero _
 
-private theorem componentsVanish_mul_left {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) {a c : S}
+private theorem componentsVanish_mul_left {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) {a c : S}
     (ha : ComponentsVanish 𝒮 i a) : ComponentsVanish 𝒮 i (c * a) := by
   induction c using DirectSum.Decomposition.inductionOn 𝒮 with
   | zero => simpa [zero_mul] using componentsVanish_zero 𝒮 i
@@ -262,10 +262,10 @@ private theorem componentsVanish_mul_left {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
 homogeneous elements whose canonical twisted global section pulls back to zero on the
 subscheme. -/
 @[stacks 0BXK "ideal_of_a_closed_subscheme"]
-public def idealOfClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) [IsClosedImmersion i] :
+public def idealOfClosedSubscheme {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) [IsClosedImmersion i] :
     Ideal S :=
   Ideal.span {a : S | ∃ (n : ℕ) (b : 𝒮 n), (b : S) = a ∧
-    pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) = 0}
+    pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n b) = 0}
 
 /-- **Stacks 0BXK.** An element lies in the ideal of `Z` exactly when the section attached to
 each of its homogeneous components pulls back to zero on `Z`.
@@ -273,11 +273,11 @@ each of its homogeneous components pulls back to zero on `Z`.
 In particular the span of the homogeneous equations is the kernel of the canonical graded map
 to the twisted global sections, in every degree and also on inhomogeneous elements. -/
 @[stacks 0BXK "ideal_of_a_closed_subscheme"]
-public theorem mem_idealOfClosedSubscheme_iff {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+public theorem mem_idealOfClosedSubscheme_iff {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] (a : S) :
     a ∈ idealOfClosedSubscheme 𝒮 i ↔
-      ∀ n : ℕ, pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ))
-        (degreeSection 𝒮 n ((DirectSum.decompose 𝒮 a) n)) = 0 := by
+      ∀ n : ℕ, pullbackGlobalSections i (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ))
+        (ProjectiveSpectrum.Proj.degreeSection 𝒮 n ((DirectSum.decompose 𝒮 a) n)) = 0 := by
   classical
   constructor
   · intro ha
@@ -301,7 +301,7 @@ public theorem mem_idealOfClosedSubscheme_iff {Z : Scheme.{u}} (i : Z ⟶ Proj �
 
 /-- **Stacks 0BXK.** The ideal of a closed subscheme is homogeneous. -/
 @[stacks 0BXK "ideal_of_a_closed_subscheme"]
-public theorem idealOfClosedSubscheme_isHomogeneous {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+public theorem idealOfClosedSubscheme_isHomogeneous {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i] : (idealOfClosedSubscheme 𝒮 i).IsHomogeneous 𝒮 := by
   rw [idealOfClosedSubscheme]
   refine Ideal.homogeneous_span 𝒮 _ ?_

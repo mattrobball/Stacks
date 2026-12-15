@@ -61,6 +61,7 @@ every `j`, the form in which [Stacks, Tag 07LG] and [Stacks, Tag 07LH] are avail
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -70,10 +71,11 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits DividedPowers
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.DividedPowers
 open Crystalline.GlobalCrystallineSituation.SmallSite
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 namespace AffineSpaceCrystallineSetup
 
@@ -81,7 +83,7 @@ variable (T : AffineSpaceCrystallineSetup)
 
 /-- **The crystalline structure sheaf `𝒪_{X/S}`** of the example, as a sheaf of modules over itself
 on `Cris(X/S)`. -/
-abbrev structureModule : SheafOfModules.{0} (structureSheaf T.situation) :=
+abbrev structureModule : SheafOfModules.{0} (GlobalCrystallineSituation.SmallSite.structureSheaf T.situation) :=
   SheafOfModules.unit _
 
 /-- **`H^j(Cris(X/S), 𝒪_{X/S})`**, for `X = Spec(𝐅_p[x_1, …, x_r])` over
@@ -271,3 +273,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

@@ -70,9 +70,10 @@ that lemma produces is the henselization.
 * [Stacks Project, Tag 04GQ](https://stacks.math.columbia.edu/tag/04GQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v
 
@@ -307,10 +308,11 @@ end PushoutHenselization
 end StacksDraft
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -324,7 +326,7 @@ local instance (priority := high) hasPullback_presheaf_geometricStalkTensorHense
 
 /-- The morphism `(e, e) : U ⟶ R ×_{s, U, t} R` pairing the identity arrow at an object with
 itself. -/
-def identityPairMorphism : G.objects.obj ⟶ pullback G.source.hom G.target.hom :=
+def identityPairMorphism : G.objects.obj ⟶ Limits.pullback G.source.hom G.target.hom :=
   pullback.lift (identityArrow G).hom (identityArrow G).hom (by
     rw [identityArrow_hom_comp_source, identityArrow_hom_comp_target])
 
@@ -348,7 +350,7 @@ theorem geometricPointMap_identityPairMorphism :
 
 /-- The homomorphism `(e, e) : C → A` of étale local rings induced by `(e, e)`. -/
 def identityPairStalk :
-    Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom) (identityPairPoint G z) →+*
+    Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom) (identityPairPoint G z) →+*
       Space.etaleLocalRing C S hS G.objects.obj z :=
   (Space.etaleLocalRingMap G.objects.property (identityPairMorphism G) z).comp
     (Space.etaleLocalRingCongr (geometricPointMap_identityPairMorphism G z)).symm.toRingHom
@@ -377,9 +379,9 @@ instance strictlyHenselianLocalRing_arrows (x : Space.GeometricPoint C S hS G.ar
 /-- The étale local ring of the space of composable pairs at a geometric point is strictly
 henselian. -/
 instance strictlyHenselianLocalRing_composablePairs
-    (x : Space.GeometricPoint C S hS (pullback G.source.hom G.target.hom)) :
+    (x : Space.GeometricPoint C S hS (Limits.pullback G.source.hom G.target.hom)) :
     StrictlyHenselianLocalRing
-      (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom) x) :=
+      (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom) x) :=
   Space.strictlyHenselianLocalRing_etaleLocalRing C S hS _ (isAlgebraicSpace_composablePairs G)
     x
 
@@ -461,7 +463,7 @@ theorem identityPairLeft_comp_sourceStalk :
 projections of the space of composable pairs. -/
 def identityPairTensorMap :
     ↥(pushout (CommRingCat.ofHom (sourceStalk G z)) (CommRingCat.ofHom (targetStalk G z))) →+*
-      Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom) (identityPairPoint G z) :=
+      Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom) (identityPairPoint G z) :=
   (pushout.desc (CommRingCat.ofHom (identityPairLeft G z))
     (CommRingCat.ofHom (identityPairRight G z))
     (CommRingCat.hom_ext (identityPairLeft_comp_sourceStalk G z))).hom
@@ -490,7 +492,7 @@ space of composable pairs, read at `(e, e)(ū)` and transported to the étale lo
 `e(ū)` and `ū`. -/
 theorem exists_pushout_weaklyEtale :
     ∃ ψ : ↥(pushout (CommRingCat.ofHom (sourceStalk G z)) (CommRingCat.ofHom (targetStalk G z)))
-        →+* Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+        →+* Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
           (identityPairPoint G z),
       ψ.comp (pushout.inl (CommRingCat.ofHom (sourceStalk G z))
           (CommRingCat.ofHom (targetStalk G z))).hom = identityPairLeft G z ∧
@@ -526,7 +528,7 @@ theorem exists_pushout_weaklyEtale :
   have hcart : ∃ φ : TensorProduct (Space.etaleLocalRing C S hS G.objects.obj w₀)
         (Space.etaleLocalRing C S hS G.arrows.obj y₁)
         (Space.etaleLocalRing C S hS G.arrows.obj y₂) →+*
-        Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom) x',
+        Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom) x',
       φ.comp Algebra.TensorProduct.includeLeftRingHom =
           Space.etaleLocalRingMap (isAlgebraicSpace_composablePairs G)
             (pullback.fst G.source.hom G.target.hom) x' ∧
@@ -633,7 +635,7 @@ henselization of that localization through the map induced by b1 (x) b2 -> pr1(b
 theorem localStructure :
     (IsLocalRing (Space.etaleLocalRing C S hS G.objects.obj z) ∧
       IsLocalRing (Space.etaleLocalRing C S hS G.arrows.obj (identityArrowPoint G z)) ∧
-      IsLocalRing (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+      IsLocalRing (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
         (identityPairPoint G z)) ∧
       IsLocalHom (sourceStalk G z) ∧ IsLocalHom (targetStalk G z) ∧
       IsLocalHom (identityPairComp G z) ∧ IsLocalHom (identityStalk G z) ∧
@@ -648,14 +650,14 @@ theorem localStructure :
       IsSepClosed (ResidueField
         (Localization.AtPrime (pushoutMaximalIdeal (sourceStalk G z) (targetStalk G z)))) ∧
       ∃ φ : Localization.AtPrime (pushoutMaximalIdeal (sourceStalk G z) (targetStalk G z)) →+*
-          Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+          Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
             (identityPairPoint G z),
         φ.comp (algebraMap _ _) = identityPairTensorMap G z ∧ IsLocalHom φ ∧
         @IsLocalRing.IsHenselization
           (Localization.AtPrime (pushoutMaximalIdeal (sourceStalk G z) (targetStalk G z))) _ _
           (ResidueField
             (Localization.AtPrime (pushoutMaximalIdeal (sourceStalk G z) (targetStalk G z))))
-          _ _ (Space.etaleLocalRing C S hS (pullback G.source.hom G.target.hom)
+          _ _ (Space.etaleLocalRing C S hS (Limits.pullback G.source.hom G.target.hom)
             (identityPairPoint G z)) _ _ φ.toAlgebra) ∧
     RingHom.ker (identityPairStalk G z) =
       ((RingHom.ker (identityStalk G z)).map (pushout.inl (CommRingCat.ofHom (sourceStalk G z))
@@ -719,3 +721,4 @@ theorem localStructure :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

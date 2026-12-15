@@ -323,10 +323,10 @@ attribute [local instance] Stacks.Cohomology.ColimitsOfCohomology.additive_sheaf
 /-- The right derived functors of global sections on the small étale site are additive, global
 sections being additive and right derived functors of an additive functor additive. -/
 instance additive_rightDerived_Γ_smallEtale (X : Scheme.{u}) (n : ℕ) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     ((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived n).Additive :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-  Functor.additive_rightDerived _ n
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  CategoryTheory.Functor.additive_rightDerived _ n
 
 /-- **Stacks 0DDC (1).** Let `X` be a quasi-compact and quasi-separated scheme. If `𝓕` is a
 torsion abelian sheaf on the small étale site of `X`, then `H^n_étale(X, 𝓕)` is a torsion abelian
@@ -340,10 +340,10 @@ theorem etaleCohomology_isAddTorsion (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X]
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) (n : ℕ) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     IsAddTorsion
       (((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived n).obj F) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   Stacks.Torsion.isAddTorsion_of_isIso_colimit_post X.smallEtaleTopology F hF _
     (isIso_colimit_post_rightDerived_Γ_smallEtale.{v} X n _)
 

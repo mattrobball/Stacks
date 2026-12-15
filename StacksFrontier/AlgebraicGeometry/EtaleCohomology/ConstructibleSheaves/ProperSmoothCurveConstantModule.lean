@@ -54,7 +54,7 @@ be a Noetherian ring and let `M` be a finite `Λ`-module annihilated by an integ
 `Rᵠ f_* M` is a constructible sheaf of `Λ`-modules on `S_étale` for every `q`. -/
 @[stacks 0GKW]
 theorem isConstructibleEtaleModule_rightDerived_constantSheaf_of_isProper_of_smooth
-    (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
     [GeometricallyConnected f] (hdim : ∀ s : S.obj, topologicalKrullDim (f.fiber s) ≤ 1)
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (M : ModuleCat.{u + 1} Λ)
     (hM : Module.Finite Λ M) (n : ℕ) (hn : 0 < n) (hnM : ∀ m : M, n • m = 0) (q : ℕ) :

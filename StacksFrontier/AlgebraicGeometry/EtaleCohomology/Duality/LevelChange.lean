@@ -213,7 +213,7 @@ theorem bijective_reduction_comp_map [NeZero N] (G : EtaleModules.{u, 0} (ZMod d
 /-- `Ext^{n+1}_{ℤ/N}(ℤ/N_X, R I) = 0` for an injective sheaf `I` of `ℤ/d`-modules. -/
 theorem subsingleton_ext_restrict_of_injective (I : EtaleModules.{u, 0} (ZMod d) X)
     [Injective I] (n : ℕ) :
-    Subsingleton (Ext (unitSheaf (X := X) N) ((restrict X h).obj I) (n + 1)) := by
+    Subsingleton (Abelian.Ext (unitSheaf (X := X) N) ((restrict X h).obj I) (n + 1)) := by
   have : Subsingleton ((extFunctorObj (Stacks.Cohomology.GlobalSections.constantModuleSheaf
       (ZMod d) X.smallEtaleTopology) (n + 1)).obj I) :=
     Ext.subsingleton_of_injective _ I n
@@ -223,12 +223,12 @@ theorem subsingleton_ext_restrict_of_injective (I : EtaleModules.{u, 0} (ZMod d)
 /-- **The change of level on cohomology**, `Ext^n_{ℤ/d}(ℤ/d_X, G) ⟶ Ext^n_{ℤ/N}(ℤ/N_X, R G)`,
 `y ↦ π ∘ R(y)`. -/
 def extMap (G : EtaleModules.{u, 0} (ZMod d) X) (n : ℕ) :
-    Ext (unitSheaf (X := X) d) G n →+ Ext (unitSheaf (X := X) N) ((restrict X h).obj G) n :=
+    Abelian.Ext (unitSheaf (X := X) d) G n →+ Abelian.Ext (unitSheaf (X := X) N) ((restrict X h).obj G) n :=
   Stacks.Cohomology.ExtComparison.extMapAlong (restrict X h) (reduction X h) G n
 
 /-- The change of level sends `y` to `π ∘ R(y)`. -/
 theorem extMap_apply {G : EtaleModules.{u, 0} (ZMod d) X} {n : ℕ}
-    (y : Ext (unitSheaf (X := X) d) G n) :
+    (y : Abelian.Ext (unitSheaf (X := X) d) G n) :
     extMap X h G n y = (Ext.mk₀ (reduction X h)).comp (y.mapExactFunctor (restrict X h))
       (zero_add n) :=
   rfl
@@ -244,7 +244,7 @@ theorem extMap_bijective [NeZero N] (G : EtaleModules.{u, 0} (ZMod d) X) (n : �
 /-- The change of level is compatible with the Yoneda product:
 `π ∘ R(y ∘ b) = (π ∘ R y) ∘ R b`. -/
 theorem extMap_comp {G G' : EtaleModules.{u, 0} (ZMod d) X} {a b c : ℕ}
-    (y : Ext (unitSheaf (X := X) d) G a) (z : Ext G G' b) (hc : a + b = c) :
+    (y : Abelian.Ext (unitSheaf (X := X) d) G a) (z : Abelian.Ext G G' b) (hc : a + b = c) :
     extMap X h G' c (y.comp z hc) =
       (extMap X h G a y).comp (z.mapExactFunctor (restrict X h)) hc := by
   rw [extMap_apply, extMap_apply, Ext.mapExactFunctor_comp]

@@ -37,10 +37,11 @@ Its total complex is the **Godement resolution of the complex `F`**: the augment
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open HomologicalComplex
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.HomologicalComplex
 
 universe u
 
@@ -54,18 +55,18 @@ variable (X : RingedSpace.{u, u})
 
 /-- Every iterate of an additive endofunctor is additive. -/
 private lemma additive_iterate {C : Type*} [Category C] [Preadditive C] (T : C ⥤ C) [T.Additive] :
-    ∀ n : ℕ, (T.iterate n).Additive
+    ∀ n : ℕ, ((CategoryTheory.Functor.iterate T n)).Additive
   | 0 => inferInstanceAs (𝟭 C).Additive
   | n + 1 => by
     have := additive_iterate T n
-    exact inferInstanceAs (T.iterate n ⋙ T).Additive
+    exact inferInstanceAs ((CategoryTheory.Functor.iterate T n) ⋙ T).Additive
 
 /-- **The Godement complex preserves zero morphisms.** -/
 instance preservesZeroMorphisms_godementComplex :
     (godementComplex X).PreservesZeroMorphisms := by
   refine HomologicalComplex.preservesZeroMorphisms_of_eval_iso _
-    (fun n => (modulePullback (fromDiscrete X) ⋙
-      modulePushforward (fromDiscrete X)).iterate (n + 1))
+    (fun n => (CategoryTheory.Functor.iterate (modulePullback (fromDiscrete X) ⋙
+      modulePushforward (fromDiscrete X)) (n + 1)))
     (godementComplexEvalIso X) (fun n => ?_)
   have := additive_iterate
     (modulePullback (fromDiscrete X) ⋙ modulePushforward (fromDiscrete X)) (n + 1)
@@ -417,7 +418,7 @@ theorem exists_quasiIso_isStrictlyGE_isFlasque_godement (a : ℤ) [F.IsStrictlyG
       CochainComplex.IsStrictlyGE ((godementDoubleComplex X F).total (ComplexShape.up ℤ)) a ∧
       ∀ i : ℤ, TopCat.Sheaf.IsFlasque ((SheafOfModules.toSheaf (structureSheafRing X)).obj
         (((godementDoubleComplex X F).total (ComplexShape.up ℤ)).X i)) :=
-  ⟨inferInstance, isStrictlyGE_total_liftFunctorToComplexExtend (godementComplex X)
+  ⟨inferInstance, Stacks.HomologicalComplex.isStrictlyGE_total_liftFunctorToComplexExtend (godementComplex X)
       (fun _ => inferInstance) F a,
     fun i => isFlasque_total_godementDoubleComplex X F a i⟩
 
@@ -1239,3 +1240,4 @@ theorem exists_quasiIso_boundedBelow_isFlasque_isHomotopyEquiv_stalk_godement
 end AlgebraicGeometry.GodementResolution
 
 end
+end Stacks

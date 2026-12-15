@@ -43,16 +43,18 @@ supplied along with it instead of being assumed.
 * [Stacks Project, Tag 01US](https://stacks.math.columbia.edu/tag/01US)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.AffineDifferentials
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A derivation with values in a module over a formally unramified ring map is zero: it factors
 through the module of Kähler differentials, which is trivial. -/
@@ -75,14 +77,14 @@ private theorem moduleCatDerivation_d_eq_zero_of_formallyUnramified {A B : CommR
 /-- The universal relative derivation of a formally unramified morphism annihilates the sections
 over an affine open lying over an affine open. -/
 private theorem universalRelativeDerivation_d_eq_zero_of_isAffineOpen (f : X ⟶ S)
-    [FormallyUnramified f] {V : S.Opens} (hV : IsAffineOpen V) {U : X.Opens}
-    (hU : IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V) (a : Γ(X, U)) :
+    [AlgebraicGeometry.FormallyUnramified f] {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ f ⁻¹ᵁ V) (a : Γ(X, U)) :
     (universalRelativeDerivation f).d a = 0 :=
   moduleCatDerivation_d_eq_zero_of_formallyUnramified (f.appLE V U hUV)
     (f.formallyUnramified_appLE hV hU hUV) (sectionsDerivation f V U hUV) a
 
 /-- **The universal relative derivation of a formally unramified morphism is zero.** -/
-theorem universalRelativeDerivation_d_eq_zero (f : X ⟶ S) [FormallyUnramified f]
+theorem universalRelativeDerivation_d_eq_zero (f : X ⟶ S) [AlgebraicGeometry.FormallyUnramified f]
     (W : X.Opens) (s : Γ(X, W)) : (universalRelativeDerivation f).d s = 0 := by
   refine (relativeDifferentials f).isSheaf.section_ext (U := .op W) ?_
   intro x hx
@@ -106,7 +108,7 @@ theorem universalRelativeDerivation_d_eq_zero (f : X ⟶ S) [FormallyUnramified 
 object**: its universal derivation is zero, so the identity and the zero endomorphism both
 factor the universal derivation through itself and are therefore equal. -/
 @[ega "IV 17.4.2" "a) ⇒ c)"]
-theorem isZero_relativeDifferentials_of_formallyUnramified (f : X ⟶ S) [FormallyUnramified f] :
+theorem isZero_relativeDifferentials_of_formallyUnramified (f : X ⟶ S) [AlgebraicGeometry.FormallyUnramified f] :
     IsZero (relativeDifferentials f) := by
   obtain ⟨c, -, hu⟩ := SheafOfModules.universalDerivation_isUniversal (inverseImageStructureMap f)
     (relativeDifferentials f) (universalRelativeDerivation f)
@@ -125,3 +127,4 @@ theorem isZero_relativeDifferentials_of_formallyUnramified (f : X ⟶ S) [Formal
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

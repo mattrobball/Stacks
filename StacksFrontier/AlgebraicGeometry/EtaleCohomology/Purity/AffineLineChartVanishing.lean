@@ -44,7 +44,7 @@ def AffineLineTorsionVanishing (k : Type u) [Field k] : Prop :=
 /-- A sheaf whose identity is killed by `n` has stalks killed by `n`. -/
 theorem nsmul_eq_zero_stalk_of_nsmul_id {T : Scheme.{u}}
     {G : Sheaf (smallEtaleTopology T) Ab.{u + 1}} {n : ℕ} (hG : n • 𝟙 G = 0)
-    (t : GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj G) : n • a = 0 := by
+    (t : AlgebraicGeometry.GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj G) : n • a = 0 := by
   have := congrArg (fun f => ((smallEtaleStalkAb t.hom).map f) a) hG
   simpa [Functor.map_nsmul] using this
 

@@ -48,7 +48,7 @@ degree zero.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (derivedSheafHom ringedSite StructureSheafModules)
 
 attribute [local instance 10000] HasDerivedCategory.standard

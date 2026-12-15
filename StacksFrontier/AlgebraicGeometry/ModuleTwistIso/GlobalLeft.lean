@@ -94,20 +94,20 @@ clause for free; the two such hypotheses in this library are a degree-one cover
 ratio locus of `d` being everything with the first index a multiple of `d`
 (`Stacks.AlgebraicGeometry.ModuleTwistIso`
 `.isIso_twistSheafMultiplicationMap_left_of_ratioLocus_eq_top`). -/
-public theorem isIso_twistSheafMultiplicationMap_of_isIso_twistMultiplicationMap
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isIso_twistSheafMultiplicationMap_of_isIso_twistMultiplicationMap
     (F : SheafOfModules.{u}
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮))) (n m : ℤ)
     (h : IsIso (twistMultiplicationMap 𝒮 n m)) :
-    IsIso (twistSheafMultiplicationMap 𝒮 F n m) := by
+    IsIso (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F n m) := by
   let O := (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
   let J := Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮)
   let hO : Presheaf.IsSheaf J
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf O) :=
     ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property
-  let L (k : ℤ) := twistingSheaf 𝒮 k
+  let L (k : ℤ) := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 k
   let tensorProduct := Functor.uncurry.obj
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮))
@@ -172,8 +172,8 @@ public theorem isIso_twistSheafMultiplicationMap_left_of_ratioLocus_eq_top {d : 
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮))) (n m : ℤ) :
-    IsIso (twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m) :=
-  isIso_twistSheafMultiplicationMap_of_isIso_twistMultiplicationMap 𝒮 F _ m
+    IsIso (ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m) :=
+  ProjectiveSpectrum.Proj.isIso_twistSheafMultiplicationMap_of_isIso_twistMultiplicationMap 𝒮 F _ m
     (isIso_twistMultiplicationMap_left_of_ratioLocus_eq_top 𝒮 hd n m)
 
 /-- **Equation 03GJ as an isomorphism**, `𝒪(dn) ⊗ ℱ(m) ≅ ℱ(dn + m)`. -/
@@ -185,9 +185,9 @@ public def twistSheafMultiplicationIsoLeft {d : ℕ}
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮))) (n m : ℤ) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).obj
-        (twistingSheaf 𝒮 ((d : ℤ) * n))).obj (twistSheafOfModules 𝒮 F m)) ≅
-      twistSheafOfModules 𝒮 F ((d : ℤ) * n + m) :=
-  @asIso _ _ _ _ (twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m)
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n))).obj (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m)) ≅
+      ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((d : ℤ) * n + m) :=
+  @asIso _ _ _ _ (ProjectiveSpectrum.Proj.twistSheafMultiplicationMap 𝒮 F ((d : ℤ) * n) m)
     (isIso_twistSheafMultiplicationMap_left_of_ratioLocus_eq_top 𝒮 hd F n m)
 
 /-- **A twist of a twist, when the outer index is a multiple of `d`:**
@@ -200,14 +200,14 @@ public def twistSheafIterateIso {d : ℕ} (hd : ProjShared.ratioLocus 𝒮 d = �
       ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮))) (n m : ℤ) :
-    twistSheafOfModules 𝒮 (twistSheafOfModules 𝒮 F m) ((d : ℤ) * n) ≅
-      twistSheafOfModules 𝒮 F ((d : ℤ) * n + m) :=
+    ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) ((d : ℤ) * n) ≅
+      ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F ((d : ℤ) * n + m) :=
   (Stacks.SheafOfModules.Invertible.tensorProductBraiding
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj
     (hO := ((sheafCompose (Opens.grothendieckTopology (ProjectiveSpectrum.top 𝒮))
       (forget₂ CommRingCat.{u} RingCat.{u})).obj
       (ProjectiveSpectrum.Proj.structureSheaf 𝒮)).property)
-    (twistSheafOfModules 𝒮 F m) (twistingSheaf 𝒮 ((d : ℤ) * n))).trans
+    (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒮 F m) (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((d : ℤ) * n))).trans
     (twistSheafMultiplicationIsoLeft 𝒮 hd F n m)
 
 end Stacks.AlgebraicGeometry.ModuleTwistIso

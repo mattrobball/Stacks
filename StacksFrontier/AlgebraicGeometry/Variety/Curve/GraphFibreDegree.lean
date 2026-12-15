@@ -28,20 +28,22 @@ in the proof of [Stacks, Tag 03U1].
   `AlgebraicGeometry.CurveGraph.picardDegree_graph_snd`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.PicardCurve Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.PicardCurve Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.CurveGraph
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {C : AlgebraicGeometry.Scheme.{u}} (f : C ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The degree of an invertible module on a proper curve depends on the structure morphism only
 through the morphism itself. -/
-theorem invertibleCurveDegree_congr {g g' : C ⟶ Spec (.of k)} (h : g = g') [IsProper g]
-    [IsProper g'] (hdim : topologicalKrullDim C ≤ 1) (L : C.Modules)
+theorem invertibleCurveDegree_congr {g g' : C ⟶ AlgebraicGeometry.Spec (.of k)} (h : g = g') [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.IsProper g'] (hdim : topologicalKrullDim C ≤ 1) (L : C.Modules)
     [SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property L] :
     invertibleCurveDegree k g hdim L = invertibleCurveDegree k g' hdim L := by
   subst h
@@ -50,7 +52,7 @@ theorem invertibleCurveDegree_congr {g g' : C ⟶ Spec (.of k)} (h : g = g') [Is
 /-- **`V(φ) = deg Γ_φ^* 𝒪(Δ_C)`**: the intersection number of the diagonal with the graph is
 the degree on `C` of the pullback along the graph of the class of `𝒪(Δ_C)`
 ([Stacks, Tag 0BEY]). -/
-theorem fixedPointIntersection_eq_picardDegree [IsCurve k f] [Smooth f] [IsProper f]
+theorem fixedPointIntersection_eq_picardDegree [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f) :
     fixedPointIntersection f hdim φ w =
       picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace
@@ -59,10 +61,10 @@ theorem fixedPointIntersection_eq_picardDegree [IsCurve k f] [Smooth f] [IsPrope
     (picardClass (diagonalDivisor f))
   obtain ⟨e₂⟩ := nonempty_rep_picardClass_iso (invertibleSheaf' (diagonalDivisor f))
     (isInvertible_invertibleSheaf_picard (diagonalDivisor f))
-  let e := e₁ ≪≫ (Scheme.Modules.pullback (graph f φ w)).mapIso e₂
+  let e := e₁ ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback (graph f φ w)).mapIso e₂
   rw [picardDegree_eq_invertibleCurveDegree_rep]
   let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
-      ((Scheme.Modules.pullback (graph f φ w)).obj (divisorSheaf (diagonalDivisor f))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (graph f φ w)).obj (divisorSheaf (diagonalDivisor f))) :=
     inferInstance
   rw [invertibleCurveDegree_eq_of_iso k f hdim e, fixedPointIntersection]
   refine (intersectionNumber_one_eq_invertibleCurveDegree k (pullback.fst f f ≫ f) (graph f φ w)
@@ -71,7 +73,7 @@ theorem fixedPointIntersection_eq_picardDegree [IsCurve k f] [Smooth f] [IsPrope
 
 /-- **A class pulled back from the first factor meets the graph in `deg L` points**:
 `deg Γ_φ^* pr₁^* L = deg L`, since `pr₁ ∘ Γ_φ = 𝟙`. -/
-theorem picardDegree_graph_fst [IsCurve k f] [IsProper f] (hdim : topologicalKrullDim C ≤ 1)
+theorem picardDegree_graph_fst [IsCurve k f] [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim C ≤ 1)
     (φ : C ⟶ C) (w : φ ≫ f = f) (L : Stacks.Picard.ofScheme C) :
     picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace
         (Stacks.Picard.schemePullbackClass (graph f φ w)
@@ -81,7 +83,7 @@ theorem picardDegree_graph_fst [IsCurve k f] [IsProper f] (hdim : topologicalKru
 
 /-- **A class pulled back from the second factor meets the graph in `deg φ · deg L` points**:
 `deg Γ_φ^* pr₂^* L = deg φ · deg L`, since `pr₂ ∘ Γ_φ = φ`. -/
-theorem picardDegree_graph_snd [IsCurve k f] [IsProper f] (hdim : topologicalKrullDim C ≤ 1)
+theorem picardDegree_graph_snd [IsCurve k f] [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim C ≤ 1)
     (φ : C ⟶ C) (w : φ ≫ f = f) (L : Stacks.Picard.ofScheme C) :
     picardDegree k f hdim (Stacks.GluePicard.picardModelAddEquiv C.toRingedSpace
         (Stacks.Picard.schemePullbackClass (graph f φ w)
@@ -94,3 +96,4 @@ theorem picardDegree_graph_snd [IsCurve k f] [IsProper f] (hdim : topologicalKru
 end AlgebraicGeometry.CurveGraph
 
 end
+end Stacks

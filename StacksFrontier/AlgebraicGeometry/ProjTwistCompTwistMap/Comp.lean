@@ -199,14 +199,14 @@ point**, the first read through the restriction along the equality of opens. Res
 sheaf associated to a graded module reindexes the underlying family of homogeneous fractions and
 does nothing else, and this is where that is used. -/
 public theorem twist_eq_map_eqToHom (n : ℤ) {T T' : (AlgebraicGeometry.Proj ℛ).Opens}
-    (h : T = T') (a : (twistingSheaf ℛ n).val.obj (op T))
-    (b : (twistingSheaf ℛ n).val.obj (op T'))
+    (h : T = T') (a : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℛ n).val.obj (op T))
+    (b : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℛ n).val.obj (op T'))
     (hab : ∀ (z : ProjectiveSpectrum ℛ) (hz : z ∈ T') (hz' : z ∈ T),
       a.val ⟨z, hz'⟩ = b.val ⟨z, hz⟩) :
-    (twistingSheaf ℛ n).val.map (eqToHom (congrArg op h)) a = b := by
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℛ n).val.map (eqToHom (congrArg op h)) a = b := by
   subst h
   refine Eq.trans
-    (map_eqToHom_rfl (W := AlgebraicGeometry.Proj ℛ) (twistingSheaf ℛ n) T rfl a) ?_
+    (map_eqToHom_rfl (W := AlgebraicGeometry.Proj ℛ) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℛ n) T rfl a) ?_
   exact Subtype.ext (funext fun z => hab z.val z.property z.property)
 
 end One
@@ -243,7 +243,7 @@ value is the fibre comparison applied to the value of the section at that prime.
 prime `basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)`; what is gained by making the prime an argument is that
 two readings of one prime never have to meet inside a type. -/
 public theorem twistSection_val_of (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    (T : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 n).val.obj (op T))
+    (T : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op T))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ T)))
     (x : ProjectiveSpectrum 𝒜) (hx : x ∈ T)
     (hxb : basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z) = x)
@@ -257,14 +257,14 @@ public theorem twistSection_val_of (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
 value is delivered written as the image under the inclusion of the domain of definition. This is
 `twistMap_pullbackSectionAt` at the inverse image itself. -/
 public theorem twistMap_pullbackSectionOn_eq (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    (T : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (twistingSheaf 𝒜 n).val.obj (op T)) :
+    (T : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op T)) :
     (twistMap 𝒜 ℬ ψ n).val.app (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ T))
-        (pullbackSectionOn (mapHom 𝒜 ℬ ψ) (twistingSheaf 𝒜 n) T s) =
-      pullbackSectionAt (mapDomain 𝒜 ℬ ψ).ι (twistingSheaf ℬ n)
+        (pullbackSectionOn (mapHom 𝒜 ℬ ψ) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) T s) =
+      pullbackSectionAt (mapDomain 𝒜 ℬ ψ).ι (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
         ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ T)) (mapHom 𝒜 ℬ ψ ⁻¹ᵁ T)
         (ι_preimage_image 𝒜 ℬ ψ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ T)) (twistSection 𝒜 ℬ ψ n T s) := by
   refine Eq.trans (congrArg ((twistMap 𝒜 ℬ ψ n).val.app (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ T)))
-    (pullbackSectionAt_rfl (mapHom 𝒜 ℬ ψ) (twistingSheaf 𝒜 n) T rfl s).symm) ?_
+    (pullbackSectionAt_rfl (mapHom 𝒜 ℬ ψ) (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) T rfl s).symm) ?_
   exact twistMap_pullbackSectionAt 𝒜 ℬ ψ n T rfl
     (ι_preimage_image 𝒜 ℬ ψ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ T)) s
 
@@ -289,7 +289,7 @@ is also the image of `y` under `r_φ`, because the homogeneous ideal of each is 
 that of `z` and `HomogeneousIdeal.comap_comap` identifies the two preimages. With that, the
 statement is `fibreMap_comp_apply`. -/
 public theorem twistSection_comp_val (φ : 𝒜 →+*ᵍ ℬ) (ψ : ℬ →+*ᵍ 𝒞) (n : ℤ)
-    (T : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (twistingSheaf 𝒜 n).val.obj (op T))
+    (T : (AlgebraicGeometry.Proj 𝒜).Opens) (s : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op T))
     (z : ProjectiveSpectrum 𝒞)
     (h₁ : z ∈ (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι ''ᵁ (mapHom 𝒜 𝒞 (ψ.comp φ) ⁻¹ᵁ T))
     (h₃ : z ∈ (mapDomain ℬ 𝒞 ψ).ι ''ᵁ (mapHom ℬ 𝒞 ψ ⁻¹ᵁ
@@ -398,19 +398,19 @@ public theorem twistMap_comp_of (φ : 𝒜 →+*ᵍ ℬ) (ψ : ℬ →+*ᵍ 𝒞
       (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι ''ᵁ (mapHom 𝒜 𝒞 (ψ.comp φ) ⁻¹ᵁ T) =
         (mapDomain ℬ 𝒞 ψ).ι ''ᵁ (mapHom ℬ 𝒞 ψ ⁻¹ᵁ
           ((mapDomain 𝒜 ℬ φ).ι ''ᵁ (mapHom 𝒜 ℬ φ ⁻¹ᵁ T)))) :
-    (Scheme.Modules.pullbackComp q (mapHom 𝒜 𝒞 (ψ.comp φ))).inv.app (twistingSheaf 𝒜 n) ≫
+    (Scheme.Modules.pullbackComp q (mapHom 𝒜 𝒞 (ψ.comp φ))).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback q).map (twistMap 𝒜 𝒞 (ψ.comp φ) n) ≫
         (Scheme.Modules.pullbackComp q (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι).hom.app
-          (twistingSheaf 𝒞 n) =
-      (Scheme.Modules.pullbackCongr hq).hom.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp p (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) =
+      (Scheme.Modules.pullbackCongr hq).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp p (mapHom 𝒜 ℬ φ)).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback p).map (twistMap 𝒜 ℬ φ n) ≫
-        (Scheme.Modules.pullbackComp p (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) ≫
-        (Scheme.Modules.pullbackCongr hm).hom.app (twistingSheaf ℬ n) ≫
-        (Scheme.Modules.pullbackComp j (mapHom ℬ 𝒞 ψ)).inv.app (twistingSheaf ℬ n) ≫
+        (Scheme.Modules.pullbackComp p (mapDomain 𝒜 ℬ φ).ι).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
+        (Scheme.Modules.pullbackCongr hm).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
+        (Scheme.Modules.pullbackComp j (mapHom ℬ 𝒞 ψ)).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
         (Scheme.Modules.pullback j).map (twistMap ℬ 𝒞 ψ n) ≫
-        (Scheme.Modules.pullbackComp j (mapDomain ℬ 𝒞 ψ).ι).hom.app (twistingSheaf 𝒞 n) ≫
-        (Scheme.Modules.pullbackCongr ht).inv.app (twistingSheaf 𝒞 n) :=
+        (Scheme.Modules.pullbackComp j (mapDomain ℬ 𝒞 ψ).ι).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) ≫
+        (Scheme.Modules.pullbackCongr ht).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) :=
   twistComp_hom q (mapHom 𝒜 𝒞 (ψ.comp φ)) (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι
     p (mapHom 𝒜 ℬ φ) (mapDomain 𝒜 ℬ φ).ι j (mapHom ℬ 𝒞 ψ) (mapDomain ℬ 𝒞 ψ).ι
     (twistMap 𝒜 𝒞 (ψ.comp φ) n) (twistMap 𝒜 ℬ φ n) (twistMap ℬ 𝒞 ψ n) hq hm ht
@@ -447,30 +447,30 @@ composites that the nine factors need being the second assertion of the tag
 arbitrary homomorphism of nonnegatively graded rings. -/
 public theorem twistMap_comp (φ : 𝒜 →+*ᵍ ℬ) (ψ : ℬ →+*ᵍ 𝒞) (n : ℤ) :
     (Scheme.Modules.pullbackComp (mapDomainCompIso 𝒜 ℬ 𝒞 φ ψ).hom
-          (mapHom 𝒜 𝒞 (ψ.comp φ))).inv.app (twistingSheaf 𝒜 n) ≫
+          (mapHom 𝒜 𝒞 (ψ.comp φ))).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback (mapDomainCompIso 𝒜 ℬ 𝒞 φ ψ).hom).map
           (twistMap 𝒜 𝒞 (ψ.comp φ) n) ≫
         (Scheme.Modules.pullbackComp (mapDomainCompIso 𝒜 ℬ 𝒞 φ ψ).hom
-          (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι).hom.app (twistingSheaf 𝒞 n) =
+          (mapDomain 𝒜 𝒞 (ψ.comp φ)).ι).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) =
       (Scheme.Modules.pullbackCongr
-          (mapDomainCompIso_hom_mapHom 𝒜 ℬ 𝒞 φ ψ)).hom.app (twistingSheaf 𝒜 n) ≫
+          (mapDomainCompIso_hom_mapHom 𝒜 ℬ 𝒞 φ ψ)).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ)
-          (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+          (mapHom 𝒜 ℬ φ)).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ)).map
           (twistMap 𝒜 ℬ φ n) ≫
         (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ)
-          (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) ≫
+          (mapDomain 𝒜 ℬ φ).ι).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
         (Scheme.Modules.pullbackCongr
           (morphismRestrict_ι (mapHom ℬ 𝒞 ψ) (mapDomain 𝒜 ℬ φ))).hom.app
-            (twistingSheaf ℬ n) ≫
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
         (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ⁻¹ᵁ mapDomain 𝒜 ℬ φ).ι
-          (mapHom ℬ 𝒞 ψ)).inv.app (twistingSheaf ℬ n) ≫
+          (mapHom ℬ 𝒞 ψ)).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
         (Scheme.Modules.pullback (mapHom ℬ 𝒞 ψ ⁻¹ᵁ mapDomain 𝒜 ℬ φ).ι).map
           (twistMap ℬ 𝒞 ψ n) ≫
         (Scheme.Modules.pullbackComp (mapHom ℬ 𝒞 ψ ⁻¹ᵁ mapDomain 𝒜 ℬ φ).ι
-          (mapDomain ℬ 𝒞 ψ).ι).hom.app (twistingSheaf 𝒞 n) ≫
+          (mapDomain ℬ 𝒞 ψ).ι).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) ≫
         (Scheme.Modules.pullbackCongr
-          (mapDomainCompIso_hom_ι 𝒜 ℬ 𝒞 φ ψ)).inv.app (twistingSheaf 𝒞 n) :=
+          (mapDomainCompIso_hom_ι 𝒜 ℬ 𝒞 φ ψ)).inv.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n) :=
   twistMap_comp_of 𝒜 ℬ 𝒞 φ ψ n (mapDomainCompIso 𝒜 ℬ 𝒞 φ ψ).hom
     (mapHom ℬ 𝒞 ψ ∣_ mapDomain 𝒜 ℬ φ) (mapHom ℬ 𝒞 ψ ⁻¹ᵁ mapDomain 𝒜 ℬ φ).ι
     (mapDomainCompIso_hom_mapHom 𝒜 ℬ 𝒞 φ ψ)

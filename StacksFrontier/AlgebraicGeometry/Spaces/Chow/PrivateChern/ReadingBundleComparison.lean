@@ -26,15 +26,17 @@ and the resulting square is cartesian: `𝐏(ℰ_ψ) = T ×_X 𝐏(ℰ)`.
   is `𝐏(ℰ_R)`, where `R = U ×_X U`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 variable {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace B S hS T ⟶ X)
 
@@ -79,7 +81,7 @@ theorem chartBaseChange_w :
 `R ⟶ U` of the presenting chart, agree. -/
 theorem siteMap_bundleRelFst_comp_projectiveBundleSpaceChart (E : Modules.{u, u} B S hS X.obj
     X.property)
-    [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
+    [(SheafOfModules.IsQuasicoherentOnSite E)] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
     yoneda.map ((projectiveBundleChartFamily E hfree).siteMap (presentationRelationTargetHom
         (projectiveBundlePresentation X))) ≫
         projectiveBundleChart E hfree =
@@ -100,7 +102,7 @@ theorem siteMap_bundleRelFst_comp_projectiveBundleSpaceChart (E : Modules.{u, u}
 
 /-- The base-change morphism only depends on the morphism of the site. -/
 theorem readingBundleSiteMap_congr (E : Modules.{u, u} B S hS X.obj
-    X.property) [E.IsQuasicoherentOnSite]
+    X.property) [(SheafOfModules.IsQuasicoherentOnSite E)]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) {T' T : BigFppfOver B S hS}
     {g₁ g₂ : T' ⟶ T} (hg : g₁ = g₂) {ψ₀ : representedAlgebraicSpace B S hS T ⟶ X}
     {ψ₁ : representedAlgebraicSpace B S hS T' ⟶ X}
@@ -111,7 +113,7 @@ theorem readingBundleSiteMap_congr (E : Modules.{u, u} B S hS X.obj
 
 section Cover
 
-variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The morphism `T' ⟶ X`. -/
@@ -131,7 +133,7 @@ abbrev bundleCoverToChart :
 
 /-- The fibre product `T'' = T' ×_T T'`. -/
 abbrev chartBaseChangePair : BigFppfOver B S hS :=
-  pullback (chartBaseChangeToBase ψ) (chartBaseChangeToBase ψ)
+  Limits.pullback (chartBaseChangeToBase ψ) (chartBaseChangeToBase ψ)
 
 /-- The morphism `T'' ⟶ X`. -/
 abbrev chartBaseChangePairToSpace :
@@ -191,21 +193,21 @@ end Cover
 
 section CoverProperties
 
-variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The projection `T' = T ×_X U ⟶ T` is étale. -/
 theorem etale_chartBaseChangeToBase :
-    Etale ((BigFppfOver.toScheme B S hS).map (chartBaseChangeToBase ψ)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (chartBaseChangeToBase ψ)) :=
   MorphismProperty.relative.property_snd (bundleBaseChart X).property ψ.hom
 
 /-- The projection `T' = T ×_X U ⟶ T` is surjective. -/
 theorem surjective_chartBaseChangeToBase :
-    Surjective ((BigFppfOver.toScheme B S hS).map (chartBaseChangeToBase ψ)) :=
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (chartBaseChangeToBase ψ)) :=
   MorphismProperty.relative.property_snd (projectiveBundlePresentation X).surjective ψ.hom
 
 /-- The cover `𝐏(ℰ_{T'}) ⟶ 𝐏(ℰ_T)` has any base-change stable property of `T' ⟶ T`. -/
-private theorem presheaf_bundleCover_of_property (P : MorphismProperty Scheme.{u})
+private theorem presheaf_bundleCover_of_property (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange]
     (h : P ((BigFppfOver.toScheme B S hS).map (chartBaseChangeToBase ψ))) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (bundleCover ψ E hfree)) :=
@@ -215,13 +217,13 @@ private theorem presheaf_bundleCover_of_property (P : MorphismProperty Scheme.{u
 
 /-- The cover `𝐏(ℰ_{T'}) ⟶ 𝐏(ℰ_T)` is étale. -/
 theorem presheaf_etale_bundleCover :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (bundleCover ψ E hfree)) :=
   presheaf_bundleCover_of_property ψ E hfree _ (etale_chartBaseChangeToBase ψ)
 
 /-- The cover `𝐏(ℰ_{T'}) ⟶ 𝐏(ℰ_T)` is surjective. -/
 theorem presheaf_surjective_bundleCover :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (bundleCover ψ E hfree)) :=
   presheaf_bundleCover_of_property ψ E hfree _ (surjective_chartBaseChangeToBase ψ)
 
@@ -231,7 +233,7 @@ end CoverProperties
 
 section Comparison
 
-variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 /-- The two morphisms `T'' ⟶ U` agree after `U ⟶ X`. -/
@@ -445,7 +447,7 @@ instance (priority := high) hasPullback_presheaf_bigFppfOver
 
 /-- The fibre product `T ×_X 𝐏(ℰ)` as a presheaf. -/
 abbrev bundleFibre : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (projectiveBundleProj E hfree).hom ψ.hom
+  Limits.pullback (projectiveBundleProj E hfree).hom ψ.hom
 
 /-- The fibre product `T ×_X 𝐏(ℰ)` is a sheaf. -/
 theorem isSheaf_bundleFibre :
@@ -480,7 +482,7 @@ theorem isPullback_bundleFibreAtlas :
       (ψ := ψ) (ψ' := chartBaseChangeToSpace ψ) rfl).w
 
 /-- The atlas `𝐏(ℰ_{T'}) ⟶ T ×_X 𝐏(ℰ)` has any base-change stable property of `T' ⟶ T`. -/
-private theorem presheaf_bundleFibreAtlas_of_property (P : MorphismProperty Scheme.{u})
+private theorem presheaf_bundleFibreAtlas_of_property (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange]
     (h : P ((BigFppfOver.toScheme B S hS).map (chartBaseChangeToBase ψ))) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (bundleFibreAtlas ψ E hfree) :=
@@ -491,13 +493,13 @@ private theorem presheaf_bundleFibreAtlas_of_property (P : MorphismProperty Sche
 
 /-- The atlas `𝐏(ℰ_{T'}) ⟶ T ×_X 𝐏(ℰ)` is étale. -/
 theorem presheaf_etale_bundleFibreAtlas :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (bundleFibreAtlas ψ E hfree) :=
   presheaf_bundleFibreAtlas_of_property ψ E hfree _ (etale_chartBaseChangeToBase ψ)
 
 /-- The atlas `𝐏(ℰ_{T'}) ⟶ T ×_X 𝐏(ℰ)` is surjective. -/
 theorem presheaf_surjective_bundleFibreAtlas :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (bundleFibreAtlas ψ E hfree) :=
   presheaf_bundleFibreAtlas_of_property ψ E hfree _ (surjective_chartBaseChangeToBase ψ)
 
@@ -572,7 +574,7 @@ end Comparison
 
 section Naturality
 
-variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   {T₁ T₂ : BigFppfOver B S hS} (g : T₁ ⟶ T₂) {ψ₁ : representedAlgebraicSpace B S hS T₁ ⟶ X}
   {ψ₂ : representedAlgebraicSpace B S hS T₂ ⟶ X} (w : representedSpaceMap B S hS g ≫ ψ₂ = ψ₁)
@@ -649,7 +651,7 @@ end Naturality
 /-- **The kernel pair of the chart `𝐏(ℰ_U) ⟶ 𝐏(ℰ)` is `𝐏(ℰ_R)`**, `R = U ×_X U` the relation of the
 presentation. -/
 theorem isPullback_projectiveBundleSpaceChart_relation (E : Modules.{u, u} B S hS X.obj X.property)
-    [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
+    [(SheafOfModules.IsQuasicoherentOnSite E)] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) :
     IsPullback (yoneda.map ((projectiveBundleChartFamily E hfree).siteMap
         (presentationRelationTargetHom (projectiveBundlePresentation X))))
       (yoneda.map ((projectiveBundleChartFamily E hfree).siteMap (presentationRelationSourceHom
@@ -667,3 +669,4 @@ theorem isPullback_projectiveBundleSpaceChart_relation (E : Modules.{u, u} B S h
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

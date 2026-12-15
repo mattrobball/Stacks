@@ -31,36 +31,38 @@ regular is a local complete intersection morphism in the sense of Stacks 069F: t
 * [Stacks Project, Lemma 10.163.10 (Tag 07NF)](https://stacks.math.columbia.edu/tag/07NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Affine space over a base is smooth over it. -/
-theorem AffineSpace.smooth_over (n : Type u) [Finite n] (S : Scheme.{u}) :
-    Smooth (𝔸(n; S) ↘ S) := by
+theorem AffineSpace.smooth_over (n : Type u) [Finite n] (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Smooth (𝔸(n; S) ↘ S) := by
   let P := MvPolynomial n (ULift.{u} ℤ)
   have : Algebra.Smooth (ULift.{u} ℤ) P := ⟨inferInstance, inferInstance⟩
-  let g := Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) P))
-  have : Smooth g := (HasRingHomProperty.Spec_iff (P := @Smooth)).2
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) P))
+  have : AlgebraicGeometry.Smooth g := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Smooth)).2
     (RingHom.smooth_algebraMap.mpr inferInstance)
-  have : IsIso (terminal.from (Spec (.of (ULift.{u} ℤ)))) :=
-    isIso_of_isTerminal specULiftZIsTerminal terminalIsTerminal _
-  have : Smooth (terminal.from (Spec (.of P))) := by
+  have : IsIso (terminal.from (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))) :=
+    isIso_of_isTerminal AlgebraicGeometry.specULiftZIsTerminal terminalIsTerminal _
+  have : AlgebraicGeometry.Smooth (terminal.from (AlgebraicGeometry.Spec (.of P))) := by
     simpa only [← terminalIsTerminal.hom_ext (g ≫ terminal.from _) (terminal.from _)]
-      using smooth_comp g _
-  change Smooth (pullback.fst (terminal.from S) (terminal.from (Spec (.of P))))
+      using AlgebraicGeometry.smooth_comp g _
+  change AlgebraicGeometry.Smooth (pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.Spec (.of P))))
   infer_instance
 
 /-- If `f : X ⟶ Y` is smooth and `Y` is regular, then `X` is regular. -/
 @[ega "IV 17.5.8" "(iii)", sga "1 II 3.1" "regular case"]
-theorem isRegular_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Smooth f)
+theorem isRegular_of_smooth {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.Smooth f)
     (hY : IsRegular Y) : IsRegular X := by
-  have : Smooth f := hf
+  have : AlgebraicGeometry.Smooth f := hf
   intro x
   obtain ⟨U, hxU, hU⟩ := hY (f.base x)
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
@@ -74,8 +76,8 @@ theorem isRegular_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Smooth f)
 /-- A morphism of schemes which is locally of finite type and whose source and target are
 regular is a local complete intersection morphism. -/
 @[stacks 0E9K]
-theorem isLocalCompleteIntersectionMorphism_of_isRegular {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] (hX : IsRegular X) (hY : IsRegular Y) :
+theorem isLocalCompleteIntersectionMorphism_of_isRegular {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hX : IsRegular X) (hY : IsRegular Y) :
     IsLocalCompleteIntersectionMorphism f := by
   intro x
   refine ⟨finiteTypeAt_of_locallyOfFiniteType f x, ?_⟩
@@ -89,3 +91,4 @@ theorem isLocalCompleteIntersectionMorphism_of_isRegular {X Y : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

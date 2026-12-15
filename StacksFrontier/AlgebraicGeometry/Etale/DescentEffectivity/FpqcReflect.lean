@@ -52,17 +52,19 @@ target mentions `Over.pullback (𝟙 S)` and is brought back to the scheme itsel
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentDatum
 
-variable {S X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {p : X' ⟶ X}
+variable {S X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S} {p : X' ⟶ X}
   {hp : p ≫ a = a' ≫ 𝟙 S} (P : DescentData.PullbackFunctor a a' (𝟙 S) p hp)
 
 /-- **Étale effectivity is reflected by a fully faithful pullback functor over a fixed base.**
@@ -70,24 +72,24 @@ The pullback of the canonical datum of an étale scheme over `S` is the canonica
 same scheme, so the isomorphism witnessing effectivity of the pullback is the image under the
 pullback functor of an isomorphism witnessing effectivity of the datum itself. -/
 theorem isEtaleEffective_of_pullbackSquare_of_fullyFaithful
-    (hff : P.functor.FullyFaithful) (D : DescentDatum a) [Etale D.over.hom]
-    [Etale (pullbackSquareDatum P D).over.hom]
+    (hff : P.functor.FullyFaithful) (D : DescentDatum a) [AlgebraicGeometry.Etale D.over.hom]
+    [AlgebraicGeometry.Etale (pullbackSquareDatum P D).over.hom]
     (h : (pullbackSquareDatum P D).IsEtaleEffective) :
     D.IsEtaleEffective := by
   obtain ⟨U, ⟨e⟩⟩ := h
   refine ⟨U, ⟨ObjectProperty.isoMk _ (hff.preimageIso ?_)⟩⟩
-  exact DescentData.canonicalDatumPullbackIso P ((Scheme.Etale.forget S).obj U) ≪≫
+  exact DescentData.canonicalDatumPullbackIso P ((AlgebraicGeometry.Scheme.Etale.forget S).obj U) ≪≫
     (DescentData.canonicalFunctor a').mapIso
-      (DescentData.pullbackIdObjIso ((Scheme.Etale.forget S).obj U)).symm ≪≫
+      (DescentData.pullbackIdObjIso ((AlgebraicGeometry.Scheme.Etale.forget S).obj U)).symm ≪≫
     (IsEtaleDescentData a').ι.mapIso e
 
 /-- **Étale effectivity is reflected by pullback along an fpqc covering of the source over a
 fixed base.** This is Tag 0241 fed into
 `AlgebraicGeometry.DescentDatum.isEtaleEffective_of_pullbackSquare_of_fullyFaithful`. -/
 theorem isEtaleEffective_of_pullbackSquare_of_fpqc
-    (hcover : Presieve.singleton p ∈ Scheme.fpqcPrecoverage X)
-    (D : DescentDatum a) [Etale D.over.hom]
-    [Etale (pullbackSquareDatum P D).over.hom]
+    (hcover : Presieve.singleton p ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X)
+    (D : DescentDatum a) [AlgebraicGeometry.Etale D.over.hom]
+    [AlgebraicGeometry.Etale (pullbackSquareDatum P D).over.hom]
     (h : (pullbackSquareDatum P D).IsEtaleEffective) :
     D.IsEtaleEffective :=
   isEtaleEffective_of_pullbackSquare_of_fullyFaithful P
@@ -98,28 +100,28 @@ end DescentDatum
 /-- The pullback functor from descent data relative to `X / S` to descent data relative to the
 composite `X ×_S W ⟶ X ⟶ S`, for `W ⟶ S` a morphism of the base. The target base is still `S`:
 this is pullback along a refinement of `{X ⟶ S}`, not base change of the datum. -/
-abbrev DescentDatum.changeBasePullbackFunctor {S X W : Scheme.{u}} (f : X ⟶ S) (w : W ⟶ S) :
+abbrev DescentDatum.changeBasePullbackFunctor {S X W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (w : W ⟶ S) :
     DescentData.PullbackFunctor f (pullback.fst f w ≫ f) (𝟙 S) (pullback.fst f w)
       (by simp) :=
   DescentData.pullbackFunctor _ _ _ _ _
 
 namespace DescentDatum
 
-variable {S X W : Scheme.{u}} (f : X ⟶ S) (w : W ⟶ S)
+variable {S X W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (w : W ⟶ S)
 
 /-- **Étale effectivity of a descent datum may be checked after pulling back along a flat
 surjective quasi-compact morphism of the base.** The datum is read relative to the composite
 `X ×_S W ⟶ S`, which refines `X ⟶ S` by a morphism that is an fpqc covering of `X`, being a base
 change of `w`. -/
-theorem isEtaleEffective_of_isEtaleEffective_changeBase [Flat w] [Surjective w] [QuasiCompact w]
-    (D : DescentDatum f) [Etale D.over.hom]
-    [Etale (pullbackSquareDatum (changeBasePullbackFunctor f w) D).over.hom]
+theorem isEtaleEffective_of_isEtaleEffective_changeBase [AlgebraicGeometry.Flat w] [AlgebraicGeometry.Surjective w] [AlgebraicGeometry.QuasiCompact w]
+    (D : DescentDatum f) [AlgebraicGeometry.Etale D.over.hom]
+    [AlgebraicGeometry.Etale (pullbackSquareDatum (changeBasePullbackFunctor f w) D).over.hom]
     (h : (pullbackSquareDatum (changeBasePullbackFunctor f w) D).IsEtaleEffective) :
     D.IsEtaleEffective := by
   refine isEtaleEffective_of_pullbackSquare_of_fpqc (changeBasePullbackFunctor f w) ?_ D h
-  have hfl : Flat (pullback.fst f w) := inferInstance
-  have hsu : Surjective (pullback.fst f w) := inferInstance
-  have hqc : QuasiCompact (pullback.fst f w) := inferInstance
+  have hfl : AlgebraicGeometry.Flat (pullback.fst f w) := inferInstance
+  have hsu : AlgebraicGeometry.Surjective (pullback.fst f w) := inferInstance
+  have hqc : AlgebraicGeometry.QuasiCompact (pullback.fst f w) := inferInstance
   exact (pullback.fst f w).singleton_mem_fpqcPrecoverage
 
 end DescentDatum
@@ -127,3 +129,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

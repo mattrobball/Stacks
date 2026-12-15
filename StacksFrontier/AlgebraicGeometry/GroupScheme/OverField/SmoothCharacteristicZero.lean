@@ -78,13 +78,15 @@ whose proof rests on Weil's theorem on birational group laws; that is not formal
 * [Stacks Project, Tag 04QN](https://stacks.math.columbia.edu/tag/04QN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ u₁
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf of modules isomorphic to a free sheaf of modules is locally free: the global basis
 of the free sheaf is locally free data for it, and local generators data transports along an
@@ -115,9 +117,9 @@ and [Stacks, Tag 04QN] turns that into smoothness over a field of characteristic
   sga "3 VIIA 8.5.1" "more general",
   sga "3 XV 6.5" "partial",
   sga "3 XVII 5.5" "partial"]
-theorem smooth_of_groupScheme_of_charZero (k : Type u) [Field k] [CharZero k] (G : Scheme.{u})
-    (f : G ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] [LocallyOfFiniteType f] :
-    Smooth f := by
+theorem smooth_of_groupScheme_of_charZero (k : Type u) [Field k] [CharZero k] (G : AlgebraicGeometry.Scheme.{u})
+    (f : G ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.Smooth f := by
   obtain ⟨I, ⟨e⟩⟩ :=
     GroupSchemeDifferentials.exists_free_iso_relativeDifferentials_of_field k G f
   refine smooth_of_isLocallyFree_relativeDifferentials_of_charZero f ?_
@@ -135,12 +137,13 @@ consequence of [Stacks, Tag 047N] proved here. -/
   sga "3 VIA 6.9" "partial",
   sga "3 VIIA 8.5.1" "more general",
   sga "3 VIII 7.1" "more general"]
-theorem isReduced_of_groupScheme_of_charZero (k : Type u) [Field k] [CharZero k] (G : Scheme.{u})
-    (f : G ⟶ Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] [LocallyOfFiniteType f] :
-    IsReduced G :=
+theorem isReduced_of_groupScheme_of_charZero (k : Type u) [Field k] [CharZero k] (G : AlgebraicGeometry.Scheme.{u})
+    (f : G ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) [GrpObj (Over.mk f)] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    AlgebraicGeometry.IsReduced G :=
   have := smooth_of_groupScheme_of_charZero k G f
   isReduced_of_smooth_of_isAffine f
 
 end AlgebraicGeometry
 
 end
+end Stacks

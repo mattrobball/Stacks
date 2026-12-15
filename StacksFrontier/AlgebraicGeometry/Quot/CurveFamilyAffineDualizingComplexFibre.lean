@@ -46,6 +46,7 @@ under the equivalence of Stacks 071Q, read on cohomology sheaves by
 * [Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -57,11 +58,12 @@ attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on small étale sites, which are not
 -- `SmallCategory`; at low priority the standard model chooses nothing where a global one exists.
@@ -74,7 +76,7 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- The base of a family of curves with affine underlying scheme is an affine algebraic space. -/
 theorem isAffineSpace_schemeSpace_base (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base)) :
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base)) :
     Space.IsAffineSpace B integerBase hZ (schemeSpace G.base).obj :=
   Space.isAffineSpace_yoneda B integerBase hZ _ hA
 
@@ -82,7 +84,7 @@ theorem isAffineSpace_schemeSpace_base (G : CurveFamily B hZ)
 base** (the discussion after Stacks 0E5X): the value at `𝒪_S` of the right adjoint `a` of
 `Rf_* : D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_S)`. -/
 def affineDualizingComplex (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base)) :
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base)) :
     Space.QuasicoherentDerivedCategory.{u, u} B integerBase hZ G.total.obj G.total.property :=
   (Space.affineRightAdjoint B.contains_terminal G.toBase G.finitePresentation
     (isAffineSpace_schemeSpace_base G hA)).obj
@@ -90,7 +92,7 @@ def affineDualizingComplex (G : CurveFamily B hZ)
 
 /-- `(a(𝒪_S), Tr)` is a relative dualizing complex of the family (Stacks 0E5X). -/
 def affineRelativeDualizingComplex (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base)) :
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base)) :
     Space.RelativeDualizingComplex B.contains_terminal G.toBase G.proper G.flat
       G.finitePresentation :=
   Space.RelativeDualizingComplex.ofIsAffine B.contains_terminal G.toBase G.proper G.flat
@@ -113,7 +115,7 @@ theorem isPullback_fieldPointPresentation {G : CurveFamily B hZ}
 theorem isAffineSpace_fieldPoint {G : CurveFamily B hZ}
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj) :
     Space.IsAffineSpace B integerBase hZ (schemeSpace p.siteObject).obj :=
-  Space.isAffineSpace_yoneda B integerBase hZ _ (inferInstanceAs (IsAffine (Spec _)))
+  Space.isAffineSpace_yoneda B integerBase hZ _ (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)))
 
 /-- **The relative dualizing complex on a fibre** (Section 0E6N). Let `f : X → S` be a family of
 curves over an affine `S`, `Spec K → S` a field-valued point and `V` a scheme presenting the fibre
@@ -121,10 +123,10 @@ curves over an affine `S`, `Spec K → S` a field-valued point and `V` a scheme 
 `H^n(Lq^* ω^•_{X/S})` is the cohomology sheaf `H^n(ω_V^•)` of the dualizing complex
 `ω_V^• = f_V^×(𝒪_{Spec K})` of Algebraic Curves, Lemma 0BS2. -/
 theorem nonempty_homology_derivedPullback_affineDualizingComplex_iso (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj)
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject) (q : yoneda.obj V ⟶ G.total.obj)
-    [IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)]
+    [AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)]
     (h : IsPullback q (yoneda.map v) G.toBase.hom (yonedaEquiv.symm p.value)) (n : ℤ) :
     Nonempty (Space.restrictToChartScheme B integerBase hZ (yoneda.obj V)
         (isAlgebraicSpace_yoneda B integerBase hZ V)
@@ -172,11 +174,11 @@ presenting the fibre over a field-valued point `Spec K → S` is the dualizing s
 the underived one in the top degree, and the derived pullback of `ω^•_{X/S}` is read on `V` by
 `AlgebraicGeometry.CurveFamily.nonempty_homology_derivedPullback_affineDualizingComplex_iso`. -/
 theorem nonempty_baseChangeModule_homology_affineDualizingComplex_iso (G : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj G.base))
     (hle : (affineDualizingComplex G hA).obj.IsLE (-1))
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace G.base).obj)
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ p.siteObject) (q : yoneda.obj V ⟶ G.total.obj)
-    [IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)]
+    [AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v)]
     (h : IsPullback q (yoneda.map v) G.toBase.hom (yonedaEquiv.symm p.value)) :
     Nonempty (Space.baseChangeModule B integerBase hZ
       ((DerivedCategory.homologyFunctor
@@ -193,3 +195,4 @@ theorem nonempty_baseChangeModule_homology_affineDualizingComplex_iso (G : Curve
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

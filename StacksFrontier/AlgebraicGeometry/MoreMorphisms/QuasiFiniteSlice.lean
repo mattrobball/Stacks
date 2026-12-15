@@ -53,29 +53,31 @@ the two set-theoretic fibres.
 * [Stacks Project, Tag 045U](https://stacks.math.columbia.edu/tag/045U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The conclusion of [Stacks, Tag 0570]** for a morphism `f : X ⟶ S` and a point `x` of
 `X`, weakened to what [Stacks, Tag 0571] consumes: an immersion `i : Z ⟶ X` whose image
 contains `x` and for which `Z ⟶ S` is flat, locally of finite presentation and locally
 quasi-finite. The regular-immersion clause and the singleton-fibre clause of Tag 0570 are
 dropped. -/
-def HasQuasiFiniteSlice {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
-  ∃ (Z : Scheme.{u}) (i : Z ⟶ X) (z : Z), IsImmersion i ∧ i z = x ∧
-    Flat (i ≫ f) ∧ LocallyOfFinitePresentation (i ≫ f) ∧ LocallyQuasiFinite (i ≫ f)
+def HasQuasiFiniteSlice {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
+  ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ X) (z : Z), AlgebraicGeometry.IsImmersion i ∧ i z = x ∧
+    AlgebraicGeometry.Flat (i ≫ f) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (i ≫ f) ∧ AlgebraicGeometry.LocallyQuasiFinite (i ≫ f)
 
 /-- **The statement of [Stacks, Tag 0570]** in the form consumed by [Stacks, Tag 0571]: every
 point which is closed in its fibre and at which a locally finitely presented morphism is
 Cohen–Macaulay admits a locally quasi-finite slice. -/
 def HasQuasiFiniteSlices : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S), LocallyOfFinitePresentation f → ∀ x : X,
-    (∃ hf : ∀ y : S, IsLocallyNoetherian (f.fiber y), f.IsCohenMacaulayAt hf x) →
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S), AlgebraicGeometry.LocallyOfFinitePresentation f → ∀ x : X,
+    (∃ hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y), (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f hf x)) →
     IsClosed ({f.asFiber x} : Set (f.fiber (f x))) → HasQuasiFiniteSlice f x
 
 /-- **Stacks Project, Tag 0571**, granted [Stacks, Tag 0570] in the form
@@ -88,23 +90,23 @@ tagged, unconditional form is
 `AlgebraicGeometry.exists_flat_locallyQuasiFinite_factorization_through`. -/
 theorem exists_flat_locallyQuasiFinite_factorization_through_of_hasQuasiFiniteSlices
     (h0570 : HasQuasiFiniteSlices.{u})
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (s : S) (hs : s ∈ Set.range f) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S) (h : S' ⟶ X),
-      h ≫ f = g ∧ Flat g ∧ LocallyOfFinitePresentation g ∧
-        LocallyOfFiniteType g ∧ LocallyQuasiFinite g ∧ s ∈ Set.range g := by
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S) (h : S' ⟶ X),
+      h ≫ f = g ∧ AlgebraicGeometry.Flat g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧
+        AlgebraicGeometry.LocallyOfFiniteType g ∧ AlgebraicGeometry.LocallyQuasiFinite g ∧ s ∈ Set.range g := by
   obtain ⟨x₀, rfl⟩ := hs
-  let hf : ∀ y : S, IsLocallyNoetherian (f.fiber y) := fun y =>
+  let hf : ∀ y : S, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y) := fun y =>
     isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f y
   let A : Set (f.fiber (f x₀)) :=
-    (f.fiberι (f x₀)) ⁻¹' {x : X | f.IsCohenMacaulayAt hf x}
+    (f.fiberι (f x₀)) ⁻¹' {x : X | (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f hf x)}
   have hD : Dense A := dense_cohenMacaulayAt_fiber f (f x₀)
-  have hO : IsOpen {x : X | f.IsCohenMacaulayAt hf x} := isOpen_setOf_isCohenMacaulayAt f
-  have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x₀)) := by
-    change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x₀)))
+  have hO : IsOpen {x : X | (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f hf x)} := isOpen_setOf_isCohenMacaulayAt f
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x₀)) := by
+    change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x₀)))
     infer_instance
   let : JacobsonSpace (f.fiber (f x₀)) :=
-    LocallyOfFiniteType.jacobsonSpace (f.fiberToSpecResidueField (f x₀))
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (f.fiberToSpecResidueField (f x₀))
   let : Nonempty (f.fiber (f x₀)) := ⟨f.asFiber x₀⟩
   obtain ⟨y, hyA, hyclosed⟩ := nonempty_inter_closedPoints hD.nonempty
     (hO.preimage (f.fiberι (f x₀)).continuous).isLocallyClosed
@@ -113,7 +115,7 @@ theorem exists_flat_locallyQuasiFinite_factorization_through_of_hasQuasiFiniteSl
     change (f.fiberι (f x₀) ≫ f) y = f x₀
     rw [f.fiber_fac]
     simp
-  have hCM : f.IsCohenMacaulayAt hf x := hyA
+  have hCM : (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulayAt f hf x) := hyA
   have hsets : f ⁻¹' {f x₀} = f ⁻¹' {f x} := by
     ext t
     simp [hfx]
@@ -134,3 +136,4 @@ theorem exists_flat_locallyQuasiFinite_factorization_through_of_hasQuasiFiniteSl
 end AlgebraicGeometry
 
 end
+end Stacks

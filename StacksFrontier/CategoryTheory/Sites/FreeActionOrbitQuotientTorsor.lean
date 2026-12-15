@@ -77,15 +77,17 @@ statement about the site and the quotient alone.
 * [Stacks Project, Tag 071S](https://stacks.math.columbia.edu/tag/071S)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
-variable {C : Type u} [Category.{v} C] {W : C} {G : Type w} [Group G]
+variable {C : Type u} [CategoryTheory.Category.{v} C] {W : C} {G : Type w} [Group G]
 
 /-! ### Free actions on an object of a site -/
 
@@ -96,98 +98,98 @@ that the empty sieve does not cover.
 The escape is necessary: a sheaf has exactly one section over an object covered by the empty
 sieve, so over such an object every group element fixes every morphism into `W`, and freeness
 without the escape would force `G` to be trivial. -/
-def ActsFreelyOnObject (act : G →* Aut W) (J : GrothendieckTopology C) : Prop :=
-  ∀ ⦃V : C⦄ (φ : V ⟶ W) (g : G), φ ≫ (act g).asIso.hom = φ → (⊥ : Sieve V) ∈ J V ∨ g = 1
+def ActsFreelyOnObject (act : G →* CategoryTheory.Aut W) (J : CategoryTheory.GrothendieckTopology C) : Prop :=
+  ∀ ⦃V : C⦄ (φ : V ⟶ W) (g : G), φ ≫ (act g).asIso.hom = φ → (⊥ : CategoryTheory.Sieve V) ∈ J V ∨ g = 1
 
 /-! ### The presheaf of orbits -/
 
 /-- Two morphisms into `W` lie in the same orbit when a group element carries the first to the
 second. -/
-def actOrbitSetoid (act : G →* Aut W) (V : C) : Setoid (V ⟶ W) where
+def actOrbitSetoid (act : G →* CategoryTheory.Aut W) (V : C) : Setoid (V ⟶ W) where
   r φ ψ := ∃ g : G, φ ≫ (act g).asIso.hom = ψ
   iseqv :=
-    { refl := fun φ => ⟨1, by rw [act_hom_one, Category.comp_id]⟩
+    { refl := fun φ => ⟨1, by rw [act_hom_one, CategoryTheory.Category.comp_id]⟩
       symm := by
         rintro φ ψ ⟨g, rfl⟩
         refine ⟨g⁻¹, ?_⟩
-        rw [Category.assoc, ← act_hom_mul, inv_mul_cancel, act_hom_one, Category.comp_id]
+        rw [CategoryTheory.Category.assoc, ← act_hom_mul, inv_mul_cancel, act_hom_one, CategoryTheory.Category.comp_id]
       trans := by
         rintro φ ψ ρ ⟨g, rfl⟩ ⟨g', rfl⟩
-        exact ⟨g' * g, by rw [act_hom_mul, Category.assoc]⟩ }
+        exact ⟨g' * g, by rw [act_hom_mul, CategoryTheory.Category.assoc]⟩ }
 
 /-- The map on orbit sets induced by precomposition with a morphism of the site. -/
-def actOrbitMap (act : G →* Aut W) {V V' : C} (f : V' ⟶ V) :
+def actOrbitMap (act : G →* CategoryTheory.Aut W) {V V' : C} (f : V' ⟶ V) :
     _root_.Quotient (actOrbitSetoid act V) → _root_.Quotient (actOrbitSetoid act V') :=
   _root_.Quotient.map (fun φ => f ≫ φ) (by
     rintro φ ψ ⟨g, rfl⟩
-    exact ⟨g, Category.assoc _ _ _⟩)
+    exact ⟨g, CategoryTheory.Category.assoc _ _ _⟩)
 
 /-- **The presheaf of orbits of the morphisms into `W`**: its value at `V` is the set of
 morphisms `V ⟶ W` modulo the action of `G`, and its sheafification is the quotient `W/G`. -/
-def actOrbitPresheaf (W : C) (act : G →* Aut W) : Cᵒᵖ ⥤ Type v where
+def actOrbitPresheaf (W : C) (act : G →* CategoryTheory.Aut W) : Cᵒᵖ ⥤ Type v where
   obj V := _root_.Quotient (actOrbitSetoid act V.unop)
   map f := ↾(actOrbitMap act f.unop)
   map_id V := by
-    apply ConcreteCategory.hom_ext
+    apply CategoryTheory.ConcreteCategory.hom_ext
     intro x
     induction x using _root_.Quotient.inductionOn with
-    | _ φ => exact congrArg (_root_.Quotient.mk _) (Category.id_comp φ)
+    | _ φ => exact congrArg (_root_.Quotient.mk _) (CategoryTheory.Category.id_comp φ)
   map_comp f g := by
-    apply ConcreteCategory.hom_ext
+    apply CategoryTheory.ConcreteCategory.hom_ext
     intro x
     induction x using _root_.Quotient.inductionOn with
-    | _ φ => exact congrArg (_root_.Quotient.mk _) (Category.assoc _ _ _)
+    | _ φ => exact congrArg (_root_.Quotient.mk _) (CategoryTheory.Category.assoc _ _ _)
 
 /-- The orbit of a morphism into `W`, as a section of the presheaf of orbits. -/
-def actOrbitClass (act : G →* Aut W) {V : C} (φ : V ⟶ W) :
+def actOrbitClass (act : G →* CategoryTheory.Aut W) {V : C} (φ : V ⟶ W) :
     (actOrbitPresheaf W act).obj (op V) :=
   _root_.Quotient.mk _ φ
 
 /-- Two morphisms into `W` have the same orbit if and only if a group element carries the first to
 the second. -/
-theorem actOrbitClass_eq_iff (act : G →* Aut W) {V : C} (φ ψ : V ⟶ W) :
+theorem actOrbitClass_eq_iff (act : G →* CategoryTheory.Aut W) {V : C} (φ ψ : V ⟶ W) :
     actOrbitClass act φ = actOrbitClass act ψ ↔ ∃ g : G, φ ≫ (act g).asIso.hom = ψ :=
   ⟨fun h => _root_.Quotient.exact h, fun h => _root_.Quotient.sound h⟩
 
 /-- Restricting the orbit of `φ` along `f` gives the orbit of `f ≫ φ`. -/
 @[simp]
-theorem actOrbitPresheaf_map_actOrbitClass (act : G →* Aut W) {V V' : C} (f : V' ⟶ V)
+theorem actOrbitPresheaf_map_actOrbitClass (act : G →* CategoryTheory.Aut W) {V V' : C} (f : V' ⟶ V)
     (φ : V ⟶ W) :
     (actOrbitPresheaf W act).map f.op (actOrbitClass act φ) = actOrbitClass act (f ≫ φ) :=
   rfl
 
 /-- Every section of the presheaf of orbits is the orbit of a morphism into `W`. -/
-theorem exists_actOrbitClass_eq (act : G →* Aut W) {V : C}
+theorem exists_actOrbitClass_eq (act : G →* CategoryTheory.Aut W) {V : C}
     (x : (actOrbitPresheaf W act).obj (op V)) : ∃ φ : V ⟶ W, actOrbitClass act φ = x :=
   x.exists_rep
 
 /-- The projection of `Hom(-, W)` onto the presheaf of orbits. -/
-def actOrbitProjection (W : C) (act : G →* Aut W) : yoneda.obj W ⟶ actOrbitPresheaf W act where
+def actOrbitProjection (W : C) (act : G →* CategoryTheory.Aut W) : CategoryTheory.yoneda.obj W ⟶ actOrbitPresheaf W act where
   app _ := ↾(fun φ => _root_.Quotient.mk _ φ)
   naturality _ _ _ := rfl
 
 /-- The projection onto the presheaf of orbits sends a morphism to its orbit. -/
 @[simp]
-theorem actOrbitProjection_app (act : G →* Aut W) {V : C} (φ : V ⟶ W) :
+theorem actOrbitProjection_app (act : G →* CategoryTheory.Aut W) {V : C} (φ : V ⟶ W) :
     (actOrbitProjection W act).app (op V) φ = actOrbitClass act φ :=
   rfl
 
 /-- The morphism from the presheaf of orbits of `W` to `Hom(-, T)` induced by a morphism
 `q : W ⟶ T` invariant under the action. -/
-def actOrbitDesc (act : G →* Aut W) {T : C} (q : W ⟶ T)
-    (hq : ∀ g : G, (act g).asIso.hom ≫ q = q) : actOrbitPresheaf W act ⟶ yoneda.obj T where
+def actOrbitDesc (act : G →* CategoryTheory.Aut W) {T : C} (q : W ⟶ T)
+    (hq : ∀ g : G, (act g).asIso.hom ≫ q = q) : actOrbitPresheaf W act ⟶ CategoryTheory.yoneda.obj T where
   app _ := ↾(_root_.Quotient.lift (fun φ => φ ≫ q) (by
     rintro φ ψ ⟨g, rfl⟩
-    rw [Category.assoc, hq]))
+    rw [CategoryTheory.Category.assoc, hq]))
   naturality _ _ f := by
-    apply ConcreteCategory.hom_ext
+    apply CategoryTheory.ConcreteCategory.hom_ext
     intro x
     induction x using _root_.Quotient.inductionOn with
-    | _ φ => exact Category.assoc f.unop φ q
+    | _ φ => exact CategoryTheory.Category.assoc f.unop φ q
 
 /-- The morphism induced by an invariant `q` sends the orbit of `φ` to `φ ≫ q`. -/
 @[simp]
-theorem actOrbitDesc_actOrbitClass (act : G →* Aut W) {T : C} (q : W ⟶ T)
+theorem actOrbitDesc_actOrbitClass (act : G →* CategoryTheory.Aut W) {T : C} (q : W ⟶ T)
     (hq : ∀ g : G, (act g).asIso.hom ≫ q = q) {V : C} (φ : V ⟶ W) :
     (actOrbitDesc act q hq).app (op V) (actOrbitClass act φ) = φ ≫ q :=
   rfl
@@ -201,28 +203,28 @@ by `T`.
 
 Local surjectivity says that `q` is surjective as a morphism of sheaves, and local injectivity
 that its kernel pair is the orbit relation. -/
-structure IsOrbitQuotient (act : G →* Aut W) (J : GrothendieckTopology C) {T : C} (q : W ⟶ T) :
+structure IsOrbitQuotient (act : G →* CategoryTheory.Aut W) (J : CategoryTheory.GrothendieckTopology C) {T : C} (q : W ⟶ T) :
     Prop where
   /-- The morphism is invariant under the action. -/
   comp_eq (g : G) : (act g).asIso.hom ≫ q = q
   /-- Every morphism into `T` lifts to `W`, locally on the source. -/
-  isLocallySurjective : Presheaf.IsLocallySurjective J (actOrbitDesc act q comp_eq)
+  isLocallySurjective : CategoryTheory.Presheaf.IsLocallySurjective J (actOrbitDesc act q comp_eq)
   /-- Two morphisms into `W` with the same composite to `T` are in the same orbit, locally on
   the source. -/
-  isLocallyInjective : Presheaf.IsLocallyInjective J (actOrbitDesc act q comp_eq)
+  isLocallyInjective : CategoryTheory.Presheaf.IsLocallyInjective J (actOrbitDesc act q comp_eq)
 
 /-! ### The quotient condition as an identification of sheaves -/
 
 section Sheafification
 
-variable {act : G →* Aut W} {J : GrothendieckTopology C} [HasWeakSheafify J (Type v)]
+variable {act : G →* CategoryTheory.Aut W} {J : CategoryTheory.GrothendieckTopology C} [CategoryTheory.HasWeakSheafify J (Type v)]
   [J.WEqualsLocallyBijective (Type v)] {T : C} {q : W ⟶ T}
 
 /-- **If the quotient sheaf `W/G` is the sheaf represented by `T` then `q` exhibits `T` as the
 quotient `W/G`.** The hypothesis is that sheafification carries the comparison morphism from the
 presheaf of orbits to an isomorphism, which is exactly the identification of `W/G` with `T`. -/
 theorem isOrbitQuotient_of_isIso_presheafToSheaf_map (hq : ∀ g : G, (act g).asIso.hom ≫ q = q)
-    (h : IsIso ((presheafToSheaf J (Type v)).map (actOrbitDesc act q hq))) :
+    (h : CategoryTheory.IsIso ((CategoryTheory.presheafToSheaf J (Type v)).map (actOrbitDesc act q hq))) :
     IsOrbitQuotient act J q where
   comp_eq := hq
   isLocallySurjective := ((J.W_iff _).mpr h).isLocallySurjective
@@ -232,7 +234,7 @@ theorem isOrbitQuotient_of_isIso_presheafToSheaf_map (hq : ∀ g : G, (act g).as
 comparison morphism from the presheaf of orbits to an isomorphism: the quotient sheaf `W/G` is
 the sheaf represented by `T`. -/
 theorem IsOrbitQuotient.isIso_presheafToSheaf_map (hq : IsOrbitQuotient act J q) :
-    IsIso ((presheafToSheaf J (Type v)).map (actOrbitDesc act q hq.comp_eq)) :=
+    CategoryTheory.IsIso ((CategoryTheory.presheafToSheaf J (Type v)).map (actOrbitDesc act q hq.comp_eq)) :=
   (J.W_iff _).mp ((J.W_iff_isLocallyBijective _).mpr
     ⟨hq.isLocallyInjective, hq.isLocallySurjective⟩)
 
@@ -240,7 +242,7 @@ end Sheafification
 
 namespace IsOrbitQuotient
 
-variable {act : G →* Aut W} {J : GrothendieckTopology C} {T : C} {q : W ⟶ T}
+variable {act : G →* CategoryTheory.Aut W} {J : CategoryTheory.GrothendieckTopology C} {T : C} {q : W ⟶ T}
   (hq : IsOrbitQuotient act J q) (hT : IsTerminal T)
 
 include hq hT
@@ -250,7 +252,7 @@ object: every object maps to the final object, and that morphism lifts to `W` lo
 theorem splittingSieve_mem (V : C) : splittingSieve W V ∈ J V := by
   have := hq.isLocallySurjective
   refine J.superset_covering ?_
-    (Presheaf.imageSieve_mem J (actOrbitDesc act q hq.comp_eq) (U := op V) (hT.from V))
+    (CategoryTheory.Presheaf.imageSieve_mem J (actOrbitDesc act q hq.comp_eq) (U := op V) (hT.from V))
   rintro V' f ⟨x, -⟩
   obtain ⟨φ, -⟩ := exists_actOrbitClass_eq act x
   exact ⟨φ⟩
@@ -260,11 +262,11 @@ theorem splittingSieve_mem (V : C) : splittingSieve W V ∈ J V := by
 their orbits agree locally. -/
 theorem translationSieve_mem {V : C} (φ ψ : V ⟶ W) : translationSieve act φ ψ ∈ J V := by
   have := hq.isLocallyInjective
-  refine J.superset_covering ?_ (Presheaf.equalizerSieve_mem J
+  refine J.superset_covering ?_ (CategoryTheory.Presheaf.equalizerSieve_mem J
     (actOrbitDesc act q hq.comp_eq) (actOrbitClass act φ) (actOrbitClass act ψ) (hT.hom_ext _ _))
   intro V' f hf
   obtain ⟨g, hg⟩ := (actOrbitClass_eq_iff act (f ≫ φ) (f ≫ ψ)).mp hf
-  exact ⟨g, by rw [← hg, Category.assoc]⟩
+  exact ⟨g, by rw [← hg, CategoryTheory.Category.assoc]⟩
 
 /-- **A free action whose quotient is the final object makes its object a torsor over the final
 object.** This is the first sentence of the proof of Stacks 0727: the quotient morphism of a
@@ -285,21 +287,21 @@ morphisms into `W` can be translates of each other by different group elements o
 pieces. -/
 theorem exists_sieve_existsUnique_comp_act (hfree : ActsFreelyOnObject act J) {V : C}
     (φ ψ : V ⟶ W) :
-    ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃V' : C⦄ (f : V' ⟶ V), S f → (⊥ : Sieve V') ∉ J V' →
+    ∃ S : CategoryTheory.Sieve V, S ∈ J V ∧ ∀ ⦃V' : C⦄ (f : V' ⟶ V), S f → (⊥ : CategoryTheory.Sieve V') ∉ J V' →
       ∃! g : G, f ≫ φ ≫ (act g).asIso.hom = f ≫ ψ := by
   refine ⟨translationSieve act φ ψ, hq.translationSieve_mem hT φ ψ, ?_⟩
   rintro V' f ⟨g, hg⟩ hV'
   refine ⟨g, hg.symm, fun g' hg' => ?_⟩
   refine (hq.isTorsorObject hT hfree).injective_comp_act (f ≫ φ) hV' ?_
   change (f ≫ φ) ≫ (act g').asIso.hom = (f ≫ φ) ≫ (act g).asIso.hom
-  rw [Category.assoc, Category.assoc, hg', ← hg]
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, hg', ← hg]
 
 end IsOrbitQuotient
 
 /-- **A torsor over a final object has that final object as its quotient.** The two local
 conditions on the comparison morphism from the presheaf of orbits are the two covering clauses
 of the torsor property; freeness is not used, and is not implied. -/
-theorem IsTorsorObject.isOrbitQuotient {act : G →* Aut W} {J : GrothendieckTopology C}
+theorem IsTorsorObject.isOrbitQuotient {act : G →* CategoryTheory.Aut W} {J : CategoryTheory.GrothendieckTopology C}
     (h : IsTorsorObject act J) {T : C} (hT : IsTerminal T) :
     IsOrbitQuotient act J (hT.from W) where
   comp_eq _ := hT.hom_ext _ _
@@ -316,8 +318,9 @@ theorem IsTorsorObject.isOrbitQuotient {act : G →* Aut W} {J : GrothendieckTop
     obtain ⟨ψ, rfl⟩ := exists_actOrbitClass_eq act y
     refine J.superset_covering ?_ (h.translationSieve_mem φ ψ)
     rintro V' f ⟨g, hg⟩
-    exact (actOrbitClass_eq_iff act (f ≫ φ) (f ≫ ψ)).mpr ⟨g, by rw [Category.assoc, ← hg]⟩
+    exact (actOrbitClass_eq_iff act (f ≫ φ) (f ≫ ψ)).mpr ⟨g, by rw [CategoryTheory.Category.assoc, ← hg]⟩
 
 end CategoryTheory
 
 end
+end Stacks

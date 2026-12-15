@@ -12,10 +12,11 @@ public import StacksFrontier.Homology.DerivedCategory.InverseSystem.Limits.Pseud
   derived complete.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory Limits Opposite
+open scoped _root_.TensorProduct
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -29,7 +30,7 @@ attribute [local instance] extendScalarsGeneral_additive
 
 section AdicallyComplete
 
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 open scoped ModuleCat.Algebra
 
 
@@ -81,7 +82,7 @@ public theorem ker_factor_pow_eq_bot {A : Type u} [CommRing A]
 
 /-- A nilpotent ideal is locally nilpotent. -/
 public theorem isLocallyNilpotent_of_isNilpotent {A : Type u} [CommRing A]
-    (I : Ideal A) (hI : IsNilpotent I) : I.IsLocallyNilpotent := by
+    (I : Ideal A) (hI : IsNilpotent I) : (Stacks.Ideal.IsLocallyNilpotent I) := by
   obtain ⟨n, hn⟩ := hI
   intro x hx
   refine ⟨n, ?_⟩
@@ -203,7 +204,7 @@ private theorem isDerivedComplete_of_milnor {A : Type u} [CommRing A]
       (Pi.lift fun n : ℕ ↦ Pi.π D n - Pi.π D (n + 1) ≫ t n) δ ∈
         distTriang (DerivedCategory (ModuleCat.{max u v} A)))
     (hzero : ∀ f ∈ I, ∀ n : ℕ, ∃ e : ℕ, f ^ e • 𝟙 (D n) = 0) :
-    _root_.IsDerivedComplete I K := by
+    IsDerivedComplete I K := by
   intro f hf
   have hterm : ∀ n, IsIso (shiftSubMul (D n) f) := fun n ↦
     let ⟨e, he⟩ := hzero f hf n
@@ -281,7 +282,7 @@ public theorem derivedLimit_isPseudoCoherent_isDerivedComplete_and_baseChange_is
       (p : K ⟶ ∏ᶜ X) (δ : ∏ᶜ X ⟶ K⟦(1 : ℤ)⟧),
       Triangle.mk p (Pi.lift fun n : ℕ ↦ Pi.π X n - Pi.π X (n + 1) ≫ t n) δ ∈
           distTriang (DerivedCategory (ModuleCat.{max u v} A)) →
-        PseudoCoherence.IsPseudoCoherent K ∧ _root_.IsDerivedComplete I K ∧
+        PseudoCoherence.IsPseudoCoherent K ∧ IsDerivedComplete I K ∧
           ∀ n : ℕ, IsIso (derivedBaseChangeComparison
             (a n) (p ≫ Pi.π X n)) := by
   let : HasExactLimitsOfShape (Discrete ℕ) (ModuleCat.{max u v} A) :=
@@ -328,3 +329,4 @@ end AdicallyComplete
 end StacksDraft.DerivedInverseLimit
 
 end
+end Stacks

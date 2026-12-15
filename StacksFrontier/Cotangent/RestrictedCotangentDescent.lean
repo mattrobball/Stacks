@@ -93,14 +93,16 @@ statement of the naturality square is restated by a single `show` before any `rw
 * [Stacks Project, Tag 08SC](https://stacks.math.columbia.edu/tag/08SC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### The comparison of the two resolutions, as a map of simplicial modules -/
 
@@ -145,7 +147,7 @@ comparison.** This is the one place the two definitionally equal spellings of th
 complexes of `C`-modules are crossed. -/
 theorem restrictedCotangentComparison_eq :
     restrictedCotangentComparison A B C =
-      (extendedMooreFunctor (ModuleCat.{u} C)
+      (AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
         (restrictedCotangentComparisonSimplicial A B C) :=
   congrArg (fun φ => HomologicalComplex.extendMap φ (ComplexShape.embeddingUpIntLE (0 : ℤ)))
@@ -214,45 +216,45 @@ noncomputable def restrictedCotangentComplexShortComplexTopMap (f : C →ₐ[B] 
       (restrictedCotangentComplexShortComplex.{u, u} A B C').map
         ((ModuleCat.restrictScalars f.toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)) where
-  τ₁ := extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+  τ₁ := AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
     (ComplexShape.embeddingUpIntLE (0 : ℤ)) (restrictedCotangentShortComplexTopMap f).τ₁
-  τ₂ := extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+  τ₂ := AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
     (ComplexShape.embeddingUpIntLE (0 : ℤ)) (restrictedCotangentShortComplexTopMap f).τ₂
-  τ₃ := extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+  τ₃ := AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
     (ComplexShape.embeddingUpIntLE (0 : ℤ)) (restrictedCotangentShortComplexTopMap f).τ₃
   comm₁₂ := by
-    change extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+    change AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (restrictedCotangentShortComplexTopMap f).τ₁ ≫
         ((ModuleCat.restrictScalars f.toRingHom).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-          ((extendedMooreFunctor (ModuleCat.{u} C')
+          ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C')
               (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
             (restrictedCotangentShortComplex.{u, u} A B C').f) =
-      (extendedMooreFunctor (ModuleCat.{u} C)
+      (AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C)
             (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
           (restrictedCotangentShortComplex.{u, u} A B C).f ≫
-        extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+        AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (restrictedCotangentShortComplexTopMap f).τ₂
-    rw [← extendMooreMap_comp_right, ← extendMooreMap_comp_left]
+    rw [← AlgebraicTopology.extendMooreMap_comp_right, ← AlgebraicTopology.extendMooreMap_comp_left]
     exact congrArg _ (restrictedCotangentShortComplexTopMap f).comm₁₂
   comm₂₃ := by
-    change extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+    change AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (restrictedCotangentShortComplexTopMap f).τ₂ ≫
         ((ModuleCat.restrictScalars f.toRingHom).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-          ((extendedMooreFunctor (ModuleCat.{u} C')
+          ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C')
               (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
             (restrictedCotangentShortComplex.{u, u} A B C').g) =
-      (extendedMooreFunctor (ModuleCat.{u} C)
+      (AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C)
             (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
           (restrictedCotangentShortComplex.{u, u} A B C).g ≫
-        extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+        AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (restrictedCotangentShortComplexTopMap f).τ₃
-    rw [← extendMooreMap_comp_right, ← extendMooreMap_comp_left]
+    rw [← AlgebraicTopology.extendMooreMap_comp_right, ← AlgebraicTopology.extendMooreMap_comp_left]
     exact congrArg _ (restrictedCotangentShortComplexTopMap f).comm₂₃
 
 /-- **The adjoint morphism of short complexes of complexes of `C'`-modules.** -/
@@ -277,7 +279,7 @@ theorem restrictedCotangentComplexShortComplexTopAdjoint_τ₃ (f : C →ₐ[B] 
 theorem restrictedCotangentComplexShortComplexTopAdjoint_τ₂ (f : C →ₐ[B] C') :
     (restrictedCotangentComplexShortComplexTopAdjoint A B f).τ₂ =
       ((ModuleCat.extendScalars f.toRingHom).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+          (AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
             (ComplexShape.embeddingUpIntLE (0 : ℤ))
             (restrictedCotangentShortComplexTopMap f).τ₂) ≫
         ModuleCat.extendRestrictScalarsAdjCounitComplex f.toRingHom (ComplexShape.up ℤ)
@@ -336,68 +338,68 @@ theorem quasiIso_cotangentExtendScalars_restrictedTopSquare (f : C →ₐ[B] C')
   have h2 : QuasiIso (restrictedCotangentComplexShortComplexTopAdjoint A B f).τ₂ :=
     DifferentialGradedModule.quasiIso_τ₂_of_shortExact
       (restrictedCotangentComplexShortComplexTopAdjoint A B f) hS hT h1 h3
-  have hqC : QuasiIso ((extendedMooreFunctor (ModuleCat.{u} C)
+  have hqC : QuasiIso ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C)
       (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
         (restrictedCotangentComparisonSimplicial A B C)) := by
     rw [← restrictedCotangentComparison_eq]
     exact quasiIso_restrictedCotangentComparison A B C hB
-  have hqC' : QuasiIso ((extendedMooreFunctor (ModuleCat.{u} C')
+  have hqC' : QuasiIso ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C')
       (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
         (restrictedCotangentComparisonSimplicial A B C')) := by
     rw [← restrictedCotangentComparison_eq]
     exact quasiIso_restrictedCotangentComparison A B C' hB
   -- the naturality square, at the level of complexes
-  have hsq : (extendedMooreFunctor (ModuleCat.{u} C)
+  have hsq : (AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C)
             (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
           (restrictedCotangentComparisonSimplicial A B C) ≫
-        extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+        AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (restrictedCotangentShortComplexTopMap f).τ₂ =
-      extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+      AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (squareCotangentSimplicialMap.{u, u, u} (restrictedTopSquare.{u} (A := A) f)) ≫
         ((ModuleCat.restrictScalars f.toRingHom).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-          ((extendedMooreFunctor (ModuleCat.{u} C')
+          ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C')
               (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
             (restrictedCotangentComparisonSimplicial A B C')) :=
-    (extendMooreMap_comp_left (ModuleCat.restrictScalars f.toRingHom)
+    (AlgebraicTopology.extendMooreMap_comp_left (ModuleCat.restrictScalars f.toRingHom)
         (ComplexShape.embeddingUpIntLE (0 : ℤ))
         (restrictedCotangentComparisonSimplicial A B C)
         (restrictedCotangentShortComplexTopMap f).τ₂).symm.trans
-      ((congrArg (extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+      ((congrArg (AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
             (ComplexShape.embeddingUpIntLE (0 : ℤ)))
           (restrictedCotangentComparisonSimplicial_naturality f)).trans
-        (extendMooreMap_comp_right (ModuleCat.restrictScalars f.toRingHom)
+        (AlgebraicTopology.extendMooreMap_comp_right (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (squareCotangentSimplicialMap.{u, u, u} (restrictedTopSquare.{u} (A := A) f))
           (restrictedCotangentComparisonSimplicial A B C')))
   -- the same square after base change, with the counit folded in
   have hsq2 := ModuleCat.extendScalars_comp_counit_naturality f.toRingHom
     (ComplexShape.up ℤ)
-    ((extendedMooreFunctor (ModuleCat.{u} C)
+    ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C)
       (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
         (restrictedCotangentComparisonSimplicial A B C))
-    (extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+    (AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
       (ComplexShape.embeddingUpIntLE (0 : ℤ))
       (restrictedCotangentShortComplexTopMap f).τ₂)
-    (extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+    (AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
       (ComplexShape.embeddingUpIntLE (0 : ℤ))
       (squareCotangentSimplicialMap.{u, u, u} (restrictedTopSquare.{u} (A := A) f)))
-    ((extendedMooreFunctor (ModuleCat.{u} C')
+    ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C')
       (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
         (restrictedCotangentComparisonSimplicial A B C')) hsq
   have : (ModuleCat.extendScalars.{u, u, u} f.toRingHom).PreservesHomology :=
     extendScalars_preservesHomology_of_flat.{u, u} f.toRingHom hflat
   have h2' : QuasiIso (((ModuleCat.extendScalars f.toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).map
-        (extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+        (AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (restrictedCotangentShortComplexTopMap f).τ₂) ≫
       ModuleCat.extendRestrictScalarsAdjCounitComplex f.toRingHom (ComplexShape.up ℤ)
         (restrictedCotangentComplex.{u, u} A B C')) := h2
   have hqL := HomologicalComplex.quasiIso_map_of_preservesHomology
-    ((extendedMooreFunctor (ModuleCat.{u} C)
+    ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C)
       (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
         (restrictedCotangentComparisonSimplicial A B C))
     (ModuleCat.extendScalars f.toRingHom)
@@ -405,12 +407,12 @@ theorem quasiIso_cotangentExtendScalars_restrictedTopSquare (f : C →ₐ[B] C')
     (quasiIso_comp _ _ (hφ := hqL) (hφ' := h2'))
   have hfin : QuasiIso (((ModuleCat.extendScalars f.toRingHom).mapHomologicalComplex
           (ComplexShape.up ℤ)).map
-        (extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
+        (AlgebraicTopology.extendMooreMap (ModuleCat.restrictScalars f.toRingHom)
           (ComplexShape.embeddingUpIntLE (0 : ℤ))
           (squareCotangentSimplicialMap.{u, u, u} (restrictedTopSquare.{u} (A := A) f))) ≫
       ModuleCat.extendRestrictScalarsAdjCounitComplex f.toRingHom (ComplexShape.up ℤ)
         (cotangentComplex.{u, u} A (restrictedBase A B C'))) :=
-    quasiIso_of_comp_right _ ((extendedMooreFunctor (ModuleCat.{u} C')
+    quasiIso_of_comp_right _ ((AlgebraicTopology.extendedMooreFunctor (ModuleCat.{u} C')
       (ComplexShape.embeddingUpIntLE (0 : ℤ))).map
         (restrictedCotangentComparisonSimplicial A B C')) (hφ := hqC') (hφφ' := hcomp)
   exact HomologicalComplex.quasiIso_of_eq
@@ -426,3 +428,4 @@ end Descent
 end CommAlgCat
 
 end
+end Stacks

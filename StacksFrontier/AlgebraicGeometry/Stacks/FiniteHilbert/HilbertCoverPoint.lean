@@ -42,13 +42,15 @@ the base change `W ×_U T ⟶ T` of `c`.
 * [Stacks Project, Tag 05WC](https://stacks.math.columbia.edu/tag/05WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section Pullback
 
@@ -70,7 +72,7 @@ theorem isPullback_liftPullbackSnd (c : X ⟶ Z) (a : Y₁ ⟶ Y₂) (b : Y₂ �
 
 end Pullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
   {W U : BigFppfOver B S hS} (c : W ⟶ U)
   (hc : Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map c) d)
 
@@ -78,7 +80,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
 an object `T ⟶ U` of the slice of the big fppf site of `S` at `U`. -/
 noncomputable def finiteCoverPointObj (A : Over U) : FiniteCover B S hS d where
   U := A.left
-  Z := pullback c A.hom
+  Z := Limits.pullback c A.hom
   q := pullback.snd c A.hom
   finiteLocallyFree :=
     letI : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
@@ -203,3 +205,4 @@ theorem finiteCoverPointHom_hom :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

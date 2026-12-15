@@ -24,15 +24,17 @@ change-of-topology morphism `ε_X` to the big étale site vanish.
   `R^p ε_{X,*}(a_X^*𝓕) = 0` for `p > 0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
 
 /-- **Global presentations travel along `a_X^*`**: if an `𝒪_X`-module `𝓕` has a global
 presentation over an object `W` of the spaces-étale site of `X`, then its pullback to
@@ -40,9 +42,9 @@ presentation over an object `W` of the spaces-étale site of `X`, then its pullb
 theorem hasGlobalPresentation_over_pullback
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    (W : Space.SpacesEtale T.schemeSite S T.scheme_mem X) (hF : (F.over W).HasGlobalPresentation) :
-    (((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F).over
-      ((Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).obj W)).HasGlobalPresentation :=
+    (W : Space.SpacesEtale T.schemeSite S T.scheme_mem X) (hF : (SheafOfModules.HasGlobalPresentation (F.over W))) :
+    (SheafOfModules.HasGlobalPresentation (((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F).over
+      ((Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).obj W))) :=
   Stacks.Sheaves.LocalizedPullback.hasGlobalPresentation_over_pullbackTopos
     (fppfToSpacesEtaleRingedSiteHom T X) W hF
 
@@ -53,14 +55,14 @@ def presentedAffinePresieve
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
     (V : Space.SpacesEtale T.schemeSite S T.scheme_mem X) : Presieve V :=
   fun W _ ↦ Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X W ∧
-    (F.over W).HasGlobalPresentation
+    (SheafOfModules.HasGlobalPresentation (F.over W))
 
 /-- **A quasi-coherent module is presented over a covering family of affine objects** of every
 object of the spaces-étale site. -/
 theorem generate_presentedAffinePresieve_mem
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [hF : F.IsQuasicoherentOnSite] (V : Space.SpacesEtale T.schemeSite S T.scheme_mem X) :
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)] (V : Space.SpacesEtale T.schemeSite S T.scheme_mem X) :
     Sieve.generate (presentedAffinePresieve F V) ∈
       Space.SpacesEtale.topology T.schemeSite S T.scheme_mem X V := by
   obtain ⟨I, Vi, fi, hcov, hpres⟩ := hF.locally_hasGlobalPresentation V
@@ -92,7 +94,7 @@ attribute [local instance] hasExt_bigFppfSpaceOver in
 theorem isZero_rightDerived_pushforward_pullback
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] (p : ℕ) (hp : 0 < p) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (p : ℕ) (hp : 0 < p) :
     IsZero
       ((((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos).rightDerived
         p).obj
@@ -122,7 +124,7 @@ def epsilonPresentedAffinePresieve
     (V : Over (etaleSpace T E h X)) : Presieve V :=
   fun W _ ↦ BigFppfSpaceOver.IsAffineSchemeOver T X
       ((fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.u.obj W) ∧
-    ∃ Y : Space.SpacesEtale T.schemeSite S T.scheme_mem X, (F.over Y).HasGlobalPresentation ∧
+    ∃ Y : Space.SpacesEtale T.schemeSite S T.scheme_mem X, (SheafOfModules.HasGlobalPresentation (F.over Y)) ∧
       Nonempty ((fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.u.obj W ⟶
         (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem X).obj Y)
 
@@ -131,7 +133,7 @@ of every object of the big étale site of `X`. -/
 theorem generate_epsilonPresentedAffinePresieve_mem
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [hF : F.IsQuasicoherentOnSite] (V : Over (etaleSpace T E h X)) :
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)] (V : Over (etaleSpace T E h X)) :
     Sieve.generate (epsilonPresentedAffinePresieve E h F V) ∈
       E.bigEtaleTopology (etaleSpace T E h X) V := by
   have hcp := CoverPreserving.of_isContinuous
@@ -174,7 +176,7 @@ attribute [local instance] hasExt_bigFppfSpaceOver in
 theorem isZero_rightDerived_fppfToBigEtale_pushforward_pullback
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] (p : ℕ) (hp : 0 < p) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (p : ℕ) (hp : 0 < p) :
     IsZero ((((fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos).rightDerived
       p).obj ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F)) := by
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hp.ne'
@@ -197,3 +199,4 @@ end Epsilon
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

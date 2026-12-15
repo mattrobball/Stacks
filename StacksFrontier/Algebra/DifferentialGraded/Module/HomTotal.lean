@@ -63,6 +63,7 @@ squares to one.
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedModule
 
 universe u
@@ -230,3 +231,4 @@ theorem homogeneousMapShiftEquiv_differential {L M : DifferentialGradedModule A}
           DifferentialGraded.gradedSign R n from by ac_rfl, gradedSign_mul_self, one_mul]]
 
 end DifferentialGradedModule
+end Stacks

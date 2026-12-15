@@ -35,7 +35,8 @@ vertical) and the diagonal `CategoryTheory.TwoFibreProductOver.diagonal`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -306,7 +307,7 @@ noncomputable def isEquivalenceOverToDiagonalFibreProductOver (hF : F ⋙ p' = p
 The source also assumes `p'` fibred; neither part uses it. -/
 @[stacks 034H]
 theorem isEquivalenceOver_toDiagonalFibreProductOver_and_isFibered (hp : p.IsFibered)
-    (hF : p.IsFibredOneMorphism p' F) :
+    (hF : (Functor.IsFibredOneMorphism p p' F)) :
     Nonempty (IsEquivalenceOver (RelativeInertia.π F ⋙ p)
       (diagonalFibreProductOverProj hF.comp_eq) (toDiagonalFibreProductOver hF.comp_eq)) ∧
       (RelativeInertia.π F ⋙ p).IsFibered :=
@@ -318,3 +319,4 @@ end OverC
 end RelativeInertia
 
 end CategoryTheory
+end Stacks

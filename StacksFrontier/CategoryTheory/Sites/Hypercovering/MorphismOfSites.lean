@@ -182,11 +182,11 @@ private noncomputable def evalCompIso {A : Type uA} [Category.{vA} A]
     (G := (FormalCoproduct.eval.{w} C A).obj F ⋙ G)
     (fun X => (PreservesCoproduct.iso G (fun i : X.I => F.obj (X.obj i))).symm) ?_).symm
   intro X Y f
-  change (Sigma.desc (fun i : X.I => G.map (F.map (f.φ i)) ≫
+  change (Limits.Sigma.desc (fun i : X.I => G.map (F.map (f.φ i)) ≫
       Sigma.ι (fun j : Y.I => G.obj (F.obj (Y.obj j))) (f.f i))) ≫
       sigmaComparison G (fun j : Y.I => F.obj (Y.obj j)) =
     sigmaComparison G (fun i : X.I => F.obj (X.obj i)) ≫
-      G.map (Sigma.desc (fun i : X.I => F.map (f.φ i) ≫
+      G.map (Limits.Sigma.desc (fun i : X.I => F.map (f.φ i) ≫
         Sigma.ι (fun j : Y.I => F.obj (Y.obj j)) (f.f i)))
   apply Sigma.hom_ext
   intro i
@@ -237,7 +237,7 @@ private noncomputable def associatedHomIso (V : C) :
   change _ = ((Sigma.ι _ (s.f PUnit.unit) ≫
     (FormalCoproduct.uliftYoneda.map f)).app (op V)) (ULift.up (s.φ PUnit.unit))
   change _ = ((Sigma.ι _ (s.f PUnit.unit) ≫
-    Sigma.desc (fun i : X.I => uliftYoneda.{w}.map (f.φ i) ≫
+    Limits.Sigma.desc (fun i : X.I => uliftYoneda.{w}.map (f.φ i) ≫
       Sigma.ι (fun j : Y.I => uliftYoneda.{w}.obj (Y.obj j)) (f.f i))).app (op V))
         (ULift.up (s.φ PUnit.unit))
   rw [Sigma.ι_comp_desc]
@@ -386,7 +386,7 @@ private lemma locallySurjective_higher_map
   let I := StructuredArrow m (SimplexCategory.Truncated.inclusion n).op
   let := finCategoryStructuredArrowInclusionOp n m
   let : NeZero n := ⟨by omega⟩
-  let : IsConnected I := Functor.Final.out m
+  let : CategoryTheory.IsConnected I := Functor.Final.out m
   let E := Type (max w vC vD uC uD)
   let : J.WEqualsLocallyBijective E :=
     wEqualsLocallyBijective_types.{max w vC vD uC uD} J

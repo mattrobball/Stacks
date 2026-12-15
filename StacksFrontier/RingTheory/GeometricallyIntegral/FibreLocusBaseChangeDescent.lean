@@ -124,14 +124,16 @@ injectivity route above needs only `Module.Flat K (K ⊗[A] T)`, which is immedi
 * [Stacks Project, Tag 05FT](https://stacks.math.columbia.edu/tag/05FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum
-open scoped TensorProduct
+open _root_.PrimeSpectrum
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ## Descent of the locus along a base extension injective on spectra -/
 
@@ -417,7 +419,7 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_of_co
       [Algebra D T] [Algebra.FiniteType D T] [Field F] [Algebra D F] [IsFractionRing D F]
       [(nilradical (F ⊗[D] T)).IsPrime],
       (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) ∈ geometricallyIrreducibleFibreLocus D T →
-      IsTranscendentalSeparable F (nilradical (F ⊗[D] T)).ResidueField →
+      _root_.Algebra.IsTranscendentalSeparable F (nilradical (F ⊗[D] T)).ResidueField →
         ∃ f : D, f ≠ 0 ∧ (basicOpen f : Set (PrimeSpectrum D)) ⊆
           geometricallyIrreducibleFibreLocus D T)
     {D T : Type u} [CommRing D] [IsDomain D] [CommRing T] [Algebra D T] [Algebra.FiniteType D T]
@@ -427,7 +429,7 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_of_co
     (hgen : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D) ∈ geometricallyIrreducibleFibreLocus D T)
     (hprime : (nilradical (F' ⊗[D'] (D' ⊗[D] T))).IsPrime)
     (hsep : letI := hprime
-      IsTranscendentalSeparable F' (nilradical (F' ⊗[D'] (D' ⊗[D] T))).ResidueField) :
+      _root_.Algebra.IsTranscendentalSeparable F' (nilradical (F' ⊗[D'] (D' ⊗[D] T))).ResidueField) :
     ∃ f : D, f ≠ 0 ∧ (basicOpen f : Set (PrimeSpectrum D)) ⊆
       geometricallyIrreducibleFibreLocus D T := by
   obtain ⟨q₀, hq₀⟩ := hhom.surjective (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum D)
@@ -454,3 +456,4 @@ theorem exists_ne_zero_basicOpen_subset_geometricallyIrreducibleFibreLocus_of_co
 end Algebra
 
 end
+end Stacks

@@ -70,9 +70,10 @@ isomorphism at the two sheaves `O'` and `O'^*`, and that is what is available.
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -156,7 +157,7 @@ variable {X Y : RingedSite.{u, u, u}}
 continuous, by Stacks 03CF clause (a). -/
 theorem isContinuous_overPost (f : RingedSite.Hom X Y) (V : Y.C) :
     (Over.post (X := V) f.u).IsContinuous (Y.J.over V) (X.J.over (f.u.obj V)) :=
-  (Functor.isMorphismOfSites_overPost_of_isMorphismOfSites Y.J X.J f.u V
+  (CategoryTheory.Functor.isMorphismOfSites_overPost_of_isMorphismOfSites Y.J X.J f.u V
     f.isMorphismOfSites).isContinuous
 
 attribute [local instance] isContinuous_overPost
@@ -184,3 +185,4 @@ theorem fSharpSet_localized :
 end AlgebraicGeometry.RingedSite.Hom
 
 end
+end Stacks

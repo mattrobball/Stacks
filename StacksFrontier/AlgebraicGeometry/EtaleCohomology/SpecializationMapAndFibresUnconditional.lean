@@ -39,10 +39,11 @@ on the small étale sites (Stacks 079P, 070K), so the square holds with nothing 
 * [Stacks Project, Tag 070K](https://stacks.math.columbia.edu/tag/070K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.EtaleCohomology
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme Stacks.EtaleCohomology
 
 universe u
 
@@ -76,3 +77,4 @@ theorem
 end AlgebraicGeometry
 
 end
+end Stacks

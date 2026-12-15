@@ -30,9 +30,11 @@ over the field `κ(p)`, hence artinian, hence of Krull dimension `0 = n - n`.
 * [Stacks Project, Tag 00PL](https://stacks.math.columbia.edu/tag/00PL), Definition 10.122.3
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebra.QuasiFinite A B]
 
@@ -48,8 +50,8 @@ every nonempty fibre `κ(p) ⊗_A B` is finite-dimensional over the field `κ(p)
 dimension `0 = n - n`. -/
 instance Presentation.instIsRelativeGlobalCompleteIntersectionOfQuasiFinite {n : ℕ}
     (P : Algebra.Presentation A B (Fin n) (Fin n)) :
-    P.IsRelativeGlobalCompleteIntersection :=
-  P.isRelativeGlobalCompleteIntersection_of_quasiFinite rfl
+    (IsRelativeGlobalCompleteIntersection P) :=
+  (Presentation.isRelativeGlobalCompleteIntersection_of_quasiFinite P rfl)
 
 /-- A quasi-finite `A`-algebra `B` admitting a presentation
 `B = A[x_1, …, x_n]/(f_1, …, f_n)` by as many relations as variables is a relative global
@@ -65,3 +67,4 @@ theorem isRelativeGlobalCompleteIntersection_of_quasiFinite {n : ℕ}
 end Algebra
 
 end
+end Stacks

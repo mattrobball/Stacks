@@ -32,9 +32,10 @@ is, with the cosimplicial structure of `D(•)`.
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Simplicial
+open _root_.CategoryTheory Simplicial
 
 universe u
 
@@ -190,3 +191,4 @@ end Crystalline
 end
 
 end
+end Stacks

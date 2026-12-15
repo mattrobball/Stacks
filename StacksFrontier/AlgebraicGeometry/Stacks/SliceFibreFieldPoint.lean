@@ -48,15 +48,17 @@ onto that name.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Swap
 
@@ -65,14 +67,14 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS) {𝒜 ℬ : AlgebraicStacks.{u, 
   (X Y A C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eX : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS p q).pt.val.val.p
-    (presheafOfCategories (X ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X ⋙ typeToCat)).p)
   (eY : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS q p).pt.val.val.p
-    (presheafOfCategories (Y ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Y ⋙ typeToCat)).p)
   (eA : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p
-    (presheafOfCategories (A ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (A ⋙ typeToCat)).p)
   (eC : StacksRepresentableCFG.EquivalenceOver ℬ.val.val.p
-    (presheafOfCategories (C ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (C ⋙ typeToCat)).p)
 
 /-- **Exchanging the legs of a cospan does not change the representing presheaf of its 2-fibre
 product.** Let `p : 𝒜 ⟶ 𝒳` and `q : ℬ ⟶ 𝒳` be 1-morphisms of algebraic stacks, let `X` represent
@@ -97,10 +99,10 @@ theorem exists_isIso_representingMap_twoFibreProductSquare_swap :
         representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS p q).pt.val
           𝒜.val X A eX eA (twoFibreProductSquareAlgebraicStacks B S hS p q).fst.hom :=
   exists_isIso_representingMap_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         p.hom q.hom))
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       q.hom p.hom)
     X Y C A eX eY eC eA
 
@@ -110,7 +112,7 @@ section Fibre
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   {r : ℕ}
   (c : Fin r → (SheafOfModules.unit (Space.structureRingSheaf B S hS ⟨U, hU⟩)).sections)
@@ -123,11 +125,11 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (FV : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFV : IsAlgebraicSpace B S hS FV)
   (eFV : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 V.toFunctor hV.1 k hk toBase fV g).val.val.p
-    (presheafOfCategories (FV ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (FV ⋙ typeToCat)).p)
   (Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 Z.toFunctor hZsp k hk toBase fZ g).val.val.p
-    (presheafOfCategories (Q ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
 
 variable (W : Subfunctor FV)
   (hW : W = Space.vanishingSubfunctor B S hS ⟨FV, hFV⟩
@@ -211,20 +213,20 @@ theorem exists_iso_vanishingSubfunctor_fibreOverFieldPoint_zeroLocusOnOpen :
   obtain ⟨mP, hmP, hmP1, hmP2⟩ := exists_isIso_representingMap_twoFibreProductSquare_swap
     B S hS 𝒳 fV g FV P V.toFunctor (yoneda.obj (fieldPointObject B S hS k hk toBase))
     eFV eP (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
   obtain ⟨n, hn, hn1, hn2⟩ := exists_isIso_representingMap_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (algebraicSpaceStackMap.{u, w} B S hS hZsp hV.1 Z.ι ≫ fV).hom g.hom))
-    (Bicategory.isTwoFibreProduct_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (twoFibreProductSquareAlgebraicStacks B S hS g
         (algebraicSpaceStackMap.{u, w} B S hS hZsp hV.1 Z.ι ≫ fV))
       (isTwoFibreProduct_restrictionSquare.{u, w} B S hS 𝒳 V.toFunctor Z.toFunctor hV.1 hZsp Z.ι
         fV (schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase)) g)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
         (algebraicSpaceStackMap.{u, w} B S hS hZsp hV.1 Z.ι ≫ fV).hom))
     Q Q' (yoneda.obj (fieldPointObject B S hS k hk toBase)) Z.toFunctor eQ eQ'
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
   have := hmP
   have := hn
@@ -232,7 +234,7 @@ theorem exists_iso_vanishingSubfunctor_fibreOverFieldPoint_zeroLocusOnOpen :
         (twoFibreProductSquareAlgebraicStacks B S hS g fV).pt.val
         (schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase)).val P
         (yoneda.obj (fieldPointObject B S hS k hk toBase)) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (twoFibreProductSquareAlgebraicStacks B S hS g fV).fst.hom =
       fibreSpaceStructureMorphism B S hS 𝒳 V.toFunctor hV.1 k hk toBase fV g FV eFV := hmP1
   have hfinal : IsPullback
@@ -250,8 +252,8 @@ theorem exists_iso_vanishingSubfunctor_fibreOverFieldPoint_zeroLocusOnOpen :
       (by rw [Iso.refl_hom, Category.comp_id]; exact hn2)
       (by rw [Iso.refl_hom, Category.comp_id]; exact hmP2) (by simp)
   refine ⟨IsPullback.isoIsPullback _ _ hfinal
-    (Subfunctor.isPullback_preimage _ Z).flip, ?_, ?_⟩
-  · rw [(Subfunctor.isPullback_preimage
+    (CategoryTheory.Subfunctor.isPullback_preimage _ Z).flip, ?_, ?_⟩
+  · rw [(CategoryTheory.Subfunctor.isPullback_preimage
       (fibreSpaceProjection B S hS 𝒳 V.toFunctor hV.1 k hk toBase fV g FV eFV) Z).flip.w,
       ← Category.assoc, IsPullback.isoIsPullback_hom_snd]
   · rw [← Category.assoc, IsPullback.isoIsPullback_hom_fst, ← hmP1']
@@ -259,7 +261,7 @@ theorem exists_iso_vanishingSubfunctor_fibreOverFieldPoint_zeroLocusOnOpen :
     rw [← representingMap_restrictionSquare_fst.{u, w} B S hS 𝒳 V.toFunctor Z.toFunctor hV.1 hZsp
       Z.ι fV (schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase)) g P Q' eP
       (yoneda.obj (fieldPointObject B S hS k hk toBase))
-      (PresheafOfCategories.sliceElementsEquivalenceOver _) eQ']
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _) eQ']
     exact hn1
 
 end Fibre
@@ -267,3 +269,4 @@ end Fibre
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

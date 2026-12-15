@@ -61,17 +61,19 @@ Stacks 060V (`AlgebraicGeometry.Space.finitePresentationOnSiteDescendsAlongFpqcC
 * [Stacks Project, Tag 060V](https://stacks.math.columbia.edu/tag/060V)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotientSituation
 
@@ -130,7 +132,7 @@ theorem exists_mem_quotients_quotientPullback_eq
       exact (quotientRestrictOver_comp hc hk₀ _ hσ rfl D.F (K i)).symm.trans
         (e.trans (quotientRestrictOver_comp hc hk₁ _ hσ (h₁ i j) D.F (K j)))
   refine ⟨K₀, ⟨hK₀, ?_⟩, hres⟩
-  have : (cokernel K₀.arrow).IsQuasicoherentOnSite := hK₀
+  have : (SheafOfModules.IsQuasicoherentOnSite (cokernel K₀.arrow)) := hK₀
   refine (isFlatOver_iff_forall_isFlatOverAtPoint B S hS (D.projection T) _ hK₀).2 fun y ↦ ?_
   obtain ⟨i, x, rfl⟩ := (isJointlySurjective_iff B S hS _ _).1
     (isJointlySurjective_of_isFpqcCovering B S hS _ hcov) y
@@ -162,8 +164,8 @@ theorem eq_of_quotientPullback_eq
 theorem isFinitePresentationOnSite_of_quotientPullback
     (hg : IsFpqcCovering B S hS fun i ↦ ((schemeSpaceFunctor B S hS).map (g i).left).hom)
     {K : Subobject (D.baseChangeModule T)} (hK : K ∈ D.quotients T)
-    (hfp : ∀ i, (D.quotientModule (U i) (D.quotientPullback (g i) K)).IsFinitePresentationOnSite) :
-    (D.quotientModule T K).IsFinitePresentationOnSite :=
+    (hfp : ∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule (U i) (D.quotientPullback (g i) K)))) :
+    (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule T K)) :=
   finitePresentationOnSiteDescendsAlongFpqcCovering.{u, v} (fun i ↦ D.relativeMap (g i))
     (isFpqcCovering_baseChangeMap D.f g hg) _ hK.1 fun i ↦
       SheafOfModules.IsFinitePresentationOnSite.of_iso (D.quotientPullbackCokernelIso (g i) K)
@@ -209,7 +211,7 @@ theorem isSheafFor_finitePresentationQuotientsFunctor_of_isFpqcCovering
       ⟨i⟩ ⟨j⟩ (s.overlapTest_condition (g i) (g j)))
   obtain ⟨K₀, hK₀, hres⟩ :=
     D.exists_mem_quotients_quotientPullback_eq g hg K (fun i ↦ (x (g i) ⟨i⟩).property.1) key
-  have hfp : (D.quotientModule T K₀).IsFinitePresentationOnSite :=
+  have hfp : (SheafOfModules.IsFinitePresentationOnSite (D.quotientModule T K₀)) :=
     D.isFinitePresentationOnSite_of_quotientPullback g hg hK₀ fun i ↦ hres i ▸ (x (g i)
         ⟨i⟩).property.2
   refine ⟨⟨K₀, hK₀, hfp⟩, ?_, fun t ht ↦ Subtype.ext ?_⟩
@@ -223,3 +225,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

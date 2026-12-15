@@ -27,17 +27,19 @@ curve `X` over a finite field, every irreducible continuous ℓ-adic representat
 * [Stacks Project, Tag 03VH](https://stacks.math.columbia.edu/tag/03VH) (Weil II 1.3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.LAdic
+open _root_.CategoryTheory Stacks.LAdic
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k] [Fintype k] (p n : ℕ) [Fact p.Prime] [CharP k p]
-  (hq : Fintype.card k = p ^ n) {X : Scheme.{u}} [ConnectedSpace X] (f : X ⟶ Spec (.of k))
-  [Smooth f] [IsCurve k f] (x : GeometricPoint X)
+  (hq : Fintype.card k = p ^ n) {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.Smooth f] [IsCurve k f] (x : GeometricPoint X)
   (ℓ : ℕ) [Fact ℓ.Prime] (hℓp : ℓ ≠ p)
   {K : Type*} [NontriviallyNormedField K] [CharZero K] [IsUltrametricDist K]
   [NormedAlgebra ℚ_[ℓ] K] [CompleteSpace K] [IsAlgClosed K]
@@ -103,3 +105,4 @@ theorem exists_geometricFrobeniusFamily_determinantal_weights_of_isCurve (ι : K
 end AlgebraicGeometry
 
 end
+end Stacks

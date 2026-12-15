@@ -54,19 +54,21 @@ these submodules exhaust `F`.
 * [Stacks Project, Tag 073B](https://stacks.math.columbia.edu/tag/073B)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 variable {B S hS X hX}
@@ -75,7 +77,7 @@ variable {B S hS X hX}
 
 section BaseChange
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- **Membership in a base-changed submodule across a pushout of rings.**  Let `B` be the pushout
 of `S` and `A` over `R`, let `τ : N ⟶ Q` be an `A`-linear map to a `B`-module whose `B`-linear
@@ -373,18 +375,18 @@ theorem mem_chartSpanSubmodule_obj (F : Modules.{u, u} B S hS X hX) {V₀ : Smal
 
 /-- The product of two affine charts of a quasi-separated algebraic space is covered by a finite
 family of affine charts. -/
-theorem exists_finite_affine_cover_prod (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finite_affine_cover_prod (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X) {W V : SmallEtale B S hS X}
-    (hW : IsAffine (chartScheme W)) (hV : IsAffine (chartScheme V)) :
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     ∃ (ι : Type u) (_ : Finite ι) (P : ι → SmallEtale B S hS X) (q : ∀ i, P i ⟶ W ⨯ V),
-      (∀ i, IsAffine (chartScheme (P i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine (chartScheme (P i))) ∧
         Sieve.ofArrows P q ∈ SmallEtale.topology B S hS X (W ⨯ V) := by
   have hc : CompactSpace (chartScheme (W ⨯ V)) :=
     SmallEtale.compactSpace_prod B S hS X hZ hqs W V inferInstance inferInstance
   have hcomp : IsCompact ((⊤ : (chartScheme (W ⨯ V)).Opens) : Set (chartScheme (W ⨯ V))) := by
     rw [TopologicalSpace.Opens.coe_top]
     exact isCompact_univ
-  obtain ⟨s, hs, hsU⟩ := (isCompact_iff_finite_and_eq_biUnion_affineOpens
+  obtain ⟨s, hs, hsU⟩ := (AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens
     (X := chartScheme (W ⨯ V)) (U := ⊤)).1 hcomp
   refine ⟨s, hs.to_subtype, fun i => openChart B S hS X (W ⨯ V) i.val.val,
     fun i => openChartInclusion B S hS X (W ⨯ V) i.val.val, fun i => i.val.property, ?_⟩
@@ -408,7 +410,7 @@ theorem chartSpan_span (F : Modules.{u, u} B S hS X hX) {V Y : SmallEtale B S hS
 theorem restrict_mem_chartSpan_of_mem (F : Modules.{u, u} B S hS X hX)
     (hF : IsCartesianOnAffineCharts F) {V₀ : SmallEtale B S hS X}
     {M' : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀))} (hM' : M'.FG)
-    {W P : SmallEtale B S hS X} (hP : IsAffine (chartScheme P)) (a : P ⟶ W) (b : P ⟶ V₀)
+    {W P : SmallEtale B S hS X} (hP : AlgebraicGeometry.IsAffine (chartScheme P)) (a : P ⟶ W) (b : P ⟶ V₀)
     {x : F.val.obj (op W)} (hx : x ∈ chartSpanSections F M' W) :
     chartRes F a x ∈ chartSpan F b M' := by
   obtain ⟨t, rfl⟩ := hM'
@@ -473,9 +475,9 @@ section over `W` of a module cartesian on affine charts lies in `chartSpanSectio
 finitely generated `M'`. -/
 theorem exists_fg_mem_chartSpanSections (F : Modules.{u, u} B S hS X hX)
     (hF : IsCartesianOnAffineCharts F) {V₀ : SmallEtale B S hS X}
-    (hV₀ : IsAffine (chartScheme V₀)) {W : SmallEtale B S hS X} {ι : Type*} [Finite ι]
+    (hV₀ : AlgebraicGeometry.IsAffine (chartScheme V₀)) {W : SmallEtale B S hS X} {ι : Type*} [Finite ι]
     (P : ι → SmallEtale B S hS X) (q : ∀ i, P i ⟶ W ⨯ V₀)
-    (hP : ∀ i, IsAffine (chartScheme (P i)))
+    (hP : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (P i)))
     (hq : Sieve.ofArrows P q ∈ SmallEtale.topology B S hS X (W ⨯ V₀)) (x : F.val.obj (op W)) :
     ∃ M' : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀)), M'.FG ∧
       x ∈ chartSpanSections F M' W := by
@@ -530,10 +532,10 @@ theorem subtype_sectionsBaseChange_chartSpanSubmodule (F : Modules.{u, u} B S hS
 
 /-- On a quasi-separated algebraic space, for `F` cartesian on affine charts, `V₀` an affine
 chart and `M'` finitely generated, `chartSpanSubmodule F M'` is cartesian on affine charts. -/
-theorem isCartesianOnAffineCharts_chartSpanSubmodule (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isCartesianOnAffineCharts_chartSpanSubmodule (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X) (F : Modules.{u, u} B S hS X hX)
     (hF : IsCartesianOnAffineCharts F) {V₀ : SmallEtale B S hS X}
-    (hV₀ : IsAffine (chartScheme V₀))
+    (hV₀ : AlgebraicGeometry.IsAffine (chartScheme V₀))
     {M' : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀))} (hM' : M'.FG) :
     IsCartesianOnAffineCharts (chartSpanSubmodule F M').toSheafOfModules := by
   classical
@@ -574,10 +576,10 @@ theorem isCartesianOnAffineCharts_chartSpanSubmodule (hZ : B.Contains (⊤_ Sche
         (chartRing B S hS X hX W') (ψ i) z = 0 := by
       intro i
       have hpb := IsPullback.of_hasPullback (a i) f
-      set Pi := pullback (a i) f
+      set Pi := Limits.pullback (a i) f
       set pr₁ : Pi ⟶ P i := pullback.fst (a i) f
       set pr₂ : Pi ⟶ W' := pullback.snd (a i) f
-      have hPiaff : IsAffine (chartScheme Pi) :=
+      have hPiaff : AlgebraicGeometry.IsAffine (chartScheme Pi) :=
         SmallEtale.isAffine_of_isPullback_charts hpb hW (hPaff i) hW'
       let : Algebra (chartRing B S hS X hX (P i)) (chartRing B S hS X hX Pi) :=
         chartAlgebra (hF := hX) pr₁
@@ -666,7 +668,7 @@ charts. -/
 theorem chartSpanSections_le_span (F : Modules.{u, u} B S hS X hX) {V₀ : SmallEtale B S hS X}
     {M' : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀))}
     (hcart : IsCartesianOnAffineCharts (chartSpanSubmodule F M').toSheafOfModules)
-    {W Y : SmallEtale B S hS X} (hW : IsAffine (chartScheme W)) (hY : IsAffine (chartScheme Y))
+    {W Y : SmallEtale B S hS X} (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (hY : AlgebraicGeometry.IsAffine (chartScheme Y))
     (φ : Y ⟶ W) :
     chartSpanSections F M' Y ≤ Submodule.span (chartRing B S hS X hX Y)
       ((fun x => chartRes F φ x) '' (chartSpanSections F M' W : Set (F.val.obj (op W)))) := by
@@ -689,22 +691,22 @@ theorem chartSpanSections_le_span (F : Modules.{u, u} B S hS X hX) {V₀ : Small
 /-- The ring of regular functions on an affine chart of a locally Noetherian algebraic space is
 Noetherian. -/
 theorem isNoetherianRing_chartRing_of_isAffine
-    (hLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    {A : SmallEtale B S hS X} (hA : IsAffine (chartScheme A)) :
+    (hLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    {A : SmallEtale B S hS X} (hA : AlgebraicGeometry.IsAffine (chartScheme A)) :
     IsNoetherianRing (chartRing B S hS X hX A) := by
   have _ := isLocallyNoetherian_chartScheme B S hS ⟨X, hX⟩ hLN A
-  exact IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top (chartScheme A)⟩
+  exact AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme A)⟩
 
 /-- On a locally Noetherian algebraic space covered by `V₀`, the sections of
 `chartSpanSubmodule F M'` over an affine chart are spanned by finitely many of them. -/
 theorem exists_span_eq_chartSpanSections (F : Modules.{u, u} B S hS X hX)
     (hF : IsCartesianOnAffineCharts F)
-    (hLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     {V₀ : SmallEtale B S hS X}
     (hcov : (SmallEtale.topology B S hS X).CoversTop (fun _ : PUnit.{u + 2} => V₀))
     {M' : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀))} (hM' : M'.FG)
     (hcart : IsCartesianOnAffineCharts (chartSpanSubmodule F M').toSheafOfModules)
-    {W : SmallEtale B S hS X} (hW : IsAffine (chartScheme W)) :
+    {W : SmallEtale B S hS X} (hW : AlgebraicGeometry.IsAffine (chartScheme W)) :
     ∃ (n : ℕ) (s : Fin n → F.val.obj (op W)), (∀ j, s j ∈ chartSpanSections F M' W) ∧
       chartSpanSections F M' W ≤ Submodule.span (chartRing B S hS X hX W) (Set.range s) := by
   classical
@@ -764,7 +766,7 @@ theorem exists_span_eq_chartSpanSections (F : Modules.{u, u} B S hS X hX)
 finite type. -/
 theorem isFiniteType_chartSpanSubmodule (F : Modules.{u, u} B S hS X hX)
     (hF : IsCartesianOnAffineCharts F)
-    (hLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     {V₀ : SmallEtale B S hS X}
     (hcov : (SmallEtale.topology B S hS X).CoversTop (fun _ : PUnit.{u + 2} => V₀))
     {M' : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀))} (hM' : M'.FG)
@@ -772,7 +774,7 @@ theorem isFiniteType_chartSpanSubmodule (F : Modules.{u, u} B S hS X hX)
     PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS X hX).J
       (chartSpanSubmodule F M').toSheafOfModules.val := by
   classical
-  refine ⟨⟨{A : SmallEtale B S hS X // IsAffine (chartScheme A)}, Subtype.val, ?_, ?_⟩⟩
+  refine ⟨⟨{A : SmallEtale B S hS X // AlgebraicGeometry.IsAffine (chartScheme A)}, Subtype.val, ?_, ?_⟩⟩
   · intro Y
     obtain ⟨Sv, hSv, hfac⟩ := exists_covering_through_noetherianAffine B S hS X hX hLN Y
     refine (SmallEtale.topology B S hS X).superset_covering ?_ hSv
@@ -813,15 +815,15 @@ theorem isFiniteType_chartSpanSubmodule (F : Modules.{u, u} B S hS X hX)
 
 /-- On a Noetherian algebraic space covered by the affine chart `V₀`, for `F` cartesian on
 affine charts and `M'` finitely generated, `chartSpanSubmodule F M'` is coherent. -/
-theorem isCoherent_chartSpanSubmodule (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isCoherent_chartSpanSubmodule (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X) (F : Modules.{u, u} B S hS X hX)
     (hF : IsCartesianOnAffineCharts F)
-    (hLN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    {V₀ : SmallEtale B S hS X} (hV₀ : IsAffine (chartScheme V₀))
+    (hLN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    {V₀ : SmallEtale B S hS X} (hV₀ : AlgebraicGeometry.IsAffine (chartScheme V₀))
     (hcov : (SmallEtale.topology B S hS X).CoversTop (fun _ : PUnit.{u + 2} => V₀))
     {M' : Submodule (chartRing B S hS X hX V₀) (F.val.obj (op V₀))} (hM' : M'.FG) :
     IsCoherent B S hS X hX (chartSpanSubmodule F M').toSheafOfModules := by
-  have : Fact (HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :=
+  have : Fact (HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :=
     ⟨hLN⟩
   have hcart := isCartesianOnAffineCharts_chartSpanSubmodule hZ hqs F hF hV₀ hM'
   exact (isCoherent_iff_isQuasicoherent_and_isFiniteType_of_isCartesian_of_isLocallyNoetherian
@@ -838,12 +840,12 @@ section Colimit
 form a filtered category, and the cocone of their inclusions into `F` is a colimit cocone. -/
 @[stacks 07UV]
 theorem isFiltered_and_nonempty_isColimit_coherentSubobjectCocone
-    (terminal_mem : B.Contains (⊤_ Scheme.{u})) (noetherian : IsNoetherian B S hS terminal_mem X)
-    (F : Modules.{u, u} B S hS X hX) [hFq : F.IsQuasicoherentOnSite] :
+    (terminal_mem : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (noetherian : IsNoetherian B S hS terminal_mem X)
+    (F : Modules.{u, u} B S hS X hX) [hFq : (SheafOfModules.IsQuasicoherentOnSite F)] :
     IsFiltered (CoherentSubobject B S hS X hX F) ∧
       Nonempty (IsColimit (coherentSubobjectCocone B S hS X hX F)) := by
   have _ : Fact (HasEtaleLocalProperty B S hS X
-    (fun V : Scheme.{u} => IsLocallyNoetherian V)) := ⟨noetherian.2.2⟩
+    (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) := ⟨noetherian.2.2⟩
   have hes : EssentiallySmall.{u} (smallEtaleRingedSite B S hS X hX).C := by
     change EssentiallySmall.{u} (SmallEtale B S hS X)
     infer_instance
@@ -855,7 +857,7 @@ theorem isFiltered_and_nonempty_isColimit_coherentSubobjectCocone
     classical
     obtain ⟨V₀, hV₀N, hsurjP, -⟩ :=
       exists_surjective_isNoetherianAffineChart B S hS terminal_mem ⟨X, hX⟩ noetherian
-    have hV₀ : IsAffine (chartScheme V₀) := hV₀N.1
+    have hV₀ : AlgebraicGeometry.IsAffine (chartScheme V₀) := hV₀N.1
     have hcov := SmallEtale.coversTop_of_isSurjective B S hS X hX V₀
       ((presheafSurjective_iff_isSurjective_yoneda B S hS X hX _ _).1 hsurjP)
     have hF := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX F hFq
@@ -899,3 +901,4 @@ end Colimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

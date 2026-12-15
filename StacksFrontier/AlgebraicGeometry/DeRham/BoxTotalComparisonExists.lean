@@ -124,10 +124,10 @@ hold at either spelling of the sheaf of rings. See the implementation notes of
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.DeRhamDirectImage
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 
 universe u
 
@@ -140,7 +140,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 /-- **[Stacks, Tag 012Z] for the total complex of `F(K^p, L^q)`**, for any bifunctor additive in
 each variable: on the summand of degree `(p, q)` the differential is
 `F(d_K, 1) + (-1)^p F(1, d_L)`. -/
-theorem HomologicalComplex.ιMapBifunctor_d_up_ℤ {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂]
+theorem _root_.Stacks.HomologicalComplex.ιMapBifunctor_d_up_ℤ {C₁ C₂ D : Type*} [Category* C₁] [Category* C₂]
     [Category* D] [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [Preadditive D]
     (K : CochainComplex C₁ ℤ) (L : CochainComplex C₂ ℤ) (F : C₁ ⥤ C₂ ⥤ D)
     [F.PreservesZeroMorphisms] [∀ Z, (F.obj Z).PreservesZeroMorphisms]
@@ -154,7 +154,7 @@ theorem HomologicalComplex.ιMapBifunctor_d_up_ℤ {C₁ C₂ D : Type*} [Catego
         p.negOnePow • ((F.obj (K.X p)).map (L.d q (q + 1)) ≫
           HomologicalComplex.ιMapBifunctor K L F (ComplexShape.up ℤ) p (q + 1) (n + 1)
             (by dsimp; lia)) := by
-  refine (HomologicalComplex₂.ιTotal_d_up_ℤ _ p q n h).trans ?_
+  refine (Stacks.HomologicalComplex₂.ιTotal_d_up_ℤ _ p q n h).trans ?_
   have h₁ : (((((F.mapBifunctorHomologicalComplex (ComplexShape.up ℤ)
         (ComplexShape.up ℤ)).obj K).obj L).d p (p + 1)).f q) =
       (F.map (K.d p (p + 1))).app (L.X q) :=
@@ -168,7 +168,7 @@ theorem HomologicalComplex.ιMapBifunctor_d_up_ℤ {C₁ C₂ D : Type*} [Catego
 /-- An additive functor applied to a summandwise differential `u ≫ d = g₁ ≫ k₁ + ε • g₂ ≫ k₂`.
 Every object and every morphism is a variable, so the rewrites run on a goal carrying no
 concrete spelling. -/
-theorem CategoryTheory.Functor.map_comp_eq_add_units_smul {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.map_comp_eq_add_units_smul {C D : Type*} [Category* C]
     [Category* D] [Preadditive C] [Preadditive D] (F : C ⥤ D) [F.Additive]
     {P Q R B₁ B₂ : C} (u : P ⟶ Q) (d : Q ⟶ R) (g₁ : P ⟶ B₁) (k₁ : B₁ ⟶ R) (g₂ : P ⟶ B₂)
     (k₂ : B₂ ⟶ R) (ε : ℤˣ) (h : u ≫ d = g₁ ≫ k₁ + ε • (g₂ ≫ k₂)) :
@@ -176,7 +176,7 @@ theorem CategoryTheory.Functor.map_comp_eq_add_units_smul {C D : Type*} [Categor
   rw [← F.map_comp, h, F.map_add, F.map_units_smul, F.map_comp, F.map_comp]
 
 /-- Congruence in the two first factors of a summandwise differential, over variables. -/
-theorem CategoryTheory.add_units_smul_congr {C : Type*} [Category* C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.add_units_smul_congr {C : Type*} [Category* C] [Preadditive C]
     {P B₁ B₂ T : C} (g₁ g₁' : P ⟶ B₁) (k₁ : B₁ ⟶ T) (g₂ g₂' : P ⟶ B₂) (k₂ : B₂ ⟶ T) (ε : ℤˣ)
     (h₁ : g₁ = g₁') (h₂ : g₂ = g₂') :
     g₁ ≫ k₁ + ε • (g₂ ≫ k₂) = g₁' ≫ k₁ + ε • (g₂' ≫ k₂) := by
@@ -186,7 +186,7 @@ theorem CategoryTheory.add_units_smul_congr {C : Type*} [Category* C] [Preadditi
 `d₁ + ε d₂`**, over variables: if the comparison intertwines each leg, it intertwines the sum.
 This is the algebra of the `comm` field below, isolated so that it runs on a goal in which no
 object has a spelling. -/
-theorem CategoryTheory.summand_comm {C : Type*} [Category* C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.summand_comm {C : Type*} [Category* C] [Preadditive C]
     {P Q R S T U N₁ N₂ : C} (ιl : P ⟶ Q) (pm : Q ⟶ R) (d : R ⟶ T) (sd : Q ⟶ S) (p : S ⟶ T)
     (cmp : P ⟶ U) (u : U ⟶ R) (g₁ : U ⟶ N₁) (k₁ : N₁ ⟶ T) (g₂ : U ⟶ N₂) (k₂ : N₂ ⟶ T)
     (ε : ℤˣ) (s₁ s₂ : P ⟶ S)
@@ -201,7 +201,7 @@ theorem CategoryTheory.summand_comm {C : Type*} [Category* C] [Preadditive C]
 /-- **A bifunctor on a product category, read on a pair whose second leg is an identity**, over
 variables: it is the first leg under the curried bifunctor, whiskered by the second object.
 Isolated so that it runs on a goal in which no object has a spelling. -/
-theorem CategoryTheory.uncurry_prod_map_id_right {A B C₁ C₂ D : Type*} [Category* A]
+theorem _root_.Stacks.CategoryTheory.uncurry_prod_map_id_right {A B C₁ C₂ D : Type*} [Category* A]
     [Category* B] [Category* C₁] [Category* C₂] [Category* D] (L : A ⥤ C₁) (R : B ⥤ C₂)
     (T : C₁ ⥤ C₂ ⥤ D) {P P' : A} (f : P ⟶ P') (Q : B) :
     (Functor.prod L R ⋙ Functor.uncurry.obj T).map (X := (P, Q)) (Y := (P', Q)) (f, 𝟙 Q) =
@@ -211,7 +211,7 @@ theorem CategoryTheory.uncurry_prod_map_id_right {A B C₁ C₂ D : Type*} [Cate
 /-- **A bifunctor on a product category, read on a pair whose first leg is an identity**, over
 variables: it is the second leg under the curried bifunctor at the first object. Isolated so that
 it runs on a goal in which no object has a spelling. -/
-theorem CategoryTheory.uncurry_prod_map_id_left {A B C₁ C₂ D : Type*} [Category* A]
+theorem _root_.Stacks.CategoryTheory.uncurry_prod_map_id_left {A B C₁ C₂ D : Type*} [Category* A]
     [Category* B] [Category* C₁] [Category* C₂] [Category* D] (L : A ⥤ C₁) (R : B ⥤ C₂)
     (T : C₁ ⥤ C₂ ⥤ D) (P : A) {Q Q' : B} (g : Q ⟶ Q') :
     (Functor.prod L R ⋙ Functor.uncurry.obj T).map (X := (P, Q)) (Y := (P, Q')) (𝟙 P, g) =
@@ -226,9 +226,9 @@ variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
 /-- **The degreewise comparison is natural in the first differential operator**, at the spelling
 of the curried tensor bifunctor that the total complex of the source presents. -/
-theorem relativeBoxComparison_naturality_fst
-    {F F' : FiniteOrderDifferentialOperatorCategory a} (D : F ⟶ F')
-    (G : FiniteOrderDifferentialOperatorCategory b) :
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeBoxComparison_naturality_fst
+    {F F' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a} (D : F ⟶ F')
+    (G : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor
             (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).map
           ((leftRelativeInverseImage a b).map D)).app
@@ -237,7 +237,7 @@ theorem relativeBoxComparison_naturality_fst
         (boxProductRelative a b).map (X := (F, G)) (Y := (F', G)) (D, 𝟙 G) :=
   Eq.trans
     (congrArg (fun m => m ≫ relativeBoxComparison a b F' G)
-      (CategoryTheory.uncurry_prod_map_id_right (leftRelativeInverseImage a b)
+      (Stacks.CategoryTheory.uncurry_prod_map_id_right (leftRelativeInverseImage a b)
           (rightRelativeInverseImage a b)
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))) D G).symm)
@@ -245,9 +245,9 @@ theorem relativeBoxComparison_naturality_fst
 
 /-- **The degreewise comparison is natural in the second differential operator**, at the
 spelling of the curried tensor bifunctor. -/
-theorem relativeBoxComparison_naturality_snd
-    (F : FiniteOrderDifferentialOperatorCategory a)
-    {G G' : FiniteOrderDifferentialOperatorCategory b} (E : G ⟶ G') :
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeBoxComparison_naturality_snd
+    (F : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+    {G G' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b} (E : G ⟶ G') :
     ((Stacks.SheafOfModules.Tensor.sheafTensor
             (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))).obj
           ((leftRelativeInverseImage a b).obj F)).map
@@ -256,7 +256,7 @@ theorem relativeBoxComparison_naturality_snd
         (boxProductRelative a b).map (X := (F, G)) (Y := (F, G')) (𝟙 F, E) :=
   Eq.trans
     (congrArg (fun m => m ≫ relativeBoxComparison a b F G')
-      (CategoryTheory.uncurry_prod_map_id_left (leftRelativeInverseImage a b)
+      (Stacks.CategoryTheory.uncurry_prod_map_id_left (leftRelativeInverseImage a b)
           (rightRelativeInverseImage a b)
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             (SheafedSpace.sheaf (inverseImageBase (pullback.fst a b ≫ a)))) F E).symm)
@@ -267,8 +267,8 @@ end AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 namespace Stacks.Cohomology.BoxKunneth
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-  (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-  (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+  (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+  (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
   (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
 
 /-- The tensor bifunctor the source total complex is formed with. -/
@@ -293,7 +293,7 @@ theorem boxTotalι_comp_d_map (i j n : ℤ) (h : i + j = n) :
               (boxHom (𝟙 (K.X i)) (L.d j (j + 1))) ≫
             boxTotalι a b K L n₁ n₂ i (j + 1) (n + 1) (by lia)) := by
   have := hasMapBifunctor_up_ℤ K L n₁ n₂
-  exact Functor.map_comp_eq_add_units_smul (toInverseImageModules (pullback.fst a b ≫ a))
+  exact CategoryTheory.Functor.map_comp_eq_add_units_smul (toInverseImageModules (pullback.fst a b ≫ a))
     (HomologicalComplex.ιMapBifunctor K L (boxProductCurried a b) (ComplexShape.up ℤ) i j n h)
     ((boxTotal a b K L n₁ n₂).d n (n + 1)) _ _ _ _ i.negOnePow
     (boxTotal_d a b K L n₁ n₂ i j n h)

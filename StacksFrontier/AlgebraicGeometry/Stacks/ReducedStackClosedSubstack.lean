@@ -52,15 +52,17 @@ cartesian morphisms, and it is local on the big fppf site by Stacks 04TU.
 * [Stacks Project, Tag 04YM](https://stacks.math.columbia.edu/tag/04YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -87,7 +89,7 @@ theorem prop_of_isHomLift {𝒳 : AlgebraicStacks.{u, w} B S hS}
     exact IsHomLift.codomain_eq 𝒳.val.val.p k ζ
   obtain ⟨y, ρ, hρ⟩ := hP.choose.exists_lift k (⟨x, hx⟩ : P.FullSubcategory) hcod
   have hιρ : 𝒳.val.val.p.IsHomLift k ρ.hom :=
-    PresheafOfCategories.isHomLift_map_of_comp (H := P.ι) (r := 𝒳.val.val.p) rfl k ρ hρ
+    CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp (H := P.ι) (r := 𝒳.val.val.p) rfl k ρ hρ
   have h₁ : 𝒳.val.val.p.IsStronglyCartesian k ζ := by
     have := hζ
     exact 𝒳.val.property.isStronglyCartesian_homLift k ζ
@@ -133,7 +135,7 @@ theorem prop_of_isReduced_fiber {𝒳 : AlgebraicStacks.{u, w} B S hS}
     (hci : Stack.IsClosedImmersion B S hS (fullSubcategoryInclusion 𝒳 P hP).hom)
     (hsurj : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.surjectiveMorphismProperty B S hS) (fullSubcategoryInclusion 𝒳 P hP).hom hrep)
-    {U : BigFppfOver B S hS} (hU : IsReduced ((BigFppfOver.toScheme B S hS).obj U))
+    {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U))
     (x : 𝒳.val.val.p.Fiber U) :
     P x.val := by
   classical
@@ -161,11 +163,11 @@ theorem prop_of_isReduced_fiber {𝒳 : AlgebraicStacks.{u, w} B S hS}
     rw [← hprw]
     exact Space.isSurjective_comp B S hS (Space.pointsMap_surjective_of_isIso B S hS pr) hsurjU
   -- A surjective closed immersion with reduced target is an isomorphism.
-  have hUred : IsReduced ((BigFppfOver.toScheme B S hS).obj (Over.mk U.hom)) := hU
+  have hUred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (Over.mk U.hom)) := hU
   have hqSchemeIso : IsIso ((BigFppfOver.toScheme B S hS).map q) := by
     have := hqCI
     have := hqSurj
-    exact isIso_of_isClosedImmersion_of_surjective _
+    exact AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective _
   have hqIso : IsIso q := by
     have h₁ : IsIso (B.inclusion.map ((BigFppfOver.forget B S hS).map q)) := hqSchemeIso
     have h₂ : IsIso ((BigFppfOver.forget B S hS).map q) := isIso_of_reflects_iso _ B.inclusion
@@ -193,7 +195,7 @@ theorem prop_of_isReduced_fiber {𝒳 : AlgebraicStacks.{u, w} B S hS}
     rw [hid] at hm
     exact (congrArg (fun k => Over.Hom.left k) hm).symm
   -- The section names a lift of `x` to the substack over an isomorphism of the site.
-  obtain ⟨Pt, hPt, -⟩ := PresheafOfCategories.exists_sectionOfObj e.some
+  obtain ⟨Pt, hPt, -⟩ := CategoryTheory.PresheafOfCategories.exists_sectionOfObj e.some
     (W := (Over.mk t.val.1 : BigFppfOver B U.left.obj U.left.property)) t.val.2
   obtain ⟨z, φ, hφ⟩ :=
     exists_lift_of_fst_obj B S hS (fullSubcategoryInclusion 𝒳 P hP).hom U x Pt hPt
@@ -242,8 +244,8 @@ theorem eq_top_of_isClosedSubstack_of_isReducedStack {𝒳 : AlgebraicStacks.{u,
       (fun _ _ k => Space.IsSmooth B S hS k) 𝒳.property _ hatlrep
       (fun V y hy G hG he => (hatlprop V y hy G hG he).2)
   -- It is reduced, because the stack is.
-  have hUred : IsReduced ((BigFppfOver.toScheme B S hS).obj U) :=
-    (exists_scheme_atlas_iff_forall_scheme B S hS (fun Y : Scheme.{u} => IsReduced Y) 𝒳).1
+  have hUred : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U) :=
+    (exists_scheme_atlas_iff_forall_scheme B S hS (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) 𝒳).1
       hred U _ hsmooth
   -- The image of the tautological object of the chart lies in the substack.
   have hatl0 : P (atl.obj (Over.mk (𝟙 U))) :=
@@ -257,7 +259,7 @@ theorem eq_top_of_isClosedSubstack_of_isReducedStack {𝒳 : AlgebraicStacks.{u,
     have hρ : (schemeFibredCategory B S hS U).val.p.IsHomLift z.hom ψ :=
       IsHomLift.of_fac _ z.hom ψ rfl rfl (by simp only [hψ]; rfl)
     refine prop_of_isHomLift B S hS hclosed.2.choose z.hom (atl.toFunctor.map ψ) ?_ hatl0
-    exact PresheafOfCategories.isHomLift_map_of_comp atl.w z.hom ψ hρ
+    exact CategoryTheory.PresheafOfCategories.isHomLift_map_of_comp atl.w z.hom ψ hρ
   -- Membership of the substack is local on the site, and the chart is locally essentially
   -- surjective.
   have hfinal : ∀ a : 𝒳.val.val.obj, P a := by
@@ -272,10 +274,11 @@ theorem eq_top_of_isClosedSubstack_of_isReducedStack {𝒳 : AlgebraicStacks.{u,
       have := hφ
       have := 𝒳.val.property.isStronglyCartesian_homLift k φ
       exact inferInstance
-    exact Functor.isoOverId_pullbackFiber 𝒳.val.val.p P ⟨a, rfl⟩ k φ hcart (hall z)
+    exact CategoryTheory.Functor.isoOverId_pullbackFiber 𝒳.val.val.p P ⟨a, rfl⟩ k φ hcart (hall z)
   ext a
   exact iff_of_true (hfinal a) trivial
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

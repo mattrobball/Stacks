@@ -128,7 +128,7 @@ instance hasPointwiseRightDerivedSupportedSections (A : Type u) [CommRing A]
       (HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ)) := by
   let : EnoughInjectives (ModuleCat.{max u v} A) := ModuleCat.enoughInjectives A
   let F := supportedSectionsFunctor.{u, v} A T
-  exact (hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  exact (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         max u v, max (u + 1) (v + 1), max (u + 1) (v + 1),
         max (u + 1) (v + 1), max (u + 1) (v + 1), max (u + 1) (v + 1)}
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
@@ -189,7 +189,7 @@ theorem derivedInclusion_adj_derivedSupportedSections (A : Type u) [CommRing A]
   let LG := G₀.mapDerivedCategory
   let α := G₀.mapDerivedCategoryFactorsh.hom
   let : EnoughInjectives AMod := ModuleCat.enoughInjectives A
-  let hPoint := hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  let hPoint := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       max u v, max (u + 1) (v + 1), max (u + 1) (v + 1),
       max (u + 1) (v + 1), max (u + 1) (v + 1), max (u + 1) (v + 1)}
     (F ⋙ Q') (fun K ↦ by
@@ -204,7 +204,7 @@ theorem derivedInclusion_adj_derivedSupportedSections (A : Type u) [CommRing A]
   have hRF : ∀ K : HomotopyCategory AMod (ComplexShape.up ℤ),
       ∃ (c : Limits.Cocone (MorphismProperty.Under.forget W ⊤ K ⋙
         Under.forget K ⋙ F ⋙ Q')),
-        ∃ (_ : (F ⋙ Q').IsRightDerivedValueAt W K c),
+        ∃ (_ : (CategoryTheory.Functor.IsRightDerivedValueAt (F ⋙ Q') W K c)),
         ∃ (e : c.pt ≅ RF.obj (Q.obj K)),
           ∀ s : W.Under ⊤ K,
             c.ι.app s ≫ e.hom ≫ RF.map (Q.map s.hom) = β.app s.right := by
@@ -247,7 +247,7 @@ theorem derivedInclusion_adj_derivedSupportedSections (A : Type u) [CommRing A]
   have hLG : ∀ M : HomotopyCategory BMod (ComplexShape.up ℤ),
       ∃ (d : Limits.Cone (MorphismProperty.Over.forget W' ⊤ M ⋙
         Over.forget M ⋙ G ⋙ Q)),
-        ∃ (_ : (G ⋙ Q).IsLeftDerivedValueAt W' M d),
+        ∃ (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (G ⋙ Q) W' M d)),
         ∃ (e : LG.obj (Q'.obj M) ≅ d.pt),
           ∀ t : W'.Over ⊤ M,
             LG.map (Q'.map t.hom) ≫ e.hom ≫ d.π.app t = α.app t.left := by
@@ -263,7 +263,7 @@ theorem derivedInclusion_adj_derivedSupportedSections (A : Type u) [CommRing A]
         α.app t.left ≫ (G ⋙ Q).map t.hom := by
       simpa [LG, Q', α, G, Q, Functor.comp_map] using
         G₀.mapDerivedCategoryFactorsh.hom.naturality t.hom
-    change LG.map (Q'.map t.hom) ≫ α.app M ≫ inv ((G ⋙ Q).map t.hom) = α.app t.left
+    change LG.map (Q'.map t.hom) ≫ α.app M ≫ CategoryTheory.inv ((G ⋙ Q).map t.hom) = α.app t.left
     rw [← Category.assoc, hn, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   change Nonempty (LG ⊣ RF)
   obtain ⟨adjDerived, _, _⟩ :=

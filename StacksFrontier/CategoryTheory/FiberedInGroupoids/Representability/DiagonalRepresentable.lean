@@ -58,7 +58,7 @@ implications then become the two computations in the source:
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite
-open CategoryTheory.TwoFibreProductOver
+open _root_.Stacks.CategoryTheory.TwoFibreProductOver
 
 namespace Stacks.RepresentableMorphism
 
@@ -103,8 +103,8 @@ variable {𝒞 : Type u₁} [Category.{v} 𝒞]
 category of elements of a presheaf of sets `P` is representable (Stacks 02Y3) exactly when `P` is
 a representable presheaf. -/
 theorem isRepresentableCFG_iff_exists_representableBy {V : 𝒞} {𝒟 : Type u₃} [Category.{w} 𝒟]
-    {s : 𝒟 ⥤ Over V} (hs : s.IsFiberedInGroupoids) (P : (Over V)ᵒᵖ ⥤ Type v)
-    (e : StacksRepresentableCFG.EquivalenceOver s (presheafOfCategories (P ⋙ typeToCat)).p) :
+    {s : 𝒟 ⥤ Over V} (hs : (CategoryTheory.Functor.IsFiberedInGroupoids s)) (P : (Over V)ᵒᵖ ⥤ Type v)
+    (e : StacksRepresentableCFG.EquivalenceOver s (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) :
     IsRepresentableCFG s ↔ ∃ Z : Over V, Nonempty (P.RepresentableBy Z) := by
   constructor
   · rintro ⟨Z, E, hE⟩
@@ -113,14 +113,14 @@ theorem isRepresentableCFG_iff_exists_representableBy {V : 𝒞} {𝒟 : Type u�
       (StacksRepresentableCFG.over_isFiberedInSetoids Z).isFiberedInGroupoids E
       hE.isCartesianFunctor.comm
       (CategoryTheory.Equivalence.mk E Ginv ε.symm η).isEquivalence_functor
-    obtain ⟨i⟩ := (PresheafOfCategories.nonempty_equivalenceOver_iff P (yoneda.obj Z)).1
-      ⟨e.symm.trans (k.trans (PresheafOfCategories.sliceElementsEquivalenceOver Z))⟩
+    obtain ⟨i⟩ := (CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff P (yoneda.obj Z)).1
+      ⟨e.symm.trans (k.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z))⟩
     exact ⟨Z, ⟨Functor.representableByEquiv.symm (isoOfUliftIso i).symm⟩⟩
   · rintro ⟨Z, ⟨R⟩⟩
-    obtain ⟨e'⟩ := (PresheafOfCategories.nonempty_equivalenceOver_iff P (yoneda.obj Z)).2
+    obtain ⟨e'⟩ := (CategoryTheory.PresheafOfCategories.nonempty_equivalenceOver_iff P (yoneda.obj Z)).2
       ⟨Functor.isoWhiskerRight (Functor.representableByEquiv R).symm uliftFunctor⟩
     exact isRepresentableCFG_of_isRepresentable _
-      ⟨Z, ⟨e.trans (e'.trans (PresheafOfCategories.sliceElementsEquivalenceOver Z).symm)⟩⟩
+      ⟨Z, ⟨e.trans (e'.trans (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver Z).symm)⟩⟩
 
 variable {𝒮 : Type u₂} [Category.{v} 𝒮] {p : 𝒮 ⥤ 𝒞}
 
@@ -128,13 +128,13 @@ open DiagonalFibre in
 /-- The diagonal of a category fibred in groupoids is representable (Stacks 02Y7) exactly when, for
 every object `U` of `𝒞` and every 1-morphism `Y = (Y₁, Y₂) : 𝒞/U ⥤ 𝒮 ×_𝒞 𝒮`, the presheaf on
 `𝒞/U` of vertical morphisms `Y₁ ⟶ Y₂` is representable. -/
-theorem isRepresentableMorphism_diag_iff (hp : p.IsFiberedInGroupoids) :
+theorem isRepresentableMorphism_diag_iff (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsRepresentableMorphism p (ProdP p) (Diag p) ↔
       ∀ (U : 𝒞) (Y : Over U ⥤ Prod' p) (hY : Y ⋙ ProdP p = Over.forget U),
         ∃ Z : Over U, Nonempty ((vertHomPresheaf hp hY).RepresentableBy Z) := by
-  have hprod : (ProdP p).IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids p p (𝟭 𝒞) p p hp hp
-      Functor.isFiberedInGroupoids_id (Functor.comp_id p) (Functor.comp_id p)
+  have hprod : (CategoryTheory.Functor.IsFiberedInGroupoids (ProdP p)) :=
+    isFiberedInGroupoids p p (𝟭 𝒞) p p hp hp
+      CategoryTheory.Functor.isFiberedInGroupoids_id (Functor.comp_id p) (Functor.comp_id p)
   refine forall_congr' fun U => forall_congr' fun Y => forall_congr' fun hY => ?_
   exact isRepresentableCFG_iff_exists_representableBy
     (fst_isFiberedInGroupoids U p (ProdP p) (Diag p) Y hp hprod rfl hY) _ (equivalenceOver hp hY)
@@ -142,14 +142,14 @@ theorem isRepresentableMorphism_diag_iff (hp : p.IsFiberedInGroupoids) :
 /-- A 1-morphism `G : 𝒞/U ⥤ 𝒮` out of a slice is representable (Stacks 02Y7) exactly when, for
 every 1-morphism `G' : 𝒞/V ⥤ 𝒮` out of a slice, the presheaf on `𝒞/V` of pairs `(k, m)` of a
 morphism `k : T ⟶ U` and a vertical morphism `m : G' T ⟶ G k` is representable. -/
-theorem isRepresentableMorphism_over_iff (hp : p.IsFiberedInGroupoids) {U : 𝒞}
+theorem isRepresentableMorphism_over_iff (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {U : 𝒞}
     {G : Over U ⥤ 𝒮} (hG : G ⋙ p = Over.forget U) :
     IsRepresentableMorphism (Over.forget U) p G ↔
       ∀ (V : 𝒞) (G' : Over V ⥤ 𝒮) (hG' : G' ⋙ p = Over.forget V),
         ∃ Z : Over V, Nonempty ((SliceSourceFibre.presheaf hp hG' hG).RepresentableBy Z) := by
   refine forall_congr' fun V => forall_congr' fun G' => forall_congr' fun hG' => ?_
   have hfst := fst_isFiberedInGroupoids V (Over.forget U) p G G'
-    (Functor.IsFiberedInGroupoids.over_forget U) hp hG hG'
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget U) hp hG hG'
   obtain ⟨e⟩ := SliceSourceFibre.nonempty_equivalenceOver hp hG' hG hfst
   exact isRepresentableCFG_iff_exists_representableBy hfst _ e
 
@@ -185,7 +185,7 @@ lemma exists_toSliceHom_eq {b : Over (U ⨯ V)}
   subst hk
   exact ⟨⟨m, hv⟩, rfl⟩
 
-variable (hp : p.IsFiberedInGroupoids) (hG : G ⋙ p = Over.forget U)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hG : G ⋙ p = Over.forget U)
   (hG' : G' ⋙ p = Over.forget V)
   (h₁ : (Over.map (prod.snd : U ⨯ V ⟶ V) ⋙ G') ⋙ p = Over.forget (U ⨯ V))
   (h₂ : (Over.map (prod.fst : U ⨯ V ⟶ U) ⋙ G) ⋙ p = Over.forget (U ⨯ V))
@@ -268,7 +268,7 @@ lemma exists_vertToSliceHom_eq {a : Over U} (s : SliceHom p (Over.forget U) U Y�
   subst hk
   exact ⟨⟨m, hv⟩, rfl⟩
 
-variable (hp : p.IsFiberedInGroupoids) (h₁ : Y₁ ⋙ p = Over.forget U)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (h₁ : Y₁ ⋙ p = Over.forget U)
   (h₂ : Y₂ ⋙ p = Over.forget U)
 
 /-- `vertToSliceHom` commutes with restriction. -/
@@ -325,7 +325,7 @@ only if, for every object `U` of `𝒞`, every 1-morphism `G : 𝒞/U ⥤ 𝒮` 
 The morphisms of `𝒞` and of `𝒮` are taken in one universe. -/
 @[stacks 02YA]
 theorem isRepresentableMorphism_diagonal_iff [HasBinaryProducts 𝒞] [HasPullbacks 𝒞]
-    (hp : p.IsFiberedInGroupoids) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     IsRepresentableMorphism p (structureFunctor p p (𝟭 𝒞) p p) (diagonal (Functor.comp_id p)) ↔
       ∀ (U : 𝒞) (G : Over U ⥤ 𝒮), G ⋙ p = Over.forget U →
         IsRepresentableMorphism (Over.forget U) p G := by

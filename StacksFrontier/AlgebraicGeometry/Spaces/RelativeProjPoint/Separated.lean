@@ -43,13 +43,15 @@ descends along the chart by the implication (5) ⇒ (1) of Stacks 03KM
 * [Stacks Project, Tag 03KM](https://stacks.math.columbia.edu/tag/03KM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjSituation
 
@@ -77,12 +79,12 @@ theorem isSeparated_relativeProjπ :
   have hyon : IsSeparated s.site s.base s.containsBase (yoneda.map (d.fibreHom U g)) :=
     (isSeparated_yoneda_map_iff _ _ _ (d.fibreHom U g)).2 hmap
   have hstable : ((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   refine MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf.diagonal)
     (IsPullback.of_horiz_isIso (fst := ((d.isPullback U g).isoIsPullback _ _
       (IsPullback.of_hasPullback s.relativeProjπ g)).inv) (g := 𝟙 (yoneda.obj U)) ⟨?_⟩) hyon
@@ -95,3 +97,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

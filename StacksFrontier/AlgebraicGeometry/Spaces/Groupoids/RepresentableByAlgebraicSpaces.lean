@@ -55,9 +55,10 @@ with the pullback of the values.
 * [Stacks Project, Tag 03Y0](https://stacks.math.columbia.edu/tag/03Y0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -234,3 +235,4 @@ lemma isRepresentableByAlgebraicSpaces_of_isPullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

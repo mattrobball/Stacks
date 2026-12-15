@@ -27,7 +27,8 @@ category fibred in groupoids lying over an isomorphism is an isomorphism.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation.Artin
 
@@ -35,7 +36,7 @@ universe u v w
 
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {F : Type v} [Category.{w} F] (p : F ⥤ AlgebraicGeometry.BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
   (U : Over S) (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U)
   (κ : Spec (.of k) ⟶ U.left)
@@ -61,7 +62,7 @@ theorem liftsAlong_of_isIso {A A' : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ
   intro y z hy hz i hi a _
   have hiso : IsIso (Spec.map (CommRingCat.ofHom f.hom.toRingHom)) := by
     have : IsIso (CommRingCat.ofHom f.hom.toRingHom) := by
-      refine ⟨⟨CommRingCat.ofHom (inv f).hom.toRingHom, ?_, ?_⟩⟩
+      refine ⟨⟨CommRingCat.ofHom (CategoryTheory.inv f).hom.toRingHom, ?_, ?_⟩⟩
       · ext a
         exact congrArg (fun g : A' ⟶ A' => g.hom a) (IsIso.hom_inv_id f)
       · ext a
@@ -83,14 +84,14 @@ theorem liftsAlong_of_isIso {A A' : Deformation.ArtinianLocalAlgCat.{u, u, u} Λ
     exact isIso_of_reflects_iso _ (Over.post B.inclusion)
   have := hp.isStronglyCartesian_homLift (p.map i) i
   have : IsIso i := IsStronglyCartesian.isIso_of_base_isIso p (p.map i) i
-  exact ⟨inv i ≫ a, by simp⟩
+  exact ⟨CategoryTheory.inv i ≫ a, by simp⟩
 
 /-- The spectrum of a quotient of a ring whose spectrum lies in the site lies in the site. -/
 theorem contains_spec_of_surjective {R R' : Type u} [CommRing R] [CommRing R']
     (g : R →+* R') (hg : Function.Surjective g) (hR : B.Contains (Spec (.of R))) :
     B.Contains (Spec (.of R')) := by
   refine lt_of_le_of_lt ?_ hR
-  rw [Scheme.size_Spec, Scheme.size_Spec]
+  rw [AlgebraicGeometry.Scheme.size_Spec, AlgebraicGeometry.Scheme.size_Spec]
   exact max_le_max le_rfl (Cardinal.mk_le_of_surjective hg)
 
 /-- The scheme map underlying an arrow of `𝒳` lying over a morphism of the site. -/
@@ -252,3 +253,4 @@ theorem liftsAtResiduePoint_of_isSmallExtension
   exact h2
 
 end Deformation.Artin
+end Stacks

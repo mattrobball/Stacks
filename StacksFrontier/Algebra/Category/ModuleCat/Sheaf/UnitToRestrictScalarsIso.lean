@@ -20,11 +20,13 @@ an isomorphism exactly when `α` is, and it vanishes exactly when every componen
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u u' v'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C}
   {R R' : Sheaf J RingCat.{u}} (α : R ⟶ R')
@@ -68,3 +70,4 @@ theorem app_eq_zero_of_unitToRestrictScalarsObjUnit_eq_zero
   exact this
 
 end SheafOfModules
+end Stacks

@@ -161,7 +161,7 @@ Tag 0FXV that proves it.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
   TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 open Stacks.Cohomology.DerivedProjectionFormula
@@ -192,9 +192,9 @@ cohomology again has quasi-coherent cohomology.  This is
 `AlgebraicGeometry.isQuasicoherent_derivedPushforward_affineLocal`, read at the object
 `⟨A, hA⟩` of `D_QCoh(𝒪_V)`. -/
 lemma isQCohAll_derivedPushforward {V W : Scheme.{u}} (p : V ⟶ W) [QuasiCompact p]
-    [QuasiSeparated p] {A : DerivedCategory V.Modules} (hA : IsQCohAll A) :
-    IsQCohAll ((derivedPushforward p.toLRSHom.toShHom).obj A) :=
-  fun j => isQuasicoherent_derivedPushforward_affineLocal p ⟨A, hA⟩ j
+    [QuasiSeparated p] {A : DerivedCategory V.Modules} (hA : AlgebraicGeometry.IsQCohAll A) :
+    AlgebraicGeometry.IsQCohAll ((derivedPushforward p.toLRSHom.toShHom).obj A) :=
+  fun j => AlgebraicGeometry.isQuasicoherent_derivedPushforward_affineLocal p ⟨A, hA⟩ j
 
 /-! ### The two orders of the projection formula, and what separates them -/
 
@@ -293,9 +293,9 @@ the square in the orientation `f := b`, `g := a`, `f' := p`, `g' := q`;
 `AlgebraicGeometry.TorIndependent.symm`
 puts the Tor-independence hypothesis in that orientation. -/
 theorem isIso_kunnethBaseChangeLeg_pullback_of_torIndependent
-    (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    [QuasiCompact b] [QuasiSeparated b] (hTor : TorIndependent a b)
-    (M : DerivedCategory Y.Modules) (hM : IsQCohAll M) :
+    (h08IB : AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u})
+    [QuasiCompact b] [QuasiSeparated b] (hTor : AlgebraicGeometry.TorIndependent a b)
+    (M : DerivedCategory Y.Modules) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (kunnethBaseChangeLeg a.toLRSHom.toShHom b.toLRSHom.toShHom
       (pullback.fst a b).toLRSHom.toShHom (pullback.snd a b).toLRSHom.toShHom
       (Stacks.Cohomology.GlobalKunneth.toShHom_pullback_condition a b) M) :=
@@ -323,15 +323,15 @@ This is *not* the hypothesis `hproj₂` of
 the same projection formula with the two tensor factors interchanged; see the implementation
 notes for what is missing between them. -/
 theorem isIso_projectionFormulaMap_pullbackFst_of_projectionFormula
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u})
+    (h08EU : AlgebraicGeometry.ProjectionFormulaIsIsoOnQuasicoherent.{u})
     [QuasiCompact b] [QuasiSeparated b]
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (projectionFormulaMap (pullback.fst a b).toLRSHom.toShHom
       ((derivedPullback (pullback.snd a b).toLRSHom.toShHom).obj M) K) :=
   h08EU (pullback.fst a b) inferInstance inferInstance
     ((derivedPullback (pullback.snd a b).toLRSHom.toShHom).obj M) K
-    (isQCohAll_dpull (pullback.snd a b) hM) hK
+    (AlgebraicGeometry.isQCohAll_dpull (pullback.snd a b) hM) hK
 
 /-- **`hproj₂` from Tag 08EU at `p`.**  The interchanged-order projection formula
 
@@ -349,27 +349,27 @@ only gap between `hproj₂` and Tag 08EU — is supplied by
 `Stacks.Cohomology.DerivedRelativeCupProduct.pullbackTensorComparisonBraided`, so it is no
 longer a hypothesis of this statement. -/
 theorem isIso_adjunctionTensorMapRight_pullbackFst_of_braided
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u})
+    (h08EU : AlgebraicGeometry.ProjectionFormulaIsIsoOnQuasicoherent.{u})
     [QuasiCompact b] [QuasiSeparated b]
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (adjunctionTensorMapRight
       (derivedAdjunction (pullback.fst a b).toLRSHom.toShHom)
       (Functor.uncurry.obj (derivedTensorProductFunctor X.toRingedSpace.sheaf))
-      (Functor.uncurry.obj (derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf))
+      (Functor.uncurry.obj (derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf))
       (pullbackTensorComparison (pullback.fst a b).toLRSHom.toShHom) K
       ((derivedPullback (pullback.snd a b).toLRSHom.toShHom).obj M)) :=
   isIso_adjunctionTensorMapRight_of_braiding
     (derivedAdjunction (pullback.fst a b).toLRSHom.toShHom)
     (Functor.uncurry.obj (derivedTensorProductFunctor X.toRingedSpace.sheaf))
-    (Functor.uncurry.obj (derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf))
+    (Functor.uncurry.obj (derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf))
     (pullbackTensorComparison (pullback.fst a b).toLRSHom.toShHom)
-    (derivedBraiding X.toRingedSpace) (derivedBraiding (pullback a b).toRingedSpace)
-    (fun g g' => derivedBraiding_naturality (pullback a b).toRingedSpace g g')
+    (derivedBraiding X.toRingedSpace) (derivedBraiding (Limits.pullback a b).toRingedSpace)
+    (fun g g' => derivedBraiding_naturality (Limits.pullback a b).toRingedSpace g g')
     (pullbackTensorComparisonBraided (pullback.fst a b).toLRSHom.toShHom) K
     ((derivedPullback (pullback.snd a b).toLRSHom.toShHom).obj M)
     (isIso_derivedBraiding X.toRingedSpace _ _)
-    (isIso_derivedBraiding (pullback a b).toRingedSpace _ _)
+    (isIso_derivedBraiding (Limits.pullback a b).toRingedSpace _ _)
     (isIso_projectionFormulaMap_pullbackFst_of_projectionFormula a b h08EU K M hK hM)
 
 /-- **The first conclusion of Tag 0FLQ at the fibre product of two schemes, reduced to its two
@@ -396,16 +396,16 @@ unchanged.
 No `@[stacks 0FLQ]` attribute is carried: `h08EU`, `h08IB` and `hproj₂` are hypotheses that
 Tag 0FLQ does not have. -/
 theorem isIso_kunnethMap_pullback_of_torIndependent
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u})
-    (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
+    (h08EU : AlgebraicGeometry.ProjectionFormulaIsIsoOnQuasicoherent.{u})
+    (h08IB : AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u})
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M)
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M)
     (hproj₂ : IsIso (adjunctionTensorMapRight
       (derivedAdjunction (pullback.fst a b).toLRSHom.toShHom)
       (Functor.uncurry.obj (derivedTensorProductFunctor X.toRingedSpace.sheaf))
-      (Functor.uncurry.obj (derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf))
+      (Functor.uncurry.obj (derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf))
       (pullbackTensorComparison (pullback.fst a b).toLRSHom.toShHom) K
       ((derivedPullback (pullback.snd a b).toLRSHom.toShHom).obj M))) :
     IsIso (kunnethMap a.toLRSHom.toShHom b.toLRSHom.toShHom
@@ -441,19 +441,19 @@ situation recorded in the implementation notes of
 
 No `@[stacks 0FLQ]` attribute is carried, for the same reason as above and for `hκ` besides. -/
 theorem isIso_kunnethGlobalMapScheme_of_torIndependent
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u})
-    (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
+    (h08EU : AlgebraicGeometry.ProjectionFormulaIsIsoOnQuasicoherent.{u})
+    (h08IB : AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u})
     [IsAffine S] [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (κ : Stacks.Cohomology.GlobalKunneth.GlobalCupProduct S.toRingedSpace)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M)
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M)
     (hκ : IsIso (κ.app ((derivedPushforward a.toLRSHom.toShHom).obj K,
       (derivedPushforward b.toLRSHom.toShHom).obj M)))
     (hproj₂ : IsIso (adjunctionTensorMapRight
       (derivedAdjunction (pullback.fst a b).toLRSHom.toShHom)
       (Functor.uncurry.obj (derivedTensorProductFunctor X.toRingedSpace.sheaf))
-      (Functor.uncurry.obj (derivedTensorProductFunctor (pullback a b).toRingedSpace.sheaf))
+      (Functor.uncurry.obj (derivedTensorProductFunctor (Limits.pullback a b).toRingedSpace.sheaf))
       (pullbackTensorComparison (pullback.fst a b).toLRSHom.toShHom) K
       ((derivedPullback (pullback.snd a b).toLRSHom.toShHom).obj M))) :
     IsIso (Stacks.Cohomology.GlobalKunneth.kunnethGlobalMapScheme a b κ K M) :=
@@ -480,12 +480,12 @@ edit.
 
 No `@[stacks 0FLQ]` attribute is carried: both are hypotheses Tag 0FLQ does not have. -/
 theorem isIso_kunnethMap_pullback_of_torIndependent_of_braided
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u})
-    (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
+    (h08EU : AlgebraicGeometry.ProjectionFormulaIsIsoOnQuasicoherent.{u})
+    (h08IB : AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u})
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (kunnethMap a.toLRSHom.toShHom b.toLRSHom.toShHom
       (pullback.fst a b).toLRSHom.toShHom (pullback.snd a b).toLRSHom.toShHom
       (pullback.fst a b ≫ a).toLRSHom.toShHom rfl
@@ -497,13 +497,13 @@ theorem isIso_kunnethMap_pullback_of_torIndependent_of_braided
 cites.**  `isIso_kunnethGlobalMapScheme_of_torIndependent` with `hproj₂` discharged through the
 proved braiding compatibility; `hκ` stays, for the reason recorded there. -/
 theorem isIso_kunnethGlobalMapScheme_of_torIndependent_of_braided
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u})
-    (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
+    (h08EU : AlgebraicGeometry.ProjectionFormulaIsIsoOnQuasicoherent.{u})
+    (h08IB : AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u})
     [IsAffine S] [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (κ : Stacks.Cohomology.GlobalKunneth.GlobalCupProduct S.toRingedSpace)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M)
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M)
     (hκ : IsIso (κ.app ((derivedPushforward a.toLRSHom.toShHom).obj K,
       (derivedPushforward b.toLRSHom.toShHom).obj M))) :
     IsIso (Stacks.Cohomology.GlobalKunneth.kunnethGlobalMapScheme a b κ K M) :=
@@ -525,11 +525,11 @@ interchanged-order conjugation they need is the proved braiding compatibility; `
 
 Still no `@[stacks 0FLQ]` attribute: `h08IB` is a hypothesis Tag 0FLQ does not have. -/
 theorem isIso_kunnethMap_pullback_of_torIndependent_of_baseChange
-    (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
+    (h08IB : AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u})
     [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M) :
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M) :
     IsIso (kunnethMap a.toLRSHom.toShHom b.toLRSHom.toShHom
       (pullback.fst a b).toLRSHom.toShHom (pullback.snd a b).toLRSHom.toShHom
       (pullback.fst a b ≫ a).toLRSHom.toShHom rfl
@@ -541,12 +541,12 @@ theorem isIso_kunnethMap_pullback_of_torIndependent_of_baseChange
 `isIso_kunnethGlobalMapScheme_of_torIndependent_of_braided` with `h08EU` discharged the same way.
 `hκ` stays, for the reason recorded at that statement. -/
 theorem isIso_kunnethGlobalMapScheme_of_torIndependent_of_baseChange
-    (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
+    (h08IB : AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasicoherent.{u})
     [IsAffine S] [QuasiCompact a] [QuasiSeparated a] [QuasiCompact b] [QuasiSeparated b]
-    (hTor : TorIndependent a b)
+    (hTor : AlgebraicGeometry.TorIndependent a b)
     (κ : Stacks.Cohomology.GlobalKunneth.GlobalCupProduct S.toRingedSpace)
     (K : DerivedCategory X.Modules) (M : DerivedCategory Y.Modules)
-    (hK : IsQCohAll K) (hM : IsQCohAll M)
+    (hK : AlgebraicGeometry.IsQCohAll K) (hM : AlgebraicGeometry.IsQCohAll M)
     (hκ : IsIso (κ.app ((derivedPushforward a.toLRSHom.toShHom).obj K,
       (derivedPushforward b.toLRSHom.toShHom).obj M))) :
     IsIso (Stacks.Cohomology.GlobalKunneth.kunnethGlobalMapScheme a b κ K M) :=

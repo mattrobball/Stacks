@@ -75,7 +75,7 @@ not proved in this file.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules TopologicalSpace
 open Stacks.AlgebraicGeometry.HigherDirectImageCoherent
 open Stacks.AlgebraicGeometry.DevissageBounded
 open Stacks.AlgebraicGeometry.IrreducibleDevissage
@@ -102,14 +102,14 @@ This is `ConfinedDevissage.HasKilledIdealGenericIsoSubIn` with
 Tag 01YG wants. -/
 def HasKilledIdealGenericIsoSub (X : Scheme.{u}) : Prop :=
   ∀ Z : Closeds X, IsIrreducible (Z : Set X) →
-    ∀ Q : X.Modules, Q.IsQuasicoherent → Q.IsCoherent →
+    ∀ Q : X.Modules, Q.IsQuasicoherent → (Root.SheafOfModules.IsCoherent Q) →
       (∀ U : X.affineOpens, (IdealPowerSmul.closedIdeal Z).ideal U •
-          (⊤ : Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
-      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : IsIntegral W) (r : ℕ)
+          (⊤ : _root_.Submodule Γ(X, U.val) Γ(Q, U.val)) = ⊥) →
+      ∃ (W : Scheme.{u}) (i : W ⟶ X) (_ : IsClosedImmersion i) (_ : AlgebraicGeometry.IsIntegral W) (r : ℕ)
         (I : (SheafOfModules.unit W.ringCatSheaf).Submodule),
         I.toSheafOfModules.IsQuasicoherent ∧
-          ((Scheme.Modules.pushforward i).obj
-            (∐ fun _ : Fin r => I.toSheafOfModules)).IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+            (∐ fun _ : Fin r => I.toSheafOfModules))) ∧
           ∃ φ : (Scheme.Modules.pushforward i).obj (∐ fun _ : Fin r => I.toSheafOfModules) ⟶ Q,
             Mono φ ∧ ∃ (V : X.Opens) (ξ : X), ξ ∈ V ∧ ξ ∈ (Z : Set X) ∧
               IsIso ((Scheme.Modules.restrictFunctor V.ι).map φ)
@@ -156,7 +156,7 @@ theorem hasKilledIdealDevissage_of_hasKilledIdealGenericIsoSub
     h Z hZirr Q hQq hQc hkill
   have hsupp : SheafOfModules.supp (cokernel φ) ⊂ (Z : Set X) :=
     ConfinedDevissage.supp_cokernel_ssubset_of_killed Z Q hQq hkill φ V hiso ξ hξV hξZ
-  have hCc : (cokernel φ).IsCoherent := isCoherent_cokernel' φ hAc hQc
+  have hCc : (Root.SheafOfModules.IsCoherent (cokernel φ)) := isCoherent_cokernel' φ hAc hQc
   rcases Nat.eq_zero_or_pos r with hr | hr
   · subst hr
     have hcz : IsZero (∐ fun _ : Fin 0 => I.toSheafOfModules) :=
@@ -169,10 +169,10 @@ theorem hasKilledIdealDevissage_of_hasKilledIdealGenericIsoSub
       rw [hφ0, ← cokernelZeroIsoTarget_inv]
       infer_instance
     have hQsupp : SheafOfModules.supp Q ⊂ (Z : Set X) := by
-      rw [supp_eq_of_iso (asIso (cokernel.π φ))]
+      rw [SheafOfModules.supp_eq_of_iso (asIso (cokernel.π φ))]
       exact hsupp
     exact hasDevissageWith_single isIdealPushforward_or_supp_ssubset_of_iso' hQc (Or.inr hQsupp)
-  · have hIc : ((Scheme.Modules.pushforward i).obj I.toSheafOfModules).IsCoherent :=
+  · have hIc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :=
       ConfinedDevissage.isCoherent_pushforward_of_isCoherent_pushforward_coproduct i
         I.toSheafOfModules r hr hAc
     refine hasDevissageWith_trans' isIdealPushforward_or_supp_ssubset_of_iso' φ hQc ?_ ?_
@@ -193,34 +193,34 @@ This replaces the hypothesis
 `Stacks.AlgebraicGeometry.IrreducibleDevissage.property_of_hasKilledIdealCoproductSub` — which
 is stronger than the conclusion of Tag 01YE in the two respects recorded there — by that
 conclusion itself, strengthened in no respect. -/
-theorem property_of_hasKilledIdealGenericIsoSub (X : Scheme.{u}) [IsNoetherian X]
+theorem property_of_hasKilledIdealGenericIsoSub (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (h : HasKilledIdealGenericIsoSub X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   property_of_hasKilledIdealDevissage X
     (hasKilledIdealDevissage_of_hasKilledIdealGenericIsoSub h) P hzero hext hideal
 
 /-- **The statement of Tag 01YG verbatim on the confined conclusion of [Stacks, Tag 01YE]** — the
 predicate `ConfinedDevissage.HasKilledIdealGenericIsoSubIn` that
 [Stacks, Tag 01YH] consumes, so that Tags 01YG and 01YH rest on one statement. -/
-theorem property_of_hasKilledIdealGenericIsoSubIn (X : Scheme.{u}) [IsNoetherian X]
+theorem property_of_hasKilledIdealGenericIsoSubIn (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (h : ConfinedDevissage.HasKilledIdealGenericIsoSubIn X)
     (P : X.Modules → Prop)
     (hzero : P (⊤_ X.Modules))
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      S.X₁.IsCoherent → S.X₂.IsCoherent → S.X₃.IsCoherent → P S.X₁ → P S.X₃ → P S.X₂)
-    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      (Root.SheafOfModules.IsCoherent S.X₁) → (Root.SheafOfModules.IsCoherent S.X₂) → (Root.SheafOfModules.IsCoherent S.X₃) → P S.X₁ → P S.X₃ → P S.X₂)
+    (hideal : ∀ {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
       (I : (SheafOfModules.unit Z.ringCatSheaf).Submodule),
       I.toSheafOfModules.IsQuasicoherent →
       P ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)) :
-    ∀ F : X.Modules, F.IsCoherent → P F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → P F :=
   property_of_hasKilledIdealGenericIsoSub X
     (hasKilledIdealGenericIsoSub_of_hasKilledIdealGenericIsoSubIn h) P hzero hext hideal
 

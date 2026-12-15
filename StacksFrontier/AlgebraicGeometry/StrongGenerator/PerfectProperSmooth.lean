@@ -94,8 +94,8 @@ generator" is `CategoryTheory.ObjectProperty.IsStrongTriangulatedGenerator`, Mat
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -120,7 +120,7 @@ variable {C D : Type*} [Category C] [HasZeroObject C] [HasShift C ℤ] [Preaddit
 binary products. -/
 private lemma isClosedUnderBinaryProducts_triangEnvelopeIter_zero (Q : ObjectProperty D) :
     (Q.triangEnvelopeIter 0).IsClosedUnderBinaryProducts := by
-  have h := isClosedUnderBinaryProducts_retractClosure (Q.shiftClosure ℤ).binaryProductsClosure
+  have h := CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_retractClosure (Q.shiftClosure ℤ).binaryProductsClosure
   rwa [← Q.triangEnvelopeIter_zero] at h
 
 variable (F : C ⥤ D) [F.CommShift ℤ] [F.IsTriangulated]
@@ -136,11 +136,11 @@ theorem triangEnvelopeIter_inverseImage_of_le {P : ObjectProperty C} {Q : Object
     (h : P ≤ (Q.triangEnvelopeIter 0).inverseImage F) (n : ℕ) :
     P.triangEnvelopeIter n ≤ (Q.triangEnvelopeIter n).inverseImage F := by
   have hret : ∀ m : ℕ, ((Q.triangEnvelopeIter m).inverseImage F).IsStableUnderRetracts :=
-    fun m => isStableUnderRetracts_inverseImage _ F
+    fun m => CategoryTheory.ObjectProperty.isStableUnderRetracts_inverseImage _ F
   have base : P.triangEnvelopeIter 0 ≤ (Q.triangEnvelopeIter 0).inverseImage F := by
     have := hret 0
     have := isClosedUnderBinaryProducts_triangEnvelopeIter_zero Q
-    have := isClosedUnderBinaryProducts_inverseImage F (Q.triangEnvelopeIter 0)
+    have := CategoryTheory.ObjectProperty.isClosedUnderBinaryProducts_inverseImage F (Q.triangEnvelopeIter 0)
     rw [triangEnvelopeIter_zero, retractClosure_le_iff]
     exact limitsClosure_le (by rwa [shiftClosure_le_iff])
   induction n with
@@ -172,7 +172,7 @@ object of `C` is zero. So the conclusion of [Stacks, Tag 0FZ6] is not met by the
 witness `𝒢 = 0` unless `D_perf(𝒪_X)` itself vanishes. -/
 theorem isZero_of_isStrongTriangulatedGenerator_zero
     (h : (ObjectProperty.singleton (0 : C)).IsStrongTriangulatedGenerator) (K : C) : IsZero K := by
-  refine IsClassicalTriangulatedGenerator.isZero_of_rightOrthogonal_shiftClosure
+  refine CategoryTheory.ObjectProperty.IsClassicalTriangulatedGenerator.isZero_of_rightOrthogonal_shiftClosure
     h.isClassicalTriangulatedGenerator ?_
   intro Z g hZ
   obtain ⟨W, A, e, hW⟩ := hZ
@@ -193,13 +193,13 @@ subcategory.** This is the ringed-space statement
 space underlying `X` at the locally small localization universe at which
 `AlgebraicGeometry.perfectDerived` is formed. The universe arguments are written out because the
 level of the derived-category instance is not something unification will read off the value. -/
-theorem isTriangulated_isPerfect_locallySmall (X : Scheme.{u}) :
+theorem _root_.Stacks.AlgebraicGeometry.isTriangulated_isPerfect_locallySmall (X : Scheme.{u}) :
     ObjectProperty.IsTriangulated
       (fun K : DerivedCategory X.Modules => IsPerfect (X := X.toRingedSpace) K) :=
   @Stacks.Cohomology.PerfectTriangulatedSubcategory.isTriangulated_isPerfect.{u, u}
     X.toRingedSpace inferInstance
 
-attribute [local instance] isTriangulated_isPerfect_locallySmall
+attribute [local instance] Stacks.AlgebraicGeometry.isTriangulated_isPerfect_locallySmall
 
 /-- **[Stacks, Tag 0FZ6].** Let `k` be a field and let `X` be a scheme proper and smooth over
 `k`. Then `D_perf(𝒪_X)` has a strong generator.
@@ -231,11 +231,11 @@ functoriality of the stages `⟨−⟩ₙ` along an exact functor, the content o
 here as `Stacks.TriangulatedGenerators.triangEnvelopeIter_inverseImage_of_le`. Disclaimed: the \
 construction of `ℰ`, `𝒢`, `Φ` and the two identities; accordingly this proof consumes neither \
 properness nor smoothness directly — both enter only through the carried hypotheses"]
-theorem isStrongTriangulatedGenerator_of_diagonalEnvelope {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f] [Smooth f] (G : perfectDerived X)
+theorem _root_.Stacks.AlgebraicGeometry.isStrongTriangulatedGenerator_of_diagonalEnvelope {k : Type u} [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f] [Smooth f] (G : Stacks.AlgebraicGeometry.perfectDerived X)
     (box diag : DerivedCategory (pullback f f).Modules)
     (hdiag : (ObjectProperty.singleton box).triangEnvelope diag)
-    (Φ : perfectDerived X → DerivedCategory (pullback f f).Modules ⥤ perfectDerived X)
+    (Φ : Stacks.AlgebraicGeometry.perfectDerived X → DerivedCategory (pullback f f).Modules ⥤ Stacks.AlgebraicGeometry.perfectDerived X)
     [∀ K, (Φ K).CommShift ℤ] [∀ K, (Φ K).IsTriangulated]
     (hdiagΦ : ∀ K, (Φ K).obj diag ≅ K)
     (hboxΦ : ∀ K, ((ObjectProperty.singleton G).triangEnvelopeIter 0) ((Φ K).obj box)) :

@@ -73,7 +73,9 @@ the colimit comes from some stage, the two primes agree.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- A ring map inducing algebraic extensions on residue fields preserves profiniteness of
 prime spectra. -/
@@ -229,3 +231,4 @@ theorem primeSpectrum_isProfinite_of_directLimit
   exact ⟨i, y, by simp [hy]⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

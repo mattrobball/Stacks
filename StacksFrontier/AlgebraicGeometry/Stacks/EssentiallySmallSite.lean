@@ -79,39 +79,42 @@ sites of Stacks 0GR0.
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
 section General
 
-variable {C : Type u₁} [Category.{v₁} C]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C]
 
 /-- A full subcategory of an essentially small category is essentially small. -/
-theorem essentiallySmall_fullSubcategory (P : ObjectProperty C) [EssentiallySmall.{w} C] :
-    EssentiallySmall.{w} P.FullSubcategory :=
-  essentiallySmall_of_fully_faithful P.ι
+theorem essentiallySmall_fullSubcategory (P : CategoryTheory.ObjectProperty C) [CategoryTheory.EssentiallySmall.{w} C] :
+    CategoryTheory.EssentiallySmall.{w} P.FullSubcategory :=
+  CategoryTheory.essentiallySmall_of_fully_faithful P.ι
 
 end General
 
 namespace Functor.IsFiberedInGroupoids
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} {𝒞 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒞] {p : 𝒮 ⥤ 𝒞}
+variable {𝒮 : Type u₁} {𝒞 : Type u₂} [CategoryTheory.Category.{v₁} 𝒮] [CategoryTheory.Category.{v₂} 𝒞] {p : 𝒮 ⥤ 𝒞}
 
 /-- An object of a category fibred in groupoids can be transported along an isomorphism of its
 image in the base: if `e : U ≅ p.obj x` then some `y` lying over `U` is isomorphic to `x`.
 
 The lift of `e.hom` supplied by the fibred-in-groupoids condition is strongly cartesian, hence
 an isomorphism because `e.hom` is one. -/
-theorem exists_obj_eq_of_iso (hp : p.IsFiberedInGroupoids) {U : 𝒞} {x : 𝒮} (e : U ≅ p.obj x) :
+theorem exists_obj_eq_of_iso (hp : (IsFiberedInGroupoids p)) {U : 𝒞} {x : 𝒮} (e : U ≅ p.obj x) :
     ∃ y : 𝒮, p.obj y = U ∧ Nonempty (y ≅ x) := by
   obtain ⟨y, φ, hφ⟩ := hp.exists_lift e.hom x rfl
   have hlift := hφ
   have : p.IsStronglyCartesian e.hom φ := hp.isStronglyCartesian_homLift e.hom φ
-  have : IsIso φ := Functor.IsStronglyCartesian.isIso_of_base_isIso p e.hom φ
-  exact ⟨y, IsHomLift.domain_eq p e.hom φ, ⟨asIso φ⟩⟩
+  have : CategoryTheory.IsIso φ := CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso p e.hom φ
+  exact ⟨y, CategoryTheory.IsHomLift.domain_eq p e.hom φ, ⟨CategoryTheory.asIso φ⟩⟩
 
 /-- The isomorphism classes of the total category of a category fibred in groupoids are
 `w`-small as soon as those of the base and of each fibre are.
@@ -119,26 +122,26 @@ theorem exists_obj_eq_of_iso (hp : p.IsFiberedInGroupoids) {U : 𝒞} {x : 𝒮}
 Every object is isomorphic to one lying over the chosen representative of its base
 isomorphism class, by `exists_obj_eq_of_iso`, so the pairs consisting of a base isomorphism
 class and an isomorphism class in the fibre over its representative exhaust `Skeleton 𝒮`. -/
-theorem small_skeleton (hp : p.IsFiberedInGroupoids) [Small.{w} (Skeleton 𝒞)]
-    [∀ U : 𝒞, Small.{w} (Skeleton (p.Fiber U))] : Small.{w} (Skeleton 𝒮) := by
+theorem small_skeleton (hp : (IsFiberedInGroupoids p)) [Small.{w} (CategoryTheory.Skeleton 𝒞)]
+    [∀ U : 𝒞, Small.{w} (CategoryTheory.Skeleton (p.Fiber U))] : Small.{w} (CategoryTheory.Skeleton 𝒮) := by
   refine small_of_surjective
-    (f := fun s : (Σ c : Skeleton 𝒞, Skeleton (p.Fiber ((fromSkeleton 𝒞).obj c))) =>
-      toSkeleton (Fiber.fiberInclusion.obj ((fromSkeleton _).obj s.2))) ?_
+    (f := fun s : (Σ c : CategoryTheory.Skeleton 𝒞, CategoryTheory.Skeleton (p.Fiber ((CategoryTheory.fromSkeleton 𝒞).obj c))) =>
+      CategoryTheory.toSkeleton (CategoryTheory.Functor.Fiber.fiberInclusion.obj ((CategoryTheory.fromSkeleton _).obj s.2))) ?_
   intro q
   obtain ⟨y, hy, ⟨ey⟩⟩ := hp.exists_obj_eq_of_iso
-    (fromSkeletonToSkeletonIso (p.obj ((fromSkeleton 𝒮).obj q)))
-  refine ⟨⟨toSkeleton (p.obj ((fromSkeleton 𝒮).obj q)), toSkeleton (Fiber.mk hy)⟩, ?_⟩
-  exact (congr_toSkeleton_of_iso
-    (Fiber.fiberInclusion.mapIso (fromSkeletonToSkeletonIso (Fiber.mk hy)) ≪≫ ey)).trans
-      (toSkeleton_fromSkeleton_obj q)
+    (CategoryTheory.fromSkeletonToSkeletonIso (p.obj ((CategoryTheory.fromSkeleton 𝒮).obj q)))
+  refine ⟨⟨CategoryTheory.toSkeleton (p.obj ((CategoryTheory.fromSkeleton 𝒮).obj q)), CategoryTheory.toSkeleton (CategoryTheory.Functor.Fiber.mk hy)⟩, ?_⟩
+  exact (CategoryTheory.congr_toSkeleton_of_iso
+    (CategoryTheory.Functor.Fiber.fiberInclusion.mapIso (CategoryTheory.fromSkeletonToSkeletonIso (CategoryTheory.Functor.Fiber.mk hy)) ≪≫ ey)).trans
+      (CategoryTheory.toSkeleton_fromSkeleton_obj q)
 
 /-- The total category of a category fibred in groupoids is essentially small as soon as the
 base is, each fibre is, and the total category is locally small. -/
-theorem essentiallySmall (hp : p.IsFiberedInGroupoids) [EssentiallySmall.{w} 𝒞]
-    [LocallySmall.{w} 𝒮] (h : ∀ U : 𝒞, EssentiallySmall.{w} (p.Fiber U)) :
-    EssentiallySmall.{w} 𝒮 := by
-  have : ∀ U : 𝒞, Small.{w} (Skeleton (p.Fiber U)) := fun U => have := h U; inferInstance
-  exact (essentiallySmall_iff 𝒮).2 ⟨hp.small_skeleton, inferInstance⟩
+theorem essentiallySmall (hp : (IsFiberedInGroupoids p)) [CategoryTheory.EssentiallySmall.{w} 𝒞]
+    [CategoryTheory.LocallySmall.{w} 𝒮] (h : ∀ U : 𝒞, CategoryTheory.EssentiallySmall.{w} (p.Fiber U)) :
+    CategoryTheory.EssentiallySmall.{w} 𝒮 := by
+  have : ∀ U : 𝒞, Small.{w} (CategoryTheory.Skeleton (p.Fiber U)) := fun U => have := h U; inferInstance
+  exact (CategoryTheory.essentiallySmall_iff 𝒮).2 ⟨hp.small_skeleton, inferInstance⟩
 
 /-! ### Over categories
 
@@ -155,24 +158,25 @@ about the fibres: `Over x` embeds fully faithfully into `Over (p.obj x)`.
 This is what makes the *localizations* of the fppf site of an algebraic stack, and of its
 flat-fppf and lisse-étale subsites, essentially small — hence what makes sheafification, `Ext`
 and injective resolutions available on them — without assuming the site itself to be. -/
-theorem essentiallySmall_over (hp : p.IsFiberedInGroupoids) [EssentiallySmall.{w} 𝒞] (x : 𝒮) :
-    EssentiallySmall.{w} (Over x) :=
+theorem essentiallySmall_over (hp : (IsFiberedInGroupoids p)) [CategoryTheory.EssentiallySmall.{w} 𝒞] (x : 𝒮) :
+    CategoryTheory.EssentiallySmall.{w} (CategoryTheory.Over x) :=
   have := hp.faithful_overPost x
   have := hp.full_overPost x
-  have : EssentiallySmall.{w} (Over (p.obj x)) := inferInstance
-  essentiallySmall_of_fully_faithful (Over.post (X := x) p)
+  have : CategoryTheory.EssentiallySmall.{w} (CategoryTheory.Over (p.obj x)) := inferInstance
+  CategoryTheory.essentiallySmall_of_fully_faithful (CategoryTheory.Over.post (X := x) p)
 
 end Functor.IsFiberedInGroupoids
 
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf category over a scheme is essentially small as soon as the size-bounded
 category of schemes underlying the big fppf site is. -/
@@ -234,12 +238,13 @@ end AlgebraicGeometry.Stack
 end
 
 @[expose] public section
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 universe u v w
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (hp : (Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) (P : ObjectProperty X)
 section
 variable [EssentiallySmall.{u} X]
@@ -251,3 +256,4 @@ instance essentiallySmall_subsite : EssentiallySmall.{u} P.FullSubcategory :=
 end
 end AlgebraicGeometry.Stack
 end
+end Stacks

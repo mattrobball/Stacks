@@ -54,9 +54,10 @@ so that `Deformation.Examples.baseSection_map` is one composition of restriction
 * [Stacks Project, Tag 0CK2](https://stacks.math.columbia.edu/tag/0CK2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -160,3 +161,4 @@ theorem ker_app_specialMap_eq_span (P : SchemeDeformationCategory (Λ := Λ) (k 
 end Deformation.Examples
 
 end
+end Stacks

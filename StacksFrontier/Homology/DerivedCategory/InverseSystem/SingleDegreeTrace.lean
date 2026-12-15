@@ -20,7 +20,8 @@ coefficient complex is a flat sheaf placed in degree `0`, as in the proof of
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Trace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Trace
 
 universe v
 
@@ -68,3 +69,4 @@ theorem eval_perfectDerivedTrace_single {R : Type} [CommRing R] (M : ModuleCat.{
   rfl
 
 end CategoryTheory.FilteredDerived
+end Stacks

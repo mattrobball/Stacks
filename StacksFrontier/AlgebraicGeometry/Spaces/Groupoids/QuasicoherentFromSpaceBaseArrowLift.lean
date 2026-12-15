@@ -36,15 +36,17 @@ proves its unit, naturality and composition identities.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
   {X : AlgebraicSpaces B S hS} (φ : G.objects ⟶ X)
   (hpb : IsPullback G.target.hom G.source.hom φ.hom φ.hom)
@@ -140,3 +142,4 @@ theorem composablePairLift_comp_comp (a b c : P ⟶ G.objects) (hab : a ≫ φ =
 end AlgebraicGeometry.Space
 
 end
+end Stacks

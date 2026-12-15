@@ -68,18 +68,18 @@ the differential graded modules of `D(E, d)`.
   noncommutative geometry*.
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open Stacks.Duality.CompactBoundedness StacksDraft.DerivedModel
+open Stacks.Duality.CompactBoundedness _root_.Stacks.StacksDraft.DerivedModel
 
 namespace AlgebraicGeometry
 
@@ -87,61 +87,61 @@ universe u
 
 /-- `D_QCoh(O_X)` on the derived category of the ambient modules of the scheme read as a ringed
 site, at the standard model. -/
-abbrev qcohDerivedProperty (X : Scheme.{u}) :
-    ObjectProperty (@DerivedCategory (RingedSite.TensorModO.{u, u, u, u, u}
+abbrev _root_.Stacks.AlgebraicGeometry.qcohDerivedProperty (X : Scheme.{u}) :
+    ObjectProperty (@DerivedCategory (Stacks.AlgebraicGeometry.RingedSite.TensorModO.{u, u, u, u, u}
       (Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X)) _ _
         (HasDerivedCategory.standard _)) :=
-  @DerivedCategoryB.derivedCategoryB X.Modules _ _ (HasDerivedCategory.standard X.Modules)
+  @Stacks.DerivedCategoryB.derivedCategoryB X.Modules _ _ (HasDerivedCategory.standard X.Modules)
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)
 
 /-- Quasi-coherence of `O_X`-modules is a weak Serre property. -/
-alias isWeakSerre_isQuasicoherent :=
+alias _root_.Stacks.AlgebraicGeometry.isWeakSerre_isQuasicoherent :=
   Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre
 
 /-- `D_QCoh(O_X)` at the standard model is closed under isomorphisms. -/
-theorem isClosedUnderIsomorphisms_qcohDerivedProperty
-    (X : Scheme.{u}) : (qcohDerivedProperty X).IsClosedUnderIsomorphisms :=
-  @DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms X.Modules _ _
-    (HasDerivedCategory.standard X.Modules) _ (isWeakSerre_isQuasicoherent X)
+theorem _root_.Stacks.AlgebraicGeometry.isClosedUnderIsomorphisms_qcohDerivedProperty
+    (X : Scheme.{u}) : (Stacks.AlgebraicGeometry.qcohDerivedProperty X).IsClosedUnderIsomorphisms :=
+  @Stacks.DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms X.Modules _ _
+    (HasDerivedCategory.standard X.Modules) _ (Stacks.AlgebraicGeometry.isWeakSerre_isQuasicoherent X)
 
-attribute [local instance] AlgebraicGeometry.isClosedUnderIsomorphisms_qcohDerivedProperty
+attribute [local instance] Stacks.AlgebraicGeometry.isClosedUnderIsomorphisms_qcohDerivedProperty
 
 /-- `D_QCoh(O_X)` at the standard model is a triangulated subcategory. -/
-theorem isTriangulated_qcohDerivedProperty
-    (X : Scheme.{u}) : (qcohDerivedProperty X).IsTriangulated :=
-  @DerivedCategoryB.derivedCategoryB_isTriangulated X.Modules _ _
-    (HasDerivedCategory.standard X.Modules) _ (isWeakSerre_isQuasicoherent X)
+theorem _root_.Stacks.AlgebraicGeometry.isTriangulated_qcohDerivedProperty
+    (X : Scheme.{u}) : (Stacks.AlgebraicGeometry.qcohDerivedProperty X).IsTriangulated :=
+  @Stacks.DerivedCategoryB.derivedCategoryB_isTriangulated X.Modules _ _
+    (HasDerivedCategory.standard X.Modules) _ (Stacks.AlgebraicGeometry.isWeakSerre_isQuasicoherent X)
 
-attribute [local instance] AlgebraicGeometry.isTriangulated_qcohDerivedProperty
+attribute [local instance] Stacks.AlgebraicGeometry.isTriangulated_qcohDerivedProperty
 
 /-- The scheme read as a ringed site. -/
 local notation "𝒮" X => Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite X
 
 /-- The derived category of the ambient modules of the scheme read as a ringed site, at the
 standard model: the model on which the derived tensor product of Tag 09LX is built. -/
-abbrev stdDerived (X : Scheme.{u}) :=
-  @DerivedCategory (RingedSite.TensorModO.{u, u, u, u, u} (𝒮 X)) _ _ (HasDerivedCategory.standard _)
+abbrev _root_.Stacks.AlgebraicGeometry.stdDerived (X : Scheme.{u}) :=
+  @DerivedCategory (Stacks.AlgebraicGeometry.RingedSite.TensorModO.{u, u, u, u, u} (𝒮 X)) _ _ (HasDerivedCategory.standard _)
 
 /-- The localization functor of `stdDerived`. -/
-abbrev stdQ (X : Scheme.{u}) :
-    CochainComplex (RingedSite.TensorModO.{u, u, u, u, u} (𝒮 X)) ℤ ⥤ stdDerived X :=
+abbrev _root_.Stacks.AlgebraicGeometry.stdQ (X : Scheme.{u}) :
+    CochainComplex (Stacks.AlgebraicGeometry.RingedSite.TensorModO.{u, u, u, u, u} (𝒮 X)) ℤ ⥤ Stacks.AlgebraicGeometry.stdDerived X :=
   @DerivedCategory.Q _ _ _ (HasDerivedCategory.standard _)
 
 /-- **Tag 09IS at `stdDerived`.** A quasi-compact quasi-separated scheme has a perfect object `G`
 of `D(O_X)` generating `D_QCoh(O_X)`: an object `L` of `D_QCoh(O_X)` with `Hom(G[n], L) = 0` for
 all `n` is zero. -/
-theorem exists_isPerfect_generator_stdDerived (X : Scheme.{u}) [CompactSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.exists_isPerfect_generator_stdDerived (X : Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] :
-    ∃ G : stdDerived X, IsPerfectStd (show Dstd X from G) ∧
-      ∀ L : stdDerived X, qcohDerivedProperty X L →
+    ∃ G : Stacks.AlgebraicGeometry.stdDerived X, IsPerfectStd (show Dstd X from G) ∧
+      ∀ L : Stacks.AlgebraicGeometry.stdDerived X, Stacks.AlgebraicGeometry.qcohDerivedProperty X L →
         (∀ (n : ℤ) (f : G⟦n⟧ ⟶ L), f = 0) → IsZero L :=
   Stacks.SheafOfModules.exists_isPerfect_generator_modules X
 
 /-- **Tag 09M4 at `stdDerived`.** A perfect object `G` of `D(O_X)` on a quasi-compact
 quasi-separated scheme has only finitely many nonzero `Ext^n(G, G)`: it is bounded, as `X` is
 quasi-compact, and Tag 09M4 (2) applies with `L = G`. -/
-theorem finite_setOf_not_subsingleton_stdDerived (X : Scheme.{u}) [CompactSpace X]
-    [QuasiSeparatedSpace X] (G : stdDerived X) (hG : IsPerfectStd (show Dstd X from G)) :
+theorem _root_.Stacks.AlgebraicGeometry.finite_setOf_not_subsingleton_stdDerived (X : Scheme.{u}) [CompactSpace X]
+    [QuasiSeparatedSpace X] (G : Stacks.AlgebraicGeometry.stdDerived X) (hG : IsPerfectStd (show Dstd X from G)) :
     {n : ℤ | ¬ Subsingleton (G ⟶ G⟦n⟧)}.Finite := by
   obtain ⟨a, b, hGa, hGb⟩ :=
     @Stacks.AlgebraicGeometry.PerfectCohomology.exists_isGE_isLE_of_isPerfect X _
@@ -153,31 +153,31 @@ theorem finite_setOf_not_subsingleton_stdDerived (X : Scheme.{u}) [CompactSpace 
 quasi-separated scheme is a compact object of `D_QCoh(O_X)`, for direct sums indexed by the
 universe of `X`. Tag 09M1 is proved in this library at the locally small model; compactness at a
 fixed index universe is carried across the comparison of the two models. -/
-theorem isCompactObject_stdDerived (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
-    (G : stdDerived X) (hG : IsPerfectStd (show Dstd X from G))
-    (hGP : qcohDerivedProperty X G) :
-    IsCompactObject.{u} (⟨G, hGP⟩ : (qcohDerivedProperty X).FullSubcategory) := by
-  change IsCompactObject.{u}
+theorem _root_.Stacks.AlgebraicGeometry.isCompactObject_stdDerived (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
+    (G : Stacks.AlgebraicGeometry.stdDerived X) (hG : IsPerfectStd (show Dstd X from G))
+    (hGP : Stacks.AlgebraicGeometry.qcohDerivedProperty X G) :
+    Stacks.CategoryTheory.IsCompactObject.{u} (⟨G, hGP⟩ : (Stacks.AlgebraicGeometry.qcohDerivedProperty X).FullSubcategory) := by
+  change Stacks.CategoryTheory.IsCompactObject.{u}
     (⟨G, hGP⟩ : @Stacks.Duality.quasiCoherentDerivedCategory X
       (HasDerivedCategory.standard X.Modules))
   let e := Stacks.Duality.StandardModel.quasiCoherentModelEquiv X
-  have h₁ : IsCompactObject.{u} (e.functor.obj ⟨G, hGP⟩) :=
+  have h₁ : Stacks.CategoryTheory.IsCompactObject.{u} (e.functor.obj ⟨G, hGP⟩) :=
     Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect X (e.functor.obj ⟨G, hGP⟩)
       (isPerfect_toLocallySmall G hG)
   have := modelEquiv_functor_additive (HasDerivedCategory.standard X.Modules)
-    (Scheme.Modules.hasDerivedCategory X)
-  have : (e.functor ⋙ (@DerivedCategoryB.derivedCategoryB X.Modules _ _
-      (Scheme.Modules.hasDerivedCategory X)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
+  have : (e.functor ⋙ (@Stacks.DerivedCategoryB.derivedCategoryB X.Modules _ _
+      (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι).Additive :=
-    inferInstanceAs ((@DerivedCategoryB.derivedCategoryB X.Modules _ _
+    inferInstanceAs ((@Stacks.DerivedCategoryB.derivedCategoryB X.Modules _ _
       (HasDerivedCategory.standard X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙
       (modelEquiv (HasDerivedCategory.standard X.Modules)
-        (Scheme.Modules.hasDerivedCategory X)).functor).Additive
+        (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)).functor).Additive
   have : e.functor.Additive := Functor.additive_of_comp_faithful e.functor
-    (@DerivedCategoryB.derivedCategoryB X.Modules _ _ (Scheme.Modules.hasDerivedCategory X)
+    (@Stacks.DerivedCategoryB.derivedCategoryB X.Modules _ _ (Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory X)
       (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι
-  exact (isCompactObject_iff_isCompactObject_obj e.functor _).2 h₁
+  exact (Stacks.CategoryTheory.isCompactObject_iff_isCompactObject_obj e.functor _).2 h₁
 
 /-- **The construction of Tag 09M5, at the standard model.** For a quasi-compact quasi-separated
 scheme `X` there is a complex `K` of `O_X`-modules, K-injective (as `liftComplex K`, the complex
@@ -187,62 +187,62 @@ the endomorphism algebra is formed from), whose endomorphism differential graded
 
 This keeps the data of the source's proof — the complex, its K-injectivity and the functor — for
 the consumers of the construction (Remark 09SU). -/
-theorem exists_isKInjective_tensorWithComplexDerived_lift_isEquivalence (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.exists_isKInjective_tensorWithComplexDerived_lift_isEquivalence (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] :
-    ∃ (K : CochainComplex (RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ)
-      (_ : (RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K).IsKInjective),
+    ∃ (K : CochainComplex (Stacks.AlgebraicGeometry.RingedSite.ModO.{u, u, u, u} (𝒮 X)) ℤ)
+      (_ : (Stacks.AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K).IsKInjective),
       {i : ℤ | Nontrivial
-        ((RingedSite.Rep.{u, u, u, u, u, 0} (𝒮 X) ℤ K).algebra.Cohomology i)}.Finite ∧
-      ∃ hP : ∀ M, qcohDerivedProperty X
-          ((RingedSite.tensorWithComplexDerived.{u, u, u, u, u, 0} (𝒮 X) ℤ K).obj M),
-        ((qcohDerivedProperty X).lift _ hP).IsEquivalence := by
-  obtain ⟨G, hGperf, hGgen⟩ := exists_isPerfect_generator_stdDerived X
-  have hGP : qcohDerivedProperty X G := isQuasicoherent_of_isPerfectStd G hGperf
+        ((Stacks.AlgebraicGeometry.RingedSite.Rep.{u, u, u, u, u, 0} (𝒮 X) ℤ K).algebra.Cohomology i)}.Finite ∧
+      ∃ hP : ∀ M, Stacks.AlgebraicGeometry.qcohDerivedProperty X
+          ((Stacks.AlgebraicGeometry.RingedSite.tensorWithComplexDerived.{u, u, u, u, u, 0} (𝒮 X) ℤ K).obj M),
+        ((Stacks.AlgebraicGeometry.qcohDerivedProperty X).lift _ hP).IsEquivalence := by
+  obtain ⟨G, hGperf, hGgen⟩ := Stacks.AlgebraicGeometry.exists_isPerfect_generator_stdDerived X
+  have hGP : Stacks.AlgebraicGeometry.qcohDerivedProperty X G := isQuasicoherent_of_isPerfectStd G hGperf
   -- the K-injective representative `K` of `G`
-  obtain ⟨K, hKinj, ⟨eK⟩⟩ := RingedSite.exists_isKInjective_liftComplex_iso (𝒮 X) G
+  obtain ⟨K, hKinj, ⟨eK⟩⟩ := Stacks.AlgebraicGeometry.RingedSite.exists_isKInjective_liftComplex_iso (𝒮 X) G
   refine ⟨K, hKinj, ?_⟩
-  have hKP : qcohDerivedProperty X
-      ((stdQ X).obj (RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K)) :=
-    (qcohDerivedProperty X).prop_of_iso eK.symm hGP
+  have hKP : Stacks.AlgebraicGeometry.qcohDerivedProperty X
+      ((Stacks.AlgebraicGeometry.stdQ X).obj (Stacks.AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K)) :=
+    (Stacks.AlgebraicGeometry.qcohDerivedProperty X).prop_of_iso eK.symm hGP
   -- Tag 09M3: the derived tensor product lands in `D_QCoh`
-  have hKP' : RingedSite.tensorModOQuasicoherentDerived.{u, u, u, u, u} (𝒮 X)
-      ((stdQ X).obj (RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K)) := by
-    rw [RingedSite.tensorModOQuasicoherentDerived,
-      RingedSite.tensorModOQuasicoherent_schemeRingedSite_eq X]
+  have hKP' : Stacks.AlgebraicGeometry.RingedSite.tensorModOQuasicoherentDerived.{u, u, u, u, u} (𝒮 X)
+      ((Stacks.AlgebraicGeometry.stdQ X).obj (Stacks.AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K)) := by
+    rw [Stacks.AlgebraicGeometry.RingedSite.tensorModOQuasicoherentDerived,
+      Stacks.AlgebraicGeometry.RingedSite.tensorModOQuasicoherent_schemeRingedSite_eq X]
     exact hKP
-  have hP : ∀ M, qcohDerivedProperty X
-      ((RingedSite.tensorWithComplexDerived.{u, u, u, u, u, 0} (𝒮 X) ℤ K).obj M) := fun M =>
-    RingedSite.derivedCategoryB_isQuasicoherent_tensorWithComplexDerived_obj_scheme X K hKP' M
+  have hP : ∀ M, Stacks.AlgebraicGeometry.qcohDerivedProperty X
+      ((Stacks.AlgebraicGeometry.RingedSite.tensorWithComplexDerived.{u, u, u, u, u, 0} (𝒮 X) ℤ K).obj M) := fun M =>
+    Stacks.AlgebraicGeometry.RingedSite.derivedCategoryB_isQuasicoherent_tensorWithComplexDerived_obj_scheme X K hKP' M
   refine ⟨?_, hP, ?_⟩
   · -- equation 09M6 and Tag 09M4: finitely many nonzero cohomology groups
-    refine RingedSite.finite_setOf_nontrivial_cohomology_rep.{u, u, u, u, u} (𝒮 X) K
-      ((finite_setOf_not_subsingleton_stdDerived X G hGperf).subset fun n hn => ?_)
+    refine Stacks.AlgebraicGeometry.RingedSite.finite_setOf_nontrivial_cohomology_rep.{u, u, u, u, u} (𝒮 X) K
+      ((Stacks.AlgebraicGeometry.finite_setOf_not_subsingleton_stdDerived X G hGperf).subset fun n hn => ?_)
     change ¬ Subsingleton _ at hn ⊢
     exact fun hs => hn
       ((Iso.homCongr eK ((CategoryTheory.shiftFunctor _ n).mapIso eK)).subsingleton_congr.2 hs)
   · -- the equivalence: Tags 09LZ, 09LY, 09J1, fed with Tags 09M1 and 09IS
-    have hsum : ∀ {ι : Type u} (Z : ι → stdDerived X)
-        (c : Cofan Z), IsColimit c → (∀ i, qcohDerivedProperty X (Z i)) →
-          qcohDerivedProperty X c.pt := fun Z c hc hZ =>
-      RingedSite.derivedCategoryB_prop_of_isColimit.{u, u, u, u, u} (𝒮 X)
-        (SheafOfModules.isQuasicoherent X.ringCatSheaf) (isWeakSerre_isQuasicoherent X)
+    have hsum : ∀ {ι : Type u} (Z : ι → Stacks.AlgebraicGeometry.stdDerived X)
+        (c : Cofan Z), IsColimit c → (∀ i, Stacks.AlgebraicGeometry.qcohDerivedProperty X (Z i)) →
+          Stacks.AlgebraicGeometry.qcohDerivedProperty X c.pt := fun Z c hc hZ =>
+      Stacks.AlgebraicGeometry.RingedSite.derivedCategoryB_prop_of_isColimit.{u, u, u, u, u} (𝒮 X)
+        (SheafOfModules.isQuasicoherent X.ringCatSheaf) (Stacks.AlgebraicGeometry.isWeakSerre_isQuasicoherent X)
         (fun M hM => Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_isColimit
           (fun i => hM i.as) (coproductIsCoproduct M)) Z c hc hZ
-    have hcompact : IsCompactObject.{u}
-        (⟨(stdQ X).obj (RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K), hKP⟩ :
-          (qcohDerivedProperty X).FullSubcategory) :=
-      isCompactObject_of_iso ((qcohDerivedProperty X).fullyFaithfulι.preimageIso
-        (X := ⟨_, hKP⟩) (Y := ⟨G, hGP⟩) eK) (isCompactObject_stdDerived X G hGperf hGP)
-    have hgen : ∀ L : stdDerived X, qcohDerivedProperty X L →
-        (∀ (n : ℤ) (f : ((stdQ X).obj
-          (RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K))⟦n⟧ ⟶ L), f = 0) → IsZero L := by
+    have hcompact : Stacks.CategoryTheory.IsCompactObject.{u}
+        (⟨(Stacks.AlgebraicGeometry.stdQ X).obj (Stacks.AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K), hKP⟩ :
+          (Stacks.AlgebraicGeometry.qcohDerivedProperty X).FullSubcategory) :=
+      Stacks.CategoryTheory.isCompactObject_of_iso ((Stacks.AlgebraicGeometry.qcohDerivedProperty X).fullyFaithfulι.preimageIso
+        (X := ⟨_, hKP⟩) (Y := ⟨G, hGP⟩) eK) (Stacks.AlgebraicGeometry.isCompactObject_stdDerived X G hGperf hGP)
+    have hgen : ∀ L : Stacks.AlgebraicGeometry.stdDerived X, Stacks.AlgebraicGeometry.qcohDerivedProperty X L →
+        (∀ (n : ℤ) (f : ((Stacks.AlgebraicGeometry.stdQ X).obj
+          (Stacks.AlgebraicGeometry.RingedSite.liftComplex.{u, u, u, u, u} (𝒮 X) K))⟦n⟧ ⟶ L), f = 0) → IsZero L := by
       intro L hL h
       refine hGgen L hL (fun n f => ?_)
       have h₀ := h n (((CategoryTheory.shiftFunctor _ n).mapIso eK).hom ≫ f)
       rw [← Iso.inv_hom_id_assoc ((CategoryTheory.shiftFunctor _ n).mapIso eK) f, h₀,
         comp_zero]
-    exact RingedSite.tensorWithComplexDerived_lift_isEquivalence_of_isCompactGenerator.{u, u, u,
-      u, u} (𝒮 X) K (qcohDerivedProperty X) hP hsum hKP hcompact hgen
+    exact Stacks.AlgebraicGeometry.RingedSite.tensorWithComplexDerived_lift_isEquivalence_of_isCompactGenerator.{u, u, u,
+      u, u} (𝒮 X) K (Stacks.AlgebraicGeometry.qcohDerivedProperty X) hP hsum hKP hcompact hgen
 
 /-- **Stacks 09M5** (Bondal–van den Bergh). *Let `X` be a quasi-compact and quasi-separated
 scheme. Then there exist a differential graded algebra `(E, d)` with only a finite number of
@@ -256,20 +256,20 @@ endomorphism algebra `Hom_{Comp^dg(O_X)}(K^•, K^•)` of a K-injective perfect
 `AlgebraicGeometry.exists_isKInjective_tensorWithComplexDerived_lift_isEquivalence`, followed by
 the comparison of the standard model with the chosen one. -/
 @[stacks 09M5]
-theorem exists_differentialGradedAlgebra_quasiCoherentDerivedCategory_equivalence
+theorem _root_.Stacks.AlgebraicGeometry.exists_differentialGradedAlgebra_quasiCoherentDerivedCategory_equivalence
     (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X] [HasDerivedCategory X.Modules] :
-    ∃ E : DifferentialGradedAlgebra.{0, u} ℤ,
+    ∃ E : Stacks.DifferentialGradedAlgebra.{0, u} ℤ,
       {i : ℤ | Nontrivial (E.Cohomology i)}.Finite ∧
-        Nonempty ((DerivedCategoryB.derivedCategoryB (A := X.Modules)
+        Nonempty ((Stacks.DerivedCategoryB.derivedCategoryB (A := X.Modules)
           (SheafOfModules.isQuasicoherent X.ringCatSheaf)).FullSubcategory ≌
-            DifferentialGradedModule.derivedCategory.{0, u, u} E) := by
+            Stacks.DifferentialGradedModule.derivedCategory.{0, u, u} E) := by
   obtain ⟨K, _, hfin, hP, hequiv⟩ :=
-    exists_isKInjective_tensorWithComplexDerived_lift_isEquivalence X
+    Stacks.AlgebraicGeometry.exists_isKInjective_tensorWithComplexDerived_lift_isEquivalence X
   exact ⟨_, hfin, ⟨(@derivedCategoryBModelEquiv X.Modules _ _
     (SheafOfModules.isQuasicoherent X.ringCatSheaf)
-    (isWeakSerre_isQuasicoherent X).isClosedUnderIsomorphisms inferInstance
+    (Stacks.AlgebraicGeometry.isWeakSerre_isQuasicoherent X).isClosedUnderIsomorphisms inferInstance
       (HasDerivedCategory.standard X.Modules)).trans
-    ((qcohDerivedProperty X).lift _ hP).asEquivalence.symm⟩⟩
+    ((Stacks.AlgebraicGeometry.qcohDerivedProperty X).lift _ hP).asEquivalence.symm⟩⟩
 
 end AlgebraicGeometry
 

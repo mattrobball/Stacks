@@ -35,13 +35,15 @@ the root (`AlgebraicGeometry.Space.rootSieve_mem_topology`).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Polynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Mapping `g f'` along a composite of ring maps, in two steps. -/
 private theorem map_mul_derivative_map {A A' K : Type*} [CommRing A] [CommRing A'] [CommRing K]
@@ -51,7 +53,7 @@ private theorem map_mul_derivative_map {A A' K : Type*} [CommRing A] [CommRing A
 
 /-- **Roots of standard étale polynomials exist étale locally on an affine chart.** -/
 theorem rootSieve_mem_topology_of_isAffine {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (U : SmallEtale B S hS F) [IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
+    (U : SmallEtale B S hS F) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)]
     (f g : Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)[X]) (hf : f.Monic)
     (c : Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤)) (hc : IsUnit c)
     (h : ∀ (K : Type u) [Field K] (ψ : Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤) →+* K),
@@ -59,12 +61,12 @@ theorem rootSieve_mem_topology_of_isAffine {F : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     rootSieve B S hS U f (g * derivative f) ∈ SmallEtale.topology B S hS F U := by
   let P : StandardEtalePair Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤) :=
     ⟨f, hf, g * derivative f, ⟨g, 0, 1, by ring⟩⟩
-  have : Surjective (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj U.obj.left, ⊤) P.Ring))) :=
-    ⟨P.comap_surjective_of_not_isNilpotent fun p _ ↦
+    ⟨(StandardEtalePair.comap_surjective_of_not_isNilpotent P) fun p _ ↦
       h p.ResidueField _ (hc.map (algebraMap _ p.ResidueField)).ne_zero⟩
   exact rootSieve_mem_topology B S hS U P
-    (Surjective.surj (f := standardEtaleSchemeHom B S hS U P))
+    (AlgebraicGeometry.Surjective.surj (f := standardEtaleSchemeHom B S hS U P))
 
 /-- Restriction of global functions along a composite of morphisms of étale charts. -/
 theorem chartFunctionRes_comp {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U W W' : SmallEtale B S hS F}
@@ -122,7 +124,7 @@ theorem structureSheaf_exists_root (W : SmallEtale B S hS Z.obj)
   rintro W'' _ ⟨W', k, j, hj, rfl⟩
   rw [Sieve.pullback_comp]
   refine (SmallEtale.topology B S hS Z.obj).pullback_stable k ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W'.obj.left) := hj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W'.obj.left) := hj
   refine (SmallEtale.topology B S hS Z.obj).superset_covering (rootSieve_le_pullback j f g)
     (rootSieve_mem_topology_of_isAffine W' _ _ (hf.map (chartFunctionRes B S hS j).hom) _
       (hc.map (chartFunctionRes B S hS j).hom) fun K _ ψ hψ ↦ ?_)
@@ -137,3 +139,4 @@ theorem structureSheaf_exists_root (W : SmallEtale B S hS Z.obj)
   exact h K (ψ.comp (chartFunctionRes B S hS j).hom) hψ
 
 end AlgebraicGeometry.Space
+end Stacks

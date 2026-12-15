@@ -45,23 +45,25 @@ Stacks 0D1K over a general base.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin AlgebraicGeometry.Space
+open _root_.CategoryTheory Deformation Deformation.Artin AlgebraicGeometry.Space
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S)
   (x₀ : CartesianProperFlatSpaces B S hS)
   (hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
 
 /-- The predeformation category `𝓕_{𝒳,k,x₀}` of `𝒳 = Spaces'_{fp, flat, proper}` over a general
 base, as a based category over `𝒞_Λ`. -/
@@ -81,8 +83,8 @@ abbrev tangentCoefficientFunctor :=
 finite-dimensional `k`-vector space `V`: `Ext¹` is computed on the model of the small étale site of
 `X₀`, and `k` acts through the coefficients. -/
 abbrev tangentExtFunctor : FGModuleCat.{u} k ⥤ ModuleCat.{u} k :=
-  (tangentCoefficientFunctor B S hS iΛ x₀ hx₀).homFunctorOfAdditive
-    (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS (baseStructureMap B S hS (y₀ := x₀))))
+  (CategoryTheory.Functor.homFunctorOfAdditive (tangentCoefficientFunctor B S hS iΛ x₀ hx₀)
+    (DerivedCategory.Q.obj (modelNaiveCotangentComplex B S hS (baseStructureMap B S hS (y₀ := x₀)))))
 
 /-! ### The class map on isomorphism classes -/
 
@@ -187,3 +189,4 @@ theorem tangentExtClassAt_naturality {V W : FGModuleCat.{u} k} (g : V ⟶ W)
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

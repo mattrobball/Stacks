@@ -96,7 +96,7 @@ section Statements
 
 open ModuleSheafCohomology
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
 
 /-- Global sections of a sheaf of modules, with the module structure forgotten. -/
 abbrev moduleGlobalSectionsUnconditional : SheafOfModules.{u} X.ringSheaf ⥤ AddCommGrpCat.{u} :=

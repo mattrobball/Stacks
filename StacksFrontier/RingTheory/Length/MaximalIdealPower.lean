@@ -30,9 +30,11 @@ The exponent is written `n + 1` rather than `n` with `n ≠ 0` because the nilpo
 exactly that exponent, and because the consumers produce an exponent and then enlarge it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 /-- **The quotient of a finite module by a positive power of the maximal ideal has finite
 length.** Here `A` is a Noetherian local ring and `M` a finite `A`-module. -/
@@ -78,3 +80,4 @@ public theorem finiteLength_quotient_of_contains_maximalIdealPower
 end Module
 
 end
+end Stacks

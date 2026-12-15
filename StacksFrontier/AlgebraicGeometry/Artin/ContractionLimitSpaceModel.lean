@@ -32,17 +32,19 @@ descended (`AlgebraicGeometry.exists_stage_relation`, `AlgebraicGeometry.exists_
 * [Stacks Project, Tag 07SK](https://stacks.math.columbia.edu/tag/07SK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The target of `relation B S hS tR sR` is the image of `sR` in schemes over `S`. -/
 theorem relation_target_eq {Ro Wo : BigFppfOver B S hS} (sR tR : Ro ⟶ Wo) :
@@ -61,8 +63,8 @@ site which are jointly monic in schemes over `S`, with witnesses of reflexivity,
 transitivity, form an étale equivalence relation. -/
 theorem isEtaleEquivalenceRelation_relation_of_witnesses
     {Wo Ro : BigFppfOver B S hS} (sR tR : Ro ⟶ Wo)
-    (hsE : Etale ((BigFppfOver.toScheme B S hS).map sR))
-    (htE : Etale ((BigFppfOver.toScheme B S hS).map tR))
+    (hsE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map sR))
+    (htE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map tR))
     (hjm : JointlyMono₂ ((Over.post (X := B.obj hS) B.inclusion).map sR)
       ((Over.post (X := B.obj hS) B.inclusion).map tR))
     (refl : Wo ⟶ Ro) (hrefl₁ : refl ≫ sR = 𝟙 Wo) (hrefl₂ : refl ≫ tR = 𝟙 Wo)
@@ -107,8 +109,8 @@ with a surjective étale atlas from `W` whose kernel pair is `R`, and every morp
 sheaf equalized by the two projections factors through it. -/
 theorem exists_quotient_of_witnesses
     {Wo Ro : BigFppfOver B S hS} (sR tR : Ro ⟶ Wo)
-    (hsE : Etale ((BigFppfOver.toScheme B S hS).map sR))
-    (htE : Etale ((BigFppfOver.toScheme B S hS).map tR))
+    (hsE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map sR))
+    (htE : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map tR))
     (hjm : JointlyMono₂ ((Over.post (X := B.obj hS) B.inclusion).map sR)
       ((Over.post (X := B.obj hS) B.inclusion).map tR))
     (refl : Wo ⟶ Ro) (hrefl₁ : refl ≫ sR = 𝟙 Wo) (hrefl₂ : refl ≫ tR = 𝟙 Wo)
@@ -118,9 +120,9 @@ theorem exists_quotient_of_witnesses
     (hcomp₂ : comp ≫ tR = pullback.snd tR sR ≫ tR) :
     ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS X)
       (q : yoneda.obj Wo ⟶ X),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q ∧
       IsPullback (yoneda.map sR) (yoneda.map tR) q q := by
   have : EssentiallySmall.{u} B.Schemes := AlgebraicGeometry.essentiallySmall_schemeBelow B.cutoff
@@ -137,3 +139,4 @@ theorem exists_quotient_of_witnesses
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,14 +68,16 @@ separatedness in hand, that is the only remaining input to
 
 -- `Functor.Fiber` and its inclusion are Mathlib definitions that are not implicit-reducible;
 -- the composites below cross from a fibre into the total category through them.
+namespace Stacks
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
 variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {J : GrothendieckTopology 𝒮}
@@ -88,16 +90,16 @@ over a member of the sieve factors through the chosen cartesian lift. -/
 theorem locallyEqual_fiberInclusion_map_of_pullbackFiberHom_eq {V : 𝒮} {a b : p.Fiber V}
     {m n : a ⟶ b} {T : Sieve V} (hT : T ∈ J V)
     (h : ∀ ⦃V' : 𝒮⦄ (e : V' ⟶ V), T.arrows e → pullbackFiberHom m e = pullbackFiberHom n e) :
-    p.LocallyEqual J (Fiber.fiberInclusion.map m) (Fiber.fiberInclusion.map n) := by
+    (LocallyEqual p J (Functor.Fiber.fiberInclusion.map m) (Functor.Fiber.fiberInclusion.map n)) := by
   have ha : p.obj a.val = V := a.property
   refine ⟨?_, T.pullback (eqToHom ha), J.pullback_stable _ hT, ?_⟩
-  · rw [IsHomLift.fac' p (𝟙 V) (Fiber.fiberInclusion.map m),
-      IsHomLift.fac' p (𝟙 V) (Fiber.fiberInclusion.map n)]
+  · rw [IsHomLift.fac' p (𝟙 V) (Functor.Fiber.fiberInclusion.map m),
+      IsHomLift.fac' p (𝟙 V) (Functor.Fiber.fiberInclusion.map n)]
   · intro w φ hφ
     have hlift : p.IsHomLift (p.map φ ≫ eqToHom ha) φ :=
       IsHomLift.of_fac' p _ φ rfl ha (by simp)
-    rw [← IsStronglyCartesian.fac p (p.map φ ≫ eqToHom ha)
-        (IsPreFibered.pullbackMap a.property (p.map φ ≫ eqToHom ha)) (id_comp _).symm φ,
+    rw [← Functor.IsStronglyCartesian.fac p (p.map φ ≫ eqToHom ha)
+        (Functor.IsPreFibered.pullbackMap a.property (p.map φ ≫ eqToHom ha)) (id_comp _).symm φ,
       assoc, assoc, ← pullbackFiberHom_fac m (p.map φ ≫ eqToHom ha),
       ← pullbackFiberHom_fac n (p.map φ ≫ eqToHom ha), h _ hφ]
 
@@ -107,11 +109,11 @@ separatedness statement that the first two stages of the construction of the sta
 available; `CategoryTheory.Functor.eq_of_pullbackFiberHom_locally_eq` is the same conclusion drawn
 instead from the full sheaf condition. -/
 theorem fiber_hom_eq_of_pullbackFiberHom_locally_eq
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
     {V : 𝒮} {a b : p.Fiber V} {m n : a ⟶ b} {T : Sieve V} (hT : T ∈ J V)
     (h : ∀ ⦃V' : 𝒮⦄ (e : V' ⟶ V), T.arrows e → pullbackFiberHom m e = pullbackFiberHom n e) :
     m = n :=
-  Fiber.hom_ext (hsep (locallyEqual_fiberInclusion_map_of_pullbackFiberHom_eq hT h))
+  Functor.Fiber.hom_ext (hsep (locallyEqual_fiberInclusion_map_of_pullbackFiberHom_eq hT h))
 
 /-! ### Separatedness of the morphism presheaves of the third stage -/
 
@@ -133,9 +135,9 @@ arrow `e ≫ f`; the compatibility of a morphism datum with the gluing isomorphi
 agreement of the base changes along `e` of the two morphisms attached to `f` itself, and
 `CategoryTheory.Functor.fiber_hom_eq_of_pullbackFiberHom_locally_eq` then identifies them. -/
 theorem locallyEqual_descentPairProj_iff
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
     {A B : DescentPair p J} (F G : A ⟶ B) :
-    (p.descentPairProj J).LocallyEqual J F G ↔ F = G := by
+    (LocallyEqual ((descentPairProj p J)) J F G) ↔ F = G := by
   refine ⟨fun hFG ↦ ?_, locallyEqual_of_eq⟩
   obtain ⟨X, rfl⟩ := DescentMor.exists_rep F
   obtain ⟨Y, rfl⟩ := DescentMor.exists_rep G
@@ -174,8 +176,8 @@ theorem locallyEqual_descentPairProj_iff
 the three stages.** The first two stages make the morphisms of their output separated
 (`CategoryTheory.Functor.locallyEqual_stageTwoProj_iff`), and the third preserves that. -/
 theorem locallyEqual_stageThreeProj_iff (q : 𝒳 ⥤ 𝒮) [q.IsFibered] (J : GrothendieckTopology 𝒮)
-    {A B : q.StageThree J} (F G : A ⟶ B) :
-    (q.stageThreeProj J).LocallyEqual J F G ↔ F = G :=
+    {A B : (StageThree q J)} (F G : A ⟶ B) :
+    (LocallyEqual ((stageThreeProj q J)) J F G) ↔ F = G :=
   locallyEqual_descentPairProj_iff (locallyEqual_stageTwoProj_iff _ _).mp F G
 
 /-! ### What the sheaf condition for the third stage now reduces to -/
@@ -188,25 +190,26 @@ still missing is the hypothesis `hglue` below: the analogue, for
 statement as an explicit hypothesis precisely so that the remaining obligation is a single named
 thing; it is **not** a proof that the morphism presheaves of the third stage are sheaves. -/
 theorem isMorSheaf_descentPairProj_of_amalgamation
-    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, p.LocallyEqual J a b → a = b)
-    (hglue : ∀ {A B : DescentPair p J} (u : (p.descentPairProj J).obj A ⟶
-        (p.descentPairProj J).obj B) {S : Sieve ((p.descentPairProj J).obj A)},
-      S ∈ J ((p.descentPairProj J).obj A) →
+    (hsep : ∀ {x y : 𝒳} {a b : x ⟶ y}, (LocallyEqual p J a b) → a = b)
+    (hglue : ∀ {A B : DescentPair p J} (u : ((descentPairProj p J)).obj A ⟶
+        ((descentPairProj p J)).obj B) {S : Sieve (((descentPairProj p J)).obj A)},
+      S ∈ J (((descentPairProj p J)).obj A) →
       ∀ (F : ∀ {W : DescentPair p J} (Φ : W ⟶ A),
-          S.arrows ((p.descentPairProj J).map Φ) → (W ⟶ B)),
+          S.arrows (((descentPairProj p J)).map Φ) → (W ⟶ B)),
         (∀ {W : DescentPair p J} (Φ : W ⟶ A)
-          (hΦ : S.arrows ((p.descentPairProj J).map Φ)),
-          (p.descentPairProj J).map (F Φ hΦ) = (p.descentPairProj J).map Φ ≫ u) →
+          (hΦ : S.arrows (((descentPairProj p J)).map Φ)),
+          ((descentPairProj p J)).map (F Φ hΦ) = ((descentPairProj p J)).map Φ ≫ u) →
         (∀ {W W' : DescentPair p J} (Ψ : W' ⟶ W) (Φ : W ⟶ A)
-          (hΦ : S.arrows ((p.descentPairProj J).map Φ))
-          (hΨΦ : S.arrows ((p.descentPairProj J).map (Ψ ≫ Φ))),
+          (hΦ : S.arrows (((descentPairProj p J)).map Φ))
+          (hΨΦ : S.arrows (((descentPairProj p J)).map (Ψ ≫ Φ))),
           F (Ψ ≫ Φ) hΨΦ = Ψ ≫ F Φ hΦ) →
-        ∃ G : A ⟶ B, (p.descentPairProj J).map G = u ∧
+        ∃ G : A ⟶ B, ((descentPairProj p J)).map G = u ∧
           ∀ {W : DescentPair p J} (Φ : W ⟶ A)
-            (hΦ : S.arrows ((p.descentPairProj J).map Φ)), Φ ≫ G = F Φ hΦ)
-    (U : 𝒮) (x y : (p.descentPairProj J).Fiber U) :
-    IsMorSheaf (p.descentPairProj J) J U x y :=
+            (hΦ : S.arrows (((descentPairProj p J)).map Φ)), Φ ≫ G = F Φ hΦ)
+    (U : 𝒮) (x y : ((descentPairProj p J)).Fiber U) :
+    IsMorSheaf ((descentPairProj p J)) J U x y :=
   isMorSheaf_of_locallyEqual_of_amalgamation
     (locallyEqual_descentPairProj_iff hsep _ _).mp hglue U x y
 
 end CategoryTheory.Functor
+end Stacks

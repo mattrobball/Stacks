@@ -68,6 +68,7 @@ hand, as elsewhere in this directory.
 * [Stacks Project, Tag 0GGR](https://stacks.math.columbia.edu/tag/0GGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -75,7 +76,7 @@ namespace TopologicalRing
 section
 
 open UniformSpace
-open scoped TensorProduct Topology
+open scoped _root_.TensorProduct Topology
 
 variable {A B R C : Type*} [CommRing A] [CommRing B] [CommRing R] [CommRing C]
   [Algebra A B] [Algebra A R] [Algebra A C]
@@ -240,3 +241,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

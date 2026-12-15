@@ -68,7 +68,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.projectiveSpaceAtUniverse
 /-- The nonvanishing open of the pulled-back `i`-th homogeneous coordinate is the preimage of
 the `i`-th standard chart `D₊(Tᵢ)`. -/
 theorem nvOpen_pullbackCoordSection {X : Scheme.{u}} {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) :
     nvOpen ((Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n))
         (pullbackCoordSection.{u} g i) =
       g ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) := by
@@ -77,7 +77,7 @@ theorem nvOpen_pullbackCoordSection {X : Scheme.{u}} {n : ℕ}
       Stacks.NonvanishingPullback.pullbackGlobalSection g (twistingSheafAtUniverse.{u} n)
         (coordGlobalSection.{u} n i) := by
     change ((Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n)).presheaf.map
-        (eqToHom (show g ⁻¹ᵁ (⊤ : (projectiveSpaceAtUniverse.{u} n).Opens) = ⊤ from rfl)).op
+        (eqToHom (show g ⁻¹ᵁ (⊤ : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens) = ⊤ from rfl)).op
         (Stacks.NonvanishingPullback.pullbackGlobalSection g (twistingSheafAtUniverse.{u} n)
           (coordGlobalSection.{u} n i)) = _
     exact Functor.map_id_apply _ _ _
@@ -94,7 +94,7 @@ theorem nvOpen_pullbackCoordSection {X : Scheme.{u}} {n : ℕ}
     (by rw [whereInvertible_coordGrading_eq_top]; trivial)
 
 /-- The pulled-back homogeneous coordinates generate `g ^* 𝒪(1)` at every stalk. -/
-theorem taut_generates {X : Scheme.{u}} {n : ℕ} (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
+theorem taut_generates {X : Scheme.{u}} {n : ℕ} (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     GeneratesStalks (pullbackCoordSection.{u} g) := by
   refine Stacks.AmpleImmersionReduction.generatesStalks_of_forall_exists_mem _ fun x => ?_
   have hint : ⨆ i : Fin (n + 1),
@@ -102,13 +102,13 @@ theorem taut_generates {X : Scheme.{u}} {n : ℕ} (g : X ⟶ projectiveSpaceAtUn
     AlgebraicGeometry.Proj.iSup_basicOpen_eq_top _ _
       (AlgebraicGeometry.projectiveSpaceOver.irrelevant_coordGrading_le_span_X n)
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hint.ge
-    (show g.base x ∈ (⊤ : (projectiveSpaceAtUniverse.{u} n).Opens) from trivial))
+    (show g.base x ∈ (⊤ : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens) from trivial))
   exact ⟨i, (nvOpen_pullbackCoordSection g i).ge hi⟩
 
 /-- The transition identity for the pulled-back coordinates: on every open inside
 `g ⁻¹ D₊(Tᵢ)` one has `g ^* Tⱼ = g ^* (Tⱼ/Tᵢ) · g ^* Tᵢ`. -/
 theorem resT_pullbackCoordSection_of_le {X : Scheme.{u}} {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1)) {W : X.Opens}
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1)) {W : X.Opens}
     (hle : W ≤ g ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) :
     resT W (pullbackCoordSection.{u} g j) =
       g.appLE (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) W hle
@@ -197,7 +197,7 @@ private theorem isIso_awayToSection (n : ℕ) (i : Fin (n + 1)) :
 coordinates.** The transition identity says the pulled-back fraction multiplies `g ^* Tᵢ` to
 `g ^* Tⱼ` on the chart, and the ratio is the only section doing that. -/
 private theorem appLE_coordFrac_taut {X : Scheme.{u}} {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1)) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1)) :
     g.appLE (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i))
         (nvCover (pullbackCoordSection.{u} g) i) (nvOpen_pullbackCoordSection g i).le
         ((AlgebraicGeometry.Proj.awayToSection (coordGrading.{u} n) (MvPolynomial.X i)).hom
@@ -209,7 +209,7 @@ private theorem appLE_coordFrac_taut {X : Scheme.{u}} {n : ℕ}
 chart are equal.** The chart is affine, so a morphism into it is determined by its effect on
 global sections, and the inclusion of the top open is an isomorphism. -/
 private theorem eq_of_appLE_chart {W : Scheme.{u}} {n : ℕ} (i : Fin (n + 1))
-    (f₁ f₂ : W ⟶ projectiveSpaceAtUniverse.{u} n)
+    (f₁ f₂ : W ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
     (e₁ : (⊤ : W.Opens) ≤
       f₁ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i))
     (e₂ : (⊤ : W.Opens) ≤
@@ -237,7 +237,7 @@ private theorem eq_of_appLE_chart {W : Scheme.{u}} {n : ℕ} (i : Fin (n + 1))
 /-- **The chart `X_{g ^* Tᵢ}` maps into `D₊(Tᵢ)` along `g`**, the chart being the whole preimage
 of `D₊(Tᵢ)`. -/
 private theorem top_le_preimage_ι_comp {X : Scheme.{u}} {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) :
     (⊤ : (nvCover (pullbackCoordSection.{u} g) i).toScheme.Opens) ≤
       ((nvCover (pullbackCoordSection.{u} g) i).ι ≫ g) ⁻¹ᵁ
         AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) :=
@@ -248,7 +248,7 @@ private theorem top_le_preimage_ι_comp {X : Scheme.{u}} {n : ℕ}
 /-- **The morphism of the ratio family out of `g ^* Tᵢ` maps into `D₊(Tᵢ)`**, its `i`-th ratio
 being `1`. -/
 private theorem top_le_preimage_toProj {X : Scheme.{u}} {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1)) :
     (⊤ : (nvCover (pullbackCoordSection.{u} g) i).toScheme.Opens) ≤
       toProjectiveSpaceAtUniverse (chartRatio (pullbackCoordSection.{u} g) i)
           (span_range_chartRatio (pullbackCoordSection.{u} g) i) ⁻¹ᵁ
@@ -261,7 +261,7 @@ private theorem top_le_preimage_toProj {X : Scheme.{u}} {n : ℕ}
 `(g ^* Tⱼ)/(g ^* Tᵢ)`**, read through
 `AlgebraicGeometry.Scheme.Opens.topIso`. -/
 private theorem appLE_top_coordFrac_ι_comp {X : Scheme.{u}} {n : ℕ}
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1)) :
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i j : Fin (n + 1)) :
     ((nvCover (pullbackCoordSection.{u} g) i).ι ≫ g).appLE
         (AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i)) ⊤
         (top_le_preimage_ι_comp g i)
@@ -279,7 +279,7 @@ private theorem appLE_top_coordFrac_ι_comp {X : Scheme.{u}} {n : ℕ}
 /-- **Every morphism to projective space is pinned by its own tautological coordinates**: on the
 chart where `g ^* Tᵢ` does not vanish, `g` is the morphism attached to the ratio family
 `(g ^* Tₖ)/(g ^* Tᵢ)`. -/
-theorem taut_pin {X : Scheme.{u}} {n : ℕ} (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+theorem taut_pin {X : Scheme.{u}} {n : ℕ} (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
     (i : Fin (n + 1)) :
     (nvCover (pullbackCoordSection.{u} g) i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio (pullbackCoordSection.{u} g) i)
@@ -299,7 +299,7 @@ theorem taut_pin {X : Scheme.{u}} {n : ℕ} (g : X ⟶ projectiveSpaceAtUniverse
 /-- **A morphism pinned by a generating family is unique**: the charts `X_{sᵢ}` cover `X`. -/
 theorem eq_of_pin {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
     [Stacks.Ample.IsInvertibleModule X M] (s : Fin (n + 1) → Γ(M, ⊤))
-    (hs : GeneratesStalks s) (g g' : X ⟶ projectiveSpaceAtUniverse.{u} n)
+    (hs : GeneratesStalks s) (g g' : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
     (h : ∀ i, (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     (h' : ∀ i, (nvCover s i).ι ≫ g' =
@@ -347,7 +347,7 @@ private theorem ratio_smul_of_iso {X : Scheme.{u}} {n : ℕ} {M N : X.Modules}
 /-- **Pinning only depends on the chart and on the ratios.** -/
 private theorem pin_of_eq {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
     [Stacks.Ample.IsInvertibleModule X M]
-    (s : Fin (n + 1) → Γ(M, ⊤)) (g : X ⟶ projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
+    (s : Fin (n + 1) → Γ(M, ⊤)) (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) (i : Fin (n + 1))
     (hpin : (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     {U : X.Opens} (hU : U = nvCover s i) {b : Fin (n + 1) → Γ(U.toScheme, ⊤)}
@@ -366,7 +366,7 @@ theorem pin_of_iso {X : Scheme.{u}} {n : ℕ} {M N : X.Modules}
     [Stacks.Ample.IsInvertibleModule X M] [Stacks.Ample.IsInvertibleModule X N]
     (s : Fin (n + 1) → Γ(M, ⊤)) (tt : Fin (n + 1) → Γ(N, ⊤)) (β : M ≅ N)
     (hβ : ∀ i, Scheme.Modules.Hom.app β.hom ⊤ (s i) = tt i)
-    (g : X ⟶ projectiveSpaceAtUniverse.{u} n)
+    (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
     (h : ∀ i, (nvCover s i).ι ≫ g =
       toProjectiveSpaceAtUniverse (chartRatio s i) (span_range_chartRatio s i))
     (i : Fin (n + 1)) :
@@ -434,42 +434,42 @@ def setoid (X : Scheme.{u}) (n : ℕ) : Setoid (GeneratingTuple X n) where
   iseqv := ⟨isomorphic_refl, isomorphic_symm, isomorphic_trans⟩
 
 /-- The set of pairs `(L, (s₀, …, sₙ))` on `X` up to the identification of Tag 01NE. -/
-abbrev Points (X : Scheme.{u}) (n : ℕ) : Type _ := Quotient (setoid X n)
+abbrev Points (X : Scheme.{u}) (n : ℕ) : Type _ := _root_.Quotient (setoid X n)
 
 /-! ### The tautological pair of a morphism -/
 
 /-- **The pair attached to a morphism to projective space**: the pullback of the twisting sheaf
 `𝒪(1)` together with the pullbacks of the homogeneous coordinates `T₀, …, Tₙ`. -/
-def tautological (g : X ⟶ projectiveSpaceAtUniverse.{u} n) : GeneratingTuple X n where
+def tautological (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) : GeneratingTuple X n where
   bundle := (Scheme.Modules.pullback g).obj (twistingSheafAtUniverse.{u} n)
   isInvertible := isInvertibleModule_pullback_twistingSheafAtUniverse g
   coord := pullbackCoordSection.{u} g
   generates := taut_generates g
 
 /-- The class of the pair attached to a morphism: the classifying map of Tag 01NE. -/
-def pointsOfHom (g : X ⟶ projectiveSpaceAtUniverse.{u} n) : Points X n := ⟦tautological g⟧
+def pointsOfHom (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) : Points X n := ⟦tautological g⟧
 
 /-! ### Pinning -/
 
 /-- A morphism is *pinned* by a pair `(L, s)` when on each chart `X_{sᵢ}` it is the morphism
 attached to the family of ratios `sₖ/sᵢ`. This is the chartwise description of the morphism
 Tag 01NE attaches to a pair. -/
-def IsPinned (t : GeneratingTuple X n) (g : X ⟶ projectiveSpaceAtUniverse.{u} n) : Prop :=
+def IsPinned (t : GeneratingTuple X n) (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) : Prop :=
   ∀ i, (nvCover t.coord i).ι ≫ g =
     toProjectiveSpaceAtUniverse (chartRatio t.coord i) (span_range_chartRatio t.coord i)
 
 /-- **A morphism is pinned by its own tautological pair.** -/
-theorem isPinned_tautological (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
+theorem isPinned_tautological (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     IsPinned (tautological g) g := fun i => taut_pin g i
 
 /-- **Pinning only depends on the pair up to the identification of Tag 01NE.** -/
 theorem isPinned_of_isomorphic {t t' : GeneratingTuple X n} (h : Isomorphic t t')
-    {g : X ⟶ projectiveSpaceAtUniverse.{u} n} (hg : IsPinned t g) : IsPinned t' g := by
+    {g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n} (hg : IsPinned t g) : IsPinned t' g := by
   obtain ⟨β, hβ⟩ := h
   exact fun i => pin_of_iso t.coord t'.coord β hβ g hg i
 
 /-- **A pinned morphism is unique**: the charts `X_{sᵢ}` cover `X`. -/
-theorem eq_of_isPinned {t : GeneratingTuple X n} {g g' : X ⟶ projectiveSpaceAtUniverse.{u} n}
+theorem eq_of_isPinned {t : GeneratingTuple X n} {g g' : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n}
     (hg : IsPinned t g) (hg' : IsPinned t g') : g = g' :=
   eq_of_pin t.coord t.generates g g' hg hg'
 
@@ -506,17 +506,17 @@ theorem bijective_pointsOfHom :
 global sections up to isomorphism. -/
 @[stacks 01NE "the representing bijection"]
 def pointsEquiv (X : Scheme.{u}) (n : ℕ) :
-    (X ⟶ projectiveSpaceAtUniverse.{u} n) ≃ Points X n :=
+    (X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) ≃ Points X n :=
   Equiv.ofBijective _ bijective_pointsOfHom
 
 /-- The bijection `pointsEquiv` sends a morphism `g` to the class of its tautological pair. -/
-@[simp] theorem pointsEquiv_apply (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
+@[simp] theorem pointsEquiv_apply (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     pointsEquiv X n g = ⟦tautological g⟧ := rfl
 
 /-- **A pair that pins a morphism is the tautological pair of that morphism**, up to the
 identification of Tag 01NE. -/
 theorem isomorphic_tautological_of_isPinned {t : GeneratingTuple X n}
-    {g : X ⟶ projectiveSpaceAtUniverse.{u} n} (hg : IsPinned t g) :
+    {g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n} (hg : IsPinned t g) :
     Isomorphic (tautological g) t := by
   obtain ⟨α, hα, hsec⟩ := exists_iso_pullback_twistingSheafAtUniverse t.coord g
     (isOpenCover_nvCover_of_generatesStalks t.coord t.generates) hg
@@ -524,7 +524,7 @@ theorem isomorphic_tautological_of_isPinned {t : GeneratingTuple X n}
 
 /-- The morphism classifying a pair is the unique morphism pinned by it. -/
 theorem pointsEquiv_symm_eq {t : GeneratingTuple X n}
-    {g : X ⟶ projectiveSpaceAtUniverse.{u} n} (hg : IsPinned t g) :
+    {g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n} (hg : IsPinned t g) :
     (pointsEquiv X n).symm ⟦t⟧ = g := by
   have h : pointsEquiv X n g = ⟦t⟧ :=
     Quotient.sound (isomorphic_tautological_of_isPinned hg)
@@ -536,7 +536,7 @@ theorem pointsEquiv_symm_eq {t : GeneratingTuple X n}
 def pullbackTuple (h : Y ⟶ X) (t : GeneratingTuple X n) : GeneratingTuple Y n where
   bundle := (Scheme.Modules.pullback h).obj t.bundle
   isInvertible := Stacks.InvertiblePullback.isInvertibleModule_pullback h t.bundle
-  coord := fun i => pullbackGlobalSections h t.bundle (t.coord i)
+  coord := fun i => AlgebraicGeometry.pullbackGlobalSections h t.bundle (t.coord i)
   generates := by
     let _ : Stacks.Ample.IsInvertibleModule Y ((Scheme.Modules.pullback h).obj t.bundle) :=
       Stacks.InvertiblePullback.isInvertibleModule_pullback h t.bundle
@@ -567,7 +567,7 @@ def pullbackPoints (h : Y ⟶ X) : Points X n → Points Y n :=
 /-- The classifying map is natural in the test scheme: the pair attached to `h ≫ g` is the
 pullback along `h` of the pair attached to `g`. -/
 @[stacks 01NE "naturality of the bijection in the test scheme"]
-theorem pointsOfHom_comp (h : Y ⟶ X) (g : X ⟶ projectiveSpaceAtUniverse.{u} n) :
+theorem pointsOfHom_comp (h : Y ⟶ X) (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     pointsOfHom (h ≫ g) = pullbackPoints h (pointsOfHom g) := by
   refine Quotient.sound (isomorphic_symm ⟨?_, ?_⟩)
   · exact (Scheme.Modules.pullbackComp h g).app (twistingSheafAtUniverse.{u} n)

@@ -45,15 +45,17 @@ definitional checks do not exploit inside composites.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.PrivateChern.isQuasicoherentOnSite_pullbackModule
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Inverse images of quotients of inverse images -/
 
@@ -61,7 +63,7 @@ section Quotients
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (E : Modules.{u, u} B S hS X.obj X.property)
 
 /-- **Inverse images of quotients compose**: for a quotient `q : v^*ℰ ⟶ ℒ` and `s' ≫ s`, the
@@ -161,8 +163,8 @@ section Reading
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) (hE : E.IsQuasicoherentOnSite)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 
 /-- **The reading of the inverse image of a quotient along a morphism of the site** is the inverse
 image of its reading, through the comparisons `g^*ℰ_v ≅ ℰ_{v'}` and
@@ -171,7 +173,7 @@ theorem readingFunctor_map_pullbackComparison_hom_comp_map {T' T : BigFppfOver B
     (g : T' ⟶ T) {v : representedAlgebraicSpace B S hS T ⟶ X}
     {v' : representedAlgebraicSpace B S hS T' ⟶ X} (w : representedSpaceMap B S hS g ≫ v = v')
     {L : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
-      (representedAlgebraicSpace B S hS T).property} (hL : L.IsQuasicoherentOnSite)
+      (representedAlgebraicSpace B S hS T).property} (hL : (SheafOfModules.IsQuasicoherentOnSite L))
     (q : (modulePullback B S hS v).obj E ⟶ L) :
     (readingFunctor T').map
         ((QuasiCoherentDescent.pullbackComparison B S hS (representedSpaceMap B S hS g) v v' w
@@ -179,7 +181,7 @@ theorem readingFunctor_map_pullbackComparison_hom_comp_map {T' T : BigFppfOver B
       (representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
         L hL).inv =
       (schemeReadingPullbackIso E hE g w).inv ≫
-        (Scheme.Modules.pullback (siteSchemeHom g)).map ((readingFunctor T).map q) := by
+        (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom g)).map ((readingFunctor T).map q) := by
   have h1 := schemeReadingPullbackIso_hom_eq hE g w
   have h2 := representedZariskiModulePullbackIso_naturality B S hS g
     (relativelyRepresentable_yoneda_map B S hS
@@ -200,8 +202,8 @@ section ReadingTwist
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E)
 
 include hfree in
@@ -233,7 +235,7 @@ def readingBundleTwist {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace 
 /-- The twist of a reading bundle is quasi-coherent on the site of the represented space. -/
 theorem isQuasicoherentOnSite_readingBundleTwist {T : BigFppfOver B S hS}
     (ψ : representedAlgebraicSpace B S hS T ⟶ X) :
-    (readingBundleTwist E hfree ψ).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (readingBundleTwist E hfree ψ)) :=
   ((representedQuasicoherentSchemeEquivalence B S hS (readingBundleSite E hfree ψ)).functor.obj
     ⟨Stacks.RelativeProj.tautologicalDatumTwist (schemeReading E ψ),
       isQuasicoherent_readingBundleTwist E hfree ψ⟩).property
@@ -277,7 +279,7 @@ theorem readingFunctor_map_inv_comp_of_quotientReadingHyp {T Y : BigFppfOver B S
     {ρ : T ⟶ Y} {ψY : representedAlgebraicSpace B S hS Y ⟶ X}
     {ψU : representedAlgebraicSpace B S hS T ⟶ X} (wρ : representedSpaceMap B S hS ρ ≫ ψY = ψU)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
-    (univ : (Scheme.Modules.pullback (siteSchemeHom ρ)).obj (schemeReading E ψY) ⟶ TU)
+    (univ : (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom ρ)).obj (schemeReading E ψY) ⟶ TU)
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
     (εL : representedZariskiModule B S hS T L ≅ TU) (q : N ⟶ L)
     (κ₀ : N ≅ (modulePullback B S hS ψU).obj E) (hq : QuotientReadingHyp E hE wρ univ εL q κ₀) :
@@ -312,7 +314,7 @@ theorem schemeReadingPullbackIso_inv_comp_map_tautologicalDatumUniv {T' T : BigF
     (hv' : representedSpaceMap B S hS (readingBundleSiteToBase E hfree ψ') ≫ ψ' = v')
     (h : representedSpaceMap B S hS (readingBundleSiteMap E hfree g w) ≫ v = v') :
     (schemeReadingPullbackIso E hE (readingBundleSiteMap E hfree g w) h).inv ≫
-        (Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteMap E hfree g w))).map
+        (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteMap E hfree g w))).map
           ((schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree ψ) hv).inv ≫
             Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E ψ)) ≫
         (Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso (siteSchemeHom g)
@@ -325,19 +327,19 @@ theorem schemeReadingPullbackIso_inv_comp_map_tautologicalDatumUniv {T' T : BigF
   exact (congrArg (fun z => _ ≫ z ≫ _) (CategoryTheory.Functor.map_comp _ _ _)).trans
     (inv_comp_inv_comp_eq_of_shape
       (schemeReadingPullbackIso E hE (readingBundleSiteMap E hfree g w) h)
-      ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteMap E hfree g w))).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteMap E hfree g w))).mapIso
         (schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree ψ) hv))
-      ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteMap E hfree g w))).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteMap E hfree g w))).map
         (Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E ψ)))
       (Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso (siteSchemeHom g)
         (schemeReading E ψ) (schemeReading E ψ') (schemeReadingPullbackIso E hE g w).symm).hom
-      ((Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteMap E hfree g w))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteMap E hfree g w))
           (siteSchemeHom (readingBundleSiteToBase E hfree ψ))).hom.app (schemeReading E ψ))
-      ((Scheme.Modules.pullbackCongr (congrArg (fun x => siteSchemeHom x) heq)).hom.app
+      ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (congrArg (fun x => siteSchemeHom x) heq)).hom.app
           (schemeReading E ψ))
-      ((Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteToBase E hfree ψ'))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteToBase E hfree ψ'))
           (siteSchemeHom g)).inv.app (schemeReading E ψ))
-      ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase E hfree ψ'))).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase E hfree ψ'))).map
           (schemeReadingPullbackIso E hE g w).hom)
       (schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree ψ') hv')
       (Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E ψ'))
@@ -350,8 +352,8 @@ their readings are, the reading being fully faithful on quasi-coherent modules
 private theorem exists_iso_comp_eq_of_reading {T : BigFppfOver B S hS}
     {M A A' : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS T).obj
       (representedAlgebraicSpace B S hS T).property}
-    (hM : M.IsQuasicoherentOnSite) (hA : A.IsQuasicoherentOnSite)
-    (hA' : A'.IsQuasicoherentOnSite) (x : M ⟶ A) (y : M ⟶ A')
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hA' : (SheafOfModules.IsQuasicoherentOnSite A')) (x : M ⟶ A) (y : M ⟶ A')
     (θr : (readingFunctor T).obj A ≅ (readingFunctor T).obj A')
     (h : (readingFunctor T).map x ≫ θr.hom = (readingFunctor T).map y) :
     ∃ θ : A ≅ A', x ≫ θ.hom = y := by
@@ -391,18 +393,18 @@ theorem exists_iso_pullbackComparison_hom_comp_map_of_reading {T' T : BigFppfOve
     (b : T' ⟶ T) {v : representedAlgebraicSpace B S hS T ⟶ X}
     {v'' : representedAlgebraicSpace B S hS T' ⟶ X} (h : representedSpaceMap B S hS b ≫ v = v'')
     {N L : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hL : L.IsQuasicoherentOnSite) (q : N ⟶ L) (κ₀ : N ≅ (modulePullback B S hS v).obj E)
+    (hL : (SheafOfModules.IsQuasicoherentOnSite L)) (q : N ⟶ L) (κ₀ : N ≅ (modulePullback B S hS v).obj E)
     {TU : ((BigFppfOver.toScheme B S hS).obj T).Modules}
     (εL : representedZariskiModule B S hS T L ≅ TU) (a : schemeReading E v ⟶ TU)
     (hq : (readingFunctor T).map (κ₀.inv ≫ q) = a ≫ εL.inv)
     {L' : Modules.{u, u} B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')}
-    (hL' : L'.IsQuasicoherentOnSite) (x' : (modulePullback B S hS v'').obj E ⟶ L')
+    (hL' : (SheafOfModules.IsQuasicoherentOnSite L')) (x' : (modulePullback B S hS v'').obj E ⟶ L')
     {TU' : ((BigFppfOver.toScheme B S hS).obj T').Modules}
     (εL' : representedZariskiModule B S hS T' L' ≅ TU') (a' : schemeReading E v'' ⟶ TU')
     (hx' : (readingFunctor T').map x' = a' ≫ εL'.inv)
-    (Θ : (Scheme.Modules.pullback (siteSchemeHom b)).obj TU ≅ TU')
+    (Θ : (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom b)).obj TU ≅ TU')
     (hΘ : (schemeReadingPullbackIso E hE b h).inv ≫
-      (Scheme.Modules.pullback (siteSchemeHom b)).map a ≫ Θ.hom = a') :
+      (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom b)).map a ≫ Θ.hom = a') :
     ∃ θ : (modulePullback B S hS (representedSpaceMap B S hS b)).obj L ≅ L',
       ((QuasiCoherentDescent.pullbackComparison B S hS (representedSpaceMap B S hS b) v v'' h
           E).hom ≫
@@ -412,8 +414,8 @@ theorem exists_iso_pullbackComparison_hom_comp_map_of_reading {T' T : BigFppfOve
   exact exists_iso_comp_eq_of_reading (isQuasicoherentOnSite_modulePullback_schemeReading E hE
       v'') hbL hL' _ _
     ((representedZariskiModulePullbackIso B S hS b (relativelyRepresentable_yoneda_map B S hS b)
-        L hL).symm ≪≫ (Scheme.Modules.pullback (siteSchemeHom b)).mapIso εL ≪≫ Θ ≪≫ εL'.symm)
-    (comp_hom_eq_of_shape (Scheme.Modules.pullback (siteSchemeHom b)) _
+        L hL).symm ≪≫ (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom b)).mapIso εL ≪≫ Θ ≪≫ εL'.symm)
+    (comp_hom_eq_of_shape (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom b)) _
       (representedZariskiModulePullbackIso B S hS b (relativelyRepresentable_yoneda_map B S hS b)
         L hL)
       (schemeReadingPullbackIso E hE b h) ((readingFunctor T).map (κ₀.inv ≫ q)) a εL Θ.hom εL'
@@ -434,14 +436,14 @@ theorem exists_iso_readingBundleSiteMap_quotient {T' T : BigFppfOver B S hS} (g 
     (h : representedSpaceMap B S hS (readingBundleSiteMap E hfree g w) ≫ v = v')
     {N L : Modules.{u, u} B S hS (yoneda.obj (readingBundleSite E hfree ψ))
       (isAlgebraicSpace_yoneda B S hS _)}
-    (hL : L.IsQuasicoherentOnSite) (q : N ⟶ L) (κ₀ : N ≅ (modulePullback B S hS v).obj E)
+    (hL : (SheafOfModules.IsQuasicoherentOnSite L)) (q : N ⟶ L) (κ₀ : N ≅ (modulePullback B S hS v).obj E)
     (εL : representedZariskiModule B S hS _ L ≅
       Stacks.RelativeProj.tautologicalDatumTwist (schemeReading E ψ))
     (hq : QuotientReadingHyp E hE hv (Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E ψ))
       εL q κ₀)
     {N' L' : Modules.{u, u} B S hS (yoneda.obj (readingBundleSite E hfree ψ'))
       (isAlgebraicSpace_yoneda B S hS _)}
-    (hL' : L'.IsQuasicoherentOnSite) (q' : N' ⟶ L') (κ₀' : N' ≅ (modulePullback B S hS v').obj E)
+    (hL' : (SheafOfModules.IsQuasicoherentOnSite L')) (q' : N' ⟶ L') (κ₀' : N' ≅ (modulePullback B S hS v').obj E)
     (εL' : representedZariskiModule B S hS _ L' ≅
       Stacks.RelativeProj.tautologicalDatumTwist (schemeReading E ψ'))
     (hq' : QuotientReadingHyp E hE hv'
@@ -465,13 +467,13 @@ theorem exists_iso_readingBundleSiteMap_quotient {T' T : BigFppfOver B S hS} (g 
 
 /-- The identifications `a^*M ≅ b^*M` and `b^*M ≅ c^*M` given by equalities `a = b` and `b = c`
 of morphisms of schemes compose to the one given by `a = c`. -/
-theorem pullbackCongr_app_trans_pullbackCongr_app {Z₁ Z₂ : Scheme.{u}}
+theorem pullbackCongr_app_trans_pullbackCongr_app {Z₁ Z₂ : AlgebraicGeometry.Scheme.{u}}
     {a b c : Z₁ ⟶ Z₂} (h₁ : a = b) (h₂ : b = c) (h₃ : a = c) (M : Z₂.Modules) :
-    (Scheme.Modules.pullbackCongr h₁).app M ≪≫ (Scheme.Modules.pullbackCongr h₂).app M =
-      (Scheme.Modules.pullbackCongr h₃).app M := by
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr h₁).app M ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr h₂).app M =
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr h₃).app M := by
   subst h₁ h₂
   ext1
-  simp [Scheme.Modules.pullbackCongr]
+  simp [AlgebraicGeometry.Scheme.Modules.pullbackCongr]
 
 variable {Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
 
@@ -482,16 +484,16 @@ theorem schemeReadingPullbackIso_comp_of_eq {T'' T' T : BigFppfOver B S hS} (t :
     {ψP' : representedAlgebraicSpace B S hS T'' ⟶ X}
     (wρ : representedSpaceMap B S hS ρ ≫ ψ = ψP) (wt : representedSpaceMap B S hS t ≫ ψP = ψP')
     (wρ' : representedSpaceMap B S hS ρ' ≫ ψ = ψP') :
-    (Scheme.Modules.pullback (siteSchemeHom t)).mapIso (schemeReadingPullbackIso E hE ρ wρ) ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom t)).mapIso (schemeReadingPullbackIso E hE ρ wρ) ≪≫
       schemeReadingPullbackIso E hE t wt =
-      (Scheme.Modules.pullbackComp (siteSchemeHom t) (siteSchemeHom ρ)).app (schemeReading E ψ) ≪≫
-        (Scheme.Modules.pullbackCongr (f := siteSchemeHom t ≫ siteSchemeHom ρ)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (siteSchemeHom t) (siteSchemeHom ρ)).app (schemeReading E ψ) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr (f := siteSchemeHom t ≫ siteSchemeHom ρ)
           (g := siteSchemeHom ρ') (congrArg (fun x => siteSchemeHom x) hg)).app
           (schemeReading E ψ) ≪≫ schemeReadingPullbackIso E hE ρ' wρ' := by
   subst hg
   rw [schemeReadingPullbackIso_comp E hE t ρ wρ wt wρ']
   ext1
-  simp [Scheme.Modules.pullbackCongr]
+  simp [AlgebraicGeometry.Scheme.Modules.pullbackCongr]
 
 private theorem symm_trans_symm_trans_eq_of_shape {C : Type*} [Category C]
     {P₁ P₂ P₃ Q₁ Q₂ Q₃ Q₄ R₁ R₂ : C} (m₁ : P₁ ≅ P₂) (m₂ : Q₁ ≅ P₁) (c₁ : Q₁ ≅ Q₂)
@@ -556,14 +558,14 @@ theorem representedSpaceMap_readingBundleSiteToBase_comp_comp :
 `𝐏((f^*ℰ)_ψ)` with the inverse image of `(f^*ℰ)_ψ`, through `readingBundlePullbackIso` and through
 `readingPullbackIso`, agree. -/
 theorem pullbackComp_inv_app_comp_map_readingBundlePullbackIso_inv :
-    ((Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteToBase
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteToBase
         (pullbackModule f E) (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ))
         (𝟙 ((BigFppfOver.toScheme B S hS).obj T))).app (schemeReading E (ψ ≫ f))).symm ≪≫
-      (Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
+      (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
         (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ))).mapIso
         (readingBundlePullbackIso f E ψ).symm =
-      (Scheme.Modules.pullbackCongr (Category.comp_id _)).app (schemeReading E (ψ ≫ f)) ≪≫
-        ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.comp_id _)).app (schemeReading E (ψ ≫ f)) ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
           (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ))).mapIso
           (readingPullbackIso f E ψ)).symm := by
   have hk := pullbackComp_id_hom_app (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
@@ -577,13 +579,13 @@ include hv in
 /-- The comparisons of readings along `𝐏((f^*ℰ)_ψ) ⟶ 𝐏(ℰ_{ψ ≫ f}) ⟶ T` compose to the comparison
 along the projection of `𝐏((f^*ℰ)_ψ)`, up to the identification of the two composites. -/
 theorem map_moduleReadingPullbackIso_hom_comp_moduleReadingPullbackIso_hom_pullback :
-    (Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
         (schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree (ψ ≫ f)) hv) ≪≫
       schemeReadingPullbackIso E hE (readingBundleSitePullback f E hfree ψ) h =
-      (Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSitePullback f E hfree ψ))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSitePullback f E hfree ψ))
           (siteSchemeHom (readingBundleSiteToBase E hfree (ψ ≫ f)))).app
           (schemeReading E (ψ ≫ f)) ≪≫
-        (Scheme.Modules.pullbackCongr
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (f := siteSchemeHom (readingBundleSitePullback f E hfree ψ) ≫
             siteSchemeHom (readingBundleSiteToBase E hfree (ψ ≫ f)))
           (g := siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
@@ -602,7 +604,7 @@ include hv' in
 /-- The comparisons of readings of `ℰ` and of `f^*ℰ` along the projection of `𝐏((f^*ℰ)_ψ)` are
 intertwined by `readingPullbackIso`. -/
 theorem map_readingPullbackIso_hom_comp_moduleReadingPullbackIso_hom :
-    (Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
+    (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
         (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ))).mapIso
         (readingPullbackIso f E ψ) ≪≫
       schemeReadingPullbackIso E hE (readingBundleSiteToBase (pullbackModule f E)
@@ -634,7 +636,7 @@ include hv hv' h in
 readings. -/
 theorem symm_trans_symm_trans_tautologicalBaseChangeIso_pullback :
     (schemeReadingPullbackIso E hE (readingBundleSitePullback f E hfree ψ) h).symm ≪≫
-      ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
         (schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree (ψ ≫ f)) hv)).symm ≪≫
       Stacks.RelativeProj.tautologicalBaseChangeIso (𝟙 _) (schemeReading E (ψ ≫ f))
         (schemeReading (pullbackModule f E) ψ) (readingBundlePullbackIso f E ψ) =
@@ -645,23 +647,23 @@ theorem symm_trans_symm_trans_tautologicalBaseChangeIso_pullback :
             (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ) hv').symm :=
   symm_trans_symm_trans_eq_of_shape
     (schemeReadingPullbackIso E hE (readingBundleSitePullback f E hfree ψ) h)
-    ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
+    ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
       (schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree (ψ ≫ f)) hv))
-    ((Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSitePullback f E hfree ψ))
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSitePullback f E hfree ψ))
       (siteSchemeHom (readingBundleSiteToBase E hfree (ψ ≫ f)))).app (schemeReading E (ψ ≫ f)))
-    ((Scheme.Modules.pullbackCongr
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr
       (siteSchemeHom_readingBundleSitePullback_comp_toBase E hfree f ψ)).app
         (schemeReading E (ψ ≫ f)))
-    ((Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteToBase
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (siteSchemeHom (readingBundleSiteToBase
       (pullbackModule f E) (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ))
       (𝟙 ((BigFppfOver.toScheme B S hS).obj T))).app (schemeReading E (ψ ≫ f))).symm
-    ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
       (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ))).mapIso
       (readingBundlePullbackIso f E ψ).symm)
-    ((Scheme.Modules.pullbackCongr (Category.comp_id _)).app (schemeReading E (ψ ≫ f)))
-    ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (Category.comp_id _)).app (schemeReading E (ψ ≫ f)))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
       (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ))).mapIso (readingPullbackIso f E ψ))
-    ((Scheme.Modules.pullbackCongr
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr
       (f := siteSchemeHom (readingBundleSitePullback f E hfree ψ) ≫
         siteSchemeHom (readingBundleSiteToBase E hfree (ψ ≫ f)))
       (g := siteSchemeHom (readingBundleSiteToBase (pullbackModule f E)
@@ -697,7 +699,7 @@ include hv hv' h in
 of readings.** -/
 theorem schemeReadingPullbackIso_inv_comp_map_tautologicalDatumUniv_pullback :
     (schemeReadingPullbackIso E hE (readingBundleSitePullback f E hfree ψ) h).inv ≫
-        (Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).map
+        (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).map
           ((schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree (ψ ≫ f)) hv).inv ≫
             Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E (ψ ≫ f))) ≫
         (Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso (𝟙 _)
@@ -712,9 +714,9 @@ theorem schemeReadingPullbackIso_inv_comp_map_tautologicalDatumUniv_pullback :
   (congrArg (fun z => _ ≫ z ≫ _) (CategoryTheory.Functor.map_comp _ _ _)).trans
     (inv_comp_inv_comp_eq_of_iso_shape
       (schemeReadingPullbackIso E hE (readingBundleSitePullback f E hfree ψ) h)
-      ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).mapIso
         (schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree (ψ ≫ f)) hv))
-      ((Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).map
         (Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E (ψ ≫ f))))
       (Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso (𝟙 _)
           (schemeReading E (ψ ≫ f)) (schemeReading (pullbackModule f E) ψ)
@@ -740,7 +742,7 @@ theorem schemeReadingPullbackIso_inv_comp_map_tautologicalDatumUniv_pullback_of_
       (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ) ⟶ X} (hu : v' ≫ f = u)
     (h' : representedSpaceMap B S hS (readingBundleSitePullback f E hfree ψ) ≫ v = u) :
     (schemeReadingPullbackIso E hE (readingBundleSitePullback f E hfree ψ) h').inv ≫
-        (Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).map
+        (AlgebraicGeometry.Scheme.Modules.pullback (siteSchemeHom (readingBundleSitePullback f E hfree ψ))).map
           ((schemeReadingPullbackIso E hE (readingBundleSiteToBase E hfree (ψ ≫ f)) hv).inv ≫
             Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E (ψ ≫ f))) ≫
         (Stacks.RelativeProj.tautologicalDatumTwistBaseChangeIso (𝟙 _)
@@ -823,14 +825,14 @@ theorem exists_iso_readingBundleSitePullback_quotient
     (h' : representedSpaceMap B S hS (readingBundleSitePullback f E hfree ψ) ≫ v = u)
     {N L : Modules.{u, u} B S hS (yoneda.obj (readingBundleSite E hfree (ψ ≫ f)))
       (isAlgebraicSpace_yoneda B S hS _)}
-    (hL : L.IsQuasicoherentOnSite) (q : N ⟶ L) (κ₀ : N ≅ (modulePullback B S hS v).obj E)
+    (hL : (SheafOfModules.IsQuasicoherentOnSite L)) (q : N ⟶ L) (κ₀ : N ≅ (modulePullback B S hS v).obj E)
     (εL : representedZariskiModule B S hS _ L ≅
       Stacks.RelativeProj.tautologicalDatumTwist (schemeReading E (ψ ≫ f)))
     (hq : QuotientReadingHyp E hE hv
       (Stacks.RelativeProj.tautologicalDatumUniv (schemeReading E (ψ ≫ f))) εL q κ₀)
     {N' L' : Modules.{u, u} B S hS (yoneda.obj (readingBundleSite (pullbackModule f E)
       (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ)) (isAlgebraicSpace_yoneda B S hS _)}
-    (hL' : L'.IsQuasicoherentOnSite) (q' : N' ⟶ L')
+    (hL' : (SheafOfModules.IsQuasicoherentOnSite L')) (q' : N' ⟶ L')
     (κ₀' : N' ≅ (modulePullback B S hS v').obj (pullbackModule f E))
     (εL' : representedZariskiModule B S hS _ L' ≅
       Stacks.RelativeProj.tautologicalDatumTwist (schemeReading (pullbackModule f E) ψ))
@@ -940,3 +942,4 @@ end ReadingTwist
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

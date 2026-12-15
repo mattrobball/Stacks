@@ -82,13 +82,15 @@ source; 09NX itself is the ampleness criterion, which is not proved here.
 * [Stacks Project, Tag 09NX](https://stacks.math.columbia.edu/tag/09NX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
@@ -222,3 +224,4 @@ theorem exists_unit_app_eval_sectionPow'_eq_zero [CompactSpace X] [QuasiCompact 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

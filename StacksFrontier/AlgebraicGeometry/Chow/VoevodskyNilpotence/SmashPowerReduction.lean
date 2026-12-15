@@ -220,7 +220,7 @@ variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
 
 /-- The rational point of `X_K` induced by a rational point of `X`. -/
 abbrev fieldBaseChangePoint (y : (fieldChowSituation k).S ⟶ X) (hy : y ≫ f = 𝟙 _) :
-    (fieldChowSituation K).S ⟶ pullback f (fieldExtensionBaseChangeSituation k K).g :=
+    (fieldChowSituation K).S ⟶ Limits.pullback f (fieldExtensionBaseChangeSituation k K).g :=
   pullback.lift ((fieldExtensionBaseChangeSituation k K).g ≫ y) (𝟙 _)
     (by rw [Category.assoc, hy, Category.comp_id, Category.id_comp])
 
@@ -341,7 +341,7 @@ theorem smashPoint_comp_smashBaseChangeProjection (n : ℕ) (s : Fin n → Bool)
 /-- The identification of `(X_K)^n` with the base change `X^n ×_k K` of `X^n`. -/
 abbrev smashBaseChangeIso (n : ℕ) :
     (smashPointDifferenceBaseChange k K f x x' hx hx' n).Y.left ≅
-      pullback (smashPointDifference k f x x' hx hx' n).Y.hom
+      Limits.pullback (smashPointDifference k f x x' hx hx' n).Y.hom
         (fieldExtensionBaseChangeSituation k K).g :=
   (isPullback_smashBaseChangeProjection k K f x x' hx hx' n).isoPullback
 
@@ -434,7 +434,7 @@ sufficiently high exterior power of `[x] - [x']` is torsion in the Chow group of
 the corresponding fibre power of `X`. -/
 def SmashNilpotenceCurveCase : Prop :=
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ (fieldChowSituation k).S)
-    [GeometricallyIrreducible f] [Smooth f], IsProjectiveMorphism f → ∀ [LocallyOfFiniteType f],
+    [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f], AlgebraicGeometry.IsProjectiveMorphism f → ∀ [LocallyOfFiniteType f],
     topologicalKrullDim X = 1 →
     ∀ (x x' : (fieldChowSituation k).S ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _),
       ∃ N : ℕ, ∀ n ≥ N, IsOfFinAddOrder (smashPointDifference k f x x' hx hx' n).cycle
@@ -445,18 +445,18 @@ algebraically closed field, the curve case implies smash nilpotence for every sm
 geometrically irreducible, H-projective `X`. -/
 theorem exists_isOfFinAddOrder_smashPointDifference_of_isAlgClosed
     (h : SmashNilpotenceCurveCase.{u}) (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u})
-    (f : X ⟶ (fieldChowSituation k).S) [GeometricallyIrreducible f] [Smooth f]
-    (hproj : IsProjectiveMorphism f) [LocallyOfFiniteType f]
+    (f : X ⟶ (fieldChowSituation k).S) [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f]
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism f) [LocallyOfFiniteType f]
     (x x' : (fieldChowSituation k).S ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ N : ℕ, ∀ n ≥ N, IsOfFinAddOrder (smashPointDifference k f x x' hx hx' n).cycle := by
-  have : IsProper f := isProper_of_isProjectiveMorphism f hproj
-  obtain ⟨d, hdim⟩ := exists_topologicalKrullDim_eq_natCast_of_isProper k f
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
+  obtain ⟨d, hdim⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isProper k f
     (Nonempty.map (fun p ↦ x.base p) inferInstance)
   rcases Nat.eq_zero_or_pos d with rfl | hd
-  · have : GeometricallyReduced f := geometricallyReduced_of_smooth f
-    have : GeometricallyIntegral f :=
+  · have : AlgebraicGeometry.GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_smooth f
+    have : AlgebraicGeometry.GeometricallyIntegral f :=
       GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
-    have : IsIso f := isIso_of_topologicalKrullDim_eq_zero k f (by simpa using hdim)
+    have : IsIso f := AlgebraicGeometry.isIso_of_topologicalKrullDim_eq_zero k f (by simpa using hdim)
     obtain rfl : x = x' := (cancel_mono f).mp (hx.trans hx'.symm)
     refine ⟨1, fun n hn ↦ ?_⟩
     obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
@@ -478,11 +478,11 @@ H-projective over a field `k`, and let `x, x'` be `k`-rational points. Granted t
 torsion in `CH_0(X^n)`. -/
 theorem isOfFinAddOrder_smashPointDifference_of_curveCase (h : SmashNilpotenceCurveCase.{u})
     (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ (fieldChowSituation k).S)
-    [GeometricallyIrreducible f] [Smooth f] (hproj : IsProjectiveMorphism f)
+    [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f] (hproj : AlgebraicGeometry.IsProjectiveMorphism f)
     [LocallyOfFiniteType f] (x x' : (fieldChowSituation k).S ⟶ X)
     (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ N : ℕ, ∀ n ≥ N, IsOfFinAddOrder (smashPointDifference k f x x' hx hx' n).cycle := by
-  have : IsProper f := isProper_of_isProjectiveMorphism f hproj
+  have : IsProper f := AlgebraicGeometry.isProper_of_isProjectiveMorphism f hproj
   set K := AlgebraicClosure k
   obtain ⟨N, hN⟩ := exists_isOfFinAddOrder_smashPointDifference_of_isAlgClosed h K _
     (pullback.snd f (fieldExtensionBaseChangeSituation k K).g)

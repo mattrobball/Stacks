@@ -36,13 +36,14 @@ input of the five-lemma induction proving Poincaré duality, [Stacks, Tag 0FW7].
 * [Stacks Project, Tag 0FM4](https://stacks.math.columbia.edu/tag/0FM4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.CechSheaf (abSections SectionRing)
 open Stacks.Cech.Hypercohomology
 open Stacks.Cohomology.GlobalKunneth (baseRing)
@@ -52,22 +53,23 @@ open Stacks.Duality (sheafCohomology singleModule)
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 open scoped Stacks.StandardDerivedModel
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
   Stacks.SheafOfModules.Tensor.ringSheaf AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The scalars of de Rham cohomology over `k`**: `k ⟶ Γ(Spec k, 𝒪) ⟶ Γ(X, f⁻¹𝒪_{Spec k})`. -/
 def deRhamCoeff :
     k →+* SectionRing (Stacks.SheafOfModules.Tensor.ringSheaf (inverseImageRingSheaf f)) ⊤ :=
-  (inverseImageGlobalSections f).hom.comp (Scheme.ΓSpecIso (.of k)).inv.hom
+  (inverseImageGlobalSections f).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom
 
 /-- The scalars of de Rham cohomology act on `𝒪_X` through the structure morphism. -/
 theorem inverseImageRingTop_deRhamCoeff (c : k) :
     inverseImageRingTop f (deRhamCoeff f c) = Stacks.Duality.globalRingHom f c :=
-  congrArg (fun φ => φ ((Scheme.ΓSpecIso (.of k)).inv c))
+  congrArg (fun φ => φ ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c))
     (congrArg CommRingCat.Hom.hom (inverseImageGlobalSections_comp_inverseImageStructureMap_app f))
 
 /-- **The identification of the two models of the cohomology of a sheaf of modules**, as an
@@ -87,7 +89,7 @@ theorem hodgeTheta_apply (F : X.Modules) (n : ℤ)
         (singlePlus X.sheaf F 0) n x :=
   rfl
 
-variable [IsAffineHom (pullback.diagonal (terminal.from X))]
+variable [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))]
 
 /-- **`H^{q+p}(X, Ωᵖ[-p]) ≃ H^q(X, Ωᵖ)`, `k`-linearly**: the hypercohomology of a term of the de
 Rham complex placed in its degree, computed in sheaves of `f⁻¹𝒪_{Spec k}`-modules, is the Hodge
@@ -124,7 +126,7 @@ theorem formsTransfer_apply (p q : ℕ)
         (deRhamTermTransfer f p q x) :=
   rfl
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X))] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] in
 /-- **The wedge product of forms is, on sections, the sheaf-tensor pairing followed by the wedge
 product `Ωᵃ ⊗ Ωᵇ ⟶ Ωⁿ`.** -/
 theorem bilinearPairing_formsWedge (a b n : ℤ) (h : a + b = n) :
@@ -143,7 +145,7 @@ theorem bilinearPairing_formsWedge (a b n : ℤ) (h : a + b = n) :
           ((relativeDifferentialFormsAlgebra f).piece b)).app (op Z.unop.left) (x ⊗ₜ y)))
   rw [hu]
 
-omit [IsAffineHom (pullback.diagonal (terminal.from X))] in
+omit [AlgebraicGeometry.IsAffineHom (pullback.diagonal (terminal.from X))] in
 /-- **The pairings of Hodge duality in arbitrary complementary bidegrees** `(a, b)`, `a + b = d`,
 and degrees `(q, j)`, `q + j = d`, are perfect when those of [Stacks, Tag 0FW4] are. -/
 theorem isPerfPair_hodgeCup_of_hodgePairing (d : ℕ)
@@ -198,7 +200,7 @@ theorem gradedPerfect_deRham (d : ℕ) [NoetherianSpace X]
     (ht : ∀ z, t z = t' (hypercohomologyMapK (inverseImageRingSheaf f) (deRhamCoeff f)
       (truncLEπ (inverseImageRingSheaf f) (deRhamPlus f) d) _ z))
     (htop : ∀ z, t' (hypercohomologyMapK (inverseImageRingSheaf f) (deRhamCoeff f)
-      (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) _ z) = tH (formsTransfer f d d z))
+      (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d) _ z) = tH (formsTransfer f d d z))
     (a b : ℤ) (hab : a + b = d) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     GradedPerfect (deRhamCoeff f) (deRhamPlus f) (cechComputesSheaf_deRhamComplexInt_X f)
       (SheafOfModules.deRhamCechPairing (deRhamAlgebras f)
@@ -242,7 +244,7 @@ theorem gradedPerfect_deRham (d : ℕ) [NoetherianSpace X]
           (SheafOfModules.deRhamDifferential (deRhamAlgebras f))) d hd a b hab)
         ((q : ℤ) + a) ((q' : ℤ) + b) ((d : ℤ) + d) hij x y) =
       hypercohomologyMap (inverseImageRingSheaf f)
-        (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d)
+        (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d)
         ((d : ℤ) + d) (cup (inverseImageRingSheaf f) (cechComputes_deRhamPlus_X f a)
           (cechComputes_deRhamPlus_X f b)
           (singlePairingAtTo (inverseImageRingSheaf f) a b d hab
@@ -259,7 +261,7 @@ theorem gradedPerfect_deRham (d : ℕ) [NoetherianSpace X]
         (gradedPairing_comp_truncLEπ (deRhamPlus f) _ (d : ℤ) hd a b hab _
           (deRhamCechPairing_μ f a b d hab)))).trans
       (cup_comp (inverseImageRingSheaf f) (cechComputes_deRhamPlus_X f a)
-        (cechComputes_deRhamPlus_X f b) _ (truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d)
+        (cechComputes_deRhamPlus_X f b) _ (Cech.Hypercohomology.truncLEι (inverseImageRingSheaf f) (deRhamPlus f) d)
         _ _ _ hij x y)
   have hT := (ht _).trans ((congrArg t' hπ).trans ((htop _).trans
     ((congrArg tH (formsTransfer_cup f a b d q q' hab hqq hm x y)).trans (map_zsmul tH _ _))))
@@ -280,3 +282,4 @@ theorem gradedPerfect_deRham (d : ℕ) [NoetherianSpace X]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

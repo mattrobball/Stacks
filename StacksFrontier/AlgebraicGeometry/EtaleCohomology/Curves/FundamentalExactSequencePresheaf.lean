@@ -153,7 +153,7 @@ theorem integerSkyscraper_map_eq (h : V ⟶ U) (x : X)
       (integerSkyscraperSectionsIsoLocallyConstantMaps.{u, v} X x U).hom_inv_id γ
   refine (congrArg ((integerSkyscraper.{u, v} X x).obj.map h.op) hγ).symm.trans ?_
   exact (ConcreteCategory.congr_hom
-    (((smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v}
+    (((AlgebraicGeometry.smallEtaleConstantSheafIsoLocallyConstantMapsAb.{u, v}
       (Spec (X.residueField x)) (ULift.{max (u + 1) v} ℤ)).inv.naturality
         ((smallEtaleBaseChange (X.fromSpecResidueField x)).map h).op))
     ((integerSkyscraperSectionsIsoLocallyConstantMaps.{u, v} X x U).hom γ)).symm
@@ -310,7 +310,7 @@ attribute [local instance 10000] hasCoproduct_closedPointSkyscraper
 
 attribute [local instance] Classical.decEq
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [IsCurve k fX]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k fX]
 
 /-- **The divisor map of Stacks 03RI as a morphism of presheaves on the integral quasi-compact
 subsite of the small étale site of a curve.** On each object it is
@@ -360,7 +360,7 @@ presheaves defined on them into a sheaf extends uniquely to the whole site. -/
 def closedPointDivisorMap :
     (genericPointDirectImage.{u, v} X).obj (Stacks.Kummer.multiplicativeSheaf.{u, v}
         (Spec X.functionField)) ⟶ closedPointDivisorSheaf.{u, v} X :=
-  haveI : IsNormal X := isNormal_of_smooth_isCurve fX
+  haveI : AlgebraicGeometry.IsNormal X := isNormal_of_smooth_isCurve fX
   ⟨Functor.IsCoverDense.sheafHom (G := (isIntegralCompactEtale X).ι)
     (genericFibreDivisorIntegral.{u, v} fX ≫
       Functor.whiskerLeft (isIntegralCompactEtale X).ι.op
@@ -373,7 +373,7 @@ theorem closedPointDivisorMap_app (W : (isIntegralCompactEtale X).FullSubcategor
     (closedPointDivisorMap.{u, v} fX).hom.app (op W.obj) =
       (genericFibreDivisorIntegral.{u, v} fX).app (op W) ≫
         (closedPointDivisorSheaf.fromPresheafCoproduct.{u, v} X).app (op W.obj) :=
-  have : IsNormal X := isNormal_of_smooth_isCurve fX
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_smooth_isCurve fX
   congr_app (Functor.IsCoverDense.sheafHom_restrict_eq
     (G := (isIntegralCompactEtale X).ι) _) (op W)
 
@@ -383,7 +383,7 @@ its divisor vanishes. -/
 theorem comparison_comp_closedPointDivisorMap :
     multiplicativeDirectImageComparison.{u, v} (genericPointInclusion X) ≫
       closedPointDivisorMap.{u, v} fX = 0 := by
-  have : IsNormal X := isNormal_of_smooth_isCurve fX
+  have : AlgebraicGeometry.IsNormal X := isNormal_of_smooth_isCurve fX
   refine Sheaf.hom_ext ((Functor.IsCoverDense.restrictHomEquivHom
     (G := (isIntegralCompactEtale X).ι)).symm.injective ?_)
   ext W a

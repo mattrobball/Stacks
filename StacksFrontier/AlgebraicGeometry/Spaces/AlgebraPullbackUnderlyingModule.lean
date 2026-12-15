@@ -107,15 +107,17 @@ takes a different route, localizing to affine opens and transporting along
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The inverse image `g⁻¹A` of a sheaf of commutative `𝒪_X`-algebras, read as a sheaf of
@@ -173,3 +175,4 @@ def underlyingModuleAlgebraPullbackIso (g : Y ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

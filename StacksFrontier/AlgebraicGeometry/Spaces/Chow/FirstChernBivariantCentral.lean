@@ -47,13 +47,15 @@ bivariant class here; only its cap operations are, and the lemma compares them.
 * [Stacks Project, Tag 0ER1](https://stacks.math.columbia.edu/tag/0ER1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambient} (sX : X ⟶ D.space)
     (hX : D.IsGood sX) (L : Modules.{u, u} D.site D.base D.base_mem X hX.1)
@@ -78,8 +80,8 @@ theorem firstChernBivariantClass_compCap_comm {p : ℤ}
   have hX' := isGood_pullback_fst D hX hX (𝟙 X) g hY'
   have hX'' := isGood_pullback_fst D hX hX (𝟙 X) (pullback.fst (𝟙 X) g) hX'
   -- the inverse images of `ℒ` to `X'' = X ×_X X'` along `X'' ⟶ X' ⟶ X` and `X'' ⟶ X` agree
-  let q : (⟨pullback (𝟙 X) (pullback.fst (𝟙 X) g), hX''.1⟩ :
-      AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨pullback (𝟙 X) g, hX'.1⟩ :=
+  let q : (⟨Limits.pullback (𝟙 X) (pullback.fst (𝟙 X) g), hX''.1⟩ :
+      AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Limits.pullback (𝟙 X) g, hX'.1⟩ :=
     ObjectProperty.homMk (pullback.snd (𝟙 X) (pullback.fst (𝟙 X) g))
   have hcompHom : q ≫ firstChernBivariantFst D sX hX g hX' =
       firstChernBivariantFst D sX hX (pullback.fst (𝟙 X) g) hX'' :=
@@ -129,3 +131,4 @@ theorem firstChernBivariantClass_compCap_comm {p : ℤ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

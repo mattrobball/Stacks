@@ -34,15 +34,17 @@ which always exists. This file reads Stacks 0DGT (1) and Stacks 0DGX (1) on `h_X
 * [Stacks Project, Tag 0DGX](https://stacks.math.columbia.edu/tag/0DGX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S)
 
 /-- A big étale site of algebraic spaces whose algebraic spaces are those of `P`: the one of
 Stacks 000X over the auxiliary big fppf site of schemes of `P`. -/
@@ -98,3 +100,4 @@ theorem mem_essImage_bigPHMorphism_pushforward {X Y : P.Spaces} (f : Y ⟶ X)
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

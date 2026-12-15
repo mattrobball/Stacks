@@ -32,59 +32,61 @@ duality on `Y` with coefficients `M`, for the induced trace on `Y`.
 
 @[expose] public section
 
+namespace Stacks
 universe w w' v v' u u'
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian _root_.CategoryTheory.Abelian.Ext
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] comp_preservesFiniteLimits comp_preservesFiniteColimits
 
-variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type u'} [Category.{v'} D] [Abelian D]
-  [HasExt.{w} C] [HasExt.{w'} D] [EnoughInjectives C] [EnoughInjectives D]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Abelian C] {D : Type u'} [CategoryTheory.Category.{v'} D] [CategoryTheory.Abelian D]
+  [CategoryTheory.HasExt.{w} C] [CategoryTheory.HasExt.{w'} D] [CategoryTheory.EnoughInjectives C] [CategoryTheory.EnoughInjectives D]
   {L : C ⥤ D} {R : D ⥤ C} [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
   [R.Additive] [PreservesFiniteLimits R] [PreservesFiniteColimits R]
   (adj₁ : L ⊣ R) (adj₂ : R ⊣ L) (O E : C) (N : ℕ) {A : Type*} [AddCommGroup A]
-  (t : Ext.{w} O E N →+ A)
+  (t : CategoryTheory.Abelian.Ext.{w} O E N →+ A)
 
 /-- The trace `z ↦ t (η_O ∘ R z ∘ ε'_E)` on `Ext^N(L O, L E)` induced by a trace on
 `Ext^N(O, E)`. -/
-noncomputable def transferTrace : Ext.{w'} (L.obj O) (L.obj E) N →+ A :=
-  t.comp (AddMonoidHom.mk' (fun z => (mk₀ (adj₁.unit.app O)).comp
-      ((z.mapExactFunctor R).comp (mk₀ (adj₂.counit.app E)) (add_zero N)) (zero_add N))
-    (fun z z' => by simp [Ext.add_comp, Ext.comp_add]))
+noncomputable def transferTrace : CategoryTheory.Abelian.Ext.{w'} (L.obj O) (L.obj E) N →+ A :=
+  t.comp (AddMonoidHom.mk' (fun z => (CategoryTheory.Abelian.Ext.mk₀ (adj₁.unit.app O)).comp
+      ((z.mapExactFunctor R).comp (CategoryTheory.Abelian.Ext.mk₀ (adj₂.counit.app E)) (add_zero N)) (zero_add N))
+    (fun z z' => by simp [CategoryTheory.Abelian.Ext.add_comp, CategoryTheory.Abelian.Ext.comp_add]))
 
-omit [EnoughInjectives C] [EnoughInjectives D] [L.Additive] [PreservesFiniteLimits L]
+omit [CategoryTheory.EnoughInjectives C] [CategoryTheory.EnoughInjectives D] [L.Additive] [PreservesFiniteLimits L]
   [PreservesFiniteColimits L] in
 /-- The induced trace `transferTrace adj₁ adj₂ O E N t` sends `z` to `t (η_O ∘ R z ∘ ε'_E)`. -/
-lemma transferTrace_apply (z : Ext.{w'} (L.obj O) (L.obj E) N) :
-    transferTrace adj₁ adj₂ O E N t z = t ((mk₀ (adj₁.unit.app O)).comp
-      ((z.mapExactFunctor R).comp (mk₀ (adj₂.counit.app E)) (add_zero N)) (zero_add N)) :=
+lemma transferTrace_apply (z : CategoryTheory.Abelian.Ext.{w'} (L.obj O) (L.obj E) N) :
+    transferTrace adj₁ adj₂ O E N t z = t ((CategoryTheory.Abelian.Ext.mk₀ (adj₁.unit.app O)).comp
+      ((z.mapExactFunctor R).comp (CategoryTheory.Abelian.Ext.mk₀ (adj₂.counit.app E)) (add_zero N)) (zero_add N)) :=
   rfl
 
-omit [EnoughInjectives D] in
+omit [CategoryTheory.EnoughInjectives D] in
 /-- **The pairings correspond.** For `x ∈ Ext^i(O, R M)` and `y ∈ Ext^j(M, L E)`,
 `t_D (x♭ ∘ y) = t (x ∘ y♯)`, where `x♭ ∈ Ext^i(L O, M)` and `y♯ ∈ Ext^j(R M, E)` are the
 adjoint classes. -/
 theorem transferTrace_comp_extMap (M : D) {i j : ℕ} (h : i + j = N)
-    (x : Ext.{w} O (R.obj M) i) (y : Ext.{w'} M (L.obj E) j) :
+    (x : CategoryTheory.Abelian.Ext.{w} O (R.obj M) i) (y : CategoryTheory.Abelian.Ext.{w'} M (L.obj E) j) :
     transferTrace adj₁ adj₂ O E N t ((Stacks.ExtAdjunction.extMap adj₁ O M i x).comp y h) =
       t (x.comp (Stacks.ExtAdjunction.extMap adj₂ M E j y) h) := by
   rw [transferTrace_apply, Stacks.ExtAdjunction.extMap_apply, Stacks.ExtAdjunction.extMap_apply]
   congr 1
-  have e1 : (((x.mapExactFunctor L).comp (mk₀ (adj₁.counit.app M)) (add_zero i)).comp y
+  have e1 : (((x.mapExactFunctor L).comp (CategoryTheory.Abelian.Ext.mk₀ (adj₁.counit.app M)) (add_zero i)).comp y
       h).mapExactFunctor R = ((x.mapExactFunctor (L ⋙ R)).comp
-        (mk₀ (R.map (adj₁.counit.app M))) (add_zero i)).comp (y.mapExactFunctor R) h := by
-    rw [mapExactFunctor_comp, mapExactFunctor_comp, mapExactFunctor_mk₀,
+        (CategoryTheory.Abelian.Ext.mk₀ (R.map (adj₁.counit.app M))) (add_zero i)).comp (y.mapExactFunctor R) h := by
+    rw [CategoryTheory.Abelian.Ext.mapExactFunctor_comp, CategoryTheory.Abelian.Ext.mapExactFunctor_comp, CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀,
       Stacks.ExtFunctorial.mapExactFunctor_comp_functor L R O i x]
-  have e2 : (mk₀ (adj₁.unit.app O)).comp (x.mapExactFunctor (L ⋙ R)) (zero_add i) =
-      x.comp (mk₀ (adj₁.unit.app (R.obj M))) (add_zero i) := by
+  have e2 : (CategoryTheory.Abelian.Ext.mk₀ (adj₁.unit.app O)).comp (x.mapExactFunctor (L ⋙ R)) (zero_add i) =
+      x.comp (CategoryTheory.Abelian.Ext.mk₀ (adj₁.unit.app (R.obj M))) (add_zero i) := by
     simpa only [Stacks.ExtFunctorial.mapExactFunctor_id] using
       Stacks.ExtFunctorial.mk₀_comp_mapExactFunctor adj₁.unit O i x
-  rw [e1, comp_assoc_of_third_deg_zero, comp_assoc_of_second_deg_zero,
-    ← comp_assoc (mk₀ (adj₁.unit.app O)) (x.mapExactFunctor (L ⋙ R)) _ (zero_add i) h
-      (by omega), e2, comp_assoc_of_second_deg_zero, mk₀_comp_mk₀_assoc,
-    adj₁.right_triangle_components, mk₀_id_comp]
+  rw [e1, CategoryTheory.Abelian.Ext.comp_assoc_of_third_deg_zero, CategoryTheory.Abelian.Ext.comp_assoc_of_second_deg_zero,
+    ← CategoryTheory.Abelian.Ext.comp_assoc (CategoryTheory.Abelian.Ext.mk₀ (adj₁.unit.app O)) (x.mapExactFunctor (L ⋙ R)) _ (zero_add i) h
+      (by omega), e2, CategoryTheory.Abelian.Ext.comp_assoc_of_second_deg_zero, CategoryTheory.Abelian.Ext.mk₀_comp_mk₀_assoc,
+    adj₁.right_triangle_components, CategoryTheory.Abelian.Ext.mk₀_id_comp]
 
 /-- **Duality at an induced object.** Duality holds at `R M` for the trace `t` if and only if it
 holds at `M` for the induced trace `transferTrace adj₁ adj₂ O E N t`. -/
@@ -96,7 +98,7 @@ theorem isDualityPerfect_obj_iff (M : D) :
   have hα : Function.Bijective α := Stacks.ExtAdjunction.extMap_bijective adj₁ O M i
   let eβ := AddEquiv.ofBijective (Stacks.ExtAdjunction.extMap adj₂ M E j)
     (Stacks.ExtAdjunction.extMap_bijective adj₂ M E j)
-  let pre : (Ext.{w} (R.obj M) E j →+ A) ≃ (Ext.{w'} M (L.obj E) j →+ A) :=
+  let pre : (CategoryTheory.Abelian.Ext.{w} (R.obj M) E j →+ A) ≃ (CategoryTheory.Abelian.Ext.{w'} M (L.obj E) j →+ A) :=
     { toFun φ := φ.comp eβ.toAddMonoidHom
       invFun φ := φ.comp eβ.symm.toAddMonoidHom
       left_inv φ := by ext; simp
@@ -115,23 +117,24 @@ theorem isDualityPerfect_obj_iff (M : D) :
   · rw [← hcomp]
     exact hY.comp hα
 
-omit [EnoughInjectives D] in
+omit [CategoryTheory.EnoughInjectives D] in
 /-- **The transfer `Ext^N(L O, L E) → Ext^N(O, E)` is onto** when the counit `R L E → E` is an
 epimorphism whose kernel `K` has `Ext^{N+1}(O, K) = 0`: for a finite étale cover of a curve the
 trace map `π_* Λ → Λ` is onto and `H³` vanishes, so the transfer `H²(Y, Λ) → H²(X, Λ)` is onto. -/
-theorem surjective_transferTrace_id [Epi (adj₂.counit.app E)]
-    (hvan : Subsingleton (Ext.{w} O (kernel (adj₂.counit.app E)) (N + 1))) :
+theorem surjective_transferTrace_id [CategoryTheory.Epi (adj₂.counit.app E)]
+    (hvan : Subsingleton (CategoryTheory.Abelian.Ext.{w} O (kernel (adj₂.counit.app E)) (N + 1))) :
     Function.Surjective (transferTrace adj₁ adj₂ O E N (AddMonoidHom.id _)) := by
   intro w
-  let S := ShortComplex.mk (kernel.ι (adj₂.counit.app E)) (adj₂.counit.app E)
+  let S := CategoryTheory.ShortComplex.mk (kernel.ι (adj₂.counit.app E)) (adj₂.counit.app E)
     (kernel.condition _)
   have hS : S.ShortExact :=
-    { exact := ShortComplex.exact_kernel (adj₂.counit.app E)
-      epi_g := inferInstanceAs (Epi (adj₂.counit.app E)) }
+    { exact := CategoryTheory.ShortComplex.exact_kernel (adj₂.counit.app E)
+      epi_g := inferInstanceAs (CategoryTheory.Epi (adj₂.counit.app E)) }
   obtain ⟨x, hx⟩ := surjective_comp_mk₀_g_of_subsingleton hS O N hvan w
-  refine ⟨(Stacks.ExtAdjunction.extMap adj₁ O (L.obj E) N x).comp (mk₀ (𝟙 (L.obj E)))
+  refine ⟨(Stacks.ExtAdjunction.extMap adj₁ O (L.obj E) N x).comp (CategoryTheory.Abelian.Ext.mk₀ (𝟙 (L.obj E)))
     (add_zero N), ?_⟩
   rwa [transferTrace_comp_extMap adj₁ adj₂ O E N _ (L.obj E) (add_zero N),
-    Stacks.ExtAdjunction.extMap_apply, mapExactFunctor_mk₀, R.map_id, mk₀_id_comp]
+    Stacks.ExtAdjunction.extMap_apply, CategoryTheory.Abelian.Ext.mapExactFunctor_mk₀, R.map_id, CategoryTheory.Abelian.Ext.mk₀_id_comp]
 
 end CategoryTheory.Abelian.Ext
+end Stacks

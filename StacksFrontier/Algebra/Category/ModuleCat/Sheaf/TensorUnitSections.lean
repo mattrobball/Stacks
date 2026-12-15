@@ -360,7 +360,7 @@ end Stacks.SheafOfModules
 
 namespace Stacks.RingedSpace
 
-open PresheafOfModules
+open _root_.PresheafOfModules
 
 variable (X : _root_.AlgebraicGeometry.RingedSpace.{u, u})
   (A : _root_.SheafOfModules.{u} (structureRingSheaf X))
@@ -447,7 +447,7 @@ end Stacks.RingedSpace
 namespace AlgebraicGeometry.SheafOfModules
 
 variable (X : RingedSpace.{u, u})
-  (F : _root_.SheafOfModules.{u} (structureSheafRing
+  (F : _root_.SheafOfModules.{u} (Stacks.structureSheafRing
     X))
 
 /-! ### The unitors on a ringed space, in the `Stacks.SheafOfModules.TensorStalkRingedSpace`
@@ -460,76 +460,76 @@ the ringed-site ones, and the three spellings of the tensor product sheaf agree 
 
 /-- **The right unitor of the tensor product sheaf**: `ℱ ⊗_{𝒪_X} 𝒪_X ≅ ℱ` for the tensor
 product of Tag 01CA on a ringed space. -/
-noncomputable def tensorSheafUnitRightIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso :
     (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj (F)).obj
-      ((_root_.SheafOfModules.unit (structureSheafRing X)))) ≅ F :=
+      ((_root_.SheafOfModules.unit (Stacks.structureSheafRing X)))) ≅ F :=
   Stacks.RingedSpace.tensorSheafUnitRightIso X F
 
 /-- **The left unitor of the tensor product sheaf**: `𝒪_X ⊗_{𝒪_X} ℱ ≅ ℱ`. -/
-noncomputable def tensorSheafUnitLeftIso :
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitLeftIso :
     (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj
-      ((_root_.SheafOfModules.unit (structureSheafRing X)))).obj (F)) ≅ F :=
+      ((_root_.SheafOfModules.unit (Stacks.structureSheafRing X)))).obj (F)) ≅ F :=
   Stacks.RingedSpace.tensorSheafUnitLeftIso X F
 
 /-- **The section formula for the right unitor on a ringed space**: it carries the image in
 `(ℱ ⊗ 𝒪_X)(U)` of a pure tensor `x ⊗ r` to `r • x`. -/
-lemma tensorSheafUnitRightIso_hom_toTensorSheafSection (U : (Opens X.carrier)ᵒᵖ)
-    (x : F.val.obj U) (r : (structureSheafRing
+lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso_hom_toTensorSheafSection (U : (Opens X.carrier)ᵒᵖ)
+    (x : F.val.obj U) (r : (Stacks.structureSheafRing
       X).obj.obj U) :
-    (tensorSheafUnitRightIso X F).hom.val.app U
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso X F).hom.val.app U
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X F
           (_root_.SheafOfModules.unit
-            (structureSheafRing X)) U (x ⊗ₜ r)) =
+            (Stacks.structureSheafRing X)) U (x ⊗ₜ r)) =
       r • x :=
   Stacks.SheafOfModules.tensorSheafUnitRightIso_hom_toSheafify_tmul X.sheaf.obj
-    (structureSheafRing X).property F U x r
+    (Stacks.structureSheafRing X).property F U x r
 
 /-- **The inverse right unitor on sections, on a ringed space**: `x ↦ x ⊗ 1`. -/
-lemma tensorSheafUnitRightIso_inv_app (U : (Opens X.carrier)ᵒᵖ) (x : F.val.obj U) :
-    (tensorSheafUnitRightIso X F).inv.val.app U x =
+lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso_inv_app (U : (Opens X.carrier)ᵒᵖ) (x : F.val.obj U) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitRightIso X F).inv.val.app U x =
       Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X F
-        (_root_.SheafOfModules.unit (structureSheafRing
+        (_root_.SheafOfModules.unit (Stacks.structureSheafRing
           X)) U
-        (x ⊗ₜ (1 : (structureSheafRing X).obj.obj U))
+        (x ⊗ₜ (1 : (Stacks.structureSheafRing X).obj.obj U))
           :=
   Stacks.SheafOfModules.tensorSheafUnitRightIso_inv_app X.sheaf.obj
-    (structureSheafRing X).property F U x
+    (Stacks.structureSheafRing X).property F U x
 
 /-- **The section formula for the left unitor on a ringed space**. -/
-lemma tensorSheafUnitLeftIso_hom_toTensorSheafSection (U : (Opens X.carrier)ᵒᵖ)
-    (r : (structureSheafRing X).obj.obj U) (x :
+lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitLeftIso_hom_toTensorSheafSection (U : (Opens X.carrier)ᵒᵖ)
+    (r : (Stacks.structureSheafRing X).obj.obj U) (x :
       F.val.obj U) :
-    (tensorSheafUnitLeftIso X F).hom.val.app U
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitLeftIso X F).hom.val.app U
         (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X
           (_root_.SheafOfModules.unit
-            (structureSheafRing X)) F U (r ⊗ₜ x)) =
+            (Stacks.structureSheafRing X)) F U (r ⊗ₜ x)) =
       r • x :=
   Stacks.SheafOfModules.tensorSheafUnitLeftIso_hom_toSheafify_tmul X.sheaf.obj
-    (structureSheafRing X).property F U r x
+    (Stacks.structureSheafRing X).property F U r x
 
 /-- **The inverse left unitor on sections, on a ringed space**: `x ↦ 1 ⊗ x`. -/
-lemma tensorSheafUnitLeftIso_inv_app (U : (Opens X.carrier)ᵒᵖ) (x : F.val.obj U) :
-    (tensorSheafUnitLeftIso X F).inv.val.app U x =
+lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitLeftIso_inv_app (U : (Opens X.carrier)ᵒᵖ) (x : F.val.obj U) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorSheafUnitLeftIso X F).inv.val.app U x =
       Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X
-        (_root_.SheafOfModules.unit (structureSheafRing
+        (_root_.SheafOfModules.unit (Stacks.structureSheafRing
           X)) F U
-        ((1 : (structureSheafRing X).obj.obj U) ⊗ₜ x)
+        ((1 : (Stacks.structureSheafRing X).obj.obj U) ⊗ₜ x)
           :=
   Stacks.SheafOfModules.tensorSheafUnitLeftIso_inv_app X.sheaf.obj
-    (structureSheafRing X).property F U x
+    (Stacks.structureSheafRing X).property F U x
 
 /-- The canonical map on sections into the tensor product sheaf of Tag 01CA is the unit of
 `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`, the sealed sheafification adjunction
 `sheafTensor` is built from, which is the map the ringed-space section formulas of the previous
 section are written with; so all those formulas are about the same map. -/
-lemma toTensorSheafSection_eq_tensorSheafUnit
+lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.toTensorSheafSection_eq_tensorSheafUnit
     (A B : _root_.SheafOfModules.{u}
-      (structureSheafRing X))
+      (Stacks.structureSheafRing X))
     (U : (Opens X.carrier)ᵒᵖ) (x : A.val.obj U) (y : B.val.obj U) :
     Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection X A B U (x ⊗ₜ y) =
       PresheafOfModules.Hom.app
         ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction ⟨X.presheaf, X.IsSheaf⟩).unit.app
-          (PresheafOfModules.tensorObj (O := X.presheaf) A.val B.val)) U (x ⊗ₜ y) :=
+          (Stacks.PresheafOfModules.tensorObj (O := X.presheaf) A.val B.val)) U (x ⊗ₜ y) :=
   rfl
 
 end AlgebraicGeometry.SheafOfModules

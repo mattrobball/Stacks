@@ -45,22 +45,24 @@ The charts `W'` are cover-dense in the small étale site of `X'` and `W ↦ W'` 
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-- Restricting to the chart cut out by the whole of `V` after `g : V ⟶ U` is restricting along
 `g` the chart cut out by the whole of `U`. -/
 theorem chartOpensRestrict_top_comp_chartOpensTopHom {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
     chartOpensRestrict B S hS g ⊤ ≫ chartOpensTopHom B S hS X U = chartOpensTopHom B S hS X V ≫ g :=
-  hom_ext_of_toScheme_map_eq B S hS (morphismRestrict_ι (chartSchemeMap g) ⊤)
+  hom_ext_of_toScheme_map_eq B S hS (AlgebraicGeometry.morphismRestrict_ι (chartSchemeMap g) ⊤)
 
 /-- **`𝒜(W) ≅ Γ(W', ⊤)` is natural in the chart.** -/
 theorem chartRealizedSchemeΓIso_naturality {U V : SmallEtale B S hS X.obj} (g : V ⟶ U) :
@@ -362,7 +364,7 @@ theorem inverseImageHom_ext {A : Sheaf (SmallEtale.topology B S hS X.obj) CommRi
 
 /-- Restricting a global section of a scheme to an open `O` and then mapping back along
 `op O ⟶ op ⊤` returns the section. -/
-theorem _root_.AlgebraicGeometry.Scheme.presheaf_map_map_top {Z : Scheme.{u}} {O : Z.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.presheaf_map_map_top {Z : AlgebraicGeometry.Scheme.{u}} {O : Z.Opens}
     (a : op ⊤ ⟶ op O) (b : op O ⟶ op ⊤) (y : Γ(Z, ⊤)) :
     Z.presheaf.map b (Z.presheaf.map a y) = y := by
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, Subsingleton.elim (a ≫ b) (𝟙 _),
@@ -426,3 +428,4 @@ theorem quotientSheafIso_hom_comp_π :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

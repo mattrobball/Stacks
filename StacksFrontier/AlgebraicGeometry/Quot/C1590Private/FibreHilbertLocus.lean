@@ -34,12 +34,14 @@ the locus `T_P` of the quotient
 * `AlgebraicGeometry.C1590Private.baseChange_mem_hilbertFamilies_iff`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 open ProjectiveQuot
 
@@ -49,7 +51,7 @@ variable {n : ℕ}
 
 /-- **The fibrewise Hilbert functions of a flat family are locally constant in each degree**
 (Stacks 0B9T). -/
-theorem isLocallyConstant_fibreHilbert {T : Scheme.{u}} {F : (projectiveSpaceOver n T).Modules}
+theorem isLocallyConstant_fibreHilbert {T : AlgebraicGeometry.Scheme.{u}} {F : (projectiveSpaceOver n T).Modules}
     [F.IsFinitePresentation] (hF : IsFlatFamily F) (d : ℤ) :
     IsLocallyConstant fun t => fibreHilbert F t d := by
   have := isProper_projectiveSpaceOver n T
@@ -65,12 +67,12 @@ theorem isLocallyConstant_fibreHilbert {T : Scheme.{u}} {F : (projectiveSpaceOve
 
 /-- **The locus `T_P`** of the points of `T` at which the fibrewise Hilbert function of `ℱ` is
 `P`. -/
-def fibreHilbertLocus (P : Polynomial ℚ) {T : Scheme.{u}} (F : (projectiveSpaceOver n T).Modules)
+def fibreHilbertLocus (P : Polynomial ℚ) {T : AlgebraicGeometry.Scheme.{u}} (F : (projectiveSpaceOver n T).Modules)
     [F.IsFinitePresentation] : Set T :=
   {t | ∀ d : ℤ, (fibreHilbert F t d : ℚ) = P.eval (d : ℚ)}
 
 /-- **The Hilbert-polynomial locus of a flat family is open.** -/
-theorem isOpen_fibreHilbertLocus (P : Polynomial ℚ) {T : Scheme.{u}}
+theorem isOpen_fibreHilbertLocus (P : Polynomial ℚ) {T : AlgebraicGeometry.Scheme.{u}}
     {F : (projectiveSpaceOver n T).Modules} [F.IsFinitePresentation] (hF : IsFlatFamily F) :
     IsOpen (fibreHilbertLocus P F) := by
   refine isOpen_iff_forall_mem_open.2 fun y hy => ?_
@@ -87,25 +89,25 @@ theorem isOpen_fibreHilbertLocus (P : Polynomial ℚ) {T : Scheme.{u}}
   · exact isOpen_biInter_finset fun i _ => (isLocallyConstant_fibreHilbert hF i).isOpen_fiber _
 
 /-- **Every point lies in a Hilbert-polynomial locus** (Stacks 08AC). -/
-theorem exists_mem_fibreHilbertLocus {T : Scheme.{u}} (F : (projectiveSpaceOver n T).Modules)
+theorem exists_mem_fibreHilbertLocus {T : AlgebraicGeometry.Scheme.{u}} (F : (projectiveSpaceOver n T).Modules)
     [F.IsFinitePresentation] (t : T) : ∃ P : Polynomial ℚ, t ∈ fibreHilbertLocus P F := by
   have := isCoherent_fibre t F
   exact exists_polynomial_eval_eq_hilbertPolynomial _ n _
 
 /-- **The base change of a member of `Quot(T)` lies in `Quot^P(T')` exactly when the morphism
 lands in the Hilbert-polynomial locus of `P`.** -/
-theorem baseChange_mem_hilbertFamilies_iff {r : ℕ} (P : Polynomial ℚ) {T' T : Scheme.{u}}
+theorem baseChange_mem_hilbertFamilies_iff {r : ℕ} (P : Polynomial ℚ) {T' T : AlgebraicGeometry.Scheme.{u}}
     (g : T' ⟶ T) {K : Subobject (freeModule n r T)} (hK : K ∈ families n r T) :
     haveI := hK.1
-    baseChange g K ∈ hilbertFamilies n r P T' ↔
+    ProjectiveQuot.baseChange g K ∈ hilbertFamilies n r P T' ↔
       Set.range g ⊆ fibreHilbertLocus P (quotient K) := by
   have := hK.1
   have hK' := baseChange_mem_families g hK
   have := hK'.1
-  have : ((Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj
+  have : ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n g)).obj
       (quotient K)).IsFinitePresentation :=
     Stacks.Modules.isFinitePresentation_pullback _ _ hK.1
-  have hfib : ∀ t', fibreHilbert (quotient (baseChange g K)) t' =
+  have hfib : ∀ t', fibreHilbert (quotient (ProjectiveQuot.baseChange g K)) t' =
       fibreHilbert (quotient K) (g t') :=
     fun t' => (fibreHilbert_eq_of_iso (quotientBaseChangeIso g K) t').trans
       (fibreHilbert_pullback g (quotient K) t')
@@ -122,3 +124,4 @@ theorem baseChange_mem_hilbertFamilies_iff {r : ℕ} (P : Polynomial ℚ) {T' T 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -328,12 +328,12 @@ theorem bivariantConnectedComponentRestriction_eq_zero_of_chowCohomologyRestrict
     (c : chowCohomologyComponent C (gysinSystemOfInvertible C) sX p)
     (i : _root_.ConnectedComponents X)
     (hc : chowCohomologyRestriction C (gysinSystemOfInvertible C) sX
-      (rankLocus E (Scheme.Modules.rankOnConnectedComponent E i)).ι p
+      (rankLocus E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i)).ι p
       (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C) c = 0) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
         (Category.id_comp sX) p (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) c i =
       0 := by
-  set r := Scheme.Modules.rankOnConnectedComponent E i
+  set r := AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i
   have h1 : rankLocusRestriction C (gysinSystemOfInvertible C) sX E
       (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) p c r = 0 := by
     rw [rankLocusRestriction_eq_chowCohomologyRestriction]
@@ -341,15 +341,15 @@ theorem bivariantConnectedComponentRestriction_eq_zero_of_chowCohomologyRestrict
   have h2 := (AddEquiv.map_eq_zero_iff (pieceIdentityCongr C (gysinSystemOfInvertible C) sX
     (rankLociFamily E) (rankLociFamily_le_preimage E) p (ULift.up r)
     (pieceMap_comp_structureMorphism C sX sX (𝟙 X) (Category.id_comp sX) _ _ _ _ _))).1 h1
-  have hX : X.connectedComponentOpens i ≤ rankLociFamily E (ULift.up r) :=
+  have hX : (AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤ rankLociFamily E (ULift.up r) :=
     connectedComponentOpens_le_rankLocus E i
-  have hY : X.connectedComponentOpens ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i) ≤
+  have hY : (AlgebraicGeometry.Scheme.connectedComponentOpens X ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)) ≤
       rankLociFamily E (id (ULift.up r)) := by
     rw [connectedComponentsMap_id_apply]
     exact hX
-  exact bivariantPieceRestriction_eq_zero_of_le (𝟙 X) X.connectedComponentOpens
-    X.connectedComponentOpens (Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap
-    (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 X)) i (rankLociFamily E)
+  exact bivariantPieceRestriction_eq_zero_of_le (𝟙 X) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X) (Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 X)) i (rankLociFamily E)
     (rankLociFamily E) id (rankLociFamily_le_preimage E) (ULift.up r) hX hY C
     (gysinSystemOfInvertible C) sX sX (Category.id_comp sX) p
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) _ h2
@@ -358,18 +358,18 @@ theorem bivariantConnectedComponentRestriction_eq_zero_of_chowCohomologyRestrict
 unless `0 ≤ p ≤ r`. -/
 theorem bivariantConnectedComponentRestriction_totalChernComponent [IsLocallyNoetherian X]
     (i : _root_.ConnectedComponents X) {p : ℤ}
-    (hp : p ∉ Finset.Icc (0 : ℤ) (Scheme.Modules.rankOnConnectedComponent E i)) :
+    (hp : p ∉ Finset.Icc (0 : ℤ) (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i)) :
     bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
         (Category.id_comp sX) p (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C)
         (totalChernComponent C sX E p) i = 0 := by
   rcases p with n | n
   · refine bivariantConnectedComponentRestriction_eq_zero_of_chowCohomologyRestriction_eq_zero
       C sX E _ i ?_
-    have hn : ¬ n ≤ Scheme.Modules.rankOnConnectedComponent E i := fun h ↦
+    have hn : ¬ n ≤ AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i := fun h ↦
       hp (by
         simp only [Int.ofNat_eq_natCast, Finset.mem_Icc]
         exact ⟨Int.natCast_nonneg n, by exact_mod_cast h⟩)
-    have := (chernClassOfLocallyFree_spec C sX E n).1 (Scheme.Modules.rankOnConnectedComponent E i)
+    have := (chernClassOfLocallyFree_spec C sX E n).1 (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i)
     rw [dite_eq_right hn] at this
     exact this
   · change (bivariantConnectedComponentRestriction C (gysinSystemOfInvertible C) sX sX (𝟙 X)
@@ -384,7 +384,7 @@ theorem totalChernComponent_mem_completedBivariantSubgroup [IsLocallyNoetherian 
       completedBivariantSubgroupOfInvertible C sX sX (𝟙 X) (Category.id_comp sX) :=
   (mem_completedBivariantSubgroup C (gysinSystemOfInvertible C) sX sX (𝟙 X) (Category.id_comp sX)
     (gysinSystemOfInvertible_isNaturalUnderOpenImmersion C) _).2 fun i ↦
-  (Finset.Icc (0 : ℤ) (Scheme.Modules.rankOnConnectedComponent E i)).finite_toSet.subset
+  (Finset.Icc (0 : ℤ) (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i)).finite_toSet.subset
     fun p hp ↦ by
       by_contra hne
       exact hp (bivariantConnectedComponentRestriction_totalChernComponent C sX E i hne)

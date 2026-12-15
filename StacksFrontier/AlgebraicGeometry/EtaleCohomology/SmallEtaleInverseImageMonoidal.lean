@@ -61,7 +61,7 @@ def etaleModuleInverseImageSheafPullbackMonoidal
       haveI : PreservesColimitsOfSize.{u, u + 1} (tensorRight M) :=
         preservesColimitsOfSize_shrink.{u + 1, u + 1, u, u + 1} (tensorRight M)
       inferInstanceAs (PreservesColimitsOfShape _ (tensorRight M))
-  Functor.sheafPullbackMonoidal (smallEtaleBaseChange f) (ModuleCat.{u + 1} Λ)
+  CategoryTheory.Functor.sheafPullbackMonoidal (smallEtaleBaseChange f) (ModuleCat.{u + 1} Λ)
     Y.smallEtaleTopology X.smallEtaleTopology
 
 end Stacks.EtaleCohomology

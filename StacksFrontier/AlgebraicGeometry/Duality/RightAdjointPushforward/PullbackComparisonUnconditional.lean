@@ -49,7 +49,7 @@ quasi-compact quasi-separated `f` with quasi-compact quasi-separated target.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -84,7 +84,7 @@ compact objects are dualizable: the projection-formula map at
 `Stacks.Duality.pullbackCotensorator f` is an isomorphism. -/
 theorem isIso_projectionFormulaMap_pullbackCotensorator_of_hasRightDual
     [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (hdual : ∀ K : quasiCoherentDerivedCategory Y, IsCompactObject.{u} K →
+    (hdual : ∀ K : quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} K →
       Nonempty (@HasRightDual _ _ (quasiCoherentDerivedMonoidal Y) K))
     (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y) :
     IsIso (projectionFormulaMap f hpush (pullbackCotensorator f) E K) := by
@@ -102,8 +102,8 @@ theorem isIso_projectionFormulaMap_pullbackCotensorator_of_hasRightDual
     LocallySmall.preservesColimitsOfShape_discrete_quasiCoherentDerivedPushforward f hpush J
   obtain ⟨ι, G, hGc, hG⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory Y
   rw [projectionFormulaMap_pullbackCotensorator]
-  exact MonoidalProjectionFormula.isIso_projectionFormulaMap _ E G hGc hG
-    (fun i n => (hdual _ (isCompactObject_shift (hGc i) n)).some) K
+  exact CategoryTheory.MonoidalProjectionFormula.isIso_projectionFormulaMap _ E G hGc hG
+    (fun i n => (hdual _ (CategoryTheory.isCompactObject_shift (hGc i) n)).some) K
 
 /-- Let `f : X ⟶ Y` be a quasi-compact quasi-separated morphism with quasi-compact
 quasi-separated target, such that every compact object of `D_QCoh(𝒪_Y)` is dualizable and the
@@ -113,7 +113,7 @@ the map `Lf^*K ⊗ᴸ_{𝒪_X} a(𝒪_Y) ⟶ a(K)` of Equation 48.8.0.1 is an is
 this is the dévissage of [Stacks, Tag 0A9U]. -/
 theorem isIso_compareWithPullback_of_hasRightDual
     [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y] [QuasiSeparatedSpace Y]
-    (hdual : ∀ K : quasiCoherentDerivedCategory Y, IsCompactObject.{u} K →
+    (hdual : ∀ K : quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} K →
       Nonempty (@HasRightDual _ _ (quasiCoherentDerivedMonoidal Y) K))
     [∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
       IsIso (projectionFormulaMap f hpush (pullbackCotensorator f) E K)]
@@ -137,21 +137,21 @@ theorem isIso_compareWithPullback_of_hasRightDual
   have : a.IsTriangulated := adj.isTriangulated_rightAdjoint
   have := ha
   have : ∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
-      IsIso (MonoidalProjectionFormula.projectionFormulaMap
+      IsIso (CategoryTheory.MonoidalProjectionFormula.projectionFormulaMap
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
         E K) := fun E K => by
     rw [← projectionFormulaMap_pullbackCotensorator]
     infer_instance
   obtain ⟨ι, G, hGc, hG⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory Y
   rw [compareWithPullback_pullbackCotensorator]
-  exact MonoidalProjectionFormula.isIso_comparisonUnit_app _ adj G hGc hG
-    (fun i n => (hdual _ (isCompactObject_shift (hGc i) n)).some) K
+  exact CategoryTheory.MonoidalProjectionFormula.isIso_comparisonUnit_app _ adj G hGc hG
+    (fun i n => (hdual _ (CategoryTheory.isCompactObject_shift (hGc i) n)).some) K
 
 /-- **Equation 48.8.0.1 is an isomorphism for a perfect proper morphism of Noetherian schemes, at
 every right adjoint `a` of `Rf_*`, given dualizability of compact objects.** -/
-theorem isIso_compareWithPullback_of_perfect_of_isProper_of_hasRightDual [IsNoetherian X]
-    [IsNoetherian Y] [IsProper f] [AlgebraicGeometry.Perfect f]
-    (hdual : ∀ K : quasiCoherentDerivedCategory Y, IsCompactObject.{u} K →
+theorem isIso_compareWithPullback_of_perfect_of_isProper_of_hasRightDual [AlgebraicGeometry.IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian Y] [IsProper f] [AlgebraicGeometry.Perfect f]
+    (hdual : ∀ K : quasiCoherentDerivedCategory Y, CategoryTheory.IsCompactObject.{u} K →
       Nonempty (@HasRightDual _ _ (quasiCoherentDerivedMonoidal Y) K))
     [∀ (E : quasiCoherentDerivedCategory X) (K : quasiCoherentDerivedCategory Y),
       IsIso (projectionFormulaMap f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -182,7 +182,7 @@ instance isIso_projectionFormulaMap_pullbackCotensorator
 
 /-- **Equation 48.8.0.1 is an isomorphism for a perfect proper morphism of Noetherian schemes, at
 every right adjoint `a` of `Rf_*`.** -/
-theorem isIso_compareWithPullback_of_perfect_of_isProper [IsNoetherian X] [IsNoetherian Y]
+theorem isIso_compareWithPullback_of_perfect_of_isProper [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     [IsProper f] [AlgebraicGeometry.Perfect f]
     {a : quasiCoherentDerivedCategory Y ⥤ quasiCoherentDerivedCategory X}
     (adj : quasiCoherentDerivedPushforward f
@@ -201,7 +201,7 @@ isomorphism for every object `K` of `D_QCoh(𝒪_Y)`.
 The same holds at any right adjoint of `Rf_*`, by
 `Stacks.Duality.isIso_compareWithPullback_of_perfect_of_isProper`. -/
 @[stacks 0A9U "complete: X, Y Noetherian, f perfect and proper, every K in D_QCoh(𝒪_Y)"]
-theorem isIso_compareWithPullback_twistedInverseImage [IsNoetherian X] [IsNoetherian Y]
+theorem isIso_compareWithPullback_twistedInverseImage [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y]
     [IsProper f] [AlgebraicGeometry.Perfect f] (K : quasiCoherentDerivedCategory Y) :
     IsIso (compareWithPullback f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
       (pullbackCotensorator f)
@@ -211,7 +211,7 @@ theorem isIso_compareWithPullback_twistedInverseImage [IsNoetherian X] [IsNoethe
 
 /-- The isomorphism `Lf^*K ⊗ᴸ_{𝒪_X} f^×(𝒪_Y) ≅ f^×(K)` of [Stacks, Tag 0A9U] for a perfect
 proper morphism of Noetherian schemes, the map being Equation 48.8.0.1. -/
-def compareWithPullbackIso [IsNoetherian X] [IsNoetherian Y] [IsProper f]
+def compareWithPullbackIso [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
     [AlgebraicGeometry.Perfect f] (K : quasiCoherentDerivedCategory Y) :
     ((quasiCoherentDerivedTensor X).obj ((quasiCoherentDerivedPullback' f).obj K)).obj
         ((twistedInverseImage f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj
@@ -225,7 +225,7 @@ def compareWithPullbackIso [IsNoetherian X] [IsNoetherian Y] [IsProper f]
 
 /-- The isomorphism `Stacks.Duality.compareWithPullbackIso` is Equation 48.8.0.1. -/
 @[simp]
-theorem compareWithPullbackIso_hom [IsNoetherian X] [IsNoetherian Y] [IsProper f]
+theorem compareWithPullbackIso_hom [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
     [AlgebraicGeometry.Perfect f] (K : quasiCoherentDerivedCategory Y) :
     (compareWithPullbackIso f K).hom =
       compareWithPullback f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)

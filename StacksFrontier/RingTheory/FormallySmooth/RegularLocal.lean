@@ -72,11 +72,13 @@ adic topology associated to its canonical maximal ideal.
 * [Stacks Project, Tag 07EI](https://stacks.math.columbia.edu/tag/07EI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom.FormallySmoothTop
+open scoped _root_.RingHom
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 open Stacks.CompleteLocalRing.CohenStructure
 
@@ -401,3 +403,4 @@ theorem isRegularLocalRing_of_maximalIdeal.{v, w}
 end RingHom.FormallySmoothTop
 
 end
+end Stacks

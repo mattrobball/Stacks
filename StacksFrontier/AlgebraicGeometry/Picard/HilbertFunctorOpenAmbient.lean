@@ -430,7 +430,7 @@ closed: the fibre of `Z ⟶ T` over the image `t` of a point `x` is finite, so i
 together with the image of `x` is a finite set of points of the fibre of `X ⟶ S` over the image
 of `t`. -/
 theorem isClosed_range_of_isFinite_comp_structureMorphism_of_hasAffineFinitePointsInFibres
-    (X : Over S) (hX : HasAffineFinitePointsInFibres X.hom) (T : Over S) {Z : Scheme.{u}}
+    (X : Over S) (hX : AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) (T : Over S) {Z : Scheme.{u}}
     (g : Z ⟶ ((Over.pullback T.hom).obj X).left)
     [IsFinite (g ≫ ((Over.pullback T.hom).obj X).hom)] :
     IsClosed (Set.range g) := by
@@ -512,7 +512,7 @@ The hypothesis is genuinely needed in its set form: with it weakened to the `d`-
 which Tag 0B9A states its hypothesis the statement is false, by the doubled-origin example in
 the module docstring. -/
 theorem isClosedImmersion_subschemeι_comp_openAmbientMap {X : Over S}
-    (hX : HasAffineFinitePointsInFibres X.hom) {U : X.left.Opens} {T : Over S} {d : ℕ}
+    (hX : AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) {U : X.left.Opens} {T : Over S} {d : ℕ}
     (W : HilbertFamily (openAmbient X U) T d) :
     IsClosedImmersion (W.ideal.subschemeι ≫ openAmbientMap X U T) :=
   IsClosedImmersion.of_isPreimmersion _
@@ -521,7 +521,7 @@ theorem isClosedImmersion_subschemeι_comp_openAmbientMap {X : Over S}
 /-- **The set form of the fibrewise affineness hypothesis makes every family of an open closed
 in the ambient scheme.** -/
 theorem familiesClosedInAmbient_of_hasAffineFinitePointsInFibres {X : Over S}
-    (hX : HasAffineFinitePointsInFibres X.hom) : FamiliesClosedInAmbient X :=
+    (hX : AlgebraicGeometry.HasAffineFinitePointsInFibres X.hom) : FamiliesClosedInAmbient X :=
   fun _ _ _ W => isClosedImmersion_subschemeι_comp_openAmbientMap hX W
 
 /-- **A separated `X ⟶ S` makes every family of an open closed in the ambient scheme**, with no

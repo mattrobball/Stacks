@@ -130,7 +130,7 @@ private lemma mem_of_isColimit {J : Type*} [Category J] {G : J ⥤ AddCommGrpCat
 
 private lemma preservesColimitsOfShape_discrete_nat_of_compact {D : Type u}
     [Category.{v} D] [Preadditive D] [HasCountableCoproducts D] (K : D)
-    [IsCompactObject.{w} K] :
+    [CategoryTheory.IsCompactObject.{w} K] :
     PreservesColimitsOfShape (Discrete ℕ)
       (preadditiveCoyoneda.obj (Opposite.op K)) := by
   classical
@@ -145,7 +145,7 @@ private lemma preservesColimitsOfShape_discrete_nat_of_compact {D : Type u}
   have hc : IsColimit c := Cofan.isColimitEquivOfEquiv Equiv.ulift c₀ hc₀
   have hbijLift : Function.Bijective
       (CategoryTheory.cofanMap K (fun i : ULift.{w} ℕ => Limits.Sigma.ι E i.down)) :=
-    CategoryTheory.bijective_cofanMap K ‹IsCompactObject.{w} K› _ hc
+    CategoryTheory.bijective_cofanMap K ‹CategoryTheory.IsCompactObject.{w} K› _ hc
   let eIdx : ℕ ≃ ULift.{w} ℕ :=
     ⟨ULift.up, ULift.down, fun _ => rfl, fun _ => rfl⟩
   let eDS : DirectSum ℕ (fun i => (K ⟶ E i)) ≃+
@@ -215,7 +215,7 @@ private lemma exists_retract_of_colimit
     {A : Type u} [Category.{v} A] [Abelian A]
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{z} A]
     {F₀ : ℕ ⥤ CochainComplex A ℤ} {c₀ : Cocone F₀} (hc₀ : IsColimit c₀)
-    (K : DerivedCategory A) [IsCompactObject.{w} K] (e₀ : DerivedCategory.Q.obj c₀.pt ≅ K) :
+    (K : DerivedCategory A) [CategoryTheory.IsCompactObject.{w} K] (e₀ : DerivedCategory.Q.obj c₀.pt ≅ K) :
     ∃ n : ℕ, Nonempty (Retract K (DerivedCategory.Q.obj (F₀.obj n))) := by
   have : HasColimit F₀ := ⟨_, hc₀⟩
   let e : DerivedCategory.Q.obj (colimit F₀) ≅ K :=
@@ -259,7 +259,7 @@ private lemma exists_retract_of_colimit
 private lemma exists_upper_cohomology_bound_of_compact
     {A : Type u} [Category.{v} A] [Abelian A]
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{z} A]
-    (K : DerivedCategory A) [IsCompactObject.{w} K] :
+    (K : DerivedCategory A) [CategoryTheory.IsCompactObject.{w} K] :
     ∃ b : ℤ, K.IsLE b := by
   let K₀ := DerivedCategory.Q.objPreimage K
   let eK := DerivedCategory.Q.objObjPreimageIso K
@@ -280,13 +280,13 @@ private lemma exists_upper_cohomology_bound_of_compact
   have hz : H.map r.i = 0 := hFn.eq_of_tgt _ _
   simpa [hz] using (r.map H).retract.symm
 
-open HomologicalComplex StacksDraft.StupidTruncation in
+open _root_.HomologicalComplex StacksDraft.StupidTruncation in
 private noncomputable def stupidTruncSequence {A : Type u} [Category.{v} A] [Abelian A]
     (L : CochainComplex A ℤ) : ℕ ⥤ CochainComplex A ℤ :=
   (show Monotone (fun n : ℕ => (n : ℤ)) from fun _ _ h => Int.ofNat_le.mpr h).functor ⋙
     stupidTruncTower L
 
-open HomologicalComplex StacksDraft.StupidTruncation in
+open _root_.HomologicalComplex StacksDraft.StupidTruncation in
 private noncomputable def stupidTruncCocone {A : Type u} [Category.{v} A] [Abelian A]
     (L : CochainComplex A ℤ) : Cocone (stupidTruncSequence L) :=
   Cocone.mk L
@@ -295,7 +295,7 @@ private noncomputable def stupidTruncCocone {A : Type u} [Category.{v} A] [Abeli
         change stupidTruncGEMapLE L (neg_le_neg (Int.ofNat_le.mpr (leOfHom f))) ≫ _ = _ ≫ 𝟙 L
         rw [stupidTruncGEMapLE_ι, Category.comp_id] }
 
-open HomologicalComplex StacksDraft.StupidTruncation in
+open _root_.HomologicalComplex StacksDraft.StupidTruncation in
 private noncomputable def stupidTruncCocone_isColimit
     {A : Type u} [Category.{v} A] [Abelian A] (L : CochainComplex A ℤ) :
     IsColimit (stupidTruncCocone L) := by
@@ -312,14 +312,14 @@ private lemma isCoproductOfS_of_iso {A : Type u} [Category.{v} A] [Abelian A]
   · exact Or.inl (h.of_iso e)
   · exact Or.inr ⟨I, E, hE, ⟨e ≪≫ e'⟩⟩
 
-open HomologicalComplex StacksDraft.StupidTruncation in
+open _root_.HomologicalComplex StacksDraft.StupidTruncation in
 private lemma exists_retract_bounded_generator_complex
     {A : Type u} [Category.{v} A] [Abelian A]
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{z} A]
     (S : Set A)
     (hS : ∀ X : A, ∃ (I : Type w) (E : I → A),
       (∀ i, E i ∈ S) ∧ ∃ f : (∐ E) ⟶ X, Epi f)
-    (K : DerivedCategory A) [IsCompactObject.{w} K] :
+    (K : DerivedCategory A) [CategoryTheory.IsCompactObject.{w} K] :
     ∃ (L : CochainComplex A ℤ) (a b : ℤ),
       L.IsStrictlyGE a ∧ L.IsStrictlyLE b ∧
       (∀ i, isCoproductOfS S (L.X i)) ∧
@@ -336,7 +336,7 @@ private lemma exists_retract_bounded_generator_complex
     intro X
     obtain ⟨I, E, hE, f, hf⟩ := hS X
     exact ⟨∐ E, Or.inr ⟨I, E, hE, ⟨Iso.refl _⟩⟩, f, hf⟩
-  have : P.ContainsZero := ⟨0, isZero_zero A, Or.inl (isZero_zero A)⟩
+  have : P.ContainsZero := ⟨0, Limits.isZero_zero A, Or.inl (Limits.isZero_zero A)⟩
   obtain ⟨L, f, hf, hL, hLb⟩ :=
     (CochainComplex.exists_quasiIso_prop P hP b).2 K₀
   let F := stupidTruncSequence L
@@ -360,16 +360,16 @@ private lemma exists_retract_bounded_generator_complex
 private lemma exists_finite_support_of_compact
     {C : Type*} [Category C] [Preadditive C] {I : Type w}
     {E : I → C} {Y K : C} (ι : ∀ i, E i ⟶ Y)
-    (hι : IsColimit (Cofan.mk Y ι)) [IsCompactObject.{w} K] (f : K ⟶ Y) :
+    (hι : IsColimit (Cofan.mk Y ι)) [CategoryTheory.IsCompactObject.{w} K] (f : K ⟶ Y) :
     ∃ s : Finset I, ∀ (Z : C) (g : Y ⟶ Z),
       (∀ i ∈ s, ι i ≫ g = 0) → f ≫ g = 0 := by
   classical
-  obtain ⟨d, rfl⟩ := (bijective_cofanMap K inferInstance ι hι).2 f
+  obtain ⟨d, rfl⟩ := (CategoryTheory.bijective_cofanMap K inferInstance ι hι).2 f
   refine ⟨d.support, fun Z g hg => ?_⟩
   rw [← DirectSum.sum_support_of d, map_sum, Preadditive.sum_comp]
   apply Finset.sum_eq_zero
   intro i hi
-  rw [cofanMap_of, Category.assoc, hg i hi, comp_zero]
+  rw [CategoryTheory.cofanMap_of, Category.assoc, hg i hi, comp_zero]
 
 private abbrev isFiniteCoproductOfS {A : Type u} [Category.{v} A] [Abelian A]
     (S : Set A) (X : A) : Prop :=
@@ -389,7 +389,7 @@ private lemma isFiniteCoproductOfS_of_iso
 
 private lemma exists_finite_support_from_finite_coproduct
     {A : Type u} [Category.{v} A] [Abelian A] [IsGrothendieckAbelian.{w} A]
-    (S : Set A) (hcompact : ∀ E ∈ S, IsCompactObject.{w} E)
+    (S : Set A) (hcompact : ∀ E ∈ S, CategoryTheory.IsCompactObject.{w} E)
     {X : A} (hX : isFiniteCoproductOfS S X) {I : Type w} (E : I → A)
     (f : X ⟶ ∐ E) :
     ∃ s : Finset I, ∀ (Z : A) (g : (∐ E) ⟶ Z),
@@ -533,8 +533,8 @@ private lemma finite_coproduct_of_finset
 private lemma exists_retract_finite_term
     {A : Type u} [Category.{v} A] [Abelian A]
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{z} A]
-    (S : Set A) (hcompact : ∀ E ∈ S, IsCompactObject.{w} E)
-    {K : DerivedCategory A} [IsCompactObject.{w} K]
+    (S : Set A) (hcompact : ∀ E ∈ S, CategoryTheory.IsCompactObject.{w} E)
+    {K : DerivedCategory A} [CategoryTheory.IsCompactObject.{w} K]
     (L : CochainComplex A ℤ) (a b c : ℤ) [L.IsStrictlyGE a] [L.IsStrictlyLE b]
     (hprev : isFiniteCoproductOfS S (L.X (c - 1)))
     (hc : isCoproductOfS S (L.X c)) (r : Retract K (DerivedCategory.Q.obj L)) :
@@ -612,8 +612,8 @@ private lemma exists_retract_finite_term
 private lemma exists_retract_finite_terms_below
     {A : Type u} [Category.{v} A] [Abelian A]
     [IsGrothendieckAbelian.{w} A] [HasDerivedCategory.{z} A]
-    (S : Set A) (hcompact : ∀ E ∈ S, IsCompactObject.{w} E)
-    {K : DerivedCategory A} [IsCompactObject.{w} K]
+    (S : Set A) (hcompact : ∀ E ∈ S, CategoryTheory.IsCompactObject.{w} E)
+    {K : DerivedCategory A} [CategoryTheory.IsCompactObject.{w} K]
     (L : CochainComplex A ℤ) (a b : ℤ) [L.IsStrictlyGE a] [L.IsStrictlyLE b]
     (hL : ∀ i, isCoproductOfS S (L.X i))
     (r : Retract K (DerivedCategory.Q.obj L)) (n : ℕ) :
@@ -653,8 +653,8 @@ public theorem exists_retract_finiteComplex_of_isCompactObject
     (S : Set A)
     (hS : ∀ X : A, ∃ (I : Type w) (E : I → A),
       (∀ i, E i ∈ S) ∧ ∃ f : (∐ E) ⟶ X, Epi f)
-    (hcompact : ∀ E ∈ S, IsCompactObject.{w} E)
-    (K : DerivedCategory A) [IsCompactObject.{w} K] :
+    (hcompact : ∀ E ∈ S, CategoryTheory.IsCompactObject.{w} E)
+    (K : DerivedCategory A) [CategoryTheory.IsCompactObject.{w} K] :
     ∃ (L : CochainComplex A ℤ) (a b : ℤ),
       L.IsStrictlyGE a ∧ L.IsStrictlyLE b ∧
       (∀ i : ℤ, ∃ (n : ℕ) (E : Fin n → A),

@@ -44,32 +44,34 @@ the support of the inverse image ideal sheaf is the inverse image of the support
 * [Stacks Project, Tag 0EV7](https://stacks.math.columbia.edu/tag/0EV7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The diagram of Stacks 0EVC is stable under base change of the base.** If `f` is the base
 change of `f₀` along `u : Y ⟶ Y₀`, the open `V ⊆ Y` lies in the inverse image of `V₀ ⊆ Y₀`, and
 `f₀` admits the diagram of Stacks 0EVC over `V₀`, then `f` admits it over `V`. -/
 public theorem HasFlatAlmostBlowUpSquarePair.of_isPullback_of_subset
-    {X Y X₀ Y₀ : Scheme.{u}} {f : X ⟶ Y} {f₀ : X₀ ⟶ Y₀} {u : Y ⟶ Y₀} {w : X ⟶ X₀}
+    {X Y X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {f₀ : X₀ ⟶ Y₀} {u : Y ⟶ Y₀} {w : X ⟶ X₀}
     (hX : IsPullback f w u f₀) {V : Y.Opens} {V₀ : Y₀.Opens}
     (hV : (V : Set Y) ⊆ u ⁻¹' (V₀ : Set Y₀))
     (h : HasFlatAlmostBlowUpSquarePair f₀ V₀) :
     HasFlatAlmostBlowUpSquarePair f V := by
   obtain ⟨Z₀, Y₀', b₀, X₀', c₀, g₀, hleft₀, hright₀, hdisj₀, hw₀, hflat₀, hfp₀⟩ := h
   -- the base changes of the two modifications
-  set b : pullback u b₀ ⟶ Y := pullback.fst u b₀ with hb
-  set c : pullback w c₀ ⟶ X := pullback.fst w c₀ with hc
+  set b : Limits.pullback u b₀ ⟶ Y := pullback.fst u b₀ with hb
+  set c : Limits.pullback w c₀ ⟶ X := pullback.fst w c₀ with hc
   -- the relative morphism of the base-changed diagram
   have hlift : (c ≫ f) ≫ u = (pullback.snd w c₀ ≫ g₀) ≫ b₀ := by
     rw [hc, Category.assoc, hX.w, ← Category.assoc, pullback.condition, Category.assoc, ← hw₀,
       Category.assoc]
-  set g : pullback w c₀ ⟶ pullback u b₀ :=
+  set g : Limits.pullback w c₀ ⟶ Limits.pullback u b₀ :=
     pullback.lift (c ≫ f) (pullback.snd w c₀ ≫ g₀) hlift with hg
   have hgb : g ≫ b = c ≫ f := pullback.lift_fst _ _ _
   -- the new relative morphism is a base change of the old one
@@ -80,12 +82,12 @@ public theorem HasFlatAlmostBlowUpSquarePair.of_isPullback_of_subset
     exact (IsPullback.of_hasPullback w c₀).paste_horiz hX
   -- the two centres of the base-changed diagram agree
   have hcentre : (Z₀.comap f₀).comap w = (Z₀.comap u).comap f := by
-    rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, hX.w]
-  refine ⟨Z₀.comap u, pullback u b₀, b, pullback w c₀, c, g,
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, hX.w]
+  refine ⟨Z₀.comap u, Limits.pullback u b₀, b, Limits.pullback w c₀, c, g,
     isAlmostBlowUpSquare_baseChange Z₀ b₀ u hleft₀, ?_, ?_, ?_, ?_, ?_⟩
   · exact hcentre ▸ isAlmostBlowUpSquare_baseChange (Z₀.comap f₀) c₀ w hright₀
   · have hsupp : ((Z₀.comap u).support : Set Y) = u ⁻¹' (Z₀.support : Set Y₀) := by
-      rw [Scheme.IdealSheafData.support_comap]; rfl
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]; rfl
     rw [hsupp]
     refine Set.disjoint_left.2 fun a haV haZ => ?_
     exact Set.disjoint_left.1 hdisj₀ (hV haV) haZ
@@ -99,3 +101,4 @@ public theorem HasFlatAlmostBlowUpSquarePair.of_isPullback_of_subset
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -90,7 +90,7 @@ transparency.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry Stacks.RingedSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.CoherentMulSections (powCompare)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
 open Stacks.AlgebraicGeometry.RelativeProjBridge
@@ -243,14 +243,14 @@ This is what reconciles the two factorizations `g_Z ≫ Z.ι` and `g_U ≫ U.ι`
 theorem sectionHom_heq {g g' : T ⟶ S} (hg : g = g') (χ : Twisting g A d L)
     (χ' : Twisting g' A d L) (hχ : HEq χ χ') (i : ℤ)
     (W : (Opens S.toRingedSpace.carrier)ᵒᵖ) (x : (A.piece (i * d)).val.obj W)
-    (e : ((opensMap (ringedSpaceHom g)).op.obj W) ⟶ ((opensMap (ringedSpaceHom g')).op.obj W)) :
+    (e : ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj W) ⟶ ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g')).op.obj W)) :
     χ'.sectionHom i W x
       = ((laurent L).piece i).val.restrictₛₗ e (χ.sectionHom i W x) := by
   subst hg
   obtain rfl := eq_of_heq hχ
   refine Eq.trans ?_ (congrArg
     (fun r => ((laurent L).piece i).val.restrictₛₗ r (χ.sectionHom i W x))
-    (Subsingleton.elim (𝟙 ((opensMap (ringedSpaceHom g)).op.obj W)) e))
+    (Subsingleton.elim (𝟙 ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom g)).op.obj W)) e))
   exact (restrictₛₗ_id_apply ((laurent L).piece i).val (χ.sectionHom i W x)).symm
 
 end Twisting
@@ -280,7 +280,7 @@ map: the Veronese family of a chart-wise class, evaluated on a homogeneous globa
 theorem veroneseSections_chartTwisting'
     (χ : Twisting (gV ≫ V.ι) (situationAlgebra A) (k : ℤ) L) (n : ℕ)
     (a : (A.restrict V.ι).grading (⊤ : V.toScheme.Opens) (n * k))
-    (e : (op ((opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
+    (e : (op ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
             (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier)))
           : (Opens T.toRingedSpace.carrier)ᵒᵖ) ⟶ op (⊤ : Opens T.toRingedSpace.carrier)) :
     (veroneseSections (chartTwisting A V gV χ)).toFun n a
@@ -331,9 +331,9 @@ theorem veroneseSections_chartTwisting_toFun_res
     (op (U.ι ''ᵁ (⊤ : Opens U.toScheme.toRingedSpace.carrier))) a' with hX
   set eZ := (homOfLE (top_le_preimage_image_top (V := Z) (gV := gZ))).op with heZ
   set eU := (homOfLE (top_le_preimage_image_top (V := U) (gV := gU))).op with heU
-  set mU := (opensMap (ringedSpaceHom (gU ≫ U.ι))).op.map (homOfLE hZU).op with hmU
+  set mU := (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gU ≫ U.ι))).op.map (homOfLE hZU).op with hmU
   set e₁ := eqToHom (congrArg
-    (fun w : T ⟶ S => ((opensMap (ringedSpaceHom w)).op.obj
+    (fun w : T ⟶ S => ((RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom w)).op.obj
       (op (Z.ι ''ᵁ (⊤ : Opens Z.toScheme.toRingedSpace.carrier)))
         : (Opens T.toRingedSpace.carrier)ᵒᵖ)) hbase) with he₁
   have hZcomp : χZ.sectionHom (n : ℤ)

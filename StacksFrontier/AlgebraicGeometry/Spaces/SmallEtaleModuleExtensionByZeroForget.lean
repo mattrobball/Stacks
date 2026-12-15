@@ -43,15 +43,17 @@ of the module sections is still a metavariable.
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- The structure sheaf of rings of the small étale site of an algebraic space, with its
@@ -82,3 +84,4 @@ instance isIso_etaleLowerShriekForgetComparison (f : X ⟶ Y) (hf : IsEtale B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

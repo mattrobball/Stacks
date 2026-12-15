@@ -71,15 +71,15 @@ private lemma imageRelation_factors_iff
       (imageSubobject (j ≫ u)).Factors (g ≫ u) := by
   refine ⟨fun hg => ?_, fun hg => ?_⟩
   · obtain ⟨T', z, hz, x, hx⟩ :=
-      (Subobject.imageSubobject_factors_iff (biprod.desc j k) g).1 hg
-    apply (Subobject.imageSubobject_factors_iff (j ≫ u) (g ≫ u)).2
+      (CategoryTheory.Subobject.imageSubobject_factors_iff (biprod.desc j k) g).1 hg
+    apply (CategoryTheory.Subobject.imageSubobject_factors_iff (j ≫ u) (g ≫ u)).2
     have hdu : biprod.desc j k ≫ u = biprod.fst ≫ j ≫ u := by
       rw [biprod.desc_eq, Preadditive.add_comp]
       simp only [Category.assoc, hku, comp_zero, add_zero]
     refine ⟨T', z, hz, x ≫ biprod.fst, ?_⟩
     simp only [Category.assoc, reassoc_of% hx, hdu]
   · obtain ⟨T₁, z₁, hz₁, x₁, hx₁⟩ :=
-      (Subobject.imageSubobject_factors_iff (j ≫ u) (g ≫ u)).1 hg
+      (CategoryTheory.Subobject.imageSubobject_factors_iff (j ≫ u) (g ≫ u)).1 hg
     have hzero : (z₁ ≫ g - x₁ ≫ j) ≫ u = 0 := by
       rw [Preadditive.sub_comp]
       have hx₁' : z₁ ≫ g ≫ u = x₁ ≫ j ≫ u := by
@@ -92,8 +92,8 @@ private lemma imageRelation_factors_iff
       S.exact_iff_image_eq_kernel.1 hExact
     rw [← heq] at hkernel
     obtain ⟨T₂, z₂, hz₂, x₂, hx₂⟩ :=
-      (Subobject.imageSubobject_factors_iff k (z₁ ≫ g - x₁ ≫ j)).1 hkernel
-    apply (Subobject.imageSubobject_factors_iff (biprod.desc j k) g).2
+      (CategoryTheory.Subobject.imageSubobject_factors_iff k (z₁ ≫ g - x₁ ≫ j)).1 hkernel
+    apply (CategoryTheory.Subobject.imageSubobject_factors_iff (biprod.desc j k) g).2
     refine ⟨T₂, z₂ ≫ z₁, epi_comp _ _, biprod.lift (z₂ ≫ x₁) x₂, ?_⟩
     have hdiff : z₂ ≫ z₁ ≫ g - z₂ ≫ x₁ ≫ j = x₂ ≫ k := by
       simpa only [Preadditive.comp_sub, Category.assoc] using hx₂
@@ -108,10 +108,10 @@ private lemma image_biprod_desc
     imageSubobject (biprod.desc j k) = imageSubobject j ⊔ imageSubobject k := by
   let Q : Subobject D := imageSubobject j ⊔ imageSubobject k
   have hj : Q.Factors j := Subobject.factors_of_le j le_sup_left
-    ((Subobject.imageSubobject_factors_iff j j).2
+    ((CategoryTheory.Subobject.imageSubobject_factors_iff j j).2
       ⟨J, 𝟙 _, inferInstance, 𝟙 _, by simp⟩)
   have hk : Q.Factors k := Subobject.factors_of_le k le_sup_right
-    ((Subobject.imageSubobject_factors_iff k k).2
+    ((CategoryTheory.Subobject.imageSubobject_factors_iff k k).2
       ⟨A, 𝟙 _, inferInstance, 𝟙 _, by simp⟩)
   have hdesc : Q.Factors (biprod.desc j k) := by
     apply (Subobject.factors_iff Q _).2
@@ -191,7 +191,7 @@ private noncomputable def exactSequenceIsoData
     rw [image_biprod_desc j k, sup_comm] at hleft
     rw [image_biprod_desc k j] at hright
     exact hleft.symm.trans hright
-  have hquot := Subobject.exists_iso_cokernel_of_factors_iff
+  have hquot := CategoryTheory.Subobject.exists_iso_cokernel_of_factors_iff
     leftM (Subobject.ofLE_arrow hleftLE)
     rightM (Subobject.ofLE_arrow (imageSubobject_comp_le k g))
     leftU rightU hfactorIff
@@ -324,8 +324,8 @@ private noncomputable def filteredUncurry {D C I : Type*} [Category D] [Category
     { X := F.X.obj K
       filtration.toMonoOver :=
         { obj i := MonoOver.mk ((F.filtration.ι.app i).app K)
-          map f := MonoOver.homMk ((F.filtration.step f).app K)
-            (congrArg (fun η => η.app K) (F.filtration.step_comp_ι_app f))
+          map f := MonoOver.homMk (((CategoryTheory.Filtration.step F.filtration f)).app K)
+            (congrArg (fun η => η.app K) ((CategoryTheory.Filtration.step_comp_ι_app F.filtration f)))
           map_id _ := Subsingleton.elim _ _
           map_comp _ _ := Subsingleton.elim _ _ } }
   map f := FilteredObject.homMk (F.X.map f)
@@ -337,12 +337,12 @@ private noncomputable def filteredUncurry {D C I : Type*} [Category D] [Category
 /-- The graded pieces of a filtered object of a functor category are computed objectwise. -/
 private noncomputable def filteredUncurryGrIso {D C : Type*} [Category D] [Category C] [Abelian C]
     (F : FilteredObject (D ⥤ C) ℤᵒᵖ) (p : ℤ) :
-    (FilteredObject.gr p).obj F ≅ filteredUncurry F ⋙ FilteredObject.gr p := by
+    (CategoryTheory.FilteredObject.gr p).obj F ≅ filteredUncurry F ⋙ CategoryTheory.FilteredObject.gr p := by
   refine NatIso.ofComponents (fun K =>
     PreservesCokernel.iso ((evaluation D C).obj K)
-      (F.filtration.step (FilteredObject.succHom p))) ?_
+      ((CategoryTheory.Filtration.step F.filtration (CategoryTheory.FilteredObject.succHom p)))) ?_
   intro K L φ
-  let t := F.filtration.step (FilteredObject.succHom p)
+  let t := (CategoryTheory.Filtration.step F.filtration (CategoryTheory.FilteredObject.succHom p))
   change (cokernel t).map φ ≫ (PreservesCokernel.iso ((evaluation D C).obj L) t).hom =
     (PreservesCokernel.iso ((evaluation D C).obj K) t).hom ≫
       cokernel.map (t.app K) (t.app L)
@@ -399,7 +399,7 @@ images of the `H`-terms over `⊥ ≤ n - p + 1`. -/
 private noncomputable def spectralObjectFiltration {C : Type*} [Category C] [Abelian C]
     (S : Abelian.SpectralObject C EInt) (n : ℤ) : FilteredObject C ℤᵒᵖ :=
   ⟨(S.H n).obj (mk₁ (homOfLE (show (⊥ : EInt) ≤ ⊤ by simp))),
-    Filtration.ofAntitone (fun p => spectralObjectImage S n (n - p + 1))
+    CategoryTheory.Filtration.ofAntitone (fun p => spectralObjectImage S n (n - p + 1))
       (spectralObjectImage_antitone S n)⟩
 
 section FiltrationSubobject
@@ -417,10 +417,10 @@ attribute [local implicit_reducible] spectralObjectFiltration
 `⊥ ≤ n - p + 1`. -/
 private lemma spectralObjectFiltration_subobject {C : Type*} [Category C] [Abelian C]
     (S : Abelian.SpectralObject C EInt) (n p : ℤ) :
-    (spectralObjectFiltration S n).filtration.subobject (op p) =
+    (CategoryTheory.Filtration.subobject (spectralObjectFiltration S n).filtration (op p)) =
       spectralObjectImage S n (n - p + 1) := by
   dsimp only [spectralObjectFiltration]
-  rw [Filtration.subobject_ofAntitone]
+  rw [CategoryTheory.Filtration.subobject_ofAntitone]
 
 /-- The whole-interval `E`-term of a spectral object is the graded piece of the abutment
 filtration. -/
@@ -430,7 +430,7 @@ private noncomputable def spectralObjectFiltrationGrIso {C : Type*} [Category C]
       (homOfLE (show (q : EInt) ≤ ((q + 1 : ℤ) : EInt) by simp))
       (homOfLE (show ((q + 1 : ℤ) : EInt) ≤ ⊤ by simp))
       (n - 1) n (n + 1) (by omega) (by omega) ≅
-    (FilteredObject.gr (n - q)).obj (spectralObjectFiltration S n) := by
+    (CategoryTheory.FilteredObject.gr (n - q)).obj (spectralObjectFiltration S n) := by
   let i₀ : EInt := ⊥
   let i₁ : EInt := q
   let i₂ : EInt := ((q + 1 : ℤ) : EInt)
@@ -445,22 +445,22 @@ private noncomputable def spectralObjectFiltrationGrIso {C : Type*} [Category C]
   let k := (S.H n).map (twoδ₂Toδ₁ f₁ f₂ f₁₂ (by apply Subsingleton.elim))
   let g₀ := (S.H n).map (twoδ₂Toδ₁ f₁₂ f₃ f₁₂₃ (by apply Subsingleton.elim))
   let Fil := spectralObjectFiltration S n
-  have hlow : imageSubobject (k ≫ g₀) = Fil.filtration.subobject (op (n - q + 1)) := by
+  have hlow : imageSubobject (k ≫ g₀) = (CategoryTheory.Filtration.subobject Fil.filtration (op (n - q + 1))) := by
     rw [spectralObjectFiltration_subobject]
     dsimp [k, g₀]
     rw [← Functor.map_comp]
     rw [show n - (n - q + 1) + 1 = q by omega]
     unfold spectralObjectImage spectralObjectInclusion
     congr 2
-  have hup : imageSubobject g₀ = Fil.filtration.subobject (op (n - q)) := by
+  have hup : imageSubobject g₀ = (CategoryTheory.Filtration.subobject Fil.filtration (op (n - q))) := by
     rw [spectralObjectFiltration_subobject]
     rw [show n - (n - q) + 1 = q + 1 by omega]
     unfold spectralObjectImage spectralObjectInclusion
     congr 2
   let low := imageSubobject (k ≫ g₀)
   let high := imageSubobject g₀
-  let low' := Fil.filtration.subobject (op (n - q + 1))
-  let high' := Fil.filtration.subobject (op (n - q))
+  let low' := (CategoryTheory.Filtration.subobject Fil.filtration (op (n - q + 1)))
+  let high' := (CategoryTheory.Filtration.subobject Fil.filtration (op (n - q)))
   let eLow : Subobject.underlying.obj low ≅ Subobject.underlying.obj low' :=
     Subobject.isoOfEq low low' hlow
   let eHigh : Subobject.underlying.obj high ≅ Subobject.underlying.obj high' :=
@@ -468,26 +468,26 @@ private noncomputable def spectralObjectFiltrationGrIso {C : Type*} [Category C]
   have hcomm : Subobject.ofLE low high (imageSubobject_comp_le k g₀) ≫
         eHigh.hom = eLow.hom ≫
           (Subobject.ofLE low' high'
-            (Fil.filtration.subobject_le_of_hom (FilteredObject.succHom (n - q)))) := by
+            ((CategoryTheory.Filtration.subobject_le_of_hom Fil.filtration (CategoryTheory.FilteredObject.succHom (n - q))))) := by
     apply (cancel_mono high'.arrow).1
     change (Subobject.ofLE low high (imageSubobject_comp_le k g₀) ≫
           Subobject.ofLE high high' hup.le) ≫ high'.arrow =
         (Subobject.ofLE low low' hlow.le ≫
           Subobject.ofLE low' high'
-            (Fil.filtration.subobject_le_of_hom (FilteredObject.succHom (n - q)))) ≫
+            ((CategoryTheory.Filtration.subobject_le_of_hom Fil.filtration (CategoryTheory.FilteredObject.succHom (n - q))))) ≫
           high'.arrow
     simp only [Category.assoc, Subobject.ofLE_arrow]
   let eC := cokernel.mapIso
     (Subobject.ofLE low high (imageSubobject_comp_le k g₀))
     (Subobject.ofLE low' high'
-      (Fil.filtration.subobject_le_of_hom (FilteredObject.succHom (n - q))))
+      ((CategoryTheory.Filtration.subobject_le_of_hom Fil.filtration (CategoryTheory.FilteredObject.succHom (n - q)))))
     eLow eHigh hcomm
   change S.E f₁ f₂ f₃ (n - 1) n (n + 1) (by omega) (by omega) ≅ _
   let eP := (Subobject.underlyingIso (Fil.filtration.ι.app (op (n - q)))).symm
   let eQ := (Subobject.underlyingIso (Fil.filtration.ι.app (op (n - q + 1)))).symm
-  have hStep : Fil.filtration.step (FilteredObject.succHom (n - q)) ≫ eP.hom =
+  have hStep : (CategoryTheory.Filtration.step Fil.filtration (CategoryTheory.FilteredObject.succHom (n - q))) ≫ eP.hom =
       eQ.hom ≫ Subobject.ofLE low' high'
-        (Fil.filtration.subobject_le_of_hom (FilteredObject.succHom (n - q))) := by
+        ((CategoryTheory.Filtration.subobject_le_of_hom Fil.filtration (CategoryTheory.FilteredObject.succHom (n - q)))) := by
     apply (cancel_mono high'.arrow).1
     simp [low', high', eP, eQ, Subobject.underlyingIso_arrow]
   exact wholeIntervalE_cokernel S n q ≪≫ eC ≪≫
@@ -501,13 +501,13 @@ private lemma spectralObjectFiltration_isTop {C : Type*} [Category C] [Abelian C
     (S : Abelian.SpectralObject C EInt) (n : ℤ)
     (hzero : IsZero ((S.H n).obj
       (mk₁ (homOfLE (show ((n + 1 : ℤ) : EInt) ≤ ⊤ from le_top))))) :
-    (spectralObjectFiltration S n).filtration.subobject (op 0) = ⊤ := by
+    (CategoryTheory.Filtration.subobject (spectralObjectFiltration S n).filtration (op 0)) = ⊤ := by
   let f : (⊥ : EInt) ⟶ ((n + 1 : ℤ) : EInt) := homOfLE bot_le
   let g : ((n + 1 : ℤ) : EInt) ⟶ ⊤ := homOfLE le_top
   let fg : (⊥ : EInt) ⟶ ⊤ := homOfLE bot_le
   let η := (S.H n).map (twoδ₂Toδ₁ f g fg (by subsingleton))
   have : Epi η := (S.exact₂ f g fg (by subsingleton) n).epi_f (hzero.eq_of_tgt _ _)
-  have heq : (spectralObjectFiltration S n).filtration.subobject (op 0) =
+  have heq : (CategoryTheory.Filtration.subobject (spectralObjectFiltration S n).filtration (op 0)) =
       imageSubobject η := by
     rw [spectralObjectFiltration_subobject, sub_zero]
     unfold spectralObjectImage spectralObjectInclusion
@@ -525,7 +525,7 @@ private lemma spectralObjectFiltration_isBot {C : Type*} [Category C] [Abelian C
     (S : Abelian.SpectralObject C EInt) (n p : ℤ)
     (hzero : IsZero ((S.H n).obj
       (mk₁ (homOfLE (show (⊥ : EInt) ≤ ((n - p + 1 : ℤ) : EInt) from bot_le))))) :
-    (spectralObjectFiltration S n).filtration.subobject (op p) = ⊥ := by
+    (CategoryTheory.Filtration.subobject (spectralObjectFiltration S n).filtration (op p)) = ⊥ := by
   rw [spectralObjectFiltration_subobject]
   unfold spectralObjectImage
   have hz : spectralObjectInclusion S n (n - p + 1) = 0 := hzero.eq_of_src _ _
@@ -536,20 +536,20 @@ end FiltrationSubobject
 /-- A filtration step that is everything stays everything after evaluation. -/
 private lemma filteredUncurry_isTop {D C : Type*} [Category D] [Category C] [Abelian C]
     (F : FilteredObject (D ⥤ C) ℤᵒᵖ) (K : D) (p : ℤ)
-    (h : F.filtration.subobject (op p) = ⊤) :
-    ((filteredUncurry F).obj K).filtration.subobject (op p) = ⊤ := by
-  have := (F.filtration.subobject_eq_top_iff _).mp h
-  apply (Filtration.subobject_eq_top_iff _ _).mpr
+    (h : (CategoryTheory.Filtration.subobject F.filtration (op p)) = ⊤) :
+    (CategoryTheory.Filtration.subobject ((filteredUncurry F).obj K).filtration (op p)) = ⊤ := by
+  have := ((CategoryTheory.Filtration.subobject_eq_top_iff F.filtration _)).mp h
+  apply (CategoryTheory.Filtration.subobject_eq_top_iff _ _).mpr
   change IsIso ((F.filtration.ι.app (op p)).app K)
   infer_instance
 
 /-- A filtration step that is zero stays zero after evaluation. -/
 private lemma filteredUncurry_isBot {D C : Type*} [Category D] [Category C] [Abelian C]
     (F : FilteredObject (D ⥤ C) ℤᵒᵖ) (K : D) (p : ℤ)
-    (h : F.filtration.subobject (op p) = ⊥) :
-    ((filteredUncurry F).obj K).filtration.subobject (op p) = ⊥ := by
-  obtain ⟨hzero⟩ := (F.filtration.subobject_eq_bot_iff _).mp h
-  exact (Filtration.subobject_eq_bot_iff _ _).mpr
+    (h : (CategoryTheory.Filtration.subobject F.filtration (op p)) = ⊥) :
+    (CategoryTheory.Filtration.subobject ((filteredUncurry F).obj K).filtration (op p)) = ⊥ := by
+  obtain ⟨hzero⟩ := ((CategoryTheory.Filtration.subobject_eq_bot_iff F.filtration _)).mp h
+  exact (CategoryTheory.Filtration.subobject_eq_bot_iff _ _).mpr
     ⟨(((evaluation D C).obj K).map_isZero hzero.isZero).isInitial⟩
 
 /-- Beyond the edge of the first quadrant, the page of the spectral sequence of a
@@ -561,7 +561,7 @@ private noncomputable def spectralObjectFirstQuadrantPageGrIso
     (hq : (q : ℤ) + 2 ≤ r) :
     ((S.spectralSequence Abelian.SpectralObject.coreE₂CohomologicalNat).page r hr).X (p, q) ≅
       filteredUncurry (spectralObjectFiltration S ((p + q : ℕ) : ℤ)) ⋙
-        FilteredObject.gr (p : ℤ) := by
+        CategoryTheory.FilteredObject.gr (p : ℤ) := by
   let n : ℤ := p + q
   let i₀ : EInt := ((q : ℤ) - r + 2 : ℤ)
   let i₁ : EInt := (q : ℤ)
@@ -597,19 +597,19 @@ private noncomputable def spectralObjectFirstQuadrantAbutment
   let E := spectralSequenceAsFunctor
     (S.spectralSequence Abelian.SpectralObject.coreE₂CohomologicalNat)
   let r (p q : ℕ) : ℤ := max 2 (max ((p : ℤ) + 1) ((q : ℤ) + 2))
-  have hm (K : D) (p q : ℕ) : (E.obj K).HasEdgeMonoAtFrom (p, q) (r p q) :=
-    CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ _ _
+  have hm (K : D) (p q : ℕ) : (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (E.obj K) (p, q) (r p q)) :=
+    CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ _ _
       (by dsimp [r]; omega) (by dsimp [r]; omega)
-  have he (K : D) (p q : ℕ) : (E.obj K).HasEdgeEpiAtFrom (p, q) (r p q) :=
-    CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ _ _
+  have he (K : D) (p q : ℕ) : (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (E.obj K) (p, q) (r p q)) :=
+    CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ _ _
       (by dsimp [r]; omega) (by dsimp [r]; omega)
   let e (p q : ℕ) := spectralObjectFirstQuadrantPageGrIso S p q (r p q)
     (by dsimp [r]; omega) (by dsimp [r]; omega) (by dsimp [r]; omega)
-  have htop (n : ℕ) : (spectralObjectFiltration S (n : ℤ)).filtration.subobject (op 0) = ⊤ :=
+  have htop (n : ℕ) : (CategoryTheory.Filtration.subobject (spectralObjectFiltration S (n : ℤ)).filtration (op 0)) = ⊤ :=
     spectralObjectFiltration_isTop S _
       (S.isZero₂_of_isFirstQuadrant _ ⊤ le_top (n : ℤ) (by simp))
   have hbot (n : ℕ) :
-      (spectralObjectFiltration S (n : ℤ)).filtration.subobject (op ((n : ℤ) + 1)) = ⊥ :=
+      (CategoryTheory.Filtration.subobject (spectralObjectFiltration S (n : ℤ)).filtration (op ((n : ℤ) + 1))) = ⊥ :=
     spectralObjectFiltration_isBot S _ _
       (S.isZero₁_of_isFirstQuadrant ⊥ _ bot_le
         (WithBotTop.coe_le_coe.mpr (by omega)) (n : ℤ))
@@ -622,11 +622,11 @@ private noncomputable def spectralObjectFirstQuadrantAbutment
       gradedIso := fun K p q => by
         have := hm K p q
         have := he K p q
-        exact (E.obj K).pageInfinityIso (p, q) (r p q) ≪≫
+        exact (CategoryTheory.SpectralSequence.pageInfinityIso (E.obj K) (p, q) (r p q)) ≪≫
           (e p q).app K
       gradedIso_naturality := ?_ }
   · intro K n
-    apply (Filtration.isFinite_iff_subobject _).mpr
+    apply (CategoryTheory.Filtration.isFinite_iff_subobject _).mpr
     exact ⟨⟨op 0, filteredUncurry_isTop _ K 0 (htop n)⟩,
       ⟨op ((n : ℤ) + 1), filteredUncurry_isBot _ K ((n : ℤ) + 1) (hbot n)⟩⟩
   · intro K L φ p q
@@ -635,7 +635,7 @@ private noncomputable def spectralObjectFirstQuadrantAbutment
     have := he K p q
     have := he L p q
     dsimp only [Iso.trans_hom]
-    rw [SpectralSequence.Hom.mapPageInfinity_eq (E.map φ) (p, q) (r p q)]
+    rw [CategoryTheory.SpectralSequence.Hom.mapPageInfinity_eq (E.map φ) (p, q) (r p q)]
     simp only [Category.assoc]
     -- Term-level from here, as in `spectralSequenceEvaluateMap` above: `simp only
     -- [Iso.inv_hom_id_assoc]` silently fails to fire, because the source of
@@ -643,10 +643,10 @@ private noncomputable def spectralObjectFirstQuadrantAbutment
     -- semireducible transparency, so there is no type-correct motive to rewrite under.
     -- Stating the cancellation as a `have` forces that identification once, at default
     -- transparency, where it is immediate.
-    have hcancel : ((E.obj L).pageInfinityIso (p, q) (r p q)).inv ≫
-        ((E.obj L).pageInfinityIso (p, q) (r p q)).hom ≫ (e p q).hom.app L =
+    have hcancel : ((CategoryTheory.SpectralSequence.pageInfinityIso (E.obj L) (p, q) (r p q))).inv ≫
+        ((CategoryTheory.SpectralSequence.pageInfinityIso (E.obj L) (p, q) (r p q))).hom ≫ (e p q).hom.app L =
           (e p q).hom.app L := Iso.inv_hom_id_assoc _ _
-    exact (congrArg (fun t => ((E.obj K).pageInfinityIso (p, q) (r p q)).hom ≫ t)
+    exact (congrArg (fun t => ((CategoryTheory.SpectralSequence.pageInfinityIso (E.obj K) (p, q) (r p q))).hom ≫ t)
       ((congrArg (fun t => ((E.map φ).hom (r p q) (by dsimp [r]; omega)).f (p, q) ≫ t)
         hcancel).trans ((e p q).hom.naturality φ))).trans (Category.assoc _ _ _).symm
 
@@ -661,10 +661,10 @@ private noncomputable def compDerivedIso
     [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]
     [EnoughInjectives A] [EnoughInjectives B]
     (F : A ⥤ B) (G : B ⥤ C) [F.Additive] [G.Additive]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) :
     F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus ≅
       (F ⋙ G).rightDerivedFunctorPlus :=
-  (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F G hFG).symm
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic F G hFG).symm
 
 /-- The abutment of the functorial Grothendieck spectral sequence of a single object is
 the right derived functor of the composite. -/
@@ -674,7 +674,7 @@ private noncomputable def natAbutmentIso
     [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]
     [EnoughInjectives A] [EnoughInjectives B]
     (F : A ⥤ B) (G : B ⥤ C) [F.Additive] [G.Additive]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) (n : ℕ) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) (n : ℕ) :
     ((spectralObjectInFunctorCategory (DerivedCategory.Plus.singleFunctor A 0 ⋙
           derivedTruncationSpectralObjectFunctor F G)).H n).obj
         (mk₁ (homOfLE (show (⊥ : EInt) ≤ ⊤ from bot_le))) ≅
@@ -695,7 +695,7 @@ object. -/
     [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]
     [EnoughInjectives A] [EnoughInjectives B]
     (F : A ⥤ B) (G : B ⥤ C) [F.Additive] [G.Additive]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) :
     Stacks.Cohomology.Leray.FunctorialFirstQuadrantAbutsTo
       (derivedTruncationSpectralSequenceNatFunctor F G)
       (fun n : ℕ => (F ⋙ G).rightDerived n) := by

@@ -71,6 +71,7 @@ use the conjunction and universal-quantifier API directly.
 * [Stacks Project, Tag 0GGP](https://stacks.math.columbia.edu/tag/0GGP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- If two ideals both define the topology of `R`, then every power of one contains a power of
@@ -86,12 +87,12 @@ public theorem IsAdic.exists_pow_le {R : Type*} [CommRing R] [TopologicalSpace R
 ideal defining the topology of its target, not just the one witnessing adicness. -/
 public theorem RingHom.isAdic_map_of_isAdic {A B : Type*} [CommRing A] [CommRing B]
     [TopologicalSpace A] [TopologicalSpace B] [IsTopologicalRing A] [IsTopologicalRing B]
-    (f : A →+* B) (hf : _root_.RingHom.IsAdic f) {I : Ideal A} (hI : _root_.IsAdic I) :
+    (f : A →+* B) (hf : RingHom.IsAdic f) {I : Ideal A} (hI : _root_.IsAdic I) :
     _root_.IsAdic (I.map f) := by
   obtain ⟨J, hJ, hJmap⟩ := hf
   rw [isAdic_iff]
   refine ⟨fun n => ?_, fun U hU => ?_⟩
-  · obtain ⟨m, hm⟩ := hJ.exists_pow_le hI 1
+  · obtain ⟨m, hm⟩ := (Stacks.IsAdic.exists_pow_le hJ hI 1)
     have hpow : (J.map f) ^ m ≤ I.map f := by
       rw [← Ideal.map_pow]
       exact Ideal.map_mono (by simpa using hm)
@@ -100,7 +101,7 @@ public theorem RingHom.isAdic_map_of_isAdic {A B : Type*} [CommRing A] [CommRing
     calc (J.map f) ^ (m * n) = ((J.map f) ^ m) ^ n := by rw [pow_mul]
       _ ≤ (I.map f) ^ n := pow_le_pow_left' hpow n
   · obtain ⟨m, -, hm⟩ := hJmap.hasBasis_nhds_zero.mem_iff.mp hU
-    obtain ⟨n, hn⟩ := hI.exists_pow_le hJ m
+    obtain ⟨n, hn⟩ := (Stacks.IsAdic.exists_pow_le hI hJ m)
     refine ⟨n, Set.Subset.trans (SetLike.coe_subset_coe.mpr ?_) hm⟩
     calc (I.map f) ^ n ≤ (J ^ m).map f := by
           rw [← Ideal.map_pow]; exact Ideal.map_mono hn
@@ -115,7 +116,7 @@ type, and `B[1 / φ(f)]` is flat over `A` for every topologically nilpotent `f :
 @[stacks 0GGM]
 public abbrev IsNaivelyRigFlat {A B : Type*} [CommRing A] [CommRing B]
     [TopologicalSpace A] [TopologicalSpace B] (φ : A →+* B) : Prop :=
-  _root_.RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ ∧
+  RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ ∧
     (∀ f : A, IsTopologicallyNilpotent f →
       _root_.RingHom.Flat ((algebraMap B (Localization.Away (φ f))).comp φ))
 
@@ -181,7 +182,7 @@ naively rig-flat. -/
 @[stacks 0GGP]
 public abbrev IsRigFlat {A B : Type*} [CommRing A] [CommRing B]
     [TopologicalSpace A] [TopologicalSpace B] (φ : A →+* B) : Prop :=
-  _root_.RingHom.IsAdic φ ∧
+  RingHom.IsAdic φ ∧
     TopologicalRing.IsTopologicallyOfFiniteType φ ∧
       (∀ (I : Ideal A), _root_.IsAdic I → _root_.IsAdic (I.map φ) → ∀ f : A,
         let A_f := Localization.Away f
@@ -199,7 +200,7 @@ end RingHom
 section
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 /-- A prime not containing a finitely generated ideal `J` is contained in a prime that is maximal
 among the primes not containing `J`.  Finite generation of `J` is what makes the union of a chain
@@ -339,7 +340,7 @@ public theorem naivelyRigFlat_tfae
     (_hB_weaklyAdmissible : TopologicalRing.IsWeaklyAdmissible B)
     (_hA_adicStar : ∃ I : Ideal A, IsAdic I ∧ I.FG)
     (_hB_adicStar : ∃ J : Ideal B, IsAdic J ∧ J.FG)
-    (_hphi_adic : _root_.RingHom.IsAdic phi) :
+    (_hphi_adic : RingHom.IsAdic phi) :
     List.TFAE
       [ ∀ f : A, IsTopologicallyNilpotent f →
           _root_.RingHom.Flat
@@ -409,3 +410,4 @@ end
 end Rig
 
 end
+end Stacks

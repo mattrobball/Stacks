@@ -87,9 +87,9 @@ the square comparison followed by the chart identification. -/
 theorem pullbackComp_hom_pullbackIsoOfRestrictIso_hom (M : P.Modules) {N : Z.Modules}
     (e : M.restrict c ≅ N) :
     (Scheme.Modules.pullbackComp c' h).hom.app M ≫
-        (Scheme.Modules.pullbackIsoOfRestrictIso c e pm hc).hom =
+        (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso c e pm hc).hom =
       squarePullbackRestrict c' h pm c hc M ≫ (Scheme.Modules.pullback pm).map e.hom := by
-  simp only [squarePullbackRestrict, Scheme.Modules.pullbackIsoOfRestrictIso, Iso.trans_hom,
+  simp only [squarePullbackRestrict, AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso, Iso.trans_hom,
     Functor.mapIso_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.map_comp, Category.assoc]
 
 /-- The comparison along a composite followed by the chart description of a pulled-back module,
@@ -97,7 +97,7 @@ on a twice pulled-back section. -/
 theorem pullbackIsoOfRestrictIso_hom_pullbackComp_unitSection (M : P.Modules) {N : Z.Modules}
     (e : M.restrict c ≅ N) (V : P.Opens) (s : Γ(M, V))
     (h₁ : ⊤ ≤ c' ⁻¹ᵁ (h ⁻¹ᵁ V)) (h₂ : ⊤ ≤ c ⁻¹ᵁ V) :
-    (Scheme.Modules.pullbackIsoOfRestrictIso c e pm hc).hom.val.app (op ⊤)
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso c e pm hc).hom.val.app (op ⊤)
         (((Scheme.Modules.pullbackComp c' h).hom.app M).val.app (op ⊤)
           (resTop _ h₁ (Stacks.AlgebraicGeometry.RelativeProjDegreeOne.unitSection c'
             ((Scheme.Modules.pullback h).obj M) (h ⁻¹ᵁ V)
@@ -158,10 +158,10 @@ comparison of Tag 01MY for `φ`. -/
 def chartFactorTwistHom :
     (Scheme.Modules.pullback c').obj ((Scheme.Modules.pullback h).obj
         (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)) ⟶
-      twistingSheafModule (s.sectionRingGrading W.val) ((1 : ℕ) : ℤ) :=
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (s.sectionRingGrading W.val) ((1 : ℕ) : ℤ) :=
   (Scheme.Modules.pullbackComp c' h).hom.app
       (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc) ≫
-    (Scheme.Modules.pullbackIsoOfRestrictIso
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso
       ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
       (Stacks.Chow.GenuineChern.chartTwistIso E hqc U hU)
       (AlgebraicGeometry.Proj.map φ hφ) hc).hom ≫
@@ -174,7 +174,7 @@ theorem chartFactorTwistHom_eq :
     chartFactorTwistHom hqc c' h hU φ hφ hc =
       (Scheme.Modules.pullbackComp c' h).hom.app
           (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc) ≫
-        (Scheme.Modules.pullbackIsoOfRestrictIso
+        (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso
           ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
           (Stacks.Chow.GenuineChern.chartTwistIso E hqc U hU)
           (AlgebraicGeometry.Proj.map φ hφ) hc).hom ≫
@@ -189,16 +189,16 @@ global section of `𝒪(1)` attached to the image of the degree-one element of t
 theorem chartFactorTwistHom_unitSection (x : Γ(E, U))
     (h₁ : ⊤ ≤ c' ⁻¹ᵁ (h ⁻¹ᵁ ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U))) :
     (chartFactorTwistHom hqc c' h hU φ hφ hc).val.app (op ⊤)
-        (resTop _ h₁ (unitSection c' ((Scheme.Modules.pullback h).obj
+        (resTop _ h₁ (AlgebraicGeometry.RelativeProjDegreeOne.unitSection c' ((Scheme.Modules.pullback h).obj
             (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc))
           (h ⁻¹ᵁ ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U))
-          (unitSection h (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection h (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
             ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
             (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-              ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))))) =
-      degreeSection (s.sectionRingGrading W.val) 1
+              ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))))) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (s.sectionRingGrading W.val) 1
         ⟨φ (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)),
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)),
           φ.map_mem ((schemeSheafGradedAlgebra E hqc).of_mem_grading U _)⟩ := by
   have h₂ := top_le_preimage_chart_aux hqc U hU
   have hch : (relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU ''ᵁ ⊤ ≤
@@ -211,23 +211,23 @@ theorem chartFactorTwistHom_unitSection (x : Γ(E, U))
     (Stacks.Chow.GenuineChern.chartTwistIso E hqc U hU)
     ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
     (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-      ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) h₁ h₂
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) h₁ h₂
   have hy1 := restrict_map_apply ((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU)
     (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc) h₂
     ((Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc).val.map
       (homOfLE (((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU).image_preimage_le
         _)).op (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)))
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)))
   have hy2 := map_map_homOfLE (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
     (Scheme.Hom.image_mono _ h₂) (Scheme.Hom.image_preimage_le _ _)
     (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-      ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))
   have hy3 := chartIso_inv_degreeSection U hU
-    ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x) hch
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x) hch
   have hinv := congrArg (fun ρ => ρ.val.app (op ⊤)
-      (degreeSection ((schemeSheafGradedAlgebra E hqc).grading U) 1
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((schemeSheafGradedAlgebra E hqc).grading U) 1
           ⟨DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x),
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x),
             (schemeSheafGradedAlgebra E hqc).of_mem_grading U _⟩))
     ((projectiveBundleTwistData E hqc).chartData.chartIso U hU ((1 : ℕ) : ℤ)).inv_hom_id
   have hy : resTop ((Scheme.Modules.restrictFunctor
@@ -236,11 +236,11 @@ theorem chartFactorTwistHom_unitSection (x : Γ(E, U))
       ((Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc).val.map
         (homOfLE (((relativeProj (schemeSheafGradedAlgebra E hqc)).chart U hU).image_preimage_le
           _)).op (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))) =
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))) =
       ((projectiveBundleTwistData E hqc).chartData.chartIso U hU ((1 : ℕ) : ℤ)).inv.val.app
-        (op ⊤) (degreeSection ((schemeSheafGradedAlgebra E hqc).grading U) 1
+        (op ⊤) (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((schemeSheafGradedAlgebra E hqc).grading U) 1
           ⟨DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x),
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x),
             (schemeSheafGradedAlgebra E hqc).of_mem_grading U _⟩) :=
     hy1.trans (hy2.trans hy3.symm)
   refine (ConcreteCategory.congr_hom (congrArg (fun ψ => ψ.val.app (op ⊤))
@@ -250,7 +250,7 @@ theorem chartFactorTwistHom_unitSection (x : Γ(E, U))
   refine (congrArg (fun z => (Stacks.ProjTwistComparison.twistMap φ hφ ((1 : ℕ) : ℤ)).val.app
     (op ⊤) z) e1).trans ?_
   refine (congrArg (fun z => (Stacks.ProjTwistComparison.twistMap φ hφ ((1 : ℕ) : ℤ)).val.app
-    (op ⊤) (unitSection (AlgebraicGeometry.Proj.map φ hφ) _ ⊤ z))
+    (op ⊤) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (AlgebraicGeometry.Proj.map φ hφ) _ ⊤ z))
     ((congrArg _ hy).trans hinv)).trans ?_
   refine (congrArg (fun z => (Stacks.ProjTwistComparison.twistMap φ hφ ((1 : ℕ) : ℤ)).val.app
     (op ⊤) z) (Stacks.Chow.FreeTower.pullbackGlobalSections_eq_unitSection _ _ _).symm).trans ?_
@@ -260,7 +260,7 @@ theorem chartFactorTwistHom_unitSection (x : Γ(E, U))
 section of `ℰ` over `U` along `c' ≫ h ≫ π`. -/
 theorem chartFactorTwistHom_tautologicalMap_unitSection (x : Γ(E, U))
     (hT : ⊤ ≤ (c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) ⁻¹ᵁ U) :
-    resTop (twistingSheafModule (s.sectionRingGrading W.val) ((1 : ℕ) : ℤ)) hT
+    resTop (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (s.sectionRingGrading W.val) ((1 : ℕ) : ℤ)) hT
       (((Scheme.Modules.pullbackComp c'
             (h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase)).inv.app E ≫
           (Scheme.Modules.pullback c').map
@@ -270,10 +270,10 @@ theorem chartFactorTwistHom_tautologicalMap_unitSection (x : Γ(E, U))
                 (Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc)) ≫
           chartFactorTwistHom hqc c' h hU φ hφ hc).val.app
         (op ((c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) ⁻¹ᵁ U))
-        (unitSection (c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x)) =
-      degreeSection (s.sectionRingGrading W.val) 1
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x)) =
+      AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection (s.sectionRingGrading W.val) 1
         ⟨φ (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces U) 1
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)),
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)),
           φ.map_mem ((schemeSheafGradedAlgebra E hqc).of_mem_grading U _)⟩ := by
   have s1 := pullbackComp_inv_unitSection c'
     (h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x
@@ -281,18 +281,18 @@ theorem chartFactorTwistHom_tautologicalMap_unitSection (x : Γ(E, U))
     (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase E U x
   have s3 := unitSection_pullback_map h (Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc)
     ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
-    (unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase E U x)
+    (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase E U x)
   have s4 := tautologicalMap_unitSection E hqc U x
   have sg : ((Scheme.Modules.pullbackComp h
         (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).inv.app E ≫
       (Scheme.Modules.pullback h).map
         (Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc)).val.app
         (op ((h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) ⁻¹ᵁ U))
-        (unitSection (h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x) =
-      unitSection h (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x) =
+      AlgebraicGeometry.RelativeProjDegreeOne.unitSection h (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
         ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
         (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) :=
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x)) :=
     (comp_app_apply _ _ _ _).trans ((congrArg _ s2).trans (s3.trans (congrArg _ s4)))
   have s5 := unitSection_pullback_map c'
     ((Scheme.Modules.pullbackComp h
@@ -300,7 +300,7 @@ theorem chartFactorTwistHom_tautologicalMap_unitSection (x : Γ(E, U))
       (Scheme.Modules.pullback h).map
         (Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc))
     ((h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) ⁻¹ᵁ U)
-    (unitSection (h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x)
+    (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x)
   have t2 : ((Scheme.Modules.pullback c').map
         ((Scheme.Modules.pullbackComp h
             (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).inv.app E ≫
@@ -310,14 +310,14 @@ theorem chartFactorTwistHom_tautologicalMap_unitSection (x : Γ(E, U))
         (((Scheme.Modules.pullbackComp c'
             (h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase)).inv.app E).val.app
           (op ((c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) ⁻¹ᵁ U))
-          (unitSection (c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x)) =
-      unitSection c' ((Scheme.Modules.pullback h).obj
+          (AlgebraicGeometry.RelativeProjDegreeOne.unitSection (c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) E U x)) =
+      AlgebraicGeometry.RelativeProjDegreeOne.unitSection c' ((Scheme.Modules.pullback h).obj
           (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc))
         (h ⁻¹ᵁ ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U))
-        (unitSection h (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
+        (AlgebraicGeometry.RelativeProjDegreeOne.unitSection h (Stacks.ProjectiveBundleSplitting.tautologicalTwist E hqc)
           ((relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
           (((projectiveBundleTwistData E hqc).ψ 1).val.app (op U)
-            ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))) := by
+            ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op U) x))) := by
     refine (congrArg (fun z => ((Scheme.Modules.pullback c').map
         ((Scheme.Modules.pullbackComp h
             (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase).inv.app E ≫
@@ -325,9 +325,9 @@ theorem chartFactorTwistHom_tautologicalMap_unitSection (x : Γ(E, U))
             (Stacks.ProjectiveBundleSplitting.tautologicalMap E hqc))).val.app
         (op ((c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) ⁻¹ᵁ U)) z)
       s1).trans ?_
-    exact s5.trans (congrArg (unitSection c' _ _) sg)
+    exact s5.trans (congrArg (AlgebraicGeometry.RelativeProjDegreeOne.unitSection c' _ _) sg)
   have t3 := congrArg (fun z =>
-    resTop (twistingSheafModule (s.sectionRingGrading W.val) ((1 : ℕ) : ℤ)) hT
+    resTop (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule (s.sectionRingGrading W.val) ((1 : ℕ) : ℤ)) hT
     ((chartFactorTwistHom hqc c' h hU φ hφ hc).val.app
       (op ((c' ≫ h ≫ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase) ⁻¹ᵁ U)) z)) t2
   refine t3.trans ?_
@@ -350,7 +350,7 @@ variable {s : Stacks.RelativeProj.Situation.{u}} {G : Scheme.{u}}
   {X : Scheme.{u}} (A : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra X)
   (κ : s.base.affineOpens → X.affineOpens)
   (d : ∀ W, AlgebraicGeometry.Proj (A.grading (κ W).val) ⟶ G) [∀ W, IsOpenImmersion (d W)] (n : ℤ)
-  (eB : ∀ W, M₀.restrict (d W) ≅ twistingSheaf (A.grading (κ W).val) n)
+  (eB : ∀ W, M₀.restrict (d W) ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading (κ W).val) n)
   (ι : ∀ W : s.base.affineOpens, SituationGradedHom (s := s) A (κ W).val W.val)
   (hι : ∀ W : s.base.affineOpens, HomogeneousIdeal.irrelevant (s.sectionRingGrading W.val) ≤
     (HomogeneousIdeal.irrelevant (A.grading (κ W).val)).map (ι W))
@@ -363,7 +363,7 @@ description of the pulled-back module through `d W`, then the twist comparison o
 def glueTwistChartMidHom (W : s.base.affineOpens) :
     (Scheme.Modules.pullback (relativeProjChart s W ≫ c)).obj M₀ ⟶
       Stacks.RelativeProj.Situation.twistChart s n W :=
-  (Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
+  (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
       (AlgebraicGeometry.Proj.map (ι W) (hι W)) (hfac W)).hom
     ≫ Stacks.ProjTwistComparison.twistMap (ι W) (hι W) n
 
@@ -371,7 +371,7 @@ def glueTwistChartMidHom (W : s.base.affineOpens) :
 The factors are read off its defining equation. -/
 theorem glueTwistChartMidHom_eq (W : s.base.affineOpens) :
     glueTwistChartMidHom c M₀ A κ d n eB ι hι hfac W =
-      (Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
+      (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
           (AlgebraicGeometry.Proj.map (ι W) (hι W)) (hfac W)).hom
         ≫ Stacks.ProjTwistComparison.twistMap (ι W) (hι W) n :=
   Stacks.AlgebraicGeometry.ModuleHomGlue.eq_hom_comp_of_eq
@@ -400,7 +400,7 @@ statements of this file. -/
 theorem glueTwistChartHom_eq (W : s.base.affineOpens) :
     glueTwistChartHom c M₀ A κ d n eB ι hι hfac W =
       (Scheme.Modules.pullbackComp (relativeProjChart s W) c).hom.app M₀
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
             (AlgebraicGeometry.Proj.map (ι W) (hι W)) (hfac W)).hom
         ≫ Stacks.ProjTwistComparison.twistMap (ι W) (hι W) n
         ≫ (((Scheme.Modules.restrictFunctorIsoPullback (relativeProjChart s W)).app
@@ -448,7 +448,7 @@ theorem relativeProjChart_comp_eq_glue_comp {W W' : s.base.affineOpens} (h : W' 
 /-- The chart description through the larger chart of a nested pair. -/
 def glueTargetLeLHS {W W' : s.base.affineOpens} (h : W' ≤ W) :=
   (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app M₀ ≫
-    (Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
         (AlgebraicGeometry.Proj.map (mixedGradedHom A (κ W).val h (ι W))
           (irrelevant_le_glue_comp A κ ι hι h))
         (relativeProjChart_comp_eq_glue_comp c A κ d ι hι hfac h)).hom ≫
@@ -458,7 +458,7 @@ def glueTargetLeLHS {W W' : s.base.affineOpens} (h : W' ≤ W) :=
 /-- The chart description through the smaller chart of a nested pair. -/
 def glueTargetLeRHS (W' : s.base.affineOpens) :=
   (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app M₀ ≫
-    (Scheme.Modules.pullbackIsoOfRestrictIso (d W') (eB W')
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W') (eB W')
         (AlgebraicGeometry.Proj.map (ι W') (hι W')) (hfac W')).hom ≫
       Stacks.ProjTwistComparison.twistMap (ι W') (hι W') n
 
@@ -467,7 +467,7 @@ The factors are read off its defining equation. -/
 theorem glueTargetLeLHS_eq {W W' : s.base.affineOpens} (h : W' ≤ W) :
     glueTargetLeLHS c M₀ A κ d n eB ι hι hfac h =
       (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app M₀ ≫
-        (Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
+        (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
             (AlgebraicGeometry.Proj.map (mixedGradedHom A (κ W).val h (ι W))
               (irrelevant_le_glue_comp A κ ι hι h))
             (relativeProjChart_comp_eq_glue_comp c A κ d ι hι hfac h)).hom ≫
@@ -483,7 +483,7 @@ The factors are read off its defining equation. -/
 theorem glueTargetLeRHS_eq (W' : s.base.affineOpens) :
     glueTargetLeRHS c M₀ A κ d n eB ι hι hfac W' =
       (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app M₀ ≫
-        (Scheme.Modules.pullbackIsoOfRestrictIso (d W') (eB W')
+        (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W') (eB W')
             (AlgebraicGeometry.Proj.map (ι W') (hι W')) (hfac W')).hom ≫
           Stacks.ProjTwistComparison.twistMap (ι W') (hι W') n :=
   eq_comp_hom_comp_of_eq (glueTargetLeRHS.eq_1 c M₀ A κ d n eB ι hι hfac W')
@@ -507,7 +507,7 @@ include htarget in
 component `glueTwistChartHom` over `W'`. -/
 theorem glueTwistChartHom_eq_of_target_le :
     (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app M₀
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
             (AlgebraicGeometry.Proj.map (mixedGradedHom A (κ W).val h (ι W))
               (irrelevant_le_glue_comp A κ ι hι h))
             (relativeProjChart_comp_eq_glue_comp c A κ d ι hι hfac h)).hom
@@ -546,7 +546,7 @@ theorem glueTwistChartHom_source_le :
         ≫ (Scheme.Modules.pullbackCongr
             (projMap_comp_relativeProjChart (t := s) h)).hom.app (twistSheaf s n)
       = (Scheme.Modules.pullbackComp (relativeProjChart s W') c).hom.app M₀
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso (d W) (eB W)
             (AlgebraicGeometry.Proj.map (mixedGradedHom A (κ W).val h (ι W))
               (irrelevant_le_glue_comp A κ ι hι h))
             (relativeProjChart_comp_eq_glue_comp c A κ d ι hι hfac h)).hom
@@ -617,7 +617,7 @@ theorem nonempty_glueTwistIso (htarget : GlueTargetLe c M₀ A κ d n eB ι hι 
     Nonempty ((Scheme.Modules.pullback c).obj M₀ ≅ twistSheaf s n) := by
   obtain ⟨α, hα, -⟩ := existsUnique_glueTwistHom c M₀ A κ d n eB ι hι hfac htarget
   have : IsIso α := by
-    refine Scheme.Modules.isIso_of_isIso_restrictFunctor_map _ (relativeProjChart s)
+    refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_restrictFunctor_map _ (relativeProjChart s)
       (fun x => Stacks.RelativeProj.Situation.exists_relativeProjChart_eq s x) fun W => ?_
     rw [hα W]
     have := isIso_glueTwistChartHom c M₀ A κ d n eB ι hι hfac hinv W
@@ -722,9 +722,9 @@ read on the whole space. -/
 theorem resTop_app_unitSection_restrict {Y Z : Scheme.{u}} (f : Y ⟶ Z) (E : Z.Modules)
     {N : Y.Modules} (Ψ : (Scheme.Modules.pullback f).obj E ⟶ N) {U U' : Z.Opens} (h : U' ≤ U)
     (hT : ⊤ ≤ f ⁻¹ᵁ U) (hT' : ⊤ ≤ f ⁻¹ᵁ U') (x : Γ(E, U)) :
-    resTop N hT (Ψ.val.app (op (f ⁻¹ᵁ U)) (unitSection f E U x)) =
+    resTop N hT (Ψ.val.app (op (f ⁻¹ᵁ U)) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection f E U x)) =
       resTop N hT'
-        (Ψ.val.app (op (f ⁻¹ᵁ U')) (unitSection f E U' (E.val.map (homOfLE h).op x))) := by
+        (Ψ.val.app (op (f ⁻¹ᵁ U')) (AlgebraicGeometry.RelativeProjDegreeOne.unitSection f E U' (E.val.map (homOfLE h).op x))) := by
   rw [unitSection_restrict f E h x, resTop_app_map Ψ hT' (Scheme.Hom.preimage_mono _ h)]
   exact (app_resTop Ψ hT _).symm
 
@@ -735,21 +735,21 @@ theorem situationGradedHom_comp_of_symmetricAlgebraGen
     (mixedGradedHom (schemeSheafGradedAlgebra E hqc) (toBaseAffine E W).val h
         (presGradedHom E hqc W))
         (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces (toBaseAffine E W).val) 1
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op (toBaseAffine E W).val) x)) =
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op (toBaseAffine E W).val) x)) =
       presGradedHom E hqc W'
         (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces (toBaseAffine E W').val) 1
-          ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op (toBaseAffine E W').val)
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op (toBaseAffine E W').val)
             (E.val.map
               (homOfLE (show (toBaseAffine E W').val ≤ (toBaseAffine E W).val from h)).op x))) := by
   have hres := DFunLike.congr_fun (situationGradedHom_res E hqc W'.val W.val h)
     (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces (toBaseAffine E W).val) 1
-        ((Scheme.Modules.symmetricAlgebraGen X E).val.app (op (toBaseAffine E W).val) x))
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val.app (op (toBaseAffine E W).val) x))
   refine hres.symm.trans ((GradedRingHom.comp_apply _ _ _).trans ?_)
   refine congrArg (situationGradedHom E hqc W'.val) ?_
   refine ((situationSheafGradedAlgebra E hqc).resRingHom_of h _).trans ?_
   exact congrArg
     (DirectSum.of ((schemeSheafGradedAlgebra E hqc).sectionPieces (toBaseAffine E W').val) 1)
-    (PresheafOfModules.naturality_apply (Scheme.Modules.symmetricAlgebraGen X E).val
+    (PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E).val
       (homOfLE (show (toBaseAffine E W').val ≤ (toBaseAffine E W).val from h)).op x).symm
 
 /-- **The chart description of the pulled-back twist does not depend on the chart of the other
@@ -815,14 +815,14 @@ theorem chartFactorTwistHom_eq_of_le {W W' : (symSituation E).base.affineOpens} 
   rw [Category.assoc, Category.assoc]
   refine pullback_hom_ext_of_isAffineOpen _ (toBaseAffine E W).property (top_le_iff.mp
       hTW) E fun x => ?_
-  apply resTop_injective (twistingSheafModule ((symSituation E).sectionRingGrading W'.val)
+  apply resTop_injective (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheafModule ((symSituation E).sectionRingGrading W'.val)
     ((1 : ℕ) : ℤ)) hTW
   refine (chartFactorTwistHom_tautologicalMap_unitSection hqc _ _
       (toBaseAffine E W).property _ _ _ x
     hTW).trans ?_
   refine Eq.trans ?_ (resTop_app_unitSection_restrict _ E _
     (show (toBaseAffine E W').val ≤ (toBaseAffine E W).val from h) hTW hTW' x).symm
-  exact (congrArg (degreeSection ((symSituation E).sectionRingGrading W'.val) 1)
+  exact (congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeSection ((symSituation E).sectionRingGrading W'.val) 1)
     (Subtype.ext (situationGradedHom_comp_of_symmetricAlgebraGen E hqc h x))).trans
     (chartFactorTwistHom_tautologicalMap_unitSection hqc
       (relativeProjChart (symSituation E) W') (presInv E hqc) (toBaseAffine E W').property

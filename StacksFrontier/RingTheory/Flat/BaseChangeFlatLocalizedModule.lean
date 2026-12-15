@@ -17,11 +17,13 @@ submonoid of `B`, flatness of `L ⊗[A] M` over `L` gives flatness of `L ⊗[A] 
   `StacksFrontier.RingTheory.Flat.FlatAtPointCriteria` do not apply; see the docstring.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 variable {A B L : Type*} [CommRing A] [CommRing B] [CommRing L] [Algebra A B] [Algebra A L]
 
@@ -85,3 +87,4 @@ theorem tensor_of_isLocalizedModule_of_tower {M M' : Type*} [AddCommGroup M] [Mo
 end Module.Flat
 
 end
+end Stacks

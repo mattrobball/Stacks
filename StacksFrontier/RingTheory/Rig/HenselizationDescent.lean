@@ -101,9 +101,10 @@ they quantify over `Type (max u v)` and the canonical henselization lives in `Ty
 * [Stacks Project, Tag 0ALR](https://stacks.math.columbia.edu/tag/0ALR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -987,3 +988,4 @@ public theorem exists_unique_algHom_henselization_of_adicCompletion
 end Rig
 
 end
+end Stacks

@@ -105,13 +105,15 @@ localization free, as in every file of the derived internal Hom cluster.
 * [Stacks Project, Tag 0FPH](https://stacks.math.columbia.edu/tag/0FPH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -861,3 +863,4 @@ end Tensor
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

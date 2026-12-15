@@ -44,9 +44,10 @@ the underlying space, matching the way quasi-compact opens of a scheme are usual
 * [Stacks Project, Tag 0357](https://stacks.math.columbia.edu/tag/0357)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -86,24 +87,25 @@ theorem finite_irreducibleComponents_of_isPreirreducible_cover {T : Type*} [Topo
   exact Set.mem_biUnion his ⟨hZ, ⟨z, hzZ, hzV⟩⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A quasi-compact open subspace of a coproduct of irreducible schemes has finitely many
 irreducible components: it meets only finitely many summands, and it is irreducible inside each
 one that it meets. -/
 theorem finite_irreducibleComponents_of_isCompact_sigma {ι : Type u} [Small.{u} ι]
-    (Y : ι → Scheme.{u}) [∀ i, IrreducibleSpace (Y i)] (U : (∐ Y).Opens)
-    (hU : IsCompact (U : Set (∐ Y : Scheme.{u}))) :
-    (irreducibleComponents (U : Set (∐ Y : Scheme.{u}))).Finite := by
+    (Y : ι → AlgebraicGeometry.Scheme.{u}) [∀ i, IrreducibleSpace (Y i)] (U : (∐ Y).Opens)
+    (hU : IsCompact (U : Set (∐ Y : AlgebraicGeometry.Scheme.{u}))) :
+    (irreducibleComponents (U : Set (∐ Y : AlgebraicGeometry.Scheme.{u}))).Finite := by
   have hRopen (i : ι) : IsOpen (Set.range ⇑(Sigma.ι Y i).base) :=
     (Sigma.ι Y i).isOpenEmbedding.isOpen_range
   have hRpre (i : ι) : IsPreirreducible (Set.range ⇑(Sigma.ι Y i).base) := by
     have h := PreirreducibleSpace.isPreirreducible_univ.image ⇑(Sigma.ι Y i).base
       (Sigma.ι Y i).isOpenEmbedding.continuous.continuousOn
     rwa [Set.image_univ] at h
-  have hRcover (x : (∐ Y : Scheme.{u})) : ∃ i, x ∈ Set.range ⇑(Sigma.ι Y i).base := by
-    obtain ⟨q, rfl⟩ := (sigmaMk Y).surjective x
+  have hRcover (x : (∐ Y : AlgebraicGeometry.Scheme.{u})) : ∃ i, x ∈ Set.range ⇑(Sigma.ι Y i).base := by
+    obtain ⟨q, rfl⟩ := (AlgebraicGeometry.sigmaMk Y).surjective x
     obtain ⟨i, y⟩ := q
-    exact ⟨i, y, (sigmaMk_mk Y i y).symm⟩
+    exact ⟨i, y, (AlgebraicGeometry.sigmaMk_mk Y i y).symm⟩
   obtain ⟨t, ht⟩ := hU.elim_finite_subcover (fun i => Set.range ⇑(Sigma.ι Y i).base) hRopen
     fun x _ => Set.mem_iUnion.2 (hRcover x)
   refine finite_irreducibleComponents_of_isPreirreducible_cover (s := (t : Set ι))
@@ -116,3 +118,4 @@ theorem finite_irreducibleComponents_of_isCompact_sigma {ι : Type u} [Small.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

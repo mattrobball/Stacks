@@ -90,7 +90,8 @@ so proof irrelevance identifies the `eqToHom`s they contribute.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -421,3 +422,4 @@ public theorem liftsAtResiduePoint_base_of_isVersalAt
 end VersalChangeBase
 
 end Deformation.Artin
+end Stacks

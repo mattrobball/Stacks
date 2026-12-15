@@ -46,17 +46,19 @@ systems form a full subcategory, so this is an isomorphism in `Coh(X, 𝓘)`.  T
 conclusion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 08BD.**  For a representable proper morphism `f : X ⟶ Y` of Noetherian algebraic
 spaces which is an isomorphism over the complement of the closed subspace `Z = V(𝒦)`, a coherent
@@ -66,13 +68,13 @@ spaces which is an isomorphism over the complement of the closed subspace `Z = V
 kernel and cokernel are annihilated by a power of `𝒦`. -/
 @[stacks 08BD]
 theorem exists_hom_completion_modulePushforward_annihilated
-    (hZ0 : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (hZ0 : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hX : IsNoetherian B S hS hZ0 X.obj) (hY : IsNoetherian B S hS hZ0 Y.obj)
     (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom) (hfp : IsProper B S hS f.hom)
     (J K : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
-    (hJ : J.toSheafOfModules.IsQuasicoherentOnSite)
+    (hJ : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
     (Z : ClosedSubspaces B S hS Y.obj) (hZ : definingIdealSheaf B S hS Y Z = K)
     (hiso : IsIso ((openComplement B S hS Z.val).fromPreimage f.hom))
     (G : CoherentAdicSystems B S hS Y.obj Y.property J)
@@ -80,7 +82,7 @@ theorem exists_hom_completion_modulePushforward_annihilated
     (β : G.obj ⋙ modulePullback B S hS f ≅
       adicQuotientSystem B S hS X.obj X.property (C1573.inverseImageIdeal B S hS f hf J) F) :
     haveI : Fact (HasEtaleLocalProperty B S hS Y.obj
-        (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hY.2.2⟩
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) := ⟨hY.2.2⟩
     ∃ hP : IsCoherent B S hS Y.obj Y.property ((modulePushforward B S hS f).obj F),
       ∃ α : G ⟶ (completionFunctor B S hS Y.obj Y.property J hJ).obj
           ⟨(modulePushforward B S hS f).obj F, hP⟩,
@@ -90,3 +92,4 @@ theorem exists_hom_completion_modulePushforward_annihilated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

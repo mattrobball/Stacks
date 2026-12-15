@@ -202,7 +202,7 @@ through the limit of the first tower.
 Maps out of a coherent module into the limit of an adic tower are maps out of its completion,
 and completion is exact on coherent modules, so the factorization is the one through the kernel
 of the completed sequence. -/
-theorem exists_limMap_adicQuotientSystemMap_eq [IsNoetherian X]
+theorem exists_limMap_adicQuotientSystemMap_eq [AlgebraicGeometry.IsNoetherian X]
     (S : ShortComplex (AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf))
     (hS : S.ShortExact)
     (P : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
@@ -349,7 +349,7 @@ vanishes comes from one for the first term.
 A compatible family of global sections of the tower is a global section of the limit of the
 tower, hence a morphism out of the structure sheaf into that limit, where the statement is the
 middle exactness of the limits of the towers. -/
-theorem exists_limMap_whiskerRight_adicQuotientSystemMap_eq [IsNoetherian X]
+theorem exists_limMap_whiskerRight_adicQuotientSystemMap_eq [AlgebraicGeometry.IsNoetherian X]
     (S : ShortComplex (AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf))
     (hS : S.ShortExact)
     (w : ToType (limit (adicQuotientSystem J S.X₂.obj ⋙ NeighbourhoodHoms.sectionsAb X)))
@@ -411,7 +411,7 @@ variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I a : Ideal A)
 `F / Iⁿ F` on `U` whose image in the quotients of `F''` vanishes comes from one for `F'`. -/
 theorem exists_limMap_formalSectionsMap_eq
     (S : ShortComplex (complementZeroLocus A a : Scheme).Modules) (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (w : ToType (limit (formalSections A I a S.X₂)))
     (hw : ConcreteCategory.hom (limMap (formalSectionsMap A I a S.g)) w = 0) :
     ∃ v, ConcreteCategory.hom (limMap (formalSectionsMap A I a S.f)) v = w := by
@@ -427,10 +427,10 @@ theorem exists_limMap_formalSectionsMap_eq
     ShortComplex.mk (ObjectProperty.homMk S.f : P₁ ⟶ P₂)
       (ObjectProperty.homMk S.g : P₂ ⟶ P₃) (ObjectProperty.hom_ext _ S.zero)
   have hScoh : Scoh.ShortExact :=
-    ShortComplex.shortExact_of_shortExact_map
+    CategoryTheory.ShortComplex.shortExact_of_shortExact_map
       (ObjectProperty.ι
         (fun M : _root_.SheafOfModules.{u} (complementZeroLocus A a : Scheme).ringCatSheaf =>
-          M.IsCoherent)) hS
+          (Root.SheafOfModules.IsCoherent M))) hS
   exact exists_limMap_whiskerRight_adicQuotientSystemMap_eq
     (idealSheafNearVanishing A I a) Scoh hScoh w hw
 

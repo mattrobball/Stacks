@@ -74,14 +74,16 @@ limiting `CategoryTheory.Limits.BinaryFan`, so no choice of fibre product is mad
 * [Stacks Project, Tag 03G0](https://stacks.math.columbia.edu/tag/03G0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Enriched.FunctorCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Enriched.FunctorCategory
 open scoped CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 
 universe v u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-! ### The objectwise tensor product of presheaves of abelian groups -/
 
@@ -368,6 +370,7 @@ local instance : MonoidalClosed AddCommGrpCat.{u + 1} :=
     (AddCommGrpCat.uliftIntEquivalence.{u + 1}).symm.toAdjunction
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- The objectwise tensor product over `ℤ` of two morphisms of presheaves of abelian groups. -/
 def presheafTensorMap {C : Type*} [Category C]
@@ -482,10 +485,11 @@ def freeProdTensorEquiv (α β : Type*) :
 end AddCommGrpCat
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-open AddCommGrpCat
+open AddCommGrpCat _root_.AddCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The tensor product of abelian sheaves -/
@@ -938,3 +942,4 @@ end Tensor
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

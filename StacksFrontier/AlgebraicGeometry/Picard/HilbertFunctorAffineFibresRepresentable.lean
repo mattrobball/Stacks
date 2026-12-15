@@ -193,9 +193,9 @@ and a projective morphism is separated, so
 field `k` the representing scheme is the scheme `S^d(X) = Hilb^d_{X/k}` of the source's Section
 0FH9 hint. -/
 theorem exists_representsHilbertFunctorOfRank_of_isProjectiveMorphism [IsAffine S] (X : Over S)
-    (hX : IsProjectiveMorphism X.hom) (d : ℕ) :
+    (hX : AlgebraicGeometry.IsProjectiveMorphism X.hom) (d : ℕ) :
     Nonempty (Σ H : Over S, RepresentsHilbertFunctorOfRank X H d) := by
-  have : IsProper X.hom := isProper_of_isProjectiveMorphism X.hom hX
+  have : IsProper X.hom := AlgebraicGeometry.isProper_of_isProjectiveMorphism X.hom hX
   exact exists_representsHilbertFunctorOfRank_of_affineFibres X d
     (affineFibres_of_isProjectiveMorphism X hX d)
 
@@ -203,7 +203,7 @@ theorem exists_representsHilbertFunctorOfRank_of_isProjectiveMorphism [IsAffine 
 in the sense of `CategoryTheory.Functor.IsRepresentable`; its representing object is
 `Stacks.Hilbert.hilbertScheme X d`. -/
 theorem isRepresentable_hilbertFunctorOfRank_of_isProjectiveMorphism [IsAffine S] (X : Over S)
-    (hX : IsProjectiveMorphism X.hom) (d : ℕ) : (hilbertFunctorOfRank X d).IsRepresentable := by
+    (hX : AlgebraicGeometry.IsProjectiveMorphism X.hom) (d : ℕ) : (hilbertFunctorOfRank X d).IsRepresentable := by
   obtain ⟨⟨H, h⟩⟩ := exists_representsHilbertFunctorOfRank_of_isProjectiveMorphism X hX d
   exact h.representableBy.isRepresentable
 

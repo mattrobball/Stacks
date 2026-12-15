@@ -22,15 +22,17 @@ the chosen fibre products, which is the pairwise condition of Stacks 04W3.
   inverse images whose readings agree on the overlaps glue to an isomorphism `M ≅ N`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The reading depends on the morphism read along only, and not on its presentation. -/
 theorem readIso_congr_left {Z W Y₁ Y₂ : AlgebraicSpaces B S hS} {c c' : Z ⟶ W} (e : c = c')
@@ -91,7 +93,7 @@ theorem readIso_pair_eq_of_readIso_eq (e : ∀ i,
 images of a morphism. -/
 private theorem exists_hom_of_readIso_eq (e : ∀ i, Z i ⟶ W)
     (he : IsFpqcCovering B S hS fun i => (e i).hom) {M N : Modules.{u, u} B S hS W.obj W.property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (w : ∀ i, (modulePullback B S hS (e i)).obj M ≅ (modulePullback B S hS (e i)).obj N)
     (Q : I → I → AlgebraicSpaces B S hS) (q₁ : ∀ i j, Q i j ⟶ Z i) (q₂ : ∀ i j, Q i j ⟶ Z j)
     (hQ : ∀ i j, IsPullback (q₁ i j) (q₂ i j) (e i) (e j))
@@ -109,7 +111,7 @@ modules whose readings agree on cartesian overlaps `Q i j` is the family of inve
 isomorphism `M ≅ N`. -/
 theorem exists_iso_of_readIso_eq (e : ∀ i, Z i ⟶ W)
     (he : IsFpqcCovering B S hS fun i => (e i).hom) {M N : Modules.{u, u} B S hS W.obj W.property}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (w : ∀ i, (modulePullback B S hS (e i)).obj M ≅ (modulePullback B S hS (e i)).obj N)
     (Q : I → I → AlgebraicSpaces B S hS) (q₁ : ∀ i j, Q i j ⟶ Z i) (q₂ : ∀ i j, Q i j ⟶ Z j)
     (hQ : ∀ i j, IsPullback (q₁ i j) (q₂ i j) (e i) (e j))
@@ -134,3 +136,4 @@ theorem exists_iso_of_readIso_eq (e : ∀ i, Z i ⟶ W)
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

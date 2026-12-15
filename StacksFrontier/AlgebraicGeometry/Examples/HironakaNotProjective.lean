@@ -80,8 +80,8 @@ ample invertible module on `ℙ¹_k` has `χ ≥ 2`, `f` is not projective
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial
-open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
-open AlgebraicGeometry.TwoStepTower
+open _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff setOneHom)
 open Stacks.Examples.HironakaConicIdealSheaf Stacks.Examples.HironakaThreefold
   Stacks.Examples.HironakaConicChart
@@ -100,7 +100,7 @@ variable (k : Type u) [Field k]
 /-- The source of the model tower: `Bl_{I} Spec k[x, y, z]` blown up again in the strict
 transform of `V(J)`, for `I = (x, y)`, `J = (x - y², z)`. -/
 abbrev modelSpace : Scheme.{u} :=
-  blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))
+  AlgebraicGeometry.blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))
 
 /-- **The model tower** `T ⟶ Spec k[x, y, z]`: blow up `I = (x, y)`, then the strict transform
 of `V(J)`, `J = (x - y², z)`. -/
@@ -197,11 +197,11 @@ inductive ModelFacts : Prop where
 with homogeneous coordinates `(1, c₀ + c₂², c₂, c₁)`. -/
 theorem modelKPoint_comp_chartP (c : Fin 3 → k) (p : Fin 4 → k) (h0 : p 0 = 1)
     (h1 : p 1 = c 0 + c 2 ^ 2) (h2 : p 2 = c 2) (h3 : p 3 = c 1)
-    (hu : IsUnit (MvPolynomial.eval p (X 0 : MvPolynomial (Fin 4) k))) :
+    (hu : IsUnit (MvPolynomial.eval p (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 4) k))) :
     modelKPoint k c ≫ chartP k = Stacks.ProjPoint.point (homogeneousSubmodule (Fin 4) k)
-      (MvPolynomial.eval p) (X 0) (X_mem_one k 0) one_pos hu := by
+      (MvPolynomial.eval p) (_root_.MvPolynomial.X 0) (X_mem_one k 0) one_pos hu := by
   have hring : (MvPolynomial.eval c).comp (chartRingEquivP k).symm.toRingHom =
-      Stacks.ProjPoint.awayEval (homogeneousSubmodule (Fin 4) k) (MvPolynomial.eval p) (X 0)
+      Stacks.ProjPoint.awayEval (homogeneousSubmodule (Fin 4) k) (MvPolynomial.eval p) (_root_.MvPolynomial.X 0)
         hu := by
     ext x
     obtain ⟨n, a, ha, rfl⟩ :=
@@ -222,11 +222,11 @@ theorem modelKPoint_comp_chartP (c : Fin 3 → k) (p : Fin 4 → k) (h0 : p 0 = 
 with homogeneous coordinates `(c₀ + c₂², 1, c₁, c₂)`. -/
 theorem modelKPoint_comp_chartQ (c : Fin 3 → k) (p : Fin 4 → k) (h0 : p 0 = c 0 + c 2 ^ 2)
     (h1 : p 1 = 1) (h2 : p 2 = c 1) (h3 : p 3 = c 2)
-    (hu : IsUnit (MvPolynomial.eval p (X 1 : MvPolynomial (Fin 4) k))) :
+    (hu : IsUnit (MvPolynomial.eval p (_root_.MvPolynomial.X 1 : MvPolynomial (Fin 4) k))) :
     modelKPoint k c ≫ chartQ k = Stacks.ProjPoint.point (homogeneousSubmodule (Fin 4) k)
-      (MvPolynomial.eval p) (X 1) (X_mem_one k 1) one_pos hu := by
+      (MvPolynomial.eval p) (_root_.MvPolynomial.X 1) (X_mem_one k 1) one_pos hu := by
   have hring : (MvPolynomial.eval c).comp (chartRingEquivQ k).symm.toRingHom =
-      Stacks.ProjPoint.awayEval (homogeneousSubmodule (Fin 4) k) (MvPolynomial.eval p) (X 1)
+      Stacks.ProjPoint.awayEval (homogeneousSubmodule (Fin 4) k) (MvPolynomial.eval p) (_root_.MvPolynomial.X 1)
         hu := by
     ext x
     obtain ⟨n, a, ha, rfl⟩ :=
@@ -302,7 +302,7 @@ over `c₀` gives `χ(ℋ_P|T_O) = χ(ℋ_Q|B)`, the fibre over `d₀` gives `χ
 the two nodal decompositions then give `χ(ℋ_P|A) + χ(ℋ_Q|A) = 2`, with `A ≅ ℙ¹_k` in the fibres
 of `f` over `P` and over `Q`; this is impossible for an `ℋ` ample on the fibres. -/
 theorem not_isProjective_hironakaMorphism_of_modelFacts (h : ModelFacts k) :
-    ¬ IsProjective (hironakaMorphism k) := by
+    ¬ AlgebraicGeometry.IsProjective (hironakaMorphism k) := by
   obtain ⟨ZO, qO, gO, sqO, IA, IB, hIAB, hpt, eA, heA, famI, famJ⟩ := h
   have sqP := sqO.paste_horiz (isPullback_towerToVP k).flip
   have sqQ := sqO.paste_horiz (isPullback_towerToVQ k).flip
@@ -326,10 +326,10 @@ theorem not_isProjective_hironakaMorphism_of_modelFacts (h : ModelFacts k) :
       ((Scheme.Modules.pullback qO).obj ((Scheme.Modules.pullback (towerToVQ k)).obj H)) :=
     Stacks.AlgebraicGeometry.AmpleLimit.algebraicGeometryIsInvertible_pullback _ _
   -- the nodal decompositions of the fibres over `P` and over `Q`
-  have nP := EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
+  have nP := AlgebraicGeometry.EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
     ((Scheme.Modules.pullback qO).obj ((Scheme.Modules.pullback (towerToVP k)).obj H))
     IA IB hIAB hpt
-  have nQ := EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
+  have nQ := AlgebraicGeometry.EulerSumUnionTwist.eulerSum_add_one_of_inf_eq_bot_of_isIso_sup k gO
     ((Scheme.Modules.pullback qO).obj ((Scheme.Modules.pullback (towerToVQ k)).obj H))
     IA IB hIAB hpt
   have bP := eulerSum_pullback_comp k IB.subschemeι qO (IB.subschemeι ≫ gO)
@@ -359,7 +359,7 @@ non-projective morphism to a quasi-compact quasi-separated scheme. The conclusio
 file imports this one). -/
 theorem exists_proper_locallyProjective_not_projective_of_modelFacts (h : ModelFacts k) :
     ∃ (V Y : Scheme.{u}) (f : V ⟶ Y), CompactSpace Y ∧ QuasiSeparatedSpace Y ∧
-      IsProper f ∧ IsLocallyProjective f ∧ ¬ IsProjective f :=
+      IsProper f ∧ AlgebraicGeometry.IsLocallyProjective f ∧ ¬ AlgebraicGeometry.IsProjective f :=
   ⟨_, _, hironakaMorphism k, inferInstance, inferInstance, isProper_hironakaMorphism k,
     isLocallyProjective_hironakaMorphism k, not_isProjective_hironakaMorphism_of_modelFacts k h⟩
 
@@ -368,7 +368,7 @@ field `ULift (ZMod 2)` of `Type u`. -/
 theorem exists_proper_locallyProjective_not_projective_of_forall_modelFacts
     (h : ∀ (k : Type u) [Field k], ModelFacts k) :
     ∃ (V Y : Scheme.{u}) (f : V ⟶ Y), CompactSpace Y ∧ QuasiSeparatedSpace Y ∧
-      IsProper f ∧ IsLocallyProjective f ∧ ¬ IsProjective f :=
+      IsProper f ∧ AlgebraicGeometry.IsLocallyProjective f ∧ ¬ AlgebraicGeometry.IsProjective f :=
   exists_proper_locallyProjective_not_projective_of_modelFacts (ULift.{u} (ZMod 2)) (h _)
 
 end Stacks.Examples.HironakaNotProjective

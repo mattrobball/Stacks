@@ -62,22 +62,24 @@ predicate `Algebra.IsGeometricallyIrreducible` does not apply to the pair.
 * [Stacks Project, Tag 037L](https://stacks.math.columbia.edu/tag/037L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.Opposite
+open scoped _root_.TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Tag0DMY
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
     (f : X ⟶ yoneda.obj (baseObject k B hS))
 
 include hX
@@ -89,15 +91,15 @@ connected component `c` of `|X|`, the factor at `c` is a field, finite over `k` 
 over `k`. -/
 @[stacks 0DMY "part (4): if X is geometrically reduced, each factor k_i is finite separable \
 over k"]
-theorem isSeparable_componentFunctions_of_isProper (hf : IsProper B (Spec (.of k)) hS f)
+theorem isSeparable_componentFunctions_of_isProper (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f)
     (hgr : IsGeometricallyReduced k B hS X hX)
     (fac : ComponentwiseArtinianFactorization k B hS X)
-    (c : ConnectedComponents (points B (Spec (.of k)) hS X)) :
-    IsField (componentFunctions B (Spec (.of k)) hS X c) ∧
-      @Module.Finite k (componentFunctions B (Spec (.of k)) hS X c) _ _
-        (@Algebra.toModule k (componentFunctions B (Spec (.of k)) hS X c) _ _
+    (c : _root_.ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :
+    IsField (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) ∧
+      @Module.Finite k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
+        (@Algebra.toModule k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
           (fac.factorAlgebra c)) ∧
-      @Algebra.IsSeparable k (componentFunctions B (Spec (.of k)) hS X c) _ _
+      @Algebra.IsSeparable k (componentFunctions B (AlgebraicGeometry.Spec (.of k)) hS X c) _ _
         (fac.factorAlgebra c) :=
   isSeparable_componentFunctions_of_finite k B hS X hX
     (moduleFinite_globalFunctions_of_isProper k ⟨X, hX⟩
@@ -109,9 +111,9 @@ field `k`, the ring `A = H⁰(X, 𝒪_X)` of global regular functions is geometr
 over `k`:  the spectrum of `A ⊗_k K` is irreducible for every field extension `K/k`. -/
 @[stacks 0DMY "part (5): if X is geometrically connected, A is geometrically irreducible over k"]
 theorem irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_isGeometricallyConnected
-    (hf : IsProper B (Spec (.of k)) hS f) (hconn : IsGeometricallyConnected B k hS X) :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) (hconn : IsGeometricallyConnected B k hS X) :
     ∀ (K : Type v) [Field K] [Algebra k K],
-      IrreducibleSpace (PrimeSpectrum (globalFunctions B (Spec (.of k)) hS X ⊗[k] K)) :=
+      IrreducibleSpace (PrimeSpectrum (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X ⊗[k] K)) :=
   irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_finite k B hS X hX f hf
     (moduleFinite_globalFunctions_of_isProper k ⟨X, hX⟩
       (by rwa [(isTerminal_yoneda_obj_base B _ hS).hom_ext f
@@ -126,9 +128,9 @@ connected, point space. -/
 @[stacks 0DMY "part (6): if X is geometrically irreducible, A is geometrically irreducible \
 over k"]
 theorem irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_isGeometricallyIrreducible
-    (hf : IsProper B (Spec (.of k)) hS f) (hirr : IsGeometricallyIrreducible B k hS X) :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) (hirr : IsGeometricallyIrreducible B k hS X) :
     ∀ (K : Type v) [Field K] [Algebra k K],
-      IrreducibleSpace (PrimeSpectrum (globalFunctions B (Spec (.of k)) hS X ⊗[k] K)) := by
+      IrreducibleSpace (PrimeSpectrum (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X ⊗[k] K)) := by
   refine irreducibleSpace_primeSpectrum_globalFunctions_tensorProduct_of_isGeometricallyConnected
     k B hS X hX f hf ?_
   intro K _ _ hK
@@ -147,7 +149,7 @@ the wording of the scheme version, Tag 0BUG (7).  Recorded in `errata.md`. -/
 @[stacks 0DMY "part (7), corrected form: if X is geometrically reduced and geometrically \
 connected, A = k (the printed 'connected' is false: Spec Q(i) over Q)"]
 theorem bijective_baseToGlobalFunctions_of_isGeometricallyConnected
-    (hf : IsProper B (Spec (.of k)) hS f) (hgr : IsGeometricallyReduced k B hS X hX)
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) (hgr : IsGeometricallyReduced k B hS X hX)
     (hconn : IsGeometricallyConnected B k hS X) :
     Function.Bijective (baseToGlobalFunctions k B hS X) :=
   bijective_baseToGlobalFunctions_of_finite k B hS X hX f hf
@@ -162,7 +164,7 @@ As in the source, this is part (7):  a geometrically integral algebraic space is
 reduced and geometrically connected. -/
 @[stacks 0DMY "part (8): if X is geometrically integral, A = k"]
 theorem bijective_baseToGlobalFunctions_of_isGeometricallyIntegral
-    (hf : IsProper B (Spec (.of k)) hS f) (hint : IsGeometricallyIntegral B k hS X) :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of k)) hS f) (hint : IsGeometricallyIntegral B k hS X) :
     Function.Bijective (baseToGlobalFunctions k B hS X) :=
   have h := isGeometricallyReduced_and_isGeometricallyConnected_of_isGeometricallyIntegral
     k B hS X hX hint
@@ -173,3 +175,4 @@ end Tag0DMY
 end AlgebraicGeometry.Space
 
 end
+end Stacks

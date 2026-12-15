@@ -25,6 +25,7 @@ short exact sequence.
 * [Stacks Project, Tag 0FJL](https://stacks.math.columbia.edu/tag/0FJL)
 -/
 
+namespace Stacks
 namespace TwoTermComplex
 
 /-! ### Compatibility with composition -/
@@ -441,3 +442,4 @@ public theorem determinantEquivOfSurjectiveQuasiIso_comp
 end
 
 end TwoTermComplex
+end Stacks

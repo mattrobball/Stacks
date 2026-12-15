@@ -83,11 +83,13 @@ the two, where a definitional unfolding does the work.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w t s
 
@@ -452,3 +454,4 @@ noncomputable def sectionwiseCotangentModulesHomEquiv (n : ℕ) (M : targetModul
 end CategoryTheory.Sheaf
 
 end
+end Stacks

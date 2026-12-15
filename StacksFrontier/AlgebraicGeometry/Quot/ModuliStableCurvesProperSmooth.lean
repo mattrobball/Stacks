@@ -58,13 +58,15 @@ The last result takes as hypotheses:
 * [Stacks Project, Tag 0E79](https://stacks.math.columbia.edu/tag/0E79)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -198,7 +200,7 @@ theorem moduliStableCurves_isDeligneMumford_proper_smooth_of_stableLocus (g : �
       ((curvesSmallOpenSubstack B hZ h
           (isOpenCurvesLocus_isStableCurveFamilyOfGenus_of_isStable B hZ h0E76 g)).inclusion ≫
         Stack.structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h)))
-    (hchow : ∀ (hT : B.Contains (⊤_ Scheme.{u}))
+    (hchow : ∀ (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
       {𝒳' : Stack.AlgebraicStacks.{u, w} B integerBase hZ}
       {Y : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B integerBase hZ Y),
       Space.IsQuasiCompactSpace B integerBase hZ Y →
@@ -290,3 +292,4 @@ theorem moduliStableCurves_isDeligneMumford_proper_smooth_of_stableLocus (g : �
 end AlgebraicGeometry
 
 end
+end Stacks

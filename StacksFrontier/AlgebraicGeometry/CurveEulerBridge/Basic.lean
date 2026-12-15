@@ -63,7 +63,7 @@ theorem isLocallyNoetherian_of_isProper_over_field (k : Type u) [Field k] {X : S
 /-- **The structure sheaf of a scheme proper over a field is coherent.** -/
 theorem isCoherent_unit (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] :
-    (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isProper_over_field k f
   CoherentKernel.structureSheaf_isCoherent X
 
@@ -71,7 +71,7 @@ theorem isCoherent_unit (k : Type u) [Field k] {X : Scheme.{u}}
 coherent.** -/
 theorem isCoherent_of_isFiniteLocallyFreeOfRank (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (E : X.Modules) (rank : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] : E.IsCoherent :=
+    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank] : (Root.SheafOfModules.IsCoherent E) :=
   have : IsLocallyNoetherian X := isLocallyNoetherian_of_isProper_over_field k f
   have : SheafOfModules.IsFiniteLocallyFree.{u, u, u} E :=
     SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree E rank

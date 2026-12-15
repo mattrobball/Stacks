@@ -3,6 +3,7 @@ module
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.BeauvilleLaszlo.Descent
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -38,8 +39,8 @@ in which the formalized theorem is stronger than the original one.
 namespace BeauvilleLaszlo
 section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u w
 
@@ -90,3 +91,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

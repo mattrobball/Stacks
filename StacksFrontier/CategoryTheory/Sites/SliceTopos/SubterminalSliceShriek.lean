@@ -34,23 +34,25 @@ in place of a second sheaf over `F`.
 * [Stacks Project, Tag 0791](https://stacks.math.columbia.edu/tag/0791)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Stacks.Topos.Subterminal
 
 open Opposite
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
   {F : Cᵒᵖ ⥤ Type w} {j : D ⥤ C} [j.Full] [j.Faithful]
   [∀ X : Cᵒᵖ, Subsingleton (F.obj X)]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D} [j.IsContinuous K J]
+  {J : CategoryTheory.GrothendieckTopology C} {K : CategoryTheory.GrothendieckTopology D} [j.IsContinuous K J]
   (hsupp : ∀ U : C, Nonempty (F.obj (op U)) → j.essImage U)
   (hmem : ∀ B : D, Nonempty (F.obj (op (j.obj B))))
-  (hF : Presheaf.IsSheaf J F)
+  (hF : CategoryTheory.Presheaf.IsSheaf J F)
 
 /-- **Restriction along `j` is a bijection on the morphisms out of a sheaf over `F`.**  A sheaf
 `T` over `F` has no sections outside the essential image of `j`, so a morphism `T ⟶ P` into an
@@ -60,44 +62,44 @@ restrictions extends — there is no condition to check against `F`, the target 
 This is `faithful_sliceRestriction` and `full_sliceRestriction` with the second sheaf over `F`
 replaced by an arbitrary sheaf on `C`; it is what makes the forgetful functor of the slice a
 left adjoint to restriction. -/
-noncomputable def forgetHomEquiv (T : Over (⟨F, hF⟩ : Sheaf J (Type w)))
-    (P : Sheaf J (Type w)) :
+noncomputable def forgetHomEquiv (T : CategoryTheory.Over (⟨F, hF⟩ : CategoryTheory.Sheaf J (Type w)))
+    (P : CategoryTheory.Sheaf J (Type w)) :
     (T.left ⟶ P) ≃
       ((j.sheafPushforwardContinuous (Type w) K J).obj T.left ⟶
         (j.sheafPushforwardContinuous (Type w) K J).obj P) where
   toFun α := (j.sheafPushforwardContinuous (Type w) K J).map α
-  invFun γ := Sheaf.homEquiv.symm (extendNatTrans T.left.obj P.obj
-    (fun U t ↦ essImage_of_over hsupp hF T U t) (Sheaf.homEquiv γ))
+  invFun γ := CategoryTheory.Sheaf.homEquiv.symm (extendNatTrans T.left.obj P.obj
+    (fun U t ↦ essImage_of_over hsupp hF T U t) (CategoryTheory.Sheaf.homEquiv γ))
   left_inv α := by
-    apply Sheaf.homEquiv.injective
+    apply CategoryTheory.Sheaf.homEquiv.injective
     refine natTrans_ext_of_essImage
       (fun {U} t ↦ essImage_of_over hsupp hF T (op U) t) fun B ↦ ?_
-    exact congrArg (fun m ↦ NatTrans.app m (op B))
+    exact congrArg (fun m ↦ CategoryTheory.NatTrans.app m (op B))
       (whiskerLeft_extendNatTrans T.left.obj P.obj
-        (fun U t ↦ essImage_of_over hsupp hF T U t) (Sheaf.homEquiv ((j.sheafPushforwardContinuous
+        (fun U t ↦ essImage_of_over hsupp hF T U t) (CategoryTheory.Sheaf.homEquiv ((j.sheafPushforwardContinuous
           (Type w) K J).map α)))
-  right_inv γ := Sheaf.homEquiv.injective <| whiskerLeft_extendNatTrans T.left.obj P.obj
-    (fun U t ↦ essImage_of_over hsupp hF T U t) (Sheaf.homEquiv γ)
+  right_inv γ := CategoryTheory.Sheaf.homEquiv.injective <| whiskerLeft_extendNatTrans T.left.obj P.obj
+    (fun U t ↦ essImage_of_over hsupp hF T U t) (CategoryTheory.Sheaf.homEquiv γ)
 
-variable (hcover : ∀ (A : D) (T : Sieve A), T ∈ K A ↔ T.functorPushforward j ∈ J (j.obj A))
+variable (hcover : ∀ (A : D) (T : CategoryTheory.Sieve A), T ∈ K A ↔ T.functorPushforward j ∈ J (j.obj A))
 
 include hsupp hmem hcover in
 /-- The transposition bijection of the adjunction `j_! ⊣ j^{-1}`: restrict along `j` and
 transport back along the unit of the slice equivalence. -/
-noncomputable def shriekHomEquiv (H : Sheaf K (Type w)) (P : Sheaf J (Type w)) :
+noncomputable def shriekHomEquiv (H : CategoryTheory.Sheaf K (Type w)) (P : CategoryTheory.Sheaf J (Type w)) :
     (((sliceEquivalence hsupp hmem hF hcover).functor ⋙
-          Over.forget (⟨F, hF⟩ : Sheaf J (Type w))).obj H ⟶ P) ≃
+          CategoryTheory.Over.forget (⟨F, hF⟩ : CategoryTheory.Sheaf J (Type w))).obj H ⟶ P) ≃
       (H ⟶ (j.sheafPushforwardContinuous (Type w) K J).obj P) :=
   (forgetHomEquiv (K := K) hsupp hF
       ((sliceEquivalence hsupp hmem hF hcover).functor.obj H) P).trans
-    (Iso.homFromEquiv ((sliceEquivalence hsupp hmem hF hcover).unitIso.app H).symm)
+    (CategoryTheory.Iso.homFromEquiv ((sliceEquivalence hsupp hmem hF hcover).unitIso.app H).symm)
 
 include hsupp hmem hcover in
 /-- Transposing a morphism out of `j_!H` is restricting it along `j` and composing with the
 unit of the slice equivalence. -/
-theorem shriekHomEquiv_apply (H : Sheaf K (Type w)) (P : Sheaf J (Type w))
+theorem shriekHomEquiv_apply (H : CategoryTheory.Sheaf K (Type w)) (P : CategoryTheory.Sheaf J (Type w))
     (α : ((sliceEquivalence hsupp hmem hF hcover).functor ⋙
-      Over.forget (⟨F, hF⟩ : Sheaf J (Type w))).obj H ⟶ P) :
+      CategoryTheory.Over.forget (⟨F, hF⟩ : CategoryTheory.Sheaf J (Type w))).obj H ⟶ P) :
     shriekHomEquiv hsupp hmem hF hcover H P α =
       (sliceEquivalence hsupp hmem hF hcover).unitIso.hom.app H ≫
         (j.sheafPushforwardContinuous (Type w) K J).map α :=
@@ -105,7 +107,7 @@ theorem shriekHomEquiv_apply (H : Sheaf K (Type w)) (P : Sheaf J (Type w))
 
 include hsupp hmem hcover in
 /-- The inverse transposition, spelled through `forgetHomEquiv`. -/
-theorem shriekHomEquiv_symm_apply (H : Sheaf K (Type w)) (P : Sheaf J (Type w))
+theorem shriekHomEquiv_symm_apply (H : CategoryTheory.Sheaf K (Type w)) (P : CategoryTheory.Sheaf J (Type w))
     (β : H ⟶ (j.sheafPushforwardContinuous (Type w) K J).obj P) :
     (shriekHomEquiv hsupp hmem hF hcover H P).symm β =
       (forgetHomEquiv (K := K) hsupp hF
@@ -130,9 +132,9 @@ subterminal special case, available where the general one is not for want of a u
 @[sga "4 III 5.4" "special case"]
 noncomputable def shriekAdjunction :
     (sliceEquivalence hsupp hmem hF hcover).functor ⋙
-        Over.forget (⟨F, hF⟩ : Sheaf J (Type w)) ⊣
+        CategoryTheory.Over.forget (⟨F, hF⟩ : CategoryTheory.Sheaf J (Type w)) ⊣
       j.sheafPushforwardContinuous (Type w) K J :=
-  Adjunction.mkOfHomEquiv
+  CategoryTheory.Adjunction.mkOfHomEquiv
     { homEquiv := shriekHomEquiv hsupp hmem hF hcover
       homEquiv_naturality_left_symm := fun {H' H P} f β ↦ by
         apply (forgetHomEquiv (K := K) hsupp hF
@@ -140,22 +142,23 @@ noncomputable def shriekAdjunction :
         rw [shriekHomEquiv_symm_apply, Equiv.apply_symm_apply]
         change _ = (j.sheafPushforwardContinuous (Type w) K J).map
           (((sliceEquivalence hsupp hmem hF hcover).functor ⋙
-            Over.forget (⟨F, hF⟩ : Sheaf J (Type w))).map f ≫
+            CategoryTheory.Over.forget (⟨F, hF⟩ : CategoryTheory.Sheaf J (Type w))).map f ≫
               (shriekHomEquiv hsupp hmem hF hcover H P).symm β)
-        rw [Functor.map_comp]
+        rw [CategoryTheory.Functor.map_comp]
         change _ = _ ≫ forgetHomEquiv (K := K) hsupp hF
           ((sliceEquivalence hsupp hmem hF hcover).functor.obj H) P
             ((shriekHomEquiv hsupp hmem hF hcover H P).symm β)
         rw [shriekHomEquiv_symm_apply, Equiv.apply_symm_apply]
         have hnat := (sliceEquivalence hsupp hmem hF hcover).unitIso.inv.naturality f
-        exact ((Category.assoc _ _ _).symm.trans
-          ((congrArg (· ≫ β) hnat).trans (Category.assoc _ _ _))).symm
+        exact ((CategoryTheory.Category.assoc _ _ _).symm.trans
+          ((congrArg (· ≫ β) hnat).trans (CategoryTheory.Category.assoc _ _ _))).symm
       homEquiv_naturality_right := fun {H P P'} α g ↦ by
-        rw [shriekHomEquiv_apply, shriekHomEquiv_apply, Functor.map_comp]
-        exact (Category.assoc _ _ _).symm }
+        rw [shriekHomEquiv_apply, shriekHomEquiv_apply, CategoryTheory.Functor.map_comp]
+        exact (CategoryTheory.Category.assoc _ _ _).symm }
 
 end Stacks.Topos.Subterminal
 
 end CategoryTheory
 
 end
+end Stacks

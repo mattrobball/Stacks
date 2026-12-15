@@ -92,24 +92,26 @@ fibred in groupoids.
 * [Stacks Project, Tag 06AC](https://stacks.math.columbia.edu/tag/06AC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w ws
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : StackInGroupoids.{ws, u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.StackInGroupoids.{ws, u, max u v, u + 1, max (u + 1) v w}
     (BigFppfOver B S hS) (BigFppfOver.topology B S hS))
   (F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory) (d : ℕ)
 
 /-- The relative finite Hilbert category `ℋ_d(𝒳/𝒴)`, regarded as an object of the 2-category of
 categories fibred in groupoids over the big fppf site. -/
 @[reducible] noncomputable def finiteHilbertCFG :
-    CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (finiteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
     isFiberedInGroupoids_finiteHilbertProjection
 
@@ -117,7 +119,7 @@ categories fibred in groupoids over the big fppf site. -/
 2-category of categories fibred in groupoids over the big fppf site. -/
 @[reducible] noncomputable def finiteHilbertToTargetCFG :
     finiteHilbertCFG.{u, v, w, ws} B S hS 𝒳 𝒴 F d ⟶
-      CatFiberedInGroupoids.mk 𝒴.toBasedCategory
+      CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory
         𝒴.isStackInGroupoids.isFiberedInGroupoids :=
   Bicategory.InducedBicategory.mkHom
     (forgetTarget (B := B) (S := S) (hS := hS) (d := d) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F))
@@ -148,7 +150,7 @@ site indexed by `Over i'`. Its underlying diagram of schemes is
 private noncomputable def stageBaseChange {I : Type u} [Category.{u} I]
     (D : I ⥤ BigAffineFppf B S hS) (i' : I) {Z' : BigFppfOver B S hS}
     (q' : Z' ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i'))
-    (hq' : IsAffineHom ((BigFppfOver.toScheme B S hS).map q')) :
+    (hq' : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q')) :
     Over i' ⥤ BigAffineFppf B S hS :=
   (IsAffineOver B S hS).lift
     (((schemeSizeBelow B.cutoff).lift
@@ -161,13 +163,13 @@ private noncomputable def stageBaseChange {I : Type u} [Category.{u} I]
         ext1
         exact Scheme.baseChangeDiagram_map_snd_assoc _ _ _ e _))
     (fun k => by
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((BigAffineFppf.inclusion B S hS).obj (D.obj i'))) := (D.obj i').property
-      have : IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj k.left)) :=
+      have : AlgebraicGeometry.IsAffine ((BigAffineFppf.toScheme B S hS).obj (D.obj k.left)) :=
         (D.obj k.left).property
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj Z') :=
-        isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q')
-      change IsAffine (pullback ((D ⋙ BigAffineFppf.toScheme B S hS).map k.hom)
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z') :=
+        AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q')
+      change AlgebraicGeometry.IsAffine (Limits.pullback ((D ⋙ BigAffineFppf.toScheme B S hS).map k.hom)
         ((BigFppfOver.toScheme B S hS).map q'))
       infer_instance)
 
@@ -178,8 +180,8 @@ change of `q'` to the limit. -/
 private noncomputable def stageBaseChangeCone {I : Type u} [Category.{u} I]
     (D : I ⥤ BigAffineFppf B S hS) (c : Cone D) (i' : I) {Z' : BigFppfOver B S hS}
     (q' : Z' ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i'))
-    (hq' : IsAffineHom ((BigFppfOver.toScheme B S hS).map q'))
-    {Z : BigFppfOver B S hS} (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (hq' : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q'))
+    {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (q : Z ⟶ (BigAffineFppf.inclusion B S hS).obj c.pt) (g : Z ⟶ Z')
     (hsq : IsPullback ((BigFppfOver.toScheme B S hS).map g)
       ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map q')
@@ -222,8 +224,8 @@ private noncomputable def stageBaseChangeCone_isLimit {I : Type u} [Category.{u}
     [IsCofiltered I] (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) (i' : I)
     {Z' : BigFppfOver B S hS} (q' : Z' ⟶ (BigAffineFppf.inclusion B S hS).obj (D.obj i'))
-    (hq' : IsAffineHom ((BigFppfOver.toScheme B S hS).map q'))
-    {Z : BigFppfOver B S hS} (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    (hq' : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q'))
+    {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (q : Z ⟶ (BigAffineFppf.inclusion B S hS).obj c.pt) (g : Z ⟶ Z')
     (hsq : IsPullback ((BigFppfOver.toScheme B S hS).map g)
       ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map q')
@@ -258,8 +260,8 @@ private theorem exists_cover_spreadOut {I : Type u} [Category.{u} I] [IsCofilter
   let T := BigFppfOver.toScheme B S hS
   let Ds := D ⋙ BigAffineFppf.toScheme B S hS
   let cs := (BigAffineFppf.toScheme B S hS).mapCone c
-  have : ∀ a : I, IsAffine (Ds.obj a) := fun a => (D.obj a).property
-  have : ∀ {a b : I} (f : a ⟶ b), IsAffineHom (Ds.map f) := fun _ => inferInstance
+  have : ∀ a : I, AlgebraicGeometry.IsAffine (Ds.obj a) := fun a => (D.obj a).property
+  have : ∀ {a b : I} (f : a ⟶ b), AlgebraicGeometry.IsAffineHom (Ds.map f) := fun _ => inferInstance
   have : ∀ a : I, CompactSpace (Ds.obj a) := fun _ => inferInstance
   have : ∀ a : I, QuasiSeparatedSpace (Ds.obj a) := fun _ => inferInstance
   -- the cover is of finite presentation (Stacks 02KB)
@@ -267,8 +269,8 @@ private theorem exists_cover_spreadOut {I : Type u} [Category.{u} I] [IsCofilter
   obtain ⟨hfin, -, hlfp⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       (T.map q)).mp hflf
-  have hqc : QuasiCompact (T.map q) := inferInstance
-  have hqs : QuasiSeparated (T.map q) := inferInstance
+  have hqc : AlgebraicGeometry.QuasiCompact (T.map q) := inferInstance
+  have hqs : AlgebraicGeometry.QuasiSeparated (T.map q) := inferInstance
   have hfp : FinitePresentation (Over.mk (T.map q) : Over cs.pt).hom := ⟨hlfp, hqc, hqs⟩
   -- Stacks 01ZM: it is the base change of a scheme of finite presentation over a stage
   obtain ⟨i₁, X₁, hX₁, ⟨e⟩⟩ :=
@@ -296,10 +298,10 @@ private theorem exists_cover_spreadOut {I : Type u} [Category.{u} I] [IsCofilter
         (IsPullback.of_hasPullback (pullback.snd X₁.hom (Ds.map g₂))
           (Ds.map (IsCofiltered.minToLeft i₂ i))))
   -- Stacks 000R (5): the spread-out cover lies in the site
-  have hZ' : B.Contains (pullback X₁.hom (Ds.map k)) := by
+  have hZ' : B.Contains (Limits.pullback X₁.hom (Ds.map k)) := by
     have := Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
       (pullback.snd X₁.hom (Ds.map k)) d
-    have : IsFinite (pullback.snd X₁.hom (Ds.map k)) :=
+    have : AlgebraicGeometry.IsFinite (pullback.snd X₁.hom (Ds.map k)) :=
       Stacks.Morphisms.IsFiniteLocallyFree.isFinite _
     exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.snd X₁.hom (Ds.map k))
       (D.obj i').obj.left.property
@@ -311,7 +313,7 @@ private theorem exists_cover_spreadOut {I : Type u} [Category.{u} I] [IsCofilter
   have hcond : (e.hom.left ≫ pullback.fst X₁.hom (cs.π.app i₁)) ≫ X₁.hom =
       (T.map q ≫ cs.π.app i') ≫ Ds.map k := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, hw, Category.assoc, cs.w k]
-  let gs : T.obj Z ⟶ pullback X₁.hom (Ds.map k) := pullback.lift _ _ hcond
+  let gs : T.obj Z ⟶ Limits.pullback X₁.hom (Ds.map k) := pullback.lift _ _ hcond
   have hgs₁ : gs ≫ pullback.fst X₁.hom (Ds.map k) =
       e.hom.left ≫ pullback.fst X₁.hom (cs.π.app i₁) := pullback.lift_fst _ _ _
   have hgs₂ : gs ≫ pullback.snd X₁.hom (Ds.map k) = T.map q ≫ cs.π.app i' :=
@@ -343,8 +345,8 @@ changed further along the system, and `x` and `α` are spread out over the resul
 base changes of `Z'`, whose limit is `Z`, by limit preservation on objects of `F`. -/
 private theorem exists_object_spreadOut
     (hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
       (Bicategory.InducedBicategory.mkHom F))
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
@@ -377,10 +379,10 @@ private theorem exists_object_spreadOut
   let T := BigFppfOver.toScheme B S hS
   let inc := BigAffineFppf.inclusion B S hS
   let Ds := D ⋙ BigAffineFppf.toScheme B S hS
-  have hq'a : IsAffineHom (T.map q') := hq'.toIsAffineHom
-  have hqa : IsAffineHom (T.map q) := MorphismProperty.of_isPullback hsq hq'a
-  have : IsAffine (T.obj (inc.obj c.pt)) := c.pt.property
-  have hZa : IsAffine (T.obj Z) := isAffine_of_isAffineHom (T.map q)
+  have hq'a : AlgebraicGeometry.IsAffineHom (T.map q') := hq'.toIsAffineHom
+  have hqa : AlgebraicGeometry.IsAffineHom (T.map q) := MorphismProperty.of_isPullback hsq hq'a
+  have : AlgebraicGeometry.IsAffine (T.obj (inc.obj c.pt)) := c.pt.property
+  have hZa : AlgebraicGeometry.IsAffine (T.obj Z) := AlgebraicGeometry.isAffine_of_isAffineHom (T.map q)
   let D' := stageBaseChange B S hS D i' q' hq'a
   let c' := stageBaseChangeCone B S hS D c i' q' hq'a hZa q g hsq
   have hc' : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c') :=
@@ -483,8 +485,8 @@ free cover `q' : Z' ⟶ U_{i'}` with base change `q`, an object `x'` of `𝒳` o
 `x`, and an identification `η` restricting to `α`. -/
 private theorem exists_spreadOut
     (hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
       (Bicategory.InducedBicategory.mkHom F))
     {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
@@ -560,23 +562,23 @@ theorem isLimitPreservingOnObjects_finiteHilbertToTargetCFG
       ∀ (P : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hP : IsAlgebraicSpace B U.left.obj U.left.property P),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
-            F.toFunctor) (presheafOfCategories (P ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y
+            F.toFunctor) (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p) →
         Space.IsLocallyOfFinitePresentation B S hS (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
               ⟨P, hP⟩)).hom) :
     BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
       (finiteHilbertCFG.{u, v, w, ws} B S hS 𝒳 𝒴 F d)
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory
         𝒴.isStackInGroupoids.isFiberedInGroupoids)
       (finiteHilbertToTargetCFG.{u, v, w, ws} B S hS 𝒳 𝒴 F d) := by
   have hlim : BigFppfOver.IsLimitPreservingOnObjects.{u, u, u} B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
       (Bicategory.InducedBicategory.mkHom F) :=
     (isLimitPreservingOnObjects_iff_isLocallyOfFinitePresentation B S hS
-      (CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒳.toBasedCategory 𝒳.isStackInGroupoids.isFiberedInGroupoids)
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids)
       (Bicategory.InducedBicategory.mkHom F) hFrep).mpr hFlfp
   intro I _ _ D c hc i y P γ hγ
   obtain ⟨γ, rfl⟩ : ∃ γ' : P.val.y ⟶ y.val, γ' = γ := ⟨γ, rfl⟩
@@ -669,3 +671,4 @@ theorem isLimitPreservingOnObjects_finiteHilbertToTargetCFG
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

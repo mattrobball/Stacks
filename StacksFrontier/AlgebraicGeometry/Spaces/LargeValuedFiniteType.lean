@@ -146,15 +146,17 @@ transport uses and is also the invariance Stacks 046F asks of the tested propert
 * [Stacks Project, Tag 046F](https://stacks.math.columbia.edu/tag/046F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
 v4.35.0; supply the functor-category instance. -/
@@ -176,15 +178,15 @@ independent of the universe `u` of the schemes: a property `P` of scheme morphis
 every étale chart* of `f : F ⟶ G` when, for every commuting square of étale charts `a` of
 `F` and `b` of `G` over a morphism `h` of the site, the scheme morphism underlying `h` has
 `P`. -/
-abbrev HoldsOnEveryEtaleChartULift (P : MorphismProperty Scheme.{u})
+abbrev HoldsOnEveryEtaleChartULift (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (f : F ⟶ G) : Prop :=
   ∀ (U V : BigFppfOver B S hS) (a : (uliftYoneda.{w}).obj U ⟶ F)
       (b : (uliftYoneda.{w}).obj V ⟶ G) (h : U ⟶ V),
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a →
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) b →
     (uliftYoneda.{w}).map h ≫ b = a ≫ f →
     P ((BigFppfOver.toScheme B S hS).map h)
@@ -196,7 +198,7 @@ type. -/
 abbrev IsLocallyOfFiniteTypeULift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (f : F ⟶ G) : Prop :=
   HoldsOnEveryEtaleChartULift.{w} B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 03E3** for a presheaf with values in a universe `max w u` independent of the
 universe `u` of the schemes: an algebraic space over `S` is *quasi-compact* when it admits a
@@ -206,7 +208,7 @@ abbrev IsQuasiCompactSpaceULift (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w 
   ∃ (U : BigFppfOver B S hS) (f : (uliftYoneda.{w}).obj U ⟶ F),
     CompactSpace ((BigFppfOver.toScheme B S hS).obj U) ∧
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) f ∧
     IsEtaleULift.{w} B S hS f
 
@@ -218,7 +220,7 @@ abbrev IsQuasiCompactULift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
   ∀ (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)),
     IsAlgebraicSpaceULift.{w} B S hS Z →
     IsQuasiCompactSpaceULift.{w} B S hS Z →
-    ∀ (g : Z ⟶ G), IsQuasiCompactSpaceULift.{w} B S hS (pullback g f)
+    ∀ (g : Z ⟶ G), IsQuasiCompactSpaceULift.{w} B S hS (Limits.pullback g f)
 
 /-- **Stacks 03XF, part (3)** for presheaves with values in a universe `max w u` independent
 of the universe `u` of the schemes: a morphism is *of finite type* when it is locally of
@@ -318,7 +320,7 @@ private theorem relative_uliftYoneda_whiskerRight_comp_iff
 /-- A property of scheme morphisms holds on every étale chart of the universe lift of a
 morphism of presheaves of `Type u` exactly when it holds on every étale chart of the
 morphism. -/
-theorem holdsOnEveryEtaleChartULift_whiskerRight_iff (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_whiskerRight_iff (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G) :
     HoldsOnEveryEtaleChartULift.{w} B S hS P (Functor.whiskerRight f uliftFunctor.{w}) ↔
       HoldsOnEveryEtaleChart B S hS P f := by
@@ -409,7 +411,7 @@ theorem isQuasiCompactULift_whiskerRight_iff
     have hQ : IsQuasiCompactSpaceULift.{w} B S hS (Z' ⋙ uliftFunctor.{w}) :=
       (isQuasiCompactSpaceULift_comp_uliftFunctor_iff B S hS Z').mpr hZqc
     have h := hf (Z' ⋙ uliftFunctor.{w}) hA hQ (Functor.whiskerRight g' uliftFunctor.{w})
-    refine (isQuasiCompactSpaceULift_comp_uliftFunctor_iff B S hS (pullback g' f)).mp ?_
+    refine (isQuasiCompactSpaceULift_comp_uliftFunctor_iff B S hS (Limits.pullback g' f)).mp ?_
     exact isQuasiCompactSpaceULift_of_iso B S hS
       (isPullback_whiskerRight.{w} B S hS (IsPullback.of_hasPullback g' f)).isoPullback.symm h
   · intro hf Z hZalg hZqc g
@@ -421,7 +423,7 @@ theorem isQuasiCompactULift_whiskerRight_iff
       (isQuasiCompactSpaceULift_comp_uliftFunctor_iff B S hS Z').mp
         (isQuasiCompactSpaceULift_of_iso B S hS e.symm hZqc)
     have hQ := (isQuasiCompactSpaceULift_comp_uliftFunctor_iff B S hS
-      (pullback g' f)).mpr (hf Z' hZ'alg hZ'qc g')
+      (Limits.pullback g' f)).mpr (hf Z' hZ'alg hZ'qc g')
     have hR : IsPullback e.hom (Functor.whiskerRight g' uliftFunctor.{w}) g
         (𝟙 (G ⋙ uliftFunctor.{w})) :=
       IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, hmap]⟩
@@ -446,7 +448,7 @@ theorem isFiniteTypeULift_whiskerRight_iff
 
 /-- The every-étale-chart condition is unchanged by precomposing with an isomorphism of
 presheaves: the charts of the source correspond under the isomorphism. -/
-theorem holdsOnEveryEtaleChartULift_precomp (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_precomp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (e : F ⟶ G) [IsIso e] (f : G ⟶ K)
     (hf : HoldsOnEveryEtaleChartULift.{w} B S hS P f) :
     HoldsOnEveryEtaleChartULift.{w} B S hS P (e ≫ f) := by
@@ -456,7 +458,7 @@ theorem holdsOnEveryEtaleChartULift_precomp (P : MorphismProperty Scheme.{u})
 
 /-- The every-étale-chart condition is unchanged by postcomposing with an isomorphism of
 presheaves: the charts of the target correspond under the isomorphism. -/
-theorem holdsOnEveryEtaleChartULift_postcomp (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_postcomp (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (e : G ⟶ K) [IsIso e] (f : F ⟶ G)
     (hf : HoldsOnEveryEtaleChartULift.{w} B S hS P f) :
     HoldsOnEveryEtaleChartULift.{w} B S hS P (f ≫ e) := by
@@ -511,15 +513,15 @@ theorem hasPropertyULift_of_isPullback
   have hpb : IsPullback (pullback.fst ξ a') (pullback.snd ξ a' ≫ k) (ξ ≫ g) a :=
     ((IsPullback.of_hasPullback ξ a').flip.paste_horiz sq).flip
   have heq : (ObjectProperty.homMk (pullback.fst ξ a') :
-      (⟨pullback ξ a', isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS k a' a g
+      (⟨Limits.pullback ξ a', isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS k a' a g
           sq ha U ξ⟩ : AlgebraicSpacesULift.{w} B S hS) ⟶
         ⟨(uliftYoneda.{w}).obj U, isAlgebraicSpaceULift_uliftYoneda.{w} B S hS U⟩) =
       (ObjectProperty.isoMk
         (P := fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u) =>
           IsAlgebraicSpaceULift.{w} B S hS F)
-        (X := ⟨pullback ξ a', isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS k a'
+        (X := ⟨Limits.pullback ξ a', isRepresentableByAlgebraicSpacesULift_of_isPullback B S hS k a'
           a g sq ha U ξ⟩)
-        (Y := ⟨pullback (ξ ≫ g) a, ha U (ξ ≫ g)⟩) hpb.isoPullback).hom ≫
+        (Y := ⟨Limits.pullback (ξ ≫ g) a, ha U (ξ ≫ g)⟩) hpb.isoPullback).hom ≫
         ObjectProperty.homMk (pullback.fst (ξ ≫ g) a) := by
     apply ObjectProperty.hom_ext
     simp [ObjectProperty.homMk, ObjectProperty.isoMk]
@@ -530,7 +532,7 @@ theorem hasPropertyULift_of_isPullback
 
 /-- The every-étale-chart condition for `f` is equivalent to that of a morphism `f'` which is
 `f` conjugated by isomorphisms of the source and of the target. -/
-private theorem holdsOnEveryEtaleChartULift_iff_of_conj (P : MorphismProperty Scheme.{u})
+private theorem holdsOnEveryEtaleChartULift_iff_of_conj (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F' G' F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (eF : F' ≅ F) (eG : G' ≅ G)
     {f : F ⟶ G} {f' : F' ⟶ G'} (h : eF.hom ≫ f ≫ eG.inv = f') :
     HoldsOnEveryEtaleChartULift.{w} B S hS P f ↔ HoldsOnEveryEtaleChartULift.{w} B S hS P f' := by
@@ -549,7 +551,7 @@ presheaves are universe lifts, so this is the statement in the value universe of
 theorem isAlgebraicSpaceULift_pullback {F G K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (a : F ⟶ K) (b : G ⟶ K) (hF : IsAlgebraicSpaceULift.{w} B S hS F)
     (hG : IsAlgebraicSpaceULift.{w} B S hS G) (hK : IsAlgebraicSpaceULift.{w} B S hS K) :
-    IsAlgebraicSpaceULift.{w} B S hS (pullback a b) := by
+    IsAlgebraicSpaceULift.{w} B S hS (Limits.pullback a b) := by
   obtain ⟨F', ⟨eF⟩⟩ := exists_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hF
   obtain ⟨G', ⟨eG⟩⟩ := exists_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hG
   obtain ⟨K', ⟨eK⟩⟩ := exists_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS hK
@@ -562,7 +564,7 @@ theorem isAlgebraicSpaceULift_pullback {F G K : (BigFppfOver B S hS)ᵒᵖ ⥤ T
   refine isAlgebraicSpaceULift_of_iso B S hS hsq.isoPullback.symm ?_
   refine isAlgebraicSpaceULift_of_iso B S hS
     (isPullback_whiskerRight.{w} B S hS (IsPullback.of_hasPullback a' b')).isoPullback ?_
-  refine (isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS (pullback a' b')).mpr ?_
+  refine (isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS (Limits.pullback a' b')).mpr ?_
   exact isAlgebraicSpace_pullback B S hS a' b' (isAlgebraicSpace_of_iso_uliftFunctor B S hS eF hF)
     (isAlgebraicSpace_of_iso_uliftFunctor B S hS eG hG)
     (isAlgebraicSpace_of_iso_uliftFunctor B S hS eK hK)
@@ -607,7 +609,7 @@ theorem isQuasiCompactULift_comp {F G K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (m
     (hb : IsQuasiCompactULift.{w} B S hS b) :
     IsQuasiCompactULift.{w} B S hS (a ≫ b) := fun Z hZ hZqc k =>
   isQuasiCompactSpaceULift_of_iso B S hS (pullbackLeftPullbackSndIso k b a)
-    (ha (pullback k b) (isAlgebraicSpaceULift_pullback B S hS k b hZ hG hK)
+    (ha (Limits.pullback k b) (isAlgebraicSpaceULift_pullback B S hS k b hZ hG hK)
       (hb Z hZ hZqc k) (pullback.snd k b))
 
 /-- **Stacks 03XG**, the global half, in the value universe `max w u`: a composition of
@@ -626,7 +628,7 @@ theorem isFiniteTypeULift_comp {F G K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max
 base change. -/
 public theorem relative_id_surjective (T : BigFppfOver B S hS) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
         (𝟙 ((uliftYoneda.{w}).obj T)) := by
   refine relative_id_of_isomorphisms B S hS _ (fun _ _ φ hφ => ?_) T
@@ -657,20 +659,20 @@ property of morphisms of schemes which is étale local on the source and target 
 one commuting square of étale charts of a morphism of algebraic spaces over `S` whose chart
 of the source is surjective holds on every such square. Both presheaves are universe lifts,
 so this is the statement in the value universe of the site. -/
-theorem holdsOnEveryEtaleChartULift_of_surjectiveChart (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_of_surjectiveChart (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hF : IsAlgebraicSpaceULift.{w} B S hS F) (hG : IsAlgebraicSpaceULift.{w} B S hS G)
     {f : F ⟶ G} (U V : BigFppfOver B S hS) (a : (uliftYoneda.{w}).obj U ⟶ F)
     (b : (uliftYoneda.{w}).obj V ⟶ G) (h : U ⟶ V)
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) b)
     (haSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) a)
     (hsq : (uliftYoneda.{w}).map h ≫ b = a ≫ f)
     (hPh : P ((BigFppfOver.toScheme B S hS).map h)) :
@@ -713,7 +715,7 @@ over `S` with values in `Type (max w u)` follows from the same condition for the
 of `f` along the scheme-valued points of its target. A surjective étale chart of `f` is
 assembled from a scheme atlas `b` of the target and a scheme atlas of the base change of `f`
 along `b`. -/
-theorem holdsOnEveryEtaleChartULift_of_forall_pullback_fst (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChartULift_of_forall_pullback_fst (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (hF : IsAlgebraicSpaceULift.{w} B S hS F) (hG : IsAlgebraicSpaceULift.{w} B S hS G)
@@ -722,7 +724,7 @@ theorem holdsOnEveryEtaleChartULift_of_forall_pullback_fst (P : MorphismProperty
       HoldsOnEveryEtaleChartULift.{w} B S hS P (pullback.fst ξ f)) :
     HoldsOnEveryEtaleChartULift.{w} B S hS P f := by
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hG.exists_atlas
-  have hT : IsAlgebraicSpaceULift.{w} B S hS (pullback b f) :=
+  have hT : IsAlgebraicSpaceULift.{w} B S hS (Limits.pullback b f) :=
     isAlgebraicSpaceULift_pullback B S hS b f
       (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS V) hF hG
   obtain ⟨W, β, hβSurj, hβEtale⟩ := hT.exists_atlas
@@ -769,12 +771,12 @@ theorem isQuasiCompactULift_of_forall_pullback_fst
   have hcE := (AlgebraicGeometry.Space.isEtaleULift_iff_relative_etale B S hS c).mp hcEtale
   have hUqc : IsQuasiCompactSpaceULift.{w} B S hS ((uliftYoneda.{w}).obj U) :=
     ⟨U, 𝟙 _, hUc, relative_id_surjective B S hS U, fun _ φ hφ => by simpa using hφ⟩
-  have hqcT : IsQuasiCompactSpaceULift.{w} B S hS (pullback (c ≫ g) f) :=
+  have hqcT : IsQuasiCompactSpaceULift.{w} B S hS (Limits.pullback (c ≫ g) f) :=
     isQuasiCompactSpaceULift_of_iso B S hS
       (IsPullback.of_id_snd (f := pullback.fst (c ≫ g) f)).isoPullback.symm
       (hf U (c ≫ g) ((uliftYoneda.{w}).obj U)
         (isAlgebraicSpaceULift_uliftYoneda.{w} B S hS U) hUqc (𝟙 _))
-  let k : pullback (c ≫ g) f ⟶ pullback g f :=
+  let k : Limits.pullback (c ≫ g) f ⟶ Limits.pullback g f :=
     pullback.lift (pullback.fst (c ≫ g) f ≫ c) (pullback.snd (c ≫ g) f)
       (by rw [Category.assoc, pullback.condition])
   have hbig : IsPullback (pullback.fst (c ≫ g) f) (k ≫ pullback.snd g f) (c ≫ g) f := by
@@ -811,7 +813,7 @@ of **Stacks 03MJ** for `P` in the larger value universe: every commuting square 
 charts of the universe-lifted Yoneda image of `k` comes, by full faithfulness of the
 universe-lifted Yoneda embedding, from a commuting square of the site whose two chart edges
 are étale morphisms of schemes, so étale-local cancellation applies. -/
-theorem holdsOnEveryEtaleChartULift_uliftYoneda_map {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChartULift_uliftYoneda_map {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) {V U : BigFppfOver B S hS} (k : V ⟶ U)
     (hk : P ((BigFppfOver.toScheme B S hS).map k)) :
     HoldsOnEveryEtaleChartULift.{w} B S hS P ((uliftYoneda.{w}).map k) := by
@@ -830,7 +832,7 @@ theorem holdsOnEveryEtaleChartULift_uliftYoneda_map {P : MorphismProperty Scheme
 /-- A morphism of the big fppf site of `S` whose underlying morphism of schemes is locally of
 finite type is locally of finite type in the larger value universe. -/
 theorem isLocallyOfFiniteTypeULift_uliftYoneda_map {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)) :
     IsLocallyOfFiniteTypeULift.{w} B S hS ((uliftYoneda.{w}).map k) :=
   holdsOnEveryEtaleChartULift_uliftYoneda_map B S hS
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget k hk
@@ -838,10 +840,10 @@ theorem isLocallyOfFiniteTypeULift_uliftYoneda_map {V U : BigFppfOver B S hS} (k
 /-- A morphism of the big fppf site of `S` whose underlying morphism of schemes is
 quasi-compact is quasi-compact in the larger value universe. -/
 theorem isQuasiCompactULift_uliftYoneda_map {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : QuasiCompact ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map k)) :
     IsQuasiCompactULift.{w} B S hS ((uliftYoneda.{w}).map k) := by
   have : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   exact (isQuasiCompactULift_whiskerRight_iff B S hS (yoneda.map k)).mpr
@@ -850,8 +852,8 @@ theorem isQuasiCompactULift_uliftYoneda_map {V U : BigFppfOver B S hS} (k : V �
 /-- A morphism of the big fppf site of `S` whose underlying morphism of schemes is locally of
 finite type and quasi-compact is of finite type in the larger value universe. -/
 theorem isFiniteTypeULift_uliftYoneda_map {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k))
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map k)) :
     IsFiniteTypeULift.{w} B S hS ((uliftYoneda.{w}).map k) :=
   ⟨isLocallyOfFiniteTypeULift_uliftYoneda_map B S hS k hk,
     isQuasiCompactULift_uliftYoneda_map B S hS k hqc⟩
@@ -918,3 +920,4 @@ instance finiteTypePropertyULift_respectsIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

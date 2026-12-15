@@ -56,7 +56,7 @@ namespace ModuleCat
 
 /-- **Tensoring on the right with a flat module preserves monomorphisms**, for the tensor product
 `ModuleCat.liftedModuleMonoidal` of modules in a universe above that of the ring. -/
-theorem mono_whiskerRight_of_flat {R : Type r} [CommRing R] {A B : ModuleCat.{max w r} R}
+theorem _root_.Stacks.ModuleCat.mono_whiskerRight_of_flat {R : Type r} [CommRing R] {A B : ModuleCat.{max w r} R}
     (f : A ⟶ B) [Mono f] (N : ModuleCat.{max w r} R) [Module.Flat R N] : Mono (f ▷ N) := by
   rw [ModuleCat.mono_iff_injective] at *
   exact Module.Flat.rTensor_preserves_injective_linearMap f.hom ‹_›
@@ -65,7 +65,7 @@ end ModuleCat
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] etaleModuleMonoidalCategory etaleModuleBraidedCategory
 
@@ -140,14 +140,14 @@ instance preservesColimitsOfSize_etaleModule_tensorLeft (F : EtaleModules.{u, r}
     PreservesColimitsOfSize.{max (u + 1) r, max (u + 1) r} (tensorLeft F) := by
   let := isMonoidal_W_smallEtale_module.{u, r} Λ X
   have := preservesColimits_tensorLeft_etaleCoefficients.{u, r} Λ
-  exact Sheaf.preservesColimitsOfSize_tensorLeft X.smallEtaleTopology F
+  exact CategoryTheory.Sheaf.preservesColimitsOfSize_tensorLeft X.smallEtaleTopology F
 
 /-- Tensoring on the right by a fixed étale sheaf of `Λ`-modules preserves colimits. -/
 instance preservesColimitsOfSize_etaleModule_tensorRight (F : EtaleModules.{u, r} Λ X) :
     PreservesColimitsOfSize.{max (u + 1) r, max (u + 1) r} (tensorRight F) := by
   let := isMonoidal_W_smallEtale_module.{u, r} Λ X
   have := preservesColimits_tensorRight_etaleCoefficients.{u, r} Λ
-  exact Sheaf.preservesColimitsOfSize_tensorRight X.smallEtaleTopology F
+  exact CategoryTheory.Sheaf.preservesColimitsOfSize_tensorRight X.smallEtaleTopology F
 
 /-- Tensoring on the left by a fixed étale sheaf of `Λ`-modules preserves sequential colimits. -/
 instance preservesColimitsOfShape_nat_etaleModule_tensorLeft (F : EtaleModules.{u, r} Λ X) :

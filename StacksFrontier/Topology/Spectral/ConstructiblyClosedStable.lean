@@ -56,6 +56,7 @@ generalization is open.
 * `specializes_and_isClosed_and_isOpen_of_constructible`: the three statements combined.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Topology TopologicalSpace Set Filter
@@ -171,3 +172,4 @@ theorem specializes_and_isClosed_and_isOpen_of_constructible [SpectralSpace X] :
     fun hE hE' => isOpen_of_isOpen_constructibleTopology_of_stableUnderGeneralization hE hE'⟩
 
 end
+end Stacks

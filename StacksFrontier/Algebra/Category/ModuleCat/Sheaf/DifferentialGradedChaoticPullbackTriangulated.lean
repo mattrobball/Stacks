@@ -37,6 +37,7 @@ induces an exact functor `K(A) ⥤ K(A')` of triangulated categories.
 * [Stacks Project, Lemma 24.30.1 (Tag 0FTF)](https://stacks.math.columbia.edu/tag/0FTF)
 -/
 
+namespace Stacks
 attribute [local instance] SheafOfModules.DifferentialGradedModule.chaoticHomotopyHasShift
 attribute [local instance] SheafOfModules.DifferentialGradedModule.chaoticHomotopyPretriangulated
 attribute [local instance]
@@ -44,11 +45,12 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf CochainComplex.HomComplex
 
 universe m u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -76,7 +78,7 @@ variable {M N : DifferentialGradedModule.{u, m, m} A}
 the homogeneous map `M(F U') ⟶ N(F U')` it induces on sections. -/
 def pullbackHomogeneous {k : ℤ} (c : Cochain M.complex N.complex k)
     (hc : IsActionLinear (X := ⟨C, ⊥, Osharp⟩) A c) (U' : C'ᵒᵖ) :
-    _root_.DifferentialGradedModule.HomogeneousMap (A'.sectionAlgebra U')
+    Stacks.DifferentialGradedModule.HomogeneousMap (A'.sectionAlgebra U')
       (pullbackSections φ M U') (pullbackSections φ N U') k :=
   (DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.map
     (sectionHomogeneous c hc (F.op.obj U'))
@@ -149,7 +151,7 @@ def pullbackConcreteDGFunctor :
     congr 1
     refine SectionSystem.HomogeneousFamily.ext (funext fun U' => ?_)
     change (DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.map _ =
-      _root_.DifferentialGradedModule.homogeneousMapDifferential (A'.sectionAlgebra U')
+      DifferentialGradedModule.homogeneousMapDifferential (A'.sectionAlgebra U')
         ((DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.map _)
     exact (congrArg
       (DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.map
@@ -160,7 +162,7 @@ def pullbackConcreteDGFunctor :
     congr 1
     refine SectionSystem.HomogeneousFamily.ext (funext fun U' => ?_)
     change (DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.map _ =
-      _root_.DifferentialGradedModule.homogeneousMapComp (A'.sectionAlgebra U')
+      DifferentialGradedModule.homogeneousMapComp (A'.sectionAlgebra U')
         (show l + k = m by omega)
         ((DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.map _)
         ((DifferentialGraded.Bimodule.tensorDGFunctor (pullbackBimodule φ U')).functor.map _)
@@ -198,3 +200,5 @@ instance pullbackHomotopyFunctor_isTriangulated : (pullbackHomotopyFunctor φ).I
   (pullbackConcreteDGFunctor φ).isTriangulated
 
 end SheafOfModules.DifferentialGradedModule
+end
+end Stacks

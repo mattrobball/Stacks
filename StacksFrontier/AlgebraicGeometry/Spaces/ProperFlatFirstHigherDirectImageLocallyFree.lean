@@ -52,6 +52,7 @@ identifies the derived fibre of `𝒪 ⊕ P` with `RΓ(X_k, 𝒪)`, which has no
 * [Stacks Project, Tag 0BCD](https://stacks.math.columbia.edu/tag/0BCD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -63,11 +64,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The standard model of the derived category is forced here: it is the model in which the two
 results used below are stated, Stacks 0CTM part (1)
@@ -77,14 +79,14 @@ splitting of `Rf_*𝒪_X` under the hypotheses of Stacks 0E6B
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V₀ : BigFppfOver B S hS} {X : AlgebraicSpaces B S hS}
 
 /-- The hypothesis `k = H⁰(X_k, 𝒪_{X_k})` of Stacks 0E6B for the fibres of `f : X ⟶ Y` over the
 field-valued points of `Y`. -/
 def HasBijectiveFieldFibreGlobalFunctions {Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) : Prop :=
   ∀ p : FieldValuedPoint B S hS Y.obj, Function.Bijective (algebraMap p.carrier
-    (globalFunctions B (Spec (.of p.carrier)) p.contained
+    (globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (fibreOverFieldValuedPoint B S hS f.hom p)))
 
 /-- `Rf_*𝒪_X`, the derived direct image of the structure sheaf placed in degree `0`. -/
@@ -262,7 +264,7 @@ theorem exists_chart_iso_biprod_single_free (f : X ⟶ schemeSpace V₀)
         (IsPullback.of_hasPullback f (chartToSpace B S hS (schemeSpace V₀) V)) hfl)
       ((isFinitePresentation_isStableUnderBaseChange (B := B) (S := S) (hS := hS)).of_isPullback
         (IsPullback.of_hasPullback f (chartToSpace B S hS (schemeSpace V₀) V)) hfp)
-      _ (isPerfect_unit (pullback f (chartToSpace B S hS (schemeSpace V₀) V)))
+      _ (isPerfect_unit (Limits.pullback f (chartToSpace B S hS (schemeSpace V₀) V)))
   have H₀ := isPerfect_derivedModulePushforward_and_isIso_baseChange_of_isFlat f hf hfl hfp _
     (isPerfect_unit X)
   -- Stacks 0E6B, part (b): `Rf_{V*}𝒪 ≅ 𝒪 ⊕ P` on a covering family of charts `V`
@@ -292,7 +294,7 @@ theorem exists_chart_iso_biprod_single_free (f : X ⟶ schemeSpace V₀)
       (derivedModulePushforward B S hS
           (pullback.snd f (chartToSpace B S hS (schemeSpace V₀) V))).obj
         ((DerivedCategory.singleFunctor _ 0).obj
-          (structureModule (pullback f (chartToSpace B S hS (schemeSpace V₀) V)))) :=
+          (structureModule (Limits.pullback f (chartToSpace B S hS (schemeSpace V₀) V)))) :=
     baseChangeIsoStructure B S hS _ _ _ _ sqV hisoV
   -- the geometric point as a morphism `c : Spec k ⟶ V`
   let g₀ : t'.val.siteObject ⟶ (SmallEtale.toOver B S hS (schemeSpace V₀).obj).obj V := t'.val.value
@@ -327,7 +329,7 @@ theorem exists_chart_iso_biprod_single_free (f : X ⟶ schemeSpace V₀)
         ((smallEtaleDerivedModulePullback B S hS c).obj ((derivedModulePushforward B S hS
           (pullback.snd f (chartToSpace B S hS (schemeSpace V₀) V))).obj
             ((DerivedCategory.singleFunctor _ 0).obj
-              (structureModule (pullback f (chartToSpace B S hS (schemeSpace V₀) V))))))) :=
+              (structureModule (Limits.pullback f (chartToSpace B S hS (schemeSpace V₀) V))))))) :=
     fun m hm => by
     have hD : Subsingleton (SheafOfModules.unit _ ⟶
         (DerivedCategory.homologyFunctor (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
@@ -489,3 +491,4 @@ theorem nonempty_modulePullback_rightDerived_one_iso (f : X ⟶ schemeSpace V₀
 end AlgebraicGeometry.Space
 
 end
+end Stacks

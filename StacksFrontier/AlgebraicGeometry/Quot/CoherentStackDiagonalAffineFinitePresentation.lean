@@ -47,15 +47,17 @@ All in the namespace `AlgebraicGeometry.Space.CoherentSituation`.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory cohIsFibered
 
@@ -100,7 +102,7 @@ theorem exists_isAlgebraicSpace_isomPresheaf_affineFinitePresentation
       (hG : IsAlgebraicSpace B U.left.obj U.left.property G),
       Nonempty (G ⋙ uliftFunctor.{u + 1, u} ≅
         ((Over.iteratedSliceBackward U).op ⋙
-          (coherentSiteProjection D.categoryData).isomPresheaf x x') ⋙ uliftFunctor.{u, u + 1}) ∧
+          (CategoryTheory.Functor.isomPresheaf (coherentSiteProjection D.categoryData) x x')) ⋙ uliftFunctor.{u, u + 1}) ∧
       affineFinitePresentation B S hS (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨G, hG⟩)) := by
   obtain ⟨H, p, hpA, hpF, ⟨θ⟩⟩ :=
@@ -136,15 +138,15 @@ theorem exists_isAlgebraicSpace_isomPresheaf_affineFinitePresentation
       (pointPresheafIso (T := coherentEqualizerTestScheme D x.val x'.val x.property x'.property) x
           x' ι tA rfl
         tA' p θ rfl hfac ≪≫
-        Functor.isoWhiskerRight ((Functor.morPresheafIsoHomOver
+        Functor.isoWhiskerRight ((CategoryTheory.Functor.morPresheafIsoHomOver
           (coherentSiteProjection D.categoryData) x x').symm ≪≫
           (@Stack.isomPresheafIsoMorPresheaf _ _ _ _ (coherentSiteProjection D.categoryData)
             (cohIsFibered D) D.isFiberedInGroupoids_siteProjection _ x x').symm)
           uliftFunctor.{u, u + 1})
   · rw [Stack.prop_algebraicSpaceMap_iff B S hS (affineFinitePresentation B S hS)]
-    let e : (OverShriek.relocalizePresheafFunctor U.hom).obj G ≅ H.obj :=
+    let e : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj G ≅ H.obj :=
       relocalizeSpaceOverSmallerBaseIso B U.left.obj S U.left.property hS U.hom H q.hom
-    have he : e.hom ≫ q.hom = OverShriek.relocalizeToYoneda U.hom G :=
+    have he : e.hom ≫ q.hom = CategoryTheory.OverShriek.relocalizeToYoneda U.hom G :=
       relocalizeSpaceOverSmallerBaseIso_hom_comp B U.left.obj S U.left.property hS U.hom H q.hom
     refine ((affineFinitePresentation B S hS).arrow_mk_iso_iff ?_).2 hq
     refine Arrow.isoMk (ObjectProperty.isoMk _ e) (Iso.refl _) ?_
@@ -190,12 +192,12 @@ theorem coherentRelativeDiagonal_affine_finitePresentation :
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) (coherentCFG D).val.p
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (coherentCFG D).val.p
             (Stack.twoFibreProduct B S hS (baseCFG D.Y) (coherentCFG D) (coherentCFG D)
               (coherentToBase D.categoryData) (coherentToBase D.categoryData)).val.p y
             (Stack.relativeDiagonalBasedFunctor B S hS (coherentCFG D) (baseCFG D.Y)
               (coherentToBase D.categoryData)).toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         IsAffineHom B S hS (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
                 ⟨F, hF⟩)).hom ∧
@@ -230,3 +232,4 @@ theorem isAlgebraicSpaceIsomPresheaf_coherentCFG :
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

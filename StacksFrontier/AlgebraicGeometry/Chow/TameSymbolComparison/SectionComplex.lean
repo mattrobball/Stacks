@@ -63,7 +63,7 @@ attribute [local instance] isIntegral_integralComponentAt
 
 section Stalk
 
-variable {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W] {K : Type u} [Field K]
   (e : ↥W.functionField ≃+* K)
 
 /-- At a point of an integral locally Noetherian scheme whose local ring is one-dimensional, the
@@ -92,7 +92,7 @@ end Stalk
 
 /-! ### The composite as a double sum -/
 
-variable {X : Scheme.{u}} [IsLocallyNoetherian X] (δ : DimensionFunction X)
+variable {X : Scheme.{u}} [IsLocallyNoetherian X] (δ : TopologicalSpace.DimensionFunction X)
 
 open Classical in
 /-- The contribution of a pair `(x, x')` to the coefficient at `y` of the composite of the two
@@ -167,7 +167,7 @@ private theorem specializes_of_sectionOrdTameTerm_ne_zero (j : ℤ)
     exact hne (sectionOrdTameTerm_of_not_specializes δ j ξ y x x' hnot)⟩
 
 /-- The local ring of `closure {x}` at `y` is two-dimensional if `δ x = δ y + 2`. -/
-private theorem ringKrullDim_pointClosureStalk_eq_two {Y : Scheme.{u}} (δ : DimensionFunction Y)
+private theorem ringKrullDim_pointClosureStalk_eq_two {Y : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction Y)
     {x y : Y} (hy : y ∈ closure ({x} : Set Y)) (hd : δ x = δ y + 2) :
     ringKrullDim ((integralComponentAt x).subscheme.presheaf.stalk (pointClosurePoint x hy)) =
       2 := by
@@ -357,14 +357,14 @@ theorem sectionOrdHom_milnorKOneTransport_eq (x : X)
         (milnorKOneTransport (pointClosureResidueFieldEquiv x hmem)
           (stalkMilnorBoundary (pointClosureFunctionFieldEquiv x)
             (intermediatePointOfHeightOnePrime x'' q) hB α)) =
-      localMilnorBoundaryOrder hdim2 q
+      AlgebraicGeometry.localMilnorBoundaryOrder hdim2 q
         ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α) := by
   have h1 := toMul_milnorKOneRingEquiv (IsLocalRing.ResidueField.mapEquiv
     (stalkLocalizationAtPrimeEquiv x'' q))
-    (localMilnorBoundary q ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α))
+    (AlgebraicGeometry.localMilnorBoundary q ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv x x'')).symm α))
   rw [localMilnorBoundary_transport x x'' q hB α] at h1
   have hord := ord_eq_residueUnitOrder x x'' q hmem hsp hdimV
-    (krullDimLE_one_quotient_heightOne hdim2 q) h1.symm
+    (AlgebraicGeometry.krullDimLE_one_quotient_heightOne hdim2 q) h1.symm
   rw [hw] at hord
   rwa [sectionOrdHom_eq_ord, toMul_milnorKOneTransport (pointClosureResidueFieldEquiv x hmem)
     (stalkMilnorBoundary (pointClosureFunctionFieldEquiv x)
@@ -386,7 +386,7 @@ theorem sectionOrdTameTerm_dimIntermediatePoint (j : ℤ)
     sectionOrdTameTerm δ j ξ y x
         (dimIntermediatePoint δ j x.property (specializes_iff_mem_closure.mp hxy)
           (heightOnePrimeEquivIntermediatePoint hdim2 q)) =
-      localMilnorBoundaryOrder hdim2 q
+      AlgebraicGeometry.localMilnorBoundaryOrder hdim2 q
         ((milnorKTwoRingEquiv (pointClosureFractionRingEquiv (x.val : X)
           (pointClosurePoint (x.val : X) (specializes_iff_mem_closure.mp hxy)))).symm
               (ξ.val x)) := by
@@ -468,7 +468,7 @@ theorem finsum_sectionOrdTameTerm_eq_zero (j : ℤ)
   exact (finsum_comp_equiv (heightOnePrimeEquivIntermediatePoint hdim2)
     (f := fun z ↦ sectionOrdTameTerm δ j ξ y x (dimIntermediatePoint δ j hxd hy z))).symm.trans
     ((finsum_congr fun q ↦ sectionOrdTameTerm_dimIntermediatePoint δ j ξ y x hxy hdim2 q).trans
-      (sum_localMilnorBoundaryOrder_eq_zero hdim2 _))
+      (AlgebraicGeometry.sum_localMilnorBoundaryOrder_eq_zero hdim2 _))
 
 /-- **Stacks 0EAY: at `i = 1` the composition of the two displayed arrows is zero.** For a
 locally Noetherian scheme `X` with a dimension function `δ` and every `j`, the arrow

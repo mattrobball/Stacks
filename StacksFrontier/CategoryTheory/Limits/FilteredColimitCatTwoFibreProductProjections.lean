@@ -36,11 +36,13 @@ needs filteredness, nor that the comparison be an equivalence.
 * [Stacks Project, Tag 02XA](https://stacks.math.columbia.edu/tag/02XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe t v w
 
@@ -129,3 +131,4 @@ lemma colimitTwoFibreProductComparison_comp_π₂ :
 end CategoryTheory.Cat
 
 end
+end Stacks

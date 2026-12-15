@@ -51,6 +51,7 @@ right fractions, is in `StacksFrontier.CategoryTheory.Localization.RightFraction
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.MorphismProperty
   LeftFraction.Localization.StrictUniversalPropertyFixedTarget
 
@@ -95,3 +96,4 @@ theorem exists_unique_lift (G : 𝓒 ⥤ 𝓓) (hG : S.IsInvertedBy G) :
     ∃! H : LeftFraction.Localization S ⥤ 𝓓, (Q04VK S) ⋙ H = G :=
   ⟨lift G hG, fac G hG, fun H' hH' => uniq H' _ (hH'.trans (fac G hG).symm)⟩
 
+end Stacks

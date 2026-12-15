@@ -107,7 +107,7 @@ variable {X Y : Scheme.{u}}
 /-- **The base change `X' = X ×_Y Spec 𝒪_{Y,y}`.** Every infinitesimal neighbourhood of the
 fibre of `f` over `y` is a closed subscheme of this one scheme. -/
 public abbrev stalkBaseChange (f : X ⟶ Y) (y : Y) : Scheme.{u} :=
-  pullback f (Y.fromSpecStalk y)
+  Limits.pullback f (Y.fromSpecStalk y)
 
 /-- The projection `X' ⟶ X`. -/
 public abbrev stalkBaseChangeι (f : X ⟶ Y) (y : Y) : stalkBaseChange f y ⟶ X :=
@@ -129,7 +129,7 @@ public abbrev infinitesimalBaseIdealSheaf (f : X ⟶ Y) (y : Y) :
 /-- **`X_n` is the base change of `X'` along `Spec (𝒪_{Y,y}/𝔪_y ^ n) ⟶ Spec 𝒪_{Y,y}`**, by the
 pasting of the two cartesian squares over `Spec 𝒪_{Y,y}` and over `Y`. -/
 public def infinitesimalNeighbourhoodIsoPullback (f : X ⟶ Y) (y : Y) (n : ℕ) :
-    pullback (stalkBaseChangeStructure f y) (Spec.map (toStalkQuotient y n)) ≅
+    Limits.pullback (stalkBaseChangeStructure f y) (Spec.map (toStalkQuotient y n)) ≅
       infinitesimalNeighbourhood f y n :=
   pullbackLeftPullbackSndIso f (Y.fromSpecStalk y) (Spec.map (toStalkQuotient y n))
 
@@ -189,7 +189,7 @@ transport. -/
 public def basePullbackIso (f : X ⟶ Y) (y : Y) (n : ℕ) :
     (baseIdealSheaf (Y.presheaf.stalk y) (stalkMaximalIdeal y ^ n)
         (stalkBaseChangeStructure f y)).subscheme ≅
-      pullback (stalkBaseChangeStructure f y) (Spec.map (toStalkQuotient y n)) :=
+      Limits.pullback (stalkBaseChangeStructure f y) (Spec.map (toStalkQuotient y n)) :=
   Stacks.PuncturedSpectrumPicard.baseIdealSubschemeIsoPullback (Y.presheaf.stalk y)
     (stalkMaximalIdeal y ^ n) (stalkBaseChangeStructure f y)
 
@@ -231,7 +231,7 @@ public theorem infinitesimalNeighbourhoodIsoSubscheme_hom_comp_transition (f : X
     {n m : ℕ} (h : n ≤ m) :
     (infinitesimalNeighbourhoodIsoSubscheme f y n).hom ≫ infinitesimalTransition f y h =
       Scheme.IdealSheafData.inclusion
-          (Scheme.IdealSheafData.pow_le_pow_of_le (infinitesimalBaseIdealSheaf f y) h) ≫
+          (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le (infinitesimalBaseIdealSheaf f y) h) ≫
         (infinitesimalNeighbourhoodIsoSubscheme f y m).hom := by
   rw [← cancel_mono (infinitesimalιBaseChange f y m), Category.assoc, Category.assoc,
     infinitesimalTransition_comp_ιBaseChange,

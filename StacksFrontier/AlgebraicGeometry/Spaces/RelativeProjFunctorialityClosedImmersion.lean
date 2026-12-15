@@ -26,10 +26,11 @@ base-change stable property of morphisms of schemes that all the `r_{ψ|_{T,f}}`
   algebraic spaces (Stacks 085H (2)).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RelativeProj (relativeProj)
 open Stacks.AlgebraicGeometry.RelativeProjMapDomain
 open Stacks.AlgebraicGeometry.Tag07ZGMorphism
@@ -199,7 +200,7 @@ theorem presheaf_relativeMapSpaceHom (W : MorphismProperty Scheme.{u})
   let s : T ⟶ dP.fibre T f :=
     (dP.pointEquivOver T f (𝟙 T) ⟨g, by rw [CategoryTheory.Functor.map_id, Category.id_comp]⟩).val
   have hs : yoneda.map s ≫ dP.fibreToSpace T f = g := dP.map_pointEquivOver T f (𝟙 T) ⟨g, _⟩
-  refine ⟨pullback s (hψ.fibreMap hdom T f),
+  refine ⟨Limits.pullback s (hψ.fibreMap hdom T f),
     yoneda.map (pullback.snd s (hψ.fibreMap hdom T f)) ≫ hψ.fibreToDomain hdom T f,
     pullback.fst s (hψ.fibreMap hdom T f), ?_, ?_⟩
   · simpa only [hs] using
@@ -225,3 +226,4 @@ end RelativeProjHomPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

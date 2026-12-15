@@ -65,9 +65,10 @@ equal.
 * [Stacks Project, Tag 0A8I](https://stacks.math.columbia.edu/tag/0A8I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -412,3 +413,4 @@ noncomputable def compositionConstruction : CompositionConstruction X where
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

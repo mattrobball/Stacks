@@ -59,6 +59,7 @@ The Stacks lemma is about the explicit left-hand side `O ⊗_{p, f_p f_*O} f_p G
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory
@@ -79,14 +80,14 @@ identity `f_*O ⟶ f_*O`. -/
 @[ega "0 4.2.1" "more general"]
 noncomputable def pushforwardModules008V {X Y : TopCat.{u}} (f : X ⟶ Y)
     (O : (TopologicalSpace.Opens X)ᵒᵖ ⥤ RingCat.{u}) :
-    Functor (PresheafOfModules.{u} O) (PresheafOfModules.{u} (pushforwardRings f O)) :=
+    CategoryTheory.Functor (PresheafOfModules.{u} O) (PresheafOfModules.{u} (pushforwardRings f O)) :=
   PresheafOfModules.pushforward (S := pushforwardRings f O) (𝟙 _)
 
 /-- The pullback functor `f^* : PMod(f_*O) ⥤ PMod(O)`, the base change of a presheaf of
 `f_*O`-modules along `Opens.map f` tensored up to `O`. -/
 noncomputable def pullbackModules008V {X Y : TopCat.{u}} (f : X ⟶ Y)
     (O : (TopologicalSpace.Opens X)ᵒᵖ ⥤ RingCat.{u}) :
-    Functor (PresheafOfModules.{u} (pushforwardRings f O)) (PresheafOfModules.{u} O) :=
+    CategoryTheory.Functor (PresheafOfModules.{u} (pushforwardRings f O)) (PresheafOfModules.{u} O) :=
   PresheafOfModules.pullback (F := (TopologicalSpace.Opens.map f)) (R := O)
     (S := pushforwardRings f O) (𝟙 _)
 
@@ -111,3 +112,4 @@ noncomputable def main_hom_equiv {X Y : TopCat.{u}} (f : X ⟶ Y)
     ((pullbackModules008V f O).obj G ⟶ F) ≃ (G ⟶ (pushforwardModules008V f O).obj F) :=
   (main_adjunction f O).homEquiv G F
 
+end Stacks

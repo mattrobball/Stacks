@@ -130,7 +130,7 @@ theorem isAffineOpen_chartBaseChangeOpen (hUXaff : IsAffineOpen UX) (hUX : UX �
   have : IsAffine (blowUpChartImage ℐ U (a := a)).toScheme :=
     isAffineOpen_blowUpChartImage ℐ U (a := a)
   have : IsAffine U.val.toScheme := U.property
-  exact isAffineOpen_inf_preimage f (blowUpToBase ℐ) (S₀ := U.val) hUX
+  exact AlgebraicGeometry.isAffineOpen_inf_preimage f (blowUpToBase ℐ) (S₀ := U.val) hUX
     (blowUpChartImage_le_preimage ℐ U (a := a))
 
 /-! ### The section ring of the base change of a chart -/

@@ -54,7 +54,7 @@ The derived categories are the locally small ones,
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -84,13 +84,13 @@ abbrev coreflective (X : Scheme.{u}) : ObjectProperty (DerivedCategory X.Modules
 
 /-- **[Stacks, Tag 0CQR]**: the decomposable objects form a triangulated subcategory. -/
 instance isTriangulated_coreflective (X : Scheme.{u}) : (coreflective X).IsTriangulated :=
-  isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
+  CategoryTheory.ObjectProperty.isTriangulated_extensionProduct_of_le_rightOrthogonal _ _ le_rfl
 
 /-- **[Stacks, Tag 0CQS] for `D_QCoh(𝒪_X) ⊆ D(𝒪_X)`**: the inclusion has a right adjoint if and
 only if every object of `D(𝒪_X)` is decomposable. -/
 theorem coreflective_eq_top_iff (X : Scheme.{u}) :
     coreflective X = ⊤ ↔ (quasiCoherentι X).IsLeftAdjoint :=
-  ((isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
+  ((CategoryTheory.ObjectProperty.isLeftAdjoint_ι_iff_extensionProduct_rightOrthogonal_eq_top_and_isSaturated
     (quasiCoherentProp X)).1).symm
 
 /-! ### Direct image along an open immersion -/

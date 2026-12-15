@@ -66,7 +66,7 @@ section Closure
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)}
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- The closure `Z̄` of `X` in a compactification `X̄` is proper over `k`. -/
 instance isProper_closedSpaceι_comp_toBase :
@@ -89,7 +89,7 @@ theorem topologicalKrullDim_closedSpace_le :
   have : IsLocallyNoetherian (j.closedSpace (𝟙 X)) :=
     LocallyOfFiniteType.isLocallyNoetherian q
   have : CompactSpace (j.closedSpace (𝟙 X)) := QuasiCompact.compactSpace_of_compactSpace q
-  have : IsNoetherian (j.closedSpace (𝟙 X)) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (j.closedSpace (𝟙 X)) := ⟨⟩
   refine Stacks.CurveProjectiveCompletion.topologicalKrullDim_le_of_dense_isOpenImmersion
     k t f q ?_ ?_
   · simp [t, q]

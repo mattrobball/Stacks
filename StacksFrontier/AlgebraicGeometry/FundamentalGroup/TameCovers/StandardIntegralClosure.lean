@@ -30,11 +30,13 @@ localizations of `C` at primes containing `x` are regular.
 
 @[expose] public noncomputable section
 
-open Polynomial IsLocalRing
+namespace Stacks
+open _root_.Polynomial _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.TameCovers
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] {φ : A} {e : ℕ}
 
@@ -202,3 +204,4 @@ theorem isIntegrallyClosedIn_localizationAway [IsNoetherianRing A] [NeZero e]
   exact key _ c hb
 
 end AlgebraicGeometry.TameCovers
+end Stacks

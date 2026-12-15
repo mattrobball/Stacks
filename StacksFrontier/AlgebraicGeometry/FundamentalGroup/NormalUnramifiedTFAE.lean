@@ -82,17 +82,19 @@ elementwise, and acting trivially on the residue field is written as `σ y - y �
 * [Stacks Project, Tag 06DI](https://stacks.math.columbia.edu/tag/06DI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem normal_of_flat_preimmersion
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [Flat f] [IsPreimmersion f]
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsPreimmersion f]
     [IsNormal X] : IsNormal Y := by
   constructor
   · intro y
@@ -104,24 +106,24 @@ private theorem normal_of_flat_preimmersion
       (asIso (f.stalkMap y)).commRingCatIsoToRingEquiv
 
 private theorem integral_of_flat_preimmersion
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [Flat f] [IsPreimmersion f]
-    [IsIntegral X] [Nonempty Y] : IsIntegral Y := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsPreimmersion f]
+    [AlgebraicGeometry.IsIntegral X] [Nonempty Y] : AlgebraicGeometry.IsIntegral Y := by
   have : ∀ y : Y, _root_.IsReduced (Y.presheaf.stalk y) := fun y ↦ by
     have := isIso_stalkMap_of_flat_isPreimmersion f y
     exact isReduced_of_injective (inv (f.stalkMap y)).hom
       (ConcreteCategory.bijective_of_isIso _).1
-  have : IsReduced Y := isReduced_of_isReduced_stalk Y
+  have : AlgebraicGeometry.IsReduced Y := AlgebraicGeometry.isReduced_of_isReduced_stalk Y
   obtain ⟨y⟩ := ‹Nonempty Y›
-  obtain ⟨η, hηy, hη⟩ := Flat.generalizingMap f (genericPoint_specializes (f y))
+  obtain ⟨η, hηy, hη⟩ := AlgebraicGeometry.Flat.generalizingMap f (genericPoint_specializes (f y))
   have hgen : IsGenericPoint η (Set.univ : Set Y) :=
     Set.eq_univ_iff_forall.mpr fun z ↦ specializes_iff_mem_closure.mp <|
       f.isEmbedding.isInducing.specializes_iff.mp (hη ▸ genericPoint_specializes (f z))
   have : IrreducibleSpace Y := (irreducibleSpace_def Y).mpr hgen.isIrreducible
-  exact isIntegral_of_irreducibleSpace_of_isReduced Y
+  exact AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Y
 
 private theorem unramified_respectsIso : MorphismProperty.RespectsIso (@Unramified.{u}) := by
-  let P : MorphismProperty Scheme.{u} := @LocallyOfFiniteType
-  let Q : MorphismProperty Scheme.{u} := @FormallyUnramified
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.LocallyOfFiniteType
+  let Q : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.FormallyUnramified
   have h : (@Unramified.{u}) = P ⊓ Q :=
     MorphismProperty.ext _ _ (fun _ _ f ↦
       AlgebraicGeometry.unramified_iff_locallyOfFiniteType_and_formallyUnramified f)
@@ -131,14 +133,14 @@ private theorem unramified_respectsIso : MorphismProperty.RespectsIso (@Unramifi
 attribute [local instance] unramified_respectsIso
 
 private theorem finite_etale_of_integral_unramified
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsIntegral Y] [IsIntegral X]
-    [IsNormal X] [IsIntegralHom f] [IsDominant f]
-    (hf : Unramified f) : IsFinite f ∧ Etale f := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral X]
+    [IsNormal X] [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.IsDominant f]
+    (hf : Unramified f) : AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Etale f := by
   have hn : Unramified f.fromNormalization := by
     apply (MorphismProperty.cancel_left_of_respectsIso
       (P := @Unramified.{u}) f.toNormalization f.fromNormalization).mp
-    simpa only [Scheme.Hom.toNormalization_fromNormalization] using hf
-  have he : Etale f.fromNormalization :=
+    simpa only [AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization] using hf
+  have he : AlgebraicGeometry.Etale f.fromNormalization :=
     (AlgebraicGeometry.unramified_normalization_iff_etale f).mp hn
   have hfin := (AlgebraicGeometry.etale_normalization_iff_finite_etale f).mp he
   have := hfin.1
@@ -148,31 +150,31 @@ private theorem finite_etale_of_integral_unramified
 
 
 private theorem finite_etale_pullback_stalk_of_unramified
-    {Y X : Scheme.{u}} (f : Y ⟶ X) [IsIntegral Y] [IsIntegral X]
-    [IsNormal X] [IsIntegralHom f] [IsDominant f] (x : X)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsIntegral X]
+    [IsNormal X] [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.IsDominant f] (x : X)
     (hf : Unramified (pullback.snd f (X.fromSpecStalk x))) :
-    IsFinite (pullback.snd f (X.fromSpecStalk x)) ∧
-      Etale (pullback.snd f (X.fromSpecStalk x)) := by
-  have : Surjective f := by
+    AlgebraicGeometry.IsFinite (pullback.snd f (X.fromSpecStalk x)) ∧
+      AlgebraicGeometry.Etale (pullback.snd f (X.fromSpecStalk x)) := by
+  have : AlgebraicGeometry.Surjective f := by
     constructor
     rw [← Set.range_eq_univ]
     exact (f.isClosedMap.isClosed_range).closure_eq.symm.trans
       (dense_iff_closure_eq.mp f.denseRange)
   let g := X.fromSpecStalk x
-  have : Flat g := flat_fromSpecStalk X x
+  have : AlgebraicGeometry.Flat g := flat_fromSpecStalk X x
   let p := pullback.snd f g
-  have : Nonempty (pullback f g : Scheme.{u}) :=
+  have : Nonempty (pullback f g : AlgebraicGeometry.Scheme.{u}) :=
     ⟨(p.surjective (closedPoint (X.presheaf.stalk x))).choose⟩
-  have : IsIntegral (pullback f g) :=
+  have : AlgebraicGeometry.IsIntegral (pullback f g) :=
     integral_of_flat_preimmersion (pullback.fst f g)
-  have : IsIntegral (Spec (X.presheaf.stalk x)) :=
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (X.presheaf.stalk x)) :=
     integral_of_flat_preimmersion g
-  have : IsNormal (Spec (X.presheaf.stalk x)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (X.presheaf.stalk x)) :=
     normal_of_flat_preimmersion g
   exact finite_etale_of_integral_unramified p hf
 
 private theorem exists_rank_of_subsingleton
-    {X : Scheme.{u}} [Nonempty X] [Subsingleton X] (M : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} [Nonempty X] [Subsingleton X] (M : X.Modules)
     [hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
     ∃ d : ℕ,
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M d := by
@@ -205,9 +207,9 @@ private theorem exists_rank_of_subsingleton
 private alias local_rank_iso_of_local_generators := local_rank_iso_of_generators
 
 private lemma scheme_rank_of_sheaf_rank
-    {X : Scheme.{u}} (M : X.Modules) (r : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
-    M.IsFiniteLocallyFreeOfRank r := by
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFreeOfRank M r) := by
   intro x
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r := inferInstance
   obtain ⟨q, hfree, hrank⟩ :=
@@ -225,10 +227,10 @@ private lemma scheme_rank_of_sheaf_rank
   simpa using local_rank_iso_of_local_generators M (q.generators i) r inferInstance ⟨e⟩
 
 private lemma module_rank_of_sheaf_rank_on_spec
-    (R : CommRingCat.{u}) (M : (Spec R).Modules) (r : ℕ)
+    (R : CommRingCat.{u}) (M : (AlgebraicGeometry.Spec R).Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
     Module.IsFiniteLocallyFreeOfRank R
-      ((modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)) r := by
+      ((AlgebraicGeometry.modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)) r := by
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M r
   let : SheafOfModules.IsLocallyFree.{u, u, u} M := by
@@ -242,8 +244,8 @@ private lemma module_rank_of_sheaf_rank_on_spec
     let : q.IsLocallyFreeData := hfree.exists_isLocallyFreeData.choose_spec
     exact q.quasiCoherentData.isQuasicoherent
   let : IsIso M.fromTildeΓ := inferInstance
-  let N := (modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)
-  let e : tilde N ≅ M := asIso M.fromTildeΓ
+  let N := (AlgebraicGeometry.modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)
+  let e : AlgebraicGeometry.tilde N ≅ M := asIso M.fromTildeΓ
   have hM := scheme_rank_of_sheaf_rank M r
   have hN := scheme_rank_transport_iso e.symm r hM
   exact (tilde_isFiniteLocallyFreeOfRank_iff R N r).mp hN
@@ -253,17 +255,17 @@ private alias module_rank_eq_finrank_field :=
   AlgebraicGeometry.GroupoidScheme.finrank_eq_of_isFiniteLocallyFreeOfRank
 
 private theorem finrank_sections_eq_of_rank
-    {k : Type u} [Field k] {Z : Scheme.{u}}
-    (g : Z ⟶ Spec (.of k)) (r : ℕ)
+    {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) (r : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank g r] :
     letI : Algebra k Γ(Z, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.finrank k Γ(Z, ⊤) = r := by
   let : Algebra k Γ(Z, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   let M := Stacks.Morphisms.pushforwardStructureSheaf g
   have hM : Module.IsFiniteLocallyFreeOfRank (CommRingCat.of k)
-      ((modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)) r :=
+      ((AlgebraicGeometry.modulesSpecToSheaf.obj M).presheaf.obj (.op ⊤)) r :=
     module_rank_of_sheaf_rank_on_spec (.of k) M r
   change Module.finrank k Γ(Z, ⊤) = r
   exact module_rank_eq_finrank_field hM
@@ -320,18 +322,18 @@ private lemma moduleFiniteLocallyFree_of_finite_projective (R M : Type u) [CommR
   exact ⟨s, Subtype.val, by simpa using hs, fun f => hloc f f.property⟩
 
 /-- The structure sheaf of a scheme, regarded as a module over itself. -/
-private noncomputable def selfModule (Z : Scheme.{u}) : Z.Modules :=
+private noncomputable def selfModule (Z : AlgebraicGeometry.Scheme.{u}) : Z.Modules :=
   SheafOfModules.unit Z.ringCatSheaf
 
 /-- The canonical comparison from the structure sheaf of the target to the direct image of
 the structure sheaf of the source. -/
-private noncomputable def unitToPushforwardUnit {Y Z : Scheme.{u}} (e : Y ⟶ Z) :
+private noncomputable def unitToPushforwardUnit {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ⟶ Z) :
     selfModule Z ⟶ Stacks.Morphisms.pushforwardStructureSheaf e :=
   SheafOfModules.unitToPushforwardObjUnit e.toRingCatSheafHom
 
-private lemma isIso_unitToPushforwardUnit {Y Z : Scheme.{u}} (e : Y ⟶ Z) [IsIso e] :
+private lemma isIso_unitToPushforwardUnit {Y Z : AlgebraicGeometry.Scheme.{u}} (e : Y ⟶ Z) [IsIso e] :
     IsIso (unitToPushforwardUnit e) := by
-  rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app]
   intro U
   have h : IsIso (e.toRingCatSheafHom.hom.app (Opposite.op U)) := by
     change IsIso ((forget₂ CommRingCat RingCat).map (e.app U))
@@ -340,7 +342,7 @@ private lemma isIso_unitToPushforwardUnit {Y Z : Scheme.{u}} (e : Y ⟶ Z) [IsIs
   infer_instance
 
 /-- Finite local freeness of `f_* 𝒪` is unchanged by precomposing `f` with an isomorphism. -/
-private lemma sheafFiniteLocallyFree_comp_isIso {Y Y' Z : Scheme.{u}} (e : Y ⟶ Y') [IsIso e]
+private lemma sheafFiniteLocallyFree_comp_isIso {Y Y' Z : AlgebraicGeometry.Scheme.{u}} (e : Y ⟶ Y') [IsIso e]
     (g : Y' ⟶ Z)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.Morphisms.pushforwardStructureSheaf g)] :
@@ -349,20 +351,20 @@ private lemma sheafFiniteLocallyFree_comp_isIso {Y Y' Z : Scheme.{u}} (e : Y ⟶
   let eu : selfModule Y' ≅ Stacks.Morphisms.pushforwardStructureSheaf e :=
     @asIso _ _ _ _ (unitToPushforwardUnit e) (isIso_unitToPushforwardUnit e)
   let e₂ : Stacks.Morphisms.pushforwardStructureSheaf g ≅
-      (Scheme.Modules.pushforward g).obj (Stacks.Morphisms.pushforwardStructureSheaf e) :=
-    (Scheme.Modules.pushforward g).mapIso eu
-  let e₁ : (Scheme.Modules.pushforward g).obj (Stacks.Morphisms.pushforwardStructureSheaf e) ≅
+      (AlgebraicGeometry.Scheme.Modules.pushforward g).obj (Stacks.Morphisms.pushforwardStructureSheaf e) :=
+    (AlgebraicGeometry.Scheme.Modules.pushforward g).mapIso eu
+  let e₁ : (AlgebraicGeometry.Scheme.Modules.pushforward g).obj (Stacks.Morphisms.pushforwardStructureSheaf e) ≅
       Stacks.Morphisms.pushforwardStructureSheaf (e ≫ g) :=
-    (Scheme.Modules.pushforwardComp e g).app (SheafOfModules.unit Y.ringCatSheaf)
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp e g).app (SheafOfModules.unit Y.ringCatSheaf)
   exact finiteLocallyFree_of_iso.{u} (e₂ ≪≫ e₁)
 
 /-- The direct image of the structure sheaf along `Spec` of a ring map is the sheaf
 associated with the target ring, restricted along that map. -/
 private noncomputable def specMap_pushforward_iso
     (R S : CommRingCat.{u}) (φ : R ⟶ S) :
-    Stacks.Morphisms.pushforwardStructureSheaf (Spec.map φ) ≅
-      tilde ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S)) :=
-  (Scheme.Modules.pushforward (Spec.map φ)).mapIso (tildeSelf (R := S)).symm ≪≫
+    Stacks.Morphisms.pushforwardStructureSheaf (AlgebraicGeometry.Spec.map φ) ≅
+      AlgebraicGeometry.tilde ((ModuleCat.restrictScalars φ.hom).obj (ModuleCat.of S S)) :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map φ)).mapIso (AlgebraicGeometry.tildeSelf (R := S)).symm ≪≫
     (AlgebraicGeometry.pushforwardTildeIso R S φ).app
       (ModuleCat.of S S)
 
@@ -372,7 +374,7 @@ private lemma sheafFiniteLocallyFree_specMap (R S : CommRingCat.{u}) (φ : R ⟶
     (hfin : letI := φ.hom.toAlgebra; Module.Finite R S)
     (hproj : letI := φ.hom.toAlgebra; Module.Projective R S) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Stacks.Morphisms.pushforwardStructureSheaf (Spec.map φ)) := by
+      (Stacks.Morphisms.pushforwardStructureSheaf (AlgebraicGeometry.Spec.map φ)) := by
   algebraize [φ.hom]
   let : Module.Finite R S := hfin
   let : Module.Projective R S := hproj
@@ -386,38 +388,38 @@ private lemma sheafFiniteLocallyFree_specMap (R S : CommRingCat.{u}) (φ : R ⟶
 /-- For a finite morphism to the spectrum of a field, the direct image of the structure
 sheaf is finite locally free. -/
 private theorem sheafFiniteLocallyFree_of_finite_over_field
-    {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k)) [IsFinite f] :
+    {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite f] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.Morphisms.pushforwardStructureSheaf f) := by
-  have : IsAffineHom f := inferInstance
-  have : IsAffine Y := isAffine_of_isAffineHom f
-  set φ : CommRingCat.of k ⟶ Γ(Y, ⊤) := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop with hφ
-  have hfe : f = Y.toSpecΓ ≫ Spec.map φ := by
-    rw [hφ, Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality,
-      Category.assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
-  have hIF : IsFinite (Y.toSpecΓ ≫ Spec.map φ) := hfe ▸ (inferInstance : IsFinite f)
-  have : MorphismProperty.RespectsIso (@IsFinite : MorphismProperty Scheme.{u}) :=
+  have : AlgebraicGeometry.IsAffineHom f := inferInstance
+  have : AlgebraicGeometry.IsAffine Y := AlgebraicGeometry.isAffine_of_isAffineHom f
+  set φ : CommRingCat.of k ⟶ Γ(Y, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop with hφ
+  have hfe : f = Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ := by
+    rw [hφ, AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality,
+      Category.assoc, AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  have hIF : AlgebraicGeometry.IsFinite (Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ) := hfe ▸ (inferInstance : AlgebraicGeometry.IsFinite f)
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : IsFinite (Spec.map φ) :=
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map φ) :=
     (MorphismProperty.cancel_left_of_respectsIso
-      (@IsFinite : MorphismProperty Scheme.{u}) Y.toSpecΓ (Spec.map φ)).mp hIF
+      (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) Y.toSpecΓ (AlgebraicGeometry.Spec.map φ)).mp hIF
   let : Field ↥(CommRingCat.of k) := inferInstanceAs (Field k)
   let : Algebra ↥(CommRingCat.of k) ↥Γ(Y, ⊤) := φ.hom.toAlgebra
   have hfin : Module.Finite ↥(CommRingCat.of k) ↥Γ(Y, ⊤) :=
-    (IsFinite.SpecMap_iff φ).mp inferInstance
+    (AlgebraicGeometry.IsFinite.SpecMap_iff φ).mp inferInstance
   have hproj : Module.Projective ↥(CommRingCat.of k) ↥Γ(Y, ⊤) :=
     Module.Projective.of_free
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
-      (Stacks.Morphisms.pushforwardStructureSheaf (Spec.map φ)) :=
+      (Stacks.Morphisms.pushforwardStructureSheaf (AlgebraicGeometry.Spec.map φ)) :=
     sheafFiniteLocallyFree_specMap _ _ φ hfin hproj
   rw [hfe]
-  exact sheafFiniteLocallyFree_comp_isIso Y.toSpecΓ (Spec.map φ)
+  exact sheafFiniteLocallyFree_comp_isIso Y.toSpecΓ (AlgebraicGeometry.Spec.map φ)
 
 end FiniteLocallyFreeOverField
 
 private theorem exists_rank_of_finite_etale_over_field
-    {k : Type u} [Field k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-    [IsFinite f] [Etale f] :
+    {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f] :
     ∃ d : ℕ, Stacks.Morphisms.IsFiniteLocallyFreeOfRank f d := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.Morphisms.pushforwardStructureSheaf f) :=
@@ -469,26 +471,26 @@ private theorem algHom_eq_of_unramified_of_sub_mem
   exact (sub_eq_zero.mp ((mul_eq_zero.mp ha).resolve_right hne)).symm
 
 private theorem functionFieldMap_closedPoint
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
       X.fromSpecStalk (genericPoint X)) : i (closedPoint L) = genericPoint X := by
   rw [hi]
   change X.fromSpecStalk (genericPoint X)
-    (Spec.map (CommRingCat.ofHom (algebraMap X.functionField L))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L))
       (closedPoint L)) = genericPoint X
-  have heq : Spec.map (CommRingCat.ofHom (algebraMap X.functionField L))
+  have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L))
       (closedPoint L) = closedPoint (X.presheaf.stalk (genericPoint X)) :=
     Subsingleton.elim _ _
-  rw [heq, Scheme.fromSpecStalk_closedPoint]
+  rw [heq, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 /-- The closed point of `Spec L` maps into every nonempty open of `X`. -/
 private theorem functionFieldMap_closedPoint_mem
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
       X.fromSpecStalk (genericPoint X))
     (U : X.Opens) [Nonempty U] : i (closedPoint L) ∈ U := by
   rw [functionFieldMap_closedPoint X L i hi]
@@ -498,50 +500,50 @@ private theorem functionFieldMap_closedPoint_mem
 
 /-- On sections over `U`, `i` is the map `Γ(X, U) ⟶ K` followed by `K ⟶ L`. -/
 private theorem app_comp_functionFieldMap
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
       X.fromSpecStalk (genericPoint X))
     (U : X.Opens) [Nonempty U] (hx : i (closedPoint L) ∈ U) :
-    i.app U ≫ ((Spec (.of L)).presheaf.mapIso
-        (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem i hx).symm).op ≪≫
-          Scheme.ΓSpecIso (.of L)).hom =
+    i.app U ≫ ((AlgebraicGeometry.Spec (.of L)).presheaf.mapIso
+        (eqToIso (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem i hx).symm).op ≪≫
+          AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom =
       X.germToFunctionField U ≫ CommRingCat.ofHom (algebraMap X.functionField L) := by
-  rw [← Scheme.germ_stalkClosedPointTo i U hx]
+  rw [← AlgebraicGeometry.Scheme.germ_stalkClosedPointTo i U hx]
   subst hi
-  exact Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk _ U hx
+  exact AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk _ U hx
 
 private noncomputable def functionFieldMapSectionsEquiv
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
       X.fromSpecStalk (genericPoint X))
     (U : X.Opens) [Nonempty U] :
     letI : Algebra Γ(X, U) L :=
       ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
-    letI : Algebra Γ(X, U) Γ(Spec (.of L), i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
-    Γ(Spec (.of L), i ⁻¹ᵁ U) ≃ₐ[Γ(X, U)] L := by
+    letI : Algebra Γ(X, U) Γ(AlgebraicGeometry.Spec (.of L), i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
+    Γ(AlgebraicGeometry.Spec (.of L), i ⁻¹ᵁ U) ≃ₐ[Γ(X, U)] L := by
   letI : Algebra Γ(X, U) L :=
     ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
-  letI : Algebra Γ(X, U) Γ(Spec (.of L), i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
+  letI : Algebra Γ(X, U) Γ(AlgebraicGeometry.Spec (.of L), i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
   have hx := functionFieldMap_closedPoint_mem X L i hi U
-  let e := (Spec (.of L)).presheaf.mapIso
-    (eqToIso (Scheme.preimage_eq_top_of_closedPoint_mem i hx).symm).op ≪≫
-      Scheme.ΓSpecIso (.of L)
+  let e := (AlgebraicGeometry.Spec (.of L)).presheaf.mapIso
+    (eqToIso (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem i hx).symm).op ≪≫
+      AlgebraicGeometry.Scheme.ΓSpecIso (.of L)
   refine AlgEquiv.ofCommutes e.commRingCatIsoToRingEquiv ?_
   intro a
   exact ConcreteCategory.congr_hom (app_comp_functionFieldMap X L i hi U hx) a
 
 private noncomputable def normalizationSectionsEquiv
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
       X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i]
-    (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] :
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U] :
     letI : Algebra Γ(X, U) L :=
       ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
     letI : Algebra Γ(X, U) Γ(i.normalization, i.fromNormalization ⁻¹ᵁ U) :=
@@ -551,7 +553,7 @@ private noncomputable def normalizationSectionsEquiv
   letI : Algebra Γ(X, U) L :=
     ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
   let A := Γ(X, U)
-  let S := Γ(Spec (.of L), i ⁻¹ᵁ U)
+  let S := Γ(AlgebraicGeometry.Spec (.of L), i ⁻¹ᵁ U)
   let N := Γ(i.normalization, i.fromNormalization ⁻¹ᵁ U)
   letI : Algebra A S := (i.app U).hom.toAlgebra
   letI : Algebra A N := (i.fromNormalization.app U).hom.toAlgebra
@@ -691,20 +693,20 @@ private theorem integralClosure_etale_of_trivialInertia
 /-- The base change of `f` along `h ≫ g` is unramified iff the base change along `h` of the
 base change of `f` along `g` is. -/
 private theorem unramified_snd_comp_iff
-    {Y X S T : Scheme.{u}} (f : Y ⟶ X) (g : S ⟶ X) (h : T ⟶ S) :
+    {Y X S T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : S ⟶ X) (h : T ⟶ S) :
     Unramified (pullback.snd f (h ≫ g)) ↔ Unramified (pullback.snd (pullback.snd f g) h) := by
   rw [← pullbackLeftPullbackSndIso_hom_snd f g h]
   exact (MorphismProperty.cancel_left_of_respectsIso (@Unramified.{u}) _ _).symm
 
 private theorem unramified_pullback_of_pullback_comp
-    {Y X S T : Scheme.{u}} (f : Y ⟶ X) (g : S ⟶ X) (h : T ⟶ S)
-    [Flat h] [Surjective h] [QuasiCompact h]
+    {Y X S T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : S ⟶ X) (h : T ⟶ S)
+    [AlgebraicGeometry.Flat h] [AlgebraicGeometry.Surjective h] [AlgebraicGeometry.QuasiCompact h]
     (hh : Unramified (pullback.snd f (h ≫ g))) :
     Unramified (pullback.snd f g) := by
-  let P : MorphismProperty Scheme.{u} := @Unramified
+  let P : MorphismProperty AlgebraicGeometry.Scheme.{u} := @Unramified
   have hn : P (pullback.snd (pullback.snd f g) h) := (unramified_snd_comp_iff f g h).mp hh
   apply MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-    (P := P) (K := Scheme.fpqcPrecoverage)
+    (P := P) (K := AlgebraicGeometry.Scheme.fpqcPrecoverage)
     (f := pullback.snd f g) h.singleton_mem_fpqcPrecoverage
   intro Z k _ hk
   cases hk
@@ -715,21 +717,21 @@ private theorem exists_isHenselization_of_sepClosure
     (ksep : Type u) [Field ksep] [Algebra (ResidueField A) ksep]
     [IsSepClosure (ResidueField A) ksep] :
     ∃ (B : Type u) (_ : CommRing B) (_ : IsLocalRing B) (_ : Algebra A B),
-      IsHenselization A ksep B := by
+      Stacks.IsLocalRing.IsHenselization A ksep B := by
   have hA : (CommAlgCat.etale A).ind (CommAlgCat.of A A) :=
     (CommAlgCat.etale A).le_ind _ inferInstance
   have hres : Function.Surjective (ResidueField.map (algebraMap A A)) := by
     simpa using (Function.surjective_id :
       Function.Surjective (id : ResidueField A → ResidueField A))
   obtain ⟨B, hRing, hLocal, hAlg, hAlg', hTower, hLocalHom, hHens,
-    hSep, hInd, hMax, hCompat⟩ := exists_strictHenselization A A hA hres ksep
+    hSep, hInd, hMax, hCompat⟩ := Stacks.IsLocalRing.exists_strictHenselization A A hA hres ksep
   let := hRing
   let := hLocal
   let := hAlg
-  exact ⟨B, hRing, hLocal, hAlg, IsHenselization.of_ind_etale hHens hInd hCompat⟩
+  exact ⟨B, hRing, hLocal, hAlg, Stacks.IsLocalRing.IsHenselization.of_ind_etale hHens hInd hCompat⟩
 
 private theorem unramified_pullback_comp
-    {Y X S T : Scheme.{u}} (f : Y ⟶ X) (g : S ⟶ X) (h : T ⟶ S)
+    {Y X S T : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : S ⟶ X) (h : T ⟶ S)
     (hh : Unramified (pullback.snd f g)) :
     Unramified (pullback.snd f (h ≫ g)) :=
   (unramified_snd_comp_iff f g h).mpr
@@ -737,12 +739,12 @@ private theorem unramified_pullback_comp
       (IsPullback.of_hasPullback (pullback.snd f g) h) hh)
 
 private theorem isDominant_functionFieldMap
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
-      X.fromSpecStalk (genericPoint X)) : IsDominant i := by
-  rw [isDominant_iff, denseRange_iff_closure_range]
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
+      X.fromSpecStalk (genericPoint X)) : AlgebraicGeometry.IsDominant i := by
+  rw [AlgebraicGeometry.isDominant_iff, denseRange_iff_closure_range]
   apply top_unique
   calc
     (Set.univ : Set X) = closure {genericPoint X} :=
@@ -754,41 +756,41 @@ private theorem isDominant_functionFieldMap
 
 /-- The global sections of a finite scheme over a field form a finite-dimensional algebra. -/
 private theorem finite_sections_of_isFinite
-    {k : Type u} [Field k] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k)) [IsFinite g] :
+    {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite g] :
     letI : Algebra k Γ(Z, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     Module.Finite k Γ(Z, ⊤) := by
   let : Algebra k Γ(Z, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
   rw [← RingHom.finite_algebraMap]
   exact RingHom.Finite.comp g.finite_appTop
     (.of_surjective _ (ConcreteCategory.bijective_of_isIso
-      (Scheme.ΓSpecIso (.of k)).inv).surjective)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).surjective)
 
 private theorem finrank_eq_finrank_sections
-    {k : Type u} [Field k] {Z : Scheme.{u}} (g : Z ⟶ Spec (.of k))
-    [IsFinite g] [Flat g] (z : ↥(Spec (.of k))) :
+    {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsFinite g] [AlgebraicGeometry.Flat g] (z : ↥(AlgebraicGeometry.Spec (.of k))) :
     letI : Algebra k Γ(Z, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
     g.finrank z = Module.finrank k Γ(Z, ⊤) := by
   let : Algebra k Γ(Z, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
-  have : IsAffine Z := isAffine_of_isAffineHom g
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop).hom.toAlgebra
+  have : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom g
   have : Module.Finite k Γ(Z, ⊤) := finite_sections_of_isFinite g
   have hg : Z.isoSpec.hom ≫
-      Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) = g := by
-    rw [Spec.map_comp, ← Category.assoc, Scheme.isoSpec_hom_naturality]
+      AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) = g := by
+    rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
     simp
-  have halg : ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) =
+  have halg : ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ g.appTop) =
       CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)) := by
     simp [RingHom.algebraMap_toAlgebra]
   have : Module.Flat k Γ(Z, ⊤) := Module.Flat.of_free
-  have : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) :=
-    (IsFinite.SpecMap_iff _).mpr (by simpa [RingHom.finite_algebraMap])
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) :=
-    (Flat.SpecMap_iff).mpr (by simpa [RingHom.flat_algebraMap_iff])
-  conv_lhs => rw [← hg, halg, Scheme.Hom.finrank_comp_left_of_isIso]
-  refine (Scheme.Hom.finrank_SpecMap_algebraMap k Γ(Z, ⊤) z).trans ?_
+  have : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr (by simpa [RingHom.finite_algebraMap])
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(Z, ⊤)))) :=
+    (AlgebraicGeometry.Flat.SpecMap_iff).mpr (by simpa [RingHom.flat_algebraMap_iff])
+  conv_lhs => rw [← hg, halg, AlgebraicGeometry.Scheme.Hom.finrank_comp_left_of_isIso]
+  refine (AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_algebraMap k Γ(Z, ⊤) z).trans ?_
   have h4 := congrFun (Module.rankAtStalk_eq_finrank_of_free (R := k) (M := Γ(Z, ⊤))) z
   simpa only [Pi.natCast_def, Pi.natCast_apply, Nat.cast_id] using h4
 
@@ -809,31 +811,31 @@ private theorem finrank_eq_of_surjective_algHom
 /-- The section of the generic fibre of the relative normalization coming from
 `Spec L` itself. -/
 private noncomputable def genericFiberSection
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap X.functionField L)) ≫ X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i] :
-    Spec (.of L) ⟶
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i] :
+    AlgebraicGeometry.Spec (.of L) ⟶
       pullback i.fromNormalization (X.fromSpecStalk (genericPoint ↥X)) :=
   pullback.lift i.toNormalization
-    (Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)))
-    (by rw [Scheme.Hom.toNormalization_fromNormalization]; exact hi)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)))
+    (by rw [AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization]; exact hi)
 
 private theorem finrank_sections_genericFiber
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (L : Type u) [Field L] [Algebra X.functionField L]
     [FiniteDimensional X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap X.functionField L)) ≫ X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i]
-    [IsFinite (pullback.snd i.fromNormalization
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i]
+    [AlgebraicGeometry.IsFinite (pullback.snd i.fromNormalization
       (X.fromSpecStalk (genericPoint ↥X)))] :
     letI : Algebra ↑X.functionField
         Γ(pullback i.fromNormalization (X.fromSpecStalk (genericPoint ↥X)), ⊤) :=
-      ((Scheme.ΓSpecIso (.of ↑X.functionField)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of ↑X.functionField)).inv ≫
         (pullback.snd i.fromNormalization
           (X.fromSpecStalk (genericPoint ↥X))).appTop).hom.toAlgebra
     Module.finrank ↑X.functionField
@@ -841,15 +843,15 @@ private theorem finrank_sections_genericFiber
       Module.finrank ↑X.functionField L := by
   let : Algebra ↑X.functionField
       Γ(pullback i.fromNormalization (X.fromSpecStalk (genericPoint ↥X)), ⊤) :=
-    ((Scheme.ΓSpecIso (.of ↑X.functionField)).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of ↑X.functionField)).inv ≫
       (pullback.snd i.fromNormalization
         (X.fromSpecStalk (genericPoint ↥X))).appTop).hom.toAlgebra
-  have : Flat (X.fromSpecStalk (genericPoint ↥X)) :=
+  have : AlgebraicGeometry.Flat (X.fromSpecStalk (genericPoint ↥X)) :=
     flat_fromSpecStalk X (genericPoint ↥X)
   set w := genericFiberSection X L i hi with hw
   have : Nonempty ↥(pullback i.fromNormalization
       (X.fromSpecStalk (genericPoint ↥X))) := ⟨w (closedPoint L)⟩
-  have : IsIntegral (pullback i.fromNormalization
+  have : AlgebraicGeometry.IsIntegral (pullback i.fromNormalization
       (X.fromSpecStalk (genericPoint ↥X))) :=
     integral_of_flat_preimmersion
       (pullback.fst i.fromNormalization (X.fromSpecStalk (genericPoint ↥X)))
@@ -858,27 +860,27 @@ private theorem finrank_sections_genericFiber
     finite_sections_of_isFinite
       (pullback.snd i.fromNormalization (X.fromSpecStalk (genericPoint ↥X)))
   have hcomm : ∀ a : ↑X.functionField,
-      (Scheme.ΓSpecIso (.of L)).hom (w.appTop
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom (w.appTop
           (algebraMap ↑X.functionField
             Γ(pullback i.fromNormalization
               (X.fromSpecStalk (genericPoint ↥X)), ⊤) a)) = algebraMap _ L a := by
     intro a
-    have h1 : (Scheme.ΓSpecIso (.of ↑X.functionField)).inv ≫
+    have h1 : (AlgebraicGeometry.Scheme.ΓSpecIso (.of ↑X.functionField)).inv ≫
         ((pullback.snd i.fromNormalization
           (X.fromSpecStalk (genericPoint ↥X))).appTop ≫ w.appTop) ≫
-          (Scheme.ΓSpecIso (.of L)).hom =
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom =
         CommRingCat.ofHom (algebraMap ↑X.functionField L) := by
-      rw [← Scheme.Hom.comp_appTop, hw,
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hw,
         show genericFiberSection X L i hi ≫ pullback.snd i.fromNormalization
           (X.fromSpecStalk (genericPoint ↥X)) =
-          Spec.map (CommRingCat.ofHom (algebraMap ↑X.functionField L)) from
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↑X.functionField L)) from
           pullback.lift_snd _ _ _,
-        ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality]
+        ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality]
       simp
     simpa [RingHom.algebraMap_toAlgebra] using ConcreteCategory.congr_hom h1 a
   let ψ : Γ(pullback i.fromNormalization (X.fromSpecStalk (genericPoint ↥X)), ⊤)
       →ₐ[↑X.functionField] L :=
-    { __ := ((Scheme.ΓSpecIso (.of L)).hom.hom.comp (w.appTop).hom)
+    { __ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom.hom.comp (w.appTop).hom)
       commutes' := hcomm }
   refine finrank_eq_of_surjective_algHom ψ ?_
   obtain ⟨_, ⟨U, hU, rfl⟩, hηU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
@@ -888,16 +890,16 @@ private theorem finrank_sections_genericFiber
     ((algebraMap ↑X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
   let : IsScalarTower Γ(X, U) ↑X.functionField L := .of_algebraMap_eq' rfl
   have : IsFractionRing Γ(X, U) ↑X.functionField :=
-    functionField_isFractionRing_of_isAffineOpen X U hU
-  let : Algebra Γ(X, U) Γ(Spec (.of L), i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
-  have hitop : i ⁻¹ᵁ U = ⊤ := Scheme.preimage_eq_top_of_closedPoint_mem i
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
+  let : Algebra Γ(X, U) Γ(AlgebraicGeometry.Spec (.of L), i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
+  have hitop : i ⁻¹ᵁ U = ⊤ := AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem i
     (functionFieldMap_closedPoint_mem X L i hi U)
   have hg₀top : (X.fromSpecStalk (genericPoint ↥X)) ⁻¹ᵁ U = ⊤ :=
-    Scheme.preimage_eq_top_of_closedPoint_mem _
-      (by rw [Scheme.fromSpecStalk_closedPoint]; exact hηU)
+    AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem _
+      (by rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]; exact hηU)
   have hQtop : (pullback.fst i.fromNormalization
       (X.fromSpecStalk (genericPoint ↥X))) ⁻¹ᵁ (i.fromNormalization ⁻¹ᵁ U) = ⊤ := by
-    rw [← Scheme.Hom.comp_preimage, pullback.condition, Scheme.Hom.comp_preimage, hg₀top]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_preimage, hg₀top]
     simp
   have e₁ : (⊤ : (pullback i.fromNormalization
       (X.fromSpecStalk (genericPoint ↥X))).Opens) ≤
@@ -918,19 +920,19 @@ private theorem finrank_sections_genericFiber
       IsIntegral.map e_U.symm.toAlgHom c.property
     let n := (i.normalizationObjIso hU).inv
       (⟨e_U.symm (algebraMap (integralClosure Γ(X, U) L) L c), hcint⟩ :
-        integralClosure Γ(X, U) Γ(Spec (.of L), i ⁻¹ᵁ U))
+        integralClosure Γ(X, U) Γ(AlgebraicGeometry.Spec (.of L), i ⁻¹ᵁ U))
     refine ⟨(pullback.fst i.fromNormalization
       (X.fromSpecStalk (genericPoint ↥X))).appLE (i.fromNormalization ⁻¹ᵁ U) ⊤ e₁ n, ?_⟩
     have hval : i.toNormalization.appLE (i.fromNormalization ⁻¹ᵁ U) (i ⁻¹ᵁ U)
-        (by simp [← Scheme.Hom.comp_preimage]) n =
+        (by simp [← AlgebraicGeometry.Scheme.Hom.comp_preimage]) n =
         e_U.symm (algebraMap (integralClosure Γ(X, U) L) L c) := by
       have := ConcreteCategory.congr_hom
-        (Scheme.Hom.normalizationObjIso_hom_val i hU).symm n
+        (AlgebraicGeometry.Scheme.Hom.normalizationObjIso_hom_val i hU).symm n
       simpa [n] using this
     have hlift : w ≫ pullback.fst i.fromNormalization
         (X.fromSpecStalk (genericPoint ↥X)) = i.toNormalization := by
       rw [hw]; exact pullback.lift_fst _ _ _
-    have hmorgen : ∀ (u : Spec (.of L) ⟶ i.normalization)
+    have hmorgen : ∀ (u : AlgebraicGeometry.Spec (.of L) ⟶ i.normalization)
         (_ : u = w ≫ pullback.fst i.fromNormalization
           (X.fromSpecStalk (genericPoint ↥X)))
         (h : (i ⁻¹ᵁ U) ≤ u ⁻¹ᵁ (i.fromNormalization ⁻¹ᵁ U)),
@@ -940,17 +942,17 @@ private theorem finrank_sections_genericFiber
             (i.fromNormalization ⁻¹ᵁ U) ⊤ e₁ ≫ w.appLE ⊤ (i ⁻¹ᵁ U) le_top := by
       intro u hu h
       subst hu
-      exact (Scheme.Hom.appLE_comp_appLE w (pullback.fst i.fromNormalization
+      exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE w (pullback.fst i.fromNormalization
         (X.fromSpecStalk (genericPoint ↥X))) (i.fromNormalization ⁻¹ᵁ U) ⊤
         (i ⁻¹ᵁ U) e₁ le_top).symm
     have hpsi : ∀ t, e_U (w.appLE ⊤ (i ⁻¹ᵁ U) le_top t) = ψ t := by
       intro t
-      change (Scheme.ΓSpecIso (.of L)).hom
-          ((Spec (.of L)).presheaf.map (eqToHom
-            (Scheme.preimage_eq_top_of_closedPoint_mem i
+      change (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom
+          ((AlgebraicGeometry.Spec (.of L)).presheaf.map (eqToHom
+            (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem i
               (functionFieldMap_closedPoint_mem X L i hi U)).symm).op
             (w.appLE ⊤ (i ⁻¹ᵁ U) le_top t)) = ψ t
-      simp only [Scheme.Hom.appLE, ← CommRingCat.comp_apply,
+      simp only [AlgebraicGeometry.Scheme.Hom.appLE, ← CommRingCat.comp_apply,
         Category.assoc, ← Functor.map_comp]
       rfl
     have hchain : w.appLE ⊤ (i ⁻¹ᵁ U) le_top
@@ -997,18 +999,18 @@ private theorem finrank_sections_genericFiber
     _ = y := by rw [h5, mul_one]
 
 private theorem finrank_genericFiber
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (L : Type u) [Field L] [Algebra X.functionField L]
     [FiniteDimensional X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap X.functionField L)) ≫ X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i]
-    (g₀ : Spec (X.presheaf.stalk (genericPoint ↥X)) ⟶ X)
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i]
+    (g₀ : AlgebraicGeometry.Spec (X.presheaf.stalk (genericPoint ↥X)) ⟶ X)
     (hg₀ : g₀ = X.fromSpecStalk (genericPoint ↥X))
-    [IsFinite (pullback.snd i.fromNormalization g₀)]
-    [Flat (pullback.snd i.fromNormalization g₀)]
-    (z : ↥(Spec (X.presheaf.stalk (genericPoint ↥X)))) :
+    [AlgebraicGeometry.IsFinite (pullback.snd i.fromNormalization g₀)]
+    [AlgebraicGeometry.Flat (pullback.snd i.fromNormalization g₀)]
+    (z : ↥(AlgebraicGeometry.Spec (X.presheaf.stalk (genericPoint ↥X)))) :
     (pullback.snd i.fromNormalization g₀).finrank z =
       Module.finrank X.functionField L := by
   subst hg₀
@@ -1018,23 +1020,23 @@ private theorem finrank_genericFiber
 
 /-- A jointly surjective family of étale morphisms is an fpqc covering. -/
 private theorem ofArrows_mem_fpqcPrecoverage_of_etale
-    {X : Scheme.{u}} {ι : Type u} {U : ι → Scheme.{u}} (g : ∀ i, U i ⟶ X)
-    (hg : ∀ i, Etale (g i)) (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (g i).base) :
-    Presieve.ofArrows U g ∈ Scheme.fpqcPrecoverage X := by
-  apply Scheme.fppfPrecoverage_le_fpqcPrecoverage
+    {X : AlgebraicGeometry.Scheme.{u}} {ι : Type u} {U : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, U i ⟶ X)
+    (hg : ∀ i, AlgebraicGeometry.Etale (g i)) (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (g i).base) :
+    Presieve.ofArrows U g ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X := by
+  apply AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   change Presieve.ofArrows U g ∈
-    Scheme.precoverage (@Flat.{u} ⊓ @LocallyOfFinitePresentation.{u}) X
-  rw [Scheme.ofArrows_mem_precoverage_iff]
+    AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u}) X
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨hsurj, fun i ↦ ?_⟩
   have := hg i
   exact ⟨inferInstance, inferInstance⟩
 
 /-- Being étale may be checked after an étale base change covering the target. -/
 private theorem etale_of_etale_cover
-    {Y X : Scheme.{u}} (f : Y ⟶ X) {ι : Type u} {U : ι → Scheme.{u}} (g : ∀ i, U i ⟶ X)
-    (hg : ∀ i, Etale (g i)) (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (g i).base)
-    (h : ∀ i, Etale (pullback.snd f (g i))) :
-    Etale f := by
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {ι : Type u} {U : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, U i ⟶ X)
+    (hg : ∀ i, AlgebraicGeometry.Etale (g i)) (hsurj : ∀ x : X, ∃ i, x ∈ Set.range (g i).base)
+    (h : ∀ i, AlgebraicGeometry.Etale (pullback.snd f (g i))) :
+    AlgebraicGeometry.Etale f := by
   refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
     (ofArrows_mem_fpqcPrecoverage_of_etale g hg hsurj) ?_
   rintro V g' _ ⟨i⟩
@@ -1043,50 +1045,50 @@ private theorem etale_of_etale_cover
 /-- The base change of the normalization along a smooth morphism is étale as soon as the
 normalization of the base change is. -/
 private theorem etale_pullback_fromNormalization
-    {Z X U : Scheme.{u}} (f : Z ⟶ X) [QuasiCompact f] [QuasiSeparated f]
-    (g : U ⟶ X) [Smooth g]
-    (h : Etale (pullback.snd f g).fromNormalization) :
-    Etale (pullback.snd f.fromNormalization g) := by
-  have : MorphismProperty.RespectsIso (@Etale.{u}) :=
+    {Z X U : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ X) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (g : U ⟶ X) [AlgebraicGeometry.Smooth g]
+    (h : AlgebraicGeometry.Etale (pullback.snd f g).fromNormalization) :
+    AlgebraicGeometry.Etale (pullback.snd f.fromNormalization g) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  refine (MorphismProperty.cancel_left_of_respectsIso (P := @Etale.{u})
+  refine (MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.Etale.{u})
     (f.normalizationPullback g) (pullback.snd f.fromNormalization g)).mp ?_
-  rw [Scheme.Hom.normalizationPullback_snd]
+  rw [AlgebraicGeometry.Scheme.Hom.normalizationPullback_snd]
   exact h
 
 /-- A morphism from an affine scheme whose image lies in an affine open `W` factors through the
 open immersion `Spec Γ(Y, W) ⟶ Y` as `Spec` of a ring map. -/
-private theorem eq_SpecMap_fromSpec {Y : Scheme.{u}} {W : Y.Opens} (hW : IsAffineOpen W)
-    {A : CommRingCat.{u}} (f : Spec A ⟶ Y) (hf : f ⁻¹ᵁ W = ⊤) :
-    f = Spec.map (f.appLE W ⊤ hf.ge ≫ (Scheme.ΓSpecIso A).hom) ≫ hW.fromSpec := by
-  have key := hW.SpecMap_appLE_fromSpec f (isAffineOpen_top (Spec A)) hf.ge
-  rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv] at key
-  rw [Spec.map_comp, Category.assoc, key, ← Spec.map_comp_assoc, Iso.inv_hom_id,
-    Spec.map_id, Category.id_comp]
+private theorem eq_SpecMap_fromSpec {Y : AlgebraicGeometry.Scheme.{u}} {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W)
+    {A : CommRingCat.{u}} (f : AlgebraicGeometry.Spec A ⟶ Y) (hf : f ⁻¹ᵁ W = ⊤) :
+    f = AlgebraicGeometry.Spec.map (f.appLE W ⊤ hf.ge ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom) ≫ hW.fromSpec := by
+  have key := hW.SpecMap_appLE_fromSpec f (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec A)) hf.ge
+  rw [AlgebraicGeometry.IsAffineOpen.fromSpec_top, AlgebraicGeometry.Scheme.isoSpec_Spec_inv] at key
+  rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, key, ← AlgebraicGeometry.Spec.map_comp_assoc, Iso.inv_hom_id,
+    AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- On a nonempty affine open `U` the canonical morphism `Spec L ⟶ X` through the generic point
 is `Spec` of the algebra map `Γ(X, U) ⟶ L`, followed by the open immersion
 `Spec Γ(X, U) ⟶ X`. -/
 private theorem functionFieldMap_eq_SpecMap_fromSpec
-    (X : Scheme.{u}) [IsIntegral X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     (L : Type u) [Field L] [Algebra X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap X.functionField L)) ≫
       X.fromSpecStalk (genericPoint X))
-    (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U] :
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U] :
     letI : Algebra Γ(X, U) L :=
       ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
-    i = Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) L)) ≫ hU.fromSpec := by
+    i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) L)) ≫ hU.fromSpec := by
   let : Algebra Γ(X, U) L :=
     ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
   have hx := functionFieldMap_closedPoint_mem X L i hi U
-  have htop : i ⁻¹ᵁ U = ⊤ := Scheme.preimage_eq_top_of_closedPoint_mem i hx
+  have htop : i ⁻¹ᵁ U = ⊤ := AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem i hx
   have hcomp := app_comp_functionFieldMap X L i hi U hx
-  have hLE : i.appLE U ⊤ htop.ge ≫ (Scheme.ΓSpecIso (.of L)).hom =
+  have hLE : i.appLE U ⊤ htop.ge ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom =
       CommRingCat.ofHom (algebraMap Γ(X, U) L) := by
-    rw [Scheme.Hom.appLE, Category.assoc]
-    refine (?_ : _ = i.app U ≫ ((Spec (.of L)).presheaf.mapIso
-        (eqToIso htop.symm).op ≪≫ Scheme.ΓSpecIso (.of L)).hom).trans (hcomp.trans ?_)
+    rw [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc]
+    refine (?_ : _ = i.app U ≫ ((AlgebraicGeometry.Spec (.of L)).presheaf.mapIso
+        (eqToIso htop.symm).op ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso (.of L)).hom).trans (hcomp.trans ?_)
     · simp only [Iso.trans_hom, Functor.mapIso_hom]
       congr 2
     · rfl
@@ -1094,20 +1096,20 @@ private theorem functionFieldMap_eq_SpecMap_fromSpec
 
 /-- Two morphisms from affine schemes into `Y` that both factor through one monomorphism
 `Spec R ⟶ Y` have `Spec` of a tensor product over `R` as their fibre product. -/
-private theorem isPullback_SpecMap_tensorProduct {Y : Scheme.{u}} {R A B : Type u}
+private theorem isPullback_SpecMap_tensorProduct {Y : AlgebraicGeometry.Scheme.{u}} {R A B : Type u}
     [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
-    (j : Spec (.of R) ⟶ Y) [Mono j]
-    {f : Spec (.of A) ⟶ Y} (hf : f = Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ j)
-    {g : Spec (.of B) ⟶ Y} (hg : g = Spec.map (CommRingCat.ofHom (algebraMap R B)) ≫ j) :
+    (j : AlgebraicGeometry.Spec (.of R) ⟶ Y) [Mono j]
+    {f : AlgebraicGeometry.Spec (.of A) ⟶ Y} (hf : f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ j)
+    {g : AlgebraicGeometry.Spec (.of B) ⟶ Y} (hg : g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)) ≫ j) :
     IsPullback
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeRight.toRingHom : A →+* B ⊗[R] A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[R] A))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (B ⊗[R] A))))
       f g := by
-  have s := (isPullback_SpecMap_of_isPushout _ _ _ _
+  have s := (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct R B A)).flip
-  have t : IsPullback (Spec.map (CommRingCat.ofHom (algebraMap R B)))
-      (𝟙 (Spec (.of B))) j g :=
+  have t : IsPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)))
+      (𝟙 (AlgebraicGeometry.Spec (.of B))) j g :=
     IsPullback.of_vert_isIso_mono ⟨by rw [hg, Category.id_comp]⟩
   have := s.paste_vert t
   rwa [Category.comp_id, ← hf] at this
@@ -1171,18 +1173,18 @@ private theorem etale_integralClosure_of_ringEquiv
 /-- Over an affine base the relative normalization is étale as soon as the integral closure of
 the global sections of the base in the global sections of the source is étale. -/
 private theorem etale_fromNormalization_of_isAffine
-    {Z U : Scheme.{u}} (f : Z ⟶ U) [QuasiCompact f] [QuasiSeparated f] [IsAffine U]
+    {Z U : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ U) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsAffine U]
     (h : letI := f.appTop.hom.toAlgebra
       Algebra.Etale Γ(U, ⊤) (integralClosure Γ(U, ⊤) Γ(Z, ⊤))) :
-    Etale f.fromNormalization := by
+    AlgebraicGeometry.Etale f.fromNormalization := by
   let := f.appTop.hom.toAlgebra
-  have : IsAffine f.normalization :=
-    isAffine_of_isAffineHom f.fromNormalization
-  rw [HasRingHomProperty.iff_of_isAffine (P := @Etale.{u})]
+  have : AlgebraicGeometry.IsAffine f.normalization :=
+    AlgebraicGeometry.isAffine_of_isAffineHom f.fromNormalization
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale.{u})]
   have key : RingHom.Etale (CommRingCat.Hom.hom (f.fromNormalization.app ⊤)) := by
-    rw [f.fromNormalization_app (isAffineOpen_top U), CommRingCat.hom_comp]
+    rw [f.fromNormalization_app (AlgebraicGeometry.isAffineOpen_top U), CommRingCat.hom_comp]
     exact RingHom.Etale.respectsIso.left _
-      (f.normalizationObjIso (isAffineOpen_top U)).symm.commRingCatIsoToRingEquiv
+      (f.normalizationObjIso (AlgebraicGeometry.isAffineOpen_top U)).symm.commRingCatIsoToRingEquiv
       (RingHom.etale_algebraMap.mpr h)
   exact key
 
@@ -1190,43 +1192,43 @@ private theorem etale_fromNormalization_of_isAffine
 `i` factors gives an étale neighbourhood of any point in the image of `Spec R'`, over which the
 relative normalization in `Spec L` is étale. -/
 private theorem exists_etale_of_etale_algebra
-    {Y : Scheme.{u}} {R : CommRingCat.{u}} {L : Type u} [CommRing L]
-    (j : Spec R ⟶ Y) (hj : IsOpenImmersion j) [Algebra R L]
-    (i : Spec (.of L) ⟶ Y) [QuasiCompact i] [QuasiSeparated i]
-    (hfac : i = Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ j)
+    {Y : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}} {L : Type u} [CommRing L]
+    (j : AlgebraicGeometry.Spec R ⟶ Y) (hj : AlgebraicGeometry.IsOpenImmersion j) [Algebra R L]
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ Y) [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i]
+    (hfac : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R L)) ≫ j)
     (R' : Type u) [CommRing R'] [Algebra R R'] [Algebra.Etale R R']
     (hcl : Algebra.Etale R' (integralClosure R' (R' ⊗[R] L)))
-    (y : Y) (z : Spec (.of R'))
-    (hyz : (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ j).base z = y) :
-    ∃ (U : Scheme.{u}) (g : U ⟶ Y), Etale g ∧ y ∈ Set.range g.base ∧
-      Etale (pullback.snd i g).fromNormalization := by
+    (y : Y) (z : AlgebraicGeometry.Spec (.of R'))
+    (hyz : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ j).base z = y) :
+    ∃ (U : AlgebraicGeometry.Scheme.{u}) (g : U ⟶ Y), AlgebraicGeometry.Etale g ∧ y ∈ Set.range g.base ∧
+      AlgebraicGeometry.Etale (pullback.snd i g).fromNormalization := by
   have := hj
-  have hEt : Etale (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
-    HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr ‹_›)
-  set g := Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ j with hg
-  refine ⟨Spec (.of R'), g, inferInstance, ⟨z, hyz⟩, ?_⟩
+  have hEt : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=
+    AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (RingHom.etale_algebraMap.mpr ‹_›)
+  set g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ j with hg
+  refine ⟨AlgebraicGeometry.Spec (.of R'), g, inferInstance, ⟨z, hyz⟩, ?_⟩
   have hIP := isPullback_SpecMap_tensorProduct j hfac (g := g) hg
   let θ := hIP.isoPullback
   have hiso : IsIso θ.hom.appTop :=
-    ⟨θ.inv.appTop, by rw [← Scheme.Hom.comp_appTop, θ.inv_hom_id, Scheme.Hom.id_appTop],
-      by rw [← Scheme.Hom.comp_appTop, θ.hom_inv_id, Scheme.Hom.id_appTop]⟩
+    ⟨θ.inv.appTop, by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, θ.inv_hom_id, AlgebraicGeometry.Scheme.Hom.id_appTop],
+      by rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, θ.hom_inv_id, AlgebraicGeometry.Scheme.Hom.id_appTop]⟩
   let := (pullback.snd i g).appTop.hom.toAlgebra
   refine etale_fromNormalization_of_isAffine (pullback.snd i g) ?_
   refine etale_integralClosure_of_ringEquiv
-    (Scheme.ΓSpecIso (.of R')).commRingCatIsoToRingEquiv
-    (asIso θ.hom.appTop ≪≫ Scheme.ΓSpecIso (.of (R' ⊗[R] L))).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R')).commRingCatIsoToRingEquiv
+    (asIso θ.hom.appTop ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso (.of (R' ⊗[R] L))).commRingCatIsoToRingEquiv
     ?_ hcl
   have hnat : (pullback.snd i g).appTop ≫ θ.hom.appTop ≫
-      (Scheme.ΓSpecIso (.of (R' ⊗[R] L))).hom =
-      (Scheme.ΓSpecIso (.of R')).hom ≫ CommRingCat.ofHom (algebraMap R' (R' ⊗[R] L)) := by
-    rw [← Category.assoc, ← Scheme.Hom.comp_appTop, hIP.isoPullback_hom_snd,
-      Scheme.ΓSpecIso_naturality]
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (R' ⊗[R] L))).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of R')).hom ≫ CommRingCat.ofHom (algebraMap R' (R' ⊗[R] L)) := by
+    rw [← Category.assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hIP.isoPullback_hom_snd,
+      AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
   intro s
   exact ConcreteCategory.congr_hom hnat s
 
 /-- The coordinate ring of a nonempty affine open of a normal scheme is integrally closed. -/
-private theorem isIntegrallyClosed_sections (X : Scheme.{u}) [IsIntegral X]
-    [IsNormal X] (W : X.Opens) (hW : IsAffineOpen W) [Nonempty W] :
+private theorem isIntegrallyClosed_sections (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
+    [IsNormal X] (W : X.Opens) (hW : AlgebraicGeometry.IsAffineOpen W) [Nonempty W] :
     IsIntegrallyClosed Γ(X, W) := by
   have hdom : IsDomain Γ(X, W) := inferInstance
   refine IsIntegrallyClosed.of_localization_maximal fun p hp hpm => ?_
@@ -2000,57 +2002,57 @@ end Ring0BTF
 étale, then the fibre `κ(p) ⊗[A] B` is étale over `κ(p)`. -/
 private lemma etale_fiber_of_etale_fiberToSpecResidueField
     {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (p : PrimeSpectrum A)
-    (h : Etale ((Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberToSpecResidueField p)) :
+    (h : AlgebraicGeometry.Etale ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))).fiberToSpecResidueField p)) :
     Algebra.Etale p.asIdeal.ResidueField (p.asIdeal.Fiber B) := by
-  have hri : MorphismProperty.RespectsIso (@Etale.{u}) :=
+  have hri : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have h2 : Etale (Spec.map (CommRingCat.ofHom
+  have h2 : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber B)))) :=
-    (MorphismProperty.arrow_mk_iso_iff (P := @Etale.{u})
-      (Spec.fiberToSpecResidueFieldIso A B p)).mp h
-  exact RingHom.etale_algebraMap.mp (HasRingHomProperty.Spec_iff.mp h2)
+    (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.Etale.{u})
+      (AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso A B p)).mp h
+  exact RingHom.etale_algebraMap.mp (AlgebraicGeometry.HasRingHomProperty.Spec_iff.mp h2)
 
 /-- For an affine morphism `f` and an affine open `W` of the target, the square identifying the
 restriction of `f` over `W` with `Spec` of `f.app W` is a pullback square. -/
-private lemma isPullback_SpecMap_app_fromSpec {Z Y : Scheme.{u}} (f : Z ⟶ Y) [IsAffineHom f]
-    {W : Y.Opens} (hW : IsAffineOpen W) :
+private lemma isPullback_SpecMap_app_fromSpec {Z Y : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
+    {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) :
     letI : Algebra Γ(Y, W) Γ(Z, f ⁻¹ᵁ W) := (f.app W).hom.toAlgebra
     IsPullback (hW.preimage f).fromSpec
-      (Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W))))
       f hW.fromSpec := by
   let : Algebra Γ(Y, W) Γ(Z, f ⁻¹ᵁ W) := (f.app W).hom.toAlgebra
   have halg : CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W)) = f.app W := by
     simp [RingHom.algebraMap_toAlgebra]
   rw [halg]
-  refine (IsOpenImmersion.isPullback (Spec.map (f.app W)) (hW.preimage f).fromSpec
+  refine (AlgebraicGeometry.IsOpenImmersion.isPullback (AlgebraicGeometry.Spec.map (f.app W)) (hW.preimage f).fromSpec
     hW.fromSpec f ?_ ?_).flip
-  · rw [Scheme.Hom.app_eq_appLE]
+  · rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     exact (hW.SpecMap_appLE_fromSpec f (hW.preimage f) le_rfl).symm
   · simp
 
 /-- **Étale fibres read on an affine chart.** If the scheme-theoretic fibre of an affine morphism
 `f` at the point of an affine open `W` corresponding to a prime `y` of `Γ(Y, W)` is étale, then the
 ring-theoretic fibre of `Γ(Y, W) ⟶ Γ(Z, f ⁻¹ᵁ W)` at `y` is étale over the residue field. -/
-private lemma etale_fiber_sections {Z Y : Scheme.{u}} (f : Z ⟶ Y) [IsAffineHom f]
-    {W : Y.Opens} (hW : IsAffineOpen W) (y : ↥(Spec (CommRingCat.of Γ(Y, W))))
+private lemma etale_fiber_sections {Z Y : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y) [AlgebraicGeometry.IsAffineHom f]
+    {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (y : ↥(AlgebraicGeometry.Spec (CommRingCat.of Γ(Y, W))))
     [y.asIdeal.IsPrime]
-    (h : Etale (f.fiberToSpecResidueField (hW.fromSpec.base y))) :
+    (h : AlgebraicGeometry.Etale (f.fiberToSpecResidueField (hW.fromSpec.base y))) :
     letI : Algebra Γ(Y, W) Γ(Z, f ⁻¹ᵁ W) := (f.app W).hom.toAlgebra
     Algebra.Etale y.asIdeal.ResidueField (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W)) := by
   let : Algebra Γ(Y, W) Γ(Z, f ⁻¹ᵁ W) := (f.app W).hom.toAlgebra
   exact etale_fiber_of_etale_fiberToSpecResidueField y
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_fiberToSpecResidueField_of_isPullback
+      (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
         (isPullback_SpecMap_app_fromSpec f hW) y) h)
 
 /-- **Fibre ranks read on an affine chart.** If the scheme-theoretic fibre of an integral morphism
 `f` at the point of an affine open `W` corresponding to a prime `y` of `Γ(Y, W)` is étale and
 finite locally free of rank `d`, then the ring-theoretic fibre of `Γ(Y, W) ⟶ Γ(Z, f ⁻¹ᵁ W)` at `y`
 has dimension `d` over the residue field. -/
-private lemma finrank_fiber_sections {Z Y : Scheme.{u}} (f : Z ⟶ Y) [IsIntegralHom f]
-    {W : Y.Opens} (hW : IsAffineOpen W) (y : ↥(Spec (CommRingCat.of Γ(Y, W))))
+private lemma finrank_fiber_sections {Z Y : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y) [AlgebraicGeometry.IsIntegralHom f]
+    {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (y : ↥(AlgebraicGeometry.Spec (CommRingCat.of Γ(Y, W))))
     [y.asIdeal.IsPrime]
-    (h : Etale (f.fiberToSpecResidueField (hW.fromSpec.base y))) (d : ℕ)
+    (h : AlgebraicGeometry.Etale (f.fiberToSpecResidueField (hW.fromSpec.base y))) (d : ℕ)
     (hd : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       (f.fiberToSpecResidueField (hW.fromSpec.base y)) d) :
     letI : Algebra Γ(Y, W) Γ(Z, f ⁻¹ᵁ W) := (f.app W).hom.toAlgebra
@@ -2058,48 +2060,48 @@ private lemma finrank_fiber_sections {Z Y : Scheme.{u}} (f : Z ⟶ Y) [IsIntegra
   let : Algebra Γ(Y, W) Γ(Z, f ⁻¹ᵁ W) := (f.app W).hom.toAlgebra
   have _ := h
   have _ := hd
-  have hflatw : Flat (f.fiberToSpecResidueField (hW.fromSpec.base y)) := inferInstance
-  have hintw : IsIntegralHom (f.fiberToSpecResidueField (hW.fromSpec.base y)) :=
+  have hflatw : AlgebraicGeometry.Flat (f.fiberToSpecResidueField (hW.fromSpec.base y)) := inferInstance
+  have hintw : AlgebraicGeometry.IsIntegralHom (f.fiberToSpecResidueField (hW.fromSpec.base y)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f (Y.fromSpecResidueField (hW.fromSpec.base y)))
       inferInstance
-  have hfinw : IsFinite (f.fiberToSpecResidueField (hW.fromSpec.base y)) :=
-    (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨hintw, inferInstance⟩
+  have hfinw : AlgebraicGeometry.IsFinite (f.fiberToSpecResidueField (hW.fromSpec.base y)) :=
+    (AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨hintw, inferInstance⟩
   have _ : Algebra.Etale y.asIdeal.ResidueField (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W)) :=
     etale_fiber_sections f hW y h
   have _ : Module.Finite y.asIdeal.ResidueField (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W)) :=
     Algebra.FormallyUnramified.finite_of_free y.asIdeal.ResidueField _
   have _ : Module.Flat y.asIdeal.ResidueField (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W)) :=
     Module.Flat.of_free
-  have _ : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
+  have _ : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
       (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W))))) :=
-    (IsFinite.SpecMap_iff _).mpr (by simpa [RingHom.finite_algebraMap])
-  have _ : Flat (Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
+    (AlgebraicGeometry.IsFinite.SpecMap_iff _).mpr (by simpa [RingHom.finite_algebraMap])
+  have _ : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
       (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W))))) :=
-    (Flat.SpecMap_iff).mpr (by simpa [RingHom.flat_algebraMap_iff])
-  obtain ⟨pt⟩ : Nonempty ↥(Spec ((Spec (CommRingCat.of Γ(Y, W))).residueField y)) := ⟨default⟩
-  let e := Spec.fiberToSpecResidueFieldIso (R := Γ(Y, W)) (S := Γ(Z, f ⁻¹ᵁ W)) y
+    (AlgebraicGeometry.Flat.SpecMap_iff).mpr (by simpa [RingHom.flat_algebraMap_iff])
+  obtain ⟨pt⟩ : Nonempty ↥(AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (CommRingCat.of Γ(Y, W))).residueField y)) := ⟨default⟩
+  let e := AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso (R := Γ(Y, W)) (S := Γ(Z, f ⁻¹ᵁ W)) y
   have hpb : IsPullback e.hom.left
-      ((Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W)))).fiberToSpecResidueField y)
-      (Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W)))).fiberToSpecResidueField y)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
         (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W))))) e.hom.right :=
     IsPullback.of_horiz_isIso ⟨e.hom.w⟩
-  have hL := Scheme.Hom.finrank_of_isPullback _
-    ((Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W)))).fiberToSpecResidueField y)
+  have hL := AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback _
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W)))).fiberToSpecResidueField y)
     (f.fiberToSpecResidueField (hW.fromSpec.base y))
-    (Spec.map (hW.fromSpec.residueFieldMap y))
-    (isPullback_fiberToSpecResidueField_of_isPullback
+    (AlgebraicGeometry.Spec.map (hW.fromSpec.residueFieldMap y))
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback
       (isPullback_SpecMap_app_fromSpec f hW) y) pt
-  have hR := Scheme.Hom.finrank_of_isPullback e.hom.left
-    ((Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W)))).fiberToSpecResidueField y)
-    (Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
+  have hR := AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback e.hom.left
+    ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(Z, f ⁻¹ᵁ W)))).fiberToSpecResidueField y)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap y.asIdeal.ResidueField
       (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W))))) e.hom.right hpb pt
   have h1 := @finrank_eq_finrank_sections ↑(Y.residueField (hW.fromSpec.base y)) inferInstance
     (f.fiber (hW.fromSpec.base y)) (f.fiberToSpecResidueField (hW.fromSpec.base y))
-    hfinw hflatw ((Spec.map (hW.fromSpec.residueFieldMap y)).base pt)
+    hfinw hflatw ((AlgebraicGeometry.Spec.map (hW.fromSpec.residueFieldMap y)).base pt)
   have h2 := @finrank_sections_eq_of_rank ↑(Y.residueField (hW.fromSpec.base y)) inferInstance
     (f.fiber (hW.fromSpec.base y)) (f.fiberToSpecResidueField (hW.fromSpec.base y)) d hd
-  have h3 := Scheme.Hom.finrank_SpecMap_algebraMap y.asIdeal.ResidueField
+  have h3 := AlgebraicGeometry.Scheme.Hom.finrank_SpecMap_algebraMap y.asIdeal.ResidueField
     (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W)) (e.hom.right.base pt)
   have h4 : Module.rankAtStalk (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W)) (e.hom.right.base pt)
       = Module.finrank y.asIdeal.ResidueField (y.asIdeal.Fiber Γ(Z, f ⁻¹ᵁ W)) := by
@@ -2113,18 +2115,18 @@ corresponding prime `p ⊂ R`. If every scheme theoretic fibre of the normalizat
 degree at least `[L : K]`, then there is an étale `R`-algebra `R'` carrying a prime over `p` whose
 integral closure in `R' ⊗[R] L` is étale over `R'`. -/
 private theorem exists_etale_algebra_integralClosure_etale
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (L : Type u) [Field L] [Algebra X.functionField L]
     [FiniteDimensional X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap X.functionField L)) ≫ X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i]
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i]
     (h : ∀ x : X, ∃ d : ℕ, Module.finrank X.functionField L ≤ d ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         (i.fromNormalization.fiberToSpecResidueField x) d ∧
-      Etale (i.fromNormalization.fiberToSpecResidueField x))
-    (x : X) (W : X.Opens) (hW : IsAffineOpen W) [Nonempty W] (hx : x ∈ W) :
+      AlgebraicGeometry.Etale (i.fromNormalization.fiberToSpecResidueField x))
+    (x : X) (W : X.Opens) (hW : AlgebraicGeometry.IsAffineOpen W) [Nonempty W] (hx : x ∈ W) :
     letI : Algebra Γ(X, W) L :=
       ((algebraMap X.functionField L).comp (X.germToFunctionField W).hom).toAlgebra
     ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra Γ(X, W) R')
@@ -2135,7 +2137,7 @@ private theorem exists_etale_algebra_integralClosure_etale
     ((algebraMap X.functionField L).comp (X.germToFunctionField W).hom).toAlgebra
   let : IsScalarTower Γ(X, W) X.functionField L := .of_algebraMap_eq' rfl
   have : IsFractionRing Γ(X, W) X.functionField :=
-    functionField_isFractionRing_of_isAffineOpen X W hW
+    AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X W hW
   have : IsIntegrallyClosed Γ(X, W) := isIntegrallyClosed_sections X W hW
   let : Algebra Γ(X, W) Γ(i.normalization, i.fromNormalization ⁻¹ᵁ W) :=
     (i.fromNormalization.app W).hom.toAlgebra
@@ -2168,23 +2170,23 @@ private theorem exists_etale_algebra_integralClosure_etale
 then every point of `X` has an étale neighbourhood `U` such that the normalization of `U` in
 `Spec L ×[X] U` is étale over `U`. -/
 private theorem exists_etale_neighborhood_normalization_etale
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (L : Type u) [Field L] [Algebra X.functionField L]
     [FiniteDimensional X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap X.functionField L)) ≫ X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i]
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i]
     (h : ∀ x : X, ∃ d : ℕ, Module.finrank X.functionField L ≤ d ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         (i.fromNormalization.fiberToSpecResidueField x) d ∧
-      Etale (i.fromNormalization.fiberToSpecResidueField x))
+      AlgebraicGeometry.Etale (i.fromNormalization.fiberToSpecResidueField x))
     (x : X) :
-    ∃ (U : Scheme.{u}) (g : U ⟶ X), Etale g ∧ x ∈ Set.range g.base ∧
-      Etale (pullback.snd i g).fromNormalization := by
+    ∃ (U : AlgebraicGeometry.Scheme.{u}) (g : U ⟶ X), AlgebraicGeometry.Etale g ∧ x ∈ Set.range g.base ∧
+      AlgebraicGeometry.Etale (pullback.snd i g).fromNormalization := by
   obtain ⟨_, ⟨W, hW, rfl⟩, hx, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
     (show x ∈ (⊤ : X.Opens) from trivial) isOpen_univ
-  have hoi : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
+  have hoi : AlgebraicGeometry.IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
   have : Nonempty W := ⟨⟨x, hx⟩⟩
   let : Algebra Γ(X, W) L :=
     ((algebraMap X.functionField L).comp (X.germToFunctionField W).hom).toAlgebra
@@ -2192,7 +2194,7 @@ private theorem exists_etale_neighborhood_normalization_etale
     exists_etale_algebra_integralClosure_etale X L i hi h x W hW hx
   refine exists_etale_of_etale_algebra hW.fromSpec hoi i
     (functionFieldMap_eq_SpecMap_fromSpec X L i hi W hW) R' hcl x ⟨q, hq⟩ ?_
-  have hpoint : (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, W) R'))).base
+  have hpoint : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, W) R'))).base
       ⟨q, hq⟩ = hW.primeIdealOf ⟨x, hx⟩ :=
     PrimeSpectrum.ext (q.over_def _).symm
   have hfs := hW.fromSpec_primeIdealOf ⟨x, hx⟩
@@ -2208,18 +2210,18 @@ scheme-theoretic fibre of `f` is étale and finite locally free of some rank at 
 `[L : K]`. -/
 @[stacks 0BTF "conditions (1)–(8)"]
 public theorem normalization_unramified_tfae
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (L : Type u) [Field L] [Algebra X.functionField L]
     [FiniteDimensional X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap X.functionField L)) ≫ X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i] :
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i] :
     let f : i.normalization ⟶ X := i.fromNormalization
     List.TFAE [
       Unramified f,
-      Etale f,
-      IsFinite f ∧ Etale f,
+      AlgebraicGeometry.Etale f,
+      AlgebraicGeometry.IsFinite f ∧ AlgebraicGeometry.Etale f,
       (∀ x : X, Unramified
         (pullback.snd f (X.fromSpecStalk x))),
       (∀ (x : X) (R : Type u) [CommRing R] [IsLocalRing R]
@@ -2228,7 +2230,7 @@ public theorem normalization_unramified_tfae
           (ResidueField (X.presheaf.stalk x)) R],
         Unramified
           (pullback.snd f
-            (Spec.map (CommRingCat.ofHom
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (algebraMap (X.presheaf.stalk x) R)) ≫ X.fromSpecStalk x))),
       (∀ (x : X) (κsep : Type u) [Field κsep]
         [Algebra (ResidueField (X.presheaf.stalk x)) κsep]
@@ -2238,32 +2240,32 @@ public theorem normalization_unramified_tfae
         [IsLocalRing.IsHenselization (X.presheaf.stalk x) κsep R],
         Unramified
           (pullback.snd f
-            (Spec.map (CommRingCat.ofHom
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
               (algebraMap (X.presheaf.stalk x) R)) ≫ X.fromSpecStalk x))),
       (∀ x : X, ∃ d : ℕ, Module.finrank X.functionField L ≤ d ∧
         Stacks.Morphisms.IsFiniteLocallyFreeOfRank (f.fiberToSpecResidueField x) d ∧
-        Etale (f.fiberToSpecResidueField x))] := by
+        AlgebraicGeometry.Etale (f.fiberToSpecResidueField x))] := by
   let f := i.fromNormalization
-  have : IsIntegral (Spec (.of L)) := inferInstance
-  have : IsDominant i := isDominant_functionFieldMap X L i hi
-  have : IsDominant (i.toNormalization ≫ f) := by
-    simpa only [f, Scheme.Hom.toNormalization_fromNormalization] using
-      (inferInstance : IsDominant i)
-  have : IsDominant f := IsDominant.of_comp i.toNormalization f
+  have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (.of L)) := inferInstance
+  have : AlgebraicGeometry.IsDominant i := isDominant_functionFieldMap X L i hi
+  have : AlgebraicGeometry.IsDominant (i.toNormalization ≫ f) := by
+    simpa only [f, AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization] using
+      (inferInstance : AlgebraicGeometry.IsDominant i)
+  have : AlgebraicGeometry.IsDominant f := AlgebraicGeometry.IsDominant.of_comp i.toNormalization f
   tfae_have 1 ↔ 2 :=
     AlgebraicGeometry.unramified_normalization_iff_etale i
   tfae_have 2 ↔ 3 :=
     AlgebraicGeometry.etale_normalization_iff_finite_etale i
   tfae_have 3 → 4 := by
     rintro ⟨_, hEtale⟩ x
-    let : Etale f := hEtale
+    let : AlgebraicGeometry.Etale f := hEtale
     let g := pullback.snd f (X.fromSpecStalk x)
-    let : Etale g := inferInstance
+    let : AlgebraicGeometry.Etale g := inferInstance
     exact unramified_of_etale g
   tfae_have 4 → 5 := by
     intro h x R
     exact unramified_pullback_comp f (X.fromSpecStalk x)
-      (Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) R))) (h x)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) R))) (h x)
   tfae_have 5 → 6 := by
     intro h x κsep hField hAlgebra hSepClosure R hComm hLocal hAlgebraR hHensel
     let A := X.presheaf.stalk x
@@ -2279,7 +2281,7 @@ public theorem normalization_unramified_tfae
       refine ⟨RingEquiv.ofBijective (ResidueField.map (algebraMap A Ah)) hAhBij, ?_⟩
       intro a
       rfl
-    let : IsHenselization A κ Ah :=
+    let : Stacks.IsLocalRing.IsHenselization A κ Ah :=
       IsLocalRing.IsHenselization.of_ind_etale hAhHens hAhInd hAhCompat
     let : HenselianLocalRing R :=
       IsLocalRing.IsHenselization.henselian (R := A) (L := κsep) (Rh := R)
@@ -2294,13 +2296,13 @@ public theorem normalization_unramified_tfae
       (φ.commutes a).symm
     have hAtAh := h x Ah
     have hAtR := unramified_pullback_comp f
-      (Spec.map (CommRingCat.ofHom (algebraMap A Ah)) ≫ X.fromSpecStalk x)
-      (Spec.map (CommRingCat.ofHom (algebraMap Ah R))) hAtAh
-    have hSpec : Spec.map (CommRingCat.ofHom (algebraMap A R)) =
-        Spec.map (CommRingCat.ofHom (algebraMap Ah R)) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap A Ah)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah)) ≫ X.fromSpecStalk x)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah R))) hAtAh
+    have hSpec : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Ah R)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ah)) := by
       rw [IsScalarTower.algebraMap_eq A Ah R, CommRingCat.ofHom_comp,
-        Spec.map_comp]
+        AlgebraicGeometry.Spec.map_comp]
     rw [hSpec, Category.assoc]
     exact hAtR
   tfae_have 6 → 4 := by
@@ -2312,37 +2314,37 @@ public theorem normalization_unramified_tfae
     let := hLocal
     let := hAlg
     let := hHens
-    have : Module.FaithfullyFlat A R := IsHenselization.faithfullyFlat (L := ksep)
-    let g := Spec.map (CommRingCat.ofHom (algebraMap A R))
-    have : Surjective g := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
-    have : Flat g := (Flat.SpecMap_iff).mpr (by
+    have : Module.FaithfullyFlat A R := Stacks.IsLocalRing.IsHenselization.faithfullyFlat (L := ksep)
+    let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A R))
+    have : AlgebraicGeometry.Surjective g := ⟨PrimeSpectrum.comap_surjective_of_faithfullyFlat⟩
+    have : AlgebraicGeometry.Flat g := (AlgebraicGeometry.Flat.SpecMap_iff).mpr (by
       exact (RingHom.flat_algebraMap_iff).mpr inferInstance)
     exact unramified_pullback_of_pullback_comp f (X.fromSpecStalk x) g (h x ksep R)
   tfae_have 4 → 7 := by
     intro h x
     have hlocal := finite_etale_pullback_stalk_of_unramified f x (h x)
     let g := X.fromSpecStalk x
-    let r := Spec.map (X.residue x)
+    let r := AlgebraicGeometry.Spec.map (X.residue x)
     let p := pullback.snd f g
-    have : IsFinite p := hlocal.1
-    have : Etale p := hlocal.2
+    have : AlgebraicGeometry.IsFinite p := hlocal.1
+    have : AlgebraicGeometry.Etale p := hlocal.2
     let e := pullbackLeftPullbackSndIso f (X.fromSpecStalk x)
-      (Spec.map (X.residue x))
+      (AlgebraicGeometry.Spec.map (X.residue x))
     have hcomp : e.hom ≫ f.fiberToSpecResidueField x = pullback.snd p r :=
       pullbackLeftPullbackSndIso_hom_snd f g r
     have hfac : f.fiberToSpecResidueField x = e.inv ≫ pullback.snd p r :=
       (Iso.eq_inv_comp e).2 hcomp
-    have : IsFinite (pullback.snd p r) := inferInstance
-    have : Etale (pullback.snd p r) := inferInstance
-    have : IsFinite e.inv := inferInstance
-    have : Etale e.inv := inferInstance
-    have hfiniteFiber : IsFinite (f.fiberToSpecResidueField x) := by
+    have : AlgebraicGeometry.IsFinite (pullback.snd p r) := inferInstance
+    have : AlgebraicGeometry.Etale (pullback.snd p r) := inferInstance
+    have : AlgebraicGeometry.IsFinite e.inv := inferInstance
+    have : AlgebraicGeometry.Etale e.inv := inferInstance
+    have hfiniteFiber : AlgebraicGeometry.IsFinite (f.fiberToSpecResidueField x) := by
       rw [hfac]
       exact MorphismProperty.IsStableUnderComposition.comp_mem e.inv
         (pullback.snd p r) inferInstance inferInstance
-    have hetaleFiber : Etale (f.fiberToSpecResidueField x) := by
+    have hetaleFiber : AlgebraicGeometry.Etale (f.fiberToSpecResidueField x) := by
       rw [hfac]
-      exact Etale.etale_comp (f := e.inv) (pullback.snd p r)
+      exact AlgebraicGeometry.Etale.etale_comp (f := e.inv) (pullback.snd p r)
     let := hfiniteFiber
     let := hetaleFiber
     obtain ⟨d, hd⟩ := @exists_rank_of_finite_etale_over_field
@@ -2352,37 +2354,37 @@ public theorem normalization_unramified_tfae
     have hdimFiber := @finrank_sections_eq_of_rank (X.residueField x) inferInstance
       (f.fiber x) (f.fiberToSpecResidueField x) d hd
     let : IsLocalRing (X.presheaf.stalk x) := X.isLocalRing x
-    let : Flat g := flat_fromSpecStalk X x
-    have hflatFiber : Flat (f.fiberToSpecResidueField x) := by
+    let : AlgebraicGeometry.Flat g := flat_fromSpecStalk X x
+    have hflatFiber : AlgebraicGeometry.Flat (f.fiberToSpecResidueField x) := by
       let := hetaleFiber; infer_instance
-    have hdx : p.finrank (r (default : ↥(Spec (X.residueField x)))) = d := by
-      have h1 : Scheme.Hom.finrank (pullback.snd p r)
-            (default : ↥(Spec (X.residueField x))) =
-          p.finrank (r (default : ↥(Spec (X.residueField x)))) :=
-        Scheme.Hom.finrank_pullback_snd p r _
-      rw [← h1, ← Scheme.Hom.finrank_comp_left_of_isIso e.inv (pullback.snd p r), ← hfac]
+    have hdx : p.finrank (r (default : ↥(AlgebraicGeometry.Spec (X.residueField x)))) = d := by
+      have h1 : AlgebraicGeometry.Scheme.Hom.finrank (pullback.snd p r)
+            (default : ↥(AlgebraicGeometry.Spec (X.residueField x))) =
+          p.finrank (r (default : ↥(AlgebraicGeometry.Spec (X.residueField x)))) :=
+        AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd p r _
+      rw [← h1, ← AlgebraicGeometry.Scheme.Hom.finrank_comp_left_of_isIso e.inv (pullback.snd p r), ← hfac]
       exact (@finrank_eq_finrank_sections ↑(X.residueField x) inferInstance
         (f.fiber x) (f.fiberToSpecResidueField x) hfiniteFiber hflatFiber
         default).trans hdimFiber
     have hgen := finite_etale_pullback_stalk_of_unramified f (genericPoint ↥X)
       (h (genericPoint ↥X))
-    have : IsFinite (pullback.snd f (X.fromSpecStalk (genericPoint ↥X))) := hgen.1
-    have : Etale (pullback.snd f (X.fromSpecStalk (genericPoint ↥X))) := hgen.2
-    let s := Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x))
+    have : AlgebraicGeometry.IsFinite (pullback.snd f (X.fromSpecStalk (genericPoint ↥X))) := hgen.1
+    have : AlgebraicGeometry.Etale (pullback.snd f (X.fromSpecStalk (genericPoint ↥X))) := hgen.2
+    let s := AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes (genericPoint_specializes x))
     have hsg : s ≫ g = X.fromSpecStalk (genericPoint ↥X) :=
-      Scheme.SpecMap_stalkSpecializes_fromSpecStalk _
-    have : IsFinite (pullback.snd f (s ≫ g)) := by rw [hsg]; infer_instance
-    have : Flat (pullback.snd f (s ≫ g)) := by rw [hsg]; infer_instance
+      AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk _
+    have : AlgebraicGeometry.IsFinite (pullback.snd f (s ≫ g)) := by rw [hsg]; infer_instance
+    have : AlgebraicGeometry.Flat (pullback.snd f (s ≫ g)) := by rw [hsg]; infer_instance
     have hdη : p.finrank (s (closedPoint (X.presheaf.stalk (genericPoint ↥X)))) =
         Module.finrank X.functionField L := by
-      have h1 : Scheme.Hom.finrank (pullback.snd p s)
+      have h1 : AlgebraicGeometry.Scheme.Hom.finrank (pullback.snd p s)
             (closedPoint (X.presheaf.stalk (genericPoint ↥X))) =
           p.finrank (s (closedPoint (X.presheaf.stalk (genericPoint ↥X)))) :=
-        Scheme.Hom.finrank_pullback_snd p s _
+        AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd p s _
       have h2 : pullback.snd p s =
           (pullbackLeftPullbackSndIso f g s).hom ≫ pullback.snd f (s ≫ g) :=
         (pullbackLeftPullbackSndIso_hom_snd f g s).symm
-      rw [← h1, h2, Scheme.Hom.finrank_comp_left_of_isIso]
+      rw [← h1, h2, AlgebraicGeometry.Scheme.Hom.finrank_comp_left_of_isIso]
       exact finrank_genericFiber X L i hi (s ≫ g) hsg _
     refine le_of_eq ?_
     rw [← hdx, ← hdη]
@@ -2405,22 +2407,22 @@ identity; that is, exactly when every inertia group
 `I_q = {σ ∈ G | σ(q) = q and σ ≡ id mod q}` is trivial. -/
 @[stacks 0BTF "condition (9)"]
 public theorem normalization_unramified_iff_trivialInertia
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsNormal X]
     (L : Type u) [Field L] [Algebra X.functionField L]
     [FiniteDimensional X.functionField L] [IsGalois X.functionField L]
-    (i : Spec (.of L) ⟶ X)
-    (hi : i = Spec.map (CommRingCat.ofHom
+    (i : AlgebraicGeometry.Spec (.of L) ⟶ X)
+    (hi : i = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap X.functionField L)) ≫ X.fromSpecStalk (genericPoint X))
-    [QuasiCompact i] [QuasiSeparated i] :
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.QuasiSeparated i] :
     Unramified i.fromNormalization ↔
-      ∀ (U : X.Opens) (hU : IsAffineOpen U) [Nonempty U],
+      ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) [Nonempty U],
         letI : Algebra Γ(X, U) L :=
           ((algebraMap X.functionField L).comp
             (X.germToFunctionField U).hom).toAlgebra
         letI : IsScalarTower Γ(X, U) X.functionField L :=
           .of_algebraMap_eq' rfl
         letI : IsFractionRing Γ(X, U) X.functionField :=
-          functionField_isFractionRing_of_isAffineOpen X U hU
+          AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
         ∀ (q : Ideal (integralClosure Γ(X, U) L)) (_hq : q.IsPrime)
           (σ : L ≃ₐ[X.functionField] L),
           ((∀ y, y ∈ q ↔
@@ -2429,21 +2431,21 @@ public theorem normalization_unramified_iff_trivialInertia
             (∀ y, galRestrict Γ(X, U) X.functionField L
               (integralClosure Γ(X, U) L) σ y - y ∈ q)) →
           σ = 1 := by
-  have : IsDominant i := isDominant_functionFieldMap X L i hi
+  have : AlgebraicGeometry.IsDominant i := isDominant_functionFieldMap X L i hi
   constructor
   · intro h U hU hnonempty
-    have : Etale i.fromNormalization :=
+    have : AlgebraicGeometry.Etale i.fromNormalization :=
       (AlgebraicGeometry.unramified_normalization_iff_etale i).mp h
     let : Algebra Γ(X, U) L :=
       ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
     let : IsScalarTower Γ(X, U) X.functionField L := .of_algebraMap_eq' rfl
     have : IsFractionRing Γ(X, U) X.functionField :=
-      functionField_isFractionRing_of_isAffineOpen X U hU
+      AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
     let : Algebra Γ(X, U) Γ(i.normalization, i.fromNormalization ⁻¹ᵁ U) :=
       (i.fromNormalization.app U).hom.toAlgebra
     have : Algebra.Etale Γ(X, U) Γ(i.normalization, i.fromNormalization ⁻¹ᵁ U) := by
       change RingHom.Etale (i.fromNormalization.app U).hom
-      simpa only [Scheme.Hom.app_eq_appLE] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
         i.fromNormalization.etale_appLE hU (hU.preimage i.fromNormalization) le_rfl
     have : Algebra.Etale Γ(X, U) (integralClosure Γ(X, U) L) :=
       Algebra.Etale.of_equiv (normalizationSectionsEquiv X L i hi U hU)
@@ -2460,7 +2462,7 @@ public theorem normalization_unramified_iff_trivialInertia
       ((algebraMap X.functionField L).comp (X.germToFunctionField U).hom).toAlgebra
     let : IsScalarTower Γ(X, U) X.functionField L := .of_algebraMap_eq' rfl
     have : IsFractionRing Γ(X, U) X.functionField :=
-      functionField_isFractionRing_of_isAffineOpen X U hU
+      AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen X U hU
     have : IsIntegrallyClosed Γ(X, U) :=
       (AlgebraicGeometry.isNormal_iff_forall_affineOpen_normal X).mp inferInstance ⟨U, hU⟩
         inferInstance
@@ -2481,9 +2483,10 @@ public theorem normalization_unramified_iff_trivialInertia
       Algebra.Etale.of_equiv (normalizationSectionsEquiv X L i hi U hU).symm
     refine ⟨i.fromNormalization ⁻¹ᵁ U, hU.preimage i.fromNormalization, hy,
       U, hU, le_rfl, ?_⟩
-    rw [← Scheme.Hom.app_eq_appLE]
+    rw [← AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     infer_instance
 
 end AlgebraicGeometry
 
 end
+end Stacks

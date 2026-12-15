@@ -36,11 +36,13 @@ localization of the polynomial ring in three variables, of dimension three.
 
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial
+namespace Stacks
+open _root_.CategoryTheory _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -72,7 +74,7 @@ theorem ringKrullDim_localization_away_eq (S : Type u) [CommRing S] [IsDomain S]
 /-! ### The chart `D(g_{(0,0)})` -/
 
 /-- The determinant `δ - β γ` of the matrix `(1 β; γ δ)`, in `k[β, γ, δ]`. -/
-abbrev projectiveGeneralLinearTwoChartDet : MvPolynomial (Fin 3) k := X 2 - X 0 * X 1
+abbrev projectiveGeneralLinearTwoChartDet : MvPolynomial (Fin 3) k := MvPolynomial.X 2 - MvPolynomial.X 0 * MvPolynomial.X 1
 
 /-- The ring `k[β, γ, δ, 1/(δ - β γ)]` of invertible matrices with upper left entry `1`. -/
 abbrev projectiveGeneralLinearTwoChartModel := Localization.Away
@@ -82,7 +84,7 @@ abbrev projectiveGeneralLinearTwoChartModel := Localization.Away
 def projectiveGeneralLinearTwoModelMatrix :
     Matrix (Fin 2) (Fin 2) (projectiveGeneralLinearTwoChartModel k) :=
   let ι := algebraMap (MvPolynomial (Fin 3) k) (projectiveGeneralLinearTwoChartModel k)
-  !![1, ι (X 0); ι (X 1), ι (X 2)]
+  !![1, ι (MvPolynomial.X 0); ι (MvPolynomial.X 1), ι (MvPolynomial.X 2)]
 
 /-- The determinant of the matrix `(1 β; γ δ)` is the image of `δ - β γ`. -/
 theorem projectiveGeneralLinearTwoModelMatrix_det :
@@ -163,7 +165,7 @@ theorem projectiveGeneralLinearTwoModelToChart_algebraMap (r : k) :
 `N^{(0,0)}_{11}` of the chart matrix. -/
 theorem projectiveGeneralLinearTwoModelToChart_X (i : Fin 3) :
     projectiveGeneralLinearTwoModelToChart k
-        (algebraMap (MvPolynomial (Fin 3) k) (projectiveGeneralLinearTwoChartModel k) (X i)) =
+        (algebraMap (MvPolynomial (Fin 3) k) (projectiveGeneralLinearTwoChartModel k) (MvPolynomial.X i)) =
       ![projectiveGeneralLinearTwoChartMatrix k (0, 0) 0 1,
         projectiveGeneralLinearTwoChartMatrix k (0, 0) 1 0,
         projectiveGeneralLinearTwoChartMatrix k (0, 0) 1 1] i := by
@@ -311,3 +313,4 @@ theorem topologicalKrullDim_projectiveGeneralLinearTwoScheme :
       ringKrullDim_projectiveGeneralLinearTwoRing]
 
 end AlgebraicGeometry
+end Stacks

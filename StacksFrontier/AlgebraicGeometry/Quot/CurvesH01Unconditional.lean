@@ -38,13 +38,15 @@ proper and `dim(X) ≤ 1`: flatness, finite presentation and the space-level qua
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -82,8 +84,8 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_properOverField_iff :
           z ⋙ ObjectProperty.ι (IsH01CurveFamily B hZ) = y) ↔
         IsH01CurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
     (∀ {T W : BigFppfOver B integerBase hZ} (g : T ⟶ W) (k : Type u) [Field k]
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (y : BigFppfOver B W.left.obj W.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map W.hom →
@@ -91,7 +93,7 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_properOverField_iff :
       ((∃ z : BigFppfOver B W.left.obj W.left.property ⥤
           ObjectProperty.FullSubcategory (IsH01CurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsH01CurveFamily B hZ) = y) ↔
-        Function.Bijective ((Scheme.ΓSpecIso (.of k)).inv ≫
+        Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
             ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW).appTop) ∧
           topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) = 1)) := by
   have hP := CurveFamily.isOpenCurvesLocus_isH01CurveFamily (B := B) (hZ := hZ)
@@ -104,14 +106,14 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_properOverField_iff :
     fun U y hy => factors_curvesSubstack_iff hP U y hy,
     fun {T W} g k _ hW hproper hdim y hy e => ?_⟩
   have := hproper
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g) :=
     inferInstance
-  have hk : Function.Bijective ⇑(Scheme.ΓSpecIso (.of k)).inv :=
+  have hk : Function.Bijective ⇑(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv :=
     (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
-  have hcomp : ⇑((Scheme.ΓSpecIso (.of k)).inv ≫
+  have hcomp : ⇑((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW).appTop) =
       ⇑((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW).appTop ∘
-        ⇑(Scheme.ΓSpecIso (.of k)).inv := by
+        ⇑(AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv := by
     funext x
     exact ConcreteCategory.comp_apply _ _ x
   rw [hcomp, Function.Bijective.of_comp_iff _ hk]
@@ -122,3 +124,4 @@ theorem curvesH01_isOpenSubstack_and_factors_iff_and_properOverField_iff :
 end AlgebraicGeometry
 
 end
+end Stacks

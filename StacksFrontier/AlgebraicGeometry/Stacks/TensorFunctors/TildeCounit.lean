@@ -19,11 +19,13 @@ base-change comparison `𝒪(T) ⊗_A N(U) ⟶ N(T)` of the cartesian module `N`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A square carried through a functor and pasted with a natural square. -/
 lemma map_comp_map_comp_eq_of_comm {C D : Type*} [Category* C] [Category* D] (L : C ⥤ D)
@@ -36,6 +38,7 @@ lemma map_comp_map_comp_eq_of_comm {C D : Type*} [Category* C] [Category* D] (L 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
   FibredSite.wEqualsLocallyBijective_associatedTopology
@@ -43,7 +46,7 @@ attribute [local instance] FibredSite.hasWeakSheafify_associatedTopology
 local notation "𝒪[" Y "]" => AlgebraicStacks.fppfStructureRingSheaf _ _ _ Y
 local notation "𝒪c[" Y "]" => AlgebraicStacks.fppfStructureSheaf _ _ _ Y
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (U : BigFppfOver B S hS)
 
 /-- The final object `𝟙 U` of the site of `U`. -/
 noncomputable abbrev siteTop : (schemeStack.{u, w} B S hS U).val.val.obj := Over.mk (𝟙 U)
@@ -158,7 +161,7 @@ theorem tildeCounit_val_app_tildeUnit (N : SheafOfModules.{u} 𝒪[schemeStack.{
 affine: it is the base-change comparison of the restriction along `T ⟶ U`, and `N` is cartesian
 on affines. -/
 theorem bijective_tildeCounitPresheaf_app (N : SheafOfModules.{u} 𝒪[schemeStack.{u, w} B S hS U])
-    (hN : N.IsQuasicoherentOnSite) (hU : IsAffineOver B S hS U)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (hU : IsAffineOver B S hS U)
     {T : (schemeStack.{u, w} B S hS U).val.val.obj}
     (hT : IsAffineOver B S hS ((schemeStack.{u, w} B S hS U).val.val.p.obj T)) :
     Function.Bijective ((tildeCounitPresheaf N).app (op T)) := by
@@ -186,7 +189,7 @@ theorem bijective_tildeCounitPresheaf_app (N : SheafOfModules.{u} 𝒪[schemeSta
 
 /-- **`Γ(U, N)~ ≅ N` for `N` quasi-coherent on an affine `U`.** -/
 theorem isIso_tildeCounit (N : SheafOfModules.{u} 𝒪[schemeStack.{u, w} B S hS U])
-    (hN : N.IsQuasicoherentOnSite) (hU : IsAffineOver B S hS U) : IsIso (tildeCounit N) :=
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) (hU : IsAffineOver B S hS U) : IsIso (tildeCounit N) :=
   FibredSite.isIso_of_bijective_affine (schemeStack.{u, w} B S hS U).val.isFiberedInGroupoids
     (tildeCounit N) fun T hT => by
       have hη := bijective_tildeUnit_app.{u, w} U (globalSectionsModule.{u, w} N) hT
@@ -218,7 +221,7 @@ theorem tildeCounitPresheaf_naturality {N N' : SheafOfModules.{u} 𝒪[schemeSta
 theorem tildeCounit_naturality {N N' : SheafOfModules.{u} 𝒪[schemeStack.{u, w} B S hS U]}
     (f : N ⟶ N') :
     (tildeFunctor.{u, w} U).map (globalSectionsMap f) ≫ tildeCounit N' = tildeCounit N ≫ f :=
-  Functor.map_comp_map_comp_eq_of_comm _ _ f.val _ _ _ _ f (tildeCounitPresheaf_naturality f)
+  CategoryTheory.Functor.map_comp_map_comp_eq_of_comm _ _ f.val _ _ _ _ f (tildeCounitPresheaf_naturality f)
     (Stacks.SheafOfModules.sheafifyValIso_hom_naturality (𝒪c[schemeStack.{u, w} B S hS U]).obj
       (AlgebraicStacks.isSheaf_structureRingPresheaf B S hS (schemeStack.{u, w} B S hS U)) f)
 
@@ -257,3 +260,4 @@ noncomputable def affineTensorFunctorGlobalSectionsIso (hU : IsAffineOver B S hS
 end Functor
 
 end AlgebraicGeometry.Stack
+end Stacks

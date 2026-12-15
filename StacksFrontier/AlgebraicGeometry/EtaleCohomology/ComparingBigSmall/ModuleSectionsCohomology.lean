@@ -58,13 +58,15 @@ each as an isomorphism of functors to `D(Ab)`, natural in the coefficient object
 * [Stacks Project, Tag 0D6J](https://stacks.math.columbia.edu/tag/0D6J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -258,3 +260,4 @@ public def bigSmallEtaleModuleProjectionPullbackSectionsCohomologyIso :
 end AlgebraicGeometry
 
 end
+end Stacks

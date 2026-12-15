@@ -65,17 +65,19 @@ affine opens, each of which is again an étale chart
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-variable (hnormal : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsNormal Y))
+variable (hnormal : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ IsNormal Y))
 variable (hintegral : IsIntegralSpace B S hS X)
 
 include hX hnormal hintegral in
@@ -87,13 +89,13 @@ again an étale chart (`AlgebraicGeometry.Space.openChart`), the shrinking step 
 the integral affine open it returns is an étale chart over the first one. -/
 theorem exists_isAffine_isIntegral_chart_mem_range (W : SmallEtale B S hS X)
     (x : chartScheme W) :
-    ∃ (Q : SmallEtale B S hS X) (b : Q ⟶ W), IsAffine (chartScheme Q) ∧
-      IsIntegral (chartScheme Q) ∧
+    ∃ (Q : SmallEtale B S hS X) (b : Q ⟶ W), AlgebraicGeometry.IsAffine (chartScheme Q) ∧
+      AlgebraicGeometry.IsIntegral (chartScheme Q) ∧
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS X).map b)) := by
   obtain ⟨-, ⟨O, hOaff, rfl⟩, hxO, -⟩ :=
     (chartScheme W).isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-  have : IsAffine (chartScheme (openChart B S hS X W O)) := hOaff
+  have : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS X W O)) := hOaff
   obtain ⟨O', hxO', hO'aff, -, hO'int⟩ :=
     exists_isAffineOpen_isNormal_isIntegral_of_isAffine_etaleChart B S hS hX hnormal hintegral
       ((SmallEtale.toOver B S hS X).obj (openChart B S hS X W O)) inferInstance
@@ -115,7 +117,7 @@ by construction and étale because every morphism of étale charts is, so the si
 covering by `AlgebraicGeometry.Space.SmallEtale.ofArrows_mem_topology`. -/
 theorem exists_isAffine_isIntegral_ofArrows (W : SmallEtale B S hS X) :
     ∃ (I : Type u) (Y : I → SmallEtale B S hS X) (a : ∀ j, Y j ⟶ W),
-      (∀ j, IsAffine (chartScheme (Y j))) ∧ (∀ j, IsIntegral (chartScheme (Y j))) ∧
+      (∀ j, AlgebraicGeometry.IsAffine (chartScheme (Y j))) ∧ (∀ j, AlgebraicGeometry.IsIntegral (chartScheme (Y j))) ∧
         Sieve.ofArrows Y a ∈ SmallEtale.topology B S hS X W := by
   choose Y a hYaff hYint hYmem using
     exists_isAffine_isIntegral_chart_mem_range B S hS hX hnormal hintegral W
@@ -144,14 +146,14 @@ theorem exists_coversTop_isAffine_isIntegral_generator (L : Modules.{u, u} B S h
     (hL : IsInvertibleModule (⟨X, hX⟩ : AlgebraicSpaces B S hS) L) :
     ∃ (I : Type (u + 1)) (Y : I → SmallEtale B S hS X),
       (SmallEtale.topology B S hS X).CoversTop Y ∧
-        ∀ i, IsAffine (chartScheme (Y i)) ∧ IsIntegral (chartScheme (Y i)) ∧
+        ∀ i, AlgebraicGeometry.IsAffine (chartScheme (Y i)) ∧ AlgebraicGeometry.IsIntegral (chartScheme (Y i)) ∧
           ∃ e : (W : SmallEtale B S hS X) → (W ⟶ Y i) → L.val.obj (op W),
             (∀ (W W' : SmallEtale B S hS X) (k : W ⟶ Y i) (g : W' ⟶ W),
                 (L.val.map g.op).hom (e W k) = e W' (g ≫ k)) ∧
               ∀ (W : SmallEtale B S hS X) (k : W ⟶ Y i),
                 Function.Bijective fun r : chartRing B S hS X hX W ↦ r • e W k := by
   classical
-  choose I V a htcov htgen using fun U : {U : SmallEtale B S hS X // IsAffine (chartScheme U)} ↦
+  choose I V a htcov htgen using fun U : {U : SmallEtale B S hS X // AlgebraicGeometry.IsAffine (chartScheme U)} ↦
     exists_generator_cover_smul_of_isInvertible B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS) L hL U.val
   have h₁ := Stacks.Sites.coversTop_bind (SmallEtale.coversTop_affineCharts B S hS X) a htcov
   choose κ Q b hQaff hQint hQcov using fun p : Σ U, I U ↦
@@ -167,3 +169,4 @@ theorem exists_coversTop_isAffine_isIntegral_generator (L : Modules.{u, u} B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

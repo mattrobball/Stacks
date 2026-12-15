@@ -96,7 +96,7 @@ what [Stacks, Tag 01F2] and [Stacks, Tag 01ES] consume.
 universe v u
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open CochainComplex FilteredComplexSpectralSequence
+open CochainComplex _root_.Stacks.FilteredComplexSpectralSequence
 
 namespace Stacks.Cohomology.Leray
 
@@ -116,19 +116,19 @@ carried across unchanged, because `(FilteredObject.gr p).obj A` *is* the cokerne
 def FirstQuadrantAbutment.ofFilteredObject
     (E : CohomologicalSpectralSequenceNat C 2) (H : ℕ → C) (A : ℕ → FilteredObject C ℤᵒᵖ)
     (abutmentIso : ∀ n : ℕ, (A n).X ≅ H n)
-    (htop : ∀ n : ℕ, (A n).filtration.subobject (op (0 : ℤ)) = ⊤)
-    (hbot : ∀ n : ℕ, (A n).filtration.subobject (op ((n : ℤ) + 1)) = ⊥)
-    (gradedIso : ∀ p q : ℕ, E.pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj (A (p + q))) :
+    (htop : ∀ n : ℕ, (CategoryTheory.Filtration.subobject (A n).filtration (op (0 : ℤ))) = ⊤)
+    (hbot : ∀ n : ℕ, (CategoryTheory.Filtration.subobject (A n).filtration (op ((n : ℤ) + 1))) = ⊥)
+    (gradedIso : ∀ p q : ℕ, (CategoryTheory.SpectralSequence.pageInfinity E (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj (A (p + q))) :
     FirstQuadrantAbutment E H where
   obj n p := (A n).filtration.obj (op (p : ℤ))
-  ι n p := (A n).filtration.step (FilteredObject.succHom (p : ℤ))
+  ι n p := (CategoryTheory.Filtration.step (A n).filtration (CategoryTheory.FilteredObject.succHom (p : ℤ)))
   mono_ι _ _ := inferInstance
   topIso n :=
     have : IsIso ((A n).filtration.ι.app (op (0 : ℤ))) :=
-      (Filtration.subobject_eq_top_iff _ _).1 (htop n)
+      (CategoryTheory.Filtration.subobject_eq_top_iff _ _).1 (htop n)
     asIso ((A n).filtration.ι.app (op (0 : ℤ))) ≪≫ abutmentIso n
-  isZero_bot n := ((Filtration.subobject_eq_bot_iff _ _).1 (hbot n)).some.isZero
+  isZero_bot n := ((CategoryTheory.Filtration.subobject_eq_bot_iff _ _).1 (hbot n)).some.isZero
   gradedIso p q := gradedIso p q
 
 end Stacks.Cohomology.Leray
@@ -146,7 +146,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 file and of everything below it. -/
 
 /-- A quotient of nested subobjects which are in fact equal is zero. -/
-lemma isZero_cokernel_ofLE_of_le {X : C} {U V : Subobject X} (h : U ≤ V) (h' : V ≤ U) :
+lemma _root_.Stacks.CochainComplex.Filtered.isZero_cokernel_ofLE_of_le {X : C} {U V : Subobject X} (h : U ≤ V) (h' : V ≤ U) :
     IsZero (cokernel (Subobject.ofLE U V h)) := by
   have hfac : Subobject.ofLE V U h' ≫ Subobject.ofLE U V h = 𝟙 _ := by
     rw [← cancel_mono V.arrow]; simp
@@ -157,13 +157,13 @@ lemma isZero_cokernel_ofLE_of_le {X : C} {U V : Subobject X} (h : U ≤ V) (h' :
 
 section Induced
 
-variable (K : Filtered C)
+variable (K : Stacks.CochainComplex.Filtered C)
 
 /-- **`F^0H^n(K^•) = H^n(K^•)`** for a filtration which exhausts `K^•` degreewise at the index
 `0`: the inclusion `F^0K^• ⟶ K^•` is then an isomorphism of complexes, hence an isomorphism on
 cohomology, and the image of an isomorphism is everything. -/
 @[ega "0 11.2.4" "special case"]
-lemma inducedFiltrationStep_zero_eq_top
+lemma _root_.Stacks.CochainComplex.Filtered.inducedFiltrationStep_zero_eq_top
     (htop : ∀ n : ℤ, IsIso ((K.filtration.ι.app (op (0 : ℤ))).f n)) (n : ℤ) :
     K.inducedFiltrationStep n 0 = ⊤ := by
   have : IsIso (K.filtration.ι.app (op (0 : ℤ))) := HomologicalComplex.Hom.isIso_of_components _
@@ -178,7 +178,7 @@ lemma inducedFiltrationStep_zero_eq_top
 /-- **`F^{n+1}H^n(K^•) = 0`** for a filtration which vanishes degreewise above the degree: the
 complex `F^{n+1}K^•` is zero in degree `n`, so its `n`-th cohomology vanishes and the image of
 `H^n(F^{n+1}K^•) ⟶ H^n(K^•)` is zero. -/
-lemma inducedFiltrationStep_succ_eq_bot
+lemma _root_.Stacks.CochainComplex.Filtered.inducedFiltrationStep_succ_eq_bot
     (hbot : ∀ p n : ℤ, n < p → IsZero ((K.filtration.obj (op p)).X n)) (n : ℤ) :
     K.inducedFiltrationStep n (n + 1) = ⊥ := by
   have hz : IsZero ((K.filtration.obj (op (n + 1))).homology n) :=
@@ -191,19 +191,19 @@ lemma inducedFiltrationStep_succ_eq_bot
 
 /-- The zeroth step of the induced filtration of `H^n(K^•)`, in the bundled form
 `inducedFilteredObject` carries it, is everything. -/
-lemma inducedFilteredObject_subobject_zero
+lemma _root_.Stacks.CochainComplex.Filtered.inducedFilteredObject_subobject_zero
     (htop : ∀ n : ℤ, IsIso ((K.filtration.ι.app (op (0 : ℤ))).f n)) (n : ℤ) :
-    (K.inducedFilteredObject n).filtration.subobject (op (0 : ℤ)) = ⊤ := by
-  rw [inducedFilteredObject_subobject]
-  exact inducedFiltrationStep_zero_eq_top K htop n
+    (Stacks.CategoryTheory.Filtration.subobject (K.inducedFilteredObject n).filtration (op (0 : ℤ))) = ⊤ := by
+  rw [Stacks.CochainComplex.Filtered.inducedFilteredObject_subobject]
+  exact Stacks.CochainComplex.Filtered.inducedFiltrationStep_zero_eq_top K htop n
 
 /-- The `(n+1)`-st step of the induced filtration of `H^n(K^•)`, in the bundled form
 `inducedFilteredObject` carries it, is zero. -/
-lemma inducedFilteredObject_subobject_succ
+lemma _root_.Stacks.CochainComplex.Filtered.inducedFilteredObject_subobject_succ
     (hbot : ∀ p n : ℤ, n < p → IsZero ((K.filtration.obj (op p)).X n)) (n : ℤ) :
-    (K.inducedFilteredObject n).filtration.subobject (op (n + 1)) = ⊥ := by
-  rw [inducedFilteredObject_subobject]
-  exact inducedFiltrationStep_succ_eq_bot K hbot n
+    (Stacks.CategoryTheory.Filtration.subobject (K.inducedFilteredObject n).filtration (op (n + 1))) = ⊥ := by
+  rw [Stacks.CochainComplex.Filtered.inducedFilteredObject_subobject]
+  exact Stacks.CochainComplex.Filtered.inducedFiltrationStep_succ_eq_bot K hbot n
 
 end Induced
 
@@ -211,7 +211,7 @@ end Induced
 
 section FirstQuadrant
 
-variable (K : Filtered C) (F : ∀ (_p n : ℤ), Subobject (K.X.X n))
+variable (K : Stacks.CochainComplex.Filtered C) (F : ∀ (_p n : ℤ), Subobject (K.X.X n))
   (hF : ∀ p n : ℤ, F p n = Subobject.mk ((K.filtration.ι.app (op p)).f n))
   (Z : ∀ (_r _p n : ℤ), Subobject (K.X.X n))
   (hZ : ∀ r p n : ℤ, Z r p n =
@@ -227,17 +227,17 @@ variable (K : Filtered C) (F : ∀ (_p n : ℤ), Subobject (K.X.X n))
 
 include hF htop in
 /-- A first-quadrant filtration is everything at every non-positive index. -/
-lemma step_eq_top_of_nonpos (p n : ℤ) (hp : p ≤ 0) : F p n = ⊤ := by
+lemma _root_.Stacks.CochainComplex.Filtered.step_eq_top_of_nonpos (p n : ℤ) (hp : p ≤ 0) : F p n = ⊤ := by
   have h0 : F 0 n = ⊤ := by
     rw [hF 0 n]
     exact (Subobject.isIso_iff_mk_eq_top _).mp (htop n)
   refine top_le_iff.mp ?_
   rw [← h0, hF 0 n, hF p n]
-  exact filtrationSubobject_antitone K p 0 n hp
+  exact Stacks.CochainComplex.filtrationSubobject_antitone K p 0 n hp
 
 include hF hbot in
 /-- A first-quadrant filtration of `K^n` vanishes at every index above `n`. -/
-lemma step_eq_bot_of_lt (p n : ℤ) (hp : n < p) : F p n = ⊥ := by
+lemma _root_.Stacks.CochainComplex.Filtered.step_eq_bot_of_lt (p n : ℤ) (hp : n < p) : F p n = ⊥ := by
   rw [hF p n, Subobject.mk_eq_bot_iff_zero]
   exact (hbot p n hp).eq_of_src _ _
 
@@ -245,7 +245,7 @@ include htop hbot in
 /-- **A first-quadrant filtration is degreewise finite.**  It exhausts `K^n` at the index `0` and
 vanishes at the index `n + 1`, which is the two halves of
 `CategoryTheory.Filtration.IsDegreewiseFinite` read off the hypotheses. -/
-lemma isDegreewiseFinite_of_firstQuadrant : K.filtration.IsDegreewiseFinite :=
+lemma _root_.Stacks.CochainComplex.Filtered.isDegreewiseFinite_of_firstQuadrant : (Stacks.CategoryTheory.Filtration.IsDegreewiseFinite K.filtration) :=
   fun n => ⟨0, n + 1, htop n, hbot (n + 1) n (by omega)⟩
 
 include hF hZ hD hE htop hbot in
@@ -257,20 +257,20 @@ vanished and the numerator `Z_r^{p,q}` of the page is zero.  For `p < 0` the two
 and `F^{p+1}K^n` are both the whole of `K^n`, so `Z_r^{p,q}` and `Z_{r-1}^{p+1,q}` are the *same*
 subobject of `K^n`; the latter is a summand of the denominator `D_r^{p,q}`, so the page vanishes.
 Neither case needs any boundedness or regularity input. -/
-lemma isFirstQuadrant_of_firstQuadrantFiltration :
-    SpectralSequence.IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ)) E := by
+lemma _root_.Stacks.CochainComplex.Filtered.isFirstQuadrant_of_firstQuadrantFiltration :
+    Stacks.CategoryTheory.SpectralSequence.IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ)) E := by
   rintro r hr ⟨p, q⟩ hx
-  refine IsZero.of_iso (isZero_cokernel_ofLE_of_le _ (le_inf ?_ le_rfl))
+  refine IsZero.of_iso (Stacks.CochainComplex.Filtered.isZero_cokernel_ofLE_of_le _ (le_inf ?_ le_rfl))
     (hE r p q (p + q) hr rfl)
   rcases hx with hp | hq
   · have hp' : p < 0 := hp
     rw [hD r p (p + q)]
     refine le_trans (le_of_eq ?_) le_sup_left
     rw [hZ r p (p + q), hZ (r - 1) (p + 1) (p + q), show p + 1 + (r - 1) = p + r by ring,
-      step_eq_top_of_nonpos K F hF htop p (p + q) (by omega),
-      step_eq_top_of_nonpos K F hF htop (p + 1) (p + q) (by omega)]
+      Stacks.CochainComplex.Filtered.step_eq_top_of_nonpos K F hF htop p (p + q) (by omega),
+      Stacks.CochainComplex.Filtered.step_eq_top_of_nonpos K F hF htop (p + 1) (p + q) (by omega)]
   · have hq' : q < 0 := hq
-    rw [hZ r p (p + q), step_eq_bot_of_lt K F hF hbot p (p + q) (by omega), bot_inf_eq]
+    rw [hZ r p (p + q), Stacks.CochainComplex.Filtered.step_eq_bot_of_lt K F hF hbot p (p + q) (by omega), bot_inf_eq]
     exact bot_le
 
 include hF hZ hD hE htop hbot in
@@ -278,22 +278,22 @@ include hF hZ hD hE htop hbot in
 cohomological spectral sequence.**  The pages are those of `E`, reindexed from `ℤ × ℤ` to `ℕ × ℕ`
 and read from the page `2` on; see
 `StacksFrontier/Algebra/Homology/SpectralSequence/ConvergenceNat.lean`. -/
-def natE₂Sequence : E₂CohomologicalSpectralSequenceNat C :=
-  SpectralSequence.natRestrictE₂Shift E
-    (isFirstQuadrant_of_firstQuadrantFiltration K F hF Z hZ D hD E hE htop hbot)
+def _root_.Stacks.CochainComplex.Filtered.natE₂Sequence : E₂CohomologicalSpectralSequenceNat C :=
+  Stacks.CategoryTheory.SpectralSequence.natRestrictE₂Shift E
+    (Stacks.CochainComplex.Filtered.isFirstQuadrant_of_firstQuadrantFiltration K F hF Z hZ D hD E hE htop hbot)
 
 include hF hZ hD hE htop hbot in
 /-- **`E_∞^{p,q} ≅ gr^pH^{p+q}(K^•)` for the reindexed spectral sequence.**  The convergence
 identification `CochainComplex.Filtered.pageInfinityIsoGr` of
 `StacksFrontier/Algebra/Homology/SpectralSequence/Convergence.lean`, transported along the
 start-page shift and the first-quadrant reindexing. -/
-def natE₂Sequence_pageInfinityIsoGr (p q : ℕ) :
-    (natE₂Sequence K F hF Z hZ D hD E hE htop hbot).pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj (K.inducedFilteredObject ((p + q : ℕ) : ℤ)) :=
-  SpectralSequence.natRestrictE₂Shift_pageInfinityIso E
-    (isFirstQuadrant_of_firstQuadrantFiltration K F hF Z hZ D hD E hE htop hbot) (p, q) ≪≫
-  pageInfinityIsoGr K F hF Z hZ D hD E hE
-    (isDegreewiseFinite_of_firstQuadrant K htop hbot) (p : ℤ) (q : ℤ)
+def _root_.Stacks.CochainComplex.Filtered.natE₂Sequence_pageInfinityIsoGr (p q : ℕ) :
+    (Stacks.CategoryTheory.SpectralSequence.pageInfinity (Stacks.CochainComplex.Filtered.natE₂Sequence K F hF Z hZ D hD E hE htop hbot) (p, q)) ≅
+      (Stacks.CategoryTheory.FilteredObject.gr (p : ℤ)).obj (K.inducedFilteredObject ((p + q : ℕ) : ℤ)) :=
+  Stacks.CategoryTheory.SpectralSequence.natRestrictE₂Shift_pageInfinityIso E
+    (Stacks.CochainComplex.Filtered.isFirstQuadrant_of_firstQuadrantFiltration K F hF Z hZ D hD E hE htop hbot) (p, q) ≪≫
+  Stacks.CochainComplex.Filtered.pageInfinityIsoGr K F hF Z hZ D hD E hE
+    (Stacks.CochainComplex.Filtered.isDegreewiseFinite_of_firstQuadrant K htop hbot) (p : ℤ) (q : ℤ)
 
 include hF hZ hD hE htop hbot in
 /-- **The abutment datum: the spectral sequence of a first-quadrant filtered complex abuts to its
@@ -303,14 +303,14 @@ first quadrant, and its graded pieces are the terms of the infinity page by [Sta
 
 This is the datum the five-term exact sequence of [Stacks, Tag 01F2] -- `inflation`,
 `restriction`, `transgression` and the four exactness statements -- consumes. -/
-def firstQuadrantAbutment :
-    FirstQuadrantAbutment (natE₂Sequence K F hF Z hZ D hD E hE htop hbot)
+def _root_.Stacks.CochainComplex.Filtered.firstQuadrantAbutment :
+    FirstQuadrantAbutment (Stacks.CochainComplex.Filtered.natE₂Sequence K F hF Z hZ D hD E hE htop hbot)
       (fun n : ℕ => K.X.homology (n : ℤ)) :=
   FirstQuadrantAbutment.ofFilteredObject _ _ (fun n : ℕ => K.inducedFilteredObject (n : ℤ))
     (fun _ => Iso.refl _)
-    (fun n => inducedFilteredObject_subobject_zero K htop (n : ℤ))
-    (fun n => inducedFilteredObject_subobject_succ K hbot (n : ℤ))
-    (natE₂Sequence_pageInfinityIsoGr K F hF Z hZ D hD E hE htop hbot)
+    (fun n => Stacks.CochainComplex.Filtered.inducedFilteredObject_subobject_zero K htop (n : ℤ))
+    (fun n => Stacks.CochainComplex.Filtered.inducedFilteredObject_subobject_succ K hbot (n : ℤ))
+    (Stacks.CochainComplex.Filtered.natE₂Sequence_pageInfinityIsoGr K F hF Z hZ D hD E hE htop hbot)
 
 end FirstQuadrant
 
@@ -318,7 +318,7 @@ end FirstQuadrant
 
 section Canonical
 
-variable (K : Filtered C)
+variable (K : Stacks.CochainComplex.Filtered C)
   (htop : ∀ n : ℤ, IsIso ((K.filtration.ι.app (op (0 : ℤ))).f n))
   (hbot : ∀ p n : ℤ, n < p → IsZero ((K.filtration.obj (op p)).X n))
 
@@ -327,26 +327,26 @@ include htop hbot in
 cohomological spectral sequence.**  `natE₂Sequence` for
 `CochainComplex.Filtered.spectralSequenceFunctor`, whose pages are the subquotients
 `Z_r^{p,q}/(D_r^{p,q} ⊓ Z_r^{p,q})` on the nose. -/
-def natE₂SequenceOfFiltered : E₂CohomologicalSpectralSequenceNat C :=
-  natE₂Sequence K (filtrationSubobject K) (fun _ _ => rfl)
-    (cycles K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
-    (boundaries K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
-    (spectralSequenceFunctor.obj K)
-    (fun r p' q' n' hr hn' => by subst hn'; exact pageIso K r p' q' hr) htop hbot
+def _root_.Stacks.CochainComplex.Filtered.natE₂SequenceOfFiltered : E₂CohomologicalSpectralSequenceNat C :=
+  Stacks.CochainComplex.Filtered.natE₂Sequence K (Stacks.CochainComplex.filtrationSubobject K) (fun _ _ => rfl)
+    (cycles K.X (Stacks.CochainComplex.filtrationSubobject K)) (fun _ _ _ => rfl)
+    (boundaries K.X (Stacks.CochainComplex.filtrationSubobject K)) (fun _ _ _ => rfl)
+    (Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj K)
+    (fun r p' q' n' hr hn' => by subst hn'; exact Stacks.CochainComplex.Filtered.pageIso K r p' q' hr) htop hbot
 
 include htop hbot in
 /-- **The abutment datum for the canonical spectral sequence of a first-quadrant filtered
 complex.**  `firstQuadrantAbutment` for `CochainComplex.Filtered.spectralSequenceFunctor`: the
 only hypotheses left are that the filtration of `K^•` exhausts it at the index `0` and vanishes
 above the degree. -/
-def firstQuadrantAbutmentOfFiltered :
-    FirstQuadrantAbutment (natE₂SequenceOfFiltered K htop hbot)
+def _root_.Stacks.CochainComplex.Filtered.firstQuadrantAbutmentOfFiltered :
+    FirstQuadrantAbutment (Stacks.CochainComplex.Filtered.natE₂SequenceOfFiltered K htop hbot)
       (fun n : ℕ => K.X.homology (n : ℤ)) :=
-  firstQuadrantAbutment K (filtrationSubobject K) (fun _ _ => rfl)
-    (cycles K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
-    (boundaries K.X (filtrationSubobject K)) (fun _ _ _ => rfl)
-    (spectralSequenceFunctor.obj K)
-    (fun r p' q' n' hr hn' => by subst hn'; exact pageIso K r p' q' hr) htop hbot
+  Stacks.CochainComplex.Filtered.firstQuadrantAbutment K (Stacks.CochainComplex.filtrationSubobject K) (fun _ _ => rfl)
+    (cycles K.X (Stacks.CochainComplex.filtrationSubobject K)) (fun _ _ _ => rfl)
+    (boundaries K.X (Stacks.CochainComplex.filtrationSubobject K)) (fun _ _ _ => rfl)
+    (Stacks.CochainComplex.Filtered.spectralSequenceFunctor.obj K)
+    (fun r p' q' n' hr hn' => by subst hn'; exact Stacks.CochainComplex.Filtered.pageIso K r p' q' hr) htop hbot
 
 end Canonical
 

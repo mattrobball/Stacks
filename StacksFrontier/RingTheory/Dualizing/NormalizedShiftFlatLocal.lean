@@ -41,7 +41,7 @@ As an input for the algebraization statements, in the local algebraization situa
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -54,15 +54,15 @@ namespace Dualizing
 under `𝔪_R` and `p R = 𝔪_R`, sends a normalized dualizing complex `ω` over `A` to a complex whose
 shift by `-dim(A/p)` is a normalized dualizing complex over `R`: factor `A → A_p → R`, apply
 [Stacks, Tag 0A7Z] to `A → A_p` and [Stacks, Tag 0AWD] to `A_p → R`. -/
-public theorem isNormalizedDualizingComplex_totalDerivedExtensionScalars_shift
+public theorem _root_.Stacks.Dualizing.isNormalizedDualizingComplex_totalDerivedExtensionScalars_shift
     {A R : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R] [Algebra A R] [Module.Flat A R]
-    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : IsNormalizedDualizingComplex.{u, u} ω)
+    (ω : DerivedCategory (ModuleCat.{u} A)) (hω : Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u} ω)
     (p : Ideal A) [p.IsPrime]
     (hp : (IsLocalRing.maximalIdeal R).comap (algebraMap A R) = p)
     (hmax : p.map (algebraMap A R) = IsLocalRing.maximalIdeal R)
     (e : ℕ) (he : ringKrullDim (A ⧸ p) = (e : WithBot ℕ∞)) :
-    IsNormalizedDualizingComplex.{u, u}
+    Stacks.Dualizing.IsNormalizedDualizingComplex.{u, u}
       (((totalDerivedExtensionScalars.{u, u, u} (algebraMap A R)).functor.obj ω)⟦-(e : ℤ)⟧) := by
   let Ap := Localization.AtPrime p
   have : IsNoetherianRing Ap := IsLocalization.isNoetherianRing p.primeCompl Ap inferInstance
@@ -86,20 +86,20 @@ public theorem isNormalizedDualizingComplex_totalDerivedExtensionScalars_shift
     have hm' := Ideal.mem_map_of_mem (algebraMap Ap R) ((mem_maximalIdeal a).mpr hna)
     rw [hmaxAp] at hm'
     exact (mem_maximalIdeal _).mp hm' ha
-  have h2 := isNormalizedDualizingComplex_extendScalars_of_flat.{u, u, u} hmaxAp _
-    (isNormalizedDualizingComplex_localizationAtPrime_shift ω hω p e he)
+  have h2 := Stacks.Dualizing.isNormalizedDualizingComplex_extendScalars_of_flat.{u, u, u} hmaxAp _
+    (Stacks.Dualizing.isNormalizedDualizingComplex_localizationAtPrime_shift ω hω p e he)
   have : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} (algebraMap Ap R)) :=
-    extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
+    Stacks.extendScalars_preservesFiniteLimits_of_flat'.{u, u} _
       (RingHom.flat_algebraMap_iff.mpr inferInstance)
   rw [← hg]
-  refine (isNormalizedDualizingComplex_congr ?_).mp h2
+  refine (Stacks.Dualizing.isNormalizedDualizingComplex_congr ?_).mp h2
   exact ((ModuleCat.extendScalars (algebraMap Ap R)).mapDerivedCategory.commShiftIso
       (-(e : ℤ))).app _ ≪≫
     (shiftFunctor _ (-(e : ℤ))).mapIso
-      (((totalDerivedExtensionScalarsIsoExtendScalars (algebraMap Ap R)).app _).symm ≪≫
+      (((Stacks.Dualizing.totalDerivedExtensionScalarsIsoExtendScalars (algebraMap Ap R)).app _).symm ≪≫
         (totalDerivedExtensionScalars.{u, u, u} g).functor.mapIso
           ((totalDerivedExtensionScalars.{u, u, u} (algebraMap A Ap)).functor.mapIso
-            ((uliftDerivedSelfIso A).app ω)) ≪≫
+            ((Stacks.Dualizing.uliftDerivedSelfIso A).app ω)) ≪≫
         (totalDerivedExtensionScalarsComp.{u, u} (algebraMap A Ap) g).app ω)
 
 end Dualizing

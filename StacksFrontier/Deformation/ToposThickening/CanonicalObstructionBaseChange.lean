@@ -61,13 +61,14 @@ obstruction morphisms themselves do not, being characterized uniquely by
 * [Stacks Project, Tag 0DYR](https://stacks.math.columbia.edu/tag/0DYR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars CochainComplex.DerivedExtensionScalars
   CochainComplex.DerivedTensor
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -196,7 +197,7 @@ private lemma derivedCurvature_baseChange
 /-- A K-flat free representative of `K` base-changes to a representative of its base change. -/
 noncomputable def baseChangeRepresentativeIso
     {K : DerivedCategory (ModuleCat.{u} R)}
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (e : DerivedCategory.Q.obj P ≅ K) :
     DerivedCategory.Q.obj ((mapCochainComplex b).obj P) ≅
       (derivedExtensionScalarsGeneral.{u, u, u} b).functor.obj K :=
@@ -207,7 +208,7 @@ noncomputable def baseChangeRepresentativeIso
 followed by the comparison `β (Q P) ⟶ Q (S ⊗_R P)`. -/
 lemma baseChangeRepresentativeIso_inv
     {K : DerivedCategory (ModuleCat.{u} R)}
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (e : DerivedCategory.Q.obj P ≅ K) :
     (baseChangeRepresentativeIso b P hP e).inv =
       (derivedExtensionScalarsGeneral.{u, u, u} b).functor.map e.inv ≫
@@ -217,9 +218,9 @@ lemma baseChangeRepresentativeIso_inv
 target of the base change. -/
 noncomputable def obstructionTargetBaseChangeMap
     {K : DerivedCategory (ModuleCat.{u} R)}
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (e : DerivedCategory.Q.obj P ≅ K)
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : T.KFlat)
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hQq : IsIso (DerivedCategory.Q.map q)) :
     (derivedExtensionScalarsGeneral.{u, u, u} b).functor.obj
         (((canonicalDerivedTensorProductFunctor R).obj K).obj (squareZeroKernelObject fR hfR)) ⟶
@@ -248,10 +249,10 @@ theorem isCanonicalObstructionMap_baseChange
     (hωS : IsCanonicalObstructionMap fS hfS
       ((derivedExtensionScalarsGeneral.{u, u, u} b).functor.obj K) ωS)
     (P : CochainComplex (ModuleCat.{u} R) ℤ) (m : ℤ) (hPLE : P.IsStrictlyLE m)
-    (hfree : ∀ n, Module.Free R (P.X n)) (hP : P.KFlat)
+    (hfree : ∀ n, Module.Free R (P.X n)) (hP : (Stacks.CochainComplex.KFlat P))
     (e : DerivedCategory.Q.obj P ≅ K)
     (T : CochainComplex (ModuleCat.{u} R) ℤ) (k : ℤ) (hTLE : T.IsStrictlyLE k)
-    (hTproj : ∀ i, Projective (T.X i)) (hT : T.KFlat)
+    (hTproj : ∀ i, Projective (T.X i)) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : QuasiIso q)
     (hQq : IsIso (DerivedCategory.Q.map q)) :
     (derivedExtensionScalarsGeneral.{u, u, u} b).functor.map ωR ≫
@@ -316,9 +317,9 @@ transports by the representative. -/
 theorem isIso_obstructionTargetBaseChangeMap
     (hJ : RingHom.ker fS = Ideal.map a (RingHom.ker fR)) (ha : a.Flat) (hb : b.Flat)
     {K : DerivedCategory (ModuleCat.{u} R)}
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (e : DerivedCategory.Q.obj P ≅ K)
-    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : T.KFlat)
+    (T : CochainComplex (ModuleCat.{u} R) ℤ) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : QuasiIso q)
     (hQq : IsIso (DerivedCategory.Q.map q)) :
     IsIso (obstructionTargetBaseChangeMap fR hfR fS hfS a b hcomm P hP e T hT q hQq) := by
@@ -348,10 +349,10 @@ theorem canonicalObstructionMap_baseChange
     (K : DerivedCategory (ModuleCat.{u} R))
     (hK : (DerivedCategory.TStructure.t (C := ModuleCat.{u} R)).minus K)
     (P : CochainComplex (ModuleCat.{u} R) ℤ) (m : ℤ) (hPLE : P.IsStrictlyLE m)
-    (hfree : ∀ n, Module.Free R (P.X n)) (hP : P.KFlat)
+    (hfree : ∀ n, Module.Free R (P.X n)) (hP : (Stacks.CochainComplex.KFlat P))
     (e : DerivedCategory.Q.obj P ≅ K)
     (T : CochainComplex (ModuleCat.{u} R) ℤ) (k : ℤ) (hTLE : T.IsStrictlyLE k)
-    (hTproj : ∀ i, Projective (T.X i)) (hT : T.KFlat)
+    (hTproj : ∀ i, Projective (T.X i)) (hT : (Stacks.CochainComplex.KFlat T))
     (q : T ⟶ kernelComplex fR hfR) (hq : QuasiIso q)
     (hQq : IsIso (DerivedCategory.Q.map q)) :
     (derivedExtensionScalarsGeneral.{u, u, u} b).functor.map
@@ -405,11 +406,11 @@ theorem exists_isIso_obstructionTargetBaseChange
   have hproj : ∀ n, Projective (P.X n) := fun n => by
     have := hfree n
     infer_instance
-  have hP : P.KFlat := kFlat_of_isStrictlyLE_projective P m hproj
+  have hP : (Stacks.CochainComplex.KFlat P) := kFlat_of_isStrictlyLE_projective P m hproj
   obtain ⟨T, k, q, hTLE, hTproj, hq⟩ := exists_projective_kernelComplex_resolution fR hfR
   have := hTLE
   have := hq
-  have hT : T.KFlat := kFlat_of_isStrictlyLE_projective T k hTproj
+  have hT : (Stacks.CochainComplex.KFlat T) := kFlat_of_isStrictlyLE_projective T k hTproj
   have hQq : IsIso (DerivedCategory.Q.map q) := inferInstance
   exact ⟨obstructionTargetBaseChangeMap fR hfR fS hfS a b hcomm P hP e T hT q hQq,
     isIso_obstructionTargetBaseChangeMap fR hfR fS hfS a b hcomm hJ ha hb P hP e T hT q hq hQq,
@@ -419,3 +420,4 @@ theorem exists_isIso_obstructionTargetBaseChange
 end Deformation.Obstruction
 
 end
+end Stacks

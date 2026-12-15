@@ -40,7 +40,7 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
   Stacks.Sheaves.StalkTransport
 
 universe w v u v' u'
@@ -84,7 +84,7 @@ def pushforwardStalkNatTrans (Φ : X.J.Point.{w}) (Ψ : Y.J.Point.{w})
     exact congrArg (moduleStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N')
       (ConcreteCategory.congr_hom
         ((f.toToposHom.pushforwardFiberMap Φ Ψ e).naturality
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map g)) x)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map g)) x)
 
 /-- The component of `pushforwardStalkNatTrans` at `N` is `pushforwardStalkHom`. -/
 lemma pushforwardStalkNatTrans_app_apply (Φ : X.J.Point.{w}) (Ψ : Y.J.Point.{w})
@@ -106,13 +106,13 @@ variable (Ψ : Y.J.Point.{w}) {ι : Type w} (Φ : ι → X.J.Point.{w})
 `N`. -/
 def pushforwardStalkPiNatTrans :
     pushforwardModules f ⋙ abelianStalk Ψ (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ⟶
-      piObjFunctor (fun i => abelianStalk (Φ i) (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) where
+      CategoryTheory.Limits.piObjFunctor (fun i => abelianStalk (Φ i) (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) where
   app N :=
     Pi.lift (f := fun i => (abelianStalk (Φ i) (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj N)
       fun i => (pushforwardStalkNatTrans f (Φ i) Ψ (e i)).app N
   naturality N N' g := by
     refine Limits.Pi.hom_ext _ _ fun i => ?_
-    rw [Category.assoc, Category.assoc, Limits.Pi.lift_comp_π, piObjFunctor_map, Limits.Pi.map_π,
+    rw [Category.assoc, Category.assoc, Limits.Pi.lift_comp_π, CategoryTheory.Limits.piObjFunctor_map, Limits.Pi.map_π,
       Limits.Pi.lift_comp_π_assoc]
     exact (pushforwardStalkNatTrans f (Φ i) Ψ (e i)).naturality g
 
@@ -194,12 +194,12 @@ theorem preservesColimitsOfSize_pushforwardModules_of_isConservativeFamilyOfPoin
           (inferInstance : HasLimitsOfSize.{w, w} AddCommGrpCat.{w}).has_limits_of_shape _
         have := isIso_pushforwardStalkPiNatTrans f Ψ.obj Φ e hΦ
         have : PreservesColimitsOfShape K
-            (piObjFunctor
+            (CategoryTheory.Limits.piObjFunctor
               (fun i => abelianStalk (Φ i) (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
-          preservesColimitsOfShape_piObjFunctor ι _
+          CategoryTheory.Limits.preservesColimitsOfShape_piObjFunctor ι _
         exact preservesColimitsOfShape_of_natIso
           (asIso (pushforwardStalkPiNatTrans f Ψ.obj Φ e)).symm
-    exact hs.preservesColimitsOfShape (pushforwardModules f)
+    exact (CategoryTheory.JointlyReflectIsomorphisms.preservesColimitsOfShape (hs := hs) (pushforwardModules f))
 
 end Stacks.SheafOfModules
 

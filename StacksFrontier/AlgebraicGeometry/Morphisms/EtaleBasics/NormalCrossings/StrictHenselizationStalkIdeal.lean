@@ -113,8 +113,8 @@ private theorem map_stalk_comap_fromSpecStalk_closedPoint {X : Scheme.{u}}
 local rings. -/
 private theorem isSystemOfParameters_map_of_ringEquiv {A B : Type u} [CommRing A] [IsLocalRing A]
     [CommRing B] [IsLocalRing B] (e : A ≃+* B) {rs : List A}
-    (hgen : Ideal.ofList rs = maximalIdeal A) (hsop : IsSystemOfParameters rs) :
-    IsSystemOfParameters (rs.map e.toRingHom) ∧
+    (hgen : Ideal.ofList rs = maximalIdeal A) (hsop : Stacks.IsLocalRing.IsSystemOfParameters rs) :
+    Stacks.IsLocalRing.IsSystemOfParameters (rs.map e.toRingHom) ∧
       Ideal.ofList (rs.map e.toRingHom) = maximalIdeal B := by
   have hmap : Ideal.ofList (rs.map e.toRingHom) = maximalIdeal B := by
     rw [← Ideal.map_ofList e.toRingHom rs, hgen]
@@ -133,7 +133,7 @@ public abbrev IsStrictNormalCrossingsAtStrictHenselizations {X : Scheme.{u}}
     ∀ (L : Type u) [Field L] [Algebra (ResidueField (X.presheaf.stalk x)) L]
       [IsSepClosure (ResidueField (X.presheaf.stalk x)) L]
       (Ash : Type u) [CommRing Ash] [IsLocalRing Ash] [Algebra (X.presheaf.stalk x) Ash]
-      [IsHenselization (X.presheaf.stalk x) L Ash],
+      [Stacks.IsLocalRing.IsHenselization (X.presheaf.stalk x) L Ash],
       haveI : IsNoetherianRing Ash :=
         IsLocalRing.isNoetherianRing_of_isHenselization (A := X.presheaf.stalk x) L
       IsStrictNormalCrossingsDivisor (D.comap
@@ -152,7 +152,7 @@ theorem exists_isSystemOfParameters_map_stalk_of_comap_fromSpecStalk {X : Scheme
     [Algebra (X.presheaf.stalk x) R] [IsLocalHom (algebraMap (X.presheaf.stalk x) R)]
     (hSNC : IsStrictNormalCrossingsDivisor (D.comap (Spec.map (CommRingCat.ofHom
       (algebraMap (X.presheaf.stalk x) R)) ≫ X.fromSpecStalk x))) :
-    IsRegularLocalRing R ∧ ∃ (hs : List R) (s : ℕ), IsSystemOfParameters hs ∧
+    IsRegularLocalRing R ∧ ∃ (hs : List R) (s : ℕ), Stacks.IsLocalRing.IsSystemOfParameters hs ∧
       Ideal.ofList hs = maximalIdeal R ∧ 1 ≤ s ∧ s ≤ hs.length ∧
       (AlgebraicGeometry.IdealSheafData.stalk D x).map (algebraMap (X.presheaf.stalk x) R)
         = Ideal.span {(hs.take s).prod} := by

@@ -127,16 +127,18 @@ registered.
 * [Stacks Project, Tag 08H7](https://stacks.math.columbia.edu/tag/08H7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `ε` in the shape the modules development consumes -/
 
@@ -152,7 +154,7 @@ underlying sites differ and nothing asks them to agree. -/
 abbrev toZariskiRingedToposModulesHom :
     Stacks.Sheaves.RingedToposModules.RingedToposHom
       (smallEtaleRingedSite B S hS).toRingedTopos
-      S.zariskiRingedSite.toRingedTopos :=
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos :=
   (toZariskiRingedSiteHom B S hS).toRingedToposHom.toRingedToposModulesHom
 
 /-- **The pullback of sheaves of modules along `ε`, taken along the morphism of ringed topoi, is
@@ -173,7 +175,7 @@ def pullbackModulesToZariskiIso :
 product of Tag 01CB on the ringed space of `S`. -/
 theorem tensorSheafBifunctorZariski_obj (M N : S.Modules) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      S.zariskiRingedSite.toRingedTopos.O).obj M).obj N =
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj M).obj N =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(S).presheaf, (S).IsSheaf⟩).obj M).obj N := rfl
 
@@ -201,7 +203,7 @@ topoi attached to `ε`, by `AlgebraicGeometry.SmallEtale.pullbackModulesToZarisk
 `Stacks.SheafOfModules.pullbackTensorIso` is Stacks 03EL for that pullback. -/
 def associatedModuleTensorIso (M N : S.Modules) :
     (associatedModule B S hS).obj (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      S.zariskiRingedSite.toRingedTopos.O).obj M).obj N) ≅
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj M).obj N) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u} ((smallEtaleRingedSite B S
         hS).toRingedTopos.O)).obj ((associatedModule B S hS).obj M)).obj ((associatedModule B S
         hS).obj N) :=
@@ -225,7 +227,7 @@ hypotheses are over `Stacks.RingedSpace.structureSheafRing S.toRingedSpace` whil
 theorem isQuasicoherent_tensorSheaf_of_isQuasicoherent (M N : S.Modules)
     (hM : SheafOfModules.IsQuasicoherent M) (hN : SheafOfModules.IsQuasicoherent N) :
     SheafOfModules.IsQuasicoherent (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-      S.zariskiRingedSite.toRingedTopos.O).obj M).obj N) :=
+      (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj M).obj N) :=
   @AlgebraicGeometry.tensorSheaf_isQuasicoherent S.toRingedSpace M N hM hN
 
 /-- **The Zariski restriction of a tensor product of quasi-coherent modules on the small étale
@@ -245,11 +247,11 @@ to that tensor product by Stacks 01CE.
 Quasi-coherence of the restrictions themselves is not a hypothesis: it is the theorem
 `AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule`. -/
 def restrictModuleTensorIso (M N : SheafOfModules.{u} (structureSheaf B S hS))
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     (restrictModule B S hS).obj (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       ((smallEtaleRingedSite B S hS).toRingedTopos.O)).obj M).obj N) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        S.zariskiRingedSite.toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
+        (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
         ((restrictModule B S hS).obj N) := by
   have hM₀ : SheafOfModules.IsQuasicoherent ((restrictModule B S hS).obj M) :=
     isQuasicoherent_restrictModule B S hS M hM
@@ -260,15 +262,15 @@ def restrictModuleTensorIso (M N : SheafOfModules.{u} (structureSheaf B S hS))
   have cN : (associatedModule B S hS).obj ((restrictModule B S hS).obj N) ≅ N :=
     @asIso _ _ _ _ _ (isIso_counit B S hS N hN hN₀)
   have eu : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-    S.zariskiRingedSite.toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
+    (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
     ((restrictModule B S hS).obj N) ≅
       (restrictModule B S hS).obj ((associatedModule B S hS).obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          S.zariskiRingedSite.toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
+          (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
           ((restrictModule B S hS).obj N))) :=
     @asIso _ _ _ _ _ (unitIsoOnQuasicoherent B S hS
       ⟨((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        S.zariskiRingedSite.toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
+        (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O).obj ((restrictModule B S hS).obj M)).obj
         ((restrictModule B S hS).obj N),
         isQuasicoherent_tensorSheaf_of_isQuasicoherent S _ _ hM₀ hN₀⟩)
   exact (restrictModule B S hS).mapIso
@@ -281,3 +283,4 @@ def restrictModuleTensorIso (M N : SheafOfModules.{u} (structureSheaf B S hS))
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -73,9 +73,10 @@ around the construction of Stacks 0AIF, not numbered statements of the source.
 * [Stacks Project, Tag 0AN9](https://stacks.math.columbia.edu/tag/0AN9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -149,10 +150,11 @@ end WeakIdeals
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] sheaf_hasColimits
 
@@ -163,7 +165,7 @@ points: a point of `Y` is the image of a point of some `Yᵢ`, whose image in `Z
 of it. -/
 theorem isSurjective_of_isLocallySurjective_sigmaDesc_of_factors {I : Type (u + 1)}
     {Yi : I → FppfSheaf B S hS} {Z Y : FppfSheaf B S hS} (c : ∀ i, Yi i ⟶ Y)
-    (hc : Sheaf.IsLocallySurjective (Sigma.desc c)) {q : Z ⟶ Y} (p : ∀ i, Yi i ⟶ Z)
+    (hc : Sheaf.IsLocallySurjective (Limits.Sigma.desc c)) {q : Z ⟶ Y} (p : ∀ i, Yi i ⟶ Z)
     (hp : ∀ i, p i ≫ q = c i) :
     IsSurjective B S hS q := by
   intro y
@@ -193,8 +195,8 @@ of definition: the spectrum of the quotient of the `i`-th factor by the `i`-th c
 ideal, included along the `i`-th projection. -/
 def piStageIncl
     (J : { I : Ideal (∀ i, A i) // TopologicalRing.IsWeakIdealOfDefinition I }) (i : ι) :
-    Spec (.of (A i ⧸ (piCoordIdeal J i).val)) ⟶ Spec (.of ((∀ j, A j) ⧸ J.val)) :=
-  Spec.map (CommRingCat.ofHom (Ideal.quotientMap (piCoordIdeal J i).val (Pi.evalRingHom A i)
+    AlgebraicGeometry.Spec (.of (A i ⧸ (piCoordIdeal J i).val)) ⟶ AlgebraicGeometry.Spec (.of ((∀ j, A j) ⧸ J.val)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap (piCoordIdeal J i).val (Pi.evalRingHom A i)
     Ideal.le_comap_map))
 
 omit [Finite ι] in
@@ -217,40 +219,40 @@ product of the quotients of the factors by its coordinate ideals, and the spectr
 product of rings is the coproduct of the spectra. -/
 noncomputable def isColimitPiStageCofan
     (J : { I : Ideal (∀ i, A i) // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    IsColimit (Cofan.mk (Spec (.of ((∀ j, A j) ⧸ J.val))) (piStageIncl J)) := by
+    IsColimit (Cofan.mk (AlgebraicGeometry.Spec (.of ((∀ j, A j) ⧸ J.val))) (piStageIncl J)) := by
   let Rq : ι → CommRingCat.{u} := fun i ↦ CommRingCat.of (A i ⧸ (piCoordIdeal J i).val)
-  have hsigma : IsColimit (Cofan.mk (Spec (.of (∀ i, A i ⧸ (piCoordIdeal J i).val)))
-      (fun i ↦ Spec.map (CommRingCat.ofHom
+  have hsigma : IsColimit (Cofan.mk (AlgebraicGeometry.Spec (.of (∀ i, A i ⧸ (piCoordIdeal J i).val)))
+      (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Pi.evalRingHom (fun j ↦ A j ⧸ (piCoordIdeal J j).val) i)))) :=
-    Cofan.isColimitOfIso (coproductIsCoproduct fun i ↦ Spec (Rq i))
-      (asIso (sigmaSpec Rq)) fun i ↦ ι_sigmaSpec Rq i
+    Cofan.isColimitOfIso (coproductIsCoproduct fun i ↦ AlgebraicGeometry.Spec (Rq i))
+      (asIso (AlgebraicGeometry.sigmaSpec Rq)) fun i ↦ AlgebraicGeometry.ι_sigmaSpec Rq i
   refine Cofan.isColimitOfIso hsigma
-    (Scheme.Spec.mapIso (Ideal.quotientPiEvalRingEquiv J.val).toCommRingCatIso.op) fun i ↦ ?_
+    (AlgebraicGeometry.Scheme.Spec.mapIso (Ideal.quotientPiEvalRingEquiv J.val).toCommRingCatIso.op) fun i ↦ ?_
   have hcr : (Ideal.quotientPiEvalRingEquiv J.val).toCommRingCatIso.hom ≫
         CommRingCat.ofHom (Pi.evalRingHom (fun j ↦ A j ⧸ (piCoordIdeal J j).val) i) =
       CommRingCat.ofHom (Ideal.quotientMap (piCoordIdeal J i).val (Pi.evalRingHom A i)
         Ideal.le_comap_map) :=
     CommRingCat.hom_ext (Ideal.evalRingHom_comp_quotientPiEvalRingEquiv J.val i)
-  calc Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun j ↦ A j ⧸ (piCoordIdeal J j).val) i)) ≫
-        Spec.map (Ideal.quotientPiEvalRingEquiv J.val).toCommRingCatIso.hom
-      = Spec.map ((Ideal.quotientPiEvalRingEquiv J.val).toCommRingCatIso.hom ≫
+  calc AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun j ↦ A j ⧸ (piCoordIdeal J j).val) i)) ≫
+        AlgebraicGeometry.Spec.map (Ideal.quotientPiEvalRingEquiv J.val).toCommRingCatIso.hom
+      = AlgebraicGeometry.Spec.map ((Ideal.quotientPiEvalRingEquiv J.val).toCommRingCatIso.hom ≫
           CommRingCat.ofHom (Pi.evalRingHom (fun j ↦ A j ⧸ (piCoordIdeal J j).val) i)) :=
-        (Spec.map_comp _ _).symm
-    _ = piStageIncl J i := congrArg (fun f ↦ Spec.map f) hcr
+        (AlgebraicGeometry.Spec.map_comp _ _).symm
+    _ = piStageIncl J i := congrArg (fun f ↦ AlgebraicGeometry.Spec.map f) hcr
 
 /-- The spectrum of a quotient of a finite product by a weak ideal of definition lies in the
 site: it is the coproduct of the quotient spectra of the factors, which lie in the site. -/
 theorem contains_spec_quotient_pi (E : ∀ i, QuotientSystem B S hS (A i))
     (J : { I : Ideal (∀ i, A i) // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    B.Contains (Spec (.of ((∀ j, A j) ⧸ J.val))) := by
-  have hc : B.Contains (∐ fun i ↦ Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of ((∀ j, A j) ⧸ J.val))) := by
+  have hc : B.Contains (∐ fun i ↦ AlgebraicGeometry.Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val))) :=
     B.contains_sigma _ fun i ↦ (E i).inSite (piCoordIdeal J i)
-  have e : (∐ fun i ↦ Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val))) ≅
-      Spec (.of ((∀ j, A j) ⧸ J.val)) :=
+  have e : (∐ fun i ↦ AlgebraicGeometry.Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val))) ≅
+      AlgebraicGeometry.Spec (.of ((∀ j, A j) ⧸ J.val)) :=
     IsColimit.coconePointUniqueUpToIso
-      (coproductIsCoproduct fun i ↦ Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val)))
+      (coproductIsCoproduct fun i ↦ AlgebraicGeometry.Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val)))
       (isColimitPiStageCofan J)
-  have hsize : (∐ fun i ↦ Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val))).size <
+  have hsize : (AlgebraicGeometry.Scheme.size (∐ fun i ↦ AlgebraicGeometry.Spec (CommRingCat.of (A i ⧸ (piCoordIdeal J i).val)))) <
     B.cutoff := hc
   rwa [Scheme.size_congr e] at hsize
 
@@ -259,7 +261,7 @@ definition: the one descended from the structure morphisms of the quotients of t
 the coordinate ideals. -/
 noncomputable def piOverS (E : ∀ i, QuotientSystem B S hS (A i))
     (J : { I : Ideal (∀ i, A i) // TopologicalRing.IsWeakIdealOfDefinition I }) :
-    Spec (.of ((∀ j, A j) ⧸ J.val)) ⟶ S :=
+    AlgebraicGeometry.Spec (.of ((∀ j, A j) ⧸ J.val)) ⟶ S :=
   Cofan.IsColimit.desc (isColimitPiStageCofan J) fun i ↦ (E i).overS (piCoordIdeal J i)
 
 /-- The structure morphism `piOverS` restricted to the `i`-th summand is the structure morphism of
@@ -272,8 +274,8 @@ theorem piStageIncl_comp_piOverS (E : ∀ i, QuotientSystem B S hS (A i))
 /-- Two morphisms out of a quotient of a finite product by a weak ideal of definition agree as
 soon as they agree on every summand. -/
 theorem piStage_hom_ext
-    {J : { I : Ideal (∀ i, A i) // TopologicalRing.IsWeakIdealOfDefinition I }} {T : Scheme.{u}}
-    {m n : Spec (.of ((∀ j, A j) ⧸ J.val)) ⟶ T}
+    {J : { I : Ideal (∀ i, A i) // TopologicalRing.IsWeakIdealOfDefinition I }} {T : AlgebraicGeometry.Scheme.{u}}
+    {m n : AlgebraicGeometry.Spec (.of ((∀ j, A j) ⧸ J.val)) ⟶ T}
     (hmn : ∀ i, piStageIncl J i ≫ m = piStageIncl J i ≫ n) : m = n :=
   Cofan.IsColimit.hom_ext (isColimitPiStageCofan J) m n hmn
 
@@ -295,11 +297,11 @@ noncomputable def quotientSystemPi (E : ∀ i, QuotientSystem B S hS (A i)) :
         CommRingCat.ofHom (Ideal.quotientMap (piCoordIdeal J i).val (Pi.evalRingHom A i)
             Ideal.le_comap_map) ≫ CommRingCat.ofHom (Ideal.Quotient.factor hk) :=
       CommRingCat.hom_ext (quotientMap_evalRingHom_comp_factor J L h i)
-    have hfac : piStageIncl L i ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hk)) ≫ piStageIncl J i :=
-      (Spec.map_comp _ _).symm.trans ((congrArg (fun f ↦ Spec.map f) hcr).trans
-        (Spec.map_comp _ _))
-    change piStageIncl L i ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
+    have hfac : piStageIncl L i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hk)) ≫ piStageIncl J i :=
+      (AlgebraicGeometry.Spec.map_comp _ _).symm.trans ((congrArg (fun f ↦ AlgebraicGeometry.Spec.map f) hcr).trans
+        (AlgebraicGeometry.Spec.map_comp _ _))
+    change piStageIncl L i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h)) ≫
         piOverS B S hS E J = piStageIncl L i ≫ piOverS B S hS E L
     rw [← Category.assoc, hfac, Category.assoc, piStageIncl_comp_piOverS,
       piStageIncl_comp_piOverS]
@@ -328,9 +330,9 @@ def continuousHomPiProjection (E : ∀ i, QuotientSystem B S hS (A i)) (i : ι) 
             Ideal.le_comap_map) ≫
           CommRingCat.ofHom (Ideal.Quotient.factor hle) :=
       CommRingCat.hom_ext hring
-    have h2 : Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (Pi.evalRingHom A i) h)) =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hle)) ≫ piStageIncl J i :=
-      (congrArg (fun f ↦ Spec.map f) hcr).trans (Spec.map_comp _ _)
+    have h2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (Pi.evalRingHom A i) h)) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hle)) ≫ piStageIncl J i :=
+      (congrArg (fun f ↦ AlgebraicGeometry.Spec.map f) hcr).trans (AlgebraicGeometry.Spec.map_comp _ _)
     rw [overS_quotientSystemPi, h2, Category.assoc, piStageIncl_comp_piOverS]
     exact (E i).compatible (piCoordIdeal J i) K hle
 
@@ -364,11 +366,11 @@ def continuousHomPi {R : Type u} [CommRing R] [TopologicalSpace R]
             Ideal.le_comap_map) =
         CommRingCat.ofHom (Ideal.quotientMap (piCoordIdeal K i).val (ψ i).toRingHom hle) :=
       CommRingCat.hom_ext hring
-    have h2 : piStageIncl K i ≫ Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val
+    have h2 : piStageIncl K i ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val
             (RingHom.pi fun j ↦ (ψ j).toRingHom) h)) =
-        Spec.map (CommRingCat.ofHom (Ideal.quotientMap (piCoordIdeal K i).val
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap (piCoordIdeal K i).val
           (ψ i).toRingHom hle)) :=
-      (Spec.map_comp _ _).symm.trans (congrArg (fun f ↦ Spec.map f) hcr)
+      (AlgebraicGeometry.Spec.map_comp _ _).symm.trans (congrArg (fun f ↦ AlgebraicGeometry.Spec.map f) hcr)
     rw [← Category.assoc, h2, (ψ i).overS J (piCoordIdeal K i) hle, overS_quotientSystemPi,
       piStageIncl_comp_piOverS]
 
@@ -419,7 +421,7 @@ theorem isSurjective_formalSpectrumMap_continuousHomPi
     {I : Type (u + 1)} {Y : I → FppfSheaf B S hS} (κ : I → ι)
     (e : ∀ j, Y j ≅ formalSpectrum (E (κ j))) (y : ∀ j, Y j ⟶ formalSpectrum D)
     (hy : ∀ j, y j = (e j).hom ≫ formalSpectrumMap hR (ψ (κ j)))
-    (hcover : Sheaf.IsLocallySurjective (Sigma.desc y)) :
+    (hcover : Sheaf.IsLocallySurjective (Limits.Sigma.desc y)) :
     IsSurjective B S hS (formalSpectrumMap hR (continuousHomPi B S hS E ψ)) := by
   refine isSurjective_of_isLocallySurjective_sigmaDesc_of_factors B S hS y hcover
     (fun j ↦ (e j).hom ≫ formalSpectrumMap hprod
@@ -433,3 +435,4 @@ end FiniteProduct
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

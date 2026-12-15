@@ -46,16 +46,18 @@ isomorphisms, on modules and on the derived category.
 * [Stacks Project, Tag 08GG](https://stacks.math.columbia.edu/tag/08GG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
@@ -76,13 +78,14 @@ theorem reflectsIsomorphisms_of_isZero_of_exact (F : C ⥤ D) [F.Additive]
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
   smallEtaleRingedSite_hasSheafify_addCommGrpCat
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Extension by zero along an étale morphism is conservative -/
 
@@ -93,7 +96,7 @@ variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom
 /-- **Extension by zero along an étale morphism reflects isomorphisms of modules.** -/
 theorem etaleModuleLowerShriek_reflectsIsomorphisms :
     (etaleModuleLowerShriek B S hS f hf).ReflectsIsomorphisms :=
-  Functor.reflectsIsomorphisms_of_isZero_of_exact _
+  CategoryTheory.Functor.reflectsIsomorphisms_of_isZero_of_exact _
     (isZero_of_isZero_etaleModuleLowerShriek B S hS f hf)
 
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_reflectsIsomorphisms
@@ -105,7 +108,7 @@ theorem isIso_of_isIso_mapDerivedCategory_etaleModuleLowerShriek
     (h : IsIso ((etaleModuleLowerShriek B S hS f hf).mapDerivedCategory.map φ)) : IsIso φ := by
   rw [DerivedCategory.isIso_iff]
   intro n
-  have := ((etaleModuleLowerShriek B S hS f hf).isIso_mapDerivedCategory_map_iff φ).1 h n
+  have := ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (etaleModuleLowerShriek B S hS f hf) φ)).1 h n
   exact isIso_of_reflects_iso _ (etaleModuleLowerShriek B S hS f hf)
 
 end Conservative
@@ -159,19 +162,19 @@ theorem isIso_derivedUnit_edsEtale_of_cohomologySupportedOn
         (Modules.{u, u} B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property))
     (hF : CohomologySupportedOn B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property
       (edsEtalePreimageComplementPoints B S hS hsq) F) :
-    IsIso ((Adjunction.mapDerivedCategory (edsEtaleShriekAdjunction B S hS hsq)).unit.app F) := by
+    IsIso ((CategoryTheory.Adjunction.mapDerivedCategory (edsEtaleShriekAdjunction B S hS hsq)).unit.app F) := by
   let adj := edsEtaleShriekAdjunction B S hS hsq
   let L := (etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
     (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
   have hc := isIso_derivedCounit_edsEtale_of_cohomologySupportedOn B S hS hsq (L.obj F)
     (cohomologySupportedOn_lowerShriek_of_cohomologySupportedOn B S hS hsq F hF)
-  have hc' : IsIso ((Adjunction.mapDerivedCategory adj).counit.app (L.obj F)) := by
-    rw [← Adjunction.mapDerivedCategory_counit_eq adj]
+  have hc' : IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adj).counit.app (L.obj F)) := by
+    rw [← CategoryTheory.Adjunction.mapDerivedCategory_counit_eq adj]
     simp only [NatTrans.comp_app]
     infer_instance
-  have hL : IsIso (L.map ((Adjunction.mapDerivedCategory adj).unit.app F)) := by
+  have hL : IsIso (L.map ((CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app F)) := by
     rw [IsIso.eq_inv_of_inv_hom_id
-      ((Adjunction.mapDerivedCategory adj).left_triangle_components F)]
+      ((CategoryTheory.Adjunction.mapDerivedCategory adj).left_triangle_components F)]
     infer_instance
   exact isIso_of_isIso_mapDerivedCategory_etaleModuleLowerShriek B S hS
     (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq) _ hL
@@ -181,3 +184,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

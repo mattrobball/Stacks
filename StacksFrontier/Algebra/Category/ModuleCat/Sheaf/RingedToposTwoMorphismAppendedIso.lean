@@ -29,9 +29,10 @@ composition isomorphisms of Stacks 03D8:
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 
 namespace AlgebraicGeometry.RingedToposHom.TwoMorphism
@@ -98,3 +99,4 @@ theorem whiskerLeft_pullbackModulesMap_eq_pullbackModulesIso :
 end AlgebraicGeometry.RingedToposHom.TwoMorphism
 
 end
+end Stacks

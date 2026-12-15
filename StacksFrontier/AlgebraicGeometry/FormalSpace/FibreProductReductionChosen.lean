@@ -39,15 +39,17 @@ reduction (`AlgebraicGeometry.FormalSpace.Reduction.map`).
 * [Stacks Project, Tag 0CB9](https://stacks.math.columbia.edu/tag/0CB9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The source of a reduction of a formal algebraic space is a formal algebraic space: the
 inclusion is representable by objects of the site, hence by algebraic spaces, and Stacks 0AJI
@@ -71,7 +73,7 @@ theorem isFormalAlgebraicSpace_pullback_reduction {X Y Z : FppfSheaf B S hS}
     (hX : IsFormalAlgebraicSpace B S hS X) (hY : IsFormalAlgebraicSpace B S hS Y)
     (hZ : IsFormalAlgebraicSpace B S hS Z) (f : X ⟶ Z) (g : Y ⟶ Z) :
     IsFormalAlgebraicSpace B S hS
-      (pullback (liftSheafMap B S hS ((reduction B S hS X hX).map (reduction B S hS Z hZ) f))
+      (Limits.pullback (liftSheafMap B S hS ((reduction B S hS X hX).map (reduction B S hS Z hZ) f))
         (liftSheafMap B S hS ((reduction B S hS Y hY).map (reduction B S hS Z hZ) g))) :=
   isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS _ _
     (isFormalAlgebraicSpace_reduction hZ) (isFormalAlgebraicSpace_reduction hX)
@@ -89,9 +91,9 @@ theorem exists_iso_reduction_pullback {X Y Z : FppfSheaf B S hS}
     (hZ : IsFormalAlgebraicSpace B S hS Z) (f : X ⟶ Z) (g : Y ⟶ Z) :
     ∃ e : liftSheaf B S hS (reduction B S hS _
           (isFormalAlgebraicSpace_pullback_reduction hX hY hZ f g)).space ≅
-        liftSheaf B S hS (reduction B S hS (pullback f g)
+        liftSheaf B S hS (reduction B S hS (Limits.pullback f g)
           (isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS f g hZ hX hY)).space,
-      e.hom ≫ (reduction B S hS (pullback f g)
+      e.hom ≫ (reduction B S hS (Limits.pullback f g)
           (isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS f g hZ hX hY)
           ).inclusion =
         (reduction B S hS _ (isFormalAlgebraicSpace_pullback_reduction hX hY hZ f g)).inclusion ≫
@@ -105,7 +107,7 @@ theorem exists_iso_reduction_pullback {X Y Z : FppfSheaf B S hS}
     ((reduction B S hS X hX).liftSheafMap_map (reduction B S hS Z hZ) f)
     ((reduction B S hS Y hY).liftSheafMap_map (reduction B S hS Z hZ) g)
     (IsPullback.of_hasPullback f g) (IsPullback.of_hasPullback _ _)
-    (reduction B S hS (pullback f g)
+    (reduction B S hS (Limits.pullback f g)
       (isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS f g hZ hX hY)).isReduction
     (reduction B S hS _ (isFormalAlgebraicSpace_pullback_reduction hX hY hZ f g)).isReduction
   refine ⟨e, he.trans ?_⟩
@@ -117,3 +119,4 @@ theorem exists_iso_reduction_pullback {X Y Z : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

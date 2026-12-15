@@ -27,11 +27,13 @@ over every open inside the image.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X Y S : Scheme.{u}}
 
@@ -75,3 +77,4 @@ theorem isIso_app_formsDirectImageComparison_of_isIso_morphismRestrict (f : Y �
     ((formsDirectImageComparison s (f ≫ π) d).app (f ⁻¹ᵁ U)) h₂ h₁'
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

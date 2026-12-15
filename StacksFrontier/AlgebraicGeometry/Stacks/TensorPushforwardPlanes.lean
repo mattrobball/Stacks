@@ -50,6 +50,7 @@ nonzero `A`-bilinear map `Γ(V, 𝒪) × Γ(W, 𝒪) → k`.
 * [Stacks Project, Tag 0GRN](https://stacks.math.columbia.edu/tag/0GRN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MvPolynomial TopologicalSpace Opposite TensorProduct
@@ -57,6 +58,7 @@ open CategoryTheory MvPolynomial TopologicalSpace Opposite TensorProduct
 universe u
 
 namespace AlgebraicGeometry.TensorPushforwardPlanes
+open scoped _root_.AlgebraicGeometry
 
 open TensorPushforwardCounterexample
 
@@ -142,7 +144,7 @@ lemma not_X_zero_dvd_X_one : ¬ (X 0 : MvPolynomial (Fin 2) k) ∣ X 1 := by
 /-- Every function on the punctured plane is a polynomial. -/
 lemma algebraMap_puncturedPlane_bijective :
     Function.Bijective (algebraMap (MvPolynomial (Fin 2) k)
-      ((Spec.structureSheaf (MvPolynomial (Fin 2) k)).obj.obj (op (puncturedPlane k)))) := by
+      ((AlgebraicGeometry.Spec.structureSheaf (MvPolynomial (Fin 2) k)).obj.obj (op (puncturedPlane k)))) := by
   let := UniqueFactorizationMonoid.strongNormalizationMonoid (α := MvPolynomial (Fin 2) k)
   refine Stacks.PicardUFD.algebraMap_bijective_two_basicOpens _ (X 0) (X 1)
     (X_ne_zero (R := k) (σ := Fin 2) 0) (X_ne_zero (R := k) (σ := Fin 2) 1) ?_
@@ -156,7 +158,7 @@ lemma algebraMap_puncturedPlane_bijective :
 
 /-- The identification `k[s, t] ≅ Γ(𝔸² ∖ {0}, 𝒪)`. -/
 def puncturedPlaneEquiv : MvPolynomial (Fin 2) k ≃+*
-    (Spec.structureSheaf (MvPolynomial (Fin 2) k)).obj.obj (op (puncturedPlane k)) :=
+    (AlgebraicGeometry.Spec.structureSheaf (MvPolynomial (Fin 2) k)).obj.obj (op (puncturedPlane k)) :=
   RingEquiv.ofBijective (algebraMap (MvPolynomial (Fin 2) k) _)
     (algebraMap_puncturedPlane_bijective k)
 
@@ -193,34 +195,34 @@ lies in the preimage of `D(coord k i)` under `Spec φ`. -/
 lemma basicOpen_le_preimage (φ : planesRing k →+* MvPolynomial (Fin 2) k) (i : Fin 4)
     (j : Fin 2) (h : φ (coord k i) = X j) :
     PrimeSpectrum.basicOpen (X j : MvPolynomial (Fin 2) k) ≤
-      Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ PrimeSpectrum.basicOpen (coord k i) := by
-  rw [SpecMap_preimage_basicOpen]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ PrimeSpectrum.basicOpen (coord k i) := by
+  rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
   simp only [CommRingCat.hom_ofHom, h, le_refl]
 
 /-- The punctured plane lies in the preimage of `V` under `Spec (toPlaneV k)`. -/
 lemma puncturedPlane_le_preimage_openV :
-    puncturedPlane k ≤ Spec.map (CommRingCat.ofHom (toPlaneV k)) ⁻¹ᵁ openV k :=
+    puncturedPlane k ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toPlaneV k)) ⁻¹ᵁ openV k :=
   sup_le ((basicOpen_le_preimage k _ 2 0 (by simp [toPlaneV])).trans
-      (Scheme.Hom.preimage_mono _ le_sup_left))
+      (AlgebraicGeometry.Scheme.Hom.preimage_mono _ le_sup_left))
     ((basicOpen_le_preimage k _ 3 1 (by simp [toPlaneV])).trans
-      (Scheme.Hom.preimage_mono _ le_sup_right))
+      (AlgebraicGeometry.Scheme.Hom.preimage_mono _ le_sup_right))
 
 /-- The punctured plane lies in the preimage of `W` under `Spec (toPlaneW k)`. -/
 lemma puncturedPlane_le_preimage_openW :
-    puncturedPlane k ≤ Spec.map (CommRingCat.ofHom (toPlaneW k)) ⁻¹ᵁ openW k :=
+    puncturedPlane k ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toPlaneW k)) ⁻¹ᵁ openW k :=
   sup_le ((basicOpen_le_preimage k _ 0 0 (by simp [toPlaneW])).trans
-      (Scheme.Hom.preimage_mono _ le_sup_left))
+      (AlgebraicGeometry.Scheme.Hom.preimage_mono _ le_sup_left))
     ((basicOpen_le_preimage k _ 1 1 (by simp [toPlaneW])).trans
-      (Scheme.Hom.preimage_mono _ le_sup_right))
+      (AlgebraicGeometry.Scheme.Hom.preimage_mono _ le_sup_right))
 
 /-- The evaluation at the origin of the plane `x = y = 0`, as a ring map `Γ(V, 𝒪) → k`: pull
 back to the punctured plane, read the polynomial, evaluate at `0`. -/
-def evalV : (Spec.structureSheaf (planesRing k)).obj.obj (op (openV k)) →+* k :=
+def evalV : (AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.obj (op (openV k)) →+* k :=
   (eval ![0, 0]).comp ((puncturedPlaneEquiv k).symm.toRingHom.comp
     (sectionsMap (toPlaneV k) (openV k) (puncturedPlane k) (puncturedPlane_le_preimage_openV k)))
 
 /-- The evaluation at the origin of the plane `z = w = 0`, as a ring map `Γ(W, 𝒪) → k`. -/
-def evalW : (Spec.structureSheaf (planesRing k)).obj.obj (op (openW k)) →+* k :=
+def evalW : (AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.obj (op (openW k)) →+* k :=
   (eval ![0, 0]).comp ((puncturedPlaneEquiv k).symm.toRingHom.comp
     (sectionsMap (toPlaneW k) (openW k) (puncturedPlane k) (puncturedPlane_le_preimage_openW k)))
 
@@ -228,7 +230,7 @@ def evalW : (Spec.structureSheaf (planesRing k)).obj.obj (op (openW k)) →+* k 
 evaluating at `0` is the evaluation of `A` at the origin on the image of `A`, if `φ` is. -/
 private lemma eval_symm_sectionsMap_algebraMap (φ : planesRing k →+* MvPolynomial (Fin 2) k)
     (U : Opens (PrimeSpectrum (planesRing k)))
-    (hU : puncturedPlane k ≤ Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U)
+    (hU : puncturedPlane k ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ⁻¹ᵁ U)
     (h : (eval ![0, 0]).comp φ = originEval k) (a : planesRing k) :
     eval ![0, 0] ((puncturedPlaneEquiv k).symm
       (sectionsMap φ U (puncturedPlane k) hU (algebraMap _ _ a))) = originEval k a := by
@@ -250,17 +252,17 @@ lemma evalW_algebraMap (a : planesRing k) :
 /-- Restriction of sections of `Spec A` from `U` to `V ≤ U` commutes with the maps from `A`. -/
 lemma res_algebraMap {U V : Opens (PrimeSpectrum (planesRing k))} (h : V ≤ U)
     (a : planesRing k) :
-    (Spec.structureSheaf (planesRing k)).obj.map (homOfLE h).op (algebraMap _ _ a) =
-      algebraMap (planesRing k) ((Spec.structureSheaf (planesRing k)).obj.obj (op V)) a := by
+    (AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.map (homOfLE h).op (algebraMap _ _ a) =
+      algebraMap (planesRing k) ((AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.obj (op V)) a := by
   rfl
 
 /-- **The two evaluations at the origin agree on the global sections of `X`**: both restrict a
 global function to the respective punctured plane and evaluate it at the origin, which is the
 same point of `X`. -/
-lemma evalV_res_eq_evalW_res (r : Γ(Spec (.of (planesRing k)), ⊤)) :
-    evalV k ((Spec (.of (planesRing k))).presheaf.map (homOfLE le_top : openV k ⟶ ⊤).op r) =
-      evalW k ((Spec (.of (planesRing k))).presheaf.map (homOfLE le_top : openW k ⟶ ⊤).op r) := by
-  obtain ⟨a, rfl⟩ := (StructureSheaf.algebraMap_obj_top_bijective (R := planesRing k)).2 r
+lemma evalV_res_eq_evalW_res (r : Γ(AlgebraicGeometry.Spec (.of (planesRing k)), ⊤)) :
+    evalV k ((AlgebraicGeometry.Spec (.of (planesRing k))).presheaf.map (homOfLE le_top : openV k ⟶ ⊤).op r) =
+      evalW k ((AlgebraicGeometry.Spec (.of (planesRing k))).presheaf.map (homOfLE le_top : openW k ⟶ ⊤).op r) := by
+  obtain ⟨a, rfl⟩ := (AlgebraicGeometry.StructureSheaf.algebraMap_obj_top_bijective (R := planesRing k)).2 r
   exact ((congrArg (evalV k) (res_algebraMap k le_top a)).trans (evalV_algebraMap k a)).trans
     ((congrArg (evalW k) (res_algebraMap k le_top a)).trans (evalW_algebraMap k a)).symm
 
@@ -271,12 +273,12 @@ def originAlgebra : Algebra (planesRing k) k := (originEval k).toAlgebra
 /-- **`Γ(V, 𝒪) ⊗_A Γ(W, 𝒪)` is nonzero**, although `V ∩ W = ∅`: the two evaluations at the origin
 give an `A`-algebra map from it onto `k`. -/
 theorem nontrivial_tensorProduct :
-    Nontrivial ((Spec.structureSheaf (planesRing k)).obj.obj (op (openV k)) ⊗[planesRing k]
-      (Spec.structureSheaf (planesRing k)).obj.obj (op (openW k))) := by
+    Nontrivial ((AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.obj (op (openV k)) ⊗[planesRing k]
+      (AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.obj (op (openW k))) := by
   let := originAlgebra k
-  let eV : (Spec.structureSheaf (planesRing k)).obj.obj (op (openV k)) →ₐ[planesRing k] k :=
+  let eV : (AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.obj (op (openV k)) →ₐ[planesRing k] k :=
     { toRingHom := evalV k, commutes' := evalV_algebraMap k }
-  let eW : (Spec.structureSheaf (planesRing k)).obj.obj (op (openW k)) →ₐ[planesRing k] k :=
+  let eW : (AlgebraicGeometry.Spec.structureSheaf (planesRing k)).obj.obj (op (openW k)) →ₐ[planesRing k] k :=
     { toRingHom := evalW k, commutes' := evalW_algebraMap k }
   let L := Algebra.TensorProduct.lift eV eW (fun _ _ => mul_comm _ _)
   refine ⟨⟨1, 0, fun h => ?_⟩⟩
@@ -287,3 +289,4 @@ theorem nontrivial_tensorProduct :
 end AlgebraicGeometry.TensorPushforwardPlanes
 
 end
+end Stacks

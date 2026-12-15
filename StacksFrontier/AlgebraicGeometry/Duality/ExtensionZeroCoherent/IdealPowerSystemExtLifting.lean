@@ -65,7 +65,7 @@ unconditional, and is the case `p = q` of the hypothesis `hcore` of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian AlgebraicGeometry Opposite
-open InverseSequence
+open _root_.Stacks.InverseSequence
 open Stacks.AlgebraicGeometry.IdealPower
 
 universe w u
@@ -97,7 +97,7 @@ variable (I : X.IdealSheafData) (V : X.Opens)
 restriction of the class, precomposed with the comparison `𝓖|_V ≅ (𝓘^n𝓖)|_V`. -/
 public theorem extIdealPowRestrict_eq_mk₀_comp [HasExt.{w} X.Modules]
     [HasExt.{w} V.toScheme.Modules] {G F : X.Modules} {i n : ℕ}
-    (ξ : Ext.{w} (idealPowSmul I n G) F i) :
+    (ξ : Abelian.Ext.{w} (idealPowSmul I n G) F i) :
     extIdealPowRestrict.{w, w} I V hV ξ =
       (Ext.mk₀ (restrictIdealPowSmulIso I V hV n G).inv).comp
         (ξ.mapExactFunctor (Scheme.Modules.restrictFunctor V.ι)) (zero_add i) :=
@@ -114,13 +114,13 @@ unwound by `restrict_idealPowSmulMap_comp_hom`, and the stage is pushed past `n`
 `extIdealPowRestrict_mk₀_comp`. -/
 public theorem exists_mapExactFunctor_eq_of_surjective' [HasExt.{w} X.Modules]
     [HasExt.{w} V.toScheme.Modules] {G F : X.Modules} {i : ℕ}
-    (hsurj : ∀ η : Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj G)
+    (hsurj : ∀ η : Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj G)
         ((Scheme.Modules.restrictFunctor V.ι).obj F) i,
-      ∃ (n : ℕ) (ξ : Ext.{w} (idealPowSmul I n G) F i),
+      ∃ (n : ℕ) (ξ : Abelian.Ext.{w} (idealPowSmul I n G) F i),
         extIdealPowRestrict.{w, w} I V hV ξ = η)
-    (n : ℕ) (η : Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj (idealPowSmul I n G))
+    (n : ℕ) (η : Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj (idealPowSmul I n G))
       ((Scheme.Modules.restrictFunctor V.ι).obj F) i) :
-    ∃ (m : ℕ) (h : n ≤ m) (ξ : Ext.{w} (idealPowSmul I m G) F i),
+    ∃ (m : ℕ) (h : n ≤ m) (ξ : Abelian.Ext.{w} (idealPowSmul I m G) F i),
       ξ.mapExactFunctor (Scheme.Modules.restrictFunctor V.ι) =
         (Ext.mk₀ ((Scheme.Modules.restrictFunctor V.ι).map (idealPowSmulMap I G h))).comp η
           (zero_add i) := by
@@ -130,7 +130,7 @@ public theorem exists_mapExactFunctor_eq_of_surjective' [HasExt.{w} X.Modules]
     (Ext.mk₀ (idealPowSmulMap I G (le_max_left k n))).comp ξ (zero_add i), ?_⟩
   have h1 := (extIdealPowRestrict_mk₀_comp I V hV (le_max_left k n) ξ).trans hξ
   rw [extIdealPowRestrict_eq_mk₀_comp] at h1
-  have h2 := congrArg (fun z : Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj G)
+  have h2 := congrArg (fun z : Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj G)
       ((Scheme.Modules.restrictFunctor V.ι).obj F) i =>
     (Ext.mk₀ (restrictIdealPowSmulIso I V hV (max k n) G).hom).comp z (zero_add i)) h1
   simp only [Ext.mk₀_comp_mk₀_assoc, Iso.hom_inv_id, Ext.mk₀_id_comp] at h2
@@ -148,10 +148,10 @@ applied to the difference of the two classes, which is legitimate because
 `CategoryTheory.Abelian.Ext.mapExactFunctor` and Yoneda composition are both additive. -/
 public theorem exists_mk₀_comp_eq_of_injective' [HasExt.{w} X.Modules]
     [HasExt.{w} V.toScheme.Modules] {G F : X.Modules} {i : ℕ}
-    (hinj : ∀ (n : ℕ) (ζ : Ext.{w} (idealPowSmul I n G) F i),
+    (hinj : ∀ (n : ℕ) (ζ : Abelian.Ext.{w} (idealPowSmul I n G) F i),
       extIdealPowRestrict.{w, w} I V hV ζ = 0 →
       ∃ N : ℕ, (Ext.mk₀ (idealPowSmulMap I G (Nat.le_add_right n N))).comp ζ (zero_add i) = 0)
-    (n : ℕ) (ξ ξ' : Ext.{w} (idealPowSmul I n G) F i)
+    (n : ℕ) (ξ ξ' : Abelian.Ext.{w} (idealPowSmul I n G) F i)
     (hξ : ξ.mapExactFunctor (Scheme.Modules.restrictFunctor V.ι) =
       ξ'.mapExactFunctor (Scheme.Modules.restrictFunctor V.ι)) :
     ∃ N : ℕ, (Ext.mk₀ (idealPowSmulMap I G (Nat.le_add_right n N))).comp ξ (zero_add i) =
@@ -180,15 +180,15 @@ and its transitions are the filtration inclusions
 `exists_mapExactFunctor_eq_of_surjective'` read through those two identifications. -/
 public theorem exists_mapExactFunctor_eq_of_surjective [HasExt.{w} X.Modules]
     [HasExt.{w} V.toScheme.Modules] {G F : X.Modules} {i : ℕ}
-    (hsurj : ∀ η : Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj G)
+    (hsurj : ∀ η : Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj G)
         ((Scheme.Modules.restrictFunctor V.ι).obj F) i,
-      ∃ (n : ℕ) (ξ : Ext.{w} (idealPowSmul I n G) F i),
+      ∃ (n : ℕ) (ξ : Abelian.Ext.{w} (idealPowSmul I n G) F i),
         extIdealPowRestrict.{w, w} I V hV ξ = η)
-    (n : ℕ) (η : Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj
+    (n : ℕ) (η : Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor V.ι).obj
         ((Stacks.Duality.idealPowerSystem I G).obj (op n)))
       ((Scheme.Modules.restrictFunctor V.ι).obj F) i) :
     ∃ (m : ℕ) (h : n ≤ m)
-      (ξ : Ext.{w} ((Stacks.Duality.idealPowerSystem I G).obj (op m)) F i),
+      (ξ : Abelian.Ext.{w} ((Stacks.Duality.idealPowerSystem I G).obj (op m)) F i),
       ξ.mapExactFunctor (Scheme.Modules.restrictFunctor V.ι) =
         (Ext.mk₀ ((Scheme.Modules.restrictFunctor V.ι).map
           (tr (Stacks.Duality.idealPowerSystem I G) h))).comp η (zero_add i) := by
@@ -203,10 +203,10 @@ public theorem exists_mapExactFunctor_eq_of_surjective [HasExt.{w} X.Modules]
 identification of the transitions with the filtration inclusions. -/
 public theorem exists_mk₀_comp_eq_of_injective [HasExt.{w} X.Modules]
     [HasExt.{w} V.toScheme.Modules] {G F : X.Modules} {i : ℕ}
-    (hinj : ∀ (n : ℕ) (ζ : Ext.{w} (idealPowSmul I n G) F i),
+    (hinj : ∀ (n : ℕ) (ζ : Abelian.Ext.{w} (idealPowSmul I n G) F i),
       extIdealPowRestrict.{w, w} I V hV ζ = 0 →
       ∃ N : ℕ, (Ext.mk₀ (idealPowSmulMap I G (Nat.le_add_right n N))).comp ζ (zero_add i) = 0)
-    (n : ℕ) (ξ ξ' : Ext.{w} ((Stacks.Duality.idealPowerSystem I G).obj (op n)) F i)
+    (n : ℕ) (ξ ξ' : Abelian.Ext.{w} ((Stacks.Duality.idealPowerSystem I G).obj (op n)) F i)
     (hξ : ξ.mapExactFunctor (Scheme.Modules.restrictFunctor V.ι) =
       ξ'.mapExactFunctor (Scheme.Modules.restrictFunctor V.ι)) :
     ∃ (m : ℕ) (h : n ≤ m),
@@ -241,22 +241,22 @@ This is the hypothesis `hext` of
 `AlgebraicGeometry.DeligneSystem.restrictionLifting_truncGELE_of_single_degree`, hence — through
 it — the hypothesis `hcore` of
 `AlgebraicGeometry.DeligneSystem.isIso_restrictionNatTrans_of_core`. -/
-public lemma restrictionLifting_singleFunctor_idealPowerSystem (j : U ⟶ X)
+public lemma _root_.Stacks.AlgebraicGeometry.restrictionLifting_singleFunctor_idealPowerSystem (j : U ⟶ X)
     [IsOpenImmersion j] [HasExt.{w} X.Modules] [HasExt.{w} j.opensRange.toScheme.Modules]
     (I : X.IdealSheafData) (hj : Disjoint (j.opensRange : Set X) (I.support : Set X))
     (G F : X.Modules) (p q : ℤ) (i : ℕ) (hi : q + (i : ℤ) = p)
-    (hsurj : ∀ η : Ext.{w} ((Scheme.Modules.restrictFunctor j.opensRange.ι).obj G)
+    (hsurj : ∀ η : Abelian.Ext.{w} ((Scheme.Modules.restrictFunctor j.opensRange.ι).obj G)
         ((Scheme.Modules.restrictFunctor j.opensRange.ι).obj F) i,
-      ∃ (n : ℕ) (ξ : Ext.{w} (idealPowSmul I n G) F i),
+      ∃ (n : ℕ) (ξ : Abelian.Ext.{w} (idealPowSmul I n G) F i),
         extIdealPowRestrict.{w, w} I j.opensRange hj ξ = η)
-    (hinj : ∀ (n : ℕ) (ζ : Ext.{w} (idealPowSmul I n G) F i),
+    (hinj : ∀ (n : ℕ) (ζ : Abelian.Ext.{w} (idealPowSmul I n G) F i),
       extIdealPowRestrict.{w, w} I j.opensRange hj ζ = 0 →
       ∃ N : ℕ, (Ext.mk₀ (idealPowSmulMap I G (Nat.le_add_right n N))).comp ζ (zero_add i) = 0) :
-    RestrictionLifting
+    Stacks.CategoryTheory.RestrictionLifting
       (Stacks.Duality.idealPowerSystem I G ⋙ DerivedCategory.singleFunctor X.Modules p)
       (Scheme.Modules.restrictFunctor j).mapDerivedCategory
       ((DerivedCategory.singleFunctor X.Modules q).obj F) :=
-  restrictionLifting_singleFunctor_of_ext_opensRange j
+  Stacks.AlgebraicGeometry.restrictionLifting_singleFunctor_of_ext_opensRange j
     (Stacks.Duality.idealPowerSystem I G) F p q i hi
     (exists_mapExactFunctor_eq_of_surjective I j.opensRange hj hsurj)
     (exists_mk₀_comp_eq_of_injective I j.opensRange hj hinj)
@@ -268,16 +268,16 @@ the first display of [Stacks, Tag 01YB]: `hsurj` is
 `Stacks.AlgebraicGeometry.IdealPowerColimit.exists_mk₀_comp_eq_zero_of_extIdealPowRestrict_eq_zero`
 in degree `0`. It is the case `p = q` of the hypothesis `hcore` of
 `AlgebraicGeometry.DeligneSystem.isIso_restrictionNatTrans_of_core`, and is unconditional. -/
-public lemma restrictionLifting_singleFunctor_idealPowerSystem_degreeZero [IsNoetherian X]
+public lemma _root_.Stacks.AlgebraicGeometry.restrictionLifting_singleFunctor_idealPowerSystem_degreeZero [IsNoetherian X]
     (j : U ⟶ X) [IsOpenImmersion j] [HasExt.{w} X.Modules]
     [HasExt.{w} j.opensRange.toScheme.Modules] (I : X.IdealSheafData)
-    (hj : j.opensRange = I.support.compl) (G F : X.Modules) [G.IsCoherent]
+    (hj : j.opensRange = I.support.compl) (G F : X.Modules) [(Stacks.Root.SheafOfModules.IsCoherent G)]
     [F.IsQuasicoherent] (p : ℤ) :
-    RestrictionLifting
+    Stacks.CategoryTheory.RestrictionLifting
       (Stacks.Duality.idealPowerSystem I G ⋙ DerivedCategory.singleFunctor X.Modules p)
       (Scheme.Modules.restrictFunctor j).mapDerivedCategory
       ((DerivedCategory.singleFunctor X.Modules p).obj F) :=
-  restrictionLifting_singleFunctor_idealPowerSystem j I
+  Stacks.AlgebraicGeometry.restrictionLifting_singleFunctor_idealPowerSystem j I
     (disjoint_support_of_eq_supportCompl hj) G F p p 0 (by simp)
     (fun η => exists_extIdealPowRestrict_eq.{w, w} I j.opensRange hj G F η)
     (fun _ ζ hζ =>

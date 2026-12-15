@@ -26,6 +26,7 @@ registered on it in `StacksCore.RingTheory.SimpleModule.WedderburnArtin`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory DirectSum
 
 universe w u v
@@ -113,6 +114,7 @@ lemma linearEquiv_iff_finrank_eq_over_simple_ring
   exact ⟨iso ≪≫ₗ Finsupp.lcongr EQ.some (LinearEquiv.refl A S) ≪≫ₗ iso'.symm⟩
 
 namespace IsSimpleRing
+open scoped _root_.IsSimpleRing
 
 open Matrix.Module
 
@@ -136,3 +138,5 @@ scoped instance smulCommClass_compHom_pi {n : ℕ} (D : Type w) [DivisionRing D]
   ⟨fun a b x ↦ show wdb a • b • x = b • wdb a • x by ext; simp [Finset.smul_sum]⟩
 
 end IsSimpleRing
+end simple
+end Stacks

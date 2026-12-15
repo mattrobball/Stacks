@@ -54,9 +54,10 @@ of `AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isAffineH
 * [Stacks Project, Tag 01SG](https://stacks.math.columbia.edu/tag/01SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u m
 
@@ -126,8 +127,9 @@ theorem Algebra.IsPushout.bijective_liftBaseChange_of_addEquiv
   exact E₂.symm.bijective.comp (h.comp C.bijective)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
 
 /-- **The base change comparison of a direct image along base change of charts.** For a
 representable `f : X' ⟶ X` and a morphism `k : V ⟶ W` of affine étale charts of `X` with
@@ -140,9 +142,9 @@ The rings of global functions of the four charts form a pushout square
 theorem bijective_sectionsBaseChange_smallBaseChangeModulePushforward_of_isAffineHom
     (f : X' ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
     (M : Modules.{u, m} B S hS X'.obj X'.property) {V W : SmallEtale B S hS X.obj} (k : V ⟶ W)
-    (hXW : IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback W.obj.hom)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
+    (hXW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.pullback W.obj.hom)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left))
     (hM : Function.Bijective (sectionsBaseChange M ((smallBaseChange B S hS f hf).map k))) :
     Function.Bijective (sectionsBaseChange (F := X.obj) (hF := X.property)
       ((smallBaseChangeModulePushforward B S hS f hf).obj M) k) := by
@@ -226,8 +228,8 @@ theorem isCartesianOnAffineCharts_smallBaseChangeModulePushforward_of_isAffineHo
 for the direct image along base change of charts. -/
 theorem isQuasicoherentOnSite_smallBaseChangeModulePushforward_of_isAffineHom
     (f : X' ⟶ X) (hf : yoneda.relativelyRepresentable f.hom) (haff : IsAffineHom B S hS f.hom)
-    {M : Modules.{u, u} B S hS X'.obj X'.property} (hM : M.IsQuasicoherentOnSite) :
-    ((smallBaseChangeModulePushforward B S hS f hf).obj M).IsQuasicoherentOnSite :=
+    {M : Modules.{u, u} B S hS X'.obj X'.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((smallBaseChangeModulePushforward B S hS f hf).obj M)) :=
   isQuasicoherentOnSite_of_isCartesianOnAffineCharts _
     (isCartesianOnAffineCharts_smallBaseChangeModulePushforward_of_isAffineHom f hf haff
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X'.obj X'.property M hM))
@@ -236,8 +238,8 @@ theorem isQuasicoherentOnSite_smallBaseChangeModulePushforward_of_isAffineHom
 quasi-coherent module along an affine morphism of algebraic spaces is quasi-coherent. -/
 theorem isQuasicoherentOnSite_modulePushforward_of_isAffineHom' (f : X' ⟶ X)
     (haff : IsAffineHom B S hS f.hom) {M : Modules.{u, u} B S hS X'.obj X'.property}
-    (hM : M.IsQuasicoherentOnSite) :
-    ((modulePushforward B S hS f).obj M).IsQuasicoherentOnSite :=
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj M)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     ((modulePushforwardChartIso B S hS f
       (relativelyRepresentable_of_isAffineHom B S hS f haff)).app M).symm
@@ -246,3 +248,4 @@ theorem isQuasicoherentOnSite_modulePushforward_of_isAffineHom' (f : X' ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -22,9 +22,10 @@ distinguished triangle gives it at the third, with a distinguished triangle of v
 the proof of [Stacks, Tag 05SC].
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 open scoped CategoryTheory.Pretriangulated.Opposite
 
@@ -40,7 +41,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 
 /-- A saturated multiplicative system contains every isomorphism: MS4 applied to the two
 composites `u⁻¹ ≫ u = 𝟙` and `u ≫ u⁻¹ = 𝟙`, both of which lie in `W` by MS1. -/
-lemma isomorphisms_le_of_isSaturated {W : MorphismProperty C} (hW : W.IsSaturated) :
+lemma isomorphisms_le_of_isSaturated {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) :
     MorphismProperty.isomorphisms C ≤ W := by
   have := hW.isMultiplicative
   intro A B u hu
@@ -51,7 +52,7 @@ lemma isomorphisms_le_of_isSaturated {W : MorphismProperty C} (hW : W.IsSaturate
 
 /-- A saturated multiplicative system respects isomorphisms: it contains them and is stable under
 composition. -/
-lemma respectsIso_of_isSaturated {W : MorphismProperty C} (hW : W.IsSaturated) :
+lemma respectsIso_of_isSaturated {W : MorphismProperty C} (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) :
     W.RespectsIso :=
   have := hW.isMultiplicative
   MorphismProperty.respectsIso_of_isStableUnderComposition (isomorphisms_le_of_isSaturated hW)
@@ -307,19 +308,19 @@ at `Z₀`, Tag 05PY(4) in the form `exists_isEssentiallyConstantWith_of_hom_fact
 into essential constancy over `ℐ`, and cofinality of `ℐ ⟶ T'.obj₃/W`
 (`isEssentiallyConstantWith_of_comp_final`) brings it back to `T'.obj₃/W`. -/
 private theorem exists_isEssentiallyConstantWith_obj₃ (F : C ⥤ H) [F.CommShift ℤ]
-    [F.IsTriangulated] (W : MorphismProperty C) (hW : W.IsSaturated) [W.ContainsIdentities]
+    [F.IsTriangulated] (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.ContainsIdentities]
     [W.IsCompatibleWithTriangulation] {T' : Triangle C} (hT' : T' ∈ distTriang C)
     {A B Z₀ : H} {u : A ⟶ B} {b : B ⟶ Z₀} {a : Z₀ ⟶ A⟦(1 : ℤ)⟧}
     (hZ : Triangle.mk u b a ∈ distTriang H)
     (φ₀ : Triangle.mk u b a ⟶ F.mapTriangle.obj T')
     {ιx : indDiagram F W T'.obj₁ ⟶ (Functor.const _).obj A}
-    (hx : EssentiallyConstantInd.IsEssentiallyConstantWith (indDiagram F W T'.obj₁)
+    (hx : CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith (indDiagram F W T'.obj₁)
       (Cocone.mk A ιx) (idIndex W T'.obj₁) φ₀.hom₁)
     {ιy : indDiagram F W T'.obj₂ ⟶ (Functor.const _).obj B}
-    (hy : EssentiallyConstantInd.IsEssentiallyConstantWith (indDiagram F W T'.obj₂)
+    (hy : CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith (indDiagram F W T'.obj₂)
       (Cocone.mk B ιy) (idIndex W T'.obj₂) φ₀.hom₂) :
     ∃ ι₃ : indDiagram F W T'.obj₃ ⟶ (Functor.const _).obj Z₀,
-      EssentiallyConstantInd.IsEssentiallyConstantWith (indDiagram F W T'.obj₃)
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith (indDiagram F W T'.obj₃)
         (Cocone.mk Z₀ ι₃) (idIndex W T'.obj₃) φ₀.hom₃ := by
   have := hW.isMultiplicative
   have := hW.hasLeftCalculusOfFractions
@@ -328,8 +329,8 @@ private theorem exists_isEssentiallyConstantWith_obj₃ (F : C ⥤ H) [F.CommShi
   have hfin₁ : (triangleIndexπ₁ W T').Final := hf₁
   have hfin₂ : (triangleIndexπ₂ W T').Final := hf₂
   have hfin₃ : (triangleIndexπ₃ W T').Final := hf₃
-  have hfx : IsFiltered (W.Under ⊤ T'.obj₁) := W.isFiltered_under_of_hasLeftCalculusOfFractions _
-  have hfy : IsFiltered (W.Under ⊤ T'.obj₂) := W.isFiltered_under_of_hasLeftCalculusOfFractions _
+  have hfx : IsFiltered (W.Under ⊤ T'.obj₁) := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W _)
+  have hfy : IsFiltered (W.Under ⊤ T'.obj₂) := (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W _)
   -- the diagram of triangles and the comparison morphisms out of the base object
   have hNdist : ∀ i, (triangleIndexDiagram F W T').obj i ∈ distTriang H :=
     fun i => F.map_distinguished _ i.property.1
@@ -344,13 +345,13 @@ private theorem exists_isEssentiallyConstantWith_obj₃ (F : C ⥤ H) [F.CommShi
     rw [Category.assoc, ← F.mapTriangle.map_comp, hw]
   -- the restriction of the two values to `ℐ`, and the comparison family out of the base object:
   -- it is the retraction of the value followed by the transition maps, by initiality of the base
-  have hxI : EssentiallyConstantInd.IsEssentiallyConstantWith
+  have hxI : CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith
       (triangleIndexπ₁ W T' ⋙ indDiagram F W T'.obj₁)
       ((Cocone.mk A ιx).whisker (triangleIndexπ₁ W T')) (triangleIndexBase W hT') φ₀.hom₁ :=
     isEssentiallyConstantWith_comp_final hx (triangleIndexπ₁ W T') (𝟙 _)
       ((congrArg (fun z => φ₀.hom₁ ≫ z) ((indDiagram F W T'.obj₁).map_id _)).trans
         (Category.comp_id _))
-  have hyI : EssentiallyConstantInd.IsEssentiallyConstantWith
+  have hyI : CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith
       (triangleIndexπ₂ W T' ⋙ indDiagram F W T'.obj₂)
       ((Cocone.mk B ιy).whisker (triangleIndexπ₂ W T')) (triangleIndexBase W hT') φ₀.hom₂ :=
     isEssentiallyConstantWith_comp_final hy (triangleIndexπ₂ W T') (𝟙 _)
@@ -452,10 +453,10 @@ form `exists_isEssentiallyConstantWith_of_hom_factorization`, then exhibits `F(Z
 essentially constant over `ℐ` with value `Z₀`, and cofinality of `ℐ ⟶ Z'/W` followed by Tag 05SB
 along `s'' : Z ⟶ Z'` brings that back to `Z/W`. -/
 private theorem isRightDerivedValueAt_obj₃_of_dist_aux (F : C ⥤ H) [F.CommShift ℤ]
-    [F.IsTriangulated] (W : MorphismProperty C) (hW : W.IsSaturated)
+    [F.IsTriangulated] (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     [W.IsCompatibleWithTriangulation] (T : Triangle C) (hT : T ∈ distTriang C)
-    {c : Cocone (indDiagram F W T.obj₁)} (hc : F.IsRightDerivedValueAt W T.obj₁ c)
-    {d : Cocone (indDiagram F W T.obj₂)} (hd : F.IsRightDerivedValueAt W T.obj₂ d)
+    {c : Cocone (indDiagram F W T.obj₁)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₁ c))
+    {d : Cocone (indDiagram F W T.obj₂)} (hd : (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₂ d))
     (u : c.pt ⟶ d.pt)
     {Z₀ : H} (b : d.pt ⟶ Z₀) (a : Z₀ ⟶ c.pt⟦(1 : ℤ)⟧)
     (hZ : Triangle.mk u b a ∈ distTriang H)
@@ -464,7 +465,7 @@ private theorem isRightDerivedValueAt_obj₃_of_dist_aux (F : C ⥤ H) [F.CommSh
     (hα : α ≫ c.ι.app sx = 𝟙 c.pt) (hβ : β ≫ d.ι.app sy = 𝟙 d.pt)
     (hsq : T.mor₁ ≫ sy.hom = sx.hom ≫ f') (hcomm : α ≫ F.map f' = u ≫ β) :
     ∃ ι₃ : indDiagram F W T.obj₃ ⟶ (Functor.const (W.Under ⊤ T.obj₃)).obj Z₀,
-      F.IsRightDerivedValueAt W T.obj₃ (Cocone.mk Z₀ ι₃) ∧
+      (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₃ (Cocone.mk Z₀ ι₃)) ∧
       (∀ (t : W.Under ⊤ T.obj₂) (r : W.Under ⊤ T.obj₃) (g' : t.right ⟶ r.right),
         T.mor₂ ≫ r.hom = t.hom ≫ g' → d.ι.app t ≫ b = F.map g' ≫ ι₃.app r) ∧
       ∀ (r : W.Under ⊤ T.obj₃) (s : W.Under ⊤ T.obj₁) (h' : r.right ⟶ s.right⟦(1 : ℤ)⟧),
@@ -530,17 +531,17 @@ morphisms `RF(g)` and `RF(h)` of Tag 05SA for that value.
 This is `isRightDerivedValueAt_obj₃_of_dist_aux` preceded by the choice of indices and sections
 of `exists_compatible_retraction_square`. -/
 private theorem isRightDerivedValueAt_obj₃_of_dist (F : C ⥤ H) [F.CommShift ℤ]
-    [F.IsTriangulated] (W : MorphismProperty C) (hW : W.IsSaturated)
+    [F.IsTriangulated] (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W))
     [W.IsCompatibleWithTriangulation] (T : Triangle C) (hT : T ∈ distTriang C)
-    {c : Cocone (indDiagram F W T.obj₁)} (hc : F.IsRightDerivedValueAt W T.obj₁ c)
-    {d : Cocone (indDiagram F W T.obj₂)} (hd : F.IsRightDerivedValueAt W T.obj₂ d)
+    {c : Cocone (indDiagram F W T.obj₁)} (hc : (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₁ c))
+    {d : Cocone (indDiagram F W T.obj₂)} (hd : (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₂ d))
     (u : c.pt ⟶ d.pt)
     (hu : ∀ (s : W.Under ⊤ T.obj₁) (t : W.Under ⊤ T.obj₂) (f' : s.right ⟶ t.right),
       T.mor₁ ≫ t.hom = s.hom ≫ f' → c.ι.app s ≫ u = F.map f' ≫ d.ι.app t)
     {Z₀ : H} (b : d.pt ⟶ Z₀) (a : Z₀ ⟶ c.pt⟦(1 : ℤ)⟧)
     (hZ : Triangle.mk u b a ∈ distTriang H) :
     ∃ ι₃ : indDiagram F W T.obj₃ ⟶ (Functor.const (W.Under ⊤ T.obj₃)).obj Z₀,
-      F.IsRightDerivedValueAt W T.obj₃ (Cocone.mk Z₀ ι₃) ∧
+      (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₃ (Cocone.mk Z₀ ι₃)) ∧
       (∀ (t : W.Under ⊤ T.obj₂) (r : W.Under ⊤ T.obj₃) (g' : t.right ⟶ r.right),
         T.mor₂ ≫ r.hom = t.hom ≫ g' → d.ι.app t ≫ b = F.map g' ≫ ι₃.app r) ∧
       ∀ (r : W.Under ⊤ T.obj₃) (s : W.Under ⊤ T.obj₁) (h' : r.right ⟶ s.right⟦(1 : ℤ)⟧),
@@ -556,11 +557,11 @@ private theorem isRightDerivedValueAt_obj₃_of_dist (F : C ⥤ H) [F.CommShift 
 /-- Tag 05SC, the primary case: if `RF` is defined at the first two vertices of a distinguished
 triangle, it is defined at the third. -/
 private theorem exists_isRightDerivedValueAt_obj₃ (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (T : Triangle C) (hT : T ∈ distTriang C)
-    (h₁ : ∃ c, F.IsRightDerivedValueAt W T.obj₁ c)
-    (h₂ : ∃ c, F.IsRightDerivedValueAt W T.obj₂ c) :
-    ∃ c, F.IsRightDerivedValueAt W T.obj₃ c := by
+    (h₁ : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₁ c))
+    (h₂ : ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₂ c)) :
+    ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₃ c) := by
   have := hW.hasLeftCalculusOfFractions
   obtain ⟨c, hc⟩ := h₁
   obtain ⟨d, hd⟩ := h₂
@@ -570,20 +571,20 @@ private theorem exists_isRightDerivedValueAt_obj₃ (F : C ⥤ H) [F.CommShift �
   exact ⟨_, hι₃⟩
 
 theorem solution_right (F : C ⥤ H) [F.CommShift ℤ] [F.IsTriangulated]
-    (W : MorphismProperty C) (hW : W.IsSaturated) [W.IsCompatibleWithTriangulation]
+    (W : MorphismProperty C) (hW : (CategoryTheory.MorphismProperty.IsSaturated W)) [W.IsCompatibleWithTriangulation]
     (T : Triangle C) (hT : T ∈ distTriang C) :
-    ((∃ c, F.IsRightDerivedValueAt W T.obj₁ c) → (∃ c, F.IsRightDerivedValueAt W T.obj₂ c) →
-        ∃ c, F.IsRightDerivedValueAt W T.obj₃ c) ∧
-      ((∃ c, F.IsRightDerivedValueAt W T.obj₂ c) → (∃ c, F.IsRightDerivedValueAt W T.obj₃ c) →
-        ∃ c, F.IsRightDerivedValueAt W T.obj₁ c) ∧
-      ((∃ c, F.IsRightDerivedValueAt W T.obj₃ c) → (∃ c, F.IsRightDerivedValueAt W T.obj₁ c) →
-        ∃ c, F.IsRightDerivedValueAt W T.obj₂ c) ∧
+    ((∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₁ c)) → (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₂ c)) →
+        ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₃ c)) ∧
+      ((∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₂ c)) → (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₃ c)) →
+        ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₁ c)) ∧
+      ((∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₃ c)) → (∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₁ c)) →
+        ∃ c, (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₂ c)) ∧
       ∀ (cX : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₁ ⋙ Under.forget T.obj₁ ⋙ F))
-        (_ : F.IsRightDerivedValueAt W T.obj₁ cX)
+        (_ : (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₁ cX))
         (cY : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₂ ⋙ Under.forget T.obj₂ ⋙ F))
-        (_ : F.IsRightDerivedValueAt W T.obj₂ cY)
+        (_ : (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₂ cY))
         (cZ : Cocone (MorphismProperty.Under.forget W ⊤ T.obj₃ ⋙ Under.forget T.obj₃ ⋙ F))
-        (_ : F.IsRightDerivedValueAt W T.obj₃ cZ),
+        (_ : (CategoryTheory.Functor.IsRightDerivedValueAt F W T.obj₃ cZ)),
         ∃ (u : cX.pt ⟶ cY.pt) (v : cY.pt ⟶ cZ.pt) (w : cZ.pt ⟶ cX.pt⟦(1 : ℤ)⟧),
           Triangle.mk u v w ∈ distTriang H ∧
           (∀ (s : W.Under ⊤ T.obj₁) (t : W.Under ⊤ T.obj₂) (f' : s.right ⟶ t.right),
@@ -631,3 +632,4 @@ end DerivedFunctorValues
 end
 
 end
+end Stacks

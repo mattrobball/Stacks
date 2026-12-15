@@ -41,6 +41,7 @@ presentation over `R_g`:
 * [Stacks Project, Tag 082Q](https://stacks.math.columbia.edu/tag/082Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Polynomial
@@ -279,3 +280,4 @@ theorem not_finitePresentation_quotient (J : Ideal (FibreRing g))
 end AlgebraicGeometry.QuotientFunctorCounterexample
 
 end
+end Stacks

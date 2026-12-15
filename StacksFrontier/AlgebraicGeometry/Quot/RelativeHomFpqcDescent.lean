@@ -150,13 +150,15 @@ and the two parallel arrows are the same.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **Conjugation by a comparison is injective.**  Two morphisms between the values of `P₁`
 with equal conjugates by `e : P₂ ≅ P₁ ⋙ L` have equal images under `L`: the conjugate composes
@@ -170,8 +172,9 @@ theorem map_eq_of_conjHom_eq {C D₁ D₂ : Type*} [Category* C] [Category* D₁
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -210,7 +213,7 @@ def restrictPullbackHom {p : Z ⟶ W} {q : V ⟶ W} (a : V ⟶ Z) (ha : a ≫ p 
     {M N : Modules.{u, u} B S hS W.obj W.property}
     (α : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N) :
     (modulePullback B S hS q).obj M ⟶ (modulePullback B S hS q).obj N :=
-  Functor.conjHom (modulePullbackTriangle B S hS ha) α
+  CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS ha) α
 
 /-- **Restriction is functorial.**  Restricting along `a` and then along `b` is restricting
 along the composite `b ≫ a`.  This is the associativity coherence of Stacks 03LU and carries no
@@ -221,7 +224,7 @@ theorem restrictPullbackHom_comp {p : Z ⟶ W} {q : V ⟶ W} {r : V' ⟶ W} (a :
     (α : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N) :
     restrictPullbackHom (b ≫ a) hba α =
       restrictPullbackHom b hb (restrictPullbackHom a ha α) :=
-  Functor.conjHom_comp (modulePullbackTriangle B S hS ha) (modulePullbackTriangle B S hS hb)
+  CategoryTheory.Functor.conjHom_comp (modulePullbackTriangle B S hS ha) (modulePullbackTriangle B S hS hb)
     (modulePullbackTriangle B S hS hba) (modulePullbackTriangle B S hS rfl)
     (modulePullbackTriangle_assoc' rfl ha hb hba) α
 
@@ -241,7 +244,7 @@ theorem modulePullback_map_eq_of_restrictPullbackHom_eq {p : Z ⟶ W} {q : V ⟶
     (α β : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N)
     (h : restrictPullbackHom a ha α = restrictPullbackHom a ha β) :
     (modulePullback B S hS a).map α = (modulePullback B S hS a).map β :=
-  Functor.map_eq_of_conjHom_eq (modulePullbackTriangle B S hS ha) α β h
+  CategoryTheory.Functor.map_eq_of_conjHom_eq (modulePullbackTriangle B S hS ha) α β h
 
 /-- **A homomorphism of inverse images is determined by its restrictions along an fpqc
 covering.**  This is the faithfulness half of the full-faithfulness clause of Stacks 04W8,
@@ -379,14 +382,14 @@ holds, by `AlgebraicGeometry.Space.existsUnique_restrictPullbackHom_eq_of_isFpqc
 below.  It is kept as a
 named predicate because it is the exact shape the descent statements of Stacks 08JV and
 Stacks 08K3 apply. -/
-def GluesModuleHomAlongFpqcCovering (B : BigFppfSite.{u}) (S : Scheme.{u})
+def GluesModuleHomAlongFpqcCovering (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : Prop :=
   ∀ {I : Type v} {X W : AlgebraicSpaces B S hS} {Zi : I → AlgebraicSpaces B S hS}
     (w : W ⟶ X) (c : ∀ i, Zi i ⟶ W) (q : ∀ i, Zi i ⟶ X) (hq : ∀ i, c i ≫ w = q i),
     IsFpqcCovering B S hS (fun i ↦ (c i).hom) →
     ∀ F G : Modules.{u, u} B S hS X.obj X.property,
-      ((modulePullback B S hS w).obj F).IsQuasicoherentOnSite →
-      ((modulePullback B S hS w).obj G).IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS w).obj F)) →
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS w).obj G)) →
     ∀ α : ∀ i, (modulePullback B S hS (q i)).obj F ⟶ (modulePullback B S hS (q i)).obj G,
       RestrictionsAgree w c q hq α →
       ∃! β : (modulePullback B S hS w).obj F ⟶ (modulePullback B S hS w).obj G,
@@ -402,7 +405,7 @@ theorem restrictPullbackHom_eq_restrictForm_of_comp_eq {V Z W : AlgebraicSpaces 
     restrictPullbackHom a ha α = restrictForm B S hS a p q ha α := by
   subst ha
   rw [restrictForm_eq, factorForm_eq, pullbackComparison_rfl, pullbackComparison_rfl]
-  simp only [restrictPullbackHom, Functor.conjHom, modulePullbackTriangle_rfl]
+  simp only [restrictPullbackHom, CategoryTheory.Functor.conjHom, modulePullbackTriangle_rfl]
   rfl
 
 open QuasiCoherentDescent in
@@ -1098,3 +1101,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -129,21 +129,21 @@ open TopologicalSpace
 
 /-- The rings of sections of the structure sheaf of a scheme are commutative, in the unbundled
 form that `Stacks.SheafOfModules.globalSectionToEnd` asks for. -/
-instance isMulCommutative_ringCatSheaf (X : Scheme.{u}) (U : (Opens X)ᵒᵖ) :
+instance _root_.Stacks.AlgebraicGeometry.Scheme.isMulCommutative_ringCatSheaf (X : Scheme.{u}) (U : (Opens X)ᵒᵖ) :
     IsMulCommutative (X.ringCatSheaf.obj.obj U) :=
   inferInstanceAs (IsMulCommutative (X.presheaf.obj U))
 
 /-- **Sheaves of modules on a scheme form an `A`-linear category**, for a ring map from `A` to
 the global sections of the structure sheaf. -/
 @[instance_reducible]
-def linearOfRingHom (X : Scheme.{u}) (A : Type u) [Ring A] (φ : A →+* Γ(X, ⊤)) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.linearOfRingHom (X : Scheme.{u}) (A : Type u) [Ring A] (φ : A →+* Γ(X, ⊤)) :
     Linear A (SheafOfModules.{m} X.ringCatSheaf) :=
   Stacks.SheafOfModules.linearOfTerminalSection X.ringCatSheaf A ⊤ isTerminalTop φ
 
 /-- **A scalar acts on global sections by its image.** -/
-theorem smul_val_app_top (X : Scheme.{u}) (A : Type u) [Ring A] (φ : A →+* Γ(X, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.smul_val_app_top (X : Scheme.{u}) (A : Type u) [Ring A] (φ : A →+* Γ(X, ⊤))
     {M N : SheafOfModules.{m} X.ringCatSheaf} (a : A) (g : M ⟶ N) (x : M.val.obj (op ⊤)) :
-    letI := linearOfRingHom.{u, m} X A φ
+    letI := Stacks.AlgebraicGeometry.Scheme.linearOfRingHom.{u, m} X A φ
     (a • g).val.app (op ⊤) x =
       (show X.ringCatSheaf.obj.obj (op ⊤) from φ a) • g.val.app (op ⊤) x :=
   Stacks.SheafOfModules.smul_val_app_terminal X.ringCatSheaf A ⊤ isTerminalTop φ a g x

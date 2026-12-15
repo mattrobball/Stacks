@@ -76,9 +76,10 @@ identified.
 * [Stacks Project, Tag 00DV](https://stacks.math.columbia.edu/tag/00DV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u v w m
 
@@ -430,10 +431,10 @@ private theorem surjective_and_ker_homPieceMap
     ((algebraMap (↑Y.base) Y.carrier).comp H.base.hom.toRingHom).toAlgebra
   let : IsScalarTower (↑X.base) (↑Y.base) Y.carrier :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  refine ⟨(homPiece_isBaseChange H d).surjective_of_surjective_algebraMap
-    (surjective_specialFiber_base_hom H), ?_⟩
-  rw [(homPiece_isBaseChange H d).ker_eq_ker_algebraMap_smul_top
-    (surjective_specialFiber_base_hom H)]
+  refine ⟨(IsBaseChange.surjective_of_surjective_algebraMap (homPiece_isBaseChange H d)
+    (surjective_specialFiber_base_hom H)), ?_⟩
+  rw [(IsBaseChange.ker_eq_ker_algebraMap_smul_top (homPiece_isBaseChange H d)
+    (surjective_specialFiber_base_hom H))]
   congr 1
   exact ker_specialFiber_base_hom H
 
@@ -615,3 +616,4 @@ end ProjectiveGradedAlgebra
 end Deformation.Examples
 
 end
+end Stacks

@@ -337,7 +337,7 @@ omit [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} (ModuleCat.{w} R)]
 /-- The morphism of presheaves induced by `tmulSection` is the unit of sheafification followed
 by `tensorComparison`. -/
 theorem presheafTensorDesc_tmulSection :
-    Sheaf.presheafTensorDesc.{w, v₁, u₁, 0} (H := (A ⊗ B).obj) (tmulSection A B)
+    CategoryTheory.Sheaf.presheafTensorDesc.{w, v₁, u₁, 0} (H := (A ⊗ B).obj) (tmulSection A B)
         (tmulSection_map A B) =
       toSheafify J (A.obj ⊗ B.obj) ≫ (tensorComparison A B).hom.hom := by
   ext U : 2
@@ -352,16 +352,16 @@ omit [LocallySmall.{w} C] [HasColimitsOfSize.{w, w} (ModuleCat.{w} R)]
   [∀ X : ModuleCat.{w} R, PreservesFilteredColimitsOfSize.{w, w} (tensorRight X)] in
 /-- The morphism of sheaves induced by `tmulSection` is the identity of `A ⊗ B`. -/
 theorem tensorDesc_tmulSection :
-    Sheaf.tensorDesc.{w, v₁, u₁, 0} (H := A ⊗ B) (tmulSection A B) (tmulSection_map A B) =
+    CategoryTheory.Sheaf.tensorDesc.{w, v₁, u₁, 0} (H := A ⊗ B) (tmulSection A B) (tmulSection_map A B) =
       𝟙 (A ⊗ B) := by
   have h : ((sheafificationAdjunction J (ModuleCat.{w} R)).homEquiv _ _).symm
-      (Sheaf.presheafTensorDesc.{w, v₁, u₁, 0} (H := (A ⊗ B).obj) (tmulSection A B)
+      (CategoryTheory.Sheaf.presheafTensorDesc.{w, v₁, u₁, 0} (H := (A ⊗ B).obj) (tmulSection A B)
         (tmulSection_map A B)) =
         (tensorComparison A B).hom := by
     rw [Equiv.symm_apply_eq, Adjunction.homEquiv_unit, sheafificationAdjunction_unit_app,
       presheafTensorDesc_tmulSection]
     rfl
-  rw [Sheaf.tensorDesc, h, tensorComparison]
+  rw [CategoryTheory.Sheaf.tensorDesc, h, tensorComparison]
   simp
 
 /-- **The germ of a tensor product of sections** is the tensor product of the germs, read
@@ -370,7 +370,7 @@ theorem germ_tmulSection (Φ : J.Point.{w}) {U : C} (x : Φ.fiber.obj U)
     (a : A.obj.obj (op U)) (b : B.obj.obj (op U)) :
     germ Φ x (A ⊗ B) (tmulSection A B (op U) a b) =
       (μ (moduleFiber R Φ) A B).hom (germ Φ x A a ⊗ₜ germ Φ x B b) := by
-  have h := Sheaf.sheafFiber_tensorDesc_tmul.{w, w, v₁, u₁, 0} (H := A ⊗ B) Φ (tmulSection A B)
+  have h := CategoryTheory.Sheaf.sheafFiber_tensorDesc_tmul.{w, w, v₁, u₁, 0} (H := A ⊗ B) Φ (tmulSection A B)
     (tmulSection_map A B) U x a b
   rw [tensorDesc_tmulSection, CategoryTheory.Functor.map_id, Category.comp_id] at h
   exact h.symm
@@ -517,23 +517,23 @@ theorem sheafFiberIsoOfConstantOver_germ_constSection {G : Sheaf J (ModuleCat.{w
   let y' : (Ψ.over y).fiber.obj (Over.mk (𝟙 V)) :=
     ⟨by exact y, by rw [FunctorToTypes.mem_fromOverSubfunctor_iff]; simp⟩
   have ha : (Ψ.over y).toPresheafFiber (Over.mk (𝟙 V)) y' ((Over.forget V).op ⋙ G.obj) ≫
-      ((GrothendieckTopology.Point.presheafFiberOverIso Ψ y (ModuleCat.{w} R)).app G.obj).hom =
+      ((CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso Ψ y (ModuleCat.{w} R)).app G.obj).hom =
         Ψ.toPresheafFiber V y G.obj :=
-    Functor.Final.ι_colimitIso_hom (GrothendieckTopology.Point.overElements Ψ y).op
+    Functor.Final.ι_colimitIso_hom (CategoryTheory.GrothendieckTopology.Point.overElements Ψ y).op
       ((Functor.Elements.π Ψ.fiber).op ⋙ G.obj) (op (Functor.elementsMk _ (Over.mk (𝟙 V)) y'))
   let c := ((toSheafify (J.over V) ((Functor.const _).obj E)).app (op (Over.mk (𝟙 V)))).hom m
   let d := (e.hom.hom.app (op (Over.mk (𝟙 V)))).hom c
-  let κ := (Sites.constantSheafFiberIso (Ψ.over y) E).hom.hom
+  let κ := (CategoryTheory.Sites.constantSheafFiberIso (Ψ.over y) E).hom.hom
   -- the constant value of the germ of the constant section
   have hc : κ (((Ψ.over y).toPresheafFiber (Over.mk (𝟙 V)) y'
         (sheafify (J.over V) ((Functor.const _).obj E))).hom c) = m := by
     have h1 := ConcreteCategory.congr_hom ((Ψ.over y).toPresheafFiber_naturality
       (toSheafify (J.over V) ((Functor.const _).obj E)) (Over.mk (𝟙 V)) y') m
     have h2 := ConcreteCategory.congr_hom
-      (Sites.presheafFiber_map_toSheafify_comp_constantSheafFiberIso (Ψ.over y) E)
+      (CategoryTheory.Sites.presheafFiber_map_toSheafify_comp_constantSheafFiberIso (Ψ.over y) E)
       (((Ψ.over y).toPresheafFiber (Over.mk (𝟙 V)) y' ((Functor.const _).obj E)).hom m)
     have h3 := ConcreteCategory.congr_hom
-      (Sites.constantPresheafFiberIso_ι (Ψ.over y) E (Over.mk (𝟙 V)) y') m
+      (CategoryTheory.Sites.constantPresheafFiberIso_ι (Ψ.over y) E (Over.mk (𝟙 V)) y') m
     exact (congrArg κ h1.symm).trans (h2.trans h3)
   -- transport through the trivialization
   have he : (e.inv.hom.app (op (Over.mk (𝟙 V)))).hom d = c :=
@@ -543,11 +543,11 @@ theorem sheafFiberIsoOfConstantOver_germ_constSection {G : Sheaf J (ModuleCat.{w
     (Over.mk (𝟙 V)) y') d
   -- the comparison of fibres along the localization
   have hi := ConcreteCategory.congr_hom
-    (((Ψ.sheafFiberOverIso y (ModuleCat.{w} R)).app G).hom_inv_id)
+    ((((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Ψ y (ModuleCat.{w} R))).app G).hom_inv_id)
     (((Ψ.over y).toPresheafFiber (Over.mk (𝟙 V)) y' ((Over.forget V).op ⋙ G.obj)).hom d)
   have ha' := ConcreteCategory.congr_hom ha d
   refine (congrArg (fun z => κ (((Ψ.over y).sheafFiber.map e.inv).hom
-    (((Ψ.sheafFiberOverIso y (ModuleCat.{w} R)).app G).inv.hom z))) ha'.symm).trans ?_
+    ((((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Ψ y (ModuleCat.{w} R))).app G).inv.hom z))) ha'.symm).trans ?_
   refine (congrArg (fun z => κ (((Ψ.over y).sheafFiber.map e.inv).hom z)) hi).trans ?_
   refine (congrArg κ hb).trans ?_
   exact (congrArg (fun z => κ (((Ψ.over y).toPresheafFiber (Over.mk (𝟙 V)) y'

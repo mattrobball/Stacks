@@ -115,19 +115,21 @@ a numbered statement of either, and nothing of either tag becomes provable here 
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.AlgebraSheaf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-! ### A sheaf of ideals, read as a submodule of the underlying module -/
@@ -198,11 +200,11 @@ objectwise submodules. -/
 theorem kerSubmodule_underlyingModuleMap_toIdealQuotient
     (A : AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf) :
     idealSubmodule A I =
-      _root_.SheafOfModules.kerSubmodule (underlyingModuleMap (A.toIdealQuotient I)) := by
+      Root.SheafOfModules.kerSubmodule (underlyingModuleMap (A.toIdealQuotient I)) := by
   refine _root_.SheafOfModules.Submodule.ext (PresheafOfModules.Submodule.ext fun U => ?_)
   refine SetLike.ext fun x => ?_
   refine Iff.trans (mem_idealValSubmodule A I U x) ?_
-  refine Iff.trans ?_ (_root_.SheafOfModules.mem_kerSubmodule _ U x).symm
+  refine Iff.trans ?_ (SheafOfModules.mem_kerSubmodule _ U x).symm
   exact (toIdealQuotient_app_eq_zero_iff A I U x).symm
 
 section Transport
@@ -214,19 +216,19 @@ Stated for a submodule given by an equation rather than by construction, so that
 identification of the ideal with the kernel can be transported without rewriting under a
 dependent proof. -/
 theorem ι_comp_eq_zero_of_eq_kerSubmodule (q : M ⟶ N) (K : M.Submodule)
-    (hK : K = _root_.SheafOfModules.kerSubmodule q) : K.ι ≫ q = 0 := by
+    (hK : K = Root.SheafOfModules.kerSubmodule q) : K.ι ≫ q = 0 := by
   subst hK
-  exact _root_.SheafOfModules.kerIota_comp q
+  exact SheafOfModules.kerIota_comp q
 
 /-- A submodule which *is* the sectionwise kernel of a morphism is a kernel of it in the category
 of `𝒪_F`-modules.  This is `SheafOfModules.kerIsLimit` with the submodule given by an equation;
 the kernel fork carries a proof whose type moves with the submodule, which is why the transport is
 done by substitution here rather than by rewriting at the use site. -/
 def isLimitKernelForkOfEqKerSubmodule (q : M ⟶ N) (K : M.Submodule)
-    (hK : K = _root_.SheafOfModules.kerSubmodule q) (w : K.ι ≫ q = 0) :
+    (hK : K = Root.SheafOfModules.kerSubmodule q) (w : K.ι ≫ q = 0) :
     IsLimit (KernelFork.ofι K.ι w) := by
   subst hK
-  exact _root_.SheafOfModules.kerIsLimit q
+  exact SheafOfModules.kerIsLimit q
 
 end Transport
 
@@ -346,10 +348,10 @@ Both hypotheses are used, and neither follows from the other: the cokernel asser
 quasi-coherence of the source and of the target of the morphism it is applied to. -/
 theorem isQuasicoherent_idealQuotient (A : AlgebraSheaf.{u, u} B S hS F hF)
     (I : A.IdealSheaf) (hA : A.IsQuasicoherent)
-    (hI : (idealModule A I).IsQuasicoherentOnSite) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite (idealModule A I))) :
     (A.idealQuotient I).IsQuasicoherent := by
-  have h₂ : (underlyingModule A).IsQuasicoherentOnSite := hA
-  exact _root_.SheafOfModules.IsQuasicoherentOnSite.of_iso
+  have h₂ : (SheafOfModules.IsQuasicoherentOnSite (underlyingModule A)) := hA
+  exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     (underlyingModuleIdealQuotientCokernelIso A I)
     (isQuasicoherentOnSite_cokernel_unconditional B S hS F hF (idealModuleι A I))
 
@@ -366,8 +368,8 @@ descent and with no Čech cohomology.  Quasi-coherence of the target is supplied
 `AlgebraicGeometry.Space.AlgebraSheaf.isQuasicoherent_idealQuotient`. -/
 theorem surjective_toIdealQuotient_app (A : AlgebraSheaf.{u, u} B S hS F hF)
     (I : A.IdealSheaf) (hA : A.IsQuasicoherent)
-    (hI : (idealModule A I).IsQuasicoherentOnSite) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite (idealModule A I))) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective ((A.toIdealQuotient I).right.hom.app (op W)).hom := by
   intro y
   obtain ⟨x, hx⟩ := surjective_val_app_of_epi_of_isQuasicoherentOnSite
@@ -393,8 +395,8 @@ the sections of a sheafified quotient that the constructions of Stacks 082A and 
 consume. -/
 theorem bijective_idealQuotientSectionsLift (A : AlgebraSheaf.{u, u} B S hS F hF)
     (I : A.IdealSheaf) (hA : A.IsQuasicoherent)
-    (hI : (idealModule A I).IsQuasicoherentOnSite) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite (idealModule A I))) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Bijective (Ideal.Quotient.lift (Stacks.Sites.sectionIdeal I (op W))
       ((A.toIdealQuotient I).right.hom.app (op W)).hom
       fun a ha => toIdealQuotient_apply_eq_zero A I (op W) a ha) := by
@@ -407,8 +409,8 @@ theorem bijective_idealQuotientSectionsLift (A : AlgebraSheaf.{u, u} B S hS F hF
 isomorphism. -/
 def idealQuotientSectionsRingEquiv (A : AlgebraSheaf.{u, u} B S hS F hF)
     (I : A.IdealSheaf) (hA : A.IsQuasicoherent)
-    (hI : (idealModule A I).IsQuasicoherentOnSite) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hI : (SheafOfModules.IsQuasicoherentOnSite (idealModule A I))) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     (A.right.obj.obj (op W) ⧸ Stacks.Sites.sectionIdeal I (op W)) ≃+*
       (A.idealQuotient I).right.obj.obj (op W) :=
   RingEquiv.ofBijective _ (bijective_idealQuotientSectionsLift A I hA hI W hW)
@@ -427,9 +429,9 @@ This is where the finite generation of the ideals enters, which is why the quasi
 statement above asks none of it. -/
 theorem isFinitePresentation_idealQuotient (A : AlgebraSheaf.{u, u} B S hS F hF)
     (I : A.IdealSheaf) (hA : A.IsQuasicoherent)
-    (hI : (idealModule A I).IsQuasicoherentOnSite) (hAfp : A.IsFinitePresentation)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite (idealModule A I))) (hAfp : A.IsFinitePresentation)
     (hfg : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
         (Stacks.Sites.sectionIdeal I (op W)).FG) :
     (A.idealQuotient I).IsFinitePresentation := by
   intro W hW
@@ -442,3 +444,4 @@ theorem isFinitePresentation_idealQuotient (A : AlgebraSheaf.{u, u} B S hS F hF)
 end AlgebraicGeometry.Space.AlgebraSheaf
 
 end
+end Stacks

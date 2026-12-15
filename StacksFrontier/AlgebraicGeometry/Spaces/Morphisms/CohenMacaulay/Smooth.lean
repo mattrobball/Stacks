@@ -39,15 +39,17 @@ Tags 00T5 and 00SB.
 * [Stacks Project, Tag 0E0V](https://stacks.math.columbia.edu/tag/0E0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A smooth morphism of algebraic spaces over `S` is Cohen–Macaulay.** On each pointed étale
@@ -57,10 +59,10 @@ theorem isCohenMacaulay_of_isSmooth (f : X ⟶ Y) (hf : IsSmooth B S hS f) :
     IsCohenMacaulay B S hS f := by
   intro x
   constructor <;> intro c <;>
-    have _ : Smooth ((BigFppfOver.toScheme B S hS).map c.h) :=
+    have _ : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map c.h) :=
       hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   · exact MorphismOfGerms.isFlat_ofSchemeHom _ (c.sourcePoint B S hS)
-  · have _ : IsLocallyNoetherian
+  · have _ : AlgebraicGeometry.IsLocallyNoetherian
         (((BigFppfOver.toScheme B S hS).map c.h).fiber
           ((BigFppfOver.toScheme B S hS).map c.h (c.sourcePoint B S hS))) :=
       isLocallyNoetherian_fiber_of_locallyOfFinitePresentation _ _
@@ -71,3 +73,4 @@ theorem isCohenMacaulay_of_isSmooth (f : X ⟶ Y) (hf : IsSmooth B S hS f) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

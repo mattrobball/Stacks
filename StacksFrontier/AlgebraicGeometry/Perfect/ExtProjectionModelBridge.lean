@@ -25,7 +25,7 @@ of each term by the symmetry of the tensor product.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.ExtProjectionModelBridge
 
@@ -36,7 +36,7 @@ attribute [local implicit_reducible] structureSheafRing
 
 
 open Stacks.Cohomology.FlatPullbackTensor (bifunctor complexFunctor)
-open CochainComplex.KFlatBifunctor (rowComplex totalSingleIso)
+open _root_.Stacks.CochainComplex.KFlatBifunctor (rowComplex totalSingleIso)
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   (G : CochainComplex (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) ℤ)

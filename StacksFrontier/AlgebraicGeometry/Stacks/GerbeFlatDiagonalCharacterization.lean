@@ -89,15 +89,17 @@ lifting statement between the two.
 * [Stacks Project, Tag 0CPS](https://stacks.math.columbia.edu/tag/0CPS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CPS, the implication (2) `⟹` (1).** If a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic
 stacks over `S` and its relative diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_𝒴 𝒳` are both surjective, flat and
@@ -118,7 +120,7 @@ theorem isGerbeOver_of_isSurjective_isFlat_isLfp
       (Stack.relativeDiagonalAlgebraicStacks B S hS f)) :
     IsGerbeOver B S hS f := by
   refine ⟨𝒴.val.isFiberedInGroupoids, ?_, ?_, ?_⟩
-  · rw [CatFiberedInGroupoids.homFunctor_comp_p f.hom]
+  · rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom]
     exact 𝒳.val.isFiberedInGroupoids
   · -- Stacks 06P1 (2)(a) is Stacks 06QA for `f`.
     intro U y hy
@@ -128,14 +130,14 @@ theorem isGerbeOver_of_isSurjective_isFlat_isLfp
   · -- Stacks 06P1 (2)(b) is Stacks 06QA for `Δ_f`.
     intro U x x' b hb
     have hbiso : IsIso b :=
-      Functor.IsFiberedInGroupoids.isIso_of_isHomLift_id 𝒴.val.isFiberedInGroupoids b hb
+      CategoryTheory.Functor.IsFiberedInGroupoids.isIso_of_isHomLift_id 𝒴.val.isFiberedInGroupoids b hb
     have hx : 𝒳.val.val.p.obj x = U :=
       (BasedFunctor.w_obj f.hom.hom x).symm.trans (IsHomLift.domain_eq 𝒴.val.val.p (𝟙 U) b)
     have hx' : 𝒳.val.val.p.obj x' = U :=
       (BasedFunctor.w_obj f.hom.hom x').symm.trans (IsHomLift.codomain_eq 𝒴.val.val.p (𝟙 U) b)
     -- The object of `𝒳 ×_𝒴 𝒳` determined by `(x, x', b)`.
-    let P : TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor f.hom) :=
+    let P : CategoryTheory.TwoFibreProductOver 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) :=
       { base := U, x := x, y := x', hx := hx, hy := hx', iso := asIso b, vertical := hb }
     obtain ⟨R, hR, hlift⟩ := Stack.exists_fppfCovering_fibre_lift B S hS
       (Stack.relativeDiagonalAlgebraicStacks B S hS f) hdsurj hdflat hdlfp U ⟨P, rfl⟩
@@ -143,22 +145,22 @@ theorem isGerbeOver_of_isSurjective_isFlat_isLfp
     obtain ⟨z, α, hα⟩ := hlift hk
     -- The two components of the lift, read off through the projections of the 2-fibre product.
     have hαa : 𝒳.val.val.p.IsHomLift k α.a := by
-      refine (Functor.isHomLift_comp_iff (TwoFibreProductOver.fst _ _ _ _ _) _ k α).1 ?_
-      rw [TwoFibreProductOver.fst_comp_eq]
+      refine (CategoryTheory.Functor.isHomLift_comp_iff (CategoryTheory.TwoFibreProductOver.fst _ _ _ _ _) _ k α).1 ?_
+      rw [CategoryTheory.TwoFibreProductOver.fst_comp_eq]
       exact hα
     have hαb : 𝒳.val.val.p.IsHomLift k α.b := by
-      refine (Functor.isHomLift_comp_iff (TwoFibreProductOver.snd _ _ _ _ _) _ k α).1 ?_
-      rw [TwoFibreProductOver.snd_comp_eq]
+      refine (CategoryTheory.Functor.isHomLift_comp_iff (CategoryTheory.TwoFibreProductOver.snd _ _ _ _ _) _ k α).1 ?_
+      rw [CategoryTheory.TwoFibreProductOver.snd_comp_eq]
       exact hα
     have hzV : 𝒳.val.val.p.obj z = V :=
       IsHomLift.domain_eq (Stack.twoFibreProductAlgebraicStack B S hS f f).val.val.p k α
-    have hsq : (CatFiberedInGroupoids.homFunctor f.hom).map (𝟙 z) ≫
-        (CatFiberedInGroupoids.homFunctor f.hom).map α.b =
-        (CatFiberedInGroupoids.homFunctor f.hom).map α.a ≫ b := by
+    have hsq : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map (𝟙 z) ≫
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map α.b =
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).map α.a ≫ b := by
       rw [CategoryTheory.Functor.map_id]
       exact α.w.symm
     refine ⟨z, z, α.a, α.b, 𝟙 z, ?_, ?_, ?_, hsq⟩
-    all_goals rw [CatFiberedInGroupoids.homFunctor_comp_p f.hom]
+    all_goals rw [CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom]
     exacts [hαa, hαb, IsHomLift.id hzV]
 
 /-- **Stacks 0CPS, the implication (1) `⟹` (2).** If a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic
@@ -208,3 +210,4 @@ theorem isGerbeOver_iff_isSurjective_isFlat_isLfp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

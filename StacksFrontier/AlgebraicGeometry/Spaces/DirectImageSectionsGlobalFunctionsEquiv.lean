@@ -30,15 +30,17 @@ compatible family of regular functions on the latter is a compatible family on t
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The étale scheme chart of `X ×_Y V` attached to an index of the limit of chart sections: an
@@ -86,7 +88,7 @@ theorem surjective_directImageSectionsToGlobalFunctions (f : X ⟶ Y) (V : Small
         (structureSetSheaf B S hS X)).hom.app (op V)
       (((smallEtaleDirectImageRanIso B S hS f).inv.app (structureSetSheaf B S hS X)).hom.app
         (op V) x) = x :=
-    Sheaf.hom_congr_app_apply
+    CategoryTheory.Sheaf.hom_congr_app_apply
       (((smallEtaleDirectImageRanIso B S hS f).app (structureSetSheaf B S hS X)).inv_hom_id)
       (op V) x
   have hfac := congrArg (fun k => k PUnit.unit)
@@ -113,3 +115,4 @@ def directImageSectionsGlobalFunctionsEquiv (f : X ⟶ Y) (V : SmallEtale B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

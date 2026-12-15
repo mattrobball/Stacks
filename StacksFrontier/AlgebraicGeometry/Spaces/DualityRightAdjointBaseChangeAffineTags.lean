@@ -20,6 +20,6 @@ the tag to it.
 @[expose] public section
 
 add_to_stacks 0E5I "(1)"
-  AlgebraicGeometry.Space.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isFlat
+  Stacks.AlgebraicGeometry.Space.isIso_quasicoherentDerivedRightAdjointBaseChangeMap_app_of_isFlat
 
 end

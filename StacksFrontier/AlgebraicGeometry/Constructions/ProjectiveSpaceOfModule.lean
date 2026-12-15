@@ -40,9 +40,11 @@ over a commutative ring, and is given in that generality.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped DirectSum
 
@@ -53,8 +55,8 @@ section Construction
 variable (k : Type u) (V : Type v) [CommRing k] [AddCommGroup V] [Module k V]
 
 /-- The projective space associated to `V`, namely `Proj (Sym_k V)`. -/
-public noncomputable abbrev projectiveSpaceOfModule : Scheme :=
-  Proj (fun n => SymPow.symmetricPower n k V)
+public noncomputable abbrev projectiveSpaceOfModule : AlgebraicGeometry.Scheme :=
+  AlgebraicGeometry.Proj (fun n => SymPow.symmetricPower n k V)
 
 end Construction
 
@@ -64,14 +66,15 @@ variable (k V : Type u) [CommRing k] [AddCommGroup V] [Module k V]
 
 /-- The canonical `k`-scheme structure on the projective space of a `k`-module. -/
 public noncomputable def projectiveSpaceOfModuleToSpec :
-    projectiveSpaceOfModule k V ⟶ Spec (.of k) :=
-  Proj.toSpecZero (fun n => SymPow.symmetricPower n k V) ≫
-    Spec.map (CommRingCat.ofHom (algebraMap k (SymPow.symmetricPower 0 k V)))
+    projectiveSpaceOfModule k V ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Proj.toSpecZero (fun n => SymPow.symmetricPower n k V) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (SymPow.symmetricPower 0 k V)))
 
 /-- The projective space of a `k`-module is a scheme over `Spec k`. -/
-public noncomputable instance : (projectiveSpaceOfModule k V).Over (Spec (.of k)) where
+public noncomputable instance : (projectiveSpaceOfModule k V).Over (AlgebraicGeometry.Spec (.of k)) where
   hom := projectiveSpaceOfModuleToSpec k V
 
 end BaseScheme
 
 end AlgebraicGeometry
+end Stacks

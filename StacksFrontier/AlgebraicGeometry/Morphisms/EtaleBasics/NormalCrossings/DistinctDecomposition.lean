@@ -95,7 +95,7 @@ public theorem isPullback_divisorNormalizationToAmbient_comap :
 /-- The normalization of the pullback of `D` along an étale chart is the fibre product of
 `D^ν ⟶ X` with the chart. -/
 public noncomputable def divisorNormalizationComapPullbackIso :
-    divisorNormalizationScheme (D.comap f) ≅ pullback (divisorNormalizationToAmbient D) f :=
+    divisorNormalizationScheme (D.comap f) ≅ Limits.pullback (divisorNormalizationToAmbient D) f :=
   (isPullback_divisorNormalizationToAmbient_comap f D).flip.isoPullback
 
 /-- The identification of the normalization of the pullback divisor with the fibre product is
@@ -119,8 +119,8 @@ pieces are the preimages of the given opens under the identification of the norm
 `D.comap f` with the fibre product, and each is canonically identified with the closed subscheme
 of the chart that it cuts out. -/
 public theorem exists_openImmersion_closedCover_divisorNormalization_comap (n : ℕ)
-    (V : Fin n → (pullback (divisorNormalizationToAmbient D) f).Opens)
-    (hcover : sSup (Set.range V) = ⊤) (hdisj : Pairwise (Disjoint on V))
+    (V : Fin n → (Limits.pullback (divisorNormalizationToAmbient D) f).Opens)
+    (hcover : sSup (Set.range V) = ⊤) (hdisj : _root_.Pairwise (Disjoint on V))
     (hclosed : ∀ j, IsClosedImmersion
       ((V j).ι ≫ pullback.snd (divisorNormalizationToAmbient D) f)) :
     ∃ (A : Fin n → Scheme.{u}) (ε : ∀ j, A j ⟶ divisorNormalizationScheme (D.comap f)),
@@ -179,7 +179,7 @@ variable {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData)
 ambient scheme there is an étale chart on which the normalization of the pullback divisor is a
 finite disjoint union of open subschemes, each mapping to the chart by a closed immersion. -/
 public theorem exists_etaleChart_closedCover_divisorNormalization
-    [Unramified (divisorNormalization D)] (p : X) :
+    [AlgebraicGeometry.Unramified (divisorNormalization D)] (p : X) :
     ∃ (U : Scheme.{u}) (f : U ⟶ X) (hU : IsLocallyNoetherian U), Etale f ∧ ∃ u : U,
       f.base u = p ∧
       ∃ (m : ℕ) (A : Fin m → Scheme.{u})

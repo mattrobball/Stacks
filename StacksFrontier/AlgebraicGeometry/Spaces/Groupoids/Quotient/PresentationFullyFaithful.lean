@@ -26,21 +26,23 @@ scheme `S` of a big fppf site. The canonical 1-morphism from the pointwise group
 * [Stacks Project, Tag 044X](https://stacks.math.columbia.edu/tag/044X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The stackification map out of the presentation of a quotient stack is fully faithful.** -/
 noncomputable def fullyFaithfulToQuotientStack (G : GroupoidInAlgebraicSpaces C S hS B) :
     (toQuotientStack G).FullyFaithful := by
-  have h := (Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+  have h := (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
     (quotientPrestack G).p (quotientStack G).p
     (isFiberedInGroupoids_quotientPrestack G)
     (isFiberedInGroupoids_quotientStack G)
@@ -62,3 +64,4 @@ noncomputable def fullyFaithfulPointwiseToQuotientStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

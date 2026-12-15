@@ -39,40 +39,42 @@ length `[κ_B : κ_A]` times its length over `B`.
 * [Stacks Project, Tag 0AY8](https://stacks.math.columbia.edu/tag/0AY8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
 /-- **A factor of a modification through a modification is a modification.** If `g : Y ⟶ S` and
 `q ≫ g` are modifications then so is `q`: it is proper because `g` is separated, and birational
 because the generic point of `Y` is the exact preimage of that of `S`. -/
-theorem isModification_of_comp {Z Y S : Scheme.{u}} [IsIntegral S] [IsIntegral Y] {q : Z ⟶ Y}
+theorem isModification_of_comp {Z Y S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsIntegral Y] {q : Z ⟶ Y}
     {g : Y ⟶ S} (hg : IsModification g) (hqg : IsModification (q ≫ g)) : IsModification q := by
-  have hgp : IsProper g := hg.isProper
-  have hqgp : IsProper (q ≫ g) := hqg.isProper
-  have hfin : ∀ (X : Scheme.{u}) [IsIntegral X], Finite (irreducibleComponents X) := fun X _ => by
+  have hgp : AlgebraicGeometry.IsProper g := hg.isProper
+  have hqgp : AlgebraicGeometry.IsProper (q ≫ g) := hqg.isProper
+  have hfin : ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X], Finite (irreducibleComponents X) := fun X _ => by
     rw [irreducibleComponents_eq_singleton]
     infer_instance
   have := hfin Y
   have := hfin S
   exact ⟨isBirational_of_comp_of_isBirational q g hqg.isBirational hg.isBirational
     (preimage_genericPoints_eq_genericPoints_of_isBirational g hg.isBirational),
-    IsProper.of_comp q g, hqg.source_isIntegral⟩
+    AlgebraicGeometry.IsProper.of_comp q g, hqg.source_isIntegral⟩
 
 /-- **Stacks Project, Tag 0AXF, the injectivity in the first conclusion, read on lengths.** For
 a modification `q : Y' ⟶ Y` of a normal integral scheme over `Spec B`, the length of
 `H¹(Y, 𝒪_Y)` over `B` is at most that of `H¹(Y', 𝒪_{Y'})`. -/
 theorem length_firstCohomology_le_of_isModification {B : Type u} [CommRing B]
-    {Y Y' : Scheme.{u}} [IsIntegral Y] [IsNormal Y] (g : Y ⟶ Spec (.of B)) (q : Y' ⟶ Y)
+    {Y Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [IsNormal Y] (g : Y ⟶ AlgebraicGeometry.Spec (.of B)) (q : Y' ⟶ Y)
     (hq : IsModification q) :
     Module.length B (firstCohomologyAsBaseModule Y g) ≤
       Module.length B (firstCohomologyAsBaseModule Y' (q ≫ g)) := by
-  have : IsIntegral Y' := hq.source_isIntegral
-  have : IsProper q := hq.isProper
+  have : AlgebraicGeometry.IsIntegral Y' := hq.source_isIntegral
+  have : AlgebraicGeometry.IsProper q := hq.isProper
   have := isIso_c_of_isBirational_of_isNormal q hq.isBirational
   exact length_firstCohomology_le_of_isIso_c q g
 
@@ -105,11 +107,11 @@ theorem length_restrictScalars_torsionBy_le {A B : Type u} [CommRing A] [CommRin
 surjective over a normal modification `X'` of `Spec A`, compatibly with `Spec B ⟶ Spec A`. -/
 def IsDominatedByFiniteOverBase (A B : Type u) [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [Algebra A B] : Prop :=
-  ∀ (Y : Scheme.{u}) [IsNormal Y] (g : Y ⟶ Spec (.of B)), IsModification g →
-    ∃ (Y' X' : Scheme.{u}) (g' : Y' ⟶ Spec (.of B)) (f' : X' ⟶ Spec (.of A)) (π : Y' ⟶ X')
+  ∀ (Y : AlgebraicGeometry.Scheme.{u}) [IsNormal Y] (g : Y ⟶ AlgebraicGeometry.Spec (.of B)), IsModification g →
+    ∃ (Y' X' : AlgebraicGeometry.Scheme.{u}) (g' : Y' ⟶ AlgebraicGeometry.Spec (.of B)) (f' : X' ⟶ AlgebraicGeometry.Spec (.of A)) (π : Y' ⟶ X')
       (q : Y' ⟶ Y), IsNormal Y' ∧ IsNormal X' ∧ IsModification g' ∧ IsModification f' ∧
-        IsFinite π ∧ Surjective π ∧
-        π ≫ f' = g' ≫ Spec.map (CommRingCat.ofHom (algebraMap A B)) ∧ q ≫ g = g'
+        AlgebraicGeometry.IsFinite π ∧ AlgebraicGeometry.Surjective π ∧
+        π ≫ f' = g' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)) ∧ q ≫ g = g'
 
 /-- **[Stacks, Tag 0AXL], assembled from its three inputs.** For a finite local map `A → B` of
 local domains with `A` normal: the trace identity for `b, e : Fin n → B` and `d ∈ A`, a uniform
@@ -125,7 +127,7 @@ theorem isReductionToRationalSingularitiesPossible_of_dominated (A B : Type u) [
         algebraMap A L d * σ =
           ∑ j, algebraMap K L (Algebra.trace K L (algebraMap B L (b j) * σ)) *
             algebraMap B L (e j))
-    (htors : ∃ N : ℕ, ∀ (Y : Scheme.{u}) [IsNormal Y] (g : Y ⟶ Spec (.of B)), IsModification g →
+    (htors : ∃ N : ℕ, ∀ (Y : AlgebraicGeometry.Scheme.{u}) [IsNormal Y] (g : Y ⟶ AlgebraicGeometry.Spec (.of B)), IsModification g →
       Module.length B (Submodule.torsionBy B (firstCohomologyAsBaseModule Y g)
         (algebraMap A B d)) ≤ N)
     (hdom : IsDominatedByFiniteOverBase A B)
@@ -138,14 +140,14 @@ theorem isReductionToRationalSingularitiesPossible_of_dominated (A B : Type u) [
     Module.length_eq_finrank _ _
   refine ⟨n * NA + NT * Module.finrank (IsLocalRing.ResidueField A)
     (IsLocalRing.ResidueField B), fun Y _ g hg => ?_⟩
-  have : IsIntegral Y := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y := hg.source_isIntegral
   obtain ⟨Y', X', g', f', π, q, hY', hX', hg', hf', hπ, hπs, hcomm, hq⟩ := hdom Y g hg
   have := hY'
   have := hX'
   have := hπ
   have := hπs
-  have : IsIntegral Y' := hg'.source_isIntegral
-  have : IsIntegral X' := hf'.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Y' := hg'.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X' := hf'.source_isIntegral
   have hqmod : IsModification q := by
     subst hq
     exact isModification_of_comp hg hg'
@@ -170,3 +172,4 @@ theorem isReductionToRationalSingularitiesPossible_of_dominated (A B : Type u) [
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

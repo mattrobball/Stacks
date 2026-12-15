@@ -36,12 +36,14 @@ both:
 * [Stacks Project, Tag 0G7E](https://stacks.math.columbia.edu/tag/0G7E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat hasResolutions_isKFlat)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,7 +52,7 @@ pullback, pushforward, tensor product and internal Hom on ringed sites and topoi
 on it, so the statements here must be too. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 attribute [local instance] Stacks.SheafOfModules.KFlatResolution.hasTotal_ofSize in
@@ -88,3 +90,4 @@ instance hasLeftDerivedFunctor_smallEtaleModulePullbackOnHomotopy_ofRepresented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

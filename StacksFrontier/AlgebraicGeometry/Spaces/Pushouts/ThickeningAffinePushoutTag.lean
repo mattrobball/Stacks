@@ -31,15 +31,17 @@ existential and the other two are stated at it.
 * [Stacks Project, Tag 07VX](https://stacks.math.columbia.edu/tag/07VX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 07VX.**  Let `i : X ⟶ X'` be a thickening and `f : X ⟶ Y` an affine morphism of
 algebraic spaces over `S`.  Then
@@ -85,3 +87,4 @@ theorem exists_hasPushout_isThickeningHom_inr_isPullback_appTop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -14,7 +14,7 @@ the dimensions of the closures.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -38,7 +38,7 @@ theorem closure_mem_componentSets_of_cycle_ne_zero (C : ChowSituation.{u}) {X : 
   change (D.subschemeι.base) '' closure {ξ.val} = _
   rw [← D.subschemeι.isClosedEmbedding.closure_image_eq, Set.image_singleton, hξ]
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsVariety k p]
+variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k p]
 
 /-- **The components of a presentation lie in the family of fibre components.** -/
 theorem closure_mem_fibreComponentSets_of_ne_zero [IsAlgClosed k] {ι : Type*} [Fintype ι]

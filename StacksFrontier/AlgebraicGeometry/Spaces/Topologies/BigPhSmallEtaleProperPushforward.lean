@@ -56,9 +56,10 @@ Stacks 0DF5 by `CategoryTheory.StacksRelocalization.sheafPushforwardOverMapIso`.
 * [Stacks Project, Tag 0DGT](https://stacks.math.columbia.edu/tag/0DGT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TwoSquare
 
 universe u
 
@@ -82,8 +83,9 @@ theorem isIso_mateEquiv_symm_app_of_isIso_unit_app (adj₁ : L₁ ⊣ R₁) (adj
 end CategoryTheory
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite)
 
 /-- The counit of the change-of-topology morphism `ε_X` is invertible: its direct image is
@@ -93,7 +95,7 @@ sheaves are the maps of the underlying étale sheaves). -/
 instance isIso_phToBigEtaleMorphism_counit (X : P.Spaces) :
     IsIso (phToBigEtaleMorphism P E h X).adj.counit :=
   letI := phToBigEtale_isContinuous P E h X
-  Functor.isIso_counit_of_fullyFaithful_leftAdjoint (Type (u + 1))
+  CategoryTheory.Functor.isIso_counit_of_fullyFaithful_leftAdjoint (Type (u + 1))
     (Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).inverse
     (Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).toAdjunction
     (E.bigEtaleTopology (etaleSpace P E h X)) (BigPHSpaceOver.topology P X)
@@ -193,7 +195,7 @@ theorem isIso_phToSmallEtaleBaseChange_app_of_isIso_unit
   have := BigEtaleSpaceSite.isIso_bigToSmallEtaleBaseChange_of_isProper E (etaleMap P E h f) hf
   have : IsIso ((phToBigEtaleBaseChange P E h f).app
       ((E.bigToSmallEtaleMorphism (etaleSpace P E h Y)).inverseImage.obj F)) :=
-    isIso_mateEquiv_symm_app_of_isIso_unit_app _ _ _ _
+    CategoryTheory.isIso_mateEquiv_symm_app_of_isIso_unit_app _ _ _ _
   simp only [TwoSquare.vComp, NatTrans.comp_app, Functor.associator_inv_app,
     Functor.associator_hom_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Category.id_comp, Category.comp_id]
@@ -232,3 +234,4 @@ def phToSmallEtalePushforwardIsoOfIsProper
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

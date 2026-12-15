@@ -50,13 +50,15 @@ lifted ring would be a hypothesis no consumer can discharge.
 * [Stacks Project, Tag 05PU](https://stacks.math.columbia.edu/tag/05PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse image along a base change of small étale sites exists for sheaves of
 `ULift ℤ`-modules as soon as it exists for abelian sheaves: the two coefficient categories are
@@ -71,7 +73,7 @@ public theorem isRightAdjoint_sheafPushforwardContinuous_uliftInt (B : BigEtaleS
         (ModuleCat.{u + 1} (ULift.{u + 1} ℤ))
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-  Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence _ _ _
+  CategoryTheory.Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence _ _ _
     AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
 
 /-- Presheaves of `ULift ℤ`-modules over a slice of the small étale site have a sheafification as
@@ -82,7 +84,7 @@ public theorem hasWeakSheafify_over_uliftInt (B : BigEtaleSite.{u})
     (T : B.Scheme) (V : SmallEtale B T.obj T.property) :
     HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ULift.{u + 1} ℤ)) :=
-  Sheaf.hasWeakSheafify_of_coefficientEquivalence _
+  CategoryTheory.Sheaf.hasWeakSheafify_of_coefficientEquivalence _
     AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
 
 attribute [local instance 2000] isRightAdjoint_sheafPushforwardContinuous_uliftInt
@@ -114,8 +116,8 @@ public theorem exists_isEssentiallyConstantWith_of_isConstructibleAbelianSheaf_c
     (hF : ∀ i, IsConstructibleAbelianSheaf B X (F.obj i))
     (hcolim : IsConstructibleAbelianSheaf B X t.pt) :
     ∃ (i : I) (r : t.pt ⟶ F.obj i),
-      EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
-  let E := Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantWith F t i r := by
+  let E := CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
     AddCommGrpCat.moduleCatUliftIntEquivalence.{u + 1, u + 1}
   let _ : PreservesColimit F E.functor :=
     E.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape.preservesColimit
@@ -129,3 +131,4 @@ public theorem exists_isEssentiallyConstantWith_of_isConstructibleAbelianSheaf_c
 end AlgebraicGeometry
 
 end
+end Stacks

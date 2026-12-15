@@ -151,7 +151,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.isLocalization_sheafify Stacks.SheafInternalHom.monoidalCategory
   Stacks.SheafInternalHom.braidedCategory Stacks.SectionRingGeometric.tensorRightAdditive
 
-variable (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (L : SheafOfModules.{w} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
   [AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-! ### Multiplicativity in a single pair of degrees -/
@@ -166,7 +166,7 @@ comparisons agree by `powIso_eq_tensorPowerCompare`, and nothing else has to be 
 theorem powSectionsAddEquiv_apply (n : ℕ) (s : Stacks.GradedSections.powSections L n) :
     powSectionsAddEquiv 𝒪 h𝒪 L n s
       = (Stacks.SheafOfModules.Invertible.tensorPowerCompareSection 𝒪 h𝒪 L s).val.app
-          (op (⊤_ C)) (1 : (structureSheaf 𝒪 h𝒪).obj.obj (op (⊤_ C))) := by
+          (op (⊤_ C)) (1 : (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj (op (⊤_ C))) := by
   rw [Stacks.SheafOfModules.Invertible.tensorPowerCompareSection,
     ← powIso_eq_tensorPowerCompare 𝒪 h𝒪 L n]
   rfl
@@ -447,12 +447,12 @@ def projIso :
     (Proj.map_comp (sectionGradedRingHomInv M) (sectionGradedRingHom M)
           (irrelevant_le_map_sectionGradedRingHomInv M)
           (irrelevant_le_map_sectionGradedRingHom M)).symm.trans
-      ((Proj.map_congr (sectionGradedRingHom_comp M) _ _).trans Proj.map_id)
+      ((AlgebraicGeometry.Proj.map_congr (sectionGradedRingHom_comp M) _ _).trans Proj.map_id)
   inv_hom_id :=
     (Proj.map_comp (sectionGradedRingHom M) (sectionGradedRingHomInv M)
           (irrelevant_le_map_sectionGradedRingHom M)
           (irrelevant_le_map_sectionGradedRingHomInv M)).symm.trans
-      ((Proj.map_congr (sectionGradedRingHomInv_comp M) _ _).trans Proj.map_id)
+      ((AlgebraicGeometry.Proj.map_congr (sectionGradedRingHomInv_comp M) _ _).trans Proj.map_id)
 
 end Scheme
 

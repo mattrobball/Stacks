@@ -25,15 +25,17 @@ of Stacks 08JY.
 A step of the proof of Stacks 08K6; no declaration here carries a `@[stacks]` attribute.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D] [Abelian A] [Abelian B]
   [Abelian D] (F : A ⥤ B ⥤ D) [F.Additive] [∀ X, (F.obj X).Additive]
@@ -82,11 +84,12 @@ theorem rowComplexSingleObjIso_hom_naturality (K₀ : A) {M M' : B} (g : M ⟶ M
 end CochainComplex.KFlatBifunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (G : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
 
 /-- **`𝒢[0] ⊗ f^*𝒩[0] ≅ (𝒢 ⊗ f^*𝒩)[0]`.** -/
@@ -247,3 +250,4 @@ theorem subsingleton_tensorPullbackExtGroup_single_of_neg
 end AlgebraicGeometry.Space
 
 end
+end Stacks

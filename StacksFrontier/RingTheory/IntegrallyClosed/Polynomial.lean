@@ -52,7 +52,8 @@ is recorded here.
 @[expose] public section
 
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 /-- Stacks Lemma 10.37.14: if `R` is a normal ring, then the polynomial ring
 `R[x]` (`Polynomial R`) is a normal ring. -/
@@ -93,3 +94,4 @@ theorem polynomial_ring_normal (R : Type*) [CommRing R] (hR : IsNormalRing R) :
     exact IsLocalization.map_units _ (⟨x, hxN⟩ : q.primeCompl)
   exact ⟨IsLocalization.isDomain_of_le_nonZeroDivisors (Localization.AtPrime q) hle,
     isIntegrallyClosed_of_isLocalization (Localization.AtPrime q) _ hle⟩
+end Stacks

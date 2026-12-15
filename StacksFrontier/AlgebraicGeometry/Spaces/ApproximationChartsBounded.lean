@@ -45,13 +45,15 @@ definition), or the `SizeBound` variant of it.
 * `Space.isAffineHom_limitπ_of_chartsBounded`
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The size of a limit of affine schemes -/
 
@@ -83,12 +85,12 @@ than the single hypothesis `#J < κ.ord.cof`, which implies both:
 diagram whose stages are bounded by one cardinal below `κ` has the supremum outright and needs
 no bound on their number beyond `#J < κ`. -/
 theorem Scheme.size_lt_of_isLimit_of_isAffine_of_iSup_lt [IsCofiltered J] {κ : Cardinal.{u}}
-    (hκ : ℵ₀ < κ) (V : J ⥤ Scheme.{u}) (hV : ∀ j, IsAffine (V.obj j))
-    (hJ : #J < κ) (hsize : ⨆ j, (V.obj j).size < κ) {c : Cone V} (hc : IsLimit c) :
-    c.pt.size < κ := by
-  have hV' : ∀ j, IsAffine (V.obj j) := hV
-  have hpt : IsAffine c.pt := Scheme.isAffine_of_isLimit c hc
-  have hΓ : ∀ j, #Γ(V.obj j, ⊤) ≤ ⨆ j, (V.obj j).size := by
+    (hκ : ℵ₀ < κ) (V : J ⥤ AlgebraicGeometry.Scheme.{u}) (hV : ∀ j, AlgebraicGeometry.IsAffine (V.obj j))
+    (hJ : #J < κ) (hsize : ⨆ j, (AlgebraicGeometry.Scheme.size (V.obj j)) < κ) {c : Cone V} (hc : IsLimit c) :
+    (AlgebraicGeometry.Scheme.size c.pt) < κ := by
+  have hV' : ∀ j, AlgebraicGeometry.IsAffine (V.obj j) := hV
+  have hpt : AlgebraicGeometry.IsAffine c.pt := AlgebraicGeometry.Scheme.isAffine_of_isLimit c hc
+  have hΓ : ∀ j, #Γ(V.obj j, ⊤) ≤ ⨆ j, (AlgebraicGeometry.Scheme.size (V.obj j)) := by
     intro j
     have := hV j
     refine le_trans ?_ (le_ciSup Cardinal.bddAbove_of_small j)
@@ -98,7 +100,7 @@ theorem Scheme.size_lt_of_isLimit_of_isAffine_of_iSup_lt [IsCofiltered J] {κ : 
     refine Cardinal.mk_le_of_surjective (f := fun p : Σ j : J, Γ(V.obj j, ⊤) =>
       show Γ(c.pt, ⊤) from (c.π.app p.1).appTop p.2) ?_
     intro x
-    obtain ⟨j, y, hy⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit V c hc x
+    obtain ⟨j, y, hy⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit V c hc x
     exact ⟨⟨j, y⟩, hy⟩
   have h₂ : #(Σ j : J, Γ(V.obj j, ⊤)) < κ := by
     exact mk_sigma_lt_of_iSup_lt hκ hJ ((ciSup_le' hΓ).trans_lt hsize)
@@ -134,14 +136,14 @@ end SliceSize
 section SiteDiagram
 
 variable {J : Type u} [Category.{u} J] [IsCofiltered J]
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 omit [IsCofiltered J] in
 /-- The supremum of the sizes of the objects of a diagram in the big fppf site of `S` is the
 supremum of the sizes of the objects of the diagram of schemes underlying it. -/
 theorem iSup_size_underlyingDiagram (V : J ⥤ BigFppfOver B S hS) :
-    ⨆ j, ((underlyingDiagram V).obj j).size
-      = ⨆ j, ((BigFppfOver.toScheme B S hS).obj (V.obj j)).size := rfl
+    ⨆ j, (AlgebraicGeometry.Scheme.size ((underlyingDiagram V).obj j))
+      = ⨆ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V.obj j))) := rfl
 
 /-- **The size bound under which a diagram in the big fppf site of `S` has a limit there:**
 the index category has fewer objects than the site's size cutoff, and the sizes of the
@@ -162,7 +164,7 @@ structure BigFppfOver.SizeBound (V : J ⥤ BigFppfOver B S hS) : Prop where
   /-- The index category has fewer objects than the site's size cutoff. -/
   mk_lt : #J < B.cutoff
   /-- The sizes of the objects of the diagram have a supremum below the cutoff. -/
-  iSup_size_lt : ⨆ j, ((BigFppfOver.toScheme B S hS).obj (V.obj j)).size < B.cutoff
+  iSup_size_lt : ⨆ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V.obj j))) < B.cutoff
 
 namespace BigFppfOver.SizeBound
 
@@ -182,7 +184,7 @@ by a category with fewer objects than the cutoff, is size-bounded. This is the h
 pair that no bound on the number of objects can supply. -/
 theorem of_size_le (V : J ⥤ BigFppfOver B S hS) (hJ : #J < B.cutoff)
     {mu : Cardinal.{u}} (hmu : mu < B.cutoff)
-    (hV : ∀ j, ((BigFppfOver.toScheme B S hS).obj (V.obj j)).size ≤ mu) :
+    (hV : ∀ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V.obj j))) ≤ mu) :
     BigFppfOver.SizeBound V where
   mk_lt := hJ
   iSup_size_lt := (ciSup_le' hV).trans_lt hmu
@@ -190,8 +192,8 @@ theorem of_size_le (V : J ⥤ BigFppfOver B S hS) (hJ : #J < B.cutoff)
 omit [IsCofiltered J] in
 /-- Each object of a size-bounded diagram is bounded by the supremum the bound provides. -/
 theorem size_le_iSup {V : J ⥤ BigFppfOver B S hS} (_h : BigFppfOver.SizeBound V) (j : J) :
-    ((BigFppfOver.toScheme B S hS).obj (V.obj j)).size
-      ≤ ⨆ j, ((BigFppfOver.toScheme B S hS).obj (V.obj j)).size :=
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+      ≤ ⨆ j, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V.obj j))) :=
   le_ciSup Cardinal.bddAbove_of_small j
 
 end BigFppfOver.SizeBound
@@ -203,7 +205,7 @@ namespace Space
 section ChartsBoundedSection
 
 variable {I : Type u} [Category.{u} I]
-  (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 variable (D) in
@@ -240,7 +242,7 @@ structure ChartsBounded : Prop where
       (f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀),
       ∃ mu < B.cutoff, ∀ (j : I) (a : j ⟶ i₀) (W : BigFppfOver B S hS),
         (yoneda.obj W ≅ pullback (D.map a) f₀) →
-          ((BigFppfOver.toScheme B S hS).obj W).size ≤ mu
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ mu
 
 namespace ChartsBounded
 
@@ -278,7 +280,7 @@ theorem chartsBounded_of_lt_cof_ord (hI : #I < B.cutoff.ord.cof)
     -- the choice is harmless because all representing objects are isomorphic
     set P : Over i₀ → Cardinal.{u} := fun j =>
       if h : ∃ W : BigFppfOver B S hS, Nonempty (yoneda.obj W ≅ pullback (D.map j.hom) f₀)
-        then ((BigFppfOver.toScheme B S hS).obj h.choose).size else 0 with hP
+        then (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj h.choose)) else 0 with hP
     have hPlt : ∀ j, P j < B.cutoff := by
       intro j
       by_cases h : ∃ W : BigFppfOver B S hS, Nonempty (yoneda.obj W ≅ pullback (D.map j.hom) f₀)
@@ -292,7 +294,7 @@ theorem chartsBounded_of_lt_cof_ord (hI : #I < B.cutoff.ord.cof)
       fun j a W e => ?_⟩
     have h : ∃ W' : BigFppfOver B S hS,
         Nonempty (yoneda.obj W' ≅ pullback (D.map (Over.mk a).hom) f₀) := ⟨W, ⟨e⟩⟩
-    have hsz : ((BigFppfOver.toScheme B S hS).obj W).size = P (Over.mk a) := by
+    have hsz : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) = P (Over.mk a) := by
       simp only [hP, dite_eq_left h]
       exact Scheme.size_congr ((BigFppfOver.toScheme B S hS).mapIso
         (Yoneda.fullyFaithful.preimageIso (e.trans h.choose_spec.some.symm)))
@@ -311,7 +313,7 @@ theorem chartsBounded_of_size_le (hI : #I < B.cutoff)
       (f₀ : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj U₀) ⟶ D.obj i₀),
       ∃ mu < B.cutoff, ∀ (j : I) (a : j ⟶ i₀) (W : BigFppfOver B S hS),
         (yoneda.obj W ≅ pullback (D.map a) f₀) →
-          ((BigFppfOver.toScheme B S hS).obj W).size ≤ mu) :
+          (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ mu) :
     ChartsBounded B S hS D where
   mk_lt := hI
   mk_over_lt := hIover
@@ -321,7 +323,7 @@ end ChartsBoundedSection
 
 section ChartsBoundedPreorder
 
-variable {I : Type u} [Preorder I] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {I : Type u} [Preorder I] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An inverse system indexed by the opposite of a preorder smaller than the cofinality of the
 site's size cutoff has bounded charts. The bound on the morphism types that
@@ -345,7 +347,7 @@ underlying a cofiltered diagram of affine objects of the big fppf site of `S`: t
 is affine, and Stacks 000P together with 000R (9) bound its size by the site's cutoff. -/
 @[instance_reducible]
 private noncomputable def createsLimitInclusionOfSizeBound (V : J ⥤ BigFppfOver B S hS)
-    (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+    (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
     (hJ : BigFppfOver.SizeBound V) :
     CreatesLimit (V ⋙ BigFppfOver.forget B S hS) B.inclusion :=
   have _hlim : HasLimit (underlyingDiagram V) := hasLimit_underlying V hV
@@ -358,7 +360,7 @@ private noncomputable def createsLimitInclusionOfSizeBound (V : J ⥤ BigFppfOve
 /-- The diagram of a size-bounded cofiltered inverse system of affine objects in the underlying
 schemes of the site has a limit there, created by the inclusion of the size-bounded schemes. -/
 private theorem hasLimit_forget_of_sizeBound (V : J ⥤ BigFppfOver B S hS)
-    (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+    (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
     (hJ : BigFppfOver.SizeBound V) : HasLimit (V ⋙ BigFppfOver.forget B S hS) :=
   have _hlim : HasLimit (underlyingDiagram V) := hasLimit_underlying V hV
   have _hcr := createsLimitInclusionOfSizeBound V hV hJ
@@ -371,19 +373,19 @@ The limit is formed in schemes, where it is affine of size below the cutoff, so 
 object of the size-bounded subcategory, which therefore creates the limit; the slice over
 `S` creates it in turn because a cofiltered index category is connected. -/
 theorem BigFppfOver.hasLimit_of_isAffine_of_sizeBound (V : J ⥤ BigFppfOver B S hS)
-    (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+    (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
     (hJ : BigFppfOver.SizeBound V) : HasLimit V := by
-  have hconn : IsConnected J := IsCofiltered.isConnected J
+  have hconn : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have := hasLimit_forget_of_sizeBound V hV hJ
   exact hasLimit_of_created V (Over.forget (B.obj hS))
 
 /-- The underlying scheme functor preserves the limit of a size-bounded cofiltered inverse
 system of affine objects of the big fppf site of `S`. -/
 theorem BigFppfOver.preservesLimit_toScheme_of_sizeBound (V : J ⥤ BigFppfOver B S hS)
-    (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+    (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
     (hJ : BigFppfOver.SizeBound V) :
     PreservesLimit V (BigFppfOver.toScheme B S hS) := by
-  have hconn : IsConnected J := IsCofiltered.isConnected J
+  have hconn : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   have hlim : HasLimit (underlyingDiagram V) := hasLimit_underlying V hV
   have := hasLimit_forget_of_sizeBound V hV hJ
   have := createsLimitInclusionOfSizeBound V hV hJ
@@ -392,18 +394,18 @@ theorem BigFppfOver.preservesLimit_toScheme_of_sizeBound (V : J ⥤ BigFppfOver 
 /-- The underlying scheme of the limit of a size-bounded cofiltered inverse system of affine
 objects of the big fppf site of `S` is affine. -/
 theorem BigFppfOver.isAffine_toScheme_of_isLimit_of_sizeBound (V : J ⥤ BigFppfOver B S hS)
-    (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+    (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
     (hJ : BigFppfOver.SizeBound V) {c : Cone V} (hc : IsLimit c) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := by
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) := by
   have := BigFppfOver.preservesLimit_toScheme_of_sizeBound V hV hJ
-  have haff : ∀ j, IsAffine ((V ⋙ BigFppfOver.toScheme B S hS).obj j) := hV
-  exact Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (BigFppfOver.toScheme B S hS) hc)
+  have haff : ∀ j, AlgebraicGeometry.IsAffine ((V ⋙ BigFppfOver.toScheme B S hS).obj j) := hV
+  exact AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (isLimitOfPreserves (BigFppfOver.toScheme B S hS) hc)
 
 end SiteDiagram
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms of finite presentation -/
 
@@ -445,14 +447,14 @@ theorem isAffineHom_limitπ_of_chartsBounded (hI : ChartsBounded B S hS D)
   set W := Functor.essImage.liftFunctor E F hess with hW
   have hiso : W ⋙ F ≅ E := Functor.essImage.liftFunctorCompIso E F hess
   set W' := W ⋙ BigAffineFppf.inclusion B S hS with hW'
-  have hWaff : ∀ k : Over i, IsAffine ((BigFppfOver.toScheme B S hS).obj (W'.obj k)) :=
+  have hWaff : ∀ k : Over i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W'.obj k)) :=
     fun k => (W.obj k).property
   have hJ : BigFppfOver.SizeBound W' := by
     obtain ⟨mu, hmu, hb⟩ := hI.bound i Z g
     exact .of_size_le _ (hI.mk_over_lt i) hmu
       fun k => hb k.left k.hom (W'.obj k) (hiso.app k)
   have hlim : HasLimit W' := BigFppfOver.hasLimit_of_isAffine_of_sizeBound W' hWaff hJ
-  have hLaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (limit W')) :=
+  have hLaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (limit W')) :=
     BigFppfOver.isAffine_toScheme_of_isLimit_of_sizeBound W' hWaff hJ (limit.isLimit W')
   have hyoneda : IsLimit ((Cone.postcompose hiso.hom).obj
       (yoneda.mapCone (limit.cone W'))) :=
@@ -472,3 +474,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

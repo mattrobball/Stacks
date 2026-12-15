@@ -270,7 +270,7 @@ theorem modulesPullbackUnit_pullbackCompCongrIso_inv_top {X Y Z : Scheme.{u}} (g
   subst hk
   exact modulesPullbackUnit_pullbackComp_inv g h M ⊤ s
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- **The pullback of an external tensor product along a pair, on global sections.** For
 `p : P ⟶ S`, `q : Q ⟶ S` and `j : X ⟶ P`, `j' : X ⟶ Q` agreeing over `S`, the identification of
 the pullback of `F ⊠ G` along `X ⟶ P ×_S Q` with `j ^* F ⊗ j' ^* G` carries the pulled-back
@@ -280,7 +280,7 @@ theorem pullbackLift_externalTensorProductIso_hom_modulesPullbackUnit
     {X S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S) (j : X ⟶ P) (j' : X ⟶ Q)
     (hcomm : j ≫ p = j' ≫ q) (F : P.Modules) (G : Q.Modules) (x : Γ(F, ⊤)) (y : Γ(G, ⊤)) :
     Scheme.Modules.Hom.app (pullbackLift_externalTensorProductIso p q j j' hcomm F G).hom ⊤
-        (modulesPullbackUnit (pullback.lift j j' hcomm) (externalTensorProduct p q F G) ⊤
+        (modulesPullbackUnit (pullback.lift j j' hcomm) (AlgebraicGeometry.externalTensorProduct p q F G) ⊤
           (toTensorSheafSection (pullback p q).toRingedSpace
             ((Scheme.Modules.pullback (pullback.fst p q)).obj F)
             ((Scheme.Modules.pullback (pullback.snd p q)).obj G) (Opposite.op ⊤)
@@ -409,7 +409,7 @@ theorem toTensorSheafSection_presheaf_map {X : Scheme.{u}} (A B : X.Modules) {U 
 
 /-! ### The section of an external tensor product attached to a pair of local sections -/
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- **The section of `F ⊠ G` attached to a pair of local sections.** For `x` a section of `F` over
 `U` and `y` a section of `G` over `V`, and any open `W` of `P ×_S Q` inside
 `pr₁⁻¹U ∩ pr₂⁻¹V`, this is the section of `F ⊠ G` over `W` coming from the pure tensor of the
@@ -418,7 +418,7 @@ def externalTensorSection {S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S) (F : 
     (G : Q.Modules) {U : P.Opens} {V : Q.Opens} (x : Γ(F, U)) (y : Γ(G, V))
     (W : (pullback p q).Opens) (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd p q ⁻¹ᵁ V) :
-    Γ(externalTensorProduct p q F G, W) :=
+    Γ(AlgebraicGeometry.externalTensorProduct p q F G, W) :=
   toTensorSheafSection (pullback p q).toRingedSpace
     ((Scheme.Modules.pullback (pullback.fst p q)).obj F)
     ((Scheme.Modules.pullback (pullback.snd p q)).obj G) (op W)
@@ -445,7 +445,7 @@ private theorem restrict_pullbackCompCongrIso_hom {X Y Z : Scheme.{u}} (g : X �
     (modulesPullbackUnit_pullbackCompCongrIso_hom g h hk M U s)).trans
       (presheaf_map_map _ _ _ _ _)
 
-open CategoryTheory.Limits in
+open _root_.CategoryTheory.Limits in
 /-- **The pullback of an external tensor product along a pair, on sections over an arbitrary
 open.** For `p : P ⟶ S`, `q : Q ⟶ S` and `j : X ⟶ P`, `j' : X ⟶ Q` agreeing over `S`, the
 identification of the pullback of `F ⊠ G` along `X ⟶ P ×_S Q` with `j ^* F ⊗ j' ^* G` carries the
@@ -461,7 +461,7 @@ theorem pullbackLift_externalTensorProductIso_hom_externalTensorSection
     (hj₂ : pullback.lift j j' hcomm ⁻¹ᵁ W ≤ j' ⁻¹ᵁ V) :
     Scheme.Modules.Hom.app (pullbackLift_externalTensorProductIso p q j j' hcomm F G).hom
         (pullback.lift j j' hcomm ⁻¹ᵁ W)
-        (modulesPullbackUnit (pullback.lift j j' hcomm) (externalTensorProduct p q F G) W
+        (modulesPullbackUnit (pullback.lift j j' hcomm) (AlgebraicGeometry.externalTensorProduct p q F G) W
           (externalTensorSection p q F G x y W hW₁ hW₂))
       = toTensorSheafSection X.toRingedSpace ((Scheme.Modules.pullback j).obj F)
           ((Scheme.Modules.pullback j').obj G) (op (pullback.lift j j' hcomm ⁻¹ᵁ W))

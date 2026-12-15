@@ -38,9 +38,9 @@ quotient `(J·𝒪_X) : (dE)`, the source's `I·𝒪_X(dE)`. -/
 exceptional divisor times a residual ideal sheaf"]
 public theorem exists_exceptionalIdeal_pow_mul_eq_comap
     {X : Scheme} (M J : X.IdealSheafData) (d : ℕ)
-    (horder : J.comap (blowUpToBase M) ≤ exceptionalIdeal M ^ d) :
-    ∃ J' : (blowUp M).IdealSheafData,
-      exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) :=
+    (horder : J.comap (AlgebraicGeometry.blowUpToBase M) ≤ AlgebraicGeometry.exceptionalIdeal M ^ d) :
+    ∃ J' : (AlgebraicGeometry.blowUp M).IdealSheafData,
+      AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) :=
   ⟨_, AlgebraicGeometry.mul_colon_eq_of_isEffectiveCartierDivisor _ _
     (Stacks.Divisors.isEffectiveCartierDivisor_pow
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal M) d) horder⟩

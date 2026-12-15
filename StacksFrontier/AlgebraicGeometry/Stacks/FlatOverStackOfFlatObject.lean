@@ -32,9 +32,10 @@ the class `AlgebraicGeometry.Stack.FlatOverStack`, whose `Ext`-groups
 * [Stacks Project, Tag 0775](https://stacks.math.columbia.edu/tag/0775)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Sites.CoverDescent
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -62,10 +63,11 @@ theorem faithful_fst [p𝒴.Faithful] : (fst p𝒳 p𝒴 p𝒮 F G).Faithful whe
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The presheaf `x ↦ Hom_𝒴(f(x), y)` of a flat object `y` is represented by a flat
 1-morphism.** For a 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks and a flat object `y` of `𝒴`,
@@ -75,7 +77,7 @@ functor; so it lies, up to isomorphism, in `AlgebraicGeometry.Stack.FlatOverStac
 theorem exists_flatOverStack_iso_restriction_uliftYoneda {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (y : 𝒴.val.val.obj) (hy : flatObject B S hS 𝒴.val y) :
     ∃ Ψ : 𝒳.val.val.objᵒᵖ ⥤ Type (u + 1), FlatOverStack 𝒳 Ψ ∧
-      Nonempty ((CatFiberedInGroupoids.homFunctor f.hom).op ⋙
+      Nonempty ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op ⋙
         uliftYoneda.{u + 1}.obj y ≅ Ψ) := by
   let V := 𝒴.val.val.p.obj y
   let gy : schemeStack.{u, w} B S hS V ⟶ 𝒴 := Bicategory.InducedBicategory.mkHom
@@ -87,24 +89,25 @@ theorem exists_flatOverStack_iso_restriction_uliftYoneda {𝒳 𝒴 : AlgebraicS
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f gy) hgy
   have : (schemeStack.{u, w} B S hS V).val.val.p.Faithful :=
     inferInstanceAs (Over.forget V).Faithful
-  have hfaith : (CatFiberedInGroupoids.homFunctor sq.fst.hom).Faithful :=
-    TwoFibreProductOver.faithful_fst 𝒳.val.val.p (schemeStack.{u, w} B S hS V).val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor gy.hom)
-  refine ⟨componentPresheaf (CatFiberedInGroupoids.homFunctor sq.fst.hom),
+  have hfaith : (CategoryTheory.CatFiberedInGroupoids.homFunctor sq.fst.hom).Faithful :=
+    CategoryTheory.TwoFibreProductOver.faithful_fst 𝒳.val.val.p (schemeStack.{u, w} B S hS V).val.val.p
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor gy.hom)
+  refine ⟨componentPresheaf (CategoryTheory.CatFiberedInGroupoids.homFunctor sq.fst.hom),
     ⟨sq.pt, sq.fst, hfaith, hflat, rfl⟩, ⟨?_⟩⟩
-  let e := Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
+  let e := CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids
     V (Functor.Fiber.mk (a := y) rfl)
-  refine Functor.isoWhiskerLeft (CatFiberedInGroupoids.homFunctor f.hom).op
+  refine Functor.isoWhiskerLeft (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).op
       (uliftYoneda.{u + 1}.mapIso (Functor.Fiber.fiberInclusion.mapIso e).symm ≪≫
-        (componentPresheafIsoOfIsTerminal (CatFiberedInGroupoids.homFunctor gy.hom)
+        (componentPresheafIsoOfIsTerminal (CategoryTheory.CatFiberedInGroupoids.homFunctor gy.hom)
           (Over.mkIdTerminal (X := V))).symm) ≪≫
     (componentPresheafFstIso 𝒳.val.val.p (schemeStack.{u, w} B S hS V).val.val.p
-      𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
-      (CatFiberedInGroupoids.homFunctor gy.hom) 𝒳.val.isFiberedInGroupoids
+      𝒴.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor gy.hom) 𝒳.val.isFiberedInGroupoids
       (schemeStack.{u, w} B S hS V).val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
       f.hom.hom.w gy.hom.hom.w).symm
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.Ideal.IdempotentFG
 public import StacksFrontier.RingTheory.Henselian.Pair.Criteria.IntegralClosureSplitting
 import all StacksFrontier.RingTheory.Henselian.Pair.Criteria.IntegralClosureSplitting
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -588,3 +589,4 @@ theorem exists_integral_factor_decomposition_of_gabber_root_condition
 end
 
 end
+end Stacks

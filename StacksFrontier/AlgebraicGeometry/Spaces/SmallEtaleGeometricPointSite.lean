@@ -18,15 +18,17 @@ algebraically closed field is a disjoint union of copies of `Spec k`.
   identity chart of `h_T` contains the identity, for `T` the site object of a geometric point.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The tautological geometric point of the representable presheaf of the site object of a
 geometric point. -/
@@ -63,3 +65,4 @@ theorem idChart_mem_of_mem_geometricPoint {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 end AlgebraicGeometry.Space
 
 end
+end Stacks

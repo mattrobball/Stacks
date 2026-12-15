@@ -50,9 +50,11 @@ The restriction functor is an equivalence as soon as
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Limits Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section Conjugate
 
@@ -64,7 +66,7 @@ theorem homEquiv_comp_conjugateEquiv_app (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂
     (X : C) (Y : D) (h : L₁.obj X ⟶ Y) :
     adj₁.homEquiv X Y h ≫ (conjugateEquiv adj₁ adj₂ α).app Y =
       adj₂.homEquiv X Y (α.app X ≫ h) := by
-  rw [homEquiv_unit, homEquiv_unit, Category.assoc,
+  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Category.assoc,
     (conjugateEquiv adj₁ adj₂ α).naturality h, ← Category.assoc, unit_conjugateEquiv,
     Category.assoc, Functor.map_comp]
 
@@ -95,7 +97,7 @@ theorem homEquiv_homEquiv_comp_app (F : 𝒳) (K : ℰ) (h : ju.obj (fu.obj F) �
       ((conjugateIsoEquiv (adjF.comp adjJ) (adjI.comp adjG)).symm c).hom = c.hom := by
     simpa only [conjugateIsoEquiv_apply_hom] using
       congrArg Iso.hom ((conjugateIsoEquiv (adjF.comp adjJ) (adjI.comp adjG)).apply_symm_apply c)
-  rwa [hc, comp_homEquiv, comp_homEquiv] at h₁
+  rwa [hc, Adjunction.comp_homEquiv, Adjunction.comp_homEquiv] at h₁
 
 /-- The restriction functor `F ↦ (f^* F, i^* F)` to the categorical pullback of `j^*` and
 `g^*`. -/
@@ -232,7 +234,7 @@ theorem isIso_map_counit_of_isIso_baseChange (hbc : IsIso (baseChange adjI adjJ 
 /-- A morphism of the categorical pullback is an isomorphism once both components are. -/
 theorem isIso_of_isIso_fst_of_isIso_snd {A B : CategoricalPullback ju gu} (a : A ⟶ B)
     [IsIso a.fst] [IsIso a.snd] : IsIso a := by
-  refine ⟨⟨{ fst := inv a.fst, snd := inv a.snd, w := ?_ }, ?_, ?_⟩⟩
+  refine ⟨⟨{ fst := CategoryTheory.inv a.fst, snd := CategoryTheory.inv a.snd, w := ?_ }, ?_, ?_⟩⟩
   · rw [Functor.map_inv, Functor.map_inv, IsIso.inv_comp_eq, ← Category.assoc, a.w,
       Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   · apply CategoricalPullback.hom_ext <;> simp
@@ -386,7 +388,7 @@ theorem adjunction_unit_app_fst (F : 𝒳) :
   change homEquiv adjF adjI adjJ adjG c F _ (𝟙 _) ≫ _ = _
   rw [homEquiv_apply_fst, CategoricalPullback.id_fst, Adjunction.homEquiv_unit]
   change adjF.unit.app F ≫ fl.map (𝟙 (fu.obj F)) = _
-  rw [Functor.map_id]
+  rw [CategoryTheory.Functor.map_id]
   exact Category.comp_id _
 
 /-- The first component of the counit of the glueing adjunction at `A` is `f^*` of the
@@ -436,7 +438,7 @@ theorem isIso_map_unit (uu : 𝒳 ⥤ 𝒰) (wu : 𝒴 ⥤ 𝒱) (fUu : 𝒰 ⥤
     (e : fu ⋙ wu ≅ uu ⋙ fUu) (hw : ∀ G', IsIso (wu.map (adjF.counit.app G'))) (F : 𝒳) :
     IsIso (uu.map (adjF.unit.app F)) := by
   have h := congrArg wu.map (adjF.left_triangle_components F)
-  rw [Functor.map_comp, Functor.map_id] at h
+  rw [Functor.map_comp, CategoryTheory.Functor.map_id] at h
   have := hw (fu.obj F)
   have : IsIso (wu.map (fu.map (adjF.unit.app F))) := isIso_of_comp_hom_eq_id _ h
   have : IsIso (fUu.map (uu.map (adjF.unit.app F))) :=
@@ -489,3 +491,4 @@ end Equivalence
 end ModificationGlueing
 
 end CategoryTheory.Adjunction
+end Stacks

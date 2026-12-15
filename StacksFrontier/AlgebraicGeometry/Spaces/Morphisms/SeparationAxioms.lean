@@ -59,15 +59,17 @@ presheaves on the big fppf site of `S`.
 * [Stacks Project, Tag 04ZI](https://stacks.math.columbia.edu/tag/04ZI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.SeparationLocal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.SeparationLocal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Composition -/
@@ -150,14 +152,14 @@ theorem isQuasiSeparatedOver_of_isQuasiSeparated (hF : IsAlgebraicSpace B S hS F
 
 /-! ### Comparison of the absolute axioms with the axioms over the base -/
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- If `G` is separated and `f : F ⟶ G` is separated, then `F` is separated. -/
 @[stacks 04ZH "part (1)"]
 theorem isAbsolutelySeparated_of_isSeparated {f : F ⟶ G}
     (hG : IsAbsolutelySeparated B S hS hZ G) (hf : IsSeparated B S hS f) :
     IsAbsolutelySeparated B S hS hZ F :=
-  isSeparatedOver_of_isSeparated B (⊤_ Scheme.{u}) hZ hG
+  isSeparatedOver_of_isSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hG
     (isSeparated_relocalize B S hS hZ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) hf)
 
 /-- If `G` is locally separated and `f : F ⟶ G` is locally
@@ -166,7 +168,7 @@ separated, then `F` is locally separated. -/
 theorem isAbsolutelyLocallySeparated_of_isLocallySeparated {f : F ⟶ G}
     (hG : IsAbsolutelyLocallySeparated B S hS hZ G) (hf : IsLocallySeparated B S hS f) :
     IsAbsolutelyLocallySeparated B S hS hZ F :=
-  isLocallySeparatedOver_of_isLocallySeparated B (⊤_ Scheme.{u}) hZ hG
+  isLocallySeparatedOver_of_isLocallySeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hG
     (isLocallySeparated_relocalize B S hS hZ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) hf)
 
 /-- If `G` is quasi-separated and `f : F ⟶ G` is quasi-separated, then `F` is
@@ -175,7 +177,7 @@ quasi-separated. -/
 theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparated (hF : IsAlgebraicSpace B S hS F)
     {f : F ⟶ G} (hG : IsAbsolutelyQuasiSeparated B S hS hZ G)
     (hf : IsQuasiSeparated B S hS f) : IsAbsolutelyQuasiSeparated B S hS hZ F :=
-  isQuasiSeparatedOver_of_diagonalProp_quasiCompact B (⊤_ Scheme.{u}) hZ hG
+  isQuasiSeparatedOver_of_diagonalProp_quasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hG
     (diagonalProp_quasiCompact_relocalize B S hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
       (diagonalProp_quasiCompact_of_isAlgebraicSpace_of_isQuasiSeparated B S hS hF hf))
@@ -189,7 +191,7 @@ theorem isSeparatedOver_of_isAbsolutelySeparated (hF : IsAlgebraicSpace B S hS F
       (terminal.from F)).2 <|
     isSeparated_of_relocalize B S hS hZ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
       (relativelyRepresentable_diagonal B S hS hF (terminal.from F))
-      (isSeparated_of_isSeparatedOver B (⊤_ Scheme.{u}) hZ h _)
+      (isSeparated_of_isSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h _)
 
 /-- A locally separated algebraic space is locally separated over
 its base scheme. -/
@@ -200,7 +202,7 @@ theorem isLocallySeparatedOver_of_isAbsolutelyLocallySeparated (hF : IsAlgebraic
       (terminal.from F)).2 <|
     isLocallySeparated_of_relocalize B S hS hZ (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
       (relativelyRepresentable_diagonal B S hS hF (terminal.from F))
-      (isLocallySeparated_of_isLocallySeparatedOver B (⊤_ Scheme.{u}) hZ h _)
+      (isLocallySeparated_of_isLocallySeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h _)
 
 /-- A quasi-separated algebraic space is quasi-separated over its
 base scheme. -/
@@ -212,7 +214,7 @@ theorem isQuasiSeparatedOver_of_isAbsolutelyQuasiSeparated (hF : IsAlgebraicSpac
     diagonalProp_quasiCompact_of_relocalize B S hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)
       (relativelyRepresentable_diagonal B S hS hF (terminal.from F))
-      (diagonalProp_quasiCompact_of_isQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ h _)
+      (diagonalProp_quasiCompact_of_isQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h _)
 
 /-- Every morphism out of an algebraic space which is quasi-separated over `S` is
 quasi-separated. -/
@@ -225,3 +227,4 @@ theorem isQuasiSeparated_of_isQuasiSeparatedOver (hF : IsQuasiSeparatedOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

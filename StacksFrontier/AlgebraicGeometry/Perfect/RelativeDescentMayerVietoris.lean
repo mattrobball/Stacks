@@ -103,7 +103,7 @@ flatness beyond the data of Stacks 0DI6 enters.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -305,46 +305,46 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{u, u} I)
+variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{u, u} I)
 
-attribute [local implicit_reducible] restrict
+attribute [local implicit_reducible] Stacks.AlgebraicGeometry.RelativeDescentSituation.restrict
 
-variable (K₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (K₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-! ### The system of derived morphism sets of a restricted situation as abelian groups -/
 
 section System
 
 variable (U₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
-  (L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+  (L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-- The derived morphism set of the situation restricted to `U₀`, at a stage:
 `Hom_{D(𝒪_{Uᵢ})}(Lf_{i0}^*(K₀|_{U₀}), Lf_{i0}^*(L₀|_{U₀}))`. -/
-def restrictHomStage (i : D.LaterIndex) : Type (u + 1) :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomStage (i : D.LaterIndex) : Type (u + 1) :=
   ((D.restrict U₀ hU₀).homFunctor ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)
     ((derivedPullback U₀.ι.toLRSHom.toShHom).obj L₀)).obj i
 
 /-- The derived morphism set of the situation restricted to `U₀`, at the limit:
 `Hom_{D(𝒪_U)}(Lf₀^*(K₀|_{U₀}), Lf₀^*(L₀|_{U₀}))`. -/
-def restrictHomLimit : Type (u + 1) :=
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomLimit : Type (u + 1) :=
   ((D.restrict U₀ hU₀).homCocone ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀)
     ((derivedPullback U₀.ι.toLRSHom.toShHom).obj L₀)).pt
 
 /-- The abelian group structure on the derived morphism set of the restricted situation at a
 stage, as morphisms in a derived category. -/
-instance instAddCommGroupRestrictHomStage (i : D.LaterIndex) :
+instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.instAddCommGroupRestrictHomStage (i : D.LaterIndex) :
     AddCommGroup (D.restrictHomStage K₀ U₀ hU₀ L₀ i) :=
   show AddCommGroup (_ ⟶ _) from inferInstance
 
 /-- The abelian group structure on the derived morphism set of the restricted situation at the
 limit, as morphisms in a derived category. -/
-instance instAddCommGroupRestrictHomLimit :
+instance _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.instAddCommGroupRestrictHomLimit :
     AddCommGroup (D.restrictHomLimit K₀ U₀ hU₀ L₀) :=
   show AddCommGroup (_ ⟶ _) from inferInstance
 
 /-- The transition map of the system of derived morphism sets of the situation restricted to
 `U₀`, as a group homomorphism. -/
-def restrictHomTransition (i j : D.LaterIndex) (h : i ≤ j) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomTransition (i j : D.LaterIndex) (h : i ≤ j) :
     D.restrictHomStage K₀ U₀ hU₀ L₀ i →+ D.restrictHomStage K₀ U₀ hU₀ L₀ j :=
   Stacks.DerivedPullback.schemeFactorAddHom ((D.restrict U₀ hU₀).transition h)
     ((D.restrict U₀ hU₀).toFixedStage i) ((D.restrict U₀ hU₀).toFixedStage j)
@@ -352,7 +352,7 @@ def restrictHomTransition (i j : D.LaterIndex) (h : i ≤ j) :
 
 /-- The comparison map of the system of derived morphism sets of the situation restricted to
 `U₀`, as a group homomorphism. -/
-def restrictHomComparison (i : D.LaterIndex) :
+def _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomComparison (i : D.LaterIndex) :
     D.restrictHomStage K₀ U₀ hU₀ L₀ i →+ D.restrictHomLimit K₀ U₀ hU₀ L₀ :=
   Stacks.DerivedPullback.schemeFactorAddHom ((D.restrict U₀ hU₀).projection i)
     ((D.restrict U₀ hU₀).toFixedStage i) (D.restrict U₀ hU₀).limitToFixedStage
@@ -360,7 +360,7 @@ def restrictHomComparison (i : D.LaterIndex) :
 
 /-- The transition maps of the system of derived morphism sets of a restricted situation
 compose. -/
-theorem restrictHomTransition_restrictHomTransition (i j k : D.LaterIndex) (h : i ≤ j)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomTransition_restrictHomTransition (i j k : D.LaterIndex) (h : i ≤ j)
     (h' : j ≤ k) (x : D.restrictHomStage K₀ U₀ hU₀ L₀ i) :
     D.restrictHomTransition K₀ U₀ hU₀ L₀ j k h' (D.restrictHomTransition K₀ U₀ hU₀ L₀ i j h x) =
       D.restrictHomTransition K₀ U₀ hU₀ L₀ i k (h.trans h') x :=
@@ -368,7 +368,7 @@ theorem restrictHomTransition_restrictHomTransition (i j k : D.LaterIndex) (h : 
 
 /-- The comparison maps of the system of derived morphism sets of a restricted situation are
 compatible with its transition maps. -/
-theorem restrictHomComparison_restrictHomTransition (i j : D.LaterIndex) (h : i ≤ j)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomComparison_restrictHomTransition (i j : D.LaterIndex) (h : i ≤ j)
     (x : D.restrictHomStage K₀ U₀ hU₀ L₀ i) :
     D.restrictHomComparison K₀ U₀ hU₀ L₀ j (D.restrictHomTransition K₀ U₀ hU₀ L₀ i j h x) =
       D.restrictHomComparison K₀ U₀ hU₀ L₀ i x :=
@@ -376,7 +376,7 @@ theorem restrictHomComparison_restrictHomTransition (i j : D.LaterIndex) (h : i 
 
 /-- **Tag 0DI7 for the restriction to `U₀` is the abstract descent predicate** for the system of
 derived morphism sets of the restricted situation. -/
-theorem restrictHomDescent_iff_descends :
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_iff_descends :
     D.RestrictHomDescent K₀ L₀ U₀ hU₀ ↔
       Stacks.MayerVietoris.Descends
         (fun i j h => (D.restrictHomTransition K₀ U₀ hU₀ L₀ i j h :
@@ -390,7 +390,7 @@ end System
 
 section Sup
 
-variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
   (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
   (hV₀ : IsCompact (V₀ : Set D.X₀.left))
   (hinf : IsCompact ((U₀ ⊓ V₀ : D.X₀.left.Opens) : Set D.X₀.left))
@@ -403,7 +403,7 @@ the stage, and the three squares saying that the comparison maps to the limit fo
 sequences. Discharging it is Stacks 08BW at the stages and at the limit, read through the
 adjunction of Stacks 08BT, derived base change for extension by zero of a restriction, and the
 comparison of `(L n)|_W` with `(L 0)|_W⟦n⟧`. -/
-structure MayerVietorisHomSequence where
+structure _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.MayerVietorisHomSequence where
   /-- The restriction map of the sequence at a stage. -/
   stageRestriction : ∀ (n : ℤ) (i : D.LaterIndex),
     D.restrictHomStage K₀ (U₀ ⊔ V₀) hsup (L n) i →+
@@ -486,7 +486,7 @@ four systems of derived morphism sets, Tag 0DI7 for the restriction to `U₀`, t
 `U₀ ∩ V₀` in every degree gives Tag 0DI7 for the restriction to `U₀ ∪ V₀` in every degree. The
 five lemma in degree `n` consumes the degree `n - 1`, which is why the whole family is
 inducted. -/
-theorem restrictHomDescent_sup_of_mayerVietorisHomSequence
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_sup_of_mayerVietorisHomSequence
     (mv : D.MayerVietorisHomSequence K₀ L U₀ V₀ hU₀ hV₀ hinf hsup)
     (hU : ∀ n : ℤ, D.RestrictHomDescent K₀ (L n) U₀ hU₀)
     (hV : ∀ n : ℤ, D.RestrictHomDescent K₀ (L n) V₀ hV₀)
@@ -539,14 +539,14 @@ end Sup
 
 section Family
 
-variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable (L : ℤ → DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
 /-- **The hypothesis `hsup` of
 `restrictHomDescent_family_of_isAffineOpen_over_affine_of_sup`**, from the Mayer--Vietoris
 sequences on the systems of derived morphism sets. Neither the affineness of `V₀` nor its lying
 over an affine open of the base is used: the union step is Mayer--Vietoris for a cover by two
 quasi-compact opens. -/
-theorem restrictHomDescent_sup_of_family
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.restrictHomDescent_sup_of_family
     (mv : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))
       (hV₀ : IsCompact (V₀ : Set D.X₀.left))
       (hinf : IsCompact ((U₀ ⊓ V₀ : D.X₀.left.Opens) : Set D.X₀.left))
@@ -567,7 +567,7 @@ theorem restrictHomDescent_sup_of_family
 /-- **Tag 0DI7 from its two hypotheses.** The affine case over an affine open of the base and the
 Mayer--Vietoris sequences together give the conclusion of Stacks 0DI7 for every member of the
 family. -/
-theorem homDescent_family_of_mayerVietorisHomSequence
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_family_of_mayerVietorisHomSequence
     (haffine : ∀ (n : ℤ) (V₀ : D.X₀.left.Opens) (hV₀ : IsAffineOpen V₀),
       D.IsAffineOpenOverAffine V₀ → D.RestrictHomDescent K₀ (L n) V₀ hV₀.isCompact)
     (mv : ∀ (U₀ V₀ : D.X₀.left.Opens) (hU₀ : IsCompact (U₀ : Set D.X₀.left))

@@ -49,7 +49,7 @@ theorem mapDerivedNatTrans_comp (τ : T ⟶ S) (σ : S ⟶ R) :
 /-- **An isomorphism of exact functors acts on bounded below derived categories**: the actions of
 `e.hom` and `e.inv` are inverse to each other. -/
 def mapDerivedCategoryPlusNatIso (e : T ≅ S) :
-    T.mapDerivedCategoryPlus ≅ S.mapDerivedCategoryPlus where
+    (CategoryTheory.Functor.mapDerivedCategoryPlus T) ≅ (CategoryTheory.Functor.mapDerivedCategoryPlus S) where
   hom := mapDerivedCategoryPlusNatTrans e.hom
   inv := mapDerivedCategoryPlusNatTrans e.inv
   hom_inv_id := by

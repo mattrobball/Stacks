@@ -161,10 +161,10 @@ theorem firstChernClassCapOfInvertible_eq_zero_of_tensorObj_self_iso
     (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
     (M : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
-    (e : Scheme.Modules.tensorObj M M ≅ M) (α : CycleGroup C p (k + 1)) :
+    (e : AlgebraicGeometry.Scheme.Modules.tensorObj M M ≅ M) (α : CycleGroup C p (k + 1)) :
     firstChernClassCapOfInvertible C p k M α = 0 := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Modules.tensorObj M M) := isInvertible_tensorObj _ _
+      (AlgebraicGeometry.Scheme.Modules.tensorObj M M) := isInvertible_tensorObj _ _
   have hsum : firstChernClassCapOfInvertible C p k M α +
       firstChernClassCapOfInvertible C p k M α =
       0 + firstChernClassCapOfInvertible C p k M α := by
@@ -323,9 +323,9 @@ theorem invCap_capOnChow_tensorObj {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFi
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
     (k : ℤ) (x : chowGroup C p (k + 1)) :
     (invCap C p L).capOnChow C p k x + (invCap C p N).capOnChow C p k x =
-      (invCap C p (Scheme.Modules.tensorObj L N)).capOnChow C p k x := by
+      (invCap C p (AlgebraicGeometry.Scheme.Modules.tensorObj L N)).capOnChow C p k x := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (Scheme.Modules.tensorObj L N) := isInvertible_tensorObj _ _
+      (AlgebraicGeometry.Scheme.Modules.tensorObj L N) := isInvertible_tensorObj _ _
   obtain ⟨α, rfl⟩ := QuotientAddGroup.mk'_surjective _ x
   rw [invCap_capOnChow_mk, invCap_capOnChow_mk, invCap_capOnChow_mk]
   exact firstChernClassCapOfInvertible_tensorObj C p k L N α
@@ -444,7 +444,7 @@ theorem iteratedChernCapOnChow_capOnChow_eq_zero_of_zeroScheme (L : X.Modules)
   have hgj : zeroSchemePullbackHom u L s ≫ (Stacks.Divisors.zeroScheme X L s).subschemeι =
       (pullbackZeroScheme u L s).subschemeι ≫ u := zeroSchemePullbackHom_subschemeι u L s
   have hgft : LocallyOfFiniteType (zeroSchemePullbackHom u L s) :=
-    LocallyOfFiniteType.of_comp (g := (Stacks.Divisors.zeroScheme X L s).subschemeι)
+    AlgebraicGeometry.LocallyOfFiniteType.of_comp (g := (Stacks.Divisors.zeroScheme X L s).subschemeι)
       (hgj ▸ (inferInstance :
         LocallyOfFiniteType ((pullbackZeroScheme u L s).subschemeι ≫ u)))
   -- Stacks 02T9: the innermost cap is a pushforward from the zero scheme of `u^*s`
@@ -555,7 +555,7 @@ theorem iteratedChernCapOnChow_capOnChow_eq_zero_of_tensorObj (M L₁ L₂ : X.M
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property M]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₁]
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L₂]
-    (s₁ : Γ(L₁, ⊤)) (s₂ : Γ(L₂, ⊤)) (eM : Scheme.Modules.tensorObj M L₂ ≅ L₁) {n : ℕ}
+    (s₁ : Γ(L₁, ⊤)) (s₂ : Γ(L₂, ⊤)) (eM : AlgebraicGeometry.Scheme.Modules.tensorObj M L₂ ≅ L₁) {n : ℕ}
     (N : Fin n → X.Modules)
     [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property (N i)]
     (IH₁ : ∀ (T' : Scheme.{u}) (g : T' ⟶ (Stacks.Divisors.zeroScheme X L₁ s₁).subscheme)

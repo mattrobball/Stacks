@@ -78,7 +78,7 @@ namespace AlgebraicGeometry.Scheme
 /-- **A nonzerodivisor on an affine open has nonzerodivisor germs.**  The germ at a point of an
 affine open of a nonzerodivisor on that open is a nonzerodivisor of the local ring. -/
 @[ega "IV 20.1.3" "special case"]
-theorem germ_mem_nonZeroDivisors_stalk {Y : Scheme.{u}} (U : Y.affineOpens) {g : Γ(Y, U.val)}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.germ_mem_nonZeroDivisors_stalk {Y : Scheme.{u}} (U : Y.affineOpens) {g : Γ(Y, U.val)}
     (hg : g ∈ nonZeroDivisors Γ(Y, U.val)) (y : Y) (hyU : y ∈ U.val) :
     (Y.presheaf.germ U.val y hyU).hom g ∈ nonZeroDivisors (Y.presheaf.stalk y) := by
   let : Algebra Γ(Y, U.val) (Y.presheaf.stalk y) :=
@@ -91,14 +91,14 @@ theorem germ_mem_nonZeroDivisors_stalk {Y : Scheme.{u}} (U : Y.affineOpens) {g :
   exact isRegular_iff_mem_nonZeroDivisors.1 (isLeftRegular_iff_isRegular.1 hstalk)
 
 /-- The germ of a nonzerodivisor on an affine open is a regular element of the local ring. -/
-theorem germ_isSMulRegular_stalk {Y : Scheme.{u}} (U : Y.affineOpens) {g : Γ(Y, U.val)}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.germ_isSMulRegular_stalk {Y : Scheme.{u}} (U : Y.affineOpens) {g : Γ(Y, U.val)}
     (hg : g ∈ nonZeroDivisors Γ(Y, U.val)) (y : Y) (hyU : y ∈ U.val) :
     IsSMulRegular (Y.presheaf.stalk y) ((Y.presheaf.germ U.val y hyU).hom g) :=
-  (isRegular_iff_mem_nonZeroDivisors.2 (germ_mem_nonZeroDivisors_stalk U hg y hyU)).left
+  (isRegular_iff_mem_nonZeroDivisors.2 (Stacks.AlgebraicGeometry.Scheme.germ_mem_nonZeroDivisors_stalk U hg y hyU)).left
 
 /-- **At a point of the support of an ideal sheaf the germ of a section of the ideal is not a
 unit.** -/
-theorem germ_mem_maximalIdeal_of_mem_support {Y : Scheme.{u}} (I : Y.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.germ_mem_maximalIdeal_of_mem_support {Y : Scheme.{u}} (I : Y.IdealSheafData)
     (U : Y.affineOpens) {g : Γ(Y, U.val)} (hgI : g ∈ I.ideal U) (y : Y) (hyU : y ∈ U.val)
     (hy : y ∈ I.support) :
     (Y.presheaf.germ U.val y hyU).hom g ∈ IsLocalRing.maximalIdeal (Y.presheaf.stalk y) := by
@@ -153,7 +153,7 @@ namespace AlgebraicGeometry.Scheme
 a closed immersion, let `p₂ : T ⟶ M` be quasi-compact, and let `E` be an ideal sheaf on `Y` whose
 inverse image along `p₁` is the kernel of `p₂`.  Then the kernel of `p₂ ≫ p₁` is the kernel of
 `p₁` together with `E`. -/
-theorem ker_comp_eq_sup_of_ker_eq_comap {T M Y : Scheme.{u}} (p₂ : T ⟶ M) (p₁ : M ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ker_comp_eq_sup_of_ker_eq_comap {T M Y : Scheme.{u}} (p₂ : T ⟶ M) (p₁ : M ⟶ Y)
     [IsClosedImmersion p₁] [QuasiCompact p₂] (E : Y.IdealSheafData)
     (h : p₂.ker = E.comap p₁) :
     (p₂ ≫ p₁).ker = p₁.ker ⊔ E := by

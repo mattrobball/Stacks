@@ -51,41 +51,43 @@ the dimension of the local ring, which needs the stalk of a higher direct image
 * [Stacks Project, Tag 0EBR](https://stacks.math.columbia.edu/tag/0EBR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open Stacks.RelativeSpec
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y X : Scheme.{u}} (f : Y ⟶ X)
+variable {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
 
 /-- **The inverse image of an affine open under a quasi-compact open immersion is
 quasi-affine.**  The restriction of `f` over the affine open is a quasi-compact immersion into a
 compact space, so its source is compact, and a compact scheme with an immersion into an affine
 scheme is quasi-affine. -/
 @[ega "II 5.1.2" "b) ⇒ a)"]
-theorem Scheme.isQuasiAffine_preimage_of_isAffineOpen [IsOpenImmersion f] [QuasiCompact f]
-    (V : X.Opens) (hV : IsAffineOpen V) : Scheme.IsQuasiAffine (f ⁻¹ᵁ V).toScheme := by
-  let : IsAffine V.toScheme := hV
+theorem Scheme.isQuasiAffine_preimage_of_isAffineOpen [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.QuasiCompact f]
+    (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) : AlgebraicGeometry.Scheme.IsQuasiAffine (f ⁻¹ᵁ V).toScheme := by
+  let : AlgebraicGeometry.IsAffine V.toScheme := hV
   let : CompactSpace V.toScheme := inferInstance
-  let : QuasiCompact (morphismRestrict f V) := inferInstance
+  let : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.morphismRestrict f V) := inferInstance
   let : CompactSpace (f ⁻¹ᵁ V).toScheme :=
-    QuasiCompact.compactSpace_of_compactSpace (morphismRestrict f V)
-  let : IsImmersion (morphismRestrict f V) := inferInstance
-  exact Scheme.IsQuasiAffine.of_isImmersion (morphismRestrict f V)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.morphismRestrict f V)
+  let : AlgebraicGeometry.IsImmersion (AlgebraicGeometry.morphismRestrict f V) := inferInstance
+  exact AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion (AlgebraicGeometry.morphismRestrict f V)
 
 /-- **A quasi-compact open immersion is quasi-affine**, by
 `AlgebraicGeometry.Scheme.isQuasiAffine_preimage_of_isAffineOpen`. -/
-instance isQuasiAffineHom_of_isOpenImmersion [IsOpenImmersion f] [QuasiCompact f] :
+instance isQuasiAffineHom_of_isOpenImmersion [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.QuasiCompact f] :
     IsQuasiAffineHom f :=
   ⟨fun V hV => Scheme.isQuasiAffine_preimage_of_isAffineOpen f V hV⟩
 
 section
 
-variable [IsOpenImmersion f] [QuasiCompact f] [QuasiSeparated f]
+variable [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-- **A point of `Spec_X(f_*𝒪_Y)` is in the image of the canonical morphism exactly when its
 image in `X` is in the image of `f`.**  One direction is `canonicalMorphism_comp_toBase`.  For
@@ -98,12 +100,12 @@ theorem mem_range_canonicalMorphism_iff (y : (pushforwardSpectrum f).scheme) :
   refine ⟨?_, fun hy => ?_⟩
   · rintro ⟨z, rfl⟩
     exact ⟨z, (congrArg (fun k : Y ⟶ X => k.base z) (canonicalMorphism_comp_toBase f)).symm⟩
-  · obtain ⟨V, hV, hyV, hVf⟩ := exists_isAffineOpen_mem_and_subset
+  · obtain ⟨V, hV, hyV, hVf⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := X) (U := f.opensRange) hy
-    have hP : IsAffineOpen (f ⁻¹ᵁ V) := hV.preimage_of_isOpenImmersion f hVf
-    have : IsAffine (f ⁻¹ᵁ V).toScheme := hP
+    have hP : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V) := hV.preimage_of_isOpenImmersion f hVf
+    have : AlgebraicGeometry.IsAffine (f ⁻¹ᵁ V).toScheme := hP
     have : IsIso (f ⁻¹ᵁ V).toSpecΓ := by
-      change IsIso ((f ⁻¹ᵁ V).toScheme.toSpecΓ ≫ Spec.map (f ⁻¹ᵁ V).topIso.inv)
+      change IsIso ((f ⁻¹ᵁ V).toScheme.toSpecΓ ≫ AlgebraicGeometry.Spec.map (f ⁻¹ᵁ V).topIso.inv)
       infer_instance
     have hy' : y ∈ Set.range ((pushforwardSpectrum f).chart ⟨V, hV⟩) := by
       have hr := chart_opensRange (pushforwardSituation f) ⟨V, hV⟩
@@ -112,11 +114,11 @@ theorem mem_range_canonicalMorphism_iff (y : (pushforwardSpectrum f).scheme) :
     obtain ⟨t, ht⟩ := (f ⁻¹ᵁ V).toSpecΓ.surjective z
     refine ⟨(f ⁻¹ᵁ V).ι.base t, ?_⟩
     show (canonicalMorphism f).base ((f ⁻¹ᵁ V).ι.base t) = y
-    rw [← Scheme.Hom.comp_apply, ι_toRelativeSpec f ⟨V, hV⟩]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ι_toRelativeSpec f ⟨V, hV⟩]
     change (pushforwardSpectrum f).chart ⟨V, hV⟩ ((f ⁻¹ᵁ V).toSpecΓ.base t) = y
     rw [ht, hz]
 
-omit [IsOpenImmersion f] in
+omit [AlgebraicGeometry.IsOpenImmersion f] in
 /-- **At a point of `X` lying under the relative spectrum the maximal ideal does not generate
 the unit ideal in `(f_*𝒪_Y)_x`.**  The stalk map of the structure morphism `π` at the point
 factors the stalk of the comorphism of `f`, and a local homomorphism never carries the maximal
@@ -168,7 +170,7 @@ theorem map_maximalIdeal_pushforwardStalkMap_ne_top (y : (pushforwardSpectrum f)
     (top_unique (key ▸ IsLocalRing.map_maximalIdeal_le
       ((pushforwardSpectrum f).toBase.stalkMap y).hom))
 
-omit [IsOpenImmersion f] in
+omit [AlgebraicGeometry.IsOpenImmersion f] in
 /-- The structure morphism of the quasi-coherent algebra `f_*𝒪_Y` is the comorphism of `f`. -/
 theorem pushforwardSituation_algebra_hom_hom :
     (pushforwardSituation f).algebra.hom.hom = f.c := rfl
@@ -183,23 +185,24 @@ then the canonical morphism `can : Y ⟶ Spec_X(f_*𝒪_Y)` is surjective by
 quasi-affine, hence an isomorphism; and `f = can ≫ π` with `π` affine. -/
 theorem isAffineHom_of_forall_map_maximalIdeal_eq_top
     (h : ∀ x : X, x ∉ Set.range f.base →
-      Ideal.map (f.pushforwardStalkMap x).hom
+      Ideal.map ((AlgebraicGeometry.Scheme.Hom.pushforwardStalkMap f x)).hom
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) = ⊤) :
-    IsAffineHom f := by
-  have : Surjective (canonicalMorphism f) := ⟨fun y => by
+    AlgebraicGeometry.IsAffineHom f := by
+  have : AlgebraicGeometry.Surjective (canonicalMorphism f) := ⟨fun y => by
     refine (mem_range_canonicalMorphism_iff f y).2 ?_
     by_contra hy
     refine map_maximalIdeal_pushforwardStalkMap_ne_top f y ?_
     rw [pushforwardSituation_algebra_hom_hom]
     exact h ((pushforwardSpectrum f).toBase.base y) hy⟩
   have : IsIso (canonicalMorphism f) :=
-    (isIso_iff_isOpenImmersion_and_surjective (canonicalMorphism f)).2
+    (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective (canonicalMorphism f)).2
       ⟨inferInstance, inferInstance⟩
   rw [← canonicalMorphism_comp_toBase f]
-  exact inferInstanceAs (IsAffineHom (canonicalMorphism f ≫ (pushforwardSpectrum f).toBase))
+  exact inferInstanceAs (AlgebraicGeometry.IsAffineHom (canonicalMorphism f ≫ (pushforwardSpectrum f).toBase))
 
 end
 
 end AlgebraicGeometry
 
 end
+end Stacks

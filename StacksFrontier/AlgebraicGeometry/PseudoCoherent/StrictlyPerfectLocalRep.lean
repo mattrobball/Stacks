@@ -113,11 +113,13 @@ statement.
 * [Stacks Project, Tag 08CB](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -259,10 +261,11 @@ public theorem Functor.mapDerivedCategory_map_eq_of_lift {A : Type u₁} [Catego
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d d'
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 -- The additivity of the equivalence `AlgebraicGeometry.RingedSpace.overToRestricted` between
 -- modules on the slice site `Over U` and modules on the restricted ringed space is the theorem
@@ -271,13 +274,13 @@ variable {X : RingedSpace.{u, u}}
 attribute [instance] overToRestricted_additive
 
 /-- An equivalence preserves finite limits. -/
-public instance overToRestricted_preservesFiniteLimits (X : RingedSpace.{u, u})
+public instance overToRestricted_preservesFiniteLimits (X : AlgebraicGeometry.RingedSpace.{u, u})
     (U : Opens X.carrier) : PreservesFiniteLimits (overToRestricted X U) :=
   inferInstanceAs (PreservesFiniteLimits
     (U.sheafOfModulesEquivOver (structureSheafOfRings X)).functor)
 
 /-- An equivalence preserves finite colimits. -/
-public instance overToRestricted_preservesFiniteColimits (X : RingedSpace.{u, u})
+public instance overToRestricted_preservesFiniteColimits (X : AlgebraicGeometry.RingedSpace.{u, u})
     (U : Opens X.carrier) : PreservesFiniteColimits (overToRestricted X U) :=
   inferInstanceAs (PreservesFiniteColimits
     (U.sheafOfModulesEquivOver (structureSheafOfRings X)).functor)
@@ -414,7 +417,7 @@ public theorem exists_local_complex_map_of_instances [HasDerivedCategory.{d} (OX
           (restrictModules.{u, u} X U).mapDerivedCategoryFactors.hom.app E ≫
             DerivedCategory.Q.map β := by
   obtain ⟨G, γ, f, hf, hαfac, U, hx, β, h⟩ := exists_local_lift_of_left_fac hE α x
-  exact ⟨U, hx, β, Functor.mapDerivedCategory_map_eq_of_lift
+  exact ⟨U, hx, β, CategoryTheory.Functor.mapDerivedCategory_map_eq_of_lift
     (restrictModules.{u, u} X U) α γ f hf hαfac β h⟩
 
 /-- **Stacks 08C9, part (1).** Let `ℰ`, `ℱ` be complexes of `𝒪_X`-modules with `ℰ` strictly
@@ -454,3 +457,4 @@ public theorem exists_local_complex_map [HasDerivedCategory.{d} (OXMod.{u, u} X)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

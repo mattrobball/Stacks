@@ -62,9 +62,10 @@ the modules live in a single universe `u`, following the bundled encoding of Tag
   [Tag 09KX](https://stacks.math.columbia.edu/tag/09KX).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -169,3 +170,4 @@ theorem exists_homEquiv_of_propertyIResolution {N I : DifferentialGradedModule A
 end DifferentialGradedModule
 
 end
+end Stacks

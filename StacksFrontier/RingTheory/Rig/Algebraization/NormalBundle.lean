@@ -37,10 +37,11 @@ the normal bundle `{(b, τ) : (aᶜ − E(b)) τ = 0}`, mapped to `𝔸ᴺ` by t
   `(A[X], (a))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial
-open scoped Matrix
+open _root_.MvPolynomial
+open scoped _root_.Matrix
 
 universe u v
 
@@ -1196,3 +1197,4 @@ end NormalBundle
 end Rig
 
 end
+end Stacks

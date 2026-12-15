@@ -54,7 +54,7 @@ For `f` proper smooth with geometrically connected fibres of dimension at most `
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
-open StacksDraft.Perfect.FibreCycleLift (unitComplex)
+open _root_.Stacks.StacksDraft.Perfect.FibreCycleLift (unitComplex)
 
 universe u
 
@@ -541,7 +541,7 @@ a global section `s`, and let `p` be a prime of `A` such that on the fibre `X_p`
 `κ(p) ⟶ Γ(X_p, F_p)`, `c ↦ c • s` is bijective and `F_p` has no cohomology in degrees `≥ 2`. Then
 there is `g ∉ p` such that the base change to `A_g` of the Čech model of `RΓ(X, F)` has free
 homology of finite rank in every degree. -/
-theorem exists_away_free_homology [Finite I] [IsNoetherianRing A] [IsProper f] [F.IsCoherent]
+theorem exists_away_free_homology [Finite I] [IsNoetherianRing A] [IsProper f] [(Root.SheafOfModules.IsCoherent F)]
     (hUaff : ∀ i, IsAffineOpen (U i))
     (haff : ∀ (r : ℕ) (s : Fin (r + 1) → I), IsAffineOpen (⨅ k, U (s k)))
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (s : Γ(F, ⊤))
@@ -647,7 +647,7 @@ theorem pullbackUnitIso_pullbackSectionHom_one :
 sheaf** along any `g`. This is `H⁰(X_k, 𝒪) = k` ([Stacks, Tag 0BUG]) read through
 `g^* 𝒪 ≅ 𝒪`. -/
 theorem bijective_smul_pullbackSectionHom_one {k : Type u} [Field k] {Xp : Scheme.{u}}
-    (fp : Xp ⟶ Spec (.of k)) [IsProper fp] [GeometricallyReduced fp] [GeometricallyConnected fp]
+    (fp : Xp ⟶ Spec (.of k)) [IsProper fp] [AlgebraicGeometry.GeometricallyReduced fp] [GeometricallyConnected fp]
     (gp : Xp ⟶ Z) :
     Function.Bijective (fun c : k =>
       letI := Stacks.Cech.sectionsModule fp ((Scheme.Modules.pullback gp).obj (unitModule Z)) ⊤
@@ -715,9 +715,9 @@ theorem exists_away_free_homology_of_smooth [Finite I] [IsNoetherianRing A] [IsP
           (algebraMap A (Localization.Away g))).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
             (baseAlternatingCechComplex f U hU (unitModule X))).homology j) := by
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
+  have : AlgebraicGeometry.GeometricallyReduced f := geometricallyReduced_of_smooth f
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (unitModule X).IsCoherent := Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit X
+  have : (Root.SheafOfModules.IsCoherent (unitModule X)) := Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit X
   let x : Spec (.of A) := ⟨p, inferInstance⟩
   let e := Scheme.Spec.residueFieldIso (.of A) x
   have hsq : IsPullback (pullback.fst f ((Spec (.of A)).fromSpecResidueField x))
@@ -729,8 +729,8 @@ theorem exists_away_free_homology_of_smooth [Finite I] [IsNoetherianRing A] [IsP
         ← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField])
   let fp := pullback.snd f ((Spec (.of A)).fromSpecResidueField x) ≫ Spec.map e.inv
   have : IsProper fp := MorphismProperty.of_isPullback (P := @IsProper) hsq ‹_›
-  have : GeometricallyReduced fp :=
-    MorphismProperty.of_isPullback (P := @GeometricallyReduced) hsq ‹_›
+  have : AlgebraicGeometry.GeometricallyReduced fp :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.GeometricallyReduced) hsq ‹_›
   have : GeometricallyConnected fp :=
     MorphismProperty.of_isPullback (P := @GeometricallyConnected) hsq ‹_›
   refine exists_away_free_homology f U hU (unitModule X) hUaff haff (isFlatOver_unit_of_flat f)

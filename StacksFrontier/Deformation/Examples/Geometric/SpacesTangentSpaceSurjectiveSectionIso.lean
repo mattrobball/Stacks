@@ -20,19 +20,20 @@ because morphisms out of `𝒪_X ⊗_k k` are determined by the sections `1 ⊗ 
 * [Stacks Project, Tag 0D3F](https://stacks.math.columbia.edu/tag/0D3F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite AlgebraicGeometry.Space
 
 universe u
 
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 /-- The morphism `𝒪_X ⊗_k k ⟶ 𝒪_X` of `1 ↦ 1`. -/
@@ -107,3 +108,4 @@ instance isIso_spaceRankOneSection : IsIso (spaceRankOneSection B hΛ hSpec X hX
 end Deformation.Examples
 
 end
+end Stacks

@@ -80,11 +80,12 @@ functor, the map into the product of the terms, and the Mittag--Leffler prefix s
 which every module system embeds. Part of `ModuleInverseLimitFunctor`.
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory
 
 namespace ModuleInverseLimit
 
@@ -192,7 +193,7 @@ section
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe ringLevel moduleLevel
 
@@ -351,3 +352,4 @@ end ModuleInverseLimit
 end
 
 end
+end Stacks

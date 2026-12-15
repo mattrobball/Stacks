@@ -114,68 +114,68 @@ namespace AlgebraicGeometry.Scheme
 
 /-- The connected components of a locally connected scheme are a decomposition of it into open
 and closed subschemes: they are pairwise disjoint and they cover. -/
-theorem isClopenDecomposition_connectedComponentOpens (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens (X : Scheme.{u})
     [LocallyConnectedSpace X] :
-    Stacks.Chow.IsClopenDecomposition X.connectedComponentOpens :=
-  ⟨fun _ _ h ↦ X.disjoint_connectedComponentOpens h, X.iSup_connectedComponentOpens⟩
+    Stacks.Chow.IsClopenDecomposition (Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens X) :=
+  ⟨fun _ _ h ↦ (Stacks.AlgebraicGeometry.Scheme.disjoint_connectedComponentOpens X h), (Stacks.AlgebraicGeometry.Scheme.iSup_connectedComponentOpens X)⟩
 
 namespace Modules
 
 variable {X : Scheme.{u}} (E : X.Modules)
-  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
+  [Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
 
 /-- The rank of a finite locally free module on a connected component of a scheme. The rank is
 locally constant, hence constant on a connected component, so it descends to the set of
 components. -/
-def rankOnConnectedComponent : ConnectedComponents X → ℕ :=
-  Quotient.lift ⇑(finiteLocallyFreeRank E) fun _ _ h ↦
-    (finiteLocallyFreeRank E).apply_eq_of_isPreconnected isPreconnected_connectedComponent
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent : _root_.ConnectedComponents X → ℕ :=
+  Quotient.lift ⇑(Stacks.AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank E) fun _ _ h ↦
+    (Stacks.AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank E).apply_eq_of_isPreconnected isPreconnected_connectedComponent
       (connectedComponent_eq_iff_mem.1 h) mem_connectedComponent
 
 /-- The rank of a finite locally free module on the connected component of a point `x` is its
 rank at `x`. -/
 @[simp]
-theorem rankOnConnectedComponent_mk (x : X) :
-    rankOnConnectedComponent E (ConnectedComponents.mk x) = finiteLocallyFreeRank E x :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent_mk (x : X) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E (ConnectedComponents.mk x) = Stacks.AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank E x :=
   rfl
 
 variable [LocallyConnectedSpace X]
 
 /-- A connected component of a scheme lies in the locus where a finite locally free module has
 the rank it has on that component. -/
-theorem connectedComponentOpens_le_rankStratum (i : ConnectedComponents X) :
-    X.connectedComponentOpens i ≤ rankStratum E (rankOnConnectedComponent E i) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum (i : _root_.ConnectedComponents X) :
+    (Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤ Stacks.AlgebraicGeometry.Scheme.Modules.rankStratum E (Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe i
   intro y hy
-  exact (finiteLocallyFreeRank E).apply_eq_of_isPreconnected isPreconnected_connectedComponent
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.finiteLocallyFreeRank E).apply_eq_of_isPreconnected isPreconnected_connectedComponent
     (ConnectedComponents.coe_eq_coe'.1 hy) mem_connectedComponent
 
 /-- A connected component contained in the locus where the rank is `r` is a component on which
 the rank is `r`. -/
-theorem rankOnConnectedComponent_eq_of_le_rankStratum {i : ConnectedComponents X} {r : ℕ}
-    (h : X.connectedComponentOpens i ≤ rankStratum E r) :
-    rankOnConnectedComponent E i = r := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent_eq_of_le_rankStratum {i : _root_.ConnectedComponents X} {r : ℕ}
+    (h : (Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤ Stacks.AlgebraicGeometry.Scheme.Modules.rankStratum E r) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i = r := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe i
-  exact (mem_rankStratum E).1 (h (rfl : ConnectedComponents.mk x = _))
+  exact (Stacks.AlgebraicGeometry.Scheme.Modules.mem_rankStratum E).1 (h (rfl : ConnectedComponents.mk x = _))
 
 /-- The locus where a finite locally free module has rank `r` is nonempty as soon as some
 connected component has rank `r` there. -/
-theorem nonempty_rankStratum_rankOnConnectedComponent (i : ConnectedComponents X) :
-    (rankStratum E (rankOnConnectedComponent E i) : Set X).Nonempty := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent (i : _root_.ConnectedComponents X) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.rankStratum E (Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) : Set X).Nonempty := by
   obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe i
-  exact ⟨x, connectedComponentOpens_le_rankStratum E _ (rfl : ConnectedComponents.mk x = _)⟩
+  exact ⟨x, Stacks.AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E _ (rfl : ConnectedComponents.mk x = _)⟩
 
 /-- Each rank locus of a finite locally free module is the union of the connected components on
 which the rank takes that value. -/
-theorem rankStratum_eq_iSup_connectedComponentOpens (r : ℕ) :
-    rankStratum E r =
-      ⨆ i ∈ {i : ConnectedComponents X | rankOnConnectedComponent E i = r},
-        X.connectedComponentOpens i := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.rankStratum_eq_iSup_connectedComponentOpens (r : ℕ) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.rankStratum E r =
+      ⨆ i ∈ {i : _root_.ConnectedComponents X | Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i = r},
+        (Stacks.AlgebraicGeometry.Scheme.connectedComponentOpens X i) := by
   refine le_antisymm (fun x hx ↦ ?_) (iSup₂_le fun i hi ↦ ?_)
   · refine Opens.mem_iSup.2 ⟨ConnectedComponents.mk x, ?_⟩
-    have hr : rankOnConnectedComponent E (ConnectedComponents.mk x) = r := (mem_rankStratum E).1 hx
+    have hr : Stacks.AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E (ConnectedComponents.mk x) = r := (Stacks.AlgebraicGeometry.Scheme.Modules.mem_rankStratum E).1 hx
     exact Opens.mem_iSup.2 ⟨hr, (rfl : ConnectedComponents.mk x = _)⟩
-  · exact hi ▸ connectedComponentOpens_le_rankStratum E i
+  · exact hi ▸ Stacks.AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E i
 
 end Modules
 
@@ -194,23 +194,23 @@ def connectedComponentBivariantEquiv (p : ℤ)
     (hgysO : G.IsNaturalUnderOpenImmersion)
     (hgysR : G.IsNaturalUnderOpensRestriction) (hgysC : G.IsNaturalUnderPullbackComp) :
     BivariantClass C G sX sX (𝟙 X) (Category.id_comp sX) p ≃+
-      ∀ i : ConnectedComponents X,
-        BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-          ((X.connectedComponentOpens
-            ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)).ι ≫ sX)
-          (Scheme.Hom.resConnectedComponent (𝟙 X) i)
-          (Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 X) (Category.id_comp sX) i) p :=
-  bivariantPieceEquiv C G sX sX (𝟙 X) (Category.id_comp sX) X.connectedComponentOpens
-    X.connectedComponentOpens ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap)
-    (Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 X))
-    X.isClopenDecomposition_connectedComponentOpens p hgysO hgysR hgysC
+      ∀ i : _root_.ConnectedComponents X,
+        BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+          (((AlgebraicGeometry.Scheme.connectedComponentOpens X
+            ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i))).ι ≫ sX)
+          (AlgebraicGeometry.Scheme.Hom.resConnectedComponent (𝟙 X) i)
+          (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 X) (Category.id_comp sX) i) p :=
+  bivariantPieceEquiv C G sX sX (𝟙 X) (Category.id_comp sX) (AlgebraicGeometry.Scheme.connectedComponentOpens X)
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X) ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap)
+    (AlgebraicGeometry.Scheme.Hom.connectedComponentOpens_le_preimage (𝟙 X))
+    (AlgebraicGeometry.Scheme.isClopenDecomposition_connectedComponentOpens X) p hgysO hgysR hgysC
 
-variable (c : ∀ i : ConnectedComponents X,
-  BivariantClass C G ((X.connectedComponentOpens i).ι ≫ sX)
-    ((X.connectedComponentOpens ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)).ι ≫ sX)
-    (Scheme.Hom.resConnectedComponent (𝟙 X) i)
-    (Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 X) (Category.id_comp sX) i)
-    (Scheme.Modules.rankOnConnectedComponent E i : ℤ))
+variable (c : ∀ i : _root_.ConnectedComponents X,
+  BivariantClass C G (((AlgebraicGeometry.Scheme.connectedComponentOpens X i)).ι ≫ sX)
+    (((AlgebraicGeometry.Scheme.connectedComponentOpens X ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i))).ι ≫ sX)
+    (AlgebraicGeometry.Scheme.Hom.resConnectedComponent (𝟙 X) i)
+    (AlgebraicGeometry.Scheme.Hom.resConnectedComponent_comp_ι_comp (𝟙 X) (Category.id_comp sX) i)
+    (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ))
 
 /-- The assembly of Stacks 0FA4 for a given family `c`: the element of the completed bivariant
 group `A^*(X)^∧` that is, on each connected component `X_i` of `X`, the class `c i` placed in
@@ -219,37 +219,37 @@ classes of these degrees, not tied to `E`; with `c i = c_r(E|_{X_i})` this is th
 `c_top(E) = Σ_r c_r(E|_{X_r})`. The top Chern class itself, built from the Chern classes of `E`,
 is `Stacks.Chow.topChernClassOfInvertible` (and `Stacks.Chow.topChernClassCompleted`). -/
 def topChernClass : completedBivariantGroup C G sX sX (𝟙 X) (Category.id_comp sX) :=
-  fun i ↦ DirectSum.of _ (Scheme.Modules.rankOnConnectedComponent E i : ℤ) (c i)
+  fun i ↦ DirectSum.of _ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) (c i)
 
 /-- On the locus where `E` has rank `r` the assembled class `Stacks.Chow.topChernClass` is the
 given class `c i`, in degree `r`: a connected component `X_i` lies in the locus of the rank `r` of
 `E` on it, and the degree-`r` part of the assembled class there is `c i`. For the top Chern class
 built from the Chern classes of `E` see `Stacks.Chow.topChernClassOfInvertible_rankStratum`. -/
-theorem topChernClass_rankStratum (i : ConnectedComponents X) :
-    X.connectedComponentOpens i ≤
-        Scheme.Modules.rankStratum E (Scheme.Modules.rankOnConnectedComponent E i) ∧
-      topChernClass C G sX E c i (Scheme.Modules.rankOnConnectedComponent E i : ℤ) = c i :=
-  ⟨Scheme.Modules.connectedComponentOpens_le_rankStratum E i,
-    DirectSum.of_eq_same (Scheme.Modules.rankOnConnectedComponent E i : ℤ) (c i)⟩
+theorem topChernClass_rankStratum (i : _root_.ConnectedComponents X) :
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤
+        AlgebraicGeometry.Scheme.Modules.rankStratum E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) ∧
+      topChernClass C G sX E c i (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) = c i :=
+  ⟨AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E i,
+    DirectSum.of_eq_same (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) (c i)⟩
 
 /-- The assembled class `Stacks.Chow.topChernClass` of a family `c` has no component in a degree
 other than the rank: on a connected component on which `E` has rank `r`, its degree-`p` part
 vanishes for every `p ≠ r`. -/
-theorem topChernClass_of_ne_rank (i : ConnectedComponents X) (p : ℤ)
-    (h : p ≠ (Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
+theorem topChernClass_of_ne_rank (i : _root_.ConnectedComponents X) (p : ℤ)
+    (h : p ≠ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
     topChernClass C G sX E c i p = 0 :=
-  DirectSum.of_eq_of_ne (Scheme.Modules.rankOnConnectedComponent E i : ℤ) p (c i) h
+  DirectSum.of_eq_of_ne (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) p (c i) h
 
 /-- If only finitely many of the loci `X_r` are nonempty, then only finitely many degrees occur in
 the assembled class `Stacks.Chow.topChernClass` of a family `c`, so it lies in the ordinary
 graded group `A^*(X)` inside its completion. -/
 theorem finite_degrees_topChernClass
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
-    {p : ℤ | ∃ i : ConnectedComponents X, topChernClass C G sX E c i p ≠ 0}.Finite := by
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
+    {p : ℤ | ∃ i : _root_.ConnectedComponents X, topChernClass C G sX E c i p ≠ 0}.Finite := by
   refine (hfin.image (fun r : ℕ ↦ (r : ℤ))).subset ?_
   rintro p ⟨i, hp⟩
-  refine ⟨Scheme.Modules.rankOnConnectedComponent E i,
-    Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i, ?_⟩
+  refine ⟨AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i,
+    AlgebraicGeometry.Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i, ?_⟩
   by_contra hne
   exact hp (topChernClass_of_ne_rank C G sX E c i p (Ne.symm hne))
 
@@ -268,7 +268,7 @@ def topChernClassDegree (p : ℤ) : BivariantClass C G sX sX (𝟙 X) (Category.
 /-- On each connected component of `X`, the degree-`p` part of the top Chern class restricts to
 the degree-`p` part of the top Chern class on that component. -/
 theorem connectedComponentBivariantEquiv_topChernClassDegree (p : ℤ)
-    (i : ConnectedComponents X) :
+    (i : _root_.ConnectedComponents X) :
     connectedComponentBivariantEquiv C G sX p hgysO hgysR hgysC
         (topChernClassDegree C G sX E c hgysO hgysR hgysC p) i =
       topChernClass C G sX E c i p :=
@@ -281,7 +281,7 @@ family `c` is arbitrary, not tied to `E`; the top Chern class `Σ_r c_r(E|_{X_r}
 Chern classes of `E` is `Stacks.Chow.topChernClassFiniteOfInvertible` (and
 `Stacks.Chow.topChernClassOfFinite`). -/
 def topChernClassFinite
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
     nonhomogeneousBivariantGroup C G sX sX (𝟙 X) (Category.id_comp sX) :=
   ∑ r ∈ hfin.toFinset, DirectSum.of _ (r : ℤ)
     (topChernClassDegree C G sX E c hgysO hgysR hgysC (r : ℤ))
@@ -289,7 +289,7 @@ def topChernClassFinite
 /-- The finite top Chern class is the sum, over the ranks that occur, of the degree-`r` part of
 the top Chern class placed in degree `r`. -/
 theorem topChernClassFinite_eq
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) :
     topChernClassFinite C G sX E c hgysO hgysR hgysC hfin =
       ∑ r ∈ hfin.toFinset, DirectSum.of _ (r : ℤ)
         (topChernClassDegree C G sX E c hgysO hgysR hgysC (r : ℤ)) :=
@@ -298,8 +298,8 @@ theorem topChernClassFinite_eq
 /-- In a degree `r` for which the locus where `E` has rank `r` is nonempty, the finite top Chern
 class is the degree-`r` part of the top Chern class. -/
 theorem topChernClassFinite_natCast
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (r : ℕ)
-    (hr : (Scheme.Modules.rankStratum E r : Set X).Nonempty) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (r : ℕ)
+    (hr : (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty) :
     topChernClassFinite C G sX E c hgysO hgysR hgysC hfin (r : ℤ) =
       topChernClassDegree C G sX E c hgysO hgysR hgysC (r : ℤ) := by
   rw [topChernClassFinite_eq, DirectSum.sum_apply, Finset.sum_eq_single r]
@@ -312,8 +312,8 @@ theorem topChernClassFinite_natCast
 /-- The finite top Chern class vanishes in every degree `p` that is not the rank of `E` at any
 point of `X`. -/
 theorem topChernClassFinite_eq_zero
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
-    (hp : ∀ r : ℕ, (Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
+    (hp : ∀ r : ℕ, (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p) :
     topChernClassFinite C G sX E c hgysO hgysR hgysC hfin p = 0 := by
   rw [topChernClassFinite_eq, DirectSum.sum_apply, Finset.sum_eq_zero]
   intro b hb
@@ -323,48 +323,48 @@ theorem topChernClassFinite_eq_zero
 `Stacks.Chow.topChernClass` of `c` as its image under the identification of Stacks 0FDZ: in every
 degree and on every connected component, its restriction is the corresponding part of it. -/
 theorem topChernClassFinite_component
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
-    (i : ConnectedComponents X) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite) (p : ℤ)
+    (i : _root_.ConnectedComponents X) :
     connectedComponentBivariantEquiv C G sX p hgysO hgysR hgysC
         (topChernClassFinite C G sX E c hgysO hgysR hgysC hfin p) i =
       topChernClass C G sX E c i p := by
-  by_cases hp : ∃ r : ℕ, (Scheme.Modules.rankStratum E r : Set X).Nonempty ∧ (r : ℤ) = p
+  by_cases hp : ∃ r : ℕ, (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty ∧ (r : ℤ) = p
   · obtain ⟨r, hr, rfl⟩ := hp
     rw [topChernClassFinite_natCast C G sX E c hgysO hgysR hgysC hfin r hr]
     exact connectedComponentBivariantEquiv_topChernClassDegree C G sX E c hgysO
       hgysR hgysC (r : ℤ) i
-  · have hp' : ∀ r : ℕ, (Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p :=
+  · have hp' : ∀ r : ℕ, (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty → (r : ℤ) ≠ p :=
       fun r hr hrp ↦ hp ⟨r, hr, hrp⟩
     rw [topChernClassFinite_eq_zero C G sX E c hgysO hgysR hgysC hfin p hp',
       map_zero, Pi.zero_apply,
       topChernClass_of_ne_rank C G sX E c i p
-        (Ne.symm (hp' _ (Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i)))]
+        (Ne.symm (hp' _ (AlgebraicGeometry.Scheme.Modules.nonempty_rankStratum_rankOnConnectedComponent E i)))]
 
 /-- On the locus where `E` has rank `r`, the component of the finite sum
 `Stacks.Chow.topChernClassFinite` of a family `c` in degree `r` is the given class: a connected
 component `X_i` lies in the locus of the rank `r` of `E` on it, and the degree-`r` component of
 the sum there is `c i`. -/
 theorem topChernClassFinite_rankStratum
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
-    (i : ConnectedComponents X) :
-    X.connectedComponentOpens i ≤
-        Scheme.Modules.rankStratum E (Scheme.Modules.rankOnConnectedComponent E i) ∧
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
+    (i : _root_.ConnectedComponents X) :
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X i) ≤
+        AlgebraicGeometry.Scheme.Modules.rankStratum E (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i) ∧
       connectedComponentBivariantEquiv C G sX
-          (Scheme.Modules.rankOnConnectedComponent E i : ℤ) hgysO hgysR hgysC
+          (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) hgysO hgysR hgysC
           (topChernClassFinite C G sX E c hgysO hgysR hgysC hfin
-            (Scheme.Modules.rankOnConnectedComponent E i : ℤ)) i = c i :=
-  ⟨Scheme.Modules.connectedComponentOpens_le_rankStratum E i,
+            (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)) i = c i :=
+  ⟨AlgebraicGeometry.Scheme.Modules.connectedComponentOpens_le_rankStratum E i,
     (topChernClassFinite_component C G sX E c hgysO hgysR hgysC hfin
-      (Scheme.Modules.rankOnConnectedComponent E i : ℤ) i).trans
+      (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ) i).trans
         (topChernClass_rankStratum C G sX E c i).2⟩
 
 /-- The finite sum `Stacks.Chow.topChernClassFinite` of a family `c` has no component in a degree
 other than the rank: on a connected component on which `E` has rank `r`, its degree-`p` component
 vanishes for every `p ≠ r`. -/
 theorem topChernClassFinite_of_ne_rank
-    (hfin : {r : ℕ | (Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
-    (i : ConnectedComponents X) (p : ℤ)
-    (h : p ≠ (Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
+    (hfin : {r : ℕ | (AlgebraicGeometry.Scheme.Modules.rankStratum E r : Set X).Nonempty}.Finite)
+    (i : _root_.ConnectedComponents X) (p : ℤ)
+    (h : p ≠ (AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent E i : ℤ)) :
     connectedComponentBivariantEquiv C G sX p hgysO hgysR hgysC
         (topChernClassFinite C G sX E c hgysO hgysR hgysC hfin p) i = 0 :=
   (topChernClassFinite_component C G sX E c hgysO hgysR hgysC hfin p i).trans

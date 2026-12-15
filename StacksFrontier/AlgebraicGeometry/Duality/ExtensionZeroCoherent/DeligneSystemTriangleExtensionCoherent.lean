@@ -139,9 +139,10 @@ statement, because the Deligne systems this file builds are built field by field
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.AlgebraicGeometry.IdealPower
 
 attribute [local instance] CategoryTheory.uliftCategory
@@ -150,8 +151,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry.DeligneTriangle
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Ideal powers as an additive functor -/
 
@@ -172,51 +174,52 @@ variable {U X : Scheme.{u}}
 end AlgebraicGeometry.DeligneTriangle
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The value on `U` of a Deligne system -/
 
 /-- **Restriction along an open immersion preserves `D^b_{Coh}`.** Restriction commutes with the
 cohomology sheaves of the derived category, preserves vanishing, and carries coherent modules to
 coherent modules. -/
-public lemma mem_boundedCoherentDerived_restrict (j : U ⟶ X) [IsOpenImmersion j]
-    [IsLocallyNoetherian X] (L : DerivedCategory X.Modules) (hL : boundedCoherentDerived X L) :
-    boundedCoherentDerived U ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj L) := by
+public lemma mem_boundedCoherentDerived_restrict (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (L : DerivedCategory X.Modules) (hL : boundedCoherentDerived X L) :
+    boundedCoherentDerived U ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj L) := by
   obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hc⟩ := hL
   refine ⟨⟨⟨a, fun i hi => ?_⟩, ⟨b, fun i hi => ?_⟩⟩, fun i => ?_⟩
-  · exact ((Scheme.Modules.restrictFunctor j).map_isZero (ha i hi)).of_iso
-      (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso i).app L)
-  · exact ((Scheme.Modules.restrictFunctor j).map_isZero (hb i hi)).of_iso
-      (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso i).app L)
-  · have : ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent := hc i
+  · exact ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map_isZero (ha i hi)).of_iso
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor j) i)).app L)
+  · exact ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).map_isZero (hb i hi)).of_iso
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor j) i)).app L)
+  · have : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)) := hc i
     exact (coherentInModules U).prop_of_iso
-      (((Scheme.Modules.restrictFunctor j).mapDerivedCategoryHomologyIso i).app L).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor j) i)).app L).symm
       (Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion j _)
 
 /-- **Restriction `D^b_{Coh}(𝒪_X) ⥤ D^b_{Coh}(𝒪_U)` along an open immersion `j : U ⟶ X`**: the
 restriction `AlgebraicGeometry.restrictBoundedCoherent j`, which lands in `D^b_{Coh}(𝒪_U)` by
 `AlgebraicGeometry.mem_boundedCoherentDerived_restrict`. -/
-public abbrev restrictBoundedCoherentLift (j : U ⟶ X) [IsOpenImmersion j]
-    [IsLocallyNoetherian X] : BoundedCoherentDerived X ⥤ BoundedCoherentDerived U :=
+public abbrev restrictBoundedCoherentLift (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsLocallyNoetherian X] : BoundedCoherentDerived X ⥤ BoundedCoherentDerived U :=
   (boundedCoherentDerived U).lift (restrictBoundedCoherent j) fun L =>
     mem_boundedCoherentDerived_restrict j L.obj L.property
 
 namespace DeligneSystem
 
-variable {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X] (D : DeligneSystem j)
+variable {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X] (D : DeligneSystem j)
 
 /-- **The inclusions `𝓘^n𝓕^• ⟶ 𝓕^•` of a Deligne system become isomorphisms on `U`.** In each
 degree the inclusion is that of the ideal-power multiple `𝓘^n𝓕^i ⊆ 𝓕^i`, and `𝓘` is the unit
 ideal on `U`. -/
 public lemma isIso_restrict_Q_map_inclusion (n : ℕ) :
-    IsIso ((Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.map
       (DerivedCategory.Q.map (D.powers.inclusion n))) := by
-  set R := Scheme.Modules.restrictFunctor j
+  set R := AlgebraicGeometry.Scheme.Modules.restrictFunctor j
   set i := D.powers.inclusion n
   have hcomp : ∀ k, IsIso (((R.mapHomologicalComplex (ComplexShape.up ℤ)).map i).f k) := by
     intro k
-    have hc : (D.complex.X k).IsCoherent := D.isCoherent_complex k
+    have hc : (Root.SheafOfModules.IsCoherent (D.complex.X k)) := D.isCoherent_complex k
     have hq : (D.complex.X k).IsQuasicoherent := isQuasicoherent_of_isCoherent (D.complex.X k)
     have h₁ : IsIso (R.map
         (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple D.idealSheaf n
@@ -253,7 +256,7 @@ public def inclusionNatTrans :
 /-- **The value on `U` of a Deligne system**: the restriction `𝓕^•|_U` of its complex, an object
 of `D^b_{Coh}(𝒪_U)`. -/
 public def value : BoundedCoherentDerived U :=
-  ⟨(Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj D.complex),
+  ⟨(AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj (DerivedCategory.Q.obj D.complex),
     mem_boundedCoherentDerived_restrict j _
       (DeligneTriangle.mem_boundedCoherentDerived_Q_obj D.complex D.exists_isStrictlyGE
         D.exists_isStrictlyLE D.isCoherent_complex)⟩
@@ -265,17 +268,17 @@ public def restrictIsoConst :
     D.system ⋙ restrictBoundedCoherent j ≅
       (Functor.const ℕᵒᵖ).obj ((boundedCoherentDerived U).ι.obj D.value) :=
   have : IsIso (Functor.whiskerRight D.inclusionNatTrans
-      (DerivedCategory.Q ⋙ (Scheme.Modules.restrictFunctor j).mapDerivedCategory)) := by
+      (DerivedCategory.Q ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory)) := by
     have : ∀ n : ℕᵒᵖ, IsIso ((Functor.whiskerRight D.inclusionNatTrans
-        (DerivedCategory.Q ⋙ (Scheme.Modules.restrictFunctor j).mapDerivedCategory)).app n) :=
+        (DerivedCategory.Q ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory)).app n) :=
       fun n => D.isIso_restrict_Q_map_inclusion n.unop
     exact NatIso.isIso_of_isIso_app _
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight D.representation
-      ((Scheme.Modules.restrictFunctor j).mapDerivedCategory) ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory) ≪≫
     Functor.associator _ _ _ ≪≫
     asIso (Functor.whiskerRight D.inclusionNatTrans
-      (DerivedCategory.Q ⋙ (Scheme.Modules.restrictFunctor j).mapDerivedCategory)) ≪≫
+      (DerivedCategory.Q ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory)) ≪≫
     Functor.constComp _ _ _
 
 end DeligneSystem
@@ -283,8 +286,9 @@ end DeligneSystem
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.DeligneTriangle
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The input of the construction -/
 
@@ -298,16 +302,16 @@ stage of the Deligne system of `𝓕^•` ([Stacks, Tag 0G2H], in the form
 `𝓘^n𝓕^• ← 𝓕'^• ⟶ 𝓖^•` of bounded complexes of coherent modules whose left leg is a
 quasi-isomorphism (`AlgebraicGeometry.exists_isCoherent_roof`, after [Stacks, Tag 0FDB]). The model
 is the right leg. -/
-public lemma nonempty_coherentComplexModel (j : U ⟶ X) [IsOpenImmersion j] [IsNoetherian X]
+public lemma nonempty_coherentComplexModel (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
     {K L : BoundedCoherentDerived U} (α : K ⟶ L) : Nonempty (CoherentComplexModel j α) := by
   classical
-  set R := (Scheme.Modules.restrictFunctor j).mapDerivedCategory
+  set R := (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory
   obtain ⟨F, hFcoh, hFge, hFle, ⟨σ⟩⟩ := exists_bounded_isCoherent_complex_restrict_Q_iso j K
   obtain ⟨G, hGcoh, hGge, hGle, ⟨τ⟩⟩ := exists_bounded_isCoherent_complex_restrict_Q_iso j L
   set Z : TopologicalSpace.Closeds X := j.opensRange.compl
-  set I := Scheme.IdealSheafData.vanishingIdeal Z
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
   have hI : (I.support : Set X) = (Set.range j.base)ᶜ :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal Z
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z
   set D := deligneSystemOfComplex j I hI F hFge hFle hFcoh
   set e := D.restrictIsoConst ≪≫ (Functor.const ℕᵒᵖ).mapIso σ
   let L' : BoundedCoherentDerived X :=
@@ -361,7 +365,7 @@ public lemma mem_essImage_ι_mapTriangle {C : Type*} [Category C] [HasZeroObject
     (h₁ : P.isoClosure T.obj₁) (h₂ : P.isoClosure T.obj₂) : P.ι.mapTriangle.essImage T := by
   obtain ⟨Y₁, hY₁, ⟨e₁⟩⟩ := h₁
   obtain ⟨Y₂, hY₂, ⟨e₂⟩⟩ := h₂
-  obtain ⟨Z, g, h, H⟩ := distinguished_cocone_triangle
+  obtain ⟨Z, g, h, H⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle
     (ObjectProperty.homMk (e₁.inv ≫ T.mor₁ ≫ e₂.hom) :
       (⟨Y₁, hY₁⟩ : P.FullSubcategory) ⟶ ⟨Y₂, hY₂⟩)
   exact ⟨_, ⟨isoTriangleOfIso₁₂ _ _ (P.ι.map_distinguished _ H) hT e₁.symm e₂.symm
@@ -405,15 +409,15 @@ the mapping cone `C(α^•)`, which is legitimate exactly because `C(α_n)^• =
 inverse system of distinguished triangles is the system of cone triangles of the `α_n`; and the
 restricted system is constant at the cone triangle of `α^•`, which is identified with the given
 triangle by `TR3`. -/
-public theorem exists_deligneSystem_distTriang_derived (j : U ⟶ X) [IsOpenImmersion j]
-    [IsNoetherian X]
+public theorem exists_deligneSystem_distTriang_derived (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsNoetherian X]
     (T : Triangle (BoundedCoherentDerived U)) (hT : T ∈ distTriang (BoundedCoherentDerived U)) :
     ∃ (DK DL DM : DeligneSystem j) (TX : ℕᵒᵖ ⥤ Triangle (DerivedCategory X.Modules)),
       (∀ n : ℕᵒᵖ, TX.obj n ∈ distTriang (DerivedCategory X.Modules)) ∧
       Nonempty (DK.system ⋙ (boundedCoherentDerived X).ι ≅ TX ⋙ Triangle.π₁) ∧
       Nonempty (DL.system ⋙ (boundedCoherentDerived X).ι ≅ TX ⋙ Triangle.π₂) ∧
       Nonempty (DM.system ⋙ (boundedCoherentDerived X).ι ≅ TX ⋙ Triangle.π₃) ∧
-      Nonempty (TX ⋙ (Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapTriangle ≅
+      Nonempty (TX ⋙ (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.mapTriangle ≅
         (Functor.const ℕᵒᵖ).obj ((boundedCoherentDerived U).ι.mapTriangle.obj T)) := by
   classical
   obtain ⟨model⟩ := nonempty_coherentComplexModel j T.mor₁
@@ -421,9 +425,9 @@ public theorem exists_deligneSystem_distTriang_derived (j : U ⟶ X) [IsOpenImme
   set G := model.target
   set g := model.map
   set Z : TopologicalSpace.Closeds X := j.opensRange.compl
-  set I := Scheme.IdealSheafData.vanishingIdeal Z
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z
   have hI : (I.support : Set X) = (Set.range j.base)ᶜ :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal Z
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z
   set DF := deligneSystemOfComplex j I hI F model.exists_isStrictlyGE_source
     model.exists_isStrictlyLE_source model.isCoherent_source
   set DG := deligneSystemOfComplex j I hI G model.exists_isStrictlyGE_target
@@ -438,7 +442,7 @@ public theorem exists_deligneSystem_distTriang_derived (j : U ⟶ X) [IsOpenImme
     ⟨DG.representation ≪≫ mappingConeTriangleFunctor_π₂Iso _ _ _⟩,
     ⟨DC.representation ≪≫
       Functor.isoWhiskerRight (idealPowerConeTriangle_π₃Iso I g) DerivedCategory.Q⟩, ?_⟩
-  set R := (Scheme.Modules.restrictFunctor j).mapDerivedCategory
+  set R := (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory
   set S := R.mapTriangle.obj
     (DerivedCategory.Q.mapTriangle.obj (CochainComplex.mappingCone.triangle g))
   set TU := (boundedCoherentDerived U).ι.mapTriangle.obj T
@@ -472,8 +476,8 @@ of a coherent complex model of `K ⟶ L`, lifted to `D^b_{Coh}(𝒪_X)` by
 vertex systems and of its restriction to `U` are transported back along the fully faithful
 inclusions of `D^b_{Coh}`. -/
 @[stacks 0G4M]
-public theorem exists_deligneSystem_distTriang_boundedCoherent (j : U ⟶ X) [IsOpenImmersion j]
-    [IsNoetherian X]
+public theorem exists_deligneSystem_distTriang_boundedCoherent (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsNoetherian X]
     (T : Triangle (BoundedCoherentDerived U)) (hT : T ∈ distTriang (BoundedCoherentDerived U)) :
     ∃ (DK DL DM : DeligneSystem j) (TX : ℕᵒᵖ ⥤ Triangle (BoundedCoherentDerived X)),
       (∀ n : ℕᵒᵖ, TX.obj n ∈ distTriang (BoundedCoherentDerived X)) ∧
@@ -497,16 +501,17 @@ public theorem exists_deligneSystem_distTriang_boundedCoherent (j : U ⟶ X) [Is
       (S ⋙ ιX ≅ T₀ ⋙ π') → Nonempty (TX ⋙ π ≅ S) := fun π π' S w e =>
     ⟨hX.preimageIso (Functor.isoWhiskerLeft TX w ≪≫ (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight eT π' ≪≫ e.symm)⟩
-  refine ⟨DK, DL, DM, TX, fun n => isomorphic_distinguished _ (hT₀ n) _ (eT.app n),
+  refine ⟨DK, DL, DM, TX, fun n => CategoryTheory.Pretriangulated.isomorphic_distinguished _ (hT₀ n) _ (eT.app n),
     v _ _ _ (Iso.refl _) eK, v _ _ _ (Iso.refl _) eL, v _ _ _ (Iso.refl _) eM,
     ⟨hU.preimageIso ?_⟩⟩
   exact Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft TX ((Functor.mapTriangleCompIso _ _).symm ≪≫
       Functor.mapTriangleIso ((boundedCoherentDerived U).liftCompιIso _ _) ≪≫
-      Functor.mapTriangleCompIso ιX (Scheme.Modules.restrictFunctor j).mapDerivedCategory) ≪≫
+      Functor.mapTriangleCompIso ιX (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory) ≪≫
     (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight eT _ ≪≫ eR ≪≫
     (Functor.constComp _ _ _).symm
 
 end AlgebraicGeometry.DeligneTriangle
 
 end
+end Stacks

@@ -103,7 +103,7 @@ theorem associatedPointsClosureDimensionBound_of_associatedPrimes
     Stacks.Divisors.isAssociatedPrimeStacks_of_mem_schemeAssociatedPoints
       (complementZeroLocus A a).ι
       (Stacks.Divisors.associatedPoints_subset_schemeAssociatedPoints_of_isFiniteLocallyFree F
-        ((Scheme.Modules.isFiniteLocallyFree_iff F).2 hF) hx)
+        ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff F).2 hF) hx)
   refine lt_of_lt_of_eq ?_ (congrArg krullDimToEInt
     (closureLocalDimension_eq_ringKrullDim_localizedQuotient (x.val : PrimeSpectrum A) z)).symm
   refine hdim x.val ((isAssociatedPrimeStacks_iff_mem_associatedPrimes _).1 hass) hxI ?_ z
@@ -277,7 +277,7 @@ theorem completionFullyFaithful_of_associatedPrimes_of_depth
   have hH : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (internalHomNear A a P Q).obj :=
     Stacks.AlgebraicGeometry.SheafHomLocallyFree.isFiniteLocallyFree_internalHomCoherent P Q hP hQ
-  have : (internalHomNear A a P Q).obj.IsCoherent := (internalHomNear A a P Q).property
+  have : (Root.SheafOfModules.IsCoherent (internalHomNear A a P Q).obj) := (internalHomNear A a P Q).property
   -- Stacks 0EIG for `ℋ`, its conditions (2) and (3) coming from conditions (2) and (3) here.
   refine bijective_completionFunctor_map_of_isIso_globalToFormalSections A I a P Q ?_
   exact isIso_globalToFormalSections_of_depthTwoOffFormalLocus A I a _ hIa hcomplete hdualizing

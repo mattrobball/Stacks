@@ -36,19 +36,21 @@ presentation `Z ⟶ G` through which `t : T ⟶ G` factors exactly when `(ℙⁿ
 * [Stacks Project, Tag 05UH](https://stacks.math.columbia.edu/tag/05UH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness of a base change does not depend on the cartesian square**: for two cartesian
 squares over the same `f : X ⟶ S` and `g : S' ⟶ S`, the inverse image of a quasi-coherent module
 along the first top arrow is flat over `S'` iff along the second. -/
-theorem isFlatOver_modulePullback_of_isPullback {X S X₁ X₂ S' : Scheme.{u}} {f : X ⟶ S}
+theorem isFlatOver_modulePullback_of_isPullback {X S X₁ X₂ S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     {g : S' ⟶ S} {h₁ : X₁ ⟶ X} {f₁ : X₁ ⟶ S'} {h₂ : X₂ ⟶ X} {f₂ : X₂ ⟶ S'}
     (H₁ : IsPullback h₁ f₁ f g) (H₂ : IsPullback h₂ f₂ f g)
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
@@ -66,7 +68,7 @@ variable (n r : ℕ) (P : Polynomial ℚ)
 
 /-- **The Grassmannian `G = G(N - p, N)`** of the proof of Stacks 0DPA, with
 `N = freeRank n r m`, `p = quotRank n r P` and `m = regularityIndex n r P`. -/
-abbrev quotGrassmannian : Scheme.{u} :=
+abbrev quotGrassmannian : AlgebraicGeometry.Scheme.{u} :=
   Grassmannian.scheme.{u}
     (freeRank.{u} n r (regularityIndex.{u} n r P) - quotRank.{u} n r P)
     (freeRank.{u} n r (regularityIndex.{u} n r P))
@@ -120,10 +122,10 @@ def flatLocusRepresentableBy :
 variable {n r P}
 
 /-- The base-change condition of the flatness situation at `t : T ⟶ G`, read on `ℙⁿ_T`. -/
-theorem isFlatAfterBaseChange_iff {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+theorem isFlatAfterBaseChange_iff {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     (flatnessSituation.{u} n r P).IsFlatAfterBaseChange (Over.mk t) ↔
       IsFlatOver (projectiveSpaceOver n T ↘ T).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
           (universalFamily.{u} n r P)) := by
   have H₁ := IsPullback.of_hasPullback
     (projectiveSpaceOver n (quotGrassmannian.{u} n r P) ↘ quotGrassmannian.{u} n r P) t
@@ -138,10 +140,10 @@ theorem isFlatAfterBaseChange_iff {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{
       (flatnessSituation.{u} n r P).F hq ((isFlatOver_iff_of_iso _ e).1 h)⟩
 
 /-- **`t : T ⟶ G` factors through the flat locus `Z` iff `(ℙⁿ_t)^* ℱ_G` is flat over `T`.** -/
-theorem exists_lift_flatLocus_iff {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
+theorem exists_lift_flatLocus_iff {T : AlgebraicGeometry.Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P) :
     (∃ z : T ⟶ (flatLocus.{u} n r P).left, z ≫ (flatLocus.{u} n r P).hom = t) ↔
       IsFlatOver (projectiveSpaceOver n T ↘ T).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n t)).obj
           (universalFamily.{u} n r P)) := by
   rw [← isFlatAfterBaseChange_iff]
   constructor
@@ -154,3 +156,4 @@ theorem exists_lift_flatLocus_iff {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

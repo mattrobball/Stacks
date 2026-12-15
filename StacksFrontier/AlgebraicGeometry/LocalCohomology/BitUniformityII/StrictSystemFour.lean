@@ -41,7 +41,7 @@ isomorphism of [Stacks, Tag 06Y6], and the system `A ⊗ᴸ_P P/Jⁿ` is strictl
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.InverseSequence
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.InverseSequence
 open scoped ChangeOfRings
 
 attribute [local instance 2000] HasDerivedCategory.standard

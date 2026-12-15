@@ -72,17 +72,19 @@ object.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable (X : SimplicialObject Scheme.{u})
+variable (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
 
 /-- **Every object of the total Zariski site admits an arrow into one simplicial degree.** The
 object `(a, ⊤)` receives an arrow from every `(b, V)`, because the simplex category has a
@@ -110,31 +112,31 @@ public theorem small_sections_sliceDegreeRingSheaf {a : SimplexCategoryᵒᵖ}
 /-- **The forward direction of Stacks 0D7M, cartesian half.** A quasi-coherent module on the
 total Zariski site of a simplicial scheme is cartesian in the sense of Stacks 07TF (2). -/
 public theorem isCartesianModule_of_isQuasicoherentOnSite (F : Modules X)
-    (hF : F.IsQuasicoherentOnSite) : IsCartesianModule X F := by
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) : IsCartesianModule X F := by
   classical
   intro n m φ
   obtain ⟨I, V, f, hsieve, hpres⟩ := hF.locally_hasGlobalPresentation (sliceObj X m ⊤)
   have hpt : ∀ x : ↥(X.obj m), ∃ U : Opens ↥(X.obj m),
-      x ∈ U ∧ (F.over (sliceObj X m U)).HasGlobalPresentation := by
+      x ∈ U ∧ (Stacks.SheafOfModules.HasGlobalPresentation (F.over (sliceObj X m U))) := by
     intro x
     obtain ⟨U, hU, hmem, hxU⟩ :=
       (SimplicialOpen.mem_grothendieckTopology_iff _).1 hsieve x (by trivial)
     obtain ⟨i, A, hA⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hmem
     exact ⟨U, hxU, Stacks.SheafOfModules.hasGlobalPresentation_overMap F A (hpres i)⟩
   have hsup : (⨆ i : {U : Opens ↥(X.obj m) //
-      (F.over (sliceObj X m U)).HasGlobalPresentation}, i.val) = ⊤ := by
+      (Stacks.SheafOfModules.HasGlobalPresentation (F.over (sliceObj X m U)))}, i.val) = ⊤ := by
     refine le_antisymm le_top fun x _ => ?_
     obtain ⟨U, hxU, hUp⟩ := hpt x
     exact Opens.mem_iSup.2 ⟨⟨U, hUp⟩, hxU⟩
   have hcov : (Opens.grothendieckTopology ↥(X.obj n)).CoversTop
       fun i : {U : Opens ↥(X.obj m) //
-        (F.over (sliceObj X m U)).HasGlobalPresentation} => slicePreimage X i.val φ := by
+        (Stacks.SheafOfModules.HasGlobalPresentation (F.over (sliceObj X m U)))} => slicePreimage X i.val φ := by
     refine (Opens.coversTop_iff _ _).2 ?_
     refine Eq.trans (Opens.map_iSup _ _).symm ?_
     rw [hsup, Opens.map_top]
   refine isIso_componentModuleTransition_of_coversTop X φ F
     (fun i : {U : Opens ↥(X.obj m) //
-      (F.over (sliceObj X m U)).HasGlobalPresentation} => i.val) hcov fun i => ?_
+      (Stacks.SheafOfModules.HasGlobalPresentation (F.over (sliceObj X m U)))} => i.val) hcov fun i => ?_
   have : ∀ N : SheafOfModules.{u} (sliceStructureRingSheaf X m i.val), Small.{u} N.sections :=
     small_sections_sliceStructureRingSheaf X (sliceObj X m i.val)
   exact isIso_sliceComponentModuleTransition_of_presentation X i.val φ _
@@ -146,8 +148,8 @@ total Zariski site. -/
 public theorem isQuasicoherentOnSite_of_isCartesianModule (F : Modules X)
     (hcart : IsCartesianModule X F)
     (hcomp : ∀ k : SimplexCategoryᵒᵖ,
-      ((componentModule X k).obj F).IsQuasicoherentOnSite) :
-    F.IsQuasicoherentOnSite := by
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((componentModule X k).obj F))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) := by
   classical
   obtain ⟨I, V, hV, hP⟩ :=
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_coversTop_hasGlobalPresentation
@@ -182,10 +184,10 @@ public theorem isQuasicoherentOnSite_of_isCartesianModule (F : Modules X)
     (asIso (SheafOfModules.pullbackObjUnitToUnit
       (SheafOfModules.overComparison
         (componentStructureHom X (op (SimplexCategory.mk 0))) (V i)))).symm
-  exact (SheafOfModules.Presentation.ofIsIso
+  exact (Stacks.SheafOfModules.Presentation.hasGlobalPresentation (SheafOfModules.Presentation.ofIsIso
     ((sliceModulePullbackAdj X (op (SimplexCategory.mk 0)) (V i)).counit.app
       (F.over (sliceObj X (op (SimplexCategory.mk 0)) (V i))))
-    (P.map (sliceModulePullback X (op (SimplexCategory.mk 0)) (V i)) η)).hasGlobalPresentation
+    (P.map (sliceModulePullback X (op (SimplexCategory.mk 0)) (V i)) η)))
 
 /-- **Stacks 0D7M for the total Zariski site of a simplicial scheme.** A sheaf of `𝒪_X`-modules
 on the total Zariski site is quasi-coherent in the sense of Stacks 03DL (6) if and only if it is
@@ -196,10 +198,10 @@ the cartesian condition is `AlgebraicGeometry.SimplicialScheme.IsCartesianModule
 the transition of 09WF, and quasi-coherence of the components is 03DL (6) over the structure \
 sheaf of the degree, with the component functors of `ZariskiModulePushforward`"]
 public theorem isQuasicoherentOnSite_iff_isCartesianModule_and_components (F : Modules X) :
-    F.IsQuasicoherentOnSite ↔
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) ↔
       IsCartesianModule X F ∧
         ∀ k : SimplexCategoryᵒᵖ,
-          ((componentModule X k).obj F).IsQuasicoherentOnSite :=
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite ((componentModule X k).obj F)) :=
   ⟨fun hF => ⟨isCartesianModule_of_isQuasicoherentOnSite X F hF,
       fun k => isQuasicoherentOnSite_componentModule X k F hF⟩,
     fun h => isQuasicoherentOnSite_of_isCartesianModule X F h.1 h.2⟩
@@ -207,3 +209,4 @@ public theorem isQuasicoherentOnSite_iff_isCartesianModule_and_components (F : M
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

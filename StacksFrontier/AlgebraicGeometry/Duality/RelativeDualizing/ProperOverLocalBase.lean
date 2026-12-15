@@ -136,13 +136,13 @@ theorem vanishing_and_support_of_hasTopCharts [AlgebraicGeometry.IsNoetherian X]
     (hchart : HasTopCharts f ω L) :
     (∀ i : ℤ, ¬ Limits.IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj L) →
       i ≤ 0 ∧ (((-i).toNat : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim X) ∧
-    (∀ i : ℤ, topologicalKrullDim (_root_.SheafOfModules.supp
+    (∀ i : ℤ, topologicalKrullDim (SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules i).obj L)) ≤
       if i ≤ 0 then (((-i).toNat : ℕ) : WithBot ℕ∞) else ⊥) ∧
-    ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj L).IsCoherent ∧
-    SheafHasPropertySk X ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj L)
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj L)) ∧
+    AlgebraicGeometry.SheafHasPropertySk X ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj L)
       2 ∧
-    _root_.SheafOfModules.supp
+    SheafOfModules.supp
         ((DerivedCategory.homologyFunctor X.Modules (-(natDim X : ℤ))).obj L) =
       ⋃₀ {C ∈ irreducibleComponents X | topologicalKrullDim C = topologicalKrullDim X} := by
   have hK := isDualizingComplex_of_hasTopCharts f hω.1 hchart

@@ -47,6 +47,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -59,8 +60,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
@@ -72,7 +73,7 @@ open AffineConnection
 
 variable {S : GlobalCrystallineSituation.{u}} (W : S.S.scheme.Opens) (V : S.X.Opens)
   (hVW : V ≤ sourceToBase S ⁻¹ᵁ W) {F : SheafOfModules.{u} (structureSheaf S)}
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 include hF in
 /-- **The restriction to `Cris(V/S|_W)` of a quasi-coherent sheaf of modules on `Cris(X/S)` is
@@ -81,7 +82,7 @@ quasi-coherent**: such a sheaf is a crystal ([Stacks, Tag 07IT],
 quasi-coherent modules is one
 (`...SmallSite.isQuasiCoherentCrystal_smallExtendSheafRestriction`). -/
 theorem isQuasicoherentOnSite_smallExtendSheafRestriction :
-    (smallExtendSheafRestriction S W V hVW F).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (smallExtendSheafRestriction S W V hVW F)) :=
   (isQuasiCoherentCrystal_smallExtendSheafRestriction S W V hVW F
     ⟨hF, isSheafCrystal_of_isQuasicoherentOnSite F hF⟩).1
 
@@ -269,7 +270,7 @@ omit hF in
 /-- The differential on the affine-over-affine subsite on a section lifted to the coefficient
 universe. -/
 theorem affineDeRhamNat_app_up {S' : GlobalCrystallineSituation.{u}}
-    {F' : SheafOfModules.{u} (structureSheaf S')} (hF' : F'.IsQuasicoherentOnSite) (i : ℕ)
+    {F' : SheafOfModules.{u} (structureSheaf S')} (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F')) (i : ℕ)
     (B : AffineOverAffineCrystallineThickening S')
     (x : ↥((tensorDifferentialForms (F'.val : PresheafOfModules.{u}
       (structurePresheaf S' ⋙ forget₂ CommRingCat RingCat)) i).obj (op B.obj))) :
@@ -396,3 +397,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

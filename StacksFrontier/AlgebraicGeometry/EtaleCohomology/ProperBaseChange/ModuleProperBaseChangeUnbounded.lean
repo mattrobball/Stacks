@@ -86,8 +86,8 @@ spellings within its budget.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -255,8 +255,8 @@ theorem isZero_rightDerived_etaleModuleDirectImage_inverseImage_of_injective (p 
     (hp : 0 < p) :
     IsZero (((etaleModuleDirectImage.{u, w} Λ f').rightDerived p).obj
       ((etaleModuleInverseImage.{u, w} Λ g').obj I)) := by
-  have hac : (etaleAbelianDirectImage.{u, w} f').rightAcyclic
-      ((etaleAbelianInverseImage.{u, w} g').obj ((etaleModuleForgetAb.{u, w} Λ X).obj I)) :=
+  have hac : (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, w} f')
+      ((etaleAbelianInverseImage.{u, w} g').obj ((etaleModuleForgetAb.{u, w} Λ X).obj I))) :=
     (rightAcyclic_etaleAbelianDirectImage_iff.{u, w} f' _).2 fun q hq ↦
       (isZero_homology_etaleAbelianDirectImage_inverseImage_forget_of_injective Λ hΛ f hpbc sq I q
         hq).of_iso ((DerivedCategory.homologyFunctor _ q).mapIso
@@ -307,7 +307,7 @@ theorem isIso_etaleModuleDerivedDirectImageUnboundedUnit_app_inverseImage_of_inj
     (IsPullback.of_hasPullback (𝒰.f i) f')
   have : CompactSpace (𝒰.X i) := inferInstanceAs (CompactSpace (Spec _))
   obtain ⟨N, hN⟩ := hcd (pullback.fst (𝒰.f i) f')
-  refine Functor.isIso_app_of_rightAcyclic_of_isZero_rightDerived _ N hN _ _ _ fun k p hp ↦ ?_
+  refine CategoryTheory.Functor.isIso_app_of_rightAcyclic_of_isZero_rightDerived _ N hN _ _ _ fun k p hp ↦ ?_
   exact (isZero_rightDerived_etaleModuleDirectImage_inverseImage_of_injective Λ hΛ f hpbc
     ((IsPullback.of_hasPullback (𝒰.f i) f').flip.paste_horiz sq)
     (I.X k) p hp).of_iso (((etaleModuleDirectImage Λ (pullback.fst (𝒰.f i) f')).rightDerived

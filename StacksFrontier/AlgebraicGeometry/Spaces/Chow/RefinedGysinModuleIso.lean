@@ -68,19 +68,21 @@ subspace `E` the comparison of the two component rules is stated on `E` itself.
 * [Stacks Project, Tag 0EQ8](https://stacks.math.columbia.edu/tag/0EQ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.Opposite _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The zero scheme along an isomorphism of modules -/
 
 section ZeroScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The zero scheme is invariant under an isomorphism of modules.** For an isomorphism
 `e : L ≅ M` of `𝒪_X`-modules and a global section `s` of `L`, the subfunctor cut out by `e(s)` is
@@ -516,3 +518,4 @@ end Composite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

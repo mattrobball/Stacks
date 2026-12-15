@@ -61,7 +61,7 @@ the origin. The argument:
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial
-open AlgebraicGeometry.TwoStepTower AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower _root_.Stacks.AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 open Stacks.Examples.HironakaConicChart
 
 universe u
@@ -78,7 +78,7 @@ private instance smoothOfRelativeDimensionIsZariskiLocalAtSource (n : ℕ) :
 theorem smoothOfRelativeDimension_of_isIso_comp {X Y Z : Scheme.{u}} (n : ℕ) (e : X ⟶ Y)
     [IsIso e] (g : Y ⟶ Z) (h : SmoothOfRelativeDimension n (e ≫ g)) :
     SmoothOfRelativeDimension n g := by
-  have := SmoothOfRelativeDimension.etale_comp n (inv e) (e ≫ g)
+  have := AlgebraicGeometry.SmoothOfRelativeDimension.etale_comp n (inv e) (e ≫ g)
   rwa [IsIso.inv_hom_id_assoc] at this
 
 variable (k : Type u) [Field k]
@@ -100,8 +100,8 @@ abbrev ambientToBase : ambient k ⟶ Spec (.of k) :=
   Spec.map (CommRingCat.ofHom (algebraMap k (Ring3 k)))
 
 /-- The structure morphism `B₁ = Bl_I Spec A ⟶ Spec k` of the first blow-up. -/
-abbrev firstBlowupToBase : blowUp (centreIdeal k) ⟶ Spec (.of k) :=
-  blowUpToBase (centreIdeal k) ≫ ambientToBase k
+abbrev firstBlowupToBase : AlgebraicGeometry.blowUp (centreIdeal k) ⟶ Spec (.of k) :=
+  AlgebraicGeometry.blowUpToBase (centreIdeal k) ≫ ambientToBase k
 
 /-- Each chart of the first blow-up is an affine `3`-space over `k`. -/
 theorem chartι_comp_firstBlowupToBase (i : Fin 2) :
@@ -128,16 +128,16 @@ theorem smoothOfRelativeDimension_firstBlowupToBase :
 
 /-- The parametrization `k[x₁, y, z]/(x₁ - y, z) ≅ k[t]`, as an isomorphism of `k`-algebras. -/
 def lineQuotientAlgEquiv :
-    (Ring3 k ⧸ Ideal.span {X 0 - X 1, (X 2 : Ring3 k)}) ≃ₐ[k] Polynomial k :=
+    (Ring3 k ⧸ Ideal.span {MvPolynomial.X 0 - MvPolynomial.X 1, (MvPolynomial.X 2 : Ring3 k)}) ≃ₐ[k] Polynomial k :=
   (Ideal.quotientEquivAlgOfEq k (ker_lineParam k).symm).trans
     (Ideal.quotientKerAlgEquivOfSurjective (lineParam_surjective k))
 
 /-- `V(x₁ - y, z) ⊆ Spec k[x₁, y, z]` is smooth of relative dimension `1` over `k`. -/
 theorem smoothOfRelativeDimension_lineSubscheme :
     SmoothOfRelativeDimension 1
-      ((idealSheafOf k (Ideal.span {X 0 - X 1, (X 2 : Ring3 k)})).subschemeι ≫
+      ((idealSheafOf k (Ideal.span {MvPolynomial.X 0 - MvPolynomial.X 1, (MvPolynomial.X 2 : Ring3 k)})).subschemeι ≫
         ambientToBase k) := by
-  set 𝔞 : Ideal (Ring3 k) := Ideal.span {X 0 - X 1, (X 2 : Ring3 k)}
+  set 𝔞 : Ideal (Ring3 k) := Ideal.span {MvPolynomial.X 0 - MvPolynomial.X 1, (MvPolynomial.X 2 : Ring3 k)}
   have hI : idealSheafOf k 𝔞 = Scheme.IdealSheafData.ofIdealTop
       (Ideal.comap (Scheme.ΓSpecIso (CommRingCat.of (Ring3 k))).hom.hom 𝔞) := by
     rw [AlgebraicGeometry.Ideal.comap_hom_eq_map_inv]
@@ -159,7 +159,7 @@ instance isIso_pullbackSnd_chartι_one_strictCentre :
   set K := strictCentre (centreIdeal k) (curveIdeal k)
   have hsurj : Function.Surjective (pullback.snd (chartι k 1) K.subschemeι) := by
     intro x
-    have hx : K.subschemeι x ∈ (K.support : Set (blowUp (centreIdeal k))) := by
+    have hx : K.subschemeι x ∈ (K.support : Set (AlgebraicGeometry.blowUp (centreIdeal k))) := by
       rw [← Scheme.IdealSheafData.range_subschemeι]
       exact ⟨x, rfl⟩
     obtain ⟨y, hy⟩ := support_strictCentre_subset_range_chartι_one k hx
@@ -240,7 +240,7 @@ instance preconnectedSpace_strictCentre_subscheme :
 /-! ### The `k`-points of `V(J')` -/
 
 /-- The `k`-point `x₁ = y = t, z = 0` of the chart `U₂` of the first blow-up. -/
-abbrev chartLinePoint (t : k) : Spec (.of k) ⟶ blowUp (centreIdeal k) :=
+abbrev chartLinePoint (t : k) : Spec (.of k) ⟶ AlgebraicGeometry.blowUp (centreIdeal k) :=
   modelKPoint k ![t, t, 0] ≫ chartι k 1
 
 /-- The chart point `x₁ = y = t, z = 0` lies on `V(J')`. -/
@@ -258,7 +258,7 @@ theorem chartLinePoint_mem_support (t : k) (x : Spec (.of k)) :
 `(t², t, 0)`. `strictLinePoint k 0` is the point `o'` of `V(J')` over the origin. -/
 def strictLinePoint (t : k) :
     Spec (.of k) ⟶ (strictCentre (centreIdeal k) (curveIdeal k)).subscheme :=
-  (exists_lift_subschemeι_of_mem_support _ k (chartLinePoint k t)
+  (AlgebraicGeometry.exists_lift_subschemeι_of_mem_support _ k (chartLinePoint k t)
     (IsLocalRing.closedPoint k) (chartLinePoint_mem_support k t _)).choose
 
 /-- `strictLinePoint k t` is the chart point `x₁ = y = t, z = 0` of `B₁`. -/
@@ -266,13 +266,13 @@ def strictLinePoint (t : k) :
 theorem strictLinePoint_subschemeι (t : k) :
     strictLinePoint k t ≫ (strictCentre (centreIdeal k) (curveIdeal k)).subschemeι =
       chartLinePoint k t :=
-  (exists_lift_subschemeι_of_mem_support _ k (chartLinePoint k t)
+  (AlgebraicGeometry.exists_lift_subschemeι_of_mem_support _ k (chartLinePoint k t)
     (IsLocalRing.closedPoint k) (chartLinePoint_mem_support k t _)).choose_spec
 
 /-- The chart point `x₁ = y = t, z = 0` lies over `(t², t, 0)`. -/
 theorem chartLinePoint_comp_blowUpToBase (t : k) (d : Fin 3 → k) (hd0 : d 0 = t ^ 2)
     (hd1 : d 1 = t) (hd2 : d 2 = 0) :
-    chartLinePoint k t ≫ blowUpToBase (centreIdeal k) = modelKPoint k d := by
+    chartLinePoint k t ≫ AlgebraicGeometry.blowUpToBase (centreIdeal k) = modelKPoint k d := by
   rw [Category.assoc, chartι_comp_blowUpToBase, modelKPoint, modelKPoint, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp]
   congr 2
@@ -291,7 +291,7 @@ theorem chartLinePoint_comp_blowUpToBase (t : k) (d : Fin 3 → k) (hd0 : d 0 = 
 theorem strictLinePoint_comp (t : k) (d : Fin 3 → k) (hd0 : d 0 = t ^ 2) (hd1 : d 1 = t)
     (hd2 : d 2 = 0) :
     strictLinePoint k t ≫ (strictCentre (centreIdeal k) (curveIdeal k)).subschemeι ≫
-      blowUpToBase (centreIdeal k) = modelKPoint k d :=
+      AlgebraicGeometry.blowUpToBase (centreIdeal k) = modelKPoint k d :=
   (strictLinePoint_subschemeι_assoc k t _).trans
     (chartLinePoint_comp_blowUpToBase k t d hd0 hd1 hd2)
 
@@ -301,9 +301,9 @@ theorem strictLinePoint_comp (t : k) (d : Fin 3 → k) (hd0 : d 0 = t ^ 2) (hd1 
 of `I` and `s : T ⟶ Bl_I W` lifts it, then `s` exhibits `T` as the fibre of the blow-up over `x`:
 the blow-up is an isomorphism over the complement of `V(I)` ([Stacks, Tag 02OS]). -/
 theorem isPullback_id_blowUpToBase_of_not_mem {W T : Scheme.{u}} (I : W.IdealSheafData)
-    (x : T ⟶ W) (hx : ∀ t, x t ∉ I.support) (s : T ⟶ blowUp I)
-    (hs : s ≫ blowUpToBase I = x) :
-    IsPullback s (𝟙 T) (blowUpToBase I) x := by
+    (x : T ⟶ W) (hx : ∀ t, x t ∉ I.support) (s : T ⟶ AlgebraicGeometry.blowUp I)
+    (hs : s ≫ AlgebraicGeometry.blowUpToBase I = x) :
+    IsPullback s (𝟙 T) (AlgebraicGeometry.blowUpToBase I) x := by
   let U : W.Opens := I.support.compl
   have hxU : Set.range x ⊆ Set.range U.ι := by
     rw [Scheme.Opens.range_ι]
@@ -311,10 +311,10 @@ theorem isPullback_id_blowUpToBase_of_not_mem {W T : Scheme.{u}} (I : W.IdealShe
     exact hx t
   let p : T ⟶ U.toScheme := IsOpenImmersion.lift U.ι x hxU
   have hp : p ≫ U.ι = x := IsOpenImmersion.lift_fac _ _ _
-  let r := blowUpToBase I ∣_ U
+  let r := AlgebraicGeometry.blowUpToBase I ∣_ U
   have sq1 : IsPullback (p ≫ inv r) (𝟙 T) r p :=
     IsPullback.of_vert_isIso ⟨by simp⟩
-  have sq := sq1.paste_horiz (isPullback_morphismRestrict (blowUpToBase I) U).flip
+  have sq := sq1.paste_horiz (isPullback_morphismRestrict (AlgebraicGeometry.blowUpToBase I) U).flip
   rw [hp] at sq
   have hl := sq.lift_snd s (𝟙 T) (by rw [hs, Category.id_comp])
   have hf := sq.lift_fst s (𝟙 T) (by rw [hs, Category.id_comp])
@@ -327,7 +327,7 @@ theorem isPullback_id_blowUpToBase_of_not_mem {W T : Scheme.{u}} (I : W.IdealShe
 theorem isPullback_strictLinePoint_blowUpToBase (d : Fin 3 → k) (hd0 : d 0 = d 1 ^ 2)
     (hd2 : d 2 = 0) (hd1 : d 1 ≠ 0) :
     IsPullback (strictLinePoint k (d 1) ≫ (strictCentre (centreIdeal k) (curveIdeal k)).subschemeι)
-      (𝟙 _) (blowUpToBase (centreIdeal k)) (modelKPoint k d) := by
+      (𝟙 _) (AlgebraicGeometry.blowUpToBase (centreIdeal k)) (modelKPoint k d) := by
   refine isPullback_id_blowUpToBase_of_not_mem _ _ (fun x hx ↦ ?_) _
     (by rw [Category.assoc, strictLinePoint_comp k (d 1) d hd0 rfl hd2])
   rw [modelKPoint_apply] at hx
@@ -350,38 +350,38 @@ theorem isInvertible_pullback_obj {X Y : Scheme.{u}} (f : X ⟶ Y) (L : Y.Module
 /-- `Stacks.Examples.HironakaLocalModel.eulerSum_fibre_strictTower_eq_exceptionalFibre`, in the
 spelling `centreIdeal`, `curveIdeal` of the two ideal sheaves. -/
 theorem eulerSum_fibre_strictTower_eq_exceptionalFibre_of_centreIdeal
-    (H : (blowUp (strictCentre (centreIdeal k) (curveIdeal k))).Modules)
+    (H : (AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))).Modules)
     (hH : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (blowUp (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
-      (blowUp (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property H)
+      (AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))).presheaf
+      (AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k))).ringCatSheaf.property H)
     (d : Fin 3 → k) (hd0 : d 0 = d 1 ^ 2) (hd2 : d 2 = 0) (hd1 : d 1 ≠ 0)
-    {F : Scheme.{u}} (q : F ⟶ blowUp (strictCentre (centreIdeal k) (curveIdeal k)))
+    {F : Scheme.{u}} (q : F ⟶ AlgebraicGeometry.blowUp (strictCentre (centreIdeal k) (curveIdeal k)))
     (g : F ⟶ Spec (.of k))
     (hq : IsPullback q g (strictTower (centreIdeal k) (curveIdeal k))
       (modelKPoint k d))
     (o' : Spec (.of k) ⟶ (strictCentre (centreIdeal k) (curveIdeal k)).subscheme)
     {F' : Scheme.{u}}
-    (q' : F' ⟶ exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k)))
+    (q' : F' ⟶ AlgebraicGeometry.exceptionalDivisor (strictCentre (centreIdeal k) (curveIdeal k)))
     (g' : F' ⟶ Spec (.of k))
     (hq' : IsPullback q' g'
       (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
         (strictCentre (centreIdeal k) (curveIdeal k))) o') :
     eulerSum k g ((Scheme.Modules.pullback q).obj H) =
       eulerSum k g' ((Scheme.Modules.pullback
-        (q' ≫ (exceptionalIdeal (strictCentre (centreIdeal k)
+        (q' ≫ (AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k)
           (curveIdeal k))).subschemeι)).obj H) := by
   have hbot := isPullback_strictLinePoint_blowUpToBase k d hd0 hd2 hd1
-  have hc : (q ≫ blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))) ≫
-      blowUpToBase (centreIdeal k) = g ≫ modelKPoint k d := by
+  have hc : (q ≫ AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k))) ≫
+      AlgebraicGeometry.blowUpToBase (centreIdeal k) = g ≫ modelKPoint k d := by
     rw [Category.assoc]
     exact hq.w
-  have hw : q ≫ blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) =
+  have hw : q ≫ AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)) =
       g ≫ strictLinePoint k (d 1) ≫ (strictCentre (centreIdeal k) (curveIdeal k)).subschemeι := by
     have hl := hbot.lift_snd _ g hc
     have hf := hbot.lift_fst _ g hc
     rw [Category.comp_id] at hl
     rw [← hf, hl]
-  have htop : IsPullback q g (blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)))
+  have htop : IsPullback q g (AlgebraicGeometry.blowUpToBase (strictCentre (centreIdeal k) (curveIdeal k)))
       (strictLinePoint k (d 1) ≫ (strictCentre (centreIdeal k) (curveIdeal k)).subschemeι) :=
     IsPullback.of_bot (by rw [Category.comp_id]; exact hq) hw hbot
   obtain ⟨q₁, hq₁, hpb⟩ :=
@@ -389,13 +389,13 @@ theorem eulerSum_fibre_strictTower_eq_exceptionalFibre_of_centreIdeal
       _ _ htop
   have := hH
   have := isInvertible_pullback_obj
-    (exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι H
+    (AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι H
   rw [← hq₁, eulerSum_pullback_comp, eulerSum_pullback_comp]
   exact eulerSum_eq_of_isPullback_of_isInvertible
     (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
       (strictCentre (centreIdeal k) (curveIdeal k)))
     ((Scheme.Modules.pullback
-      (exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι).obj H)
+      (AlgebraicGeometry.exceptionalIdeal (strictCentre (centreIdeal k) (curveIdeal k))).subschemeι).obj H)
     (strictLinePoint k (d 1)) o' q₁ g hpb q' g' hq'
 
 /-- **The fibre of the tower over `d = (t², t, 0)` and the fibres of the exceptional family have
@@ -406,25 +406,25 @@ module on `Bl_{J'} B₁`. For `d = (d₀, d₁, d₂)` with `d₀ = d₁²`, `d�
 of `V(J')` (for instance the point over the origin, `strictLinePoint k 0`), the Euler
 characteristics `χ(F, ℋ|_F)` and `χ(F', ℋ|_{F'})` agree. -/
 theorem eulerSum_fibre_strictTower_eq_exceptionalFibre
-    (H : (blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).Modules)
+    (H : (AlgebraicGeometry.blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
-      (blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).presheaf
-      (blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).ringCatSheaf.property H]
+      (AlgebraicGeometry.blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).presheaf
+      (AlgebraicGeometry.blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))).ringCatSheaf.property H]
     (d : Fin 3 → k) (hd0 : d 0 = d 1 ^ 2) (hd2 : d 2 = 0) (hd1 : d 1 ≠ 0)
-    {F : Scheme.{u}} (q : F ⟶ blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
+    {F : Scheme.{u}} (q : F ⟶ AlgebraicGeometry.blowUp (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
     (g : F ⟶ Spec (.of k))
     (hq : IsPullback q g (strictTower (modelIdealSheafI k) (modelIdealSheafJ k))
       (modelKPoint k d))
     (o' : Spec (.of k) ⟶ (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)).subscheme)
     {F' : Scheme.{u}}
-    (q' : F' ⟶ exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
+    (q' : F' ⟶ AlgebraicGeometry.exceptionalDivisor (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k)))
     (g' : F' ⟶ Spec (.of k))
     (hq' : IsPullback q' g'
       (Stacks.AlgebraicGeometry.exceptionalSubschemeMap
         (strictCentre (modelIdealSheafI k) (modelIdealSheafJ k))) o') :
     eulerSum k g ((Scheme.Modules.pullback q).obj H) =
       eulerSum k g' ((Scheme.Modules.pullback
-        (q' ≫ (exceptionalIdeal (strictCentre (modelIdealSheafI k)
+        (q' ≫ (AlgebraicGeometry.exceptionalIdeal (strictCentre (modelIdealSheafI k)
           (modelIdealSheafJ k))).subschemeι)).obj H) :=
   eulerSum_fibre_strictTower_eq_exceptionalFibre_of_centreIdeal k H (by assumption) d hd0 hd2
     hd1 q g hq o' q' g' hq'

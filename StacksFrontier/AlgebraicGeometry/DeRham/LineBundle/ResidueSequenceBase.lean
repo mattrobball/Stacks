@@ -79,7 +79,7 @@ theorem Situation.gradedDiff_appLE_smul (p : ℕ) (V : D.S.Opens) (W : D.X.Opens
     (hWV : W ≤ D.f ⁻¹ᵁ V) (s : Γ(D.S, V)) (ω : Γ(D.gradedAmbient p, W)) :
     D.gradedDiff p W ((D.f.appLE V W hWV).hom s • ω) =
       (D.f.appLE V W hWV).hom s • D.gradedDiff p W ω :=
-  Scheme.Hom.pushforwardDeRham_appLE_smul D.f D.laurentSpectrumToBase p V W hWV s ω
+  AlgebraicGeometry.Scheme.Hom.pushforwardDeRham_appLE_smul D.f D.laurentSpectrumToBase p V W hWV s ω
 
 /-- **The differential of `Ω^•_{L^⋆/S,0}` is linear over the base.** -/
 theorem Situation.weightZeroD_appLE_smul (p : ℕ) (V : D.S.Opens) (W : D.X.Opens)
@@ -90,14 +90,14 @@ theorem Situation.weightZeroD_appLE_smul (p : ℕ) (V : D.S.Opens) (W : D.X.Open
 
 /-- **The differential of `Ω^•_{L^⋆/S,0}`, as a morphism of sheaves of `f^{-1}𝒪_S`-modules.** -/
 def Situation.weightZeroBaseD (p : ℕ) :
-    (Scheme.Hom.toBaseModules D.f).obj (D.weightZero p) ⟶
-      (Scheme.Hom.toBaseModules D.f).obj (D.weightZero (p + 1)) :=
-  Scheme.Hom.baseLinearHom D.f (D.weightZeroDPresheafHom p) (D.weightZeroD_appLE_smul p)
+    (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).obj (D.weightZero p) ⟶
+      (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).obj (D.weightZero (p + 1)) :=
+  AlgebraicGeometry.Scheme.Hom.baseLinearHom D.f (D.weightZeroDPresheafHom p) (D.weightZeroD_appLE_smul p)
 
 /-- The underlying map of abelian sheaves of `Stacks.LineBundle.Situation.weightZeroBaseD p` is
 `Stacks.LineBundle.Situation.weightZeroDAbHom p`. -/
 theorem Situation.toSheaf_map_weightZeroBaseD (p : ℕ) :
-    (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)).map (D.weightZeroBaseD p) =
+    (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)).map (D.weightZeroBaseD p) =
       D.weightZeroDAbHom p :=
   rfl
 
@@ -105,15 +105,15 @@ theorem Situation.toSheaf_map_weightZeroBaseD (p : ℕ) :
 zero. -/
 theorem Situation.weightZeroBaseD_comp (p : ℕ) :
     D.weightZeroBaseD p ≫ D.weightZeroBaseD (p + 1) = 0 :=
-  (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)).map_injective
+  (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)).map_injective
     ((Functor.map_comp _ _ _).trans (D.weightZeroDAbHom_comp p))
 
 /-- **The weight-zero de Rham complex `Ω^•_{L^⋆/S,0}` as a complex of sheaves of
 `f^{-1}𝒪_S`-modules on `X`.** Its underlying complex of abelian sheaves is
 `Stacks.LineBundle.Situation.weightZeroComplex`. -/
 def Situation.weightZeroBaseComplex :
-    CochainComplex (SheafOfModules.{u} (Scheme.Hom.baseRingSheaf D.f)) ℕ :=
-  CochainComplex.of (fun p => (Scheme.Hom.toBaseModules D.f).obj (D.weightZero p))
+    CochainComplex (SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)) ℕ :=
+  CochainComplex.of (fun p => (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).obj (D.weightZero p))
     D.weightZeroBaseD D.weightZeroBaseD_comp
 
 /-- The differential of `Stacks.LineBundle.Situation.weightZeroBaseComplex` from degree `p` to
@@ -121,59 +121,59 @@ def Situation.weightZeroBaseComplex :
 theorem Situation.weightZeroBaseComplex_d (p : ℕ) :
     D.weightZeroBaseComplex.d p (p + 1) = D.weightZeroBaseD p := by
   unfold Situation.weightZeroBaseComplex
-  exact CochainComplex.of_d (fun p => (Scheme.Hom.toBaseModules D.f).obj (D.weightZero p))
+  exact CochainComplex.of_d (fun p => (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).obj (D.weightZero p))
     D.weightZeroBaseD p
 
 /-- **The inclusion `Ω^•_{X/S} ⟶ Ω^•_{L^⋆/S,0}`**, the pullback of forms along `π`, as a map of
 complexes of sheaves of `f^{-1}𝒪_S`-modules; its underlying map of abelian complexes is
 `Stacks.LineBundle.Situation.inclusionMap`. -/
-def Situation.inclusionBaseMap : Scheme.Hom.deRhamComplex D.f ⟶ D.weightZeroBaseComplex where
-  f p := (Scheme.Hom.toBaseModules D.f).map (D.pullbackHom p)
+def Situation.inclusionBaseMap : AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f ⟶ D.weightZeroBaseComplex where
+  f p := (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.pullbackHom p)
   comm' i j hij := by
     obtain rfl : i + 1 = j := hij
     rw [D.weightZeroBaseComplex_d]
     have h := D.inclusionMap.comm i (i + 1)
-    rw [D.weightZeroComplex_d, Scheme.Hom.deRhamAbComplex_d] at h
-    exact (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)).map_injective
+    rw [D.weightZeroComplex_d, AlgebraicGeometry.Scheme.Hom.deRhamAbComplex_d] at h
+    exact (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)).map_injective
       ((Functor.map_comp _ _ _).trans (h.trans (Functor.map_comp
-        (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f))
-        ((Scheme.Hom.deRhamComplex D.f).d i (i + 1))
-        ((Scheme.Hom.toBaseModules D.f).map (D.pullbackHom (i + 1)))).symm))
+        (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f))
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f).d i (i + 1))
+        ((AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.pullbackHom (i + 1)))).symm))
 
 /-- The residue in each degree, in sheaves of `f^{-1}𝒪_S`-modules: `0` in degree `0` and
 `Stacks.LineBundle.Situation.residueHom` in degree `p + 1`. -/
 def Situation.residueBaseF :
-    ∀ n : ℕ, (Scheme.Hom.toBaseModules D.f).obj (D.weightZero n) ⟶
-      CochainComplex.desuspendX (Scheme.Hom.deRhamComplex D.f) n
+    ∀ n : ℕ, (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).obj (D.weightZero n) ⟶
+      CochainComplex.desuspendX (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f) n
   | 0 => 0
-  | p + 1 => (Scheme.Hom.toBaseModules D.f).map (D.residueHom p)
+  | p + 1 => (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.residueHom p)
 
 /-- The degreewise residues commute with the differentials of `Ω^•_{L^⋆/S,0}` and of
 `Ω^•_{X/S}[-1]`. -/
 theorem Situation.residueBaseF_comm (n : ℕ) :
-    D.residueBaseF n ≫ CochainComplex.desuspendD (Scheme.Hom.deRhamComplex D.f) n =
+    D.residueBaseF n ≫ CochainComplex.desuspendD (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f) n =
       D.weightZeroBaseD n ≫ D.residueBaseF (n + 1) := by
   have h := D.residueF_comm n
   cases n with
   | zero =>
     refine zero_comp.trans ?_
-    refine ((SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)).map_injective ?_).symm
+    refine ((SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)).map_injective ?_).symm
     refine (Functor.map_comp _ _ _).trans (h.symm.trans ?_)
     exact zero_comp.trans (Functor.map_zero _ _ _).symm
   | succ p =>
-    refine (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)).map_injective ?_
+    refine (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)).map_injective ?_
     refine (Functor.map_comp _ _ _).trans ?_
     refine Eq.trans ?_ (h.trans (Functor.map_comp
-      (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)) (D.weightZeroBaseD (p + 1))
+      (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)) (D.weightZeroBaseD (p + 1))
       (D.residueBaseF (p + 1 + 1))).symm)
-    exact congrArg (fun k => (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)).map
+    exact congrArg (fun k => (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)).map
       (D.residueBaseF (p + 1)) ≫ k) (Functor.map_neg _)
 
 /-- **The residue `Ω^•_{L^⋆/S,0} ⟶ Ω^•_{X/S}[-1]`** as a map of complexes of sheaves of
 `f^{-1}𝒪_S`-modules; its underlying map of abelian complexes is
 `Stacks.LineBundle.Situation.residueMap`. -/
 def Situation.residueBaseMap :
-    D.weightZeroBaseComplex ⟶ CochainComplex.desuspend (Scheme.Hom.deRhamComplex D.f) :=
+    D.weightZeroBaseComplex ⟶ CochainComplex.desuspend (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f) :=
   CochainComplex.ofHom D.residueBaseF fun n => by
     rw [CochainComplex.desuspend_d, D.weightZeroBaseComplex_d]
     exact (D.residueBaseF_comm n).symm
@@ -195,14 +195,14 @@ theorem Situation.inclusionBaseMap_comp_residueBaseMap :
         D.inclusionMap_comp_residueMap
       simp only [HomologicalComplex.comp_f, HomologicalComplex.zero_f] at h
       exact h
-    change (Scheme.Hom.toBaseModules D.f).map (D.pullbackHom (p + 1)) ≫
-      (Scheme.Hom.toBaseModules D.f).map (D.residueHom p) = 0
+    change (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.pullbackHom (p + 1)) ≫
+      (AlgebraicGeometry.Scheme.Hom.toBaseModules D.f).map (D.residueHom p) = 0
     rw [← Functor.map_comp, h0, Functor.map_zero]
 
 /-- **The residue sequence `0 → Ω^•_{X/S} → Ω^•_{L^⋆/S,0} → Ω^•_{X/S}[-1] → 0` of complexes of
 sheaves of `f^{-1}𝒪_S`-modules**, indexed by `ℕ`. -/
 abbrev Situation.residueBaseShortComplex :
-    ShortComplex (CochainComplex (SheafOfModules.{u} (Scheme.Hom.baseRingSheaf D.f)) ℕ) :=
+    ShortComplex (CochainComplex (SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)) ℕ) :=
   ShortComplex.mk D.inclusionBaseMap D.residueBaseMap D.inclusionBaseMap_comp_residueBaseMap
 
 /-- **Stacks Project, Tag 0FUF, in sheaves of `f^{-1}𝒪_S`-modules.** The residue sequence of
@@ -212,14 +212,14 @@ faithful, and the underlying sequence of abelian sheaves is
 theorem Situation.residueBaseShortComplex_shortExact : D.residueBaseShortComplex.ShortExact := by
   refine HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n => ?_
   refine CategoryTheory.ShortExact.reflects_shortExact_of_faithful
-    (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)) ?_
+    (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)) ?_
   cases n with
   | succ p => exact D.shortExact_eval_succ p
   | zero =>
     refine ShortComplex.shortExact_of_iso ?_ D.shortExact_eval_zero
-    have hz : IsZero ((SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)).obj
-        (CochainComplex.desuspendX (Scheme.Hom.deRhamComplex D.f) 0)) :=
-      Functor.map_isZero (SheafOfModules.toSheaf (Scheme.Hom.baseRingSheaf D.f)) (isZero_zero _)
+    have hz : IsZero ((SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)).obj
+        (CochainComplex.desuspendX (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f) 0)) :=
+      Functor.map_isZero (SheafOfModules.toSheaf (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f)) (isZero_zero _)
     refine ShortComplex.isoMk (Iso.refl _) (Iso.refl _) ((isZero_zero _).iso hz) ?_ ?_
     · exact (Category.id_comp _).trans (Category.comp_id (D.inclusionMap.f 0)).symm
     · exact hz.eq_of_tgt _ _
@@ -234,12 +234,12 @@ with `Ω^•_{X/S}` the complex `deRhamComplexInt` of Tag 0FU7 and `[-1]` the tr
 `π^*α + d log s ∧ π^*β ↦ β`; the sequence is the extension by zero of
 `Stacks.LineBundle.Situation.residueBaseShortComplex`. -/
 def Situation.residueBaseSequence :
-    AlgebraicGeometry.SheafOfModules.DeRhamResidueSequence (Scheme.Hom.deRhamAlgebras D.f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) where
+    AlgebraicGeometry.SheafOfModules.DeRhamResidueSequence (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) where
   middle := D.weightZeroBaseComplex.extend ComplexShape.embeddingUpNat
   incl := HomologicalComplex.extendMap D.inclusionBaseMap ComplexShape.embeddingUpNat
   res := HomologicalComplex.extendMap D.residueBaseMap ComplexShape.embeddingUpNat ≫
-    (CochainComplex.desuspendExtendIso (Scheme.Hom.deRhamComplex D.f)).hom
+    (CochainComplex.desuspendExtendIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f)).hom
   incl_comp_res := by
     have h : HomologicalComplex.extendMap D.inclusionBaseMap ComplexShape.embeddingUpNat ≫
         HomologicalComplex.extendMap D.residueBaseMap ComplexShape.embeddingUpNat = 0 := by
@@ -251,7 +251,7 @@ def Situation.residueBaseSequence :
       ComplexShape.embeddingUpNat D.residueBaseShortComplex_shortExact)
     exact ShortComplex.isoMk (S₁ := D.residueBaseShortComplex.map
         (ComplexShape.embeddingUpNat.extendFunctor _)) (Iso.refl _) (Iso.refl _)
-      (CochainComplex.desuspendExtendIso (Scheme.Hom.deRhamComplex D.f))
+      (CochainComplex.desuspendExtendIso (AlgebraicGeometry.Scheme.Hom.deRhamComplex D.f))
       ((Category.id_comp _).trans (Category.comp_id _).symm) (Category.id_comp _)
 
 /-- **Stacks Project, Tag 0FUF, in the shifted presentation of the proofs of Tags 0FUG and 0FUQ**:
@@ -264,11 +264,11 @@ of complexes of sheaves of `f^{-1}𝒪_S`-modules, the translate by one of
 `Stacks.ShiftedBoundary.Sequence.boundary : Ω^•_{X/S} ⟶ Ω^•_{X/S}[2]` in `D(X, f^{-1}𝒪_S)` is the
 map that Tag 0FUG identifies with the map of Remark 0FU7 attached to `c₁^{dR}(L)`. -/
 def Situation.residueShiftedSequence :
-    Stacks.ShiftedBoundary.Sequence (C := SheafOfModules.{u} (Scheme.Hom.baseRingSheaf D.f))
-      (AlgebraicGeometry.SheafOfModules.deRhamComplexInt (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))
-      (AlgebraicGeometry.SheafOfModules.deRhamComplexInt (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))) :=
+    Stacks.ShiftedBoundary.Sequence (C := SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf D.f))
+      (AlgebraicGeometry.SheafOfModules.deRhamComplexInt (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))
+      (AlgebraicGeometry.SheafOfModules.deRhamComplexInt (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))) :=
   Stacks.ShiftedBoundary.Sequence.ofShortExact D.residueBaseSequence.incl
     D.residueBaseSequence.res D.residueBaseSequence.incl_comp_res
     D.residueBaseSequence.shortExact

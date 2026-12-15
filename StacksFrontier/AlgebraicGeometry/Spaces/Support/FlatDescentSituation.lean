@@ -29,13 +29,15 @@ triangle rather than defining `p`, which keeps the composite available under its
 the statements the situation feeds.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A commutative triangle `X ⟶ Y ⟶ B` of algebraic spaces over a base scheme whose first
 morphism is surjective, flat and locally of finite presentation. -/
@@ -43,7 +45,7 @@ structure CommonFppfDescentSituation where
   /-- The ambient big fppf site. -/
   site : BigFppfSite.{u}
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme belongs to the site. -/
   hS : site.Contains S
   /-- The source algebraic space. -/
@@ -76,3 +78,4 @@ structure CommonFppfDescentSituation where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

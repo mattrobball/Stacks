@@ -19,11 +19,13 @@ restrictions along the morphisms `G X ⟶ U`, and up to isomorphism those form a
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite
 
 universe w w' v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor.IsCoverDense
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsCoverDense
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {K : GrothendieckTopology D} (G : C ⥤ D) [G.IsCoverDense K]
@@ -46,3 +48,4 @@ theorem small_obj_of_small_obj_map (P : Sheaf K (Type w'))
   rw [hf, op_comp, Functor.map_comp_apply, Functor.map_comp_apply, h1]
 
 end CategoryTheory.Functor.IsCoverDense
+end Stacks

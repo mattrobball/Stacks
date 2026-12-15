@@ -70,9 +70,11 @@ first and consequences of neither, so none of them is a tagged statement.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -98,17 +100,17 @@ private theorem finrank_eq_add_of_exact (K M₁ M₂ M₃ : Type u) [Field K]
 /-- **The stalk of a coherent module is a finite module over the local ring at the point.**
 Coherence is used only through finiteness of type; no Noetherian hypothesis and no integrality
 are needed. -/
-theorem finite_stalk_of_isCoherent {X : Scheme.{u}} (F : X.Modules) [hF : F.IsCoherent] (x : X) :
+theorem finite_stalk_of_isCoherent {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] (x : X) :
     letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) F.val x
     Module.Finite (X.presheaf.stalk x) (F.presheaf.stalk x) :=
   have : F.IsFiniteType := hF.isFiniteType
-  _root_.SheafOfModules.finite_stalk X.sheaf F x
+  SheafOfModules.finite_stalk X.sheaf F x
 
 /-- **On an integral scheme the stalk at the generic point is free**, the local ring there being
 the function field. -/
-theorem free_stalk_genericPoint {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) :
+theorem free_stalk_genericPoint {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (F : X.Modules) :
     letI : Module (X.presheaf.stalk (genericPoint X)) (F.presheaf.stalk (genericPoint X)) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) F.val (genericPoint X)
@@ -124,7 +126,7 @@ theorem free_stalk_genericPoint {X : Scheme.{u}} [IsIntegral X] (F : X.Modules) 
 /-- **On an integral scheme the fibre rank at the generic point is the dimension of the stalk
 there.** The residue field at the generic point of an integral scheme is the local ring itself,
 so the base change defining the fibre rank changes nothing. -/
-theorem fiberRank_genericPoint_eq_finrank_stalk {X : Scheme.{u}} [IsIntegral X]
+theorem fiberRank_genericPoint_eq_finrank_stalk {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (F : X.Modules) [F.IsFiniteType] :
     letI : Module (X.presheaf.stalk (genericPoint X)) (F.presheaf.stalk (genericPoint X)) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -139,9 +141,9 @@ open Stacks.SheafOfModules.FlatShortExact in
 sequence of coherent modules.** This is the rank half of hypothesis (1) of the dévissage of
 Stacks Tag 01YI, as the proof of Stacks Tag 0AYV uses it. -/
 @[sga "6 I 6.0" "(ii), special case"]
-theorem fiberRank_genericPoint_add_of_shortExact {X : Scheme.{u}} [IsIntegral X]
+theorem fiberRank_genericPoint_add_of_shortExact {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (S : ShortComplex X.Modules) (hS : S.ShortExact)
-    [h₁ : S.X₁.IsCoherent] [h₂ : S.X₂.IsCoherent] [h₃ : S.X₃.IsCoherent] :
+    [h₁ : (Root.SheafOfModules.IsCoherent S.X₁)] [h₂ : (Root.SheafOfModules.IsCoherent S.X₂)] [h₃ : (Root.SheafOfModules.IsCoherent S.X₃)] :
     fiberRank S.X₂ (genericPoint X) =
       fiberRank S.X₁ (genericPoint X) + fiberRank S.X₃ (genericPoint X) := by
   have t₁ : S.X₁.IsFiniteType := h₁.isFiniteType
@@ -158,7 +160,7 @@ theorem fiberRank_genericPoint_add_of_shortExact {X : Scheme.{u}} [IsIntegral X]
     stalkModule E (genericPoint X)
   have fin : ∀ E : X.Modules, E.IsFiniteType →
       Module.Finite K (abStalk (X := X.toRingedSpace) E (genericPoint X)) := fun E _ =>
-    _root_.SheafOfModules.finite_stalk X.sheaf E (genericPoint X)
+    SheafOfModules.finite_stalk X.sheaf E (genericPoint X)
   have := fin _ t₁
   have := fin _ t₂
   have := fin _ t₃
@@ -167,3 +169,4 @@ theorem fiberRank_genericPoint_add_of_shortExact {X : Scheme.{u}} [IsIntegral X]
     (abStalk (X := X.toRingedSpace) S.X₃ (genericPoint X)) f g hf hg hfg
 
 end AlgebraicGeometry.Scheme.Modules
+end Stacks

@@ -92,6 +92,7 @@ instead of finding `SheafOfModules.instAbelian`.
 * [Stacks Project, Tag 09TR](https://stacks.math.columbia.edu/tag/09TR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -99,15 +100,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The pasting law for base change maps, with the two composite horizontal morphisms given as
 morphisms equal to the composites, read through
@@ -137,9 +139,9 @@ epimorphism. -/
 theorem epi_conjQuotientProjectionOfHom_moduleBaseChangeMap {X Y X' Y' : AlgebraicSpaces B S hS}
     {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} (sq : IsPullback g' f' f g)
     (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (K : Subobject ((modulePullback B S hS g').obj F))
-    (hK : (cokernel K.arrow : Modules.{u, u} B S hS X'.obj X'.property).IsQuasicoherentOnSite) :
-    Epi (Functor.conjQuotientProjectionOfHom (moduleBaseChangeMap f g f' g' sq.w) K) := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (K : Subobject ((modulePullback B S hS g').obj F))
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow : Modules.{u, u} B S hS X'.obj X'.property))) :
+    Epi (CategoryTheory.Functor.conjQuotientProjectionOfHom (moduleBaseChangeMap f g f' g' sq.w) K) := by
   have h1 := isIso_moduleBaseChangeMap_app_of_isAffineHom sq hf F hF
   have hf' := isAffineHom_hom_of_isPullback sq hf
   have hF' := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS g' F hF
@@ -155,13 +157,13 @@ theorem conjSubobjectOfHom_moduleBaseChangeMap_conjSubobject
     {k' : X'' ⟶ X} (sq₁ : IsPullback g' f' f g) (sq₂ : IsPullback h' f'' f' h)
     (hk : h ≫ g = k) (hk' : h' ≫ g' = k') (w : k' ≫ f = f'' ≫ k)
     (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (K : Subobject ((modulePullback B S hS g').obj F))
-    (hK : (cokernel K.arrow : Modules.{u, u} B S hS X'.obj X'.property).IsQuasicoherentOnSite) :
-    Functor.conjSubobjectOfHom (moduleBaseChangeMap f k f'' k' w)
-        (Functor.conjSubobject (modulePullbackTriangle B S hS hk') K) =
-      Functor.conjSubobject (modulePullbackTriangle B S hS hk)
-        (Functor.conjSubobjectOfHom (moduleBaseChangeMap f g f' g' sq₁.w) K) :=
-  Functor.conjSubobjectOfHom_conjSubobject _ (moduleBaseChangeMap f' h f'' h' sq₂.w) _ _ _ F
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (K : Subobject ((modulePullback B S hS g').obj F))
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow : Modules.{u, u} B S hS X'.obj X'.property))) :
+    CategoryTheory.Functor.conjSubobjectOfHom (moduleBaseChangeMap f k f'' k' w)
+        (CategoryTheory.Functor.conjSubobject (modulePullbackTriangle B S hS hk') K) =
+      CategoryTheory.Functor.conjSubobject (modulePullbackTriangle B S hS hk)
+        (CategoryTheory.Functor.conjSubobjectOfHom (moduleBaseChangeMap f g f' g' sq₁.w) K) :=
+  CategoryTheory.Functor.conjSubobjectOfHom_conjSubobject _ (moduleBaseChangeMap f' h f'' h' sq₂.w) _ _ _ F
     (moduleBaseChangeMap_paste_triangle f g f' g' h f'' h' hk hk' sq₁.w sq₂.w w F) K
     (epi_conjQuotientProjectionOfHom_moduleBaseChangeMap sq₁ hf F hF K hK)
     (isIso_moduleBaseChangeMap_app_of_isAffineHom sq₂
@@ -170,6 +172,7 @@ theorem conjSubobjectOfHom_moduleBaseChangeMap_conjSubobject
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace QuotPushforwardSituation
 
@@ -177,7 +180,7 @@ universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotPushforwardSituation B S hS)
 
 /-- The base change `π_T : X_T ⟶ Y_T` of the affine morphism of the situation is affine. -/
@@ -223,15 +226,15 @@ of the projection, recorded — as the quotients themselves are — by its kerne
 def directImageQuotient (T : SchemesOver D.base)
     (K : Subobject (D.sourceSituation.baseChangeModule T)) :
     Subobject (D.directImageSituation.baseChangeModule T) :=
-  Functor.conjSubobjectOfHom (D.directImageBaseChange T) K
+  CategoryTheory.Functor.conjSubobjectOfHom (D.directImageBaseChange T) K
 
 /-- The projection of `G_T` onto the direct image of a quasi-coherent quotient of `F_T` is an
 epimorphism: the base change map is an isomorphism by Stacks 07U8 and the direct image along the
 affine `π_T` is exact on quasi-coherent modules. -/
 theorem epi_directImageQuotientProjection (T : SchemesOver D.base)
     (K : Subobject (D.sourceSituation.baseChangeModule T))
-    (hK : (D.sourceSituation.quotientModule T K).IsQuasicoherentOnSite) :
-    Epi (Functor.conjQuotientProjectionOfHom (D.directImageBaseChange T) K) :=
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (D.sourceSituation.quotientModule T K))) :
+    Epi (CategoryTheory.Functor.conjQuotientProjectionOfHom (D.directImageBaseChange T) K) :=
   epi_conjQuotientProjectionOfHom_moduleBaseChangeMap (D.isPullback_baseChangeOfMap T).flip
     D.affine D.F D.quasicoherent K hK
 
@@ -239,18 +242,18 @@ theorem epi_directImageQuotientProjection (T : SchemesOver D.base)
 quotient**: `G_T / directImageQuotient T K ≅ π_{T,*}(F_T/K)`. -/
 def directImageQuotientCokernelIso (T : SchemesOver D.base)
     (K : Subobject (D.sourceSituation.baseChangeModule T))
-    (hK : (D.sourceSituation.quotientModule T K).IsQuasicoherentOnSite) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (D.sourceSituation.quotientModule T K))) :
     D.directImageSituation.quotientModule T (D.directImageQuotient T K) ≅
       (modulePushforward B S hS (D.baseChangeOfMap T)).obj
         (D.sourceSituation.quotientModule T K) :=
-  Functor.conjSubobjectOfHomCokernelIso (D.directImageBaseChange T) K
+  CategoryTheory.Functor.conjSubobjectOfHomCokernelIso (D.directImageBaseChange T) K
     (D.epi_directImageQuotientProjection T K hK)
 
 /-- **The direct image of quotients is compatible with pullback along a morphism of test
 schemes** (part (b) of the proof of Stacks 0DN9, read on quotients). -/
 theorem directImageQuotient_quotientPullback {T' T : SchemesOver D.base} (m : T' ⟶ T)
     (K : Subobject (D.sourceSituation.baseChangeModule T))
-    (hK : (D.sourceSituation.quotientModule T K).IsQuasicoherentOnSite) :
+    (hK : (SheafOfModules.IsQuasicoherentOnSite (D.sourceSituation.quotientModule T K))) :
     D.directImageQuotient T' (D.sourceSituation.quotientPullback m K) =
       D.directImageSituation.quotientPullback m (D.directImageQuotient T K) :=
   conjSubobjectOfHom_moduleBaseChangeMap_conjSubobject (D.isPullback_baseChangeOfMap T).flip
@@ -263,6 +266,7 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace QuotPushforwardSituation
 
@@ -270,7 +274,7 @@ universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotPushforwardSituation B S hS)
 
 /-- The standing data of Stacks 0DN9 underlying that of Stacks 0DP1: the quasi-finite morphism
@@ -339,6 +343,7 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace QuotPushforwardSituation
 
@@ -346,7 +351,7 @@ universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotPushforwardSituation B S hS)
 
 /-- **Claim (a) of the proof of Stacks 0DN9 for the situation**: `π_{T,*}` carries the objects of
@@ -378,3 +383,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

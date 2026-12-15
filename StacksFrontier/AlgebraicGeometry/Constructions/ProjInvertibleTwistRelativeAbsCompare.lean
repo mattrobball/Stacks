@@ -65,8 +65,8 @@ instance isIso_projMap_basisSection (V : trivializingOpens L) :
 `𝒪_{Proj 𝒜(V)}(n)` along `Proj ℬ(V) ≅ Proj 𝒜(V)` is `𝒪_{Proj ℬ(V)}(n)`. -/
 def absTwistIso (V : trivializingOpens L) (n : ℤ) :
     (Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-        (twistingSheaf (𝒜.grading (V : S.Opens)) n) ≅
-      twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) n) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) n :=
   ProjTwistCompare.restrictTwistIso (𝒜.grading (V : S.Opens)) ((twist 𝒜 L).grading (V : S.Opens))
     (psiSectionAt L 𝒜 V (basisSection L V))
     (irrelevant_le_map_psiSectionAt L 𝒜 (basisSection_trivializesPower L V))
@@ -77,9 +77,9 @@ def absTwistIso (V : trivializingOpens L) (n : ℤ) :
 theorem absTwistIso_mul (V : trivializingOpens L) (i j : ℤ)
     (W : (AlgebraicGeometry.Proj ((twist 𝒜 L).grading (V : S.Opens))).Opens)
     (a : ((Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-      (twistingSheaf (𝒜.grading (V : S.Opens)) i)).val.obj (op W))
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) i)).val.obj (op W))
     (b : ((Scheme.Modules.restrictFunctor (basisComparison L 𝒜 V)).obj
-      (twistingSheaf (𝒜.grading (V : S.Opens)) j)).val.obj (op W)) :
+      (ProjectiveSpectrum.Proj.twistingSheaf (𝒜.grading (V : S.Opens)) j)).val.obj (op W)) :
     (absTwistIso L 𝒜 V (i + j)).hom.val.app (op W)
         (absoluteTwistProduct (𝒜.grading (V : S.Opens)) i j (basisComparison L 𝒜 V ''ᵁ W) a b) =
       absoluteTwistProduct ((twist 𝒜 L).grading (V : S.Opens)) i j W
@@ -94,7 +94,7 @@ theorem isDegCompat_absTwistIso (V : trivializingOpens L) :
   intro k a
   refine (ProjTwistCompare.restrictTwistIso_degreeSection _ _ _ _ _ _ k a ⊤).trans ?_
   refine (PresheafOfModules.map_eq_map _ _ (𝟙 _) _).trans ?_
-  exact congr($((twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.presheaf.map_id
+  exact congr($((ProjectiveSpectrum.Proj.twistingSheaf ((twist 𝒜 L).grading (V : S.Opens)) (k : ℤ)).val.presheaf.map_id
     (op ⊤)) _)
 
 end Stacks.AlgebraicGeometry.RelativeInvertibleTwist

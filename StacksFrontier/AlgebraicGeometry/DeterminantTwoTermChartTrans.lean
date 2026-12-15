@@ -36,19 +36,21 @@ is supplied separately, by `AlgebraicGeometry.IsAffineOpen.moduleFlat_presheaf_m
 * [Stacks Project, Section 6.33 (Tag 00AM)](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
-open scoped TensorProduct
-open TensorProduct.AlgebraTensorModule (cancelBaseChange)
+open _root_.CategoryTheory TwoTermDeterminant
+open scoped _root_.TensorProduct
+open _root_.TensorProduct.AlgebraTensorModule (cancelBaseChange)
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The comparison over the rings composes -/
 
@@ -74,11 +76,11 @@ theorem chartDetModuleIso_trans (L : PerfectTwoTermAmplitude X) {V V' W : X.affi
       IsScalarTower.of_algebraMap_eq fun r =>
         (RingHom.congr_fun (affineRestriction_hom_comp h h') r).symm
     haveI : Module.Flat Γ(X, (W.val : X.Opens)) Γ(X, (V'.val : X.Opens)) :=
-      V'.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h')
+      (IsAffineOpen.moduleFlat_presheaf_map V'.property W.property (AffineOpensGlue.coe_le_coe h'))
     haveI : Module.Flat Γ(X, (V'.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
-      V.property.moduleFlat_presheaf_map V'.property (AffineOpensGlue.coe_le_coe h)
+      (IsAffineOpen.moduleFlat_presheaf_map V.property V'.property (AffineOpensGlue.coe_le_coe h))
     haveI : Module.Flat Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens)) :=
-      V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe (h.trans h'))
+      (IsAffineOpen.moduleFlat_presheaf_map V.property W.property (AffineOpensGlue.coe_le_coe (h.trans h')))
     (chartDetModuleIso L h).toLinearMap ∘ₗ
         LinearMap.baseChange Γ(X, (V.val : X.Opens)) (chartDetModuleIso L h').toLinearMap ∘ₗ
         (cancelBaseChange Γ(X, (W.val : X.Opens)) Γ(X, (V'.val : X.Opens)) Γ(X, (V.val : X.Opens))
@@ -88,9 +90,9 @@ theorem chartDetModuleIso_trans (L : PerfectTwoTermAmplitude X) {V V' W : X.affi
       (chartDetModuleIso L (h.trans h')).toLinearMap :=
   detBaseChangeIso_trans (affineRestriction X h').hom (affineRestriction X h).hom
     (affineRestriction X (h.trans h')).hom (affineRestriction_hom_comp h h')
-    (V'.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe h'))
-    (V.property.moduleFlat_presheaf_map V'.property (AffineOpensGlue.coe_le_coe h))
-    (V.property.moduleFlat_presheaf_map W.property (AffineOpensGlue.coe_le_coe (h.trans h')))
+    ((IsAffineOpen.moduleFlat_presheaf_map V'.property W.property (AffineOpensGlue.coe_le_coe h')))
+    ((IsAffineOpen.moduleFlat_presheaf_map V.property V'.property (AffineOpensGlue.coe_le_coe h)))
+    ((IsAffineOpen.moduleFlat_presheaf_map V.property W.property (AffineOpensGlue.coe_le_coe (h.trans h'))))
     (chartComplex L W) (chartComplex L V') (chartComplex L V)
     (sourceComplexRestrictionIso V'.property W.property (AffineOpensGlue.coe_le_coe h') L)
     (sourceComplexRestrictionIso V.property V'.property (AffineOpensGlue.coe_le_coe h) L)
@@ -107,13 +109,13 @@ back along `Spec ρ_{V,W}`: the composition isomorphism of
 `AlgebraicGeometry.Scheme.Modules.pullback` at the factorisation
 `AlgebraicGeometry.DeterminantTwoTerm.specMap_chartRestriction_comp`. -/
 def chartSpecPullbackCompIso {V V' W : X.affineOpens} (h : V ≤ V') (h' : V' ≤ W)
-    (M : (Spec Γ(X, (W.val : X.Opens))).Modules) :
-    (Scheme.Modules.pullback (Spec.map (affineRestriction X h))).obj
-        ((Scheme.Modules.pullback (Spec.map (affineRestriction X h'))).obj M) ≅
-      (Scheme.Modules.pullback (Spec.map (affineRestriction X (h.trans h')))).obj M :=
-  (Scheme.Modules.pullbackComp (Spec.map (affineRestriction X h))
-      (Spec.map (affineRestriction X h'))).app M ≪≫
-    (Scheme.Modules.pullbackCongr
+    (M : (AlgebraicGeometry.Spec Γ(X, (W.val : X.Opens))).Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h'))).obj M) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X (h.trans h')))).obj M :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map (affineRestriction X h))
+      (AlgebraicGeometry.Spec.map (affineRestriction X h'))).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr
       (specMap_chartRestriction_comp (AffineOpensGlue.coe_le_coe h)
         (AffineOpensGlue.coe_le_coe h'))).app M
 
@@ -128,17 +130,18 @@ factorisations of the pullback along `V ⟶ W ⟶ Spec Γ(X, W)` and along
 `V ⟶ Spec Γ(X, V) ⟶ Spec Γ(X, W)`, which agree by
 `AlgebraicGeometry.DeterminantTwoTerm.isoSpec_hom_specMap_chartRestriction`. -/
 def chartDetPullbackIso (L : PerfectTwoTermAmplitude X) {V W : X.affineOpens} (h : V ≤ W) :
-    (Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).obj (chartDet L W) ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (X.homOfLE (AffineOpensGlue.coe_le_coe h))).obj (chartDet L W) ≅
       chartDet L V :=
-  (Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
+  (AlgebraicGeometry.Scheme.Modules.pullbackComp (X.homOfLE (AffineOpensGlue.coe_le_coe h))
       W.property.isoSpec.hom).app
       (chartDetSpec L W) ≪≫
-    (Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h).symm).app
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (isoSpec_hom_specMap_chartRestriction h).symm).app
       (chartDetSpec L W) ≪≫
-    ((Scheme.Modules.pullbackComp V.property.isoSpec.hom (Spec.map (affineRestriction X h))).app
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp V.property.isoSpec.hom (AlgebraicGeometry.Spec.map (affineRestriction X h))).app
       (chartDetSpec L W)).symm ≪≫
-    (Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPullbackIso L h)
+    (AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPullbackIso L h)
 
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

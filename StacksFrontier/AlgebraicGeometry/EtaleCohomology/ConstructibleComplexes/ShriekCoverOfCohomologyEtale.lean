@@ -53,11 +53,11 @@ universe u r
 
 namespace Stacks.EtaleCohomology
 
-open _root_.AlgebraicGeometry DerivedCategory
+open _root_.AlgebraicGeometry _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- **Stacks 095Z.** Let `X` be a quasi-compact and quasi-separated scheme, let `Λ` be a
 Noetherian ring, let `K ∈ D(X_étale, Λ)` and let `b` be an integer such that `H^b(K)` is
@@ -67,23 +67,23 @@ surjection `F ⟶ H^b(K)`. -/
 @[stacks 095Z]
 public theorem exists_shriekConstant_cover_of_isConstructibleModuleEtaleSheaf (X : B.Scheme)
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) r} Λ))) (b : ℤ)
-    (hK : IsConstructibleModuleEtaleSheaf B X Λ
-      ((homologyFunctor (Sheaf (SmallEtale.topology B X.obj X.property)
+    (hK : AlgebraicGeometry.IsConstructibleModuleEtaleSheaf B X Λ
+      ((homologyFunctor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) r} Λ)) b).obj K)) :
-    ∃ (n : ℕ) (U : Fin n → SmallEtale B X.obj X.property),
-      (∀ i, IsAffine ((SmallEtale.toScheme B X.obj X.property).obj (U i))) ∧
-      ∃ f : (singleFunctor (Sheaf (SmallEtale.topology B X.obj X.property)
+    ∃ (n : ℕ) (U : Fin n → AlgebraicGeometry.SmallEtale B X.obj X.property),
+      (∀ i, IsAffine ((AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (U i))) ∧
+      ∃ f : (singleFunctor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) r} Λ)) b).obj
-          (∐ fun i : Fin n ↦ moduleShriekConstant.{u, r, r} B X Λ (U i)) ⟶ K,
-        Epi ((singleFunctorCompHomologyFunctorIso (Sheaf (SmallEtale.topology B X.obj X.property)
+          (∐ fun i : Fin n ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U i)) ⟶ K,
+        Epi ((singleFunctorCompHomologyFunctorIso (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
             (ModuleCat.{max (u + 1) r} Λ)) b).inv.app
-              (∐ fun i : Fin n ↦ moduleShriekConstant.{u, r, r} B X Λ (U i)) ≫
-          (homologyFunctor (Sheaf (SmallEtale.topology B X.obj X.property)
+              (∐ fun i : Fin n ↦ AlgebraicGeometry.moduleShriekConstant.{u, r, r} B X Λ (U i)) ≫
+          (homologyFunctor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
             (ModuleCat.{max (u + 1) r} Λ)) b).map f) := by
   obtain ⟨n, U, hU, f, hf⟩ := exists_shriekConstant_cover_of_isConstructible_homology B Λ X K b
-    ((isConstructibleModuleEtaleSheaf_iff B X Λ _).mp hK)
+    ((AlgebraicGeometry.isConstructibleModuleEtaleSheaf_iff B X Λ _).mp hK)
   exact ⟨n, U, hU, f, epi_comp' inferInstance hf⟩
 
 end Stacks.EtaleCohomology

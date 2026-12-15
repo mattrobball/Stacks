@@ -111,7 +111,7 @@ universe u
 /-- The objectwise cokernel of a natural transformation `τ : F ⟶ G` of functors into an
 abelian category, `X ↦ coker (τ_X)`. -/
 @[reducible, simps]
-def CategoryTheory.NatTrans.cokernelFunctor {J C : Type*} [Category J] [Category C]
+def _root_.Stacks.CategoryTheory.NatTrans.cokernelFunctor {J C : Type*} [Category J] [Category C]
     [Abelian C] {F G : J ⥤ C} (τ : F ⟶ G) : J ⥤ C where
   obj X := Limits.cokernel (τ.app X)
   map {X Y} f := cokernel.desc _ (G.map f ≫ cokernel.π (τ.app Y))
@@ -126,19 +126,19 @@ variable {J C : Type*} [Category J] [Category C] [Preadditive C] {F G : J ⥤ C}
 
 /-- `biprod.inl_desc` for a biproduct of functors, evaluated at an object. -/
 @[reassoc (attr := simp)]
-lemma CategoryTheory.Limits.biprod.inl_desc_app {H : J ⥤ C} (f : F ⟶ H) (g : G ⟶ H) :
+lemma _root_.Stacks.CategoryTheory.Limits.biprod.inl_desc_app {H : J ⥤ C} (f : F ⟶ H) (g : G ⟶ H) :
     (biprod.inl : F ⟶ F ⊞ G).app X ≫ (biprod.desc f g).app X = f.app X :=
   (NatTrans.comp_app _ _ X).symm.trans (by rw [biprod.inl_desc])
 
 /-- `biprod.inr_desc` for a biproduct of functors, evaluated at an object. -/
 @[reassoc (attr := simp)]
-lemma CategoryTheory.Limits.biprod.inr_desc_app {H : J ⥤ C} (f : F ⟶ H) (g : G ⟶ H) :
+lemma _root_.Stacks.CategoryTheory.Limits.biprod.inr_desc_app {H : J ⥤ C} (f : F ⟶ H) (g : G ⟶ H) :
     (biprod.inr : G ⟶ F ⊞ G).app X ≫ (biprod.desc f g).app X = g.app X :=
   (NatTrans.comp_app _ _ X).symm.trans (by rw [biprod.inr_desc])
 
 /-- Two morphisms out of a biproduct of functors evaluated at an object agree as soon as they
 agree on both summands. -/
-lemma CategoryTheory.Limits.biprod.app_hom_ext {Z : C} {f g : (F ⊞ G).obj X ⟶ Z}
+lemma _root_.Stacks.CategoryTheory.Limits.biprod.app_hom_ext {Z : C} {f g : (F ⊞ G).obj X ⟶ Z}
     (h₁ : (biprod.inl : F ⟶ F ⊞ G).app X ≫ f = (biprod.inl : F ⟶ F ⊞ G).app X ≫ g)
     (h₂ : (biprod.inr : G ⟶ F ⊞ G).app X ≫ f = (biprod.inr : G ⟶ F ⊞ G).app X ≫ g) :
     f = g := by
@@ -147,7 +147,7 @@ lemma CategoryTheory.Limits.biprod.app_hom_ext {Z : C} {f g : (F ⊞ G).obj X �
     Preadditive.add_comp, Category.assoc, Category.assoc, Category.assoc, Category.assoc, h₁, h₂]
 
 /-- `biprod.desc_eq` for a biproduct of functors, evaluated at an object. -/
-lemma CategoryTheory.Limits.biprod.desc_app {H : J ⥤ C} (f : F ⟶ H) (g : G ⟶ H) :
+lemma _root_.Stacks.CategoryTheory.Limits.biprod.desc_app {H : J ⥤ C} (f : F ⟶ H) (g : G ⟶ H) :
     (biprod.desc f g).app X = (biprod.fst : F ⊞ G ⟶ F).app X ≫ f.app X +
       (biprod.snd : F ⊞ G ⟶ G).app X ≫ g.app X := by
   rw [biprod.desc_eq, NatTrans.app_add, NatTrans.comp_app, NatTrans.comp_app]
@@ -160,7 +160,7 @@ variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T]
 
 /-- The lax monoidal structure of restriction of scalars along a ring map equal to the identity
 is the identity, under the identification `ModuleCat.restrictScalarsId'`. -/
-lemma restrictScalarsId'_inv_tensorHom_comp_μ (f : R →+* R) (hf : f = RingHom.id R)
+lemma _root_.Stacks.ModuleCat.restrictScalarsId'_inv_tensorHom_comp_μ (f : R →+* R) (hf : f = RingHom.id R)
     (M N : ModuleCat.{u} R) :
     ((restrictScalarsId' f hf).inv.app M ⊗ₘ (restrictScalarsId' f hf).inv.app N) ≫
       Functor.LaxMonoidal.μ (restrictScalars f) M N =
@@ -171,7 +171,7 @@ lemma restrictScalarsId'_inv_tensorHom_comp_μ (f : R →+* R) (hf : f = RingHom
 /-- The lax monoidal structure of restriction of scalars along a composite of ring maps is the
 composite of the lax monoidal structures, under the identification
 `ModuleCat.restrictScalarsComp'`. -/
-lemma restrictScalarsComp'_inv_tensorHom_comp_μ (f : R →+* S) (g : S →+* T) (gf : R →+* T)
+lemma _root_.Stacks.ModuleCat.restrictScalarsComp'_inv_tensorHom_comp_μ (f : R →+* S) (g : S →+* T) (gf : R →+* T)
     (hgf : gf = g.comp f) (M N : ModuleCat.{u} T) :
     ((restrictScalarsComp' f g gf hgf).inv.app M ⊗ₘ (restrictScalarsComp' f g gf hgf).inv.app N) ≫
       Functor.LaxMonoidal.μ (restrictScalars gf) M N =
@@ -188,7 +188,7 @@ lemma restrictScalarsComp'_inv_tensorHom_comp_μ (f : R →+* S) (g : S →+* T)
       (restrictScalars_μ_tmul g M N m n)).symm
 
 /-- The lax monoidal structure of restriction of scalars commutes with the braidings. -/
-lemma braiding_hom_comp_μ (f : R →+* S) (M N : ModuleCat.{u} S) :
+lemma _root_.Stacks.ModuleCat.braiding_hom_comp_μ (f : R →+* S) (M N : ModuleCat.{u} S) :
     (β_ ((restrictScalars f).obj M) ((restrictScalars f).obj N)).hom ≫
         Functor.LaxMonoidal.μ (restrictScalars f) N M =
       Functor.LaxMonoidal.μ (restrictScalars f) M N ≫ (restrictScalars f).map (β_ M N).hom := by
@@ -200,7 +200,7 @@ namespace exteriorPower
 
 /-- The `R`-linear comparison `⋀ⁿ_R (f^* N) ⟶ f^* ⋀ⁿ_S N`, `m₁ ∧ ⋯ ∧ mₙ ↦ m₁ ∧ ⋯ ∧ mₙ`, for a
 ring map `f : R →+* S` and an `S`-module `N`. -/
-def restrictScalarsMap (f : R →+* S) (N : ModuleCat.{u} S) (n : ℕ) :
+def _root_.Stacks.ModuleCat.exteriorPower.restrictScalarsMap (f : R →+* S) (N : ModuleCat.{u} S) (n : ℕ) :
     (functor R n).obj ((restrictScalars f).obj N) ⟶ (restrictScalars f).obj ((functor S n).obj N) :=
   desc
     { toFun v := _root_.exteriorPower.ιMulti S n (M := N) v
@@ -211,81 +211,81 @@ def restrictScalarsMap (f : R →+* S) (N : ModuleCat.{u} S) (n : ℕ) :
         (_root_.exteriorPower.ιMulti S n (M := N)).map_eq_zero_of_eq v h hij }
 
 /-- The comparison `⋀ⁿ_R (f^* N) ⟶ f^* ⋀ⁿ_S N` on wedges. -/
-lemma restrictScalarsMap_mk (f : R →+* S) (N : ModuleCat.{u} S) (n : ℕ)
+lemma _root_.Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk (f : R →+* S) (N : ModuleCat.{u} S) (n : ℕ)
     (v : Fin n → (restrictScalars f).obj N) :
-    (restrictScalarsMap f N n).hom (mk v) = mk (M := N) v :=
+    (Stacks.ModuleCat.exteriorPower.restrictScalarsMap f N n).hom (mk v) = mk (M := N) v :=
   desc_mk _ v
 
 /-- The comparison `⋀ⁿ_R (f^* N) ⟶ f^* ⋀ⁿ_S N` is natural in `N`. -/
 @[reassoc]
-lemma map_comp_restrictScalarsMap (f : R →+* S) {N N' : ModuleCat.{u} S} (g : N ⟶ N') (n : ℕ) :
-    (functor R n).map ((restrictScalars f).map g) ≫ restrictScalarsMap f N' n =
-      restrictScalarsMap f N n ≫ (restrictScalars f).map ((functor S n).map g) := by
+lemma _root_.Stacks.ModuleCat.exteriorPower.map_comp_restrictScalarsMap (f : R →+* S) {N N' : ModuleCat.{u} S} (g : N ⟶ N') (n : ℕ) :
+    (functor R n).map ((restrictScalars f).map g) ≫ Stacks.ModuleCat.exteriorPower.restrictScalarsMap f N' n =
+      Stacks.ModuleCat.exteriorPower.restrictScalarsMap f N n ≫ (restrictScalars f).map ((functor S n).map g) := by
   refine hom_ext (AlternatingMap.ext fun v => ?_)
-  exact (congrArg (restrictScalarsMap f N' n).hom (map_mk ((restrictScalars f).map g) v)).trans
-    ((restrictScalarsMap_mk f N' n _).trans ((map_mk g v).symm.trans
-      (congrArg (map g n).hom (restrictScalarsMap_mk f N n v)).symm))
+  exact (congrArg (Stacks.ModuleCat.exteriorPower.restrictScalarsMap f N' n).hom (map_mk ((restrictScalars f).map g) v)).trans
+    ((Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk f N' n _).trans ((map_mk g v).symm.trans
+      (congrArg (map g n).hom (Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk f N n v)).symm))
 
 /-- The comparison for a ring map equal to the identity is the identity, under the identification
 `ModuleCat.restrictScalarsId'`. -/
-lemma map_restrictScalarsId'_inv_comp_restrictScalarsMap (f : R →+* R) (hf : f = RingHom.id R)
+lemma _root_.Stacks.ModuleCat.exteriorPower.map_restrictScalarsId'_inv_comp_restrictScalarsMap (f : R →+* R) (hf : f = RingHom.id R)
     (N : ModuleCat.{u} R) (n : ℕ) :
-    (functor R n).map ((restrictScalarsId' f hf).inv.app N) ≫ restrictScalarsMap f N n =
+    (functor R n).map ((restrictScalarsId' f hf).inv.app N) ≫ Stacks.ModuleCat.exteriorPower.restrictScalarsMap f N n =
       (restrictScalarsId' f hf).inv.app ((functor R n).obj N) := by
   refine hom_ext (AlternatingMap.ext fun v => ?_)
-  exact (congrArg (restrictScalarsMap f N n).hom (map_mk _ v)).trans
-    (restrictScalarsMap_mk f N n _)
+  exact (congrArg (Stacks.ModuleCat.exteriorPower.restrictScalarsMap f N n).hom (map_mk _ v)).trans
+    (Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk f N n _)
 
 /-- The comparison for a composite of ring maps is the composite of the comparisons, under the
 identification `ModuleCat.restrictScalarsComp'`. -/
-lemma map_restrictScalarsComp'_inv_comp_restrictScalarsMap (f : R →+* S) (g : S →+* T)
+lemma _root_.Stacks.ModuleCat.exteriorPower.map_restrictScalarsComp'_inv_comp_restrictScalarsMap (f : R →+* S) (g : S →+* T)
     (gf : R →+* T) (hgf : gf = g.comp f) (N : ModuleCat.{u} T) (n : ℕ) :
-    (functor R n).map ((restrictScalarsComp' f g gf hgf).inv.app N) ≫ restrictScalarsMap gf N n =
-      restrictScalarsMap f ((restrictScalars g).obj N) n ≫
-        (restrictScalars f).map (restrictScalarsMap g N n) ≫
+    (functor R n).map ((restrictScalarsComp' f g gf hgf).inv.app N) ≫ Stacks.ModuleCat.exteriorPower.restrictScalarsMap gf N n =
+      Stacks.ModuleCat.exteriorPower.restrictScalarsMap f ((restrictScalars g).obj N) n ≫
+        (restrictScalars f).map (Stacks.ModuleCat.exteriorPower.restrictScalarsMap g N n) ≫
           (restrictScalarsComp' f g gf hgf).inv.app ((functor T n).obj N) := by
   refine hom_ext (AlternatingMap.ext fun v => ?_)
-  exact ((congrArg (restrictScalarsMap gf N n).hom (map_mk _ v)).trans
-    (restrictScalarsMap_mk gf N n _)).trans
-      ((congrArg (restrictScalarsMap g N n).hom
-        (restrictScalarsMap_mk f ((restrictScalars g).obj N) n v)).trans
-          (restrictScalarsMap_mk g N n v)).symm
+  exact ((congrArg (Stacks.ModuleCat.exteriorPower.restrictScalarsMap gf N n).hom (map_mk _ v)).trans
+    (Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk gf N n _)).trans
+      ((congrArg (Stacks.ModuleCat.exteriorPower.restrictScalarsMap g N n).hom
+        (Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk f ((restrictScalars g).obj N) n v)).trans
+          (Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk g N n v)).symm
 
 /-- The wedge product `M ⊗ M ⟶ ⋀² M`, `m ⊗ n ↦ m ∧ n`. -/
-def wedgeMul (M : ModuleCat.{u} R) : M ⊗ M ⟶ (functor R 2).obj M :=
+def _root_.Stacks.ModuleCat.exteriorPower.wedgeMul (M : ModuleCat.{u} R) : M ⊗ M ⟶ (functor R 2).obj M :=
   ofHom (Stacks.ExteriorSquare.wedgeLeft LinearMap.id)
 
 /-- The wedge product on pure tensors. -/
-lemma wedgeMul_tmul (M : ModuleCat.{u} R) (m n : M) :
-    (wedgeMul M).hom (m ⊗ₜ n) = _root_.exteriorPower.ιMulti R 2 ![m, n] :=
+lemma _root_.Stacks.ModuleCat.exteriorPower.wedgeMul_tmul (M : ModuleCat.{u} R) (m n : M) :
+    (Stacks.ModuleCat.exteriorPower.wedgeMul M).hom (m ⊗ₜ n) = _root_.exteriorPower.ιMulti R 2 ![m, n] :=
   Stacks.ExteriorSquare.wedgeLeft_tmul _ m n
 
 /-- The wedge product is natural. -/
 @[reassoc]
-lemma tensorHom_comp_wedgeMul {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    (f ⊗ₘ f) ≫ wedgeMul N = wedgeMul M ≫ (functor R 2).map f := by
+lemma _root_.Stacks.ModuleCat.exteriorPower.tensorHom_comp_wedgeMul {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+    (f ⊗ₘ f) ≫ Stacks.ModuleCat.exteriorPower.wedgeMul N = Stacks.ModuleCat.exteriorPower.wedgeMul M ≫ (functor R 2).map f := by
   refine MonoidalCategory.tensor_ext fun m n => ?_
-  change (wedgeMul N).hom (f.hom m ⊗ₜ f.hom n) =
-    _root_.exteriorPower.map 2 f.hom ((wedgeMul M).hom (m ⊗ₜ n))
-  rw [wedgeMul_tmul, wedgeMul_tmul, _root_.exteriorPower.map_apply_ιMulti]
+  change (Stacks.ModuleCat.exteriorPower.wedgeMul N).hom (f.hom m ⊗ₜ f.hom n) =
+    _root_.exteriorPower.map 2 f.hom ((Stacks.ModuleCat.exteriorPower.wedgeMul M).hom (m ⊗ₜ n))
+  rw [Stacks.ModuleCat.exteriorPower.wedgeMul_tmul, Stacks.ModuleCat.exteriorPower.wedgeMul_tmul, _root_.exteriorPower.map_apply_ιMulti]
   congr 1
   ext i
   fin_cases i <;> rfl
 
 /-- The wedge product commutes with restriction of scalars. -/
-lemma μ_comp_map_wedgeMul (f : R →+* S) (M : ModuleCat.{u} S) :
-    Functor.LaxMonoidal.μ (restrictScalars f) M M ≫ (restrictScalars f).map (wedgeMul M) =
-      wedgeMul ((restrictScalars f).obj M) ≫ restrictScalarsMap f M 2 := by
+lemma _root_.Stacks.ModuleCat.exteriorPower.μ_comp_map_wedgeMul (f : R →+* S) (M : ModuleCat.{u} S) :
+    Functor.LaxMonoidal.μ (restrictScalars f) M M ≫ (restrictScalars f).map (Stacks.ModuleCat.exteriorPower.wedgeMul M) =
+      Stacks.ModuleCat.exteriorPower.wedgeMul ((restrictScalars f).obj M) ≫ Stacks.ModuleCat.exteriorPower.restrictScalarsMap f M 2 := by
   refine MonoidalCategory.tensor_ext fun m n => ?_
-  change (wedgeMul M).hom ((Functor.LaxMonoidal.μ (restrictScalars f) M M).hom (m ⊗ₜ n)) =
-    (restrictScalarsMap f M 2).hom ((wedgeMul ((restrictScalars f).obj M)).hom (m ⊗ₜ n))
-  exact ((congrArg (wedgeMul M).hom (restrictScalars_μ_tmul f M M m n)).trans
-    (wedgeMul_tmul M m n)).trans ((congrArg (restrictScalarsMap f M 2).hom
-      (wedgeMul_tmul ((restrictScalars f).obj M) m n)).trans
-        (restrictScalarsMap_mk f M 2 ![m, n])).symm
+  change (Stacks.ModuleCat.exteriorPower.wedgeMul M).hom ((Functor.LaxMonoidal.μ (restrictScalars f) M M).hom (m ⊗ₜ n)) =
+    (Stacks.ModuleCat.exteriorPower.restrictScalarsMap f M 2).hom ((Stacks.ModuleCat.exteriorPower.wedgeMul ((restrictScalars f).obj M)).hom (m ⊗ₜ n))
+  exact ((congrArg (Stacks.ModuleCat.exteriorPower.wedgeMul M).hom (restrictScalars_μ_tmul f M M m n)).trans
+    (Stacks.ModuleCat.exteriorPower.wedgeMul_tmul M m n)).trans ((congrArg (Stacks.ModuleCat.exteriorPower.restrictScalarsMap f M 2).hom
+      (Stacks.ModuleCat.exteriorPower.wedgeMul_tmul ((restrictScalars f).obj M) m n)).trans
+        (Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk f M 2 ![m, n])).symm
 
 /-- For `n ≠ 0`, the `n`-th exterior power of the zero map is zero. -/
-lemma functor_map_zero {M N : ModuleCat.{u} R} {n : ℕ} (hn : n ≠ 0) :
+lemma _root_.Stacks.ModuleCat.exteriorPower.functor_map_zero {M N : ModuleCat.{u} R} {n : ℕ} (hn : n ≠ 0) :
     (functor R n).map (0 : M ⟶ N) = 0 := by
   refine hom_ext (AlternatingMap.ext fun v => ?_)
   change map 0 n (mk v) = 0
@@ -296,58 +296,58 @@ lemma functor_map_zero {M N : ModuleCat.{u} R} {n : ℕ} (hn : n ≠ 0) :
 end exteriorPower
 
 /-- For `f : M ⟶ N`, the map `M ⊗ M ⟶ coker (⋀² f)`, `m ⊗ m' ↦ [f m ∧ f m']`, vanishes. -/
-lemma whiskerLeft_comp_whiskerRight_comp_wedgeMul_comp_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    (𝟙 M ⊗ₘ f) ≫ (f ⊗ₘ 𝟙 N) ≫ exteriorPower.wedgeMul N ≫
+lemma _root_.Stacks.ModuleCat.whiskerLeft_comp_whiskerRight_comp_wedgeMul_comp_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+    (𝟙 M ⊗ₘ f) ≫ (f ⊗ₘ 𝟙 N) ≫ Stacks.ModuleCat.exteriorPower.wedgeMul N ≫
       cokernel.π ((exteriorPower.functor R 2).map f) = 0 := by
   rw [tensorHom_comp_tensorHom_assoc, Category.id_comp, Category.comp_id,
-    exteriorPower.tensorHom_comp_wedgeMul_assoc, cokernel.condition, comp_zero]
+    Stacks.ModuleCat.exteriorPower.tensorHom_comp_wedgeMul_assoc, cokernel.condition, comp_zero]
 
 /-- For `f : M ⟶ N`, the map `M ⊗ N ⟶ ⋀² (coker f)`, `m ⊗ n ↦ [f m] ∧ [n]`, vanishes. -/
-lemma whiskerRight_comp_wedgeMul_comp_map_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    (f ⊗ₘ 𝟙 N) ≫ exteriorPower.wedgeMul N ≫ (exteriorPower.functor R 2).map (cokernel.π f) = 0 := by
-  rw [← exteriorPower.tensorHom_comp_wedgeMul, tensorHom_comp_tensorHom_assoc, cokernel.condition,
+lemma _root_.Stacks.ModuleCat.whiskerRight_comp_wedgeMul_comp_map_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+    (f ⊗ₘ 𝟙 N) ≫ Stacks.ModuleCat.exteriorPower.wedgeMul N ≫ (exteriorPower.functor R 2).map (cokernel.π f) = 0 := by
+  rw [← Stacks.ModuleCat.exteriorPower.tensorHom_comp_wedgeMul, tensorHom_comp_tensorHom_assoc, cokernel.condition,
     MonoidalPreadditive.zero_tensor, zero_comp]
 
 /-- A morphism of modules and the projection onto its cokernel form an exact sequence. -/
-lemma exact_cokernel_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+lemma _root_.Stacks.ModuleCat.exact_cokernel_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
     Function.Exact f.hom (cokernel.π f).hom :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
     (ShortComplex.cokernelSequence_exact f)
 
 /-- The projection onto a cokernel of modules is surjective. -/
-lemma surjective_cokernel_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+lemma _root_.Stacks.ModuleCat.surjective_cokernel_π {M N : ModuleCat.{u} R} (f : M ⟶ N) :
     Function.Surjective (cokernel.π f).hom :=
   (ModuleCat.epi_iff_surjective _).1 inferInstance
 
 /-- Right exactness of `L ⊗ -`: `L ⊗ M ⟶ L ⊗ N ⟶ L ⊗ coker f` is exact. -/
-lemma exact_whiskerLeft_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+lemma _root_.Stacks.ModuleCat.exact_whiskerLeft_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
     (ShortComplex.mk (𝟙 L ⊗ₘ f) (𝟙 L ⊗ₘ cokernel.π f) (by
       rw [tensorHom_comp_tensorHom, Category.id_comp, cokernel.condition,
         MonoidalPreadditive.tensor_zero])).Exact :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).2
-    (lTensor_exact L (exact_cokernel_π f) (surjective_cokernel_π f))
+    (lTensor_exact L (Stacks.ModuleCat.exact_cokernel_π f) (Stacks.ModuleCat.surjective_cokernel_π f))
 
 /-- Right exactness of `L ⊗ -`: `L ⊗ N ⟶ L ⊗ coker f` is an epimorphism. -/
-lemma epi_whiskerLeft_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+lemma _root_.Stacks.ModuleCat.epi_whiskerLeft_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
     Epi (𝟙 L ⊗ₘ cokernel.π f) :=
-  (ModuleCat.epi_iff_surjective _).2 (LinearMap.lTensor_surjective L (surjective_cokernel_π f))
+  (ModuleCat.epi_iff_surjective _).2 (LinearMap.lTensor_surjective L (Stacks.ModuleCat.surjective_cokernel_π f))
 
 /-- Right exactness of `- ⊗ L`: `M ⊗ L ⟶ N ⊗ L ⟶ coker f ⊗ L` is exact. -/
-lemma exact_whiskerRight_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+lemma _root_.Stacks.ModuleCat.exact_whiskerRight_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
     (ShortComplex.mk (f ⊗ₘ 𝟙 L) (cokernel.π f ⊗ₘ 𝟙 L) (by
       rw [tensorHom_comp_tensorHom, Category.id_comp, cokernel.condition,
         MonoidalPreadditive.zero_tensor])).Exact :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).2
-    (rTensor_exact L (exact_cokernel_π f) (surjective_cokernel_π f))
+    (rTensor_exact L (Stacks.ModuleCat.exact_cokernel_π f) (Stacks.ModuleCat.surjective_cokernel_π f))
 
 /-- Right exactness of `- ⊗ L`: `N ⊗ L ⟶ coker f ⊗ L` is an epimorphism. -/
-lemma epi_whiskerRight_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+lemma _root_.Stacks.ModuleCat.epi_whiskerRight_cokernel (L : ModuleCat.{u} R) {M N : ModuleCat.{u} R} (f : M ⟶ N) :
     Epi (cokernel.π f ⊗ₘ 𝟙 L) :=
-  (ModuleCat.epi_iff_surjective _).2 (LinearMap.rTensor_surjective L (surjective_cokernel_π f))
+  (ModuleCat.epi_iff_surjective _).2 (LinearMap.rTensor_surjective L (Stacks.ModuleCat.surjective_cokernel_π f))
 
 /-- The adjoint of `S ⊗_R (M ⊗ N) ≅ (S ⊗_R M) ⊗ (S ⊗_R N) ⟶ M' ⊗ N'` is the tensor product of
 the adjoints followed by the lax monoidal structure of restriction of scalars. -/
-lemma homEquiv_δ_comp_tensorHom (f : R →+* S) {M N : ModuleCat.{u} R} {M' N' : ModuleCat.{u} S}
+lemma _root_.Stacks.ModuleCat.homEquiv_δ_comp_tensorHom (f : R →+* S) {M N : ModuleCat.{u} R} {M' N' : ModuleCat.{u} S}
     (a : (extendScalars f).obj M ⟶ M') (b : (extendScalars f).obj N ⟶ N') :
     (extendRestrictScalarsAdj f).homEquiv _ _
         (Functor.OplaxMonoidal.δ (extendScalars f) M N ≫ (a ⊗ₘ b)) =
@@ -360,55 +360,55 @@ lemma homEquiv_δ_comp_tensorHom (f : R →+* S) {M N : ModuleCat.{u} R} {M' N' 
 
 /-- The adjoint of `S ⊗_R ⋀ⁿ M ≅ ⋀ⁿ (S ⊗_R M) ⟶ ⋀ⁿ M'` is `⋀ⁿ` of the adjoint followed by the
 comparison `⋀ⁿ_R (f^* M') ⟶ f^* ⋀ⁿ_S M'`. -/
-lemma exteriorPower.homEquiv_extendScalarsIso_hom_comp (f : R →+* S) {M : ModuleCat.{u} R}
+lemma _root_.Stacks.ModuleCat.exteriorPower.homEquiv_extendScalarsIso_hom_comp (f : R →+* S) {M : ModuleCat.{u} R}
     {M' : ModuleCat.{u} S} (a : (extendScalars f).obj M ⟶ M') (n : ℕ) :
     (extendRestrictScalarsAdj f).homEquiv _ _
-        ((exteriorPower.extendScalarsIso f n).hom.app M ≫ (exteriorPower.functor S n).map a) =
+        ((Stacks.ModuleCat.exteriorPower.extendScalarsIso f n).hom.app M ≫ (exteriorPower.functor S n).map a) =
       (exteriorPower.functor R n).map ((extendRestrictScalarsAdj f).homEquiv _ _ a) ≫
-        exteriorPower.restrictScalarsMap f M' n := by
+        Stacks.ModuleCat.exteriorPower.restrictScalarsMap f M' n := by
   refine exteriorPower.hom_ext (AlternatingMap.ext fun v => ?_)
-  change (exteriorPower.map a n).hom (((exteriorPower.extendScalarsIso f n).hom.app M).hom
+  change (exteriorPower.map a n).hom (((Stacks.ModuleCat.exteriorPower.extendScalarsIso f n).hom.app M).hom
       ((1 : S) ⊗ₜ[R, f] _root_.exteriorPower.ιMulti R n v)) =
-    (exteriorPower.restrictScalarsMap f M' n).hom
+    (Stacks.ModuleCat.exteriorPower.restrictScalarsMap f M' n).hom
       ((exteriorPower.map ((extendRestrictScalarsAdj f).homEquiv M M' a) n).hom
         (exteriorPower.mk v))
-  rw [exteriorPower.extendScalarsIso_hom_app_tmul_ιMulti, one_smul, exteriorPower.map_mk]
-  exact (exteriorPower.map_mk a _).trans (exteriorPower.restrictScalarsMap_mk f M' n _).symm
+  rw [Stacks.ModuleCat.exteriorPower.extendScalarsIso_hom_app_tmul_ιMulti, one_smul, exteriorPower.map_mk]
+  exact (exteriorPower.map_mk a _).trans (Stacks.ModuleCat.exteriorPower.restrictScalarsMap_mk f M' n _).symm
 
 /-- The map `M ⊗ N ⟶ ⋀² N`, `m ⊗ n ↦ f m ∧ n`, is `Stacks.ExteriorSquare.wedgeLeft f`. -/
-lemma whiskerRight_comp_wedgeMul_hom {M N : ModuleCat.{u} R} (f : M ⟶ N) :
-    ((f ⊗ₘ 𝟙 N) ≫ exteriorPower.wedgeMul N).hom = Stacks.ExteriorSquare.wedgeLeft f.hom := by
+lemma _root_.Stacks.ModuleCat.whiskerRight_comp_wedgeMul_hom {M N : ModuleCat.{u} R} (f : M ⟶ N) :
+    ((f ⊗ₘ 𝟙 N) ≫ Stacks.ModuleCat.exteriorPower.wedgeMul N).hom = Stacks.ExteriorSquare.wedgeLeft f.hom := by
   refine TensorProduct.ext' fun m n => ?_
-  change (exteriorPower.wedgeMul N).hom (f.hom m ⊗ₜ n) = _
-  rw [exteriorPower.wedgeMul_tmul]
+  change (Stacks.ModuleCat.exteriorPower.wedgeMul N).hom (f.hom m ⊗ₜ n) = _
+  rw [Stacks.ModuleCat.exteriorPower.wedgeMul_tmul]
   exact (Stacks.ExteriorSquare.wedgeLeft_tmul f.hom m n).symm
 
 /-- **The cross term of the exterior square.** For a split monomorphism `f : M ⟶ N` with
 cokernel `C`, the sequence `0 → M ⊗ C → coker (⋀² f) → ⋀² C → 0`, whose maps are
 `m ⊗ [n] ↦ [f m ∧ n]` and the map induced by `⋀² (N → C)`, is short exact. The maps are
 given through the identities characterizing them. -/
-theorem exteriorPower.shortExact_cross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r : N ⟶ M)
-    (hr : f ≫ r = 𝟙 M) (c : M ⊗ cokernel f ⟶ cokernel ((functor R 2).map f))
-    (hc : (𝟙 M ⊗ₘ cokernel.π f) ≫ c = (f ⊗ₘ 𝟙 N) ≫ wedgeMul N ≫ cokernel.π ((functor R 2).map f))
-    (d : cokernel ((functor R 2).map f) ⟶ (functor R 2).obj (cokernel f))
-    (hd : cokernel.π ((functor R 2).map f) ≫ d = (functor R 2).map (cokernel.π f)) (w : c ≫ d = 0) :
+theorem _root_.Stacks.ModuleCat.exteriorPower.shortExact_cross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r : N ⟶ M)
+    (hr : f ≫ r = 𝟙 M) (c : M ⊗ cokernel f ⟶ cokernel ((_root_.ModuleCat.exteriorPower.functor R 2).map f))
+    (hc : (𝟙 M ⊗ₘ cokernel.π f) ≫ c = (f ⊗ₘ 𝟙 N) ≫ Stacks.ModuleCat.exteriorPower.wedgeMul N ≫ cokernel.π ((_root_.ModuleCat.exteriorPower.functor R 2).map f))
+    (d : cokernel ((_root_.ModuleCat.exteriorPower.functor R 2).map f) ⟶ (_root_.ModuleCat.exteriorPower.functor R 2).obj (cokernel f))
+    (hd : cokernel.π ((_root_.ModuleCat.exteriorPower.functor R 2).map f) ≫ d = (_root_.ModuleCat.exteriorPower.functor R 2).map (cokernel.π f)) (w : c ≫ d = 0) :
     (ShortComplex.mk c d w).ShortExact := by
-  have hπ := surjective_cokernel_π f
+  have hπ := Stacks.ModuleCat.surjective_cokernel_π f
   have hvu : (cokernel.π f).hom ∘ₗ f.hom = 0 := congrArg Hom.hom (cokernel.condition f)
   have hrr : ∃ r' : N →ₗ[R] M, r' ∘ₗ f.hom = LinearMap.id := ⟨r.hom, congrArg Hom.hom hr⟩
   have hc' : ∀ t : M ⊗[R] N, c.hom ((LinearMap.lTensor M (cokernel.π f).hom) t) =
-      (cokernel.π ((functor R 2).map f)).hom (Stacks.ExteriorSquare.wedgeLeft f.hom t) := by
+      (cokernel.π ((_root_.ModuleCat.exteriorPower.functor R 2).map f)).hom (Stacks.ExteriorSquare.wedgeLeft f.hom t) := by
     intro t
-    rw [← whiskerRight_comp_wedgeMul_hom]
+    rw [← Stacks.ModuleCat.whiskerRight_comp_wedgeMul_hom]
     exact congrArg (fun g => g.hom t) hc
   apply ModuleCat.shortComplex_shortExact
   · intro x
     constructor
     · intro hx
-      obtain ⟨z, rfl⟩ := surjective_cokernel_π _ x
+      obtain ⟨z, rfl⟩ := Stacks.ModuleCat.surjective_cokernel_π _ x
       have hz : (z : ⋀[R]^2 N) ∈ LinearMap.ker (_root_.exteriorPower.map 2 (cokernel.π f).hom) := by
         exact (congrArg (fun g => g.hom z) hd).symm.trans hx
-      rw [Stacks.ExteriorSquare.ker_map_eq_filtration (exact_cokernel_π f) hπ] at hz
+      rw [Stacks.ExteriorSquare.ker_map_eq_filtration (Stacks.ModuleCat.exact_cokernel_π f) hπ] at hz
       obtain ⟨t, rfl⟩ := hz
       exact ⟨_, hc' t⟩
     · rintro ⟨y, rfl⟩
@@ -419,7 +419,7 @@ theorem exteriorPower.shortExact_cross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r 
     obtain ⟨t, ht⟩ := LinearMap.lTensor_surjective M hπ (t₁ - t₂)
     rw [← ht] at h ⊢
     rw [hc'] at h
-    obtain ⟨y, hy⟩ := (exact_cokernel_π ((functor R 2).map f) _).1 h
+    obtain ⟨y, hy⟩ := (Stacks.ModuleCat.exact_cokernel_π ((_root_.ModuleCat.exteriorPower.functor R 2).map f) _).1 h
     have h₁ := Stacks.ExteriorSquare.filtrationToTensor_apply_wedgeLeft hrr hvu t
     have h₂ : Stacks.ExteriorSquare.filtrationToTensor f.hom (cokernel.π f).hom hrr hvu
         (Stacks.ExteriorSquare.toFiltration f.hom y) = 0 :=
@@ -430,14 +430,14 @@ theorem exteriorPower.shortExact_cross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r 
     exact h₁.symm.trans (h₃ ▸ h₂)
   · intro y
     obtain ⟨z, rfl⟩ := _root_.exteriorPower.map_surjective (n := 2) hπ y
-    exact ⟨(cokernel.π ((functor R 2).map f)).hom z, congrArg (fun g => g.hom z) hd⟩
+    exact ⟨(cokernel.π ((_root_.ModuleCat.exteriorPower.functor R 2).map f)).hom z, congrArg (fun g => g.hom z) hd⟩
 
 /-- **The cross terms of the tensor square.** For a split monomorphism `f : M ⟶ N` with cokernel
 `C` and a biproduct `B` of `M ⊗ C` and `C ⊗ M` (given by `i₁, i₂, p₁, p₂` with
 `p₁ ≫ i₁ + p₂ ≫ i₂ = 𝟙`), the sequence `0 → B → coker (f ⊗ f) → C ⊗ C → 0`, whose maps are
 `m ⊗ [n] ↦ [f m ⊗ n]`, `[n] ⊗ m ↦ [n ⊗ f m]` and the map induced by `(N → C) ⊗ (N → C)`, is
 short exact. The maps are given through the identities characterizing them. -/
-theorem shortExact_tensorCross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r : N ⟶ M)
+theorem _root_.Stacks.ModuleCat.shortExact_tensorCross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r : N ⟶ M)
     (hr : f ≫ r = 𝟙 M) {B : ModuleCat.{u} R} (i₁ : M ⊗ cokernel f ⟶ B)
     (i₂ : cokernel f ⊗ M ⟶ B) (p₁ : B ⟶ M ⊗ cokernel f) (p₂ : B ⟶ cokernel f ⊗ M)
     (htot : p₁ ≫ i₁ + p₂ ≫ i₂ = 𝟙 B) (c : B ⟶ cokernel (f ⊗ₘ f))
@@ -446,10 +446,10 @@ theorem shortExact_tensorCross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r : N ⟶ 
     (d : cokernel (f ⊗ₘ f) ⟶ cokernel f ⊗ cokernel f)
     (hd : cokernel.π (f ⊗ₘ f) ≫ d = cokernel.π f ⊗ₘ cokernel.π f) (w : c ≫ d = 0) :
     (ShortComplex.mk c d w).ShortExact := by
-  have hex := exact_cokernel_π f
-  have hπ := surjective_cokernel_π f
-  have : Epi (𝟙 M ⊗ₘ cokernel.π f) := epi_whiskerLeft_cokernel M f
-  have : Epi (cokernel.π f ⊗ₘ 𝟙 M) := epi_whiskerRight_cokernel M f
+  have hex := Stacks.ModuleCat.exact_cokernel_π f
+  have hπ := Stacks.ModuleCat.surjective_cokernel_π f
+  have : Epi (𝟙 M ⊗ₘ cokernel.π f) := Stacks.ModuleCat.epi_whiskerLeft_cokernel M f
+  have : Epi (cokernel.π f ⊗ₘ 𝟙 M) := Stacks.ModuleCat.epi_whiskerRight_cokernel M f
   let ρ : cokernel (f ⊗ₘ f) ⟶ B := cokernel.desc _ ((r ⊗ₘ cokernel.π f) ≫ i₁ +
     (cokernel.π f ⊗ₘ r) ≫ i₂) (by
       rw [Preadditive.comp_add, tensorHom_comp_tensorHom_assoc, tensorHom_comp_tensorHom_assoc,
@@ -470,7 +470,7 @@ theorem shortExact_tensorCross {M N : ModuleCat.{u} R} (f : M ⟶ N) (r : N ⟶ 
   · intro x
     constructor
     · intro hx
-      obtain ⟨z, rfl⟩ := surjective_cokernel_π _ x
+      obtain ⟨z, rfl⟩ := Stacks.ModuleCat.surjective_cokernel_π _ x
       have hz : z ∈ LinearMap.ker (TensorProduct.map (cokernel.π f).hom (cokernel.π f).hom) := by
         rw [LinearMap.mem_ker]
         exact (congrArg (fun g => g.hom z) hd).symm.trans hx
@@ -510,7 +510,7 @@ abbrev right : SemilinearArrowFunctor.{u} := eval 1
 
 /-- The arrow itself, as a morphism `left ⟶ right` of semilinear functors. -/
 def leftToRight : left.{u} ⟶ right.{u} where
-  app _ := ComposableArrows.evaluationHom
+  app _ := CategoryTheory.ComposableArrows.evaluationHom
   comm _ := rfl
 
 variable {Φ Ψ Θ : SemilinearArrowFunctor.{u}}
@@ -528,7 +528,7 @@ lemma comm_app (α : Φ ⟶ Ψ) {A B : CommRingCat.{u}} (φ : A ⟶ B)
 objectwise; its semilinear structure is induced by that of `Ψ`, restriction of scalars being
 exact. -/
 abbrev cokernel (α : Φ ⟶ Ψ) : SemilinearArrowFunctor.{u} where
-  obj A := NatTrans.cokernelFunctor (α.app A)
+  obj A := CategoryTheory.NatTrans.cokernelFunctor (α.app A)
   map {A B} φ :=
     { app Y := Limits.cokernel.desc _ ((Ψ.map φ).app Y ≫
           (ModuleCat.restrictScalars φ.hom).map (Limits.cokernel.π ((α.app B).app Y))) (by
@@ -536,19 +536,19 @@ abbrev cokernel (α : Φ ⟶ Ψ) : SemilinearArrowFunctor.{u} where
           Limits.cokernel.condition, Functor.map_zero, comp_zero])
       naturality Y Y' g := by
         refine coequalizer.hom_ext ?_
-        simp only [Functor.comp_obj, Functor.comp_map, NatTrans.cokernelFunctor_obj,
+        simp only [Functor.comp_obj, Functor.comp_map, CategoryTheory.NatTrans.cokernelFunctor_obj,
           cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc]
         rw [← Functor.map_comp, cokernel.π_desc, Functor.map_comp]
         exact (Ψ.map φ).naturality_assoc g _ }
   map_id A Y := by
     refine coequalizer.hom_ext ?_
-    simp only [NatTrans.cokernelFunctor_obj, Functor.comp_obj, cokernel.π_desc_assoc,
+    simp only [CategoryTheory.NatTrans.cokernelFunctor_obj, Functor.comp_obj, cokernel.π_desc_assoc,
       Category.assoc, cokernel.π_desc]
     rw [reassoc_of% (Ψ.map_id A Y)]
     exact ((ModuleCat.restrictScalarsId' _ rfl).inv.naturality _).symm
   map_comp φ ψ Z := by
     apply coequalizer.hom_ext
-    simp only [NatTrans.cokernelFunctor_obj, Functor.comp_obj, cokernel.π_desc_assoc,
+    simp only [CategoryTheory.NatTrans.cokernelFunctor_obj, Functor.comp_obj, cokernel.π_desc_assoc,
       Category.assoc, cokernel.π_desc]
     rw [reassoc_of% (Ψ.map_comp φ ψ Z), ← Functor.map_comp_assoc, cokernel.π_desc,
       Functor.map_comp]
@@ -714,8 +714,8 @@ def biprodDesc (f : Φ ⟶ Θ) (g : Ψ ⟶ Θ) : biprod Φ Ψ ⟶ Θ where
     have h₂ := comm_app g φ Y
     simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
       NatTrans.app_add, Preadditive.add_comp, Category.assoc]
-    rw [← Functor.map_comp, ← Functor.map_comp, biprod.inl_desc_app, biprod.inr_desc_app, ← h₁,
-      ← h₂, biprod.desc_app, Preadditive.add_comp, Category.assoc, Category.assoc]
+    rw [← Functor.map_comp, ← Functor.map_comp, CategoryTheory.Limits.biprod.inl_desc_app, CategoryTheory.Limits.biprod.inr_desc_app, ← h₁,
+      ← h₂, CategoryTheory.Limits.biprod.desc_app, Preadditive.add_comp, Category.assoc, Category.assoc]
 
 /-- The braiding `Φ ⊗ Ψ ⟶ Ψ ⊗ Φ`. -/
 def tensorBraiding (Φ Ψ : SemilinearArrowFunctor.{u}) : tensor Φ Ψ ⟶ tensor Ψ Φ where
@@ -837,7 +837,7 @@ lemma tensorHom_comp {Φ' Ψ' Φ'' Ψ'' : SemilinearArrowFunctor.{u}} (α : Φ �
 abbrev coker : SemilinearArrowFunctor.{u} := cokernel leftToRight
 
 /-- The cokernel of arrows over `A` is `CategoryTheory.ComposableArrows.cokernelFunctor`. -/
-lemma coker_obj (A : CommRingCat.{u}) : coker.obj A = ComposableArrows.cokernelFunctor := rfl
+lemma coker_obj (A : CommRingCat.{u}) : coker.obj A = CategoryTheory.ComposableArrows.cokernelFunctor := rfl
 
 /-- The projection `X₁ ⟶ coker X` of the target onto the cokernel. -/
 abbrev rightToCoker : right.{u} ⟶ coker := cokernelπ leftToRight
@@ -1004,10 +1004,10 @@ lemma crossSumToRelTensorSquare_comp_relTensorSquareToCoker_app (A : CommRingCat
     crossSumToRelTensorSquare.app A ≫ relTensorSquareToCoker.app A = 0 := by
   refine NatTrans.ext (funext fun X => ?_)
   rw [NatTrans.comp_app, NatTrans.app_zero]
-  refine biprod.app_hom_ext X ?_ ?_
+  refine CategoryTheory.Limits.biprod.app_hom_ext X ?_ ?_
   · have : Epi (((tensorHom (𝟙 left) rightToCoker).app A).app X) :=
       ModuleCat.epi_whiskerLeft_cokernel X.left X.hom
-    rw [comp_zero, crossSumToRelTensorSquare, biprodDesc, biprod.inl_desc_app_assoc,
+    rw [comp_zero, crossSumToRelTensorSquare, biprodDesc, CategoryTheory.Limits.biprod.inl_desc_app_assoc,
       ← cancel_epi (((tensorHom (𝟙 left) rightToCoker).app A).app X), comp_zero,
       tensorHom_app_comp_crossToRelTensorSquare_app_assoc, ← NatTrans.comp_app, ← comp_app,
       Category.assoc, relTensorSquareToCoker, cokernelπ_comp_cokernelDesc]
@@ -1015,7 +1015,7 @@ lemma crossSumToRelTensorSquare_comp_relTensorSquareToCoker_app (A : CommRingCat
     rw [tensorHom_comp_tensorHom, Limits.cokernel.condition, MonoidalPreadditive.zero_tensor]
   · have : Epi (((tensorHom rightToCoker (𝟙 left)).app A).app X) :=
       ModuleCat.epi_whiskerRight_cokernel X.left X.hom
-    rw [comp_zero, crossSumToRelTensorSquare, biprodDesc, biprod.inr_desc_app_assoc,
+    rw [comp_zero, crossSumToRelTensorSquare, biprodDesc, CategoryTheory.Limits.biprod.inr_desc_app_assoc,
       ← cancel_epi (((tensorHom rightToCoker (𝟙 left)).app A).app X), comp_zero,
       tensorHom_app_comp_crossRevToRelTensorSquare_app_assoc, ← NatTrans.comp_app, ← comp_app,
       Category.assoc, relTensorSquareToCoker, cokernelπ_comp_cokernelDesc]
@@ -1041,7 +1041,7 @@ theorem shortExact_exteriorSquare (A : CommRingCat.{u})
     (ShortComplex.mk (((exteriorPowerMap 2 leftToRight).app A).app P)
       (((cokernelπ (exteriorPowerMap 2 leftToRight)).app A).app P)
       (NatTrans.congr_app (comp_cokernelπ_app _ A) P)).ShortExact := by
-  have := ComposableArrows.isSplitMono_hom P
+  have := CategoryTheory.ComposableArrows.isSplitMono_hom P
   refine shortExact_cokernelπ _ A P ?_
   exact (IsSplitMono.mk' ⟨(ModuleCat.exteriorPower.functor A 2).map (retraction P.hom), by
     change (ModuleCat.exteriorPower.functor A 2).map P.hom ≫
@@ -1055,7 +1055,7 @@ theorem shortExact_tensorSquare (A : CommRingCat.{u})
     (ShortComplex.mk (((tensorHom leftToRight leftToRight).app A).app P)
       (((cokernelπ (tensorHom leftToRight leftToRight)).app A).app P)
       (NatTrans.congr_app (comp_cokernelπ_app _ A) P)).ShortExact := by
-  have := ComposableArrows.isSplitMono_hom P
+  have := CategoryTheory.ComposableArrows.isSplitMono_hom P
   refine shortExact_cokernelπ _ A P ?_
   exact (IsSplitMono.mk' ⟨retraction P.hom ⊗ₘ retraction P.hom, by
     change (P.hom ⊗ₘ P.hom) ≫ (retraction P.hom ⊗ₘ retraction P.hom) = _
@@ -1068,7 +1068,7 @@ theorem shortExact_relExteriorSquare (A : CommRingCat.{u})
       ((relExteriorSquareToCoker.app A).app P)
       (NatTrans.congr_app (crossToRelExteriorSquare_comp_relExteriorSquareToCoker_app A)
         P)).ShortExact := by
-  have := ComposableArrows.isSplitMono_hom P
+  have := CategoryTheory.ComposableArrows.isSplitMono_hom P
   refine ModuleCat.exteriorPower.shortExact_cross P.hom (retraction P.hom) (IsSplitMono.id _) _
     ?_ _ ?_ _
   · exact tensorHom_app_comp_crossToRelExteriorSquare_app A P
@@ -1082,7 +1082,7 @@ theorem shortExact_relTensorSquare (A : CommRingCat.{u})
       ((relTensorSquareToCoker.app A).app P)
       (NatTrans.congr_app (crossSumToRelTensorSquare_comp_relTensorSquareToCoker_app A)
         P)).ShortExact := by
-  have := ComposableArrows.isSplitMono_hom P
+  have := CategoryTheory.ComposableArrows.isSplitMono_hom P
   refine ModuleCat.shortExact_tensorCross P.hom (retraction P.hom) (IsSplitMono.id _)
     ((biprod.inl : cross.obj A ⟶ cross.obj A ⊞ crossRev.obj A).app P)
     ((biprod.inr : crossRev.obj A ⟶ cross.obj A ⊞ crossRev.obj A).app P)
@@ -1090,9 +1090,9 @@ theorem shortExact_relTensorSquare (A : CommRingCat.{u})
     ((biprod.snd : cross.obj A ⊞ crossRev.obj A ⟶ crossRev.obj A).app P) ?_ _ ?_ ?_ _ ?_ _
   · exact biprod_total_app _ _ P
   · exact (congrArg (fun t => ((tensorHom (𝟙 left) rightToCoker).app A).app P ≫ t)
-      (biprod.inl_desc_app P _ _)).trans (tensorHom_app_comp_crossToRelTensorSquare_app A P)
+      (CategoryTheory.Limits.biprod.inl_desc_app P _ _)).trans (tensorHom_app_comp_crossToRelTensorSquare_app A P)
   · exact (congrArg (fun t => ((tensorHom rightToCoker (𝟙 left)).app A).app P ≫ t)
-      (biprod.inr_desc_app P _ _)).trans (tensorHom_app_comp_crossRevToRelTensorSquare_app A P)
+      (CategoryTheory.Limits.biprod.inr_desc_app P _ _)).trans (tensorHom_app_comp_crossRevToRelTensorSquare_app A P)
   · exact app_comp_app_eq cokernelπ_comp_relTensorSquareToCoker A P
 
 

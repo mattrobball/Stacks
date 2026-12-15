@@ -142,13 +142,15 @@ nonempty open `|W| ⊆ |W'|`.
 * [Stacks Project, Tag 0EQ7](https://stacks.math.columbia.edu/tag/0EQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Order
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Order
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -366,7 +368,7 @@ theorem locallyFinite_primeDivisorCoefficients_of_isOpenImmersion
     (hAdec : IsDecentSpace D.site D.base D.base_mem A)
     {m : A ⟶ C} (hmopen : IsOpenImmersion D.site D.base D.base_mem m)
     (hN : HasEtaleLocalProperty D.site D.base D.base_mem C
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hCirr : IrreducibleSpace (points D.site D.base D.base_mem C))
     (hAne : Nonempty (points D.site D.base D.base_mem A))
     (coeff : PrimeDivisor D.site D.base D.base_mem C → ℤ)
@@ -572,11 +574,11 @@ theorem exists_isPrincipalDivisorCycle_closureImage (k : ℤ)
   have hWd : IsDecentSpace D.site D.base D.base_mem W.subspace.toFunctor := hWint.isDecentSpace
   have hN' : HasEtaleLocalProperty D.site D.base D.base_mem
       (closureSubspace D sX hX j W).subspace.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D
       ((closureSubspace D sX hX j W).subspace.ι ≫ sX) hW'good
   have hN : HasEtaleLocalProperty D.site D.base D.base_mem W.subspace.toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D (W.subspace.ι ≫ sU) hWg
   -- the canonical embeddings of Stacks 0ENK on `W` and on `W'`
   let EW := genericFractionEmbedding D.site D.base D.base_mem hWg.1 hWd hWint hN
@@ -762,3 +764,4 @@ end Localization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

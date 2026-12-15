@@ -101,7 +101,7 @@ universe u
 
 namespace Stacks.RingedSpace
 
-open RingedSpaceModuleAdjunction PresheafOfModules CategoryTheory.Sheaf
+open RingedSpaceModuleAdjunction _root_.PresheafOfModules _root_.CategoryTheory.Sheaf
 
 section
 
@@ -149,7 +149,7 @@ lemma tensorSheafUnitRightIso_naturality
               (A', _root_.SheafOfModules.unit (structureRingSheaf X))) ≫
         (tensorSheafUnitRightIso X A').hom =
       (tensorSheafUnitRightIso X A).hom ≫ u := by
-  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (tensorObj_hom_ext fun U x r ↦ ?_)
+  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext fun U x r ↦ ?_)
   have l1 := tensorSheaf_map_unit_tmul X u
     (𝟙 (_root_.SheafOfModules.unit (structureRingSheaf X))) U x r
   have l2 := tensorSheafUnitRightIso_hom_tensorSheafUnit_tmul X A' U (u.val.app U x) r
@@ -170,7 +170,7 @@ lemma tensorSheafUnitLeftIso_naturality
               (_root_.SheafOfModules.unit (structureRingSheaf X), A')) ≫
         (tensorSheafUnitLeftIso X A').hom =
       (tensorSheafUnitLeftIso X A).hom ≫ u := by
-  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (tensorObj_hom_ext fun U r x ↦ ?_)
+  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext fun U r x ↦ ?_)
   have l1 := tensorSheaf_map_unit_tmul X
     (𝟙 (_root_.SheafOfModules.unit (structureRingSheaf X))) u U r x
   have l2 := tensorSheafUnitLeftIso_hom_tensorSheafUnit_tmul X A' U r (u.val.app U x)
@@ -248,7 +248,7 @@ lemma comparisonTranspose_rightUnitor (A : _root_.SheafOfModules.{u} (structureR
                     _root_.SheafOfModules.unit (structureRingSheaf X))) ≫
             (tensorSheafUnitRightIso X ((pullbackFunctor f).obj A)).hom) =
       (tensorSheafUnitRightIso Y A).hom ≫ (pullbackAdjunction f).unit.app A := by
-  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (tensorObj_hom_ext fun U x r ↦ ?_)
+  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext fun U x r ↦ ?_)
   change (tensorSheafUnitRightIso X ((pullbackFunctor f).obj A)).hom.val.app
         ((opensMap f).op.obj U)
       (Hom.app (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -370,7 +370,7 @@ lemma comparisonTranspose_leftUnitor (A : _root_.SheafOfModules.{u} (structureRi
                     (pullbackFunctor f).obj A)) ≫
             (tensorSheafUnitLeftIso X ((pullbackFunctor f).obj A)).hom) =
       (tensorSheafUnitLeftIso Y A).hom ≫ (pullbackAdjunction f).unit.app A := by
-  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (tensorObj_hom_ext fun U r x ↦ ?_)
+  refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext (PresheafOfModules.tensorObj_hom_ext fun U r x ↦ ?_)
   change (tensorSheafUnitLeftIso X ((pullbackFunctor f).obj A)).hom.val.app
         ((opensMap f).op.obj U)
       (Hom.app (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -464,9 +464,9 @@ lemma adjunctionTensorMap_unitObj_comp
     (hcoh : ∀ Z : C, α.app (Z, eC) ≫ B.map (𝟙 (L.obj Z) ×ₘ ν.hom) ≫ (ρB (L.obj Z)).hom =
       L.map (ρA Z).hom)
     (G : D) :
-    adjunctionTensorMap adj A B α G eC ≫
+    CategoryTheory.adjunctionTensorMap adj A B α G eC ≫
         R.map (B.map (𝟙 G ×ₘ ν.hom) ≫ (ρB G).hom) = (ρA (R.obj G)).hom := by
-  unfold adjunctionTensorMap
+  unfold CategoryTheory.adjunctionTensorMap
   rw [← Adjunction.homEquiv_naturality_right]
   have h1 : B.map (adj.counit.app G ×ₘ 𝟙 (L.obj eC)) ≫ B.map (𝟙 G ×ₘ ν.hom)
       = B.map (𝟙 (L.obj (R.obj G)) ×ₘ ν.hom) ≫ B.map (adj.counit.app G ×ₘ 𝟙 eD) := by
@@ -491,11 +491,11 @@ lemma isIso_adjunctionTensorMap_unitObj
     (hρB : ∀ {W W' : D} (u : W ⟶ W'), B.map (u ×ₘ 𝟙 eD) ≫ (ρB W').hom = (ρB W).hom ≫ u)
     (hcoh : ∀ Z : C, α.app (Z, eC) ≫ B.map (𝟙 (L.obj Z) ×ₘ ν.hom) ≫ (ρB (L.obj Z)).hom =
       L.map (ρA Z).hom)
-    (G : D) : IsIso (adjunctionTensorMap adj A B α G eC) := by
+    (G : D) : IsIso (CategoryTheory.adjunctionTensorMap adj A B α G eC) := by
   have : IsIso ((𝟙 G ×ₘ ν.hom) : ((G, L.obj eC) : D × D) ⟶ (G, eD)) :=
     ⟨(𝟙 G ×ₘ ν.inv), by apply Prod.ext <;> simp, by apply Prod.ext <;> simp⟩
   have : IsIso (B.map (𝟙 G ×ₘ ν.hom) ≫ (ρB G).hom) := inferInstance
-  have h2 : adjunctionTensorMap adj A B α G eC =
+  have h2 : CategoryTheory.adjunctionTensorMap adj A B α G eC =
       (ρA (R.obj G)).hom ≫ inv (R.map (B.map (𝟙 G ×ₘ ν.hom) ≫ (ρB G).hom)) := by
     rw [← adjunctionTensorMap_unitObj_comp adj A B α ρA ρB ν hρB hcoh G, Category.assoc,
       IsIso.hom_inv_id, Category.comp_id]
@@ -526,7 +526,7 @@ lemma adjunctionTensorMap_leftUnitObj_comp {e : C} {e' : D}
     {G : D} (c : e ⟶ R.obj G) (γ : G ⟶ e')
     (hc : c ≫ R.map γ = adj.unit.app e ≫ R.map nu.hom)
     (H : C) {W : D} (k : L.obj H ⟶ W) :
-    (unitorA H).inv ≫ A.map (c ×ₘ 𝟙 H) ≫ adjunctionTensorMap adj A B α G H ≫
+    (unitorA H).inv ≫ A.map (c ×ₘ 𝟙 H) ≫ CategoryTheory.adjunctionTensorMap adj A B α G H ≫
         R.map (B.map (γ ×ₘ k) ≫ (unitorB W).hom) =
       adj.unit.app H ≫ R.map k := by
   have hcγ : L.map c ≫ adj.counit.app G ≫ γ = nu.hom := by
@@ -579,13 +579,13 @@ lemma adjunctionTensorMap_leftUnitObj_comp {e : C} {e' : D}
       ← Category.assoc, ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.id_comp]
   have step : (unitorA H).inv ≫ A.map ((c ×ₘ 𝟙 H) : ((e, H) : C × C) ⟶ (R.obj G, H)) ≫
-      adjunctionTensorMap adj A B α G H ≫
+      CategoryTheory.adjunctionTensorMap adj A B α G H ≫
         R.map (B.map (γ ×ₘ k) ≫ (unitorB W).hom) =
       adj.homEquiv H W (L.map (unitorA H).inv ≫
         L.map (A.map ((c ×ₘ 𝟙 H) : ((e, H) : C × C) ⟶ (R.obj G, H))) ≫
           α.app (R.obj G, H) ≫ B.map (adj.counit.app G ×ₘ 𝟙 (L.obj H)) ≫
             B.map (γ ×ₘ k) ≫ (unitorB W).hom) := by
-    unfold adjunctionTensorMap
+    unfold CategoryTheory.adjunctionTensorMap
     rw [← Adjunction.homEquiv_naturality_right, ← Adjunction.homEquiv_naturality_left,
       ← Adjunction.homEquiv_naturality_left]
     exact congrArg (adj.homEquiv H W)
@@ -605,7 +605,7 @@ open RingedSpaceModuleAdjunction Stacks.RingedSpace
 an arbitrary morphism of ringed spaces: `f_*G ⊗_{𝒪_Y} 𝒪_Y ⟶ f_*(G ⊗_{𝒪_X} f^*𝒪_Y)`. -/
 lemma isIso_adjunctionTensorMap_comparisonNatTrans_unit {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : _root_.SheafOfModules.{u} (structureRingSheaf X)) :
-    IsIso (adjunctionTensorMap (pullbackAdjunction f) ((Functor.uncurry.obj
+    IsIso (CategoryTheory.adjunctionTensorMap (pullbackAdjunction f) ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf))) ((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)))
       (comparisonNatTrans f) G (_root_.SheafOfModules.unit (structureRingSheaf Y))) :=

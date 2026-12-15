@@ -26,7 +26,7 @@ each finite-level stalk by the reduction of one matrix `M ∈ M_r(ℤ_ℓ)`, the
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -83,24 +83,24 @@ end Residues
 
 section Sheaf
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime] {r : ℕ}
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime] {r : ℕ}
 
 variable {B X ℓ} in
 /-- Trivialisations of the finite-level stalks compatible with the transitions. -/
-public structure LAdicSheaf.LevelTrivialization (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj)
+public structure LAdicSheaf.LevelTrivialization (F : LAdicSheaf B X ℓ) (s : AlgebraicGeometry.GeometricPoint X.obj)
     (r : ℕ) where
   /-- The trivialisation at level `n`. -/
   equiv (n : ℕ) : finiteLevelStalk B X ℓ F s n ≃+ (Fin r → ZMod (ℓ ^ (n + 1)))
@@ -108,7 +108,7 @@ public structure LAdicSheaf.LevelTrivialization (F : LAdicSheaf B X ℓ) (s : Ge
   transition (n : ℕ) (y : finiteLevelStalk B X ℓ F s (n + 1)) :
     equiv n (LAdicSheaf.stalkTransition B X ℓ F s n y) = levelReduction (n + 1) (equiv (n + 1) y)
 
-variable {B X ℓ} {F : LAdicSheaf B X ℓ} {s : GeometricPoint X.obj}
+variable {B X ℓ} {F : LAdicSheaf B X ℓ} {s : AlgebraicGeometry.GeometricPoint X.obj}
 
 /-- The map from `ℤ_ℓ^r` to the ℓ-adic stalk given by compatible trivialisations. -/
 public def LAdicSheaf.LevelTrivialization.symmLinear (T : LAdicSheaf.LevelTrivialization F s r) :
@@ -176,7 +176,7 @@ matrix `M` acts on the ℓ-adic stalk by `M`**, and so has the characteristic po
 on the ℓ-adic stalk. -/
 public theorem LAdicSheaf.LevelTrivialization.charpoly_stalkEnd
     (T : LAdicSheaf.LevelTrivialization F s r)
-    (a : GeometricPoint.Hom s s) (M : Matrix (Fin r) (Fin r) ℤ_[ℓ])
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (M : Matrix (Fin r) (Fin r) ℤ_[ℓ])
     (hM : ∀ n y, T.equiv n ((finiteLevelStalkEnd B X ℓ F a n).hom y) =
       (M.map (PadicInt.toZModPow (n + 1))) *ᵥ T.equiv n y) :
     haveI : Module.Free ℤ_[ℓ] (LAdicSheaf.stalk B X ℓ F s) :=
@@ -200,7 +200,7 @@ public theorem LAdicSheaf.LevelTrivialization.charpoly_stalkEnd
 /-- **The characteristic polynomial on the rational stalk** of an endomorphism of the geometric
 point acting at every level by the reduction of `M` is that of `M`. -/
 public theorem LAdicSheaf.LevelTrivialization.charpoly_rationalStalkEnd
-    (T : LAdicSheaf.LevelTrivialization F s r) (a : GeometricPoint.Hom s s)
+    (T : LAdicSheaf.LevelTrivialization F s r) (a : AlgebraicGeometry.GeometricPoint.Hom s s)
     (M : Matrix (Fin r) (Fin r) ℤ_[ℓ])
     (hM : ∀ n y, T.equiv n ((finiteLevelStalkEnd B X ℓ F a n).hom y) =
       (M.map (PadicInt.toZModPow (n + 1))) *ᵥ T.equiv n y) :

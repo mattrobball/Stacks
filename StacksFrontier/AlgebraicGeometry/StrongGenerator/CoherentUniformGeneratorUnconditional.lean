@@ -41,13 +41,15 @@ so "for some `n ≥ 1`" means the same thing in either indexing.
 * [Stacks Project, Tag 0FZ5](https://stacks.math.columbia.edu/tag/0FZ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -57,19 +59,20 @@ coherent `𝒪_X`-module, placed in degree zero, is a direct summand of an objec
 extensions from finite direct sums of the shifts of `𝒢` by the degrees in `[-m, m]`; that is,
 it lies in `smd(add(𝒢[-m, m])^{⋆ n})`. -/
 @[stacks 0FZ7]
-theorem exists_uniform_generator_isCoherent {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] :
+theorem exists_uniform_generator_isCoherent {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
     ∃ (m n : ℕ) (𝒢 : X.Modules), 1 ≤ m ∧ 1 ≤ n ∧
       SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) 𝒢 ∧
-      ∀ F : X.Modules, F.IsCoherent →
+      ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
         ((⨆ i ∈ Set.Icc (-(m : ℤ)) (m : ℤ), (ObjectProperty.singleton
             ((DerivedCategory.singleFunctor X.Modules 0).obj 𝒢)).isoClosure.shift i
           ).binaryProductsClosure.extensionProductIter n).retractClosure
             ((DerivedCategory.singleFunctor X.Modules 0).obj F) := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   exact exists_uniform_generator_isCoherent_of_exists_triangEnvelope_diagonal f
     (exists_finiteLocallyFree_triangEnvelope_diagonal f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

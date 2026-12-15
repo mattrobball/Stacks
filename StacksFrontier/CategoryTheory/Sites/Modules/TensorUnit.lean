@@ -99,7 +99,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{max u v}) [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
+attribute [local instance] monoidalCategorySheafTensor
 
 /-- Tensoring on the right with the structure sheaf is, as a functor, the right-unitor functor
 of the monoidal structure on `Mod(O)` re-seated on `Stacks.SheafOfModules.Tensor.sheafTensor`. The
@@ -111,8 +111,8 @@ lemma sheafTensor_flip_obj_unit_eq :
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) =
       tensorUnitRight (_root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R))
         := by
-  rw [← _root_.SheafOfModules.curriedTensor_sheafTensor R,
-    ← _root_.SheafOfModules.tensorUnit_sheafTensor R]
+  rw [← curriedTensor_sheafTensor R,
+    ← tensorUnit_sheafTensor R]
 
 /-- **The structure sheaf is the unit of `⊗_O`:** `F ⊗_O O ≅ F`, naturally in the sheaf of
 modules `F`. -/

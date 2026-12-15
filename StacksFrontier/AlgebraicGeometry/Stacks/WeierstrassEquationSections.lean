@@ -32,9 +32,10 @@ of `y²` in this basis is, after rescaling, a Weierstrass equation.
   inverting some `h ∉ p`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.AlgebraicGeometry
 open Stacks.Divisors
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.ProjChartRatioPullback (pullSection pullbackNatTensorPowIso)
@@ -233,7 +234,7 @@ theorem exists_away_isBaseChange_restrictSection [IsNoetherianRing A] [IsProper 
   have hinv' : AlgebraicGeometry.SheafOfModules.IsInvertible E.total.presheaf
       E.total.ringCatSheaf.property F := hinv
   have : IsLocallyNoetherian E.total := LocallyOfFiniteType.isLocallyNoetherian E.map
-  have hcoh : F.IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible (X := E.total) F
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank (R := E.total.ringCatSheaf)
@@ -316,7 +317,7 @@ theorem exists_not_mem_of_isBaseChange {R S M N : Type*} [CommRing R] [CommRing 
   by_contra h
   push Not at h
   refine hW (eq_top_iff.2 ?_)
-  rw [← hf.span_range_eq_top, Submodule.span_le]
+  rw [← (Stacks.IsBaseChange.span_range_eq_top hf), Submodule.span_le]
   rintro _ ⟨m, rfl⟩
   exact h m
 
@@ -627,3 +628,4 @@ theorem exists_weierstrassEquation_sections [IsNoetherianRing A] [IsProper E.map
 end AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
 end
+end Stacks

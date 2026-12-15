@@ -48,15 +48,17 @@ by the computation of `f♯` on a commutative diagram of charts (Stacks 03G8).
 * [Stacks Project, Tag 08VG](https://stacks.math.columbia.edu/tag/08VG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The chartwise structure map -/
 
@@ -69,12 +71,12 @@ map `Γ(T, 𝒪_T) → Γ(U, 𝒪_U)` of the morphism of schemes `U ⟶ T` induc
 def chartBaseStructurePresheafMap :
     (Functor.const (SmallEtale B S hS X.obj)ᵒᵖ).obj (CommRingCat.of (baseRing B S hS T)) ⟶
       structurePresheaf B S hS X.obj where
-  app U := Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U.unop)).op
+  app U := AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U.unop)).op
   naturality {U V} m := by
-    change 𝟙 _ ≫ Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f V.unop)).op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U.unop)).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.unop.hom.left).op
-    rw [Category.id_comp, ← Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp,
+    change 𝟙 _ ≫ AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f V.unop)).op =
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U.unop)).op ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m.unop.hom.left).op
+    rw [Category.id_comp, ← AlgebraicGeometry.Scheme.Γ.map_comp, ← op_comp, ← Functor.map_comp,
       chartToBaseOfMap_naturality]
 
 /-- The constant sheaf of rings with value `Γ(T, 𝒪_T)` on the small étale site of `X`. -/
@@ -125,11 +127,11 @@ theorem chartBaseStructurePresheafMap_app_schemeSpaceIdChart_apply (a : baseRing
         𝟙 ((BigFppfOver.toScheme B S hS).obj T) :=
     (congrArg (BigFppfOver.toScheme B S hS).map (chartToBaseOfMap_id_schemeSpaceIdChart T)).trans
       ((BigFppfOver.toScheme B S hS).map_id T)
-  have h2 : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have h2 : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (chartToBaseOfMap (𝟙 (schemeSpace T)) (schemeSpaceIdChart T))).op = 𝟙 _ :=
-    (congrArg (fun g => Scheme.Γ.map (Quiver.Hom.op g)) h).trans
-      ((congrArg Scheme.Γ.map (op_id (X := (BigFppfOver.toScheme B S hS).obj T))).trans
-        (Scheme.Γ.map_id _))
+    (congrArg (fun g => AlgebraicGeometry.Scheme.Γ.map (Quiver.Hom.op g)) h).trans
+      ((congrArg AlgebraicGeometry.Scheme.Γ.map (op_id (X := (BigFppfOver.toScheme B S hS).obj T))).trans
+        (AlgebraicGeometry.Scheme.Γ.map_id _))
   exact ConcreteCategory.congr_hom h2 a
 
 end IdentityChart
@@ -246,9 +248,9 @@ theorem chartBaseGlobalStructureMap_comp_res (U : SmallEtale B S hS X.obj) :
   refine (congrArg Q (ConcreteCategory.congr_hom hN _)).trans ?_
   refine (congrArg (fun y => Q (p.fSharp.hom.app (op d.V) y))
     (ConcreteCategory.congr_hom hA a)).trans (hC.trans ?_)
-  change Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U)).op
+  change AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U)).op
       ((st.app (op (schemeSpaceIdChart T))) a) =
-    Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U)).op a
+    AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (chartToBaseOfMap f U)).op a
   exact congrArg _ (chartBaseStructurePresheafMap_app_schemeSpaceIdChart_apply T a)
 
 /-- **The tower `Λ̲_X ≅ f⁻¹Λ̲_T ⟶ f⁻¹𝒪_T ⟶ 𝒪_X` composes to the structure map of `f`.** -/
@@ -286,3 +288,4 @@ end Charts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

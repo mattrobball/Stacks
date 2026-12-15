@@ -36,7 +36,7 @@ the middle term.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -44,53 +44,53 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ}
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [AlgebraicGeometry.IsNoetherian X.obj] [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f]
   [IsSeparated f] in
 /-- **`Hⁱ_c(X_k̄, -)` is exact in the middle** on a short exact sequence of sheaves of
 `ℤ_ℓ`-modules on the small étale site of `X`. -/
 public theorem exact_geometricCompactSupportPadicCohomology_map [Finite k]
-    {S : ShortComplex (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]))}
+    {S : ShortComplex (Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]))}
     (hS : S.ShortExact) (i : ℤ) :
     Function.Exact ((geometricCompactSupportPadicCohomology B X ℓ f j kbar i).map S.f).hom
       ((geometricCompactSupportPadicCohomology B X ℓ f j kbar i).map S.g).hom := by
   have := Fintype.ofFinite k
-  have hS₁ := hS.map_of_exact (SmallEtale.sheafEquiv B X.obj X.property
+  have hS₁ := hS.map_of_exact (sheafEquiv B X.obj X.property
     (ModuleCat.{u + 1} ℤ_[ℓ])).functor
   have hS₂ := hS₁.map_of_exact (HomologicalComplex.single (EtaleModules.{u, 0} ℤ_[ℓ] X.obj)
     (ComplexShape.up ℤ) 0)
-  have hge : ∀ T : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]),
+  have hge : ∀ T : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} ℤ_[ℓ]),
       ∃ n, CochainComplex.IsStrictlyGE ((HomologicalComplex.single
         (EtaleModules.{u, 0} ℤ_[ℓ] X.obj) (ComplexShape.up ℤ) 0).obj
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj T)) n :=
+          ((sheafEquiv B X.obj X.property (ModuleCat.{u + 1} ℤ_[ℓ])).functor.obj T)) n :=
     fun _ => ⟨0, inferInstance⟩
   exact exact_homology_compactSupportFrobeniusFunctor_map ℤ_[ℓ] f j kbar hS₂
     (hge S.X₁) (hge S.X₂) (hge S.X₃) i

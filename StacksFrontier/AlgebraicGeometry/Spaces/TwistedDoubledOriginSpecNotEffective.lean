@@ -75,13 +75,15 @@ projection to the scheme effectivity would produce.
 * [Stacks Project, Tag 023Z](https://stacks.math.columbia.edu/tag/023Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Examples
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Examples
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -90,7 +92,7 @@ the scheme `X_{k'}` of part (6) of Stacks 03FN, presented as two copies of the c
 `U = Spec k'[x]` glued along the puncture: project to the chart, then take the chart's own
 structure morphism. -/
 def doubledLineToSpec :
-    (doubleSectionCover (cover K) (puncturedCover K)).total ⟶ Spec (.of K) :=
+    (doubleSectionCover (cover K) (puncturedCover K)).total ⟶ AlgebraicGeometry.Spec (.of K) :=
   (doubleSectionCover (cover K) (puncturedCover K)).proj ≫ coverToSpecExtension K
 
 /-- Each sheet of the doubled line is a section of the structure morphism over `Spec k'`. -/
@@ -184,7 +186,7 @@ theorem doubledLineTwist_semilinear (σ : K ≃ₐ[k] K) :
     rw [← Category.assoc, chart_comp_doubledLineTwist, Category.assoc,
       chart_comp_doubledLineToSpec, ← Category.assoc, chart_comp_doubledLineToSpec]
     dsimp only [coverToSpecExtension, galoisAction, specGaloisAction]
-    rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 1
     apply CommRingCat.hom_ext
     exact RingHom.ext fun a => by simp
@@ -209,14 +211,14 @@ theorem doubledLineTwist_involutive [FiniteDimensional k K] [IsGalois k K]
 
 /-- The `k'`-rational origin of the chart `U = Spec k'[x]`, the point whose `x`-coordinate is
 zero. -/
-def specOrigin : Spec (.of K) ⟶ cover K :=
-  Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : K)))
+def specOrigin : AlgebraicGeometry.Spec (.of K) ⟶ cover K :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : K)))
 
 /-- The origin is a section of the structure morphism of the chart over `Spec k'`. -/
 theorem specOrigin_comp_coverToSpecExtension :
-    specOrigin K ≫ coverToSpecExtension K = 𝟙 (Spec (.of K)) := by
+    specOrigin K ≫ coverToSpecExtension K = 𝟙 (AlgebraicGeometry.Spec (.of K)) := by
   dsimp only [specOrigin, coverToSpecExtension]
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     show (Polynomial.evalRingHom (0 : K)).comp (algebraMap K (Polynomial K)) = RingHom.id K from
       RingHom.ext fun a => by simp]
   simp
@@ -226,7 +228,7 @@ automorphism of `Spec k'`. -/
 theorem specOrigin_comp_galoisAction (σ : K ≃ₐ[k] K) :
     specOrigin K ≫ galoisAction k K σ = specGaloisAction k K σ ≫ specOrigin K := by
   dsimp only [specOrigin, galoisAction, specGaloisAction]
-  rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
   congr 1
   apply CommRingCat.hom_ext
   apply Polynomial.ringHom_ext <;> simp
@@ -241,7 +243,7 @@ theorem dense_puncturedCover : Dense ((puncturedCover K : Set (cover K))) := by
 
 /-- The origin does not lie in the puncture: the coordinate pulls back to `0` along it. -/
 theorem specOrigin_preimage_puncturedCover : specOrigin K ⁻¹ᵁ puncturedCover K = ⊥ := by
-  rw [specOrigin, SpecMap_preimage_basicOpen]
+  rw [specOrigin, AlgebraicGeometry.SpecMap_preimage_basicOpen]
   change PrimeSpectrum.basicOpen ((Polynomial.evalRingHom (0 : K)) Polynomial.X) = ⊥
   simp
 
@@ -255,11 +257,11 @@ theorem specOrigin_chart_ne :
   have hp := doubleSectionCover_isPullback_chart (cover K) (puncturedCover K)
     (show (true : Bool) ≠ false by decide)
   obtain ⟨l, hl, -⟩ := hp.exists_lift (specOrigin K) (specOrigin K) h
-  have hmem : (specOrigin K) (default : Spec (.of K)) ∈ (puncturedCover K : Set (cover K)) := by
-    rw [← Scheme.Opens.range_ι]
-    exact ⟨l (default : Spec (.of K)),
-      congrArg (fun m : Spec (.of K) ⟶ cover K => m (default : Spec (.of K))) hl⟩
-  have hbot : (default : Spec (.of K)) ∈ specOrigin K ⁻¹ᵁ puncturedCover K := hmem
+  have hmem : (specOrigin K) (default : AlgebraicGeometry.Spec (.of K)) ∈ (puncturedCover K : Set (cover K)) := by
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
+    exact ⟨l (default : AlgebraicGeometry.Spec (.of K)),
+      congrArg (fun m : AlgebraicGeometry.Spec (.of K) ⟶ cover K => m (default : AlgebraicGeometry.Spec (.of K))) hl⟩
+  have hbot : (default : AlgebraicGeometry.Spec (.of K)) ∈ specOrigin K ⁻¹ᵁ puncturedCover K := hmem
   rw [specOrigin_preimage_puncturedCover] at hbot
   exact hbot
 
@@ -276,9 +278,9 @@ effective, the two origins of that line would have the same image in the descend
 theorem exists_descentDatum_specExtension_not_isEffective (hdegree : Module.finrank k K = 2)
     (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) :
     ∃ D : DescentDatum (specExtension k K), ¬ DescentData.IsEffective D := by
-  have hred : IsReduced (cover K) := by
-    change IsReduced (Spec (.of (Polynomial K))); infer_instance
-  have hsub : Subsingleton (Spec (.of K)) := by
+  have hred : AlgebraicGeometry.IsReduced (cover K) := by
+    change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (Polynomial K))); infer_instance
+  have hsub : Subsingleton (AlgebraicGeometry.Spec (.of K)) := by
     change Subsingleton (PrimeSpectrum K); infer_instance
   refine exists_descentDatum_not_isEffective_of_semilinear
     (isPullback_specExtension_split k K hdegree σ hσ)
@@ -320,22 +322,22 @@ theorem exists_descentDatum_specExtension_not_isEffective (hdegree : Module.finr
       (doubleSectionCover_chart_agree (cover K) (puncturedCover K))
     simpa only [Category.assoc] using h
   -- the Galois automorphism of the chart fixes the origin, since `Spec k'` has one point
-  have hfix : (galoisAction k K σ) ((specOrigin K) (default : Spec (.of K))) =
-      (specOrigin K) (default : Spec (.of K)) := by
-    have h := congrArg (fun m : Spec (.of K) ⟶ cover K => m (default : Spec (.of K)))
+  have hfix : (galoisAction k K σ) ((specOrigin K) (default : AlgebraicGeometry.Spec (.of K))) =
+      (specOrigin K) (default : AlgebraicGeometry.Spec (.of K)) := by
+    have h := congrArg (fun m : AlgebraicGeometry.Spec (.of K) ⟶ cover K => m (default : AlgebraicGeometry.Spec (.of K)))
       (specOrigin_comp_galoisAction k K σ)
     change (galoisAction k K σ) ((specOrigin K) _) =
       (specOrigin K) ((specGaloisAction k K σ) _) at h
-    rw [h, Subsingleton.elim ((specGaloisAction k K σ) (default : Spec (.of K)))
-      (default : Spec (.of K))]
+    rw [h, Subsingleton.elim ((specGaloisAction k K σ) (default : AlgebraicGeometry.Spec (.of K)))
+      (default : AlgebraicGeometry.Spec (.of K))]
   -- so the two sheets already agree at the origin as points
   have hx : ((doubleSectionCover (cover K) (puncturedCover K)).chart true ≫
           α₀.inv ≫ pullback.snd (specExtension k K) w₀)
-        ((specOrigin K) (default : Spec (.of K))) =
+        ((specOrigin K) (default : AlgebraicGeometry.Spec (.of K))) =
       ((doubleSectionCover (cover K) (puncturedCover K)).chart false ≫
           α₀.inv ≫ pullback.snd (specExtension k K) w₀)
-        ((specOrigin K) (default : Spec (.of K))) := by
-    have h := congrArg (fun m : cover K ⟶ W₀ => m ((specOrigin K) (default : Spec (.of K)))) hc
+        ((specOrigin K) (default : AlgebraicGeometry.Spec (.of K))) := by
+    have h := congrArg (fun m : cover K ⟶ W₀ => m ((specOrigin K) (default : AlgebraicGeometry.Spec (.of K)))) hc
     change ((doubleSectionCover (cover K) (puncturedCover K)).chart true ≫
         α₀.inv ≫ pullback.snd (specExtension k K) w₀) _ =
       ((doubleSectionCover (cover K) (puncturedCover K)).chart false ≫
@@ -347,7 +349,7 @@ theorem exists_descentDatum_specExtension_not_isEffective (hdegree : Module.finr
       specOrigin K ≫ (doubleSectionCover (cover K) (puncturedCover K)).chart false ≫
         α₀.inv ≫ pullback.snd (specExtension k K) w₀ :=
     comp_eq_of_dense_of_subsingleton _ _ (puncturedCover K) (dense_puncturedCover K) hagree
-      (specOrigin K) (default : Spec (.of K)) hx
+      (specOrigin K) (default : AlgebraicGeometry.Spec (.of K)) hx
   -- hence the two origins of the doubled line coincide, which they do not
   refine specOrigin_chart_ne K ((cancel_mono α₀.inv).mp (pullback.hom_ext ?_ ?_))
   · simp only [Category.assoc, hinvfst, chart_comp_doubledLineToSpec]
@@ -356,3 +358,4 @@ theorem exists_descentDatum_specExtension_not_isEffective (hdegree : Module.finr
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

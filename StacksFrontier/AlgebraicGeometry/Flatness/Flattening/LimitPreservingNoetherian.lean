@@ -63,51 +63,53 @@ retract step is `Stacks.AlgebraCategory.Presentability.finitePresentation_of_ret
 * [Stacks Project, Tag 0GE4](https://stacks.math.columbia.edu/tag/0GE4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The locally Noetherian objects of the chosen big site over `S`. -/
 abbrev LocallyNoetherianOver (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :=
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :=
   ObjectProperty.FullSubcategory (fun T : BigFppfOver B S hS =>
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))
 
 /-- The underlying-scheme functor on the locally Noetherian site over `S`. -/
 abbrev LocallyNoetherianOver.toScheme (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
-    LocallyNoetherianOver B S hS ⥤ Scheme.{u} :=
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
+    LocallyNoetherianOver B S hS ⥤ AlgebraicGeometry.Scheme.{u} :=
   (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))) ⋙
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))) ⋙
       BigFppfOver.toScheme B S hS
 
 /-- Composing the spectra of an `R`-algebra map and of the structure map gives the spectrum of the
 target's structure map. -/
 private lemma spec_map_algHom_comp_spec_map_algebraMap {R A B : Type u} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] (φ : A →ₐ[R] B) :
-    Scheme.Spec.map (Opposite.op (CommRingCat.ofHom φ.toRingHom)) ≫
-      Scheme.Spec.map (Opposite.op (CommRingCat.ofHom (algebraMap R A))) =
-      Scheme.Spec.map (Opposite.op (CommRingCat.ofHom (algebraMap R B))) := by
-  rw [← Scheme.Spec.map_comp]
-  apply congrArg Scheme.Spec.map
+    AlgebraicGeometry.Scheme.Spec.map (Opposite.op (CommRingCat.ofHom φ.toRingHom)) ≫
+      AlgebraicGeometry.Scheme.Spec.map (Opposite.op (CommRingCat.ofHom (algebraMap R A))) =
+      AlgebraicGeometry.Scheme.Spec.map (Opposite.op (CommRingCat.ofHom (algebraMap R B))) := by
+  rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
+  apply congrArg AlgebraicGeometry.Scheme.Spec.map
   apply congrArg Opposite.op
   ext r
   exact φ.commutes r
 
 private lemma factors_through_stage_of_limitPreserving
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : LocallyNoetherianOver B S hS)
     (hX : LimitPreserving.{u, u, u, u, u + 1, u}
       (LocallyNoetherianOver.toScheme B S hS) (yoneda.obj X))
     (I : Type u) [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ LocallyNoetherianOver B S hS) (c : Cone D)
     (hc : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone c))
-    (ha : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
-    (haTop : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj c.pt))
+    (ha : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)))
+    (haTop : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj c.pt))
     (f : c.pt ⟶ X) : ∃ i, ∃ g : D.obj i ⟶ X, c.π.app i ≫ g = f := by
   obtain ⟨hcolim⟩ := hX I D c hc ha haTop
   obtain ⟨i, g, hg⟩ := Types.jointly_surjective_of_isColimit hcolim f
@@ -117,24 +119,24 @@ private lemma factors_through_stage_of_limitPreserving
 represents a scheme locally of finite presentation over the base. -/
 @[stacks 0GE4, sga "3 XI 3.2" "partial"]
 theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
-    (B : BigFppfSite.{u}) (S : Scheme.{u})
-    [IsLocallyNoetherian S] (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian S] (hS : B.Contains S)
     (X : LocallyNoetherianOver B S hS)
     (hX : LimitPreserving.{u, u, u, u, u + 1, u}
       (LocallyNoetherianOver.toScheme B S hS) (yoneda.obj X)) :
-    LocallyOfFinitePresentation (B.inclusion.map X.obj.hom) := by
+    AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map X.obj.hom) := by
   let Y := (LocallyNoetherianOver.toScheme B S hS).obj X
   let f : Y ⟶ S := B.inclusion.map X.obj.hom
-  change LocallyOfFinitePresentation f
-  have hlfp : LocallyOfFinitePresentation f := by
-    rw [locallyOfFinitePresentation_iff]
+  change AlgebraicGeometry.LocallyOfFinitePresentation f
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation f := by
+    rw [AlgebraicGeometry.locallyOfFinitePresentation_iff]
     intro U hU V hV e
     let R : CommRingCat.{u} := CommRingCat.of Γ(S, U)
     let A : CommRingCat.{u} := CommRingCat.of Γ(Y, V)
     let α : R ⟶ A := f.appLE U V e
     let : Algebra ↑R ↑A := α.hom.toAlgebra
     have hRnoeth : IsNoetherianRing ↑R :=
-      IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+      AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
     let : IsNoetherianRing R := hRnoeth
     obtain ⟨Λ, hpo, hnon, hdir, G, hComm, hAlg, q, hDS, g, hg, hfp, hftype, hbij⟩ :=
       Algebra.exists_directedSystem_finitePresentation_lift_bijective ↑R ↑A
@@ -144,22 +146,22 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
     let : ∀ l, CommRing (G l) := hComm
     let : ∀ l, Algebra ↑R (G l) := hAlg
     let : DirectedSystem G (fun i j h ↦ ⇑(q i j h)) := hDS
-    have hSpecU : (Spec R).size < B.cutoff := by
+    have hSpecU : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) < B.cutoff := by
       calc
-        (Spec R).size = (U : Scheme).size := Scheme.size_congr hU.isoSpec.symm
-        _ ≤ S.size := Scheme.size_coe_opens_le S U
+        (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) = (AlgebraicGeometry.Scheme.size (U : AlgebraicGeometry.Scheme)) := Scheme.size_congr hU.isoSpec.symm
+        _ ≤ (AlgebraicGeometry.Scheme.size S) := Scheme.size_coe_opens_le S U
         _ < B.cutoff := hS
-    have hsmall (l : Λ) : (Spec (CommRingCat.of (G l))).size < B.cutoff := by
+    have hsmall (l : Λ) : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (G l)))) < B.cutoff := by
       have : Algebra.FiniteType ↑R (G l) := inferInstance
       exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
         B.cutoff_isStrongPrelimit ↑R (G l) hSpecU
-    have hstageNoeth (l : Λ) : IsLocallyNoetherian (Spec (CommRingCat.of (G l))) := by
+    have hstageNoeth (l : Λ) : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of (G l))) := by
       have : Algebra.FiniteType ↑R (G l) := inferInstance
       have : IsNoetherianRing (G l) := Algebra.FiniteType.isNoetherianRing ↑R (G l)
-      exact isLocallyNoetherian_Spec.mpr inferInstance
-    have hsourceNoeth : IsLocallyNoetherian (Spec A) := by
+      exact AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+    have hsourceNoeth : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec A) := by
       have : IsNoetherianRing A := X.property.component_noetherian ⟨V, hV⟩
-      exact isLocallyNoetherian_Spec.mpr inferInstance
+      exact AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
     -- Put the directed system of finitely presented algebras into the locally Noetherian site.
     let D₀ : Λ ⥤ CommRingCat.{u} :=
       { obj l := CommRingCat.of (G l)
@@ -200,13 +202,13 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
         (RingEquiv.ofBijective
           (DirectLimit.Algebra.lift G q A g hg).toRingHom hbij).toCommRingCatIso
         (by intro l; ext x; rfl)
-    let Z : Λᵒᵖ ⥤ Scheme.{u} := D₀.op ⋙ Scheme.Spec
-    let cZ : Cone Z := Scheme.Spec.mapCone c₀.op
-    have hcZ : IsLimit cZ := isLimitOfPreserves Scheme.Spec hc₀.op
-    have hASmall : (Spec A).size < B.cutoff := by
+    let Z : Λᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := D₀.op ⋙ AlgebraicGeometry.Scheme.Spec
+    let cZ : Cone Z := AlgebraicGeometry.Scheme.Spec.mapCone c₀.op
+    have hcZ : IsLimit cZ := isLimitOfPreserves AlgebraicGeometry.Scheme.Spec hc₀.op
+    have hASmall : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec A)) < B.cutoff := by
       calc
-        (Spec A).size = (V : Scheme).size := Scheme.size_congr hV.isoSpec.symm
-        _ ≤ Y.size := Scheme.size_coe_opens_le Y V
+        (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec A)) = (AlgebraicGeometry.Scheme.size (V : AlgebraicGeometry.Scheme)) := Scheme.size_congr hV.isoSpec.symm
+        _ ≤ (AlgebraicGeometry.Scheme.size Y) := Scheme.size_coe_opens_le Y V
         _ < B.cutoff := X.obj.left.property
     let ZB : Λᵒᵖ ⥤ B.Schemes :=
       { obj i := B.obj (hsmall i.unop)
@@ -221,7 +223,7 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
           { app i := ObjectProperty.homMk (cZ.π.app i)
             naturality i j m := ObjectProperty.hom_ext _ (cZ.w m).symm } }
     let s : ZB ⟶ (Functor.const Λᵒᵖ).obj (B.obj hS) :=
-      { app i := ObjectProperty.homMk (Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
+      { app i := ObjectProperty.homMk (AlgebraicGeometry.Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
           (algebraMap ↑R (G i.unop)))) ≫ hU.fromSpec)
         naturality := by
           intro i j m
@@ -231,7 +233,7 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
           exact congrArg (fun a => a ≫ hU.fromSpec)
             (spec_map_algHom_comp_spec_map_algebraMap (q _ _ m.unop.le)) }
     let p : B.obj hASmall ⟶ B.obj hS :=
-      ObjectProperty.homMk (Scheme.Spec.map (Opposite.op α) ≫ hU.fromSpec)
+      ObjectProperty.homMk (AlgebraicGeometry.Scheme.Spec.map (Opposite.op α) ≫ hU.fromSpec)
     have hp (i : Λᵒᵖ) : cB.π.app i ≫ s.app i = p := by
       apply B.inclusion.map_injective
       dsimp [cB, s, p, ZB, cZ, Z]
@@ -251,22 +253,22 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
           { app i := ObjectProperty.homMk (cOver.π.app i)
             naturality i j f := ObjectProperty.hom_ext _ (cOver.w f).symm } }
     have hc : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone c) := hcZ
-    have ha (i : Λᵒᵖ) : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)) := by
-      change IsAffine (Spec (CommRingCat.of (G i.unop)))
+    have ha (i : Λᵒᵖ) : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i)) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (G i.unop)))
       infer_instance
-    have hAffineZ (i : Λᵒᵖ) : IsAffine (Z.obj i) := by
-      change IsAffine (Spec (CommRingCat.of (G i.unop)))
+    have hAffineZ (i : Λᵒᵖ) : AlgebraicGeometry.IsAffine (Z.obj i) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (G i.unop)))
       infer_instance
-    let {i j : Λᵒᵖ} (gij : i ⟶ j) : IsAffineHom (Z.map gij) := by
+    let {i j : Λᵒᵖ} (gij : i ⟶ j) : AlgebraicGeometry.IsAffineHom (Z.map gij) := by
       have hi := hAffineZ i
       have hj := hAffineZ j
       infer_instance
-    have htop : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj c.pt) := by
-      change IsAffine (Spec (CommRingCat.of A))
+    have htop : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj c.pt) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A))
       infer_instance
     have hBaseChart : hV.fromSpec ≫ f =
-        Scheme.Spec.map (Opposite.op α) ≫ hU.fromSpec := by
-      simpa using (IsAffineOpen.SpecMap_appLE_fromSpec f hU hV e).symm
+        AlgebraicGeometry.Scheme.Spec.map (Opposite.op α) ≫ hU.fromSpec := by
+      simpa using (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hU hV e).symm
     let fV : c.pt ⟶ X := ObjectProperty.homMk <|
       Over.homMk (ObjectProperty.homMk hV.fromSpec) (B.inclusion.map_injective hBaseChart)
     obtain ⟨i, m, hm⟩ := factors_through_stage_of_limitPreserving B S hS X hX
@@ -279,7 +281,7 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
       change (cZ.π.app i ≫ aI) ⁻¹ᵁ V = ⊤
       rw [hmScheme]
       exact hV.fromSpec_preimage_self
-    obtain ⟨k, fki, hkV⟩ := exists_map_eq_top Z cZ hcZ (aI ⁻¹ᵁ V) hpre (i := i)
+    obtain ⟨k, fki, hkV⟩ := AlgebraicGeometry.exists_map_eq_top Z cZ hcZ (aI ⁻¹ᵁ V) hpre (i := i)
     let aK : Z.obj k ⟶ Y := Z.map fki ≫ aI
     have haK : aK ⁻¹ᵁ V = ⊤ := hkV
     have hrange : Set.range aK ⊆ Set.range hV.fromSpec := by
@@ -287,36 +289,36 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
       show ∀ x : Z.obj k, (aK x : Y) ∈ (V : Set Y)
       intro x
       have hx : x ∈ aK ⁻¹ᵁ V := by rw [haK]; trivial
-      exact (Scheme.Hom.mem_preimage aK).mp hx
-    let aKV : Z.obj k ⟶ Spec A := IsOpenImmersion.lift hV.fromSpec aK hrange
-    have haKV : aKV ≫ hV.fromSpec = aK := IsOpenImmersion.lift_fac _ _ _
-    obtain ⟨φ, hφ⟩ := Scheme.Spec.map_surjective aKV
+      exact (AlgebraicGeometry.Scheme.Hom.mem_preimage aK).mp hx
+    let aKV : Z.obj k ⟶ AlgebraicGeometry.Spec A := AlgebraicGeometry.IsOpenImmersion.lift hV.fromSpec aK hrange
+    have haKV : aKV ≫ hV.fromSpec = aK := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+    obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Scheme.Spec.map_surjective aKV
     let φR : A ⟶ CommRingCat.of (G k.unop) := φ.unop
     let β : R ⟶ CommRingCat.of (G k.unop) :=
       CommRingCat.ofHom (algebraMap ↑R (G k.unop))
     have hKf : aK ≫ f =
-        Scheme.Spec.map (Opposite.op β) ≫ hU.fromSpec := by
+        AlgebraicGeometry.Scheme.Spec.map (Opposite.op β) ≫ hU.fromSpec := by
       have hIf : aI ≫ f =
-          Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
+          AlgebraicGeometry.Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
             (algebraMap ↑R (G i.unop)))) ≫ hU.fromSpec :=
         congrArg (fun q => B.inclusion.map q) (Over.w m.hom)
       calc
-        aK ≫ f = (Z.map fki ≫ Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
+        aK ≫ f = (Z.map fki ≫ AlgebraicGeometry.Scheme.Spec.map (Opposite.op (CommRingCat.ofHom
             (algebraMap ↑R (G i.unop))))) ≫ hU.fromSpec := by
           simp only [aK, Category.assoc, hIf]
-        _ = Scheme.Spec.map (Opposite.op β) ≫ hU.fromSpec := by
+        _ = AlgebraicGeometry.Scheme.Spec.map (Opposite.op β) ≫ hU.fromSpec := by
           congr 1
           exact spec_map_algHom_comp_spec_map_algebraMap (q _ _ fki.unop.le)
-    have hφ' : Scheme.Spec.map (Opposite.op φR) = aKV := by
+    have hφ' : AlgebraicGeometry.Scheme.Spec.map (Opposite.op φR) = aKV := by
       simpa [φR] using hφ
-    have hcompatSpec : aKV ≫ Scheme.Spec.map (Opposite.op α) =
-        Scheme.Spec.map (Opposite.op β) := by
+    have hcompatSpec : aKV ≫ AlgebraicGeometry.Scheme.Spec.map (Opposite.op α) =
+        AlgebraicGeometry.Scheme.Spec.map (Opposite.op β) := by
       apply (cancel_mono hU.fromSpec).mp
       rw [Category.assoc, ← hBaseChart, ← Category.assoc, haKV, hKf]
     have hcompat : α ≫ φR = β := by
       have hOpp : Opposite.op (α ≫ φR) = Opposite.op β := by
-        apply Scheme.Spec.map_injective
-        change Scheme.Spec.map (Opposite.op φR ≫ Opposite.op α) = _
+        apply AlgebraicGeometry.Scheme.Spec.map_injective
+        change AlgebraicGeometry.Scheme.Spec.map (Opposite.op φR ≫ Opposite.op α) = _
         rw [Functor.map_comp, hφ']
         exact hcompatSpec
       exact congrArg Opposite.unop hOpp
@@ -327,22 +329,22 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
           have h := congrArg (fun q : R ⟶ CommRingCat.of (G k.unop) => q r) hcompat
           change φR.hom (algebraMap ↑R ↑A r) = β.hom r at h
           simpa [β] using h }
-    have hproj : cZ.π.app k ≫ aKV = 𝟙 (Spec A) := by
+    have hproj : cZ.π.app k ≫ aKV = 𝟙 (AlgebraicGeometry.Spec A) := by
       apply (cancel_mono hV.fromSpec).mp
       rw [Category.assoc, haKV]
       simp only [aK, ← hmScheme, ← cZ.w fki, Category.assoc]
       exact (Category.id_comp _).symm
-    have hπ : cZ.π.app k = Scheme.Spec.map (Opposite.op
+    have hπ : cZ.π.app k = AlgebraicGeometry.Scheme.Spec.map (Opposite.op
         (CommRingCat.ofHom (g k.unop).toRingHom)) := by
       dsimp [cZ, Z, c₀, D₀]
-    have hmapid : Scheme.Spec.map (Opposite.op (𝟙 A)) = 𝟙 (Spec A) := by
-      change Scheme.Spec.map (𝟙 (Opposite.op A)) = _
-      exact Scheme.Spec.map_id (Opposite.op A)
+    have hmapid : AlgebraicGeometry.Scheme.Spec.map (Opposite.op (𝟙 A)) = 𝟙 (AlgebraicGeometry.Spec A) := by
+      change AlgebraicGeometry.Scheme.Spec.map (𝟙 (Opposite.op A)) = _
+      exact AlgebraicGeometry.Scheme.Spec.map_id (Opposite.op A)
     have hretRing : φR ≫ CommRingCat.ofHom (g k.unop).toRingHom = 𝟙 A := by
       have hOpp : Opposite.op
           (φR ≫ CommRingCat.ofHom (g k.unop).toRingHom) = Opposite.op (𝟙 A) := by
-        apply Scheme.Spec.map_injective
-        change Scheme.Spec.map (Opposite.op (CommRingCat.ofHom (g k.unop).toRingHom) ≫
+        apply AlgebraicGeometry.Scheme.Spec.map_injective
+        change AlgebraicGeometry.Scheme.Spec.map (Opposite.op (CommRingCat.ofHom (g k.unop).toRingHom) ≫
           Opposite.op φR) = _
         rw [Functor.map_comp, ← hπ, hφ', hmapid]
         exact hproj
@@ -359,3 +361,4 @@ theorem locallyOfFinitePresentation_of_limitPreserving_yoneda
 end AlgebraicGeometry
 
 end
+end Stacks

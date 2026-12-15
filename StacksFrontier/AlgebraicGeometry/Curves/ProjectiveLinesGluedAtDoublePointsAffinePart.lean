@@ -37,9 +37,11 @@ the two points at infinity. **`U` is affine, and its ring of functions is the eq
 
 noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -93,7 +95,7 @@ theorem preimage_gluedCurveAffinePart (b : Bool) :
     simp [gluedCurveInfinities, hinj.eq_iff, hother]
 
 private theorem projectiveLineXChart_comp_mem_gluedCurveAffinePart (b : Bool)
-    (w : Spec (.of k[X])) :
+    (w : AlgebraicGeometry.Spec (.of k[X])) :
     (projectiveLineXChart k ≫ gluedCurveComponent k pts hpts b).base w ∈
       (gluedCurveAffinePart k pts hpts : Set (gluedCurve k pts hpts)) := by
   change (gluedCurveComponent k pts hpts b).base ((projectiveLineXChart k).base w) ∈ _
@@ -118,11 +120,11 @@ theorem coe_gluedCurveAffinePart :
 
 /-- The affine line of a copy of `ℙ¹_k`, as a morphism into `U`. -/
 def gluedCurveAffinePartChart (b : Bool) :
-    Spec (.of k[X]) ⟶ (gluedCurveAffinePart k pts hpts).toScheme :=
-  IsOpenImmersion.lift (gluedCurveAffinePart k pts hpts).ι
+    AlgebraicGeometry.Spec (.of k[X]) ⟶ (gluedCurveAffinePart k pts hpts).toScheme :=
+  AlgebraicGeometry.IsOpenImmersion.lift (gluedCurveAffinePart k pts hpts).ι
     (projectiveLineXChart k ≫ gluedCurveComponent k pts hpts b) (by
       rintro _ ⟨w, rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact projectiveLineXChart_comp_mem_gluedCurveAffinePart k pts hpts b w)
 
 /-- The affine line of a copy of `ℙ¹_k`, followed by the inclusion of `U`, is the affine chart of
@@ -131,18 +133,18 @@ def gluedCurveAffinePartChart (b : Bool) :
 theorem gluedCurveAffinePartChart_ι (b : Bool) :
     gluedCurveAffinePartChart k pts hpts b ≫ (gluedCurveAffinePart k pts hpts).ι =
       projectiveLineXChart k ≫ gluedCurveComponent k pts hpts b :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The affine line is the preimage of `U` in each copy of `ℙ¹_k`. -/
 theorem isPullback_gluedCurveAffinePartChart (b : Bool) :
     IsPullback (gluedCurveAffinePartChart k pts hpts b) (projectiveLineXChart k)
       (gluedCurveAffinePart k pts hpts).ι (gluedCurveComponent k pts hpts b) := by
-  let e := IsOpenImmersion.isoOfRangeEq (projectiveLineXChart k)
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (projectiveLineXChart k)
     (pullback.snd (gluedCurveAffinePart k pts hpts).ι (gluedCurveComponent k pts hpts b)) (by
-      rw [Scheme.Pullback.range_snd, Scheme.Opens.range_ι, preimage_gluedCurveAffinePart])
-  refine IsPullback.of_iso_pullback ⟨by simp⟩ e ?_ (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
+      rw [AlgebraicGeometry.Scheme.Pullback.range_snd, AlgebraicGeometry.Scheme.Opens.range_ι, preimage_gluedCurveAffinePart])
+  refine IsPullback.of_iso_pullback ⟨by simp⟩ e ?_ (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
   rw [← cancel_mono (gluedCurveAffinePart k pts hpts).ι, Category.assoc, pullback.condition,
-    ← Category.assoc, IsOpenImmersion.isoOfRangeEq_hom_fac, gluedCurveAffinePartChart_ι]
+    ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac, gluedCurveAffinePartChart_ι]
 
 /-- The three double points are the preimage of the affine line `𝔸¹_k ⊂ ℙ¹_k`. -/
 theorem isPullback_doublePointsToAffineLine :
@@ -165,7 +167,7 @@ theorem isPushout_gluedCurveAffinePart :
   set s := gluedCurveSituation k pts hpts
   let p : (gluedCurveAffinePart k pts hpts).toScheme ⟶ pushoutScheme s :=
     (gluedCurveAffinePart k pts hpts).ι ≫ (gluedCurveIsoPushoutScheme k pts hpts).inv
-  have hw : Flat p ∧ IsSeparated p ∧ LocallyOfFiniteType p ∧ LocallyQuasiFinite p :=
+  have hw : AlgebraicGeometry.Flat p ∧ AlgebraicGeometry.IsSeparated p ∧ AlgebraicGeometry.LocallyOfFiniteType p ∧ AlgebraicGeometry.LocallyQuasiFinite p :=
     ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
   let w : Over (pushoutScheme s) := Over.mk p
   let d := pushoutBaseChangeDiagram s w hw
@@ -189,7 +191,7 @@ theorem isPushout_gluedCurveAffinePart :
       ((Category.comp_id _).trans (IsPullback.isoPullback_hom_snd hX).symm)
       ((Category.comp_id _).trans (Category.id_comp _).symm)
   let eZ := hZ.isoIsPullback _ _ d.left_isPullback
-  let ii : d.Z' ⟶ pullback w.hom (pushoutInl s) := d.i'
+  let ii : d.Z' ⟶ Limits.pullback w.hom (pushoutInl s) := d.i'
   have hZi : eZ.hom ≫ ii = doublePointsToAffineLine k pts ≫ hX.isoPullback.hom :=
     hZ.isoIsPullback_hom_fst _ _ d.left_isPullback
   have hcl : pushoutInl (inducedSituation s d) ≫ c.hom = pullback.fst w.hom (pushoutInl s) :=
@@ -200,7 +202,7 @@ theorem isPushout_gluedCurveAffinePart :
       d.j' ≫ pullback.fst w.hom (pushoutInr s) := by
     rw [← hcl, ← hcr, ← Category.assoc, ← Category.assoc]
     exact congrArg (· ≫ c.hom) hP.w
-  let jj : d.Z' ⟶ pullback w.hom (pushoutInr s) := d.j'
+  let jj : d.Z' ⟶ Limits.pullback w.hom (pushoutInr s) := d.j'
   have hji : ii ≫ pullback.fst w.hom (pushoutInl s) = jj ≫ pullback.fst w.hom (pushoutInr s) :=
     hji₀
   have hZj : eZ.hom ≫ jj = doublePointsToAffineLine k pts ≫ hY.isoPullback.hom := by
@@ -209,7 +211,7 @@ theorem isPushout_gluedCurveAffinePart :
       exact (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·) hX.isoPullback_hom_fst).trans <|
         (doublePointsToAffineLine_comp_gluedCurveAffinePartChart k pts hpts).trans <|
           (congrArg (_ ≫ ·) hY.isoPullback_hom_fst.symm).trans (Category.assoc _ _ _).symm
-    · let sndY : pullback w.hom (pushoutInr s) ⟶ projectiveLine k :=
+    · let sndY : Limits.pullback w.hom (pushoutInr s) ⟶ projectiveLine k :=
         pullback.snd w.hom (pushoutInr s)
       change (eZ.hom ≫ jj) ≫ sndY = (doublePointsToAffineLine k pts ≫ hY.isoPullback.hom) ≫ sndY
       let hh : d.Z' ⟶ doublePointsScheme k pts := d.h
@@ -234,7 +236,7 @@ of the second coordinate `gluingSubringSnd` of the equalizer. -/
 @[reassoc (attr := simp)]
 theorem gluedCurveAffinePartChart_false_comp_iso :
     gluedCurveAffinePartChart k pts hpts false ≫ (gluedCurveAffinePartIso k pts hpts).hom =
-      Spec.map (CommRingCat.ofHom (gluingSubringSnd pts)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (gluingSubringSnd pts)) :=
   IsPushout.inl_isoIsPushout_hom _ _ _ _
 
 /-- Under `gluedCurveAffinePartIso`, the affine line of the second copy of `ℙ¹_k` is the spectrum
@@ -242,13 +244,13 @@ of the first coordinate `gluingSubringFst` of the equalizer. -/
 @[reassoc (attr := simp)]
 theorem gluedCurveAffinePartChart_true_comp_iso :
     gluedCurveAffinePartChart k pts hpts true ≫ (gluedCurveAffinePartIso k pts hpts).hom =
-      Spec.map (CommRingCat.ofHom (gluingSubringFst pts)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (gluingSubringFst pts)) :=
   IsPushout.inr_isoIsPushout_hom _ _ _ _
 
 /-- **`U` is an affine open of the glued curve.** -/
 @[stacks 0DSU "the affine open part U of X, the image of the two affine lines"]
-theorem isAffineOpen_gluedCurveAffinePart : IsAffineOpen (gluedCurveAffinePart k pts hpts) :=
-  IsAffine.of_isIso (gluedCurveAffinePartIso k pts hpts).hom
+theorem isAffineOpen_gluedCurveAffinePart : AlgebraicGeometry.IsAffineOpen (gluedCurveAffinePart k pts hpts) :=
+  AlgebraicGeometry.IsAffine.of_isIso (gluedCurveAffinePartIso k pts hpts).hom
 
 /-- **The functions on `U` are the equalizer** `O_X(U) ⟶ k[t] × k[t] ⇉ ∏ᵢ k[t]/(t - aᵢ)²`: the
 ring of sections of `X` over the affine part is the ring of pairs of polynomials agreeing to first
@@ -257,7 +259,8 @@ order at the three points. -/
 def gluedCurveAffinePartSectionsEquiv :
     Γ(gluedCurve k pts hpts, gluedCurveAffinePart k pts hpts) ≃+* gluingSubring pts :=
   ((gluedCurveAffinePart k pts hpts).topIso.symm ≪≫
-    Scheme.Γ.mapIso (gluedCurveAffinePartIso k pts hpts).op.symm ≪≫
-      Scheme.ΓSpecIso (.of (gluingSubring pts))).commRingCatIsoToRingEquiv
+    AlgebraicGeometry.Scheme.Γ.mapIso (gluedCurveAffinePartIso k pts hpts).op.symm ≪≫
+      AlgebraicGeometry.Scheme.ΓSpecIso (.of (gluingSubring pts))).commRingCatIsoToRingEquiv
 
 end AlgebraicGeometry
+end Stacks

@@ -66,12 +66,12 @@ namespace AlgebraicTopology
 
 /-- A simplicial homotopy equivalence in an abelian category is a quasi-isomorphism on the
 reindexed Moore complexes. -/
-theorem quasiIso_alternatingFaceMapCochainComplex_map_of_homotopyEquivalences {A : Type*}
+theorem _root_.Stacks.AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_of_homotopyEquivalences {A : Type*}
     [Category* A] [Abelian A] {P P' : SimplicialObject A} {f : P ⟶ P'}
-    (hf : SimplicialObject.homotopyEquivalences A f) :
-    QuasiIso ((alternatingFaceMapCochainComplex A).map f) :=
-  (quasiIso_alternatingFaceMapCochainComplex_map_iff f).2 fun n =>
-    SimplicialObject.isInvertedBy_homologyFunctor_alternatingFaceMapComplex n f hf
+    (hf : Stacks.CategoryTheory.SimplicialObject.homotopyEquivalences A f) :
+    QuasiIso ((Stacks.AlgebraicTopology.alternatingFaceMapCochainComplex A).map f) :=
+  (Stacks.AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_iff f).2 fun n =>
+    Stacks.CategoryTheory.SimplicialObject.isInvertedBy_homologyFunctor_alternatingFaceMapComplex n f hf
 
 end AlgebraicTopology
 
@@ -99,19 +99,19 @@ quasi-isomorphism as soon as, for every object `V` of `C`, the reindexed Moore c
 restriction to the slice `Δ × {V}` is one. -/
 theorem quasiIso_mooreAbPresheafCochain_map_of_forall_whiskerLeft
     {P P' : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}} (f : P ⟶ P')
-    (hf : ∀ V : C, QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
-      (Functor.whiskerLeft (Functor.prodSectionFst V).op f))) :
+    (hf : ∀ V : C, QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+      (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionFst V).op f))) :
     QuasiIso ((mooreAbPresheafCochain (C := C)).map f) := by
   refine quasiIso_mooreAbPresheafCochain_map_of_forall f fun V => ?_
   have h2 : QuasiIso (((SimplicialObject.whiskering (Cᵒᵖ ⥤ AddCommGrpCat.{u})
       AddCommGrpCat.{u}).obj ((evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (op V)) ⋙
-        alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
+        AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u}).map
           ((simplicialCurry AddCommGrpCat.{u}).map f)) := hf V
-  refine quasiIso_of_comp_right _ ((alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
+  refine quasiIso_of_comp_right _ ((AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso
     ((evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (op V))).hom.app
       ((simplicialCurry AddCommGrpCat.{u}).obj P'))
     (hφφ' := ?_)
-  erw [(alternatingFaceMapCochainComplexCompMapHomologicalComplexIso _).hom.naturality]
+  erw [(AlgebraicTopology.alternatingFaceMapCochainComplexCompMapHomologicalComplexIso _).hom.naturality]
   infer_instance
 
 /-! ### The projection away from the simplex factor -/
@@ -122,18 +122,18 @@ quasi-isomorphism of presheaf-level Moore complexes. -/
 theorem quasiIso_mooreAbPresheafCochain_copowerMap_prodProjIndex
     (P : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}) (X : SimplexCategory × C) :
     QuasiIso ((mooreAbPresheafCochain (C := C)).map
-      (Functor.copowerMap (𝟙 P) (prodProjIndex X))) :=
+      (CategoryTheory.Functor.copowerMap (𝟙 P) (prodProjIndex X))) :=
   quasiIso_mooreAbPresheafCochain_map_of_forall_whiskerLeft _ fun V =>
-    quasiIso_alternatingFaceMapCochainComplex_map_of_homotopyEquivalences
+    AlgebraicTopology.quasiIso_alternatingFaceMapCochainComplex_map_of_homotopyEquivalences
       (homotopyEquivalences_copowerMap_prodProjIndex_fibre
-        ((Functor.prodSectionFst V).op ⋙ P) X V)
+        ((CategoryTheory.Functor.prodSectionFst V).op ⋙ P) X V)
 
 /-- Multiplying an abelian presheaf on `Δ × C` by the projection
 `Stacks.SimplicialSite.prodProjIndex X` away from the simplex factor is a quasi-isomorphism of
 the complexes `s(-)`. -/
 theorem quasiIso_mooreAbSheafCochain_copowerMap_prodProjIndex
     (P : (SimplexCategory × C)ᵒᵖ ⥤ AddCommGrpCat.{u}) (X : SimplexCategory × C) :
-    QuasiIso ((mooreAbSheafCochain J).map (Functor.copowerMap (𝟙 P) (prodProjIndex X))) :=
+    QuasiIso ((mooreAbSheafCochain J).map (CategoryTheory.Functor.copowerMap (𝟙 P) (prodProjIndex X))) :=
   quasiIso_mapHomologicalComplex_presheafToSheaf J _
     (quasiIso_mooreAbPresheafCochain_copowerMap_prodProjIndex P X)
 
@@ -145,38 +145,38 @@ variable {O O' : (SimplexCategory × C)ᵒᵖ ⥤ CommRingCat.{u}} (θ : O ⟶ O
 `h_{X₂} ∘ pr₂` is a quasi-isomorphism of complexes `s(-)`, then so is its copower by the
 representable `h_X` itself. -/
 theorem quasiIso_mooreAbSheafCochain_copowerMap_uliftYoneda (X : SimplexCategory × C)
-    (hstep : QuasiIso ((mooreAbSheafCochain J).map (Functor.copowerMap (unitMap' θ)
+    (hstep : QuasiIso ((mooreAbSheafCochain J).map (CategoryTheory.Functor.copowerMap (unitMap' θ)
       (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ uliftYoneda.{u}.obj X.2))))) :
     QuasiIso ((mooreAbSheafCochain J).map
-      (Functor.copowerMap (unitMap' θ) (𝟙 (uliftYoneda.{u}.obj X)))) := by
-  have hsq : Functor.copowerMap (unitMap' θ) (𝟙 (uliftYoneda.{u}.obj X)) ≫
-        Functor.copowerMap (𝟙 (unitPresheaf' O')) (prodProjIndex X) =
-      Functor.copowerMap (𝟙 (unitPresheaf' O)) (prodProjIndex X) ≫
-        Functor.copowerMap (unitMap' θ)
+      (CategoryTheory.Functor.copowerMap (unitMap' θ) (𝟙 (uliftYoneda.{u}.obj X)))) := by
+  have hsq : CategoryTheory.Functor.copowerMap (unitMap' θ) (𝟙 (uliftYoneda.{u}.obj X)) ≫
+        CategoryTheory.Functor.copowerMap (𝟙 (unitPresheaf' O')) (prodProjIndex X) =
+      CategoryTheory.Functor.copowerMap (𝟙 (unitPresheaf' O)) (prodProjIndex X) ≫
+        CategoryTheory.Functor.copowerMap (unitMap' θ)
           (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ uliftYoneda.{u}.obj X.2)) := by
-    simp only [Functor.copowerMap_comp, Category.comp_id, Category.id_comp]
+    simp only [CategoryTheory.Functor.copowerMap_comp, Category.comp_id, Category.id_comp]
   have h₂ : QuasiIso ((mooreAbSheafCochain J).map
-      (Functor.copowerMap (𝟙 (unitPresheaf' O')) (prodProjIndex X))) :=
+      (CategoryTheory.Functor.copowerMap (𝟙 (unitPresheaf' O')) (prodProjIndex X))) :=
     quasiIso_mooreAbSheafCochain_copowerMap_prodProjIndex J (unitPresheaf' O') X
   have h₁ : QuasiIso ((mooreAbSheafCochain J).map
-      (Functor.copowerMap (𝟙 (unitPresheaf' O)) (prodProjIndex X))) :=
+      (CategoryTheory.Functor.copowerMap (𝟙 (unitPresheaf' O)) (prodProjIndex X))) :=
     quasiIso_mooreAbSheafCochain_copowerMap_prodProjIndex J (unitPresheaf' O) X
   refine quasiIso_of_comp_right _ ((mooreAbSheafCochain J).map
-    (Functor.copowerMap (𝟙 (unitPresheaf' O')) (prodProjIndex X))) (hφφ' := ?_)
+    (CategoryTheory.Functor.copowerMap (𝟙 (unitPresheaf' O')) (prodProjIndex X))) (hφφ' := ?_)
   rw [← Functor.map_comp, hsq, Functor.map_comp]
   infer_instance
 
 /-- The base-change unit is a quasi-isomorphism of complexes `s(-)` at the free simplicial
 module `O⟨F⟩` as soon as the copower by `F` of the homomorphism of structure rings is one. -/
 theorem quasiIso_mooreSheafBaseChange_app_free {F : (SimplexCategory × C)ᵒᵖ ⥤ Type u}
-    (hF : QuasiIso ((mooreAbSheafCochain J).map (Functor.copowerMap (unitMap' θ) (𝟙 F)))) :
+    (hF : QuasiIso ((mooreAbSheafCochain J).map (CategoryTheory.Functor.copowerMap (unitMap' θ) (𝟙 F)))) :
     QuasiIso ((mooreSheafBaseChange J θ).app
       ((PresheafOfModules.free (ringPresheaf O)).obj F)) := by
   have key : (mooreSheafBaseChange J θ).app
         ((PresheafOfModules.free (ringPresheaf O)).obj F) =
       (mooreAbSheafCochain J).map
         ((PresheafOfModules.copowerFreeIso' (ringPresheaf O) F).inv ≫
-          Functor.copowerMap (unitMap' θ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso' θ F).hom) := by
+          CategoryTheory.Functor.copowerMap (unitMap' θ) (𝟙 F) ≫ (changeOfRingsFreeCopowerIso' θ F).hom) := by
     rw [copowerFreeIso_unitMap_copowerMap', ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
     rfl
   rw [key, Functor.map_comp, Functor.map_comp]
@@ -186,7 +186,7 @@ theorem quasiIso_mooreSheafBaseChange_app_free {F : (SimplexCategory × C)ᵒᵖ
 module on a universe-lifted representable, provided it is one on the copower of the structure
 ring by every pulled-back representable. -/
 theorem quasiIso_mooreSheafBaseChange_app_freeUliftYoneda
-    (hstep : ∀ U : C, QuasiIso ((mooreAbSheafCochain J).map (Functor.copowerMap (unitMap' θ)
+    (hstep : ∀ U : C, QuasiIso ((mooreAbSheafCochain J).map (CategoryTheory.Functor.copowerMap (unitMap' θ)
       (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ uliftYoneda.{u}.obj U)))))
     (X : SimplexCategory × C) :
     QuasiIso ((mooreSheafBaseChange J θ).app
@@ -226,10 +226,10 @@ theorem quasiIso_app_sigma_sheaf {D : Type*} [Category* D] {I : Type u}
 quasi-isomorphism at the standard cover `M.stdCover'` of a simplicial module `M`, provided it is
 one on the copower of the structure ring by every pulled-back representable. -/
 theorem quasiIso_mooreSheafBaseChange_app_stdCover
-    (hstep : ∀ U : C, QuasiIso ((mooreAbSheafCochain J).map (Functor.copowerMap (unitMap' θ)
+    (hstep : ∀ U : C, QuasiIso ((mooreAbSheafCochain J).map (CategoryTheory.Functor.copowerMap (unitMap' θ)
       (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ uliftYoneda.{u}.obj U)))))
     (M : PresheafOfModules.{u} (ringPresheaf O)) :
-    QuasiIso ((mooreSheafBaseChange J θ).app M.stdCover') := by
+    QuasiIso ((mooreSheafBaseChange J θ).app (Stacks.PresheafOfModules.stdCover' M)) := by
   have h : ∀ m : M.Elements, QuasiIso ((mooreSheafBaseChange J θ).app
       ((PresheafOfModules.free (ringPresheaf O)).obj (uliftYoneda.{u}.obj m.obj.unop))) :=
     fun m => quasiIso_mooreSheafBaseChange_app_freeUliftYoneda J θ hstep m.obj.unop
@@ -246,7 +246,7 @@ theorem quasiIso_mooreSheafBaseChange_app_stdCover
 term of a resolution by standard covers**, provided it is one on the copower of the structure
 ring by every pulled-back representable `h_U ∘ pr₂`. -/
 theorem quasiIso_mooreSheafBaseChange_app_of_isStdCover
-    (hstep : ∀ U : C, QuasiIso ((mooreAbSheafCochain J).map (Functor.copowerMap (unitMap' θ)
+    (hstep : ∀ U : C, QuasiIso ((mooreAbSheafCochain J).map (CategoryTheory.Functor.copowerMap (unitMap' θ)
       (𝟙 ((CategoryTheory.Prod.snd SimplexCategory C).op ⋙ uliftYoneda.{u}.obj U)))))
     {N : PresheafOfModules.{u} (ringPresheaf O)} (hN : PresheafOfModules.IsStdCover N) :
     QuasiIso ((mooreSheafBaseChange J θ).app N) := by
@@ -259,7 +259,7 @@ theorem quasiIso_mooreSheafBaseChange_app_of_isStdCover
     infer_instance
   · have h := (mooreSheafBaseChange J θ).naturality e.hom
     have key : (mooreSheafBaseChange J θ).app N =
-        (mooreSheafCochain J O).map e.hom ≫ (mooreSheafBaseChange J θ).app N'.stdCover' ≫
+        (mooreSheafCochain J O).map e.hom ≫ (mooreSheafBaseChange J θ).app (Stacks.PresheafOfModules.stdCover' N') ≫
           (changeOfRings θ ⋙ mooreSheafCochain J O').map e.inv := by
       rw [← Category.assoc, h, Category.assoc, ← Functor.map_comp, e.hom_inv_id,
         CategoryTheory.Functor.map_id, Category.comp_id]

@@ -49,15 +49,17 @@ equality is machine-checked, quantified over the two instances; a consumer writt
 * [Stacks Project, Tag 04YW](https://stacks.math.columbia.edu/tag/04YW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04YW, the DM condition.** A 1-morphism of algebraic stacks over `S` is
 *Deligne–Mumford* when its relative diagonal is representable by algebraic spaces and
@@ -76,9 +78,9 @@ abbrev IsDM {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Pr
       (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p T.val.p y
-          (CatFiberedInGroupoids.homFunctor Δ))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p T.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor Δ))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsUnramified B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
@@ -86,3 +88,4 @@ abbrev IsDM {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) : Pr
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

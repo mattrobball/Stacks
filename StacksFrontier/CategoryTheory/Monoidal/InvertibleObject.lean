@@ -26,9 +26,11 @@ of categories, and exactly when `tensorRight X` is.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.MonoidalCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory _root_.CategoryTheory MonoidalCategory
 
 variable {C : Type*} [Category C] [MonoidalCategory C]
 
@@ -124,3 +126,4 @@ theorem invertible_tfae (X : C) :
   tfae_finish
 
 end CategoryTheory.MonoidalCategory
+end Stacks

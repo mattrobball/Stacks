@@ -90,9 +90,10 @@ original one, so all three underlying maps already have the same source and targ
   [Tag 0GZJ](https://stacks.math.columbia.edu/tag/0GZJ) are where such a system is used.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -161,7 +162,7 @@ theorem restrictTensorHomotopyTrans_comp_app (χ : Ak.Hom Am) (σ : Am.Hom An)
     (τν : restrictScalarsFunctor (σ.comp χ) ⋙ tensorCompFunctor P ⟶ tensorCompFunctor S)
     (hτ : ∀ Y : DifferentialGradedModule.{u, u, u} An,
       τν.app Y = τχ.app ((restrictScalarsFunctor σ).obj Y) ≫ τσ.app Y)
-    (Z : HomotopyCategory An) :
+    (Z : Stacks.DifferentialGradedModule.HomotopyCategory An) :
     (restrictTensorHomotopyTrans (σ.comp χ) P S τν).app Z =
       (restrictTensorHomotopyTrans χ P Q τχ).app ((restrictScalarsHomotopyFunctor σ).obj Z) ≫
         (restrictTensorHomotopyTrans σ Q S τσ).app Z := by
@@ -299,7 +300,7 @@ theorem derivedTensorRestrictTrans_comp_app (χ : Ak.Hom Am) (σ : Am.Hom An) (�
       (restrictTensorHomotopyTrans (σ.comp χ) P S
         (tensorCompNatTransOfSemilinear (σ.comp χ) P S gf))
       (derivedRestrictionComp χ σ).hom Z
-      (congrArg (fun F : HomotopyCategory An ⥤ HomotopyCategory Ak => F ⋙ (quasiIsomorphisms' Ak).Q)
+      (congrArg (fun F : Stacks.DifferentialGradedModule.HomotopyCategory An ⥤ Stacks.DifferentialGradedModule.HomotopyCategory Ak => F ⋙ (quasiIsomorphisms' Ak).Q)
         (restrictScalarsHomotopyFunctor_comp χ σ)) rfl
       ((derivedTensorRestrictTrans_app_comp_counit χ P Q _ _).trans
         (derivedTensorRestrictTransQuotient_app χ P Q _ _))
@@ -478,3 +479,4 @@ end StrictBimoduleSystem
 end DifferentialGraded
 
 end
+end Stacks

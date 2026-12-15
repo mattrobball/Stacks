@@ -57,6 +57,7 @@ functors with the composite of their derived functors.
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -64,13 +65,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ w₄ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {U X V W : AlgebraicSpaces B S hS} {j : U ⟶ X} {jV : V ⟶ X} {jW : W ⟶ V} {p : W ⟶ U}
   (sq : IsPullback jW p jV j) (hj : IsEtale B S hS j.hom) (hjV : IsEtale B S hS jV.hom)
@@ -124,12 +126,12 @@ noncomputable def derivedRestrictEtaleModuleLowerShriekMap :
             (isEtale_of_isPullback B S hS p jW j jV sq.flip hj)).mapDerivedCategory ⟶
       (etaleModuleLowerShriek B S hS j hj).mapDerivedCategory ⋙
         (etaleModulePullback.{u, u} B S hS jV hjV).mapDerivedCategory :=
-  (Functor.mapDerivedCategoryComp _ _).inv ≫
+  (CategoryTheory.Functor.mapDerivedCategoryComp _ _).inv ≫
     NatTrans.mapDerivedCategory (restrictExtensionByZeroMap B S hS sq hj hjV
       (etaleModuleLowerShriekAdjunction B S hS j hj)
       (etaleModuleLowerShriekAdjunction B S hS jW
         (isEtale_of_isPullback B S hS p jW j jV sq.flip hj))) ≫
-      (Functor.mapDerivedCategoryComp _ _).hom
+      (CategoryTheory.Functor.mapDerivedCategoryComp _ _).hom
 
 /-- **Stacks 08HA.** Let `j : U ⟶ X` and `j_V : V ⟶ X` be étale morphisms of algebraic spaces, let
 `W = V ×_X U` with projections `j_W : W ⟶ V` and `p : W ⟶ U`, and let `E` be an object of the
@@ -162,3 +164,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

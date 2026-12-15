@@ -26,15 +26,17 @@ public import StacksFrontier.AlgebraicGeometry.Stacks.SecondRelativeDiagonalIner
 * [Stacks Project, Tag 0CQ8](https://stacks.math.columbia.edu/tag/0CQ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Being an immersion depends on a 1-morphism only up to 2-isomorphism**: the 2-commutative
 square with identities as horizontal sides transports representability and the relative property
@@ -45,7 +47,7 @@ theorem isImmersion_of_twoIso {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} {f g :
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳.val.val.obj))
   have hb : Functor.IsEquivalence (BasedFunctor.id 𝒴.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒴.val.val.obj))
-  let e' : f.hom ≅ g.hom := Bicategory.InducedBicategory.isoHom e
+  let e' : f.hom ≅ g.hom := CategoryTheory.Bicategory.InducedBicategory.isoHom e
   let α := twoIsoHomIso B S hS e'
   exact ⟨(isRepresentableByAlgebraicSpaces_iff_of_equivalences B S hS g.hom.hom f.hom.hom
       (BasedFunctor.id _) (BasedFunctor.id _) α).1 h.1,
@@ -64,14 +66,14 @@ theorem isGerbeOver_algebraicSpaceStackMap_of_isIso {X Y : (BigFppfOver B S hS)�
   have h₂ : algebraicSpaceStackMap.{u, w} B S hS hX hY t ≫
       algebraicSpaceStackMap.{u, w} B S hS hY hX (inv t) = 𝟙 _ := by
     rw [← algebraicSpaceStackMap_comp_eq, IsIso.hom_inv_id, algebraicSpaceStackMap_id_eq]
-  have hu : (CatFiberedInGroupoids.homFunctor
+  have hu : (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (algebraicSpaceStackMap.{u, w} B S hS hY hX (inv t)).hom).IsEquivalence := by
-    refine (CategoryTheory.Equivalence.mk (CatFiberedInGroupoids.homFunctor
+    refine (CategoryTheory.Equivalence.mk (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (algebraicSpaceStackMap.{u, w} B S hS hY hX (inv t)).hom)
-      (CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hX hY t).hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hX hY t).hom)
       (eqToIso ?_) (eqToIso ?_)).isEquivalence_functor
-    · exact (congrArg (fun m => CatFiberedInGroupoids.homFunctor m.hom) h₁).symm
-    · exact congrArg (fun m => CatFiberedInGroupoids.homFunctor m.hom) h₂
+    · exact (congrArg (fun m => CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom) h₁).symm
+    · exact congrArg (fun m => CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom) h₂
   exact isGerbeOver_of_isEquivalence_comp B S hS _ _ (𝟙 _) hu (eqToIso h₁)
     (CategoryTheory.isGerbeOver_id _ (algebraicSpaceStack.{u, w} B S hS Y hY).val.property)
 
@@ -101,10 +103,10 @@ theorem isQuasiCompactMorphism_inertiaProjection_of_isQuasiSeparated
         𝒳.val (twoFibreProductAlgebraicStack B S hS f f).val 𝒳.val
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (relativeDiagonalAlgebraicStacks B S hS f).hom
           (relativeDiagonalAlgebraicStacks B S hS f).hom)
-        (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
           (relativeDiagonalAlgebraicStacks B S hS f).hom
           (relativeDiagonalAlgebraicStacks B S hS f).hom)
         hf.1)
@@ -126,3 +128,4 @@ theorem isQuasiCompactMorphism_inertiaProjection_of_isQuasiSeparated
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

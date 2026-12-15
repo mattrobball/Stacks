@@ -232,15 +232,17 @@ coherence predicates are passed positionally.
 * [Stacks Project, Tag 02OC](https://stacks.math.columbia.edu/tag/02OC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec (AlgebraSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Algebraization (HasProperSupport)
 
@@ -250,7 +252,7 @@ open Stacks.Algebraization (HasProperSupport)
 a family of morphisms of modules, and composition and the identity are computed componentwise, so
 an isomorphism of systems is componentwise an isomorphism. -/
 public def AdicCoherentModuleSystem.isoApp {A : Type u} [CommRing A] {I : Ideal A}
-    {X : Scheme.{u}} {f : X ⟶ Spec (.of A)} [LocallyOfFiniteType f]
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)} [AlgebraicGeometry.LocallyOfFiniteType f]
     {F G : AdicCoherentModuleSystem A I f} (e : F ≅ G) (n : ℕ) :
     F.obj n ≅ G.obj n where
   hom := e.hom.app n
@@ -279,9 +281,9 @@ as a definition because that file states its theorem against it, and because the
 `AlgebraicGeometry.adicFiniteAlgebraAlgebraization_of_systemTransport` — which discharges it
 rather than taking it — reads more plainly for naming the condition. -/
 public def AlgebraSheafProperSupportBridge : Prop :=
-  ∀ {T S : Scheme.{u}} (g : T ⟶ S) [LocallyOfFiniteType g] (E : AlgebraSheaf T)
+  ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g] (E : AlgebraSheaf T)
     (hqc : AlgebraSheaf.IsQuasicoherent E), AlgebraSheaf.IsFinite E →
-      (IsProper (@relativeSpecToBase _ E hqc ≫ g) ↔
+      (AlgebraicGeometry.IsProper (@relativeSpecToBase _ E hqc ≫ g) ↔
         HasProperSupport g (AlgebraSheaf.underlyingModule E))
 
 /-- **The algebra structure on a module algebraization, in a form that is FALSE.** This
@@ -313,11 +315,11 @@ nothing about a module produces one. The source transports the multiplications
 the implementation notes of this file for the inputs that needs and for where the library keeps
 them. -/
 public def AdicAlgebraStructureTransport (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] : Prop :=
+    (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] : Prop :=
   (adicThickeningCompletionFunctor A I f).IsEquivalence →
   ∀ (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n)) (N : X.Modules),
-    _root_.SheafOfModules.IsCoherent.{u} N → HasProperSupport f N →
-    (∀ n, Nonempty ((Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj N ≅
+    Root.SheafOfModules.IsCoherent.{u} N → HasProperSupport f N →
+    (∀ n, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj N ≅
       AlgebraSheaf.underlyingModule (B n))) →
     ∃ C : AlgebraSheaf X, Nonempty (AlgebraSheaf.underlyingModule C ≅ N) ∧
       ∀ n, Nonempty ((algebraPullback (pullback.fst f (adicThickeningι A I n))).obj C ≅ B n)
@@ -325,3 +327,4 @@ public def AdicAlgebraStructureTransport (A : Type u) [CommRing A] [IsNoetherian
 end AlgebraicGeometry
 
 end
+end Stacks

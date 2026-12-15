@@ -51,6 +51,7 @@ formulation of the Stacks Project.
 * [Stacks Project, Tag 01JA](https://stacks.math.columbia.edu/tag/01JA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -58,6 +59,7 @@ open CategoryTheory TopologicalSpace
 universe v u
 
 namespace AlgebraicGeometry.LocallyRingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.LocallyRingedSpace
 
 /-- **Stacks 01JA.** A glueing data of locally ringed spaces: an index type `ι`, locally ringed
 spaces `X i`, open subspaces `U i j ⊆ X i` with `U i i = X i`, and isomorphisms of locally ringed
@@ -73,7 +75,7 @@ structure OpensGlueData where
   /-- The index set. -/
   ι : Type v
   /-- The locally ringed spaces to be glued. -/
-  X : ι → LocallyRingedSpace.{u}
+  X : ι → AlgebraicGeometry.LocallyRingedSpace.{u}
   /-- The open subspace `U i j` of `X i`. -/
   U : ∀ i, ι → Opens (X i).toTopCat
   /-- `U i i` is all of `X i`. -/
@@ -128,7 +130,7 @@ theorem φ_self (i : D.ι) : (D.φ i i).hom = 𝟙 _ := by
       refine ⟨⟨y, ?_⟩, rfl⟩
       change ((D.X i).ofRestrict (D.U i i).isOpenEmbedding).base y ∈ D.U i i
       exact y.property
-    exact LocallyRingedSpace.IsOpenImmersion.to_iso r
+    exact AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.to_iso r
   rw [hψ', hρ', Category.assoc] at h
   have h' : (D.φ i i).hom ≫ (D.φ i i).hom = (D.φ i i).hom := by
     rw [← cancel_epi r, ← cancel_mono ((D.X i).ofRestrict (D.U i i).isOpenEmbedding),
@@ -141,3 +143,4 @@ end OpensGlueData
 end AlgebraicGeometry.LocallyRingedSpace
 
 end
+end Stacks

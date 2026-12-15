@@ -66,17 +66,17 @@ descends from the affine opens: quasi-coherence by
 `AlgebraicGeometry.isQuasicoherent_of_restrict_isAffineOpen` and finite type by
 `AlgebraicGeometry.isFiniteType_of_restrict` applied to the family of all affine opens. -/
 public theorem isCoherent_of_isAffineOpen_restrict [IsLocallyNoetherian X] (F : X.Modules)
-    (hF : ∀ W : X.Opens, IsAffineOpen W → _root_.SheafOfModules.IsCoherent (F.restrict W.ι)) :
-    _root_.SheafOfModules.IsCoherent F := by
+    (hF : ∀ W : X.Opens, IsAffineOpen W → Root.SheafOfModules.IsCoherent (F.restrict W.ι)) :
+    Root.SheafOfModules.IsCoherent F := by
   have hq : F.IsQuasicoherent := by
-    refine isQuasicoherent_of_restrict_isAffineOpen F fun W hW => ?_
+    refine AlgebraicGeometry.isQuasicoherent_of_restrict_isAffineOpen F fun W hW => ?_
     have := hF W hW
     exact isQuasicoherent_of_isCoherent _
   have hft : F.IsFiniteType := by
-    refine isFiniteType_of_restrict F (fun V : X.affineOpens => (V : X.Opens))
+    refine AlgebraicGeometry.isFiniteType_of_restrict F (fun V : X.affineOpens => (V : X.Opens))
       (iSup_affineOpens_eq_top X) fun V => ?_
     have := hF (V : X.Opens) V.property
-    exact _root_.SheafOfModules.IsCoherent.isFiniteType
+    exact Root.SheafOfModules.IsCoherent.isFiniteType
   exact Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType
     F
 
@@ -89,7 +89,7 @@ By [Stacks, Tag 0AY3] a coherent module is reflexive exactly when all of its sta
 stalk of `F` at a point `x` of an affine open `W` is the stalk of `F|_W` there, by
 `Stacks.AlgebraicGeometry.ReflexiveEquivalence.isReflexive_stalk_of_isReflexive_stalk_restrict`. -/
 public theorem isReflexive_of_isAffineOpen_restrict [IsLocallyNoetherian X] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F]
+    [Root.SheafOfModules.IsCoherent F]
     (hF : ∀ W : X.Opens, IsAffineOpen W → IsReflexive (F.restrict W.ι)) :
     IsReflexive F := by
   have hfp : F.IsFinitePresentation := isFinitePresentation_of_isCoherent F
@@ -98,7 +98,7 @@ public theorem isReflexive_of_isAffineOpen_restrict [IsLocallyNoetherian X] (F :
   obtain ⟨W, hW, hxW, -⟩ :=
     exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
   have : IsLocallyNoetherian W.toScheme := isLocallyNoetherian_of_isOpenImmersion W.ι
-  have hc : _root_.SheafOfModules.IsCoherent (F.restrict W.ι) := isCoherent_restrict W F
+  have hc : Root.SheafOfModules.IsCoherent (F.restrict W.ι) := isCoherent_restrict W F
   have hfp' : (F.restrict W.ι).IsFinitePresentation := isFinitePresentation_of_isCoherent _
   have hdfp' : (dualSheaf (F.restrict W.ι)).IsFinitePresentation :=
     isFinitePresentation_dualSheaf _

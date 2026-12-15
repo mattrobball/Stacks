@@ -31,6 +31,7 @@ inequality, and is imposed instead by writing that universe as a maximum: `A : T
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -38,6 +39,7 @@ open CategoryTheory
 universe u₁ u₂ u₃ w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u₁} {A : Type u₂} {T : Type (max u₂ u₃)}
   [CommRing R] [CommRing A] [CommRing T]
@@ -46,7 +48,7 @@ variable {R : Type u₁} {A : Type u₂} {T : Type (max u₂ u₃)}
 target ring `T` whose universe contains that of `A`: extending scalars along `ρ : R ⟶ A` and then
 along `η : A ⟶ T` is extending them along `η ∘ ρ`, since `T ⊗_A (A ⊗_R M) = T ⊗_R M`. -/
 def extendScalarsCompObjIso (ρ : R →+* A) (η : A →+* T) (M : ModuleCat.{w} R) :
-    (extendScalars η).obj ((extendScalars ρ).obj M) ≅ (extendScalars (η.comp ρ)).obj M := by
+    (_root_.ModuleCat.extendScalars η).obj ((_root_.ModuleCat.extendScalars ρ).obj M) ≅ (_root_.ModuleCat.extendScalars (η.comp ρ)).obj M := by
   letI : Algebra R A := ρ.toAlgebra
   letI : Algebra A T := η.toAlgebra
   letI : Algebra R T := (η.comp ρ).toAlgebra
@@ -58,3 +60,4 @@ def extendScalarsCompObjIso (ρ : R →+* A) (η : A →+* T) (M : ModuleCat.{w}
 end ModuleCat
 
 end
+end Stacks

@@ -36,9 +36,11 @@ consumers index by a preorder and because this makes both statements usable with
 
 @[expose] public section
 
+namespace Stacks
 universe u v w w'
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [Ring R] {J : Type v} [Preorder J] [IsDirected J (· ≤ ·)]
   {N : J → Type w} [∀ j, AddCommGroup (N j)] [∀ j, Module R (N j)]
@@ -142,3 +144,4 @@ theorem FinitePresentation.exists_lift [Module.FinitePresentation R M]
   simpa using this
 
 end Module
+end Stacks

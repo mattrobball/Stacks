@@ -28,16 +28,18 @@ Let `X` be a scheme and `ℰ` a finite locally free sheaf of `𝒪_X`-modules, i
 * [Stacks Project, Tag 01CK](https://stacks.math.columbia.edu/tag/01CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.FiniteLocallyFree
 
 universe u
 
 namespace AlgebraicGeometry.VectorBundleKZero
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The second symmetric power of a finite locally free module on a scheme is finite locally
 free.** -/
@@ -46,7 +48,7 @@ theorem isFiniteLocallyFree_secondSymmetricPower (E : X.Modules)
     IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) (secondSymmetricPower X E) :=
   Stacks.SheafOfModules.isFiniteLocallyFree_symmetricPower
     (J := _root_.Opens.grothendieckTopology (X : TopCat)) (Osharp := X.sheaf)
-    (_root_.SheafOfModules.algebras _ E) 2 hE
+    (SheafOfModules.algebras _ E) 2 hE
 
 /-- **The second exterior power of a finite locally free module on a scheme is finite locally
 free.** -/
@@ -59,3 +61,4 @@ theorem isFiniteLocallyFree_secondExteriorPower (E : X.Modules)
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

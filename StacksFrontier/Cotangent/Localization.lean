@@ -98,9 +98,10 @@ in a single universe, so all four rings are taken in `Type u`.
 * [Stacks Project, Tag 0660](https://stacks.math.columbia.edu/tag/0660), Tor independence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
@@ -109,6 +110,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 section Localization
 
@@ -217,3 +219,4 @@ end Localization
 end CommAlgCat
 
 end
+end Stacks

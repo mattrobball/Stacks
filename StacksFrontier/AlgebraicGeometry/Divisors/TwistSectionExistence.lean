@@ -69,11 +69,11 @@ the image of any global section of `𝒪_X`. -/
 theorem exists_notMem_range_unitToInvertibleSheaf (D : X.IdealSheafData)
     [IsEffectiveCartierDivisor D]
     [FiniteDimensional k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
     {d : ℕ}
     (hd : Module.finrank k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
-    (hd' : d ≤ Module.finrank k (cohomologyOverField k f
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
+    (hd' : d ≤ Module.finrank k (AlgebraicGeometry.cohomologyOverField k f
       ((Scheme.Modules.pushforward D.subschemeι).obj
         ((Scheme.Modules.pullback D.subschemeι).obj (modulesInvertibleSheaf D))) 0)) :
     ∃ s : (invertibleSheaf D).sections,
@@ -96,8 +96,8 @@ which `𝒪_{X,x}` is a discrete valuation ring. Given
 
 then `X ∖ {x}` is affine. -/
 theorem isAffineOpen_compl_singleton_of_minimal_of_finrank
-    [IsLocallyNoetherian X] [IsIntegral X]
-    (hf : IsProper f) (hc : IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
+    (hf : IsProper f) (hc : AlgebraicGeometry.IsCurve k f) {x : X} (hx : IsClosed ({x} : Set X))
     [IsDiscreteValuationRing (X.presheaf.stalk x)] {p : ℕ}
     (g : negativeTwist
         (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ (p + 1)) ⟶
@@ -116,11 +116,11 @@ theorem isAffineOpen_compl_singleton_of_minimal_of_finrank
       t ∈ Set.range (_root_.SheafOfModules.sectionsMap (unitToInvertibleSheaf
         (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ p))))
     [FiniteDimensional k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1)]
     {d : ℕ}
     (hd : Module.finrank k
-      (cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
-    (hd' : d ≤ Module.finrank k (cohomologyOverField k f
+      (AlgebraicGeometry.cohomologyOverField k f (_root_.SheafOfModules.unit X.ringCatSheaf) 1) < d)
+    (hd' : d ≤ Module.finrank k (AlgebraicGeometry.cohomologyOverField k f
       ((Scheme.Modules.pushforward
           (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) ^ (p + 1)).subschemeι).obj
         ((Scheme.Modules.pullback

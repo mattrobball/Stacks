@@ -55,8 +55,8 @@ def clopenObj (X : (SmoothProjectiveScheme k).FullSubcategory) (U : X.obj.left.O
     (hU : IsClopen (U : Set X.obj.left)) : (SmoothProjectiveScheme k).FullSubcategory :=
   haveI := isClosedImmersion_ι_of_isClopen hU
   ⟨Over.mk (U.ι ≫ X.obj.hom), (inferInstance : Smooth (U.ι ≫ X.obj.hom)),
-    (isProjectiveMorphism_isClosedImmersion_comp _ _
-        ((isProjective_iff_isProjectiveMorphism_of_isAffine _).1
+    (AlgebraicGeometry.isProjectiveMorphism_isClosedImmersion_comp _ _
+        ((AlgebraicGeometry.isProjective_iff_isProjectiveMorphism_of_isAffine _).1
         (SmoothProjectiveScheme.isProjective X))).isProjective⟩
 
 /-- The underlying scheme of `clopenObj X U hU` is `U`. -/
@@ -140,7 +140,7 @@ theorem isClopen_lowDimPart (n : ℕ) : IsClopen (lowDimPart X n : Set X.obj.lef
   | zero => simpa [lowDimPart] using isClopen_empty
   | succ n ih =>
     rw [lowDimPart, Finset.range_add_one, Finset.sup_insert, TopologicalSpace.Opens.coe_sup]
-    exact (relativeDimensionOpen_isClopen _ _ n).union ih
+    exact (AlgebraicGeometry.relativeDimensionOpen_isClopen _ _ n).union ih
 
 variable (X) in
 /-- `X_{<n+1}` is the union of the part `X_n` of dimension `n` and `X_{<n}`. -/
@@ -188,7 +188,7 @@ theorem induction_relativeDimension (P : (SmoothProjectiveScheme k).FullSubcateg
         IsColimit c →
       P X → P Y → P c.pt)
     (hdim : ∀ (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ),
-        RelativeDimension X.obj.hom d → P X)
+        AlgebraicGeometry.RelativeDimension X.obj.hom d → P X)
     (X : (SmoothProjectiveScheme k).FullSubcategory) : P X := by
   have key (n : ℕ) : P (clopenObj X (lowDimPart X n) (isClopen_lowDimPart X n)) := by
     induction n with
@@ -203,8 +203,8 @@ theorem induction_relativeDimension (P : (SmoothProjectiveScheme k).FullSubcateg
         exact Set.mem_range_self z
       simp [lowDimPart] at hz
     | succ n ih =>
-      have hD := relativeDimensionOpen_isClopen X.obj.hom
-        (fun s ↦ isCohenMacaulay_fiber_of_smooth X.obj.hom s) n
+      have hD := AlgebraicGeometry.relativeDimensionOpen_isClopen X.obj.hom
+        (fun s ↦ AlgebraicGeometry.isCohenMacaulay_fiber_of_smooth X.obj.hom s) n
       obtain ⟨hc⟩ := nonempty_isColimit_clopen (X := X) hD (isClopen_lowDimPart X n)
         (isClopen_lowDimPart X (n + 1))
         ((lowDimPart_succ X n).symm ▸ le_sup_left) ((lowDimPart_succ X n).symm ▸ le_sup_right)

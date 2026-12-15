@@ -41,13 +41,15 @@ canonically `|F|`.
 * [Stacks Project, Tag 03BW](https://stacks.math.columbia.edu/tag/03BW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 03BW "equivalence relation on points" Setoid.ker
 add_to_sga "3 IV 3.3.1" "category of sets" Setoid.ker
@@ -56,7 +58,7 @@ add_to_stacks 03BW "canonical quotient equivalence" Setoid.quotientKerEquivOfSur
 
 namespace Presentation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The relation on the points of the presenting scheme given by the image of the point set
@@ -102,3 +104,4 @@ end Presentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

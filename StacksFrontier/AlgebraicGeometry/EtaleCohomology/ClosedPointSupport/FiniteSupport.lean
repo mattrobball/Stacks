@@ -79,9 +79,10 @@ the theorem consumed downstream takes them as ordinary arguments instead.
 * [Stacks Project, Tag 04CA](https://stacks.math.columbia.edu/tag/04CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w' w v u
 
@@ -146,6 +147,7 @@ private theorem epi_counit_of_epi_counit_kernel {A S : Type*} [Category* A] [Cat
   simp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
@@ -156,8 +158,8 @@ closed field is a strictly henselian local ring, so this is
 Stated at the spectrum of a bare `R : Type u` rather than at an object of the site: that is what
 keeps `CategoryTheory.HasExt` synthesis from diverging at the universe of the coefficients. -/
 public theorem subsingleton_sheafH_of_isSepClosed (B : BigEtaleSite.{u}) (R : Type u)
-    [Field R] [IsSepClosed R] (hR : B.Contains (Spec (.of R)))
-    (G : Sheaf (SmallEtale.topology B (Spec (.of R)) hR) AddCommGrpCat.{u + 1})
+    [Field R] [IsSepClosed R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+    (G : Sheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (.of R)) hR) AddCommGrpCat.{u + 1})
     (q : ℕ) (hq : 1 ≤ q) : Subsingleton (Sheaf.H.{u + 1, u + 1} G q) :=
   let : StrictlyHenselianLocalRing R := StrictlyHenselianLocalRing.of_isSepClosed R
   Stacks.StrictlyHenselian.subsingleton_etaleCohomology.{u, u + 1} B R hR G q hq
@@ -165,7 +167,7 @@ public theorem subsingleton_sheafH_of_isSepClosed (B : BigEtaleSite.{u}) (R : Ty
 /-- **The spectrum of the residue field at a point, as an object of the big étale site.** It is
 below the size cutoff because the morphism from it to `X` is a quasi-compact monomorphism. -/
 public def residueFieldObj (B : BigEtaleSite.{u}) (X : B.Scheme) (x : X.obj) : B.Scheme :=
-  ⟨Spec (.of (ToType (X.obj.residueField x))),
+  ⟨AlgebraicGeometry.Spec (.of (ToType (X.obj.residueField x))),
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (X.obj.fromSpecResidueField x))
       X.property⟩
 
@@ -201,7 +203,7 @@ private abbrev adjunctionAb :
   (smallEtaleBaseChange B i).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
     (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B Z.obj Z.property)
 
-variable [IsClosedImmersion (B.inclusion.map i)]
+variable [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The inverse image of the unit along a closed immersion is an isomorphism. -/
 private theorem isIso_pullbackAb_map_unit (F : SmallEtaleAbelianSheaf B X) :
@@ -252,7 +254,7 @@ private theorem not_mem_supportSheaf_of_isZero_pullbackAb (Q : SmallEtaleAbelian
 
 /-- The inductive step: adding one point of the closed subscheme `Za` to the support. -/
 private theorem step_of_closedImmersion {B : BigEtaleSite.{u}} {Za X : B.Scheme} (i : Za ⟶ X)
-    [IsClosedImmersion (B.inclusion.map i)]
+    [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
     (hvan : ∀ (G : SmallEtaleAbelianSheaf B Za) (q : ℕ), 0 < q →
       Subsingleton (Sheaf.H.{u + 1, u + 1} G q))
     (hgen : ∀ G : SmallEtaleAbelianSheaf B Za,
@@ -319,7 +321,7 @@ end ClosedImmersion
 /-- Induction on the finite set of closed points carrying the support. -/
 private theorem subsingleton_sheafH_and_epi_counit_aux
     (B : BigEtaleSite.{u}) (K : Type u) [Field K] [IsSepClosed K] (X : B.Scheme)
-    (f : X.obj ⟶ Spec (.of K)) [LocallyOfFiniteType f]
+    (f : X.obj ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (Z : Set X.obj) (hZfin : Z.Finite) :
     ∀ (_ : ∀ x ∈ Z, IsClosed ({x} : Set X.obj)) (F : SmallEtaleAbelianSheaf B X),
       supportSheaf B X.obj X.property F ⊆ Z →
@@ -335,8 +337,8 @@ private theorem subsingleton_sheafH_and_epi_counit_aux
   | @insert a s _ha _hs ih =>
     intro hZcl F hF
     have hacl : IsClosed ({a} : Set X.obj) := hZcl a (Set.mem_insert a s)
-    have : IsClosedImmersion (B.inclusion.map (residueFieldIncl B X a)) :=
-      isClosed_singleton_iff_isClosedImmersion.mp hacl
+    have : AlgebraicGeometry.IsClosedImmersion (B.inclusion.map (residueFieldIncl B X a)) :=
+      AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hacl
     let : IsSepClosed (ToType (X.obj.residueField a)) :=
       isSepClosed_residueField_of_isClosed f a hacl
     exact step_of_closedImmersion (residueFieldIncl B X a)
@@ -344,7 +346,7 @@ private theorem subsingleton_sheafH_and_epi_counit_aux
         (residueFieldObj B X a).property G q hq)
       (fun G => Stacks.StrictlyHenselian.epi_constantSheafΓAdj_counit B
         (ToType (X.obj.residueField a)) (residueFieldObj B X a).property G)
-      a ((Scheme.range_fromSpecResidueField a).ge rfl) s
+      a ((AlgebraicGeometry.Scheme.range_fromSpecResidueField a).ge rfl) s
       (fun G hG => ih (fun x hx => hZcl x (Set.mem_insert_of_mem a hx)) G hG) F hF
 
 /-- **Both conclusions of [Stacks, Tag 0F1F] for a sheaf supported at finitely many closed
@@ -360,7 +362,7 @@ target comes by direct image from the spectrum of the separably closed field `κ
 conclusions hold by [Stacks, Tag 03QO]. -/
 public theorem subsingleton_sheafH_and_epi_counit_of_finite_support
     (B : BigEtaleSite.{u}) (K : Type u) [Field K] [IsSepClosed K] (X : B.Scheme)
-    (f : X.obj ⟶ Spec (.of K)) [LocallyOfFiniteType f]
+    (f : X.obj ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (Z : Set X.obj) (hZfin : Z.Finite) (hZcl : ∀ x ∈ Z, IsClosed ({x} : Set X.obj))
     (F : SmallEtaleAbelianSheaf B X)
     (hsupp : supportSheaf B X.obj X.property F ⊆ Z) :
@@ -372,3 +374,4 @@ public theorem subsingleton_sheafH_and_epi_counit_of_finite_support
 end AlgebraicGeometry
 
 end
+end Stacks

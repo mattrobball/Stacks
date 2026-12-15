@@ -44,13 +44,15 @@ coefficientwise.
 * [Stacks Project, Tag 048Z](https://stacks.math.columbia.edu/tag/048Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open AffineLineInvolution
 
@@ -58,29 +60,29 @@ variable (k : Type u) [Field k]
 
 /-- The formal disk over `k`: the spectrum of the ring of formal power series in one variable,
 as a scheme over `Spec k`. -/
-noncomputable abbrev formalDisk : Over (Spec (.of k)) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))))
+noncomputable abbrev formalDisk : Over (AlgebraicGeometry.Spec (.of k)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))))
 
 /-- The coordinate of the formal disk, the power-series variable, read as a morphism to the
 affine line. -/
 noncomputable def diskCoordinate : formalDisk k ⟶ affineLine k :=
   Over.homMk
-    (AffineSpace.homOfVector (formalDisk k).hom
+    (AlgebraicGeometry.AffineSpace.homOfVector (formalDisk k).hom
       (fun _ : PUnit.{u + 1} =>
-        (Scheme.ΓSpecIso (.of (PowerSeries k))).inv PowerSeries.X))
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (PowerSeries k))).inv PowerSeries.X))
 
 /-- The negative of the coordinate of the formal disk, read as a morphism to the affine
 line. -/
 noncomputable def diskNegativeCoordinate : formalDisk k ⟶ affineLine k :=
   Over.homMk
-    (AffineSpace.homOfVector (formalDisk k).hom
+    (AlgebraicGeometry.AffineSpace.homOfVector (formalDisk k).hom
       (fun _ : PUnit.{u + 1} =>
-        (Scheme.ΓSpecIso (.of (PowerSeries k))).inv (-PowerSeries.X)))
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (PowerSeries k))).inv (-PowerSeries.X)))
 
 /-- Negation of the formal coordinate: the involution of the formal disk induced by the
 power-series automorphism `f(X) ↦ f(-X)`. -/
 noncomputable def diskNegation : formalDisk k ⟶ formalDisk k :=
-  Over.homMk (Spec.map (CommRingCat.ofHom (PowerSeries.rescale (-1 : k))))
+  Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.rescale (-1 : k))))
     (by
       have h : CommRingCat.ofHom (algebraMap k (PowerSeries k)) ≫
           CommRingCat.ofHom (PowerSeries.rescale (-1 : k)) =
@@ -89,52 +91,53 @@ noncomputable def diskNegation : formalDisk k ⟶ formalDisk k :=
         cases n with
         | zero => simp
         | succ n => simp
-      change Spec.map (CommRingCat.ofHom (PowerSeries.rescale (-1 : k))) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))) = _
-      rw [← Spec.map_comp]
-      exact congrArg Spec.map h)
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (PowerSeries.rescale (-1 : k))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (PowerSeries k))) = _
+      rw [← AlgebraicGeometry.Spec.map_comp]
+      exact congrArg AlgebraicGeometry.Spec.map h)
 
 /-- The formal disk as an object of a big fppf site over `Spec k` which contains it. -/
-noncomputable def siteFormalDisk (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (hD : B.Contains (Spec (.of (PowerSeries k)))) : BigFppfOver B (Spec (.of k)) hS :=
+noncomputable def siteFormalDisk (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (hD : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k)))) : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS :=
   Over.mk (ObjectProperty.homMk (formalDisk k).hom : B.obj hD ⟶ B.obj hS)
 
 /-- Negation on the formal disk, as an endomorphism of its object in the site. -/
-noncomputable def siteDiskNegation (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (hD : B.Contains (Spec (.of (PowerSeries k)))) :
+noncomputable def siteDiskNegation (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (hD : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k)))) :
     siteFormalDisk k B hS hD ⟶ siteFormalDisk k B hS hD :=
   Over.homMk (ObjectProperty.homMk (diskNegation k).left)
     (by
       change (ObjectProperty.homMk
           ((diskNegation k).left ≫ (formalDisk k).hom) : B.obj hD ⟶ B.obj hS) =
         ObjectProperty.homMk (formalDisk k).hom
-      exact congrArg (fun f : (formalDisk k).left ⟶ Spec (.of k) =>
+      exact congrArg (fun f : (formalDisk k).left ⟶ AlgebraicGeometry.Spec (.of k) =>
         (ObjectProperty.homMk f : B.obj hD ⟶ B.obj hS)) (diskNegation k).w)
 
 /-- The presheaf represented by the formal disk in the site is reduced: its identity is a
 surjective étale atlas by a reduced scheme. -/
 theorem formalDisk_hasEtaleLocalProperty_isReduced (B : BigFppfSite.{u})
-    (hS : B.Contains (Spec (.of k))) (hD : B.Contains (Spec (.of (PowerSeries k)))) :
-    Space.HasEtaleLocalProperty B (Spec (.of k)) hS
-      (yoneda.obj (siteFormalDisk k B hS hD)) (fun T : Scheme.{u} ↦ IsReduced T) := by
+    (hS : B.Contains (AlgebraicGeometry.Spec (.of k))) (hD : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k)))) :
+    Space.HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS
+      (yoneda.obj (siteFormalDisk k B hS hD)) (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) := by
   refine ⟨siteFormalDisk k B hS hD, 𝟙 _, ?_, ?_, ?_⟩
   · refine presheaf_id_of_iso B _ hS _ ?_ _
     intro _ _ f hf
-    have : IsIso ((BigFppfOver.toScheme B (Spec (.of k)) hS).map f) := by
+    have : IsIso ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).map f) := by
       have := hf
       infer_instance
-    change Surjective ((BigFppfOver.toScheme B (Spec (.of k)) hS).map f)
+    change AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).map f)
     infer_instance
   · refine presheaf_id_of_iso B _ hS _ ?_ _
     intro _ _ f hf
-    have : IsIso ((BigFppfOver.toScheme B (Spec (.of k)) hS).map f) := by
+    have : IsIso ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).map f) := by
       have := hf
       infer_instance
-    change Etale ((BigFppfOver.toScheme B (Spec (.of k)) hS).map f)
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hS).map f)
     infer_instance
-  · change IsReduced (Spec (.of (PowerSeries k)))
-    exact (affine_isReduced_iff _).2 (by infer_instance)
+  · change AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (PowerSeries k)))
+    exact (AlgebraicGeometry.affine_isReduced_iff _).2 (by infer_instance)
 
 end AlgebraicGeometry
 
 end
+end Stacks

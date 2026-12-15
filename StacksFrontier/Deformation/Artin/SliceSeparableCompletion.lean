@@ -29,9 +29,10 @@ image point.
   morphism at the image of a point contains in its preimage an affine chart of the source at it.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -56,7 +57,7 @@ namespace Deformation.Artin.SliceTangent
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.mk
   CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {V : AlgebraicGeometry.BigFppfOver B S hS}
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
 variable {v₀ : Over V}
 variable {hv₀ : (Over.forget V ⋙ Over.post B.inclusion).obj v₀ =
@@ -89,14 +90,14 @@ theorem exists_sliceEquivalence_of_isSeparable [IsNoetherianRing Λ] [Module.Fin
     {l : Type u} [Field l] [Algebra l k] [Algebra.IsSeparable l k]
     (hl : ∀ x : l, ∃ r : c.ring, (pointValue c).hom r = algebraMap l k x) :
     letI : (RingHom.ker (pointValue c).hom).IsPrime :=
-      (pointValueAlgHom c).isMaximal_ker_of_finite.isPrime
+      (AlgHom.isMaximal_ker_of_finite (pointValueAlgHom c)).isPrime
     ∃ A : CompleteLocalAlgCat.{u, u, u} Λ k,
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (Functor.Elements.π (restrictedCoyoneda A)) (sliceDeformations iΛ v₀ hv₀).projection) ∧
       ringKrullDim A = ringKrullDim (Localization.AtPrime (RingHom.ker (pointValue c).hom)) := by
   let φ := pointValueAlgHom c
   let P := RingHom.ker φ.toRingHom
-  have hP : P.IsMaximal := φ.isMaximal_ker_of_finite
+  have hP : P.IsMaximal := (AlgHom.isMaximal_ker_of_finite φ)
   let : Field (c.ring ⧸ P) := Ideal.Quotient.field P
   let K := c.ring ⧸ P
   let ψ : K →ₐ[Λ] k := Ideal.Quotient.liftₐ P φ (fun a ha => (RingHom.mem_ker).1 ha)
@@ -131,11 +132,11 @@ theorem exists_sliceEquivalence_of_isSeparable [IsNoetherianRing Λ] [Module.Fin
 dimension of the localization of the chart ring at the kernel of its map to the field. -/
 theorem ringKrullDim_stalk_eq_localization [Module.Finite Λ k] :
     letI : (RingHom.ker (pointValue c).hom).IsPrime :=
-      (pointValueAlgHom c).isMaximal_ker_of_finite.isPrime
+      (AlgHom.isMaximal_ker_of_finite (pointValueAlgHom c)).isPrime
     ringKrullDim ((B.inclusion.obj V.left).presheaf.stalk ((pointMap hv₀).base (closedPt (.of k))))
       = ringKrullDim (Localization.AtPrime (RingHom.ker (pointValue c).hom)) := by
   let : (RingHom.ker (pointValue c).hom).IsPrime :=
-    (pointValueAlgHom c).isMaximal_ker_of_finite.isPrime
+    (AlgHom.isMaximal_ker_of_finite (pointValueAlgHom c)).isPrime
   let x : c.U := ⟨(pointMap hv₀).base (closedPt (.of k)), c.mem⟩
   have hx : (c.isAffineOpen.primeIdealOf x).asIdeal = RingHom.ker (pointValue c).hom := by
     have h1 := c.isAffineOpen.fromSpec_primeIdealOf x
@@ -201,3 +202,4 @@ end ChartComp
 end Deformation.Artin.SliceTangent
 
 end
+end Stacks

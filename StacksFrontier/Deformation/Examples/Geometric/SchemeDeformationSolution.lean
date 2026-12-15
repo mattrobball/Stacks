@@ -52,7 +52,8 @@ diagram of [Stacks Project, Tag 08U7] is filled in.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction AlgebraicGeometry.RingedSpaceThickening
 
 universe u
@@ -118,7 +119,7 @@ theorem isIso_conormalSheafMap :
 maximal ideal: the special-fibre square. -/
 abbrev thickeningSquare (hA : IsLocalRing.maximalIdeal (P.base : Type u) ^ 2 = ⊥) :
     MorphismOfThickenings.{u} :=
-  RingedSpaceThickening.thickeningSquare (residueSpecMap_isFirstOrderThickening P.base hA)
+  AlgebraicGeometry.RingedSpaceThickening.thickeningSquare (residueSpecMap_isFirstOrderThickening P.base hA)
     P.specialMap.toLRSHom.toShHom P.toBase.toLRSHom.toShHom
     (P.specialMap_isFirstOrderThickening hA) P.toShHom_comm
 
@@ -330,3 +331,4 @@ theorem isIsomorphic_of_isomorphic_fiberSolution
 end Fibre
 
 end Deformation.Examples
+end Stacks

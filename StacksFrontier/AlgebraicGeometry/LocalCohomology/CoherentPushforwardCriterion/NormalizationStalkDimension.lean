@@ -54,26 +54,28 @@ directly for the hypothesis at the point `V.ι.base x`.
 * [Stacks Project, Tag 02J9](https://stacks.math.columbia.edu/tag/02J9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Integrality of the normalization -/
 
 /-- The normalization of a scheme in the spectrum of a residue field is irreducible: the
 canonical morphism out of `Spec κ(p)` has trivial kernel ideal sheaf, hence dense image, and
 that image is a single point. -/
-instance irreducibleSpace_normalization_fromSpecResidueField {X : Scheme.{u}} (p : X) :
+instance irreducibleSpace_normalization_fromSpecResidueField {X : AlgebraicGeometry.Scheme.{u}} (p : X) :
     IrreducibleSpace (X.fromSpecResidueField p).normalization := by
-  have hdom : IsDominant (X.fromSpecResidueField p).toNormalization :=
-    have : IsSchemeTheoreticallyDominant (X.fromSpecResidueField p).toNormalization :=
+  have hdom : AlgebraicGeometry.IsDominant (X.fromSpecResidueField p).toNormalization :=
+    have : AlgebraicGeometry.IsSchemeTheoreticallyDominant (X.fromSpecResidueField p).toNormalization :=
       ⟨(X.fromSpecResidueField p).ker_toNormalization⟩
     inferInstance
-  obtain ⟨z⟩ : Nonempty (Spec (X.residueField p)) := inferInstance
+  obtain ⟨z⟩ : Nonempty (AlgebraicGeometry.Spec (X.residueField p)) := inferInstance
   have hrange : Set.range (X.fromSpecResidueField p).toNormalization.base.hom =
       {(X.fromSpecResidueField p).toNormalization.base z} :=
     Set.eq_singleton_iff_unique_mem.mpr ⟨⟨z, rfl⟩, by
@@ -89,11 +91,11 @@ instance irreducibleSpace_normalization_fromSpecResidueField {X : Scheme.{u}} (p
 
 /-- The normalization of a scheme in the spectrum of a residue field is integral: it is
 irreducible, and reduced because it is normal. -/
-instance isIntegral_normalization_fromSpecResidueField {X : Scheme.{u}} (p : X) :
-    IsIntegral (X.fromSpecResidueField p).normalization :=
+instance isIntegral_normalization_fromSpecResidueField {X : AlgebraicGeometry.Scheme.{u}} (p : X) :
+    AlgebraicGeometry.IsIntegral (X.fromSpecResidueField p).normalization :=
   have : IsNormal (X.fromSpecResidueField p).normalization :=
     isNormal_normalization_fromSpecResidueField p
-  isIntegral_of_irreducibleSpace_of_isReduced _
+  AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
 
 /-! ### The dimension bound -/
 
@@ -103,31 +105,31 @@ normalization in `Spec κ(p)` is finite over `X`. If every point of the reduced 
 outside `V` has local ring of dimension at least two, then so does every point of that
 normalization lying over the complement of `V`. -/
 @[ega "IV 18.9.7.6" "special case"]
-theorem two_le_ringKrullDim_stalk_normalization_fromSpecResidueField {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (hX : X.IsUniversallyCatenary) (V : X.Opens) (p : X)
-    (hfin : IsFinite (X.fromSpecResidueField p).fromNormalization)
-    (hdim : ∀ w : (Scheme.IdealSheafData.vanishingIdeal
+theorem two_le_ringKrullDim_stalk_normalization_fromSpecResidueField {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hX : (AlgebraicGeometry.Scheme.IsUniversallyCatenary X)) (V : X.Opens) (p : X)
+    (hfin : AlgebraicGeometry.IsFinite (X.fromSpecResidueField p).fromNormalization)
+    (hdim : ∀ w : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({p} : Set X))).subscheme,
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({p} : Set X))).subschemeι.base w ∉ (V : Set X) →
-        (2 : WithBot ℕ∞) ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+        (2 : WithBot ℕ∞) ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({p} : Set X))).subscheme.presheaf.stalk w))
     (y : (X.fromSpecResidueField p).normalization)
     (hy : (X.fromSpecResidueField p).fromNormalization.base y ∉ (V : Set X)) :
     (2 : WithBot ℕ∞) ≤
       ringKrullDim ((X.fromSpecResidueField p).normalization.presheaf.stalk y) := by
-  have hρfin : IsFinite (Scheme.residueFieldNormalizationToPointClosure X p) :=
+  have hρfin : AlgebraicGeometry.IsFinite (Scheme.residueFieldNormalizationToPointClosure X p) :=
     Scheme.isFinite_residueFieldNormalizationToPointClosure p hfin
-  have hnoeth : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
+  have hnoeth : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({p} : Set X))).subscheme :=
-    LocallyOfFiniteType.isLocallyNoetherian
-      (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι
   have hcat := Scheme.isUniversallyCatenary_of_locallyOfFiniteType
-    (Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι hX
+    (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({p} : Set X))).subschemeι hX
   rw [ringKrullDim_stalk_eq_of_locallyQuasiFinite
     (Scheme.residueFieldNormalizationToPointClosure X p) hcat y]
   refine hdim _ ?_
-  have hpt : (Scheme.IdealSheafData.vanishingIdeal
+  have hpt : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({p} : Set X))).subschemeι.base
         ((Scheme.residueFieldNormalizationToPointClosure X p).base y) =
       (X.fromSpecResidueField p).fromNormalization.base y :=
@@ -140,22 +142,23 @@ theorem two_le_ringKrullDim_stalk_normalization_fromSpecResidueField {X : Scheme
 universally catenary scheme, the dimension bound on the reduced closure of `{p}` outside `V`
 gives depth at least two for the stalks of `π_*𝒪_Y` along the complement of `V`, where
 `π : Y ⟶ X` is the normalization of `X` in `Spec κ(p)`, assumed finite. -/
-theorem hasDepthTwoOutside_pushforwardUnitModule_fromSpecResidueField {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (hX : X.IsUniversallyCatenary) (V : X.Opens) (p : X)
-    (hfin : IsFinite (X.fromSpecResidueField p).fromNormalization)
-    (hdim : ∀ w : (Scheme.IdealSheafData.vanishingIdeal
+theorem hasDepthTwoOutside_pushforwardUnitModule_fromSpecResidueField {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (hX : (AlgebraicGeometry.Scheme.IsUniversallyCatenary X)) (V : X.Opens) (p : X)
+    (hfin : AlgebraicGeometry.IsFinite (X.fromSpecResidueField p).fromNormalization)
+    (hdim : ∀ w : (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (Closeds.closure ({p} : Set X))).subscheme,
-      (Scheme.IdealSheafData.vanishingIdeal
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({p} : Set X))).subschemeι.base w ∉ (V : Set X) →
-        (2 : WithBot ℕ∞) ≤ ringKrullDim ((Scheme.IdealSheafData.vanishingIdeal
+        (2 : WithBot ℕ∞) ≤ ringKrullDim ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (Closeds.closure ({p} : Set X))).subscheme.presheaf.stalk w)) :
     HasDepthTwoOutside X
-      (X.fromSpecResidueField p).fromNormalization.pushforwardUnitModule V :=
+      (AlgebraicGeometry.Scheme.Hom.pushforwardUnitModule (X.fromSpecResidueField p).fromNormalization) V :=
   have := hfin
-  (X.fromSpecResidueField p).fromNormalization.hasDepthTwoOutside_pushforwardUnitModule_of_isNormal
+  (AlgebraicGeometry.Scheme.Hom.hasDepthTwoOutside_pushforwardUnitModule_of_isNormal (X.fromSpecResidueField p).fromNormalization)
     (isNormal_normalization_fromSpecResidueField p) V
     (two_le_ringKrullDim_stalk_normalization_fromSpecResidueField hX V p hfin hdim)
 
 end AlgebraicGeometry
 
 end
+end Stacks

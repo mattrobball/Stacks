@@ -243,7 +243,7 @@ field extension. Then `S` and its base change `T = K ⊗_k S` have the same Krul
 @[stacks 00P3 "The base change `K ⊗_k S` is an arbitrary pushout square of `k`-algebras
 `Algebra.IsPushout k K S T`; the source's literal form is `inferInstance` once
 `Algebra.TensorProduct.rightAlgebra` is a local instance. See the module docstring."]
-public theorem Algebra.IsPushout.ringKrullDim_eq (k K S T : Type*) [Field k] [Field K]
+public theorem _root_.Stacks.Algebra.IsPushout.ringKrullDim_eq (k K S T : Type*) [Field k] [Field K]
     [CommRing S] [CommRing T] [Algebra k K] [Algebra k S] [Algebra k T] [Algebra K T]
     [Algebra S T] [IsScalarTower k K T] [IsScalarTower k S T] [Algebra.IsPushout k K S T]
     [Algebra.FiniteType k S] :
@@ -567,13 +567,13 @@ the point of the prime `q = q_K ∩ S` that it lies over. Then `Spec S` has the 
 siblings 00P1 and 00P2; the base change `K ⊗_k S` is an arbitrary pushout square of `k`-algebras
 `Algebra.IsPushout k K S T`, as in the sibling 00P3; and `q_K` lying over `q` is expressed by
 taking `x = PrimeSpectrum.comap (algebraMap S T) xK`. See the module docstring."]
-public theorem localKrullDim_comap_eq (k K S T : Type*) [Field k] [Field K]
+public theorem _root_.Stacks.Algebra.IsPushout.localKrullDim_comap_eq (k K S T : Type*) [Field k] [Field K]
     [CommRing S] [CommRing T] [Algebra k K] [Algebra k S] [Algebra k T] [Algebra K T]
     [Algebra S T] [IsScalarTower k K T] [IsScalarTower k S T] [Algebra.IsPushout k K S T]
     [Algebra.FiniteType k S] (xK : PrimeSpectrum T) :
-    TopologicalSpace.localKrullDim (PrimeSpectrum S)
+    Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum S)
         (PrimeSpectrum.comap (algebraMap S T) xK) =
-      TopologicalSpace.localKrullDim (PrimeSpectrum T) xK :=
+      Stacks.TopologicalSpace.localKrullDim (PrimeSpectrum T) xK :=
   Stacks.KrullDimension.LocalBaseChange.solution k K S T xK
 
 end Algebra.IsPushout
@@ -870,7 +870,7 @@ equalities are stated additively rather than with a truncated subtraction in `�
 `K ⊗_k S` is an arbitrary pushout square of `k`-algebras, as in the siblings 00P3 and 00P4; and
 transcendence degrees are compared through `Cardinal.toENat`, as in 00P1. See the module
 docstring."]
-public theorem height_fiber_add_height_eq_and_add_trdeg_eq (k K S T : Type*) [Field k] [Field K]
+public theorem _root_.Stacks.Algebra.IsPushout.height_fiber_add_height_eq_and_add_trdeg_eq (k K S T : Type*) [Field k] [Field K]
     [CommRing S] [CommRing T] [Algebra k K] [Algebra k S] [Algebra k T] [Algebra K T]
     [Algebra S T] [IsScalarTower k K T] [IsScalarTower k S T] [Algebra.IsPushout k K S T]
     [Algebra.FiniteType k S] :

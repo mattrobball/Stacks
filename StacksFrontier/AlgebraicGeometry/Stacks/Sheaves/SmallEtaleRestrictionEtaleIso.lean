@@ -29,9 +29,10 @@ an isomorphism; since `p` is fibred in groupoids, the arrow itself is then an is
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t
 
@@ -94,7 +95,7 @@ private theorem smallEtalePostcompose_isContinuous {U V : E.Scheme} (j : U ⟶ V
     preservesLimitsOfShape_of_reflects_of_preserves M iV
   have hcp : CoverPreserving (SmallEtale.topology E U.obj U.property)
       (SmallEtale.topology E V.obj V.property) M := by
-    apply coverPreserving_toGrothendieck_of_generators M
+    apply CategoryTheory.coverPreserving_toGrothendieck_of_generators M
       (SmallEtale.precoverage E U.obj U.property) (SmallEtale.topology E V.obj V.property)
     intro X R hR
     obtain ⟨C, rfl, hC⟩ := (SmallEtale.mem_precoverage_iff E U.obj U.property).1 hR
@@ -162,7 +163,7 @@ private theorem isIso_left_hom_of_iso {C : Type*} [Category C] {X : C} {A A' : O
 /-- In a category fibred in groupoids over the big fppf site, an arrow whose underlying morphism
 of schemes is an isomorphism is itself an isomorphism. -/
 private theorem isIso_of_isIso_map_left {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (δ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (δ : x ⟶ y)
     (hδ : IsIso (p.map δ).left) : IsIso δ := by
   have : IsIso ((Over.forget (B.obj hS)).map (p.map δ)) := hδ
   have := Functor.ReflectsIsomorphisms.reflects (Over.forget (B.obj hS)) (p.map δ)
@@ -174,7 +175,7 @@ comparison of Stacks 06W3 between the inverse image of the restriction at its ta
 restriction at its source is an isomorphism. -/
 @[stacks 075D "part (2)"]
 theorem isIso_restrictionInverseImageComparison {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     (hφ : Etale (B.inclusion.map (p.map φ).left))
     (F : Sheaf (associatedTopology B S hS p (etaleTopology B)) (Type (max (u + 1) t))) :
     IsIso (restrictionInverseImageComparison B E h S hS p hp φ F) := by
@@ -191,7 +192,7 @@ theorem isIso_restrictionInverseImageComparison {𝒳 : Type v} [Category.{w} �
   let : N.IsContinuous Jy Jx := inferInstance
   let siteAdj := smallEtalePostcomposeAdjunction E f hf
   let pullAdj := N.sheafAdjunctionContinuous (Type (max (u + 1) t)) Jy Jx
-  let postAdj := siteAdj.sheafPushforwardAdjunction (Type (max (u + 1) t)) (J := Jx) (K := Jy)
+  let postAdj := (CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := siteAdj) (Type (max (u + 1) t)) (J := Jx) (K := Jy))
   let adjIso := pullAdj.leftAdjointUniq postAdj
   let Fy := restrictToSmallEtale B E h S hS p hp y F.obj
   let Fx := restrictToSmallEtale B E h S hS p hp x F.obj
@@ -342,3 +343,4 @@ theorem isIso_restrictionInverseImageComparison {𝒳 : Type v} [Category.{w} �
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

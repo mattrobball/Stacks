@@ -111,11 +111,11 @@ namespace CategoryTheory.DeltaFunctor
 universe v v' u u'
 
 variable {A : Type u} [Category.{v} A] [Preadditive A] {B : Type u'} [Category.{v'} B]
-  [Preadditive B] {F G : DeltaFunctor A B}
+  [Preadditive B] {F G : Stacks.CategoryTheory.DeltaFunctor A B}
 
 /-- The degree-`n` component of an isomorphism of cohomological δ-functors, as an isomorphism
 of functors. -/
-def isoApp (e : F ≅ G) (n : ℕ) : F.functor n ≅ G.functor n where
+def _root_.Stacks.CategoryTheory.DeltaFunctor.isoApp (e : F ≅ G) (n : ℕ) : F.functor n ≅ G.functor n where
   hom := e.hom.app n
   inv := e.inv.app n
   hom_inv_id := congrArg (fun η : F ⟶ F ↦ η.app n) e.hom_inv_id
@@ -124,12 +124,12 @@ def isoApp (e : F ≅ G) (n : ℕ) : F.functor n ≅ G.functor n where
 /-- The forward map of `CategoryTheory.DeltaFunctor.isoApp` is the degree-`n` component of the
 forward map of the isomorphism of δ-functors. -/
 @[simp]
-lemma isoApp_hom (e : F ≅ G) (n : ℕ) : (isoApp e n).hom = e.hom.app n := rfl
+lemma _root_.Stacks.CategoryTheory.DeltaFunctor.isoApp_hom (e : F ≅ G) (n : ℕ) : (Stacks.CategoryTheory.DeltaFunctor.isoApp e n).hom = e.hom.app n := rfl
 
 /-- The inverse of `CategoryTheory.DeltaFunctor.isoApp` is the degree-`n` component of the inverse
 of the isomorphism of δ-functors. -/
 @[simp]
-lemma isoApp_inv (e : F ≅ G) (n : ℕ) : (isoApp e n).inv = e.inv.app n := rfl
+lemma _root_.Stacks.CategoryTheory.DeltaFunctor.isoApp_inv (e : F ≅ G) (n : ℕ) : (Stacks.CategoryTheory.DeltaFunctor.isoApp e n).inv = e.inv.app n := rfl
 
 end CategoryTheory.DeltaFunctor
 
@@ -169,13 +169,13 @@ noncomputable def cechCohomologyRightDerivedPlus (n : ℕ) :
     (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) ⥤ AddCommGrpCat.{max w u v a} :=
   letI : EnoughInjectives (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) :=
     presheafEnoughInjectives.{v, u, max w a} (C := C)
-  (cechCohomologyZeroFunctor.{w, v, a, u} E).rightDerivedPlus (n : ℤ)
+  (CategoryTheory.Functor.rightDerivedPlus (cechCohomologyZeroFunctor.{w, v, a, u} E)) (n : ℤ)
 
 /-- The right derived functors of degree-zero Čech cohomology as a cohomological δ-functor:
 the generic `Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives`, with
 the `EnoughInjectives` need discharged. -/
 noncomputable def cechRightDerivedDeltaFunctor :
-    DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) AddCommGrpCat.{max w u v a} :=
+    CategoryTheory.DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) AddCommGrpCat.{max w u v a} :=
   letI : EnoughInjectives (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) :=
     presheafEnoughInjectives.{v, u, max w a} (C := C)
   Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
@@ -192,7 +192,7 @@ theorem isUniversal_cechCohomologyDeltaFunctor :
     (cechCohomologyDeltaFunctor.{w, v, max u v a, u} E).val.IsUniversal := by
   have : EnoughInjectives (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) :=
     presheafEnoughInjectives.{v, u, max w a} (C := C)
-  refine DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦ ?_
+  refine CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦ ?_
   rw [(cechCohomologyDeltaFunctor.{w, v, max u v a, u} E).property (n + 1)]
   exact injective_presheaf_cechCohomology_isZero.{w, v, u, a} E I (n + 1) n.succ_pos
 
@@ -202,7 +202,7 @@ theorem isUniversal_cechRightDerivedDeltaFunctor :
     (cechRightDerivedDeltaFunctor.{w, v, a, u} E).IsUniversal := by
   have : EnoughInjectives (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) :=
     presheafEnoughInjectives.{v, u, max w a} (C := C)
-  exact DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦
+  exact CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective _ fun n I _ ↦
     Functor.isZero_rightDerived_obj_injective_succ (cechCohomologyZeroFunctor.{w, v, a, u} E) n I
 
 /-- **Stacks 03AU.** Čech cohomology and the higher right derived functors of its degree-zero
@@ -215,7 +215,7 @@ noncomputable def cechCohomologyDeltaIsoRightDerived :
     presheafEnoughInjectives.{v, u, max w a} (C := C)
   letI := isUniversal_cechCohomologyDeltaFunctor.{w, v, a, u} E
   letI := isUniversal_cechRightDerivedDeltaFunctor.{w, v, a, u} E
-  exact DeltaFunctor.IsUniversal.isoOfIso
+  exact CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso
     (Stacks.Cohomology.CechDerived.isoRightDerivedZero
       (cechCohomologyDeltaFunctor.{w, v, max u v a, u} E).val).symm
 
@@ -231,7 +231,7 @@ noncomputable def cechCohomologyIsoRightDerived (n : ℕ) :
         HomologicalComplex.homologyFunctor AddCommGrpCat.{max w u v a} (ComplexShape.up ℕ) n ≅
       cechCohomologyRightDerived.{w, v, a, u} E n :=
   eqToIso ((cechCohomologyDeltaFunctor.{w, v, max u v a, u} E).property n).symm ≪≫
-    DeltaFunctor.isoApp (cechCohomologyDeltaIsoRightDerived.{w, v, a, u} E) n ≪≫
+    CategoryTheory.DeltaFunctor.isoApp (cechCohomologyDeltaIsoRightDerived.{w, v, a, u} E) n ≪≫
     eqToIso (cechRightDerivedDeltaFunctor_functor.{w, v, a, u} E n)
 
 /-- **Stacks 03AU.** The same comparison against the `ℤ`-indexed right derived functor of the
@@ -280,7 +280,7 @@ noncomputable def cechH0IsoRightDerivedPlusZero :
 with their universal cohomological δ-functor structure. -/
 @[stacks 03AU "the delta functor of higher right derived functors"]
 noncomputable def rightDerivedCechDeltaFunctor :
-    { R : DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) AddCommGrpCat.{max w u v a} //
+    { R : CategoryTheory.DeltaFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) AddCommGrpCat.{max w u v a} //
       (∀ n : ℕ, R.functor n = cechCohomologyRightDerivedPlus.{w, v, a, u} E n) ∧
       R.IsUniversal } := by
   letI : EnoughInjectives (Cᵒᵖ ⥤ AddCommGrpCat.{max w u v a}) :=
@@ -290,10 +290,10 @@ noncomputable def rightDerivedCechDeltaFunctor :
       (fun n ↦ cechCohomologyRightDerivedPlus.{w, v, a, u} E n)
       (fun n ↦ Stacks.DerivedIndexing.rightDerivedIso
         (cechCohomologyZeroFunctor.{w, v, a, u} E) n), fun _ ↦ rfl, ?_⟩
-  apply DeltaFunctor.isUniversal_of_isZero_injective
+  apply CategoryTheory.DeltaFunctor.isUniversal_of_isZero_injective
   intro n I hI
   change IsZero ((cechCohomologyRightDerivedPlus.{w, v, a, u} E (n + 1)).obj I)
-  exact Functor.isZero_rightDerivedPlus_obj_injective
+  exact CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective
     (cechCohomologyZeroFunctor.{w, v, a, u} E) ((n + 1 : ℕ) : ℤ) (by omega) I
 
 /-- **Stacks 03AU.** Čech cohomology is canonically isomorphic, as a cohomological δ-functor, to
@@ -312,8 +312,8 @@ theorem existsUnique_cechCohomologyDeltaFunctorIso :
   have := (rightDerivedCechDeltaFunctor.{w, v, a, u} E).property.2
   set e₀ := (cechH0IsoRightDerivedPlusZero.{w, v, a, u} E).val ≪≫
     eqToIso ((rightDerivedCechDeltaFunctor.{w, v, a, u} E).property.1 0).symm with he₀
-  refine ⟨DeltaFunctor.IsUniversal.isoOfIso e₀, ?_, fun e' he' ↦
-    DeltaFunctor.IsUniversal.iso_ext (he'.trans ?_)⟩ <;> simp [he₀]
+  refine ⟨CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso e₀, ?_, fun e' he' ↦
+    CategoryTheory.DeltaFunctor.IsUniversal.iso_ext (he'.trans ?_)⟩ <;> simp [he₀]
 
 end Stacks.CechSite
 

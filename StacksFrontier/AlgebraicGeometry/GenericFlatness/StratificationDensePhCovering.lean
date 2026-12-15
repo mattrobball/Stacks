@@ -71,13 +71,15 @@ umbrella.
 * [Stacks Project, Tag 01OX](https://stacks.math.columbia.edu/tag/01OX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness of a base change passes to a further base change.** If `X ×_S T` is flat over `T`,
 then `X ×_S W` is flat over `W` for any `W ⟶ T`.
@@ -90,9 +92,9 @@ Private: `AlgebraicGeometry.flat_pullback_snd_comp` of
 `StacksFrontier/AlgebraicGeometry/Topologies/V/PhVStratification.lean` is this statement in public,
 with the biconditional it is a corollary of, but that module is not in this one's import
 closure and importing it would add 1,889 modules. -/
-private theorem flat_pullback_snd_comp {X S T W : Scheme.{u}} (f : X ⟶ S) {g : T ⟶ S} (g' : W ⟶ T)
-    (h : Flat (pullback.snd f g)) : Flat (pullback.snd f (g' ≫ g)) := by
-  have h2 : Flat (pullback.snd (pullback.snd f g) g') :=
+private theorem flat_pullback_snd_comp {X S T W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {g : T ⟶ S} (g' : W ⟶ T)
+    (h : AlgebraicGeometry.Flat (pullback.snd f g)) : AlgebraicGeometry.Flat (pullback.snd f (g' ≫ g)) := by
+  have h2 : AlgebraicGeometry.Flat (pullback.snd (pullback.snd f g) g') :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (pullback.snd f g) g') h
   rw [← pullbackLeftPullbackSndIso_inv_snd_snd f g g']
   infer_instance
@@ -104,16 +106,16 @@ closure of `U` in `Z`.
 The closed subscheme is the scheme-theoretic image of the open immersion `U.ι`: that morphism is a
 quasi-compact immersion, so `U.ι.toImage` is an open immersion, and it is dominant because a
 quasi-compact morphism is dominant onto its scheme-theoretic image. -/
-theorem Scheme.Opens.exists_denseOpens_closure {Z : Scheme.{u}} (U : Z.Opens)
-    [QuasiCompact U.ι] :
-    ∃ (Y : Scheme.{u}) (y : Y ⟶ Z) (V : Y.Opens) (e : U.toScheme ≅ V.toScheme),
-      IsClosedImmersion y ∧ Dense (V : Set Y) ∧ Set.range y.base = closure (U : Set Z) ∧
+theorem Scheme.Opens.exists_denseOpens_closure {Z : AlgebraicGeometry.Scheme.{u}} (U : Z.Opens)
+    [AlgebraicGeometry.QuasiCompact U.ι] :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (y : Y ⟶ Z) (V : Y.Opens) (e : U.toScheme ≅ V.toScheme),
+      AlgebraicGeometry.IsClosedImmersion y ∧ Dense (V : Set Y) ∧ Set.range y.base = closure (U : Set Z) ∧
         e.hom ≫ V.ι ≫ y = U.ι := by
   refine ⟨U.ι.image, U.ι.imageι, U.ι.toImage.opensRange, U.ι.toImage.isoOpensRange,
     inferInstance, U.ι.toImage.denseRange, ?_, ?_⟩
-  · rw [Scheme.Hom.imageι, Scheme.IdealSheafData.range_subschemeι, Scheme.Hom.support_ker,
-      Scheme.Opens.range_ι]
-  · rw [← Category.assoc, Scheme.Hom.isoOpensRange_hom_ι, Scheme.Hom.toImage_imageι]
+  · rw [AlgebraicGeometry.Scheme.Hom.imageι, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.Hom.support_ker,
+      AlgebraicGeometry.Scheme.Opens.range_ι]
+  · rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
 
 /-- **The covering step of the proofs of Stacks 0ETR and Stacks 0ETT, with dense strata.** A
 morphism `f : X ⟶ S` with a flat stratification of its Noetherian base admits a finite ph covering
@@ -126,24 +128,24 @@ replaced by the scheme-theoretic closure of the `k`-th stratum inside it, which 
 subscheme of `S` and in which the stratum is now dense. Joint surjectivity survives the
 replacement because every point of `S` already lies in the image of one of the *strata*, and
 flatness survives it because the stratum is carried into the closure isomorphically. -/
-theorem HasFlatStratification.exists_isPHCovering_dense_flat_stratum {X S : Scheme.{u}}
-    [IsNoetherian S] {f : X ⟶ S} (h : HasFlatStratification f) :
-    ∃ (K : Type) (_ : Finite K) (Z : K → Scheme.{u}) (z : ∀ k, Z k ⟶ S)
+theorem HasFlatStratification.exists_isPHCovering_dense_flat_stratum {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian S] {f : X ⟶ S} (h : HasFlatStratification f) :
+    ∃ (K : Type) (_ : Finite K) (Z : K → AlgebraicGeometry.Scheme.{u}) (z : ∀ k, Z k ⟶ S)
       (U : ∀ k, (Z k).Opens),
-      IsPHCovering Z z ∧ (∀ k, IsClosedImmersion (z k)) ∧
-        (∀ k, Flat (pullback.snd f ((U k).ι ≫ z k))) ∧
+      IsPHCovering Z z ∧ (∀ k, AlgebraicGeometry.IsClosedImmersion (z k)) ∧
+        (∀ k, AlgebraicGeometry.Flat (pullback.snd f ((U k).ι ≫ z k))) ∧
         (∀ k, Dense (U k : Set (Z k))) ∧
         ∀ s : S, ∃ (k : K) (x : Z k), x ∈ U k ∧ (z k).base x = s := by
   classical
   obtain ⟨K, hK, Z, z, U, -, hclosed, hflat, hmem⟩ := h.exists_isPHCovering_flat_stratum
   have _ : Finite K := hK
-  have _ : ∀ k, IsClosedImmersion (z k) := hclosed
+  have _ : ∀ k, AlgebraicGeometry.IsClosedImmersion (z k) := hclosed
   -- each closed subscheme of the stratification is locally Noetherian, so its opens are
   -- quasi-compact
-  have _ : ∀ k, IsLocallyNoetherian (Z k) := fun k ↦
-    LocallyOfFiniteType.isLocallyNoetherian (z k)
-  choose Y y V e hyclosed hVdense hyrange hefac using fun k ↦ (U k).exists_denseOpens_closure
-  have _ : ∀ k, IsClosedImmersion (y k ≫ z k) := fun k ↦ have := hyclosed k; inferInstance
+  have _ : ∀ k, AlgebraicGeometry.IsLocallyNoetherian (Z k) := fun k ↦
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (z k)
+  choose Y y V e hyclosed hVdense hyrange hefac using fun k ↦ (AlgebraicGeometry.Scheme.Opens.exists_denseOpens_closure (U k))
+  have _ : ∀ k, AlgebraicGeometry.IsClosedImmersion (y k ≫ z k) := fun k ↦ have := hyclosed k; inferInstance
   have hc : ∀ k, (V k).ι ≫ y k ≫ z k = (e k).inv ≫ (U k).ι ≫ z k := fun k ↦ by
     rw [← hefac k]; simp
   -- every point of the base is hit by the dense open of one of the new members
@@ -154,7 +156,7 @@ theorem HasFlatStratification.exists_isPHCovering_dense_flat_stratum {X S : Sche
     refine ⟨k, (V k).ι.base ((e k).hom.base w), (V k).range_ι.le ⟨_, rfl⟩, ?_⟩
     calc (y k ≫ z k).base ((V k).ι.base ((e k).hom.base w))
         = ((e k).inv ≫ (U k).ι ≫ z k).base ((e k).hom.base w) := by
-          rw [← hc k]; simp only [Scheme.Hom.comp_apply]
+          rw [← hc k]; simp only [AlgebraicGeometry.Scheme.Hom.comp_apply]
       _ = (z k).base ((U k).ι.base w) := by simp
       _ = s := by rw [hw, hxs]
   refine ⟨K, hK, Y, fun k ↦ y k ≫ z k, V, ?_, fun k ↦ inferInstance, fun k ↦ ?_, hVdense, key⟩
@@ -167,3 +169,4 @@ theorem HasFlatStratification.exists_isPHCovering_dense_flat_stratum {X S : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,8 +47,8 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -56,8 +56,8 @@ local notation "𝔸f" => affineLineStructureMap k
 free of finite rank, `G = H¹(Φ(F[0]))`, `C = H²(Φ(F[0]))` and `F' = H²(Φ(Φ(F[0])))`: there is
 `u : F' ⟶ H⁰(Φ(C[0]))` with `H¹(Φ(G[0])) ≅ ker u` and `H²(Φ(G[0])) ≅ coker u`. -/
 theorem exists_kernel_cokernel_iso_fourierTransform_homology_one (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F) :
     ∃ u : (DerivedCategory.Plus.homologyFunctor _ 2).obj
         ((fourierTransform k Λ ψ B p₀ j).obj ((fourierTransform k Λ ψ B p₀ j).obj
@@ -116,8 +116,8 @@ theorem exists_kernel_cokernel_iso_fourierTransform_homology_one (hψ : ∑ a : 
 `F' ⟶ H⁰(Φ(C[0]))` (Tag 093S). -/
 theorem isFiniteTypeLocallyConstant_homology_fourierTransform_homology_one
     (hψ : ∑ a : k, ψ a = 0) (hq : IsUnit (Fintype.card k : Λ))
-    (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     (hF' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
       (Spec (.of (Polynomial k))).smallEtaleTopology

@@ -37,6 +37,7 @@ shift by `(-1)^n`, which is exactly the sign in the differential of a shifted mo
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -262,3 +263,4 @@ public noncomputable def representableShiftIso (S : ShiftComparisonData A) (n : 
     exact (repShiftLinearEquiv A x S n y).apply_symm_apply z
 
 end DGCategory
+end Stacks

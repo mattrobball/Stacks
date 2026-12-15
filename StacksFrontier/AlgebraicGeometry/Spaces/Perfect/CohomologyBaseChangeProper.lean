@@ -34,6 +34,7 @@ In part (2) the base change is to `Rf'_*((g')^*𝒢)` with the underived pullbac
 form of Stacks 0A1K: since `f` need not be flat, `L(g')^*𝒢` and `(g')^*𝒢` differ in general.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -43,11 +44,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- global `HasDerivedCategory` instances in scope here (`Homology/DerivedCategory/LocallySmall` and
 -- others) compete with the standard model in which the derived functors used here are stated
@@ -56,7 +58,7 @@ attribute [-instance] AlgebraicGeometry.RingedSpace.hasDerivedCategoryOXMod
   Stacks.DerivedQCoh.hasDerivedCategoryQuasicoherent
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0CTM, part (1).** Let `f : X ⟶ Y` be proper, flat and of finite presentation, and
 let `E ∈ D(𝒪_X)` be perfect. Then `Rf_*E` is perfect, and its formation commutes with arbitrary
@@ -142,7 +144,7 @@ theorem exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_of_isProper
         IsFiniteLocallyFreeOfIntRankInDegree B S hS T
           ((derivedModulePushforward B S hS (pullback.snd f g)).obj
             ((DerivedCategory.singleFunctor
-              (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (pullback f g))) 0).obj
+              (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS (Limits.pullback f g))) 0).obj
               ((modulePullback B S hS (pullback.fst f g)).obj F))) i r :=
   have := isQuasicoherentOnSite_of_isFinitePresentation F hFfp
   exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_derivedModulePushforward f hfl
@@ -152,3 +154,4 @@ theorem exists_openSubspace_iff_isFiniteLocallyFreeOfIntRankInDegree_of_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

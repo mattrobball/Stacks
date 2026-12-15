@@ -54,22 +54,24 @@ field-valued point, and that tag's covering set is elsewhere.
 * [Stacks Project, Tag 0DRL](https://stacks.math.columbia.edu/tag/0DRL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The tautological field-valued point of a field spectrum of the site.** For an object `V`
 of the big fppf site of `S` whose underlying scheme is the spectrum of a field `k`, the identity
 arrow of `V` is an object of the slice over `V`, hence a field-valued point of the category
 fibred in groupoids that `V` represents. -/
 def tautologicalFieldValuedPoint (V : BigFppfOver B S hS) (k : Type u) [Field k]
-    (hiso : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k)) :
+    (hiso : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k)) :
     FieldValuedPoint B S hS (schemeFibredCategory B S hS V).val where
   carrier := k
   base := V
@@ -87,9 +89,9 @@ fibre from the evaluation of the point's 1-morphism to the evaluation of `H`; a 
 functor reflects it. -/
 @[sga "3 XI 1.7" "partial"]
 def twoIso_fieldValuedPointMorphism_fieldValuedPointMap
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (V : BigFppfOver B S hS) (k : Type u) [Field k]
-    (hiso : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (hiso : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (H : schemeFibredCategory B S hS V ⟶ 𝒳) :
     (fieldValuedPointMorphism B S hS 𝒳
         (fieldValuedPointMap B S hS (schemeFibredCategory B S hS V).val H.hom
@@ -98,11 +100,11 @@ def twoIso_fieldValuedPointMorphism_fieldValuedPointMap
   let q := fieldValuedPointMap B S hS (schemeFibredCategory B S hS V).val H.hom
     (tautologicalFieldValuedPoint B S hS V k hiso)
   let qObj : p₀.Fiber V := Functor.Fiber.mk (a := q.obj) q.over
-  let ev := Functor.twoYonedaEvaluation p₀ V
+  let ev := CategoryTheory.Functor.twoYonedaEvaluation p₀ V
   have : ev.IsEquivalence :=
-    Functor.twoYonedaEvaluation_isEquivalence p₀ 𝒳.isFiberedInGroupoids V
+    CategoryTheory.Functor.twoYonedaEvaluation_isEquivalence p₀ 𝒳.isFiberedInGroupoids V
   have : IsGroupoid (p₀.Fiber V) := 𝒳.isFiberedInGroupoids.fiber_isGroupoid V
-  let l := Functor.TwoYoneda.chosenLift p₀ 𝒳.isFiberedInGroupoids V qObj (Over.mk (𝟙 V))
+  let l := CategoryTheory.Functor.TwoYoneda.chosenLift p₀ 𝒳.isFiberedInGroupoids V qObj (Over.mk (𝟙 V))
   have : p₀.IsHomLift (𝟙 V) l.φ := by
     simpa using l.isStronglyCartesian.toIsHomLift
   let hFF : ev.FullyFaithful := Functor.FullyFaithful.ofFullyFaithful ev
@@ -118,7 +120,7 @@ point, in the 2-category of algebraic stacks.** The reading of
 def twoIso_fieldValuedPointStackMorphism_fieldValuedPointMap
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (V : BigFppfOver B S hS) (k : Type u) [Field k]
-    (hiso : (BigFppfOver.toScheme B S hS).obj V ≅ Spec (.of k))
+    (hiso : (BigFppfOver.toScheme B S hS).obj V ≅ AlgebraicGeometry.Spec (.of k))
     (H : schemeStack.{u, w} B S hS V ⟶ 𝒳) :
     (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳
         (fieldValuedPointMap B S hS (schemeFibredCategory B S hS V).val H.hom.hom
@@ -129,3 +131,4 @@ def twoIso_fieldValuedPointStackMorphism_fieldValuedPointMap
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

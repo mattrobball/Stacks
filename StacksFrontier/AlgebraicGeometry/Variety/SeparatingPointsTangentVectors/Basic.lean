@@ -102,6 +102,7 @@ condition these two witnesses violate — that no closed point of `X` is its onl
 * [Stacks Project, Tag 0E8S](https://stacks.math.columbia.edu/tag/0E8S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -109,6 +110,7 @@ open CategoryTheory Opposite TopologicalSpace
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Global sections and pullback -/
 
@@ -117,19 +119,19 @@ section Sections
 /-- The canonical map `Γ(Y, ℳ) → Γ(X, f^* ℳ)` on global sections attached to a morphism
 `f : X ⟶ Y` and a module `ℳ` on `Y`, namely the unit of the pullback-pushforward adjunction
 evaluated on the top open. -/
-def pullbackSectionTop {X Y : Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules) :
-    M.val.obj (op ⊤) → ((Scheme.Modules.pullback f).obj M).val.obj (op ⊤) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op ⊤)
+def pullbackSectionTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (M : Y.Modules) :
+    M.val.obj (op ⊤) → ((AlgebraicGeometry.Scheme.Modules.pullback f).obj M).val.obj (op ⊤) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).val.app (op ⊤)
 
 /-- A section of a module on `X` *vanishes along* a morphism `r : T ⟶ X` if it pulls back to the
 zero section of `r^* ℒ`. Vanishing along the residue-field point of `x` is vanishing at `x`, and
 vanishing along a dotted tangent arrow is vanishing of the pullback by that tangent vector. -/
-def VanishesAlong {X T : Scheme.{u}} (r : T ⟶ X) {L : X.Modules} (s : L.val.obj (op ⊤)) : Prop :=
+def VanishesAlong {X T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ X) {L : X.Modules} (s : L.val.obj (op ⊤)) : Prop :=
   pullbackSectionTop r L s = 0
 
 /-- The component of the inverse of an isomorphism of modules on an open is injective. -/
-lemma Scheme.Modules.inv_app_injective {X : Scheme.{u}} {M N : X.Modules}
-    (e : M ≅ N) (U : (Opens X)ᵒᵖ) : Function.Injective (e.inv.val.app U) := by
+lemma Scheme.Modules.inv_app_injective {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
+    (e : M ≅ N) (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) : Function.Injective (e.inv.val.app U) := by
   have h z : e.hom.val.app U (e.inv.val.app U z) = z := by
     have hz := congrArg (fun g => g.val.app U z) e.inv_hom_id
     change ((e.inv.val ≫ e.hom.val).app U) z = z at hz
@@ -138,70 +140,70 @@ lemma Scheme.Modules.inv_app_injective {X : Scheme.{u}} {M N : X.Modules}
     (h x).symm.trans ((congrArg (fun z => e.hom.val.app U z) hxy).trans (h y))
 
 /-- The component of an isomorphism of modules on an open is injective. -/
-lemma Scheme.Modules.hom_app_injective {X : Scheme.{u}} {M N : X.Modules}
-    (e : M ≅ N) (U : (Opens X)ᵒᵖ) : Function.Injective (e.hom.val.app U) :=
+lemma Scheme.Modules.hom_app_injective {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
+    (e : M ≅ N) (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ) : Function.Injective (e.hom.val.app U) :=
   Scheme.Modules.inv_app_injective e.symm U
 
 /-- Pulling back global sections is natural in the module. -/
-lemma pullbackSectionTop_naturality {X Y : Scheme.{u}} (f : X ⟶ Y)
+lemma pullbackSectionTop_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {M N : Y.Modules} (t : M ⟶ N) (s : M.val.obj (op ⊤)) :
-    ((Scheme.Modules.pullback f).map t).val.app (op ⊤) (pullbackSectionTop f M s) =
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).map t).val.app (op ⊤) (pullbackSectionTop f M s) =
       pullbackSectionTop f N (t.val.app (op ⊤) s) :=
-  congr($((Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality t).val.app (op ⊤)
+  congr($((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality t).val.app (op ⊤)
     s).symm
 
 /-- Pulling back global sections along a composite agrees, through the canonical isomorphism
 `(f ≫ g)^* ≅ f^* g^*`, with pulling back twice. -/
-lemma pullbackSectionTop_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+lemma pullbackSectionTop_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : Z.Modules) (s : M.val.obj (op ⊤)) :
-    ((Scheme.Modules.pullbackComp f g).inv.app M).val.app (op ⊤)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv.app M).val.app (op ⊤)
         (pullbackSectionTop (f ≫ g) M s) =
-      pullbackSectionTop f ((Scheme.Modules.pullback g).obj M) (pullbackSectionTop g M s) := by
+      pullbackSectionTop f ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) (pullbackSectionTop g M s) := by
   have h := unit_conjugateEquiv
-    ((Scheme.Modules.pullbackPushforwardAdjunction g).comp
-      (Scheme.Modules.pullbackPushforwardAdjunction f))
-    (Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g))
-    (Scheme.Modules.pullbackComp f g).inv M
-  rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).comp
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (f ≫ g))
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).inv M
+  rw [AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
   exact congr($(h).val.app (op ⊤) s).symm
 
 /-- Pulling back global sections along equal morphisms agrees through the canonical isomorphism
 of the two pullback functors. -/
-lemma pullbackSectionTop_congr {X Y : Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g)
+lemma pullbackSectionTop_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g)
     (M : Y.Modules) (s : M.val.obj (op ⊤)) :
-    ((Scheme.Modules.pullbackCongr hfg).hom.app M).val.app (op ⊤) (pullbackSectionTop f M s) =
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hfg).hom.app M).val.app (op ⊤) (pullbackSectionTop f M s) =
       pullbackSectionTop g M s := by
   subst g
   rfl
 
 /-- Pulling back global sections along the identity recovers the section. -/
-lemma pullbackSectionTop_id {X : Scheme.{u}} (M : X.Modules) (s : M.val.obj (op ⊤)) :
-    ((Scheme.Modules.pullbackId X).hom.app M).val.app (op ⊤) (pullbackSectionTop (𝟙 X) M s) =
+lemma pullbackSectionTop_id {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (s : M.val.obj (op ⊤)) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app M).val.app (op ⊤) (pullbackSectionTop (𝟙 X) M s) =
       s := by
   have h := unit_conjugateEquiv Adjunction.id
-    (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X))
-    (Scheme.Modules.pullbackId X).hom M
-  rw [Scheme.Modules.conjugateEquiv_pullbackId_hom] at h
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X))
+    (AlgebraicGeometry.Scheme.Modules.pullbackId X).hom M
+  rw [AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackId_hom] at h
   exact congr($(h).val.app (op ⊤) s).symm
 
 /-- A section vanishes along a composite exactly when its pullback along the second morphism
 vanishes along the first. -/
-lemma vanishesAlong_comp_iff {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+lemma vanishesAlong_comp_iff {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : Z.Modules) (s : M.val.obj (op ⊤)) :
     VanishesAlong (f ≫ g) s ↔ VanishesAlong f (pullbackSectionTop g M s) := by
   rw [VanishesAlong, VanishesAlong, ← pullbackSectionTop_comp]
   exact (map_eq_zero_iff _ (Scheme.Modules.inv_app_injective
-    ((Scheme.Modules.pullbackComp f g).app M) (op ⊤))).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).app M) (op ⊤))).symm
 
 /-- Vanishing along a morphism only depends on the morphism. -/
-lemma vanishesAlong_congr_iff {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
+lemma vanishesAlong_congr_iff {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
     (M : Y.Modules) (s : M.val.obj (op ⊤)) :
     VanishesAlong f s ↔ VanishesAlong g s := by
   subst g
   rfl
 
 /-- A section pulls back to zero along an isomorphism exactly when it is zero. -/
-lemma vanishesAlong_iff_eq_zero {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (M : Y.Modules)
+lemma vanishesAlong_iff_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (M : Y.Modules)
     (s : M.val.obj (op ⊤)) : VanishesAlong f s ↔ s = 0 := by
   refine ⟨fun h => ?_, fun h => h ▸ map_zero _⟩
   have hc : VanishesAlong (inv f ≫ f) s := by
@@ -214,16 +216,16 @@ lemma vanishesAlong_iff_eq_zero {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (M : 
 
 /-- Let `θ : f^* ℳ ≅ ℒ` carry the pullback of `t : Γ(Y, ℳ)` to `s : Γ(X, ℒ)`. Then `t` vanishes
 along `r ≫ f` exactly when `s` vanishes along `r`. -/
-lemma vanishesAlong_comp_iff_of_pullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y) {M : Y.Modules}
-    {L : X.Modules} (θ : (Scheme.Modules.pullback f).obj M ≅ L) {t : M.val.obj (op ⊤)}
+lemma vanishesAlong_comp_iff_of_pullbackIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {M : Y.Modules}
+    {L : X.Modules} (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L) {t : M.val.obj (op ⊤)}
     {s : L.val.obj (op ⊤)} (hts : θ.hom.val.app (op ⊤) (pullbackSectionTop f M t) = s)
-    {T : Scheme.{u}} (r : T ⟶ X) : VanishesAlong (r ≫ f) t ↔ VanishesAlong r s := by
+    {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ X) : VanishesAlong (r ≫ f) t ↔ VanishesAlong r s := by
   rw [vanishesAlong_comp_iff]
   have hn := pullbackSectionTop_naturality r θ.hom (pullbackSectionTop f M t)
   rw [hts] at hn
   rw [VanishesAlong, VanishesAlong, ← hn]
   exact (map_eq_zero_iff _ (Scheme.Modules.hom_app_injective
-    ((Scheme.Modules.pullback r).mapIso θ) (op ⊤))).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullback r).mapIso θ) (op ⊤))).symm
 
 end Sections
 
@@ -231,7 +233,7 @@ end Sections
 
 section Separates
 
-variable {X : Scheme.{u}} {L : X.Modules} {V : Type v}
+variable {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} {V : Type v}
 
 /-- **Condition (1) of Stacks Project, Tag 0E8S.** A family of global sections of `ℒ` separates
 the closed points of `X` if for every ordered pair of distinct closed points `x`, `y` some member
@@ -244,7 +246,7 @@ def SeparatesClosedPoints (ψ : V → L.val.obj (op ⊤)) : Prop :=
 /-- **Condition (2) of Stacks Project, Tag 0E8S.** A family of global sections of `ℒ` separates
 tangent vectors of `X` over `S` if for every closed point `x` and every nonzero tangent vector
 `θ` at `x` some member of the family vanishes at `x` while its pullback by `θ` is nonzero. -/
-def SeparatesTangentVectors {S : Scheme.{u}} (p : X ⟶ S) (ψ : V → L.val.obj (op ⊤)) : Prop :=
+def SeparatesTangentVectors {S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) (ψ : V → L.val.obj (op ⊤)) : Prop :=
   ∀ x : X, IsClosed ({x} : Set X) → ∀ θ : DottedTangentArrow p x, θ ≠ 0 →
     ∃ v : V, VanishesAlong (X.fromSpecResidueField x) (ψ v) ∧ ¬ VanishesAlong θ.val (ψ v)
 
@@ -257,11 +259,11 @@ section ResidueField
 /-- A section vanishes at a closed point of a scheme locally of finite type over an algebraically
 closed field exactly when it vanishes along the corresponding rational point. -/
 lemma vanishesAlong_pointOfClosedPoint_iff {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
     (x : X) (hx : IsClosed ({x} : Set X)) {L : X.Modules} (s : L.val.obj (op ⊤)) :
-    VanishesAlong (pointOfClosedPoint p x hx) s ↔ VanishesAlong (X.fromSpecResidueField x) s := by
-  rw [show pointOfClosedPoint p x hx =
-    Spec.map (residueFieldIsoBase p x hx).hom ≫ X.fromSpecResidueField x from rfl,
+    VanishesAlong (AlgebraicGeometry.pointOfClosedPoint p x hx) s ↔ VanishesAlong (X.fromSpecResidueField x) s := by
+  rw [show AlgebraicGeometry.pointOfClosedPoint p x hx =
+    AlgebraicGeometry.Spec.map (AlgebraicGeometry.residueFieldIsoBase p x hx).hom ≫ X.fromSpecResidueField x from rfl,
     vanishesAlong_comp_iff, vanishesAlong_iff_eq_zero]
   exact Iff.rfl
 
@@ -269,18 +271,18 @@ lemma vanishesAlong_pointOfClosedPoint_iff {k : Type u} [Field k] [IsAlgClosed k
 finite type, the residue-field homomorphism at a closed point is an isomorphism: both residue
 fields are the base field. -/
 lemma isIso_residueFieldMap_of_isClosed {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [LocallyOfFiniteType (f ≫ q)]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType (f ≫ q)]
     (x : X) (hx : IsClosed ({x} : Set X)) : IsIso (f.residueFieldMap x) := by
-  have he : Spec.preimage (Y.fromSpecResidueField (f x) ≫ q) ≫ f.residueFieldMap x =
-      (residueFieldIsoBase (f ≫ q) x hx).inv := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, Spec.map_preimage,
-      Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc,
-      SpecMap_residueFieldIsoBase_inv]
+  have he : AlgebraicGeometry.Spec.preimage (Y.fromSpecResidueField (f x) ≫ q) ≫ f.residueFieldMap x =
+      (AlgebraicGeometry.residueFieldIsoBase (f ≫ q) x hx).inv := by
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage,
+      AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField_assoc,
+      AlgebraicGeometry.SpecMap_residueFieldIsoBase_inv]
   apply (ConcreteCategory.isIso_iff_bijective _).mpr
   refine ⟨(f.residueFieldMap x).hom.injective, ?_⟩
   have hs := (ConcreteCategory.bijective_of_isIso
-    (residueFieldIsoBase (f ≫ q) x hx).inv).surjective
+    (AlgebraicGeometry.residueFieldIsoBase (f ≫ q) x hx).inv).surjective
   rw [← he] at hs
   exact Function.Surjective.of_comp hs
 
@@ -296,21 +298,21 @@ of schemes with `X` locally of finite type over an algebraically closed field `k
 global sections of `ℳ` by pulling back along `f` and transporting along `θ`. If `ψ` separates the
 closed points of `X`, then `f` is injective on `k`-points. -/
 theorem injective_of_separatesClosedPoints {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p]
-    {M : Y.Modules} {L : X.Modules} (θ : (Scheme.Modules.pullback f).obj M ≅ L)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p]
+    {M : Y.Modules} {L : X.Modules} (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L)
     {V : Type v} {t : V → M.val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, θ.hom.val.app (op ⊤) (pullbackSectionTop f M (t v)) = ψ v)
-    (hsep : SeparatesClosedPoints ψ) (a b : Spec (.of k) ⟶ X)
+    (hsep : SeparatesClosedPoints ψ) (a b : AlgebraicGeometry.Spec (.of k) ⟶ X)
     (ha : a ≫ p = 𝟙 _) (hb : b ≫ p = 𝟙 _) (hab : a ≫ f = b ≫ f) : a = b := by
   by_contra hne
-  set ea := (pointEquivClosedPoint p) ⟨a, ha⟩ with hea'
-  set eb := (pointEquivClosedPoint p) ⟨b, hb⟩ with heb'
-  have hea : pointOfClosedPoint p ea.val ea.property = a :=
-    congrArg Subtype.val ((pointEquivClosedPoint p).symm_apply_apply ⟨a, ha⟩)
-  have heb : pointOfClosedPoint p eb.val eb.property = b :=
-    congrArg Subtype.val ((pointEquivClosedPoint p).symm_apply_apply ⟨b, hb⟩)
+  set ea := (AlgebraicGeometry.pointEquivClosedPoint p) ⟨a, ha⟩ with hea'
+  set eb := (AlgebraicGeometry.pointEquivClosedPoint p) ⟨b, hb⟩ with heb'
+  have hea : AlgebraicGeometry.pointOfClosedPoint p ea.val ea.property = a :=
+    congrArg Subtype.val ((AlgebraicGeometry.pointEquivClosedPoint p).symm_apply_apply ⟨a, ha⟩)
+  have heb : AlgebraicGeometry.pointOfClosedPoint p eb.val eb.property = b :=
+    congrArg Subtype.val ((AlgebraicGeometry.pointEquivClosedPoint p).symm_apply_apply ⟨b, hb⟩)
   have hxy : ea.val ≠ eb.val := fun h => hne (congrArg Subtype.val
-    ((pointEquivClosedPoint p).injective (Subtype.ext h)))
+    ((AlgebraicGeometry.pointEquivClosedPoint p).injective (Subtype.ext h)))
   obtain ⟨v, hv, hw⟩ := hsep ea.val eb.val ea.property eb.property hxy
   refine hw ?_
   rw [← vanishesAlong_pointOfClosedPoint_iff p eb.val eb.property, heb,
@@ -348,7 +350,7 @@ lemma bijective_dualNumberRingHomOfRingEquiv {K L : Type u} [CommRing K] [CommRi
       (e.injective (congrArg TrivSqZeroExt.snd h))
   · exact TrivSqZeroExt.ext (e.apply_symm_apply z.fst) (e.apply_symm_apply z.snd)
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S)
 
 omit q in
 /-- If a section of `ℳ` vanishes along `r ≫ f` and a dotted tangent arrow `θ` at `x` becomes,
@@ -357,8 +359,8 @@ residue-field point, then the pullback of the section along `θ` vanishes too. -
 lemma vanishesAlong_of_comp_eq_constant (x : X)
     (θ : DottedTangentArrow p x) (M : Y.Modules) (s : M.val.obj (op ⊤))
     (hs : VanishesAlong (X.fromSpecResidueField x ≫ f) s)
-    (a : Spec (.of (DualNumber (Y.residueField (f x)))) ⟶
-      Spec (.of (DualNumber (X.residueField x)))) [IsIso a]
+    (a : AlgebraicGeometry.Spec (.of (DualNumber (Y.residueField (f x)))) ⟶
+      AlgebraicGeometry.Spec (.of (DualNumber (X.residueField x)))) [IsIso a]
     (hconst : a ≫ θ.val ≫ f =
       a ≫ (dualNumberToBase (X.residueField x) ≫ X.fromSpecResidueField x ≫ f)) :
     VanishesAlong θ.val (pullbackSectionTop f M s) := by
@@ -398,7 +400,7 @@ isomorphism, let `θ : f^* ℳ ≅ ℒ`, and let `ψ` be obtained from a family 
 over `S` and `x` is closed, then the tangent map of `f` at `x` is injective. -/
 theorem tangentMap_injective_of_separatesTangentVectors (h : f ≫ q = p)
     (x : X) (hx : IsClosed ({x} : Set X)) [IsIso (f.residueFieldMap x)]
-    {M : Y.Modules} {L : X.Modules} (e : (Scheme.Modules.pullback f).obj M ≅ L)
+    {M : Y.Modules} {L : X.Modules} (e : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L)
     {V : Type v} {t : V → M.val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, e.hom.val.app (op ⊤) (pullbackSectionTop f M (t v)) = ψ v)
     (hsep : SeparatesTangentVectors p ψ) :
@@ -409,14 +411,14 @@ theorem tangentMap_injective_of_separatesTangentVectors (h : f ≫ q = p)
     obtain ⟨α, hαbij, hα₀, hα₁, hring⟩ := exists_bijective_dualNumberRingHom f x
     have : IsIso (CommRingCat.ofHom α) :=
       (ConcreteCategory.isIso_iff_bijective (CommRingCat.ofHom α)).mpr hαbij
-    set a := Spec.map (CommRingCat.ofHom α) with ha
+    set a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom α) with ha
     have : IsIso a := by rw [ha]; infer_instance
     have hbase : a ≫ (dualNumberToBase (X.residueField x) ≫
           X.fromSpecResidueField x ≫ f) =
         dualNumberToBase (Y.residueField (f x)) ≫ Y.fromSpecResidueField (f x) := by
-      rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
-      simp only [ha, dualNumberToBase, ← Spec.map_comp_assoc]
-      exact congrArg (fun φ => Spec.map (CommRingCat.ofHom φ) ≫
+      rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+      simp only [ha, dualNumberToBase, ← AlgebraicGeometry.Spec.map_comp_assoc]
+      exact congrArg (fun φ => AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
         Y.fromSpecResidueField (f x)) hring
     have hconst : a ≫ θ.val ≫ f =
         a ≫ (dualNumberToBase (X.residueField x) ≫ X.fromSpecResidueField x ≫ f) := by
@@ -444,9 +446,9 @@ section Criterion
 
 /-- A morphism out of a Jacobson scheme which is unramified at every closed point of the source
 is formally unramified. -/
-theorem formallyUnramified_of_unramifiedAt_closedPoints {X Y : Scheme.{u}} [JacobsonSpace X]
+theorem formallyUnramified_of_unramifiedAt_closedPoints {X Y : AlgebraicGeometry.Scheme.{u}} [JacobsonSpace X]
     (f : X ⟶ Y) (h : ∀ x : X, IsClosed ({x} : Set X) → UnramifiedAt f x) :
-    FormallyUnramified f := by
+    AlgebraicGeometry.FormallyUnramified f := by
   have hopen : IsOpen {x : X | UnramifiedAt f x} := by
     rw [isOpen_iff_mem_nhds]
     intro x hx
@@ -458,7 +460,7 @@ theorem formallyUnramified_of_unramifiedAt_closedPoints {X Y : Scheme.{u}} [Jaco
     obtain ⟨y, hy, hyclosed⟩ := nonempty_inter_closedPoints
       (Set.nonempty_of_mem hx) hopen.isClosed_compl.isLocallyClosed
     exact hy (h y hyclosed)
-  rw [HasRingHomProperty.iff_exists_appLE (P := @FormallyUnramified)
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @AlgebraicGeometry.FormallyUnramified)
     (RingHom.FormallyUnramified.stableUnderComposition.stableUnderCompositionWithLocalizationAway
       RingHom.FormallyUnramified.holdsForLocalizationAway).left]
   intro x
@@ -470,21 +472,21 @@ theorem formallyUnramified_of_unramifiedAt_closedPoints {X Y : Scheme.{u}} [Jaco
 /-- Over an algebraically closed field, a proper formally unramified morphism of schemes which is
 injective on `k`-points is a monomorphism. -/
 theorem mono_of_isProper_of_formallyUnramified {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [IsProper f]
-    [LocallyOfFiniteType (f ≫ q)] [FormallyUnramified f]
-    (hinj : ∀ a b : Spec (.of k) ⟶ X, a ≫ (f ≫ q) = 𝟙 _ → b ≫ (f ≫ q) = 𝟙 _ →
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ q)] [AlgebraicGeometry.FormallyUnramified f]
+    (hinj : ∀ a b : AlgebraicGeometry.Spec (.of k) ⟶ X, a ≫ (f ≫ q) = 𝟙 _ → b ≫ (f ≫ q) = 𝟙 _ →
       a ≫ f = b ≫ f → a = b) : Mono f := by
   set Z := Limits.pullback f f with hZ
-  set r : Z ⟶ Spec (.of k) := Limits.pullback.fst f f ≫ (f ≫ q) with hr
-  have : LocallyOfFiniteType r := by rw [hr]; infer_instance
-  have : JacobsonSpace Z := LocallyOfFiniteType.jacobsonSpace r
+  set r : Z ⟶ AlgebraicGeometry.Spec (.of k) := Limits.pullback.fst f f ≫ (f ≫ q) with hr
+  have : AlgebraicGeometry.LocallyOfFiniteType r := by rw [hr]; infer_instance
+  have : JacobsonSpace Z := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace r
   set d := Limits.pullback.diagonal f with hd'
   have hd : IsClosed (Set.range d) := d.isClosedEmbedding.isClosed_range
   have hc : closedPoints Z ⊆ Set.range d := by
     intro z hz
-    set c := pointOfClosedPoint r z hz with hcdef
+    set c := AlgebraicGeometry.pointOfClosedPoint r z hz with hcdef
     have ha : (c ≫ Limits.pullback.fst f f) ≫ (f ≫ q) = 𝟙 _ := by
-      simpa [hr, Category.assoc] using pointOfClosedPoint_comp r z hz
+      simpa [hr, Category.assoc] using AlgebraicGeometry.pointOfClosedPoint_comp r z hz
     have hb : (c ≫ Limits.pullback.snd f f) ≫ (f ≫ q) = 𝟙 _ := by
       calc (c ≫ Limits.pullback.snd f f) ≫ (f ≫ q)
           = c ≫ (Limits.pullback.snd f f ≫ f) ≫ q := by simp only [Category.assoc]
@@ -500,23 +502,23 @@ theorem mono_of_isProper_of_formallyUnramified {k : Type u} [Field k] [IsAlgClos
     refine ⟨(c ≫ Limits.pullback.fst f f) (IsLocalRing.closedPoint k), ?_⟩
     change ((c ≫ Limits.pullback.fst f f) ≫ d) (IsLocalRing.closedPoint k) = z
     rw [hcd]
-    exact pointOfClosedPoint_apply r z hz _
-  have : Surjective d := ⟨fun z => by
+    exact AlgebraicGeometry.pointOfClosedPoint_apply r z hz _
+  have : AlgebraicGeometry.Surjective d := ⟨fun z => by
     have hz : z ∈ closure (closedPoints Z) := by rw [closure_closedPoints]; trivial
     exact (closure_minimal hc hd) hz⟩
-  have : IsIso d := (isIso_iff_isOpenImmersion_and_surjective d).mpr
+  have : IsIso d := (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective d).mpr
     ⟨inferInstance, inferInstance⟩
   exact (Limits.pullback.isIso_diagonal_iff f).mp inferInstance
 
 /-- Over an algebraically closed field, a proper formally unramified morphism of schemes which is
 injective on `k`-points is a closed immersion. -/
 theorem isClosedImmersion_of_isProper_of_formallyUnramified {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [IsProper f]
-    [LocallyOfFiniteType (f ≫ q)] [FormallyUnramified f]
-    (hinj : ∀ a b : Spec (.of k) ⟶ X, a ≫ (f ≫ q) = 𝟙 _ → b ≫ (f ≫ q) = 𝟙 _ →
-      a ≫ f = b ≫ f → a = b) : IsClosedImmersion f :=
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ q)] [AlgebraicGeometry.FormallyUnramified f]
+    (hinj : ∀ a b : AlgebraicGeometry.Spec (.of k) ⟶ X, a ≫ (f ≫ q) = 𝟙 _ → b ≫ (f ≫ q) = 𝟙 _ →
+      a ≫ f = b ≫ f → a = b) : AlgebraicGeometry.IsClosedImmersion f :=
   have : Mono f := mono_of_isProper_of_formallyUnramified f q hinj
-  (IsClosedImmersion.iff_isProper_and_mono f).mpr ⟨inferInstance, inferInstance⟩
+  (AlgebraicGeometry.IsClosedImmersion.iff_isProper_and_mono f).mpr ⟨inferInstance, inferInstance⟩
 
 /-- **The geometric half of Stacks Project, Tag 0E8S.** Let `f : X ⟶ Y` be a proper, formally
 unramified morphism of schemes over an algebraically closed field `k`, with `X` locally of finite
@@ -529,12 +531,12 @@ the implication from injectivity of the tangent maps is
 [Stacks, Tag 0B2G](https://stacks.math.columbia.edu/tag/0B2G), which is not proved in this
 repository. See the section "What is not proved here" of this module. -/
 theorem isClosedImmersion_of_separatesClosedPoints {k : Type u} [Field k] [IsAlgClosed k]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ Spec (.of k)) [IsProper f]
-    [LocallyOfFiniteType (f ≫ q)] [FormallyUnramified f]
-    {M : Y.Modules} {L : X.Modules} (θ : (Scheme.Modules.pullback f).obj M ≅ L)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFiniteType (f ≫ q)] [AlgebraicGeometry.FormallyUnramified f]
+    {M : Y.Modules} {L : X.Modules} (θ : (AlgebraicGeometry.Scheme.Modules.pullback f).obj M ≅ L)
     {V : Type v} {t : V → M.val.obj (op ⊤)} {ψ : V → L.val.obj (op ⊤)}
     (htψ : ∀ v, θ.hom.val.app (op ⊤) (pullbackSectionTop f M (t v)) = ψ v)
-    (hsep : SeparatesClosedPoints ψ) : IsClosedImmersion f :=
+    (hsep : SeparatesClosedPoints ψ) : AlgebraicGeometry.IsClosedImmersion f :=
   isClosedImmersion_of_isProper_of_formallyUnramified f q
     (injective_of_separatesClosedPoints f (f ≫ q) θ htψ hsep)
 
@@ -543,3 +545,4 @@ end Criterion
 end AlgebraicGeometry
 
 end
+end Stacks

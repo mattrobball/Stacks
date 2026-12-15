@@ -19,7 +19,9 @@ ideal containing `J`. Then `J` is idempotent, `J ^ 2 = J`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type*} [CommRing R] [IsNoetherianRing R]
 
@@ -98,3 +100,4 @@ theorem isIdempotentElem_of_span_pow_mul_le_sq {π : R} (hπ : π ∈ nonZeroDiv
   exact Ideal.mul_mem_mul hx hj
 
 end Ideal
+end Stacks

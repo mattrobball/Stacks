@@ -106,7 +106,7 @@ theorem Fd.heq_snd
 /-- **The chart-wise class followed by its inverse is the identity.** A class of quadruples for
 `𝒜` over a chosen factorization `g_V ≫ V.ι` is recovered from its chart-wise class. -/
 theorem Fd.chartClassInv_chartClass (gV : T ⟶ V.toScheme)
-    (q : Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
+    (q : _root_.Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
     Fd.chartClassInv A V (Fd.chartClass A V gV q) = ⟨gV ≫ V.ι, q⟩ := by
   change Fd.baseChangeUp V.ι (situationAlgebra A) k
       (Fd.restrictPullbackEquiv A V.ι k T
@@ -137,8 +137,8 @@ equivalence classes of quadruples for the restriction `𝒜|_V` over `g_V : T �
 The forward map is `Fd.chartClass` read on the second component, and the inverse is
 `Fd.chartClassInv` read the same way. -/
 def Fd.chartClassEquiv (gV : T ⟶ V.toScheme) :
-    Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)
-      ≃ Quotient (Quadruple.setoid gV (situationAlgebra (A.restrict V.ι)) k) where
+    _root_.Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)
+      ≃ _root_.Quotient (Quadruple.setoid gV (situationAlgebra (A.restrict V.ι)) k) where
   toFun q := (Fd.chartClass A V gV q).2
   invFun r := (Fd.chartClassInv A V (⟨gV, r⟩ : Fd (situationAlgebra (A.restrict V.ι)) k T)).2
   left_inv q := eq_of_heq (Fd.heq_snd (Fd.chartClassInv_chartClass A V gV q))
@@ -147,12 +147,12 @@ def Fd.chartClassEquiv (gV : T ⟶ V.toScheme) :
 
 /-- The bijection is `Fd.chartClass` on the second component. -/
 @[simp] theorem Fd.chartClassEquiv_apply (gV : T ⟶ V.toScheme)
-    (q : Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
+    (q : _root_.Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
     Fd.chartClassEquiv A V gV q = (Fd.chartClass A V gV q).2 := rfl
 
 /-- The chart-wise class is the bijection, read as an element of `F_d(T)`. -/
 theorem Fd.chartClass_eq_mk (gV : T ⟶ V.toScheme)
-    (q : Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
+    (q : _root_.Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
     Fd.chartClass A V gV q = ⟨gV, Fd.chartClassEquiv A V gV q⟩ := rfl
 
 /-! ### The two halves separately -/
@@ -171,7 +171,7 @@ theorem Fd.chartClass_injective (gV : T ⟶ V.toScheme) :
 factorization the point itself records. -/
 theorem Fd.chartClass_surjective_of_fst (η : Fd (situationAlgebra (A.restrict V.ι)) k T)
     (gV : T ⟶ V.toScheme) (hgV : η.1 = gV) :
-    ∃ q : Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k),
+    ∃ q : _root_.Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k),
       Fd.chartClass A V gV q = η := by
   subst hgV
   exact ⟨(Fd.chartClassInv A V η).2, Fd.chartClass_chartClassInv A V η⟩

@@ -78,7 +78,7 @@ section Parts
 open MonoidalCategory SmoothProjectiveScheme
 
 variable {k : Type u} [Field k] {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-  (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e)
+  (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e)
 
 /-- **The Gysin map along `X_d × Y_e ⟶ X × Y` undoes the transport of a class to `X × Y`.**
 For `X` and `Y` equidimensional of dimensions `d` and `e`, the inclusion

@@ -25,21 +25,23 @@ associative. These are the canonical isomorphism of Stacks 0F6T and its properti
 * [Stacks Project, Tag 0F6T](https://stacks.math.columbia.edu/tag/0F6T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
-open scoped DirectSum
+open scoped _root_.DirectSum
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Regrouping
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   (s : GeometricPoint Z.obj)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The regrouping of the geometric fibre of a composite is injective. -/
@@ -105,8 +107,8 @@ end Regrouping
 section Iso
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
 
 /-- The comparison `(f ≫ g)_! F ⟶ g_!(f_! F)` is an isomorphism: on every geometric stalk it is
 the regrouping of the geometric fibre, and the geometric stalks jointly reflect isomorphisms. -/
@@ -181,8 +183,8 @@ end Iso
 section Congr
 
 variable (B : BigEtaleSite.{u}) {X T : B.Scheme} {k₁ k₂ : X ⟶ T}
-  [LocallyOfFiniteType (B.inclusion.map k₁)] [LocallyQuasiFinite (B.inclusion.map k₁)]
-  [LocallyOfFiniteType (B.inclusion.map k₂)] [LocallyQuasiFinite (B.inclusion.map k₂)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k₁)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k₁)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k₂)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k₂)]
 
 /-- Equal morphisms have equal direct images with compact support. -/
 public theorem fShriekFunctor_congr (h : k₁ = k₂) :
@@ -222,9 +224,9 @@ end Congr
 section Assoc
 
 variable (B : BigEtaleSite.{u}) {X Y Z T : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ T)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map h)] [LocallyQuasiFinite (B.inclusion.map h)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map h)]
 
 /-- The two regroupings of the geometric fibre of a triple composite agree. -/
 public theorem compFiberStalksMap_assoc (s : GeometricPoint T.obj)
@@ -321,3 +323,4 @@ end Assoc
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -89,7 +89,7 @@ essential constancy over `A` is assembled from the statements at the `f`'s.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite StacksDraft.DerivedHom
+open CategoryTheory Opposite _root_.Stacks.StacksDraft.DerivedHom
 open Stacks.LocalCohomology.CechFormula
 
 attribute [local instance] HasDerivedCategory.standard

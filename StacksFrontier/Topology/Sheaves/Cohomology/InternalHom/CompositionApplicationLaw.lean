@@ -35,7 +35,7 @@ universe u
 bifunctor `F`.  The conclusion is an identity of morphisms out of `F(F(RH, RG), QP)`; after
 precomposition with the invertible `F(F(σH, σG), QP)` both sides are computed by the hypotheses
 on the source side of the comparisons `σ`. -/
-private alias comp_app_descent := Stacks.Cohomology.DualityDescent.comp_app_descent
+private alias _root_.Stacks.comp_app_descent := Stacks.Cohomology.DualityDescent.comp_app_descent
 
 namespace Stacks.SheafOfModules
 
@@ -53,30 +53,30 @@ variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 
 /-- The comparison `Q(SheafHom(B, C)) ⟶ RSheafHom(QB, QC)` of Stacks 08DM. -/
 abbrev homComparisonSpace (B C : CochainComplex (StructureSheafModules Rc) ℤ) :
-    DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ⟶
+    DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj ⟶
       ((derivedSheafHom Rc).obj (op (DerivedCategory.Q.obj B))).obj (DerivedCategory.Q.obj C) :=
-  RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
-    (RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) B C
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison (ringedSite Rc)
+    (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) B C
 
 /-- **The application morphism of Stacks 08J8 against a cochain-level transpose.**  For complexes
 `A`, `B`, `C` of `O_X`-modules and `f : A ⟶ SheafHom(B, C)`,
 `(Q f ⊗ 1) ≫ (σ ⊗ 1) ≫ ε = t_{A,B} ≫ Q(curry f)`, with no hypothesis on the complexes. -/
 theorem derivedSheafHomCounit_homComparison_curry
     (A B C : CochainComplex (StructureSheafModules Rc) ℤ)
-    (f : A ⟶ (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj) :
+    (f : A ⟶ (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj) :
     ((derivedTensor Rc).map (DerivedCategory.Q.map f)).app (DerivedCategory.Q.obj B) ≫
         ((derivedTensor Rc).map (homComparisonSpace Rc B C)).app (DerivedCategory.Q.obj B) ≫
         derivedSheafHomCounit Rc (DerivedCategory.Q.obj B) (DerivedCategory.Q.obj C) =
       (canonicalDerivedTensorProduct (ringedSite Rc)).toTensor A B ≫
-        DerivedCategory.Q.map (RingedSite.curryHomEquiv (ringedSite Rc) A B C f) := by
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) A B C f) := by
   obtain ⟨B', v, hB', _⟩ := Stacks.SheafOfModules.exists_kFlat_quasiIso (ringedSite Rc) B
-  have h := RingedSite.derivedApplication_curryingSquare_toTensor (ringedSite Rc) A B B' C v
-    hB' _ _ (RingedSite.strictlyPerfectHomComparison_naturality_source (ringedSite Rc)
-      (RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) B B' C v).symm
-    (RingedSite.derivedSheafHomGlobalSectionsEquiv_precomposedHomComparisonClass (ringedSite Rc)
-      (RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) B' C _ hB'
-      (RingedSite.isKFlat_kFlatHomResolution (ringedSite Rc) B' C)
-      (RingedSite.kFlatHomResolutionMap (ringedSite Rc) B' C)) f
+  have h := AlgebraicGeometry.RingedSite.derivedApplication_curryingSquare_toTensor (ringedSite Rc) A B B' C v
+    hB' _ _ (AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_naturality_source (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) B B' C v).symm
+    (AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv_precomposedHomComparisonClass (ringedSite Rc)
+      (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) B' C _ hB'
+      (AlgebraicGeometry.RingedSite.isKFlat_kFlatHomResolution (ringedSite Rc) B' C)
+      (AlgebraicGeometry.RingedSite.kFlatHomResolutionMap (ringedSite Rc) B' C)) f
   rw [derivedSheafHomCounit_eq, derivedSheafHomTensorEquiv_eq, h]
 
 /-- **The application morphism of Stacks 08J8 is the cochain-level evaluation**, conjugated by
@@ -86,22 +86,22 @@ theorem derivedSheafHomCounit_homComparison (B C : CochainComplex (StructureShea
     ((derivedTensor Rc).map (homComparisonSpace Rc B C)).app (DerivedCategory.Q.obj B) ≫
         derivedSheafHomCounit Rc (DerivedCategory.Q.obj B) (DerivedCategory.Q.obj C) =
       (canonicalDerivedTensorProduct (ringedSite Rc)).toTensor _ B ≫
-        DerivedCategory.Q.map (RingedSite.cochainEvaluation (ringedSite Rc) B C) := by
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) B C) := by
   have h := derivedSheafHomCounit_homComparison_curry Rc _ B C (𝟙 _)
-  have hce : RingedSite.curryHomEquiv (ringedSite Rc) _ B C
-      (𝟙 (RingedSite.sheafHomComplex (ringedSite Rc) B C).obj) =
-      RingedSite.cochainEvaluation (ringedSite Rc) B C := by
-    rw [← RingedSite.curryHomEquiv_symm_cochainEvaluation]
-    exact (RingedSite.curryHomEquiv (ringedSite Rc) _ B C).apply_symm_apply _
+  have hce : AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) _ B C
+      (𝟙 (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) B C).obj) =
+      AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) B C := by
+    rw [← AlgebraicGeometry.RingedSite.curryHomEquiv_symm_cochainEvaluation]
+    exact (AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) _ B C).apply_symm_apply _
   simpa only [CategoryTheory.Functor.map_id, NatTrans.id_app, Category.id_comp, hce] using h
 
 /-- The composition morphism of Stacks 0A8V on a ringed space is the ringed-site one at the derived
 internal Hom of the bifunctor. -/
 theorem derivedSheafHomComposition_eq_ofBifunctor
     (K L M : DerivedCategory (StructureSheafModules Rc)) :
-    derivedSheafHomComposition Rc K L M = RingedSite.derivedSheafHomComposition (ringedSite Rc)
+    derivedSheafHomComposition Rc K L M = AlgebraicGeometry.RingedSite.derivedSheafHomComposition (ringedSite Rc)
       (canonicalDerivedTensorProduct (ringedSite Rc))
-      (RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) K L M := rfl
+      (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor (ringedSite Rc)) K L M := rfl
 
 /-- **The composition morphism of Stacks 0A8V against the comparison of Stacks 08DM**: conjugated
 by `σ` on both tensor factors and on the target, it is the class of the transpose of the double
@@ -109,14 +109,14 @@ contraction. -/
 theorem homComparison_derivedSheafHomComposition
     (P J I : CochainComplex (StructureSheafModules Rc) ℤ) :
     ((derivedTensor Rc).map (homComparisonSpace Rc J I)).app
-        (DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj) ≫
+        (DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj) ≫
       ((derivedTensor Rc).obj _).map (homComparisonSpace Rc P J) ≫
       derivedSheafHomComposition Rc (DerivedCategory.Q.obj P) (DerivedCategory.Q.obj J)
         (DerivedCategory.Q.obj I) =
     (canonicalDerivedTensorProduct (ringedSite Rc)).toTensor _ _ ≫
-      DerivedCategory.Q.map (RingedSite.curryHomEquiv (ringedSite Rc) _ _ _
-        (RingedSite.doubleContraction (ringedSite Rc) P J I)) ≫ homComparisonSpace Rc P I := by
-  have h := RingedSite.strictlyPerfectHomComparison_composition_doubleContraction (ringedSite Rc)
+      DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) _ _ _
+        (AlgebraicGeometry.RingedSite.doubleContraction (ringedSite Rc) P J I)) ≫ homComparisonSpace Rc P I := by
+  have h := AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_composition_doubleContraction (ringedSite Rc)
     P J I
   rw [derivedSheafHomComposition_eq_ofBifunctor]
   exact (Category.assoc _ _ _).symm.trans h
@@ -165,11 +165,11 @@ theorem associatorTot_tensorComplexSection (A B D : CochainComplex (StructureShe
     (W : Opens X) (a b d j : ℤ) (h : a + b + d = j) (h' : a + (b + d) = j)
     (x : (A.X a).val.obj (op W)) (y : (B.X b).val.obj (op W)) (z : (D.X d).val.obj (op W)) :
     ((associatorTot Rc A B D).f j).val.app (op W)
-        (RingedSite.tensorComplexSection (ringedSite Rc) (a + b) d j h
-          (RingedSite.tensorComplexSection (ringedSite Rc) a b (a + b) rfl x y) z) =
-      RingedSite.tensorComplexSection (ringedSite Rc) a (b + d) j h' x
-        (RingedSite.tensorComplexSection (ringedSite Rc) b d (b + d) rfl y z) :=
-  RingedSite.associator_tensorComplexSection (ringedSite Rc) A B D W a b d j h h' x y z
+        (AlgebraicGeometry.RingedSite.tensorComplexSection (ringedSite Rc) (a + b) d j h
+          (AlgebraicGeometry.RingedSite.tensorComplexSection (ringedSite Rc) a b (a + b) rfl x y) z) =
+      AlgebraicGeometry.RingedSite.tensorComplexSection (ringedSite Rc) a (b + d) j h' x
+        (AlgebraicGeometry.RingedSite.tensorComplexSection (ringedSite Rc) b d (b + d) rfl y z) :=
+  AlgebraicGeometry.RingedSite.associator_tensorComplexSection (ringedSite Rc) A B D W a b d j h h' x y z
 
 /-- **The double contraction, transposed twice, is evaluation twice**: the morphism
 `Tot(Tot(SheafHom(J, I) ⊗ SheafHom(P, J)) ⊗ P) ⟶ I` obtained from the double contraction by the
@@ -177,43 +177,43 @@ currying bijection of Stacks 0A90 twice is the associator of total tensor comple
 `1 ⊗ ev_{P,J}` and `ev_{J,I}`. -/
 theorem curryHomEquiv_curryHomEquiv_doubleContraction_space
     (P J I : CochainComplex (StructureSheafModules Rc) ℤ) :
-    RingedSite.curryHomEquiv (ringedSite Rc) _ P I
-        (RingedSite.curryHomEquiv (ringedSite Rc) _ _ _
-          (RingedSite.doubleContraction (ringedSite Rc) P J I)) =
-      associatorTot Rc (RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
-          (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P ≫
+    AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) _ P I
+        (AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) _ _ _
+          (AlgebraicGeometry.RingedSite.doubleContraction (ringedSite Rc) P J I)) =
+      associatorTot Rc (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P ≫
         ((Tensor.tensorComplex (ringedSite Rc).O).obj
-          (RingedSite.sheafHomComplex (ringedSite Rc) J I).obj).map
-            (RingedSite.cochainEvaluation (ringedSite Rc) P J) ≫
-        RingedSite.cochainEvaluation (ringedSite Rc) J I := by
-  have h1 := RingedSite.curryHomEquiv_curryHomEquiv_of_reassociate (ringedSite Rc) _ _ _ _
-    (RingedSite.doubleContraction (ringedSite Rc) P J I) _
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) J I).obj).map
+            (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) P J) ≫
+        AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) J I := by
+  have h1 := AlgebraicGeometry.RingedSite.curryHomEquiv_curryHomEquiv_of_reassociate (ringedSite Rc) _ _ _ _
+    (AlgebraicGeometry.RingedSite.doubleContraction (ringedSite Rc) P J I) _
     (associatorTot_tensorComplexSection Rc _ _ _)
-  have h2 : RingedSite.doubleContraction (ringedSite Rc) P J I ≫
-      (RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
-        (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).hom =
-      RingedSite.homMap (ringedSite Rc) (RingedSite.cochainEvaluation (ringedSite Rc) P J)
+  have h2 : AlgebraicGeometry.RingedSite.doubleContraction (ringedSite Rc) P J I ≫
+      (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
+        (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).hom =
+      AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) P J)
         (𝟙 I) :=
     (Category.assoc
-        (RingedSite.homMap (ringedSite Rc) (RingedSite.cochainEvaluation (ringedSite Rc) P J)
+        (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) P J)
           (𝟙 I))
-        (RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
-          (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).inv
-        (RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
-          (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).hom).trans
+        (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).inv
+        (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).hom).trans
       ((congrArg
-            (RingedSite.homMap (ringedSite Rc) (RingedSite.cochainEvaluation (ringedSite Rc) P J)
+            (AlgebraicGeometry.RingedSite.homMap (ringedSite Rc) (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) P J)
               (𝟙 I) ≫ ·)
-            (RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
-              (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).inv_hom_id).trans
+            (AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso (ringedSite Rc)
+              (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P I).inv_hom_id).trans
         (Category.comp_id _))
-  have h3 := RingedSite.curryHomEquiv_homMap_source (ringedSite Rc) J
+  have h3 := AlgebraicGeometry.RingedSite.curryHomEquiv_homMap_source (ringedSite Rc) J
     (((Tensor.tensorComplex (ringedSite Rc).O).obj
-      (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj).obj P)
-    I (RingedSite.cochainEvaluation (ringedSite Rc) P J)
+      (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj).obj P)
+    I (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) P J)
   rw [h1, h2]
-  exact congrArg (associatorTot Rc (RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
-    (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P ≫ ·) h3
+  exact congrArg (associatorTot Rc (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P ≫ ·) h3
 
 end Chain
 
@@ -238,20 +238,20 @@ theorem derivedAssociator_toTensor_tot (A B D : CochainComplex (StructureSheafMo
 /-- The double contraction transposed twice, read in `D(O_X)`. -/
 theorem Q_map_curryHomEquiv_curryHomEquiv_doubleContraction
     (P J I : CochainComplex (StructureSheafModules Rc) ℤ) :
-    DerivedCategory.Q.map (RingedSite.curryHomEquiv (ringedSite Rc) _ P I
-        (RingedSite.curryHomEquiv (ringedSite Rc) _ _ _
-          (RingedSite.doubleContraction (ringedSite Rc) P J I))) =
-      DerivedCategory.Q.map (associatorTot Rc (RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
-          (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P) ≫
+    DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) _ P I
+        (AlgebraicGeometry.RingedSite.curryHomEquiv (ringedSite Rc) _ _ _
+          (AlgebraicGeometry.RingedSite.doubleContraction (ringedSite Rc) P J I))) =
+      DerivedCategory.Q.map (associatorTot Rc (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P) ≫
         DerivedCategory.Q.map (((Tensor.tensorComplex (ringedSite Rc).O).obj
-          (RingedSite.sheafHomComplex (ringedSite Rc) J I).obj).map
-            (RingedSite.cochainEvaluation (ringedSite Rc) P J)) ≫
-        DerivedCategory.Q.map (RingedSite.cochainEvaluation (ringedSite Rc) J I) := by
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) J I).obj).map
+            (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) P J)) ≫
+        DerivedCategory.Q.map (AlgebraicGeometry.RingedSite.cochainEvaluation (ringedSite Rc) J I) := by
   rw [curryHomEquiv_curryHomEquiv_doubleContraction_space]
   exact (DerivedCategory.Q.map_comp _ _).trans
     (congrArg (DerivedCategory.Q.map (associatorTot Rc
-          (RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
-          (RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P) ≫ ·)
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) J I).obj
+          (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) P J).obj P) ≫ ·)
       (DerivedCategory.Q.map_comp _ _))
 
 /-- The associativity constraint of `D(O_X)` is natural in its first two variables. -/
@@ -286,9 +286,9 @@ theorem derivedSheafHomComposition_whiskerRight_comp_derivedSheafHomCounit_model
   have : (show CochainComplex (SheafOfModules.{u} (Tensor.ringSheaf (ringedSite Rc).O)) ℤ
       from I).IsKInjective := ‹I.IsKInjective›
   have hJI : IsIso (homComparisonSpace Rc J I) :=
-    RingedSite.isIso_strictlyPerfectHomComparison_of_isKInjective _ _ _ _
+    AlgebraicGeometry.RingedSite.isIso_strictlyPerfectHomComparison_of_isKInjective _ _ _ _
   have hPJ : IsIso (homComparisonSpace Rc P J) :=
-    RingedSite.isIso_strictlyPerfectHomComparison_of_isKInjective _ _ _ _
+    AlgebraicGeometry.RingedSite.isIso_strictlyPerfectHomComparison_of_isKInjective _ _ _ _
   exact comp_app_descent (derivedTensor Rc) (homComparisonSpace Rc J I)
     (homComparisonSpace Rc P J) (homComparisonSpace Rc P I) hJI hPJ
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _

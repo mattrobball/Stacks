@@ -65,7 +65,8 @@ isomorphism of functors, not of adjunctions.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ModuleGlueing
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ModuleGlueing
 
 universe w₁ w₂ w₃ w₄ u
 
@@ -461,8 +462,8 @@ theorem compatibleFstMap_eq :
     compatibleFstMap I s E P φ =
       ((ModuleCat.restrictScalars.{u} (fibreProductFst I s)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} toBase).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app E ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} toBase)
+            (ComplexShape.up ℤ))).unit.app E ≫
           ((ModuleCat.restrictScalars.{u} toBase).mapHomologicalComplex (ComplexShape.up ℤ)).map
             φ.hom) ≫
         (Functor.mapHomologicalComplexCompIso
@@ -480,8 +481,8 @@ theorem compatibleSndMap_eq :
     compatibleSndMap I s P =
       ((ModuleCat.restrictScalars.{u} (fibreProductSnd I s)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map
-        (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} surjection).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P) ≫
+        (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} surjection)
+            (ComplexShape.up ℤ))).unit.app P) ≫
         (Functor.mapHomologicalComplexCompIso
           (ModuleCat.restrictScalarsComp'.{u} (fibreProductSnd I s) surjection
             (fibreProductToBase I s) rfl).symm
@@ -553,8 +554,8 @@ theorem glueingMap_comp_glueingTargetIso [IsIso (β₁.app E)] [IsIso (β₂.app
     have h1 : (CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
           toBase G₁ β₁).unit.app (DerivedCategory.Q.obj E) ≫
           RFd.map (complexDerivedExtensionIso E P φ G₁ β₁ G₂ β₂).hom ≫ RFd.map (β₂.app P) =
-        DerivedCategory.Q.map (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-            toBase).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app E) ≫
+        DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+            toBase) (ComplexShape.up ℤ))).unit.app E) ≫
           RF.mapDerivedCategoryFactors.inv.app EA ≫ RFd.map (DerivedCategory.Q.map φ.hom) := by
       rw [← RFd.map_comp, hα, RFd.map_comp, reassoc_of% hunitF]
     have h3 : RF.mapDerivedCategoryFactors.inv.app EA ≫ RFd.map (DerivedCategory.Q.map φ.hom) ≫
@@ -593,26 +594,26 @@ theorem glueingMap_comp_glueingTargetIso [IsIso (β₁.app E)] [IsIso (β₂.app
       rw [this, he₃, Category.assoc, reassoc_of% n₁, Iso.inv_hom_id_app_assoc, reassoc_of% n₂]
     have hu : (CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{u, u, u}
           surjection G₂ β₂).unit.app (DerivedCategory.Q.obj P) ≫ RId.map (β₂.app P) =
-        DerivedCategory.Q.map (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-            surjection).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P) ≫
+        DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+            surjection) (ComplexShape.up ℤ))).unit.app P) ≫
           RI.mapDerivedCategoryFactors.inv.app PA := hunitI
     rw [hR, Preadditive.neg_comp, Category.assoc, hc, ← Functor.map_comp_assoc, hu, hΦ₂']
     congr 1
-    have e : DerivedCategory.Q.map (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-            surjection).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P) ≫
+    have e : DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+            surjection) (ComplexShape.up ℤ))).unit.app P) ≫
           RI.mapDerivedCategoryFactors.inv.app PA ≫ RI.mapDerivedCategoryFactors.hom.app PA =
-        DerivedCategory.Q.map (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-            surjection).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P) := by
+        DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+            surjection) (ComplexShape.up ℤ))).unit.app P) := by
       rw [Iso.inv_hom_id_app]
       exact Category.comp_id _
-    have n₃ : RF'd.map (DerivedCategory.Q.map (((ModuleCat.extendRestrictScalarsAdj.{u, u, u}
-            surjection).mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P)) ≫
+    have n₃ : RF'd.map (DerivedCategory.Q.map (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u}
+            surjection) (ComplexShape.up ℤ))).unit.app P)) ≫
           RF'.mapDerivedCategoryFactors.hom.app
             ((RI.mapHomologicalComplex (ComplexShape.up ℤ)).obj PA) =
         RF'.mapDerivedCategoryFactors.hom.app P ≫ DerivedCategory.Q.map
           ((RF'.mapHomologicalComplex (ComplexShape.up ℤ)).map
-            (((ModuleCat.extendRestrictScalarsAdj.{u, u, u} surjection).mapHomologicalComplex
-              (ComplexShape.up ℤ)).unit.app P)) :=
+            (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} surjection)
+              (ComplexShape.up ℤ))).unit.app P)) :=
       Functor.mapDerivedCategoryFactors_hom_naturality _ _
     simp only [Category.assoc]
     rw [← Functor.map_comp_assoc, Category.assoc, e, reassoc_of% n₃, Iso.inv_hom_id_app,
@@ -652,3 +653,4 @@ theorem exists_iso_patchedComplex_of_distinguished_glueingMap [IsIso (β₁.app 
 end FibreProduct
 
 end MilnorPatching
+end Stacks

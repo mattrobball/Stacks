@@ -48,13 +48,15 @@ statements.
 * [Stacks Project, Tag 0798](https://stacks.math.columbia.edu/tag/0798)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A module whose underlying abelian group vanishes is zero: the forgetful functor is faithful
 and additive, so it carries the identity of the module to the identity of the group, which is
@@ -66,7 +68,7 @@ theorem isZero_of_isZero_forget₂ {R : RingCat.{u}} {M : ModuleCat.{u} R}
   rw [CategoryTheory.Functor.map_id, Functor.map_zero]
   exact h.eq_of_src _ _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -261,3 +263,4 @@ end Inter
 end AlgebraicGeometry.Space
 
 end
+end Stacks

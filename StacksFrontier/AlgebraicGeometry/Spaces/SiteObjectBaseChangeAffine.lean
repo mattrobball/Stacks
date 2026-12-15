@@ -36,37 +36,40 @@ full subcategory creates them, by
 `CategoryTheory.Limits.createsLimitsOfShapeFullSubcategoryInclusion`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 /-- **The base change of an affine object of a big fppf category along an affine morphism is
 affine.** The fibre product is the one formed in the site's category of schemes; its underlying
 scheme is the fibre product of schemes because the site's inclusion preserves cospan limits, and
 there the first projection is affine as a base change of `g`, so its source is affine. -/
 @[ega "II 1.5.5" "special case"]
-theorem isAffine_toScheme_obj_pullback (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+theorem isAffine_toScheme_obj_pullback (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS' ⟶ B.obj hS)
-    (hg : IsAffineHom (B.inclusion.map g)) (A : BigFppfOver B S hS)
-    (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A)) :
-    IsAffine ((BigFppfOver.toScheme B S' hS').obj ((Over.pullback g).obj A)) := by
+    (hg : AlgebraicGeometry.IsAffineHom (B.inclusion.map g)) (A : BigFppfOver B S hS)
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A)) :
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S' hS').obj ((Over.pullback g).obj A)) := by
   have hpb : IsPullback (B.inclusion.map (pullback.fst A.hom g))
       (B.inclusion.map (pullback.snd A.hom g))
       (B.inclusion.map A.hom) (B.inclusion.map g) :=
     Functor.map_isPullback B.inclusion (IsPullback.of_hasPullback A.hom g)
-  let : IsAffineHom (B.inclusion.map g) := hg
-  have hfst : IsAffineHom (B.inclusion.map (pullback.fst A.hom g)) :=
+  let : AlgebraicGeometry.IsAffineHom (B.inclusion.map g) := hg
+  have hfst : AlgebraicGeometry.IsAffineHom (B.inclusion.map (pullback.fst A.hom g)) :=
     MorphismProperty.of_isPullback hpb.flip
-      (show IsAffineHom (B.inclusion.map g) from inferInstance)
-  let : IsAffineHom (B.inclusion.map (pullback.fst A.hom g)) := hfst
-  let : IsAffine (B.inclusion.obj A.left) := hA
-  change IsAffine (B.inclusion.obj (pullback A.hom g))
+      (show AlgebraicGeometry.IsAffineHom (B.inclusion.map g) from inferInstance)
+  let : AlgebraicGeometry.IsAffineHom (B.inclusion.map (pullback.fst A.hom g)) := hfst
+  let : AlgebraicGeometry.IsAffine (B.inclusion.obj A.left) := hA
+  change AlgebraicGeometry.IsAffine (B.inclusion.obj (pullback A.hom g))
   exact AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map (pullback.fst A.hom g))
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

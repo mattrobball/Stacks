@@ -104,17 +104,19 @@ definitional is replacing the commutative-ring structure map by the ring-valued 
   the counit invertible.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z X Bb : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03MB for sheaves of commutative rings.**  The structure map
@@ -344,3 +346,4 @@ theorem directImageDerivationKernelEquiv_coe_d (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

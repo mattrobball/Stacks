@@ -86,7 +86,7 @@ variable {C : Type u} [Category.{v} C]
 `r` exhibits `X` as the cokernel of the complementary idempotent `𝟙 Y - r ≫ i`: a morphism
 `k : Y ⟶ T` killed by `𝟙 Y - r ≫ i` satisfies `k = r ≫ (i ≫ k)`, and `i ≫ k` is the unique
 such factorization. -/
-public def Retract.isColimitCokernelCofork [Preadditive C] {X Y : C} (h : Retract X Y) :
+public def _root_.Stacks.CategoryTheory.Retract.isColimitCokernelCofork [Preadditive C] {X Y : C} (h : Retract X Y) :
     IsColimit (CokernelCofork.ofπ (f := 𝟙 Y - h.r ≫ h.i) h.r (by simp [h.retract])) :=
   Limits.CokernelCofork.IsColimit.ofπ _ _ (fun {_} k _ => h.i ≫ k)
     (fun {_} k hk => by
@@ -96,13 +96,13 @@ public def Retract.isColimitCokernelCofork [Preadditive C] {X Y : C} (h : Retrac
 
 /-- A retract `X` of `Y` is isomorphic to the cokernel of the complementary idempotent
 `𝟙 Y - r ≫ i`. -/
-public def Retract.cokernelIso [Preadditive C] [HasCokernels C] {X Y : C} (h : Retract X Y) :
+public def _root_.Stacks.CategoryTheory.Retract.cokernelIso [Preadditive C] [HasCokernels C] {X Y : C} (h : Retract X Y) :
     cokernel (𝟙 Y - h.r ≫ h.i) ≅ X :=
-  IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel _) h.isColimitCokernelCofork
+  IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel _) (Stacks.CategoryTheory.Retract.isColimitCokernelCofork h)
 
 /-- A fully faithful functor reflects retracts: if `F.obj X` is a retract of `F.obj Y` then `X`
 is a retract of `Y`. -/
-public def Functor.FullyFaithful.retract {D : Type u₁} [Category.{v₁} D] {F : C ⥤ D}
+public def _root_.Stacks.CategoryTheory.Functor.FullyFaithful.retract {D : Type u₁} [Category.{v₁} D] {F : C ⥤ D}
     (hF : F.FullyFaithful) {X Y : C} (h : Retract (F.obj X) (F.obj Y)) : Retract X Y where
   i := hF.preimage h.i
   r := hF.preimage h.r
@@ -121,7 +121,7 @@ cokernel of an endomorphism of that module and quasi-coherent modules on an affi
 closed under cokernels. -/
 public theorem isQuasicoherent_of_retract {X : Scheme.{u}} [IsAffine X] {F H : X.Modules}
     [H.IsQuasicoherent] (h : Retract F H) : F.IsQuasicoherent :=
-  (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso h.cokernelIso inferInstance
+  (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso (CategoryTheory.Retract.cokernelIso h) inferInstance
 
 /-- **The affine case of Stacks 0BCI.** A direct summand of a sheaf isomorphic to `M^~`, for `M`
 a finite projective `R`-module, is the sheaf `N^~` associated to a finite projective `R`-module
@@ -142,8 +142,8 @@ public theorem exists_finiteProjective_tilde_of_retract {M : ModuleCat.{u} R}
   obtain ⟨N, ⟨e⟩⟩ : (tilde.functor R).essImage F := by
     rw [essImage_tilde]
     exact isQuasicoherent_of_retract h
-  have h' : Retract N M := tilde.fullyFaithfulFunctor.retract
-    ((Retract.ofIso e).trans (h.trans (Retract.ofIso eH.symm)))
+  have h' : Retract N M := (CategoryTheory.Functor.FullyFaithful.retract tilde.fullyFaithfulFunctor
+    ((Retract.ofIso e).trans (h.trans (Retract.ofIso eH.symm))))
   have hsplit : h'.r.hom ∘ₗ h'.i.hom = LinearMap.id := by
     rw [← ModuleCat.hom_comp, h'.retract, ModuleCat.hom_id]
   have hsurj : Function.Surjective h'.r.hom := fun n =>

@@ -77,15 +77,17 @@ formalized is the one among conditions (1)–(5).
 * [Stacks Project, Tag 0GHY](https://stacks.math.columbia.edu/tag/0GHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An object `T` of the big fppf site of `S`, read as an fppf sheaf on that site: its
 underlying presheaf is the universe-lifted Yoneda presheaf of `T`, which is a sheaf because
@@ -112,7 +114,7 @@ theorem isClosedImmersion_of_forall_scheme {X Y : FppfSheaf B S hS} (f : X ⟶ Y
       IsClosedImmersion B S hS (pullback.snd f g)) :
     IsClosedImmersion B S hS f := by
   let Q := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let R := Q.relative (uliftYoneda.{u + 1})
   have key : ∀ (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj),
@@ -173,3 +175,4 @@ theorem exists_atlas_isClosedImmersion_pullback_snd {X Y : FppfSheaf B S hS} (f 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

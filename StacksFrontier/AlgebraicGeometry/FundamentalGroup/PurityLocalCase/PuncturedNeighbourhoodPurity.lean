@@ -82,13 +82,15 @@ separately chosen pullback.
 * [Stacks Project, Tag 0BPC](https://stacks.math.columbia.edu/tag/0BPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.LocalLefschetzSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : LocalLefschetzSituation.{u})
 
@@ -172,3 +174,4 @@ theorem hasPurity_quotientRing_of_forall_exists_nbhd
 end AlgebraicGeometry.LocalLefschetzSituation
 
 end
+end Stacks

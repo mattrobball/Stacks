@@ -48,6 +48,7 @@ underlying presheaf of sets (`Presheaf.isSheaf_iff_isSheaf_forget`); the base's 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
@@ -223,3 +224,4 @@ theorem homTo_comp_homFrom {S T : Sheaf J CommRingCat.{max u v}} (φ : S ⟶ R')
 end SheafMultiplicationCorrection
 
 end Deformation.PairDeformation
+end Stacks

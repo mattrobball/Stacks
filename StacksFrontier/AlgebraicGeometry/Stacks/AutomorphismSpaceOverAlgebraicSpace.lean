@@ -149,15 +149,17 @@ introduced.
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -180,10 +182,10 @@ by `f`, which is what the source calls an automorphism of `x` over `W` relative 
 @[stacks 06PP "part (1): the relative sheaf of automorphisms, Z ×_{x, X} I_{X/Y}"]
 noncomputable def relativeAutomorphismSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
     (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   twoFibreProduct B S hS 𝒳.val (algebraicSpaceStack.{u, w} B S hS Z hZ).val
     (relativeInertia B S hS f.hom) x.hom.hom
-    (RelativeInertia.basedProjection f.hom.hom)
+    (CategoryTheory.RelativeInertia.basedProjection f.hom.hom)
 
 /-- The projection `Isom_{𝒳/𝒴}(x, x) ⟶ Z` of the relative sheaf of automorphisms of `x` to the
 stack of `Z`: it keeps the point of `Z` and forgets the automorphism. This is the structure
@@ -194,7 +196,7 @@ noncomputable def relativeAutomorphismSpaceOverSpaceProj (f : 𝒳 ⟶ 𝒴)
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val :=
   twoFibreProductFst B S hS 𝒳.val (algebraicSpaceStack.{u, w} B S hS Z hZ).val
     (relativeInertia B S hS f.hom) x.hom.hom
-    (RelativeInertia.basedProjection f.hom.hom)
+    (CategoryTheory.RelativeInertia.basedProjection f.hom.hom)
 
 /-- **Stacks 06PP, part (1): `Isom_{𝒳/𝒴}(x, x)` is an algebraic space.** The relative sheaf of
 automorphisms of an algebraic-space-valued point `x : Z ⟶ 𝒳` of an algebraic stack is
@@ -211,7 +213,7 @@ theorem isRepresentableByAlgebraicSpace_relativeAutomorphismSpaceOverSpace (f : 
       (relativeAutomorphismSpaceOverSpace B S hS Z hZ f x) :=
   isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒳.val
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val (relativeInertia B S hS f.hom)
-    x.hom.hom (RelativeInertia.basedProjection f.hom.hom)
+    x.hom.hom (CategoryTheory.RelativeInertia.basedProjection f.hom.hom)
     (isRepresentableByAlgebraicSpaces_relativeInertiaProjection_of_isAlgebraicStack.{u, u, u + 1, w}
       B S hS 𝒳.val 𝒴.val f.hom 𝒳.property 𝒴.property)
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS Z hZ)
@@ -231,7 +233,7 @@ theorem isRepresentableByAlgebraicSpaces_relativeAutomorphismSpaceOverSpaceProj 
       (relativeAutomorphismSpaceOverSpaceProj B S hS Z hZ f x) :=
   isRepresentableByAlgebraicSpaces_twoFibreProductFst B S hS 𝒳.val
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val (relativeInertia B S hS f.hom)
-    x.hom.hom (RelativeInertia.basedProjection f.hom.hom)
+    x.hom.hom (CategoryTheory.RelativeInertia.basedProjection f.hom.hom)
     (isRepresentableByAlgebraicSpaces_relativeInertiaProjection_of_isAlgebraicStack.{u, u, u + 1, w}
       B S hS 𝒳.val 𝒴.val f.hom 𝒳.property 𝒴.property)
 
@@ -250,10 +252,10 @@ in which case the relative inertia of `𝒳` over `𝒴` is the absolute inertia
 @[stacks 06PP "the sheaf of automorphisms of x, Z ×_{x, X} I_X"]
 noncomputable def automorphismSpaceOverSpace
     (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   twoFibreProduct B S hS 𝒳.val (algebraicSpaceStack.{u, w} B S hS Z hZ).val
     (inertia B S hS 𝒳.val) x.hom.hom
-    (RelativeInertia.basedProjection
+    (CategoryTheory.RelativeInertia.basedProjection
       (𝒴 := BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
       ⟨𝒳.val.val.p, Functor.comp_id 𝒳.val.val.p⟩)
 
@@ -265,7 +267,7 @@ noncomputable def automorphismSpaceOverSpaceProj
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val :=
   twoFibreProductFst B S hS 𝒳.val (algebraicSpaceStack.{u, w} B S hS Z hZ).val
     (inertia B S hS 𝒳.val) x.hom.hom
-    (RelativeInertia.basedProjection
+    (CategoryTheory.RelativeInertia.basedProjection
       (𝒴 := BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
       ⟨𝒳.val.val.p, Functor.comp_id 𝒳.val.val.p⟩)
 
@@ -303,9 +305,9 @@ the stack of `Z` followed by the product of `x₁` and `x₂`. It is the 1-morph
 isomorphisms from `x₁` to `x₂` is the fibre of the diagonal of `𝒳` over. -/
 noncomputable def isomorphismPairPoint (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val ⟶
-      CatFiberedInGroupoids.product 𝒳.val 𝒳.val :=
+      CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val :=
   diagonal.{u, u, u + 1} B S hS (algebraicSpaceStack.{u, w} B S hS Z hZ).val ≫
-    CatFiberedInGroupoids.productMap x₁.hom x₂.hom
+    CategoryTheory.CatFiberedInGroupoids.productMap x₁.hom x₂.hom
 
 /-- **Stacks 06PP: the sheaf of isomorphisms from `x₁` to `x₂`.** For two
 algebraic-space-valued points `x₁, x₂ : Z ⟶ 𝒳` of an algebraic stack, the 2-fibre product
@@ -330,8 +332,8 @@ prove the comparison of the two forms. -/
 @[stacks 06PP "the sheaf of isomorphisms from x₁ to x₂, as the fibre of the diagonal"]
 noncomputable def isomorphismSpaceOverSpace
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
-  twoFibreProduct B S hS (CatFiberedInGroupoids.product 𝒳.val 𝒳.val)
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
+  twoFibreProduct B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val)
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val 𝒳.val
     (isomorphismPairPoint B S hS Z hZ x₁ x₂).hom (diagonalBasedFunctor B S hS 𝒳.val)
 
@@ -341,7 +343,7 @@ noncomputable def isomorphismSpaceOverSpaceProj
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) :
     (isomorphismSpaceOverSpace B S hS Z hZ x₁ x₂).val ⥤ᵇ
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val :=
-  twoFibreProductFst B S hS (CatFiberedInGroupoids.product 𝒳.val 𝒳.val)
+  twoFibreProductFst B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val)
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val 𝒳.val
     (isomorphismPairPoint B S hS Z hZ x₁ x₂).hom (diagonalBasedFunctor B S hS 𝒳.val)
 
@@ -388,13 +390,13 @@ noncomputable def relativeIsomorphismTwistedPoint (f : 𝒳 ⟶ 𝒴)
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val ⥤ᵇ
       (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom).val where
   toFunctor :=
-    TwoFibreProductOver.lift 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
+    CategoryTheory.TwoFibreProductOver.lift 𝒳.val.val.p 𝒳.val.val.p 𝒴.val.val.p
       f.hom.hom.toFunctor f.hom.hom.toFunctor
       (algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p
       x₁.hom.hom.toFunctor x₂.hom.hom.toFunctor x₁.hom.hom.w x₂.hom.hom.w
-      (CatFiberedInGroupoids.underlyingIso (CatFiberedInGroupoids.twoIso α.hom))
+      (CategoryTheory.CatFiberedInGroupoids.underlyingIso (CategoryTheory.CatFiberedInGroupoids.twoIso α.hom))
       (fun a => α.hom.hom.isHomLift' a)
-  w := TwoFibreProductOver.lift_comp_structureFunctor ..
+  w := CategoryTheory.TwoFibreProductOver.lift_comp_structureFunctor ..
 
 /-- **Stacks 06PP, part (2): the relative sheaf of isomorphisms from `x₁` to `x₂`.** For a
 1-morphism `f : 𝒳 ⟶ 𝒴` of algebraic stacks, two algebraic-space-valued points
@@ -418,7 +420,7 @@ comparison with the explicit sub-presheaf
 @[stacks 06PP "part (2): the relative sheaf of isomorphisms, as the fibre of the relative diagonal"]
 noncomputable def relativeIsomorphismSpaceOverSpace (f : 𝒳 ⟶ 𝒴)
     (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
   twoFibreProduct B S hS (twoFibreProduct B S hS 𝒴.val 𝒳.val 𝒳.val f.hom.hom f.hom.hom)
     (algebraicSpaceStack.{u, w} B S hS Z hZ).val 𝒳.val
     (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α)
@@ -478,3 +480,4 @@ theorem isRepresentableByAlgebraicSpaces_relativeIsomorphismSpaceOverSpaceProj (
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

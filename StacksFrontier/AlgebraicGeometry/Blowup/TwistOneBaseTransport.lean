@@ -89,7 +89,7 @@ sheaf are both instances of it.
 
 open CategoryTheory AlgebraicGeometry Polynomial HomogeneousLocalization HomogeneousIdeal
 open TopologicalSpace Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (moduleSections twistGrading)
 open Stacks.AlgebraicGeometry.ProjTrivialization (trivializingFun eq_of_val_mul_eq)
 
 universe u
@@ -169,7 +169,7 @@ theorem app_trivializingEquiv_symm {f : A} (hf : f ∈ 𝒜 1) {g : B} (hg : g �
         ((Stacks.AlgebraicGeometry.ProjTrivialization.trivializingEquiv 𝒜 hf 1 hW).symm t) =
       (Stacks.AlgebraicGeometry.ProjTrivialization.trivializingEquiv ℬ hg 1 hW').symm
         (sectionsMap φ hφ 1 W t) := by
-  refine Subtype.ext (funext fun y => eq_of_val_mul_eq ℬ 1 hW' y ?_)
+  refine Subtype.ext (_root_.funext fun y => eq_of_val_mul_eq ℬ 1 hW' y ?_)
   have hy : ProjectiveSpectrum.comapFun φ hφ y.val ∈ W := y.property
   calc HomogeneousLocalization.val
           ((((AlgebraicGeometry.Proj.map φ hφ).app W).hom
@@ -298,7 +298,7 @@ theorem projMap_reesRestrict_toSpec {U V : S.affineOpens} (h : U ≤ V) :
       CommRingCat.ofHom (sheafRestrict h).hom ≫
         CommRingCat.ofHom (reesGradingZeroEquiv (ℐ.ideal U)).toRingHom :=
     (reesBase_restrict ℐ h).symm
-  rw [toSpec, toSpec, ← Category.assoc, Proj.map_toSpecZero, Category.assoc, Category.assoc,
+  rw [toSpec, toSpec, ← Category.assoc, AlgebraicGeometry.Proj.map_toSpecZero, Category.assoc, Category.assoc,
     ← Spec.map_comp, ← Spec.map_comp, hzero]
 
 /-- **The transport of the base section along the Tag 01NO chart transition.** Pulling the
@@ -394,7 +394,7 @@ theorem app_projMap_baseSectionRes {U V : S.affineOpens} (h : U ≤ V) (s : Γ(S
         (baseSectionRes (ℐ.ideal V) s W) =
       baseSectionRes (ℐ.ideal U) ((sheafRestrict h).hom s)
         (Proj.map (reesRestrict ℐ h) (reesIrrelevant_le ℐ h) ⁻¹ᵁ W) :=
-  Subtype.ext (funext fun y => HomogeneousLocalization.val_injective _
+  Subtype.ext (_root_.funext fun y => HomogeneousLocalization.val_injective _
     ((Stacks.ProjTwistComparison.val_app_proj_map (reesRestrict ℐ h) (reesIrrelevant_le ℐ h)
       W (baseSectionRes (ℐ.ideal V) s W) y).trans (fibreMap_baseSection_val ℐ h s y.val)))
 

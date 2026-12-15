@@ -109,9 +109,9 @@ private theorem isZero_of_locally_eq_zero
     (h : ∀ (U : X.Etale) (x : F.obj.obj (op U)), ∃ R : Sieve U, R ∈ X.smallEtaleTopology U ∧
       ∀ (V : X.Etale) (f : V ⟶ U), R f → F.obj.map f.op x = 0) : IsZero F := by
   have hsep : Presieve.IsSeparated X.smallEtaleTopology
-      (F.obj ⋙ forget AddCommGrpCat.{u + 1}) :=
+      (F.obj ⋙ CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     ((isSheaf_iff_isSheaf_of_type X.smallEtaleTopology _).1
-      ((Presheaf.isSheaf_iff_isSheaf_forget (s := forget AddCommGrpCat.{u + 1})
+      ((Presheaf.isSheaf_iff_isSheaf_forget (s := CategoryTheory.forget AddCommGrpCat.{u + 1})
         X.smallEtaleTopology F.obj).1 F.property)).isSeparated
   rw [IsZero.iff_id_eq_zero]
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U ↦ ?_))
@@ -160,7 +160,7 @@ theorem bijective_sheafH_map_of_iso
 
 end Cohomology
 
-attribute [local instance] _root_.AlgebraicGeometry.hasExt_smallEtaleSheaf_objectUniverse
+attribute [local instance] AlgebraicGeometry.hasExt_smallEtaleSheaf_objectUniverse
 
 section Statements
 
@@ -227,8 +227,8 @@ private theorem isConstructibleEtaleAbelianSheaf_of_iso'
     _root_.Stacks.EtaleCohomology.IsConstructibleSmallEtaleAbelianSheaf.{u, 0} G :=
   have := fun S T f ↦
     isRightAdjoint_sheafPushforwardContinuous_addCommGrpCat_containing.{u, 0} X S T f
-  isConstructibleAbelianSheaf_congr _ _
-    ((SmallEtale.sheafEquiv (BigEtaleSite.containing X) X (BigEtaleSite.contains_containing X)
+  AlgebraicGeometry.isConstructibleAbelianSheaf_congr _ _
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv (AlgebraicGeometry.BigEtaleSite.containing X) X (AlgebraicGeometry.BigEtaleSite.contains_containing X)
       AddCommGrpCat.{u + 1}).inverse.mapIso e) hF
 
 /-- **The eight statements of Situation 0A52 transfer along an isomorphism of abelian sheaves.** -/

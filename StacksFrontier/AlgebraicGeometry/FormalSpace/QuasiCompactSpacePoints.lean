@@ -56,17 +56,19 @@ representability of the atlas are not used.
 * [Stacks Project, Tag 0AJ9](https://stacks.math.columbia.edu/tag/0AJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] Space.pointTopologyULift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine formal algebraic space over `S` receives a morphism surjective on points from a
 represented presheaf with compact underlying scheme.** Its reduction is, by Stacks 0AIN, the
@@ -111,3 +113,4 @@ theorem compactSpace_pointsULift_of_isQuasiCompactSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

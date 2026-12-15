@@ -56,9 +56,10 @@ otherwise interpose never appears.
 * [Stacks Project, Tag 08KZ](https://stacks.math.columbia.edu/tag/08KZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -203,10 +204,10 @@ theorem exists_factorization_of_comp_idealι_eq_zero
   let q := SheafOfModules.unitToPushforwardObjUnit (structureSheafHom i)
   let r := SheafOfModules.unitToPushforwardObjUnit (structureSheafHom f)
   have hq : Epi q := hi.2.1
-  let G := ((opensMap i).sheafPushforwardContinuous RingCat
+  let G := ((RingedSpaceModuleAdjunction.opensMap i).sheafPushforwardContinuous RingCat
     (Opens.grothendieckTopology X'.carrier) (Opens.grothendieckTopology X.carrier)).obj
       (structureSheafRing X)
-  let H := ((opensMap f).sheafPushforwardContinuous RingCat
+  let H := ((RingedSpaceModuleAdjunction.opensMap f).sheafPushforwardContinuous RingCat
     (Opens.grothendieckTopology X'.carrier) (Opens.grothendieckTopology Y.carrier)).obj
       (structureSheafRing Y)
   let g : G.obj ⋙ forget₂ RingCat AddCommGrpCat ⟶
@@ -474,3 +475,4 @@ end FirstOrderThickeningSequence
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

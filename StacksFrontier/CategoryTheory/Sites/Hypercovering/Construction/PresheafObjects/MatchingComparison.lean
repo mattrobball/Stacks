@@ -35,7 +35,7 @@ universe va ua vb ub
 
 variable {A : Type ua} [Category.{va} A] {D : Type ub} [Category.{vb} D]
 
-open CategoryTheory.SimplicialObject
+open _root_.CategoryTheory.SimplicialObject
 
 /-- The cone, over the diagram of lower-degree terms, whose limit is the matching object.
 

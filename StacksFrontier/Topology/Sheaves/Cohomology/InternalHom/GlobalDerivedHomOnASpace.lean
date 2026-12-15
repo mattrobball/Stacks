@@ -53,7 +53,7 @@ def globalDerivedHom :
     (DerivedCategory (StructureSheafModules Rc))ᵒᵖ ⥤
       DerivedCategory (StructureSheafModules Rc) ⥤
         DerivedCategory (ModuleCat.{u} (GlobalSectionRing (structureSheaf Rc))) :=
-  RingedSite.globalDerivedHomModules (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.globalDerivedHomModules (ringedSite Rc)
 
 variable [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -68,9 +68,9 @@ is the group of morphisms `K ⟶ L` in the derived category of `O_X`-modules. -/
 @[stacks 0B6A "the degree-zero cohomology of RHom_X(K, L) is Hom_{D(O_X)}(K, L)"]
 def globalDerivedHomDegreeZeroEquiv (K L : DerivedCategory (StructureSheafModules Rc)) :
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
-        ((RingedSite.underlyingDerivedGroup (ringedSite Rc)).obj
+        ((AlgebraicGeometry.RingedSite.underlyingDerivedGroup (ringedSite Rc)).obj
           (((globalDerivedHom Rc).obj (op K)).obj L)) : Type u) ≃+ (K ⟶ L) :=
-  RingedSite.globalDerivedHomModulesDegreeZeroEquiv (ringedSite Rc) K L
+  AlgebraicGeometry.RingedSite.globalDerivedHomModulesDegreeZeroEquiv (ringedSite Rc) K L
 
 end Stacks.SheafOfModules
 

@@ -22,18 +22,20 @@ records that description as equations usable at other spellings of `D(𝒪_X)`.
 * [Stacks Project, Tag 08J8](https://stacks.math.columbia.edu/tag/08J8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- `smallEtaleDerivedTensorSheafHomAdjunction` is the adjunction of the model, composed with the
 derived equivalence on both sides and re-seated along `smallEtaleDerivedTensorRightIso`. -/
@@ -64,3 +66,4 @@ theorem smallEtaleDerivedTensorRightIso_hom_app (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,13 +33,15 @@ represented by a geometric point over a field satisfying the two cardinality bou
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0488, part (5).** A morphism `a : X ⟶ Y` of algebraic spaces over `S` is
 surjective if and only if, for every algebraically closed field `k` over `S` with
@@ -48,29 +50,29 @@ surjective if and only if, for every algebraically closed field `k` over `S` wit
 Following the source, `λ(X)` and `λ(Y)` are read off from chosen scheme atlases `UX → X` and
 `UY → Y`, carried along as explicit parameters. -/
 theorem isSurjective_iff_surjective_app_of_lambdaCard
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (a : X ⟶ Y)
     (UX UY : BigFppfOver B S hS)
     (fX : yoneda.obj UX ⟶ X) (fY : yoneda.obj UY ⟶ Y)
     (hfX_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fX)
     (hfX_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fX)
     (hfY_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fY)
     (hfY_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) fY) :
     IsSurjective B S hS a ↔
-      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (Spec (.of k)))
-        (b : Spec (.of k) ⟶ S),
-        ((BigFppfOver.toScheme B S hS).obj UX).lambdaCard < Cardinal.mk k →
-        ((BigFppfOver.toScheme B S hS).obj UY).lambdaCard ≤ Cardinal.mk k →
+      ∀ (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+        (b : AlgebraicGeometry.Spec (.of k) ⟶ S),
+        (AlgebraicGeometry.Scheme.lambdaCard ((BigFppfOver.toScheme B S hS).obj UX)) < Cardinal.mk k →
+        (AlgebraicGeometry.Scheme.lambdaCard ((BigFppfOver.toScheme B S hS).obj UY)) ≤ Cardinal.mk k →
         Function.Surjective
           (a.app (Opposite.op (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)))) := by
   constructor
@@ -96,3 +98,4 @@ theorem isSurjective_iff_surjective_app_of_lambdaCard
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -90,9 +90,10 @@ monomorphism; under the order isomorphism
 * [Stacks Project, Tag 0ESU](https://stacks.math.columbia.edu/tag/0ESU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Divisors Stacks.FittingFiltration
 open Stacks.AlgebraicGeometry.AnnihilatorQcoh Stacks.AlgebraicGeometry.IdealPowerSmul
 
@@ -258,26 +259,26 @@ a point of `V` is the germ of a section over an open contained in `V`, and there
 zero. -/
 theorem isZero_pullback_asModules_of_forall_obj_eq_bot {F : X.Modules} (N : F.Submodule)
     (O : X.Opens) (hN : ∀ W : X.Opens, W ≤ O → N.toSubmodule.obj (op W) = ⊥) :
-    IsZero ((Scheme.Modules.pullback O.ι).obj N.asModules) := by
+    IsZero ((Scheme.Modules.pullback O.ι).obj (SheafOfModules.Submodule.asModules N)) := by
   refine Stacks.AlgebraicGeometry.FlatPullbackStalk.isZero_pullback_of_forall_isZero_stalk
-    O.ι N.asModules fun z => ?_
+    O.ι (SheafOfModules.Submodule.asModules N) fun z => ?_
   have hz : (O.ι z : X) ∈ O := z.property
-  have key : ∀ t : ToType ((N.asModules : X.Modules).presheaf.stalk (O.ι z)), t = 0 := by
+  have key : ∀ t : ToType (((SheafOfModules.Submodule.asModules N) : X.Modules).presheaf.stalk (O.ι z)), t = 0 := by
     intro t
     obtain ⟨U, hxU, s, hs⟩ :=
-      TopCat.Presheaf.exists_germ_eq (N.asModules : X.Modules).presheaf t
+      TopCat.Presheaf.exists_germ_eq ((SheafOfModules.Submodule.asModules N) : X.Modules).presheaf t
     have hzW : (O.ι z : X) ∈ U ⊓ O := ⟨hxU, hz⟩
-    have hsub : Subsingleton Γ((N.asModules : X.Modules), U ⊓ O) := by
-      have h0 (a : Γ((N.asModules : X.Modules), U ⊓ O)) : a.val = 0 :=
+    have hsub : Subsingleton Γ(((SheafOfModules.Submodule.asModules N) : X.Modules), U ⊓ O) := by
+      have h0 (a : Γ(((SheafOfModules.Submodule.asModules N) : X.Modules), U ⊓ O)) : a.val = 0 :=
         (_root_.Submodule.mem_bot _).1 ((hN (U ⊓ O) inf_le_right).le a.property)
       exact ⟨fun a b => Subtype.ext ((h0 a).trans (h0 b).symm)⟩
-    have hres : (ConcreteCategory.hom ((N.asModules : X.Modules).presheaf.map
+    have hres : (ConcreteCategory.hom (((SheafOfModules.Submodule.asModules N) : X.Modules).presheaf.map
         (homOfLE (inf_le_left : U ⊓ O ≤ U)).op)) s = 0 := hsub.elim _ _
-    have hgerm := TopCat.Presheaf.germ_res_apply ((N.asModules : X.Modules).presheaf)
+    have hgerm := TopCat.Presheaf.germ_res_apply (((SheafOfModules.Submodule.asModules N) : X.Modules).presheaf)
       (homOfLE (inf_le_left : U ⊓ O ≤ U)) (O.ι z) hzW s
     rw [hres, map_zero] at hgerm
     exact hs.symm.trans hgerm.symm
-  have : Subsingleton (ToType ((N.asModules : X.Modules).presheaf.stalk (O.ι z))) :=
+  have : Subsingleton (ToType (((SheafOfModules.Submodule.asModules N) : X.Modules).presheaf.stalk (O.ι z))) :=
     ⟨fun a b => (key a).trans (key b).symm⟩
   exact AddCommGrpCat.isZero_of_subsingleton _
 
@@ -331,7 +332,7 @@ theorem exists_isZero_pullback_fittingDecr {D : ℕ → X.IdealSheafData} (F : X
       (∀ j, m ≤ j → (D j).ideal V = ⊤))
     (x : X) :
     ∃ V : X.Opens, x ∈ (V : Set X) ∧ ∃ m : ℕ, ∀ n ≥ m,
-      IsZero ((Scheme.Modules.pullback V.ι).obj (fittingDecr D F n).asModules) := by
+      IsZero ((Scheme.Modules.pullback V.ι).obj (SheafOfModules.Submodule.asModules (fittingDecr D F n))) := by
   obtain ⟨V, hxV, m, e, hlow, htop⟩ := hchart x
   refine ⟨V.val, hxV, m + 1, fun n hn => ?_⟩
   obtain ⟨i, rfl⟩ : ∃ i, n = i + 1 := ⟨n - 1, by omega⟩
@@ -354,12 +355,12 @@ The image of the subsheaf along the automorphism is
 `AlgebraicGeometry.Scheme.Modules.rangeSubmodule`, the sectionwise range of the composite of the
 inclusion with the automorphism. -/
 theorem rangeSubmodule_ιModules_comp {F : X.Modules} (N : F.Submodule) (e : F ≅ F)
-    (lift : ∀ φ : F ⟶ F, ∃ ψ : N.asModules ⟶ N.asModules,
-      ψ ≫ N.ιModules = N.ιModules ≫ φ) :
-    Scheme.Modules.rangeSubmodule (N.ιModules ≫ e.hom) = N := by
+    (lift : ∀ φ : F ⟶ F, ∃ ψ : (SheafOfModules.Submodule.asModules N) ⟶ (SheafOfModules.Submodule.asModules N),
+      ψ ≫ (SheafOfModules.Submodule.ιModules N) = (SheafOfModules.Submodule.ιModules N) ≫ φ) :
+    Scheme.Modules.rangeSubmodule ((SheafOfModules.Submodule.ιModules N) ≫ e.hom) = N := by
   obtain ⟨ψ, hψ⟩ := lift e.hom
   obtain ⟨χ, hχ⟩ := lift e.inv
-  have hιN : Scheme.Modules.rangeSubmodule N.ιModules = N :=
+  have hιN : Scheme.Modules.rangeSubmodule (SheafOfModules.Submodule.ιModules N) = N :=
     Scheme.Modules.rangeSubmodule_ι N
   refine le_antisymm
     ((Scheme.Modules.rangeSubmodule_le_rangeSubmodule_of_comm ψ hψ).trans hιN.le)
@@ -375,7 +376,7 @@ divisors is involved: this is what it means for the filtration to be defined by 
 rather than by local equations. -/
 theorem rangeSubmodule_fittingIncr_comp {D : ℕ → X.IdealSheafData} (F : X.Modules)
     [F.IsQuasicoherent] (e : F ≅ F) (i : ℕ) :
-    Scheme.Modules.rangeSubmodule ((fittingIncr D F i).ιModules ≫ e.hom) = fittingIncr D F i :=
+    Scheme.Modules.rangeSubmodule ((SheafOfModules.Submodule.ιModules (fittingIncr D F i)) ≫ e.hom) = fittingIncr D F i :=
   rangeSubmodule_ιModules_comp (fittingIncr D F i) e fun φ =>
     ⟨idealPowSmulMap (divisorTail D (i + 1)) 1 φ,
       idealPowSmulMap_comp_ι (divisorTail D (i + 1)) 1 φ⟩
@@ -389,7 +390,7 @@ endomorphism of `ℱ` lifts to `F_i` compatibly with the inclusion. As for the i
 filtration no chart and no hypothesis on the divisors is involved. -/
 theorem rangeSubmodule_fittingDecr_comp {D : ℕ → X.IdealSheafData} (F : X.Modules) (e : F ≅ F)
     (i : ℕ) :
-    Scheme.Modules.rangeSubmodule ((fittingDecr D F i).ιModules ≫ e.hom) = fittingDecr D F i :=
+    Scheme.Modules.rangeSubmodule ((SheafOfModules.Submodule.ιModules (fittingDecr D F i)) ≫ e.hom) = fittingDecr D F i :=
   rangeSubmodule_ιModules_comp (fittingDecr D F i) e fun φ =>
     ⟨Stacks.SheafOfModules.annihilatorLift F (mul_comm_ringCatSheaf X)
         (idealSubsheaf (divisorTail D i))
@@ -402,3 +403,4 @@ theorem rangeSubmodule_fittingDecr_comp {D : ℕ → X.IdealSheafData} (F : X.Mo
 end AlgebraicGeometry
 
 end
+end Stacks

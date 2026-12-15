@@ -81,14 +81,16 @@ descent of a compatible triple and the `ℐ`-adic induction, and is untouched by
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace _root_.CommRingCat
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -105,7 +107,7 @@ of joint injectivity over a member of a cover, and it is the only thing the fait
 the trivialising-cover argument needs the square comparison for — the cube coherence is needed
 only for the existence half. -/
 theorem frobeniusColimitVectorBundlesPullback_map_eq_of_square
-    {X Z V W : Scheme.{u}} (z : Z ⟶ X) (ιV : V ⟶ X) (zV : W ⟶ V) (ιW : W ⟶ Z)
+    {X Z V W : AlgebraicGeometry.Scheme.{u}} (z : Z ⟶ X) (ιV : V ⟶ X) (zV : W ⟶ V) (ιW : W ⟶ Z)
     (hX : IsInCharacteristic X p) (hZ : IsInCharacteristic Z p)
     (hV : IsInCharacteristic V p) (hW : IsInCharacteristic W p)
     (sz : zV ≫ ιV = ιW ≫ z)
@@ -139,11 +141,11 @@ The hypothesis `hloc` is the local joint injectivity. At the almost blowup squar
 `CategoryTheory.Limits.Types.ext_of_isPullback`, the trivialisations being supplied by
 `AlgebraicGeometry.exists_cover_free_localizationAway_frobeniusColimit`. -/
 theorem jointly_injective_frobeniusColimitVectorBundles_of_cover
-    {X X' Z : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X)
+    {X X' Z : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X)
     (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
     (hZ : IsInCharacteristic Z p)
-    {σ : Type*} {V V' W : σ → Scheme.{u}} (jV : ∀ s, V s ⟶ X)
-    [∀ s, IsOpenImmersion (jV s)]
+    {σ : Type*} {V V' W : σ → AlgebraicGeometry.Scheme.{u}} (jV : ∀ s, V s ⟶ X)
+    [∀ s, AlgebraicGeometry.IsOpenImmersion (jV s)]
     (bV : ∀ s, V' s ⟶ V s) (zV : ∀ s, W s ⟶ V s)
     (jV' : ∀ s, V' s ⟶ X') (jW : ∀ s, W s ⟶ Z)
     (hV : ∀ s, IsInCharacteristic (V s) p) (hV' : ∀ s, IsInCharacteristic (V' s) p)
@@ -196,7 +198,7 @@ The local joint injectivity is
 theorem jointly_injective_frobeniusColimitVectorBundles_twoGenerator (hp : p.Prime)
     (A : Type u) [CommRing A] (f₁ f₂ : A) (hpA : (p : A) = 0) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    ∀ (M N : frobeniusColimitVectorBundles (Spec (.of A)) p (isInCharacteristic_spec A p hpA))
+    ∀ (M N : frobeniusColimitVectorBundles (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA))
       (φ₁ φ₂ : M ⟶ N),
       (frobeniusColimitVectorBundlesPullback p (centerToBase A f₁ f₂)
             (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
@@ -222,7 +224,7 @@ theorem jointly_injective_frobeniusColimitVectorBundles_twoGenerator (hp : p.Pri
     (isInCharacteristic_spec A p hpA)
     (isInCharacteristic_twoGeneratorModification A f₁ f₂ p hpA)
     (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
-    (fun s => Spec.map (ofHom (algebraMap A (Localization.Away (g s)))))
+    (fun s => AlgebraicGeometry.Spec.map (ofHom (algebraMap A (Localization.Away (g s)))))
     (fun s => let := (twoGeneratorSquare (Localization.Away (g s))
         (algebraMap A _ f₁) (algebraMap A _ f₂)).modificationGraded
       modificationToBase (Localization.Away (g s))
@@ -230,7 +232,7 @@ theorem jointly_injective_frobeniusColimitVectorBundles_twoGenerator (hp : p.Pri
     (fun s => centerToBase (Localization.Away (g s))
       (algebraMap A (Localization.Away (g s)) f₁) (algebraMap A (Localization.Away (g s)) f₂))
     (fun s => modificationCoeffProjMap A (Localization.Away (g s)) f₁ f₂)
-    (fun s => Spec.map (ofHom (centerCoeffHom A (Localization.Away (g s)) f₁ f₂)))
+    (fun s => AlgebraicGeometry.Spec.map (ofHom (centerCoeffHom A (Localization.Away (g s)) f₁ f₂)))
     (fun s => isInCharacteristic_spec_localizationAway p A hpA (g s))
     (fun s => isInCharacteristic_twoGeneratorModification _ _ _ p (hpAg s))
     (fun s => isInCharacteristic_twoGeneratorCenter _ _ _ p (hpAg s))
@@ -273,3 +275,4 @@ theorem faithful_twoGeneratorFrobeniusColimitComparison (hp : p.Prime)
 end AlgebraicGeometry
 
 end
+end Stacks

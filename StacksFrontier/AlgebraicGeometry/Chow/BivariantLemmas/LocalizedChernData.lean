@@ -36,8 +36,8 @@ of Remark 0GUK need.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open AlgebraicGeometry.RingedSpace.PseudoCoherence
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 universe u
 

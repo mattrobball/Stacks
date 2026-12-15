@@ -48,8 +48,8 @@ are indexed by `Type u`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -120,12 +120,12 @@ instance : (perfectSupportedQCoh X T).IsStableUnderRetracts :=
 
 /-- The inclusion `D_{QCoh,T}(𝒪_X) ⥤ D_QCoh(𝒪_X)` commutes with the shift. -/
 noncomputable instance commShift_toQuasiCoherent : (toQuasiCoherent X T).CommShift ℤ :=
-  ObjectProperty.commShift_ιOfLE (P := quasiCoherentSupported X T)
+  CategoryTheory.ObjectProperty.commShift_ιOfLE (P := quasiCoherentSupported X T)
     (Q := derivedQuasiCoherent X) (fun _ hK ↦ hK.1)
 
 /-- The inclusion `D_{QCoh,T}(𝒪_X) ⥤ D_QCoh(𝒪_X)` is a triangulated functor. -/
 instance isTriangulated_toQuasiCoherent : (toQuasiCoherent X T).IsTriangulated :=
-  ObjectProperty.isTriangulated_ιOfLE (P := quasiCoherentSupported X T)
+  CategoryTheory.ObjectProperty.isTriangulated_ιOfLE (P := quasiCoherentSupported X T)
     (Q := derivedQuasiCoherent X) (fun _ hK ↦ hK.1)
 
 /-! ### The factorization -/
@@ -203,10 +203,10 @@ theorem exists_fac_perfectSupported [CompactSpace X] [QuasiSeparatedSpace X] (hT
     Stacks.Rouquier.exists_isPerfect_isWeakTriangulatedGenerator_supported X T hT hTc
   have hcopT := hasCoproducts_quasiCoherentSupportedDerivedCategory X T
   have hcop := hasCoproducts_derivedQuasiCoherentFullSubcategory X
-  have hGc : IsCompactObject.{u} G := isCompactObject_of_isPerfect X T G hGperf
-  have hGc' : IsCompactObject.{u} ((toQuasiCoherent X T).obj G) :=
-    _root_.AlgebraicGeometry.isCompactObject_of_isPerfect X _ hGperf
-  have hA : IsCompactObject.{u} (DerivedPushforward.derivedStructureSheaf X :
+  have hGc : CategoryTheory.IsCompactObject.{u} G := isCompactObject_of_isPerfect X T G hGperf
+  have hGc' : CategoryTheory.IsCompactObject.{u} ((toQuasiCoherent X T).obj G) :=
+    AlgebraicGeometry.isCompactObject_of_isPerfect X _ hGperf
+  have hA : CategoryTheory.IsCompactObject.{u} (DerivedPushforward.derivedStructureSheaf X :
       (derivedQuasiCoherent X).FullSubcategory) :=
     DerivedPushforward.isCompactObject_derivedStructureSheaf X
   let Ksup : QuasiCoherentSupportedDerivedCategory X T :=
@@ -219,7 +219,7 @@ theorem exists_fac_perfectSupported [CompactSpace X] [QuasiSeparatedSpace X] (hT
       (X := DerivedPushforward.derivedStructureSheaf X)
       (Y := (toQuasiCoherent X T).obj Ksup) ζ
   obtain ⟨Q, a, b, hQ, hab⟩ :=
-    exists_fac_of_isWeakTriangulatedGenerator (toQuasiCoherent X T) G hGc hGc' hGgen hA
+    CategoryTheory.Pretriangulated.exists_fac_of_isWeakTriangulatedGenerator (toQuasiCoherent X T) G hGc hGc' hGgen hA
       (perfectSupportedQCoh X T) ⟨hGperf, G.property.2⟩ Ksup ζ'
   exact ⟨Q.obj, (derivedQuasiCoherent X).ι.map a, (derivedQuasiCoherent X).ι.map b, hQ.1,
     Stacks.Rouquier.cohomologySupportedOn_of_derivedSupported _ _ _ hQ.2,

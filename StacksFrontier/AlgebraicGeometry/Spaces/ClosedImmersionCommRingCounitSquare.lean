@@ -47,16 +47,18 @@ the equation below would hold for the counit of any morphism of algebraic spaces
   of the counit.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Z X Bb : AlgebraicSpaces B S hS}
 
 /-- **The inverse-image form of the structure map of `i` is the inverse image of the
@@ -103,3 +105,4 @@ theorem inverseImageStructureSharpCounit_square (i : Z ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

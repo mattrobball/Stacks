@@ -22,6 +22,7 @@ public import StacksFrontier.Homology.Tor.DerivedTensorLargeUniverse
 public import StacksFrontier.Homology.Tor.ChangeOfRingsSpectralSequence
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -66,10 +67,11 @@ page denotes `Torᴬⱼ(Torᴮᵢ(M, N), A')`.
 * [The Stacks Project, Tag 061Z](https://stacks.math.columbia.edu/tag/061Z)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace RingTheory.TorBaseChange
+open scoped _root_.RingTheory
 
 open CochainComplex.Tor.ChangeOfRingsSpectralSequence
 
@@ -344,7 +346,7 @@ private theorem torResolutionComplex_flat
 
 /-! ### Tensoring with a single module, and extension along an embedding of shapes -/
 
-open CategoryTheory.MonoidalCategory HomologicalComplex
+open CategoryTheory.MonoidalCategory _root_.HomologicalComplex
 open TotalTensorComplex.SingleTensor
 
 -- Mathlib's monoidal structure on `ModuleCat` requires the module universe to equal the ring's.
@@ -546,10 +548,10 @@ private theorem quasiIso_extendScalars_projectiveResolution
     exact (quasiIso_iff_comp_right _ _).mp he
   have hc' : QuasiIso ((E.mapHomologicalComplex (ComplexShape.up ℤ)).map
       (extendMap Q.π ComplexShape.embeddingDownNat) ≫
-        (mapHomologicalComplexExtendIso E _ ComplexShape.embeddingDownNat).inv) := inferInstance
-  rw [mapHomologicalComplexExtendIso_inv_naturality] at hc'
+        (HomologicalComplex.mapHomologicalComplexExtendIso E _ ComplexShape.embeddingDownNat).inv) := inferInstance
+  rw [HomologicalComplex.mapHomologicalComplexExtendIso_inv_naturality] at hc'
   have ht' := (quasiIso_iff_comp_left
-    (mapHomologicalComplexExtendIso E _ ComplexShape.embeddingDownNat).inv _).mp hc'
+    (HomologicalComplex.mapHomologicalComplexExtendIso E _ ComplexShape.embeddingDownNat).inv _).mp hc'
   exact (quasiIso_extendMap_iff _ ComplexShape.embeddingDownNat).mp ht'
 
 private noncomputable def baseChangedProjectiveResolution
@@ -682,7 +684,7 @@ private noncomputable def torResolutionComplex_baseChangeIso
       ((S ⋙ T).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((FB.mapHomologicalComplex (ComplexShape.down ℕ)).obj Q.complex |>.extend emb) :=
     (Functor.mapHomologicalComplexCompIso (Iso.refl (S ⋙ T)) (ComplexShape.up ℤ)).app _
-  let e₂ := (mapHomologicalComplexExtendIso (S ⋙ T)
+  let e₂ := (HomologicalComplex.mapHomologicalComplexExtendIso (S ⋙ T)
     ((FB.mapHomologicalComplex (ComplexShape.down ℕ)).obj Q.complex) emb).symm
   let e₃ : ((S ⋙ T).mapHomologicalComplex (ComplexShape.down ℕ)).obj
         ((FB.mapHomologicalComplex (ComplexShape.down ℕ)).obj Q.complex) ≅
@@ -696,7 +698,7 @@ private noncomputable def torResolutionComplex_baseChangeIso
         (ComplexShape.down ℕ)).app _).symm ≪≫
       ((Functor.mapHomologicalComplexCompIso (Iso.refl (FB' ⋙ R))
         (ComplexShape.down ℕ)).app _).symm
-  let e₄ := mapHomologicalComplexExtendIso R
+  let e₄ := HomologicalComplex.mapHomologicalComplexExtendIso R
     ((FB'.mapHomologicalComplex (ComplexShape.down ℕ)).obj Q'.complex) emb
   exact HomologicalComplex.homologyMapIso
       (e₁ ≪≫ e₂ ≪≫ (emb.extendFunctor _).mapIso e₃ ≪≫ e₄) (-n) ≪≫
@@ -753,3 +755,4 @@ public theorem exists_tor_base_change_spectral_sequence
 end RingTheory.TorBaseChange
 
 end
+end Stacks

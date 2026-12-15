@@ -33,16 +33,18 @@ none.
 * [Stacks Project, Tag 03DO](https://stacks.math.columbia.edu/tag/03DO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces)
 
 /-- The objects of the big étale site of `X` represented by an affine scheme over which a module
 has a global presentation. -/
@@ -50,14 +52,14 @@ def IsPresentedAffineModule
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite X).O)) :
     ObjectProperty (Over X) :=
-  fun W ↦ IsAffineSchemeOver E X W ∧ (G.over W).HasGlobalPresentation
+  fun W ↦ IsAffineSchemeOver E X W ∧ (SheafOfModules.HasGlobalPresentation (G.over W))
 
 /-- For a quasi-coherent module, the affine objects over which it has a global presentation are
 cover-dense in the big étale site. -/
 instance isCoverDense_isPresentedAffineModule
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite X).O))
-    [hG : G.IsQuasicoherentOnSite] :
+    [hG : (SheafOfModules.IsQuasicoherentOnSite G)] :
     (IsPresentedAffineModule E X G).ι.IsCoverDense (E.bigEtaleTopology X) where
   is_cover V := by
     obtain ⟨I, Vi, fi, hcov, hpres⟩ := hG.locally_hasGlobalPresentation V
@@ -73,8 +75,9 @@ instance isCoverDense_isPresentedAffineModule
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite) (X : T.Spaces)
 
 /-- **A quasi-coherent module on the big étale site of `X` is a sheaf for the fppf topology**: the
@@ -82,7 +85,7 @@ unit `G ⟶ ε_{X,*}ε_X^*G` is an isomorphism. -/
 theorem isIso_fppfToBigEtale_unit_app_of_isQuasicoherentOnSite
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite (etaleSpace T E h X)).O))
-    [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsIso ((fppfToBigEtaleRingedHom T E h
       X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.unit.app G) :=
   (fppfToBigEtaleRingedHom T E h
@@ -95,9 +98,9 @@ theorem isIso_fppfToBigEtale_unit_app_of_isQuasicoherentOnSite
 theorem isQuasicoherentOnSite_fppfToBigEtale_pullbackTopos
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite (etaleSpace T E h X)).O))
-    [hG : G.IsQuasicoherentOnSite] :
-    ((fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pullbackTopos.obj
-      G).IsQuasicoherentOnSite :=
+    [hG : (SheafOfModules.IsQuasicoherentOnSite G)] :
+    (SheafOfModules.IsQuasicoherentOnSite ((fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pullbackTopos.obj
+      G)) :=
   Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos_ofHom
     (fppfToBigEtaleRingedHom T E h X)
     (fun A ↦ ⟨(Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).functor.obj A,
@@ -108,11 +111,11 @@ theorem isQuasicoherentOnSite_fppfToBigEtale_pullbackTopos
 theorem exists_isQuasicoherentOnSite_iso_pullback
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite (etaleSpace T E h X)).O))
-    [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] :
     ∃ H : SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O),
-      H.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite H) ∧
       Nonempty (G ≅ (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
         (etaleSpace T E h X)).toRingedToposSiteHom.pullbackTopos.obj
           ((toEtaleSpaceModules T E h X).obj H)) := by
@@ -122,7 +125,7 @@ theorem exists_isQuasicoherentOnSite_iso_pullback
   have := isQuasicoherentOnSite_fppfToBigEtale_pullbackTopos T E h X G
   let G' := ε.pullbackTopos.obj G
   let H := a.pushforwardTopos.obj G'
-  have : H.IsQuasicoherentOnSite := isQuasicoherentOnSite_pushforward_of_isQuasicoherentOnSite G'
+  have : (SheafOfModules.IsQuasicoherentOnSite H) := isQuasicoherentOnSite_pushforward_of_isQuasicoherentOnSite G'
   have := isIso_counit_app_of_isQuasicoherentOnSite G'
   obtain ⟨c⟩ := nonempty_fppfToBigEtale_pushforward_pullback_iso T E h X H
   exact ⟨H, inferInstance, ⟨asIso (ε.pullbackPushforwardAdjunctionTopos.unit.app G) ≪≫
@@ -132,19 +135,20 @@ theorem exists_isQuasicoherentOnSite_iso_pullback
 end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (E : BigEtaleSpaceSite S) (X : E.Spaces)
 
 /-- **Every quasi-coherent module on `((Spaces/X)_étale, 𝒪)` is `π_X^*𝓗` for a quasi-coherent
 `𝒪_X`-module `𝓗`**. -/
 theorem exists_isQuasicoherentOnSite_iso_pullback
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite X).O))
-    [hG : G.IsQuasicoherentOnSite] :
+    [hG : (SheafOfModules.IsQuasicoherentOnSite G)] :
     ∃ H : SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem X).O),
-      H.IsQuasicoherentOnSite ∧
+      (SheafOfModules.IsQuasicoherentOnSite H) ∧
       Nonempty (G ≅ (spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
         H) := by
   cases E with
@@ -160,9 +164,9 @@ theorem exists_isQuasicoherentOnSite_iso_pullback
 theorem isQuasicoherentOnSite_spacesEtaleRestriction_pullbackTopos
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem X).O))
-    [hF : F.IsQuasicoherentOnSite] :
-    ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
-      F).IsQuasicoherentOnSite :=
+    [hF : (SheafOfModules.IsQuasicoherentOnSite F)] :
+    (SheafOfModules.IsQuasicoherentOnSite ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
+      F)) :=
   Stacks.Sheaves.LocalizedPullback.isQuasicoherentOnSite_pullbackTopos_ofHom
     (spacesEtaleRestrictionRingedSiteHom E X)
     (fun A ↦ ⟨Space.SpacesEtale.final E.fppfSite S E.fppf_mem X, ⟨Over.homMk A.hom⟩⟩) hF
@@ -172,11 +176,11 @@ theorem isQuasicoherentOnSite_spacesEtaleRestriction_pullbackTopos
 theorem isIso_spacesEtaleRestriction_counit_app_of_isQuasicoherentOnSite
     (G : SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (E.bigEtaleRingedSite X).O))
-    [G.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite G)] :
     IsIso ((spacesEtaleRestrictionRingedSiteHom E
       X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.counit.app G) ∧
-    ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pushforwardTopos.obj
-      G).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pushforwardTopos.obj
+      G)) := by
   obtain ⟨H, hH, ⟨e⟩⟩ := exists_isQuasicoherentOnSite_iso_pullback E X G
   let adj := (spacesEtaleRestrictionRingedSiteHom E
     X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
@@ -195,3 +199,4 @@ theorem isIso_spacesEtaleRestriction_counit_app_of_isQuasicoherentOnSite
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

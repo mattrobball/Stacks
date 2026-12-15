@@ -41,7 +41,8 @@ carries along a morphism of schemes over `S`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry TopologicalSpace Opposite
 
 universe u v
 
@@ -907,3 +908,4 @@ public def canonicalSmallSiteIso
     exact canonicalSmallSiteSectionsIso_map B S hS F T k.unop s)
 
 end AlgebraicGeometry
+end Stacks

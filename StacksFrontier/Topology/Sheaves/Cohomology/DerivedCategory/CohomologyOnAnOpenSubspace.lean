@@ -93,7 +93,7 @@ corresponding family of maps on sections.
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 universe wX wU wG u v₁ v₂
 
@@ -164,7 +164,7 @@ public theorem hasRightDerivedFunctor_of_moduleKInjectives {X : TopCat.{u}}
     Stacks.SheafOfModules.sheafModulesGrothendieck _ O
   have : S.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} O) (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, v₂, v₁, u + 1, v₁, u + 1} S
       (Stacks.Cohomology.Localization.enoughKInjectives (C := SheafOfModules.{u} O))).1
   exact Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor S _

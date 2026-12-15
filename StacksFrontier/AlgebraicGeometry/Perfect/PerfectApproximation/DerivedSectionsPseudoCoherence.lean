@@ -120,15 +120,17 @@ the model in which `AlgebraicGeometry.HasApproximationByPerfectComplexes` and
 * [Stacks Project, Tag 08E5](https://stacks.math.columbia.edu/tag/08E5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
 
 universe u
 
 /-! ### Exactness, in the form the dévissage consumes -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Exactness
 
@@ -174,10 +176,11 @@ end CategoryTheory.Functor
 /-! ### The dévissage -/
 
 namespace AlgebraicGeometry.PerfectApproximation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {A : Type u} [Ring A] (X : Scheme.{u})
+variable {A : Type u} [Ring A] (X : AlgebraicGeometry.Scheme.{u})
   (G : DerivedCategory.{u + 1} X.Modules ⥤ DerivedCategory (ModuleCat.{u} A))
 
 /-- **The dévissage of [Stacks, Tag 0CSH].** Let `G : D(𝒪_X) ⥤ D(A)` be a functor which carries
@@ -237,10 +240,10 @@ theorem isPseudoCoherent_obj_of_hasApproximationByPerfect (d : ℤ)
   have hws := Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre X
   have hCqc : ∀ i : ℤ,
       ((DerivedCategory.homologyFunctor X.Modules i).obj C).IsQuasicoherent :=
-    @_root_.DerivedCategoryB.derivedCategoryB_mem_obj₂_of_distinguished X.Modules _ _
+    @DerivedCategoryB.derivedCategoryB_mem_obj₂_of_distinguished X.Modules _ _
       (HasDerivedCategory.standard X.Modules) (SheafOfModules.isQuasicoherent X.ringCatSheaf) hws
       ((Triangle.mk α β γ).rotate) (rot_of_distTriang _ hT) hEqc
-      (@_root_.DerivedCategoryB.derivedCategoryB_shift_mem X.Modules _ _
+      (@DerivedCategoryB.derivedCategoryB_shift_mem X.Modules _ _
         (HasDerivedCategory.standard X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf) hws 1 P hPqc)
   obtain ⟨a', b', c', hdist⟩ := hGtri P E C α β γ hT
@@ -253,7 +256,7 @@ complexes holds ([Stacks, Tag 08EQ]), so an exact functor `G : D(𝒪_X) ⥤ D(A
 cohomological dimension on `D_QCoh(𝒪_X)` carries pseudo-coherent objects to pseudo-coherent
 objects as soon as it carries perfect ones there. Exactness is the hypothesis `hGtri` of
 `AlgebraicGeometry.PerfectApproximation.isPseudoCoherent_obj_of_hasApproximationByPerfect`. -/
-theorem isPseudoCoherent_obj_of_isAffine [IsAffine X] (d : ℤ)
+theorem isPseudoCoherent_obj_of_isAffine [AlgebraicGeometry.IsAffine X] (d : ℤ)
     (hGtri : ∀ (P E' C : DerivedCategory.{u + 1} X.Modules) (a : P ⟶ E') (b : E' ⟶ C)
       (c : C ⟶ P⟦(1 : ℤ)⟧),
       Triangle.mk a b c ∈ distTriang (DerivedCategory.{u + 1} X.Modules) →
@@ -278,3 +281,4 @@ theorem isPseudoCoherent_obj_of_isAffine [IsAffine X] (d : ℤ)
 end AlgebraicGeometry.PerfectApproximation
 
 end
+end Stacks

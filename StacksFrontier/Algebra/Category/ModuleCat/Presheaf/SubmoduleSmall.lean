@@ -23,13 +23,15 @@ subobjects of a sheaf of modules, which embed in the submodules of the underlyin
 * `SheafOfModules.small_subobject`: the subobjects of a sheaf of modules form a small set.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v₁ u₁ u v
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{w} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
   (M : PresheafOfModules.{w} R)
@@ -67,6 +69,7 @@ instance small_submodule : Small.{w} M.Submodule :=
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] [EssentiallySmall.{w} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
@@ -79,3 +82,4 @@ instance small_subobject (M : SheafOfModules.{w} R) : Small.{w} (Subobject M) :=
 end SheafOfModules
 
 end
+end Stacks

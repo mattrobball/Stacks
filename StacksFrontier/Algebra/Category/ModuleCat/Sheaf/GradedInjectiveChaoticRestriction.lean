@@ -44,11 +44,13 @@ modules on the representable presheaves, in the graded form.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe t m u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Preorder C] {R : Sheaf (⊥ : GrothendieckTopology C) RingCat.{t}}
 
@@ -212,7 +214,7 @@ theorem genRestrict_naturality {U V : Cᵒᵖ} (f : U ⟶ V) (hU : U.unop ≤ n)
 theorem genRestrict_self : genRestrict I x (op n) le_rfl = x := by
   rw [genRestrict, show (homOfLE (le_refl n)).op = 𝟙 (op n) from
     Quiver.Hom.unop_inj (Subsingleton.elim _ _)]
-  exact (I.piece d).val.map_id_apply (op n) x
+  exact (PresheafOfModules.map_id_apply (I.piece d).val (op n) x)
 
 open Classical in
 /-- The component of the homomorphism attached to `x`. -/
@@ -339,3 +341,4 @@ theorem DifferentialGradedModule.surjective_map_of_gradedInjective
   GradedModule.surjective_map_of_injective ((forgetToGradedModule A).obj I) h k
 
 end SheafOfModules
+end Stacks

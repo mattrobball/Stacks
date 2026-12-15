@@ -11,9 +11,10 @@ morphisms, postcomposition with open immersions and base change, its descent alo
 smooth morphisms and locality on the source, and its largest open locus.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -582,3 +583,4 @@ end RelativeMore
 end AlgebraicGeometry
 
 end
+end Stacks

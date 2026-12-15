@@ -41,13 +41,15 @@ degree `n` and transports
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -120,3 +122,4 @@ public theorem exists_distTriang_free_of_lift (m n : ℤ)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

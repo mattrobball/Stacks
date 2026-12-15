@@ -52,13 +52,15 @@ morphism of integral spaces and the fundamental cycle, which is Stacks 0EQS.
 * [Stacks Project, Tag 0EQJ](https://stacks.math.columbia.edu/tag/0EQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -239,3 +241,4 @@ theorem isCanonicallyRationallyEquivalentToZeroWithin_pushforward_firstChernCap_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

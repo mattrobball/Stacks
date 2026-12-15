@@ -44,7 +44,7 @@ presentation with the canonical map `NL_{B/A} ⟶ NL_{B/B'} ≅ (Ker p/Ker p²)[
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 open Stacks.Sites.Conormal (conormalSheaf conormalSequence conormalSheafMapOfSquare
   tensorSheafMapOfSquare conormalClass kernelIdeal)
 open Stacks.Sites.FreeAlgebra (freeAlgebraSheaf freeAlgebraSheafCoefficientMap
@@ -59,7 +59,7 @@ variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {A B B' : Sheaf J CommRingCat.{u}} (a : A ⟶ B) (p : B' ⟶ B) [Presheaf.IsLocallySurjective J p.hom]
   (b : A ⟶ B') (hb : b ≫ p = a)
-  {E : Functor Cᵒᵖ (Type u)} (α : E ⟶ underlyingPresheaf J B)
+  {E : CategoryTheory.Functor Cᵒᵖ (Type u)} (α : E ⟶ underlyingPresheaf J B)
   (α' : E ⟶ underlyingPresheaf J B')
   (hα : α' ≫ Functor.whiskerRight p.hom (forget CommRingCat.{u}) = α)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]

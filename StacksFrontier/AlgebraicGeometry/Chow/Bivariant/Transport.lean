@@ -63,7 +63,7 @@ variable {A B W : Scheme.{u}} (v : A ⟶ W) (u : B ⟶ W) (θ : A ≅ B) (hθ : 
 
 /-- The isomorphism `T ×_W A ≅ T ×_W B` of base changes induced by an isomorphism `θ : A ≅ B`
 over `W`. -/
-def transportPullbackIso {T : Scheme.{u}} (g : T ⟶ W) : pullback v g ≅ pullback u g :=
+def transportPullbackIso {T : Scheme.{u}} (g : T ⟶ W) : Limits.pullback v g ≅ Limits.pullback u g :=
   asIso (pullback.map v g u g θ.hom (𝟙 T) (𝟙 W) (by rw [Category.comp_id, hθ]) (by simp))
 
 /-- The induced isomorphism of base changes lies over `θ` on the second factor. -/
@@ -145,14 +145,14 @@ theorem bivariantTransportCap_apply (c : BivariantClass C G sA sW v hv p) {T : S
 /-- The base change of a morphism `h : T' ⟶ T` of test schemes to the base changes of `v`,
 transported from a base change `h'` of `h` to those of `u`. -/
 def transportBaseChange {T T' : Scheme.{u}} (g : T ⟶ W) (h : T' ⟶ T)
-    (h' : pullback u (h ≫ g) ⟶ pullback u g) : pullback v (h ≫ g) ⟶ pullback v g :=
+    (h' : Limits.pullback u (h ≫ g) ⟶ Limits.pullback u g) : Limits.pullback v (h ≫ g) ⟶ Limits.pullback v g :=
   (transportPullbackIso v u θ hθ (h ≫ g)).hom ≫ h' ≫ (transportPullbackIso v u θ hθ g).inv
 
 omit [LocallyOfFiniteType sA] [LocallyOfFiniteType sB] [LocallyOfFiniteType sW]
   [LocallyOfFiniteType v] [LocallyOfFiniteType u] in
 /-- The transported base change is compatible with the projections to `A`. -/
 theorem transportBaseChange_fst {T T' : Scheme.{u}} (g : T ⟶ W) (h : T' ⟶ T)
-    (h' : pullback u (h ≫ g) ⟶ pullback u g)
+    (h' : Limits.pullback u (h ≫ g) ⟶ Limits.pullback u g)
     (hfst : h' ≫ pullback.fst u g = pullback.fst u (h ≫ g)) :
     transportBaseChange v u θ hθ g h h' ≫ pullback.fst v g = pullback.fst v (h ≫ g) := by
   simp [transportBaseChange, reassoc_of% hfst]
@@ -161,7 +161,7 @@ omit [LocallyOfFiniteType sA] [LocallyOfFiniteType sB] [LocallyOfFiniteType sW]
   [LocallyOfFiniteType v] [LocallyOfFiniteType u] in
 /-- The transported base change composed with the comparison isomorphism. -/
 theorem transportBaseChange_comp_hom {T T' : Scheme.{u}} (g : T ⟶ W) (h : T' ⟶ T)
-    (h' : pullback u (h ≫ g) ⟶ pullback u g) :
+    (h' : Limits.pullback u (h ≫ g) ⟶ Limits.pullback u g) :
     transportBaseChange v u θ hθ g h h' ≫ (transportPullbackIso v u θ hθ g).hom =
       (transportPullbackIso v u θ hθ (h ≫ g)).hom ≫ h' := by
   simp [transportBaseChange]
@@ -170,7 +170,7 @@ omit [LocallyOfFiniteType sA] [LocallyOfFiniteType sB] [LocallyOfFiniteType sW]
   [LocallyOfFiniteType v] [LocallyOfFiniteType u] in
 /-- The transported base change is again a base change of `h`. -/
 theorem transportBaseChange_isPullback {T T' : Scheme.{u}} (g : T ⟶ W) (h : T' ⟶ T)
-    (h' : pullback u (h ≫ g) ⟶ pullback u g)
+    (h' : Limits.pullback u (h ≫ g) ⟶ Limits.pullback u g)
     (sq : IsPullback (pullback.snd u (h ≫ g)) h' h (pullback.snd u g)) :
     IsPullback (pullback.snd v (h ≫ g)) (transportBaseChange v u θ hθ g h h') h
       (pullback.snd v g) := by
@@ -185,7 +185,7 @@ omit [LocallyOfFiniteType sA] [LocallyOfFiniteType sB] [LocallyOfFiniteType sW]
   [LocallyOfFiniteType v] [LocallyOfFiniteType u] hv hu in
 /-- The transported base change is a morphism over the base. -/
 theorem transportBaseChange_comp_base {T T' : Scheme.{u}} (g : T ⟶ W) (h : T' ⟶ T)
-    (h' : pullback u (h ≫ g) ⟶ pullback u g)
+    (h' : Limits.pullback u (h ≫ g) ⟶ Limits.pullback u g)
     (hfst : h' ≫ pullback.fst u g = pullback.fst u (h ≫ g)) :
     transportBaseChange v u θ hθ g h h' ≫ (pullback.fst v g ≫ sA) =
       pullback.fst v (h ≫ g) ≫ sA := by
@@ -198,7 +198,7 @@ omit [LocallyOfFiniteType u] in
 proper-pushforward axiom of Stacks 0B76 for the transported class. -/
 theorem bivariantTransportCap_proper_naturality (c : BivariantClass C G sA sW v hv p)
     {T T' : Scheme.{u}} (g : T ⟶ W) [LocallyOfFiniteType g] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback u (h ≫ g) ⟶ pullback u g)
+    (h' : Limits.pullback u (h ≫ g) ⟶ Limits.pullback u g)
     (sq : IsPullback (pullback.snd u (h ≫ g)) h' h (pullback.snd u g))
     (hfst : h' ≫ pullback.fst u g = pullback.fst u (h ≫ g)) (k : ℤ) :
     letI : IsProper h' := MorphismProperty.of_isPullback sq (P := @IsProper) inferInstance
@@ -256,7 +256,7 @@ written two ways, which is why the conclusion is an `HEq`. -/
 theorem bivariantTransportCap_flat_naturality (c : BivariantClass C G sA sW v hv p)
     {T T' : Scheme.{u}} (g : T ⟶ W) [LocallyOfFiniteType g] (h : T' ⟶ T)
     [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback u (h ≫ g) ⟶ pullback u g)
+    (h' : Limits.pullback u (h ≫ g) ⟶ Limits.pullback u g)
     (sq : IsPullback (pullback.snd u (h ≫ g)) h' h (pullback.snd u g))
     (hfst : h' ≫ pullback.fst u g = pullback.fst u (h ≫ g)) (k : ℤ) :
     letI : LocallyOfFiniteType h' :=
@@ -348,15 +348,15 @@ theorem bivariantTransportCap_gysin_naturality (hgys : G.IsNaturalUnderBaseChang
     (c : BivariantClass C G sA sW v hv p) {T : Scheme.{u}} (g : T ⟶ W) [LocallyOfFiniteType g]
     (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback u g).sheaf.obj
-      (pullback u g).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback u g).sheaf.obj
+      (Limits.pullback u g).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd u g)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd u g)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd u g) L s
-    let E := Stacks.Divisors.zeroScheme (pullback u g) L' s'
-    ∀ (e : pullback u (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback u g) L' s'
+    ∀ (e : Limits.pullback u (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap u g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst u g ≫ sB) =
         pullback.fst u (D.subschemeι ≫ g) ≫ sB)

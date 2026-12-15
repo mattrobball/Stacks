@@ -25,6 +25,7 @@ derivation `...SmallSite.pairDerivation` to the universal differential of the fo
   differential `D → Ω̂¹_D`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,8 +38,9 @@ attribute [local instance high]
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open AlgebraicGeometry Crystalline
+open _root_.AlgebraicGeometry Crystalline _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -72,3 +74,4 @@ theorem crystalPairFormsEquiv_pairDerivation (a : pairRing hp) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

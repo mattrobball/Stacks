@@ -61,7 +61,7 @@ differ only in the unit object.
 open CategoryTheory MonoidalCategory Opposite AlgebraicGeometry
 open Stacks.SheafOfModules.TensorSheafification (structureSheaf structureRingPresheaf)
 open Stacks.TensorPowers (natTensorPow)
-open AlgebraicGeometry.SheafOfModules (IsInvertible unitIso)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible unitIso)
 open Stacks.GradedSections (powSections mulMap mul)
 
 universe v u w
@@ -78,7 +78,7 @@ attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
 
 attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
-variable (L : _root_.SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (L : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 /-! ### The two localized monoidal structures, and their iterated tensor powers -/
 
@@ -143,7 +143,7 @@ def tensorPowerCompare (n : ℕ) : natTensorPow L n ≅ tensorPower 𝒪 h𝒪 L
 /-- A global section of an iterated tensor product, read as a global section of the integer
 tensor power, as a morphism out of `SheafOfModules.unit`. -/
 def tensorPowerCompareSection {n : ℕ} (s : powSections L n) :
-    _root_.SheafOfModules.unit (structureSheaf 𝒪 h𝒪) ⟶ tensorPower 𝒪 h𝒪 L (n : ℤ) :=
+    _root_.SheafOfModules.unit (TensorSheafification.structureSheaf 𝒪 h𝒪) ⟶ tensorPower 𝒪 h𝒪 L (n : ℤ) :=
   (unitIso 𝒪 h𝒪).inv ≫ s ≫ (tensorPowerCompare 𝒪 h𝒪 L n).hom
 
 /-- `tensorPowerCompareSection` splits as the comparison of the two monoidal structures followed
@@ -163,11 +163,11 @@ theorem mulBilinear_tensorPowerCompare (a b : ℕ) (U : Cᵒᵖ)
     (s : powSections L a) (t : powSections L b) :
     (Stacks.SheafOfModules.TensorPower.mulBilinear 𝒪 h𝒪 L (a : ℤ) (b : ℤ)).app U
         ((tensorPowerCompareSection 𝒪 h𝒪 L s).val.app U
-          (1 : (structureSheaf 𝒪 h𝒪).obj.obj U))
+          (1 : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj U))
         ((tensorPowerCompareSection 𝒪 h𝒪 L t).val.app U
-          (1 : (structureSheaf 𝒪 h𝒪).obj.obj U))
+          (1 : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj U))
       = (tensorPowerCompareSection 𝒪 h𝒪 L (mul s t)).val.app U
-          (1 : (structureSheaf 𝒪 h𝒪).obj.obj U) := by
+          (1 : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj U) := by
   rw [tensorPowerCompareSection_eq, tensorPowerCompareSection_eq, tensorPowerCompareSection_eq,
     unitShiftSection_mul]
   exact mulBilinear_natTensorPowCompare 𝒪 h𝒪 L a b U
@@ -202,8 +202,8 @@ theorem tensorPowerCompareSection_id :
 the site through the comparison with the zeroth integer tensor power, is the section `1`. -/
 theorem tensorPowerCompareSection_id_app (U : Cᵒᵖ) :
     (tensorPowerCompareSection 𝒪 h𝒪 L (𝟙 (natTensorPow L 0) : powSections L 0)).val.app U
-        (1 : (structureSheaf 𝒪 h𝒪).obj.obj U)
-      = (1 : (structureSheaf 𝒪 h𝒪).obj.obj U) := by
+        (1 : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj U)
+      = (1 : (TensorSheafification.structureSheaf 𝒪 h𝒪).obj.obj U) := by
   rw [tensorPowerCompareSection_id]
   rfl
 

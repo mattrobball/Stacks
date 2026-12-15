@@ -140,7 +140,7 @@ here.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open PresheafOfModules (Hom)
 open scoped TensorProduct
@@ -165,7 +165,7 @@ triangle of the adjunction, read on sections, and it is what makes the counit fa
 definition of the projection-formula map invisible on sections. -/
 theorem counit_app_pullbackUnit (G : SheafOfModules.{u} (structureRingSheaf Z))
     (U : (Opens X.carrier)ᵒᵖ) (a : ToType (((pushforwardFunctor f).obj G).val.obj U)) :
-    Hom.app ((pullbackAdjunction f).counit.app G).val ((opensMap f).op.obj U)
+    Hom.app ((pullbackAdjunction f).counit.app G).val ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
         (pullbackUnit f ((pushforwardFunctor f).obj G) U a) = a :=
   hom_app_val_congr ((pullbackAdjunction f).right_triangle_components G) U a
 
@@ -188,21 +188,21 @@ theorem projectionFormulaMap_app_unit_tmul
               H.val)) U (a ⊗ₜ y)) =
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Z.sheaf).unit.app
           (PresheafOfModules.tensorObj (O := Z.presheaf) G.val ((pullbackFunctor f).obj H).val))
-        ((opensMap f).op.obj U)
+        ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
         (a ⊗ₜ pullbackUnit f H U y) := by
   refine (hom_app_val_congr (projectionFormulaMap_eq_unit_comp f G H) U _).trans ?_
   refine Eq.trans (congrArg (fun t => Hom.app (((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor ⟨Z.presheaf, Z.IsSheaf⟩))).map
       ((pullbackAdjunction f).counit.app G ×ₘ 𝟙 ((pullbackFunctor f).obj H))).val
-      ((opensMap f).op.obj U) t)
+      ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) t)
     (comparison_pullbackUnit_unit_tmul f ((pushforwardFunctor f).obj G) H U a y)) ?_
   refine (tensorSheaf_map_unit_tmul Z ((pullbackAdjunction f).counit.app G)
-      (𝟙 ((pullbackFunctor f).obj H)) ((opensMap f).op.obj U)
+      (𝟙 ((pullbackFunctor f).obj H)) ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)
       (pullbackUnit f ((pushforwardFunctor f).obj G) U a) (pullbackUnit f H U y)).trans ?_
   exact congrArg (fun t => Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
       Z.sheaf).unit.app
       (PresheafOfModules.tensorObj (O := Z.presheaf) G.val ((pullbackFunctor f).obj H).val))
-      ((opensMap f).op.obj U) (t ⊗ₜ pullbackUnit f H U y)) (counit_app_pullbackUnit f G U a)
+      ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) (t ⊗ₜ pullbackUnit f H U y)) (counit_app_pullbackUnit f G U a)
 
 /-- **The twisted comparison `f_*𝒪_Z ⊗ L ⟶ f_*(f^*L)` on sections**: it carries the
 sheafification-unit image of `a ⊗ y` to `a · η y`, the scalar `a` being a section of `𝒪_Z` over
@@ -212,9 +212,9 @@ The first tensor factor is taken as a free variable `a` named by `ha`, so that t
 to the closed terms the twist produces without a rewrite having to locate them. -/
 theorem projectionFormulaMap_structureUnitor_app_unit_tmul
     (L : SheafOfModules.{u} (structureRingSheaf X)) (U : (Opens X.carrier)ᵒᵖ)
-    (α : ToType ((structureRingSheaf Z).obj.obj ((opensMap f).op.obj U)))
+    (α : ToType ((structureRingSheaf Z).obj.obj ((RingedSpaceModuleAdjunction.opensMap f).op.obj U)))
     (a : ToType (((pushforwardFunctor f).obj (structureModule Z)).val.obj U))
-    (ha : a = Stacks.SheafOfModules.toUnit ((opensMap f).op.obj U) α)
+    (ha : a = Stacks.SheafOfModules.toUnit ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) α)
     (y : ToType (L.val.obj U)) :
     Hom.app (projectionFormulaMap f (structureModule Z) L ≫
           (pushforwardFunctor f).map (structureUnitor ((pullbackFunctor f).obj L)).hom).val U
@@ -224,10 +224,10 @@ theorem projectionFormulaMap_structureUnitor_app_unit_tmul
           (a ⊗ₜ y)) =
       α • pullbackUnit f L U y :=
   (congrArg (fun t => Hom.app (structureUnitor ((pullbackFunctor f).obj L)).hom.val
-        ((opensMap f).op.obj U) t)
+        ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) t)
       (projectionFormulaMap_app_unit_tmul f (structureModule Z) L U a y)).trans
     (structureUnitor_tensorSheafUnit_tmul ((pullbackFunctor f).obj L)
-      ((opensMap f).op.obj U) α (pullbackUnit f L U y) a ha)
+      ((RingedSpaceModuleAdjunction.opensMap f).op.obj U) α (pullbackUnit f L U y) a ha)
 
 end RingedSpace
 
@@ -246,7 +246,7 @@ same open. -/
 theorem pushforwardStructureSheafRestrict_app_eq_sharp (U : (Opens X.carrier)ᵒᵖ)
     (x : ToType ((Stacks.Morphisms.pushforwardStructureSheaf i).val.obj U)) :
     Hom.app (pushforwardStructureSheafRestrict g i (rfl : g ≫ i = g ≫ i)).val U x =
-      sharp g.toLRSHom.toShHom ((opensMap i.toLRSHom.toShHom).op.obj U) x := by
+      sharp g.toLRSHom.toShHom ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U) x := by
   have h := pushforwardStructureSheafRestrict_app_apply g i
     (rfl : g ≫ i = g ≫ i) U.unop x
   rw [Scheme.Hom.appLE] at h
@@ -321,10 +321,10 @@ theorem unitRestrict_app_apply (U : (Opens X.carrier)ᵒᵖ)
       ((Scheme.Modules.pullback i).obj L))).val.obj U)) :
     Hom.app (unitRestrict g i L).val U t =
       Hom.app (pullbackCompHom g i L).val
-        ((opensMap g.toLRSHom.toShHom).op.obj ((opensMap i.toLRSHom.toShHom).op.obj U))
+        ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U))
         (pullbackUnit g.toLRSHom.toShHom
           ((pullbackFunctor i.toLRSHom.toShHom).obj L)
-          ((opensMap i.toLRSHom.toShHom).op.obj U) t) := rfl
+          ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U) t) := rfl
 
 /-- **The canonical restriction leg carries the restriction of a section of `L` to its
 restriction.**  This is `unit_comp_unitRestrict` read on sections. -/
@@ -343,25 +343,25 @@ The image scalar is taken as a free variable `β` named by `hβ`, so that the le
 closed term the twist produces without a rewrite having to locate it. -/
 theorem unitRestrict_app_smul_pullbackUnit (U : (Opens X.carrier)ᵒᵖ)
     (α : ToType ((structureRingSheaf Z.toRingedSpace).obj.obj
-      ((opensMap i.toLRSHom.toShHom).op.obj U)))
+      ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U)))
     (β : ToType ((structureRingSheaf W.toRingedSpace).obj.obj
-      ((opensMap (g ≫ i).toLRSHom.toShHom).op.obj U)))
-    (hβ : β = sharp g.toLRSHom.toShHom ((opensMap i.toLRSHom.toShHom).op.obj U) α)
+      ((RingedSpaceModuleAdjunction.opensMap (g ≫ i).toLRSHom.toShHom).op.obj U)))
+    (hβ : β = sharp g.toLRSHom.toShHom ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U) α)
     (y : ToType (L.val.obj U)) :
     Hom.app (unitRestrict g i L).val U (α • pullbackUnit i.toLRSHom.toShHom L U y) =
       β • pullbackUnit (g ≫ i).toLRSHom.toShHom L U y := by
   subst hβ
   have hfin : Hom.app (pullbackCompHom g i L).val
-        ((opensMap g.toLRSHom.toShHom).op.obj ((opensMap i.toLRSHom.toShHom).op.obj U))
+        ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U))
         (pullbackUnit g.toLRSHom.toShHom ((pullbackFunctor i.toLRSHom.toShHom).obj L)
-          ((opensMap i.toLRSHom.toShHom).op.obj U)
+          ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U)
           (pullbackUnit i.toLRSHom.toShHom L U y)) =
       pullbackUnit (g ≫ i).toLRSHom.toShHom L U y :=
     unitRestrict_app_pullbackUnit g i L U y
   change Hom.app (pullbackCompHom g i L).val
-      ((opensMap g.toLRSHom.toShHom).op.obj ((opensMap i.toLRSHom.toShHom).op.obj U))
+      ((RingedSpaceModuleAdjunction.opensMap g.toLRSHom.toShHom).op.obj ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U))
       (pullbackUnit g.toLRSHom.toShHom ((pullbackFunctor i.toLRSHom.toShHom).obj L)
-        ((opensMap i.toLRSHom.toShHom).op.obj U)
+        ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U)
         (α • pullbackUnit i.toLRSHom.toShHom L U y)) = _
   rw [pullbackUnit_smul]
   refine (map_smul _ _ _).trans ?_
@@ -387,7 +387,7 @@ theorem twistedRestrict_eq_unitRestrict [IsClosedImmersion i] [IsClosedImmersion
   refine Stacks.SheafOfModules.Tensor.sheafification_hom_ext
     (PresheafOfModules.tensorObj_hom_ext fun U x y => ?_)
   have key : ∀ (x : ToType ((structureRingSheaf Z.toRingedSpace).obj.obj
-        ((opensMap i.toLRSHom.toShHom).op.obj U)))
+        ((RingedSpaceModuleAdjunction.opensMap i.toLRSHom.toShHom).op.obj U)))
       (y : ToType (L.val.obj U)),
       Hom.app (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf))).map

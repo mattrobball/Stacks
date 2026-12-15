@@ -47,11 +47,13 @@ add and remove.
 * [Stacks Project, Tag 042V](https://stacks.math.columbia.edu/tag/042V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂ u₃ v₃
 
@@ -123,3 +125,4 @@ noncomputable def isEquivalenceOver_uliftHomMap {p : 𝒜 ⥤ 𝒞} {r : ℬ ⥤
 end CategoryTheory.Functor
 
 end
+end Stacks

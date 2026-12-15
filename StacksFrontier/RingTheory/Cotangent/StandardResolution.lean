@@ -51,13 +51,15 @@ resolution over another along an injective algebra map.
 * [Stacks Project, Tag 08PM](https://stacks.math.columbia.edu/tag/08PM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A commutative `A`-algebra is a polynomial algebra over `A` if it is isomorphic, as an
 `A`-algebra, to a multivariate polynomial algebra over `A`. -/
@@ -68,6 +70,7 @@ public abbrev IsPolynomialAlgebra (A : Type u) [CommRing A] (P : Type v) [CommRi
 end Algebra
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### Polynomiality of every term -/
 
@@ -76,10 +79,11 @@ polynomial algebra over `A`. -/
 public theorem standardResolution_obj_isPolynomialAlgebra (A : Type u) [CommRing A]
     (B : CommAlgCat.{max u v} A) (n : SimplexCategoryᵒᵖ) :
     Algebra.IsPolynomialAlgebra A ((standardResolution A B).left.obj n) := by
-  refine ⟨(((polynomialComonad.{u, v} A).toFunctor.iterate n.unop.len).obj B), ⟨?_⟩⟩
+  refine ⟨(((CategoryTheory.Functor.iterate (polynomialComonad.{u, v} A).toFunctor n.unop.len)).obj B), ⟨?_⟩⟩
   have hn : n = op ⦋n.unop.len⦌ := by rw [SimplexCategory.mk_len]
   rw [hn, standardResolution_obj_mvPolynomial]
 
 end CommAlgCat
 
 end
+end Stacks

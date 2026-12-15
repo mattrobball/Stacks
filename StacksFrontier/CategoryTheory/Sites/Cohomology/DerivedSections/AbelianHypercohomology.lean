@@ -198,7 +198,7 @@ variable (U : C)
 [Stacks, Tag 05TC]. -/
 theorem isZero_hypercohomology_of_isGE (K : DerivedCategory.Plus (Sheaf J Ab.{max u v})) (a n : ℤ)
     [K.IsGE a] (hn : n < a) : IsZero (hypercohomology J U n K) :=
-  have := Functor.isGE_rightDerivedFunctorPlus_obj ((sheafSections J Ab.{max u v}).obj (op U)) K a
+  have := CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj ((sheafSections J Ab.{max u v}).obj (op U)) K a
   DerivedCategory.Plus.isZero_homology_of_isGE _ a n hn
 
 end Vanishing
@@ -368,7 +368,7 @@ def sectionsRestrictionOnHomotopy :
       ((sheafSections J Ab.{max u v}).obj (op V)).mapHomotopyCategoryPlus ⋙
         DerivedCategory.Plus.Qh :=
   Functor.whiskerRight
-    (Functor.mapHomotopyCategoryPlusNatTrans ((sheafSections J Ab.{max u v}).map f.op))
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans ((sheafSections J Ab.{max u v}).map f.op))
     DerivedCategory.Plus.Qh
 
 /-- **Restriction of derived sections along a morphism of the site**,

@@ -23,9 +23,11 @@ some module, then `F` is stable.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial PolynomialModule
 
 namespace Ideal.Filtration
+open scoped _root_.Ideal _root_.Ideal.Filtration
 
 variable {A : Type*} [CommRing A] [IsNoetherianRing A] {J : Ideal A} {M : Type*}
   [AddCommGroup M] [Module A M]
@@ -118,3 +120,4 @@ theorem stable_of_reesAction [Module.Finite A M] (F : J.Filtration M) {Q : Type*
   exact ⟨z, hz.trans (hθ₀ k y).symm⟩
 
 end Ideal.Filtration
+end Stacks

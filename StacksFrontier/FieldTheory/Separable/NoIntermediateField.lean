@@ -32,6 +32,7 @@ characteristic.
 
 @[expose] public section
 
+namespace Stacks
 open Module Polynomial IntermediateField
 
 namespace IntermediateField
@@ -121,3 +122,4 @@ theorem isSeparable_or_finrank_eq_ringChar_of_forall_eq_bot_or_eq_top [FiniteDim
   · exact Or.inl ((separableClosure.eq_top_iff K L).mp htop)
 
 end IntermediateField
+end Stacks

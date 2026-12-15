@@ -49,9 +49,10 @@ the origin is the unique point outside the puncture.
 * `AlgebraicGeometry.AffineLineInvolution.topologicalKrullDim_affineLine`: `dim 𝔸¹_k = 1`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -74,13 +75,14 @@ theorem Ring.ord_eq_one_of_span_eq_maximalIdeal {R : Type*} [CommRing R] [IsLoca
   exact instIsSimpleModule _
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two points of an affine scheme with the same prime ideal of global functions coincide. -/
-private theorem eq_of_asIdeal_primeIdealOf_eq {Y : Scheme.{u}} [IsAffine Y] {q q' : Y}
-    (h : ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal =
-      ((isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).asIdeal) : q = q' := by
-  have h' := (isAffineOpen_top Y).fromSpec_primeIdealOf ⟨q, trivial⟩
-  rw [PrimeSpectrum.ext h, (isAffineOpen_top Y).fromSpec_primeIdealOf ⟨q', trivial⟩] at h'
+private theorem eq_of_asIdeal_primeIdealOf_eq {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] {q q' : Y}
+    (h : ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal =
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).asIdeal) : q = q' := by
+  have h' := (AlgebraicGeometry.isAffineOpen_top Y).fromSpec_primeIdealOf ⟨q, trivial⟩
+  rw [PrimeSpectrum.ext h, (AlgebraicGeometry.isAffineOpen_top Y).fromSpec_primeIdealOf ⟨q', trivial⟩] at h'
   exact h'.symm
 
 /-! ### Points of codimension one of an affine scheme with principal ring of functions -/
@@ -89,26 +91,26 @@ section PrincipalAffine
 
 open Order
 
-variable {Y : Scheme.{u}} [IsAffine Y] [IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)]
+variable {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)]
 
-omit [IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)] in
+omit [AlgebraicGeometry.IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)] in
 /-- The coheight of a point of an affine scheme is the height of its prime ideal. -/
 theorem coheight_eq_height_primeIdealOf (q : Y) :
     (coheight q : WithBot ℕ∞) =
-      ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal.height := by
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal.height := by
   let : Algebra Γ(Y, ⊤) (Y.presheaf.stalk q) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf (U := ⊤) ⟨q, trivial⟩
   have : IsLocalization.AtPrime (Y.presheaf.stalk q)
-      ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal :=
-    (isAffineOpen_top Y).isLocalization_stalk ⟨q, trivial⟩
-  rw [← ringKrullDim_stalk_eq_coheight q]
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal :=
+    (AlgebraicGeometry.isAffineOpen_top Y).isLocalization_stalk ⟨q, trivial⟩
+  rw [← AlgebraicGeometry.ringKrullDim_stalk_eq_coheight q]
   exact IsLocalization.AtPrime.ringKrullDim_eq_height
-    ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal (Y.presheaf.stalk q)
+    ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal (Y.presheaf.stalk q)
 
-omit [IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)] in
+omit [AlgebraicGeometry.IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)] in
 /-- The prime ideal of a point of coheight one of an affine scheme has height one. -/
 theorem height_primeIdealOf_eq_one {q : Y} (hq : coheight q = 1) :
-    ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal.height = 1 := by
+    ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal.height = 1 := by
   have h := coheight_eq_height_primeIdealOf q
   rw [hq] at h
   exact_mod_cast h.symm
@@ -116,7 +118,7 @@ theorem height_primeIdealOf_eq_one {q : Y} (hq : coheight q = 1) :
 /-- The prime ideal of a point of coheight one of an integral affine scheme whose ring of
 functions is a principal ideal domain is maximal. -/
 theorem isMaximal_primeIdealOf {q : Y} (hq : coheight q = 1) :
-    ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal.IsMaximal := by
+    ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal.IsMaximal := by
   refine IsPrime.to_maximal_ideal fun hbot => ?_
   have h := height_primeIdealOf_eq_one hq
   rw [hbot, Ideal.height_bot] at h
@@ -125,28 +127,28 @@ theorem isMaximal_primeIdealOf {q : Y} (hq : coheight q = 1) :
 /-- Two points of coheight one of an integral affine scheme with principal ring of functions,
 the second of whose prime ideals contains the generator of the first, coincide. -/
 theorem eq_of_mem_primeIdealOf {q q' : Y} (hq : coheight q = 1)
-    {a : Γ(Y, ⊤)} (ha : ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal = Ideal.span {a})
-    (hmem : a ∈ ((isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).asIdeal) : q = q' := by
-  have hle : ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal ≤
-      ((isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).asIdeal := by
+    {a : Γ(Y, ⊤)} (ha : ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal = Ideal.span {a})
+    (hmem : a ∈ ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).asIdeal) : q = q' := by
+  have hle : ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal ≤
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).asIdeal := by
     rwa [ha, Ideal.span_singleton_le_iff_mem]
   exact eq_of_asIdeal_primeIdealOf_eq ((isMaximal_primeIdealOf hq).eq_of_le
-    ((isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).isPrime.ne_top hle)
+    ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q', trivial⟩).isPrime.ne_top hle)
 
-omit [IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)] in
+omit [AlgebraicGeometry.IsIntegral Y] [IsPrincipalIdealRing Γ(Y, ⊤)] in
 /-- A generator of the prime ideal of a point of an affine scheme has order of vanishing one in
 the stalk at that point. -/
 theorem ord_germ_eq_one_of_primeIdealOf_eq_span {q : Y}
-    {a : Γ(Y, ⊤)} (ha : ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal = Ideal.span {a}) :
+    {a : Γ(Y, ⊤)} (ha : ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal = Ideal.span {a}) :
     Ring.ord (Y.presheaf.stalk q) (Y.presheaf.germ ⊤ q trivial a) = 1 := by
   let : Algebra Γ(Y, ⊤) (Y.presheaf.stalk q) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf (U := ⊤) ⟨q, trivial⟩
   have : IsLocalization.AtPrime (Y.presheaf.stalk q)
-      ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal :=
-    (isAffineOpen_top Y).isLocalization_stalk ⟨q, trivial⟩
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal :=
+    (AlgebraicGeometry.isAffineOpen_top Y).isLocalization_stalk ⟨q, trivial⟩
   refine Ring.ord_eq_one_of_span_eq_maximalIdeal ?_
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal
-    ((isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal (Y.presheaf.stalk q), ha,
+    ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf ⟨q, trivial⟩).asIdeal (Y.presheaf.stalk q), ha,
     Ideal.map_span, Set.image_singleton]
   rfl
 
@@ -158,26 +160,26 @@ variable (k : Type u) [Field k]
 
 /-- The standard coordinate `t` of the affine line. -/
 noncomputable abbrev coordinate : Γ((affineLine k).left, ⊤) :=
-  AffineSpace.coord (Spec (.of k)) PUnit.unit
+  AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of k)) PUnit.unit
 
 /-- The ring of global functions of the affine line is the multivariable polynomial ring in one
 variable, read through the isomorphism of `𝔸¹_k` with `Spec k[t]`. -/
 noncomputable def globalSectionsEquiv :
     Γ((affineLine k).left, ⊤) ≃+* MvPolynomial PUnit.{u + 1} k :=
-  ((Scheme.Γ.mapIso (AffineSpace.SpecIso PUnit.{u + 1} (.of k)).op).symm ≪≫
-    Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
+  ((AlgebraicGeometry.Scheme.Γ.mapIso (AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).op).symm ≪≫
+    AlgebraicGeometry.Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv
 
 /-- `globalSectionsEquiv` is the composite of pulling back along `𝔸¹_k ≅ Spec k[t]` with the
 identification of the global sections of `Spec k[t]` with `k[t]`. -/
 theorem globalSectionsEquiv_apply (x : Γ((affineLine k).left, ⊤)) :
     globalSectionsEquiv k x =
-      (Scheme.ΓSpecIso _).hom ((AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv.appTop x) :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso _).hom ((AlgebraicGeometry.AffineSpace.SpecIso PUnit.{u + 1} (.of k)).inv.appTop x) :=
   rfl
 
 /-- `globalSectionsEquiv` sends the standard coordinate to the variable. -/
 theorem globalSectionsEquiv_coordinate :
     globalSectionsEquiv k (coordinate k) = MvPolynomial.X PUnit.unit := by
-  rw [globalSectionsEquiv_apply, AffineSpace.SpecIso_inv_appTop_coord]
+  rw [globalSectionsEquiv_apply, AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord]
   exact Iso.inv_hom_id_apply _ _
 
 /-- The isomorphism of the polynomial ring `k[t]` with the ring of global functions of the
@@ -217,8 +219,8 @@ noncomputable abbrev puncturedRestriction :
   (puncturedAffineLineOpen k).ι.appTop.hom
 
 /-- The affine line is an integral scheme. -/
-instance isIntegral_affineLine : IsIntegral (affineLine k).left :=
-  inferInstanceAs (IsIntegral (AffineSpace PUnit.{u + 1} (Spec (.of k))))
+instance isIntegral_affineLine : AlgebraicGeometry.IsIntegral (affineLine k).left :=
+  inferInstanceAs (AlgebraicGeometry.IsIntegral (AlgebraicGeometry.AffineSpace PUnit.{u + 1} (AlgebraicGeometry.Spec (.of k))))
 
 /-- The coordinate does not vanish identically. -/
 theorem coordinate_ne_zero : coordinate k ≠ 0 :=
@@ -227,21 +229,21 @@ theorem coordinate_ne_zero : coordinate k ≠ 0 :=
 /-- The punctured affine line is nonempty. -/
 instance nonempty_puncturedAffineLine : Nonempty (puncturedAffineLine k).left := by
   have hne : (affineLine k).left.basicOpen (coordinate k) ≠ ⊥ := by
-    rw [Ne, basicOpen_eq_bot_iff]
+    rw [Ne, AlgebraicGeometry.basicOpen_eq_bot_iff]
     exact coordinate_ne_zero k
   obtain ⟨x, hx⟩ := (TopologicalSpace.Opens.ne_bot_iff_nonempty _).1 hne
   exact ⟨⟨x, hx⟩⟩
 
 /-- The punctured affine line is an integral scheme. -/
-instance isIntegral_puncturedAffineLine : IsIntegral (puncturedAffineLine k).left :=
-  isIntegral_of_isOpenImmersion (puncturedAffineLineOpen k).ι
+instance isIntegral_puncturedAffineLine : AlgebraicGeometry.IsIntegral (puncturedAffineLine k).left :=
+  AlgebraicGeometry.isIntegral_of_isOpenImmersion (puncturedAffineLineOpen k).ι
 
 /-- The global functions on the punctured affine line are those on the affine line with the
 coordinate inverted. -/
 theorem isLocalization_puncturedRestriction :
     let := (puncturedRestriction k).toAlgebra
     IsLocalization.Away (coordinate k) Γ((puncturedAffineLine k).left, ⊤) :=
-  (isAffineOpen_top (affineLine k).left).isLocalization_of_eq_basicOpen (coordinate k) _
+  (AlgebraicGeometry.isAffineOpen_top (affineLine k).left).isLocalization_of_eq_basicOpen (coordinate k) _
     (TopologicalSpace.Opens.isOpenEmbedding_obj_top _)
 
 /-- The restriction from the affine line to its puncture is injective. -/
@@ -311,9 +313,9 @@ theorem exists_eq_div_puncturedRestriction (F : FractionRing Γ((puncturedAffine
 coordinate. -/
 theorem primeIdealOf_eq_span_coordinate_of_notMem {z : (affineLine k).left}
     (hz : z ∉ puncturedAffineLineOpen k) :
-    ((isAffineOpen_top (affineLine k).left).primeIdealOf ⟨z, trivial⟩).asIdeal =
+    ((AlgebraicGeometry.isAffineOpen_top (affineLine k).left).primeIdealOf ⟨z, trivial⟩).asIdeal =
       Ideal.span {coordinate k} := by
-  have hU := isAffineOpen_top (affineLine k).left
+  have hU := AlgebraicGeometry.isAffineOpen_top (affineLine k).left
   have hmem : coordinate k ∈ (hU.primeIdealOf ⟨z, trivial⟩).asIdeal := by
     by_contra h
     exact hz ((hU.mem_basicOpen_iff_notMem_primeIdealOf ⟨z, trivial⟩ (coordinate k)).2 h)
@@ -335,12 +337,12 @@ noncomputable def origin : (affineLine k).left :=
 theorem origin_notMem_puncturedAffineLineOpen : origin k ∉ puncturedAffineLineOpen k := by
   intro h
   have h' : IsLocalRing.closedPoint k ∈ (constSection k 0) ⁻¹ᵁ (puncturedAffineLineOpen k) := h
-  rw [preimage_puncturedAffineLineOpen, Scheme.basicOpen_zero] at h'
+  rw [preimage_puncturedAffineLineOpen, AlgebraicGeometry.Scheme.basicOpen_zero] at h'
   exact h'
 
 /-- The prime ideal of the origin is generated by the coordinate. -/
 theorem primeIdealOf_origin :
-    ((isAffineOpen_top (affineLine k).left).primeIdealOf ⟨origin k, trivial⟩).asIdeal =
+    ((AlgebraicGeometry.isAffineOpen_top (affineLine k).left).primeIdealOf ⟨origin k, trivial⟩).asIdeal =
       Ideal.span {coordinate k} :=
   primeIdealOf_eq_span_coordinate_of_notMem k (origin_notMem_puncturedAffineLineOpen k)
 
@@ -387,7 +389,7 @@ theorem isClosed_singleton_iff_coheight_eq_one (y : (affineLine k).left) :
   · have h :=
       Stacks.AlgebraicGeometry.AmpleDimensionOne.ringKrullDim_stalk_eq_one_of_ne_genericPoint _
         hdim (ne_genericPoint_of_isClosed_singleton k hy)
-    rw [ringKrullDim_stalk_eq_coheight] at h
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at h
     exact_mod_cast h
   · refine
       Stacks.AlgebraicGeometry.AmpleDimensionOne.isClosed_singleton_of_ne_genericPoint _ hdim ?_
@@ -402,3 +404,4 @@ end AffineLineInvolution
 end AlgebraicGeometry
 
 end
+end Stacks

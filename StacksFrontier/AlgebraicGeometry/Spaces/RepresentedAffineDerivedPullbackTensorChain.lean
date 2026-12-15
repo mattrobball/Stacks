@@ -1107,38 +1107,38 @@ end Stacks.Sheaves.DerivedPullback
 namespace CochainComplex.ExtendScalars
 
 /-- The inverse of the monoidality of degreewise extension of scalars, on summands. -/
-theorem extendScalars_map_ι_extendScalarsMonoidalIso_inv {A A' : Type u} [CommRing A] [CommRing A']
+theorem _root_.Stacks.CochainComplex.ExtendScalars.extendScalars_map_ι_extendScalarsMonoidalIso_inv {A A' : Type u} [CommRing A] [CommRing A']
     (φ : A →+* A') (P N : CochainComplex (ModuleCat.{u} A) ℤ) (p q n : ℤ)
     (h : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) (p, q) = n) :
     (ModuleCat.extendScalars.{u, u, u} φ).map
         (HomologicalComplex.ιMapBifunctor P N (curriedTensor (ModuleCat.{u} A))
           (ComplexShape.up ℤ) p q n h) ≫
-      (CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv.f n =
+      (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv.f n =
     Functor.OplaxMonoidal.δ (ModuleCat.extendScalars.{u, u, u} φ) (P.X p) (N.X q) ≫
       HomologicalComplex.ιMapBifunctor
-        ((CochainComplex.ExtendScalars.mapCochainComplex φ).obj P)
-        ((CochainComplex.ExtendScalars.mapCochainComplex φ).obj N)
+        ((Stacks.CochainComplex.ExtendScalars.mapCochainComplex φ).obj P)
+        ((Stacks.CochainComplex.ExtendScalars.mapCochainComplex φ).obj N)
         (curriedTensor (ModuleCat.{u} A')) (ComplexShape.up ℤ) p q n h := by
   have hh : HomologicalComplex.ιMapBifunctor
-        ((CochainComplex.ExtendScalars.mapCochainComplex φ).obj P)
-        ((CochainComplex.ExtendScalars.mapCochainComplex φ).obj N)
+        ((Stacks.CochainComplex.ExtendScalars.mapCochainComplex φ).obj P)
+        ((Stacks.CochainComplex.ExtendScalars.mapCochainComplex φ).obj N)
         (curriedTensor (ModuleCat.{u} A')) (ComplexShape.up ℤ) p q n h ≫
-      (CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).hom.f n =
+      (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).hom.f n =
       Functor.LaxMonoidal.μ (ModuleCat.extendScalars.{u, u, u} φ) (P.X p) (N.X q) ≫
         (ModuleCat.extendScalars.{u, u, u} φ).map
           (HomologicalComplex.ιMapBifunctor P N (curriedTensor (ModuleCat.{u} A))
             (ComplexShape.up ℤ) p q n h) :=
-    CochainComplex.ExtendScalars.ι_extendScalarsMonoidalIso_hom φ P N n p q h
+    Stacks.CochainComplex.ExtendScalars.ι_extendScalarsMonoidalIso_hom φ P N n p q h
   calc (ModuleCat.extendScalars.{u, u, u} φ).map
         (HomologicalComplex.ιMapBifunctor P N (curriedTensor (ModuleCat.{u} A))
           (ComplexShape.up ℤ) p q n h) ≫
-      (CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv.f n
+      (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv.f n
       = (Functor.OplaxMonoidal.δ (ModuleCat.extendScalars.{u, u, u} φ) (P.X p) (N.X q) ≫
           Functor.LaxMonoidal.μ (ModuleCat.extendScalars.{u, u, u} φ) (P.X p) (N.X q) ≫
           (ModuleCat.extendScalars.{u, u, u} φ).map
             (HomologicalComplex.ιMapBifunctor P N (curriedTensor (ModuleCat.{u} A))
               (ComplexShape.up ℤ) p q n h)) ≫
-        (CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv.f n := by
+        (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso φ P N).inv.f n := by
         rw [Functor.Monoidal.δ_μ_assoc]
     _ = _ := by
         rw [← hh, Category.assoc, Category.assoc, ← HomologicalComplex.comp_f, Iso.hom_inv_id,
@@ -1153,79 +1153,79 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
-attribute [local instance] additive_extendScalars_representedAffineRingHom
-  additive_pullbackModules_representedSpaceMap
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_extendScalars_representedAffineRingHom
+  Stacks.AlgebraicGeometry.Space.additive_pullbackModules_representedSpaceMap
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
+variable {U' U : Stacks.AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)]
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U')] (g₀ : U' ⟶ U)
 
 /-- The comparison `g^*Tot(P ⊗_A N)^~ ⟶ Tot((A' ⊗ P) ⊗_{A'} (A' ⊗ N))^~` through Stacks 03EL on
 total complexes, for complexes `P`, `N` of `A`-modules. -/
-def representedAffinePullbackTensorChain
-    (P N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :=
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffinePullbackTensorChain
+    (P N : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :=
   Stacks.Sheaves.DerivedPullback.pullbackTensorTotalChain
-    (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g₀))
-    (representedAffineToposPullbackIso B S hS g₀)
-    (representedAffineToposTensorComplexIso B S hS U P N)
-    (representedAffineToposTensorComplexIso B S hS U'
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀))
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposPullbackIso B S hS g₀)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorComplexIso B S hS U P N)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorComplexIso B S hS U'
       (((ModuleCat.extendScalars.{u, u, u}
-        (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P)
         (((ModuleCat.extendScalars.{u, u, u}
-        (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj N))
 
 /-- The comparison `g^*Tot(P ⊗_A N)^~ ⟶ Tot((A' ⊗ P) ⊗_{A'} (A' ⊗ N))^~` through the extension
 of scalars of the total complex, for complexes `P`, `N` of `A`-modules. -/
-def representedAffinePullbackExtensionChain
-    (P N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :=
+def _root_.Stacks.AlgebraicGeometry.Space.representedAffinePullbackExtensionChain
+    (P N : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :=
   Stacks.Sheaves.DerivedPullback.pullbackExtensionTotalChain
-    (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g₀))
-    (representedAffineToposPullbackIso B S hS g₀)
-    (CochainComplex.ExtendScalars.extendScalarsMonoidalIso
-      (representedAffineCommRingCatHom B S hS g₀).hom P N)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀))
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposPullbackIso B S hS g₀)
+    (Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom P N)
 
 /-- **The two comparisons `g^*Tot(P ⊗_A N)^~ ≅ Tot((A' ⊗ P) ⊗_{A'} (A' ⊗ N))^~` differ by a
 unit of `A'`**, the same for all complexes `P`, `N` of `A`-modules: the one through Stacks 03EL
 on total complexes and the one through the extension of scalars of the total complex. -/
-theorem exists_representedAffinePullbackTensorChain_eq :
-    ∃ c : Γ((BigFppfOver.toScheme B S hS).obj U', ⊤), IsUnit c ∧
-      ∀ P N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ,
-      representedAffinePullbackTensorChain B S hS g₀ P N =
-        representedAffinePullbackExtensionChain B S hS g₀ P N ≫
-          ((representedAffineToposAssociated B S hS U').mapHomologicalComplex
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_representedAffinePullbackTensorChain_eq :
+    ∃ c : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U', ⊤), IsUnit c ∧
+      ∀ P N : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ,
+      Stacks.AlgebraicGeometry.Space.representedAffinePullbackTensorChain B S hS g₀ P N =
+        Stacks.AlgebraicGeometry.Space.representedAffinePullbackExtensionChain B S hS g₀ P N ≫
+          ((Stacks.AlgebraicGeometry.Space.representedAffineToposAssociated B S hS U').mapHomologicalComplex
             (ComplexShape.up ℤ)).map (c • 𝟙 _) :=
   Stacks.Sheaves.DerivedPullback.exists_pullbackTensorTotalChain_eq
-    (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS g₀))
-    (representedAffineCommRingCatHom B S hS g₀).hom (G := representedAffineToposAssociated B S hS U)
-    (G' := representedAffineToposAssociated B S hS U')
-    (representedAffineToposPullbackIso B S hS g₀) (representedAffineToposTensorIso B S hS U)
-    (fun M _ _ g => representedAffineToposTensorIso_hom_naturality_right B S hS U M g)
-    (fun g N => representedAffineToposTensorIso_hom_naturality_left B S hS U g N)
-    (representedAffineToposTensorIso B S hS U')
-    (fun M _ _ g => representedAffineToposTensorIso_hom_naturality_right B S hS U' M g)
-    (fun g N => representedAffineToposTensorIso_hom_naturality_left B S hS U' g N)
-    (representedAffineToposAssociatedFullyFaithful B S hS U')
-    (fun P N => representedAffineToposTensorComplexIso B S hS U P N)
-    (fun _ _ p q n h => CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _ _
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀))
+    (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom (G := Stacks.AlgebraicGeometry.Space.representedAffineToposAssociated B S hS U)
+    (G' := Stacks.AlgebraicGeometry.Space.representedAffineToposAssociated B S hS U')
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposPullbackIso B S hS g₀) (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso B S hS U)
+    (fun M _ _ g => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_right B S hS U M g)
+    (fun g N => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_left B S hS U g N)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso B S hS U')
+    (fun M _ _ g => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_right B S hS U' M g)
+    (fun g N => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorIso_hom_naturality_left B S hS U' g N)
+    (Stacks.AlgebraicGeometry.Space.representedAffineToposAssociatedFullyFaithful B S hS U')
+    (fun P N => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorComplexIso B S hS U P N)
+    (fun _ _ p q n h => Stacks.CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _ _
       _ _ p q n h)
-    (fun P N => representedAffineToposTensorComplexIso B S hS U'
+    (fun P N => Stacks.AlgebraicGeometry.Space.representedAffineToposTensorComplexIso B S hS U'
       (((ModuleCat.extendScalars.{u, u, u}
-        (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P)
         (((ModuleCat.extendScalars.{u, u, u}
-        (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj N))
-    (fun _ _ p q n h => CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _ _
+    (fun _ _ p q n h => Stacks.CategoryTheory.Functor.ι_mapBifunctorTotalIso_hom _ _ _ _ _ _ _ _ _ _
       _ _ p q n h)
-    (fun P N => CochainComplex.ExtendScalars.extendScalarsMonoidalIso
-      (representedAffineCommRingCatHom B S hS g₀).hom P N)
+    (fun P N => Stacks.CochainComplex.ExtendScalars.extendScalarsMonoidalIso
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom P N)
     (fun P N p q n h =>
-      CochainComplex.ExtendScalars.extendScalars_map_ι_extendScalarsMonoidalIso_inv _ P N p q n h)
+      Stacks.CochainComplex.ExtendScalars.extendScalars_map_ι_extendScalarsMonoidalIso_inv _ P N p q n h)
 
 end AlgebraicGeometry.Space
 

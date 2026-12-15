@@ -92,11 +92,12 @@ puts them together.
 * [Stacks Project, Tag 08MG](https://stacks.math.columbia.edu/tag/08MG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.RingedToposHom (unitStructureMap pullbackUnitStructureMap
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom (unitStructureMap pullbackUnitStructureMap
   pushforwardModules pullbackAdjPushforwardModules pushforwardModulesCompIso)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardCommRingCompIso
@@ -105,6 +106,7 @@ open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardComm
 universe v u w v₁ u₁ w₁ v₂ u₂ w₂ v₃ u₃ w₃
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 section BaseComparison
 
@@ -522,3 +524,4 @@ end FirstOrderThickeningSequence
 end Deformation.ToposThickening
 
 end
+end Stacks

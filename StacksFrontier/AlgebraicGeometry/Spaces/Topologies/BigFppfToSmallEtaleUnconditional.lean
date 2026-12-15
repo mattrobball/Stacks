@@ -48,13 +48,15 @@ do not mention a derived category; their proofs go through `D⁺` in the standar
 * [Stacks Project, Tag 0DGK](https://stacks.math.columbia.edu/tag/0DGK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000]
   HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -63,7 +65,7 @@ attribute [local instance 2000]
 -- `BigSmallEtaleCohomology.lean`, so the attribute is re-enabled here.
 attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_additive
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : T.schemeSite = E.fppfSite)
 
 /-- **Stacks 0DGF.** Let `X` be an algebraic space over `S`.
@@ -103,8 +105,8 @@ theorem isIso_fppfToSmallEtale_derivedUnits
       (etaleSpace T E h X)) AddCommGrpCat.{u + 1})) :
     IsIso ((Stacks.ComparingTopologies.derivedPlusAdjunction
         (fppfToBigEtaleAbelianAdjunction T E h X)).unit.app
-          ((CategoryTheory.Sites.abelianInverseImage
-            (E.bigToSmallEtaleMorphism (etaleSpace T E h X))).mapDerivedCategoryPlus.obj K)) ∧
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+            (E.bigToSmallEtaleMorphism (etaleSpace T E h X)))).obj K)) ∧
       IsIso ((Stacks.ComparingTopologies.derivedPlusAdjunction
         (fppfToSmallEtaleAbelianAdjunction T E h X)).unit.app K) :=
   isIso_fppfToSmallEtale_derivedUnits_of T E h X (schemeFppfEtaleHigherVanishing E.fppfSite) K
@@ -189,10 +191,10 @@ variable {X Y : T.Spaces} (f : Y ⟶ X)
 of Stacks 0DGD (2). -/
 def fppfToSmallEtaleProperDerivedBaseChange :
     (E.smallEtalePushforward (etaleMap T E h f)).rightDerivedFunctorPlus ⋙
-        (CategoryTheory.Sites.abelianInverseImage
-          (fppfToSmallEtaleMorphism T E h X)).mapDerivedCategoryPlus ⟶
-      (CategoryTheory.Sites.abelianInverseImage
-          (fppfToSmallEtaleMorphism T E h Y)).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+          (fppfToSmallEtaleMorphism T E h X))) ⟶
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (CategoryTheory.Sites.abelianInverseImage
+          (fppfToSmallEtaleMorphism T E h Y))) ⋙
         (fppfAbelianPushforward T f).rightDerivedFunctorPlus :=
   fppfToSmallEtaleDerivedBaseChange_of T E h f (schemeFppfEtaleHigherVanishing E.fppfSite)
 
@@ -215,3 +217,4 @@ end StandardModel
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

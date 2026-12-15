@@ -34,15 +34,17 @@ not change sections over affine charts when the restriction to them is a sheaf.
   presentation when `G` is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct Stacks.PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct Stacks.PresheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 namespace SymSections
@@ -54,8 +56,8 @@ additive map `𝒪(V) ⊗_{𝒪(U)} Sym(G(U)) ⟶ Sym(G(V))` sending `b ⊗ s` t
 for a morphism `V ⟶ U` of affine étale charts and `G` cartesian on affine charts. -/
 theorem bijective_baseChange_presheaf (hG : IsCartesianOnAffineCharts G)
     {U V : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
     (f : V ⟶ U)
     (Ψ : letI := ((structurePresheaf B S hS F ⋙ forget₂ CommRingCat RingCat).map f.op).hom.toAlgebra
       (structurePresheaf B S hS F ⋙ forget₂ CommRingCat RingCat).obj (op V)
@@ -95,18 +97,18 @@ theorem algebra_eq :
 /-- **Over an affine étale chart the sheafification unit `Sym_{𝒪(U)}(G(U)) ⟶ Sym(G)(U)` is an
 isomorphism.** -/
 theorem bijective_unit_app (hG : IsCartesianOnAffineCharts G) (U : SmallEtale B S hS F)
-    (hU : IsAffine (smallEtaleScheme B S hS F U)) : Function.Bijective ((unit G).app (op U)) :=
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) : Function.Bijective ((unit G).app (op U)) :=
   AffineCartesian.bijective_toSheafify_app hF (isAffineCartesian G hG) U hU
 
 /-- **`Sym(G)` is quasi-coherent** for `G` quasi-coherent. -/
-theorem isQuasicoherent_algebra (hG : G.IsQuasicoherentOnSite) : (algebra G).IsQuasicoherent :=
+theorem isQuasicoherent_algebra (hG : (SheafOfModules.IsQuasicoherentOnSite G)) : (algebra G).IsQuasicoherent :=
   AffineCartesian.isQuasicoherent_algebra hF
     (isAffineCartesian G (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF G hG))
 
 /-- **`Sym(G)` is of finite presentation** for `G` quasi-coherent of finite presentation: over an
 affine chart its structure map is that of the symmetric algebra of a finitely presented module,
 followed by an isomorphism. -/
-theorem isFinitePresentation_algebra (hG : G.IsQuasicoherentOnSite)
+theorem isFinitePresentation_algebra (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hfp : SheafOfModules.IsFinitePresentationOnSite G) : (algebra G).IsFinitePresentation := by
   intro U hU
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF G hG
@@ -129,3 +131,4 @@ end SymSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,15 +38,17 @@ type and quasi-compact.
 * [Stacks Project, Tag 06Q5](https://stacks.math.columbia.edu/tag/06Q5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism `f` of algebraic stacks over `S` is *locally of finite type* when every
 2-commutative square of algebraic spaces over `f` whose two vertical 1-morphisms are smooth and
@@ -77,3 +79,4 @@ theorem isLocallyOfFiniteType_of_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

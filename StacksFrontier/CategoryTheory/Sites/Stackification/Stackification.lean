@@ -36,14 +36,16 @@ smaller hom types can be used after raising the morphisms of the fibred category
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe w t₁ t₂ vb
 
 section Stackification
 
-variable {𝒞 : Type t₁} [Category.{vb} 𝒞] {𝒴 : Type t₂} [Category.{max t₁ t₂ w vb} 𝒴]
-  (q : 𝒴 ⥤ 𝒞) [q.IsFibered] (J : GrothendieckTopology 𝒞)
+variable {𝒞 : Type t₁} [CategoryTheory.Category.{vb} 𝒞] {𝒴 : Type t₂} [CategoryTheory.Category.{max t₁ t₂ w vb} 𝒴]
+  (q : 𝒴 ⥤ 𝒞) [q.IsFibered] (J : CategoryTheory.GrothendieckTopology 𝒞)
 
 /-- The fibred category `q' = stageThreeProj q J` is a stack over `(𝒞, J)`, and the 1-morphism
 `G = toStageThree q J : 𝒴 ⥤ StageThree q J` of fibred categories over `𝒞` induces locally
@@ -51,16 +53,16 @@ injective and locally surjective maps of morphism presheaves, and every object o
 `StageThree q J` is, along a covering sieve of the base, in the essential image of the induced
 functor on fibres. -/
 theorem isStackification_toStageThree :
-    (q.stageThreeProj J).IsStack J ∧
+    (IsStack ((stageThreeProj q J)) J) ∧
       (∀ (U : 𝒞) (x y : q.Fiber U),
-          Presheaf.IsLocallyInjective (J.over U)
+          CategoryTheory.Presheaf.IsLocallyInjective (J.over U)
               ((isFibredOneMorphism_toStageThree q J).morPresheafMap x y) ∧
-            Presheaf.IsLocallySurjective (J.over U)
+            CategoryTheory.Presheaf.IsLocallySurjective (J.over U)
               ((isFibredOneMorphism_toStageThree q J).morPresheafMap x y)) ∧
-        ∀ (U : 𝒞) (x' : (q.stageThreeProj J).Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄,
+        ∀ (U : 𝒞) (x' : ((stageThreeProj q J)).Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄,
           R.arrows f →
             (fiberFunctorOfCompEq (isFibredOneMorphism_toStageThree q J).comp_eq V).essImage
-              (pullbackFiber (q.stageThreeProj J) x' f) :=
+              (pullbackFiber ((stageThreeProj q J)) x' f) :=
   ⟨isStack_stageThreeProj q J,
     fun U x y ↦ isLocallyBijective_morPresheafMap_toStageThree q J U x y,
     fun U x' ↦ essImage_pullbackFiber_toStageThree q J U x'⟩
@@ -80,20 +82,21 @@ The objects and morphisms of `𝒴'` live in `Type (max t₁ t₂ w vb)`, the mo
 This is the existence half of Stacks 02ZN; the complete statement, with the determinacy of `𝒴'` up
 to unique 2-isomorphism, is `CategoryTheory.Functor.exists_isStackification_and_unique`. -/
 theorem exists_isStackification :
-    ∃ (𝒴' : Type (max t₁ t₂ w vb)) (inst : Category.{max t₁ t₂ w vb} 𝒴'),
+    ∃ (𝒴' : Type (max t₁ t₂ w vb)) (inst : CategoryTheory.Category.{max t₁ t₂ w vb} 𝒴'),
       letI := inst
       ∃ (q' : 𝒴' ⥤ 𝒞) (instq : q'.IsFibered),
         letI := instq
-        ∃ (G : 𝒴 ⥤ 𝒴') (hG : q.IsFibredOneMorphism q' G),
-          q'.IsStack J ∧
+        ∃ (G : 𝒴 ⥤ 𝒴') (hG : (IsFibredOneMorphism q q' G)),
+          (IsStack q' J) ∧
             (∀ (U : 𝒞) (x y : q.Fiber U),
-                Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
-                  Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y)) ∧
+                CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
+                  CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y)) ∧
               ∀ (U : 𝒞) (x' : q'.Fiber U), ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
                 (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber q' x' f) :=
-  ⟨q.StageThree J, inferInstance, q.stageThreeProj J, inferInstance, q.toStageThree J,
+  ⟨(StageThree q J), inferInstance, (stageThreeProj q J), inferInstance, (toStageThree q J),
     isFibredOneMorphism_toStageThree q J, isStackification_toStageThree q J⟩
 
 end Stackification
 
 end CategoryTheory.Functor
+end Stacks

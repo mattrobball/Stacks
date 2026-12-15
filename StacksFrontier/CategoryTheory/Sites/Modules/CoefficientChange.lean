@@ -32,9 +32,10 @@ pullback of sheaves of modules along it with extension of scalars along `α`.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w v u
 
@@ -102,3 +103,4 @@ end Pullback
 end AlgebraicGeometry.RingedToposSiteHom
 
 end
+end Stacks

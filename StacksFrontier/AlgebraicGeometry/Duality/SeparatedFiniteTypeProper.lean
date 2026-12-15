@@ -55,48 +55,51 @@ on the morphisms, so a morphism of `FTS S` is in particular a morphism of `Over 
 * [Stacks Project, Tag 01W6](https://stacks.math.columbia.edu/tag/01W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FTS
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- An object of `FTS S` is a Noetherian scheme as soon as the base `S` is one: it is locally
 Noetherian by `AlgebraicGeometry.FTS.isLocallyNoetherian` and quasi-compact by
 `AlgebraicGeometry.FTS.compactSpace`. -/
-instance isNoetherian [IsNoetherian S] (X : FTS S) : IsNoetherian X.left where
+instance isNoetherian [AlgebraicGeometry.IsNoetherian S] (X : FTS S) : AlgebraicGeometry.IsNoetherian X.left where
 
 /-- A morphism of `FTS S` is separated. Separatedness cancels off a composition on the right
 with no hypothesis on the second factor, and `f.left ≫ Y.hom` is the structure morphism of the
 source, which is separated because its object lies in `FTS S`. -/
-instance isSeparated_left {X Y : FTS S} (f : X ⟶ Y) : IsSeparated f.left := by
-  have : IsSeparated (f.left ≫ Y.hom) := by
+instance isSeparated_left {X Y : FTS S} (f : X ⟶ Y) : AlgebraicGeometry.IsSeparated f.left := by
+  have : AlgebraicGeometry.IsSeparated (f.left ≫ Y.hom) := by
     rw [MorphismProperty.Over.w f]
     infer_instance
-  exact IsSeparated.of_comp f.left Y.hom
+  exact AlgebraicGeometry.IsSeparated.of_comp f.left Y.hom
 
 /-- A morphism of `FTS S` is locally of finite type. As for separatedness, the condition cancels
 off `f.left ≫ Y.hom = X.hom` with no hypothesis on `Y.hom`. -/
-instance locallyOfFiniteType_left {X Y : FTS S} (f : X ⟶ Y) : LocallyOfFiniteType f.left := by
-  have : LocallyOfFiniteType (f.left ≫ Y.hom) := by
+instance locallyOfFiniteType_left {X Y : FTS S} (f : X ⟶ Y) : AlgebraicGeometry.LocallyOfFiniteType f.left := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (f.left ≫ Y.hom) := by
     rw [MorphismProperty.Over.w f]
     infer_instance
-  exact locallyOfFiniteType_of_comp f.left Y.hom
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp f.left Y.hom
 
 /-- A morphism of `FTS S` is proper as soon as it is universally closed: properness is
 separatedness, universal closedness and finite type, and the first and third hold for every
 morphism of `FTS S`. -/
 instance isProper_left_of_universallyClosed {X Y : FTS S} (f : X ⟶ Y)
-    [UniversallyClosed f.left] : IsProper f.left where
+    [AlgebraicGeometry.UniversallyClosed f.left] : AlgebraicGeometry.IsProper f.left where
 
 end FTS
 
 end AlgebraicGeometry
 
 end
+end Stacks

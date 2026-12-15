@@ -101,23 +101,23 @@ variable (m : ℕ) (S : Scheme.{u})
 /-- `R^q f_* 𝒪(d)` for `ℙⁿ_S`, in Mathlib's model-free `ℕ`-indexing, vanishes when the bounded
 below right derived functor at the standard model vanishes in degree `q`. -/
 theorem isZero_rightDerived_of_isZero_rightDerivedPlus (d : ℤ) (q : ℕ)
-    (h : IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerivedPlus
-      (q : ℤ)).obj (twistOver (m + 1) S d))) :
-    IsZero (((Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)).rightDerived
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S))
+      (q : ℤ))).obj (twistOver (m + 1) S d))) :
+    IsZero (((Scheme.Modules.pushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)).rightDerived
       q).obj (twistOver (m + 1) S d)) :=
   IsZero.of_iso h ((Stacks.DerivedIndexing.rightDerivedIso
-    (Scheme.Modules.pushforward (projectiveSpaceOver (m + 1) S ↘ S)) q).app _)
+    (Scheme.Modules.pushforward (AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S)) q).app _)
 
 end Standard
 
 section AnyModel
 
 variable (m : ℕ) (S : Scheme.{u})
-  [HasDerivedCategory.{w} (projectiveSpaceOver (m + 1) S).Modules]
+  [HasDerivedCategory.{w} (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules]
   [HasDerivedCategory.{w} S.Modules]
 
 /-- The structure morphism of `ℙⁿ_S`, `n = m + 1`. -/
-abbrev structureMorphism : projectiveSpaceOver (m + 1) S ⟶ S := projectiveSpaceOver (m + 1) S ↘ S
+abbrev structureMorphism : AlgebraicGeometry.projectiveSpaceOver (m + 1) S ⟶ S := AlgebraicGeometry.projectiveSpaceOver (m + 1) S ↘ S
 
 /-- The degree-`q` cohomology of `Rf_*(𝒪(d)[0])` vanishes when `R^q f_* 𝒪(d)` does. -/
 theorem isZero_homology_derivedPushforward_twistOver_of_isZero (d : ℤ) (q : ℤ)
@@ -154,7 +154,7 @@ theorem isZero_homology_derivedPushforward_dualizingTwist (q : ℤ)
   refine isZero_homology_derivedPushforward_twistOver_of_isZero m S _ q fun k hk => ?_
   subst hk
   refine isZero_rightDerived_of_isZero_rightDerivedPlus m S _ k ?_
-  let := HasDerivedCategory.standard (projectiveSpaceOver (m + 1) S).Modules
+  let := HasDerivedCategory.standard (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules
   let := HasDerivedCategory.standard S.Modules
   by_cases hk0 : k = 0
   · subst hk0
@@ -202,7 +202,7 @@ theorem isZero_homology_derivedPushforward_twistOver_zero (q : ℤ) (hq : q ≠ 
   refine isZero_homology_derivedPushforward_twistOver_of_isZero m S _ q fun k hk => ?_
   subst hk
   refine isZero_rightDerived_of_isZero_rightDerivedPlus m S _ k ?_
-  let := HasDerivedCategory.standard (projectiveSpaceOver (m + 1) S).Modules
+  let := HasDerivedCategory.standard (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules
   let := HasDerivedCategory.standard S.Modules
   by_cases hkn : (k : ℤ) = ((m + 1 : ℕ) : ℤ)
   · rw [hkn]

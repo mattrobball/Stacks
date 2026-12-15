@@ -118,8 +118,9 @@ transfer at the level of versality.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open ComplexShape (upIntRelNegOneZero)
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 open CochainComplex.DerivedExtensionScalars
 
 universe u
@@ -175,7 +176,7 @@ surjectivity of the two. -/
 private theorem extPrecomp_iff {A k : Type u} [CommRing A] [Field k] (f : A →+* k)
     (E N : DerivedCategory.Minus (ModuleCat.{u} A)) (ξ : E.obj ⟶ N.obj) (i : ℤ) :
     (Function.Injective
-        (fun α : DerivedCategory.Ext N.obj
+        (fun α : CategoryTheory.DerivedCategory.Ext N.obj
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               ((ModuleCat.restrictScalars f).obj (ModuleCat.of k (ULift.{u} k)))) i =>
           ξ ≫ α) ↔
@@ -183,7 +184,7 @@ private theorem extPrecomp_iff {A k : Type u} [CommRing A] [Field k] (f : A →+
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-i)).map
           ((totalDerivedExtensionScalars.{u, u, u} f).functor.map ξ))) ∧
     (Function.Surjective
-        (fun α : DerivedCategory.Ext N.obj
+        (fun α : CategoryTheory.DerivedCategory.Ext N.obj
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               ((ModuleCat.restrictScalars f).obj (ModuleCat.of k (ULift.{u} k)))) i =>
           ξ ≫ α) ↔
@@ -218,7 +219,7 @@ public theorem surjective_derivedFibre_neg_one_iff_injective_extOne
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) (-1)).map
           ((totalDerivedExtensionScalars.{u, u, u} f).functor.map ξ)) ↔
       Function.Injective
-        (fun α : DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
+        (fun α : CategoryTheory.DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               ((ModuleCat.restrictScalars f).obj (ModuleCat.of k (ULift.{u} k)))) 1 =>
           ξ ≫ α) :=
@@ -242,7 +243,7 @@ public theorem injective_derivedFibre_zero_iff_surjective_extZero
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} k) 0).map
           ((totalDerivedExtensionScalars.{u, u, u} f).functor.map ξ)) ↔
       Function.Surjective
-        (fun α : DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
+        (fun α : CategoryTheory.DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               ((ModuleCat.restrictScalars f).obj (ModuleCat.of k (ULift.{u} k)))) 0 =>
           ξ ≫ α) :=
@@ -280,3 +281,4 @@ public theorem exists_pow_inf_eq_bot_of_mul_eq_bot {A' : Type*} [CommRing A']
   exact le_antisymm (h.le.trans (hle.trans hbot.le)) bot_le
 
 end Deformation.Artin
+end Stacks

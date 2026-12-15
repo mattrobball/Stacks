@@ -47,15 +47,17 @@ target of `r`, so the transported map is a bijection of the arrow set.
 * [Stacks Project, Tag 06E3](https://stacks.math.columbia.edu/tag/06E3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Pointwise bijectivity of left translation: if `a` assigns to every object an arrow with
@@ -332,3 +334,4 @@ theorem translationByArrow_identity (G : GroupoidInAlgebraicSpaces C S hS B)
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

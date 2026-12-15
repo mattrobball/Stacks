@@ -37,6 +37,7 @@ Mathlib's `mem_adjoin_map_integralClosure_of_isStandardEtale`.
 integral closure, base change, étale ring map, tensor product
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -57,18 +58,18 @@ localization (0307) and the local criterion 00EO (Mathlib's
 `TensorProduct.toIntegralClosure_bijective_of_isLocalizationAway`); the standard étale case is
 Mathlib's `mem_adjoin_map_integralClosure_of_isStandardEtale`."]
 theorem toIntegralClosure_bijective_of_etale [Algebra.Etale R S] :
-    Function.Bijective (toIntegralClosure R S B) := by
+    Function.Bijective (TensorProduct.toIntegralClosure R S B) := by
   have (m : PrimeSpectrum S) : ∃ f ∉ m.asIdeal,
-      Function.Bijective (toIntegralClosure R (Localization.Away f) B) := by
+      Function.Bijective (TensorProduct.toIntegralClosure R (Localization.Away f) B) := by
     obtain ⟨f, hfm, _⟩ := Algebra.IsEtaleAt.exists_isStandardEtale (R := R) m.asIdeal
-    refine ⟨f, hfm, toIntegralClosure_injective_of_flat, ?_⟩
+    refine ⟨f, hfm, TensorProduct.toIntegralClosure_injective_of_flat, ?_⟩
     rintro ⟨x, hx⟩
-    simp only [toIntegralClosure, Subtype.ext_iff, AlgHom.coe_codRestrict, ← AlgHom.mem_range]
+    simp only [TensorProduct.toIntegralClosure, Subtype.ext_iff, AlgHom.coe_codRestrict, ← AlgHom.mem_range]
     refine Algebra.adjoin_le ?_ (mem_adjoin_map_integralClosure_of_isStandardEtale x hx)
     rintro _ ⟨y, hy : IsIntegral _ _, rfl⟩
     exact ⟨1 ⊗ₜ ⟨y, hy⟩, by simp⟩
   choose f hfm hf using this
-  refine toIntegralClosure_bijective_of_isLocalizationAway (R := R)
+  refine TensorProduct.toIntegralClosure_bijective_of_isLocalizationAway (R := R)
     (s := Set.range f) (B := B) ?_ (Localization.Away ·.val) (Set.forall_subtype_range_iff.mpr hf)
   by_contra H
   obtain ⟨m, hm, e⟩ := Ideal.exists_le_maximal _ H
@@ -77,3 +78,4 @@ theorem toIntegralClosure_bijective_of_etale [Algebra.Etale R S] :
 end TensorProduct
 
 end
+end Stacks

@@ -67,13 +67,15 @@ source's first step is taken over `Spec ℤ` as well.
 * [Stacks Project, Tag 002M](https://stacks.math.columbia.edu/tag/002M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ v₂ u₁ u₂
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] RelativeApproximation.preorder RelativeApproximation.nonempty
   RelativeApproximation.isDirected
@@ -82,7 +84,7 @@ attribute [local instance] RelativeApproximation.preorder RelativeApproximation.
 
 section Shrink
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -123,7 +125,7 @@ theorem exists_isOpenSubspace_isQuasiCompactSpace_factor
 finite presentation: it is an open immersion, hence locally of finite presentation (Stacks 06CN);
 it is quasi-compact by Stacks 073B, part (1); and it is a monomorphism, so its diagonal is an
 isomorphism. -/
-theorem isFinitePresentation_ι_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isFinitePresentation_ι_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y) (V : Subfunctor Y)
     (hV : IsOpenSubspace B S hS V) (hVqc : IsQuasiCompactSpace B S hS V.toFunctor) :
@@ -141,7 +143,7 @@ end Shrink
 
 section Reflect
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- **A morphism of presheaves on the big fppf site of `W` is of finite presentation as soon as
@@ -150,7 +152,7 @@ every-étale-chart condition, which the extension does not change, and quasi-com
 quasi-separatedness are inherited from the extension. -/
 theorem isFinitePresentation_of_relocalizeMap {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     (k : X ⟶ Y)
-    (hk : IsFinitePresentation B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (hk : IsFinitePresentation B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     IsFinitePresentation B W hW k :=
   ⟨(holdsOnEveryEtaleChart_relocalizeMap_iff B W S hW hS h _ k).1 hk.1,
     isQuasiCompact_of_relocalizeMap B W S hW hS h k hk.2.1,
@@ -163,12 +165,12 @@ changes is inherited from the extension, and it makes the original morphism affi
 theorem isAffineHom_of_relocalizeMap_of_isAlgebraicSpace
     {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
     (hX : IsAlgebraicSpace B W hW X) (hY : IsAlgebraicSpace B W hW Y)
-    (hk : IsAffineHom B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (hk : IsAffineHom B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     IsAffineHom B W hW k := by
   have : MorphismProperty.RespectsIso @_root_.AlgebraicGeometry.IsAffineHom.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   obtain ⟨-, hp⟩ := ((isAffineHom_tfae_of_isAlgebraicSpace B S hS
-    ((OverShriek.relocalizePresheafFunctor h).map k)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)
     (isAlgebraicSpace_viewOver B W S hW hS h X hX)
     (isAlgebraicSpace_viewOver B W S hW hS h Y hY)).out 2 1).mp hk
   exact isAffineHom_of_presheaf (presheaf_relocalizeMap_of B W S hW hS h _ k hp)
@@ -179,7 +181,7 @@ end Reflect
 
 section ArrowIso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} {f' : X' ⟶ Y'}
 
 /-- Affineness of a morphism depends only on its arrow up to isomorphism: two isomorphic arrows
@@ -229,7 +231,7 @@ lemma arrowConeLeft_hom (j : J) :
 /-- The inverse system `j ↦ X_j ×_{Y_j} V` of base changes of the arrows `X_j ⟶ Y_j` of an
 inverse system along the projections `V ⟶ Y_j` of the vertex of a cone. -/
 @[reducible] noncomputable def pullbackSystem : J ⥤ C where
-  obj j := pullback (D.obj j).hom (arrowConeRight D f π j)
+  obj j := Limits.pullback (D.obj j).hom (arrowConeRight D f π j)
   map {j j'} a := pullback.map _ _ _ _ (D.map a).left (𝟙 V) (D.map a).right
     (Arrow.w (D.map a)).symm (by simp)
   map_id j := by
@@ -239,7 +241,7 @@ inverse system along the projections `V ⟶ Y_j` of the vertex of a cone. -/
 
 /-- The object of `pullbackSystem D f π` at `j` is the fibre product `X_j ×_{Y_j} V`. -/
 lemma pullbackSystem_obj (j : J) :
-    (pullbackSystem D f π).obj j = pullback (D.obj j).hom (arrowConeRight D f π j) := rfl
+    (pullbackSystem D f π).obj j = Limits.pullback (D.obj j).hom (arrowConeRight D f π j) := rfl
 
 /-- The transition morphisms of `pullbackSystem D f π` commute with the first projections. -/
 @[reassoc (attr := simp)]
@@ -343,20 +345,20 @@ end PullbackSystem
 
 section Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The lower-shriek extension of a morphism of presheaves on the big fppf site of `S` to the
 big fppf site of `Spec ℤ` is, as an arrow, the underlying morphism of its image under the
 equivalence of Stacks 04SG. -/
 noncomputable def relocalizeArrowIso {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ G) :
-    Arrow.mk ((OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).map k) ≅
-      Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+    Arrow.mk ((CategoryTheory.OverShriek.relocalizePresheafFunctor (integersMap B S hS hZ)).map k) ≅
+      Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).functor.map k).left :=
-  Arrow.isoMk ((smallerBasePresheafForgetIso B S (⊤_ Scheme.{u}) hS hZ
+  Arrow.isoMk ((smallerBasePresheafForgetIso B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (integersMap B S hS hZ)).app F).symm
-    ((smallerBasePresheafForgetIso B S (⊤_ Scheme.{u}) hS hZ (integersMap B S hS hZ)).app G).symm
-    ((smallerBasePresheafForgetIso B S (⊤_ Scheme.{u}) hS hZ
+    ((smallerBasePresheafForgetIso B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ (integersMap B S hS hZ)).app G).symm
+    ((smallerBasePresheafForgetIso B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (integersMap B S hS hZ)).inv.naturality k)
 
 /-- The image under the equivalence of Stacks 04SG of the quasi-inverse image of a morphism `ψ`
@@ -364,40 +366,40 @@ of presheaves over the representable presheaf of `S` is, as an arrow, the underl
 `ψ`: the counit identifies the two. -/
 noncomputable def counitArrowIso
     {A A' : Over (yoneda.obj (Over.mk (integersMap B S hS hZ)) :
-      (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (ψ : A ⟶ A') :
-    Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (ψ : A ⟶ A') :
+    Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).functor.map
-      ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).inverse.map ψ)).left ≅ Arrow.mk ψ.left :=
-  Arrow.isoMk ((Over.forget _).mapIso ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+  Arrow.isoMk ((Over.forget _).mapIso ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (integersMap B S hS hZ)).counitIso.app A))
-    ((Over.forget _).mapIso ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+    ((Over.forget _).mapIso ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (integersMap B S hS hZ)).counitIso.app A'))
     (congrArg CommaMorphism.left
-      ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).counitIso.hom.naturality ψ)).symm
 
 /-- Composing with the inverse of the unit at the target does not change the image of a
 morphism under the equivalence of Stacks 04SG, as an arrow. -/
 noncomputable def unitInvArrowIso
     {A : Over (yoneda.obj (Over.mk (integersMap B S hS hZ)) :
-      (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (φ : A ⟶ (smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (φ : A ⟶ (smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (integersMap B S hS hZ)).functor.obj Y) :
-    Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+    Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).functor.map
-      ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).inverse.map φ ≫
-        (smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+        (smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
           (integersMap B S hS hZ)).unitIso.inv.app Y)).left ≅
-      Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      Arrow.mk ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).functor.map
-      ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).inverse.map φ)).left :=
   Arrow.isoMk (Iso.refl _) ((Over.forget _).mapIso
-    ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+    ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (integersMap B S hS hZ)).functor.mapIso
-      ((smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ
+      ((smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
         (integersMap B S hS hZ)).unitIso.app Y))) (by
     simp only [Arrow.mk_left, Arrow.mk_right, Iso.refl_hom, Category.id_comp, Arrow.mk_hom,
       Functor.mapIso_hom, Over.forget_map, Iso.app_hom]
@@ -410,30 +412,30 @@ end Transport
 
 section OverIntegers
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})}
-  {X V : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ V}
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+  {X V : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ V}
 
 /-- The morphisms `f_i : X_i ⟶ Y_i` of a relative approximation are of finite presentation: the
 stages are quasi-compact, quasi-separated and of finite type over `Spec ℤ`, hence locally of
 finite presentation over it (Stacks 06G4), so `f_i` is locally of finite presentation by Stacks
 05WT, quasi-compact by Stacks 073B, part (1), and quasi-separated by Stacks 073B, part (2). -/
 theorem RelativeApproximation.isFinitePresentation_hom (R : RelativeApproximation B hZ f)
-    (j : R.Iᵒᵖ) : IsFinitePresentation B (⊤_ Scheme.{u}) hZ (R.diagram.obj j).hom := by
+    (j : R.Iᵒᵖ) : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (R.diagram.obj j).hom := by
   have hX := R.isAlgebraicSpace_left j
   have hY := R.isAlgebraicSpace_right j
   have hlX := isLocallyOfFinitePresentation_terminal_of_isLocallyOfFiniteType_viewOverIntegers B hZ
     hX (R.isFiniteTypeOverIntegers_left j).1
   have hlY := isLocallyOfFinitePresentation_terminal_of_isLocallyOfFiniteType_viewOverIntegers B hZ
     hY (R.isFiniteTypeOverIntegers_right j).1
-  refine ⟨isLocallyOfFinitePresentation_of_comp B (⊤_ Scheme.{u}) hZ hX hY
-      (isAlgebraicSpace_terminal B (⊤_ Scheme.{u}) hZ) _ (terminal.from _)
+  refine ⟨isLocallyOfFinitePresentation_of_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hX hY
+      (isAlgebraicSpace_terminal B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) _ (terminal.from _)
       (by rwa [terminal.comp_from])
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (⊤_ Scheme.{u}) hZ hlY),
-    isQuasiCompact_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ hY
+      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hlY),
+    isQuasiCompact_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hY
       (R.isAbsolutelyQuasiSeparated_right j)
       (isQuasiCompactSpace_of_isQuasiCompact_viewOverIntegers B hZ
         (R.isFiniteTypeOverIntegers_left j).2) _,
-    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ Scheme.{u}) hZ hZ hX
+    isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hX
       (R.isAbsolutelyQuasiSeparated_left j) _⟩
 
 /-- **The induced morphism of fibre products over an affine morphism of bases is affine.**
@@ -442,7 +444,7 @@ affine and the second legs `V ⟶ Y ⟶ Y'` and `V ⟶ Y'` agree, the morphism
 `A ×_Y V ⟶ A' ×_{Y'} V` factors as the base change of the diagonal of `i₃`, a closed immersion
 because `i₃` is affine hence separated (Stacks 07U2), followed by the base change of `i₁`
 (Stacks 03WI), and affine morphisms compose (Stacks 03WH). -/
-theorem isAffineHom_pullback_map_of_isAffineHom (S : Scheme.{u}) (hS : B.Contains S)
+theorem isAffineHom_pullback_map_of_isAffineHom (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {A A' Y Y' V' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hj : A ⟶ Y) (rj : V' ⟶ Y)
     (hj' : A' ⟶ Y') (rj' : V' ⟶ Y') (i₁ : A ⟶ A') (i₃ : Y ⟶ Y')
     (w₁ : hj ≫ i₃ = i₁ ≫ hj') (w₂ : rj ≫ i₃ = 𝟙 _ ≫ rj')
@@ -476,8 +478,8 @@ theorem isAffineHom_pullback_map_of_isAffineHom (S : Scheme.{u}) (hS : B.Contain
 are affine. -/
 theorem RelativeApproximation.isAffineHom_pullbackSystem_map (R : RelativeApproximation B hZ f)
     {j j' : R.Iᵒᵖ} (a : j ⟶ j') :
-    IsAffineHom B (⊤_ Scheme.{u}) hZ ((pullbackSystem R.diagram f R.π).map a) :=
-  isAffineHom_pullback_map_of_isAffineHom (⊤_ Scheme.{u}) hZ _ _ _ _ _ _
+    IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ ((pullbackSystem R.diagram f R.π).map a) :=
+  isAffineHom_pullback_map_of_isAffineHom (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ _ _ _ _
     (Arrow.w (R.diagram.map a)).symm (by simp) (R.isAlgebraicSpace_right j)
     (R.isAlgebraicSpace_right j') (R.isAffineHom_left a)
     (R.isAffineHom_right a)
@@ -488,8 +490,8 @@ end OverIntegers
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 09NS, from absolute Noetherian approximation over `Spec ℤ`.** Let `f : X ⟶ Y` be a
 morphism of algebraic spaces over a scheme `S` with `X` quasi-compact and quasi-separated and `Y`
@@ -517,10 +519,10 @@ extension, and the equivalence preserves the limit.
 The index set lives in `Type (u + 1)`: it is the set of triples of a stage of each of the two
 approximations and a morphism between them, as in Stacks 0GS3. -/
 theorem exists_isLimit_isFinitePresentation_isAffineHom_of_noetherianApproximation
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Z)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hXqc : IsQuasiCompactSpace B S hS X)
@@ -536,45 +538,45 @@ theorem exists_isLimit_isFinitePresentation_isAffineHom_of_noetherianApproximati
         (∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom B S hS (D.map a)) := by
   classical
   let g := integersMap B S hS hZ
-  let Λ := OverShriek.relocalizePresheafFunctor g
-  let E := smallerBasePresheafEquivalence B S (⊤_ Scheme.{u}) hS hZ g
-  let ι := smallerBasePresheafForgetIso B S (⊤_ Scheme.{u}) hS hZ g
-  have hΛX : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (Λ.obj X) :=
-    isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g X hX
-  have hΛY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (Λ.obj Y) :=
-    isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g Y hY
-  have hΛXqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (Λ.obj X) :=
-    isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ Scheme.{u}) hS hZ g X hXqc
-  have hΛXqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (Λ.obj X) :=
+  let Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor g
+  let E := smallerBasePresheafEquivalence B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+  let ι := smallerBasePresheafForgetIso B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+  have hΛX : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Λ.obj X) :=
+    isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g X hX
+  have hΛY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Λ.obj Y) :=
+    isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY
+  have hΛXqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (Λ.obj X) :=
+    isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g X hXqc
+  have hΛXqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (Λ.obj X) :=
     isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ X hXqs
-  have hΛYqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ (Λ.obj Y) :=
+  have hΛYqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ (Λ.obj Y) :=
     isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ Y hYqs
   obtain ⟨V, hV, hVqc, fV, hfV⟩ := exists_isOpenSubspace_isQuasiCompactSpace_factor B
-    (⊤_ Scheme.{u}) hZ hΛX hΛY hΛXqc (Λ.map f)
-  have hVfp := isFinitePresentation_ι_of_isQuasiCompactSpace B (⊤_ Scheme.{u}) hZ hZ hΛY hΛYqs
+    (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hΛX hΛY hΛXqc (Λ.map f)
+  have hVfp := isFinitePresentation_ι_of_isQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hΛY hΛYqs
     V hV hVqc
-  have hVqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ V.toFunctor :=
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ hV.1 hΛYqs hVfp.2.2
+  have hVqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ V.toFunctor :=
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ hV.1 hΛYqs hVfp.2.2
   obtain ⟨R, ⟨hl⟩, ⟨hr⟩⟩ :=
     exists_relativeApproximation_isLimit_fst_snd_of_hasNoetherianApproximation fV hΛX hV.1
       (h07SU _ hΛX hΛXqc hΛXqs) (h07SU _ hV.1 hVqc hVqs)
-  let : IsConnected R.Iᵒᵖ := IsCofiltered.isConnected _
+  let : CategoryTheory.IsConnected R.Iᵒᵖ := IsCofiltered.isConnected _
   let P := pullbackSystem R.diagram fV R.π
   let c := pullbackSystemCone R.diagram fV R.π
   have hc : IsLimit c := isLimitPullbackSystemCone R.diagram fV R.π hl hr
-  have hP (j : R.Iᵒᵖ) : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (P.obj j) :=
-    isAlgebraicSpace_pullback B (⊤_ Scheme.{u}) hZ _ _ (R.isAlgebraicSpace_left j) hV.1
+  have hP (j : R.Iᵒᵖ) : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (P.obj j) :=
+    isAlgebraicSpace_pullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ (R.isAlgebraicSpace_left j) hV.1
       (R.isAlgebraicSpace_right j)
-  have hEY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ (E.functor.obj Y).left :=
-    isAlgebraicSpace_of_iso B (⊤_ Scheme.{u}) hZ (ι.app Y).symm hΛY
+  have hEY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (E.functor.obj Y).left :=
+    isAlgebraicSpace_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (ι.app Y).symm hΛY
   let q : V.toFunctor ⟶ (E.functor.obj Y).left := V.ι ≫ ι.inv.app Y
-  have hqfp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ q :=
-    isFinitePresentation_of_arrowIso B (⊤_ Scheme.{u}) hZ V.ι q (𝟙 _) (ι.inv.app Y)
+  have hqfp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ q :=
+    isFinitePresentation_of_arrowIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ V.ι q (𝟙 _) (ι.inv.app Y)
       (by simp [q]) hVfp
   have hsndfp (j : R.Iᵒᵖ) :
-      IsFinitePresentation B (⊤_ Scheme.{u}) hZ (pullback.snd _ _ ≫ q : P.obj j ⟶ _) :=
-    isFinitePresentation_comp B (⊤_ Scheme.{u}) hZ (hP j) hV.1 hEY _ q
-      (IsFinitePresentation.of_isPullback B (⊤_ Scheme.{u}) hZ (hP j)
+      IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (pullback.snd _ _ ≫ q : P.obj j ⟶ _) :=
+    isFinitePresentation_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hP j) hV.1 hEY _ q
+      (IsFinitePresentation.of_isPullback B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (hP j)
         (R.isAlgebraicSpace_left j) hV.1 (R.isAlgebraicSpace_right j)
         (IsPullback.of_hasPullback _ _) (R.isFinitePresentation_hom j)) hqfp
   let Zh : R.Iᵒᵖ ⥤ Over (yoneda.obj (Over.mk g)) :=
@@ -632,7 +634,7 @@ theorem exists_isLimit_isFinitePresentation_isAffineHom_of_noetherianApproximati
     IsLimit.ofIsoLimit (isLimitOfPreserves E.inverse hc0)
       (Cone.ext (E.unitIso.app X).symm (fun j => by simp [p]))
   have hD (j : R.Iᵒᵖ) : IsAlgebraicSpace B S hS (D.obj j) :=
-    isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B S (⊤_ Scheme.{u}) hS hZ g (Zh.obj j)
+    isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g (Zh.obj j)
       (hP j)
   refine ⟨R.I, inferInstance, inferInstance, inferInstance, D, t, p, hp, ?_, hD, ?_, ?_⟩
   · ext j : 2
@@ -643,13 +645,13 @@ theorem exists_isLimit_isFinitePresentation_isAffineHom_of_noetherianApproximati
     rw [← Functor.map_comp_assoc, hσφ, ← Category.assoc, ← h]
     simp
   · intro j
-    refine isFinitePresentation_of_relocalizeMap B S (⊤_ Scheme.{u}) hS hZ g (t.app j) ?_
+    refine isFinitePresentation_of_relocalizeMap B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g (t.app j) ?_
     let e := (counitArrowIso B S hS hZ (φ j)).symm ≪≫ (unitInvArrowIso B S hS hZ (φ j)).symm ≪≫
       (relocalizeArrowIso B S hS hZ (t.app j)).symm
-    exact isFinitePresentation_of_arrowIso B (⊤_ Scheme.{u}) hZ _ _ e.hom.left e.hom.right
+    exact isFinitePresentation_of_arrowIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ e.hom.left e.hom.right
       (Arrow.w e.hom) (hsndfp j)
   · intro j j' a
-    refine isAffineHom_of_relocalizeMap_of_isAlgebraicSpace B S (⊤_ Scheme.{u}) hS hZ g (D.map a)
+    refine isAffineHom_of_relocalizeMap_of_isAlgebraicSpace B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g (D.map a)
       (hD j) (hD j') ?_
     exact isAffineHom_of_iso_arrowMk
       ((counitArrowIso B S hS hZ (Zh.map a)).symm ≪≫
@@ -661,3 +663,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

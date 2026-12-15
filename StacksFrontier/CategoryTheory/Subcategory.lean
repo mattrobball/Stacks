@@ -50,9 +50,11 @@ subcategory of a full subcategory; this file proves that correspondence.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- A subcategory of a category `C`: a set `obj` of objects of `C` and a set `hom` of arrows of
 `C` such that the source and target of every arrow in `hom` lie in `obj`, the identity of every
@@ -60,11 +62,11 @@ object in `obj` lies in `hom`, and `hom` is closed under composition. -/
 @[ext, stacks 001D "(a) subcategory: subsets of the objects and of the arrows, arrows having
 source and target among the objects, containing the identities of its objects and closed under
 composition; its category structure is `CategoryTheory.Subcategory.category`"]
-structure Subcategory (C : Type u) [Category.{v} C] where
+structure Subcategory (C : Type u) [CategoryTheory.Category.{v} C] where
   /-- The objects of the subcategory. -/
-  obj : ObjectProperty C
+  obj : CategoryTheory.ObjectProperty C
   /-- The arrows of the subcategory. -/
-  hom : MorphismProperty C
+  hom : CategoryTheory.MorphismProperty C
   /-- The source of an arrow of the subcategory is an object of the subcategory. -/
   obj_of_hom_left : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), hom f → obj X
   /-- The target of an arrow of the subcategory is an object of the subcategory. -/
@@ -76,7 +78,7 @@ structure Subcategory (C : Type u) [Category.{v} C] where
 
 namespace Subcategory
 
-variable {C : Type u} [Category.{v} C] (S : Subcategory C)
+variable {C : Type u} [CategoryTheory.Category.{v} C] (S : Subcategory C)
 
 /-- The objects of the category defined by a subcategory `S`: the objects of `C` in `S`. -/
 @[ext]
@@ -98,13 +100,13 @@ structure Hom (X Y : S.Obj) where
 
 /-- The category defined by a subcategory, with the source, target, composition and identities
 of the ambient category. -/
-instance category : Category.{v} S.Obj where
+instance category : CategoryTheory.Category.{v} S.Obj where
   Hom := Hom
   id X := ⟨𝟙 X.obj, S.id_mem X.property⟩
   comp f g := ⟨f.hom ≫ g.hom, S.comp_mem _ _ f.property g.property⟩
-  id_comp _ := Hom.ext (Category.id_comp _)
-  comp_id _ := Hom.ext (Category.comp_id _)
-  assoc _ _ _ := Hom.ext (Category.assoc _ _ _)
+  id_comp _ := Hom.ext (CategoryTheory.Category.id_comp _)
+  comp_id _ := Hom.ext (CategoryTheory.Category.comp_id _)
+  assoc _ _ _ := Hom.ext (CategoryTheory.Category.assoc _ _ _)
 
 @[ext]
 lemma hom_ext {X Y : S.Obj} {f g : X ⟶ Y} (h : f.hom = g.hom) : f = g :=
@@ -156,7 +158,7 @@ theorem isFull_iff_full_ι : S.IsFull ↔ S.ι.Full := by
 /-- The full subcategory of `C` on the objects satisfying `P`: its arrows are all the arrows of
 `C` between two objects satisfying `P`. -/
 @[simps]
-def ofObjectProperty (P : ObjectProperty C) : Subcategory C where
+def ofObjectProperty (P : CategoryTheory.ObjectProperty C) : Subcategory C where
   obj := P
   hom := fun X Y _ ↦ P X ∧ P Y
   obj_of_hom_left _ _ _ h := h.1
@@ -164,7 +166,7 @@ def ofObjectProperty (P : ObjectProperty C) : Subcategory C where
   id_mem _ h := ⟨h, h⟩
   comp_mem _ _ _ _ _ hf hg := ⟨hf.1, hg.2⟩
 
-lemma isFull_ofObjectProperty (P : ObjectProperty C) : (ofObjectProperty P).IsFull :=
+lemma isFull_ofObjectProperty (P : CategoryTheory.ObjectProperty C) : (ofObjectProperty P).IsFull :=
   fun _ _ _ hX hY ↦ ⟨hX, hY⟩
 
 /-- A subcategory is full if and only if it is the full subcategory on its objects. In
@@ -174,7 +176,7 @@ theorem isFull_iff_eq_ofObjectProperty : S.IsFull ↔ S = ofObjectProperty S.obj
   · intro h
     ext1
     · rfl
-    · exact MorphismProperty.ext _ _ fun X Y f ↦
+    · exact CategoryTheory.MorphismProperty.ext _ _ fun X Y f ↦
         ⟨fun hf ↦ ⟨S.obj_of_hom_left f hf, S.obj_of_hom_right f hf⟩,
           fun hf ↦ h f hf.1 hf.2⟩
   · intro h
@@ -187,16 +189,16 @@ objects, by functors that are the identity on underlying objects and arrows. -/
 def equivFullSubcategory (h : S.IsFull) : S.Obj ≌ S.obj.FullSubcategory where
   functor :=
     { obj X := ⟨X.obj, X.property⟩
-      map f := ObjectProperty.homMk f.hom }
+      map f := CategoryTheory.ObjectProperty.homMk f.hom }
   inverse :=
     { obj X := ⟨X.obj, X.property⟩
       map {X Y} f := ⟨f.hom, h f.hom X.property Y.property⟩ }
-  unitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
-  counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
+  unitIso := CategoryTheory.NatIso.ofComponents (fun _ ↦ CategoryTheory.Iso.refl _)
+  counitIso := CategoryTheory.NatIso.ofComponents (fun _ ↦ CategoryTheory.Iso.refl _)
 
 /-- The arrows of a subcategory, as a morphism property of the full subcategory on its
 objects. -/
-def fullHom : MorphismProperty S.obj.FullSubcategory :=
+def fullHom : CategoryTheory.MorphismProperty S.obj.FullSubcategory :=
   fun _ _ f ↦ S.hom f.hom
 
 instance : S.fullHom.IsMultiplicative where
@@ -207,24 +209,24 @@ instance : S.fullHom.IsMultiplicative where
 of the full subcategory on its objects, by functors that are the identity on underlying objects
 and arrows. -/
 @[simps! functor_obj_obj_obj inverse_obj_obj]
-def equivWideSubcategory : S.Obj ≌ WideSubcategory S.fullHom where
+def equivWideSubcategory : S.Obj ≌ CategoryTheory.WideSubcategory S.fullHom where
   functor :=
     { obj X := ⟨⟨X.obj, X.property⟩⟩
-      map f := ⟨ObjectProperty.homMk f.hom, f.property⟩ }
+      map f := ⟨CategoryTheory.ObjectProperty.homMk f.hom, f.property⟩ }
   inverse :=
     { obj X := ⟨X.obj.obj, X.obj.property⟩
       map f := ⟨f.hom.hom, f.property⟩ }
-  unitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
-  counitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _)
+  unitIso := CategoryTheory.NatIso.ofComponents (fun _ ↦ CategoryTheory.Iso.refl _)
+  counitIso := CategoryTheory.NatIso.ofComponents (fun _ ↦ CategoryTheory.Iso.refl _)
 
 /-- The subcategory of `C` given by a property `P` of objects and a multiplicative morphism
 property `Q` of the full subcategory on `P`: its arrows are the arrows of `C` between objects
 satisfying `P` which satisfy `Q`. -/
-def ofWide (P : ObjectProperty C) (Q : MorphismProperty P.FullSubcategory)
+def ofWide (P : CategoryTheory.ObjectProperty C) (Q : CategoryTheory.MorphismProperty P.FullSubcategory)
     [Q.IsMultiplicative] : Subcategory C where
   obj := P
   hom X Y f := ∃ (hX : P X) (hY : P Y),
-    Q (ObjectProperty.homMk f : (⟨X, hX⟩ : P.FullSubcategory) ⟶ ⟨Y, hY⟩)
+    Q (CategoryTheory.ObjectProperty.homMk f : (⟨X, hX⟩ : P.FullSubcategory) ⟶ ⟨Y, hY⟩)
   obj_of_hom_left _ _ _ h := h.1
   obj_of_hom_right _ _ _ h := h.2.1
   id_mem X hX := ⟨hX, hX, Q.id_mem (⟨X, hX⟩ : P.FullSubcategory)⟩
@@ -234,7 +236,7 @@ def ofWide (P : ObjectProperty C) (Q : MorphismProperty P.FullSubcategory)
     exact ⟨hX, hZ, Q.comp_mem _ _ hf hg⟩
 
 @[simp]
-lemma ofWide_obj (P : ObjectProperty C) (Q : MorphismProperty P.FullSubcategory)
+lemma ofWide_obj (P : CategoryTheory.ObjectProperty C) (Q : CategoryTheory.MorphismProperty P.FullSubcategory)
     [Q.IsMultiplicative] : (ofWide P Q).obj = P := rfl
 
 /-- A subcategory is recovered from its objects and the multiplicative morphism property of its
@@ -242,16 +244,17 @@ arrows on the full subcategory of its objects. -/
 theorem ofWide_fullHom : ofWide S.obj S.fullHom = S := by
   ext1
   · rfl
-  · exact MorphismProperty.ext _ _ fun X Y f ↦
+  · exact CategoryTheory.MorphismProperty.ext _ _ fun X Y f ↦
       ⟨fun ⟨_, _, hf⟩ ↦ hf, fun hf ↦ ⟨S.obj_of_hom_left f hf, S.obj_of_hom_right f hf, hf⟩⟩
 
 /-- A property of objects and a multiplicative morphism property on its full subcategory are
 recovered from the subcategory they define. -/
-theorem fullHom_ofWide (P : ObjectProperty C) (Q : MorphismProperty P.FullSubcategory)
+theorem fullHom_ofWide (P : CategoryTheory.ObjectProperty C) (Q : CategoryTheory.MorphismProperty P.FullSubcategory)
     [Q.IsMultiplicative] : (ofWide P Q).fullHom = Q :=
-  MorphismProperty.ext _ _ fun X Y _ ↦
+  CategoryTheory.MorphismProperty.ext _ _ fun X Y _ ↦
     ⟨fun ⟨_, _, hf⟩ ↦ hf, fun hf ↦ ⟨X.property, Y.property, hf⟩⟩
 
 end Subcategory
 
 end CategoryTheory
+end Stacks

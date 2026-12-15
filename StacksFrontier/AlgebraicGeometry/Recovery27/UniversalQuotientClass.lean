@@ -47,15 +47,17 @@ sections has its class pulled back from a Grassmannian.
 * [Stacks Project, Tag 0FIR](https://stacks.math.columbia.edu/tag/0FIR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry.VectorBundleKZero
+open _root_.CategoryTheory Opposite AlgebraicGeometry.VectorBundleKZero
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
-variable {S T : Scheme.{u}} {k n : ℕ}
+variable {S T : AlgebraicGeometry.Scheme.{u}} {k n : ℕ}
 
 /-- The target of a quotient presentation is finite locally free, at the spelling of finite
 local freeness `K₀(Vect(S))` is built over. -/
@@ -113,7 +115,7 @@ theorem Points.classOf_pullbackPointsMap (f : T ⟶ S) (x : Points S k n) :
 /-- The identification of the values of the Grassmannian functor with isomorphism classes of
 quotient presentations, at the spelling `functor k n` of the functor that
 `schemeRepresentableBy` represents. -/
-def pointsEquiv (S : Scheme.{u}) (k n : ℕ) : (functor.{u} k n).obj (op S) ≃ Points S k n :=
+def pointsEquiv (S : AlgebraicGeometry.Scheme.{u}) (k n : ℕ) : (functor.{u} k n).obj (op S) ≃ Points S k n :=
   (functorData k n).objEquiv S
 
 /-- **Classes along the Grassmannian functor commute with pullback.** For a point `y` of the
@@ -175,3 +177,4 @@ theorem exists_pullbackRingHom_universalClass_eq_classOf (Q : S.Modules)
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

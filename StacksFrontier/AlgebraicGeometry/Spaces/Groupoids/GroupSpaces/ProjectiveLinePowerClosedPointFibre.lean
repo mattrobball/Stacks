@@ -28,18 +28,20 @@ morphism is the proper one of the `Nat.card α`-fold self-product of `ℙ¹_k` o
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- **A morphism out of a finite power of the projective line whose fibres on points are not
 all finite has an infinite fibre over a closed point of the target.**  Let `α` be a finite
@@ -48,18 +50,18 @@ index type, let `Z` be an algebraic space over `Spec k` separated over `Spec k` 
 point of `|Z|` has an infinite fibre. -/
 theorem exists_isClosed_singleton_infinite_fibre_projectiveLinePower
     (α : Type v) [Small.{u} α] [Finite α]
-    {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (g : projectiveLinePower k B hk α ⟶ Z)
-    (hnot : ¬ ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-      {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
-        pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) g x =
+    (hnot : ¬ ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) g x =
           y}.Finite) :
-    ∃ w : points B (Spec (CommRingCat.of k)) hk Z, IsClosed {w} ∧
-      {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
-        pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) g x =
+    ∃ w : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z, IsClosed {w} ∧
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) g x =
           w}.Infinite := by
   let e : projectiveLinePower k B hk α ≅
       yoneda.obj (projectiveSpacePowerSiteObject k B hk (Nat.card α)) :=
@@ -68,10 +70,11 @@ theorem exists_isClosed_singleton_infinite_fibre_projectiveLinePower
   exact exists_isClosed_singleton_infinite_fibre_of_not_forall_finite B k hk
     (projectiveSpacePowerSiteObject k B hk (Nat.card α))
     (isProper_projectiveSpacePowerOver k (Nat.card α))
-    (isAlgebraicSpace_of_iso B (Spec (CommRingCat.of k)) hk e.symm
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _))
+    (isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk e.symm
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _))
     e hZ z hsep g hnot
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

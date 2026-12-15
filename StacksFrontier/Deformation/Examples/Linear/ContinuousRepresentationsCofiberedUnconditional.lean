@@ -36,7 +36,8 @@ identity on the nose.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Deformation.Examples.FiniteProjectiveRepresentation
 
@@ -117,3 +118,4 @@ public theorem isCofiberedInGroupoids_continuousProjection :
   continuousProjection_isCofiberedInGroupoids projection_isCofiberedInGroupoids_general
 
 end Deformation.Examples.FiniteProjectiveRepresentation
+end Stacks

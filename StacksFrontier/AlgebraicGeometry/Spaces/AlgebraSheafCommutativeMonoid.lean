@@ -125,14 +125,16 @@ and a section of a tensor product sheaf is only locally a pure tensor.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open scoped MonObj
 
 universe u
 
 namespace CategoryTheory.IsCommMonObj
+open scoped _root_.CategoryTheory.IsCommMonObj
 
 /-- Commutativity of a monoid object transports along an isomorphism, as the monoid object
 structure itself does by `CategoryTheory.MonObj.ofIso`.
@@ -152,8 +154,9 @@ theorem ofIso {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 end CategoryTheory.IsCommMonObj
 
 namespace AlgebraicGeometry.Space.AlgebraSheaf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The presheaf of `𝒪_F`-modules underlying an algebra sheaf, with its ring presheaf spelled as
@@ -372,7 +375,7 @@ noncomputable def monObj :
 theorem isCommMonObj :
     @IsCommMonObj (Modules.{u, u} B S hS F hF) _ (modulesMonoidalCategory B S hS F hF)
       (modulesBraidedCategory B S hS F hF) A.underlyingModule A.monObj :=
-  @IsCommMonObj.ofIso (Modules.{u, u} B S hS F hF) _ (modulesMonoidalCategory B S hS F hF)
+  @CategoryTheory.IsCommMonObj.ofIso (Modules.{u, u} B S hS F hF) _ (modulesMonoidalCategory B S hS F hF)
     (modulesBraidedCategory B S hS F hF) _ _ A.sheafifyCommMon.mon A.sheafifyCommMon.comm
     (Stacks.SheafOfModules.sheafifyValIso (structureSheaf B S hS F hF).obj
       (structureRingPresheaf_isSheaf B S hS F hF) A.underlyingModule)
@@ -398,3 +401,4 @@ theorem commMon_X :
 end AlgebraicGeometry.Space.AlgebraSheaf
 
 end
+end Stacks

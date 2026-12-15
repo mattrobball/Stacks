@@ -38,6 +38,7 @@ and the resulting stability of ind-Zariski algebras under filtered colimits (Tag
 * [Stacks Project, Tag 096N](https://stacks.math.columbia.edu/tag/096N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
@@ -68,3 +69,4 @@ theorem indZariski_lift_index_universe (A : Type u) (B : Type v) [CommRing A] [C
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

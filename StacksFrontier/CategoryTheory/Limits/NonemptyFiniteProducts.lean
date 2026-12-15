@@ -22,7 +22,8 @@ category `C` with binary products has such products.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' v u
 
@@ -61,3 +62,4 @@ instance FormalCoproduct.instHasProductsOfShape (ι : Type w') [Finite ι] [Inha
   hasProductsOfShape_of_finite_of_elem _ ι default
 
 end CategoryTheory.Limits
+end Stacks

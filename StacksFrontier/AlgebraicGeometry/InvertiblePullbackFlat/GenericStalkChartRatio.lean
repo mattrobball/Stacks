@@ -66,25 +66,27 @@ neither of which [Stacks, Tag 0BD7] has.
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 open Stacks.RingedSpace Stacks.SheafOfModules RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y] {x : X}
-  {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y] {x : X}
+  {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U)
   (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U)
   (L : SheafOfModules.{u} (structureRingSheaf X.toRingedSpace))
   (hgen : AlgebraicGeometry.SheafOfModules.IsTrivial
     (f.fiber (genericPoint Y)).presheaf
     (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
       (f.fiber (genericPoint Y)).IsSheaf)
-    ((Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
+    ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (genericPoint Y))).obj L))
   (hL : IsInvertible X.presheaf (structureSheafRing X.toRingedSpace).property L)
   (genU : GeneratorSections X.toRingedSpace L U)
 
@@ -276,3 +278,4 @@ theorem exists_span_eq_top_and_eq_smul_grpGerm_of_isTrivial_genericFiber
 end AlgebraicGeometry
 
 end
+end Stacks

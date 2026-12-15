@@ -169,8 +169,8 @@ into sheaves. -/
 public noncomputable def sheafifiedYonedaIsoUliftYoneda
     {C : Type (u + 1)} [Category.{u} C] (J : GrothendieckTopology C)
     [J.Subcanonical] [HasWeakSheafify J (Type (u + 1))] (U : C) :
-    (Sheaf.sheafifiedYoneda J).obj U ≅ J.uliftYoneda.{u + 1}.obj U :=
-  (Sheaf.uliftYonedaIsoSheafifiedYoneda J).app U |>.symm
+    (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ≅ J.uliftYoneda.{u + 1}.obj U :=
+  (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda J).app U |>.symm
 
 /-- Pulling the sheaf represented by `A` back along a morphism of a subcanonical site gives the
 sheaf represented by the base change of `A`. -/
@@ -358,13 +358,13 @@ public noncomputable def localTransitionIso : A₁.left ⨯ V₂ ≅ V₁ ⨯ A�
 representing object with the same section. -/
 public lemma localTransition_cocycle :
     prod.map (localTransition e₁ e₂) (𝟙 V₃) ≫
-      prodMapLastTwo (localTransition e₂ e₃) =
-        prodMapFirstThird (localTransition e₁ e₃) := by
+      CategoryTheory.Limits.prodMapLastTwo (localTransition e₂ e₃) =
+        CategoryTheory.Limits.prodMapFirstThird (localTransition e₁ e₃) := by
   apply prod.hom_ext
-  · apply prod.hom_ext <;> simp [prodMapLastTwo, prodMapFirstThird]
+  · apply prod.hom_ext <;> simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
   · apply localSection_hom_ext e₃
-    · simp [prodMapLastTwo, prodMapFirstThird]
-    · simp only [prodMapLastTwo, prodMapFirstThird, Category.assoc, prod.associator_inv,
+    · simp [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird]
+    · simp only [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, Category.assoc, prod.associator_inv,
         prod.associator_hom, prod.braiding_hom, prod.lift_snd_assoc, prod.lift_fst_assoc,
         prod.lift_snd, prod.lift_fst, prod.map_snd_assoc, prod.map_fst_assoc]
       simp only [op_comp, Functor.map_comp, types_comp_apply, localTransition_section_apply]
@@ -436,8 +436,8 @@ public lemma tripleComparison_last
     {A B C' B' C'' : C} (g : B ⨯ C' ⟶ B' ⨯ C'')
     (h : H.obj B ⨯ H.obj C' ⟶ H.obj B' ⨯ H.obj C'')
     (hh : prodComparison H B C' ≫ h = H.map g ≫ prodComparison H B' C'') :
-    tripleComparison H A B C' ≫ prodMapLastTwo h =
-      H.map (prodMapLastTwo g) ≫ tripleComparison H A B' C'' := by
+    tripleComparison H A B C' ≫ CategoryTheory.Limits.prodMapLastTwo h =
+      H.map (CategoryTheory.Limits.prodMapLastTwo g) ≫ tripleComparison H A B' C'' := by
   have hp : tripleComparison H A B C' ≫ prod.lift (prod.fst ≫ prod.snd) prod.snd =
       H.map (prod.lift (prod.fst ≫ prod.snd) prod.snd) ≫ prodComparison H B C' := by
     apply prod.hom_ext <;>
@@ -446,10 +446,10 @@ public lemma tripleComparison_last
         ← H.map_comp, prod.lift_fst, prod.lift_snd]
   apply prod.hom_ext
   · apply prod.hom_ext
-    · simp only [prodMapLastTwo, tripleComparison, Category.assoc, prod.associator_hom,
+    · simp only [CategoryTheory.Limits.prodMapLastTwo, tripleComparison, Category.assoc, prod.associator_hom,
         prod.associator_inv, prod.map_fst_assoc, prod.lift_fst_assoc, prod.lift_fst,
         prodComparison_fst_assoc, prodComparison_fst, ← H.map_comp, prod.map_fst, Category.comp_id]
-    · simp only [prodMapLastTwo, Category.assoc, prod.associator_inv,
+    · simp only [CategoryTheory.Limits.prodMapLastTwo, Category.assoc, prod.associator_inv,
         prod.lift_fst_assoc, prod.lift_snd, prod.map_snd_assoc, prod.associator_hom,
         prod.lift_snd_assoc]
       rw [← Category.assoc, hp]
@@ -457,7 +457,7 @@ public lemma tripleComparison_last
       simp only [tripleComparison, Category.assoc, prod.map_fst_assoc, prod.map_snd_assoc,
         prodComparison_fst_assoc, prodComparison_snd, ← H.map_comp, prod.lift_fst_assoc,
         prod.lift_snd_assoc, prod.lift_snd]
-  · simp only [prodMapLastTwo, Category.assoc, prod.associator_inv,
+  · simp only [CategoryTheory.Limits.prodMapLastTwo, Category.assoc, prod.associator_inv,
       prod.lift_snd, prod.map_snd_assoc, prod.associator_hom, prod.lift_snd_assoc]
     rw [← Category.assoc, hp]
     simp only [Category.assoc, reassoc_of% hh, prodComparison_snd]
@@ -477,9 +477,9 @@ public lemma tripleComparison_firstThird
     {A B C' A' C'' : C} (g : A ⨯ C' ⟶ A' ⨯ C'')
     (h : H.obj A ⨯ H.obj C' ⟶ H.obj A' ⨯ H.obj C'')
     (hh : prodComparison H A C' ≫ h = H.map g ≫ prodComparison H A' C'') :
-    tripleComparison H A B C' ≫ prodMapFirstThird h =
-      H.map (prodMapFirstThird g) ≫ tripleComparison H A' B C'' := by
-  simp only [prodMapFirstThird, prodMapLastTwo, Category.assoc]
+    tripleComparison H A B C' ≫ CategoryTheory.Limits.prodMapFirstThird h =
+      H.map (CategoryTheory.Limits.prodMapFirstThird g) ≫ tripleComparison H A' B C'' := by
+  simp only [CategoryTheory.Limits.prodMapFirstThird, CategoryTheory.Limits.prodMapLastTwo, Category.assoc]
   rw [reassoc_of% tripleComparison_last H (prod.braiding B C').hom
     (prod.braiding (H.obj B) (H.obj C')).hom
     (map_braiding_hom_comp_prodComparison H).symm]
@@ -509,11 +509,11 @@ public lemma prodComparison_mapProductIso {A B A' B' : C} (e : A ⨯ B ≅ A' �
 public lemma mapProductIso_cocycle {I : Type*} (V Y : I → C)
     (t : ∀ i j, Y i ⨯ V j ≅ V i ⨯ Y j)
     (ht : ∀ i j k, prod.map (t i j).hom (𝟙 (V k)) ≫
-      prodMapLastTwo (t j k).hom = prodMapFirstThird (t i k).hom)
+      CategoryTheory.Limits.prodMapLastTwo (t j k).hom = CategoryTheory.Limits.prodMapFirstThird (t i k).hom)
     (i j k : I) :
     prod.map (mapProductIso H (t i j)).hom (𝟙 (H.obj (V k))) ≫
-      prodMapLastTwo (mapProductIso H (t j k)).hom =
-        prodMapFirstThird (mapProductIso H (t i k)).hom := by
+      CategoryTheory.Limits.prodMapLastTwo (mapProductIso H (t j k)).hom =
+        CategoryTheory.Limits.prodMapFirstThird (mapProductIso H (t i k)).hom := by
   have : IsIso (tripleComparison H (Y i) (V j) (V k)) := by
     dsimp [tripleComparison]
     infer_instance
@@ -542,11 +542,11 @@ public noncomputable def changeComponentTransition (i j : I) : Y' i ⨯ V j ≅ 
 cocyclic. -/
 public lemma changeComponentTransition_cocycle
     (ht : ∀ i j k, prod.map (t i j).hom (𝟙 (V k)) ≫
-      prodMapLastTwo (t j k).hom = prodMapFirstThird (t i k).hom)
+      CategoryTheory.Limits.prodMapLastTwo (t j k).hom = CategoryTheory.Limits.prodMapFirstThird (t i k).hom)
     (i j k : I) :
     prod.map (changeComponentTransition V Y Y' c t i j).hom (𝟙 (V k)) ≫
-      prodMapLastTwo (changeComponentTransition V Y Y' c t j k).hom =
-        prodMapFirstThird (changeComponentTransition V Y Y' c t i k).hom := by
+      CategoryTheory.Limits.prodMapLastTwo (changeComponentTransition V Y Y' c t j k).hom =
+        CategoryTheory.Limits.prodMapFirstThird (changeComponentTransition V Y Y' c t i k).hom := by
   have hc : prod.map (prod.map (𝟙 (V i)) (c j).inv) (𝟙 (V k)) ≫
       prod.lift (prod.fst ≫ prod.snd ≫ (c j).hom) prod.snd =
         prod.lift (prod.fst ≫ prod.snd) prod.snd := by
@@ -558,7 +558,7 @@ public lemma changeComponentTransition_cocycle
   have h := congrArg (fun g ↦ prod.map (prod.map (c i).hom (𝟙 (V j))) (𝟙 (V k)) ≫
     g ≫ prod.map (𝟙 (V i ⨯ V j)) (c k).inv) (ht i j k)
   convert h using 1 <;>
-    simp [changeComponentTransition, prodMapLastTwo, prodMapFirstThird,
+    simp [changeComponentTransition, CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird,
       prod.map_comp_id, prod.map_id_comp, prod.comp_lift, Category.assoc,
       reassoc_of% hc, reassoc_of% hc', -prod.map_map, -prod.map_map_assoc]
 
@@ -576,14 +576,14 @@ public noncomputable def componentTotalIso {S W : Scheme.{u}} {g : W ⟶ S} {Y :
 morphism. -/
 public lemma componentTotalIso_structure {S W : Scheme.{u}} {g : W ⟶ S} {Y : Over S}
     (p : Y ⟶ Over.mk g) :
-    (componentTotalIso p).hom ≫ p = structureMap g (Over.mk p.left) := by
+    (componentTotalIso p).hom ≫ p = AlgebraicGeometry.structureMap g (Over.mk p.left) := by
   ext
   simp [componentTotalIso]
 
 /-- The inverse form of `Stacks.EtaleCohomology.componentTotalIso_structure`. -/
 public lemma componentTotalIso_inv_structure {S W : Scheme.{u}} {g : W ⟶ S} {Y : Over S}
     (p : Y ⟶ Over.mk g) :
-    (componentTotalIso p).inv ≫ structureMap g (Over.mk p.left) = p := by
+    (componentTotalIso p).inv ≫ AlgebraicGeometry.structureMap g (Over.mk p.left) = p := by
   rw [← componentTotalIso_structure p, Iso.inv_hom_id_assoc]
 
 /-- **A descent datum from transitions.** A family of schemes `Y i` over `S` with morphisms to
@@ -596,8 +596,8 @@ public noncomputable def descentDataOfTransitions
     (t : ∀ i j, Y i ⨯ Over.mk (f j) ≅ Over.mk (f i) ⨯ Y j)
     (hp : ∀ i j, (t i j).hom ≫ prod.map (𝟙 _) (p j) = prod.map (p i) (𝟙 _))
     (ht : ∀ i j k, prod.map (t i j).hom (𝟙 (Over.mk (f k))) ≫
-      prodMapLastTwo (t j k).hom = prodMapFirstThird (t i k).hom) :
-    DescentData (fun i ↦ f i) where
+      CategoryTheory.Limits.prodMapLastTwo (t j k).hom = CategoryTheory.Limits.prodMapFirstThird (t i k).hom) :
+    AlgebraicGeometry.DescentData (fun i ↦ f i) where
   obj i := Over.mk (p i).left
   gluing i j := Over.isoMk
     (changeComponentTransition (fun i ↦ Over.mk (f i)) Y _
@@ -668,17 +668,17 @@ public noncomputable def sheafIsoOfCompatibleLocalIsos
 
 /-- **A scheme finite étale over `X` is an object of the small étale site of `X`.** -/
 public theorem exists_smallSiteObject_of_finiteEtale
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (U : Over X.obj)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (U : Over X.obj)
     (hfinite : IsFinite U.hom) (hetale : Etale U.hom) :
-    ∃ V : SmallEtale B X.obj X.property,
+    ∃ V : AlgebraicGeometry.SmallEtale B X.obj X.property,
       IsFinite (B.inclusion.map V.obj.hom) ∧
         Nonempty (Over.mk (B.inclusion.map V.obj.hom) ≅ U) := by
-  let Y : FiniteEtaleOver X.obj := MorphismProperty.Over.mk ⊤ U.hom ⟨hfinite, hetale⟩
-  refine ⟨smallEtaleOfFiniteEtale (B := B) Y, ?_, ?_⟩
-  · rw [smallEtaleOfFiniteEtale_hom]
+  let Y : AlgebraicGeometry.FiniteEtaleOver X.obj := MorphismProperty.Over.mk ⊤ U.hom ⟨hfinite, hetale⟩
+  refine ⟨AlgebraicGeometry.smallEtaleOfFiniteEtale (B := B) Y, ?_, ?_⟩
+  · rw [AlgebraicGeometry.smallEtaleOfFiniteEtale_hom]
     exact hfinite
   · refine ⟨Over.isoMk (Iso.refl U.left) ?_⟩
-    rw [smallEtaleOfFiniteEtale_hom]
+    rw [AlgebraicGeometry.smallEtaleOfFiniteEtale_hom]
     change 𝟙 U.left ≫ U.hom = U.hom
     simp
 
@@ -691,15 +691,15 @@ public theorem exists_finiteEtale_of_descentData
     {S : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}}
     (f : ∀ i, X i ⟶ S)
     (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
-    (D : DescentData f)
+    (D : AlgebraicGeometry.DescentData f)
     (hfinite : ∀ i, IsFinite (D.obj i).hom)
     (hetale : ∀ i, Etale (D.obj i).hom) :
     ∃ U : Over S,
-      Nonempty ((canonicalFamilyDescentFunctor f).functor.obj U ≅ D) ∧
+      Nonempty ((AlgebraicGeometry.canonicalFamilyDescentFunctor f).functor.obj U ≅ D) ∧
         IsFinite U.hom ∧ Etale U.hom := by
   classical
   have heffective : D.IsFamilyEffective :=
-    DescentData.isFamilyEffective_of_isAffineHom_of_anyIndex f hfpqc D (fun i ↦ by
+    AlgebraicGeometry.DescentData.isFamilyEffective_of_isAffineHom_of_anyIndex f hfpqc D (fun i ↦ by
       have := hfinite i
       infer_instance)
   obtain ⟨U, ⟨e⟩⟩ := heffective
@@ -715,7 +715,7 @@ public theorem exists_finiteEtale_of_descentData
     have : IsIso (e.hom.hom j).left :=
       (Over.forget (X j)).map_isIso (e.hom.hom j)
     change P ((Over.pullback (f j)).obj U).hom
-    rw [← (canonicalFamilyDescentFunctor f).obj U j, ← Over.w (e.hom.hom j)]
+    rw [← (AlgebraicGeometry.canonicalFamilyDescentFunctor f).obj U j, ← Over.w (e.hom.hom j)]
     exact P.comp_mem _ _ (P.of_isIso _) (hD j)
   refine ⟨U, ⟨e⟩, ?_, ?_⟩
   · have : MorphismProperty.IsLocalAtTarget
@@ -729,15 +729,15 @@ has a terminal object, namely `X` itself, which the embedding carries to the ter
 `Over X`, and it preserves pullbacks because `AlgebraicGeometry.SmallEtale.toScheme` does and
 `Over.forget X` reflects them. -/
 public theorem smallEtaleToOver_preservesBinaryProducts
-    (B : BigEtaleSite.{u}) (X : B.Scheme) :
-    PreservesLimitsOfShape (Discrete WalkingPair) (smallEtaleToOver B X) := by
-  let H := smallEtaleToOver B X
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) :
+    PreservesLimitsOfShape (Discrete WalkingPair) (AlgebraicGeometry.smallEtaleToOver B X) := by
+  let H := AlgebraicGeometry.smallEtaleToOver B X
   have : PreservesLimitsOfShape WalkingCospan (H ⋙ Over.forget X.obj) := by
-    change PreservesLimitsOfShape WalkingCospan (SmallEtale.toScheme B X.obj X.property)
+    change PreservesLimitsOfShape WalkingCospan (AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property)
     infer_instance
   have : PreservesLimitsOfShape WalkingCospan H :=
     preservesLimitsOfShape_of_reflects_of_preserves H (Over.forget X.obj)
-  have : PreservesLimit (Functor.empty.{0} (SmallEtale B X.obj X.property)) H :=
+  have : PreservesLimit (Functor.empty.{0} (AlgebraicGeometry.SmallEtale B X.obj X.property)) H :=
     preservesTerminal_of_iso H <| H.mapIso (terminalIsTerminal.uniqueUpToIso
       (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property)) ≪≫
       (Over.mkIdTerminal (X := X.obj)).uniqueUpToIso terminalIsTerminal
@@ -750,12 +750,12 @@ public theorem smallEtaleToOver_preservesBinaryProducts
 factor.** Its structure morphism is, after the product-preserving embedding into schemes over
 `X`, the base change of the structure morphism of the finite factor. -/
 public theorem isFinite_etale_left_map_prodFst
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (W U : SmallEtale B X.obj X.property)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (W U : AlgebraicGeometry.SmallEtale B X.obj X.property)
     (hU : IsFinite (B.inclusion.map U.obj.hom)) :
-    IsFinite ((smallEtaleToOver B X).map (prod.fst : W ⨯ U ⟶ W)).left ∧
-      Etale ((smallEtaleToOver B X).map (prod.fst : W ⨯ U ⟶ W)).left := by
+    IsFinite ((AlgebraicGeometry.smallEtaleToOver B X).map (prod.fst : W ⨯ U ⟶ W)).left ∧
+      Etale ((AlgebraicGeometry.smallEtaleToOver B X).map (prod.fst : W ⨯ U ⟶ W)).left := by
   have hH := smallEtaleToOver_preservesBinaryProducts B X
-  let H := smallEtaleToOver B X
+  let H := AlgebraicGeometry.smallEtaleToOver B X
   have hcmp : IsIso (prodComparison H W U) := inferInstance
   have hfac : (H.map (prod.fst : W ⨯ U ⟶ W)).left =
       ((prodComparison H W U).left ≫
@@ -786,20 +786,20 @@ sheaf on `E` is represented over `X` by a disjoint union of `E` copies of `X`
 (`Stacks.EtaleCohomology.exists_finiteEtaleRepresentable_constantSheaf`), and the restriction of
 a representable sheaf to a slice is represented by the product with the slicing object. -/
 public theorem exists_sliceRepresentatives_of_isFiniteLocallyConstant
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    (hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B X.obj X.property) F) :
-    ∃ (I : Type (u + 1)) (V : I → SmallEtale B X.obj X.property)
-      (f : ∀ i, V i ⟶ SmallEtale.final B X.obj X.property),
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    (hF : Stacks.ConstantSheaf.IsFiniteLocallyConstant (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) :
+    ∃ (I : Type (u + 1)) (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
+      (f : ∀ i, V i ⟶ AlgebraicGeometry.SmallEtale.final B X.obj X.property),
       Sieve.ofArrows V f ∈
-          SmallEtale.topology B X.obj X.property (SmallEtale.final B X.obj X.property) ∧
+          AlgebraicGeometry.SmallEtale.topology B X.obj X.property (AlgebraicGeometry.SmallEtale.final B X.obj X.property) ∧
         ∀ i, ∃ A : Over (V i),
-          IsFinite ((smallEtaleToOver B X).map A.hom).left ∧
-            Etale ((smallEtaleToOver B X).map A.hom).left ∧
+          IsFinite ((AlgebraicGeometry.smallEtaleToOver B X).map A.hom).left ∧
+            Etale ((AlgebraicGeometry.smallEtaleToOver B X).map A.hom).left ∧
             Nonempty (F.over (V i) ≅
-              ((SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj A) := by
-  set J := SmallEtale.topology B X.obj X.property with hJ
-  obtain ⟨I, V, f, hf, hlocal⟩ := hF.exists_finite_cover (SmallEtale.final B X.obj X.property)
+              ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj A) := by
+  set J := AlgebraicGeometry.SmallEtale.topology B X.obj X.property with hJ
+  obtain ⟨I, V, f, hf, hlocal⟩ := hF.exists_finite_cover (AlgebraicGeometry.SmallEtale.final B X.obj X.property)
   refine ⟨I, V, f, hf, fun i ↦ ?_⟩
   obtain ⟨E, hE, ⟨e⟩⟩ := hlocal i
   have : Finite E := hE
@@ -808,7 +808,7 @@ public theorem exists_sliceRepresentatives_of_isFiniteLocallyConstant
   exact ⟨Over.mk (prod.fst : V i ⨯ U ⟶ V i), hfin, het,
     ⟨e.symm ≪≫
       ((Stacks.ConstantSheaf.overPullbackConstantSheafIsoType.{u + 1} J
-        (SmallEtale.finalIsTerminal B X.obj X.property) (V i)).app E).symm ≪≫
+        (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) (V i)).app E).symm ≪≫
       (J.overPullback (Type (u + 1)) (V i)).mapIso
         (eU ≪≫ sheafifiedYonedaIsoUliftYoneda J U) ≪≫
       overUliftYonedaIso J (V i) U⟩⟩
@@ -817,15 +817,15 @@ public theorem exists_sliceRepresentatives_of_isFiniteLocallyConstant
 
 /-- A family whose sieve covers the final object of the small étale site covers the topos. -/
 private theorem coversTop_of_ofArrows_mem_final
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
-    {I : Type (u + 1)} (V : I → SmallEtale B X.obj X.property)
-    (f : ∀ i, V i ⟶ SmallEtale.final B X.obj X.property)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (f : ∀ i, V i ⟶ AlgebraicGeometry.SmallEtale.final B X.obj X.property)
     (hf : Sieve.ofArrows V f ∈
-      SmallEtale.topology B X.obj X.property (SmallEtale.final B X.obj X.property)) :
-    (SmallEtale.topology B X.obj X.property).CoversTop V := by
-  refine ((SmallEtale.topology B X.obj X.property).coversTop_iff_of_isTerminal _
-    (SmallEtale.finalIsTerminal B X.obj X.property) V).mpr ?_
-  refine (SmallEtale.topology B X.obj X.property).superset_covering ?_ hf
+      AlgebraicGeometry.SmallEtale.topology B X.obj X.property (AlgebraicGeometry.SmallEtale.final B X.obj X.property)) :
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property).CoversTop V := by
+  refine ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).coversTop_iff_of_isTerminal _
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) V).mpr ?_
+  refine (AlgebraicGeometry.SmallEtale.topology B X.obj X.property).superset_covering ?_ hf
   intro Z g hg
   obtain ⟨i, k, _⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
   exact ⟨i, ⟨k⟩⟩
@@ -834,14 +834,14 @@ private theorem coversTop_of_ofArrows_mem_final
 an étale covering of schemes, étale coverings are fppf coverings and fppf coverings are fpqc
 coverings. -/
 public theorem smallEtale_cover_isFpqc
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
-    {I : Type (u + 1)} (V : I → SmallEtale B X.obj X.property)
-    (f : ∀ i, V i ⟶ SmallEtale.final B X.obj X.property)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (f : ∀ i, V i ⟶ AlgebraicGeometry.SmallEtale.final B X.obj X.property)
     (hf : Sieve.ofArrows V f ∈
-      SmallEtale.topology B X.obj X.property (SmallEtale.final B X.obj X.property)) :
-    Presieve.ofArrows (fun i ↦ (SmallEtale.toScheme B X.obj X.property).obj (V i))
+      AlgebraicGeometry.SmallEtale.topology B X.obj X.property (AlgebraicGeometry.SmallEtale.final B X.obj X.property)) :
+    Presieve.ofArrows (fun i ↦ (AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj (V i))
       (fun i ↦ B.inclusion.map (V i).obj.hom) ∈ Scheme.fpqcPrecoverage X.obj := by
-  exact SmallEtale.presieve₀_mem_fpqcPrecoverage_coveringHypercover B X.obj X.property V
+  exact AlgebraicGeometry.SmallEtale.presieve₀_mem_fpqcPrecoverage_coveringHypercover B X.obj X.property V
     (coversTop_of_ofArrows_mem_final B X V f hf)
 
 /-- **The descent datum of a family of local representatives.** The transitions of
@@ -849,15 +849,15 @@ public theorem smallEtale_cover_isFpqc
 product-preserving embedding of the small étale site, are the gluing isomorphisms of a descent
 datum relative to the covering family. -/
 public noncomputable def localRepresentativesDescentData
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    {I : Type (u + 1)} (V : I → SmallEtale B X.obj X.property)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
     (A : ∀ i, Over (V i))
     (e : ∀ i, F.over (V i) ≅
-      ((SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i)) :
-    DescentData (fun i ↦ B.inclusion.map (V i).obj.hom) := by
+      ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i)) :
+    AlgebraicGeometry.DescentData (fun i ↦ B.inclusion.map (V i).obj.hom) := by
   have hH := smallEtaleToOver_preservesBinaryProducts B X
-  let H := smallEtaleToOver B X
+  let H := AlgebraicGeometry.smallEtaleToOver B X
   refine descentDataOfTransitions (fun i ↦ (H.obj (V i)).left)
     (fun i ↦ (H.obj (V i)).hom)
     (fun i ↦ H.obj (A i).left) (fun i ↦ H.map (A i).hom)
@@ -884,7 +884,7 @@ public noncomputable def localRepresentativesDescentData
 section Chart
 
 variable {S : Scheme.{u}} {I : Type v} {V : I → Scheme.{u}} {f : ∀ i, V i ⟶ S}
-  {D : DescentData f}
+  {D : AlgebraicGeometry.DescentData f}
 
 /-- The projection of a component of a descent datum onto the base of a chart, read as a
 morphism of schemes over `S`. -/
@@ -917,7 +917,7 @@ public lemma chartProj_gluing (C : D.Chart) (i j : I) :
           ((Over.map (f j)).obj (D.obj j))).hom ≫
         pullback.snd (f i) ((D.obj j).hom ≫ f j) ≫ C.proj j =
       pullback.fst ((D.obj i).hom ≫ f i) (f j) ≫ C.proj i := by
-    simpa only [DescentData.gluingPullbackIso, Iso.trans_hom, Iso.symm_hom,
+    simpa only [AlgebraicGeometry.DescentData.gluingPullbackIso, Iso.trans_hom, Iso.symm_hom,
       Functor.mapIso_hom, Over.forget_map, Category.assoc] using C.compat i j
   have h2 := congrArg (fun k ↦ (Over.prodLeftIsoPullback
     ((Over.map (f i)).obj (D.obj i)) (Over.mk (f j))).hom ≫ k) h
@@ -936,7 +936,7 @@ public lemma chartProj_transitions
     (t : ∀ i j, Y i ⨯ Over.mk (f j) ≅ Over.mk (f i) ⨯ Y j)
     (hp : ∀ i j, (t i j).hom ≫ prod.map (𝟙 _) (p j) = prod.map (p i) (𝟙 _))
     (ht : ∀ i j k, prod.map (t i j).hom (𝟙 (Over.mk (f k))) ≫
-      prodMapLastTwo (t j k).hom = prodMapFirstThird (t i k).hom)
+      CategoryTheory.Limits.prodMapLastTwo (t j k).hom = CategoryTheory.Limits.prodMapFirstThird (t i k).hom)
     (C : (descentDataOfTransitions V f Y p t hp ht).Chart) (i j : I) :
     (t i j).hom ≫ prod.snd ≫ (componentTotalIso (p j)).inv ≫ chartProj C j =
       prod.fst ≫ (componentTotalIso (p i)).inv ≫ chartProj C i := by
@@ -967,29 +967,29 @@ attribute [local implicit_reducible] descentDataOfTransitions localRepresentativ
 
 section LocalProjection
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme)
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-  {I : Type (u + 1)} (V : I → SmallEtale B X.obj X.property) (A : ∀ i, Over (V i))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+  {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property) (A : ∀ i, Over (V i))
   (e : ∀ i, F.over (V i) ≅
-    ((SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i))
+    ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i))
 
 /-- The projection of a local representative onto the descended object, read in schemes over
 `X`. -/
 public noncomputable def localRepresentativeProjection
     (C : (localRepresentativesDescentData B X F V A e).Chart) (i : I) :
-    (smallEtaleToOver B X).obj (A i).left ⟶ C.base :=
-  (componentTotalIso ((smallEtaleToOver B X).map (A i).hom)).inv ≫ chartProj C i
+    (AlgebraicGeometry.smallEtaleToOver B X).obj (A i).left ⟶ C.base :=
+  (componentTotalIso ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)).inv ≫ chartProj C i
 
 /-- **The projections of the local representatives are compatible with the transitions.** -/
 public lemma localRepresentativeProjection_transition
     (C : (localRepresentativesDescentData B X F V A e).Chart) (i j : I) :
-    (smallEtaleToOver B X).map (localTransition (e i) (e j)) ≫
-        (smallEtaleToOver B X).map prod.snd ≫
+    (AlgebraicGeometry.smallEtaleToOver B X).map (localTransition (e i) (e j)) ≫
+        (AlgebraicGeometry.smallEtaleToOver B X).map prod.snd ≫
           localRepresentativeProjection B X F V A e C j =
-      (smallEtaleToOver B X).map prod.fst ≫
+      (AlgebraicGeometry.smallEtaleToOver B X).map prod.fst ≫
         localRepresentativeProjection B X F V A e C i := by
   have hH := smallEtaleToOver_preservesBinaryProducts B X
-  set H := smallEtaleToOver B X with hHdef
+  set H := AlgebraicGeometry.smallEtaleToOver B X with hHdef
   have hp : ∀ i j, (mapProductIso H (localTransitionIso (e i) (e j))).hom ≫
       prod.map (𝟙 (H.obj (V i))) (H.map (A j).hom) =
         prod.map (H.map (A i).hom) (𝟙 (H.obj (V j))) := by
@@ -1051,13 +1051,13 @@ section of `F` from the same object of the site, the two morphisms they give to 
 object agree. -/
 public lemma localRepresentativeProjection_lift
     (C : (localRepresentativesDescentData B X F V A e).Chart)
-    {Z : SmallEtale B X.obj X.property} (i j : I)
+    {Z : AlgebraicGeometry.SmallEtale B X.obj X.property} (i j : I)
     (g₁ : Z ⟶ V i) (g₂ : Z ⟶ V j) (s : F.obj.obj (Opposite.op Z)) :
-    (smallEtaleToOver B X).map (localLift (e i) g₁ s) ≫
+    (AlgebraicGeometry.smallEtaleToOver B X).map (localLift (e i) g₁ s) ≫
         localRepresentativeProjection B X F V A e C i =
-      (smallEtaleToOver B X).map (localLift (e j) g₂ s) ≫
+      (AlgebraicGeometry.smallEtaleToOver B X).map (localLift (e j) g₂ s) ≫
         localRepresentativeProjection B X F V A e C j := by
-  set H := smallEtaleToOver B X with hHdef
+  set H := AlgebraicGeometry.smallEtaleToOver B X with hHdef
   have h : H.map (prod.lift (localLift (e i) g₁ s) g₂) ≫
         H.map (localTransition (e i) (e j)) ≫ H.map prod.snd ≫
           localRepresentativeProjection B X F V A e C j =
@@ -1079,21 +1079,21 @@ end LocalProjection
 /-! ### The representing object and the isomorphism of sheaves -/
 
 /-- The embedding of the small étale site into schemes over `X` is fully faithful. -/
-public noncomputable def smallEtaleToOverFullyFaithful (B : BigEtaleSite.{u}) (X : B.Scheme) :
-    (smallEtaleToOver B X).FullyFaithful :=
-  ((BigEtaleOver.IsEtaleOver B X.obj X.property).fullyFaithfulι).comp
+public noncomputable def smallEtaleToOverFullyFaithful (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) :
+    (AlgebraicGeometry.smallEtaleToOver B X).FullyFaithful :=
+  ((AlgebraicGeometry.BigEtaleOver.IsEtaleOver B X.obj X.property).fullyFaithfulι).comp
     (Functor.FullyFaithful.over (B.obj X.obj X.property) B.inclusion
-      (schemeSizeBelow B.cutoff).fullyFaithfulι)
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff).fullyFaithfulι)
 
 section FinalIso
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme)
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-  {I : Type (u + 1)} (V : I → SmallEtale B X.obj X.property) (A : ∀ i, Over (V i))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+  {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property) (A : ∀ i, Over (V i))
   (e : ∀ i, F.over (V i) ≅
-    ((SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i))
+    ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i))
   (C : (localRepresentativesDescentData B X F V A e).Chart)
-  (W : SmallEtale B X.obj X.property) (w : (smallEtaleToOver B X).obj W ≅ C.base)
+  (W : AlgebraicGeometry.SmallEtale B X.obj X.property) (w : (AlgebraicGeometry.smallEtaleToOver B X).obj W ≅ C.base)
 
 /-- The morphism of the small étale site from a local representative to the representing
 object: the projection onto the base of the chart, read through the full embedding into schemes
@@ -1105,7 +1105,7 @@ public noncomputable def representingHomOfChart (i : I) : (A i).left ⟶ W :=
 /-- `Stacks.EtaleCohomology.representingHomOfChart` is the projection onto the representing
 object. -/
 public lemma map_representingHomOfChart (i : I) :
-    (smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i) =
+    (AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i) =
       localRepresentativeProjection B X F V A e C i ≫ w.inv :=
   (smallEtaleToOverFullyFaithful B X).map_preimage _
 
@@ -1113,9 +1113,9 @@ public lemma map_representingHomOfChart (i : I) :
 public theorem isIso_lift_representingHomOfChart (i : I) :
     IsIso (prod.lift (A i).hom (representingHomOfChart B X F V A e C W w i)) := by
   have hH := smallEtaleToOver_preservesBinaryProducts B X
-  have hpb : IsPullback (((smallEtaleToOver B X).map (A i).hom).left)
-      (C.proj i ≫ w.inv.left) (((smallEtaleToOver B X).obj (V i)).hom)
-      (((smallEtaleToOver B X).obj W).hom) :=
+  have hpb : IsPullback (((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom).left)
+      (C.proj i ≫ w.inv.left) (((AlgebraicGeometry.smallEtaleToOver B X).obj (V i)).hom)
+      (((AlgebraicGeometry.smallEtaleToOver B X).obj W).hom) :=
     (C.isPullback i).flip.of_iso (Iso.refl _) (Iso.refl _)
       (((Over.forget X.obj).mapIso w).symm) (Iso.refl _)
       (by simp only [Iso.refl_hom, Category.id_comp]; rfl)
@@ -1126,60 +1126,60 @@ public theorem isIso_lift_representingHomOfChart (i : I) :
           Functor.comp_obj, Over.post_obj, Over.mk_left, Over.forget_obj, Iso.symm_hom,
           Functor.mapIso_inv, Over.forget_map, Over.mk_hom]
         exact (Over.w w.inv).symm)
-  have hcmp : IsIso (prodComparison (smallEtaleToOver B X) (V i) W) := inferInstance
-  have hfst : (prod.lift ((smallEtaleToOver B X).map (A i).hom)
-        ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
-      ((Over.prodLeftIsoPullback ((smallEtaleToOver B X).obj (V i))
-          ((smallEtaleToOver B X).obj W)).hom ≫
-        pullback.fst ((smallEtaleToOver B X).obj (V i)).hom
-          ((smallEtaleToOver B X).obj W).hom) =
-      ((smallEtaleToOver B X).map (A i).hom).left := by
+  have hcmp : IsIso (prodComparison (AlgebraicGeometry.smallEtaleToOver B X) (V i) W) := inferInstance
+  have hfst : (prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+        ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
+      ((Over.prodLeftIsoPullback ((AlgebraicGeometry.smallEtaleToOver B X).obj (V i))
+          ((AlgebraicGeometry.smallEtaleToOver B X).obj W)).hom ≫
+        pullback.fst ((AlgebraicGeometry.smallEtaleToOver B X).obj (V i)).hom
+          ((AlgebraicGeometry.smallEtaleToOver B X).obj W).hom) =
+      ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom).left := by
     rw [Over.prodLeftIsoPullback_hom_fst, ← Over.comp_left, prod.lift_fst]
-  have hsnd : (prod.lift ((smallEtaleToOver B X).map (A i).hom)
-        ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
-      ((Over.prodLeftIsoPullback ((smallEtaleToOver B X).obj (V i))
-          ((smallEtaleToOver B X).obj W)).hom ≫
-        pullback.snd ((smallEtaleToOver B X).obj (V i)).hom
-          ((smallEtaleToOver B X).obj W).hom) =
+  have hsnd : (prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+        ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
+      ((Over.prodLeftIsoPullback ((AlgebraicGeometry.smallEtaleToOver B X).obj (V i))
+          ((AlgebraicGeometry.smallEtaleToOver B X).obj W)).hom ≫
+        pullback.snd ((AlgebraicGeometry.smallEtaleToOver B X).obj (V i)).hom
+          ((AlgebraicGeometry.smallEtaleToOver B X).obj W).hom) =
       C.proj i ≫ w.inv.left := by
     rw [Over.prodLeftIsoPullback_hom_snd, ← Over.comp_left, prod.lift_snd,
       map_representingHomOfChart]
     simp [localRepresentativeProjection, componentTotalIso, chartProj]
-  have hn : (prod.lift ((smallEtaleToOver B X).map (A i).hom)
-        ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
-      (Over.prodLeftIsoPullback ((smallEtaleToOver B X).obj (V i))
-        ((smallEtaleToOver B X).obj W)).hom = hpb.isoPullback.hom := by
+  have hn : (prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+        ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
+      (Over.prodLeftIsoPullback ((AlgebraicGeometry.smallEtaleToOver B X).obj (V i))
+        ((AlgebraicGeometry.smallEtaleToOver B X).obj W)).hom = hpb.isoPullback.hom := by
     refine pullback.hom_ext ?_ ?_
     · rw [Category.assoc, hfst, hpb.isoPullback_hom_fst]
     · rw [Category.assoc, hsnd, hpb.isoPullback_hom_snd]
-  have h1 : IsIso ((prod.lift ((smallEtaleToOver B X).map (A i).hom)
-        ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
-      (Over.prodLeftIsoPullback ((smallEtaleToOver B X).obj (V i))
-        ((smallEtaleToOver B X).obj W)).hom) := by
+  have h1 : IsIso ((prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+        ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left ≫
+      (Over.prodLeftIsoPullback ((AlgebraicGeometry.smallEtaleToOver B X).obj (V i))
+        ((AlgebraicGeometry.smallEtaleToOver B X).obj W)).hom) := by
     rw [hn]; infer_instance
-  have h2 : IsIso (prod.lift ((smallEtaleToOver B X).map (A i).hom)
-      ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left :=
-    IsIso.of_isIso_comp_right _ (Over.prodLeftIsoPullback ((smallEtaleToOver B X).obj (V i))
-      ((smallEtaleToOver B X).obj W)).hom
-  have h3 : IsIso (prod.lift ((smallEtaleToOver B X).map (A i).hom)
-      ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))) :=
-    have h2' : IsIso ((Over.forget X.obj).map (prod.lift ((smallEtaleToOver B X).map (A i).hom)
-        ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i)))) := h2
+  have h2 : IsIso (prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+      ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))).left :=
+    IsIso.of_isIso_comp_right _ (Over.prodLeftIsoPullback ((AlgebraicGeometry.smallEtaleToOver B X).obj (V i))
+      ((AlgebraicGeometry.smallEtaleToOver B X).obj W)).hom
+  have h3 : IsIso (prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+      ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i))) :=
+    have h2' : IsIso ((Over.forget X.obj).map (prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+        ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i)))) := h2
     isIso_of_reflects_iso _ (Over.forget X.obj)
-  have h4 : (smallEtaleToOver B X).map
+  have h4 : (AlgebraicGeometry.smallEtaleToOver B X).map
         (prod.lift (A i).hom (representingHomOfChart B X F V A e C W w i)) ≫
-      prodComparison (smallEtaleToOver B X) (V i) W =
-    prod.lift ((smallEtaleToOver B X).map (A i).hom)
-      ((smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i)) :=
-    prodComparison_lift (smallEtaleToOver B X) (A i).hom
+      prodComparison (AlgebraicGeometry.smallEtaleToOver B X) (V i) W =
+    prod.lift ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom)
+      ((AlgebraicGeometry.smallEtaleToOver B X).map (representingHomOfChart B X F V A e C W w i)) :=
+    prodComparison_lift (AlgebraicGeometry.smallEtaleToOver B X) (A i).hom
       (representingHomOfChart B X F V A e C W w i)
-  have h5 : IsIso ((smallEtaleToOver B X).map
+  have h5 : IsIso ((AlgebraicGeometry.smallEtaleToOver B X).map
       (prod.lift (A i).hom (representingHomOfChart B X F V A e C W w i))) := by
-    have h6 : IsIso ((smallEtaleToOver B X).map
+    have h6 : IsIso ((AlgebraicGeometry.smallEtaleToOver B X).map
         (prod.lift (A i).hom (representingHomOfChart B X F V A e C W w i)) ≫
-          prodComparison (smallEtaleToOver B X) (V i) W) := by
+          prodComparison (AlgebraicGeometry.smallEtaleToOver B X) (V i) W) := by
       rw [h4]; exact h3
-    exact IsIso.of_isIso_comp_right _ (prodComparison (smallEtaleToOver B X) (V i) W)
+    exact IsIso.of_isIso_comp_right _ (prodComparison (AlgebraicGeometry.smallEtaleToOver B X) (V i) W)
   have := h5
   exact (smallEtaleToOverFullyFaithful B X).isIso_of_isIso_map _
 
@@ -1200,10 +1200,10 @@ public lemma representingProdIso_hom_left (i : I) :
 sheaf represented by the representing object. -/
 public noncomputable def localSheafIso (i : I) :
     F.over (V i) ≅
-      ((SmallEtale.topology B X.obj X.property).uliftYoneda.{u + 1}.obj W).over (V i) :=
-  e i ≪≫ ((SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.mapIso
+      ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).uliftYoneda.{u + 1}.obj W).over (V i) :=
+  e i ≪≫ ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.mapIso
       (representingProdIso B X F V A e C W w i) ≪≫
-    (overUliftYonedaIso (SmallEtale.topology B X.obj X.property) (V i) W).symm
+    (overUliftYonedaIso (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (V i) W).symm
 
 /-- **The local isomorphism on sections.** It sends a section to the morphism it determines into
 the local representative, followed by the projection onto the representing object. -/
@@ -1218,14 +1218,14 @@ public lemma localSheafIso_apply (i : I) (Z : Over (V i))
 /-- **The local isomorphisms agree on overlaps.** Both are determined by the section, and a
 morphism to the representing object is determined by the section it pulls back, which is
 `Stacks.EtaleCohomology.localRepresentativeProjection_lift`. -/
-public lemma localSheafIso_compat (Z : SmallEtale B X.obj X.property) (i j : I)
+public lemma localSheafIso_compat (Z : AlgebraicGeometry.SmallEtale B X.obj X.property) (i j : I)
     (a : Z ⟶ V i) (b : Z ⟶ V j) :
     Functor.isoWhiskerLeft (Over.map a).op
-        ((sheafToPresheaf ((SmallEtale.topology B X.obj X.property).over (V i))
+        ((sheafToPresheaf ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i))
             (Type (u + 1))).mapIso
           (localSheafIso B X F V A e C W w i)) =
       Functor.isoWhiskerLeft (Over.map b).op
-        ((sheafToPresheaf ((SmallEtale.topology B X.obj X.property).over (V j))
+        ((sheafToPresheaf ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V j))
             (Type (u + 1))).mapIso
           (localSheafIso B X F V A e C W w j)) := by
   have hFF := smallEtaleToOverFullyFaithful B X
@@ -1248,10 +1248,10 @@ public lemma localSheafIso_compat (Z : SmallEtale B X.obj X.property) (i j : I)
 
 /-- **The sheaf is represented by the descended object.** -/
 public noncomputable def sheafIsoUliftYonedaOfChart
-    (hV : (SmallEtale.topology B X.obj X.property).CoversTop V) :
-    F ≅ (SmallEtale.topology B X.obj X.property).uliftYoneda.{u + 1}.obj W :=
-  sheafIsoOfCompatibleLocalIsos (SmallEtale.topology B X.obj X.property) F _ V hV
-    (fun i ↦ (sheafToPresheaf ((SmallEtale.topology B X.obj X.property).over (V i))
+    (hV : (AlgebraicGeometry.SmallEtale.topology B X.obj X.property).CoversTop V) :
+    F ≅ (AlgebraicGeometry.SmallEtale.topology B X.obj X.property).uliftYoneda.{u + 1}.obj W :=
+  sheafIsoOfCompatibleLocalIsos (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F _ V hV
+    (fun i ↦ (sheafToPresheaf ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i))
       (Type (u + 1))).mapIso (localSheafIso B X F V A e C W w i))
     (fun Z i j a b ↦ localSheafIso_compat B X F V A e C W w Z i j a b)
 
@@ -1261,12 +1261,12 @@ end FinalIso
 
 /-- A covering family of the final object of the small étale site covers the topos. -/
 public theorem coversTop_of_cover_final
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
-    {I : Type (u + 1)} (V : I → SmallEtale B X.obj X.property)
-    (f : ∀ i, V i ⟶ SmallEtale.final B X.obj X.property)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (f : ∀ i, V i ⟶ AlgebraicGeometry.SmallEtale.final B X.obj X.property)
     (hf : Sieve.ofArrows V f ∈
-      SmallEtale.topology B X.obj X.property (SmallEtale.final B X.obj X.property)) :
-    (SmallEtale.topology B X.obj X.property).CoversTop V :=
+      AlgebraicGeometry.SmallEtale.topology B X.obj X.property (AlgebraicGeometry.SmallEtale.final B X.obj X.property)) :
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property).CoversTop V :=
   coversTop_of_ofArrows_mem_final B X V f hf
 
 /-- **Local representatives in the slices descend.** A sheaf of sets on the small étale site of
@@ -1278,21 +1278,21 @@ The local representatives form a descent datum relative to the covering
 (`Stacks.EtaleCohomology.localRepresentativesDescentData`), which is effective by Stacks 0245;
 the descended scheme is finite étale over `X`, and the local isomorphisms glue. -/
 public theorem exists_finiteEtaleRepresentable_of_sliceRepresentatives
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
-    {I : Type (u + 1)} (V : I → SmallEtale B X.obj X.property)
-    (f : ∀ i, V i ⟶ SmallEtale.final B X.obj X.property)
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    {I : Type (u + 1)} (V : I → AlgebraicGeometry.SmallEtale B X.obj X.property)
+    (f : ∀ i, V i ⟶ AlgebraicGeometry.SmallEtale.final B X.obj X.property)
     (hcov : Sieve.ofArrows V f ∈
-      SmallEtale.topology B X.obj X.property (SmallEtale.final B X.obj X.property))
+      AlgebraicGeometry.SmallEtale.topology B X.obj X.property (AlgebraicGeometry.SmallEtale.final B X.obj X.property))
     (A : ∀ i, Over (V i))
-    (hAfin : ∀ i, IsFinite ((smallEtaleToOver B X).map (A i).hom).left)
-    (hAet : ∀ i, Etale ((smallEtaleToOver B X).map (A i).hom).left)
+    (hAfin : ∀ i, IsFinite ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom).left)
+    (hAet : ∀ i, Etale ((AlgebraicGeometry.smallEtaleToOver B X).map (A i).hom).left)
     (e : ∀ i, F.over (V i) ≅
-      ((SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i)) :
-    ∃ U : SmallEtale B X.obj X.property,
+      ((AlgebraicGeometry.SmallEtale.topology B X.obj X.property).over (V i)).uliftYoneda.{u + 1}.obj (A i)) :
+    ∃ U : AlgebraicGeometry.SmallEtale B X.obj X.property,
       IsFinite (B.inclusion.map U.obj.hom) ∧
         Nonempty (F ≅
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
+          (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj U) := by
   classical
   have hfpqc := smallEtale_cover_isFpqc B X V f hcov
   obtain ⟨U, hd, hUfin, hUet⟩ := exists_finiteEtale_of_descentData
@@ -1304,9 +1304,9 @@ public theorem exists_finiteEtaleRepresentable_of_sliceRepresentatives
   obtain ⟨w₀⟩ := hw
   refine ⟨W, hWfin, ⟨?_⟩⟩
   exact sheafIsoUliftYonedaOfChart B X F V A e
-      (DescentData.Chart.ofIsoCanonicalDatum U d.symm) W w₀
+      (AlgebraicGeometry.DescentData.Chart.ofIsoCanonicalDatum U d.symm) W w₀
       (coversTop_of_cover_final B X V f hcov) ≪≫
-    (sheafifiedYonedaIsoUliftYoneda (SmallEtale.topology B X.obj X.property) W).symm
+    (sheafifiedYonedaIsoUliftYoneda (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) W).symm
 
 /-- **Stacks Project, Tag 03RV.** A sheaf of sets on the small étale site of `X` is finite
 locally constant if and only if it is represented by an object of the site whose structure
@@ -1320,13 +1320,13 @@ effective descent for schemes affine over the base along an fpqc covering, Stack
 form `AlgebraicGeometry.DescentData.isFamilyEffective_of_isAffineHom_of_anyIndex`. -/
 @[stacks 03RV, sga "4 IX 2.2"]
 public theorem isFiniteLocallyConstant_iff_finiteEtaleRepresentable
-    (B : BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
-    Stacks.ConstantSheaf.IsFiniteLocallyConstant (SmallEtale.topology B X.obj X.property) F ↔
-      ∃ U : SmallEtale B X.obj X.property,
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
+    Stacks.ConstantSheaf.IsFiniteLocallyConstant (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F ↔
+      ∃ U : AlgebraicGeometry.SmallEtale B X.obj X.property,
         IsFinite (B.inclusion.map U.obj.hom) ∧
           Nonempty (F ≅
-            (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U) := by
+            (CategoryTheory.Sheaf.sheafifiedYoneda (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj U) := by
   refine ⟨fun hF ↦ ?_, isFiniteLocallyConstant_of_finiteEtaleRepresentable B X F⟩
   obtain ⟨I, V, f, hcov, hlocal⟩ :=
     exists_sliceRepresentatives_of_isFiniteLocallyConstant B X F hF

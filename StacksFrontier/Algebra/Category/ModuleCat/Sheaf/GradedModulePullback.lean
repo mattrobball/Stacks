@@ -93,11 +93,13 @@ the two algebras are independent.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a m v u a' v' u'
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {C' : Type u'} [Category.{v'} C'] {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{t}}
@@ -128,9 +130,9 @@ noncomputable def shiftHomEquiv (M L : GradedModule.{t, a, m} A) (n : ℤ) :
   invFun g :=
     { app := fun i j hij => g.app i ≫ degCastHom L.piece hij
       map_mul := fun i j hij p U x b => by
-        change homSections (degCastHom L.piece (by omega : i + p + n = j + p)) U
+        change Root.SheafOfModules.homSections (degCastHom L.piece (by omega : i + p + n = j + p)) U
             ((g.app (i + p)).val.app U (M.smul i p U x b)) =
-          L.smul j p U (homSections (degCastHom L.piece hij) U ((g.app i).val.app U x)) b
+          L.smul j p U (Root.SheafOfModules.homSections (degCastHom L.piece hij) U ((g.app i).val.app U x)) b
         rw [homSections_degCastHom, homSections_degCastHom, g.map_smul i p U x b,
           L.shift_smul n i p U ((g.app i).val.app U x) b, Cofree.smul_castHom_left,
           Cofree.castHom_castHom] }
@@ -169,21 +171,21 @@ namespace SemilinearHom
 homomorphism of right graded `A`-modules on the target. -/
 noncomputable def postcomp {P : GradedModule.{t, a', m} B} {M M' : GradedModule.{t, a, m} A}
     (θ : SemilinearHom φ P M) (h : M ⟶ M') : SemilinearHom φ P M' where
-  app i V := (homSections (h.app i) (u.op.obj V)).comp (θ.app i V)
+  app i V := (Root.SheafOfModules.homSections (h.app i) (u.op.obj V)).comp (θ.app i V)
   map_smul i V s x := by
-    change homSections (h.app i) (u.op.obj V) (θ.app i V (s • x)) =
-      (σ.app V).hom s • homSections (h.app i) (u.op.obj V) (θ.app i V x)
+    change Root.SheafOfModules.homSections (h.app i) (u.op.obj V) (θ.app i V (s • x)) =
+      (σ.app V).hom s • Root.SheafOfModules.homSections (h.app i) (u.op.obj V) (θ.app i V x)
     rw [θ.map_smul]
     exact homSections_smul _ _ _ _
   naturality i {V W} k x := by
-    change homSections (h.app i) (u.op.obj W) (θ.app i W ((P.piece i).val.map k x)) =
+    change Root.SheafOfModules.homSections (h.app i) (u.op.obj W) (θ.app i W ((P.piece i).val.map k x)) =
       (M'.piece i).val.map (u.op.map k)
-        (homSections (h.app i) (u.op.obj V) (θ.app i V x))
+        (Root.SheafOfModules.homSections (h.app i) (u.op.obj V) (θ.app i V x))
     rw [θ.naturality]
     exact (homSections_naturality (h.app i) (u.op.map k) (θ.app i V x)).symm
   map_smul_right n i V x b := by
-    change homSections (h.app (n + i)) (u.op.obj V) (θ.app (n + i) V (P.smul n i V x b)) =
-      M'.smul n i (u.op.obj V) (homSections (h.app n) (u.op.obj V) (θ.app n V x)) (φ.app i V b)
+    change Root.SheafOfModules.homSections (h.app (n + i)) (u.op.obj V) (θ.app (n + i) V (P.smul n i V x b)) =
+      M'.smul n i (u.op.obj V) (Root.SheafOfModules.homSections (h.app n) (u.op.obj V) (θ.app n V x)) (φ.app i V b)
     rw [θ.map_smul_right]
     exact h.map_smul n i (u.op.obj V) (θ.app n V x) (φ.app i V b)
 
@@ -191,26 +193,26 @@ noncomputable def postcomp {P : GradedModule.{t, a', m} B} {M M' : GradedModule.
 @[simp]
 theorem postcomp_app {P : GradedModule.{t, a', m} B} {M M' : GradedModule.{t, a, m} A}
     (θ : SemilinearHom φ P M) (h : M ⟶ M') (i : ℤ) (V : C'ᵒᵖ) (x : (P.piece i).val.obj V) :
-    (θ.postcomp h).app i V x = homSections (h.app i) (u.op.obj V) (θ.app i V x) :=
+    (θ.postcomp h).app i V x = Root.SheafOfModules.homSections (h.app i) (u.op.obj V) (θ.app i V x) :=
   rfl
 
 /-- Precomposition of a `φ`-semilinear homomorphism of right graded modules with a homomorphism
 of right graded `B`-modules on the source. -/
 noncomputable def precomp {P P' : GradedModule.{t, a', m} B} {M : GradedModule.{t, a, m} A}
     (θ : SemilinearHom φ P' M) (g : P ⟶ P') : SemilinearHom φ P M where
-  app i V := (θ.app i V).comp (homSections (g.app i) V)
+  app i V := (θ.app i V).comp (Root.SheafOfModules.homSections (g.app i) V)
   map_smul i V s x := by
-    have e : homSections (g.app i) V (s • x) = s • homSections (g.app i) V x :=
+    have e : Root.SheafOfModules.homSections (g.app i) V (s • x) = s • Root.SheafOfModules.homSections (g.app i) V x :=
       homSections_smul _ _ _ _
-    change θ.app i V (homSections (g.app i) V (s • x)) =
-      (σ.app V).hom s • θ.app i V (homSections (g.app i) V x)
+    change θ.app i V (Root.SheafOfModules.homSections (g.app i) V (s • x)) =
+      (σ.app V).hom s • θ.app i V (Root.SheafOfModules.homSections (g.app i) V x)
     rw [e, θ.map_smul]
   naturality i {V W} k x := by
-    have e : homSections (g.app i) W ((P.piece i).val.map k x) =
-        (P'.piece i).val.map k (homSections (g.app i) V x) :=
+    have e : Root.SheafOfModules.homSections (g.app i) W ((P.piece i).val.map k x) =
+        (P'.piece i).val.map k (Root.SheafOfModules.homSections (g.app i) V x) :=
       (homSections_naturality (g.app i) k x).symm
-    change θ.app i W (homSections (g.app i) W ((P.piece i).val.map k x)) =
-      (M.piece i).val.map (u.op.map k) (θ.app i V (homSections (g.app i) V x))
+    change θ.app i W (Root.SheafOfModules.homSections (g.app i) W ((P.piece i).val.map k x)) =
+      (M.piece i).val.map (u.op.map k) (θ.app i V (Root.SheafOfModules.homSections (g.app i) V x))
     rw [e, θ.naturality]
   map_smul_right n i V x b := by
     change θ.app (n + i) V ((g.app (n + i)).val.app V (P.smul n i V x b)) =
@@ -221,7 +223,7 @@ noncomputable def precomp {P P' : GradedModule.{t, a', m} B} {M : GradedModule.{
 @[simp]
 theorem precomp_app {P P' : GradedModule.{t, a', m} B} {M : GradedModule.{t, a, m} A}
     (θ : SemilinearHom φ P' M) (g : P ⟶ P') (i : ℤ) (V : C'ᵒᵖ) (x : (P.piece i).val.obj V) :
-    (θ.precomp g).app i V x = θ.app i V (homSections (g.app i) V x) :=
+    (θ.precomp g).app i V x = θ.app i V (Root.SheafOfModules.homSections (g.app i) V x) :=
   rfl
 
 variable {P P' P'' : GradedModule.{t, a', m} B} {M M' M'' : GradedModule.{t, a, m} A}
@@ -451,7 +453,7 @@ noncomputable def semilinearHomOfDegreeEquiv (N : GradedModule.{t, a', m} B)
         (θ.map_smul i j hij) fun _ _ k x => θ.naturality i j hij k x
       map_mul := fun i j hij p V x b => θ.map_smul_right i j hij p V x b }
   invFun h :=
-    { app := fun i j hij V => homSections (h.app i j hij) V
+    { app := fun i j hij V => Root.SheafOfModules.homSections (h.app i j hij) V
       map_smul := fun i j hij V s x => (h.app i j hij).val.app V |>.hom.map_smul s x
       naturality := fun i j hij {_V _W} k x =>
         PresheafOfModules.naturality_apply (h.app i j hij).val k x
@@ -529,3 +531,4 @@ end Adjunction
 end GradedModule
 
 end SheafOfModules
+end Stacks

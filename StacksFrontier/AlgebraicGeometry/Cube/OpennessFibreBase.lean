@@ -162,7 +162,7 @@ theorem eq_zero_of_pullbackSections_eq_zero {K : Type u} [Field K] {Z Z' : Schem
     simp only [t] at this
     exact (Stacks.SheafOfModules.inv_val_app_hom_val_app θ₀ _ _).symm.trans
       (this.trans (map_zero _))
-  have hiso := isIso_globalSections_of_geometricallyIntegral K q
+  have hiso := AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral K q
   have hfield : IsField Γ(Z, ⊤) :=
     MulEquiv.isField (Field.toIsField K)
       (asIso ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop)).commRingCatIsoToRingEquiv.toMulEquiv.symm
@@ -219,24 +219,24 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g :
 
 omit [IsProper f] [GeometricallyIntegral f] [IsProper g] [GeometricallyIntegral g] in
 /-- The members of the product family of opens are affine. -/
-theorem isAffineOpen_W {I J : Type u} (UX : I → X.Opens) (UY : J → Y.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.isAffineOpen_W {I J : Type u} (UX : I → X.Opens) (UY : J → Y.Opens)
     (hUXa : ∀ a, IsAffineOpen (UX a)) (hUYa : ∀ b, IsAffineOpen (UY b)) (s : I × J) :
-    IsAffineOpen (W f g R UX UY s) := by
+    IsAffineOpen (Stacks.AlgebraicGeometry.Cube.Openness.W f g R UX UY s) := by
   have : IsAffine (UX s.1).toScheme := hUXa s.1
   have : IsAffine (UY s.2).toScheme := hUYa s.2
   have : IsAffine (⊤ : (Spec (.of k)).Opens).toScheme := isAffineOpen_top _
-  have : IsAffineHom (pullback.fst (pullback.fst f g ≫ f) (φR R)) :=
+  have : IsAffineHom (pullback.fst (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (IsPullback.of_hasPullback (pullback.fst f g ≫ f) (φR R)).flip inferInstance
-  exact (isAffineOpen_inf_preimage f g (U := UX s.1) (V := UY s.2) (S₀ := ⊤) le_top
+      (IsPullback.of_hasPullback (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R)).flip inferInstance
+  exact (Stacks.AlgebraicGeometry.isAffineOpen_inf_preimage f g (U := UX s.1) (V := UY s.2) (S₀ := ⊤) le_top
     le_top).preimage _
 
 omit [IsProper f] [GeometricallyIntegral f] [IsProper g] [GeometricallyIntegral g] in
 /-- The product family of opens covers `Q`. -/
-theorem iSup_W_eq_top {I J : Type u} (UX : I → X.Opens) (UY : J → Y.Opens)
-    (hUX : ⊤ = ⨆ a, UX a) (hUY : ⊤ = ⨆ b, UY b) : ⨆ s, W f g R UX UY s = ⊤ := by
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.iSup_W_eq_top {I J : Type u} (UX : I → X.Opens) (UY : J → Y.Opens)
+    (hUX : ⊤ = ⨆ a, UX a) (hUY : ⊤ = ⨆ b, UY b) : ⨆ s, Stacks.AlgebraicGeometry.Cube.Openness.W f g R UX UY s = ⊤ := by
   refine eq_top_iff.mpr fun p _ => ?_
-  let p₀ := pullback.fst (pullback.fst f g ≫ f) (φR R) p
+  let p₀ := pullback.fst (pullback.fst f g ≫ f) (Stacks.AlgebraicGeometry.Cube.Openness.φR R) p
   obtain ⟨a, ha⟩ := Stacks.Cech.exists_mem_of_iSup_eq_top hUX.symm (pullback.fst f g p₀)
   obtain ⟨b, hb⟩ := Stacks.Cech.exists_mem_of_iSup_eq_top hUY.symm (pullback.snd f g p₀)
   exact Opens.mem_iSup.mpr ⟨(a, b), ha, hb⟩
@@ -250,39 +250,39 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g :
   (R : Type u) [CommRing R] [Algebra k R] (𝔭 : Ideal R) [𝔭.IsPrime]
 
 /-- The point `Spec κ(𝔭) ⟶ Spec R`. -/
-abbrev σR : Spec (.of 𝔭.ResidueField) ⟶ Spec (.of R) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.σR : Spec (.of 𝔭.ResidueField) ⟶ Spec (.of R) :=
   Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.ResidueField))
 
 /-- The fibre `Q_κ` of `Q` over `𝔭`. -/
-abbrev Qκ : Scheme.{u} := pullback (qR f g R) (σR R 𝔭)
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.Qκ : Scheme.{u} := pullback (Stacks.AlgebraicGeometry.Cube.Openness.qR f g R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔭)
 
 /-- The projection `Q_κ ⟶ Q`. -/
-abbrev gQ : Qκ f g R 𝔭 ⟶ Q f g R := pullback.fst _ _
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.gQ : Stacks.AlgebraicGeometry.Cube.Openness.Qκ f g R 𝔭 ⟶ Stacks.AlgebraicGeometry.Cube.Openness.Q f g R := pullback.fst _ _
 
 /-- The structure morphism `Q_κ ⟶ Spec κ`. -/
-abbrev qκ : Qκ f g R 𝔭 ⟶ Spec (.of 𝔭.ResidueField) := pullback.snd _ _
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.qκ : Stacks.AlgebraicGeometry.Cube.Openness.Qκ f g R 𝔭 ⟶ Spec (.of 𝔭.ResidueField) := pullback.snd _ _
 
 /-- The fibre of `X_R` over `𝔭`. -/
-abbrev XRκ : Scheme.{u} := pullback (qX f R) (σR R 𝔭)
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.XRκ : Scheme.{u} := pullback (Stacks.AlgebraicGeometry.Cube.Openness.qX f R) (Stacks.AlgebraicGeometry.Cube.Openness.σR R 𝔭)
 
 /-- The projection `X_{R,κ} ⟶ X_R`. -/
-abbrev gX : XRκ f R 𝔭 ⟶ XR f R := pullback.fst _ _
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.gX : Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔭 ⟶ Stacks.AlgebraicGeometry.Cube.Openness.XR f R := pullback.fst _ _
 
 /-- The structure morphism `X_{R,κ} ⟶ Spec κ`. -/
-abbrev qXκ : XRκ f R 𝔭 ⟶ Spec (.of 𝔭.ResidueField) := pullback.snd _ _
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.qXκ : Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔭 ⟶ Spec (.of 𝔭.ResidueField) := pullback.snd _ _
 
 /-- The face of the fibre, `X_{R,κ} ⟶ Q_κ`. -/
-def jXκ : XRκ f R 𝔭 ⟶ Qκ f g R 𝔭 :=
-  pullback.map _ _ _ _ (jX f g y hy R) (𝟙 _) (𝟙 _)
-    (by rw [jX_qR, Category.comp_id]) (by simp)
+def _root_.Stacks.AlgebraicGeometry.Cube.Openness.jXκ : Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔭 ⟶ Stacks.AlgebraicGeometry.Cube.Openness.Qκ f g R 𝔭 :=
+  pullback.map _ _ _ _ (Stacks.AlgebraicGeometry.Cube.Openness.jX f g y hy R) (𝟙 _) (𝟙 _)
+    (by rw [Stacks.AlgebraicGeometry.Cube.Openness.jX_qR, Category.comp_id]) (by simp)
 
 /-- The face of the fibre lies over `Spec κ`. -/
-theorem jXκ_qκ : jXκ f g y hy R 𝔭 ≫ qκ f g R 𝔭 = qXκ f R 𝔭 := by
-  rw [jXκ, pullback.lift_snd, Category.comp_id]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jXκ_qκ : Stacks.AlgebraicGeometry.Cube.Openness.jXκ f g y hy R 𝔭 ≫ Stacks.AlgebraicGeometry.Cube.Openness.qκ f g R 𝔭 = Stacks.AlgebraicGeometry.Cube.Openness.qXκ f R 𝔭 := by
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.jXκ, pullback.lift_snd, Category.comp_id]
 
 /-- The face of the fibre is the base change of the face. -/
-theorem jXκ_gQ : jXκ f g y hy R 𝔭 ≫ gQ f g R 𝔭 = gX f R 𝔭 ≫ jX f g y hy R := by
-  rw [jXκ, pullback.lift_fst]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.jXκ_gQ : Stacks.AlgebraicGeometry.Cube.Openness.jXκ f g y hy R 𝔭 ≫ Stacks.AlgebraicGeometry.Cube.Openness.gQ f g R 𝔭 = Stacks.AlgebraicGeometry.Cube.Openness.gX f R 𝔭 ≫ Stacks.AlgebraicGeometry.Cube.Openness.jX f g y hy R := by
+  rw [Stacks.AlgebraicGeometry.Cube.Openness.jXκ, pullback.lift_fst]
 
 end AlgebraicGeometry.Cube.Openness
 
@@ -297,21 +297,21 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g :
   {I J : Type u} [Finite I] [Finite J] (UX : I → X.Opens) (UY : J → Y.Opens)
   (hUXa : ∀ a, IsAffineOpen (UX a)) (hUYa : ∀ b, IsAffineOpen (UY b))
   (hUX : (⊤ : X.Opens) = ⨆ a, UX a) (hUY : (⊤ : Y.Opens) = ⨆ b, UY b)
-  (L : (Q f g R).Modules) [L.IsQuasicoherent]
+  (L : (Stacks.AlgebraicGeometry.Cube.Openness.Q f g R).Modules) [L.IsQuasicoherent]
   (𝔮 : Ideal R) [𝔮.IsPrime]
 
 /-- The cover of the fibre `Q_κ`. -/
-abbrev Wκ (s : I × J) : (Qκ f g R 𝔮).Opens := gQ f g R 𝔮 ⁻¹ᵁ W f g R UX UY s
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.Wκ (s : I × J) : (Stacks.AlgebraicGeometry.Cube.Openness.Qκ f g R 𝔮).Opens := Stacks.AlgebraicGeometry.Cube.Openness.gQ f g R 𝔮 ⁻¹ᵁ Stacks.AlgebraicGeometry.Cube.Openness.W f g R UX UY s
 
 /-- The cover of the face of the fibre. -/
-abbrev Vκ (s : I × J) : (XRκ f R 𝔮).Opens := gX f R 𝔮 ⁻¹ᵁ (jX f g y hy R ⁻¹ᵁ W f g R UX UY s)
+abbrev _root_.Stacks.AlgebraicGeometry.Cube.Openness.Vκ (s : I × J) : (Stacks.AlgebraicGeometry.Cube.Openness.XRκ f R 𝔮).Opens := Stacks.AlgebraicGeometry.Cube.Openness.gX f R 𝔮 ⁻¹ᵁ (Stacks.AlgebraicGeometry.Cube.Openness.jX f g y hy R ⁻¹ᵁ Stacks.AlgebraicGeometry.Cube.Openness.W f g R UX UY s)
 
 omit [IsProper f] [GeometricallyIntegral f] [IsProper g] [GeometricallyIntegral g]
   [Finite I] [Finite J] in
 /-- The cover of the face of the fibre is the preimage of the cover of the fibre. -/
-theorem Vκ_eq (s : I × J) :
-    Vκ f g y hy R UX UY 𝔮 s = jXκ f g y hy R 𝔮 ⁻¹ᵁ Wκ f g R UX UY 𝔮 s := by
-  rw [← Scheme.Hom.comp_preimage, jXκ_gQ]
+theorem _root_.Stacks.AlgebraicGeometry.Cube.Openness.Vκ_eq (s : I × J) :
+    Stacks.AlgebraicGeometry.Cube.Openness.Vκ f g y hy R UX UY 𝔮 s = Stacks.AlgebraicGeometry.Cube.Openness.jXκ f g y hy R 𝔮 ⁻¹ᵁ Stacks.AlgebraicGeometry.Cube.Openness.Wκ f g R UX UY 𝔮 s := by
+  rw [← Scheme.Hom.comp_preimage, Stacks.AlgebraicGeometry.Cube.Openness.jXκ_gQ]
   rfl
 
 end AlgebraicGeometry.Cube.Openness

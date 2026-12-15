@@ -213,21 +213,21 @@ open scoped AlgebraicGeometry
 universe u
 
 /-- **The tautological basis of the sections of a finite free `𝒪_Y`-module over an open.** -/
-noncomputable def Scheme.Modules.freeBasis {Y : Scheme.{u}} (ι : Type u) [Fintype ι]
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis {Y : Scheme.{u}} (ι : Type u) [Fintype ι]
     [DecidableEq ι] (W : Y.Opens) :
-    Module.Basis ι Γ(Y, W) Γ(Scheme.Modules.free Y ι, W) :=
+    Module.Basis ι Γ(Y, W) Γ(Stacks.AlgebraicGeometry.Scheme.Modules.free Y ι, W) :=
   Stacks.SheafOfModules.freeSheafBasis (Osharp := Y.sheaf) W
 
 /-- The tautological basis is natural: restriction carries the `k`-th vector to the `k`-th
 vector. -/
-theorem Scheme.Modules.freeBasis_natural {Y : Scheme.{u}} (ι : Type u) [Fintype ι]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis_natural {Y : Scheme.{u}} (ι : Type u) [Fintype ι]
     [DecidableEq ι] {W W' : Y.Opens} (h : W' ≤ W) (k : ι) :
-    (Scheme.Modules.free Y ι).presheaf.map (homOfLE h).op
-        (Scheme.Modules.freeBasis ι W k) = Scheme.Modules.freeBasis ι W' k :=
+    (Stacks.AlgebraicGeometry.Scheme.Modules.free Y ι).presheaf.map (homOfLE h).op
+        (Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis ι W k) = Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis ι W' k :=
   Stacks.SheafOfModules.freeSheafBasis_natural (Osharp := Y.sheaf) h k
 
 /-- The sections over an open of an isomorphism of `𝒪_Y`-modules, as a linear equivalence. -/
-noncomputable def Scheme.Modules.appLinearEquiv {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.appLinearEquiv {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (W : Y.Opens) : Γ(M, W) ≃ₗ[Γ(Y, W)] Γ(N, W) :=
   LinearEquiv.ofBijective
     { toFun := e.hom.app W
@@ -237,12 +237,12 @@ noncomputable def Scheme.Modules.appLinearEquiv {Y : Scheme.{u}} {M N : Y.Module
 
 /-- The linear equivalence on sections acts as the component of `e` over `W`. -/
 @[simp]
-theorem Scheme.Modules.appLinearEquiv_apply {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.appLinearEquiv_apply {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (W : Y.Opens) (x : Γ(M, W)) :
-    Scheme.Modules.appLinearEquiv e W x = e.hom.app W x := rfl
+    Stacks.AlgebraicGeometry.Scheme.Modules.appLinearEquiv e W x = e.hom.app W x := rfl
 
 /-- The naturality of the action on sections of a morphism of `𝒪_Y`-modules. -/
-theorem Scheme.Modules.map_app {Y : Scheme.{u}} {M N : Y.Modules} (f : M ⟶ N)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.map_app {Y : Scheme.{u}} {M N : Y.Modules} (f : M ⟶ N)
     {W W' : Y.Opens} (h : W' ≤ W) (x : Γ(M, W)) :
     N.presheaf.map (homOfLE h).op (f.app W x) =
       f.app W' (M.presheaf.map (homOfLE h).op x) :=
@@ -250,85 +250,85 @@ theorem Scheme.Modules.map_app {Y : Scheme.{u}} {M N : Y.Modules} (f : M ⟶ N)
 
 /-- **The basis of the sections of a trivialized `𝒪_Y`-module over an open**: the image of the
 tautological basis under the trivialization. -/
-noncomputable def Scheme.Modules.basisOfIsoFree {Y : Scheme.{u}} {N : Y.Modules} {ι : Type u}
-    [Fintype ι] [DecidableEq ι] (e : N ≅ Scheme.Modules.free Y ι) (W : Y.Opens) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree {Y : Scheme.{u}} {N : Y.Modules} {ι : Type u}
+    [Fintype ι] [DecidableEq ι] (e : N ≅ Stacks.AlgebraicGeometry.Scheme.Modules.free Y ι) (W : Y.Opens) :
     Module.Basis ι Γ(Y, W) Γ(N, W) :=
-  (Scheme.Modules.freeBasis ι W).map (Scheme.Modules.appLinearEquiv e.symm W)
+  (Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis ι W).map (Stacks.AlgebraicGeometry.Scheme.Modules.appLinearEquiv e.symm W)
 
 /-- `AlgebraicGeometry.Scheme.Modules.basisOfIsoFree` is natural under restriction. -/
-theorem Scheme.Modules.basisOfIsoFree_natural {Y : Scheme.{u}} {N : Y.Modules} {ι : Type u}
-    [Fintype ι] [DecidableEq ι] (e : N ≅ Scheme.Modules.free Y ι) {W W' : Y.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree_natural {Y : Scheme.{u}} {N : Y.Modules} {ι : Type u}
+    [Fintype ι] [DecidableEq ι] (e : N ≅ Stacks.AlgebraicGeometry.Scheme.Modules.free Y ι) {W W' : Y.Opens}
     (h : W' ≤ W) (k : ι) :
-    N.presheaf.map (homOfLE h).op (Scheme.Modules.basisOfIsoFree e W k) =
-      Scheme.Modules.basisOfIsoFree e W' k := by
-  change N.presheaf.map (homOfLE h).op (e.inv.app W (Scheme.Modules.freeBasis ι W k)) =
-    e.inv.app W' (Scheme.Modules.freeBasis ι W' k)
-  rw [Scheme.Modules.map_app e.inv h, Scheme.Modules.freeBasis_natural ι h]
+    N.presheaf.map (homOfLE h).op (Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W k) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W' k := by
+  change N.presheaf.map (homOfLE h).op (e.inv.app W (Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis ι W k)) =
+    e.inv.app W' (Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis ι W' k)
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.map_app e.inv h, Stacks.AlgebraicGeometry.Scheme.Modules.freeBasis_natural ι h]
 
 /-! ### Crossing the restriction boundary -/
 
 /-- The ring isomorphism between the sections of `𝒪_X` over `U.ι ''ᵁ W` and the sections of the
 structure sheaf of `U` over `W`, read in the direction the scalar action on the sections of a
 restricted module uses. -/
-noncomputable def Scheme.Modules.crossRingEquiv {X : Scheme.{u}} (U : X.Opens)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.crossRingEquiv {X : Scheme.{u}} (U : X.Opens)
     (W : U.toScheme.Opens) : Γ(U.toScheme, W) ≃+* Γ(X, U.ι ''ᵁ W) :=
   (U.ι.appIso W).symm.commRingCatIsoToRingEquiv
 
 /-- The additive isomorphism identifying the sections over `W` of the restriction of `N₀` to `U`
 with the sections of `N₀` over `U.ι ''ᵁ W`. -/
-noncomputable def Scheme.Modules.crossAddEquiv {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.crossAddEquiv {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
     (W : U.toScheme.Opens) :
     Γ((Scheme.Modules.restrictFunctor U.ι).obj N₀, W) ≃+ Γ(N₀, U.ι ''ᵁ W) :=
   (Scheme.Modules.restrictAppIso U.ι N₀ W).addCommGroupIsoToAddEquiv
 
 /-- The additive isomorphism `Scheme.Modules.crossAddEquiv` is semilinear over
 `Scheme.Modules.crossRingEquiv`. -/
-theorem Scheme.Modules.crossAddEquiv_smul {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.crossAddEquiv_smul {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
     (W : U.toScheme.Opens) (r : Γ(U.toScheme, W))
     (x : Γ((Scheme.Modules.restrictFunctor U.ι).obj N₀, W)) :
-    Scheme.Modules.crossAddEquiv N₀ U W (r • x) =
-      Scheme.Modules.crossRingEquiv U W r • Scheme.Modules.crossAddEquiv N₀ U W x :=
+    Stacks.AlgebraicGeometry.Scheme.Modules.crossAddEquiv N₀ U W (r • x) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.crossRingEquiv U W r • Stacks.AlgebraicGeometry.Scheme.Modules.crossAddEquiv N₀ U W x :=
   Scheme.Modules.smul_restrictAppIso_hom_apply U.ι N₀ W r x
 
 /-- **A basis of the sections of a restricted module, read on the ambient scheme.** -/
-noncomputable def Scheme.Modules.crossBasis {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
     (W : U.toScheme.Opens) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : Module.Basis ι Γ(U.toScheme, W)
       Γ((Scheme.Modules.restrictFunctor U.ι).obj N₀, W)) :
     Module.Basis ι Γ(X, U.ι ''ᵁ W) Γ(N₀, U.ι ''ᵁ W) :=
-  Stacks.basisOfSemilinear (Scheme.Modules.crossRingEquiv U W)
-    (Scheme.Modules.crossAddEquiv N₀ U W)
-    (Scheme.Modules.crossAddEquiv_smul N₀ U W) g
+  Stacks.basisOfSemilinear (Stacks.AlgebraicGeometry.Scheme.Modules.crossRingEquiv U W)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.crossAddEquiv N₀ U W)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.crossAddEquiv_smul N₀ U W) g
 
 /-- The `k`-th vector of the crossed basis is the image of the `k`-th vector of `g` under
 `Scheme.Modules.crossAddEquiv`. -/
 @[simp]
-theorem Scheme.Modules.crossBasis_apply {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis_apply {X : Scheme.{u}} (N₀ : X.Modules) (U : X.Opens)
     (W : U.toScheme.Opens) {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : Module.Basis ι Γ(U.toScheme, W)
       Γ((Scheme.Modules.restrictFunctor U.ι).obj N₀, W)) (k : ι) :
-    Scheme.Modules.crossBasis N₀ U W g k =
-      Scheme.Modules.crossAddEquiv N₀ U W (g k) :=
+    Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis N₀ U W g k =
+      Stacks.AlgebraicGeometry.Scheme.Modules.crossAddEquiv N₀ U W (g k) :=
   Stacks.basisOfSemilinear_apply _ _ _ g k
 
 /-- The crossed basis is natural under restriction, for the restriction maps of the ambient
 scheme. -/
-theorem Scheme.Modules.crossBasis_natural {X : Scheme.{u}} {N₀ : X.Modules} {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis_natural {X : Scheme.{u}} {N₀ : X.Modules} {U : X.Opens}
     {ι : Type u} [Fintype ι] [DecidableEq ι]
-    (e : (Scheme.Modules.restrictFunctor U.ι).obj N₀ ≅ Scheme.Modules.free U.toScheme ι)
+    (e : (Scheme.Modules.restrictFunctor U.ι).obj N₀ ≅ Stacks.AlgebraicGeometry.Scheme.Modules.free U.toScheme ι)
     {W W' : U.toScheme.Opens} (hW : W' ≤ W)
     (hBA : U.ι ''ᵁ W' ≤ U.ι ''ᵁ W) (k : ι) :
     N₀.presheaf.map (homOfLE hBA).op
-        (Scheme.Modules.crossBasis N₀ U W (Scheme.Modules.basisOfIsoFree e W) k) =
-      Scheme.Modules.crossBasis N₀ U W' (Scheme.Modules.basisOfIsoFree e W') k := by
-  rw [Scheme.Modules.crossBasis_apply, Scheme.Modules.crossBasis_apply,
-    ← Scheme.Modules.basisOfIsoFree_natural e hW k]
+        (Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis N₀ U W (Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W) k) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis N₀ U W' (Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W') k := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis_apply, Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis_apply,
+    ← Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree_natural e hW k]
   change N₀.presheaf.map (homOfLE hBA).op
       ((Scheme.Modules.restrictAppIso U.ι N₀ W).hom
-        (Scheme.Modules.basisOfIsoFree e W k)) =
+        (Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W k)) =
     (Scheme.Modules.restrictAppIso U.ι N₀ W').hom
       (((Scheme.Modules.restrictFunctor U.ι).obj N₀).presheaf.map (homOfLE hW).op
-        (Scheme.Modules.basisOfIsoFree e W k))
+        (Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W k))
   rw [Scheme.Modules.map_restrictAppIso_hom_apply U.ι N₀ (homOfLE hW).op]
 
 /-- **The pair of bases that a trivialization over `U` provides on two nested opens**, matched by
@@ -337,10 +337,10 @@ the larger open is the `k`-th vector over the smaller one.
 
 The two opens are given as opens `W' ≤ W` of `U` together with equations identifying their images
 in `X`, so that the statement can be read at `U` itself and at any `V ≤ U`. -/
-theorem Scheme.Modules.exists_basis_pair_of_isoFree {X : Scheme.{u}} (N₀ : X.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_basis_pair_of_isoFree {X : Scheme.{u}} (N₀ : X.Modules)
     (U : X.Opens) {n : ℕ}
     (hfree : Nonempty ((Scheme.Modules.restrictFunctor U.ι).obj N₀ ≅
-      Scheme.Modules.free U.toScheme (ULift.{u} (Fin n))))
+      Stacks.AlgebraicGeometry.Scheme.Modules.free U.toScheme (ULift.{u} (Fin n))))
     {W W' : U.toScheme.Opens} (hW : W' ≤ W) (A B : X.Opens)
     (hA : U.ι ''ᵁ W = A) (hB : U.ι ''ᵁ W' = B) (hBA : B ≤ A) :
     ∃ (g : Module.Basis (Fin n) Γ(X, A) Γ(N₀, A))
@@ -349,31 +349,31 @@ theorem Scheme.Modules.exists_basis_pair_of_isoFree {X : Scheme.{u}} (N₀ : X.M
   obtain ⟨e⟩ := hfree
   subst hA
   subst hB
-  refine ⟨(Scheme.Modules.crossBasis N₀ U W
-      (Scheme.Modules.basisOfIsoFree e W)).reindex (Equiv.ulift (α := Fin n)),
-    (Scheme.Modules.crossBasis N₀ U W'
-      (Scheme.Modules.basisOfIsoFree e W')).reindex (Equiv.ulift (α := Fin n)), fun k => ?_⟩
+  refine ⟨(Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis N₀ U W
+      (Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W)).reindex (Equiv.ulift (α := Fin n)),
+    (Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis N₀ U W'
+      (Stacks.AlgebraicGeometry.Scheme.Modules.basisOfIsoFree e W')).reindex (Equiv.ulift (α := Fin n)), fun k => ?_⟩
   rw [Module.Basis.reindex_apply, Module.Basis.reindex_apply]
-  exact Scheme.Modules.crossBasis_natural e hW hBA _
+  exact Stacks.AlgebraicGeometry.Scheme.Modules.crossBasis_natural e hW hBA _
 
 /-! ### The restriction of a finite free model -/
 
 /-- Restriction of sections of an `𝒪_X`-module, as an additive map. -/
-noncomputable def Scheme.Modules.resAddHom {X : Scheme.{u}} (N : X.Modules) {V W : X.Opens}
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom {X : Scheme.{u}} (N : X.Modules) {V W : X.Opens}
     (h : V ≤ W) : Γ(N, W) →+ Γ(N, V) :=
   (N.presheaf.map (homOfLE h).op).hom
 
 /-- The additive restriction map acts as the restriction map of the presheaf of `N`. -/
 @[simp]
-theorem Scheme.Modules.resAddHom_apply {X : Scheme.{u}} (N : X.Modules) {V W : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom_apply {X : Scheme.{u}} (N : X.Modules) {V W : X.Opens}
     (h : V ≤ W) (x : Γ(N, W)) :
-    Scheme.Modules.resAddHom N h x = N.presheaf.map (homOfLE h).op x := rfl
+    Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom N h x = N.presheaf.map (homOfLE h).op x := rfl
 
 /-- Restriction of sections is semilinear over the restriction map of the structure sheaf. -/
-theorem Scheme.Modules.resAddHom_smul {X : Scheme.{u}} (N : X.Modules) {V W : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom_smul {X : Scheme.{u}} (N : X.Modules) {V W : X.Opens}
     (h : V ≤ W) (r : Γ(X, W)) (x : Γ(N, W)) :
-    Scheme.Modules.resAddHom N h (r • x) =
-      (X.presheaf.map (homOfLE h).op).hom r • Scheme.Modules.resAddHom N h x :=
+    Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom N h (r • x) =
+      (X.presheaf.map (homOfLE h).op).hom r • Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom N h x :=
   Scheme.Modules.map_smul N (homOfLE h) r x
 
 namespace DerivedFreeModel
@@ -382,11 +382,11 @@ variable {X : Scheme.{u}} {K : CochainComplex X.Modules ℤ} {U : X.Opens}
 
 /-- **The pair of bases of the sections of a finite free model in one degree**, over `U` and over
 a smaller open `V`, matched by the restriction maps. -/
-theorem exists_basis_pair (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U) (i : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.DerivedFreeModel.exists_basis_pair (M : Stacks.AlgebraicGeometry.DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U) (i : ℤ) :
     ∃ (g : Module.Basis (Fin (M.rank i)) Γ(X, U) Γ(M.model.X i, U))
       (g' : Module.Basis (Fin (M.rank i)) Γ(X, V) Γ(M.model.X i, V)),
       ∀ k, (M.model.X i).presheaf.map (homOfLE hVU).op (g k) = g' k :=
-  Scheme.Modules.exists_basis_pair_of_isoFree (M.model.X i) U (M.isFree i)
+  Stacks.AlgebraicGeometry.Scheme.Modules.exists_basis_pair_of_isoFree (M.model.X i) U (M.isFree i)
     (W := ⊤) (W' := U.ι ⁻¹ᵁ V) le_top U V U.ι_image_top
     (by
       rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
@@ -395,7 +395,7 @@ theorem exists_basis_pair (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ 
 
 /-- **The matrix of the differential in a restricted pair of bases is the entrywise image of its
 matrix over the larger open.** -/
-theorem toMatrix_eq_matrix_map (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U)
+theorem _root_.Stacks.AlgebraicGeometry.DerivedFreeModel.toMatrix_eq_matrix_map (M : Stacks.AlgebraicGeometry.DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U)
     (c : ∀ i : ℤ, Module.Basis (Fin (M.rank i)) Γ(X, V) Γ(M.model.X i, V))
     (hc : ∀ (i : ℤ) (x : Γ(M.model.X i, U)) (j : Fin (M.rank i)),
       (c i).repr ((M.model.X i).presheaf.map (homOfLE hVU).op x) j =
@@ -420,7 +420,7 @@ theorem toMatrix_eq_matrix_map (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V
       (M.model.X (p + 1)).presheaf.map (homOfLE hVU).op
         (((M.model.d p (p + 1)).val.app (Opposite.op U)).hom (M.basis p b)) := by
     rw [hc' p b]
-    exact (Scheme.Modules.map_app (M.model.d p (p + 1)) hVU (M.basis p b)).symm
+    exact (Stacks.AlgebraicGeometry.Scheme.Modules.map_app (M.model.d p (p + 1)) hVU (M.basis p b)).symm
   have h4 : (M.matrix p).map (X.presheaf.map (homOfLE hVU).op).hom a b =
       (X.presheaf.map (homOfLE hVU).op).hom (M.matrix p a b) := rfl
   rw [h1, h3]
@@ -435,8 +435,8 @@ the same ranks and the same bound, whose `(p, k)`-th ideal of minors is the base
 This is the missing input to a lower bound on the Fitting ideal sheaf of [Stacks, Tag 0ESP]: the
 sheaf is `Scheme.IdealSheafData.ofIdeals` of the family of these ideals, and `ofIdeals` recovers a
 family only when the family is compatible with passing to a standard open. -/
-theorem exists_restrict (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U) :
-    ∃ M' : DerivedFreeModel K V, M'.rank = M.rank ∧ M'.top = M.top ∧
+theorem _root_.Stacks.AlgebraicGeometry.DerivedFreeModel.exists_restrict (M : Stacks.AlgebraicGeometry.DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U) :
+    ∃ M' : Stacks.AlgebraicGeometry.DerivedFreeModel K V, M'.rank = M.rank ∧ M'.top = M.top ∧
       ∀ p k : ℤ, M'.fittingIdeal p k =
         Ideal.map (X.presheaf.map (homOfLE hVU).op).hom (M.fittingIdeal p k) := by
   classical
@@ -447,14 +447,14 @@ theorem exists_restrict (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U)
     with hcdef
   have hc' : ∀ (i : ℤ) (j : Fin (M.rank i)),
       c i j = (M.model.X i).presheaf.map (homOfLE hVU).op (M.basis i j) := fun i j =>
-    Stacks.basisOfSemilinearImage_apply _ _ (Scheme.Modules.resAddHom_smul (M.model.X i) hVU) _ _
+    Stacks.basisOfSemilinearImage_apply _ _ (Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom_smul (M.model.X i) hVU) _ _
       (hgg i) _ j
   have hc : ∀ (i : ℤ) (x : Γ(M.model.X i, U)) (j : Fin (M.rank i)),
       (c i).repr ((M.model.X i).presheaf.map (homOfLE hVU).op x) j =
         φ ((M.basis i).repr x j) := fun i x j =>
-    Stacks.basisOfSemilinearImage_repr _ _ (Scheme.Modules.resAddHom_smul (M.model.X i) hVU) _ _
+    Stacks.basisOfSemilinearImage_repr _ _ (Stacks.AlgebraicGeometry.Scheme.Modules.resAddHom_smul (M.model.X i) hVU) _ _
       (hgg i) _ x j
-  let M' : DerivedFreeModel K V :=
+  let M' : Stacks.AlgebraicGeometry.DerivedFreeModel K V :=
     { model := M.model
       rank := M.rank
       top := M.top
@@ -463,11 +463,11 @@ theorem exists_restrict (M : DerivedFreeModel K U) {V : X.Opens} (hVU : V ≤ U)
       basis := c
       derivedIso := M.derivedIso_of_le hVU }
   refine ⟨M', rfl, rfl, fun p k => ?_⟩
-  change minorIdeal (LinearMap.toMatrix (c p) (c (p + 1))
+  change Stacks.minorIdeal (LinearMap.toMatrix (c p) (c (p + 1))
       ((M.model.d p (p + 1)).val.app (Opposite.op V)).hom)
       (M.toFreeData.minorSize p k).toNat =
     Ideal.map φ (M.fittingIdeal p k)
-  rw [M.toMatrix_eq_matrix_map hVU c hc hc' p, M.fittingIdeal_eq p k, map_minorIdeal]
+  rw [M.toMatrix_eq_matrix_map hVU c hc hc' p, M.fittingIdeal_eq p k, Stacks.map_minorIdeal]
 
 end DerivedFreeModel
 

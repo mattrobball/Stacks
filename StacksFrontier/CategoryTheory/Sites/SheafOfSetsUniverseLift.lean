@@ -80,7 +80,7 @@ sheafified representable needs: the second lift absorbs the universe of the site
 lift levels free, and subsumes this one; it is not used here because that module is a cohomology
 module and importing it would pull the whole of sheaf cohomology into a basic site file. The two
 should be merged once that definition moves to a module below this one. -/
-public def uliftFunctorMaxCompIso :
+public def _root_.Stacks.CategoryTheory.uliftFunctorMaxCompIso :
     uliftFunctor.{u, v} ⋙ uliftFunctor.{max u v s, max u v} ≅ uliftFunctor.{max u s, v} :=
   NatIso.ofComponents
     (fun _ => Equiv.toIso ((Equiv.ulift.trans Equiv.ulift).trans Equiv.ulift.symm))
@@ -92,13 +92,13 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- The identification of `uliftYoneda` at a composite universe with `uliftYoneda` at the
 universe of the site followed by a further universe lift. -/
-public def uliftYonedaCompUliftFunctorIso :
+public def _root_.Stacks.CategoryTheory.Sheaf.uliftYonedaCompUliftFunctorIso :
     uliftYoneda.{u, v, u} (C := C) ⋙
         (Functor.whiskeringRight Cᵒᵖ (Type max u v) (Type max u v s)).obj
           uliftFunctor.{max u v s, max u v} ≅
       uliftYoneda.{max u s, v, u} (C := C) :=
   Functor.isoWhiskerLeft yoneda
-    ((Functor.whiskeringRight _ _ _).mapIso uliftFunctorMaxCompIso.{s, v, u})
+    ((Functor.whiskeringRight _ _ _).mapIso Stacks.CategoryTheory.uliftFunctorMaxCompIso.{s, v, u})
 
 section Yoneda
 
@@ -110,37 +110,37 @@ larger than the universe `max u v` of `CategoryTheory.Sheaf.sheafifiedYoneda`.
 At `s = u` this is `CategoryTheory.Sheaf.sheafifiedYoneda`, by
 `CategoryTheory.Sheaf.sheafifiedUliftYoneda_eq`; it exists for the statements whose coefficient
 universe is strictly larger, where that functor does not typecheck. -/
-public def sheafifiedUliftYoneda : C ⥤ Sheaf J (Type max u v s) :=
+public def _root_.Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda : C ⥤ Sheaf J (Type max u v s) :=
   uliftYoneda.{max u s} ⋙ presheafToSheaf J (Type max u v s)
 
 omit [HasWeakSheafify J (Type max u v s)] in
 /-- At the universe of `CategoryTheory.Sheaf.sheafifiedYoneda` the two sheafified Yoneda
 embeddings are the same declaration unfolded. -/
-public theorem sheafifiedUliftYoneda_eq [HasWeakSheafify J (Type max u v)] :
-    sheafifiedUliftYoneda.{u} J = sheafifiedYoneda J := rfl
+public theorem _root_.Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda_eq [HasWeakSheafify J (Type max u v)] :
+    Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{u} J = Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J := rfl
 
 /-- **Yoneda's lemma for sheaves of sets in a larger universe**: a morphism `h_X^# ⟶ F` out of a
 sheafified representable is the same thing as a section of `F` over `X`. -/
-public def uliftSectionEquiv {X : C} {F : Sheaf J (Type max u v s)} :
-    ((sheafifiedUliftYoneda.{s} J).obj X ⟶ F) ≃ F.obj.obj (op X) :=
+public def _root_.Stacks.CategoryTheory.Sheaf.uliftSectionEquiv {X : C} {F : Sheaf J (Type max u v s)} :
+    ((Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj X ⟶ F) ≃ F.obj.obj (op X) :=
   ((sheafificationAdjunction J (Type max u v s)).homEquiv
       (uliftYoneda.{max u s}.obj X) F).trans uliftYonedaEquiv.{max u s}
 
 /-- Composing `α : h_X^# ⟶ F` with `β : F ⟶ G` acts on the corresponding sections by `β`. -/
-public theorem uliftSectionEquiv_comp {X : C} {F G : Sheaf J (Type max u v s)}
-    (α : (sheafifiedUliftYoneda.{s} J).obj X ⟶ F) (β : F ⟶ G) :
-    uliftSectionEquiv J (α ≫ β) = β.hom.app (op X) (uliftSectionEquiv J α) :=
+public theorem _root_.Stacks.CategoryTheory.Sheaf.uliftSectionEquiv_comp {X : C} {F G : Sheaf J (Type max u v s)}
+    (α : (Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj X ⟶ F) (β : F ⟶ G) :
+    Stacks.CategoryTheory.Sheaf.uliftSectionEquiv J (α ≫ β) = β.hom.app (op X) (Stacks.CategoryTheory.Sheaf.uliftSectionEquiv J α) :=
   congrArg (fun γ => uliftYonedaEquiv.{max u s} γ)
     ((sheafificationAdjunction J (Type max u v s)).homEquiv_naturality_right α β)
 
 /-- **The sheafified representable at a larger universe is the universe lift of the sheafified
 representable.** So every property of `h_U^#` proved at the universe `max u v` of the site may be
 transported to the larger universe rather than reproved there. -/
-public def sheafifiedUliftYonedaIsoSheafCompose [HasWeakSheafify J (Type max u v)] (X : C) :
-    (sheafifiedUliftYoneda.{s} J).obj X ≅
-      (sheafCompose J uliftFunctor.{max u v s, max u v}).obj ((sheafifiedYoneda J).obj X) :=
+public def _root_.Stacks.CategoryTheory.Sheaf.sheafifiedUliftYonedaIsoSheafCompose [HasWeakSheafify J (Type max u v)] (X : C) :
+    (Stacks.CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj X ≅
+      (sheafCompose J uliftFunctor.{max u v s, max u v}).obj ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J).obj X) :=
   (presheafToSheaf J (Type max u v s)).mapIso
-      ((uliftYonedaCompUliftFunctorIso.{s} (C := C)).app X).symm ≪≫
+      ((Stacks.CategoryTheory.Sheaf.uliftYonedaCompUliftFunctorIso.{s} (C := C)).app X).symm ≪≫
     (sheafComposeNatIso J uliftFunctor.{max u v s, max u v}
       (sheafificationAdjunction J (Type max u v))
       (sheafificationAdjunction J (Type max u v s))).app (uliftYoneda.{u}.obj X)
@@ -153,7 +153,7 @@ end CategoryTheory
 
 namespace Stacks.Sites
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 section PullbackRepresentable
 
@@ -169,10 +169,10 @@ pullback and pushforward, followed by Yoneda's lemma for sheaves. -/
 public def sheafPullbackSheafifiedUliftYonedaSectionEquiv (U : C)
     (G : Sheaf K (Type max u v s)) :
     ((π.sheafPullback (Type max u v s) J K).obj
-        ((Sheaf.sheafifiedUliftYoneda.{s} J).obj U) ⟶ G) ≃
+        ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj U) ⟶ G) ≃
       G.obj.obj (Opposite.op (π.obj U)) :=
   ((π.sheafAdjunctionContinuous (Type max u v s) J K).homEquiv _ G).trans
-    ((Sheaf.uliftSectionEquiv J).trans
+    ((CategoryTheory.Sheaf.uliftSectionEquiv J).trans
       (Equiv.cast (Functor.sheafPushforwardContinuous_obj_obj_obj π (Type max u v s) J K G
         (Opposite.op U))))
 
@@ -182,41 +182,41 @@ omit [HasWeakSheafify K (Type max u v s)] in
 public theorem sheafPullbackSheafifiedUliftYonedaSectionEquiv_comp (U : C)
     {G G' : Sheaf K (Type max u v s)} (α : G ⟶ G')
     (f : (π.sheafPullback (Type max u v s) J K).obj
-      ((Sheaf.sheafifiedUliftYoneda.{s} J).obj U) ⟶ G) :
+      ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj U) ⟶ G) :
     sheafPullbackSheafifiedUliftYonedaSectionEquiv π J K U G' (f ≫ α) =
       α.hom.app (Opposite.op (π.obj U))
         (sheafPullbackSheafifiedUliftYonedaSectionEquiv π J K U G f) := by
   simp only [sheafPullbackSheafifiedUliftYonedaSectionEquiv, Equiv.trans_apply]
-  rw [Adjunction.homEquiv_naturality_right, Sheaf.uliftSectionEquiv_comp]
+  rw [Adjunction.homEquiv_naturality_right, CategoryTheory.Sheaf.uliftSectionEquiv_comp]
   rfl
 
 /-- Both the sheaf pullback of `h_U^#` and `h_{π U}^#` corepresent the sections over `π U`,
 naturally in the test sheaf. -/
 public def sheafPullbackSheafifiedUliftYonedaCorepIso (U : C) :
     coyoneda.obj (Opposite.op ((π.sheafPullback (Type max u v s) J K).obj
-        ((Sheaf.sheafifiedUliftYoneda.{s} J).obj U))) ≅
-      coyoneda.obj (Opposite.op ((Sheaf.sheafifiedUliftYoneda.{s} K).obj (π.obj U))) :=
+        ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj U))) ≅
+      coyoneda.obj (Opposite.op ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} K).obj (π.obj U))) :=
   NatIso.ofComponents
     (fun G => Equiv.toIso
       ((sheafPullbackSheafifiedUliftYonedaSectionEquiv π J K U G).trans
-        (Sheaf.uliftSectionEquiv K).symm))
+        (CategoryTheory.Sheaf.uliftSectionEquiv K).symm))
     (by
       intro G G' α
       ext f
-      change (Sheaf.uliftSectionEquiv K).symm
+      change (CategoryTheory.Sheaf.uliftSectionEquiv K).symm
           (sheafPullbackSheafifiedUliftYonedaSectionEquiv π J K U G' (f ≫ α)) =
-        (Sheaf.uliftSectionEquiv K).symm
+        (CategoryTheory.Sheaf.uliftSectionEquiv K).symm
           (sheafPullbackSheafifiedUliftYonedaSectionEquiv π J K U G f) ≫ α
-      apply (Sheaf.uliftSectionEquiv K).injective
+      apply (CategoryTheory.Sheaf.uliftSectionEquiv K).injective
       rw [Equiv.apply_symm_apply, sheafPullbackSheafifiedUliftYonedaSectionEquiv_comp,
-        Sheaf.uliftSectionEquiv_comp, Equiv.apply_symm_apply])
+        CategoryTheory.Sheaf.uliftSectionEquiv_comp, Equiv.apply_symm_apply])
 
 /-- **Stacks 04D3 for sheafified representables, at a larger universe of sets.** The sheaf
 pullback along a continuous functor `π` of the sheaf represented by `U` is the sheaf represented
 by `π U`. -/
 public def sheafPullbackSheafifiedUliftYonedaIso (U : C) :
-    (π.sheafPullback (Type max u v s) J K).obj ((Sheaf.sheafifiedUliftYoneda.{s} J).obj U) ≅
-      (Sheaf.sheafifiedUliftYoneda.{s} K).obj (π.obj U) :=
+    (π.sheafPullback (Type max u v s) J K).obj ((CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} J).obj U) ≅
+      (CategoryTheory.Sheaf.sheafifiedUliftYoneda.{s} K).obj (π.obj U) :=
   ((Coyoneda.fullyFaithful (C := Sheaf K (Type max u v s))).preimageIso
     (sheafPullbackSheafifiedUliftYonedaCorepIso π J K U)).unop.symm
 
@@ -226,7 +226,7 @@ end Stacks.Sites
 
 namespace Stacks.ConstantSheaf
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 

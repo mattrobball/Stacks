@@ -112,9 +112,10 @@ Stacks 0A37, `SpectralDiagram.AbelianSystem.vertexExtDelta`
 * [Stacks Project, Tag 01FF](https://stacks.math.columbia.edu/tag/01FF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 
 universe u
 
@@ -589,3 +590,4 @@ end AbelianSystem
 end SpectralDiagram
 
 end
+end Stacks

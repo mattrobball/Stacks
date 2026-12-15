@@ -61,15 +61,17 @@ available only there.  The fibre itself is defined at every module universe.
 * [Stacks Project, Tag 04KG](https://stacks.math.columbia.edu/tag/04KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fibre at a geometric point -/
 
@@ -103,7 +105,7 @@ needs no hypotheses at all
 @[stacks 07TZ "part (2), second equivalence: the stalk at a geometric point is nonzero iff the \
 fibre over the residue field is nonzero"]
 theorem nontrivial_geometricModuleStalk_iff_nontrivial_residueFibre (X : AlgebraicSpaces B S hS)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F) (x : GeometricPoint B S hS X.obj) :
     Nontrivial ↥(geometricModuleStalk B S hS X x F) ↔
       letI := isLocalRing_etaleLocalRing B S hS X.obj X.property x
@@ -130,7 +132,7 @@ containment as a hypothesis (for an arbitrary module of finite type it would be 
 than Stacks 07TZ part (3)); that file applies the equality to the cokernel of its map directly,
 the cokernel of a map of quasi-coherent modules being quasi-coherent unconditionally. -/
 theorem preimage_supportOfSheaf_subset_supportOfSheaf_modulePullback (g : X' ⟶ X)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hft : SheafOfModules.IsFiniteTypeOnSite F) :
     pointsMap B S hS X'.obj g.hom ⁻¹'
         supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) ⊆
@@ -141,3 +143,4 @@ theorem preimage_supportOfSheaf_subset_supportOfSheaf_modulePullback (g : X' ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

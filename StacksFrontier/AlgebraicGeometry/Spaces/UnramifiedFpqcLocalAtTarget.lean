@@ -39,9 +39,10 @@ for the fpqc topology.
 * [Stacks Project, Tag 042A](https://stacks.math.columbia.edu/tag/042A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -89,7 +90,7 @@ private theorem unramified_of_affine_baseChanges
     change B.inclusion.map j0 = C.f i
     exact B.inclusion.map_preimage _
   have hViAffine : IsAffine (q.obj Vi) := Scheme.isAffine_affineCover (q.obj V) i
-  let W := pullback h j
+  let W := Limits.pullback h j
   let r : W ⟶ U := pullback.fst h j
   let s : W ⟶ Vi := pullback.snd h j
   have hs : IsPullback (q.map r) (q.map s) (q.map h) (C.f i) := by
@@ -112,11 +113,11 @@ private theorem unramified_of_affine_baseChanges
     dsimp [ai, bi]
     rw [Category.assoc, ← comm, ← Category.assoc, ← Functor.map_comp,
       pullback.condition, Functor.map_comp, Category.assoc]
-  let p : yoneda.obj W ⟶ (pullback f g).obj := sq.lift ai (yoneda.map s) hc
+  let p : yoneda.obj W ⟶ (Limits.pullback f g).obj := sq.lift ai (yoneda.map s) hc
   have hp : p ≫ (pullback.fst f g).hom = ai := sq.lift_fst _ _ _
   have hpE : IsEtale B S hS p :=
     isEtale_of_isEtale_over B S hS
-      (isAlgebraicSpace_yoneda B S hS W) (pullback f g).property X.property
+      (isAlgebraicSpace_yoneda B S hS W) (Limits.pullback f g).property X.property
       p ai (pullback.fst f g).hom
       (isEtale_of_presheaf_etale B S hS hai)
       (isEtale_of_presheaf_etale B S hS
@@ -153,11 +154,11 @@ private theorem unramified_chartBaseChange
         ((BigFppfOver.toScheme B S hS).map k)) := by
   let q := BigFppfOver.toScheme B S hS
   let P : MorphismProperty Scheme.{u} := @AlgebraicGeometry.Unramified
-  let W := pullback h k
+  let W := Limits.pullback h k
   let r : W ⟶ U := pullback.fst h k
   let s : W ⟶ V' := pullback.snd h k
   let g' := schemeSpaceMap k
-  let X' := pullback f g'
+  let X' := Limits.pullback f g'
   have sq : IsPullback (pullback.fst f g') (pullback.snd f g') f g' :=
     IsPullback.of_hasPullback f g'
   have sqh := AlgebraicSpaces.isPullback_hom B S hS sq
@@ -264,7 +265,7 @@ public instance isUnramified_isLocalAtTarget_fpqc
     obtain ⟨U, hfinite, hUcover, href⟩ := hfpqc.2 T gT.hom
     let fT := pullback.snd f gT
     apply unramified_of_affineFpqcPresieve B S hS T
-      U.presieve₀ hUcover (pullback f gT) fT
+      U.presieve₀ hUcover (Limits.pullback f gT) fT
     intro T' k hk
     rcases hk with ⟨j⟩
     obtain ⟨i, a, ha⟩ := href j
@@ -276,7 +277,7 @@ public instance isUnramified_isLocalAtTarget_fpqc
     have hcomm : a' ≫ gi i = k' ≫ gT := ObjectProperty.hom_ext _ ha
     have hgi : P (pullback.snd f (gi i)) :=
       h (g := gi i) (Presieve.ofArrows.mk i)
-    exact MorphismProperty.pullbackSnd_of_comm P f (gi i) gT a' k' hcomm hgi
+    exact CategoryTheory.MorphismProperty.pullbackSnd_of_comm P f (gi i) gT a' k' hcomm hgi
 
 /-- Let `{gᵢ : Yᵢ ⟶ Y}` be an fpqc covering of algebraic spaces over `S`, indexed by a type `I`
 in any universe, and `f : X ⟶ Y` a morphism of algebraic spaces over `S`. Then `f` is unramified
@@ -298,3 +299,4 @@ theorem isUnramified_iff_forall_pullbackSnd_of_isFpqcCovering
 end AlgebraicGeometry.Space
 
 end
+end Stacks

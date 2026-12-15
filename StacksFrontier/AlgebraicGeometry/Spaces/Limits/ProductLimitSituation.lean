@@ -25,15 +25,17 @@ change `h_{c.pt} ⨯ X₀` to the limit, with the projections induced by `c`.
   schemes is cartesian over that morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (X₀ : AlgebraicSpaces B S hS)
 
 /-- The base change `X₀ ×_S V = h_V ⨯ X₀` of an algebraic space over `S` to a scheme over
 `S`. -/
@@ -111,3 +113,4 @@ theorem relativelyRepresentable_productSpaceMap {V V' : BigFppfOver B S hS} (k :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

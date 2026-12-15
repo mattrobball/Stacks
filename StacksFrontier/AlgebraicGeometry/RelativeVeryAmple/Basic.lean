@@ -221,7 +221,7 @@ so they are stated without the unused ones.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 
 universe u

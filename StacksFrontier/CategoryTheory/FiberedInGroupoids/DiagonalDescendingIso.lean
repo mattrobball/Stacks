@@ -39,15 +39,17 @@ its middle one is an identity and its other one lies over the isomorphism `eqToH
 is invertible, and `u` composed with its inverse lands in a diagonal object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
-variable {𝒮 : Type u₂} [Category.{v₂} 𝒮]
-variable {𝒮' : Type u₃} [Category.{v₃} 𝒮']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞]
+variable {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮]
+variable {𝒮' : Type u₃} [CategoryTheory.Category.{v₃} 𝒮']
 variable {p𝒮 : 𝒮 ⥤ 𝒞} {p𝒮' : 𝒮' ⥤ 𝒞} {G : 𝒮 ⥤ 𝒮'}
 
 attribute [local instance_reducible] diagonal
@@ -61,31 +63,31 @@ lemma isHomLift_id_of_map_eq_iso (hG : G ⋙ p𝒮' = p𝒮)
     (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G) (β : P.x ⟶ P.y) (hβ : G.map β = P.iso.hom) :
     p𝒮.IsHomLift (𝟙 P.base) β := by
   have _ := isHomLift_of_map_eq_iso hG P β hβ
-  refine IsHomLift.of_fac' p𝒮 (𝟙 P.base) β P.hx P.hy ?_
-  rw [IsHomLift.fac' p𝒮 (eqToHom P.hx) β]
+  refine CategoryTheory.IsHomLift.of_fac' p𝒮 (𝟙 P.base) β P.hx P.hy ?_
+  rw [CategoryTheory.IsHomLift.fac' p𝒮 (CategoryTheory.eqToHom P.hx) β]
   simp
 
 /-- A morphism `β` whose image under `G` is the comparison isomorphism of an object of the
 2-fibre product is invertible: it lies over the isomorphism `eqToHom P.hx`, and in a category
 fibred in groupoids a morphism over an isomorphism is an isomorphism. -/
-lemma isIso_of_map_eq_iso (h𝒮 : p𝒮.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮)
+lemma isIso_of_map_eq_iso (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮)) (hG : G ⋙ p𝒮' = p𝒮)
     (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G) (β : P.x ⟶ P.y) (hβ : G.map β = P.iso.hom) :
-    IsIso β := by
+    CategoryTheory.IsIso β := by
   have _ := isHomLift_of_map_eq_iso hG P β hβ
-  have _ := h𝒮.isStronglyCartesian_homLift (eqToHom P.hx) β
-  exact Functor.IsStronglyCartesian.isIso_of_base_isIso p𝒮 (eqToHom P.hx) β
+  have _ := h𝒮.isStronglyCartesian_homLift (CategoryTheory.eqToHom P.hx) β
+  exact CategoryTheory.Functor.IsStronglyCartesian.isIso_of_base_isIso p𝒮 (CategoryTheory.eqToHom P.hx) β
 
 /-- An object of the 2-fibre product whose comparison isomorphism descends is isomorphic to a
 diagonal object, namely to `Δ_G P.x`. -/
-noncomputable def isoDiagonalOfMapEqIso (h𝒮 : p𝒮.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮)
+noncomputable def isoDiagonalOfMapEqIso (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮)) (hG : G ⋙ p𝒮' = p𝒮)
     (P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G) (β : P.x ⟶ P.y) (hβ : G.map β = P.iso.hom) :
     (diagonal hG).obj P.x ≅ P := by
   have _ := isIso_of_map_eq_iso h𝒮 hG P β hβ
-  have _ : IsIso (homDiagonal hG P β hβ).hbase := by rw [homDiagonal_hbase]; infer_instance
-  have _ : IsIso (homDiagonal hG P β hβ).a := by rw [homDiagonal_a]; infer_instance
-  have _ : IsIso (homDiagonal hG P β hβ).b := by rw [homDiagonal_b]; infer_instance
+  have _ : CategoryTheory.IsIso (homDiagonal hG P β hβ).hbase := by rw [homDiagonal_hbase]; infer_instance
+  have _ : CategoryTheory.IsIso (homDiagonal hG P β hβ).a := by rw [homDiagonal_a]; infer_instance
+  have _ : CategoryTheory.IsIso (homDiagonal hG P β hβ).b := by rw [homDiagonal_b]; infer_instance
   have _ := isIso_of_components (homDiagonal hG P β hβ)
-  exact asIso (homDiagonal hG P β hβ)
+  exact CategoryTheory.asIso (homDiagonal hG P β hβ)
 
 /-- **A morphism to a diagonal object makes the comparison isomorphism descend.** If
 `u : P ⟶ Δ_G z` is any morphism of the 2-fibre product then the comparison isomorphism of `P` is
@@ -95,21 +97,21 @@ The second component `u.b` of `u` is strongly cartesian, because `p𝒮` is fibr
 it fills in a vertical `β` with `β ≫ u.b = u.a`; and `G u.b` is strongly cartesian in `𝒮'` for
 the same reason, so the equality `G β ≫ G u.b = G u.a = P.iso.hom ≫ G u.b` of two vertical
 morphisms may be cancelled. -/
-lemma exists_map_eq_iso_of_hom_to_diagonal (h𝒮 : p𝒮.IsFiberedInGroupoids)
-    (h𝒮' : p𝒮'.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮)
+lemma exists_map_eq_iso_of_hom_to_diagonal (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮))
+    (h𝒮' : (Functor.IsFiberedInGroupoids p𝒮')) (hG : G ⋙ p𝒮' = p𝒮)
     {P : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G} {z : 𝒮} (u : P ⟶ (diagonal hG).obj z) :
     ∃ β : P.x ⟶ P.y, G.map β = P.iso.hom := by
   have _ : p𝒮.IsHomLift u.hbase u.a := u.ha
   have _ : p𝒮.IsHomLift u.hbase u.b := u.hb
   have _ : p𝒮.IsStronglyCartesian u.hbase u.b := h𝒮.isStronglyCartesian_homLift _ _
   -- The vertical fill-in of `u.a` against `u.b`.
-  set β := Functor.IsStronglyCartesian.map p𝒮 u.hbase u.b
-    (Category.id_comp u.hbase).symm u.a
+  set β := CategoryTheory.Functor.IsStronglyCartesian.map p𝒮 u.hbase u.b
+    (CategoryTheory.Category.id_comp u.hbase).symm u.a
   have hfac : β ≫ u.b = u.a :=
-    Functor.IsStronglyCartesian.fac p𝒮 u.hbase u.b (Category.id_comp u.hbase).symm u.a
+    CategoryTheory.Functor.IsStronglyCartesian.fac p𝒮 u.hbase u.b (CategoryTheory.Category.id_comp u.hbase).symm u.a
   have _ : p𝒮.IsHomLift (𝟙 P.base) β :=
-    Functor.IsStronglyCartesian.map_isHomLift p𝒮 u.hbase u.b
-      (Category.id_comp u.hbase).symm u.a
+    CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift p𝒮 u.hbase u.b
+      (CategoryTheory.Category.id_comp u.hbase).symm u.a
   refine ⟨β, ?_⟩
   -- Cancel the strongly cartesian `G u.b`.
   have _ : p𝒮'.IsHomLift u.hbase (G.map u.b) := Functor.isHomLift_map_of_comp_eq hG u.hbase u.b
@@ -117,7 +119,7 @@ lemma exists_map_eq_iso_of_hom_to_diagonal (h𝒮 : p𝒮.IsFiberedInGroupoids)
   have _ : p𝒮'.IsHomLift (𝟙 P.base) (G.map β) :=
     Functor.isHomLift_map_of_comp_eq hG (𝟙 P.base) β
   have _ : p𝒮'.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
-  refine Functor.IsStronglyCartesian.ext p𝒮' u.hbase (G.map u.b) (𝟙 P.base) ?_
+  refine CategoryTheory.Functor.IsStronglyCartesian.ext p𝒮' u.hbase (G.map u.b) (𝟙 P.base) ?_
   rw [← G.map_comp, hfac]
   simpa using u.w
 
@@ -126,8 +128,8 @@ a morphism of the 2-fibre product and the comparison isomorphism of `Q` descends
 that of `P`: the hypothesis identifies `Q` with a diagonal object, and
 `CategoryTheory.TwoFibreProductOver.exists_map_eq_iso_of_hom_to_diagonal` applies to the
 composite. -/
-lemma exists_map_eq_iso_of_hom (h𝒮 : p𝒮.IsFiberedInGroupoids)
-    (h𝒮' : p𝒮'.IsFiberedInGroupoids) (hG : G ⋙ p𝒮' = p𝒮)
+lemma exists_map_eq_iso_of_hom (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮))
+    (h𝒮' : (Functor.IsFiberedInGroupoids p𝒮')) (hG : G ⋙ p𝒮' = p𝒮)
     {P Q : TwoFibreProductOver p𝒮 p𝒮 p𝒮' G G} (u : P ⟶ Q)
     (hQ : ∃ γ : Q.x ⟶ Q.y, G.map γ = Q.iso.hom) :
     ∃ β : P.x ⟶ P.y, G.map β = P.iso.hom := by
@@ -138,3 +140,4 @@ lemma exists_map_eq_iso_of_hom (h𝒮 : p𝒮.IsFiberedInGroupoids)
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

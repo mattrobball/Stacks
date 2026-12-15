@@ -44,7 +44,7 @@ here rather than carried; the other, [Stacks, Tag 0A9P], is
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,8 +54,8 @@ universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  {j k : CompactificationOf (Over.mk f.left)} (g : j ⟶ k)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  {j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (g : j ⟶ k)
 
 /-- **[Stacks, Tag 0A9K] for the cartesian square of an interior-preserving morphism of
 compactifications.**  The base change morphism of that square is the open immersion `j₂` of the
@@ -70,22 +70,22 @@ no hypothesis is carried. -/
   What this discharges is the instance argument IsIso (Stacks.Duality.refinementXi ..) of \
   Stacks.Duality.refinementBaseChange and of Stacks.Duality.refinementIso; the other instance \
   argument, Stacks 0A9P, is Stacks.Duality.isIso_refinementBaseChangePlus"]
-instance isIso_refinementXi (hg : CompactificationOf.PreservesInterior g) :
+instance isIso_refinementXi (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g) :
     IsIso (refinementXi f g hg) :=
-  letI := CompactificationOf.isProper_homMap g
+  letI := AlgebraicGeometry.CompactificationOf.isProper_homMap g
   @OpenImmersion.isIso_twistedInverseImagePushforwardBaseChange_of_isOpenImmersion.{u}
     X.left j.space X.left k.space
-    j.immersion (𝟙 X.left) (CompactificationOf.Hom.map g) k.immersion
+    j.immersion (𝟙 X.left) (AlgebraicGeometry.CompactificationOf.Hom.map g) k.immersion
     inferInstance inferInstance
     (isQuasicoherent_homology_derivedPushforward_of_qcqs j.immersion)
-    (isQuasicoherent_homology_derivedPushforward_of_qcqs (CompactificationOf.Hom.map g))
+    (isQuasicoherent_homology_derivedPushforward_of_qcqs (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left))
     (isQuasicoherent_homology_derivedPushforward_of_qcqs k.immersion)
     (AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward
-      (CompactificationOf.Hom.map g))
+      (AlgebraicGeometry.CompactificationOf.Hom.map g))
     (isLeftAdjoint_quasiCoherentDerivedPushforward_id X.left
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 X.left)))
-    (CompactificationOf.isPullback_of_preservesInterior g hg).flip
+    (AlgebraicGeometry.CompactificationOf.isPullback_of_preservesInterior g hg).flip
 
 end Stacks.Duality
 

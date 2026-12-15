@@ -65,13 +65,15 @@ stratification by gerbes, in
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 variable (𝒞 : BigFppfSite.{u}) (k : Type u) [CommRing k] (p : ℕ)
 
@@ -80,11 +82,11 @@ variable (𝒞 : BigFppfSite.{u}) (k : Type u) [CommRing k] (p : ℕ)
 Stacks 044Q, part (2), for that action, read at the terminal algebraic space of the big fppf
 site over `Spec ℤ`.  The hypothesis is that the site contain `U`. -/
 @[stacks 06RE "the quotient stack [U/G_m]"]
-noncomputable def quotientStack (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
+noncomputable def quotientStack (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
     BasedCategory
-      (BigFppfOver 𝒞 (Spec (.of (ULift.{u} ℤ))) (Space.contains_specULiftZ 𝒞)) :=
+      (BigFppfOver 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (Space.contains_specULiftZ 𝒞)) :=
   Stack.quotientStackOfGroupSchemeInSiteOnOver
-    (Space.representedAlgebraicSpace 𝒞 (Spec (.of (ULift.{u} ℤ)))
+    (Space.representedAlgebraicSpace 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
       (Space.contains_specULiftZ 𝒞)
       (Over.mk (𝟙 (𝒞.obj (Space.contains_specULiftZ 𝒞)))))
     (Space.multiplicativeGroupULiftSiteObject 𝒞)
@@ -97,20 +99,21 @@ Stacks 04TK for the action: the structure morphism of the group algebraic space
 04TK carries nothing beyond that smoothness. -/
 @[stacks 06RE "the quotient stack [U/G_m] is an algebraic stack"]
 theorem isAlgebraicStack_quotientStack
-    (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))) :
-    Stack.IsAlgebraicStack.{u, w} 𝒞 (Spec (.of (ULift.{u} ℤ)))
+    (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))) :
+    Stack.IsAlgebraicStack.{u, w} 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
       (Space.contains_specULiftZ 𝒞) (quotientStack 𝒞 k p hU) :=
   Stack.isAlgebraicStack_quotientStackOfGroupSchemeInSiteOnOver_of_isSmooth.{u, w}
-    (Space.representedAlgebraicSpace 𝒞 (Spec (.of (ULift.{u} ℤ)))
+    (Space.representedAlgebraicSpace 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))
       (Space.contains_specULiftZ 𝒞)
       (Over.mk (𝟙 (𝒞.obj (Space.contains_specULiftZ 𝒞)))))
     (Space.multiplicativeGroupULiftSiteObject 𝒞)
     (Space.multiplicativeGroupULiftSiteObjectGrpObj 𝒞)
     (action k p).action hU
     (Space.isSmooth_prod_fst_multiplicativeGroupULift 𝒞 _
-      (isAlgebraicSpace_yoneda 𝒞 (Spec (.of (ULift.{u} ℤ))) (Space.contains_specULiftZ 𝒞)
+      (isAlgebraicSpace_yoneda 𝒞 (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) (Space.contains_specULiftZ 𝒞)
         (Over.mk (𝟙 (𝒞.obj (Space.contains_specULiftZ 𝒞))))))
 
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

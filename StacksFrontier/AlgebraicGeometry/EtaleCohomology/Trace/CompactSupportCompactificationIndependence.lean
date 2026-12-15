@@ -66,7 +66,7 @@ The objects are those of the standard model of the derived category, in which
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -99,17 +99,17 @@ end Torsion
 section Hom
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) {j l : CompactificationOf (Over.mk f)} (g : j ⟶ l)
+  (f : X ⟶ Spec (.of k)) {j l : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ l)
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- The ambient proper morphism `ḡ : X̄_j ⟶ X̄_l` of a morphism of compactifications, as a
 morphism over `k`. -/
 abbrev compactificationHomOver : Over.mk j.toBase ⟶ Over.mk l.toBase :=
-  Over.homMk (CompactificationOf.Hom.map g) (CompactificationOf.map_comp_toBase g)
+  Over.homMk (AlgebraicGeometry.CompactificationOf.Hom.map g) (AlgebraicGeometry.CompactificationOf.map_comp_toBase g)
 
 /-- The ambient morphism `ḡ : X̄_j ⟶ X̄_l` of a morphism of compactifications is proper. -/
 instance isProper_compactificationHomOver_left : IsProper (compactificationHomOver f g).left :=
-  (inferInstance : IsProper (CompactificationOf.Hom.map g))
+  (inferInstance : IsProper (AlgebraicGeometry.CompactificationOf.Hom.map g))
 
 omit [Fintype k] in
 /-- The base change `ḡ_k̄` of the ambient morphism extends the identity of `X_k̄`. -/
@@ -120,11 +120,11 @@ lemma compactificationFieldBaseChangeImmersion_comp_fieldBaseChangeMap :
   refine pullback.hom_ext ?_ ?_
   · simp only [Category.assoc, fieldBaseChangeMap, pullback.lift_fst, Over.homMk_left]
     change compactificationFieldBaseChangeImmersion f j kbar ≫
-        pullback.fst j.toBase (specAlgebraMap k kbar) ≫ CompactificationOf.Hom.map g =
+        pullback.fst j.toBase (specAlgebraMap k kbar) ≫ AlgebraicGeometry.CompactificationOf.Hom.map g =
       compactificationFieldBaseChangeImmersion f l kbar ≫
         pullback.fst l.toBase (specAlgebraMap k kbar)
     rw [compactificationFieldBaseChange_immersion_comp_fst_assoc,
-      compactificationFieldBaseChange_immersion_comp_fst, CompactificationOf.immersion_comp_map]
+      compactificationFieldBaseChange_immersion_comp_fst, AlgebraicGeometry.CompactificationOf.immersion_comp_map]
   · simp only [Category.assoc, fieldBaseChangeMap, pullback.lift_snd, Category.comp_id]
     change compactificationFieldBaseChangeImmersion f j kbar ≫
         pullback.snd j.toBase (specAlgebraMap k kbar) =
@@ -261,20 +261,20 @@ end Single
 
 section LAdic
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+  {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  {j l : CompactificationOf (Over.mk f)} (g : j ⟶ l) (kbar : Type u) [Field kbar]
+  {j l : AlgebraicGeometry.CompactificationOf (Over.mk f)} (g : j ⟶ l) (kbar : Type u) [Field kbar]
   [Algebra k kbar] (F : LAdicSheaf B X ℓ)
 
 /-- Every term of a level of the tower placed in degree zero is killed by a positive integer. -/
@@ -430,18 +430,18 @@ end LAdic
 
 section Independence
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
+  {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k] [Fintype k]
   (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
@@ -453,7 +453,7 @@ field and two compactifications `j₁`, `j₂` of it, the geometric Frobenius en
 polynomial. Both are compared with a third compactification mapping to each
 ([Stacks, Tag 0ATU]), along which `RΓ_c` and its Frobenius are unchanged. -/
 theorem LAdicSheaf.charpoly_rationalGeometricCompactlySupportedFrobenius_eq_of_compactification
-    (j₁ j₂ : CompactificationOf (Over.mk f)) (F : LAdicSheaf B X ℓ) (i : ℤ)
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) (F : LAdicSheaf B X ℓ) (i : ℤ)
     [FiniteDimensional ℚ_[ℓ]
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f j₁ kbar F i)]
     [FiniteDimensional ℚ_[ℓ]

@@ -58,7 +58,7 @@ spelling the consumers of Stacks 0A94 over an object use.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open CategoryTheory Opposite _root_.Stacks.AlgebraicGeometry
 
 universe u
 

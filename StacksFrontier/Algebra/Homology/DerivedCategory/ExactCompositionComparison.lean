@@ -39,13 +39,15 @@ behaviour on the derived-functor units.
 * [Stacks Project, Tag 05T2](https://stacks.math.columbia.edu/tag/05T2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w w' w'' v v' v'' u u' u''
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -92,7 +94,7 @@ the comparison `R(G ∘ F) ≅ RF ⋙ RG` followed by the isomorphism `R(G ∘ F
 def rightDerivedFunctorPlusCompIsoOfExact :
     F.rightDerivedFunctorPlus ⋙ G.rightDerivedFunctorPlus ≅ H.rightDerivedFunctorPlus :=
   (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-      (fun I _ => G.rightAcyclic_of_exact (F.obj I))).symm ≪≫
+      (fun I _ => (rightAcyclic_of_exact G (F.obj I)))).symm ≪≫
     rightDerivedFunctorPlusNatIso e
 
 /-- The forward map of `rightDerivedFunctorPlusCompIsoOfExact` is the inverse of the comparison
@@ -100,7 +102,7 @@ def rightDerivedFunctorPlusCompIsoOfExact :
 theorem rightDerivedFunctorPlusCompIsoOfExact_hom :
     (rightDerivedFunctorPlusCompIsoOfExact F G H e).hom =
       (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-          (fun I _ => G.rightAcyclic_of_exact (F.obj I))).inv ≫
+          (fun I _ => (rightAcyclic_of_exact G (F.obj I)))).inv ≫
         (rightDerivedFunctorPlusNatIso e).hom := rfl
 
 /-- **The characterizing factorization of `rightDerivedFunctorPlusCompIsoOfExact`.** On a
@@ -112,37 +114,37 @@ theorem rightDerivedFunctorPlusCompIsoOfExact_fac (N : HomotopyCategory.Plus A) 
         G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app N) ≫
           (rightDerivedFunctorPlusCompIsoOfExact F G H e).hom.app
             (DerivedCategory.Plus.Qh.obj N) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusCompIso e).hom.app N) ≫
+      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso e).hom.app N) ≫
         H.rightDerivedFunctorPlusUnith.app N := by
   have hhom : (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-      (fun I _ => G.rightAcyclic_of_exact (F.obj I))).hom =
+      (fun I _ => (rightAcyclic_of_exact G (F.obj I)))).hom =
       rightDerivedFunctorPlusComp F G := rfl
   have h1 : G.rightDerivedFunctorPlusUnith.app (F.mapHomotopyCategoryPlus.obj N) ≫
       G.rightDerivedFunctorPlus.map (F.rightDerivedFunctorPlusUnith.app N) =
       DerivedCategory.Plus.Qh.map
-          ((mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N) ≫
+          ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N) ≫
         (F ⋙ G).rightDerivedFunctorPlusUnith.app N ≫
           (rightDerivedFunctorPlusCompIsoOfRightAcyclic F G
-            (fun I _ => G.rightAcyclic_of_exact (F.obj I))).hom.app
+            (fun I _ => (rightAcyclic_of_exact G (F.obj I)))).hom.app
               (DerivedCategory.Plus.Qh.obj N) := by
     rw [hhom, rightDerivedFunctorPlusComp_fac_app F G N, ← Category.assoc,
       ← DerivedCategory.Plus.Qh.map_comp, Iso.hom_inv_id_app,
       CategoryTheory.Functor.map_id, Category.id_comp]
-  have h2 := rightDerivedNatTrans_app (F ⋙ G).rightDerivedFunctorPlus
+  have h2 := Functor.rightDerivedNatTrans_app (F ⋙ G).rightDerivedFunctorPlus
     H.rightDerivedFunctorPlus (F ⋙ G).rightDerivedFunctorPlusUnith
     H.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso A)
-    (isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom N
-  have h3 : (mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N ≫
+    (Functor.isoWhiskerRight (mapHomotopyCategoryPlusNatIso e) DerivedCategory.Plus.Qh).hom N
+  have h3 : (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N ≫
       (mapHomotopyCategoryPlusNatIso e).hom.app N =
-      (mapHomotopyCategoryPlusCompIso e).hom.app N := by
+      (Functor.mapHomotopyCategoryPlusCompIso e).hom.app N := by
     rw [mapHomotopyCategoryPlusNatIso_hom]
     exact Stacks.Cohomology.BaseChange.mapHomotopyCategoryPlusCompIso_refl_hom_comp
       (Stacks.Cohomology.BaseChange.mapPlus e.hom |>.app N)
   rw [rightDerivedFunctorPlusCompIsoOfExact_hom, NatTrans.comp_app, ← Category.assoc,
     ← Category.assoc, h1]
   simp only [Category.assoc]
-  rw [Iso.hom_inv_id_app_assoc, rightDerivedFunctorPlusNatIso, rightDerivedNatIso_hom, h2,
-    ← Category.assoc, isoWhiskerRight_hom, Functor.whiskerRight_app,
+  rw [Iso.hom_inv_id_app_assoc, rightDerivedFunctorPlusNatIso, Functor.rightDerivedNatIso_hom, h2,
+    ← Category.assoc, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
     ← DerivedCategory.Plus.Qh.map_comp, h3]
 
 /-- **The characterizing factorization, solved for the inverse of the comparison.** When the
@@ -159,13 +161,13 @@ theorem rightDerivedFunctorPlusCompIsoOfExact_inv_app
           (asIso G.rightDerivedFunctorPlusUnith).inv.app
             (F.mapHomotopyCategoryPlus.obj N) =
       (asIso H.rightDerivedFunctorPlusUnith).inv.app N ≫
-        DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusCompIso e).inv.app N) := by
+        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso e).inv.app N) := by
   have h : (asIso G.rightDerivedFunctorPlusUnith).hom.app
         (F.mapHomotopyCategoryPlus.obj N) ≫
       G.rightDerivedFunctorPlus.map ((asIso F.rightDerivedFunctorPlusUnith).hom.app N) ≫
         (rightDerivedFunctorPlusCompIsoOfExact F G H e).hom.app
           (DerivedCategory.Plus.Qh.obj N) =
-      DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusCompIso e).hom.app N) ≫
+      DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusCompIso e).hom.app N) ≫
         (asIso H.rightDerivedFunctorPlusUnith).hom.app N :=
     rightDerivedFunctorPlusCompIsoOfExact_fac F G H e N
   have : IsIso ((asIso G.rightDerivedFunctorPlusUnith).hom.app
@@ -197,3 +199,4 @@ end ExactComposition
 end CategoryTheory.Functor
 
 end
+end Stacks

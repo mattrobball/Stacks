@@ -519,7 +519,7 @@ section Completeness
 
 variable {A : Type u} [CommRing A]
 
-open StacksDraft.DerivedInverseLimit (shiftSubMul shiftSubMul_naturality shiftSubMul_isIso_pi
+open _root_.Stacks.StacksDraft.DerivedInverseLimit (shiftSubMul shiftSubMul_naturality shiftSubMul_isIso_pi
   shiftSubMul_isIso_of_pow_smul_id_eq_zero oneSubSmulShift_eq_shiftSubMul)
 
 private theorem isDerivedComplete_of_milnorTriangle
@@ -531,7 +531,7 @@ private theorem isDerivedComplete_of_milnorTriangle
       (Pi.lift fun n : ℕ ↦ Pi.π D n - Pi.π D (n + 1) ≫ t n) δ ∈
         distTriang (DerivedCategory (ModuleCat.{max u v} A)))
     (hzero : ∀ f ∈ I, ∀ n : ℕ, ∃ e : ℕ, f ^ e • 𝟙 (D n) = 0) :
-    _root_.IsDerivedComplete I K := by
+    IsDerivedComplete I K := by
   intro f hf
   have hterm : ∀ n, IsIso (shiftSubMul (D n) f) := fun n ↦
     let ⟨e, he⟩ := hzero f hf n
@@ -615,7 +615,7 @@ private theorem isDerivedComplete_of_restricted_system
         Pi.π (fun n : ℕ => F.obj (.op n)) (n + 1) ≫
           F.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang (DerivedCategory (ModuleCat.{max u v} A))) :
-    _root_.IsDerivedComplete I K := by
+    IsDerivedComplete I K := by
   refine isDerivedComplete_of_milnorTriangle I (fun n => F.obj (.op n))
     (fun n => F.map (homOfLE (Nat.le_succ n)).op) K p δ hK fun f hf n => ⟨n + 1, ?_⟩
   calc f ^ (n + 1) • 𝟙 (F.obj (.op n))
@@ -631,7 +631,7 @@ section Tower
 
 attribute [local instance] StacksDraft.DerivedInverseLimit.extendScalarsGeneral_additive
 
-open StacksDraft.DerivedInverseLimit (restrictScalars_transition_compatibility)
+open _root_.Stacks.StacksDraft.DerivedInverseLimit (restrictScalars_transition_compatibility)
 
 /-- The unit of extension of scalars along a surjection is surjective. -/
 private theorem surjective_extendRestrictScalarsAdj_unit {R S : Type u} [CommRing R] [CommRing S]
@@ -932,7 +932,7 @@ private lemma flat_limit_and_preservesLimit_quotient
       ⟨fun r s m => mul_smul (e r) s m⟩
     have := hflat n
     exact Module.Flat.trans _ (A ⧸ I ^ n) _
-  obtain ⟨hfM, hT⟩ := _root_.flat_limit_and_tensor_limit_of_flat_quotients I'
+  obtain ⟨hfM, hT⟩ := flat_limit_and_tensor_limit_of_flat_quotients I'
     (M ⋙ E) qm hs hf hsurjective
   constructor
   · have := hfM
@@ -1115,7 +1115,7 @@ private theorem bounded_complete_and_reductions_of_flat_models
           F.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang (DerivedCategory (ModuleCat.{max u v} A))) :
     DerivedCategory.TStructure.t.minus K ∧
-      _root_.IsDerivedComplete I K ∧
+      IsDerivedComplete I K ∧
       ∀ n : ℕ, IsIso (((adj n).homEquiv _ _).symm
         (p ≫ Pi.π (fun n : ℕ => F.obj (.op n)) n ≫ (e n).hom)) := by
   let M := restrictedProjectiveTower.{u, v} I P g
@@ -1378,7 +1378,7 @@ public theorem isDerivedComplete_and_reduction_isIso_of_isDerivedLimit
               F.map (homOfLE (Nat.le_succ n)).op) δ ∈
             distTriang (DerivedCategory (ModuleCat.{max u v} A)) →
         DerivedCategory.TStructure.t.minus K ∧
-          _root_.IsDerivedComplete I K ∧
+          IsDerivedComplete I K ∧
           ∀ n : ℕ, IsIso (((adj n).homEquiv _ _).symm
             (p ≫ Pi.π (fun n : ℕ => F.obj (.op n)) n ≫ (e n).hom)) := by
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{max u v} A)) :=

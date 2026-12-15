@@ -40,7 +40,7 @@ As a consequence, axiom (A9) follows from (A1)–(A8): for a smooth divisor `i :
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.VectorBundleKZero
   Stacks.Chow
 
 universe u w
@@ -59,8 +59,8 @@ theorem pushforward_unitTw_eq_cycleClass_of_lt_of_globalSections (hA8 : 𝔚.Glo
     {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X) [IsClosedImmersion i.hom.left]
     {m e : ℕ}
     (hZ : IsNonemptyEquidimensional Z e) (hX : IsNonemptyEquidimensional X (m + 1))
-    (he : e + 1 < m + 1) (α : VectorBundleKZero X.obj.left)
-    (hα : VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
+    (he : e + 1 < m + 1) (α : AlgebraicGeometry.VectorBundleKZero X.obj.left)
+    (hα : AlgebraicGeometry.VectorBundleKZero.pullback i.hom.left α = classOf _ (centreConormal i)) :
     𝔚.toWeilData.pushforward 𝔚.perfectPairing i hZ hX 0 0 (2 * ((m + 1 - e : ℕ) : ℤ))
         ((m + 1 - e : ℕ) : ℤ) (by omega) (by omega) (𝔚.toWeilData.unitTw Z 0 0 rfl) =
       𝔚.toWeilData.cycleClass X ((m + 1 - e : ℕ) : ℤ)
@@ -90,7 +90,7 @@ theorem pushforward_unitTw_eq_cycleClass_of_conormal_of_ne_one (hA8 : 𝔚.Globa
     {e d : ℕ}
     (hZ : IsNonemptyEquidimensional Z e) (hX : IsNonemptyEquidimensional X d) (c : ℤ)
     (hc : c = d - e) (hc1 : c ≠ 1)
-    (hK : ∃ β : VectorBundleKZero X.obj.left, pullbackRingHom i.hom.left β =
+    (hK : ∃ β : AlgebraicGeometry.VectorBundleKZero X.obj.left, pullbackRingHom i.hom.left β =
       classOf Z.obj.left (Stacks.Conormal.conormalSheaf i.hom.left)) :
     𝔚.toWeilData.pushforward 𝔚.perfectPairing i hZ hX 0 0 (2 * c) c (by omega) (by omega)
         (𝔚.toWeilData.unitTw Z 0 0 rfl) =
@@ -106,7 +106,7 @@ theorem pushforward_unitTw_eq_cycleClass_of_conormal_of_ne_one (hA8 : 𝔚.Globa
     obtain rfl : c = ((m + 1 - e : ℕ) : ℤ) := by omega
     obtain ⟨β, hβ⟩ := hK
     exact 𝔚.pushforward_unitTw_eq_cycleClass_of_lt_of_globalSections hA8 i hZ hX
-      (by omega) β (by rwa [VectorBundleKZero.pullback_apply_eq_pullbackRingHom])
+      (by omega) β (by rwa [pullback_apply_eq_pullbackRingHom])
 
 /-- **`i_*1 = γ([Z])` for every closed immersion** `i : Z ⟶ X` of nonempty smooth projective
 equidimensional schemes over `k` (the hypothesis of Lemma 0FIP), under (A1)–(A8): Lemma 0FIR
@@ -154,7 +154,7 @@ private theorem eq_trace_of_traceContract
     (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ) (hX : IsNonemptyEquidimensional X d)
     (lam : tateTwist F 𝔚.tate (𝔚.grade X (2 * (d : ℤ))) d →ₗ[F] F)
     (hlam : 𝔚.traceContract 𝔚.kunneth X d lam
-      (𝔚.γ (prod X X) d (diagonalClass X d)) = 1) :
+      (𝔚.γ (WeilCohomology.SmoothProjectiveScheme.prod X X) d (diagonalClass X d)) = 1) :
     lam = 𝔚.toWeilData.trace X d hX :=
   𝔚.isCohomologicalChernCharacter.trace_unique 𝔚.coproduct 𝔚.projectiveBundle 𝔚.divisor
     𝔚.kunneth 𝔚.blowup X d hX _ _ hlam

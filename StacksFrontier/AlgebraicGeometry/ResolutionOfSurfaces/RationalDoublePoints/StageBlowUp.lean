@@ -46,23 +46,25 @@ input of `AlgebraicGeometry.exists_singularPointBlowupChain_isRegular_of_wellFou
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The dimension of a scheme is the supremum of the dimensions of its local rings**, so it is
 bounded by any bound on them. -/
 @[ega "IV 5.1.4" "partial"]
-theorem topologicalKrullDim_le_of_forall_ringKrullDim_stalk_le (X : Scheme.{u})
+theorem topologicalKrullDim_le_of_forall_ringKrullDim_stalk_le (X : AlgebraicGeometry.Scheme.{u})
     (n : WithBot ℕ∞) (h : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ n) :
     topologicalKrullDim X ≤ n := by
   rw [topologicalKrullDim, Order.krullDim_eq_of_orderIso (irreducibleSetEquivPoints (α := X)),
     Order.krullDim_eq_iSup_coheight]
-  exact iSup_le fun x => (ringKrullDim_stalk_eq_coheight x) ▸ h x
+  exact iSup_le fun x => (AlgebraicGeometry.ringKrullDim_stalk_eq_coheight x) ▸ h x
 
 /-- Being a normal domain transports along a ring isomorphism. -/
 private theorem isDomain_and_isIntegrallyClosed_of_ringEquiv {R R' : Type*} [CommRing R]
@@ -73,13 +75,13 @@ private theorem isDomain_and_isIntegrallyClosed_of_ringEquiv {R R' : Type*} [Com
 /-- **The conditions on a stage of the resolution of a rational double point**: a locally
 Noetherian normal scheme of dimension at most two with finitely many singular points, the local
 ring at each of which is the ring of a Situation [Stacks, Tag 0BGC]. -/
-def IsRationalDoublePointStage (W : Scheme.{u}) : Prop :=
-  IsLocallyNoetherian W ∧ IsNormal W ∧ topologicalKrullDim W ≤ 2 ∧ (singularLocus W).Finite ∧
+def IsRationalDoublePointStage (W : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  AlgebraicGeometry.IsLocallyNoetherian W ∧ IsNormal W ∧ topologicalKrullDim W ≤ 2 ∧ (singularLocus W).Finite ∧
     ∀ w ∈ singularLocus W, ∃ S : RationalDoublePointSituation.{u},
       Nonempty (S.A ≃+* W.presheaf.stalk w)
 
 /-- The measure of a stage: the multiset of the completion classes of its singular points. -/
-def stageMeasure (W : Scheme.{u}) : Multiset (Quotient (isIsomorphicSetoid CommRingCat.{u})) := by
+def stageMeasure (W : AlgebraicGeometry.Scheme.{u}) : Multiset (_root_.Quotient (isIsomorphicSetoid CommRingCat.{u})) := by
   classical
   exact if h : (singularLocus W).Finite then
     h.toFinset.val.map fun w => completionClass (W.presheaf.stalk w) else 0
@@ -93,14 +95,14 @@ theorem finite_singularLocus_blowUp (S : RationalDoublePointSituation.{u}) :
     (singularLocus (blowUp (maximalIdealSheaf S.A))).Finite := by
   obtain ⟨k, hsq⟩ := exists_isPullback_blowUp_adicCompletion S.A
   have := S.isLocallyNoetherian_blowUp
-  have : IsLocallyNoetherian (blowUp (maximalIdealSheaf
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf
       (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A))) :=
     S.completion.isLocallyNoetherian_blowUp
   have := S.completion.isLocallyNoetherian_blowUp
   have := S.completion.isNormal_blowUp
-  have : IsNoetherian (blowUp (maximalIdealSheaf S.completion.A)) := by
+  have : AlgebraicGeometry.IsNoetherian (blowUp (maximalIdealSheaf S.completion.A)) := by
     have : CompactSpace (blowUp (maximalIdealSheaf S.completion.A)) :=
-      QuasiCompact.compactSpace_of_compactSpace (blowUpToBase (maximalIdealSheaf S.completion.A))
+      AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (blowUpToBase (maximalIdealSheaf S.completion.A))
     exact ⟨⟩
   have hfin : (singularLocus (blowUp (maximalIdealSheaf S.completion.A))).Finite := by
     refine finite_singularLocus_of_locallyOfFiniteType_over_completeLocalRing S.completion.A
@@ -108,7 +110,7 @@ theorem finite_singularLocus_blowUp (S : RationalDoublePointSituation.{u}) :
     rw [topologicalKrullDim_eq_of_isModification_spec S.completion.A _
       S.completion.isModification_blowUpToBase, S.completion.dimension_two]
   refine (hfin.image k).subset fun z hz => ?_
-  obtain ⟨y, hy1, hy2⟩ := Scheme.exists_preimage_of_isPullback hsq
+  obtain ⟨y, hy1, hy2⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq
     (IsLocalRing.closedPoint (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A)) z
     (by rw [S.blowUpToBase_eq_closedPoint_of_mem_singularLocus z hz]
         exact specMapAdicCompletion_closedPoint S.A)
@@ -127,39 +129,39 @@ end RationalDoublePointSituation
 
 section BlowUp
 
-variable {W : Scheme.{u}} (w : W) (hw : IsClosed ({w} : Set W))
+variable {W : AlgebraicGeometry.Scheme.{u}} (w : W) (hw : IsClosed ({w} : Set W))
 
 include hw in
 /-- Off the centre the blowup morphism is an isomorphism on local rings. -/
 theorem isIso_stalkMap_blowUpToBase_of_ne
-    (q : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
-    (hq : blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q ≠ w) :
+    (q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
+    (hq : blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q ≠ w) :
     IsIso ((blowUpToBase
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).stalkMap q) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).stalkMap q) :=
   isIso_stalkMap_of_isIso_morphismRestrict _
     (isIso_blowUpToBase_restrict_compl_support _) (by
-      change (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) q ∉
-        ((Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)).support : Set W)
-      rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
+      change (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) q ∉
+        ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)).support : Set W)
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
       exact hq)
 
 include hw in
 /-- Off the centre the blowup morphism is injective. -/
 theorem blowUpToBase_injOn_of_ne :
-    Set.InjOn (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
-      {q | blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q ≠ w} := by
+    Set.InjOn (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)))
+      {q | blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q ≠ w} := by
   intro q₁ hq₁ q₂ _ h
   refine blowUpToBase_injective_of_notMem_support _ ?_ h
-  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   exact hq₁
 
 include hw in
 /-- Off the centre the blowup morphism is surjective. -/
 theorem exists_blowUpToBase_eq_of_ne (x : W) (hx : x ≠ w) :
-    ∃ q : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
-      blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q = x := by
+    ∃ q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
+      blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q = x := by
   refine exists_blowUpToBase_eq_of_notMem_support _ ?_
-  rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   exact hx
 
 /-- **Points of the blowup of a stage over a rational double point**: every point over the centre
@@ -168,16 +170,16 @@ every singular point of that blowup comes from a point over the centre. -/
 theorem exists_isPullback_blowUp_stage (S : RationalDoublePointSituation.{u})
     (e : S.A ≃+* W.presheaf.stalk w) :
     ∃ h : blowUp (maximalIdealSheaf S.A) ⟶
-        blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
+        blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
       Function.Injective h ∧
       (∀ z, IsIso (h.stalkMap z)) ∧
-      (∀ q : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
-        blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q = w →
+      (∀ q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
+        blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q = w →
           ∃ z, h z = q) := by
   obtain ⟨h, hsq, _, _⟩ := exists_isPullback_blowUp_maximalIdealSheaf S.A w hw e
   refine ⟨h, h.isEmbedding.injective, fun z => isIso_stalkMap_of_flat_isPreimmersion h z,
     fun q hq => ?_⟩
-  obtain ⟨z, -, hz⟩ := Scheme.exists_preimage_of_isPullback hsq (closedPoint S.A) q
+  obtain ⟨z, -, hz⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq (closedPoint S.A) q
     (by rw [hq]; exact specToOfRingEquivStalk_closedPoint S.A w e)
   exact ⟨z, hz⟩
 
@@ -187,19 +189,19 @@ situation. -/
 theorem exists_stalk_cases_blowUp (S : RationalDoublePointSituation.{u})
     (e : S.A ≃+* W.presheaf.stalk w) :
     ∃ h : blowUp (maximalIdealSheaf S.A) ⟶
-        blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
-      ∀ q : blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q ≠ w ∧
+        blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
+      ∀ q : blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)),
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q ≠ w ∧
           Nonempty ((blowUp
-              (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).presheaf.stalk q ≃+*
+              (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).presheaf.stalk q ≃+*
             W.presheaf.stalk
-              (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q))) ∨
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q = w ∧
+              (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q))) ∨
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)) q = w ∧
           ∃ z, h z = q ∧
           Nonempty ((blowUp
-              (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).presheaf.stalk q ≃+*
+              (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))).presheaf.stalk q ≃+*
             (blowUp (maximalIdealSheaf S.A)).presheaf.stalk z)) := by
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
   obtain ⟨h, -, hiso, hsurj⟩ := exists_isPullback_blowUp_stage w hw S e
   refine ⟨h, fun q => ?_⟩
   by_cases hq : blowUpToBase I q = w
@@ -212,7 +214,7 @@ theorem exists_stalk_cases_blowUp (S : RationalDoublePointSituation.{u})
 end BlowUp
 
 /-- Singularity of a point only depends on its local ring up to isomorphism. -/
-private theorem mem_singularLocus_iff_of_ringEquiv {X Y : Scheme.{u}} {x : X} {y : Y}
+private theorem mem_singularLocus_iff_of_ringEquiv {X Y : AlgebraicGeometry.Scheme.{u}} {x : X} {y : Y}
     (e : X.presheaf.stalk x ≃+* Y.presheaf.stalk y) : x ∈ singularLocus X ↔ y ∈ singularLocus Y :=
   not_congr
     ⟨fun (_ : IsRegularLocalRing _) => IsRegularLocalRing.of_ringEquiv e,
@@ -220,7 +222,7 @@ private theorem mem_singularLocus_iff_of_ringEquiv {X Y : Scheme.{u}} {x : X} {y
 
 /-- The measure of a scheme with finitely many singular points, one of which is `w`, splits off
 the class of `w`. -/
-theorem stageMeasure_eq_add_of_mem_singularLocus {W : Scheme.{u}} (hfin : (singularLocus W).Finite)
+theorem stageMeasure_eq_add_of_mem_singularLocus {W : AlgebraicGeometry.Scheme.{u}} (hfin : (singularLocus W).Finite)
     {w : W} (hsing : w ∈ singularLocus W) :
     stageMeasure W = (hfin.sdiff (t := {w})).toFinset.val.map
         (fun x => completionClass (W.presheaf.stalk x)) +
@@ -237,7 +239,7 @@ theorem stageMeasure_eq_add_of_mem_singularLocus {W : Scheme.{u}} (hfin : (singu
 
 section StalkCases
 
-variable {Y W Z : Scheme.{u}} {f : Y ⟶ W} {h : Z ⟶ Y} {w : W}
+variable {Y W Z : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ W} {h : Z ⟶ Y} {w : W}
 
 /-- The singular points of `Y` are those off the fibre over `w` together with those on it. -/
 theorem singularLocus_eq_union_sep (f : Y ⟶ W) (w : W) :
@@ -356,7 +358,7 @@ end StalkCases
 namespace IsRationalDoublePointStage
 
 /-- A singular point of a stage is closed. -/
-theorem isClosed_of_mem_singularLocus {W : Scheme.{u}} (hW : IsRationalDoublePointStage W)
+theorem isClosed_of_mem_singularLocus {W : AlgebraicGeometry.Scheme.{u}} (hW : IsRationalDoublePointStage W)
     (w : W) (hsing : w ∈ singularLocus W) : IsClosed ({w} : Set W) := by
   obtain ⟨hloc, hnorm, hdim, -, -⟩ := hW
   exact isClosed_singleton_of_mem_singularLocus W hdim w hsing
@@ -367,25 +369,25 @@ local rings of the blowup of the spectrum of the local ring at the centre, which
 dimension two with finitely many singular points, each a Situation 0BGC; and the classes of the
 new singular points over the centre are `AlgebraicGeometry.blowUpSingularRel`-smaller than the
 class of the centre. -/
-theorem blowUp_of_mem_singularLocus {W : Scheme.{u}} (hW : IsRationalDoublePointStage W) (w : W)
+theorem blowUp_of_mem_singularLocus {W : AlgebraicGeometry.Scheme.{u}} (hW : IsRationalDoublePointStage W) (w : W)
     (hw : IsClosed ({w} : Set W)) (hsing : w ∈ singularLocus W) :
     IsRationalDoublePointStage
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) ∧
+        (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))) ∧
       Relation.CutExpand blowUpSingularRel
-        (stageMeasure (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))))
+        (stageMeasure (blowUp (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W))))
         (stageMeasure W) := by
   classical
   obtain ⟨hloc, hnorm, hdim, hfin, hrdp⟩ := hW
   obtain ⟨S, ⟨e⟩⟩ := hrdp w hsing
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
   obtain ⟨h, hstalk⟩ := exists_stalk_cases_blowUp w hw S e
   have := S.isLocallyNoetherian_blowUp
   have := S.isNormal_blowUp
   have hdimS : topologicalKrullDim (blowUp (maximalIdealSheaf S.A)) ≤ 2 := by
     rw [topologicalKrullDim_eq_of_isModification_spec S.A _ S.isModification_blowUpToBase,
       S.dimension_two]
-  have : IsLocallyNoetherian (blowUp I) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase I)
+  have : AlgebraicGeometry.IsLocallyNoetherian (blowUp I) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase I)
   let A : Set (blowUp I) := {q | q ∈ singularLocus (blowUp I) ∧ blowUpToBase I q ≠ w}
   let B : Set (blowUp I) := {q | q ∈ singularLocus (blowUp I) ∧ blowUpToBase I q = w}
   have hAimage : Set.BijOn (blowUpToBase I) A (singularLocus W \ {w}) :=
@@ -400,7 +402,7 @@ theorem blowUp_of_mem_singularLocus {W : Scheme.{u}} (hW : IsRationalDoublePoint
     topologicalKrullDim_le_of_stalk_cases hstalk hdim hdimS, hfinB,
     forall_exists_situation_of_stalk_cases hstalk hrdp
       S.exists_situation_of_mem_singularLocus_blowUp⟩, ?_⟩
-  let cls : ∀ {X : Scheme.{u}}, X → Quotient (isIsomorphicSetoid CommRingCat.{u}) :=
+  let cls : ∀ {X : AlgebraicGeometry.Scheme.{u}}, X → _root_.Quotient (isIsomorphicSetoid CommRingCat.{u}) :=
     fun {X} x => completionClass (X.presheaf.stalk x)
   have hmW : stageMeasure W = (hfin.sdiff (t := {w})).toFinset.val.map cls + {cls w} :=
     stageMeasure_eq_add_of_mem_singularLocus hfin hsing
@@ -426,8 +428,8 @@ stage has a finite sequence of blowups in singular closed points, all of whose m
 stages, ending in a regular scheme. -/
 theorem exists_singularPointBlowupChain_isRegular_of_forall_acc
     (hacc : ∀ S : RationalDoublePointSituation.{u}, Acc blowUpSingularRel (completionClass S.A))
-    (X : Scheme.{u}) (hX : IsRationalDoublePointStage X) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X),
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : IsRationalDoublePointStage X) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X),
       SingularPointBlowupChain IsRationalDoublePointStage X Y f ∧ IsRegular Y := by
   have hwf : WellFounded (@blowUpSingularRel.{u}) := by
     refine ⟨fun a => Acc.intro _ fun a' ha' => ?_⟩
@@ -452,3 +454,4 @@ theorem exists_singularPointBlowupChain_isRegular_of_forall_acc
 end AlgebraicGeometry
 
 end
+end Stacks

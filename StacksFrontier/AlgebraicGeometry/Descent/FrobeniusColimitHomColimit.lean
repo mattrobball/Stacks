@@ -52,9 +52,10 @@ the same morphism exactly when they agree after raising
 * [Stacks Project, Tag 0EXA](https://stacks.math.columbia.edu/tag/0EXA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -65,8 +66,8 @@ variable {C : Type u} [Category.{v} C] {F : C ⥤ C}
 /-- The Hom-set `Hom_C(F^{N - n}E, F^{N - m}G)` at the absolute level `N = max(n, m) + k`, for the
 objects `A = (E, n)` and `B = (G, m)` of `colim_F C`. -/
 abbrev HomAt (A B : EndoColim F) (k : ℕ) : Type v :=
-  (F.endoIter (max A.stage B.stage + k - A.stage)).obj A.obj ⟶
-    (F.endoIter (max A.stage B.stage + k - B.stage)).obj B.obj
+  ((Functor.endoIter F (max A.stage B.stage + k - A.stage))).obj A.obj ⟶
+    ((Functor.endoIter F (max A.stage B.stage + k - B.stage))).obj B.obj
 
 /-- The transition map of the diagram of Hom-sets from the level `k` to the level `k' ≥ k`: apply
 `F^{k' - k}`. -/
@@ -191,3 +192,4 @@ lemma homEquivColimit_homAtOf (A B : EndoColim F) (k : ℕ) (f : HomAt A B k) :
 end CategoryTheory.EndoColim
 
 end
+end Stacks

@@ -79,9 +79,9 @@ hypercohomology of the derived internal Hom `RSheafHom(L, M)` is the group of mo
 def derivedSheafHomGlobalSectionsEquiv (L M : DerivedCategory (StructureSheafModules Rc)) :
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
         ((derivedModuleGlobalSections (ringedSite Rc)).obj
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) :
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) :
         Type u) ≃+ (L ⟶ M) :=
-  RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) L M
+  AlgebraicGeometry.RingedSite.derivedSheafHomGlobalSectionsEquiv (ringedSite Rc) L M
 
 variable (U : Opens X)
   [PreservesFiniteLimits (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U)]
@@ -94,7 +94,7 @@ of morphisms `L|_U ⟶ M|_U` in the derived category of `O_U`-modules. -/
 def derivedSheafHomSectionsEquiv (L M : DerivedCategory (StructureSheafModules Rc)) :
     ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
         ((Stacks.Cohomology.Localization.derivedSectionsOverObject (ringedSite Rc) U).obj
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) :
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) :
         Type u) ≃+
       ((SheafOfModules.overFunctor.{u} (structureSheaf Rc) U).mapDerivedCategory.obj L ⟶
         (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U).mapDerivedCategory.obj M) := by
@@ -106,7 +106,7 @@ def derivedSheafHomSectionsEquiv (L M : DerivedCategory (StructureSheafModules R
       (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O) U) :=
     ‹PreservesFiniteColimits (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U)›
-  exact RingedSite.derivedSheafHomSectionsEquiv (ringedSite Rc) U L M
+  exact AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv (ringedSite Rc) U L M
 
 /-- **Stacks 08DK over an open is natural in both variables.**  For `φ : L' ⟶ L` and
 `ψ : M ⟶ M'` the morphism induced on `RSheafHom` carries the identification of
@@ -118,13 +118,13 @@ theorem derivedSheafHomSectionsEquiv_naturality
     {L L' M M' : DerivedCategory (StructureSheafModules Rc)} (φ : L' ⟶ L) (ψ : M ⟶ M')
     (ξ : ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).obj
         ((Stacks.Cohomology.Localization.derivedSectionsOverObject (ringedSite Rc) U).obj
-          (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) :
+          (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L)).obj M)) :
         Type u)) :
     derivedSheafHomSectionsEquiv Rc U L' M'
         ((DerivedCategory.homologyFunctor AddCommGrpCat.{u} 0).map
           ((Stacks.Cohomology.Localization.derivedSectionsOverObject (ringedSite Rc) U).map
-            (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).map φ.op).app M ≫
-              ((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L')).map ψ)) ξ) =
+            (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).map φ.op).app M ≫
+              ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj (op L')).map ψ)) ξ) =
       (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U).mapDerivedCategory.map φ ≫
         derivedSheafHomSectionsEquiv Rc U L M ξ ≫
           (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U).mapDerivedCategory.map ψ := by
@@ -136,7 +136,7 @@ theorem derivedSheafHomSectionsEquiv_naturality
       (SheafOfModules.overFunctor.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedSite Rc).O) U) :=
     ‹PreservesFiniteColimits (SheafOfModules.overFunctor.{u} (structureSheaf Rc) U)›
-  exact RingedSite.derivedSheafHomSectionsEquiv_naturality (ringedSite Rc) U φ ψ ξ
+  exact AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv_naturality (ringedSite Rc) U φ ψ ξ
 
 end Stacks.SheafOfModules
 

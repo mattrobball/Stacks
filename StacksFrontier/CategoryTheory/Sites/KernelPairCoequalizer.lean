@@ -41,11 +41,13 @@ site, and a later pass should re-derive it from this result.
 * [Stacks Project, Tag 086K](https://stacks.math.columbia.edu/tag/086K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe w v u
 
@@ -268,3 +270,4 @@ noncomputable def isColimitCoforkOfKernelPair (s t : R ⟶ U) (φ : U ⟶ F)
 end CategoryTheory.Sheaf
 
 end
+end Stacks

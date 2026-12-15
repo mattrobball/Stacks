@@ -104,7 +104,7 @@ namespace Stacks.Chow
 /-- The exterior product `x × y` depends on the class `x` only up to heterogeneous equality: the
 structure morphism of the first factor and the degree of `x` may be replaced by equal ones. -/
 theorem chowExteriorProduct_tmul_heq_of_heq (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) {A T : Scheme.{u}}
     {sA sA' : A ⟶ C.S} [LocallyOfFiniteType sA] [LocallyOfFiniteType sA'] (hA : sA = sA')
     (sT : T ⟶ C.S) [LocallyOfFiniteType sT] {n n' : ℤ} (hn : n = n') (m : ℤ)
@@ -331,7 +331,7 @@ caps as the exterior product with its value `c ∩ [X]_d`
 (`Stacks.Chow.BivariantClass.capBase_eq_chowExteriorProduct_of_field`), so
 `c ∩ β = D ∩ ((c ∩ [X]_d) × β)`, which is the intersection product. -/
 theorem cap_id_eq_intersectionProduct
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass (fieldChowSituation k) (gysinSystemOfInvertible (fieldChowSituation k))
         (f₂ ≫ (pullback.fst sX sX ≫ sX)) (pullback.fst sX sX ≫ sX) f₂ rfl p₂),
       BivariantCommute (fieldChowSituation k) (gysinSystemOfInvertible (fieldChowSituation k))
@@ -421,7 +421,7 @@ The class `D` and its two properties are carried: for `X` smooth over `k` the Gy
 diagonal has them, by Stacks 0FBP and Stacks 0FBS, and the form of Stacks 0FC2 for smooth `X`
 instantiates `D` with that class. -/
 theorem chowCohomologyCap_eq_intersectionProduct
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass (fieldChowSituation k) (gysinSystemOfInvertible (fieldChowSituation k))
         (f₂ ≫ (pullback.fst sX sX ≫ sX)) (pullback.fst sX sX ≫ sX) f₂ rfl p₂),
       BivariantCommute (fieldChowSituation k) (gysinSystemOfInvertible (fieldChowSituation k))
@@ -472,7 +472,7 @@ The class `D` and its two properties are carried: for `X` smooth over `k` and eq
 dimension `d` the Gysin class of the diagonal has them, by Stacks 0FBP and Stacks 0FBS, and the
 form of Stacks 0FC2 for smooth `X` instantiates `D` with that class. -/
 theorem chowCohomologyCapFundamentalClass_mulId
-    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
+    (hcomm : ∀ {Z₂ : Scheme.{u}} (f₂ : Z₂ ⟶ Limits.pullback sX sX) [LocallyOfFiniteType f₂] (p₂ : ℤ)
       (c₂ : BivariantClass (fieldChowSituation k) (gysinSystemOfInvertible (fieldChowSituation k))
         (f₂ ≫ (pullback.fst sX sX ≫ sX)) (pullback.fst sX sX ≫ sX) f₂ rfl p₂),
       BivariantCommute (fieldChowSituation k) (gysinSystemOfInvertible (fieldChowSituation k))

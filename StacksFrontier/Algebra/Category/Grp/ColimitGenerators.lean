@@ -46,6 +46,7 @@ consumer need it; it is not stated here because none does.
 * [Stacks Project, Tag 0F6P](https://stacks.math.columbia.edu/tag/0F6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -53,8 +54,9 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
-open Colimits
+open _root_.AddCommGrpCat.Colimits
 
 variable {J : Type u} [Category.{v} J] (D : J ⥤ AddCommGrpCat.{w}) [HasColimit D]
 
@@ -79,15 +81,16 @@ public theorem exists_colimitListSum_eq (g : ↑(colimit D)) :
   | H x =>
     refine ⟨x.support.toList.map (fun j => (⟨j, x j⟩ : (j : J) × ↑(D.obj j))), ?_⟩
     rw [colimitListSum_eq, ← hq, List.map_map]
-    have hx : (QuotientAddGroup.mk x : Colimits.Quot D) =
-        ∑ j ∈ x.support, Colimits.Quot.ι D j (x j) := by
+    have hx : (QuotientAddGroup.mk x : AddCommGrpCat.Colimits.Quot D) =
+        ∑ j ∈ x.support, Quot.ι D j (x j) := by
       conv_lhs => rw [← DFinsupp.sum_single (f := x)]
       rw [DFinsupp.sum, ← QuotientAddGroup.mk'_apply, map_sum]
       rfl
     rw [hx, map_sum, ← Finset.sum_map_toList]
     exact congrArg List.sum
-      (List.map_congr_left fun j _ => (Colimits.Quot.ι_desc D (colimit.cocone D) j (x j)).symm)
+      (List.map_congr_left fun j _ => (Quot.ι_desc D (colimit.cocone D) j (x j)).symm)
 
 end AddCommGrpCat
 
 end
+end Stacks

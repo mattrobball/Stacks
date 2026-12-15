@@ -95,20 +95,22 @@ embedding and then transported to schemes by `CategoryTheory.IsPullback.map`.
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A cartesian morphism of thickenings of algebraic spaces over `S` whose target thickening
 is of finite order: the situation of Stacks 09ZZ, with the finite-order hypothesis on
 `Y ⊂ Y'` rather than on `X ⊂ X'`; see the implementation notes of this file. -/
 structure CartesianFiniteOrderMorphismOfThickenings
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The ambient source algebraic space `X'`. -/
   X' : AlgebraicSpaces B S hS
   /-- The ambient target algebraic space `Y'`. -/
@@ -128,7 +130,7 @@ structure CartesianFiniteOrderMorphismOfThickenings
 
 namespace CartesianFiniteOrderMorphismOfThickenings
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The map `f : X ⟶ Y` between the smaller algebraic spaces. -/
 abbrev f (M : CartesianFiniteOrderMorphismOfThickenings B S hS) :
@@ -182,7 +184,7 @@ def toCartesianLocallyFiniteTypeMorphismOfThickenings
 
 end CartesianFiniteOrderMorphismOfThickenings
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 09ZZ, the étale-local cases.** A property of morphisms of schemes which is étale
 local on the source and target holds on every étale chart of the morphism of smaller spaces of a
@@ -193,20 +195,20 @@ cartesian morphism of finite-order thickenings of schemes.
 This is the reduction of Stacks 09ZZ to Stacks 09ZW; the hypothesis `hSchemes` is 09ZW-shaped,
 with the finite-order condition on both vertical maps of the square of schemes. -/
 theorem holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderMorphismOfThickenings
-    (M : CartesianFiniteOrderMorphismOfThickenings B S hS) (P : MorphismProperty Scheme.{u})
+    (M : CartesianFiniteOrderMorphismOfThickenings B S hS) (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hSchemes : ∀ {U U' V V' : Scheme.{u}} (iU : U ⟶ U') (iV : V ⟶ V')
+    (hSchemes : ∀ {U U' V V' : AlgebraicGeometry.Scheme.{u}} (iU : U ⟶ U') (iV : V ⟶ V')
       (g : U ⟶ V) (g' : U' ⟶ V'), Stacks.Thickenings.IsFiniteOrderThickening iU →
       Stacks.Thickenings.IsFiniteOrderThickening iV → IsPullback iU g g' iV → (P g ↔ P g')) :
     HoldsOnEveryEtaleChart B S hS P M.f ↔ HoldsOnEveryEtaleChart B S hS P M.f' := by
   let F := BigFppfOver.toScheme B S hS
   let Psurjective :=
-    MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u}) F
-  let Petale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) F
+    MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
+  let Petale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F
   have : Psurjective.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have : Petale.IsStableUnderBaseChange :=
-    inverseImage_isStableUnderBaseChange B S hS Etale.etale_isStableUnderBaseChange
+    inverseImage_isStableUnderBaseChange B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange
   have : Psurjective.presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange Psurjective
   have : Petale.presheaf.IsStableUnderBaseChange :=
@@ -281,7 +283,7 @@ but not conversely"]
 theorem isLocallyOfFiniteType_iff (M : CartesianFiniteOrderMorphismOfThickenings B S hS) :
     IsLocallyOfFiniteType B S hS M.f ↔ IsLocallyOfFiniteType B S hS M.f' :=
   holdsOnEveryEtaleChart_iff_of_cartesianFiniteOrderMorphismOfThickenings B S hS M
-    (@LocallyOfFiniteType.{u}) LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u}) LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
     fun iU iV g g' _ hiV hcart =>
       Stacks.Thickenings.locallyOfFiniteType_iff_of_isFiniteOrderThickening iU iV g g' hiV hcart
 
@@ -290,3 +292,4 @@ end CartesianFiniteOrderMorphismOfThickenings
 end AlgebraicGeometry.Space
 
 end
+end Stacks

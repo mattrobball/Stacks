@@ -23,6 +23,7 @@ public import StacksFrontier.RingTheory.GlobalDimension.Defs
 public import StacksFrontier.RingTheory.RegularLocalRing.GlobalDimension
 import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -114,7 +115,7 @@ used at the instance `v = u` of its independent carrier universe.
 * [Stacks Project, Tag 09PC](https://stacks.math.columbia.edu/tag/09PC)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -564,7 +565,7 @@ end FibreGlobalDimension
 
 section RegularClosedFibre
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [Algebra A B]
 
@@ -663,3 +664,4 @@ end RegularClosedFibre
 end StacksDraft.Perfect
 
 end
+end Stacks

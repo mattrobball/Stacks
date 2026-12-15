@@ -11,10 +11,11 @@ public import StacksFrontier.Homology.DerivedComplete.AdicDerivedCompletion.Stag
 -/
 
 
+namespace Stacks
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.BraidedCategory
 open KoszulCoefficientTower KoszulCompletion
 
@@ -303,7 +304,7 @@ end
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open KoszulCoefficientTower KoszulCompletion CountableMilnorTower
 
 universe ringLevel moduleLevel
@@ -391,7 +392,7 @@ end
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -399,7 +400,7 @@ universe ringLevel moduleLevel
 
 namespace FiniteStageAudit
 
-open AdicKoszul (tensor_map_smul_id)
+open _root_.Stacks.AdicKoszul (tensor_map_smul_id)
 
 variable {ring : Type ringLevel} [CommRing ring]
 
@@ -443,7 +444,7 @@ private theorem coefficientKoszulStage_isDerivedComplete
     IsDerivedComplete (Ideal.span (Set.range family))
       (DerivedCategory.Q.obj
         ((KoszulCompletion.coefficientCompletionStage family stage).obj complex)) := by
-  apply _root_.isDerivedComplete_of_universeLift
+  apply isDerivedComplete_of_universeLift
   have spanEquality :
       (Ideal.span (Set.range family)).map
         (ULift.ringEquiv.symm : ring ≃+* ULift.{moduleLevel} ring).toRingHom =
@@ -489,7 +490,7 @@ end FiniteStageAudit
 end
 
 noncomputable section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open KoszulCompletion KoszulCoefficientTower
 attribute [local instance 2000] HasDerivedCategory.standard
 universe ringLevel moduleLevel
@@ -539,3 +540,4 @@ public theorem canonicalCompletion_map_unit_isIso
       (coefficientStageMilnorObjectIso_augmentation family stage complex))
 
 end
+end Stacks

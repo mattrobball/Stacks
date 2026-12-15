@@ -75,16 +75,16 @@ abbrev baseFrac (r : s.base.ringCatSheaf.obj.obj (op U.val)) :
 
 /-- **The fraction `x / c^m`, as a section of `ℳ̃(U)` over `D₊(c)`.** -/
 abbrev fracSec (m : ℤ) (x : sectionModulePieces ℳ U.val (m * d)) :
-    moduleSections (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
+    ProjectiveSpectrum.Proj.moduleSections (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
       (ProjectiveSpectrum.basicOpen (s.sectionRingGrading U.val) (cHom U.val c)) :=
-  degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val) (cHom U.val c)
+  ProjectiveSpectrum.Proj.degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val) (cHom U.val c)
     (fracElt ℳ U.val c m x)
 
 /-- The fraction `(r • x) / c^m` is `(r / 1) • (x / c^m)` for a function `r` on `U`. -/
 theorem fracSec_smul_base (m : ℤ) (r : s.base.ringCatSheaf.obj.obj (op U.val))
     (x : sectionModulePieces ℳ U.val (m * d)) :
     fracSec ℳ U c m (r • x) = baseFrac U c r • fracSec ℳ U c m x :=
-  (congrArg (degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
+  (congrArg (ProjectiveSpectrum.Proj.degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
     (cHom U.val c)) (fracElt_smul_base ℳ U.val c m r x)).trans (map_smul _ _ _)
 
 /-- The fraction `x / c^m`, as an additive map into the degree-zero localization. -/
@@ -96,7 +96,7 @@ def fracEltHom (m : ℤ) : sectionModulePieces ℳ U.val (m * d) →+ Loc ℳ U.
 /-- The fraction map onto the sections of `ℳ̃(U)` over `D₊(c)`. -/
 def toChart : Loc ℳ U.val c →+
     (moduleChart ℳ U).val.obj (op (Proj.basicOpen (s.sectionRingGrading U.val) (cHom U.val c))) :=
-  (degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
+  (ProjectiveSpectrum.Proj.degreeZeroToSection (s.sectionRingGrading U.val) (sectionModuleGrading ℳ U.val)
     (cHom U.val c)).toAddMonoidHom
 
 /-- **The fraction `x / c^m`, as a section of the chart sheaf `ℳ̃(U)` over `D₊(c)`.** -/

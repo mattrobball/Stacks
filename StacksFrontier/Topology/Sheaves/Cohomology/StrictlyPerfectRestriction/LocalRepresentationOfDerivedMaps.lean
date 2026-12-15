@@ -44,7 +44,7 @@ restriction of `f`, which is again a quasi-isomorphism.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.StrictlyPerfect.LocalRepresentation
 

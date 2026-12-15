@@ -32,13 +32,13 @@ flat pullback. The dualizing module of `B` is `B` itself, `B` being Gorenstein.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits DerivedCategory Stacks.Duality
-open AlgebraicGeometry.DualizingDivisor
+open _root_.Stacks.AlgebraicGeometry.DualizingDivisor
 
 universe u
 
@@ -53,16 +53,16 @@ dualizing module `ω_W = H^{-2}(g^×(B[2]))` of `g` is the pullback along `π' :
 theorem nonempty_relativeDualizingModule_iso_pullback_upperShriekHomology {A : Type u}
     [CommRing A] [IsRegularLocalRing A] {U : Scheme.{u}} [IsAffine U] (h : U ⟶ Spec (.of A))
     [LocallyOfFiniteType h] (hCM : AlgebraicGeometry.IsCohenMacaulay U)
-    (het : ∀ z : U, ringKrullDim (U.presheaf.stalk z) ≤ 1 → EtaleAt h z)
+    (het : ∀ z : U, ringKrullDim (U.presheaf.stalk z) ≤ 1 → AlgebraicGeometry.EtaleAt h z)
     {B : Type u} [CommRing B] [IsLocalRing B] [IsNoetherianRing B] (π : Spec (.of B) ⟶ U)
     [Flat π] {X' : Scheme.{u}} (b : X' ⟶ U) [IsProper b] {W : Scheme.{u}}
     (g : W ⟶ Spec (.of B)) (π' : W ⟶ X') (sq : IsPullback π' g b π)
-    (hdimW : topologicalKrullDim W = 2) (c : CompactificationOf (Over.mk (b ≫ h))) :
+    (hdimW : topologicalKrullDim W = 2) (c : AlgebraicGeometry.CompactificationOf (Over.mk (b ≫ h))) :
     haveI : IsProper g := MorphismProperty.of_isPullback sq inferInstance
     haveI : CompactSpace W := QuasiCompact.compactSpace_of_compactSpace g
     haveI : QuasiSeparatedSpace W := quasiSeparatedSpace_of_quasiSeparated g
     Nonempty (relativeDualizingModule g (isQuasicoherent_homology_derivedPushforward_of_qcqs g)
-        ((derivedTilde (CommRingCat.of B)).obj
+        ((AlgebraicGeometry.derivedTilde (CommRingCat.of B)).obj
           ((singleFunctor (ModuleCat.{u} B) (-2)).obj (ModuleCat.of B B))) ≅
       (Scheme.Modules.pullback π').obj
         (ClosedOpenProperFactorization.upperShriekHomology (ftsHomToBase (b ≫ h)) c 0)) := by
@@ -71,18 +71,18 @@ theorem nonempty_relativeDualizingModule_iso_pullback_upperShriekHomology {A : T
   have : QuasiSeparatedSpace W := quasiSeparatedSpace_of_quasiSeparated g
   have : Flat π' := MorphismProperty.of_isPullback sq.flip inferInstance
   have : IsLocallyNoetherian U := LocallyOfFiniteType.isLocallyNoetherian h
-  have : IsNoetherian U := ⟨⟩
-  have : IsNoetherian (Spec (.of B)) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian U := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (Spec (.of B)) := ⟨⟩
   have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace b
   have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated b
-  let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward g
-  let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward b
+  let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward g
+  let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward b
   -- `h^!𝒪 ≅ 𝒪_U`
-  obtain ⟨cU, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine h
+  obtain ⟨cU, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine h
   obtain ⟨eU⟩ := nonempty_upperShriek_derivedStructureSheaf_iso h hCM het cU
   -- the composite `b ≫ h` as a morphism of `FTS (Spec A)`
   let F := ftsHomToBase h
-  let bF : FTS.mk (b ≫ h) ⟶ FTS.mk h := MorphismProperty.Over.homMk b rfl
+  let bF : AlgebraicGeometry.FTS.mk (b ≫ h) ⟶ AlgebraicGeometry.FTS.mk h := MorphismProperty.Over.homMk b rfl
   have : IsProper bF.left := ‹IsProper b›
   have hO : DerivedCategoryB.IsBoundedBelow
       (DerivedPushforward.derivedStructureSheaf (Spec (.of A))).obj :=
@@ -106,12 +106,12 @@ theorem nonempty_relativeDualizingModule_iso_pullback_upperShriekHomology {A : T
     rfl
   let := (twistedInverseImageAdjunction g
     (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).rightAdjointCommShift ℤ
-  let eΩ : (derivedTilde (CommRingCat.of B)).obj
+  let eΩ : (AlgebraicGeometry.derivedTilde (CommRingCat.of B)).obj
       ((singleFunctor (ModuleCat.{u} B) (-2)).obj (ModuleCat.of B B)) ≅
       (unitQC (Spec (.of B)))⟦(2 : ℤ)⟧ :=
     (unitQCShiftIso B 2).symm
   let eH : relativeDualizingModule g (isQuasicoherent_homology_derivedPushforward_of_qcqs g)
-      ((derivedTilde (CommRingCat.of B)).obj
+      ((AlgebraicGeometry.derivedTilde (CommRingCat.of B)).obj
         ((singleFunctor (ModuleCat.{u} B) (-2)).obj (ModuleCat.of B B))) ≅
       (homologyFunctor W.Modules 0).obj Kg.obj :=
     eqToIso (by rw [relativeDualizingModule, hidx]; rfl) ≪≫
@@ -119,7 +119,7 @@ theorem nonempty_relativeDualizingModule_iso_pullback_upperShriekHomology {A : T
         ((twistedInverseImage g _).mapIso eΩ ≪≫
           ((twistedInverseImage g _).commShiftIso (2 : ℤ)).app _) ≪≫
         ((ObjectProperty.ι _).commShiftIso (2 : ℤ)).app Kg) ≪≫
-      (derivedCategoryHomologyShiftNatIso W.Modules 2 (-2) 0 (by norm_num)).app Kg.obj
+      (AlgebraicGeometry.derivedCategoryHomologyShiftNatIso W.Modules 2 (-2) 0 (by norm_num)).app Kg.obj
   exact ⟨eH ≪≫ (homologyFunctor W.Modules 0).mapIso ((ObjectProperty.ι _).mapIso e₃.symm) ≪≫
     homologyQuasiCoherentDerivedPullbackIso π' Kb 0 ≪≫
     (Scheme.Modules.pullback π').mapIso

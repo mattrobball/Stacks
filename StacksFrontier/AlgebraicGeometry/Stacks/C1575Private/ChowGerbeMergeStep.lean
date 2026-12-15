@@ -51,15 +51,17 @@ concludes. The successive blowups are recorded as one proper morphism `p : Y' �
 * [Stacks Project, Tag 0CPI](https://stacks.math.columbia.edu/tag/0CPI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.PresheafOfCategories
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeMerge
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Admissible blowups and quasi-compact opens -/
 
@@ -215,7 +217,7 @@ theorem MergeData.nonempty_merge (hf : IsSeparated B S hS f) {n : ℕ}
     ⟨relativeIsomorphismTotalPresheaf B S hS Z01.val.toFunctor hZ01.1 f x₀' x₁' α,
       isAlgebraicSpace_relativeIsomorphismTotalPresheaf B S hS Z01.val.toFunctor hZ01.1 f x₀' x₁' α⟩
   let fI : XI ⟶ Space.openSubspace B S hS D.Y' Z01 :=
-    ObjectProperty.homMk (PresheafOfCategories.elementsTotalProj Z01.val.toFunctor _)
+    ObjectProperty.homMk (elementsTotalProj Z01.val.toFunctor _)
   have hfI : Space.IsProper B S hS fI.hom :=
     isProper_relativeIsomorphismTotalProj_of_isSeparated B S hS Z01.val.toFunctor hZ01.1 f hf
       x₀' x₁' α
@@ -406,3 +408,4 @@ theorem hasProperCompactifiableCover_of_sections
 end AlgebraicGeometry.Stack.AlgebraicStacks.ChowGerbeMerge
 
 end
+end Stacks

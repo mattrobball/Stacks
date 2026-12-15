@@ -34,14 +34,14 @@ variable {A B : Type*} [Category* A] [Abelian A] [HasDerivedCategory A] [Categor
   [HasDerivedCategory B]
 
 variable (Φ : DerivedCategory.Plus A ⥤ DerivedCategory.Plus B) [Φ.CommShift ℤ] [Φ.IsTriangulated]
-  (P : ObjectProperty B) [P.IsWeakSerreClass]
+  (P : ObjectProperty B) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
 
 /-- **A weak Serre class along a short exact sequence.** If every `Hᵠ(Φ(G₁))` and every
 `Hᵠ(Φ(G₃))` lies in a weak Serre class, so does every `Hᵠ(Φ(G₂))`. -/
 theorem prop_singleHomology_X₂_of_shortExact {S : ShortComplex A} (hS : S.ShortExact)
     (h₁ : ∀ q, P ((singleHomology Φ q).obj S.X₁)) (h₃ : ∀ q, P ((singleHomology Φ q).obj S.X₃))
     (q : ℤ) : P ((singleHomology Φ q).obj S.X₂) :=
-  ObjectProperty.prop_mid_of_exact₄ P.prop_obj₂_of_exact
+  CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P)
     (f₀ := singleHomologyδ Φ hS (q - 1) q (by omega)) (f₁ := (singleHomology Φ q).map S.f)
     (f₂ := (singleHomology Φ q).map S.g) (f₃ := singleHomologyδ Φ hS q (q + 1) rfl)
     (singleHomologyδ_comp_map Φ hS (q - 1) q (by omega))

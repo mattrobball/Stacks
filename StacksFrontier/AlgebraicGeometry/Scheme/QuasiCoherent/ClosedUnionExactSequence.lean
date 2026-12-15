@@ -68,44 +68,46 @@ section-level identities used here is a composite of statements about variables.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- The structure sheaf of the closed subscheme cut out by `I`, pushed forward along its
 closed immersion and viewed as a module on the ambient scheme. -/
 noncomputable abbrev closedSubschemeStructureSheaf
-    {S : Scheme.{u}} (I : S.IdealSheafData) : S.Modules :=
-  (Scheme.Modules.pushforward I.subschemeι).obj
+    {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData) : S.Modules :=
+  (AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).obj
     (SheafOfModules.unit I.subscheme.ringCatSheaf)
 
 /-- The structure sheaf of `S`, viewed as a module over itself. -/
-noncomputable def ambientStructureSheaf (S : Scheme.{u}) : S.Modules :=
+noncomputable def ambientStructureSheaf (S : AlgebraicGeometry.Scheme.{u}) : S.Modules :=
   SheafOfModules.unit S.ringCatSheaf
 
 /-- The structure sheaf of the target of a morphism of schemes mapping to the direct image of
 the structure sheaf of its source. -/
-noncomputable def ambientToPushforward {Z S : Scheme.{u}} (i : Z ⟶ S) :
-    ambientStructureSheaf S ⟶ (Scheme.Modules.pushforward i).obj (ambientStructureSheaf Z) :=
+noncomputable def ambientToPushforward {Z S : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ S) :
+    ambientStructureSheaf S ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (ambientStructureSheaf Z) :=
   SheafOfModules.unitToPushforwardObjUnit i.toRingCatSheafHom
 
 /-- The ambient structure sheaf mapping to the pushed-forward structure sheaf of the closed
 subscheme cut out by `I`. -/
-noncomputable def ambientToClosedSubscheme {S : Scheme.{u}} (I : S.IdealSheafData) :
+noncomputable def ambientToClosedSubscheme {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData) :
     ambientStructureSheaf S ⟶ closedSubschemeStructureSheaf I :=
   ambientToPushforward I.subschemeι
 
 /-- The sections of a composite of morphisms of modules are the composite of the sections. -/
-lemma comp_app_apply {S : Scheme.{u}} {M N K : S.Modules} (f : M ⟶ N) (g : N ⟶ K)
+lemma comp_app_apply {S : AlgebraicGeometry.Scheme.{u}} {M N K : S.Modules} (f : M ⟶ N) (g : N ⟶ K)
     (U : S.Opens) (m : Γ(M, U)) : (f ≫ g).app U m = g.app U (f.app U m) := rfl
 
-private lemma neg_app_apply {S : Scheme.{u}} {M N : S.Modules} (f : M ⟶ N) (U : S.Opens)
+private lemma neg_app_apply {S : AlgebraicGeometry.Scheme.{u}} {M N : S.Modules} (f : M ⟶ N) (U : S.Opens)
     (m : Γ(M, U)) : (-f).app U m = -(f.app U m) := rfl
 
 /-- The sections of the zero morphism vanish. -/
-lemma app_apply_of_eq_zero {S : Scheme.{u}} {M N : S.Modules} {f : M ⟶ N} (hf : f = 0)
+lemma app_apply_of_eq_zero {S : AlgebraicGeometry.Scheme.{u}} {M N : S.Modules} {f : M ⟶ N} (hf : f = 0)
     (U : S.Opens) (m : Γ(M, U)) : f.app U m = 0 := by
   subst hf
   simp
@@ -113,44 +115,44 @@ lemma app_apply_of_eq_zero {S : Scheme.{u}} {M N : S.Modules} {f : M ⟶ N} (hf 
 private alias app_apply_eq_zero := app_apply_of_eq_zero
 
 /-- The morphism `eqToHom e` sends a section `n` to any section `k` heterogeneously equal to it. -/
-lemma eqToHom_app_heq {S : Scheme.{u}} {N K : S.Modules} (e : N = K) (U : S.Opens)
+lemma eqToHom_app_heq {S : AlgebraicGeometry.Scheme.{u}} {N K : S.Modules} (e : N = K) (U : S.Opens)
     (n : Γ(N, U)) (k : Γ(K, U)) (hk : HEq n k) : (eqToHom e).app U n = k := by
   subst e
   exact eq_of_heq hk
 
 /-- Equal morphisms of schemes have heterogeneously equal maps on sections. -/
-lemma heq_scheme_app {X Y : Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g) (U : Y.Opens)
+lemma heq_scheme_app {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g) (U : Y.Opens)
     (a : Γ(Y, U)) : HEq (f.app U a) (g.app U a) := by
   subst hfg
   rfl
 
 /-- The comparison isomorphism `Scheme.Modules.pushforwardComp p q` is the identity on sections. -/
-lemma pushforwardComp_app_apply {X Y Z : Scheme.{u}} (p : X ⟶ Y) (q : Y ⟶ Z)
+lemma pushforwardComp_app_apply {X Y Z : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ Y) (q : Y ⟶ Z)
     (M : X.Modules) (U : Z.Opens)
-    (m : Γ((Scheme.Modules.pushforward q).obj ((Scheme.Modules.pushforward p).obj M), U)) :
-    ((Scheme.Modules.pushforwardComp p q).hom.app M).app U m = m := rfl
+    (m : Γ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj ((AlgebraicGeometry.Scheme.Modules.pushforward p).obj M), U)) :
+    ((AlgebraicGeometry.Scheme.Modules.pushforwardComp p q).hom.app M).app U m = m := rfl
 
 /-- On sections over `U`, the direct image of `φ` along `q` is `φ` on sections over `q ⁻¹ᵁ U`. -/
-lemma pushforward_map_app_apply {X Z : Scheme.{u}} (q : X ⟶ Z) {M N : X.Modules}
-    (φ : M ⟶ N) (U : Z.Opens) (m : Γ((Scheme.Modules.pushforward q).obj M, U)) :
-    ((Scheme.Modules.pushforward q).map φ).app U m = φ.app (q ⁻¹ᵁ U) m := rfl
+lemma pushforward_map_app_apply {X Z : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Z) {M N : X.Modules}
+    (φ : M ⟶ N) (U : Z.Opens) (m : Γ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj M, U)) :
+    ((AlgebraicGeometry.Scheme.Modules.pushforward q).map φ).app U m = φ.app (q ⁻¹ᵁ U) m := rfl
 
-private lemma unitToPushforward_app_apply {X Z : Scheme.{u}} (r : X ⟶ Z) (U : Z.Opens)
+private lemma unitToPushforward_app_apply {X Z : AlgebraicGeometry.Scheme.{u}} (r : X ⟶ Z) (U : Z.Opens)
     (a : Γ(Z, U)) :
-    Scheme.Modules.Hom.app (M := ambientStructureSheaf Z)
-      (N := (Scheme.Modules.pushforward r).obj (SheafOfModules.unit X.ringCatSheaf))
+    AlgebraicGeometry.Scheme.Modules.Hom.app (M := ambientStructureSheaf Z)
+      (N := (AlgebraicGeometry.Scheme.Modules.pushforward r).obj (SheafOfModules.unit X.ringCatSheaf))
       (SheafOfModules.unitToPushforwardObjUnit r.toRingCatSheafHom) U a = r.app U a := rfl
 
 /-- On sections over an open set, `ambientToClosedSubscheme` is the structure-sheaf map of
 the closed immersion of the subscheme. -/
-theorem ambientToClosedSubscheme_app_apply {S : Scheme.{u}} (I : S.IdealSheafData)
+theorem ambientToClosedSubscheme_app_apply {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData)
     (U : S.Opens) (a : Γ(S, U)) :
     (ambientToClosedSubscheme I).app U a = I.subschemeι.app U a := rfl
 
 /-- A morphism of modules which vanishes on sections over every affine open is zero. -/
-lemma hom_eq_zero_of_app_affineOpens {S : Scheme.{u}} {M N : S.Modules} (f : M ⟶ N)
+lemma hom_eq_zero_of_app_affineOpens {S : AlgebraicGeometry.Scheme.{u}} {M N : S.Modules} (f : M ⟶ N)
     (h : ∀ (U : S.affineOpens) (m : Γ(M, U.val)), f.app U.val m = 0) : f = 0 := by
-  apply Scheme.Modules.hom_ext
+  apply AlgebraicGeometry.Scheme.Modules.hom_ext
   intro U
   ext m
   refine N.isSheaf.section_ext (U := op U) ?_
@@ -158,7 +160,7 @@ lemma hom_eq_zero_of_app_affineOpens {S : Scheme.{u}} {M N : S.Modules} (f : M �
   obtain ⟨V, hVmem, hxV, hVU⟩ := (Opens.isBasis_iff_nbhd.1 S.isBasis_affineOpens) hx
   refine ⟨V, hVU, hxV, ?_⟩
   have hnat := ConcreteCategory.congr_hom (f.mapPresheaf.naturality (homOfLE hVU).op) m
-  simp only [Scheme.Modules.mapPresheaf_app, unop_op, ConcreteCategory.comp_apply] at hnat
+  simp only [AlgebraicGeometry.Scheme.Modules.mapPresheaf_app, unop_op, ConcreteCategory.comp_apply] at hnat
   have hR : N.presheaf.map (homOfLE hVU).op ((0 : M ⟶ N).app U m) = 0 := by simp
   rw [hR, ← hnat]
   exact h ⟨V, hVmem⟩ _
@@ -167,7 +169,7 @@ private alias module_hom_eq_zero_of_affine := hom_eq_zero_of_app_affineOpens
 
 /-- A morphism of modules whose underlying map of sheaves of abelian groups is locally surjective
 is an epimorphism. -/
-lemma epi_of_isLocallySurjective_toSheaf_map {S : Scheme.{u}} {M N : S.Modules} (f : M ⟶ N)
+lemma epi_of_isLocallySurjective_toSheaf_map {S : AlgebraicGeometry.Scheme.{u}} {M N : S.Modules} (f : M ⟶ N)
     (hf : Presheaf.IsLocallySurjective (Opens.grothendieckTopology S)
       ((SheafOfModules.toSheaf S.ringCatSheaf).map f).hom) : Epi f := by
   let : Sheaf.IsLocallySurjective ((SheafOfModules.toSheaf S.ringCatSheaf).map f) :=
@@ -180,25 +182,25 @@ private alias epi_of_isLocallySurjective_app := epi_of_isLocallySurjective_toShe
 /-- **The comparison map of a closed immersion is an epimorphism.** On sections over an affine
 open the map is the surjection of the closed immersion, and the affine opens form a basis, so
 the map is locally surjective. -/
-theorem epi_ambientToPushforward {Z S : Scheme.{u}} (i : Z ⟶ S) [IsClosedImmersion i] :
+theorem epi_ambientToPushforward {Z S : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ S) [AlgebraicGeometry.IsClosedImmersion i] :
     Epi (ambientToPushforward i) := by
   apply epi_of_isLocallySurjective_app
   refine (TopCat.Presheaf.isLocallySurjective_iff _).2 ?_
   intro U t x hx
   obtain ⟨V, hVmem, hxV, hVU⟩ := (Opens.isBasis_iff_nbhd.1 S.isBasis_affineOpens) hx
   refine ⟨V, hVU, ?_, hxV⟩
-  obtain ⟨s, hs⟩ := Scheme.Hom.app_surjective i V hVmem (t |_ V)
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.Scheme.Hom.app_surjective i V hVmem (t |_ V)
   exact ⟨s, hs⟩
 
 /-- The map from the ambient structure sheaf to that of a closed subscheme is an epimorphism. -/
-lemma ambientToClosedSubscheme_epi {S : Scheme.{u}} (I : S.IdealSheafData) :
+lemma ambientToClosedSubscheme_epi {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData) :
     Epi (ambientToClosedSubscheme I) := epi_ambientToPushforward I.subschemeι
 
 private alias epi_ambientToClosedSubscheme := ambientToClosedSubscheme_epi
 
 /-- Over an affine open, a section of the ambient structure sheaf dies in the structure
 sheaf of the closed subscheme exactly when it lies in the defining ideal. -/
-lemma ambientToClosedSubscheme_app_eq_zero_iff_mem_ideal {S : Scheme.{u}} (I : S.IdealSheafData)
+lemma ambientToClosedSubscheme_app_eq_zero_iff_mem_ideal {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData)
     (U : S.affineOpens) (a : Γ(S, U.val)) :
     (ambientToClosedSubscheme I).app U.val a = 0 ↔ a ∈ I.ideal U := by
   rw [← I.ker_subschemeι_app U]
@@ -209,7 +211,7 @@ private alias ambientToClosedSubscheme_app_eq_zero_iff :=
 
 /-- Sections of the ambient structure sheaf lying in `I.ideal U` die under any map out of
 `ambientToClosedSubscheme I`. -/
-private lemma app_comp_ambientToClosedSubscheme_eq_zero_of_mem_ideal {S : Scheme.{u}}
+private lemma app_comp_ambientToClosedSubscheme_eq_zero_of_mem_ideal {S : AlgebraicGeometry.Scheme.{u}}
     (I : S.IdealSheafData) {T : S.Modules} (f : closedSubschemeStructureSheaf I ⟶ T)
     (U : S.affineOpens) {b : Γ(S, U.val)} (hb : b ∈ I.ideal U) :
     (ambientToClosedSubscheme I ≫ f).app U.val b = 0 := by
@@ -218,7 +220,7 @@ private lemma app_comp_ambientToClosedSubscheme_eq_zero_of_mem_ideal {S : Scheme
   exact map_zero _
 
 /-- If `a ≫ ambientToClosedSubscheme I = 0`, every section of `a` lies in `I.ideal U`. -/
-private lemma mem_ideal_of_comp_ambientToClosedSubscheme_eq_zero {S : Scheme.{u}}
+private lemma mem_ideal_of_comp_ambientToClosedSubscheme_eq_zero {S : AlgebraicGeometry.Scheme.{u}}
     {I : S.IdealSheafData} {T : S.Modules} {a : T ⟶ ambientStructureSheaf S}
     (h : a ≫ ambientToClosedSubscheme I = 0) (U : S.affineOpens) (m : Γ(T, U.val)) :
     a.app U.val m ∈ I.ideal U :=
@@ -228,22 +230,22 @@ private lemma mem_ideal_of_comp_ambientToClosedSubscheme_eq_zero {S : Scheme.{u}
 /-- The canonical restriction map on pushed-forward structure sheaves associated to
 `I ≤ J`, equivalently to the closed immersion of the subscheme cut out by `J` into the
 one cut out by `I`. -/
-noncomputable def closedSubschemeRestriction {S : Scheme.{u}}
+noncomputable def closedSubschemeRestriction {S : AlgebraicGeometry.Scheme.{u}}
     {I J : S.IdealSheafData} (h : I ≤ J) :
     closedSubschemeStructureSheaf I ⟶ closedSubschemeStructureSheaf J :=
-  (Scheme.Modules.pushforward I.subschemeι).map
+  (AlgebraicGeometry.Scheme.Modules.pushforward I.subschemeι).map
       (SheafOfModules.unitToPushforwardObjUnit
-        (Scheme.IdealSheafData.inclusion h).toRingCatSheafHom) ≫
-    (Scheme.Modules.pushforwardComp
-      (Scheme.IdealSheafData.inclusion h) I.subschemeι).hom.app _ ≫
-    eqToHom (by rw [Scheme.IdealSheafData.inclusion_subschemeι h])
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).toRingCatSheafHom) ≫
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h) I.subschemeι).hom.app _ ≫
+    eqToHom (by rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι h])
 
 /-- On sections over `U`, `closedSubschemeRestriction h` is the map of the closed immersion
 `inclusion h` on sections over `I.subschemeι ⁻¹ᵁ U`. -/
-private lemma closedSubschemeRestriction_app_apply {S : Scheme.{u}} {I J : S.IdealSheafData}
+private lemma closedSubschemeRestriction_app_apply {S : AlgebraicGeometry.Scheme.{u}} {I J : S.IdealSheafData}
     (h : I ≤ J) (U : S.Opens) (x : Γ(closedSubschemeStructureSheaf I, U))
     (k : Γ(closedSubschemeStructureSheaf J, U))
-    (hk : HEq ((Scheme.IdealSheafData.inclusion h).app (I.subschemeι ⁻¹ᵁ U) x) k) :
+    (hk : HEq ((AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).app (I.subschemeι ⁻¹ᵁ U) x) k) :
     (closedSubschemeRestriction h).app U x = k := by
   rw [closedSubschemeRestriction]
   refine (comp_app_apply _ _ U x).trans ((comp_app_apply _ _ U _).trans ?_)
@@ -255,30 +257,30 @@ one cut out by `I`, the map `closedSubschemeRestriction h` of modules on the amb
 on sections over the whole space as the map `Γ(I.subscheme, 𝒪) ⟶ Γ(J.subscheme, 𝒪)` of the
 closed immersion `Scheme.IdealSheafData.inclusion h`; the two agree because the open sets
 involved are the preimages of the whole space, which is the whole space. -/
-theorem closedSubschemeRestriction_app_top {S : Scheme.{u}} {I J : S.IdealSheafData} (h : I ≤ J)
+theorem closedSubschemeRestriction_app_top {S : AlgebraicGeometry.Scheme.{u}} {I J : S.IdealSheafData} (h : I ≤ J)
     (x : Γ(closedSubschemeStructureSheaf I, ⊤)) :
     (closedSubschemeRestriction h).app ⊤ x =
-      (Scheme.IdealSheafData.inclusion h).appTop.hom x :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).appTop.hom x :=
   closedSubschemeRestriction_app_apply h ⊤ x _ HEq.rfl
 
 /-- Restriction between nested closed subschemes is compatible with the canonical maps out
 of the ambient structure sheaf. -/
-lemma ambientToClosedSubscheme_comp_closedSubschemeRestriction {S : Scheme.{u}}
+lemma ambientToClosedSubscheme_comp_closedSubschemeRestriction {S : AlgebraicGeometry.Scheme.{u}}
     {I J : S.IdealSheafData} (h : I ≤ J) :
     ambientToClosedSubscheme I ≫ closedSubschemeRestriction h = ambientToClosedSubscheme J := by
-  apply Scheme.Modules.hom_ext
+  apply AlgebraicGeometry.Scheme.Modules.hom_ext
   intro U
   ext a
   refine (comp_app_apply _ _ U a).trans (closedSubschemeRestriction_app_apply h U _ _ ?_)
-  exact (heq_of_eq (ConcreteCategory.congr_hom (Scheme.Hom.comp_app
-    (Scheme.IdealSheafData.inclusion h) I.subschemeι U) a).symm).trans
-    (heq_scheme_app (Scheme.IdealSheafData.inclusion_subschemeι h) U a)
+  exact (heq_of_eq (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Hom.comp_app
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h) I.subschemeι U) a).symm).trans
+    (heq_scheme_app (AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι h) U a)
 
 private alias ambientToClosedSubscheme_comp_restriction :=
   ambientToClosedSubscheme_comp_closedSubschemeRestriction
 
 /-- `ambientToClosedSubscheme_comp_closedSubschemeRestriction`, followed by a further morphism. -/
-lemma ambientToClosedSubscheme_comp_closedSubschemeRestriction_assoc {S : Scheme.{u}}
+lemma ambientToClosedSubscheme_comp_closedSubschemeRestriction_assoc {S : AlgebraicGeometry.Scheme.{u}}
     {I J : S.IdealSheafData} (h : I ≤ J) {T : S.Modules}
     (g : closedSubschemeStructureSheaf J ⟶ T) :
     ambientToClosedSubscheme I ≫ closedSubschemeRestriction h ≫ g =
@@ -290,7 +292,7 @@ private alias ambientToClosedSubscheme_comp_restriction_assoc :=
 
 /-- The pair of canonical maps from the structure sheaf of the scheme-theoretic union to
 the two pushed-forward structure sheaves. -/
-noncomputable def unionToBiprod {S : Scheme.{u}} (I J : S.IdealSheafData) :
+noncomputable def unionToBiprod {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     closedSubschemeStructureSheaf (I ⊓ J) ⟶
       closedSubschemeStructureSheaf I ⊞ closedSubschemeStructureSheaf J :=
   biprod.lift
@@ -299,7 +301,7 @@ noncomputable def unionToBiprod {S : Scheme.{u}} (I J : S.IdealSheafData) :
 
 /-- The difference of the two canonical maps from the pushed-forward structure sheaves to
 the structure sheaf of the scheme-theoretic intersection. -/
-noncomputable def biprodToIntersection {S : Scheme.{u}} (I J : S.IdealSheafData) :
+noncomputable def biprodToIntersection {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     closedSubschemeStructureSheaf I ⊞ closedSubschemeStructureSheaf J ⟶
       closedSubschemeStructureSheaf (I ⊔ J) :=
   biprod.desc
@@ -308,7 +310,7 @@ noncomputable def biprodToIntersection {S : Scheme.{u}} (I J : S.IdealSheafData)
 
 /-- The map to the scheme-theoretic union followed by the pair of restrictions is the pair of maps
 to the two closed subschemes. -/
-lemma ambientToClosedSubscheme_inf_comp_unionToBiprod {S : Scheme.{u}}
+lemma ambientToClosedSubscheme_inf_comp_unionToBiprod {S : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) :
     ambientToClosedSubscheme (I ⊓ J) ≫ unionToBiprod I J =
       biprod.lift (ambientToClosedSubscheme I) (ambientToClosedSubscheme J) := by
@@ -319,7 +321,7 @@ lemma ambientToClosedSubscheme_inf_comp_unionToBiprod {S : Scheme.{u}}
 private alias ambientToClosedSubscheme_comp_unionToBiprod :=
   ambientToClosedSubscheme_inf_comp_unionToBiprod
 
-private lemma unionToBiprod_comp_biprodToIntersection {S : Scheme.{u}} (I J : S.IdealSheafData) :
+private lemma unionToBiprod_comp_biprodToIntersection {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     unionToBiprod I J ≫ biprodToIntersection I J = 0 := by
   have : Epi (ambientToClosedSubscheme (I ⊓ J)) := epi_ambientToClosedSubscheme (I ⊓ J)
   apply (cancel_epi (ambientToClosedSubscheme (I ⊓ J))).mp
@@ -334,19 +336,19 @@ private lemma unionToBiprod_comp_biprodToIntersection {S : Scheme.{u}} (I J : S.
 intersection.** Restricting a function from the ambient scheme to the first closed subscheme and
 then taking the difference of the two restrictions is restriction to the intersection, the
 second restriction contributing nothing because it is applied to a global function. -/
-theorem ambientToClosedSubscheme_inl_comp_biprodToIntersection {S : Scheme.{u}}
+theorem ambientToClosedSubscheme_inl_comp_biprodToIntersection {S : AlgebraicGeometry.Scheme.{u}}
     (I J : S.IdealSheafData) :
     (ambientToClosedSubscheme I ≫ biprod.inl) ≫ biprodToIntersection I J =
       ambientToClosedSubscheme (I ⊔ J) := by
   rw [biprodToIntersection, Category.assoc, biprod.inl_desc,
     ambientToClosedSubscheme_comp_restriction]
 
-private lemma epi_biprodToIntersection {S : Scheme.{u}} (I J : S.IdealSheafData) :
+private lemma epi_biprodToIntersection {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     Epi (biprodToIntersection I J) :=
   have : Epi (ambientToClosedSubscheme (I ⊔ J)) := epi_ambientToClosedSubscheme (I ⊔ J)
   epi_of_epi_fac (ambientToClosedSubscheme_inl_comp_biprodToIntersection I J)
 
-private lemma mono_of_epi_comp_cancel_zero {S : Scheme.{u}} {A D E : S.Modules}
+private lemma mono_of_epi_comp_cancel_zero {S : AlgebraicGeometry.Scheme.{u}} {A D E : S.Modules}
     (q : A ⟶ D) [Epi q] (f : D ⟶ E)
     (h : ∀ {T : S.Modules} (a : T ⟶ A), a ≫ q ≫ f = 0 → a ≫ q = 0) : Mono f := by
   apply Preadditive.mono_of_cancel_zero
@@ -357,7 +359,7 @@ private lemma mono_of_epi_comp_cancel_zero {S : Scheme.{u}} {A D E : S.Modules}
   rw [← pullback.condition_assoc, ha, comp_zero]
 
 /-- The first arrow of the union sequence is a monomorphism. -/
-lemma unionToBiprod_mono {S : Scheme.{u}} (I J : S.IdealSheafData) :
+lemma unionToBiprod_mono {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     Mono (unionToBiprod I J) := by
   have : Epi (ambientToClosedSubscheme (I ⊓ J)) := epi_ambientToClosedSubscheme (I ⊓ J)
   apply mono_of_epi_comp_cancel_zero (ambientToClosedSubscheme (I ⊓ J))
@@ -373,13 +375,13 @@ lemma unionToBiprod_mono {S : Scheme.{u}} (I J : S.IdealSheafData) :
   intro U m
   refine (comp_app_apply a (ambientToClosedSubscheme (I ⊓ J)) U.val m).trans ?_
   refine (ambientToClosedSubscheme_app_eq_zero_iff (I ⊓ J) U _).2 ?_
-  rw [Scheme.IdealSheafData.ideal_inf]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_inf]
   exact ⟨mem_ideal_of_comp_ambientToClosedSubscheme_eq_zero hy U m,
     mem_ideal_of_comp_ambientToClosedSubscheme_eq_zero hz U m⟩
 
 private alias mono_unionToBiprod := unionToBiprod_mono
 
-private lemma exists_desc_biprodToIntersection {S : Scheme.{u}} (I J : S.IdealSheafData)
+private lemma exists_desc_biprodToIntersection {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
     {T : S.Modules}
     (r : closedSubschemeStructureSheaf I ⊞ closedSubschemeStructureSheaf J ⟶ T)
     (hr : unionToBiprod I J ≫ r = 0) :
@@ -402,7 +404,7 @@ private lemma exists_desc_biprodToIntersection {S : Scheme.{u}} (I J : S.IdealSh
     have key : ∀ b : Γ(S, U.val), b ∈ (I ⊔ J).ideal U →
         (ambientToClosedSubscheme I ≫ biprod.inl ≫ r).app U.val b = 0 := by
       intro b hbmem
-      rw [Scheme.IdealSheafData.ideal_sup] at hbmem
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_sup] at hbmem
       obtain ⟨c, hc, d, hd, hcd⟩ := Submodule.mem_sup.mp hbmem
       have htc := app_comp_ambientToClosedSubscheme_eq_zero_of_mem_ideal I (biprod.inl ≫ r) U hc
       have hd1 := app_comp_ambientToClosedSubscheme_eq_zero_of_mem_ideal J (biprod.inr ≫ r) U hd
@@ -437,7 +439,7 @@ private lemma exists_desc_biprodToIntersection {S : Scheme.{u}} (I J : S.IdealSh
 scheme-theoretic union, the two closed subschemes and their scheme-theoretic intersection,
 whose last nonzero arrow is the difference of the two restriction maps, is short exact. -/
 @[stacks 0C4J "union_exact_sequence"]
-theorem unionIntersection_shortExact {S : Scheme.{u}} (I J : S.IdealSheafData) :
+theorem unionIntersection_shortExact {S : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData) :
     ∃ zero : unionToBiprod I J ≫ biprodToIntersection I J = 0,
       (ShortComplex.mk (unionToBiprod I J) (biprodToIntersection I J) zero).ShortExact := by
   have : Mono (unionToBiprod I J) := mono_unionToBiprod I J
@@ -458,28 +460,28 @@ theorem unionIntersection_shortExact {S : Scheme.{u}} (I J : S.IdealSheafData) :
 prefixing the comparison map of `g` gives the comparison map of `f ≫ g`, up to the
 identification of `g_* f_*` with `(f ≫ g)_*`. On sections all three maps are maps of
 structure sheaves over the same open set, so the identity holds on the nose. -/
-theorem ambientToPushforward_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    ambientToPushforward g ≫ (Scheme.Modules.pushforward g).map (ambientToPushforward f) ≫
-        (Scheme.Modules.pushforwardComp f g).hom.app (ambientStructureSheaf X) =
+theorem ambientToPushforward_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    ambientToPushforward g ≫ (AlgebraicGeometry.Scheme.Modules.pushforward g).map (ambientToPushforward f) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp f g).hom.app (ambientStructureSheaf X) =
       ambientToPushforward (f ≫ g) := by
-  apply Scheme.Modules.hom_ext
+  apply AlgebraicGeometry.Scheme.Modules.hom_ext
   intro U
   rfl
 
 /-- **A morphism carries the comparison map of `f` to an epimorphism as soon as `f ≫ g` is a
 closed immersion.** The comparison map of `f ≫ g` is an epimorphism, and it factors through
 the pushed-forward comparison map of `f`. -/
-theorem epi_pushforward_map_ambientToPushforward {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsClosedImmersion (f ≫ g)] :
-    Epi ((Scheme.Modules.pushforward g).map (ambientToPushforward f)) := by
+theorem epi_pushforward_map_ambientToPushforward {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.IsClosedImmersion (f ≫ g)] :
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (ambientToPushforward f)) := by
   have : Epi (ambientToPushforward (f ≫ g)) := epi_ambientToPushforward (f ≫ g)
-  have hfac : Epi ((Scheme.Modules.pushforward g).map (ambientToPushforward f) ≫
-      (Scheme.Modules.pushforwardComp f g).hom.app (ambientStructureSheaf X)) :=
+  have hfac : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (ambientToPushforward f) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp f g).hom.app (ambientStructureSheaf X)) :=
     epi_of_epi_fac (ambientToPushforward_comp f g)
-  have hinv : (Scheme.Modules.pushforward g).map (ambientToPushforward f) =
-      ((Scheme.Modules.pushforward g).map (ambientToPushforward f) ≫
-          (Scheme.Modules.pushforwardComp f g).hom.app (ambientStructureSheaf X)) ≫
-        (Scheme.Modules.pushforwardComp f g).inv.app (ambientStructureSheaf X) := by
+  have hinv : (AlgebraicGeometry.Scheme.Modules.pushforward g).map (ambientToPushforward f) =
+      ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (ambientToPushforward f) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforwardComp f g).hom.app (ambientStructureSheaf X)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp f g).inv.app (ambientStructureSheaf X) := by
     simp
   rw [hinv]
   infer_instance
@@ -489,21 +491,21 @@ theorem epi_pushforward_map_ambientToPushforward {X Y Z : Scheme.{u}} (f : X ⟶
 two closed subschemes into the target as a closed immersion.** Surjectivity of the difference of
 the two restrictions is already witnessed on the first summand alone, by functions coming from
 the ambient scheme, and that witness survives the pushforward. -/
-theorem epi_pushforward_map_biprodToIntersection {S T : Scheme.{u}} (I J : S.IdealSheafData)
-    (g : S ⟶ T) [IsClosedImmersion ((I ⊔ J).subschemeι ≫ g)] :
-    Epi ((Scheme.Modules.pushforward g).map (biprodToIntersection I J)) := by
-  have : Epi ((Scheme.Modules.pushforward g).map (ambientToClosedSubscheme (I ⊔ J))) :=
+theorem epi_pushforward_map_biprodToIntersection {S T : AlgebraicGeometry.Scheme.{u}} (I J : S.IdealSheafData)
+    (g : S ⟶ T) [AlgebraicGeometry.IsClosedImmersion ((I ⊔ J).subschemeι ≫ g)] :
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (biprodToIntersection I J)) := by
+  have : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward g).map (ambientToClosedSubscheme (I ⊔ J))) :=
     epi_pushforward_map_ambientToPushforward (I ⊔ J).subschemeι g
-  refine epi_of_epi_fac (f := (Scheme.Modules.pushforward g).map
+  refine epi_of_epi_fac (f := (AlgebraicGeometry.Scheme.Modules.pushforward g).map
       (ambientToClosedSubscheme I ≫ biprod.inl))
-    (h := (Scheme.Modules.pushforward g).map (ambientToClosedSubscheme (I ⊔ J))) ?_
+    (h := (AlgebraicGeometry.Scheme.Modules.pushforward g).map (ambientToClosedSubscheme (I ⊔ J))) ?_
   rw [← Functor.map_comp, ambientToClosedSubscheme_inl_comp_biprodToIntersection]
 
 /-- **The comparison map of an isomorphism of schemes is an isomorphism.** On sections over an
 open set it is the map on functions of the isomorphism. -/
-theorem isIso_ambientToPushforward {Z S : Scheme.{u}} (i : Z ⟶ S) [IsIso i] :
+theorem isIso_ambientToPushforward {Z S : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ S) [IsIso i] :
     IsIso (ambientToPushforward i) := by
-  apply Scheme.Modules.Hom.isIso_iff_isIso_app.mpr
+  apply AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.mpr
   intro U
   change IsIso (((forget₂ CommRingCat RingCat) ⋙ forget₂ RingCat AddCommGrpCat).map (i.app U))
   infer_instance
@@ -511,9 +513,10 @@ theorem isIso_ambientToPushforward {Z S : Scheme.{u}} (i : Z ⟶ S) [IsIso i] :
 /-- **The structure sheaf of the closed subscheme cut out by the zero ideal sheaf is the ambient
 structure sheaf.** The closed immersion of that subscheme is an isomorphism of schemes, so its
 comparison map is an isomorphism on sections over every open set. -/
-noncomputable def closedSubschemeStructureSheafBotIso (S : Scheme.{u}) :
+noncomputable def closedSubschemeStructureSheafBotIso (S : AlgebraicGeometry.Scheme.{u}) :
     closedSubschemeStructureSheaf (⊥ : S.IdealSheafData) ≅ ambientStructureSheaf S :=
   have := isIso_ambientToPushforward (⊥ : S.IdealSheafData).subschemeι
   (asIso (ambientToPushforward (⊥ : S.IdealSheafData).subschemeι)).symm
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

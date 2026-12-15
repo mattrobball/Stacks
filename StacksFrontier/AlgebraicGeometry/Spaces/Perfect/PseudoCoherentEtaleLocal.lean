@@ -18,6 +18,7 @@ affine étale charts of `X`.
 * `AlgebraicGeometry.Space.isPseudoCoherentFrom_of_forall_isAffineChart`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -26,15 +27,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 /-- **`m`-pseudo-coherence is local along a jointly surjective family of étale morphisms**: if
 the derived pullbacks of `E` along étale morphisms `fᵢ : Yᵢ ⟶ X` whose images cover `|X|` are
@@ -50,7 +52,7 @@ theorem isPseudoCoherentFrom_of_forall_etale {ι : Type*} (Y : ι → AlgebraicS
   refine isPseudoCoherentFrom_of_chart_approximation _ m fun U => ?_
   let R : Presieve U := fun V _ => ∃ P : CochainComplex (SheafOfModules.{u}
       (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) ℤ,
-    (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit
+    (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit
       (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) (P.X j)) ∧
     (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
     ∃ φ : (DerivedCategory.Q).obj P ⟶
@@ -85,7 +87,7 @@ theorem isPseudoCoherentFrom_of_forall_etale {ι : Type*} (Y : ι → AlgebraicS
     change (BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS (Y i).obj).map m'' ≫ p) _ = _
     rw [← hw, ← hw', Functor.map_comp, Functor.map_comp, Functor.map_comp,
-      Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
+      AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- **`m`-pseudo-coherence is local on the affine étale charts.** If the derived pullback of `E`
 to every affine étale chart of `X` is `m`-pseudo-coherent, then `E` is `m`-pseudo-coherent. -/
@@ -106,3 +108,4 @@ theorem isPseudoCoherentFrom_of_forall_isAffineChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

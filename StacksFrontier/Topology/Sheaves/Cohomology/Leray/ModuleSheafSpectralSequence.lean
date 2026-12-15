@@ -48,7 +48,7 @@ which is bounded, converges to `H^*(X, K)` and induces a finite filtration on ea
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedPushforwardSections
 
 universe u
@@ -121,8 +121,8 @@ theorem exists_spectralSequence_leray
         (_ : ∀ (r p q n : ℤ) (hr : 0 ≤ r) (_ : n = p + q), (E.page r hr).X (p, q) ≅
           cokernel (Subobject.ofLE _ _ (inf_le_right : D r p n ⊓ Z r p n ≤ Z r p n))),
         (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-          ((SheafOfModules.evaluation (structureSheafRing Y)
-              (op (⊤ : Opens Y.carrier))).rightDerivedPlus p).obj
+          ((CategoryTheory.Functor.rightDerivedPlus (SheafOfModules.evaluation (structureSheafRing Y)
+              (op (⊤ : Opens Y.carrier))) p)).obj
             ((DerivedCategory.Plus.homologyFunctor
                 (SheafOfModules.{u} (structureSheafRing Y)) q).obj
               ((modulePushforward f).rightDerivedFunctorPlus.obj K)))) ∧

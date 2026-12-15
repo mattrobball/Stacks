@@ -40,7 +40,8 @@ fibre products as an `IsPullback` statement, so no `HasPullbacks` instance is as
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -87,3 +88,4 @@ theorem isSite_iff (IsCov : Covering.{u, v, w} C → Prop) :
       exact kBC U E.I₀ E.X E.f hU V g
 
 add_to_stacks 03NH IsSite
+end Stacks

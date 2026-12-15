@@ -34,13 +34,15 @@ computes `RF`. The lemma as Stacks states it, with `RF` only defined at the comp
 * [Stacks, Tag 0152]
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v₁ v₂ v₃ w₁ w₂ u₁ u₂ u₃
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open _root_.DerivedCategory
 
@@ -65,7 +67,7 @@ end EpiMap
 
 section SingleTriangle
 
-open Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
   {S : ShortComplex C}
@@ -99,7 +101,7 @@ end SingleTriangle
 
 section Main
 
-open Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] [EnoughInjectives C]
@@ -240,7 +242,7 @@ public noncomputable def isoRightDerivedPlusSingle [PreservesFiniteLimits F] (i 
     F ≅ Plus.singleFunctor C i ⋙ F.rightDerivedFunctorPlus ⋙ Plus.homologyFunctor D i :=
   haveI := isIso_homologyUnitAppSingleAt F i
   (Functor.isoWhiskerRight (mapSingleFunctorCompQhIsoOfDegree F i) (Plus.homologyFunctor D i) ≪≫
-      Functor.isoWhiskerLeft F (Plus.singleFunctorCompHomologyFunctorIso i) ≪≫
+      Functor.isoWhiskerLeft F (DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso i) ≪≫
       F.rightUnitor).symm ≪≫
     asIso (homologyUnitAppSingleAt F i) ≪≫
     (Functor.isoWhiskerRight (singleFunctorPlusIsoCompQh i)
@@ -251,8 +253,8 @@ public noncomputable def isoRightDerivedPlusSingle [PreservesFiniteLimits F] (i 
 the degree-`i` isomorphism `F ≅ H ⁱ(RF((-)[i]))` usable: a comparison built from the unit at the
 level of complexes can be matched against it. -/
 public lemma isoRightDerivedPlusSingle_hom_app [PreservesFiniteLimits F] (i : ℤ) (X : C) :
-    (F.isoRightDerivedPlusSingle i).hom.app X =
-      (Plus.singleFunctorCompHomologyFunctorIso i).inv.app (F.obj X) ≫
+    ((Functor.isoRightDerivedPlusSingle F i)).hom.app X =
+      (DerivedCategory.Plus.singleFunctorCompHomologyFunctorIso i).inv.app (F.obj X) ≫
         (Plus.homologyFunctor D i).map ((mapSingleFunctorCompQhIsoOfDegree F i).inv.app X) ≫
           (Plus.homologyFunctor D i).map (F.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor C i).obj X)) ≫
@@ -265,8 +267,8 @@ public lemma isoRightDerivedPlusSingle_hom_app [PreservesFiniteLimits F] (i : �
 the unit of `RF` at `A[0]` is an isomorphism on `H ⁰`, its source is `F(A)`, and its target is
 `R ⁰ F(A)`. This is the degree-zero case of `isoRightDerivedPlusSingle`. -/
 private noncomputable def isoRightDerivedPlusZero [PreservesFiniteLimits F] :
-    F ≅ F.rightDerivedPlus 0 :=
-  F.isoRightDerivedPlusSingle 0
+    F ≅ (rightDerivedPlus F 0) :=
+  (Functor.isoRightDerivedPlusSingle F 0)
 
 variable {S : ShortComplex C} (hS : S.ShortExact)
 
@@ -283,25 +285,25 @@ private lemma derivedTriangle_distinguished :
 /-- `R ⁿ F(B) ⟶ R ⁿ F(C)` is epi exactly when the connecting morphism `R ⁿ F(C) ⟶ R ⁿ⁺¹ F(A)`
 of the long exact sequence vanishes. -/
 private lemma epi_rightDerivedPlus_map_g_iff (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁) :
-    Epi ((F.rightDerivedPlus n₀).map S.g) ↔
+    Epi (((rightDerivedPlus F n₀)).map S.g) ↔
       (Plus.homologyFunctor D 0).homologySequenceδ (derivedTriangle F hS) n₀ n₁ h = 0 :=
   (Plus.homologyFunctor D 0).homologySequence_epi_shift_map_mor₂_iff _
     (derivedTriangle_distinguished F hS) n₀ n₁ h
 
 /-- Exactness at `R ⁱ F(B)`: if `R ⁱ F(A) = 0` and `R ⁱ F(C) = 0` then `R ⁱ F(B) = 0`. -/
 public lemma isZero_rightDerivedPlus_X₂ (i : ℤ)
-    (h₁ : IsZero ((F.rightDerivedPlus i).obj S.X₁))
-    (h₃ : IsZero ((F.rightDerivedPlus i).obj S.X₃)) :
-    IsZero ((F.rightDerivedPlus i).obj S.X₂) :=
+    (h₁ : IsZero (((rightDerivedPlus F i)).obj S.X₁))
+    (h₃ : IsZero (((rightDerivedPlus F i)).obj S.X₃)) :
+    IsZero (((rightDerivedPlus F i)).obj S.X₂) :=
   ((Plus.homologyFunctor D 0).homologySequence_exact₂ _
       (derivedTriangle_distinguished F hS) i).isZero_X₂_iff.2
     ⟨h₁.eq_of_src _ _, h₃.eq_of_tgt _ _⟩
 
 /-- Exactness at `R ⁱ F(C)`: if `R ⁱ F(B) = 0` and `R ⁱ⁺¹ F(A) = 0` then `R ⁱ F(C) = 0`. -/
 private lemma isZero_rightDerivedPlus_X₃ (i : ℤ)
-    (h₂ : IsZero ((F.rightDerivedPlus i).obj S.X₂))
-    (h₁ : IsZero ((F.rightDerivedPlus (i + 1)).obj S.X₁)) :
-    IsZero ((F.rightDerivedPlus i).obj S.X₃) :=
+    (h₂ : IsZero (((rightDerivedPlus F i)).obj S.X₂))
+    (h₁ : IsZero (((rightDerivedPlus F (i + 1))).obj S.X₁)) :
+    IsZero (((rightDerivedPlus F i)).obj S.X₃) :=
   ((Plus.homologyFunctor D 0).homologySequence_exact₃ _
       (derivedTriangle_distinguished F hS) i (i + 1) rfl).isZero_X₂_iff.2
     ⟨h₂.eq_of_src _ _, h₁.eq_of_tgt _ _⟩
@@ -309,24 +311,24 @@ private lemma isZero_rightDerivedPlus_X₃ (i : ℤ)
 /-- Exactness at `R ⁿ⁺¹ F(A)`: if `R ⁿ F(B) ⟶ R ⁿ F(C)` is epi and `R ⁿ⁺¹ F(B) = 0` then
 `R ⁿ⁺¹ F(A) = 0`. -/
 private lemma isZero_rightDerivedPlus_X₁ (n : ℤ)
-    (hg : Epi ((F.rightDerivedPlus n).map S.g))
-    (h₂ : IsZero ((F.rightDerivedPlus (n + 1)).obj S.X₂)) :
-    IsZero ((F.rightDerivedPlus (n + 1)).obj S.X₁) :=
+    (hg : Epi (((rightDerivedPlus F n)).map S.g))
+    (h₂ : IsZero (((rightDerivedPlus F (n + 1))).obj S.X₂)) :
+    IsZero (((rightDerivedPlus F (n + 1))).obj S.X₁) :=
   ((Plus.homologyFunctor D 0).homologySequence_exact₁ _
       (derivedTriangle_distinguished F hS) n (n + 1) rfl).isZero_X₂_iff.2
     ⟨(epi_rightDerivedPlus_map_g_iff F hS n (n + 1) rfl).1 hg, h₂.eq_of_tgt _ _⟩
 
 /-- If `R ¹ F(A) = 0` then `F(B) ⟶ F(C)` is epi. -/
 public lemma epi_map_g [PreservesFiniteLimits F]
-    (h₁ : IsZero ((F.rightDerivedPlus 1).obj S.X₁)) : Epi (F.map S.g) :=
+    (h₁ : IsZero (((rightDerivedPlus F 1)).obj S.X₁)) : Epi (F.map S.g) :=
   (epi_map_iff_of_natIso (isoRightDerivedPlusZero F) S.g).2
     ((epi_rightDerivedPlus_map_g_iff F hS 0 1 rfl).2 (h₁.eq_of_tgt _ _))
 
 /-- If `F(B) ⟶ F(C)` is epi and `R ⁱ F(C) = 0` for `i > 0`, then `R ⁿ F(B) ⟶ R ⁿ F(C)` is epi in
 every degree `n ≥ 0`. -/
 private lemma epi_rightDerivedPlus_map_g [PreservesFiniteLimits F] (hg : Epi (F.map S.g))
-    (h₃ : ∀ i > 0, IsZero ((F.rightDerivedPlus i).obj S.X₃)) (n : ℤ) (hn : 0 ≤ n) :
-    Epi ((F.rightDerivedPlus n).map S.g) := by
+    (h₃ : ∀ i > 0, IsZero (((rightDerivedPlus F i)).obj S.X₃)) (n : ℤ) (hn : 0 ≤ n) :
+    Epi (((rightDerivedPlus F n)).map S.g) := by
   rcases hn.eq_or_lt with rfl | h
   · exact (epi_map_iff_of_natIso (isoRightDerivedPlusZero F) S.g).1 hg
   · exact (epi_rightDerivedPlus_map_g_iff F hS n (n + 1) rfl).2 ((h₃ n h).eq_of_src _ _)
@@ -359,12 +361,12 @@ public theorem rightAcyclic_and_shortExact_map_of_shortExact
     [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive]
     [PreservesFiniteLimits F] [EnoughInjectives C]
     (S : ShortComplex C) (hS : S.ShortExact) :
-    (F.rightAcyclic S.X₁ → F.rightAcyclic S.X₃ →
-        F.rightAcyclic S.X₂ ∧ (S.map F).ShortExact) ∧
-      (F.rightAcyclic S.X₁ → F.rightAcyclic S.X₂ →
-        F.rightAcyclic S.X₃ ∧ (S.map F).ShortExact) ∧
-      (F.rightAcyclic S.X₂ → F.rightAcyclic S.X₃ → Epi (F.map S.g) →
-        F.rightAcyclic S.X₁ ∧ (S.map F).ShortExact) := by
+    ((rightAcyclic F S.X₁) → (rightAcyclic F S.X₃) →
+        (rightAcyclic F S.X₂) ∧ (S.map F).ShortExact) ∧
+      ((rightAcyclic F S.X₁) → (rightAcyclic F S.X₂) →
+        (rightAcyclic F S.X₃) ∧ (S.map F).ShortExact) ∧
+      ((rightAcyclic F S.X₂) → (rightAcyclic F S.X₃) → Epi (F.map S.g) →
+        (rightAcyclic F S.X₁) ∧ (S.map F).ShortExact) := by
   -- [Stacks, Tag 015C] part (2): for a left exact `F`, right acyclicity of `A` is the
   -- vanishing of `R ⁱ F(A)` in positive degrees.
   have hac := fun A : C ↦ (rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A).2 ‹_›
@@ -383,7 +385,7 @@ public theorem rightAcyclic_and_shortExact_map_of_shortExact
 
 section StupidTrunc
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {A : Type*} [Category* A] [Preadditive A] [HasZeroObject A]
   {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
@@ -400,7 +402,7 @@ end StupidTrunc
 
 section StupidTruncCochain
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {A : Type*} [Category* A] [Preadditive A] [HasZeroObject A]
   (K : CochainComplex A ℤ) (n : ℤ)
@@ -444,7 +446,7 @@ end StupidTruncCochain
 
 section StupidTruncTriangle
 
-open HomologicalComplex ComplexShape Pretriangulated
+open _root_.HomologicalComplex ComplexShape _root_.CategoryTheory.Pretriangulated
 
 variable {A : Type*} [Category* A] [Preadditive A] [HasZeroObject A] [HasBinaryBiproducts A]
   (K : CochainComplex A ℤ) (n : ℤ)
@@ -469,7 +471,7 @@ end StupidTruncTriangle
 
 section StupidTruncPlus
 
-open HomologicalComplex ComplexShape Pretriangulated
+open _root_.HomologicalComplex ComplexShape _root_.CategoryTheory.Pretriangulated
 
 variable {A : Type*} [Category* A] [Abelian A] (K : CochainComplex A ℤ) (n : ℤ)
 
@@ -541,7 +543,7 @@ end StupidTruncPlus
 
 section SingleComplex
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {A : Type*} [Category* A] [Abelian A]
 
@@ -580,7 +582,7 @@ end SingleComplex
 
 section Triangulated
 
-open Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {C H : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
   [Category* H] [HasShift H ℤ] [Preadditive H] [HasZeroObject H]
@@ -664,7 +666,7 @@ end ZeroObject
 
 section Leray
 
-open Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive]
@@ -679,7 +681,7 @@ omit [((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
 ([Stacks, Tag 0157]) a right `F`-acyclic object `A` is one at which `α` is invertible on `A[0]`;
 the complex with `A` placed in degree `n` is the shift `A[0]⟦-n⟧`, where `α` is again invertible
 by `isIso_app_shift`. -/
-private lemma isIso_app_singleFunctor_obj (A : C) (hA : F.rightAcyclic A) (n : ℤ) :
+private lemma isIso_app_singleFunctor_obj (A : C) (hA : (rightAcyclic F A)) (n : ℤ) :
     IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app
       ((HomotopyCategory.Plus.singleFunctor C n).obj A)) := by
@@ -689,22 +691,22 @@ private lemma isIso_app_singleFunctor_obj (A : C) (hA : F.rightAcyclic A) (n : �
 
 /-- A zero object is right acyclic for `F`: the one-term complex on it is a zero object of
 `K⁺(𝒜)`, where the unit of a right derived functor is invertible. -/
-private lemma rightAcyclic_of_isZero {A : C} (hA : IsZero A) : F.rightAcyclic A :=
+private lemma rightAcyclic_of_isZero {A : C} (hA : IsZero A) : (rightAcyclic F A) :=
   isIso_app_of_isZero _ ((HomotopyCategory.Plus.singleFunctor C 0).map_isZero hA)
 
 omit [((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
     DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).IsTriangulated] in
 /-- Right acyclicity is invariant under isomorphism. -/
-private lemma rightAcyclic_of_iso {A B : C} (e : A ≅ B) (hA : F.rightAcyclic A) :
-    F.rightAcyclic B :=
+private lemma rightAcyclic_of_iso {A B : C} (e : A ≅ B) (hA : (rightAcyclic F A)) :
+    (rightAcyclic F B) :=
   (NatTrans.isIso_app_iff_of_iso _ ((HomotopyCategory.Plus.singleFunctor C 0).mapIso e)).1 hA
 
 /-- The terms of a stupid truncation of a complex of right acyclic objects are right acyclic:
 each is either a term of the complex or a zero object. -/
 private lemma rightAcyclic_stupidTrunc {ι : Type*} {c : ComplexShape ι}
     (e : c.Embedding (ComplexShape.up ℤ)) [e.IsRelIff] (K : CochainComplex C ℤ)
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) (n : ℤ) :
-    F.rightAcyclic ((K.stupidTrunc e).X n) := by
+    (hacyclic : ∀ n, (rightAcyclic F (K.X n))) (n : ℤ) :
+    (rightAcyclic F ((K.stupidTrunc e).X n)) := by
   by_cases hn : ∃ i, e.f i = n
   · obtain ⟨i, hi⟩ := hn
     exact rightAcyclic_of_iso F (K.stupidTruncXIso e hi).symm (hacyclic n)
@@ -716,7 +718,7 @@ omit [((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
 terms vanish outside one degree `a` and whose degree-`a` term is right acyclic computes `RF`: it
 is isomorphic in `K⁺(𝒜)` to the one-term complex on that term. -/
 private lemma isIso_app_of_isZero_ne (L : CochainComplex C ℤ) (hL' : CochainComplex.plus C L)
-    (a : ℤ) (hL : ∀ i, i ≠ a → IsZero (L.X i)) (hacyclic : F.rightAcyclic (L.X a)) :
+    (a : ℤ) (hL : ∀ i, i ≠ a → IsZero (L.X i)) (hacyclic : (rightAcyclic F (L.X a))) :
     IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app (plusObj L hL')) :=
   (NatTrans.isIso_app_iff_of_iso _ (isoSingleFunctorObjPlus L hL' a hL)).2
@@ -729,7 +731,7 @@ whose first object occupies `[a + 1, a + 1 + m]` and whose third occupies the si
 `a`. -/
 private lemma isIso_app_of_isZero_outside_aux (m : ℕ) : ∀ (a : ℤ) (K : CochainComplex C ℤ)
     (hK : CochainComplex.plus C K), (∀ i, (i < a ∨ a + m < i) → IsZero (K.X i)) →
-    (∀ i, F.rightAcyclic (K.X i)) →
+    (∀ i, (rightAcyclic F (K.X i))) →
     IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app (plusObj K hK)) := by
   induction m with
@@ -746,7 +748,7 @@ private lemma isIso_app_of_isZero_outside_aux (m : ℕ) : ∀ (a : ℤ) (K : Coc
       refine ih (a + 1) _ (plus_stupidTruncGE K (a + 1)) (fun i hi ↦ ?_)
         (fun i ↦ rightAcyclic_stupidTrunc F _ K hacyclic i)
       rcases hi with hi | hi
-      · exact K.isZero_X_stupidTrunc_embeddingUpIntGE (a + 1) i hi
+      · exact (Stacks.HomologicalComplex.isZero_X_stupidTrunc_embeddingUpIntGE K (a + 1) i hi)
       · exact isZero_stupidTrunc_X_of_isZero K _ i
           (hab i (Or.inr (by push_cast at hi ⊢; omega)))
     have h₃ : IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
@@ -770,7 +772,7 @@ degree `n`, where `α` is invertible because it is at `A[0]` by hypothesis and i
 the shift (`Functor.IsRightDerivedFunctor.natTrans_commShift`, `SingleFunctors.shiftIso`). -/
 private lemma isIso_app_of_isZero_outside (K : CochainComplex C ℤ)
     (hK : CochainComplex.plus C K) (a b : ℤ) (hab : ∀ n, (n < a ∨ b < n) → IsZero (K.X n))
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) :
+    (hacyclic : ∀ n, (rightAcyclic F (K.X n))) :
     IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app
       ((HomotopyCategory.Plus.quotient C).obj ⟨K, hK⟩)) := by
@@ -829,7 +831,7 @@ lemma isIso_app_of_plus
           DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).obj
           (DerivedCategory.Plus.Qh.obj (plusObj L hL))).IsGE a)
     (K : CochainComplex C ℤ) (hK : CochainComplex.plus C K)
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) :
+    (hacyclic : ∀ n, (rightAcyclic F (K.X n))) :
     IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app
       ((HomotopyCategory.Plus.quotient C).obj ⟨K, hK⟩)) := by
@@ -879,7 +881,7 @@ end Leray
 
 section LerayEnoughInjectives
 
-open Pretriangulated
+open _root_.CategoryTheory.Pretriangulated
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] [EnoughInjectives C]
@@ -927,7 +929,7 @@ private lemma isGE_totalRightDerived_obj (X : DerivedCategory.Plus C) (a : ℤ) 
     (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerived
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).obj X).IsGE a := by
   have h := isGE_rightDerivedFunctorPlus_obj F X a
-  unfold rightDerivedFunctorPlus at h
+  unfold Functor.rightDerivedFunctorPlus at h
   exact h
 
 end LerayEnoughInjectives
@@ -947,7 +949,7 @@ public theorem isIso_totalRightDerivedUnit_app_of_rightAcyclic
     {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
     [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] [EnoughInjectives C]
     (K : CochainComplex C ℤ) (hK : CochainComplex.plus C K)
-    (hacyclic : ∀ n, F.rightAcyclic (K.X n)) :
+    (hacyclic : ∀ n, (rightAcyclic F (K.X n))) :
     IsIso (((F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).totalRightDerivedUnit
       DerivedCategory.Plus.Qh (HomotopyCategory.Plus.quasiIso C)).app
       ((HomotopyCategory.Plus.quotient C).obj ⟨K, hK⟩)) :=
@@ -959,3 +961,4 @@ public theorem isIso_totalRightDerivedUnit_app_of_rightAcyclic
 end CategoryTheory.Functor
 
 end
+end Stacks

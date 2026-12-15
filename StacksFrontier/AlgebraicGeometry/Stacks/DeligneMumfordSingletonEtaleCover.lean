@@ -74,16 +74,18 @@ vocabulary condition (3) of **Stacks 06MT** and **Stacks 06MP** are phrased in. 
 * [Stacks Project, Tag 06N0](https://stacks.math.columbia.edu/tag/06N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The hypothesis of Stacks 06N0.** An algebraic stack over `S` which is DM in the absolute
 sense of **Stacks 050D**, part (5), locally Noetherian, reduced, and whose point space is a
@@ -124,3 +126,4 @@ theorem hasSurjectiveEtaleFieldSpectrumCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

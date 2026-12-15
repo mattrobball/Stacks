@@ -86,14 +86,14 @@ public abbrev GeneratedByAtMost (R : Type u) (M : Type v)
 /-- The stalk of the sheaf of relative differentials at `x`. -/
 public noncomputable abbrev relativeDifferentialStalk {X S : Scheme.{u}}
     (f : X ⟶ S) (x : X) : Type u :=
-  (Scheme.Hom.relativeDifferentials f).presheaf.stalk x
+  (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).presheaf.stalk x
 
 /-- The local-ring module structure on the stalk of relative differentials. -/
 public noncomputable abbrev relativeDifferentialStalkModule {X S : Scheme.{u}}
     (f : X ⟶ S) (x : X) :
     Module (X.presheaf.stalk x) (relativeDifferentialStalk f x) :=
   PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-    (Scheme.Hom.relativeDifferentials f).val x
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f).val x
 
 /-- The fibre at `x` of the stalk of the sheaf of relative differentials. -/
 public noncomputable def relativeCotangentSpace {X S : Scheme.{u}}
@@ -145,16 +145,16 @@ public def IsFiberDifferentialsTensorEquiv {X S : Scheme.{u}} (f : X ⟶ S) (x :
     e.hom.hom (TensorProduct.tmul (X.presheaf.stalk x)
         1 (show Ω from
           ((TopCat.Presheaf.germ
-            (SheafOfModules.moduleOfDifferentials
-              (inverseImageStructureMap f)).val.presheaf U x hxU)).hom
-            ((SheafOfModules.universalDerivation (inverseImageStructureMap f)).d a))) =
+            (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials
+              (AlgebraicGeometry.inverseImageStructureMap f)).val.presheaf U x hxU)).hom
+            ((AlgebraicGeometry.SheafOfModules.universalDerivation (AlgebraicGeometry.inverseImageStructureMap f)).d a))) =
       TensorProduct.tmul ((f.fiber (f x)).presheaf.stalk xf)
         1 (show Ωf from ((TopCat.Presheaf.germ
-          (SheafOfModules.moduleOfDifferentials
-            (inverseImageStructureMap
+          (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials
+            (AlgebraicGeometry.inverseImageStructureMap
               (f.fiberToSpecResidueField (f x)))).val.presheaf Uf xf hxf)).hom
-          ((SheafOfModules.universalDerivation
-            (inverseImageStructureMap
+          ((AlgebraicGeometry.SheafOfModules.universalDerivation
+            (AlgebraicGeometry.inverseImageStructureMap
               (f.fiberToSpecResidueField (f x)))).d ((i.app U).hom a)))
 
 /-- The canonical identification of the two relative cotangent spaces, together with its

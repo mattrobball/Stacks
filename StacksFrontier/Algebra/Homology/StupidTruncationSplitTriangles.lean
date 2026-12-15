@@ -36,9 +36,10 @@ the differential").
 * [Stacks Project, Tag 0G8K](https://stacks.math.columbia.edu/tag/0G8K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex ComplexShape
+open CategoryTheory CategoryTheory.Limits _root_.HomologicalComplex ComplexShape
 
 namespace StacksDraft.StupidTruncation
 
@@ -151,7 +152,7 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 /-- **The image under `Q` of the triangle of a degreewise split short exact sequence of cochain
 complexes is distinguished**: it is isomorphic, through `quotient ⋙ Qh ≅ Q`, to the image under
 `Qh` of the corresponding distinguished triangle of the homotopy category. -/
-theorem _root_.CochainComplex.Q_mapTriangle_triangleOfDegreewiseSplit_distinguished
+theorem _root_.Stacks.CochainComplex.Q_mapTriangle_triangleOfDegreewiseSplit_distinguished
     (S : ShortComplex (CochainComplex C ℤ)) (σ : ∀ n, (S.map (eval C _ n)).Splitting) :
     DerivedCategory.Q.mapTriangle.obj (CochainComplex.triangleOfDegreewiseSplit S σ) ∈
       distTriang (DerivedCategory C) :=
@@ -194,3 +195,4 @@ end
 end StacksDraft.StupidTruncation
 
 end
+end Stacks

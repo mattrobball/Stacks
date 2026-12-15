@@ -61,7 +61,7 @@ comparisons.
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry CategoryTheory.Sheaf
 open scoped TensorProduct
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w w' w'' v u v' u' v'' u''
@@ -75,7 +75,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] [HasBinaryProducts C]
 
 /-- The transpose of the product of two counits, read through the product comparison of the
 left adjoint, is the inverse of the product comparison of the right adjoint. -/
-theorem prodComparison_comp_unit_comp_map_prodMap_counit (a b : D) :
+theorem _root_.Stacks.CategoryTheory.Adjunction.prodComparison_comp_unit_comp_map_prodMap_counit (a b : D) :
     prodComparison R a b ≫ adj.unit.app (R.obj a ⨯ R.obj b) ≫
         R.map (prodComparison L (R.obj a) (R.obj b) ≫
           prod.map (adj.counit.app a) (adj.counit.app b)) = 𝟙 _ := by
@@ -94,7 +94,7 @@ theorem prodComparison_comp_unit_comp_map_prodMap_counit (a b : D) :
 omit [HasBinaryProducts C] [HasBinaryProducts D] in
 /-- For a composite adjunction `L₁ ⋙ L₂ ⊣ R₂ ⋙ R₁`, the unit of the second adjunction followed
 by the second right adjoint of the composite counit is the counit of the first adjunction. -/
-theorem unit_app_comp_map_comp_counit_app {E : Type*} [Category E] {L₁ : C ⥤ D} {R₁ : D ⥤ C}
+theorem _root_.Stacks.CategoryTheory.Adjunction.unit_app_comp_map_comp_counit_app {E : Type*} [Category E] {L₁ : C ⥤ D} {R₁ : D ⥤ C}
     {L₂ : D ⥤ E} {R₂ : E ⥤ D} (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (M : E) :
     adj₂.unit.app (L₁.obj (R₁.obj (R₂.obj M))) ≫ R₂.map ((adj₁.comp adj₂).counit.app M) =
       adj₁.counit.app (R₂.obj M) := by
@@ -138,7 +138,7 @@ namespace Stacks.Sheaves.RingedToposModules
 
 section Pairing
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -149,9 +149,9 @@ topos into their tensor product of Tag 01CA, with its source and target spelled 
 structure sheaf of the ringed topos. On local sections it is the local pure tensor
 (`tensorPairing_apply`). -/
 def tensorPairing (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
-        Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N ⟶
-      Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (M ⊗ N) :=
+    CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N ⟶
+      CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (M ⊗ N) :=
   canonicalPairing (A := X.O.obj) (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property M N
 
 open Stacks.SheafOfModules.RingedToposPullback Stacks.SheafOfModules in
@@ -162,9 +162,9 @@ theorem hom_ext_tensorPairing
     {P Q N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
     {k k' : P ⊗ Q ⟶ N}
     (h : tensorPairing P Q ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map k =
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map k =
       tensorPairing P Q ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map k') :
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map k') :
     k = k' := by
   have H (k : P ⊗ Q ⟶ N) := (congrArg (bilinearEquivTensorSheafHom (A := X.O.obj)
       (hA := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property) (F := P) (G := Q) (N := N)).symm
@@ -182,12 +182,12 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 /-- Two morphisms out of a binary product of sheaves of sets agree as soon as they agree on all
 pairs of local sections. -/
 theorem prod_hom_ext_sections {P Q W : Sheaf X.J (Type w)} {m m' : P ⨯ Q ⟶ W}
-    (h : ∀ (U : X.Cᵒᵖ) (a : (Sheaf.sectionsFunctor X.J U).obj P)
-      (b : (Sheaf.sectionsFunctor X.J U).obj Q),
-      (Sheaf.sectionsFunctor X.J U).map m (Functor.prodObjMk a b) =
-        (Sheaf.sectionsFunctor X.J U).map m' (Functor.prodObjMk a b)) : m = m' := by
-  refine Sheaf.hom_ext_sections fun U s ↦ ?_
-  rw [← Functor.prodObjMk_map_fst_map_snd (P := Sheaf.sectionsFunctor X.J U) s]
+    (h : ∀ (U : X.Cᵒᵖ) (a : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj P)
+      (b : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj Q),
+      (CategoryTheory.Sheaf.sectionsFunctor X.J U).map m (CategoryTheory.Functor.prodObjMk a b) =
+        (CategoryTheory.Sheaf.sectionsFunctor X.J U).map m' (CategoryTheory.Functor.prodObjMk a b)) : m = m' := by
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U s ↦ ?_
+  rw [← CategoryTheory.Functor.prodObjMk_map_fst_map_snd (P := CategoryTheory.Sheaf.sectionsFunctor X.J U) s]
   exact h U _ _
 
 omit [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -220,12 +220,12 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 sections. -/
 theorem sectionsFunctor_map_prodMap_comp_apply {P P' Q Q' W : Sheaf X.J (Type w)}
     (g : P ⟶ P') (h : Q ⟶ Q') (q : P' ⨯ Q' ⟶ W) (U : X.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor X.J U).obj P) (b : (Sheaf.sectionsFunctor X.J U).obj Q) :
-    (Sheaf.sectionsFunctor X.J U).map (prod.map g h ≫ q) (Functor.prodObjMk a b) =
-      (Sheaf.sectionsFunctor X.J U).map q (Functor.prodObjMk
-        ((Sheaf.sectionsFunctor X.J U).map g a) ((Sheaf.sectionsFunctor X.J U).map h b)) := by
-  rw [Functor.map_comp_apply, Functor.map_prodMap_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk]
+    (a : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj P) (b : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj Q) :
+    (CategoryTheory.Sheaf.sectionsFunctor X.J U).map (prod.map g h ≫ q) (CategoryTheory.Functor.prodObjMk a b) =
+      (CategoryTheory.Sheaf.sectionsFunctor X.J U).map q (CategoryTheory.Functor.prodObjMk
+        ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map g a) ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map h b)) := by
+  rw [Functor.map_comp_apply, CategoryTheory.Functor.map_prodMap_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk]
 
 omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -248,12 +248,12 @@ sheafification unit of their local pure tensor. -/
 theorem canonicalPairing_apply
     (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (U : X.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor X.J U).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
-    (b : (Sheaf.sectionsFunctor X.J U).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :
-    (Sheaf.sectionsFunctor X.J U).map (canonicalPairing (A := X.O.obj)
-        (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property M N) (Functor.prodObjMk a b) =
+    (a : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :
+    (CategoryTheory.Sheaf.sectionsFunctor X.J U).map (canonicalPairing (A := X.O.obj)
+        (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property M N) (CategoryTheory.Functor.prodObjMk a b) =
       ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
           (M.val ⊗ N.val)).app U (a ⊗ₜ b) :=
   pairingApp_canonicalPairing (A := X.O.obj) (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
@@ -265,17 +265,17 @@ theorem tensorPairing_comp_tensorHom
     {A A' B B' : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
     (a : A ⟶ A') (b : B ⟶ B') :
     tensorPairing A B ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map (a ⊗ₘ b) =
-      prod.map ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map a)
-          ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map b) ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map (a ⊗ₘ b) =
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map a)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map b) ≫
         tensorPairing A' B' := by
   refine prod_hom_ext_sections fun U x y ↦ ?_
   have e1 := canonicalPairing_apply A B U x y
   have e2 := tensorHom_val_app_toSheafify a b U x y
   have e3 := canonicalPairing_apply A' B' U (a.val.app U x) (b.val.app U y)
   have e4 := sectionsFunctor_map_prodMap_comp_apply
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map a)
-    ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map b)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map a)
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map b)
     (tensorPairing A' B') U x y
   refine Eq.trans ?_ e4.symm
   refine Eq.trans ?_ e3.symm
@@ -286,7 +286,7 @@ end Pairing
 
 section Tensorator
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -309,7 +309,7 @@ theorem structureAdjunction_unit_comp_restrictScalars_map_counit
     (inverseImageAdjDirectImageModules f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).counit.app
       ((_root_.SheafOfModules.restrictScalars f.fSharpInverseImage).obj M) :=
-  Adjunction.unit_app_comp_map_comp_counit_app
+  CategoryTheory.Adjunction.unit_app_comp_map_comp_counit_app
     (inverseImageAdjDirectImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (Stacks.SheafOfModules.RingedToposPullback.structureAdjunction f) M
 
@@ -319,15 +319,15 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCom
 theorem moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit
     (F : _root_.SheafOfModules.{w}
       (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    (Sheaf.moduleSheafFunctor
+    (CategoryTheory.Sheaf.moduleSheafFunctor
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
         ((inverseImageAdjDirectImageModules f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).counit.app F) =
       f.toToposHom.adj.counit.app
-        (Sheaf.moduleSheaf
+        (CategoryTheory.Sheaf.moduleSheaf
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           F) := by
-  change (Sheaf.moduleSheafFunctor _).map
+  change (CategoryTheory.Sheaf.moduleSheafFunctor _).map
       ((toposModulesHomEquiv f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) _ F).symm
         (𝟙 _)) = _
   rw [moduleSheafFunctor_map_toposModulesHomEquiv_symm]
@@ -344,9 +344,9 @@ theorem invChainPairing_counit_tensorHom_counit
         ((pullbackAdjPushforwardModules f).counit.app M ⊗ₘ
           (pullbackAdjPushforwardModules f).counit.app N)).val =
       prod.map (f.toToposHom.adj.counit.app
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
           (f.toToposHom.adj.counit.app
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
         canonicalPairing (A := X.O.obj) (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
           M N := by
   refine prod_hom_ext_sections fun U a b ↦ ?_
@@ -357,7 +357,7 @@ theorem invChainPairing_counit_tensorHom_counit
   unfold pairingApp at h1
   rw [h1]
   have hc : ∀ (P : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (c : (Sheaf.sectionsFunctor X.J U).obj (Sheaf.moduleSheaf
+      (c : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj (CategoryTheory.Sheaf.moduleSheaf
         (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
           ((pushforwardModules f).obj P)))),
@@ -365,12 +365,12 @@ theorem invChainPairing_counit_tensorHom_counit
           (((structureAdjunction f).unit.app
             ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
               ((pushforwardModules f).obj P))).val.app U c) =
-        (Sheaf.sectionsFunctor X.J U).map
+        (CategoryTheory.Sheaf.sectionsFunctor X.J U).map
           (f.toToposHom.adj.counit.app
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P)) c :=
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) P)) c :=
     fun P c ↦ (congrArg (fun φ ↦ φ.val.app U c)
       (structureAdjunction_unit_comp_restrictScalars_map_counit f P)).trans
-      (congrArg (fun φ ↦ (Sheaf.sectionsFunctor X.J U).map φ c)
+      (congrArg (fun φ ↦ (CategoryTheory.Sheaf.sectionsFunctor X.J U).map φ c)
         (moduleSheafFunctor_map_inverseImageAdjDirectImageModules_counit f
           ((_root_.SheafOfModules.restrictScalars f.fSharpInverseImage).obj P)))
   have e1 := tensorHom_val_app_toSheafify ((pullbackAdjPushforwardModules f).counit.app M)
@@ -384,8 +384,8 @@ theorem invChainPairing_counit_tensorHom_counit
   have e2 := toSheafify_tmul_congr (A := M) (B := N) U (hc M a) (hc N b)
   refine (e1.trans e2).trans ?_
   have e4 := sectionsFunctor_map_prodMap_comp_apply
-    (f.toToposHom.adj.counit.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
-    (f.toToposHom.adj.counit.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))
+    (f.toToposHom.adj.counit.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+    (f.toToposHom.adj.counit.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))
     (canonicalPairing (A := X.O.obj) (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property M N)
     U a b
   exact (canonicalPairing_apply M N U _ _).symm.trans e4.symm
@@ -398,17 +398,17 @@ comparison of the direct image: informally `μ(m ⊗ n) = m ⊗ n`. -/
 theorem prodComparison_comp_tensorPairing_comp_μ
     (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     prodComparison f.toToposHom.pushforward
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
       tensorPairing ((pushforwardModules f).obj M) ((pushforwardModules f).obj N) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           (Functor.LaxMonoidal.μ (pushforwardModules f) M N) =
       f.toToposHom.pushforward.map (tensorPairing M N) := by
   have h12 : (pullbackTensorStep2 f ((pushforwardModules f).obj M) ((pushforwardModules f).obj N)
         (M ⊗ N) (Functor.LaxMonoidal.μ (pushforwardModules f) M N)).val =
       canonicalPairing (A := Y.O.obj) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property
           ((pushforwardModules f).obj M) ((pushforwardModules f).obj N) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           (Functor.LaxMonoidal.μ (pushforwardModules f) M N) :=
     congrArg Subtype.val
       ((congrArg (fun z ↦ pullbackTensorStep2 f ((pushforwardModules f).obj M)
@@ -440,9 +440,9 @@ theorem prodComparison_comp_tensorPairing_comp_μ
           ((pullbackAdjPushforwardModules f).counit.app M ⊗ₘ
             (pullbackAdjPushforwardModules f).counit.app N))
   rw [invChainPairing_counit_tensorHom_counit] at h3
-  have key := f.toToposHom.adj.prodComparison_comp_unit_comp_map_prodMap_counit
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
-    (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)
+  have key := (CategoryTheory.Adjunction.prodComparison_comp_unit_comp_map_prodMap_counit f.toToposHom.adj
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+    (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))
   refine (congrArg (_ ≫ ·) (h12.symm.trans ((congrArg Subtype.val h23).trans h3))).trans ?_
   refine Eq.trans ?_ ((congrArg (· ≫ f.toToposHom.pushforward.map
     (canonicalPairing (A := X.O.obj) (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
@@ -455,12 +455,12 @@ underlying sheaves of sets, `ε : O_D ⟶ f_*O_C` is the direct-image form `f♯
 map: it is the transpose along Tag 03D7 of the comparison `ν : f^*O_D ≅ O_C`, whose transpose is
 the inverse-image form of `f♯`, and the two forms of `f♯` are adjunct. -/
 theorem moduleSheafFunctor_map_ε :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         (Functor.LaxMonoidal.ε (pushforwardModules f)) = fSharpSet f :=
   ((congrArg (fun e : _root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≅
         f.pullbackModules.obj
           (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ↦
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).homEquiv _ _ e.inv))
       (pullbackModulesObjUnitIso_eq f)).trans
     (moduleSheafFunctor_map_pullbackAdjPushforwardModules_homEquiv f)).trans
@@ -472,8 +472,8 @@ end Tensorator
 
 section Composition
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
-    {Z : RingedSite.{u'', v'', w''}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
+    {Z : AlgebraicGeometry.RingedSite.{u'', v'', w''}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w''} RingCat.{w''})]
@@ -488,30 +488,30 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   (φ : RingedToposHom X Y) (ψ : RingedToposHom Y Z) (χ : RingedToposHom X Z)
   (τ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ≅ χ.toToposHom.pushforward)
   (hτ : fSharpSetComp φ ψ ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet χ)
 
 /-- The product comparison of the composite direct image, written as the two product
 comparisons in succession. -/
 abbrev compProdComparison
     (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     ψ.toToposHom.pushforward.obj (φ.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
-          Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ⟶
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ⟶
       ψ.toToposHom.pushforward.obj
           (φ.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) ⨯
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)) ⨯
         ψ.toToposHom.pushforward.obj
           (φ.toToposHom.pushforward.obj
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) :=
   ψ.toToposHom.pushforward.map
       (prodComparison φ.toToposHom.pushforward
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) ≫
     prodComparison ψ.toToposHom.pushforward
       (φ.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
       (φ.toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N))
 
 /-- The composite tensorator followed by the comparison, on the canonical pairing read through
 the product comparison of the composite direct image: it is `τ` followed by the direct image
@@ -521,13 +521,13 @@ theorem compProdComparison_comp_tensorPairing_comp_μ_comp
     compProdComparison φ ψ M N ≫
       tensorPairing ((pushforwardModules ψ).obj ((pushforwardModules φ).obj M))
           ((pushforwardModules ψ).obj ((pushforwardModules φ).obj N)) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
           (Functor.LaxMonoidal.μ (pushforwardModules ψ) ((pushforwardModules φ).obj M)
               ((pushforwardModules φ).obj N) ≫
             (pushforwardModules ψ).map (Functor.LaxMonoidal.μ (pushforwardModules φ) M N) ≫
               (pushforwardModulesCompIso φ ψ χ τ hτ).hom.app (M ⊗ N)) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
-          Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
         χ.toToposHom.pushforward.map (tensorPairing M N) := by
   rw [Functor.map_comp, Functor.map_comp, moduleSheafFunctor_map_pushforwardModules_map,
     moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app]
@@ -546,13 +546,13 @@ comparison of the direct image along `χ`. -/
 theorem compProdComparison_comp_prodMap
     (M N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     compProdComparison φ ψ M N ≫
-      prod.map (τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
-        (τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
-          Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+      prod.map (τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M))
+        (τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N)) =
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
         prodComparison χ.toToposHom.pushforward
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) := by
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) := by
   rw [compProdComparison, ← prodComparison_comp, prodComparison_natural_of_natTrans]
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}] in
@@ -564,12 +564,12 @@ theorem compProdComparison_comp_tensorPairing_comp_tensorHom_comp_μ
     compProdComparison φ ψ M N ≫
       tensorPairing ((pushforwardModules ψ).obj ((pushforwardModules φ).obj M))
           ((pushforwardModules ψ).obj ((pushforwardModules φ).obj N)) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)).map
           (((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app M ⊗ₘ
               (pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N) ≫
             Functor.LaxMonoidal.μ (pushforwardModules χ) M N) =
-      τ.hom.app (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
-          Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
+      τ.hom.app (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) N) ≫
         χ.toToposHom.pushforward.map (tensorPairing M N) := by
   have hn := tensorPairing_comp_tensorHom ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app M)
       ((pushforwardModulesCompIso φ ψ χ τ hτ).hom.app N)

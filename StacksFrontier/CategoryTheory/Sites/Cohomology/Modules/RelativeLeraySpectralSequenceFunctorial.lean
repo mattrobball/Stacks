@@ -102,7 +102,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 section Functorial
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -169,7 +169,7 @@ structure RelativeLeraySpectralSequencePlusData where
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) n)
 
 variable (τ : f.toToposHom.pushforward ⋙ g.toToposHom.pushforward ≅ gf.toToposHom.pushforward)
-  (hτ : fSharpSetComp f g ≫ τ.hom.app (Sheaf.ringSheaf
+  (hτ : fSharpSetComp f g ≫ τ.hom.app (CategoryTheory.Sheaf.ringSheaf
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
     fSharpSet gf)
 
@@ -181,7 +181,7 @@ functorial Grothendieck construction consumes. This is
 [Stacks, Tag 072Z] followed by part (4) of [Stacks, Tag 0731], and nothing is assumed. -/
 theorem rightAcyclic_pushforwardModules_of_injective_forall :
     ∀ I : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), Injective I →
-      (pushforwardModules g).rightAcyclic ((pushforwardModules f).obj I) :=
+      (CategoryTheory.Functor.rightAcyclic (pushforwardModules g) ((pushforwardModules f).obj I)) :=
   fun I hI => rightAcyclic_pushforwardModules_pushforward_of_injective f g I hI
 
 include τ hτ in
@@ -204,7 +204,7 @@ def relativeLeraySpectralSequence : RelativeLeraySpectralSequenceData f g gf whe
   abutment :=
     (Stacks.Cohomology.Grothendieck.natAbutment (pushforwardModules f) (pushforwardModules g)
       (rightAcyclic_pushforwardModules_of_injective_forall f g)).ofIsoAbutment
-      (fun n => Functor.rightDerivedIsoOfNatIso
+      (fun n => CategoryTheory.Functor.rightDerivedIsoOfNatIso
         (pushforwardModulesCompIso f g gf τ hτ) n)
 
 include τ hτ in
@@ -230,7 +230,7 @@ def relativeLeraySpectralSequencePlus : RelativeLeraySpectralSequencePlusData f 
     (Stacks.Cohomology.Grothendieck.plusAbutment (pushforwardModules f) (pushforwardModules g)
       (rightAcyclic_pushforwardModules_of_injective_forall f g))
     (fun n => Functor.isoWhiskerRight
-      (Functor.rightDerivedFunctorPlusNatIso (pushforwardModulesCompIso f g gf τ hτ))
+      (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (pushforwardModulesCompIso f g gf τ hτ))
       (DerivedCategory.Plus.homologyFunctor _ n))
 
 end Functorial
@@ -246,7 +246,7 @@ composite *equal* to the composite of the direct images. For such a pair the pre
 `gf`, `τ`, `hτ` above are supplied canonically -- `gf` is the composite, `τ` is the identity --
 so the two constructions take no hypothesis beyond the two morphisms themselves. -/
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -280,7 +280,7 @@ theorem fSharpSetComp_comp_eq :
     fSharpSetComp f.toRingedToposModulesHom g.toRingedToposModulesHom ≫
         (Iso.refl (f.toRingedToposModulesHom.toToposHom.pushforward ⋙
           g.toRingedToposModulesHom.toToposHom.pushforward)).hom.app
-            (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+            (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
       fSharpSet (g.comp f).toRingedToposModulesHom := by
   rw [Iso.refl_hom, NatTrans.id_app, Category.comp_id, fSharpSetComp,
     show fSharpSet g.toRingedToposModulesHom = Z.forgetRing.map g.fSharp from

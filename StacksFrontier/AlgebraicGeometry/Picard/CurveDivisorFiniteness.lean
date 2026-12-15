@@ -93,7 +93,7 @@ def quotientIdealEquivSections (D : Z.IdealSheafData) (U : Z.affineOpens)
   ((D.subschemeObjIso U).symm ≪≫
     D.subscheme.presheaf.mapIso (eqToIso h.symm).op).commRingCatIsoToRingEquiv
 
-variable [IsProper f] [IsCurve E f]
+variable [IsProper f] [AlgebraicGeometry.IsCurve E f]
 
 /-- **Finitely many closed subschemes of bounded size.** Let `Z` be a proper curve over a finite
 field, regular at its closed points. For every `M`, only finitely many closed subschemes `D` are
@@ -113,7 +113,7 @@ theorem finite_setOf_idealSheafData_natCard_le [Finite E]
   let U : Fin (B + 1) → Z.affineOpens := fun i =>
     have := hdvr (P i) (hPcl i)
     ⟨⟨({P i} : Set Z)ᶜ, (hPcl i).isOpen_compl⟩,
-      isAffineOpen_compl_singleton_of_isCurve E f inferInstance inferInstance (hPcl i)⟩
+      AlgebraicGeometry.isAffineOpen_compl_singleton_of_isCurve E f inferInstance inferInstance (hPcl i)⟩
   -- every `D` of the set misses one of the `P i`
   have hmiss : ∀ D ∈ {D : Z.IdealSheafData | IsAffine D.subscheme ∧ Finite Γ(D.subscheme, ⊤) ∧
       Nat.card Γ(D.subscheme, ⊤) ≤ M}, ∃ i, P i ∉ (D.support : Set Z) := by
@@ -141,10 +141,10 @@ theorem finite_setOf_idealSheafData_natCard_le [Finite E]
     let e := quotientIdealEquivSections D (U i) hsub
     exact ⟨Finite.of_equiv _ e.toEquiv.symm, (Nat.card_congr e.toEquiv).trans_le hcard⟩
   · rintro D ⟨-, hi⟩ D' ⟨-, hi'⟩ h
-    refine IdealSheafData.eq_of_stalk_eq D D' fun x => ?_
+    refine AlgebraicGeometry.IdealSheafData.eq_of_stalk_eq D D' fun x => ?_
     by_cases hx : x ∈ ((U i).val : Set Z)
-    · rw [IdealSheafData.stalk_eq_map_germ D x (U i) hx,
-        IdealSheafData.stalk_eq_map_germ D' x (U i) hx]
+    · rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ D x (U i) hx,
+        AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ D' x (U i) hx]
       exact congrArg _ h
     · obtain rfl : x = P i := by simpa [U] using hx
       rw [(Stacks.Divisors.stalk_eq_top_iff_notMem_support D _).2 hi,

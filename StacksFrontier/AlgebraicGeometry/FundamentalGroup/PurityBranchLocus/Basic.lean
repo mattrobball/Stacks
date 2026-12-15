@@ -30,9 +30,11 @@ of `Localization.AtPrime p`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- An element of the maximal ideal of a positive-dimensional Noetherian local ring is
 contained in a prime ideal of height one. -/
@@ -58,3 +60,4 @@ public theorem exists_isPrime_height_eq_one_of_mem_maximalIdeal
     Order.height_eq_index_of_length_eq_height_last ht_len 1
 
 end IsLocalRing
+end Stacks

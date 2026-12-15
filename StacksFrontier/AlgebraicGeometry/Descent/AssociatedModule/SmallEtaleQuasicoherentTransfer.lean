@@ -99,15 +99,17 @@ with no hypothesis of its own.  So all six clauses of the tag are theorems.
 * [Stacks Project, Tag 06VE](https://stacks.math.columbia.edu/tag/06VE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The counit at a quasi-coherent module -/
 
@@ -116,14 +118,14 @@ quasi-coherent module, with no hypothesis.**  Its second hypothesis in
 `AlgebraicGeometry.SmallEtale.isIso_counit` is discharged by
 `AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule`. -/
 public theorem isIso_counit' (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     IsIso ((associatedModuleAdjunction B S hS).counit.app G) :=
   isIso_counit B S hS G hG (isQuasicoherent_restrictModule B S hS G hG)
 
 /-- A quasi-coherent module on `S_étale` is the associated module of its own restriction to the
 small Zariski site of `S`, by the counit. -/
 public noncomputable def counitIso (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     (associatedModule B S hS).obj ((restrictModule B S hS).obj G) ≅ G :=
   haveI := isIso_counit' B S hS G hG
   asIso ((associatedModuleAdjunction B S hS).counit.app G)
@@ -131,7 +133,7 @@ public noncomputable def counitIso (G : SheafOfModules.{u} (structureSheaf B S h
 /-- The forward map of `counitIso` is the counit of the associated-module adjunction at `G`. -/
 @[simp]
 public theorem counitIso_hom (G : SheafOfModules.{u} (structureSheaf B S hS))
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
     (counitIso B S hS G hG).hom = (associatedModuleAdjunction B S hS).counit.app G :=
   rfl
 
@@ -140,7 +142,7 @@ quasi-coherent. -/
 private theorem isQuasicoherentOnSite_of_iso_associatedModule {F : S.Modules}
     (hF : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) F)
     {G : SheafOfModules.{u} (structureSheaf B S hS)} (e : (associatedModule B S hS).obj F ≅ G) :
-    G.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) :=
   (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B S hS F hF).of_iso e
 
 /-! ### Colimits -/
@@ -154,8 +156,8 @@ public theorem isQuasicoherentOnSite_of_isColimit' {K : Type w} [Category.{w'} K
     [HasColimitsOfShape K S.Modules]
     [HasColimitsOfShape K (SheafOfModules.{u} (structureSheaf B S hS))]
     {D : K ⥤ SheafOfModules.{u} (structureSheaf B S hS)}
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) {c : Cocone D} (hc : IsColimit c) :
-    c.pt.IsQuasicoherentOnSite := by
+    (hD : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite (D.obj k))) {c : Cocone D} (hc : IsColimit c) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) := by
   have : PreservesColimitsOfShape K (associatedModule B S hS) :=
     (associatedModuleAdjunction B S hS).leftAdjoint_preservesColimits.preservesColimitsOfShape
   let D' := D ⋙ restrictModule B S hS
@@ -177,8 +179,8 @@ on the same site. -/
 @[stacks 0GNB "part (2): colimits"]
 public theorem isQuasicoherentOnSite_of_isColimit {K : Type u} [SmallCategory K]
     {D : K ⥤ SheafOfModules.{u} (structureSheaf B S hS)}
-    (hD : ∀ k, (D.obj k).IsQuasicoherentOnSite) {c : Cocone D} (hc : IsColimit c) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hD : ∀ k, (Stacks.SheafOfModules.IsQuasicoherentOnSite (D.obj k))) {c : Cocone D} (hc : IsColimit c) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   isQuasicoherentOnSite_of_isColimit' B S hS hD hc
 
 /-- **Stacks 0GNB (1).**  A direct sum of quasi-coherent `𝒪`-modules on the small étale site of
@@ -186,9 +188,9 @@ a scheme is quasi-coherent. -/
 @[stacks 0GNB "part (1): direct sums"]
 public theorem isQuasicoherentOnSite_of_isColimit_cofan {I : Type u}
     {F : I → SheafOfModules.{u} (structureSheaf B S hS)}
-    (hF : ∀ i, (F i).IsQuasicoherentOnSite)
+    (hF : ∀ i, (Stacks.SheafOfModules.IsQuasicoherentOnSite (F i)))
     {c : Cocone (Discrete.functor F)} (hc : IsColimit c) :
-    c.pt.IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   isQuasicoherentOnSite_of_isColimit B S hS (fun i => hF i.as) hc
 
 /-! ### Kernels and cokernels -/
@@ -198,8 +200,8 @@ public theorem isQuasicoherentOnSite_of_isColimit_cofan {I : Type u}
 @[stacks 0GNB "part (3): cokernels"]
 public theorem isQuasicoherentOnSite_of_isColimit_cokernelCofork
     {M N : SheafOfModules.{u} (structureSheaf B S hS)} (f : M ⟶ N)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    {c : CokernelCofork f} (hc : IsColimit c) : c.pt.IsQuasicoherentOnSite :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    {c : CokernelCofork f} (hc : IsColimit c) : (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) :=
   isQuasicoherentOnSite_of_isColimit' B S hS
     (D := parallelPair f 0) (fun k => by cases k <;> assumption) hc
 
@@ -208,8 +210,8 @@ public theorem isQuasicoherentOnSite_of_isColimit_cokernelCofork
 @[stacks 0GNB "part (3): kernels"]
 public theorem isQuasicoherentOnSite_of_isLimit_kernelFork
     {M N : SheafOfModules.{u} (structureSheaf B S hS)} (f : M ⟶ N)
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite)
-    {c : KernelFork f} (hc : IsLimit c) : c.pt.IsQuasicoherentOnSite := by
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    {c : KernelFork f} (hc : IsLimit c) : (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) := by
   have : PreservesFiniteLimits (associatedModule B S hS) :=
     preservesFiniteLimits_associatedModule B S hS
   let g := (restrictModule B S hS).map f
@@ -230,8 +232,8 @@ quasi-coherent when the other two are. -/
 @[stacks 0GNB "part (4): the case of the sub, from the kernel clause"]
 public theorem isQuasicoherentOnSite_shortExact_X₁
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₂ : T.X₂.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) :
-    T.X₁.IsQuasicoherentOnSite :=
+    (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁) :=
   SheafOfModules.IsQuasicoherentOnSite.of_shortExact_X₁ hT h₂ h₃
 
 /-- **Stacks 0GNB (4), the case in which the sub and the middle term are quasi-coherent.**
@@ -240,8 +242,8 @@ is quasi-coherent when the other two are. -/
 @[stacks 0GNB "part (4): the case of the quotient, from the cokernel clause"]
 public theorem isQuasicoherentOnSite_shortExact_X₃
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₂ : T.X₂.IsQuasicoherentOnSite) :
-    T.X₃.IsQuasicoherentOnSite :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃) :=
   SheafOfModules.IsQuasicoherentOnSite.of_shortExact_X₃ hT h₁ h₂
 
 /-! ### The third case, and what it is still missing -/
@@ -263,7 +265,7 @@ short exact sequence between two associated modules is an associated module — 
 `AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_shortExact_X₂_of_essImageExtension`. -/
 public theorem isQuasicoherentOnSite_iff_essImage_associatedModuleQcoh
     (G : SheafOfModules.{u} (structureSheaf B S hS)) :
-    G.IsQuasicoherentOnSite ↔ (associatedModuleQcoh B S hS).essImage G := by
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ↔ (associatedModuleQcoh B S hS).essImage G := by
   refine ⟨fun hG => quasicoherentIsEssImageAssociatedModule B S hS G hG, fun hG => ?_⟩
   obtain ⟨𝓕, ⟨e⟩⟩ := hG
   exact isQuasicoherentOnSite_of_iso_associatedModule B S hS 𝓕.property e
@@ -293,8 +295,8 @@ public theorem isQuasicoherentOnSite_shortExact_X₂_of_essImageExtension
       (associatedModuleQcoh B S hS).essImage T.X₃ →
       (associatedModuleQcoh B S hS).essImage T.X₂)
     {T : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))} (hT : T.ShortExact)
-    (h₁ : T.X₁.IsQuasicoherentOnSite) (h₃ : T.X₃.IsQuasicoherentOnSite) :
-    T.X₂.IsQuasicoherentOnSite :=
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₁)) (h₃ : (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₃)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite T.X₂) :=
   (isQuasicoherentOnSite_iff_essImage_associatedModuleQcoh B S hS T.X₂).2
     (h T hT ((isQuasicoherentOnSite_iff_essImage_associatedModuleQcoh B S hS T.X₁).1 h₁)
       ((isQuasicoherentOnSite_iff_essImage_associatedModuleQcoh B S hS T.X₃).1 h₃))
@@ -317,3 +319,4 @@ public theorem isClosedUnderExtensions_isQuasicoherentOnSite_of_essImageExtensio
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -19,7 +19,7 @@ deduced from it by restriction of scalars along an `O_E`-basis of `O''`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
   Polynomial Stacks.GroupCohomology
 
 universe u
@@ -38,60 +38,60 @@ Fourier transform `Φ` attached to it, the restriction to `V'` of `H¹(Φ(ℱ_{�
 the lisse sheaf of `τ_E mod ℓ^{N'+1}` on `V'` are `ℓᶜ`-isogenous as sheaves of `Λ`-modules. The
 Fourier transform lives in the standard model of the derived category. -/
 def LaumonFourierLevelIsogenyCoreInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
     (k' : Type u) [Field k'] [Fintype k'] (p : ℕ) [Fact p.Prime] [CharP k' p], ℓ ≠ p →
     ∀ (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
     (b : Module.Basis (Fin d) ℚ_[ℓ] E) (ψ' : AddChar k' E), ψ' ≠ 1 →
     (∃ ζ : E, IsPrimitiveRoot ζ p) → ∀ (n : ℕ) (a : k')
-    (hS : schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
-    (hL : schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
-    (z : GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
-    (p₀ : (finiteEtaleFiberFunctor z).obj
+    (hS : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial (Polynomial k')))))
+    (hL : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of (Polynomial k'))))
+    (z : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial (Polynomial k')))))
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor z).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial (Polynomial k')) (laumonFourierKernel k' n a)))
     {m : ℕ}
-    (σ₁ : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+    (σ₁ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
       GL (Fin m) E) (hσ₁ : Continuous (restrictScalarsRep b σ₁))
-    (p₁ : (finiteEtaleFiberFunctor (z.map (laumonFamilyPr₁ k'))).obj
+    (p₁ : (AlgebraicGeometry.finiteEtaleFiberFunctor (z.map (laumonFamilyPr₁ k'))).obj
       (Stacks.ArtinSchreier.cover k' (Polynomial k') (Polynomial.C a * Polynomial.X ^ n))),
-    ∀ (V' U' : B.Scheme) [IsNoetherian V'.obj] [IsNoetherian U'.obj] [ConnectedSpace V'.obj]
+    ∀ (V' U' : B.Scheme) [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj] [ConnectedSpace V'.obj]
       (jV' : V' ⟶ Stacks.ArtinSchreier.specObject (Polynomial k') B hL)
       (jU : U' ⟶ Stacks.ArtinSchreier.specObject (Polynomial (Polynomial k')) B hS) (g' : U' ⟶ V')
       [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
-      [IsSeparated (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g'))),
+      [IsSeparated (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g'))),
     IsOpenImmersion (B.inclusion.map jV') →
     IsPullback (B.inclusion.map jU) (B.inclusion.map g')
       (B.inclusion.map (laumonFamilyProjection k' B hS hL)) (B.inclusion.map jV') →
-    ∀ (xV : GeometricPoint V'.obj) {r : ℕ}
-      (ρ : EtaleFundamentalGroup V'.obj xV →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+    ∀ (xV : AlgebraicGeometry.GeometricPoint V'.obj) {r : ℕ}
+      (ρ : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
       (φ : (laumonFourierRestrictedHigherDirectImage k' B hS ℓ b ψ' n a z p₀ σ₁ hσ₁ jU g'
           jg').toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B V' xV ρ hρ)
       (ψ₀ : LAdicSheaf.representationSheaf B V' xV ρ hρ ⟶
         (laumonFourierRestrictedHigherDirectImage k' B hS ℓ b ψ' n a z p₀ σ₁ hσ₁ jU g'
           jg').toLAdicSheaf) (N : ℕ)
       (hφψ : φ ≫ ψ₀ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ₀ ≫ φ = (ℓ ^ N) • 𝟙 _) {mτ : ℕ}
-      (τ : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) E)
+      (τ : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) E)
       (P : Matrix (Fin r) (Fin (mτ * d)) ℚ_[ℓ]) (Q : Matrix (Fin (mτ * d)) (Fin r) ℚ_[ℓ]),
       P * Q = 1 →
       (∀ e' : E, Q * isogenyCoefficientAlgHom B V' xV
         (laumonFourierRestrictedHigherDirectImage k' B hS ℓ b ψ' n a z p₀ σ₁ hσ₁ jU g' jg')
         ρ hρ φ ψ₀ N E hφψ hψφ (algebraMap_conjIntegralSubring_algebraMap _ _) e' * P =
           restrictScalarsMatrix b (Matrix.scalar (Fin mτ) e')) →
-      (∀ g : EtaleFundamentalGroup V'.obj xV,
-        haveI := compactSpace_etaleFundamentalGroup V'.obj xV
+      (∀ g : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV,
+        haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V'.obj xV
         Q * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ g)).val * P = (restrictScalarsRep b τ g).val) →
       Q * P = 1 →
-      ∀ (σO : EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
+      ∀ (σO : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')) →*
           GL (Fin m) (integralClosure ℤ_[ℓ] E)) (T₁ : GL (Fin m) E),
         (∀ g, (σO g).val.map (algebraMap (integralClosure ℤ_[ℓ] E) E) =
           (T₁⁻¹ : GL (Fin m) E).val * (characterTwist σ₁
@@ -100,21 +100,21 @@ def LaumonFourierLevelIsogenyCoreInput : Prop :=
             T₁.val) →
         ∀ (hσO : ∀ k : ℕ, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
             (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (k)}))).comp σO).ker :
-            Set (EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
-          (τO : EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) (integralClosure ℤ_[ℓ] E))
+            Set (AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of (Polynomial k'))) (z.map (laumonFamilyPr₁ k')))))
+          (τO : AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV →* GL (Fin mτ) (integralClosure ℤ_[ℓ] E))
           (T : GL (Fin mτ) E),
         (∀ g, (τO g).val.map (algebraMap (integralClosure ℤ_[ℓ] E) E) =
           (T⁻¹ : GL (Fin mτ) E).val * (τ g).val * T.val) →
         ∀ (hτO : ∀ k : ℕ, IsOpen (((Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk
             (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (k)}))).comp τO).ker :
-            Set (EtaleFundamentalGroup V'.obj xV))),
+            Set (AlgebraicGeometry.EtaleFundamentalGroup V'.obj xV))),
         ∃ c : ℕ, ∀ N' : ℕ,
           ∃ (ψN : AddChar k'
               (integralClosure ℤ_[ℓ] E ⧸ Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}))
             (_ : ∑ x, ψN x = 0)
-            (p₀' : (finiteEtaleFiberFunctor (affineLineOrigin k')).obj
+            (p₀' : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k')).obj
               (Stacks.ArtinSchreier.cover k' (Polynomial k') Polynomial.X))
-            (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
+            (j : AlgebraicGeometry.CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
             (f : (etaleModuleInverseImage.{u, 0}
                 (integralClosure ℤ_[ℓ] E ⧸ Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})
                 (B.inclusion.map jV')).obj

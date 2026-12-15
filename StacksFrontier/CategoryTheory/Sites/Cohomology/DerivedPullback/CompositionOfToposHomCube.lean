@@ -165,7 +165,7 @@ end Degreewise
 
 section Cube
 
-variable {ET EW ET' EW' : RingedSite.{u, v, w}} {ZT ZW ZT' ZW' : RingedSite.{u₀, v₀, w₀}}
+variable {ET EW ET' EW' : AlgebraicGeometry.RingedSite.{u, v, w}} {ZT ZW ZT' ZW' : AlgebraicGeometry.RingedSite.{u₀, v₀, w₀}}
   [ET.J.HasSheafCompose (forget RingCat.{w})]
   [ET.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [ET.J.HasSheafCompose (forget AddCommGrpCat.{w})]
@@ -206,12 +206,12 @@ variable {ET EW ET' EW' : RingedSite.{u, v, w}} {ZT ZW ZT' ZW' : RingedSite.{u�
   [ZW'.J.HasSheafCompose (forget AddCommGrpCat.{w₀})]
   [HasSheafify ZW'.J AddCommGrpCat.{w₀}] [ZW'.J.WEqualsLocallyBijective AddCommGrpCat.{w₀}]
   [HasSheafify ZW'.J (Type w₀)]
-  (q₀ : RingedToposHom ZW ZT) (p₀ : RingedToposHom ZW' ZW) (s₀ : RingedToposHom ZT' ZT)
-  (r₀ : RingedToposHom ZW' ZT')
-  (q : RingedToposHom EW ET) (p : RingedToposHom EW' EW) (s : RingedToposHom ET' ET)
-  (r : RingedToposHom EW' ET')
-  (εT : RingedToposHom ET ZT) (εW : RingedToposHom EW ZW) (εT' : RingedToposHom ET' ZT')
-  (εW' : RingedToposHom EW' ZW')
+  (q₀ : AlgebraicGeometry.RingedToposHom ZW ZT) (p₀ : AlgebraicGeometry.RingedToposHom ZW' ZW) (s₀ : AlgebraicGeometry.RingedToposHom ZT' ZT)
+  (r₀ : AlgebraicGeometry.RingedToposHom ZW' ZT')
+  (q : AlgebraicGeometry.RingedToposHom EW ET) (p : AlgebraicGeometry.RingedToposHom EW' EW) (s : AlgebraicGeometry.RingedToposHom ET' ET)
+  (r : AlgebraicGeometry.RingedToposHom EW' ET')
+  (εT : AlgebraicGeometry.RingedToposHom ET ZT) (εW : AlgebraicGeometry.RingedToposHom EW ZW) (εT' : AlgebraicGeometry.RingedToposHom ET' ZT')
+  (εW' : AlgebraicGeometry.RingedToposHom EW' ZW')
 
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
@@ -231,35 +231,35 @@ theorem pullbackMapHomotopySquareIso_cube
       (s₀.comp εT').toModulesHom.pullbackModules)
     (θr : (εT'.comp r).toModulesHom.pullbackModules ≅
       (r₀.comp εW').toModulesHom.pullbackModules)
-    {ι : Type*} (h : ι → RingedToposHom EW' ET) {i j : ι} (hij : i = j)
+    {ι : Type*} (h : ι → AlgebraicGeometry.RingedToposHom EW' ET) {i j : ι} (hij : i = j)
     (tpq : (q.comp p).toModulesHom.pullbackModules ≅ (h i).toModulesHom.pullbackModules)
     (trs : (s.comp r).toModulesHom.pullbackModules ≅ (h j).toModulesHom.pullbackModules)
     (Zu : q₀.toModulesHom.pullbackModules ⋙ p₀.toModulesHom.pullbackModules ≅
       s₀.toModulesHom.pullbackModules ⋙ r₀.toModulesHom.pullbackModules)
     (hu : ∀ M, p.toModulesHom.pullbackModules.map
-          ((RingedToposHom.pullbackModulesCompIso q εT).inv.app M ≫
-          θq.hom.app M ≫ (RingedToposHom.pullbackModulesCompIso εW q₀).hom.app M) ≫
-        ((RingedToposHom.pullbackModulesCompIso p εW).inv.app
+          ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso q εT).inv.app M ≫
+          θq.hom.app M ≫ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW q₀).hom.app M) ≫
+        ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p εW).inv.app
             (q₀.toModulesHom.pullbackModules.obj M) ≫
           θp.hom.app (q₀.toModulesHom.pullbackModules.obj M) ≫
-          (RingedToposHom.pullbackModulesCompIso εW' p₀).hom.app
+          (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW' p₀).hom.app
             (q₀.toModulesHom.pullbackModules.obj M)) ≫
         εW'.toModulesHom.pullbackModules.map (Zu.hom.app M) =
-      ((RingedToposHom.pullbackModulesCompIso p q).inv.app
+      ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p q).inv.app
             (εT.toModulesHom.pullbackModules.obj M) ≫
           tpq.hom.app (εT.toModulesHom.pullbackModules.obj M) ≫
           (eqToIso (congrArg (fun k => (h k).toModulesHom.pullbackModules) hij)).hom.app
             (εT.toModulesHom.pullbackModules.obj M) ≫
           trs.inv.app (εT.toModulesHom.pullbackModules.obj M) ≫
-          (RingedToposHom.pullbackModulesCompIso r s).hom.app
+          (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r s).hom.app
             (εT.toModulesHom.pullbackModules.obj M)) ≫
         r.toModulesHom.pullbackModules.map
-          ((RingedToposHom.pullbackModulesCompIso s εT).inv.app M ≫
-          θs.hom.app M ≫ (RingedToposHom.pullbackModulesCompIso εT' s₀).hom.app M) ≫
-        ((RingedToposHom.pullbackModulesCompIso r εT').inv.app
+          ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso s εT).inv.app M ≫
+          θs.hom.app M ≫ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εT' s₀).hom.app M) ≫
+        ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r εT').inv.app
             (s₀.toModulesHom.pullbackModules.obj M) ≫
           θr.hom.app (s₀.toModulesHom.pullbackModules.obj M) ≫
-          (RingedToposHom.pullbackModulesCompIso εW' r₀).hom.app
+          (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW' r₀).hom.app
             (s₀.toModulesHom.pullbackModules.obj M)))
     (K : HomotopyCategory
       (SheafOfModules.{w₀} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := ZT.J) ZT.O)))
@@ -269,8 +269,8 @@ theorem pullbackMapHomotopySquareIso_cube
         (pullbackMapHomotopySquareIso p εW εW' p₀ θp).hom.app
             ((DerivedPushforward.pullbackMapHomotopy q₀).obj K) ≫
         (DerivedPushforward.pullbackMapHomotopy εW').map ((pullbackMapHomotopySquareIso p₀ q₀ r₀
-            s₀ ((RingedToposHom.pullbackModulesCompIso p₀ q₀) ≪≫ Zu ≪≫
-            (RingedToposHom.pullbackModulesCompIso r₀ s₀).symm)).hom.app K) =
+            s₀ ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p₀ q₀) ≪≫ Zu ≪≫
+            (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r₀ s₀).symm)).hom.app K) =
       ((pullbackMapHomotopyCompIso p q ≪≫
           Stacks.Homology.mapHomotopyCategoryIso tpq (ComplexShape.up ℤ)).hom ≫
         (eqToIso (congrArg (fun k => (DerivedPushforward.pullbackMapHomotopy (h k))) hij)).hom ≫
@@ -283,16 +283,16 @@ theorem pullbackMapHomotopySquareIso_cube
             ((DerivedPushforward.pullbackMapHomotopy s₀).obj K) := by
   subst hij
   simp only [eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp] at hu
-  exact mapHomotopyCategory_cube _ (RingedToposHom.pullbackModulesCompIso q εT) θq
-      (RingedToposHom.pullbackModulesCompIso εW q₀)
-    (RingedToposHom.pullbackModulesCompIso p εW) θp (RingedToposHom.pullbackModulesCompIso εW' p₀)
-        (RingedToposHom.pullbackModulesCompIso s εT) θs (RingedToposHom.pullbackModulesCompIso εT'
+  exact mapHomotopyCategory_cube _ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso q εT) θq
+      (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW q₀)
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p εW) θp (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW' p₀)
+        (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso s εT) θs (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εT'
         s₀)
-    (RingedToposHom.pullbackModulesCompIso r εT') θr (RingedToposHom.pullbackModulesCompIso εW'
-        r₀) (RingedToposHom.pullbackModulesCompIso p q) tpq (RingedToposHom.pullbackModulesCompIso
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r εT') θr (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW'
+        r₀) (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p q) tpq (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso
         r s) trs
-    (RingedToposHom.pullbackModulesCompIso p₀ q₀)
-        (RingedToposHom.pullbackModulesCompIso r₀ s₀) Zu hu
+    (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p₀ q₀)
+        (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r₀ s₀) Zu hu
     (DerivedPushforward.pullbackMapHomotopy q) rfl (DerivedPushforward.pullbackMapHomotopy p) rfl
         (DerivedPushforward.pullbackMapHomotopy s) rfl (DerivedPushforward.pullbackMapHomotopy r)
         rfl (DerivedPushforward.pullbackMapHomotopy q₀) rfl
@@ -306,8 +306,8 @@ theorem pullbackMapHomotopySquareIso_cube
     (pullbackMapHomotopySquareIso p εW εW' p₀ θp) HEq.rfl
     (pullbackMapHomotopySquareIso s εT εT' s₀ θs) HEq.rfl
     (pullbackMapHomotopySquareIso r εT' εW' r₀ θr) HEq.rfl
-    (pullbackMapHomotopySquareIso p₀ q₀ r₀ s₀ ((RingedToposHom.pullbackModulesCompIso p₀ q₀) ≪≫
-        Zu ≪≫ (RingedToposHom.pullbackModulesCompIso r₀ s₀).symm)) HEq.rfl
+    (pullbackMapHomotopySquareIso p₀ q₀ r₀ s₀ ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p₀ q₀) ≪≫
+        Zu ≪≫ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r₀ s₀).symm)) HEq.rfl
     (pullbackMapHomotopyCompIso p q ≪≫
         Stacks.Homology.mapHomotopyCategoryIso tpq (ComplexShape.up ℤ)) HEq.rfl
     (pullbackMapHomotopyCompIso r s ≪≫
@@ -329,7 +329,7 @@ theorem derivedPullbackSquareIso_cube
       (s₀.comp εT').toModulesHom.pullbackModules)
     (θr : (εT'.comp r).toModulesHom.pullbackModules ≅
       (r₀.comp εW').toModulesHom.pullbackModules)
-    {ι : Type*} (h : ι → RingedToposHom EW' ET) {i j : ι} (hij : i = j)
+    {ι : Type*} (h : ι → AlgebraicGeometry.RingedToposHom EW' ET) {i j : ι} (hij : i = j)
     (tpq : (q.comp p).toModulesHom.pullbackModules ≅ (h i).toModulesHom.pullbackModules)
     (trs : (s.comp r).toModulesHom.pullbackModules ≅ (h j).toModulesHom.pullbackModules)
     (Zu : q₀.toModulesHom.pullbackModules ⋙ p₀.toModulesHom.pullbackModules ≅
@@ -408,25 +408,25 @@ theorem derivedPullbackSquareIso_cube
     (hc : HEq c (eqToIso (congrArg (fun k => derivedPullback (h k)) hij)))
     (Z : Lq₀ ⋙ Lp₀ ≅ Ls₀ ⋙ Lr₀)
     (hZ : HEq Z (derivedPullbackCompIso p₀ q₀ ≪≫
-      derivedPullbackIsoOfPullbackModulesIso (RingedToposHom.pullbackModulesCompIso p₀ q₀ ≪≫ Zu ≪≫
-        (RingedToposHom.pullbackModulesCompIso r₀ s₀).symm) ≪≫
+      derivedPullbackIsoOfPullbackModulesIso (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p₀ q₀ ≪≫ Zu ≪≫
+        (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r₀ s₀).symm) ≪≫
       (derivedPullbackCompIso r₀ s₀).symm))
     (tq : ∀ M, q.toModulesHom.pullbackModules.obj (εT.toModulesHom.pullbackModules.obj M) ⟶
       εW.toModulesHom.pullbackModules.obj (q₀.toModulesHom.pullbackModules.obj M))
-    (htq : ∀ M, HEq (tq M) ((RingedToposHom.pullbackModulesCompIso q εT).inv.app M ≫
-      θq.hom.app M ≫ (RingedToposHom.pullbackModulesCompIso εW q₀).hom.app M))
+    (htq : ∀ M, HEq (tq M) ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso q εT).inv.app M ≫
+      θq.hom.app M ≫ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW q₀).hom.app M))
     (tp : ∀ M, p.toModulesHom.pullbackModules.obj (εW.toModulesHom.pullbackModules.obj M) ⟶
       εW'.toModulesHom.pullbackModules.obj (p₀.toModulesHom.pullbackModules.obj M))
-    (htp : ∀ M, HEq (tp M) ((RingedToposHom.pullbackModulesCompIso p εW).inv.app M ≫
-      θp.hom.app M ≫ (RingedToposHom.pullbackModulesCompIso εW' p₀).hom.app M))
+    (htp : ∀ M, HEq (tp M) ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p εW).inv.app M ≫
+      θp.hom.app M ≫ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW' p₀).hom.app M))
     (ts : ∀ M, s.toModulesHom.pullbackModules.obj (εT.toModulesHom.pullbackModules.obj M) ⟶
       εT'.toModulesHom.pullbackModules.obj (s₀.toModulesHom.pullbackModules.obj M))
-    (hts : ∀ M, HEq (ts M) ((RingedToposHom.pullbackModulesCompIso s εT).inv.app M ≫
-      θs.hom.app M ≫ (RingedToposHom.pullbackModulesCompIso εT' s₀).hom.app M))
+    (hts : ∀ M, HEq (ts M) ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso s εT).inv.app M ≫
+      θs.hom.app M ≫ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εT' s₀).hom.app M))
     (tr : ∀ M, r.toModulesHom.pullbackModules.obj (εT'.toModulesHom.pullbackModules.obj M) ⟶
       εW'.toModulesHom.pullbackModules.obj (r₀.toModulesHom.pullbackModules.obj M))
-    (htr : ∀ M, HEq (tr M) ((RingedToposHom.pullbackModulesCompIso r εT').inv.app M ≫
-      θr.hom.app M ≫ (RingedToposHom.pullbackModulesCompIso εW' r₀).hom.app M))
+    (htr : ∀ M, HEq (tr M) ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r εT').inv.app M ≫
+      θr.hom.app M ≫ (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso εW' r₀).hom.app M))
     (zu : ∀ M, p₀.toModulesHom.pullbackModules.obj (q₀.toModulesHom.pullbackModules.obj M) ⟶
       r₀.toModulesHom.pullbackModules.obj (s₀.toModulesHom.pullbackModules.obj M))
     (hzu : ∀ M, HEq (zu M) (Zu.hom.app M))
@@ -434,13 +434,13 @@ theorem derivedPullbackSquareIso_cube
         (q.toModulesHom.pullbackModules.obj (εT.toModulesHom.pullbackModules.obj M)) ⟶
       r.toModulesHom.pullbackModules.obj
         (s.toModulesHom.pullbackModules.obj (εT.toModulesHom.pullbackModules.obj M)))
-    (ha : ∀ M, HEq (a M) ((RingedToposHom.pullbackModulesCompIso p q).inv.app
+    (ha : ∀ M, HEq (a M) ((AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso p q).inv.app
         (εT.toModulesHom.pullbackModules.obj M) ≫
           tpq.hom.app (εT.toModulesHom.pullbackModules.obj M) ≫
       (eqToIso (congrArg (fun k => (h k).toModulesHom.pullbackModules) hij)).hom.app
         (εT.toModulesHom.pullbackModules.obj M) ≫
           trs.inv.app (εT.toModulesHom.pullbackModules.obj M) ≫
-      (RingedToposHom.pullbackModulesCompIso r s).hom.app (εT.toModulesHom.pullbackModules.obj M)))
+      (AlgebraicGeometry.RingedToposHom.pullbackModulesCompIso r s).hom.app (εT.toModulesHom.pullbackModules.obj M)))
     (hu : ∀ M, p.toModulesHom.pullbackModules.map (tq M) ≫
         tp (q₀.toModulesHom.pullbackModules.obj M) ≫
         εW'.toModulesHom.pullbackModules.map (zu M) =

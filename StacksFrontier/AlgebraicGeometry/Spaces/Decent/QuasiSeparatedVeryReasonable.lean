@@ -37,17 +37,19 @@ a morphism out of a representable presheaf is a very reasonable algebraic space.
 * [Stacks Project, Tag 03M5](https://stacks.math.columbia.edu/tag/03M5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -67,9 +69,9 @@ space. -/
 theorem isVeryReasonableSpace_pullback_of_isQuasiSeparated_of_isAffine
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     (hf : IsQuasiSeparated B S hS f) (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (g : yoneda.obj V ⟶ Y) :
-    IsVeryReasonableSpace B S hS (pullback f g) := by
-  have halg : IsAlgebraicSpace B S hS (pullback f g) :=
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (g : yoneda.obj V ⟶ Y) :
+    IsVeryReasonableSpace B S hS (Limits.pullback f g) := by
+  have halg : IsAlgebraicSpace B S hS (Limits.pullback f g) :=
     isAlgebraicSpace_pullback B S hS f g hX (isAlgebraicSpace_yoneda B S hS V) hY
   exact isVeryReasonableSpace_of_isAbsolutelyZariskiLocallyQuasiSeparated B S hS
     B.contains_terminal _ halg
@@ -86,11 +88,11 @@ theorem isVeryReasonable_of_isQuasiSeparated (hX : IsAlgebraicSpace B S hS X)
     IsVeryReasonable B S hS f := by
   classical
   intro T g
-  have hXT : IsAlgebraicSpace B S hS (pullback g f) :=
+  have hXT : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
     isAlgebraicSpace_pullback B S hS g f (isAlgebraicSpace_yoneda B S hS T) hX hY
   have hbc := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) (F := yoneda)
   choose V inc hincOpen hincRange hVaff using fun W :
       ((BigFppfOver.toScheme B S hS).obj T).affineOpens ↦
     BigFppfOver.exists_affineOpen_restrict B S hS T W
@@ -98,7 +100,7 @@ theorem isVeryReasonable_of_isQuasiSeparated (hX : IsAlgebraicSpace B S hS X)
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (inc W)).2 (hincOpen W)
   set R : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → Subfunctor (yoneda.obj T) :=
     fun W ↦ Subfunctor.range (yoneda.map (inc W))
-  set M : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → Subfunctor (pullback g f) :=
+  set M : ((BigFppfOver.toScheme B S hS).obj T).affineOpens → Subfunctor (Limits.pullback g f) :=
     fun W ↦ (R W).preimage (pullback.fst g f)
   have hRopen : ∀ W, IsOpenSubspace B S hS (R W) := fun W ↦
     isOpenSubspace_range_of_isOpenImmersion (V W) (yoneda.map (inc W)) (hopenIncl W)
@@ -107,7 +109,7 @@ theorem isVeryReasonable_of_isQuasiSeparated (hX : IsAlgebraicSpace B S hS X)
     have _ : Mono (yoneda.map (inc W)) := mono_of_presheaf_isOpenImmersion (hopenIncl W)
     exact Subfunctor.toRange_ι (yoneda.map (inc W))
   have hsq : ∀ W, IsPullback ((R W).fromPreimage (pullback.fst g f)) (M W).ι (R W).ι
-      (pullback.fst g f) := fun W ↦ Subfunctor.isPullback_preimage _ _
+      (pullback.fst g f) := fun W ↦ CategoryTheory.Subfunctor.isPullback_preimage _ _
   have hcart (W) : IsPullback ((M W).ι ≫ pullback.snd g f)
       ((R W).fromPreimage (pullback.fst g f) ≫
         (rangeIsoOfIsOpenImmersion (V W) (yoneda.map (inc W)) (hopenIncl W)).inv)
@@ -131,35 +133,35 @@ theorem isVeryReasonable_of_isQuasiSeparated (hX : IsAlgebraicSpace B S hS X)
       (isVeryReasonableSpace_pullback_of_isQuasiSeparated_of_isAffine B S hS hX hY hf
         (V W) (hVaff W) (yoneda.map (inc W) ≫ g))
   refine isVeryReasonableSpace_of_isZariskiCover B S hS _ _ M ?_ hMvr
-  refine (isZariskiCover_iff_iUnion_points B S hS (pullback g f) hXT _ M hMopen).2 ?_
+  refine (isZariskiCover_iff_iUnion_points B S hS (Limits.pullback g f) hXT _ M hMopen).2 ?_
   refine Set.eq_univ_iff_forall.2 fun x ↦ ?_
   suffices hlift : ∀ W : ((BigFppfOver.toScheme B S hS).obj T).affineOpens,
-      pointsToScheme B S hS T (pointsMap B S hS (pullback g f) (pullback.fst g f) x) ∈ W.val →
+      pointsToScheme B S hS T (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) x) ∈ W.val →
       x ∈ Set.range (pointsMap B S hS (M W).toFunctor (M W).ι) by
     obtain ⟨-, ⟨W₀, hW₀, rfl⟩, hmem, -⟩ :=
       ((BigFppfOver.toScheme B S hS).obj T).isBasis_affineOpens.exists_subset_of_mem_open
         (Set.mem_univ (pointsToScheme B S hS T
-          (pointsMap B S hS (pullback g f) (pullback.fst g f) x))) isOpen_univ
+          (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) x))) isOpen_univ
     exact Set.mem_iUnion.2 ⟨⟨W₀, hW₀⟩, hlift ⟨W₀, hW₀⟩ hmem⟩
   intro W hmem
   obtain ⟨r, hr⟩ := exists_pointsMap_yonedaMap_eq_of_mem_range B S hS (inc W)
-    (pointsMap B S hS (pullback g f) (pullback.fst g f) x)
+    (pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) x)
     (by rwa [hincRange W])
   set eW := rangeIsoOfIsOpenImmersion (V W) (yoneda.map (inc W)) (hopenIncl W)
   have hrR : pointsMap B S hS (R W).toFunctor (R W).ι
       (pointsMap B S hS (yoneda.obj (V W)) eW.hom r) =
-      pointsMap B S hS (pullback g f) (pullback.fst g f) x := by
+      pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) x := by
     have h1 : pointsMap B S hS (yoneda.obj (V W)) (eW.hom ≫ (R W).ι) r =
-        pointsMap B S hS (pullback g f) (pullback.fst g f) x := by rwa [hcomp W]
+        pointsMap B S hS (Limits.pullback g f) (pullback.fst g f) x := by rwa [hcomp W]
     rwa [pointsMap_comp, Function.comp_apply] at h1
   have hsq' : IsPullback
       (ObjectProperty.homMk ((R W).fromPreimage (pullback.fst g f)) :
         (⟨(M W).toFunctor, halgM W⟩ : AlgebraicSpaces B S hS) ⟶ ⟨(R W).toFunctor, (hRopen W).1⟩)
       (ObjectProperty.homMk (M W).ι : (⟨(M W).toFunctor, halgM W⟩ : AlgebraicSpaces B S hS) ⟶
-        ⟨pullback g f, hXT⟩)
+        ⟨Limits.pullback g f, hXT⟩)
       (ObjectProperty.homMk (R W).ι : (⟨(R W).toFunctor, (hRopen W).1⟩ :
         AlgebraicSpaces B S hS) ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩)
-      (ObjectProperty.homMk (pullback.fst g f) : (⟨pullback g f, hXT⟩ :
+      (ObjectProperty.homMk (pullback.fst g f) : (⟨Limits.pullback g f, hXT⟩ :
         AlgebraicSpaces B S hS) ⟶ ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩) :=
     IsPullback.of_map_of_faithful (ObjectProperty.ι _) (hsq W)
   obtain ⟨m, -, hmx⟩ := exists_point_of_isPullback B S hS hsq'
@@ -169,3 +171,4 @@ theorem isVeryReasonable_of_isQuasiSeparated (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

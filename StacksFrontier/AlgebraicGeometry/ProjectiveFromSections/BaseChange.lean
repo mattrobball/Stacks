@@ -101,9 +101,9 @@ Both sides classify the same pair of [Stacks, Tag 01NE]: the left one because th
 composite is the pullback of the pair (`Stacks.ProjectiveSpaceModuli.pointsOfHom_comp`), the
 right one because the glued morphism is pinned by the pair it is built from. -/
 theorem comp_toProjectiveSpaceAtUniverse (h : Y ⟶ X)
-    (hs' : GeneratesStalks fun i => pullbackGlobalSections h L (s i)) :
+    (hs' : GeneratesStalks fun i => AlgebraicGeometry.pullbackGlobalSections h L (s i)) :
     h ≫ toProjectiveSpaceAtUniverse s hs =
-      toProjectiveSpaceAtUniverse (fun i => pullbackGlobalSections h L (s i)) hs' := by
+      toProjectiveSpaceAtUniverse (fun i => AlgebraicGeometry.pullbackGlobalSections h L (s i)) hs' := by
   let t : Stacks.ProjectiveSpaceModuli.GeneratingTuple X n := ⟨L, ‹_›, s, hs⟩
   refine Stacks.ProjectiveSpaceModuli.pointsOfHom_injective ?_
   rw [Stacks.ProjectiveSpaceModuli.pointsOfHom_comp,
@@ -122,20 +122,20 @@ Both sides are morphisms into a fibre product over the terminal scheme; the comp
 base agree because the square `(g, f', f, u)` commutes, and the components on the integral model
 agree by `Stacks.ProjectiveFromSections.comp_toProjectiveSpaceAtUniverse`. -/
 theorem comp_toProjectiveSpaceOver (hsq : g ≫ f = f' ≫ u)
-    (hs' : GeneratesStalks fun i => pullbackGlobalSections g L (s i)) :
-    toProjectiveSpaceOver (fun i => pullbackGlobalSections g L (s i)) hs' f' ≫
-        projectiveSpaceOverMap n u =
+    (hs' : GeneratesStalks fun i => AlgebraicGeometry.pullbackGlobalSections g L (s i)) :
+    toProjectiveSpaceOver (fun i => AlgebraicGeometry.pullbackGlobalSections g L (s i)) hs' f' ≫
+        AlgebraicGeometry.projectiveSpaceOverMap n u =
       g ≫ toProjectiveSpaceOver s hs f := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, projectiveSpaceOverMap_fst, ← Category.assoc,
+  · rw [Category.assoc, AlgebraicGeometry.projectiveSpaceOverMap_fst, ← Category.assoc,
       toProjectiveSpaceOver_fst, Category.assoc, toProjectiveSpaceOver_fst, hsq]
   · rw [Category.assoc,
-      show projectiveSpaceOverMap n u ≫ pullback.snd (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
-        projectiveSpaceOver.toIntegralAtUniverse n S' from projectiveSpaceOverMap_snd n u,
+      show AlgebraicGeometry.projectiveSpaceOverMap n u ≫ pullback.snd (terminal.from S)
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) =
+        AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S' from AlgebraicGeometry.projectiveSpaceOverMap_snd n u,
       toProjectiveSpaceOver_snd, Category.assoc,
       show toProjectiveSpaceOver s hs f ≫ pullback.snd (terminal.from S)
-          (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
+          (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) =
         toProjectiveSpaceAtUniverse s hs from toProjectiveSpaceOver_snd s hs f,
       comp_toProjectiveSpaceAtUniverse s hs g hs']
 
@@ -147,11 +147,11 @@ Pasted onto the cartesian square of `AlgebraicGeometry.isPullback_projectiveSpac
 square below is the cartesian square of `Y`, because both morphisms to projective space lie over
 the respective bases. -/
 theorem isPullback_toProjectiveSpaceOver (hpb : IsPullback g f' f u)
-    (hs' : GeneratesStalks fun i => pullbackGlobalSections g L (s i)) :
-    IsPullback (toProjectiveSpaceOver (fun i => pullbackGlobalSections g L (s i)) hs' f') g
-      (projectiveSpaceOverMap n u) (toProjectiveSpaceOver s hs f) := by
+    (hs' : GeneratesStalks fun i => AlgebraicGeometry.pullbackGlobalSections g L (s i)) :
+    IsPullback (toProjectiveSpaceOver (fun i => AlgebraicGeometry.pullbackGlobalSections g L (s i)) hs' f') g
+      (AlgebraicGeometry.projectiveSpaceOverMap n u) (toProjectiveSpaceOver s hs f) := by
   refine IsPullback.of_right ?_ (comp_toProjectiveSpaceOver s hs f hpb.w hs')
-    (isPullback_projectiveSpaceOverMap n u).flip
+    (AlgebraicGeometry.isPullback_projectiveSpaceOverMap n u).flip
   rw [toProjectiveSpaceOver_fst, toProjectiveSpaceOver_fst]
   exact hpb.flip
 
@@ -160,9 +160,9 @@ theorem isPullback_toProjectiveSpaceOver (hpb : IsPullback g f' f u)
 morphisms to projective space sit in a cartesian square, and
 `AlgebraicGeometry.IsImmersion` is stable under base change. -/
 theorem isImmersion_toProjectiveSpaceOver_of_isPullback (hpb : IsPullback g f' f u)
-    (hs' : GeneratesStalks fun i => pullbackGlobalSections g L (s i))
+    (hs' : GeneratesStalks fun i => AlgebraicGeometry.pullbackGlobalSections g L (s i))
     [IsImmersion (toProjectiveSpaceOver s hs f)] :
-    IsImmersion (toProjectiveSpaceOver (fun i => pullbackGlobalSections g L (s i)) hs' f') :=
+    IsImmersion (toProjectiveSpaceOver (fun i => AlgebraicGeometry.pullbackGlobalSections g L (s i)) hs' f') :=
   MorphismProperty.of_isPullback
     (isPullback_toProjectiveSpaceOver s hs f hpb hs').flip inferInstance
 

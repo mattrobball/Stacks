@@ -70,15 +70,17 @@ recorded in `StacksFrontier.CategoryTheory.TwoFibreProduct.Swap` for the same at
 * [Stacks Project, Tag 043W](https://stacks.math.columbia.edu/tag/043W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### Sections of the presheaf of composable pairs -/
@@ -526,3 +528,4 @@ end Stabilizer
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

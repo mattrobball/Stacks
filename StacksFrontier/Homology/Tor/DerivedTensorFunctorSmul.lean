@@ -22,11 +22,13 @@ what makes the transformations of the dual notion of an obstruction theory (Stac
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 
 universe u v w
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 variable {R : Type*} [CommRing R] {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [Preadditive C] [Preadditive D] [Preadditive E] [Linear R C] [Linear R D] [Linear R E]
@@ -37,15 +39,16 @@ variable {R : Type*} [CommRing R] {C D E : Type*} [Category* C] [Category* D] [C
 theorem lift_map_smul_id_obj (F : C ⥤ E) (hF : W.IsInvertedBy F) (L : C ⥤ D)
     [L.IsLocalization W] (r : R) (hL : ∀ Y : C, L.map (r • 𝟙 Y) = r • 𝟙 (L.obj Y))
     (hF' : ∀ Y : C, F.map (r • 𝟙 Y) = r • 𝟙 (F.obj Y)) (Y : C) :
-    (lift F hF L).map (r • 𝟙 (L.obj Y)) = r • 𝟙 _ := by
-  have hnat := (fac F hF L).hom.naturality (r • 𝟙 Y)
+    (Localization.lift F hF L).map (r • 𝟙 (L.obj Y)) = r • 𝟙 _ := by
+  have hnat := (Localization.fac F hF L).hom.naturality (r • 𝟙 Y)
   rw [Functor.comp_map, hL, hF', Linear.comp_smul, Category.comp_id] at hnat
-  rw [← cancel_mono ((fac F hF L).hom.app Y), Linear.smul_comp, Category.id_comp]
+  rw [← cancel_mono ((Localization.fac F hF L).hom.app Y), Linear.smul_comp, Category.id_comp]
   exact hnat
 
 end CategoryTheory.Localization
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
@@ -100,8 +103,9 @@ theorem derivedTensorProduct_map_smul_id (M X : DerivedCategory (ModuleCat.{max 
     let e := DerivedCategory.Qh.objObjPreimageIso X
     rw [show r • 𝟙 X = e.inv ≫ (r • 𝟙 _) ≫ e.hom by simp, Functor.map_comp, Functor.map_comp, h]
     simp [← Functor.map_comp]
-  exact fun Y => Localization.lift_map_smul_id_obj _ _ _ r
+  exact fun Y => CategoryTheory.Localization.lift_map_smul_id_obj _ _ _ r
     (fun Y => by simp)
     (tright_comp_Qh_map_smul_id _ · r) Y
 
 end CochainComplex.DerivedTensor
+end Stacks

@@ -63,11 +63,13 @@ itself shift-compatible by `NatTrans.CommShift.whiskerRight` applied to
 `commShift_mapHomologicalComplexCompIso_hom` — and closes with `commShift_of_eq_conj`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 universe v v' v'' u u' u''
 
@@ -264,3 +266,4 @@ instance commShift_mapHomotopyCategoryCompIso_hom :
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -67,9 +67,10 @@ on points.
 * [Stacks Project, Tag 0CBR](https://stacks.math.columbia.edu/tag/0CBR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -139,9 +140,9 @@ public theorem isPullback_pullback_map_fst {A A' B B' S S' : Scheme.{u}} {p : A 
       (pullback.fst p g) := by
   have s : IsPullback (pullback.fst p' g')
       (pullback.map p' g' p g φ ψ b k.w h.w ≫ pullback.snd p g) (φ ≫ p) g := by
-    rw [pullback_map_comp_snd, ← k.w]
+    rw [CategoryTheory.Limits.pullback_map_comp_snd, ← k.w]
     exact (IsPullback.of_hasPullback p' g').paste_vert h
-  exact IsPullback.of_bot s (pullback_map_comp_fst _ _ _ _ _ _ _ _ _).symm
+  exact IsPullback.of_bot s (CategoryTheory.Limits.pullback_map_comp_fst _ _ _ _ _ _ _ _ _).symm
     (IsPullback.of_hasPullback p g)
 
 /-! ### Fibre powers commute with base change -/
@@ -153,7 +154,7 @@ variable {S S' Y Y' : Scheme.{u}} {ν : Y ⟶ S} {ν' : Y' ⟶ S'} {α : Y' ⟶ 
 /-- The comparison morphism between the fibre square of `ν'` and the fibre square of `ν`, for a
 cartesian square exhibiting `ν'` as a base change of `ν`. -/
 public noncomputable def fibrePowerPullbackBaseChangeMap (h : IsPullback ν' α β ν) :
-    pullback ν' ν' ⟶ pullback ν ν :=
+    Limits.pullback ν' ν' ⟶ Limits.pullback ν ν :=
   pullback.map ν' ν' ν ν α α β h.w h.w
 
 /-- The comparison morphism of fibre powers, together with the cartesian square that is needed to
@@ -192,7 +193,7 @@ public theorem fibrePowerBaseChangeMap_succ (h : IsPullback ν' α β ν) (n : �
 diagonals, then the fat diagonal of the source is the preimage of the fat diagonal of the target. -/
 private theorem fibrePowerDistinctLocus_eq_preimage_of_pair {Y Y' S S' : Scheme.{u}}
     {f : Y ⟶ S} {f' : Y' ⟶ S'} {n : ℕ} (g : fibrePower f' n ⟶ fibrePower f n)
-    (k : pullback f' f' ⟶ pullback f f)
+    (k : Limits.pullback f' f' ⟶ Limits.pullback f f)
     (hg : ∀ i j : Fin n, g ≫ fibrePowerPair f n i j = fibrePowerPair f' n i j ≫ k)
     (hk : Set.range (pullback.diagonal f').base = k.base ⁻¹' Set.range (pullback.diagonal f).base) :
     fibrePowerDistinctLocus f' n = g.base ⁻¹' fibrePowerDistinctLocus f n := by
@@ -209,11 +210,11 @@ public theorem fibrePowerBaseChangeMap_comp_leg (h : IsPullback ν' α β ν) :
       induction k using Fin.lastCases with
       | last =>
           rw [fibrePowerLeg_last, fibrePowerLeg_last, fibrePowerBaseChangeMap_succ,
-            pullback_map_comp_snd]
+            CategoryTheory.Limits.pullback_map_comp_snd]
       | cast i =>
           have ih := fibrePowerBaseChangeMap_comp_leg h n i
           rw [fibrePowerLeg_castSucc, fibrePowerLeg_castSucc, fibrePowerBaseChangeMap_succ,
-            pullback_map_comp_fst_assoc, Category.assoc, ih]
+            CategoryTheory.Limits.pullback_map_comp_fst_assoc, Category.assoc, ih]
 
 /-- The comparison morphism of fibre powers is compatible with the morphisms to the fibre
 square. -/
@@ -233,8 +234,8 @@ public theorem isPullback_diagonal_baseChange (h : IsPullback ν' α β ν) :
   · simp only [pullback.diagonal_fst]
     exact IsPullback.of_id_fst
   · refine pullback.hom_ext ?_ ?_ <;>
-      simp only [fibrePowerPullbackBaseChangeMap, Category.assoc, pullback_map_comp_fst,
-        pullback_map_comp_snd, pullback.diagonal_fst, pullback.diagonal_fst_assoc,
+      simp only [fibrePowerPullbackBaseChangeMap, Category.assoc, CategoryTheory.Limits.pullback_map_comp_fst,
+        CategoryTheory.Limits.pullback_map_comp_snd, pullback.diagonal_fst, pullback.diagonal_fst_assoc,
         pullback.diagonal_snd, pullback.diagonal_snd_assoc, Category.comp_id]
 
 /-- The range of the diagonal of a base change is the preimage of the range of the diagonal. -/
@@ -376,8 +377,8 @@ public theorem fibrePowerMonoIso_hom_leg :
 
 /-- When `m` is a monomorphism, the fibre square of `ν` over `S` is the fibre square of `ν ≫ m`
 over `T`. -/
-public noncomputable def pullbackCompMonoIso : pullback ν ν ≅ pullback (ν ≫ m) (ν ≫ m) :=
-  ((IsPullback.of_hasPullback ν ν).comp_mono m).isoIsPullback _ _
+public noncomputable def pullbackCompMonoIso : Limits.pullback ν ν ≅ Limits.pullback (ν ≫ m) (ν ≫ m) :=
+  ((CategoryTheory.IsPullback.comp_mono (IsPullback.of_hasPullback ν ν) m)).isoIsPullback _ _
     (IsPullback.of_hasPullback (ν ≫ m) (ν ≫ m))
 
 /-- The diagonal of `ν` is the diagonal of `ν ≫ m` under the identification of the two fibre
@@ -419,3 +420,4 @@ end Mono
 end AlgebraicGeometry
 
 end
+end Stacks

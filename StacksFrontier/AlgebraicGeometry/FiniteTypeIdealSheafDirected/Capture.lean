@@ -83,7 +83,7 @@ achieved, and finite generation then spreads from that cover to every affine ope
 theorem exists_isFiniteType_le_forall_mem [CompactSpace Y] [QuasiSeparatedSpace Y]
     (K : Y.IdealSheafData) (U : Y.affineOpens) (s : Finset Γ(Y, U.val))
     (hs : ∀ x ∈ s, x ∈ K.ideal U) :
-    ∃ J : Y.IdealSheafData, J.IsFiniteType ∧ J ≤ K ∧ ∀ x ∈ s, x ∈ J.ideal U := by
+    ∃ J : Y.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K ∧ ∀ x ∈ s, x ∈ J.ideal U := by
   classical
   obtain ⟨σ, hσ⟩ := (IsOpenCover.mk (iSup_affineOpens_eq_top Y)).exists_finite_of_compactSpace
   obtain ⟨J₀, hJ₀K, -, hJ₀fg, hJ₀s⟩ := Stacks.IdealSheafFiniteType.exists_le_fg_at_chart K
@@ -99,7 +99,7 @@ section of a quasi-coherent sheaf of ideals `K` over an affine open already lies
 type sheaf of ideals below `K`. -/
 theorem exists_isFiniteType_le_mem [CompactSpace Y] [QuasiSeparatedSpace Y]
     (K : Y.IdealSheafData) (U : Y.affineOpens) (x : Γ(Y, U.val)) (hx : x ∈ K.ideal U) :
-    ∃ J : Y.IdealSheafData, J.IsFiniteType ∧ J ≤ K ∧ x ∈ J.ideal U := by
+    ∃ J : Y.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K ∧ x ∈ J.ideal U := by
   classical
   obtain ⟨J, hJft, hJK, hJs⟩ := exists_isFiniteType_le_forall_mem K U {x}
     fun y hy ↦ Finset.mem_singleton.mp hy ▸ hx
@@ -109,7 +109,7 @@ theorem exists_isFiniteType_le_mem [CompactSpace Y] [QuasiSeparatedSpace Y]
 their supremum is again of finite type and still below. No hypothesis on the scheme is
 needed. -/
 theorem directedOn_isFiniteType_le (K : Y.IdealSheafData) :
-    DirectedOn (· ≤ ·) {J : Y.IdealSheafData | J.IsFiniteType ∧ J ≤ K} :=
+    DirectedOn (· ≤ ·) {J : Y.IdealSheafData | (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K} :=
   fun J hJ J' hJ' ↦
     ⟨J ⊔ J', ⟨hJ.1.sup hJ'.1, sup_le hJ.2 hJ'.2⟩, le_sup_left, le_sup_right⟩
 
@@ -118,11 +118,11 @@ quasi-compact and quasi-separated scheme a quasi-coherent sheaf of ideals is the
 the finite type sheaves of ideals below it; by `directedOn_isFiniteType_le` that supremum is
 directed, so it is a directed union. -/
 theorem iSup_isFiniteType_eq [CompactSpace Y] [QuasiSeparatedSpace Y] (K : Y.IdealSheafData) :
-    (⨆ J : {J : Y.IdealSheafData // J.IsFiniteType ∧ J ≤ K}, J.val) = K := by
+    (⨆ J : {J : Y.IdealSheafData // (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K}, J.val) = K := by
   refine le_antisymm (iSup_le fun J ↦ J.property.2) ?_
-  refine (isSupOfFinitePresentation_of_qcqs K).ge.trans (iSup_le fun J ↦ ?_)
+  refine (AlgebraicGeometry.isSupOfFinitePresentation_of_qcqs K).ge.trans (iSup_le fun J ↦ ?_)
   exact le_iSup_of_le
-    ⟨J.val, (finitePresentation_subschemeι_iff_isFiniteType J.val).mp J.property.1,
+    ⟨J.val, (AlgebraicGeometry.finitePresentation_subschemeι_iff_isFiniteType J.val).mp J.property.1,
         J.property.2⟩ le_rfl
 
 end Stacks.FiniteTypeIdealSheaf

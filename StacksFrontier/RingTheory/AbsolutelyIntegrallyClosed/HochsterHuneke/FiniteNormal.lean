@@ -22,6 +22,7 @@ about the non-Noetherian ring `B` are reduced to statements about Noetherian nor
   image of an injective `R`-algebra map `T → B` from a normal domain `T` finite over `R`.
 -/
 
+namespace Stacks
 open IntermediateField
 
 attribute [local instance] FractionRing.liftAlgebra
@@ -90,3 +91,4 @@ theorem exists_finite_isIntegrallyClosed {R : Type u} [CommRing R] [IsDomain R]
   rfl
 
 end IsAbsoluteIntegralClosure
+end Stacks

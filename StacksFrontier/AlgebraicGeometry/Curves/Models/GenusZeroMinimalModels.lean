@@ -53,7 +53,7 @@ variable (B : Type u) [CommRing B]
 
 /-- The variables are homogeneous of degree one. -/
 theorem X_mem (S : Type u) [CommRing S] (i : Fin 2) :
-    (X i : MvPolynomial (Fin (1 + 1)) S) ∈
+    (MvPolynomial.X i : MvPolynomial (Fin (1 + 1)) S) ∈
       Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading S 1 1 :=
   (mem_homogeneousSubmodule _ _).2 (isHomogeneous_X _ _)
 
@@ -62,10 +62,10 @@ def coordHom (b : B) : MvPolynomial (Fin (1 + 1)) (ULift.{u} ℤ) →+* B :=
   eval₂Hom ((Int.castRingHom B).comp ULift.ringEquiv.toRingHom) ![b, 1]
 
 /-- The homomorphism `coordHom B b` sends `T₀` to `b`. -/
-@[simp] theorem coordHom_X_zero (b : B) : coordHom B b (X 0) = b := by simp [coordHom]
+@[simp] theorem coordHom_X_zero (b : B) : coordHom B b (MvPolynomial.X 0) = b := by simp [coordHom]
 
 /-- The homomorphism `coordHom B b` sends `T₁` to `1`. -/
-@[simp] theorem coordHom_X_one (b : B) : coordHom B b (X 1) = 1 := by simp [coordHom]
+@[simp] theorem coordHom_X_one (b : B) : coordHom B b (MvPolynomial.X 1) = 1 := by simp [coordHom]
 
 /-- `coordHom` is natural in the ring of values. -/
 theorem comp_coordHom {C : Type u} [CommRing C] (g : B →+* C) (b : B) :
@@ -77,36 +77,36 @@ theorem comp_coordHom {C : Type u} [CommRing C] (g : B →+* C) (b : B) :
 /-- The point of the integral model `Proj ℤ[T₀, T₁]` of `ℙ¹` determined by `φ`, read on the chart
 `D₊(Tₛ)`, as a morphism to `projectiveSpaceAtUniverse 1`. -/
 def intPointOf {C : Type u} [CommRing C] (φ : MvPolynomial (Fin (1 + 1)) (ULift.{u} ℤ) →+* C)
-    (s : Fin 2) (hu : IsUnit (φ (X s))) : Spec (.of C) ⟶ projectiveSpaceAtUniverse.{u} 1 :=
-  ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) φ (X s)
+    (s : Fin 2) (hu : IsUnit (φ (MvPolynomial.X s))) : Spec (.of C) ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1 :=
+  ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) φ (MvPolynomial.X s)
     (X_mem _ s) one_pos hu
 
 /-- The point `[b : 1]` of the integral model `Proj ℤ[T₀, T₁]` of `ℙ¹`, with values in `B`. -/
-def intPoint (b : B) : Spec (.of B) ⟶ projectiveSpaceAtUniverse.{u} 1 :=
+def intPoint (b : B) : Spec (.of B) ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1 :=
   ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
-    (coordHom B b) (X 1)
+    (coordHom B b) (MvPolynomial.X 1)
     (X_mem _ 1) one_pos (by rw [coordHom_X_one]; exact isUnit_one)
 
 /-- The points `[b : 1]` are natural in the ring of values. -/
 theorem SpecMap_comp_intPoint {C : Type u} [CommRing C] (g : B →+* C) (b : B) :
     Spec.map (CommRingCat.ofHom g) ≫ intPoint B b = intPoint C (g b) :=
   (ProjPoint.SpecMap_comp_point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading
-    (ULift.{u} ℤ) 1) g (coordHom B b) (X 1) (X_mem _ 1) one_pos _).trans
+    (ULift.{u} ℤ) 1) g (coordHom B b) (MvPolynomial.X 1) (X_mem _ 1) one_pos _).trans
     (ProjPoint.point_congr_ringHom _ (comp_coordHom B g b) _ _ _ _ _)
 
 /-- Over a nonzero ring, the points `[b : 1]` are distinct for distinct `b`. -/
 theorem intPoint_injective {b b' : B} (h : intPoint B b = intPoint B b') : b = b' := by
   have h' := congrArg (fun φ => φ (HomogeneousLocalization.Away.mk
-      (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (X_mem _ 1) 1 (X 0)
+      (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (X_mem _ 1) 1 (MvPolynomial.X 0)
       (by simpa using X_mem _ 0)))
     (ProjPoint.awayEval_eq_of_point_eq _ _ _ _ _ h)
   simp only [ProjPoint.awayEval_mk, coordHom_X_zero] at h'
-  have hone : ∀ c : B, ∀ hu : IsUnit (coordHom B c (X 1)), (↑(hu.unit⁻¹ ^ 1) : B) = 1 :=
+  have hone : ∀ c : B, ∀ hu : IsUnit (coordHom B c (MvPolynomial.X 1)), (↑(hu.unit⁻¹ ^ 1) : B) = 1 :=
     fun c hu => (ProjPoint.eq_val_inv_pow_of_mul_eq_one hu.unit 1 (by simp)).symm
   rwa [hone, hone, mul_one, mul_one] at h'
 
 /-- The point `[b : 1]` of `ℙ¹_B`, as a section over `Spec B`. -/
-def section' (b : B) : Spec (.of B) ⟶ projectiveSpaceOverRing 1 (.of B) :=
+def section' (b : B) : Spec (.of B) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of B) :=
   pullback.lift (𝟙 _) (intPoint B b) (terminal.hom_ext _ _)
 
 /-- The section `section' B b` composed with the first projection is the identity of `Spec B`. -/
@@ -119,23 +119,23 @@ def section' (b : B) : Spec (.of B) ⟶ projectiveSpaceOverRing 1 (.of B) :=
 
 /-- The section `[b : 1]` is the structure morphism's section. -/
 @[simp] theorem section'_comp_structure (b : B) :
-    section' B b ≫ (projectiveSpaceOverRing 1 (.of B) ↘ Spec (.of B)) = 𝟙 _ :=
+    section' B b ≫ (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of B) ↘ Spec (.of B)) = 𝟙 _ :=
   section'_fst B b
 
 /-- The homomorphism `B[T₀, T₁] → B` evaluating at `(c, 1)`. -/
 def polyHom (c : B) : MvPolynomial (Fin (1 + 1)) B →+* B := eval₂Hom (RingHom.id B) ![c, 1]
 
 /-- The homomorphism `polyHom B c` sends `T₁` to `1`. -/
-@[simp] theorem polyHom_X_one (c : B) : polyHom B c (X 1) = 1 := by simp [polyHom]
+@[simp] theorem polyHom_X_one (c : B) : polyHom B c (MvPolynomial.X 1) = 1 := by simp [polyHom]
 
 /-- The homomorphism `polyHom B c` sends `T₀` to `c`. -/
-@[simp] theorem polyHom_X_zero (c : B) : polyHom B c (X 0) = c := by simp [polyHom]
+@[simp] theorem polyHom_X_zero (c : B) : polyHom B c (MvPolynomial.X 0) = c := by simp [polyHom]
 
 /-- The point `[c : 1]` of the polynomial model `Proj B[T₀, T₁]`. -/
 def polyPoint (c : B) :
     Spec (.of B) ⟶
       AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading B 1) :=
-  ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading B 1) (polyHom B c) (X 1)
+  ProjPoint.point (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading B 1) (polyHom B c) (MvPolynomial.X 1)
     (X_mem _ 1) one_pos (by rw [polyHom_X_one]; exact isUnit_one)
 
 end Points
@@ -201,7 +201,7 @@ private theorem polynomialComparison_inv_snd :
 
 /-- The comparison of the two models sends the coordinate `Tₛ` to itself. -/
 private theorem coordinateMap_X_eq (s : Fin 2) :
-    (polynomialComparison B 1).coordinateMap (X s) = (X s : MvPolynomial (Fin (1 + 1)) B) := by
+    (polynomialComparison B 1).coordinateMap (MvPolynomial.X s) = (MvPolynomial.X s : MvPolynomial (Fin (1 + 1)) B) := by
   rw [(polynomialComparison B 1).coordinateMap_apply]
   exact map_X _ _
 
@@ -235,21 +235,21 @@ theorem polyPoint_comp_iso_inv (c : B) :
 
 /-- The comparison of the two models sends the coordinate `Tₛ` to itself. -/
 theorem coordinateMap_X (s : Fin 2) :
-    (polynomialComparison B 1).coordinateMap (X s) = (X s : MvPolynomial (Fin (1 + 1)) B) :=
+    (polynomialComparison B 1).coordinateMap (MvPolynomial.X s) = (MvPolynomial.X s : MvPolynomial (Fin (1 + 1)) B) :=
   coordinateMap_X_eq B s
 
 /-- **Points of the polynomial model of `ℙ¹_B`, read on the base-change model.** The point of
 `Proj B[T₀, T₁]` determined by `φ : B[T₀, T₁] →+* C` corresponds, under the comparison of the two
 models, to the point of `ℙ¹_B` lying over `Spec(φ|_B)` and determined by `φ` on `ℤ[T₀, T₁]`. -/
 theorem point_comp_iso_inv {L : Type u} [CommRing L] (φ : MvPolynomial (Fin (1 + 1)) B →+* L)
-    (s : Fin 2) (hu : IsUnit (φ (X s))) :
-    ProjPoint.point (polyGrading B 1) φ (X s) (X_mem _ s) one_pos hu ≫
+    (s : Fin 2) (hu : IsUnit (φ (MvPolynomial.X s))) :
+    ProjPoint.point (polyGrading B 1) φ (MvPolynomial.X s) (X_mem _ s) one_pos hu ≫
         (polynomialComparison B 1).iso.inv =
       pullback.lift (Spec.map (CommRingCat.ofHom (φ.comp (algebraMap B _))))
         (intPointOf (φ.comp ((polynomialComparison B 1).coordinateMap :
             MvPolynomial (Fin (1 + 1)) (ULift.{u} ℤ) →+* MvPolynomial (Fin (1 + 1)) B))
           s (by
-            change IsUnit (φ ((polynomialComparison B 1).coordinateMap (X s)))
+            change IsUnit (φ ((polynomialComparison B 1).coordinateMap (MvPolynomial.X s)))
             rw [coordinateMap_X]; exact hu))
         (terminal.hom_ext _ _) := by
   refine pullback.hom_ext ?_ ?_
@@ -291,44 +291,44 @@ def scalingMatrix (a : K) (ha : a ≠ 0) : Matrix.GeneralLinearGroup (Fin 2) K :
 It is the linear action of the inverse of `diag(a, 1)`, which `Proj` turns into the substitution
 `T₀ ↦ a T₀`, `T₁ ↦ T₁`. -/
 def scaling (a : K) (ha : a ≠ 0) :
-    projectiveSpaceOverRing 1 (.of K) ≅ projectiveSpaceOverRing 1 (.of K) :=
-  (projectiveSpaceMatrixToAut K 1 (scalingMatrix a ha)⁻¹).asIso
+    AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ≅ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) :=
+  (AlgebraicGeometry.projectiveSpaceMatrixToAut K 1 (scalingMatrix a ha)⁻¹).asIso
 
 /-- The scaling lies over `K`. -/
 @[simp] theorem scaling_hom_comp_structure (a : K) (ha : a ≠ 0) :
-    (scaling a ha).hom ≫ (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) =
-      projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) :=
-  projectiveSpaceMatrixToAut_hom_comp_structureMorphism K 1 _
+    (scaling a ha).hom ≫ (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) =
+      AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) :=
+  AlgebraicGeometry.projectiveSpaceMatrixToAut_hom_comp_structureMorphism K 1 _
 
 /-- The substitution of `diag(a, 1)` followed by evaluation at `(c, 1)` is evaluation at
 `(a c, 1)`. -/
 theorem polyHom_comp_matrixSubst (a c : K) (ha : a ≠ 0) :
-    (polyHom K c).comp (matrixSubstGradedHom K 1
+    (polyHom K c).comp (AlgebraicGeometry.matrixSubstGradedHom K 1
       (((scalingMatrix a ha)⁻¹⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) :
         Matrix (Fin 2) (Fin 2) K) : MvPolynomial (Fin (1 + 1)) K →+* MvPolynomial (Fin (1 + 1)) K) =
       polyHom K (a * c) := by
   rw [inv_inv]
   refine MvPolynomial.ringHom_ext (fun n => ?_) (fun i => ?_)
-  · change polyHom K c (matrixSubstGradedHom K 1 _ (C n)) = polyHom K (a * c) (C n)
-    rw [matrixSubstGradedHom_C]
+  · change polyHom K c (AlgebraicGeometry.matrixSubstGradedHom K 1 _ (C n)) = polyHom K (a * c) (C n)
+    rw [AlgebraicGeometry.matrixSubstGradedHom_C]
     simp [polyHom]
-  · change polyHom K c (matrixSubstGradedHom K 1 _ (X i)) = polyHom K (a * c) (X i)
-    rw [matrixSubstGradedHom_X]
+  · change polyHom K c (AlgebraicGeometry.matrixSubstGradedHom K 1 _ (MvPolynomial.X i)) = polyHom K (a * c) (MvPolynomial.X i)
+    rw [AlgebraicGeometry.matrixSubstGradedHom_X]
     fin_cases i <;> simp [polyHom, scalingMatrix, Fin.sum_univ_two, Matrix.diagonal_apply]
 
 /-- **The scaling sends `[c : 1]` to `[a c : 1]`.** -/
 theorem section'_comp_scaling (a c : K) (ha : a ≠ 0) :
     section' K c ≫ (scaling a ha).hom = section' K (a * c) := by
-  rw [scaling, projectiveSpaceMatrixToAut_hom_eq, ← Category.assoc, section'_comp_iso_hom,
+  rw [scaling, AlgebraicGeometry.projectiveSpaceMatrixToAut_hom_eq, ← Category.assoc, section'_comp_iso_hom,
     ← polyPoint_comp_iso_inv, ← Category.assoc]
   congr 1
-  have hX : (X 1 : MvPolynomial (Fin (1 + 1)) K) = matrixSubstGradedHom K 1
+  have hX : (MvPolynomial.X 1 : MvPolynomial (Fin (1 + 1)) K) = AlgebraicGeometry.matrixSubstGradedHom K 1
       (((scalingMatrix a ha)⁻¹⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) :
-        Matrix (Fin 2) (Fin 2) K) (X 1) := by
-    rw [inv_inv, matrixSubstGradedHom_X]
+        Matrix (Fin 2) (Fin 2) K) (MvPolynomial.X 1) := by
+    rw [inv_inv, AlgebraicGeometry.matrixSubstGradedHom_X]
     simp [scalingMatrix, Fin.sum_univ_two, Matrix.diagonal_apply]
   rw [polyPoint,
-      ProjPoint.point_congr _ _ hX _ ((matrixSubstGradedHom K 1 _).map_mem (X_mem _ 1)) _ _
+      ProjPoint.point_congr _ _ hX _ ((AlgebraicGeometry.matrixSubstGradedHom K 1 _).map_mem (X_mem _ 1)) _ _
       (by rw [← hX]; simp), ProjPoint.point_comp_map, polyPoint]
   exact ProjPoint.point_congr_ringHom _ (polyHom_comp_matrixSubst a c ha) _ _ _ _ _
 
@@ -342,8 +342,8 @@ variable {R K : Type u} [CommRing R] [Field K] [Algebra R K]
 `V ≅ X'_K ⟶ X'` of the generic fibres. -/
 theorem _root_.Stacks.Models.IsModelHom.genericFiber_fst_comp {V X X' : Scheme.{u}}
     {p : X ⟶ Spec (CommRingCat.of R)} {p' : X' ⟶ Spec (CommRingCat.of R)}
-    {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)} {φ : X ⟶ X'}
+    {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)} {φ : X ⟶ X'}
     (hφ : IsModelHom p p' e e' φ) :
     e.hom ≫ pullback.fst p (genericPointInclusion R K) ≫ φ =
       e'.hom ≫ pullback.fst p' (genericPointInclusion R K) := by
@@ -358,8 +358,8 @@ projections of the generic fibres to `X` and `X'`, the two identifications `e` a
 the same morphism `V ⟶ Spec K`. -/
 theorem _root_.Stacks.Models.IsModelHom.of_genericFiber_fst_comp {V X X' : Scheme.{u}}
     {p : X ⟶ Spec (CommRingCat.of R)} {p' : X' ⟶ Spec (CommRingCat.of R)}
-    {e : V ≅ pullback p (genericPointInclusion R K)}
-    {e' : V ≅ pullback p' (genericPointInclusion R K)} {φ : X ⟶ X'} (hφ : φ ≫ p' = p)
+    {e : V ≅ Limits.pullback p (genericPointInclusion R K)}
+    {e' : V ≅ Limits.pullback p' (genericPointInclusion R K)} {φ : X ⟶ X'} (hφ : φ ≫ p' = p)
     (hsnd : e.hom ≫ pullback.snd p (genericPointInclusion R K) =
       e'.hom ≫ pullback.snd p' (genericPointInclusion R K))
     (hfst : e.hom ≫ pullback.fst p (genericPointInclusion R K) ≫ φ =
@@ -396,22 +396,22 @@ theorem pullbackPasting_hom_snd {C : Type*} [Category C] [HasPullbacks C] {T S P
 
 /-- `ℙⁿ_T ×_T S ≅ ℙⁿ_S` is compatible with the projections to the integral model. -/
 theorem projectiveSpaceOverBaseChangeIso_hom_snd (n : ℕ) {S T : Scheme.{u}} (g : S ⟶ T) :
-    (projectiveSpaceOverBaseChangeIso n g).hom ≫ pullback.snd _ _ =
-      pullback.fst (projectiveSpaceOver n T ↘ T) g ≫ pullback.snd _ _ :=
-  pullbackPasting_hom_snd (terminal.from T) (terminal.from (ProjectiveSpaceZ n)) g _
+    (AlgebraicGeometry.projectiveSpaceOverBaseChangeIso n g).hom ≫ pullback.snd _ _ =
+      pullback.fst (AlgebraicGeometry.projectiveSpaceOver n T ↘ T) g ≫ pullback.snd _ _ :=
+  pullbackPasting_hom_snd (terminal.from T) (terminal.from (AlgebraicGeometry.ProjectiveSpaceZ n)) g _
     (terminal.comp_from g)
 
 /-- A morphism `ℙ¹_T ⟶ ℙ¹_S` over `g : T ⟶ S` preserving the projections to the integral model
 acts on points by composing the base coordinate with `g`. -/
 private theorem lift_comp_of_comp_eq {S T W : Scheme.{u}} (g : T ⟶ S)
-    (f : projectiveSpaceOver 1 T ⟶ projectiveSpaceOver 1 S)
-    (hfst : f ≫ (projectiveSpaceOver 1 S ↘ S) = (projectiveSpaceOver 1 T ↘ T) ≫ g)
+    (f : AlgebraicGeometry.projectiveSpaceOver 1 T ⟶ AlgebraicGeometry.projectiveSpaceOver 1 S)
+    (hfst : f ≫ (AlgebraicGeometry.projectiveSpaceOver 1 S ↘ S) = (AlgebraicGeometry.projectiveSpaceOver 1 T ↘ T) ≫ g)
     (hsnd : f ≫ pullback.snd _ _ = pullback.snd _ _) (h : W ⟶ T)
-    (k : W ⟶ projectiveSpaceAtUniverse.{u} 1) :
+    (k : W ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1) :
     pullback.lift h k (terminal.hom_ext _ _) ≫ f =
       pullback.lift (h ≫ g) k (terminal.hom_ext _ _) := by
   refine pullback.hom_ext ?_ ?_
-  · change _ ≫ f ≫ (projectiveSpaceOver 1 S ↘ S) = _
+  · change _ ≫ f ≫ (AlgebraicGeometry.projectiveSpaceOver 1 S ↘ S) = _
     rw [hfst, pullback.lift_fst, ← Category.assoc]
     change (pullback.lift h k _ ≫ pullback.fst _ _) ≫ _ = _
     rw [pullback.lift_fst]
@@ -419,26 +419,26 @@ private theorem lift_comp_of_comp_eq {S T W : Scheme.{u}} (g : T ⟶ S)
 
 /-- The base change morphism `ℙ¹_T ⟶ ℙ¹_S` along `g : T ⟶ S`. -/
 abbrev baseChangeLine {S T : Scheme.{u}} (g : T ⟶ S) :
-    projectiveSpaceOver 1 T ⟶ projectiveSpaceOver 1 S :=
-  (projectiveSpaceOverBaseChangeIso 1 g).inv ≫ pullback.fst _ _
+    AlgebraicGeometry.projectiveSpaceOver 1 T ⟶ AlgebraicGeometry.projectiveSpaceOver 1 S :=
+  (AlgebraicGeometry.projectiveSpaceOverBaseChangeIso 1 g).inv ≫ pullback.fst _ _
 
 /-- **The base change morphism `ℙ¹_T ⟶ ℙ¹_S`, on points.** -/
 theorem lift_comp_baseChangeLine {S T W : Scheme.{u}} (g : T ⟶ S) (h : W ⟶ T)
-    (k : W ⟶ projectiveSpaceAtUniverse.{u} 1) :
+    (k : W ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1) :
     pullback.lift h k (terminal.hom_ext _ _) ≫ baseChangeLine g =
       pullback.lift (h ≫ g) k (terminal.hom_ext _ _) := by
   have hsnd : baseChangeLine g ≫ pullback.snd _ _ = pullback.snd _ _ := by
     rw [baseChangeLine, Category.assoc, ← projectiveSpaceOverBaseChangeIso_hom_snd,
       Iso.inv_hom_id_assoc]
-  have hfst : baseChangeLine g ≫ (projectiveSpaceOver 1 S ↘ S) =
-      (projectiveSpaceOver 1 T ↘ T) ≫ g := by
+  have hfst : baseChangeLine g ≫ (AlgebraicGeometry.projectiveSpaceOver 1 S ↘ S) =
+      (AlgebraicGeometry.projectiveSpaceOver 1 T ↘ T) ≫ g := by
     rw [baseChangeLine, Category.assoc, pullback.condition, ← Category.assoc,
-      ← projectiveSpaceOverBaseChangeIso_hom_over, Iso.inv_hom_id_assoc]
+      ← AlgebraicGeometry.projectiveSpaceOverBaseChangeIso_hom_over, Iso.inv_hom_id_assoc]
   exact lift_comp_of_comp_eq g _ hfst hsnd h k
 
 /-- The base change morphism `ℙ¹_K ⟶ ℙ¹_R`, through the canonical identification of `ℙ¹_K` with
 the generic fibre of `ℙ¹_R`. -/
-abbrev genericFibreMap : projectiveSpaceOverRing 1 (.of K) ⟶ projectiveSpaceOverRing 1 (.of R) :=
+abbrev genericFibreMap : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) :=
   (projectiveLineGenericFibreIso (R := R) (K := K)).hom ≫ pullback.fst _ _
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
@@ -447,14 +447,14 @@ theorem genericFibreMap_snd :
     genericFibreMap (R := R) (K := K) ≫ pullback.snd _ _ = pullback.snd _ _ := by
   rw [genericFibreMap, Category.assoc,
     show (projectiveLineGenericFibreIso (R := R) (K := K)).hom =
-      (projectiveSpaceOverBaseChangeIso 1 (Spec.map (CommRingCat.ofHom (algebraMap R K)))).inv
+      (AlgebraicGeometry.projectiveSpaceOverBaseChangeIso 1 (Spec.map (CommRingCat.ofHom (algebraMap R K)))).inv
       from rfl, ← projectiveSpaceOverBaseChangeIso_hom_snd, Iso.inv_hom_id_assoc]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 /-- The base change morphism `ℙ¹_K ⟶ ℙ¹_R` lies over `Spec K ⟶ Spec R`. -/
 theorem genericFibreMap_structure :
-    genericFibreMap (R := R) (K := K) ≫ (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) =
-      (projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) ≫
+    genericFibreMap (R := R) (K := K) ≫ (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) =
+      (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap R K)) := by
   rw [genericFibreMap, Category.assoc, pullback.condition, ← Category.assoc,
     projectiveLineGenericFibreIso_hom_snd]
@@ -462,7 +462,7 @@ theorem genericFibreMap_structure :
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 /-- **The base change morphism `ℙ¹_K ⟶ ℙ¹_R`, on points.** -/
 theorem lift_comp_genericFibreMap {W : Scheme.{u}} (g : W ⟶ Spec (.of K))
-    (k : W ⟶ projectiveSpaceAtUniverse.{u} 1) :
+    (k : W ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1) :
     pullback.lift g k (terminal.hom_ext _ _) ≫ genericFibreMap (R := R) (K := K) =
       pullback.lift (g ≫ Spec.map (CommRingCat.ofHom (algebraMap R K))) k
         (terminal.hom_ext _ _) := by
@@ -487,8 +487,8 @@ theorem algebraMap_ne_zero_of_irreducible [IsDomain R] [IsFractionRing R K] {π 
 /-- **The twisted identification**: the canonical identification of `ℙ¹_K` with the generic
 fibre of `ℙ¹_R`, precomposed with the scaling `[u : v] ↦ [π u : v]`. -/
 def twistedGenericFibreIso {π : R} (hπ : Irreducible π) :
-    projectiveSpaceOverRing 1 (.of K) ≅
-      pullback (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ≅
+      Limits.pullback (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
   scaling (algebraMap R K π) (algebraMap_ne_zero_of_irreducible hπ) ≪≫
     projectiveLineGenericFibreIso
@@ -497,9 +497,9 @@ omit [IsDiscreteValuationRing R] in
 /-- The twisted identification lies over `K`. -/
 theorem twistedGenericFibreIso_hom_snd {π : R} (hπ : Irreducible π) :
     (twistedGenericFibreIso (K := K) hπ).hom ≫
-        pullback.snd (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+        pullback.snd (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
           (Spec.map (CommRingCat.ofHom (algebraMap R K))) =
-      projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) := by
+      AlgebraicGeometry.projectiveSpaceOverRing 1 (.of K) ↘ Spec (.of K) := by
   rw [twistedGenericFibreIso, Iso.trans_hom, Category.assoc,
     projectiveLineGenericFibreIso_hom_snd, scaling_hom_comp_structure]
 
@@ -507,9 +507,9 @@ omit [IsDiscreteValuationRing R] in
 /-- A morphism of models from the canonical to the twisted model restricts on generic fibres to
 the scaling by `π`. -/
 theorem genericFibreMap_comp_of_isModelHom {π : R} (hπ : Irreducible π)
-    {g : projectiveSpaceOverRing 1 (.of R) ⟶ projectiveSpaceOverRing 1 (.of R)}
-    (hg : IsModelHom (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
-        (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    {g : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R)}
+    (hg : IsModelHom (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+        (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (projectiveLineGenericFibreIso (K := K)) (twistedGenericFibreIso hπ) g) :
     genericFibreMap (R := R) (K := K) ≫ g =
       (scaling (algebraMap R K π) (algebraMap_ne_zero_of_irreducible hπ)).hom ≫
@@ -523,16 +523,16 @@ omit [IsDiscreteValuationRing R] in
 the `R`-point `[π b : 1]`: the two agree on the generic point of `Spec R`, which is dense, and
 `ℙ¹_R` is separated. -/
 theorem section'_comp_of_isModelHom {π : R} (hπ : Irreducible π)
-    {g : projectiveSpaceOverRing 1 (.of R) ⟶ projectiveSpaceOverRing 1 (.of R)}
-    (hg : IsModelHom (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
-        (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    {g : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R)}
+    (hg : IsModelHom (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+        (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (projectiveLineGenericFibreIso (K := K)) (twistedGenericFibreIso hπ) g) (b : R) :
     section' R b ≫ g = section' R (π * b) := by
   have : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
-    isDominant_Spec_map_of_injective _ (IsFractionRing.injective R K)
-  have : IsProper (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) :=
-    isProper_projectiveSpaceOver 1 _
-  refine ext_of_isDominant_of_isSeparated (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    AlgebraicGeometry.isDominant_Spec_map_of_injective _ (IsFractionRing.injective R K)
+  have : IsProper (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R)) :=
+    AlgebraicGeometry.isProper_projectiveSpaceOver 1 _
+  refine ext_of_isDominant_of_isSeparated (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
     ?_ (Spec.map (CommRingCat.ofHom (algebraMap R K))) ?_
   · rw [Category.assoc, Exists.fst hg, section'_comp_structure, section'_comp_structure]
   · rw [← Category.assoc, ← section'_comp_genericFibreMap, Category.assoc,
@@ -544,7 +544,7 @@ theorem section'_comp_of_isModelHom {π : R} (hπ : Irreducible π)
 private theorem residueSpecMap_comp_section'_eq {b b' : R}
     (h : algebraMap R (IsLocalRing.ResidueField R) b =
       algebraMap R (IsLocalRing.ResidueField R) b') :
-    residueSpecMap R ≫ section' R b = residueSpecMap R ≫ section' R b' := by
+    AlgebraicGeometry.residueSpecMap R ≫ section' R b = AlgebraicGeometry.residueSpecMap R ≫ section' R b' := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, section'_fst, Category.assoc, section'_fst]
   · rw [Category.assoc, section'_snd, Category.assoc, section'_snd, SpecMap_comp_intPoint,
@@ -554,9 +554,9 @@ private theorem residueSpecMap_comp_section'_eq {b b' : R}
 `ℙ¹_R` with the canonical identification of its generic fibre with `ℙ¹_K` and `ℙ¹_R` with that
 identification twisted by the scaling `[u : v] ↦ [π u : v]`. -/
 theorem not_exists_isIso_isModelHom_twisted {π : R} (hπ : Irreducible π) :
-    ¬ ∃ g : projectiveSpaceOverRing 1 (.of R) ⟶ projectiveSpaceOverRing 1 (.of R), IsIso g ∧
-      IsModelHom (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
-        (projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+    ¬ ∃ g : AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ⟶ AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R), IsIso g ∧
+      IsModelHom (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
+        (AlgebraicGeometry.projectiveSpaceOverRing 1 (.of R) ↘ Spec (.of R))
         (projectiveLineGenericFibreIso (K := K)) (twistedGenericFibreIso hπ) g := by
   rintro ⟨g, hg, hmod⟩
   have hsec := section'_comp_of_isModelHom hπ hmod
@@ -564,7 +564,7 @@ theorem not_exists_isIso_isModelHom_twisted {π : R} (hπ : Irreducible π) :
       algebraMap R (IsLocalRing.ResidueField R) 0 := by
     rw [map_zero]
     exact (IsLocalRing.residue_eq_zero_iff π).2 hπ.not_isUnit
-  have h1 : (residueSpecMap R ≫ section' R 1) ≫ g = (residueSpecMap R ≫ section' R 0) ≫ g := by
+  have h1 : (AlgebraicGeometry.residueSpecMap R ≫ section' R 1) ≫ g = (AlgebraicGeometry.residueSpecMap R ≫ section' R 0) ≫ g := by
     rw [Category.assoc, Category.assoc, hsec, hsec, mul_one, mul_zero]
     exact residueSpecMap_comp_section'_eq hπ0
   rw [cancel_mono] at h1

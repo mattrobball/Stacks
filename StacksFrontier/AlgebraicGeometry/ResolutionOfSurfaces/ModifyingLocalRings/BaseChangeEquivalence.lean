@@ -75,13 +75,15 @@ therefore transported along `Equiv.ulift` before the glueing theorem is applied.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Topology
 
 universe w v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C] {S : C}
 
@@ -122,6 +124,7 @@ private theorem isIso_pullback_obj_hom_iff_of_isoComp [HasPullbacks C] {A B : C}
 end CategoryTheory.Over
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- A product of full subcategories is the full subcategory of the product on the objects all of
 whose components satisfy the corresponding property. -/
@@ -155,21 +158,22 @@ private def piFullSubcategoryEquivalence {I : Type u} {C : I → Type v}
 end CategoryTheory.ObjectProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Over CategoryTheory.ObjectProperty
+open CategoryTheory.Over _root_.CategoryTheory.Over CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty
 
 /-- The equivalence assertion of **Stacks Project, Tag 0E8Q**: for every finite family of
 pairwise distinct closed points of a scheme whose open complement is quasi-compact, the
 canonical restriction functor on schemes of finite presentation is an equivalence onto the
 category of glueing data. -/
 def GlueingNearClosedPointsEquivalence : Prop :=
-  ∀ {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S) (hs : ∀ i, s i ∈ closedPoints S),
-    Function.Injective s → QuasiCompact (complementOfClosedPoints s hs).ι →
+  ∀ {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S) (hs : ∀ i, s i ∈ closedPoints S),
+    Function.Injective s → AlgebraicGeometry.QuasiCompact (complementOfClosedPoints s hs).ι →
     (canonicalRestrictionFunctor s hs).IsEquivalence
 
 /-- Restricting an object of `Over X` to equal open subschemes inverts the structure morphism
 for one exactly when it does for the other. -/
-private theorem isIso_pullback_ι_obj_hom_iff_of_eq {X : Scheme.{u}} {U V : X.Opens} (h : U = V)
+private theorem isIso_pullback_ι_obj_hom_iff_of_eq {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (h : U = V)
     (Y : Over X) :
     IsIso ((Over.pullback U.ι).obj Y).hom ↔ IsIso ((Over.pullback V.ι).obj Y).hom := by
   subst h
@@ -204,7 +208,7 @@ private theorem preimage_fromSpecStalk_range_points (i : Fin D.n) :
   · rintro ⟨j, hj⟩
     have hr : D.S.fromSpecStalk (D.points i) x ∈
         Set.range (D.S.fromSpecStalk (D.points i)) := ⟨x, rfl⟩
-    rw [Scheme.range_fromSpecStalk] at hr
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hr
     have hspec : D.S.fromSpecStalk (D.points i) x ⤳ D.points i := hr
     have hspec' : D.points j ⤳ D.points i := by simpa [hj] using hspec
     have hm := (specializes_iff_forall_closed.mp hspec') _ (D.points_closed j) (by simp)
@@ -212,11 +216,11 @@ private theorem preimage_fromSpecStalk_range_points (i : Fin D.n) :
     have hmap : D.S.fromSpecStalk (D.points i) x =
         D.S.fromSpecStalk (D.points i)
           (IsLocalRing.closedPoint (D.S.presheaf.stalk (D.points i))) := by
-      rw [← hj, Scheme.fromSpecStalk_closedPoint]
+      rw [← hj, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
     exact Set.mem_singleton_iff.mpr
       ((D.S.fromSpecStalk (D.points i)).isEmbedding.injective hmap)
   · rintro rfl
-    exact ⟨i, (Scheme.fromSpecStalk_closedPoint (x := D.points i)).symm⟩
+    exact ⟨i, (AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint (x := D.points i)).symm⟩
 
 /-- The open complement formed from the reindexed family is the open complement of the
 situation. -/
@@ -252,9 +256,9 @@ private theorem preimage_complementOfClosedPoints_liftedPoints (i : Fin D.n) :
 
 /-- The open complement formed from the reindexed family has quasi-compact inclusion. -/
 private theorem quasiCompact_complementOfClosedPoints_liftedPoints :
-    QuasiCompact (complementOfClosedPoints D.liftedPoints D.liftedPoints_mem_closedPoints).ι := by
+    AlgebraicGeometry.QuasiCompact (complementOfClosedPoints D.liftedPoints D.liftedPoints_mem_closedPoints).ι := by
   have := D.complement_quasiCompact
-  rw [← Scheme.isoOfEq_hom_ι D.S D.complementOfClosedPoints_liftedPoints]
+  rw [← AlgebraicGeometry.Scheme.isoOfEq_hom_ι D.S D.complementOfClosedPoints_liftedPoints]
   infer_instance
 
 /-- The category of glueing data attached to the reindexed family of distinguished points. -/
@@ -281,7 +285,7 @@ private instance trivialOpenProperty_isClosedUnderIsomorphisms :
   of_iso {X Y} e h := by
     change IsIso (((openComponent D.liftedPoints
       D.liftedPoints_mem_closedPoints).obj X).obj.hom) at h
-    refine (isIso_hom_iff_of_iso (C := Scheme)
+    refine (isIso_hom_iff_of_iso (C := AlgebraicGeometry.Scheme)
       (S := (complementOfClosedPoints D.liftedPoints
         D.liftedPoints_mem_closedPoints).toScheme) ?_).mp h
     exact (isFinitePresentationOver
@@ -305,11 +309,11 @@ private noncomputable def localAwayProjection :
       exact isIso_pullback_snd _ _ hA₀
     have : IsIso X.obj.obj.hom := X.obj.property
     let isoJ : (A j).obj ≅ (B j).obj :=
-      (isFinitePresentationOver (_root_.AlgebraicGeometry.puncturedLocalScheme
+      (isFinitePresentationOver (AlgebraicGeometry.puncturedLocalScheme
         D.liftedPoints D.liftedPoints_mem_closedPoints j)).ι.mapIso
           ((Pi.eval _ j).mapIso (asIso X.obj.obj.hom))
-    exact (isIso_hom_iff_of_iso (C := Scheme)
-      (S := _root_.AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
+    exact (isIso_hom_iff_of_iso (C := AlgebraicGeometry.Scheme)
+      (S := AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
         D.liftedPoints_mem_closedPoints j)
       isoJ).mp hA⟩
   map := fun f => ObjectProperty.homMk f.hom.hom.right
@@ -342,7 +346,7 @@ private theorem localAwayProjection_full : D.localAwayProjection.Full := by
       w := by
         funext j
         apply (isFinitePresentationOver
-          (_root_.AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
+          (AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
             D.liftedPoints_mem_closedPoints j)).hom_ext
         have : IsIso (((restrictLocalsToPuncturedLocals D.liftedPoints
           D.liftedPoints_mem_closedPoints).obj Y.obj.obj.right j).obj.hom) :=
@@ -377,11 +381,11 @@ private theorem localAwayProjection_essSurj : D.localAwayProjection.EssSurj := b
     exact isIso_pullback_snd _ _ hId
   have : ∀ j, IsIso (B j).obj.hom := X.property
   let α : A ⟶ B := fun j =>
-    ((isFinitePresentationOver (_root_.AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
+    ((isFinitePresentationOver (AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
       D.liftedPoints_mem_closedPoints j)).isoMk
         (isoOfIsIsoHom (A j).obj (B j).obj)).hom
   have : IsIso α := (isIso_pi_iff α).2 fun j =>
-    ((isFinitePresentationOver (_root_.AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
+    ((isFinitePresentationOver (AlgebraicGeometry.puncturedLocalScheme D.liftedPoints
       D.liftedPoints_mem_closedPoints j)).isoMk
         (isoOfIsIsoHom (A j).obj (B j).obj)).isIso_hom
   let Z : D.GlueingDatum := ⟨⟨O, X.obj, α⟩, by infer_instance⟩
@@ -721,3 +725,4 @@ theorem finitePresentationAwayPointsBaseChange_isEquivalence
 end AlgebraicGeometry
 
 end
+end Stacks

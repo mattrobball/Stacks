@@ -33,9 +33,10 @@ changes `X_T = X ×_k T` of a proper geometrically integral scheme `X` over a fi
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -75,7 +76,7 @@ theorem exists_app_eq_smul_of_bijective {Z : Scheme.{u}} {L : Z.Modules} (φ : L
   rw [Scheme.Modules.Hom.app_smul, e₁, Stacks.AlgebraicGeometry.CardinalGeneration.app_map, ← hc,
     Scheme.Modules.map_smul, smul_comm]
 
-open TopologicalSpace in
+open _root_.TopologicalSpace in
 /-- **An endomorphism of an invertible module is multiplication by a global function**, on
 global sections. -/
 theorem exists_app_top_eq_smul_of_isInvertible {Z : Scheme.{u}} (L : Z.Modules)
@@ -119,3 +120,4 @@ theorem exists_app_top_eq_smul_of_isInvertible {Z : Scheme.{u}} (L : Z.Modules)
 end AlgebraicGeometry
 
 end
+end Stacks

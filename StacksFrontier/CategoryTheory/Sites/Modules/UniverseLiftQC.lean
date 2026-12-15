@@ -429,12 +429,12 @@ theorem isQC_functor_mapDerivedCategory_obj (K : DMod.{max u' v' r' t} O)
     IsQC.{max u v r t} bc'
       ((T.functor : PresheafOfModules.{max u v r u' v' r' t} O ⥤ _).mapDerivedCategory.obj K) := by
   intro U' V' a'
-  have hK' := (Functor.isUniversalArrow_iff_isIso (bc.baseChangeAdj (e.inverse.op.map a'))
+  have hK' := (CategoryTheory.Functor.isUniversalArrow_iff_isIso (bc.baseChangeAdj (e.inverse.op.map a'))
     (restrictionMap.{max u' v' r' t} O (e.inverse.op.map a') K)).2 (hK _)
-  refine (Functor.isUniversalArrow_iff_isIso (bc'.baseChangeAdj a') _).1 ?_
+  refine (CategoryTheory.Functor.isUniversalArrow_iff_isIso (bc'.baseChangeAdj a') _).1 ?_
   have := T.isEquivalence_modEquiv_mapDerivedCategory.{t} U'
   have := T.isEquivalence_modEquiv_mapDerivedCategory.{t} V'
-  exact Functor.IsUniversalArrow.of_equivalence (T.dRestrictSquare.{t} a')
+  exact CategoryTheory.Functor.IsUniversalArrow.of_equivalence (T.dRestrictSquare.{t} a')
     ((T.dFunctorCompRGamma.{t} V').app K) ((T.dFunctorCompRGamma.{t} U').app K)
     (T.restrictionMap_dFunctor.{t} a' K) hK'
 

@@ -51,13 +51,15 @@ over its base ring, the structure's basis making it module-finite and hence of f
 * [Stacks Project, Tag 05YM](https://stacks.math.columbia.edu/tag/05YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable (d : ℕ) [NeZero d]
 
@@ -88,7 +90,7 @@ variable {d}
 a ring belongs to every big fppf site containing the spectrum of that ring: the algebra is free
 of rank `d` over the ring, hence module-finite, hence of finite type. -/
 theorem contains_specCover {R : Type u} [CommRing R] (m : FiniteFreeAlgebra R d)
-    (hR : 𝒞.Contains (Spec (.of R))) : 𝒞.Contains (specCover m).left :=
+    (hR : 𝒞.Contains (AlgebraicGeometry.Spec (.of R))) : 𝒞.Contains (specCover m).left :=
   Scheme.size_Spec_lt_of_mk_le_max 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit hR
     (Cardinal.mk_le_of_algebra_finiteType R (Carrier m))
 
@@ -102,9 +104,10 @@ theorem contains_specCover_universalStructure :
     (Scheme.size_Spec_lt_of_mk_le_max 𝒞.aleph0_lt_cutoff 𝒞.cutoff_isStrongPrelimit
       (AlgebraicGeometry.Space.contains_specULiftZ 𝒞)
       (le_trans (le_of_eq (Cardinal.mk_congr
-          (Scheme.ΓSpecIso (.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv.toEquiv))
+          (AlgebraicGeometry.Scheme.ΓSpecIso (.of (ULift.{u} (universalRing d)))).commRingCatIsoToRingEquiv.toEquiv))
         (mk_universalRing_le_max d)))
 
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

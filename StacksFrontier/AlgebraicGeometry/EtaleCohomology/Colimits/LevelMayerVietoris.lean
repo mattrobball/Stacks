@@ -43,7 +43,7 @@ namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
 universe v u w
 
-open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme CategoryTheory.Sites.InverseSystem
   InverseSystemOfFiniteSites Stacks.WeakSites.ExtColimit Stacks.WeakSites.ColimitSiteCohomology
   Stacks.Sites.FreeRepresentable Stacks.EtaleCohomology.TransitionBaseChange
 
@@ -154,7 +154,7 @@ def affineOpenObj (W : (levelScheme D c B hD hX hc i₀).Opens) (hW : IsAffineOp
       (hD (levelIndex D c B hD hX hc i₀)) :=
   haveI : IsAffine W := hW
   ⟨⟨CategoryTheory.Over.mk (ObjectProperty.homMk W.ι :
-      B.obj W ((Scheme.size_le_of_locallyOfFiniteType W.ι).trans_lt
+      B.obj W ((AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType W.ι).trans_lt
         (hD (levelIndex D c B hD hX hc i₀))) ⟶ B.obj _ (hD (levelIndex D c B hD hX hc i₀))),
     (inferInstance : Etale W.ι)⟩, hW⟩
 
@@ -167,7 +167,7 @@ def levelObj (W : (levelScheme D c B hD hX hc i₀).Opens) (hW : IsAffineOpen W)
 /-- The object of the level given by an affine open is that open, in Mathlib's small étale site. -/
 def levelObjIso (W : (levelScheme D c B hD hX hc i₀).Opens) (hW : IsAffineOpen W) :
     (levelMathlib (affineEtaleSiteColimit D c B hD hX hc) i₀).obj
-        (levelObj D c B hD hX hc i₀ W hW) ≅ (opensToEtale _).obj W :=
+        (levelObj D c B hD hX hc i₀ W hW) ≅ (AlgebraicGeometry.opensToEtale _).obj W :=
   (AlgebraicGeometry.SmallAffineEtale.inclusion B _ _ ⋙
       AlgebraicGeometry.SmallEtale.toEtaleSite B _ _).mapIso
     (((affineEtaleSiteColimit D c B hD hX hc).levelEquiv i₀).counitIso.app

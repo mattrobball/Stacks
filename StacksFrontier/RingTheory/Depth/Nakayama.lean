@@ -22,6 +22,7 @@ For a nonzero finite module `M` over a local ring `(R, 𝔪)` one has `𝔪 • 
 * [Stacks Project, Tag 00LI](https://stacks.math.columbia.edu/tag/00LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- Nakayama's lemma: the maximal ideal of a local ring does not saturate a nonzero finite
@@ -68,3 +69,4 @@ public lemma Module.one_le_depth_iff_exists_isSMulRegular {R M : Type*} [CommRin
             ⟨(RingTheory.Sequence.isWeaklyRegular_singleton_iff M x).mpr hxreg, hne⟩⟩)
 
 end
+end Stacks

@@ -43,8 +43,9 @@ a henselization of a reduced Noetherian local ring `A`.
 
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -234,3 +235,4 @@ public lemma isNormalRing_tensorProduct_integralClosure_of_isHenselization
   exact IsNormalRing.congr e.symm.toRingEquiv hS
 
 end IsLocalRing
+end Stacks

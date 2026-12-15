@@ -32,10 +32,11 @@ a functor and computes it on a composition of morphisms of sources and on the id
 * [Stacks Project, Tag 01BG](https://stacks.math.columbia.edu/tag/01BG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -52,17 +53,17 @@ theorem sourceChangeMap_comp (f : X' ⟶ X) (g : X'' ⟶ X') :
 
 /-- The identity of `X` induces the identity of `X ×_R Y`. -/
 @[simp]
-theorem sourceChangeMap_id : sourceChangeMap R X X Y (𝟙 X) = 𝟙 (pullback X.hom Y.hom) := by
+theorem sourceChangeMap_id : sourceChangeMap R X X Y (𝟙 X) = 𝟙 (Limits.pullback X.hom Y.hom) := by
   rw [sourceChangeMap]
   convert pullback.map_id (f := X.hom) (g := Y.hom) using 2
 
 /-- Inverse image along `f × id_Y`, on quasi-coherent modules: the change of source of Tag 0FZF,
 as a functor of the kernel. -/
 def sourceChangeKernelFunctor (f : X' ⟶ X) :
-    Scheme.QuasicoherentModules (pullback X.hom Y.hom) ⥤
-      Scheme.QuasicoherentModules (pullback X'.hom Y.hom) :=
-  ObjectProperty.lift (SheafOfModules.isQuasicoherent (pullback X'.hom Y.hom).ringCatSheaf)
-    ((SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι ⋙
+    Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom) ⥤
+      Scheme.QuasicoherentModules (Limits.pullback X'.hom Y.hom) :=
+  ObjectProperty.lift (SheafOfModules.isQuasicoherent (Limits.pullback X'.hom Y.hom).ringCatSheaf)
+    ((SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι ⋙
       Scheme.Modules.pullback (sourceChangeMap R X X' Y f))
     (fun K =>
       have : K.obj.IsQuasicoherent := K.property
@@ -72,7 +73,7 @@ def sourceChangeKernelFunctor (f : X' ⟶ X) :
 /-- On objects, `sourceChangeKernelFunctor` is `sourceChangeKernel`. -/
 @[simp]
 theorem sourceChangeKernelFunctor_obj (f : X' ⟶ X)
-    (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :
+    (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :
     (sourceChangeKernelFunctor R X X' Y f).obj K = sourceChangeKernel R X X' Y f K := rfl
 
 /-- The inverse images of kernels compose: changing the source along `g` and then along `f`
@@ -81,9 +82,9 @@ def sourceChangeKernelFunctorComp (f : X' ⟶ X) (g : X'' ⟶ X') :
     sourceChangeKernelFunctor R X X' Y f ⋙ sourceChangeKernelFunctor R X' X'' Y g ≅
       sourceChangeKernelFunctor R X X'' Y (g ≫ f) :=
   ((SheafOfModules.isQuasicoherent
-      (pullback X''.hom Y.hom).ringCatSheaf).fullyFaithfulι.whiskeringRight _).preimageIso
+      (Limits.pullback X''.hom Y.hom).ringCatSheaf).fullyFaithfulι.whiskeringRight _).preimageIso
     (Functor.isoWhiskerLeft
-      (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι
+      (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι
       (Scheme.Modules.pullbackComp (sourceChangeMap R X' X'' Y g)
           (sourceChangeMap R X X' Y f) ≪≫
         Scheme.Modules.pullbackCongr (sourceChangeMap_comp R X X' X'' Y f g)))
@@ -91,14 +92,15 @@ def sourceChangeKernelFunctorComp (f : X' ⟶ X) (g : X'' ⟶ X') :
 /-- The identity induces the identity functor on quasi-coherent kernels. -/
 def sourceChangeKernelFunctorId :
     sourceChangeKernelFunctor R X X Y (𝟙 X) ≅
-      𝟭 (Scheme.QuasicoherentModules (pullback X.hom Y.hom)) :=
+      𝟭 (Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)) :=
   ((SheafOfModules.isQuasicoherent
-      (pullback X.hom Y.hom).ringCatSheaf).fullyFaithfulι.whiskeringRight _).preimageIso
+      (Limits.pullback X.hom Y.hom).ringCatSheaf).fullyFaithfulι.whiskeringRight _).preimageIso
     (Functor.isoWhiskerLeft
-      (SheafOfModules.isQuasicoherent (pullback X.hom Y.hom).ringCatSheaf).ι
+      (SheafOfModules.isQuasicoherent (Limits.pullback X.hom Y.hom).ringCatSheaf).ι
       (Scheme.Modules.pullbackCongr (sourceChangeMap_id R X Y) ≪≫
-        Scheme.Modules.pullbackId (pullback X.hom Y.hom)))
+        Scheme.Modules.pullbackId (Limits.pullback X.hom Y.hom)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

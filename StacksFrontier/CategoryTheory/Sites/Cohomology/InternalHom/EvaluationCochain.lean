@@ -61,9 +61,10 @@ second, so `evaluationCochain_app_slice` states the characterising formula at th
 * [Stacks Project, Tag 0A60](https://stacks.math.columbia.edu/tag/0A60)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory MonoidalCategory Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -315,3 +316,4 @@ lemma evaluationCochainAt_v (U : X.C) (t r n : ℤ) (h : t + r = n)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

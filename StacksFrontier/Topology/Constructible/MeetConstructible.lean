@@ -72,6 +72,7 @@ the induction.
 
 @[expose] public section
 
+namespace Stacks
 open Set Topology TopologicalSpace
 open scoped Set.Notation
 
@@ -212,3 +213,4 @@ theorem isConstructible_preimage_subtypeVal_of_isConstructible
   hE'.preimage continuous_subtypeVal fun _V hVopen hVcomp ↦
     isRetrocompact_preimage_subtypeVal (IsRetrocompact_of_IsConstructible hE) hVopen hVcomp
 
+end Stacks

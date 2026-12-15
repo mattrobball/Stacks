@@ -55,7 +55,7 @@ omit [K.HasSheafCompose (forget RingCat.{w'})] in
 morphisms out of the terminal sheaf of sets. -/
 public theorem oneSheafHom_comp_map
     (hg : ∀ X : Dᵒᵖ, (g.app 0).val.app X (A.one.eval X) = B.one.eval X) :
-    oneSheafHom A ≫ (moduleSheafFunctor O).map (g.app 0) = oneSheafHom B := by
+    oneSheafHom A ≫ (CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app 0) = oneSheafHom B := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun X => ?_))
   ext z
   exact hg X
@@ -65,9 +65,9 @@ public theorem transportHom_map_one
     (hg : ∀ X : Dᵒᵖ, (g.app 0).val.app X (A.one.eval X) = B.one.eval X) (X : Cᵒᵖ) :
     ((transportHom J Φ g).app 0).val.app X ((transportGradedAlgebra J Φ A).one.eval X) =
       (transportGradedAlgebra J Φ B).one.eval X := by
-  change (Φ ⋙ sectionsFunctor J X).map ((moduleSheafFunctor O).map (g.app 0))
-      ((Φ ⋙ sectionsFunctor J X).map (oneSheafHom A) default) =
-    (Φ ⋙ sectionsFunctor J X).map (oneSheafHom B) default
+  change (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map (g.app 0))
+      ((Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map (oneSheafHom A) default) =
+    (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X).map (oneSheafHom B) default
   rw [← oneSheafHom_comp_map g hg, Functor.map_comp]
   rfl
 

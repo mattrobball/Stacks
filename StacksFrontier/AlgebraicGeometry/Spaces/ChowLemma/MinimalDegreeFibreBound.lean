@@ -86,9 +86,10 @@ about the chart it inherits, nor is the induction on `d` performed.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Morphisms
 
 universe u
@@ -262,3 +263,4 @@ theorem exists_eq_of_minimalDegreeOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

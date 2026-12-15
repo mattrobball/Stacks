@@ -35,14 +35,16 @@ All names are in the namespace `AlgebraicGeometry`.
   Theorem 1.1, Corollary 1.2 and the last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.Cohomology.CohomologicalDescent
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Exposé XVIII-A, Corollary 1.2** (Gabber): for every `n`, the fraction field of a strictly
 henselian Noetherian local domain of dimension `e ≥ 1` in which `n` is invertible has
@@ -70,6 +72,7 @@ theorem isTorsionVanishingBound_opens_spec {n : ℕ} (A : Type u) [CommRing A] [
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 open ZariskiRiemann
 
@@ -100,13 +103,13 @@ the étale coverings of `V` by quasi-compact objects. -/
 @[stacks 0DC6 "all four types"]
 theorem localSerre (Λ : Type u) [CommRing Λ] [Finite Λ]
     (hS : IsUnboundedDescentEtaleBase S) (hn : IsUnit (Nat.card Λ : Γ(S, ⊤))) :
-    (∀ U, (allModules S Λ U).IsWeakSerreClass) ∧
+    (∀ U, (CategoryTheory.ObjectProperty.IsWeakSerreClass (allModules S Λ U))) ∧
       IsStableUnderRestriction (ringedSite S Λ) (allModules S Λ) ∧
       IsLocalOnCoverings (ringedSite S Λ) (allModules S Λ) ∧
       ∃ b : LocalCohomologicalBound (ringedSite S Λ) (allModules S Λ),
         b.B = {V | IsQuasiCompact ((liftedEquiv S).inverse.obj V)} ∧
         (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
-          ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
+          (Hom.etaleCohomologyBound ((liftedEquiv S).inverse.obj V).obj.hom) = d) ∧
         ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
           𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 :=
   localSerre_of_gabberVanishing Λ hS (gabberVanishing hS hn)
@@ -114,3 +117,4 @@ theorem localSerre (Λ : Type u) [CommRing Λ] [Finite Λ]
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

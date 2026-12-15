@@ -43,13 +43,14 @@ the thickenings `iⱼ` being the identity on the topoi, is the equality of the t
 * [Stacks Project, Tag 08UH](https://stacks.math.columbia.edu/tag/08UH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor
   commRingImageAdjunction)
-open Deformation.ToposThickening.InverseImageExtension (invImage invIdealOf invKernelInclOf
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage invIdealOf invKernelInclOf
   comp_fSharpInverseImage_eq)
 
 universe u
@@ -170,7 +171,7 @@ equality `g⁻¹f'₁ ≫ g'^♯ = h' ≫ f'₂` of the two maps `g⁻¹f₁⁻�
 theorem comp_liftHom_eq_iff
     (ψ : D.Q₁.extension ⟶ (pushforwardCommRingFunctor D.g.toToposHom).obj D.Q₂.extension) :
     (thickenedHom₁ D).comp (liftHom D ψ) = (thickenedBaseMorphism D).comp (thickenedHom₂ D) ↔
-      (invImage D.g).map D.Q₁.baseMap ≫ (liftHom D ψ).fSharpInverseImage =
+      (InverseImageExtension.invImage D.g).map D.Q₁.baseMap ≫ (liftHom D ψ).fSharpInverseImage =
         thickBaseHom D ≫ D.Q₂.baseMap := by
   have ht₀ := congrArg RingedToposHom.toToposHom D.comm
   have ht : ((thickenedHom₁ D).comp (liftHom D ψ)).toToposHom =
@@ -193,7 +194,7 @@ theorem liftHom_fSharpInverseImage
 omit [X₁.J.HasSheafCompose (forget CommRingCat)] [X₂.J.HasSheafCompose (forget CommRingCat)]
   [HasWeakSheafify X₂.J AddCommGrpCat] [X₂.J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- The comorphism of the morphism attached to the adjunct of a comorphism is that comorphism. -/
-theorem liftHom_homEquiv (φ : (invImage D.g).obj D.Q₁.extension ⟶ D.Q₂.extension) :
+theorem liftHom_homEquiv (φ : (InverseImageExtension.invImage D.g).obj D.Q₁.extension ⟶ D.Q₂.extension) :
     (liftHom D ((commRingImageAdjunction D.g.toToposHom).homEquiv _ _ φ)).fSharpInverseImage =
       φ :=
   fSharpInverseImage_mk_homEquiv _ _
@@ -214,11 +215,11 @@ structure CompatibleLift where
     (thickenedHom₁ D).comp (liftHom D fSharp) = (thickenedBaseMorphism D).comp (thickenedHom₂ D)
   /-- The face `g' ∘ i₂ = i₁ ∘ g`. -/
   over_g : (liftHom D fSharp).fSharpInverseImage ≫ D.Q₂.reduction =
-    (invImage D.g).map D.Q₁.reduction ≫ D.g.fSharpInverseImage
+    (InverseImageExtension.invImage D.g).map D.Q₁.reduction ≫ D.g.fSharpInverseImage
   /-- `g'` induces `ν` on the ideals. -/
   compatible_nu : ∀ (U : X₂.Cᵒᵖ) (m : (invIdealOf D.g D.S₁.G).val.obj U),
     (liftHom D fSharp).fSharpInverseImage.hom.app U
-        (show ((invImage D.g).obj D.Q₁.extension).obj.obj U from
+        (show ((InverseImageExtension.invImage D.g).obj D.Q₁.extension).obj.obj U from
           (frontKernelIncl D).val.app U m) =
       (show D.Q₂.extension.obj.obj U from
         D.Q₂.kernelInclusion.val.app U (show D.S₂.G.val.obj U from D.nu.val.app U m))
@@ -237,13 +238,13 @@ def compatibleLiftEquiv : CompatibleLift D ≃ (toFirstOrderLiftDiagram D).Lift 
   invFun q :=
     { fSharp := (commRingImageAdjunction D.g.toToposHom).homEquiv _ _ q.hom
       over_base := (comp_liftHom_eq_iff D _).2
-        ((congrArg (fun k => (invImage D.g).map D.Q₁.baseMap ≫ k)
+        ((congrArg (fun k => (InverseImageExtension.invImage D.g).map D.Q₁.baseMap ≫ k)
           (liftHom_homEquiv D q.hom)).trans q.base_comm)
       over_g := (congrArg (fun k => k ≫ D.Q₂.reduction) (liftHom_homEquiv D q.hom)).trans
         q.reduction_comm
       compatible_nu := fun U m =>
         (congrArg (fun k => k.hom.app U
-          (show ((invImage D.g).obj D.Q₁.extension).obj.obj U from
+          (show ((InverseImageExtension.invImage D.g).obj D.Q₁.extension).obj.obj U from
             (frontKernelIncl D).val.app U m)) (liftHom_homEquiv D q.hom)).trans
           (q.kernel_comm U m) }
   left_inv p := CompatibleLift.ext
@@ -255,3 +256,4 @@ end RingedToposLiftDiagram
 end Deformation.ToposThickening
 
 end
+end Stacks

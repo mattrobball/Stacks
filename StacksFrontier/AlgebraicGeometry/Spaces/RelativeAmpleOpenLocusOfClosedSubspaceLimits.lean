@@ -27,15 +27,17 @@ and Stacks 08K1 over the integers, given as the hypotheses `h0872`, `h0A0U` and 
 * [Stacks Project, Tag 0D3A](https://stacks.math.columbia.edu/tag/0D3A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0A0X, from Stacks 0872, 0A0U and 08K1.** Let `f : X ⟶ Y` be a proper morphism of
 quasi-compact and quasi-separated algebraic spaces over `Spec ℤ`. Then `f` is the limit of a
@@ -46,17 +48,17 @@ morphisms.
 The hypotheses `h0872`, `h0A0U` and `h08K1` are Stacks 0872, Stacks 0A0U and Stacks 08K1 for a
 system bounded by the cutoff, over the integers. -/
 theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_closedSubspaceLimits
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
       IsAlgebraicSpace B _ hZ Y → ∀ (f : X ⟶ Y), IsLocallyOfFiniteType B _ hZ f →
       IsQuasiCompactSpace B _ hZ X → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal X →
       IsQuasiCompactSpace B _ hZ Y → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y →
-      ∃ (X' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
+      ∃ (X' : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
         IsAlgebraicSpace B _ hZ X' ∧ IsClosedImmersion B _ hZ i ∧
           IsFinitePresentation B _ hZ f' ∧ i ≫ f' = f)
-    (h0A0U : ∀ (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ), IsQuasiCompactSpace B _ hZ Y.obj →
+    (h0A0U : ∀ (Y : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ), IsQuasiCompactSpace B _ hZ Y.obj →
       IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y.obj →
-      ∀ {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
+      ∀ {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
       ∀ (f : X ⟶ Y.obj),
       IsClosedImmersion B _ hZ f →
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
@@ -70,11 +72,11 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_closedSubspaceLimi
         Nonempty (IsLimit ((closedSubspaceCone B _ hZ (fun i => (Z i).val) hZle
           (Subfunctor.range f) hle).extend (Subfunctor.toRange f))))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -86,12 +88,12 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_closedSubspaceLimi
         IsLocallyOfFiniteType B _ hZ f₀ →
         ∃ (i : I) (hi : i₀ ≤ i), IsProper B _ hZ (pullback.map (D.map (homOfLE hi).op) a
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])))
-    {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
+    {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
       IsAlgebraicSpace B _ hZ Y)
     (f : X ⟶ Y) (hf : IsProper B _ hZ f) (hYqc : IsQuasiCompactSpace B _ hZ Y)
     (hYqs : IsAbsolutelyQuasiSeparated B _ hZ hZ Y) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
       (eX : DX.limitCone.pt ≅ X) (eY : DY.limitCone.pt ≅ Y),
       (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
         eX.hom ≫ f ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -111,17 +113,17 @@ only if the pullback of `L` to `X' = Y' ×_Y X` is ample on `X'/Y'` (Stacks 0D31
 The hypotheses `h0872`, `h0A0U` and `h08K1` are Stacks 0872, Stacks 0A0U and Stacks 08K1 for a
 system bounded by the cutoff, over the integers. -/
 theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_closedSubspaceLimits
-    (hZ : B.Contains (⊤_ Scheme.{u}))
-    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+    (h0872 : ∀ {X Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
       IsAlgebraicSpace B _ hZ Y → ∀ (f : X ⟶ Y), IsLocallyOfFiniteType B _ hZ f →
       IsQuasiCompactSpace B _ hZ X → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal X →
       IsQuasiCompactSpace B _ hZ Y → IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y →
-      ∃ (X' : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
+      ∃ (X' : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) (i : X ⟶ X') (f' : X' ⟶ Y),
         IsAlgebraicSpace B _ hZ X' ∧ IsClosedImmersion B _ hZ i ∧
           IsFinitePresentation B _ hZ f' ∧ i ≫ f' = f)
-    (h0A0U : ∀ (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ), IsQuasiCompactSpace B _ hZ Y.obj →
+    (h0A0U : ∀ (Y : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ), IsQuasiCompactSpace B _ hZ Y.obj →
       IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y.obj →
-      ∀ {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
+      ∀ {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B _ hZ X →
       ∀ (f : X ⟶ Y.obj),
       IsClosedImmersion B _ hZ f →
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
@@ -135,11 +137,11 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_closedSubspaceLim
         Nonempty (IsLimit ((closedSubspaceCone B _ hZ (fun i => (Z i).val) hZle
           (Subfunctor.range f) hle).extend (Subfunctor.toRange f))))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), IsCutoffBoundedSystem B _ hZ D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -174,3 +176,4 @@ theorem exists_isOpenSubspace_factors_iff_isRelativelyAmple_of_closedSubspaceLim
 end AlgebraicGeometry.Space
 
 end
+end Stacks

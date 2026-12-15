@@ -62,7 +62,8 @@ objects, and applies Stacks 07Y1. This file provides the comparison steps and th
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v v₁ u₁ u
 
@@ -72,6 +73,7 @@ private theorem injective_hom_app {D : Type*} [Category D] {M N : D ⥤ Type w} 
   (e.app Z).toEquiv.injective
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {P Q : Cᵒᵖ ⥤ Type (max w v₁)}
 
@@ -98,7 +100,7 @@ theorem uliftYoneda_relativelyRepresentable_diag_of_iso (e : P ≅ Q)
   simpa only [Iso.inv_hom_id_app_apply] using this
 
 /-- Relative representability is invariant under an isomorphism of the embedding functors. -/
-theorem _root_.CategoryTheory.Functor.relativelyRepresentable_of_iso {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Functor.relativelyRepresentable_of_iso {C D : Type*} [Category C]
     [Category D] {F G : C ⥤ D} (e : F ≅ G) {X Y : D} {f : X ⟶ Y}
     (h : F.relativelyRepresentable f) : G.relativelyRepresentable f := by
   intro a g
@@ -132,18 +134,19 @@ theorem representsEqualizer_comp_uliftFunctor_iff {P : Cᵒᵖ ⥤ Type v₁} {X
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An Artinian local object of the big fppf site is locally Noetherian. -/
 theorem isLocallyNoetherian_of_isArtinianLocal {X : BigFppfOver B S hS}
     (hX : IsArtinianLocal B S hS X) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X) := by
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj X) := by
   obtain ⟨h₁, h₂, h₃⟩ := hX
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj X, ⊤) := inferInstance
-  exact isLocallyNoetherian_of_isOpenImmersion
+  exact AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion
     ((BigFppfOver.toScheme B S hS).obj X).isoSpec.hom
 
 /-- **Condition (RS) passes from the locally Noetherian site to the big fppf site.** The pushout
@@ -189,7 +192,7 @@ end AlgebraicGeometry.LocallyNoetherianOver
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 variable {S : Scheme.{u}} {X : Type u₁} [Category.{v₁} X] {X' : Type*} [Category X']
 
@@ -261,8 +264,8 @@ variable {C : Type*} [Category C] {𝓓 : Type*} [Category 𝓓] {𝓓' : Type*}
 include hsurj in
 /-- **Being fibred in groupoids pulls back along a fully faithful functor which is surjective on
 objects.** -/
-theorem isFiberedInGroupoids_comp_of_surjective {r : 𝓓' ⥤ C} (hr : r.IsFiberedInGroupoids) :
-    (Ψ ⋙ r).IsFiberedInGroupoids where
+theorem isFiberedInGroupoids_comp_of_surjective {r : 𝓓' ⥤ C} (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r)) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (Ψ ⋙ r)) where
   exists_lift {V U} f x hx := by
     obtain ⟨y', φ', hφ'⟩ := hr.exists_lift f (Ψ.obj x) hx
     obtain ⟨y, rfl⟩ := hsurj y'
@@ -347,7 +350,7 @@ end Deformation
 
 namespace Deformation.Artin
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 section PredeformationComp
 
@@ -522,14 +525,15 @@ end PredeformationComp
 end Deformation.Artin
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The uniqueness half of Stacks 0GE7.** Two limit preserving algebraic spaces on the big fppf
 site of a locally Noetherian scheme `S` with the same restriction `F` to the locally Noetherian
 site are identified by a unique isomorphism compatible with the identifications of their
 restrictions with `F` (Stacks 0GE3). -/
-theorem existsUnique_iso_of_restriction_iso [IsLocallyNoetherian S]
+theorem existsUnique_iso_of_restriction_iso [AlgebraicGeometry.IsLocallyNoetherian S]
     {F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     {F₁ F₂ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (h₁ : Space.IsAlgebraicSpaceULift.{u + 1} B S hS F₁)
@@ -551,8 +555,9 @@ theorem existsUnique_iso_of_restriction_iso [IsLocallyNoetherian S]
 end AlgebraicGeometry.LocallyNoetherianOver
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w} {F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type w}
   (e : (LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ F' ≅ F)
 
@@ -614,7 +619,7 @@ instance : (elementsComparison e).Full :=
 
 /-- **The comparison reaches every object over a locally Noetherian scheme.** -/
 theorem elementsComparison_surjective (y' : F'.Elementsᵒᵖ)
-    (hy' : IsLocallyNoetherian ((bigElementsToOver F').obj y').left) :
+    (hy' : AlgebraicGeometry.IsLocallyNoetherian ((bigElementsToOver F').obj y').left) :
     ∃ y : F.Elementsᵒᵖ, (elementsComparison e).obj y = y' := by
   obtain ⟨@⟨⟨T⟩, s⟩⟩ := y'
   refine ⟨op (F.elementsMk (op ⟨T, hy'⟩) (e.hom.app (op ⟨T, hy'⟩) s)), ?_⟩
@@ -625,8 +630,8 @@ theorem elementsComparison_surjective (y' : F'.Elementsᵒᵖ)
 include e in
 open Deformation Deformation.Artin in
 /-- **Axiom `[5]` passes from the locally Noetherian site to the big fppf site.** -/
-theorem openVersality_of_hasOpenVersality [IsLocallyNoetherian S] (h : HasOpenVersality B S hS F) :
-    ∀ (U : Over S), LocallyOfFiniteType U.hom →
+theorem openVersality_of_hasOpenVersality [AlgebraicGeometry.IsLocallyNoetherian S] (h : HasOpenVersality B S hS F) :
+    ∀ (U : Over S), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (x : F'.Elementsᵒᵖ) (hx : (bigElementsToOver F').obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ → IsVersalAt U (bigElementsToOver F') u₀ x hx →
         ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧ ∀ (u : U.left), u ∈ V.carrier → IsFiniteTypePoint u →
@@ -640,26 +645,26 @@ open Deformation Deformation.Artin in
 theorem finiteDimensional_tangentSpaceArtinian_bigElementsToOver
     (h : HasFiniteDimensionalTangentSpaces B S hS F)
     (Λ k : Type u) [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) (hiΛ : IsOpenImmersion iΛ) (x₀ : F'.Elementsᵒᵖ)
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) (hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ) (x₀ : F'.Elementsᵒᵖ)
     (hx₀ : (bigElementsToOver F').obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hD : letI := (predeformationCategory iΛ (bigElementsToOver F') x₀ hx₀).category
       IsDeformationCategory (predeformationCategory iΛ (bigElementsToOver F') x₀ hx₀).projection) :
     letI := (predeformationCategory iΛ (bigElementsToOver F') x₀ hx₀).category
     letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor
         (predeformationCategory iΛ (bigElementsToOver F') x₀ hx₀).projection).p) :=
       ⟨hD.predeformation⟩
-    letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
+    letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (Deformation.isomorphismClasses
         (BasedCategory.ofFunctor
           (predeformationCategory iΛ (bigElementsToOver F') x₀ hx₀).projection)
           hD.predeformation.cofibered))) := ⟨tangentConditionS2 hD⟩
-    FiniteDimensional k (tangentSpaceArtinian Λ k (isomorphismClasses
+    FiniteDimensional k (tangentSpaceArtinian Λ k (Deformation.isomorphismClasses
       (BasedCategory.ofFunctor
         (predeformationCategory iΛ (bigElementsToOver F') x₀ hx₀).projection)
         hD.predeformation.cofibered)) := by
-  have hN : IsLocallyNoetherian ((bigElementsToOver F').obj x₀).left := by
+  have hN : AlgebraicGeometry.IsLocallyNoetherian ((bigElementsToOver F').obj x₀).left := by
     rw [hx₀]
-    change IsLocallyNoetherian (Spec (.of k))
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k))
     infer_instance
   obtain ⟨y, rfl⟩ := elementsComparison_surjective e x₀ hN
   exact finiteDimensional_tangentSpaceArtinian_of_comp iΛ (bigElementsToOver F')
@@ -688,8 +693,9 @@ theorem exists_eq_of_hasEffectiveFormalObjects (h : HasEffectiveFormalObjects B 
 end AlgebraicGeometry.LocallyNoetherianOver
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Artin's axioms `[-1]`, `[0]`, `[1]`, `[2]`, `[3]`, `[4]`, `[5]`** of Section 07XZ for a
 set-valued functor on the locally Noetherian étale site `(Noetherian/S)_étale`, in the form
@@ -698,10 +704,10 @@ structure SatisfiesArtinAxioms (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Typ
   /-- Axiom `[-1]`: the cardinalities of the values of `F` on the spectra of fields of finite
   type over `S` are bounded by the size of a single object of the big fppf site. -/
   sizeBounded : ∃ T : BigFppfOver B S hS, ∀ (U : LocallyNoetherianOver B S hS) (K : Type u)
-    [Field K], Nonempty ((LocallyNoetherianOver.toScheme B S hS).obj U ≅ Spec (.of K)) →
-      LocallyOfFiniteType (B.inclusion.map U.obj.hom) →
+    [Field K], Nonempty ((LocallyNoetherianOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of K)) →
+      AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.obj.hom) →
       Cardinal.lift.{u} (Cardinal.mk (F.obj (op U))) ≤
-        Cardinal.lift.{w} ((BigFppfOver.toScheme B S hS).obj T).size
+        Cardinal.lift.{w} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T))
   /-- Axiom `[0]`: `F` satisfies the sheaf condition for the étale coverings. -/
   isSheaf : ∀ E : Covering (LocallyNoetherianOver B S hS), IsEtaleCovering B S hS E →
     E.2.presieve₀.IsSheafFor F
@@ -720,10 +726,11 @@ structure SatisfiesArtinAxioms (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.LocallyNoetherianOver
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type u}
   (e : (LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ G ≅ F)
 
@@ -779,7 +786,7 @@ instance : (elementsToFibredCategory e).Full :=
 
 /-- **The comparison reaches every object over a locally Noetherian scheme.** -/
 theorem elementsToFibredCategory_surjective (y' : (Stack.fibredCategory B S hS G).val.obj)
-    (hy' : IsLocallyNoetherian
+    (hy' : AlgebraicGeometry.IsLocallyNoetherian
       (((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj y').left) :
     ∃ y : F.Elementsᵒᵖ, (elementsToFibredCategory e).obj y = y' := by
   obtain ⟨T, ⟨s⟩⟩ := y'
@@ -793,7 +800,7 @@ include e in
 fibred in groupoids of `G` is effective. -/
 theorem isEffective_fibredCategory_of_hasEffectiveFormalObjects
     (h : HasEffectiveFormalObjects B S hS F)
-    (ξ : FormalObject B S hS (Stack.fibredCategory B S hS G).val.p) :
+    (ξ : Artin.FormalObject B S hS (Stack.fibredCategory B S hS G).val.p) :
     FormalObject.IsEffective B S hS (Stack.fibredCategory B S hS G).val.p
       (Stack.fibredCategory B S hS G).property ξ := by
   let p := (Stack.fibredCategory B S hS G).val.p
@@ -850,10 +857,11 @@ theorem isEffective_fibredCategory_of_hasEffectiveFormalObjects
 end AlgebraicGeometry.LocallyNoetherianOver
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type (max u w)}
   (e : (LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ G ⋙ uliftFunctor.{w} ≅ F)
 
@@ -912,7 +920,7 @@ instance : (elementsToFibredCategoryULift e).Full :=
 
 /-- **The comparison reaches every object over a locally Noetherian scheme.** -/
 theorem elementsToFibredCategoryULift_surjective (y' : (Stack.fibredCategory B S hS G).val.obj)
-    (hy' : IsLocallyNoetherian
+    (hy' : AlgebraicGeometry.IsLocallyNoetherian
       (((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj y').left) :
     ∃ y : F.Elementsᵒᵖ, (elementsToFibredCategoryULift e).obj y = y' := by
   obtain ⟨T, ⟨s⟩⟩ := y'
@@ -952,9 +960,9 @@ theorem satisfiesRSFunctor_of_satisfiesRS_uliftFunctor (h : SatisfiesRS B S hS F
 
 include e in
 /-- **Axiom `[5]` for `𝒮_G` from axiom `[5]` for `F`.** -/
-theorem openVersality_fibredCategory_of_hasOpenVersality [IsLocallyNoetherian S]
+theorem openVersality_fibredCategory_of_hasOpenVersality [AlgebraicGeometry.IsLocallyNoetherian S]
     (h : HasOpenVersality B S hS F) :
-    ∀ (U : Over S), LocallyOfFiniteType U.hom →
+    ∀ (U : Over S), AlgebraicGeometry.LocallyOfFiniteType U.hom →
       ∀ (x : (Stack.fibredCategory B S hS G).val.obj)
         (hx : ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj x = U)
         (u₀ : U.left), IsFiniteTypePoint u₀ →
@@ -969,10 +977,10 @@ include e in
 theorem finiteDimensional_tangentSpaceArtinian_fibredCategory
     (h : HasFiniteDimensionalTangentSpaces B S hS F)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-    (iΛ : Spec (.of Λ) ⟶ S) [hiΛ : IsOpenImmersion iΛ]
+    (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) [hiΛ : AlgebraicGeometry.IsOpenImmersion iΛ]
     (x₀ : (Stack.fibredCategory B S hS G).val.obj)
     (hx₀ : ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
     (hD : letI := (predeformationCategory iΛ ((Stack.fibredCategory B S hS G).val.p ⋙
         Over.post B.inclusion) x₀ hx₀).category
       IsDeformationCategory (predeformationCategory iΛ ((Stack.fibredCategory B S hS G).val.p ⋙
@@ -982,18 +990,18 @@ theorem finiteDimensional_tangentSpaceArtinian_fibredCategory
     letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor
         (predeformationCategory iΛ ((Stack.fibredCategory B S hS G).val.p ⋙
           Over.post B.inclusion) x₀ hx₀).projection).p) := ⟨hD.predeformation⟩
-    letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
+    letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (Deformation.isomorphismClasses
         (BasedCategory.ofFunctor (predeformationCategory iΛ
           ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion) x₀ hx₀).projection)
         hD.predeformation.cofibered))) := ⟨tangentConditionS2 hD⟩
-    FiniteDimensional k (tangentSpaceArtinian Λ k (isomorphismClasses
+    FiniteDimensional k (tangentSpaceArtinian Λ k (Deformation.isomorphismClasses
       (BasedCategory.ofFunctor (predeformationCategory iΛ
         ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion) x₀ hx₀).projection)
       hD.predeformation.cofibered)) := by
-  have hN : IsLocallyNoetherian
+  have hN : AlgebraicGeometry.IsLocallyNoetherian
       (((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj x₀).left := by
     rw [hx₀]
-    change IsLocallyNoetherian (Spec (.of k))
+    change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of k))
     infer_instance
   obtain ⟨y, rfl⟩ := elementsToFibredCategoryULift_surjective e x₀ hN
   exact finiteDimensional_tangentSpaceArtinian_of_comp (k := k) iΛ
@@ -1004,14 +1012,15 @@ theorem finiteDimensional_tangentSpaceArtinian_fibredCategory
 end AlgebraicGeometry.LocallyNoetherianOver
 
 namespace AlgebraicGeometry.LocallyNoetherianOver
+open scoped _root_.AlgebraicGeometry
 
-open Deformation Deformation.Artin ExtendingFunctors CategoryTheory.Presheaf
+open Deformation Deformation.Artin ExtendingFunctors CategoryTheory.Presheaf _root_.CategoryTheory.Presheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Lifting the values of a limit preserving functor to a larger universe keeps it limit
 preserving. -/
-theorem limitPreserving_comp_uliftFunctor {C : Type*} [Category C] {toScheme : C ⥤ Scheme.{u}}
+theorem limitPreserving_comp_uliftFunctor {C : Type*} [Category C] {toScheme : C ⥤ AlgebraicGeometry.Scheme.{u}}
     {P : Cᵒᵖ ⥤ Type u} (h : LimitPreserving.{u, u, u, u} toScheme P) :
     LimitPreserving.{u, max u w, u, u} toScheme (P ⋙ uliftFunctor.{w}) := by
   intro I _ _ D c hc haff hpt
@@ -1019,7 +1028,7 @@ theorem limitPreserving_comp_uliftFunctor {C : Type*} [Category C] {toScheme : C
   exact ⟨isColimitOfPreserves uliftFunctor.{w} h'⟩
 
 /-- A functor isomorphic to a limit preserving functor is limit preserving. -/
-theorem limitPreserving_of_iso {C : Type*} [Category C] {toScheme : C ⥤ Scheme.{u}}
+theorem limitPreserving_of_iso {C : Type*} [Category C] {toScheme : C ⥤ AlgebraicGeometry.Scheme.{u}}
     {P Q : Cᵒᵖ ⥤ Type w} (e : P ≅ Q) (h : LimitPreserving.{u, w, u, u} toScheme P) :
     LimitPreserving.{u, w, u, u} toScheme Q := by
   intro I _ _ D c hc haff hpt
@@ -1039,7 +1048,7 @@ The extension is the one of Stacks 0GE3, its diagonal is representable by Stacks
 axioms `[-1]`, `[2]`, `[3]`, `[4]`, `[5]` pass to it because they only involve locally Noetherian
 test objects, and Stacks 07Y1 shows it is an algebraic space. -/
 @[stacks 0GE7]
-theorem existsUnique_isAlgebraicSpace_restriction_iso [IsLocallyNoetherian S]
+theorem existsUnique_isAlgebraicSpace_restriction_iso [AlgebraicGeometry.IsLocallyNoetherian S]
     (F : (LocallyNoetherianOver B S hS)ᵒᵖ ⥤ Type u)
     (hdiag : (yoneda (C := LocallyNoetherianOver B S hS)).relativelyRepresentable (diag F))
     (hax : SatisfiesArtinAxioms B S hS F)
@@ -1118,14 +1127,14 @@ theorem existsUnique_isAlgebraicSpace_restriction_iso [IsLocallyNoetherian S]
     obtain ⟨X, snd, h⟩ := h T (ULift.up a) (ULift.up b)
     exact ⟨X, snd, (representsEqualizer_comp_uliftFunctor_iff snd a b).1 h⟩
   have hsize : ∃ T₀ : BigFppfOver B S hS, ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k],
-      Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ Spec (.of k)) →
-      LocallyOfFiniteType (B.inclusion.map U.hom) →
-      Cardinal.mk (G.obj (op U)) ≤ ((BigFppfOver.toScheme B S hS).obj T₀).size := by
+      Nonempty ((BigFppfOver.toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of k)) →
+      AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) →
+      Cardinal.mk (G.obj (op U)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T₀)) := by
     obtain ⟨T₀, hT₀⟩ := hax.sizeBounded
     refine ⟨T₀, fun U k _ hU hlft => ?_⟩
     obtain ⟨φ⟩ := hU
-    have hN : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-      isLocallyNoetherian_of_isOpenImmersion φ.hom
+    have hN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+      AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion φ.hom
     let U₀ : LocallyNoetherianOver B S hS := ⟨U, hN⟩
     have h := hT₀ U₀ k ⟨φ⟩ hlft
     simp only [Cardinal.lift_id] at h
@@ -1137,12 +1146,12 @@ theorem existsUnique_isAlgebraicSpace_restriction_iso [IsLocallyNoetherian S]
   have hlim : LimitPreserving.{u, u, u, u, u + 1, u} (BigFppfOver.toScheme B S hS) G :=
     limitPreserving_of_comp_uliftFunctor (limitPreserving_of_iso eG.symm hl')
   have htangent := fun {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
-      (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
+      (iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S) [AlgebraicGeometry.IsOpenImmersion iΛ]
       (x₀ : (Stack.fibredCategory B S hS G).val.obj)
       (hx₀ : ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj x₀ =
-        Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-      (_ : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
-      (_ : QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) =>
+        Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      (_ : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ))
+      (_ : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)) =>
     finiteDimensional_tangentSpaceArtinian_fibredCategory.{u, u} e₀
       hax.finiteDimensionalTangentSpaces iΛ x₀ hx₀
   refine ⟨G, Deformation.Artin.isAlgebraicSpace_of_artinAxioms hdiagG hsize hF hlim
@@ -1151,3 +1160,4 @@ theorem existsUnique_isAlgebraicSpace_restriction_iso [IsLocallyNoetherian S]
     (openVersality_fibredCategory_of_hasOpenVersality.{u, u} e₀ hax.openVersality) hG, hlim, ⟨e⟩⟩
 
 end AlgebraicGeometry.LocallyNoetherianOver
+end Stacks

@@ -20,21 +20,23 @@ are exactly the multiples of that generator by meromorphic functions.
   `𝒪_F` has a free generator over every chart, compatibly with restriction.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The ring of meromorphic functions over an étale chart, read through the ring sheaf of the
@@ -191,22 +193,22 @@ theorem PrimeDivisor.bijective_genericStalkTmul
 /-! ### The hypotheses of Stacks 0EN6 on `Spec(𝒪_{U, u})` -/
 
 variable (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 include hInt in
 /-- `𝒪_{U, u}` is reduced, being a local ring of a scheme étale over a reduced algebraic
 space. -/
 theorem PrimeDivisor.isReduced_genericStalkRing :
     _root_.IsReduced ↥(Z.genericStalkRing B S hS hX hdec) :=
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme) :=
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme) :=
     Z.isReduced_chart B S hS hX hInt (Z.genericChart B S hS hX hdec)
-  isReduced_stalk_of_isReduced _ _
+  AlgebraicGeometry.isReduced_stalk_of_isReduced _ _
 
 include hN in
 /-- `𝒪_{U, u}` is Noetherian, being a local ring of a locally Noetherian scheme. -/
 theorem PrimeDivisor.isNoetherianRing_genericStalkRing :
     IsNoetherianRing ↥(Z.genericStalkRing B S hS hX hdec) :=
-  have : IsLocallyNoetherian
+  have : AlgebraicGeometry.IsLocallyNoetherian
       ((BigFppfOver.toScheme B S hS).obj (Z.genericChart B S hS hX hdec).scheme) :=
     Z.isLocallyNoetherian_chart B S hS hX hN (Z.genericChart B S hS hX hdec)
   inferInstance
@@ -215,21 +217,21 @@ include hInt in
 /-- `Spec(𝒪_{U, u})` is reduced, étale-locally on the algebraic space it represents. -/
 theorem PrimeDivisor.hasEtaleLocalProperty_isReduced_genericStalkSpace :
     HasEtaleLocalProperty B S hS (Z.genericStalkSpace B S hS hX hdec).obj
-      (fun T : Scheme.{u} ↦ IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T) :=
   have := Z.isReduced_genericStalkRing B S hS hX hdec hInt
   hasEtaleLocalProperty_of_representable B S hS _ _ (Z.genericStalkSpec B S hS hX hdec)
-    (Iso.refl _) (inferInstanceAs (IsReduced (Spec (Z.genericStalkRing B S hS hX hdec))))
+    (Iso.refl _) (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (Z.genericStalkRing B S hS hX hdec))))
 
 include hN in
 /-- `Spec(𝒪_{U, u})` is locally Noetherian, étale-locally on the algebraic space it
 represents. -/
 theorem PrimeDivisor.hasEtaleLocalProperty_isLocallyNoetherian_genericStalkSpace :
     HasEtaleLocalProperty B S hS (Z.genericStalkSpace B S hS hX hdec).obj
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) :=
   have := Z.isNoetherianRing_genericStalkRing B S hS hX hdec hN
   hasEtaleLocalProperty_of_representable B S hS _ _ (Z.genericStalkSpec B S hS hX hdec)
     (Iso.refl _)
-    (inferInstanceAs (IsLocallyNoetherian (Spec (Z.genericStalkRing B S hS hX hdec))))
+    (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (Z.genericStalkRing B S hS hX hdec))))
 
 include hInt in
 /-- **Hypothesis (a) of Stacks 0EN6 on `Spec(𝒪_{U, u})`.** Every weakly associated point of
@@ -253,9 +255,9 @@ theorem PrimeDivisor.hasLocallyFiniteIrreducibleComponents_genericStalkSpace :
 
 /-- The chart `Spec(𝒪_{U, u})` is affine. -/
 theorem PrimeDivisor.isAffine_genericStalkChart :
-    IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj
+    AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS (Z.genericStalkSpace B S hS hX hdec).obj
       (Z.genericStalkChart B S hS hX hdec)) :=
-  inferInstanceAs (IsAffine (Spec (Z.genericStalkRing B S hS hX hdec)))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (Z.genericStalkRing B S hS hX hdec)))
 
 /-- **The coefficient `s / s_ξ` over the chart `Spec(𝒪_{U, u})`.** The pullback of a
 meromorphic section `t` of `ℒ` to `Spec(𝒪_{U, u})` is `a · s_ξ` for exactly one meromorphic
@@ -367,9 +369,9 @@ theorem PrimeDivisor.isFractionRing_genericStalkMeromorphic :
 
 /-- The comparison of the global sections of a spectrum with the ring carries nonzerodivisors
 to nonzerodivisors, being a ring isomorphism. -/
-private theorem mem_nonZeroDivisors_ΓSpecIso_hom {R : CommRingCat.{u}} {y : ↥Γ(Spec R, ⊤)}
-    (hy : y ∈ (↥Γ(Spec R, ⊤))⁰) : (Scheme.ΓSpecIso R).hom.hom y ∈ (↥R)⁰ := by
-  rw [← MulEquivClass.map_nonZeroDivisors (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv]
+private theorem mem_nonZeroDivisors_ΓSpecIso_hom {R : CommRingCat.{u}} {y : ↥Γ(AlgebraicGeometry.Spec R, ⊤)}
+    (hy : y ∈ (↥Γ(AlgebraicGeometry.Spec R, ⊤))⁰) : (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom y ∈ (↥R)⁰ := by
+  rw [← MulEquivClass.map_nonZeroDivisors (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv]
   exact Submonoid.mem_map_of_mem _ hy
 
 /-- The regular functions on the chart `Spec(𝒪_{U, u})` map to the henselian local ring at the
@@ -381,7 +383,7 @@ def PrimeDivisor.genericStalkSectionsToHenselian :
       ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
   (stalkToHenselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
       (Z.genericChart B S hS hX hdec)).comp
-    (Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (Z.genericStalkRing B S hS hX hdec)).hom.hom
 
 /-- The map from the regular functions on `Spec(𝒪_{U, u})` into the henselian local ring at the
 generic point of the prime divisor carries nonzerodivisors to nonzerodivisors: it is the
@@ -546,3 +548,4 @@ theorem PrimeDivisor.isUnit_genericStalkCoefficient
 end AlgebraicGeometry.Space
 
 end
+end Stacks

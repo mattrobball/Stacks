@@ -73,15 +73,17 @@ itself to be continuous, which the sheafification in clause (1) says it is not.
 * [Stacks Project, Tag 00XX](https://stacks.math.columbia.edu/tag/00XX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsAffine X] [IsAffine Z]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z]
 
 /-- Cocontinuity of the left adjoint `v` of Stacks 09BK, as an instance. -/
 instance isCocontinuous_appProetaleLift :
@@ -124,8 +126,8 @@ of Stacks 09BK: restriction along `v` followed by sheafification. -/
 public noncomputable abbrev appProetaleInverseImage :
     Sheaf (AppSmallProetale.topology X) (Type (u + 1)) ⥤
       Sheaf (AppSmallProetale.topology Z) (Type (u + 1)) :=
-  (appProetaleLift i).sheafPullbackCocontinuous (Type (u + 1))
-    (AppSmallProetale.topology Z) (AppSmallProetale.topology X)
+  (CategoryTheory.Functor.sheafPullbackCocontinuous (appProetaleLift i) (Type (u + 1))
+    (AppSmallProetale.topology Z) (AppSmallProetale.topology X))
 
 /-- **Stacks 09BL (1), the formula.** The inverse image of the morphism of topoi induced by `v`
 is the sheafification of the presheaf `V ↦ F(v(V))` on `Z_app`: it is restriction along `v.op`
@@ -147,8 +149,8 @@ by `v`. -/
 to the direct image of the morphism of topoi induced by the cocontinuous functor v of Tag 09BK"]
 public noncomputable def appProetaleInverseImageAdjunction :
     appProetaleInverseImage i ⊣ appProetalePushforward i :=
-  (appProetaleLift i).sheafAdjunctionPullbackCocontinuous (Type (u + 1))
-    (AppSmallProetale.topology Z) (AppSmallProetale.topology X)
+  (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (appProetaleLift i) (Type (u + 1))
+    (AppSmallProetale.topology Z) (AppSmallProetale.topology X))
 
 /-- **The direct image is restriction along base change.** For a sheaf `F` on `Z_app` and an
 object `U` of `X_app` we have `(i_*F)(U) = F(u(U))`, where `u` is base change along `i`: the
@@ -159,7 +161,7 @@ public noncomputable def appProetalePushforwardIsoRestriction :
       (appProetaleBaseChange i).sheafPushforwardContinuous (Type (u + 1))
         (AppSmallProetale.topology X) (AppSmallProetale.topology Z) :=
   Functor.fullyFaithfulCancelRight (sheafToPresheaf (AppSmallProetale.topology X) (Type (u + 1)))
-    (Functor.sheafPushforwardCocontinuousIsoRestriction (A := Type (u + 1))
+    (CategoryTheory.Functor.sheafPushforwardCocontinuousIsoRestriction (A := Type (u + 1))
         (J := AppSmallProetale.topology Z) (K := AppSmallProetale.topology X)
         (adj := appProetaleLiftAdjunction i) ≪≫
       ((appProetaleBaseChange i).sheafPushforwardContinuousCompSheafToPresheafIso
@@ -175,7 +177,7 @@ is the identity because `v` is fully faithful. -/
 induced by the fully faithful cocontinuous functor v of Tag 09BK"]
 public noncomputable def appProetalePushforwardFullyFaithful :
     (appProetalePushforward i).FullyFaithful := by
-  have hff := Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint (Type (u + 1))
+  have hff := CategoryTheory.Functor.fullyFaithfulSheafPushforwardContinuousOfAdjoint (Type (u + 1))
     (appProetaleBaseChange i) (appProetaleLiftAdjunction i)
     (AppSmallProetale.topology X) (AppSmallProetale.topology Z)
   have := hff.full
@@ -200,3 +202,4 @@ public theorem appProetale_isIso_counit :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

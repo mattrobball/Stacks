@@ -47,13 +47,15 @@ whenever the cohomology of `B` lies in `P`. This file determines its essential i
   limit does not depend on the defining triangle.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategoryB
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated DerivedCategoryB
 
 universe w v u wC vC uC wD vD uD
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 
@@ -72,13 +74,13 @@ theorem isIso_homologyFunctor_map_comp_π_of_isLimit (G : ℕᵒᵖ ⥤ DerivedC
     (hT' : Triangle.mk p' (Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) n -
       Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) (n + 1) ≫ G.map (homOfLE (Nat.le_succ n)).op) δ' ∈
         distTriang _)
-    (q : ℤ) (τ : (Functor.const ℕᵒᵖ).obj ((homologyFunctor A q).obj L) ⟶
-      G ⋙ homologyFunctor A q)
-    (hτ : ∀ n : ℕ, τ.app ⟨n⟩ = (homologyFunctor A q).map (p' ≫ Pi.π _ n))
+    (q : ℤ) (τ : (Functor.const ℕᵒᵖ).obj ((_root_.DerivedCategory.homologyFunctor A q).obj L) ⟶
+      G ⋙ _root_.DerivedCategory.homologyFunctor A q)
+    (hτ : ∀ n : ℕ, τ.app ⟨n⟩ = (_root_.DerivedCategory.homologyFunctor A q).map (p' ≫ Pi.π _ n))
     (hlim : IsLimit (Cone.mk _ τ)) (N : ℕ)
     (htrans : ∀ n : ℕ, N ≤ n →
-      IsIso ((homologyFunctor A q).map (G.map (homOfLE (Nat.le_succ n)).op))) :
-    IsIso ((homologyFunctor A q).map (p ≫ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) N)) := by
+      IsIso ((_root_.DerivedCategory.homologyFunctor A q).map (G.map (homOfLE (Nat.le_succ n)).op))) :
+    IsIso ((_root_.DerivedCategory.homologyFunctor A q).map (p ≫ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) N)) := by
   obtain ⟨a, ha₁, ha₃⟩ := complete_distinguished_triangle_morphism₁ _ _ hT hT' (𝟙 _) (𝟙 _)
     (by simp)
   let φ : Triangle.mk p _ δ ⟶ Triangle.mk p' _ δ' :=
@@ -90,11 +92,11 @@ theorem isIso_homologyFunctor_map_comp_π_of_isLimit (G : ℕᵒᵖ ⥤ DerivedC
       comm₃ := ha₃ }
   have : IsIso a := isIso₁_of_isIso₂₃ φ hT hT' (by dsimp [φ]; infer_instance)
     (by dsimp [φ]; infer_instance)
-  have hc : (G ⋙ homologyFunctor A q).IsEventuallyConstantTo (Opposite.op N) := fun i f ↦ by
-    convert isIso_map_to_of_successive_isIso (G ⋙ homologyFunctor A q) N htrans i.unop
+  have hc : (G ⋙ _root_.DerivedCategory.homologyFunctor A q).IsEventuallyConstantTo (Opposite.op N) := fun i f ↦ by
+    convert isIso_map_to_of_successive_isIso (G ⋙ _root_.DerivedCategory.homologyFunctor A q) N htrans i.unop
       (leOfHom f.unop) using 1
     exact congrArg _ (Subsingleton.elim _ _)
-  have : IsIso ((homologyFunctor A q).map (p' ≫ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) N)) := by
+  have : IsIso ((_root_.DerivedCategory.homologyFunctor A q).map (p' ≫ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) N)) := by
     rw [← hτ]
     exact hc.isIso_π_of_isLimit hlim
   rw [show p = a ≫ p' by simpa using ha₁, Category.assoc, Functor.map_comp]
@@ -103,6 +105,7 @@ theorem isIso_homologyFunctor_map_comp_π_of_isLimit (G : ℕᵒᵖ ⥤ DerivedC
 end DerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type uC} [Category.{vC} C] [Abelian C] [HasDerivedCategory.{wC} C]
   {D : Type uD} [Category.{vD} D] [Abelian D] [HasDerivedCategory.{wD} D]
@@ -134,8 +137,8 @@ theorem bijective_mapDerivedCategory_map_of_exists_isKInjective
     (A K : DerivedCategory C) (hK : derivedCategoryB P K) :
     Function.Bijective (F.mapDerivedCategory.map : (A ⟶ K) → _) := by
   obtain ⟨I, e, hI, hFI⟩ := exists_iso_of_derivedCategoryB hres K hK
-  exact F.mapDerivedCategory.bijective_map_of_iso (Iso.refl A) e
-    (Stacks.KInjectiveTower.bijective_mapDerivedCategory_map_Q_of_isKInjective F A I)
+  exact (bijective_map_of_iso F.mapDerivedCategory (Iso.refl A) e
+    (Stacks.KInjectiveTower.bijective_mapDerivedCategory_map_Q_of_isKInjective F A I))
 
 omit [P.ContainsZero] in
 /-- **An object carried to one with cohomology in the image of `P` has cohomology in `P`.** -/
@@ -144,7 +147,7 @@ theorem derivedCategoryB_of_mapDerivedCategory_obj_iso {B : DerivedCategory C}
     (hK : derivedCategoryB (P.map F) K) : derivedCategoryB P B := fun q ↦ by
   obtain ⟨M, hM, ⟨eM⟩⟩ := hK q
   have e' : F.obj ((DerivedCategory.homologyFunctor C q).obj B) ≅ F.obj M :=
-    ((F.mapDerivedCategoryHomologyFunctorIso q).app B).symm ≪≫
+    (((mapDerivedCategoryHomologyFunctorIso F q)).app B).symm ≪≫
       (DerivedCategory.homologyFunctor D q).mapIso e ≪≫ eM.symm
   exact P.prop_of_iso (F.preimageIso e').symm hM
 
@@ -313,7 +316,7 @@ theorem mem_essImage_mapDerivedCategory_of_isGE
   have := mapDerivedCategory_preservesCountableCoproducts hC hD F
   obtain ⟨L, p, q, hT⟩ := distinguished_cocone_triangle (Limits.Sigma.desc fun n ↦
     Limits.Sigma.ι G.obj n - G.map (homOfLE (Nat.le_succ n)) ≫ Limits.Sigma.ι G.obj (n + 1))
-  have hL : IsHomotopyColimitWith G L (fun n ↦ Limits.Sigma.ι G.obj n ≫ p) :=
+  have hL : Pretriangulated.IsHomotopyColimitWith G L (fun n ↦ Limits.Sigma.ι G.obj n ≫ p) :=
     ⟨p, q, hT, fun _ ↦ rfl⟩
   obtain ⟨p', q', hT', -⟩ := hL.map F.mapDerivedCategory
   let g : ∐ (G ⋙ F.mapDerivedCategory).obj ⟶ K := Limits.Sigma.desc ℓ
@@ -344,7 +347,7 @@ theorem mem_essImage_mapDerivedCategory_of_isGE
       have : PreservesColimitsOfShape (Discrete ℕ) (DerivedCategory.Q ⋙ H) :=
         preservesColimitsOfShape_of_natIso (DerivedCategory.homologyFunctorFactors D r).symm
       exact preservesColimitsOfShape_discrete_of_essSurj_comp DerivedCategory.Q H ℕ
-    obtain ⟨eH, heH⟩ := exists_iso_colimit_of_isHomotopyColimit
+    obtain ⟨eH, heH⟩ := Pretriangulated.exists_iso_colimit_of_isHomotopyColimit
       (G ⋙ F.mapDerivedCategory) H p' q' hT'
     let m₀ : ℕ := (r - a).toNat
     have hℓiso (m : ℕ) (hm : m₀ ≤ m) : IsIso (H.map (ℓ m)) := by
@@ -470,9 +473,9 @@ theorem mem_essImage_mapDerivedCategory_of_exists_isKInjective
       (-(n : ℤ) ≤ q → IsIso ((DerivedCategory.homologyFunctor D q).map (τ n))) := by
     have hiso : -(n : ℤ) ≤ q → IsIso ((DerivedCategory.homologyFunctor D q).map (τ n)) :=
       fun hq ↦ by
-        have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-((n + 1 : ℕ) : ℤ)) q
+        have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-((n + 1 : ℕ) : ℤ)) q
           (by push_cast; omega) K
-        have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) q hq K
+        have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(n : ℤ)) q hq K
         have h := congrArg (DerivedCategory.homologyFunctor D q).map (hτ n)
         rw [Functor.map_comp] at h
         exact IsIso.of_isIso_fac_left h
@@ -506,8 +509,8 @@ theorem mem_essImage_mapDerivedCategory_of_exists_isKInjective
         (G.map (homOfLE (Nat.le_succ n)).op))) := by
     refine ⟨(F.epi_map_iff_epi _).1 ?_,
       fun hq ↦ (isIso_iff_of_reflects_iso _ F).1
-        ((F.isIso_homologyFunctor_map_mapDerivedCategory_map_iff _ q).1 ?_)⟩
-    · have hn := NatIso.naturality_1 (F.mapDerivedCategoryHomologyIso q)
+        (((isIso_homologyFunctor_map_mapDerivedCategory_map_iff F _ q)).1 ?_)⟩
+    · have hn := NatIso.naturality_1 ((mapDerivedCategoryHomologyIso F q))
         (G.map (homOfLE (Nat.le_succ n)).op)
       have : Epi ((F.mapDerivedCategory ⋙ DerivedCategory.homologyFunctor D q).map
           (G.map (homOfLE (Nat.le_succ n)).op)) := by
@@ -531,12 +534,12 @@ theorem mem_essImage_mapDerivedCategory_of_exists_isKInjective
   have hℓ (n : ℕ) :
       ℓ (n + 1) ≫ F.mapDerivedCategory.map (G.map (homOfLE (Nat.le_succ n)).op) = ℓ n :=
     (congrArg (ℓ (n + 1) ≫ ·) (hβG n)).trans (hℓB n)
-  obtain ⟨L, p, δ, hT⟩ := exists_isDerivedLimit G
+  obtain ⟨L, p, δ, hT⟩ := Pretriangulated.exists_isDerivedLimit G
   have : PreservesLimit (Discrete.functor fun n : ℕ ↦ G.obj ⟨n⟩) F.mapDerivedCategory := by
     have hres' (n : ℕ) := exists_iso_of_derivedCategoryB hres (B n) (hBP n)
     choose I e' hI hFI using hres'
     have hi : IsIso (piComparison F.mapDerivedCategory fun n ↦ G.obj ⟨n⟩) :=
-      isIso_piComparison_of_iso F.mapDerivedCategory
+      Limits.isIso_piComparison_of_iso F.mapDerivedCategory
         e'
         (isIso_piComparison_mapDerivedCategory_Q_of_isKInjective F I hI hFI)
     exact PreservesProduct.of_iso_comparison _ _
@@ -563,14 +566,14 @@ theorem mem_essImage_mapDerivedCategory_of_exists_isKInjective
     have h₁ : IsIso ((DerivedCategory.homologyFunctor D r).map
         (c ≫ F.mapDerivedCategory.map (p ≫ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) N))) := by
       rw [hkey]
-      have := DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) r (by omega) K
+      have := Root.DerivedCategory.isIso_homologyMap_truncGEπ_app (-(N : ℤ)) r (by omega) K
       change IsIso ((DerivedCategory.homologyFunctor D r).map
         ((DerivedCategory.TStructure.t.truncGEπ _).app K ≫ (e N).inv))
       rw [Functor.map_comp]
       infer_instance
     have h₂ : IsIso ((DerivedCategory.homologyFunctor D r).map
         (F.mapDerivedCategory.map (p ≫ Pi.π (fun n : ℕ ↦ G.obj ⟨n⟩) N))) :=
-      (F.isIso_homologyFunctor_map_mapDerivedCategory_map_iff _ r).2
+      ((isIso_homologyFunctor_map_mapDerivedCategory_map_iff F _ r)).2
         ((isIso_iff_of_reflects_iso _ F).2
           (hlim G hBP (fun n q ↦ (hGH n q).1) L p δ hT r N fun n hn ↦
             (hGH n r).2 (by omega)))
@@ -584,3 +587,4 @@ end Unbounded
 end CategoryTheory.Functor
 
 end
+end Stacks

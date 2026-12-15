@@ -71,14 +71,14 @@ variable {Y : Scheme.{u}}
 /-- The fibre rank of a module vanishes at the points of an open subscheme to which it restricts
 to zero. -/
 theorem fiberRank_eq_zero_of_isZero_restrictModules (F : Y.Modules) (U : Y.Opens)
-    (hF : IsZero ((RingedSpace.restrictModules Y.toRingedSpace U).obj F)) {x : Y} (hx : x ∈ U) :
-    Scheme.Modules.fiberRank F x = 0 := by
+    (hF : IsZero ((AlgebraicGeometry.RingedSpace.restrictModules Y.toRingedSpace U).obj F)) {x : Y} (hx : x ∈ U) :
+    AlgebraicGeometry.Scheme.Modules.fiberRank F x = 0 := by
   have h0 : IsZero ((Scheme.Modules.restrictFunctor U.ι).obj F) :=
     hF.of_iso ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict Y U).app
       F).symm
   exact (Stacks.FiniteLocallyFree.Reduced.fiberRank_restrict U.ι F ⟨x, hx⟩).symm.trans
-    (Scheme.Modules.fiberRank_eq_zero_of_subsingleton_stalk _ _
-      (subsingleton_moduleStalk_of_isZero h0 _))
+    (AlgebraicGeometry.Scheme.Modules.fiberRank_eq_zero_of_subsingleton_stalk _ _
+      (AlgebraicGeometry.subsingleton_moduleStalk_of_isZero h0 _))
 
 variable {P : CochainComplex Y.Modules ℤ} (hP : IsLocallyBoundedFiniteLocallyFree P)
 
@@ -86,9 +86,9 @@ include hP in
 /-- The fibre ranks of the terms of a locally bounded complex of finite locally free modules are
 locally constant. -/
 theorem isLocallyConstant_fiberRank_X (n : ℤ) :
-    IsLocallyConstant (Scheme.Modules.fiberRank (P.X n)) := by
+    IsLocallyConstant (AlgebraicGeometry.Scheme.Modules.fiberRank (P.X n)) := by
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (P.X n) := hP.1 n
-  rw [show Scheme.Modules.fiberRank (P.X n) = moduleRank (P.X n) from
+  rw [show AlgebraicGeometry.Scheme.Modules.fiberRank (P.X n) = moduleRank (P.X n) from
     funext (fiberRank_eq_moduleRank (P.X n))]
   exact (moduleRank (P.X n)).isLocallyConstant
 
@@ -97,7 +97,7 @@ include hP in
 outside a finite range of degrees have fibre rank zero. -/
 theorem exists_fiberRank_X_eq_zero (x : Y) :
     ∃ U : Y.Opens, x ∈ U ∧ ∃ lo hi : ℤ, ∀ n : ℤ, (n < lo ∨ hi < n) → ∀ y ∈ U,
-      Scheme.Modules.fiberRank (P.X n) y = 0 := by
+      AlgebraicGeometry.Scheme.Modules.fiberRank (P.X n) y = 0 := by
   obtain ⟨U, hx, lo, hi, h⟩ := hP.2 x
   exact ⟨U, hx, lo, hi, fun n hn y hy ↦
     fiberRank_eq_zero_of_isZero_restrictModules _ U (h n hn) hy⟩
@@ -105,7 +105,7 @@ theorem exists_fiberRank_X_eq_zero (x : Y) :
 /-- **The rank function of a locally bounded complex at a point**: the finitely supported function
 `n ↦ rank_x(P^n)`, the fibre rank at `x` of the `n`-th term. -/
 def complexRank (x : Y) : ℤ →₀ ℕ :=
-  Finsupp.ofSupportFinite (fun n ↦ Scheme.Modules.fiberRank (P.X n) x) (by
+  Finsupp.ofSupportFinite (fun n ↦ AlgebraicGeometry.Scheme.Modules.fiberRank (P.X n) x) (by
     obtain ⟨U, hx, lo, hi, h⟩ := exists_fiberRank_X_eq_zero hP x
     refine (Set.finite_Icc lo hi).subset fun n hn ↦ ?_
     by_contra hn'
@@ -114,7 +114,7 @@ def complexRank (x : Y) : ℤ →₀ ℕ :=
 
 /-- The value of the rank function at a degree is the fibre rank of the term in that degree. -/
 theorem complexRank_apply (x : Y) (n : ℤ) :
-    complexRank hP x n = Scheme.Modules.fiberRank (P.X n) x :=
+    complexRank hP x n = AlgebraicGeometry.Scheme.Modules.fiberRank (P.X n) x :=
   rfl
 
 /-- **The rank locus `Y_ρ`** of a locally bounded complex: the open subscheme of the points at
@@ -126,7 +126,7 @@ def complexRankLocus (ρ : ℤ →₀ ℕ) : Y.Opens :=
     intro x hx
     obtain ⟨U, hxU, lo, hi, h⟩ := exists_fiberRank_X_eq_zero hP x
     refine ⟨(U : Set Y) ∩ ⋂ n ∈ Finset.Icc lo hi,
-      {y | Scheme.Modules.fiberRank (P.X n) y = Scheme.Modules.fiberRank (P.X n) x}, ?_, ?_, ?_⟩
+      {y | AlgebraicGeometry.Scheme.Modules.fiberRank (P.X n) y = AlgebraicGeometry.Scheme.Modules.fiberRank (P.X n) x}, ?_, ?_, ?_⟩
     · rintro y ⟨hyU, hy⟩
       refine Eq.trans (Finsupp.ext fun n ↦ ?_) hx
       rw [complexRank_apply, complexRank_apply]
@@ -164,7 +164,7 @@ theorem isFiniteLocallyFreeOfRank_complexRankLocus (ρ : ℤ →₀ ℕ) (n : �
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((pullbackComplex (complexRankLocus hP ρ).ι P).X n) (ρ n) := by
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (P.X n) := hP.1 n
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq (P.X n) _ (ρ n)
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq (P.X n) _ (ρ n)
     fun x hx ↦ by rw [← complexRank_apply hP x n, (mem_complexRankLocus hP).mp hx]
 
 end Rank

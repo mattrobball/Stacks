@@ -43,15 +43,17 @@ the relative dimension of Stacks 0DRL takes it as an argument.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Subtracting a natural number `d` from a dimension `δ ≠ -∞` of an algebraic space is the same
 as subtracting another natural number `d'` from `δ` and then adding the extended integer
@@ -140,3 +142,4 @@ theorem dimensionAtPoint_eq_dimensionAtPoint_add_relativeStackDimensionAt
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

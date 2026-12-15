@@ -75,13 +75,15 @@ structure on `K(Mod(A, d))`.
 * [Stacks Project, Tag 05Q8](https://stacks.math.columbia.edu/tag/05Q8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   (A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -138,8 +140,8 @@ private theorem quasiIsomorphisms_localization_properties :
     ((quasiIsomorphisms A).HasLeftCalculusOfFractions ∧
         (quasiIsomorphisms A).HasRightCalculusOfFractions ∧
         (quasiIsomorphisms A).IsCompatibleWithTriangulation) ∧
-      ((quasiIsomorphisms A).IsSaturated ↔ (acyclic.{u, v, w} A).IsSaturated) :=
-  ObjectProperty.hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff
+      ((CategoryTheory.MorphismProperty.IsSaturated (quasiIsomorphisms A)) ↔ (CategoryTheory.ObjectProperty.IsSaturated (acyclic.{u, v, w} A))) :=
+  CategoryTheory.ObjectProperty.hasCalculusOfFractions_isCompatibleWithTriangulation_and_isSaturated_iff
     (acyclic.{u, v, w} A) (quasiIsomorphisms A) (quasiIsomorphisms_iff_isoClosure A)
 
 /-- **Stacks Project, Tag 0FT4.** Axioms MS2 and MS3 for the quasi-isomorphisms of the homotopy
@@ -174,10 +176,11 @@ differential graded `A`-modules are a saturated multiplicative system: MS1, the 
 conditions MS2, the two cancellation conditions MS3 and the saturation axiom MS4. Saturation
 comes from that of the subcategory of acyclic objects, Stacks Project Tag 0FT3. -/
 @[stacks 0FT4 "Qis is a saturated multiplicative system"]
-theorem quasiIsomorphisms_isSaturated : (quasiIsomorphisms A).IsSaturated :=
+theorem quasiIsomorphisms_isSaturated : (CategoryTheory.MorphismProperty.IsSaturated (quasiIsomorphisms A)) :=
   (quasiIsomorphisms_localization_properties.{u, v, w} A).2.mpr
     (acyclic_isSaturated.{u, v, w} A)
 
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

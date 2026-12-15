@@ -42,8 +42,8 @@ by `exact`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 noncomputable section
@@ -55,7 +55,7 @@ variable {C : Type*} [Category C] {C' : Type*} [Category C'] {D : Type*} [Catego
 /-- For a functor `Rc`, if `ν = u₁ ≫ u₂ ≫ u₃ ≫ Rc.map sinv`, `sinv ≫ c₁ = 𝟙`,
 `u₃ ≫ Rc.map c₂ = w ≫ u₃'`, `u₃' ≫ fc = 𝟙` and `θ = u₂ ≫ w`, then
 `ν ≫ Rc.map (c₁ ≫ c₂) ≫ fc = u₁ ≫ θ`. -/
-theorem germChase (Rc : C' ⥤ C) {m a₁ a₂ a₃ : C} {b₁ b₂ b₃ : C'}
+theorem _root_.Stacks.StacksDraft.DerivedStalkSourceComparisonChase.germChase (Rc : C' ⥤ C) {m a₁ a₂ a₃ : C} {b₁ b₂ b₃ : C'}
     (u₁ : m ⟶ a₁) (u₂ : a₁ ⟶ a₂) (u₃ : a₂ ⟶ Rc.obj b₁) (sinv : b₁ ⟶ b₂) (c₁ : b₂ ⟶ b₁)
     (c₂ : b₁ ⟶ b₃) (fc : Rc.obj b₃ ⟶ a₃) (w : a₂ ⟶ a₃) (u₃' : a₃ ⟶ Rc.obj b₃)
     {ν : m ⟶ Rc.obj b₂} {θ : a₁ ⟶ a₃}
@@ -77,7 +77,7 @@ theorem germChase (Rc : C' ⥤ C) {m a₁ a₂ a₃ : C} {b₁ b₂ b₃ : C'}
 `E3 ≫ α = F.map fc ≫ cmpM ≫ qe`, `ν ≫ Rc.map μ ≫ fc = sfm ≫ qθ`,
 `F.map qθ ≫ cmpM = cmpA ≫ qx` and `Bst ≫ F.map sfm ≫ cmpA = G₁ ≫ G₂`, then
 `ψ ≫ LG.map r ≫ α = A ≫ G₁ ≫ G₂ ≫ qx ≫ qe`. -/
-theorem sourceComparisonChase (F : C ⥤ D) (Rc : C' ⥤ C) (LG : C' ⥤ D)
+theorem _root_.Stacks.StacksDraft.DerivedStalkSourceComparisonChase.sourceComparisonChase (F : C ⥤ D) (Rc : C' ⥤ C) (LG : C' ⥤ D)
     {O₀ N : D} {m a a₃ : C} {b₂ b₃ bX : C'} {Ω Ω' Ω'' Ω₃ : D}
     (A : O₀ ⟶ N) (Bst : N ⟶ F.obj m) (ν : m ⟶ Rc.obj b₂) (μ : b₂ ⟶ b₃) (ρ : b₃ ⟶ bX)
     (EX : F.obj (Rc.obj bX) ⟶ LG.obj bX) (E3 : F.obj (Rc.obj b₃) ⟶ LG.obj b₃)

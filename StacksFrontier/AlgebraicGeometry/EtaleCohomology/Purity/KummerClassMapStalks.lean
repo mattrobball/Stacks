@@ -51,18 +51,18 @@ variable {U : Scheme.{u}} (N : ℕ) [NeZero N]
 
 /-- A geometric point of `U_étale` has a point in the fibre over the terminal object. -/
 private theorem nonempty_fiber_opensToEtale_top (Φ : Point.{u} U.smallEtaleTopology) :
-    Nonempty (Φ.fiber.obj ((opensToEtale U).obj ⊤)) :=
-  ⟨(Φ.uniqueFiberObj _ (isTerminal_opensToEtale_top U)).default⟩
+    Nonempty (Φ.fiber.obj ((AlgebraicGeometry.opensToEtale U).obj ⊤)) :=
+  ⟨(Φ.uniqueFiberObj _ (AlgebraicGeometry.isTerminal_opensToEtale_top U)).default⟩
 
 /-- **Every point of `U_étale` lies over the neighbourhood `U ⊗_k k(ζ_N)`**, which carries a
 primitive `N`-th root of unity. -/
 theorem nonempty_fiber_cyclotomicBaseChange {k : Type u} [Field k] (f : U ⟶ Spec (.of k))
     [NeZero (N : k)] (Φ : Point.{u} U.smallEtaleTopology) :
-    Nonempty (Φ.fiber.obj (cyclotomicBaseChange f N ((opensToEtale U).obj ⊤))) := by
+    Nonempty (Φ.fiber.obj (cyclotomicBaseChange f N ((AlgebraicGeometry.opensToEtale U).obj ⊤))) := by
   obtain ⟨t0⟩ := nonempty_fiber_opensToEtale_top Φ
-  have hR : Sieve.ofArrows (fun _ : Unit => cyclotomicBaseChange f N ((opensToEtale U).obj ⊤))
-      (fun _ => cyclotomicBaseChangeπ f N ((opensToEtale U).obj ⊤)) ∈
-        U.smallEtaleTopology ((opensToEtale U).obj ⊤) := by
+  have hR : Sieve.ofArrows (fun _ : Unit => cyclotomicBaseChange f N ((AlgebraicGeometry.opensToEtale U).obj ⊤))
+      (fun _ => cyclotomicBaseChangeπ f N ((AlgebraicGeometry.opensToEtale U).obj ⊤)) ∈
+        U.smallEtaleTopology ((AlgebraicGeometry.opensToEtale U).obj ⊤) := by
     rw [ofArrows_mem_smallEtaleTopology_iff]
     exact Set.eq_univ_of_forall fun p => Set.mem_iUnion.2 ⟨(), by
       rw [range_cyclotomicBaseChangeπ]; trivial⟩
@@ -79,7 +79,7 @@ theorem exists_fiber_sliceIso_constantSheaf (Φ : Point.{u} U.smallEtaleTopology
         (U.smallEtaleTopology.overPullback (ModuleCat.{u + 1} (ZMod N)) V₁).obj
           ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N))).obj M)) := by
   obtain ⟨t0⟩ := nonempty_fiber_opensToEtale_top Φ
-  obtain ⟨I, V, f, hcov, hloc⟩ := hH ((opensToEtale U).obj ⊤)
+  obtain ⟨I, V, f, hcov, hloc⟩ := hH ((AlgebraicGeometry.opensToEtale U).obj ⊤)
   obtain ⟨Y, a, ⟨Z', b, _, ⟨i⟩, -⟩, y, -⟩ := Φ.jointly_surjective _ hcov t0
   obtain ⟨E, hE, ⟨e⟩⟩ := hloc i
   rw [ModuleCat.isFG_iff] at hE
@@ -95,7 +95,7 @@ section Generic
 variable {X U : Scheme.{u}} (g : X ⟶ U) (q : ℕ) (N : ℕ) [NeZero N]
   (s : ToType ((((smallEtalePushforwardAb g).rightDerived q).obj
     ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N)
-      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((opensToEtale U).obj ⊤))))
+      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))))
 
 /-- **The class map is invertible on the stalk at a geometric point for locally constant
 coefficients of finite type**, as soon as for every `n ∣ N` the image of the class in
@@ -104,9 +104,9 @@ theorem isIso_stalk_higherDirectImageClassMap_of_generator {k : Type u} [Field k
     (f : U ⟶ Spec (.of k)) [NeZero (N : k)] {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ U)
     (hgen : ∀ (ℓ n : ℕ) (hn : ℓ * n = N) [NeZero n]
-      (y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale U).obj ⊤)),
+      (y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale U).obj ⊤)),
       Function.Bijective (fun a : ZMod n => a.val • (Scheme.pointSmallEtale x).toPresheafFiber
-        ((opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb g).rightDerived q).obj
+        ((AlgebraicGeometry.opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb g).rightDerived q).obj
           ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N)
             (restrictRootsOfUnityModule U N ℓ n hn)))).obj (powClass g q N s ℓ n hn)))
     (H : Sheaf U.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N)))
@@ -142,9 +142,9 @@ include hN pW g in
 `R¹ j_*(j⁻¹ μ_n)` over `Z` freely over `ℤ/n`**. -/
 theorem bijective_nsmul_germ_powClass {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     (x : Spec (.of Ω) ⟶ U) (hx : Set.range x.base ⊆ Set.range i.base) (ℓ n : ℕ) (hn : ℓ * n = N)
-    [NeZero n] (y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale U).obj ⊤)) :
+    [NeZero n] (y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale U).obj ⊤)) :
     Function.Bijective (fun a : ZMod n => a.val • (Scheme.pointSmallEtale x).toPresheafFiber
-      ((opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb j).rightDerived 1).obj
+      ((AlgebraicGeometry.opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb j).rightDerived 1).obj
         ((smallEtalePullbackAb j).obj (smallEtaleModuleSheafForgetAb (ZMod N)
           (restrictRootsOfUnityModule U N ℓ n hn)))).obj
         (powClass j 1 N (kummerDivisorPullbackSection j N hN₀ hNU i hj.subset hcov) ℓ n hn)) := by
@@ -160,7 +160,7 @@ theorem bijective_nsmul_germ_powClass {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     map_kummerDivisorPullbackSection j ℓ n N hn hn₀ hnU hN₀ hNU i hj.subset hcov
   rw [hpow]
   have hfun : (fun a : ZMod n => a.val • (Scheme.pointSmallEtale x).toPresheafFiber
-      ((opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb j).rightDerived 1).obj
+      ((AlgebraicGeometry.opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb j).rightDerived 1).obj
         ((smallEtalePullbackAb j).obj (smallEtaleModuleSheafForgetAb (ZMod N)
           (restrictRootsOfUnityModule U N ℓ n hn)))).obj
         (kummerDivisorPullbackSection j n hn₀ hnU i hj.subset hcov)) =
@@ -168,7 +168,7 @@ theorem bijective_nsmul_germ_powClass {Ω : Type u} [Field Ω] [IsSepClosed Ω]
           (((smallEtalePushforwardAb j).rightDerived 1).map
             (pullbackRootsOfUnityIso j n hnU).inv).hom ∘
         (fun a : ZMod n => a.val • (Scheme.pointSmallEtale x).toPresheafFiber
-          ((opensToEtale U).obj ⊤) y (kummerTarget j n).obj
+          ((AlgebraicGeometry.opensToEtale U).obj ⊤) y (kummerTarget j n).obj
           (kummerDivisorSection j (NeZero.ne n) hn₀ hnU i hj.subset hcov)) := by
     funext a
     rw [Function.comp_apply, map_nsmul, Point.toPresheafFiber_naturality_apply]

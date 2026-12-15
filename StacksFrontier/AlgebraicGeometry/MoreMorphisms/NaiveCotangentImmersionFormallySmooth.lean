@@ -128,10 +128,10 @@ See the `Route` section of this file; the proof does not go through the distingu
   sga "6 VIII 2.2" "more general"]
 def naiveCotangentIsoConormalDifferentialComplex (f : X ⟶ Y) (hf : f = i ≫ g)
     (hg : Stacks.Smooth.FormallySmoothScheme g) :
-    DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f : CochainComplex X.Modules ℤ) ≅
+    DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex f : CochainComplex X.Modules ℤ) ≅
       DerivedCategory.Q.obj (Stacks.ConormalSequenceRight.conormalDifferentialComplex i g) :=
   eqToIso (congrArg (fun m : X ⟶ Y ↦ DerivedCategory.Q.obj
-      (Scheme.naiveCotangentComplex m : CochainComplex X.Modules ℤ)) hf) ≪≫
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex m : CochainComplex X.Modules ℤ)) hf) ≪≫
     Stacks.NaiveCotangentConormalAssembly.derivedIso i g hg
       (Stacks.NaiveCotangentTower.tensorDifferentialsCrossing i g)
       (Stacks.NaiveCotangentConormalAssembly.hsq_of_transpose i g

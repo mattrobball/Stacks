@@ -38,6 +38,7 @@ derived category `D(R)` of sheaves of `R`-modules.
 * [Stacks Project, Tag 0FS7](https://stacks.math.columbia.edu/tag/0FS7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -54,6 +55,7 @@ add_to_stacks 0FT4 "axiom MS1: Qis contains the identities and is stable under c
 universe w t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -170,3 +172,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

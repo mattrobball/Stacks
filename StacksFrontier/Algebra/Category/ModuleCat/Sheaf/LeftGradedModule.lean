@@ -45,11 +45,13 @@ ring, the algebra components and the module components are independent.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -248,3 +250,4 @@ theorem ofDifferentialGradedMap_comp {A : DifferentialGradedAlgebra.{t, a} R}
 end GradedModule
 
 end SheafOfModules
+end Stacks

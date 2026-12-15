@@ -62,9 +62,10 @@ is `Deformation.Artin.isVersalAt_iff_liftsAtResiduePoint_affineOpen`.
 * [Stacks Project, Tag 0DQZ](https://stacks.math.columbia.edu/tag/0DQZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -357,8 +358,8 @@ private theorem eqToHom_comp_eqToHom_comp_eqToHom {C : Type*} [Category C] {a b 
 
 section Slice
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 variable (x : X)
 variable {Λ l : Type u} [CommRing Λ] [Field l] [Algebra Λ l]
@@ -368,12 +369,12 @@ variable (huₗ₀ : (Over.forget (p.obj x) ⋙ Over.post B.inclusion).obj uₗ�
 
 attribute [local implicit_reducible] Functor.Fiber BasedCategory.ofFunctor
   Deformation.Artin.InducedPredeformationFunctor.toBasedFunctor mapDeformationObject
-  Functor.ChoiceOfPullbacks.sliceFunctor
+  CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor
 
 attribute [local instance] Deformation.Artin.PredeformationConstruction.category
 
 private theorem isSmooth_slice_of_deformation_lifting
-    (_hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (_hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (G : Deformation.Artin.InducedPredeformationFunctor iΛ
       (Over.forget (p.obj x) ⋙ Over.post B.inclusion) (p ⋙ Over.post B.inclusion)
       (c.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
@@ -460,7 +461,7 @@ private theorem isSmooth_slice_of_deformation_lifting
       arrow_base := by
         have hmap := IsHomLift.fac' p (𝟙 (p.obj b.point)) α
         simp only [Over.mk_left, ObjectProperty.ι_obj, Functor.comp_obj, Functor.comp_map, hmap,
-          Functor.ChoiceOfPullbacks.sliceFunctor_obj, eqToHom_refl, Category.id_comp, Over.post_map,
+          CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_obj, eqToHom_refl, Category.id_comp, Over.post_map,
           ObjectProperty.ι_map, Over.eqToHom_left, ObjectProperty.eqToHom_hom, Over.homMk_left,
           ArtinianLocalAlgCat.id_hom, AlgHom.toRingHom_eq_coe]
         exact (eqToHom_comp_eqToHom_comp_eqToHom _ _ _).trans (Spec.map_id _).symm }
@@ -488,7 +489,7 @@ private theorem isSmooth_slice_of_deformation_lifting
   exact (hfac a.point g.arrow hm.arrow hv rfl).symm
 
 private theorem deformation_lifting_of_isSmooth_slice
-    (c : p.ChoiceOfPullbacks)
+    (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (G : Deformation.Artin.InducedPredeformationFunctor iΛ
       (Over.forget (p.obj x) ⋙ Over.post B.inclusion) (p ⋙ Over.post B.inclusion)
       (c.sliceFunctor (⟨x, rfl⟩ : p.Fiber (p.obj x)))
@@ -580,7 +581,7 @@ problem for `x` at the point `uₗ₀` along a surjection of Artinian local `Λ`
 solution, then the map of predeformation categories induced by the 2-Yoneda morphism of `x`
 is smooth. -/
 public theorem isSmooth_mapPredeformationCategory_of_liftsAtResiduePoint
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (hl : LiftsAtResiduePoint iΛ (p ⋙ Over.post B.inclusion)
       ((p ⋙ Over.post B.inclusion).obj x) x rfl (fieldPointMap B S hS p x iΛ uₗ₀ huₗ₀)) :
     Deformation.IsSmooth
@@ -623,7 +624,7 @@ predeformation categories induced by the 2-Yoneda morphism of `x` at the point `
 then every lifting problem for `x` at that point along a surjection of Artinian local
 `Λ`-algebras has a solution. -/
 public theorem liftsAtResiduePoint_of_isSmooth_mapPredeformationCategory
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (hs : Deformation.IsSmooth
       (Deformation.Artin.mapPredeformationCategory iΛ
         (Over.forget (p.obj x) ⋙ Over.post B.inclusion) (p ⋙ Over.post B.inclusion)
@@ -701,7 +702,7 @@ induced at the point `uₗ₀` by the 2-Yoneda morphism of `x` is smooth exactly
 problem for `x` at that point along a surjection of Artinian local `Λ`-algebras has a
 solution. -/
 public theorem isSmooth_mapPredeformationCategory_iff_liftsAtResiduePoint
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks) :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p)) :
     Deformation.IsSmooth
       (Deformation.Artin.mapPredeformationCategory iΛ
         (Over.forget (p.obj x) ⋙ Over.post B.inclusion) (p ⋙ Over.post B.inclusion)
@@ -746,7 +747,7 @@ induced by the 2-Yoneda morphism of `x` for any choice of pullbacks, is smooth. 
 `uₗ₀` is any object of the slice over `Spec κ(u₀)` whose underlying morphism is the residue
 field point of `u₀`. -/
 public theorem isVersalAt_iff_isSmooth_mapPredeformationCategory
-    (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     (u₀ : ((p ⋙ Over.post B.inclusion).obj x).left)
     [Algebra Λ (((p ⋙ Over.post B.inclusion).obj x).left.residueField u₀)]
     [IsOpenImmersion iΛ] (t : Spec (.of Λ))
@@ -776,3 +777,4 @@ end Slice
 end Deformation.Artin
 
 end
+end Stacks

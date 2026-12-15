@@ -44,6 +44,7 @@ tensor product by `Submodule.span_induction` over the definition of its grading.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped TensorProduct
 
@@ -501,3 +502,4 @@ noncomputable abbrev toTensorModule (M : Bimodule A B) :
     exact tensorAction_leibniz A B M t ht x hx
 
 end DifferentialGraded.Bimodule
+end Stacks

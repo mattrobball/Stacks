@@ -83,7 +83,7 @@ with Tor amplitude on `X|_U` -- is stated that way; nothing below narrows the ma
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 namespace Stacks.Cohomology.PerfectFromTorAmplitude
 
@@ -165,7 +165,7 @@ theorem exists_isDirectSummandOfFiniteFree_opcycles (U : Opens X.carrier)
     (y : (X.restrict U.isOpenEmbedding).carrier) :
     ∃ V : Opens (X.restrict U.isOpenEmbedding).carrier, y ∈ V ∧
       IsDirectSummandOfFiniteFree
-        (HomologicalComplex.opcycles (restrictComplex Q V) a) := by
+        (HomologicalComplex.opcycles (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictComplex Q V) a) := by
   have hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := (X.restrict U.isOpenEmbedding).sheaf) (Q.X i) := fun i =>
     AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isFlat_of_isDirectSummandOfFiniteFree
@@ -229,7 +229,7 @@ theorem isPerfect_of_hasTorAmplitude_of_isPseudoCoherentFrom
         (ComplexShape.embeddingUpIntGE (a - 1)) ≫ α) j) := by
     intro j hj
     rw [HomologicalComplex.homologyMap_comp]
-    have h1 := P.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE (a - 1) j hj
+    have h1 := (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE P (a - 1) j hj)
     have h2 := hαiso j hj
     infer_instance
   refine ⟨U, hxU, P.stupidTrunc (ComplexShape.embeddingUpIntGE (a - 1)), hPgsp,
@@ -250,9 +250,9 @@ theorem isPerfect_of_hasTorAmplitude_of_isPseudoCoherentFrom
     (HomologicalComplex.ιStupidTrunc P
       (ComplexShape.embeddingUpIntGE (a - 1)) ≫ α) (fun i hi => hαg i (by omega))
   have eCU : DerivedCategory.Q.obj (AlgebraicGeometry.RingedSpace.restrictComplex C U) ≅
-      (restrictModules.{u, u} X U).mapDerivedCategory.obj E :=
-    ((restrictModules.{u, u} X U).mapDerivedCategoryFactors.app C).symm ≪≫
-      (restrictModules.{u, u} X U).mapDerivedCategory.mapIso eC
+      (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u, u} X U).mapDerivedCategory.obj E :=
+    ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u, u} X U).mapDerivedCategoryFactors.app C).symm ≪≫
+      (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u, u} X U).mapDerivedCategory.mapIso eC
   have hampU := Stacks.Cohomology.TorAmplitude.hasTorAmplitude_restrictModules U E a b hab hamp
   exact exists_isDirectSummandOfFiniteFree_opcycles U
     (P.stupidTrunc (ComplexShape.embeddingUpIntGE (a - 1))) hPgsp a b hPgGE hPgLE

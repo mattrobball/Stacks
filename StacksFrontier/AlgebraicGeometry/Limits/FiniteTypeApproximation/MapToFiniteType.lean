@@ -45,6 +45,7 @@ required by the factorization half.
 * [Stacks Project, Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -52,34 +53,36 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The terminal scheme `Spec (ULift ℤ)` is locally Noetherian. -/
-instance isLocallyNoetherian_terminal : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
-  let e : (⊤_ Scheme.{u}) ≅ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-    (specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
+instance isLocallyNoetherian_terminal : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := by
+  let e : (⊤_ AlgebraicGeometry.Scheme.{u}) ≅ AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)) :=
+    (AlgebraicGeometry.specULiftZIsTerminal.uniqueUpToIso terminalIsTerminal).symm
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-  exact LocallyOfFiniteType.isLocallyNoetherian e.hom
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian e.hom
 
 /-- A scheme locally of finite type over the integers is locally of finite presentation over the
 integers, the integers being Noetherian. -/
-lemma locallyOfFinitePresentation_terminal_from (Y : Scheme.{u})
-    [LocallyOfFiniteType (terminal.from Y)] :
-    LocallyOfFinitePresentation (terminal.from Y) := by
+lemma locallyOfFinitePresentation_terminal_from (Y : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y)] :
+    AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from Y) := by
   have := isLocallyNoetherian_terminal.{u}
-  exact LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
+  exact AlgebraicGeometry.LocallyOfFinitePresentation.iff_locallyOfFiniteType.mpr inferInstance
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (D : Iᵒᵈ ⥤ Scheme.{u}) [∀ {i j : Iᵒᵈ} (v : i ⟶ j), IsAffineHom (D.map v)]
-  [∀ i, LocallyOfFiniteType (terminal.from (D.obj i))]
-  [∀ i, QuasiCompact (terminal.from (D.obj i))]
-  (c : Cone D) (hc : IsLimit c) (Y : Scheme.{u})
+  (D : Iᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : Iᵒᵈ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v)]
+  [∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i))]
+  [∀ i, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i))]
+  (c : Cone D) (hc : IsLimit c) (Y : AlgebraicGeometry.Scheme.{u})
 
 /-- The unique transformation from an inverse system of schemes to the constant system at the
 terminal scheme. -/
 private noncomputable def toConstTerminal :
-    D ⟶ (Functor.const Iᵒᵈ).obj (⊤_ Scheme.{u}) where
+    D ⟶ (Functor.const Iᵒᵈ).obj (⊤_ AlgebraicGeometry.Scheme.{u}) where
   app _ := terminal.from _
   naturality _ _ _ := terminal.hom_ext _ _
 
@@ -87,17 +90,17 @@ include hc in
 /-- **A morphism from a limit of schemes of finite type over the integers into a scheme of
 finite type over the integers factors through a stage.**  The transition morphisms of the
 inverse system are assumed affine. -/
-theorem exists_π_app_comp_eq_of_isLimit [LocallyOfFiniteType (terminal.from Y)]
-    [QuasiCompact (terminal.from Y)] (g : c.pt ⟶ Y) :
+theorem exists_π_app_comp_eq_of_isLimit [AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y)]
+    [AlgebraicGeometry.QuasiCompact (terminal.from Y)] (g : c.pt ⟶ Y) :
     ∃ (i : Iᵒᵈ) (h : D.obj i ⟶ Y), c.π.app i ≫ h = g := by
-  have hN : ∀ i, IsNoetherian (D.obj i) := fun i ↦
+  have hN : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i ↦
     isNoetherian_of_locallyOfFiniteType_terminal_from _
   have hcpt : ∀ i, CompactSpace (D.obj i) := fun i ↦
-    (compactSpace_iff_quasiCompact _).mpr inferInstance
+    (AlgebraicGeometry.compactSpace_iff_quasiCompact _).mpr inferInstance
   have hqs : ∀ i, QuasiSeparatedSpace (D.obj i) := fun i ↦ inferInstance
-  have hfp : LocallyOfFinitePresentation (terminal.from Y) :=
+  have hfp : AlgebraicGeometry.LocallyOfFinitePresentation (terminal.from Y) :=
     locallyOfFinitePresentation_terminal_from Y
-  obtain ⟨i, h, hh, -⟩ := exists_π_app_comp_eq_of_locallyOfFinitePresentation D
+  obtain ⟨i, h, hh, -⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D
     (toConstTerminal D) (terminal.from Y) c hc g (by ext _; exact terminal.hom_ext _ _)
   exact ⟨i, h, hh⟩
 
@@ -105,16 +108,16 @@ include hc in
 /-- **Two morphisms into a scheme of finite type over the integers from stages of a limit of
 schemes of finite type over the integers which induce the same morphism on the limit agree at a
 later stage.**  The transition morphisms of the inverse system are assumed affine. -/
-theorem exists_map_comp_eq_of_isLimit [LocallyOfFiniteType (terminal.from Y)]
+theorem exists_map_comp_eq_of_isLimit [AlgebraicGeometry.LocallyOfFiniteType (terminal.from Y)]
     {i j : Iᵒᵈ} (a : D.obj i ⟶ Y) (b : D.obj j ⟶ Y)
     (hab : c.π.app i ≫ a = c.π.app j ≫ b) :
     ∃ (k : Iᵒᵈ) (u : k ⟶ i) (v : k ⟶ j), D.map u ≫ a = D.map v ≫ b := by
-  have hN : ∀ i, IsNoetherian (D.obj i) := fun i ↦
+  have hN : ∀ i, AlgebraicGeometry.IsNoetherian (D.obj i) := fun i ↦
     isNoetherian_of_locallyOfFiniteType_terminal_from _
   have hcpt : ∀ i, CompactSpace (D.obj i) := fun i ↦
-    (compactSpace_iff_quasiCompact _).mpr inferInstance
+    (AlgebraicGeometry.compactSpace_iff_quasiCompact _).mpr inferInstance
   have hqs : ∀ i, QuasiSeparatedSpace (D.obj i) := fun i ↦ inferInstance
-  exact exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType D (toConstTerminal D)
+  exact AlgebraicGeometry.Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType D (toConstTerminal D)
     (terminal.from Y) c hc a (terminal.hom_ext _ _) b (terminal.hom_ext _ _) hab
 
 end Scheme
@@ -122,3 +125,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,7 +41,7 @@ Nothing here assumes anything about the residue characteristic, completeness, or
 
 namespace Stacks.DiscreteValuationRing.EppLevelInduction
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 /-- If `R → T` factors through `S` and is injective, then `R → S` is injective. -/
 private theorem injective_of_injective_comp_tower (R S T : Type*) [CommSemiring R]
@@ -90,7 +90,7 @@ theorem isTotallyRamified_of_ramificationIdx_eq_finrank_tower
       m.ramificationIdx A' = Module.finrank K' K'') :
     letI : FiniteDimensional K K'' := FiniteDimensional.trans K K' K''
     letI : Algebra.IsSeparable K K'' := Algebra.IsSeparable.trans K K' K''
-    IsTotallyRamifiedWithRespectTo A K K'' := by
+    IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K K'' := by
   have : FiniteDimensional K K'' := FiniteDimensional.trans K K' K''
   have : Algebra.IsSeparable K K'' := Algebra.IsSeparable.trans K K' K''
   refine Stacks.DiscreteValuationRing.EppLevelInduction.isTotallyRamified_of_dvd_ramificationIdx A K
@@ -131,7 +131,7 @@ theorem ramificationIdx_eq_finrank_of_totallyRamified_transport
     [IsScalarTower A' K' K''] [FiniteDimensional K' K''] [Algebra.IsSeparable K' K'']
     (B : Type*) [CommRing B] [Algebra A' B] [Algebra B K'']
     [IsScalarTower A' B K''] [IsIntegralClosure B A' K'']
-    (htot : IsTotallyRamifiedWithRespectTo A' K' K'')
+    (htot : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A' K' K'')
     (m : Ideal B) (hm : m.IsMaximal) :
     m.ramificationIdx A' = Module.finrank K' K'' := by
   set C := integralClosure A' K''
@@ -174,11 +174,11 @@ theorem isTotallyRamified_trans
     [Algebra A' (integralClosure A K'')]
     [IsScalarTower A A' (integralClosure A K'')]
     [IsScalarTower A' (integralClosure A K'') K'']
-    (h1 : IsTotallyRamifiedWithRespectTo A K K')
-    (h2 : IsTotallyRamifiedWithRespectTo A' K' K'') :
+    (h1 : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K K')
+    (h2 : IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A' K' K'') :
     letI : FiniteDimensional K K'' := FiniteDimensional.trans K K' K''
     letI : Algebra.IsSeparable K K'' := Algebra.IsSeparable.trans K K' K''
-    IsTotallyRamifiedWithRespectTo A K K'' := by
+    IsDiscreteValuationRing.IsTotallyRamifiedWithRespectTo A K K'' := by
   have hintAA' : Algebra.IsIntegral A A' := IsIntegralClosure.isIntegral_algebra A K'
   have : IsIntegralClosure (integralClosure A K'') A' K'' :=
     IsIntegralClosure.tower_top (R := A) (A := A') (B := K'') (C := integralClosure A K'')

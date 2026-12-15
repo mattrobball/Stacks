@@ -57,15 +57,17 @@ along the equivalence over the site by
 * [Stacks Project, Tag 04TK](https://stacks.math.columbia.edu/tag/04TK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The morphisms of a fibre of a quotient stack form a small set.** A morphism of the fibre
@@ -83,13 +85,13 @@ theorem small_quotientStack_fiberHom (G : GroupoidInAlgebraicSpaces C S hS B)
       infer_instance
     exact isIso_of_reflects_iso _ (Over.forget _)
   have hgroupoid := (isFiberedInGroupoids_quotientStack G).fiber_isGroupoid g.left
-  let toIsom : (x ⟶ y) → ((quotientStack G).p.isomPresheaf x y).obj (Opposite.op g) :=
-    fun α => ⟨Functor.pullbackFiberHom α g.hom, by
-      rw [Functor.mem_isomSubpresheaf_obj]
+  let toIsom : (x ⟶ y) → ((CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj (Opposite.op g) :=
+    fun α => ⟨CategoryTheory.Functor.pullbackFiberHom α g.hom, by
+      rw [CategoryTheory.Functor.mem_isomSubpresheaf_obj]
       infer_instance⟩
   have hinj : Function.Injective toIsom := fun α β h =>
-    Functor.eq_of_pullbackFiberHom_eq α β g.hom (congrArg Subtype.val h)
-  have : Small.{u} (((quotientStack G).p.isomPresheaf x y).obj (Opposite.op g)) :=
+    CategoryTheory.Functor.eq_of_pullbackFiberHom_eq α β g.hom (congrArg Subtype.val h)
+  have : Small.{u} (((CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj (Opposite.op g)) :=
     small_of_injective (e (Opposite.op (Over.mk (𝟙 T.left)))).injective
   exact small_of_injective hinj
 
@@ -98,7 +100,7 @@ the site, although its morphisms are built one universe up. -/
 theorem locallySmall_quotientStack (G : GroupoidInAlgebraicSpaces C S hS B) :
     LocallySmall.{u} (quotientStack G).obj :=
   have : LocallySmall.{u} (BigFppfOver C S hS) := inferInstance
-  Functor.locallySmall_of_small_fiberHom (quotientStack G).p
+  CategoryTheory.Functor.locallySmall_of_small_fiberHom (quotientStack G).p
     (small_quotientStack_fiberHom G)
 
 /-- **The hom-shrunk model of a quotient stack.** The category `ShrinkHoms [U/R]`, with the same
@@ -118,7 +120,7 @@ noncomputable def quotientStackSmallEquivalenceOver (G : GroupoidInAlgebraicSpac
 
 /-- The hom-shrunk model of a quotient stack is fibred in groupoids. -/
 theorem isFiberedInGroupoids_quotientStackSmall (G : GroupoidInAlgebraicSpaces C S hS B) :
-    (quotientStackSmall G).p.IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (quotientStackSmall G).p) :=
   StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
     (quotientStackSmallEquivalenceOver G).symm (isFiberedInGroupoids_quotientStack G)
 
@@ -169,3 +171,4 @@ theorem exists_algebraicStacks_equivalenceOver_quotientStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

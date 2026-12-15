@@ -32,13 +32,15 @@ Stacks 095N; the map on the sum is realized at a stage, its restriction to the k
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.isRightAdjointPushforward_addCommGrpCat
 
@@ -62,7 +64,7 @@ abbrev SmallEtaleStageRealizes {i j : I} (h : i ≤ j)
 /-- **Fullness for one generator.** A map on the vertex out of the inverse image of
 `j_{U!}Λ`, for `U` quasi-compact and quasi-separated over a stage, comes from a later stage. -/
 theorem exists_smallEtaleStage_realization_moduleShriekConstant (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) {i : I}
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e))) {i : I}
     (U : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
     [CompactSpace ((SmallEtale.toScheme B _ _).obj U)]
     [QuasiSeparatedSpace ((SmallEtale.toScheme B _ _).obj U)]
@@ -112,7 +114,7 @@ private theorem preservesColimitsOfSize_smallEtaleSheafPullback {X Y : B.Scheme}
 image of `⊕_k j_{U_k!}Λ`, for finitely many affine `U_k` over a stage, comes from a later
 stage. -/
 theorem exists_smallEtaleStage_realization_sigma (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) {i : I}
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e))) {i : I}
     {n : ℕ} (U : Fin n → SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
     (hU : ∀ k, SmallEtale.IsAffine B _ _ (U k))
     (G : Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
@@ -126,7 +128,7 @@ theorem exists_smallEtaleStage_realization_sigma (hc : IsLimit c)
   have hk : ∀ k, ∃ (j : I) (h : i ≤ j) (b : _), SmallEtaleStageRealizes B Λ Dg c hX h
       ((smallEtaleStageProjection B (ModuleCat.{u + 1} Λ) Dg c hX i).map (Sigma.ι X k) ≫ a) b :=
     fun k => by
-    have hA : IsAffine ((SmallEtale.toScheme B _ _).obj (U k)) := hU k
+    have hA : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B _ _).obj (U k)) := hU k
     exact exists_smallEtaleStage_realization_moduleShriekConstant B Λ Dg c hX hc haff (U k) G _
   choose jk hik bk hbk using hk
   have : Nonempty I := ⟨i⟩
@@ -215,7 +217,7 @@ restriction to the kernel vanishes on `X` and hence, by the faithfulness asserti
 stage, where the map descends to the quotient. -/
 @[stacks 09YU "clause (3), the fullness assertion", sga "4 IX 2.7.4" "partial"]
 theorem smallEtaleStagesFull_isConstructibleModuleSheaf [IsNoetherianRing Λ] (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesFull B (ModuleCat.{u + 1} Λ) Dg c hX
@@ -232,7 +234,7 @@ theorem smallEtaleStagesFull_isConstructibleModuleSheaf [IsNoetherianRing Λ] (h
   let Q : ObjectProperty (Sheaf (SmallEtale.topology B (Dg.obj (op i)).obj
       (Dg.obj (op i)).property) (ModuleCat.{u + 1} Λ)) :=
     fun H => IsConstructibleModuleSheaf B (Dg.obj (op i)) Λ H
-  have : Q.IsWeakSerreClass :=
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) :=
     SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, u + 1, u + 1} B _ Λ
   have hK : IsConstructibleModuleSheaf B (Dg.obj (op i)) Λ (kernel p) := Q.prop_kernel p hP0 hF
   obtain ⟨j, hij, b0, hb0⟩ := exists_smallEtaleStage_realization_sigma B Λ Dg c hX hc haff U hU G
@@ -263,3 +265,4 @@ theorem smallEtaleStagesFull_isConstructibleModuleSheaf [IsNoetherianRing Λ] (h
     (hk.trans (Functor.map_zero _ _ _))⟩
 
 end AlgebraicGeometry
+end Stacks

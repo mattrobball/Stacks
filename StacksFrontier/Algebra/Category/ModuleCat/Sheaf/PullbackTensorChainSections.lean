@@ -93,7 +93,7 @@ keeps the value formulas cheap.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.PresheafOfModules.ChangeOfRings
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open scoped TensorProduct
@@ -155,7 +155,7 @@ section Unit
 
 universe w' v' u' w₂ v₂ u₂
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -198,7 +198,7 @@ namespace AlgebraicGeometry.RingedSite
 
 section Sections
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}} (f : Stacks.AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- **The direct image along a morphism of ringed sites is the identity on sections.** For a
 morphism `f` of ringed sites and a morphism `m` of sheaves of sets on the source, the sections over
@@ -213,10 +213,10 @@ description on sections, but for the topos morphism of a morphism of sites it ha
 that `f⁻¹` still has none — a morphism of sites presents the inverse image as a sheafified left
 Kan extension — so the unit of `f⁻¹ ⊣ f_*` survives in every value formula of this file, and that
 is not a defect of the formulas but the shape of Tag 03D3. -/
-lemma sectionsFunctor_map_pushforward_map (Z : Y.Cᵒᵖ) {S T : Sheaf X.J (Type u)} (m : S ⟶ T)
-    (z : (Sheaf.sectionsFunctor Y.J Z).obj (f.toposHom.pushforward.obj S)) :
-    (Sheaf.sectionsFunctor Y.J Z).map (f.toposHom.pushforward.map m) z =
-      (Sheaf.sectionsFunctor X.J (f.u.op.obj Z)).map m z := rfl
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.sectionsFunctor_map_pushforward_map (Z : Y.Cᵒᵖ) {S T : Sheaf X.J (Type u)} (m : S ⟶ T)
+    (z : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).obj (f.toposHom.pushforward.obj S)) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J Z).map (f.toposHom.pushforward.map m) z =
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J (f.u.op.obj Z)).map m z := rfl
 
 /-- **The unit of `f⁻¹ ⊣ f_*` on a local section, declared at the source-site spelling.** For a
 morphism `f` of ringed sites and a local section `a` of a sheaf of sets `S` over `U`, this is the
@@ -230,21 +230,21 @@ find. Declaring the element once at the source-site spelling absorbs that defini
 into a declared type, which is the move this development prescribes for the seams of a composite,
 applied here to an element rather than to a morphism. Without it `unitProdSection_prodComparison`
 below cannot be stated in a form `rw` will work in. -/
-def unitSection (S : Sheaf Y.J (Type u)) (U : Y.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor Y.J U).obj S) :
-    (Sheaf.sectionsFunctor X.J (f.u.op.obj U)).obj (f.toposHom.inverseImage.obj S) :=
-  (Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app S) a
+def _root_.Stacks.AlgebraicGeometry.RingedSite.unitSection (S : Sheaf Y.J (Type u)) (U : Y.Cᵒᵖ)
+    (a : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj S) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J (f.u.op.obj U)).obj (f.toposHom.inverseImage.obj S) :=
+  (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app S) a
 
 /-- **The unit of `f⁻¹ ⊣ f_*` on a pair of local sections, declared at the source-site spelling.**
 The pair `(a, r)`, read as a section of the product and pushed through the unit, as a section of
 `f⁻¹(S_F ⨯ S_G)` over `f.u(U)`. This is the element the pairing produced by step 3 of the chain of
 Tag 03EL is evaluated at; see `unitProdSection_prodComparison`. -/
-def unitProdSection (SF SG : Sheaf Y.J (Type u)) (U : Y.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor Y.J U).obj SF) (r : (Sheaf.sectionsFunctor Y.J U).obj SG) :
-    (Sheaf.sectionsFunctor X.J (f.u.op.obj U)).obj
+def _root_.Stacks.AlgebraicGeometry.RingedSite.unitProdSection (SF SG : Sheaf Y.J (Type u)) (U : Y.Cᵒᵖ)
+    (a : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj SF) (r : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj SG) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J (f.u.op.obj U)).obj
       (f.toposHom.inverseImage.obj (SF ⨯ SG)) :=
-  (Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app (SF ⨯ SG))
-    (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} Y.J U) (A := SF) (B := SG) a r)
+  (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app (SF ⨯ SG))
+    (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} Y.J U) (A := SF) (B := SG) a r)
 
 /-- **The product comparison of `f⁻¹` carries the unit image of a pair of sections to the pair of
 their unit images.**
@@ -262,34 +262,34 @@ It is the naturality of the unit at the two projections, read on sections, toget
 two `change` steps in the proof are where the direct image is stripped: `change` works at default
 transparency, where the stripping is `rfl`, whereas a `rw` at that point is reported ill-typed at
 `implicit` transparency. -/
-lemma unitProdSection_prodComparison (SF SG : Sheaf Y.J (Type u)) (U : Y.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor Y.J U).obj SF) (r : (Sheaf.sectionsFunctor Y.J U).obj SG) :
-    (Sheaf.sectionsFunctor X.J (f.u.op.obj U)).map
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.unitProdSection_prodComparison (SF SG : Sheaf Y.J (Type u)) (U : Y.Cᵒᵖ)
+    (a : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj SF) (r : (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj SG) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J (f.u.op.obj U)).map
         (Limits.prodComparison f.toposHom.inverseImage SF SG)
-        (unitProdSection f SF SG U a r) =
-      Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} X.J (f.u.op.obj U))
+        (Stacks.AlgebraicGeometry.RingedSite.unitProdSection f SF SG U a r) =
+      Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} X.J (f.u.op.obj U))
         (A := f.toposHom.inverseImage.obj SF) (B := f.toposHom.inverseImage.obj SG)
-        (unitSection f SF U a) (unitSection f SG U r) := by
+        (Stacks.AlgebraicGeometry.RingedSite.unitSection f SF U a) (Stacks.AlgebraicGeometry.RingedSite.unitSection f SG U r) := by
   have key : ∀ {T : Sheaf Y.J (Type u)} (p : SF ⨯ SG ⟶ T),
-      (Sheaf.sectionsFunctor X.J (f.u.op.obj U)).map (f.toposHom.inverseImage.map p)
-          (unitProdSection f SF SG U a r) =
-        (Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app T)
-          ((Sheaf.sectionsFunctor Y.J U).map p
-            (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} Y.J U) (A := SF) (B := SG) a r)) :=
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor X.J (f.u.op.obj U)).map (f.toposHom.inverseImage.map p)
+          (Stacks.AlgebraicGeometry.RingedSite.unitProdSection f SF SG U a r) =
+        (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app T)
+          ((Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).map p
+            (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} Y.J U) (A := SF) (B := SG) a r)) :=
     fun {T} p ↦ by
-      change (Sheaf.sectionsFunctor Y.J U).map (f.toposHom.pushforward.map
+      change (Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (f.toposHom.pushforward.map
           (f.toposHom.inverseImage.map p))
-        ((Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app (SF ⨯ SG))
-          (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{u} Y.J U) (A := SF) (B := SG) a r)) = _
+        ((Stacks.CategoryTheory.Sheaf.sectionsFunctor Y.J U).map (f.toposHom.adj.unit.app (SF ⨯ SG))
+          (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} Y.J U) (A := SF) (B := SG) a r)) = _
       rw [← Functor.map_comp_apply, ← Functor.comp_map, ← f.toposHom.adj.unit.naturality p,
         Functor.map_comp_apply, CategoryTheory.Functor.id_map]
-  refine Functor.prodObjMk_ext (P := Sheaf.sectionsFunctor.{u} X.J (f.u.op.obj U))
+  refine Stacks.CategoryTheory.Functor.prodObjMk_ext (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{u} X.J (f.u.op.obj U))
     (A := f.toposHom.inverseImage.obj SF) (B := f.toposHom.inverseImage.obj SG) ?_ ?_
-  · rw [Functor.map_fst_prodObjMk, ← Functor.map_comp_apply, Limits.prodComparison_fst, key,
-      Functor.map_fst_prodObjMk]
+  · rw [Stacks.CategoryTheory.Functor.map_fst_prodObjMk, ← Functor.map_comp_apply, Limits.prodComparison_fst, key,
+      Stacks.CategoryTheory.Functor.map_fst_prodObjMk]
     rfl
-  · rw [Functor.map_snd_prodObjMk, ← Functor.map_comp_apply, Limits.prodComparison_snd, key,
-      Functor.map_snd_prodObjMk]
+  · rw [Stacks.CategoryTheory.Functor.map_snd_prodObjMk, ← Functor.map_comp_apply, Limits.prodComparison_snd, key,
+      Stacks.CategoryTheory.Functor.map_snd_prodObjMk]
     rfl
 
 end Sections
@@ -302,7 +302,7 @@ section Chain
 
 universe w' v' u'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -476,13 +476,13 @@ direct image, by `AlgebraicGeometry.RingedSite.sectionsFunctor_map_pushforward_m
 morphism of topoi is presented by a morphism of sites. -/
 lemma pullbackTensorStep2_symm_step3_symm_val_app_unit_tmul
     (N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (q : { q : moduleSheaf (inverseImageRingSheaf f.toToposHom
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f.toToposHom
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G) ⟶
-          moduleSheaf (inverseImageRingSheaf f.toToposHom
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
             ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj N) //
       IsBilinearPairing (inverseImageRingSheaf f.toToposHom
@@ -491,16 +491,16 @@ lemma pullbackTensorStep2_symm_step3_symm_val_app_unit_tmul
     ((pullbackTensorStep2 f F G N).symm ((pullbackTensorStep3 f F G N).symm q)).val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app
             (F.val ⊗ G.val)).app U (a ⊗ₜ[(ringPresheaf Y.O.obj).obj U] r)) =
-      (Sheaf.sectionsFunctor Y.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
           (f.toToposHom.pushforward.map
             (prodComparison f.toToposHom.inverseImage
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ q.val))
-        ((Sheaf.sectionsFunctor Y.J U).map
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+                (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ q.val))
+        ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
           (f.toToposHom.adj.unit.app
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-              moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))
-          (Functor.prodObjMk a r)) :=
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+              CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))
+          (CategoryTheory.Functor.prodObjMk a r)) :=
   (bilinearEquivTensorSheafHom_val_app_unit_tmul
       ((pullbackTensorStep3 f F G N).symm q) U a r).trans
     (pairingApp_inverseImageBilinearEquiv f.toToposHom

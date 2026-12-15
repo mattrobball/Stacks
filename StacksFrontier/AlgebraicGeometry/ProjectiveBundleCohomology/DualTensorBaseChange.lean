@@ -13,7 +13,7 @@ base-change isomorphisms, to the same identification for `f^* G ≅ G'` and `f^*
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules (dualSheaf dualMap)
 open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
 open scoped TensorProduct
@@ -46,7 +46,7 @@ public theorem dualTensorIso_inv_pairing (U : X.Opensᵒᵖ) (ν : (dualSheaf N)
       Stacks.SheafOfModules.evalNestedInternalHomSection X.toRingedSpace U.unop
         ((sheafHomIsoTensorDual G (dualSheaf N)).inv.val.app U
           (toTensorSheafSection X.toRingedSpace (dualSheaf N) (dualSheaf G) U (ν ⊗ₜ μ))) x y := by
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
   refine (congrArg ((dualEvaluation
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj G).obj N)).val.app U)
@@ -57,11 +57,11 @@ public theorem dualTensorIso_inv_pairing (U : X.Opensᵒᵖ) (ν : (dualSheaf N)
   refine (dualEvaluation_tensorSheafUnit _ U _ _).trans ?_
   have hi := Stacks.SheafOfModules.internalHomTensorIso_hom_app_tmul X.toRingedSpace U.unop
     ((Stacks.SheafOfModules.internalHomTensorIso X.toRingedSpace G N
-      (SheafOfModules.unit (_root_.structureSheaf X.sheaf))).inv.val.app U
+      (SheafOfModules.unit (structureSheaf X.sheaf))).inv.val.app U
       ((sheafHomIsoTensorDual G (dualSheaf N)).inv.val.app U
         (toTensorSheafSection X.toRingedSpace (dualSheaf N) (dualSheaf G) U (ν ⊗ₜ μ)))) x y
   have hc := Stacks.Chow.iso_inv_val_app_hom_val_app (Stacks.SheafOfModules.internalHomTensorIso
-    X.toRingedSpace G N (SheafOfModules.unit (_root_.structureSheaf X.sheaf))).symm U.unop
+    X.toRingedSpace G N (SheafOfModules.unit (structureSheaf X.sheaf))).symm U.unop
     ((sheafHomIsoTensorDual G (dualSheaf N)).inv.val.app U
       (toTensorSheafSection X.toRingedSpace (dualSheaf N) (dualSheaf G) U (ν ⊗ₜ μ)))
   exact hi.symm.trans (congrArg (fun s => Stacks.SheafOfModules.evalNestedInternalHomSection
@@ -132,7 +132,7 @@ public theorem pullback_tensorSheaf_hom_ext₂₂T {A B C D : Y.Modules} {N : X.
             ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj C).obj D)) ⟶ N}
     (h : ∀ (U : (Opens Y.carrier)ᵒᵖ) (a : A.val.obj U) (b : B.val.obj U) (c : C.val.obj U)
         (d : D.val.obj U),
-      θ₁.val.app ((opensMap f.toLRSHom.toShHom).op.obj U)
+      θ₁.val.app ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
           (pullbackUnit f.toLRSHom.toShHom _ U
             ((PresheafOfModules.tensorSheafUnit (Osharp := Y.toRingedSpace.sheaf)
             (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -141,7 +141,7 @@ public theorem pullback_tensorSheaf_hom_ext₂₂T {A B C D : Y.Modules} {N : X.
                 ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj C).obj D)).app U
           (toTensorSheafSection Y.toRingedSpace A B U (a ⊗ₜ b) ⊗ₜ
             toTensorSheafSection Y.toRingedSpace C D U (c ⊗ₜ d)))) =
-        θ₂.val.app ((opensMap f.toLRSHom.toShHom).op.obj U)
+        θ₂.val.app ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
           (pullbackUnit f.toLRSHom.toShHom _ U
             ((PresheafOfModules.tensorSheafUnit (Osharp := Y.toRingedSpace.sheaf)
             (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -209,7 +209,7 @@ public theorem dualTensorIso_inv_pullback :
   have r3 := tensorPullbackIso_unit f.toLRSHom.toShHom (pullbackDualIsoOf f N δ inferInstance)
     (pullbackDualIsoOf f G σ inferInstance) U ν μ
   have r4 := tensorPullbackIso_unit f.toLRSHom.toShHom σ δ U x y
-  have r56 := dualTensorIso_inv_pairing_eq_mul G' N' ((opensMap f.toLRSHom.toShHom).op.obj U)
+  have r56 := dualTensorIso_inv_pairing_eq_mul G' N' ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
     ((pullbackDualIsoOf f N δ inferInstance).hom.val.app _
       (pullbackUnit f.toLRSHom.toShHom (dualSheaf N) U ν))
     ((pullbackDualIsoOf f G σ inferInstance).hom.val.app _
@@ -218,14 +218,14 @@ public theorem dualTensorIso_inv_pullback :
     (δ.hom.val.app _ (pullbackUnit f.toLRSHom.toShHom N U y)) _ _
     (pullbackDualIsoOf_unit f G σ inferInstance U μ x)
     (pullbackDualIsoOf_unit f N δ inferInstance U ν y)
-  refine (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
+  refine (Root.SheafOfModules.comp_val_app_apply _ _ _ _).trans ?_
   refine (congrArg ((Stacks.PullbackAlgebra.pullbackUnitIso f.toLRSHom.toShHom).hom.val.app _)
     l1).trans ?_
   refine (congrArg (fun t =>
       (Stacks.PullbackAlgebra.pullbackUnitIso f.toLRSHom.toShHom).hom.val.app _
     (pullbackUnit f.toLRSHom.toShHom _ U t)) l23).trans ?_
   refine l4.trans ?_
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine Eq.trans ?_ (congrArg ((tensorMap (Z := X.toRingedSpace)
       (tensorPullbackIsoT f (pullbackDualIsoOf f N δ inferInstance)
         (pullbackDualIsoOf f G σ inferInstance)).hom (tensorPullbackIsoT f σ δ).hom ≫
@@ -234,7 +234,7 @@ public theorem dualTensorIso_inv_pullback :
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj G').obj N')) ≫
       dualEvaluation (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj G').obj N')).val.app _) r1).symm
-  refine Eq.trans ?_ (_root_.SheafOfModules.comp_val_app_apply _ _ _ _).symm
+  refine Eq.trans ?_ (Root.SheafOfModules.comp_val_app_apply _ _ _ _).symm
   refine Eq.trans ?_ (congrArg ((tensorMap (Z := X.toRingedSpace) (dualTensorIso G' N').inv
         (𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj G').obj N')) ≫
@@ -244,7 +244,7 @@ public theorem dualTensorIso_inv_pullback :
       (J := Opens.grothendieckTopology X) (Osharp := X.sheaf)
       (f := (tensorPullbackIsoT f (pullbackDualIsoOf f N δ inferInstance)
         (pullbackDualIsoOf f G σ inferInstance)).hom) (g := (tensorPullbackIsoT f σ δ).hom)
-      (V := (opensMap f.toLRSHom.toShHom).op.obj U) (x := pullbackUnit f.toLRSHom.toShHom _ U
+      (V := (RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U) (x := pullbackUnit f.toLRSHom.toShHom _ U
         (toTensorSheafSection Y.toRingedSpace (dualSheaf N) (dualSheaf G) U (ν ⊗ₜ μ)))
       (y := pullbackUnit f.toLRSHom.toShHom _ U
         (toTensorSheafSection Y.toRingedSpace G N U (x ⊗ₜ y))))).symm
@@ -254,7 +254,7 @@ public theorem dualTensorIso_inv_pullback :
               (dualSheaf G'))
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj G').obj N')).app
-          ((opensMap f.toLRSHom.toShHom).op.obj U)
+          ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
         ((tensorPullbackIsoT f (pullbackDualIsoOf f N δ inferInstance)
           (pullbackDualIsoOf f G σ inferInstance)).hom.val.app _
             (pullbackUnit f.toLRSHom.toShHom _ U
@@ -267,7 +267,7 @@ public theorem dualTensorIso_inv_pullback :
               (dualSheaf G'))
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj G').obj N')).app
-          ((opensMap f.toLRSHom.toShHom).op.obj U)
+          ((RingedSpaceModuleAdjunction.opensMap f.toLRSHom.toShHom).op.obj U)
         (toTensorSheafSection X.toRingedSpace (dualSheaf N') (dualSheaf G') _
           ((pullbackDualIsoOf f N δ inferInstance).hom.val.app _
             (pullbackUnit f.toLRSHom.toShHom (dualSheaf N) U ν) ⊗ₜ

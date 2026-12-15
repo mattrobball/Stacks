@@ -39,7 +39,7 @@ $$ H^i(X, \mathcal{O}_X(d)) = 0 \qquad (i > 0,\ d \gg 0). $$
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 open Stacks.ProjectiveCohomology (polyGrading)
 
 universe u
@@ -100,13 +100,13 @@ theorem exists_isZero_Hgroup_twistingSheaf_reesGrading_of_span {A : Type u} [Com
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       IsZero (Hgroup (blowUpSpec I).ringCatSheaf ⊤ i (twistingSheaf (reesGrading I) d)) := by
   set f := blowUpSpecToProjSpace I x hx hspan
-  have : IsLocallyNoetherian (blowUpSpec I) := isLocallyNoetherian_of_isClosedImmersion f
-  have : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
+  have : IsLocallyNoetherian (blowUpSpec I) := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion f
+  have : Root.SheafOfModules.IsCoherent (SheafOfModules.unit (blowUpSpec I).ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit (blowUpSpec I)
   obtain ⟨d₀, hd₀⟩ :=
     Stacks.ProjectiveSpace.SerreVanishing.exists_isZero_Hgroup_twist_of_isCoherent A n i hi
       ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit (blowUpSpec I).ringCatSheaf))
-      (isCoherent_pushforward_of_isClosedImmersion f
+      (AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion f
         (SheafOfModules.unit (blowUpSpec I).ringCatSheaf))
   refine ⟨d₀, fun d hd => isZero_Hgroup_of_isZero_Hgroup_pushforward f
     (twistingSheaf (reesGrading I) d)

@@ -60,8 +60,8 @@ between abelian categories, with enough injectives in the source, and a short ex
 `R^{n₁} F(X₁)` vanishes, where `n₁ = n₀ + 1`. -/
 theorem epi_rightDerivedPlus_map_g_of_isZero (F : C ⥤ D) [F.Additive]
     {S : ShortComplex C} (hS : S.ShortExact) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
-    (h₁ : IsZero ((F.rightDerivedPlus n₁).obj S.X₁)) :
-    Epi ((F.rightDerivedPlus n₀).map S.g) :=
+    (h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus F n₁)).obj S.X₁)) :
+    Epi (((CategoryTheory.Functor.rightDerivedPlus F n₀)).map S.g) :=
   ((DerivedCategory.Plus.homologyFunctor D 0).homologySequence_epi_shift_map_mor₂_iff _
       (F.rightDerivedFunctorPlus.map_distinguished _
         (Stacks.DerivedIndexing.singleTrianglePlus_distinguished hS)) n₀ n₁ h).2
@@ -71,7 +71,7 @@ theorem epi_rightDerivedPlus_map_g_of_isZero (F : C ⥤ D) [F.Additive]
 zero. -/
 theorem rightDerivedPlus_map_f_comp_map_g (F : C ⥤ D) [F.Additive]
     {S : ShortComplex C} (hS : S.ShortExact) (n : ℤ) :
-    (F.rightDerivedPlus n).map S.f ≫ (F.rightDerivedPlus n).map S.g = 0 :=
+    ((CategoryTheory.Functor.rightDerivedPlus F n)).map S.f ≫ ((CategoryTheory.Functor.rightDerivedPlus F n)).map S.g = 0 :=
   (DerivedCategory.Plus.homologyFunctor D 0).homologySequence_comp _
     (F.rightDerivedFunctorPlus.map_distinguished _
       (Stacks.DerivedIndexing.singleTrianglePlus_distinguished hS)) n
@@ -81,7 +81,7 @@ abelian categories and a short exact sequence `S`, the sequence
 `R^{n} F(X₁) ⟶ R^{n} F(X₂) ⟶ R^{n} F(X₃)` is exact in every degree. -/
 theorem exact_map_rightDerivedPlus (F : C ⥤ D) [F.Additive]
     {S : ShortComplex C} (hS : S.ShortExact) (n : ℤ) :
-    (ShortComplex.mk ((F.rightDerivedPlus n).map S.f) ((F.rightDerivedPlus n).map S.g)
+    (ShortComplex.mk (((CategoryTheory.Functor.rightDerivedPlus F n)).map S.f) (((CategoryTheory.Functor.rightDerivedPlus F n)).map S.g)
       (rightDerivedPlus_map_f_comp_map_g F hS n)).Exact :=
   (DerivedCategory.Plus.homologyFunctor D 0).homologySequence_exact₂ _
     (F.rightDerivedFunctorPlus.map_distinguished _
@@ -95,10 +95,10 @@ for `n₁ = n₀ + 1`, the sequence
 is exact. -/
 theorem exact_and_epi_map_rightDerivedPlus_of_isZero (F : C ⥤ D) [F.Additive]
     {S : ShortComplex C} (hS : S.ShortExact) (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
-    (h₁ : IsZero ((F.rightDerivedPlus n₁).obj S.X₁)) :
-    (ShortComplex.mk ((F.rightDerivedPlus n₀).map S.f) ((F.rightDerivedPlus n₀).map S.g)
+    (h₁ : IsZero (((CategoryTheory.Functor.rightDerivedPlus F n₁)).obj S.X₁)) :
+    (ShortComplex.mk (((CategoryTheory.Functor.rightDerivedPlus F n₀)).map S.f) (((CategoryTheory.Functor.rightDerivedPlus F n₀)).map S.g)
         (rightDerivedPlus_map_f_comp_map_g F hS n₀)).Exact ∧
-      Epi ((F.rightDerivedPlus n₀).map S.g) :=
+      Epi (((CategoryTheory.Functor.rightDerivedPlus F n₀)).map S.g) :=
   ⟨exact_map_rightDerivedPlus F hS n₀,
     epi_rightDerivedPlus_map_g_of_isZero F hS n₀ n₁ h h₁⟩
 
@@ -113,8 +113,8 @@ exact sequence of sheaves of modules on `X`, the sequence of `d`-th higher direc
 right exact as soon as the `(d+1)`-st higher direct image of the leftmost term vanishes. -/
 theorem epi_rightDerivedPlus_pushforward_map_of_isZero (f : X ⟶ Y) (d : ℕ)
     {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    (hvan : IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus ((d : ℤ) + 1)).obj S.X₁)) :
-    Epi (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map S.g) :=
+    (hvan : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) ((d : ℤ) + 1))).obj S.X₁)) :
+    Epi (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map S.g) :=
   epi_rightDerivedPlus_map_g_of_isZero (Scheme.Modules.pushforward f) hS (d : ℤ) ((d : ℤ) + 1)
     rfl hvan
 
@@ -125,8 +125,8 @@ exact sequence. -/
 theorem epi_rightDerivedPlus_pushforward_map_of_vanishes (f : X ⟶ Y) (d : ℕ)
     {S : ShortComplex X.Modules} (hS : S.ShortExact) (hqc : S.X₁.IsQuasicoherent)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj G)) :
-    Epi (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map S.g) :=
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj G)) :
+    Epi (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map S.g) :=
   epi_rightDerivedPlus_pushforward_map_of_isZero f d hS
     (hvan ((d : ℤ) + 1) (lt_add_one _) S.X₁ hqc)
 
@@ -138,13 +138,13 @@ leftmost term is quasi-coherent form the right exact sequence
 theorem exact_and_epi_rightDerivedPlus_pushforward_of_vanishes (f : X ⟶ Y) (d : ℕ)
     {S : ShortComplex X.Modules} (hS : S.ShortExact) (hqc : S.X₁.IsQuasicoherent)
     (hvan : ∀ i : ℤ, (d : ℤ) < i → ∀ G : X.Modules, G.IsQuasicoherent →
-      IsZero (((Scheme.Modules.pushforward f).rightDerivedPlus i).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj G)) :
     (ShortComplex.mk
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map S.f)
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map S.g)
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map S.f)
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map S.g)
         (rightDerivedPlus_map_f_comp_map_g (Scheme.Modules.pushforward f) hS
           (d : ℤ))).Exact ∧
-      Epi (((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).map S.g) :=
+      Epi (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).map S.g) :=
   ⟨exact_map_rightDerivedPlus (Scheme.Modules.pushforward f) hS (d : ℤ),
     epi_rightDerivedPlus_pushforward_map_of_vanishes f d hS hqc hvan⟩
 

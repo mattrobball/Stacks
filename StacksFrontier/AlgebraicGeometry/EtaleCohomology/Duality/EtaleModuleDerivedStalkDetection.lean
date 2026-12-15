@@ -64,11 +64,11 @@ attribute [local instance] HasDerivedCategory.standard
 geometric point of `X` is an isomorphism. -/
 theorem isIso_of_forall_isIso_etaleModuleDerivedStalk
     {M N : DerivedCategory (EtaleModules.{u, 0} Λ X)} (φ : M ⟶ N)
-    (h : ∀ x : GeometricPoint X, IsIso ((smallEtaleDerivedStalkAb x.hom).map
+    (h : ∀ x : AlgebraicGeometry.GeometricPoint X, IsIso ((smallEtaleDerivedStalkAb x.hom).map
       ((etaleModuleUnderlyingAbelian X Λ).mapDerivedCategory.map φ))) :
     IsIso φ := by
   have hU := isIso_of_forall_isIso_smallEtaleDerivedStalkAb _ h
-  rw [Functor.isIso_mapDerivedCategory_map_iff] at hU
+  rw [CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff] at hU
   rw [DerivedCategory.isIso_iff]
   exact fun n => isIso_of_isIso_etaleModuleUnderlyingAbelian_map _ (hU n)
 

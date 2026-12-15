@@ -41,20 +41,20 @@ namespace Stacks.Chow
 nonzero rational function vanishes. -/
 theorem principalDivisorDegree_eq_zero_of_isNormal (k : Type u) [Field k] (X : Scheme.{u})
     [X.Over (AlgebraicGeometry.Spec (.of k))]
-    [IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))] [IsNormal X]
+    [AlgebraicGeometry.IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsNormal X]
     [IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [IsLocallyNoetherian X]
     (f : X.functionField) (hf : f ≠ 0) :
     principalDivisorDegree (X ↘ AlgebraicGeometry.Spec (.of k)) f = 0 := by
   obtain ⟨p, _, _, hcomp⟩ := exists_isProper_isDominant_to_projectiveLine k X
   exact principalDivisorDegree_eq_zero_of_properDominant_projectiveLine p _ hcomp
-    (IsCurve.topologicalKrullDim_eq_one (k := k)
+    (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k)
       (f := X ↘ AlgebraicGeometry.Spec (.of k))) f hf
 
 /-- The proper pushforward to `Spec k` of the principal divisor of a nonzero rational function
 on a normal proper curve vanishes. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_isNormal (k : Type u) [Field k]
     (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
-    [IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))] [IsNormal X]
+    [AlgebraicGeometry.IsCurve k (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsNormal X]
     [IsProper (X ↘ AlgebraicGeometry.Spec (.of k))] [IsLocallyNoetherian X]
     (c : X ⟶ (fieldChowSituation k).S) [IsProper c]
     (hc : c = X ↘ AlgebraicGeometry.Spec (.of k))

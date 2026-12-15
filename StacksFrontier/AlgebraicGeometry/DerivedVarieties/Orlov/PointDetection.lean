@@ -186,7 +186,7 @@ theorem isZero_of_forall_hom_shift_of_injective (P : DerivedCategory (ModuleCat.
     (h : ∀ i : ℤ, Subsingleton
       (P ⟶ ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N)⟦i⟧)) :
     IsZero P := by
-  apply DerivedCategory.isZero_of_forall_isZero_homology
+  apply CategoryTheory.DerivedCategory.isZero_of_forall_isZero_homology
   by_contra hne
   push Not at hne
   obtain ⟨n, hn⟩ := hne
@@ -260,7 +260,7 @@ def homPointSheafShiftEquiv (K : DerivedCategory X.Modules) (i : ℤ) :
       (SheafOfModules.stalkSkyscraperAdjunction X.ringCatSheaf x)).homEquiv _ _).symm
 
 /-- **A perfect complex orthogonal to all shifts of `𝒪_x` has zero derived stalk at `x`.** -/
-theorem isZero_derivedStalk_of_forall_hom_pointSheaf_shift [IsNoetherian X]
+theorem isZero_derivedStalk_of_forall_hom_pointSheaf_shift [AlgebraicGeometry.IsNoetherian X]
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ i : ℤ, Subsingleton (K ⟶ (pointSheaf X x)⟦i⟧)) :
     IsZero ((derivedStalk X x).obj K) := by
@@ -278,7 +278,7 @@ theorem isZero_derivedStalk_of_forall_hom_pointSheaf_shift [IsNoetherian X]
 /-- **A perfect complex on a Noetherian scheme is zero as soon as all its derived stalks at closed
 points are.** Each cohomology sheaf is of finite type, so its support is closed; a nonempty
 closed subset of a quasi-compact scheme contains a closed point. -/
-theorem isZero_of_forall_isClosed_isZero_derivedStalk [IsNoetherian X]
+theorem isZero_of_forall_isClosed_isZero_derivedStalk [AlgebraicGeometry.IsNoetherian X]
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ x : X, IsClosed ({x} : Set X) → IsZero ((derivedStalk X x).obj K)) :
     IsZero K := by
@@ -293,7 +293,7 @@ theorem isZero_of_forall_isClosed_isZero_derivedStalk [IsNoetherian X]
     have hzero : ∀ z : X, IsClosed ({z} : Set X) →
         IsZero ((SheafOfModules.stalkFunctor X.ringCatSheaf z).obj H) := fun z hz =>
       ((Functor.map_isZero (DerivedCategory.homologyFunctor _ i) (h z hz)).of_iso
-        (((SheafOfModules.stalkFunctor X.ringCatSheaf z).mapDerivedCategoryHomologyIso i).app
+        (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (SheafOfModules.stalkFunctor X.ringCatSheaf z) i)).app
           K).symm)
     have key : ∀ z : X, z ∈ SheafOfModules.supp H ↔
         ¬ IsZero ((SheafOfModules.stalkFunctor X.ringCatSheaf z).obj H) := by
@@ -316,7 +316,7 @@ theorem isZero_of_forall_isClosed_isZero_derivedStalk [IsNoetherian X]
 
 /-- **[Stacks, Tag 0G03] part (4), globally**: a perfect complex `K` on a Noetherian scheme with
 `Hom(K, 𝒪_x[i]) = 0` for every closed point `x` and every `i ∈ ℤ` is zero. -/
-theorem isZero_of_forall_hom_pointSheaf_shift [IsNoetherian X]
+theorem isZero_of_forall_hom_pointSheaf_shift [AlgebraicGeometry.IsNoetherian X]
     (K : DerivedCategory X.Modules) (hK : RingedSpace.IsPerfect (X := X.toRingedSpace) K)
     (h : ∀ x : X, IsClosed ({x} : Set X) → ∀ i : ℤ, Subsingleton (K ⟶ (pointSheaf X x)⟦i⟧)) :
     IsZero K :=

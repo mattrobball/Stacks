@@ -30,7 +30,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -43,7 +43,7 @@ variable {X Y : RingedSite.{u, u, u}}
 pullback of sheaves of modules is an exact equivalence, so `Lf^*` is the induced functor on
 derived categories, which is an equivalence. -/
 theorem isEquivalence_derivedPullback_of_isEquivalence_derivedPullbackOfEquivalence
-    (f : RingedToposHom X Y)
+    (f : AlgebraicGeometry.RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp]
     [(pullbackOnHomotopy f).HasLeftDerivedFunctor quasiIsoTarget] :
     (derivedPullback f).IsEquivalence := by

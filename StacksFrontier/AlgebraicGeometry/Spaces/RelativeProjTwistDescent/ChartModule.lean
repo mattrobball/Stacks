@@ -61,15 +61,17 @@ through the two spellings of the composition of modules on a scheme.
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The pullback of a quasi-coherent module along a morphism of the site, as an object of the
 full subcategory of quasi-coherent modules on the scheme underlying the source. -/
@@ -78,7 +80,7 @@ abbrev quasicoherentPullbackObj {V U : BigFppfOver B S hS} (g : V ⟶ U)
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj V).ringCatSheaf).FullSubcategory :=
-  ⟨(Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M.obj,
+  ⟨(AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M.obj,
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       ((BigFppfOver.toScheme B S hS).map g).toLRSHom.toShHom M.obj M.property⟩
 
@@ -107,7 +109,7 @@ theorem representedZariski_map_modulePullbackRepresentedQuasicoherentIso
     {V U : BigFppfOver B S hS} (g : V ⟶ U)
     (M : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map
           (modulePullbackRepresentedQuasicoherentIso B S hS g M).hom) =
@@ -134,21 +136,21 @@ theorem representedZariskiModuleQuasicoherentSchemeIso_naturality {U : BigFppfOv
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory} (φ : M ⟶ N) :
     φ.hom ≫ (representedZariskiModuleQuasicoherentSchemeIso B S hS U N).inv =
       (representedZariskiModuleQuasicoherentSchemeIso B S hS U M).inv ≫
-        (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+        (SmallEtale.restrictModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
           ((representedSmallEtaleModuleEquivalence B S hS U).inverse.map
             ((representedQuasicoherentSchemeEquivalence B S hS U).functor.map φ).hom) := by
   have hu := (representedSmallEtaleModuleEquivalence B S hS U).unitIso.hom.naturality
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map φ.hom)
-  have ha := (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+  have ha := (SmallEtale.associatedModuleAdjunction
     (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
     U.left.property).unit.naturality φ.hom
-  have h3 := ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  have h3 := ((SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map_comp _ _).symm.trans
-    ((congrArg (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    ((congrArg (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map hu).trans
-    ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    ((SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map_comp _ _))
   have h4 := (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) ha).trans
     ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) h3)))
@@ -159,7 +161,7 @@ isomorphism, as an equality of isomorphisms. -/
 theorem representedZariskiModuleQuasicoherentSchemeIso_naturality_iso {U : BigFppfOver B S hS}
     {M N : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory} (φ : M ≅ N) :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
         ((representedSmallEtaleModuleEquivalence B S hS U).inverse.mapIso
           ((ObjectProperty.ι _).mapIso
@@ -176,14 +178,14 @@ theorem representedZariski_mapIso_modulePullbackRepresentedQuasicoherentIso
     {V U : BigFppfOver B S hS} (g : V ⟶ U)
     (M : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).mapIso
         ((representedSmallEtaleModuleEquivalence B S hS V).inverse.mapIso
           (modulePullbackRepresentedQuasicoherentIso B S hS g M)) =
       (representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
             ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj
             ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).property).symm ≪≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
             (associatedBigEtaleSite B) g.left)).mapIso
             (representedZariskiModuleQuasicoherentSchemeIso B S hS U M) ≪≫
           (representedZariskiModuleQuasicoherentSchemeIso B S hS V
@@ -198,9 +200,9 @@ def quasicoherentPullbackCompIso {W V U : BigFppfOver B S hS} (h : W ⟶ V) (g :
     quasicoherentPullbackObj B S hS h (quasicoherentPullbackObj B S hS g M) ≅
       quasicoherentPullbackObj B S hS (h ≫ g) M :=
   ObjectProperty.isoMk _
-    ((Scheme.Modules.pullbackComp
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app M.obj)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app M.obj)
 
 /-- **The identification `g^*(M_{yoneda U}) ≅ (g^*M)_{yoneda V}` composes.**  For `h : W ⟶ V` and
 `g : V ⟶ U` of the site, the identification along `h ≫ g`, preceded by the contraction of the two
@@ -234,10 +236,10 @@ theorem modulePullbackRepresentedQuasicoherentIso_comp {W V U : BigFppfOver B S 
     (relativelyRepresentable_yoneda_map B S hS h) _ hgF
   refine Iso.ext ((QuasiCoherentDescent.bijective_representedZariski_map B S hS _ _ hA).1 ?_)
   refine congrArg Iso.hom (?_ :
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj W) W.left.property).mapIso
         ((representedSmallEtaleModuleEquivalence B S hS W).inverse.mapIso _) =
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj W) W.left.property).mapIso
         ((representedSmallEtaleModuleEquivalence B S hS W).inverse.mapIso _))
   have hcomp := representedZariskiModulePullbackIso_comp_iso B S hS h g
@@ -249,32 +251,32 @@ theorem modulePullbackRepresentedQuasicoherentIso_comp {W V U : BigFppfOver B S 
       (quasicoherentPullbackObj B S hS g M)).property
     (modulePullbackRepresentedQuasicoherentIso B S hS g M)
   have hpc : ∀ {Z} (x : _ ≅ Z),
-      (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app
           (representedZariskiModule B S hS U
             ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).obj) ≪≫
-        (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+        (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
             (associatedBigEtaleSite B) (h ≫ g).left)).mapIso
           (representedZariskiModuleQuasicoherentSchemeIso B S hS U M) ≪≫ x =
-      (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)).mapIso
-          ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+      (AlgebraicGeometry.Scheme.Modules.pullback
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)).mapIso
+          ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
             (associatedBigEtaleSite B) g.left)).mapIso
             (representedZariskiModuleQuasicoherentSchemeIso B S hS U M)) ≪≫
-        (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app
             M.obj ≪≫ x := fun x => by
     rw [← Iso.trans_assoc, ← Iso.trans_assoc]
     congr 1
-    exact Iso.ext ((Scheme.Modules.pullbackComp
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    exact Iso.ext ((AlgebraicGeometry.Scheme.Modules.pullbackComp
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         g.left)).hom.naturality
         (representedZariskiModuleQuasicoherentSchemeIso B S hS U M).hom).symm
   have hK := congrArg (fun e => Iso.trans (Iso.symm (Iso.trans
-      ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+      ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
         (associatedBigEtaleSite B) h.left)).mapIso
         (representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
           _ hF))
@@ -283,9 +285,9 @@ theorem modulePullbackRepresentedQuasicoherentIso_comp {W V U : BigFppfOver B S 
   have hN := congrArg (fun e => Iso.trans (Iso.symm (representedZariskiModulePullbackIso B S hS h
       (relativelyRepresentable_yoneda_map B S hS h) _ hgF)) e) hnat
   have hι : (ObjectProperty.ι _).mapIso (quasicoherentPullbackCompIso B S hS h g M) =
-      (Scheme.Modules.pullbackComp
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).app
         M.obj :=
     rfl
   simp only [Iso.trans_symm, Iso.trans_assoc, Iso.symm_self_id_assoc] at hK hN
@@ -300,3 +302,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

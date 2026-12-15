@@ -30,6 +30,7 @@ it turns an isomorphism identifying a left adjoint with `∐ᵢ Lᵢ` into a for
 adjoint.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -37,6 +38,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {ι : Type w} {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   (L : ι → C ⥤ D) (R : ι → D ⥤ C)
@@ -109,8 +111,9 @@ public def sigmaFamilyAdjunction : sigmaFamily L ⊣ piFamily R :=
 adjoints is isomorphic to the product `∏ᵢ Rᵢ` of the right adjoints. -/
 public def rightAdjointIsoPiFamily {F : C ⥤ D} {G : D ⥤ C}
     (adjFG : F ⊣ G) (e : F ≅ sigmaFamily L) : G ≅ piFamily R :=
-  rightAdjointUniq adjFG (ofNatIsoLeft (sigmaFamilyAdjunction L R adj) e.symm)
+  Adjunction.rightAdjointUniq adjFG (Adjunction.ofNatIsoLeft (sigmaFamilyAdjunction L R adj) e.symm)
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

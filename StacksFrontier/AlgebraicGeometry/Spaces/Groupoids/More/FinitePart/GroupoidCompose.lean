@@ -60,9 +60,10 @@ translated point is computed by `translateBwd`, whose arrow component is composi
 * [Stacks Project, Tag 04RT](https://stacks.math.columbia.edu/tag/04RT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -82,8 +83,9 @@ local instance (priority := high) AlgebraicGeometry.Space.hasPullback_presheaf_g
   (AlgebraicGeometry.Space.hasPullbacks_presheaf_groupoidCompose B S hS).has_limit _
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A point of the ambient fibre product of a pair of Stacks 04PC lies in the pair's open
 subspace: the point with base component `k` and fibre component `w` has its range inside the
@@ -241,7 +243,7 @@ theorem memSubspace_of_isPullback' {X Y T T' : AlgebraicSpaces B S hS} {f : X �
 point lies in the pair exactly when the point it is carried to lies in the other pair. -/
 theorem memSubspace_preimage_iff {X Y T : AlgebraicSpaces B S hS} {f : X ⟶ Y}
     (p q : FiniteOpenSubspace B S hS f T)
-    (φ : pullback q.toBase.hom f.hom ⟶ pullback p.toBase.hom f.hom)
+    (φ : Limits.pullback q.toBase.hom f.hom ⟶ Limits.pullback p.toBase.hom f.hom)
     (hq : q.subspace = p.subspace.preimage φ)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (k : F ⟶ T.obj) (w : F ⟶ X.obj)
     (h : k ≫ q.toBase.hom = w ≫ f.hom) (k' : F ⟶ T.obj) (w' : F ⟶ X.obj)
@@ -371,8 +373,9 @@ theorem memSubspace_sections {X Y T : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- A family of arrows composed with its own inverse on the left is the unit at its source. -/
@@ -727,7 +730,7 @@ theorem memSubspace_compose :
 
 The collection that survives is the second one, and the arrow is the composite of the two
 arrows; the point lands in `Z_univ` because the composite lies in the second collection. -/
-noncomputable def compHom : pullback fp.sourceHom t' ⟶ fp.pair.subspace.toFunctor :=
+noncomputable def compHom : Limits.pullback fp.sourceHom t' ⟶ fp.pair.subspace.toFunctor :=
   Space.memSubspaceLift fp.pair (pullback.snd fp.sourceHom t' ≫ fp.sourceHom)
     (composeHom (pullback.fst fp.sourceHom t' ≫ fp.arrowHom)
       (pullback.snd fp.sourceHom t' ≫ fp.arrowHom) (composable_compose fp t' ht'))
@@ -778,7 +781,7 @@ The domain is the fibre product of the source morphism `s'` and the target morph
 finite part, which is the underlying presheaf of the fibre product of algebraic spaces; the
 collection that survives is the second one. -/
 noncomputable def compHom :
-    pullback (FinitePart.sourceHom (finitePart G hsep hft)) (targetHom hsep hft) ⟶
+    Limits.pullback (FinitePart.sourceHom (finitePart G hsep hft)) (targetHom hsep hft) ⟶
       (finitePart G hsep hft).pair.subspace.toFunctor :=
   FinitePart.compHom (finitePart G hsep hft) (targetHom hsep hft)
     (targetHom_comp_inclusion hsep hft)
@@ -832,3 +835,4 @@ theorem compHom_comp_arrowHom :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

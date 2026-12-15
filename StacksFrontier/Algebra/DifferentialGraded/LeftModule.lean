@@ -53,6 +53,7 @@ conventions is `DifferentialGraded.koszulQuadraticSign`, computed by cases on
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGraded
@@ -894,3 +895,4 @@ public noncomputable def leftRightEquivalence (R : Type u) [CommRing R]
     exact leftToRightAction_apply_mem M ha hx
 
 end DifferentialGraded
+end Stacks

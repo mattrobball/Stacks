@@ -41,9 +41,9 @@ open CategoryTheory.CartesianMonoidalCategory
 
 universe v u u' w
 
-attribute [local instance] cartesianMonoidalSheafType braidedSheafType
-  braidedContinuousGSetIsFinite braidedι_continuousGSetIsFinite
-  cartesianMonoidalContinuousGSet braidedContinuousGSet
+attribute [local instance] Stacks.cartesianMonoidalSheafType Stacks.braidedSheafType
+  Stacks.CategoryTheory.braidedContinuousGSetIsFinite Stacks.CategoryTheory.braidedι_continuousGSetIsFinite
+  Stacks.cartesianMonoidalContinuousGSet Stacks.braidedContinuousGSet
 
 namespace Stacks.ConstantSheaf
 
@@ -53,25 +53,25 @@ variable {G : Type u'} [Group G] [TopologicalSpace G]
 
 /-- The morphism of commutative group objects of finite continuous `G`-sets attached to a morphism
 of finite discrete `G`-modules. -/
-def finiteGModuleCommGrpMap {M M' : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory}
+def finiteGModuleCommGrpMap {M M' : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory}
     (f : M ⟶ M') : finiteGModuleCommGrp G M ⟶ finiteGModuleCommGrp G M' :=
-  (ObjectProperty.pullCommGrpSubFunctor _).map
-    (ObjectProperty.homMk ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.map f.hom))
+  (CategoryTheory.ObjectProperty.pullCommGrpSubFunctor _).map
+    (ObjectProperty.homMk ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.map f.hom))
 
 /-- The counit `finiteGModuleCommGrpCounit` is natural. -/
 theorem finiteGModuleCommGrpCounit_map
-    {M M' : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory} (f : M ⟶ M')
+    {M M' : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory} (f : M ⟶ M')
     (t : (finiteGSetForget.{w} G).obj (finiteGModuleCommGrp G M).X) :
     (finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit M')
         ((finiteGSetForget.{w} G).map (finiteGModuleCommGrpMap f).hom.hom.hom t) =
       f.hom.hom.hom.hom.hom ((finiteGSetForget.{w} G).map (finiteGModuleCommGrpCounit M) t) :=
-  congrArg (fun k : (commGrpContinuousGSetEquivalence.{u', w} (G := G)).functor.obj
-        ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M.obj) ⟶ M'.obj =>
+  congrArg (fun k : (CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).functor.obj
+        ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).inverse.obj M.obj) ⟶ M'.obj =>
       (AlgebraicGeometry.ContinuousGSet.forget G).map
-        ((ContinuousGAddCommGrp.forgetAction G).map k) t)
-    ((commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.naturality f.hom)
+        ((CategoryTheory.ContinuousGAddCommGrp.forgetAction G).map k) t)
+    ((CategoryTheory.commGrpContinuousGSetEquivalence.{u', w} (G := G)).counitIso.hom.naturality f.hom)
 
-variable {M M' N N' L L' : (ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory}
+variable {M M' N N' L L' : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', w} G).FullSubcategory}
 
 /-- Morphisms of finite continuous `G`-sets out of a group object agree when they agree after the
 counit. -/
@@ -160,13 +160,13 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- The pairing of sections attached to `(φ ▷ S) ≫ β` is that of `β` after `φ` in the first
 variable. -/
 theorem sectionsPairing_map_left {R R' S T : CommGrp (Sheaf J (Type w))} (φ : R' ⟶ R)
-    {β : R.X ⊗ S.X ⟶ T.X} {β' : R'.X ⊗ S.X ⟶ T.X} (hβ : IsBimultiplicative β)
-    (hβ' : IsBimultiplicative β') (h : φ.hom.hom.hom ▷ S.X ≫ β = β') (U : Cᵒᵖ)
-    (x : ((Sites.AbelianSheaf.externalSheaf J).obj R').obj.obj U)
-    (y : ((Sites.AbelianSheaf.externalSheaf J).obj S).obj.obj U) :
-    Sites.AbelianSheaf.sectionsPairing hβ U
-        (((Sites.AbelianSheaf.externalSheaf J).map φ).hom.app U x) y =
-      Sites.AbelianSheaf.sectionsPairing hβ' U x y := by
+    {β : R.X ⊗ S.X ⟶ T.X} {β' : R'.X ⊗ S.X ⟶ T.X} (hβ : CategoryTheory.IsBimultiplicative β)
+    (hβ' : CategoryTheory.IsBimultiplicative β') (h : φ.hom.hom.hom ▷ S.X ≫ β = β') (U : Cᵒᵖ)
+    (x : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj R').obj.obj U)
+    (y : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj S).obj.obj U) :
+    CategoryTheory.Sites.AbelianSheaf.sectionsPairing hβ U
+        (((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).map φ).hom.app U x) y =
+      CategoryTheory.Sites.AbelianSheaf.sectionsPairing hβ' U x y := by
   let : (sheafToPresheaf J (Type w)).Braided := .ofChosenFiniteProducts _
   subst h
   change ((Functor.LaxMonoidal.μ (sheafToPresheaf J (Type w)) R.X S.X ≫
@@ -179,13 +179,13 @@ theorem sectionsPairing_map_left {R R' S T : CommGrp (Sheaf J (Type w))} (φ : R
 /-- The pairing of sections attached to `(R ◁ φ) ≫ β` is that of `β` after `φ` in the second
 variable. -/
 theorem sectionsPairing_map_right {R S S' T : CommGrp (Sheaf J (Type w))} (φ : S' ⟶ S)
-    {β : R.X ⊗ S.X ⟶ T.X} {β' : R.X ⊗ S'.X ⟶ T.X} (hβ : IsBimultiplicative β)
-    (hβ' : IsBimultiplicative β') (h : R.X ◁ φ.hom.hom.hom ≫ β = β') (U : Cᵒᵖ)
-    (x : ((Sites.AbelianSheaf.externalSheaf J).obj R).obj.obj U)
-    (y : ((Sites.AbelianSheaf.externalSheaf J).obj S').obj.obj U) :
-    Sites.AbelianSheaf.sectionsPairing hβ U x
-        (((Sites.AbelianSheaf.externalSheaf J).map φ).hom.app U y) =
-      Sites.AbelianSheaf.sectionsPairing hβ' U x y := by
+    {β : R.X ⊗ S.X ⟶ T.X} {β' : R.X ⊗ S'.X ⟶ T.X} (hβ : CategoryTheory.IsBimultiplicative β)
+    (hβ' : CategoryTheory.IsBimultiplicative β') (h : R.X ◁ φ.hom.hom.hom ≫ β = β') (U : Cᵒᵖ)
+    (x : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj R).obj.obj U)
+    (y : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj S').obj.obj U) :
+    CategoryTheory.Sites.AbelianSheaf.sectionsPairing hβ U x
+        (((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).map φ).hom.app U y) =
+      CategoryTheory.Sites.AbelianSheaf.sectionsPairing hβ' U x y := by
   let : (sheafToPresheaf J (Type w)).Braided := .ofChosenFiniteProducts _
   subst h
   change ((Functor.LaxMonoidal.μ (sheafToPresheaf J (Type w)) R.X S.X ≫
@@ -197,13 +197,13 @@ theorem sectionsPairing_map_right {R S S' T : CommGrp (Sheaf J (Type w))} (φ : 
 
 /-- The pairing of sections attached to `β ≫ φ` is `φ` after that of `β`. -/
 theorem map_sectionsPairing {R S T T' : CommGrp (Sheaf J (Type w))} (φ : T ⟶ T')
-    {β : R.X ⊗ S.X ⟶ T.X} {β' : R.X ⊗ S.X ⟶ T'.X} (hβ : IsBimultiplicative β)
-    (hβ' : IsBimultiplicative β') (h : β ≫ φ.hom.hom.hom = β') (U : Cᵒᵖ)
-    (x : ((Sites.AbelianSheaf.externalSheaf J).obj R).obj.obj U)
-    (y : ((Sites.AbelianSheaf.externalSheaf J).obj S).obj.obj U) :
-    ((Sites.AbelianSheaf.externalSheaf J).map φ).hom.app U
-        (Sites.AbelianSheaf.sectionsPairing hβ U x y) =
-      Sites.AbelianSheaf.sectionsPairing hβ' U x y := by
+    {β : R.X ⊗ S.X ⟶ T.X} {β' : R.X ⊗ S.X ⟶ T'.X} (hβ : CategoryTheory.IsBimultiplicative β)
+    (hβ' : CategoryTheory.IsBimultiplicative β') (h : β ≫ φ.hom.hom.hom = β') (U : Cᵒᵖ)
+    (x : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj R).obj.obj U)
+    (y : ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).obj S).obj.obj U) :
+    ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).map φ).hom.app U
+        (CategoryTheory.Sites.AbelianSheaf.sectionsPairing hβ U x y) =
+      CategoryTheory.Sites.AbelianSheaf.sectionsPairing hβ' U x y := by
   subst h
   rfl
 
@@ -240,7 +240,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 attribute [local instance] braidedFiniteLocallyConstantSetSheaf
   braidedι_finiteLocallyConstantSetSheaf
 
-variable {M M' N N' L L' : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory}
+variable {M M' N N' L L' : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory}
 
 /-- **`E⁻¹` on morphisms is read off from `e⁻¹`**: under the identification
 `Stacks.ConstantSheaf.finiteLocallyConstantInverseObjIso`, the morphism of abelian sheaves
@@ -253,12 +253,12 @@ theorem finiteLocallyConstantInverseObjIso_hom_app_map (f : M ⟶ M') (U : Cᵒ�
     (finiteLocallyConstantInverseObjIso J e M').hom.hom.app U
         (((finiteLocallyConstantAbelianEquivalenceOfSetEquivalence J G e).inverse.map
           f).hom.hom.app U a) =
-      ((Sites.AbelianSheaf.externalSheaf J).map
+      ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).map
         ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).ι.mapCommGrp.map
           (e.inverse.mapCommGrp.map (finiteGModuleCommGrpMap f)))).hom.app U
         ((finiteLocallyConstantInverseObjIso J e M).hom.hom.app U a) := by
   simp only [finiteLocallyConstantAbelianEquivalenceOfSetEquivalence,
-    ObjectProperty.commGrpEquivalence, Sites.AbelianSheaf.equivalence]
+    CategoryTheory.ObjectProperty.commGrpEquivalence, CategoryTheory.Sites.AbelianSheaf.equivalence]
   rfl
 
 omit [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}] in
@@ -413,7 +413,7 @@ theorem map_finiteLocallyConstantPairing (f : L ⟶ L')
   have hinj : Function.Injective ((finiteLocallyConstantInverseObjIso J e L').hom.hom.app U) :=
     (((sheafToPresheaf J AddCommGrpCat.{max u v}).mapIso
       (finiteLocallyConstantInverseObjIso J e L')).app U).addCommGroupIsoToAddEquiv.injective
-  have hinv : ∀ (A : (ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) z,
+  have hinv : ∀ (A : (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u', max u v} G).FullSubcategory) z,
       (finiteLocallyConstantInverseObjIso J e A).hom.hom.app U
         ((finiteLocallyConstantInverseObjIso J e A).inv.hom.app U z) = z := fun A z =>
     (((sheafToPresheaf J AddCommGrpCat.{max u v}).mapIso
@@ -423,7 +423,7 @@ theorem map_finiteLocallyConstantPairing (f : L ⟶ L')
   rw [finiteLocallyConstantInverseObjIso_hom_app_map]
   simp only [finiteLocallyConstantPairing, AddMonoidHom.compr₂_apply, AddMonoidHom.compl₂_apply,
     AddMonoidHom.comp_apply]
-  refine (congrArg (fun z => ((Sites.AbelianSheaf.externalSheaf J).map
+  refine (congrArg (fun z => ((CategoryTheory.Sites.AbelianSheaf.externalSheaf J).map
       ((isFiniteLocallyConstantSetSheaf.{v, u, u} J).ι.mapCommGrp.map
       (e.inverse.mapCommGrp.map (finiteGModuleCommGrpMap f)))).hom.app U z)
     (hinv L _)).trans ((map_sectionsPairing

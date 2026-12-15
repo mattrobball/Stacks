@@ -22,7 +22,9 @@ exhibits the required generators, localization being flat.
 
 @[expose] public section
 
+namespace Stacks
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v
 
@@ -55,7 +57,7 @@ theorem isLocalCompleteIntersection_of_isWeaklyRegular_ker {R A : Type u} [CommR
     (hπ : Function.Surjective π) {xs : List (MvPolynomial (Fin n) R)}
     (hreg : RingTheory.Sequence.IsWeaklyRegular (MvPolynomial (Fin n) R) xs)
     (hker : RingHom.ker π = Ideal.ofList xs) :
-    f.IsLocalCompleteIntersection := by
+    (IsLocalCompleteIntersection f) := by
   let := f.toAlgebra
   let α : MvPolynomial (Fin n) R →ₐ[R] A :=
     { π with
@@ -82,3 +84,4 @@ theorem isLocalCompleteIntersection_of_isWeaklyRegular_ker {R A : Type u} [CommR
   exact isKoszulRegularIdeal_span_range_of_isKoszulRegular g hkoszul
 
 end RingHom
+end Stacks

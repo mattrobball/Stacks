@@ -94,10 +94,11 @@ a variable, so that equation cannot be substituted away in place; stated for a f
 * [Stacks Project, Tag 0E23](https://stacks.math.columbia.edu/tag/0E23)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open CochainComplex.DerivedExtensionScalars
 open Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
@@ -263,7 +264,7 @@ theorem derivedStalkTail_comp (P : CochainComplex Z.Modules ℤ) :
     DerivedCategory.Q.map
         (((modulesStalkFunctor X x).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((Functor.mapHomologicalComplexCompIso
-            (modulePullbackComp f.toLRSHom.toShHom g.toLRSHom.toShHom)
+            (DerivedPullback.Composition.modulePullbackComp f.toLRSHom.toShHom g.toLRSHom.toShHom)
             (ComplexShape.up ℤ)).hom.app P)) ≫
       DerivedCategory.Q.map ((NatIso.mapHomologicalComplex (pullbackStalkIso (f ≫ g) x).symm
         (ComplexShape.up ℤ)).hom.app P) := by
@@ -328,7 +329,7 @@ theorem derivedPullbackStalkCompIso_hom_app_comp_comparison (P : CochainComplex 
     (map_comp₃ (derivedStalkFunctor x) _ _ _)
   have h₉ := (modulesStalkFunctor X x).mapDerivedCategoryFactors.hom.naturality
     ((Functor.mapHomologicalComplexCompIso
-      (modulePullbackComp f.toLRSHom.toShHom g.toLRSHom.toShHom) (ComplexShape.up ℤ)).hom.app P)
+      (DerivedPullback.Composition.modulePullbackComp f.toLRSHom.toShHom g.toLRSHom.toShHom) (ComplexShape.up ℤ)).hom.app P)
   exact stalkCompChase h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈ h₉ (derivedStalkTail_comp f g x P)
 
 /-- **The hypothesis of `AlgebraicGeometry.derivedPullbackStalkIso_comp_of_kFlat`, at every
@@ -400,3 +401,4 @@ theorem derivedPullbackStalkCompIso_eq :
 end AlgebraicGeometry
 
 end
+end Stacks

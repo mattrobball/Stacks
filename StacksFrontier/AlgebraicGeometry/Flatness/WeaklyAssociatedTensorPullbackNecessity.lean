@@ -146,7 +146,7 @@ private theorem isNoetherianRing_quotient_map_stalkMap {X S : Scheme.{u}} (f : X
       change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
       infer_instance
     exact LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
-  exact isNoetherianRing_of_ringEquiv _ (quotientStalkEquivFiberStalk f x).symm
+  exact isNoetherianRing_of_ringEquiv _ (AlgebraicGeometry.quotientStalkEquivFiberStalk f x).symm
 
 /-- **Stacks Project, Tag 05IH, the base clause of the forward implication.** Let `f : X ⟶ S`
 be a morphism of schemes, let `F` be an `𝒪_X`-module flat over `S` at `x` and let `G` be an
@@ -164,7 +164,7 @@ concludes more. Tag 05IH itself is
 `StacksFrontier.AlgebraicGeometry.Flatness.WeaklyAssociatedTensorPullbackIff`. -/
 theorem isWeaklyAssociatedPoint_of_isWeaklyAssociatedPoint_tensorPullback
     {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules) (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hfg : (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))).FG)
     (hx : IsWeaklyAssociatedPoint
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -208,7 +208,7 @@ stalk `F_x`, hence finite over it. -/
 theorem mem_relativeAssassin_of_isWeaklyAssociatedPoint_tensorPullback
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) (G : S.Modules) [hFfp : F.IsFinitePresentation] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hx : IsWeaklyAssociatedPoint
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toLocallyRingedSpace.toRingedSpace.presheaf,
@@ -227,9 +227,9 @@ theorem mem_relativeAssassin_of_isWeaklyAssociatedPoint_tensorPullback
   have : Module.Flat R N := hF
   have : Module.FinitePresentation B N :=
     @Stacks.SheafOfModules.finitePresentation_stalk X.toRingedSpace F hFfp x
-  have hess : (algebraMap R B).EssentiallyOfFinitePresentation := by
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap R B)) := by
     rw [RingHom.algebraMap_toAlgebra]
-    exact LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap f x
+    exact AlgebraicGeometry.LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap f x
   have : IsNoetherianRing
       (B ⧸ Ideal.map (algebraMap R B) (IsLocalRing.maximalIdeal R)) :=
     isNoetherianRing_quotient_map_stalkMap f x
@@ -262,7 +262,7 @@ converse implication, granted that the stalk `F_x` is projective over `𝒪_{S, 
 theorem isWeaklyAssociatedPoint_and_mem_relativeAssassin_of_tensorPullback
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) (G : S.Modules) [F.IsFinitePresentation] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hfg : (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))).FG)
     (hx : IsWeaklyAssociatedPoint
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -305,7 +305,7 @@ projectivity that is irreducible on this route never arises. -/
 theorem isWeaklyAssociatedPoint_tensorPullback_of_mem_relativeAssassin
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) (G : S.Modules) [hFfp : F.IsFinitePresentation] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hproj : let N := TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x
       letI : Module (S.presheaf.stalk (f x)) N := Module.compHom N (f.stalkMap x).hom
       Module.Projective (S.presheaf.stalk (f x)) N)
@@ -329,9 +329,9 @@ theorem isWeaklyAssociatedPoint_tensorPullback_of_mem_relativeAssassin
   have : Module.Projective R N := hproj
   have : Module.FinitePresentation B N :=
     @Stacks.SheafOfModules.finitePresentation_stalk X.toRingedSpace F hFfp x
-  have hess : (algebraMap R B).EssentiallyOfFinitePresentation := by
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap R B)) := by
     rw [RingHom.algebraMap_toAlgebra]
-    exact LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap f x
+    exact AlgebraicGeometry.LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap f x
   have : IsNoetherianRing
       (B ⧸ Ideal.map (algebraMap R B) (IsLocalRing.maximalIdeal R)) :=
     isNoetherianRing_quotient_map_stalkMap f x
@@ -365,7 +365,7 @@ kept for the consumers that already have both extra hypotheses to hand. -/
 theorem isWeaklyAssociatedPoint_tensorPullback_iff_of_projective_stalk
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) (G : S.Modules) [F.IsFinitePresentation] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hfg : (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))).FG)
     (hproj : let N := TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x
       letI : Module (S.presheaf.stalk (f x)) N := Module.compHom N (f.stalkMap x).hom
@@ -387,7 +387,7 @@ and the biconditional of the tag holds under the finite generation of the maxima
 theorem isWeaklyAssociatedPoint_tensorPullback_iff_of_finite_stalk
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) (G : S.Modules) [F.IsFinitePresentation] (x : X)
-    (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
+    (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x)
     (hfg : (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))).FG)
     (hfin : let N := TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x
       letI : Module (S.presheaf.stalk (f x)) N := Module.compHom N (f.stalkMap x).hom

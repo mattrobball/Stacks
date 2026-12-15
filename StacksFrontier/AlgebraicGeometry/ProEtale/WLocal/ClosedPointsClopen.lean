@@ -50,9 +50,11 @@ components, so it is a union of connected components.
 * [Stacks Project, Tag 0968](https://stacks.math.columbia.edu/tag/0968)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalSpace
 
@@ -72,7 +74,7 @@ lemma isClopen_preimage_closedPoints_of_isConstructible
     IsClopen ((Subtype.val : closedPoints X → X) ⁻¹' s) := by
   have : SpectralSpace (closedPoints X) :=
     spectralSpace_of_isClosed_constructibleTopology _
-      WLocalSpace.isClosed_closedPoints.isClosed_constructibleTopology
+      (IsClosed.isClosed_constructibleTopology WLocalSpace.isClosed_closedPoints)
   have : T1Space (closedPoints X) := ⟨fun x => by
     refine (isClosed_induced_iff).2 ⟨{(x : X)},
       mem_closedPoints_iff.mp x.property, ?_⟩
@@ -87,8 +89,8 @@ lemma isClopen_preimage_closedPoints_of_isConstructible
         (hUopen.preimage continuous_subtypeVal)
   have hgen (t : Set (closedPoints X)) : StableUnderGeneralization t :=
     fun _ _ hxy hx => by rwa [hxy.eq]
-  exact ⟨isOpen_compl_iff.mp (hcons.compl.isOpen_of_stableUnderGeneralization (hgen _)),
-    hcons.isOpen_of_stableUnderGeneralization (hgen _)⟩
+  exact ⟨isOpen_compl_iff.mp ((Topology.IsConstructible.isOpen_of_stableUnderGeneralization hcons.compl (hgen _))),
+    (Topology.IsConstructible.isOpen_of_stableUnderGeneralization hcons (hgen _))⟩
 
 /-- The closed points of a w-local space are homeomorphic to its space of connected components,
 by the map sending a closed point to the component containing it. -/
@@ -97,7 +99,7 @@ noncomputable def closedPointsHomeoConnectedComponents
     closedPoints X ≃ₜ ConnectedComponents X := by
   letI : SpectralSpace (closedPoints X) :=
     spectralSpace_of_isClosed_constructibleTopology _
-      WLocalSpace.isClosed_closedPoints.isClosed_constructibleTopology
+      (IsClosed.isClosed_constructibleTopology WLocalSpace.isClosed_closedPoints)
   have huniq : ∀ x : X, ∃! x₀ : closedPoints X, Specializes x x₀.val := by
     intro x
     obtain ⟨c, ⟨hc, hxc⟩, hunique⟩ :=
@@ -122,3 +124,4 @@ theorem mem_closedPointsClopenLift_iff
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

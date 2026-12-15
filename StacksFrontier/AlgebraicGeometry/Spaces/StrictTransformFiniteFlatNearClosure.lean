@@ -110,15 +110,17 @@ presentation, is then étale over the closure of `|Bc|` in `|Y'|`
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The étale locus -/
 
@@ -265,7 +267,7 @@ theorem isQuasiFiniteAt_of_mem_closure_of_isFlat {X Y : AlgebraicSpaces B S hS} 
       (IsPullback.of_hasPullback F W.ι).flip
     have hsndlft : IsLocallyOfFiniteType B S hS (pullback.snd F W.ι) :=
       IsLocallyOfFiniteType.of_isPullback B S hS sq₂ P.property hZcl.1 hFlft
-    have hP₂ : IsAlgebraicSpace B S hS (pullback F W.ι) :=
+    have hP₂ : IsAlgebraicSpace B S hS (Limits.pullback F W.ι) :=
       isAlgebraicSpace_pullback B S hS F W.ι P.property hWo.1 hZcl.1
     rw [Nat.cast_zero, ← isQuasiFiniteAt_iff_hasRelativeDimensionAt_zero B S hS hP₂ hWo.1 _ hsndlft,
       isQuasiFiniteAt_iff_of_isPullback B S hS sq₂ P.property hZcl.1 hWo.1 hFlft,
@@ -347,7 +349,7 @@ This is what the proof of Stacks 0F48 constructs: `E` is the strict transform of
 open `X₁₀` of a `U`-admissible blowup of `X` (see the module documentation).  Its flatness over
 `Y'` is what Stacks 0F4B uses, with `T'' = ∅`. -/
 theorem exists_isAdmissibleBlowup_isFlat_cover_closure
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
@@ -499,7 +501,7 @@ theorem exists_isAdmissibleBlowup_isFlat_cover_closure
     exact isEtale_of_forall_isEtaleAt B S hS hN.1 Y.property _ fun n =>
       isEtaleAt_comp_of_isEtale hN.1 X.property ψ hψ f.hom n (hψE n)
   have hsnd : IsEtale B S hS (pullback.snd g.hom V.val.ι) := by
-    have hsq := (Subfunctor.isPullback_preimage g.hom V.val).flip
+    have hsq := (CategoryTheory.Subfunctor.isPullback_preimage g.hom V.val).flip
     rw [← hsq.isoPullback_inv_snd]
     exact isEtale_comp B S hS (isEtale_of_isIso B S hS _) hNetale
   -- flattening by blowing up
@@ -732,7 +734,7 @@ closed subspace of `V`, `φ` can be taken surjective: this is Stacks 0F48,
 
 See the module documentation for the proof. -/
 theorem exists_isAdmissibleBlowup_finite_flat_etaleLocalRing
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
@@ -796,7 +798,7 @@ of `f⁻¹(Bc) ⟶ Bc` near which that morphism is étale, `E ×_{Y'} Bc ⟶ Bc`
 (`AlgebraicGeometry.Space.bijective_etaleLocalRingMap_of_isEtaleAt`) and `φ` is surjective. -/
 @[stacks 0F48]
 theorem exists_isAdmissibleBlowup_surjective_finite_flat_etaleLocalRing
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X Y : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom)
@@ -832,7 +834,7 @@ theorem exists_isAdmissibleBlowup_surjective_finite_flat_etaleLocalRing
   have hUo : IsOpenSubspace B S hS (V.val.preimage f.hom) :=
     isOpenSubspace_preimage B S hS f.hom V.val Y.property X.property V.property
   have sqU : IsPullback (V.val.fromPreimage f.hom) (V.val.preimage f.hom).ι V.val.ι f.hom :=
-    Subfunctor.isPullback_preimage f.hom V.val
+    CategoryTheory.Subfunctor.isPullback_preimage f.hom V.val
   -- the closed subspace `P = f⁻¹(Bc)` of `U` and its projection `p : P ⟶ Bc`
   set P := Bc.val.preimage (V.val.fromPreimage f.hom)
   have hPcl : IsClosedSubspace B S hS P :=
@@ -840,7 +842,7 @@ theorem exists_isAdmissibleBlowup_surjective_finite_flat_etaleLocalRing
         f.hom) Bc.val V.property.1 hUo.1 Bc.property
   set p := Bc.val.fromPreimage (V.val.fromPreimage f.hom)
   have sqP : IsPullback p P.ι Bc.val.ι (V.val.fromPreimage f.hom) :=
-    Subfunctor.isPullback_preimage _ Bc.val
+    CategoryTheory.Subfunctor.isPullback_preimage _ Bc.val
   -- the section `s₀ : Bc ⟶ P` given by `A`
   set ℓ : A.val.toFunctor ⟶ P.toFunctor := sqP.lift e.hom A.val.ι he with hℓ
   have hℓp : ℓ ≫ p = e.hom := sqP.lift_fst _ _ _
@@ -1039,3 +1041,4 @@ theorem exists_isAdmissibleBlowup_surjective_finite_flat_etaleLocalRing
   exact ⟨_, hx⟩
 
 end AlgebraicGeometry.Space
+end Stacks

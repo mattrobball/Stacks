@@ -56,7 +56,8 @@ its shift compatibility and triangulatedness are supplied too.
 * [The Stacks Project, Lemma 15.85.2 (0DHT)](https://stacks.math.columbia.edu/tag/0DHT)
 -/
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
 
 namespace PseudoCoherence
 
@@ -323,8 +324,8 @@ theorem isTriangulated_relativelyPerfect :
 relatively perfect. -/
 @[stacks 0DHT]
 theorem isSaturated_relativelyPerfect :
-    (relativelyPerfect.{u, v, w} (A := A) derivedTensor comparison
-      isLeftDerived).IsSaturated := by
+    (CategoryTheory.ObjectProperty.IsSaturated (relativelyPerfect.{u, v, w} (A := A) derivedTensor comparison
+      isLeftDerived)) := by
   let _ := isClosedUnderIsomorphisms_relativelyPerfect.{u, v, w} (A := A) derivedTensor comparison
     isLeftDerived
   have key (X Y : DerivedCategory (ModuleCat.{max u v w} A))
@@ -348,3 +349,4 @@ theorem isSaturated_relativelyPerfect :
 end Subcategory
 
 end PseudoCoherence
+end Stacks

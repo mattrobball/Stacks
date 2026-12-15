@@ -61,6 +61,7 @@ canonical isomorphism with this construction.
 * [Stacks Project, Tag 09AE](https://stacks.math.columbia.edu/tag/09AE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -68,6 +69,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale.Modules
+open scoped _root_.AlgebraicGeometry
 
 /-- The forgetful functor of a category of modules preserves the colimit of a system indexed by
 a nonempty directed preorder. The colimit is realized by `Module.DirectLimit`, whose universe
@@ -121,22 +123,22 @@ private theorem forget_preservesColimit_of_directedPreorder
 
 /-- Restriction of module sheaves along a weakly étale morphism of schemes. -/
 @[implicit_reducible]
-def proetaleRestriction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+def proetaleRestriction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
     (Λ : Type v) [Ring Λ] :
-    Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) := by
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) := by
   letI := proetalePostcompose_isContinuous j
   exact (proetalePostcompose j).sheafPushforwardContinuous
-    (ModuleCat.{max (u + 1) w} Λ) (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (ModuleCat.{max (u + 1) w} Λ) (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- Sheafification exists for `Λ`-module presheaves on the small pro-étale site. -/
-private theorem hasSheafify_of_essentiallySmall (X : Scheme.{u}) (Λ : Type v) [Ring Λ] :
-    HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) := by
-  let eSite : Scheme.ProEt X ≌
-      SmallModel.{max (u + 1) w, u, u + 1} (Scheme.ProEt X) :=
-    equivSmallModel.{max (u + 1) w, u, u + 1} (Scheme.ProEt X)
-  let Jsmall := eSite.inverse.inducedTopology (Scheme.ProEt.topology X)
-  let : ∀ V : SmallModel.{max (u + 1) w, u, u + 1} (Scheme.ProEt X),
+private theorem hasSheafify_of_essentiallySmall (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [Ring Λ] :
+    HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) := by
+  let eSite : AlgebraicGeometry.Scheme.ProEt X ≌
+      SmallModel.{max (u + 1) w, u, u + 1} (AlgebraicGeometry.Scheme.ProEt X) :=
+    equivSmallModel.{max (u + 1) w, u, u + 1} (AlgebraicGeometry.Scheme.ProEt X)
+  let Jsmall := eSite.inverse.inducedTopology (AlgebraicGeometry.Scheme.ProEt.topology X)
+  let : ∀ V : SmallModel.{max (u + 1) w, u, u + 1} (AlgebraicGeometry.Scheme.ProEt X),
       PreservesColimitsOfShape (Jsmall.Cover V)ᵒᵖ
         (forget (ModuleCat.{max (u + 1) w} Λ)) := by
     intro V
@@ -151,30 +153,30 @@ private theorem hasSheafify_of_essentiallySmall (X : Scheme.{u}) (Λ : Type v) [
 
 /-- Restriction of pro-étale module sheaves has a left adjoint. -/
 @[stacks 09AE "extension_by_zero_modules", sga "4 IV 11.3.1" "pro-étale, Λ-modules"]
-theorem exists_extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+theorem exists_extensionByZero {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
     (Λ : Type v) [Ring Λ] :
-    Nonempty (Σ F : Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ),
+    Nonempty (Σ F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ),
         F ⊣ proetaleRestriction j Λ) := by
   let : (proetalePostcompose j).IsContinuous
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) :=
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) :=
     proetalePostcompose_isContinuous j
-  let : HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) :=
+  let : HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) :=
     hasSheafify_of_essentiallySmall.{u, v, w} X Λ
   exact ⟨⟨_, Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (proetalePostcompose j) (ModuleCat.{max (u + 1) w} Λ)
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)⟩⟩
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)⟩⟩
 
 /-- Extension by zero of pro-étale sheaves of modules. -/
 @[implicit_reducible]
-def extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+def extensionByZero {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
     (Λ : Type v) [Ring Λ] :
-    Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) :=
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) :=
   (Classical.choice (exists_extensionByZero j Λ)).1
 
 /-- Extension by zero is left adjoint to restriction. -/
-def extensionByZero_adjunction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+def extensionByZero_adjunction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
     (Λ : Type v) [Ring Λ] :
     extensionByZero j Λ ⊣ proetaleRestriction j Λ :=
   (Classical.choice (exists_extensionByZero j Λ)).2
@@ -182,8 +184,8 @@ def extensionByZero_adjunction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
 /-- Presheaves of `Λ`-modules on the small pro-étale site admit sheafification. The site is
 essentially small, and the forgetful functor of `ModuleCat Λ` preserves the colimits indexed
 by the coverings of a small model of the site. -/
-theorem hasSheafify_proetale (X : Scheme.{u}) (Λ : Type v) [Ring Λ] :
-    HasSheafify (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) := by
+theorem hasSheafify_proetale (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type v) [Ring Λ] :
+    HasSheafify (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) := by
   exact hasSheafify_of_essentiallySmall.{u, v, w} X Λ
 
 /-- Extension by zero of pro-étale sheaves of `Λ`-modules, as an explicit functor: the
@@ -192,31 +194,31 @@ of postcomposition by `j`, and sheafification. -/
 @[implicit_reducible, stacks 09AE "(3), the functor j_! : Mod(U_proetale, Λ) -> \
 Mod(X_proetale, Λ) called extension by zero, as explicit data: the sheafification of the \
 left Kan extension along the opposite of postcomposition by j"]
-def sheafifiedExtensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+def sheafifiedExtensionByZero {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
     (Λ : Type v) [Ring Λ] :
-    Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) := by
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ) := by
   haveI := proetalePostcompose_isContinuous j
   haveI := hasSheafify_proetale.{u, v, w} X Λ
   exact Functor.sheafPullbackConstruction.sheafPullback
     (proetalePostcompose j) (ModuleCat.{max (u + 1) w} Λ)
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- The explicit extension-by-zero functor is left adjoint to restriction. -/
 @[stacks 09AE "(3), the adjunction j_! ⊣ j^{-1} on sheaves of Λ-modules, witnessing that \
 restriction along a weakly étale morphism has extension by zero as a left adjoint"]
-def sheafifiedExtensionByZeroAdjunction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+def sheafifiedExtensionByZeroAdjunction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
     (Λ : Type v) [Ring Λ] :
     sheafifiedExtensionByZero.{u, v, w} j Λ ⊣ proetaleRestriction.{u, v, w} j Λ := by
   haveI := proetalePostcompose_isContinuous j
   haveI := hasSheafify_proetale.{u, v, w} X Λ
   exact Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
     (proetalePostcompose j) (ModuleCat.{max (u + 1) w} Λ)
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)
 
 /-- The chosen extension-by-zero functor is canonically isomorphic to the explicit
 sheafified left Kan extension, by uniqueness of left adjoints. -/
-def extensionByZeroIsoSheafified {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
+def extensionByZeroIsoSheafified {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
     (Λ : Type v) [Ring Λ] :
     extensionByZero.{u, v, w} j Λ ≅ sheafifiedExtensionByZero.{u, v, w} j Λ :=
   (extensionByZero_adjunction.{u, v, w} j Λ).leftAdjointUniq
@@ -225,3 +227,4 @@ def extensionByZeroIsoSheafified {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j
 end AlgebraicGeometry.ProEtale.Modules
 
 end
+end Stacks

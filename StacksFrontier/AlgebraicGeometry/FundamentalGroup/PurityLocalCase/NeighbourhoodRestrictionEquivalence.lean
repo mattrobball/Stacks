@@ -115,13 +115,15 @@ the two purity statements into the stagewise equivalence.
 * [Stacks Project, Tag 09ZS](https://stacks.math.columbia.edu/tag/09ZS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial
+open CategoryTheory _root_.Polynomial
 
 universe u
 
 namespace AlgebraicGeometry.LocalLefschetzSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : LocalLefschetzSituation.{u})
 
@@ -204,7 +206,7 @@ theorem nbhdRestriction_comp_homOfLE {W W' : S.X.Opens} (hW : S.IsNeighbourhood 
     (hW' : S.IsNeighbourhood W') (hle : W' ≤ W) :
     S.nbhdRestriction hW' ≫ S.X.homOfLE hle = S.nbhdRestriction hW := by
   apply (cancel_mono W.ι).1
-  rw [Category.assoc, Scheme.homOfLE_ι, S.nbhdRestriction_comp_ι, S.nbhdRestriction_comp_ι]
+  rw [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, S.nbhdRestriction_comp_ι, S.nbhdRestriction_comp_ι]
 
 /-! ### The two carried hypotheses -/
 
@@ -359,3 +361,4 @@ theorem isColimitRestrictionEquivalence (h : S.Hypotheses)
 end AlgebraicGeometry.LocalLefschetzSituation
 
 end
+end Stacks

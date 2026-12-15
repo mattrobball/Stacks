@@ -59,9 +59,10 @@ at reducible transparency.
 * [Stacks Project, Tag 09W9](https://stacks.math.columbia.edu/tag/09W9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -165,3 +166,4 @@ theorem forgetFSharp_comp_ringedToposHom_comp (α : RingedSite.Hom A₃ A₄)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

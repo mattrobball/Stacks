@@ -61,13 +61,15 @@ into the family together with the vanishing `hzero` of the members it misses, an
 * [Stacks Project, Tag 0BA8](https://stacks.math.columbia.edu/tag/0BA8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0AYW], paragraph 1, at the family of irreducible components.** On a nonempty
 scheme proper over a field of dimension at most one the degree of a finite locally free module
@@ -82,7 +84,7 @@ bijectivity of the comparison map by
 `AlgebraicGeometry.exists_finite_bijective_stalk_pushforwardUnitSeriesMap_irreducibleComponent`.
 So the statement carries no hypothesis beyond the standing ones. -/
 theorem exists_curveDegree_eq_sum_irreducibleComponent (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [IsNoetherian X] [Nonempty X]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsNoetherian X] [Nonempty X]
     (hX : topologicalKrullDim X ≤ 1) (E : X.Modules) (n : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] :
     ∃ (N : ℕ) (C : ℕ → Set X) (hC : ∀ j, C j ∈ irreducibleComponents X),
@@ -91,9 +93,9 @@ theorem exists_curveDegree_eq_sum_irreducibleComponent (k : Type u) [Field k]
           ∑ j ∈ Finset.range N,
             @curveDegree k _ (X.irreducibleComponent (C j) (hC j))
               (X.irreducibleComponentι (C j) (hC j) ≫ f) _
-              (le_trans (IsClosedImmersion.isClosedEmbedding
+              (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
                 (X.irreducibleComponentι (C j) (hC j))).isInducing.topologicalKrullDim_le hX)
-              ((Scheme.Modules.pullback (X.irreducibleComponentι (C j) (hC j))).obj E) n
+              ((AlgebraicGeometry.Scheme.Modules.pullback (X.irreducibleComponentι (C j) (hC j))).obj E) n
               (isFiniteLocallyFreeOfRank_pullback
                 (X.irreducibleComponentι (C j) (hC j)) E n) := by
   obtain ⟨N, C, hNpos, hC, hCinj, hCsurj⟩ := exists_enumeration_irreducibleComponents X
@@ -108,3 +110,4 @@ theorem exists_curveDegree_eq_sum_irreducibleComponent (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

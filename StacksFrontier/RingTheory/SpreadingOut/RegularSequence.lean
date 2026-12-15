@@ -38,9 +38,10 @@ of `SpreadingOut.exists_away_regular_representation` is about `v⁻¹ • (numer
 harmless.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 universe u
 
@@ -94,9 +95,9 @@ private theorem span_range_mul_unit {A : Type*} [CommRing A] {n : ℕ} {c : A} (
 
 /-- Multiplying every term of a regular sequence by a unit gives a regular sequence. -/
 private theorem isRegular_ofFn_mul_unit {A : Type*} [CommRing A] {n : ℕ} {c : A} (hc : IsUnit c)
-    {x : Fin n → A} (h : IsRegular A (List.ofFn x)) :
-    IsRegular A (List.ofFn fun i => c * x i) := by
-  simpa only [List.map_ofFn, Function.comp_def] using h.map_mul_unit hc
+    {x : Fin n → A} (h : RingTheory.Sequence.IsRegular A (List.ofFn x)) :
+    RingTheory.Sequence.IsRegular A (List.ofFn fun i => c * x i) := by
+  simpa only [List.map_ofFn, Function.comp_def] using (RingTheory.Sequence.IsRegular.map_mul_unit h hc)
 
 /-- The numerators produced by `SpreadingOut.exists_common_numerators` generate, in the local
 ring, the same ideal as the original elements: their common denominator is a unit there. -/
@@ -119,11 +120,11 @@ variable {S : Type*} [CommRing S] [IsNoetherianRing S]
 localization of `S` away from an element outside `p` which, moreover, may be taken divisible by
 any prescribed element outside `p`. -/
 theorem regular_sequence_localize_away_dvd_of_atPrime (p : Ideal S) [p.IsPrime] (xs : List S)
-    (hp : IsRegular (LocalizedModule p.primeCompl S)
+    (hp : RingTheory.Sequence.IsRegular (LocalizedModule p.primeCompl S)
       (xs.map (algebraMap S (Localization.AtPrime p))))
     (a : S) (ha : a ∉ p) :
     ∃ g : S, g ∉ p ∧ a ∣ g ∧
-      IsRegular (LocalizedModule (Submonoid.powers g) S)
+      RingTheory.Sequence.IsRegular (LocalizedModule (Submonoid.powers g) S)
         (xs.map (algebraMap S (Localization.Away g))) := by
   obtain ⟨g₀, hg₀, hker₀, _⟩ := L_choose_g p xs hp
   let g := a * g₀
@@ -177,8 +178,8 @@ private def localizedModuleEquiv {S : Type*} [CommRing S] (T : Submonoid S) :
 /-- Regularity of a sequence on `S_T`, viewed as a localized module or as a ring. -/
 private theorem isRegular_localizedModule_iff {S : Type*} [CommRing S] (T : Submonoid S) {n : ℕ}
     (f : Fin n → S) :
-    IsRegular (LocalizedModule T S) ((List.ofFn f).map (algebraMap S (Localization T))) ↔
-      IsRegular (Localization T) (List.ofFn fun i => algebraMap S (Localization T) (f i)) := by
+    RingTheory.Sequence.IsRegular (LocalizedModule T S) ((List.ofFn f).map (algebraMap S (Localization T))) ↔
+      RingTheory.Sequence.IsRegular (Localization T) (List.ofFn fun i => algebraMap S (Localization T) (f i)) := by
   rw [List.map_ofFn]
   exact (localizedModuleEquiv T).isRegular_congr _
 
@@ -186,9 +187,9 @@ private theorem isRegular_localizedModule_iff {S : Type*} [CommRing S] (T : Subm
 stated for the localizations themselves rather than for `LocalizedModule`. -/
 theorem exists_away_regular_of_atPrime_regular (p : Ideal S) [p.IsPrime]
     {n : ℕ} (f : Fin n → S) (a : S) (ha : a ∉ p)
-    (hreg : IsRegular (Localization.AtPrime p)
+    (hreg : RingTheory.Sequence.IsRegular (Localization.AtPrime p)
       (List.ofFn fun i => algebraMap S (Localization.AtPrime p) (f i))) :
-    ∃ g : S, g ∉ p ∧ a ∣ g ∧ IsRegular (Localization.Away g)
+    ∃ g : S, g ∉ p ∧ a ∣ g ∧ RingTheory.Sequence.IsRegular (Localization.Away g)
       (List.ofFn fun i => algebraMap S (Localization.Away g) (f i)) := by
   obtain ⟨g, hg, hag, hr⟩ := regular_sequence_localize_away_dvd_of_atPrime p (List.ofFn f)
     ((isRegular_localizedModule_iff p.primeCompl f).2 hreg) a ha
@@ -254,18 +255,18 @@ regular there and whose quotient is again flat over `R`. -/
 theorem exists_away_regular_representation {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing R] [IsNoetherianRing S] [Algebra.FiniteType R S]
     (q : Ideal S) [q.IsPrime] {r : ℕ} (f : Fin r → Localization.AtPrime q)
-    (hf : IsRegular (Localization.AtPrime q) (List.ofFn f))
+    (hf : RingTheory.Sequence.IsRegular (Localization.AtPrime q) (List.ofFn f))
     (hflat : Module.Flat R (Localization.AtPrime q ⧸ Ideal.span (Set.range f))) :
     ∃ (g : S) (hg : g ∉ q) (f' : Fin r → Localization.Away g),
       (∀ i, localizationAwayToAtPrime g q hg (f' i) = f i) ∧
-      IsRegular (Localization.Away g) (List.ofFn f') ∧
+      RingTheory.Sequence.IsRegular (Localization.Away g) (List.ofFn f') ∧
       Module.Flat R (Localization.Away g ⧸ Ideal.span (Set.range f')) := by
   classical
   obtain ⟨a, ha, b, hb⟩ := exists_common_numerators q f
   have ha' : a ∈ q.primeCompl := ha
   have hu : IsUnit (algebraMap S (Localization.AtPrime q) a) :=
     IsLocalization.map_units (Localization.AtPrime q) (⟨a, ha'⟩ : q.primeCompl)
-  have hregb : IsRegular (Localization.AtPrime q)
+  have hregb : RingTheory.Sequence.IsRegular (Localization.AtPrime q)
       (List.ofFn fun i => algebraMap S (Localization.AtPrime q) (b i)) := by
     rw [funext hb]
     exact isRegular_ofFn_mul_unit hu hf
@@ -330,3 +331,4 @@ theorem exists_away_regular_representation {R S : Type u} [CommRing R] [CommRing
 end SpreadingOut
 
 end
+end Stacks

@@ -31,6 +31,7 @@ different universes while the characterisation needs them in one.
 * [Stacks Project, Tag 058K](https://stacks.math.columbia.edu/tag/058K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -132,3 +133,4 @@ theorem Algebra.mk_one_injective_of_universallyInjective
     (_root_.TensorProduct.lid R Q).symm.injective
 
 end
+end Stacks

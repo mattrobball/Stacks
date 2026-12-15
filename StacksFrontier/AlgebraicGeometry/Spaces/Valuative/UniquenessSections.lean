@@ -48,9 +48,10 @@ evaluating at the identity.
 * [Stacks Project, Tag 02XV](https://stacks.math.columbia.edu/tag/02XV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.PresheafOfCategories Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.PresheafOfCategories Opposite
 
 namespace AlgebraicGeometry.Space
 
@@ -99,7 +100,7 @@ theorem valuativeGenericRestriction_injective
 /-- Two sections of the category of elements of `F` over the site of `S` which agree on an object
 agree on every object mapping to it. -/
 theorem sectionOfBasedFunctor_eq_of_hom
-    (H K : BigFppfOver B S hS ⥤ (presheafOfCategories (F ⋙ typeToCat)).obj)
+    (H K : BigFppfOver B S hS ⥤ (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     (hH : H ⋙ discreteProjection F = 𝟭 _) (hK : K ⋙ discreteProjection F = 𝟭 _)
     {V W : BigFppfOver B S hS} (i : V ⟶ W)
     (h : sectionOfBasedFunctor H hH W = sectionOfBasedFunctor K hK W) :
@@ -118,7 +119,7 @@ of the site has a morphism to the whole spectrum, along which the agreement rest
 theorem sectionOfBasedFunctor_eq_of_uniqueness
     (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     (hu : ValuativeCriterion.Uniqueness p)
-    (H K : BigFppfOver B S hS ⥤ (presheafOfCategories (F ⋙ typeToCat)).obj)
+    (H K : BigFppfOver B S hS ⥤ (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     (hH : H ⋙ discreteProjection F = 𝟭 _) (hK : K ⋙ discreteProjection F = 𝟭 _)
     (R L : Type u) [CommRing R] [IsDomain R] [ValuationRing R]
     [Field L] [Algebra R L] [IsFractionRing R L]
@@ -147,3 +148,4 @@ theorem sectionOfBasedFunctor_eq_of_uniqueness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,20 +56,22 @@ which covers every application of Stacks 09TU in the source, among them 0D01 for
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.QuotSituation.toCoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -105,7 +107,7 @@ theorem isAlgebraicSpace_quotSitePresheafModel_of_existence
     (h0CXB : ∀ s : InverseSystemExistenceSituation.{u},
       ∃ F : Modules.{u, u} s.B (limitBase s.system) s.containsLimitBase s.X.left.obj
           s.X.left.property,
-          F.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite F) ∧
             IsFlatOver s.B (limitBase s.system) s.containsLimitBase s.X.left.property
                 s.X.hom.hom F ∧
             ∃ hcl : IsClosed
@@ -147,11 +149,11 @@ every model of `Quot_{F/X/B}` in the universe of the site is an algebraic space 
 Stacks 0CXB (`h0CXB`, as in
 `AlgebraicGeometry.Space.QuotSituation.isAlgebraicSpace_quotSitePresheafModel_of_existence`). -/
 theorem isLocallyOfFinitePresentation_toBase_of_existence
-    (hsep : IsSeparated B S hS D.f.hom) (hF : D.F.IsFinitePresentationOnSite)
+    (hsep : IsSeparated B S hS D.f.hom) (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (h0CXB : ∀ s : InverseSystemExistenceSituation.{u},
       ∃ F : Modules.{u, u} s.B (limitBase s.system) s.containsLimitBase s.X.left.obj
           s.X.left.property,
-          F.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite F) ∧
             IsFlatOver s.B (limitBase s.system) s.containsLimitBase s.X.left.property
                 s.X.hom.hom F ∧
             ∃ hcl : IsClosed
@@ -193,3 +195,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

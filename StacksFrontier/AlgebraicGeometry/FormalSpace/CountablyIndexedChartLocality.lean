@@ -147,15 +147,17 @@ after that identification.
 * [Stacks Project, Tag 0AKY](https://stacks.math.columbia.edu/tag/0AKY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A finite coproduct of countably indexed affine formal algebraic spaces -/
 
@@ -170,7 +172,7 @@ abbrev HasFormalAffineChartPullbacks : Prop :=
   ∀ {U T : FppfSheaf B S hS} (f : U ⟶ T), IsAffineFormalAlgebraicSpace B S hS U →
     IsRepresentableEtale B S hS f →
     ∀ (V : FppfSheaf B S hS) (v : V ⟶ T), IsAffineFormalAlgebraicSpace B S hS V →
-      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (pullback v f)
+      IsRepresentableEtale B S hS v → IsFormalAlgebraicSpace B S hS (Limits.pullback v f)
 
 /-- **The passage of a property of affine formal algebraic spaces to a finite disjoint union**: the
 step the source of Stacks 0AKX records as a "small detail omitted on finite disjoint unions of
@@ -225,9 +227,9 @@ theorem hasAffineEtaleRefinementWithProperty_of_descends (P : FppfSheaf B S hS �
       (IsRepresentableEtale.comp B S hS (hZet j k) (hfst j)) (hXici j)
   -- and the refined family covers `Y`
   have hcov : Sheaf.IsLocallySurjective
-      (Sigma.desc fun p : Σ j, K j ↦ c p.1 p.2 ≫ pullback.snd (fi p.1) g) :=
-    Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (fi j) g) c
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g fi hXisurj) hZsurj
+      (Limits.Sigma.desc fun p : Σ j, K j ↦ c p.1 p.2 ≫ pullback.snd (fi p.1) g) :=
+    CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma_comp (fun j ↦ pullback.snd (fi j) g) c
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd g fi hXisurj) hZsurj
   obtain ⟨σ, hfinite, κ, hsub⟩ :=
     exists_finite_subcover_of_isAffineFormalAlgebraicSpace B S hS Y
       (fun p : Σ j, K j ↦ Zc p.1 p.2)
@@ -236,7 +238,7 @@ theorem hasAffineEtaleRefinementWithProperty_of_descends (P : FppfSheaf B S hS �
         fun p ↦ IsRepresentableEtale.comp B S hS (hZet p.1 p.2) (hsnd p.1), hcov⟩
   have hce := hCoproductEtale σ _ Y _ hfinite hsub.2.1
   exact ⟨∐ fun s ↦ Zc (κ s).1 (κ s).2,
-    Sigma.desc fun s ↦ c (κ s).1 (κ s).2 ≫ pullback.snd (fi (κ s).1) g,
+    Limits.Sigma.desc fun s ↦ c (κ s).1 (κ s).2 ≫ pullback.snd (fi (κ s).1) g,
     finiteCoproductsAffineFormal B S hS σ _ hfinite hsub.1,
     hPsigma σ _ hfinite hsub.1 (fun s ↦ hZci (κ s).1 (κ s).2), hce.1,
     isSurjective_of_isLocallySurjective B S hS hsub.2.2,
@@ -325,3 +327,4 @@ theorem isCountablyIndexed_of_isRepresentableEtale_of_hasAffineEtaleAtlas
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

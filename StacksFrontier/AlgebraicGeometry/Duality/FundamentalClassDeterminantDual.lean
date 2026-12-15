@@ -75,12 +75,12 @@ variable {R S : Type*} [CommRing R] [CommRing S] {M N : Type*} [AddCommGroup M] 
   [AddCommGroup N'] [Module S N']
 
 /-- **Naturality of the determinant pairing under a semilinear base change.** -/
-theorem pairingDual_map_powMapₛₗ (ρ : R →+* S) (φ : M →ₗ[R] Module.Dual R N)
+theorem _root_.Stacks.ExteriorAlgebra.pairingDual_map_powMapₛₗ (ρ : R →+* S) (φ : M →ₗ[R] Module.Dual R N)
     (φ' : M' →ₗ[S] Module.Dual S N') (uM : M →ₛₗ[ρ] M') (uN : N →ₛₗ[ρ] N')
     (h : ∀ m n, φ' (uM m) (uN n) = ρ (φ m n)) (k : ℕ) (ω : ⋀[R]^k M) (η : ⋀[R]^k N) :
     ρ ((exteriorPower.pairingDual R N k ∘ₗ exteriorPower.map k φ) ω η) =
       (exteriorPower.pairingDual S N' k ∘ₗ exteriorPower.map k φ')
-        (powMapₛₗ k ρ uM ω) (powMapₛₗ k ρ uN η) := by
+        (Stacks.ExteriorAlgebra.powMapₛₗ k ρ uM ω) (Stacks.ExteriorAlgebra.powMapₛₗ k ρ uN η) := by
   have hω : ω ∈ (⊤ : Submodule R (⋀[R]^k M)) := Submodule.mem_top
   rw [← exteriorPower.ιMulti_span] at hω
   induction hω using Submodule.span_induction generalizing η with
@@ -91,7 +91,7 @@ theorem pairingDual_map_powMapₛₗ (ρ : R →+* S) (φ : M →ₗ[R] Module.D
     induction hη using Submodule.span_induction with
     | mem y hy =>
       obtain ⟨t, rfl⟩ := hy
-      simp only [LinearMap.comp_apply, exteriorPower.map_apply_ιMulti, powMapₛₗ_ιMulti,
+      simp only [LinearMap.comp_apply, exteriorPower.map_apply_ιMulti, Stacks.ExteriorAlgebra.powMapₛₗ_ιMulti,
         exteriorPower.pairingDual_ιMulti_ιMulti, Function.comp_apply, RingHom.map_det]
       congr 1
       ext i j
@@ -105,7 +105,7 @@ theorem pairingDual_map_powMapₛₗ (ρ : R →+* S) (φ : M →ₗ[R] Module.D
     simp only [map_smul, LinearMap.map_smulₛₗ, LinearMap.smul_apply, smul_eq_mul, map_mul, hx]
 
 /-- The determinant pairing on wedges. -/
-theorem pairingDual_map_ιMulti_ιMulti (φ : M →ₗ[R] Module.Dual R N) (k : ℕ) (s : Fin k → M)
+theorem _root_.Stacks.ExteriorAlgebra.pairingDual_map_ιMulti_ιMulti (φ : M →ₗ[R] Module.Dual R N) (k : ℕ) (s : Fin k → M)
     (t : Fin k → N) :
     (exteriorPower.pairingDual R N k ∘ₗ exteriorPower.map k φ) (exteriorPower.ιMulti R k s)
         (exteriorPower.ιMulti R k t) =
@@ -114,7 +114,7 @@ theorem pairingDual_map_ιMulti_ιMulti (φ : M →ₗ[R] Module.Dual R N) (k : 
     exteriorPower.pairingDual_ιMulti_ιMulti, Function.comp_apply]
 
 /-- **The top wedge of a spanning family of `n` vectors generates the `n`-th exterior power.** -/
-theorem span_singleton_ιMulti_eq_top {k : ℕ} (v : Fin k → M)
+theorem _root_.Stacks.ExteriorAlgebra.span_singleton_ιMulti_eq_top {k : ℕ} (v : Fin k → M)
     (hv : Submodule.span R (Set.range v) = ⊤) :
     Submodule.span R {exteriorPower.ιMulti R k v} = (⊤ : Submodule R (⋀[R]^k M)) := by
   classical
@@ -136,7 +136,7 @@ theorem span_singleton_ιMulti_eq_top {k : ℕ} (v : Fin k → M)
     exact Submodule.zero_mem _
 
 /-- A generator of a cyclic module is carried to a generator by a linear equivalence. -/
-theorem span_singleton_linearEquiv_symm_eq_top (e : M ≃ₗ[R] N) (b : N)
+theorem _root_.Stacks.ExteriorAlgebra.span_singleton_linearEquiv_symm_eq_top (e : M ≃ₗ[R] N) (b : N)
     (h : Submodule.span R {b} = ⊤) : Submodule.span R {e.symm b} = ⊤ := by
   have h3 := congrArg (Submodule.map e.symm.toLinearMap) h
   rwa [Submodule.map_span, Set.image_singleton, Submodule.map_top,
@@ -144,7 +144,7 @@ theorem span_singleton_linearEquiv_symm_eq_top (e : M ≃ₗ[R] N) (b : N)
 
 /-- **A linear map between cyclic modules sending a generator to a torsion-free generator is
 bijective.** -/
-theorem bijective_of_span_singleton {T U : Type*} [AddCommGroup T] [Module R T] [AddCommGroup U]
+theorem _root_.Stacks.ExteriorAlgebra.bijective_of_span_singleton {T U : Type*} [AddCommGroup T] [Module R T] [AddCommGroup U]
     [Module R U] (f : T →ₗ[R] U) (τ : T) (u : U) (hτ : Submodule.span R {τ} = ⊤)
     (hu : Submodule.span R {u} = ⊤) (hfree : ∀ a : R, a • u = 0 → a = 0) (hf : f τ = u) :
     Function.Bijective f := by
@@ -158,7 +158,7 @@ theorem bijective_of_span_singleton {T U : Type*} [AddCommGroup T] [Module R T] 
 
 /-- A linear map conjugated by identifications with tensor products is a left tensoring as soon
 as it is one on pure tensors. -/
-theorem linearEquiv_comp_eq_lTensor {A B B' S S' : Type*} [AddCommGroup A] [Module R A]
+theorem _root_.Stacks.ExteriorAlgebra.linearEquiv_comp_eq_lTensor {A B B' S S' : Type*} [AddCommGroup A] [Module R A]
     [AddCommGroup B] [Module R B] [AddCommGroup B'] [Module R B'] [AddCommGroup S] [Module R S]
     [AddCommGroup S'] [Module R S'] (e : S ≃ₗ[R] A ⊗[R] B) (e' : S' ≃ₗ[R] A ⊗[R] B')
     (φ : S →ₗ[R] S') (g : B →ₗ[R] B') (h : ∀ a b, e' (φ (e.symm (a ⊗ₜ b))) = a ⊗ₜ g b)
@@ -171,7 +171,7 @@ theorem linearEquiv_comp_eq_lTensor {A B B' S S' : Type*} [AddCommGroup A] [Modu
   simpa only [LinearEquiv.symm_apply_apply] using key (e z)
 
 /-- **Tensoring with a free module of rank one detects bijectivity.** -/
-theorem bijective_lTensor_iff {A B B' : Type*} [AddCommGroup A] [Module R A] [AddCommGroup B]
+theorem _root_.Stacks.ExteriorAlgebra.bijective_lTensor_iff {A B B' : Type*} [AddCommGroup A] [Module R A] [AddCommGroup B]
     [Module R B] [AddCommGroup B'] [Module R B'] (e : A ≃ₗ[R] R) (g : B →ₗ[R] B') :
     Function.Bijective (LinearMap.lTensor A g) ↔ Function.Bijective g := by
   let eB := (TensorProduct.congr e (LinearEquiv.refl R B)).trans (TensorProduct.lid R B)
@@ -198,12 +198,12 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 
 /-- The dual `E^∨ = SheafHom(E, O_X)` of a sheaf of modules on a space. -/
 noncomputable abbrev dualMod
-    (E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
-    _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
+    (E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :
+    _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
   Stacks.SheafOfModules.dualSheaf Osharp.obj
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E
 
-variable (E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable (E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 /-- The value of a local section of the dual on a local section. -/
 noncomputable def dualEvalLinear (V : (Opens ↥X)ᵒᵖ) :
@@ -211,7 +211,7 @@ noncomputable def dualEvalLinear (V : (Opens ↥X)ᵒᵖ) :
       Module.Dual ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj V) (E.val.obj V) where
   toFun lam :=
     { toFun := fun e => Stacks.SheafOfModules.evalSection Osharp.obj E.val
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val V lam e
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val V lam e
       map_add' := fun e e' => Stacks.SheafOfModules.evalSection_add_right _ _ _ V lam e e'
       map_smul' := fun a e => Stacks.SheafOfModules.evalSection_smul_right _ _ _ V a lam e }
   map_add' lam lam' := LinearMap.ext fun e =>
@@ -237,7 +237,7 @@ theorem dualEvalLinear_restrict {V W : (Opens ↥X)ᵒᵖ} (f : V ⟶ W) (lam : 
     dualEvalLinear E W ((dualMod E).val.restrictₛₗ f lam) (E.val.restrictₛₗ f e) =
       ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).map f).hom (dualEvalLinear E V lam e) :=
   Stacks.SheafOfModules.evalSection_naturality Osharp.obj E.val
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val f lam e
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val f lam e
 
 /-- **The sectionwise determinant pairing commutes with restriction.** -/
 theorem detPairingSections_naturality (n : ℕ) {V W : (Opens ↥X)ᵒᵖ} (f : V ⟶ W)
@@ -258,7 +258,7 @@ theorem detPairingSections_naturality (n : ℕ) {V W : (Opens ↥X)ᵒᵖ} (f : 
 noncomputable def detBilinear (n : ℕ) :
     Stacks.BilinearMap (PresheafOfModules.extPow n (dualMod E).val)
       (PresheafOfModules.extPow n E.val)
-      (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val where
+      (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val where
   app V := AddMonoidHom.mk' (fun ω => (detPairingSections E n V ω).toAddMonoidHom)
     (fun ω ω' => AddMonoidHom.ext fun η =>
       LinearMap.congr_fun (map_add (detPairingSections E n V) ω ω') η)
@@ -280,14 +280,14 @@ end DualPairing
 section Comparison
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) M)
+  {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) M)
 
 /-- The comparison morphism of Tag 01CG from the presheaf of sectionwise exterior powers to
 the exterior power. -/
 noncomputable abbrev extCmp (n : ℕ) :
     PresheafOfModules.extPow n M.val ⟶ (A.exteriorPower n).val :=
-  A.exterior.extPowCmp (hO := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
+  A.exterior.extPowCmp (hO := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property)
     A.exteriorGenerator A.exterior_isExteriorAlgebra.1 n
 
 /-- The comparison `extCmp A n` sends `s₁ ∧ ⋯ ∧ sₙ` to the wedge section of `s`. -/
@@ -301,12 +301,12 @@ theorem extCmp_ιMulti (n : ℕ) (V : (Opens ↥X)ᵒᵖ) (s : Fin n → M.val.o
 theorem isLocallyInjective_extCmp (n : ℕ) :
     PresheafOfModules.IsLocallyInjective (Opens.grothendieckTopology ↥X) (extCmp A n) := by
   have hfac := congrArg (fun h => (PresheafOfModules.toPresheaf _).map h)
-    (_root_.SheafOfModules.extPowCmp_eq_sheafifyUnit_comp M A.exterior A.exteriorGenerator
+    (SheafOfModules.extPowCmp_eq_sheafifyUnit_comp M A.exterior A.exteriorGenerator
       A.exterior_isExteriorAlgebra.1 A.exterior_isExteriorAlgebra n)
   have hiso : Presheaf.IsLocallyInjective (Opens.grothendieckTopology ↥X)
-      ((PresheafOfModules.toPresheaf (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj).map
-        ((_root_.SheafOfModules.forget (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
-          (_root_.SheafOfModules.exteriorPieceIso M A.exterior A.exteriorGenerator
+      ((PresheafOfModules.toPresheaf (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj).map
+        ((_root_.SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
+          (SheafOfModules.exteriorPieceIso M A.exterior A.exteriorGenerator
             A.exterior_isExteriorAlgebra (n : ℤ)).hom)) := inferInstance
   exact Stacks.TensorCoherence.isLocallyInjective_of_fac _ _
     (((PresheafOfModules.toPresheaf _).map_comp _ _).symm.trans hfac.symm) inferInstance hiso
@@ -315,12 +315,12 @@ theorem isLocallyInjective_extCmp (n : ℕ) :
 theorem isLocallySurjective_extCmp (n : ℕ) :
     PresheafOfModules.IsLocallySurjective (Opens.grothendieckTopology ↥X) (extCmp A n) := by
   have hfac := congrArg (fun h => (PresheafOfModules.toPresheaf _).map h)
-    (_root_.SheafOfModules.extPowCmp_eq_sheafifyUnit_comp M A.exterior A.exteriorGenerator
+    (SheafOfModules.extPowCmp_eq_sheafifyUnit_comp M A.exterior A.exteriorGenerator
       A.exterior_isExteriorAlgebra.1 A.exterior_isExteriorAlgebra n)
   have hiso : Presheaf.IsLocallySurjective (Opens.grothendieckTopology ↥X)
-      ((PresheafOfModules.toPresheaf (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj).map
-        ((_root_.SheafOfModules.forget (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
-          (_root_.SheafOfModules.exteriorPieceIso M A.exterior A.exteriorGenerator
+      ((PresheafOfModules.toPresheaf (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj).map
+        ((_root_.SheafOfModules.forget (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).map
+          (SheafOfModules.exteriorPieceIso M A.exterior A.exteriorGenerator
             A.exterior_isExteriorAlgebra (n : ℤ)).hom)) := inferInstance
   exact Stacks.TensorCoherence.isLocallySurjective_of_fac _ _
     (((PresheafOfModules.toPresheaf _).map_comp _ _).symm.trans hfac.symm) inferInstance hiso
@@ -332,25 +332,25 @@ end Comparison
 section SheafPairing
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (BD : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+  {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (BD : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (dualMod E))
-  (BE : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
+  (BE : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
 
 /-- The determinant pairing on local sections of the two exterior powers, extended from the
 sectionwise exterior powers along the comparison of Tag 01CG in each variable. -/
 noncomputable def detSheafBilinear (n : ℕ) :
     Stacks.BilinearMap (BD.exteriorPower n).val (BE.exteriorPower n).val
-      (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val :=
+      (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val :=
   haveI := isLocallyInjective_extCmp BD n
   haveI := isLocallySurjective_extCmp BD n
   haveI := isLocallyInjective_extCmp BE n
   haveI := isLocallySurjective_extCmp BE n
   (Stacks.BilinearMap.compLeftEquiv
-      (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
+      (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
       (extCmp BD n)).symm
     ((Stacks.BilinearMap.compRightEquiv
-      (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
+      (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
       (extCmp BE n)).symm (detBilinear E n))
 
 /-- On images of the comparison morphisms, `detSheafBilinear BD BE n` agrees with the
@@ -365,12 +365,12 @@ theorem detSheafBilinear_extCmp (n : ℕ) (V : (Opens ↥X)ᵒᵖ)
   have := isLocallyInjective_extCmp BE n
   have := isLocallySurjective_extCmp BE n
   have h1 := Stacks.BilinearMap.extendVal_app
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
     (extCmp BD n) ((Stacks.BilinearMap.compRightEquiv
-      (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
+      (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
       (extCmp BE n)).symm (detBilinear E n)) ω ((extCmp BE n).app V η)
   have h2 := Stacks.BilinearMap.extendVal_app
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).isSheaf
     (extCmp BE n) (detBilinear E n).flip η ω
   exact h1.trans h2
 
@@ -379,9 +379,9 @@ theorem detSheafBilinear_extCmp (n : ℕ) (V : (Opens ↥X)ᵒᵖ)
 noncomputable def detDualPairing (n : ℕ) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (BD.exteriorPower n)).obj
         (BE.exteriorPower n) ⟶
-      _root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
+      _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
   PresheafOfModules.tensorSheafDesc (F := BD.exteriorPower n) (G := BE.exteriorPower n)
-    (Q := _root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (Q := _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (PresheafOfModules.ofBilinear (detSheafBilinear BD BE n))
 
 /-- **The determinant pairing on wedges of local sections** is the determinant of the matrix of
@@ -395,7 +395,7 @@ theorem detDualPairing_wedge (n : ℕ) (V : (Opens ↥X)ᵒᵖ) (s : Fin n → (
       Matrix.det (Matrix.of fun i j => dualEvalLinear E V (s j) (t i)) := by
   refine (PresheafOfModules.tensorSheafDesc_unit (F := BD.exteriorPower n)
     (G := BE.exteriorPower n)
-    (Q := _root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (Q := _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (PresheafOfModules.ofBilinear (detSheafBilinear BD BE n)) V
     (Stacks.SheafOfModules.TopWedge.wedgeSec BD V n s)
     (Stacks.SheafOfModules.TopWedge.wedgeSec BE V n t)).trans ?_
@@ -416,15 +416,15 @@ end SheafPairing
 section Frame
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- A local frame of `E` on an open `V`: a finite dual basis indexed by `Fin n` whose dual
 coordinates are dual to its sections. -/
 structure LocalFrame (E : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (n : ℕ) (V : Opens ↥X) where
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (n : ℕ) (V : Opens ↥X) where
   /-- The underlying finite dual basis. -/
   b : Stacks.SheafOfModules.FiniteDualBasis Osharp.obj
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E V (Fin n)
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E V (Fin n)
   /-- The dual coordinates are dual to the sections. -/
   eval_e (i j : Fin n) : Stacks.SheafOfModules.dualEval (b.lam i) (b.e j) =
     if j = i then 1 else 0
@@ -432,9 +432,9 @@ structure LocalFrame (E : _root_.SheafOfModules.{u}
 /-- Reindexing a finite dual basis along an equivalence of index types. -/
 noncomputable def finiteDualBasisReindex {V : Opens ↥X} {I I' : Type*} [Fintype I] [Fintype I']
     (b : Stacks.SheafOfModules.FiniteDualBasis Osharp.obj
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E V I) (σ : I ≃ I') :
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E V I) (σ : I ≃ I') :
     Stacks.SheafOfModules.FiniteDualBasis Osharp.obj
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E V I' where
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property E V I' where
   e k := b.e (σ.symm k)
   lam k := b.lam (σ.symm k)
   span W g := (Fintype.sum_equiv σ.symm _ _ fun _ => rfl).trans (b.span W g)
@@ -443,18 +443,18 @@ noncomputable def finiteDualBasisReindex {V : Opens ↥X} {I I' : Type*} [Fintyp
 `FiniteDualBasis.ofRetract` evaluate on its sections as the Kronecker delta. -/
 theorem dualEval_retract {V : Opens ↥X} {I : Type u} [Fintype I] [DecidableEq I]
     (h : Retract (E.over V) (_root_.SheafOfModules.free
-      (R := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).over V) I))
+      (R := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).over V) I))
     (hri : h.r ≫ h.i = 𝟙 _) (i j : I) :
     Stacks.SheafOfModules.dualEval
         ((Stacks.SheafOfModules.FiniteDualBasis.ofRetract Osharp.obj
-          (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property h).lam i)
+          (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property h).lam i)
         ((Stacks.SheafOfModules.FiniteDualBasis.ofRetract Osharp.obj
-          (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property h).e j) =
+          (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property h).e j) =
       if j = i then 1 else 0 := by
   have key : (_root_.SheafOfModules.ιFree j ≫ h.r ≫ h.i ≫
       Stacks.SheafOfModules.freeProj i).val.app (op (Over.mk (𝟙 V)))
         (Stacks.SheafOfModules.unitOne (op (Over.mk (𝟙 V)))) =
-      (if j = i then (1 : (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op V))
+      (if j = i then (1 : (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op V))
         else 0) := by
     rw [← Category.assoc h.r, hri, Category.id_comp,
       Stacks.SheafOfModules.ιFree_comp_freeProj]
@@ -476,11 +476,11 @@ theorem exists_localFrame (n : ℕ)
   let σ : (q.generators i).I ≃ Fin n := (hr i).some
   let : Fintype (q.generators i).I := Fintype.ofEquiv (Fin n) σ.symm
   let h : Retract (E.over (q.X i)) (_root_.SheafOfModules.free
-      (R := (toRingCat (Opens.grothendieckTopology ↥X) Osharp).over (q.X i))
+      (R := (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).over (q.X i))
       (q.generators i).I) :=
     ⟨inv (q.generators i).π, (q.generators i).π, IsIso.inv_hom_id _⟩
   let b := Stacks.SheafOfModules.FiniteDualBasis.ofRetract Osharp.obj
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property h
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property h
   refine ⟨q.X i, hi, ⟨⟨finiteDualBasisReindex b σ, fun k l => ?_⟩⟩⟩
   have := dualEval_retract h (IsIso.hom_inv_id _) (σ.symm k) (σ.symm l)
   refine this.trans ?_
@@ -524,9 +524,9 @@ theorem LocalFrame.span_germ_lam {n : ℕ} {V : Opens ↥X} (F : LocalFrame E n 
         ⊤ :=
   span_germ_of_forall_eq_sum (dualMod E).val F.b.lam
     (fun _ hle g => ⟨_, Stacks.SheafOfModules.FiniteDualBasis.eq_sum_smul_lam Osharp.obj
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
       (Stacks.SheafOfModules.FiniteDualBasis.restrict Osharp.obj
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property F.b (homOfLE hle)) g⟩) x hx
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property F.b (homOfLE hle)) g⟩) x hx
 
 end Frame
 
@@ -539,8 +539,8 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 /-- **The germ of the wedge of a family whose germs span generates the stalk of the exterior
 power.** -/
 theorem span_germ_wedgeSec_eq_top
-    {M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) M)
+    {M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) M)
     {n : ℕ} {V : Opens ↥X} (s : Fin n → M.val.obj (op V)) (x : ↥X) (hx : x ∈ V)
     (hs : Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x)
       (Set.range fun i => TopCat.Presheaf.germ M.val.presheaf V x hx (s i)) = ⊤) :
@@ -549,7 +549,7 @@ theorem span_germ_wedgeSec_eq_top
         (Stacks.SheafOfModules.TopWedge.wedgeSec A (op V) n s)} = ⊤ := by
   have h1 := ExteriorAlgebra.span_singleton_ιMulti_eq_top
     (fun i => TopCat.Presheaf.germ M.val.presheaf V x hx (s i)) hs
-  have h2 := _root_.SheafOfModules.exteriorPowerStalkEquiv_symm_ιMulti_germ A n x V hx s
+  have h2 := SheafOfModules.exteriorPowerStalkEquiv_symm_ιMulti_germ A n x V hx s
   have h3 := ExteriorAlgebra.span_singleton_linearEquiv_symm_eq_top
     (A.exteriorPowerStalkEquiv n x) _ h1
   exact Eq.trans (congrArg (fun z => Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x) {z})
@@ -558,38 +558,38 @@ theorem span_germ_wedgeSec_eq_top
 /-- The unit section of the structure sheaf over an open, as a section of the unit sheaf of
 modules. -/
 noncomputable abbrev unitOneAt (V : Opens ↥X) :
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.obj
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.obj
       (op V) :=
   Stacks.SheafOfModules.unitOne (op V)
 
 /-- The germ of a section `c` of the unit sheaf of modules is the germ of `c` in the
 structure sheaf acting on the germ of `1`. -/
 theorem germ_unit_eq_smul (V : Opens ↥X) (x : ↥X) (hx : x ∈ V)
-    (c : (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.obj
+    (c : (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.obj
       (op V)) :
     TopCat.Presheaf.germ
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
         V x hx c =
       TopCat.Presheaf.germ Osharp.obj V x hx c • TopCat.Presheaf.germ
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
         V x hx (unitOneAt V) := by
   refine Eq.trans ?_ (PresheafOfModules.germ_smul
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val x V hx
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val x V hx
     c (unitOneAt V))
   exact congrArg (TopCat.Presheaf.germ
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
     V x hx) (mul_one (M := (Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj (op V)) c).symm
 
 /-- The germ of `1` at a point does not depend on the open neighbourhood. -/
 theorem germ_unitOneAt_res {V W : Opens ↥X} (hle : W ≤ V) (x : ↥X) (hx : x ∈ W) :
     TopCat.Presheaf.germ
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
         W x hx (unitOneAt W) =
       TopCat.Presheaf.germ
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
         V x (hle hx) (unitOneAt V) := by
   refine Eq.trans ?_ (TopCat.Presheaf.germ_res_apply
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
     (homOfLE hle) x hx (unitOneAt V))
   exact congrArg _ (map_one ((Osharp.obj ⋙ forget₂ CommRingCat RingCat).map
     (homOfLE hle).op).hom).symm
@@ -598,7 +598,7 @@ theorem germ_unitOneAt_res {V W : Opens ↥X} (hle : W ≤ V) (x : ↥X) (hx : x
 theorem span_germ_unitOneAt (V : Opens ↥X) (x : ↥X) (hx : x ∈ V) :
     Submodule.span ↑(TopCat.Presheaf.stalk Osharp.obj x)
       {TopCat.Presheaf.germ
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
         V x hx (unitOneAt V)} = ⊤ := by
   refine eq_top_iff.2 fun z _ => ?_
   obtain ⟨W, hle, hxW, c, rfl⟩ := TopCat.Presheaf.exists_le_germ_eq _ z hx
@@ -609,23 +609,23 @@ theorem span_germ_unitOneAt (V : Opens ↥X) (x : ↥X) (hx : x ∈ V) :
 theorem eq_zero_of_smul_germ_unitOneAt (V : Opens ↥X) (x : ↥X) (hx : x ∈ V)
     (a : ↑(TopCat.Presheaf.stalk Osharp.obj x))
     (ha : a • TopCat.Presheaf.germ
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
         V x hx (unitOneAt V) = 0) : a = 0 := by
   obtain ⟨W, hle, hxW, c, rfl⟩ := TopCat.Presheaf.exists_le_germ_eq Osharp.obj a hx
   rw [← germ_unitOneAt_res hle x hxW, ← germ_unit_eq_smul W x hxW c] at ha
   have ha' := ha.trans (map_zero (ConcreteCategory.hom (TopCat.Presheaf.germ
-      (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+      (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
       W x hxW))).symm
   obtain ⟨W', hxW', i, i', h⟩ := TopCat.Presheaf.germ_eq
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
     x hxW hxW c 0 ha'
   have h0 : Osharp.obj.map i.op c = 0 := h.trans (map_zero _)
   rw [← TopCat.Presheaf.germ_res_apply Osharp.obj i x hxW', h0, map_zero]
 
-variable {E : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (BD : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+variable {E : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (BD : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (dualMod E))
-  (BE : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
+  (BE : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
 
 /-- On a local frame the determinant of the matrix of values is one. -/
 theorem LocalFrame.det_eq_one {n : ℕ} {V : Opens ↥X} (F : LocalFrame E n V) :
@@ -647,7 +647,7 @@ private theorem stalkMapL_detDualPairing_germ_wedge {n : ℕ} {V : Opens ↥X} (
             TopCat.Presheaf.germ (BE.exteriorPower n).val.presheaf V x hx
               (Stacks.SheafOfModules.TopWedge.wedgeSec BE (op V) n F.b.e))) =
       TopCat.Presheaf.germ
-        (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+        (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
         V x hx (unitOneAt V) := by
   have hsymm := (LinearEquiv.symm_apply_eq _).2
     (PresheafOfModules.tensorSheafStalkEquiv_tensorSheafGerm Osharp (BD.exteriorPower n)
@@ -656,7 +656,7 @@ private theorem stalkMapL_detDualPairing_germ_wedge {n : ℕ} {V : Opens ↥X} (
   rw [hsymm]
   refine (PresheafOfModules.stalkMapL_germ x (detDualPairing BD BE n).val V hx _).trans ?_
   refine congrArg (TopCat.Presheaf.germ
-    (_root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
+    (_root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf
     V x hx) ?_
   exact (detDualPairing_wedge BD BE n (op V) F.b.lam F.b.e).trans F.det_eq_one
 
@@ -699,7 +699,7 @@ theorem nonempty_stalk_exteriorPower_dual_linearEquiv (n : ℕ)
   have hP := ExteriorAlgebra.bijective_of_span_singleton
     (LinearMap.toSpanSingleton ↑(TopCat.Presheaf.stalk Osharp.obj x) _
       (TopCat.Presheaf.germ (_root_.SheafOfModules.unit
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf V x hx (unitOneAt V)))
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf V x hx (unitOneAt V)))
     1 _ (Submodule.span_singleton_eq_top_iff _ _ |>.2 fun a => ⟨a, by simp⟩)
     (span_germ_unitOneAt V x hx) (eq_zero_of_smul_germ_unitOneAt V x hx) (one_smul _ _)
   let eP := LinearEquiv.ofBijective _ hP
@@ -707,7 +707,7 @@ theorem nonempty_stalk_exteriorPower_dual_linearEquiv (n : ℕ)
     (Stacks.SheafOfModules.TopWedge.wedgeSec BE (op V) n F.b.e)
   let φ : ↑(TopCat.Presheaf.stalk (BD.exteriorPower n).val.presheaf x) →ₗ[
       ↑(TopCat.Presheaf.stalk Osharp.obj x)] ↑(TopCat.Presheaf.stalk (_root_.SheafOfModules.unit
-        (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf x) :=
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).val.presheaf x) :=
     PresheafOfModules.stalkMapL x (detDualPairing BD BE n).val ∘ₗ
       (PresheafOfModules.tensorSheafStalkEquiv Osharp (BD.exteriorPower n) (BE.exteriorPower n)
         x).symm.toLinearMap ∘ₗ (TensorProduct.mk _ _ _).flip l0

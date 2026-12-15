@@ -41,6 +41,7 @@ affine chart at a prime.
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -49,6 +50,7 @@ open scoped nonZeroDivisors
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The germ of the spectrum of a local ring at its closed point is an isomorphism.** It is
 the global-sections comparison `Γ(Spec R, ⊤) ≅ R` followed by the inverse of Mathlib's
@@ -58,12 +60,12 @@ The point is given as any point equal to the closed point, so that a consumer ho
 equality `g.base y = IsLocalRing.closedPoint R` can substitute it rather than rewrite under the
 dependent type of the germ. -/
 theorem isIso_germ_top_of_eq_closedPoint (R : CommRingCat.{u}) [IsLocalRing R]
-    (p : Spec R) (hp : p = IsLocalRing.closedPoint R) :
-    IsIso ((Spec R).presheaf.germ ⊤ p trivial) := by
+    (p : AlgebraicGeometry.Spec R) (hp : p = IsLocalRing.closedPoint R) :
+    IsIso ((AlgebraicGeometry.Spec R).presheaf.germ ⊤ p trivial) := by
   subst hp
-  have h : (Spec R).presheaf.germ ⊤ (IsLocalRing.closedPoint R) trivial =
-      (Scheme.ΓSpecIso R).hom ≫ (stalkClosedPointIso R).inv :=
-    (stalkClosedPointIso R).eq_comp_inv.mpr (germ_stalkClosedPointIso_hom R)
+  have h : (AlgebraicGeometry.Spec R).presheaf.germ ⊤ (IsLocalRing.closedPoint R) trivial =
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).hom ≫ (AlgebraicGeometry.stalkClosedPointIso R).inv :=
+    (AlgebraicGeometry.stalkClosedPointIso R).eq_comp_inv.mpr (AlgebraicGeometry.germ_stalkClosedPointIso_hom R)
   rw [h]
   infer_instance
 
@@ -82,56 +84,57 @@ functions can pass them by name: instance search bridges no two spellings of the
 functions on a chart, and the ones the small étale site produces are not the ones written
 here. -/
 theorem exists_isUnit_eq_appTop_of_isUnit_of_flat
-    (R : CommRingCat.{u}) [IsLocalRing R] (Y : Scheme.{u}) [IsAffine Y]
-    (g : Y ⟶ Spec R) [AlgebraicGeometry.Flat g] (y : Y)
+    (R : CommRingCat.{u}) [IsLocalRing R] (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y]
+    (g : Y ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.Flat g] (y : Y)
     (hy : g.base y = IsLocalRing.closedPoint R)
     {K KO : Type*} [CommRing K] [CommRing KO]
-    [algK : Algebra ↥Γ(Spec R, ⊤) K] [fracK : IsFractionRing ↥Γ(Spec R, ⊤) K]
+    [algK : Algebra ↥Γ(AlgebraicGeometry.Spec R, ⊤) K] [fracK : IsFractionRing ↥Γ(AlgebraicGeometry.Spec R, ⊤) K]
     [algKO : Algebra ↥Γ(Y, ⊤) KO] [fracKO : IsFractionRing ↥Γ(Y, ⊤) KO]
     (ρ : K →+* KO)
-    (hρ : ∀ a : ↥Γ(Spec R, ⊤),
-      ρ (algebraMap ↥Γ(Spec R, ⊤) K a) = algebraMap ↥Γ(Y, ⊤) KO (g.appTop.hom a))
+    (hρ : ∀ a : ↥Γ(AlgebraicGeometry.Spec R, ⊤),
+      ρ (algebraMap ↥Γ(AlgebraicGeometry.Spec R, ⊤) K a) = algebraMap ↥Γ(Y, ⊤) KO (g.appTop.hom a))
     {c : K} {v : ↥Γ(Y, ⊤)} (hv : IsUnit v) (hc : ρ c = algebraMap ↥Γ(Y, ⊤) KO v) :
-    ∃ a : ↥Γ(Spec R, ⊤), IsUnit a ∧ c = algebraMap ↥Γ(Spec R, ⊤) K a := by
+    ∃ a : ↥Γ(AlgebraicGeometry.Spec R, ⊤), IsUnit a ∧ c = algebraMap ↥Γ(AlgebraicGeometry.Spec R, ⊤) K a := by
   -- `Γ(Spec R, ⊤)` is a local ring, being isomorphic to `R`.
-  have hlocA : IsLocalRing ↥Γ(Spec R, ⊤) :=
-    (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.symm.isLocalRing
+  have hlocA : IsLocalRing ↥Γ(AlgebraicGeometry.Spec R, ⊤) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.symm.isLocalRing
   -- The three algebra structures, chosen so that the scalar tower is an identity.
-  let algAO : Algebra ↥Γ(Spec R, ⊤) ↥Γ(Y, ⊤) := g.appTop.hom.toAlgebra
+  let algAO : Algebra ↥Γ(AlgebraicGeometry.Spec R, ⊤) ↥Γ(Y, ⊤) := g.appTop.hom.toAlgebra
   let algOD : Algebra ↥Γ(Y, ⊤) ↥(Y.presheaf.stalk y) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨y, trivial⟩ : (⊤ : Y.Opens))
-  let algAD : Algebra ↥Γ(Spec R, ⊤) ↥(Y.presheaf.stalk y) :=
+  let algAD : Algebra ↥Γ(AlgebraicGeometry.Spec R, ⊤) ↥(Y.presheaf.stalk y) :=
     ((Y.presheaf.germ ⊤ y trivial).hom.comp g.appTop.hom).toAlgebra
-  have htower : IsScalarTower ↥Γ(Spec R, ⊤) ↥Γ(Y, ⊤) ↥(Y.presheaf.stalk y) :=
+  have htower : IsScalarTower ↥Γ(AlgebraicGeometry.Spec R, ⊤) ↥Γ(Y, ⊤) ↥(Y.presheaf.stalk y) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   -- The germ of `Spec R` at the image of `y` is an isomorphism, `y` lying over the closed point.
-  have hgiso : IsIso ((Spec R).presheaf.germ ⊤ (g.base y) trivial) :=
+  have hgiso : IsIso ((AlgebraicGeometry.Spec R).presheaf.germ ⊤ (g.base y) trivial) :=
     isIso_germ_top_of_eq_closedPoint R _ hy
-  have hgbij : Function.Bijective ((Spec R).presheaf.germ ⊤ (g.base y) trivial).hom :=
-    (asIso ((Spec R).presheaf.germ ⊤ (g.base y) trivial)).commRingCatIsoToRingEquiv.bijective
-  have hgloc : IsLocalHom ((Spec R).presheaf.germ ⊤ (g.base y) trivial).hom :=
+  have hgbij : Function.Bijective ((AlgebraicGeometry.Spec R).presheaf.germ ⊤ (g.base y) trivial).hom :=
+    (asIso ((AlgebraicGeometry.Spec R).presheaf.germ ⊤ (g.base y) trivial)).commRingCatIsoToRingEquiv.bijective
+  have hgloc : IsLocalHom ((AlgebraicGeometry.Spec R).presheaf.germ ⊤ (g.base y) trivial).hom :=
     IsLocalHom.of_surjective _ hgbij.surjective
   -- `Γ(Spec R, ⊤) → 𝒪_{Y, y}` is that germ followed by the stalk map of `g`.
-  have hfac : (algebraMap ↥Γ(Spec R, ⊤) ↥(Y.presheaf.stalk y)) =
-      (g.stalkMap y).hom.comp ((Spec R).presheaf.germ ⊤ (g.base y) trivial).hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.Hom.germ_stalkMap g (⊤ : (Spec R).Opens) y trivial).symm
+  have hfac : (algebraMap ↥Γ(AlgebraicGeometry.Spec R, ⊤) ↥(Y.presheaf.stalk y)) =
+      (g.stalkMap y).hom.comp ((AlgebraicGeometry.Spec R).presheaf.germ ⊤ (g.base y) trivial).hom :=
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.germ_stalkMap g (⊤ : (AlgebraicGeometry.Spec R).Opens) y trivial).symm
   -- Flatness and locality of `Γ(Spec R, ⊤) → 𝒪_{Y, y}`.
-  have hADflat : Module.Flat ↥Γ(Spec R, ⊤) ↥(Y.presheaf.stalk y) := by
+  have hADflat : Module.Flat ↥Γ(AlgebraicGeometry.Spec R, ⊤) ↥(Y.presheaf.stalk y) := by
     rw [← RingHom.flat_algebraMap_iff, hfac]
     exact (RingHom.Flat.of_bijective hgbij).comp (AlgebraicGeometry.Flat.stalkMap g y)
-  have hADloc : IsLocalHom (algebraMap ↥Γ(Spec R, ⊤) ↥(Y.presheaf.stalk y)) := by
+  have hADloc : IsLocalHom (algebraMap ↥Γ(AlgebraicGeometry.Spec R, ⊤) ↥(Y.presheaf.stalk y)) := by
     rw [hfac]
     infer_instance
   -- Flatness of `Γ(Y, ⊤) → 𝒪_{Y, y}`: the local ring of an affine chart is a localization.
   have hloc : IsLocalization.AtPrime ↥(Y.presheaf.stalk y)
-      ((isAffineOpen_top Y).primeIdealOf (⟨y, trivial⟩ : (⊤ : Y.Opens))).asIdeal :=
-    (isAffineOpen_top Y).isLocalization_stalk (⟨y, trivial⟩ : (⊤ : Y.Opens))
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf (⟨y, trivial⟩ : (⊤ : Y.Opens))).asIdeal :=
+    (AlgebraicGeometry.isAffineOpen_top Y).isLocalization_stalk (⟨y, trivial⟩ : (⊤ : Y.Opens))
   have hODflat : Module.Flat ↥Γ(Y, ⊤) ↥(Y.presheaf.stalk y) :=
     IsLocalization.flat ↥(Y.presheaf.stalk y)
-      ((isAffineOpen_top Y).primeIdealOf (⟨y, trivial⟩ : (⊤ : Y.Opens))).asIdeal.primeCompl
+      ((AlgebraicGeometry.isAffineOpen_top Y).primeIdealOf (⟨y, trivial⟩ : (⊤ : Y.Opens))).asIdeal.primeCompl
   exact exists_isUnit_eq_algebraMap_of_isUnit_of_flat_of_isLocalHom hADflat hADloc hODflat ρ hρ
     hv hc
 
 end AlgebraicGeometry
 
 end
+end Stacks

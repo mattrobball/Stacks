@@ -77,8 +77,8 @@ surjective quotient of a sheaf of rings as the quotient by its kernel.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry RingedSpaceModuleAdjunction
-open SheafOfModules.GradedAlgebra
+open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 universe u
 
@@ -147,7 +147,7 @@ theorem openSubspace_descent_square :
   (Category.id_comp _).trans (Category.comp_id _).symm
 
 variable [Presheaf.IsLocallySurjective ((Opens.grothendieckTopology X.carrier).over U) α.hom]
-  (A : _root_.SheafOfModules.GradedAlgebra.{u, u} ((structureSheafRing X).over U))
+  (A : GradedAlgebra.{u, u} ((structureSheafRing X).over U))
   (hA : ∀ (n : ℤ) (V : (Over U)ᵒᵖ) (b : ((structureSheafRing X).over U).obj.obj V),
     b ∈ RingHom.ker (α.hom.app V).hom → ∀ m : (A.piece n).val.obj V, b • m = 0)
 
@@ -171,11 +171,11 @@ open-subspace reading of the algebra. Degreewise the identity on local sections;
 `SheafOfModules.GradedAlgebra.descendSitePushforwardHom` at the site functor of the open
 subspace, with the commuting square `openSubspace_descent_square`. -/
 def descendOpenSubspaceHom :
-    _root_.SheafOfModules.GradedAlgebra.UnitalHom
-      (_root_.SheafOfModules.GradedAlgebra.pushforward
+    UnitalHom
+      (pushforward
         (𝟙 (openSubspaceRingSheaf U (R' := R')))
-        (_root_.SheafOfModules.GradedAlgebra.descend α A hA))
-      (_root_.SheafOfModules.GradedAlgebra.descend (openSubspaceRingHom U α)
+        (descend α A hA))
+      (descend (openSubspaceRingHom U α)
         (openSubspaceGradedAlgebra U A) (smul_openSubspaceGradedAlgebra_eq_zero U α A hA)) :=
   descendSitePushforwardHom (F := openSubspaceSiteFunctor U) α (openSubspaceRingHom U α)
     (openSubspaceStructureMap U) (𝟙 _) (openSubspace_descent_square U α) A hA
@@ -183,9 +183,9 @@ def descendOpenSubspaceHom :
 
 /-- The transport is the identity on local sections. -/
 theorem descendOpenSubspaceHom_app_val_app (n : ℤ) (V : (Opens ↥U)ᵒᵖ)
-    (x : ((_root_.SheafOfModules.GradedAlgebra.pushforward
+    (x : ((pushforward
       (𝟙 (openSubspaceRingSheaf U (R' := R')))
-        (_root_.SheafOfModules.GradedAlgebra.descend α A hA)).piece n).val.obj V) :
+        (descend α A hA)).piece n).val.obj V) :
     ((descendOpenSubspaceHom U α A hA).app n).val.app V x = x :=
   rfl
 
@@ -199,10 +199,10 @@ instance isIso_descendOpenSubspaceHom_app (n : ℤ) :
 
 /-- **The transport, as an isomorphism of sheaves of graded algebras on the open subspace.** -/
 def descendOpenSubspaceIso :
-    _root_.SheafOfModules.GradedAlgebra.pushforward
+    pushforward
         (𝟙 (openSubspaceRingSheaf U (R' := R')))
-        (_root_.SheafOfModules.GradedAlgebra.descend α A hA) ≅
-      _root_.SheafOfModules.GradedAlgebra.descend (openSubspaceRingHom U α)
+        (descend α A hA) ≅
+      descend (openSubspaceRingHom U α)
         (openSubspaceGradedAlgebra U A) (smul_openSubspaceGradedAlgebra_eq_zero U α A hA) :=
   descendSitePushforwardIso (F := openSubspaceSiteFunctor U) α (openSubspaceRingHom U α)
     (openSubspaceStructureMap U) (𝟙 _) (openSubspace_descent_square U α) A hA
@@ -213,13 +213,13 @@ open-subspace reading of the descended algebra is an exterior algebra on a degre
 then so is the descent of the open-subspace reading, on the image of that generator. -/
 theorem isExteriorAlgebra_descendOpenSubspace
     {M : _root_.SheafOfModules.{u} (openSubspaceRingSheaf U (R' := R'))}
-    {ι : M ⟶ (_root_.SheafOfModules.GradedAlgebra.pushforward
+    {ι : M ⟶ (pushforward
       (𝟙 (openSubspaceRingSheaf U (R' := R')))
-        (_root_.SheafOfModules.GradedAlgebra.descend α A hA)).piece 1}
-    (h : IsExteriorAlgebra (_root_.SheafOfModules.GradedAlgebra.pushforward
+        (descend α A hA)).piece 1}
+    (h : IsExteriorAlgebra (pushforward
       (𝟙 (openSubspaceRingSheaf U (R' := R')))
-        (_root_.SheafOfModules.GradedAlgebra.descend α A hA)) ι) :
-    IsExteriorAlgebra (_root_.SheafOfModules.GradedAlgebra.descend (openSubspaceRingHom U α)
+        (descend α A hA)) ι) :
+    IsExteriorAlgebra (descend (openSubspaceRingHom U α)
         (openSubspaceGradedAlgebra U A) (smul_openSubspaceGradedAlgebra_eq_zero U α A hA))
       (ι ≫ (descendOpenSubspaceHom U α A hA).app 1) :=
   isExteriorAlgebra_descendSitePushforward (F := openSubspaceSiteFunctor U) α
@@ -234,15 +234,15 @@ needed for the transport of the descended algebra, which is the presentation the
 is built in. -/
 theorem isExteriorAlgebra_of_descendOpenSubspace
     {M : _root_.SheafOfModules.{u} (openSubspaceRingSheaf U (R' := R'))}
-    {ι : M ⟶ (_root_.SheafOfModules.GradedAlgebra.descend (openSubspaceRingHom U α)
+    {ι : M ⟶ (descend (openSubspaceRingHom U α)
       (openSubspaceGradedAlgebra U A)
       (smul_openSubspaceGradedAlgebra_eq_zero U α A hA)).piece 1}
-    (h : IsExteriorAlgebra (_root_.SheafOfModules.GradedAlgebra.descend (openSubspaceRingHom U α)
+    (h : IsExteriorAlgebra (descend (openSubspaceRingHom U α)
       (openSubspaceGradedAlgebra U A)
       (smul_openSubspaceGradedAlgebra_eq_zero U α A hA)) ι) :
-    IsExteriorAlgebra (_root_.SheafOfModules.GradedAlgebra.pushforward
+    IsExteriorAlgebra (pushforward
         (𝟙 (openSubspaceRingSheaf U (R' := R')))
-        (_root_.SheafOfModules.GradedAlgebra.descend α A hA))
+        (descend α A hA))
       (ι ≫ (descendOpenSubspaceHom U α A hA).inverse.app 1) :=
   isExteriorAlgebra_of_descendSitePushforward (F := openSubspaceSiteFunctor U) α
     (openSubspaceRingHom U α) (openSubspaceStructureMap U) (𝟙 _)

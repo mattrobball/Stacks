@@ -67,15 +67,17 @@ projection of the arrow map of a pullback functor is
 * [Stacks Project, Tag 0AMC](https://stacks.math.columbia.edu/tag/0AMC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /- Instance search for pullbacks of presheaves on the big fppf site times out under
 Lean v4.35.0, so use the shortcut instances declared upstream. -/
@@ -223,14 +225,14 @@ theorem completionBaseChangeIso_hom_left_fst_inclusion
     (completionBaseChangeIso B S hS f g T).hom.left ≫
         pullback.fst (completionSheafMap B S hS f T) (completionSheafMap B S hS g T) ≫
         completionSheafInclusion B S hS X' (pointsMap B S hS X' f ⁻¹' T) =
-      completionSheafInclusion B S hS (pullback f g)
-          (pointsMap B S hS (pullback f g) (pullback.snd f g) ⁻¹'
+      completionSheafInclusion B S hS (Limits.pullback f g)
+          (pointsMap B S hS (Limits.pullback f g) (pullback.snd f g) ⁻¹'
             (pointsMap B S hS X₁ g ⁻¹' T)) ≫
         sheafifiedULiftMap B S hS (pullback.fst f g) := by
   have hpre := preimage_pointsMap_eq_of_comm B S hS (IsPullback.of_hasPullback f g).w T
   have hfst : (completionBaseChangeIso B S hS f g T).hom.left ≫
       pullback.fst (completionSheafMap B S hS f T) (completionSheafMap B S hS g T) =
-      eqToHom (congrArg (completionSheaf B S hS (pullback f g)) hpre.symm) ≫
+      eqToHom (congrArg (completionSheaf B S hS (Limits.pullback f g)) hpre.symm) ≫
         completionSheafMap B S hS (pullback.fst f g) (pointsMap B S hS X' f ⁻¹' T) := by
     simp only [completionBaseChangeIso, Over.isoMk_hom_left, Iso.trans_hom, Iso.symm_hom,
       eqToIso.inv, Category.assoc,
@@ -256,11 +258,11 @@ theorem completionBaseChangeIso_naturality_fst {X₁ X : (BigFppfOver B S hS)ᵒ
     simp only [Over.pullback_map_left, pullback.lift_fst]
   have hbc : completionOverMap B S hS (pointsMap B S hS X₁ g ⁻¹' T)
         ((Over.pullback g).map a) ≫
-        completionSheafInclusion B S hS (pullback N.hom g)
-          (pointsMap B S hS (pullback N.hom g) (pullback.snd N.hom g) ⁻¹'
+        completionSheafInclusion B S hS (Limits.pullback N.hom g)
+          (pointsMap B S hS (Limits.pullback N.hom g) (pullback.snd N.hom g) ⁻¹'
             (pointsMap B S hS X₁ g ⁻¹' T)) =
-      completionSheafInclusion B S hS (pullback M.hom g)
-          (pointsMap B S hS (pullback M.hom g) (pullback.snd M.hom g) ⁻¹'
+      completionSheafInclusion B S hS (Limits.pullback M.hom g)
+          (pointsMap B S hS (Limits.pullback M.hom g) (pullback.snd M.hom g) ⁻¹'
             (pointsMap B S hS X₁ g ⁻¹' T)) ≫
         sheafifiedULiftMap B S hS (Over.Hom.left ((Over.pullback g).map a)) :=
     completionOverMap_comp_inclusion B S hS (pointsMap B S hS X₁ g ⁻¹' T)
@@ -297,7 +299,7 @@ def completionBaseChangeSquareIso {X₁ X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     intro M N a
     refine Over.OverMorphism.ext (pullback.hom_ext ?_ ?_)
     · rw [Over.comp_left, Over.comp_left, Category.assoc, Category.assoc,
-        Functor.comp_map, Functor.comp_map, Over.pullback_map_left_comp_fst]
+        Functor.comp_map, Functor.comp_map, CategoryTheory.Over.pullback_map_left_comp_fst]
       exact completionBaseChangeIso_naturality_fst B S hS g T a
     · exact (Over.w _).trans (Over.w _).symm
 
@@ -340,3 +342,4 @@ def restrictedCompletionBaseChangeSquareIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

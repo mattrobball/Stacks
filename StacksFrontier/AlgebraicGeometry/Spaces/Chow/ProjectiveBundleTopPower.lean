@@ -47,13 +47,15 @@ All names below are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 0EPY](https://stacks.math.columbia.edu/tag/0EPY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -145,8 +147,8 @@ end RepresentedChart
 
 section ChartTower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+  (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
   (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) (n : ℕ)
   (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property)
       E (n + 1))
@@ -159,19 +161,19 @@ theorem nonempty_schemeReading_projectiveBundleTwist_iso {V : SmallEtale B S hS 
     letI := isFiniteLocallyFree_chartBundleModule E hfree V
     Nonempty (schemeReading (projectiveBundleTwist E hfree).obj
         (projectiveBundleChartOfHom E hfree m) ≅
-      (Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).inv).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).inv).obj
         (Stacks.Chow.bundleTwist (chartBundleModule E V))) :=
   let := isFiniteLocallyFree_chartBundleModule E hfree V
-  ⟨(((Scheme.Modules.pullbackComp (chartBundleChowBundleIso E hfree V).inv
+  ⟨(((AlgebraicGeometry.Scheme.Modules.pullbackComp (chartBundleChowBundleIso E hfree V).inv
         (chartBundleChowBundleIso E hfree V).hom).app _ ≪≫
-      (Scheme.Modules.pullbackCongr (chartBundleChowBundleIso E hfree V).inv_hom_id).app _ ≪≫
-      (Scheme.Modules.pullbackId (X := chartBundle E V)).app _).symm ≪≫
-    (Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).inv).mapIso
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (chartBundleChowBundleIso E hfree V).inv_hom_id).app _ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackId (X := chartBundle E V)).app _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).inv).mapIso
       (projectiveBundleTwistChowIso E hfree V m))⟩
 
 /-- A module on a scheme isomorphic to one invertible in the sense of Stacks is invertible. -/
-private theorem isInvertible_of_stacks_isInvertible_of_iso {Y : Scheme.{u}}
-    {M N : Scheme.Modules Y}
+private theorem isInvertible_of_stacks_isInvertible_of_iso {Y : AlgebraicGeometry.Scheme.{u}}
+    {M N : AlgebraicGeometry.Scheme.Modules Y}
     [Stacks.SheafOfModules.IsInvertible Y.presheaf (structureSheafRing Y.toRingedSpace).property M]
     (e : M ≅ N) :
     AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property N :=
@@ -211,7 +213,7 @@ theorem isInvertible_schemeReading_projectiveBundleTwist {V : SmallEtale B S hS 
       (Stacks.Chow.isInvertible_bundleTwist (chartBundleModule E V))
   have : Stacks.SheafOfModules.IsInvertible (chartBundle E V).presheaf
       (structureSheafRing (chartBundle E V).toRingedSpace).property
-      ((Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).inv).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (chartBundleChowBundleIso E hfree V).inv).obj
         (Stacks.Chow.bundleTwist (chartBundleModule E V))) := inferInstance
   exact isInvertible_of_stacks_isInvertible_of_iso e.symm
 
@@ -221,12 +223,12 @@ end ChartTower
 
 section Affine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An affine scheme is quasi-separated over the base**, as a representable algebraic space:
 its morphism to the terminal object of the site has quasi-compact diagonal. -/
 theorem isQuasiSeparatedOver_yoneda_of_isAffine {W : BigFppfOver B S hS}
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) :
     IsQuasiSeparatedOver B S hS (yoneda.obj W) :=
   (isQuasiSeparatedOver_iff_diagonalProp_quasiCompact_of_isTerminal B S hS
     (Over.mkIdTerminal.isTerminalObj yoneda _) (yoneda.map (Over.mkIdTerminal.from W))).2
@@ -241,7 +243,7 @@ section ProjectiveBundleTop
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
     (hX : D.IsGood sX) (E : Modules.{u, u} D.site D.base D.base_mem X hX.1)
-    [E.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) (n : ℕ)
+    [(SheafOfModules.IsQuasicoherentOnSite E)] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) (n : ℕ)
     (hr : RingedSite.IsFiniteLocallyFreeOfRank
       (smallEtaleRingedSite D.site D.base D.base_mem X hX.1) E (n + 1))
 
@@ -289,7 +291,7 @@ theorem properCyclePushforward_firstChernCapPowCycleMap_flatPullbackMap_projecti
     (bundleBaseChart (⟨X, hX.1⟩ : AlgebraicSpaces D.site D.base D.base_mem)) W with hVdef
   have m := openChartInclusion D.site D.base D.base_mem X
     (bundleBaseChart (⟨X, hX.1⟩ : AlgebraicSpaces D.site D.base D.base_mem)) W
-  have hVaff : IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V.obj.left) :=
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj V.obj.left) :=
     isAffine_chartScheme_openChart D.site D.base D.base_mem X _ ⟨W, hW⟩
   obtain ⟨v, hv⟩ : pointsMap D.site D.base D.base_mem _ T.subspace.ι
       (T.genericPoint D.site D.base D.base_mem) ∈
@@ -337,13 +339,13 @@ theorem properCyclePushforward_firstChernCapPowCycleMap_flatPullbackMap_projecti
       (yoneda.map snd) := by
     refine IsPullback.of_right ?_ hq₂.symm chartSq
     rw [← sqQ.w, ← sqR.w]
-    exact sqG.paste_horiz (Subfunctor.isPullback_preimage _ T.subspace).flip
+    exact sqG.paste_horiz (CategoryTheory.Subfunctor.isPullback_preimage _ T.subspace).flip
   have sqHs := AlgebraicGeometry.Stack.ChartBaseChange.isPullback_toScheme_of_isPullback_yoneda sqH
   have hh : IsEtale D.site D.base D.base_mem fst :=
     isEtale_of_isPullback_yoneda D.site D.base D.base_mem sqR.flip hg
   have := hsnd
-  have hRaff : IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj R) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme D.site D.base D.base_mem).map snd)
+  have hRaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj R) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme D.site D.base D.base_mem).map snd)
   have hRalg := isAlgebraicSpace_yoneda D.site D.base D.base_mem R
   have hR : D.IsGood (fst ≫ T.subspace.ι ≫ sX) :=
     ⟨hRalg, isQuasiSeparated_of_isQuasiSeparatedOver D.site D.base D.base_mem
@@ -371,7 +373,7 @@ theorem properCyclePushforward_firstChernCapPowCycleMap_flatPullbackMap_projecti
           D.base_mem) ⟶ ⟨_, hPTg.1⟩)).obj
         (closedSubspaceModuleRestrict D _ hP (projectiveBundleTwist (X := ⟨X, hX.1⟩) E hfree).obj
           ⟨_, hPc⟩)) ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme D.site D.base D.base_mem).map snd')).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme D.site D.base D.base_mem).map snd')).obj
         (schemeReading (projectiveBundleTwist (X := ⟨X, hX.1⟩) E hfree).obj
           (projectiveBundleChartOfHom (X := ⟨X, hX.1⟩) E hfree m)) :=
     (SmallEtale.restrictModule (associatedBigEtaleSite D.site)
@@ -514,3 +516,4 @@ end ProjectiveBundleTop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

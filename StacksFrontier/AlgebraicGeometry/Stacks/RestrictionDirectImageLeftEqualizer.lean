@@ -122,17 +122,19 @@ of that coincidence.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **In a category fibred in groupoids a morphism is strongly cartesian over every morphism of
 the base that it lifts.** Every morphism is strongly cartesian over its own image, and the base
 morphism is determined by the lifting up to the two identifications of its source and target. -/
 theorem isStronglyCartesian_of_isFiberedInGroupoids {𝒞 : Type*} [Category 𝒞] {𝒳 : Type*}
-    [Category 𝒳] {p : 𝒳 ⥤ 𝒞} (hp : p.IsFiberedInGroupoids) {R T : 𝒞} (k : R ⟶ T) {a b : 𝒳}
+    [Category 𝒳] {p : 𝒳 ⥤ 𝒞} (hp : (IsFiberedInGroupoids p)) {R T : 𝒞} (k : R ⟶ T) {a b : 𝒳}
     (φ : a ⟶ b) (h : p.IsHomLift k φ) : p.IsStronglyCartesian k φ := by
   have hsc := hp.isStronglyCartesian φ
   have h' := h
@@ -142,6 +144,7 @@ theorem isStronglyCartesian_of_isFiberedInGroupoids {𝒞 : Type*} [Category �
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- **The two legs of a binary product cone factor pairs.** `FactorsPairs a b` asks of
 `a b : V ⟶ U` that every pair of morphisms `f g : Z ⟶ U` be `h ≫ a` and `h ≫ b` for a common
@@ -155,29 +158,30 @@ theorem factorsPairs_of_isLimit {C : Type*} [Category C] {U V : C} {a b : V ⟶ 
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (eG : StacksRepresentableCFG.EquivalenceOver q (presheafOfCategories (G ⋙ typeToCat)).p)
-  (f : 𝒳 ⥤ 𝒴) (c : q.ChoiceOfPullbacks)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (eG : StacksRepresentableCFG.EquivalenceOver q (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
+  (f : 𝒳 ⥤ 𝒴) (c : (CategoryTheory.Functor.ChoiceOfPullbacks q))
 
 /-- The 2-fibre product `(Sch/V)_{fppf} ×_𝒴 𝒳` of equation 075M at a chart `V` of `G`, as a
 category over the big fppf site of `S`: its structure functor. The first leg of the cospan is
 `CategoryTheory.Over.forget` of the chart, so this lands in `AlgebraicGeometry.BigFppfOver B S hS`
 and not in a slice of it. -/
 noncomputable abbrev twoFibreProductStructureFunctor (V : SmallEtale B S hS G) :=
-  TwoFibreProductOver.structureFunctor (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+  CategoryTheory.TwoFibreProductOver.structureFunctor (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
     (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f
 
 /-- The second projection of the 2-fibre product `(Sch/V)_{fppf} ×_𝒴 𝒳` of equation 075M, the
 functor along which `ℱ` is pulled back to compute the left-hand side. -/
 noncomputable abbrev twoFibreProductSnd (V : SmallEtale B S hS G) :=
-  TwoFibreProductOver.snd (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+  CategoryTheory.TwoFibreProductOver.snd (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
     (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f
 
 include hp in
@@ -187,14 +191,14 @@ big fppf site of `S`.** Strictness over the base is
 is free because `𝒳` is fibred in groupoids, where every morphism is strongly cartesian over every
 base morphism it lifts. -/
 theorem isFibredOneMorphism_twoFibreProductSnd (V : SmallEtale B S hS G) :
-    (twoFibreProductStructureFunctor B S hS G p q eG f c V).IsFibredOneMorphism p
-      (twoFibreProductSnd B S hS G p q eG f c V) := by
-  refine ⟨TwoFibreProductOver.snd_comp_eq, ?_⟩
+    (CategoryTheory.Functor.IsFibredOneMorphism (twoFibreProductStructureFunctor B S hS G p q eG f c V) p
+      (twoFibreProductSnd B S hS G p q eG f c V)) := by
+  refine ⟨CategoryTheory.TwoFibreProductOver.snd_comp_eq, ?_⟩
   intro R T k a b φ hφ
   have := hφ.toIsHomLift
   exact CategoryTheory.Functor.isStronglyCartesian_of_isFiberedInGroupoids hp k _
     (CategoryTheory.Functor.isHomLift_map_of_comp_eq
-      (TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget ((SmallEtale.toOver B S hS G).obj V))
+      (CategoryTheory.TwoFibreProductOver.snd_comp_eq (p𝒳 := Over.forget ((SmallEtale.toOver B S hS G).obj V))
         (p𝒴 := p) (p𝒮 := q) (F := c.sliceFunctor (chartFiberObj B S hS G q eG V)) (G := f))
       k φ)
 
@@ -207,9 +211,9 @@ the two strictness conditions are
 `CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp` and the `comp_eq` of the
 1-morphism. -/
 theorem isFiberedInGroupoids_twoFibreProductStructureFunctor
-    (hf : p.IsFibredOneMorphism q f) (V : SmallEtale B S hS G) :
-    (twoFibreProductStructureFunctor B S hS G p q eG f c V).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f)) (V : SmallEtale B S hS G) :
+    (CategoryTheory.Functor.IsFiberedInGroupoids (twoFibreProductStructureFunctor B S hS G p q eG f c V)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _
     (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget _) hp hq
     (CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp _ _) hf.comp_eq
 
@@ -220,7 +224,7 @@ categories over the big fppf site of `S`, hence continuous for the two inherited
 Stacks 06NW in the form that assumes no fibre products in the base,
 `CategoryTheory.Functor.IsFibredOneMorphism.isContinuous_inheritedTopology`; and a continuous
 functor pulls sheaves back to sheaves. -/
-theorem isSheaf_comp_twoFibreProductSnd (hf : p.IsFibredOneMorphism q f)
+theorem isSheaf_comp_twoFibreProductSnd (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (V : SmallEtale B S hS G)
     (ℱ : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u)) :
     Presheaf.IsSheaf
@@ -245,7 +249,7 @@ products, so it carries the fibre product `A ×_T A` to a product of the image o
 property. -/
 theorem exists_factorsPairs_restrictionFunctor {𝒵 : Type v} [Category.{w} 𝒵]
     (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (r : 𝒵 ⥤ BigFppfOver B S hS)
-    (eT : StacksRepresentableCFG.EquivalenceOver r (presheafOfCategories (T ⋙ typeToCat)).p)
+    (eT : StacksRepresentableCFG.EquivalenceOver r (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (A : SmallEtale B S hS T) :
     ∃ (A' : 𝒵) (a b : A' ⟶ (restrictionFunctor B S hS T r eT).obj A),
       CategoryTheory.Presheaf.FactorsPairs a b := by
@@ -278,15 +282,15 @@ side as global sections over the 2-fibre product — followed by
 `AlgebraicGeometry.Space.exists_restrictionFunctor_coversTop_singleton` (Stacks 073M by a single
 chart) and `AlgebraicGeometry.Space.exists_factorsPairs_restrictionFunctor`. -/
 theorem exists_restrictedDirectImageComparisonSource_equalizer_of_equivalenceOver
-    (hf : p.IsFibredOneMorphism q f)
+    (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     [∀ H : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension H]
     (ℱ : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u))
     (V : SmallEtale B S hS G)
     (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hT : IsAlgebraicSpace B S hS T)
     (eT : StacksRepresentableCFG.EquivalenceOver
       (twoFibreProductStructureFunctor B S hS G p q eG f c V)
-      (presheafOfCategories (T ⋙ typeToCat)).p) :
-    ∃ (A A' : TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :
+    ∃ (A A' : CategoryTheory.TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
           (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f) (a b : A' ⟶ A),
       Nonempty (((restrictionSheafFunctor B S hS G q hq eG).obj
             ((etaleDirectImage B S hS p q hp f hf).obj ℱ)).obj.obj (op V) ≃
@@ -320,17 +324,17 @@ the object `u_G V` of `𝒴`; its strictness over the base is
 theorem exists_isAlgebraicSpace_twoFibreProductStructureFunctor
     (Fpsh : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFpsh : IsAlgebraicSpace B S hS Fpsh)
     (eFpsh : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (Fpsh ⋙ typeToCat)).p)
-    (hG : IsAlgebraicSpace B S hS G) (hf : p.IsFibredOneMorphism q f)
+      (CategoryTheory.presheafOfCategories (Fpsh ⋙ typeToCat)).p)
+    (hG : IsAlgebraicSpace B S hS G) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     (V : SmallEtale B S hS G) :
     ∃ T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS T ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (twoFibreProductStructureFunctor B S hS G p q eG f c V)
-        (presheafOfCategories (T ⋙ typeToCat)).p) :=
+        (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p) :=
   exists_isAlgebraicSpace_nonempty_equivalenceOver_overForget B S hS Fpsh G p q hp hq eFpsh eG f
     hFpsh hG hf ((SmallEtale.toOver B S hS G).obj V)
     (c.sliceFunctor (chartFiberObj B S hS G q eG V))
-    (Functor.ChoiceOfPullbacks.sliceFunctor_comp _ _)
+    (CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor_comp _ _)
 
 include hp hq in
 /-- **Equation 075M, the left-hand side at a chart, as an equalizer.** The sections of
@@ -363,12 +367,12 @@ exists_isAlgebraicSpace_twoFibreProductStructureFunctor from the presentations o
 theorem exists_restrictedDirectImageComparisonSource_equalizer
     (Fpsh : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFpsh : IsAlgebraicSpace B S hS Fpsh)
     (eFpsh : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (Fpsh ⋙ typeToCat)).p)
-    (hG : IsAlgebraicSpace B S hS G) (hf : p.IsFibredOneMorphism q f)
+      (CategoryTheory.presheafOfCategories (Fpsh ⋙ typeToCat)).p)
+    (hG : IsAlgebraicSpace B S hS G) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
     [∀ H : 𝒳ᵒᵖ ⥤ Type u, f.op.HasPointwiseRightKanExtension H]
     (ℱ : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u))
     (V : SmallEtale B S hS G) :
-    ∃ (A A' : TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
+    ∃ (A A' : CategoryTheory.TwoFibreProductOver (Over.forget ((SmallEtale.toOver B S hS G).obj V)) p q
           (c.sliceFunctor (chartFiberObj B S hS G q eG V)) f) (a b : A' ⟶ A),
       Nonempty (((restrictionSheafFunctor B S hS G q hq eG).obj
             ((etaleDirectImage B S hS p q hp f hf).obj ℱ)).obj.obj (op V) ≃
@@ -383,3 +387,4 @@ theorem exists_restrictedDirectImageComparisonSource_equalizer
 end AlgebraicGeometry.Space
 
 end
+end Stacks

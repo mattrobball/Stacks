@@ -51,7 +51,7 @@ constant sheaf of `Λ`-modules. -/
 theorem exists_disjoint_isIrreducible_opens_isFiniteTypeLocallyConstant {X : Scheme.{u}}
     [NoetherianSpace X] (F : EtaleModules.{u, r} Λ X) (hF : IsConstructibleEtaleModule Λ F) :
     ∃ (n : ℕ) (W : Fin n → X.Opens),
-      Pairwise (fun a b => Disjoint (W a : Set X) (W b)) ∧ Dense (⋃ a, (W a : Set X)) ∧
+      _root_.Pairwise (fun a b => Disjoint (W a : Set X) (W b)) ∧ Dense (⋃ a, (W a : Set X)) ∧
       ∀ a, IsIrreducible (W a : Set X) ∧
         Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r}
           (W a).toScheme.smallEtaleTopology Λ

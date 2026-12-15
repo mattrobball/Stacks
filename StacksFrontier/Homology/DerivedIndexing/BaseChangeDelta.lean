@@ -38,9 +38,9 @@ namespace Stacks.DerivedIndexing
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.natTransCommShiftRightDerivedFunctorPlusUnit
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] commShiftRightDerivedFunctorPlus
+  natTransCommShiftRightDerivedFunctorPlusUnit
+  isTriangulated_rightDerivedFunctorPlus
 
 variable {A A' B : Type*} [Category* A] [Category* A'] [Category* B] [Abelian A] [Abelian A']
   [Abelian B] [EnoughInjectives A] [EnoughInjectives A'] (G : A' ⥤ A) (F : A ⥤ B) (K : A' ⥤ B)

@@ -57,7 +57,7 @@ universe v v' u u'
 
 namespace Stacks.CohomologyVanishing
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} B]
   [Preadditive B]
@@ -66,7 +66,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} 
 a short exact sequence whose middle term is acyclic for `D` in positive degrees, whose degree-zero
 part is surjective, and whose third term again satisfies `P`, then `D` vanishes in positive
 degrees on every object satisfying `P`. -/
-theorem isZero_obj_succ_of_devissage (D : DeltaFunctor A B) (P : A → Prop)
+theorem isZero_obj_succ_of_devissage (D : CategoryTheory.DeltaFunctor A B) (P : A → Prop)
     (step : ∀ X : A, P X → ∃ S : ShortComplex A, S.ShortExact ∧ S.X₁ = X ∧
       (∀ m : ℕ, IsZero ((D.functor (m + 1)).obj S.X₂)) ∧
       Epi ((D.functor 0).map S.g) ∧ P S.X₃) (n : ℕ) :
@@ -91,7 +91,7 @@ theorem isZero_obj_succ_of_devissage (D : DeltaFunctor A B) (P : A → Prop)
 `Stacks.CohomologyVanishing.isZero_obj_succ_of_devissage` in which the middle term of the short
 exact sequence is injective and the positive-degree parts of `D` are known to vanish on injective
 objects. -/
-theorem isZero_obj_succ_of_injective_devissage (D : DeltaFunctor A B)
+theorem isZero_obj_succ_of_injective_devissage (D : CategoryTheory.DeltaFunctor A B)
     (hinj : ∀ (m : ℕ) (I : A), Injective I → IsZero ((D.functor (m + 1)).obj I))
     (P : A → Prop)
     (step : ∀ X : A, P X → ∃ S : ShortComplex A, S.ShortExact ∧ S.X₁ = X ∧

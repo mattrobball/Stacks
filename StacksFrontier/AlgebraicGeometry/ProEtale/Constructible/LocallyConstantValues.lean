@@ -44,15 +44,17 @@ a locally constant sheaf of `Λ`-modules on `X_proét`.
 * [Stacks Project, Tag 09BW](https://stacks.math.columbia.edu/tag/09BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ConstantSheaf
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (Λ : Type v) [CommRing Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} (Λ : Type v) [CommRing Λ]
 
 attribute [local instance] hasSheafify_proEt_over_moduleCat'
   wEqualsLocallyBijective_proEt_over_moduleCat
@@ -60,24 +62,24 @@ attribute [local instance] hasSheafify_proEt_over_moduleCat'
 /-- On the pro-étale site of `Y` localized at `U`, composing a sheaf of `R`-modules with the
 forgetful functor to types yields a sheaf. -/
 local instance hasSheafCompose_proEt_over_moduleCat (R : Type v) [CommRing R]
-    {Y : Scheme.{u}} (U : Y.ProEt) :
-    ((Scheme.ProEt.topology Y).over U).HasSheafCompose
+    {Y : AlgebraicGeometry.Scheme.{u}} (U : Y.ProEt) :
+    ((AlgebraicGeometry.Scheme.ProEt.topology Y).over U).HasSheafCompose
       (forget (ModuleCat.{max (u + 1) v w} R)) :=
   inferInstance
 
 /-- A sieve on `T` lies in the pro-étale topology once it contains, over every nonempty object
 mapping to a member of a covering family, the corresponding arrow. -/
 private theorem mem_proEt_topology_of_forall_nonempty {T : X.ProEt} {I : Type*} {V : I → X.ProEt}
-    {f : ∀ i, V i ⟶ T} (hf : Sieve.ofArrows V f ∈ Scheme.ProEt.topology X T) (R : Sieve T)
+    {f : ∀ i, V i ⟶ T} (hf : Sieve.ofArrows V f ∈ AlgebraicGeometry.Scheme.ProEt.topology X T) (R : Sieve T)
     (h : ∀ i {Z : X.ProEt} (q : Z ⟶ V i), Nonempty Z.left → R (q ≫ f i)) :
-    R ∈ Scheme.ProEt.topology X T := by
-  refine (Scheme.ProEt.topology X).transitive hf _ fun Z g hg => ?_
+    R ∈ AlgebraicGeometry.Scheme.ProEt.topology X T := by
+  refine (AlgebraicGeometry.Scheme.ProEt.topology X).transitive hf _ fun Z g hg => ?_
   obtain ⟨i, k, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg
   by_cases hZ : Nonempty Z.left
-  · exact (Scheme.ProEt.topology X).superset_covering
+  · exact (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering
       (fun _ q _ => show R.arrows (q ≫ k ≫ f i) from Sieve.downward_closed _ (h i k hZ) q)
-      ((Scheme.ProEt.topology X).top_mem Z)
-  · exact (Scheme.ProEt.topology X).superset_covering bot_le
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).top_mem Z)
+  · exact (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering bot_le
       (Scheme.ProEt.bot_mem_topology_of_isEmpty Z (not_nonempty_iff.mp hZ))
 
 /-- **The values of a locally constant constructible sheaf are finitely generated.** Over a
@@ -91,15 +93,15 @@ constant of finite type. The inverse image of `G|_V ≅ N̲` is `ι⁻¹G|_{V ×
 sheaf `N̲` is isomorphic to the constant sheaf of a finitely generated module; then `N` is
 finitely generated (`Stacks.ConstantSheaf.finite_of_constantSheaf_iso`). -/
 theorem isFiniteTypeLocallyConstantModuleSheaf_of_isLocallyConstant [IsNoetherianRing Λ]
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
-    [hl : IsLocallyConstant (Scheme.ProEt.topology X) G]
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    [hl : ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X) G]
     (hG : IsConstructibleModuleSheaf'.{u, v, w} X Λ G) :
     IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-      (Scheme.ProEt.topology X) Λ G := by
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ G := by
   rw [← isFinitePresentationLocallyConstantModuleSheaf_iff_isFiniteTypeLocallyConstantModuleSheaf]
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) v w} Λ
-  let T : X.ProEt := Scheme.ProEt.mk (𝟙 X)
+  let T : X.ProEt := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)
   obtain ⟨I, V, f, hf, hc⟩ := hl.exists_cover T
   -- keep the members with a point; the empty ones are covered by the empty sieve
   let I' := {i : I // Nonempty (V i).left}
@@ -121,7 +123,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_of_isLocallyConstant [IsNoetheria
     simpa using this
   let ι := s.inclusion k
   let bc := Scheme.proetaleBaseChange ι
-  let K := Scheme.ProEt.topology (s.piece k)
+  let K := AlgebraicGeometry.Scheme.ProEt.topology (s.piece k)
   let H := (proetaleModuleInverseImage.{u, v, w} ι Λ).obj G
   have hH : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v} K Λ H := hs k
   -- `H` restricted to `V ×_X P` is the constant sheaf on `N`
@@ -133,7 +135,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_of_isLocallyConstant [IsNoetheria
       (K.overPullback A (bc.obj (V i.val))).mapIso
         ((proetaleModuleInverseImageIsoSheafPullback.{u, v, w} Λ ι).app G).symm
   -- a point of `V ×_X P`
-  obtain ⟨z, -, -⟩ := Scheme.Pullback.exists_preimage_pullback y p hp.symm
+  obtain ⟨z, -, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback y p hp.symm
   obtain ⟨I₂, Z, g, hg, hZ⟩ := hH (bc.obj (V i.val))
   obtain ⟨Z', g', hg', hz⟩ := Scheme.ProEt.exists_mem_range_of_mem_topology hg z
   obtain ⟨m, h, rfl⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hg'
@@ -158,13 +160,13 @@ same image are isomorphic (`AlgebraicGeometry.ProEtale.nonempty_linearEquiv_of_a
 the images of the `Z k` with value isomorphic to `M k₀`, and those of the others, are two
 disjoint open subsets covering `X`; as `X` is connected the second is empty. -/
 theorem exists_forall_nonempty_linearEquiv_of_connectedSpace [ConnectedSpace X]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hF : IsFinitePresentationLocallyConstantModuleSheaf.{u + 1, u, v, max v w}
-      (Scheme.ProEt.topology X) Λ F) :
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ F) :
     ∃ M : ModuleCat.{max (u + 1) v w} Λ, Module.FinitePresentation Λ M ∧
       ∀ (Y : X.ProEt) (N : ModuleCat.{max (u + 1) v w} Λ) [Module.FinitePresentation Λ N],
-        ((constantSheaf ((Scheme.ProEt.topology X).over Y) (ModuleCat.{max (u + 1) v w} Λ)).obj N ≅
-          ((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y).obj F) →
+        ((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y) (ModuleCat.{max (u + 1) v w} Λ)).obj N ≅
+          ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y).obj F) →
         Y.left → Nonempty ((N : Type (max (u + 1) v w)) ≃ₗ[Λ] (M : Type (max (u + 1) v w))) := by
   classical
   obtain ⟨S, hS, hs⟩ := exists_covering_iso_constantSheaf Λ F hF (etaleFinal X)
@@ -174,7 +176,7 @@ theorem exists_forall_nonempty_linearEquiv_of_connectedSpace [ConnectedSpace X]
   have hcov : ∀ x : X, ∃ k, x ∈ Set.range (Z k).hom := by
     intro x
     rw [hp] at hS
-    have h := (Scheme.ofArrows_mem_smallEtaleTopology_iff p).mp hS
+    have h := (AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff p).mp hS
     have hx : x ∈ ⋃ k, Set.range (p k).left := h ▸ Set.mem_univ x
     obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hx
     exact ⟨k, hpz k ▸ hk⟩
@@ -183,10 +185,10 @@ theorem exists_forall_nonempty_linearEquiv_of_connectedSpace [ConnectedSpace X]
   -- two trivializations over points with the same image in `X` have isomorphic values
   have key : ∀ (Y₁ Y₂ : X.ProEt) (N₁ N₂ : ModuleCat.{max (u + 1) v w} Λ)
       [Module.FinitePresentation Λ N₁] [Module.FinitePresentation Λ N₂],
-      ((constantSheaf ((Scheme.ProEt.topology X).over Y₁) _).obj N₁ ≅
-        ((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y₁).obj F) →
-      ((constantSheaf ((Scheme.ProEt.topology X).over Y₂) _).obj N₂ ≅
-        ((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y₂).obj F) →
+      ((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y₁) _).obj N₁ ≅
+        ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y₁).obj F) →
+      ((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y₂) _).obj N₂ ≅
+        ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y₂).obj F) →
       ∀ (y₁ : Y₁.left) (y₂ : Y₂.left), Y₁.hom y₁ = Y₂.hom y₂ →
         Nonempty ((N₁ : Type (max (u + 1) v w)) ≃ₗ[Λ] (N₂ : Type (max (u + 1) v w))) := by
     intro Y₁ Y₂ N₁ N₂ _ _ c₁ c₂ y₁ y₂ h
@@ -201,7 +203,7 @@ theorem exists_forall_nonempty_linearEquiv_of_connectedSpace [ConnectedSpace X]
       Nonempty ((M k : Type (max (u + 1) v w)) ≃ₗ[Λ] (M l : Type (max (u + 1) v w))) := by
     obtain ⟨z, hz⟩ := hk
     obtain ⟨z', hz'⟩ := hl
-    exact key (X.etaleToProetale.obj (Z k)) (X.etaleToProetale.obj (Z l)) (M k) (M l)
+    exact key ((AlgebraicGeometry.Scheme.etaleToProetale X).obj (Z k)) ((AlgebraicGeometry.Scheme.etaleToProetale X).obj (Z l)) (M k) (M l)
       (c k).some (c l).some z z' (hz.trans hz'.symm)
   obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
   obtain ⟨k₀, hk₀⟩ := hcov x₀
@@ -229,7 +231,7 @@ theorem exists_forall_nonempty_linearEquiv_of_connectedSpace [ConnectedSpace X]
   have hx : Y.hom y ∈ T₁ := huniv ▸ Set.mem_univ _
   obtain ⟨k, hPk, z, hz⟩ : ∃ k, P k ∧ Y.hom y ∈ Set.range (Z k).hom := by
     simpa [T₁] using hx
-  obtain ⟨e⟩ := key Y (X.etaleToProetale.obj (Z k)) N (M k) cY (c k).some y z hz.symm
+  obtain ⟨e⟩ := key Y ((AlgebraicGeometry.Scheme.etaleToProetale X).obj (Z k)) N (M k) cY (c k).some y z hz.symm
   exact ⟨e.trans hPk.some⟩
 
 /-- **On a connected scheme a locally constant sheaf vanishing over one nonempty object
@@ -239,15 +241,15 @@ connected `X` over nonempty objects are isomorphic to one module `M`
 zero, and the sheaf vanishes over the nonempty members of each trivializing covering, while its
 sections over an empty object vanish anyway. -/
 theorem isZero_of_isZero_overPullback_of_connectedSpace [ConnectedSpace X]
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hF : IsFinitePresentationLocallyConstantModuleSheaf.{u + 1, u, v, max v w}
-      (Scheme.ProEt.topology X) Λ F)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ F)
     {V : X.ProEt} (y : V.left)
-    (hV : IsZero (((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) V).obj
+    (hV : IsZero (((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) V).obj
       F)) :
     IsZero F := by
   classical
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) v w} Λ
   obtain ⟨M, hM, hMv⟩ := exists_forall_nonempty_linearEquiv_of_connectedSpace Λ F hF
   let Z : A := ModuleCat.of Λ PUnit
@@ -290,20 +292,20 @@ and over `W` local isomorphisms glue
 (`Stacks.ConstantSheaf.nonempty_overPullback_iso_of_mem`), because sections over `W` are exact
 (`AlgebraicGeometry.Scheme.ProEt.surjective_app_of_isWContractible`). -/
 theorem nonempty_overPullback_iso_constantSheaf_of_isWContractible
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hF : IsFinitePresentationLocallyConstantModuleSheaf.{u + 1, u, v, max v w}
-      (Scheme.ProEt.topology X) Λ F)
+      (AlgebraicGeometry.Scheme.ProEt.topology X) Λ F)
     (M : ModuleCat.{max (u + 1) v w} Λ)
     (hval : ∀ (Y : X.ProEt) (N : ModuleCat.{max (u + 1) v w} Λ) [Module.FinitePresentation Λ N],
-        ((constantSheaf ((Scheme.ProEt.topology X).over Y) (ModuleCat.{max (u + 1) v w} Λ)).obj N ≅
-          ((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y).obj F) →
+        ((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over Y) (ModuleCat.{max (u + 1) v w} Λ)).obj N ≅
+          ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) Y).obj F) →
         Y.left → Nonempty ((N : Type (max (u + 1) v w)) ≃ₗ[Λ] (M : Type (max (u + 1) v w))))
-    (W : X.ProEt) [IsAffine W.left]
+    (W : X.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : ProetaleWContractible.IsWContractible.{u, u} Γ(W.left, ⊤)) :
-    Nonempty ((constantSheaf ((Scheme.ProEt.topology X).over W)
+    Nonempty ((constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over W)
         (ModuleCat.{max (u + 1) v w} Λ)).obj M ≅
-      ((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) W).obj F) := by
-  let J := Scheme.ProEt.topology X
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) v w} Λ) W).obj F) := by
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let A := ModuleCat.{max (u + 1) v w} Λ
   let R : Sieve W :=
     { arrows := fun V _ =>
@@ -325,3 +327,4 @@ theorem nonempty_overPullback_iso_constantSheaf_of_isWContractible
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

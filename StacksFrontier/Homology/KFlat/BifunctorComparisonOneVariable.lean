@@ -74,13 +74,15 @@ invisible in `comparisonSecond_hom_app` and indispensable in `comparisonSecond_c
 * [Stacks Project, Tag 079U](https://stacks.math.columbia.edu/tag/079U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Localization
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Localization
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -374,3 +376,4 @@ end CochainComplex.KFlatBifunctor
 end
 
 end
+end Stacks

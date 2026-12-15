@@ -164,20 +164,20 @@ variable {X : Scheme.{u}}
 /-- The ideal of minors prescribed at the index `alternatingRankSum r b` is the unit ideal for a
 bounded-above finite free model whose ranks are `r` and which vanishes above `b`: the prescribed
 size of the minors is `0`. -/
-theorem FreeModel.minorIdeal_matrix_eq_top_of_rank_eq {K : CochainComplex X.Modules ℤ}
-    {V : X.Opens} (M : FreeModel K V) {r : ℤ → ℕ} {b : ℤ} (hr : M.rank = r) (hb : M.top = b)
+theorem _root_.Stacks.AlgebraicGeometry.FreeModel.minorIdeal_matrix_eq_top_of_rank_eq {K : CochainComplex X.Modules ℤ}
+    {V : X.Opens} (M : Stacks.AlgebraicGeometry.FreeModel K V) {r : ℤ → ℕ} {b : ℤ} (hr : M.rank = r) (hb : M.top = b)
     (p : ℤ) :
-    minorIdeal (M.matrix p) (M.toFreeData.minorSize p (alternatingRankSum r b p)).toNat = ⊤ := by
+    Stacks.minorIdeal (M.matrix p) (M.toFreeData.minorSize p (alternatingRankSum r b p)).toNat = ⊤ := by
   rw [M.toFreeData.minorSize_alternatingRankSum_of_rank_eq hr hb p, Int.toNat_zero,
-    minorIdeal_zero]
+    Stacks.minorIdeal_zero]
 
 /-- **The counterexample to a free index does not apply at the alternating rank sum.** For a
 bounded-above finite free model whose ranks are `r` and which vanishes above `b`, the hypothesis
 of `AlgebraicGeometry.not_disjoint_support_fittingIdealSheaf_of_card_lt_minorSize` — that the
 prescribed size of the minors exceeds the size of the matrix of `d_p` — is false at the index
 `alternatingRankSum r b`. -/
-theorem FreeModel.not_card_lt_minorSize_alternatingRankSum {K : CochainComplex X.Modules ℤ}
-    {V : X.Opens} (M : FreeModel K V) {r : ℤ → ℕ} {b : ℤ} (hr : M.rank = r) (hb : M.top = b)
+theorem _root_.Stacks.AlgebraicGeometry.FreeModel.not_card_lt_minorSize_alternatingRankSum {K : CochainComplex X.Modules ℤ}
+    {V : X.Opens} (M : Stacks.AlgebraicGeometry.FreeModel K V) {r : ℤ → ℕ} {b : ℤ} (hr : M.rank = r) (hb : M.top = b)
     (p : ℤ) :
     ¬((M.rank p : ℤ) < M.toFreeData.minorSize p (alternatingRankSum r b p) ∨
       (M.rank (p + 1) : ℤ) < M.toFreeData.minorSize p (alternatingRankSum r b p)) :=
@@ -198,16 +198,16 @@ the local situation on `U` that the source reads off from the cohomology of `E` 
 locally free of rank `r_i` there, the complex splitting locally into its cohomology. Together they
 force the Fitting ideal sheaf to be the unit ideal on those affine opens, because the prescribed
 size of the minors of such a model at the index `alternatingRankSum r b` is `0`. -/
-def HasLocalFittingDescription (E : DerivedCategory X.Modules) (r : ℤ → ℕ) (b : ℤ)
+def _root_.Stacks.AlgebraicGeometry.HasLocalFittingDescription (E : DerivedCategory X.Modules) (r : ℤ → ℕ) (b : ℤ)
     (U : X.Opens) : Prop :=
   ∃ J : ℤ → X.IdealSheafData,
     (∀ (p : ℤ) (V : X.affineOpens) (K : CochainComplex X.Modules ℤ),
-        Nonempty (DerivedCategory.Q.obj K ≅ E) → ∀ M : FreeModel K V.val,
-          (J p).ideal V ≤ minorIdeal (M.matrix p)
+        Nonempty (DerivedCategory.Q.obj K ≅ E) → ∀ M : Stacks.AlgebraicGeometry.FreeModel K V.val,
+          (J p).ideal V ≤ Stacks.minorIdeal (M.matrix p)
             (M.toFreeData.minorSize p (alternatingRankSum r b p)).toNat) ∧
-      ∀ x ∈ U, ∃ (V : X.affineOpens) (K : CochainComplex X.Modules ℤ) (M : FreeModel K V.val),
+      ∀ x ∈ U, ∃ (V : X.affineOpens) (K : CochainComplex X.Modules ℤ) (M : Stacks.AlgebraicGeometry.FreeModel K V.val),
         x ∈ V.val ∧ Nonempty (DerivedCategory.Q.obj K ≅ E) ∧ M.rank = r ∧ M.top = b ∧
-          ∀ p : ℤ, minorIdeal (M.matrix p)
+          ∀ p : ℤ, Stacks.minorIdeal (M.matrix p)
             (M.toFreeData.minorSize p (alternatingRankSum r b p)).toNat ≤ (J p).ideal V
 
 /-- **The local description over `U` costs exactly the inclusion that is missing.** Taking the
@@ -217,16 +217,16 @@ bounded-above finite free model whose ranks are `r` and which vanishes above `b`
 is `AlgebraicGeometry.ideal_fittingIdealSheaf_le`, which holds for every model on every affine
 open; so the hypothesis asks for nothing beyond the half of the local description that the
 construction of the ideal sheaf does not give, and asks for it over `U` only. -/
-theorem hasLocalFittingDescription_of_minorIdeal_le
+theorem _root_.Stacks.AlgebraicGeometry.hasLocalFittingDescription_of_minorIdeal_le
     (E : DerivedCategory X.Modules) {r : ℤ → ℕ} {b : ℤ} {U : X.Opens}
-    (h : ∀ x ∈ U, ∃ (V : X.affineOpens) (K : CochainComplex X.Modules ℤ) (M : FreeModel K V.val),
+    (h : ∀ x ∈ U, ∃ (V : X.affineOpens) (K : CochainComplex X.Modules ℤ) (M : Stacks.AlgebraicGeometry.FreeModel K V.val),
       x ∈ V.val ∧ Nonempty (DerivedCategory.Q.obj K ≅ E) ∧ M.rank = r ∧ M.top = b ∧
-        ∀ p : ℤ, minorIdeal (M.matrix p)
+        ∀ p : ℤ, Stacks.minorIdeal (M.matrix p)
             (M.toFreeData.minorSize p (alternatingRankSum r b p)).toNat ≤
-          (fittingIdealSheaf E p (alternatingRankSum r b p)).ideal V) :
-    HasLocalFittingDescription E r b U :=
-  ⟨fun p => fittingIdealSheaf E p (alternatingRankSum r b p),
-    fun p V K hK M => ideal_fittingIdealSheaf_le E p _ V K hK M, h⟩
+          (Stacks.AlgebraicGeometry.fittingIdealSheaf E p (alternatingRankSum r b p)).ideal V) :
+    Stacks.AlgebraicGeometry.HasLocalFittingDescription E r b U :=
+  ⟨fun p => Stacks.AlgebraicGeometry.fittingIdealSheaf E p (alternatingRankSum r b p),
+    fun p V K hK M => Stacks.AlgebraicGeometry.ideal_fittingIdealSheaf_le E p _ V K hK M, h⟩
 
 /-- **The Fitting ideal sheaves at the alternating rank sum are supported away from `U`**, granted
 the local description of [Stacks, Tag 0ESP] over `U`. This is the analogue for a complex of
@@ -235,12 +235,12 @@ the local description of [Stacks, Tag 0ESP] over `U`. This is the analogue for a
 On an affine open of the covering the prescribed size of the minors of the given model is `0`, so
 the ideal of its minors is the unit ideal; the witness `J p` contains it, hence is the unit ideal
 there, and `AlgebraicGeometry.disjoint_support_fittingIdealSheaf` concludes. -/
-theorem disjoint_support_fittingIdealSheaf_alternatingRankSum
+theorem _root_.Stacks.AlgebraicGeometry.disjoint_support_fittingIdealSheaf_alternatingRankSum
     (E : DerivedCategory X.Modules) {r : ℤ → ℕ} {b : ℤ} {U : X.Opens}
-    (h : HasLocalFittingDescription E r b U) (p : ℤ) :
-    Disjoint (U : Set X) ((fittingIdealSheaf E p (alternatingRankSum r b p)).support : Set X) := by
+    (h : Stacks.AlgebraicGeometry.HasLocalFittingDescription E r b U) (p : ℤ) :
+    Disjoint (U : Set X) ((Stacks.AlgebraicGeometry.fittingIdealSheaf E p (alternatingRankSum r b p)).support : Set X) := by
   obtain ⟨J, hJle, hmodel⟩ := h
-  refine disjoint_support_fittingIdealSheaf E p _ (J p)
+  refine Stacks.AlgebraicGeometry.disjoint_support_fittingIdealSheaf E p _ (J p)
     (fun V K hK M => hJle p V K hK M) U fun x hx => ?_
   obtain ⟨V, K, M, hxV, hK, hr, hb, hge⟩ := hmodel x hx
   exact ⟨V, hxV,

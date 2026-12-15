@@ -67,19 +67,21 @@ the essential image of any of them.
 * [Stacks Project, Tag 0EVD](https://stacks.math.columbia.edu/tag/0EVD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- **The big h site over a scheme, as a ringed site.** The big h category over `S` with its h
 topology and a chosen sheaf of commutative rings. -/
-abbrev bigHRingedSite (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev bigHRingedSite (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (O : Sheaf (BigHOver.topology B S hS) CommRingCat.{r}) : RingedSite.{u + 1, u, r} where
   C := BigHOver B S hS
   J := BigHOver.topology B S hS
@@ -94,31 +96,31 @@ opposite gives a pullback square of sets for every sheaf `F`, and by Yoneda's le
 of sets that square of sets is the square of restriction maps of `F` along the original square.
 Stacks 0EVD says it is cartesian. -/
 theorem isPushout_sheafifiedYoneda_of_almostBlowUpSquare_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (sq : Square (BigHOver B S hS))
     (I : ((BigHOver.toScheme B S hS).obj sq.X₄).IdealSheafData)
     (hb : IsAlmostBlowUpSquare I ((BigHOver.toScheme B S hS).map sq.f₂₄))
     (hZ : Nonempty (Over.mk ((BigHOver.toScheme B S hS).map sq.f₃₄) ≅ Over.mk I.subschemeι))
     (hSquare : (sq.map (BigHOver.toScheme B S hS)).IsPullback) :
-    (sq.map (Sheaf.sheafifiedYoneda (BigHOver.topology B S hS))).IsPushout := by
+    (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda (BigHOver.topology B S hS))).IsPushout := by
   set J := BigHOver.topology B S hS
   rw [Square.isPushout_iff_op_map_yoneda_isPullback]
   intro F
   refine (Square.IsPullback.iff_of_iso (Square.isoMk
-    (sq₁ := (sq.map (Sheaf.sheafifiedYoneda J)).op.map (yoneda.obj F))
+    (sq₁ := (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda J)).op.map (yoneda.obj F))
     (sq₂ := sq.op.map F.obj)
-    (Equiv.toIso (Sheaf.sectionEquiv J)) (Equiv.toIso (Sheaf.sectionEquiv J))
-    (Equiv.toIso (Sheaf.sectionEquiv J)) (Equiv.toIso (Sheaf.sectionEquiv J))
+    (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J)) (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J))
+    (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J)) (Equiv.toIso (CategoryTheory.Sheaf.sectionEquiv J))
     ?_ ?_ ?_ ?_)).mpr
     (isPullback_of_almostBlowUpSquare_bigH B S hS F.obj F.property
       sq.f₂₄ sq.f₃₄ sq.f₁₂ sq.f₁₃ I hb hZ hSquare.flip).flip <;>
-    (ext α; exact Sheaf.sectionEquiv_map_comp J _ α)
+    (ext α; exact CategoryTheory.Sheaf.sectionEquiv_map_comp J _ α)
 
 /-- **The exceptional subscheme of an almost blowup square is a subobject of the modification.**
 The centre is a closed subscheme of the base, hence a monomorphism, and the exceptional
 subscheme is its base change along the modification. -/
 theorem mono_exceptional_of_isPullback_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (sq : Square (BigHOver B S hS))
     (I : ((BigHOver.toScheme B S hS).obj sq.X₄).IdealSheafData)
     (hZ : Nonempty (Over.mk ((BigHOver.toScheme B S hS).map sq.f₃₄) ≅ Over.mk I.subschemeι))
@@ -130,7 +132,7 @@ theorem mono_exceptional_of_isPullback_bigH
       (Over.forget ((BigHOver.toScheme B S hS).obj sq.X₄)).map_isIso e.hom
     have heq : e.hom.left ≫ I.subschemeι = (BigHOver.toScheme B S hS).map sq.f₃₄ := Over.w e.hom
     rw [← heq]
-    have : IsClosedImmersion I.subschemeι := inferInstance
+    have : AlgebraicGeometry.IsClosedImmersion I.subschemeι := inferInstance
     infer_instance
   have hz' : Mono (sq.map (BigHOver.toScheme B S hS)).f₃₄ := hz
   exact (BigHOver.toScheme B S hS).mono_of_mono_map hSquare.mono_f₁₂
@@ -147,7 +149,7 @@ The h sheafified representables of the square form a pushout square by Stacks 0E
 `h_E^# ⟶ h_{X'}^#` is a monomorphism because `E ⟶ X'` is one, so Stacks 0F19 applies. -/
 @[stacks 0EWN]
 theorem isCSquareIso_of_essImage_almostBlowUpSquare_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (O : Sheaf (BigHOver.topology B S hS) CommRingCat.{r})
     {J' : GrothendieckTopology (BigHOver B S hS)} (hJ : J' ≤ BigHOver.topology B S hS)
     [HasSheafify (BigHOver.topology B S hS) AddCommGrpCat.{v}]
@@ -180,9 +182,10 @@ theorem isCSquareIso_of_essImage_almostBlowUpSquare_bigH
     (S := bigHRingedSite B S hS O) (J' := J') hJ sq
     (isPushout_sheafifiedYoneda_of_almostBlowUpSquare_bigH B S hS sq I hb hZ hSquare)
     (have := mono_exceptional_of_isPullback_bigH B S hS sq I hZ hSquare
-     Sheaf.mono_sheafifiedYoneda_map sq.f₁₂)
+     CategoryTheory.Sheaf.mono_sheafifiedYoneda_map sq.f₁₂)
     Rε η K hK
 
 end AlgebraicGeometry
 
 end
+end Stacks

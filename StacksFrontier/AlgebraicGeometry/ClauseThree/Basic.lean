@@ -191,15 +191,15 @@ ideals `𝒥` not vanishing at the generic point — the subsheaf `𝒢' = 𝒥 
 sections inside `𝒥(U)·Γ(𝒢,U)`, is generically surjective onto `𝒢`, and has vanishing `H¹`. -/
 theorem exists_coherent_generic_of_isFinite_surjective (f : Y ⟶ X)
     [IsFinite f] [Surjective f] [IsAffine Y] [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) [IsIntegral I.subscheme] :
-    ∃ G : X.Modules, G.IsCoherent ∧
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] :
+    ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
       (∀ x : X, x ∈ I.support ↔ Nontrivial (G.presheaf.stalk x)) ∧
       Tag01YEStalkBridge.IsMaximalIdealAnnihilated G
         (I.subschemeι (genericPoint I.subscheme)) ∧
       (∀ J : X.IdealSheafData,
         I.subschemeι (genericPoint I.subscheme) ∉ J.support →
         ∃ G' : G.Submodule,
-          G'.toSheafOfModules.IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
           (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
             (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
               J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
@@ -210,7 +210,7 @@ theorem exists_coherent_generic_of_isFinite_surjective (f : Y ⟶ X)
           IsZero (Hgroup X.ringCatSheaf ⊤ 1 G'.toSheafOfModules)) := by
   obtain ⟨F, hFcoh, hsupp, hann⟩ :=
     FiniteSurjectiveCoherentSupport.exists_isCoherent_supp_pushforward_eq_range f I.subschemeι
-  have _ : F.IsCoherent := hFcoh
+  have _ : (Root.SheafOfModules.IsCoherent F) := hFcoh
   have _ : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   refine ⟨(Scheme.Modules.pushforward f).obj F,
     FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite f F, fun x ↦ ?_, hann,
@@ -244,7 +244,7 @@ two named inputs, and clauses (1) and (2).
 **No `stacks` attribute is attached:** Tag 01YQ carries one unlabelled assertion, so the
 covering set is the whole theorem and the two remaining hypotheses are not granted by the tag. -/
 theorem isAffine_of_isFinite_surjective_of_h01YE_h01YL (f : Y ⟶ X)
-    [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X]
+    [IsFinite f] [Surjective f] [IsAffine Y] [AlgebraicGeometry.IsNoetherian X]
     (h01YE : Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X)
     (h01YL : Tag01YMHigherRank.HasIrreducibleHigherRankCriterion X) :
     IsAffine X :=
@@ -261,7 +261,7 @@ typeclasses — with the two surviving hypotheses appended and nothing else chan
 two propositions stand between this file and the tagged statement, and both are named tags
 whose own statements are formalized as predicates: [Stacks, Tag 01YE] and [Stacks, Tag 01YL]. -/
 example {Y X : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] [Surjective f] [IsAffine Y]
-    [IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian X]
     (h01YE : Tag01YEStalkBridge.HasGenericStalkIdealCoproductSub X)
     (h01YL : Tag01YMHigherRank.HasIrreducibleHigherRankCriterion X) :
     IsAffine X :=

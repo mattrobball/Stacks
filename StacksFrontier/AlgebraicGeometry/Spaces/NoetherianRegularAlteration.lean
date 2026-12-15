@@ -29,17 +29,19 @@ no Noetherian hypothesis); this module states them together under the hypotheses
 * [Stacks Project, Tag 03EA](https://stacks.math.columbia.edu/tag/03EA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0BHT.** Let `Y` be a Noetherian integral algebraic space over `S`, and suppose there
@@ -65,17 +67,18 @@ dense open. The source's Step 1, etale localization to a Noetherian domain, does
 algebraic spaces (etale charts of an integral space need not be irreducible); finiteness is \
 proved instead through Chow's lemma for spaces over an affine chart"]
 theorem isFinite_normalization_and_exists_isDenseOpenSubspace_isRegular
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hYnoeth : IsNoetherian B S hS hZ Y)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hYnoeth : IsNoetherian B S hS hZ Y)
     (f : X ⟶ Y) (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T)) :
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     IsFinite B S hS (normalizationData B S hS hf.1
         (hasLocallyFiniteIrreducibleComponents_of_isLocallyNoetherian B S hS Y hf.1
           hYnoeth.2.2)).hom ∧
       ∃ V : Subfunctor Y, IsDenseOpenSubspace B S hS hf.1 V ∧
-        HasEtaleLocalProperty B S hS V.toFunctor (fun T : Scheme.{u} => IsRegular T) :=
+        HasEtaleLocalProperty B S hS V.toFunctor (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T) :=
   ⟨isFinite_normalization_of_regular_alteration B S hS f hf hXreg hYnoeth.1 hYnoeth.2.2,
     exists_isDenseOpenSubspace_hasEtaleLocalProperty_isRegular B S hS f hf hXreg⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

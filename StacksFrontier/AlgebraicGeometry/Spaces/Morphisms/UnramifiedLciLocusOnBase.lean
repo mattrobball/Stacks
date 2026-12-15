@@ -48,15 +48,17 @@ inclusion along the identity.
 * [Stacks Project, Tag 06CL](https://stacks.math.columbia.edu/tag/06CL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Factoring through an intersection of subfunctors -/
 
@@ -77,8 +79,8 @@ theorem exists_comp_inf_ι_iff {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (W₁
       ⟨r ≫ Subfunctor.homOfLe (inf_le_right : W₁ ⊓ W₂ ≤ W₂),
         by rw [Category.assoc, Subfunctor.homOfLe_ι]⟩⟩
   · rintro ⟨⟨r₁, h₁⟩, ⟨r₂, h₂⟩⟩
-    refine ⟨(Subfunctor.isPullback_inf W₁ W₂).lift r₂ r₁ (by rw [h₁, h₂]), ?_⟩
-    rw [hle₁, ← Category.assoc, (Subfunctor.isPullback_inf W₁ W₂).lift_snd, h₁]
+    refine ⟨(CategoryTheory.Subfunctor.isPullback_inf W₁ W₂).lift r₂ r₁ (by rw [h₁, h₂]), ?_⟩
+    rw [hle₁, ← Category.assoc, (CategoryTheory.Subfunctor.isPullback_inf W₁ W₂).lift_snd, h₁]
 
 /-! ### The conjoined unramified local complete intersection locus on the base -/
 
@@ -152,3 +154,4 @@ theorem exists_isOpenImmersion_comp_iff_isUnramified_and_isLocalCompleteIntersec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

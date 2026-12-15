@@ -41,6 +41,7 @@ is the formal reading of the source's cone bijection.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
@@ -448,3 +449,4 @@ theorem exists_finCategory_functor_of_finitelyGeneratedShape {I : Type u} [Small
     · rintro ⟨a⟩; exact ⟨⟨Sum.inl a⟩⟩
 
 end CategoryTheory
+end Stacks

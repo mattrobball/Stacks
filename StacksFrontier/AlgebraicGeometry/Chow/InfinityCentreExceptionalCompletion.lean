@@ -40,7 +40,7 @@ with restriction to smaller affine opens, so they glue (Stacks 01LH).
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TensorProduct
-open AssociatedGraded Stacks.AlgebraicGeometry.ReflexiveModules
+open _root_.Stacks.AssociatedGraded Stacks.AlgebraicGeometry.ReflexiveModules
 open scoped Stacks.ProjectiveCompletion
 
 universe u
@@ -64,7 +64,7 @@ theorem exceptionalProjChartToOpen_naturality {U V : X.affineOpens} (h : V.val �
 
 /-- **The gluing datum of `E` over the affine opens of `X`** (Stacks 01LH): over `U`, the
 projective spectrum of `B_U = Γ(Z ∩ U) ⊗_{Γ(V)} Γ(V)[𝒥 t]`. -/
-abbrev exceptionalBasisGluingData : Scheme.BasisGluingData X X.affineOpens where
+abbrev exceptionalBasisGluingData : AlgebraicGeometry.Scheme.BasisGluingData X X.affineOpens where
   obj U := AlgebraicGeometry.Proj (centreChartGrading i U)
   proj U := exceptionalProjChartToOpen i U
   res h := exceptionalProjChartRestrict i h
@@ -96,7 +96,7 @@ end GluingData
 section Completion
 
 /-- Two composites of `Proj.map` agree when the composites of the graded maps do. -/
-theorem _root_.AlgebraicGeometry.Proj.map_comp_map_eq {A B C D σ τ υ ω : Type u} [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.Proj.map_comp_map_eq {A B C D σ τ υ ω : Type u} [CommRing A]
     [CommRing B] [CommRing C] [CommRing D] [SetLike σ A] [AddSubgroupClass σ A] [SetLike τ B]
     [AddSubgroupClass τ B] [SetLike υ C] [AddSubgroupClass υ C] [SetLike ω D]
     [AddSubgroupClass ω D] {𝒜 : ℕ → σ} {ℬ : ℕ → τ} {𝒞 : ℕ → υ} {𝒟 : ℕ → ω} [GradedRing 𝒜]
@@ -109,7 +109,7 @@ theorem _root_.AlgebraicGeometry.Proj.map_comp_map_eq {A B C D σ τ υ ω : Typ
     (h : g₁.comp f₁ = g₂.comp f₂) :
     Proj.map g₁ hg₁ ≫ Proj.map f₁ hf₁ = Proj.map g₂ hg₂ ≫ Proj.map f₂ hf₂ := by
   rw [← Proj.map_comp, ← Proj.map_comp]
-  exact Proj.map_congr h _ _
+  exact AlgebraicGeometry.Proj.map_congr h _ _
 
 variable [IsLocallyNoetherian Z]
   (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion i)

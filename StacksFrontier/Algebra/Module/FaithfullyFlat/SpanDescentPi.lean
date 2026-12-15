@@ -28,6 +28,7 @@ descent, Stacks 023M).
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -73,3 +74,4 @@ theorem Submodule.mem_of_forall_mem_span_image_of_bijective_liftBaseChange_pi
   simpa [π] using h0
 
 end
+end Stacks

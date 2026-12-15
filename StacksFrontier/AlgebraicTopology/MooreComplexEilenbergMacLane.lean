@@ -25,13 +25,15 @@ is `A` concentrated in degree `k` by [Stacks, Tag 0199]. Consequently the Moore 
 * [Stacks, Tag 0197](https://stacks.math.columbia.edu/tag/0197)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -41,12 +43,12 @@ inverse of the Dold-Kan equivalence: the unit of the Dold-Kan equivalence identi
 with `Γ₀.obj N(K(A, k))`, and `N(K(A, k))` is `A` concentrated in degree `k` by [Stacks, Tag 0199].
 -/
 public noncomputable def eilenbergMacLaneIsoΓ₀Single (A : C) (k : ℕ) :
-    SimplicialObject.eilenbergMacLane A k ≅
-      DoldKan.Γ₀.obj ((HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A) :=
-  have h : Nonempty ((normalizedMooreComplex C).obj (SimplicialObject.eilenbergMacLane A k) ≅
+    CategoryTheory.SimplicialObject.eilenbergMacLane A k ≅
+      AlgebraicTopology.DoldKan.Γ₀.obj ((HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A) :=
+  have h : Nonempty ((AlgebraicTopology.normalizedMooreComplex C).obj (CategoryTheory.SimplicialObject.eilenbergMacLane A k) ≅
       (HomologicalComplex.single C (ComplexShape.down ℕ) k).obj A) :=
     isIsomorphic_normalizedMooreComplex_eilenbergMacLane_single A k
-  (Abelian.DoldKan.equivalence.unitIso.app (SimplicialObject.eilenbergMacLane A k)).trans
+  (Abelian.DoldKan.equivalence.unitIso.app (CategoryTheory.SimplicialObject.eilenbergMacLane A k)).trans
     (Abelian.DoldKan.equivalence.inverse.mapIso h.some)
 
 /-- **Stacks 0197**.
@@ -55,11 +57,11 @@ Moore complex `s(K(A, k))` of the Eilenberg-MacLane object `K(A, k) = i_{k!}U` h
 `H_k(s(K(A, k))) ≅ A` and `H_i(s(K(A, k))) = 0` for every `i ≠ k`. -/
 @[stacks 0197]
 public theorem homology_alternatingFaceMapComplex_eilenbergMacLane (A : C) (k : ℕ) :
-    IsIsomorphic (((alternatingFaceMapComplex C).obj
-        (SimplicialObject.eilenbergMacLane A k)).homology k) A ∧
-      ∀ i ≠ k, IsZero (((alternatingFaceMapComplex C).obj
-        (SimplicialObject.eilenbergMacLane A k)).homology i) := by
-  have e := (alternatingFaceMapComplex C).mapIso (eilenbergMacLaneIsoΓ₀Single A k)
+    IsIsomorphic (((AlgebraicTopology.alternatingFaceMapComplex C).obj
+        (CategoryTheory.SimplicialObject.eilenbergMacLane A k)).homology k) A ∧
+      ∀ i ≠ k, IsZero (((AlgebraicTopology.alternatingFaceMapComplex C).obj
+        (CategoryTheory.SimplicialObject.eilenbergMacLane A k)).homology i) := by
+  have e := (AlgebraicTopology.alternatingFaceMapComplex C).mapIso (eilenbergMacLaneIsoΓ₀Single A k)
   obtain ⟨⟨h₁⟩, h₂⟩ := DoldKan.homology_alternatingFaceMapComplex_Γ₀_single A k
   exact ⟨⟨(HomologicalComplex.homologyMapIso e k).trans h₁⟩,
     fun i hi => (h₂ i hi).of_iso (HomologicalComplex.homologyMapIso e i)⟩
@@ -67,3 +69,4 @@ public theorem homology_alternatingFaceMapComplex_eilenbergMacLane (A : C) (k : 
 end AlgebraicTopology
 
 end
+end Stacks

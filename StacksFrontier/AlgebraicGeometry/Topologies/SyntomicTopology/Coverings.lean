@@ -35,40 +35,43 @@ first by monotonicity of the precoverage in the morphism property.
 
 @[expose] public section
 
-open CategoryTheory MorphismProperty
+namespace Stacks
+open _root_.CategoryTheory MorphismProperty
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0226.** Every smooth covering is a syntomic covering. -/
 @[stacks 0226 "smooth coverings"]
 public theorem isSyntomicCovering_of_mem_smoothPrecoverage
-    {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T}
-    (hf : Presieve.ofArrows X f ∈ Scheme.precoverage (@Smooth.{u}) T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) T) :
     IsSyntomicCovering X f := by
-  obtain ⟨hc, hs⟩ := (Scheme.ofArrows_mem_precoverage_iff (P := @Smooth.{u})).mp hf
+  obtain ⟨hc, hs⟩ := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Smooth.{u})).mp hf
   exact ⟨fun i => @syntomic_of_smooth _ _ (f i) (hs i),
     by simpa only [Set.eq_univ_iff_forall, Set.mem_iUnion] using hc⟩
 
 /-- **Stacks Project, Tag 0226.** Every étale covering is a syntomic covering. -/
 @[stacks 0226 "étale coverings"]
 public theorem isSyntomicCovering_of_mem_etalePrecoverage
-    {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T}
-    (hf : Presieve.ofArrows X f ∈ Scheme.etalePrecoverage T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.etalePrecoverage T) :
     IsSyntomicCovering X f :=
   isSyntomicCovering_of_mem_smoothPrecoverage
-    (Scheme.precoverage_mono (P := @Etale.{u}) (Q := @Smooth.{u})
+    (AlgebraicGeometry.Scheme.precoverage_mono (P := @AlgebraicGeometry.Etale.{u}) (Q := @AlgebraicGeometry.Smooth.{u})
       (fun _ _ _ hg => let := hg; inferInstance) T hf)
 
 /-- **Stacks Project, Tag 0226.** Every Zariski covering is a syntomic covering. -/
 @[stacks 0226 "Zariski coverings"]
 public theorem isSyntomicCovering_of_mem_zariskiPrecoverage
-    {T : Scheme.{u}} {I : Type v} {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ T}
-    (hf : Presieve.ofArrows X f ∈ Scheme.zariskiPrecoverage T) :
+    {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ T}
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage T) :
     IsSyntomicCovering X f :=
   isSyntomicCovering_of_mem_smoothPrecoverage
-    (Scheme.precoverage_mono (P := @IsOpenImmersion.{u}) (Q := @Smooth.{u})
+    (AlgebraicGeometry.Scheme.precoverage_mono (P := @AlgebraicGeometry.IsOpenImmersion.{u}) (Q := @AlgebraicGeometry.Smooth.{u})
       (fun _ _ _ hg => let := hg; inferInstance) T hf)
 
 end AlgebraicGeometry
+end Stacks

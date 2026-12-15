@@ -86,13 +86,14 @@ produced by the two reductions.
 * [Stacks Project, Tag 0333](https://stacks.math.columbia.edu/tag/0333)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace MonogenicN1
 
 universe u v
 
-open Polynomial IsLocalRing
+open _root_.Polynomial _root_.IsLocalRing
 
 /-! ### Generalities on N-1 -/
 
@@ -1431,3 +1432,4 @@ theorem module_finite_integralClosure {A C K : Type u} [CommRing A] [IsDomain A]
 end MonogenicN1
 
 end
+end Stacks

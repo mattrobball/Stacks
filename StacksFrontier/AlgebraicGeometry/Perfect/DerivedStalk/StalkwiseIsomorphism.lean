@@ -86,8 +86,8 @@ derived stalk functor is a construction the Stacks project does not state as a r
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry.SheafOfModules
-open ExtensionByZeroModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.Cohomology.StalkwiseIso
 
@@ -172,26 +172,26 @@ variable {X : TopCat.{u}} (O : CategoryTheory.Sheaf (Opens.grothendieckTopology 
 /-- **The derived stalk functor.** The stalk functor at `x` is exact, so it induces a functor
 from the derived category of sheaves of `𝒪`-modules to the derived category of
 `𝒪_x`-modules. -/
-def derivedStalkFunctor :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.derivedStalkFunctor :
     DerivedCategory (_root_.SheafOfModules.{u} O) ⥤
       DerivedCategory (ModuleCat.{u}
         (TopCat.Presheaf.stalk (C := RingCat.{u}) (X := X) O.obj x)) :=
-  (stalkFunctor O x).mapDerivedCategory
+  (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).mapDerivedCategory
 
 /-- The derived stalk functor is induced by taking stalks degreewise: on a complex of sheaves of
 modules it is the complex of stalks. -/
-def derivedStalkFunctorFactors :
-    DerivedCategory.Q ⋙ derivedStalkFunctor O x ≅
-      (stalkFunctor O x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
-  (stalkFunctor O x).mapDerivedCategoryFactors
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.derivedStalkFunctorFactors :
+    DerivedCategory.Q ⋙ Stacks.AlgebraicGeometry.SheafOfModules.derivedStalkFunctor O x ≅
+      (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).mapHomologicalComplex (ComplexShape.up ℤ) ⋙ DerivedCategory.Q :=
+  (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x).mapDerivedCategoryFactors
 
 /-- The derived stalk of the `n`-th cohomology sheaf: taking the derived stalk and then homology
 in degree `n` is taking homology in degree `n` and then the stalk. -/
-def derivedStalkHomologyIso (n : ℤ) :
-    derivedStalkFunctor O x ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u}
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.derivedStalkHomologyIso (n : ℤ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.derivedStalkFunctor O x ⋙ DerivedCategory.homologyFunctor (ModuleCat.{u}
         (TopCat.Presheaf.stalk (C := RingCat.{u}) (X := X) O.obj x)) n ≅
-      DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} O) n ⋙ stalkFunctor O x :=
-  (stalkFunctor O x).mapDerivedCategoryHomologyIso n
+      DerivedCategory.homologyFunctor (_root_.SheafOfModules.{u} O) n ⋙ Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x :=
+  (Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor O x) n)
 
 end AlgebraicGeometry.SheafOfModules
 
@@ -215,7 +215,7 @@ theorem isIso_iff_forall_derivedStalk_isIso
       IsIso ((AlgebraicGeometry.SheafOfModules.derivedStalkFunctor O x).map φ) := by
   rw [isIso_iff_forall_stalk_isIso O φ, forall_comm]
   exact forall_congr' fun x =>
-    ((AlgebraicGeometry.SheafOfModules.stalkFunctor O x).isIso_mapDerivedCategory_map_iff φ).symm
+    ((CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (AlgebraicGeometry.SheafOfModules.stalkFunctor O x) φ)).symm
 
 end Stacks.Cohomology.StalkwiseIso
 

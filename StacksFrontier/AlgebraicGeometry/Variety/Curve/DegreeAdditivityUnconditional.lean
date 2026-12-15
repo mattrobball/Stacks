@@ -25,11 +25,13 @@ at most one, `deg(ℰ₂) = deg(ℰ₁) + deg(ℰ₃)`.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -37,8 +39,8 @@ universe u
 finite-dimensional cohomology in every degree ([Stacks, Tag 02O6]), in the form
 `AlgebraicGeometry.CohomologyFiniteDimensionalOverFieldOn k f`. -/
 @[sga "4½ Fonctions_L 3.7" "more general"]
-public theorem cohomologyFiniteDimensionalOverFieldOn (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] : CohomologyFiniteDimensionalOverFieldOn k f :=
+public theorem cohomologyFiniteDimensionalOverFieldOn (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] : CohomologyFiniteDimensionalOverFieldOn k f :=
   forall_finiteDimensional_cohomologyOverField_of_isProper k f
 
 /-- Let `k` be a field and let `X` be a scheme proper over `k` of dimension at most one. For a
@@ -46,8 +48,8 @@ short exact sequence `0 ⟶ ℰ₁ ⟶ ℰ₂ ⟶ ℰ₃ ⟶ 0` of locally free 
 ranks `r₁`, `r₂`, `r₃`, `deg(ℰ₂) = deg(ℰ₁) + deg(ℰ₃)`. -/
 @[stacks 0AYS "deg(ℰ₂) = deg(ℰ₁) + deg(ℰ₃) for a short exact sequence of locally free modules \
 of finite constant rank on a proper scheme of dimension at most one over a field"]
-public theorem curveDegree_add_of_shortExact_of_isProper (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
+public theorem curveDegree_add_of_shortExact_of_isProper (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (S : ShortComplex X.Modules) (hS : S.ShortExact) (r₁ r₂ r₃ : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₁ r₁]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} S.X₂ r₂]
@@ -60,3 +62,4 @@ public theorem curveDegree_add_of_shortExact_of_isProper (k : Type u) [Field k] 
 end AlgebraicGeometry
 
 end
+end Stacks

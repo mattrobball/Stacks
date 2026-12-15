@@ -181,7 +181,7 @@ geometry
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.AffineBase (moduleGlobalSections)
 open Stacks.Cohomology.DerivedSectionsLeray (sectionsOverOpen)
 open Stacks.Cohomology.DerivedSectionsOverBase
@@ -196,8 +196,8 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- **An inverse system of zero objects is Mittag-Leffler.** A zero object has exactly one
 subobject, so the transition images into a fixed term cannot differ. -/
-theorem isMittagLefflerCategorical_of_isZero {C : Type*} [Category C] [Abelian C]
-    (F : ℕᵒᵖ ⥤ C) (hF : ∀ n : ℕᵒᵖ, IsZero (F.obj n)) : IsMittagLefflerCategorical F := fun i =>
+theorem _root_.Stacks.isMittagLefflerCategorical_of_isZero {C : Type*} [Category C] [Abelian C]
+    (F : ℕᵒᵖ ⥤ C) (hF : ∀ n : ℕᵒᵖ, IsZero (F.obj n)) : Stacks.IsMittagLefflerCategorical F := fun i =>
   ⟨i, le_rfl, fun _ _ =>
     have := Subobject.subsingleton_of_isZero (hF (op i))
     Subsingleton.elim _ _⟩
@@ -212,20 +212,20 @@ containing `ker dᵢ` is the full preimage of its image under `dᵢ`, so the tra
 determined by their images in the Artinian module, where the descending chain they form
 stabilizes. -/
 @[ega "0 13.1.2" "special case"]
-theorem isMittagLefflerCategorical_of_ker_le_range {A : Type u} [Ring A]
+theorem _root_.Stacks.isMittagLefflerCategorical_of_ker_le_range {A : Type u} [Ring A]
     (F : ℕᵒᵖ ⥤ ModuleCat.{v} A) (Q : ℕ → ModuleCat.{v} A) (hQ : ∀ i, IsArtinian A (Q i))
     (d : ∀ i : ℕ, F.obj (op i) ⟶ Q i)
     (hker : ∀ (i k : ℕ) (h : i ≤ k),
       LinearMap.ker (d i).hom ≤ LinearMap.range (F.map (homOfLE h).op).hom) :
-    IsMittagLefflerCategorical F := by
-  refine isMittagLefflerCategorical_of_forall_exists_range_eq F fun i => ?_
+    Stacks.IsMittagLefflerCategorical F := by
+  refine Stacks.isMittagLefflerCategorical_of_forall_exists_range_eq F fun i => ?_
   have hart := hQ i
   let R : ℕ → Submodule A (F.obj (op i)) := fun n =>
     LinearMap.range (F.map (homOfLE (show i ≤ i + n by omega)).op).hom
   have hmono : ∀ a b : ℕ, a ≤ b → R b ≤ R a := by
     intro a b hab
     dsimp only [R]
-    rw [inverseSystem_transition_comp F (show i ≤ i + a by omega) (show i + a ≤ i + b by omega),
+    rw [Stacks.inverseSystem_transition_comp F (show i ≤ i + a by omega) (show i + a ≤ i + b by omega),
       ModuleCat.hom_comp]
     exact LinearMap.range_comp_le_range _ _
   have hcomap : ∀ n, Submodule.comap (d i).hom (Submodule.map (d i).hom (R n)) = R n := fun n =>
@@ -338,13 +338,13 @@ theorem isArtinian_homology_puncturedSpectrumDerivedSections [IsNoetherianRing A
           (structureSheafRing (puncturedSpectrumRingedSpace A))) 0).obj F))) := by
   have hNoeth : IsNoetherianRing (CommRingCat.of A) := inferInstanceAs (IsNoetherianRing A)
   set V := Stacks.Divisors.puncturedSpectrum A with hVdef
-  have hV : V = zeroLocusCompl (A := CommRingCat.of A) (IsLocalRing.maximalIdeal A) :=
+  have hV : V = AlgebraicGeometry.zeroLocusCompl (A := CommRingCat.of A) (IsLocalRing.maximalIdeal A) :=
     TopologicalSpace.Opens.ext (congrArg compl zeroLocus_maximalIdeal.symm)
   have hcpt : IsCompact V.carrier := by
     rw [hV]
-    exact isCompact_zeroLocusCompl _
+    exact AlgebraicGeometry.isCompact_zeroLocusCompl _
   -- [Stacks, Tag 0BK0] part (1): the coherent module is `M̃|_U` for a finite `M`.
-  have hcoh : _root_.SheafOfModules.IsCoherent (show V.toScheme.Modules from F) :=
+  have hcoh : Root.SheafOfModules.IsCoherent (show V.toScheme.Modules from F) :=
     ⟨hFc.isFiniteType, hFc.kernel_isFiniteType⟩
   obtain ⟨hq, hft⟩ :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
@@ -463,9 +463,9 @@ theorem isMittagLefflerCategorical_puncturedSpectrumCohomologySystem_zero [IsNoe
     (fun n => (H 0).homologySequenceδ (T n) 0 1 rfl) ?_
   · -- `H¹(U, Kₙ)` is Artinian: `Kₙ` is a kernel of coherent modules, so coherent.
     intro n
-    have : _root_.SheafOfModules.IsCoherent F :=
+    have : Root.SheafOfModules.IsCoherent F :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent ‹_›
-    have : _root_.SheafOfModules.IsCoherent (S.obj (op n)) :=
+    have : Root.SheafOfModules.IsCoherent (S.obj (op n)) :=
       AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent (hScoherent (op n))
     have : SheafOfModules.IsCoherent (kernel (π (op n))) :=
       AlgebraicGeometry.CoherentAbelian.stacksIsCoherent_of_isCoherent
@@ -571,7 +571,7 @@ theorem exists_milnorTriangle_isIso_toLimit_homology_puncturedSpectrumSections_o
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ) (hi : 2 ≤ i) :
     let Hi := DerivedCategory.homologyFunctor (ModuleCat.{u} A) i
@@ -623,7 +623,7 @@ theorem exists_homologyIso_limit_puncturedSpectrumSections_of_two_le
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ) (hi : 2 ≤ i) :
     let Hi := DerivedCategory.homologyFunctor (ModuleCat.{u} A) i
@@ -689,7 +689,7 @@ theorem isIso_toLimit_homology_puncturedSpectrumSections_of_two_le
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ) (hi : 2 ≤ i) :
     let Hi := DerivedCategory.homologyFunctor (ModuleCat.{u} A) i
@@ -733,7 +733,7 @@ theorem nonempty_homologyIso_limit_puncturedSpectrumSections_of_two_le
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ) (hi : 2 ≤ i) :
     Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
@@ -790,7 +790,7 @@ theorem isIso_toLimit_homology_puncturedSpectrumSections_of_isCoherent
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ) :
     let Hi := DerivedCategory.homologyFunctor (ModuleCat.{u} A) i
@@ -841,7 +841,7 @@ theorem exists_homologyIso_limit_puncturedSpectrumSections_of_isCoherent
           f = 0) →
       ∃ g : S.obj (op n) ⟶ G, π (op n) ≫ g = f)
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))))
-    (hL : IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit (S ⋙ DerivedCategory.singleFunctor
       (SheafOfModules.{u} (structureSheafRing (puncturedSpectrumRingedSpace A))) 0) L)
     (i : ℤ) :
     let Hi := DerivedCategory.homologyFunctor (ModuleCat.{u} A) i

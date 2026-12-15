@@ -40,9 +40,10 @@ leaves heterogeneously equal, proved by `subst`.
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -51,6 +52,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 section Bridge
 
@@ -59,7 +61,7 @@ For morphisms of algebraic spaces `a ≫ b = a' ≫ b'` with `a' = (c : T ⟶ F)
 `M` and an identification `E : b'^*M ≅ N^a`, the identification
 `(a^*b^*M ≅ a'^*b'^*M) ≪≫ a'^*E ≪≫ (a'^*(N^a) ≅ (c^*N)^a)` over the site `B₁` is heterogeneously
 equal to the same identification over a site `B₂ = B₁`, for heterogeneously equal leaves. -/
-theorem chartSourceShapedIso_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂) {S₁ S₂ : Scheme.{u}}
+theorem chartSourceShapedIso_heq {B₁ B₂ : BigFppfSite.{u}} (hB : B₁ = B₂) {S₁ S₂ : AlgebraicGeometry.Scheme.{u}}
     (hSS : S₁ = S₂) {hS₁ : B₁.Contains S₁} {hS₂ : B₂.Contains S₂}
     {T₁ F₁ : BigFppfOver B₁ S₁ hS₁} {Y₁ P₁ : AlgebraicSpaces B₁ S₁ hS₁}
     {a₁ : (⟨yoneda.obj T₁, isAlgebraicSpace_yoneda B₁ S₁ hS₁ T₁⟩ : AlgebraicSpaces B₁ S₁ hS₁) ⟶ Y₁}
@@ -195,3 +197,4 @@ theorem chartSource_square_of_point_shrink (d : ℤ) :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

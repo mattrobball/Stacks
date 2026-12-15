@@ -45,11 +45,13 @@ with the structure functors on the nose.
 * [Stacks Project, Tag 03YP](https://stacks.math.columbia.edu/tag/03YP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.ShrinkHoms
+open scoped _root_.CategoryTheory.ShrinkHoms
 
 universe w v u
 
@@ -58,15 +60,15 @@ variable (C : Type u) [Category.{v} C] [LocallySmall.{w} C]
 /-- Shrinking a morphism and undoing the shrinking returns the morphism. -/
 @[simp]
 theorem inverse_map_functor_map {X Y : C} (f : X ⟶ Y) :
-    (inverse C).map ((functor C).map f) = f :=
+    (CategoryTheory.ShrinkHoms.inverse C).map ((CategoryTheory.ShrinkHoms.functor C).map f) = f :=
   (equivShrink (X ⟶ Y)).symm_apply_apply f
 
 /-- Undoing the shrinking of a morphism of the hom-shrunk model and shrinking again returns the
 morphism. -/
 @[simp]
 theorem functor_map_inverse_map {X Y : ShrinkHoms.{u} C} (f : X ⟶ Y) :
-    (functor C).map ((inverse C).map f) = f :=
-  (equivShrink (fromShrinkHoms X ⟶ fromShrinkHoms Y)).apply_symm_apply f
+    (CategoryTheory.ShrinkHoms.functor C).map ((CategoryTheory.ShrinkHoms.inverse C).map f) = f :=
+  (equivShrink (CategoryTheory.ShrinkHoms.fromShrinkHoms X ⟶ CategoryTheory.ShrinkHoms.fromShrinkHoms Y)).apply_symm_apply f
 
 end CategoryTheory.ShrinkHoms
 
@@ -81,7 +83,7 @@ variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] {ℰ : Type u₂} [Category.{
 theorem costructuredArrow_w_shrinkHoms {c c' : CostructuredArrow G d} (m : c ⟶ c') :
     (ShrinkHoms.inverse 𝒜 ⋙ G ⋙ ShrinkHoms.functor ℰ).map ((ShrinkHoms.functor 𝒜).map m.left) ≫
         (ShrinkHoms.functor ℰ).map c'.hom = (ShrinkHoms.functor ℰ).map c.hom := by
-  rw [Functor.comp_map, Functor.comp_map, ShrinkHoms.inverse_map_functor_map]
+  rw [Functor.comp_map, Functor.comp_map, CategoryTheory.ShrinkHoms.inverse_map_functor_map]
   exact ((ShrinkHoms.functor ℰ).map_comp _ _).symm.trans (congrArg _ (CostructuredArrow.w m))
 
 /-- The triangle of a morphism of costructured arrows of the hom-shrunk models survives undoing
@@ -93,7 +95,7 @@ theorem costructuredArrow_w_unshrinkHoms
       (ShrinkHoms.inverse ℰ).map c.hom := by
   have := congrArg (ShrinkHoms.inverse ℰ).map (CostructuredArrow.w m)
   rwa [Functor.map_comp, Functor.comp_map, Functor.comp_map,
-    ShrinkHoms.inverse_map_functor_map] at this
+    CategoryTheory.ShrinkHoms.inverse_map_functor_map] at this
 
 /-- **The costructured arrows to `d` read between the hom-shrunk models**: an arrow `G x ⟶ d` goes
 to its shrinking. The functor is the identity on the underlying objects. -/
@@ -166,7 +168,7 @@ def costructuredArrowShrinkHomsHom :
   functor := costructuredArrowShrinkHomsFunctor G d
   w := CategoryTheory.Functor.ext (fun _ => rfl) (fun _ _ m => by
     change p.map ((ShrinkHoms.inverse 𝒜).map ((ShrinkHoms.functor 𝒜).map m.left)) = _
-    rw [ShrinkHoms.inverse_map_functor_map]
+    rw [CategoryTheory.ShrinkHoms.inverse_map_functor_map]
     exact (Category.comp_id _).symm.trans (Category.id_comp _).symm)
 
 /-- **The backward comparison 1-morphism over `C`.** -/
@@ -208,13 +210,13 @@ def costructuredArrowShrinkHoms :
       exact ((congrArg (fun k : G.obj c.left ⟶ G.obj c.left =>
             k ≫ (ShrinkHoms.inverse ℰ).map ((ShrinkHoms.functor ℰ).map c.hom))
           (G.map_id c.left)).trans (Category.id_comp _)).trans
-        (ShrinkHoms.inverse_map_functor_map ℰ c.hom)))
+        (CategoryTheory.ShrinkHoms.inverse_map_functor_map ℰ c.hom)))
     (fun {c c'} m => CostructuredArrow.hom_ext _ _ (by
       change m.left ≫ 𝟙 c'.left =
         𝟙 c.left ≫ (ShrinkHoms.inverse 𝒜).map ((ShrinkHoms.functor 𝒜).map m.left)
       exact (Category.comp_id m.left).trans ((Category.id_comp m.left).symm.trans
         (congrArg (fun k : c.left ⟶ c'.left => 𝟙 c.left ≫ k)
-          (ShrinkHoms.inverse_map_functor_map 𝒜 m.left).symm))))
+          (CategoryTheory.ShrinkHoms.inverse_map_functor_map 𝒜 m.left).symm))))
   counitIso := NatIso.ofComponents
     (fun c => CostructuredArrow.isoMk (Iso.refl c.left) (by
       change (ShrinkHoms.inverse 𝒜 ⋙ G ⋙ ShrinkHoms.functor ℰ).map (𝟙 c.left) ≫ c.hom =
@@ -223,12 +225,12 @@ def costructuredArrowShrinkHoms :
               (ShrinkHoms.inverse 𝒜 ⋙ G ⋙ ShrinkHoms.functor ℰ).obj c.left => k ≫ c.hom)
             ((ShrinkHoms.inverse 𝒜 ⋙ G ⋙ ShrinkHoms.functor ℰ).map_id c.left)).trans
           (Category.id_comp c.hom)).trans
-        (ShrinkHoms.functor_map_inverse_map ℰ c.hom).symm))
+        (CategoryTheory.ShrinkHoms.functor_map_inverse_map ℰ c.hom).symm))
     (fun {c c'} m => CostructuredArrow.hom_ext _ _ (by
       change (ShrinkHoms.functor 𝒜).map ((ShrinkHoms.inverse 𝒜).map m.left) ≫ 𝟙 c'.left =
         𝟙 c.left ≫ m.left
       exact (congrArg (fun k : c.left ⟶ c'.left => k ≫ 𝟙 c'.left)
-          (ShrinkHoms.functor_map_inverse_map 𝒜 m.left)).trans
+          (CategoryTheory.ShrinkHoms.functor_map_inverse_map 𝒜 m.left)).trans
         ((Category.comp_id m.left).trans (Category.id_comp m.left).symm)))
   unit_over := by
     apply StacksRepresentableCFG.whiskerRight_eq_eqToHom
@@ -247,3 +249,4 @@ def costructuredArrowShrinkHoms :
 end StacksRepresentableCFG
 
 end
+end Stacks

@@ -63,7 +63,7 @@ adjoint of `Rf_! = R(fbar)_* ∘ j_!` of [Stacks, Tag 0G2C], the cohomology shea
 restricted to `X_{affine, étale}` is the sheaf associated to
 `U ↦ Hom_Y(R(U ⟶ Y)_! Λ, K[m])`. -/
 def derivedUpperShriekHomologyAffineEtaleUnbounded {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [CompactSpace Y] (j : CompactificationOf (Over.mk f))
+    [CompactSpace Y] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : DerivedCategory (EtaleModules.{u, 0} Λ Y)) (m : ℤ) :
     haveI := affineEtaleAbelian_hasSheafify.{u, 0} X
     letI := DerivedUpperShriek.isLeftAdjoint_derivedLowerShriekUnbounded Λ n hn hΛ f j
@@ -94,8 +94,8 @@ universe in which [Stacks, Tag 0G2C] is available. -/
 theorem derivedUpperShriek_homology_affineEtale {X Y : Scheme.{u}} (f : X ⟶ Y)
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y] :
-    (∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ Y))
+    (∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ Y))
         (m : ℤ),
         haveI := affineEtaleAbelian_hasSheafify.{u, 0} X
         letI := DerivedUpperShriek.isLeftAdjoint_derivedLowerShriekUnbounded Λ n hn hΛ f j
@@ -104,7 +104,7 @@ theorem derivedUpperShriek_homology_affineEtale {X Y : Scheme.{u}} (f : X ⟶ Y)
           (affineEtaleAbelianRestriction.{u, 0} Λ X).obj
             ((DerivedCategory.homologyFunctor _ m).obj
               ((derivedLowerShriekUnbounded.{u, 0} f j Λ).rightAdjoint.obj K))) :=
-  ⟨hasCompactification_of_compactSpace_quasiSeparatedSpace f,
+  ⟨AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f,
     fun j K m ↦ ⟨derivedUpperShriekHomologyAffineEtaleUnbounded Λ n hn hΛ f j K m⟩⟩
 
 end Stacks.EtaleCohomology

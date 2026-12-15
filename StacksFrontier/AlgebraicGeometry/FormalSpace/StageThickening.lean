@@ -46,9 +46,10 @@ representability, while the first result records that assertion separately. The
 set-theoretic condition on the colimit is not needed for either assertion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u w w₁ w₂
 
@@ -94,3 +95,4 @@ private instance thickening_respectsIso :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

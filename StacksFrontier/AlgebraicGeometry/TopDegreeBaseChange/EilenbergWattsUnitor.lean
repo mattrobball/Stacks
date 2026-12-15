@@ -223,7 +223,7 @@ def affineTopDegreeTensorCohomologyIso
     (F : (_root_.SheafOfModules.isQuasicoherent W.left.ringCatSheaf).FullSubcategory)
     [QuasiCompact W.hom] [QuasiSeparated W.hom]
     (hvan : ∀ G : W.left.Modules, G.IsQuasicoherent →
-      IsZero (((moduleGlobalSections W.left).rightDerivedPlus ((d : ℤ) + 1)).obj G)) :
+      IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections W.left) ((d : ℤ) + 1))).obj G)) :
     MonoidalCategory.tensorLeft
         ((ModuleCat.restrictScalars (algebraMap R Γ(W.left, ⊤))).obj
           ((qcohCohomology W.left d).obj F)) ≅

@@ -52,15 +52,17 @@ other spelling, `AlgebraicGeometry.strictHenselizationBaseChange`.
 * [Stacks Project, Tag 04HX](https://stacks.math.columbia.edu/tag/04HX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The étale structure morphisms of the neighbourhoods of a geometric point `s` of `S`, as a
 natural transformation from the neighbourhood diagram to the constant functor `S`. -/
@@ -92,11 +94,11 @@ def isLimitStrictHenselizationOverCone :
 
 section BaseChange
 
-variable {X : Scheme.{u}} (f : X ⟶ S)
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The diagram `(V, v) ↦ X ×_S V` of base changes of `f` to the étale neighbourhoods of `s`. -/
 abbrev etaleNeighborhoodBaseChangeDiagram :
-    (geometricPointFiber B S hS s).Elements ⥤ Scheme.{u} :=
+    (geometricPointFiber B S hS s).Elements ⥤ AlgebraicGeometry.Scheme.{u} :=
   etaleNeighborhoodOverDiagram B S hS s ⋙ Over.pullback f ⋙ Over.forget X
 
 /-- The value of `etaleNeighborhoodBaseChangeDiagram` at a neighbourhood `(V, v)` is the fibre
@@ -155,7 +157,7 @@ point `s` of `S`, the base change `X ×_S Spec(𝒪^{sh}_{S,s})` is the limit of
 `X ×_S V` over the étale neighbourhoods `(V, v)` of `s`. -/
 def isLimitStrictHenselizationBaseChangeCone :
     IsLimit (strictHenselizationBaseChangeCone B S hS s f) :=
-  haveI : IsConnected (geometricPointFiber B S hS s).Elements := IsCofiltered.isConnected _
+  haveI : CategoryTheory.IsConnected (geometricPointFiber B S hS s).Elements := IsCofiltered.isConnected _
   isLimitOfPreserves (Over.forget X)
     (isLimitOfPreserves (Over.pullback f) (isLimitStrictHenselizationOverCone B S hS s))
 
@@ -172,3 +174,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

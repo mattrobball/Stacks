@@ -99,6 +99,7 @@ module appearing in a short exact sequence has no reason to have rank at least `
 * [Stacks Project, Tag 02UJ](https://stacks.math.columbia.edu/tag/02UJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
@@ -394,3 +395,4 @@ theorem powerSumOfChernClasses_tensor_of_hasChernRoots {r r₁ r₂ : ℕ} {c c�
 end AlgebraicGeometry
 
 end
+end Stacks

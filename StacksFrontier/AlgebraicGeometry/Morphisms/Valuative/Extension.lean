@@ -37,6 +37,7 @@ separatedness of `pY`.
 * [Stacks Project, Tag 0BX7](https://stacks.math.columbia.edu/tag/0BX7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace IsLocalRing
@@ -44,131 +45,132 @@ open CategoryTheory TopologicalSpace IsLocalRing
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme that is reduced with finitely many irreducible components, or Noetherian, is
 germ-injective at every point. -/
-private lemma Scheme.isGermInjectiveAt_of_isReduced_finite_or_isNoetherian {X : Scheme.{u}}
-    (hX : (IsReduced X ∧ (irreducibleComponents X).Finite) ∨ IsNoetherian X) (x : X) :
+private lemma Scheme.isGermInjectiveAt_of_isReduced_finite_or_isNoetherian {X : AlgebraicGeometry.Scheme.{u}}
+    (hX : (AlgebraicGeometry.IsReduced X ∧ (irreducibleComponents X).Finite) ∨ AlgebraicGeometry.IsNoetherian X) (x : X) :
     X.IsGermInjectiveAt x := by
   rcases hX with ⟨hred, hfin⟩ | hnoeth
   · have : X.IsGermInjective :=
-      X.isGermInjective_of_isReduced_of_finite_irreducibleComponents hfin
+      (isGermInjective_of_isReduced_of_finite_irreducibleComponents X hfin)
     infer_instance
-  · have : IsLocallyNoetherian X := hnoeth.toIsLocallyNoetherian
+  · have : AlgebraicGeometry.IsLocallyNoetherian X := hnoeth.toIsLocallyNoetherian
     infer_instance
 
 /-- The range of a morphism out of the spectrum of a field is its value at the generic point. -/
-private lemma range_eq_singleton_genericPoint {K : Type u} [Field K] {Z : Scheme.{u}}
-    (q : Spec (.of K) ⟶ Z) : Set.range q = {q (genericPoint (Spec (.of K)))} := by
+private lemma range_eq_singleton_genericPoint {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : AlgebraicGeometry.Spec (.of K) ⟶ Z) : Set.range q = {q (genericPoint (AlgebraicGeometry.Spec (.of K)))} := by
   ext z
   refine ⟨?_, fun hz => ⟨_, (Set.mem_singleton_iff.mp hz).symm⟩⟩
   rintro ⟨w, rfl⟩
-  simp [Subsingleton.elim w (genericPoint (Spec (.of K)))]
+  simp [Subsingleton.elim w (genericPoint (AlgebraicGeometry.Spec (.of K)))]
 
 /-- A morphism out of the spectrum of a field lands in a set iff its generic point does. -/
-private lemma range_subset_iff_genericPoint_mem {K : Type u} [Field K] {Z : Scheme.{u}}
-    (q : Spec (.of K) ⟶ Z) {s : Set Z} :
-    Set.range q ⊆ s ↔ q (genericPoint (Spec (.of K))) ∈ s := by
+private lemma range_subset_iff_genericPoint_mem {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : AlgebraicGeometry.Spec (.of K) ⟶ Z) {s : Set Z} :
+    Set.range q ⊆ s ↔ q (genericPoint (AlgebraicGeometry.Spec (.of K))) ∈ s := by
   rw [range_eq_singleton_genericPoint, Set.singleton_subset_iff]
 
 /-- A dominant morphism out of the spectrum of a field sends the point to a generic point. -/
-private lemma isGenericPoint_of_isDominant {K : Type u} [Field K] {Z : Scheme.{u}}
-    (q : Spec (.of K) ⟶ Z) [hq : IsDominant q] :
-    IsGenericPoint (q (genericPoint (Spec (.of K)))) Set.univ := by
+private lemma isGenericPoint_of_isDominant {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
+    (q : AlgebraicGeometry.Spec (.of K) ⟶ Z) [hq : AlgebraicGeometry.IsDominant q] :
+    IsGenericPoint (q (genericPoint (AlgebraicGeometry.Spec (.of K)))) Set.univ := by
   rw [isGenericPoint_def, ← range_eq_singleton_genericPoint]
   exact hq.denseRange.closure_range
 
 /-- If the germ map of an affine open `A` at `x` is injective and the stalk at `x` is a domain,
 then the fraction field of the stalk maps dominantly to `A`. -/
-private lemma isDominant_specMap_algebraMap_comp_fromSpecStalkOfMem {X : Scheme.{u}} {A : X.Opens}
-    (hA : IsAffineOpen A) {x : X} (hxA : x ∈ A)
+private lemma isDominant_specMap_algebraMap_comp_fromSpecStalkOfMem {X : AlgebraicGeometry.Scheme.{u}} {A : X.Opens}
+    (hA : AlgebraicGeometry.IsAffineOpen A) {x : X} (hxA : x ∈ A)
     (hinj : Function.Injective (X.presheaf.germ A x hxA)) [IsDomain (X.presheaf.stalk x)] :
-    IsDominant (Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+    AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x)))) ≫ A.fromSpecStalkOfMem x hxA) := by
   let φ : CommRingCat.of Γ(X, A) ⟶ CommRingCat.of (FractionRing (X.presheaf.stalk x)) :=
     CommRingCat.ofHom ((algebraMap _ _).comp (X.presheaf.germ A x hxA).hom)
-  have hqSpec : (Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+  have hqSpec : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x)))) ≫ A.fromSpecStalkOfMem x hxA) ≫ A.toSpecΓ =
-        Spec.map φ := by
+        AlgebraicGeometry.Spec.map φ := by
     dsimp [φ]
-    rw [Category.assoc, A.fromSpecStalkOfMem_toSpecΓ, ← Spec.map_comp]
-  have : IsDominant ((Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+    rw [Category.assoc, A.fromSpecStalkOfMem_toSpecΓ, ← AlgebraicGeometry.Spec.map_comp]
+  have : AlgebraicGeometry.IsDominant ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x)))) ≫ A.fromSpecStalkOfMem x hxA) ≫
         hA.isoSpec.hom) := by
-    rw [hA.isoSpec_hom, hqSpec, isDominant_iff]
+    rw [hA.isoSpec_hom, hqSpec, AlgebraicGeometry.isDominant_iff]
     change DenseRange (PrimeSpectrum.comap φ.hom)
     exact (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical _).2
       (((RingHom.injective_iff_ker_eq_bot φ.hom).mp fun _ _ hab =>
         hinj (IsFractionRing.injective (X.presheaf.stalk x) _ hab)).le.trans bot_le)
-  exact IsDominant.of_comp_of_isOpenImmersion _ hA.isoSpec.hom
+  exact AlgebraicGeometry.IsDominant.of_comp_of_isOpenImmersion _ hA.isoSpec.hom
 
 /-- A morphism from the fraction field of a valuation-ring stalk to a proper scheme, over `S`,
 spreads out to an open neighbourhood of `x` inside a given open `A`. -/
-private lemma exists_open_of_valuationRing_stalk {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
-    [IsProper pY] {x : X} [X.IsGermInjectiveAt x] [IsDomain (X.presheaf.stalk x)]
+private lemma exists_open_of_valuationRing_stalk {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    [AlgebraicGeometry.IsProper pY] {x : X} [X.IsGermInjectiveAt x] [IsDomain (X.presheaf.stalk x)]
     [ValuationRing (X.presheaf.stalk x)] {A : X.Opens} (hxA : x ∈ A)
-    (i : Spec (.of (FractionRing (X.presheaf.stalk x))) ⟶ Y)
-    (hi : i ≫ pY = Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+    (i : AlgebraicGeometry.Spec (.of (FractionRing (X.presheaf.stalk x))) ⟶ Y)
+    (hi : i ≫ pY = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x)))) ≫ X.fromSpecStalk x ≫ pX) :
-    ∃ (V : X.Opens) (hxV : x ∈ V) (_ : V ≤ A) (g : (V : Scheme.{u}) ⟶ Y),
-      g ≫ pY = V.ι ≫ pX ∧ Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+    ∃ (V : X.Opens) (hxV : x ∈ V) (_ : V ≤ A) (g : (V : AlgebraicGeometry.Scheme.{u}) ⟶ Y),
+      g ≫ pY = V.ι ≫ pX ∧ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
         (FractionRing (X.presheaf.stalk x)))) ≫ V.fromSpecStalkOfMem x hxV ≫ g = i := by
-  let valSq : ValuativeCommSq pY :=
+  let valSq : AlgebraicGeometry.ValuativeCommSq pY :=
     { R := X.presheaf.stalk x, domain := ‹IsDomain (X.presheaf.stalk x)›,
       valuationRing := ‹ValuationRing (X.presheaf.stalk x)›,
       K := FractionRing (X.presheaf.stalk x), i₁ := i, i₂ := X.fromSpecStalk x ≫ pX,
       commSq := ⟨hi⟩ }
-  have hP : IsProper pY := inferInstance
-  rw [IsProper.eq_valuativeCriterion] at hP
+  have hP : AlgebraicGeometry.IsProper pY := inferInstance
+  rw [AlgebraicGeometry.IsProper.eq_valuativeCriterion] at hP
   obtain ⟨t, htK, htS⟩ := hP.1.1.1.existence valSq |>.exists_lift
   dsimp [valSq] at t htK htS
-  obtain ⟨V₀, hxV₀, g₀, hgStalk₀, hgBase₀⟩ := spread_out_of_isGermInjective' pX pY t htS
+  obtain ⟨V₀, hxV₀, g₀, hgStalk₀, hgBase₀⟩ := AlgebraicGeometry.spread_out_of_isGermInjective' pX pY t htS
   have hxV : x ∈ V₀ ⊓ A := ⟨hxV₀, hxA⟩
   have hrestr : (V₀ ⊓ A).fromSpecStalkOfMem x hxV ≫ X.homOfLE inf_le_left =
       V₀.fromSpecStalkOfMem x hxV₀ := by
     apply (cancel_mono V₀.ι).mp
-    rw [Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι,
-      Scheme.homOfLE_ι, Scheme.Opens.fromSpecStalkOfMem_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι,
+      AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
   refine ⟨V₀ ⊓ A, hxV, inf_le_right, X.homOfLE inf_le_left ≫ g₀, ?_, ?_⟩
-  · rw [Category.assoc, hgBase₀, ← Category.assoc, Scheme.homOfLE_ι]
+  · rw [Category.assoc, hgBase₀, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   · rwa [reassoc_of% hrestr, ← hgStalk₀]
 
 /-- Two morphisms over `S` from opens `U, V` of a reduced open to a separated scheme agree on
 the overlap if they agree after a dominant morphism into `V`. -/
-private lemma pullback_fst_comp_eq_snd_comp_of_isDominant {S X Y T : Scheme.{u}} (pX : X ⟶ S)
-    (pY : Y ⟶ S) [IsSeparated pY] {U V U' : X.Opens} (hU : U ≤ U') (hV : V ≤ U')
-    [IsReduced (V : Scheme.{u})] (f : (U : Scheme.{u}) ⟶ Y) (g : (V : Scheme.{u}) ⟶ Y)
+private lemma pullback_fst_comp_eq_snd_comp_of_isDominant {S X Y T : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S)
+    (pY : Y ⟶ S) [AlgebraicGeometry.IsSeparated pY] {U V U' : X.Opens} (hU : U ≤ U') (hV : V ≤ U')
+    [AlgebraicGeometry.IsReduced (V : AlgebraicGeometry.Scheme.{u})] (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y) (g : (V : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
     (hf : f ≫ pY = U.ι ≫ pX) (hg : g ≫ pY = V.ι ≫ pX) (q₁ : T ⟶ U) (q₂ : T ⟶ V)
-    [IsDominant q₂] (hq : q₁ ≫ X.homOfLE hU = q₂ ≫ X.homOfLE hV) (hfg : q₁ ≫ f = q₂ ≫ g) :
+    [AlgebraicGeometry.IsDominant q₂] (hq : q₁ ≫ X.homOfLE hU = q₂ ≫ X.homOfLE hV) (hfg : q₁ ≫ f = q₂ ≫ g) :
     Limits.pullback.fst (X.homOfLE hU) (X.homOfLE hV) ≫ f =
       Limits.pullback.snd (X.homOfLE hU) (X.homOfLE hV) ≫ g := by
-  have : IsDominant (Limits.pullback.lift q₁ q₂ hq ≫
+  have : AlgebraicGeometry.IsDominant (Limits.pullback.lift q₁ q₂ hq ≫
       Limits.pullback.snd (X.homOfLE hU) (X.homOfLE hV)) := by
     rw [Limits.pullback.lift_snd]
     infer_instance
-  have : IsDominant (Limits.pullback.lift q₁ q₂ hq) :=
-    IsDominant.of_comp_of_isOpenImmersion _ (Limits.pullback.snd (X.homOfLE hU) (X.homOfLE hV))
-  have : IsReduced (Limits.pullback (X.homOfLE hU) (X.homOfLE hV)) :=
-    isReduced_of_isOpenImmersion (Limits.pullback.snd (X.homOfLE hU) (X.homOfLE hV))
-  refine ext_of_isDominant_of_isSeparated pY ?_ (Limits.pullback.lift q₁ q₂ hq) ?_
-  · simp only [Category.assoc, hf, hg, ← Scheme.homOfLE_ι X hU, ← Scheme.homOfLE_ι X hV]
+  have : AlgebraicGeometry.IsDominant (Limits.pullback.lift q₁ q₂ hq) :=
+    AlgebraicGeometry.IsDominant.of_comp_of_isOpenImmersion _ (Limits.pullback.snd (X.homOfLE hU) (X.homOfLE hV))
+  have : AlgebraicGeometry.IsReduced (Limits.pullback (X.homOfLE hU) (X.homOfLE hV)) :=
+    AlgebraicGeometry.isReduced_of_isOpenImmersion (Limits.pullback.snd (X.homOfLE hU) (X.homOfLE hV))
+  refine AlgebraicGeometry.ext_of_isDominant_of_isSeparated pY ?_ (Limits.pullback.lift q₁ q₂ hq) ?_
+  · simp only [Category.assoc, hf, hg, ← AlgebraicGeometry.Scheme.homOfLE_ι X hU, ← AlgebraicGeometry.Scheme.homOfLE_ι X hV]
     rw [← Category.assoc (Limits.pullback.fst _ _) (X.homOfLE hU), Limits.pullback.condition]
     simp only [Category.assoc]
   · simpa only [← Category.assoc, Limits.pullback.lift_fst, Limits.pullback.lift_snd] using hfg
 
 /-- Morphisms over `S` from opens `U, V` that agree on the overlap glue to `U ⊔ V`. -/
-private lemma exists_glue_of_pullback_eq {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+private lemma exists_glue_of_pullback_eq {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
     {U V U' : X.Opens} (hU : U ≤ U') (hV : V ≤ U') (hUV : U' ≤ U ⊔ V)
-    (f : (U : Scheme.{u}) ⟶ Y) (g : (V : Scheme.{u}) ⟶ Y)
+    (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y) (g : (V : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
     (hf : f ≫ pY = U.ι ≫ pX) (hg : g ≫ pY = V.ι ≫ pX)
     (hfg : Limits.pullback.fst (X.homOfLE hU) (X.homOfLE hV) ≫ f =
       Limits.pullback.snd (X.homOfLE hU) (X.homOfLE hV) ≫ g) :
-    ∃ f' : (U' : Scheme.{u}) ⟶ Y, f' ≫ pY = U'.ι ≫ pX ∧ X.homOfLE hU ≫ f' = f := by
+    ∃ f' : (U' : AlgebraicGeometry.Scheme.{u}) ⟶ Y, f' ≫ pY = U'.ι ≫ pX ∧ X.homOfLE hU ≫ f' = f := by
   let W : Bool → X.Opens := fun | true => U | false => V
   obtain rfl : U' = ⨆ b, W b :=
     le_antisymm (hUV.trans (sup_le (le_iSup W true) (le_iSup W false)))
       (iSup_le fun | true => hU | false => hV)
-  let 𝒰 := Scheme.Opens.iSupOpenCover W
+  let 𝒰 := AlgebraicGeometry.Scheme.Opens.iSupOpenCover W
   have hfgCover : Limits.pullback.fst (𝒰.f true) (𝒰.f false) ≫ f =
       Limits.pullback.snd (𝒰.f true) (𝒰.f false) ≫ g := hfg
   let F : ∀ b, 𝒰.X b ⟶ Y := fun | true => f | false => g
@@ -177,7 +179,7 @@ private lemma exists_glue_of_pullback_eq {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY
         Limits.pullback.snd (𝒰.f b) (𝒰.f c) ≫ F c := by
     intro b c
     cases b <;> cases c
-    · have : IsOpenImmersion (𝒰.f false) := 𝒰.map_prop false
+    · have : AlgebraicGeometry.IsOpenImmersion (𝒰.f false) := 𝒰.map_prop false
       simp [F, (cancel_mono (𝒰.f false)).mp Limits.pullback.condition]
     · calc
         Limits.pullback.fst (𝒰.f false) (𝒰.f true) ≫ F false =
@@ -191,10 +193,10 @@ private lemma exists_glue_of_pullback_eq {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY
           Limits.pullbackSymmetry_hom_comp_fst_assoc
             (𝒰.f false) (𝒰.f true) (h := f)
     · exact hfgCover
-    · have : IsOpenImmersion (𝒰.f true) := 𝒰.map_prop true
+    · have : AlgebraicGeometry.IsOpenImmersion (𝒰.f true) := 𝒰.map_prop true
       simp [F, (cancel_mono (𝒰.f true)).mp Limits.pullback.condition]
-  have hUbase : 𝒰.f true ≫ (⨆ b, W b).ι = U.ι := Scheme.homOfLE_ι X hU
-  have hVbase : 𝒰.f false ≫ (⨆ b, W b).ι = V.ι := Scheme.homOfLE_ι X hV
+  have hUbase : 𝒰.f true ≫ (⨆ b, W b).ι = U.ι := AlgebraicGeometry.Scheme.homOfLE_ι X hU
+  have hVbase : 𝒰.f false ≫ (⨆ b, W b).ι = V.ι := AlgebraicGeometry.Scheme.homOfLE_ι X hV
   refine ⟨𝒰.glueMorphisms F hcompat, 𝒰.hom_ext _ _ fun b => ?_,
     𝒰.ι_glueMorphisms F hcompat true⟩
   cases b
@@ -207,59 +209,59 @@ source is either reduced with finitely many irreducible components or Noetherian
 @[stacks 0BX7,
   stacks 0BXY "the case of a curve over a field with proper target, where the stalk is a"]
 lemma exists_open_extension_of_valuationRing_stalk
-    {S X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
-    (x : X) (U : X.Opens) (f : (U : Scheme.{u}) ⟶ Y)
+    {S X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    (x : X) (U : X.Opens) (f : (U : AlgebraicGeometry.Scheme.{u}) ⟶ Y)
     (hf : f ≫ pY = U.ι ≫ pX)
     (hxU : x ∈ closure (U : Set X))
-    (hX : (IsReduced X ∧ (irreducibleComponents X).Finite) ∨
-      IsNoetherian X)
+    (hX : (AlgebraicGeometry.IsReduced X ∧ (irreducibleComponents X).Finite) ∨
+      AlgebraicGeometry.IsNoetherian X)
     [IsDomain (X.presheaf.stalk x)] [ValuationRing (X.presheaf.stalk x)]
-    [IsProper pY] :
+    [AlgebraicGeometry.IsProper pY] :
     ∃ (U' : X.Opens) (hUU' : U ≤ U') (_ : x ∈ U')
-      (f' : (U' : Scheme.{u}) ⟶ Y),
+      (f' : (U' : AlgebraicGeometry.Scheme.{u}) ⟶ Y),
       f' ≫ pY = U'.ι ≫ pX ∧ X.homOfLE hUU' ≫ f' = f := by
   have := Scheme.isGermInjectiveAt_of_isReduced_finite_or_isNoetherian hX x
   obtain ⟨A, hxA, hA, hinj⟩ := X.exists_germ_injective x
-  let A' : Scheme := A
-  have : IsAffine A' := hA
+  let A' : AlgebraicGeometry.Scheme := A
+  have : AlgebraicGeometry.IsAffine A' := hA
   have : Nonempty A' := ⟨⟨x, hxA⟩⟩
   have : IsDomain Γ(X, A) := hinj.isDomain
   have : IsDomain Γ(A', ⊤) := A.topIso.commRingCatIsoToRingEquiv.toMulEquiv.isDomain _
-  have : IsIntegral A' := isIntegral_of_isAffine_of_isDomain A'
-  let qK : Spec (.of (FractionRing (X.presheaf.stalk x))) ⟶ A' :=
-    Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+  have : AlgebraicGeometry.IsIntegral A' := AlgebraicGeometry.isIntegral_of_isAffine_of_isDomain A'
+  let qK : AlgebraicGeometry.Spec (.of (FractionRing (X.presheaf.stalk x))) ⟶ A' :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x)))) ≫ A.fromSpecStalkOfMem x hxA
-  have : IsDominant qK := isDominant_specMap_algebraMap_comp_fromSpecStalkOfMem hA hxA hinj
+  have : AlgebraicGeometry.IsDominant qK := isDominant_specMap_algebraMap_comp_fromSpecStalkOfMem hA hxA hinj
   have hqGen := isGenericPoint_of_isDominant qK
-  have hqX : qK ≫ A.ι = Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+  have hqX : qK ≫ A.ι = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x)))) ≫ X.fromSpecStalk x := by
     simp only [qK, Category.assoc, A.fromSpecStalkOfMem_ι]
   have hlift : ∀ W : X.Opens, (∃ z : A, (z : X) ∈ W) →
-      ∃ q : Spec (.of (FractionRing (X.presheaf.stalk x))) ⟶ W, q ≫ W.ι = qK ≫ A.ι := by
+      ∃ q : AlgebraicGeometry.Spec (.of (FractionRing (X.presheaf.stalk x))) ⟶ W, q ≫ W.ι = qK ≫ A.ι := by
     rintro W ⟨z, hz⟩
     have hgen : qK (genericPoint _) ∈ A.ι ⁻¹ᵁ W :=
       (hqGen.mem_open_set_iff (A.ι ⁻¹ᵁ W).is_open').2 ⟨z, Set.mem_univ _, hz⟩
-    exact ⟨IsOpenImmersion.lift W.ι (qK ≫ A.ι) ((range_subset_iff_genericPoint_mem _).2
-      ⟨⟨A.ι (qK (genericPoint _)), hgen⟩, rfl⟩), IsOpenImmersion.lift_fac _ _ _⟩
+    exact ⟨AlgebraicGeometry.IsOpenImmersion.lift W.ι (qK ≫ A.ι) ((range_subset_iff_genericPoint_mem _).2
+      ⟨⟨A.ι (qK (genericPoint _)), hgen⟩, rfl⟩), AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   obtain ⟨z, hzU, hzA⟩ := (closure_inter_open_nonempty_iff A.is_open').mp ⟨x, hxU, hxA⟩
   obtain ⟨topU, htopU⟩ := hlift U ⟨⟨z, hzA⟩, hzU⟩
   obtain ⟨V, hxV, hVA, g, hgBase, hgK⟩ := exists_open_of_valuationRing_stalk pX pY hxA
     (topU ≫ f) (by rw [Category.assoc, hf, ← Category.assoc, htopU, hqX, Category.assoc])
   obtain ⟨qV, hqV⟩ := hlift V ⟨⟨x, hxA⟩, hxV⟩
-  have hqVmap : qV = Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
+  have hqVmap : qV = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
       (FractionRing (X.presheaf.stalk x)))) ≫ V.fromSpecStalkOfMem x hxV := by
     rw [← cancel_mono V.ι, hqV, hqX, Category.assoc, V.fromSpecStalkOfMem_ι]
   have hgeneric : topU ≫ f = qV ≫ g := by
     rw [← hgK, ← Category.assoc, ← hqVmap]
-  have : IsDominant (qV ≫ X.homOfLE hVA) := by
+  have : AlgebraicGeometry.IsDominant (qV ≫ X.homOfLE hVA) := by
     rwa [show qV ≫ X.homOfLE hVA = qK by
-      rw [← cancel_mono A.ι, Category.assoc, Scheme.homOfLE_ι, hqV]]
-  have : IsDominant qV := IsDominant.of_comp_of_isOpenImmersion qV (X.homOfLE hVA)
-  have : IsReduced (V : Scheme) := isReduced_of_isOpenImmersion (X.homOfLE hVA)
+      rw [← cancel_mono A.ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, hqV]]
+  have : AlgebraicGeometry.IsDominant qV := AlgebraicGeometry.IsDominant.of_comp_of_isOpenImmersion qV (X.homOfLE hVA)
+  have : AlgebraicGeometry.IsReduced (V : AlgebraicGeometry.Scheme) := AlgebraicGeometry.isReduced_of_isOpenImmersion (X.homOfLE hVA)
   have hmaps : topU ≫ X.homOfLE (le_sup_left : U ≤ U ⊔ V) =
       qV ≫ X.homOfLE (le_sup_right : V ≤ U ⊔ V) := by
     rw [← cancel_mono (U ⊔ V).ι]
-    simp only [Category.assoc, Scheme.homOfLE_ι, htopU, hqV]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, htopU, hqV]
   obtain ⟨f', hf'base, hf'⟩ := exists_glue_of_pullback_eq pX pY _ _ le_rfl f g hf hgBase
     (pullback_fst_comp_eq_snd_comp_of_isDominant pX pY _ _ f g hf hgBase topU qV hmaps
       hgeneric)
@@ -268,3 +270,4 @@ lemma exists_open_extension_of_valuationRing_stalk
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -50,15 +50,17 @@ In the namespace `AlgebraicGeometry.Space.UniversalFirstOrderThickening`:
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 namespace UniversalFirstOrderThickening
 
@@ -166,3 +168,4 @@ end UniversalFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,58 +44,61 @@ Tags covered: 00XM.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ w w' u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (u : C ⥤ D)
-variable (A : Type w) [Category.{w'} A]
-variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
-variable [u.IsCocontinuous J K] [HasWeakSheafify J A] [HasWeakSheafify K A]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] (u : C ⥤ D)
+variable (A : Type w) [CategoryTheory.Category.{w'} A]
+variable (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D)
+variable [u.IsCocontinuous J K] [CategoryTheory.HasWeakSheafify J A] [CategoryTheory.HasWeakSheafify K A]
   [∀ F : Cᵒᵖ ⥤ A, u.op.HasPointwiseRightKanExtension F]
 
 /-- For a cocontinuous `u`, the functors `G ↦ (u^p G)^#` and `G ↦ (u^p (G^#))^#` from presheaves
 on `D` to sheaves on `C` are naturally isomorphic: both are left adjoint to
 `G' ↦ {}_p u G'` (restricted to sheaves), the second through the adjunction of Stacks 00XL. -/
 noncomputable def sheafifyRestrictionIsoSheafPullbackCocontinuous :
-    (whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⋙ presheafToSheaf J A ≅
-      presheafToSheaf K A ⋙ u.sheafPullbackCocontinuous A J K :=
-  Adjunction.leftAdjointUniq
-    (((u.op.ranAdjunction A).comp (sheafificationAdjunction J A)).ofNatIsoRight
+    (CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⋙ CategoryTheory.presheafToSheaf J A ≅
+      CategoryTheory.presheafToSheaf K A ⋙ (sheafPullbackCocontinuous u A J K) :=
+  CategoryTheory.Adjunction.leftAdjointUniq
+    (((u.op.ranAdjunction A).comp (CategoryTheory.sheafificationAdjunction J A)).ofNatIsoRight
       (u.sheafPushforwardCocontinuousCompSheafToPresheafIso A J K).symm)
-    ((sheafificationAdjunction K A).comp (u.sheafAdjunctionPullbackCocontinuous A J K))
+    ((CategoryTheory.sheafificationAdjunction K A).comp ((sheafAdjunctionPullbackCocontinuous u A J K)))
 
 /-- For a cocontinuous `u`, if a morphism `α : F ⟶ F'` of presheaves on `D` becomes an iso after
 sheafification, then so does its restriction `u^p α = whiskerLeft u.op α` on `C`. -/
 theorem isIso_presheafToSheaf_map_whiskerLeft {F F' : Dᵒᵖ ⥤ A} (α : F ⟶ F')
-    [IsIso ((presheafToSheaf K A).map α)] :
-    IsIso ((presheafToSheaf J A).map (Functor.whiskerLeft u.op α)) := by
-  have : IsIso (((whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⋙ presheafToSheaf J A).map α) := by
-    rw [NatIso.isIso_map_iff (u.sheafifyRestrictionIsoSheafPullbackCocontinuous A J K)]
-    dsimp only [Functor.comp_map]
+    [CategoryTheory.IsIso ((CategoryTheory.presheafToSheaf K A).map α)] :
+    CategoryTheory.IsIso ((CategoryTheory.presheafToSheaf J A).map (CategoryTheory.Functor.whiskerLeft u.op α)) := by
+  have : CategoryTheory.IsIso (((CategoryTheory.Functor.whiskeringLeft Cᵒᵖ Dᵒᵖ A).obj u.op ⋙ CategoryTheory.presheafToSheaf J A).map α) := by
+    rw [CategoryTheory.NatIso.isIso_map_iff ((Functor.sheafifyRestrictionIsoSheafPullbackCocontinuous u A J K))]
+    dsimp only [CategoryTheory.Functor.comp_map]
     infer_instance
   exact this
 
 /-- For a cocontinuous `u`, the transfer property `IsStacks00XLTransfer` holds. -/
 theorem isStacks00XLTransfer_of_isCocontinuous : IsStacks00XLTransfer J K u A :=
-  fun α _ ↦ u.isIso_presheafToSheaf_map_whiskerLeft A J K α
+  fun α _ ↦ (Functor.isIso_presheafToSheaf_map_whiskerLeft u A J K α)
 
 /-- **Stacks 00XM.** For a cocontinuous functor `u : C ⥤ D` between sites and any presheaf `G`
 on `D`, `(u^p G)^# = (u^p (G^#))^#`: the sheafification of the restricted unit
 `whiskerLeft u.op (toSheafify K G) : u^p G ⟶ u^p (G^#)` is an isomorphism of sheaves on `C`. -/
 @[stacks 00XM]
 noncomputable def sheafifyRestrictionIsoOfIsCocontinuous (G : Dᵒᵖ ⥤ A) :
-    (presheafToSheaf J A).obj (u.op ⋙ G) ≅
-      (presheafToSheaf J A).obj
-        (u.op ⋙ (sheafToPresheaf K A).obj ((presheafToSheaf K A).obj G)) := by
+    (CategoryTheory.presheafToSheaf J A).obj (u.op ⋙ G) ≅
+      (CategoryTheory.presheafToSheaf J A).obj
+        (u.op ⋙ (CategoryTheory.sheafToPresheaf K A).obj ((CategoryTheory.presheafToSheaf K A).obj G)) := by
   -- On `D`, sheafification sends the unit `toSheafify K G` to an iso, because its right adjoint
   -- `sheafToPresheaf K A` is fully faithful.
-  haveI : (sheafToPresheaf K A).Full := (fullyFaithfulSheafToPresheaf K A).full
-  haveI : (sheafToPresheaf K A).Faithful := (fullyFaithfulSheafToPresheaf K A).faithful
-  haveI : IsIso ((presheafToSheaf K A).map ((sheafificationAdjunction K A).unit.app G)) :=
+  haveI : (CategoryTheory.sheafToPresheaf K A).Full := (CategoryTheory.fullyFaithfulSheafToPresheaf K A).full
+  haveI : (CategoryTheory.sheafToPresheaf K A).Faithful := (CategoryTheory.fullyFaithfulSheafToPresheaf K A).faithful
+  haveI : CategoryTheory.IsIso ((CategoryTheory.presheafToSheaf K A).map ((CategoryTheory.sheafificationAdjunction K A).unit.app G)) :=
     inferInstance
-  haveI : IsIso ((presheafToSheaf K A).map (toSheafify K G)) := by assumption
-  haveI := u.isIso_presheafToSheaf_map_whiskerLeft A J K (toSheafify K G)
-  exact asIso ((presheafToSheaf J A).map (Functor.whiskerLeft u.op (toSheafify K G)))
+  haveI : CategoryTheory.IsIso ((CategoryTheory.presheafToSheaf K A).map (CategoryTheory.toSheafify K G)) := by assumption
+  haveI := (Functor.isIso_presheafToSheaf_map_whiskerLeft u A J K (CategoryTheory.toSheafify K G))
+  exact CategoryTheory.asIso ((CategoryTheory.presheafToSheaf J A).map (CategoryTheory.Functor.whiskerLeft u.op (CategoryTheory.toSheafify K G)))
 
 end CategoryTheory.Functor
+end Stacks

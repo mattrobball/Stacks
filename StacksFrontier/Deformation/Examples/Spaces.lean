@@ -66,9 +66,10 @@ spectrum of the base of the special fibre.
 * [Stacks Project, Tag 0E3Z](https://stacks.math.columbia.edu/tag/0E3Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -101,12 +102,12 @@ end AlgebraicGeometry.BigFppfSite
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
 
 /-- The spectrum of an object of `𝒞_Λ`, as an object of the big fppf site over `Spec Λ`. -/
 public abbrev spaceBaseOver (A : ArtinianLocalAlgCat.{u, u, u} Λ k) :
-    BigFppfOver B (Spec (.of Λ)) hΛ :=
+    AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ :=
   Over.mk (B.homOfContains (hSpec A) hΛ (Spec.map (CommRingCat.ofHom (algebraMap Λ A))))
 
 /-- The morphism of spectra over `Spec Λ` induced by a morphism of `𝒞_Λ`, contravariantly. -/
@@ -118,7 +119,7 @@ public def spaceBaseOverMap {A A' : ArtinianLocalAlgCat.{u, u, u} Λ k} (f : A �
           (Spec.map (CommRingCat.ofHom f.hom.toRingHom)) ≫
         B.homOfContains (hSpec A) hΛ (Spec.map (CommRingCat.ofHom (algebraMap Λ A))) =
         B.homOfContains (hSpec A') hΛ (Spec.map (CommRingCat.ofHom (algebraMap Λ A')))
-      rw [← BigFppfSite.homOfContains_comp]
+      rw [← AlgebraicGeometry.BigFppfSite.homOfContains_comp]
       congr 1
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
       congr 1
@@ -135,7 +136,7 @@ public theorem spaceBaseOverMap_id (A : ArtinianLocalAlgCat.{u, u, u} Λ k) :
   rw [ArtinianLocalAlgCat.id_hom]
   change B.homOfContains (hSpec A) (hSpec A)
     (Spec.map (CommRingCat.ofHom (RingHom.id A))) = 𝟙 _
-  rw [CommRingCat.ofHom_id, Spec.map_id, BigFppfSite.homOfContains_id]
+  rw [CommRingCat.ofHom_id, Spec.map_id, AlgebraicGeometry.BigFppfSite.homOfContains_id]
 
 /-- `spaceBaseOverMap` sends `f ≫ g` to the composite in the opposite order: it is
 contravariant. -/
@@ -150,7 +151,7 @@ public theorem spaceBaseOverMap_comp {A A' A'' : ArtinianLocalAlgCat.{u, u, u} �
       (Spec.map (CommRingCat.ofHom g.hom.toRingHom)) ≫
       B.homOfContains (hSpec A') (hSpec A)
         (Spec.map (CommRingCat.ofHom f.hom.toRingHom))
-  rw [← BigFppfSite.homOfContains_comp]
+  rw [← AlgebraicGeometry.BigFppfSite.homOfContains_comp]
   simp [ArtinianLocalAlgCat.comp_hom, AlgHom.comp_toRingHom, ← CommRingCat.ofHom_comp,
     ← Spec.map_comp]
 
@@ -161,13 +162,13 @@ public structure FlatAlgebraicSpaceFamily where
   /-- The coefficient algebra. -/
   base : ArtinianLocalAlgCat.{u, u, u} Λ k
   /-- The underlying presheaf on the big fppf site over `Spec Λ`. -/
-  space : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u
+  space : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u
   /-- The presheaf is an algebraic space. -/
-  algebraic : IsAlgebraicSpace B (Spec (.of Λ)) hΛ space
+  algebraic : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ space
   /-- The structure morphism to the spectrum of the coefficient algebra. -/
   toBase : space ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec base)
   /-- The structure morphism is flat. -/
-  flat : Space.IsFlat B (Spec (.of Λ)) hΛ toBase
+  flat : AlgebraicGeometry.Space.IsFlat B (Spec (.of Λ)) hΛ toBase
 
 namespace FlatAlgebraicSpaceFamily
 
@@ -235,10 +236,10 @@ private theorem existsUnique_comp_eq {P Q R : FlatAlgebraicSpaceFamily B hΛ hSp
 /-- Pullbacks of presheaves on the big fppf site over `Spec Λ` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf :
-    HasPullbacks ((BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u) := inferInstance
+    HasPullbacks ((AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf
-    {X Y Z : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    {X Y Z : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -247,28 +248,28 @@ fibre product of `P.space` with `Spec A` over `Spec P.base`, flat over `Spec A`.
 private def baseChange (P : FlatAlgebraicSpaceFamily B hΛ hSpec)
     {A : ArtinianLocalAlgCat.{u, u, u} Λ k} (f : P.base ⟶ A) :
     FlatAlgebraicSpaceFamily B hΛ hSpec :=
-  let Pspace : AlgebraicSpaces B (Spec (.of Λ)) hΛ := ⟨P.space, P.algebraic⟩
-  let yo (A : ArtinianLocalAlgCat.{u, u, u} Λ k) : AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
+  let Pspace : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ := ⟨P.space, P.algebraic⟩
+  let yo (A : ArtinianLocalAlgCat.{u, u, u} Λ k) : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
     ⟨yoneda.obj (spaceBaseOver B hΛ hSpec A),
-      isAlgebraicSpace_yoneda B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec A)⟩
+      AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of Λ)) hΛ (spaceBaseOver B hΛ hSpec A)⟩
   let Pbase := yo P.base
   let Abase := yo A
   let a : Pspace ⟶ Pbase := ObjectProperty.homMk P.toBase
   let b : Abase ⟶ Pbase := ObjectProperty.homMk <| yoneda.map (spaceBaseOverMap B hΛ hSpec f)
-  let q := AlgebraicSpaces.fiberProduct B (Spec (.of Λ)) hΛ a b
+  let q := AlgebraicGeometry.AlgebraicSpaces.fiberProduct B (Spec (.of Λ)) hΛ a b
   { base := A
     space := q.obj
     algebraic := q.property
     toBase := pullback.snd P.toBase (yoneda.map (spaceBaseOverMap B hΛ hSpec f))
     flat := by
-      let _ := Space.isFlat_isStableUnderBaseChange B (Spec (.of Λ)) hΛ
-      change Space.IsFlat B (Spec (.of Λ)) hΛ
+      let _ := AlgebraicGeometry.Space.isFlat_isStableUnderBaseChange B (Spec (.of Λ)) hΛ
+      change AlgebraicGeometry.Space.IsFlat B (Spec (.of Λ)) hΛ
         (pullback.snd P.toBase (yoneda.map (spaceBaseOverMap B hΛ hSpec f)))
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (P := fun ⦃F G : AlgebraicSpaces B (Spec (.of Λ)) hΛ⦄ (g : F ⟶ G) =>
-          Space.IsFlat B (Spec (.of Λ)) hΛ g.hom)
-        (AlgebraicSpaces.isPullback_fiberProduct B (Spec (.of Λ)) hΛ a b)
-        (show Space.IsFlat B (Spec (.of Λ)) hΛ a.hom from P.flat) }
+        (P := fun ⦃F G : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ⦄ (g : F ⟶ G) =>
+          AlgebraicGeometry.Space.IsFlat B (Spec (.of Λ)) hΛ g.hom)
+        (AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B (Spec (.of Λ)) hΛ a b)
+        (show AlgebraicGeometry.Space.IsFlat B (Spec (.of Λ)) hΛ a.hom from P.flat) }
 
 /-- The cartesian morphism from a flat family to its base change along `f`, lying over `f`. -/
 private def toBaseChange (P : FlatAlgebraicSpaceFamily B hΛ hSpec)
@@ -313,7 +314,7 @@ algebraic spaces is stable under base change. -/
 public theorem flatAlgebraicSpaceFamilyFunctor_isCofiberedInGroupoids :
     IsCofiberedInGroupoids (flatAlgebraicSpaceFamilyFunctor B hΛ hSpec) := by
   let p := flatAlgebraicSpaceFamilyFunctor B hΛ hSpec
-  change p.op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids p.op)
   refine { exists_lift := ?_, unique_lift := ?_ }
   · intro V U f X hX
     subst U
@@ -336,19 +337,19 @@ every étale chart is `Spec k`, over which any morphism is flat, and the atlas o
 supplies a surjective chart, so the one-chart form of Stacks 03MJ applies. -/
 @[stacks 0E3Z "flatness of the special fibre"]
 public theorem isFlat_of_over_residueField
-    (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+    (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+    (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
     (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))) :
-    Space.IsFlat B (Spec (.of Λ)) hΛ toK := by
+    AlgebraicGeometry.Space.IsFlat B (Spec (.of Λ)) hΛ toK := by
   obtain ⟨U, a, ⟨haSurj, haEtale⟩⟩ := hX.exists_atlas
   let V := spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)
   let h : U ⟶ V := yoneda.preimage (a ≫ toK)
-  let T := BigFppfOver.toScheme B (Spec (.of Λ)) hΛ
+  let T := AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hΛ
   let : Subsingleton (T.obj V) := by change Subsingleton (Spec (.of k)); infer_instance
-  let : IsIntegral (T.obj V) := by change IsIntegral (Spec (.of k)); infer_instance
-  apply (Space.holdsOnEveryEtaleChart_iff_surjectiveChart B (Spec (.of Λ)) hΛ
-    (@Flat.{u}) Flat.isEtaleLocalOnSourceAndTarget hX
-    (isAlgebraicSpace_yoneda B (Spec (.of Λ)) hΛ V) toK).2
+  let : AlgebraicGeometry.IsIntegral (T.obj V) := by change AlgebraicGeometry.IsIntegral (Spec (.of k)); infer_instance
+  apply (AlgebraicGeometry.Space.holdsOnEveryEtaleChart_iff_surjectiveChart B (Spec (.of Λ)) hΛ
+    (@Flat.{u}) AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget hX
+    (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of Λ)) hΛ V) toK).2
   refine ⟨U, V, a, 𝟙 _, h, haEtale, ?_, haSurj, by simp [h], by infer_instance⟩
   change (MorphismProperty.inverseImage (@Etale.{u}) T).relative yoneda (𝟙 (yoneda.obj V))
   refine ⟨Functor.relativelyRepresentable.of_isIso yoneda (𝟙 (yoneda.obj V)), ?_⟩
@@ -360,8 +361,8 @@ public theorem isFlat_of_over_residueField
 /-- **Stacks 0E3Z.** An algebraic space `X` over the residue field, as the object `(k, X)` of
 the category of flat families. -/
 @[stacks 0E3Z "the object x₀"]
-public def spaceSpecialFiber (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+public def spaceSpecialFiber (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+    (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
     (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))) :
     FlatAlgebraicSpaceFamily B hΛ hSpec where
   base := residueFieldBase Λ k
@@ -375,8 +376,8 @@ field, with its structure functor to `𝒞_Λ`: its objects are flat families eq
 cartesian morphism to `(k, X)`. -/
 @[stacks 0E3Z "the deformation category of X"]
 public abbrev spaceDeformationProjection
-    (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+    (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+    (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
     (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k))) :
     Over (spaceSpecialFiber B hΛ hSpec X hX toK) ⥤ ArtinianLocalAlgCat.{u, u, u} Λ k :=
   objectsOverFunctor (flatAlgebraicSpaceFamilyFunctor B hΛ hSpec)
@@ -385,3 +386,4 @@ public abbrev spaceDeformationProjection
 end Deformation.Examples
 
 end
+end Stacks

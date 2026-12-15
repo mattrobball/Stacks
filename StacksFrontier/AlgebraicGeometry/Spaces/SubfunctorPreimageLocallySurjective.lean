@@ -25,11 +25,13 @@ This is the form in which closed subspaces of an algebraic space are compared on
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w v u
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) {F W : Cᵒᵖ ⥤ Type w}
 
@@ -61,8 +63,8 @@ theorem eq_of_preimage_eq_of_isLocallySurjective (hF : Presieve.IsSheaf J F)
 variable {J}
 
 /-- The comparison of a monomorphism with its range is an isomorphism. -/
-theorem isIso_toRange_of_mono (p : W ⟶ F) [Mono p] : IsIso (toRange p) := by
-  have : ∀ U, IsIso ((toRange p).app U) := fun U => by
+theorem isIso_toRange_of_mono (p : W ⟶ F) [Mono p] : IsIso (CategoryTheory.Subfunctor.toRange p) := by
+  have : ∀ U, IsIso ((CategoryTheory.Subfunctor.toRange p).app U) := fun U => by
     rw [isIso_iff_bijective]
     refine ⟨fun a b hab => ?_, fun ⟨x, ⟨a, ha⟩⟩ => ⟨a, Subtype.ext ha⟩⟩
     have hinj := (NatTrans.mono_iff_mono_app p).1 inferInstance U
@@ -72,8 +74,9 @@ theorem isIso_toRange_of_mono (p : W ⟶ F) [Mono p] : IsIso (toRange p) := by
 
 /-- **The range of a monomorphism out of a sheaf is a sheaf.** -/
 theorem isSheaf_range_of_mono (p : W ⟶ F) [Mono p] (hW : Presieve.IsSheaf J W) :
-    Presieve.IsSheaf J (range p).toFunctor :=
+    Presieve.IsSheaf J (CategoryTheory.Subfunctor.range p).toFunctor :=
   have := isIso_toRange_of_mono p
-  Presieve.isSheaf_iso J (asIso (toRange p)) hW
+  Presieve.isSheaf_iso J (asIso (CategoryTheory.Subfunctor.toRange p)) hW
 
 end CategoryTheory.Subfunctor
+end Stacks

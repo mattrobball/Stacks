@@ -48,7 +48,7 @@ universe w v v₂ v' u u₂ u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local implicit_reducible] cechFormalCoproduct cechFormalCoproductMap
   CategoryTheory.PreZeroHypercover.map
@@ -224,7 +224,7 @@ end Stacks.CechSite
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 variable {C : Type u} [Category.{v} C] {D : Type u₂} [Category.{v₂} D]
   (u : C ⥤ D) {X : C} (E : PreZeroHypercover.{w} X)

@@ -151,12 +151,12 @@ so [Stacks, Tag 01Y6] keeps it coherent; `rightDerivedTransportObjIso` identifie
 `R^p g_* G`. -/
 theorem isCoherent_rightDerived_of_transport (g : W ⟶ T) (g' : W' ⟶ T') (a : W ≅ W')
     (b : T ≅ T') (h : a.hom ≫ g' = g ≫ b.hom) (p : ℕ) (G : W.Modules) [IsLocallyNoetherian T]
-    (hG : (((Scheme.Modules.pushforward g').rightDerived p).obj
-      ((Scheme.Modules.pushforward a.hom).obj G)).IsCoherent) :
-    (((Scheme.Modules.pushforward g).rightDerived p).obj G).IsCoherent := by
-  have h1 : ((Scheme.Modules.pushforward b.inv).obj
+    (hG : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g').rightDerived p).obj
+      ((Scheme.Modules.pushforward a.hom).obj G)))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj G)) := by
+  have h1 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward b.inv).obj
       (((Scheme.Modules.pushforward g').rightDerived p).obj
-        ((Scheme.Modules.pushforward a.hom).obj G))).IsCoherent :=
+        ((Scheme.Modules.pushforward a.hom).obj G)))) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite b.inv _
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
     ((pushforwardInvPushforwardObjIso b
@@ -169,11 +169,11 @@ then so is `R^p g'_* (a_* G)`, the target `T'` being locally Noetherian.
 The same argument along `b.hom` instead of `b.inv`. -/
 theorem isCoherent_rightDerived_transport (g : W ⟶ T) (g' : W' ⟶ T') (a : W ≅ W') (b : T ≅ T')
     (h : a.hom ≫ g' = g ≫ b.hom) (p : ℕ) (G : W.Modules) [IsLocallyNoetherian T']
-    (hG : (((Scheme.Modules.pushforward g).rightDerived p).obj G).IsCoherent) :
-    (((Scheme.Modules.pushforward g').rightDerived p).obj
-      ((Scheme.Modules.pushforward a.hom).obj G)).IsCoherent := by
-  have h1 : ((Scheme.Modules.pushforward b.hom).obj
-      (((Scheme.Modules.pushforward g).rightDerived p).obj G)).IsCoherent :=
+    (hG : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj G))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g').rightDerived p).obj
+      ((Scheme.Modules.pushforward a.hom).obj G))) := by
+  have h1 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward b.hom).obj
+      (((Scheme.Modules.pushforward g).rightDerived p).obj G))) :=
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite b.hom _
   exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
     (rightDerivedTransportObjIso g g' a b h p G).symm
@@ -183,9 +183,9 @@ locally Noetherian. -/
 theorem isCoherent_rightDerived_transport_iff (g : W ⟶ T) (g' : W' ⟶ T') (a : W ≅ W')
     (b : T ≅ T') (h : a.hom ≫ g' = g ≫ b.hom) (p : ℕ) (G : W.Modules) [IsLocallyNoetherian T]
     [IsLocallyNoetherian T'] :
-    (((Scheme.Modules.pushforward g).rightDerived p).obj G).IsCoherent ↔
-      (((Scheme.Modules.pushforward g').rightDerived p).obj
-        ((Scheme.Modules.pushforward a.hom).obj G)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g).rightDerived p).obj G)) ↔
+      (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward g').rightDerived p).obj
+        ((Scheme.Modules.pushforward a.hom).obj G))) :=
   ⟨isCoherent_rightDerived_transport g g' a b h p G,
     isCoherent_rightDerived_of_transport g g' a b h p G⟩
 

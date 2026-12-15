@@ -45,25 +45,27 @@ injective abelian sheaf along a monomorphism of the site is surjective by [Stack
 * [Stacks Project, Tag 0A45](https://stacks.math.columbia.edu/tag/0A45)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X)
-  [IsOpenImmersion (B.inclusion.map j)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
 
 /-- The projection `W ×_X U ⟶ W`, the counit of post-composition against base change, is an
 open immersion of schemes. -/
 public instance isOpenImmersion_openPostcomposeAdjunction_counit
     (W : SmallEtale B X.obj X.property) :
-    IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
+    AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B X.obj X.property).map
       ((openPostcomposeAdjunction B j).counit.app W)) := by
   rw [openPostcomposeAdjunction_counit_toScheme]
   have := hasPullbacks_bigEtaleSite B
@@ -71,7 +73,7 @@ public instance isOpenImmersion_openPostcomposeAdjunction_counit
     preservesPullbacks_bigEtaleSiteInclusion B
   exact MorphismProperty.of_isPullback
     (IsPullback.map B.inclusion (IsPullback.of_hasPullback W.obj.hom j).flip)
-    (show IsOpenImmersion (B.inclusion.map j) from inferInstance)
+    (show AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j) from inferInstance)
 
 /-- The counit of post-composition against base change is a monomorphism of the small étale
 site. -/
@@ -123,14 +125,15 @@ public theorem epi_openRestriction_unit_app_of_injective
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The inclusion of the open complement of a closed immersion is an open immersion. -/
 public instance isOpenImmersion_closedComplementInclusion :
-    IsOpenImmersion (B.inclusion.map (closedComplementInclusion B i)) := by
-  change IsOpenImmersion (closedComplementOpen B i).ι
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (closedComplementInclusion B i)) := by
+  change AlgebraicGeometry.IsOpenImmersion (closedComplementOpen B i).ι
   infer_instance
 
 /-- **Restriction to the open complement is surjective on an injective abelian sheaf.**  The
@@ -154,3 +157,4 @@ public theorem supportedSectionsShortComplex_shortExact_of_injective
 end AlgebraicGeometry
 
 end
+end Stacks

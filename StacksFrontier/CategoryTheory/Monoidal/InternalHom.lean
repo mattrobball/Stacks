@@ -21,6 +21,7 @@ associativity and unit constraints are inserted where needed to keep the composi
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 universe v u
@@ -314,3 +315,4 @@ end Uniqueness
 end InternalHom
 
 end
+end Stacks

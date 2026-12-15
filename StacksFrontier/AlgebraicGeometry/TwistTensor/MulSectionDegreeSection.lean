@@ -79,8 +79,8 @@ public theorem mulSection_degreeSection (n m : ℕ) (a : 𝒮 n) (b : 𝒮 m) (a
           (show (n : ℤ) + (m : ℤ) = ((n + m : ℕ) : ℤ) by push_cast; ring))).val.app
         (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮)))
         (mulSection 𝒮 (n : ℤ) (m : ℤ) (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮)))
-          (degreeSection 𝒮 n a) (degreeSection 𝒮 m b)) =
-      degreeSection 𝒮 (n + m) ab := by
+          (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a) (ProjectiveSpectrum.Proj.degreeSection 𝒮 m b)) =
+      ProjectiveSpectrum.Proj.degreeSection 𝒮 (n + m) ab := by
   refine twist_section_ext 𝒮 (op (⊤ : Opens (ProjectiveSpectrum.top 𝒮))) _ _ fun z => ?_
   refine Eq.trans (eqToHom_twist_val_app_apply 𝒮
     (show (n : ℤ) + (m : ℤ) = ((n + m : ℕ) : ℤ) by push_cast; ring)

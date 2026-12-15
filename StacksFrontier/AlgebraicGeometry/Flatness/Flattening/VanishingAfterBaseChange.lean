@@ -38,7 +38,9 @@ by bijectivity of the underlying linear map.
 
 @[expose] public section
 
+namespace Stacks
 namespace Module
+open scoped _root_.Module
 
 universe u v w x
 
@@ -105,3 +107,4 @@ theorem exists_ideal_bijective_rTensor_iff_map_eq_bot
   rwa [show (algebraMap A B).toAlgebra = _ from toAlgebra_algebraMap] at hi
 
 end Module
+end Stacks

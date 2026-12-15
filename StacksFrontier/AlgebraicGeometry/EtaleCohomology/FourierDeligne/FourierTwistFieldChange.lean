@@ -41,8 +41,8 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
   etaleModuleInverseImageSheafPullbackMonoidal hasSheafify_etaleModules_fourierKernel
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -65,7 +65,7 @@ theorem not_hasNoConstantSimpleQuotient_comp {V : Scheme.{u}} (jV : V ⟶ Spec (
   let pr₂ := pullback.snd 𝔸f 𝔸f
   let u := pullback.fst pr₂ s
   let u₂ := pullback.fst pr₂ (d ≫ s)
-  let dX : pullback pr₂ (d ≫ s) ⟶ pullback pr₂ s :=
+  let dX : Limits.pullback pr₂ (d ≫ s) ⟶ Limits.pullback pr₂ s :=
     pullback.map pr₂ (d ≫ s) pr₂ s (𝟙 _) d (𝟙 _) (by simp) (by simp)
   have hdu : dX ≫ u = u₂ := by simp [dX, u, u₂]
   have : Surjective dX :=
@@ -74,7 +74,7 @@ theorem not_hasNoConstantSimpleQuotient_comp {V : Scheme.{u}} (jV : V ⟶ Spec (
   let w := u ≫ pr₁
   let w₂ := u₂ ≫ pr₁
   have hw : dX ≫ w = w₂ := by rw [← Category.assoc, hdu]
-  let c : pullback w₂ jV ⟶ pullback w jV :=
+  let c : Limits.pullback w₂ jV ⟶ Limits.pullback w jV :=
     pullback.map w₂ jV w jV dX (𝟙 V) (𝟙 _) (by rw [Category.comp_id, hw]) (by simp)
   have hcs : c ≫ pullback.snd w jV = pullback.snd w₂ jV := by simp [c]
   have hcf : c ≫ pullback.fst w jV = pullback.fst w₂ jV ≫ dX := pullback.lift_fst _ _ _
@@ -113,7 +113,7 @@ theorem finite_setOf_not_hasNoConstantSimpleQuotient (hψ : ∑ a : k, ψ a = 0)
     [IsOpenImmersion jV] [Nonempty V] (M : EtaleModules.{u, 0} Λ V)
     (hM : Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
       (fun E => Module.Finite Λ E) M)
-    (K : Type u) [Field K] [Algebra k K] (hK : schemeSizeBelow B.cutoff (Spec (.of K))) :
+    (K : Type u) [Field K] [Algebra k K] (hK : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec (.of K))) :
     {σ : K | ¬ HasNoConstantSimpleQuotient Λ (fourierTwistSheaf k Λ ψ B p₀ jV M
       (Spec.map (CommRingCat.ofHom (eval₂RingHom (algebraMap k K) σ))))}.Finite := by
   have := isAffine_fourierTwistModel k K jV
@@ -122,11 +122,11 @@ theorem finite_setOf_not_hasNoConstantSimpleQuotient (hψ : ∑ a : k, ψ a = 0)
     Finite.of_injective (fun I : Ideal Λ => (I : Set Λ)) SetLike.coe_injective
   let S : {I : Ideal Λ // I.IsMaximal} → Set K := fun I =>
     {σ : K | ∃ φ : (etaleModuleInverseImage.{u, 0} Λ
-          ((pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
+          ((Limits.pullback (fourierTwistModelMap k K) jV).isoSpec.inv ≫
             pullback.snd (fourierTwistModelMap k K) jV)).obj M ⊗
           fourierTwistModelSheaf k K jV Λ ψ B p₀ σ ⟶
           etaleModuleConstantSheaf Λ (Ec I.val)
-            (Spec Γ(pullback (fourierTwistModelMap k K) jV, ⊤)), φ ≠ 0}
+            (Spec Γ(Limits.pullback (fourierTwistModelMap k K) jV, ⊤)), φ ≠ 0}
   have hS : ∀ I, (S I).Finite := fun I => by
     have : IsSimpleModule Λ (Ec I.val) :=
       isSimpleModule_iff_quot_maximal.2 ⟨I.val, I.property, ⟨ULift.moduleEquiv⟩⟩
@@ -137,7 +137,7 @@ theorem finite_setOf_not_hasNoConstantSimpleQuotient (hψ : ∑ a : k, ψ a = 0)
   obtain ⟨E, hE, φ, hφ⟩ := exists_ne_zero_fourierTwistModel k Λ ψ B p₀ K jV M σ hσ
   obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.1 hE
   let iso : E ≅ Ec I := (e.trans ULift.moduleEquiv.symm).toModuleIso
-  let G := constantSheaf (Spec Γ(pullback (fourierTwistModelMap k K) jV, ⊤)).smallEtaleTopology
+  let G := constantSheaf (Spec Γ(Limits.pullback (fourierTwistModelMap k K) jV, ⊤)).smallEtaleTopology
     (ModuleCat.{u + 1} Λ)
   refine Set.mem_iUnion.2 ⟨⟨I, hI⟩, φ ≫ G.map iso.hom, fun h0 => hφ ?_⟩
   exact zero_of_comp_mono (G.map iso.hom) h0

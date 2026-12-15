@@ -43,35 +43,37 @@ ample over `U`, and over every affine open of `S` avoiding `s`, so it is `g`-amp
 * [Stacks Project, Tag 0BCL](https://stacks.math.columbia.edu/tag/0BCL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open ExceptionalCurveContraction
 
 /-- A morphism is locally of finite type if it is so after composing with two open immersions
 whose ranges cover the source. -/
-private theorem locallyOfFiniteType_of_isOpenImmersion_cover {X Y Z S : Scheme.{u}} (g : Z ⟶ S)
-    (j : X ⟶ Z) (k : Y ⟶ Z) [IsOpenImmersion j] [IsOpenImmersion k]
-    (hj : LocallyOfFiniteType (j ≫ g)) (hk : LocallyOfFiniteType (k ≫ g))
-    (hcov : j.opensRange ⊔ k.opensRange = ⊤) : LocallyOfFiniteType g := by
-  have : MorphismProperty.RespectsIso (@LocallyOfFiniteType.{u}) :=
+private theorem locallyOfFiniteType_of_isOpenImmersion_cover {X Y Z S : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ S)
+    (j : X ⟶ Z) (k : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion k]
+    (hj : AlgebraicGeometry.LocallyOfFiniteType (j ≫ g)) (hk : AlgebraicGeometry.LocallyOfFiniteType (k ≫ g))
+    (hcov : j.opensRange ⊔ k.opensRange = ⊤) : AlgebraicGeometry.LocallyOfFiniteType g := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : IsZariskiLocalAtSource (@LocallyOfFiniteType.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
-  have key : ∀ {A : Scheme.{u}} (i : A ⟶ Z) [IsOpenImmersion i], LocallyOfFiniteType (i ≫ g) →
-      LocallyOfFiniteType (i.opensRange.ι ≫ g) := fun i _ hi => by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FiniteType)
+  have key : ∀ {A : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ Z) [AlgebraicGeometry.IsOpenImmersion i], AlgebraicGeometry.LocallyOfFiniteType (i ≫ g) →
+      AlgebraicGeometry.LocallyOfFiniteType (i.opensRange.ι ≫ g) := fun i _ hi => by
     have hι : i.opensRange.ι = i.isoOpensRange.inv ≫ i := by
-      rw [← cancel_epi i.isoOpensRange.hom, Iso.hom_inv_id_assoc, Scheme.Hom.isoOpensRange_hom_ι]
+      rw [← cancel_epi i.isoOpensRange.hom, Iso.hom_inv_id_assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
     rw [hι, Category.assoc]
-    exact (MorphismProperty.cancel_left_of_respectsIso (@LocallyOfFiniteType.{u}) _ _).mpr hi
+    exact (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) _ _).mpr hi
   let C : Bool → Z.Opens := fun t => cond t j.opensRange k.opensRange
   have hC : iSup C = ⊤ := by simpa [C, iSup_bool_eq] using hcov
-  exact IsZariskiLocalAtSource.of_iSup_eq_top (P := @LocallyOfFiniteType.{u}) C hC
+  exact AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := @AlgebraicGeometry.LocallyOfFiniteType.{u}) C hC
     (fun t => by cases t with
       | false => exact key k hk
       | true => exact key j hj)
@@ -82,33 +84,33 @@ private theorem locallyOfFiniteType_of_isOpenImmersion_cover {X Y Z S : Scheme.{
 be a contraction of an exceptional curve of the first kind and `g : X' ⟶ S` a morphism with
 `b ≫ g` proper. If `X'` is covered by the image of an open immersion `j` with `j ≫ g` locally of
 finite type and an open `W` over which `b` is an isomorphism, then `g` is proper. -/
-theorem isProper_of_isContractionOfExceptionalCurve_of_cover {X X' S V' : Scheme.{u}}
+theorem isProper_of_isContractionOfExceptionalCurve_of_cover {X X' S V' : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (k : Type u) [Field k] (e : projectiveLineProj k ≅ D.subscheme)
     {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) (g : X' ⟶ S)
-    (hf : IsProper (b ≫ g)) (j : V' ⟶ X') [IsOpenImmersion j] (hj : LocallyOfFiniteType (j ≫ g))
+    (hf : AlgebraicGeometry.IsProper (b ≫ g)) (j : V' ⟶ X') [AlgebraicGeometry.IsOpenImmersion j] (hj : AlgebraicGeometry.LocallyOfFiniteType (j ≫ g))
     (W : X'.Opens) (hW : IsIso (b ∣_ W)) (hcov : j.opensRange ⊔ W = ⊤) :
-    IsProper g := by
+    AlgebraicGeometry.IsProper g := by
   have := hb.isProper
-  have : Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
-  have : UniversallyClosed g := UniversallyClosed.of_comp_surjective b g
-  have : IsSeparated g := by
+  have : AlgebraicGeometry.Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
+  have : AlgebraicGeometry.UniversallyClosed g := AlgebraicGeometry.UniversallyClosed.of_comp_surjective b g
+  have : AlgebraicGeometry.IsSeparated g := by
     let φ : (Over.mk (b ≫ g) : Over S) ⟶ Over.mk g := Over.homMk b rfl
-    have : Surjective φ.left := show Surjective b from inferInstance
-    have : UniversallyClosed φ.left := show UniversallyClosed b from inferInstance
-    have : IsSeparated (Over.mk (b ≫ g) : Over S).hom := show IsSeparated (b ≫ g) from inferInstance
+    have : AlgebraicGeometry.Surjective φ.left := show AlgebraicGeometry.Surjective b from inferInstance
+    have : AlgebraicGeometry.UniversallyClosed φ.left := show AlgebraicGeometry.UniversallyClosed b from inferInstance
+    have : AlgebraicGeometry.IsSeparated (Over.mk (b ≫ g) : Over S).hom := show AlgebraicGeometry.IsSeparated (b ≫ g) from inferInstance
     exact isSeparated_of_surjective_universallyClosed φ
-  have : MorphismProperty.RespectsIso (@LocallyOfFiniteType.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hW' : LocallyOfFiniteType (W.ι ≫ g) := by
-    have hres : LocallyOfFiniteType ((b ∣_ W) ≫ W.ι ≫ g) := by
-      rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+  have hW' : AlgebraicGeometry.LocallyOfFiniteType (W.ι ≫ g) := by
+    have hres : AlgebraicGeometry.LocallyOfFiniteType ((b ∣_ W) ≫ W.ι ≫ g) := by
+      rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
       infer_instance
     exact (MorphismProperty.cancel_left_of_respectsIso
-      (@LocallyOfFiniteType.{u}) (b ∣_ W) (W.ι ≫ g)).mp hres
-  have : LocallyOfFiniteType g :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (b ∣_ W) (W.ι ≫ g)).mp hres
+  have : AlgebraicGeometry.LocallyOfFiniteType g :=
     locallyOfFiniteType_of_isOpenImmersion_cover g j W.ι hj hW'
-      (by rwa [Scheme.Opens.opensRange_ι])
-  exact (isProper_iff g).2 ⟨inferInstance, inferInstance, inferInstance⟩
+      (by rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι])
+  exact (AlgebraicGeometry.isProper_iff g).2 ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-! ### The glued invertible module -/
 
@@ -118,40 +120,40 @@ and over the image of an open immersion `k : W ⟶ X'` to the identity of an ope
 images covering `X'`. If `𝓜` is invertible on `X` and `𝓜|_U ≅ c^* 𝒩` for an invertible `𝒩` on
 `V'`, then `b_* 𝓜` is invertible, its restriction along `j` is `𝒩` and its restriction along `k`
 is `𝓜|_W`. -/
-theorem exists_pushforward_restrict_isos {X X' V' : Scheme.{u}} (b : X ⟶ X') (U₀ W₀ : X.Opens)
-    (c : U₀.toScheme ⟶ V') [IsIso c.c] (j : V' ⟶ X') (k : W₀.toScheme ⟶ X') [IsOpenImmersion j]
-    [IsOpenImmersion k] (hjc : U₀.ι ≫ b = c ≫ j) (hbk : W₀.ι ≫ b = k)
+theorem exists_pushforward_restrict_isos {X X' V' : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ X') (U₀ W₀ : X.Opens)
+    (c : U₀.toScheme ⟶ V') [IsIso c.c] (j : V' ⟶ X') (k : W₀.toScheme ⟶ X') [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsOpenImmersion k] (hjc : U₀.ι ≫ b = c ≫ j) (hbk : W₀.ι ≫ b = k)
     (hpreJ : b ⁻¹ᵁ j.opensRange = U₀) (hpreK : b ⁻¹ᵁ k.opensRange = W₀)
     (hcov : j.opensRange ⊔ k.opensRange = ⊤) (M : X.Modules) (N : V'.Modules)
     [Stacks.Ample.IsInvertibleModule X M] [Stacks.Ample.IsInvertibleModule V' N]
-    (eM : (Scheme.Modules.pullback U₀.ι).obj M ≅ (Scheme.Modules.pullback c).obj N) :
-    Stacks.Ample.IsInvertibleModule X' ((Scheme.Modules.pushforward b).obj M) ∧
-      Nonempty (((Scheme.Modules.pushforward b).obj M).restrict j ≅ N) ∧
-      Nonempty (((Scheme.Modules.pushforward b).obj M).restrict k ≅ M.restrict W₀.ι) := by
+    (eM : (AlgebraicGeometry.Scheme.Modules.pullback U₀.ι).obj M ≅ (AlgebraicGeometry.Scheme.Modules.pullback c).obj N) :
+    Stacks.Ample.IsInvertibleModule X' ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj M) ∧
+      Nonempty (((AlgebraicGeometry.Scheme.Modules.pushforward b).obj M).restrict j ≅ N) ∧
+      Nonempty (((AlgebraicGeometry.Scheme.Modules.pushforward b).obj M).restrict k ≅ M.restrict W₀.ι) := by
   obtain ⟨iJ⟩ := Scheme.Modules.nonempty_restrict_pushforward_iso b U₀ c j hjc hpreJ M
   have := Scheme.Modules.isIso_unit_app_of_isIso_c c N
-  have eJ : ((Scheme.Modules.pushforward b).obj M).restrict j ≅ N :=
-    iJ ≪≫ (Scheme.Modules.pushforward c).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback U₀.ι).app M ≪≫ eM) ≪≫
-      (asIso ((Scheme.Modules.pullbackPushforwardAdjunction c).unit.app N)).symm
+  have eJ : ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj M).restrict j ≅ N :=
+    iJ ≪≫ (AlgebraicGeometry.Scheme.Modules.pushforward c).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U₀.ι).app M ≪≫ eM) ≪≫
+      (asIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction c).unit.app N)).symm
   obtain ⟨iK⟩ := Scheme.Modules.nonempty_restrict_pushforward_iso b W₀ (𝟙 _) k
     (by rw [hbk, Category.id_comp]) hpreK M
-  have eK : ((Scheme.Modules.pushforward b).obj M).restrict k ≅ M.restrict W₀.ι :=
-    iK ≪≫ (Scheme.Modules.pushforwardId _).app _
+  have eK : ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj M).restrict k ≅ M.restrict W₀.ι :=
+    iK ≪≫ (AlgebraicGeometry.Scheme.Modules.pushforwardId _).app _
   refine ⟨?_, ⟨eJ⟩, ⟨eK⟩⟩
-  let Y : Bool → Scheme.{u} := fun t => cond t V' W₀.toScheme
+  let Y : Bool → AlgebraicGeometry.Scheme.{u} := fun t => cond t V' W₀.toScheme
   let f : ∀ t, Y t ⟶ X' := fun t => match t with
     | true => j
     | false => k
-  have : ∀ t, IsOpenImmersion (f t) := fun t => match t with
-    | true => inferInstanceAs (IsOpenImmersion j)
-    | false => inferInstanceAs (IsOpenImmersion k)
+  have : ∀ t, AlgebraicGeometry.IsOpenImmersion (f t) := fun t => match t with
+    | true => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion j)
+    | false => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion k)
   refine Stacks.SheafOfModules.isInvertibleModule_of_restrict_openImmersions f
     _ (by rwa [iSup_bool_eq]) fun t => ?_
   cases t
   · have : Stacks.Ample.IsInvertibleModule W₀.toScheme (M.restrict W₀.ι) :=
       Stacks.AlgebraicGeometry.ProjAmpleTwist.isInvertibleModule_of_iso
-        ((Scheme.Modules.restrictFunctorIsoPullback W₀.ι).app M ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback W₀.ι).app M ≪≫
           (Stacks.ProjectiveBundleQuotients.pullbackIso W₀.ι).app M).symm
     exact Stacks.AlgebraicGeometry.ProjAmpleTwist.isInvertibleModule_of_iso eK.symm
   · exact Stacks.AlgebraicGeometry.ProjAmpleTwist.isInvertibleModule_of_iso eJ.symm
@@ -161,10 +163,10 @@ theorem exists_pushforward_restrict_isos {X X' V' : Scheme.{u}} (b : X ⟶ X') (
 /-- An invertible module whose pullback along a morphism is ample in the sense of
 `AlgebraicGeometry.Scheme.Modules.IsAmple` restricts to an ample module in the sense of
 `Stacks.Ample.IsAmple`, the spelling relative ampleness is stated with. -/
-theorem isAmple_pullbackModule_of_isAmple_pullback {O Z : Scheme.{u}} (g : O ⟶ Z) (F : Z.Modules)
+theorem isAmple_pullbackModule_of_isAmple_pullback {O Z : AlgebraicGeometry.Scheme.{u}} (g : O ⟶ Z) (F : Z.Modules)
     [Stacks.Ample.IsInvertibleModule Z F]
     (h : haveI := Scheme.Modules.isInvertibleModule_pullback_obj g F
-      Scheme.Modules.IsAmple O ((Scheme.Modules.pullback g).obj F)) :
+      Scheme.Modules.IsAmple O ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)) :
     haveI := Stacks.InvertiblePullback.isInvertibleModule_pullback g F
     Stacks.Ample.IsAmple O (Stacks.AmpleLocallyClosed.pullbackModule g F) := by
   have := Scheme.Modules.isInvertibleModule_pullback_obj g F
@@ -174,12 +176,12 @@ theorem isAmple_pullbackModule_of_isAmple_pullback {O Z : Scheme.{u}} (g : O ⟶
     (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple _ _ h)
 
 /-- The converse of `AlgebraicGeometry.isAmple_pullbackModule_of_isAmple_pullback`. -/
-theorem isAmple_pullback_of_isAmple_pullbackModule {O Z : Scheme.{u}} (g : O ⟶ Z) (F : Z.Modules)
+theorem isAmple_pullback_of_isAmple_pullbackModule {O Z : AlgebraicGeometry.Scheme.{u}} (g : O ⟶ Z) (F : Z.Modules)
     [Stacks.Ample.IsInvertibleModule Z F]
     (h : haveI := Stacks.InvertiblePullback.isInvertibleModule_pullback g F
       Stacks.Ample.IsAmple O (Stacks.AmpleLocallyClosed.pullbackModule g F)) :
     haveI := Scheme.Modules.isInvertibleModule_pullback_obj g F
-    Scheme.Modules.IsAmple O ((Scheme.Modules.pullback g).obj F) := by
+    Scheme.Modules.IsAmple O ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) := by
   have := Scheme.Modules.isInvertibleModule_pullback_obj g F
   have := Stacks.InvertiblePullback.isInvertibleModule_pullback g F
   exact Stacks.PowerFamilyBridge.modulesIsAmple_of_isAmple _ _
@@ -200,29 +202,29 @@ which is ample over every affine open `V ⊆ U`, and over the complement of the 
 the preimage of every affine open; if `f` is proper, so is `g`. This is the construction in the
 proof of [Stacks, Tag 0C2N] (1), with
 `ℒ' = b_* 𝓜` for `𝓜` of class `ℒ(nE)`. -/
-theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X] (f : X ⟶ S)
-    [LocallyOfFiniteType f] {D : X.IdealSheafData} {k : Type u} [Field k]
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e) (s : S)
+theorem exists_contraction_of_ample_chart {X S V' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] {D : X.IdealSheafData} {k : Type u} [Field k]
+    {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (s : S)
     (hs : ∀ x ∈ (D.support : Set X), f.base x = s) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (hL : Stacks.RelativeAmple.IsRelativelyAmple f L)
     (U : S.Opens) (hsU : s ∈ U) (c : (f ⁻¹ᵁ U).toScheme ⟶ V')
     (hc : IsContractionOfExceptionalCurve (D.comap (f ⁻¹ᵁ U).ι) c) (gV : V' ⟶ S)
-    [LocallyOfFiniteType gV] (hgV : c ≫ gV = (f ⁻¹ᵁ U).ι ≫ f) (n : ℤ) (N : V'.Modules)
+    [AlgebraicGeometry.LocallyOfFiniteType gV] (hgV : c ≫ gV = (f ⁻¹ᵁ U).ι ≫ f) (n : ℤ) (N : V'.Modules)
     [Stacks.Ample.IsInvertibleModule V' N] (hN : Scheme.Modules.IsAmple V' N)
     (hNcl : haveI : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap (f ⁻¹ᵁ U).ι) :=
         Stacks.Divisors.isPullbackDefined_of_flat (f ⁻¹ᵁ U).ι D hE.isEffectiveCartierDivisor
       haveI := Scheme.Modules.isInvertibleModule_pullback_obj (f ⁻¹ᵁ U).ι L
       Stacks.Picard.schemePullbackClass c (cls N) =
-        (D.comap (f ⁻¹ᵁ U).ι).exceptionalTwist n
-          (cls ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj L))) :
-    ∃ (X' : Scheme.{u}) (b : X ⟶ X') (g : X' ⟶ S) (L' : X'.Modules)
+        (AlgebraicGeometry.Scheme.IdealSheafData.exceptionalTwist (D.comap (f ⁻¹ᵁ U).ι) n
+          (cls ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj L)))) :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ X') (g : X' ⟶ S) (L' : X'.Modules)
       (_ : Stacks.Ample.IsInvertibleModule X' L'),
-      IsContractionOfExceptionalCurve D b ∧ b ≫ g = f ∧ LocallyOfFiniteType g ∧
-        (IsProper f → IsProper g) ∧
-        (∀ V : S.Opens, IsAffineOpen V → V ≤ U →
+      IsContractionOfExceptionalCurve D b ∧ b ≫ g = f ∧ AlgebraicGeometry.LocallyOfFiniteType g ∧
+        (AlgebraicGeometry.IsProper f → AlgebraicGeometry.IsProper g) ∧
+        (∀ V : S.Opens, AlgebraicGeometry.IsAffineOpen V → V ≤ U →
           Stacks.Ample.IsAmple (g ⁻¹ᵁ V).toScheme
             (Stacks.AmpleLocallyClosed.pullbackModule (g ⁻¹ᵁ V).ι L')) ∧
-        ∃ R : X'.Opens, b ⁻¹ᵁ R = D.support.compl ∧ ∀ V : S.Opens, IsAffineOpen V →
+        ∃ R : X'.Opens, b ⁻¹ᵁ R = D.support.compl ∧ ∀ V : S.Opens, AlgebraicGeometry.IsAffineOpen V →
           Stacks.Ample.IsAmple (g ⁻¹ᵁ V ⊓ R).toScheme
             (Stacks.AmpleLocallyClosed.pullbackModule (g ⁻¹ᵁ V ⊓ R).ι L') := by
   have := hE.isEffectiveCartierDivisor
@@ -237,14 +239,14 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
     show f.base x ∈ U from hs x hx ▸ hsU
   have : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap (f ⁻¹ᵁ U).ι) :=
     Stacks.Divisors.isPullbackDefined_of_flat (f ⁻¹ᵁ U).ι D inferInstance
-  let LY : (f ⁻¹ᵁ U).toScheme.Modules := (Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj L
+  let LY : (f ⁻¹ᵁ U).toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj L
   have : Stacks.Ample.IsInvertibleModule (f ⁻¹ᵁ U).toScheme LY :=
     Scheme.Modules.isInvertibleModule_pullback_obj (f ⁻¹ᵁ U).ι L
   -- glue `c` with the complement of the curve
   set W₀ : X.Opens := D.support.compl
   obtain ⟨X', b, j, kk, hj, hk, hjc, hbk, hpreJ, hpreK, hcov, hbK, hb⟩ :=
     exists_isContractionOfExceptionalCurve_of_chart D inferInstance hne (f ⁻¹ᵁ U) hsupp c hc W₀ rfl
-  have : Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
+  have : AlgebraicGeometry.Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
   -- the structure morphism of the contraction
   obtain ⟨g, hg, -⟩ := existsUnique_comp_eq_of_isContractionOfExceptionalCurve D b hb f
     ⟨s, fun z => hs _ (hsubsupp z)⟩
@@ -252,28 +254,28 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
     have hφ : ∃ y : S, ∀ z : (D.comap (f ⁻¹ᵁ U).ι).subscheme,
         ((f ⁻¹ᵁ U).ι ≫ f).base ((D.comap (f ⁻¹ᵁ U).ι).subschemeι.base z) = y := by
       refine ⟨s, fun z => ?_⟩
-      rw [Scheme.Hom.comp_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
       refine hs _ ?_
       have hz : (D.comap (f ⁻¹ᵁ U).ι).subschemeι.base z ∈
           ((D.comap (f ⁻¹ᵁ U).ι).support : Set (f ⁻¹ᵁ U).toScheme) := by
         rw [← (D.comap (f ⁻¹ᵁ U).ι).range_subschemeι]
         exact ⟨z, rfl⟩
-      rw [Scheme.IdealSheafData.support_comap] at hz
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hz
       exact hz
     obtain ⟨ψ, -, huniq⟩ :=
       existsUnique_comp_eq_of_isContractionOfExceptionalCurve _ c hc ((f ⁻¹ᵁ U).ι ≫ f) hφ
     have h₁ : c ≫ (j ≫ g) = (f ⁻¹ᵁ U).ι ≫ f := by rw [← Category.assoc, ← hjc, Category.assoc, hg]
     rw [huniq _ h₁, ← huniq _ hgV]
   -- `g` is locally of finite type, and proper if `f` is
-  have hgft : LocallyOfFiniteType g := by
+  have hgft : AlgebraicGeometry.LocallyOfFiniteType g := by
     have hkg : kk ≫ g = W₀.ι ≫ f := by rw [← hbk, Category.assoc, hg]
     exact locallyOfFiniteType_of_isOpenImmersion_cover g j kk (by rw [hjg]; infer_instance)
       (by rw [hkg]; infer_instance) hcov
-  have hgprop : IsProper f → IsProper g := fun hf =>
+  have hgprop : AlgebraicGeometry.IsProper f → AlgebraicGeometry.IsProper g := fun hf =>
     isProper_of_isContractionOfExceptionalCurve_of_cover D k e hb g (by rwa [hg])
       j (by rw [hjg]; infer_instance) kk.opensRange hbK hcov
   -- the invertible module `𝓜` of class `ℒ(nE)`, and `ℒ' = b_* 𝓜`
-  let x : Stacks.Picard.ofScheme X := D.exceptionalTwist n (cls L)
+  let x : Stacks.Picard.ofScheme X := (AlgebraicGeometry.Scheme.IdealSheafData.exceptionalTwist D n (cls L))
   let M : X.Modules := (Stacks.Picard.picardRepresentative X.toRingedSpace x).obj
   have : Stacks.Ample.IsInvertibleModule X M :=
     (Stacks.Picard.picardRepresentative X.toRingedSpace x).property.toAlgebraicGeometry
@@ -281,8 +283,8 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
   have : IsIso c.c := hc.isIso_c
   have := Scheme.Modules.isInvertibleModule_pullback_obj (f ⁻¹ᵁ U).ι M
   have := Scheme.Modules.isInvertibleModule_pullback_obj c N
-  have eM : Nonempty ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M ≅
-      (Scheme.Modules.pullback c).obj N) := by
+  have eM : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj M ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback c).obj N) := by
     refine nonempty_iso_of_cls_eq ?_
     rw [← schemePullbackClass_cls, ← schemePullbackClass_cls, hNcl, hMcls]
     change Stacks.Picard.schemePullbackClassHom (f ⁻¹ᵁ U).ι
@@ -294,27 +296,27 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
     rw [schemePullbackClass_cls, Scheme.IdealSheafData.schemePullbackClass_picardClass]
   obtain ⟨hL'inv, ⟨eJ⟩, ⟨eK⟩⟩ := exists_pushforward_restrict_isos b (f ⁻¹ᵁ U) W₀ c j kk
     hjc hbk hpreJ hpreK hcov M N eM.some
-  set L' : X'.Modules := (Scheme.Modules.pushforward b).obj M
-  have : QuasiCompact g := by
-    have : IsNoetherian X' := hb.isNoetherian
+  set L' : X'.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward b).obj M
+  have : AlgebraicGeometry.QuasiCompact g := by
+    have : AlgebraicGeometry.IsNoetherian X' := hb.isNoetherian
     infer_instance
   -- `ℒ'` is ample over `U`
   have hgU : (g ⁻¹ᵁ U : Set X') = Set.range j.base := by
     ext y
     obtain ⟨x, rfl⟩ := b.surjective y
     change g.base (b.base x) ∈ U ↔ b.base x ∈ (j.opensRange : Set X')
-    rw [← Scheme.Hom.comp_apply, hg]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hg]
     change x ∈ (f ⁻¹ᵁ U) ↔ x ∈ b ⁻¹ᵁ j.opensRange
     rw [hpreJ]
   have hampU : Stacks.Ample.IsAmple (g ⁻¹ᵁ U).toScheme
       (Stacks.AmpleLocallyClosed.pullbackModule (g ⁻¹ᵁ U).ι L') := by
     have := Scheme.Modules.isInvertibleModule_pullback_obj j L'
-    have hjamp : Scheme.Modules.IsAmple V' ((Scheme.Modules.pullback j).obj L') :=
+    have hjamp : Scheme.Modules.IsAmple V' ((AlgebraicGeometry.Scheme.Modules.pullback j).obj L') :=
       Scheme.Modules.isAmple_of_iso
-        (eJ.symm ≪≫ (Scheme.Modules.restrictFunctorIsoPullback j).app L') hN
+        (eJ.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback j).app L') hN
     refine isAmple_pullbackModule_of_isAmple_pullback _ L' ?_
     exact Scheme.Modules.isAmple_pullback_of_range_eq _ j
-      (by rw [Scheme.Opens.range_ι]; exact hgU) L' hjamp
+      (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hgU) L' hjamp
   refine ⟨X', b, g, L', hL'inv, hb, hg, hgft, hgprop, fun V hV hVU => ?_,
     kk.opensRange, hpreK, fun V hV => ?_⟩
   · -- affine opens inside `U`
@@ -322,13 +324,13 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
       ((Opens.map g.base).monotone hVU) L' hampU
       (Stacks.RelativeAmpleComposition.compactSpace_preimage_of_isCompact g V hV.isCompact)
   · -- the complement of the contracted point
-    have : IsNoetherian X' := hb.isNoetherian
+    have : AlgebraicGeometry.IsNoetherian X' := hb.isNoetherian
     set O : X'.Opens := g ⁻¹ᵁ V ⊓ kk.opensRange
     have hOk : (O : Set X') ⊆ Set.range kk.base := fun y hy => hy.2
     let q : (kk ⁻¹ᵁ O).toScheme ⟶ X' := (kk ⁻¹ᵁ O).ι ≫ kk
     have hq : Set.range O.ι.base = Set.range q.base := by
-      rw [Scheme.Opens.range_ι, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-        Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+        AlgebraicGeometry.Scheme.Opens.range_ι]
       ext y
       constructor
       · intro hy
@@ -341,8 +343,8 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
       congrArg (fun φ => φ.base w) (show kk ≫ g = W₀.ι ≫ f by rw [← hbk, Category.assoc, hg])
     set Of : X.Opens := f ⁻¹ᵁ V ⊓ W₀
     have hp' : Set.range p'.base = Set.range Of.ι.base := by
-      rw [Scheme.Opens.range_ι, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-        Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+        AlgebraicGeometry.Scheme.Opens.range_ι]
       ext x
       constructor
       · rintro ⟨w, hw, rfl⟩
@@ -357,19 +359,19 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
     have := Scheme.Modules.isInvertibleModule_pullback_obj Of.ι L
     have := Scheme.Modules.isInvertibleModule_pullback_obj p' L
     have := Scheme.Modules.isInvertibleModule_pullback_obj q L'
-    have hLV : Scheme.Modules.IsAmple Of.toScheme ((Scheme.Modules.pullback Of.ι).obj L) := by
+    have hLV : Scheme.Modules.IsAmple Of.toScheme ((AlgebraicGeometry.Scheme.Modules.pullback Of.ι).obj L) := by
       refine isAmple_pullback_of_isAmple_pullbackModule _ L ?_
-      have : IsNoetherian X := ‹IsNoetherian X›
+      have : AlgebraicGeometry.IsNoetherian X := ‹AlgebraicGeometry.IsNoetherian X›
       exact Stacks.RelativeAmpleComposition.isAmple_restrict_of_le inf_le_left L (hL.2 V hV)
         (isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact (Of : Set X)))
     have hp'amp : Scheme.Modules.IsAmple (kk ⁻¹ᵁ O).toScheme
-        ((Scheme.Modules.pullback p').obj L) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback p').obj L) :=
       Scheme.Modules.isAmple_pullback_of_range_eq p' Of.ι hp' L hLV
     -- `𝓜` and `ℒ` agree off the curve
     have := Scheme.Modules.isInvertibleModule_pullback_obj W₀.ι M
     have := Scheme.Modules.isInvertibleModule_pullback_obj W₀.ι L
-    have eW : Nonempty ((Scheme.Modules.pullback W₀.ι).obj M ≅
-        (Scheme.Modules.pullback W₀.ι).obj L) := by
+    have eW : Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback W₀.ι).obj M ≅
+        (AlgebraicGeometry.Scheme.Modules.pullback W₀.ι).obj L) := by
       refine nonempty_iso_of_cls_eq ?_
       rw [← schemePullbackClass_cls, ← schemePullbackClass_cls, hMcls]
       change Stacks.Picard.schemePullbackClassHom _
@@ -381,19 +383,19 @@ theorem exists_contraction_of_ample_chart {X S V' : Scheme.{u}} [IsNoetherian X]
       have : Stacks.Divisors.IsEffectiveCartierDivisor (D.comap W₀.ι) :=
         Stacks.Divisors.isPullbackDefined_of_flat W₀.ι D inferInstance
       have htop : D.comap W₀.ι = ⊤ := by
-        rw [← Scheme.IdealSheafData.support_eq_bot_iff]
+        rw [← AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff]
         ext y
-        simp only [Scheme.IdealSheafData.support_comap, Closeds.coe_preimage, Set.mem_preimage,
+        simp only [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, Closeds.coe_preimage, Set.mem_preimage,
           Closeds.coe_bot, Set.mem_empty_iff_false, iff_false]
         exact y.property
       rw [Stacks.Divisors.picardClass_congr htop, Stacks.Divisors.picardClass_top, smul_zero,
         add_zero]
-    have eq : (Scheme.Modules.pullback p').obj L ≅ (Scheme.Modules.pullback q).obj L' :=
-      ((Scheme.Modules.pullbackComp (kk ⁻¹ᵁ O).ι W₀.ι).app L).symm ≪≫
-        (Scheme.Modules.pullback (kk ⁻¹ᵁ O).ι).mapIso
-          (eW.some.symm ≪≫ ((Scheme.Modules.restrictFunctorIsoPullback _).app M).symm ≪≫
-            eK.symm ≪≫ (Scheme.Modules.restrictFunctorIsoPullback kk).app L') ≪≫
-        (Scheme.Modules.pullbackComp (kk ⁻¹ᵁ O).ι kk).app L'
+    have eq : (AlgebraicGeometry.Scheme.Modules.pullback p').obj L ≅ (AlgebraicGeometry.Scheme.Modules.pullback q).obj L' :=
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp (kk ⁻¹ᵁ O).ι W₀.ι).app L).symm ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback (kk ⁻¹ᵁ O).ι).mapIso
+          (eW.some.symm ≪≫ ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback _).app M).symm ≪≫
+            eK.symm ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback kk).app L') ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (kk ⁻¹ᵁ O).ι kk).app L'
     refine isAmple_pullbackModule_of_isAmple_pullback _ L' ?_
     exact Scheme.Modules.isAmple_pullback_of_range_eq O.ι q hq L'
       (Scheme.Modules.isAmple_of_iso eq hp'amp)
@@ -406,17 +408,17 @@ as `𝐏¹_k` by `e`, which lies in the fibre of `f` over a point `s`. If `X` is
 then there exists a contraction `b : X ⟶ X'` of `E`, and `X'` is projective over `S`: the
 structure morphism factors as `b ≫ g` with `g` projective. -/
 @[stacks 0C2N "(1)"]
-theorem exists_isContractionOfExceptionalCurve_isProjective {X S : Scheme.{u}} [IsNoetherian S]
-    (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] {D : X.IdealSheafData} {k : Type u}
-    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+theorem exists_isContractionOfExceptionalCurve_isProjective {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] {D : X.IdealSheafData} {k : Type u}
+    [Field k] {e : projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (s : S) (hs : ∀ x ∈ (D.support : Set X), f.base x = s) (hf : IsProjective f) :
-    ∃ (X' : Scheme.{u}) (b : X ⟶ X') (g : X' ⟶ S),
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (b : X ⟶ X') (g : X' ⟶ S),
       IsContractionOfExceptionalCurve D b ∧ b ≫ g = f ∧ IsProjective g := by
   have := hE.isEffectiveCartierDivisor
-  have : IsProper f := hf.isProper
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   -- the curve lies over a closed point
   have := isIntegral_subscheme_of_iso_projectiveLineProj D k e
   obtain ⟨d₀⟩ : Nonempty D.subscheme := inferInstance
@@ -437,15 +439,15 @@ theorem exists_isContractionOfExceptionalCurve_isProjective {X S : Scheme.{u}} [
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
   set U₀ : X.Opens := f ⁻¹ᵁ U
   have hsuppR : (D.support : Set X) ⊆ Set.range U₀.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact fun x hx => show f.base x ∈ U from hs x hx ▸ hsU
   -- the contraction over `U`, by Tag 0C2M
-  have : IsNoetherianRing Γ(S, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-  let fY : U₀.toScheme ⟶ Spec (.of Γ(S, U)) := (f ∣_ U) ≫ hU.isoSpec.hom
-  have : IsProper fY := by
-    have : IsProper (f ∣_ U) := IsZariskiLocalAtTarget.restrict (P := @IsProper) ‹_› U
+  have : IsNoetherianRing Γ(S, U) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  let fY : U₀.toScheme ⟶ AlgebraicGeometry.Spec (.of Γ(S, U)) := (f ∣_ U) ≫ hU.isoSpec.hom
+  have : AlgebraicGeometry.IsProper fY := by
+    have : AlgebraicGeometry.IsProper (f ∣_ U) := AlgebraicGeometry.IsZariskiLocalAtTarget.restrict (P := @AlgebraicGeometry.IsProper) ‹_› U
     infer_instance
-  let LY : U₀.toScheme.Modules := (Scheme.Modules.pullback U₀.ι).obj L
+  let LY : U₀.toScheme.Modules := (AlgebraicGeometry.Scheme.Modules.pullback U₀.ι).obj L
   have : Stacks.Ample.IsInvertibleModule U₀.toScheme LY :=
     Scheme.Modules.isInvertibleModule_pullback_obj U₀.ι L
   have hLY : Scheme.Modules.IsAmple U₀.toScheme LY :=
@@ -454,15 +456,15 @@ theorem exists_isContractionOfExceptionalCurve_isProjective {X S : Scheme.{u}} [
   obtain ⟨V', c, hc, ⟨fV, hfV, hfVp⟩, ⟨n, hn⟩, hL'⟩ :=
     exists_contraction_isProper_isAmple fY LY hLY hEY
   obtain ⟨⟨N, hNinv, hNcl⟩, hNamp⟩ := hL' n hn
-  have hgV : c ≫ (fV ≫ hU.isoSpec.inv ≫ Scheme.Opens.ι U) = U₀.ι ≫ f := by
+  have hgV : c ≫ (fV ≫ hU.isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι U) = U₀.ι ≫ f := by
     rw [← Category.assoc, hfV]
-    simp only [fY, Category.assoc, Iso.hom_inv_id_assoc, morphismRestrict_ι]
+    simp only [fY, Category.assoc, Iso.hom_inv_id_assoc, AlgebraicGeometry.morphismRestrict_ι]
     rfl
   obtain ⟨X', b, g, L', hL'inv, hb, hg, -, hgprop, hampU, R, hR, hampR⟩ :=
     exists_contraction_of_ample_chart f hE s hs L hLamp U hsU c hc
-      (fV ≫ hU.isoSpec.inv ≫ Scheme.Opens.ι U) hgV n N (hNamp N hNcl) hNcl
-  have : Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
-  have : IsProper g := hgprop inferInstance
+      (fV ≫ hU.isoSpec.inv ≫ AlgebraicGeometry.Scheme.Opens.ι U) hgV n N (hNamp N hNcl) hNcl
+  have : AlgebraicGeometry.Surjective b := ⟨surjective_of_isContractionOfExceptionalCurve D k e b hb⟩
+  have : AlgebraicGeometry.IsProper g := hgprop inferInstance
   -- `ℒ'` is `g`-ample: every point of `S` has an affine neighbourhood inside `U` or avoiding `s`
   have hrel : Stacks.RelativeAmple.IsRelativelyAmple g L' := by
     refine Stacks.RelativeAmpleLocalOnBase.isRelativelyAmple_of_forall_exists_isAmple g L'
@@ -480,7 +482,7 @@ theorem exists_isContractionOfExceptionalCurve_isProjective {X S : Scheme.{u}} [
           intro hx
           have hfx : f.base x ∈ V := by
             change g.base (b.base x) ∈ V at hy
-            rwa [← Scheme.Hom.comp_apply, hg] at hy
+            rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, hg] at hy
           exact hVs hfx (hs x hx)
         exact hxR
       have h := hampR V hV
@@ -493,3 +495,4 @@ theorem exists_isContractionOfExceptionalCurve_isProjective {X S : Scheme.{u}} [
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -104,7 +104,7 @@ private theorem tensor_hom_ext {M N : Type u} [CommRing M] [CommRing N] [Algebra
 /-- The retraction of the unique Čech coprojection in degree `0`. -/
 noncomputable def cechDegZeroBwd :
     (algebraArrow B C).cechConerve.obj (.mk 0) ⟶ (algebraArrow B C).right :=
-  WidePushout.desc (arrows := cechLegs (algebraArrow B C) (.mk 0)) (algebraArrow B C).hom
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (algebraArrow B C) (.mk 0)) (algebraArrow B C).hom
     (fun _ => 𝟙 _) (fun _ => by simp)
 
 /-- **The degree-`0` part of the Čech conerve of `B ⟶ C` is `C`.** There is only one
@@ -112,13 +112,13 @@ coprojection, and it is an isomorphism. -/
 noncomputable def cechDegZeroIso :
     (algebraArrow B C).cechConerve.obj (.mk 0) ≅ (algebraArrow B C).right where
   hom := cechDegZeroBwd B C
-  inv := cechι (f := algebraArrow B C) (.mk 0) 0
+  inv := CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 0) 0
   hom_inv_id := by
-    apply cech_hom_ext (f := algebraArrow B C)
+    apply CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow B C)
     intro i
     obtain rfl : i = 0 := Fin.fin_one_eq_zero i
     rw [← Category.assoc, Category.comp_id,
-      show cechι (f := algebraArrow B C) (.mk 0) 0 ≫ cechDegZeroBwd B C = 𝟙 _ from
+      show CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 0) 0 ≫ cechDegZeroBwd B C = 𝟙 _ from
         WidePushout.ι_desc _ _ _ _ 0, Category.id_comp]
   inv_hom_id := WidePushout.ι_desc _ _ _ _ 0
 
@@ -131,7 +131,7 @@ noncomputable abbrev cechSquare : CommAlgCat.{u} B := CommAlgCat.of B (C ⊗[B] 
 inclusions. -/
 noncomputable def cechDegOneFwd :
     (algebraArrow B C).cechConerve.obj (.mk 1) ⟶ cechSquare B C :=
-  WidePushout.desc (arrows := cechLegs (algebraArrow B C) (.mk 1))
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (algebraArrow B C) (.mk 1))
     (ConcreteCategory.ofHom (Algebra.ofId B _))
     (fun i => i.cases (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft)
       (fun _ => ConcreteCategory.ofHom Algebra.TensorProduct.includeRight))
@@ -141,20 +141,20 @@ noncomputable def cechDegOneFwd :
 noncomputable def cechDegOneBwd :
     cechSquare B C ⟶ (algebraArrow B C).cechConerve.obj (.mk 1) :=
   ConcreteCategory.ofHom (Algebra.TensorProduct.lift
-    (cechι (f := algebraArrow B C) (.mk 1) 0).hom
-    (cechι (f := algebraArrow B C) (.mk 1) 1).hom (fun _ _ => Commute.all _ _))
+    (CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 1) 0).hom
+    (CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 1) 1).hom (fun _ _ => Commute.all _ _))
 
 /-- `cechDegOneFwd` carries the zeroth Čech coprojection in degree `1` to `c ↦ c ⊗ 1`. -/
 @[simp]
 lemma cechι_zero_comp_cechDegOneFwd :
-    cechι (f := algebraArrow B C) (.mk 1) 0 ≫ cechDegOneFwd B C =
+    CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 1) 0 ≫ cechDegOneFwd B C =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :=
   WidePushout.ι_desc _ _ _ _ 0
 
 /-- `cechDegOneFwd` carries the first Čech coprojection in degree `1` to `c ↦ 1 ⊗ c`. -/
 @[simp]
 lemma cechι_one_comp_cechDegOneFwd :
-    cechι (f := algebraArrow B C) (.mk 1) 1 ≫ cechDegOneFwd B C =
+    CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 1) 1 ≫ cechDegOneFwd B C =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeRight :=
   WidePushout.ι_desc _ _ _ _ 1
 
@@ -163,7 +163,7 @@ lemma cechι_one_comp_cechDegOneFwd :
 lemma includeLeft_comp_cechDegOneBwd :
     (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :
         CommAlgCat.of B C ⟶ cechSquare B C) ≫ cechDegOneBwd B C =
-      cechι (f := algebraArrow B C) (.mk 1) 0 :=
+      CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 1) 0 :=
   CommAlgCat.hom_ext
     (Algebra.TensorProduct.lift_comp_includeLeft _ _ (fun _ _ => Commute.all _ _))
 
@@ -172,7 +172,7 @@ lemma includeLeft_comp_cechDegOneBwd :
 lemma includeRight_comp_cechDegOneBwd :
     (ConcreteCategory.ofHom Algebra.TensorProduct.includeRight :
         CommAlgCat.of B C ⟶ cechSquare B C) ≫ cechDegOneBwd B C =
-      cechι (f := algebraArrow B C) (.mk 1) 1 :=
+      CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 1) 1 :=
   CommAlgCat.hom_ext
     (Algebra.TensorProduct.lift_comp_includeRight _ _ (fun _ _ => Commute.all _ _))
 
@@ -182,7 +182,7 @@ noncomputable def cechDegOneIso :
   hom := cechDegOneFwd B C
   inv := cechDegOneBwd B C
   hom_inv_id := by
-    apply cech_hom_ext (f := algebraArrow B C)
+    apply CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow B C)
     intro i
     rw [← Category.assoc, Category.comp_id]
     induction i using Fin.cases with
@@ -213,7 +213,7 @@ noncomputable abbrev cechCube : CommAlgCat.{u} B := CommAlgCat.of B (C ⊗[B] (C
 tensor positions. -/
 noncomputable def cechDegTwoFwd :
     (algebraArrow B C).cechConerve.obj (.mk 2) ⟶ cechCube B C :=
-  WidePushout.desc (arrows := cechLegs (algebraArrow B C) (.mk 2))
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (algebraArrow B C) (.mk 2))
     (ConcreteCategory.ofHom (Algebra.ofId B _))
     (fun i => i.cases (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft)
       (fun j => j.cases
@@ -229,27 +229,27 @@ noncomputable def cechDegTwoFwd :
 noncomputable def cechDegTwoTail :
     cechSquare B C ⟶ (algebraArrow B C).cechConerve.obj (.mk 2) :=
   ConcreteCategory.ofHom (Algebra.TensorProduct.lift
-    (cechι (f := algebraArrow B C) (.mk 2) 1).hom
-    (cechι (f := algebraArrow B C) (.mk 2) 2).hom (fun _ _ => Commute.all _ _))
+    (CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 1).hom
+    (CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 2).hom (fun _ _ => Commute.all _ _))
 
 /-- The comparison `C ⊗[B] C ⊗[B] C ⟶ (C/B)₂`, inverse to `cechDegTwoFwd`. -/
 noncomputable def cechDegTwoBwd :
     cechCube B C ⟶ (algebraArrow B C).cechConerve.obj (.mk 2) :=
   ConcreteCategory.ofHom (Algebra.TensorProduct.lift
-    (cechι (f := algebraArrow B C) (.mk 2) 0).hom (cechDegTwoTail B C).hom
+    (CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 0).hom (cechDegTwoTail B C).hom
     (fun _ _ => Commute.all _ _))
 
 /-- `cechDegTwoFwd` carries the zeroth Čech coprojection in degree `2` to `c ↦ c ⊗ 1 ⊗ 1`. -/
 @[simp]
 lemma cechι_zero_comp_cechDegTwoFwd :
-    cechι (f := algebraArrow B C) (.mk 2) 0 ≫ cechDegTwoFwd B C =
+    CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 0 ≫ cechDegTwoFwd B C =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :=
   WidePushout.ι_desc _ _ _ _ 0
 
 /-- `cechDegTwoFwd` carries the first Čech coprojection in degree `2` to `c ↦ 1 ⊗ c ⊗ 1`. -/
 @[simp]
 lemma cechι_one_comp_cechDegTwoFwd :
-    cechι (f := algebraArrow B C) (.mk 2) 1 ≫ cechDegTwoFwd B C =
+    CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 1 ≫ cechDegTwoFwd B C =
       (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :
           CommAlgCat.of B C ⟶ cechSquare B C) ≫
         ConcreteCategory.ofHom Algebra.TensorProduct.includeRight :=
@@ -258,7 +258,7 @@ lemma cechι_one_comp_cechDegTwoFwd :
 /-- `cechDegTwoFwd` carries the second Čech coprojection in degree `2` to `c ↦ 1 ⊗ 1 ⊗ c`. -/
 @[simp]
 lemma cechι_two_comp_cechDegTwoFwd :
-    cechι (f := algebraArrow B C) (.mk 2) 2 ≫ cechDegTwoFwd B C =
+    CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 2 ≫ cechDegTwoFwd B C =
       (ConcreteCategory.ofHom Algebra.TensorProduct.includeRight :
           CommAlgCat.of B C ⟶ cechSquare B C) ≫
         ConcreteCategory.ofHom Algebra.TensorProduct.includeRight :=
@@ -269,7 +269,7 @@ lemma cechι_two_comp_cechDegTwoFwd :
 lemma includeLeft_comp_cechDegTwoTail :
     (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :
         CommAlgCat.of B C ⟶ cechSquare B C) ≫ cechDegTwoTail B C =
-      cechι (f := algebraArrow B C) (.mk 2) 1 :=
+      CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 1 :=
   CommAlgCat.hom_ext
     (Algebra.TensorProduct.lift_comp_includeLeft _ _ (fun _ _ => Commute.all _ _))
 
@@ -278,7 +278,7 @@ lemma includeLeft_comp_cechDegTwoTail :
 lemma includeRight_comp_cechDegTwoTail :
     (ConcreteCategory.ofHom Algebra.TensorProduct.includeRight :
         CommAlgCat.of B C ⟶ cechSquare B C) ≫ cechDegTwoTail B C =
-      cechι (f := algebraArrow B C) (.mk 2) 2 :=
+      CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 2 :=
   CommAlgCat.hom_ext
     (Algebra.TensorProduct.lift_comp_includeRight _ _ (fun _ _ => Commute.all _ _))
 
@@ -287,7 +287,7 @@ lemma includeRight_comp_cechDegTwoTail :
 lemma includeLeft_comp_cechDegTwoBwd :
     (ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft :
         CommAlgCat.of B C ⟶ cechCube B C) ≫ cechDegTwoBwd B C =
-      cechι (f := algebraArrow B C) (.mk 2) 0 :=
+      CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 2) 0 :=
   CommAlgCat.hom_ext
     (Algebra.TensorProduct.lift_comp_includeLeft _ _ (fun _ _ => Commute.all _ _))
 
@@ -313,7 +313,7 @@ noncomputable def cechDegTwoIso :
   hom := cechDegTwoFwd B C
   inv := cechDegTwoBwd B C
   hom_inv_id := by
-    apply cech_hom_ext (f := algebraArrow B C)
+    apply CategoryTheory.Arrow.cech_hom_ext (f := algebraArrow B C)
     intro i
     rw [← Category.assoc, Category.comp_id]
     induction i using Fin.cases with
@@ -351,9 +351,9 @@ lemma cechDegZeroIso_inv_comp_map_delta_zero :
         cechDegOneFwd B C =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeRight := by
   rw [← Category.assoc]
-  change cechι (f := algebraArrow B C) (.mk 0) 0 ≫
+  change CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 0) 0 ≫
     (algebraArrow B C).cechConerve.map (SimplexCategory.δ (0 : Fin 2)) ≫ _ = _
-  rw [← Category.assoc, cechι_comp_map, delta_zero_toOrderHom,
+  rw [← Category.assoc, CategoryTheory.Arrow.cechι_comp_map, delta_zero_toOrderHom,
     show (0 : Fin 1).succ = (1 : Fin 2) from rfl, cechι_one_comp_cechDegOneFwd]
 
 /-- The first coface map `(C/B)₀ ⟶ (C/B)₁` is `c ↦ c ⊗ 1`. -/
@@ -363,9 +363,9 @@ lemma cechDegZeroIso_inv_comp_map_delta_one :
         cechDegOneFwd B C =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeLeft := by
   rw [← Category.assoc]
-  change cechι (f := algebraArrow B C) (.mk 0) 0 ≫
+  change CategoryTheory.Arrow.cechι (f := algebraArrow B C) (.mk 0) 0 ≫
     (algebraArrow B C).cechConerve.map (SimplexCategory.δ (1 : Fin 2)) ≫ _ = _
-  rw [← Category.assoc, cechι_comp_map,
+  rw [← Category.assoc, CategoryTheory.Arrow.cechι_comp_map,
     delta_toOrderHom_of_castSucc_lt 1 0 (by decide), Fin.castSucc_zero,
     cechι_zero_comp_cechDegOneFwd]
 
@@ -376,9 +376,9 @@ lemma cechDegOneBwd_comp_map_delta_zero :
         cechDegTwoFwd B C =
       ConcreteCategory.ofHom Algebra.TensorProduct.includeRight := by
   refine tensor_hom_ext B ?_ ?_ <;> rw [← Category.assoc]
-  · rw [includeLeft_comp_cechDegOneBwd, ← Category.assoc, cechι_comp_map, delta_zero_toOrderHom,
+  · rw [includeLeft_comp_cechDegOneBwd, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map, delta_zero_toOrderHom,
       show (0 : Fin 2).succ = (1 : Fin 3) from rfl, cechι_one_comp_cechDegTwoFwd]
-  · rw [includeRight_comp_cechDegOneBwd, ← Category.assoc, cechι_comp_map, delta_zero_toOrderHom,
+  · rw [includeRight_comp_cechDegOneBwd, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map, delta_zero_toOrderHom,
       show (1 : Fin 2).succ = (2 : Fin 3) from rfl, cechι_two_comp_cechDegTwoFwd]
 
 /-- The first coface map `(C/B)₁ ⟶ (C/B)₂` is `c ⊗ c' ↦ c ⊗ 1 ⊗ c'`. -/
@@ -390,13 +390,13 @@ lemma cechDegOneBwd_comp_map_delta_one :
         (Algebra.TensorProduct.includeRight : C →ₐ[B] C ⊗[B] C)) :
           cechSquare B C ⟶ cechCube B C) := by
   refine tensor_hom_ext B ?_ ?_ <;> rw [← Category.assoc]
-  · rw [includeLeft_comp_cechDegOneBwd, ← Category.assoc, cechι_comp_map,
+  · rw [includeLeft_comp_cechDegOneBwd, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map,
       delta_toOrderHom_of_castSucc_lt 1 0 (by decide), Fin.castSucc_zero,
       cechι_zero_comp_cechDegTwoFwd]
     exact CommAlgCat.hom_ext
       ((Algebra.TensorProduct.map_comp_includeLeft (AlgHom.id B C) _).trans
         (AlgHom.comp_id _)).symm
-  · rw [includeRight_comp_cechDegOneBwd, ← Category.assoc, cechι_comp_map,
+  · rw [includeRight_comp_cechDegOneBwd, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map,
       delta_toOrderHom_of_le_castSucc 1 1 (by decide),
       show (1 : Fin 2).succ = (2 : Fin 3) from rfl, cechι_two_comp_cechDegTwoFwd]
     exact CommAlgCat.hom_ext (Algebra.TensorProduct.map_comp_includeRight (AlgHom.id B C) _).symm
@@ -410,13 +410,13 @@ lemma cechDegOneBwd_comp_map_delta_two :
         (Algebra.TensorProduct.includeLeft : C →ₐ[B] C ⊗[B] C)) :
           cechSquare B C ⟶ cechCube B C) := by
   refine tensor_hom_ext B ?_ ?_ <;> rw [← Category.assoc]
-  · rw [includeLeft_comp_cechDegOneBwd, ← Category.assoc, cechι_comp_map,
+  · rw [includeLeft_comp_cechDegOneBwd, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map,
       delta_toOrderHom_of_castSucc_lt 2 0 (by decide), Fin.castSucc_zero,
       cechι_zero_comp_cechDegTwoFwd]
     exact CommAlgCat.hom_ext
       ((Algebra.TensorProduct.map_comp_includeLeft (AlgHom.id B C) _).trans
         (AlgHom.comp_id _)).symm
-  · rw [includeRight_comp_cechDegOneBwd, ← Category.assoc, cechι_comp_map,
+  · rw [includeRight_comp_cechDegOneBwd, ← Category.assoc, CategoryTheory.Arrow.cechι_comp_map,
       delta_toOrderHom_of_castSucc_lt 2 1 (by decide),
       show (1 : Fin 2).castSucc = (1 : Fin 3) from rfl, cechι_one_comp_cechDegTwoFwd]
     exact CommAlgCat.hom_ext (Algebra.TensorProduct.map_comp_includeRight (AlgHom.id B C) _).symm

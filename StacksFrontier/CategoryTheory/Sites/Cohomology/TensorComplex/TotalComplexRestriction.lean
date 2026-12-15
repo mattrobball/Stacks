@@ -66,14 +66,16 @@ another instance at the alternate coefficient spelling.
 * [Stacks Project, Lemma 36.10.11 (Tag 0ATN)](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   CategoryTheory.Functor.sheafPushforwardContinuous
@@ -194,3 +196,4 @@ theorem map_tensorTotalIsoTensorComplex_inv_tensorTotalOverIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

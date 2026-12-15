@@ -11,11 +11,13 @@ Results of this development stated next to
 so that that module stays as it is on the base.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -26,7 +28,7 @@ immersion of schemes, then it does so for every *scheme* of the site: a scheme c
 an affine formal algebraic space is already affine. -/
 @[stacks 0AIC "part (2) implies part (3)"]
 theorem HasAffineClosedImmersionCriterionMapToSpec.hasSchemeClosedImmersionCriterionMapToSpec
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : FppfSheaf B S hS}
     (hX : HasAffineClosedImmersionCriterionMapToSpec B S hS X) :
     HasSchemeClosedImmersionCriterionMapToSpec B S hS X := by
   obtain ⟨hA, A, f, hf⟩ := hX
@@ -36,3 +38,4 @@ theorem HasAffineClosedImmersionCriterionMapToSpec.hasSchemeClosedImmersionCrite
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

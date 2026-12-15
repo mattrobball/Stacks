@@ -179,10 +179,10 @@ fibre product. Perfectness of `E₂`, assumed in Stacks 0F9H, is not used for `c
 @[stacks 0FAJ "the classes c'_p: c ∘ c'_p(E₂) = c'_p(Lf₂^*E₂) ∘ c for every bivariant class c in \
 A^r(Y → X), f : Y → X locally of finite type, the composites read as in Remark 0FA2"]
 theorem comp_localizedChernClassOfClosedCover
-    (hres : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hres : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M))
+        (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M))
     (c : BivariantChowClass C (f ≫ sX) sX f rfl r) :
     (c.restrict i₂ rfl).comp (BivariantChowClass.equivBivariantClass.symm
         (localizedChernClassOfClosedCover C sX i₁ i₂ hcover hE₂ p hres)) =
@@ -214,7 +214,7 @@ pullback `Lf₂^*E₂`, the composites being read as in
 @[stacks 0FAJ "the classes P'_p: c ∘ P'_p(E₂) = P'_p(Lf₂^*E₂) ∘ c for every bivariant class c in \
 A^r(Y → X), f : Y → X locally of finite type, the composites read as in Remark 0FA2"]
 theorem comp_localizedPowerSumOfClosedCover
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂))
     (c : BivariantChowClass C (f ≫ sX) sX f rfl r) :

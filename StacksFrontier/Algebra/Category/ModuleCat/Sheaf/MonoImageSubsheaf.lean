@@ -62,17 +62,17 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- The factorisation of a morphism of sheaves of modules through its image subsheaf. -/
 noncomputable def toImage (f : M ⟶ N) : M ⟶ (imageSubmodule f).toSheafOfModules :=
-  (imageSubmodule f).factorThru f (fun _ m => apply_mem_imageSubmodule f m)
+  (Submodule.factorThru (imageSubmodule f) f (fun _ m => apply_mem_imageSubmodule f m))
 
 /-- The factorisation through the image subsheaf, followed by the inclusion of the image, is the
 original morphism. -/
 lemma toImage_ι (f : M ⟶ N) : toImage f ≫ (imageSubmodule f).ι = f :=
-  _root_.SheafOfModules.Submodule.factorThru_ι _ _ _
+  Submodule.factorThru_ι _ _ _
 
 /-- On sections, the factorisation through the image subsheaf is the original morphism. -/
 lemma toImage_app_coe (f : M ⟶ N) (X : Cᵒᵖ) (m : M.val.obj X) :
     (((toImage f).val.app X m).val : N.val.obj X) = f.val.app X m :=
-  _root_.PresheafOfModules.Submodule.factorThru_app_val _ _ _ _ _
+  PresheafOfModules.Submodule.factorThru_app_val _ _ _ _ _
 
 /-- **A section lying locally in the range of a monomorphism lies in its range.**  The local
 preimages are unique, hence form a compatible family, hence glue; the glued section has the

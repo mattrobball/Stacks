@@ -207,7 +207,7 @@ theorem ker_strictTransformComplAtInfinityComap [IsClosedImmersion f] :
     (strictTransformComplAtInfinityComap f ℐ ℐ' hℐ').ker =
       (blowupAtInfinityComap f ℐ ℐ' hℐ').ker.comap (strictTransformComplAtInfinity ℐ).ι := by
   rw [strictTransformComplAtInfinityComap, Scheme.Hom.ker_comp_of_isIso,
-    ker_morphismRestrict_eq_comap]
+    AlgebraicGeometry.ker_morphismRestrict_eq_comap]
 
 end StrictTransform
 
@@ -307,7 +307,7 @@ def strictTransformToResidualZeroScheme :
         residualZeroSchemeAtInfinity_eq]
       exact Scheme.IdealSheafData.comap_mono _
         (residualIdealAtInfinity_le_ker_blowupAtInfinityComap h iY ℐ' hℐ'
-          ((le_ker_iff_comap_eq_bot _ _).1 le_rfl)))
+          ((AlgebraicGeometry.le_ker_iff_comap_eq_bot _ _).1 le_rfl)))
 
 /-- The map `W_{Z ∩ Y} ∖ X'' ⟶ Z₂` followed by the inclusion of `Z₂` is the comparison
 `W_{Z ∩ Y} ∖ X'' ⟶ W_Z ∖ X'_Z`. -/
@@ -378,10 +378,10 @@ def strictTransformFibreToResidualFibre :
   IsClosedImmersion.lift (residualFibreAtInfinity h).subschemeι
     ((strictTransformFibreAtInfinity iY h ℐ' hℐ').subschemeι ≫
       strictTransformToResidualZeroScheme iY h ℐ' hℐ') (by
-      rw [Scheme.IdealSheafData.ker_subschemeι, le_ker_iff_comap_eq_bot,
+      rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.le_ker_iff_comap_eq_bot,
         Scheme.IdealSheafData.comap_comp, residualFibreAtInfinity,
         ← Stacks.Divisors.zeroScheme_pullback, Stacks.Divisors.zeroScheme_pullback_comp,
-        ← le_ker_iff_comap_eq_bot, Scheme.IdealSheafData.ker_subschemeι])
+        ← AlgebraicGeometry.le_ker_iff_comap_eq_bot, Scheme.IdealSheafData.ker_subschemeι])
 
 /-- The inclusion `D'' ⟶ D` followed by the inclusion of `D` into `Z₂` is the inclusion of `D''`
 into `W_{Z ∩ Y} ∖ X''` followed by the map `W_{Z ∩ Y} ∖ X'' ⟶ Z₂`. -/
@@ -701,7 +701,7 @@ theorem ker_normalConeToStrictTransformComplAtInfinity :
     (normalConeToStrictTransformComplAtInfinity i).ker =
       (fibreIdealAtInfinity i.ker).comap (strictTransformComplAtInfinity i.ker).ι := by
   rw [normalConeToStrictTransformComplAtInfinity, Scheme.Hom.ker_comp_of_isIso,
-    ker_morphismRestrict_eq_comap, Scheme.IdealSheafData.ker_subschemeι,
+    AlgebraicGeometry.ker_morphismRestrict_eq_comap, Scheme.IdealSheafData.ker_subschemeι,
     comap_fibreIdealAtInfinity_ι_compl]
 
 /-- **`C_ZX ≅ W_∞ ∩ (W ∖ X')`** (Stacks 0FBH): the normal cone is the fibre at infinity of the open

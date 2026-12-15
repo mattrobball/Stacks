@@ -35,7 +35,9 @@ in the order in which they occur in the source.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 /-- Over a Noetherian local ring, a nonzero finite module has support in the closed point if and
 only if its support has dimension at most zero. -/
@@ -145,3 +147,4 @@ theorem idealOfDefinition_support_length_tfae
   tfae_finish
 
 end Ideal
+end Stacks

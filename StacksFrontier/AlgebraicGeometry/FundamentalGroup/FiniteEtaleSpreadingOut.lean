@@ -88,13 +88,15 @@ has `∅` as a terminal object.
 * [Stacks Project, Tag 0A1W](https://stacks.math.columbia.edu/tag/0A1W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A henselian point of `k'/k` attached to a finite subset of `k'` -/
 
@@ -322,29 +324,29 @@ private noncomputable def isColimitSubalgebraCocone : IsColimit (subalgebraCocon
     exact ⟨i, 𝟙 i, by rw [Subtype.ext h]⟩
 
 /-- The inverse system of affine schemes `Spec k[s]`, indexed by the finite subsets of `k'`. -/
-private noncomputable def specDiagram : (Finset k')ᵒᵖ ⥤ Scheme.{u} :=
-  (subalgebraDiagram k k').op ⋙ Scheme.Spec
+private noncomputable def specDiagram : (Finset k')ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (subalgebraDiagram k k').op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- Each `Spec k[s]` is a scheme over `Spec k`, compatibly with the transition morphisms. -/
 private noncomputable def specToBase :
-    specDiagram k k' ⟶ (Functor.const (Finset k')ᵒᵖ).obj (Spec (.of k)) where
-  app i := Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))
+    specDiagram k k' ⟶ (Functor.const (Finset k')ᵒᵖ).obj (AlgebraicGeometry.Spec (.of k)) where
+  app i := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))
   naturality i j e := by
     dsimp [specDiagram, subalgebraDiagram]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     simp only [Category.comp_id]
-    rw [Spec.map_inj]
+    rw [AlgebraicGeometry.Spec.map_inj]
     exact CommRingCat.hom_ext (by ext x; rfl)
 
 /-- The inverse system `AlgebraicGeometry.specDiagram` regarded as a diagram of schemes over
 `Spec k`. -/
-private noncomputable def specOverDiagram : (Finset k')ᵒᵖ ⥤ Over (Spec (.of k)) :=
+private noncomputable def specOverDiagram : (Finset k')ᵒᵖ ⥤ Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.lift (specDiagram k k') (specToBase k k')
 
 /-- The cone over `AlgebraicGeometry.specDiagram` with vertex `Spec k'` obtained by applying
 `Spec` to `AlgebraicGeometry.subalgebraCocone`. -/
 private noncomputable def specCone : Cone (specDiagram k k') :=
-  Scheme.Spec.mapCone (subalgebraCocone k k').op
+  AlgebraicGeometry.Scheme.Spec.mapCone (subalgebraCocone k k').op
 
 /-- `Spec k'` is the limit of the `Spec k[s]`, because `Spec` turns the colimit
 `k' = colim k[s]` into a limit. -/
@@ -354,16 +356,16 @@ private noncomputable def isLimitSpecCone : IsLimit (specCone k k') :=
 /-- The legs of `AlgebraicGeometry.specCone` lie over `Spec k`. -/
 private theorem specCone_π_comp (i : (Finset k')ᵒᵖ) :
     (specCone k k').π.app i ≫ (specToBase k k').app i
-      = Spec.map (CommRingCat.ofHom (algebraMap k k')) := by
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) := by
   dsimp [specCone, specToBase, specDiagram, subalgebraCocone, subalgebraDiagram]
-  rw [← Spec.map_comp, Spec.map_inj]
+  rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
   exact CommRingCat.hom_ext (by ext x; rfl)
 
 /-- The cone of `AlgebraicGeometry.specOverDiagram` with vertex `Spec k'`, taken in the category
 of schemes over `Spec k`. -/
 private noncomputable def specOverCone : Cone (specOverDiagram k k') :=
   Over.liftCone (specDiagram k k') (specToBase k k') (specCone k k')
-    (Spec.map (CommRingCat.ofHom (algebraMap k k'))) (specCone_π_comp k k')
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) (specCone_π_comp k k')
 
 /-- `Spec k'` is the limit of the `Spec k[s]` in the category of schemes over `Spec k`: the index
 category is nonempty, so the limit may be computed after forgetting the structure morphism. -/
@@ -379,11 +381,11 @@ end Diagram
 section BaseChange
 
 variable (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The inverse system `{ Spec k[s] ×_{Spec k} X }` of base changes of
 `AlgebraicGeometry.specDiagram` along `f`. -/
-private noncomputable def bcDiagram : (Finset k')ᵒᵖ ⥤ Scheme.{u} :=
+private noncomputable def bcDiagram : (Finset k')ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   specOverDiagram k k' ⋙ Over.pullback f ⋙ Over.forget X
 
 /-- The cone over `AlgebraicGeometry.bcDiagram` with vertex `Spec k' ×_{Spec k} X`. -/
@@ -398,7 +400,7 @@ private noncomputable def isLimitBcCone : IsLimit (bcCone k k' f) :=
 
 /-- Each stage of `AlgebraicGeometry.bcDiagram` is quasi-compact and quasi-separated: it is of
 finite type over the noetherian ring `k[s]`. -/
-private theorem bcDiagram_compactSpace_and_quasiSeparatedSpace [IsProper f]
+private theorem bcDiagram_compactSpace_and_quasiSeparatedSpace [AlgebraicGeometry.IsProper f]
     (i : (Finset k')ᵒᵖ) :
     CompactSpace ((bcDiagram k k' f).obj i) ∧
       QuasiSeparatedSpace ((bcDiagram k k' f).obj i) := by
@@ -406,32 +408,32 @@ private theorem bcDiagram_compactSpace_and_quasiSeparatedSpace [IsProper f]
   let : Algebra.FiniteType k A :=
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _)
   let : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
-  let g : Spec (.of A) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k A))
-  let : LocallyOfFiniteType g := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  let g : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))
+  let : AlgebraicGeometry.LocallyOfFiniteType g := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-  let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsLocallyNoetherian (pullback g f) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g f)
+  let : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : AlgebraicGeometry.IsLocallyNoetherian (pullback g f) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g f)
   refine ⟨?_, ?_⟩
   · change CompactSpace ↥(pullback g f)
     infer_instance
   · change QuasiSeparatedSpace ↥(pullback g f)
-    exact IsLocallyNoetherian.quasiSeparatedSpace
+    exact AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
 
 /-- The transition morphisms of `AlgebraicGeometry.bcDiagram` are affine: they are base changes
 of morphisms of affine schemes. -/
 private theorem bcDiagram_isAffineHom {i j : (Finset k')ᵒᵖ} (e : i ⟶ j) :
-    IsAffineHom ((bcDiagram k k' f).map e) := by
-  change IsAffineHom (((Over.pullback f).map ((specOverDiagram k k').map e)).left)
+    AlgebraicGeometry.IsAffineHom ((bcDiagram k k' f).map e) := by
+  change AlgebraicGeometry.IsAffineHom (((Over.pullback f).map ((specOverDiagram k k').map e)).left)
   refine MorphismProperty.overPullbackMap f ((specOverDiagram k k').map e) ?_
-  change IsAffineHom ((specDiagram k k').map e)
-  let : IsAffine ((specDiagram k k').obj i) := by
+  change AlgebraicGeometry.IsAffineHom ((specDiagram k k').map e)
+  let : AlgebraicGeometry.IsAffine ((specDiagram k k').obj i) := by
     dsimp [specDiagram, subalgebraDiagram]; infer_instance
-  let : IsAffine ((specDiagram k k').obj j) := by
+  let : AlgebraicGeometry.IsAffine ((specDiagram k k').obj j) := by
     dsimp [specDiagram, subalgebraDiagram]; infer_instance
-  exact isAffineHom_of_isAffine _
+  exact AlgebraicGeometry.isAffineHom_of_isAffine _
 
 end BaseChange
 
@@ -441,7 +443,7 @@ section Model
 
 /-- The base change along `g : T ⟶ S` of a morphism `X₀ ⟶ Over.mk (𝟙 S)` in `Over S`, read as an
 arrow of schemes, is the structure morphism of the base change of `X₀`. -/
-private noncomputable def overPullbackArrowIso {S T : Scheme.{u}} (g : T ⟶ S) {X₀ : Over S}
+private noncomputable def overPullbackArrowIso {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) {X₀ : Over S}
     {U : Over T} (f₀ : X₀ ⟶ Over.mk (𝟙 S)) (e : (Over.pullback g).obj X₀ ≅ U) :
     Arrow.mk (((Over.pullback g).map f₀).left) ≅ Arrow.mk U.hom := by
   let eT := overPullbackIdIso g
@@ -454,7 +456,7 @@ private noncomputable def overPullbackArrowIso {S T : Scheme.{u}} (g : T ⟶ S) 
     _ = ((Over.pullback g).map f₀).left ≫ eT.hom.left := by rw [← Over.w eT.hom]; simp
 
 variable (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### The factorization through a henselian point -/
 
@@ -466,36 +468,36 @@ stage, and the factorization is the base change along `f` of the corresponding f
 private theorem exists_swap_factorization [IsAlgClosed k] [IsAlgClosed k']
     (i : (Finset k')ᵒᵖ) :
     ∃ (T : HenselianPoint k k')
-      (l : pullback (Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ⟶
-        pullback (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f)
-      (h : pullback (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f ⟶
+      (l : pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ⟶
+        pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f)
+      (h : pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f ⟶
         (bcDiagram k k' f).obj i),
       l ≫ h = (bcCone k k' f).π.app i ∧
-        l ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f
-            = pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ≫
-              Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')) ∧
-          l ≫ pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f
-            = pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k k'))) f := by
+        l ≫ pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f
+            = pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ≫
+              AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')) ∧
+          l ≫ pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier))) f
+            = pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) f := by
   obtain ⟨T, β, hβk, hβ⟩ := HenselianPoint.exists_factorization_of_finset k k' i.unop
-  let B : Over (Spec (.of k)) := Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))
+  let B : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))
   let βO : B ⟶ (specOverDiagram k k').obj i :=
-    Over.homMk (Spec.map (CommRingCat.ofHom β)) (by
-      change Spec.map (CommRingCat.ofHom β) ≫
-        Spec.map (CommRingCat.ofHom
+    Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom β)) (by
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap k (Algebra.adjoin k (i.unop : Set k')))) = B.hom
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hβk]
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hβk]
       rfl)
   let γO : (specOverCone k k').pt ⟶ B :=
-    Over.homMk (Spec.map (CommRingCat.ofHom (algebraMap T.carrier k'))) (by
-      change Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)) =
-          Spec.map (CommRingCat.ofHom (algebraMap k k'))
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq])
+    Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.carrier k'))) (by
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)) =
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq])
   have hγβ : γO ≫ βO = (specOverCone k k').π.app i := by
     apply Over.OverMorphism.ext
-    change Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')) ≫
-      Spec.map (CommRingCat.ofHom β) = (specCone k k').π.app i
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hβ]
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T.carrier k')) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom β) = (specCone k k').π.app i
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hβ]
     rfl
   refine ⟨T, ((Over.pullback f).map γO).left, ((Over.pullback f).map βO).left, ?_,
     pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -511,7 +513,7 @@ end Model
 section Descent
 
 variable {k k' : Type u} [Field k] [Field k'] [Algebra k k'] [IsAlgClosed k] [IsAlgClosed k']
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The spreading-out hypothesis of Tag 0A49, for an extension of algebraically closed
 fields.** Every scheme finite étale over `X_{k'}` is the base change of a scheme finite étale over
@@ -523,21 +525,21 @@ one of some `X_{k[s]}` by `AlgebraicGeometry.exists_finiteEtale_model`, and the 
 `X_{k'} ⟶ X_{k[s]}` factors through `X_R` for the henselization `R` of `k[s]` at a `k`-point by
 `AlgebraicGeometry.exists_swap_factorization`; pulling the descended cover back to `X_R` gives the
 required cover. -/
-theorem finiteEtaleDescendsToHenselianPoint_of_isAlgClosed [IsProper f] :
+theorem finiteEtaleDescendsToHenselianPoint_of_isAlgClosed [AlgebraicGeometry.IsProper f] :
     FiniteEtaleDescendsToHenselianPoint k k' f := by
   intro Q
-  let σ := pullbackSymmetry f (Spec.map (CommRingCat.ofHom (algebraMap k k')))
+  let σ := pullbackSymmetry f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))
   let Q' : FiniteEtaleOver (bcCone k k' f).pt := (finiteEtaleBaseChange σ.inv).obj Q
   let : ∀ i, CompactSpace ((bcDiagram k k' f).obj i) := fun i =>
     (bcDiagram_compactSpace_and_quasiSeparatedSpace k k' f i).1
   let : ∀ i, QuasiSeparatedSpace ((bcDiagram k k' f).obj i) := fun i =>
     (bcDiagram_compactSpace_and_quasiSeparatedSpace k k' f i).2
-  let : ∀ {i j : (Finset k')ᵒᵖ} (e : i ⟶ j), IsAffineHom ((bcDiagram k k' f).map e) := fun e =>
+  let : ∀ {i j : (Finset k')ᵒᵖ} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom ((bcDiagram k k' f).map e) := fun e =>
     bcDiagram_isAffineHom k k' f e
   obtain ⟨i, V, ⟨e⟩⟩ := AlgebraicGeometry.exists_finiteEtale_model (bcDiagram k k' f)
     (bcCone k k' f) (isLimitBcCone k k' f) Q'
   obtain ⟨T, l, h, hfac, hlfst, hlsnd⟩ := exists_swap_factorization k k' f i
-  let τ := pullbackSymmetry f (Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))
+  let τ := pullbackSymmetry f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k T.carrier)))
   have hτ : T.baseChangeMap f ≫ τ.hom = σ.hom ≫ l := by
     apply pullback.hom_ext
     · rw [Category.assoc, Category.assoc, hlfst, pullbackSymmetry_hom_comp_fst,
@@ -568,11 +570,11 @@ spreading-out hypothesis discharged by
 `isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_isAlgClosed`, which supplies the
 argument by `properHenselianFiniteEtaleEquivalence`. -/
 theorem isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_properHenselian_of_isAlgClosed
-    [IsProper f] (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u}) :
+    [AlgebraicGeometry.IsProper f] (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u}) :
     (finiteEtaleBaseChange (pullback.fst f
-      (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence :=
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_properHenselian f h0A48 fun P =>
-    have : IsProper (P.hom ≫ f) := isProper_comp_of_finiteEtaleOver f P
+    have : AlgebraicGeometry.IsProper (P.hom ≫ f) := isProper_comp_of_finiteEtaleOver f P
     finiteEtaleDescendsToHenselianPoint_of_isAlgClosed (P.hom ≫ f)
 
 end Descent
@@ -580,3 +582,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -74,60 +74,62 @@ construction below never splits the family up.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Schemes of finite presentation over `T`, as the full subcategory of `Over T` on the
 morphisms of finite presentation. -/
-abbrev FinitePresentationOver (T : Scheme.{u}) :=
+abbrev FinitePresentationOver (T : AlgebraicGeometry.Scheme.{u}) :=
   (show ObjectProperty (Over T) from fun X ↦ FinitePresentation X.hom).FullSubcategory
 
 /-- Base change of schemes of finite presentation along `g : T ⟶ S`. -/
-noncomputable def finitePresentationBaseChange {S T : Scheme.{u}} (g : T ⟶ S) :
+noncomputable def finitePresentationBaseChange {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     FinitePresentationOver S ⥤ FinitePresentationOver T :=
   (show ObjectProperty (Over T) from fun X ↦ FinitePresentation X.hom).lift
     ((show ObjectProperty (Over S) from fun X ↦ FinitePresentation X.hom).ι ⋙
       Over.pullback g) (fun X ↦ by
-      let _ : LocallyOfFinitePresentation X.obj.hom := X.property.1
-      let _ : QuasiCompact X.obj.hom := X.property.2.1
-      let _ : QuasiSeparated X.obj.hom := X.property.2.2
+      let _ : AlgebraicGeometry.LocallyOfFinitePresentation X.obj.hom := X.property.1
+      let _ : AlgebraicGeometry.QuasiCompact X.obj.hom := X.property.2.1
+      let _ : AlgebraicGeometry.QuasiSeparated X.obj.hom := X.property.2.2
       change FinitePresentation (pullback.snd X.obj.hom g)
       refine ⟨inferInstance, inferInstance, inferInstance⟩)
 
 /-- Base change of schemes of finite presentation along a commutative square
 `q ≫ u = v ≫ p` is associative: restricting along `u` and then along `q` agrees with
 restricting along `p` and then along `v`. -/
-noncomputable def finitePresentationPullbackSquareIso {S U L V : Scheme.{u}} {u : U ⟶ S}
+noncomputable def finitePresentationPullbackSquareIso {S U L V : AlgebraicGeometry.Scheme.{u}} {u : U ⟶ S}
     {p : L ⟶ S} {v : V ⟶ L} {q : V ⟶ U} (w : q ≫ u = v ≫ p) :
     finitePresentationBaseChange u ⋙ finitePresentationBaseChange q ≅
       finitePresentationBaseChange p ⋙ finitePresentationBaseChange v :=
   NatIso.ofComponents
-    (fun X ↦ ObjectProperty.isoMk _ (Over.pullbackSquareObjIso w X.obj))
+    (fun X ↦ ObjectProperty.isoMk _ (CategoryTheory.Over.pullbackSquareObjIso w X.obj))
     (fun {X Y} f ↦ ObjectProperty.hom_ext _
-      ((Over.pullbackSquareIso w).hom.naturality (X := X.obj) (Y := Y.obj) f.hom))
+      ((CategoryTheory.Over.pullbackSquareIso w).hom.naturality (X := X.obj) (Y := Y.obj) f.hom))
 
 /-- The component of `AlgebraicGeometry.finitePresentationPullbackSquareIso` at `X`, as a
 morphism of `Over V`, is the base-change associativity isomorphism of `X`. -/
 @[simp]
-theorem finitePresentationPullbackSquareIso_hom_app_hom {S U L V : Scheme.{u}} {u : U ⟶ S}
+theorem finitePresentationPullbackSquareIso_hom_app_hom {S U L V : AlgebraicGeometry.Scheme.{u}} {u : U ⟶ S}
     {p : L ⟶ S} {v : V ⟶ L} {q : V ⟶ U} (w : q ≫ u = v ≫ p) (X : FinitePresentationOver S) :
     ((finitePresentationPullbackSquareIso w).hom.app X).hom =
-      (Over.pullbackSquareObjIso w X.obj).hom :=
+      (CategoryTheory.Over.pullbackSquareObjIso w X.obj).hom :=
   rfl
 
 /-- Base change along the identity morphism does nothing, up to natural isomorphism. -/
-noncomputable def finitePresentationBaseChangeIdIso {S : Scheme.{u}} :
+noncomputable def finitePresentationBaseChangeIdIso {S : AlgebraicGeometry.Scheme.{u}} :
     finitePresentationBaseChange (𝟙 S) ≅ 𝟭 (FinitePresentationOver S) :=
   NatIso.ofComponents (fun X ↦ ObjectProperty.isoMk _ (Over.pullbackId.app X.obj))
     (fun {_ _} f ↦ ObjectProperty.hom_ext _ (Over.pullbackId.hom.naturality f.hom))
 
 /-- Base change along the identity, iterated, is still naturally isomorphic to the identity. -/
-noncomputable def finitePresentationBaseChangeCompSelfIdIso (X : Scheme.{u}) :
+noncomputable def finitePresentationBaseChangeCompSelfIdIso (X : AlgebraicGeometry.Scheme.{u}) :
     finitePresentationBaseChange (𝟙 X) ⋙ finitePresentationBaseChange (𝟙 X) ≅
       𝟭 (FinitePresentationOver X) :=
   Functor.isoWhiskerRight finitePresentationBaseChangeIdIso
@@ -137,7 +139,7 @@ noncomputable def finitePresentationBaseChangeCompSelfIdIso (X : Scheme.{u}) :
 /-- Base change of schemes of finite presentation along an isomorphism is an equivalence of
 categories, with quasi-inverse given by base change along the inverse isomorphism. -/
 theorem finitePresentationBaseChange_isEquivalence_of_isIso
-    {S T : Scheme.{u}} (g : T ⟶ S) [IsIso g] :
+    {S T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) [IsIso g] :
     (finitePresentationBaseChange g).IsEquivalence :=
   Functor.IsEquivalence.mk' (finitePresentationBaseChange (CategoryTheory.inv g))
     ((finitePresentationPullbackSquareIso
@@ -148,19 +150,19 @@ theorem finitePresentationBaseChange_isEquivalence_of_isIso
       (finitePresentationBaseChangeCompSelfIdIso T))
 
 /-- The open complement of a finite family of closed points. -/
-def complementOfClosedPoints {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+def complementOfClosedPoints {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
     (hs : ∀ i, s i ∈ closedPoints S) : S.Opens where
   carrier := ⋂ i, ({s i}ᶜ : Set S)
   is_open' := isOpen_iInter_of_finite fun i ↦ (mem_closedPoints_iff.mp (hs i)).isOpen_compl
 
 /-- The punctured local scheme at `s i`: the preimage in `Spec 𝒪_{S, s i}` of the open
 complement of the whole family of points. -/
-noncomputable abbrev puncturedLocalScheme {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
-    (hs : ∀ i, s i ∈ closedPoints S) (i : I) : Scheme.{u} :=
+noncomputable abbrev puncturedLocalScheme {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+    (hs : ∀ i, s i ∈ closedPoints S) (i : I) : AlgebraicGeometry.Scheme.{u} :=
   ((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).toScheme
 
 /-- Restriction from the open complement to every punctured local scheme. -/
-noncomputable def restrictOpenToPuncturedLocals {S : Scheme.{u}} {I : Type u} [Finite I]
+noncomputable def restrictOpenToPuncturedLocals {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I]
     (s : I → S) (hs : ∀ i, s i ∈ closedPoints S) :
     FinitePresentationOver (complementOfClosedPoints s hs).toScheme ⥤
       ((i : I) → FinitePresentationOver (puncturedLocalScheme s hs i)) :=
@@ -168,9 +170,9 @@ noncomputable def restrictOpenToPuncturedLocals {S : Scheme.{u}} {I : Type u} [F
     ((S.fromSpecStalk (s i)) ∣_ (complementOfClosedPoints s hs)))
 
 /-- Restriction from every local scheme to its punctured local scheme. -/
-noncomputable def restrictLocalsToPuncturedLocals {S : Scheme.{u}} {I : Type u} [Finite I]
+noncomputable def restrictLocalsToPuncturedLocals {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I]
     (s : I → S) (hs : ∀ i, s i ∈ closedPoints S) :
-    ((i : I) → FinitePresentationOver (Spec (S.presheaf.stalk (s i)))) ⥤
+    ((i : I) → FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk (s i)))) ⥤
       ((i : I) → FinitePresentationOver (puncturedLocalScheme s hs i)) where
   obj X i := (finitePresentationBaseChange
     (((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).ι)).obj (X i)
@@ -178,36 +180,36 @@ noncomputable def restrictLocalsToPuncturedLocals {S : Scheme.{u}} {I : Type u} 
     (((S.fromSpecStalk (s i)) ⁻¹ᵁ (complementOfClosedPoints s hs)).ι)).map (f i)
 
 /-- Restriction from the ambient scheme to the complement of the family of closed points. -/
-noncomputable def restrictToComplementOfClosedPoints {S : Scheme.{u}} {I : Type u} [Finite I]
+noncomputable def restrictToComplementOfClosedPoints {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I]
     (s : I → S) (hs : ∀ i, s i ∈ closedPoints S) :
     FinitePresentationOver S ⥤
       FinitePresentationOver (complementOfClosedPoints s hs).toScheme :=
   finitePresentationBaseChange (complementOfClosedPoints s hs).ι
 
 /-- Simultaneous restriction from the ambient scheme to the local schemes at the points. -/
-noncomputable def restrictToLocalSchemes {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S) :
+noncomputable def restrictToLocalSchemes {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S) :
     FinitePresentationOver S ⥤
-      ((i : I) → FinitePresentationOver (Spec (S.presheaf.stalk (s i)))) :=
+      ((i : I) → FinitePresentationOver (AlgebraicGeometry.Spec (S.presheaf.stalk (s i)))) :=
   Functor.pi' (fun i ↦ finitePresentationBaseChange (S.fromSpecStalk (s i)))
 
 /-- The canonical comparison between the two restrictions of a scheme of finite presentation
 over `S` to the punctured local schemes: on each factor it is the base-change associativity
 isomorphism of the square `U_i ⟶ S_i ⟶ S = U_i ⟶ U ⟶ S`. -/
-noncomputable def restrictionComparisonIso {S : Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
+noncomputable def restrictionComparisonIso {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I] (s : I → S)
     (hs : ∀ i, s i ∈ closedPoints S) :
     restrictToComplementOfClosedPoints s hs ⋙ restrictOpenToPuncturedLocals s hs ≅
       restrictToLocalSchemes s ⋙ restrictLocalsToPuncturedLocals s hs :=
   NatIso.pi' fun i ↦ finitePresentationPullbackSquareIso
-    (morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
+    (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
 
 /-- The component of `AlgebraicGeometry.restrictionComparisonIso` at `X` and `i`, as a morphism
 of `Over U_i`, is the base-change associativity isomorphism of `X` for the square at `s i`. -/
 @[simp]
-theorem restrictionComparisonIso_hom_app_apply_hom {S : Scheme.{u}} {I : Type u} [Finite I]
+theorem restrictionComparisonIso_hom_app_apply_hom {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I]
     (s : I → S) (hs : ∀ i, s i ∈ closedPoints S) (X : FinitePresentationOver S) (i : I) :
     ((restrictionComparisonIso s hs).hom.app X i).hom =
-      (Over.pullbackSquareObjIso
-        (morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
+      (CategoryTheory.Over.pullbackSquareObjIso
+        (AlgebraicGeometry.morphismRestrict_ι (S.fromSpecStalk (s i)) (complementOfClosedPoints s hs))
         X.obj).hom :=
   rfl
 
@@ -216,7 +218,7 @@ isomorphism identifying the two ways of restricting a scheme of finite presentat
 to every punctured local scheme, together with the equation saying that it commutes with the
 projections down to the scheme being restricted. -/
 @[stacks 0E8Q "canonical comparison"]
-noncomputable def canonicalRestrictionComparison {S : Scheme.{u}} {I : Type u} [Finite I]
+noncomputable def canonicalRestrictionComparison {S : AlgebraicGeometry.Scheme.{u}} {I : Type u} [Finite I]
     (s : I → S) (hs : ∀ i, s i ∈ closedPoints S) :
     { e : restrictToComplementOfClosedPoints s hs ⋙ restrictOpenToPuncturedLocals s hs ≅
         restrictToLocalSchemes s ⋙ restrictLocalsToPuncturedLocals s hs //
@@ -232,8 +234,9 @@ noncomputable def canonicalRestrictionComparison {S : Scheme.{u}} {I : Type u} [
           pullback.fst X.obj.hom (complementOfClosedPoints s hs).ι } :=
   ⟨restrictionComparisonIso s hs, fun X i ↦ by
     simp only [restrictionComparisonIso_hom_app_apply_hom]
-    exact Over.pullbackSquareObjIso_hom_left_fst _ _⟩
+    exact CategoryTheory.Over.pullbackSquareObjIso_hom_left_fst _ _⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

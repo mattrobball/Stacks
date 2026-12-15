@@ -58,7 +58,7 @@ different statement: it is about Section 0FKU's pairing on `RΓ`, not about Tag 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -85,7 +85,7 @@ by `relativeCupProduct_braiding` for each of the source and the target are suppl
 essential smallness of the open-cover site, so the commutativity square of Stacks 0FP5 commutes
 for every morphism of ringed spaces with no instance hypothesis carried by the caller. -/
 theorem relativeCupProduct_braiding_ofArbitrary (X Y : RingedSpace.{u, u}) (f : X ⟶ Y)
-    (K L : DerivedCategory (Mod X.sheaf)) :
+    (K L : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod X.sheaf)) :
     type_of% (relativeCupProduct_braiding f K L) :=
   relativeCupProduct_braiding f K L
 
@@ -104,7 +104,7 @@ abbrev witnessRingedSpace : RingedSpace.{u, u} :=
   Stacks.Cohomology.InvertibleDerived.TwoFactorWitness.witnessSpace
 
 /-- `𝒪_W` as a module over itself. -/
-abbrev structureModuleWitness : Mod witnessRingedSpace.{u}.sheaf :=
+abbrev structureModuleWitness : SheafOfModules.DerivedMonoidal.Mod witnessRingedSpace.{u}.sheaf :=
   SheafOfModules.unit
     (Stacks.SheafOfModules.Tensor.ringSheaf witnessRingedSpace.{u}.sheaf)
 
@@ -119,8 +119,8 @@ theorem not_isZero_structureModuleWitness : ¬ IsZero structureModuleWitness.{u}
     (Stacks.subsingleton_of_isZero h (Opposite.op (⊤ : Opens _)))
 
 /-- `𝒪_W` placed in degree zero, as an object of `D(𝒪_W)`. -/
-abbrev derivedStructureModuleWitness : DerivedCategory (Mod witnessRingedSpace.{u}.sheaf) :=
-  (DerivedCategory.singleFunctor (Mod witnessRingedSpace.{u}.sheaf) 0).obj
+abbrev derivedStructureModuleWitness : DerivedCategory (SheafOfModules.DerivedMonoidal.Mod witnessRingedSpace.{u}.sheaf) :=
+  (DerivedCategory.singleFunctor (SheafOfModules.DerivedMonoidal.Mod witnessRingedSpace.{u}.sheaf) 0).obj
     structureModuleWitness.{u}
 
 /-- **The object of `D(𝒪_W)` the witness below uses is not a zero object.**  So the instance of

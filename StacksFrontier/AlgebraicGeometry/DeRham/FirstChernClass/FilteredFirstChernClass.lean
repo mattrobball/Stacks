@@ -169,12 +169,12 @@ nothing below depends on the choice.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits ComplexShape _root_.Stacks.CategoryTheory.ComplexShape Opposite TopologicalSpace
 open Stacks.Cohomology.Leray (AbelianSheaf sectionsFunctor)
 
 universe u
@@ -191,7 +191,7 @@ section Shift
 variable (Y : TopCat.{u}) (F : AbelianSheaf Y)
 
 /-- An abelian sheaf placed in cohomological degree one, `F[-1]`, as a bounded-below complex. -/
-def singleOneComplexPlus : CochainComplex.Plus (AbelianSheaf Y) :=
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.singleOneComplexPlus : CochainComplex.Plus (AbelianSheaf Y) :=
   ⟨(CochainComplex.singleFunctor _ 1).obj F, 1, inferInstance⟩
 
 /-- **The first cohomology of an abelian sheaf is the degree-two hypercohomology of that sheaf
@@ -202,13 +202,13 @@ Both sides are read off the same injective resolution: the left-hand side is Mat
 `Stacks.DerivedIndexing.rightDerivedIso` identifies with the derived-category one, and the
 remaining degree shift is `DerivedCategory.Plus.singleFunctorCompHomologyFunctorShiftIso` for
 the shift-commuting functor `RΓ(X, -)`. -/
-def sheafCohomologyOneIsoShiftedCohomologyTwo :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo :
     ((sectionsFunctor Y ⊤).rightDerived 1).obj F ≅
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).obj
         ((sectionsFunctor Y ⊤).rightDerivedFunctorPlus.obj
-          (DerivedCategory.Plus.Q.obj (singleOneComplexPlus Y F))) :=
+          (DerivedCategory.Plus.Q.obj (Stacks.AlgebraicGeometry.SheafOfModules.singleOneComplexPlus Y F))) :=
   (Stacks.DerivedIndexing.rightDerivedIso (sectionsFunctor Y ⊤) 1).app F ≪≫
-    ((DerivedCategory.Plus.singleFunctorCompHomologyFunctorShiftIso
+    ((Stacks.DerivedCategory.Plus.singleFunctorCompHomologyFunctorShiftIso
       (sectionsFunctor Y ⊤).rightDerivedFunctorPlus 1 1).app F).symm
 
 end Shift
@@ -221,104 +221,104 @@ variable (Y : TopCat.{u})
 `AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo` assembled from the
 two natural isomorphisms it is the composite of, before evaluating at a sheaf; its only purpose
 is to make the naturality of that identification available. -/
-def sheafCohomologyOneNatIsoShiftedCohomologyTwo :
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneNatIsoShiftedCohomologyTwo :
     (sectionsFunctor Y ⊤).rightDerived 1 ≅
       DerivedCategory.Plus.singleFunctor (AbelianSheaf Y) 1 ⋙
         (sectionsFunctor Y ⊤).rightDerivedFunctorPlus ⋙
           DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2 :=
   Stacks.DerivedIndexing.rightDerivedIso (sectionsFunctor Y ⊤) 1 ≪≫
-    (DerivedCategory.Plus.singleFunctorCompHomologyFunctorShiftIso
+    (Stacks.DerivedCategory.Plus.singleFunctorCompHomologyFunctorShiftIso
       (sectionsFunctor Y ⊤).rightDerivedFunctorPlus 1 1).symm
 
 variable {Y}
 
 /-- The functorial identification evaluates to the one used to define the first Chern
 classes. -/
-theorem sheafCohomologyOneNatIsoShiftedCohomologyTwo_app (F : AbelianSheaf Y) :
-    (sheafCohomologyOneNatIsoShiftedCohomologyTwo Y).app F =
-      sheafCohomologyOneIsoShiftedCohomologyTwo Y F := rfl
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneNatIsoShiftedCohomologyTwo_app (F : AbelianSheaf Y) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneNatIsoShiftedCohomologyTwo Y).app F =
+      Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo Y F := rfl
 
 /-- **The identification `H¹(X, F) ≅ H²(X, F[-1])` is natural in the abelian sheaf `F`.** Both
 of its two halves are components of natural isomorphisms, so this is their naturality. -/
-theorem sheafCohomologyOneIsoShiftedCohomologyTwo_hom_naturality
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo_hom_naturality
     {F₁ F₂ : AbelianSheaf Y} (f : F₁ ⟶ F₂) :
     ((sectionsFunctor Y ⊤).rightDerived 1).map f ≫
-        (sheafCohomologyOneIsoShiftedCohomologyTwo Y F₂).hom =
-      (sheafCohomologyOneIsoShiftedCohomologyTwo Y F₁).hom ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo Y F₂).hom =
+      (Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo Y F₁).hom ≫
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).map
           ((sectionsFunctor Y ⊤).rightDerivedFunctorPlus.map
             ((DerivedCategory.Plus.singleFunctor (AbelianSheaf Y) 1).map f)) :=
-  (sheafCohomologyOneNatIsoShiftedCohomologyTwo Y).hom.naturality f
+  (Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneNatIsoShiftedCohomologyTwo Y).hom.naturality f
 
 end ShiftNaturality
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-! ### The logarithmic differential as a morphism of complexes -/
 
 /-- The sheaf of units of a ringed space, written additively and read in the spelling
 `Stacks.Cohomology.Leray.AbelianSheaf` of the category of sheaves of abelian groups in which the
 de Rham complex of abelian sheaves lives. -/
-abbrev unitsAbelianSheaf (X : RingedSpace.{u, u}) : AbelianSheaf X.carrier :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.unitsAbelianSheaf (X : RingedSpace.{u, u}) : AbelianSheaf X.carrier :=
   Stacks.Cohomology.Generators.unitsSheaf X
 
 /-- `𝒪_X^*[-1]`: the sheaf of units placed in cohomological degree one. -/
-abbrev unitsComplex (X : RingedSpace.{u, u}) : CochainComplex (AbelianSheaf X.carrier) ℤ :=
-  (CochainComplex.singleFunctor _ 1).obj (unitsAbelianSheaf X)
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.unitsComplex (X : RingedSpace.{u, u}) : CochainComplex (AbelianSheaf X.carrier) ℤ :=
+  (CochainComplex.singleFunctor _ 1).obj (Stacks.AlgebraicGeometry.SheafOfModules.unitsAbelianSheaf X)
 
 /-- `𝒪_X^*[-1]` as a bounded-below complex: it is concentrated in degree one. -/
-abbrev unitsComplexPlus (X : RingedSpace.{u, u}) : CochainComplex.Plus (AbelianSheaf X.carrier) :=
-  singleOneComplexPlus X.carrier (unitsAbelianSheaf X)
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.unitsComplexPlus (X : RingedSpace.{u, u}) : CochainComplex.Plus (AbelianSheaf X.carrier) :=
+  Stacks.AlgebraicGeometry.SheafOfModules.singleOneComplexPlus X.carrier (Stacks.AlgebraicGeometry.SheafOfModules.unitsAbelianSheaf X)
 
 /-- The degree-one term of the de Rham complex of abelian sheaves extended by zero to negative
 degrees is `Ω¹`, the degree-one term of the complex it is extended from. -/
-abbrev deRhamAbelianIntXIsoOne :
-    (deRhamAbelianComplexInt B D).X 1 ≅ (deRhamAbelianComplex B D).X 1 :=
-  (deRhamAbelianComplex B D).extendXIso embeddingUpNat (i := 1) (i' := 1) rfl
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianIntXIsoOne :
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D).X 1 ≅ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X 1 :=
+  (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).extendXIso embeddingUpNat (i := 1) (i' := 1) rfl
 
 /-- **Logarithmic differentiation as a morphism of sheaves of abelian groups**
 `𝒪_X^* ⟶ Ω¹_{𝒪_X/A}`, read in the category of abelian sheaves the de Rham complex of abelian
 sheaves lives in. -/
-abbrev logarithmicDifferentialAbelianSheafHom :
-    unitsAbelianSheaf X ⟶ (deRhamAbelianComplex B D).X 1 :=
-  logarithmicDifferentialSheafHom B
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom :
+    Stacks.AlgebraicGeometry.SheafOfModules.unitsAbelianSheaf X ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X 1 :=
+  Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSheafHom B
 
 /-- **The logarithmic differential of a unit is a closed form**, read as an identity of
 morphisms of sheaves of abelian groups: `d log` composed with the de Rham differential out of
 degree one vanishes. On local sections this is
 `AlgebraicGeometry.SheafOfModules.d_logarithmicDifferential`. -/
-theorem d_logarithmicDifferentialAbelian :
-    logarithmicDifferentialAbelianSheafHom B D ≫ (deRhamAbelianComplex B D).d 1 2 = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.d_logarithmicDifferentialAbelian :
+    Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom B D ≫ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).d 1 2 = 0 := by
   ext U g
-  exact d_logarithmicDifferential B D U (Additive.toMul g)
+  exact Stacks.AlgebraicGeometry.SheafOfModules.d_logarithmicDifferential B D U (Additive.toMul g)
 
 /-- Logarithmic differentiation into the degree-one term of the de Rham complex of abelian
 sheaves extended by zero to negative degrees. -/
-abbrev logarithmicDifferentialAbelian :
-    unitsAbelianSheaf X ⟶ (deRhamAbelianComplexInt B D).X 1 :=
-  logarithmicDifferentialAbelianSheafHom B D ≫ (deRhamAbelianIntXIsoOne B D).inv
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian :
+    Stacks.AlgebraicGeometry.SheafOfModules.unitsAbelianSheaf X ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D).X 1 :=
+  Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom B D ≫ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianIntXIsoOne B D).inv
 
 /-- Closedness of the logarithmic differential, read in the extended complex. -/
-theorem logarithmicDifferentialAbelian_comp_d :
-    logarithmicDifferentialAbelian B D ≫ (deRhamAbelianComplexInt B D).d 1 2 = 0 := by
-  rw [logarithmicDifferentialAbelian, (deRhamAbelianComplex B D).extend_d_eq embeddingUpNat
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian_comp_d :
+    Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian B D ≫ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D).d 1 2 = 0 := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian, (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).extend_d_eq embeddingUpNat
       (i := 1) (j := 2) (i' := 1) (j' := 2) rfl rfl, Category.assoc,
-    ← Category.assoc (deRhamAbelianIntXIsoOne B D).inv, Iso.inv_hom_id, Category.id_comp,
-    ← Category.assoc, d_logarithmicDifferentialAbelian, Limits.zero_comp]
+    ← Category.assoc (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianIntXIsoOne B D).inv, Iso.inv_hom_id, Category.id_comp,
+    ← Category.assoc, Stacks.AlgebraicGeometry.SheafOfModules.d_logarithmicDifferentialAbelian, Limits.zero_comp]
 
 /-- **Stacks Project, Tag 0FLE.** **Logarithmic differentiation as a morphism of complexes of
 abelian sheaves** `𝒪_X^*[-1] ⟶ Ω^•_{𝒪_X/A}`. There is a single condition to check, that
 `d log u` is closed, and it is
 `AlgebraicGeometry.SheafOfModules.d_logarithmicDifferentialAbelian`. -/
 @[stacks 0FLE "d log as a map of complexes"]
-def logarithmicDifferentialComplexMap : unitsComplex X ⟶ deRhamAbelianComplexInt B D :=
-  HomologicalComplex.mkHomFromSingle (logarithmicDifferentialAbelian B D) fun k hk ↦ by
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMap : Stacks.AlgebraicGeometry.SheafOfModules.unitsComplex X ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D :=
+  HomologicalComplex.mkHomFromSingle (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian B D) fun k hk ↦ by
     have hk' : (1 : ℤ) + 1 = k := hk
     obtain rfl : k = 2 := by omega
-    exact logarithmicDifferentialAbelian_comp_d B D
+    exact Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian_comp_d B D
 
 /-- **Stacks Project, Tag 0FME.** **Logarithmic differentiation as a morphism of complexes into
 the first step of the Hodge filtration**, `d log : 𝒪_X^*[-1] ⟶ σ^{≥1}Ω^•_{𝒪_X/A}`.
@@ -327,10 +327,10 @@ The source is concentrated in degree one, hence strictly supported in degrees `�
 morphism `AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMap` into the de Rham
 complex factors uniquely through the brutal truncation. -/
 @[stacks 0FME "d log as a map to the first step of the Hodge filtration"]
-def filteredLogarithmicDifferentialComplexMap :
-    unitsComplex X ⟶ (deRhamAbelianComplexInt B D).stupidTrunc (embeddingUpIntGE 1) :=
-  StacksDraft.StupidTruncation.liftStupidTrunc (deRhamAbelianComplexInt B D)
-    (embeddingUpIntGE 1) (logarithmicDifferentialComplexMap B D)
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap :
+    Stacks.AlgebraicGeometry.SheafOfModules.unitsComplex X ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D).stupidTrunc (embeddingUpIntGE 1) :=
+  Stacks.StacksDraft.StupidTruncation.liftStupidTrunc (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D)
+    (embeddingUpIntGE 1) (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMap B D)
 
 /-- The factorization of `d log` through the brutal truncation is one: composing it with the
 inclusion of the truncation returns the unfiltered logarithmic differential. -/
@@ -340,30 +340,30 @@ what pins `filteredLogarithmicDifferentialComplexMap` down to the source's map r
 some morphism into the truncation. The covering set here is the a = 1 case, clauses A-E; \
 the a ≥ 2 clauses F-I are proved for every a in \
 `StacksFrontier.AlgebraicGeometry.DeRham.FirstChernClass.CanonicalChernCupProduct`"]
-theorem filteredLogarithmicDifferentialComplexMap_ι :
-    filteredLogarithmicDifferentialComplexMap B D ≫
-        HomologicalComplex.ιStupidTrunc (deRhamAbelianComplexInt B D)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap_ι :
+    Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap B D ≫
+        HomologicalComplex.ιStupidTrunc (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D)
           (embeddingUpIntGE 1) =
-      logarithmicDifferentialComplexMap B D :=
-  StacksDraft.StupidTruncation.liftStupidTrunc_ι _ _ _
+      Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMap B D :=
+  Stacks.StacksDraft.StupidTruncation.liftStupidTrunc_ι _ _ _
 
 /-- `d log : 𝒪_X^*[-1] ⟶ σ^{≥1}Ω^•_{𝒪_X/A}` as a morphism of bounded-below complexes. -/
-abbrev filteredLogarithmicDifferentialComplexMapPlus :
-    unitsComplexPlus X ⟶ deRhamAbelianTruncationPlus B D 1 :=
-  ⟨filteredLogarithmicDifferentialComplexMap B D⟩
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus :
+    Stacks.AlgebraicGeometry.SheafOfModules.unitsComplexPlus X ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianTruncationPlus B D 1 :=
+  ⟨Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap B D⟩
 
 /-- `d log : 𝒪_X^*[-1] ⟶ Ω^•_{𝒪_X/A}` as a morphism of bounded-below complexes. -/
-abbrev logarithmicDifferentialComplexMapPlus :
-    unitsComplexPlus X ⟶ deRhamAbelianComplexPlus B D :=
-  ⟨logarithmicDifferentialComplexMap B D⟩
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMapPlus :
+    Stacks.AlgebraicGeometry.SheafOfModules.unitsComplexPlus X ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus B D :=
+  ⟨Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMap B D⟩
 
 /-- The factorization of `d log` through the brutal truncation is one, read on bounded-below
 complexes: morphisms of bounded-below complexes are morphisms of the underlying complexes, so
 this is `AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap_ι`. -/
-theorem filteredLogarithmicDifferentialComplexMapPlus_ι :
-    filteredLogarithmicDifferentialComplexMapPlus B D ≫ ιDeRhamAbelianTruncationPlus B D 1 =
-      logarithmicDifferentialComplexMapPlus B D :=
-  CochainComplex.Plus.ι _ |>.map_injective (filteredLogarithmicDifferentialComplexMap_ι B D)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus_ι :
+    Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus B D ≫ Stacks.AlgebraicGeometry.SheafOfModules.ιDeRhamAbelianTruncationPlus B D 1 =
+      Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMapPlus B D :=
+  CochainComplex.Plus.ι _ |>.map_injective (Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap_ι B D)
 
 /-! ### Hypercohomology of the filtered de Rham complex -/
 
@@ -371,43 +371,43 @@ theorem filteredLogarithmicDifferentialComplexMapPlus_ι :
 Rham complex** of abelian sheaves. The `p`-th step
 `AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian` of the Hodge filtration is the image
 of this group in `H^n_{dR}`. -/
-abbrev truncatedDeRhamCohomologyAbelian (p n : ℤ) : AddCommGrpCat.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian (p n : ℤ) : AddCommGrpCat.{u} :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).obj
     ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.obj
-      (DerivedCategory.Plus.Q.obj (deRhamAbelianTruncationPlus B D p)))
+      (DerivedCategory.Plus.Q.obj (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianTruncationPlus B D p)))
 
 /-- The map `H^n(X, σ^{≥p}Ω^•) ⟶ H^n_{dR}` induced by the inclusion of the brutal truncation.
 The Hodge filtration is its image. -/
-abbrev truncatedDeRhamCohomologyAbelianMap (p n : ℤ) :
-    truncatedDeRhamCohomologyAbelian B D p n ⟶ deRhamCohomologyAbelian B D n :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap (p n : ℤ) :
+    Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D p n ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D n :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).map
     ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
-      (DerivedCategory.Plus.Q.map (ιDeRhamAbelianTruncationPlus B D p)))
+      (DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.ιDeRhamAbelianTruncationPlus B D p)))
 
 /-- The degree-two hypercohomology `H²(X, 𝒪_X^*[-1])` of the sheaf of units placed in degree
 one. -/
-abbrev shiftedUnitsCohomologyTwo (X : RingedSpace.{u, u}) : AddCommGrpCat.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.shiftedUnitsCohomologyTwo (X : RingedSpace.{u, u}) : AddCommGrpCat.{u} :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).obj
     ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.obj
-      (DerivedCategory.Plus.Q.obj (unitsComplexPlus X)))
+      (DerivedCategory.Plus.Q.obj (Stacks.AlgebraicGeometry.SheafOfModules.unitsComplexPlus X)))
 
 /-- The map `H²(X, 𝒪_X^*[-1]) ⟶ H²(X, σ^{≥1}Ω^•_{𝒪_X/A})` induced by `d log`. -/
-abbrev filteredLogarithmicDifferentialCohomologyMap :
-    shiftedUnitsCohomologyTwo X ⟶ truncatedDeRhamCohomologyAbelian B D 1 2 :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialCohomologyMap :
+    Stacks.AlgebraicGeometry.SheafOfModules.shiftedUnitsCohomologyTwo X ⟶ Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D 1 2 :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).map
     ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
-      (DerivedCategory.Plus.Q.map (filteredLogarithmicDifferentialComplexMapPlus B D)))
+      (DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus B D)))
 
 /-- The map `H²(X, 𝒪_X^*[-1]) ⟶ H²_{dR}` induced by `d log`. -/
-abbrev logarithmicDifferentialCohomologyMap :
-    shiftedUnitsCohomologyTwo X ⟶ deRhamCohomologyAbelian B D 2 :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialCohomologyMap :
+    Stacks.AlgebraicGeometry.SheafOfModules.shiftedUnitsCohomologyTwo X ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D 2 :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).map
     ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
-      (DerivedCategory.Plus.Q.map (logarithmicDifferentialComplexMapPlus B D)))
+      (DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMapPlus B D)))
 
 /-- Degree-`n` hypercohomology maps induced by composable morphisms of bounded-below complexes
 compose. -/
-private theorem map_comp_hypercohomology {Y : TopCat.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.map_comp_hypercohomology {Y : TopCat.{u}}
     {P Q R : CochainComplex.Plus (AbelianSheaf Y)} (f : P ⟶ Q) (g : Q ⟶ R) (n : ℤ) :
     (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).map
         ((sectionsFunctor Y ⊤).rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map f)) ≫
@@ -420,25 +420,25 @@ private theorem map_comp_hypercohomology {Y : TopCat.{u}}
 
 /-- On degree-two hypercohomology, `d log` into the de Rham complex is `d log` into its first
 filtered step followed by the inclusion of that step. -/
-theorem logarithmicDifferentialCohomologyMap_eq :
-    logarithmicDifferentialCohomologyMap B D =
-      filteredLogarithmicDifferentialCohomologyMap B D ≫
-        truncatedDeRhamCohomologyAbelianMap B D 1 2 := by
-  rw [truncatedDeRhamCohomologyAbelianMap, filteredLogarithmicDifferentialCohomologyMap,
-    map_comp_hypercohomology, filteredLogarithmicDifferentialComplexMapPlus_ι]
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialCohomologyMap_eq :
+    Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialCohomologyMap B D =
+      Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialCohomologyMap B D ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap B D 1 2 := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap, Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialCohomologyMap,
+    Stacks.AlgebraicGeometry.SheafOfModules.map_comp_hypercohomology, Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus_ι]
 
 /-! ### The projection onto the degree-one graded piece -/
 
 /-- **The projection `σ^{≥1}Ω^•_{𝒪_X/A} ⟶ Ω¹_{𝒪_X/A}[-1]`** of the first step of the Hodge
 filtration onto its bottom graded piece: `StacksDraft.StupidTruncation.stupidTruncGEπ` followed
 by the identification of the degree-one term of the extended complex with `Ω¹`. -/
-def degreeOneProjection :
-    (deRhamAbelianComplexInt B D).stupidTrunc (embeddingUpIntGE 1) ⟶
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjection :
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D).stupidTrunc (embeddingUpIntGE 1) ⟶
       (CochainComplex.singleFunctor (AbelianSheaf X.carrier) 1).obj
-        ((deRhamAbelianComplex B D).X 1) :=
-  StacksDraft.StupidTruncation.stupidTruncGEπ (deRhamAbelianComplexInt B D) 1 ≫
+        ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X 1) :=
+  Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D) 1 ≫
     (CochainComplex.singleFunctor (AbelianSheaf X.carrier) 1).map
-      (deRhamAbelianIntXIsoOne B D).hom
+      (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianIntXIsoOne B D).hom
 
 /-- **The projection recovers `d log`**: composing
 `AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap` with the projection
@@ -448,69 +448,69 @@ between the two sheaves placed in cohomological degree one.
 Both sides are morphisms out of a complex concentrated in degree one, so only the degree-one
 component is at issue, and there the factorisation through the truncation and the projection off
 it compose to the identification of `(σ^{≥1}Ω^•)¹` with `Ω¹`. -/
-theorem filteredLogarithmicDifferentialComplexMap_degreeOneProjection :
-    filteredLogarithmicDifferentialComplexMap B D ≫ degreeOneProjection B D =
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap_degreeOneProjection :
+    Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap B D ≫ Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjection B D =
       (CochainComplex.singleFunctor (AbelianSheaf X.carrier) 1).map
-        (logarithmicDifferentialAbelianSheafHom B D) := by
+        (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom B D) := by
   apply HomologicalComplex.to_single_hom_ext
-  have hι : (filteredLogarithmicDifferentialComplexMap B D).f 1 ≫
-      (StacksDraft.StupidTruncation.stupidTruncGEXIso
-        (deRhamAbelianComplexInt B D) 1 1 le_rfl).hom =
-      (logarithmicDifferentialComplexMap B D).f 1 := by
+  have hι : (Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap B D).f 1 ≫
+      (Stacks.StacksDraft.StupidTruncation.stupidTruncGEXIso
+        (Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexInt B D) 1 1 le_rfl).hom =
+      (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMap B D).f 1 := by
     have h := congrArg (fun g => HomologicalComplex.Hom.f g 1)
-      (filteredLogarithmicDifferentialComplexMap_ι B D)
-    simpa [StacksDraft.StupidTruncation.ιStupidTruncGE_f] using h
-  rw [HomologicalComplex.comp_f, degreeOneProjection, HomologicalComplex.comp_f,
-    StacksDraft.StupidTruncation.stupidTruncGEπ_f, ← Category.assoc, ← Category.assoc, hι,
-    logarithmicDifferentialComplexMap, HomologicalComplex.mkHomFromSingle_f,
-    logarithmicDifferentialAbelian]
+      (Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap_ι B D)
+    simpa [Stacks.StacksDraft.StupidTruncation.ιStupidTruncGE_f] using h
+  rw [HomologicalComplex.comp_f, Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjection, HomologicalComplex.comp_f,
+    Stacks.StacksDraft.StupidTruncation.stupidTruncGEπ_f, ← Category.assoc, ← Category.assoc, hι,
+    Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMap, HomologicalComplex.mkHomFromSingle_f,
+    Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelian]
   simp only [CochainComplex.singleFunctor,
     HomologicalComplex.single_map_f_self, Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- `Ω¹_{𝒪_X/A}[-1]`: the sheaf of relative differentials placed in cohomological degree one, as
 a bounded-below complex. -/
-abbrev degreeOneComplexPlus : CochainComplex.Plus (AbelianSheaf X.carrier) :=
-  singleOneComplexPlus X.carrier ((deRhamAbelianComplex B D).X 1)
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.degreeOneComplexPlus : CochainComplex.Plus (AbelianSheaf X.carrier) :=
+  Stacks.AlgebraicGeometry.SheafOfModules.singleOneComplexPlus X.carrier ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X 1)
 
 /-- The projection `σ^{≥1}Ω^• ⟶ Ω¹[-1]` as a morphism of bounded-below complexes. -/
-abbrev degreeOneProjectionPlus :
-    deRhamAbelianTruncationPlus B D 1 ⟶ degreeOneComplexPlus B D :=
-  ⟨degreeOneProjection B D⟩
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjectionPlus :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianTruncationPlus B D 1 ⟶ Stacks.AlgebraicGeometry.SheafOfModules.degreeOneComplexPlus B D :=
+  ⟨Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjection B D⟩
 
 /-- `d log : 𝒪_X^*[-1] ⟶ Ω¹_{𝒪_X/A}[-1]` as a morphism of bounded-below complexes. -/
-abbrev logarithmicDifferentialSingleMapPlus :
-    unitsComplexPlus X ⟶ degreeOneComplexPlus B D :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSingleMapPlus :
+    Stacks.AlgebraicGeometry.SheafOfModules.unitsComplexPlus X ⟶ Stacks.AlgebraicGeometry.SheafOfModules.degreeOneComplexPlus B D :=
   ⟨(CochainComplex.singleFunctor (AbelianSheaf X.carrier) 1).map
-    (logarithmicDifferentialAbelianSheafHom B D)⟩
+    (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom B D)⟩
 
 /-- The projection recovers `d log`, read on bounded-below complexes: morphisms of bounded-below
 complexes are morphisms of the underlying complexes, so this is
 `AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap_degreeOneProjection`.
 -/
-theorem filteredLogarithmicDifferentialComplexMapPlus_degreeOneProjectionPlus :
-    filteredLogarithmicDifferentialComplexMapPlus B D ≫ degreeOneProjectionPlus B D =
-      logarithmicDifferentialSingleMapPlus B D :=
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus_degreeOneProjectionPlus :
+    Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus B D ≫ Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjectionPlus B D =
+      Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSingleMapPlus B D :=
   CochainComplex.Plus.ι _ |>.map_injective
-    (filteredLogarithmicDifferentialComplexMap_degreeOneProjection B D)
+    (Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMap_degreeOneProjection B D)
 
 /-- The degree-two hypercohomology `H²(X, Ω¹_{𝒪_X/A}[-1])` of the sheaf of relative
 differentials placed in degree one. -/
-abbrev degreeOneShiftedCohomologyTwo : AddCommGrpCat.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.degreeOneShiftedCohomologyTwo : AddCommGrpCat.{u} :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).obj
     ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.obj
-      (DerivedCategory.Plus.Q.obj (degreeOneComplexPlus B D)))
+      (DerivedCategory.Plus.Q.obj (Stacks.AlgebraicGeometry.SheafOfModules.degreeOneComplexPlus B D)))
 
 /-- The map `H²(X, σ^{≥1}Ω^•) ⟶ H²(X, Ω¹[-1])` induced by the projection onto the bottom
 graded piece. -/
-abbrev degreeOneProjectionCohomologyMap :
-    truncatedDeRhamCohomologyAbelian B D 1 2 ⟶ degreeOneShiftedCohomologyTwo B D :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjectionCohomologyMap :
+    Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D 1 2 ⟶ Stacks.AlgebraicGeometry.SheafOfModules.degreeOneShiftedCohomologyTwo B D :=
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).map
     ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
-      (DerivedCategory.Plus.Q.map (degreeOneProjectionPlus B D)))
+      (DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjectionPlus B D)))
 
 /-- **The Hodge cohomology group `H¹(X, Ω¹_{𝒪_X/A})`**, in the abelian-sheaf realization. -/
-abbrev hodgeCohomologyOneAbelian : AddCommGrpCat.{u} :=
-  ((sectionsFunctor X.carrier ⊤).rightDerived 1).obj ((deRhamAbelianComplex B D).X 1)
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.hodgeCohomologyOneAbelian : AddCommGrpCat.{u} :=
+  ((sectionsFunctor X.carrier ⊤).rightDerived 1).obj ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X 1)
 
 /-! ### The first Chern classes -/
 
@@ -531,10 +531,10 @@ degree-two hypercohomology of the sheaf of units placed in degree one, as a homo
 abelian groups: Tag 09NU followed by the degree shift
 `AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo`. Both steps are
 isomorphisms. -/
-def picardGroupToShiftedUnitsCohomologyTwo :
-    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (structureSheaf X.sheaf).property →+
-      shiftedUnitsCohomologyTwo X :=
-  ((sheafCohomologyOneIsoShiftedCohomologyTwo X.carrier (unitsAbelianSheaf X)).hom).hom.comp
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.picardGroupToShiftedUnitsCohomologyTwo :
+    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (Stacks.structureSheaf X.sheaf).property →+
+      Stacks.AlgebraicGeometry.SheafOfModules.shiftedUnitsCohomologyTwo X :=
+  ((Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo X.carrier (Stacks.AlgebraicGeometry.SheafOfModules.unitsAbelianSheaf X)).hom).hom.comp
     (Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup X).symm.toAddMonoidHom
 
 /-- **Stacks Project, Tag 0FME.** **The first Chern class in Hodge-filtered de Rham
@@ -543,21 +543,21 @@ cohomology.** Logarithmic differentiation is a morphism of complexes of abelian 
 `γ₁(L) ∈ H²(X, σ^{≥1}Ω^•_{𝒪_X/A})` of an invertible module is the image of its Picard class
 under the composite. -/
 @[stacks 0FME "the filtered first Chern class"]
-def filteredFirstChernClass :
-    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (structureSheaf X.sheaf).property →+
-      truncatedDeRhamCohomologyAbelian B D 1 2 :=
-  (filteredLogarithmicDifferentialCohomologyMap B D).hom.comp
-    (picardGroupToShiftedUnitsCohomologyTwo (X := X))
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClass :
+    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (Stacks.structureSheaf X.sheaf).property →+
+      Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D 1 2 :=
+  (Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialCohomologyMap B D).hom.comp
+    (Stacks.AlgebraicGeometry.SheafOfModules.picardGroupToShiftedUnitsCohomologyTwo (X := X))
 
 /-- **Stacks Project, Tag 0FLE.** **The first Chern class in relative de Rham cohomology**, in
 the abelian-sheaf realization: the image of a Picard class under the map on degree-two
 hypercohomology induced by logarithmic differentiation `𝒪_X^*[-1] ⟶ Ω^•_{𝒪_X/A}`. -/
 @[stacks 0FLE "the de Rham first Chern class"]
-def deRhamFirstChernClassAbelian :
-    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (structureSheaf X.sheaf).property →+
-      deRhamCohomologyAbelian B D 2 :=
-  (logarithmicDifferentialCohomologyMap B D).hom.comp
-    (picardGroupToShiftedUnitsCohomologyTwo (X := X))
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian :
+    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (Stacks.structureSheaf X.sheaf).property →+
+      Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D 2 :=
+  (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialCohomologyMap B D).hom.comp
+    (Stacks.AlgebraicGeometry.SheafOfModules.picardGroupToShiftedUnitsCohomologyTwo (X := X))
 
 /-- **The de Rham first Chern class is the image of the Hodge-filtered one** under the map
 `H²(X, σ^{≥1}Ω^•) ⟶ H²_{dR}` induced by the inclusion of the first filtered step. In
@@ -569,13 +569,13 @@ de Rham first Chern class c₁^dR(L). The a = 1 case; the a ≥ 2 analogue, clau
 `truncatedDeRhamCohomologyAbelianMap_filteredChernProduct` in \
 `StacksFrontier.AlgebraicGeometry.DeRham.FirstChernClass.CanonicalChernCupProduct`, \
 which this is the base case of"]
-theorem deRhamFirstChernClassAbelian_eq
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian_eq
     (c : Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj
-      (structureSheaf X.sheaf).property) :
-    deRhamFirstChernClassAbelian B D c =
-      (truncatedDeRhamCohomologyAbelianMap B D 1 2).hom (filteredFirstChernClass B D c) := by
-  rw [deRhamFirstChernClassAbelian, filteredFirstChernClass, AddMonoidHom.comp_apply,
-    AddMonoidHom.comp_apply, logarithmicDifferentialCohomologyMap_eq]
+      (Stacks.structureSheaf X.sheaf).property) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian B D c =
+      (Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap B D 1 2).hom (Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClass B D c) := by
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian, Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClass, AddMonoidHom.comp_apply,
+    AddMonoidHom.comp_apply, Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialCohomologyMap_eq]
   rfl
 
 /-- **Stacks Project, Tag 0FME.** **`c₁^{dR}(L)` lies in `F¹H²_{dR}(X/S)`**, the first step of
@@ -590,18 +590,18 @@ Hodge filtration. The a = 1 case; the a ≥ 2 analogue, clause H, that the a-fol
 c₁^dR(L₁) ∪ … ∪ c₁^dR(L_a) lies in F^a H^{2a}_dR, is \
 `deRhamChernProduct_mem_hodgeFiltrationAbelian` in \
 `StacksFrontier.AlgebraicGeometry.DeRham.FirstChernClass.CanonicalChernCupProduct`"]
-theorem deRhamFirstChernClassAbelian_mem_hodgeFiltrationAbelian
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian_mem_hodgeFiltrationAbelian
     (c : Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj
-      (structureSheaf X.sheaf).property) :
-    ∃ y : (hodgeFiltrationAbelian B D 1 2 : AddCommGrpCat.{u}),
-      ((hodgeFiltrationAbelian B D 1 2).arrow).hom y =
-        deRhamFirstChernClassAbelian B D c := by
+      (Stacks.structureSheaf X.sheaf).property) :
+    ∃ y : (Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D 1 2 : AddCommGrpCat.{u}),
+      ((Stacks.AlgebraicGeometry.SheafOfModules.hodgeFiltrationAbelian B D 1 2).arrow).hom y =
+        Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian B D c := by
   refine ⟨(factorThruImageSubobject
-    (truncatedDeRhamCohomologyAbelianMap B D 1 2)).hom (filteredFirstChernClass B D c), ?_⟩
-  rw [deRhamFirstChernClassAbelian_eq]
+    (Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap B D 1 2)).hom (Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClass B D c), ?_⟩
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian_eq]
   exact ConcreteCategory.congr_hom
-    (imageSubobject_arrow_comp (truncatedDeRhamCohomologyAbelianMap B D 1 2))
-    (filteredFirstChernClass B D c)
+    (imageSubobject_arrow_comp (Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelianMap B D 1 2))
+    (Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClass B D c)
 
 /-- **Stacks Project, Tag 0FLE.** **The first Chern class in Hodge cohomology**
 `c₁^{Hodge} : Pic(X) ⟶ H¹(X, Ω¹_{𝒪_X/A})`, in the abelian-sheaf realization: the identification
@@ -615,11 +615,11 @@ identification of Tag 09NU, and no comparison between them is proved here. This 
 the one the first step of the Hodge filtration projects onto, in
 `AlgebraicGeometry.SheafOfModules.hodgeFirstChernClassAbelian_eq`. -/
 @[stacks 0FLE "the Hodge first Chern class, for a ringed space over a base ring sheaf"]
-def hodgeFirstChernClassAbelian :
-    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (structureSheaf X.sheaf).property →+
-      hodgeCohomologyOneAbelian B D :=
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.hodgeFirstChernClassAbelian :
+    Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj (Stacks.structureSheaf X.sheaf).property →+
+      Stacks.AlgebraicGeometry.SheafOfModules.hodgeCohomologyOneAbelian B D :=
   (((sectionsFunctor X.carrier ⊤).rightDerived 1).map
-      (logarithmicDifferentialAbelianSheafHom B D)).hom.comp
+      (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom B D)).hom.comp
     (Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup X).symm.toAddMonoidHom
 
 /-- **Stacks Project, Tag 0FME.** **The image of `γ₁(L)` under `σ^{≥1}Ω^• ⟶ Ω¹_{𝒪_X/A}[-1]`
@@ -636,49 +636,49 @@ the Hodge first Chern class c₁^Hodge(L) ∈ H¹(X, Ω¹). The a = 1 case; the 
 I, is `hodgeGradedIso_inv_gradedPieceProjection_filteredChernProduct` in \
 `StacksFrontier.AlgebraicGeometry.DeRham.FirstChernClass.CanonicalChernCupProduct`, \
 which this is the base case of"]
-theorem hodgeFirstChernClassAbelian_eq
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.hodgeFirstChernClassAbelian_eq
     (c : Stacks.SheafOfModules.Picard.PicardGroup X.sheaf.obj
-      (structureSheaf X.sheaf).property) :
-    (degreeOneProjectionCohomologyMap B D).hom (filteredFirstChernClass B D c) =
-      (sheafCohomologyOneIsoShiftedCohomologyTwo X.carrier
-          ((deRhamAbelianComplex B D).X 1)).hom.hom
-        (hodgeFirstChernClassAbelian B D c) := by
-  have hbridge : DerivedCategory.Plus.Q.map (logarithmicDifferentialSingleMapPlus B D) =
+      (Stacks.structureSheaf X.sheaf).property) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjectionCohomologyMap B D).hom (Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClass B D c) =
+      (Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo X.carrier
+          ((Stacks.AlgebraicGeometry.SheafOfModules.deRhamAbelianComplex B D).X 1)).hom.hom
+        (Stacks.AlgebraicGeometry.SheafOfModules.hodgeFirstChernClassAbelian B D c) := by
+  have hbridge : DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSingleMapPlus B D) =
       (DerivedCategory.Plus.singleFunctor (AbelianSheaf X.carrier) 1).map
-        (logarithmicDifferentialAbelianSheafHom B D) := rfl
-  have hcomp : filteredLogarithmicDifferentialCohomologyMap B D ≫
-        degreeOneProjectionCohomologyMap B D =
+        (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom B D) := rfl
+  have hcomp : Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialCohomologyMap B D ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjectionCohomologyMap B D =
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).map
         ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
-          (DerivedCategory.Plus.Q.map (logarithmicDifferentialSingleMapPlus B D))) := by
-    simp only [degreeOneProjectionCohomologyMap, filteredLogarithmicDifferentialCohomologyMap,
-      map_comp_hypercohomology,
-      filteredLogarithmicDifferentialComplexMapPlus_degreeOneProjectionPlus]
+          (DerivedCategory.Plus.Q.map (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialSingleMapPlus B D))) := by
+    simp only [Stacks.AlgebraicGeometry.SheafOfModules.degreeOneProjectionCohomologyMap, Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialCohomologyMap,
+      Stacks.AlgebraicGeometry.SheafOfModules.map_comp_hypercohomology,
+      Stacks.AlgebraicGeometry.SheafOfModules.filteredLogarithmicDifferentialComplexMapPlus_degreeOneProjectionPlus]
   have h₁ := ConcreteCategory.congr_hom hcomp
-    (picardGroupToShiftedUnitsCohomologyTwo (X := X) c)
+    (Stacks.AlgebraicGeometry.SheafOfModules.picardGroupToShiftedUnitsCohomologyTwo (X := X) c)
   have h₂ := ConcreteCategory.congr_hom
-    (sheafCohomologyOneIsoShiftedCohomologyTwo_hom_naturality
-      (logarithmicDifferentialAbelianSheafHom B D))
+    (Stacks.AlgebraicGeometry.SheafOfModules.sheafCohomologyOneIsoShiftedCohomologyTwo_hom_naturality
+      (Stacks.AlgebraicGeometry.SheafOfModules.logarithmicDifferentialAbelianSheafHom B D))
     ((Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup X).symm c)
   simp only [← hbridge] at h₂
   simp only [ConcreteCategory.comp_apply] at h₁ h₂
   exact h₁.trans h₂.symm
 
 /-- The de Rham first Chern class of an invertible module. -/
-abbrev deRhamFirstChernClassAbelianOf (L : _root_.SheafOfModules.{u} (structureSheaf X.sheaf))
-    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property L) :
-    deRhamCohomologyAbelian B D 2 :=
-  deRhamFirstChernClassAbelian B D
-    (Stacks.SheafOfModules.Picard.classOf X.sheaf.obj (structureSheaf X.sheaf).property L hL)
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf (L : _root_.SheafOfModules.{u} (Stacks.structureSheaf X.sheaf))
+    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D 2 :=
+  Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian B D
+    (Stacks.SheafOfModules.Picard.classOf X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L hL)
 
 /-- **Stacks Project, Tag 0FME.** The Hodge-filtered first Chern class of an invertible
 module. -/
 @[stacks 0FME "the filtered first Chern class of an invertible module"]
-abbrev filteredFirstChernClassOf (L : _root_.SheafOfModules.{u} (structureSheaf X.sheaf))
-    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property L) :
-    truncatedDeRhamCohomologyAbelian B D 1 2 :=
-  filteredFirstChernClass B D
-    (Stacks.SheafOfModules.Picard.classOf X.sheaf.obj (structureSheaf X.sheaf).property L hL)
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClassOf (L : _root_.SheafOfModules.{u} (Stacks.structureSheaf X.sheaf))
+    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L) :
+    Stacks.AlgebraicGeometry.SheafOfModules.truncatedDeRhamCohomologyAbelian B D 1 2 :=
+  Stacks.AlgebraicGeometry.SheafOfModules.filteredFirstChernClass B D
+    (Stacks.SheafOfModules.Picard.classOf X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L hL)
 
 end Classes
 

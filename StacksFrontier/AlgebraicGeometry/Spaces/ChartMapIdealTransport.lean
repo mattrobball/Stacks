@@ -54,15 +54,17 @@ scalar tower `AlgebraicGeometry.Space.isScalarTower_chartRing_sections`.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-! ### The structure morphisms of two charts over each other -/
 
@@ -87,7 +89,7 @@ theorem chartRestrict_chartToBaseRingHom {U V : SmallEtale B S hS X.obj} (φ : V
     (chartToBase_comp_map B S hS X φ)
   change ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map φ)).appTop.hom
       ((chartToBase B S hS X U).appTop.hom r) = (chartToBase B S hS X V).appTop.hom r
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h2
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply] using h2
 
 /-! ### Restriction of sections is linear over the functions on the base -/
 
@@ -148,8 +150,8 @@ cartesian-ness of the source enters), those restrictions lie in `J · N(V)`
 `𝒪_X(V)`-submodule (`Stacks.Flattening.smulTopOfTower`). -/
 theorem val_app_mem_smul_top_of_forall_mem_smul_top {M N : Modules.{u, m} B S hS X.obj X.property}
     (hM : IsCartesianOnAffineCharts M) (u : M ⟶ N) {U V : SmallEtale B S hS X.obj}
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (φ : V ⟶ U) (J : Ideal Γ(S, ⊤)) :
     letI : Module Γ(S, ⊤) (N.val.obj (op U) : Type m) :=
       Module.compHom _ (chartToBaseRingHom B S hS X U)
@@ -179,3 +181,4 @@ theorem val_app_mem_smul_top_of_forall_mem_smul_top {M N : Modules.{u, m} B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -32,10 +32,11 @@ The comparison `Lf^*(Q K) ⟶ Q(f^* K)` at a model is written out as the composi
 `Stacks.DerivedPullback.Composition.derivedPullbackComparisonOnComplex f K` by definition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u w₁ w₂
@@ -295,3 +296,4 @@ theorem derivedPullbackModelIso_hom_app_Q_of_kFlat
 end StacksDraft.DerivedModel
 
 end
+end Stacks

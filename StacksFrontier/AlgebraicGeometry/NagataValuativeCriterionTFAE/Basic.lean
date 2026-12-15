@@ -47,24 +47,26 @@ the base* occur.
 
 @[expose] public section
 
+namespace Stacks
 open Stacks.AlgebraicGeometry.NagataValuativeCriterion (HasEssentiallyFiniteTypeValuativeExtension)
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S X Y : Scheme.{u}}
+variable {S X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The local ring of a one-dimensional point of a normal test scheme -/
 
 /-- The local ring at a point of Krull dimension one of a normal scheme locally of finite type
 over a locally Noetherian base is a valuation ring. -/
-theorem valuationRing_stalk_of_ringKrullDim_eq_one {C : Scheme.{u}} (p : C ⟶ S)
-    [LocallyOfFiniteType p] [IsLocallyNoetherian S] [IsNormal C] (c : C)
+theorem valuationRing_stalk_of_ringKrullDim_eq_one {C : AlgebraicGeometry.Scheme.{u}} (p : C ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType p] [AlgebraicGeometry.IsLocallyNoetherian S] [IsNormal C] (c : C)
     (hdim : ringKrullDim (C.presheaf.stalk c) = 1) :
     ValuationRing (C.presheaf.stalk c) :=
-  have : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsLocallyNoetherian C := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   Stacks.AlgebraicGeometry.NagataValuativeCriterion.valuationRing_stalk_of_ringKrullDim_eq_one
     C hdim
 
@@ -73,16 +75,16 @@ theorem valuationRing_stalk_of_ringKrullDim_eq_one {C : Scheme.{u}} (p : C ⟶ S
 /-- **Tag 0GWV, (1) ⟹ (3).** A universally closed morphism over a locally Noetherian base
 satisfies the one-dimensional finite-type extension test. -/
 theorem hasEssentiallyFiniteTypeValuativeExtension_of_universallyClosed (hY : Y ⟶ S) (f : X ⟶ Y)
-    [IsLocallyNoetherian S] [UniversallyClosed f] :
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.UniversallyClosed f] :
     HasEssentiallyFiniteTypeValuativeExtension f hY := by
-  have hex : ValuativeCriterion.Existence f :=
-    (UniversallyClosed.eq_valuativeCriterion ▸ ‹UniversallyClosed f› :
-      (ValuativeCriterion.Existence ⊓ @QuasiCompact) f).1
+  have hex : AlgebraicGeometry.ValuativeCriterion.Existence f :=
+    (AlgebraicGeometry.UniversallyClosed.eq_valuativeCriterion ▸ ‹AlgebraicGeometry.UniversallyClosed f› :
+      (AlgebraicGeometry.ValuativeCriterion.Existence ⊓ @AlgebraicGeometry.QuasiCompact) f).1
   intro C p hp hpq hC hCi c hc hdim U q a hq ha hdom A i g hg
   have := hp
   have := hC
   have := hdom
-  let sq : ValuativeCommSq f :=
+  let sq : AlgebraicGeometry.ValuativeCommSq f :=
     { R := C.presheaf.stalk c
       commRing := inferInstance
       domain := hdom
@@ -100,46 +102,47 @@ theorem hasEssentiallyFiniteTypeValuativeExtension_of_universallyClosed (hY : Y 
 /-! ### Item (2) of Tag 0GWV -/
 
 namespace AffineSpace
+open scoped _root_.AlgebraicGeometry.AffineSpace
 
 /-- `AffineSpace.map n f` is quasi-compact when `f` is. -/
-instance quasiCompact_map (n : Type u) (f : X ⟶ Y) [QuasiCompact f] :
-    QuasiCompact (AffineSpace.map n f) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_map (n := n) f).flip ‹_›
+instance quasiCompact_map (n : Type u) (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] :
+    AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.AffineSpace.map n f) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) f).flip ‹_›
 
 /-- `AffineSpace.map n f` is universally closed when `f` is. -/
-instance universallyClosed_map (n : Type u) (f : X ⟶ Y) [UniversallyClosed f] :
-    UniversallyClosed (AffineSpace.map n f) :=
-  MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_map (n := n) f).flip ‹_›
+instance universallyClosed_map (n : Type u) (f : X ⟶ Y) [AlgebraicGeometry.UniversallyClosed f] :
+    AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.AffineSpace.map n f) :=
+  MorphismProperty.IsStableUnderBaseChange.of_isPullback (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) f).flip ‹_›
 
 end AffineSpace
 
 /-- **Tag 0GWV, (1) ⟹ (2).** A universally closed morphism remains closed after base change to
 affine space of any index type. -/
-theorem isClosedMap_affineSpace_map (n : Type u) (f : X ⟶ Y) [UniversallyClosed f] :
-    IsClosedMap (AffineSpace.map n f) :=
-  (AffineSpace.map n f).isClosedMap
+theorem isClosedMap_affineSpace_map (n : Type u) (f : X ⟶ Y) [AlgebraicGeometry.UniversallyClosed f] :
+    IsClosedMap (AlgebraicGeometry.AffineSpace.map n f) :=
+  (AlgebraicGeometry.AffineSpace.map n f).isClosedMap
 
 /-- Closedness of the base change of `f` to an empty affine space already gives closedness of
 `f`. In particular the `n = 0` instance of item (2) of Tag 0GWV implies that `f` is closed. -/
 theorem isClosedMap_of_isClosedMap_affineSpace_map (n : Type u) [IsEmpty n] (f : X ⟶ Y)
-    (h : IsClosedMap (AffineSpace.map n f)) : IsClosedMap f := by
-  have key : f = (inv (𝔸(n; X) ↘ X)) ≫ AffineSpace.map n f ≫ (𝔸(n; Y) ↘ Y) := by
-    rw [AffineSpace.map_over, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
+    (h : IsClosedMap (AlgebraicGeometry.AffineSpace.map n f)) : IsClosedMap f := by
+  have key : f = (inv (𝔸(n; X) ↘ X)) ≫ AlgebraicGeometry.AffineSpace.map n f ≫ (𝔸(n; Y) ↘ Y) := by
+    rw [AlgebraicGeometry.AffineSpace.map_over, ← Category.assoc, IsIso.inv_hom_id, Category.id_comp]
   rw [key]
-  simp only [Scheme.Hom.comp_base, TopCat.coe_comp]
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp]
   exact ((𝔸(n; Y) ↘ Y).isClosedMap.comp h).comp (inv (𝔸(n; X) ↘ X)).isClosedMap
 
 /-- The extension condition passes from `f` to its base change `𝔸(n; X) ⟶ 𝔸(n; Y)` to affine
 space. -/
 theorem HasEssentiallyFiniteTypeValuativeExtension.affineSpace_map (hY : Y ⟶ S) (f : X ⟶ Y)
     (n : Type u) (H : HasEssentiallyFiniteTypeValuativeExtension f hY) :
-    HasEssentiallyFiniteTypeValuativeExtension (AffineSpace.map n f) (𝔸(n; Y) ↘ Y ≫ hY) := by
+    HasEssentiallyFiniteTypeValuativeExtension (AlgebraicGeometry.AffineSpace.map n f) (𝔸(n; Y) ↘ Y ≫ hY) := by
   intro C p hp hpq hC hCi c hc hdim U q a hq ha hdom A i g hg
-  have hsq := AffineSpace.isPullback_map (n := n) f
+  have hsq := AlgebraicGeometry.AffineSpace.isPullback_map (n := n) f
   obtain ⟨l', hl'₁, hl'₂⟩ :=
     H C p hp hpq hC hCi c hc hdim (q ≫ (𝔸(n; Y) ↘ Y)) (a ≫ (𝔸(n; X) ↘ X))
       (by rw [Category.assoc]; exact hq)
-      (by rw [Category.assoc, ← AffineSpace.map_over, ← Category.assoc, ha, Category.assoc])
+      (by rw [Category.assoc, ← AlgebraicGeometry.AffineSpace.map_over, ← Category.assoc, ha, Category.assoc])
       hdom g hg
   refine ⟨hsq.lift (C.fromSpecStalk c ≫ q) l' (by rw [Category.assoc]; exact hl'₁.symm), ?_, ?_⟩
   · exact hsq.lift_fst _ _ _
@@ -149,3 +152,4 @@ theorem HasEssentiallyFiniteTypeValuativeExtension.affineSpace_map (hY : Y ⟶ S
     · rw [Category.assoc, hsq.lift_snd, hl'₂, Category.assoc]
 
 end AlgebraicGeometry
+end Stacks

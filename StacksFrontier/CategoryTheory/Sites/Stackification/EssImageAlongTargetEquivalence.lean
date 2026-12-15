@@ -56,11 +56,13 @@ morphism presheaves forces a common one.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor.Stackification
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe vb v₁ v₂ u₁ u₂ u₃ u₄
 
@@ -79,7 +81,7 @@ The witness is the same object of the fibre of `p` over `V`: the isomorphism sup
 between two values of the fibre functor of `Φ`, which is fully faithful, so it is the image of an
 isomorphism in the fibre of `q`. -/
 theorem essImage_of_essImage_comp_of_isEquivalenceOver
-    (hG : p.IsFibredOneMorphism q G) (hΦ : q.IsFibredOneMorphism r Φ)
+    (hG : (IsFibredOneMorphism p q G)) (hΦ : (IsFibredOneMorphism q r Φ))
     (hΦeq : IsEquivalenceOver q r Φ) {U V : 𝒞} (f : V ⟶ U) (x : q.Fiber U)
     (h : (fiberFunctorOfCompEq (hG.comp hΦ).comp_eq V).essImage
       (pullbackFiber r ((fiberFunctorOfCompEq hΦ.comp_eq U).obj x) f)) :
@@ -94,7 +96,7 @@ omit [p.IsFibered] in
 /-- **Clause (2) of Stacks 02ZN transports backwards along an equivalence over the site on the
 target**, in the shape the clause has: the same covering sieve of the base object works. -/
 theorem essImage_of_essImage_comp_of_isEquivalenceOver_sieve
-    (hG : p.IsFibredOneMorphism q G) (hΦ : q.IsFibredOneMorphism r Φ)
+    (hG : (IsFibredOneMorphism p q G)) (hΦ : (IsFibredOneMorphism q r Φ))
     (hΦeq : IsEquivalenceOver q r Φ) (J : GrothendieckTopology 𝒞)
     (hobj : ∀ (U : 𝒞) (y : r.Fiber U), ∃ R ∈ J U,
       ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
@@ -109,3 +111,4 @@ theorem essImage_of_essImage_comp_of_isEquivalenceOver_sieve
 end CategoryTheory.Functor.Stackification
 
 end
+end Stacks

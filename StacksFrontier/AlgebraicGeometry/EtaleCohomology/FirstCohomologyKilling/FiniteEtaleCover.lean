@@ -48,8 +48,8 @@ hypothesis on `i`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -64,7 +64,7 @@ variable {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C]
 
 /-- A class postcomposed with an isomorphism vanishes exactly when the class does. -/
 lemma comp_mk₀_eq_zero_iff_of_isIso {X Y Z : C} (f : Y ⟶ Z) [IsIso f] {n : ℕ}
-    (x : Ext.{w} X Y n) : x.comp (Ext.mk₀ f) (add_zero n) = 0 ↔ x = 0 := by
+    (x : Abelian.Ext.{w} X Y n) : x.comp (Ext.mk₀ f) (add_zero n) = 0 ↔ x = 0 := by
   refine ⟨fun h => (postcomp_mk₀_bijective_of_isIso f n).1 ?_, fun h => by rw [h, Ext.zero_comp]⟩
   rwa [postcomp_apply, postcomp_apply, Ext.zero_comp]
 
@@ -163,7 +163,7 @@ as a sheaf of sets: translation of `s` by sections of `F₁`. -/
 def overPullbackFiberSheafIso (hS : S.ShortExact) {W : X.Etale}
     (s : (fiberSheaf S c).obj.obj (op W)) :
     (X.smallEtaleTopology.overPullback (Type (u + 1)) W).obj
-        ((sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj S.X₁) ≅
+        ((sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj S.X₁) ≅
       (X.smallEtaleTopology.overPullback (Type (u + 1)) W).obj (fiberSheaf S c) :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso (NatIso.ofComponents
     (fun V => (Equiv.ofBijective _
@@ -186,12 +186,12 @@ theorem isFiniteLocallyConstant_fiberSheaf (hS : S.ShortExact) (M : AddCommGrpCa
     (etaleSiteTerminalIsTerminal X) (fiberSheaf S c)
     (Stacks.ConstantSheaf.sieve_ofArrows_arrows_mem X.smallEtaleTopology R hR) (fun p => ?_)
   obtain ⟨s⟩ := hne p.2.property
-  refine ⟨(forget AddCommGrpCat.{u + 1}).obj M, inferInstanceAs (Finite M), ⟨?_⟩⟩
+  refine ⟨(CategoryTheory.forget AddCommGrpCat.{u + 1}).obj M, inferInstanceAs (Finite M), ⟨?_⟩⟩
   exact ((Stacks.ConstantSheaf.overPullbackConstantSheafIsoType.{u + 1, u, u + 1}
       X.smallEtaleTopology (etaleSiteTerminalIsTerminal X) p.1).app _).symm ≪≫
     (X.smallEtaleTopology.overPullback (Type (u + 1)) p.1).mapIso
-      (((constantCommuteCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).app M).symm ≪≫
-        (sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).mapIso e.symm) ≪≫
+      (((constantCommuteCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).app M).symm ≪≫
+        (sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).mapIso e.symm) ≪≫
     overPullbackFiberSheafIso S c hS s
 
 /-- Translation by `a + b` is translation by `a` followed by translation by `b`. -/
@@ -215,14 +215,14 @@ private theorem exists_bijective_comp_unit_app_forget {X Y : Scheme.{u}} (i : Y 
         (smallEtaleBaseChange i) AddCommGrpCat.{u + 1} X.smallEtaleTopology
         Y.smallEtaleTopology).unit.app F).hom.app (op U)) =
         f ∘ ⇑(((smallEtaleInverseImageAdjunction.{u, 0} i).unit.app
-          ((sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj F)).hom.app
+          ((sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj F)).hom.app
             (op U)) := by
   have := preservesLeftKanExtensions_forget_smallEtaleBaseChange i
   let c := coefficientPullbackComparison (smallEtaleBaseChange i) X.smallEtaleTopology
-    Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) F
+    Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) F
   have hc : IsIso c := by
     have : IsIso ((coefficientPullbackTwoSquare (smallEtaleBaseChange i) X.smallEtaleTopology
-        Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).app F) :=
+        Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).app F) :=
       inferInstance
     rwa [coefficientPullbackTwoSquare_app] at this
   have hc' : IsIso (c.hom.app (op ((smallEtaleBaseChange i).obj U))) := by
@@ -230,9 +230,9 @@ private theorem exists_bijective_comp_unit_app_forget {X Y : Scheme.{u}} (i : Y 
     infer_instance
   have h := congrArg (fun φ => φ.hom.app (op U))
     (coefficientPullbackComparison_unit (smallEtaleBaseChange i) X.smallEtaleTopology
-      Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) F)
+      Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) F)
   change _ ≫ c.hom.app (op ((smallEtaleBaseChange i).obj U)) =
-    (forget AddCommGrpCat.{u + 1}).map _ ≫ 𝟙 _ at h
+    (CategoryTheory.forget AddCommGrpCat.{u + 1}).map _ ≫ 𝟙 _ at h
   rw [Category.comp_id] at h
   exact ⟨_, (isIso_iff_bijective _).1 hc', funext fun x => (ConcreteCategory.congr_hom h x).symm⟩
 
@@ -327,7 +327,7 @@ theorem surjective_unit_app_iff_forget
         (smallEtaleBaseChange i) AddCommGrpCat.{u + 1} X.smallEtaleTopology
         Y.smallEtaleTopology).unit.app F).hom.app (op U)) ↔
       Function.Surjective (((smallEtaleInverseImageAdjunction.{u, 0} i).unit.app
-        ((sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj F)).hom.app
+        ((sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj F)).hom.app
           (op U)) :=
   haveI := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
     Y.smallEtaleTopology
@@ -372,7 +372,7 @@ theorem injective_unit_app_iff_forget
         (smallEtaleBaseChange i) AddCommGrpCat.{u + 1} X.smallEtaleTopology
         Y.smallEtaleTopology).unit.app F).hom.app (op U)) ↔
       Function.Injective (((smallEtaleInverseImageAdjunction.{u, 0} i).unit.app
-        ((sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj F)).hom.app
+        ((sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj F)).hom.app
           (op U)) :=
   haveI := CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
     Y.smallEtaleTopology
@@ -463,7 +463,7 @@ private lemma ext_comp_mk₀_map_unit_eq_zero {Lf : 𝒜 ⥤ ℬ} {Rf : ℬ ⥤ 
     {Rf' : ℬ' ⥤ 𝒜'} {Lg : 𝒜 ⥤ 𝒜'} {Lg' : ℬ ⥤ ℬ'} {Lc : 𝒜 ⥤ ℬ'} (adjf : Lf ⊣ Rf)
     (adjf' : Lf' ⊣ Rf') (eg : Lg ⋙ Lf' ≅ Lc) (ef : Lf ⋙ Lg' ≅ Lc)
     (hiso : IsIso (Stacks.CategoryTheory.BaseChange.twoSquare adjf adjf' eg ef))
-    (A₀ : 𝒜) {T : 𝒜'} {q : ℕ} (x : Ext.{w} T (Lg.obj A₀) q)
+    (A₀ : 𝒜) {T : 𝒜'} {q : ℕ} (x : Abelian.Ext.{w} T (Lg.obj A₀) q)
     (hx : x.comp (Ext.mk₀ (adjf'.unit.app (Lg.obj A₀))) (add_zero q) = 0) :
     x.comp (Ext.mk₀ (Lg.map (adjf.unit.app A₀))) (add_zero q) = 0 := by
   refine (Stacks.ExtAdjunction.comp_mk₀_eq_zero_iff_of_isIso
@@ -510,7 +510,7 @@ theorem ext_comp_mk₀_map_unit_eq_zero_of_restriction {P Y Y' : Scheme.{u}} (i'
     (etaleAbelianInverseImageDirectImageAdj.{u, 0} (pullback.snd π i'))
     (etaleAbelianInverseImageCompIso.{u, 0} (pullback.snd π i') i').symm
     ((etaleAbelianInverseImageCompIso.{u, 0} (pullback.fst π i') π).symm ≪≫
-      eqToIso (congrArg (fun k : pullback π i' ⟶ Y ↦ etaleAbelianInverseImage.{u, 0} k) sq'.w))
+      eqToIso (congrArg (fun k : Limits.pullback π i' ⟶ Y ↦ etaleAbelianInverseImage.{u, 0} k) sq'.w))
     this A ξ h₂
 end Killing
 
@@ -522,24 +522,24 @@ variable {Y Z : Scheme.{u}} (i : Z ⟶ Y)
 
 /-- A morphism `V ⟶ W` of étale `Y`-schemes with finite structure morphisms, read as a morphism of
 finite étale covers. -/
-private def finiteEtaleOverOfEtale (V : Y.Etale) (hV : IsFinite V.hom) : FiniteEtaleOver Y :=
+private def finiteEtaleOverOfEtale (V : Y.Etale) (hV : IsFinite V.hom) : AlgebraicGeometry.FiniteEtaleOver Y :=
   MorphismProperty.Over.mk ⊤ V.hom ⟨hV, V.prop⟩
 
 /-- **Base change along `i` is full on étale schemes with finite structure morphisms**, as soon
 as it is full on finite étale covers: the two base change functors are built from the same
 chosen pullbacks. -/
-theorem exists_smallEtaleBaseChange_map_eq [(finiteEtaleBaseChange i).Full] {V W : Y.Etale}
+theorem exists_smallEtaleBaseChange_map_eq [(AlgebraicGeometry.finiteEtaleBaseChange i).Full] {V W : Y.Etale}
     (hV : IsFinite V.hom) (hW : IsFinite W.hom)
     (ψ : (smallEtaleBaseChange i).obj V ⟶ (smallEtaleBaseChange i).obj W) :
     ∃ φ : V ⟶ W, (smallEtaleBaseChange i).map φ = ψ := by
   let V' := finiteEtaleOverOfEtale V hV
   let W' := finiteEtaleOverOfEtale W hW
-  let ψ' : (finiteEtaleBaseChange i).obj V' ⟶ (finiteEtaleBaseChange i).obj W' :=
+  let ψ' : (AlgebraicGeometry.finiteEtaleBaseChange i).obj V' ⟶ (AlgebraicGeometry.finiteEtaleBaseChange i).obj W' :=
     MorphismProperty.Over.homMk ψ.left (MorphismProperty.Over.w ψ)
-  let φ' := (finiteEtaleBaseChange i).preimage ψ'
+  let φ' := (AlgebraicGeometry.finiteEtaleBaseChange i).preimage ψ'
   exact ⟨MorphismProperty.Over.homMk φ'.left (MorphismProperty.Over.w φ'),
     MorphismProperty.Over.Hom.ext
-      (congrArg (fun k => k.left) ((finiteEtaleBaseChange i).map_preimage ψ'))⟩
+      (congrArg (fun k => k.left) ((AlgebraicGeometry.finiteEtaleBaseChange i).map_preimage ψ'))⟩
 
 /-- The unit of the inverse-image/direct-image adjunction for sheaves of sets, at the sheaf
 represented by `W`, on sections over `V`: up to the identification of `i⁻¹ h_W` with
@@ -611,7 +611,7 @@ private theorem exists_bijective_comp_unit_app_of_iso
 change along `i` is full on finite étale covers, then for étale `Y`-schemes `V` and `W` with finite
 structure morphisms the unit `h_W ⟶ i_* i⁻¹ h_W` is surjective on sections over `V`. -/
 theorem surjective_smallEtaleInverseImageAdjunction_unit_app_uliftYoneda
-    [(finiteEtaleBaseChange i).Full] {V W : Y.Etale} (hV : IsFinite V.hom)
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).Full] {V W : Y.Etale} (hV : IsFinite V.hom)
     (hW : IsFinite W.hom) :
     Function.Surjective (((smallEtaleInverseImageAdjunction.{u, 0} i).unit.app
       (Y.smallEtaleTopology.uliftYoneda.{u + 1}.obj W)).hom.app (op V)) := by
@@ -626,7 +626,7 @@ constant sheaf of sets `P` on `Y_étale` and an étale `Y`-scheme `V` with finit
 the unit `P ⟶ i_* i⁻¹ P` is surjective on sections over `V`: `P` is representable by a scheme
 finite étale over `Y`, where this is
 `surjective_smallEtaleInverseImageAdjunction_unit_app_uliftYoneda`. -/
-theorem surjective_smallEtaleInverseImageAdjunction_unit_app [(finiteEtaleBaseChange i).Full]
+theorem surjective_smallEtaleInverseImageAdjunction_unit_app [(AlgebraicGeometry.finiteEtaleBaseChange i).Full]
     (P : Sheaf Y.smallEtaleTopology (Type (u + 1)))
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology P] {V : Y.Etale}
     (hV : IsFinite V.hom) :
@@ -640,7 +640,7 @@ theorem surjective_smallEtaleInverseImageAdjunction_unit_app [(finiteEtaleBaseCh
 
 /-- **Base change along `i` is faithful on étale schemes with finite structure morphisms**, as soon
 as it is faithful on finite étale covers. -/
-theorem smallEtaleBaseChange_map_injective [(finiteEtaleBaseChange i).Faithful] {V W : Y.Etale}
+theorem smallEtaleBaseChange_map_injective [(AlgebraicGeometry.finiteEtaleBaseChange i).Faithful] {V W : Y.Etale}
     (hV : IsFinite V.hom) (hW : IsFinite W.hom) :
     Function.Injective ((smallEtaleBaseChange i).map : (V ⟶ W) → _) := by
   intro φ₁ φ₂ h
@@ -648,15 +648,15 @@ theorem smallEtaleBaseChange_map_injective [(finiteEtaleBaseChange i).Faithful] 
   let W' := finiteEtaleOverOfEtale W hW
   let φ₁' : V' ⟶ W' := MorphismProperty.Over.homMk φ₁.left (MorphismProperty.Over.w φ₁)
   let φ₂' : V' ⟶ W' := MorphismProperty.Over.homMk φ₂.left (MorphismProperty.Over.w φ₂)
-  have h' : (finiteEtaleBaseChange i).map φ₁' = (finiteEtaleBaseChange i).map φ₂' :=
+  have h' : (AlgebraicGeometry.finiteEtaleBaseChange i).map φ₁' = (AlgebraicGeometry.finiteEtaleBaseChange i).map φ₂' :=
     MorphismProperty.Over.Hom.ext (congrArg (fun k => k.left) h)
   exact MorphismProperty.Over.Hom.ext
-    (congrArg (fun k => k.left) ((finiteEtaleBaseChange i).map_injective h'))
+    (congrArg (fun k => k.left) ((AlgebraicGeometry.finiteEtaleBaseChange i).map_injective h'))
 
 /-- **The unit on a representable sheaf of sets is injective on finite étale sections**, when base
 change along `i` is faithful on finite étale covers. -/
 theorem injective_smallEtaleInverseImageAdjunction_unit_app_uliftYoneda
-    [(finiteEtaleBaseChange i).Faithful] {V W : Y.Etale} (hV : IsFinite V.hom)
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).Faithful] {V W : Y.Etale} (hV : IsFinite V.hom)
     (hW : IsFinite W.hom) :
     Function.Injective (((smallEtaleInverseImageAdjunction.{u, 0} i).unit.app
       (Y.smallEtaleTopology.uliftYoneda.{u + 1}.obj W)).hom.app (op V)) := by
@@ -668,7 +668,7 @@ theorem injective_smallEtaleInverseImageAdjunction_unit_app_uliftYoneda
 
 /-- **The unit on a finite locally constant sheaf of sets is injective on finite étale sections**,
 when base change along `i` is faithful on finite étale covers. -/
-theorem injective_smallEtaleInverseImageAdjunction_unit_app [(finiteEtaleBaseChange i).Faithful]
+theorem injective_smallEtaleInverseImageAdjunction_unit_app [(AlgebraicGeometry.finiteEtaleBaseChange i).Faithful]
     (P : Sheaf Y.smallEtaleTopology (Type (u + 1)))
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology P] {V : Y.Etale}
     (hV : IsFinite V.hom) :
@@ -766,25 +766,25 @@ The class dies on a surjective finite étale `V₀ ⟶ Z`
 base change of a finite étale `π : W ⟶ Y`, so the class dies on `W ×_Y Z`. The image of `π`
 contains that of `i`, so `π` is surjective. -/
 theorem exists_finite_etale_surjective_restriction_eq_zero
-    [(finiteEtaleBaseChange i).EssSurj]
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).EssSurj]
     (hmeet : ∀ C : Set Y, IsClosed C → C.Nonempty → ∃ z, i.base z ∈ C)
     (M : AddCommGrpCat.{u + 1}) [Finite M]
     (θ : Sheaf.H.{u + 1} ((constantSheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) 1) :
     ∃ (W : Scheme.{u}) (π : W ⟶ Y), IsFinite π ∧ Etale π ∧ Surjective π ∧
       etaleCohomologyRestrictionMap.{u, 0, u + 1} (pullback.snd π i) _ 1 θ = 0 := by
   obtain ⟨V₀, hV₀, hV₀s, hk⟩ := exists_finite_etale_surjective_mapExactFunctor_eq_zero M θ
-  let A₀ : FiniteEtaleOver Z := MorphismProperty.Over.mk ⊤ V₀.hom ⟨hV₀, V₀.prop⟩
-  let W' := (finiteEtaleBaseChange i).objPreimage A₀
-  let eW : (finiteEtaleBaseChange i).obj W' ≅ A₀ := (finiteEtaleBaseChange i).objObjPreimageIso A₀
+  let A₀ : AlgebraicGeometry.FiniteEtaleOver Z := MorphismProperty.Over.mk ⊤ V₀.hom ⟨hV₀, V₀.prop⟩
+  let W' := (AlgebraicGeometry.finiteEtaleBaseChange i).objPreimage A₀
+  let eW : (AlgebraicGeometry.finiteEtaleBaseChange i).obj W' ≅ A₀ := (AlgebraicGeometry.finiteEtaleBaseChange i).objObjPreimageIso A₀
   have hπe : Etale W'.hom := W'.prop.2
-  let b : (pullback W'.hom i : Scheme.{u}) ⟶ V₀.left := eW.hom.left
+  let b : (Limits.pullback W'.hom i : Scheme.{u}) ⟶ V₀.left := eW.hom.left
   have hfac : pullback.snd W'.hom i = b ≫ V₀.hom :=
     (MorphismProperty.Over.w eW.hom).symm
   refine ⟨W'.left, W'.hom, W'.prop.1, hπe,
     surjective_of_range_subset_of_etale i W'.hom hmeet ?_, ?_⟩
   · rintro _ ⟨z, rfl⟩
     obtain ⟨v, hv⟩ := hV₀s.surj z
-    let w : (pullback W'.hom i : Scheme.{u}) := eW.inv.left.base v
+    let w : (Limits.pullback W'.hom i : Scheme.{u}) := eW.inv.left.base v
     have hw : (pullback.snd W'.hom i).base w = z := by
       rw [← hv]
       exact (Scheme.Hom.comp_apply eW.inv.left (pullback.snd W'.hom i) v).symm.trans
@@ -827,13 +827,13 @@ theorem isFiniteLocallyConstant_constantSheaf_smallEtale (X : Scheme.{u})
     [Finite M] :
     Stacks.ConstantSheaf.IsFiniteLocallyConstant X.smallEtaleTopology
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) := by
-  have : Finite ((forget AddCommGrpCat.{u + 1}).obj M) := ‹Finite M›
+  have : Finite ((CategoryTheory.forget AddCommGrpCat.{u + 1}).obj M) := ‹Finite M›
   have : Stacks.ConstantSheaf.IsFiniteLocallyConstant X.smallEtaleTopology
-      ((forget AddCommGrpCat.{u + 1} ⋙ constantSheaf X.smallEtaleTopology (Type (u + 1))).obj M) :=
-    isFiniteLocallyConstant_constantSheaf_type X ((forget AddCommGrpCat.{u + 1}).obj M)
+      ((CategoryTheory.forget AddCommGrpCat.{u + 1} ⋙ constantSheaf X.smallEtaleTopology (Type (u + 1))).obj M) :=
+    isFiniteLocallyConstant_constantSheaf_type X ((CategoryTheory.forget AddCommGrpCat.{u + 1}).obj M)
   exact Stacks.ConstantSheaf.isFiniteLocallyConstant_of_forget _ _
     (Stacks.ConstantSheaf.isFiniteLocallyConstant_congr _
-      ((constantCommuteCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).app M).symm)
+      ((constantCommuteCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).app M).symm)
 
 /-- **The pushforward of a finite constant sheaf along a finite étale cover is finite locally
 constant** ([Stacks, Tag 095B]). -/
@@ -859,7 +859,7 @@ constant abelian sheaves form a weak Serre subcategory ([Stacks, Tag 093U]). -/
 theorem isFiniteLocallyConstant_forget_cokernel_unit {Y W : Scheme.{u}} (π : W ⟶ Y) [IsFinite π]
     [Etale π] (M : AddCommGrpCat.{u + 1}) [Finite M] :
     Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
-      ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj
+      ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj
         (cokernel ((etaleAbelianInverseImageDirectImageAdj.{u, 0} π).unit.app
           ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M)))) := by
   have h₁ := isFiniteLocallyConstant_constantSheaf_smallEtale Y M
@@ -885,9 +885,9 @@ sections**, when base change along `i` is full on finite étale covers: forgetti
 structure commutes with inverse image compatibly with the units
 (`Stacks.EtaleCohomology.surjective_unit_app_iff_forget`). -/
 theorem surjective_etaleAbelianUnit_app_of_isFiniteLocallyConstant
-    [(finiteEtaleBaseChange i).Full] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).Full] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
-      ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj Q)]
+      ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj Q)]
     {V : Y.Etale} (hV : IsFinite V.hom) :
     Function.Surjective (((etaleAbelianInverseImageDirectImageAdj.{u, 0} i).unit.app Q).hom.app
       (op V)) :=
@@ -915,9 +915,9 @@ along `i` is full on finite étale covers. -/
 theorem surjective_etaleCohomologyRestrictionMap_zero_of_isFiniteLocallyConstant
     [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1})]
-    [(finiteEtaleBaseChange i).Full] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).Full] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
-      ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj Q)] :
+      ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj Q)] :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, w} i Q 0) :=
   (surjective_etaleCohomologyRestrictionMap_zero_iff i Q).2
     (surjective_etaleAbelianUnit_app_of_isFiniteLocallyConstant i Q (isFinite_terminal_hom Y))
@@ -944,9 +944,9 @@ theorem exists_etaleCohomologyRestrictionMap_one_eq_of_comp_eq_zero {X Y : Schem
 /-- **The abelian unit on a finite locally constant sheaf is injective on finite étale
 sections**, when base change along `i` is faithful on finite étale covers. -/
 theorem injective_etaleAbelianUnit_app_of_isFiniteLocallyConstant
-    [(finiteEtaleBaseChange i).Faithful] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).Faithful] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
-      ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj Q)]
+      ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj Q)]
     {V : Y.Etale} (hV : IsFinite V.hom) :
     Function.Injective (((etaleAbelianInverseImageDirectImageAdj.{u, 0} i).unit.app Q).hom.app
       (op V)) :=
@@ -958,9 +958,9 @@ along `i` is faithful on finite étale covers. -/
 theorem injective_etaleCohomologyRestrictionMap_zero_of_isFiniteLocallyConstant
     [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1})]
-    [(finiteEtaleBaseChange i).Faithful] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).Faithful] (Q : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})
     [Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
-      ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj Q)] :
+      ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj Q)] :
     Function.Injective (etaleCohomologyRestrictionMap.{u, 0, w} i Q 0) :=
   (injective_etaleCohomologyRestrictionMap_zero_iff i Q).2
     (injective_etaleAbelianUnit_app_of_isFiniteLocallyConstant i Q (isFinite_terminal_hom Y))
@@ -1011,7 +1011,7 @@ exact sequence `0 → M → π_* π⁻¹ M → Q → 0` on `Y` has finite locall
 sections over `Y` restriction to `Z` is surjective; so `ξ` is the restriction of a boundary
 (`exists_etaleCohomologyRestrictionMap_one_eq_of_comp_eq_zero`). -/
 theorem surjective_etaleCohomologyRestrictionMap_constantSheaf_one
-    [(finiteEtaleBaseChange i).IsEquivalence]
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).IsEquivalence]
     (hmeet : ∀ C : Set Y, IsClosed C → C.Nonempty → ∃ z, i.base z ∈ C)
     (M : AddCommGrpCat.{u + 1}) [Finite M] :
     Function.Surjective (etaleCohomologyRestrictionMap.{u, 0, u + 1} i
@@ -1043,7 +1043,7 @@ so restriction to `Z` is surjective on `H⁰` of the first and injective on `H�
 hence a class which restricts to zero vanishes
 (`eq_zero_of_etaleCohomologyRestrictionMap_one_eq_zero`). -/
 theorem injective_etaleCohomologyRestrictionMap_constantSheaf_one
-    [(finiteEtaleBaseChange i).Full] [(finiteEtaleBaseChange i).Faithful]
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).Full] [(AlgebraicGeometry.finiteEtaleBaseChange i).Faithful]
     (M : AddCommGrpCat.{u + 1}) [Finite M] :
     Function.Injective (etaleCohomologyRestrictionMap.{u, 0, u + 1} i
       ((constantSheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}).obj M) 1) := by
@@ -1063,10 +1063,10 @@ theorem injective_etaleCohomologyRestrictionMap_constantSheaf_one
     (cokernel.π _) (cokernel.condition _)
   have hS : S.ShortExact := { exact := ShortComplex.exact_cokernel _ }
   have : Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
-      ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj S.X₃) :=
+      ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj S.X₃) :=
     isFiniteLocallyConstant_forget_cokernel_unit V.hom M
   have : Stacks.ConstantSheaf.IsFiniteLocallyConstant Y.smallEtaleTopology
-      ((sheafCompose Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj S.X₂) :=
+      ((sheafCompose Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj S.X₂) :=
     Stacks.ConstantSheaf.isFiniteLocallyConstant_forget _ _
       (isFiniteLocallyConstant_directImage_inverseImage_constantSheaf V.hom M)
   exact eq_zero_of_etaleCohomologyRestrictionMap_one_eq_zero i hS
@@ -1077,7 +1077,7 @@ theorem injective_etaleCohomologyRestrictionMap_constantSheaf_one
 change along `i : Z ⟶ Y` is an equivalence of categories of finite étale covers and every
 nonempty closed subset of `Y` meets the image of `i`. -/
 theorem bijective_etaleCohomologyRestrictionMap_constantSheaf_one
-    [(finiteEtaleBaseChange i).IsEquivalence]
+    [(AlgebraicGeometry.finiteEtaleBaseChange i).IsEquivalence]
     (hmeet : ∀ C : Set Y, IsClosed C → C.Nonempty → ∃ z, i.base z ∈ C)
     (M : AddCommGrpCat.{u + 1}) [Finite M] :
     Function.Bijective (etaleCohomologyRestrictionMap.{u, 0, u + 1} i

@@ -32,38 +32,40 @@ is what makes each usable without a reassociation at the point of use.
   unification.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- Two commuting squares sharing an edge glue to a commuting square, with the composite of
 the two bottom edges bracketed to the right. -/
-lemma square_comp' {C : Type*} [Category C] {P P' Q Q' R R' : C}
+lemma square_comp' {C : Type*} [CategoryTheory.Category C] {P P' Q Q' R R' : C}
     {f : P ⟶ P'} {g : Q ⟶ Q'} {k : R ⟶ R'}
     {u : P ⟶ Q} {u' : P' ⟶ Q'} {v : Q ⟶ R} {v' : Q' ⟶ R'}
     (h₁ : f ≫ u' = u ≫ g) (h₂ : g ≫ v' = v ≫ k) :
     f ≫ u' ≫ v' = u ≫ v ≫ k := by
-  rw [← Category.assoc, h₁, Category.assoc, h₂]
+  rw [← CategoryTheory.Category.assoc, h₁, CategoryTheory.Category.assoc, h₂]
 
 /-- Two commuting squares sharing an edge glue to a commuting square, with the composite of
 the two bottom edges bracketed to the left. -/
-lemma square_comp {C : Type*} [Category C] {P P' Q Q' R R' : C}
+lemma square_comp {C : Type*} [CategoryTheory.Category C] {P P' Q Q' R R' : C}
     {f : P ⟶ P'} {g : Q ⟶ Q'} {k : R ⟶ R'}
     {u : P ⟶ Q} {u' : P' ⟶ Q'} {v : Q ⟶ R} {v' : Q' ⟶ R'}
     (h₁ : f ≫ u' = u ≫ g) (h₂ : g ≫ v' = v ≫ k) :
     f ≫ u' ≫ v' = (u ≫ v) ≫ k := by
-  rw [← Category.assoc, h₁, Category.assoc, h₂, Category.assoc]
+  rw [← CategoryTheory.Category.assoc, h₁, CategoryTheory.Category.assoc, h₂, CategoryTheory.Category.assoc]
 
 /-- Three commuting squares in a row glue to a commuting square, with the composite of the three
 bottom edges bracketed to the right and that of the three top edges bracketed to the left of the
 last vertical edge. -/
-lemma square_comp₃ {C : Type*} [Category C] {P P' Q Q' R R' T T' : C}
+lemma square_comp₃ {C : Type*} [CategoryTheory.Category C] {P P' Q Q' R R' T T' : C}
     {f : P ⟶ P'} {g : Q ⟶ Q'} {k : R ⟶ R'} {l : T ⟶ T'}
     {u : P ⟶ Q} {u' : P' ⟶ Q'} {v : Q ⟶ R} {v' : Q' ⟶ R'} {w : R ⟶ T} {w' : R' ⟶ T'}
     (h₁ : f ≫ u' = u ≫ g) (h₂ : g ≫ v' = v ≫ k) (h₃ : k ≫ w' = w ≫ l) :
     f ≫ u' ≫ v' ≫ w' = (u ≫ v ≫ w) ≫ l := by
-  rw [Category.assoc, Category.assoc, ← Category.assoc f u', h₁, Category.assoc,
-    ← Category.assoc g v', h₂, Category.assoc, h₃]
+  rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc f u', h₁, CategoryTheory.Category.assoc,
+    ← CategoryTheory.Category.assoc g v', h₂, CategoryTheory.Category.assoc, h₃]
 
 /-- **Peeling the first factor out of a two-step direct image of a composite.**  A composite
 `a ≫ b` carried through two functors in turn and followed by two further morphisms splits off its
@@ -74,12 +76,12 @@ module categories applies this by one unification and never reassociates there:
 `CategoryTheory.Category.assoc` with metavariable arguments exhausts the heartbeat budget at
 `whnf` on the two spellings of the modules on the small étale site of a represented algebraic
 space, which carry different `CategoryTheory.Category`-instance paths. -/
-lemma map_map_comp_assoc {C D E : Type*} [Category C] [Category D] [Category E]
+lemma map_map_comp_assoc {C D E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category E]
     (G₁ : C ⥤ D) (G₂ : D ⥤ E) {X Y Z : C} {W : D} {T : E}
     (a : X ⟶ Y) (b : Y ⟶ Z) (c : G₁.obj Z ⟶ W) (d : G₂.obj W ⟶ T) :
     G₂.map (G₁.map (a ≫ b) ≫ c) ≫ d =
       G₂.map (G₁.map a) ≫ G₂.map (G₁.map b ≫ c) ≫ d := by
-  rw [G₁.map_comp, Category.assoc, G₂.map_comp, Category.assoc]
+  rw [G₁.map_comp, CategoryTheory.Category.assoc, G₂.map_comp, CategoryTheory.Category.assoc]
 
 /-- **A commuting square assembled from a factorization of each of its two sides and a square
 between the first factors.**  Suppose the left side `a` factors as `a₁ ≫ a₂`, the right side `e'`
@@ -91,13 +93,13 @@ factorization is supplied as an equation rather than rewritten into the goal, so
 reassociation happens at the point of use.  That is what makes it usable when the two sides live
 at two definitionally equal but syntactically different spellings of one category, where
 `rw [Category.assoc]` cannot match while this lemma still applies. -/
-lemma square_of_factorizations {C : Type*} [Category C] {A₀ A₁ A₂ B₀ B₁ D₀ : C}
+lemma square_of_factorizations {C : Type*} [CategoryTheory.Category C] {A₀ A₁ A₂ B₀ B₁ D₀ : C}
     {a : A₀ ⟶ A₂} {a₁ : A₀ ⟶ A₁} {a₂ : A₁ ⟶ A₂} (h₀ : a = a₁ ≫ a₂)
     {t : A₂ ⟶ B₁} {d : A₁ ⟶ B₀} {e : B₀ ⟶ B₁} (h₁ : a₂ ≫ t = d ≫ e)
     {d' : A₀ ⟶ D₀} {a₁' : D₀ ⟶ B₀} (h₂ : a₁ ≫ d = d' ≫ a₁')
     {e' : D₀ ⟶ B₁} (h₃ : e' = a₁' ≫ e) :
     a ≫ t = d' ≫ e' := by
-  rw [h₀, Category.assoc, h₁, ← Category.assoc, h₂, Category.assoc, h₃]
+  rw [h₀, CategoryTheory.Category.assoc, h₁, ← CategoryTheory.Category.assoc, h₂, CategoryTheory.Category.assoc, h₃]
 
 /-- **The assembler for a naturality square whose two sides are three-factor composites, with
 the three constituent squares already pasted.**  Let `H` factor as `h ≫ m ≫ f`, let `H'` factor
@@ -115,7 +117,7 @@ nothing is solved for there either.
 
 `CategoryTheory.Functor.map_comp` is distributed over the factorization here rather than at the
 point of use, which is what keeps the concrete composite from ever being written out. -/
-lemma square_of_functor_factorizations_of_paste {C D : Type*} [Category C] [Category D]
+lemma square_of_functor_factorizations_of_paste {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D]
     (F : C ⥤ D) {A₀ A₁ A₂ A₃ : C} {H : A₀ ⟶ A₃} {h : A₀ ⟶ A₁} {m : A₁ ⟶ A₂} {f : A₂ ⟶ A₃}
     (hH : H = h ≫ m ≫ f)
     {B₀ B₁ B₂ B₃ : D} {H' : B₀ ⟶ B₃} {h' : B₀ ⟶ B₁} {m' : B₁ ⟶ B₂} {f' : B₂ ⟶ B₃}
@@ -125,7 +127,7 @@ lemma square_of_functor_factorizations_of_paste {C D : Type*} [Category C] [Cate
     F.map H ≫ v₃ = v₀ ≫ H' := by
   subst hH
   subst hH'
-  rw [F.map_comp, F.map_comp, Category.assoc, Category.assoc]
+  rw [F.map_comp, F.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc]
   exact s.symm
 
 /-- **The assembler for a naturality square whose two sides are three-factor composites that must
@@ -153,7 +155,7 @@ On a chain whose factors are large concrete terms, prefer
 `CategoryTheory.square_comp'` at the point of use: this form has to solve for `v₀` and `v₁`
 *simultaneously* while matching `s₁`, and that is a `whnf` timeout on the chain of
 [Stacks Project, Tag 04AM]'s source comparison, where the pre-pasted form goes through. -/
-lemma square_of_functor_factorizations {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+lemma square_of_functor_factorizations {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] (F : C ⥤ D)
     {A₀ A₁ A₂ A₃ : C} {H : A₀ ⟶ A₃} {h : A₀ ⟶ A₁} {m : A₁ ⟶ A₂} {f : A₂ ⟶ A₃}
     (hH : H = h ≫ m ≫ f)
     {B₀ B₁ B₂ B₃ : D} {H' : B₀ ⟶ B₃} {h' : B₀ ⟶ B₁} {m' : B₁ ⟶ B₂} {f' : B₂ ⟶ B₃}
@@ -174,7 +176,7 @@ vertical may be named.  Grouping the last two factors together removes the verti
 from the statement, and with it the obligation to solve for an object that the two factors spell
 differently — which is what makes the three-group form unusable on a chain whose factors live at
 two definitionally equal but syntactically different spellings of one category. -/
-lemma square_of_functor_factorizations₂ {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+lemma square_of_functor_factorizations₂ {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] (F : C ⥤ D)
     {A₀ A₁ A₂ : C} {H : A₀ ⟶ A₂} {h : A₀ ⟶ A₁} {m : A₁ ⟶ A₂} (hH : H = h ≫ m)
     {B₀ B₁ B₂ : D} {H' : B₀ ⟶ B₂} {h' : B₀ ⟶ B₁} {m' : B₁ ⟶ B₂} (hH' : H' = h' ≫ m')
     {v₀ : F.obj A₀ ⟶ B₀} {v₁ : F.obj A₁ ⟶ B₁} {v₂ : F.obj A₂ ⟶ B₂}
@@ -182,39 +184,39 @@ lemma square_of_functor_factorizations₂ {C D : Type*} [Category C] [Category D
     F.map H ≫ v₂ = v₀ ≫ H' := by
   subst hH
   subst hH'
-  rw [F.map_comp, Category.assoc]
+  rw [F.map_comp, CategoryTheory.Category.assoc]
   exact (square_comp' s₁.symm s₂.symm).symm
 
 /-- A naturality square for a composite of the form `F.map f ≫ ψ`.  Every category, functor and
 object is a variable, so applying it is a single unification. -/
-lemma map_comp_naturality {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
+lemma map_comp_naturality {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] (F : C ⥤ D)
     {X Y Z W : C} {P P' : D} (m : X ⟶ Y) (g : Y ⟶ Z) (f : X ⟶ W) (t : W ⟶ Z)
     (φ : F.obj Z ⟶ P) (ψ : F.obj W ⟶ P') (τ : P' ⟶ P)
     (h₁ : m ≫ g = f ≫ t) (h₂ : F.map t ≫ φ = ψ ≫ τ) :
     F.map m ≫ (F.map g ≫ φ) = (F.map f ≫ ψ) ≫ τ := by
-  rw [← Category.assoc, ← F.map_comp, h₁, F.map_comp, Category.assoc, h₂]
-  exact (Category.assoc _ _ _).symm
+  rw [← CategoryTheory.Category.assoc, ← F.map_comp, h₁, F.map_comp, CategoryTheory.Category.assoc, h₂]
+  exact (CategoryTheory.Category.assoc _ _ _).symm
 
 /-- A commuting square for two isomorphisms gives one for their inverses. -/
-private lemma inv_comp_eq_of_comp_hom_eq {C : Type*} [Category C] {A₁ A₂ B₁ B₂ : C}
+private lemma inv_comp_eq_of_comp_hom_eq {C : Type*} [CategoryTheory.Category C] {A₁ A₂ B₁ B₂ : C}
     (p : A₁ ≅ B₁) (q : A₂ ≅ B₂) {m : A₁ ⟶ A₂} {m' : B₁ ⟶ B₂}
     (h : m ≫ q.hom = p.hom ≫ m') : p.inv ≫ m = m' ≫ q.inv := by
-  rw [p.inv_comp_eq, ← Category.assoc, ← h, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  rw [p.inv_comp_eq, ← CategoryTheory.Category.assoc, ← h, CategoryTheory.Category.assoc, CategoryTheory.Iso.hom_inv_id, CategoryTheory.Category.comp_id]
 
 /-- Two legs into one object, each natural, compose to a natural isomorphism.  Every object and
 morphism is a variable, so the square is closed by one unification. -/
-lemma comp_symm_naturality {C : Type*} [Category C] {X Y Z X' Y' Z' : C}
+lemma comp_symm_naturality {C : Type*} [CategoryTheory.Category C] {X Y Z X' Y' Z' : C}
     (lf : X ≅ Z) (rf : Y ≅ Z) (lf' : X' ≅ Z') (rf' : Y' ≅ Z')
     (u : X ⟶ X') (v : Y ⟶ Y') (w : Z ⟶ Z')
     (hl : u ≫ lf'.hom = lf.hom ≫ w) (hr : v ≫ rf'.hom = rf.hom ≫ w) :
     u ≫ (lf' ≪≫ rf'.symm).hom = (lf ≪≫ rf.symm).hom ≫ v := by
   have h := inv_comp_eq_of_comp_hom_eq rf rf' hr
-  dsimp only [Iso.trans_hom, Iso.symm_hom]
-  rw [← Category.assoc, hl, Category.assoc, ← h, ← Category.assoc]
+  dsimp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Iso.symm_hom]
+  rw [← CategoryTheory.Category.assoc, hl, CategoryTheory.Category.assoc, ← h, ← CategoryTheory.Category.assoc]
 
 /-- Conjugating an isomorphism of values by isomorphisms of the objects preserves a naturality
 square. -/
-lemma naturality_transport {C D : Type*} [Category C] [Category D] (F G : C ⥤ D)
+lemma naturality_transport {C D : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] (F G : C ⥤ D)
     {Z₁ Z₂ Z₁' Z₂' : C} (e₁ : Z₁ ≅ Z₁') (e₂ : Z₂ ≅ Z₂')
     (x : F.obj Z₁' ≅ G.obj Z₁') (y : F.obj Z₂' ≅ G.obj Z₂')
     (u : Z₁ ⟶ Z₂) (v : Z₁' ⟶ Z₂') (hu : u ≫ e₂.hom = e₁.hom ≫ v)
@@ -222,32 +224,33 @@ lemma naturality_transport {C D : Type*} [Category C] [Category D] (F G : C ⥤ 
     F.map u ≫ (F.mapIso e₂ ≪≫ y ≪≫ (G.mapIso e₂).symm).hom =
       (F.mapIso e₁ ≪≫ x ≪≫ (G.mapIso e₁).symm).hom ≫ G.map u := by
   have hui := inv_comp_eq_of_comp_hom_eq e₁ e₂ hu
-  dsimp only [Iso.trans_hom, Functor.mapIso_hom, Iso.symm_hom, Functor.mapIso_inv]
-  simp only [Category.assoc]
+  dsimp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Functor.mapIso_inv]
+  simp only [CategoryTheory.Category.assoc]
   rw [← F.map_comp_assoc, hu, F.map_comp_assoc, reassoc_of% hv, ← G.map_comp, ← G.map_comp, hui]
 
 /-- Two natural transformations agree at an object as soon as they agree at an isomorphic one:
 the isomorphism of objects is carried across by naturality. -/
-lemma NatTrans.app_eq_of_iso {C E : Type*} [Category C] [Category E] {A B : C ⥤ E}
+lemma NatTrans.app_eq_of_iso {C E : Type*} [CategoryTheory.Category C] [CategoryTheory.Category E] {A B : C ⥤ E}
     (α β : A ⟶ B) {Z Z' : C} (e : Z ≅ Z') (h : α.app Z' = β.app Z') :
     α.app Z = β.app Z := by
-  apply (cancel_mono (B.mapIso e).hom).1
+  apply (CategoryTheory.cancel_mono (B.mapIso e).hom).1
   change α.app Z ≫ B.map e.hom = β.app Z ≫ B.map e.hom
   rw [← α.naturality, ← β.naturality, h]
 
 /-- A functor carries a commuting square to a commuting square. -/
-lemma square_map {C : Type*} [Category C] {D : Type*} [Category D] (H : C ⥤ D)
+lemma square_map {C : Type*} [CategoryTheory.Category C] {D : Type*} [CategoryTheory.Category D] (H : C ⥤ D)
     {A₁ A₂ B₁ B₂ : C} (p : A₁ ≅ B₁) (q : A₂ ≅ B₂) (m : A₁ ⟶ A₂) (m' : B₁ ⟶ B₂)
     (h : m ≫ q.hom = p.hom ≫ m') :
     H.map m ≫ (H.mapIso q).hom = (H.mapIso p).hom ≫ H.map m' := by
-  rw [Functor.mapIso_hom, Functor.mapIso_hom, ← H.map_comp, h, H.map_comp]
+  rw [CategoryTheory.Functor.mapIso_hom, CategoryTheory.Functor.mapIso_hom, ← H.map_comp, h, H.map_comp]
 
 /-- A commuting square for the inverses of two isomorphisms is one for the isomorphisms. -/
-lemma square_of_inv {C : Type*} [Category C] {A₁ A₂ B₁ B₂ : C} (p : A₁ ≅ B₁) (q : A₂ ≅ B₂)
+lemma square_of_inv {C : Type*} [CategoryTheory.Category C] {A₁ A₂ B₁ B₂ : C} (p : A₁ ≅ B₁) (q : A₂ ≅ B₂)
     (m : A₁ ⟶ A₂) (m' : B₁ ⟶ B₂) (h : p.inv ≫ m = m' ≫ q.inv) :
     m ≫ q.hom = p.hom ≫ m' := by
-  rw [p.inv_comp_eq.1 h, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+  rw [p.inv_comp_eq.1 h, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id, CategoryTheory.Category.comp_id]
 
 end CategoryTheory
 
 end
+end Stacks

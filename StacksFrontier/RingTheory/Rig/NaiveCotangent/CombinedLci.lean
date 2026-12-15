@@ -96,8 +96,9 @@ injectivity at level `n` is pulled back.
 
 @[expose] public noncomputable section
 
-open MvPolynomial
-open scoped TensorProduct
+namespace Stacks
+open _root_.MvPolynomial
+open scoped _root_.TensorProduct
 
 namespace Rig
 
@@ -666,7 +667,7 @@ public theorem reducedCombinedMap_base (n : ℕ) :
     Algebra.Generators.toComp_toAlgHom, MvPolynomial.rename_rename,
     show combinedIndex P.variableCount s ∘ Fin.castAdd s =
         (Sum.inr : Fin P.variableCount → Fin s ⊕ Fin P.variableCount) from
-      funext fun i => combinedIndex_castAdd P.variableCount s i]
+      _root_.funext fun i => combinedIndex_castAdd P.variableCount s i]
 
 /-- Applying the reduction of the combined presentation: reduce the coefficients, then rename
 the variables. -/
@@ -1023,3 +1024,4 @@ end CompletedPolynomialPresentation
 end ReductionMap
 
 end Rig
+end Stacks

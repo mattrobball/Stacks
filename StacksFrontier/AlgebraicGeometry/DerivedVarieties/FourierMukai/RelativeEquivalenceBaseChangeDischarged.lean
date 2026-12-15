@@ -42,14 +42,16 @@ the fibre product.
 * [Stacks Project, Tag 08IB](https://stacks.math.columbia.edu/tag/08IB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -69,10 +71,10 @@ This is `AlgebraicGeometry.isRelativeEquivalenceKernel_derivedPullback` at
 separated and qcqs, which the source's smooth proper f and g are; Tag 08IB is proved by \
 AlgebraicGeometry.derivedBaseChangeIsIsoOnQuasicoherent"]
 theorem isRelativeEquivalenceKernel_baseChange
-    {S X Y S₁ : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
-    [IsSeparated f] [IsSeparated g] [Flat f] [Flat g]
-    [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
-    {K : DerivedCategory (pullback f g).Modules}
+    {S X Y S₁ : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S₁ ⟶ S)
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+    {K : DerivedCategory (Limits.pullback f g).Modules}
     (hK : IsRelativeEquivalenceKernel f g K) :
     IsRelativeEquivalenceKernel (pullback.snd f s) (pullback.snd g s)
       ((derivedPullback (fourierMukaiBaseChangeMap f g s).toLRSHom.toShHom).obj K) :=
@@ -81,3 +83,4 @@ theorem isRelativeEquivalenceKernel_baseChange
 end AlgebraicGeometry
 
 end
+end Stacks

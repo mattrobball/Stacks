@@ -931,7 +931,7 @@ theorem relativeHom_isRepresentable_of_locallyQuasiFinite
   have ht' : Finite t := ht.to_subtype
   let q : t → (g ⁻¹ᵁ U).toScheme := fun x ↦ ⟨x.val,
       show g.base x.val ∈ U from hbase x.val x.property ▸ hsU⟩
-  obtain ⟨W, hW, hsub⟩ := exists_isAffineOpen_containing_finite_of_locallyQuasiFinite
+  obtain ⟨W, hW, hsub⟩ := AlgebraicGeometry.exists_isAffineOpen_containing_finite_of_locallyQuasiFinite
     (g ∣_ U) (Set.finite_range q)
   exact ⟨(g ⁻¹ᵁ U).ι ''ᵁ W, hW.image_of_isOpenImmersion _,
     fun x hx ↦ ⟨q ⟨x, hx⟩, hsub ⟨⟨x, hx⟩, rfl⟩, rfl⟩⟩

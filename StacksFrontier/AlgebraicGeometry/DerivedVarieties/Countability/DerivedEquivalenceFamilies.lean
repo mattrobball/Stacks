@@ -84,12 +84,14 @@ closed; the argument does not use it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -98,7 +100,7 @@ attribute [local instance 100000] HasDerivedCategory.standard
 /-- The base change of a pullback square over a stage `i` along a transition `j ⟶ i` is a pullback
 square over the stage `j`. -/
 private theorem isPullback_lift_snd_of_isPullback {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) {X X₁ : Scheme.{u}} {i j : I} (k : j ⟶ i) (f : X ⟶ c.pt)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) {X X₁ : AlgebraicGeometry.Scheme.{u}} {i j : I} (k : j ⟶ i) (f : X ⟶ c.pt)
     {f₁ : X₁ ⟶ D.obj i} (g : X ⟶ X₁) (h : IsPullback g f f₁ (c.π.app i)) :
     IsPullback (pullback.lift g (f ≫ c.π.app j) (by rw [h.w, Category.assoc, c.w k])) f
       (pullback.snd f₁ (D.map k)) (c.π.app j) := by
@@ -110,19 +112,19 @@ change of a proper smooth morphism to some stage.** The proper flat model of
 `AlgebraicGeometry.exists_stage_properFlatModel` ([Stacks, Tag 01ZM] with [Stacks, Tag 081F])
 is made smooth at a later stage by [Stacks, Tag 0C0C]. -/
 theorem exists_stage_properSmoothModel {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) [∀ i, IsAffine (D.obj i)] (c : Cone D) (hc : IsLimit c)
-    {X : Scheme.{u}} (f : X ⟶ c.pt) [IsProper f] [Smooth f] :
-    ∃ (i : I) (Xᵢ : Scheme.{u}) (fᵢ : Xᵢ ⟶ D.obj i) (g : X ⟶ Xᵢ),
-      IsProper fᵢ ∧ Smooth fᵢ ∧ IsPullback g f fᵢ (c.π.app i) := by
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] (c : Cone D) (hc : IsLimit c)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] :
+    ∃ (i : I) (Xᵢ : AlgebraicGeometry.Scheme.{u}) (fᵢ : Xᵢ ⟶ D.obj i) (g : X ⟶ Xᵢ),
+      AlgebraicGeometry.IsProper fᵢ ∧ AlgebraicGeometry.Smooth fᵢ ∧ IsPullback g f fᵢ (c.π.app i) := by
   obtain ⟨i, X₁, f₁, g₁, hpr₁, hfl₁, hfp₁, hpb₁⟩ :=
     exists_stage_properFlatModel D c hc f ⟨inferInstance, inferInstance, inferInstance⟩
-  have : LocallyOfFinitePresentation f₁ := hfp₁.1
-  have : QuasiCompact f₁ := hfp₁.2.1
-  have : QuasiSeparated f₁ := hfp₁.2.2
-  have : CompactSpace X₁ := QuasiCompact.compactSpace_of_compactSpace f₁
-  have : QuasiSeparatedSpace X₁ := quasiSeparatedSpace_of_quasiSeparated f₁
-  have : ∀ {i j : I} (k : i ⟶ j), IsAffineHom (D.map k) := fun _ => inferInstance
-  have : MorphismProperty.RespectsIso (@Smooth.{u}) :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₁ := hfp₁.1
+  have : AlgebraicGeometry.QuasiCompact f₁ := hfp₁.2.1
+  have : AlgebraicGeometry.QuasiSeparated f₁ := hfp₁.2.2
+  have : CompactSpace X₁ := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f₁
+  have : QuasiSeparatedSpace X₁ := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f₁
+  have : ∀ {i j : I} (k : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map k) := fun _ => inferInstance
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Smooth.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let X₀ : Over (D.obj i) := Over.mk f₁
   let Y₀ : Over (D.obj i) := Over.mk (𝟙 (D.obj i))
@@ -131,46 +133,46 @@ theorem exists_stage_properSmoothModel {I : Type u} [Category.{u} I] [IsCofilter
   have : QuasiSeparatedSpace X₀.left := inferInstanceAs (QuasiSeparatedSpace X₁)
   have : CompactSpace Y₀.left := inferInstanceAs (CompactSpace (D.obj i))
   have : QuasiSeparatedSpace Y₀.left := inferInstanceAs (QuasiSeparatedSpace (D.obj i))
-  have : LocallyOfFinitePresentation a.left := inferInstanceAs (LocallyOfFinitePresentation f₁)
-  have key : ∀ {T : Scheme.{u}} (b : T ⟶ D.obj i),
-      Smooth ((Over.pullback b).map a).left ↔ Smooth (pullback.snd f₁ b) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation a.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation f₁)
+  have key : ∀ {T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ D.obj i),
+      AlgebraicGeometry.Smooth ((Over.pullback b).map a).left ↔ AlgebraicGeometry.Smooth (pullback.snd f₁ b) := by
     intro T b
     have hw : ((Over.pullback b).map a).left ≫ pullback.snd (𝟙 (D.obj i)) b =
         pullback.snd f₁ b := Over.w ((Over.pullback b).map a)
     rw [← hw]
-    exact (MorphismProperty.cancel_right_of_respectsIso (@Smooth.{u}) _ _).symm
-  have hsm : Smooth ((Over.pullback (c.π.app i)).map a).left := by
-    rw [key, ← MorphismProperty.cancel_left_of_respectsIso (@Smooth.{u}) hpb₁.isoPullback.hom,
+    exact (MorphismProperty.cancel_right_of_respectsIso (@AlgebraicGeometry.Smooth.{u}) _ _).symm
+  have hsm : AlgebraicGeometry.Smooth ((Over.pullback (c.π.app i)).map a).left := by
+    rw [key, ← MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.Smooth.{u}) hpb₁.isoPullback.hom,
       hpb₁.isoPullback_hom_snd]
-    exact ‹Smooth f›
+    exact ‹AlgebraicGeometry.Smooth f›
   obtain ⟨j, k, hj⟩ := exists_smooth_baseChange_of_smooth_limitBaseChange D c i X₀ Y₀ a hc
   rw [key] at hj
   have hsq : IsPullback (pullback.fst f₁ (D.map k)) (pullback.snd f₁ (D.map k)) f₁ (D.map k) :=
     IsPullback.of_hasPullback f₁ (D.map k)
-  exact ⟨j, pullback f₁ (D.map k), pullback.snd f₁ (D.map k), _,
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper) hsq hpr₁, hj,
+  exact ⟨j, Limits.pullback f₁ (D.map k), pullback.snd f₁ (D.map k), _,
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper) hsq hpr₁, hj,
     isPullback_lift_snd_of_isPullback D c k f g₁ hpb₁⟩
 
 /-- A property stable under base change passes from `f` to `pullback.snd f g`. -/
-lemma bc {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange] {X Y S : Scheme.{u}}
+lemma bc {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange] {X Y S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (hf : P f) : P (pullback.snd f g) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback f g) hf
 
 /-- **Two proper smooth morphisms to the limit of a cofiltered system of affine schemes are base
 changes of proper smooth morphisms to one common stage.** -/
 theorem exists_common_stage_properSmoothModels {I : Type u} [Category.{u} I] [IsCofiltered I]
-    (D : I ⥤ Scheme.{u}) [∀ i, IsAffine (D.obj i)] (c : Cone D) (hc : IsLimit c)
-    (X Y : Over c.pt) (hXp : IsProper X.hom) (hXs : Smooth X.hom) (hYp : IsProper Y.hom)
-    (hYs : Smooth Y.hom) :
-    ∃ (j : I) (X₁ : Scheme.{u}) (x : X₁ ⟶ D.obj j) (gX : X.left ⟶ X₁)
-      (Y₁ : Scheme.{u}) (y : Y₁ ⟶ D.obj j) (gY : Y.left ⟶ Y₁),
-      IsProper x ∧ Smooth x ∧ IsProper y ∧ Smooth y ∧
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ i, AlgebraicGeometry.IsAffine (D.obj i)] (c : Cone D) (hc : IsLimit c)
+    (X Y : Over c.pt) (hXp : AlgebraicGeometry.IsProper X.hom) (hXs : AlgebraicGeometry.Smooth X.hom) (hYp : AlgebraicGeometry.IsProper Y.hom)
+    (hYs : AlgebraicGeometry.Smooth Y.hom) :
+    ∃ (j : I) (X₁ : AlgebraicGeometry.Scheme.{u}) (x : X₁ ⟶ D.obj j) (gX : X.left ⟶ X₁)
+      (Y₁ : AlgebraicGeometry.Scheme.{u}) (y : Y₁ ⟶ D.obj j) (gY : Y.left ⟶ Y₁),
+      AlgebraicGeometry.IsProper x ∧ AlgebraicGeometry.Smooth x ∧ AlgebraicGeometry.IsProper y ∧ AlgebraicGeometry.Smooth y ∧
         IsPullback gX X.hom x (c.π.app j) ∧ IsPullback gY Y.hom y (c.π.app j) := by
   obtain ⟨jX, X₁, x₁, gX, hx₁p, hx₁s, hpbX⟩ := exists_stage_properSmoothModel D c hc X.hom
   obtain ⟨jY, Y₁, y₁, gY, hy₁p, hy₁s, hpbY⟩ := exists_stage_properSmoothModel D c hc Y.hom
   obtain ⟨j, kX, kY, -⟩ := IsCofilteredOrEmpty.cone_objs jX jY
-  exact ⟨j, _, _, _, _, _, _, bc (P := @IsProper) _ _ hx₁p, bc (P := @Smooth) _ _ hx₁s,
-    bc (P := @IsProper) _ _ hy₁p, bc (P := @Smooth) _ _ hy₁s,
+  exact ⟨j, _, _, _, _, _, _, bc (P := @AlgebraicGeometry.IsProper) _ _ hx₁p, bc (P := @AlgebraicGeometry.Smooth) _ _ hx₁s,
+    bc (P := @AlgebraicGeometry.IsProper) _ _ hy₁p, bc (P := @AlgebraicGeometry.Smooth) _ _ hy₁s,
     isPullback_lift_snd_of_isPullback D c kX X.hom gX hpbX,
     isPullback_lift_snd_of_isPullback D c kY Y.hom gY hpbY⟩
 
@@ -213,15 +215,15 @@ instance : IsNoetherianRing (bottomRing K) := isNoetherianRing_adjoinFinset_int 
 
 /-- The structure morphism `Spec ℤ[i] ⟶ Spec ℤ[∅]` of a stage. -/
 def stageToBottom (i : Finset K) :
-    (specAdjoinFinsetDiagram K).obj (op i) ⟶ Spec (CommRingCat.of (bottomRing K)) :=
+    (specAdjoinFinsetDiagram K).obj (op i) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (bottomRing K)) :=
   (specAdjoinFinsetDiagram K).map (homOfLE (Finset.empty_subset i)).op
 
 /-- The morphism `Spec ℤ[i] ⟶ Spec ℤ[∅]` is locally of finite type. -/
-instance (i : Finset K) : LocallyOfFiniteType (stageToBottom K i) := by
+instance (i : Finset K) : AlgebraicGeometry.LocallyOfFiniteType (stageToBottom K i) := by
   have hi := finiteType_adjoinFinset_int K i
-  change LocallyOfFiniteType (Spec.map ((Algebra.adjoinFinsetDiagram ℤ K).map
+  change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map ((Algebra.adjoinFinsetDiagram ℤ K).map
     (homOfLE (Finset.empty_subset i))))
-  refine HasRingHomProperty.Spec_iff.mpr ?_
+  refine AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr ?_
   apply RingHom.FiniteType.of_comp_finiteType
     (f := algebraMap ℤ (Algebra.adjoin ℤ ((∅ : Finset K) : Set K)))
   have he : ((Algebra.adjoinFinsetDiagram ℤ K).map (homOfLE (Finset.empty_subset i))).hom.comp
@@ -231,9 +233,9 @@ instance (i : Finset K) : LocallyOfFiniteType (stageToBottom K i) := by
   rwa [← he] at h
 
 /-- The morphism `Spec ℤ[i] ⟶ Spec ℤ[∅]` is quasi-compact. -/
-instance (i : Finset K) : QuasiCompact (stageToBottom K i) :=
+instance (i : Finset K) : AlgebraicGeometry.QuasiCompact (stageToBottom K i) :=
   have := isAffineHom_specAdjoinFinsetDiagram_map K (homOfLE (Finset.empty_subset i)).op
-  inferInstanceAs (QuasiCompact ((specAdjoinFinsetDiagram K).map
+  inferInstanceAs (AlgebraicGeometry.QuasiCompact ((specAdjoinFinsetDiagram K).map
     (homOfLE (Finset.empty_subset i)).op))
 
 /-- The stage maps to the bottom stage commute with the transitions. -/
@@ -245,7 +247,7 @@ lemma transition_comp_stageToBottom {i j : Finset K} (h : i ≤ j) :
   rfl
 
 /-- The morphism `Spec K ⟶ Spec ℤ[∅]`. -/
-def pointToBottom : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of (bottomRing K)) :=
+def pointToBottom : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of (bottomRing K)) :=
   (specAdjoinFinsetCone K).π.app (op ∅)
 
 /-- The projection `Spec K ⟶ Spec ℤ[i]` followed by `Spec ℤ[i] ⟶ Spec ℤ[∅]` is
@@ -259,7 +261,7 @@ end Stages
 /-! ### Systems over a base and their isomorphisms -/
 
 /-- A *system* over a scheme `B`: a scheme `S` over `B` with two schemes `X` and `Y` over `S`. -/
-structure RelativeSystem (B : Scheme.{u}) where
+structure RelativeSystem (B : AlgebraicGeometry.Scheme.{u}) where
   /-- The base of the system. -/
   S : Over B
   /-- The first family. -/
@@ -269,7 +271,7 @@ structure RelativeSystem (B : Scheme.{u}) where
 
 namespace RelativeSystem
 
-variable {B : Scheme.{u}}
+variable {B : AlgebraicGeometry.Scheme.{u}}
 
 /-- An isomorphism of systems over `B`. -/
 structure Iso (τ τ' : RelativeSystem B) where
@@ -310,27 +312,27 @@ def Iso.trans {τ τ' τ'' : RelativeSystem B} (e : Iso τ τ') (e' : Iso τ' τ
 proper, and there is a Fourier-Mukai kernel of a relative equivalence from the first to the
 second. -/
 def IsGood (τ : RelativeSystem B) : Prop :=
-  (LocallyOfFiniteType τ.S.hom ∧ QuasiCompact τ.S.hom) ∧
-    (Smooth τ.X.hom ∧ IsProper τ.X.hom) ∧ (Smooth τ.Y.hom ∧ IsProper τ.Y.hom) ∧
-      ∃ M : DerivedCategory (pullback τ.X.hom τ.Y.hom).Modules,
+  (AlgebraicGeometry.LocallyOfFiniteType τ.S.hom ∧ AlgebraicGeometry.QuasiCompact τ.S.hom) ∧
+    (AlgebraicGeometry.Smooth τ.X.hom ∧ AlgebraicGeometry.IsProper τ.X.hom) ∧ (AlgebraicGeometry.Smooth τ.Y.hom ∧ AlgebraicGeometry.IsProper τ.Y.hom) ∧
+      ∃ M : DerivedCategory (Limits.pullback τ.X.hom τ.Y.hom).Modules,
         IsRelativeEquivalenceKernel τ.X.hom τ.Y.hom M
 
 /-- The base change of a system along a point `p : T ⟶ B`, regarded over `T`. -/
-def baseS (τ : RelativeSystem B) {T : Scheme.{u}} (p : T ⟶ B) : Over T :=
+def baseS (τ : RelativeSystem B) {T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ B) : Over T :=
   (Over.pullback p).obj τ.S
 
 /-- The first family of the base change of a system. -/
-def baseX (τ : RelativeSystem B) {T : Scheme.{u}} (p : T ⟶ B) : Over (τ.baseS p).left :=
+def baseX (τ : RelativeSystem B) {T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ B) : Over (τ.baseS p).left :=
   (Over.pullback (pullback.fst τ.S.hom p)).obj τ.X
 
 /-- The second family of the base change of a system. -/
-def baseY (τ : RelativeSystem B) {T : Scheme.{u}} (p : T ⟶ B) : Over (τ.baseS p).left :=
+def baseY (τ : RelativeSystem B) {T : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ B) : Over (τ.baseS p).left :=
   (Over.pullback (pullback.fst τ.S.hom p)).obj τ.Y
 
 /-- **The fibres of the base change of a system at a point coming from an isomorphic system.**
 If `e : τ ≅ τ'`, and `p₀ : T ⟶ τ'.S` lies over `p`, then the fibre of the first family of the
 base change of `τ` along `p` at the induced section is the base change of `τ'.X` along `p₀`. -/
-lemma exists_section_fibre_iso {τ τ' : RelativeSystem B} (e : Iso τ τ') {T : Scheme.{u}}
+lemma exists_section_fibre_iso {τ τ' : RelativeSystem B} (e : Iso τ τ') {T : AlgebraicGeometry.Scheme.{u}}
     (p : T ⟶ B) (p₀ : T ⟶ τ'.S.left) (hp₀ : p₀ ≫ τ'.S.hom = p) :
     ∃ s : Over.mk (𝟙 T) ⟶ τ.baseS p,
       Nonempty ((Over.pullback p₀).obj τ'.X ≅ (Over.pullback s.left).obj (τ.baseX p)) ∧
@@ -338,7 +340,7 @@ lemma exists_section_fibre_iso {τ τ' : RelativeSystem B} (e : Iso τ τ') {T :
   let q : T ⟶ τ.S.left := p₀ ≫ e.eS.inv.left
   have hq : q ≫ τ.S.hom = p := by
     simp only [q, Category.assoc, Over.w e.eS.inv, hp₀]
-  let sl : T ⟶ pullback τ.S.hom p := pullback.lift q (𝟙 T) (by rw [hq, Category.id_comp])
+  let sl : T ⟶ Limits.pullback τ.S.hom p := pullback.lift q (𝟙 T) (by rw [hq, Category.id_comp])
   have hsl : sl ≫ pullback.snd τ.S.hom p = (Over.mk (𝟙 T)).hom := pullback.lift_snd _ _ _
   let s : Over.mk (𝟙 T) ⟶ τ.baseS p := Over.homMk sl hsl
   have hsq : s.left ≫ pullback.fst τ.S.hom p = q := pullback.lift_fst _ _ _
@@ -372,8 +374,8 @@ schemes `X` and `Y` over a field `K`, a `K`-linear exact equivalence
 `Y` over `Spec K`. The source deduces this from [Stacks, Tag 0G0D], [Stacks, Tag 0FYY] and
 [Stacks, Tag 0G0E]. -/
 def DerivedEquivalenceHasRelativeKernel (K : Type u) [Field K] : Prop :=
-  ∀ A B : Over (Spec (CommRingCat.of K)),
-    Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+  ∀ A B : Over (AlgebraicGeometry.Spec (CommRingCat.of K)),
+    AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
       (letI : Linear K A.left.Modules := modulesLinear K A
        letI : Linear K B.left.Modules := modulesLinear K B
        ∃ e : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory A.left ≌
@@ -382,7 +384,7 @@ def DerivedEquivalenceHasRelativeKernel (K : Type u) [Field K] : Prop :=
            ∃ h : e.functor.CommShift ℤ,
              letI := h
              e.functor.IsTriangulated) →
-        ∃ M : DerivedCategory (pullback A.hom B.hom).Modules,
+        ∃ M : DerivedCategory (Limits.pullback A.hom B.hom).Modules,
           IsRelativeEquivalenceKernel A.hom B.hom M
 
 /-! ### The descent of a kernel over `Spec K` to a good system over `Spec ℤ[∅]` -/
@@ -395,11 +397,11 @@ relative equivalence from `X` to `Y` over `Spec K`. Then there are a good system
 theorem exists_goodSystem_of_isRelativeEquivalenceKernel
     (h09RFobj : PerfectDescendsAlongBaseChangedTower.{u, u})
     (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{u, u})
-    {K : Type u} [Field K] (X Y : Over (Spec (CommRingCat.of K)))
-    [Smooth X.hom] [IsProper X.hom] [Smooth Y.hom] [IsProper Y.hom]
-    {M : DerivedCategory (pullback X.hom Y.hom).Modules}
+    {K : Type u} [Field K] (X Y : Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
+    [AlgebraicGeometry.Smooth X.hom] [AlgebraicGeometry.IsProper X.hom] [AlgebraicGeometry.Smooth Y.hom] [AlgebraicGeometry.IsProper Y.hom]
+    {M : DerivedCategory (Limits.pullback X.hom Y.hom).Modules}
     (hM : IsRelativeEquivalenceKernel X.hom Y.hom M) :
-    ∃ (τ₀ : RelativeSystem (Spec (CommRingCat.of (bottomRing K)))) (p₀ : Spec (.of K) ⟶ τ₀.S.left),
+    ∃ (τ₀ : RelativeSystem (AlgebraicGeometry.Spec (CommRingCat.of (bottomRing K)))) (p₀ : AlgebraicGeometry.Spec (.of K) ⟶ τ₀.S.left),
       τ₀.IsGood ∧ p₀ ≫ τ₀.S.hom = pointToBottom K ∧
         Nonempty (X ≅ (Over.pullback p₀).obj τ₀.X) ∧
         Nonempty (Y ≅ (Over.pullback p₀).obj τ₀.Y) := by
@@ -413,10 +415,10 @@ theorem exists_goodSystem_of_isRelativeEquivalenceKernel
   have := hys
   -- the descent situation with base `j`
   let DS := finsetDescentSituation K j.unop
-  have : @Smooth X₁ (DS.stage DS.base) x := hxs
-  have : @IsProper X₁ (DS.stage DS.base) x := hxp
-  have : @Smooth Y₁ (DS.stage DS.base) y := hys
-  have : @IsProper Y₁ (DS.stage DS.base) y := hyp
+  have : @AlgebraicGeometry.Smooth X₁ (DS.stage DS.base) x := hxs
+  have : @AlgebraicGeometry.IsProper X₁ (DS.stage DS.base) x := hxp
+  have : @AlgebraicGeometry.Smooth Y₁ (DS.stage DS.base) y := hys
+  have : @AlgebraicGeometry.IsProper Y₁ (DS.stage DS.base) y := hyp
   -- the kernel, moved onto the limit of the tower
   have hM' := isRelativeEquivalenceKernel_derivedPullback_of_iso X.hom Y.hom
     hX₂.isoPullback.symm hY₂.isoPullback.symm (f₁ := pullback.snd x (c.π.app j))
@@ -424,18 +426,18 @@ theorem exists_goodSystem_of_isRelativeEquivalenceKernel
   obtain ⟨i, hi, Ki, hKi⟩ := exists_isRelativeEquivalenceKernel_of_descentSituation_of_isNoetherian
     DS h09RFobj h09RFiso (fun i => isNoetherian_specAdjoinFinsetDiagram_obj K (Opposite.op i))
     diagonalKernelAndConvolutionPerfectOfNoetherian x y hM'
-  let S₀ : Over (Spec (CommRingCat.of (bottomRing K))) := Over.mk (stageToBottom K i)
-  let τ₀ : RelativeSystem (Spec (CommRingCat.of (bottomRing K))) :=
+  let S₀ : Over (AlgebraicGeometry.Spec (CommRingCat.of (bottomRing K))) := Over.mk (stageToBottom K i)
+  let τ₀ : RelativeSystem (AlgebraicGeometry.Spec (CommRingCat.of (bottomRing K))) :=
     ⟨S₀, Over.mk (pullback.snd x (DS.transition hi)), Over.mk (pullback.snd y (DS.transition hi))⟩
   have hgood : τ₀.IsGood :=
-    ⟨⟨inferInstanceAs (LocallyOfFiniteType (stageToBottom K i)),
-      inferInstanceAs (QuasiCompact (stageToBottom K i))⟩,
-      ⟨bc (P := @Smooth) _ _ ‹_›, bc (P := @IsProper) _ _ ‹_›⟩,
-      ⟨bc (P := @Smooth) _ _ ‹_›, bc (P := @IsProper) _ _ ‹_›⟩, Ki, hKi⟩
-  let p₀ : Spec (CommRingCat.of K) ⟶ τ₀.S.left := c.π.app (op i)
+    ⟨⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (stageToBottom K i)),
+      inferInstanceAs (AlgebraicGeometry.QuasiCompact (stageToBottom K i))⟩,
+      ⟨bc (P := @AlgebraicGeometry.Smooth) _ _ ‹_›, bc (P := @AlgebraicGeometry.IsProper) _ _ ‹_›⟩,
+      ⟨bc (P := @AlgebraicGeometry.Smooth) _ _ ‹_›, bc (P := @AlgebraicGeometry.IsProper) _ _ ‹_›⟩, Ki, hKi⟩
+  let p₀ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ τ₀.S.left := c.π.app (op i)
   have hp₀ : p₀ ≫ τ₀.S.hom = pointToBottom K := projection_comp_stageToBottom K i
   have hpt : p₀ ≫ DS.transition hi = c.π.app j := DS.projection_comp_transition hi
-  have fibre : ∀ (Z : Over (Spec (CommRingCat.of K))) {Z₁ : Scheme.{u}}
+  have fibre : ∀ (Z : Over (AlgebraicGeometry.Spec (CommRingCat.of K))) {Z₁ : AlgebraicGeometry.Scheme.{u}}
       (z : Z₁ ⟶ DS.stage DS.base) (g : Z.left ⟶ Z₁), IsPullback g Z.hom z (c.π.app j) →
       Nonempty (Z ≅ (Over.pullback p₀).obj (Over.mk (pullback.snd z (DS.transition hi)))) := by
     intro Z Z₁ z g hpb
@@ -461,15 +463,15 @@ theorem exists_countable_relativeEquivalenceKernels_of_hasRelativeKernel
     (h09RFiso : PerfectIsoDescendsAlongBaseChangedTower.{u, u})
     (K : Type u) [Field K] (hkernel : DerivedEquivalenceHasRelativeKernel K) :
     ∃ (I : Type (u + 1)) (_ : Countable I)
-      (S : I → Over (Spec (.of K)))
+      (S : I → Over (AlgebraicGeometry.Spec (.of K)))
       (X Y : (i : I) → Over (S i).left)
-      (M : (i : I) → DerivedCategory (pullback (X i).hom (Y i).hom).Modules)
-      (_ : ∀ i, LocallyOfFiniteType (S i).hom ∧ QuasiCompact (S i).hom)
-      (_ : ∀ i, Smooth (X i).hom ∧ IsProper (X i).hom)
-      (_ : ∀ i, Smooth (Y i).hom ∧ IsProper (Y i).hom)
+      (M : (i : I) → DerivedCategory (Limits.pullback (X i).hom (Y i).hom).Modules)
+      (_ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (S i).hom ∧ AlgebraicGeometry.QuasiCompact (S i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (X i).hom ∧ AlgebraicGeometry.IsProper (X i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (Y i).hom ∧ AlgebraicGeometry.IsProper (Y i).hom)
       (_ : ∀ i, IsRelativeEquivalenceKernel (X i).hom (Y i).hom (M i)),
-      ∀ (A B : Over (Spec (.of K))),
-        Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+      ∀ (A B : Over (AlgebraicGeometry.Spec (.of K))),
+        AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
           (letI : Linear K A.left.Modules := modulesLinear K A
            letI : Linear K B.left.Modules := modulesLinear K B
            ∃ e : Stacks.Perfect.BoundedLocallyFreeComplexes.PerfectDerivedCategory A.left ≌
@@ -478,17 +480,17 @@ theorem exists_countable_relativeEquivalenceKernels_of_hasRelativeKernel
                ∃ h : e.functor.CommShift ℤ,
                  letI := h
                  e.functor.IsTriangulated) →
-            ∃ (i : I) (s : Over.mk (𝟙 (Spec (.of K))) ⟶ S i),
+            ∃ (i : I) (s : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of K))) ⟶ S i),
               Nonempty (A ≅ (Over.pullback s.left).obj (X i)) ∧
                 Nonempty (B ≅ (Over.pullback s.left).obj (Y i)) := by
   classical
-  let Bs := Spec (CommRingCat.of (bottomRing K))
+  let Bs := AlgebraicGeometry.Spec (CommRingCat.of (bottomRing K))
   -- representatives of the isomorphism classes of finite-type schemes over `Bs`
-  let P : Over Bs → Prop := fun Z => LocallyOfFiniteType Z.hom ∧ QuasiCompact Z.hom
-  let Q := Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory P))
+  let P : Over Bs → Prop := fun Z => AlgebraicGeometry.LocallyOfFiniteType Z.hom ∧ AlgebraicGeometry.QuasiCompact Z.hom
+  let Q := _root_.Quotient (isIsomorphicSetoid (ObjectProperty.FullSubcategory P))
   have hQ : Countable Q := countable_isomorphismClasses_of_finiteType (bottomRing K)
   let rep (q : Q) : Over Bs := (Quotient.out q).obj
-  have hrep (q : Q) : LocallyOfFiniteType (rep q).hom ∧ QuasiCompact (rep q).hom :=
+  have hrep (q : Q) : AlgebraicGeometry.LocallyOfFiniteType (rep q).hom ∧ AlgebraicGeometry.QuasiCompact (rep q).hom :=
     (Quotient.out q).property
   have hHom (q q' : Q) : Countable (rep q ⟶ rep q') := by
     have := (hrep q).1
@@ -518,15 +520,15 @@ theorem exists_countable_relativeEquivalenceKernels_of_hasRelativeKernel
   · obtain ⟨⟨h₁, h₂⟩, -⟩ := (hτ i).1
     have := h₁
     have := h₂
-    exact ⟨bc (P := @LocallyOfFiniteType) _ _ h₁, bc (P := @QuasiCompact) _ _ h₂⟩
+    exact ⟨bc (P := @AlgebraicGeometry.LocallyOfFiniteType) _ _ h₁, bc (P := @AlgebraicGeometry.QuasiCompact) _ _ h₂⟩
   · obtain ⟨-, ⟨h₁, h₂⟩, -⟩ := (hτ i).1
     have := h₁
     have := h₂
-    exact ⟨bc (P := @Smooth) _ _ h₁, bc (P := @IsProper) _ _ h₂⟩
+    exact ⟨bc (P := @AlgebraicGeometry.Smooth) _ _ h₁, bc (P := @AlgebraicGeometry.IsProper) _ _ h₂⟩
   · obtain ⟨-, -, ⟨h₁, h₂⟩, -⟩ := (hτ i).1
     have := h₁
     have := h₂
-    exact ⟨bc (P := @Smooth) _ _ h₁, bc (P := @IsProper) _ _ h₂⟩
+    exact ⟨bc (P := @AlgebraicGeometry.Smooth) _ _ h₁, bc (P := @AlgebraicGeometry.IsProper) _ _ h₂⟩
   · obtain ⟨-, ⟨hXs, hXp⟩, ⟨hYs, hYp⟩, -⟩ := (hτ i).1
     have := hXs
     have := hXp
@@ -558,13 +560,13 @@ theorem exists_countable_relativeEquivalenceKernels_of_hasRelativeKernel
       exact ⟨(ObjectProperty.ι P).mapIso e⟩
     obtain ⟨e₁⟩ := repIso ZS
     -- a smooth proper family over `τ₀.S` is isomorphic to a family over a representative
-    have family : ∀ Z : Over τ₀.S.left, Smooth Z.hom → IsProper Z.hom →
+    have family : ∀ Z : Over τ₀.S.left, AlgebraicGeometry.Smooth Z.hom → AlgebraicGeometry.IsProper Z.hom →
         ∃ (q : Q) (m : rep q ⟶ rep (Quotient.mk _ ZS)) (e : Z.left ≅ (rep q).left),
           e.hom ≫ m.left = Z.hom ≫ e₁.inv.left := by
       intro Z hZs hZp
       let ZZ : ObjectProperty.FullSubcategory P := ⟨Over.mk (Z.hom ≫ τ₀.S.hom),
-        inferInstanceAs (LocallyOfFiniteType (Z.hom ≫ τ₀.S.hom)),
-        inferInstanceAs (QuasiCompact (Z.hom ≫ τ₀.S.hom))⟩
+        inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (Z.hom ≫ τ₀.S.hom)),
+        inferInstanceAs (AlgebraicGeometry.QuasiCompact (Z.hom ≫ τ₀.S.hom))⟩
       obtain ⟨e₂⟩ := repIso ZZ
       exact ⟨_, e₂.hom ≫ Over.homMk Z.hom rfl ≫ e₁.inv, (Over.forget _).mapIso e₂.symm, by
         change e₂.inv.left ≫ (e₂.hom ≫ Over.homMk Z.hom rfl ≫ e₁.inv).left = _
@@ -581,3 +583,4 @@ theorem exists_countable_relativeEquivalenceKernels_of_hasRelativeKernel
     exact ⟨i, s, ⟨eA ≪≫ fX⟩, ⟨eB ≪≫ fY⟩⟩
 
 end AlgebraicGeometry
+end Stacks

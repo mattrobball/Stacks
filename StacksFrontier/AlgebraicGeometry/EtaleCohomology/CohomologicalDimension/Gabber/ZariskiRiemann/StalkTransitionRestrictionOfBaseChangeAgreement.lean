@@ -143,18 +143,18 @@ proper model and a germ `γ` of `R^q j_* F` at `s₀`, the image of `γ` in
 `H^q(P_Y, F|)`, `P_Y = η ×_Y Spec 𝒪^{sh}_{Y, s₀}`, under the isomorphism of Stacks 03Q9
 `AlgebraicGeometry.higherDirectImageStalkIso`, read in the inverse image
 `Stacks.EtaleCohomology.etaleAbelianInverseImage`. -/
-def stalkStrictHenselizationClass (M : ProperModel B)
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.stalkStrictHenselizationClass (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (s₀ : Spec (.of Ω) ⟶ M.Y)
     (γ : (smallEtaleStalkAb s₀).obj (((smallEtalePushforwardAb M.j).rightDerived q).obj F)) :
     Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0}
-        (strictHenselizationBaseChangeToSource (BigEtaleSite.containing M.Y)
-          (BigEtaleSite.contains_containing M.Y) M.j (geometricPointOf s₀))).obj F) q :=
-  Ext.comp ((higherDirectImageStalkIso (BigEtaleSite.containing M.Y)
-      (BigEtaleSite.contains_containing M.Y) M.j (geometricPointOf s₀) q F).hom γ)
+        (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y)
+          (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) M.j (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s₀))).obj F) q :=
+  Ext.comp ((Stacks.AlgebraicGeometry.higherDirectImageStalkIso (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y)
+      (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) M.j (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s₀) q F).hom γ)
     (Ext.mk₀ ((smallEtalePullbackAbIsoInverseImage
-      (strictHenselizationBaseChangeToSource (BigEtaleSite.containing M.Y)
-        (BigEtaleSite.contains_containing M.Y) M.j (geometricPointOf s₀))).hom.app F))
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y)
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) M.j (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s₀))).hom.app F))
     (add_zero q)
 
 omit [IsDomain B] in
@@ -163,9 +163,9 @@ omit [IsDomain B] in
 refinement is the stalk at `s` of the bounded below base change map of the square
 `𝟙 ≫ j = j' ≫ π` (`Stacks.EtaleCohomology.higherBaseChangeMapAb`), followed by the
 identification of the two inverse images along `𝟙`. -/
-theorem Refinement.stalkTransition_eq_higherBaseChangeMapAb
-    (hagree : UnboundedHigherBaseChangeAgreement.{u}) {M' M : ProperModel B}
-    (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_eq_higherBaseChangeMapAb
+    (hagree : UnboundedHigherBaseChangeAgreement.{u}) {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B}
+    (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ M'.Y) :
     φ.stalkTransition F q s =
@@ -190,24 +190,24 @@ the stalk formula of Stacks 03Q9 for the square `𝟙 ≫ j = j' ≫ π`
 (`AlgebraicGeometry.higherBaseChangeStalkHom_comp_higherDirectImageStalkIso_hom`) the image of
 `γ` under the stalk of the bounded below base change map is carried by the isomorphism of 03Q9
 on `Y'` to the pull back of the class along `ρ_m`, which vanishes. -/
-theorem Refinement.stalkTransition_apply_eq_zero
-    (hagree : UnboundedHigherBaseChangeAgreement.{u}) {M' M : ProperModel B}
-    (φ : Refinement M' M)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_apply_eq_zero
+    (hagree : UnboundedHigherBaseChangeAgreement.{u}) {M' M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B}
+    (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M)
     (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
     {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (s : Spec (.of Ω) ⟶ M'.Y)
-    (m : ↥(etaleLocalRing (BigEtaleSite.containing M.Y) M.Y
-        (BigEtaleSite.contains_containing M.Y) (geometricPointOf (s ≫ φ.π))) →+*
-      ↥(etaleLocalRing (BigEtaleSite.containing M'.Y) M'.Y
-        (BigEtaleSite.contains_containing M'.Y) (geometricPointOf s)))
-    (hm : strictHenselizationToBase (BigEtaleSite.containing M'.Y) M'.Y
-        (BigEtaleSite.contains_containing M'.Y) (geometricPointOf s) ≫ φ.π =
-      Spec.map (CommRingCat.ofHom m) ≫ strictHenselizationToBase (BigEtaleSite.containing M.Y)
-        M.Y (BigEtaleSite.contains_containing M.Y) (geometricPointOf (s ≫ φ.π)))
-    (hpt : geometricPointToStrictHenselization (BigEtaleSite.containing M'.Y) M'.Y
-        (BigEtaleSite.contains_containing M'.Y) (geometricPointOf s) ≫
+    (m : ↥(Stacks.AlgebraicGeometry.etaleLocalRing (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y) M.Y
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf (s ≫ φ.π))) →+*
+      ↥(Stacks.AlgebraicGeometry.etaleLocalRing (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y) M'.Y
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y) (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s)))
+    (hm : Stacks.AlgebraicGeometry.strictHenselizationToBase (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y) M'.Y
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y) (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s) ≫ φ.π =
+      Spec.map (CommRingCat.ofHom m) ≫ Stacks.AlgebraicGeometry.strictHenselizationToBase (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y)
+        M.Y (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf (s ≫ φ.π)))
+    (hpt : Stacks.AlgebraicGeometry.geometricPointToStrictHenselization (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y) M'.Y
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y) (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s) ≫
         Spec.map (CommRingCat.ofHom m) =
-      geometricPointToStrictHenselization (BigEtaleSite.containing M.Y) M.Y
-        (BigEtaleSite.contains_containing M.Y) (geometricPointOf (s ≫ φ.π)))
+      Stacks.AlgebraicGeometry.geometricPointToStrictHenselization (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y) M.Y
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf (s ≫ φ.π)))
     (γ : (smallEtaleStalkAb (s ≫ φ.π)).obj
       (((smallEtalePushforwardAb M.j).rightDerived q).obj F))
     (hres : etaleCohomologyRestrictionMap.{u, 0, u + 1}
@@ -215,41 +215,41 @@ theorem Refinement.stalkTransition_apply_eq_zero
         (M.stalkStrictHenselizationClass F q (s ≫ φ.π) γ) = 0) :
     φ.stalkTransition F q s γ = 0 := by
   have w : M'.j ≫ φ.π = 𝟙 _ ≫ M.j := by rw [Category.id_comp, φ.fac]
-  have key := higherBaseChangeStalkHom_comp_higherDirectImageStalkIso_hom
-    (BigEtaleSite.containing M'.Y) (BigEtaleSite.containing M.Y)
-    (BigEtaleSite.contains_containing M'.Y) (BigEtaleSite.contains_containing M.Y) w
-    (geometricPointOf s) (Spec.map (CommRingCat.ofHom m)) hm.symm hpt q F
+  have key := Stacks.AlgebraicGeometry.higherBaseChangeStalkHom_comp_higherDirectImageStalkIso_hom
+    (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y) (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y)
+    (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y) (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) w
+    (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s) (Spec.map (CommRingCat.ofHom m)) hm.symm hpt q F
   have hpull := etaleCohomologyPullback_eq_zero_of_restrictionMap_eq_zero
-    (strictHenselizationBaseChangeSquareMap (BigEtaleSite.containing M'.Y)
-      (BigEtaleSite.containing M.Y) (BigEtaleSite.contains_containing M'.Y)
-      (BigEtaleSite.contains_containing M.Y) w (geometricPointOf s)
+    (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSquareMap (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y)
+      (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y) (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y)
+      (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) w (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s)
       (Spec.map (CommRingCat.ofHom m)) hm.symm)
     ((smallEtalePullbackAbIsoInverseImage
-      (strictHenselizationBaseChangeToSource (BigEtaleSite.containing M.Y)
-        (BigEtaleSite.contains_containing M.Y) M.j (geometricPointOf (s ≫ φ.π)))).app F)
-    ((strictHenselizationBaseChangeSquarePullbackHom (BigEtaleSite.containing M'.Y)
-      (BigEtaleSite.containing M.Y) (BigEtaleSite.contains_containing M'.Y)
-      (BigEtaleSite.contains_containing M.Y) w (geometricPointOf s)
+      (Stacks.AlgebraicGeometry.strictHenselizationBaseChangeToSource (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y)
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) M.j (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf (s ≫ φ.π)))).app F)
+    ((Stacks.AlgebraicGeometry.strictHenselizationBaseChangeSquarePullbackHom (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y)
+      (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y) (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y)
+      (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) w (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s)
       (Spec.map (CommRingCat.ofHom m)) hm.symm).app F)
-    ((higherDirectImageStalkIso (BigEtaleSite.containing M.Y)
-      (BigEtaleSite.contains_containing M.Y) M.j (geometricPointOf (s ≫ φ.π)) q F).hom γ) hres
-  have h0 : (higherDirectImageStalkIso (BigEtaleSite.containing M'.Y)
-      (BigEtaleSite.contains_containing M'.Y) M'.j (geometricPointOf s) q
+    ((Stacks.AlgebraicGeometry.higherDirectImageStalkIso (Stacks.AlgebraicGeometry.BigEtaleSite.containing M.Y)
+      (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M.Y) M.j (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf (s ≫ φ.π)) q F).hom γ) hres
+  have h0 : (Stacks.AlgebraicGeometry.higherDirectImageStalkIso (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y)
+      (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y) M'.j (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s) q
       ((smallEtalePullbackAb (𝟙 _)).obj F)).hom
         (((higherBaseChangeStalkHom φ.π M.j M'.j (𝟙 _) w s).app q).app F γ) = 0 :=
     (ConcreteCategory.comp_apply _ _ γ).symm.trans
       ((ConcreteCategory.congr_hom key γ).trans ((ConcreteCategory.comp_apply _ _ γ).trans hpull))
   have hb : ((higherBaseChangeStalkHom φ.π M.j M'.j (𝟙 _) w s).app q).app F γ = 0 := by
     have hinj := ((ConcreteCategory.isIso_iff_bijective
-      (higherDirectImageStalkIso (BigEtaleSite.containing M'.Y)
-        (BigEtaleSite.contains_containing M'.Y) M'.j (geometricPointOf s) q
+      (Stacks.AlgebraicGeometry.higherDirectImageStalkIso (Stacks.AlgebraicGeometry.BigEtaleSite.containing M'.Y)
+        (Stacks.AlgebraicGeometry.BigEtaleSite.contains_containing M'.Y) M'.j (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.geometricPointOf s) q
         ((smallEtalePullbackAb (𝟙 _)).obj F)).hom).1 inferInstance).1
     exact hinj (h0.trans (map_zero _).symm)
   have hb' : (smallEtaleStalkAb s).map
       ((higherBaseChangeMapAb φ.π M.j M'.j (𝟙 _) w q).app F)
         (((smallEtaleStalkPullbackAbIso φ.π s).app
           (((smallEtalePushforwardAb M.j).rightDerived q).obj F)).inv γ) = 0 := hb
-  rw [Refinement.stalkTransition_eq_higherBaseChangeMapAb hagree φ F q s, Functor.map_comp]
+  rw [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_eq_higherBaseChangeMapAb hagree φ F q s, Functor.map_comp]
   exact (congrArg (ConcreteCategory.hom ((smallEtaleStalkAb s).map
     (((smallEtalePushforwardAb M'.j).rightDerived q).map
       ((smallEtalePullbackAbIsoEtaleAbelianInverseImage (𝟙 _)).hom.app F)))) hb').trans
@@ -265,9 +265,9 @@ isomorphism of Stacks 03Q9
 (`AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.stalkStrictHenselizationClass`), and the
 implication is
 `AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.stalkTransition_apply_eq_zero`. -/
-theorem stalkTransitionRestriction_of_agreement
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.stalkTransitionRestriction_of_agreement
     (hagree : UnboundedHigherBaseChangeAgreement.{u}) :
-    StalkTransitionStrictHenselizationRestriction.{u} := by
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.StalkTransitionStrictHenselizationRestriction.{u} := by
   intro B _ _ F q M Ω _ _ s₀ γ
   refine ⟨M.stalkStrictHenselizationClass F q s₀ γ, ?_⟩
   intro M' φ s h m hm hpt hres
@@ -280,9 +280,9 @@ compatibility clause, in kernel form):
 `AlgebraicGeometry.Scheme.ZariskiRiemann.StalkTransitionStrictHenselizationRestriction` holds.
 It is `AlgebraicGeometry.Scheme.ZariskiRiemann.stalkTransitionRestriction_of_agreement` with
 `Stacks.EtaleCohomology.unboundedHigherBaseChangeAgreement`. -/
-theorem stalkTransitionStrictHenselizationRestriction :
-    StalkTransitionStrictHenselizationRestriction.{u} :=
-  stalkTransitionRestriction_of_agreement unboundedHigherBaseChangeAgreement
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.stalkTransitionStrictHenselizationRestriction :
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.StalkTransitionStrictHenselizationRestriction.{u} :=
+  Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.stalkTransitionRestriction_of_agreement unboundedHigherBaseChangeAgreement
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 

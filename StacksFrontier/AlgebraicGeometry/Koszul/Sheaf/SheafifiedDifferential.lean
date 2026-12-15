@@ -76,9 +76,10 @@ transparency.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite PresheafOfModules Stacks Stacks.GradedAlgebra
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.PresheafOfModules Stacks Stacks.GradedAlgebra
 
 universe v u w
 
@@ -119,12 +120,12 @@ theorem exteriorKoszulDOf_mul (φ : ExteriorFunctional.{v, u, w, w} F)
     {p q p' q' n : ℤ} (hp : p' + 1 = p) (hq : q' + 1 = q) (hn : n + 1 = p + q)
     (hA : p' + q = n) (hB : p + q' = n) (X : Cᵒᵖ)
     (x : (exteriorAlgebraPiece p F).obj X) (y : (exteriorAlgebraPiece q F).obj X) :
-    Hom.app (exteriorKoszulDOf φ hn) X ((exteriorAlgebraMul F p q).app X x y) =
+    PresheafOfModules.Hom.app (exteriorKoszulDOf φ hn) X ((exteriorAlgebraMul F p q).app X x y) =
       SheafOfModules.gradedCast (fun t => (exteriorAlgebraPiece t F).obj X) hA
-          ((exteriorAlgebraMul F p' q).app X (Hom.app (exteriorKoszulDOf φ hp) X x) y) +
+          ((exteriorAlgebraMul F p' q).app X (PresheafOfModules.Hom.app (exteriorKoszulDOf φ hp) X x) y) +
         (Int.negOnePow p : ℤ) •
           SheafOfModules.gradedCast (fun t => (exteriorAlgebraPiece t F).obj X) hB
-            ((exteriorAlgebraMul F p q').app X x (Hom.app (exteriorKoszulDOf φ hq) X y)) := by
+            ((exteriorAlgebraMul F p q').app X x (PresheafOfModules.Hom.app (exteriorKoszulDOf φ hq) X y)) := by
   refine exteriorAlgebraPieceVal_injective n F X ?_
   rw [exteriorAlgebraPieceVal_exteriorKoszulDOf_mul φ p q hn X x y _
       (exteriorAlgebraPieceVal_mul F p q X x y),
@@ -141,12 +142,13 @@ end PresheafOfModules
 /-! ## The sheafified Koszul differential -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (φ : PresheafOfModules.ExteriorFunctional.{v, u, w, w} F.val)
 
 /-- **A local section of `⋀(F)` coming from a sectionwise exterior form**: the image of a local
@@ -154,20 +156,20 @@ section of the sectionwise exterior power of degree `n` under the sheafification
 local section of `⋀(F)` is of this form after restriction along a covering sieve, which is what
 `Stacks.liftSieve_mem` says. -/
 noncomputable abbrev exteriorUnit (n : ℤ) (X : Cᵒᵖ)
-    (s : (exteriorAlgebraPiece n F.val).obj X) :
+    (s : (PresheafOfModules.exteriorAlgebraPiece n F.val).obj X) :
     ((sheafifiedExteriorAlgebra J F).piece n).val.obj X :=
-  Hom.app (sheafifyUnit (𝟙 (toRingCat J Osharp).obj) (exteriorAlgebraPiece n F.val)) X s
+  PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.exteriorAlgebraPiece n F.val)) X s
 
 variable {J F}
 
 /-- The unit image of a sum is the sum of the unit images. -/
-theorem exteriorUnit_add (n : ℤ) (X : Cᵒᵖ) (s t : (exteriorAlgebraPiece n F.val).obj X) :
+theorem exteriorUnit_add (n : ℤ) (X : Cᵒᵖ) (s t : (PresheafOfModules.exteriorAlgebraPiece n F.val).obj X) :
     exteriorUnit J F n X (s + t) = exteriorUnit J F n X s + exteriorUnit J F n X t :=
   map_add _ _ _
 
 /-- The unit image of an integer multiple is that multiple of the unit image. -/
 theorem exteriorUnit_zsmul (n : ℤ) (X : Cᵒᵖ) (c : ℤ)
-    (s : (exteriorAlgebraPiece n F.val).obj X) :
+    (s : (PresheafOfModules.exteriorAlgebraPiece n F.val).obj X) :
     exteriorUnit J F n X (c • s) = c • exteriorUnit J F n X s :=
   map_zsmul _ _ _
 
@@ -179,16 +181,16 @@ modules**, from the homogeneous piece of degree `p` to the one of degree `q`, fo
 of the exterior algebra of the sections by `φ`. -/
 noncomputable def koszulD {p q : ℤ} (h : q + 1 = p) :
     (sheafifiedExteriorAlgebra J F).piece p ⟶ (sheafifiedExteriorAlgebra J F).piece q :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).map
+  (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map
     (PresheafOfModules.exteriorKoszulDOf φ h)
 
 /-- **The Koszul differential of `⋀(F)` on a unit image** is the unit image of the sectionwise
 Koszul differential. Since the unit images of local sections determine a morphism out of a
 sheafification, this characterizes `SheafOfModules.koszulD`. -/
 theorem koszulD_exteriorUnit {p q : ℤ} (h : q + 1 = p) (X : Cᵒᵖ)
-    (s : (exteriorAlgebraPiece p F.val).obj X) :
+    (s : (PresheafOfModules.exteriorAlgebraPiece p F.val).obj X) :
     (koszulD J F φ h).val.app X (exteriorUnit J F p X s) =
-      exteriorUnit J F q X (Hom.app (PresheafOfModules.exteriorKoszulDOf φ h) X s) :=
+      exteriorUnit J F q X (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ h) X s) :=
   PresheafOfModules.unit_naturality_apply _ X s
 
 /-- **The Koszul differential of `⋀(F)` read on a local lift.** If a local section of the piece
@@ -196,16 +198,16 @@ of degree `p` restricts to the unit image of a sectionwise exterior form `s`, th
 differential restricts to the unit image of the sectionwise differential of `s`. -/
 theorem koszulD_restrict {p q : ℤ} (h : q + 1 = p) {X Y : Cᵒᵖ} (f : X ⟶ Y)
     (b : ((sheafifiedExteriorAlgebra J F).piece p).val.obj X)
-    (s : (exteriorAlgebraPiece p F.val).obj Y)
+    (s : (PresheafOfModules.exteriorAlgebraPiece p F.val).obj Y)
     (hs : exteriorUnit J F p Y s = ((sheafifiedExteriorAlgebra J F).piece p).val.map f b) :
     ((sheafifiedExteriorAlgebra J F).piece q).val.map f ((koszulD J F φ h).val.app X b) =
-      exteriorUnit J F q Y (Hom.app (PresheafOfModules.exteriorKoszulDOf φ h) Y s) := by
+      exteriorUnit J F q Y (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ h) Y s) := by
   rw [← PresheafOfModules.naturality_apply, ← hs, koszulD_exteriorUnit]
 
 /-- **The Koszul differential of `⋀(F)` squares to zero.** -/
 theorem koszulD_comp_koszulD {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
     koszulD J F φ h ≫ koszulD J F φ h' = 0 := by
-  refine sheafification_hom_ext_apply (𝟙 (toRingCat J Osharp).obj) fun X s => ?_
+  refine PresheafOfModules.sheafification_hom_ext_apply (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) fun X s => ?_
   change (koszulD J F φ h').val.app X ((koszulD J F φ h).val.app X (exteriorUnit J F p X s)) = _
   rw [koszulD_exteriorUnit, koszulD_exteriorUnit, ← PresheafOfModules.comp_app_apply,
     PresheafOfModules.exteriorKoszulDOf_comp_exteriorKoszulDOf]
@@ -216,11 +218,11 @@ theorem koszulD_comp_koszulD {p q r : ℤ} (h : q + 1 = p) (h' : r + 1 = q) :
 sectionwise degree-one generator. -/
 theorem sheafifiedExteriorGenerator_apply (U : Cᵒᵖ) (e : F.val.obj U) :
     (sheafifiedExteriorGenerator J F).val.app U e =
-      exteriorUnit J F 1 U (Hom.app (exteriorAlgebraGen F.val) U e) := by
-  refine Eq.trans (congrArg (fun t => ((exteriorAlgebraGradedAlgebra F.val).sheafifyGen
-      (𝟙 (toRingCat J Osharp).obj) (exteriorAlgebraGen F.val)).val.app U t)
-      (PresheafOfModules.sheafifyCounitIso_inv_apply (𝟙 (toRingCat J Osharp).obj) F U e)) ?_
-  exact (exteriorAlgebraGradedAlgebra F.val).sheafifyGen_unit _ _ U e
+      exteriorUnit J F 1 U (PresheafOfModules.Hom.app (PresheafOfModules.exteriorAlgebraGen F.val) U e) := by
+  refine Eq.trans (congrArg (fun t => ((PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).sheafifyGen
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) (PresheafOfModules.exteriorAlgebraGen F.val)).val.app U t)
+      (PresheafOfModules.sheafifyCounitIso_inv_apply (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) F U e)) ?_
+  exact (PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).sheafifyGen_unit _ _ U e
 
 /-- **The defining equation of the Koszul differential, Stacks tag 062K item (2):** on a
 degree-one local section `e` of `⋀(F)`, that is, on a local section of `F`, the differential takes
@@ -231,11 +233,11 @@ theorem koszulD_exteriorGenerator (U : Cᵒᵖ) (e : F.val.obj U) :
         ((koszulD J F φ (show (0 : ℤ) + 1 = 1 by norm_num)).val.app U
           ((sheafifiedExteriorGenerator J F).val.app U e)) = φ.dual U e := by
   rw [sheafifiedExteriorGenerator_apply, koszulD_exteriorUnit]
-  refine (PresheafOfModules.sheafifyCounitIso_map_comp_apply (𝟙 (toRingCat J Osharp).obj)
-    (SheafOfModules.unit (toRingCat J Osharp)) (exteriorAlgebraPieceZeroIso F.val).hom
+  refine (PresheafOfModules.sheafifyCounitIso_map_comp_apply (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+    (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp)) (PresheafOfModules.exteriorAlgebraPieceZeroIso F.val).hom
     U _).trans ?_
-  refine (exteriorAlgebraPieceZeroIso_hom_apply F.val U _).trans ?_
-  rw [exteriorAlgebraPieceVal_exteriorKoszulDOf φ _ U _, exteriorAlgebraPieceVal_gen,
+  refine (PresheafOfModules.exteriorAlgebraPieceZeroIso_hom_apply F.val U _).trans ?_
+  rw [PresheafOfModules.exteriorAlgebraPieceVal_exteriorKoszulDOf φ _ U _, PresheafOfModules.exteriorAlgebraPieceVal_gen,
     Koszul.contraction, CliffordAlgebra.contractLeft_ι]
   exact ExteriorAlgebra.algebraMap_leftInverse
     (R := (Osharp.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj U) (F.val.obj U) (φ.dual U e)
@@ -258,65 +260,65 @@ theorem koszulD_mul {p q p' q' n : ℤ} (hp : p' + 1 = p) (hq : q' + 1 = q) (hn 
             (((sheafifiedExteriorAlgebra J F).mul p q').app U x
               ((koszulD J F φ hq).val.app U y)) := by
   refine Stacks.eq_of_isSeparated ((sheafifiedExteriorAlgebra J F).piece n)
-    (J.intersection_covering (Stacks.liftSieve_mem _ (exteriorAlgebraPiece p F.val) x)
-      (Stacks.liftSieve_mem _ (exteriorAlgebraPiece q F.val) y)) ?_
+    (J.intersection_covering (Stacks.liftSieve_mem _ (PresheafOfModules.exteriorAlgebraPiece p F.val) x)
+      (Stacks.liftSieve_mem _ (PresheafOfModules.exteriorAlgebraPiece q F.val) y)) ?_
   rintro Y f ⟨⟨x₀, hx₀⟩, ⟨y₀, hy₀⟩⟩
   have hx : exteriorUnit J F p (op Y) x₀ =
     ((sheafifiedExteriorAlgebra J F).piece p).val.map f.op x := hx₀
   have hy : exteriorUnit J F q (op Y) y₀ =
     ((sheafifiedExteriorAlgebra J F).piece q).val.map f.op y := hy₀
-  have hxy := ((exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
-    (𝟙 (toRingCat J Osharp).obj) p q f.op x y x₀ y₀ hx hy).symm
+  have hxy := ((PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
+    (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) p q f.op x y x₀ y₀ hx hy).symm
   have hdx := (koszulD_restrict J F φ hp f.op x x₀ hx).symm
   have hdy := (koszulD_restrict J F φ hq f.op y y₀ hy).symm
   have hR1 : ((sheafifiedExteriorAlgebra J F).piece (p' + q)).val.map f.op
         (((sheafifiedExteriorAlgebra J F).mul p' q).app U
           ((koszulD J F φ hp).val.app U x) y) =
       exteriorUnit J F (p' + q) (op Y)
-        ((exteriorAlgebraMul F.val p' q).app (op Y)
-          (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀) :=
-    (exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
-      (𝟙 (toRingCat J Osharp).obj) p' q f.op _ y _ y₀ hdx hy
+        ((PresheafOfModules.exteriorAlgebraMul F.val p' q).app (op Y)
+          (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀) :=
+    (PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) p' q f.op _ y _ y₀ hdx hy
   have hR2 : ((sheafifiedExteriorAlgebra J F).piece (p + q')).val.map f.op
         (((sheafifiedExteriorAlgebra J F).mul p q').app U x
           ((koszulD J F φ hq).val.app U y)) =
       exteriorUnit J F (p + q') (op Y)
-        ((exteriorAlgebraMul F.val p q').app (op Y) x₀
-          (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀)) :=
-    (exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
-      (𝟙 (toRingCat J Osharp).obj) p q' f.op x _ x₀ _ hx hdy
-  have hkey : Hom.app (PresheafOfModules.exteriorKoszulDOf φ hn) (op Y)
-        ((exteriorAlgebraMul F.val p q).app (op Y) x₀ y₀) =
-      gradedCast (fun t => (exteriorAlgebraPiece t F.val).obj (op Y)) hA
-          ((exteriorAlgebraMul F.val p' q).app (op Y)
-            (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀) +
+        ((PresheafOfModules.exteriorAlgebraMul F.val p q').app (op Y) x₀
+          (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀)) :=
+    (PresheafOfModules.exteriorAlgebraGradedAlgebra F.val).sheafify_mul_restrict
+      (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj) p q' f.op x _ x₀ _ hx hdy
+  have hkey : PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hn) (op Y)
+        ((PresheafOfModules.exteriorAlgebraMul F.val p q).app (op Y) x₀ y₀) =
+      gradedCast (fun t => (PresheafOfModules.exteriorAlgebraPiece t F.val).obj (op Y)) hA
+          ((PresheafOfModules.exteriorAlgebraMul F.val p' q).app (op Y)
+            (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀) +
         (Int.negOnePow p : ℤ) •
-          gradedCast (fun t => (exteriorAlgebraPiece t F.val).obj (op Y)) hB
-            ((exteriorAlgebraMul F.val p q').app (op Y) x₀
-              (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀)) :=
+          gradedCast (fun t => (PresheafOfModules.exteriorAlgebraPiece t F.val).obj (op Y)) hB
+            ((PresheafOfModules.exteriorAlgebraMul F.val p q').app (op Y) x₀
+              (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀)) :=
     PresheafOfModules.exteriorKoszulDOf_mul F.val φ hp hq hn hA hB (op Y) x₀ y₀
   have hmid : exteriorUnit J F n (op Y)
-        (gradedCast (fun t => (exteriorAlgebraPiece t F.val).obj (op Y)) hA
-            ((exteriorAlgebraMul F.val p' q).app (op Y)
-              (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀) +
+        (gradedCast (fun t => (PresheafOfModules.exteriorAlgebraPiece t F.val).obj (op Y)) hA
+            ((PresheafOfModules.exteriorAlgebraMul F.val p' q).app (op Y)
+              (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀) +
           (Int.negOnePow p : ℤ) •
-            gradedCast (fun t => (exteriorAlgebraPiece t F.val).obj (op Y)) hB
-              ((exteriorAlgebraMul F.val p q').app (op Y) x₀
-                (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀))) =
+            gradedCast (fun t => (PresheafOfModules.exteriorAlgebraPiece t F.val).obj (op Y)) hB
+              ((PresheafOfModules.exteriorAlgebraMul F.val p q').app (op Y) x₀
+                (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀))) =
       gradedCast (fun t => ((sheafifiedExteriorAlgebra J F).piece t).val.obj (op Y)) hA
           (exteriorUnit J F (p' + q) (op Y)
-            ((exteriorAlgebraMul F.val p' q).app (op Y)
-              (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀)) +
+            ((PresheafOfModules.exteriorAlgebraMul F.val p' q).app (op Y)
+              (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hp) (op Y) x₀) y₀)) +
         (Int.negOnePow p : ℤ) •
           gradedCast (fun t => ((sheafifiedExteriorAlgebra J F).piece t).val.obj (op Y)) hB
             (exteriorUnit J F (p + q') (op Y)
-              ((exteriorAlgebraMul F.val p q').app (op Y) x₀
-                (Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀))) := by
+              ((PresheafOfModules.exteriorAlgebraMul F.val p q').app (op Y) x₀
+                (PresheafOfModules.Hom.app (PresheafOfModules.exteriorKoszulDOf φ hq) (op Y) y₀))) := by
     rw [exteriorUnit_add, exteriorUnit_zsmul,
-      gradedCast_dependent (Y := fun t => (exteriorAlgebraPiece t F.val).obj (op Y))
+      gradedCast_dependent (Y := fun t => (PresheafOfModules.exteriorAlgebraPiece t F.val).obj (op Y))
         (Z := fun t => ((sheafifiedExteriorAlgebra J F).piece t).val.obj (op Y))
         (fun t s => exteriorUnit J F t (op Y) s) hA,
-      gradedCast_dependent (Y := fun t => (exteriorAlgebraPiece t F.val).obj (op Y))
+      gradedCast_dependent (Y := fun t => (PresheafOfModules.exteriorAlgebraPiece t F.val).obj (op Y))
         (Z := fun t => ((sheafifiedExteriorAlgebra J F).piece t).val.obj (op Y))
         (fun t s => exteriorUnit J F t (op Y) s) hB]
   have hRHS := restriction_gradedCast_add_zsmul
@@ -331,3 +333,4 @@ theorem koszulD_mul {p q p' q' n : ℤ} (hp : p' + 1 = p) (hq : q' + 1 = q) (hn 
 end SheafOfModules
 
 end
+end Stacks

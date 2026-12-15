@@ -91,15 +91,17 @@ standard one.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -121,10 +123,10 @@ localizes on the target ([Stacks, Tag 08FE], here
 `AlgebraicGeometry.DerivedChow.derivedPushforwardRestrictOpenIso`), and the derived pullback of
 the structure sheaf is the structure sheaf
 (`Stacks.Cohomology.DerivedPullbackUnit.derivedPullbackUnitIso`). -/
-def pushforwardUnitRestrictIso {T Z : Scheme.{u}} (iZ : Z ⟶ T) [IsAffineHom iZ] (O : T.Opens) :
+def pushforwardUnitRestrictIso {T Z : AlgebraicGeometry.Scheme.{u}} (iZ : Z ⟶ T) [AlgebraicGeometry.IsAffineHom iZ] (O : T.Opens) :
     (derivedPullback (ofScheme O.ι)).obj
         ((DerivedCategory.singleFunctor T.Modules 0).obj
-          ((Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf))) ≅
+          ((AlgebraicGeometry.Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf))) ≅
       (derivedPushforward (ofScheme (iZ ∣_ O))).obj
         (structureSheafSingle (iZ ⁻¹ᵁ O).toScheme) :=
   (derivedPullback (ofScheme O.ι)).mapIso
@@ -149,8 +151,8 @@ complex is `𝒪_A[0]`, whose cohomology is quasi-coherent, and its target compl
 map has the direct image on the *left*, so the two factors are exchanged by the commutativity
 constraint of [Stacks, Tag 0FPT]; the surviving `𝒪_A[0] ⊗^𝐋 Li^*M` on the right is cancelled by
 the left unit constraint of the same tag. -/
-def derivedProjectionFormulaUnitRightIso {A B : Scheme.{u}} (i : A ⟶ B) [QuasiCompact i]
-    [QuasiSeparated i] (M : DerivedCategory B.Modules)
+def derivedProjectionFormulaUnitRightIso {A B : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B) [AlgebraicGeometry.QuasiCompact i]
+    [AlgebraicGeometry.QuasiSeparated i] (M : DerivedCategory B.Modules)
     (hM : ∀ n : ℤ, ((DerivedCategory.homologyFunctor B.Modules n).obj M).IsQuasicoherent) :
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor B.sheaf).obj M).obj
         ((derivedPushforward (ofScheme i)).obj (structureSheafSingle A)) ≅
@@ -198,14 +200,14 @@ derivedProjectionFormulaUnitRightIso and DerivedChow.pushforwardUnitRestrictIso.
 statement, with the two geometric assertions that U ⟶ V is a closed immersion and is of finite \
 presentation, is chowDatum_fourierMukai"]
 theorem chowDatum_derivedPushforward_tensor_restrict_iso_of_isDQCoh
-    {X P T Z : Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) [IsClosedImmersion iZ]
+    {X P T Z : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) [AlgebraicGeometry.IsClosedImmersion iZ]
     (U : X.Opens) (V : P.Opens) (hb : IsIso ((iZ ≫ p) ∣_ U))
     (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V)
     (E : DerivedCategory T.Modules)
     (hE : (derivedPullback (ofScheme (q ⁻¹ᵁ V).ι)).obj E ≅
       (derivedPullback (ofScheme (q ⁻¹ᵁ V).ι)).obj
         ((DerivedCategory.singleFunctor T.Modules 0).obj
-          ((Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf))))
+          ((AlgebraicGeometry.Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf))))
     (K : DerivedCategory X.Modules)
     (hK : ∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) :
     Nonempty ((derivedPullback (ofScheme V.ι)).obj ((derivedPushforward (ofScheme q)).obj
@@ -223,12 +225,12 @@ theorem chowDatum_derivedPushforward_tensor_restrict_iso_of_isDQCoh
 
 section Morphism
 
-variable {X P T Z : Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
+variable {X P T Z : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
 
 /-- **`U ⟶ V` is a morphism over the base.**  If `p ≫ f = q ≫ g`, then the morphism
 `c ∘ (b|_U)⁻¹ : U ⟶ V` followed by `V ⟶ P ⟶ S` is `U ⟶ X ⟶ S`: precomposed with the
 isomorphism `W ≅ U`, both sides are the composite `W ⟶ T ⟶ S`. -/
-theorem chowDatumMorphism_comp_ι_comp {S : Scheme.{u}} (f : X ⟶ S) (g : P ⟶ S)
+theorem chowDatumMorphism_comp_ι_comp {S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : P ⟶ S)
     (hpq : p ≫ f = q ≫ g) (hb : IsIso ((iZ ≫ p) ∣_ U))
     (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V) :
     chowDatumMorphism p q iZ U V hb hW ≫ V.ι ≫ g = U.ι ≫ f := by
@@ -238,7 +240,7 @@ theorem chowDatumMorphism_comp_ι_comp {S : Scheme.{u}} (f : X ⟶ S) (g : P ⟶
     rw [← Category.assoc _ _ (V.ι ≫ g), chowDatumGraphIso_comp_chowDatumMorphism,
       ← Category.assoc _ _ f, chowDatumGraphIso_comp_ι]
     simp only [Category.assoc]
-    rw [morphismRestrict_ι_assoc, hpq]
+    rw [AlgebraicGeometry.morphismRestrict_ι_assoc, hpq]
   exact (cancel_epi (chowDatumGraphIso p q iZ U V hW)).mp h1
 
 /-- **The morphism `U ⟶ V` of [Stacks, Tag 0CSK] is of finite presentation**, as soon as
@@ -255,14 +257,14 @@ coming from the closed immersion itself. -/
 @[stacks 0CSK "the morphism U ⟶ V of the statement is of finite presentation, for X locally of \
 finite presentation over the base and P locally of finite type over it, which covers X of finite \
 presentation over A and P = P^n_A; the whole statement is chowDatum_fourierMukai"]
-theorem finitePresentation_chowDatumMorphism_of_locallyOfFinitePresentation {S : Scheme.{u}}
-    (f : X ⟶ S) (g : P ⟶ S) [LocallyOfFinitePresentation f] [LocallyOfFiniteType g]
+theorem finitePresentation_chowDatumMorphism_of_locallyOfFinitePresentation {S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (g : P ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.LocallyOfFiniteType g]
     (hpq : p ≫ f = q ≫ g) (hb : IsIso ((iZ ≫ p) ∣_ U))
-    (hc : IsClosedImmersion ((iZ ≫ q) ∣_ V))
+    (hc : AlgebraicGeometry.IsClosedImmersion ((iZ ≫ q) ∣_ V))
     (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V) :
     AlgebraicGeometry.FinitePresentation (chowDatumMorphism p q iZ U V hb hW) := by
   have := isClosedImmersion_chowDatumMorphism p q iZ U V hb hc hW
-  have : LocallyOfFinitePresentation (chowDatumMorphism p q iZ U V hb hW ≫ V.ι ≫ g) := by
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (chowDatumMorphism p q iZ U V hb hW ≫ V.ι ≫ g) := by
     rw [chowDatumMorphism_comp_ι_comp p q iZ U V f g hpq hb hW]
     infer_instance
   exact ⟨locallyOfFinitePresentation_of_comp _ (V.ι ≫ g), inferInstance, inferInstance⟩
@@ -288,50 +290,51 @@ The clauses of [Stacks, Tag 0CSJ] not listed — finite presentation of `iZ`, th
 separatedness and quasi-compactness of `X`, pseudo-coherence and support of `E` — are not used,
 so the statement is given without them. -/
 @[stacks 0CSK]
-theorem chowDatum_fourierMukai {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFinitePresentation f] (m : ℕ) (U : X.Opens)
-    (V : (projectiveSpaceOver m (Spec (.of A))).Opens) {Z : Scheme.{u}}
-    (iZ : Z ⟶ pullback f (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A)))
-    [IsClosedImmersion iZ]
+theorem chowDatum_fourierMukai {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFinitePresentation f] (m : ℕ) (U : X.Opens)
+    (V : (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A))).Opens) {Z : AlgebraicGeometry.Scheme.{u}}
+    (iZ : Z ⟶ Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)))
+    [AlgebraicGeometry.IsClosedImmersion iZ]
     (hb : IsIso ((iZ ≫ pullback.fst f
-      (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))) ∣_ U))
-    (hc : IsClosedImmersion ((iZ ≫ pullback.snd f
-      (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))) ∣_ V))
+      (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))) ∣_ U))
+    (hc : AlgebraicGeometry.IsClosedImmersion ((iZ ≫ pullback.snd f
+      (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))) ∣_ V))
     (hW : (iZ ≫ pullback.fst f
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))) ⁻¹ᵁ U =
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))) ⁻¹ᵁ U =
       (iZ ≫ pullback.snd f
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))) ⁻¹ᵁ V)
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))) ⁻¹ᵁ V)
     (E : DerivedCategory
-      (pullback f (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).Modules)
+      (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).Modules)
     (hE : Nonempty ((derivedPullback (ofScheme (pullback.snd f
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ V).ι)).obj E ≅
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)) ⁻¹ᵁ V).ι)).obj E ≅
       (derivedPullback (ofScheme (pullback.snd f
-        (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A)) ⁻¹ᵁ V).ι)).obj
+        (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)) ⁻¹ᵁ V).ι)).obj
         ((DerivedCategory.singleFunctor
-          (pullback f (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).Modules 0).obj
-          ((Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf))))) :
-    IsClosedImmersion (chowDatumMorphism (pullback.fst f _) (pullback.snd f _) iZ U V hb hW) ∧
+          (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).Modules 0).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward iZ).obj (SheafOfModules.unit Z.ringCatSheaf))))) :
+    AlgebraicGeometry.IsClosedImmersion (chowDatumMorphism (pullback.fst f _) (pullback.snd f _) iZ U V hb hW) ∧
       AlgebraicGeometry.FinitePresentation
         (chowDatumMorphism (pullback.fst f _) (pullback.snd f _) iZ U V hb hW) ∧
       ∀ K : DerivedCategory X.Modules,
         (∀ n : ℤ, ((DerivedCategory.homologyFunctor X.Modules n).obj K).IsQuasicoherent) →
         Nonempty ((derivedPullback (ofScheme V.ι)).obj
             ((derivedPushforward (ofScheme (pullback.snd f
-              (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))))).obj
+              (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))))).obj
               (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-                  (pullback f (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))).sheaf).obj
+                  (Limits.pullback f (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).sheaf).obj
                 ((derivedPullback (ofScheme (pullback.fst f
-                  (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A))))).obj K)).obj E)) ≅
+                  (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))))).obj K)).obj E)) ≅
           (derivedPushforward (ofScheme
             (chowDatumMorphism (pullback.fst f _) (pullback.snd f _) iZ U V hb hW))).obj
             ((derivedPullback (ofScheme U.ι)).obj K)) := by
   obtain ⟨e⟩ := hE
   exact ⟨isClosedImmersion_chowDatumMorphism _ _ iZ U V hb hc hW,
     finitePresentation_chowDatumMorphism_of_locallyOfFinitePresentation _ _ iZ U V f
-      (projectiveSpaceOver m (Spec (.of A)) ↘ Spec (.of A)) pullback.condition hb hc hW,
+      (projectiveSpaceOver m (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)) pullback.condition hb hc hW,
     fun K hK => chowDatum_derivedPushforward_tensor_restrict_iso_of_isDQCoh _ _ iZ U V hb hW E e
       K hK⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

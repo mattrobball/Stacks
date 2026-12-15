@@ -35,9 +35,10 @@ the affine statement occupies the unsuffixed name in this namespace.
 * [Stacks Project, Tag 0H2P](https://stacks.math.columbia.edu/tag/0H2P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -143,3 +144,4 @@ public theorem isClosedImmersion_iff_lifts_injective_specMap_of_quasiCompact
 end AlgebraicGeometry
 
 end
+end Stacks

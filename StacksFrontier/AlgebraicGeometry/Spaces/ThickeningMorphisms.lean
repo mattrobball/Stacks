@@ -53,15 +53,17 @@ Stacks 05ZS, 07VX and 0AIC, none of whose statements mention a subfunctor.
 * [Stacks Project, Tag 03MD](https://stacks.math.columbia.edu/tag/03MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of algebraic spaces over `S` *is a thickening* when it identifies its
 source with a thickening subspace of its target: it is an isomorphism onto its range, and
@@ -104,7 +106,7 @@ theorem IsThickeningHom.isClosedImmersion {X X' : AlgebraicSpaces B S hS} {i : X
   have := hi.1
   let Q := MorphismProperty.presheaf
     (MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
   let _ : Q.RespectsIso := inferInstance
   have h : Q (Subfunctor.toRange i.hom ≫ (Subfunctor.range i.hom).ι) :=
     MorphismProperty.RespectsIso.precomp Q (Subfunctor.toRange i.hom)
@@ -116,7 +118,7 @@ surjective morphism. -/
 theorem IsThickeningHom.surjective {X X' : AlgebraicSpaces B S hS} {i : X ⟶ X'}
     (hi : IsThickeningHom B S hS i) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf i.hom :=
   (surjective_iff_pointsMap_surjective B S hS X.property X'.property i.hom
     hi.isClosedImmersion.rep).mpr hi.surjective_pointsMap
@@ -124,3 +126,4 @@ theorem IsThickeningHom.surjective {X X' : AlgebraicSpaces B S hS} {i : X ⟶ X'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

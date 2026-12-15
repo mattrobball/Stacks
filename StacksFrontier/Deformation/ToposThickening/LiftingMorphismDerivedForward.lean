@@ -31,16 +31,17 @@ records how it interacts with the base changes of **Stacks 08TX**: the rectangle
 * [Stacks Project, Tag 08TX](https://stacks.math.columbia.edu/tag/08TX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Deformation.ToposThickening.InverseImageExtension
-open Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.Deformation.ToposThickening.RingedToposExtensionProblem (ofTrivialBase)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 universe u v' u' w'
 
@@ -76,7 +77,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 /-- The square of a compatible comorphism: `g⁻¹`(reduction) followed by `g^♯` is the comorphism
 followed by the reduction of `𝒪_{𝒟'}`. -/
 theorem compatibleHom_square :
-    (invImage g).map QC.reduction ≫ g.fSharpInverseImage = h.hom ≫ QD.reduction :=
+    (InverseImageExtension.invImage g).map QC.reduction ≫ g.fSharpInverseImage = h.hom ≫ QD.reduction :=
   h.proj_comm.symm
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -120,11 +121,11 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
 theorem invBaseChange_comp_liftSquare :
     invBaseChange g QC ≫
         Stacks.SheafOfModules.naiveCotangentComplexMapOfSquare.{u, u, u, u} Y.J _ _
-          ((invImage g).map QC.reduction) _ Y.O QD.reduction h.hom g.fSharpInverseImage
+          ((InverseImageExtension.invImage g).map QC.reduction) _ Y.O QD.reduction h.hom g.fSharpInverseImage
           (compatibleHom_square g QC QD c h) =
       Stacks.SheafOfModules.naiveCotangentComplexMapOfSquare.{u, u, u, u} Y.J
-          ((invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
-          ((invImage g).obj X.O) ((invImage g).map f.fSharpInverseImage)
+          ((InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
+          ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map f.fSharpInverseImage)
           ((inverseImageCommRingFunctor (f.comp g).toToposHom).obj B.O) Y.O
           (f.comp g).fSharpInverseImage (baseIso f g).hom g.fSharpInverseImage
           (invImage_fSharp_comp_fSharp f g) ≫
@@ -132,25 +133,25 @@ theorem invBaseChange_comp_liftSquare :
           (underlyingRingHomOfSite g.fSharpInverseImage)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map QD.naiveCotangentBaseChange :=
   Stacks.SheafOfModules.naiveCotangentComplexMap_rectangle Y.J
-    (A := (invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
-    (O := (invImage g).obj X.O) (B := Y.O)
+    (A := (InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f.toToposHom).obj B.O))
+    (O := (InverseImageExtension.invImage g).obj X.O) (B := Y.O)
     (A'' := (inverseImageCommRingFunctor (f.comp g).toToposHom).obj B.O)
-    (E' := QD.extension) (E₂ := (invImage g).obj QC.extension)
-    ((invImage g).map f.fSharpInverseImage) g.fSharpInverseImage (baseIso f g).hom
+    (E' := QD.extension) (E₂ := (InverseImageExtension.invImage g).obj QC.extension)
+    ((InverseImageExtension.invImage g).map f.fSharpInverseImage) g.fSharpInverseImage (baseIso f g).hom
     (f.comp g).fSharpInverseImage (invImage_fSharp_comp_fSharp f g) QD.reduction QD.baseMap
     (RingedToposExtensionProblem.baseMap_comp_reduction_ofTrivialBase QD).symm
-    ((invImage g).map QC.reduction) (invBaseMap g QC) (invImage_fSharp_eq g QC) h.hom
+    ((InverseImageExtension.invImage g).map QC.reduction) (invBaseMap g QC) (invImage_fSharp_eq g QC) h.hom
     (compatibleHom_square g QC QD c h) (compatibleHom_base g QC QD c h)
 
 /-- The map of conormal sheaves `Ker(g⁻¹𝒪_{𝒞'} ⟶ g⁻¹𝒪_𝒞)/Ker² ⟶ Ker(𝒪_{𝒟'} ⟶ 𝒪_𝒟)/Ker²` of
 the square of a compatible comorphism. -/
 abbrev liftConormalMap :
-    Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((invImage g).obj QC.extension)
-        ((invImage g).obj X.O) ((invImage g).map QC.reduction) ⟶
+    Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+        ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction) ⟶
       (SheafOfModules.restrictScalars (underlyingRingHomOfSite g.fSharpInverseImage)).obj
         (Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J QD.extension Y.O QD.reduction) :=
   Stacks.Sites.Conormal.conormalSheafMapOfSquare.{u, u, u, u} Y.J _ _ _ _
-    ((invImage g).map QC.reduction) QD.reduction h.hom g.fSharpInverseImage
+    ((InverseImageExtension.invImage g).map QC.reduction) QD.reduction h.hom g.fSharpInverseImage
     (compatibleHom_square g QC QD c h).symm
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -166,7 +167,7 @@ theorem liftConormalMap_comp_kernelConormalToModule :
       pushoutConormalToModule g QC c := by
   refine Stacks.Sites.Conormal.conormal_hom_ext _ _ (fun U x ↦ ?_)
   have e₁ := Stacks.Sites.Conormal.conormalSheafMapOfSquare_conormalClass.{u, u, u, u} Y.J _ _
-    _ _ _ _ (𝟙 _) (𝟙 _) ((invImage g).map QC.reduction) QD.reduction h.hom g.fSharpInverseImage
+    _ _ _ _ (𝟙 _) (𝟙 _) ((InverseImageExtension.invImage g).map QC.reduction) QD.reduction h.hom g.fSharpInverseImage
     (compatibleHom_square g QC QD c h).symm U x
   have e₂ := Stacks.Sites.Conormal.conormalDesc_toAssociatedModule QD.reduction
     (ofTrivialBase (f.comp g) G).G QD.kernelIdentification U
@@ -174,7 +175,7 @@ theorem liftConormalMap_comp_kernelConormalToModule :
       Stacks.Sites.Conormal.kernelIdeal_le_comap_square _ _ _ _
         (Stacks.Sites.Conormal.hom_of_square (compatibleHom_square g QC QD c h).symm) U x.property⟩
   have e₃ := Stacks.Sites.Conormal.conormalDesc_toAssociatedModule
-    ((invImage g).map QC.reduction) (restrictedIdeal g G) (prescribedRestriction QC g c) U x
+    ((InverseImageExtension.invImage g).map QC.reduction) (restrictedIdeal g G) (prescribedRestriction QC g c) U x
   refine ((congrArg (fun t ↦ QD.kernelConormalToModule.val.app U t) e₁).trans e₂).trans
     (Eq.trans ?_ e₃.symm)
   refine QD.incl_injective ?_
@@ -327,8 +328,8 @@ section Eta
 
 variable (e : (inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
     (Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} X.J QC.extension X.O QC.reduction) ≅
-    Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((invImage g).obj QC.extension)
-      ((invImage g).obj X.O) ((invImage g).map QC.reduction))
+    Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+      ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction))
 
 /-- The chain map `g^*((Ker/Ker²)[1]) ⟶ (Ker/Ker²)[1]` from the conormal sheaf of
 `𝒪_{𝒞'} ⟶ 𝒪_𝒞` to that of `𝒪_{𝒟'} ⟶ 𝒪_𝒟`: the adjoint of the identification `e` followed by the
@@ -363,8 +364,8 @@ theorem pullback_eta_comp_liftNaiveCotangentMap
           (inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           (ComplexShape.up ℤ) (-1)).hom.app _ ≫
           (CochainComplex.singleFunctor _ (-1)).map e.hom ≫
-          Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((invImage g).obj QC.extension)
-            ((invImage g).obj X.O) ((invImage g).map QC.reduction)) :
+          Stacks.SheafOfModules.conormalToNaiveCotangentComplex Y.J ((InverseImageExtension.invImage g).obj QC.extension)
+            ((InverseImageExtension.invImage g).obj X.O) ((InverseImageExtension.invImage g).map QC.reduction)) :
     (g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).map
         (Stacks.SheafOfModules.conormalToNaiveCotangentComplex X.J QC.extension X.O
           QC.reduction) ≫ liftNaiveCotangentMap g QC QD c h =
@@ -374,7 +375,7 @@ theorem pullback_eta_comp_liftNaiveCotangentMap
   refine (map_comp_pullbackTranspose g _ _).trans (Eq.trans ?_ (pullbackTranspose_comp g _ _).symm)
   congr 1
   have hsq := Stacks.SheafOfModules.conormalToNaiveCotangentComplex_comp_mapOfSquare Y.J _ _
-    ((invImage g).map QC.reduction) _ _ QD.reduction h.hom g.fSharpInverseImage
+    ((InverseImageExtension.invImage g).map QC.reduction) _ _ QD.reduction h.hom g.fSharpInverseImage
     (compatibleHom_square g QC QD c h)
   unfold inverseImageNaiveCotangentMapOfSquare
   exact comp_comp_eq_of_eq₃ hZ' hsq ((CochainComplex.singleFunctor _ (-1)).map_comp _ _).symm
@@ -429,3 +430,4 @@ end Eta
 end Deformation.ToposThickening.LiftingMorphismDerived
 
 end
+end Stacks

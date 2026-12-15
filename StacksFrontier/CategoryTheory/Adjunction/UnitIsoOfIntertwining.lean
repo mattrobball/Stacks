@@ -39,9 +39,11 @@ The unit at `N` is then an isomorphism as soon as the unit at `𝒪` is.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category C] [Category D]
 
@@ -83,6 +85,7 @@ theorem bijective_map_of_intertwining (F : C ⥤ D) (K : C ⥤ C) (K' : D ⥤ D)
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category C] [Category D] {F : C ⥤ D} {G : D ⥤ C}
 
@@ -110,7 +113,7 @@ theorem isIso_unit_app_of_intertwining (adj : F ⊣ G) (K : C ⥤ C) (K' : D ⥤
       F.map (K.map f) ≫ (α Y').hom = (α Y).hom ≫ K'.map (F.map f))
     (X : C) (hX : IsIso (adj.unit.app (K.obj X))) : IsIso (adj.unit.app X) := by
   rw [isIso_unit_app_iff_bijective_map] at hX ⊢
-  exact fun P => F.bijective_map_of_intertwining K K' α hα P X (hX (K.obj P))
+  exact fun P => (Functor.bijective_map_of_intertwining F K K' α hα P X (hX (K.obj P)))
 
 /-- **The unit is an isomorphism at `X` when `K X` is isomorphic to an object at which it is
 one**, for `K` fully faithful and intertwined by `F` with a faithful `K'`. -/
@@ -129,3 +132,4 @@ theorem isIso_unit_app_of_intertwining_of_iso (adj : F ⊣ G) (K : C ⥤ C) (K' 
   infer_instance
 
 end CategoryTheory.Adjunction
+end Stacks

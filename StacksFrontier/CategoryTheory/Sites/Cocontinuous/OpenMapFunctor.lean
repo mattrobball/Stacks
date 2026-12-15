@@ -31,9 +31,10 @@ Tags covered: 00XQ.
 
 @[expose] public section
 
+namespace Stacks
 namespace StacksOpenMapSite
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
 
@@ -61,11 +62,11 @@ By Stacks 00XX (2) the presheaf restriction along `v` is the left Kan extension 
 `(u_p)^#`. -/
 @[stacks 00XQ]
 noncomputable def sheafPullbackCocontinuousIsoTopPullback :
-    (IsOpenMap.functor hf).sheafPullbackCocontinuous (Type u) (Opens.grothendieckTopology X)
-        (Opens.grothendieckTopology Y) ≅
+    (CategoryTheory.Functor.sheafPullbackCocontinuous (IsOpenMap.functor hf) (Type u) (Opens.grothendieckTopology X)
+        (Opens.grothendieckTopology Y)) ≅
       TopCat.Sheaf.pullback (Type u) f :=
-  ((IsOpenMap.functor hf).sheafPullbackCocontinuousIsoLan (Type u)
-      (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y) hf.adjunction).trans
+  ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoLan (u := (IsOpenMap.functor hf)) (Type u)
+      (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y) hf.adjunction)).trans
     (Functor.sheafPullbackConstruction.sheafPullbackIso (Opens.map f) (Type u)
       (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X)).symm
 
@@ -84,9 +85,10 @@ noncomputable def sheafPushforwardCocontinuousIsoTopPushforward :
       TopCat.Sheaf.pushforward (Type u) f :=
   haveI := isCocontinuous_isOpenMapFunctor hf
   Adjunction.rightAdjointUniq
-    (((IsOpenMap.functor hf).sheafAdjunctionPullbackCocontinuous (Type u)
-        (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y)).ofNatIsoLeft
+    (((CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (IsOpenMap.functor hf) (Type u)
+        (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y))).ofNatIsoLeft
       (sheafPullbackCocontinuousIsoTopPullback hf))
     (TopCat.Sheaf.pullbackPushforwardAdjunction (Type u) f)
 
 end StacksOpenMapSite
+end Stacks

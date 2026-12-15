@@ -34,8 +34,8 @@ of `StacksFrontier.AlgebraicGeometry.DeRham.RelativeKunnethTruncation`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -48,9 +48,9 @@ universe u
 
 namespace Stacks.Cohomology.BoxKunneth
 
-open AlgebraicGeometry.Scheme.Hom
+open _root_.AlgebraicGeometry.Scheme.Hom
 open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -70,8 +70,8 @@ of the total complex, of the sheafification) into auxiliary lemmas, and matching
 the instance arguments of a concrete family such as `relativeBoxKunnethMapUnbounded` costs the
 kernel more than a minute per use. -/
 variable
-  (ψ : ∀ (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ),
+  (ψ : ∀ (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ),
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
         ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
           (DerivedCategory.Q.obj (leftComplex a K)))).obj
@@ -83,8 +83,8 @@ variable
 
 /- Naturality of the family in the first complex. -/
 variable
-  (hl : ∀ {K K' : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ}
-    (φ : K ⟶ K') (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ),
+  (hl : ∀ {K K' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ}
+    (φ : K ⟶ K') (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ),
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).map
         ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).map
           (DerivedCategory.Q.map
@@ -98,8 +98,8 @@ variable
 
 /- Naturality of the family in the second complex. -/
 variable
-  (hr : ∀ (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    {L L' : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ} (χ : L ⟶ L'),
+  (hr : ∀ (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    {L L' : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ} (χ : L ⟶ L'),
     ((derivedTensorProductFunctor.{u, u + 1} (SheafedSpace.sheaf S.toRingedSpace)).obj
         ((derivedPushforward.{u, u + 1, u + 1} (inverseImageBaseProjection a)).obj
           (DerivedCategory.Q.obj (leftComplex a K)))).map
@@ -124,8 +124,8 @@ private theorem isIso_map_of_comp_eq {C D : Type*} [Category C] [Category D] (H 
 include hr in
 /-- **Truncating the second complex does not change cohomology in degrees `< N + n₁ - 1`.** -/
 theorem isIso_homologyMap_of_isIso_homologyMap_stupidTrunc_right_of_inline
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ : ℤ) [K.IsStrictlyGE n₁]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
@@ -184,8 +184,8 @@ include hl in
 /-- **Truncating the first complex does not change cohomology in degrees `< N + n₂ - 1`.** Here
 the first complex is only locally bounded, which is where [Stacks, Tag 0FML] (5) enters. -/
 theorem isIso_homologyMap_of_isIso_homologyMap_stupidTrunc_left_of_inline
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₂ : ℤ) [L.IsStrictlyGE n₂]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
@@ -255,8 +255,8 @@ kernel `σ^{≥N+1}` of each truncation contributes only in degrees `> N`; this 
 locally bounded `F^•`. That is why no cover of `S` and no global bound on `F^•` is needed, and
 why nothing beyond strict boundedness below is asked of `G^•`. -/
 theorem isIso_of_isIso_stupidTrunc_of_inline
-    (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-    (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+    (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
     (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂]
     (hK : Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K))
     (hKflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}

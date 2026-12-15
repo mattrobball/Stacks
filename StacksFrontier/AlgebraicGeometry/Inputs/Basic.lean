@@ -85,7 +85,7 @@ of the ideal, which no declaration in the library constructs.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -150,7 +150,7 @@ unconditional.
 Both remaining hypotheses are statements about cohomology of the thickening, which is what
 makes what remains of Tag 09MS legible. -/
 theorem isAmple_modulePullback_iff_of_isZero_hgroup [IsClosedImmersion i] [Surjective i]
-    [IsNoetherian X] (hvan : IdealCohomologyVanishesOnThickening.{u})
+    [AlgebraicGeometry.IsNoetherian X] (hvan : IdealCohomologyVanishesOnThickening.{u})
     (hlift : Stacks.AmpleClosedImmersion.SectionsLiftAfterPower i L) :
     IsAmple Z ((modulePullback i.toLRSHom.toShHom).obj L) ↔ IsAmple X L :=
   Stacks.AmpleClosedImmersion.isAmple_modulePullback_iff i L
@@ -173,7 +173,7 @@ written with the
 theorems are stated over, so that the two spellings are checked to agree rather than
 assumed to. -/
 
-example {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [Surjective i] [IsNoetherian X]
+example {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X]
     (L : X.Modules) [IsInvertibleModule X L]
     (hchev : Stacks.AmpleClosedImmersion.AffineOfSurjectiveClosedImmersion.{u})
     (hlift : Stacks.AmpleClosedImmersion.SectionsLiftAfterPower i L) :
@@ -183,7 +183,7 @@ example {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [Surjective i] [I
 /-- The `mpr` half carries no hypothesis the source statement lacks, which is why the obstruction
 to Tag 09MS is the `mp` half alone; the tag's single unlabelled attribute covers the whole
 biconditional, so neither half is registered separately. -/
-example {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [Surjective i] [IsNoetherian X]
+example {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X]
     (L : X.Modules) [IsInvertibleModule X L] (hL : IsAmple X L) :
     IsAmple Z ((modulePullback i.toLRSHom.toShHom).obj L) :=
   Stacks.AmpleClosedImmersion.isAmple_modulePullback_of_surjective_isClosedImmersion i L hL

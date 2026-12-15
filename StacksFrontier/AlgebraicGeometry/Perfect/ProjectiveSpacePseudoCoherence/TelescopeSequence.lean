@@ -35,6 +35,7 @@ the telescope a short exact sequence in the category of sheaves of modules on a 
   sheaves of modules on a space is short exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -265,13 +266,14 @@ end Functor
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 variable {X : TopCat.{u}}
   {O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}}
   (D : ℕ ⥤ _root_.SheafOfModules.{u} O)
 
 /-- **`1 - s` is a monomorphism of sheaves of modules on a space.** -/
-theorem mono_telescopeDiff : Mono (telescopeDiff D) := by
+theorem mono_telescopeDiff : Mono (CategoryTheory.Limits.telescopeDiff D) := by
   rw [mono_iff_injective_stalkMap]
   intro x
   let : PreservesColimits (stalkFunctor O x) := stalkFunctor_preservesColimits O x
@@ -281,20 +283,21 @@ theorem mono_telescopeDiff : Mono (telescopeDiff D) := by
     inferInstance
   have : (stalkFunctor O x).Additive := Functor.additive_of_preserves_binary_products _
   rw [← ModuleCat.mono_iff_injective]
-  change Mono ((stalkFunctor O x).map (telescopeDiff D))
-  rw [map_telescopeDiff]
-  have := mono_telescopeDiff_moduleCat (D ⋙ stalkFunctor O x)
+  change Mono ((stalkFunctor O x).map (CategoryTheory.Limits.telescopeDiff D))
+  rw [CategoryTheory.Limits.map_telescopeDiff]
+  have := CategoryTheory.Limits.mono_telescopeDiff_moduleCat (D ⋙ stalkFunctor O x)
   infer_instance
 
 /-- **The telescope of a colimit of sheaves of modules on a space is short exact.** For a
 colimit cocone `c` of `D : ℕ ⥤ Mod(O)`,
 `0 ⟶ ∐ₖ D k --(1 - s)--> ∐ₖ D k ⟶ c.pt ⟶ 0` is a short exact sequence. -/
 theorem shortExact_telescope {c : Cocone D} (hc : IsColimit c) :
-    (ShortComplex.mk (telescopeDiff D) (telescopeπ c) (telescopeDiff_desc c)).ShortExact where
-  exact := ShortComplex.exact_of_g_is_cokernel _ (isColimitTelescope hc)
+    (ShortComplex.mk (CategoryTheory.Limits.telescopeDiff D) (CategoryTheory.Limits.telescopeπ c) (CategoryTheory.Limits.telescopeDiff_desc c)).ShortExact where
+  exact := ShortComplex.exact_of_g_is_cokernel _ (CategoryTheory.Limits.isColimitTelescope hc)
   mono_f := mono_telescopeDiff D
-  epi_g := Limits.epi_of_isColimit_cofork (isColimitTelescope hc)
+  epi_g := Limits.epi_of_isColimit_cofork (CategoryTheory.Limits.isColimitTelescope hc)
 
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

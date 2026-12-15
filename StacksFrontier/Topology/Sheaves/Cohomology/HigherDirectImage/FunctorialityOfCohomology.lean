@@ -83,7 +83,7 @@ imposed by Mathlib's adjunction for the pushforward of presheaves of modules.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -118,7 +118,7 @@ noncomputable def toDerivedPushforwardPlus {G : CochainComplex.Plus (Modules Y)}
     DerivedCategory.Plus.Q.obj G ⟶
       (pushforward f).rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj F) :=
   DerivedCategory.Plus.Q.map phi ≫
-    ((pushforward f).mapCochainComplexPlusDerivedUnit).app F
+    ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (pushforward f))).app F
 
 /-- **Functoriality in the complex downstairs.**  Precomposing the morphism of complexes with
 `g : 𝒢'^• ⟶ 𝒢^•` precomposes the morphism of [Stacks, Tag 01F8] with `g` read in the derived
@@ -142,10 +142,10 @@ lemma toDerivedPushforwardPlus_comp_right {G : CochainComplex.Plus (Modules Y)}
         (pushforward f).rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map k) =
       toDerivedPushforwardPlus f (phi ≫ (pushforward f).mapCochainComplexPlus.map k) := by
   have h : DerivedCategory.Plus.Q.map ((pushforward f).mapCochainComplexPlus.map k) ≫
-        ((pushforward f).mapCochainComplexPlusDerivedUnit).app F' =
-      ((pushforward f).mapCochainComplexPlusDerivedUnit).app F ≫
+        ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (pushforward f))).app F' =
+      ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (pushforward f))).app F ≫
         (pushforward f).rightDerivedFunctorPlus.map (DerivedCategory.Plus.Q.map k) :=
-    ((pushforward f).mapCochainComplexPlusDerivedUnit).naturality k
+    ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit (pushforward f))).naturality k
   rw [toDerivedPushforwardPlus, toDerivedPushforwardPlus, Functor.map_comp, Category.assoc,
     ← h, Category.assoc]
 
@@ -163,7 +163,7 @@ instance isIso_toDerivedPushforwardPlus {G : CochainComplex.Plus (Modules Y)}
   have h3 : IsIso ((pushforward f).rightDerivedFunctorPlus.map
       ((DerivedCategory.Plus.quotientCompQhIso (Modules X)).hom.app F)) := inferInstance
   have h4 : IsIso (DerivedCategory.Plus.Q.map phi) := inferInstance
-  rw [toDerivedPushforwardPlus, Functor.mapCochainComplexPlusDerivedUnit_app]
+  rw [toDerivedPushforwardPlus, CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit_app]
   exact IsIso.comp_isIso' h4 (IsIso.comp_isIso' h2 (IsIso.comp_isIso' h1 h3))
 
 /-! ### The map on cohomology of Stacks 01FA -/

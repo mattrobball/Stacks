@@ -53,7 +53,7 @@ corresponding statement is about the scheme-theoretic union
 
 open AlgebraicGeometry CategoryTheory Set TopologicalSpace Topology
 open CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
@@ -134,7 +134,7 @@ noncomputable def coverModule (i : Z ⟶ X) [NoetherianSpace X]
 space of dimension at most one, then every invertible module on **every** closed subscheme of
 `X` is the pullback of an invertible module on `X`, with no hypothesis on how `Z` meets the
 irreducible components of `X`. -/
-theorem picPullbackSurjective_of_isReduced (i : Z ⟶ X) [IsClosedImmersion i] [IsReduced X]
+theorem picPullbackSurjective_of_isReduced (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsReduced X]
     [NoetherianSpace X] (hdim : topologicalKrullDim X ≤ 1) : LiftsInvertibleModules i := by
   intro L hL
   have hinv : ∀ b, AlgebraicGeometry.SheafOfModules.IsInvertible (coverScheme i b).presheaf
@@ -154,7 +154,7 @@ theorem picPullbackSurjective_of_isReduced (i : Z ⟶ X) [IsClosedImmersion i] [
 /-- **Tag 09NY for a reduced ambient scheme**, in Tag 09NY's own `∃`-form: Tag 09NY's own
 hypotheses, plus `[IsReduced X]`, and Tag 09NY's own conclusion. -/
 theorem exists_modulePullback_iso_of_isReduced (X Z : Scheme.{u}) (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsReduced X] [NoetherianSpace X]
+    [IsClosedImmersion i] [AlgebraicGeometry.IsReduced X] [NoetherianSpace X]
     (hdim : topologicalKrullDim X ≤ 1)
     (L : SheafOfModules.{u} (structureSheafRing Z.toRingedSpace))
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible Z.presheaf

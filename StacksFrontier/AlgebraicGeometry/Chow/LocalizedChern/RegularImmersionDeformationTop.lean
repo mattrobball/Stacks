@@ -76,8 +76,8 @@ The degree `r` is required to be nonzero, as the factor `(r-1)!` of the source p
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -115,7 +115,7 @@ variable {X S Z : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsClosedImmersion i]
 product: it is `j : C_ZX ⟶ W_∞` together with the projection `C_ZX ⟶ Z`. -/
 def normalConeToExceptionalFibre :
     Stacks.Conormal.normalCone i ⟶
-      pullback (modificationProjectionAtInfinity f
+      Limits.pullback (modificationProjectionAtInfinity f
         (blowupAtInfinityToProjectiveLineProduct i.ker f)) i :=
   pullback.lift (normalConeToFibreAtInfinity i f) (Stacks.Conormal.normalConeToBase i)
     (normalConeToFibreAtInfinity_comp_projection i f)
@@ -181,7 +181,7 @@ infinity of a regular closed immersion, is the projective completion of the norm
 the exceptional divisor (`Stacks.Chow.isPullback_exceptionalDivisorToFibreAtInfinity` and
 `Stacks.Chow.exceptionalDivisorIsoProjectiveCompletion`). -/
 def exceptionalFibreIsoProjectiveCompletion :
-    pullback (modificationProjectionAtInfinity f
+    Limits.pullback (modificationProjectionAtInfinity f
         (blowupAtInfinityToProjectiveLineProduct i.ker f)) i ≅
       projectiveCompletion (dualSheaf (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle) :=
   (isPullback_exceptionalDivisorToFibreAtInfinity f i).isoPullback.symm ≪≫
@@ -225,8 +225,8 @@ local notation "π∞" =>
 `C_ZX ⟶ E = W_∞ ×_X Z` along a test scheme `T ⟶ X`, with `C_ZX ⟶ X` written as
 `C_ZX ⟶ N ⟶ Z ⟶ X` through a virtual normal bundle. -/
 def normalConeTestToExceptional (𝒩 : VirtualNormalBundle i) :
-    pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) g ⟶
-      pullback (pullback.fst π∞ i) (pullback.fst π∞ g) :=
+    Limits.pullback (𝒩.normalConeEmbedding ≫ 𝒩.projection ≫ i) g ⟶
+      Limits.pullback (pullback.fst π∞ i) (pullback.fst π∞ g) :=
   pullback.lift (pullback.fst _ _ ≫ normalConeToExceptionalFibre f i) (normalConeTestMap f i 𝒩 g)
     (by simp)
 
@@ -295,7 +295,7 @@ local notation "𝒞ᵢ" =>
 variable {f i hi} in
 /-- The square `E ×_{W_∞} (W_∞ ×_X T) ⟶ Z ×_X T`, `E ×_{W_∞} (W_∞ ×_X T) ⟶ E ⟶ 𝐏(𝒞 ⊕ 𝒪_Z)`
 over `Z ×_X T ⟶ Z ⟵ 𝐏(𝒞 ⊕ 𝒪_Z)` is cartesian, for an isomorphism `E ≅ 𝐏(𝒞 ⊕ 𝒪_Z)` over `Z`. -/
-theorem isPullback_exceptionalTest (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+theorem isPullback_exceptionalTest (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i) :
     IsPullback (exceptionalBaseChangeMap π∞ i g)
       (pullback.fst (pullback.fst π∞ i) (pullback.fst π∞ g) ≫ φ)
@@ -309,16 +309,16 @@ variable {f i hi} in
 /-- **`E ×_{W_∞} (W_∞ ×_X T) ≅ (Z ×_X T) ×_Z 𝐏(𝒞 ⊕ 𝒪_Z)`**: over a test scheme `T ⟶ X`, the
 base change of `E = W_∞ ×_X Z` is the test scheme of Stacks 0FEF over `Z ×_X T`, through an
 isomorphism `E ≅ 𝐏(𝒞 ⊕ 𝒪_Z)` over `Z`. -/
-def exceptionalTestIso (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+def exceptionalTestIso (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i) :
-    pullback (pullback.fst π∞ i) (pullback.fst π∞ g) ≅
-      pullback (pullback.fst i g) (projectiveCompletionProj 𝒞ᵢ) :=
+    Limits.pullback (pullback.fst π∞ i) (pullback.fst π∞ g) ≅
+      Limits.pullback (pullback.fst i g) (projectiveCompletionProj 𝒞ᵢ) :=
   (isPullback_exceptionalTest g φ hφ).isoPullback
 
 variable {f i hi} in
 /-- The isomorphism `E ×_{W_∞} (W_∞ ×_X T) ≅ (Z ×_X T) ×_Z 𝐏(𝒞 ⊕ 𝒪_Z)` lies over `Z ×_X T`. -/
 @[reassoc (attr := simp)]
-theorem exceptionalTestIso_hom_fst (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+theorem exceptionalTestIso_hom_fst (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i) :
     (exceptionalTestIso g φ hφ).hom ≫ pullback.fst _ _ = exceptionalBaseChangeMap π∞ i g := by
   rw [exceptionalTestIso, IsPullback.isoPullback_hom_fst]
@@ -327,7 +327,7 @@ variable {f i hi} in
 /-- The isomorphism `E ×_{W_∞} (W_∞ ×_X T) ≅ (Z ×_X T) ×_Z 𝐏(𝒞 ⊕ 𝒪_Z)` lies over
 `φ : E ≅ 𝐏(𝒞 ⊕ 𝒪_Z)`. -/
 @[reassoc (attr := simp)]
-theorem exceptionalTestIso_hom_snd (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+theorem exceptionalTestIso_hom_snd (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i) :
     (exceptionalTestIso g φ hφ).hom ≫ pullback.snd _ _ = pullback.fst _ _ ≫ φ := by
   rw [exceptionalTestIso, IsPullback.isoPullback_hom_snd]
@@ -345,8 +345,8 @@ theorem normalBundleToCompletion_projection :
 /-- The open immersion `N ×_X T ⟶ (Z ×_X T) ×_Z 𝐏(𝒞 ⊕ 𝒪_Z)`, the base change of the vector
 bundle `N = 𝐕(𝒞)` in its projective completion along the test scheme. -/
 def bundleTestToCompletion :
-    pullback ((𝒩ᵢ).projection ≫ i) g ⟶
-      pullback (pullback.fst i g) (projectiveCompletionProj 𝒞ᵢ) :=
+    Limits.pullback ((𝒩ᵢ).projection ≫ i) g ⟶
+      Limits.pullback (pullback.fst i g) (projectiveCompletionProj 𝒞ᵢ) :=
   pullback.lift (bundleTestBaseChange i (𝒩ᵢ).projection g)
     (pullback.fst ((𝒩ᵢ).projection ≫ i) g ≫ normalBundleToCompletion i hi) (by
       rw [bundleTestBaseChange_fst, Category.assoc, normalBundleToCompletion_projection])
@@ -394,7 +394,7 @@ theorem isPullback_complementOpenBaseChange :
 change of the complement of the divisor at infinity, is the base change `N ×_X T` of the vector
 bundle. -/
 def bundleTestIsoComplement :
-    pullback ((𝒩ᵢ).projection ≫ i) g ≅ (complementOpenBaseChange (pullback.fst i g) 𝒞ᵢ).toScheme :=
+    Limits.pullback ((𝒩ᵢ).projection ≫ i) g ≅ (complementOpenBaseChange (pullback.fst i g) 𝒞ᵢ).toScheme :=
   (isPullback_bundleTestToCompletion i hi g).isoIsPullback _ _
     (isPullback_complementOpenBaseChange i hi g)
 
@@ -413,7 +413,7 @@ isomorphism `φ : E ≅ 𝐏(𝒞 ⊕ 𝒪_Z)` over `Z` under which `C_ZX ⟶ E`
 the base change of `C_ZX ⟶ N ⟶ 𝐏(𝒞 ⊕ 𝒪_Z)` agrees with that of `C_ZX ⟶ E ≅ 𝐏(𝒞 ⊕ 𝒪_Z)`, as
 morphisms `C_ZX ×_X T ⟶ (Z ×_X T) ×_Z 𝐏(𝒞 ⊕ 𝒪_Z)`. -/
 theorem bivariantPushforwardBaseChange_comp_bundleTestToCompletion
-    (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+    (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i)
     (hcone : normalConeToExceptionalFibre f i ≫ φ =
       (𝒩ᵢ).normalConeEmbedding ≫ normalBundleToCompletion i hi) :
@@ -435,7 +435,7 @@ theorem bivariantPushforwardBaseChange_comp_bundleTestToCompletion
 /-- An isomorphism `φ : E ≅ 𝐏(𝒞 ⊕ 𝒪_Z)` over `Z` is compatible with the structure morphisms to
 the base. -/
 private theorem comp_structure_of_isoProjectiveCompletion
-    (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ)
+    (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ)
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i) :
     φ ≫ (projectiveCompletionProj 𝒞ᵢ ≫ i ≫ f) = pullback.fst π∞ i ≫ π∞ ≫ f := by
   rw [reassoc_of% hφ, ← pullback.condition_assoc (f := π∞) (g := i)]
@@ -470,7 +470,7 @@ theorem chowGroupRestrict_properChowPushforward_eq_zero (sA : A ⟶ C.S) [Locall
     (hfac : ProperPushforwardFactorsThroughRationalEquivalence C sA sB q hq k)
     (α : chowGroup C sA k) :
     chowGroupRestrict C sB sB' m hm k (properChowPushforward C sA sB q hq k hfac α) = 0 := by
-  have : IsEmpty ↥(pullback q m) := ⟨fun x ↦ by
+  have : IsEmpty ↥(Limits.pullback q m) := ⟨fun x ↦ by
     refine Set.disjoint_left.mp hdisj ⟨(pullback.fst q m).base x, rfl⟩
       ⟨(pullback.snd q m).base x, ?_⟩
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]⟩
@@ -547,8 +547,8 @@ section ZeroSectionDegree
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (C : ChowSituation.{u}) {X X' : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  (𝒞 : X.Modules) (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒞 r]
-  [SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒞] (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX']
+  (𝒞 : X.Modules) (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒞 r]
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒞] (sX' : X' ⟶ C.S) [LocallyOfFiniteType sX']
   (g : X' ⟶ X) [LocallyOfFiniteType g] (hg : g ≫ sX = sX')
 
 /-- **The cap-product identity of Stacks 0FEF on a test scheme `X' ×_X E`, in every degree**:
@@ -611,7 +611,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (C : ChowSituation.{u}) {X Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian Z] (hi : IsRegularImmersion i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle r]
   {T : Scheme.{u}} (g : T ⟶ X) [LocallyOfFiniteType g]
 
@@ -631,7 +631,7 @@ product taken on `E_T ⟶ E ⟶ 𝐏(𝒞 ⊕ 𝒪_Z)`) is `(-1)^{r-1}(r-1)!` ti
 `C_ZX ×_X T ≅ N ×_X T` of the restriction of `β` to the open `C_ZX ×_X T ⊆ E_T`. The two sides
 lie in the degrees `(k - r) + r` and `k`. -/
 theorem bundleFlatPullbackChow_perfectChernClass_exceptionalTest (hr : r ≠ 0)
-    (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+    (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i)
     (hcone : normalConeToExceptionalFibre sX i ≫ φ =
       (𝒩ᵢ).normalConeEmbedding ≫ normalBundleToCompletion i hi) (k : ℤ)
@@ -762,7 +762,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (C : ChowSituation.{u}) {X Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian Z] (hi : IsRegularImmersion i) (r : ℕ)
-  [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     (VirtualNormalBundle.ofIsRegularImmersion i hi).bundle r]
 
 local notation "π∞" =>
@@ -790,7 +790,7 @@ theorem bundleFlatPullbackChow_modificationExtension_cap (hr : r ≠ 0)
         Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (strictTransformToFibreAtInfinity sX i ≫ ι∞).toLRSHom.toShHom).obj Q ≅
             (DerivedCategory.singleFunctor _ 0).obj M))
-    (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+    (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i)
     (hcone : normalConeToExceptionalFibre sX i ≫ φ =
       (𝒩ᵢ).normalConeEmbedding ≫ normalBundleToCompletion i hi)
@@ -927,7 +927,7 @@ theorem bundleFlatPullback_modificationChernClass_cap (hr : r ≠ 0)
         Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (strictTransformToFibreAtInfinity sX i ≫ ι∞).toLRSHom.toShHom).obj Q ≅
             (DerivedCategory.singleFunctor _ 0).obj M))
-    (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
+    (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵢ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵢ = pullback.snd π∞ i)
     (hcone : normalConeToExceptionalFibre sX i ≫ φ =
       (𝒩ᵢ).normalConeEmbedding ≫ normalBundleToCompletion i hi)
@@ -1010,7 +1010,7 @@ theorem modificationChernClass_eq_regularNormalGysinClass_of_derivedPullback_iso
         Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (strictTransformToFibreAtInfinity sX i ≫ ι∞).toLRSHom.toShHom).obj Q ≅
             (DerivedCategory.singleFunctor _ 0).obj M))
-    (φ : pullback π∞ i ⟶ projectiveCompletion 𝒞ᵣ) [IsIso φ]
+    (φ : Limits.pullback π∞ i ⟶ projectiveCompletion 𝒞ᵣ) [IsIso φ]
     (hφ : φ ≫ projectiveCompletionProj 𝒞ᵣ = pullback.snd π∞ i)
     (hcone : normalConeToExceptionalFibre sX i ≫ φ =
       (𝒩ᵣ).normalConeEmbedding ≫ normalBundleToCompletion i (hreg.isRegularImmersion))

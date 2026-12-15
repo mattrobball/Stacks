@@ -76,7 +76,7 @@ attribute [local instance] Over.ConstructProducts.over_binaryProduct_of_pullback
   Over.over_hasTerminal hasFiniteProducts_of_has_binary_and_terminal
 
 /-- **The object underlying a binary product in a slice category is the fibre product.** -/
-def prodLeftIso (A A' : Over X) : (A ⨯ A' : Over X).left ≅ pullback A.hom A'.hom :=
+def prodLeftIso (A A' : Over X) : (A ⨯ A' : Over X).left ≅ Limits.pullback A.hom A'.hom :=
   (Over.forget X).mapIso
     ((prodIsProd A A').conePointUniqueUpToIso
       (IsLimit.pullbackConeEquivBinaryFanFunctor (pullbackIsPullback A.hom A'.hom)))
@@ -94,27 +94,27 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.OverProducts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
-local instance (priority := high) hasPullbacks_presheaf_selfProdUnderlying :
-    HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_selfProdUnderlying :
+    HasPullbacks ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
-local instance (priority := high) hasPullback_presheaf_selfProdUnderlying
-    {X' Y' Z' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ Z') (g : Y' ⟶ Z') :
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullback_presheaf_selfProdUnderlying
+    {X' Y' Z' : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X' ⟶ Z') (g : Y' ⟶ Z') :
     HasLimit (cospan f g) :=
-  (hasPullbacks_presheaf_selfProdUnderlying B S hS).has_limit _
+  (Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_selfProdUnderlying B S hS).has_limit _
 
 /-- **The presheaf underlying a fibre product of algebraic spaces over `S` is the presheaf
 fibre product.** Both squares are cartesian over the same cospan, so Stacks 02X2 in the form
 `AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct` identifies them. -/
-def pullbackFiberProductIso {F G H : AlgebraicSpaces B S hS} (f : F ⟶ H) (g : G ⟶ H) :
+def _root_.Stacks.AlgebraicGeometry.Space.pullbackFiberProductIso {F G H : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : F ⟶ H) (g : G ⟶ H) :
     (pullback f g).obj ≅ pullback f.hom g.hom :=
-  (ObjectProperty.ι (algebraicSpaceProperty B S hS)).mapIso
+  (ObjectProperty.ι (Stacks.AlgebraicGeometry.Space.algebraicSpaceProperty B S hS)).mapIso
     ((IsPullback.of_hasPullback f g).isoIsPullback _ _
-      (AlgebraicSpaces.isPullback_fiberProduct B S hS f g))
+      (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct B S hS f g))
 
 end AlgebraicGeometry.Space
 
@@ -125,17 +125,17 @@ open Stacks.OverProducts
 attribute [local instance] CategoryTheory.Over.ConstructProducts.over_binaryProduct_of_pullback
   CategoryTheory.Over.over_hasTerminal hasFiniteProducts_of_has_binary_and_terminal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (X : AlgebraicSpaces B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
 
 /-- **The inclusion of the spaces-étale site of `X` into the slice over `X` preserves finite
 products.** It preserves the final object and fibre products by Stacks 0DF3, and the site has
 a final object and fibre products, so it preserves all finite limits. -/
-instance inclusion_preservesFiniteProducts (n : ℕ) :
-    PreservesLimitsOfShape (Discrete (Fin n)) (inclusion B S hS X) :=
-  have _ : HasFiniteLimits (SpacesEtale B S hS X) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion_preservesFiniteProducts (n : ℕ) :
+    PreservesLimitsOfShape (Discrete (Fin n)) (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X) :=
+  have _ : HasFiniteLimits (Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
-  have _ : PreservesFiniteLimits (inclusion B S hS X) :=
+  have _ : PreservesFiniteLimits (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X) :=
     preservesFiniteLimits_of_preservesTerminal_and_pullbacks _
   inferInstance
 
@@ -143,13 +143,13 @@ instance inclusion_preservesFiniteProducts (n : ℕ) :
 `X`.** The inclusion into the slice preserves finite products, so the `(n + 1)`-fold
 self-product of `U` in the site becomes the binary product in `Over X` of `U` with the
 `n`-fold self-product. -/
-def inclusionSelfProdSuccIso (U : SpacesEtale B S hS X) (n : ℕ) :
-    (inclusion B S hS X).obj (selfProd B S hS X U (n + 1)) ≅
-      ((inclusion B S hS X).obj U ⨯ (inclusion B S hS X).obj (selfProd B S hS X U n)) :=
-  PreservesProduct.iso (inclusion B S hS X) (fun _ : Fin (n + 1) => U) ≪≫
-    prodFinSuccIso ((inclusion B S hS X).obj U) n ≪≫
+def _root_.Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusionSelfProdSuccIso (U : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj (Stacks.AlgebraicGeometry.Space.SpacesEtale.selfProd B S hS X U (n + 1)) ≅
+      ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj U ⨯ (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj (Stacks.AlgebraicGeometry.Space.SpacesEtale.selfProd B S hS X U n)) :=
+  PreservesProduct.iso (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X) (fun _ : Fin (n + 1) => U) ≪≫
+    prodFinSuccIso ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj U) n ≪≫
     prod.mapIso (Iso.refl _)
-      (PreservesProduct.iso (inclusion B S hS X) (fun _ : Fin n => U)).symm
+      (PreservesProduct.iso (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X) (fun _ : Fin n => U)).symm
 
 /-- **The algebraic space underlying a finite self-product of the spaces-étale site of `X` is
 an iterated fibre product over `X`.** The `(n + 1)`-fold self-product of `U` in the
@@ -160,13 +160,13 @@ self-product.
 Iterating this identifies `AlgebraicGeometry.Space.SpacesEtale.selfProd` with the `n`-fold
 fibre power of `U` over `X`, which is what lets properties of the underlying space of
 `U ×_X ⋯ ×_X U` be checked one fibre product at a time. -/
-def underlyingSelfProdSuccIso (U : SpacesEtale B S hS X) (n : ℕ) :
-    underlying B S hS X (selfProd B S hS X U (n + 1)) ≅
-      pullback ((inclusion B S hS X).obj U).hom
-        ((inclusion B S hS X).obj (selfProd B S hS X U n)).hom :=
-  (Over.forget X).mapIso (inclusionSelfProdSuccIso B S hS X U n) ≪≫
-    prodLeftIso ((inclusion B S hS X).obj U)
-      ((inclusion B S hS X).obj (selfProd B S hS X U n))
+def _root_.Stacks.AlgebraicGeometry.Space.SpacesEtale.underlyingSelfProdSuccIso (U : Stacks.AlgebraicGeometry.Space.SpacesEtale B S hS X) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.SpacesEtale.underlying B S hS X (Stacks.AlgebraicGeometry.Space.SpacesEtale.selfProd B S hS X U (n + 1)) ≅
+      pullback ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj U).hom
+        ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj (Stacks.AlgebraicGeometry.Space.SpacesEtale.selfProd B S hS X U n)).hom :=
+  (Over.forget X).mapIso (Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusionSelfProdSuccIso B S hS X U n) ≪≫
+    prodLeftIso ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj U)
+      ((Stacks.AlgebraicGeometry.Space.SpacesEtale.inclusion B S hS X).obj (Stacks.AlgebraicGeometry.Space.SpacesEtale.selfProd B S hS X U n))
 
 end AlgebraicGeometry.Space.SpacesEtale
 

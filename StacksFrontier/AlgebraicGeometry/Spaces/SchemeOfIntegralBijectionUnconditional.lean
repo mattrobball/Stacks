@@ -42,17 +42,19 @@ which needs no bijectivity.
 * [Stacks Project, Tag 07VV](https://stacks.math.columbia.edu/tag/07VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -76,3 +78,4 @@ theorem isRepresentable_iff_isRepresentable_of_isIntegralHom_of_bijective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

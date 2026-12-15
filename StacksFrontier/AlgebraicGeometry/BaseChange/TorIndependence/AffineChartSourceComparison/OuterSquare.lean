@@ -24,29 +24,31 @@ public import StacksFrontier.Homology.Tor.DerivedExtensionScalarsCompIdentificat
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp totalDerivedExtensionScalarsComp_comparison
   derivedExtensionScalarsAdjunction)
-open scoped TensorProduct ChangeOfRings
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u w v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- The chart's outer rectangle: the chart's square of coordinate rings with its two target
 corners pushed to the local rings at a point of `U'`. -/
-public theorem outerSquare_comm (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
-    (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+public theorem outerSquare_comm (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A')
+    (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z) :
     ((ch.toStalkA' y ε').comp ch.c.hom).comp ch.a.hom =
@@ -62,8 +64,8 @@ the four local rings of the square of schemes at `x'` is the Tag 065Z comparison
 outer rectangle — the chart's square of coordinate rings with its two target corners pushed to
 the local rings — followed by the two identifications of that rectangle's target. -/
 public theorem localRingsSourceIso_comp_squareComparison (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g)
-    (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g)
+    (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z)
     (P : DerivedCategory (ModuleCat.{u} (X.presheaf.stalk (g' (ch.incU' y))))) :
@@ -130,8 +132,8 @@ base-change comparison on cohomology of the chart's outer rectangle — the char
 coordinate rings with its two target corners pushed to the local rings — taken at the morphism
 `φ` precomposed with the two identifications of the outer rectangle's target corner. -/
 public theorem cohomologyComparisonMap_localRingsSourceIso (ch : BaseChangeChart f g f' g')
-    (y : Spec ch.A') (w : g' ≫ f = f' ≫ g)
-    (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+    (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g)
+    (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z)
     (Kst : DerivedCategory (ModuleCat.{u} (X.presheaf.stalk (g' (ch.incU' y)))))
@@ -228,8 +230,8 @@ public theorem cohomologyComparisonMap_localRingsSourceIso (ch : BaseChangeChart
 /-- The tail of the chart's outer-rectangle comparison at a point of `U'`: the two
 identifications of the rectangle's target corner, followed by the pointwise morphism of
 Stacks 0DJ7 transported to the stalks. -/
-public abbrev localTail (ch : BaseChangeChart f g f' g') (y : Spec ch.A')
-    (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+public abbrev localTail (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A')
+    (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z) (K : DerivedCategory X.Modules)
     {K' : DerivedCategory X'.Modules}
@@ -258,11 +260,11 @@ comparison of Stacks 0DJ7 at `x'`, evaluated on the image of `m` under
 rectangle — the chart's square of coordinate rings with its two target corners pushed to the
 local rings — evaluated on the germ generator `1 ⊗ m` alone. -/
 public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
-    (ch : BaseChangeChart f g f' g') (y : Spec ch.A') (w : g' ≫ f = f' ≫ g)
+    (ch : BaseChangeChart f g f' g') (y : AlgebraicGeometry.Spec ch.A') (w : g' ≫ f = f' ≫ g)
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (hK : ∀ m : ℤ, ((DerivedCategory.homologyFunctor X.Modules m).obj K).IsQuasicoherent)
     (φ : (Stacks.Duality.derivedPullback g').obj K ⟶ K')
-    (ε' : (Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
+    (ε' : (AlgebraicGeometry.Spec ch.A').presheaf.stalk y →+* X'.presheaf.stalk (ch.incU' y))
     (h₁ : ∀ x, ε' ((ch.incU'.stalkMap y).hom x) = x)
     (h₂ : ∀ z, (ch.incU'.stalkMap y).hom (ε' z) = z) (n : ℤ) :
     letI := ch.a.hom.toAlgebra
@@ -296,10 +298,10 @@ public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
     haveI : IsScalarTower ch.R (ToType (S'.presheaf.stalk (f' (ch.incU' y))))
         (ToType (X'.presheaf.stalk (ch.incU' y))) :=
       IsScalarTower.of_algebraMap_eq' (ch.outerSquare_comm y ε' h₁ h₂)
-    letI := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-    letI := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+    letI := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+    letI := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
     haveI : IsScalarTower ch.R ch.A
-        (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+        (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
       IsScalarTower.of_algebraMap_eq' rfl
     ∀ m : (RingTheory.TorIndependence.baseChangeCohomologyCatGeneral (R := ch.R) (R' := ch.R')
         ((affineDerivedSections ch.incU).obj K) n : Type u),
@@ -318,7 +320,7 @@ public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
             ((totalDerivedExtensionScalars.{u, u, u} (algebraMap (ToType ch.A)
                     (ToType (X'.presheaf.stalk (ch.incU' y))))).functor.map
                 ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ToType ch.A)
-                  (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+                  (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
                   ((affineDerivedSections ch.incU).obj K)) ≫
               (totalDerivedExtensionScalars.{u, u, u} (algebraMap (ToType ch.A)
                     (ToType (X'.presheaf.stalk (ch.incU' y))))).functor.map
@@ -358,10 +360,10 @@ public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
   have : IsScalarTower ch.R (ToType (S'.presheaf.stalk (f' (ch.incU' y))))
       (ToType (X'.presheaf.stalk (ch.incU' y))) :=
     IsScalarTower.of_algebraMap_eq' (ch.outerSquare_comm y ε' h₁ h₂)
-  let := (specGermRingHom ch.A (Spec.map ch.c y)).toAlgebra
-  let := ((specGermRingHom ch.A (Spec.map ch.c y)).comp ch.a.hom).toAlgebra
+  let := (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).toAlgebra
+  let := ((specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y)).comp ch.a.hom).toAlgebra
   have : IsScalarTower ch.R ch.A
-      (ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y))) :=
+      (ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y))) :=
     IsScalarTower.of_algebraMap_eq' rfl
   intro m
   have hB := ch.cohomologyComparisonMap_localRingsSourceIso y w ε' h₁ h₂
@@ -374,9 +376,9 @@ public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
     (R' := ToType (S'.presheaf.stalk (f' (ch.incU' y))))
     (A' := ToType (X'.presheaf.stalk (ch.incU' y)))
     ((ModuleCat.restrictScalars.{u}
-        (specGermRingHom ch.A (Spec.map ch.c y))).mapDerivedCategory.obj
+        (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).mapDerivedCategory.obj
       ((totalDerivedExtensionScalars.{u, u, u}
-        (specGermRingHom ch.A (Spec.map ch.c y))).functor.obj
+        (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).functor.obj
         ((affineDerivedSections ch.incU).obj K)))
     ((ModuleCat.restrictScalars.{u} (ch.toStalkA y)).mapDerivedCategory.obj
       ((derivedStalkFunctor (g' (ch.incU' y))).obj K))
@@ -388,13 +390,13 @@ public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
     (A' := ToType (X'.presheaf.stalk (ch.incU' y)))
     ((affineDerivedSections ch.incU).obj K)
     ((ModuleCat.restrictScalars.{u}
-        (specGermRingHom ch.A (Spec.map ch.c y))).mapDerivedCategory.obj
+        (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).mapDerivedCategory.obj
       ((totalDerivedExtensionScalars.{u, u, u}
-        (specGermRingHom ch.A (Spec.map ch.c y))).functor.obj
+        (specGermRingHom ch.A (AlgebraicGeometry.Spec.map ch.c y))).functor.obj
         ((affineDerivedSections ch.incU).obj K)))
     ((derivedStalkFunctor (ch.incU' y)).obj K')
     ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ToType ch.A)
-      (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+      (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
       ((affineDerivedSections ch.incU).obj K))
     ((totalDerivedExtensionScalars.{u, u, u} (algebraMap (ToType ch.A)
             (ToType (X'.presheaf.stalk (ch.incU' y))))).functor.map
@@ -406,7 +408,7 @@ public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
         ((totalDerivedExtensionScalars.{u, u, u} (algebraMap (ToType ch.A)
                 (ToType (X'.presheaf.stalk (ch.incU' y))))).functor.map
             ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ToType ch.A)
-              (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+              (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
               ((affineDerivedSections ch.incU).obj K)) ≫
           (totalDerivedExtensionScalars.{u, u, u} (algebraMap (ToType ch.A)
                 (ToType (X'.presheaf.stalk (ch.incU' y))))).functor.map
@@ -419,7 +421,7 @@ public theorem cohomologyComparisonMap_localRingsSourceMap_eq_germGenerator
               ((ModuleCat.restrictScalars.{u} (algebraMap (ToType ch.R)
                     (ToType ch.A))).mapDerivedCategory.map
                 ((RingTheory.TorIndependence.derivedExtendRestrictAdjunction (A := ToType ch.A)
-                  (A₂ := ToType ((Spec ch.A).presheaf.stalk (Spec.map ch.c y)))).unit.app
+                  (A₂ := ToType ((AlgebraicGeometry.Spec ch.A).presheaf.stalk (AlgebraicGeometry.Spec.map ch.c y)))).unit.app
                   ((affineDerivedSections ch.incU).obj K)))) ≫
         (DerivedCategory.homologyFunctor
                 (ModuleCat.{u} (S'.presheaf.stalk (f' (ch.incU' y)))) n).map
@@ -447,3 +449,4 @@ end BaseChangeChart
 end AlgebraicGeometry
 
 end
+end Stacks

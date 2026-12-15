@@ -52,9 +52,10 @@ declarations carries a `stacks` attribute while it is a hypothesis.
 * [Stacks Project, Tag 06WK](https://stacks.math.columbia.edu/tag/06WK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -62,7 +63,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **`LQCoh^fbc(𝒪_𝒳)`**, the full subcategory of `Mod(𝒳_étale, 𝒪_𝒳)` of the locally
 quasi-coherent modules with the flat base change property of **Stacks 0762** read on sheaves of
@@ -116,3 +117,4 @@ theorem locallySmall_locallyQuasicoherentFlatBaseChangeSheafModules :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

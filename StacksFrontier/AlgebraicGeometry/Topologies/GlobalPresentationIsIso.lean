@@ -53,17 +53,17 @@ theorem isIso_app_of_hasGlobalPresentation (α : G ⟶ H)
     [∀ I : Type u, PreservesColimitsOfShape (Discrete I) G]
     [∀ I : Type u, PreservesColimitsOfShape (Discrete I) H]
     (hunit : IsIso (α.app (_root_.SheafOfModules.unit R)))
-    {M : _root_.SheafOfModules.{u} R} (hM : M.HasGlobalPresentation) :
+    {M : _root_.SheafOfModules.{u} R} (hM : (HasGlobalPresentation M)) :
     IsIso (α.app M) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hc⟩⟩ := hM
-  have hu : IsIso (α.app (_root_.SheafOfModules.uliftForPresentation.{u, u, u, u, u}
+  have hu : IsIso (α.app (uliftForPresentation.{u, u, u, u, u}
       (_root_.SheafOfModules.unit R))) :=
     (NatTrans.isIso_app_iff_of_iso α (uliftForPresentationIsoSelf.{u, u, u, u} _)).1 hunit
   have coprod {I : Type u} {D : Discrete I ⥤ _root_.SheafOfModules.{u} R} {c : Cocone D}
       (hc : IsColimit c) (h : ∀ k, IsIso (α.app (D.obj k))) : IsIso (α.app c.pt) :=
     Stacks.CategoryTheory.isIso_app_of_isColimit α (isColimitOfPreserves G hc)
       (isColimitOfPreserves H hc) h
-  have hM' : IsIso (α.app (_root_.SheafOfModules.uliftForPresentation.{u, u, u, u, u} M)) := by
+  have hM' : IsIso (α.app (uliftForPresentation.{u, u, u, u, u} M)) := by
     refine Stacks.CategoryTheory.isIso_app_of_isColimit α (isColimitOfPreserves G hc)
       (isColimitOfPreserves H hc) ?_
     rintro (_ | _)

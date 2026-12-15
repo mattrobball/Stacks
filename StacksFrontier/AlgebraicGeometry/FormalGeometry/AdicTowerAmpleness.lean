@@ -56,14 +56,14 @@ If `Hᵖ(X, 𝒢/𝓘ⁿ𝒢) = 0` for every `n`, then `Hᵖ(X, 𝒢) = 0`: the 
 `Hᵖ(X, 𝒢)` inside `Iᵐ Hᵖ(X, 𝒢)` for every `m`, and Krull's intersection theorem applies to the
 finite `A`-module `Hᵖ(X, 𝒢)` because `I` is in the Jacobson radical of `A`. -/
 theorem subsingleton_cohomologyOverBase_of_subsingleton_adicCohomologyTower (G : X.Modules)
-    (hG : G.IsCoherent) (p : ℕ)
+    (hG : (Root.SheafOfModules.IsCoherent G)) (p : ℕ)
     (htower : ∀ n : ℕ, Subsingleton (adicCohomologyTower A f I G p n)) :
     Subsingleton (cohomologyOverBase A f p G) := by
   obtain ⟨c, hc, -, -⟩ :=
     exists_uniform_bound_cohomology_idealPowerQuotient_of_02O8 A f ‹IsProper f› I G
       ⟨hG.isFiniteType, hG.kernel_isFiniteType⟩ p
       (fun A' _ _ I' X' hX' F' hF' p' =>
-        let : _root_.SheafOfModules.IsCoherent F' := ⟨hF'.isFiniteType, hF'.kernel_isFiniteType⟩
+        let : Root.SheafOfModules.IsCoherent F' := ⟨hF'.isFiniteType, hF'.kernel_isFiniteType⟩
         isCohomologyReesFinite I' X' F' p' hX')
   have : Module.Finite A (cohomologyOverBase A f p G) :=
     Stacks.AlgebraicGeometry.GradedProperCohomology.tag02O6 A ‹IsNoetherianRing A› X f
@@ -88,10 +88,10 @@ theorem exists_subsingleton_cohomologyOverBase_twistModule (M : X.Modules)
     [IsInvertibleModule X M]
     (hM : IsAmple (baseIdealSheaf A I f).subscheme
       (Stacks.AmpleLocallyClosed.pullbackModule (baseIdealSheaf A I f).subschemeι M))
-    (F : X.Modules) (hF : F.IsCoherent) :
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ p : ℕ, 0 < p →
       Subsingleton (cohomologyOverBase A f p (twistModule X M F d)) := by
-  have : F.IsCoherent := hF
+  have : (Root.SheafOfModules.IsCoherent F) := hF
   obtain ⟨d₀, hd₀⟩ :=
     exists_subsingleton_cohomologyOverBase_adicQuotientTransitionKernel A I f M hM F hF
   refine ⟨d₀, fun d hd p hp => ?_⟩
@@ -115,10 +115,10 @@ theorem isAmple_of_isAmple_subscheme (M : X.Modules) [IsInvertibleModule X M]
     (AlgebraicGeometry.Scheme.Modules.isAmple_of_eventualTwistVanishing M f fun F hF => ?_)
   obtain ⟨d₀, hd₀⟩ := exists_subsingleton_cohomologyOverBase_twistModule A I f M hM F hF
   refine ⟨d₀.toNat, fun n p hn hp => ?_⟩
-  have h : Subsingleton (((moduleGlobalSections X).rightDerived p).obj
+  have h : Subsingleton (((AlgebraicGeometry.moduleGlobalSections X).rightDerived p).obj
       (twistModule X M F (n : ℤ))) := hd₀ (n : ℤ) (by omega) p hp
   exact (@ModuleCat.isZero_of_subsingleton _ _ _ h).of_iso
-    (((moduleGlobalSections X).rightDerived p).mapIso
+    (((AlgebraicGeometry.moduleGlobalSections X).rightDerived p).mapIso
       (Stacks.RelativeVeryAmple.tensorModulesMapIso X (Iso.refl F)
         (Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso X M (n : ℤ))))
 
@@ -126,11 +126,11 @@ omit [IsNoetherianRing A] [IsAdicComplete I A] [IsProper f] in
 /-- The closed member of a cartesian adic tower over `X` is `V(𝓘)`: a closed immersion
 `k₀ : X₀ ⟶ X` with ideal sheaf `𝓘` gives a morphism `V(𝓘) ⟶ X₀` over `X`. -/
 lemma exists_comp_eq_subschemeι {X₀ : Scheme.{u}} (k₀ : X₀ ⟶ X) [IsClosedImmersion k₀]
-    (q₀ : X₀ ⟶ adicThickening A I 0) (hcart : IsPullback k₀ q₀ f (adicThickeningι A I 0)) :
+    (q₀ : X₀ ⟶ AlgebraicGeometry.adicThickening A I 0) (hcart : IsPullback k₀ q₀ f (AlgebraicGeometry.adicThickeningι A I 0)) :
     ∃ g : (baseIdealSheaf A I f).subscheme ⟶ X₀, g ≫ k₀ = (baseIdealSheaf A I f).subschemeι := by
   have hker : k₀.ker = baseIdealSheaf A I f := by
     rw [← hcart.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
-      AdicFiniteAlgebra.ker_adicBaseChange_fst A I f 0, zero_add, pow_one]
+      AlgebraicGeometry.AdicFiniteAlgebra.ker_adicBaseChange_fst A I f 0, zero_add, pow_one]
   have hinv : inv k₀.toImage ≫ k₀ = k₀.imageι := by
     rw [IsIso.inv_comp_eq, Scheme.Hom.toImage_imageι]
   refine ⟨Scheme.IdealSheafData.inclusion hker.le ≫ inv k₀.toImage, ?_⟩
@@ -141,10 +141,10 @@ lemma exists_comp_eq_subschemeι {X₀ : Scheme.{u}} (k₀ : X₀ ⟶ X) [IsClos
 carrying a cartesian adic tower, an invertible `ℒ` whose restriction to `X₀` is ample is ample.
 `X₀` maps to `V(𝓘)` isomorphically over `X`, so `ℒ|_{V(𝓘)}` is ample, and
 `isAmple_of_isAmple_subscheme` concludes. -/
-theorem adicTowerAmpleness {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n) :
+theorem adicTowerAmpleness {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) :
     Stacks.AmpleFormalSystemTheorem.AdicTowerAmpleness A I q := by
   intro X fX hfX k hkcart M hM hM0
-  have := isProper_of_isProjectiveMorphism fX hfX
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX
   let := hM
   have := Stacks.AmpleFormalSystemLineBundle.isClosedImmersion_of_isPullback A I fX q k hkcart 0
   obtain ⟨g, hg⟩ := exists_comp_eq_subschemeι A I fX (k 0) (q 0) (hkcart 0)

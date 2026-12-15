@@ -159,6 +159,7 @@ generic freeness locus (051W, 051X, 051Y) in
 `StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.Locus`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -496,6 +497,7 @@ private theorem exists_ne_zero_free_tensor_of_finiteType {R : Type u} [CommRing 
 end
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks 051R** (generic freeness). Let `R` be a Noetherian domain, let `S` be an `R`-algebra
 of finite type and let `M` be a finite `S`-module. Then there is a nonzero `f ∈ R` such that the
@@ -524,3 +526,4 @@ public theorem exists_ne_zero_free_localizedModule_away
 end Module
 
 end
+end Stacks

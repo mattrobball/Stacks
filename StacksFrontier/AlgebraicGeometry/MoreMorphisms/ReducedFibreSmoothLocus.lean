@@ -46,9 +46,10 @@ restriction with the preimage of the smooth locus, that is, with everything.
 * [Stacks Project, Tag 033C](https://stacks.math.columbia.edu/tag/033C)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -75,6 +76,7 @@ theorem smooth_smoothLocus_ι_comp {W S : Scheme.{u}} (q : W ⟶ S)
   exact q.smoothLocus.ι_preimage_self
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **The normalization is smooth over the base above the smooth locus.** Let `q : W ⟶ S` be
 locally of finite presentation with `S` normal, and let `ν` be the normalization of `W`. Then
@@ -91,14 +93,14 @@ fibres lying outside the smooth locus are the other half. The full statement of 
 theorem smoothAt_normalization_comp_of_mem_preimage_smoothLocus {W S : Scheme.{u}}
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite)
     (q : W ⟶ S) [LocallyOfFinitePresentation q] [IsNormal S]
-    (y : W.normalizationScheme hW) (hy : y ∈ W.normalization hW ⁻¹ᵁ q.smoothLocus) :
-    InfinitesimalLifting.SmoothAt (W.normalization hW ≫ q) y := by
+    (y : (normalizationScheme W hW)) (hy : y ∈ (normalization W hW) ⁻¹ᵁ q.smoothLocus) :
+    InfinitesimalLifting.SmoothAt ((normalization W hW) ≫ q) y := by
   have hsmooth : Smooth (q.smoothLocus.ι ≫ q) := smooth_smoothLocus_ι_comp q
   have _ : IsNormal q.smoothLocus.toScheme := isNormal_of_smooth (q.smoothLocus.ι ≫ q)
-  have _ : IsIso (W.normalization hW ∣_ q.smoothLocus) :=
-    W.isIso_normalization_restrict_of_isNormal hW q.smoothLocus inferInstance
+  have _ : IsIso ((normalization W hW) ∣_ q.smoothLocus) :=
+    (isIso_normalization_restrict_of_isNormal W hW q.smoothLocus inferInstance)
   refine InfinitesimalLifting.smoothAt_of_smooth_opens _
-    (W.normalization hW ⁻¹ᵁ q.smoothLocus) hy ?_
+    ((normalization W hW) ⁻¹ᵁ q.smoothLocus) hy ?_
   rw [← Category.assoc, ← morphismRestrict_ι, Category.assoc]
   exact MorphismProperty.comp_mem _ _ _ inferInstance hsmooth
 
@@ -107,3 +109,4 @@ end Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

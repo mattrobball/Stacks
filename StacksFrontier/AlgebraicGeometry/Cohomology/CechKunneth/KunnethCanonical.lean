@@ -77,13 +77,13 @@ theorem prodCover_refines (ij : CX'.I × CY'.I) :
 /-- Refining the product covering of `X ×ₖ Y` does not change the cohomology class of a Čech
 cocycle of `ℱ ⊠ 𝒢`: the class of the restricted cocycle under `cechEquivProd` is that of the
 original. -/
-theorem cechEquivProd_refCochain {n : ℕ} (z : Cochain (sectionsK (pullback f g)
-      (structureRingHom (pullback.fst f g ≫ f)) (externalTensorProduct f g F G))
+theorem cechEquivProd_refCochain {n : ℕ} (z : Cochain (sectionsK (Limits.pullback f g)
+      (structureRingHom (pullback.fst f g ≫ f)) (AlgebraicGeometry.externalTensorProduct f g F G))
       ((boxOpen f g).obj ∘ prodCover CX.U CY.U) n) (hz : d _ _ n z = 0) :
     cechEquivProd f g CX' CY' F G n (Hmk _ _ (refCochain _ _ _ (Prod.map rX rY)
         (prodCover_refines f g CX CX' CY CY' rX hrX rY hrY) n z)
         (by rw [refCochain_d, hz, map_zero])) = cechEquivProd f g CX CY F G n (Hmk _ _ z hz) :=
-  cechEquiv_refCochain (pullback f g) _ _ _ _ _ _ _ _ _ _ z hz
+  cechEquiv_refCochain (Limits.pullback f g) _ _ _ _ _ _ _ _ _ _ z hz
 
 omit [IsAffineHom (pullback.diagonal (terminal.from X))]
   [IsAffineHom (pullback.diagonal (terminal.from Y))] [F.IsQuasicoherent] [G.IsQuasicoherent] in

@@ -28,15 +28,17 @@ finite continuous `π₁(X, x)`-sets (Tag 0BND).
 These are inputs of the effacement of `H²` in the proof of Tag 03VM.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
 
 /-- **A morphism of covers from an inclusion of stabilizers.** If the fibre of `V` at `x` is the
 orbit of `v` and every element of `π₁(X, x)` fixing `v` fixes `w` in the fibre of `W`, some
@@ -88,10 +90,10 @@ theorem natCard_finiteEtaleFiber_eq_index_stabilizer (V : FiniteEtaleOver X)
 
 section Degree
 
-variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsProper f] [IsCurve k f]
+variable {k : Type u} [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsCurve k f]
 
 include f in
-omit [IsProper f] in
+omit [AlgebraicGeometry.IsProper f] in
 /-- A finite étale cover with nonempty source of a curve is not constant. -/
 theorem not_constant_finiteEtaleOver (V : FiniteEtaleOver X) [Nonempty V.left] :
     ¬ ∃ y : X, ∀ z : V.left, V.hom.base z = y := by
@@ -106,15 +108,15 @@ theorem not_constant_finiteEtaleOver (V : FiniteEtaleOver X) [Nonempty V.left] :
 /-- **The degree of a connected finite étale cover of a curve is the size of a geometric
 fibre.** -/
 theorem degreeOver_eq_natCard_finiteEtaleFiber (V : FiniteEtaleOver X) [ConnectedSpace V.left]
-    [IsProper (V.hom ≫ f)] [IsCurve k (V.hom ≫ f)] :
+    [AlgebraicGeometry.IsProper (V.hom ≫ f)] [IsCurve k (V.hom ≫ f)] :
     @degreeOver V.left X V.hom inferInstance inferInstance
         (locallyOfFiniteType_of_isCurve_comp k (V.hom ≫ f) f V.hom rfl)
         (isDominant_of_not_constant k (V.hom ≫ f) f V.hom (not_constant_finiteEtaleOver f V)) =
       Nat.card ((finiteEtaleFiberFunctor x).obj V) := by
-  have : IsFinite V.hom := V.prop.1
-  have : Etale V.hom := V.prop.2
+  have : AlgebraicGeometry.IsFinite V.hom := V.prop.1
+  have : AlgebraicGeometry.Etale V.hom := V.prop.2
   set d := Nat.card ((finiteEtaleFiberFunctor x).obj V)
-  set E := (Scheme.Modules.pushforward V.hom).obj (SheafOfModules.unit V.left.ringCatSheaf)
+  set E := (AlgebraicGeometry.Scheme.Modules.pushforward V.hom).obj (SheafOfModules.unit V.left.ringCatSheaf)
   have hE : Stacks.Morphisms.IsFiniteLocallyFreeOfRank V.hom d :=
     isFiniteLocallyFreeOfRank_natCard_finiteEtaleFiber x V
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E d := hE.toIsFiniteLocallyFreeOfRank
@@ -128,3 +130,4 @@ end Degree
 end AlgebraicGeometry
 
 end
+end Stacks

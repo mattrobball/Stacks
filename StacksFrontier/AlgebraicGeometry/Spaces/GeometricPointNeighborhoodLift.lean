@@ -40,15 +40,17 @@ of functions on charts of `Y`.  The construction is the one inside the proof of 
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A small étale neighbourhood of the image of a geometric point lifts.**  Given a small étale
@@ -115,7 +117,7 @@ theorem etaleLocalRingMap_germ (hF : IsAlgebraicSpace B S hS F) (f : F ⟶ G)
     etaleLocalRingMap hF f x
         (etaleLocalRingGerm B S hS G (geometricPointMap f x) (Opposite.op V) a) =
       etaleLocalRingGerm B S hS F x (Opposite.op U)
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom a) :=
   (RingHom.congr_fun (etaleLocalRingMap_isEtaleLocalRingMap hF f x U V g hcomm hpt) a).symm
 
 /-- The point set of the inverse image of a subfunctor is the inverse image of its point set. -/
@@ -128,7 +130,7 @@ theorem range_pointsMap_subfunctor_preimage (p : F ⟶ G) (Z : Subfunctor G) :
     rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, Subfunctor.fromPreimage_ι]
   · rintro x ⟨w, hw⟩
     obtain ⟨z, -, hz⟩ :=
-      exists_points_of_isPullback B S hS (Subfunctor.isPullback_preimage p Z) w x hw
+      exists_points_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage p Z) w x hw
     exact ⟨z, hz⟩
 
 /-- **The zero locus of pulled-back generators.**  If on the chart `V` of `G` the point set of
@@ -155,7 +157,7 @@ theorem preimage_chartPointsMap_preimage_eq_zeroLocus (p : F ⟶ G) (Z : Subfunc
     ← Set.mem_preimage, hg, ← Set.mem_preimage]
   have h := preimage_zeroLocus_ideal_map ((BigFppfOver.toScheme B S hS).map m)
     (Ideal.span (Set.range g))
-  rw [Scheme.zeroLocus_span, Ideal.map_span, Scheme.zeroLocus_span, ← Set.range_comp] at h
+  rw [AlgebraicGeometry.Scheme.zeroLocus_span, Ideal.map_span, AlgebraicGeometry.Scheme.zeroLocus_span, ← Set.range_comp] at h
   exact Iff.of_eq (congrArg (x ∈ ·) h)
 
 attribute [local instance] pointTopology in
@@ -183,7 +185,7 @@ theorem range_pointsMap_openChart_basicOpen_subset (Z : Subfunctor F)
   have hz : ((chartScheme V).basicOpen (g i)).ι (schemePointsHomeomorph B S hS _ w) ∈
       (chartScheme V).zeroLocus (U := ⊤) (Set.range g) := by
     rwa [← hg]
-  exact (Scheme.mem_zeroLocus_iff _ _ _).1 hz (g i) ⟨i, rfl⟩
+  exact (AlgebraicGeometry.Scheme.mem_zeroLocus_iff _ _ _).1 hz (g i) ⟨i, rfl⟩
     (((chartScheme V).basicOpen (g i)).range_ι.le ⟨_, rfl⟩)
 
 /-- **Generators restrict along a morphism of charts.**  If on the chart `V` the point set of `Z`
@@ -201,7 +203,7 @@ theorem preimage_chartPointsMap_eq_zeroLocus_restrict (Z : Subfunctor F) {U V : 
   rw [Set.mem_preimage, chartPointsMap_comp B S hS m x, ← Set.mem_preimage, hg, ← Set.mem_preimage]
   have h := preimage_zeroLocus_ideal_map ((BigFppfOver.toScheme B S hS).map
     ((SmallEtale.toOver B S hS F).map m)) (Ideal.span (Set.range g))
-  rw [Scheme.zeroLocus_span, Ideal.map_span, Scheme.zeroLocus_span, ← Set.range_comp] at h
+  rw [AlgebraicGeometry.Scheme.zeroLocus_span, Ideal.map_span, AlgebraicGeometry.Scheme.zeroLocus_span, ← Set.range_comp] at h
   exact Iff.of_eq (congrArg (x ∈ ·) h)
 
 /-- **The basic opens of the generators cover the open complement.**  If on the chart `V` the
@@ -218,7 +220,7 @@ theorem exists_mem_basicOpen_of_mem_openComplement (Z : Subfunctor F) (V : Small
   rw [range_pointsMap_ι_openComplement B S hS Z] at hx
   have hx' : x ∉ (chartScheme V).zeroLocus (U := ⊤) (Set.range g) := by
     rwa [← hg]
-  rw [Scheme.mem_zeroLocus_iff] at hx'
+  rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at hx'
   push Not at hx'
   obtain ⟨_, ⟨i, rfl⟩, hi⟩ := hx'
   exact ⟨i, hi⟩
@@ -226,3 +228,4 @@ theorem exists_mem_basicOpen_of_mem_openComplement (Z : Subfunctor F) (V : Small
 end AlgebraicGeometry.Space
 
 end
+end Stacks

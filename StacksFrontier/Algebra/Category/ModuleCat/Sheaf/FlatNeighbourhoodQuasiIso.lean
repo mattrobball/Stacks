@@ -117,7 +117,7 @@ carries no `SMul` on a sheaf of modules.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe v u w
 

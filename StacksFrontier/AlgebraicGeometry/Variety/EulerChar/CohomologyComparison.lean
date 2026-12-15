@@ -39,11 +39,13 @@ abelian group underlying the module-valued cohomology with the cohomology group.
 * [Stacks Project, Tag 01F1](https://stacks.math.columbia.edu/tag/01F1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,7 +55,7 @@ equipped with a structure morphism to the spectrum of a field `k`, the `k`-modul
 group `Hⁱ(X, ℱ)` of `Hgroup` is. This is the vanishing content of the
 comparison [Stacks, Tag 01F1] part (1). -/
 public theorem isZero_cohomologyOverField_iff_isZero_hgroup (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (F : X.Modules) (i : ℕ) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (F : X.Modules) (i : ℕ) :
     IsZero (cohomologyOverField k f F i) ↔ IsZero (Hgroup X.ringCatSheaf ⊤ i F) :=
   ⟨fun h =>
     have hs : Subsingleton
@@ -72,3 +74,4 @@ public theorem isZero_cohomologyOverField_iff_isZero_hgroup (k : Type u) [Field 
 end AlgebraicGeometry
 
 end
+end Stacks

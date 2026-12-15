@@ -64,22 +64,24 @@ presheaves whose vertices are algebraic spaces is in particular one of algebraic
 * [Stacks Project, Tag 0CZ1](https://stacks.math.columbia.edu/tag/0CZ1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The base change of a closed immersion along a map from an affine scheme is a closed immersion
 of schemes with affine source. -/
 private theorem isAffine_and_isClosedImmersion_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y} (hf : IsClosedImmersion B S hS f)
-    {U : BigFppfOver B S hS} (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (ξ : yoneda.obj U ⟶ Y) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback ξ)) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback ξ)) ∧
       AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (hf.rep.snd ξ)) := by
   have h : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (hf.rep.snd ξ)) :=
     hf.property ξ (hf.rep.fst ξ) _ (hf.rep.isPullback ξ)
@@ -89,7 +91,7 @@ private theorem isAffine_and_isClosedImmersion_pullback
 /-- A closed immersion of algebraic spaces is affine. -/
 @[stacks 07U2, ega "II 1.2.2"]
 theorem isAffineHom_of_isClosedImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : IsClosedImmersion B S hS f) :
     IsAffineHom B S hS f := by
@@ -101,7 +103,7 @@ theorem isAffineHom_of_isClosedImmersion
 /-- A closed immersion of algebraic spaces is finite. -/
 @[stacks 081Y "finite", ega "II 6.1.5" "(i) finite"]
 theorem isFinite_of_isClosedImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsClosedImmersion B S hS f) :
     IsFinite B S hS f := by
@@ -112,7 +114,7 @@ theorem isFinite_of_isClosedImmersion
 /-- A closed immersion of algebraic spaces is integral. -/
 @[stacks 081Y "integral", ega "II 6.1.5" "(i) integral"]
 theorem isIntegralHom_of_isClosedImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : IsClosedImmersion B S hS f) :
     IsIntegralHom B S hS f := by
@@ -124,6 +126,7 @@ theorem isIntegralHom_of_isClosedImmersion
 end AlgebraicGeometry.Space
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 /-- The intersection of two subfunctors is their fibre product: the square formed by the two
 inclusions of `G ⊓ G'` and the inclusions of `G` and `G'` into the ambient functor is Cartesian. -/
@@ -160,8 +163,9 @@ theorem isPullback_inf {C : Type u} [Category.{v} C] {F : C ⥤ Type w} (G G' : 
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Intersections and unions of closed subspaces -/
@@ -187,7 +191,7 @@ theorem isPullback_schemeTheoreticIntersection (hF : IsAlgebraicSpace B S hS F)
       (Subfunctor.homOfLe (show (schemeTheoreticIntersection B S hS F hF Z Y).val ≤ Y.val from
         inf_le_right))
       Z.val.ι Y.val.ι :=
-  (Subfunctor.isPullback_inf Z.val Y.val).flip
+  (CategoryTheory.Subfunctor.isPullback_inf Z.val Y.val).flip
 
 /-- The scheme-theoretic intersection of two closed subspaces of an algebraic
 space over `S` is a closed subspace of the first of them. -/
@@ -244,3 +248,4 @@ theorem isClosedImmersion_le_schemeTheoreticUnion_right (hF : IsAlgebraicSpace B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -84,7 +84,7 @@ multiplicativity. So Tag 01VM is *not* shown to imply that predicate, in either 
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
@@ -108,7 +108,7 @@ absolute twist `𝒪(n)` of `Proj Γ(U, A)`. -/
 def gluedChartIso (A : SheafGradedAlgebra S) (n : ℤ) (hcoc : IsNestedCocycle A n)
     (U : S.Opens) (hU : IsAffineOpen U) :
     Scheme.Modules.restrict (gluedTwist A n hcoc) ((relativeProj A).chart U hU) ≅
-      twistingSheaf (A.grading U) n :=
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n :=
   ChartTransRelativeProj.chartIso A n hcoc ⟨U, hU⟩
     (hchart := RelativeProjTwistGlue.isOpenImmersion_chart (relativeProj A) U hU)
 
@@ -123,7 +123,7 @@ twist in a single degree. -/
 theorem isInvertibleModule_of_chartIso {A : SheafGradedAlgebra S}
     (M : (relativeProj A).scheme.Modules) (n : ℤ)
     (e : ∀ (U : S.Opens) (hU : IsAffineOpen U),
-      Scheme.Modules.restrict M ((relativeProj A).chart U hU) ≅ twistingSheaf (A.grading U) n)
+      Scheme.Modules.restrict M ((relativeProj A).chart U hU) ≅ ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
     (hgen : ∀ U : S.Opens, IsAffineOpen U →
       Algebra.adjoin (A.grading U 0) ((A.grading U 1 : Set (A.sectionRing U))) = ⊤) :
     IsInvertibleModule (relativeProj A).scheme M := by
@@ -168,7 +168,7 @@ theorem schemeProjectiveBundle_eq (E : S.Modules) [E.IsQuasicoherent] :
 restricts along the chart to the absolute twist `𝒪(1)` of `Proj Γ(U, Sym(E))`. -/
 def twistOneChartIso (E : S.Modules) [E.IsQuasicoherent] (U : S.Opens) (hU : IsAffineOpen U) :
     Scheme.Modules.restrict (twistOne E) ((relativeProj (symAlgebra E)).chart U hU) ≅
-      twistingSheaf ((symAlgebra E).grading U) 1 :=
+      ProjectiveSpectrum.Proj.twistingSheaf ((symAlgebra E).grading U) 1 :=
   gluedChartIso (symAlgebra E) 1
     (ChartCocycleRigidity.isNestedCocycle_one_sym E
       (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent E)) U hU
@@ -233,12 +233,12 @@ replaced by `gluedTwist A 1 hcoc`; the two passages between
 def chartTwistOneIsoPreimage (A : SheafGradedAlgebra S) (hcoc : IsNestedCocycle A 1)
     (V : S.Opens) (hV : IsAffineOpen V) :
     (Scheme.Modules.pullback (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).obj
-        (twistingSheaf (A.grading V) 1) ≅
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1) ≅
       (Scheme.Modules.pullback ((relativeProj A).toBase ⁻¹ᵁ V).ι).obj (gluedTwist A 1 hcoc) :=
   letI := RelativeProjTwistGlue.isOpenImmersion_chart (relativeProj A) V hV
   ((Scheme.Modules.restrictFunctorIsoPullback
         (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).app
-      (twistingSheaf (A.grading V) 1)).symm ≪≫
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) 1)).symm ≪≫
     (Scheme.Modules.restrictFunctor
         (RelativeProjTwistQcoh.chartIsoPreimage (A := A) V hV).hom).mapIso
       (gluedChartIso A 1 hcoc V hV).symm ≪≫

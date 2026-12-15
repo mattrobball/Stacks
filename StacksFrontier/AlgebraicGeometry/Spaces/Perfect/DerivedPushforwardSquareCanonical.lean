@@ -30,6 +30,7 @@ All names are in the namespace `AlgebraicGeometry.Space`.
   canonical form of the hypothesis implies the form with an arbitrary isomorphism.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance] AlgebraicGeometry.Space.derivedCoherator_isRightDerivedFunctor
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isRightDerivedFunctor
@@ -52,15 +53,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comparison
 
@@ -265,3 +267,5 @@ theorem AffineEtaleDerivedPushforwardSquareCommutes.affineEtaleDerivedPushforwar
     ⟨asIso (derivedPushforwardSquareComparison B S hS j hpush)⟩⟩
 
 end AlgebraicGeometry.Space
+end
+end Stacks

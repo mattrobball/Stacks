@@ -92,7 +92,7 @@ every transparency.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -114,24 +114,26 @@ push through, while the closed form below is two steps away from the underlying 
 * [Stacks Project, Tag 05NA](https://stacks.math.columbia.edu/tag/05NA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite MonoidalCategory
+open _root_.CategoryTheory Opposite MonoidalCategory
 open Stacks.PresheafOfModules.ChangeOfRings
 open Stacks.SheafOfModules.TensorSheafification
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] tensorChartModule
 attribute [local instance] tensorChartMeromorphicAlgebra
 attribute [local instance] tensorChartMeromorphicSectionModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (L N : Modules.{u, u} B S hS X hX) (V : SmallEtale B S hS X)
 
@@ -669,3 +671,4 @@ theorem bijective_smul_tensorChartSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

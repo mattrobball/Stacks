@@ -88,22 +88,24 @@ field are taken from it, as is properness of `G → W`, which makes `G → W` se
 * [Stacks Project, Tag 0H8E](https://stacks.math.columbia.edu/tag/0H8E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W : Scheme.{u}) (hW : B.Contains W)
+variable (B : BigFppfSite.{u}) (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W)
 
 /-- The restriction map `P(W) → P(K)` on the sections of an fppf torsor `P` under the sheaf of
 points of a commutative group scheme `G` over an irreducible `W`: the functoriality of the
 presheaf underlying `P` along the canonical morphism `Spec K ⟶ W` of the big fppf site over
 `W`, whose terminal object is `Over.mk (𝟙 W)`. -/
 public def torsorSectionsRestrictGenericPoint [IrreducibleSpace W]
-    (hK : B.Contains (Spec W.functionField))
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsCommMonObj G] (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) :
     F.val.presheaf.obj (op (Over.mk (𝟙 (B.obj hW)))) →
@@ -115,7 +117,7 @@ trivial.** The surjection produces a section over `W`, which is a section over t
 object of the big fppf site over `W`, that is, a global section of the torsor; and a torsor with
 a global section is trivial. -/
 public theorem isTrivial_of_nonempty_sections_genericPoint_of_surjective [IrreducibleSpace W]
-    (hK : B.Contains (Spec W.functionField))
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsCommMonObj G] (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG))
     (hsurj : Function.Surjective (torsorSectionsRestrictGenericPoint B W hW hK G hG F))
@@ -131,8 +133,8 @@ scheme is injective**: two sections of `G ⟶ W` whose composites with the canon
 dominant. The sections of the trivial torsor under the sheaf of points of `G` are the points of
 `G`, so this is the restriction map of the trivial torsor. -/
 public theorem injective_torsorSectionsRestrictGenericPoint_trivialTorsor
-    [IsIntegral W] (hK : B.Contains (Spec W.functionField))
-    (G : Over W) [GrpObj G] [IsCommMonObj G] [IsProper G.hom] (hG : B.Contains G.left) :
+    [AlgebraicGeometry.IsIntegral W] (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
+    (G : Over W) [GrpObj G] [IsCommMonObj G] [AlgebraicGeometry.IsProper G.hom] (hG : B.Contains G.left) :
     Function.Injective (torsorSectionsRestrictGenericPoint B W hW hK G hG
       ⟨trivialTorsor _, trivialTorsor_isTorsor _⟩) := by
   intro a b hab
@@ -148,12 +150,12 @@ public theorem injective_torsorSectionsRestrictGenericPoint_trivialTorsor
     change B.inclusion.map (genericPointToBase B W hW hK).left = _
     rw [hι]
     rfl
-  have hd : IsDominant ((Over.post (X := B.obj hW) B.inclusion).map
+  have hd : AlgebraicGeometry.IsDominant ((Over.post (X := B.obj hW) B.inclusion).map
       (genericPointToBase B W hW hK)).left := by
     rw [hιleft]
     exact isDominant_fromSpecStalk_genericPoint W
-  have hred : IsReduced (unop ((Over.post (X := B.obj hW) B.inclusion).op.obj
-      (op (Over.mk (𝟙 (B.obj hW)))))).left := inferInstanceAs (IsReduced W)
+  have hred : AlgebraicGeometry.IsReduced (unop ((Over.post (X := B.obj hW) B.inclusion).op.obj
+      (op (Over.mk (𝟙 (B.obj hW)))))).left := inferInstanceAs (AlgebraicGeometry.IsReduced W)
   have hleft := congrArg Over.Hom.left key
   rw [Over.comp_left, Over.comp_left] at hleft
   exact Over.OverMorphism.ext (AlgebraicGeometry.ext_of_isDominant_of_isSeparated G.hom
@@ -168,8 +170,8 @@ A torsor with no section over `W` has nothing to separate. A torsor with one is 
 naturality of the trivialising isomorphism its restriction map is then conjugate to the
 restriction map `G(W) → G(K)` on the points of `G`, which is injective. -/
 public theorem injective_torsorSectionsRestrictGenericPoint
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (_hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (_hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG)) :
     Function.Injective (torsorSectionsRestrictGenericPoint B W hW hK G hG F) := by
@@ -200,8 +202,8 @@ every such `P`: injectivity is `AlgebraicGeometry.injective_torsorSectionsRestri
 Part (1) of Stacks 0H8E, with surjectivity proved, is
 `AlgebraicGeometry.bijective_torsorSectionsRestrictGenericPoint`. -/
 public theorem bijective_torsorSectionsRestrictGenericPoint_of_surjective
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     (hsurj : ∀ F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG),
       Function.Surjective (torsorSectionsRestrictGenericPoint B W hW hK G hG F))
@@ -217,8 +219,8 @@ in the kernel is the class of a torsor having a section over `Spec K`, which is 
 class is zero. Part (2) of Stacks 0H8E, with `htrivial` proved, is
 `AlgebraicGeometry.fppfH1_restriction_genericPoint_injective_of_isRegular`. -/
 public theorem fppfH1_restriction_genericPoint_injective_of_isTrivial
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (_hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (_hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     [HasSheafify (BigFppfOver.topology B W hW) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigFppfOver.topology B W hW) AddCommGrpCat.{u})]
@@ -238,8 +240,8 @@ Surjectivity on sections turns a section over `Spec K` into a section over `W`, 
 torsor trivial, so it supplies the hypothesis of
 `AlgebraicGeometry.fppfH1_restriction_genericPoint_injective_of_isTrivial`. -/
 public theorem fppfH1_restriction_genericPoint_injective_of_surjective_sections
-    [IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
-    (hK : B.Contains (Spec W.functionField))
+    [AlgebraicGeometry.IsIntegral W] [AlgebraicGeometry.IsNoetherian W] (hreg : IsRegular W)
+    (hK : B.Contains (AlgebraicGeometry.Spec W.functionField))
     (G : Over W) [GrpObj G] [IsAbelianScheme G] (hG : B.Contains G.left)
     [HasSheafify (BigFppfOver.topology B W hW) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (BigFppfOver.topology B W hW) AddCommGrpCat.{u})]
@@ -254,3 +256,4 @@ public theorem fppfH1_restriction_genericPoint_injective_of_surjective_sections
 end AlgebraicGeometry
 
 end
+end Stacks

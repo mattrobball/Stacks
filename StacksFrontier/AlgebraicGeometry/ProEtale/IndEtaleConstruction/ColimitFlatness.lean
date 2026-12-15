@@ -52,6 +52,7 @@ carry those instances; they are supplied here, built from the corresponding stat
 exported, the others being needed in this file alone.
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
@@ -68,7 +69,7 @@ instance preservesFilteredColimits_forget₂_commAlgCat (A : Type u) [CommRing A
     PreservesFilteredColimitsOfSize.{u, u}
       (forget₂ (CommAlgCat.{u} A) CommRingCat.{u}) where
   preserves_filtered_colimits J _ _ := by
-    have : IsConnected J := IsFiltered.isConnected J
+    have : CategoryTheory.IsConnected J := IsFiltered.isConnected J
     change PreservesColimitsOfShape J
       ((commAlgCatEquivUnder (CommRingCat.of A)).functor ⋙
         Under.forget (CommRingCat.of A))
@@ -262,3 +263,4 @@ lemma faithfullyFlat_colimit_leg (F : ℕ ⥤ CommRingCat.{u})
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -37,9 +37,10 @@ over the base.
 * [Stacks Project, Tag 06W6](https://stacks.math.columbia.edu/tag/06W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -76,9 +77,10 @@ instance faithful_snd [p𝒳.Faithful] : (snd p𝒳 p𝒴 p𝒮 F G).Faithful wh
 end CategoryTheory.TwoFibreProductOver
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {𝒞 : Type*} [Category* 𝒞] {𝒳 : Type*} [Category* 𝒳] {𝒴 : Type*} [Category* 𝒴]
-  (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) {Y : 𝒴} (D : p𝒴.CartesianSliceDatum Y)
+  (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) {Y : 𝒴} (D : (Functor.CartesianSliceDatum p𝒴 Y))
 
 /-- The comparison functor of Stacks 06W6 is faithful: a morphism of the two-fibre product is
 determined by its component in `𝒳`, the slice being faithful over the base. -/
@@ -86,7 +88,7 @@ instance pushforwardIndexFunctor_faithful : (pushforwardIndexFunctor p𝒳 p𝒴
   map_injective {_ _} _ _ h :=
     TwoFibreProductOver.Hom.ext_of_b (congrArg CommaMorphism.left h)
 
-variable (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳)
+variable (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳)
 
 include hf in
 /-- The comparison functor of Stacks 06W6 is full: a morphism `f(x) ⟶ f(x')` over `Y` of the
@@ -165,3 +167,4 @@ noncomputable def ranEvaluationIsoLimTwoFibreProduct (H : Type*) [Category* H]
 end CategoryTheory.Presheaf
 
 end
+end Stacks

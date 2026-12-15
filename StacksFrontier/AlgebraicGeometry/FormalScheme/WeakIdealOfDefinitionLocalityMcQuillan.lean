@@ -38,13 +38,15 @@ The two geometric inputs are that affine formal opens are quasi-compact
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.LocallyTopologicallyRingedSpace
+open scoped _root_.AlgebraicGeometry
 
 variable {X : LTRS.{u}}
 
@@ -95,3 +97,4 @@ theorem isFundamentalSystemOfWeakIdealsOfDefinitionOn_of_cover_of_isMcQuillanFor
 end AlgebraicGeometry.LocallyTopologicallyRingedSpace
 
 end
+end Stacks

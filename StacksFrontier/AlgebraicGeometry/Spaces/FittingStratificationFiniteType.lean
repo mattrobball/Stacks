@@ -35,15 +35,17 @@ that chain assemble into an algebraic space over `S`, as in Stacks 0CZA.
 * [Stacks Project, Tag 0CZA](https://stacks.math.columbia.edu/tag/0CZA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-coherence of the Fitting ideal sheaves -/
 
@@ -51,8 +53,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 quasi-coherent.** -/
 theorem isQuasicoherentOnSite_fittingIdeal_of_isFiniteTypeOnSite
     (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hGqc : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G) (r : ℕ) :
-    (fittingIdeal B S hS X.obj X.property G r).toSheafOfModules.IsQuasicoherentOnSite :=
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G) (r : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (fittingIdeal B S hS X.obj X.property G r).toSheafOfModules) :=
   isQuasicoherentOnSite_fittingIdeal G
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property G hGqc)
     (module_finite_sections_of_isFiniteTypeOnSite G hGqc hGft) r
@@ -65,7 +67,7 @@ chain `X ⊇ Z_0 ⊇ Z_1 ⊇ …` of closed subspaces of `X`, and the intersecti
 empty algebraic subspace. -/
 theorem exists_fittingClosedSubspaces_of_isFiniteTypeOnSite
     (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hGqc : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
     ∃ Z : ℕ → ClosedSubspaces B S hS X.obj,
       (∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) ∧
         (Antitone fun r ↦ (Z r).val) ∧
@@ -86,7 +88,7 @@ closed subspaces of `X`, every point of `X` lies in exactly one stratum, and the
 `r`-th summand to the inclusion of `X_r`. -/
 theorem exists_fittingRankStratification_of_isFinitePresentationOnSite
     (X : AlgebraicSpaces B S hS) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hGqc : G.IsQuasicoherentOnSite) (hGfp : SheafOfModules.IsFinitePresentationOnSite G) :
+    (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) (hGfp : SheafOfModules.IsFinitePresentationOnSite G) :
     ∃ Z : ℕ → ClosedSubspaces B S hS X.obj,
       (∀ r, definingIdealSheaf B S hS X (Z r) = fittingIdeal B S hS X.obj X.property G r) ∧
         (Antitone fun r ↦ (Z r).val) ∧
@@ -117,3 +119,4 @@ theorem exists_fittingRankStratification_of_isFinitePresentationOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,14 +29,16 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 20000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   hasSheafCompose_smallEtale_forget₂_ringCat
@@ -49,8 +51,8 @@ theorem eq_inv_of_symm_inv_comp_eq_id {E : Type*} [Category E] {A B : E} (e : A 
 
 section Retraction
 
-variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))} {V : SiteModule k B}
+variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {V : SiteModule k B}
   {X X' : AlgebraicSpaces B S hS} {i : X ⟶ X'} (hi : IsThickeningHom B S hS i)
   {q : X' ⟶ X} (h : i ≫ q = 𝟙 X) {hq : yoneda.relativelyRepresentable q.hom}
   {p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk)}
@@ -125,8 +127,8 @@ end Retraction
 
 section Coherence
 
-variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {toS : Spec (.of k) ⟶ S} {hk : B.Contains (Spec (.of k))} {V W : SiteModule k B}
+variable {k : Type u} [CommRing k] {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {toS : AlgebraicGeometry.Spec (.of k) ⟶ S} {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {V W : SiteModule k B}
   {X X'V X'W : AlgebraicSpaces B S hS} {p : X.obj ⟶ yoneda.obj (algebraOver k B S hS toS hk)}
   {iW : X ⟶ X'W} (hiW : IsThickeningHom B S hS iW)
   {qW : X'W ⟶ X} (hW : iW ≫ qW = 𝟙 X) {hqW : yoneda.relativelyRepresentable qW.hom}
@@ -273,3 +275,4 @@ end Coherence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

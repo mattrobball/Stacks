@@ -56,7 +56,7 @@ Which `IsInvertible`: `AlgebraicGeometry.SheafOfModules.IsInvertible`, the class
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe v u
 

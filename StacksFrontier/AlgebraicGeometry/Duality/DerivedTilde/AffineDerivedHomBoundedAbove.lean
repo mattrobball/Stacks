@@ -135,7 +135,7 @@ theorem subsingleton_shiftedHom_overFunctor_tilde {R S : CommRingCat.{u}} (φ : 
         ((tilde.functor S).mapDerivedCategoryFactors.app _).symm
   refine subsingleton_shiftedHom_of_iso (c _ ≪≫ t F) (c _ ≪≫ t I) n ?_
   refine subsingleton_shiftedHom_map_of_fullyFaithful
-    (StandardModel.mapDerivedCategoryFullyFaithful S) _ _ n ?_
+    (AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful S) _ _ n ?_
   let IS : CochainComplex (ModuleCat.{u} S) ℤ :=
     ((ModuleCat.extendScalars φ.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
   have hISa : IS.IsStrictlyGE a := (CochainComplex.isStrictlyGE_iff _ a).mpr fun i hi =>

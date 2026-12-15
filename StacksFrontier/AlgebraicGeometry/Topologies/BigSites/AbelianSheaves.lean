@@ -43,13 +43,15 @@ instances — which need the coefficient category to have limits indexed by the 
 apply to coefficients in the lower universe; essential smallness is what replaces them.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The category of schemes below a cardinal is essentially small.** This is the instance form
 of `AlgebraicGeometry.essentiallySmall_schemeBelow`. -/
@@ -60,7 +62,7 @@ public instance essentiallySmall_schemeBelow' (κ : Cardinal.{u}) :
 namespace BigZariskiOver
 
 /-- Abelian presheaves on the big Zariski slice over `S` can be sheafified. -/
-public instance hasSheafify' (B : AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u})
+public instance hasSheafify' (B : AlgebraicGeometry.BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     HasSheafify (AlgebraicGeometry.BigZariskiOver.topology B S hS) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite.{u, u, u + 1, u + 1, u} _ _
@@ -68,7 +70,7 @@ public instance hasSheafify' (B : AlgebraicGeometry.BigZariskiSite.{u}) (S : Sch
 /-- The weak equivalences of the big Zariski slice over `S` are the locally bijective
 morphisms of abelian presheaves. -/
 public instance wEqualsLocallyBijective' (B : AlgebraicGeometry.BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (AlgebraicGeometry.BigZariskiOver.topology B S hS).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
@@ -78,7 +80,7 @@ end BigZariskiOver
 namespace BigEtaleOver
 
 /-- Abelian presheaves on the big étale slice over `S` can be sheafified. -/
-public instance hasSheafify' (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u})
+public instance hasSheafify' (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     HasSheafify (AlgebraicGeometry.BigEtaleOver.topology B S hS) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite.{u, u, u + 1, u + 1, u} _ _
@@ -86,7 +88,7 @@ public instance hasSheafify' (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Schem
 /-- The weak equivalences of the big étale slice over `S` are the locally bijective morphisms
 of abelian presheaves. -/
 public instance wEqualsLocallyBijective' (B : AlgebraicGeometry.BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (AlgebraicGeometry.BigEtaleOver.topology B S hS).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
@@ -96,15 +98,15 @@ end BigEtaleOver
 namespace BigSmoothOver
 
 /-- Abelian presheaves on the big smooth slice over `S` can be sheafified. -/
-public instance hasSheafify' (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
+public instance hasSheafify' (B : AlgebraicGeometry.BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     HasSheafify (AlgebraicGeometry.BigSmoothOver.topology B S hS) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite.{u, u, u + 1, u + 1, u} _ _
 
 /-- The weak equivalences of the big smooth slice over `S` are the locally bijective morphisms
 of abelian presheaves. -/
 public instance wEqualsLocallyBijective' (B : AlgebraicGeometry.BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     (AlgebraicGeometry.BigSmoothOver.topology B S hS).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
@@ -114,7 +116,7 @@ end BigSmoothOver
 namespace BigSyntomicOver
 
 /-- Abelian presheaves on the big syntomic slice over `S` can be sheafified. -/
-public instance hasSheafify' (B : AlgebraicGeometry.BigSyntomicSite.{u}) (S : Scheme.{u})
+public instance hasSheafify' (B : AlgebraicGeometry.BigSyntomicSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     HasSheafify (AlgebraicGeometry.BigSyntomicOver.topology B S hS) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite.{u, u, u + 1, u + 1, u} _ _
@@ -122,7 +124,7 @@ public instance hasSheafify' (B : AlgebraicGeometry.BigSyntomicSite.{u}) (S : Sc
 /-- The weak equivalences of the big syntomic slice over `S` are the locally bijective
 morphisms of abelian presheaves. -/
 public instance wEqualsLocallyBijective' (B : AlgebraicGeometry.BigSyntomicSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (AlgebraicGeometry.BigSyntomicOver.topology B S hS).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
@@ -132,7 +134,7 @@ end BigSyntomicOver
 namespace BigFppfOver
 
 /-- Abelian presheaves on the big fppf slice over `S` can be sheafified. -/
-public instance hasSheafify' (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
+public instance hasSheafify' (B : AlgebraicGeometry.BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     HasSheafify (AlgebraicGeometry.BigFppfOver.topology B S hS) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite.{u, u, u + 1, u + 1, u} _ _
@@ -140,7 +142,7 @@ public instance hasSheafify' (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme
 /-- The weak equivalences of the big fppf slice over `S` are the locally bijective morphisms
 of abelian presheaves. -/
 public instance wEqualsLocallyBijective' (B : AlgebraicGeometry.BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (AlgebraicGeometry.BigFppfOver.topology B S hS).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{u, u, u + 1, u + 1, u} _
@@ -150,3 +152,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

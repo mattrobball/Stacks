@@ -61,11 +61,13 @@ No Stacks tag is claimed: this is the bicategorical bookkeeping of the round tri
 Grothendieck construction, Stacks 003S and 02XO, neither of which this file proves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pseudofunctor _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Functor.IsFibered Opposite
+open CategoryTheory _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsFibered Opposite
 open scoped CategoryTheory.Bicategory
 
 universe v₁ u₁ v₂ u₂
@@ -95,19 +97,20 @@ This is the `naturality_id` hypothesis of
 at the fibre. -/
 lemma pullbackCmp_comp_pbMapId (a : LocallyDiscrete 𝒮ᵒᵖ) (X : F.obj a) :
     (pullbackCmp F (𝟙 a) X).hom ≫
-        (pbMapId (CoGrothendieck.forget F) a).hom.toNatTrans.app
+        (Functor.IsFibered.pbMapId (Pseudofunctor.CoGrothendieck.forget F) a).hom.toNatTrans.app
           ((fiberFunctor F a.as.unop).obj X) =
       (fiberFunctor F a.as.unop).map ((F.mapId a).hom.toNatTrans.app X) := by
   apply Fiber.fiberInclusion.map_injective
   have hfac : Fiber.fiberInclusion.map (pullbackCmp F (𝟙 a) X).hom ≫
       IsPreFibered.pullbackMap ((fiberFunctor F a.as.unop).obj X).property (𝟙 a.as.unop) =
-        CoGrothendieck.cartesianLift X (𝟙 a.as.unop) :=
+        Pseudofunctor.CoGrothendieck.cartesianLift X (𝟙 a.as.unop) :=
     pullbackCmp_hom_fac F (𝟙 a) X
-  rw [CategoryTheory.Functor.map_comp, pbMapId_hom_app, cmpUnderlying_cartPullback_cartId,
+  rw [CategoryTheory.Functor.map_comp, Functor.IsFibered.pbMapId_hom_app, Functor.IsFibered.cmpUnderlying_cartPullback_cartId,
     hfac, fiberInclusion_map_fiberFunctor_map]
-  refine CoGrothendieck.Hom.ext _ _ rfl ?_
+  refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl ?_
   simp [vertHom]
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 end
+end Stacks

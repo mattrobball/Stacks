@@ -208,12 +208,12 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- Scheme-chart maps to a fixed étale chart `V` of `Y` which lie over `f`. -/
-def chartFiber (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj) :
-    Subfunctor ((SmallEtale.toOver B S hS X.obj).op ⋙ yoneda.obj V.obj.left) where
+def _root_.Stacks.AlgebraicGeometry.Space.chartFiber (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Subfunctor ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).op ⋙ yoneda.obj V.obj.left) where
   obj U := {g | U.unop.obj.hom ≫ f.hom = yoneda.map g ≫ V.obj.hom}
   map {U U'} i := by
     intro g hg
@@ -222,120 +222,120 @@ def chartFiber (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj) :
 
 /-- The induced morphism of charts of a morphism into the cartesian base change `X ×_Y V`
 lies over `f`. -/
-theorem chartBaseChangeMap_mem_chartFiber (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (U : SmallEtale B S hS X.obj)
-    (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V) :
-    chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op) ∈
-      (chartFiber B S hS f V).obj (op U) := by
-  have hsq : (SpacesEtale.toSpaces B S hS X).map k ≫
-      (spacesBaseChange B S hS f).projection.app ((comparisonFunctor B S hS Y).obj V) ≫
-        ((comparisonFunctor B S hS Y).obj V).obj.hom =
-      ((comparisonFunctor B S hS X).obj U).obj.hom ≫ f := by
-    rw [((spacesBaseChange B S hS f).isPullback ((comparisonFunctor B S hS Y).obj V)).w,
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartBaseChangeMap_mem_chartFiber (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) :
+    Stacks.AlgebraicGeometry.Space.chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op) ∈
+      (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).obj (op U) := by
+  have hsq : (Stacks.AlgebraicGeometry.Space.SpacesEtale.toSpaces B S hS X).map k ≫
+      (Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).projection.app ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V) ≫
+        ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V).obj.hom =
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U).obj.hom ≫ f := by
+    rw [((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).isPullback ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).w,
       ← Category.assoc]
     exact congrArg (· ≫ f) (Over.w k.hom)
   change U.obj.hom ≫ f.hom =
-    yoneda.map (chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op)) ≫ V.obj.hom
-  rw [yoneda_map_chartBaseChangeMap]
-  exact (congrArg (fun m : (SpacesEtale.toSpaces B S hS X).obj
-    ((comparisonFunctor B S hS X).obj U) ⟶ Y => m.hom) hsq).symm
+    yoneda.map (Stacks.AlgebraicGeometry.Space.chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op)) ≫ V.obj.hom
+  rw [Stacks.AlgebraicGeometry.Space.yoneda_map_chartBaseChangeMap]
+  exact (congrArg (fun m : (Stacks.AlgebraicGeometry.Space.SpacesEtale.toSpaces B S hS X).obj
+    ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U) ⟶ Y => m.hom) hsq).symm
 
 /-- The chart map over `f` attached to a morphism from an étale chart of `X` into the
 cartesian base change `X ×_Y V`: the induced morphism of charts of Stacks 03G8. -/
-noncomputable def chartFiberOfChartHom (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (U : SmallEtale B S hS X.obj)
-    (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V) :
-    (chartFiber B S hS f V).obj (op U) :=
-  ⟨chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op),
-    chartBaseChangeMap_mem_chartFiber B S hS f V U k⟩
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) :
+    (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).obj (op U) :=
+  ⟨Stacks.AlgebraicGeometry.Space.chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op),
+    Stacks.AlgebraicGeometry.Space.chartBaseChangeMap_mem_chartFiber B S hS f V U k⟩
 
-private theorem chartFiberOfChartHom_val (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (U : SmallEtale B S hS X.obj)
-    (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V) :
-    (chartFiberOfChartHom B S hS f V U k).val =
-      chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op) := rfl
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_val (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) :
+    (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k).val =
+      Stacks.AlgebraicGeometry.Space.chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op) := rfl
 
 /-- The morphism from an étale chart of `X` into the cartesian base change `X ×_Y V` attached
 to a chart map over `f`: the cartesian lift of the chart map and of the structure map. -/
-noncomputable def chartHomOfChartFiber (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (U : SmallEtale B S hS X.obj) (g : (chartFiber B S hS f V).obj (op U)) :
-    (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartHomOfChartFiber (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (g : (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).obj (op U)) :
+    (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V := by
   refine ObjectProperty.homMk (Over.homMk
-    (((spacesBaseChange B S hS f).isPullback ((comparisonFunctor B S hS Y).obj V)).lift
+    (((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).isPullback ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).lift
       (ObjectProperty.homMk (yoneda.map g.val))
-      ((comparisonFunctor B S hS X).obj U).obj.hom ?_) ?_)
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U).obj.hom ?_) ?_)
   · apply ObjectProperty.hom_ext
     exact g.property.symm
-  · exact ((spacesBaseChange B S hS f).isPullback
-      ((comparisonFunctor B S hS Y).obj V)).lift_snd _ _ _
+  · exact ((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).isPullback
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).lift_snd _ _ _
 
 /-- Passing from a chart map over `f` to the morphism of charts into `X ×_Y V` and back gives the
 chart map again. -/
-theorem chartFiberOfChartHom_chartHomOfChartFiber (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj) (U : SmallEtale B S hS X.obj)
-    (g : (chartFiber B S hS f V).obj (op U)) :
-    chartFiberOfChartHom B S hS f V U (chartHomOfChartFiber B S hS f V U g) = g := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_chartHomOfChartFiber (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (g : (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).obj (op U)) :
+    Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U (Stacks.AlgebraicGeometry.Space.chartHomOfChartFiber B S hS f V U g) = g := by
   apply Subtype.ext
   apply yoneda.map_injective
-  rw [chartFiberOfChartHom_val, yoneda_map_chartBaseChangeMap]
-  exact congrArg (fun m : (SpacesEtale.toSpaces B S hS X).obj
-      ((comparisonFunctor B S hS X).obj U) ⟶
-    ((SpacesEtale.toSpaces B S hS Y).obj ((comparisonFunctor B S hS Y).obj V)) => m.hom)
-    (((spacesBaseChange B S hS f).isPullback
-      ((comparisonFunctor B S hS Y).obj V)).lift_fst _ _ _)
+  rw [Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_val, Stacks.AlgebraicGeometry.Space.yoneda_map_chartBaseChangeMap]
+  exact congrArg (fun m : (Stacks.AlgebraicGeometry.Space.SpacesEtale.toSpaces B S hS X).obj
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U) ⟶
+    ((Stacks.AlgebraicGeometry.Space.SpacesEtale.toSpaces B S hS Y).obj ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)) => m.hom)
+    (((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).isPullback
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).lift_fst _ _ _)
 
 /-- Passing from a morphism of charts into `X ×_Y V` to its chart map over `f` and back gives the
 morphism again. -/
-theorem chartHomOfChartFiber_chartFiberOfChartHom (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj) (U : SmallEtale B S hS X.obj)
-    (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V) :
-    chartHomOfChartFiber B S hS f V U (chartFiberOfChartHom B S hS f V U k) = k := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartHomOfChartFiber_chartFiberOfChartHom (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) :
+    Stacks.AlgebraicGeometry.Space.chartHomOfChartFiber B S hS f V U (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k) = k := by
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
-  refine ((spacesBaseChange B S hS f).isPullback
-    ((comparisonFunctor B S hS Y).obj V)).hom_ext ?_ ?_
-  · refine Eq.trans (((spacesBaseChange B S hS f).isPullback
-      ((comparisonFunctor B S hS Y).obj V)).lift_fst _ _ _) ?_
+  refine ((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).isPullback
+    ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).hom_ext ?_ ?_
+  · refine Eq.trans (((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).isPullback
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).lift_fst _ _ _) ?_
     apply ObjectProperty.hom_ext
-    change yoneda.map (chartFiberOfChartHom B S hS f V U k).val = _
-    rw [chartFiberOfChartHom_val]
-    exact yoneda_map_chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op)
-  · refine Eq.trans (((spacesBaseChange B S hS f).isPullback
-      ((comparisonFunctor B S hS Y).obj V)).lift_snd _ _ _) (Over.w k.hom).symm
+    change yoneda.map (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k).val = _
+    rw [Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_val]
+    exact Stacks.AlgebraicGeometry.Space.yoneda_map_chartBaseChangeMap B S hS f V (StructuredArrow.mk k.op)
+  · refine Eq.trans (((Stacks.AlgebraicGeometry.Space.spacesBaseChange B S hS f).isPullback
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS Y).obj V)).lift_snd _ _ _) (Over.w k.hom).symm
 
 /-- The chart map over `f` attached to a morphism of charts into `X ×_Y V` is natural in the
 étale chart of `X`. -/
-theorem chartFiberOfChartHom_naturality (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    {U U' : SmallEtale B S hS X.obj} (i : U' ⟶ U)
-    (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V) :
-    chartFiberOfChartHom B S hS f V U' ((comparisonFunctor B S hS X).map i ≫ k) =
-      (chartFiber B S hS f V).toFunctor.map i.op (chartFiberOfChartHom B S hS f V U k) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_naturality (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    {U U' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (i : U' ⟶ U)
+    (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) :
+    Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U' ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).map i ≫ k) =
+      (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor.map i.op (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k) := by
   apply Subtype.ext
-  let j : StructuredArrow (op (chartBaseChange B S hS f V))
-    (comparisonFunctor B S hS X).op := StructuredArrow.mk k.op
-  let j' : StructuredArrow (op (chartBaseChange B S hS f V))
-    (comparisonFunctor B S hS X).op :=
-    StructuredArrow.mk (((comparisonFunctor B S hS X).map i ≫ k).op)
-  have hw : j.hom ≫ (comparisonFunctor B S hS X).op.map i.op = j'.hom := rfl
-  exact chartBaseChangeMap_comp B S hS f V
+  let j : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V))
+    (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op := StructuredArrow.mk k.op
+  let j' : StructuredArrow (op (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V))
+    (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op :=
+    StructuredArrow.mk (((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).map i ≫ k).op)
+  have hw : j.hom ≫ (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op.map i.op = j'.hom := rfl
+  exact Stacks.AlgebraicGeometry.Space.chartBaseChangeMap_comp B S hS f V
     (StructuredArrow.homMk (f := j) (f' := j') i.op hw)
 
 /-- The chart maps over `f` into `V` are exactly the morphisms of charts of `X` into the
 cartesian base change `X ×_Y V`. -/
-noncomputable def chartFiberLiftIso (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj) :
-    (comparisonFunctor B S hS X).op ⋙ yoneda.obj (chartBaseChange B S hS f V) ≅
-      (chartFiber B S hS f V).toFunctor ⋙ uliftFunctor.{u + 1, u} :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartFiberLiftIso (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).op ⋙ yoneda.obj (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) ≅
+      (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor ⋙ uliftFunctor.{u + 1, u} :=
   NatIso.ofComponents
-    (fun U => (({ toFun := chartFiberOfChartHom B S hS f V U.unop
-                  invFun := chartHomOfChartFiber B S hS f V U.unop
-                  left_inv := chartHomOfChartFiber_chartFiberOfChartHom B S hS f V U.unop
-                  right_inv := chartFiberOfChartHom_chartHomOfChartFiber B S hS f V U.unop } :
-      ((comparisonFunctor B S hS X).obj U.unop ⟶ chartBaseChange B S hS f V) ≃
-        (chartFiber B S hS f V).toFunctor.obj U).trans Equiv.ulift.symm).toIso)
+    (fun U => (({ toFun := Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U.unop
+                  invFun := Stacks.AlgebraicGeometry.Space.chartHomOfChartFiber B S hS f V U.unop
+                  left_inv := Stacks.AlgebraicGeometry.Space.chartHomOfChartFiber_chartFiberOfChartHom B S hS f V U.unop
+                  right_inv := Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_chartHomOfChartFiber B S hS f V U.unop } :
+      ((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U.unop ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) ≃
+        (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor.obj U).trans Equiv.ulift.symm).toIso)
     (by
       intro U U' i
       ext k
-      exact congrArg ULift.up (chartFiberOfChartHom_naturality B S hS f V i.unop k))
+      exact congrArg ULift.up (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_naturality B S hS f V i.unop k))
 
 
 /-- **Stacks 03G8, the chart correspondence on sections.**  Sections of the direct image of a
@@ -343,79 +343,79 @@ sheaf of sets over an étale chart `V` of `Y` are the morphisms into that sheaf 
 presheaf of chart maps over `f` into `V`: the chart maps are the morphisms of charts of `X`
 into the cartesian base change `X ×_Y V`, and the sections of the direct image over `V` are
 the sections over that base change. -/
-private noncomputable def chartFiberHomEquiv (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) :
-    (directImageSections B S hS f V).obj F ≃ ((chartFiber B S hS f V).toFunctor ⟶ F.obj) :=
-  haveI := Functor.IsDenseSubsite.isCoverDense (SmallEtale.topology B S hS X.obj)
-    (SpacesEtale.topology B S hS X) (comparisonFunctor B S hS X)
-  haveI := Functor.IsDenseSubsite.isLocallyFull (SmallEtale.topology B S hS X.obj)
-    (SpacesEtale.topology B S hS X) (comparisonFunctor B S hS X)
-  (Stacks.Sites.denseYonedaEquiv (SpacesEtale.topology B S hS X) (comparisonFunctor B S hS X)
-      (chartBaseChange B S hS f V) (chartFiber B S hS f V).toFunctor
-      (chartFiberLiftIso B S hS f V)
-      ((smallEtaleComparisonRan B S hS X).obj F)).symm.trans
-    ((Iso.refl _).homCongr ((sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u)).mapIso
-      (asIso (((comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
-        (SmallEtale.topology B S hS X.obj) (SpacesEtale.topology B S hS X)).counit.app F))))
+private noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)) :
+    (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj F ≃ ((Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor ⟶ F.obj) :=
+  haveI := Functor.IsDenseSubsite.isCoverDense (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X)
+  haveI := Functor.IsDenseSubsite.isLocallyFull (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X)
+  (Stacks.Sites.denseYonedaEquiv (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X)
+      (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor
+      (Stacks.AlgebraicGeometry.Space.chartFiberLiftIso B S hS f V)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleComparisonRan B S hS X).obj F)).symm.trans
+    ((Iso.refl _).homCongr ((sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)).mapIso
+      (asIso (((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X)).counit.app F))))
 
 /-- The correspondence of `AlgebraicGeometry.Space.chartFiberHomEquiv` is the canonical one:
 on the chart map named by a morphism of charts into `X ×_Y V` it is the chart projection of
 `AlgebraicGeometry.Space.chartProjection`. -/
-private theorem chartFiberHomEquiv_apply (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
-    (s : (directImageSections B S hS f V).obj F) (U : SmallEtale B S hS X.obj)
-    (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V) :
-    (chartFiberHomEquiv B S hS f V F s).app (op U) (chartFiberOfChartHom B S hS f V U k) =
-      (chartProjection B S hS f V (StructuredArrow.mk k.op)).app F s := by
-  have := Functor.IsDenseSubsite.isCoverDense (SmallEtale.topology B S hS X.obj)
-    (SpacesEtale.topology B S hS X) (comparisonFunctor B S hS X)
-  have := Functor.IsDenseSubsite.isLocallyFull (SmallEtale.topology B S hS X.obj)
-    (SpacesEtale.topology B S hS X) (comparisonFunctor B S hS X)
-  have h := Stacks.Sites.denseYonedaEquiv_symm_apply (SpacesEtale.topology B S hS X)
-    (comparisonFunctor B S hS X) (chartBaseChange B S hS f V)
-    (chartFiber B S hS f V).toFunctor (chartFiberLiftIso B S hS f V)
-    ((smallEtaleComparisonRan B S hS X).obj F) s (op U) k
-  change (((comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
-      (SmallEtale.topology B S hS X.obj)
-      (SpacesEtale.topology B S hS X)).counit.app F).hom.app (op U)
-    (((Stacks.Sites.denseYonedaEquiv (SpacesEtale.topology B S hS X)
-      (comparisonFunctor B S hS X) (chartBaseChange B S hS f V)
-      (chartFiber B S hS f V).toFunctor (chartFiberLiftIso B S hS f V)
-      ((smallEtaleComparisonRan B S hS X).obj F)).symm s).app (op U)
-        (chartFiberOfChartHom B S hS f V U k)) = _
-  rw [show chartFiberOfChartHom B S hS f V U k =
-    ((chartFiberLiftIso B S hS f V).hom.app (op U) k).down from rfl, h]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_apply (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u))
+    (s : (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj F) (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) :
+    (Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V F s).app (op U) (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k) =
+      (Stacks.AlgebraicGeometry.Space.chartProjection B S hS f V (StructuredArrow.mk k.op)).app F s := by
+  have := Functor.IsDenseSubsite.isCoverDense (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X)
+  have := Functor.IsDenseSubsite.isLocallyFull (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X) (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X)
+  have h := Stacks.Sites.denseYonedaEquiv_symm_apply (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X)
+    (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X) (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)
+    (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor (Stacks.AlgebraicGeometry.Space.chartFiberLiftIso B S hS f V)
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleComparisonRan B S hS X).obj F) s (op U) k
+  change (((Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X)).counit.app F).hom.app (op U)
+    (((Stacks.Sites.denseYonedaEquiv (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology B S hS X)
+      (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X) (Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V)
+      (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor (Stacks.AlgebraicGeometry.Space.chartFiberLiftIso B S hS f V)
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleComparisonRan B S hS X).obj F)).symm s).app (op U)
+        (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k)) = _
+  rw [show Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k =
+    ((Stacks.AlgebraicGeometry.Space.chartFiberLiftIso B S hS f V).hom.app (op U) k).down from rfl, h]
   rfl
 
 /-- Two morphisms out of the presheaf of chart maps over `f` agree as soon as they agree on the
 chart maps attached to morphisms of charts into `X ×_Y V`. -/
-private theorem chartFiber_hom_ext (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    {F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)}
-    (u v : (chartFiber B S hS f V).toFunctor ⟶ F.obj)
-    (h : ∀ (U : SmallEtale B S hS X.obj)
-      (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V),
-      u.app (op U) (chartFiberOfChartHom B S hS f V U k) =
-        v.app (op U) (chartFiberOfChartHom B S hS f V U k)) : u = v := by
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiber_hom_ext (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    {F : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)}
+    (u v : (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor ⟶ F.obj)
+    (h : ∀ (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+      (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V),
+      u.app (op U) (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k) =
+        v.app (op U) (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k)) : u = v := by
   apply NatTrans.ext
   funext U
   obtain ⟨U⟩ := U
   ext g
-  rw [← chartFiberOfChartHom_chartHomOfChartFiber B S hS f V U g]
+  rw [← Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom_chartHomOfChartFiber B S hS f V U g]
   exact h U _
 
 /-- The correspondence of `AlgebraicGeometry.Space.chartFiberHomEquiv` is natural in the
 sheaf. -/
-private theorem chartFiberHomEquiv_naturality (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    {F G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (q : F ⟶ G)
-    (s : (directImageSections B S hS f V).obj F) :
-    chartFiberHomEquiv B S hS f V G ((directImageSections B S hS f V).map q s) =
-      chartFiberHomEquiv B S hS f V F s ≫ q.hom := by
-  refine chartFiber_hom_ext B S hS f V _ _ fun U k => ?_
-  change (chartFiberHomEquiv B S hS f V G ((directImageSections B S hS f V).map q s)).app
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_naturality (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    {F G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)} (q : F ⟶ G)
+    (s : (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj F) :
+    Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V G ((Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).map q s) =
+      Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V F s ≫ q.hom := by
+  refine Stacks.AlgebraicGeometry.Space.chartFiber_hom_ext B S hS f V _ _ fun U k => ?_
+  change (Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V G ((Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).map q s)).app
       (op U) _ =
-    q.hom.app (op U) ((chartFiberHomEquiv B S hS f V F s).app (op U) _)
-  rw [chartFiberHomEquiv_apply, chartFiberHomEquiv_apply]
-  have hn := ConcreteCategory.congr_hom ((chartProjection B S hS f V
+    q.hom.app (op U) ((Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V F s).app (op U) _)
+  rw [Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_apply, Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_apply]
+  have hn := ConcreteCategory.congr_hom ((Stacks.AlgebraicGeometry.Space.chartProjection B S hS f V
     (StructuredArrow.mk k.op)).naturality q) s
   simp only [ConcreteCategory.comp_apply] at hn
   exact hn
@@ -423,149 +423,149 @@ private theorem chartFiberHomEquiv_naturality (f : X ⟶ Y) (V : SmallEtale B S 
 
 /-- The coordinate of a chart map over `f` attached to a regular function on `V`: pullback of
 that function along the chart map. -/
-noncomputable def chartFiberCoordinate (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
-    (chartFiber B S hS f V).toFunctor ⟶ (structureSetSheaf B S hS X).obj where
-  app U := TypeCat.ofHom fun g : (chartFiber B S hS f V).obj U =>
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartFiberCoordinate (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)) :
+    (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor ⟶ (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X).obj where
+  app U := TypeCat.ofHom fun g : (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).obj U =>
     (forget CommRingCat.{u}).map
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g.val).op) b
+      (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g.val).op) b
   naturality U U' i := by
     ext g
-    change (forget CommRingCat.{u}).map (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
-      ((SmallEtale.toOver B S hS X.obj).map i.unop ≫ g.val)).op) b = _
+    change (forget CommRingCat.{u}).map (Scheme.Γ.map ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj).map i.unop ≫ g.val)).op) b = _
     rw [Functor.map_comp, op_comp, Functor.map_comp]
     rfl
 
-private theorem chartFiberCoordinate_chartFiberOfChartHom (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj) (b : (structureSetSheaf B S hS Y).obj.obj (op V))
-    (U : SmallEtale B S hS X.obj)
-    (k : (comparisonFunctor B S hS X).obj U ⟶ chartBaseChange B S hS f V) :
-    (chartFiberCoordinate B S hS f V b).app (op U) (chartFiberOfChartHom B S hS f V U k) =
-      chartPullback B S hS f V (StructuredArrow.mk k.op) b := rfl
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiberCoordinate_chartFiberOfChartHom (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V))
+    (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (k : (Stacks.AlgebraicGeometry.Space.comparisonFunctor B S hS X).obj U ⟶ Stacks.AlgebraicGeometry.Space.chartBaseChange B S hS f V) :
+    (Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V b).app (op U) (Stacks.AlgebraicGeometry.Space.chartFiberOfChartHom B S hS f V U k) =
+      Stacks.AlgebraicGeometry.Space.chartPullback B S hS f V (StructuredArrow.mk k.op) b := rfl
 
 /-- **Stacks 03G8, the chartwise formula for the structure map.**  Under the chart
 correspondence on sections, the structure map sends a regular function on `V` to the family of
 its pullbacks along the chart maps over `f`. -/
-private theorem chartFiberHomEquiv_structureMapApp (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
-    chartFiberHomEquiv B S hS f V (structureSetSheaf B S hS X)
-        (structureMapApp B S hS f V b) =
-      chartFiberCoordinate B S hS f V b := by
-  refine chartFiber_hom_ext B S hS f V _ _ fun U k => ?_
-  refine Eq.trans (chartFiberHomEquiv_apply B S hS f V (structureSetSheaf B S hS X)
-    (structureMapApp B S hS f V b) U k) ?_
-  exact chartProjection_structureMapApp B S hS f V (StructuredArrow.mk k.op) b
+private theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_structureMapApp (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)) :
+    Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)
+        (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b) =
+      Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V b := by
+  refine Stacks.AlgebraicGeometry.Space.chartFiber_hom_ext B S hS f V _ _ fun U k => ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_apply B S hS f V (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)
+    (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b) U k) ?_
+  exact Stacks.AlgebraicGeometry.Space.chartProjection_structureMapApp B S hS f V (StructuredArrow.mk k.op) b
 
 /-- On an affine étale chart of `Y` a chart map over `f` is determined by the pullbacks of the
 regular functions along it. -/
-theorem chartFiber_ext_of_isAffine (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)]
-    (U : (SmallEtale B S hS X.obj)ᵒᵖ) (g g' : (chartFiber B S hS f V).toFunctor.obj U)
-    (h : ∀ b, (chartFiberCoordinate B S hS f V b).app U g =
-      (chartFiberCoordinate B S hS f V b).app U g') : g = g' :=
-  Subtype.ext <| (BigFppfOver.toScheme B S hS).map_injective <|
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartFiber_ext_of_isAffine (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V.obj.left)]
+    (U : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ) (g g' : (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor.obj U)
+    (h : ∀ b, (Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V b).app U g =
+      (Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V b).app U g') : g = g' :=
+  Subtype.ext <| (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective <|
     AlgebraicGeometry.ext_of_isAffine <| by ext b; exact h b
 
 /-- The product of copies of the structure sheaf of `X` indexed by the regular functions on an
 étale chart `V` of `Y`. -/
-noncomputable abbrev chartCoordinateSheaf (V : SmallEtale B S hS Y.obj) :
-    Sheaf (SmallEtale.topology B S hS X.obj) (Type u) :=
-  ∏ᶜ fun _ : (structureSetSheaf B S hS Y).obj.obj (op V) => structureSetSheaf B S hS X
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.chartCoordinateSheaf (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u) :=
+  ∏ᶜ fun _ : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) => Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X
 
 /-- All the coordinates of a chart map over `f` at once. -/
-noncomputable def chartCoordinateMap (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj) :
-    (chartFiber B S hS f V).toFunctor ⟶ (chartCoordinateSheaf B S hS (X := X) V).obj :=
-  Pi.lift (f := fun _ : (structureSetSheaf B S hS Y).obj.obj (op V) =>
-      (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u)).obj
-        (structureSetSheaf B S hS X))
-      (fun b => chartFiberCoordinate B S hS f V b) ≫
-    inv (piComparison (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u))
-      (fun _ : (structureSetSheaf B S hS Y).obj.obj (op V) => structureSetSheaf B S hS X))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartCoordinateMap (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) :
+    (Stacks.AlgebraicGeometry.Space.chartFiber B S hS f V).toFunctor ⟶ (Stacks.AlgebraicGeometry.Space.chartCoordinateSheaf B S hS (X := X) V).obj :=
+  Pi.lift (f := fun _ : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) =>
+      (sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)).obj
+        (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X))
+      (fun b => Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V b) ≫
+    inv (piComparison (sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u))
+      (fun _ : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) => Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X))
 
 /-- The coordinate of `AlgebraicGeometry.Space.chartCoordinateMap` at a regular function `b`
 on `V` is `AlgebraicGeometry.Space.chartFiberCoordinate` at `b`. -/
-theorem chartCoordinateMap_π (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
-    chartCoordinateMap B S hS f V ≫
-        (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u)).map
-          (Pi.π (fun _ : (structureSetSheaf B S hS Y).obj.obj (op V) =>
-            structureSetSheaf B S hS X) b) =
-      chartFiberCoordinate B S hS f V b := by
-  rw [chartCoordinateMap, Category.assoc, inv_piComparison_comp_map_π]
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartCoordinateMap_π (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)) :
+    Stacks.AlgebraicGeometry.Space.chartCoordinateMap B S hS f V ≫
+        (sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)).map
+          (Pi.π (fun _ : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) =>
+            Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) b) =
+      Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V b := by
+  rw [Stacks.AlgebraicGeometry.Space.chartCoordinateMap, Category.assoc, inv_piComparison_comp_map_π]
   exact Pi.lift_comp_π _ _
 
 /-- On an affine étale chart of `Y` the coordinates of a chart map determine it, so the
 coordinate morphism is a monomorphism of presheaves. -/
-instance chartCoordinateMap_mono (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
-    Mono (chartCoordinateMap B S hS f V) :=
-  Stacks.Sites.mono_of_jointly_injective_coordinates (chartCoordinateMap B S hS f V)
-    (chartFiberCoordinate B S hS f V)
-    (fun b => (sheafToPresheaf (SmallEtale.topology B S hS X.obj) (Type u)).map
-      (Pi.π (fun _ : (structureSetSheaf B S hS Y).obj.obj (op V) =>
-        structureSetSheaf B S hS X) b))
-    (chartCoordinateMap_π B S hS f V) (chartFiber_ext_of_isAffine B S hS f V)
+instance _root_.Stacks.AlgebraicGeometry.Space.chartCoordinateMap_mono (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    Mono (Stacks.AlgebraicGeometry.Space.chartCoordinateMap B S hS f V) :=
+  Stacks.Sites.mono_of_jointly_injective_coordinates (Stacks.AlgebraicGeometry.Space.chartCoordinateMap B S hS f V)
+    (Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V)
+    (fun b => (sheafToPresheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)).map
+      (Pi.π (fun _ : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) =>
+        Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) b))
+    (Stacks.AlgebraicGeometry.Space.chartCoordinateMap_π B S hS f V) (Stacks.AlgebraicGeometry.Space.chartFiber_ext_of_isAffine B S hS f V)
 
 
 /-- **The rigidity step.**  A 2-endomorphism of the direct image which fixes the structure map
 is the identity on the sections over an affine étale chart of `Y`. -/
-private theorem directImageSections_natTrans_eq_id_of_isAffine (f : X ⟶ Y)
-    (V : SmallEtale B S hS Y.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)]
-    (γ : directImageSections B S hS f V ⟶ directImageSections B S hS f V)
-    (hr : ∀ b, γ.app (structureSetSheaf B S hS X) (structureMapApp B S hS f V b) =
-      structureMapApp B S hS f V b) :
-    γ = 𝟙 (directImageSections B S hS f V) := by
-  have := chartCoordinateMap_mono B S hS f V
-  set m := chartCoordinateMap B S hS f V with hm
+private theorem _root_.Stacks.AlgebraicGeometry.Space.directImageSections_natTrans_eq_id_of_isAffine (f : X ⟶ Y)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V.obj.left)]
+    (γ : Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V ⟶ Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V)
+    (hr : ∀ b, γ.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b) =
+      Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b) :
+    γ = 𝟙 (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V) := by
+  have := Stacks.AlgebraicGeometry.Space.chartCoordinateMap_mono B S hS f V
+  set m := Stacks.AlgebraicGeometry.Space.chartCoordinateMap B S hS f V with hm
   set Q := Stacks.Sites.sheafOfMono m with hQ
-  set E : (G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) →
-      ((directImageSections B S hS f V).obj G ≃ (Q ⟶ G)) :=
-    fun G => (chartFiberHomEquiv B S hS f V G).trans
+  set E : (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)) →
+      ((Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj G ≃ (Q ⟶ G)) :=
+    fun G => (Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V G).trans
       (Stacks.Sites.sheafOfMonoHomEquiv m G).symm with hEdef
-  have hEu (G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u))
-      (x : (directImageSections B S hS f V).obj G) :
+  have hEu (G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u))
+      (x : (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj G) :
       Stacks.Sites.sheafOfMonoUnit m ≫ (E G x).hom =
-        chartFiberHomEquiv B S hS f V G x :=
+        Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V G x :=
     (Stacks.Sites.sheafOfMonoHomEquiv m G).apply_symm_apply _
-  have hE {G H : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (q : G ⟶ H)
-      (x : (directImageSections B S hS f V).obj G) :
-      E H ((directImageSections B S hS f V).map q x) = E G x ≫ q := by
+  have hE {G H : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)} (q : G ⟶ H)
+      (x : (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj G) :
+      E H ((Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).map q x) = E G x ≫ q := by
     apply Stacks.Sites.sheafOfMono_hom_ext m
     change Stacks.Sites.sheafOfMonoUnit m ≫ (E H _).hom =
       Stacks.Sites.sheafOfMonoUnit m ≫ (E G x).hom ≫ q.hom
     rw [hEu, ← Category.assoc, hEu]
-    exact chartFiberHomEquiv_naturality B S hS f V q x
-  set c : (structureSetSheaf B S hS Y).obj.obj (op V) → (Q ⟶ structureSetSheaf B S hS X) :=
-    fun b => Stacks.Sites.sheafOfMonoLift m (chartFiberCoordinate B S hS f V b) with hcdef
-  have hc (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
-      E (structureSetSheaf B S hS X) (structureMapApp B S hS f V b) = c b := by
-    change (Stacks.Sites.sheafOfMonoHomEquiv m (structureSetSheaf B S hS X)).symm
-      (chartFiberHomEquiv B S hS f V (structureSetSheaf B S hS X)
-        (structureMapApp B S hS f V b)) = _
-    rw [chartFiberHomEquiv_structureMapApp]
+    exact Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_naturality B S hS f V q x
+  set c : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) → (Q ⟶ Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) :=
+    fun b => Stacks.Sites.sheafOfMonoLift m (Stacks.AlgebraicGeometry.Space.chartFiberCoordinate B S hS f V b) with hcdef
+  have hc (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)) :
+      E (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b) = c b := by
+    change (Stacks.Sites.sheafOfMonoHomEquiv m (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).symm
+      (Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv B S hS f V (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)
+        (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b)) = _
+    rw [Stacks.AlgebraicGeometry.Space.chartFiberHomEquiv_structureMapApp]
     rfl
   set a := (E Q).symm (𝟙 Q) with hadef
   have ha : E Q a = 𝟙 Q := Equiv.apply_symm_apply _ _
-  have hac {G : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (q : Q ⟶ G)
-      (x : (directImageSections B S hS f V).obj G) (hx : E G x = q) :
-      (directImageSections B S hS f V).map q a = x := by
+  have hac {G : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)} (q : Q ⟶ G)
+      (x : (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj G) (hx : E G x = q) :
+      (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).map q a = x := by
     apply (E G).injective
     rw [hE, ha, Category.id_comp, hx]
-  have hγ {G H : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (q : G ⟶ H)
-      (x : (directImageSections B S hS f V).obj G) :
-      (directImageSections B S hS f V).map q (γ.app G x) =
-        γ.app H ((directImageSections B S hS f V).map q x) := by
+  have hγ {G H : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (Type u)} (q : G ⟶ H)
+      (x : (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).obj G) :
+      (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).map q (γ.app G x) =
+        γ.app H ((Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V).map q x) := by
     have hn := ConcreteCategory.congr_hom (γ.naturality q) x
     simpa only [ConcreteCategory.comp_apply] using hn.symm
-  have hπ (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
+  have hπ (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)) :
       Stacks.Sites.sheafOfMonoLift m (m ≫ (Pi.π
-        (fun _ : (structureSetSheaf B S hS Y).obj.obj (op V) =>
-          structureSetSheaf B S hS X) b).hom) = c b :=
-    congrArg (Stacks.Sites.sheafOfMonoLift m) (chartCoordinateMap_π B S hS f V b)
+        (fun _ : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) =>
+          Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) b).hom) = c b :=
+    congrArg (Stacks.Sites.sheafOfMonoLift m) (Stacks.AlgebraicGeometry.Space.chartCoordinateMap_π B S hS f V b)
   have hσ : E Q (γ.app Q a) = 𝟙 Q := by
     apply Stacks.Sites.sheafOfMono_hom_ext_of_pi
-      (fun _ : (structureSetSheaf B S hS Y).obj.obj (op V) => structureSetSheaf B S hS X) m
+      (fun _ : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V) => Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) m
     intro b
     rw [hπ b, ← hE, hγ, hac _ _ (hc b), hr, hc, Category.id_comp]
   have ht : γ.app Q a = a := (E Q).injective (hσ.trans ha.symm)
@@ -578,7 +578,7 @@ private theorem directImageSections_natTrans_eq_id_of_isAffine (f : X ⟶ Y)
 
 /-- Forgetting the ring operations of a morphism of sheaves of commutative rings in two steps,
 through sheaves of not necessarily commutative rings, is forgetting them in one. -/
-private theorem forgetRing_map_eq {C : Type (u + 1)} [Category.{u} C]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.forgetRing_map_eq {C : Type (u + 1)} [Category.{u} C]
     (J : GrothendieckTopology C)
     [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [J.HasSheafCompose (forget RingCat.{u})] [J.HasSheafCompose (forget CommRingCat.{u})]
@@ -586,120 +586,120 @@ private theorem forgetRing_map_eq {C : Type (u + 1)} [Category.{u} C]
     (sheafCompose J (forget RingCat.{u})).map
         ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map m) =
       (sheafCompose J (forget CommRingCat.{u})).map m :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  Stacks.CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The structure map of the four-field morphism of ringed topoi attached to
 `AlgebraicGeometry.Space.smallEtaleRingedToposHom`, read on underlying sheaves of sets, is the
 structure map of Stacks 03G8. -/
-private theorem forget_ringFsharp_eq (f : X ⟶ Y) :
-    (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-        ((smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp =
-      (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-        (structureSharp B S hS f) := by
-  have h1 := (smallEtaleRingedToposHom B S hS f).ringSheafMap_ringFsharp
-  have h2 := (smallEtaleRingedToposHom B S hS f).fSharpInverseImage_forget_homEquiv
-  have h3 : (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-      (structureSharp B S hS f) =
-      (smallEtaleRingedTopos B S hS Y).forgetRing.map
-        (smallEtaleRingedToposHom B S hS f).fSharp := by
-    rw [← forgetCommRingSheaf_map_fSharp B S hS f]
-    exact forgetRing_map_eq (SmallEtale.topology B S hS Y.obj) _
-  have hfi : (sheafCompose (SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
-      (smallEtaleRingedToposHom B S hS f).ringFsharpInverseImage =
-      (smallEtaleRingedTopos B S hS X).forgetRing.map
-        (smallEtaleRingedToposHom B S hS f).fSharpInverseImage :=
-    forgetRing_map_eq (SmallEtale.topology B S hS X.obj) _
+private theorem _root_.Stacks.AlgebraicGeometry.Space.forget_ringFsharp_eq (f : X ⟶ Y) :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp =
+      (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+        (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f) := by
+  have h1 := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).ringSheafMap_ringFsharp
+  have h2 := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage_forget_homEquiv
+  have h3 : (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+      (Stacks.AlgebraicGeometry.Space.structureSharp B S hS f) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).forgetRing.map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharp := by
+    rw [← Stacks.AlgebraicGeometry.Space.forgetCommRingSheaf_map_fSharp B S hS f]
+    exact Stacks.AlgebraicGeometry.Space.forgetRing_map_eq (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) _
+  have hfi : (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) (forget RingCat.{u})).map
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).ringFsharpInverseImage =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).forgetRing.map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).fSharpInverseImage :=
+    Stacks.AlgebraicGeometry.Space.forgetRing_map_eq (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) _
   rw [h3]
-  change (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-    (smallEtaleRingedToposHom B S hS f).ringFsharp = _
+  change (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).ringFsharp = _
   rw [h1, hfi, h2]
   exact Equiv.apply_symm_apply _ _
 
 /-- The structure map of the four-field morphism of ringed topoi, on underlying sheaves of
 sets, is the right Kan extension form of the structure map of Stacks 03G8 followed by the
 comparison of the two forms of the direct image. -/
-private theorem forget_ringFsharp_eq' (f : X ⟶ Y) :
-    (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-        ((smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp =
-      (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-          (structureSharpRan B S hS f) ≫
-        (smallEtaleDirectImageRanIso B S hS f).inv.app (structureSetSheaf B S hS X) := by
-  rw [forget_ringFsharp_eq, structureSharp, CategoryTheory.Functor.map_comp,
+private theorem _root_.Stacks.AlgebraicGeometry.Space.forget_ringFsharp_eq' (f : X ⟶ Y) :
+    (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp =
+      (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+          (Stacks.AlgebraicGeometry.Space.structureSharpRan B S hS f) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) := by
+  rw [Stacks.AlgebraicGeometry.Space.forget_ringFsharp_eq, Stacks.AlgebraicGeometry.Space.structureSharp, CategoryTheory.Functor.map_comp,
     Stacks.Sheaves.ToposPullback.ringSheafMap_pullbackRingSheafMapOfNatTrans]
   rfl
 
-private theorem structureSharpRan_app (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
-    (b : (structureSetSheaf B S hS Y).obj.obj (op V)) :
-    ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-      (structureSharpRan B S hS f)).hom.app (op V) b = structureMapApp B S hS f V b := rfl
+private theorem _root_.Stacks.AlgebraicGeometry.Space.structureSharpRan_app (f : X ⟶ Y) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+    (b : (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS Y).obj.obj (op V)) :
+    ((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+      (Stacks.AlgebraicGeometry.Space.structureSharpRan B S hS f)).hom.app (op V) b = Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b := rfl
 
 /-- **The rigidity argument, for a transformation of the direct image.**  A natural
 endomorphism of the direct image of sheaves of sets which fixes the structure map of Stacks
 03G8 is the identity. -/
-private theorem smallEtaleDirectImage_natTrans_eq_id (f : X ⟶ Y)
-    (τ : smallEtaleDirectImage B S hS f ⟶ smallEtaleDirectImage B S hS f)
-    (hcommutes : (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-          ((smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp ≫
-        τ.app (structureSetSheaf B S hS X) =
-      (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-        ((smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp) :
-    τ = 𝟙 (smallEtaleDirectImage B S hS f) := by
-  set α : smallEtaleDirectImageRan B S hS f ⟶ smallEtaleDirectImageRan B S hS f :=
-    (smallEtaleDirectImageRanIso B S hS f).inv ≫ τ ≫
-      (smallEtaleDirectImageRanIso B S hS f).hom with hα
-  have hsec (V : SmallEtale B S hS Y.obj)
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
-      Functor.whiskerRight α (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)) =
-        𝟙 (directImageSections B S hS f V) := by
-    refine directImageSections_natTrans_eq_id_of_isAffine B S hS f V _ (fun b => ?_)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_natTrans_eq_id (f : X ⟶ Y)
+    (τ : Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f ⟶ Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f)
+    (hcommutes : (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp ≫
+        τ.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) =
+      (sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom).fSharp) :
+    τ = 𝟙 (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS f) := by
+  set α : Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRan B S hS f ⟶ Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRan B S hS f :=
+    (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv ≫ τ ≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).hom with hα
+  have hsec (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj)
+      [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+      Functor.whiskerRight α (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (op V)) =
+        𝟙 (Stacks.AlgebraicGeometry.Space.directImageSections B S hS f V) := by
+    refine Stacks.AlgebraicGeometry.Space.directImageSections_natTrans_eq_id_of_isAffine B S hS f V _ (fun b => ?_)
     have hcom := ConcreteCategory.congr_hom (congrArg
-      (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map hcommutes) b
-    rw [forget_ringFsharp_eq'] at hcom
-    change ((smallEtaleDirectImageRanIso B S hS f).inv.app (structureSetSheaf B S hS X) ≫
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (op V)).map hcommutes) b
+    rw [Stacks.AlgebraicGeometry.Space.forget_ringFsharp_eq'] at hcom
+    change ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X) ≫
       τ.app _).hom.app (op V)
-        (((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-          (structureSharpRan B S hS f)).hom.app (op V) b) =
-      ((smallEtaleDirectImageRanIso B S hS f).inv.app
-        (structureSetSheaf B S hS X)).hom.app (op V)
-        (((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
-          (structureSharpRan B S hS f)).hom.app (op V) b) at hcom
-    have hcom' : (τ.app (structureSetSheaf B S hS X)).hom.app (op V)
-        (((smallEtaleDirectImageRanIso B S hS f).inv.app
-          (structureSetSheaf B S hS X)).hom.app (op V) (structureMapApp B S hS f V b)) =
-        ((smallEtaleDirectImageRanIso B S hS f).inv.app
-          (structureSetSheaf B S hS X)).hom.app (op V) (structureMapApp B S hS f V b) := hcom
+        (((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+          (Stacks.AlgebraicGeometry.Space.structureSharpRan B S hS f)).hom.app (op V) b) =
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv.app
+        (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).hom.app (op V)
+        (((sheafCompose (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
+          (Stacks.AlgebraicGeometry.Space.structureSharpRan B S hS f)).hom.app (op V) b) at hcom
+    have hcom' : (τ.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).hom.app (op V)
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv.app
+          (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).hom.app (op V) (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b)) =
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv.app
+          (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).hom.app (op V) (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b) := hcom
     clear hcom
-    change ((smallEtaleDirectImageRanIso B S hS f).hom.app
-        (structureSetSheaf B S hS X)).hom.app (op V)
-        ((τ.app (structureSetSheaf B S hS X)).hom.app (op V)
-          (((smallEtaleDirectImageRanIso B S hS f).inv.app
-            (structureSetSheaf B S hS X)).hom.app (op V) (structureMapApp B S hS f V b))) =
-      structureMapApp B S hS f V b
+    change ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).hom.app
+        (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).hom.app (op V)
+        ((τ.app (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).hom.app (op V)
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv.app
+            (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X)).hom.app (op V) (Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b))) =
+      Stacks.AlgebraicGeometry.Space.structureMapApp B S hS f V b
     rw [hcom']
     exact ConcreteCategory.congr_hom (congrArg
-      (Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map
-      ((smallEtaleDirectImageRanIso B S hS f).inv_hom_id_app
-        (structureSetSheaf B S hS X))) _
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (op V)).map
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv_hom_id_app
+        (Stacks.AlgebraicGeometry.Space.structureSetSheaf B S hS X))) _
   have hα' : α = 𝟙 _ := by
-    have hds : (AffineEtale.inclusion B S hS Y.obj).IsDenseSubsite
-        (AffineEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS Y.obj) :=
-      (AffineEtale.inclusion_isSpecialCocontinuous B S hS Y.obj Y.property).2
-    have := Functor.IsDenseSubsite.isCoverDense (AffineEtale.topology B S hS Y.obj)
-      (SmallEtale.topology B S hS Y.obj) (AffineEtale.inclusion B S hS Y.obj)
-    have := Functor.IsDenseSubsite.isLocallyFull (AffineEtale.topology B S hS Y.obj)
-      (SmallEtale.topology B S hS Y.obj) (AffineEtale.inclusion B S hS Y.obj)
+    have hds : (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS Y.obj).IsDenseSubsite
+        (Stacks.AlgebraicGeometry.Space.AffineEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) :=
+      (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion_isSpecialCocontinuous B S hS Y.obj Y.property).2
+    have := Functor.IsDenseSubsite.isCoverDense (Stacks.AlgebraicGeometry.Space.AffineEtale.topology B S hS Y.obj)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS Y.obj)
+    have := Functor.IsDenseSubsite.isLocallyFull (Stacks.AlgebraicGeometry.Space.AffineEtale.topology B S hS Y.obj)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS Y.obj)
     apply NatTrans.ext
     funext F
-    apply ((AffineEtale.inclusion B S hS Y.obj).sheafPushforwardContinuous (Type u)
-      (AffineEtale.topology B S hS Y.obj) (SmallEtale.topology B S hS Y.obj)).map_injective
+    apply ((Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS Y.obj).sheafPushforwardContinuous (Type u)
+      (Stacks.AlgebraicGeometry.Space.AffineEtale.topology B S hS Y.obj) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj)).map_injective
     apply Sheaf.hom_ext
     apply NatTrans.ext
     funext U
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((AffineEtale.inclusion B S hS Y.obj).obj U.unop).obj.left) := U.unop.property
-    exact congr_app (hsec ((AffineEtale.inclusion B S hS Y.obj).obj U.unop)) F
-  have hconj : (smallEtaleDirectImageRanIso B S hS f).hom ≫ α ≫
-      (smallEtaleDirectImageRanIso B S hS f).inv = τ := by
+    have : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS Y.obj).obj U.unop).obj.left) := U.unop.property
+    exact congr_app (hsec ((Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS Y.obj).obj U.unop)) F
+  have hconj : (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).hom ≫ α ≫
+      (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImageRanIso B S hS f).inv = τ := by
     rw [hα]
     simp
   rw [← hconj, hα']
@@ -713,14 +713,14 @@ since `Stacks.Sheaves.RingedToposModules.TwoMorphismOfRingedTopoi` (Stacks 04IC)
 the four-field `Stacks.Sheaves.RingedToposModules.RingedToposHom`; the two structures are
 equivalent. -/
 @[stacks 04KK]
-theorem smallEtaleRingedToposHom_twoMorphismOfRingedTopoi_eq_id (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom_twoMorphismOfRingedTopoi_eq_id (f : X ⟶ Y)
     (t : Stacks.Sheaves.RingedToposModules.TwoMorphismOfRingedTopoi.{u, u + 1, u, u, u + 1, u}
-      (smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom
-      (smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom) :
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom) :
     t = Stacks.Sheaves.RingedToposModules.TwoMorphismOfRingedTopoi.id.{u, u + 1, u, u, u + 1, u}
-      (smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom := by
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS f).toRingedToposModulesHom := by
   apply Stacks.Sheaves.RingedToposModules.TwoMorphismOfRingedTopoi.ext
-  exact smallEtaleDirectImage_natTrans_eq_id B S hS f t.t t.commutes
+  exact Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage_natTrans_eq_id B S hS f t.t t.commutes
 
 end AlgebraicGeometry.Space
 

@@ -49,16 +49,18 @@ cube files; the Tag 01CY nonvanishing API is reached through
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.SheafOfModules
 
-variable {S P : Scheme.{u}} (p : P ⟶ S)
+variable {S P : AlgebraicGeometry.Scheme.{u}} (p : P ⟶ S)
   (L : _root_.SheafOfModules.{u} (structureSheafRing P.toRingedSpace))
   [IsInvertible P.presheaf
     (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat) P.IsSheaf) L]
@@ -76,9 +78,9 @@ theorem exists_isTrivial_modulePullback_fst_ι_of_mem_nonvanishingLocus
     (hσ : ∀ x : P, p.base x = s →
       x ∈ Stacks.SheafOfModules.nonvanishingLocus (X := P.toRingedSpace) L σ) :
     ∃ U : S.Opens, s ∈ U ∧
-      IsTrivial (pullback p U.ι).presheaf
+      IsTrivial (Limits.pullback p U.ι).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback p U.ι).IsSheaf)
+          (Limits.pullback p U.ι).IsSheaf)
         ((modulePullback (pullback.fst p U.ι).toLRSHom.toShHom).obj L) := by
   have _ : ∀ x : P.toRingedSpace.carrier,
       IsLocalRing (Stacks.SheafOfModules.TensorStalkRingedSpace.ringStalk P.toRingedSpace x) :=
@@ -91,20 +93,20 @@ theorem exists_isTrivial_modulePullback_fst_ι_of_mem_nonvanishingLocus
     (fun x hx => hσ x hx)
   let U : S.Opens := ⟨V, hVo⟩
   refine ⟨U, hsV, ?_⟩
-  let q : pullback p U.ι ⟶ P := pullback.fst p U.ι
-  have hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (pullback p U.ι).presheaf
+  let q : Limits.pullback p U.ι ⟶ P := pullback.fst p U.ι
+  have hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback p U.ι).presheaf
       (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-        (pullback p U.ι).IsSheaf)
+        (Limits.pullback p U.ι).IsSheaf)
       ((modulePullback q.toLRSHom.toShHom).obj L) :=
     Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry _ L ‹_›
-  refine isTrivial_of_nonvanishingLocus_eq_univ (X := pullback p U.ι)
+  refine isTrivial_of_nonvanishingLocus_eq_univ (X := Limits.pullback p U.ι)
     ((modulePullback q.toLRSHom.toShHom).obj L)
     (Stacks.SheafOfModules.modulePullbackSection q.toLRSHom L σ) ?_
   refine (Stacks.SheafOfModules.preimage_nonvanishingLocus q.toLRSHom L σ).symm.trans
     (Set.eq_univ_of_forall fun y => hVsub ?_)
   change p.base (q.base y) ∈ V
   have hy : p.base (q.base y) = U.ι.base ((pullback.snd p U.ι).base y) := by
-    rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
   rw [hy]
   exact ((pullback.snd p U.ι).base y).property
 
@@ -115,21 +117,21 @@ fibre, and the nonvanishing locus of the pulled-back section is the preimage of 
 (Tag 0H78). -/
 theorem exists_isTrivial_modulePullback_fst_ι_of_fiber
     (hp : IsClosedMap p.base) (σ : L.sections) (s : S)
-    (hσ : ∀ y : ↥(pullback p (S.fromSpecResidueField s) : Scheme.{u}),
+    (hσ : ∀ y : ↥(Limits.pullback p (S.fromSpecResidueField s) : AlgebraicGeometry.Scheme.{u}),
       y ∈ Stacks.SheafOfModules.nonvanishingLocus
-        (X := (pullback p (S.fromSpecResidueField s)).toRingedSpace)
+        (X := (Limits.pullback p (S.fromSpecResidueField s)).toRingedSpace)
         ((modulePullback (pullback.fst p (S.fromSpecResidueField s)).toLRSHom.toShHom).obj L)
         (Stacks.SheafOfModules.modulePullbackSection
           (pullback.fst p (S.fromSpecResidueField s)).toLRSHom L σ)) :
     ∃ U : S.Opens, s ∈ U ∧
-      IsTrivial (pullback p U.ι).presheaf
+      IsTrivial (Limits.pullback p U.ι).presheaf
         (Presheaf.isSheaf_comp_of_isSheaf _ _ (forget₂ CommRingCat RingCat)
-          (pullback p U.ι).IsSheaf)
+          (Limits.pullback p U.ι).IsSheaf)
         ((modulePullback (pullback.fst p U.ι).toLRSHom.toShHom).obj L) := by
   refine exists_isTrivial_modulePullback_fst_ι_of_mem_nonvanishingLocus p L hp σ s ?_
   intro x hx
   have hxr : x ∈ Set.range (pullback.fst p (S.fromSpecResidueField s)) := by
-    rw [Scheme.Pullback.range_fst, Scheme.range_fromSpecResidueField]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.range_fromSpecResidueField]
     exact hx
   obtain ⟨y, rfl⟩ := hxr
   have hy : y ∈ (pullback.fst p (S.fromSpecResidueField s)).base ⁻¹'
@@ -141,3 +143,4 @@ theorem exists_isTrivial_modulePullback_fst_ι_of_fiber
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

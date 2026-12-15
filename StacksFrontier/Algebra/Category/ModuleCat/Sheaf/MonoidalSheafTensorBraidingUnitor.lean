@@ -23,13 +23,15 @@ the structure sheaf on the right is cancelling it on the left.
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{max u v}) [HasWeakSheafify J AddCommGrpCat.{max u v}]
@@ -41,12 +43,12 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 the left. -/
 theorem sheafTensorBraiding_comp_tensorSheafUnitRightIso :
     ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding R).hom.app
-            (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).app A ≫
+            (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).app A ≫
         (Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj
           (Stacks.SheafOfModules.Tensor.ringSheaf R).property A).hom =
       (Stacks.SheafOfModules.tensorSheafUnitLeftIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A).hom := by
-  rw [← braiding_eq_sheafTensorBraiding R (unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A,
+  rw [← braiding_eq_sheafTensorBraiding R (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R)) A,
     ← rightUnitor_sheafTensor_eq R A, ← leftUnitor_sheafTensor_eq R A]
   exact @braiding_rightUnitor _ _ (monoidalCategorySheafTensor R)
     (@SymmetricCategory.toBraidedCategory _ _ (monoidalCategorySheafTensor R)
@@ -58,7 +60,7 @@ theorem tensorSheafUnitLeftIso_eq_trans :
     Stacks.SheafOfModules.tensorSheafUnitLeftIso R.obj
         (Stacks.SheafOfModules.Tensor.ringSheaf R).property A =
       ((Stacks.SheafOfModules.Tensor.sheafTensorBraiding R).app
-            (unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).app A ≪≫
+            (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf R))).app A ≪≫
         Stacks.SheafOfModules.tensorSheafUnitRightIso R.obj
           (Stacks.SheafOfModules.Tensor.ringSheaf R).property A :=
   Iso.ext (sheafTensorBraiding_comp_tensorSheafUnitRightIso R A).symm
@@ -66,3 +68,4 @@ theorem tensorSheafUnitLeftIso_eq_trans :
 end SheafOfModules
 
 end
+end Stacks

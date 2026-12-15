@@ -63,13 +63,15 @@ this is a step of the proof of **Stacks 06N3**, which is no tag of its own.
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The slicing sequence of the chart construction of Stacks 06N3.** Let `q : V ⟶ U` be a
 morphism of schemes locally of finite type, let `v` be a point of `V` at which `q` is
@@ -84,7 +86,7 @@ only for `φ(𝔪_u) 𝒪_{V, v} = 𝔪_v`, the seventh entry of `AlgebraicGeome
 `IsLocalRing.exists_fn_mem_maximalIdeal_ofList_map_eq_maximalIdeal`, and its regularity is
 **Stacks 00NQ**. -/
 theorem exists_fn_mem_maximalIdeal_isRegular_ofList_eq_maximalIdeal_stalk_of_unramifiedAt
-    {V U : Scheme.{u}} (q : V ⟶ U) [LocallyOfFiniteType q] (v : V)
+    {V U : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ U) [AlgebraicGeometry.LocallyOfFiniteType q] (v : V)
     (hq : UnramifiedAt q v) (hreg : IsRegularLocalRing (V.presheaf.stalk v)) :
     ∃ t : Fin (maximalIdeal (V.presheaf.stalk v)).spanFinrank → U.presheaf.stalk (q v),
       (∀ i, t i ∈ maximalIdeal (U.presheaf.stalk (q v))) ∧
@@ -117,9 +119,9 @@ This is the source's first shrinking of `U`: once `U` is replaced by `W`, the `f
 functions on the chart, which is the form in which the slicing lemmas consume them. Passing from
 germs to sections is `Stacks.AlgebraicGeometry.exists_isAffineOpen_germ_eq`. -/
 theorem exists_isAffineOpen_isRegular_ofList_eq_maximalIdeal_stalk_of_unramifiedAt
-    {V U : Scheme.{u}} (q : V ⟶ U) [LocallyOfFiniteType q] (v : V)
+    {V U : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ U) [AlgebraicGeometry.LocallyOfFiniteType q] (v : V)
     (hq : UnramifiedAt q v) (hreg : IsRegularLocalRing (V.presheaf.stalk v)) :
-    ∃ (d : ℕ) (W : U.Opens) (hW : q v ∈ W), IsAffineOpen W ∧
+    ∃ (d : ℕ) (W : U.Opens) (hW : q v ∈ W), AlgebraicGeometry.IsAffineOpen W ∧
       ∃ g : Fin d → Γ(U, W),
         (∀ i, U.presheaf.germ W (q v) hW (g i) ∈
           maximalIdeal (U.presheaf.stalk (q v))) ∧
@@ -140,3 +142,4 @@ theorem exists_isAffineOpen_isRegular_ofList_eq_maximalIdeal_stalk_of_unramified
 end AlgebraicGeometry
 
 end
+end Stacks

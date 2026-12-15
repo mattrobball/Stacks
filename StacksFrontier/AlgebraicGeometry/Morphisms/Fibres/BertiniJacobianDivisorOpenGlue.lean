@@ -66,9 +66,10 @@ No `@[stacks]` attribute is attached: this is a step inside the proofs of [Stack
 * [Stacks Project, Tag 0FH7](https://stacks.math.columbia.edu/tag/0FH7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.ImmersionEvaluationSurjective
 
 universe u
@@ -137,3 +138,4 @@ theorem smooth_zeroScheme_of_smooth_comap_of_forall_notMem_maximalSqSmul {k : Ty
 end AlgebraicGeometry
 
 end
+end Stacks

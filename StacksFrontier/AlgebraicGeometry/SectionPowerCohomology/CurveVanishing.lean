@@ -76,9 +76,10 @@ because the kernels increase.
 * [Stacks Project, Tag 010Q](https://stacks.math.columbia.edu/tag/010Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules (nonvanishingOpen)
 open Stacks.Cohomology.TwistedGradedModule (twist)
 open Stacks.Cohomology.TwistedLocalizationMap (twistHom mulPow actPow)
@@ -86,8 +87,9 @@ open Stacks.Cohomology.TwistedLocalizationMap (twistHom mulPow actPow)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Surjectivity on `H¹` from the cokernel alone -/
 
@@ -95,7 +97,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 whose cohomology vanishes in degree two. The morphism is not assumed to be a monomorphism: it is
 factored through its image, and the two short exact sequences of that factorisation give the two
 surjections whose composite is the map on `H¹`. -/
-public theorem surjective_cohomologyOverFieldMap_one_of_isZero_cokernel [IsProper f]
+public theorem surjective_cohomologyOverFieldMap_one_of_isZero_cokernel [AlgebraicGeometry.IsProper f]
     {M N : X.Modules} (φ : M ⟶ N)
     (htwo : ∀ G : X.Modules, IsZero (cohomologyOverField k f G 2))
     (hcoker : IsZero (cohomologyOverField k f (cokernel φ) 1)) :
@@ -150,12 +152,12 @@ variable (s : L.sections)
 soon as `X_s` is nonempty. Its cokernel is supported in the closed complement of `X_s`, a proper
 closed subset of an irreducible space of dimension at most one, so its `H¹` vanishes by
 [Stacks, Tag 0AYT] (3); the cohomology of `X` vanishes in degree two by [Stacks, Tag 02UZ]. -/
-public theorem surjective_cohomologyOverFieldMap_one_twistHom [IsProper f]
+public theorem surjective_cohomologyOverFieldMap_one_twistHom [AlgebraicGeometry.IsProper f]
     [IrreducibleSpace (X : Type u)] (hdim : topologicalKrullDim X ≤ 1)
     (hne : (↑(nonvanishingOpen L s) : Set X).Nonempty)
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F) (n : ℕ) :
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F) (n : ℕ) :
     Function.Surjective (cohomologyOverFieldMap k f (twistHom X L s F n) 1) := by
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have _ := hF
   have hinvPow : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property
@@ -166,15 +168,16 @@ public theorem surjective_cohomologyOverFieldMap_one_twistHom [IsProper f]
       (Stacks.SheafOfModules.TensorPower.tensorPower (Stacks.SheafOfModules.sectionSiteRing X)
         (Stacks.SheafOfModules.sectionSiteSheaf X) L (n : ℤ)) :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hinvPow
-  have _ : _root_.SheafOfModules.IsCoherent (twist X L F (n : ℤ)) :=
+  have _ : Root.SheafOfModules.IsCoherent (twist X L F (n : ℤ)) :=
     SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X F _
-  have _ : (cokernel (twistHom X L s F n)).IsCoherent := isCoherent_cokernel _
+  have hCokernel : Root.SheafOfModules.IsCoherent (cokernel (twistHom X L s F n)) :=
+    isCoherent_cokernel _
   have hcompl : (↑(nonvanishingOpen L s) : Set X)ᶜ ≠ Set.univ :=
     Set.compl_ne_univ.mpr hne
   have hsupp : topologicalKrullDim
-      (_root_.SheafOfModules.supp (cokernel (twistHom X L s F n))) ≤ 0 :=
+      (SheafOfModules.supp (cokernel (twistHom X L s F n))) ≤ 0 :=
     le_trans
-      (_root_.topologicalKrullDim_le_of_subset
+      (topologicalKrullDim_le_of_subset
         (Stacks.Cohomology.TwistedLocalizationMap.supp_cokernel_twistHom_subset_compl
           X L s F n))
       (topologicalKrullDim_le_zero_of_isClosed_of_ne_univ hdim _
@@ -182,8 +185,8 @@ public theorem surjective_cohomologyOverFieldMap_one_twistHom [IsProper f]
   exact surjective_cohomologyOverFieldMap_one_of_isZero_cokernel k f (twistHom X L s F n)
     (fun G => isZero_cohomologyOverField_of_topologicalKrullDim_le k f G (d := 1)
       (by exact_mod_cast hdim) (by omega))
-    (isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k f
-      (cokernel (twistHom X L s F n)) hsupp 1 Nat.one_pos)
+    (@isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k _ X f _
+      (cokernel (twistHom X L s F n)) hCokernel hsupp 1 Nat.one_pos)
 
 /-- **Multiplication by `sⁿ` on `H¹`, in the two spellings of cohomology.** The `k`-linear map of
 `AlgebraicGeometry.cohomologyOverFieldMap` kills a class exactly when the `mulPow` of the twisted
@@ -222,16 +225,16 @@ then every coherent quasi-coherent module `ℱ` has `H¹(X, ℱ ⊗ ℒ^{⊗ N})
 Every class of the finite-dimensional `H¹(X, ℱ)` is killed by a power of `s`
 ([Stacks, Tag 01XR]); a finite spanning set is killed by one common power `N`, so multiplication
 by `s^N` is the zero map on `H¹(X, ℱ)` while being onto `H¹(X, ℱ ⊗ ℒ^{⊗ N})`. -/
-public theorem exists_isZero_cohomologyOverField_one_twist [IsProper f]
+public theorem exists_isZero_cohomologyOverField_one_twist [AlgebraicGeometry.IsProper f]
     [IrreducibleSpace (X : Type u)] [QuasiSeparatedSpace X] (hdim : topologicalKrullDim X ≤ 1)
-    (hU : IsAffineOpen (nonvanishingOpen L s))
+    (hU : AlgebraicGeometry.IsAffineOpen (nonvanishingOpen L s))
     (hne : (↑(nonvanishingOpen L s) : Set X).Nonempty)
-    (F : X.Modules) (hF : _root_.SheafOfModules.IsCoherent F)
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
     (hFqc : _root_.SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) F) :
     ∃ N : ℕ, 1 ≤ N ∧ IsZero (cohomologyOverField k f (twist X L F (N : ℤ)) 1) := by
   classical
   have _ := hFqc
-  have _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  have _ : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   have _ : FiniteDimensional k (cohomologyOverField k f F 1) :=
     forall_finiteDimensional_cohomologyOverField_of_isProper k f F hF 1
   have hkill : ∀ ξ : (cohomologyOverField k f F 1 : Type u),
@@ -267,3 +270,4 @@ end Section
 end AlgebraicGeometry
 
 end
+end Stacks

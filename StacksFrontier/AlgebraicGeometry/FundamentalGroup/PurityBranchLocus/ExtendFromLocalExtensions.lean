@@ -41,23 +41,25 @@ point of a locally Noetherian scheme is the finite dimension of its local ring; 
 * [Stacks Project, Lemma 58.31.2 (0H2W)](https://stacks.math.columbia.edu/tag/0H2W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every subset of a locally Noetherian scheme is retrocompact: a quasi-compact open is a
 Noetherian space, in which every subset is quasi-compact. -/
 @[ega "I 6.1.2" "more general", ega "IV 1.8.1" "special case"]
-theorem isRetrocompact_of_isLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem isRetrocompact_of_isLocallyNoetherian {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     (s : Set X) : IsRetrocompact s := by
   intro K hK hKo
   let V : X.Opens := ⟨K, hKo⟩
   have : CompactSpace V := isCompact_iff_compactSpace.mp hK
-  have : IsNoetherian V.toScheme := {}
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := {}
   have : TopologicalSpace.NoetherianSpace V.toScheme := inferInstance
   have hc : IsCompact ((Subtype.val : V → X) ⁻¹' s) :=
     TopologicalSpace.NoetherianSpace.isCompact (α := V.toScheme) _
@@ -69,7 +71,7 @@ theorem isRetrocompact_of_isLocallyNoetherian {X : Scheme.{u}} [IsLocallyNoether
 
 /-- If base change along an isomorphism carries two finite étale covers to isomorphic covers,
 the two covers are isomorphic. -/
-theorem nonempty_iso_of_nonempty_iso_finiteEtaleBaseChange {T T' : Scheme.{u}} (e : T ≅ T')
+theorem nonempty_iso_of_nonempty_iso_finiteEtaleBaseChange {T T' : AlgebraicGeometry.Scheme.{u}} (e : T ≅ T')
     (A B : FiniteEtaleOver T')
     (h : Nonempty ((finiteEtaleBaseChange e.hom).obj A ≅ (finiteEtaleBaseChange e.hom).obj B)) :
     Nonempty (A ≅ B) := by
@@ -84,23 +86,23 @@ theorem nonempty_iso_of_nonempty_iso_finiteEtaleBaseChange {T T' : Scheme.{u}} (
 `U₁ ≤ U₂` be opens of `X` whose preimages in `Spec 𝒪_{X, x}` agree, and let `E` be a finite étale
 cover of `U₂`. A finite étale cover `L` of `Spec 𝒪_{X, x}` extends the restriction of `E` to the
 preimage of `U₂` exactly when it extends the restriction of `E|_{U₁}` to the preimage of `U₁`. -/
-theorem nonempty_iso_restrict_iff_of_preimage_eq {X : Scheme.{u}} {U₁ U₂ : X.Opens}
+theorem nonempty_iso_restrict_iff_of_preimage_eq {X : AlgebraicGeometry.Scheme.{u}} {U₁ U₂ : X.Opens}
     (h12 : U₁ ≤ U₂) (x : X)
     (hpre : (X.fromSpecStalk x) ⁻¹ᵁ U₁ = (X.fromSpecStalk x) ⁻¹ᵁ U₂)
-    (E : FiniteEtaleOver U₂.toScheme) (L : FiniteEtaleOver (Spec (X.presheaf.stalk x))) :
+    (E : FiniteEtaleOver U₂.toScheme) (L : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x))) :
     Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U₂).ι).obj L ≅
         (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ U₂)).obj E) ↔
       Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U₁).ι).obj L ≅
         (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ U₁)).obj
           ((finiteEtaleBaseChange (X.homOfLE h12)).obj E)) := by
-  let e := (Spec (X.presheaf.stalk x)).isoOfEq hpre
+  let e := (AlgebraicGeometry.Spec (X.presheaf.stalk x)).isoOfEq hpre
   have h1 : ((X.fromSpecStalk x) ⁻¹ᵁ U₁).ι = e.hom ≫ ((X.fromSpecStalk x) ⁻¹ᵁ U₂).ι :=
-    (Scheme.isoOfEq_hom_ι _ hpre).symm
+    (AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ hpre).symm
   have h2 : e.hom ≫ (X.fromSpecStalk x) ∣_ U₂ =
       (X.fromSpecStalk x) ∣_ U₁ ≫ X.homOfLE h12 := by
     apply (cancel_mono U₂.ι).1
-    rw [Category.assoc, morphismRestrict_ι, Category.assoc, Scheme.homOfLE_ι,
-      morphismRestrict_ι, ← Category.assoc, ← h1]
+    rw [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι,
+      AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, ← h1]
   let iL : (finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U₁).ι).obj L ≅
       (finiteEtaleBaseChange e.hom).obj
         ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ U₂).ι).obj L) :=
@@ -118,7 +120,7 @@ theorem nonempty_iso_restrict_iff_of_preimage_eq {X : Scheme.{u}} {U₁ U₂ : X
 of least coheight among such points has the punctured spectrum of `𝒪_{X, x}` as the preimage of
 `V`: its proper generizations lie in `W` and have smaller coheight. -/
 theorem preimage_fromSpecStalk_eq_puncturedSpectrum_of_coheight_le
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (W V : X.Opens) (x : X) (hxW : x ∈ W)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (W V : X.Opens) (x : X) (hxW : x ∈ W)
     (hxV : x ∉ V)
     (hmin : ∀ y : X, y ∈ W → y ∉ V → Order.coheight x ≤ Order.coheight y) :
     (X.fromSpecStalk x) ⁻¹ᵁ V = Stacks.puncturedSpectrum (X.presheaf.stalk x) := by
@@ -126,23 +128,23 @@ theorem preimage_fromSpecStalk_eq_puncturedSpectrum_of_coheight_le
   refine ⟨fun hy hclosed ↦ ?_, fun hy ↦ ?_⟩
   · have hyV : X.fromSpecStalk x y ∈ V := hy
     rw [show y = IsLocalRing.closedPoint (X.presheaf.stalk x) from hclosed,
-      Scheme.fromSpecStalk_closedPoint] at hyV
+      AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at hyV
     exact hxV hyV
   · by_contra hyV
     have hyV' : X.fromSpecStalk x y ∉ V := hyV
     have hspec : X.fromSpecStalk x y ⤳ x := by
       have hmem : X.fromSpecStalk x y ∈ Set.range (X.fromSpecStalk x) := ⟨y, rfl⟩
-      rwa [Scheme.range_fromSpecStalk] at hmem
+      rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hmem
     have hne : X.fromSpecStalk x y ≠ x := by
       intro heq
       apply hy
       apply (X.fromSpecStalk x).isEmbedding.injective
-      rw [heq, Scheme.fromSpecStalk_closedPoint]
+      rw [heq, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
     have hyW : X.fromSpecStalk x y ∈ W := hspec.mem_open W.is_open' hxW
     have hlt : x < X.fromSpecStalk x y :=
       lt_of_le_not_ge hspec fun h ↦ hne (hspec.antisymm h).eq
     have hfin : Order.coheight (X.fromSpecStalk x y) < ⊤ := by
-      have h := ringKrullDim_stalk_eq_coheight (X.fromSpecStalk x y)
+      have h := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight (X.fromSpecStalk x y)
       have hlt' : ringKrullDim (X.presheaf.stalk (X.fromSpecStalk x y)) < ⊤ :=
         ringKrullDim_lt_top
       rw [h] at hlt'
@@ -156,27 +158,27 @@ local scheme meets `V` exactly in its punctured spectrum, the restriction of `F`
 punctured spectrum extends over `Spec 𝒪_{X, x}`. Then `E` extends to a finite étale cover of
 `W`. -/
 theorem exists_finiteEtale_extension_of_forall_extends
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (W : X.Opens) (hW : IsCompact (W : Set X))
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (W : X.Opens) (hW : IsCompact (W : Set X))
     (U : X.Opens) (hUW : U ≤ W) (E : FiniteEtaleOver U.toScheme)
     (h : ∀ (V : X.Opens) (hUV : U ≤ V) (F : FiniteEtaleOver V.toScheme),
       Nonempty ((finiteEtaleBaseChange (X.homOfLE hUV)).obj F ≅ E) →
       ∀ x : X, x ∈ W → x ∉ V →
         (X.fromSpecStalk x) ⁻¹ᵁ V = Stacks.puncturedSpectrum (X.presheaf.stalk x) →
-        ∃ L : FiniteEtaleOver (Spec (X.presheaf.stalk x)),
+        ∃ L : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)),
           Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ V).ι).obj L ≅
             (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ V)).obj F)) :
     ∃ F : FiniteEtaleOver W.toScheme,
       Nonempty ((finiteEtaleBaseChange (X.homOfLE hUW)).obj F ≅ E) := by
   classical
   have : CompactSpace W := isCompact_iff_compactSpace.mp hW
-  have : IsNoetherian W.toScheme := {}
+  have : AlgebraicGeometry.IsNoetherian W.toScheme := {}
   let φ : {V : X.Opens // V ≤ W} → W.toScheme.Opens := fun V ↦ W.ι ⁻¹ᵁ V.val
   have hφ : StrictMono φ := by
     intro V₁ V₂ hlt
-    refine lt_of_le_of_ne (Scheme.Hom.preimage_mono _ hlt.le) fun heq ↦ hlt.ne ?_
+    refine lt_of_le_of_ne (AlgebraicGeometry.Scheme.Hom.preimage_mono _ hlt.le) fun heq ↦ hlt.ne ?_
     apply Subtype.ext
     have key (V : {V : X.Opens // V ≤ W}) : W.ι ''ᵁ φ V = V.val := by
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       exact inf_eq_right.mpr V.property
     rw [← key V₁, ← key V₂, heq]
   have : WellFoundedGT {V : X.Opens // V ≤ W} := hφ.wellFoundedGT
@@ -185,7 +187,7 @@ theorem exists_finiteEtale_extension_of_forall_extends
       Nonempty ((finiteEtaleBaseChange (X.homOfLE hUV)).obj F ≅ E)
   have hExt₀ : Ext ⟨U, hUW⟩ :=
     ⟨le_rfl, E, ⟨eqToIso (congrArg (fun f ↦ (finiteEtaleBaseChange f).obj E)
-      (Scheme.homOfLE_rfl X U)) ≪≫ finiteEtaleBaseChangeId.app E⟩⟩
+      (AlgebraicGeometry.Scheme.homOfLE_rfl X U)) ≪≫ finiteEtaleBaseChangeId.app E⟩⟩
   obtain ⟨⟨V, hVle⟩, -, hVmax⟩ := exists_maximal_ge_of_wellFoundedGT Ext ⟨U, hUW⟩ hExt₀
   obtain ⟨hUV, F, ⟨iV⟩⟩ := hVmax.1
   have hVW : V = W := by
@@ -207,10 +209,10 @@ theorem exists_finiteEtale_extension_of_forall_extends
     let F'' := (finiteEtaleBaseChange (X.homOfLE (inf_le_left : V'' ≤ V'))).obj F'
     have hExt : Ext ⟨V'', inf_le_right⟩ :=
       ⟨hUV.trans hVV'', F'', ⟨(finiteEtaleBaseChangeComp (X.homOfLE hUV) (X.homOfLE hVV'') _
-          (Scheme.homOfLE_homOfLE X hUV hVV'').symm).app F'' ≪≫
+          (AlgebraicGeometry.Scheme.homOfLE_homOfLE X hUV hVV'').symm).app F'' ≪≫
         (finiteEtaleBaseChange (X.homOfLE hUV)).mapIso
           (((finiteEtaleBaseChangeComp (X.homOfLE hVV'') (X.homOfLE inf_le_left) _
-            (Scheme.homOfLE_homOfLE X hVV'' inf_le_left).symm).app F').symm ≪≫ iF') ≪≫
+            (AlgebraicGeometry.Scheme.homOfLE_homOfLE X hVV'' inf_le_left).symm).app F').symm ≪≫ iF') ≪≫
         iV⟩⟩
     exact hxZ.2 ((show V'' ≤ V from hVmax.2 hExt hVV'') ⟨hxV', hxZ.1⟩)
   subst hVW
@@ -219,3 +221,4 @@ theorem exists_finiteEtale_extension_of_forall_extends
 end AlgebraicGeometry
 
 end
+end Stacks

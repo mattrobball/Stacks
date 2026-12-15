@@ -18,51 +18,54 @@ has both of its components killed by the corresponding factor.
   `kernel a ⊞ kernel b ≅ kernel (biprod.map a b)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v u
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
-  {X₁ X₂ Y₁ Y₂ : C} (a : X₁ ⟶ Y₁) (b : X₂ ⟶ Y₂) [HasKernel a] [HasKernel b]
+variable {C : Type u} [Category.{v} C] [Preadditive C] [Limits.HasBinaryBiproducts C]
+  {X₁ X₂ Y₁ Y₂ : C} (a : X₁ ⟶ Y₁) (b : X₂ ⟶ Y₂) [Limits.HasKernel a] [Limits.HasKernel b]
 
 /-- The biproduct of two kernel inclusions is killed by the biproduct of the two
 morphisms. -/
 public theorem biprod_map_kernel_ι_comp :
-    biprod.map (kernel.ι a) (kernel.ι b) ≫ biprod.map a b = 0 := by
-  apply biprod.hom_ext' <;> simp
+    Limits.biprod.map (Limits.kernel.ι a) (Limits.kernel.ι b) ≫ Limits.biprod.map a b = 0 := by
+  apply Limits.biprod.hom_ext' <;> simp
 
 /-- The biproduct of the two kernel inclusions is a kernel of `biprod.map a b`: a morphism
 `k` with `k ≫ biprod.map a b = 0` has `k ≫ biprod.fst` killed by `a` and `k ≫ biprod.snd`
 killed by `b`, so it factors through the two kernels componentwise. -/
 public noncomputable def isLimitKernelForkBiprodMap :
-    IsLimit (KernelFork.ofι (f := biprod.map a b)
-      (biprod.map (kernel.ι a) (kernel.ι b)) (biprod_map_kernel_ι_comp a b)) :=
-  KernelFork.IsLimit.ofι _ _
-    (fun {_} k hk => biprod.lift
-      (kernel.lift a (k ≫ biprod.fst) (by
-        rw [Category.assoc, ← biprod.map_fst a b, ← Category.assoc, hk, zero_comp]))
-      (kernel.lift b (k ≫ biprod.snd) (by
-        rw [Category.assoc, ← biprod.map_snd a b, ← Category.assoc, hk, zero_comp])))
-    (fun {_} _ _ => by apply biprod.hom_ext <;> simp)
+    Limits.IsLimit (Limits.KernelFork.ofι (f := Limits.biprod.map a b)
+      (Limits.biprod.map (Limits.kernel.ι a) (Limits.kernel.ι b)) (biprod_map_kernel_ι_comp a b)) :=
+  Limits.KernelFork.IsLimit.ofι _ _
+    (fun {_} k hk => Limits.biprod.lift
+      (Limits.kernel.lift a (k ≫ Limits.biprod.fst) (by
+        rw [Category.assoc, ← Limits.biprod.map_fst a b, ← Category.assoc, hk, Limits.zero_comp]))
+      (Limits.kernel.lift b (k ≫ Limits.biprod.snd) (by
+        rw [Category.assoc, ← Limits.biprod.map_snd a b, ← Category.assoc, hk, Limits.zero_comp])))
+    (fun {_} _ _ => by apply Limits.biprod.hom_ext <;> simp)
     (fun {_} _ _ m hm => by
-      apply biprod.hom_ext
-      · rw [← cancel_mono (kernel.ι a)]
-        simp only [biprod.lift_fst, kernel.lift_ι]
-        rw [Category.assoc, ← biprod.map_fst (kernel.ι a) (kernel.ι b), ← Category.assoc, hm]
-      · rw [← cancel_mono (kernel.ι b)]
-        simp only [biprod.lift_snd, kernel.lift_ι]
-        rw [Category.assoc, ← biprod.map_snd (kernel.ι a) (kernel.ι b), ← Category.assoc, hm])
+      apply Limits.biprod.hom_ext
+      · rw [← cancel_mono (Limits.kernel.ι a)]
+        simp only [Limits.biprod.lift_fst, Limits.kernel.lift_ι]
+        rw [Category.assoc, ← Limits.biprod.map_fst (Limits.kernel.ι a) (Limits.kernel.ι b), ← Category.assoc, hm]
+      · rw [← cancel_mono (Limits.kernel.ι b)]
+        simp only [Limits.biprod.lift_snd, Limits.kernel.lift_ι]
+        rw [Category.assoc, ← Limits.biprod.map_snd (Limits.kernel.ι a) (Limits.kernel.ι b), ← Category.assoc, hm])
 
 /-- The kernel of a biproduct of two morphisms is the biproduct of their kernels. -/
-public noncomputable def kernelBiprodMapIso [HasKernel (biprod.map a b)] :
-    kernel a ⊞ kernel b ≅ kernel (biprod.map a b) :=
+public noncomputable def kernelBiprodMapIso [Limits.HasKernel (Limits.biprod.map a b)] :
+    Limits.kernel a ⊞ Limits.kernel b ≅ Limits.kernel (Limits.biprod.map a b) :=
   (isLimitKernelForkBiprodMap a b).conePointUniqueUpToIso
-    (limit.isLimit (parallelPair (biprod.map a b) 0))
+    (Limits.limit.isLimit (Limits.parallelPair (Limits.biprod.map a b) 0))
 
 end CategoryTheory.Limits
 
 end
+end Stacks

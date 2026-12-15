@@ -54,7 +54,8 @@ projective modules supplies finiteness, so no Noetherian hypothesis is needed.
 * [The Stacks Project, Tag 0CXE](https://stacks.math.columbia.edu/tag/0CXE)
 -/
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe v u
 
@@ -78,6 +79,7 @@ private instance (n : ℕ) : (truncEmbedding n).IsTruncGE where
     omega⟩, rfl⟩
 
 namespace ProjectiveResolution
+open scoped _root_.CategoryTheory.ProjectiveResolution
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {X : C} (R : ProjectiveResolution X)
 
@@ -124,7 +126,7 @@ public theorem exists_retract_and_isZero (n : ℕ) [HasProjectiveDimensionLE X n
   let S := (ChainComplex.single₀ C).obj X
   have : S.IsStrictlySupported e := ⟨fun i hi =>
     HomologicalComplex.isZero_single_obj_X _ _ _ _ fun h => hi ⟨0, n.succ_pos⟩ h.symm⟩
-  obtain ⟨s⟩ := (R.isSplitEpi_pOpcycles n).exists_splitEpi
+  obtain ⟨s⟩ := ((ProjectiveResolution.isSplitEpi_pOpcycles R n)).exists_splitEpi
   have hzero : ∀ i, n < i → IsZero ((R.complex.truncGE e).X i) := fun i hi =>
     (R.complex.truncGE e).isZero_X_of_isStrictlySupported e i fun j h => by
       have : (j : ℕ) = i := h
@@ -163,7 +165,7 @@ public theorem hasProjectiveDimensionLE (F : ModuleResolution R M)
     (hF : ∀ i, Module.Projective R (F.complex.X i)) {d : ℕ}
     (hd : ∀ i, d < i → IsZero (F.complex.X i)) : HasProjectiveDimensionLE (ModuleCat.of R M) d :=
   have := F.quasiIso
-  ProjectiveResolution.hasProjectiveDimensionLT_of_isZero
+  CategoryTheory.ProjectiveResolution.hasProjectiveDimensionLT_of_isZero
     { complex := F.complex
       projective := fun i => have := hF i; inferInstance
       π := F.π } (d + 1) hd
@@ -179,7 +181,7 @@ public theorem exists_finite_projective_resolution_of_hasProjectiveDimensionLE
       (∀ i, Module.Finite R (G.complex.X i) ∧ Module.Projective R (G.complex.X i)) ∧
         ∀ i, d < i → IsZero (G.complex.X i) := by
   have := F.quasiIso
-  obtain ⟨P, hP, hPd⟩ := ProjectiveResolution.exists_retract_and_isZero
+  obtain ⟨P, hP, hPd⟩ := CategoryTheory.ProjectiveResolution.exists_retract_and_isZero
     { complex := F.complex
       projective := fun i => have := (hF i).2; inferInstance
       π := F.π } d
@@ -192,3 +194,4 @@ public theorem exists_finite_projective_resolution_of_hasProjectiveDimensionLE
     .of_split r.i.hom r.r.hom hr⟩
 
 end ModuleResolution
+end Stacks

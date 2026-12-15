@@ -74,15 +74,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 05Z1](https://stacks.math.columbia.edu/tag/05Z1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The model of the global functions, restricted to an étale chart -/
 
@@ -142,7 +144,7 @@ theorem globalFunctionsChartRestriction_globalFunctionsAffineEquiv_symm
 of an object `W` of the site along a morphism of schemes out of the scheme underlying `W` is
 that morphism of schemes. -/
 theorem yonedaEquiv_schemePointsUnit_comp_schemePointsMap (W : BigFppfOver B S hS)
-    {Z : Scheme.{u}} (f : (BigFppfOver.toScheme B S hS).obj W ⟶ Z) :
+    {Z : AlgebraicGeometry.Scheme.{u}} (f : (BigFppfOver.toScheme B S hS).obj W ⟶ Z) :
     yonedaEquiv (schemePointsUnit B S hS W ≫ schemePointsMap B S hS f) = f := by
   change (BigFppfOver.toScheme B S hS).map (𝟙 W) ≫ f = f
   rw [CategoryTheory.Functor.map_id, Category.id_comp]
@@ -177,7 +179,7 @@ theorem yonedaEquiv_comp_affineSpecComparison (X : AlgebraicSpaces B S hS)
     simp only [Category.assoc]
   rw [hmor, yonedaEquiv_comp_schemePointsMap,
     yonedaEquiv_schemePointsUnit_comp_schemePointsMap, specMapOfGlobalHom,
-    Scheme.toSpecΓ_naturality, happ]
+    AlgebraicGeometry.Scheme.toSpecΓ_naturality, happ]
   rfl
 
 /-! ### An affine algebraic space is the spectrum of its global functions -/
@@ -193,9 +195,9 @@ This is the step of Stacks 07SQ which identifies an affine algebraic space with 
 its ring of global functions. -/
 theorem isIso_of_isAffineSpace_specMapOfGlobalHom (hterminal : IsTerminal S)
     (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : X.obj ≅ yoneda.obj T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : X.obj ≅ yoneda.obj T)
     {p : X.obj ⟶ schemePoints B S hS
-      (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)))}
+      (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)))}
     (hp : ∀ V : SmallEtale B S hS X.obj, yonedaEquiv (V.obj.hom ≫ p) =
       specMapOfGlobalHom _ ((globalFunctionsChartRestriction B S hS X V).comp
         (globalFunctionsAffineEquiv B S hS X T e).symm.toRingHom)) :
@@ -216,9 +218,9 @@ functions**, with the canonical morphism produced rather than assumed: it is the
 `X` given by the regular functions of the representing scheme. -/
 theorem exists_isIso_specMap_of_isAffineSpace (hterminal : IsTerminal S)
     (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : X.obj ≅ yoneda.obj T) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : X.obj ≅ yoneda.obj T) :
     ∃ p : X.obj ⟶ schemePoints B S hS
-        (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))),
+        (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))),
       IsIso p ∧ ∀ V : SmallEtale B S hS X.obj, yonedaEquiv (V.obj.hom ≫ p) =
         specMapOfGlobalHom _ ((globalFunctionsChartRestriction B S hS X V).comp
           (globalFunctionsAffineEquiv B S hS X T e).symm.toRingHom) := by
@@ -238,9 +240,9 @@ functions is a polynomial presentation rather than the regular functions of the 
 scheme. The two differ by the spectrum of a ring isomorphism, which is invertible. -/
 theorem isIso_specMapOfGlobalHom_of_isAffineSpace (hterminal : IsTerminal S)
     (X : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : X.obj ≅ yoneda.obj T)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (e : X.obj ≅ yoneda.obj T)
     (A : Type u) [CommRing A] (eA : A ≃+* globalFunctions B S hS X.obj)
-    {p : X.obj ⟶ schemePoints B S hS (Spec (CommRingCat.of A))}
+    {p : X.obj ⟶ schemePoints B S hS (AlgebraicGeometry.Spec (CommRingCat.of A))}
     (hp : ∀ V : SmallEtale B S hS X.obj, yonedaEquiv (V.obj.hom ≫ p) =
       specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS X V).comp eA.toRingHom)) :
     IsIso p := by
@@ -249,7 +251,7 @@ theorem isIso_specMapOfGlobalHom_of_isAffineSpace (hterminal : IsTerminal S)
   let χ : A ≃+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     eA.trans (globalFunctionsAffineEquiv B S hS X T e)
   have hchart : ∀ V : SmallEtale B S hS X.obj, V.obj.hom ≫ p =
-      V.obj.hom ≫ q ≫ schemePointsMap B S hS (Spec.map (CommRingCat.ofHom χ.toRingHom)) := by
+      V.obj.hom ≫ q ≫ schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ.toRingHom)) := by
     intro V
     refine yonedaEquiv.injective ?_
     have hψ : (globalFunctionsChartRestriction B S hS X V).comp eA.toRingHom
@@ -258,9 +260,9 @@ theorem isIso_specMapOfGlobalHom_of_isAffineSpace (hterminal : IsTerminal S)
       RingHom.ext fun a => congrArg (globalFunctionsChartRestriction B S hS X V)
         ((globalFunctionsAffineEquiv B S hS X T e).symm_apply_apply (eA a)).symm
     rw [hp V, ← Category.assoc, yonedaEquiv_comp_schemePointsMap, hq V, specMapOfGlobalHom,
-      specMapOfGlobalHom, Category.assoc, ← Spec.map_comp, hψ]
+      specMapOfGlobalHom, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hψ]
     rfl
-  have hpq : p = q ≫ schemePointsMap B S hS (Spec.map (CommRingCat.ofHom χ.toRingHom)) :=
+  have hpq : p = q ≫ schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom χ.toRingHom)) :=
     hom_ext_of_charts B S hS X (isSheaf_schemePoints B S hS _) hchart
   have : IsIso (CommRingCat.ofHom χ.toRingHom) := χ.toCommRingCatIso.isIso_hom
   rw [hpq]
@@ -269,3 +271,4 @@ theorem isIso_specMapOfGlobalHom_of_isAffineSpace (hterminal : IsTerminal S)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

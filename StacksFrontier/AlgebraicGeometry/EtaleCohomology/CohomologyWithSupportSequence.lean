@@ -53,13 +53,15 @@ in `AlgebraicGeometry.cohomologyWithSupportSequences`.
 * [Stacks Project, Tag 0A45](https://stacks.math.columbia.edu/tag/0A45)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison with the pointwise kernel is compatible with the two inclusions. -/
 private theorem kernelObjIso_hom_comp {C D : Type*} [Category* C] [Category* D]
@@ -68,7 +70,7 @@ private theorem kernelObjIso_hom_comp {C D : Type*} [Category* C] [Category* D]
   kernelComparison_comp_ι η ((evaluation C D).obj A)
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- Sections with support in the closed subscheme, pushed forward to the ambient small étale
 site: the functor `F ↦ i_*ℋ_Z(F)`. -/
@@ -230,3 +232,4 @@ public theorem supportedSectionsShortComplex_exact (F : SmallEtaleAbelianSheaf B
 end AlgebraicGeometry
 
 end
+end Stacks

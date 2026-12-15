@@ -48,11 +48,13 @@ functors between types in different universes, hence proved with `CategoryTheory
 * [Stacks Project, Tag 0CMR](https://stacks.math.columbia.edu/tag/0CMR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uX vX
 
@@ -88,13 +90,13 @@ same underlying functor is again a 2-fibre product, after composing the filler w
 corresponding `eqToIso`. -/
 private noncomputable def twoCommSq_congr_fst
     {X Y Z : Cat.{v, u}} {g g' : Z ⟶ Y} {f : X ⟶ Y}
-    (e : g.toFunctor = g'.toFunctor) (P : TwoCommSq g' f)
-    (hP : IsTwoFibreProduct P) :
-    IsTwoFibreProduct
+    (e : g.toFunctor = g'.toFunctor) (P : CategoryTheory.Bicategory.TwoCommSq g' f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct
       ({ pt := P.pt, fst := P.fst, snd := P.snd,
          iso := Cat.Hom.isoMk
            (eqToIso (congrArg (fun F => P.fst.toFunctor ⋙ F) e) ≪≫
-             Cat.Hom.toNatIso P.iso) } : TwoCommSq g f) := by
+             Cat.Hom.toNatIso P.iso) } : CategoryTheory.Bicategory.TwoCommSq g f) := by
   have h : g = g' := Cat.Hom.ext e
   subst g'
   simpa using hP
@@ -132,8 +134,8 @@ groupoids over the big fppf category of `S` is limit preserving: the square of S
 the composite is the horizontal pasting of the two given 2-cartesian squares. -/
 @[stacks 0CMU]
 theorem isLimitPreserving_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS)}
     (p : 𝒳 ⟶ 𝒴) (q : 𝒴 ⟶ 𝒵)
     (hp : IsLimitPreserving.{u, v, w, uX, vX} B S hS p)
     (hq : IsLimitPreserving.{u, v, w, uX, vX} B S hS q) :
@@ -149,64 +151,64 @@ theorem isLimitPreserving_comp
   let d := (BigAffineFppf.inclusion B S hS).mapCone c
   let hmapP := isFibredOneMorphism B S hS p
   let hmapQ := isFibredOneMorphism B S hS q
-  have hcompEq : CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q) =
+  have hcompEq : CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q) =
       (hmapP.comp hmapQ).comp_eq := by
     apply Subsingleton.elim
   have hbaseAt (V : BigFppfOver B S hS) :
-      Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) V =
-        Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
-          Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p q) V := by
+      CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) V =
+        CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) V ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) V := by
     rw [hcompEq]
     exact Functor.hext (fun _ => rfl) fun _ _ _ => heq_of_eq (Functor.Fiber.hom_ext rfl)
   have hsource :
       (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up ⋙ AsSmall.down ⋙
-        Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) c.pt.obj ⋙ AsSmall.up) =
+        CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) c.pt.obj ⋙ AsSmall.up) =
         (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up) ⋙
-          (AsSmall.down ⋙ Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p p) c.pt.obj ⋙ AsSmall.up) ⋙
-          (AsSmall.down ⋙ Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p q) c.pt.obj ⋙ AsSmall.up) := by
+          (AsSmall.down ⋙ CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) c.pt.obj ⋙ AsSmall.up) ⋙
+          (AsSmall.down ⋙ CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) c.pt.obj ⋙ AsSmall.up) := by
     rw [hbaseAt]
     simpa only [Functor.assoc] using
       congrArg (fun F => Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up ⋙ F)
         (asSmall_conj_comp
-          (Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p p) c.pt.obj)
-          (Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p q) c.pt.obj)).symm
+          (CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) c.pt.obj)
+          (CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) c.pt.obj)).symm
   let g : Cat.Hom _ _ :=
     (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-      Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
+      CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
       AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
   let f : Cat.Hom _ _ :=
     (Deformation.Artin.colimitComparison 𝒵.val.p E d ⋙
       AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
   let k : Cat.Hom _ _ :=
     (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙
-      Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
+      CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
       AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
   let H := Hp ⋙ Hq
-  let SqQ : TwoCommSq g f :=
+  let SqQ : CategoryTheory.Bicategory.TwoCommSq g f :=
     { pt := colimit (Deformation.Artin.fiberDiagram 𝒴.val.p E)
       fst := (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙
         AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
       snd := Hq.toCatHom
       iso := Cat.Hom.isoMk ηq }
-  have hSqQ : IsTwoFibreProduct SqQ :=
+  have hSqQ : CategoryTheory.Bicategory.IsTwoFibreProduct SqQ :=
     Classical.choice (by simpa [SqQ, g, f, E, d] using hFq)
-  let SqP : TwoCommSq k SqQ.fst :=
+  let SqP : CategoryTheory.Bicategory.TwoCommSq k SqQ.fst :=
     { pt := colimit (Deformation.Artin.fiberDiagram 𝒳.val.p E)
       fst := (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
         AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
       snd := Hp.toCatHom
       iso := Cat.Hom.isoMk ηp }
-  have hSqP : IsTwoFibreProduct SqP :=
+  have hSqP : CategoryTheory.Bicategory.IsTwoFibreProduct SqP :=
     Classical.choice (by simpa [SqP, SqQ, k, E, d] using hFp)
-  let R : TwoCommSq (k ≫ g) f :=
+  let R : CategoryTheory.Bicategory.TwoCommSq (k ≫ g) f :=
     { pt := colimit (Deformation.Artin.fiberDiagram 𝒳.val.p E)
       fst := (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙
         AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}).toCatHom
@@ -214,19 +216,19 @@ theorem isLimitPreserving_comp
       iso := (α_ SqP.fst k g).symm ≪≫ whiskerRightIso SqP.iso g ≪≫
         α_ SqP.snd SqQ.fst g ≪≫ whiskerLeftIso SqP.snd SqQ.iso ≪≫
           (α_ SqP.snd SqQ.snd f).symm }
-  have hR : IsTwoFibreProduct R :=
-    isTwoFibreProduct_pasteFst SqQ hSqQ SqP hSqP
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst SqQ hSqQ SqP hSqP
   have hsourceR :
       (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up ⋙ AsSmall.down ⋙
-        Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) c.pt.obj ⋙ AsSmall.up) =
+        CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) c.pt.obj ⋙ AsSmall.up) =
         (R.fst ≫ (k ≫ g)).toFunctor := by
     simpa [R, SqP, SqQ, k, g, E, d, BigAffineFppf.inclusion,
       Functor.mapCone_pt, Functor.assoc, Category.assoc] using hsource
   let η :
       (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up ⋙ AsSmall.down ⋙
-        Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) c.pt.obj ⋙ AsSmall.up) ≅
+        CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) c.pt.obj ⋙ AsSmall.up) ≅
         H ⋙ Deformation.Artin.colimitComparison 𝒵.val.p E d ⋙ AsSmall.up :=
     eqToIso hsourceR ≪≫ Cat.Hom.toNatIso R.iso
   let T := Tp ≫ Tq
@@ -234,13 +236,13 @@ theorem isLimitPreserving_comp
   · intro i
     have hPQ : isFibredOneMorphism B S hS (p ≫ q) = hmapP.comp hmapQ :=
       Subsingleton.elim _ _
-    have hstageObj (x : 𝒳.val.p.SplitFiber (E.obj i)) :
-        (Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p q) x.base).obj
-            ((Functor.fiberFunctorOfCompEq
-              (CatFiberedInGroupoids.homFunctor_comp_p p) x.base).obj x.obj) =
-          (Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) x.base).obj x.obj := by
+    have hstageObj (x : (CategoryTheory.Functor.SplitFiber 𝒳.val.p (E.obj i))) :
+        (CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) x.base).obj
+            ((CategoryTheory.Functor.fiberFunctorOfCompEq
+              (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) x.base).obj x.obj) =
+          (CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) x.base).obj x.obj := by
       simpa only [Functor.comp_obj] using
         (Functor.congr_obj (hbaseAt x.base) x.obj).symm
     have hsplit :
@@ -255,29 +257,29 @@ theorem isLimitPreserving_comp
         apply heq_of_eq
         apply CategoryTheory.Functor.SplitFiber.toFiberHom_injective
         dsimp only [splitFiberMap]
-        simp only [Functor.comp_map, Functor.SplitFiber.toFiberHom_ofFiberHom]
+        simp only [Functor.comp_map, CategoryTheory.Functor.SplitFiber.toFiberHom_ofFiberHom]
         rw [hPQ]
         cases hbaseX
         cases hbaseY
         change
           (hmapQ.mapPullbackFiberIso
-              ((Functor.fiberFunctorOfCompEq hmapP.comp_eq x.base).obj x.obj) x.hom).hom ≫
-            (Functor.fiberFunctorOfCompEq hmapQ.comp_eq (E.obj i)).map
+              ((CategoryTheory.Functor.fiberFunctorOfCompEq hmapP.comp_eq x.base).obj x.obj) x.hom).hom ≫
+            (CategoryTheory.Functor.fiberFunctorOfCompEq hmapQ.comp_eq (E.obj i)).map
               ((hmapP.mapPullbackFiberIso x.obj x.hom).hom ≫
-                (Functor.fiberFunctorOfCompEq hmapP.comp_eq (E.obj i)).map
-                  (Functor.SplitFiber.toFiberHom α) ≫
+                (CategoryTheory.Functor.fiberFunctorOfCompEq hmapP.comp_eq (E.obj i)).map
+                  (CategoryTheory.Functor.SplitFiber.toFiberHom α) ≫
                 (hmapP.mapPullbackFiberIso y.obj y.hom).inv) ≫
             (hmapQ.mapPullbackFiberIso
-              ((Functor.fiberFunctorOfCompEq hmapP.comp_eq y.base).obj y.obj) y.hom).inv =
+              ((CategoryTheory.Functor.fiberFunctorOfCompEq hmapP.comp_eq y.base).obj y.obj) y.hom).inv =
           ((hmapP.comp hmapQ).mapPullbackFiberIso x.obj x.hom).hom ≫
-            (Functor.fiberFunctorOfCompEq (hmapP.comp hmapQ).comp_eq (E.obj i)).map
-              (Functor.SplitFiber.toFiberHom α) ≫
+            (CategoryTheory.Functor.fiberFunctorOfCompEq (hmapP.comp hmapQ).comp_eq (E.obj i)).map
+              (CategoryTheory.Functor.SplitFiber.toFiberHom α) ≫
             ((hmapP.comp hmapQ).mapPullbackFiberIso y.obj y.hom).inv
         simp only [Functor.map_comp, Category.assoc]
-        rw [Functor.IsFibredOneMorphism.mapPullbackFiberIso_comp hmapP hmapQ x.obj x.hom]
-        rw [Functor.IsFibredOneMorphism.fiberFunctorOfCompEq_comp_map hmapP hmapQ
-          (Functor.SplitFiber.toFiberHom α)]
-        rw [Functor.IsFibredOneMorphism.mapPullbackFiberIso_comp_inv hmapP hmapQ y.obj y.hom]
+        rw [CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_comp hmapP hmapQ x.obj x.hom]
+        rw [CategoryTheory.Functor.IsFibredOneMorphism.fiberFunctorOfCompEq_comp_map hmapP hmapQ
+          (CategoryTheory.Functor.SplitFiber.toFiberHom α)]
+        rw [CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_comp_inv hmapP hmapQ y.obj y.hom]
         simp only [Category.assoc]
     change Tp.app (op i) ≫ Tq.app (op i) = _
     rw [hTp i, hTq i]
@@ -329,9 +331,9 @@ theorem isLimitPreserving_comp
       AsSmall.down_map, Functor.associator_hom_app, Functor.whiskerLeft_app, Category.comp_id,
       Category.id_comp, g, R, SqQ, SqP]
     have hX' : (Deformation.Artin.colimitComparison 𝒳.val.p E d).obj a =
-        Functor.pullbackFiber 𝒳.val.p x.obj (d.π.app i ≫ x.hom) := hX
+        CategoryTheory.Functor.pullbackFiber 𝒳.val.p x.obj (d.π.app i ≫ x.hom) := hX
     have hY' : (Deformation.Artin.colimitComparison 𝒴.val.p E d).obj (Hp.obj a) =
-        Functor.pullbackFiber 𝒴.val.p y.obj (d.π.app i ≫ y.hom) := by
+        CategoryTheory.Functor.pullbackFiber 𝒴.val.p y.obj (d.π.app i ≫ y.hom) := by
       rw [hab]
       exact hY
     let z := (splitFiberMap B S hS q (E.obj i)).obj y
@@ -343,15 +345,15 @@ theorem isLimitPreserving_comp
       rw [hTq i]
       rfl
     have hZ : (Deformation.Artin.colimitComparison 𝒵.val.p E d).obj (Hq.obj (Hp.obj a)) =
-        Functor.pullbackFiber 𝒵.val.p z.obj (d.π.app i ≫ z.hom) := by
+        CategoryTheory.Functor.pullbackFiber 𝒵.val.p z.obj (d.π.app i ≫ z.hom) := by
       rw [hab, hbc]
       exact Functor.congr_obj (Deformation.Artin.colimitComparison_ι 𝒵.val.p E d i)
         (AsSmall.up.{vX, max (u + 1) uX, max v w}.obj z)
     refine HEq.trans ?_ (heq_of_eq
-      (Functor.IsFibredOneMorphism.mapPullbackFiberIso_comp_inv
+      (CategoryTheory.Functor.IsFibredOneMorphism.mapPullbackFiberIso_comp_inv
         hmapP hmapQ x.obj (d.π.app i ≫ x.hom)).symm)
-    let fp := Functor.fiberFunctorOfCompEq hmapP.comp_eq d.pt
-    let fq := Functor.fiberFunctorOfCompEq hmapQ.comp_eq d.pt
+    let fp := CategoryTheory.Functor.fiberFunctorOfCompEq hmapP.comp_eq d.pt
+    let fq := CategoryTheory.Functor.fiberFunctorOfCompEq hmapQ.comp_eq d.pt
     change HEq (fq.map (AsSmall.down.map (ηp.app a).hom) ≫
         AsSmall.down.map (ηq.app (Hp.obj a)).hom)
       (fq.map (hmapP.mapPullbackFiberIso x.obj (d.π.app i ≫ x.hom)).inv ≫
@@ -361,27 +363,28 @@ theorem isLimitPreserving_comp
     · exact functor_map_heq fq (congrArg fp.obj hX') hY' (hηp i x)
     · exact (natIso_app_map_heq ηq AsSmall.down hab).trans (hηq i y)
   · have hbottom :
-        (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) d.pt ⋙
+        (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) d.pt ⋙
           AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}) = k.toFunctor ⋙ g.toFunctor := by
-      change (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) d.pt ⋙
+      change (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (p ≫ q)) d.pt ⋙
           AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}) =
-        (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
+        (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
             AsSmall.up.{vX, uX, max v w vX (u + 1) uX u}) ⋙
-        (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ Functor.fiberFunctorOfCompEq
-          (CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
+        (AsSmall.down.{vX, uX, max v w vX (u + 1) uX u} ⋙ CategoryTheory.Functor.fiberFunctorOfCompEq
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
             AsSmall.up.{vX, uX, max v w vX (u + 1) uX u})
       rw [hbaseAt]
       simpa only [Functor.assoc] using
         (asSmall_conj_comp
-          (Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt)
-          (Functor.fiberFunctorOfCompEq
-            (CatFiberedInGroupoids.homFunctor_comp_p q) d.pt)).symm
+          (CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt)
+          (CategoryTheory.Functor.fiberFunctorOfCompEq
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) d.pt)).symm
     exact ⟨twoCommSq_congr_fst hbottom R hR⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

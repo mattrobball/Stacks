@@ -85,7 +85,7 @@ immersion `W ⟶ X`; that transport is not performed here.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 open scoped TensorProduct
 

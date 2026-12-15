@@ -60,9 +60,9 @@ reading was out of date. -/
 public theorem isIntegralRegularSurface_blowUp_vanishingIdeal_singleton (A : Scheme.{u}) (a : A)
     (ha : IsClosed ({a} : Set A)) (hA : IsIntegralRegularSurface A) :
     IsIntegralRegularSurface
-      (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) :=
+      (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))) :=
   have := hA.isNoetherian
-  have h := isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton A hA.isRegular
+  have h := AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton A hA.isRegular
     hA.topologicalKrullDim_eq a ha
   isIntegralRegularSurface_pointBlowUp hA ha h.1 h.2
 
@@ -77,7 +77,7 @@ public theorem isIntegralRegularSurface_and_isProper_of_pointBlowupChain_uncondi
     obtain ⟨hWsurface, hWproper⟩ := ih
     have hWnoetherian := hWsurface.isNoetherian
     refine ⟨isIntegralRegularSurface_blowUp_vanishingIdeal_singleton _ w hw hWsurface, ?_⟩
-    have hblow : IsProper (blowUpToBase
+    have hblow : IsProper (AlgebraicGeometry.blowUpToBase
       (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds _))) := inferInstance
     exact MorphismProperty.comp_mem _ _ _ hblow hWproper
 
@@ -153,7 +153,7 @@ Three inputs are carried as hypotheses: `descent`, the local splitting of [Stack
 public theorem exists_factorsAsPointBlowups_of_birationalOver_unconditional
     (descent : PointBlowupColengthDescent.{u})
     (h0C5R : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g →
         FactorsAsPointBlowups A Set.univ B g)
     {S X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [X.Over S] [Y.Over S]
     [IsProper (X ↘ S)] [IsProper (Y ↘ S)]
@@ -177,7 +177,7 @@ public theorem exists_factorsAsPointBlowups_of_birationalOver_unconditional
   have hXnoetherian := hX.isNoetherian
   have hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) := by
     have hstalks : IsLocallyNoetherian X ∧ ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
-      ((isRegular_tfae X).out 1 2).mp hX.isRegular
+      ((AlgebraicGeometry.isRegular_tfae X).out 1 2).mp hX.isRegular
     exact hstalks.2
   set pIso := hbirational.partialIso (X ↘ S) (Y ↘ S)
   have hpmOver : pIso.toPartialMap.IsOver (X ↘ S) (Y ↘ S) := by
@@ -192,10 +192,10 @@ public theorem exists_factorsAsPointBlowups_of_birationalOver_unconditional
   obtain ⟨hZsurface, hZproper⟩ :=
     isIntegralRegularSurface_and_isProper_of_pointBlowupChain_unconditional hchain hX
   have hZint := hZsurface.isIntegral
-  have hpbirational : IsBirational p :=
+  have hpbirational : AlgebraicGeometry.IsBirational p :=
     isBirational_of_birationalOver_id p
       (by simpa using birationalOver_comp_of_pointBlowupChain_unconditional (𝟙 X) hchain hX)
-  have hqbirational : IsBirational q :=
+  have hqbirational : AlgebraicGeometry.IsBirational q :=
     isBirational_of_resolves_partialIso pIso p q hpbirational hagree
   have hqproper : IsProper q := by
     have hcomp : IsProper (p ≫ (X ↘ S)) := inferInstance
@@ -228,7 +228,7 @@ The regularity of the blowup of a regular surface at a closed point is discharge
 public theorem birationalOver_iff_exists_factorsAsPointBlowups_unconditional
     (descent : PointBlowupColengthDescent.{u})
     (h0C5R : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g →
         FactorsAsPointBlowups A Set.univ B g)
     {S X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] [X.Over S] [Y.Over S]
     [IsProper (X ↘ S)] [IsProper (Y ↘ S)]

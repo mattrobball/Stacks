@@ -36,17 +36,19 @@ embedding (Stacks 04XL with Stacks 0ABJ, read through an immersion): it is a hom
 * [Stacks Project, Tag 0ABJ](https://stacks.math.columbia.edu/tag/0ABJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Stack.OpenSubstack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Density on the points of an open substack.** Let `𝒲` be an open substack of an algebraic
 stack `𝒳` and `T` a set of points of `𝒳`. The points of `𝒲` whose image lies in `T` are dense in
@@ -101,3 +103,4 @@ theorem dense_preimage_pointSet_moduliSmoothOfGenus_of_two_le (g : ℕ) (hg : 2 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -60,9 +60,10 @@ a ring between `A ⧸ cA` and `B`, together with the injectivity of `H⁰(Z, �
 * [Stacks Project, Tag 0C3S](https://stacks.math.columbia.edu/tag/0C3S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -137,6 +138,7 @@ theorem exists_bound_length_normalizationCokernel {A : Type u} [CommRing A] [IsL
   exact ⟨N, hN.ge⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0AXJ.** Let `(A, 𝔪, κ)` be a local normal Nagata domain of dimension
 two and let `a ∈ A` be nonzero. There is an integer `N` such that for every modification
@@ -162,10 +164,10 @@ theorem exists_bound_length_quotient_baseToZeroSchemeSections {A : Type u} [Comm
     (hsub : ∀ c : A, c ≠ 0 → c ∈ IsLocalRing.maximalIdeal A →
         _root_.IsReduced (A ⧸ Ideal.span {c}) → ∀ N : ℕ,
       Module.length (A ⧸ Ideal.span {c}) (normalizationCokernel (A ⧸ Ideal.span {c})) ≤ N →
-        ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+        ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
           Module.length A (globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f c) ⧸
             LinearMap.range (baseToZeroSchemeSections X f c)) ≤ N) :
-    ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
       Module.length A (globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f a) ⧸
         LinearMap.range (baseToZeroSchemeSections X f a)) ≤ N := by
   by_cases hu : IsUnit a
@@ -189,3 +191,4 @@ theorem exists_bound_length_quotient_baseToZeroSchemeSections {A : Type u} [Comm
 end AlgebraicGeometry
 
 end
+end Stacks

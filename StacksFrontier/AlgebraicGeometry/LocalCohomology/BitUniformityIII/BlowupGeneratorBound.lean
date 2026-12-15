@@ -51,11 +51,11 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
 vanishes above degree `n`; see the module docstring. -/
 @[ega "III 3.2.3" "special case"]
 theorem subsingleton_blowupHmod_of_span {n : ℕ} (x : Fin (n + 1) → A) (hx : ∀ j, x j ∈ I)
-    (hspan : I = Ideal.span (Set.range x)) (F : (blowupScheme I).Modules) [F.IsCoherent]
+    (hspan : I = Ideal.span (Set.range x)) (F : (blowupScheme I).Modules) [(Root.SheafOfModules.IsCoherent F)]
     {i : ℕ} (hi : n < i) : Subsingleton (blowupHmod I i F) := by
   set f := Stacks.Blowup.blowUpSpecToProjSpace I x hx hspan
-  have : ((Scheme.Modules.pushforward f).obj F).IsCoherent :=
-    isCoherent_pushforward_of_isClosedImmersion f F
+  have : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) :=
+    AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion f F
   have : ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F

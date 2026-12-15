@@ -123,7 +123,7 @@ private lemma inv_comp_eq_comp_inv_of_comp_hom_eq {C : Type*} [Category C] {A B 
 
 end General
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   [HasSheafify (JX B (X := X)) AddCommGrpCat.{w}]
   [(homotopyPreimageSectionsPresheaf.{u, w} B f).HasRightDerivedFunctor
     (HomotopyCategory.quasiIso (Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (.up ℤ))]
@@ -134,7 +134,7 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 restriction of sections on the homotopy category is carried to the transformation that
 restriction of evaluation functors induces on derived categories. -/
 private lemma evaluatedDerivedSectionsUnit_naturality
-    {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V) :
+    {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V) :
     evaluatedDerivedSectionsUnit.{u, w} B f V ≫
         Functor.whiskerLeft DerivedCategory.Qh
           (Functor.whiskerLeft (derivedPreimageSectionsPresheaf B f)
@@ -167,7 +167,7 @@ private lemma evaluatedDerivedSectionsUnit_naturality
 that restriction of evaluation functors induces on derived categories: both are compatible with
 the two units, and the derived transformation is the unique such. -/
 private lemma evaluatedDerivedSections_rightDerivedNatTrans
-    {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V)
+    {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V)
     (hV : (evaluatedDerivedSections.{u, w} B f V).IsRightDerivedFunctor
       (evaluatedDerivedSectionsUnit B f V)
       (HomotopyCategory.quasiIso (Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (.up ℤ))) :
@@ -191,7 +191,7 @@ sections: under the identification of evaluation of the hypercohomology presheaf
 of the evaluated derived sections, restriction along `g : U ⟶ V` becomes
 `hypercohomologyRestriction`. -/
 private lemma preimageHypercohomologyPresheafEvaluationIso_naturality
-    {U V : SmallEtale B Y.obj Y.property} (g : U ⟶ V)
+    {U V : AlgebraicGeometry.SmallEtale B Y.obj Y.property} (g : U ⟶ V)
     (hV : (evaluatedDerivedSections.{u, w} B f V).IsRightDerivedFunctor
       (evaluatedDerivedSectionsUnit B f V)
       (HomotopyCategory.quasiIso (Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (.up ℤ)))
@@ -224,7 +224,7 @@ variable [IsGrothendieckAbelian.{w} (Sheaf (JX B (X := X)) AddCommGrpCat.{w})]
 is invertible at every K-injective complex, because the unit of the derived presheaf of sections
 is and evaluation is exact. -/
 private lemma evaluatedDerivedSections_isRightDerivedFunctor_of_grothendieck
-    (V : SmallEtale B Y.obj Y.property) :
+    (V : AlgebraicGeometry.SmallEtale B Y.obj Y.property) :
     (evaluatedDerivedSections.{u, w} B f V).IsRightDerivedFunctor
       (evaluatedDerivedSectionsUnit B f V)
       (HomotopyCategory.quasiIso (Sheaf (JX B (X := X)) AddCommGrpCat.{w}) (.up ℤ)) := by

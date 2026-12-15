@@ -35,16 +35,18 @@ results are the three formulations of the statement of Tag 02IL.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an integral, locally Noetherian scheme, if a point `x` specializing to `y` is itself an
 open point, then the local ring at `y` has Krull dimension less than two. -/
-private theorem local_stalk_dim_lt_two_of_open_singleton {Y : Scheme.{u}}
-    [IsLocallyNoetherian Y] [IsIntegral Y] (x y : Y) (hxy : x ⤳ y) (U : Set Y)
+private theorem local_stalk_dim_lt_two_of_open_singleton {Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y] (x y : Y) (hxy : x ⤳ y) (U : Set Y)
     (hU : U = {x}) (hUopen : IsOpen U) :
     ringKrullDim (Y.presheaf.stalk y) < 2 := by
   let R := Y.presheaf.stalk y
@@ -52,7 +54,7 @@ private theorem local_stalk_dim_lt_two_of_open_singleton {Y : Scheme.{u}}
   let V : Set (PrimeSpectrum R) := f ⁻¹' U
   have hVopen : IsOpen V := hUopen.preimage f.continuous
   have hxrange : x ∈ Set.range f := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact hxy
   obtain ⟨p, hp⟩ := hxrange
   have hpV : p ∈ V := by
@@ -81,9 +83,9 @@ private theorem local_stalk_dim_lt_two_of_open_singleton {Y : Scheme.{u}}
   exact lt_of_not_ge hnot
 
 /-- The range of the inclusion of the reduced induced subscheme on a closed set `Z` is `Z`. -/
-private theorem range_subschemeι_vanishingIdeal {X : Scheme.{u}} (Z : Closeds X) :
-    Set.range (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι = Z := by
-  rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+private theorem range_subschemeι_vanishingIdeal {X : AlgebraicGeometry.Scheme.{u}} (Z : Closeds X) :
+    Set.range (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι = Z := by
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
 
 /-- If `{x}` is not closed, then its closure contains a point other than `x`. -/
 private theorem exists_mem_closure_singleton_ne {X : Type*} [TopologicalSpace X] {x : X}
@@ -93,17 +95,17 @@ private theorem exists_mem_closure_singleton_ne {X : Type*} [TopologicalSpace X]
 
 /-- Every nonempty locally Noetherian scheme has a closed point. -/
 @[stacks 02IL "nonempty scheme"]
-theorem closedPoints_nonempty (X : Scheme.{u}) [IsLocallyNoetherian X] [Nonempty X] :
+theorem closedPoints_nonempty (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] [Nonempty X] :
     (closedPoints X).Nonempty := by
   classical
   obtain ⟨x₀⟩ := ‹Nonempty X›
   let U : X.Opens := (X.affineCover.f (X.affineCover.idx x₀)).opensRange
-  have hUaff : IsAffineOpen U :=
-    isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x₀))
+  have hUaff : AlgebraicGeometry.IsAffineOpen U :=
+    AlgebraicGeometry.isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x₀))
   let : IsNoetherianRing Γ(X, U) :=
-    IsLocallyNoetherian.component_noetherian ⟨U, hUaff⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hUaff⟩
   let : NoetherianSpace {y : X // y ∈ U.carrier} :=
-    noetherianSpace_of_isAffineOpen U hUaff
+    AlgebraicGeometry.noetherianSpace_of_isAffineOpen U hUaff
   let : CompactSpace {y : X // y ∈ U.carrier} :=
     TopologicalSpace.NoetherianSpace.compactSpace _
   have hx₀U : x₀ ∈ U.carrier := by
@@ -151,18 +153,18 @@ theorem closedPoints_nonempty (X : Scheme.{u}) [IsLocallyNoetherian X] [Nonempty
       subst y
       exact ⟨subset_closure (Set.mem_singleton x), hxU⟩
   let C : Closeds X := ⟨closure ({x} : Set X), isClosed_closure⟩
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal C
-  let Y : Scheme := I.subscheme
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C
+  let Y : AlgebraicGeometry.Scheme := I.subscheme
   let i : Y ⟶ X := I.subschemeι
   have hrange : Set.range i = closure ({x} : Set X) := range_subschemeι_vanishingIdeal C
   have hmem_range (y : X) (hxy : x ⤳ y) : y ∈ Set.range i := by
     rw [hrange]
     exact hxy.mem_closure
   obtain ⟨xY, hixY⟩ := hmem_range x specializes_rfl
-  let : IsClosedImmersion i := inferInstance
-  let : IsLocallyNoetherian Y :=
-    LocallyOfFiniteType.isLocallyNoetherian i
-  let : IsReduced Y := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
+  let : AlgebraicGeometry.IsClosedImmersion i := inferInstance
+  let : AlgebraicGeometry.IsLocallyNoetherian Y :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
+  let : AlgebraicGeometry.IsReduced Y := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal C
   have hsupportIrred : IsIrreducible (closure ({x} : Set X)) :=
     isIrreducible_iff_closure.mpr isIrreducible_singleton
   have hpreSupport : i ⁻¹' closure ({x} : Set X) = (Set.univ : Set Y) := by
@@ -172,8 +174,8 @@ theorem closedPoints_nonempty (X : Scheme.{u}) [IsLocallyNoetherian X] [Nonempty
       i.isEmbedding.homeomorphOfSubsetRange (by rw [hrange])
   let : IrreducibleSpace Y := (e.irreducibleSpace_iff).mpr
     ((isIrreducible_iff_irreducibleSpace).mp hsupportIrred)
-  let : IsIntegral Y :=
-    (isIntegral_iff_irreducibleSpace_and_isReduced Y).mpr ⟨inferInstance, inferInstance⟩
+  let : AlgebraicGeometry.IsIntegral Y :=
+    (AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced Y).mpr ⟨inferInstance, inferInstance⟩
   let UY : Set Y := i ⁻¹' U.carrier
   have hUYopen : IsOpen UY := U.is_open'.preimage i.continuous
   have hUY : UY = {xY} := by
@@ -250,22 +252,22 @@ theorem closedPoints_nonempty (X : Scheme.{u}) [IsLocallyNoetherian X] [Nonempty
 /-- Every nonempty closed subset of a locally Noetherian scheme contains a point that is
 closed in the ambient scheme. -/
 @[stacks 02IL "nonempty closed subset", ega "IV 5.1.11"]
-theorem nonempty_inter_closedPoints_of_isClosed (X : Scheme.{u}) [IsLocallyNoetherian X]
+theorem nonempty_inter_closedPoints_of_isClosed (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X]
     {Z : Set X} (hZ : Z.Nonempty) (hZ' : IsClosed Z) :
     (Z ∩ closedPoints X).Nonempty := by
   classical
   let T : Closeds X := ⟨Z, hZ'⟩
-  let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal T
-  let Y : Scheme := I.subscheme
+  let I : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T
+  let Y : AlgebraicGeometry.Scheme := I.subscheme
   let i : Y ⟶ X := I.subschemeι
   have hrange : Set.range i = Z := range_subschemeι_vanishingIdeal T
   have hYnonempty : Nonempty Y := by
     obtain ⟨z, hz⟩ := hZ
     obtain ⟨y, -⟩ : z ∈ Set.range i := by simpa [hrange] using hz
     exact ⟨y⟩
-  let : IsClosedImmersion i := inferInstance
-  let : IsLocallyNoetherian Y :=
-    LocallyOfFiniteType.isLocallyNoetherian i
+  let : AlgebraicGeometry.IsClosedImmersion i := inferInstance
+  let : AlgebraicGeometry.IsLocallyNoetherian Y :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
   obtain ⟨y, hyclosed⟩ := closedPoints_nonempty Y
   refine ⟨i y, ?_, ?_⟩
   · simp [← hrange]
@@ -275,7 +277,7 @@ theorem nonempty_inter_closedPoints_of_isClosed (X : Scheme.{u}) [IsLocallyNoeth
 
 /-- Every point of a locally Noetherian scheme specializes to a closed point. -/
 @[stacks 02IL "closed specialization"]
-theorem exists_specializes_closedPoint (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
+theorem exists_specializes_closedPoint (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     ∃ y ∈ closedPoints X, Specializes x y := by
   obtain ⟨y, ⟨hyclosure, hyclosed⟩⟩ := nonempty_inter_closedPoints_of_isClosed X
     ⟨x, subset_closure (Set.mem_singleton x)⟩ isClosed_closure
@@ -283,3 +285,4 @@ theorem exists_specializes_closedPoint (X : Scheme.{u}) [IsLocallyNoetherian X] 
 
 
 end AlgebraicGeometry
+end Stacks

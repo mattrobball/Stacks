@@ -38,6 +38,7 @@ comparison uses a module universe containing the completed ring.
 
 /-! ### Formal glueing of finitely generated modules along an adic completion -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -46,7 +47,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 /-- Extension of scalars, restricted to finitely generated modules. -/
 public noncomputable def finiteExtensionOfScalars
@@ -146,7 +147,7 @@ section
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace FormalGlueing
 
@@ -419,3 +420,4 @@ end
 
 
 end
+end Stacks

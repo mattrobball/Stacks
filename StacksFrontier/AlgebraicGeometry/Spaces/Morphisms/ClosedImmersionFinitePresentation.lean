@@ -91,15 +91,17 @@ migrated to the unconditional form.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed immersion of algebraic spaces over `S` is quasi-separated.** It is a
 monomorphism, so its relative diagonal is an isomorphism and in particular quasi-compact. -/
@@ -125,17 +127,17 @@ surjective étale chart. -/
 private theorem isLocallyOfFinitePresentation_of_surjectiveEtaleChart (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) {V : BigFppfOver B S hS} {b : yoneda.obj V ⟶ X.obj}
     (hbEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hbSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (h : _root_.AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd b))) :
     IsLocallyOfFinitePresentation B S hS i.hom :=
   (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
+    (@_root_.AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget
     Z.property X.property i.hom).mpr
     ⟨_, V, hi.rep.fst b, b, hi.rep.snd b,
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
@@ -160,12 +162,12 @@ theorem fg_ideal_ker_rep_snd_of_isFinitePresentation (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (h : IsFinitePresentation B S hS i.hom)
     {V : BigFppfOver B S hS} {b : yoneda.obj V ⟶ X.obj}
     (hbEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (A : ((BigFppfOver.toScheme B S hS).obj V).affineOpens) :
     (((BigFppfOver.toScheme B S hS).map (hi.rep.snd b)).ker.ideal A).FG := by
   have ha : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hi.rep.fst b) :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (hi.rep.isPullback b).flip hbEtale
@@ -173,7 +175,7 @@ theorem fg_ideal_ker_rep_snd_of_isFinitePresentation (i : Z ⟶ X)
     ((hi.rep.isPullback b).w).symm
   have hclosed : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd b)) := hi.property_snd b
-  exact (_root_.AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker
+  exact (locallyOfFinitePresentation_iff_fg_ker
     ((BigFppfOver.toScheme B S hS).map (hi.rep.snd b))).1
     (h.1 _ V (hi.rep.fst b) b (hi.rep.snd b) ha hbEtale hcomm) A
 
@@ -200,10 +202,10 @@ conjuncts of finite presentation hold for every closed immersion, by
 theorem isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) {V : BigFppfOver B S hS} {b : yoneda.obj V ⟶ X.obj}
     (hbEtale : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hbSurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     IsFinitePresentation B S hS i.hom ↔
       ∀ A : ((BigFppfOver.toScheme B S hS).obj V).affineOpens,
@@ -213,7 +215,7 @@ theorem isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart (i : Z ⟶ X)
   refine ⟨fun h ↦ fg_ideal_ker_rep_snd_of_isFinitePresentation B S hS i hi h hbEtale, fun h ↦ ?_⟩
   rw [isFinitePresentation_iff_isLocallyOfFinitePresentation B S hS i hi]
   exact isLocallyOfFinitePresentation_of_surjectiveEtaleChart B S hS i hi hbEtale hbSurj
-    ((_root_.AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker _).2 h)
+    ((locallyOfFinitePresentation_iff_fg_ker _).2 h)
 
 /-- **Local finite presentation of a closed immersion is read on the affine étale charts.**
 If the cartesian projection `Z ×_X C ⟶ C` is locally of finite presentation for every étale
@@ -227,7 +229,7 @@ it holds over `b`, and Stacks 03MJ then gives it on every chart. -/
 theorem isLocallyOfFinitePresentation_of_forall_affine_chart (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom)
     (hchartLFP : ∀ C : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj C) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj C) →
         _root_.AlgebraicGeometry.LocallyOfFinitePresentation
           ((BigFppfOver.toScheme B S hS).map (hi.rep.snd C.obj.hom))) :
     IsLocallyOfFinitePresentation B S hS i.hom := by
@@ -245,7 +247,7 @@ theorem isLocallyOfFinitePresentation_of_forall_affine_chart (i : Z ⟶ X)
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd b)) := by
     refine _root_.AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
       (fun A : ((BigFppfOver.toScheme B S hS).obj V).affineOpens => A.val)
-      (iSup_affineOpens_eq_top _) fun A => ?_
+      (AlgebraicGeometry.iSup_affineOpens_eq_top _) fun A => ?_
     obtain ⟨l, hsq⟩ := exists_isPullback_snd_comp B S hS hi.rep b (openSubHom V A.val) _ rfl
     rw [toScheme_map_openSubHom B S hS V A.val] at hsq
     have hLFP : _root_.AlgebraicGeometry.LocallyOfFinitePresentation
@@ -286,12 +288,12 @@ theorem isFinitePresentation_iff_isFiniteTypeOnSite_kernelIdealSheaf (i : Z ⟶ 
   refine ⟨isFiniteTypeOnSite_kernelIdealSheaf_of_isFinitePresentation B S hS i hi, fun hft => ?_⟩
   refine (isFinitePresentation_iff_isLocallyOfFinitePresentation B S hS i hi).2 ?_
   refine isLocallyOfFinitePresentation_of_forall_affine_chart B S hS i hi fun C hCaff => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj.left) := hCaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj.left) := hCaff
   have hclosed : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hi.rep.snd C.obj.hom)) := hi.property_snd C.obj.hom
-  refine (_root_.AlgebraicGeometry.locallyOfFinitePresentation_iff_fg_ker _).2 ?_
-  refine _root_.AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_of_fg_ideal_top _ ?_
-  rw [Scheme.Hom.ker_apply]
+  refine (locallyOfFinitePresentation_iff_fg_ker _).2 ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_of_fg_ideal_top _ ?_
+  rw [AlgebraicGeometry.Scheme.Hom.ker_apply]
   exact (isFiniteTypeOnSite_kernelIdealSheaf_iff_forall_affine_fg_ker B S hS i
     (isQuasiCompact_of_isClosedImmersion' B S hS hi) hi.rep).1 hft C hCaff
 
@@ -316,10 +318,10 @@ theorem isFinitePresentation_iff_isFiniteTypeOnSite_kernelIdealSheaf_of_chart (i
     (hi : IsClosedImmersion B S hS i.hom)
     (hchart : ∀ (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ X.obj),
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       (SheafOfModules.IsFiniteTypeOnSite (kernelIdealSheaf B S hS i).toSheafOfModules ↔
         ∀ A : ((BigFppfOver.toScheme B S hS).obj V).affineOpens,
@@ -333,3 +335,4 @@ theorem isFinitePresentation_iff_isFiniteTypeOnSite_kernelIdealSheaf_of_chart (i
 end AlgebraicGeometry.Space
 
 end
+end Stacks

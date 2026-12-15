@@ -55,14 +55,16 @@ budget, while the abstract statements are cheap and the instantiation is a singl
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -72,7 +74,7 @@ section Free
 
 /-- **The transition functor carries the free finite locally free module of rank `n` to the free
 one**, on the categories of finite locally free modules over the Frobenius colimits. -/
-noncomputable def frobeniusColimitFreeVectorBundlePullbackIso {X Y : Scheme.{u}} (f : Y ⟶ X)
+noncomputable def frobeniusColimitFreeVectorBundlePullbackIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hY : IsInCharacteristic Y p) (hX : IsInCharacteristic X p) (n : ℕ) :
     (frobeniusColimitVectorBundlesPullback p f hY hX).obj
         (frobeniusColimitFreeVectorBundle p hX n) ≅
@@ -81,7 +83,7 @@ noncomputable def frobeniusColimitFreeVectorBundlePullbackIso {X Y : Scheme.{u}}
     (_root_.SheafOfModules.pullbackObjFreeIso (frobeniusColimitStructureSheafHom p f hY hX) _)
 
 /-- The free identifications are compatible with the triangle comparison. -/
-theorem frobeniusColimitFreeVectorBundlePullbackIso_triangle {X Y Z : Scheme.{u}} (f : Z ⟶ Y)
+theorem frobeniusColimitFreeVectorBundlePullbackIso_triangle {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y)
     (g : Y ⟶ X) (fg : Z ⟶ X) (hZ : IsInCharacteristic Z p) (hY : IsInCharacteristic Y p)
     (hX : IsInCharacteristic X p) (w : f ≫ g = fg) (n : ℕ) :
     (frobeniusColimitVectorBundlesPullbackTriangleIso p f g fg hZ hY hX w).hom.app
@@ -122,7 +124,7 @@ private theorem inv_app_comp_map_inv_app_of_pentagon {C D₁ D₂ D₃ : Type*} 
 omit [Fact p.Prime] in
 /-- **Restricting twice is restricting once**, for an abstract system of restriction functors
 satisfying the pentagon. -/
-theorem _root_.CategoryTheory.resHom_trans (L₁ : C ⥤ D₁) (L₂ : C ⥤ D₂) (L₃ : C ⥤ D₃)
+theorem _root_.Stacks.CategoryTheory.resHom_trans (L₁ : C ⥤ D₁) (L₂ : C ⥤ D₂) (L₃ : C ⥤ D₃)
     (N₁₂ : D₁ ⥤ D₂) (N₂₃ : D₂ ⥤ D₃) (N₁₃ : D₁ ⥤ D₃) (R₂ : L₁ ⋙ N₁₂ ≅ L₂) (R₃ : L₂ ⋙ N₂₃ ≅ L₃)
     (R₃' : L₁ ⋙ N₁₃ ≅ L₃) (NC : N₁₂ ⋙ N₂₃ ≅ N₁₃)
     (pent : ∀ S, N₂₃.map (R₂.hom.app S) ≫ R₃.hom.app S = NC.hom.app (L₁.obj S) ≫ R₃'.hom.app S)
@@ -141,7 +143,7 @@ omit [Fact p.Prime] in
 /-- **Moving a local solution twice is moving it once**, in an abstract system of restriction
 functors on the targets (`L`, `N`, the comparisons `C` and the pentagon) and on the sources (`P`,
 the triangle comparison and the comparisons `NI` of the comparison functors `G`). -/
-theorem _root_.CategoryTheory.locSol_trans {D𝒳 DV DW DW' CV CW CW' : Type*} [Category D𝒳]
+theorem _root_.Stacks.CategoryTheory.locSol_trans {D𝒳 DV DW DW' CV CW CW' : Type*} [Category D𝒳]
     [Category DV] [Category DW] [Category DW'] [Category CV] [Category CW] [Category CW']
     (LV : D𝒳 ⥤ DV) (LW : D𝒳 ⥤ DW) (LW' : D𝒳 ⥤ DW')
     (NVW : DV ⥤ DW) (NWW' : DW ⥤ DW') (NVW' : DV ⥤ DW') (Ch : LV ⋙ NVW ≅ LW)
@@ -188,7 +190,7 @@ theorem _root_.CategoryTheory.locSol_trans {D𝒳 DV DW DW' CV CW CW' : Type*} [
 omit [Fact p.Prime] in
 /-- **The comparison of two local solutions restricts to the comparison of the restricted
 solutions**, abstractly. -/
-theorem _root_.CategoryTheory.resSol {C₀ C₁ D₀ D₁ : Type*} [Category C₀] [Category C₁]
+theorem _root_.Stacks.CategoryTheory.resSol {C₀ C₁ D₀ D₁ : Type*} [Category C₀] [Category C₁]
     [Category D₀] [Category D₁] (N : D₀ ⥤ D₁) (G₀ : C₀ ⥤ D₀) (G₁ : C₁ ⥤ D₁) (P : C₀ ⥤ C₁)
     (NI : P ⋙ G₁ ≅ G₀ ⋙ N) {F₁ F₂ : C₀} {F₁' F₂' : C₁} (FI₁ : P.obj F₁ ≅ F₁')
     (FI₂ : P.obj F₂ ≅ F₂') {L : D₀} {L' : D₁} (Cm : N.obj L ≅ L') (ρ₁ : L ≅ G₀.obj F₁)
@@ -208,7 +210,7 @@ omit [Fact p.Prime] in
 /-- **Restricting a glued local isomorphism**, abstractly: the restriction to `W ≤ V` of the
 isomorphism `L_V (G M) ≅ G_V (M|_V) ≅ G_V F ≅ L_V T` built from a chart `M|_V ≅ F` and a local
 solution is the restricted chart followed by the moved local solution. -/
-theorem _root_.CategoryTheory.resLam {D𝒳 DV DW CX CV CW : Type*} [Category D𝒳] [Category DV]
+theorem _root_.Stacks.CategoryTheory.resLam {D𝒳 DV DW CX CV CW : Type*} [Category D𝒳] [Category DV]
     [Category DW] [Category CX] [Category CV] [Category CW]
     (LV : D𝒳 ⥤ DV) (LW : D𝒳 ⥤ DW) (N : DV ⥤ DW) (Ch : LV ⋙ N ≅ LW) (GX : CX ⥤ D𝒳)
     (GV : CV ⥤ DV) (GW : CW ⥤ DW) (PV : CX ⥤ CV) (PW : CX ⥤ CW) (Pvw : CV ⥤ CW)
@@ -243,7 +245,7 @@ end Abstract
 
 section Res
 
-variable {X X' Z E : Scheme.{u}}
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
@@ -300,7 +302,7 @@ end Res
 
 section Local
 
-variable {X X' Z E : Scheme.{u}}
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}}
   (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z)
@@ -315,7 +317,7 @@ local notation "C[" h "]" => frobeniusColimitLocRestrictComp p b z q e hX' hZ hE
 local notation "F[" U ", " n "]" =>
   frobeniusColimitFreeVectorBundle p (isInCharacteristic_toScheme hX U) n
 local notation "FI[" h ", " n "]" => frobeniusColimitFreeVectorBundlePullbackIso p
-  (Scheme.homOfLE _ h) (isInCharacteristic_toScheme hX _) (isInCharacteristic_toScheme hX _) n
+  (AlgebraicGeometry.Scheme.homOfLE _ h) (isInCharacteristic_toScheme hX _) (isInCharacteristic_toScheme hX _) n
 
 /-- **A local free solution over `V`, moved to an open `W ≤ V`.** -/
 noncomputable def frobeniusColimitLocalSolution {V : X.Opens} (n : ℕ)
@@ -338,7 +340,7 @@ theorem frobeniusColimitLocalSolution_trans {V : X.Opens} (n : ℕ)
     (frobeniusColimitFreeVectorBundlePullbackIso_triangle p (X.homOfLE h')
       (X.homOfLE h) (X.homOfLE (h'.trans h)) (isInCharacteristic_toScheme hX W')
       (isInCharacteristic_toScheme hX W) (isInCharacteristic_toScheme hX V)
-      (Scheme.homOfLE_homOfLE X h' h) n) β
+      (AlgebraicGeometry.Scheme.homOfLE_homOfLE X h' h) n) β
 
 /-- The comparison of the comparison functors with restriction from `U` to `U' ≤ U`, as a natural
 isomorphism. -/
@@ -381,7 +383,7 @@ end Local
 
 section Charts
 
-variable {X : Scheme.{u}} (hX : IsInCharacteristic X p)
+variable {X : AlgebraicGeometry.Scheme.{u}} (hX : IsInCharacteristic X p)
 
 /-- The restriction of a chart `(V.ι)^* N ≅ free` to an open `W ≤ V`. -/
 noncomputable def frobeniusColimitResChart {V W : X.Opens} (h : W ≤ V) {n : ℕ}
@@ -392,7 +394,7 @@ noncomputable def frobeniusColimitResChart {V W : X.Opens} (h : W ≤ V) {n : �
       frobeniusColimitFreeVectorBundle p (isInCharacteristic_toScheme hX W) n :=
   ((frobeniusColimitVectorBundlesPullbackTriangleIso p (X.homOfLE h) V.ι W.ι
       (isInCharacteristic_toScheme hX W) (isInCharacteristic_toScheme hX V) hX
-      (Scheme.homOfLE_ι X h)).app N).symm ≪≫
+      (AlgebraicGeometry.Scheme.homOfLE_ι X h)).app N).symm ≪≫
     (frobeniusColimitVectorBundlesPullback p (X.homOfLE h) (isInCharacteristic_toScheme hX W)
       (isInCharacteristic_toScheme hX V)).mapIso c ≪≫
     frobeniusColimitFreeVectorBundlePullbackIso p (X.homOfLE h) (isInCharacteristic_toScheme hX W)
@@ -415,3 +417,4 @@ end Charts
 end AlgebraicGeometry
 
 end
+end Stacks

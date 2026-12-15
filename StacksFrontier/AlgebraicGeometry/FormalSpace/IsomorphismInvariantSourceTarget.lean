@@ -25,9 +25,11 @@ from it, taking the identity on the other end.
 * [Stacks Project, Tag 0CBA](https://stacks.math.columbia.edu/tag/0CBA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -58,3 +60,4 @@ theorem propertyIsInvariantUnderSourceIso_of_isomorphismInvariant
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

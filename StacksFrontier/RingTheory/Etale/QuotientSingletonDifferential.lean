@@ -32,6 +32,7 @@ by a monic separable polynomial in a separating coordinate `t`, along which the 
 
 public section
 
+namespace Stacks
 open TensorProduct
 
 /-- **A cyclic projective module with nonzero fibres is free on its generator**: if `v` generates
@@ -59,6 +60,7 @@ theorem LinearMap.injective_toSpanSingleton_of_projective {T N : Type*} [CommRin
   exact hunit.mul_right_cancel h1
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {R P : Type*} [CommRing R] [CommRing P] [Algebra R P]
 
@@ -66,11 +68,11 @@ variable {R P : Type*} [CommRing R] [CommRing P] [Algebra R P]
 formally smooth and of finite presentation over `R` and `f ∈ P`, if `1 ⊗ df` generates
 `P ⧸ (f) ⊗[P] Ω[P⁄R]` and `κ(q) ⊗[P] Ω[P⁄R] ≠ 0` at every prime `q ∋ f`, then `P ⧸ (f)` is étale
 over `R`. -/
-theorem etale_quotient_span_singleton_of_span_D [FormallySmooth R P] [FinitePresentation R P]
+theorem etale_quotient_span_singleton_of_span_D [Algebra.FormallySmooth R P] [Algebra.FinitePresentation R P]
     (f : P) (hspan : Submodule.span (P ⧸ Ideal.span {f})
       {(1 : P ⧸ Ideal.span {f}) ⊗ₜ[P] KaehlerDifferential.D R P f} = ⊤)
     (hne : ∀ (q : Ideal P) [q.IsPrime], f ∈ q → Nontrivial (q.ResidueField ⊗[P] Ω[P⁄R])) :
-    Etale R (P ⧸ Ideal.span {f}) := by
+    Algebra.Etale R (P ⧸ Ideal.span {f}) := by
   set T := P ⧸ Ideal.span {f}
   set I := RingHom.ker (algebraMap P T)
   have hsurj : Function.Surjective (algebraMap P T) := Ideal.Quotient.mk_surjective
@@ -168,11 +170,12 @@ theorem etale_quotient_span_singleton_of_span_D [FormallySmooth R P] [FinitePres
     obtain ⟨x, rfl⟩ := hφsurj z
     exact (KaehlerDifferential.exact_kerCotangentToTensor_mapBaseChange R P T hsurj)
       |>.apply_apply_eq_zero x
-  have : FormallyUnramified R T := ⟨hΩ⟩
-  have : FormallySmooth R T :=
-    ⟨Module.Projective.of_free, (FormallySmooth.kerCotangentToTensor_injective_iff hsurj).1 hφinj⟩
-  have : FormallyEtale R T := FormallyEtale.of_formallyUnramified_and_formallySmooth
-  have : FinitePresentation R T := FinitePresentation.quotient ⟨{f}, by simp⟩
+  have : Algebra.FormallyUnramified R T := ⟨hΩ⟩
+  have : Algebra.FormallySmooth R T :=
+    ⟨Module.Projective.of_free, (Algebra.FormallySmooth.kerCotangentToTensor_injective_iff hsurj).1 hφinj⟩
+  have : Algebra.FormallyEtale R T := Algebra.FormallyEtale.of_formallyUnramified_and_formallySmooth
+  have : Algebra.FinitePresentation R T := Algebra.FinitePresentation.quotient ⟨{f}, by simp⟩
   exact ⟨inferInstance, inferInstance⟩
 
 end Algebra
+end Stacks

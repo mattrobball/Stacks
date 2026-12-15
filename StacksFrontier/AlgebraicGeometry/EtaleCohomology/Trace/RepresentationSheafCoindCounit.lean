@@ -185,13 +185,13 @@ namespace AlgebraicGeometry
 
 open Stacks.GroupCohomology Stacks.EtaleCohomology
 
-attribute [local instance] compactSpace_etaleFundamentalGroup
+attribute [local instance] Stacks.AlgebraicGeometry.compactSpace_etaleFundamentalGroup
 
-variable (B : BigEtaleSite.{u}) {X V : B.Scheme} (φ : V ⟶ X) [ConnectedSpace X.obj]
-  [ConnectedSpace V.obj] (Λ : Type) [Ring Λ] [Finite Λ] (v : GeometricPoint V.obj)
-  (H : OpenSubgroup (EtaleFundamentalGroup X.obj (v.map φ.hom)))
-  (hφ : ∀ g, etaleFundamentalGroupMap φ.hom v g ∈ H)
-  (hH : ∀ h ∈ H, ∃ g, etaleFundamentalGroupMap φ.hom v g = h) [IsFinite φ.hom] [Etale φ.hom]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X V : B.Scheme} (φ : V ⟶ X) [ConnectedSpace X.obj]
+  [ConnectedSpace V.obj] (Λ : Type) [Ring Λ] [Finite Λ] (v : Stacks.AlgebraicGeometry.GeometricPoint V.obj)
+  (H : OpenSubgroup (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (v.map φ.hom)))
+  (hφ : ∀ g, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v g ∈ H)
+  (hH : ∀ h ∈ H, ∃ g, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap φ.hom v g = h) [IsFinite φ.hom] [Etale φ.hom]
 
 /-- **Every map out of `ℱ_{Coind_H M}` factors through the trace.** For `φ : V ⟶ X` finite
 étale and `H` the image of `π₁(V, v)`, a map `f : ℱ_{Coind_H M} ⟶ N` is the composite of
@@ -199,37 +199,37 @@ variable (B : BigEtaleSite.{u}) {X V : B.Scheme} (φ : V ⟶ X) [ConnectedSpace 
 `φ_* β` of the map `β : φ^* ℱ_M ⟶ φ^* N` adjoint to `f`, and the counit `φ_* φ^* N ⟶ N` of
 `φ_* ⊣ φ^*` (`Stacks.EtaleCohomology.etaleModuleDirectImageInverseImageAdj`), which is the trace.
 This is formal and does not identify `β`; see the module docstring. -/
-theorem representationSheafCoind_map_eq_comp_counit
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj (v.map φ.hom)))
+theorem _root_.Stacks.AlgebraicGeometry.representationSheafCoind_map_eq_comp_counit
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (v.map φ.hom)))
     {N : EtaleModules.{u, 0} Λ X.obj}
-    (f : (representationSheaf B X (v.map φ.hom) Λ).obj
+    (f : (Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ).obj
       ((finiteTypeContinuousModuleCoind Λ H).obj M) ⟶ N) :
-    f = (representationSheafCoindIso B φ Λ v H hφ hH).hom.app M ≫
+    f = (Stacks.AlgebraicGeometry.representationSheafCoindIso B φ Λ v H hφ hH).hom.app M ≫
       (etaleModuleDirectImage.{u, 0} Λ φ.hom).map
         ((etaleModuleDirectImageInverseImageAdj.{u, 0} Λ φ.hom).homEquiv _ _
-          ((representationSheafCoindIso B φ Λ v H hφ hH).inv.app M ≫ f)) ≫
+          ((Stacks.AlgebraicGeometry.representationSheafCoindIso B φ Λ v H hφ hH).inv.app M ≫ f)) ≫
       (etaleModuleDirectImageInverseImageAdj.{u, 0} Λ φ.hom).counit.app N := by
   have h := ((etaleModuleDirectImageInverseImageAdj.{u, 0} Λ φ.hom).homEquiv_counit
     (g := (etaleModuleDirectImageInverseImageAdj.{u, 0} Λ φ.hom).homEquiv _ _
-      ((representationSheafCoindIso B φ Λ v H hφ hH).inv.app M ≫ f))).symm
+      ((Stacks.AlgebraicGeometry.representationSheafCoindIso B φ Λ v H hφ hH).inv.app M ≫ f))).symm
   rw [Equiv.symm_apply_apply] at h
   rw [h, Iso.hom_inv_id_app_assoc]
 
 /-- **`ℱ` of the sum map factors through the trace**: `ℱ_Σ : ℱ_{Coind_H M} ⟶ ℱ_M` is
 `ℱ_{Coind_H M} ≅ φ_* φ^* ℱ_M ⟶ φ_* φ^* ℱ_M ⟶ ℱ_M`, the last map being the counit of `φ_* ⊣ φ^*`.
 So the image of `ℱ_Σ` under any functor lies in the image of the trace. -/
-theorem representationSheaf_map_coindSum_eq_comp_counit
+theorem _root_.Stacks.AlgebraicGeometry.representationSheaf_map_coindSum_eq_comp_counit
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-        (EtaleFundamentalGroup X.obj (v.map φ.hom))) :
-    (representationSheaf B X (v.map φ.hom) Λ).map (finiteTypeContinuousModuleCoindSum Λ H M) =
-      (representationSheafCoindIso B φ Λ v H hφ hH).hom.app M ≫
+        (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj (v.map φ.hom))) :
+    (Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ).map (finiteTypeContinuousModuleCoindSum Λ H M) =
+      (Stacks.AlgebraicGeometry.representationSheafCoindIso B φ Λ v H hφ hH).hom.app M ≫
         (etaleModuleDirectImage.{u, 0} Λ φ.hom).map
           ((etaleModuleDirectImageInverseImageAdj.{u, 0} Λ φ.hom).homEquiv _ _
-            ((representationSheafCoindIso B φ Λ v H hφ hH).inv.app M ≫
-              (representationSheaf B X (v.map φ.hom) Λ).map
+            ((Stacks.AlgebraicGeometry.representationSheafCoindIso B φ Λ v H hφ hH).inv.app M ≫
+              (Stacks.AlgebraicGeometry.representationSheaf B X (v.map φ.hom) Λ).map
                 (finiteTypeContinuousModuleCoindSum Λ H M))) ≫
         (etaleModuleDirectImageInverseImageAdj.{u, 0} Λ φ.hom).counit.app _ :=
-  representationSheafCoind_map_eq_comp_counit B φ Λ v H hφ hH M _
+  Stacks.AlgebraicGeometry.representationSheafCoind_map_eq_comp_counit B φ Λ v H hφ hH M _
 
 end AlgebraicGeometry
 

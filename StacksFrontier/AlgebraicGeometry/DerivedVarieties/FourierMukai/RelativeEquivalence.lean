@@ -86,20 +86,22 @@ carries only on the hypotheses `AlgebraicGeometry.DerivedBaseChangeIsIsoOnQuasic
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The priority selects the standard model of the derived categories, the one the convolution
 -- kernel of [Stacks, Tag 0FYS] and the diagonal kernel of [Stacks, Tag 0FYV] are read at, over
 -- the locally small model arriving with the imports.
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **[Stacks, Tag 0G0I]**: `K` is *the Fourier-Mukai kernel of a relative equivalence from `X`
 to `Y` over `S`*.
@@ -146,3 +148,4 @@ theorem exists_isRelativeEquivalenceKernel_inverse
 end AlgebraicGeometry
 
 end
+end Stacks

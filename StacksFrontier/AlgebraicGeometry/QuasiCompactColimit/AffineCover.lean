@@ -92,7 +92,7 @@ variable {K : Type u'} [Category.{v'} K] {F : K ⥤ AlgebraSheaf X}
 
 /-- **A cocone of algebra sheaves over a connected diagram is colimiting as soon as its cocones
 of sections over the affine opens are colimiting.** -/
-theorem nonempty_isColimit_of_affineOpens [IsConnected K] (c : Cocone F)
+theorem nonempty_isColimit_of_affineOpens [CategoryTheory.IsConnected K] (c : Cocone F)
     (h : ∀ U : X.Opens, IsAffineOpen U →
       Nonempty (IsColimit ((algebraSectionsFunctor U).mapCocone c))) :
     Nonempty (IsColimit c) := by

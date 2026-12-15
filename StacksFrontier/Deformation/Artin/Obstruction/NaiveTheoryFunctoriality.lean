@@ -91,7 +91,8 @@ infinitesimal automorphisms, the Eckmann–Hilton half of Stacks 06I6 — and bi
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open CochainComplex.DerivedExtensionScalars
 
 universe u v w
@@ -154,8 +155,8 @@ theorem homologyMap_bijective_of_extIntoFieldRestriction_bijective {A B k : Type
   rw [hfac]
   exact (Equiv.bijective _).comp (hExt.comp (Equiv.bijective _))
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- **Stacks 07YT.** Let `𝒳` be fibred in groupoids over the big fppf site of `S`, satisfying
 (RS*) and endowed with a naive obstruction theory. Let `A ⟶ B` be a ring map in the site, let
@@ -173,7 +174,7 @@ and (iii) of Stacks 07YP these give bijectivity on `Ext^0` and on `Ext^{-1}`, an
 of Stacks 07YK turns that into the conclusion in degrees `0` and `1`. -/
 @[stacks 07YT]
 theorem NaiveObstructionTheory.functoriality_homology_bijective
-    {hp : p.IsFiberedInGroupoids} {hRS : SatisfiesRSStar B S hS p hp} {c : AffineChart S}
+    {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)} {hRS : SatisfiesRSStar B S hS p hp} {c : AffineChart S}
     (N : NaiveObstructionTheory B S hS p hp hRS c) (P Q : ChartedObject B S hS p c)
     (hom : AffineObject.Hom P.obj Q.obj) [Algebra P.ring Q.ring]
     [IsScalarTower c.ring P.ring Q.ring] (halg : algebraMap P.ring Q.ring = hom.alg.ringMap)
@@ -195,3 +196,4 @@ theorem NaiveObstructionTheory.functoriality_homology_bijective
       ((P.infAut hp hRS).autEquiv _) ((Q.infAut hp hRS).autEquiv _) σ hσ)
 
 end Deformation.Artin
+end Stacks

@@ -69,19 +69,21 @@ charts appears: it is the content of the locality of `P`, which the consumer pro
 * [Stacks Project, Tag 07AN](https://stacks.math.columbia.edu/tag/07AN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A subfunctor of a representable presheaf whose inclusion is representable by morphisms with `Q`
 is a `Q`-subspace. -/
-private theorem isSubspaceWith_of_presheaf_ι {Q : MorphismProperty Scheme.{u}}
+private theorem isSubspaceWith_of_presheaf_ι {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {U : BigFppfOver B S hS} {Z : Subfunctor (yoneda.obj U)}
     (h : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf Z.ι) :
     Space.IsSubspaceWith B S hS Q Z :=
@@ -125,7 +127,7 @@ theorem mem_pointSubfunctor_iff {W : BigFppfOver B S hS}
 scheme-valued point `z` with values in `W` has image `pointSubfunctor` in `yoneda W`. -/
 theorem range_relocalizeToYoneda_fullSubcategoryBaseChangeSubfunctor {W : BigFppfOver B S hS}
     (z : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj) :
-    Subfunctor.range (OverShriek.relocalizeToYoneda W.hom
+    Subfunctor.range (CategoryTheory.OverShriek.relocalizeToYoneda W.hom
       (fullSubcategoryBaseChangeSubfunctor 𝒳 hP z).toFunctor) = pointSubfunctor hP z := by
   ext T t
   constructor
@@ -139,7 +141,7 @@ scheme-valued point is a monomorphism into `yoneda W`: a section is determined b
 `W` it carries, the sections of the base change over an object forming a subsingleton. -/
 theorem mono_relocalizeToYoneda_fullSubcategoryBaseChangeSubfunctor {W : BigFppfOver B S hS}
     (z : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj) :
-    Mono (OverShriek.relocalizeToYoneda W.hom
+    Mono (CategoryTheory.OverShriek.relocalizeToYoneda W.hom
       (fullSubcategoryBaseChangeSubfunctor 𝒳 hP z).toFunctor) := by
   rw [NatTrans.mono_iff_mono_app]
   intro T
@@ -155,25 +157,25 @@ its reading on the site of `S` is.** The lower-shriek extension to `S` of the su
 `yoneda W` on the site of `W` representing the base change is identified with `pointSubfunctor`
 by its structural morphism to `yoneda W`, a monomorphism with that image; and the lower-shriek
 extension preserves and reflects representability by morphisms with `Q`. -/
-theorem isSubspaceWith_pointSubfunctor_iff {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+theorem isSubspaceWith_pointSubfunctor_iff {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     {W : BigFppfOver B S hS}
     (z : BigFppfOver B W.left.obj W.left.property ⥤ 𝒳.val.val.obj) :
     Space.IsSubspaceWith B S hS Q (pointSubfunctor hP z) ↔
       Space.IsSubspaceWith B W.left.obj W.left.property Q
         (fullSubcategoryBaseChangeSubfunctor 𝒳 hP z) := by
   set Z := fullSubcategoryBaseChangeSubfunctor 𝒳 hP z
-  set r := OverShriek.relocalizeToYoneda W.hom Z.toFunctor
+  set r := CategoryTheory.OverShriek.relocalizeToYoneda W.hom Z.toFunctor
   have _ : Mono r := mono_relocalizeToYoneda_fullSubcategoryBaseChangeSubfunctor hP z
   have hrι : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r ↔
       (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pointSubfunctor hP z).ι := by
     rw [← range_relocalizeToYoneda_fullSubcategoryBaseChangeSubfunctor hP z,
       ← Space.inv_toRange_comp r]
     exact (MorphismProperty.cancel_left_of_respectsIso _ _ _).symm
-  have _ : IsIso (OverShriek.relocalizeToYoneda W.hom
+  have _ : IsIso (CategoryTheory.OverShriek.relocalizeToYoneda W.hom
       (yoneda.obj (Over.mk (𝟙 W.left)) : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type u)) :=
     isIso_relocalizeToYoneda_yonedaId B W.left.obj S W.left.property hS W.hom
-  have hΛ : (OverShriek.relocalizePresheafFunctor W.hom).map Z.ι ≫
-      OverShriek.relocalizeToYoneda W.hom
+  have hΛ : (CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).map Z.ι ≫
+      CategoryTheory.OverShriek.relocalizeToYoneda W.hom
         (yoneda.obj (Over.mk (𝟙 W.left)) : (BigFppfOver B W.left.obj W.left.property)ᵒᵖ ⥤ Type
             u) = r :=
     relocalizeToYoneda_naturality B W.left.obj S W.left.property hS W.hom Z.ι
@@ -186,8 +188,8 @@ theorem isSubspaceWith_pointSubfunctor_iff {Q : MorphismProperty Scheme.{u}} [Q.
     exact isSubspaceWith_of_presheaf_ι h₂
   · intro h
     have h₁ : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-        ((OverShriek.relocalizePresheafFunctor W.hom).map Z.ι) :=
-      OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) h.2
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor W.hom).map Z.ι) :=
+      CategoryTheory.OverShriek.presheaf_map_relocalize _ (fun _ hk => hk) h.2
     have h₂ : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r := by
       rw [← hΛ]
       exact (MorphismProperty.cancel_right_of_respectsIso _ _ _).mpr h₁
@@ -214,11 +216,11 @@ variable {𝒞 𝒮 : Type*} [Category 𝒞] [Category 𝒮] {p : 𝒮 ⥤ 𝒞}
 factorizations of base morphisms.** Let `φ : a ⟶ y` lie over `f` and `ψ : b ⟶ y` lie over `f'`,
 and let `g` be a morphism of the base with `g ≫ f' = f`. If `P b` then `P a`: `ψ` is strongly
 cartesian, so `φ` factors through it over `g`. -/
-theorem prop_of_isHomLift_of_comp_eq (hp : p.IsFiberedInGroupoids) {P : ObjectProperty 𝒮}
+theorem prop_of_isHomLift_of_comp_eq (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {P : ObjectProperty 𝒮}
     (hP : ∀ {a b : 𝒮}, (a ⟶ b) → P b → P a) {R R' U : 𝒞} {f : R ⟶ U} {f' : R' ⟶ U}
     (g : R ⟶ R') (hg : g ≫ f' = f) {a b y : 𝒮} (φ : a ⟶ y) (ψ : b ⟶ y) [p.IsHomLift f φ]
     [p.IsHomLift f' ψ] (hb : P b) : P a := by
-  have := Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hp f' ψ
+  have := CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift hp f' ψ
   exact hP (Functor.IsStronglyCartesian.map p f' ψ hg.symm φ) hb
 
 end Transport
@@ -289,7 +291,7 @@ theorem isHomLift_map_homMk {W : BigFppfOver B S hS}
   set g : (Over.mk t.left : Over W.left) ⟶ Over.mk (𝟙 W.left) :=
     Over.homMk t.left (Category.comp_id _)
   have h₀ : 𝒳.val.val.p.IsHomLift ((Over.map W.hom).map g) (z.map g) :=
-    Functor.isHomLift_map_of_comp_eq hz _ g
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq hz _ g
   have h₁ : T = (Over.map W.hom).obj (Over.mk t.left) :=
     (congrArg Over.mk (Over.w t).symm).trans rfl
   have h₂ : (Over.map W.hom).obj (Over.mk (𝟙 W.left)) = W :=
@@ -324,7 +326,7 @@ private theorem isHomLift_map_homMk_chart {𝒳 : AlgebraicStacks.{u, w} B S hS}
   let g : x ⟶ Over.mk (𝟙 V) := Over.homMk x.hom (Category.comp_id _)
   have : (schemeStack.{u, w} B S hS V).val.val.p.IsHomLift x.hom g :=
     (inferInstance : (Over.forget V).IsHomLift ((Over.forget V).map g) g)
-  exact Functor.isHomLift_map_of_comp_eq v.hom.hom.w x.hom g
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq v.hom.hom.w x.hom g
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {P : ObjectProperty 𝒳.val.val.obj}
   (hP : ∀ {a b : 𝒳.val.val.obj}, (a ⟶ b) → P b → P a)
@@ -376,7 +378,7 @@ theorem chartSubfunctor_eq_pointSubfunctor {V : BigFppfOver B S hS}
 
 /-- The chart subfunctor of a `Q`-substack along any 1-morphism `(Sch/V)_fppf ⟶ 𝒳` is a
 `Q`-subspace of `V`. -/
-theorem isSubspaceWith_chartSubfunctor {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+theorem isSubspaceWith_chartSubfunctor {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     (hPQ : IsSubstackWith Q 𝒳 P) {V : BigFppfOver B S hS}
     (v : schemeStack.{u, w} B S hS V ⟶ 𝒳) :
     Space.IsSubspaceWith B S hS Q (chartSubfunctor hP v) := by
@@ -415,9 +417,9 @@ theorem chartSubfunctor_congr {V : BigFppfOver B S hS}
     {v v' : schemeStack.{u, w} B S hS V ⟶ 𝒳} (e : v ≅ v') :
     chartSubfunctor hP v = chartSubfunctor hP v' := by
   ext T s
-  exact ⟨fun h => hP ((CatFiberedInGroupoids.underlyingIso
+  exact ⟨fun h => hP ((CategoryTheory.CatFiberedInGroupoids.underlyingIso
       (algebraicStacksTwoIsoHom B S hS e)).inv.app (Over.mk s)) h,
-    fun h => hP ((CatFiberedInGroupoids.underlyingIso
+    fun h => hP ((CategoryTheory.CatFiberedInGroupoids.underlyingIso
       (algebraicStacksTwoIsoHom B S hS e)).hom.app (Over.mk s)) h⟩
 
 end ChartSubfunctor
@@ -432,11 +434,11 @@ include hP
 `Q`-substack at any object of `𝒳` is a `Q`-subspace. The object names a 1-morphism out of
 `(Sch/U)_fppf` by the 2-Yoneda lemma, whose chart subfunctor is a `Q`-subspace by
 `AlgebraicGeometry.Stack.isSubspaceWith_chartSubfunctor`. -/
-theorem isSubspaceWith_objSubfunctor {Q : MorphismProperty Scheme.{u}} [Q.RespectsIso]
+theorem isSubspaceWith_objSubfunctor {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Q.RespectsIso]
     (hPQ : IsSubstackWith Q 𝒳 P) {U : BigFppfOver B S hS}
     (y : 𝒳.val.val.p.Fiber U) :
     Space.IsSubspaceWith B S hS Q (objSubfunctor hP y) := by
-  let L := Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids U y
+  let L := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids U y
     (Over.mk (𝟙 U))
   have hL : 𝒳.val.val.p.IsHomLift (𝟙 U) L.φ := L.isStronglyCartesian.toIsHomLift
   have h := isSubspaceWith_chartSubfunctor hP hPQ (fibreObjectStackMap B S hS 𝒳 U y)
@@ -449,7 +451,7 @@ theorem isSubspaceWith_objSubfunctor {Q : MorphismProperty Scheme.{u}} [Q.Respec
 /-- **A property whose subfunctors are all `Q`-subspaces cuts out a `Q`-substack**: a property of
 the objects of `𝒳` inherited along morphisms cuts out a `Q`-substack as soon as its
 `objSubfunctor` at every object of `𝒳` is a `Q`-subspace. -/
-theorem isSubstackWith_of_forall_isSubspaceWith_objSubfunctor {Q : MorphismProperty Scheme.{u}}
+theorem isSubstackWith_of_forall_isSubspaceWith_objSubfunctor {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [Q.RespectsIso]
     (h : ∀ (U : BigFppfOver B S hS) (y : 𝒳.val.val.p.Fiber U),
       Space.IsSubspaceWith B S hS Q (objSubfunctor hP y)) :
@@ -462,7 +464,7 @@ theorem isSubstackWith_of_forall_isSubspaceWith_objSubfunctor {Q : MorphismPrope
 is a sheaf and its inverse images along the arrows of a covering sieve of `U` are `Q`-subspaces,
 then it is a `Q`-subspace of `U`, as soon as morphisms with `Q` descend effectively along covering
 sieves (`AlgebraicGeometry.Space.presheaf_of_coveringSieve`). -/
-theorem isSubspaceWith_objSubfunctor_of_covering {Q : MorphismProperty Scheme.{u}}
+theorem isSubspaceWith_objSubfunctor_of_covering {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hdesc : Space.IsEffectiveDescentAlongCoveringSieve B S hS Q) {U : BigFppfOver B S hS}
     (y : 𝒳.val.val.p.Fiber U)
     (hsh : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (objSubfunctor hP y).toFunctor)
@@ -473,7 +475,7 @@ theorem isSubspaceWith_objSubfunctor_of_covering {Q : MorphismProperty Scheme.{u
   set Z := objSubfunctor hP y
   have hQ : (Q.inverseImage (BigFppfOver.toScheme B S hS)).presheaf Z.ι := by
     refine Space.presheaf_of_coveringSieve hdesc hsh Z.ι hR fun V k hk => ?_
-    have hsq := Subfunctor.isPullback_preimage (yoneda.map k) Z
+    have hsq := CategoryTheory.Subfunctor.isPullback_preimage (yoneda.map k) Z
     rw [← hsq.isoIsPullback_inv_snd _ _ (IsPullback.of_hasPullback Z.ι (yoneda.map k))]
     exact (MorphismProperty.cancel_left_of_respectsIso _ _ _).mpr (h k hk).2
   exact isSubspaceWith_of_presheaf_ι hQ
@@ -592,3 +594,4 @@ end Criterion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

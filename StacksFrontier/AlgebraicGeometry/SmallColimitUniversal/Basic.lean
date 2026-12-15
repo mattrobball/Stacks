@@ -169,7 +169,7 @@ universe. -/
 theorem isSmallColimitUnique_limMap (hc : IsLimit c)
     (hf : ∀ i : I, f = c.π.app (op i) ≫ p i) (V : S.Opens)
     (haff : ∀ i : I, IsAffineOpen (p i ⁻¹ᵁ V)) (hW : IsAffineOpen (f ⁻¹ᵁ V)) :
-    IsSmallColimitUnique (limMap hf V) := by
+    IsSmallColimitUnique (Tag09ZNAffineReduction.limMap hf V) := by
   intro C _ G₁ G₂ h
   have key : ∀ (G : ↥Γ(c.pt, f ⁻¹ᵁ V) →+* C) (i : I),
       Spec.map (CommRingCat.ofHom G) ≫ hW.fromSpec ≫ c.π.app (op i)
@@ -198,7 +198,7 @@ theorem existsUnique_hom_limMap (hp : IsStructureFamily D p) (hc : IsLimit c)
     (C : Type u) [CommRing C] (g : ∀ i : I, ↥Γ(D.obj (op i), p i ⁻¹ᵁ V) →+* C)
     (hg : ∀ (i j : I) (h : i ≤ j) (x : ↥Γ(D.obj (op i), p i ⁻¹ᵁ V)),
       g j (transMap hp V i j h x) = g i x) :
-    ∃! G : ↥Γ(c.pt, f ⁻¹ᵁ V) →+* C, ∀ i x, G (limMap hf V i x) = g i x :=
+    ∃! G : ↥Γ(c.pt, f ⁻¹ᵁ V) →+* C, ∀ i x, G (Tag09ZNAffineReduction.limMap hf V i x) = g i x :=
   existsUnique_hom_of_isSmallColimit _ (isSmallColimit_limMap hp hc hf V haff hW)
     (isSmallColimitUnique_limMap hc hf V haff hW) C g hg
 
@@ -211,7 +211,7 @@ theorem exists_app_eq_of_isAffineOpen [IsDirectedOrder I] [Nonempty I]
     (hf : ∀ i : I, f = c.π.app (op i) ≫ p i) (V : S.Opens)
     (haff : ∀ i : I, IsAffineOpen (p i ⁻¹ᵁ V)) (hW : IsAffineOpen (f ⁻¹ᵁ V))
     (z : ↥Γ(c.pt, f ⁻¹ᵁ V)) :
-    ∃ (i : I) (x : ↥Γ(D.obj (op i), p i ⁻¹ᵁ V)), limMap hf V i x = z :=
+    ∃ (i : I) (x : ↥Γ(D.obj (op i), p i ⁻¹ᵁ V)), Tag09ZNAffineReduction.limMap hf V i x = z :=
   exists_eq_of_isSmallColimit (fun i j h ↦ transMap hp V i j h) (limMap_transMap hp hf V)
     (isSmallColimit_limMap hp hc hf V haff hW) (isSmallColimitUnique_limMap hc hf V haff hW) z
 

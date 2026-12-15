@@ -15,9 +15,10 @@ isomorphisms, and vanishing of scalar-tower derived limits. This proves
 `KoszulCompletion.UniverseLiftComparisonLaws`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v
 
@@ -124,7 +125,7 @@ private theorem exists_zero_limit_iff_difference
     [∀ degree : ℤ, (shiftFunctor C degree).Additive] [Pretriangulated C]
     (objects : ℕ → C) [HasProductsOfShape ℕ C]
     (transition : ∀ index, objects (index + 1) ⟶ objects index) :
-    (∃ limitObject, IsDerivedLimit (Functor.ofOpSequence transition) limitObject ∧
+    (∃ limitObject, CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence transition) limitObject ∧
       IsZero limitObject) ↔ IsIso (sequenceDifference objects transition) := by
   constructor
   · rintro ⟨limitObject, ⟨projection, boundary, distinguished⟩, vanishing⟩
@@ -133,7 +134,7 @@ private theorem exists_zero_limit_iff_difference
       Functor.ofOpSequence_map_homOfLE_succ] using! invertible
   · intro invertible
     obtain ⟨limitObject, projection, boundary, distinguished⟩ :=
-      exists_isDerivedLimit (Functor.ofOpSequence transition)
+      CategoryTheory.Pretriangulated.exists_isDerivedLimit (Functor.ofOpSequence transition)
     refine ⟨limitObject, ⟨projection, boundary, distinguished⟩, ?_⟩
     apply (Triangle.isZero₁_iff_isIso₂ _ distinguished).2
     simpa only [Triangle.mk_obj₂, Triangle.mk_obj₃, Triangle.mk_mor₂, Functor.ofOpSequence_obj,
@@ -195,12 +196,12 @@ private theorem derivedUniverseLift_zero_mapped_tower_iff
     letI : HasProductsOfShape ℕ
         (DerivedCategory (ModuleCat.{max u v} (ULift.{v} A))) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-    (∃ limitObject, IsDerivedLimit
+    (∃ limitObject, CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence
           (X := fun index => (AdicKoszul.derivedUniverseLift.{u, v} A).obj (objects index))
           (fun index => (AdicKoszul.derivedUniverseLift.{u, v} A).map (transition index)))
         limitObject ∧ IsZero limitObject) ↔
-      (∃ limitObject, IsDerivedLimit (Functor.ofOpSequence transition) limitObject ∧
+      (∃ limitObject, CategoryTheory.Pretriangulated.IsDerivedLimit (Functor.ofOpSequence transition) limitObject ∧
         IsZero limitObject) := by
   rw [exists_zero_limit_iff_difference, exists_zero_limit_iff_difference]
   exact isIso_difference_map_iff (AdicKoszul.derivedUniverseLift.{u, v} A) objects transition
@@ -289,3 +290,4 @@ theorem universeLiftComparisonLaws
 end KoszulLiftReflectionAudit
 
 end
+end Stacks

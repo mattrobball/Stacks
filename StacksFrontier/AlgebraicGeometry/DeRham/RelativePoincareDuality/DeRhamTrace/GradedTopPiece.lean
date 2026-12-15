@@ -22,8 +22,8 @@ functor commutes with the identifications of shifted single complexes.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -39,7 +39,7 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
 /-- The identification of the single functor of the derived category with that of the homotopy
 category followed by `Qh`, at an object. -/
-theorem singleFunctorIsoCompQh_hom_app (n : ℤ) (M : C) :
+theorem _root_.Stacks.DerivedCategory.singleFunctorIsoCompQh_hom_app (n : ℤ) (M : C) :
     (singleFunctorIsoCompQh C n).hom.app M =
       (quotientCompQhIso C).inv.app
         ((HomologicalComplex.single C (ComplexShape.up ℤ) n).obj M) := by
@@ -49,7 +49,7 @@ theorem singleFunctorIsoCompQh_hom_app (n : ℤ) (M : C) :
   exact Category.comp_id _
 
 /-- The inverse of `singleFunctorIsoCompQh`, at an object. -/
-theorem singleFunctorIsoCompQh_inv_app (n : ℤ) (M : C) :
+theorem _root_.Stacks.DerivedCategory.singleFunctorIsoCompQh_inv_app (n : ℤ) (M : C) :
     (singleFunctorIsoCompQh C n).inv.app M =
       (quotientCompQhIso C).hom.app
         ((HomologicalComplex.single C (ComplexShape.up ℤ) n).obj M) := by
@@ -68,7 +68,7 @@ variable {A B : Type*} [Category* A] [Category* B] [Preadditive A] [Preadditive 
 
 /-- The components of the commutation of single complexes with the shift are identities of
 equal objects. -/
-theorem singleFunctors_shiftIso_hom_app_f (C : Type*) [Category* C] [Preadditive C]
+theorem _root_.Stacks.CochainComplex.singleFunctors_shiftIso_hom_app_f (C : Type*) [Category* C] [Preadditive C]
     [HasZeroObject C] (n a a' : ℤ) (h : n + a = a') (X : C) (i : ℤ) :
     ∃ p, (((singleFunctors C).shiftIso n a a' h).hom.app X).f i = eqToHom p := by
   dsimp only [singleFunctors]
@@ -80,10 +80,10 @@ theorem singleFunctors_shiftIso_hom_app_f (C : Type*) [Category* C] [Preadditive
 
 /-- The components of the inverse commutation of single complexes with the shift are identities
 of equal objects. -/
-theorem singleFunctors_shiftIso_inv_app_f (C : Type*) [Category* C] [Preadditive C]
+theorem _root_.Stacks.CochainComplex.singleFunctors_shiftIso_inv_app_f (C : Type*) [Category* C] [Preadditive C]
     [HasZeroObject C] (n a a' : ℤ) (h : n + a = a') (X : C) (i : ℤ) :
     ∃ p, (((singleFunctors C).shiftIso n a a' h).inv.app X).f i = eqToHom p := by
-  obtain ⟨p, hp⟩ := singleFunctors_shiftIso_hom_app_f C n a a' h X i
+  obtain ⟨p, hp⟩ := Stacks.CochainComplex.singleFunctors_shiftIso_hom_app_f C n a a' h X i
   refine ⟨p.symm, ?_⟩
   rw [← cancel_epi (((singleFunctors C).shiftIso n a a' h).hom.app X |>.f i),
     ← HomologicalComplex.comp_f, Iso.hom_inv_id_app, hp]
@@ -91,7 +91,7 @@ theorem singleFunctors_shiftIso_inv_app_f (C : Type*) [Category* C] [Preadditive
 
 /-- In its degree, the commutation of an additive functor with a single complex is an identity of
 equal objects. -/
-theorem singleMapHomologicalComplex_hom_app_f_eq {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.CochainComplex.singleMapHomologicalComplex_hom_app_f_eq {C D : Type*} [Category* C] [Category* D]
     [HasZeroMorphisms C] [HasZeroMorphisms D] [HasZeroObject C] [HasZeroObject D]
     (G : C ⥤ D) [G.PreservesZeroMorphisms] (j i : ℤ) (h : i = j) (X : C) :
     ∃ p, ((HomologicalComplex.singleMapHomologicalComplex G (ComplexShape.up ℤ) j).hom.app X).f i =
@@ -106,7 +106,7 @@ theorem singleMapHomologicalComplex_hom_app_f_eq {C D : Type*} [Category* C] [Ca
 /-- **An additive functor commutes with the shifted single complexes**: the two identifications
 of `F` applied to `M` placed in degree `n` and shifted by `2n` with `F M` placed in degree `n`
 and shifted by `2n`, one through `M` placed in degree `0` and shifted by `n`, agree. -/
-theorem mapHomologicalComplex_singleShift (M : A) (n : ℤ) :
+theorem _root_.Stacks.CochainComplex.mapHomologicalComplex_singleShift (M : A) (n : ℤ) :
     (F.mapHomologicalComplex (ComplexShape.up ℤ)).map
         (((singleFunctors A).shiftIso (2 * n) (-n) n (by omega)).hom.app M ≫
           ((singleFunctors A).shiftIso n (-n) 0 (by omega)).inv.app M) ≫
@@ -122,12 +122,12 @@ theorem mapHomologicalComplex_singleShift (M : A) (n : ℤ) :
   ext i
   by_cases hi : i = -n
   · subst hi
-    obtain ⟨p₁, h₁⟩ := singleFunctors_shiftIso_hom_app_f A (2 * n) (-n) n (by omega) M (-n)
-    obtain ⟨p₂, h₂⟩ := singleFunctors_shiftIso_inv_app_f A n (-n) 0 (by omega) M (-n)
-    obtain ⟨p₃, h₃⟩ := singleFunctors_shiftIso_hom_app_f B n (-n) 0 (by omega) (F.obj M) (-n)
-    obtain ⟨p₄, h₄⟩ := singleFunctors_shiftIso_inv_app_f B (2 * n) (-n) n (by omega) (F.obj M) (-n)
-    obtain ⟨p₅, h₅⟩ := singleMapHomologicalComplex_hom_app_f_eq F 0 (-n + n) (by omega) M
-    obtain ⟨p₆, h₆⟩ := singleMapHomologicalComplex_hom_app_f_eq F n (-n + 2 * n) (by omega) M
+    obtain ⟨p₁, h₁⟩ := Stacks.CochainComplex.singleFunctors_shiftIso_hom_app_f A (2 * n) (-n) n (by omega) M (-n)
+    obtain ⟨p₂, h₂⟩ := Stacks.CochainComplex.singleFunctors_shiftIso_inv_app_f A n (-n) 0 (by omega) M (-n)
+    obtain ⟨p₃, h₃⟩ := Stacks.CochainComplex.singleFunctors_shiftIso_hom_app_f B n (-n) 0 (by omega) (F.obj M) (-n)
+    obtain ⟨p₄, h₄⟩ := Stacks.CochainComplex.singleFunctors_shiftIso_inv_app_f B (2 * n) (-n) n (by omega) (F.obj M) (-n)
+    obtain ⟨p₅, h₅⟩ := Stacks.CochainComplex.singleMapHomologicalComplex_hom_app_f_eq F 0 (-n + n) (by omega) M
+    obtain ⟨p₆, h₆⟩ := Stacks.CochainComplex.singleMapHomologicalComplex_hom_app_f_eq F n (-n + 2 * n) (by omega) M
     simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
       Functor.mapHomologicalComplex_commShiftIso_hom_app_f, shiftFunctor_map_f']
     rw [h₁, h₂, h₃, h₄, h₅, h₆]
@@ -166,7 +166,7 @@ theorem derivedPushforwardSingleIso_hom_app_eq [PreservesFiniteColimits (moduleP
       0).inv.app M)
   rw [derivedPushforwardSingleIso_hom_app, DerivedCategory.singleFunctorIsoCompQh_hom_app,
     DerivedCategory.singleFunctorIsoCompQh_inv_app,
-    Functor.mapHomotopyCategorySingleFunctorIso_inv_app,
+    CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso_inv_app,
     Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces.pushforwardComparisonQ]
   exact ((reassoc_of% h1) _).symm
 

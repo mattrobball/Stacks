@@ -93,25 +93,25 @@ module over the degree-zero localization `A₍f₎`
 that defines the action.
 
 This is the absolute case of the second assertion of Stacks tag 07ZY. -/
-public theorem isFiniteType_twistingSheaf [Algebra.FiniteType (𝒜 0) A] (t : ℤ) :
-    SheafOfModules.IsFiniteType.{u, u, u} (twistingSheaf 𝒜 t) := by
-  have hqc : SheafOfModules.IsQuasicoherent.{u, u, u} (twistingSheaf 𝒜 t) := inferInstance
-  let F : (AlgebraicGeometry.Proj 𝒜).Modules := twistingSheaf 𝒜 t
+public theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.isFiniteType_twistingSheaf [Algebra.FiniteType (𝒜 0) A] (t : ℤ) :
+    SheafOfModules.IsFiniteType.{u, u, u} (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t) := by
+  have hqc : SheafOfModules.IsQuasicoherent.{u, u, u} (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t) := inferInstance
+  let F : (AlgebraicGeometry.Proj 𝒜).Modules := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 t
   let _ : F.IsQuasicoherent := hqc
   refine Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_of_cover_isFiniteTildeOn F
     (fun i : Σ m : ℕ+, 𝒜 (m : ℕ) => Proj.basicOpen 𝒜 (i.2 : A))
-    (IsOpenCover.mk (Proj.iSup_basicOpen_homogeneous_eq_top 𝒜))
+    (IsOpenCover.mk (Stacks.AlgebraicGeometry.Proj.iSup_basicOpen_homogeneous_eq_top 𝒜))
     (fun i => Proj.isAffineOpen_basicOpen 𝒜 _ i.2.property i.1.property) fun i => ?_
   let _ : Module (HomogeneousLocalization.Away 𝒜 (i.2 : A))
       Γ(F, Proj.basicOpen 𝒜 (i.2 : A)) :=
-    associatedModuleSheafStandardOpenModule 𝒜 (twistGrading 𝒜 t) (i.2 : A)
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenModule 𝒜 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading 𝒜 t) (i.2 : A)
   let ε : HomogeneousLocalization.Away 𝒜 (i.2 : A) ≃+*
       Γ(AlgebraicGeometry.Proj 𝒜, Proj.basicOpen 𝒜 (i.2 : A)) :=
     (Proj.basicOpenIsoAway 𝒜 (i.2 : A) i.2.property i.1.property).commRingCatIsoToRingEquiv
   have hfin : Module.Finite Γ(AlgebraicGeometry.Proj 𝒜, Proj.basicOpen 𝒜 (i.2 : A))
       Γ(F, Proj.basicOpen 𝒜 (i.2 : A)) :=
-    Module.Finite.of_addEquiv ε.toRingHom (AddEquiv.refl _) (fun _ _ => rfl)
-      (finite_twistSections 𝒜 i.1.property i.2.property t)
+    Stacks.Module.Finite.of_addEquiv ε.toRingHom (AddEquiv.refl _) (fun _ _ => rfl)
+      (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.finite_twistSections 𝒜 i.1.property i.2.property t)
   exact Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteTildeOn_of_finite_specModule F _
     (Proj.isAffineOpen_basicOpen 𝒜 _ i.2.property i.1.property)
     (Module.Finite.equiv (Stacks.AlgebraicGeometry.CoherentFinite.specSectionsEquiv F
@@ -187,8 +187,8 @@ public theorem isFiniteType_twist (D : TwistData A) (hA : IsFiniteType A) (t : �
   have he : e.hom ≫ W.ι = j :=
     AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac j W.ι hrange
   have h0 := finiteType_gradeZero_sectionRing A (U x) (hft x)
-  have habs : SheafOfModules.IsFiniteType.{u, u, u} (twistingSheaf (A.grading (U x)) t) :=
-    isFiniteType_twistingSheaf (A.grading (U x)) t
+  have habs : SheafOfModules.IsFiniteType.{u, u, u} (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (U x)) t) :=
+    ProjectiveSpectrum.Proj.isFiniteType_twistingSheaf (A.grading (U x)) t
   have h1 : (F.restrict j).IsFiniteType :=
     Modules.isFiniteType_of_iso (D.chartData.chartIso (U x) (hU x) t).symm habs
   have h2 : ((F.restrict W.ι).restrict e.hom).IsFiniteType :=

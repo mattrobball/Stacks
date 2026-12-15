@@ -105,7 +105,7 @@ corresponding combination of the restrictions of the `freeImageSection`. -/
 theorem generatesBelow_of_surjective [Finite I]
     (π : _root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I ⟶ F)
     {U : Cᵒᵖ} (hπ : ∀ (V : Cᵒᵖ), (U ⟶ V) → Function.Surjective (π.val.app V)) :
-    _root_.SheafOfModules.GeneratesBelow F (freeImageSection π U) := by
+    GeneratesBelow F (freeImageSection π U) := by
   classical
   have : Fintype I := Fintype.ofFinite I
   intro V f m
@@ -135,7 +135,7 @@ epimorphism, hence surjective on sections over every object. -/
 theorem generatesBelow_of_retract [Finite I]
     (ρ : Retract F (_root_.SheafOfModules.free
       (R := CategoryTheory.Sheaf.toRingCat J Osharp) I)) (U : Cᵒᵖ) :
-    _root_.SheafOfModules.GeneratesBelow F (freeImageSection ρ.r U) :=
+    GeneratesBelow F (freeImageSection ρ.r U) :=
   generatesBelow_of_surjective ρ.r fun V _ m =>
     ⟨ρ.i.val.app V m, congrArg (fun g : F ⟶ F => (g.val.app V) m) ρ.retract⟩
 

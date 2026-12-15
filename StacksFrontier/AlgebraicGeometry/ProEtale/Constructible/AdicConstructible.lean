@@ -27,27 +27,29 @@ argument of Stacks 09BX from Stacks 09BU.
 * [Stacks Project, Tag 04MF](https://stacks.math.columbia.edu/tag/04MF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasWeakSheafify_proEt_moduleCat hasWeakSheafify_proEt_over_moduleCat
 
 variable {Λ : Type v} [CommRing Λ] {I : Ideal Λ}
 
 /-- Adic lisseness is invariant under isomorphism. -/
-theorem IsAdicLisse.of_iso {X : Scheme.{u}}
-    {F F' : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)} (e : F ≅ F')
+theorem IsAdicLisse.of_iso {X : AlgebraicGeometry.Scheme.{u}}
+    {F F' : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)} (e : F ≅ F')
     (hF : IsAdicLisse X Λ I F) : IsAdicLisse X Λ I F' := by
   obtain ⟨M, hMc, hMf, h⟩ := hF
   refine ⟨M, hMc, hMf, fun U => ?_⟩
   obtain ⟨K, V, f, hf, hV⟩ := h U
   exact ⟨K, V, f, hf, fun k => (hV k).map fun c =>
-    ((Scheme.ProEt.topology X).overPullback _ (V k)).mapIso e.symm ≪≫ c⟩
+    ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback _ (V k)).mapIso e.symm ≪≫ c⟩
 
 /-- **A sheaf which is lisse on the strata of a partition of a Noetherian scheme is adic
 constructible.** Given an affine open `U`, the strata of the partition met with `U` are refined
@@ -55,8 +57,8 @@ by their connected components, which are open subschemes of the strata; the shea
 lisse constructible `Λ`-sheaf on each of them, which is adic lisse because it is connected
 (Stacks 09BW). -/
 theorem isAdicConstructibleModuleSheaf_of_isLisse_stratification [IsNoetherianRing Λ]
-    {X : Scheme.{u}} [IsNoetherian X]
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (s : Scheme.ConstructibleStratification X ⊤)
     (hs : ∀ i, IsLisseAdicModuleSheaf.{w} (s.piece i) Λ I
       ((proetaleModuleInverseImage.{u, v, w} (s.inclusion i) Λ).obj F)) :
@@ -65,10 +67,10 @@ theorem isAdicConstructibleModuleSheaf_of_isLisse_stratification [IsNoetherianRi
   obtain ⟨t, ht, hfac⟩ := (s.restrict U.val).exists_connectedSpace_refines
   refine ⟨t, fun j => ?_⟩
   obtain ⟨i, q, hq, hqi⟩ := hfac j
-  have : IsOpenImmersion q := hq
+  have : AlgebraicGeometry.IsOpenImmersion q := hq
   let r : (s.restrict U.val).piece i ⟶ s.piece i := ((s.inclusion i) ⁻¹ᵁ U.val).ι
   have hr : (s.restrict U.val).inclusion i = r ≫ s.inclusion i := rfl
-  have : IsOpenImmersion r := inferInstanceAs (IsOpenImmersion ((s.inclusion i) ⁻¹ᵁ U.val).ι)
+  have : AlgebraicGeometry.IsOpenImmersion r := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion ((s.inclusion i) ⁻¹ᵁ U.val).ι)
   have hcomp : (q ≫ r) ≫ s.inclusion i = t.inclusion j := by
     rw [Category.assoc, ← hr, hqi]
   have : ConnectedSpace (t.piece j) := ht j
@@ -82,8 +84,8 @@ A constructible `Λ`-sheaf on the small pro-étale site of `X` is adic construct
 the strata of a finite partition of `X` (Stacks 09BU). -/
 @[stacks 09BX]
 theorem isAdicConstructibleModuleSheaf_of_isConstructibleAdicModuleSheaf [IsNoetherianRing Λ]
-    {X : Scheme.{u}} [IsNoetherian X]
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)}
     (hF : IsConstructibleAdicModuleSheaf.{w} X Λ I F) :
     IsAdicConstructibleModuleSheaf.{w} X Λ I F :=
   let ⟨s, hs⟩ := exists_isLisseAdicModuleSheaf_stratification I hF
@@ -92,3 +94,4 @@ theorem isAdicConstructibleModuleSheaf_of_isConstructibleAdicModuleSheaf [IsNoet
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

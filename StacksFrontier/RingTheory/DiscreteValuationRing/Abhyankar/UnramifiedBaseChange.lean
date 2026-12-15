@@ -17,13 +17,15 @@ a product after base change.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 section
 
 universe u v w x y
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 theorem exists_algEquiv_pi_field_of_etale
     (K : Type u) (R : Type v) [Field K] [CommRing R] [Nontrivial R]
@@ -257,3 +259,4 @@ theorem isUnramifiedWithRespectTo_pi_of_baseChange
 end
 
 end IsDiscreteValuationRing
+end Stacks

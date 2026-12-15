@@ -49,6 +49,7 @@ functorial in `K` and compatible with distinguished triangles.
 * [Stacks Project, Tag 08F5](https://stacks.math.columbia.edu/tag/08F5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerivedPushforward
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
@@ -62,18 +63,19 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated.K0
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Pretriangulated.K0
 open scoped CategoryTheory.Prod
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance]
   PullbackComparisonData.compareWithPullbackSource_commShift_of_commShift_flip
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- The derived tensor product of `D_QCoh(𝒪_X)`, the restriction of `- ⊗^L_{𝒪_X} -`. -/
@@ -163,7 +165,7 @@ attribute [local instance] AlgebraicGeometry.Space.commShift_quasicoherentDerive
 instance quasicoherentDerivedModuleAdjunction_commShift (f : X ⟶ Y)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom) :
     (quasicoherentDerivedModuleAdjunction B S hS f hfqc hfqs).CommShift ℤ :=
-  Adjunction.commShift_restrictFullyFaithful_of_adjunction
+  CategoryTheory.Adjunction.commShift_restrictFullyFaithful_of_adjunction
     (smallEtaleDerivedModuleAdjunction B S hS f)
     (ObjectProperty.fullyFaithfulι (QcohDerived B S hS Y))
     (ObjectProperty.fullyFaithfulι (QcohDerived B S hS X))
@@ -195,13 +197,13 @@ theorem quasicoherentPullbackComparisonData_tensorPullbackComparisonFlip_commShi
     (G : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
     NatTrans.CommShift
       ((quasicoherentPullbackComparisonData f hfqc hfqs).tensorPullbackComparisonFlip G) ℤ :=
-  NatTrans.commShift_of_conj_lift (quasicoherentDerivedModulePullbackCompιIso f)
+  CategoryTheory.NatTrans.commShift_of_conj_lift (quasicoherentDerivedModulePullbackCompιIso f)
     (liftBifunctorFlipObjCompιIso (QcohDerived B S hS Y) (smallEtaleDerivedTensor B S hS Y)
       (fun K L hK hL => qcohDerived_smallEtaleDerivedTensor Y K L hK hL) G)
     (liftBifunctorFlipObjCompιIso (QcohDerived B S hS X) (smallEtaleDerivedTensor B S hS X)
       (fun K L hK hL => qcohDerived_smallEtaleDerivedTensor X K L hK hL)
       ((quasicoherentDerivedModulePullback f).obj G))
-    (Functor.flipObjIsoOfUncurryIso (smallEtaleDerivedPullbackTensorIso f) G.obj).hom
+    (CategoryTheory.Functor.flipObjIsoOfUncurryIso (smallEtaleDerivedPullbackTensorIso f) G.obj).hom
     ((quasicoherentPullbackComparisonData f hfqc hfqs).tensorPullbackComparisonFlip G)
     (hι₁ := (inferInstance : (QcohDerived B S hS Y).ι.CommShift ℤ))
     (hι₂ := (inferInstance : (QcohDerived B S hS X).ι.CommShift ℤ))
@@ -304,7 +306,7 @@ def quasicoherentDerivedTensorRightUnitor (X : AlgebraicSpaces B S hS) :
 /-- The right unitor of `D_QCoh(𝒪_X)` commutes with the shift. -/
 theorem quasicoherentDerivedTensorRightUnitor_commShift (X : AlgebraicSpaces B S hS) :
     NatTrans.CommShift (quasicoherentDerivedTensorRightUnitor B S hS X).hom ℤ :=
-  NatTrans.commShift_of_conj_app (QcohDerived B S hS X).ι
+  CategoryTheory.NatTrans.commShift_of_conj_app (QcohDerived B S hS X).ι
     (liftBifunctorFlipObjCompιIso (QcohDerived B S hS X) (smallEtaleDerivedTensor B S hS X)
       (fun K L hK hL => qcohDerived_smallEtaleDerivedTensor X K L hK hL)
       (derivedStructureSheaf B S hS X.obj X.property))
@@ -349,7 +351,7 @@ attribute [local instance] AlgebraicGeometry.Space.quasicoherentDerivedTensorRig
 
 section RightAdjoint
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) (f : X ⟶ Y) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (f : X ⟶ Y) (hXqc : IsQuasiCompactSpace B S hS X.obj)
   (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
   (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
 
@@ -435,3 +437,4 @@ end RightAdjoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

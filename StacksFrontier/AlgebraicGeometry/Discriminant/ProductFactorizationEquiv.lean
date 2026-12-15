@@ -48,7 +48,7 @@ universe u v w x y z
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- The identity linear equivalence between module structures with the same scalar action. -/
 def moduleLinearEquivOfSmulEq

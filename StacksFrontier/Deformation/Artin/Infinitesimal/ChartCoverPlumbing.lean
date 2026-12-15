@@ -21,9 +21,10 @@ Two pieces of bookkeeping for the reduction of Stacks 0DNT to chart points.
   of lift classes read through the identifications of the tangent functors.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Functor
 open AlgebraicGeometry.Stack.GroupoidLift AlgebraicGeometry.Space.ChartDescent
 
 namespace Deformation.Artin
@@ -32,8 +33,8 @@ universe u v w
 
 section Rows
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   {A A₁ A₂ : Type u} [CommRing A] [CommRing A₁] [CommRing A₂]
   {f₀₁ : A →+* A₁} {a b : A₁ →+* A₂}
   {toS : Spec (.of A) ⟶ S} {toS₁ : Spec (.of A₁) ⟶ S} {toS₂ : Spec (.of A₂) ⟶ S}
@@ -101,13 +102,13 @@ namespace ChartLift
 
 section Base
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (A : Type u) [CommRing A]
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (A : Type u) [CommRing A]
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- The scheme underlying the site object `algebraOver A B S hS toS hA` is affine: it is
 `Spec A`. -/
 instance isAffine_algebraOver :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)) :=
+    IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)) :=
   inferInstanceAs (IsAffine (Spec (.of A)))
 
 /-- The ring map `A → Γ(Spec A, ⊤)`. -/
@@ -128,7 +129,7 @@ theorem specMap_comp_toS_eq_toSOf
     (X : SmallAlg (ringOf B S hS (algebraOver A B S hS toS hA)) B.cutoff) :
     Spec.map (CommRingCat.ofHom ((algebraMap (ringOf B S hS (algebraOver A B S hS toS hA))
       X.obj).comp (toRingOf A toS hA))) ≫ toS = toSOf X := by
-  have h1 : ((BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)).isoSpec.inv =
+  have h1 : ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (algebraOver A B S hS toS hA)).isoSpec.inv =
       Spec.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv :=
     Scheme.isoSpec_Spec_inv (CommRingCat.of A)
   simp only [toSOf, specToBase, h1]
@@ -142,3 +143,4 @@ end ChartLift
 end Deformation.Artin
 
 end
+end Stacks

@@ -38,9 +38,10 @@ because its image in `D(A)` is invertible.
 * [Stacks Project, Tag 064B](https://stacks.math.columbia.edu/tag/064B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
@@ -110,3 +111,4 @@ theorem exists_boundedComplex_quasiIso_of_isPerfect (K : CochainComplex (ModuleC
 end StacksDraft.Perfect
 
 end
+end Stacks

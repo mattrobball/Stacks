@@ -32,7 +32,7 @@ theorem IsDedekindChowBase.exists_isIntegral_zeroScheme_eq_isTrivial (hS : IsDed
     ∃ (V : C.S.Opens) (hsV : s ∈ V) (L : (V : Scheme.{u}).Modules)
       (_ : AlgebraicGeometry.SheafOfModules.IsInvertible (V : Scheme.{u}).sheaf.obj
         (V : Scheme.{u}).ringCatSheaf.property L) (σ : Γ(L, ⊤)),
-      IsIntegral (V : Scheme.{u}) ∧
+      AlgebraicGeometry.IsIntegral (V : Scheme.{u}) ∧
         Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ =
           integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u})) ∧
         AlgebraicGeometry.SheafOfModules.IsTrivial
@@ -45,12 +45,12 @@ theorem IsDedekindChowBase.exists_isIntegral_zeroScheme_eq_isTrivial (hS : IsDed
   obtain ⟨U₀, hsU₀, hU₀, hded⟩ := hS.1 s
   have hsV : s ∈ U ⊓ U₀ := ⟨hsU, hsU₀⟩
   have _ : Nonempty U₀ := ⟨⟨s, hsU₀⟩⟩
-  have _ : IsIntegral (U₀ : Scheme.{u}) := isIntegral_of_isOpenImmersion hU₀.isoSpec.hom
+  have _ : AlgebraicGeometry.IsIntegral (U₀ : Scheme.{u}) := isIntegral_of_isOpenImmersion hU₀.isoSpec.hom
   have _ : Nonempty (U ⊓ U₀ : C.S.Opens) := ⟨⟨s, hsV⟩⟩
   have hVU : U ⊓ U₀ ≤ U := inf_le_left
   refine ⟨U ⊓ U₀, hsV, _, Stacks.Divisors.pullback_isInvertible (C.S.homOfLE hVU)
     (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf),
-    pullbackGlobalSections (C.S.homOfLE hVU) (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf)
+    AlgebraicGeometry.pullbackGlobalSections (C.S.homOfLE hVU) (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf)
       π, isIntegral_of_isOpenImmersion (C.S.homOfLE (inf_le_right : U ⊓ U₀ ≤ U₀)), ?_,
     Stacks.Divisors.isTrivial_pullback_zeroScheme_pullbackGlobalSections (C.S.homOfLE hVU)
       (SheafOfModules.unit (U : Scheme.{u}).ringCatSheaf) π
@@ -69,9 +69,9 @@ private theorem bivariantDivisorBaseChangeIso_hom_comp_fst_comp {Y T : Scheme.{u
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) :
     (bivariantDivisorBaseChangeIso g t L s).hom ≫
-        (Stacks.Divisors.zeroScheme (pullback g t)
+        (Stacks.Divisors.zeroScheme (Limits.pullback g t)
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
-          (pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫ pullback.fst g t ≫ g =
+          (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫ pullback.fst g t ≫ g =
       pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ g := by
   rw [← Category.assoc, bivariantDivisorBaseChangeIso_hom_subschemeι, ← Category.assoc,
     bivariantBaseChangeMap_fst]
@@ -84,9 +84,9 @@ theorem bivariantDivisorBaseChangeIso_inv_fst_comp {Y T : Scheme.{u}} (g : Y ⟶
     (s : Γ(L, ⊤)) :
     (bivariantDivisorBaseChangeIso g t L s).inv ≫
         pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ g =
-      (Stacks.Divisors.zeroScheme (pullback g t)
+      (Stacks.Divisors.zeroScheme (Limits.pullback g t)
           ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
-          (pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫ pullback.fst g t ≫ g := by
+          (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫ pullback.fst g t ≫ g := by
   rw [Iso.inv_comp_eq]
   exact (bivariantDivisorBaseChangeIso_hom_comp_fst_comp g t L s).symm
 
@@ -336,21 +336,21 @@ theorem flatPullback_gysinCycleMap_apply (hS : IsDedekindChowBase C) {s : C.S}
       (V : Scheme.{u}).ringCatSheaf.property L] (σ : Γ(L, ⊤))
     (hσ : Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ =
       integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u})))
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback sX V.ι).sheaf.obj
-      (pullback sX V.ι).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback sX V.ι).sheaf.obj
+      (Limits.pullback sX V.ι).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)]
     (htriv : AlgebraicGeometry.SheafOfModules.IsTrivial
-      (Stacks.Divisors.zeroScheme (pullback sX V.ι)
+      (Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.sheaf.obj
-      (Stacks.Divisors.zeroScheme (pullback sX V.ι)
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.sheaf.obj
+      (Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme (pullback sX V.ι)
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.ringCatSheaf.property
+      ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subschemeι).obj
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subschemeι).obj
           ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)))
-    {T : Scheme.{u}} [IsIntegral T]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
     (h : T ⟶ (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subscheme)
     [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
     (k n : ℤ) (hn : n = k + 1) (a : CycleGroup C sX n)
@@ -359,7 +359,7 @@ theorem flatPullback_gysinCycleMap_apply (hS : IsDedekindChowBase C) {s : C.S}
     (hm : relativeDimension C.dimensionFunction
       (h ≫ (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subschemeι ≫ V.ι) (genericPoint T) = m)
     (hmr : m = r)
-    (w : (pullback sX
+    (w : (Limits.pullback sX
       (h ≫ (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subschemeι ≫ V.ι) : Scheme.{u})) :
     (flatPullback C
         (pullback.fst sX (h ≫ (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subschemeι ≫ V.ι) ≫
@@ -383,11 +383,11 @@ theorem flatPullback_gysinCycleMap_apply (hS : IsDedekindChowBase C) {s : C.S}
   set s' : (V : Scheme.{u}) := ⟨s, hsV⟩ with hs'
   have hsuppD := coe_support_zeroScheme_eq_singleton hclosed V s' rfl L σ hσ
   have hDpt := zeroScheme_subschemeι_apply_eq hclosed V s' rfl L σ hσ
-  have hEsupp : ∀ i : (pullback sX V.ι : Scheme.{u}),
-      i ∈ ((Stacks.Divisors.zeroScheme (pullback sX V.ι)
+  have hEsupp : ∀ i : (Limits.pullback sX V.ι : Scheme.{u}),
+      i ∈ ((Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).support :
-          Set (pullback sX V.ι : Scheme.{u})) ↔
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).support :
+          Set (Limits.pullback sX V.ι : Scheme.{u})) ↔
         sX.base ((pullback.fst sX V.ι).base i) = s := by
     intro i
     rw [Stacks.Divisors.zeroScheme_pullback, coe_support_comap, Set.mem_preimage, hsuppD,
@@ -402,9 +402,9 @@ theorem flatPullback_gysinCycleMap_apply (hS : IsDedekindChowBase C) {s : C.S}
   have he := bivariantDivisorBaseChangeIso_hom_comp_fst_comp sX V.ι L σ
   have hf : testBaseChangeMapOfEq sX ((Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subschemeι ≫
       V.ι) h _ rfl ≫ (bivariantDivisorBaseChangeIso sX V.ι L σ).hom ≫
-      (Stacks.Divisors.zeroScheme (pullback sX V.ι)
+      (Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subschemeι ≫ pullback.fst sX V.ι =
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subschemeι ≫ pullback.fst sX V.ι =
       pullback.fst sX (h ≫ (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subschemeι ≫ V.ι) := by
     rw [← Category.assoc (bivariantDivisorBaseChangeIso sX V.ι L σ).hom,
       bivariantDivisorBaseChangeIso_hom_subschemeι, bivariantBaseChangeMap_fst,
@@ -442,12 +442,12 @@ generic point, then `s` is closed, cut out on an integral neighbourhood `V` by a
 invertible module with trivial restriction to the reduced point `D = {s}`, and `T ⟶ S` factors
 through a morphism `T ⟶ D`, flat of relative dimension the relative dimension of `T`. -/
 theorem IsDedekindChowBase.exists_lift_zeroScheme_of_notMem_genericPoints
-    (hS : IsDedekindChowBase C) {T : Scheme.{u}} [IsIntegral T] (t : T ⟶ C.S)
+    (hS : IsDedekindChowBase C) {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (t : T ⟶ C.S)
     [LocallyOfFiniteType t] (hgen : t.base (genericPoint T) ∉ genericPoints C.S) :
     ∃ (V : C.S.Opens) (hsV : t.base (genericPoint T) ∈ V) (L : (V : Scheme.{u}).Modules)
       (_ : AlgebraicGeometry.SheafOfModules.IsInvertible (V : Scheme.{u}).sheaf.obj
         (V : Scheme.{u}).ringCatSheaf.property L) (σ : Γ(L, ⊤)),
-      IsIntegral (V : Scheme.{u}) ∧
+      AlgebraicGeometry.IsIntegral (V : Scheme.{u}) ∧
         Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ =
           integralComponentAt (⟨t.base (genericPoint T), hsV⟩ : (V : Scheme.{u})) ∧
         AlgebraicGeometry.SheafOfModules.IsTrivial
@@ -475,7 +475,7 @@ theorem IsDedekindChowBase.exists_lift_zeroScheme_of_notMem_genericPoints
       (((genericPoint_spec T).specializes (Set.mem_univ w)).map t.continuous)
   have hDpt : ∀ z : D.subscheme, D.subschemeι.base z = s' :=
     zeroScheme_subschemeι_apply_eq hclosed V s' rfl L σ hσ
-  have _ : IsIntegral D.subscheme := by rw [hσ]; exact isIntegral_integralComponentAt s'
+  have _ : AlgebraicGeometry.IsIntegral D.subscheme := by rw [hσ]; exact isIntegral_integralComponentAt s'
   have _ : Subsingleton D.subscheme :=
     ⟨fun a b ↦ D.subschemeι.isClosedEmbedding.injective (by rw [hDpt a, hDpt b])⟩
   have hδs : C.dimensionFunction s = 0 := hS.2.1 _ hclosed
@@ -490,7 +490,7 @@ theorem IsDedekindChowBase.exists_lift_zeroScheme_of_notMem_genericPoints
     rw [← Scheme.Hom.comp_apply, hg₀, hrange]
     rfl
   have hker : D.subschemeι.ker ≤ g₀.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range, hσ]
+    rw [Scheme.IdealSheafData.ker_subschemeι, AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range, hσ]
     refine Scheme.IdealSheafData.vanishingIdeal_antimono ?_
     rw [← SetLike.coe_subset_coe, TopologicalSpace.Closeds.coe_closure,
       TopologicalSpace.Closeds.coe_closure]
@@ -559,24 +559,24 @@ is the class of the Gysin map on cycles of Stacks 0B6Z, read on `X ×_S D`. -/
 theorem exists_cap_fundamentalChowClass_zeroScheme_eq_mk (hS : IsDedekindChowBase C) (p : ℤ)
     (c : BivariantClass C (gysinSystemOfInvertible C) sX (𝟙 C.S) sX (Category.comp_id sX) p)
     {s : C.S} (hs : s ∉ genericPoints C.S) (V : C.S.Opens) (hsV : s ∈ V)
-    [IsIntegral (V : Scheme.{u})] (L : (V : Scheme.{u}).Modules)
+    [AlgebraicGeometry.IsIntegral (V : Scheme.{u})] (L : (V : Scheme.{u}).Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (V : Scheme.{u}).sheaf.obj
       (V : Scheme.{u}).ringCatSheaf.property L] (σ : Γ(L, ⊤))
     (hσ : Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ =
       integralComponentAt (⟨s, hsV⟩ : (V : Scheme.{u})))
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback sX V.ι).sheaf.obj
-      (pullback sX V.ι).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback sX V.ι).sheaf.obj
+      (Limits.pullback sX V.ι).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)]
     (htriv' : AlgebraicGeometry.SheafOfModules.IsTrivial
-      (Stacks.Divisors.zeroScheme (pullback sX V.ι)
+      (Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.sheaf.obj
-      (Stacks.Divisors.zeroScheme (pullback sX V.ι)
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.sheaf.obj
+      (Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.ringCatSheaf.property
-      ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme (pullback sX V.ι)
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subscheme.ringCatSheaf.property
+      ((Scheme.Modules.pullback (Stacks.Divisors.zeroScheme (Limits.pullback sX V.ι)
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)
-        (pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subschemeι).obj
+        (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX V.ι) L σ)).subschemeι).obj
         ((Scheme.Modules.pullback (pullback.snd sX V.ι)).obj L)))
     (ρ : CycleGroup C (pullback.fst sX V.ι ≫ sX) (1 - p))
     (hρ : c.cap V.ι 1 (fundamentalChowClass C (V.ι ≫ 𝟙 C.S) 1) =
@@ -673,7 +673,7 @@ theorem cap_fundamentalCycle_heq_of_zeroScheme (hS : IsDedekindChowBase C) (p : 
     (hκ : c.cap (𝟙 C.S) 1 (baseFundamentalChowClass C) =
       QuotientAddGroup.mk' (rationalEquivalences C _ (1 - p)) κ)
     {s : C.S} (hs : s ∉ genericPoints C.S) (V : C.S.Opens) (hsV : s ∈ V)
-    [IsIntegral (V : Scheme.{u})] (L : (V : Scheme.{u}).Modules)
+    [AlgebraicGeometry.IsIntegral (V : Scheme.{u})] (L : (V : Scheme.{u}).Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (V : Scheme.{u}).sheaf.obj
       (V : Scheme.{u}).ringCatSheaf.property L] (σ : Γ(L, ⊤))
     (hσ : Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ =
@@ -683,7 +683,7 @@ theorem cap_fundamentalCycle_heq_of_zeroScheme (hS : IsDedekindChowBase C) (p : 
       (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback
         (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subschemeι).obj L))
-    {T : Scheme.{u}} [IsIntegral T]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
     (h : T ⟶ (Stacks.Divisors.zeroScheme (V : Scheme.{u}) L σ).subscheme)
     [LocallyOfFiniteType h] [Flat h] (r : ℕ) (hr : AlgebraicGeometry.RelativeDimension h r)
     (hrel : relativeDimension C.dimensionFunction

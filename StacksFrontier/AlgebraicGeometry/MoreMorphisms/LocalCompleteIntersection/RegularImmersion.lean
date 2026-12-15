@@ -35,19 +35,21 @@ point comes from the finite-type ring map an immersion induces on affine opens.
 * [Stacks Project, Tag 063K](https://stacks.math.columbia.edu/tag/063K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.AlgebraicGeometry.RegularIdealSheaf
+open _root_.CategoryTheory Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 069L.** A Koszul-regular immersion of schemes is a local complete intersection
 morphism. -/
 @[stacks 069L "Koszul-regular immersion", sga "5 III 6.8" "Direction"]
-theorem isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion {X S : Scheme.{u}}
-    (i : X ⟶ S) [IsImmersion i] (hi : IsKoszulRegularImmersion i) :
+theorem isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion {X S : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ S) [AlgebraicGeometry.IsImmersion i] (hi : IsKoszulRegularImmersion i) :
     IsLocalCompleteIntersectionMorphism i := by
   intro x
   refine ⟨?_, ?_⟩
@@ -60,13 +62,13 @@ theorem isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion {X S : S
     ?_, ?_, ?_⟩
   · exact isKoszulRegularImmersion_resLE i hi ⊤
   · infer_instance
-  · exact (Scheme.Hom.resLE_comp_ι i le_rfl).symm
+  · exact (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι i le_rfl).symm
 
 /-- **Stacks 069L.** A regular immersion of schemes is a local complete intersection
 morphism. -/
 @[stacks 069L "regular immersion", sga "5 III 6.8" "Direction"]
-theorem isLocalCompleteIntersectionMorphism_of_isRegularImmersion {X S : Scheme.{u}}
-    (i : X ⟶ S) [IsImmersion i] (hi : IsRegularImmersion i) :
+theorem isLocalCompleteIntersectionMorphism_of_isRegularImmersion {X S : AlgebraicGeometry.Scheme.{u}}
+    (i : X ⟶ S) [AlgebraicGeometry.IsImmersion i] (hi : IsRegularImmersion i) :
     IsLocalCompleteIntersectionMorphism i :=
   isLocalCompleteIntersectionMorphism_of_isKoszulRegularImmersion i
     (isKoszulRegularImmersion_of_isRegularImmersion i hi)
@@ -74,3 +76,4 @@ theorem isLocalCompleteIntersectionMorphism_of_isRegularImmersion {X S : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

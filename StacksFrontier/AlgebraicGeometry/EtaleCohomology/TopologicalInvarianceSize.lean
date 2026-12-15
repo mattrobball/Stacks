@@ -67,54 +67,54 @@ namespace AlgebraicGeometry
 
 /-- The preimage of an open subset of `U` along a homeomorphism `θ : V → U`, as an open
 subscheme of `V`. -/
-def Scheme.isHomeomorphComapOpens {V U : Scheme.{u}} {θ : V → U} (hθ : IsHomeomorph θ)
+def _root_.Stacks.AlgebraicGeometry.Scheme.isHomeomorphComapOpens {V U : Scheme.{u}} {θ : V → U} (hθ : IsHomeomorph θ)
     (a : U.Opens) : V.Opens :=
   ⟨θ ⁻¹' (a : Set U), a.is_open'.preimage hθ.continuous⟩
 
 /-- The underlying set of `Scheme.isHomeomorphComapOpens hθ a` is the preimage `θ ⁻¹' a`. -/
 @[simp]
-theorem Scheme.coe_isHomeomorphComapOpens {V U : Scheme.{u}} {θ : V → U} (hθ : IsHomeomorph θ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.coe_isHomeomorphComapOpens {V U : Scheme.{u}} {θ : V → U} (hθ : IsHomeomorph θ)
     (a : U.Opens) :
-    ((Scheme.isHomeomorphComapOpens hθ a : V.Opens) : Set V) = θ ⁻¹' (a : Set U) := rfl
+    ((Stacks.AlgebraicGeometry.Scheme.isHomeomorphComapOpens hθ a : V.Opens) : Set V) = θ ⁻¹' (a : Set U) := rfl
 
 /-- **A scheme locally of finite type over `W` and homeomorphic to `U` has size at most
 `max (size U) (size W)`.** -/
-theorem Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph {V U W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph {V U W : Scheme.{u}}
     (q : V ⟶ W) [LocallyOfFiniteType q] (θ : V → U) (hθ : IsHomeomorph θ) :
-    V.size ≤ max U.size W.size := by
+    (Stacks.AlgebraicGeometry.Scheme.size V) ≤ max (Stacks.AlgebraicGeometry.Scheme.size U) (Stacks.AlgebraicGeometry.Scheme.size W) := by
   have hne : Nonempty U.affineOpens := ⟨⟨⊥, isAffineOpen_bot U⟩⟩
-  have hcov : ⨆ a : U.affineOpens, Scheme.isHomeomorphComapOpens hθ a.val = ⊤ := by
+  have hcov : ⨆ a : U.affineOpens, Stacks.AlgebraicGeometry.Scheme.isHomeomorphComapOpens hθ a.val = ⊤ := by
     refine eq_top_iff.2 fun x _ => ?_
     have hx : θ x ∈ ⨆ a : U.affineOpens, (a.val : U.Opens) := by
       rw [iSup_affineOpens_eq_top]
       trivial
     obtain ⟨a, ha⟩ := TopologicalSpace.Opens.mem_iSup.1 hx
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨a, ha⟩
-  refine (Scheme.size_le_of_iSup_eq_top _ hcov).trans (max_le ?_ (ciSup_le' fun a => ?_))
-  · exact (Scheme.mk_affineOpens_le_size U).trans (le_max_left _ _)
-  · have hcptV : IsCompact ((Scheme.isHomeomorphComapOpens hθ a.val : V.Opens) : Set V) :=
+  refine (Stacks.AlgebraicGeometry.Scheme.size_le_of_iSup_eq_top _ hcov).trans (max_le ?_ (ciSup_le' fun a => ?_))
+  · exact (Stacks.AlgebraicGeometry.Scheme.mk_affineOpens_le_size U).trans (le_max_left _ _)
+  · have hcptV : IsCompact ((Stacks.AlgebraicGeometry.Scheme.isHomeomorphComapOpens hθ a.val : V.Opens) : Set V) :=
       ((hθ.homeomorph θ).isCompact_preimage).2 a.property.isCompact
-    have : CompactSpace ((Scheme.isHomeomorphComapOpens hθ a.val : V.Opens) : Scheme.{u}) :=
+    have : CompactSpace ((Stacks.AlgebraicGeometry.Scheme.isHomeomorphComapOpens hθ a.val : V.Opens) : Scheme.{u}) :=
       isCompact_iff_compactSpace.1 hcptV
-    exact (Scheme.size_le_of_locallyOfFiniteType
-      ((Scheme.isHomeomorphComapOpens hθ a.val).ι ≫ q)).trans (le_max_right _ _)
+    exact (Stacks.AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType
+      ((Stacks.AlgebraicGeometry.Scheme.isHomeomorphComapOpens hθ a.val).ι ≫ q)).trans (le_max_right _ _)
 
 end AlgebraicGeometry
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **A scheme étale over an object of a big fppf site and homeomorphic to an object of that
 site is an object of that site.** Both size bounds of
 `AlgebraicGeometry.Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph` lie below the
 cutoff. -/
-theorem contains_of_etale_of_isHomeomorph (B : BigFppfSite.{u}) {V U W : Scheme.{u}}
+theorem contains_of_etale_of_isHomeomorph (B : AlgebraicGeometry.BigFppfSite.{u}) {V U W : Scheme.{u}}
     (q : V ⟶ W) (hq : Etale q) (θ : V → U) (hθ : IsHomeomorph θ)
     (hU : B.Contains U) (hW : B.Contains W) : B.Contains V := by
   have : Etale q := hq
   have : LocallyOfFiniteType q := inferInstance
-  exact (Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph q θ hθ).trans_lt
+  exact (AlgebraicGeometry.Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph q θ hθ).trans_lt
     (max_lt hU hW)
 
 /-- **Stacks 039R with size control.** Let `i : S₀ ⟶ S` be a closed immersion which is
@@ -126,14 +126,14 @@ This is the size clause the étale lift of Stacks 039R does not carry: its concl
 `AlgebraicGeometry.Scheme`, and a presentation of an algebraic space needs its chart to lie in
 the site. -/
 theorem exists_etale_pullback_iso_contains_of_isClosedImmersion_of_surjective
-    (B : BigFppfSite.{u}) {S₀ S : Scheme.{u}} (i : S₀ ⟶ S) [IsClosedImmersion i]
+    (B : AlgebraicGeometry.BigFppfSite.{u}) {S₀ S : Scheme.{u}} (i : S₀ ⟶ S) [IsClosedImmersion i]
     (hi : Function.Surjective i.base) (hS : B.Contains S) (U : Scheme.{u})
     (hU : B.Contains U) (p : U ⟶ S₀) (hp : Etale p) :
     ∃ (V : Scheme.{u}) (q : V ⟶ S) (_ : Etale q) (e : pullback q i ≅ U),
       e.hom ≫ p = pullback.snd q i ∧ B.Contains V := by
   obtain ⟨V, q, hq, e, he⟩ :=
     exists_etale_pullback_iso_of_isClosedImmersion_of_surjective i hi U p hp
-  have huh : UniversalHomeomorphism i :=
+  have huh : AlgebraicGeometry.UniversalHomeomorphism i :=
     universalHomeomorphism_of_isClosedImmersion_of_surjective i hi
   refine ⟨V, q, hq, e, he, ?_⟩
   have h₁ : (pullback q i : Scheme.{u}) ≃ₜ V :=
@@ -156,26 +156,26 @@ lifted morphism to `W` lies over `S` by construction, so
 `AlgebraicGeometry.BigFppfOver.exists_hom_of_comp_eq` turns it into a morphism of the
 category. -/
 theorem exists_bigFppfOver_etale_pullback_iso_of_isClosedImmersion_of_surjective
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {W₀ W : BigFppfOver B S hS} (j : W₀ ⟶ W)
-    [IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j)]
-    (hj : Function.Surjective ((BigFppfOver.toScheme B S hS).map j).base)
-    (U : BigFppfOver B S hS)
-    (p : (BigFppfOver.toScheme B S hS).obj U ⟶ (BigFppfOver.toScheme B S hS).obj W₀)
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {W₀ W : AlgebraicGeometry.BigFppfOver B S hS} (j : W₀ ⟶ W)
+    [IsClosedImmersion ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)]
+    (hj : Function.Surjective ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).base)
+    (U : AlgebraicGeometry.BigFppfOver B S hS)
+    (p : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W₀)
     (hp : Etale p) :
-    ∃ (V : BigFppfOver B S hS) (q : V ⟶ W)
-      (_ : Etale ((BigFppfOver.toScheme B S hS).map q))
-      (e : pullback ((BigFppfOver.toScheme B S hS).map q)
-          ((BigFppfOver.toScheme B S hS).map j) ≅ (BigFppfOver.toScheme B S hS).obj U),
-      e.hom ≫ p = pullback.snd ((BigFppfOver.toScheme B S hS).map q)
-        ((BigFppfOver.toScheme B S hS).map j) := by
+    ∃ (V : AlgebraicGeometry.BigFppfOver B S hS) (q : V ⟶ W)
+      (_ : Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q))
+      (e : pullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)
+          ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) ≅ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U),
+      e.hom ≫ p = pullback.snd ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map q)
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) := by
   obtain ⟨V₀, q₀, hq₀, e, he, hV₀⟩ :=
     exists_etale_pullback_iso_contains_of_isClosedImmersion_of_surjective B
-      ((BigFppfOver.toScheme B S hS).map j) hj W.left.property
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property p hp
-  obtain ⟨q, hqmap⟩ := BigFppfOver.exists_hom_of_comp_eq B S hS
-    (X := BigFppfOver.mk B S hS hV₀ (q₀ ≫ B.inclusion.map W.hom)) (Y := W) q₀ rfl
-  refine ⟨BigFppfOver.mk B S hS hV₀ (q₀ ≫ B.inclusion.map W.hom), q, ?_⟩
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) hj W.left.property
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property p hp
+  obtain ⟨q, hqmap⟩ := AlgebraicGeometry.BigFppfOver.exists_hom_of_comp_eq B S hS
+    (X := AlgebraicGeometry.BigFppfOver.mk B S hS hV₀ (q₀ ≫ B.inclusion.map W.hom)) (Y := W) q₀ rfl
+  refine ⟨AlgebraicGeometry.BigFppfOver.mk B S hS hV₀ (q₀ ≫ B.inclusion.map W.hom), q, ?_⟩
   rw [hqmap]
   exact ⟨hq₀, e, he⟩
 

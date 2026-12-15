@@ -58,7 +58,8 @@ biproducts are assumed to exist in `A`.
 
 public section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 universe v u v' u'
 
@@ -461,3 +462,4 @@ theorem isEssentiallyConstantPro_iff_exists_subcategory [IsCofiltered I] [IsIdem
 end EssentiallyConstantPro
 
 end CategoryTheory
+end Stacks

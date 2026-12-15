@@ -125,7 +125,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 /-- Pushing a sieve of the raised category down along `AsSmall.down` is the same as pulling it
 back along `AsSmall.up`. The point is that `AsSmall.up` is full and surjective on objects, so the
 image family is already downward closed. -/
-theorem functorPushforward_down (Z : AsSmall.{w} C) (S : Sieve Z) :
+theorem _root_.Stacks.CategoryTheory.AsSmall.functorPushforward_down (Z : AsSmall.{w} C) (S : Sieve Z) :
     Sieve.functorPushforward (AsSmall.down : AsSmall.{w} C ⥤ C) S =
       Sieve.functorPullback (AsSmall.up : C ⥤ AsSmall.{w} C) S := by
   ext Y f
@@ -134,7 +134,7 @@ theorem functorPushforward_down (Z : AsSmall.{w} C) (S : Sieve Z) :
   exact S.downward_closed hg (AsSmall.up.map h)
 
 /-- The companion of `functorPushforward_down` for `AsSmall.up`. -/
-theorem functorPushforward_up (X : C) (S : Sieve X) :
+theorem _root_.Stacks.CategoryTheory.AsSmall.functorPushforward_up (X : C) (S : Sieve X) :
     Sieve.functorPushforward (AsSmall.up : C ⥤ AsSmall.{w} C) S =
       Sieve.functorPullback (AsSmall.down : AsSmall.{w} C ⥤ C) S := by
   ext Y f
@@ -144,14 +144,14 @@ theorem functorPushforward_up (X : C) (S : Sieve X) :
   exact S.downward_closed hg (AsSmall.down.map h)
 
 /-- Pushing a presieve up to the raised category and back down returns it. -/
-theorem presieve_map_up_down {X : C} (R : Presieve X) :
+theorem _root_.Stacks.CategoryTheory.AsSmall.presieve_map_up_down {X : C} (R : Presieve X) :
     (R.map (AsSmall.up : C ⥤ AsSmall.{w} C)).map AsSmall.down = R := by
   refine le_antisymm ?_ fun W f hf => Presieve.map_map (Presieve.map_map hf)
   rintro W f ⟨⟨h⟩⟩
   exact h
 
 /-- `AsSmall.down` carries the coverings of the comap precoverage to coverings. -/
-theorem coverPreserving_down (K : Precoverage C) :
+theorem _root_.Stacks.CategoryTheory.AsSmall.coverPreserving_down (K : Precoverage C) :
     CoverPreserving (K.comap (AsSmall.down : AsSmall.{w} C ⥤ C)).toGrothendieck
       K.toGrothendieck AsSmall.down := by
   refine ⟨fun hS => ?_⟩
@@ -160,20 +160,20 @@ theorem coverPreserving_down (K : Precoverage C) :
       rw [← Sieve.generate_map_eq_functorPushforward]
       exact Precoverage.generate_mem_toGrothendieck hR
   | top X =>
-      rw [functorPushforward_down]
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_down]
       exact K.toGrothendieck.top_mem _
   | pullback X R hR Y f ih =>
-      rw [functorPushforward_down] at ih ⊢
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_down] at ih ⊢
       exact K.toGrothendieck.pullback_stable (AsSmall.down.map f) ih
   | transitive X R Q hR hQ ihR ihQ =>
       refine K.toGrothendieck.transitive ihR _ fun Y' g hg => ?_
-      rw [functorPushforward_down] at hg
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_down] at hg
       have h₂ := ihQ hg
-      rw [functorPushforward_down] at h₂ ⊢
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_down] at h₂ ⊢
       exact h₂
 
 /-- `AsSmall.up` carries coverings to coverings of the comap precoverage. -/
-theorem coverPreserving_up (K : Precoverage C) :
+theorem _root_.Stacks.CategoryTheory.AsSmall.coverPreserving_up (K : Precoverage C) :
     CoverPreserving K.toGrothendieck
       (K.comap (AsSmall.down : AsSmall.{w} C ⥤ C)).toGrothendieck AsSmall.up := by
   refine ⟨fun hS => ?_⟩
@@ -181,59 +181,59 @@ theorem coverPreserving_up (K : Precoverage C) :
   | of X R hR =>
       rw [← Sieve.generate_map_eq_functorPushforward]
       refine Precoverage.generate_mem_toGrothendieck (R := R.map AsSmall.up) ?_
-      rwa [Precoverage.mem_comap_iff, presieve_map_up_down]
+      rwa [Precoverage.mem_comap_iff, Stacks.CategoryTheory.AsSmall.presieve_map_up_down]
   | top X =>
-      rw [functorPushforward_up]
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_up]
       exact (K.comap (AsSmall.down : AsSmall.{w} C ⥤ C)).toGrothendieck.top_mem _
   | pullback X R hR Y f ih =>
-      rw [functorPushforward_up] at ih ⊢
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_up] at ih ⊢
       exact (K.comap AsSmall.down).toGrothendieck.pullback_stable (AsSmall.up.map f) ih
   | transitive X R Q hR hQ ihR ihQ =>
       refine (K.comap AsSmall.down).toGrothendieck.transitive ihR _ fun Y' g hg => ?_
-      rw [functorPushforward_up] at hg
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_up] at hg
       have h₂ := ihQ hg
-      rw [functorPushforward_up] at h₂ ⊢
+      rw [Stacks.CategoryTheory.AsSmall.functorPushforward_up] at h₂ ⊢
       exact h₂
 
 /-- `AsSmall.down` is a right adjoint, being half of the equivalence `AsSmall.equiv`. -/
-public noncomputable instance isRightAdjoint_down :
+public noncomputable instance _root_.Stacks.CategoryTheory.AsSmall.isRightAdjoint_down :
     (AsSmall.down : AsSmall.{w} C ⥤ C).IsRightAdjoint :=
   (AsSmall.equiv (C := C)).toAdjunction.isRightAdjoint
 
 /-- `AsSmall.up` is a right adjoint, being half of the equivalence `AsSmall.equiv.symm`. -/
-public noncomputable instance isRightAdjoint_up :
+public noncomputable instance _root_.Stacks.CategoryTheory.AsSmall.isRightAdjoint_up :
     (AsSmall.up : C ⥤ AsSmall.{w} C).IsRightAdjoint :=
   (AsSmall.equiv (C := C)).symm.toAdjunction.isRightAdjoint
 
 /-- Being an equivalence, `AsSmall.down` is representably flat; this is what makes it
 compatible-preserving, the second half of continuity. -/
-public noncomputable instance representablyFlat_down :
+public noncomputable instance _root_.Stacks.CategoryTheory.AsSmall.representablyFlat_down :
     RepresentablyFlat (AsSmall.down : AsSmall.{w} C ⥤ C) :=
   RepresentablyFlat.of_isRightAdjoint _
 
 /-- Being an equivalence, `AsSmall.up` is representably flat. -/
-public noncomputable instance representablyFlat_up :
+public noncomputable instance _root_.Stacks.CategoryTheory.AsSmall.representablyFlat_up :
     RepresentablyFlat (AsSmall.up : C ⥤ AsSmall.{w} C) :=
   RepresentablyFlat.of_isRightAdjoint _
 
 /-- **`AsSmall.down` is a morphism of sites** from the comap precoverage of `K` to `K`. -/
-public instance isContinuous_down (K : Precoverage C) :
+public instance _root_.Stacks.CategoryTheory.AsSmall.isContinuous_down (K : Precoverage C) :
     (AsSmall.down : AsSmall.{w} C ⥤ C).IsContinuous
       (K.comap AsSmall.down).toGrothendieck K.toGrothendieck :=
   Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat _ _)
-    (coverPreserving_down K)
+    (Stacks.CategoryTheory.AsSmall.coverPreserving_down K)
 
 /-- **`AsSmall.up` is a morphism of sites** from `K` to the comap precoverage of `K`. -/
-public instance isContinuous_up (K : Precoverage C) :
+public instance _root_.Stacks.CategoryTheory.AsSmall.isContinuous_up (K : Precoverage C) :
     (AsSmall.up : C ⥤ AsSmall.{w} C).IsContinuous
       K.toGrothendieck (K.comap AsSmall.down).toGrothendieck :=
   Functor.isContinuous_of_coverPreserving (compatiblePreservingOfFlat _ _)
-    (coverPreserving_up K)
+    (Stacks.CategoryTheory.AsSmall.coverPreserving_up K)
 
 variable (K : Precoverage C) (A : Type u₂) [Category.{v₂} A]
 
 /-- **A sheaf on a site, read on its universe-raised copy**: restriction along `AsSmall.down`. -/
-public noncomputable abbrev sheafRaise :
+public noncomputable abbrev _root_.Stacks.CategoryTheory.AsSmall.sheafRaise :
     Sheaf K.toGrothendieck A ⥤
       Sheaf (K.comap (AsSmall.down : AsSmall.{w} C ⥤ C)).toGrothendieck A :=
   AsSmall.down.sheafPushforwardContinuous A
@@ -241,26 +241,26 @@ public noncomputable abbrev sheafRaise :
 
 /-- Raising a sheaf does not change its sections: the underlying presheaf of `sheafRaise.obj F` is
 `AsSmall.down.op ⋙ F.obj`, by definition. -/
-theorem sheafRaise_obj_obj (F : Sheaf K.toGrothendieck A) :
-    ((sheafRaise.{w} K A).obj F).obj = AsSmall.down.op ⋙ F.obj :=
+theorem _root_.Stacks.CategoryTheory.AsSmall.sheafRaise_obj_obj (F : Sheaf K.toGrothendieck A) :
+    ((Stacks.CategoryTheory.AsSmall.sheafRaise.{w} K A).obj F).obj = AsSmall.down.op ⋙ F.obj :=
   rfl
 
 /-- Raising a morphism of sheaves acts on components by reindexing along `AsSmall.down`. -/
-theorem sheafRaise_map_hom_app {F H : Sheaf K.toGrothendieck A} (h : F ⟶ H)
+theorem _root_.Stacks.CategoryTheory.AsSmall.sheafRaise_map_hom_app {F H : Sheaf K.toGrothendieck A} (h : F ⟶ H)
     (Z : AsSmall.{w} C) :
-    ((sheafRaise.{w} K A).map h).hom.app (op Z) = h.hom.app (op (AsSmall.down.obj Z)) :=
+    ((Stacks.CategoryTheory.AsSmall.sheafRaise.{w} K A).map h).hom.app (op Z) = h.hom.app (op (AsSmall.down.obj Z)) :=
   rfl
 
 /-- Raising is faithful: `AsSmall.down` is surjective on objects, so a morphism of sheaves is
 determined by the components of its raising. -/
-public instance faithful_sheafRaise : (sheafRaise.{w} K A).Faithful where
+public instance _root_.Stacks.CategoryTheory.AsSmall.faithful_sheafRaise : (Stacks.CategoryTheory.AsSmall.sheafRaise.{w} K A).Faithful where
   map_injective h :=
     Sheaf.hom_ext <| NatTrans.ext <| funext fun W =>
       congrArg (fun t => t.hom.app (op (AsSmall.up.obj W.unop))) h
 
 /-- Raising is full: a morphism between raised sheaves is the raising of its restriction along
 `AsSmall.up`, since `AsSmall.up ⋙ AsSmall.down` is the identity. -/
-public instance full_sheafRaise : (sheafRaise.{w} K A).Full where
+public instance _root_.Stacks.CategoryTheory.AsSmall.full_sheafRaise : (Stacks.CategoryTheory.AsSmall.sheafRaise.{w} K A).Full where
   map_surjective {_F _H} γ :=
     ⟨⟨{ app := fun W => γ.hom.app (op (AsSmall.up.obj W.unop))
         naturality := fun _ _ g => γ.hom.naturality (AsSmall.up.op.map g) }⟩, rfl⟩
@@ -282,7 +282,7 @@ namespace CategoryTheory.Functor
 /-- **Transfer of a unique-factorisation statement along a fully faithful functor.** If `Φ` is
 full and faithful and the predicates `P` on `F ⟶ H` and `Q` on `Φ F ⟶ Φ H` correspond under `Φ`,
 then a unique solution of `Q` gives a unique solution of `P`. -/
-theorem existsUnique_of_fullyFaithful
+theorem _root_.Stacks.CategoryTheory.Functor.existsUnique_of_fullyFaithful
     {X : Type u₁} [Category.{v₁} X] {Y : Type u₂} [Category.{v₂} Y]
     (Φ : X ⥤ Y) [Φ.Full] [Φ.Faithful] {F H : X}
     (P : (F ⟶ H) → Prop) (Q : (Φ.obj F ⟶ Φ.obj H) → Prop)
@@ -310,7 +310,7 @@ It is a declaration of its own because the only use a consumer has for it is to 
 `CategoryTheory.eqToIso` of it, and an inlined `eqToIso` of the composite `congrArg`
 exhausts the heartbeat budget at `isDefEq` when `D` is a concrete system, while
 the same equality split off as a theorem of its own costs under a second. -/
-theorem comp_transition_eq (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.comp_transition_eq (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) {i j : D.I} (a : i ⟶ j) :
     D.u a ⋙ (u i ⋙ Λ) = u j ⋙ Λ := by
   rw [← Functor.assoc, hu a]
@@ -321,10 +321,10 @@ datum with which `RestrictionIsColimit` and
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit'` hold for a
 strict cocone. Those predicates ask only for an isomorphism, which is what lets them be
 transported into a vocabulary where no equality is available. -/
-def compTransitionIso (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
+def _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) {i j : D.I} (a : i ⟶ j) :
     D.u a ⋙ (u i ⋙ Λ) ≅ u j ⋙ Λ :=
-  eqToIso (comp_transition_eq Λ D u hu a)
+  eqToIso (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.comp_transition_eq Λ D u hu a)
 
 /-- **Reindexing along the transition isomorphism of a strict cocone is reindexing along the
 equality.** With `map_op_compTransitionIso_inv_app`, the bridge between the compatibility
@@ -332,26 +332,26 @@ hypotheses of `RestrictionIsColimit` and
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit'` and the
 `eqToHom` ones that `descent_along_restriction` and `descent_along_restriction'` are stated
 with. -/
-theorem map_op_compTransitionIso_hom_app {A : Type uA} [Category.{vA} A]
-    (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_op_compTransitionIso_hom_app {A : Type uA} [Category.{vA} A]
+    (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
     (G : Eᵒᵖ ⥤ A) {i j : D.I} (a : i ⟶ j) (V : D.C j) :
-    G.map ((compTransitionIso Λ D u hu a).hom.app V).op =
+    G.map ((Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso Λ D u hu a).hom.app V).op =
       G.map (eqToHom (congrArg op (congrArg Λ.obj (Functor.congr_obj (hu a) V).symm))) := by
-  simp only [compTransitionIso, eqToIso.hom, eqToHom_app, eqToHom_op]
+  simp only [Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso, eqToIso.hom, eqToHom_app, eqToHom_op]
 
 /-- `map_op_compTransitionIso_hom_app` for the inverse of the identification. -/
-theorem map_op_compTransitionIso_inv_app {A : Type uA} [Category.{vA} A]
-    (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_op_compTransitionIso_inv_app {A : Type uA} [Category.{vA} A]
+    (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
     (G : Eᵒᵖ ⥤ A) {i j : D.I} (a : i ⟶ j) (V : D.C j) :
-    G.map ((compTransitionIso Λ D u hu a).inv.app V).op =
+    G.map ((Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso Λ D u hu a).inv.app V).op =
       G.map (eqToHom (congrArg op (congrArg Λ.obj (Functor.congr_obj (hu a) V)))) := by
-  simp only [compTransitionIso, eqToIso.inv, eqToHom_app, eqToHom_op]
+  simp only [Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso, eqToIso.inv, eqToHom_app, eqToHom_op]
 
 /-- Reindexing a section of a restricted sheaf along an identification of objects of `C` is
 reindexing along the image identification in `E`. -/
-theorem map_eqToHom_sheafPushforward (F : Sheaf J (Type w)) {Z Z' : C} (e : Z = Z')
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_eqToHom_sheafPushforward (F : Sheaf J (Type w)) {Z Z' : C} (e : Z = Z')
     (x : F.obj.obj (op (Λ.obj Z))) :
     ((Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).obj F).obj.map
         (eqToHom (congrArg op e)) x =
@@ -381,7 +381,7 @@ Everything is phrased through restriction along `u i ⋙ Λ`, with no inverse-im
 sheafification, which is what makes the transport free: `Λ` enters only through the restriction
 functor, whose action on objects and on morphisms is a composite of functors and therefore
 definitional. -/
-theorem descent_along_restriction (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.descent_along_restriction (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
     (hobj : ∀ X : C, ∃ (i : D.I) (Y : D.C i), (u i).obj Y = X)
@@ -422,7 +422,7 @@ theorem descent_along_restriction (D : InverseSystemOfFiniteSites.{v₁, u₁, w
         ((Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).obj F).obj.map
           (eqToHom (congrArg op (Functor.congr_obj (hu a) V).symm)) x :=
     fun a V x => (hψ a V x).trans
-      (map_eqToHom_sheafPushforward K J Λ F (Functor.congr_obj (hu a) V).symm x).symm
+      (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_eqToHom_sheafPushforward K J Λ F (Functor.congr_obj (hu a) V).symm x).symm
   have hg' : ∀ {i j : D.I} (a : j ⟶ i) (V : D.C i)
       (x : ((Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).obj F).obj.obj
         (op ((u i).obj V))),
@@ -431,15 +431,15 @@ theorem descent_along_restriction (D : InverseSystemOfFiniteSites.{v₁, u₁, w
           (eqToHom (congrArg op (Functor.congr_obj (hu a) V)))
           ((g j).app (op ((D.u a).obj V)) ((ψ a).app (op V) x)) :=
     fun a V x => (hg a V x).trans
-      (map_eqToHom_sheafPushforward K J Λ H (Functor.congr_obj (hu a) V) _).symm
-  exact (Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).existsUnique_of_fullyFaithful
+      (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_eqToHom_sheafPushforward K J Λ H (Functor.congr_obj (hu a) V) _).symm
+  exact (Stacks.CategoryTheory.Functor.existsUnique_of_fullyFaithful (Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J)
     _ (fun k => ∀ (i : D.I) (V : D.C i)
       (x : ((Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).obj F).obj.obj
         (op ((u i).obj V))),
       (g i).app (op V) x = k.hom.app (op ((u i).obj V)) x) (fun _ => Iff.rfl)
-    ((isColimit_pullback_pushforward_of_colimit D u hu hobj hhom hhom_inj K hK
+    ((Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.isColimit_pullback_pushforward_of_colimit D u hu hobj hhom hhom_inj K hK
       ((Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).obj F) ψ hψ').2
-      ((Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).obj H) g hg')
+      ((Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).obj H) g hg'))
 
 /-- **`F = colim_i f_i^{-1}f_{i,*}F` read through a family of functors from the levels to the
 ambient site, as a predicate.** The conclusion of
@@ -465,7 +465,7 @@ before any proof runs. The same rule is recorded on
 `CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.SheafSystem` and on
 `Stacks.WeakSites.ColimitGlobalSections.GlobalSectionsIsColimit`. Here `D`, `v` and `F` are
 variables and nothing unfolds. -/
-def RestrictionIsColimit (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (v : ∀ i, D.C i ⥤ E)
+def _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (v : ∀ i, D.C i ⥤ E)
     (hv : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ v i ≅ v j) (F : Sheaf J (Type w)) : Prop :=
   ∀ (H : Sheaf J (Type w))
     (ψ : ∀ {i j : D.I} (a : j ⟶ i),
@@ -488,7 +488,7 @@ Bundling them is what lets the cost of instantiating them at a concrete system b
 declaration of its own: every one of them matches its geometric counterpart syntactically, but the
 budget is per declaration, and the four together with the rest of the telescope of
 `descent_along_restriction` exceed it. -/
-structure ColimitSiteInputs (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
+structure _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w}) (u : ∀ i, D.C i ⥤ C)
     (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j) : Prop where
   /-- Every object of `C` descends to a level. -/
   hobj : ∀ X : C, ∃ (i : D.I) (Y : D.C i), (u i).obj Y = X
@@ -510,18 +510,18 @@ structure ColimitSiteInputs (D : InverseSystemOfFiniteSites.{v₁, u₁, w}) (u 
 inputs taken as one bundle. This is the form a geometric instantiation applies: the bundle is
 built in its own declaration, and nothing here costs the elaborator anything, `D`, `u` and `F`
 being variables. -/
-theorem restrictionIsColimit_of_inputs (D : InverseSystemOfFiniteSites.{v₁, u₁, w})
+theorem _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionIsColimit_of_inputs (D : Stacks.InverseSystemOfFiniteSites.{v₁, u₁, w})
     (u : ∀ i, D.C i ⥤ C) (hu : ∀ {i j : D.I} (a : i ⟶ j), D.u a ⋙ u i = u j)
-    (hin : ColimitSiteInputs K D u hu)
+    (hin : Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs K D u hu)
     [(Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).Full]
     [(Λ.sheafPushforwardContinuous (Type w) K.toGrothendieck J).Faithful]
     (F : Sheaf J (Type w)) :
-    RestrictionIsColimit J D (fun i => u i ⋙ Λ) (compTransitionIso Λ D u hu) F := by
+    Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit J D (fun i => u i ⋙ Λ) (Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso Λ D u hu) F := by
   intro H ψ hψ g hg
-  refine descent_along_restriction K J Λ D u hu hin.hobj hin.hhom hin.hhom_inj hin.hK F H ψ
+  refine Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.descent_along_restriction K J Λ D u hu hin.hobj hin.hhom hin.hhom_inj hin.hK F H ψ
     (fun a V x => ?_) g (fun a V x => ?_)
-  · rw [hψ a V x, map_op_compTransitionIso_hom_app]
-  · rw [hg a V x, map_op_compTransitionIso_inv_app]
+  · rw [hψ a V x, Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_op_compTransitionIso_hom_app]
+  · rw [hg a V x, Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.map_op_compTransitionIso_inv_app]
 
 end CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites
 
@@ -531,7 +531,7 @@ The two crossings, carried out for the system of sites of Stacks 0EYL. -/
 
 namespace Stacks.EtaleCohomology.AffineLimitCohomology
 
-open AlgebraicGeometry CategoryTheory.Sites.InverseSystem
+open _root_.AlgebraicGeometry _root_.CategoryTheory.Sites.InverseSystem
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{max u v}) (c : Cone D)
@@ -571,7 +571,7 @@ instance isContinuous_limitToSmallEtale :
   have _h1 : (AsSmall.down : limitSite D c B hX ⥤ _).IsContinuous
       (limitSitePrecoverage D c B hX).toGrothendieck
       (AlgebraicGeometry.SmallAffineEtale.topology B c.pt hX) :=
-    AsSmall.isContinuous_down (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
+    CategoryTheory.AsSmall.isContinuous_down (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
   Functor.isContinuous_comp (AsSmall.down)
     (AlgebraicGeometry.SmallAffineEtale.inclusion B c.pt hX) _
     (AlgebraicGeometry.SmallAffineEtale.topology B c.pt hX) _
@@ -585,7 +585,7 @@ instance full_limitRestriction :
       (AlgebraicGeometry.SmallEtale.topology B c.pt hX)).Full :=
   inferInstanceAs
     (((AlgebraicGeometry.SmallAffineEtale.sheafEquiv B c.pt hX).inverse ⋙
-      AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
+      CategoryTheory.AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
         (Type (max u v + 1))).Full)
 
 /-- Restriction along the composite crossing is faithful, for the same reason. -/
@@ -595,7 +595,7 @@ instance faithful_limitRestriction :
       (AlgebraicGeometry.SmallEtale.topology B c.pt hX)).Faithful :=
   inferInstanceAs
     (((AlgebraicGeometry.SmallAffineEtale.sheafEquiv B c.pt hX).inverse ⋙
-      AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
+      CategoryTheory.AsSmall.sheafRaise (AlgebraicGeometry.SmallAffineEtale.precoverage B c.pt hX)
         (Type (max u v + 1))).Faithful)
 
 /-- **Restriction of sheaves of sets along the composite crossing.** This is the functor that
@@ -672,7 +672,7 @@ one elaborated against the machinery's variable `u` -- is definitionally but not
 motive the theorem's own statement carries; deciding them is a heartbeat timeout, while rewriting
 the goal with the equivalence closes it outright. -/
 theorem colimitSiteInputs_toLimitSmall :
-    InverseSystemOfFiniteSites.ColimitSiteInputs (limitSitePrecoverage D c B hX)
+    CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.ColimitSiteInputs (limitSitePrecoverage D c B hX)
       (sys D c B hD hX hc) (toLimitSmall D c B hD hX hc)
       (toLimitSmall_transition D c B hD hX hc) where
   hobj := toLimitSmall_obj_descends D c B hD hX hc
@@ -722,13 +722,13 @@ Mathlib's small étale site; that declaration and this one are the covering set 
 @[stacks 0EYN "part (2): `F = colim_i p_i^{-1}p_{i,*}F`, on the site of Stacks 021B"]
 theorem restrictionIsColimit_limitToSmallEtale
     (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B c.pt hX) (Type (max u v + 1))) :
-    InverseSystemOfFiniteSites.RestrictionIsColimit
+    CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.RestrictionIsColimit
       (AlgebraicGeometry.SmallEtale.topology B c.pt hX) (sys D c B hD hX hc)
       (fun i => toLimitSmall D c B hD hX hc i ⋙ limitToSmallEtale D c B hX)
-      (InverseSystemOfFiniteSites.compTransitionIso (limitToSmallEtale D c B hX)
+      (CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.compTransitionIso (limitToSmallEtale D c B hX)
         (sys D c B hD hX hc) (toLimitSmall D c B hD hX hc)
         (toLimitSmall_transition D c B hD hX hc)) F :=
-  InverseSystemOfFiniteSites.restrictionIsColimit_of_inputs
+  CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites.restrictionIsColimit_of_inputs
     (limitSitePrecoverage D c B hX) (AlgebraicGeometry.SmallEtale.topology B c.pt hX)
     (limitToSmallEtale D c B hX) (sys D c B hD hX hc) (toLimitSmall D c B hD hX hc)
     (toLimitSmall_transition D c B hD hX hc) (colimitSiteInputs_toLimitSmall D c B hD hX hc) F

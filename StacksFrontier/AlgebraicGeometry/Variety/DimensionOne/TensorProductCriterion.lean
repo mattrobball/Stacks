@@ -39,6 +39,7 @@ and is not needed in the statement of this criterion.
 
 @[expose] public section
 
+namespace Stacks
 /-- In a subring of a field that is itself a field, the inverse of a nonzero element lies in it. -/
 private theorem inv_mem_of_isField {K : Type*} [Field K] {S : Subring K} (hS : IsField S)
     {x : K} (hx : x ∈ S) (hx0 : x ≠ 0) : x⁻¹ ∈ S := by
@@ -53,6 +54,7 @@ private theorem ValuationSubring.not_isField_of_mem_nonunits {K : Type*} [Field 
     (inv_mem_of_isField (S := V.toSubring) hf (V.nonunits_subset hc) hc0)
 
 namespace Subring
+open scoped _root_.Subring
 
 universe u
 
@@ -125,9 +127,10 @@ public theorem not_surjective_tensorProduct_iff_exists_isDiscreteValuationRing
       exact hAO a.property
     have hDVR : IsDiscreteValuationRing V :=
       (valuation_ring_noetherian_iff_dvr_or_field V).mp hNoeth |>.resolve_right
-        (V.not_isField_of_mem_nonunits (hI_nonunits ⟨c, hcI, rfl⟩) fun hz => hc0 (Subtype.ext hz))
+        ((Stacks.ValuationSubring.not_isField_of_mem_nonunits V (hI_nonunits ⟨c, hcI, rfl⟩)) fun hz => hc0 (Subtype.ext hz))
     exact ⟨V.toSubring, hDVR, hAO, hBC.trans hCV⟩
   · rintro ⟨O, hDVR, hAO, hBO⟩
     exact not_surjective_tensorProduct_of_le_isDiscreteValuationRing hAO hBO
 
 end Subring
+end Stacks

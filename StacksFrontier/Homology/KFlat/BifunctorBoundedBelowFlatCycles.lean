@@ -26,11 +26,13 @@ K-flat for `F`, then the complex `Φ(K)` is K-flat for `F`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.HomologicalComplex
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B C D : Type*} [Category A] [Category B] [Category C] [Category D]
   [Preadditive A] [Abelian B] [Abelian C] [Abelian D]
@@ -78,3 +80,4 @@ theorem kFlat_mapHomologicalComplex_of_isStrictlyGE (Φ : C ⥤ B) [Φ.Additive]
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

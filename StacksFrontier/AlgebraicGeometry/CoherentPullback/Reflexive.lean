@@ -75,7 +75,7 @@ The stalk of the pullback is the base change along the map of local rings by Tag
 is flat because `f` is, the local rings are Noetherian domains because the schemes are integral
 and locally Noetherian, and the stalk of `G` is a finite module because `G` is of finite type; so
 `isReflexive_baseChange_of_flat` applies. -/
-public theorem isReflexive_pullback_stalk {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+public theorem isReflexive_pullback_stalk {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (f : X ⟶ Y) [Flat f] (G : Y.Modules)
     [G.IsFiniteType] (x : X)
     (hG : Module.IsReflexive (ringStalk Y.sheaf (f.base x)) (modStalk G (f.base x))) :
@@ -83,7 +83,7 @@ public theorem isReflexive_pullback_stalk {X Y : Scheme.{u}} [IsIntegral X] [IsI
       (modStalk ((Scheme.Modules.pullback f).obj G) x) := by
   let _ : Algebra (ringStalk Y.sheaf (f.base x)) (ringStalk X.sheaf x) :=
     (f.stalkMap x).hom.toAlgebra
-  have key (S : Scheme.{u}) [IsIntegral S] [IsLocallyNoetherian S] (s : S) :
+  have key (S : Scheme.{u}) [AlgebraicGeometry.IsIntegral S] [IsLocallyNoetherian S] (s : S) :
       IsDomain (ringStalk S.sheaf s) ∧ IsNoetherianRing (ringStalk S.sheaf s) :=
     ⟨inferInstanceAs (IsDomain (S.presheaf.stalk s)),
       inferInstanceAs (IsNoetherianRing (S.presheaf.stalk s))⟩
@@ -112,11 +112,11 @@ coherence of `f^*G`, which the source half needs, is `AlgebraicGeometry.isCohere
 and that declaration carries the coherence clause of the tag. -/
 @[stacks 0EBF "reflexivity of the pullback"]
 public theorem isReflexive_pullback {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    (f : X ⟶ Y) [Flat f] (G : Y.Modules) [G.IsCoherent] (hG : IsReflexive G) :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
+    (f : X ⟶ Y) [Flat f] (G : Y.Modules) [(Root.SheafOfModules.IsCoherent G)] (hG : IsReflexive G) :
     IsReflexive ((Scheme.Modules.pullback f).obj G) := by
-  have hcohX : ((Scheme.Modules.pullback f).obj G).IsCoherent := isCoherent_pullback f G
-  have hftG : G.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hcohX : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj G)) := isCoherent_pullback f G
+  have hftG : G.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hstalkG := (isReflexive_iff_forall_isReflexive_stalk_of_isCoherent Y G
     inferInstance).mp hG
   exact (isReflexive_iff_forall_isReflexive_stalk_of_isCoherent X _ hcohX).mpr

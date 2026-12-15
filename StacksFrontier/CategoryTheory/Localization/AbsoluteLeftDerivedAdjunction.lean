@@ -29,9 +29,10 @@ whenever the left derived functor of `L` is computed by resolutions.
   no absoluteness hypothesis at all, from a resolving class.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor
   CategoryTheory.LeftDerivedByResolutions
 
 universe v₁ v₂ u₁ u₂
@@ -104,6 +105,7 @@ public lemma isRightDerivedFunctor_mapDerivedCategory_comp_of_exact
 end Functor
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {L : A ⥤ B} {R : B ⥤ A} [L.Additive] [R.Additive]
   [PreservesFiniteLimits R] [PreservesFiniteColimits R]
@@ -125,7 +127,7 @@ public def derivedMapDerivedCategoryOfAbsolute (adj : L ⊣ R)
     LL ⊣ R.mapDerivedCategory :=
   letI := Functor.isRightDerivedFunctor_mapDerivedCategory_of_exact R
   letI := Functor.isRightDerivedFunctor_mapDerivedCategory_comp_of_exact R LL
-  (adj.mapHomotopyCategoryAdjunction (ComplexShape.up ℤ)).derived
+  ((mapHomotopyCategoryAdjunction adj (ComplexShape.up ℤ))).derived
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
     (HomotopyCategory.quasiIso B (ComplexShape.up ℤ))
     α R.mapDerivedCategoryFactorsh.inv
@@ -168,3 +170,4 @@ end Adjunction
 end CategoryTheory
 
 end
+end Stacks

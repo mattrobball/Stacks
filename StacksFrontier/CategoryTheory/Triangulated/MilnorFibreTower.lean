@@ -206,7 +206,7 @@ public def towerProduct :
 tower. -/
 public def oneMinusShift (F : ℕᵒᵖ ⥤ CochainComplex A ℤ) :
     towerProductObj F ⟶ towerProductObj F :=
-  familyDifference (fun n : ℕ ↦ F.obj ⟨n⟩) fun n ↦ F.map (homOfLE (Nat.le_succ n)).op
+  CategoryTheory.Pretriangulated.familyDifference (fun n : ℕ ↦ F.obj ⟨n⟩) fun n ↦ F.map (homOfLE (Nat.le_succ n)).op
 
 /-- The components of the Milnor endomorphism are the identity minus the transition map. -/
 @[reassoc (attr := simp)]
@@ -214,13 +214,13 @@ public theorem oneMinusShift_π (F : ℕᵒᵖ ⥤ CochainComplex A ℤ) (n : �
     oneMinusShift F ≫ Pi.π (fun k : ℕ ↦ F.obj ⟨k⟩) n =
       Pi.π (fun k : ℕ ↦ F.obj ⟨k⟩) n -
         Pi.π (fun k : ℕ ↦ F.obj ⟨k⟩) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op :=
-  familyDifference_π _ _ n
+  CategoryTheory.Pretriangulated.familyDifference_π _ _ n
 
 /-- Strict maps of towers commute with the Milnor endomorphism. -/
 @[reassoc]
 public theorem towerProduct_map_naturality {F G : ℕᵒᵖ ⥤ CochainComplex A ℤ} (f : F ⟶ G) :
     towerProductMap f ≫ oneMinusShift G = oneMinusShift F ≫ towerProductMap f :=
-  piMap_familyDifference (fun n ↦ f.app ⟨n⟩) fun _ ↦ (f.naturality _).symm
+  CategoryTheory.Pretriangulated.piMap_familyDifference (fun n ↦ f.app ⟨n⟩) fun _ ↦ (f.naturality _).symm
 
 /-! ### The strict Milnor fibre -/
 

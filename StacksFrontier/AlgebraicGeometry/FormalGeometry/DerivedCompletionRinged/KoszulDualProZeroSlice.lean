@@ -61,9 +61,9 @@ namespace Stacks.KoszulProZero
 section Slice
 
 variable (Y : Scheme.{u}) [IsLocallyNoetherian Y] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
-  (ℱ : Y.Modules) [ℱ.IsCoherent] (U : Y.affineOpens)
+  (ℱ : Y.Modules) [(Root.SheafOfModules.IsCoherent ℱ)] (U : Y.affineOpens)
 
 /-- **The cohomology sheaves of the tower of the Koszul formula of [Stacks, Tag 0A0E] are
 pro-zero away from the degree carrying the quotient, on the slice site over an affine open.**
@@ -87,9 +87,9 @@ degree `0` carrying the quotient `ℱ/(f_1^{n+1}, …, f_r^{n+1})ℱ`. -/
 @[sga "2 II Lemma11" "special case"]
 theorem exists_koszulDualSystemOn_over_homologyMap_eq_zero (n : ℕ) (p : ℤ) (hp : p < r) :
     ∃ (m : ℕ) (hnm : n ≤ m), HomologicalComplex.homologyMap
-      ((_root_.AlgebraicGeometry.RingedSite.koszulDualSystemOn
+      ((AlgebraicGeometry.RingedSite.koszulDualSystemOn
           ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over U.val)
-          (fun i => _root_.AlgebraicGeometry.RingedSite.globalSectionOver
+          (fun i => AlgebraicGeometry.RingedSite.globalSectionOver
             (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf) U.val (f i))
           ((SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
               (_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).O)) U.val).obj
@@ -104,7 +104,7 @@ theorem exists_koszulDualSystemOn_over_homologyMap_eq_zero (n : ℕ) (p : ℤ) (
     AlgebraicGeometry.moduleFinite_sections_on_affine ℱ U.val U.property
   refine exists_koszulDualSystemOn_homologyMap_eq_zero_of_model
     ((_root_.Stacks.SheafOfModules.opensRingedSite Y.sheaf).over U.val) _ _
-    Γ(Y, U.val) (fun i => RingedSite.globalSectionVal (f i) (op U.val))
+    Γ(Y, U.val) (fun i => AlgebraicGeometry.RingedSite.globalSectionVal (f i) (op U.val))
     (ModuleCat.of Γ(Y, U.val) Γ(ℱ, U.val)) (fun W => ?_) n p hp
   refine ⟨fun Z _ => ∃ g : Γ(Y, U.val), Z = Over.mk (homOfLE (Y.basicOpen_le g)), ?_, ?_⟩
   · intro x hx
@@ -116,7 +116,7 @@ theorem exists_koszulDualSystemOn_over_homologyMap_eq_zero (n : ℕ) (p : ℤ) (
   · rintro Z i ⟨g, rfl⟩
     refine ⟨basicOpenRestrict Y U.val g, ModuleCat.of Γ(Y, U.val) Γ(Y, Y.basicOpen g),
       fun j => ?_, flat_sections_basicOpen Y U g, ⟨basicOpenModelIso Y ℱ U g⟩⟩
-    rw [RingedSite.globalSectionVal_globalSectionOver]
+    rw [AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOver]
     exact basicOpenRestrict_globalSectionVal Y f U.val g j
 
 end Slice

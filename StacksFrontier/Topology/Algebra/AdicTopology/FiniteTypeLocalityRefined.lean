@@ -30,6 +30,7 @@ strengthened form lives here under a primed name.
   type is a local property of morphisms of countably indexed weakly admissible topological rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -83,3 +84,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

@@ -114,9 +114,9 @@ public lemma exists_mem_coveringSet_ext_restriction_eq_zero (S : Set (Sheaf J (T
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (M : Sheaf J Ab.{u}) (n : ℕ)
     (e : Abelian.Ext.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) M (n + 1)) :
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) M (n + 1)) :
     ∃ K ∈ S, Sheaf.IsLocallySurjective (terminal.from K) ∧
-      (Abelian.Ext.mk₀ ((Presheaf.freeAbelianSheaf J).map (terminal.from K).hom)).comp e
+      (Abelian.Ext.mk₀ ((CategoryTheory.Presheaf.freeAbelianSheaf J).map (terminal.from K).hom)).comp e
         (zero_add _) = 0 := by
   let L := Sheaf.composeAndSheafify J AddCommGrpCat.free
   let U := sheafForget (D := Ab.{u}) J
@@ -134,7 +134,7 @@ public lemma exists_mem_coveringSet_ext_restriction_eq_zero (S : Set (Sheaf J (T
     rwa [show pullback.snd (U.map f) (adj.unit.app T) = terminal.from Q from
       terminal.hom_ext _ _] at hq
   obtain ⟨K, hK, ⟨g⟩, hg⟩ :=
-    Sheaf.exists_mem_hom_isLocallySurjective_terminal_of_coveringSet h_terminal h_lift Q hQ
+    CategoryTheory.Sheaf.exists_mem_hom_isLocallySurjective_terminal_of_coveringSet h_terminal h_lift Q hQ
   let v : K ⟶ U.obj P := g ≫ pullback.fst (U.map f) (adj.unit.app T)
   let m : L.obj K ⟶ P := (adj.homEquiv K P).symm v
   have hv : v ≫ U.map f = terminal.from K ≫ adj.unit.app T := by
@@ -157,7 +157,7 @@ public lemma exists_mem_coveringSet_ext_restriction_eq_zero (S : Set (Sheaf J (T
 
 /-- The free abelian sheaf on the final sheaf of sets is the constant sheaf `**Z**^♯`. -/
 public def freeAbelianSheafTerminalIsoConstantSheaf :
-    (Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj ≅
+    (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj ≅
       (constantSheaf J Ab.{u}).obj (AddCommGrpCat.of (ULift.{u} ℤ)) := by
   let T := ⊤_ (Sheaf J (Type u))
   letI (W : Cᵒᵖ) : Unique (T.obj.obj W) :=
@@ -188,17 +188,17 @@ variable {I : Type u} [SmallCategory I] [IsFiltered I]
 
 /-- The free abelian Čech complex of `K ⟶ *`. -/
 private abbrev freeCech (K : Sheaf J (Type u)) :=
-  (SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk (terminal.from K).hom).cechNerve
+  (CategoryTheory.SimplicialObject.freeAbelianSheafComplexFunctor J).obj (Arrow.mk (terminal.from K).hom).cechNerve
 
 /-- The functor `Hom(-, Y)` commutes with the colimit on the degree-`i` term of the free Čech
 complex as soon as `Ext^0(**Z**_{K^{i+1}}^♯, -)` does. -/
 private lemma isIso_colimit_post_freeCech_obj (K : Sheaf J (Type u)) {I : Type u}
     [SmallCategory I] [IsFiltered I] (G : I ⥤ Sheaf J Ab.{u}) (i : ℕ)
     (h0 : IsIso (colimit.post G (Abelian.extFunctorObj.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj) 0))) :
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj) 0))) :
     IsIso (colimit.post G (preadditiveCoyoneda.obj (op ((freeCech J K).X i)))) := by
   have h1 : IsIso (colimit.post G (preadditiveCoyoneda.obj
-      (op ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj)))) :=
+      (op ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj)))) :=
     isIso_colimit_post_of_iso G (ModuleSheafCohomology.extZeroIsoCoyoneda _)
   exact isIso_colimit_post_of_iso G
     (preadditiveCoyoneda.mapIso (CoveringSet.freeCechObjIso J K i).op)
@@ -220,12 +220,12 @@ private lemma ext_eq_zero_of_freeCech_tower {K : Sheaf J (Type u)}
       ∀ a : Abelian.Ext.{u} ((freeCech J K).X i) Y q, a = 0)
     (hext : ∀ a : (freeCech J K).opcycles (n + 1) ⟶ Y,
       ∃ b : (freeCech J K).X n ⟶ Y, (freeCech J K).fromOpcycles (n + 1) n ≫ b = a)
-    (e : Abelian.Ext.{u} ((Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) Y (n + 1))
-    (hkill : (Abelian.Ext.mk₀ ((Presheaf.freeAbelianSheaf J).map (terminal.from K).hom)).comp e
+    (e : Abelian.Ext.{u} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) Y (n + 1))
+    (hkill : (Abelian.Ext.mk₀ ((CategoryTheory.Presheaf.freeAbelianSheaf J).map (terminal.from K).hom)).comp e
       (zero_add _) = 0) : e = 0 := by
   let X := freeCech J K
   let E : X.opcycles 0 ≅
-      (Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj :=
+      (CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj :=
     CoveringSet.freeCechOpcyclesZeroIso J (terminal.from K) hf
   let eX : Abelian.Ext.{u} (X.opcycles 0) Y (n + 1) :=
     (Abelian.Ext.mk₀ E.hom).comp e (zero_add _)
@@ -245,7 +245,7 @@ private lemma ext_eq_zero_of_freeCech_tower {K : Sheaf J (Type u)}
 /-- If every class in `Ext^{n+1}(**Z**^♯, M)` vanishes, then so does `H^{n+1}(C, M)`. -/
 private lemma isZero_rightDerived_globalSections_of_ext_eq_zero (M : Sheaf J Ab.{u}) (n : ℕ)
     (h : ∀ e : Abelian.Ext.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) M (n + 1), e = 0) :
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) M (n + 1), e = 0) :
     IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj M) := by
   have hZ (e : Abelian.Ext.{u}
       ((constantSheaf J Ab.{u}).obj (AddCommGrpCat.of (ULift.{u} ℤ))) M (n + 1)) : e = 0 :=
@@ -272,8 +272,8 @@ public lemma ext_eq_zero_of_coveringSet (S : Set (Sheaf J (Type u)))
     (n : ℕ) (G : I ⥤ Sheaf J Ab.{u}) (hG : ∀ i, Injective (G.obj i))
     (hlocal : ∀ K ∈ S, ∀ (r q : ℕ), q < n + 1 → ∀ D : I ⥤ Sheaf J Ab.{u},
       IsIso (colimit.post D (Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q)))
-    (e : Abelian.Ext.{u} ((Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj)
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q)))
+    (e : Abelian.Ext.{u} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj)
       (colimit G) (n + 1)) : e = 0 := by
   obtain ⟨K, hK, hf, hkill⟩ :=
     exists_mem_coveringSet_ext_restriction_eq_zero J S h_terminal h_lift (colimit G) n e
@@ -283,7 +283,7 @@ public lemma ext_eq_zero_of_coveringSet (S : Set (Sheaf J (Type u)))
   · obtain ⟨q', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
     have := hlocal K hK (i + 1) (q' + 1) (by omega) G
     have hz : IsZero ((Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj)
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj)
           (q' + 1)).obj (colimit G)) :=
       isZero_extFunctorObj_colimit_of_injective _ q' G hG
     exact ext_eq_zero_of_iso_first (CoveringSet.freeCechObjIso J K i) (q' + 1)
@@ -305,7 +305,7 @@ public lemma isZero_rightDerived_globalSections_colimit_of_isIso (S : Set (Sheaf
     (n : ℕ) (G : I ⥤ Sheaf J Ab.{u}) (hG : ∀ i, Injective (G.obj i))
     (hlocal : ∀ K ∈ S, ∀ (r q : ℕ), q < n + 1 → ∀ D : I ⥤ Sheaf J Ab.{u},
       IsIso (colimit.post D (Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q))) :
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q))) :
     IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj (colimit G)) :=
   isZero_rightDerived_globalSections_of_ext_eq_zero J _ n
     (ext_eq_zero_of_coveringSet J S h_terminal h_lift n G hG hlocal)
@@ -329,13 +329,13 @@ public lemma ext_eq_zero_of_coveringSet_of_acyclic (S : Set (Sheaf J (Type u)))
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (n : ℕ) (G : I ⥤ Sheaf J Ab.{u})
     (hGloc : ∀ K ∈ S, ∀ (r q : ℕ), 0 < q → ∀ j : I, IsZero ((Abelian.extFunctorObj.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q).obj (G.obj j)))
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q).obj (G.obj j)))
     (hGglob : ∀ j : I, ∀ a : Abelian.Ext.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) (G.obj j) (n + 1), a = 0)
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) (G.obj j) (n + 1), a = 0)
     (hlocal : ∀ K ∈ S, ∀ (r q : ℕ), q < n + 1 → ∀ D : I ⥤ Sheaf J Ab.{u},
       IsIso (colimit.post D (Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q)))
-    (e : Abelian.Ext.{u} ((Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj)
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q)))
+    (e : Abelian.Ext.{u} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj)
       (colimit G) (n + 1)) : e = 0 := by
   obtain ⟨K, hK, hf, hkill⟩ :=
     exists_mem_coveringSet_ext_restriction_eq_zero J S h_terminal h_lift (colimit G) n e
@@ -345,7 +345,7 @@ public lemma ext_eq_zero_of_coveringSet_of_acyclic (S : Set (Sheaf J (Type u)))
   · obtain ⟨q', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : q ≠ 0)
     have := hlocal K hK (i + 1) (q' + 1) (by omega) G
     have hz : IsZero ((Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj)
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K (i + 1)).obj)
           (q' + 1)).obj (colimit G)) :=
       isZero_extFunctorObj_colimit_of_isZero _ (q' + 1) G
         (fun j => hGloc K hK (i + 1) (q' + 1) (by omega) j)
@@ -373,14 +373,14 @@ public lemma isZero_rightDerived_globalSections_colimit_of_acyclic (S : Set (She
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (n : ℕ) (G : I ⥤ Sheaf J Ab.{u})
     (hGloc : ∀ K ∈ S, ∀ (r q : ℕ), 0 < q → ∀ j : I, IsZero ((Abelian.extFunctorObj.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q).obj (G.obj j)))
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q).obj (G.obj j)))
     (hGglob : ∀ j : I, IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj (G.obj j)))
     (hlocal : ∀ K ∈ S, ∀ (r q : ℕ), q < n + 1 → ∀ D : I ⥤ Sheaf J Ab.{u},
       IsIso (colimit.post D (Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q))) :
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q))) :
     IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj (colimit G)) := by
   have hGglob' (j : I) (a : Abelian.Ext.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) (G.obj j) (n + 1)) :
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (⊤_ (Sheaf J (Type u))).obj) (G.obj j) (n + 1)) :
       a = 0 := by
     have h1 : IsZero ((Abelian.extFunctorObj.{u}
         ((constantSheaf J Ab.{u}).obj (AddCommGrpCat.of (ULift.{u} ℤ)))
@@ -415,17 +415,17 @@ public lemma isZero_rightDerived_globalSections_colimit_of_vanishesOnObjects
       ∃ U : C, Nonempty ((CoveringSet.sheafPower J K r).obj.RepresentableBy U))
     (hterm : ∃ U : C, Nonempty ((⊤_ (Sheaf J (Type u))).obj.RepresentableBy U))
     (hG : ∀ j : I, ∀ (U : C) (Q : Cᵒᵖ ⥤ Type u), Q.RepresentableBy U → ∀ p : ℕ, 1 ≤ p →
-      Subsingleton (Abelian.Ext.{u} ((Presheaf.freeAbelianSheaf J).obj Q) (G.obj j) p))
+      Subsingleton (Abelian.Ext.{u} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj Q) (G.obj j) p))
     (hlocal : ∀ K ∈ S, ∀ (r q : ℕ), q < n + 1 → ∀ D : I ⥤ Sheaf J Ab.{u},
       IsIso (colimit.post D (Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q))) :
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q))) :
     IsZero (((Sheaf.Γ J Ab.{u}).rightDerived (n + 1)).obj (colimit G)) := by
   refine isZero_rightDerived_globalSections_colimit_of_acyclic J S h_terminal h_lift n G
     (fun K hK r q hq j => ?_) (fun j => ?_) hlocal
   · obtain ⟨U, ⟨hU⟩⟩ := hpow K hK r
     have hsub := hG j U _ hU q hq
     change IsZero (AddCommGrpCat.of (Abelian.Ext.{u}
-      ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) (G.obj j) q))
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) (G.obj j) q))
     exact AddCommGrpCat.isZero_of_subsingleton _
   · obtain ⟨U, ⟨hU⟩⟩ := hterm
     have hsub0 := hG j U _ hU (n + 1) (by omega)
@@ -445,10 +445,10 @@ public lemma isIso_colimit_post_rightDerived_globalSections_of_isIso_colimit_pos
         ∃ K' ∈ S, ∃ g : K' ⟶ G, Sheaf.IsLocallySurjective (g ≫ f))
     (h_product : ∀ K ∈ S, ∀ K' ∈ S,
       ∃ K'' ∈ S, ∃ f : K'' ⟶ K ⨯ K', Sheaf.IsLocallySurjective f)
-    (h_quasiCompact : ∀ K ∈ S, Sheaf.IsQuasiCompact K)
+    (h_quasiCompact : ∀ K ∈ S, CategoryTheory.Sheaf.IsQuasiCompact K)
     (hlocal : ∀ K ∈ S, ∀ (r q : ℕ), ∀ D : I ⥤ Sheaf J Ab.{u},
       IsIso (colimit.post D (Abelian.extFunctorObj.{u}
-        ((Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q)))
+        ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (CoveringSet.sheafPower J K r).obj) q)))
     (p : ℕ) (F : I ⥤ Sheaf J Ab.{u}) :
     IsIso (colimit.post F ((Sheaf.Γ J Ab.{u}).rightDerived p)) :=
   isIso_colimit_post_rightDerived_globalSections_of_acyclic J S h_terminal h_lift h_product

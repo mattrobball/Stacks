@@ -107,7 +107,7 @@ W.presheaf` for `?Z`. The specialized instances are the general one applied to
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.SheafOfModules.TensorPower (restrictTensorSheafIso restrictTensorSheafIso_naturality)
 
@@ -356,7 +356,7 @@ instance hasTotal_mapBicomplex_restrictFunctor
           (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj K).obj L))
       (ComplexShape.up ℤ) :=
   HomologicalComplex₂.hasTotal_of_iso
-    (Functor.mapBifunctorBicomplexIso
+    (CategoryTheory.Functor.mapBifunctorBicomplexIso
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} (restrictToOpen W U).sheaf)
       (restrictFunctor W U) (restrictFunctor W U) (restrictFunctor W U)

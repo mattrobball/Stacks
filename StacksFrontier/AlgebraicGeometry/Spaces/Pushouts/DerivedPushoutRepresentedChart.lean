@@ -52,6 +52,7 @@ private lemmas of this file.
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -61,13 +62,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe t₁ t₂ t₃ t₄ w₁ w₂ w₃ w₄ u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -122,13 +124,13 @@ private theorem isAffineHom_of_isThickeningHom_of_comp_eq {X X' Y Y' : Algebraic
   have hbig : IsPullback (pullback.fst i (pullback.fst a gs)).hom
       ((pullback.snd i (pullback.fst a gs)).hom ≫ (pullback.snd a gs).hom) (i ≫ a).hom g :=
     (AlgebraicSpaces.isPullback_hom B S hS hP).paste_vert (AlgebraicSpaces.isPullback_hom B S hS hQ)
-  have hPaff : IsAffineSpace B S hS (pullback i (pullback.fst a gs)).obj :=
+  have hPaff : IsAffineSpace B S hS (Limits.pullback i (pullback.fst a gs)).obj :=
     (isAffineSpace_yoneda B S hS _ W.property).of_iso (hpq.isoIsPullback _ _ hbig)
   -- the base change of `i` is a thickening, so the base change of `a` is affine
   have hth : IsThickeningHom B S hS (pullback.snd i (pullback.fst a gs)) :=
     C1573.isThickeningHom_fst_of_isPullback B S hS hP.flip hi
   obtain ⟨T', hT', ⟨e⟩⟩ := isAffineSpace_of_isClosedImmersion_of_isSurjective B S hS _
-    (pullback i (pullback.fst a gs)).property (pullback a gs).property hth.isClosedImmersion
+    (Limits.pullback i (pullback.fst a gs)).property (Limits.pullback a gs).property hth.isClosedImmersion
     hth.surjective_pointsMap hPaff
   refine ⟨⟨T', hT'⟩, e.inv ≫ (pullback.fst a gs).hom,
     Yoneda.fullyFaithful.preimage (e.inv ≫ (pullback.snd a gs).hom), ?_⟩
@@ -142,9 +144,9 @@ private alias isAffineHom_pushout_inl' := AlgebraicGeometry.Space.isAffineHom_pu
 /-- **An algebraic space affine over an affine object of the site is represented by an affine
 object.** -/
 private theorem exists_iso_representedAlgebraicSpace_of_isAffineHom {P : AlgebraicSpaces B S hS}
-    {U : BigFppfOver B S hS} (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    {U : BigFppfOver B S hS} (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (p : P ⟶ representedAlgebraicSpace B S hS U) (hp : IsAffineHom B S hS p.hom) :
-    ∃ (V : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
+    ∃ (V : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)),
       Nonempty (representedAlgebraicSpace B S hS V ≅ P) := by
   obtain ⟨W, p', q, hpb⟩ := hp ⟨U, hU⟩ (𝟙 _)
   have : IsIso p' := by
@@ -176,15 +178,15 @@ private theorem exists_representedAffine_chartSquare {X X' Y : AlgebraicSpaces B
     (hW : IsAffineChart B S hS (pushout i f).obj W)
     (hX'W : IsAffineHom B S hS
       (pullback.snd (pushout.inl i f) (chartToSpace B S hS (pushout i f) W)).hom) :
-    ∃ (UY UX UX' : BigFppfOver B S hS) (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj UY))
-      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj UX))
-      (_ : IsAffine ((BigFppfOver.toScheme B S hS).obj UX'))
+    ∃ (UY UX UX' : BigFppfOver B S hS) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UY))
+      (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UX))
+      (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UX'))
       (eY : representedAlgebraicSpace B S hS UY ≅
-        pullback (pushout.inr i f) (chartToSpace B S hS (pushout i f) W))
+        Limits.pullback (pushout.inr i f) (chartToSpace B S hS (pushout i f) W))
       (eX : representedAlgebraicSpace B S hS UX ≅
         chartCubeX f (pushout.inr i f) (chartToSpace B S hS (pushout i f) W))
       (eX' : representedAlgebraicSpace B S hS UX' ≅
-        pullback (pushout.inl i f) (chartToSpace B S hS (pushout i f) W))
+        Limits.pullback (pushout.inl i f) (chartToSpace B S hS (pushout i f) W))
       (gi : UX ⟶ UX') (gf : UX ⟶ UY) (gf' : UX' ⟶ chartObj B S hS W)
       (gj : UY ⟶ chartObj B S hS W),
       gi ≫ gf' = gf ≫ gj ∧
@@ -199,7 +201,7 @@ private theorem exists_representedAffine_chartSquare {X X' Y : AlgebraicSpaces B
   set j := pushout.inr i f
   set f' := pushout.inl i f
   set h := chartToSpace B S hS (pushout i f) W
-  have hUW : IsAffine ((BigFppfOver.toScheme B S hS).obj (chartObj B S hS W)) := hW
+  have hUW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (chartObj B S hS W)) := hW
   have hjW : IsAffineHom B S hS (pullback.snd j h).hom :=
     isAffineHom_of_isPullback
       (AlgebraicSpaces.isPullback_hom B S hS (IsPullback.of_hasPullback j h))
@@ -268,11 +270,11 @@ private theorem isPushout_chartSquare {X X' Y : AlgebraicSpaces B S hS} (i : X �
     hqm.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) eP (by simp) (by simp) (by simp)
       (by simp)
   have hqmS' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (qm ≫ eP.hom) :=
     MorphismProperty.RespectsIso.postcomp _ eP.hom qm hqmS
   have hqmE' : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (qm ≫ eP.hom) :=
     MorphismProperty.RespectsIso.postcomp _ eP.hom qm hqmE
   have haX'' : IsPullback (yoneda.map A.a) A.p' (qm ≫ eP.hom) (pushout.inl i f).hom :=
@@ -309,10 +311,10 @@ thickening `UX ⟶ UX'`, is a pushout, then `Γ(UW) = Γ(UY) ×_{Γ(UX)} Γ(UX')
 schemes is the pushout of Stacks 07RT, by comparison with the pushout of schemes in the site and
 Stacks 07SY, and the sections of that pushout are the fibre product (Stacks 07RT). -/
 private theorem isPullback_appTop_of_isPushout_representedSpaceMap
-    {UX UX' UY UW : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj UX)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj UX')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj UY)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj UW)]
+    {UX UX' UY UW : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UX)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UX')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UY)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UW)]
     {gi : UX ⟶ UX'} {gf : UX ⟶ UY} {gf' : UX' ⟶ UW} {gj : UY ⟶ UW}
     (hgi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map gi))
     (hpush : IsPushout (representedSpaceMap B S hS gi) (representedSpaceMap B S hS gf)
@@ -360,11 +362,11 @@ private theorem isThickening_toScheme_map_of_isThickeningHom {U V : BigFppfOver 
     (hg.surjective.property (𝟙 _) (𝟙 _) g IsPullback.of_id_fst).surj⟩
 
 /-- On global sections, a thickening of affine schemes is surjective with nil kernel. -/
-private theorem surjective_appTop_and_ker_le_nilradical {X X' : Scheme.{u}} [IsAffine X']
+private theorem surjective_appTop_and_ker_le_nilradical {X X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X']
     {i : X ⟶ X'} (hi : Stacks.Thickenings.IsThickening i) :
     Function.Surjective i.appTop ∧ RingHom.ker i.appTop.hom ≤ nilradical Γ(X', ⊤) := by
   have := hi.1
-  exact ⟨(IsClosedImmersion.isAffine_surjective_of_isAffine i).2, fun _ ha ↦
+  exact ⟨(AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2, fun _ ha ↦
     Stacks.Thickenings.IsThickening.isNilpotent_of_mem_ker_appTop hi ha⟩
 
 end Pushout
@@ -380,10 +382,10 @@ global functions form a fibre product `Γ(UW) = Γ(UY) ×_{Γ(UX)} Γ(UX')` alon
 spaces, at the standard models, for pseudo-coherent `M` and `K'` and every `α`. This is the case of
 the proof of Stacks 0DL7 that the source settles on rings. -/
 def PushoutGlueingIsIsoStepOnRepresentedAffine : Prop :=
-  ∀ {UX UX' UY UW : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj UX)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj UX')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj UY)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj UW)]
+  ∀ {UX UX' UY UW : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UX)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UX')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UY)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj UW)]
     (gi : UX ⟶ UX') (gf : UX ⟶ UY) (gf' : UX' ⟶ UW) (gj : UY ⟶ UW) (w : gi ≫ gf' = gf ≫ gj),
     IsPullback ((BigFppfOver.toScheme B S hS).map gj).appTop
       ((BigFppfOver.toScheme B S hS).map gf').appTop
@@ -457,7 +459,7 @@ theorem derivedPushoutGlueingIsIsoOnAffineChart_of_representedAffine
   intro X X' Y i f hi hf _ W hW hX'W mW mYW mXW mX'W M K' hM hK' α
   obtain ⟨UY, UX, UX', hUY, hUX, hUX', eY, eX, eX', gi, gf, gf', gj, hw, hgj, hgf', hgf, hgi⟩ :=
     exists_representedAffine_chartSquare i f hi hf W hW hX'W
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (chartObj B S hS W)) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (chartObj B S hS W)) := hW
   -- the ring conditions on the represented square
   have hth : IsThickeningHom B S hS (representedSpaceMap B S hS gi) :=
     C1573.isThickeningHom_fst_of_isPullback B S hS (IsPullback.of_vert_isIso ⟨hgi.symm⟩)
@@ -520,3 +522,4 @@ end Reduction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

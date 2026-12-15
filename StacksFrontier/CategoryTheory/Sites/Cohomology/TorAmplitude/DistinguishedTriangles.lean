@@ -35,7 +35,7 @@ application each of the long exact sequence of a homological functor on the imag
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated _root_.Stacks.AlgebraicGeometry
 
 universe u v w d
 

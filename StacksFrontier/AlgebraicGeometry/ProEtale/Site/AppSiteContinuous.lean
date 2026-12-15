@@ -43,25 +43,27 @@ adjoint is cover preservation of the right adjoint, by
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Slice pullback along `f : T ⟶ S` carries a family of morphisms of schemes over `S` which is
 a pro-étale covering family to a pro-étale covering family of schemes over `T`. -/
-private lemma mem_proetalePrecoverage_overPullback {S T : Scheme.{u}} (f : T ⟶ S) {Y : Over S}
+private lemma mem_proetalePrecoverage_overPullback {S T : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) {Y : Over S}
     (E : PreZeroHypercover.{u + 1} Y)
-    (hE : (E.map (Over.forget S)).presieve₀ ∈ Scheme.proetalePrecoverage.coverings Y.left) :
+    (hE : (E.map (Over.forget S)).presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage.coverings Y.left) :
     ((E.map (Over.pullback f)).map (Over.forget T)).presieve₀ ∈
-      Scheme.proetalePrecoverage.coverings ((Over.pullback f).obj Y).left := by
+      AlgebraicGeometry.Scheme.proetalePrecoverage.coverings ((Over.pullback f).obj Y).left := by
   change Presieve.ofArrows (fun j ↦ (E.X j).left) (fun j ↦ (E.f j).left) ∈ _ at hE
   change Presieve.ofArrows (fun j ↦ pullback (E.X j).hom f)
     (fun j ↦ ((Over.pullback f).map (E.f j)).left) ∈
-    Scheme.proetalePrecoverage.coverings (pullback Y.hom f)
+    AlgebraicGeometry.Scheme.proetalePrecoverage.coverings (pullback Y.hom f)
   refine Precoverage.mem_coverings_of_isPullback (fun j ↦ (E.f j).left) hE
     (pullback.fst Y.hom f) _ (fun j ↦ pullback.fst (E.X j).hom f) (fun j ↦ ?_)
   exact baseChange_square (E.f j).left Y.hom (E.X j).hom f (Over.w (E.f j))
@@ -70,23 +72,23 @@ private lemma mem_proetalePrecoverage_overPullback {S T : Scheme.{u}} (f : T ⟶
 `i : Z ⟶ X` of affine schemes, the base change functor `U ↦ U ×_X Z` from `X_app` to `Z_app`
 carries a standard pro-étale covering family to a standard pro-étale covering family. -/
 @[stacks 09BK "the base change functor is continuous"]
-public theorem appProetaleBaseChange_isCovering {X Z : Scheme.{u}} [IsAffine X] [IsAffine Z]
+public theorem appProetaleBaseChange_isCovering {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z]
     (i : Z ⟶ X) {U : AppSmallProetale X} (E : PreZeroHypercover.{u + 1} U)
     (hE : AppSmallProetale.IsCovering X ⟨U, E⟩) :
     AppSmallProetale.IsCovering Z
       ⟨(appProetaleBaseChange i).obj U, E.map (appProetaleBaseChange i)⟩ := by
   refine ⟨?_, hE.2⟩
   have h1 := hE.1
-  rw [Scheme.ProEt.precoverage, Precoverage.mem_comap_iff,
+  rw [AlgebraicGeometry.Scheme.ProEt.precoverage, Precoverage.mem_comap_iff,
     ← PreZeroHypercover.presieve₀_map] at h1 ⊢
   exact mem_proetalePrecoverage_overPullback i
-    (E.map (AppSmallProetale.inclusion X ⋙ Scheme.ProEt.forget X)) h1
+    (E.map (AppSmallProetale.inclusion X ⋙ AlgebraicGeometry.Scheme.ProEt.forget X)) h1
 
 /-- **Base change is cover preserving.** For a morphism `i : Z ⟶ X` of affine schemes the base
 change functor `U ↦ U ×_X Z` carries a covering sieve of the standard pro-étale topology on
 `X_app` to a covering sieve of the standard pro-étale topology on `Z_app`. -/
-public theorem coverPreserving_appProetaleBaseChange {X Z : Scheme.{u}} [IsAffine X]
-    [IsAffine Z] (i : Z ⟶ X) :
+public theorem coverPreserving_appProetaleBaseChange {X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine Z] (i : Z ⟶ X) :
     CoverPreserving (AppSmallProetale.topology X) (AppSmallProetale.topology Z)
       (appProetaleBaseChange i) := by
   apply coverPreserving_of_generators (appProetaleBaseChange i) (AppSmallProetale.precoverage X)
@@ -100,8 +102,8 @@ public theorem coverPreserving_appProetaleBaseChange {X Z : Scheme.{u}} [IsAffin
 affine schemes the left adjoint `v : Z_app ⥤ X_app` of the base change functor is cocontinuous:
 it pulls covering sieves back to covering sieves. -/
 @[stacks 09BK "the functor v is cocontinuous"]
-public theorem appProetaleLift_isCocontinuous {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [IsAffine X] [IsAffine Z] :
+public theorem appProetaleLift_isCocontinuous {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] :
     (appProetaleLift i).IsCocontinuous (AppSmallProetale.topology Z)
       (AppSmallProetale.topology X) := by
   obtain ⟨adj⟩ := appProetaleBaseChange_hasLeftAdjoint i
@@ -111,3 +113,4 @@ public theorem appProetaleLift_isCocontinuous {X Z : Scheme.{u}} (i : Z ⟶ X)
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

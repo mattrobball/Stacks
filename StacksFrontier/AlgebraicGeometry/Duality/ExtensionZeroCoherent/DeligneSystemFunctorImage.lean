@@ -33,9 +33,10 @@ of coherent `𝒪_X`-modules. This is the reduction in the first proof of [Stack
 * [Stacks Project, Tag 0G4Q](https://stacks.math.columbia.edu/tag/0G4Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -43,39 +44,40 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Transfer
 
-variable {U X Y V : Scheme.{u}} {j : U ⟶ X} [IsOpenImmersion j] [IsNoetherian X]
-  {j' : V ⟶ Y} [IsOpenImmersion j'] [IsNoetherian Y]
+variable {U X Y V : AlgebraicGeometry.Scheme.{u}} {j : U ⟶ X} [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X]
+  {j' : V ⟶ Y} [AlgebraicGeometry.IsOpenImmersion j'] [AlgebraicGeometry.IsNoetherian Y]
   (R : BoundedCoherentDerived X ⥤ BoundedCoherentDerived Y)
 
-omit [IsNoetherian X] in
+omit [AlgebraicGeometry.IsNoetherian X] in
 /-- If two inverse systems have isomorphic pro-objects and the image of one under a functor `R`
 is pro-isomorphic to a Deligne system, so is the image of the other. -/
 public lemma proIsoDeligneSystem_comp_of_iso {F G : ℕᵒᵖ ⥤ BoundedCoherentDerived X}
-    (e : ProSeq.of F ≅ ProSeq.of G) (h : ProIsoDeligneSystem j' (G ⋙ R)) :
+    (e : CategoryTheory.ProSeq.of F ≅ CategoryTheory.ProSeq.of G) (h : ProIsoDeligneSystem j' (G ⋙ R)) :
     ProIsoDeligneSystem j' (F ⋙ R) := by
   obtain ⟨D, ⟨i⟩⟩ := h
-  exact ⟨D, ⟨ProSeq.isoOfProIso (Pro.proIsoWhiskerRight (ProSeq.proIsoOfIso e) R) ≪≫ i⟩⟩
+  exact ⟨D, ⟨CategoryTheory.ProSeq.isoOfProIso (CategoryTheory.Pro.proIsoWhiskerRight (CategoryTheory.ProSeq.proIsoOfIso e) R) ≪≫ i⟩⟩
 
 variable (j) in
 /-- The pro-object of the assigned Deligne system of `K` is that of any Deligne system with value
 `K`: both are `Rj_! K`. -/
 public def valuesProObjectIso (D : DeligneSystem j) (W : D.Value) :
-    ProSeq.of ((DeligneSystem.values j).system W.obj) ≅ D.proObject :=
-  (extensionByZeroIso (restrictBoundedCoherentLift j)
+    CategoryTheory.ProSeq.of ((DeligneSystem.values j).system W.obj) ≅ D.proObject :=
+  (CategoryTheory.extensionByZeroIso (restrictBoundedCoherentLift j)
     (DeligneSystem.values j).toAssignment W.obj).symm ≪≫ W.extensionByZeroIso.symm
 
 variable (j) in
 /-- Isomorphic objects of `D^b_{Coh}(𝒪_U)` have isomorphic assigned Deligne systems, as
 pro-objects. -/
 public def valuesProObjectIsoOfIso {K K' : BoundedCoherentDerived U} (e : K ≅ K') :
-    ProSeq.of ((DeligneSystem.values j).system K) ≅
-      ProSeq.of ((DeligneSystem.values j).system K') :=
-  (extensionByZeroIso (restrictBoundedCoherentLift j)
+    CategoryTheory.ProSeq.of ((DeligneSystem.values j).system K) ≅
+      CategoryTheory.ProSeq.of ((DeligneSystem.values j).system K') :=
+  (CategoryTheory.extensionByZeroIso (restrictBoundedCoherentLift j)
     (DeligneSystem.values j).toAssignment K).symm ≪≫ (extensionByZeroOpenImmersion j).mapIso e ≪≫
-    extensionByZeroIso (restrictBoundedCoherentLift j) (DeligneSystem.values j).toAssignment K'
+    CategoryTheory.extensionByZeroIso (restrictBoundedCoherentLift j) (DeligneSystem.values j).toAssignment K'
 
 /-- The image of the assigned system of `K` under `R` is pro-isomorphic to a Deligne system if and
 only if that of any Deligne system with value `K` is. -/
@@ -169,9 +171,9 @@ public theorem proIsoDeligneSystem_values_comp_of_truncGELE
   obtain ⟨a, b, ha, hb⟩ := exists_isGE_isLE_boundedCoherentTStructure K
   change P ((Functor.const ℕᵒᵖ).obj K)
   rcases le_or_gt a b with hab | hab
-  · refine (boundedCoherentTStructure U).prop_of_truncGELE P (fun e h => ?_)
+  · refine (CategoryTheory.Triangulated.TStructure.prop_of_truncGELE (boundedCoherentTStructure U) P (fun e h => ?_)
       (fun T hT h₁ h₃ => proIsoDeligneSystem_values_comp_π₂ R (T.obj (op 0)) (hT _) h₁ h₃)
-      hab _ (fun _ => ha) (fun _ => hb) (fun p _ _ => H K p)
+      hab _ (fun _ => ha) (fun _ => hb) (fun p _ _ => H K p))
     exact proIsoDeligneSystem_comp_of_iso R (valuesProObjectIsoOfIso j (e.app (op 0))) h
   · have hz : IsZero K := (boundedCoherentTStructure U).isZero K b a hab
     have hz' : IsZero ((boundedCoherentTStructure U).truncGELE a a |>.obj K) :=
@@ -183,8 +185,8 @@ end Transfer
 
 section Single
 
-variable {X Y V : Scheme.{u}} [IsNoetherian X] (W : X.Opens)
-  {j' : V ⟶ Y} [IsOpenImmersion j'] [IsNoetherian Y]
+variable {X Y V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (W : X.Opens)
+  {j' : V ⟶ Y} [AlgebraicGeometry.IsOpenImmersion j'] [AlgebraicGeometry.IsNoetherian Y]
   (R : BoundedCoherentDerived X ⥤ BoundedCoherentDerived Y)
 
 /-- **Reduction to a coherent module on `X`.** If, for every coherent `𝒪_X`-module `𝓕` and every
@@ -194,7 +196,7 @@ concentrated in one degree: such an object is a coherent `𝒪_U`-module placed 
 which extends to a coherent `𝒪_X`-module ([Stacks, Tag 01PI]). -/
 public theorem proIsoDeligneSystem_values_comp_of_single (I : X.IdealSheafData)
     (hI : (I.support : Set X) = (Set.range W.ι.base)ᶜ)
-    (H : ∀ (F : X.Modules) [F.IsCoherent] (p : ℤ),
+    (H : ∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ),
       ProIsoDeligneSystem j' ((singleDeligneSystem W I hI F p).system ⋙ R))
     (K : BoundedCoherentDerived W) (p : ℤ) :
     ProIsoDeligneSystem j' ((DeligneSystem.values W.ι).system
@@ -209,8 +211,8 @@ public theorem proIsoDeligneSystem_values_comp_of_single (I : X.IdealSheafData)
       DerivedCategory.TStructure.t K' p).mp
         (inferInstanceAs ((boundedCoherentTStructure W).IsLE K' p)))
   obtain ⟨G, ⟨eG⟩⟩ := DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE K'.obj p
-  have hG : G.IsCoherent := by
-    have hc : ((DerivedCategory.homologyFunctor W.toScheme.Modules p).obj K'.obj).IsCoherent :=
+  have hG : (Root.SheafOfModules.IsCoherent G) := by
+    have hc : (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor W.toScheme.Modules p).obj K'.obj)) :=
       K'.property.2 p
     exact (coherentInModules W).prop_of_iso
       ((DerivedCategory.homologyFunctor W.toScheme.Modules p).mapIso eG ≪≫
@@ -220,10 +222,10 @@ public theorem proIsoDeligneSystem_values_comp_of_single (I : X.IdealSheafData)
   obtain ⟨F, hF, ⟨eF⟩⟩ := exists_isCoherent_restrict_iso W
     (TopologicalSpace.NoetherianSpace.isCompact _) G
   have := hF
-  let φ : (Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
+  let φ : (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategory.obj
       (DerivedCategory.Q.obj ((HomologicalComplex.single X.Modules (ComplexShape.up ℤ) p).obj F)) ≅
         (boundedCoherentDerived W).ι.obj K' :=
-    ((Scheme.Modules.restrictFunctor W.ι).mapDerivedCategorySingleFunctor p).app F ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).mapDerivedCategorySingleFunctor p).app F ≪≫
       (DerivedCategory.singleFunctor W.toScheme.Modules p).mapIso eF ≪≫ eG.symm
   exact (proIsoDeligneSystem_values_comp_iff R (singleDeligneSystem W I hI F p)
     (DeligneSystem.ofComplexValue I hI _ _ _ _ K' φ)).mpr (H F p)
@@ -233,3 +235,4 @@ end Single
 end AlgebraicGeometry
 
 end
+end Stacks

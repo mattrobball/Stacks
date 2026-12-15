@@ -68,7 +68,7 @@ is the composite of it with the braiding. The right-slot form
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory TopologicalSpace Opposite AlgebraicGeometry
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 

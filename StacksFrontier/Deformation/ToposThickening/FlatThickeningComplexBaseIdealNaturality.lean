@@ -42,8 +42,9 @@ sheaves of sets, where the two columns have the same direct images.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -322,21 +323,21 @@ followed by the unit `𝒥₁ ⟶ t_*t^*𝒥₁` and `t_*c`. -/
 theorem moduleSheafFunctor_map_unit_comp_map_pullbackIdealMap_comp
     {Z : SheafOfModules.{wB} (Stacks.SheafOfModules.Tensor.ringSheaf B.O)}
     (c : (pullbackModules t.toRingedToposModulesHom).obj E.first.idealOfThickening.I ⟶ Z) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         ((reshapeHom t E.O₂ E.fSharp₂).pullbackAdjPushforwardModulesViaComparison.unit.app
             E.second.idealOfThickening.I ≫
           (RingedToposHom.pushforwardModules (reshapeHom t E.O₂ E.fSharp₂)).map
             (E.pullbackIdealMap ≫ c)) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
           ((SheafOfModules.restrictScalars (structureRingMap (reshapeHom t E.O₂ E.fSharp₂))).map
             E.idealMap) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf B'.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf B'.O)).map
           (t.pullbackAdjPushforwardModulesViaComparison.unit.app E.first.idealOfThickening.I ≫
             (RingedToposHom.pushforwardModules t).map c) := by
   rw [Functor.map_comp (RingedToposHom.pushforwardModules (reshapeHom t E.O₂ E.fSharp₂)),
     ← Category.assoc, unit_comp_map_pullbackIdealMap,
     ← E.first.restrictScalars_map_idealToPushforwardPullback]
-  exact Sheaf.hom_ext_sections fun _ _ => rfl
+  exact CategoryTheory.Sheaf.hom_ext_sections fun _ _ => rfl
 
 end Transpose
 
@@ -424,22 +425,22 @@ include comm in
 direct images along the two sides of the square. -/
 theorem moduleSheafFunctor_map_squarePushforwardComparison_app
     (A : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
         ((squarePushforwardComparison i t f f' comm).app A) =
       eqToHom (congrArg (fun g : RingedToposHom X S' =>
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
           ((RingedToposHom.pushforwardModules g).obj A)) comm.symm) := by
-  have h1 : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+  have h1 : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
       ((RingedToposHom.pushforwardModulesCompIso f t).inv.app A) = eqToHom (show
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
           ((RingedToposHom.pushforwardModules f ⋙ RingedToposHom.pushforwardModules t).obj A) =
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
           ((RingedToposHom.pushforwardModules (t.comp f)).obj A) from rfl) := rfl
-  have h2 : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+  have h2 : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
       ((RingedToposHom.pushforwardModulesCompIso i f').hom.app A) = eqToHom (show
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
           ((RingedToposHom.pushforwardModules (f'.comp i)).obj A) =
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).obj
           ((RingedToposHom.pushforwardModules i ⋙ RingedToposHom.pushforwardModules f').obj A)
           from rfl) := rfl
   rw [squarePushforwardComparison, NatTrans.comp_app, NatTrans.comp_app, Functor.map_comp,
@@ -453,26 +454,26 @@ on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_unit_comp_map_comp_eqToHom_comp_map_comp_incl
     (hf' : f'.IsFlat)
     (hstrict : (MorphismOfThickenings.ofFirstOrderThickenings i t f f' hi ht comm).IsStrict) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
         (t.pullbackAdjPushforwardModulesViaComparison.unit.app ht.idealOfThickening.I ≫
           (RingedToposHom.pushforwardModules t).map
             ((RingedToposHom.pullbackAdjPushforwardModules f).unit.app
                 ((pullbackModules t.toRingedToposModulesHom).obj ht.idealOfThickening.I) ≫
               (RingedToposHom.pushforwardModules f).map
                 (eqToHom (pullbackModules_toModulesHom_obj_eq_basePullbackIdeal f ht)))) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
         ((squarePushforwardComparison i t f f' comm).app (basePullbackIdeal t f ht)) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
         ((RingedToposHom.pushforwardModules f').map
           ((SheafOfModules.restrictScalars (structureRingMap i)).map
             (basePullbackIdealIsoIdeal i t f f' hi ht comm hf' hstrict).hom ≫
             hi.idealOfThickening.incl)) =
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
         ht.idealOfThickening.incl ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
         (RingedToposHom.unitStructureMap f') := by
   have h := (Functor.map_comp _ _ _).symm.trans ((congrArg
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf S'.O)).map
     (unit_comp_map_comp_basePullbackIdealIsoIdeal_comp_incl_viaComparison i t f f' hi ht comm hf'
       hstrict)).trans (Functor.map_comp _ _ _))
   rw [Functor.map_comp _ ((squarePushforwardComparison i t f f' comm).app _)] at h
@@ -518,18 +519,18 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u₂, v₂, wB}}
 /-- **The map `I₂ ⟶ I₁` of a morphism of first order thickenings is `h^♯` on the defining
 ideals**, on underlying sheaves of sets: `I₂ ⟶ I₁ ⊂ O'₁` is `I₂ ⊂ O'₂` followed by `h^♯`. -/
 theorem moduleSheafFunctor_map_idealMap_comp_incl :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
         ((SheafOfModules.restrictScalars (structureRingMap (reshapeHom i D.O₂ D.fSharp₂))).map
           D.idealMap) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         D.first.idealOfThickening.incl =
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
         D.second.idealOfThickening.incl ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
         (RingedToposHom.unitStructureMap
           (RingedToposHom.coefficientMorphism (O := D.O₂) (O' := Y.O) Y.J D.hSharp)) := by
-  refine Sheaf.hom_ext_sections fun U b => ?_
-  have h := congrArg (fun m => (Sheaf.sectionsFunctor Y.J U).map m (D.inclTwo U b))
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U b => ?_
+  have h := congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m (D.inclTwo U b))
     (RingedToposHom.forgetRing_map_coefficientMorphism_fSharp Y.J D.hSharp)
   exact (D.inclOne_idealMap U b).trans (h.symm.trans
     (RingedToposHom.unitStructureMap_val_app
@@ -551,11 +552,11 @@ noncomputable def idealInclPushforward :
 
 /-- The inclusion `I₁ ⊂ O'₁` read over `O'₂` is the inclusion on underlying sheaves of sets. -/
 theorem moduleSheafFunctor_map_idealInclPushforward :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf D.O₂)).map
         D.idealInclPushforward =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         D.first.idealOfThickening.incl :=
-  Sheaf.hom_ext_sections fun _ _ => rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ => rfl
 
 /-- **The map `I₂ ⟶ I₁` is `h^♯` on the defining ideals**, as maps of `O'₂`-modules into the
 direct image of `O'₁` along `h`. -/
@@ -743,33 +744,33 @@ include comm in
 theorem moduleSheafFunctor_map_map_restrictScalars_map_comp_idealInclPushforward
     (r₁ : f₁.comp i = t.comp f) (hf₁ : f₁.IsFlat)
     (hs₁ : (MorphismOfThickenings.ofFirstOrderThickenings i t f f₁ U.first E.first r₁).IsStrict) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         ((RingedToposHom.pushforwardModules f₂).map
           ((SheafOfModules.restrictScalars (structureRingMap (reshapeHom i U.O₂ U.fSharp₂))).map
             (basePullbackIdealIsoIdeal i t f f₁ U.first E.first r₁ hf₁ hs₁).hom ≫
             U.idealInclPushforward)) =
       eqToHom (congrArg (fun P : Sheaf Y.J (Type w) ⥤ Sheaf B'.J (Type wB') =>
-        P.obj ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))).obj
+        P.obj ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (baseRing i))).obj
           (basePullbackIdealOverThickened i t f E.first)))
           (congrArg (fun m => m.toToposHom.pushforward) comm)) ≫
-        (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf B'.O)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf B'.O)).map
           ((RingedToposHom.pushforwardModules f₁).map
             ((SheafOfModules.restrictScalars (structureRingMap i)).map
               (basePullbackIdealIsoIdeal i t f f₁ U.first E.first r₁ hf₁ hs₁).hom ≫
               U.first.idealOfThickening.incl)) ≫
         eqToHom (congrArg (fun P : Sheaf Y.J (Type w) ⥤ Sheaf B'.J (Type wB') =>
-          P.obj ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
+          P.obj ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
             (congrArg (fun m => m.toToposHom.pushforward) comm).symm) := by
-  have hW : (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf U.O₂)).map
+  have hW : (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf U.O₂)).map
       ((SheafOfModules.restrictScalars (structureRingMap (reshapeHom i U.O₂ U.fSharp₂))).map
             (basePullbackIdealIsoIdeal i t f f₁ U.first E.first r₁ hf₁ hs₁).hom ≫
             U.idealInclPushforward) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((SheafOfModules.restrictScalars (structureRingMap i)).map
               (basePullbackIdealIsoIdeal i t f f₁ U.first E.first r₁ hf₁ hs₁).hom ≫
               U.first.idealOfThickening.incl) :=
-    Sheaf.hom_ext_sections fun _ _ => rfl
+    CategoryTheory.Sheaf.hom_ext_sections fun _ _ => rfl
   refine (RingedToposHom.moduleSheafFunctor_map_pushforwardModules_map f₂ _).trans ?_
   rw [RingedToposHom.moduleSheafFunctor_map_pushforwardModules_map, hW]
   exact Functor.congr_hom (congrArg (fun m => m.toToposHom.pushforward) comm) _
@@ -784,18 +785,18 @@ include comm in
 `f'₂` followed by `f'₂_*` of `h^♯` is `O_{ℬ'₂} ⟶ O_{ℬ'₁}` followed by the structure map of
 `f'₁`, across the identification `f'₂_* = f'₁_*` of the square. -/
 theorem moduleSheafFunctor_map_unitStructureMap_comp_map_unitStructureMap :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         (RingedToposHom.unitStructureMap f₂) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         ((RingedToposHom.pushforwardModules f₂).map (RingedToposHom.unitStructureMap
           (RingedToposHom.coefficientMorphism (O := U.O₂) (O' := Y.O) Y.J U.hSharp))) =
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         (RingedToposHom.unitStructureMap
           (RingedToposHom.coefficientMorphism (O := E.O₂) (O' := B'.O) B'.J E.hSharp)) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf B'.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf B'.O)).map
           (RingedToposHom.unitStructureMap f₁) ≫
         eqToHom (congrArg (fun P : Sheaf Y.J (Type w) ⥤ Sheaf B'.J (Type wB') =>
-          P.obj ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
+          P.obj ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
             (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))))
             (congrArg (fun m => m.toToposHom.pushforward) comm).symm) := by
   refine ((congrArg₂ (· ≫ ·) (RingedToposHom.moduleSheafFunctor_map_unitStructureMap f₂)
@@ -818,7 +819,7 @@ of `f^* ⊣ f_*`, the comparison `t₂_*f_* = f'₂_*i₂_*` and `f'₂_*` of th
 theorem moduleSheafFunctor_map_unit_comp_map_comp_squarePushforwardComparison_comp_map
     (r₁ : f₁.comp i = t.comp f) (hf₁ : f₁.IsFlat)
     (hs₁ : (MorphismOfThickenings.ofFirstOrderThickenings i t f f₁ U.first E.first r₁).IsStrict) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         ((reshapeHom t E.O₂ E.fSharp₂).pullbackAdjPushforwardModulesViaComparison.unit.app
             E.second.idealOfThickening.I ≫
           (RingedToposHom.pushforwardModules (reshapeHom t E.O₂ E.fSharp₂)).map
@@ -827,19 +828,19 @@ theorem moduleSheafFunctor_map_unit_comp_map_comp_squarePushforwardComparison_co
                   ((pullbackModules t.toRingedToposModulesHom).obj E.first.idealOfThickening.I) ≫
                 (RingedToposHom.pushforwardModules f).map
                   (eqToHom (pullbackModules_toModulesHom_obj_eq_basePullbackIdeal f E.first)))) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         ((squarePushforwardComparison (reshapeHom i U.O₂ U.fSharp₂) (reshapeHom t E.O₂ E.fSharp₂)
           f f₂ r₂).app (basePullbackIdeal t f E.first)) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         ((RingedToposHom.pushforwardModules f₂).map
           ((SheafOfModules.restrictScalars (structureRingMap (reshapeHom i U.O₂ U.fSharp₂))).map
             (basePullbackIdealIsoIdeal i t f f₁ U.first E.first r₁ hf₁ hs₁).hom ≫
             U.idealInclPushforward)) =
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         E.second.idealOfThickening.incl ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         (RingedToposHom.unitStructureMap f₂) ≫
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf E.O₂)).map
         ((RingedToposHom.pushforwardModules f₂).map (RingedToposHom.unitStructureMap
           (RingedToposHom.coefficientMorphism (O := U.O₂) (O' := Y.O) Y.J U.hSharp))) := by
   have hM := moduleSheafFunctor_map_unit_comp_map_comp_eqToHom_comp_map_comp_incl i t f f₁
@@ -923,3 +924,4 @@ theorem homThroughIsos_basePullbackIdealIsoIdeal_idealMap
 end TwoColumns
 
 end Deformation.ToposThickening
+end Stacks

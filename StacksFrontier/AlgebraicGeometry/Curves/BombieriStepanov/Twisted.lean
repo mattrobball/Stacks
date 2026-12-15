@@ -42,9 +42,9 @@ namespace Stacks.BombieriStepanov
 section Twisted
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k))
-  [IsIntegral X] [IsLocallyNoetherian X]
+  [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
   (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
-  [IsProper p] [IsCurve k p]
+  [IsProper p] [AlgebraicGeometry.IsCurve k p]
 
 include hdvr in
 /-- **The twisted Bombieri–Stepanov bound on a proper curve over a finite field.** Let `P₀`, `P₁`
@@ -57,7 +57,7 @@ theorem exists_sum_curveDeg_add_one_le_twisted [Finite k] (pr : ℕ) [Fact pr.Pr
     (P₀ P₁ : CurvePlace X) (hcl : IsClosed ({P₀.val} : Set X)) (hP₀ : curveDeg k p P₀ = 1)
     (hP₁ : curveDeg k p P₁ = 1)
     (hsurj : Function.Surjective fun c : k =>
-      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c))
+      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((AlgebraicGeometry.fieldToStalk p P₀.val).hom c))
     (σ : X.functionField → X.functionField)
     (hσ : ∀ n, ∀ y ∈ poleSpace (curveVal hdvr) P₀ n, σ y ∈ poleSpace (curveVal hdvr) P₁ n) :
     ∃ γ : ℕ, ∀ e : ℕ, γ ^ 2 + 3 * γ + 1 < pr ^ e →

@@ -78,16 +78,18 @@ quote the invertibility of a tensor product, goes through the existing bridge
 * [Stacks Project, Tag 0BE7](https://stacks.math.columbia.edu/tag/0BE7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsIntegral X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
 
 /-- **The generic value of a meromorphic section.** On an integral scheme the comparison
 isomorphism of Tag 01X5 part (2) identifies the sheaf of meromorphic sections of a
@@ -298,7 +300,7 @@ theorem isRegularMeromorphicSection_tensorMeromorphicSection
 
 /-! ### Additivity of the divisor -/
 
-variable [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **Stacks 02SL, coefficientwise.** The order of vanishing of Tag 02SF of a product of
 regular meromorphic sections along a prime divisor `Z` is the sum of the two orders: if `m`
@@ -347,7 +349,7 @@ theorem orderOfVanishingMeromorphic_tensorMeromorphicSection
       (tensorStalkTmul L N Z.genericPoint m n) hmn (a * b) hcoord
   have hordL := (orderOfVanishingMeromorphicData X L s hs Z).property.2 m hm a ha
   have hordN := (orderOfVanishingMeromorphicData X N t ht Z).property.2 n hn b hb
-  exact hordP.trans ((Scheme.ord_mul ha0 hb0).trans
+  exact hordP.trans ((AlgebraicGeometry.Scheme.ord_mul ha0 hb0).trans
     (congrArg₂ (· + ·) hordL.symm hordN.symm))
 
 /-- **Stacks 02SL: the divisor of a product is the sum of the divisors.** The Weil divisor of
@@ -393,3 +395,4 @@ theorem weilDivisorClassOfInvertibleSheaf_tensorObj
 end AlgebraicGeometry
 
 end
+end Stacks

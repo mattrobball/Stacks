@@ -42,13 +42,15 @@ Tag 08T3 needs:
 * [Stacks Project, Tag 08T0](https://stacks.math.columbia.edu/tag/08T0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {X : TopCat.{u}} {A B : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
   (g : A ⟶ B) (x : X)
@@ -203,3 +205,4 @@ theorem cotangentComplexStalkAbIso_hom_germ_smul (k : ℤ) (U : Opens X) (hx : x
 end CategoryTheory.Sheaf
 
 end
+end Stacks

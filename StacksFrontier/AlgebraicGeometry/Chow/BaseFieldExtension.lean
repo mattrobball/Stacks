@@ -220,7 +220,7 @@ private lemma length_tensorProduct_eq_prime_pow_of_isPurelyInseparable
 private lemma maximalIdeal_map_eq_of_reduced_quotient
     (R S : Type u) [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
     [Algebra R S] [IsLocalHom (algebraMap R S)] [IsArtinianRing S]
-    [IsReduced (S ⧸ extendedMaximalIdeal R S)] :
+    [_root_.IsReduced (S ⧸ extendedMaximalIdeal R S)] :
     extendedMaximalIdeal R S = IsLocalRing.maximalIdeal S := by
   have hne : extendedMaximalIdeal R S ≠ ⊤ :=
     ne_of_lt (IsLocalRing.map_maximalIdeal_lt_top (algebraMap R S))
@@ -235,7 +235,7 @@ private lemma maximalIdeal_map_eq_of_reduced_quotient
 private lemma isReduced_quotient_of_localization
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     (M : Submonoid R) [IsLocalization M S] (I : Ideal R)
-    [IsReduced (R ⧸ I)] : IsReduced (S ⧸ I.map (algebraMap R S)) :=
+    [_root_.IsReduced (R ⧸ I)] : _root_.IsReduced (S ⧸ I.map (algebraMap R S)) :=
   isReduced_localizationPreserves (Algebra.algebraMapSubmonoid (R ⧸ I) M) _ inferInstance
 
 /-- A localization of `L ⊗[k] D` at a prime has the same length over itself as `D` does, when
@@ -245,7 +245,7 @@ private lemma length_localization_tensor_eq_of_reduced_fiber
     [Algebra k L] [Algebra k D] [IsLocalRing D] [IsArtinianRing D]
     [IsLocalRing V] [IsArtinianRing V] [Algebra (L ⊗[k] D) V]
     (N : Submonoid (L ⊗[k] D)) [IsLocalization N V]
-    [IsReduced (L ⊗[k] IsLocalRing.ResidueField D)] :
+    [_root_.IsReduced (L ⊗[k] IsLocalRing.ResidueField D)] :
     Module.length D D = Module.length V V := by
   let E := L ⊗[k] D
   let : Algebra D E := Algebra.TensorProduct.rightAlgebra
@@ -257,16 +257,16 @@ private lemma length_localization_tensor_eq_of_reduced_fiber
   have : Module.Flat E V := IsLocalization.flat V N
   have : Module.Flat D V := Module.Flat.trans D E V
   let I : Ideal E := (IsLocalRing.maximalIdeal D).map (algebraMap D E)
-  have : IsReduced (E ⧸ I) := by
-    have : IsReduced (L ⊗[k] (D ⧸ IsLocalRing.maximalIdeal D)) :=
-      ‹IsReduced (L ⊗[k] IsLocalRing.ResidueField D)›
+  have : _root_.IsReduced (E ⧸ I) := by
+    have : _root_.IsReduced (L ⊗[k] (D ⧸ IsLocalRing.maximalIdeal D)) :=
+      ‹_root_.IsReduced (L ⊗[k] IsLocalRing.ResidueField D)›
     let eQ := Algebra.TensorProduct.tensorQuotientEquiv (R := k) k D L
       (IsLocalRing.maximalIdeal D)
     exact isReduced_of_injective eQ.symm eQ.symm.injective
   have hI : I.map (algebraMap E V) = extendedMaximalIdeal D V := by
     dsimp [I, extendedMaximalIdeal]
     rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq D E V]
-  have : IsReduced (V ⧸ extendedMaximalIdeal D V) := by
+  have : _root_.IsReduced (V ⧸ extendedMaximalIdeal D V) := by
     rw [← hI]
     exact isReduced_quotient_of_localization E V N I
   exact length_eq_of_flat_local_map_with_same_maximal_ideal D V
@@ -295,7 +295,7 @@ private lemma length_eq_prime_pow_of_separable_fibre
   let D := K ⊗[k] k'
   let : IsLocalRing D := isLocalRing_tensorProduct_of_isPurelyInseparable k K k'
   let : Algebra k' D := Algebra.TensorProduct.rightAlgebra
-  have hredFiber : IsReduced (A' ⊗[k'] IsLocalRing.ResidueField D) :=
+  have hredFiber : _root_.IsReduced (A' ⊗[k'] IsLocalRing.ResidueField D) :=
     Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
       (S := IsLocalRing.ResidueField D) (Or.inl hsep)
   let U := A' ⊗[A] T
@@ -430,7 +430,7 @@ characteristic, a power of the characteristic. -/
 @[stacks 0H4F]
 theorem componentMultiplicity_baseChange_eq_one_or_char_pow
     {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {Z : Scheme.{u}} (f : Z ⟶ Spec (.of k)) [IsIntegral Z]
+    {Z : Scheme.{u}} (f : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsIntegral Z]
     [LocallyOfFiniteType f]
     (ξ : genericPoints
       (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme)) :
@@ -443,11 +443,11 @@ theorem componentMultiplicity_baseChange_eq_one_or_char_pow
   · left
     let : CharZero k := (CharP.ringChar_zero_iff_CharZero k).mp hchar
     let : PerfectField k := PerfectField.ofCharZero
-    let : IsReduced Z := inferInstance
-    let : GeometricallyReduced f := geometricallyReduced_of_isReduced f
+    let : AlgebraicGeometry.IsReduced Z := inferInstance
+    let : GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_isReduced f
     let ZK : Scheme := pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
     let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-    let : IsReduced ZK :=
+    let : AlgebraicGeometry.IsReduced ZK :=
       GeometricallyReduced.geometrically_isReduced (f := f) g
         (pullback.fst f g) (pullback.snd f g) (IsPullback.of_hasPullback f g)
     have hfield : IsField (ZK.presheaf.stalk ξ.val) :=
@@ -489,7 +489,7 @@ theorem componentMultiplicity_baseChange_eq_one_or_char_pow
     let B := (Spec (.of K)).presheaf.stalk y
     let C := ZK.presheaf.stalk ξ.val
     have : Ring.KrullDimLE 0 C := ringKrullDimZero_iff_ringKrullDim_eq_zero.mpr
-      (ringKrullDim_stalk_eq_zero_of_mem_genericPoints ZK ξ.val ξ.property)
+      (AlgebraicGeometry.ringKrullDim_stalk_eq_zero_of_mem_genericPoints ZK ξ.val ξ.property)
     have : IsArtinianRing C := IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
     let : z.asIdeal.IsPrime := z.isPrime
     let : y.asIdeal.IsPrime := y.isPrime
@@ -514,7 +514,7 @@ theorem componentMultiplicity_baseChange_eq_one_or_char_pow
     have hb : Function.Bijective (algebraMap K B) :=
       Field.localization_map_bijective (M := y.asIdeal.primeCompl) (by simp)
     let : IsScalarTower k R B := IsScalarTower.of_algebraMap_eq'
-      (stalkMap_spec_comp_algebraMap y ((pX ≫ f).base ξ.val) hbase).symm
+      (AlgebraicGeometry.stalkMap_spec_comp_algebraMap y ((pX ≫ f).base ξ.val) hbase).symm
     let eB : K ≃ₐ[k] B := AlgEquiv.ofBijective (IsScalarTower.toAlgHom k K B) hb
     let : Field B := (MulEquiv.isField (Field.toIsField K) eB.symm.toMulEquiv).toField
     let : ExpChar B p := expChar_of_injective_ringHom (f := algebraMap K B) hb.1 p
@@ -523,7 +523,7 @@ theorem componentMultiplicity_baseChange_eq_one_or_char_pow
     let e : A ⊗[k] K ≃ₐ[A] A ⊗[R] B :=
       (Algebra.TensorProduct.congr (AlgEquiv.refl : A ≃ₐ[A] A) eB).trans
         (Algebra.TensorProduct.equivOfCompatibleSMul k R A A B).symm
-    obtain ⟨φ, hleft, hright, M, hlocal⟩ := BaseChangeStalk.pullback_stalk_isLocalization f g ξ.val
+    obtain ⟨φ, hleft, hright, M, hlocal⟩ := AlgebraicGeometry.BaseChangeStalk.pullback_stalk_isLocalization f g ξ.val
     let T := A ⊗[R] B
     let : Algebra T C := φ.toAlgebra
     let : Algebra A T := Algebra.TensorProduct.leftAlgebra

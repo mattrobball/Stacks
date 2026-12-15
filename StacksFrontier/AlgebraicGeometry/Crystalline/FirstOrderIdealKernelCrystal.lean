@@ -110,9 +110,10 @@ on a non-affine `T`.  That is a statement the source does not make.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory
 
 universe u
 
@@ -166,3 +167,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

@@ -46,39 +46,42 @@ Stacks 00IS) concludes.
 * [Stacks Project, Tag 03BJ](https://stacks.math.columbia.edu/tag/03BJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- **The ring of invariants injects into the global functions on the object scheme**: on global
 sections, `U ⟶ Spec C` is the inclusion `C ⊆ Γ(U)`. -/
-theorem injective_appTop_objectsToInvariantSpectrum {S : Scheme.{u}}
+theorem injective_appTop_objectsToInvariantSpectrum {S : AlgebraicGeometry.Scheme.{u}}
     (G : Stacks.Groupoids.GroupoidScheme S) :
     Function.Injective (objectsToInvariantSpectrum G).appTop.hom := by
   have h : (objectsToInvariantSpectrum G).appTop =
-      (Scheme.ΓSpecIso (.of (invariantRing G))).hom ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of (invariantRing G))).hom ≫
         CommRingCat.ofHom (invariantRing G).subtype := by
-    rw [objectsToInvariantSpectrum, Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop,
-      Scheme.ΓSpecIso_naturality]
+    rw [objectsToInvariantSpectrum, AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop,
+      AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
   rw [h, CommRingCat.hom_comp]
   exact Subtype.val_injective.comp (ConcreteCategory.bijective_of_isIso _).injective
 
 end AlgebraicGeometry.GroupoidScheme
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The morphism of representing presheaves of `h_U ⟶ G`, read through the comparison of the
 slice over `U` with the category of elements of `h_U`, is the morphism itself.** -/
 theorem representingMap_sliceElementsComparison_associatedMap (U : BigFppfOver B S hS)
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (φ : yoneda.obj U ⟶ G) :
     representingMap B S hS (schemeFibredCategory B S hS U) (fibredCategory B S hS G)
-        (yoneda.obj U) G (PresheafOfCategories.sliceElementsEquivalenceOver U)
+        (yoneda.obj U) G (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
         (StacksRepresentableCFG.EquivalenceOver.refl _)
         (Bicategory.InducedBicategory.mkHom
           (BasedFunctor.comp (sliceElementsComparison B S hS U) (associatedMap B S hS φ).val.hom)) =
@@ -106,20 +109,20 @@ theorem isLocallyOfFiniteType_of_schemeStack_hom (U : BigFppfOver B S hS)
     (schemeStack.{u, w} B S hS U).property
     (algebraicSpaceStack.{u, w} B S hS Y.obj Y.property).property
     (yoneda.obj U) Y.obj (isAlgebraicSpace_yoneda B S hS U) Y.property
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (StacksRepresentableCFG.EquivalenceOver.refl _) g.hom).1 hsome
   have h1 : representingMap B S hS (schemeStack.{u, w} B S hS U).val
       (algebraicSpaceStack.{u, w} B S hS Y.obj Y.property).val (yoneda.obj U) Y.obj
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) g.hom = φ := by
     have h2 := representingMap_congr_twoIso B S hS (yoneda.obj U) Y.obj
-      (PresheafOfCategories.sliceElementsEquivalenceOver U)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
       (StacksRepresentableCFG.EquivalenceOver.refl _) η
     rwa [representingMap_sliceElementsComparison_associatedMap] at h2
   rwa [h1] at hrep
 
 /-- **Precomposing with an isomorphism preserves local finite type.** -/
-theorem _root_.AlgebraicGeometry.Space.isLocallyOfFiniteType_iso_hom_comp
+theorem _root_.Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_iso_hom_comp
     {X X' Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX' : IsAlgebraicSpace B S hS X')
     (hX : IsAlgebraicSpace B S hS X) (hZ : IsAlgebraicSpace B S hS Z) (e : X' ≅ X) (g : X ⟶ Z)
     (hg : Space.IsLocallyOfFiniteType B S hS g) :
@@ -152,13 +155,13 @@ theorem injective_appTop_toScheme_map_quotientMap :
 
 /-- **The well-nigh affine case of Stacks 0DUX at the moduli map of a chart.** -/
 theorem isLocallyOfFiniteType_of_comp_moduliMap {Y : AlgebraicSpaces B S hS}
-    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (p : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
     (hp : AlgebraicStacks.IsLocallyOfFiniteType B S hS p) (q : K.moduliSpace ⟶ Y)
     (hq : Nonempty (K.moduliMap.hom ≫ (associatedMap B S hS q.hom).val ≅ p.hom)) :
     Space.IsLocallyOfFiniteType B S hS q.hom := by
   obtain ⟨ε⟩ := hq
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj K.U) := K.isAffine_U
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj K.U) := K.isAffine_U
   have hcp := AlgebraicStacks.isLocallyOfFiniteType_comp B S hS K.chart p
     K.isLocallyOfFiniteType_chart hp
   have hcomp : K.chart.hom ≫ K.moduliMap.hom =
@@ -193,7 +196,7 @@ finite type. -/
 theorem isLocallyOfFiniteType_of_isWellNighAffine_of_isCategoricalModuliSpace
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (h𝒳 : IsWellNighAffine.{u, w} B S hS 𝒳)
     {Y : AlgebraicSpaces B S hS}
-    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (p : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
     (hp : AlgebraicStacks.IsLocallyOfFiniteType B S hS p) {M : AlgebraicSpaces B S hS}
     (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property)
@@ -221,3 +224,4 @@ theorem isLocallyOfFiniteType_of_isWellNighAffine_of_isCategoricalModuliSpace
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

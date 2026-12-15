@@ -47,10 +47,11 @@ the image integrally closed.
 * [Stacks Project, Tag 0C3V](https://stacks.math.columbia.edu/tag/0C3V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -297,3 +298,4 @@ end Henselization
 end IsLocalRing
 
 end
+end Stacks

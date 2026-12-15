@@ -37,12 +37,12 @@ projectives, and the identity `π⁻¹ = gᵢ⁻¹ ∘ πᵢ⁻¹`, which holds 
 * [Stacks Project, Tag 09T5](https://stacks.math.columbia.edu/tag/09T5)
 -/
 
-attribute [local instance] CommAlgCat.hasSheafify_polynomialTopology
-attribute [local instance] CommAlgCat.hasSheafify_polynomialTowerTopology
-attribute [local instance] CommAlgCat.polynomialStar_isContinuous
-attribute [local instance] CommAlgCat.polynomialTowerFirst_isContinuous
-attribute [local instance] CommAlgCat.polynomialTowerSecond_isContinuous
-attribute [local instance] CommAlgCat.polynomialTowerThird_isContinuous
+attribute [local instance] Stacks.CommAlgCat.hasSheafify_polynomialTopology
+attribute [local instance] Stacks.CommAlgCat.hasSheafify_polynomialTowerTopology
+attribute [local instance] Stacks.CommAlgCat.polynomialStar_isContinuous
+attribute [local instance] Stacks.CommAlgCat.polynomialTowerFirst_isContinuous
+attribute [local instance] Stacks.CommAlgCat.polynomialTowerSecond_isContinuous
+attribute [local instance] Stacks.CommAlgCat.polynomialTowerThird_isContinuous
 
 @[expose] public noncomputable section
 
@@ -171,132 +171,132 @@ variable {A : Type u} [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
   {C : Type u} [CommRing C] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
 
 /-- The projection of `C_{C/B/A}` to the point is continuous. -/
-theorem polynomialTowerStar_isContinuous :
-    (Functor.star (polynomialTowerSite A B C)).IsContinuous (polynomialTowerTopology A B C)
+theorem _root_.Stacks.CommAlgCat.polynomialTowerStar_isContinuous :
+    (Functor.star (Stacks.CommAlgCat.polynomialTowerSite A B C)).IsContinuous (Stacks.CommAlgCat.polynomialTowerTopology A B C)
       (GrothendieckTopology.trivial (Discrete PUnit.{u + 2})) :=
-  (polynomialTowerRingedPoint A B C).fibredSituation.isContinuous
+  (Stacks.CommAlgCat.polynomialTowerRingedPoint A B C).fibredSituation.isContinuous
 
-attribute [local instance] CommAlgCat.polynomialTowerStar_isContinuous
+attribute [local instance] Stacks.CommAlgCat.polynomialTowerStar_isContinuous
 
 /-- **Tag 08QW, `Lπ_! ∘ g₁⁻¹ = Lπ_{1,!}`.** For any left derived functors `L` of lower shriek
 along `π : C_{C/B/A} ⥤ *` and `L₁` of lower shriek along `π₁ : C_{B/A} ⥤ *`, and any derived
 functor `G` of inverse image along `g₁`, `G ⋙ L ≅ L₁`. -/
-def derivedLowerShriekProjectionFirstIso
-    (G : DerivedCategory (Sheaf (polynomialTopology A (towerBaseAlgebra A B))
+def _root_.Stacks.CommAlgCat.derivedLowerShriekProjectionFirstIso
+    (G : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))
         AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+      DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
     (e : DerivedCategory.Qh ⋙ G ≅
-      ((polynomialTowerFirst A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
-        (polynomialTopology A (towerBaseAlgebra A B))).mapHomotopyCategory
+      ((Stacks.CommAlgCat.polynomialTowerFirst A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+        (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-    (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+    (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))
         AddCommGrpCat.{u + 1}))
     (α : DerivedCategory.Qh ⋙ L ⟶
-      ((Functor.star (polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
+      ((Functor.star (Stacks.CommAlgCat.polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
         (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-      (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
-    (L₁ : DerivedCategory (Sheaf (polynomialTopology A (towerBaseAlgebra A B))
+      (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+    (L₁ : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))
         AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))
         AddCommGrpCat.{u + 1}))
     (α₁ : DerivedCategory.Qh ⋙ L₁ ⟶
-      ((Functor.star (polynomialSite A (towerBaseAlgebra A B))).sheafPullback
-        AddCommGrpCat.{u + 1} (polynomialTopology A (towerBaseAlgebra A B))
+      ((Functor.star (Stacks.CommAlgCat.polynomialSite A (Stacks.CommAlgCat.towerBaseAlgebra A B))).sheafPullback
+        AddCommGrpCat.{u + 1} (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))
         (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L₁.IsLeftDerivedFunctor α₁ (HomotopyCategory.quasiIso
-      (Sheaf (polynomialTopology A (towerBaseAlgebra A B)) AddCommGrpCat.{u + 1})
+      (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B)) AddCommGrpCat.{u + 1})
       (ComplexShape.up ℤ))] :
     G ⋙ L ≅ L₁ :=
-  derivedLowerShriekProjectionCompIsoOfEqBot (polynomialTowerFirst A B C) _ _ _
-    (polynomialTowerTopology_eq_bot A B C) (polynomialTopology_eq_bot A _)
+  derivedLowerShriekProjectionCompIsoOfEqBot (Stacks.CommAlgCat.polynomialTowerFirst A B C) _ _ _
+    (Stacks.CommAlgCat.polynomialTowerTopology_eq_bot A B C) (Stacks.CommAlgCat.polynomialTopology_eq_bot A _)
     GrothendieckTopology.trivial_eq_bot G
-    (fun Lg αg _ => derivedLowerShriekFirstInverseImageIso A B C Lg αg G e) L α L₁ α₁
+    (fun Lg αg _ => Stacks.CommAlgCat.derivedLowerShriekFirstInverseImageIso A B C Lg αg G e) L α L₁ α₁
 
 /-- **Tag 08QW, `Lπ_! ∘ g₂⁻¹ = Lπ_{2,!}`.** For any left derived functors `L` of lower shriek
 along `π : C_{C/B/A} ⥤ *` and `L₂` of lower shriek along `π₂ : C_{C/A} ⥤ *`, and any derived
 functor `G` of inverse image along `g₂`, `G ⋙ L ≅ L₂`. -/
-def derivedLowerShriekProjectionSecondIso
-    (G : DerivedCategory (Sheaf (polynomialTopology A (towerTotalAlgebra A C))
+def _root_.Stacks.CommAlgCat.derivedLowerShriekProjectionSecondIso
+    (G : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))
         AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+      DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
     (e : DerivedCategory.Qh ⋙ G ≅
-      ((polynomialTowerSecond A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
-        (polynomialTopology A (towerTotalAlgebra A C))).mapHomotopyCategory
+      ((Stacks.CommAlgCat.polynomialTowerSecond A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+        (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-    (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+    (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))
         AddCommGrpCat.{u + 1}))
     (α : DerivedCategory.Qh ⋙ L ⟶
-      ((Functor.star (polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
+      ((Functor.star (Stacks.CommAlgCat.polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
         (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-      (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
-    (L₂ : DerivedCategory (Sheaf (polynomialTopology A (towerTotalAlgebra A C))
+      (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+    (L₂ : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))
         AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))
         AddCommGrpCat.{u + 1}))
     (α₂ : DerivedCategory.Qh ⋙ L₂ ⟶
-      ((Functor.star (polynomialSite A (towerTotalAlgebra A C))).sheafPullback
-        AddCommGrpCat.{u + 1} (polynomialTopology A (towerTotalAlgebra A C))
+      ((Functor.star (Stacks.CommAlgCat.polynomialSite A (Stacks.CommAlgCat.towerTotalAlgebra A C))).sheafPullback
+        AddCommGrpCat.{u + 1} (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))
         (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L₂.IsLeftDerivedFunctor α₂ (HomotopyCategory.quasiIso
-      (Sheaf (polynomialTopology A (towerTotalAlgebra A C)) AddCommGrpCat.{u + 1})
+      (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C)) AddCommGrpCat.{u + 1})
       (ComplexShape.up ℤ))] :
     G ⋙ L ≅ L₂ :=
-  derivedLowerShriekProjectionCompIsoOfEqBot (polynomialTowerSecond A B C) _ _ _
-    (polynomialTowerTopology_eq_bot A B C) (polynomialTopology_eq_bot A _)
+  derivedLowerShriekProjectionCompIsoOfEqBot (Stacks.CommAlgCat.polynomialTowerSecond A B C) _ _ _
+    (Stacks.CommAlgCat.polynomialTowerTopology_eq_bot A B C) (Stacks.CommAlgCat.polynomialTopology_eq_bot A _)
     GrothendieckTopology.trivial_eq_bot G
-    (fun Lg αg _ => derivedLowerShriekSecondInverseImageIso A B C Lg αg G e) L α L₂ α₂
+    (fun Lg αg _ => Stacks.CommAlgCat.derivedLowerShriekSecondInverseImageIso A B C Lg αg G e) L α L₂ α₂
 
 /-- **Tag 08QW, `Lπ_! ∘ g₃⁻¹ = Lπ_{3,!}`.** For any left derived functors `L` of lower shriek
 along `π : C_{C/B/A} ⥤ *` and `L₃` of lower shriek along `π₃ : C_{C/B} ⥤ *`, and any derived
 functor `G` of inverse image along `g₃`, `G ⋙ L ≅ L₃`. -/
-def derivedLowerShriekProjectionThirdIso
-    (G : DerivedCategory (Sheaf (polynomialTopology B (towerRelativeAlgebra B C))
+def _root_.Stacks.CommAlgCat.derivedLowerShriekProjectionThirdIso
+    (G : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
         AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+      DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
     (e : DerivedCategory.Qh ⋙ G ≅
-      ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
-        (polynomialTopology B (towerRelativeAlgebra B C))).mapHomotopyCategory
+      ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+        (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-    (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+    (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))
         AddCommGrpCat.{u + 1}))
     (α : DerivedCategory.Qh ⋙ L ⟶
-      ((Functor.star (polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
+      ((Functor.star (Stacks.CommAlgCat.polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
         (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-      (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
-    (L₃ : DerivedCategory (Sheaf (polynomialTopology B (towerRelativeAlgebra B C))
+      (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+    (L₃ : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
         AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))
         AddCommGrpCat.{u + 1}))
     (α₃ : DerivedCategory.Qh ⋙ L₃ ⟶
-      ((Functor.star (polynomialSite B (towerRelativeAlgebra B C))).sheafPullback
-        AddCommGrpCat.{u + 1} (polynomialTopology B (towerRelativeAlgebra B C))
+      ((Functor.star (Stacks.CommAlgCat.polynomialSite B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).sheafPullback
+        AddCommGrpCat.{u + 1} (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
         (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L₃.IsLeftDerivedFunctor α₃ (HomotopyCategory.quasiIso
-      (Sheaf (polynomialTopology B (towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1})
+      (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1})
       (ComplexShape.up ℤ))] :
     G ⋙ L ≅ L₃ :=
-  derivedLowerShriekProjectionCompIsoOfEqBot (polynomialTowerThird A B C) _ _ _
-    (polynomialTowerTopology_eq_bot A B C) (polynomialTopology_eq_bot B _)
+  derivedLowerShriekProjectionCompIsoOfEqBot (Stacks.CommAlgCat.polynomialTowerThird A B C) _ _ _
+    (Stacks.CommAlgCat.polynomialTowerTopology_eq_bot A B C) (Stacks.CommAlgCat.polynomialTopology_eq_bot B _)
     GrothendieckTopology.trivial_eq_bot G
-    (fun Lg αg _ => derivedLowerShriekThirdInverseImageIso Lg αg G e) L α L₃ α₃
+    (fun Lg αg _ => Stacks.CommAlgCat.derivedLowerShriekThirdInverseImageIso Lg αg G e) L α L₃ α₃
 
 
 /-- **Stacks Project, Tag 08QW.** With notation as in Tag 08QT, `Lg_{i,!} ∘ g_i⁻¹ = id` for
@@ -314,163 +314,163 @@ are `CommAlgCat.derivedLowerShriekFirstInverseImageIso`,
 `CommAlgCat.derivedLowerShriekProjectionSecondIso` and
 `CommAlgCat.derivedLowerShriekProjectionThirdIso`. -/
 @[stacks 08QW]
-theorem derivedLowerShriek_comp_inverseImage_polynomialTower :
-    (∀ (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+theorem _root_.Stacks.CommAlgCat.derivedLowerShriek_comp_inverseImage_polynomialTower :
+    (∀ (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
-            (Sheaf (polynomialTopology A (towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}))
+            (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}))
       (α : DerivedCategory.Qh ⋙ L ⟶
-        ((polynomialTowerFirst A B C).sheafPullback AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology A (towerBaseAlgebra A B))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerFirst A B C).sheafPullback AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+        (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
       (G : DerivedCategory
-          (Sheaf (polynomialTopology A (towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}) ⥤
-          DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}) ⥤
+          DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
       (_ : DerivedCategory.Qh ⋙ G ≅
-        ((polynomialTowerFirst A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology A (towerBaseAlgebra A B))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerFirst A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh),
       Nonempty (G ⋙ L ≅ 𝟭 _)) ∧
-    (∀ (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+    (∀ (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
-            (Sheaf (polynomialTopology A (towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}))
+            (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}))
       (α : DerivedCategory.Qh ⋙ L ⟶
-        ((polynomialTowerSecond A B C).sheafPullback AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology A (towerTotalAlgebra A C))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerSecond A B C).sheafPullback AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+        (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
       (G : DerivedCategory
-          (Sheaf (polynomialTopology A (towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}) ⥤
-          DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}) ⥤
+          DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
       (_ : DerivedCategory.Qh ⋙ G ≅
-        ((polynomialTowerSecond A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology A (towerTotalAlgebra A C))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerSecond A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh),
       Nonempty (G ⋙ L ≅ 𝟭 _)) ∧
-    (∀ (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+    (∀ (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
-            (Sheaf (polynomialTopology B (towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}))
+            (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}))
       (α : DerivedCategory.Qh ⋙ L ⟶
-        ((polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology B (towerRelativeAlgebra B C))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+        (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
       (G : DerivedCategory
-          (Sheaf (polynomialTopology B (towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}) ⥤
-          DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}) ⥤
+          DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
       (_ : DerivedCategory.Qh ⋙ G ≅
-        ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology B (towerRelativeAlgebra B C))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh),
       Nonempty (G ⋙ L ≅ 𝟭 _)) ∧
     (∀ (G : DerivedCategory
-          (Sheaf (polynomialTopology A (towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}) ⥤
-          DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}) ⥤
+          DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
       (_ : DerivedCategory.Qh ⋙ G ≅
-        ((polynomialTowerFirst A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology A (towerBaseAlgebra A B))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerFirst A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-      (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+      (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
             (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2})) AddCommGrpCat.{u + 1}))
       (α : DerivedCategory.Qh ⋙ L ⟶
-        ((Functor.star (polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
+        ((Functor.star (Stacks.CommAlgCat.polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
           (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+        (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
       (L' : DerivedCategory
-          (Sheaf (polynomialTopology A (towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}) ⥤
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B)) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
             (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2})) AddCommGrpCat.{u + 1}))
       (α' : DerivedCategory.Qh ⋙ L' ⟶
-        ((Functor.star (polynomialSite A (towerBaseAlgebra A B))).sheafPullback
-          AddCommGrpCat.{u + 1} (polynomialTopology A (towerBaseAlgebra A B))
+        ((Functor.star (Stacks.CommAlgCat.polynomialSite A (Stacks.CommAlgCat.towerBaseAlgebra A B))).sheafPullback
+          AddCommGrpCat.{u + 1} (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B))
           (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L'.IsLeftDerivedFunctor α' (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTopology A (towerBaseAlgebra A B)) AddCommGrpCat.{u + 1})
+        (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerBaseAlgebra A B)) AddCommGrpCat.{u + 1})
         (ComplexShape.up ℤ))],
       Nonempty (G ⋙ L ≅ L')) ∧
     (∀ (G : DerivedCategory
-          (Sheaf (polynomialTopology A (towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}) ⥤
-          DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}) ⥤
+          DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
       (_ : DerivedCategory.Qh ⋙ G ≅
-        ((polynomialTowerSecond A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology A (towerTotalAlgebra A C))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerSecond A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-      (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+      (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
             (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2})) AddCommGrpCat.{u + 1}))
       (α : DerivedCategory.Qh ⋙ L ⟶
-        ((Functor.star (polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
+        ((Functor.star (Stacks.CommAlgCat.polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
           (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+        (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
       (L' : DerivedCategory
-          (Sheaf (polynomialTopology A (towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}) ⥤
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C)) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
             (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2})) AddCommGrpCat.{u + 1}))
       (α' : DerivedCategory.Qh ⋙ L' ⟶
-        ((Functor.star (polynomialSite A (towerTotalAlgebra A C))).sheafPullback
-          AddCommGrpCat.{u + 1} (polynomialTopology A (towerTotalAlgebra A C))
+        ((Functor.star (Stacks.CommAlgCat.polynomialSite A (Stacks.CommAlgCat.towerTotalAlgebra A C))).sheafPullback
+          AddCommGrpCat.{u + 1} (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C))
           (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L'.IsLeftDerivedFunctor α' (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTopology A (towerTotalAlgebra A C)) AddCommGrpCat.{u + 1})
+        (Sheaf (Stacks.CommAlgCat.polynomialTopology A (Stacks.CommAlgCat.towerTotalAlgebra A C)) AddCommGrpCat.{u + 1})
         (ComplexShape.up ℤ))],
       Nonempty (G ⋙ L ≅ L')) ∧
     (∀ (G : DerivedCategory
-          (Sheaf (polynomialTopology B (towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}) ⥤
-          DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}) ⥤
+          DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
       (_ : DerivedCategory.Qh ⋙ G ≅
-        ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
-          (polynomialTopology B (towerRelativeAlgebra B C))).mapHomotopyCategory
+        ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+          (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
-      (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+      (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
             (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2})) AddCommGrpCat.{u + 1}))
       (α : DerivedCategory.Qh ⋙ L ⟶
-        ((Functor.star (polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
-          (polynomialTowerTopology A B C)
+        ((Functor.star (Stacks.CommAlgCat.polynomialTowerSite A B C)).sheafPullback AddCommGrpCat.{u + 1}
+          (Stacks.CommAlgCat.polynomialTowerTopology A B C)
           (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+        (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
       (L' : DerivedCategory
-          (Sheaf (polynomialTopology B (towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}) ⥤
+          (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1}) ⥤
           DerivedCategory
             (Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 2})) AddCommGrpCat.{u + 1}))
       (α' : DerivedCategory.Qh ⋙ L' ⟶
-        ((Functor.star (polynomialSite B (towerRelativeAlgebra B C))).sheafPullback
-          AddCommGrpCat.{u + 1} (polynomialTopology B (towerRelativeAlgebra B C))
+        ((Functor.star (Stacks.CommAlgCat.polynomialSite B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).sheafPullback
+          AddCommGrpCat.{u + 1} (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
           (GrothendieckTopology.trivial (Discrete PUnit.{u + 2}))).mapHomotopyCategory
             (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       [L'.IsLeftDerivedFunctor α' (HomotopyCategory.quasiIso
-        (Sheaf (polynomialTopology B (towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1})
+        (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) AddCommGrpCat.{u + 1})
         (ComplexShape.up ℤ))],
       Nonempty (G ⋙ L ≅ L')) :=
-  ⟨fun L α _ G e => ⟨derivedLowerShriekFirstInverseImageIso A B C L α G e⟩,
-    fun L α _ G e => ⟨derivedLowerShriekSecondInverseImageIso A B C L α G e⟩,
-    fun L α _ G e => ⟨derivedLowerShriekThirdInverseImageIso L α G e⟩,
-    fun G e L α _ L' α' _ => ⟨derivedLowerShriekProjectionFirstIso G e L α L' α'⟩,
-    fun G e L α _ L' α' _ => ⟨derivedLowerShriekProjectionSecondIso G e L α L' α'⟩,
-    fun G e L α _ L' α' _ => ⟨derivedLowerShriekProjectionThirdIso G e L α L' α'⟩⟩
+  ⟨fun L α _ G e => ⟨Stacks.CommAlgCat.derivedLowerShriekFirstInverseImageIso A B C L α G e⟩,
+    fun L α _ G e => ⟨Stacks.CommAlgCat.derivedLowerShriekSecondInverseImageIso A B C L α G e⟩,
+    fun L α _ G e => ⟨Stacks.CommAlgCat.derivedLowerShriekThirdInverseImageIso L α G e⟩,
+    fun G e L α _ L' α' _ => ⟨Stacks.CommAlgCat.derivedLowerShriekProjectionFirstIso G e L α L' α'⟩,
+    fun G e L α _ L' α' _ => ⟨Stacks.CommAlgCat.derivedLowerShriekProjectionSecondIso G e L α L' α'⟩,
+    fun G e L α _ L' α' _ => ⟨Stacks.CommAlgCat.derivedLowerShriekProjectionThirdIso G e L α L' α'⟩⟩
 
 end CommAlgCat
 

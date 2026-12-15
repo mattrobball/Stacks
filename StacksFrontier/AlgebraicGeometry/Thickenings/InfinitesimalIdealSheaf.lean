@@ -53,7 +53,7 @@ and the surjectivity of the chart map.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

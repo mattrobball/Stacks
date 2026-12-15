@@ -147,9 +147,9 @@ It is recorded because the coherence of the stage bridge of [Stacks, Tag 0EXD] n
 of its adjunctions in **one** spelling, and only the `SheafOfModules` one is available for the
 five of them whose morphism of sheaves of rings — a coprojection `𝒪_X ⟶ colim_F 𝒪_X`, or the
 canonical `colim_F 𝒪_Y ⟶ f_*(colim_F 𝒪_X)` — comes from no morphism of schemes. -/
-theorem Scheme.Modules.pullbackPushforwardAdjunction_eq_ringSheafOnOpensHom (f : X ⟶ Y) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction_eq_ringSheafOnOpensHom (f : X ⟶ Y) :
     Scheme.Modules.pullbackPushforwardAdjunction f =
-      _root_.SheafOfModules.pullbackPushforwardAdjunction.{u} f.ringSheafOnOpensHom := rfl
+      _root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f) := rfl
 
 /-- **The pseudococone coherence of the stage bridge of [Stacks, Tag 0EXD], reduced to the
 mirrored equation of the restrictions of scalars.**
@@ -174,112 +174,112 @@ by `AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction_eq_ringSheafO
 that side composition of pushforwards is strict — `SheafOfModules.pushforwardComp` and
 `SheafOfModules.pushforwardId` are identities on sections — so the hypothesis is an equation
 between `CategoryTheory.eqToHom`s and identities, which is where it can be checked. -/
-theorem frobeniusStageBridge_natTrans_square (f : X ⟶ Y) (hX : IsInCharacteristic X p)
+theorem _root_.Stacks.AlgebraicGeometry.frobeniusStageBridge_natTrans_square (f : X ⟶ Y) (hX : IsInCharacteristic X p)
     (hY : IsInCharacteristic Y p) (n : ℕ)
     (h : conjugateEquiv
-            ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} f.ringSheafOnOpensHom).comp
+            ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).comp
               (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                (frobeniusStageStructureMap X p hX n)))
+                (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n)))
             ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                (frobeniusStageStructureMap Y p hY n)).comp
+                (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n)).comp
               (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                (frobeniusColimitStructureSheafHom p f hX hY)))
-            (frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom ≫
+                (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)))
+            (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom ≫
           Functor.whiskerLeft
             (_root_.SheafOfModules.pushforward.{u}
-              (frobeniusColimitStructureSheafHom p f hX hY))
+              (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY))
             (conjugateEquiv
               (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                (frobeniusStageStructureMap Y p hY n))
+                (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n))
               ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                  (absoluteFrobenius Y p hY).ringSheafOnOpensHom).comp
+                  (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY))).comp
                 (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                  (frobeniusStageStructureMap Y p hY (n + 1))))
-              (frobeniusPullbackStageIso Y p hY n).hom) =
+                  (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY (n + 1))))
+              (Stacks.AlgebraicGeometry.frobeniusPullbackStageIso Y p hY n).hom) =
         Functor.whiskerRight
             (conjugateEquiv
               (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                (frobeniusStageStructureMap X p hX n))
+                (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n))
               ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                  (absoluteFrobenius X p hX).ringSheafOnOpensHom).comp
+                  (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX))).comp
                 (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                  (frobeniusStageStructureMap X p hX (n + 1))))
-              (frobeniusPullbackStageIso X p hX n).hom)
-            (_root_.SheafOfModules.pushforward.{u} f.ringSheafOnOpensHom) ≫
+                  (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX (n + 1))))
+              (Stacks.AlgebraicGeometry.frobeniusPullbackStageIso X p hX n).hom)
+            (_root_.SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)) ≫
           (Functor.associator
               (_root_.SheafOfModules.pushforward.{u}
-                (frobeniusStageStructureMap X p hX (n + 1)))
+                (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX (n + 1)))
               (_root_.SheafOfModules.pushforward.{u}
-                (absoluteFrobenius X p hX).ringSheafOnOpensHom)
-              (_root_.SheafOfModules.pushforward.{u} f.ringSheafOnOpensHom)).hom ≫
+                (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX)))
+              (_root_.SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f))).hom ≫
             Functor.whiskerLeft
                 (_root_.SheafOfModules.pushforward.{u}
-                  (frobeniusStageStructureMap X p hX (n + 1)))
+                  (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX (n + 1)))
                 (conjugateEquiv
                   ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                      f.ringSheafOnOpensHom).comp
+                      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).comp
                     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                      (absoluteFrobenius X p hX).ringSheafOnOpensHom))
+                      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX))))
                   ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                      (absoluteFrobenius Y p hY).ringSheafOnOpensHom).comp
+                      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY))).comp
                     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                      f.ringSheafOnOpensHom))
-                  (frobeniusModulesPullbackIso f p hX hY).hom) ≫
+                      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)))
+                  (Stacks.AlgebraicGeometry.frobeniusModulesPullbackIso f p hX hY).hom) ≫
               (Functor.associator
                   (_root_.SheafOfModules.pushforward.{u}
-                    (frobeniusStageStructureMap X p hX (n + 1)))
-                  (_root_.SheafOfModules.pushforward.{u} f.ringSheafOnOpensHom)
+                    (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX (n + 1)))
+                  (_root_.SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f))
                   (_root_.SheafOfModules.pushforward.{u}
-                    (absoluteFrobenius Y p hY).ringSheafOnOpensHom)).inv ≫
+                    (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY)))).inv ≫
                 Functor.whiskerRight
                     (conjugateEquiv
                       ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                          f.ringSheafOnOpensHom).comp
+                          (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f)).comp
                         (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                          (frobeniusStageStructureMap X p hX (n + 1))))
+                          (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX (n + 1))))
                       ((_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                          (frobeniusStageStructureMap Y p hY (n + 1))).comp
+                          (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY (n + 1))).comp
                         (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-                          (frobeniusColimitStructureSheafHom p f hX hY)))
-                      (frobeniusStageExtendScalarsPullbackIso p f hX hY (n + 1)).hom)
+                          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)))
+                      (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY (n + 1)).hom)
                     (_root_.SheafOfModules.pushforward.{u}
-                      (absoluteFrobenius Y p hY).ringSheafOnOpensHom) ≫
+                      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY))) ≫
                   (Functor.associator
                       (_root_.SheafOfModules.pushforward.{u}
-                        (frobeniusColimitStructureSheafHom p f hX hY))
+                        (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY))
                       (_root_.SheafOfModules.pushforward.{u}
-                        (frobeniusStageStructureMap Y p hY (n + 1)))
+                        (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY (n + 1)))
                       (_root_.SheafOfModules.pushforward.{u}
-                        (absoluteFrobenius Y p hY).ringSheafOnOpensHom)).hom) :
-    Functor.whiskerRight (frobeniusPullbackStageIso Y p hY n).hom
+                        (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY)))).hom) :
+    Functor.whiskerRight (Stacks.AlgebraicGeometry.frobeniusPullbackStageIso Y p hY n).hom
         (_root_.SheafOfModules.pullback.{u}
-          (frobeniusColimitStructureSheafHom p f hX hY)) ≫
-        (frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom =
+          (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY)) ≫
+        (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY n).hom =
       (Functor.associator _ _ _).hom ≫
         Functor.whiskerLeft (Scheme.Modules.pullback (absoluteFrobenius Y p hY))
-            (frobeniusStageExtendScalarsPullbackIso p f hX hY (n + 1)).hom ≫
+            (Stacks.AlgebraicGeometry.frobeniusStageExtendScalarsPullbackIso p f hX hY (n + 1)).hom ≫
           (Functor.associator _ _ _).inv ≫
-            Functor.whiskerRight (frobeniusModulesPullbackIso f p hX hY).hom
-                (frobeniusStageExtendScalars X p hX (n + 1)) ≫
+            Functor.whiskerRight (Stacks.AlgebraicGeometry.frobeniusModulesPullbackIso f p hX hY).hom
+                (Stacks.AlgebraicGeometry.frobeniusStageExtendScalars X p hX (n + 1)) ≫
               (Functor.associator _ _ _).hom ≫
                 Functor.whiskerLeft (Scheme.Modules.pullback f)
-                  (frobeniusPullbackStageIso X p hX n).hom :=
-  natTrans_square_of_conjugate
+                  (Stacks.AlgebraicGeometry.frobeniusPullbackStageIso X p hX n).hom :=
+  Stacks.CategoryTheory.natTrans_square_of_conjugate
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (absoluteFrobenius Y p hY).ringSheafOnOpensHom)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius Y p hY)))
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (frobeniusStageStructureMap Y p hY (n + 1)))
+      (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY (n + 1)))
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (frobeniusStageStructureMap Y p hY n))
+      (Stacks.AlgebraicGeometry.frobeniusStageStructureMap Y p hY n))
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (frobeniusColimitStructureSheafHom p f hX hY))
-    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} f.ringSheafOnOpensHom)
+      (Stacks.AlgebraicGeometry.frobeniusColimitStructureSheafHom p f hX hY))
+    (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom f))
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (absoluteFrobenius X p hX).ringSheafOnOpensHom)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.ringSheafOnOpensHom (absoluteFrobenius X p hX)))
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (frobeniusStageStructureMap X p hX (n + 1)))
+      (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX (n + 1)))
     (_root_.SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (frobeniusStageStructureMap X p hX n))
+      (Stacks.AlgebraicGeometry.frobeniusStageStructureMap X p hX n))
     _ _ _ _ _ h
 
 end AlgebraicGeometry

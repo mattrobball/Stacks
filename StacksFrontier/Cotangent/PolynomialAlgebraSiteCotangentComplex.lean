@@ -243,51 +243,51 @@ section Differentials
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{u} A}
 
 /-- The augmentation of an `A`-algebra over `B`, read as a ring homomorphism. -/
-abbrev augmentationRingHom (X : Over B) : (X.left : Type u) →+* (B : Type u) :=
+abbrev _root_.Stacks.CommAlgCat.augmentationRingHom (X : Over B) : (X.left : Type u) →+* (B : Type u) :=
   X.hom.hom.toRingHom
 
 /-- **The sections of `i^*Ω_{𝒪/A}` over an object of `C_{B/A}`.** For an `A`-algebra `P`
 augmented to `B` by `α`, this is the `B`-module `B ⊗_{P,α} Ω[P⁄A]`, the scalar extension of the
 differentials of `P` over `A` along the augmentation. -/
-def overDifferentials (X : Over B) : ModuleCat.{u} B :=
-  (ModuleCat.extendScalars (augmentationRingHom X)).obj
+def _root_.Stacks.CommAlgCat.overDifferentials (X : Over B) : ModuleCat.{u} B :=
+  (ModuleCat.extendScalars (Stacks.CommAlgCat.augmentationRingHom X)).obj
     (ModuleCat.of (X.left : Type u) (KaehlerDifferential A (X.left : Type u)))
 
 /-- The pure differential `1 ⊗ d p` of `CommAlgCat.overDifferentials`. These elements generate,
 which is what pins down every map out of it. -/
-def overDifferentialsMk (X : Over B) (p : (X.left : Type u)) : overDifferentials X :=
+def _root_.Stacks.CommAlgCat.overDifferentialsMk (X : Over B) (p : (X.left : Type u)) : Stacks.CommAlgCat.overDifferentials X :=
   (1 : B) ⊗ₜ KaehlerDifferential.D A (X.left : Type u) p
 
 /-- Two `B`-linear maps out of `B ⊗_P Ω[P⁄A]` agreeing on every pure differential `1 ⊗ d p` are
 equal: the differentials `d p` span `Ω[P⁄A]`. -/
-theorem overDifferentials_hom_ext {X : Over B} {N : ModuleCat.{u} B}
-    (α β : overDifferentials X ⟶ N)
-    (h : ∀ p, α (overDifferentialsMk X p) = β (overDifferentialsMk X p)) : α = β :=
-  ModuleCat.extendScalars_kaehlerDifferential_hom_ext (augmentationRingHom X) α β h
+theorem _root_.Stacks.CommAlgCat.overDifferentials_hom_ext {X : Over B} {N : ModuleCat.{u} B}
+    (α β : Stacks.CommAlgCat.overDifferentials X ⟶ N)
+    (h : ∀ p, α (Stacks.CommAlgCat.overDifferentialsMk X p) = β (Stacks.CommAlgCat.overDifferentialsMk X p)) : α = β :=
+  Stacks.ModuleCat.extendScalars_kaehlerDifferential_hom_ext (Stacks.CommAlgCat.augmentationRingHom X) α β h
 
 /-- A morphism of `A`-algebras over `B` is compatible with the augmentations, read as an identity
 of ring homomorphisms. -/
-theorem augmentationRingHom_comp {X Y : Over B} (f : X ⟶ Y) :
-    (augmentationRingHom Y).comp f.left.hom.toRingHom = augmentationRingHom X :=
+theorem _root_.Stacks.CommAlgCat.augmentationRingHom_comp {X Y : Over B} (f : X ⟶ Y) :
+    (Stacks.CommAlgCat.augmentationRingHom Y).comp f.left.hom.toRingHom = Stacks.CommAlgCat.augmentationRingHom X :=
   RingHom.ext fun p => ConcreteCategory.congr_hom (Over.w f) p
 
 /-- The `P`-linear map `Ω[P⁄A] → B ⊗_Q Ω[Q⁄A]`, `ω ↦ 1 ⊗ ω`, attached to a map `P ⟶ Q` of
 `A`-algebras lying over `B`; it is adjoint to `CommAlgCat.overDifferentialsPush`. -/
-def overDifferentialsPushAdjoint {X Y : Over B} (g : X.left ⟶ Y.left)
-    (hg : (augmentationRingHom Y).comp g.hom.toRingHom = augmentationRingHom X) :
+def _root_.Stacks.CommAlgCat.overDifferentialsPushAdjoint {X Y : Over B} (g : X.left ⟶ Y.left)
+    (hg : (Stacks.CommAlgCat.augmentationRingHom Y).comp g.hom.toRingHom = Stacks.CommAlgCat.augmentationRingHom X) :
     ModuleCat.of (X.left : Type u) (KaehlerDifferential A (X.left : Type u)) ⟶
-      (ModuleCat.restrictScalars (augmentationRingHom X)).obj (overDifferentials Y) := by
+      (ModuleCat.restrictScalars (Stacks.CommAlgCat.augmentationRingHom X)).obj (Stacks.CommAlgCat.overDifferentials Y) := by
   let P := (X.left : Type u)
   let Q := (Y.left : Type u)
   let : Algebra P Q := g.hom.toRingHom.toAlgebra
-  let : Algebra P (B : Type u) := (augmentationRingHom X).toAlgebra
-  let : Algebra Q (B : Type u) := (augmentationRingHom Y).toAlgebra
+  let : Algebra P (B : Type u) := (Stacks.CommAlgCat.augmentationRingHom X).toAlgebra
+  let : Algebra Q (B : Type u) := (Stacks.CommAlgCat.augmentationRingHom Y).toAlgebra
   have : IsScalarTower A P Q :=
     IsScalarTower.of_algebraMap_eq (fun a => (g.hom.commutes a).symm)
   have : IsScalarTower P Q (B : Type u) := IsScalarTower.of_algebraMap_eq' hg.symm
   exact ModuleCat.ofHom
     (X := ModuleCat.of P (KaehlerDifferential A P))
-    (Y := (ModuleCat.restrictScalars (augmentationRingHom X)).obj (overDifferentials Y))
+    (Y := (ModuleCat.restrictScalars (Stacks.CommAlgCat.augmentationRingHom X)).obj (Stacks.CommAlgCat.overDifferentials Y))
     { toFun := fun x => (1 : (B : Type u)) ⊗ₜ[Q] (KaehlerDifferential.map A A P Q x)
       map_add' := by
         intro x y
@@ -298,37 +298,37 @@ def overDifferentialsPushAdjoint {X Y : Over B} (g : X.left ⟶ Y.left)
       map_smul' := by
         intro p x
         change (1 : (B : Type u)) ⊗ₜ[Q] (KaehlerDifferential.map A A P Q (p • x)) =
-          augmentationRingHom X p • ((1 : (B : Type u)) ⊗ₜ[Q]
+          Stacks.CommAlgCat.augmentationRingHom X p • ((1 : (B : Type u)) ⊗ₜ[Q]
             (KaehlerDifferential.map A A P Q x))
         rw [map_smul, TensorProduct.tmul_smul, TensorProduct.smul_tmul']
         congr 1 }
 
 /-- The `B`-linear map `B ⊗_P Ω[P⁄A] → B ⊗_Q Ω[Q⁄A]` induced by a map `P ⟶ Q` of `A`-algebras
 lying over `B`: the `B`-linear extension of `CommAlgCat.overDifferentialsPushAdjoint`. -/
-def overDifferentialsPush {X Y : Over B} (g : X.left ⟶ Y.left)
-    (hg : (augmentationRingHom Y).comp g.hom.toRingHom = augmentationRingHom X) :
-    overDifferentials X ⟶ overDifferentials Y :=
-  ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars (augmentationRingHom X)
-    (overDifferentialsPushAdjoint g hg)
+def _root_.Stacks.CommAlgCat.overDifferentialsPush {X Y : Over B} (g : X.left ⟶ Y.left)
+    (hg : (Stacks.CommAlgCat.augmentationRingHom Y).comp g.hom.toRingHom = Stacks.CommAlgCat.augmentationRingHom X) :
+    Stacks.CommAlgCat.overDifferentials X ⟶ Stacks.CommAlgCat.overDifferentials Y :=
+  ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars (Stacks.CommAlgCat.augmentationRingHom X)
+    (Stacks.CommAlgCat.overDifferentialsPushAdjoint g hg)
 
 /-- `CommAlgCat.overDifferentialsPush` sends the pure differential `1 ⊗ d p` to `1 ⊗ d (g p)`. -/
 @[simp]
-theorem overDifferentialsPush_mk {X Y : Over B} (g : X.left ⟶ Y.left)
-    (hg : (augmentationRingHom Y).comp g.hom.toRingHom = augmentationRingHom X)
+theorem _root_.Stacks.CommAlgCat.overDifferentialsPush_mk {X Y : Over B} (g : X.left ⟶ Y.left)
+    (hg : (Stacks.CommAlgCat.augmentationRingHom Y).comp g.hom.toRingHom = Stacks.CommAlgCat.augmentationRingHom X)
     (p : (X.left : Type u)) :
-    overDifferentialsPush g hg (overDifferentialsMk X p) = overDifferentialsMk Y (g p) := by
-  have key : overDifferentialsPush g hg (overDifferentialsMk X p) =
-      (1 : (B : Type u)) • (overDifferentialsPushAdjoint g hg)
+    Stacks.CommAlgCat.overDifferentialsPush g hg (Stacks.CommAlgCat.overDifferentialsMk X p) = Stacks.CommAlgCat.overDifferentialsMk Y (g p) := by
+  have key : Stacks.CommAlgCat.overDifferentialsPush g hg (Stacks.CommAlgCat.overDifferentialsMk X p) =
+      (1 : (B : Type u)) • (Stacks.CommAlgCat.overDifferentialsPushAdjoint g hg)
         (KaehlerDifferential.D A (X.left : Type u) p) :=
-    ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars_tmul
-      (augmentationRingHom X) (overDifferentialsPushAdjoint g hg) (1 : (B : Type u))
+    Stacks.ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars_tmul
+      (Stacks.CommAlgCat.augmentationRingHom X) (Stacks.CommAlgCat.overDifferentialsPushAdjoint g hg) (1 : (B : Type u))
       (KaehlerDifferential.D A (X.left : Type u) p)
   rw [key, one_smul]
   let P := (X.left : Type u)
   let Q := (Y.left : Type u)
   let _ : Algebra P Q := g.hom.toRingHom.toAlgebra
-  let _ : Algebra P (B : Type u) := (augmentationRingHom X).toAlgebra
-  let _ : Algebra Q (B : Type u) := (augmentationRingHom Y).toAlgebra
+  let _ : Algebra P (B : Type u) := (Stacks.CommAlgCat.augmentationRingHom X).toAlgebra
+  let _ : Algebra Q (B : Type u) := (Stacks.CommAlgCat.augmentationRingHom Y).toAlgebra
   have : IsScalarTower A P Q :=
     IsScalarTower.of_algebraMap_eq (fun a => (g.hom.commutes a).symm)
   have : IsScalarTower P Q (B : Type u) := IsScalarTower.of_algebraMap_eq' hg.symm
@@ -341,17 +341,17 @@ theorem overDifferentialsPush_mk {X Y : Over B} (g : X.left ⟶ Y.left)
 `A`-algebra `P` augmented to `B` by `α` to the `B`-module `B ⊗_{P,α} Ω[P⁄A]` and a morphism over
 `B` to the `B`-linear map `1 ⊗ d p ↦ 1 ⊗ d (g p)`. The functor laws hold because a map out of
 `B ⊗_P Ω[P⁄A]` is determined by its values on the pure differentials. -/
-def overDifferentialsFunctor : Over B ⥤ ModuleCat.{u} B where
-  obj X := overDifferentials X
-  map f := overDifferentialsPush f.left (augmentationRingHom_comp f)
+def _root_.Stacks.CommAlgCat.overDifferentialsFunctor : Over B ⥤ ModuleCat.{u} B where
+  obj X := Stacks.CommAlgCat.overDifferentials X
+  map f := Stacks.CommAlgCat.overDifferentialsPush f.left (Stacks.CommAlgCat.augmentationRingHom_comp f)
   map_id X := by
-    refine overDifferentials_hom_ext _ _ fun p => ?_
-    rw [overDifferentialsPush_mk]
+    refine Stacks.CommAlgCat.overDifferentials_hom_ext _ _ fun p => ?_
+    rw [Stacks.CommAlgCat.overDifferentialsPush_mk]
     rfl
   map_comp {X Y Z} f g := by
-    refine overDifferentials_hom_ext _ _ fun p => ?_
-    rw [overDifferentialsPush_mk]
-    rw [ConcreteCategory.comp_apply, overDifferentialsPush_mk, overDifferentialsPush_mk]
+    refine Stacks.CommAlgCat.overDifferentials_hom_ext _ _ fun p => ?_
+    rw [Stacks.CommAlgCat.overDifferentialsPush_mk]
+    rw [ConcreteCategory.comp_apply, Stacks.CommAlgCat.overDifferentialsPush_mk, Stacks.CommAlgCat.overDifferentialsPush_mk]
     rfl
 
 end Differentials
@@ -371,9 +371,9 @@ This is not `CommAlgCat.polynomialRelativeDifferentialsBaseChange`: that sheaf i
 coefficient universe of the morphism of topoi of Tag 08PR, so its sections are
 `ULift B ⊗_{ULift P} Ω[ULift P⁄ULift A]` in `Type (u + 1)`, whereas the computation of `Lπ_!` on
 the small model needs coefficients in `Type u`. -/
-def polynomialCotangentModulePresheaf : (polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B :=
-  unopUnop (PolynomialAugmentation A B) ⋙ (IsPolynomialAlgebraOver A B).ι ⋙
-    overDifferentialsFunctor
+def _root_.Stacks.CommAlgCat.polynomialCotangentModulePresheaf : (Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ ⥤ ModuleCat.{u} B :=
+  unopUnop (Stacks.CommAlgCat.PolynomialAugmentation A B) ⋙ (Stacks.CommAlgCat.IsPolynomialAlgebraOver A B).ι ⋙
+    Stacks.CommAlgCat.overDifferentialsFunctor
 
 /-- **The differentials of each object of `C_{B/A}` are free over it.** Every object `(P, α)` of
 the site has `P` a polynomial algebra over `A`, so `Ω[P⁄A]` is free on the variables. This is the
@@ -385,22 +385,22 @@ of `StacksFrontier/Cotangent/PolynomialAlgebraSiteDerivedPullbackDifferentials.l
 @[stacks 08PU "the first sentence of the proof: for each object P → B of C_{B/A} the module \
   Ω_{P/A} is a free P-module; this is the input to the step Li^*Ω_{𝒪/A} = i^*Ω_{𝒪/A}, which is \
   CommAlgCat.smallPolynomialDerivedPullbackDifferentialsIso"]
-theorem free_kaehlerDifferential_polynomialSite (X : polynomialSite A B) :
+theorem _root_.Stacks.CommAlgCat.free_kaehlerDifferential_polynomialSite (X : Stacks.CommAlgCat.polynomialSite A B) :
     Module.Free (X.unop.obj.left : Type u) Ω[(X.unop.obj.left : Type u)⁄A] :=
-  free_kaehlerDifferential_of_isPolynomialAlgebra A X.unop.property
+  Stacks.CommAlgCat.free_kaehlerDifferential_of_isPolynomialAlgebra A X.unop.property
 
 /-- `i^*Ω_{𝒪/A}` on the small model of the footnote-restricted site, as a presheaf of
 `B`-modules: the restriction of `CommAlgCat.polynomialCotangentModulePresheaf` along the fully
 faithful inclusion of the model into `CommAlgCat.polynomialSite`. -/
-def smallPolynomialCotangentModulePresheaf :
-    (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B :=
-  (smallBoundedPolynomialSiteToPolynomialSite A B κ).op ⋙
-    polynomialCotangentModulePresheaf A B
+def _root_.Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf :
+    (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B :=
+  (Stacks.CommAlgCat.smallBoundedPolynomialSiteToPolynomialSite A B κ).op ⋙
+    Stacks.CommAlgCat.polynomialCotangentModulePresheaf A B
 
 /-- A presheaf of `B`-modules on the small model of the restricted site `C_{B/A}`, read as an
 abelian sheaf. It is a sheaf because the topology of `C_{B/A}` is chaotic. -/
-def smallPolynomialModuleSheaf (ℱ : (smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) :
-    Sheaf (GrothendieckTopology.trivial (smallBoundedPolynomialSite A B κ))
+def _root_.Stacks.CommAlgCat.smallPolynomialModuleSheaf (ℱ : (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ)ᵒᵖ ⥤ ModuleCat.{u} B) :
+    Sheaf (GrothendieckTopology.trivial (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ))
       AddCommGrpCat.{u} where
   obj := ℱ ⋙ forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}
   property := by
@@ -411,10 +411,10 @@ def smallPolynomialModuleSheaf (ℱ : (smallBoundedPolynomialSite A B κ)ᵒᵖ 
 underlying abelian groups of `CommAlgCat.smallPolynomialCotangentModulePresheaf`. It is a sheaf
 because the topology of `C_{B/A}` is chaotic, and it is the sheaf whose derived lower shriek
 Tag 08PU computes. -/
-def smallPolynomialCotangentSheaf :
-    Sheaf (GrothendieckTopology.trivial (smallBoundedPolynomialSite A B κ))
+def _root_.Stacks.CommAlgCat.smallPolynomialCotangentSheaf :
+    Sheaf (GrothendieckTopology.trivial (Stacks.CommAlgCat.smallBoundedPolynomialSite A B κ))
       AddCommGrpCat.{u} :=
-  smallPolynomialModuleSheaf A B κ (smallPolynomialCotangentModulePresheaf A B κ)
+  Stacks.CommAlgCat.smallPolynomialModuleSheaf A B κ (Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ)
 
 end Site
 
@@ -425,7 +425,7 @@ section Resolution
 variable {A : Type u} [CommRing A] {B : CommAlgCat.{u} A}
   {P : SimplicialObject (CommAlgCat.{u} A)}
   (ε : P ⟶ (SimplicialObject.const (CommAlgCat.{u} A)).obj B) (κ : Cardinal.{u})
-  (hPκ : ∀ n, IsPolynomialAlgebraBelow A κ (P.obj n))
+  (hPκ : ∀ n, Stacks.CommAlgCat.IsPolynomialAlgebraBelow A κ (P.obj n))
 
 /-- **`(i^*Ω_{𝒪/A})(P_•, ε) = B ⊗_{P_•} Ω[P_•⁄A]`.** The evaluation of `i^*Ω_{𝒪/A}` on the
 cosimplicial object of a bounded resolution, read in the small model of the restricted site, is
@@ -433,12 +433,12 @@ the simplicial `B`-module of base-changed differentials of `P_•`. The small mo
 only isomorphic to the terms of the resolution, which is what the comparison here transports
 along: it is the restriction of
 `CommAlgCat.smallResolutionCosimplicialObjectι` to `i^*Ω_{𝒪/A}`. -/
-def smallResolutionCotangentModuleIso :
-    (smallResolutionCosimplicialObject ε κ hPκ).op ⋙
-        smallPolynomialCotangentModulePresheaf A B κ ≅
-      resolutionOver ε ⋙ overDifferentialsFunctor :=
-  Functor.isoWhiskerRight (NatIso.op (smallResolutionCosimplicialObjectι ε κ hPκ)).symm
-    (polynomialCotangentModulePresheaf A B)
+def _root_.Stacks.CommAlgCat.smallResolutionCotangentModuleIso :
+    (Stacks.CommAlgCat.smallResolutionCosimplicialObject ε κ hPκ).op ⋙
+        Stacks.CommAlgCat.smallPolynomialCotangentModulePresheaf A B κ ≅
+      Stacks.CommAlgCat.resolutionOver ε ⋙ Stacks.CommAlgCat.overDifferentialsFunctor :=
+  Functor.isoWhiskerRight (NatIso.op (Stacks.CommAlgCat.smallResolutionCosimplicialObjectι ε κ hPκ)).symm
+    (Stacks.CommAlgCat.polynomialCotangentModulePresheaf A B)
 
 end Resolution
 
@@ -452,27 +452,27 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 No comparison map is involved: `CommAlgCat.overDifferentialsFunctor` and
 `CommAlgCat.cotangentSimplicialModule` are built from the same formula, the first for an
 arbitrary augmented algebra and the second for the terms of the standard resolution. -/
-def standardResolutionOverDifferentialsIso :
-    resolutionOver (standardResolution.{u, u} A B).hom ⋙ overDifferentialsFunctor ≅
-      (cotangentSimplicialModule.{u, u} A B).object :=
+def _root_.Stacks.CommAlgCat.standardResolutionOverDifferentialsIso :
+    Stacks.CommAlgCat.resolutionOver (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom ⋙ Stacks.CommAlgCat.overDifferentialsFunctor ≅
+      (Stacks.CommAlgCat.cotangentSimplicialModule.{u, u} A B).object :=
   NatIso.ofComponents fun _ => Iso.refl _
 
 /-- The standard resolution of `B` over `A`, read as a cosimplicial object of the small model of
 the site restricted to polynomial algebras on at most
 `CommAlgCat.standardResolutionVarCardinal A B` variables. -/
-abbrev standardResolutionSmallCosimplicialObject :
-    CosimplicialObject (smallBoundedPolynomialSite A B (standardResolutionVarCardinal A B)) :=
-  smallResolutionCosimplicialObject (standardResolution.{u, u} A B).hom
-    (standardResolutionVarCardinal A B) (standardResolution_isPolynomialAlgebraBelow A B)
+abbrev _root_.Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject :
+    CosimplicialObject (Stacks.CommAlgCat.smallBoundedPolynomialSite A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) :=
+  Stacks.CommAlgCat.smallResolutionCosimplicialObject (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+    (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B)
 
 /-- **The standard resolution is a point resolution of the small model of the restricted site**:
 Tag 08PS transported to the model, which is the hypothesis under which `Lπ_!` is computed by
 evaluation on the resolution. -/
-theorem isPointResolution_standardResolutionSmallCosimplicialObject :
-    Stacks.ChaoticSite.IsPointResolution (standardResolutionSmallCosimplicialObject A B) :=
-  isPointResolution_smallResolutionCosimplicialObject (standardResolution.{u, u} A B).hom
-    (standardResolutionVarCardinal A B) (standardResolution_isPolynomialAlgebraBelow A B)
-    (standardResolution_isResolution.{u, u} A B).trivialKanFibration
+theorem _root_.Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject :
+    Stacks.ChaoticSite.IsPointResolution (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B) :=
+  Stacks.CommAlgCat.isPointResolution_smallResolutionCosimplicialObject (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+    (Stacks.CommAlgCat.standardResolutionVarCardinal A B) (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B)
+    (Stacks.CommAlgCat.standardResolution_isResolution.{u, u} A B).trivialKanFibration
 
 /-- **The Moore complex of `(i^*Ω_{𝒪/A})(P_•, ε)` is the complex of `L_{B/A}`.** For the
 standard resolution of `B` over `A`, the Moore complex of the simplicial abelian group obtained
@@ -484,24 +484,24 @@ This is the heart of Tag 08PU: an isomorphism of complexes, not merely of their 
 @[stacks 08PU "the step Lπ_!(Ω_{𝒪/A} ⊗_𝒪 B̲) = (Ω_{𝒪/A} ⊗_𝒪 B̲)(P_•, ε): the evaluation of \
   i^*Ω_{𝒪/A} on the standard resolution is the simplicial module whose complex is L_{B/A}, as an \
   isomorphism of complexes"]
-def standardResolutionCotangentMooreComplexIso :
+def _root_.Stacks.CommAlgCat.standardResolutionCotangentMooreComplexIso :
     (Stacks.ChaoticSite.cosimplicialMooreComplex
-          (standardResolutionSmallCosimplicialObject A B)).obj
-        (smallPolynomialCotangentSheaf A B (standardResolutionVarCardinal A B)).obj ≅
+          (Stacks.CommAlgCat.standardResolutionSmallCosimplicialObject A B)).obj
+        (Stacks.CommAlgCat.smallPolynomialCotangentSheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)).obj ≅
       ((forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).mapHomologicalComplex
           (ComplexShape.down ℕ)).obj
         ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-          (cotangentSimplicialModule.{u, u} A B).object) :=
+          (Stacks.CommAlgCat.cotangentSimplicialModule.{u, u} A B).object) :=
   (alternatingFaceMapComplex AddCommGrpCat.{u}).mapIso
       (Functor.isoWhiskerRight
-        (smallResolutionCotangentModuleIso (standardResolution.{u, u} A B).hom
-            (standardResolutionVarCardinal A B)
-            (standardResolution_isPolynomialAlgebraBelow A B) ≪≫
-          standardResolutionOverDifferentialsIso A B)
+        (Stacks.CommAlgCat.smallResolutionCotangentModuleIso (Stacks.CommAlgCat.standardResolution.{u, u} A B).hom
+            (Stacks.CommAlgCat.standardResolutionVarCardinal A B)
+            (Stacks.CommAlgCat.standardResolution_isPolynomialAlgebraBelow A B) ≪≫
+          Stacks.CommAlgCat.standardResolutionOverDifferentialsIso A B)
         (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})) ≪≫
     ((alternatingFaceMapComplexCompMapHomologicalComplexIso
       (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})).app
-        (cotangentSimplicialModule.{u, u} A B).object).symm
+        (Stacks.CommAlgCat.cotangentSimplicialModule.{u, u} A B).object).symm
 
 /-- **Tag 08PU at the small model of the restricted site `C_{B/A}`.** The sections at the point
 of `L_nπ_!(Ω_{𝒪/A} ⊗_𝒪 B̲)` are the degree `-n` cohomology of the cotangent complex `L_{B/A}` of
@@ -522,24 +522,24 @@ separates this statement from the source's isomorphism in `D(B)`. -/
   left derived functors of the π_! of Tag 08PF at abelian coefficients: the sections at the point \
   of L_nπ_! are the degree -n cohomology of the cotangent complex of Tag 08PN. The source's \
   isomorphism in D(B) needs the module-level Lπ_!, which is absent from this library"]
-def standardResolutionLeftDerivedCotangentComplexIso (n : ℕ) :
+def _root_.Stacks.CommAlgCat.standardResolutionLeftDerivedCotangentComplexIso (n : ℕ) :
     (Stacks.ChaoticSite.pointSections.{u, u + 1, u} AddCommGrpCat.{u}).obj
         (((Stacks.ChaoticSite.abelianPointLowerShriek
-              (smallBoundedPolynomialSite A B
-                (standardResolutionVarCardinal A B))).leftDerived n).obj
-          (smallPolynomialCotangentSheaf A B (standardResolutionVarCardinal A B))) ≅
+              (Stacks.CommAlgCat.smallBoundedPolynomialSite A B
+                (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).leftDerived n).obj
+          (Stacks.CommAlgCat.smallPolynomialCotangentSheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B))) ≅
       (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).obj
-        ((cotangentComplex.{u, u} A B).homology (-(n : ℤ))) :=
-  (standardResolutionLeftDerivedLowerShriekNatIso A B n).app
-      (smallPolynomialCotangentSheaf A B (standardResolutionVarCardinal A B)) ≪≫
+        ((Stacks.CommAlgCat.cotangentComplex.{u, u} A B).homology (-(n : ℤ))) :=
+  (Stacks.CommAlgCat.standardResolutionLeftDerivedLowerShriekNatIso A B n).app
+      (Stacks.CommAlgCat.smallPolynomialCotangentSheaf A B (Stacks.CommAlgCat.standardResolutionVarCardinal A B)) ≪≫
     (HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.down ℕ) n).mapIso
-      (standardResolutionCotangentMooreComplexIso A B) ≪≫
+      (Stacks.CommAlgCat.standardResolutionCotangentMooreComplexIso A B) ≪≫
     Stacks.mapHomologicalComplexHomologyIso (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u})
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-        (cotangentSimplicialModule.{u, u} A B).object) n ≪≫
+        (Stacks.CommAlgCat.cotangentSimplicialModule.{u, u} A B).object) n ≪≫
     (forget₂ (ModuleCat.{u} B) AddCommGrpCat.{u}).mapIso
       (((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
-            (cotangentSimplicialModule.{u, u} A B).object).extendHomologyIso
+            (Stacks.CommAlgCat.cotangentSimplicialModule.{u, u} A B).object).extendHomologyIso
           (ComplexShape.embeddingUpIntLE 0) (j := n) (j' := -(n : ℤ)) (by simp)).symm
 
 /-- **Tag 08QE at the small model of the restricted site `C_{B/A}`, in degree zero.** The
@@ -550,36 +550,36 @@ This is the source's proof: Tag 08PT computes `Lπ_!(π^{-1}M)` by `(π^{-1}M)(P
 standard resolution, and that is the constant simplicial object on `M`. -/
 @[stacks 08QE "Lπ_!(π^{-1}M) = M in degree zero, for the point morphism of the small model of \
   the footnote-restricted site C_{B/A} at abelian coefficients"]
-def polynomialLeftDerivedZeroLowerShriekInverseImageIso
+def _root_.Stacks.CommAlgCat.polynomialLeftDerivedZeroLowerShriekInverseImageIso
     (M : Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 1})) AddCommGrpCat.{u}) :
     (Stacks.ChaoticSite.pointSections.{u, u + 1, u} AddCommGrpCat.{u}).obj
         (((Stacks.ChaoticSite.abelianPointLowerShriek
-              (smallBoundedPolynomialSite A B
-                (standardResolutionVarCardinal A B))).leftDerived 0).obj
+              (Stacks.CommAlgCat.smallBoundedPolynomialSite A B
+                (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).leftDerived 0).obj
           ((Stacks.ChaoticSite.abelianPointInverseImage
-            (smallBoundedPolynomialSite A B
-              (standardResolutionVarCardinal A B))).obj M)) ≅
+            (Stacks.CommAlgCat.smallBoundedPolynomialSite A B
+              (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).obj M)) ≅
       (Stacks.ChaoticSite.pointSections.{u, u + 1, u} AddCommGrpCat.{u}).obj M :=
   Stacks.ChaoticSite.leftDerivedZeroLowerShriekInverseImageIso _
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) M
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) M
 
 /-- **Tag 08QE at the small model of the restricted site `C_{B/A}`, in positive degrees.** The
 sections at the point of `L_nπ_!(π^{-1}M)` vanish for `n > 0`, so together with
 `CommAlgCat.polynomialLeftDerivedZeroLowerShriekInverseImageIso` this is the source's
 `Lπ_!(π^{-1}M) = M`, read degreewise. -/
 @[stacks 08QE "Lπ_!(π^{-1}M) = M in positive degrees: L_nπ_!(π^{-1}M) = 0 for n > 0"]
-theorem isZero_polynomialLeftDerivedSuccLowerShriekInverseImage
+theorem _root_.Stacks.CommAlgCat.isZero_polynomialLeftDerivedSuccLowerShriekInverseImage
     (M : Sheaf (GrothendieckTopology.trivial (Discrete PUnit.{u + 1})) AddCommGrpCat.{u})
     (n : ℕ) :
     IsZero ((Stacks.ChaoticSite.pointSections.{u, u + 1, u} AddCommGrpCat.{u}).obj
       (((Stacks.ChaoticSite.abelianPointLowerShriek
-            (smallBoundedPolynomialSite A B
-              (standardResolutionVarCardinal A B))).leftDerived (n + 1)).obj
+            (Stacks.CommAlgCat.smallBoundedPolynomialSite A B
+              (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).leftDerived (n + 1)).obj
         ((Stacks.ChaoticSite.abelianPointInverseImage
-          (smallBoundedPolynomialSite A B
-            (standardResolutionVarCardinal A B))).obj M))) :=
+          (Stacks.CommAlgCat.smallBoundedPolynomialSite A B
+            (Stacks.CommAlgCat.standardResolutionVarCardinal A B))).obj M))) :=
   Stacks.ChaoticSite.isZero_leftDerivedSucc_lowerShriek_inverseImage _
-    (isPointResolution_standardResolutionSmallCosimplicialObject A B) M n
+    (Stacks.CommAlgCat.isPointResolution_standardResolutionSmallCosimplicialObject A B) M n
 
 end Standard
 

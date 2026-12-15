@@ -37,7 +37,7 @@ namespace Stacks.Chow
 power of `[x] - [x']`, built with the exterior product of Stacks 0FBV. -/
 @[stacks 0FH9]
 theorem isOfFinAddOrder_smashPointDifference (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [GeometricallyIrreducible f] [Smooth f]
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.GeometricallyIrreducible f] [Smooth f]
     (hproj : AlgebraicGeometry.IsProjectiveMorphism f) [LocallyOfFiniteType f]
     (x x' : Spec (.of k) ⟶ X) (hx : x ≫ f = 𝟙 _) (hx' : x' ≫ f = 𝟙 _) :
     ∃ N : ℕ, ∀ n ≥ N, IsOfFinAddOrder (smashPointDifference k f x x' hx hx' n).cycle :=

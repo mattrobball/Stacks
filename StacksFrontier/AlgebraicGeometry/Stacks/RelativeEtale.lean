@@ -51,26 +51,28 @@ morphisms of algebraic spaces has, by
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Bridge
 
-variable {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (a : 𝒜 ⟶ 𝒞) (ha : IsRepresentableByAlgebraicSpaces B S hS a.hom)
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
   (eF : StacksRepresentableCFG.EquivalenceOver
-    𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eG : StacksRepresentableCFG.EquivalenceOver
-    𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
 
 include ha hF hG in
 /-- **The forward half of the bridge of Stacks 04XB at étaleness.** If `a : 𝒜 ⟶ 𝒞` is relatively
@@ -81,8 +83,8 @@ theorem isEtale_representingMap_of_isRelativelyEtale
     Space.IsEtale B S hS (representingMap B S hS 𝒜 𝒞 F G eF eG a) := by
   obtain ⟨-, hrel⟩ := h
   refine Space.isEtale_of_forall_pullback_yoneda B S hS hF hG _ (fun U v => ?_)
-  set y := CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U G eG v)
-  have hy := CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS U G eG v)
+  set y := CategoryTheory.CatFiberedInGroupoids.homFunctor (schemePointMap B S hS U G eG v)
+  have hy := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (schemePointMap B S hS U G eG v)
   obtain ⟨T, hT, ⟨eT⟩⟩ := ha U y hy
   have h3 := ((Space.etaleMorphisms B S hS).arrow_mk_iso_iff
     (arrowIsoRelocalizeFibrePullback B S hS U a y hy F G eF eG hF hG T eT hT)).mpr
@@ -134,13 +136,13 @@ end Bridge
 identities, then the morphism `F ⟶ G` of representing presheaves induced by `k` is an
 isomorphism, with inverse the one induced by `l`. -/
 theorem isIso_representingMap
-    {𝒜 ℬ : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (k : 𝒜 ⟶ ℬ) (l : ℬ ⟶ 𝒜) (h₁ : k ≫ l ≅ 𝟙 𝒜) (h₂ : l ≫ k ≅ 𝟙 ℬ)
     (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      ℬ.val.p (presheafOfCategories (G ⋙ typeToCat)).p) :
+      ℬ.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     IsIso (representingMap B S hS 𝒜 ℬ F G eF eG k) := by
   refine ⟨representingMap B S hS ℬ 𝒜 G F eG eF l, ?_, ?_⟩
   · rw [← representingMap_comp B S hS F G F eF eG eF k l,
@@ -153,10 +155,10 @@ Let `Pq` and `Qq` be 2-fibre products of the same cospan of categories fibred in
 the big fppf site of `S`, both representable by algebraic spaces, and let `k` be any morphism of
 2-commutative squares from `Pq` to `Qq`. Then `k` is étale in the sense of Stacks 04XB. -/
 theorem isRelativelyEtale_preHom_of_isTwoFibreProduct
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {Pq Qq : Bicategory.TwoCommSq f g}
-    (hPq : Bicategory.IsTwoFibreProduct Pq) (hQq : Bicategory.IsTwoFibreProduct Qq)
-    (k : Bicategory.TwoCommSq.PreHom Pq Qq)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {Pq Qq : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hPq : CategoryTheory.Bicategory.IsTwoFibreProduct Pq) (hQq : CategoryTheory.Bicategory.IsTwoFibreProduct Qq)
+    (k : CategoryTheory.Bicategory.TwoCommSq.PreHom Pq Qq)
     (hPrep : IsRepresentableByAlgebraicSpace B S hS Pq.pt)
     (hQrep : IsRepresentableByAlgebraicSpace B S hS Qq.pt) :
     IsRelativelyEtale B S hS k.hom := by
@@ -178,3 +180,4 @@ theorem isRelativelyEtale_preHom_of_isTwoFibreProduct
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

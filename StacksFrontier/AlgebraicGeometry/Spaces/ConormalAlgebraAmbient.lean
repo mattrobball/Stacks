@@ -69,15 +69,17 @@ the factor replacing the ambient space `X'` by `X` of the canonical map of conor
 * [Stacks Project, Tag 0FQX](https://stacks.math.columbia.edu/tag/0FQX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' : AlgebraicSpaces B S hS} (i : Z ⟶ X) (g : X ⟶ X')
 
 /-- A homomorphism of rings carrying an ideal into an ideal carries the powers into the powers:
@@ -118,14 +120,14 @@ theorem mem_kernelIdealSheaf_chartDiagramPullback
   have hcomm : (unop j.right).obj.hom ≫ (i ≫ g).hom =
       yoneda.map (chartBaseChangeMap B S hS i d.U j ≫ d.g) ≫ d.V.obj.hom := by
     rw [Functor.map_comp, Category.assoc, ← d.comm, ← reassoc_of% hc, hig]
-  have hz : s ∈ RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have hz : s ∈ RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (chartBaseChangeMap B S hS i d.U j ≫ d.g)).op).hom :=
     kernelIdealSheaf_le_ker_of_chart B S hS (i ≫ g) d.V (unop j.right)
       (chartBaseChangeMap B S hS i d.U j ≫ d.g) hcomm hs
-  have hsplit : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have hsplit : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (chartBaseChangeMap B S hS i d.U j ≫ d.g)).op =
-      Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           (chartBaseChangeMap B S hS i d.U j)).op := by
     rw [Functor.map_comp, op_comp, Functor.map_comp]
   rwa [hsplit] at hz
@@ -174,11 +176,11 @@ theorem mem_idealSheafPow_kernelIdealSheaf_chartDiagramPullback
         (((structureRingSheaf B S hS X').obj.map m.op).hom s) =
       ((structureRingSheaf B S hS X).obj.map π.op).hom
         ((chartDiagramPullback B S hS g d).hom s) := by
-    have hcc : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hcc : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X'.obj).map m)).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS X.obj).map π)).op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, ← Functor.map_comp,
         ← Functor.map_comp, hpm]
@@ -221,11 +223,11 @@ noncomputable def kernelIdealSheafZPowFMap (n : ℤ) :
   app d s := ⟨(chartDiagramPullback B S hS g d).hom s.val,
     mem_idealSheafZPow_kernelIdealSheaf_chartDiagramPullback B S hS i g d n s.property⟩
   naturality d d' k j hkj s := by
-    have hcc : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hcc : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X'.obj).map j)).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS X.obj).map k)).op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, ← Functor.map_comp,
         ← Functor.map_comp, hkj]
@@ -293,3 +295,4 @@ theorem conormalAlgebraAmbientPieceMap_eq (n : ℤ) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

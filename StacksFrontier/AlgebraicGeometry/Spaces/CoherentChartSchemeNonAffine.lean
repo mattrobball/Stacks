@@ -97,16 +97,18 @@ covered in the tree.
 * [Stacks Project, Tag 03EA](https://stacks.math.columbia.edu/tag/03EA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.FiniteDirectImageCoherent
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
 
@@ -125,12 +127,12 @@ of `M` over the étale chart `AlgebraicGeometry.Space.openChartOfComparison … 
 affine by `AlgebraicGeometry.Space.isAffine_chartScheme_openChartOfComparison`. -/
 theorem moduleFinite_sections_chartSchemeModule
     (hM : IsCoherent B S hS X.obj X.property M) (V : SmallEtale B S hS X.obj)
-    {W : (chartScheme V).Opens} (hW : IsAffineOpen W) :
+    {W : (chartScheme V).Opens} (hW : AlgebraicGeometry.IsAffineOpen W) :
     Module.Finite ((chartScheme V).ringCatSheaf.obj.obj (op W))
       ((chartSchemeModule B S hS X M hM.toIsQuasicoherentOnSite V).val.obj (op W)) := by
   have h0 := moduleFinite_sections_of_isCoherent B S hS X.obj X.property M hM
     (isAffine_chartScheme_openChartOfComparison B S hS X V hW)
-  set O := _root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+  set O := AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
     (chartScheme V) (chartFppfObject B S hS X V).left.property W
   set P := (representedSmallEtaleEquivalence B S hS (chartFppfObject B S hS X V)).inverse.obj O
   have h1 := Stacks.SheafOfModules.moduleFinite_sections_pushforward
@@ -155,10 +157,10 @@ theorem moduleFinite_sections_chartSchemeModule
     (chartSmallEtaleRestriction B S hS X M V) O
     (Stacks.SheafOfModules.surjective_reindexBackSharp_app _ _ _) h2
   have h4 := Stacks.SheafOfModules.moduleFinite_sections_pushforward
-    (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) (chartScheme V)
+    (AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B) (chartScheme V)
       (chartFppfObject B S hS X V).left.property)
     (chartSchemeEtaleModule B S hS X M hM.toIsQuasicoherentOnSite V) W
-    (_root_.AlgebraicGeometry.SmallEtale.surjective_structureMap_hom_app _ _ _ _) h3
+    (AlgebraicGeometry.SmallEtale.surjective_structureMap_hom_app _ _ _ _) h3
   exact Stacks.SheafOfModules.moduleFinite_sections_of_iso
     (chartSchemeModuleIsoRestrictModule B S hS X M hM.toIsQuasicoherentOnSite V) W h4
 
@@ -197,9 +199,9 @@ applies.  This is the form the Stacks 07UM argument needs on the kernel pair of 
 a Noetherian scheme but not an affine chart. -/
 theorem isCoherent_chartSchemeModule_of_isLocallyNoetherian
     (hM : IsCoherent B S hS X.obj X.property M) (V : SmallEtale B S hS X.obj)
-    (hV : IsLocallyNoetherian (chartScheme V)) :
-    SheafOfModules.IsCoherent (chartSchemeModule B S hS X M hM.toIsQuasicoherentOnSite V) :=
-  have _hln : IsLocallyNoetherian (chartScheme V) := hV
+    (hV : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V)) :
+    Root.SheafOfModules.IsCoherent (chartSchemeModule B S hS X M hM.toIsQuasicoherentOnSite V) :=
+  have _hln : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) := hV
   have _hq : SheafOfModules.IsQuasicoherent
       (chartSchemeModule B S hS X M hM.toIsQuasicoherentOnSite V) :=
     isQuasicoherent_chartSchemeModule B S hS X M hM.toIsQuasicoherentOnSite V
@@ -214,15 +216,15 @@ theorem isCoherent_chartSchemeModule_of_isLocallyNoetherian
 scheme.**  Local Noetherianity of an algebraic space is the some-chart condition of Stacks 03E6;
 this is the every-chart form, Stacks 03E8, whose locality input is an instance. -/
 theorem isLocallyNoetherian_chartScheme
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (V : SmallEtale B S hS X.obj) : IsLocallyNoetherian (chartScheme V) :=
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (V : SmallEtale B S hS X.obj) : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V) :=
   (exists_atlas_iff_forall_etale B S hS X.obj
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) X.property).1 hLN V.obj.left V.obj.hom V.property
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) X.property).1 hLN V.obj.left V.obj.hom V.property
 
 /-- **Every affine étale chart of a Noetherian algebraic space is a Noetherian affine chart.**
 Its scheme is locally Noetherian by Stacks 03E8, and affine, so its ring of global sections is
 Noetherian. -/
-theorem isNoetherianAffineChart_of_isAffineChart (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherianAffineChart_of_isAffineChart (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hN : IsNoetherian B S hS hZ X.obj) (A : SmallEtale B S hS X.obj)
     (hA : IsAffineChart B S hS X.obj A) :
     IsNoetherianAffineChart B S hS X.obj A :=
@@ -235,10 +237,10 @@ makes it locally Noetherian. -/
 theorem isNoetherian_chartScheme_of_isNoetherianAffineChart (A : SmallEtale B S hS X.obj)
     (hA : IsNoetherianAffineChart B S hS X.obj A) :
     _root_.AlgebraicGeometry.IsNoetherian (chartScheme A) :=
-  have _haff : IsAffine (chartScheme A) := hA.1
-  have _hln : IsLocallyNoetherian (chartScheme A) :=
-    isLocallyNoetherian_of_affine_cover
-      (S := fun _ : Unit => ⟨⊤, isAffineOpen_top (chartScheme A)⟩) (by simp) (fun _ => hA.2)
+  have _haff : AlgebraicGeometry.IsAffine (chartScheme A) := hA.1
+  have _hln : AlgebraicGeometry.IsLocallyNoetherian (chartScheme A) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_affine_cover
+      (S := fun _ : Unit => ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme A)⟩) (by simp) (fun _ => hA.2)
   ⟨⟩
 
 /-- **The scheme of the product of two charts with quasi-compact schemes is a Noetherian
@@ -246,13 +248,13 @@ scheme**, on a quasi-separated algebraic space which is locally Noetherian.  Qua
 the product is Stacks 073B on charts,
 `AlgebraicGeometry.Space.SmallEtale.compactSpace_prod`, and local Noetherianity is Stacks 03E8 at
 the product chart. -/
-theorem isNoetherian_chartScheme_prod (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherian_chartScheme_prod (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
-    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hLN : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (U V : SmallEtale B S hS X.obj)
     (hU : CompactSpace (chartScheme U)) (hV : CompactSpace (chartScheme V)) :
     _root_.AlgebraicGeometry.IsNoetherian (chartScheme (U ⨯ V)) :=
-  have _hln : IsLocallyNoetherian (chartScheme (U ⨯ V)) :=
+  have _hln : AlgebraicGeometry.IsLocallyNoetherian (chartScheme (U ⨯ V)) :=
     isLocallyNoetherian_chartScheme B S hS X hLN (U ⨯ V)
   have _hcomp : CompactSpace (chartScheme (U ⨯ V)) :=
     SmallEtale.compactSpace_prod B S hS X.obj hZ hqs U V hU hV
@@ -270,18 +272,18 @@ The last two conclusions are what the Stacks 07UM argument needs in order to ins
 scheme-level Stacks 01YB on the kernel pair: that scheme is Noetherian but it is not an affine
 chart, so `AlgebraicGeometry.Space.isCoherent_chartSchemeModule` does not reach it. -/
 theorem exists_surjective_isNoetherianAffineChart_isNoetherian_prod_isCoherent_chartSchemeModule
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ X.obj)
     (hM : IsCoherent B S hS X.obj X.property M) :
     ∃ W : SmallEtale B S hS X.obj, IsNoetherianAffineChart B S hS X.obj W ∧
       Function.Surjective (pointsMap B S hS
           (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj W)) W.obj.hom) ∧
-        SheafOfModules.IsCoherent
+        Root.SheafOfModules.IsCoherent
             (chartSchemeModule B S hS X M hM.toIsQuasicoherentOnSite W) ∧
           _root_.AlgebraicGeometry.IsNoetherian (chartScheme (W ⨯ W)) ∧
-            SheafOfModules.IsCoherent
+            Root.SheafOfModules.IsCoherent
               (chartSchemeModule B S hS X M hM.toIsQuasicoherentOnSite (W ⨯ W)) := by
   obtain ⟨W, hW, -, hsurj⟩ := exists_surjective_isNoetherianAffineChart B S hS hZ X hN
-  have _haff : IsAffine (chartScheme W) := hW.1
+  have _haff : AlgebraicGeometry.IsAffine (chartScheme W) := hW.1
   have hprod : _root_.AlgebraicGeometry.IsNoetherian (chartScheme (W ⨯ W)) :=
     isNoetherian_chartScheme_prod B S hS X hZ hN.2.1 hN.2.2 W W inferInstance inferInstance
   exact ⟨W, hW, hsurj,
@@ -294,3 +296,4 @@ theorem exists_surjective_isNoetherianAffineChart_isNoetherian_prod_isCoherent_c
 end AlgebraicGeometry.Space
 
 end
+end Stacks

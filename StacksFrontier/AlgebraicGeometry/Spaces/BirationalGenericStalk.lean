@@ -62,23 +62,25 @@ every point of a test object maps to `x` and the chart `c` is then a common fact
 * [Stacks Project, Tag 0BBD](https://stacks.math.columbia.edu/tag/0BBD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullback_presheaf_BirationalGenericStalk
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hY : IsAlgebraicSpace B S hS Y)
   (hdenseY : HasDenseRepresentableOpenSubspace B S hS Y)
@@ -96,8 +98,8 @@ noncomputable def genericStalkSpec : BigFppfOver B S hS := by
   let z := schemePoint B S hS U
     (schematicRepresentative B S hS hY hdenseY hfiniteY y hy)
   let R := T.presheaf.stalk z
-  have hR : B.Contains (Spec R) := by
-    have hcard : Cardinal.mk R ≤ T.size := by
+  have hR : B.Contains (AlgebraicGeometry.Spec R) := by
+    have hcard : Cardinal.mk R ≤ (AlgebraicGeometry.Scheme.size T) := by
       let I : Type u := {V : T.affineOpens // z ∈ V.val}
       let g : (i : I) × T.presheaf.obj (Opposite.op i.val.val) → R :=
         fun i => (ConcreteCategory.hom (T.presheaf.germ i.1.val z i.1.property)) i.2
@@ -115,10 +117,10 @@ noncomputable def genericStalkSpec : BigFppfOver B S hS := by
         _ ≤ Cardinal.mk I * ⨆ i : I,
             Cardinal.mk (T.presheaf.obj (Opposite.op i.val.val)) :=
           Cardinal.sum_le_mk_mul_iSup _
-        _ ≤ T.size * T.size :=
-          mul_le_mul ((Cardinal.mk_subtype_le _).trans T.mk_affineOpens_le_size)
-            (ciSup_le' fun i => T.mk_sections_le_size i.val) (by positivity) (by positivity)
-        _ = T.size := by rw [Cardinal.mul_eq_self T.aleph0_le_size]
+        _ ≤ (AlgebraicGeometry.Scheme.size T) * (AlgebraicGeometry.Scheme.size T) :=
+          mul_le_mul ((Cardinal.mk_subtype_le _).trans (AlgebraicGeometry.Scheme.mk_affineOpens_le_size T))
+            (ciSup_le' fun i => (AlgebraicGeometry.Scheme.mk_sections_le_size T i.val)) (by positivity) (by positivity)
+        _ = (AlgebraicGeometry.Scheme.size T) := by rw [Cardinal.mul_eq_self (AlgebraicGeometry.Scheme.aleph0_le_size T)]
     exact Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit R U.left.property
       (hcard.trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0))
@@ -189,7 +191,7 @@ private theorem algebraic_trans_of_ringHom
   exact Algebra.IsAlgebraic.trans K L M
 
 private theorem algebraic_residueField_descends
-    {T U S : Scheme.{u}} (f : T ⟶ S) (g : T ⟶ U) (h : U ⟶ S)
+    {T U S : AlgebraicGeometry.Scheme.{u}} (f : T ⟶ S) (g : T ⟶ U) (h : U ⟶ S)
     (t : T) (q : U) (hpoint : g t = q) (hcomm : g ≫ h = f)
     (halg : letI := (f.residueFieldMap t).hom.toAlgebra
       Algebra.IsAlgebraic (S.residueField (f t)) (T.residueField t)) :
@@ -202,7 +204,7 @@ private theorem algebraic_residueField_descends
   let α := (h.residueFieldMap q).hom
   let β := (g.residueFieldMap t).hom
   let γ := (f.residueFieldMap t).hom
-  have hcomp : γ = β.comp α := congrArg CommRingCat.Hom.hom (Scheme.residueFieldMap_comp g h t)
+  have hcomp : γ = β.comp α := congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residueFieldMap_comp g h t)
   exact @algebraic_of_injective_ringHom
     (S.residueField (h q)) (U.residueField q) (T.residueField t)
     inferInstance inferInstance inferInstance α β γ hcomp (RingHom.injective β) halg
@@ -306,7 +308,7 @@ private theorem genericPoint_specializes_every_point_over_generic
   exact hξη ▸ hξx
 
 private instance inverseImage_toScheme_isStableUnderBaseChange
-    (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨fun sq hf => MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := P)
     (sq.map (BigFppfOver.toScheme B S hS)) hf⟩
@@ -342,7 +344,7 @@ private theorem exists_compatibleGenericCharts
     exists_point_of_isPullback_presheaf B S hS hpb d.point.class c₀.point.class hpt
   obtain ⟨p, rfl⟩ := Quot.exists_rep z
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hj : P j := d.isOpen.property _ _ j hpb
   have hj' : IsOpenImmersion B S hS (yoneda.map j) := MorphismProperty.relative_map hj
@@ -404,12 +406,12 @@ private theorem isIso_stalkMap_of_isBirational
   exact IsIso.of_isIso_comp_right k eX.hom
 
 private lemma exists_section_fromSpecStalk
-    {U V : Scheme.{u}} (g : U ⟶ V) (z : U) (w : V) (hzw : g z = w)
+    {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) (z : U) (w : V) (hzw : g z = w)
     [IsIso (g.stalkMap z)] :
-    ∃ s : Spec (V.presheaf.stalk w) ⟶ U, s ≫ g = V.fromSpecStalk w := by
+    ∃ s : AlgebraicGeometry.Spec (V.presheaf.stalk w) ⟶ U, s ≫ g = V.fromSpecStalk w := by
   subst w
-  refine ⟨Spec.map (inv (g.stalkMap z)) ≫ U.fromSpecStalk z, ?_⟩
-  rw [Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk g (x := z), Spec.map_inv,
+  refine ⟨AlgebraicGeometry.Spec.map (inv (g.stalkMap z)) ≫ U.fromSpecStalk z, ?_⟩
+  rw [Category.assoc, ← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk g (x := z), AlgebraicGeometry.Spec.map_inv,
     IsIso.inv_hom_id_assoc]
 
 private theorem exists_section_fromGenericStalk_of_isBirational
@@ -463,18 +465,18 @@ private theorem exists_section_fromGenericStalk_of_isBirational
   rfl
 
 private theorem eq_of_specializes_of_algebraic_residueField
-    {U V : Scheme.{u}} (g : U ⟶ V) {z t : U} (hst : z ⤳ t)
+    {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) {z t : U} (hst : z ⤳ t)
     (hgt : g t = g z)
     (halg : letI := (g.residueFieldMap z).hom.toAlgebra
       Algebra.IsAlgebraic (V.residueField (g z)) (U.residueField z)) : t = z := by
   let t' := (g.fiberHomeo (g z)).symm ⟨t, hgt⟩
   have hs : g.asFiber z ⤳ t' := by
     apply (g.fiberι (g z)).isEmbedding.isInducing.specializes_iff.mp
-    simpa only [Scheme.Hom.fiberι_asFiber, t', Scheme.Hom.fiberι_fiberHomeo_symm] using hst
+    simpa only [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber, t', AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm] using hst
   have he : t' = g.asFiber z :=
     (AlgebraicGeometry.isClosed_asFiber_of_isAlgebraic_residueField g z
       halg).closure_subset hs.mem_closure
-  simpa only [t', Scheme.Hom.fiberι_fiberHomeo_symm, Scheme.Hom.fiberι_asFiber] using
+  simpa only [t', AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] using
     congrArg (g.fiberι (g z)) he
 
 private instance mono_genericChart_immersion
@@ -487,7 +489,7 @@ private instance mono_genericChart_immersion
   exact (BigFppfOver.toScheme B S hS).mono_of_mono_map (f := f) inferInstance
 
 private theorem algebraic_residueField_of_isIso_stalkMap
-    {U V : Scheme.{u}} (g : U ⟶ V) (z : U) [IsIso (g.stalkMap z)] :
+    {U V : AlgebraicGeometry.Scheme.{u}} (g : U ⟶ V) (z : U) [IsIso (g.stalkMap z)] :
     letI := (g.residueFieldMap z).hom.toAlgebra
     Algebra.IsAlgebraic (V.residueField (g z)) (U.residueField z) := by
   have : IsIso (g.residueFieldMap z) :=
@@ -508,7 +510,7 @@ private theorem algebraic_residueField_of_etale_chart
     (hg : IsIso (((BigFppfOver.toScheme B S hS).map g).stalkMap
       (schemePoint B S hS c.U c.point)))
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (v : U ⟶ d.U) (hv : a ≫ f = yoneda.map v ≫ d.immersion)
     (q : points B S hS (yoneda.obj U))
@@ -539,7 +541,7 @@ private theorem algebraic_residueField_of_etale_chart
     simp only [Functor.map_comp, Category.assoc]
     rw [← hv, ← hcomm]
     simpa only [Category.assoc] using congrArg (fun l => l ≫ f) sq.w.symm
-  have hk : Etale (T.map k) := ha.property c.immersion (yoneda.map j) k sq.flip
+  have hk : AlgebraicGeometry.Etale (T.map k) := ha.property c.immersion (yoneda.map j) k sq.flip
   have hg' : IsIso ((T.map g).stalkMap (T.map k z)) := hwc'.symm ▸ hg
   have halg₁ := algebraic_residueField_of_isIso_stalkMap (T.map g) (T.map k z)
   have halg₂ : let := ((T.map k).residueFieldMap z).hom.toAlgebra
@@ -551,7 +553,7 @@ private theorem algebraic_residueField_of_etale_chart
       Algebra.IsAlgebraic ((T.obj d.U).residueField ((T.map k ≫ T.map g) z))
         ((T.obj W).residueField z) :=
     algebraic_trans_of_ringHom _ _ _
-      (congrArg CommRingCat.Hom.hom (Scheme.residueFieldMap_comp _ _ _)) halg₁ halg₂
+      (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.residueFieldMap_comp _ _ _)) halg₁ halg₂
   exact algebraic_residueField_descends (T.map k ≫ T.map g) (T.map j) (T.map v)
     z (pointsToScheme B S hS U q) hwu'
     (by simpa only [Functor.map_comp] using T.congr_map he) halg
@@ -562,12 +564,12 @@ private theorem exists_etale_chart_through_chart
     (f : X ⟶ Z) {z : points B S hS Z} (d : GenericChart B S hS z)
     (t : points B S hS X) (hft : pointsMap B S hS X f t = z) :
     ∃ (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X),
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf a ∧
       ∃ v : U ⟶ d.U, a ≫ f = yoneda.map v ≫ d.immersion ∧
         ∃ q : points B S hS (yoneda.obj U), pointsMap B S hS _ a q = t := by
   let T := BigFppfOver.toScheme B S hS
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   obtain ⟨U₀, a₀, ha₀surj, ha₀⟩ := hX.exists_atlas
   obtain ⟨q₀, hq₀⟩ :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS X hX U₀ a₀).mp ha₀surj t
@@ -586,13 +588,13 @@ private theorem exists_etale_chart_through_chart
   have hv : a ≫ f = yoneda.map v ≫ d.immersion := (Category.assoc _ _ _).trans sq.w.symm
   have : AlgebraicGeometry.IsOpenImmersion (T.map j) := d.isOpen.property _ _ j sq
   have hj : P.presheaf (yoneda.map j) :=
-    MorphismProperty.relative_map (show Etale (T.map j) from inferInstance)
+    MorphismProperty.relative_map (show AlgebraicGeometry.Etale (T.map j) from inferInstance)
   have : P.IsStableUnderComposition := ⟨by
     intro A₁ A₂ A₃ f₁ f₂ hf₁ hf₂
-    change Etale (T.map (f₁ ≫ f₂))
+    change AlgebraicGeometry.Etale (T.map (f₁ ≫ f₂))
     rw [T.map_comp]
-    have : Etale (T.map f₁) := hf₁
-    have : Etale (T.map f₂) := hf₂
+    have : AlgebraicGeometry.Etale (T.map f₁) := hf₁
+    have : AlgebraicGeometry.Etale (T.map f₂) := hf₂
     infer_instance⟩
   have ha : P.presheaf a := MorphismProperty.comp_mem P.presheaf _ _ hj ha₀
   have hqa : pointsMap B S hS _ a q = t := by
@@ -670,22 +672,22 @@ private theorem exists_lift_of_points_range_subset
   simp
 
 private theorem hom_ext_of_comp_eq_of_isIso_stalkMap
-    {Z U V : Scheme.{u}} (a b : Z ⟶ U) (g : U ⟶ V)
+    {Z U V : AlgebraicGeometry.Scheme.{u}} (a b : Z ⟶ U) (g : U ⟶ V)
     (hab : a ≫ g = b ≫ g) (hpoint : ∀ t, a t = b t)
     (hg : ∀ t, IsIso (g.stalkMap (a t))) : a = b := by
   have hbase : a.base = b.base := by
     ext t
     exact hpoint t
-  apply Scheme.Hom.ext'
-  apply LocallyRingedSpace.forgetToSheafedSpace.map_injective
-  apply SheafedSpace.hom_stalk_ext _ _ hbase
+  apply AlgebraicGeometry.Scheme.Hom.ext'
+  apply AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace.map_injective
+  apply AlgebraicGeometry.SheafedSpace.hom_stalk_ext _ _ hbase
   intro t
   change a.stalkMap t = (U.presheaf.stalkCongr _).hom ≫ b.stalkMap t
   have := hg t
   apply (cancel_epi (g.stalkMap (a t))).mp
   rw [← Category.assoc, g.stalkMap_congr_point (a t) (b t) (hpoint t),
-    ← Scheme.Hom.stalkMap_comp a g t, Category.assoc, ← Scheme.Hom.stalkMap_comp b g t]
-  exact Scheme.Hom.stalkMap_congr_hom (a ≫ g) (b ≫ g) hab t
+    ← AlgebraicGeometry.Scheme.Hom.stalkMap_comp a g t, Category.assoc, ← AlgebraicGeometry.Scheme.Hom.stalkMap_comp b g t]
+  exact AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (a ≫ g) (b ≫ g) hab t
 
 private theorem pointsMap_fromGenericStalk
     (hdecentY : IsDecentSpace B S hS Y)
@@ -705,7 +707,7 @@ private theorem pointsMap_fromGenericStalk
     rw [hq]
     have hr : (T.obj d.U).fromSpecStalk _ (pointsToScheme B S hS A p) ∈
         Set.range ((T.obj d.U).fromSpecStalk (schemePoint B S hS d.U d.point)) := ⟨_, rfl⟩
-    rwa [Scheme.range_fromSpecStalk] at hr
+    rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hr
   have hs' : pointsMap B S hS _ (yoneda.map q) p ⤳ d.point.class := by
     apply (schemePointsHomeomorph B S hS d.U).isEmbedding.isInducing.specializes_iff.mp
     have he : (schemePointsHomeomorph B S hS d.U :
@@ -781,12 +783,12 @@ private theorem mono_pullback_snd_of_constant_points
   intro W
   rw [mono_iff_injective]
   intro a b hab
-  let α : yoneda.obj W.unop ⟶ pullback f q := yonedaEquiv.symm a
-  let β : yoneda.obj W.unop ⟶ pullback f q := yonedaEquiv.symm b
+  let α : yoneda.obj W.unop ⟶ Limits.pullback f q := yonedaEquiv.symm a
+  let β : yoneda.obj W.unop ⟶ Limits.pullback f q := yonedaEquiv.symm b
   have hαβ : α ≫ pullback.snd f q = β ≫ pullback.snd f q := by
     apply yonedaEquiv.injective
     simpa only [yonedaEquiv_comp, α, β, Equiv.apply_symm_apply] using hab
-  have hpt (k : yoneda.obj W.unop ⟶ pullback f q)
+  have hpt (k : yoneda.obj W.unop ⟶ Limits.pullback f q)
       (z : points B S hS (yoneda.obj W.unop)) :
       pointsMap B S hS _ (k ≫ pullback.fst f q) z = x := by
     apply hfibre
@@ -805,7 +807,7 @@ private theorem mono_pullback_snd_of_constant_points
         W.unop (α ≫ pullback.fst f q) (β ≫ pullback.fst f q) hcomp (hpt α) (hpt β)
     · exact hαβ
   simpa only [α, β, Equiv.apply_symm_apply] using
-    congrArg (fun k : yoneda.obj W.unop ⟶ pullback f q => yonedaEquiv k) he
+    congrArg (fun k : yoneda.obj W.unop ⟶ Limits.pullback f q => yonedaEquiv k) he
 
 /-- **Stacks 0BBD.** A birational morphism of decent algebraic spaces with finitely many
 irreducible components becomes an isomorphism after base change to the spectrum of the local
@@ -854,3 +856,4 @@ theorem isIso_pullback_snd_fromGenericStalk_of_isBirational
 end AlgebraicGeometry.Space
 
 end
+end Stacks

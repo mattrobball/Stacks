@@ -132,7 +132,7 @@ So that comparison is not available here and nothing below pretends otherwise.
 open CategoryTheory
 
 open AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (toProj)
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 

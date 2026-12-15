@@ -17,11 +17,13 @@ injective and locally surjective.
   slice topology is local bijectivity, at the coefficient universe `u + 1`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Sheafification of presheaves of `Λ`-modules on a slice of the small étale site inverts
 exactly the locally bijective morphisms, at the coefficient universe `u + 1`. This is
@@ -37,3 +39,4 @@ public instance SmallEtale.wEqualsLocallyBijective_over_moduleCat (B : BigEtaleS
 end AlgebraicGeometry
 
 end
+end Stacks

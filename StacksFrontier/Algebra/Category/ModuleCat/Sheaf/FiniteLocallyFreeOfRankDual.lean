@@ -41,13 +41,15 @@ raise to the same universe.
 * [Stacks Project, Tag 0ESD](https://stacks.math.columbia.edu/tag/0ESD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
   [∀ U : X.C, HasWeakSheafify (X.J.over U) AddCommGrpCat.{w}]
@@ -166,3 +168,4 @@ theorem isFiniteLocallyFreeOfRank_internalHomSheafSmall_unit (Y : RingedSite.{u 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

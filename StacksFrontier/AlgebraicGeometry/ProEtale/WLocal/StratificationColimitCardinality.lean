@@ -29,13 +29,15 @@ finite stage, and the resulting bound on the direct limit.
 * [Stacks Project, Tag 0976](https://stacks.math.columbia.edu/tag/0976)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open Cardinal
+open _root_.Cardinal
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Finite subsets of a type of size at most an infinite cardinal themselves
 form a type of size at most that cardinal. -/
@@ -105,3 +107,4 @@ theorem mk_stratificationColimitRing_le {A : Type u} [CommRing A]
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

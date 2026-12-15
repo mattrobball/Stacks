@@ -46,15 +46,17 @@ priority, exactly as in `ChartPrincipalityTransfer.lean`.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] modulesHasDerivedCategory
 
@@ -66,7 +68,7 @@ variable {S : ComplexAndDivisorSituation.{u, d}}
 pulled-back chart, up to isomorphism in `D(B)`.**  Both complexes represent `Lh^*M|_V`, the
 first by part (1) of Stacks tag 0F8T and the second by being a chart, and derived sheafification
 on an affine open is fully faithful. -/
-theorem nonempty_derivedIso_pullback (C : AffineChart S) {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem nonempty_derivedIso_pullback (C : AffineChart S) {Y : AlgebraicGeometry.Scheme.{u}} (h : Y ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined h S.D) (C' : AffineChart (S.pullback h hD))
     (hV : ((C'.U : (S.pullback h hD).X.Opens) : Y.Opens) ≤ h ⁻¹ᵁ (C.U : S.X.Opens)) :
     Nonempty (DerivedCategory.Q.obj
@@ -84,7 +86,7 @@ The base change `M^• ⊗_A B` has principal determinantal ideals by part (2) o
 isomorphic to `N^•` in `D(B)` by
 `AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart.nonempty_derivedIso_pullback`, and
 Stacks tag 0GSS transports principality across such an isomorphism. -/
-theorem isPrincipal_determinantalIdeal_of_eq_appLE (C : AffineChart S) {Y : Scheme.{u}}
+theorem isPrincipal_determinantalIdeal_of_eq_appLE (C : AffineChart S) {Y : AlgebraicGeometry.Scheme.{u}}
     (h : Y ⟶ S.X) (hD : Stacks.Divisors.IsPullbackDefined h S.D)
     (C' : AffineChart (S.pullback h hD))
     (hV : ((C'.U : (S.pullback h hD).X.Opens) : Y.Opens) ≤ h ⁻¹ᵁ (C.U : S.X.Opens))
@@ -104,3 +106,4 @@ end AffineChart
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

@@ -42,6 +42,7 @@ as well as for `ModuleCat.{u} R` with Mathlib's.
 * [The Stacks Project, Tag 068F](https://stacks.math.columbia.edu/tag/068F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory HomologicalComplex
@@ -137,3 +138,4 @@ public lemma singleTensorIso_naturality (N : C)
 end TotalTensorComplex.SingleTensor
 
 end
+end Stacks

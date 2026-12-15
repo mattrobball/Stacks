@@ -22,6 +22,7 @@ inclusion of `A` to isomorphisms, and symmetrically when `F.obj A` is a zero obj
 * `CategoryTheory.isIso_map_biprod_snd_of_isZero`: the projection to the second summand becomes
   an isomorphism when the first summand is sent to zero.
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -70,3 +71,4 @@ public theorem isIso_map_biprod_snd_of_isZero (hA : IsZero (F.obj A)) :
 end CategoryTheory
 
 end
+end Stacks

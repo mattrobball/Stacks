@@ -21,9 +21,10 @@ This file was split from
 `StacksFrontier.RingTheory.Dualizing.LocalCohomology.NormalizedDualizingComplex`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -310,3 +311,4 @@ theorem derivedHom_maximalIdealPower_homology_isZero_of_ne_zero
 end Dualizing.LocalDuality
 
 end
+end Stacks

@@ -37,22 +37,24 @@ is invertible.  The latter is a statement on `X`, local on `X`.
   an affine `X`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.Prod
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
 
 /-- The map `E ⊗ᴸ Lf^*Rg_*𝒪_{Y'} ⟶ Rg'_*(K' ⊗ᴸ L(f')^*𝒪_{Y'})` on `X` attached to
@@ -238,3 +240,4 @@ theorem isIso_smallEtaleTensorBaseChangeCompMap_of_isIso (sq : IsPullback g' f' 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

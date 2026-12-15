@@ -41,6 +41,7 @@ quasi-coherent crystal by crystalline coproducts therefore lift to the localised
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,7 +51,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -175,7 +176,7 @@ theorem exists_hom_pushforward_isColimitCokernelCofork {I K : Type (u + 1)}
   have hab : a ≫ b = 0 := by
     refine eq_of_pushforward_map_eq_crystallineCoproduct B ?_
     rw [Functor.map_comp, ha, hb, hab₀, Functor.map_zero]
-  exact ⟨a, b, hab, ha, hb, ⟨isColimitCokernelCoforkOfEq ha.symm hb.symm hb₀⟩⟩
+  exact ⟨a, b, hab, ha, hb, ⟨CategoryTheory.Limits.isColimitCokernelCoforkOfEq ha.symm hb.symm hb₀⟩⟩
 
 end CrystallineThickening
 
@@ -216,3 +217,4 @@ end SmallSite
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

@@ -53,17 +53,18 @@ that it satisfies the cocycle condition, come from `DescentData.hom_self` and
 * [Stacks Project, Tag 023E](https://stacks.math.columbia.edu/tag/023E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace Limits
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace Limits
 open Stacks.SheafOfModules Pseudofunctor.LocallyDiscreteOpToCat
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
 
-variable {S : Scheme.{u}} {ιt : Type u} {W : ιt → S.Opens}
+variable {S : AlgebraicGeometry.Scheme.{u}} {ιt : Type u} {W : ιt → S.Opens}
   (D : modulePullbackPseudofunctor.DescentData (fun i ↦ (W i).ι))
 
 /-- An open contained in the range of the inclusion of an open subscheme is contained in that
@@ -72,11 +73,11 @@ immersions and so phrases its overlaps as `V ≤ (f i).opensRange`, whereas the 
 descent datum along a family of opens are phrased as `V ≤ W i`; the two are equal, but only
 propositionally, so the passage between them is spelled out. -/
 lemma le_of_le_opensRange_ι {V U : S.Opens} (hV : V ≤ U.ι.opensRange) : V ≤ U := by
-  rwa [Scheme.Opens.opensRange_ι] at hV
+  rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι] at hV
 
 /-- The converse of `AlgebraicGeometry.le_of_le_opensRange_ι`. -/
 private lemma le_opensRange_ι_of_le {V U : S.Opens} (hV : V ≤ U) : V ≤ U.ι.opensRange := by
-  rwa [Scheme.Opens.opensRange_ι]
+  rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
 
 /-- The transition of a descent datum over an open `V` contained in two members of the covering,
 as an isomorphism of the restrictions to `V` of the pushed-forward components.  It is an
@@ -84,8 +85,8 @@ isomorphism because the transitions compose and the transition from a member to 
 identity. -/
 noncomputable def descentTransRestrictIso (i j : ιt) {V : S.Opens} (hi : V ≤ W i)
     (hj : V ≤ W j) :
-    Scheme.Modules.restrict ((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)) V.ι ≅
-      Scheme.Modules.restrict ((Scheme.Modules.pushforward (W j).ι).obj (D.obj j)) V.ι where
+    AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)) V.ι ≅
+      AlgebraicGeometry.Scheme.Modules.restrict ((AlgebraicGeometry.Scheme.Modules.pushforward (W j).ι).obj (D.obj j)) V.ι where
   hom := descentTransRestrict D i j hi hj
   inv := descentTransRestrict D j i hj hi
   hom_inv_id :=
@@ -102,8 +103,8 @@ noncomputable def descentTransEquiv (i j : ιt) {V : S.Opens} (hi : V ≤ W i) (
 
 /-- Equal sections maps are equal on every section. -/
 private lemma localAppFun_eq_of_localApp_eq {A B : S.Modules} {W₀ W₁ : S.Opens}
-    {φ : Scheme.Modules.restrict A W₀.ι ⟶ Scheme.Modules.restrict B W₀.ι}
-    {ψ : Scheme.Modules.restrict A W₁.ι ⟶ Scheme.Modules.restrict B W₁.ι} {V : S.Opens}
+    {φ : AlgebraicGeometry.Scheme.Modules.restrict A W₀.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W₀.ι}
+    {ψ : AlgebraicGeometry.Scheme.Modules.restrict A W₁.ι ⟶ AlgebraicGeometry.Scheme.Modules.restrict B W₁.ι} {V : S.Opens}
     {hV : V ≤ W₀} {hV' : V ≤ W₁} (h : localApp φ V hV = localApp ψ V hV')
     (s : ToType (A.val.obj (op V))) :
     localAppFun φ V hV s = localAppFun ψ V hV' s :=
@@ -122,7 +123,7 @@ lemma localApp_descentTransRestrict_le (i j : ιt) {V V' : S.Opens} (hi : V ≤ 
 /-- `AlgebraicGeometry.localApp_descentTransRestrict_le`, read on an individual section. -/
 lemma localAppFun_descentTransRestrict_le (i j : ιt) {V V' : S.Opens} (hi : V ≤ W i)
     (hj : V ≤ W j) (hV' : V' ≤ V)
-    (s : ToType (((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.obj (op V'))) :
+    (s : ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.obj (op V'))) :
     localAppFun (descentTransRestrict D i j (hV'.trans hi) (hV'.trans hj)) V' le_rfl s =
       localAppFun (descentTransRestrict D i j hi hj) V' hV' s :=
   localAppFun_eq_of_localApp_eq
@@ -132,20 +133,20 @@ lemma localAppFun_descentTransRestrict_le (i j : ιt) {V V' : S.Opens} (hi : V �
 the glueing datum. -/
 lemma localAppFun_descentTransRestrict_map (i j : ιt) {V V' : S.Opens} (hi : V ≤ W i)
     (hj : V ≤ W j) (hV' : V' ≤ V)
-    (s : ToType (((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.obj (op V))) :
+    (s : ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.obj (op V))) :
     localAppFun (descentTransRestrict D i j (hV'.trans hi) (hV'.trans hj)) V' le_rfl
-        (((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.map (homOfLE hV').op s) =
-      ((Scheme.Modules.pushforward (W j).ι).obj (D.obj j)).val.map (homOfLE hV').op
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.map (homOfLE hV').op s) =
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (W j).ι).obj (D.obj j)).val.map (homOfLE hV').op
         (localAppFun (descentTransRestrict D i j hi hj) V le_rfl s) :=
   (localAppFun_descentTransRestrict_le D i j hi hj hV'
-      (((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.map (homOfLE hV').op s)).trans
+      (((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.map (homOfLE hV').op s)).trans
     (localAppFun_naturality (descentTransRestrict D i j hi hj) le_rfl hV' (homOfLE hV') s).symm
 
 /-- **The cocycle condition for the transitions, read on sections.**  This is the `trans_trans`
 field of the glueing datum. -/
 lemma localAppFun_descentTransRestrict_comp (i j k : ιt) {V : S.Opens} (hi : V ≤ W i)
     (hj : V ≤ W j) (hk : V ≤ W k)
-    (s : ToType (((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.obj (op V))) :
+    (s : ToType (((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.obj (op V))) :
     localAppFun (descentTransRestrict D j k hj hk) V le_rfl
         (localAppFun (descentTransRestrict D i j hi hj) V le_rfl s) =
       localAppFun (descentTransRestrict D i k hi hk) V le_rfl s :=
@@ -184,13 +185,13 @@ lemma descentGlueTrans_map (i j : ιt) {V V' : S.Opens} (hi : V ≤ (W i).ι.ope
     (hj : V ≤ (W j).ι.opensRange) (hV' : V' ≤ V)
     (s : ToType (openSections (W i).ι (D.obj i) V)) :
     descentGlueTrans D i j (hV'.trans hi) (hV'.trans hj)
-        (((Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.map (homOfLE hV').op s) =
-      ((Scheme.Modules.pushforward (W j).ι).obj (D.obj j)).val.map (homOfLE hV').op
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (W i).ι).obj (D.obj i)).val.map (homOfLE hV').op s) =
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (W j).ι).obj (D.obj j)).val.map (homOfLE hV').op
         (descentGlueTrans D i j hi hj s) :=
   (descentGlueTrans_apply D i j (hV'.trans hi) (hV'.trans hj) _).trans
     ((localAppFun_descentTransRestrict_map D i j (le_of_le_opensRange_ι hi)
         (le_of_le_opensRange_ι hj) hV' s).trans
-      (congrArg (fun x ↦ ((Scheme.Modules.pushforward (W j).ι).obj (D.obj j)).val.map
+      (congrArg (fun x ↦ ((AlgebraicGeometry.Scheme.Modules.pushforward (W j).ι).obj (D.obj j)).val.map
         (homOfLE hV').op x) (descentGlueTrans_apply D i j hi hj s).symm))
 
 /-- **The cocycle condition for the transitions**, in the form that
@@ -257,9 +258,9 @@ the identities of the sections maps over the opens contained in `V`, and
 `AlgebraicGeometry.app_comp_localApp` reduces each of those to the identity on sections. -/
 lemma descentTransPullback_chartAdjunct (i j : ιt) {V : S.Opens} (hi : V ≤ W i)
     (hj : V ≤ W j) :
-    (Scheme.Modules.pullback V.ι).map ((modulesGlueDataOfDescentData D).chartAdjunct i) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback V.ι).map ((modulesGlueDataOfDescentData D).chartAdjunct i) ≫
         descentTransPullback D i j hi hj =
-      (Scheme.Modules.pullback V.ι).map ((modulesGlueDataOfDescentData D).chartAdjunct j) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback V.ι).map ((modulesGlueDataOfDescentData D).chartAdjunct j) :=
   pullback_map_comp_eq V.ι _ _ _
     (restrictFunctor_map_comp_eq _ _ _ fun _V' hV' ↦
       app_comp_localApp hV' _ _ _
@@ -271,7 +272,7 @@ is `Stacks.SheafOfModules.ModulesGlueData.chartIso` carried from restriction to 
 noncomputable def gluedChartIso (i : ιt) :
     (modulePullbackPseudofunctor.map (W i).ι.op.toLoc).toFunctor.obj
         (modulesGlueDataOfDescentData D).glued ≅ D.obj i :=
-  ((Scheme.Modules.restrictFunctorIsoPullback (W i).ι).app
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (W i).ι).app
       (modulesGlueDataOfDescentData D).glued).symm ≪≫
     (modulesGlueDataOfDescentData D).chartIso i
 
@@ -293,27 +294,27 @@ lemma gluedChartIso_comm (i j : ιt) {V : S.Opens} (hi : V ≤ W i) (hj : V ≤ 
     (modulePullbackPseudofunctor.map (S.homOfLE hi).op.toLoc).toFunctor.map
           (gluedChartIso D i).hom ≫
         D.hom V.ι (S.homOfLE hi) (S.homOfLE hj)
-          (Scheme.homOfLE_ι S hi) (Scheme.homOfLE_ι S hj) =
-      ((mapCompIso (F := modulePullbackPseudofunctor) (Scheme.homOfLE_ι S hi)
+          (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (AlgebraicGeometry.Scheme.homOfLE_ι S hj) =
+      ((CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.mapCompIso (F := modulePullbackPseudofunctor) (AlgebraicGeometry.Scheme.homOfLE_ι S hi)
             (modulesGlueDataOfDescentData D).glued).inv ≫
-          (mapCompIso (F := modulePullbackPseudofunctor) (Scheme.homOfLE_ι S hj)
+          (CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.mapCompIso (F := modulePullbackPseudofunctor) (AlgebraicGeometry.Scheme.homOfLE_ι S hj)
             (modulesGlueDataOfDescentData D).glued).hom) ≫
         (modulePullbackPseudofunctor.map (S.homOfLE hj).op.toLoc).toFunctor.map
           (gluedChartIso D j).hom := by
   rw [gluedChartIso_hom, gluedChartIso_hom]
-  exact comm_of_mapCompIso (F := modulePullbackPseudofunctor)
-    (h₁ := Scheme.homOfLE_ι S hi) (h₂ := Scheme.homOfLE_ι S hj)
+  exact CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat.comm_of_mapCompIso (F := modulePullbackPseudofunctor)
+    (h₁ := AlgebraicGeometry.Scheme.homOfLE_ι S hi) (h₂ := AlgebraicGeometry.Scheme.homOfLE_ι S hj)
     (χ₁ := (modulesGlueDataOfDescentData D).chartAdjunct i)
     (χ₂ := (modulesGlueDataOfDescentData D).chartAdjunct j)
     (c₁ := (pushforwardCounitIso (W i) (D.obj i)).hom)
     (c₂ := (pushforwardCounitIso (W j) (D.obj j)).hom)
     (d := D.hom V.ι (S.homOfLE hi) (S.homOfLE hj)
-      (Scheme.homOfLE_ι S hi) (Scheme.homOfLE_ι S hj))
+      (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (AlgebraicGeometry.Scheme.homOfLE_ι S hj))
     (t := descentTransPullback D i j hi hj)
-    (O₁ := (openChartIso (Scheme.homOfLE_ι S hi) (D.obj i)).hom)
-    (O₂ := (openChartIso (Scheme.homOfLE_ι S hj) (D.obj j)).hom)
-    (hO₁ := openChartIso_hom_eq (Scheme.homOfLE_ι S hi) (D.obj i))
-    (hO₂ := openChartIso_hom_eq (Scheme.homOfLE_ι S hj) (D.obj j))
+    (O₁ := (openChartIso (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (D.obj i)).hom)
+    (O₂ := (openChartIso (AlgebraicGeometry.Scheme.homOfLE_ι S hj) (D.obj j)).hom)
+    (hO₁ := openChartIso_hom_eq (AlgebraicGeometry.Scheme.homOfLE_ι S hi) (D.obj i))
+    (hO₂ := openChartIso_hom_eq (AlgebraicGeometry.Scheme.homOfLE_ι S hj) (D.obj j))
     (ht := openChartIso_hom_comp_hom D i j hi hj)
     (hχ := descentTransPullback_chartAdjunct D i j hi hj)
 
@@ -328,7 +329,7 @@ noncomputable def gluedDescentDataIso :
     (modulePullbackPseudofunctor.toDescentData (fun i ↦ (W i).ι)).obj
         (modulesGlueDataOfDescentData D).glued ≅ D := by
   refine Pseudofunctor.DescentData.isoMk (gluedChartIso D) ?_
-  refine Pseudofunctor.DescentData.comm_of_chosenPullback
+  refine CategoryTheory.Pseudofunctor.DescentData.comm_of_chosenPullback
     (D₁ := (modulePullbackPseudofunctor.toDescentData (fun i ↦ (W i).ι)).obj
       (modulesGlueDataOfDescentData D).glued) (D₂ := D)
     (fun i j ↦ opensChosenPullback (W i) (W j)) (fun i ↦ (gluedChartIso D i).hom) ?_
@@ -347,3 +348,4 @@ instance essSurj_toDescentData_opens :
 end AlgebraicGeometry
 
 end
+end Stacks

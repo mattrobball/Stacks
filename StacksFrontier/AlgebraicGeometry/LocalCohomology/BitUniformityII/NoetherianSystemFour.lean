@@ -40,7 +40,7 @@ system (4) of the standard example for `P[x] → A`, which is strictly pro-isomo
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.InverseSequence
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.InverseSequence
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -137,7 +137,7 @@ theorem nonempty_proIso_systemFour_systemOne [IsNoetherianRing P] [IsNoetherianR
     (J : Ideal P) (I : Ideal A) (hI : I = J.map φ)
     (hMbounded : ∃ a b : ℤ, M.IsStrictlyGE a ∧ M.IsStrictlyLE b)
     (hMfinite : ∀ i : ℤ, Module.Finite A (M.X i)) :
-    Nonempty (_root_.InverseSequence.ProIso (systemFour φ M J)
+    Nonempty (InverseSequence.ProIso (systemFour φ M J)
       (Stacks.AdicSystem.DerivedReductionProIso.reductionComplexSystem I M ⋙
         DerivedCategory.Q)) :=
   nonempty_proIso_of_nonempty_iso_proObj

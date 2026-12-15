@@ -17,15 +17,17 @@ pointwise.
   the descent morphism, pointwise.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 section Spaces
 
@@ -33,8 +35,8 @@ variable {X Y Z : AlgebraicSpaces C S hS}
 
 /-- Restriction along the identity 2-morphism of `f` is the identity. -/
 theorem spaceTwoMorphism_id (f : spaceCat X ⥤ spaceCat Z)
-    (hf₁ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f)
-    (hf₂ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f)
+    (hf₁ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f))
+    (hf₂ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f))
     (hθ : ∀ W, (spaceProj Z).IsHomLift (𝟙 ((spaceProj Z).obj (f.obj W))) ((𝟙 f : f ⟶ f).app W))
     (M : SheafOfModules.{u} (spaceRing Z)) :
     spaceTwoMorphism f f hf₁ hf₂ (𝟙 f) hθ M = 𝟙 _ := by
@@ -43,8 +45,8 @@ theorem spaceTwoMorphism_id (f : spaceCat X ⥤ spaceCat Z)
 
 /-- Restriction along a 2-morphism which is a transport is a transport. -/
 theorem spaceTwoMorphism_eqToHom (f₁ f₂ : spaceCat X ⥤ spaceCat Z)
-    (hf₁ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₁)
-    (hf₂ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₂) (e : f₂ = f₁)
+    (hf₁ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₁))
+    (hf₂ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₂)) (e : f₂ = f₁)
     (hθ : ∀ W, (spaceProj Z).IsHomLift (𝟙 ((spaceProj Z).obj (f₂.obj W))) ((eqToHom e).app W))
     (M : SheafOfModules.{u} (spaceRing Z)) :
     spaceTwoMorphism f₁ f₂ hf₁ hf₂ (eqToHom e) hθ M = eqToHom (by subst e; rfl) := by
@@ -53,8 +55,8 @@ theorem spaceTwoMorphism_eqToHom (f₁ f₂ : spaceCat X ⥤ spaceCat Z)
 
 /-- The étale-restricted inverse images of `M` along equal 1-morphisms `f₁ = f₂` agree. -/
 theorem spaceEtaleInverseImage_congr (f₁ f₂ : spaceCat X ⥤ spaceCat Z)
-    (hf₁ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₁)
-    (hf₂ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₂) (e : f₂ = f₁)
+    (hf₁ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₁))
+    (hf₂ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₂)) (e : f₂ = f₁)
     (M : SheafOfModules.{u} (spaceRing Z)) :
     Space.etaleRestrictedModuleInverseImage C S hS (spaceProj X) (spaceProj Z)
         (isFiberedInGroupoids_spaceProj X) (isFiberedInGroupoids_spaceProj Z) (spacePresentation X)
@@ -231,8 +233,8 @@ theorem nestedComparison_comp_restrictionMap (t s : Y ⟶ Z)
 the restriction it is. -/
 theorem pullbackTransport_raw_comp_spaceComparison {m₁ m₂ : X ⟶ Z} (h : m₁ = m₂)
     (f₁ f₂ : spaceCat X ⥤ spaceCat Z)
-    (hf₁ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₁)
-    (hf₂ : (spaceProj X).IsFibredOneMorphism (spaceProj Z) f₂)
+    (hf₁ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₁))
+    (hf₂ : (CategoryTheory.Functor.IsFibredOneMorphism (spaceProj X) (spaceProj Z) f₂))
     (φ₁ : spaceFunctor m₁ ⋙ 𝟭 _ ≅ f₁) (φ₂ : spaceFunctor m₂ ⋙ 𝟭 _ ≅ f₂)
     (hφ₁ : ∀ W, (spaceProj Z).IsHomLift (𝟙 ((spaceProj Z).obj (f₁.obj W))) (φ₁.inv.app W))
     (hφ₂ : ∀ W, (spaceProj Z).IsHomLift (𝟙 ((spaceProj Z).obj (f₂.obj W))) (φ₂.inv.app W))
@@ -315,7 +317,7 @@ theorem selfChartRestrictionMap_comp {N₁ N₂ N₃ : SheafOfModules.{u} (space
 
 /-- `eq_of_selfChartRestrictionMap_eq` for modules given with their quasi-coherence. -/
 theorem eq_of_selfChartRestrictionMap_eq' {N₁ N₂ : SheafOfModules.{u} (spaceRing Y)}
-    (h₁ : N₁.IsQuasicoherentOnSite) (h₂ : N₂.IsQuasicoherentOnSite) {φ₁ φ₂ : N₁ ⟶ N₂}
+    (h₁ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₁)) (h₂ : (Stacks.SheafOfModules.IsQuasicoherentOnSite N₂)) {φ₁ φ₂ : N₁ ⟶ N₂}
     (h : selfChartRestrictionMap (M := N₁) (M' := N₂) φ₁ =
       selfChartRestrictionMap (M := N₁) (M' := N₂) φ₂) : φ₁ = φ₂ :=
   eq_of_selfChartRestrictionMap_eq (P₁ := ⟨N₁, h₁⟩) (P₂ := ⟨N₂, h₂⟩) h
@@ -379,12 +381,12 @@ theorem cocycle_pasting {𝒞 : Type*} [Category 𝒞]
     (Φc : A₀ ⟶ B₀) (Φ₁ : A₁ ⟶ B₁) (Φ₁' : A₂ ⟶ B₂) (Φ₂ : A₃ ⟶ B₃) (Φ₂' : A₄ ⟶ B₄)
     (Φc' : A₅ ⟶ B₅) (Rc : B₀ ⟶ B₅) (e₁ : B₀ ⟶ B₁) (R₁ : B₁ ⟶ B₂) (e₂ : B₂ ⟶ B₃) (R₂ : B₃ ⟶ B₄)
     (e₃ : B₄ ⟶ B₅) (hΦc : IsIso Φc)
-    (hc : gc = comp₃ p₁ (comp₃ g₁ p₂ g₂) p₃) (hRc : Φc ≫ Rc = gc ≫ Φc')
+    (hc : gc = CategoryTheory.comp₃ p₁ (CategoryTheory.comp₃ g₁ p₂ g₂) p₃) (hRc : Φc ≫ Rc = gc ≫ Φc')
     (hR₁ : Φ₁ ≫ R₁ = g₁ ≫ Φ₁') (hR₂ : Φ₂ ≫ R₂ = g₂ ≫ Φ₂')
     (hp₁ : p₁ ≫ Φ₁ = Φc ≫ e₁) (hp₂ : p₂ ≫ Φ₂ = Φ₁' ≫ e₂) (hp₃ : p₃ ≫ Φc' = Φ₂' ≫ e₃) :
     Rc = e₁ ≫ R₁ ≫ e₂ ≫ R₂ ≫ e₃ := by
   refine (cancel_epi Φc).1 ?_
-  rw [hRc, hc, comp₃_eq, comp₃_eq]
+  rw [hRc, hc, CategoryTheory.comp₃_eq, CategoryTheory.comp₃_eq]
   simp only [Category.assoc]
   rw [hp₃, ← reassoc_of% hR₂, reassoc_of% hp₂, ← reassoc_of% hR₁, reassoc_of% hp₁]
 
@@ -430,7 +432,7 @@ universe v' w'
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver C S hS) (q : 𝒴 ⥤ BigFppfOver C S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
 
 /-- **A morphism whose inverse image is a transport is a transport on the sections over the
 image objects.** -/
@@ -483,7 +485,7 @@ universe v' w'
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver C S hS) (q : 𝒴 ⥤ BigFppfOver C S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- Equal inverse images have equal sections over the image objects. -/
 theorem sections_eq_of_modulePullback_obj_eq (f f' : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (hf' : f' ⋙ q = p)
@@ -693,3 +695,4 @@ end PointwiseCocycle
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

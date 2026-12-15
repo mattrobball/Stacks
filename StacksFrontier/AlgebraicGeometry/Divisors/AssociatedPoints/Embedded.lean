@@ -44,9 +44,11 @@ The specialization relation is Mathlib's `Specializes`, written `x' ⤳ x`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Topology
+open scoped _root_.Topology
 
 /-- A point specializing to the generic point of an irreducible component is that point: its
 closure would otherwise be a strictly larger irreducible closed set. -/
@@ -62,30 +64,32 @@ lemma eq_of_specializes_isGenericPoint {T : Type*} [TopologicalSpace T] [T0Space
 end Topology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 05AK, part (1).** An associated point is *embedded* when it is a proper
 specialization of another associated point. -/
 @[stacks 05AK "part (1)"]
-noncomputable abbrev IsEmbeddedAssociatedPoint {X : Scheme.{u}} (F : X.Modules) (x : X) : Prop :=
+noncomputable abbrev IsEmbeddedAssociatedPoint {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X) : Prop :=
   Stacks.Divisors.IsAssociatedPoint F x ∧
     ∃ x' : X, Stacks.Divisors.IsAssociatedPoint F x' ∧ x' ⤳ x ∧ x' ≠ x
 
 /-- A sheaf of modules has no embedded associated points. -/
-noncomputable abbrev HasNoEmbeddedAssociatedPoints {X : Scheme.{u}} (F : X.Modules) : Prop :=
+noncomputable abbrev HasNoEmbeddedAssociatedPoints {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) : Prop :=
   ∀ x : X, ¬ IsEmbeddedAssociatedPoint F x
 
 /-- **Stacks 05AK, part (2).** An embedded point of a scheme is an embedded associated point of
 its structure sheaf. -/
 @[stacks 05AK "part (2)"]
-noncomputable abbrev IsEmbeddedPoint (X : Scheme.{u}) (x : X) : Prop :=
+noncomputable abbrev IsEmbeddedPoint (X : AlgebraicGeometry.Scheme.{u}) (x : X) : Prop :=
   IsEmbeddedAssociatedPoint (SheafOfModules.unit X.ringCatSheaf) x
 
 /-- A scheme has no embedded points. -/
-noncomputable abbrev HasNoEmbeddedPoints (X : Scheme.{u}) : Prop := ∀ x : X, ¬ IsEmbeddedPoint X x
+noncomputable abbrev HasNoEmbeddedPoints (X : AlgebraicGeometry.Scheme.{u}) : Prop := ∀ x : X, ¬ IsEmbeddedPoint X x
 
 /-- **Stacks 05AK, part (3).** An embedded component is the closure of an embedded point. -/
 @[stacks 05AK "part (3)"]
-noncomputable abbrev IsEmbeddedComponent (X : Scheme.{u}) (Z : Set X) : Prop :=
+noncomputable abbrev IsEmbeddedComponent (X : AlgebraicGeometry.Scheme.{u}) (Z : Set X) : Prop :=
   ∃ x : X, IsEmbeddedPoint X x ∧ Z = closure ({x} : Set X)
 
 end AlgebraicGeometry
+end Stacks

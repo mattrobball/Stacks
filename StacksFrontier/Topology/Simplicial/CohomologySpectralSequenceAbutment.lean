@@ -482,7 +482,7 @@ lemma sheafWholeSpaceSectionsComplexNat_exactAt_of_injective
     [HasSheafify (SimplicialOpen.grothendieckTopology X) Ab.{w}]
     (I : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) [Injective I] (n : ℕ)
     (hn : 0 < n) : ((sheafWholeSpaceSectionsComplexNat.{u, w} X).obj I).ExactAt n :=
-  have := I.injective_obj
+  have := (CategoryTheory.Sheaf.injective_obj I)
   wholeSpaceSectionsComplex_exactAt_of_injective.{u, w} X I.obj n hn
 
 end Rows
@@ -492,7 +492,7 @@ end Rows
 
 section Abutment
 
-open CochainComplex FilteredComplexSpectralSequence Stacks.Cohomology.Leray
+open _root_.CochainComplex FilteredComplexSpectralSequence Stacks.Cohomology.Leray
 
 variable [HasSheafify (SimplicialOpen.grothendieckTopology X) Ab.{w}]
   [EnoughInjectives (Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w})]
@@ -522,7 +522,7 @@ the filtered complex whose spectral sequence is the spectral sequence of the sim
 whose cohomology with its induced filtration is the abutment. -/
 abbrev simplicialFiltered (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) :
     CochainComplex.Filtered Ab.{w} :=
-  (cohomologyDoubleComplex.{u, w} X F).totalFiltration₂
+  (HomologicalComplex₂.totalFiltration₂ (cohomologyDoubleComplex.{u, w} X F))
 
 /-- **`htop` for the filtered complex of the simplicial space**: the zeroth step of the filtration
 by the simplicial degree is the whole total complex. -/
@@ -552,7 +552,7 @@ lemma isFirstQuadrant_simplicialSpectralSequence₂
       (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)) :=
   CochainComplex.Filtered.isFirstQuadrant_of_firstQuadrantFiltration
     (simplicialFiltered.{u, w} X F)
-    ((cohomologyDoubleComplex.{u, w} X F).stepSubobject fun (_ : ℤ) j => j)
+    ((HomologicalComplex₂.stepSubobject (cohomologyDoubleComplex.{u, w} X F)) fun (_ : ℤ) j => j)
     (fun p n => HomologicalComplex₂.stepSubobject_eq _ _ (fun _ _ => le_rfl)
       (fun _ _ => by omega) p n)
     (HomologicalComplex₂.cycles₂ (cohomologyDoubleComplex.{u, w} X F)) (fun _ _ _ => rfl)
@@ -566,63 +566,63 @@ open CochainComplex.Filtered in
 `ℤ × ℤ`. -/
 lemma hasPageInfinityAt_simplicialSpectralSequence₂
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (x : ℤ × ℤ) :
-    (HomologicalComplex₂.spectralSequence₂
-      (cohomologyDoubleComplex.{u, w} X F)).HasPageInfinityAt x :=
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂
+      (cohomologyDoubleComplex.{u, w} X F)) x) :=
   CategoryTheory.SpectralSequence.hasPageInfinityAt_of_isFirstQuadrant _
     (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F) x
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials into `(p, q)` have vanished for good from `stablePage p q` on**, for the
 unshifted second spectral sequence of the double complex. -/
 lemma hasEdgeMonoAtFrom_simplicialSpectralSequence₂
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ)
-    [(HomologicalComplex₂.spectralSequence₂
-      (cohomologyDoubleComplex.{u, w} X F)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).HasEdgeMonoAtFrom
-      (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂
+      (cohomologyDoubleComplex.{u, w} X F)) (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+      (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (by have := two_le_stablePage p q; omega) (natEmb_fst_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials out of `(p, q)` have vanished for good from `stablePage p q` on**, for the
 unshifted second spectral sequence of the double complex. -/
 lemma hasEdgeEpiAtFrom_simplicialSpectralSequence₂
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ)
-    [(HomologicalComplex₂.spectralSequence₂
-      (cohomologyDoubleComplex.{u, w} X F)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).HasEdgeEpiAtFrom
-      (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (HomologicalComplex₂.spectralSequence₂
+      (cohomologyDoubleComplex.{u, w} X F)) (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+      (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F) (ComplexShape.natEmb (p, q))
     (stablePage p q) (by have := two_le_stablePage p q; omega)
     (natEmb_snd_add_one_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- `hasEdgeMonoAtFrom_simplicialSpectralSequence₂` after the start-page shift. -/
 lemma hasEdgeMonoAtFrom_simplicialShiftStart
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ)
-    [((HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).shiftStart
-      (show (0 : ℤ) ≤ 1 by omega)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    ((HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).shiftStart
-      (show (0 : ℤ) ≤ 1 by omega)).HasEdgeMonoAtFrom
-        (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
-    (shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 1 by omega)
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+      (show (0 : ℤ) ≤ 1 by omega))) (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+      (show (0 : ℤ) ≤ 1 by omega)))
+        (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 1 by omega)
       (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F)) (ComplexShape.natEmb (p, q))
     (stablePage p q) (one_le_stablePage p q) (natEmb_fst_lt_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- `hasEdgeEpiAtFrom_simplicialSpectralSequence₂` after the start-page shift. -/
 lemma hasEdgeEpiAtFrom_simplicialShiftStart
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ)
-    [((HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).shiftStart
-      (show (0 : ℤ) ≤ 1 by omega)).HasPageInfinityAt (ComplexShape.natEmb (p, q))] :
-    ((HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).shiftStart
-      (show (0 : ℤ) ≤ 1 by omega)).HasEdgeEpiAtFrom
-        (ComplexShape.natEmb (p, q)) (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
-    (shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 1 by omega)
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+      (show (0 : ℤ) ≤ 1 by omega))) (ComplexShape.natEmb (p, q)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+      (show (0 : ℤ) ≤ 1 by omega)))
+        (ComplexShape.natEmb (p, q)) (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 1 by omega)
       (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F)) (ComplexShape.natEmb (p, q))
     (stablePage p q) (one_le_stablePage p q) (natEmb_snd_add_one_lt_stablePage p q)
 
@@ -636,10 +636,10 @@ definition, but instance search is keyed on the head symbol and would not look t
 `simplicialSpectralSequenceFunctor`. -/
 lemma hasEdgeMonoAtFrom_simplicialNatRestrict
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ) :
-    (((HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).shiftStart
-        (show (0 : ℤ) ≤ 1 by omega)).natRestrict
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+        (show (0 : ℤ) ≤ 1 by omega)))
       (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 1 by omega)
-        (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F))).HasEdgeMonoAtFrom (p, q)
+        (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F)))) (p, q))
       (stablePage p q) :=
   CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom _ (p, q)
     (stablePage p q) (add_one_le_stablePage p q) (one_le_stablePage p q)
@@ -649,24 +649,24 @@ open CochainComplex.Filtered in
 same reason. -/
 lemma hasEdgeEpiAtFrom_simplicialNatRestrict
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ) :
-    (((HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).shiftStart
-        (show (0 : ℤ) ≤ 1 by omega)).natRestrict
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom ((CategoryTheory.SpectralSequence.natRestrict ((CategoryTheory.SpectralSequence.shiftStart (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+        (show (0 : ℤ) ≤ 1 by omega)))
       (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (show (0 : ℤ) ≤ 1 by omega)
-        (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F))).HasEdgeEpiAtFrom (p, q)
+        (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F)))) (p, q))
       (stablePage p q) :=
   CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom _ (p, q)
     (stablePage p q) (add_two_le_stablePage p q) (one_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The infinity page of the spectral sequence of the simplicial space at `(p, q)` is the
 infinity page of the second spectral sequence of the double complex at
 `ComplexShape.natEmb (p, q)`**, read at the uniform stable page
 `CochainComplex.Filtered.stablePage p q`.  This is
 `CategoryTheory.SpectralSequence.shiftNatRestrict_pageInfinityIsoAt`. -/
 def simplicialPageInfinityIso (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ) :
-    ((cohomologySpectralSequence.{u, w} X).obj F).pageInfinity (p, q) ≅
-      (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) :=
+    (CategoryTheory.SpectralSequence.pageInfinity ((cohomologySpectralSequence.{u, w} X).obj F) (p, q)) ≅
+      (CategoryTheory.SpectralSequence.pageInfinity (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+        (ComplexShape.natEmb (p, q))) :=
   haveI := hasPageInfinityAt_simplicialSpectralSequence₂.{u, w} X F
     (ComplexShape.natEmb (p, q))
   haveI := hasEdgeMonoAtFrom_simplicialSpectralSequence₂.{u, w} X F p q
@@ -675,21 +675,21 @@ def simplicialPageInfinityIso (F : Sheaf (SimplicialOpen.grothendieckTopology X)
   haveI := hasEdgeEpiAtFrom_simplicialShiftStart.{u, w} X F p q
   haveI := hasEdgeMonoAtFrom_simplicialNatRestrict.{u, w} X F p q
   haveI := hasEdgeEpiAtFrom_simplicialNatRestrict.{u, w} X F p q
-  shiftNatRestrict_pageInfinityIsoAt (show (0 : ℤ) ≤ 1 by omega)
-    (shiftStart_isFirstQuadrant _ (by omega)
+  CategoryTheory.SpectralSequence.shiftNatRestrict_pageInfinityIsoAt (show (0 : ℤ) ≤ 1 by omega)
+    (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F)) (p, q) (stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`simplicialPageInfinityIso` is natural in the sheaf.**  Both transports -- the start-page
 shift and the first-quadrant reindexing -- are read at the page
 `CochainComplex.Filtered.stablePage p q`, which is admissible for every sheaf at once, and there
 the two induced maps on the infinity pages are the *same* morphism of pages. -/
 theorem simplicialPageInfinityIso_naturality
     {F G : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity ((cohomologySpectralSequence.{u, w} X).map f) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity ((cohomologySpectralSequence.{u, w} X).map f) (p, q) ≫
         (simplicialPageInfinityIso.{u, w} X G p q).hom =
       (simplicialPageInfinityIso.{u, w} X F p q).hom ≫
-        Hom.mapPageInfinity
+        CategoryTheory.SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (cohomologyDoubleComplexMap.{u, w} X f))
           (ComplexShape.natEmb (p, q)) := by
   have := hasPageInfinityAt_simplicialSpectralSequence₂.{u, w} X F
@@ -708,69 +708,69 @@ theorem simplicialPageInfinityIso_naturality
   have := hasEdgeEpiAtFrom_simplicialNatRestrict.{u, w} X F p q
   have := hasEdgeMonoAtFrom_simplicialNatRestrict.{u, w} X G p q
   have := hasEdgeEpiAtFrom_simplicialNatRestrict.{u, w} X G p q
-  exact shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 1 by omega)
-    (shiftStart_isFirstQuadrant _ (by omega)
+  exact CategoryTheory.SpectralSequence.shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 1 by omega)
+    (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X F))
-    (shiftStart_isFirstQuadrant _ (by omega)
+    (CategoryTheory.SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_simplicialSpectralSequence₂.{u, w} X G))
     (HomologicalComplex₂.spectralSequenceMap₂ (cohomologyDoubleComplexMap.{u, w} X f)) (p, q)
     (stablePage p q) (one_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The canonical spectral sequence of the filtered complex of the simplicial space vanishes
 outside the first quadrant.**  The same statement as
 `isFirstQuadrant_simplicialSpectralSequence₂` for the other presentation of the same filtration,
 the one `CochainComplex.filteredSpectralSequence` is built on. -/
 lemma isFirstQuadrant_simplicialFilteredSpectralSequence
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) :
-    IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ))
+    CategoryTheory.SpectralSequence.IsFirstQuadrant (u := fun r => ((r, 1 - r) : ℤ × ℤ))
       (CochainComplex.filteredSpectralSequence (simplicialFiltered.{u, w} X F)) :=
   isFirstQuadrant_of_firstQuadrantFiltration (simplicialFiltered.{u, w} X F)
-    (filtrationSubobject (simplicialFiltered.{u, w} X F)) (fun _ _ => rfl)
+    (Stacks.CochainComplex.filtrationSubobject (simplicialFiltered.{u, w} X F)) (fun _ _ => rfl)
     (cycles (simplicialFiltered.{u, w} X F).X
-      (filtrationSubobject (simplicialFiltered.{u, w} X F))) (fun _ _ _ => rfl)
+      (Stacks.CochainComplex.filtrationSubobject (simplicialFiltered.{u, w} X F))) (fun _ _ _ => rfl)
     (boundaries (simplicialFiltered.{u, w} X F).X
-      (filtrationSubobject (simplicialFiltered.{u, w} X F))) (fun _ _ _ => rfl)
+      (Stacks.CochainComplex.filtrationSubobject (simplicialFiltered.{u, w} X F))) (fun _ _ _ => rfl)
     _ (fun rr p' q' n' hr hn' => by
         subst hn'; exact pageIso (simplicialFiltered.{u, w} X F) rr p' q' hr)
     (isIso_simplicialFiltered_ι_f.{u, w} X F)
     (isZero_simplicialFiltered_obj_X.{u, w} X F)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- The canonical spectral sequence of the filtered complex of the simplicial space has an infinity
 page at every bidegree of `ℤ × ℤ`. -/
 lemma hasPageInfinityAt_simplicialFiltered
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (x : ℤ × ℤ) :
-    (CochainComplex.filteredSpectralSequence
-      (simplicialFiltered.{u, w} X F)).HasPageInfinityAt x :=
-  hasPageInfinityAt_of_isFirstQuadrant _
+    (CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (simplicialFiltered.{u, w} X F)) x) :=
+  CategoryTheory.SpectralSequence.hasPageInfinityAt_of_isFirstQuadrant _
     (isFirstQuadrant_simplicialFilteredSpectralSequence.{u, w} X F) x
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials into `(p, q)` have vanished for good from `stablePage p q` on**, for the
 canonical spectral sequence of the filtered complex of the simplicial space. -/
 lemma hasEdgeMonoAtFrom_simplicialFiltered
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ)
-    [(CochainComplex.filteredSpectralSequence
-      (simplicialFiltered.{u, w} X F)).HasPageInfinityAt ((p : ℤ), (q : ℤ))] :
-    (CochainComplex.filteredSpectralSequence
-      (simplicialFiltered.{u, w} X F)).HasEdgeMonoAtFrom ((p : ℤ), (q : ℤ))
-        (stablePage p q) :=
-  hasEdgeMonoAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (simplicialFiltered.{u, w} X F)) ((p : ℤ), (q : ℤ)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (CochainComplex.filteredSpectralSequence
+      (simplicialFiltered.{u, w} X F)) ((p : ℤ), (q : ℤ))
+        (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeMonoAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_simplicialFilteredSpectralSequence.{u, w} X F) ((p : ℤ), (q : ℤ))
     (stablePage p q) (by have := two_le_stablePage p q; omega) (add_one_le_stablePage p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The differentials out of `(p, q)` have vanished for good from `stablePage p q` on**, for the
 canonical spectral sequence of the filtered complex of the simplicial space. -/
 lemma hasEdgeEpiAtFrom_simplicialFiltered
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ)
-    [(CochainComplex.filteredSpectralSequence
-      (simplicialFiltered.{u, w} X F)).HasPageInfinityAt ((p : ℤ), (q : ℤ))] :
-    (CochainComplex.filteredSpectralSequence
-      (simplicialFiltered.{u, w} X F)).HasEdgeEpiAtFrom ((p : ℤ), (q : ℤ))
-        (stablePage p q) :=
-  hasEdgeEpiAtFrom_of_isFirstQuadrant _
+    [(CategoryTheory.SpectralSequence.HasPageInfinityAt (CochainComplex.filteredSpectralSequence
+      (simplicialFiltered.{u, w} X F)) ((p : ℤ), (q : ℤ)))] :
+    (CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (CochainComplex.filteredSpectralSequence
+      (simplicialFiltered.{u, w} X F)) ((p : ℤ), (q : ℤ))
+        (stablePage p q)) :=
+  CategoryTheory.SpectralSequence.hasEdgeEpiAtFrom_of_isFirstQuadrant _
     (isFirstQuadrant_simplicialFilteredSpectralSequence.{u, w} X F) ((p : ℤ), (q : ℤ))
     (stablePage p q) (by have := two_le_stablePage p q; omega)
     (by have := add_two_le_stablePage p q; omega)
@@ -780,7 +780,7 @@ open CochainComplex.Filtered in
 convergence identification of [Stacks, Tag 012W] applies to it. -/
 lemma isDegreewiseFinite_simplicialFiltered
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) :
-    (simplicialFiltered.{u, w} X F).filtration.IsDegreewiseFinite :=
+    (CategoryTheory.Filtration.IsDegreewiseFinite (simplicialFiltered.{u, w} X F).filtration) :=
   isDegreewiseFinite_of_firstQuadrant (simplicialFiltered.{u, w} X F)
     (isIso_simplicialFiltered_ι_f.{u, w} X F)
     (isZero_simplicialFiltered_obj_X.{u, w} X F)
@@ -792,7 +792,7 @@ identification needs. -/
 lemma isStableFrom_simplicialFiltered
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ) :
     IsStableFrom (simplicialFiltered.{u, w} X F)
-      (filtrationSubobject (simplicialFiltered.{u, w} X F)) (p : ℤ) (q : ℤ)
+      (Stacks.CochainComplex.filtrationSubobject (simplicialFiltered.{u, w} X F)) (p : ℤ) (q : ℤ)
       (stablePage p q) :=
   isStableFrom_of_firstQuadrant (simplicialFiltered.{u, w} X F)
     (isIso_simplicialFiltered_ι_f.{u, w} X F)
@@ -853,36 +853,36 @@ def simplicialFiltrationFunctor (n : ℤ) :
   map_comp f g :=
     FilteredObject.hom_ext (homologyMap_simplicialFilteredMap_comp.{u, w} X f g n)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The transport of the infinity page across the two presentations of the filtration of the
 total complex by the simplicial degree**: `HomologicalComplex₂.stepSubobject`, which
 `HomologicalComplex₂.spectralSequence₂` uses, and `CochainComplex.filtrationSubobject` of
 `HomologicalComplex₂.totalFiltration₂`, which `CochainComplex.filteredSpectralSequence` uses. -/
 def simplicialPageInfinityTransportIso
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ) :
-    (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F)).pageInfinity
-        (ComplexShape.natEmb (p, q)) ≅
-      (CochainComplex.filteredSpectralSequence
-        (simplicialFiltered.{u, w} X F)).pageInfinity (ComplexShape.natEmb (p, q)) :=
+    (CategoryTheory.SpectralSequence.pageInfinity (HomologicalComplex₂.spectralSequence₂ (cohomologyDoubleComplex.{u, w} X F))
+        (ComplexShape.natEmb (p, q))) ≅
+      (CategoryTheory.SpectralSequence.pageInfinity (CochainComplex.filteredSpectralSequence
+        (simplicialFiltered.{u, w} X F)) (ComplexShape.natEmb (p, q))) :=
   haveI := hasPageInfinityAt_simplicialSpectralSequence₂.{u, w} X F
     (ComplexShape.natEmb (p, q))
   haveI := hasPageInfinityAt_simplicialFiltered.{u, w} X F (ComplexShape.natEmb (p, q))
-  pageInfinityEqToIso
+  CategoryTheory.SpectralSequence.pageInfinityEqToIso
     (HomologicalComplex₂.spectralSequence₂_eq_filteredSpectralSequence
       (cohomologyDoubleComplex.{u, w} X F)) (ComplexShape.natEmb (p, q))
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The transport is natural in the sheaf.**  This is
 `CategoryTheory.SpectralSequence.mapPageInfinity_pageInfinityEqToIso` at the conjugation square
 `HomologicalComplex₂.spectralSequenceMap₂_eqToHom`. -/
 theorem simplicialPageInfinityTransportIso_naturality
     {F G : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (cohomologyDoubleComplexMap.{u, w} X f))
           (ComplexShape.natEmb (p, q)) ≫
         (simplicialPageInfinityTransportIso.{u, w} X G p q).hom =
       (simplicialPageInfinityTransportIso.{u, w} X F p q).hom ≫
-        Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+        CategoryTheory.SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (simplicialFilteredMap.{u, w} X f)) (ComplexShape.natEmb (p, q)) := by
   have := hasPageInfinityAt_simplicialSpectralSequence₂.{u, w} X F
     (ComplexShape.natEmb (p, q))
@@ -890,20 +890,20 @@ theorem simplicialPageInfinityTransportIso_naturality
     (ComplexShape.natEmb (p, q))
   have := hasPageInfinityAt_simplicialFiltered.{u, w} X F (ComplexShape.natEmb (p, q))
   have := hasPageInfinityAt_simplicialFiltered.{u, w} X G (ComplexShape.natEmb (p, q))
-  exact mapPageInfinity_pageInfinityEqToIso _ _ _ _
+  exact CategoryTheory.SpectralSequence.mapPageInfinity_pageInfinityEqToIso _ _ _ _
     (HomologicalComplex₂.spectralSequenceMap₂_eqToHom (cohomologyDoubleComplexMap.{u, w} X f))
     (ComplexShape.natEmb (p, q))
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`E_∞^{p,q} ≅ gr^pH^{p+q}(Tot(A^{•,•}(F)))` for the canonical spectral sequence of the
 filtered complex of the simplicial space**, with the stable page supplied uniformly by
 `CochainComplex.Filtered.stablePage`.  This is
 `CochainComplex.Filtered.canonicalPageInfinityIsoGr`. -/
 def simplicialCanonicalGradedIso
     (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ) :
-    (CochainComplex.filteredSpectralSequence
-        (simplicialFiltered.{u, w} X F)).pageInfinity (ComplexShape.natEmb (p, q)) ≅
-      (FilteredObject.gr (p : ℤ)).obj
+    (CategoryTheory.SpectralSequence.pageInfinity (CochainComplex.filteredSpectralSequence
+        (simplicialFiltered.{u, w} X F)) (ComplexShape.natEmb (p, q))) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj
         ((simplicialFiltrationFunctor.{u, w} X ((p + q : ℕ) : ℤ)).obj F) :=
   haveI := hasPageInfinityAt_simplicialFiltered.{u, w} X F ((p : ℤ), (q : ℤ))
   haveI := hasEdgeMonoAtFrom_simplicialFiltered.{u, w} X F p q
@@ -912,18 +912,18 @@ def simplicialCanonicalGradedIso
     (isDegreewiseFinite_simplicialFiltered.{u, w} X F) (p : ℤ) (q : ℤ) (stablePage p q)
     (isStableFrom_simplicialFiltered.{u, w} X F p q)
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`simplicialCanonicalGradedIso` is natural in the sheaf.**  This is
 `CochainComplex.Filtered.canonicalPageInfinityIsoGr_naturality` at the page
 `CochainComplex.Filtered.stablePage p q`, which `isStableFrom_simplicialFiltered` makes stable for
 every sheaf at once. -/
 theorem simplicialCanonicalGradedIso_naturality
     {F G : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (simplicialFilteredMap.{u, w} X f)) (ComplexShape.natEmb (p, q)) ≫
         (simplicialCanonicalGradedIso.{u, w} X G p q).hom =
       (simplicialCanonicalGradedIso.{u, w} X F p q).hom ≫
-        (FilteredObject.gr (p : ℤ)).map
+        (CategoryTheory.FilteredObject.gr (p : ℤ)).map
           ((simplicialFiltrationFunctor.{u, w} X ((p + q : ℕ) : ℤ)).map f) := by
   have := hasPageInfinityAt_simplicialFiltered.{u, w} X F ((p : ℤ), (q : ℤ))
   have := hasPageInfinityAt_simplicialFiltered.{u, w} X G ((p : ℤ), (q : ℤ))
@@ -938,24 +938,24 @@ theorem simplicialCanonicalGradedIso_naturality
     (isStableFrom_simplicialFiltered.{u, w} X G p q)
     (inducedFilteredObjectMap (simplicialFilteredMap.{u, w} X f) ((p + q : ℕ) : ℤ)) rfl
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The `gradedIso` field**: `E_∞^{p,q} ≅ gr^pH^{p+q}`. -/
 def simplicialGradedIso (F : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}) (p q : ℕ) :
-    ((cohomologySpectralSequence.{u, w} X).obj F).pageInfinity (p, q) ≅
-      (FilteredObject.gr (p : ℤ)).obj
+    (CategoryTheory.SpectralSequence.pageInfinity ((cohomologySpectralSequence.{u, w} X).obj F) (p, q)) ≅
+      (CategoryTheory.FilteredObject.gr (p : ℤ)).obj
         ((simplicialFiltrationFunctor.{u, w} X ((p + q : ℕ) : ℤ)).obj F) :=
   simplicialPageInfinityIso.{u, w} X F p q ≪≫
     simplicialPageInfinityTransportIso.{u, w} X F p q ≪≫
       simplicialCanonicalGradedIso.{u, w} X F p q
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The `gradedIso_naturality` field**: the three squares, pasted. -/
 theorem simplicialGradedIso_naturality
     {F G : Sheaf (SimplicialOpen.grothendieckTopology X) Ab.{w}} (f : F ⟶ G) (p q : ℕ) :
-    Hom.mapPageInfinity ((cohomologySpectralSequence.{u, w} X).map f) (p, q) ≫
+    CategoryTheory.SpectralSequence.Hom.mapPageInfinity ((cohomologySpectralSequence.{u, w} X).map f) (p, q) ≫
         (simplicialGradedIso.{u, w} X G p q).hom =
       (simplicialGradedIso.{u, w} X F p q).hom ≫
-        (FilteredObject.gr (p : ℤ)).map
+        (CategoryTheory.FilteredObject.gr (p : ℤ)).map
           ((simplicialFiltrationFunctor.{u, w} X ((p + q : ℕ) : ℤ)).map f) := by
   rw [simplicialGradedIso, simplicialGradedIso]
   simp only [Iso.trans_hom, Category.assoc]
@@ -963,7 +963,7 @@ theorem simplicialGradedIso_naturality
     reassoc_of% simplicialPageInfinityTransportIso_naturality.{u, w} X f p q,
     simplicialCanonicalGradedIso_naturality.{u, w} X f p q]
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The functorial filtered abutment of the spectral sequence of the simplicial space, abutting
 to the cohomology of the total complex.** -/
 def simplicialFunctorialAbutment :
@@ -971,7 +971,7 @@ def simplicialFunctorialAbutment :
       (fun n => simplicialFiltrationFunctor.{u, w} X (n : ℤ) ⋙ FilteredObject.forget) where
   filtration n := simplicialFiltrationFunctor.{u, w} X (n : ℤ)
   abutmentIso _ := Iso.refl _
-  isFinite F n := (Filtration.isFinite_iff_subobject _).2
+  isFinite F n := (CategoryTheory.Filtration.isFinite_iff_subobject _).2
     ⟨⟨op (0 : ℤ), inducedFilteredObject_subobject_zero (simplicialFiltered.{u, w} X F)
         (isIso_simplicialFiltered_ι_f.{u, w} X F) (n : ℤ)⟩,
       ⟨op ((n : ℤ) + 1), inducedFilteredObject_subobject_succ
@@ -990,7 +990,7 @@ end Abutment
 
 section AbutmentIsCohomology
 
-open CochainComplex Stacks.Cohomology.Leray
+open _root_.CochainComplex Stacks.Cohomology.Leray
 
 variable [HasSheafify (SimplicialOpen.grothendieckTopology X) Ab.{w}]
 
@@ -1064,7 +1064,7 @@ theorem cohomologyDoubleComplexHypotheses
       exact sheafWholeSpaceSectionsComplexNat_exactAt_of_injective.{u, w} X (Z.X q) p.toNat
         (by omega)
   inducesIsoKernel q :=
-    inducesIsoKernel_extendAugmentation ((sheafWholeSpaceSectionsComplexNat.{u, w} X).obj (Z.X q))
+    CategoryTheory.inducesIsoKernel_extendAugmentation ((sheafWholeSpaceSectionsComplexNat.{u, w} X).obj (Z.X q))
       ((globalSectionsAugmentation.{u, w} X).app (Z.X q))
       (globalSectionsAugmentation_comp_d.{u, w} X (Z.X q))
       (mono_globalSectionsAugmentation_app.{u, w} X (Z.X q))

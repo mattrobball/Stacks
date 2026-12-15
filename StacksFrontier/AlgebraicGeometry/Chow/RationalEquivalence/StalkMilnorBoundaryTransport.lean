@@ -64,7 +64,7 @@ a point of `W` and `w` a point of `W'`, both with one-dimensional local ring, le
 two fields identified with the function fields, compatible with `ε` on germs. Then the square
 formed by the two boundary maps, the transport along `η` in degree two and the transport along
 the induced isomorphism of residue fields in degree one, commutes. -/
-theorem stalkMilnorBoundary_ringEquiv {W' W : Scheme.{u}} [IsIntegral W'] [IsIntegral W]
+theorem stalkMilnorBoundary_ringEquiv {W' W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W'] [AlgebraicGeometry.IsIntegral W]
     [IsLocallyNoetherian W'] [IsLocallyNoetherian W] {K L : Type u} [Field K] [Field L]
     (eW : ↥W.functionField ≃+* K) (eW' : ↥W'.functionField ≃+* L) (z : W) (w : W')
     (ε : ↥(W.presheaf.stalk z) ≃+* ↥(W'.presheaf.stalk w)) (η : K ≃+* L)
@@ -95,7 +95,7 @@ theorem stalkMilnorBoundary_ringEquiv {W' W : Scheme.{u}} [IsIntegral W'] [IsInt
 /-- **The local boundary of Stacks 0GU9 transported along an equality of points.** Transport along
 an equality is the identity once the equality is substituted, and the two dimension hypotheses are
 then the same proposition. -/
-theorem stalkMilnorBoundary_point_congr {W : Scheme.{u}} [IsIntegral W] [IsLocallyNoetherian W]
+theorem stalkMilnorBoundary_point_congr {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] [IsLocallyNoetherian W]
     {K : Type u} [Field K] (e : ↥W.functionField ≃+* K) {z z' : W} (hzz : z = z')
     (hdim : ringKrullDim (W.presheaf.stalk z) = 1)
     (hdim' : ringKrullDim (W.presheaf.stalk z') = 1) (α : MilnorKTheory K 2) :

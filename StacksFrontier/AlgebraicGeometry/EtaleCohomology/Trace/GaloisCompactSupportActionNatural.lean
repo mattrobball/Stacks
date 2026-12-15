@@ -57,7 +57,7 @@ theorem galoisRestrictionDerivedMap_naturality
           ((etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map
             ψ) ≫
         galoisRestrictionDerivedMap.{u, r} Λ Y kbar σ C' := by
-  have h1 := (Functor.mapCochainComplexPlusDerivedUnit
+  have h1 := (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit
     (etaleModuleDirectImage.{u, r} Λ (galoisBaseChange Y kbar σ))).naturality
       ((etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map ψ)
   have h2 := congrArg DerivedCategory.Plus.Q.map (selfMapComplexTwist_naturality Λ
@@ -94,7 +94,7 @@ end Twist
 section CompactSupport
 
 variable (Λ : Type r) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (σ : kbar ≃ₐ[k] kbar)
 
 /-- **The action of `σ` on `RΓ_c(X_k̄, K)` is natural in `K`.** -/

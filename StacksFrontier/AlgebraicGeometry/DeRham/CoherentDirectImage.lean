@@ -105,26 +105,28 @@ and `isCoherent_relativePushforward_higher` is the one place the two spellings a
 * [Stacks Project, Tag 01T6](https://stacks.math.columbia.edu/tag/01T6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The sheaf of relative differentials of a morphism locally of finite type over a locally
 Noetherian base is coherent.** The source is locally Noetherian by [Stacks, Tag 01T6], and there
 a quasi-coherent module of finite type is coherent by (2) ⇒ (1) of [Stacks, Tag 01XZ]; finiteness
 of type is [Stacks, Tag 01V2]. -/
 @[ega "IV 16.3.9" "special case", ega "IV 17.4.1.2" "special case"]
-theorem isCoherent_relativeDifferentials [IsLocallyNoetherian S] [LocallyOfFiniteType f] :
-    (relativeDifferentials f).IsCoherent :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+theorem isCoherent_relativeDifferentials [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    (Root.SheafOfModules.IsCoherent (relativeDifferentials f)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
 
 /-- **The sheaf `Ω^n_{X/S}` of relative differential `n`-forms of a morphism locally of finite
@@ -132,19 +134,20 @@ type over a locally Noetherian base is coherent**, in every degree. It is the `n
 power of the coherent module `Ω_{X/S}`, and on a locally Noetherian scheme the exterior powers of
 a coherent module are coherent. -/
 @[ega "IV 17.4.1.2" "special case"]
-theorem isCoherent_relativeDifferentialForms [IsLocallyNoetherian S] [LocallyOfFiniteType f]
-    (n : ℕ) : (relativeDifferentialForms f (n : ℤ)).IsCoherent :=
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : (relativeDifferentials f).IsCoherent := isCoherent_relativeDifferentials f
+theorem isCoherent_relativeDifferentialForms [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (n : ℕ) : (Root.SheafOfModules.IsCoherent (relativeDifferentialForms f (n : ℤ))) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : (Root.SheafOfModules.IsCoherent (relativeDifferentials f)) := isCoherent_relativeDifferentials f
   Scheme.Modules.isCoherent_exteriorPower (relativeDifferentials f) n
 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.DeRhamCoherentDirectImage
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.DeRhamDirectImage
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /- Sheaves of modules on a ringed space form a (Grothendieck) abelian category; instance search
 does not cross the abbreviation, so the instances restated at these binders in
@@ -156,9 +159,9 @@ attribute [local instance] Stacks.DeRhamDirectImage.abelian_modules
 coherent.** By `Stacks.DeRhamDirectImage.relativePushforwardHigherIso` they are the usual higher
 direct images, whose coherence is the hypothesis. -/
 theorem isCoherent_relativePushforward_higher (M : X.Modules) (q : ℤ)
-    (h : (((Scheme.Modules.pushforward f).rightDerivedPlus q).obj M).IsCoherent) :
-    (((relativePushforward f).rightDerivedPlus q).obj
-      ((pushforward (toInverseImageBase f)).obj M)).IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) q)).obj M))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (relativePushforward f) q)).obj
+      ((pushforward (toInverseImageBase f)).obj M))) :=
   have := h
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso (R := S.ringCatSheaf)
     (relativePushforwardHigherIso f M q)
@@ -168,14 +171,14 @@ coherent.** The de Rham complex is bounded below, so a Cartan--Eilenberg resolut
 diagonally finite double complex whose columnwise cohomology is `R^b p_* Ω^a_{X/S}` and whose
 total complex computes the derived direct image; coherent sheaves of modules form a weak Serre
 subcategory, so the property passes from the columns to the total complex. -/
-theorem isCoherent_homology_derivedDeRhamDirectImage_of_forall [QuasiCompact f] [QuasiSeparated f]
+theorem isCoherent_homology_derivedDeRhamDirectImage_of_forall [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (h : ∀ (a : ℕ) (b : ℤ),
-      (((relativePushforward f).rightDerivedPlus b).obj
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (relativePushforward f) b)).obj
         ((pushforward (toInverseImageBase f)).obj
-          (Scheme.Hom.relativeDifferentialForms f (a : ℤ)))).IsCoherent)
+          (Scheme.Hom.relativeDifferentialForms f (a : ℤ))))))
     (i : ℤ) :
-    ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
-      (derivedDeRhamDirectImage f)).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
+      (derivedDeRhamDirectImage f))) := by
   let F := relativePushforward f
   let K := deRhamCochainComplex f
   obtain ⟨I, hI⟩ := CochainComplex.exists_cartanEilenbergResolution K 0
@@ -198,13 +201,13 @@ theorem isCoherent_homology_derivedDeRhamDirectImage_of_forall [QuasiCompact f] 
   -- definition, which instance search will not do, so the property is named at the spelling the
   -- columns are stated at.
   let P : ObjectProperty (_root_.SheafOfModules.{u} (ringCatSheaf S.toRingedSpace)) :=
-    fun M => M.IsCoherent
+    fun M => (Root.SheafOfModules.IsCoherent M)
   have hcol (a b : ℤ) : P ((L.X a).homology b) := by
     by_cases ha : 0 ≤ a
     · obtain ⟨e, -⟩ := hSS.1 b
       refine P.prop_of_iso (e a).symm ?_
       lift a to ℕ using ha
-      refine P.prop_of_iso ((F.rightDerivedPlus b).mapIso
+      refine P.prop_of_iso (((CategoryTheory.Functor.rightDerivedPlus F b)).mapIso
         ((show CochainComplex (Modules (inverseImageBase f)) ℕ from
             Scheme.Hom.deRhamComplex f).extendXIso
           ComplexShape.embeddingUpNat (i := a) rfl)).symm ?_
@@ -221,25 +224,25 @@ coherent**, in the membership form: the object property on `D(𝒪_S)` cutting o
 with coherent cohomology holds of it. Since the relative de Rham complex is bounded below the
 derived direct image is read in `D⁺(𝒪_S)` and compared with `D(𝒪_S)` along the inclusion, under
 which the cohomology functors agree. -/
-theorem derivedCategoryB_derivedDeRhamDirectImage_of_forall [QuasiCompact f] [QuasiSeparated f]
+theorem derivedCategoryB_derivedDeRhamDirectImage_of_forall [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (h : ∀ (a : ℕ) (b : ℤ),
-      (((relativePushforward f).rightDerivedPlus b).obj
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (relativePushforward f) b)).obj
         ((pushforward (toInverseImageBase f)).obj
-          (Scheme.Hom.relativeDifferentialForms f (a : ℤ)))).IsCoherent) :
+          (Scheme.Hom.relativeDifferentialForms f (a : ℤ)))))) :
     DerivedCategoryB.derivedCategoryB
-      (fun M => M.IsCoherent) (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f)) :=
+      (fun M => (Root.SheafOfModules.IsCoherent M)) (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f)) :=
   fun i => isCoherent_homology_derivedDeRhamDirectImage_of_forall f h i
 
 /-- If the higher direct images of each coherent `Ω^a_{X/S}` are coherent, so is every cohomology
 sheaf of `Rp_*Ω^•_{X/S}`. -/
 private theorem isCoherent_homology_derivedDeRhamDirectImage_of_forall_isCoherent
-    [IsLocallyNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [QuasiSeparated f]
-    (h : ∀ (a : ℕ) (b : ℤ), (Scheme.Hom.relativeDifferentialForms f (a : ℤ)).IsCoherent →
-      (((Scheme.Modules.pushforward f).rightDerivedPlus b).obj
-        (Scheme.Hom.relativeDifferentialForms f (a : ℤ))).IsCoherent)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (h : ∀ (a : ℕ) (b : ℤ), (Root.SheafOfModules.IsCoherent (Scheme.Hom.relativeDifferentialForms f (a : ℤ))) →
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) b)).obj
+        (Scheme.Hom.relativeDifferentialForms f (a : ℤ)))))
     (i : ℤ) :
-    ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
-      (derivedDeRhamDirectImage f)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
+      (derivedDeRhamDirectImage f))) :=
   isCoherent_homology_derivedDeRhamDirectImage_of_forall f (fun a b =>
     isCoherent_relativePushforward_higher f _ b
       (h a b (Scheme.Hom.isCoherent_relativeDifferentialForms f a))) i
@@ -253,9 +256,9 @@ the `R^b p_* Ω^a_{X/S}` is [Stacks, Tag 02O5], supplied with no hypothesis by
 The attribute sits on `derivedCategoryB_derivedDeRhamDirectImage_of_isProper`, which states the
 same content in the tag's own membership phrasing. -/
 theorem isCoherent_homology_derivedDeRhamDirectImage_of_isProper
-    [IsLocallyNoetherian S] [IsProper f] (i : ℤ) :
-    ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
-      (derivedDeRhamDirectImage f)).IsCoherent := by
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper f] (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
+      (derivedDeRhamDirectImage f))) := by
   refine isCoherent_homology_derivedDeRhamDirectImage_of_forall_isCoherent f
     (fun a b _ => ?_) i
   rcases lt_or_ge b 0 with hb | hb
@@ -275,9 +278,9 @@ proves it with no hypothesis, in the affine-base form
 `StacksFrontier/AlgebraicGeometry/ProperCoherentImage/Basic.lean` shows equivalent to it. -/
 @[stacks 0FLY]
 theorem derivedCategoryB_derivedDeRhamDirectImage_of_isProper
-    [IsLocallyNoetherian S] [IsProper f] :
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper f] :
     DerivedCategoryB.derivedCategoryB
-      (fun M => M.IsCoherent) (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f)) :=
+      (fun M => (Root.SheafOfModules.IsCoherent M)) (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f)) :=
   fun i => isCoherent_homology_derivedDeRhamDirectImage_of_isProper f i
 
 /-- **[Stacks, Tag 0FLY] for a finite morphism**, unconditionally: for a finite morphism
@@ -290,10 +293,10 @@ stronger hypothesis `IsFinite p` in place of `IsProper p`. Its label is **not** 
 is not attached to
 `Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_higherDirectImage_of_isFinite`
 for the same reason. -/
-theorem isCoherent_homology_derivedDeRhamDirectImage_of_isFinite [IsLocallyNoetherian S]
-    [IsFinite f] (i : ℤ) :
-    ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
-      (derivedDeRhamDirectImage f)).IsCoherent :=
+theorem isCoherent_homology_derivedDeRhamDirectImage_of_isFinite [AlgebraicGeometry.IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsFinite f] (i : ℤ) :
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.Plus.homologyFunctor S.Modules i).obj
+      (derivedDeRhamDirectImage f))) :=
   isCoherent_homology_derivedDeRhamDirectImage_of_forall_isCoherent f (fun a b _ =>
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isCoherent_higherDirectImage_of_isFinite
       f (Scheme.Hom.relativeDifferentialForms f (a : ℤ)) b) i
@@ -301,12 +304,13 @@ theorem isCoherent_homology_derivedDeRhamDirectImage_of_isFinite [IsLocallyNoeth
 /-- **[Stacks, Tag 0FLY] for a finite morphism, in the membership form**, unconditionally:
 `Rp_*Ω^•_{X/S}` is an object of `D_Coh(𝒪_S)`. Its label is **not** attached, for the reason
 given on `isCoherent_homology_derivedDeRhamDirectImage_of_isFinite`. -/
-theorem derivedCategoryB_derivedDeRhamDirectImage_of_isFinite [IsLocallyNoetherian S]
-    [IsFinite f] :
+theorem derivedCategoryB_derivedDeRhamDirectImage_of_isFinite [AlgebraicGeometry.IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsFinite f] :
     DerivedCategoryB.derivedCategoryB
-      (fun M => M.IsCoherent) (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f)) :=
+      (fun M => (Root.SheafOfModules.IsCoherent M)) (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f)) :=
   fun i => isCoherent_homology_derivedDeRhamDirectImage_of_isFinite f i
 
 end AlgebraicGeometry.DeRhamCoherentDirectImage
 
 end
+end Stacks

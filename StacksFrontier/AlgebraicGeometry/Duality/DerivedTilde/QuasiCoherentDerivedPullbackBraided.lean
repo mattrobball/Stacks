@@ -35,8 +35,8 @@ the symmetries.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -51,7 +51,7 @@ namespace Stacks.Duality
 induced by the Koszul symmetry of complexes. -/
 instance symmetricCategory_quasiCoherentDerivedCategory (X : Scheme.{u}) :
     SymmetricCategory (quasiCoherentDerivedCategory X) :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   letI : SymmetricCategory (DerivedCategory X.Modules) :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.sheaf
   ObjectProperty.fullSymmetricSubcategory _
@@ -60,7 +60,7 @@ instance symmetricCategory_quasiCoherentDerivedCategory (X : Scheme.{u}) :
 theorem braiding_hom_quasiCoherentDerivedCategory (X : Scheme.{u})
     (K M : quasiCoherentDerivedCategory X) :
     (β_ K M).hom.hom =
-      (@BraidedCategory.braiding _ _ (Scheme.Modules.canonicalDerivedMonoidal X)
+      (@BraidedCategory.braiding _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X)
         (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.sheaf).toBraidedCategory
         K.obj M.obj).hom :=
   rfl
@@ -72,8 +72,8 @@ extending `Stacks.Duality.monoidal_quasiCoherentDerivedPullback`: the tensorator
 [Stacks, Tag 079U] commutes with the symmetries. It is the restriction of
 `Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalBraided`. -/
 instance braided_quasiCoherentDerivedPullback : (quasiCoherentDerivedPullback' f).Braided :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
-  letI := Scheme.Modules.canonicalDerivedMonoidal Y
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
   letI : SymmetricCategory (DerivedCategory X.Modules) :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.sheaf
   letI : SymmetricCategory (DerivedCategory Y.Modules) :=
@@ -81,7 +81,7 @@ instance braided_quasiCoherentDerivedPullback : (quasiCoherentDerivedPullback' f
   letI : (derivedPullback f).Braided :=
     Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackCanonicalBraided f.toLRSHom.toShHom
   { toMonoidal := monoidal_quasiCoherentDerivedPullback f
-    braided := (ObjectProperty.liftLaxBraided
+    braided := (CategoryTheory.ObjectProperty.liftLaxBraided
       (DerivedCategoryB.derivedCategoryB (A := X.Modules)
         (SheafOfModules.isQuasicoherent X.ringCatSheaf))
       (ObjectProperty.ι _ ⋙ derivedPullback f)
@@ -101,7 +101,7 @@ theorem quasiCoherentDerivedPullback_δ_braiding (K M : quasiCoherentDerivedCate
           ((quasiCoherentDerivedPullback' f).obj M)).hom =
       (quasiCoherentDerivedPullback' f).map (β_ K M).hom ≫
         Functor.OplaxMonoidal.δ (quasiCoherentDerivedPullback' f) M K :=
-  (Functor.map_braiding_comp_δ _ K M).symm
+  (CategoryTheory.Functor.map_braiding_comp_δ _ K M).symm
 
 end Stacks.Duality
 

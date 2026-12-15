@@ -76,21 +76,23 @@ invertibility of `ℒ` enters only to have a Picard class to speak of.
 * [Stacks Project, Tag 0EPX](https://stacks.math.columbia.edu/tag/0EPX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (L : Modules.{u, u} B S hS X hX)
 
@@ -304,3 +306,4 @@ theorem picardClass_eq_zero_of_generatesOnChart_coversTop
 end AlgebraicGeometry.Space
 
 end
+end Stacks

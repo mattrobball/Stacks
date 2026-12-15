@@ -38,6 +38,7 @@ naturality of those comparisons in the additive functor.
 
 public section
 
+namespace Stacks
 open CategoryTheory
 open DGCategory
 open CochainComplex.HomComplex
@@ -45,6 +46,7 @@ open CochainComplex.HomComplex
 universe v₁ v₂ u₁ u₂
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {B : Type u₁} {B' : Type u₂}
 variable [Category.{v₁} B] [Preadditive B] [Category.{v₂} B'] [Preadditive B']
@@ -184,3 +186,4 @@ theorem additiveFunctorDG_onK :
   simp [cF, cG, DGFunctor.mapCocycle, additiveFunctorDG, Cochain.map_ofHom]
 
 end CochainComplex
+end Stacks

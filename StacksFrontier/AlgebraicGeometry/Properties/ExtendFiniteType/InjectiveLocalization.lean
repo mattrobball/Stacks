@@ -49,6 +49,7 @@ the global sections, which holds by definition.
 * [Stacks Project, Tag 0A6T](https://stacks.math.columbia.edu/tag/0A6T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -56,6 +57,7 @@ open CategoryTheory Opposite TopologicalSpace
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 variable {M N : Type u} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
@@ -120,6 +122,7 @@ public theorem surjective_of_isLocalizedModule_powers_of_injective
 end Module
 
 namespace AlgebraicGeometry.tilde
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.tilde
 
 variable {A : CommRingCat.{u}} [IsNoetherianRing A]
 
@@ -133,7 +136,7 @@ private theorem moduleInjective_of_injective (M : ModuleCat.{u} A)
 over the basic open `D(f)` comes from an element of `M`. -/
 public theorem surjective_toOpen_basicOpen_of_injective (M : ModuleCat.{u} A)
     [CategoryTheory.Injective M] (f : A) :
-    Function.Surjective (tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom := by
+    Function.Surjective (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom := by
   have := moduleInjective_of_injective M
   exact Module.surjective_of_isLocalizedModule_powers_of_injective f _
 
@@ -141,12 +144,12 @@ public theorem surjective_toOpen_basicOpen_of_injective (M : ModuleCat.{u} A)
 of `M̃` from `Spec A` to the basic open `D(f)` is surjective. -/
 public theorem surjective_res_basicOpen_of_injective (M : ModuleCat.{u} A)
     [CategoryTheory.Injective M] (f : A) :
-    Function.Surjective ((modulesSpecToSheaf.obj (tilde M)).presheaf.map
+    Function.Surjective ((AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M)).presheaf.map
       (PrimeSpectrum.basicOpen f).leTop.op).hom := by
-  have hfac : ((modulesSpecToSheaf.obj (tilde M)).presheaf.map
-        (PrimeSpectrum.basicOpen f).leTop.op).hom ∘ (tilde.toOpen M ⊤).hom =
-      (tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom := rfl
-  refine Function.Surjective.of_comp (g := (tilde.toOpen M ⊤).hom) ?_
+  have hfac : ((AlgebraicGeometry.modulesSpecToSheaf.obj (AlgebraicGeometry.tilde M)).presheaf.map
+        (PrimeSpectrum.basicOpen f).leTop.op).hom ∘ (AlgebraicGeometry.tilde.toOpen M ⊤).hom =
+      (AlgebraicGeometry.tilde.toOpen M (PrimeSpectrum.basicOpen f)).hom := rfl
+  refine Function.Surjective.of_comp (g := (AlgebraicGeometry.tilde.toOpen M ⊤).hom) ?_
   rw [hfac]
   exact surjective_toOpen_basicOpen_of_injective M f
 
@@ -155,10 +158,11 @@ the presheaf of modules over the structure sheaf underlying `M̃`, from `Spec A`
 `D(f)`, is surjective. -/
 public theorem surjective_presheaf_map_basicOpen_of_injective (M : ModuleCat.{u} A)
     [CategoryTheory.Injective M] (f : A) :
-    Function.Surjective ((tilde M).val.presheaf.map
+    Function.Surjective ((AlgebraicGeometry.tilde M).val.presheaf.map
       (PrimeSpectrum.basicOpen f).leTop.op).hom :=
   surjective_res_basicOpen_of_injective M f
 
 end AlgebraicGeometry.tilde
 
 end
+end Stacks

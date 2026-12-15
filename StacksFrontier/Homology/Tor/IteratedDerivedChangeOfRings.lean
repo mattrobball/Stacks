@@ -18,6 +18,7 @@ public import StacksFrontier.Homology.Tor.DerivedChangeOfRings
 public import StacksFrontier.Homology.Tor.DerivedTensorLargeUniverse
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -81,12 +82,13 @@ the tensor-total complex and the preservation of quasi-isomorphisms by `TleftCoc
 * [The Stacks Project, Tag 08YU](https://stacks.math.columbia.edu/tag/08YU)
 -/
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 universe uA uB uC v uR uS w
 
 namespace CochainComplex.DerivedTensor.IteratedChangeOfRings
+open scoped _root_.CochainComplex
 
 
 attribute [local instance] HasDerivedCategory.standard
@@ -595,7 +597,7 @@ private lemma existsUnique_leftDerivedNatIso
 
 section AssociatorNaturality
 
-open HomologicalComplex Category Limits
+open _root_.HomologicalComplex Category Limits
 
 variable {C₁ C₂ C₁₂ C₂₃ C₃ C₄ : Type*}
   [Category* C₁] [Category* C₂] [Category* C₃] [Category* C₄] [Category* C₁₂] [Category* C₂₃]
@@ -1385,3 +1387,4 @@ public def doubleBaseChangeIso
 end CochainComplex.DerivedTensor.IteratedChangeOfRings
 
 end
+end Stacks

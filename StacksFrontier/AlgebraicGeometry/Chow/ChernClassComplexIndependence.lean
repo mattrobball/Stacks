@@ -200,7 +200,7 @@ hypothesis that the two complexes have a comparison **on `X`**, which for the co
 0ESZ is about is generally not satisfiable; see the implementation notes of this file. -/
 def HasPowerSumComparisonOnModifications (W : PowerSumClassRule C G sX)
     (P Q : CochainComplex X.Modules ℤ) (a : ℤ) (k : ℕ) : Prop :=
-  ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] [IsIntegral T],
+  ∀ {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t] [AlgebraicGeometry.IsIntegral T],
     ∃ (T' : Scheme.{u}) (h : T' ⟶ T) (hproper : IsProper h),
       letI := hproper
       AlgebraicGeometry.IsBirational h ∧

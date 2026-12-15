@@ -73,19 +73,21 @@ its instance at `L = det(NL_{Y/X})`, `L' = det(NL_{Y'/X'})` and the identificati
 
 @[expose] public section
 
-open CategoryTheory Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.Tag01VSPullbackTensor
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' S : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' S : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 /-- For a commutative square inducing an open immersion of `Y'` into `X' ×_X Y`, the base change
 map `b^*Ω_{Y/X} ⟶ Ω_{Y'/X'}` is an isomorphism. -/
 theorem isIso_relativeDifferentialsMap_of_isOpenImmersion_lift (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] :
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] :
     IsIso (relativeDifferentialsMap b f f' a w) := by
   have hP : IsPullback (pullback.fst f a) (pullback.snd f a) f a := IsPullback.of_hasPullback f a
   have : IsIso (relativeDifferentialsMap (pullback.fst f a) f (pullback.snd f a) a hP.w) :=
@@ -105,7 +107,7 @@ theorem isIso_relativeDifferentialsMap_of_isOpenImmersion_lift (w : b ≫ f = f'
 commutative square inducing an open immersion of `Y'` into `X' ×_X Y` and compatible morphisms
 to a base `S`, in the form: two morphisms out of `Ω_{Y'/S}` agreeing on both images are equal. -/
 theorem relativeDifferentials_hom_ext_of_isOpenImmersion_lift (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] {pX' : X' ⟶ S} {pY : Y ⟶ S} {pY' : Y' ⟶ S}
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] {pX' : X' ⟶ S} {pY : Y ⟶ S} {pY' : Y' ⟶ S}
     (hf' : f' ≫ pX' = pY' ≫ 𝟙 S) (hb : b ≫ pY = pY' ≫ 𝟙 S) {T : Y'.Modules}
     {k₁ k₂ : relativeDifferentials pY' ⟶ T}
     (h₁ : relativeDifferentialsMap f' pX' pY' (𝟙 S) hf' ≫ k₁ =
@@ -126,12 +128,12 @@ theorem relativeDifferentials_hom_ext_of_isOpenImmersion_lift (w : b ≫ f = f' 
   set kb := hex.desc k hα
   suffices hkb : kb = 0 by
     rw [← hk]
-    exact (congrArg (fun φ => f'.toRelativeDifferentials pX' ≫ φ) hkb).trans comp_zero
+    exact (congrArg (fun φ => (toRelativeDifferentials f' pX') ≫ φ) hkb).trans comp_zero
   have := isIso_relativeDifferentialsMap_of_isOpenImmersion_lift w
   rw [← cancel_epi (relativeDifferentialsMap b f f' a w), comp_zero]
-  refine ((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _).injective ?_
+  refine ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _).injective ?_
   refine relativeDifferentials_hom_ext fun U s => ?_
-  have e₁ : ((((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _)
+  have e₁ : ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _)
       (relativeDifferentialsMap b f f' a w ≫ kb)).val.app (op U)).hom
         ((universalRelativeDerivation f).d s) =
       (kb.val.app (op (b ⁻¹ᵁ U))).hom
@@ -147,7 +149,7 @@ theorem relativeDifferentials_hom_ext_of_isOpenImmersion_lift (w : b ≫ f = f' 
     rfl
   have e₃ : (k.val.app (op (b ⁻¹ᵁ U))).hom
         ((universalRelativeDerivation (f' ≫ pX')).d ((b.app U).hom s)) =
-      ((((Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _)
+      ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).homEquiv _ _)
       (relativeDifferentialsMap b pY (f' ≫ pX') (𝟙 S) hb ≫ k)).val.app (op U)).hom
         ((universalRelativeDerivation pY).d s) := by
     rw [Adjunction.homEquiv_naturality_right]
@@ -159,52 +161,54 @@ theorem relativeDifferentials_hom_ext_of_isOpenImmersion_lift (w : b ≫ f = f' 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The sheaf `Ω_{Y/ℤ}` of absolute differentials of a scheme. -/
-noncomputable abbrev absoluteDifferentials (Y : Scheme.{u}) : Y.Modules :=
-  Hom.relativeDifferentials Y.toSpecZ
+noncomputable abbrev absoluteDifferentials (Y : AlgebraicGeometry.Scheme.{u}) : Y.Modules :=
+  Hom.relativeDifferentials (toSpecZ Y)
 
 /-- The degree-one generator `Ω_{Y/ℤ} ⟶ Ω^1_{Y/ℤ}` of the algebra of absolute differential
 forms. -/
-noncomputable abbrev absoluteFormsGenerator (Y : Scheme.{u}) :
-    Y.absoluteDifferentials ⟶ absoluteDifferentialForms Y 1 :=
+noncomputable abbrev absoluteFormsGenerator (Y : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.Scheme.absoluteDifferentials Y) ⟶ absoluteDifferentialForms Y 1 :=
   Scheme.Modules.exteriorGenerator _
 
 /-- The canonical map `g^*Ω_{X/ℤ} ⟶ Ω_{Y/ℤ}` of a morphism of schemes `g : Y ⟶ X`. -/
-noncomputable abbrev Hom.absoluteDifferentialsMap {X Y : Scheme.{u}} (g : Y ⟶ X) :
-    (Scheme.Modules.pullback g).obj X.absoluteDifferentials ⟶ Y.absoluteDifferentials :=
-  relativeDifferentialsMap g X.toSpecZ Y.toSpecZ (𝟙 _) (comp_toSpecZ g)
+noncomputable abbrev Hom.absoluteDifferentialsMap {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) :
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.absoluteDifferentials X) ⟶ (AlgebraicGeometry.Scheme.absoluteDifferentials Y) :=
+  relativeDifferentialsMap g (toSpecZ X) (toSpecZ Y) (𝟙 _) (comp_toSpecZ g)
 
 namespace Hom
+open scoped _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Pulling back the image of a local absolute differential `t` under the degree-one generator
 gives the image under the generator of the pullback of `t`. -/
 theorem absoluteFormsPullback_generator (g : Y ⟶ X) (U : X.Opens)
-    (t : X.absoluteDifferentials.val.obj (op U)) :
-    g.absoluteFormsPullback 1 U (X.absoluteFormsGenerator.val.app (op U) t) =
-      Y.absoluteFormsGenerator.val.app (op (g ⁻¹ᵁ U))
-        (g.absoluteDifferentialsMap.val.app (op (g ⁻¹ᵁ U))
-          (((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app _).val.app (op U) t)) :=
+    (t : (AlgebraicGeometry.Scheme.absoluteDifferentials X).val.obj (op U)) :
+    (absoluteFormsPullback g 1 U ((AlgebraicGeometry.Scheme.absoluteFormsGenerator X).val.app (op U) t)) =
+      (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op (g ⁻¹ᵁ U))
+        ((absoluteDifferentialsMap g).val.app (op (g ⁻¹ᵁ U))
+          (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).unit.app _).val.app (op U) t)) :=
   Eq.trans
     (congrArg
-      (((relativeDifferentialFormsComparison g X.toSpecZ Y.toSpecZ (𝟙 _)
+      (((relativeDifferentialFormsComparison g (toSpecZ X) (toSpecZ Y) (𝟙 _)
         (comp_toSpecZ g)).app 1).val.app (op (g ⁻¹ᵁ U)))
-      ((relativeDifferentialFormsPullbackIso g X.toSpecZ).map_generator (op U) t))
-    (_root_.SheafOfModules.hom_congr_app_apply
-      (relativeDifferentialFormsComparison_generator g X.toSpecZ Y.toSpecZ (𝟙 _)
+      ((relativeDifferentialFormsPullbackIso g (toSpecZ X)).map_generator (op U) t))
+    (SheafOfModules.hom_congr_app_apply
+      (relativeDifferentialFormsComparison_generator g (toSpecZ X) (toSpecZ Y) (𝟙 _)
         (comp_toSpecZ g)) (op (g ⁻¹ᵁ U))
-      (modulesPullbackUnit g (relativeDifferentials X.toSpecZ) U t))
+      (modulesPullbackUnit g (relativeDifferentials (toSpecZ X)) U t))
 
 /-- **The canonical map on absolute forms in degree one is the canonical map on absolute
 differentials**, read through the two degree-one generators. -/
 theorem pullback_map_absoluteFormsGenerator_comp (g : Y ⟶ X) :
-    (Scheme.Modules.pullback g).map X.absoluteFormsGenerator ≫ g.absoluteFormsMap 1 =
-      g.absoluteDifferentialsMap ≫ Y.absoluteFormsGenerator := by
+    (AlgebraicGeometry.Scheme.Modules.pullback g).map (AlgebraicGeometry.Scheme.absoluteFormsGenerator X) ≫ (absoluteFormsMap g 1) =
+      (absoluteDifferentialsMap g) ≫ (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y) := by
   refine Stacks.PullbackTensorCoherence.pullback_hom_ext g.toLRSHom.toShHom fun U x => ?_
-  refine (congrArg ((g.absoluteFormsMap 1).val.app (op (g ⁻¹ᵁ U.unop)))
-    (Scheme.Modules.unit_app_val_app_naturality g X.absoluteFormsGenerator U.unop x)).trans ?_
+  refine (congrArg (((absoluteFormsMap g 1)).val.app (op (g ⁻¹ᵁ U.unop)))
+    (Scheme.Modules.unit_app_val_app_naturality g (AlgebraicGeometry.Scheme.absoluteFormsGenerator X) U.unop x)).trans ?_
   exact absoluteFormsPullback_generator g U.unop x
 
 end Hom
@@ -212,29 +216,30 @@ end Hom
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 variable (f' b) in
 /-- The local sections of `Ω_{Y'/ℤ}` over `W` which come from `f'^*Ω_{X'/ℤ}` or are images of
 pullbacks along `b` of local sections of `Ω_{Y/ℤ}`. -/
 def baseChangeDifferentialsGenerators (W : Y'.Opens) :
-    Set (Y'.absoluteDifferentials.val.obj (op W)) :=
-  {m | (∃ s, f'.absoluteDifferentialsMap.val.app (op W) s = m) ∨
-    ∃ (W₀ : Y.Opens) (h : W ≤ b ⁻¹ᵁ W₀) (t : Y.absoluteDifferentials.val.obj (op W₀)),
-      b.absoluteDifferentialsMap.val.app (op W)
+    Set ((AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op W)) :=
+  {m | (∃ s, (absoluteDifferentialsMap f').val.app (op W) s = m) ∨
+    ∃ (W₀ : Y.Opens) (h : W ≤ b ⁻¹ᵁ W₀) (t : (AlgebraicGeometry.Scheme.absoluteDifferentials Y).val.obj (op W₀)),
+      (absoluteDifferentialsMap b).val.app (op W)
         (Scheme.Modules.pullbackSection b _ W₀ W h t) = m}
 
 /-- The generators are stable under restriction. -/
 theorem map_mem_baseChangeDifferentialsGenerators {W V : Y'.Opens} (hVW : V ≤ W)
-    {m : Y'.absoluteDifferentials.val.obj (op W)}
+    {m : (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op W)}
     (hm : m ∈ baseChangeDifferentialsGenerators f' b W) :
-    Y'.absoluteDifferentials.val.map (homOfLE hVW).op m ∈
+    (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.map (homOfLE hVW).op m ∈
       baseChangeDifferentialsGenerators f' b V := by
   rcases hm with ⟨s, rfl⟩ | ⟨W₀, h, t, rfl⟩
   · exact Or.inl ⟨_, PresheafOfModules.naturality_apply _ _ s⟩
   · refine Or.inr ⟨W₀, hVW.trans h, t, ?_⟩
-    refine (congrArg (b.absoluteDifferentialsMap.val.app (op V))
+    refine (congrArg ((absoluteDifferentialsMap b).val.app (op V))
       (Stacks.Conormal.pullbackSection_restrict_target b _ W₀ W V h hVW t).symm).trans ?_
     exact PresheafOfModules.naturality_apply _ _ _
 
@@ -242,17 +247,17 @@ theorem map_mem_baseChangeDifferentialsGenerators {W V : Y'.Opens} (hVW : V ≤ 
 `Y'` into `X' ×_X Y`, every local section of `Ω_{Y'/ℤ}` is, near every point, a linear combination
 of sections coming from `f'^*Ω_{X'/ℤ}` and images of pullbacks of local sections of `Ω_{Y/ℤ}`. -/
 theorem exists_mem_span_baseChangeDifferentialsGenerators (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] (W : Y'.Opens)
-    (m : Y'.absoluteDifferentials.val.obj (op W)) (y : Y') (hy : y ∈ W) :
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (W : Y'.Opens)
+    (m : (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op W)) (y : Y') (hy : y ∈ W) :
     ∃ (V : Y'.Opens) (hVW : V ≤ W), y ∈ V ∧
-      Y'.absoluteDifferentials.val.map (homOfLE hVW).op m ∈
+      (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.map (homOfLE hVW).op m ∈
         Submodule.span (Y'.ringCatSheaf.obj.obj (op V))
           (baseChangeDifferentialsGenerators f' b V) := by
-  let T : ∀ V : Y'.Opensᵒᵖ, Set (Y'.absoluteDifferentials.val.obj V) :=
+  let T : ∀ V : Y'.Opensᵒᵖ, Set ((AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj V) :=
     fun V => baseChangeDifferentialsGenerators f' b V.unop
-  have : Epi (Stacks.SheafOfModules.localSpan Y'.absoluteDifferentials T).ι := by
+  have : Epi (Stacks.SheafOfModules.localSpan (AlgebraicGeometry.Scheme.absoluteDifferentials Y') T).ι := by
     refine Preadditive.epi_of_cancel_zero _ fun {Z} g hg => ?_
-    have hT : ∀ (V : Y'.Opensᵒᵖ) (m : Y'.absoluteDifferentials.val.obj V), m ∈ T V →
+    have hT : ∀ (V : Y'.Opensᵒᵖ) (m : (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj V), m ∈ T V →
         g.val.app V m = 0 := fun V m hm =>
       Stacks.SheafOfModules.apply_eq_zero_of_mem_localSpan g hg
         (Stacks.SheafOfModules.mem_localSpan hm)
@@ -267,7 +272,7 @@ theorem exists_mem_span_baseChangeDifferentialsGenerators (w : b ≫ f = f' ≫ 
   obtain ⟨V, i, hi, hyV⟩ := (Stacks.SheafOfModules.mem_localSpan_iff m).1
     (Stacks.SheafOfModules.mem_localSpan_of_epi_ι (T := T) m) y hy
   refine ⟨V, leOfHom i, hyV, ?_⟩
-  have key : (Stacks.SheafOfModules.spanSubmodule Y'.absoluteDifferentials T).obj (op V) ≤
+  have key : (Stacks.SheafOfModules.spanSubmodule (AlgebraicGeometry.Scheme.absoluteDifferentials Y') T).obj (op V) ≤
       Submodule.span (Y'.ringCatSheaf.obj.obj (op V))
         (baseChangeDifferentialsGenerators f' b V) := by
     refine Submodule.span_le.mpr ?_
@@ -280,33 +285,34 @@ end AlgebraicGeometry.Scheme.Hom
 /-! ### Words in pulled-back forms -/
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Images of local absolute differentials under the degree-one generator anticommute. -/
 theorem absoluteFormsGenerator_mul_comm (W : Y.Opens)
-    (m m' : Y.absoluteDifferentials.val.obj (op W)) :
+    (m m' : (AlgebraicGeometry.Scheme.absoluteDifferentials Y).val.obj (op W)) :
     ((absoluteDifferentialFormsAlgebra Y).mul 1 1).app (op W)
-        (Y.absoluteFormsGenerator.val.app (op W) m) (Y.absoluteFormsGenerator.val.app (op W) m') =
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m) ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m') =
       -((absoluteDifferentialFormsAlgebra Y).mul 1 1).app (op W)
-        (Y.absoluteFormsGenerator.val.app (op W) m')
-        (Y.absoluteFormsGenerator.val.app (op W) m) := by
-  have hsq := (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra Y.absoluteDifferentials).1
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m')
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m) := by
+  have hsq := (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (AlgebraicGeometry.Scheme.absoluteDifferentials Y)).1
   set μ := ((absoluteDifferentialFormsAlgebra Y).mul 1 1).app (op W)
   have hadd : ∀ x y z, μ (x + y) z = μ x z + μ y z := fun x y z => by rw [map_add]; rfl
   have h0 := hsq (op W) (m + m')
-  have h1 : μ (Y.absoluteFormsGenerator.val.app (op W) m)
-      (Y.absoluteFormsGenerator.val.app (op W) m) = 0 := hsq (op W) m
-  have h2 : μ (Y.absoluteFormsGenerator.val.app (op W) m')
-      (Y.absoluteFormsGenerator.val.app (op W) m') = 0 := hsq (op W) m'
-  change μ (Y.absoluteFormsGenerator.val.app (op W) (m + m'))
-    (Y.absoluteFormsGenerator.val.app (op W) (m + m')) = 0 at h0
+  have h1 : μ ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m)
+      ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m) = 0 := hsq (op W) m
+  have h2 : μ ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m')
+      ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) m') = 0 := hsq (op W) m'
+  change μ ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) (m + m'))
+    ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W) (m + m')) = 0 at h0
   rw [map_add, hadd, map_add, map_add, h1, h2, zero_add, add_zero] at h0
   exact eq_neg_of_add_eq_zero_left h0
 
 /-- Negation respects a heterogeneous equality of sections of two pieces of equal degree of a
 sheaf of graded algebras. -/
-theorem _root_.SheafOfModules.GradedAlgebra.heq_neg {C : Type*} [Category C]
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.heq_neg {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
     (A : SheafOfModules.GradedAlgebra.{u, u} R) (V : Cᵒᵖ) {i j : ℤ} (h : i = j)
     {x : (A.piece i).val.obj V} {y : (A.piece j).val.obj V} (hxy : HEq x y) :
@@ -318,8 +324,9 @@ theorem _root_.SheafOfModules.GradedAlgebra.heq_neg {C : Type*} [Category C]
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 variable (f' b) in
 /-- **Words in pulled-back forms** over an open `W` of `Y'`: the restrictions to `W` of the
@@ -330,12 +337,12 @@ inductive IsBaseChangeWord (W : Y'.Opens) :
   | pullback (d : ℤ) (hd : 0 ≤ d) (W₀ : Y.Opens) (h : W ≤ b ⁻¹ᵁ W₀)
       (θ : (absoluteDifferentialForms Y d).val.obj (op W₀)) :
       IsBaseChangeWord W d
-        ((absoluteDifferentialForms Y' d).val.map (homOfLE h).op (b.absoluteFormsPullback d W₀ θ))
-  | cons (d : ℤ) (s : ((Scheme.Modules.pullback f').obj X'.absoluteDifferentials).val.obj (op W))
+        ((absoluteDifferentialForms Y' d).val.map (homOfLE h).op ((absoluteFormsPullback b d W₀ θ)))
+  | cons (d : ℤ) (s : ((AlgebraicGeometry.Scheme.Modules.pullback f').obj (AlgebraicGeometry.Scheme.absoluteDifferentials X')).val.obj (op W))
       (w : (absoluteDifferentialForms Y' d).val.obj (op W)) (hw : IsBaseChangeWord W d w) :
       IsBaseChangeWord W (1 + d)
         (((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-          (Y'.absoluteFormsGenerator.val.app (op W) (f'.absoluteDifferentialsMap.val.app (op W) s))
+          ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) ((absoluteDifferentialsMap f').val.app (op W) s))
           w)
 
 namespace IsBaseChangeWord
@@ -355,27 +362,27 @@ theorem restrict {W V : Y'.Opens} (hVW : V ≤ W) {d : ℤ}
   | pullback d hd W₀ h θ =>
     have e : (absoluteDifferentialForms Y' d).val.map (homOfLE hVW).op
         ((absoluteDifferentialForms Y' d).val.map (homOfLE h).op
-          (b.absoluteFormsPullback d W₀ θ)) =
+          ((absoluteFormsPullback b d W₀ θ))) =
         (absoluteDifferentialForms Y' d).val.map (homOfLE (hVW.trans h)).op
-          (b.absoluteFormsPullback d W₀ θ) :=
+          ((absoluteFormsPullback b d W₀ θ)) :=
       (PresheafOfModules.map_comp_apply _ _ _ _).symm
     rw [e]
     exact pullback d hd W₀ (hVW.trans h) θ
   | cons d s w hw ih =>
     have e : (absoluteDifferentialForms Y' (1 + d)).val.map (homOfLE hVW).op
         (((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-          (Y'.absoluteFormsGenerator.val.app (op W) (f'.absoluteDifferentialsMap.val.app (op W) s))
+          ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) ((absoluteDifferentialsMap f').val.app (op W) s))
           w) =
         ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op V)
-          (Y'.absoluteFormsGenerator.val.app (op V) (f'.absoluteDifferentialsMap.val.app (op V)
-            (((Scheme.Modules.pullback f').obj X'.absoluteDifferentials).val.map (homOfLE hVW).op
+          ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op V) ((absoluteDifferentialsMap f').val.app (op V)
+            (((AlgebraicGeometry.Scheme.Modules.pullback f').obj (AlgebraicGeometry.Scheme.absoluteDifferentials X')).val.map (homOfLE hVW).op
               s)))
           ((absoluteDifferentialForms Y' d).val.map (homOfLE hVW).op w) := by
       refine ((absoluteDifferentialFormsAlgebra Y').mul 1 d).naturality _ _ _ |>.trans ?_
       refine congrArg (fun z => ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op V) z _) ?_
-      refine (PresheafOfModules.naturality_apply Y'.absoluteFormsGenerator.val (homOfLE hVW).op
+      refine (PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val (homOfLE hVW).op
         _).symm.trans ?_
-      exact congrArg _ (PresheafOfModules.naturality_apply f'.absoluteDifferentialsMap.val
+      exact congrArg _ (PresheafOfModules.naturality_apply (absoluteDifferentialsMap f').val
         (homOfLE hVW).op s).symm
     rw [e]
     exact cons d _ _ ih
@@ -387,8 +394,9 @@ end AlgebraicGeometry.Scheme.Hom
 /-! ### Spans of words -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 variable (f' b) in
 /-- The `Γ(Y', W)`-span of the words of degree `d` over `W`. -/
@@ -428,15 +436,15 @@ theorem degCast_mem_baseChangeWordSpan {W : Y'.Opens} {d d' : ℤ} (h : d = d')
 /-- Wedging on the left with the image of a section of `f'^*Ω_{X'/ℤ}` preserves the span of
 words. -/
 theorem mul_mem_baseChangeWordSpan_of_left {W : Y'.Opens} {d : ℤ}
-    (s : ((Scheme.Modules.pullback f').obj X'.absoluteDifferentials).val.obj (op W))
+    (s : ((AlgebraicGeometry.Scheme.Modules.pullback f').obj (AlgebraicGeometry.Scheme.absoluteDifferentials X')).val.obj (op W))
     {z : (absoluteDifferentialForms Y' d).val.obj (op W)} (hz : z ∈ baseChangeWordSpan f' b W d) :
     ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-        (Y'.absoluteFormsGenerator.val.app (op W) (f'.absoluteDifferentialsMap.val.app (op W) s))
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) ((absoluteDifferentialsMap f').val.app (op W) s))
         z ∈ baseChangeWordSpan f' b W (1 + d) := by
   let φ : (absoluteDifferentialForms Y' d).val.obj (op W) →ₗ[Y'.ringCatSheaf.obj.obj (op W)]
       (absoluteDifferentialForms Y' (1 + d)).val.obj (op W) :=
     { toFun := ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-        (Y'.absoluteFormsGenerator.val.app (op W) (f'.absoluteDifferentialsMap.val.app (op W) s))
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) ((absoluteDifferentialsMap f').val.app (op W) s))
       map_add' := map_add _
       map_smul' := fun r x =>
         ((absoluteDifferentialFormsAlgebra Y').mul 1 d).map_smul_right (op W) r _ x }
@@ -449,11 +457,11 @@ target. -/
 theorem map_absoluteFormsPullback_eq (g : Y' ⟶ Y) (d : ℤ) {W : Y'.Opens} {W₀ W₂ : Y.Opens}
     (h : W ≤ g ⁻¹ᵁ W₀) (h₂ : W ≤ g ⁻¹ᵁ W₂) (hle : W₂ ≤ W₀)
     (θ : (absoluteDifferentialForms Y d).val.obj (op W₀)) :
-    (absoluteDifferentialForms Y' d).val.map (homOfLE h).op (g.absoluteFormsPullback d W₀ θ) =
+    (absoluteDifferentialForms Y' d).val.map (homOfLE h).op ((absoluteFormsPullback g d W₀ θ)) =
       (absoluteDifferentialForms Y' d).val.map (homOfLE h₂).op
-        (g.absoluteFormsPullback d W₂
-          ((absoluteDifferentialForms Y d).val.map (homOfLE hle).op θ)) := by
-  have e := relativeDifferentialFormsPullback_map g Y.toSpecZ Y'.toSpecZ (𝟙 _) (comp_toSpecZ g) d
+        ((absoluteFormsPullback g d W₂
+          ((absoluteDifferentialForms Y d).val.map (homOfLE hle).op θ))) := by
+  have e := relativeDifferentialFormsPullback_map g (toSpecZ Y) (toSpecZ Y') (𝟙 _) (comp_toSpecZ g) d
     hle θ
   refine Eq.trans ?_ (congrArg ((absoluteDifferentialForms Y' d).val.map (homOfLE h₂).op) e).symm
   exact PresheafOfModules.map_comp_apply _ _ _ _
@@ -461,23 +469,23 @@ theorem map_absoluteFormsPullback_eq (g : Y' ⟶ Y) (d : ℤ) {W : Y'.Opens} {W�
 /-- The image under the generator of a pulled-back differential is the restriction of a pulled-back
 form of degree one. -/
 theorem absoluteFormsGenerator_absoluteDifferentialsMap_pullbackSection (g : Y' ⟶ Y)
-    {W : Y'.Opens} {W₀ : Y.Opens} (h : W ≤ g ⁻¹ᵁ W₀) (t : Y.absoluteDifferentials.val.obj (op W₀)) :
-    Y'.absoluteFormsGenerator.val.app (op W)
-        (g.absoluteDifferentialsMap.val.app (op W) (Scheme.Modules.pullbackSection g _ W₀ W h t)) =
+    {W : Y'.Opens} {W₀ : Y.Opens} (h : W ≤ g ⁻¹ᵁ W₀) (t : (AlgebraicGeometry.Scheme.absoluteDifferentials Y).val.obj (op W₀)) :
+    (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W)
+        ((absoluteDifferentialsMap g).val.app (op W) (Scheme.Modules.pullbackSection g _ W₀ W h t)) =
       (absoluteDifferentialForms Y' 1).val.map (homOfLE h).op
-        (g.absoluteFormsPullback 1 W₀ (Y.absoluteFormsGenerator.val.app (op W₀) t)) := by
+        ((absoluteFormsPullback g 1 W₀ ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y).val.app (op W₀) t))) := by
   rw [absoluteFormsPullback_generator]
-  refine Eq.trans ?_ (PresheafOfModules.naturality_apply Y'.absoluteFormsGenerator.val _ _)
-  exact congrArg _ (PresheafOfModules.naturality_apply g.absoluteDifferentialsMap.val _ _)
+  refine Eq.trans ?_ (PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val _ _)
+  exact congrArg _ (PresheafOfModules.naturality_apply (absoluteDifferentialsMap g).val _ _)
 
 /-- **Wedging a word on the left with the image of a pullback of a local differential on `Y`
 lands in the span of words.** -/
 theorem mul_mem_baseChangeWordSpan_of_isBaseChangeWord {W : Y'.Opens} {d : ℤ}
     {w : (absoluteDifferentialForms Y' d).val.obj (op W)} (hw : IsBaseChangeWord f' b W d w)
-    {W₁ : Y.Opens} (h₁ : W ≤ b ⁻¹ᵁ W₁) (t : Y.absoluteDifferentials.val.obj (op W₁)) :
+    {W₁ : Y.Opens} (h₁ : W ≤ b ⁻¹ᵁ W₁) (t : (AlgebraicGeometry.Scheme.absoluteDifferentials Y).val.obj (op W₁)) :
     ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-        (Y'.absoluteFormsGenerator.val.app (op W)
-          (b.absoluteDifferentialsMap.val.app (op W)
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W)
+          ((absoluteDifferentialsMap b).val.app (op W)
             (Scheme.Modules.pullbackSection b _ W₁ W h₁ t)))
         w ∈ baseChangeWordSpan f' b W (1 + d) := by
   induction hw with
@@ -489,13 +497,13 @@ theorem mul_mem_baseChangeWordSpan_of_isBaseChangeWord {W : Y'.Opens} {d : ℤ}
     have e := (congrArg₂ (fun u v => ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W) u v)
       e₁ e₂).trans ((((absoluteDifferentialFormsAlgebra Y').mul 1 d).naturality _ _ _).symm.trans
         (congrArg ((absoluteDifferentialForms Y' (1 + d)).val.map (homOfLE h₂).op)
-          (relativeDifferentialFormsPullback_mul b Y.toSpecZ Y'.toSpecZ (𝟙 _) (comp_toSpecZ b)
+          (relativeDifferentialFormsPullback_mul b (toSpecZ Y) (toSpecZ Y') (𝟙 _) (comp_toSpecZ b)
             1 d (W₀ ⊓ W₁) _ _).symm))
     exact e.symm ▸ Submodule.subset_span (IsBaseChangeWord.pullback (1 + d) (by omega) _ h₂ _)
   | cons d s w hw ih =>
-    set y := Y'.absoluteFormsGenerator.val.app (op W)
-      (b.absoluteDifferentialsMap.val.app (op W) (Scheme.Modules.pullbackSection b _ W₁ W h₁ t))
-    set x := Y'.absoluteFormsGenerator.val.app (op W) (f'.absoluteDifferentialsMap.val.app (op W) s)
+    set y := (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W)
+      ((absoluteDifferentialsMap b).val.app (op W) (Scheme.Modules.pullbackSection b _ W₁ W h₁ t))
+    set x := (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) ((absoluteDifferentialsMap f').val.app (op W) s)
     have hassoc₁ := (absoluteDifferentialFormsAlgebra Y').mul_assoc 1 1 d (op W) y x w
     have hassoc₂ := (absoluteDifferentialFormsAlgebra Y').mul_assoc 1 1 d (op W) x y w
     have hcomm : ((absoluteDifferentialFormsAlgebra Y').mul 1 1).app (op W) y x =
@@ -518,8 +526,9 @@ theorem mul_mem_baseChangeWordSpan_of_isBaseChangeWord {W : Y'.Opens} {d : ℤ}
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 /-- Wedging on the left with the image under the generator of a fixed section of `Ω^1_{Y'/ℤ}`, as a
 linear map. -/
@@ -536,10 +545,10 @@ noncomputable def wedgeLeftLinear (W : Y'.Opens) (d : ℤ)
 linear map out of `Ω_{Y'/ℤ}`. -/
 noncomputable def wedgeRightLinear (W : Y'.Opens) (d : ℤ)
     (z : (absoluteDifferentialForms Y' d).val.obj (op W)) :
-    Y'.absoluteDifferentials.val.obj (op W) →ₗ[Y'.ringCatSheaf.obj.obj (op W)]
+    (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op W) →ₗ[Y'.ringCatSheaf.obj.obj (op W)]
       (absoluteDifferentialForms Y' (1 + d)).val.obj (op W) where
   toFun m := ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-    (Y'.absoluteFormsGenerator.val.app (op W) m) z
+    ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) m) z
   map_add' m m' := by
     rw [map_add, map_add]
     rfl
@@ -551,15 +560,15 @@ noncomputable def wedgeRightLinear (W : Y'.Opens) (d : ℤ)
 differential on `Y` lands in the span of words. -/
 theorem mul_mem_baseChangeWordSpan_of_pullbackSection {W : Y'.Opens} {d : ℤ}
     {z : (absoluteDifferentialForms Y' d).val.obj (op W)} (hz : z ∈ baseChangeWordSpan f' b W d)
-    {W₁ : Y.Opens} (h₁ : W ≤ b ⁻¹ᵁ W₁) (t : Y.absoluteDifferentials.val.obj (op W₁)) :
+    {W₁ : Y.Opens} (h₁ : W ≤ b ⁻¹ᵁ W₁) (t : (AlgebraicGeometry.Scheme.absoluteDifferentials Y).val.obj (op W₁)) :
     ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-        (Y'.absoluteFormsGenerator.val.app (op W)
-          (b.absoluteDifferentialsMap.val.app (op W)
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W)
+          ((absoluteDifferentialsMap b).val.app (op W)
             (Scheme.Modules.pullbackSection b _ W₁ W h₁ t)))
         z ∈ baseChangeWordSpan f' b W (1 + d) := by
   have key : baseChangeWordSpan f' b W d ≤ (baseChangeWordSpan f' b W (1 + d)).comap
-      (wedgeLeftLinear W d (Y'.absoluteFormsGenerator.val.app (op W)
-        (b.absoluteDifferentialsMap.val.app (op W)
+      (wedgeLeftLinear W d ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W)
+        ((absoluteDifferentialsMap b).val.app (op W)
           (Scheme.Modules.pullbackSection b _ W₁ W h₁ t)))) :=
     Submodule.span_le.mpr fun x hx => mul_mem_baseChangeWordSpan_of_isBaseChangeWord hx h₁ t
   exact key hz
@@ -567,12 +576,12 @@ theorem mul_mem_baseChangeWordSpan_of_pullbackSection {W : Y'.Opens} {d : ℤ}
 /-- **The span of words is stable under wedging on the left with the image of a section of
 `Ω_{Y'/ℤ}` lying in the span of the generators.** -/
 theorem mul_mem_baseChangeWordSpan {W : Y'.Opens} {d : ℤ}
-    {m : Y'.absoluteDifferentials.val.obj (op W)}
+    {m : (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op W)}
     (hm : m ∈ Submodule.span (Y'.ringCatSheaf.obj.obj (op W))
       (baseChangeDifferentialsGenerators f' b W))
     {z : (absoluteDifferentialForms Y' d).val.obj (op W)} (hz : z ∈ baseChangeWordSpan f' b W d) :
     ((absoluteDifferentialFormsAlgebra Y').mul 1 d).app (op W)
-        (Y'.absoluteFormsGenerator.val.app (op W) m) z ∈ baseChangeWordSpan f' b W (1 + d) := by
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) m) z ∈ baseChangeWordSpan f' b W (1 + d) := by
   have key : Submodule.span (Y'.ringCatSheaf.obj.obj (op W))
       (baseChangeDifferentialsGenerators f' b W) ≤
         (baseChangeWordSpan f' b W (1 + d)).comap (wedgeRightLinear W d z) := by
@@ -587,15 +596,16 @@ end AlgebraicGeometry.Scheme.Hom
 /-! ### Local generation of `Ω^n_{Y'/ℤ}` by words -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 /-- The span of the generators of `Ω_{Y'/ℤ}` is stable under restriction. -/
 theorem map_mem_span_baseChangeDifferentialsGenerators {W V : Y'.Opens} (hVW : V ≤ W)
-    {m : Y'.absoluteDifferentials.val.obj (op W)}
+    {m : (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op W)}
     (hm : m ∈ Submodule.span (Y'.ringCatSheaf.obj.obj (op W))
       (baseChangeDifferentialsGenerators f' b W)) :
-    Y'.absoluteDifferentials.val.map (homOfLE hVW).op m ∈
+    (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.map (homOfLE hVW).op m ∈
       Submodule.span (Y'.ringCatSheaf.obj.obj (op V))
         (baseChangeDifferentialsGenerators f' b V) := by
   exact map_mem_span_of_forall_mem hVW (baseChangeDifferentialsGenerators f' b)
@@ -605,12 +615,12 @@ theorem map_mem_span_baseChangeDifferentialsGenerators {W V : Y'.Opens} (hVW : V
 point, the ordered product of the images under the generator of `n` local sections of
 `Ω_{Y'/ℤ}` restricts into the span of the words of degree `n`. -/
 theorem exists_map_homogeneousProd_mem_baseChangeWordSpan (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] (n : ℕ) :
-    ∀ (W : Y'.Opens) (v : Fin n → Y'.absoluteDifferentials.val.obj (op W)) (y : Y'), y ∈ W →
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (n : ℕ) :
+    ∀ (W : Y'.Opens) (v : Fin n → (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op W)) (y : Y'), y ∈ W →
       ∃ (V : Y'.Opens) (hVW : V ≤ W), y ∈ V ∧
         (absoluteDifferentialForms Y' n).val.map (homOfLE hVW).op
           ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) n
-            fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i)) ∈
+            fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i)) ∈
           baseChangeWordSpan f' b V n := by
   induction n with
   | zero =>
@@ -619,13 +629,13 @@ theorem exists_map_homogeneousProd_mem_baseChangeWordSpan (w : b ≫ f = f' ≫ 
     have hW : W ≤ b ⁻¹ᵁ ⊤ := fun _ _ => trivial
     have e : (absoluteDifferentialForms Y' ((0 : ℕ) : ℤ)).val.map (homOfLE (le_refl W)).op
         ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) 0
-          fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i)) =
+          fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i)) =
         (absoluteDifferentialForms Y' 0).val.map (homOfLE hW).op
-          (b.absoluteFormsPullback 0 ⊤ ((absoluteDifferentialFormsAlgebra Y).one.eval (op ⊤))) :=
+          ((absoluteFormsPullback b 0) ⊤ ((absoluteDifferentialFormsAlgebra Y).one.eval (op ⊤))) :=
       (PresheafOfModules.sections_property (absoluteDifferentialFormsAlgebra Y').one _).trans
         ((PresheafOfModules.sections_property (absoluteDifferentialFormsAlgebra Y').one
           (homOfLE hW).op).symm.trans (congrArg _
-            (relativeDifferentialFormsPullback_one b Y.toSpecZ Y'.toSpecZ (𝟙 _) (comp_toSpecZ b)
+            (relativeDifferentialFormsPullback_one b (toSpecZ Y) (toSpecZ Y') (𝟙 _) (comp_toSpecZ b)
               ⊤).symm))
     exact e ▸ IsBaseChangeWord.pullback 0 le_rfl ⊤ hW _
   | succ n ih =>
@@ -638,31 +648,31 @@ theorem exists_map_homogeneousProd_mem_baseChangeWordSpan (w : b ≫ f = f' ≫ 
     refine ⟨V₁ ⊓ V₂, hV, ⟨hy₁, hy₂⟩, ?_⟩
     have e₀ := Stacks.GradedAlgebra.homogeneousProd_succ
       (absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra (op W) n hk
-      fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i)
+      fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i)
     have e₁ := SheafOfModules.degCast_restrict (absoluteDifferentialForms Y') hk (homOfLE hV).op
       (((absoluteDifferentialFormsAlgebra Y').mul 1 n).app (op W)
-      (Y'.absoluteFormsGenerator.val.app (op W) (v 0))
+      ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v 0))
       ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) n
-        fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i.succ)))
+        fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i.succ)))
     have e₂ := ((absoluteDifferentialFormsAlgebra Y').mul 1 n).naturality (homOfLE hV).op
-      (Y'.absoluteFormsGenerator.val.app (op W) (v 0))
+      ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v 0))
       ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) n
-        fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i.succ))
-    let m₂ : Y'.absoluteDifferentials.val.obj (op V₂) :=
-      Y'.absoluteDifferentials.val.map (homOfLE h₂).op (v 0)
+        fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i.succ))
+    let m₂ : (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.obj (op V₂) :=
+      (AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.map (homOfLE h₂).op (v 0)
     let P₁ : (absoluteDifferentialForms Y' n).val.obj (op V₁) :=
       (absoluteDifferentialForms Y' n).val.map (homOfLE h₁).op
         ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) n
-          fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i.succ))
+          fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i.succ))
     have e₃ : (absoluteDifferentialForms Y' 1).val.map (homOfLE hV).op
-        (Y'.absoluteFormsGenerator.val.app (op W) (v 0)) =
-        Y'.absoluteFormsGenerator.val.app (op (V₁ ⊓ V₂))
-          (Y'.absoluteDifferentials.val.map (homOfLE inf_le_right).op m₂) :=
-      (PresheafOfModules.naturality_apply Y'.absoluteFormsGenerator.val _ _).symm.trans
+        ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v 0)) =
+        (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op (V₁ ⊓ V₂))
+          ((AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.map (homOfLE inf_le_right).op m₂) :=
+      (PresheafOfModules.naturality_apply (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val _ _).symm.trans
         (congrArg _ (PresheafOfModules.map_comp_apply _ _ _ _))
     have e₄ : (absoluteDifferentialForms Y' n).val.map (homOfLE hV).op
         ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) n
-          fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i.succ)) =
+          fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i.succ)) =
         (absoluteDifferentialForms Y' n).val.map (homOfLE inf_le_left).op P₁ :=
       PresheafOfModules.map_comp_apply _ _ _ _
     have hmem := mul_mem_baseChangeWordSpan
@@ -671,12 +681,12 @@ theorem exists_map_homogeneousProd_mem_baseChangeWordSpan (w : b ≫ f = f' ≫ 
     have hmem' := degCast_mem_baseChangeWordSpan hk hmem
     have e : (absoluteDifferentialForms Y' ((n + 1 : ℕ) : ℤ)).val.map (homOfLE hV).op
         ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W)
-          (n + 1) fun i => Y'.absoluteFormsGenerator.val.app (op W) (v i)) =
+          (n + 1) fun i => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) (v i)) =
         Stacks.degCast (F := fun k : ℤ =>
           ((absoluteDifferentialForms Y' k).val.obj (op (V₁ ⊓ V₂)) : Type u)) hk
           (((absoluteDifferentialFormsAlgebra Y').mul 1 n).app (op (V₁ ⊓ V₂))
-            (Y'.absoluteFormsGenerator.val.app (op (V₁ ⊓ V₂))
-              (Y'.absoluteDifferentials.val.map (homOfLE inf_le_right).op m₂))
+            ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op (V₁ ⊓ V₂))
+              ((AlgebraicGeometry.Scheme.absoluteDifferentials Y').val.map (homOfLE inf_le_right).op m₂))
             ((absoluteDifferentialForms Y' n).val.map (homOfLE inf_le_left).op P₁)) :=
       (congrArg _ e₀).trans (e₁.trans (congrArg _ (e₂.trans (congrArg₂
         (fun u v => ((absoluteDifferentialFormsAlgebra Y').mul 1 n).app (op (V₁ ⊓ V₂)) u v)
@@ -686,8 +696,9 @@ theorem exists_map_homogeneousProd_mem_baseChangeWordSpan (w : b ≫ f = f' ≫ 
 end AlgebraicGeometry.Scheme.Hom
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 variable (f' b) in
 /-- The local sections of `Ω^d_{Y'/ℤ}` which near every point restrict into the span of words. -/
@@ -729,17 +740,17 @@ noncomputable def baseChangeWordLocalSpan (W : Y'.Opens) (d : ℤ) :
 /-- **Every local section of `Ω^n_{Y'/ℤ}` is locally in the span of words**, for a commutative
 square inducing an open immersion of `Y'` into `X' ×_X Y`. -/
 theorem exists_map_mem_baseChangeWordSpan (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] (n : ℕ) (W : Y'.Opens)
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (n : ℕ) (W : Y'.Opens)
     (η : (absoluteDifferentialForms Y' n).val.obj (op W)) (y : Y') (hy : y ∈ W) :
     ∃ (V : Y'.Opens) (hVW : V ≤ W), y ∈ V ∧
       (absoluteDifferentialForms Y' n).val.map (homOfLE hVW).op η ∈
         baseChangeWordSpan f' b V n := by
   obtain ⟨W₁, i, hy₁, N, c, v, hsum⟩ :=
     SheafOfModules.TensorExteriorSymmetricAlgebras.exists_res_eq_sum_homogeneousProd
-      (SheafOfModules.algebras _ Y'.absoluteDifferentials) y n hy η
+      (SheafOfModules.algebras _ (AlgebraicGeometry.Scheme.absoluteDifferentials Y')) y n hy η
   have hsum' : (absoluteDifferentialForms Y' n).val.map i.op η =
       ∑ j, c j • (absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd
-        (op W₁) n fun k => Y'.absoluteFormsGenerator.val.app (op W₁) (v j k) := hsum
+        (op W₁) n fun k => (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W₁) (v j k) := hsum
   have hloc : (absoluteDifferentialForms Y' n).val.map i.op η ∈
       baseChangeWordLocalSpan f' b W₁ n := by
     rw [hsum']
@@ -759,8 +770,9 @@ end AlgebraicGeometry.Scheme.Hom
 /-! ### The uniqueness -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 /-- **Stacks Project, Lemma 0H9G, in the generality its proof gives.** Consider a commutative
 square `b ≫ f = f' ≫ a` of schemes inducing an open immersion of `Y'` into `X' ×_X Y`, an
@@ -769,8 +781,8 @@ family `c^p : Ω^p_{Y/ℤ} ⟶ f^*Ω^p_{X/ℤ} ⊗ L`. Then there is at most one
 `c'^p : Ω^p_{Y'/ℤ} ⟶ f'^*Ω^p_{X'/ℤ} ⊗ L'` satisfying condition (0H9D) and compatible with `c`
 through the square. -/
 theorem GarelMaps.eq_of_isMultiplicative_of_isCompatible (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] {L : Y.Modules} {L' : Y'.Modules}
-    (e : (Scheme.Modules.pullback b).obj L ⟶ L') {c : f.GarelMaps L} {c' c'' : f'.GarelMaps L'}
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] {L : Y.Modules} {L' : Y'.Modules}
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback b).obj L ⟶ L') {c : (GarelMaps f L)} {c' c'' : (GarelMaps f' L')}
     (hc' : c'.IsMultiplicative) (hc'' : c''.IsMultiplicative)
     (h' : GarelMaps.IsCompatible w e c c') (h'' : GarelMaps.IsCompatible w e c c'') :
     c' = c'' := by
@@ -785,7 +797,7 @@ theorem GarelMaps.eq_of_isMultiplicative_of_isCompatible (w : b ≫ f = f' ≫ a
     | pullback d hd W₀ h θ =>
       intro n hn
       subst hn
-      have hb : b.absoluteFormsMap n ≫ c' n = b.absoluteFormsMap n ≫ c'' n :=
+      have hb : (absoluteFormsMap b n) ≫ c' n = (absoluteFormsMap b n) ≫ c'' n :=
         (h' n).symm.trans (h'' n)
       have e₁ := (absoluteFormsMap_pullbackSection b n W₀ W h θ).symm
       exact (congrArg ((c' n).val.app (op W)) e₁).trans
@@ -795,19 +807,19 @@ theorem GarelMaps.eq_of_isMultiplicative_of_isCompatible (w : b ≫ f = f' ≫ a
       intro n hn
       obtain ⟨p, rfl⟩ := Int.eq_ofNat_of_zero_le hz.nonneg
       obtain rfl : n = 1 + p := by omega
-      let ω : (f'.pullbackForms ((1 : ℕ) : ℤ)).val.obj (op W) :=
-        ((Scheme.Modules.pullback f').map X'.absoluteFormsGenerator).val.app (op W) s
-      have hx : (f'.absoluteFormsMap ((1 : ℕ) : ℤ)).val.app (op W) ω =
-          Y'.absoluteFormsGenerator.val.app (op W) (f'.absoluteDifferentialsMap.val.app (op W) s) :=
+      let ω : ((pullbackForms f' ((1 : ℕ) : ℤ))).val.obj (op W) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback f').map (AlgebraicGeometry.Scheme.absoluteFormsGenerator X')).val.app (op W) s
+      have hx : ((absoluteFormsMap f' ((1 : ℕ) : ℤ))).val.app (op W) ω =
+          (AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W) ((absoluteDifferentialsMap f').val.app (op W) s) :=
         SheafOfModules.Hom.congr_val_app (pullback_map_absoluteFormsGenerator_comp f') (op W) s
-      have hact : (f'.absoluteFormsAction 1 p).val.app (op W)
-          (Stacks.PullbackTensorCoherence.tmul Y'.toRingedSpace (f'.pullbackForms ((1 : ℕ) : ℤ))
+      have hact : ((absoluteFormsAction f' 1 p)).val.app (op W)
+          (Stacks.PullbackTensorCoherence.tmul Y'.toRingedSpace ((pullbackForms f' ((1 : ℕ) : ℤ)))
             (absoluteDifferentialForms Y' p) (op W) ω z) =
           Stacks.degCast (F := fun k : ℤ =>
             ((absoluteDifferentialForms Y' k).val.obj (op W) : Type u)) hn.symm
             (((absoluteDifferentialFormsAlgebra Y').mul 1 p).app (op W)
-              (Y'.absoluteFormsGenerator.val.app (op W)
-                (f'.absoluteDifferentialsMap.val.app (op W) s)) z) :=
+              ((AlgebraicGeometry.Scheme.absoluteFormsGenerator Y').val.app (op W)
+                ((absoluteDifferentialsMap f').val.app (op W) s)) z) :=
         (absoluteFormsAction_tmul f' 1 p W ω z).trans
           ((Stacks.RegularSequence.eqToHom_val_app_eq_degCast (absoluteDifferentialForms Y') _
             (op W) _).trans
@@ -820,9 +832,9 @@ theorem GarelMaps.eq_of_isMultiplicative_of_isCompatible (w : b ≫ f = f' ≫ a
       refine (congrArg ((c' (1 + p)).val.app (op W)) hact.symm).trans ?_
       refine h₁.trans ?_
       refine Eq.trans ?_ (h₂.symm.trans (congrArg ((c'' (1 + p)).val.app (op W)) hact))
-      exact congrArg (fun t => (f'.twistedPullbackFormsMul L' 1 p).val.app (op W)
-        (Stacks.PullbackTensorCoherence.tmul Y'.toRingedSpace (f'.pullbackForms ((1 : ℕ) : ℤ))
-          (f'.twistedPullbackForms L' p) (op W) ω t)) h₃
+      exact congrArg (fun t => ((twistedPullbackFormsMul f' L' 1 p)).val.app (op W)
+        (Stacks.PullbackTensorCoherence.tmul Y'.toRingedSpace ((pullbackForms f' ((1 : ℕ) : ℤ)))
+          ((twistedPullbackForms f' L' p)) (op W) ω t)) h₃
   have hspan : ∀ (W : Y'.Opens) (n : ℕ) (z : (absoluteDifferentialForms Y' n).val.obj (op W)),
       z ∈ baseChangeWordSpan f' b W n → (c' n).val.app (op W) z = (c'' n).val.app (op W) z := by
     intro W n z hz
@@ -831,15 +843,15 @@ theorem GarelMaps.eq_of_isMultiplicative_of_isCompatible (w : b ≫ f = f' ≫ a
       Submodule.span_le.mpr fun x hx => hword W n x hx n rfl
     exact key hz
   funext n
-  refine Scheme.Modules.hom_ext (c' n) (c'' n) fun O => ?_
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext (c' n) (c'' n) fun O => ?_
   ext z
   choose V hVO hxV hV using fun x : O => exists_map_mem_baseChangeWordSpan w n O z x x.property
-  have key : ∀ (x : O) (g : absoluteDifferentialForms Y' n ⟶ f'.twistedPullbackForms L' n),
-      (f'.twistedPullbackForms L' n).val.map (homOfLE (hVO x)).op (g.val.app (op O) z) =
+  have key : ∀ (x : O) (g : absoluteDifferentialForms Y' n ⟶ (twistedPullbackForms f' L' n)),
+      ((twistedPullbackForms f' L' n)).val.map (homOfLE (hVO x)).op (g.val.app (op O) z) =
         g.val.app (op (V x)) ((absoluteDifferentialForms Y' n).val.map (homOfLE (hVO x)).op z) :=
     fun x g => (PresheafOfModules.naturality_apply g.val (homOfLE (hVO x)).op z).symm
   exact TopCat.Sheaf.eq_of_locally_eq' ((SheafOfModules.toSheaf _).obj
-      (f'.twistedPullbackForms L' n)) V O (fun x => homOfLE (hVO x))
+      ((twistedPullbackForms f' L' n))) V O (fun x => homOfLE (hVO x))
     (fun x hx => Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hxV _⟩) _ _
     fun x => (key x (c' n)).trans ((hspan _ n _ (hV x)).trans (key x (c'' n)).symm)
 
@@ -848,13 +860,14 @@ end AlgebraicGeometry.Scheme.Hom
 /-! ### The statement of the source -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
 
 /-- In a commutative square inducing an open immersion of `Y'` into `X' ×_X Y`, the left edge is
 syntomic as soon as the right edge is. -/
 theorem syntomic_of_isOpenImmersion_lift (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f) : Syntomic f' := by
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f) : Syntomic f' := by
   rw [← pullback.lift_snd b f' w]
   exact MorphismProperty.comp_mem _ _ _ (syntomic_of_isOpenImmersion _)
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Syntomic.{u})
@@ -864,7 +877,7 @@ theorem syntomic_of_isOpenImmersion_lift (w : b ≫ f = f' ≫ a)
 locally quasi-finite as soon as the right edge is. -/
 @[sga "3 VIB 2.8" "(i) ⇒ (ii), partial"]
 theorem locallyQuasiFinite_of_isOpenImmersion_lift (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] [LocallyQuasiFinite f] : LocallyQuasiFinite f' := by
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] [AlgebraicGeometry.LocallyQuasiFinite f] : AlgebraicGeometry.LocallyQuasiFinite f' := by
   rw [← pullback.lift_snd b f' w]
   infer_instance
 
@@ -879,12 +892,12 @@ identification `b^*det(NL_{Y/X}) = det(NL_{Y'/X'})` of Section 0FKB. -/
 @[stacks 0H9G "at most one collection c'^p satisfying 0H9C and 0H9D compatible with c through \
 the square, using the 07HX maps and the 0FKB identification b^*det(NL_{Y/X}) = det(NL_{Y'/X'})"]
 theorem GarelMaps.subsingleton_isCompatible_detNLPullbackIso (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f) [LocallyQuasiFinite f]
-    (c : f.GarelMaps (f.detNL hf)) :
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f) [AlgebraicGeometry.LocallyQuasiFinite f]
+    (c : (GarelMaps f ((detNL f hf)))) :
     haveI := locallyQuasiFinite_of_isOpenImmersion_lift w
-    c.IsNormalized (f.deltaNL hf) → c.IsMultiplicative →
-      {c' : f'.GarelMaps (f'.detNL (syntomic_of_isOpenImmersion_lift w hf)) |
-        c'.IsNormalized (f'.deltaNL (syntomic_of_isOpenImmersion_lift w hf)) ∧
+    c.IsNormalized ((deltaNL f hf)) → c.IsMultiplicative →
+      {c' : (GarelMaps f' ((detNL f' (syntomic_of_isOpenImmersion_lift w hf)))) |
+        c'.IsNormalized ((deltaNL f' (syntomic_of_isOpenImmersion_lift w hf))) ∧
           c'.IsMultiplicative ∧
           GarelMaps.IsCompatible w
             (detNLPullbackIso w hf (syntomic_of_isOpenImmersion_lift w hf)).hom c c'}.Subsingleton
@@ -893,3 +906,4 @@ theorem GarelMaps.subsingleton_isCompatible_detNLPullbackIso (w : b ≫ f = f' �
     GarelMaps.eq_of_isMultiplicative_of_isCompatible w _ hc'.2.1 hc''.2.1 hc'.2.2 hc''.2.2
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

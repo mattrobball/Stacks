@@ -42,52 +42,54 @@ swap of `(s, 0)`. No hypothesis on the characteristic is used.
 * [Stacks Project, Tag 0ENU](https://stacks.math.columbia.edu/tag/0ENU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedChangeOfRings
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.CoordinateAxesQuotient
+open scoped _root_.AlgebraicGeometry
 
 open AffineLineInvolution
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_coordinateAxesQuotientIsoAwayFromOrigin
-    {B : BigFppfSite.{u}} {T : Scheme.{u}} {hT : B.Contains T}
+    {B : BigFppfSite.{u}} {T : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {P Q R : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} (f : P ⟶ R) (g : Q ⟶ R) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Setup.{u}) (hS : B.Contains (Spec (.of S.k)))
-    [HasSheafify (BigFppfOver.topology B (Spec (.of S.k)) hS) (Type u)]
+variable (B : BigFppfSite.{u}) (S : Setup.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of S.k)))
+    [HasSheafify (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS) (Type u)]
 
 /-- The quotient projection identifies a point of the punctured coordinate axes with its image
 under the coordinate swap: the two are the two legs of the relation at the second summand. -/
-theorem toQuotientSheaf_swap_eq (T : BigFppfOver B (Spec (.of S.k)) hS)
+theorem toQuotientSheaf_swap_eq (T : BigFppfOver B (AlgebraicGeometry.Spec (.of S.k)) hS)
     (a a' : (Over.post (X := B.obj hS) B.inclusion).obj T ⟶ axesOver S)
     (hp : a.left ⁻¹ᵁ puncturedCoordinateAxes S = ⊤)
     (ha' : a'.left = a.left ≫ coordinateSwap S) :
-    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T) a' =
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T) a := by
   let F := Over.post (X := B.obj hS) B.inclusion
   have hr : Set.range a.left ⊆ Set.range (puncturedCoordinateAxes S).ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨x, rfl⟩
     change x ∈ a.left ⁻¹ᵁ puncturedCoordinateAxes S
     rw [hp]
     trivial
-  let l := IsOpenImmersion.lift (puncturedCoordinateAxes S).ι a.left hr
-  have hl : l ≫ (puncturedCoordinateAxes S).ι = a.left := IsOpenImmersion.lift_fac _ _ _
+  let l := AlgebraicGeometry.IsOpenImmersion.lift (puncturedCoordinateAxes S).ι a.left hr
+  have hl : l ≫ (puncturedCoordinateAxes S).ι = a.left := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let r : F.obj T ⟶ relationOver S := Over.homMk (l ≫ coprod.inr) (by
     change (l ≫ coprod.inr) ≫ relationLeft S ≫ baseMap S = (F.obj T).hom
     rw [Category.assoc, ← Category.assoc coprod.inr, inr_relationLeft, ← Category.assoc, hl]
     exact Over.w a)
   have h := congrArg (fun e => e.app (Opposite.op T) r)
-    (Stacks.Groupoids.sourceMap_toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+    (Stacks.Groupoids.sourceMap_toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
       F (relationPreRelation S))
   change (Stacks.Groupoids.toQuotientSheaf _ F (relationPreRelation S)).app (Opposite.op T)
       (r ≫ (relationPreRelation S).source) =
@@ -108,29 +110,29 @@ theorem toQuotientSheaf_swap_eq (T : BigFppfOver B (Spec (.of S.k)) hS)
   rwa [hs, ht] at h
 
 /-- The global section `s` of a scheme becomes a unit on its basic open. -/
-private theorem _root_.AlgebraicGeometry.Scheme.isUnit_basicOpen_ι_appTop (X : Scheme.{u})
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.isUnit_basicOpen_ι_appTop (X : AlgebraicGeometry.Scheme.{u})
     (s : Γ(X, ⊤)) : IsUnit ((X.basicOpen s).ι.appTop s) := by
   apply (X.basicOpen s).toScheme.toRingedSpace.isUnit_of_isUnit_germ
   intro x hx
-  apply (Scheme.mem_basicOpen _ _ _ hx).mp
-  rw [← Scheme.preimage_basicOpen_top]
+  apply (AlgebraicGeometry.Scheme.mem_basicOpen _ _ _ hx).mp
+  rw [← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   exact x.property
 
 /-- If `f * g = 0` and `f + g` is a unit, every point has an open neighbourhood on which one of
 `f`, `g` is a unit and the other vanishes. -/
-private theorem _root_.AlgebraicGeometry.Scheme.exists_mem_isUnit_of_mul_eq_zero {X : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_mem_isUnit_of_mul_eq_zero {X : AlgebraicGeometry.Scheme.{u}}
     {f g : Γ(X, ⊤)} (hfg : f * g = 0) (hs : IsUnit (f + g)) (x : X) :
     ∃ U : X.Opens, x ∈ U ∧ ((IsUnit (U.ι.appTop f) ∧ U.ι.appTop g = 0) ∨
       (IsUnit (U.ι.appTop g) ∧ U.ι.appTop f = 0)) := by
   have hx : x ∈ X.basicOpen f ⊔ X.basicOpen g :=
     X.basicOpen_add_le f g (by rw [X.basicOpen_of_isUnit hs]; trivial)
   rcases TopologicalSpace.Opens.mem_sup.mp hx with hx | hx
-  · refine ⟨_, hx, Or.inl ⟨X.isUnit_basicOpen_ι_appTop f, ?_⟩⟩
+  · refine ⟨_, hx, Or.inl ⟨(AlgebraicGeometry.Scheme.isUnit_basicOpen_ι_appTop X f), ?_⟩⟩
     have he := congrArg (X.basicOpen f).ι.appTop hfg
-    rwa [map_mul, map_zero, (X.isUnit_basicOpen_ι_appTop f).mul_right_eq_zero] at he
-  · refine ⟨_, hx, Or.inr ⟨X.isUnit_basicOpen_ι_appTop g, ?_⟩⟩
+    rwa [map_mul, map_zero, ((AlgebraicGeometry.Scheme.isUnit_basicOpen_ι_appTop X f)).mul_right_eq_zero] at he
+  · refine ⟨_, hx, Or.inr ⟨(AlgebraicGeometry.Scheme.isUnit_basicOpen_ι_appTop X g), ?_⟩⟩
     have he := congrArg (X.basicOpen g).ι.appTop hfg
-    rwa [map_mul, map_zero, (X.isUnit_basicOpen_ι_appTop g).mul_left_eq_zero] at he
+    rwa [map_mul, map_zero, ((AlgebraicGeometry.Scheme.isUnit_basicOpen_ι_appTop X g)).mul_left_eq_zero] at he
 
 /-- The coordinate swap as an automorphism of the coordinate axes over the ground field. -/
 noncomputable def swapOver : axesOver S ⟶ axesOver S :=
@@ -139,15 +141,15 @@ noncomputable def swapOver : axesOver S ⟶ axesOver S :=
 /-- A point of the coordinate axes whose first coordinate is invertible and second vanishes, or
 the other way round, has the same image in the quotient as the point `(s, 0)` of the first axis,
 for `s` its coordinate sum. -/
-private theorem toQuotientSheaf_eq_axesPoint_of_isUnit (T : BigFppfOver B (Spec (.of S.k)) hS)
+private theorem toQuotientSheaf_eq_axesPoint_of_isUnit (T : BigFppfOver B (AlgebraicGeometry.Spec (.of S.k)) hS)
     (a : (Over.post (X := B.obj hS) B.inclusion).obj T ⟶ axesOver S)
     {s : Γ(((Over.post (X := B.obj hS) B.inclusion).obj T).left, ⊤)}
     (hs : a.left.appTop (xSection S) + a.left.appTop (ySection S) = s)
     (hU : (IsUnit (a.left.appTop (xSection S)) ∧ a.left.appTop (ySection S) = 0) ∨
       (IsUnit (a.left.appTop (ySection S)) ∧ a.left.appTop (xSection S) = 0)) :
-    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T) a =
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T)
         (axesPoint S s 0 (mul_zero _)) := by
   subst hs
@@ -156,10 +158,10 @@ private theorem toQuotientSheaf_eq_axesPoint_of_isUnit (T : BigFppfOver B (Spec 
     exact axes_hom_ext S (by rw [axesPoint_xSection, hy, add_zero])
       (by rw [axesPoint_ySection, hy])
   · have hp : a.left ⁻¹ᵁ puncturedCoordinateAxes S = ⊤ := by
-      refine top_le_iff.mp (le_trans ?_ (Scheme.Hom.preimage_mono _ le_sup_right))
+      refine top_le_iff.mp (le_trans ?_ (AlgebraicGeometry.Scheme.Hom.preimage_mono _ le_sup_right))
       rw [show a.left ⁻¹ᵁ (coordinateAxes S).basicOpen (ySection S) = _ from
-        Scheme.preimage_basicOpen_top a.left (ySection S)]
-      exact (Scheme.basicOpen_of_isUnit _ hyu).ge
+        AlgebraicGeometry.Scheme.preimage_basicOpen_top a.left (ySection S)]
+      exact (AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ hyu).ge
     refine (toQuotientSheaf_swap_eq B S hS T a _ hp ?_).symm
     have hsw : axesPoint S (a.left.appTop (xSection S) + a.left.appTop (ySection S)) 0
         (mul_zero _) = a ≫ swapOver S := by
@@ -181,16 +183,16 @@ Near a point where the first coordinate is invertible the second one vanishes, s
 so the point is the image of `(s, 0)` under the coordinate swap, and it lies in the punctured
 axes, where the relation identifies a point with its swap. These opens cover the test object,
 since `s` is invertible, and the quotient is a sheaf. -/
-theorem toQuotientSheaf_eq_axesPoint_sum (T : BigFppfOver B (Spec (.of S.k)) hS)
+theorem toQuotientSheaf_eq_axesPoint_sum (T : BigFppfOver B (AlgebraicGeometry.Spec (.of S.k)) hS)
     (a : (Over.post (X := B.obj hS) B.inclusion).obj T ⟶ axesOver S)
     (hs : IsUnit (a.left.appTop (xSection S) + a.left.appTop (ySection S))) :
-    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T) a =
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T)
         (axesPoint S (a.left.appTop (xSection S) + a.left.appTop (ySection S)) 0
           (mul_zero _)) := by
-  let J := BigFppfOver.topology B (Spec (.of S.k)) hS
+  let J := BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS
   let F := Over.post (X := B.obj hS) B.inclusion
   let Q := Stacks.Groupoids.quotientSheaf J F (relationPreRelation S)
   let q := Stacks.Groupoids.toQuotientSheaf J F (relationPreRelation S)
@@ -200,7 +202,7 @@ theorem toQuotientSheaf_eq_axesPoint_sum (T : BigFppfOver B (Spec (.of S.k)) hS)
   let E := Presheaf.equalizerSieve (F := Q.obj) (q.app (Opposite.op T) a)
     (q.app (Opposite.op T) p)
   have hR : ∀ x : B.inclusion.obj T.left, ∃ (W : B.Schemes) (m : W ⟶ T.left),
-      Flat (B.inclusion.map m) ∧ LocallyOfFinitePresentation (B.inclusion.map m) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map m) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map m) ∧
       x ∈ Set.range (B.inclusion.map m) ∧
       E.arrows (Over.homMk m : Over.mk (m ≫ T.hom) ⟶ T) := by
     intro x
@@ -209,9 +211,9 @@ theorem toQuotientSheaf_eq_axesPoint_sum (T : BigFppfOver B (Spec (.of S.k)) hS)
     have hsite : B.Contains U.toScheme :=
       Scheme.size_lt_of_isOpenImmersion U.ι T.left.property
     let m : B.obj hsite ⟶ T.left := ObjectProperty.homMk U.ι
-    refine ⟨B.obj hsite, m, inferInstanceAs (Flat U.ι),
-      inferInstanceAs (LocallyOfFinitePresentation U.ι), ⟨⟨x, hxU⟩, rfl⟩, ?_⟩
-    let g : (Over.mk (m ≫ T.hom) : BigFppfOver B (Spec (.of S.k)) hS) ⟶ T := Over.homMk m
+    refine ⟨B.obj hsite, m, inferInstanceAs (AlgebraicGeometry.Flat U.ι),
+      inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation U.ι), ⟨⟨x, hxU⟩, rfl⟩, ?_⟩
+    let g : (Over.mk (m ≫ T.hom) : BigFppfOver B (AlgebraicGeometry.Spec (.of S.k)) hS) ⟶ T := Over.homMk m
     have hres (d : F.obj T ⟶ axesOver S) (t : Γ(coordinateAxes S, ⊤)) :
         (F.map g ≫ d).left.appTop t = U.ι.appTop (d.left.appTop t) := by
       rw [comp_appTop_section]
@@ -228,7 +230,7 @@ theorem toQuotientSheaf_eq_axesPoint_sum (T : BigFppfOver B (Spec (.of S.k)) hS)
   have heq : E ∈ J T := by
     choose W m hflat hlfp hrange hmem using hR
     refine J.superset_covering ?_
-      (mem_topology_of_family B (Spec (.of S.k)) hS (I := ULift.{u + 1} (B.inclusion.obj T.left))
+      (mem_topology_of_family B (AlgebraicGeometry.Spec (.of S.k)) hS (I := ULift.{u + 1} (B.inclusion.obj T.left))
         (fun i => W i.down) (fun i => m i.down) (fun i => hflat i.down) (fun i => hlfp i.down)
         (fun x => ⟨⟨x⟩, hrange x⟩))
     rw [Sieve.generate_le_iff, Presieve.ofArrows_le_iff]
@@ -238,36 +240,36 @@ theorem toQuotientSheaf_eq_axesPoint_sum (T : BigFppfOver B (Spec (.of S.k)) hS)
 
 /-- The sum map is surjective on `T`-points already on `U`: a `T`-point `t` of the affine line is
 the sum of the coordinates of the point `(t, 0)` of the first axis. -/
-theorem axesPoint_coord_zero_comp_coordinateSumMap {T : Over (Spec (.of S.k))}
+theorem axesPoint_coord_zero_comp_coordinateSumMap {T : Over (AlgebraicGeometry.Spec (.of S.k))}
     (t : T ⟶ affineLine S.k) :
-    axesPoint S (t.left.appTop (AffineSpace.coord (Spec (.of S.k)) PUnit.unit)) 0
+    axesPoint S (t.left.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of S.k)) PUnit.unit)) 0
         (mul_zero _) ≫ coordinateSumMap S = t := by
-  refine Over.OverMorphism.ext (AffineSpace.hom_ext ?_ ?_)
-  · exact (Over.w (axesPoint S (t.left.appTop (AffineSpace.coord (Spec (.of S.k)) PUnit.unit))
+  refine Over.OverMorphism.ext (AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_)
+  · exact (Over.w (axesPoint S (t.left.appTop (AlgebraicGeometry.AffineSpace.coord (AlgebraicGeometry.Spec (.of S.k)) PUnit.unit))
       0 (mul_zero _) ≫ coordinateSumMap S)).trans (Over.w t).symm
   · rintro ⟨⟩
     rw [comp_coordinateSumMap_coord, axesPoint_xSection, axesPoint_ySection, add_zero]
 
 /-- A point of the coordinate axes whose coordinate sum lands in the punctured affine line has
 invertible coordinate sum. -/
-private theorem isUnit_appTop_add_of_comp_coordinateSumMap_eq {T : Over (Spec (.of S.k))}
+private theorem isUnit_appTop_add_of_comp_coordinateSumMap_eq {T : Over (AlgebraicGeometry.Spec (.of S.k))}
     (a : T ⟶ axesOver S) (c : T ⟶ puncturedAffineLine S.k)
     (h : a ≫ coordinateSumMap S = c ≫ puncturedAffineLineInclusion S.k) :
     IsUnit (a.left.appTop (xSection S) + a.left.appTop (ySection S)) := by
-  rw [← comp_coordinateSumMap_coord, h, Over.comp_left, Scheme.Hom.comp_appTop,
+  rw [← comp_coordinateSumMap_coord, h, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_appTop,
     CommRingCat.comp_apply, puncturedAffineLineInclusion_left]
-  exact IsUnit.map _ ((affineLine S.k).left.isUnit_basicOpen_ι_appTop _)
+  exact IsUnit.map _ ((AlgebraicGeometry.Scheme.isUnit_basicOpen_ι_appTop (affineLine S.k).left _))
 
 /-- Two points of the coordinate axes with the same invertible coordinate sum have the same image
 in the quotient. -/
 private theorem toQuotientSheaf_eq_of_comp_coordinateSumMap_eq
-    (T : BigFppfOver B (Spec (.of S.k)) hS)
+    (T : BigFppfOver B (AlgebraicGeometry.Spec (.of S.k)) hS)
     (a b : (Over.post (X := B.obj hS) B.inclusion).obj T ⟶ axesOver S)
     (hab : a ≫ coordinateSumMap S = b ≫ coordinateSumMap S)
     (ha : IsUnit (a.left.appTop (xSection S) + a.left.appTop (ySection S))) :
-    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+    (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T) a =
-      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (Spec (.of S.k)) hS)
+      (Stacks.Groupoids.toQuotientSheaf (BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS)
         (Over.post (X := B.obj hS) B.inclusion) (relationPreRelation S)).app (Opposite.op T) b := by
   have hsum : a.left.appTop (xSection S) + a.left.appTop (ySection S) =
       b.left.appTop (xSection S) + b.left.appTop (ySection S) := by
@@ -331,11 +333,11 @@ theorem isIso_sumMap_pullback_puncturedAffineLine :
     IsIso (pullback.snd (sumMap S B hS)
       ((Over.post (X := B.obj hS) B.inclusion).op.whiskerLeft
         (yoneda.map (puncturedAffineLineInclusion S.k)))) := by
-  let J := BigFppfOver.topology B (Spec (.of S.k)) hS
+  let J := BigFppfOver.topology B (AlgebraicGeometry.Spec (.of S.k)) hS
   let F := Over.post (X := B.obj hS) B.inclusion
   let A : Sheaf J (Type u) := pointsAffineLineSheaf B S hS
   let V : Sheaf J (Type u) := ⟨Stacks.Groupoids.points F (puncturedAffineLine S.k),
-    BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (Spec (.of S.k)) hS
+    BigFppfOver.isSheaf_post_inclusion_op_comp_yoneda_obj B (AlgebraicGeometry.Spec (.of S.k)) hS
       (puncturedAffineLine S.k)⟩
   let f : quotientSpace S B hS ⟶ A := ⟨sumMap S B hS⟩
   let g : V ⟶ A := ⟨F.op.whiskerLeft (yoneda.map (puncturedAffineLineInclusion S.k))⟩
@@ -364,3 +366,4 @@ theorem isIso_sumMap_pullback_puncturedAffineLine :
 end AlgebraicGeometry.CoordinateAxesQuotient
 
 end
+end Stacks

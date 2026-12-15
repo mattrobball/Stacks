@@ -124,7 +124,7 @@ def hilbertFamilyEquivHilbertSubobjects (X T : Over S) (d : ℕ) :
   invFun Z := HilbertFamily.ofHilbertSubobject Z
   left_inv Z := HilbertFamily.ext (by
     change (Subobject.mk Z.ideal.subschemeι).arrow.ker = Z.ideal
-    rw [Scheme.Hom.ker_subobject_mk_arrow, Scheme.IdealSheafData.ker_subschemeι])
+    rw [AlgebraicGeometry.Scheme.Hom.ker_subobject_mk_arrow, Scheme.IdealSheafData.ker_subschemeι])
   right_inv Z := by
     refine Subtype.ext ?_
     change Subobject.mk Z.val.arrow.ker.subschemeι = Z.val
@@ -150,7 +150,7 @@ theorem hilbertFamilyEquivHilbertSubobjects_baseChange (X : Over S) {T' T : Over
       (Subobject.pullback (familyBaseChangeMap X g)).obj
         (hilbertFamilyEquivHilbertSubobjects X T d Z) := by
   rw [hilbertFamilyEquivHilbertSubobjects_apply_coe, hilbertFamilyEquivHilbertSubobjects_apply_coe,
-    Scheme.IdealSheafData.subobject_pullback_mk_subschemeι, baseChange_ideal]
+    AlgebraicGeometry.Scheme.IdealSheafData.subobject_pullback_mk_subschemeι, baseChange_ideal]
 
 /-- For a morphism `T' ⟶ T` of schemes over `S` and a `Z ∈ Hilb^d_{X/S}(T)`, the base change
 `Z_{T'} ⊂ X_{T'}`, the pullback of `Z` along `X_{T'} ⟶ X_T`, is an element of

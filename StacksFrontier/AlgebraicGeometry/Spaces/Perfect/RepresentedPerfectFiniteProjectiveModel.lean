@@ -33,6 +33,7 @@ represented by a bounded complex of finite projective modules.
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -43,21 +44,22 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
-  (p : Spec (CommRingCat.of A) ⟶ S)
+variable {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
+  (p : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ S)
 
 /-- **A perfect object of `D(𝒪_{h_{Spec A}})` is a bounded complex of finite projective
 `A`-modules.** Every perfect object `E` on the small étale site of the algebraic space represented
@@ -78,7 +80,7 @@ theorem exists_finiteProjective_representedTilde_iso_of_isPerfect
     (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) E hE
   obtain ⟨N, hNq, ⟨eN⟩⟩ := exists_representedDerivedAssociatedModule_iso B S hS T E hq
   have hN : Stacks.Cohomology.PerfectComplexes.IsPerfect
-      (X := (Spec (CommRingCat.of A)).toRingedSpace) N := by
+      (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace) N := by
     refine isPerfect_of_isPerfect_representedDerivedAssociatedModule_of_scheme B S hS T N hNq ?_
     obtain ⟨E', hE', ⟨e⟩⟩ := hE
     exact ⟨E', hE', ⟨e ≪≫ eN.symm⟩⟩
@@ -88,7 +90,7 @@ theorem exists_finiteProjective_representedTilde_iso_of_isPerfect
   have hM : StacksDraft.Perfect.IsPerfect M :=
     (isPerfect_tilde_iff M).1
       (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-        (X := (Spec (CommRingCat.of A)).toRingedSpace) eM.symm hN)
+        (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace) eM.symm hN)
   obtain ⟨C, a, b, ha, hb, hfin, hproj, ⟨eC⟩⟩ := hM
   have hbd : {i : ℤ | ¬ IsZero (C.X i)}.Finite := by
     refine Set.Finite.subset (Set.finite_Icc a b) fun i hi => ?_
@@ -96,13 +98,13 @@ theorem exists_finiteProjective_representedTilde_iso_of_isPerfect
     refine Set.mem_Icc.2 ⟨?_, ?_⟩ <;> by_contra hcon
     · exact hi (C.isZero_of_isStrictlyGE a i (by lia))
     · exact hi (C.isZero_of_isStrictlyLE b i (by lia))
-  let ε : (Spec (CommRingCat.of A)).Modules ⥤
+  let ε : (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules ⥤
       Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) :=
     representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)
-  have : PreservesFiniteColimits (tilde.functor (CommRingCat.of A)) :=
+  have : PreservesFiniteColimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor (CommRingCat.of A)
-  have : (tilde.functor (CommRingCat.of A)).Additive := ⟨tilde.map_add _ _⟩
-  have : PreservesFiniteLimits (tilde.functor (CommRingCat.of A)) :=
+  have : (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).Additive := ⟨AlgebraicGeometry.tilde.map_add _ _⟩
+  have : PreservesFiniteLimits (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) :=
     AlgebraicGeometry.tilde.preservesFiniteLimits _
   have : ε.Additive := additive_representedAssociatedModule B S hS T _
   have : PreservesFiniteColimits ε :=
@@ -119,14 +121,15 @@ theorem exists_finiteProjective_representedTilde_iso_of_isPerfect
     preservesFiniteLimits_representedAssociatedModule B S hS _ _
   refine ⟨C, hbd, hfin, hproj, ⟨?_⟩⟩
   exact DerivedCategory.Q.mapIso
-      ((Functor.mapHomologicalComplexCompIso (F := tilde.functor (CommRingCat.of A)) (G := ε)
+      ((Functor.mapHomologicalComplexCompIso (F := AlgebraicGeometry.tilde.functor (CommRingCat.of A)) (G := ε)
         (Iso.refl (representedTilde B S hS hA p))
         (ComplexShape.up ℤ)).app C).symm ≪≫
     (ε.mapDerivedCategoryFactors.app _).symm ≪≫
     ε.mapDerivedCategory.mapIso
-      ((((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors).app C).symm ≪≫
-        (tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eC.symm ≪≫ eM) ≪≫ eN
+      ((((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors).app C).symm ≪≫
+        (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eC.symm ≪≫ eM) ≪≫ eN
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

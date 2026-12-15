@@ -90,17 +90,19 @@ cartesian over `W` along `t`. Quasi-compactness then transfers along a surjectio
 * [Stacks Project, Tag 044G](https://stacks.math.columbia.edu/tag/044G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Inverse images, for the subspace cut out by a set of points -/
 
@@ -118,7 +120,7 @@ private theorem range_pointsMap_ι_preimage
       pointsMap B S hS F' f ⁻¹' Set.range (pointsMap B S hS W.toFunctor W.ι) := by
   simpa only [Set.image_univ, Set.preimage_univ] using
     (preimage_image_pointsMap_of_isPullback B S hS
-      (Subfunctor.isPullback_preimage f W) Set.univ).symm
+      (CategoryTheory.Subfunctor.isPullback_preimage f W) Set.univ).symm
 
 /-! ### The saturation of a subspace under the source and target maps -/
 
@@ -306,7 +308,7 @@ theorem isQuasiCompactSpace_sourceSaturation (G : GroupoidInAlgebraicSpaces B S 
     (ht : IsQuasiCompact B S hS G.target.hom) (W : Subfunctor G.objects.obj)
     (hW : IsOpenSubspace B S hS W) (hWqc : IsQuasiCompactSpace B S hS W.toFunctor) :
     IsQuasiCompactSpace B S hS (sourceSaturation B S hS G W).toFunctor := by
-  have hsq := Subfunctor.isPullback_preimage G.target.hom W
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage G.target.hom W
   have hPalg : IsAlgebraicSpace B S hS (W.preimage G.target.hom).toFunctor :=
     AlgebraicGeometry.isAlgebraicSpace_of_iso B S hS hsq.isoPullback
       (isAlgebraicSpace_pullback B S hS W.ι G.target.hom hW.1 G.arrows.property
@@ -365,3 +367,4 @@ theorem exists_isZariskiCover_isInvariantOpen_isQuasiCompactSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

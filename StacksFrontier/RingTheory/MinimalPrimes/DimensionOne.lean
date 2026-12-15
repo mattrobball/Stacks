@@ -61,9 +61,11 @@ component exactly when `c` sends it there. The dimension bookkeeping, which is w
 geometric source spends its argument, is discharged once and for all here.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {A : Type*} [CommRing A]
 
@@ -79,6 +81,7 @@ theorem ringKrullDim_quotient_asIdeal_eq_krullDim_Ici (q : PrimeSpectrum A) :
 end PrimeSpectrum
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {A : Type*} [CommRing A]
 
@@ -170,3 +173,4 @@ theorem minimalPrimes_eq_setOf_mem_minimalPrimes_of_ringKrullDim_eq_one [IsLocal
 end Ideal
 
 end
+end Stacks

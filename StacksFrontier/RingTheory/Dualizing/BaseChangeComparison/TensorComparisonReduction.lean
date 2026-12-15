@@ -42,8 +42,8 @@ file covers a tag.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
-open CochainComplex.DerivedExtensionScalars
+open CategoryTheory CategoryTheory.Functor _root_.Stacks.StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 
 namespace Stacks.CategoryTheory.BaseChange
 
@@ -85,11 +85,11 @@ universe uR uA uRp v
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
-attribute [local instance] extendScalarsAdditiveOfRingHom
+attribute [local instance] Stacks.Dualizing.extendScalarsAdditiveOfRingHom
 
 variable {R : Type uR} {A : Type uA} {R' : Type uRp} [CommRing R] [CommRing A] [CommRing R']
   [Algebra R A] [Algebra R R']
-  (hTor : RingTheory.TorIndependence.TorIndependent R A R')
+  (hTor : Stacks.RingTheory.TorIndependence.TorIndependent R A R')
   (baseChangeR :
     DerivedCategory (ModuleCat.{max v uR uA uRp} R) ⥤
       DerivedCategory (ModuleCat.{max v uR uA uRp} R'))
@@ -130,38 +130,38 @@ variable [hf : Ff.IsLeftDerivedFunctor alphaf
 include hf hA hR hi in
 /-- **The tensor-comparison obligation transfers along an isomorphism.** If
 `Dualizing.TensorComparisonCompatibility` holds at `X` and `X ≅ Y` in `D(R)`, it holds at `Y`. -/
-theorem tensorComparisonCompatibility_of_iso
+theorem _root_.Stacks.Dualizing.tensorComparisonCompatibility_of_iso
     {X Y : DerivedCategory (ModuleCat.{max v uR uA uRp} R)} (e : X ≅ Y)
-    (h : TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
+    (h : Stacks.Dualizing.TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
       Ff alphaf Fi alphai X) :
-    TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
+    Stacks.Dualizing.TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
       Ff alphaf Fi alphai Y := by
   replace h : _ = _ := h
   change _ = _
-  have hmu := derivedTensorBaseChange_naturality.{uR, uRp, max v uA}
+  have hmu := Stacks.Dualizing.derivedTensorBaseChange_naturality.{uR, uRp, max v uA}
     (algebraMap R R') baseChangeR comparisonR e.hom
-    (𝟙 (derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)))
+    (𝟙 (Stacks.Dualizing.derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)))
   rw [baseChangeR.map_id] at hmu
   have hcomp := Stacks.CategoryTheory.BaseChange.tensorComparisonOfIso_naturality
-    (derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp} (algebraMap R A) Ff alphaf)
-    (derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
+    (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uR, uA, max v uRp} (algebraMap R A) Ff alphaf)
+    (Stacks.Dualizing.derivedExtendRestrictScalarsTensorIso.{uRp, max uA uRp, max v uR}
       (Algebra.TensorProduct.includeRight :
         R' →ₐ[R] TensorProduct R A R').toRingHom Fi alphai)
-    (derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
+    (Stacks.Dualizing.derivedBaseChangeSquareIso Ff alphaf baseChangeA comparisonA baseChangeR comparisonR
       Fi alphai)
-    (restrictionBaseChangeIsoGeneral hTor baseChangeR comparisonR hR baseChangeA
+    (Stacks.Dualizing.restrictionBaseChangeIsoGeneral hTor baseChangeR comparisonR hR baseChangeA
       comparisonA hA) e.hom
-  rw [derivedExtendRestrictScalarsTensorFunctor_map,
-    derivedExtendRestrictScalarsTensorFunctor_map] at hcomp
+  rw [Stacks.Dualizing.derivedExtendRestrictScalarsTensorFunctor_map,
+    Stacks.Dualizing.derivedExtendRestrictScalarsTensorFunctor_map] at hcomp
   refine (Iso.cancel_iso_hom_left
     ((derivedHomAdjunctionOverRing.{uRp, max v uR uA uRp,
         max v uR uA uRp + 1} R').tensor.mapIso
       ((baseChangeR.mapIso e).prod (Iso.refl (baseChangeR.obj
-        (derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)))))) _ _).mp ?_
+        (Stacks.Dualizing.derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)))))) _ _).mp ?_
   have hpair : ((baseChangeR.mapIso e).prod (Iso.refl (baseChangeR.obj
-        (derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A))))).hom =
+        (Stacks.Dualizing.derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A))))).hom =
       (baseChangeR.map e.hom,
-        𝟙 (baseChangeR.obj (derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)))) := rfl
+        𝟙 (baseChangeR.obj (Stacks.Dualizing.derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)))) := rfl
   dsimp only [CategoryTheory.Functor.mapIso_hom]
   rw [hpair]
   refine Eq.trans (Category.assoc _ _ _).symm ?_
@@ -183,16 +183,16 @@ include hf hA hR hi in
 `Dualizing.TensorComparisonCompatibility` holds at the localization of every K-flat complex of
 `R`-modules, it holds at every object of `D(R)`, each of which is isomorphic to such a
 localization ([stacks 06Y4]). -/
-theorem tensorComparisonCompatibility_of_kFlat
+theorem _root_.Stacks.Dualizing.tensorComparisonCompatibility_of_kFlat
     (h : ∀ K : CochainComplex (ModuleCat.{max v uR uA uRp} R) ℤ,
-      CochainComplex.KFlat.{uR, max v uA uRp} K →
-      TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
+      Stacks.CochainComplex.KFlat.{uR, max v uA uRp} K →
+      Stacks.Dualizing.TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
         Ff alphaf Fi alphai (DerivedCategory.Q.obj K))
     (X : DerivedCategory (ModuleCat.{max v uR uA uRp} R)) :
-    TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
+    Stacks.Dualizing.TensorComparisonCompatibility hTor baseChangeR comparisonR baseChangeA comparisonA
       Ff alphaf Fi alphai X := by
-  obtain ⟨K, hK, ⟨e⟩⟩ := exists_kFlat_iso.{uR, max v uA uRp} X
-  exact tensorComparisonCompatibility_of_iso hTor baseChangeR comparisonR baseChangeA comparisonA
+  obtain ⟨K, hK, ⟨e⟩⟩ := Stacks.Dualizing.exists_kFlat_iso.{uR, max v uA uRp} X
+  exact Stacks.Dualizing.tensorComparisonCompatibility_of_iso hTor baseChangeR comparisonR baseChangeA comparisonA
     Ff alphaf Fi alphai e.symm (h K hK)
 
 end Dualizing

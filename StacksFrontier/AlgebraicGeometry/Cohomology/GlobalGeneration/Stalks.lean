@@ -46,11 +46,13 @@ coproduct presentation of the free sheaf into a direct sum of modules.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The stalk at `x` of the free sheaf of `O`-modules on `I`, presented as the coproduct of `I`
 copies of the stalk of the structure sheaf. -/
@@ -357,3 +359,4 @@ public theorem exists_stalkBasis_of_isIso_freeHom (s : I → F.sections)
   exact freeHom_stalk_single_germ O_X F s x i
 
 end AlgebraicGeometry
+end Stacks

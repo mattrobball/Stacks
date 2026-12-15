@@ -80,15 +80,17 @@ restriction.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Charts trivialising a module -/
@@ -151,7 +153,7 @@ theorem definingIdealAt_preimage_zeroScheme_eq (f : X ⟶ Y)
     (W : SmallEtale B S hS X.obj) (V : SmallEtale B S hS Y.obj)
     (q : (SmallEtale.toOver B S hS X.obj).obj W ⟶ (SmallEtale.toOver B S hS Y.obj).obj V)
     (hq : W.obj.hom ≫ f.hom = yoneda.map q ≫ V.obj.hom)
-    (hW : IsAffine (chartScheme W)) (hV : IsAffine (chartScheme V))
+    (hW : AlgebraicGeometry.IsAffine (chartScheme W)) (hV : AlgebraicGeometry.IsAffine (chartScheme V))
     (hVtriv : IsTrivialisingChart B S hS G V) :
     definingIdealAt B S hS X (preimageSubspace B S hS f (zeroScheme B S hS Y G s)) (op W) =
       sectionEvaluationIdealAt B S hS X ((modulePullback B S hS f).obj G)
@@ -159,8 +161,8 @@ theorem definingIdealAt_preimage_zeroScheme_eq (f : X ⟶ Y)
   obtain ⟨e, hcompat, hfree⟩ := hVtriv
   obtain ⟨Z, hZ⟩ :=
     exists_definingIdealAt_eq_sectionEvaluationIdealAt_of_isInvertible B S hS Y G s hinv
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) := hW
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   let d : ChartDiagram B S hS X.obj Y.obj f.hom := ⟨W, V, q, hq⟩
   refine Eq.trans
     (definingIdealAt_preimage_eq_map_chartDiagram B S hS f (zeroScheme B S hS Y G s) d) ?_
@@ -181,7 +183,7 @@ theorem definingIdealAt_preimage_zeroScheme_eq_of_isAffine (f : X ⟶ Y)
     (G : Modules.{u, u} B S hS Y.obj Y.property) (s : G.sections)
     (hinv : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS Y)
       (structureRingSheaf B S hS Y).property G)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (chartScheme U)) :
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (chartScheme U)) :
     definingIdealAt B S hS X (preimageSubspace B S hS f (zeroScheme B S hS Y G s)) (op U) =
       sectionEvaluationIdealAt B S hS X ((modulePullback B S hS f).obj G)
         (modulePullbackSections B S hS f G s) U := by
@@ -192,7 +194,7 @@ theorem definingIdealAt_preimage_zeroScheme_eq_of_isAffine (f : X ⟶ Y)
     ((modulePullback B S hS f).obj G) hqc'
     (SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite
       (isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X _ hinv').isFiniteLocallyFreeOnSite)
-  have hUaff : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) := hU
+  have hUaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) := hU
   -- the cover-density input: the condition on the charts of `Y`
   have hcov := mem_topology_of_hasAffineChartDiagramWith B S hS (IsTrivialisingChart B S hS G) f
     (fun φ h ↦ isTrivialisingChart_of_hom B S hS G φ h)
@@ -235,7 +237,7 @@ theorem definingIdealAt_preimage_zeroScheme_eq_of_isAffine (f : X ⟶ Y)
           exact definingIdealAt_map B S hS X _ h.op _ hm }
       (hcov _ ?_) fun Wa m hm ↦ hm
     intro Wa m hWa
-    have hWaaff : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S
+    have hWaaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S
         hS).obj Wa) :=
       hWa.1
     change chartRestrict (hF := X.property) m a ∈ _
@@ -281,3 +283,4 @@ theorem zeroScheme_modulePullback_eq_preimage (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

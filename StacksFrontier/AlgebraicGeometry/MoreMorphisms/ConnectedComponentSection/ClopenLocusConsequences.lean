@@ -36,13 +36,15 @@ Tag 055G alone, plus — for 055Q and 055R — the stability of `X⁰` under gen
 * [Stacks Project, Tag 055R](https://stacks.math.columbia.edu/tag/055R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -58,7 +60,7 @@ presentation with a specified section, the union of the connected components of 
 containing the section is locally constructible in the source. -/
 theorem isLocallyConstructible_locus_of_geometricallyConnected
     (H : GeometricallyConnectedAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] :
     IsLocallyConstructible D.locus :=
   isLocallyConstructible_locus_of_clopenLocus
     (clopenLocusAfterShrinking_of_geometricallyConnected H) D
@@ -68,7 +70,7 @@ under generalization. The locus `X⁰` is a neighbourhood of the selected connec
 the fibre over `y`. -/
 theorem locus_mem_nhdsSet_fiberComponent_of_specializes'
     (H : GeometricallyConnectedAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f] (y : D.Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] (y : D.Y)
     (hgen : ∀ x ∈ D.locus, ∀ x' : D.X, x' ⤳ x → x' ∈ D.locus) :
     D.locus ∈ 𝓝ˢ (D.f.fiberι y '' D.fiberComponent y) :=
   locus_mem_nhdsSet_fiberComponent_of_specializes D y
@@ -78,7 +80,7 @@ theorem locus_mem_nhdsSet_fiberComponent_of_specializes'
 under generalization. The locus `X⁰` is open in the source. -/
 theorem isOpen_locus_of_specializes
     (H : GeometricallyConnectedAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f]
     (hgen : ∀ x ∈ D.locus, ∀ x' : D.X, x' ⤳ x → x' ∈ D.locus) :
     IsOpen D.locus := by
   rw [isOpen_iff_mem_nhds]
@@ -92,3 +94,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,15 +35,17 @@ All in the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 01Z4](https://stacks.math.columbia.edu/tag/01Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Covering
 
@@ -85,7 +87,7 @@ theorem exists_stage_preimage_eq_univ_of_baseChangeSizeBounded {ν : Cardinal.{u
     obtain ⟨y, hy⟩ := hsurj (pointsMap B S hS (D.obj j.left) (D.map j.hom) x)
     obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS (C.isPullback j) x y hy.symm
     exact ⟨w, hw⟩
-  have _ : ∀ j, IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
+  have _ : ∀ j, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
   have _ : ∀ j, CompactSpace (C.schemeDiagram.obj j) := fun j ↦ inferInstance
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
@@ -421,7 +423,7 @@ end Covering
 
 section AffineStage
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : Iᵒᵖ ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
@@ -467,18 +469,18 @@ theorem exists_isAffineSpace_preimage_of_isAffineSpace_preimage_limit_of_isCutof
   have hpre : ∀ j, IsOpenSubspace B S hS (V.preimage (τ.app j)) := fun j ↦
     isOpenSubspace_preimage B S hS (τ.app j) V (hD (op i₀)) (hD (G.obj j)) hV
   have hfrom : ∀ j, IsAffineHom B S hS (V.fromPreimage (τ.app j)) := fun j ↦
-    isAffineHom_of_isPullback' B S hS (Subfunctor.isPullback_fromPreimage V (τ.app j)).flip
+    isAffineHom_of_isPullback' B S hS (CategoryTheory.Subfunctor.isPullback_fromPreimage V (τ.app j)).flip
       (hAffine (homOfLE j.unop.property).op)
   have hVqs : IsAbsolutelyQuasiSeparated B S hS hZ V.toFunctor :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hV.1 (hQs (op i₀))
       (isQuasiSeparated_of_isSeparated B S hS
         (isSeparated_of_isImmersion B S hS (isImmersion_of_isOpenImmersion B S hS hV.2)))
   let E : DescentSituation B S hS hZ (LimitTail I i₀) :=
-    { system := Subfunctor.preimageDiagram τ V
+    { system := CategoryTheory.Subfunctor.preimageDiagram τ V
       algebraicSpace := fun j ↦ (hpre (op j)).1
       transition_affine := fun {_ _} φ ↦
         isAffineHom_of_isPullback' B S hS
-          (Subfunctor.isPullback_preimageDiagram_map τ V φ).flip (hAffine (G.map φ))
+          (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V φ).flip (hAffine (G.map φ))
       quasiCompact := fun j ↦
         isQuasiCompactSpace_source_of_isQuasiCompact B S hS hV.1 hVqc
           (isQuasiCompact_of_isAffineHom' B S hS (V.fromPreimage (τ.app (op j)))
@@ -487,15 +489,15 @@ theorem exists_isAffineSpace_preimage_of_isAffineSpace_preimage_limit_of_isCutof
         isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ (hpre (op j)).1 hVqs
           (isQuasiSeparated_of_isAffineHom B S hS (V.fromPreimage (τ.app (op j)))
             (hpre (op j)).1 hV.1 (hfrom (op j)))
-      limitCone := Subfunctor.preimageCone τ V hσ
-      isLimit := Subfunctor.isLimitPreimageCone τ V hσ hcg
+      limitCone := CategoryTheory.Subfunctor.preimageCone τ V hσ
+      isLimit := CategoryTheory.Subfunctor.isLimitPreimageCone τ V hσ hcg
       limitAlgebraicSpace := hW.isAlgebraicSpace
       base := ⟨i₀, le_rfl⟩ }
   have hEc : IsCutoffBoundedSystem B S hS E.system :=
     isCutoffBoundedSystem_of_preorder B S hS ((Cardinal.mk_subtype_le _).trans_lt hDc.mk_lt)
       (baseChangeSizeBounded_of_natTrans_mono B S hS (D := G ⋙ D)
         { app := fun j ↦ (V.preimage (τ.app j)).ι
-          naturality := fun j k φ ↦ (Subfunctor.isPullback_preimageDiagram_map τ V φ).w }
+          naturality := fun j k φ ↦ (CategoryTheory.Subfunctor.isPullback_preimageDiagram_map τ V φ).w }
         (fun j ↦ show Mono (V.preimage (τ.app j)).ι from
           (NatTrans.mono_iff_mono_app _).2 fun _ ↦ (mono_iff_injective _).2 Subtype.val_injective)
         (fun j ↦ hD _) (fun φ ↦ hAffine _)
@@ -508,7 +510,7 @@ end AffineStage
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
 
 /-- In the situation of Stacks 084R — a directed inverse system of quasi-compact and
 quasi-separated algebraic spaces over `S` with affine transition morphisms, together with a
@@ -580,8 +582,8 @@ theorem exists_isRepresentable_system_obj_of_isTerminal_of_isCutoffBoundedSystem
 by the cutoff (`AlgebraicGeometry.Space.IsCutoffBoundedSystem`) and the limit is a scheme, then
 some stage is a scheme. -/
 theorem exists_isRepresentable_system_obj_of_isCutoffBoundedSystem {B : BigFppfSite.{u}}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
-    (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I)
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+    (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I)
     (hDc : IsCutoffBoundedSystem B _ hZ D.system) (hX : D.limitCone.pt.IsRepresentable) :
     ∃ i, (D.system.obj (op i)).IsRepresentable :=
   D.exists_isRepresentable_system_obj_of_isTerminal_of_isCutoffBoundedSystem terminalIsTerminal
@@ -592,3 +594,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

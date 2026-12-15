@@ -53,7 +53,7 @@ the conclusions of the tag, for the reindexings `α = β = (· + c)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
-open InverseSequence
+open _root_.Stacks.InverseSequence
 
 universe v v' u u' w
 
@@ -93,14 +93,14 @@ variable {X : Scheme.{u}}
 /-- The inverse sequence `n ↦ H^p(𝓘^n𝓕^•)` of the cohomology sheaves of the ideal-power
 subcomplexes, with the canonical transitions. -/
 def cohomologySystem {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
-    (S : IdealPowerComplexSystem I F) (p : ℤ) : ℕᵒᵖ ⥤ X.Modules :=
+    (S : AlgebraicGeometry.IdealPowerComplexSystem I F) (p : ℤ) : ℕᵒᵖ ⥤ X.Modules :=
   Functor.ofOpSequence (X := fun n => S.cohomology n p)
     (fun n => S.cohomologyTransition n p)
 
 /-- The `n`-th term of `cohomologySystem S p` is `H^p(𝓘^n𝓕^•)`. -/
 @[simp]
 lemma cohomologySystem_obj {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
-    (S : IdealPowerComplexSystem I F) (p : ℤ) (n : ℕ) :
+    (S : AlgebraicGeometry.IdealPowerComplexSystem I F) (p : ℤ) (n : ℕ) :
     (cohomologySystem S p).obj (op n) = S.cohomology n p :=
   rfl
 
@@ -111,7 +111,7 @@ def idealPowerSystem (I : X.IdealSheafData) (M : X.Modules) : ℕᵒᵖ ⥤ X.Mo
     (X := fun n : ℕ =>
       ((Stacks.Algebraization.idealPowerMultiple I n M).toSheafOfModules : X.Modules))
     (fun n : ℕ =>
-      subHom (idealPowerMultiple_antitone I M (Nat.le_succ n)))
+      AlgebraicGeometry.subHom (AlgebraicGeometry.idealPowerMultiple_antitone I M (Nat.le_succ n)))
 
 /-- The `n`-th term of `idealPowerSystem I M` is the subsheaf `𝓘^n M`. -/
 @[simp]
@@ -124,17 +124,17 @@ lemma idealPowerSystem_obj (I : X.IdealSheafData) (M : X.Modules) (n : ℕ) :
 `𝓘^m M ⟶ 𝓘^n M`. -/
 lemma tr_idealPowerSystem (I : X.IdealSheafData) (M : X.Modules) {m n : ℕ} (h : n ≤ m) :
     tr (idealPowerSystem I M) h =
-      subHom (idealPowerMultiple_antitone I M h) :=
+      AlgebraicGeometry.subHom (AlgebraicGeometry.idealPowerMultiple_antitone I M h) :=
   tr_ofOpSequence_eq _
-    (fun _ _ h => subHom (idealPowerMultiple_antitone I M h))
-    (fun n => subHom_rfl (Stacks.Algebraization.idealPowerMultiple I n M))
-    (fun _ _ _ _ _ => subHom_comp _ _) (fun _ => rfl) h
+    (fun _ _ h => AlgebraicGeometry.subHom (AlgebraicGeometry.idealPowerMultiple_antitone I M h))
+    (fun n => AlgebraicGeometry.subHom_rfl (Stacks.Algebraization.idealPowerMultiple I n M))
+    (fun _ _ _ _ _ => AlgebraicGeometry.subHom_comp _ _) (fun _ => rfl) h
 
 /-- The transition of the cohomology sequence from level `m` to level `n` is any family of maps
 satisfying the first three conclusions of [Stacks, Tag 0G4R] — in particular the family `τ` that
 tag supplies. -/
 lemma tr_cohomologySystem {I : X.IdealSheafData} {F : CochainComplex X.Modules ℤ}
-    (S : IdealPowerComplexSystem I F) (p : ℤ)
+    (S : AlgebraicGeometry.IdealPowerComplexSystem I F) (p : ℤ)
     (τ : ∀ m n : ℕ, n ≤ m → (S.cohomology m p ⟶ S.cohomology n p))
     (hid : ∀ n : ℕ, τ n n le_rfl = 𝟙 (S.cohomology n p))
     (hcomp : ∀ (k m n : ℕ) (hkm : m ≤ k) (hmn : n ≤ m),
@@ -163,8 +163,8 @@ the ideal powers. -/
 @[stacks 0G4R "the pro-isomorphism, packaged as a `ProIso` of the two inverse sequences
 `n ↦ H^p(I^n F^•)` and `n ↦ I^n H^p(F^•)`; the underlying data and its equations are
 `Stacks.Duality.cohomologyIdealPowers_proIsomorphic`."]
-theorem cohomologyIdealPowersProIso [IsNoetherian X] (hF : TermsCoherent F)
-    (S : IdealPowerComplexSystem I F) :
+theorem cohomologyIdealPowersProIso [AlgebraicGeometry.IsNoetherian X] (hF : TermsCoherent F)
+    (S : AlgebraicGeometry.IdealPowerComplexSystem I F) :
     Nonempty (ProIso (cohomologySystem S p) (idealPowerSystem I (F.homology p))) := by
   obtain ⟨τ, hτid, hτcomp, hτsucc, -, c, -, ρ, ψ, -, -, -, -, -, -, forward, backward, -, -,
     hfnat, hbnat, hfb, hbf⟩ := cohomologyIdealPowers_proIsomorphic I F p hF S
@@ -193,11 +193,11 @@ theorem cohomologyIdealPowersProIso [IsNoetherian X] (hF : TermsCoherent F)
 The case that matters is `H = DerivedCategory.singleFunctor X.Modules p`, which places both
 sequences in cohomological degree `p`: that is the form `CategoryTheory.RestrictionLifting`, and
 hence the core case of [Stacks, Tag 0G2H], is stated in. -/
-theorem cohomologyIdealPowersProIso_comp [IsNoetherian X] (hF : TermsCoherent F)
-    (S : IdealPowerComplexSystem I F) {𝒟 : Type u'} [Category.{v'} 𝒟] (H : X.Modules ⥤ 𝒟) :
+theorem cohomologyIdealPowersProIso_comp [AlgebraicGeometry.IsNoetherian X] (hF : TermsCoherent F)
+    (S : AlgebraicGeometry.IdealPowerComplexSystem I F) {𝒟 : Type u'} [Category.{v'} 𝒟] (H : X.Modules ⥤ 𝒟) :
     Nonempty (ProIso (cohomologySystem S p ⋙ H)
       (idealPowerSystem I (F.homology p) ⋙ H)) :=
-  (cohomologyIdealPowersProIso I F p hF S).map fun e => Pro.proIsoWhiskerRight e H
+  (cohomologyIdealPowersProIso I F p hF S).map fun e => CategoryTheory.Pro.proIsoWhiskerRight e H
 
 end Stacks.Duality
 

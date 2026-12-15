@@ -50,15 +50,17 @@ completion; over the completion, the scheme-theoretic dominance of `c₁'` comes
 * [Stacks Project, Tag 0E89](https://stacks.math.columbia.edu/tag/0E89)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 local instance (priority := high) hasPullbacks_presheaf_fpqcDescentAlongDominant :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
@@ -253,3 +255,4 @@ theorem exists_iso_desc_of_isFpqcCovering_of_schemeTheoreticImageSubfunctor_eq_t
 end AlgebraicGeometry.Space
 
 end
+end Stacks

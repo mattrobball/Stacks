@@ -55,7 +55,7 @@ namespace AddCommGrpCat
 /-- **An element of a stage of a filtered colimit of abelian groups with image zero in the
 colimit vanishes at a later stage.** The index is a small category in the universe `u` and the
 groups are in `u + 1`, the universes of the cohomology of the schemes of `Scheme.{u}`. -/
-theorem exists_map_eq_zero_of_isColimit {K : Type u} [SmallCategory K] [IsFiltered K]
+theorem _root_.Stacks.AddCommGrpCat.exists_map_eq_zero_of_isColimit {K : Type u} [SmallCategory K] [IsFiltered K]
     {F : K ⥤ AddCommGrpCat.{u + 1}} {c : Cocone F} (hc : IsColimit c) {k : K} (y : F.obj k)
     (hy : c.ι.app k y = 0) : ∃ (l : K) (f : k ⟶ l), F.map f y = 0 := by
   have : PreservesFilteredColimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) :=
@@ -188,13 +188,13 @@ theorem exists_fg_restriction_eq_zero
     ∃ A : Subalgebra k k', A.FG ∧ etaleCohomologyRestrictionMap.{u, u + 1, u + 1}
       (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k A)))) F q x = 0 := by
   let E := commAlgCatEquivUnder (CommRingCat.of k)
-  let B := FieldExtensionDescent.subalgebraDiagram k k' ⋙ E.functor
-  let cB := E.functor.mapCocone (FieldExtensionDescent.subalgebraCocone k k')
+  let B := AlgebraicGeometry.FieldExtensionDescent.subalgebraDiagram k k' ⋙ E.functor
+  let cB := E.functor.mapCocone (AlgebraicGeometry.FieldExtensionDescent.subalgebraCocone k k')
   have h03Q6 := isIso_colimitDesc_algebraCohomologyCocone (CommRingCat.of k) B cB f F
-    (isColimitOfPreserves E.functor (FieldExtensionDescent.isColimitSubalgebraCocone k k')) q
+    (isColimitOfPreserves E.functor (AlgebraicGeometry.FieldExtensionDescent.isColimitSubalgebraCocone k k')) q
   have hcol : IsColimit (algebraCohomologyCocone (CommRingCat.of k) B cB f F q) :=
     IsColimit.ofPointIso (colimit.isColimit _) (i := h03Q6)
-  let i₀ : FieldExtensionDescent.FGSubalgebra k k' := ⟨⊥, Subalgebra.fg_bot⟩
+  let i₀ : AlgebraicGeometry.FieldExtensionDescent.FGSubalgebra k k' := ⟨⊥, Subalgebra.fg_bot⟩
   let y : Sheaf.H.{u + 1, u + 1} (algebraLevelSheaf (CommRingCat.of k) B f F i₀) q :=
     sheafHRestriction (pullback.snd (Spec.map (B.obj i₀).hom) f) (𝟙 _) q x
   have hdie := (restrictionMap_fst_eq_zero_iff f (Spec.map cB.pt.hom) x).mp hx

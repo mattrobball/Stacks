@@ -122,7 +122,7 @@ kernel of that closed immersion is contained in its own kernel.  The forward dir
 monotonicity of the kernel under precomposition; the backward direction is the universal property
 `AlgebraicGeometry.IsClosedImmersion.lift`. -/
 @[ega "I 9.5.1" "criterion"]
-theorem Scheme.Hom.exists_comp_eq_iff_ker_le {X Y Z : Scheme.{u}} (i : Z ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_comp_eq_iff_ker_le {X Y Z : Scheme.{u}} (i : Z ⟶ Y)
     [IsClosedImmersion i] (g : X ⟶ Y) :
     (∃ h : X ⟶ Z, h ≫ i = g) ↔ i.ker ≤ g.ker :=
   ⟨fun ⟨h, hh⟩ ↦ hh ▸ h.le_ker_comp i,
@@ -136,7 +136,7 @@ Local finite presentation is Zariski-local at the source, and on the affine open
 map followed by an isomorphism and an open immersion; a quotient by a finitely generated ideal is
 a ring map of finite presentation. -/
 @[ega "IV 8.6.1" "Sufficient direction"]
-theorem Scheme.IdealSheafData.locallyOfFinitePresentation_subschemeι {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.locallyOfFinitePresentation_subschemeι {X : Scheme.{u}}
     (J : X.IdealSheafData) (hJ : ∀ U : X.affineOpens, (J.ideal U).FG) :
     LocallyOfFinitePresentation J.subschemeι := by
   have hlocal : IsZariskiLocalAtSource @LocallyOfFinitePresentation :=
@@ -163,7 +163,7 @@ finitely generated on every affine open: on the affine open `Spec (Γ(X, U) ⧸ 
 ring map is the quotient map, so its kernel `J(U)` is finitely generated because a surjection
 between finitely presented algebras has finitely generated kernel. -/
 @[ega "IV 8.6.1" "Necessary direction", sga "3 XI 6.4" "Forward implication"]
-theorem Scheme.IdealSheafData.fg_ideal_of_locallyOfFinitePresentation_subschemeι
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.fg_ideal_of_locallyOfFinitePresentation_subschemeι
     {X : Scheme.{u}} (J : X.IdealSheafData) (h : LocallyOfFinitePresentation J.subschemeι)
     (U : X.affineOpens) : (J.ideal U).FG := by
   have hV : IsAffineOpen (J.subschemeι ⁻¹ᵁ U.val) := by
@@ -183,11 +183,11 @@ theorem Scheme.IdealSheafData.fg_ideal_of_locallyOfFinitePresentation_subscheme�
 /-- The closed immersion cut out by an ideal sheaf is locally of finite presentation exactly when
 the ideal sheaf is finitely generated on every affine open. -/
 @[ega "IV 8.6.1"]
-theorem Scheme.IdealSheafData.locallyOfFinitePresentation_subschemeι_iff {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.locallyOfFinitePresentation_subschemeι_iff {X : Scheme.{u}}
     (J : X.IdealSheafData) :
     LocallyOfFinitePresentation J.subschemeι ↔ ∀ U : X.affineOpens, (J.ideal U).FG :=
-  ⟨fun h ↦ J.fg_ideal_of_locallyOfFinitePresentation_subschemeι h,
-    J.locallyOfFinitePresentation_subschemeι⟩
+  ⟨fun h ↦ (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.fg_ideal_of_locallyOfFinitePresentation_subschemeι J h),
+    (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.locallyOfFinitePresentation_subschemeι J)⟩
 
 end AlgebraicGeometry
 
@@ -205,7 +205,7 @@ abbrev IsoFactorizationCriterion {Z : Scheme.{u}} (i : Z ⟶ D.S) : Prop :=
 noncomputable def representableByOfIsoFactorizationCriterion {Z : Scheme.{u}} (i : Z ⟶ D.S)
     (hmono : Mono i) (hi : D.IsoFactorizationCriterion i) :
     D.isomorphismFunctor.RepresentableBy (Over.mk i) :=
-  FreeAtGenericPointsSituation.representableByOfSubsingleton _ (Over.mk i) hmono fun T ↦
+  AlgebraicGeometry.FreeAtGenericPointsSituation.representableByOfSubsingleton _ (Over.mk i) hmono fun T ↦
     (D.isomorphismFunctor_obj_nonempty_iff T).trans <| (hi T).trans
       ⟨fun ⟨g, hg⟩ ↦ ⟨Over.homMk g hg⟩, fun ⟨f⟩ ↦ ⟨f.left, Over.w f⟩⟩
 
@@ -228,7 +228,7 @@ abbrev IsFlatteningIdeal (J : D.S.IdealSheafData) : Prop :=
 factorization criterion. -/
 private theorem isoFactorizationCriterion_subschemeι {J : D.S.IdealSheafData}
     (hJ : D.IsFlatteningIdeal J) : D.IsoFactorizationCriterion J.subschemeι := fun T ↦ by
-  rw [hJ T, Scheme.Hom.exists_comp_eq_iff_ker_le J.subschemeι T.hom,
+  rw [hJ T, AlgebraicGeometry.Scheme.Hom.exists_comp_eq_iff_ker_le J.subschemeι T.hom,
     Scheme.IdealSheafData.ker_subschemeι]
 
 /-- The closed subscheme cut out by a flattening ideal sheaf represents the isomorphism
@@ -247,7 +247,7 @@ theorem isFlatteningIdeal_ker_of_representableBy {W : Over D.S} [IsClosedImmersi
     (e : D.isomorphismFunctor.RepresentableBy W) : D.IsFlatteningIdeal W.hom.ker := by
   intro T
   rw [D.isoFactorizationCriterion_of_representableBy e T,
-    Scheme.Hom.exists_comp_eq_iff_ker_le W.hom T.hom]
+    AlgebraicGeometry.Scheme.Hom.exists_comp_eq_iff_ker_le W.hom T.hom]
 
 /-- A flattening ideal sheaf is unique: each of two of them dies on the closed subscheme cut out
 by the other. -/
@@ -288,13 +288,13 @@ theorem exists_isFlatteningIdeal_fg_iff :
       ∃ W : Over D.S, IsClosedImmersion W.hom ∧ LocallyOfFinitePresentation W.hom ∧
         Nonempty (D.isomorphismFunctor.RepresentableBy W) := by
   refine ⟨fun ⟨J, hJ, hfg⟩ ↦ ⟨Over.mk J.subschemeι,
-    inferInstanceAs (IsClosedImmersion J.subschemeι), J.locallyOfFinitePresentation_subschemeι hfg,
+    inferInstanceAs (IsClosedImmersion J.subschemeι), (AlgebraicGeometry.Scheme.IdealSheafData.locallyOfFinitePresentation_subschemeι J hfg),
     ⟨D.representableByOfIsoFactorizationCriterion J.subschemeι inferInstance
       (D.isoFactorizationCriterion_subschemeι hJ)⟩⟩,
     fun ⟨W, hci, hlfp, e⟩ ↦ ?_⟩
   have := hci
   refine ⟨W.hom.ker, D.isFlatteningIdeal_ker_of_representableBy e.some, fun U ↦ ?_⟩
-  refine W.hom.ker.fg_ideal_of_locallyOfFinitePresentation_subschemeι ?_ U
+  refine (AlgebraicGeometry.Scheme.IdealSheafData.fg_ideal_of_locallyOfFinitePresentation_subschemeι W.hom.ker) ?_ U
   have hfac : inv W.hom.toImage ≫ W.hom = W.hom.ker.subschemeι := by
     rw [IsIso.inv_comp_eq]
     exact (Scheme.Hom.toImage_imageι W.hom).symm
@@ -322,8 +322,8 @@ theorem isomorphismFunctor_representableBy_closedImmersion
     (D : ModuleMapBaseChangeSituation.{u})
     [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
     [D.F.IsFinitePresentation] [D.F.IsFiniteType] [Epi D.hom]
-    (_hflat : IsFlatOver D.f.toLRSHom.toShHom D.F)
-    (_hpure : IsPureRelative D.f D.F)
+    (_hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F)
+    (_hpure : AlgebraicGeometry.IsPureRelative D.f D.F)
     (hJ : ∃ J : D.S.IdealSheafData, D.IsFlatteningIdeal J) :
     ∃ W : Over D.S, IsClosedImmersion W.hom ∧
       Nonempty (D.isomorphismFunctor.RepresentableBy W) :=
@@ -345,18 +345,18 @@ theorem finitePresentation_of_representableBy_isomorphismFunctor
     (D : ModuleMapBaseChangeSituation.{u})
     [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
     [D.F.IsFinitePresentation] [D.F.IsFiniteType] [D.G.IsFinitePresentation] [Epi D.hom]
-    (_hflat : IsFlatOver D.f.toLRSHom.toShHom D.F)
-    (_hpure : IsPureRelative D.f D.F)
+    (_hflat : AlgebraicGeometry.IsFlatOver D.f.toLRSHom.toShHom D.F)
+    (_hpure : AlgebraicGeometry.IsPureRelative D.f D.F)
     (hJ : ∃ J : D.S.IdealSheafData, D.IsFlatteningIdeal J ∧
       ∀ U : D.S.affineOpens, (J.ideal U).FG)
     (W : Over D.S) (hW : Nonempty (D.isomorphismFunctor.RepresentableBy W)) :
-    FinitePresentation W.hom := by
+    AlgebraicGeometry.FinitePresentation W.hom := by
   obtain ⟨J, hJ, hfg⟩ := hJ
   have e₀ := D.representableByOfIsoFactorizationCriterion J.subschemeι inferInstance
     (D.isoFactorizationCriterion_subschemeι hJ)
-  exact FinitePresentation.mk
+  exact AlgebraicGeometry.FinitePresentation.mk
     (locallyOfFinitePresentation_hom_of_representableBy e₀ hW.some
-      (J.locallyOfFinitePresentation_subschemeι hfg))
+      ((AlgebraicGeometry.Scheme.IdealSheafData.locallyOfFinitePresentation_subschemeι J hfg)))
     (quasiCompact_hom_of_representableBy e₀ hW.some
       (inferInstanceAs (QuasiCompact J.subschemeι)))
     (quasiSeparated_hom_of_representableBy hW.some)

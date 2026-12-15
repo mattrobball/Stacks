@@ -183,7 +183,7 @@ isomorphism taking the class of a perfect object `K` of `D(𝒪_{Spec R})` which
 with `K₀(R)` by the Euler characteristic, which is where the alternating sum comes from. -/
 @[stacks 0FDH "affine_k0", sga "6 0 3.1" "special case", sga "6 VII 2.6" "special case"]
 theorem exists_addEquiv_K0_perfectDerivedCategory_spec :
-    ∃ e : Pretriangulated.K0 (PerfectDerivedCategory (Spec R)) ≃+ K0 (R : Type u),
+    ∃ e : CategoryTheory.Pretriangulated.K0 (PerfectDerivedCategory (Spec R)) ≃+ K0 (R : Type u),
       ∀ (K : PerfectDerivedCategory (Spec R)) (M : DerivedCategory (ModuleCat.{u} R))
         (Q : CochainComplex (ModuleCat.{u} (R : Type u)) ℤ) (a b : ℤ),
         Q.IsStrictlyGE a → Q.IsStrictlyLE b →
@@ -191,7 +191,7 @@ theorem exists_addEquiv_K0_perfectDerivedCategory_spec :
         (hprojective : ∀ i : ℤ, Module.Projective (R : Type u) (Q.X i)) →
         Nonempty (M ≅ DerivedCategory.Q.obj Q) →
         Nonempty (K.obj ≅ (tilde.functor R).mapDerivedCategory.obj M) →
-        e (Pretriangulated.K0.cls K) = ∑ i ∈ Finset.Icc a b,
+        e (CategoryTheory.Pretriangulated.K0.cls K) = ∑ i ∈ Finset.Icc a b,
           (i.negOnePow : ℤ) • K0.mk
             ({ carrier := Q.X i, finite := hfinite i, projective := hprojective i } :
               FGProj (R : Type u)) := by
@@ -210,7 +210,7 @@ theorem exists_addEquiv_K0_perfectDerivedCategory_spec :
   have : (perfEquiv R).IsTriangulated := Equivalence.IsTriangulated.mk' _ inferInstance
   let : (perfEquiv R).inverse.IsTriangulated := inferInstance
   obtain ⟨e₀, he₀⟩ := K0.exists_k0_perfectDerivedCategory_addEquiv (R : Type u)
-  refine ⟨(Pretriangulated.K0.mapEquiv (perfEquiv R)).symm.trans e₀, ?_⟩
+  refine ⟨(CategoryTheory.Pretriangulated.K0.mapEquiv (perfEquiv R)).symm.trans e₀, ?_⟩
   intro K M Q a b hge hle hfinite hprojective hMQ hKM
   obtain ⟨eKM⟩ := hKM
   have hM : (ObjectProperty.singleton ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
@@ -219,13 +219,13 @@ theorem exists_addEquiv_K0_perfectDerivedCategory_spec :
     exact (isPerfect_iff_of_iso R (eKM ≪≫ ((derivedTildeCompι R).app M).symm)).1 K.property
   set KP : (ObjectProperty.singleton ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
       (ModuleCat.of R R))).triangEnvelope.FullSubcategory := ⟨M, hM⟩ with hKPdef
-  have hcls : Pretriangulated.K0.mapEquiv (perfEquiv R) (Pretriangulated.K0.cls KP) =
-      Pretriangulated.K0.cls K := by
-    rw [Pretriangulated.K0.mapEquiv_cls]
-    exact Pretriangulated.K0.cls_eq_of_iso
+  have hcls : CategoryTheory.Pretriangulated.K0.mapEquiv (perfEquiv R) (CategoryTheory.Pretriangulated.K0.cls KP) =
+      CategoryTheory.Pretriangulated.K0.cls K := by
+    rw [CategoryTheory.Pretriangulated.K0.mapEquiv_cls]
+    exact CategoryTheory.Pretriangulated.K0.cls_eq_of_iso
       (Pperf.isoMk (((derivedTildeCompι R).app M) ≪≫ eKM.symm))
-  have hsymm : (Pretriangulated.K0.mapEquiv (perfEquiv R)).symm
-      (Pretriangulated.K0.cls K) = Pretriangulated.K0.cls KP := by
+  have hsymm : (CategoryTheory.Pretriangulated.K0.mapEquiv (perfEquiv R)).symm
+      (CategoryTheory.Pretriangulated.K0.cls K) = CategoryTheory.Pretriangulated.K0.cls KP := by
     rw [← hcls, AddEquiv.symm_apply_apply]
   rw [AddEquiv.trans_apply, hsymm]
   exact he₀ KP Q a b hge hle hfinite hprojective hMQ

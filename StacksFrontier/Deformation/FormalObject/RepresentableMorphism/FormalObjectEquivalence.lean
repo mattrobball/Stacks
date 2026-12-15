@@ -47,11 +47,12 @@ as completion followed by 2-Yoneda evaluation.
 * [Stacks Project, Tag 06SK](https://stacks.math.columbia.edu/tag/06SK)
 -/
 
+namespace Stacks
 universe u v w uF vF
 
 namespace Deformation
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -635,7 +636,7 @@ public noncomputable def representableMorphismFormalObjectEquivalence
       dsimp [qptR, qptL]
       exact congrArg (restrictedRepresentableInclusion R).obj (hptB m).symm
     let hrest (m : ℕ) :=
-      (BasedFunctor.toFunctorIso (representedRestrictionInverseBased R)
+      (CategoryTheory.BasedFunctor.toFunctorIso (representedRestrictionInverseBased R)
         (restrictedRepresentableInclusion R)
         (representedRestrictionBasedEquivalence R).counitIso).app (PlevelB m)
     have hrestEq (m : ℕ) : hrest m = representedRestrictionCounitIso R (P.level X m) := by
@@ -1173,3 +1174,4 @@ public noncomputable def representableMorphismFormalObjectEquivalence
 
 end
 end Deformation
+end Stacks

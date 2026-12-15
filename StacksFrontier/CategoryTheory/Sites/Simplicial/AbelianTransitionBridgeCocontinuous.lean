@@ -54,8 +54,8 @@ them during the elaboration of such an application, even with the instance in th
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf Opposite
-open CategoryTheory.SimplicialSiteSituation
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.AbelianSheaf Opposite
+open _root_.Stacks.CategoryTheory.SimplicialSiteSituation
 
 universe u
 
@@ -95,7 +95,7 @@ namespace CategoryTheory
 
 /-- Two morphisms of abelian presheaves with the same underlying morphism of presheaves of sets
 are equal. -/
-private theorem whiskerRight_forget_injective {E : Type u} [Category.{u} E]
+private theorem _root_.Stacks.CategoryTheory.whiskerRight_forget_injective {E : Type u} [Category.{u} E]
     {P Q : Eᵒᵖ ⥤ Ab.{u}} {f g : P ⟶ Q}
     (h : Functor.whiskerRight f (forget Ab.{u}) = Functor.whiskerRight g (forget Ab.{u})) :
     f = g :=
@@ -105,46 +105,46 @@ namespace CocontinuousSimplicialSite
 
 /-- In case (B), the transition of Stacks 09WF is the transpose of the family of restrictions
 along the cross-fibre arrows along the right Kan extension. -/
-private theorem restrictTransition_inr_hom (C : CocontinuousSimplicialSite.{u})
+private theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.restrictTransition_inr_hom (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
     {m n : SimplexCategory} (φ : m ⟶ n)
-    (F : Sheaf (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).totalTopology (Type u)) :
-    ((restrictTransition (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app F).hom =
+    (F : Sheaf (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).totalTopology (Type u)) :
+    ((restrictTransition (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app F).hom =
       (((C.underlying.map φ.op).toFunctor).op.ranAdjunction (Type u)).homEquiv _ _
         (Functor.whiskerRight
           (NatTrans.op (Grothendieck.ιNatTrans (F := C.underlying) φ.op)) F.obj) := rfl
 
 /-- In case (B), the sheafification unit followed by the transition of Stacks 09WF is the family
 of restrictions along the cross-fibre arrows. -/
-theorem toSheafify_comp_fiberTransition_inr_app (C : CocontinuousSimplicialSite.{u})
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.toSheafify_comp_fiberTransition_inr_app (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u})
     {m n : SimplexCategory} (φ : m ⟶ n)
-    (F : Sheaf (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).totalTopology (Type u)) :
-    toSheafify ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).componentTopology n)
+    (F : Sheaf (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).totalTopology (Type u)) :
+    toSheafify ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
         (((C.underlying.map φ.op).toFunctor).op ⋙
-          (((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).restrict m).obj F).obj) ≫
-        ((fiberTransition (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app F).hom =
+          (((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).restrict m).obj F).obj) ≫
+        ((fiberTransition (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app F).hom =
       Functor.whiskerRight
         (NatTrans.op (Grothendieck.ιNatTrans (F := C.underlying) φ.op)) F.obj := by
   have hco : ((C.underlying.map φ.op).toFunctor).IsCocontinuous
-      ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).componentTopology n)
-      ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).componentTopology m) :=
+      ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
+      ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).componentTopology m) :=
     C.isCocontinuous φ.op
   have hws : HasWeakSheafify
-      ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).componentTopology n) (Type u) :=
+      ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n) (Type u) :=
     inferInstance
-  have hran : ∀ G : ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).component n)ᵒᵖ ⥤ Type u,
+  have hran : ∀ G : ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).component n)ᵒᵖ ⥤ Type u,
       ((C.underlying.map φ.op).toFunctor).op.HasPointwiseRightKanExtension G :=
     inferInstance
   refine Eq.trans
-    (@Functor.toSheafify_comp_sheafAdjunctionPullbackCocontinuous_homEquiv_symm_hom
+    (@Stacks.CategoryTheory.Functor.toSheafify_comp_sheafAdjunctionPullbackCocontinuous_homEquiv_symm_hom
       _ _ _ _ ((C.underlying.map φ.op).toFunctor) (Type u) _
-      ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).componentTopology n)
-      ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).componentTopology m) hco hws hran _ _
-      ((restrictTransition (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app F)) ?_
+      ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).componentTopology n)
+      ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).componentTopology m) hco hws hran _ _
+      ((restrictTransition (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app F)) ?_
   refine Eq.trans (congrArg
     (fun k => ((((C.underlying.map φ.op).toFunctor).op.ranAdjunction (Type u)).homEquiv
-      (((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).restrict m).obj F).obj
-      (((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).restrict n).obj F).obj).symm k)
-    (restrictTransition_inr_hom C φ F)) ?_
+      (((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).restrict m).obj F).obj
+      (((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).restrict n).obj F).obj).symm k)
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.restrictTransition_inr_hom C φ F)) ?_
   exact Equiv.symm_apply_apply _ _
 
 open Stacks.Sites.AbelianPullback in
@@ -152,48 +152,48 @@ open Stacks.Sites.AbelianPullback in
 summand transformation of the sum formula of Stacks 09WG is the transition of Stacks 07TF,
 transported along the comparison of the chosen inverse image of abelian sheaves with the inverse
 image of Stacks 04JC. -/
-theorem fiberTransitionAb_eq (C : CocontinuousSimplicialSite.{u}) {m n : SimplexCategory}
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.fiberTransitionAb_eq (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u}) {m n : SimplexCategory}
     (φ : m ⟶ n) :
-    fiberTransitionAb (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ =
-      Functor.whiskerLeft ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).abelianComponent m)
-          (transitionInverseImageAbIso C φ).hom ≫
-        abelianTransitionOfFiber (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ := by
+    fiberTransitionAb (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ =
+      Functor.whiskerLeft ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).abelianComponent m)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionInverseImageAbIso C φ).hom ≫
+        abelianTransitionOfFiber (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ := by
   refine NatTrans.ext (funext fun A => ?_)
-  refine Sheaf.hom_ext_toSheafify _ _ ?_
-  refine whiskerRight_forget_injective ?_
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_toSheafify _ _ ?_
+  refine Stacks.CategoryTheory.whiskerRight_forget_injective ?_
   have hsplit : ((Functor.whiskerLeft
-        ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).abelianComponent m)
-          (transitionInverseImageAbIso C φ).hom ≫
-        abelianTransitionOfFiber (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom =
-      ((transitionInverseImageAbIso C φ).hom.app
-          (((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).abelianComponent m).obj A)).hom ≫
-        ((abelianTransitionOfFiber (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom := rfl
+        ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).abelianComponent m)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionInverseImageAbIso C φ).hom ≫
+        abelianTransitionOfFiber (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom =
+      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionInverseImageAbIso C φ).hom.app
+          (((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).abelianComponent m).obj A)).hom ≫
+        ((abelianTransitionOfFiber (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom := rfl
   have hK := whiskerRight_toSheafify_comp_cocontinuousAbelianInverseImageIso_inv_app
-      ((C.underlying.map φ.op).toFunctor) (topologyOfCoverings (C.coverage (op n)))
-      (topologyOfCoverings (C.coverage (op m)))
-      (((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).abelianComponent m).obj A)
+      ((C.underlying.map φ.op).toFunctor) (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (op m)))
+      (((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).abelianComponent m).obj A)
   have hatof : Functor.whiskerRight
-        ((abelianTransitionOfFiber (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom
+        ((abelianTransitionOfFiber (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom
         (forget Ab.{u}) =
-      ((fiberTransition (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app
-        ((sheafCompose (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).totalTopology
+      ((fiberTransition (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app
+        ((sheafCompose (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).totalTopology
           (forget Ab.{u})).obj A)).hom :=
     congrArg InducedCategory.Hom.hom
-      (abelianTransitionOfFiber_forget (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ A)
+      (abelianTransitionOfFiber_forget (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ A)
   refine Eq.trans (congrArg (fun k => Functor.whiskerRight k (forget Ab.{u}))
-    (toSheafify_comp_fiberTransitionAb_inr_app C φ A)) ?_
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.toSheafify_comp_fiberTransitionAb_inr_app C φ A)) ?_
   refine Eq.trans ?_ (congrArg (fun k => Functor.whiskerRight (toSheafify _ _ ≫ k)
     (forget Ab.{u})) hsplit).symm
   refine Eq.trans ?_ (congrArg (fun k => Functor.whiskerRight k (forget Ab.{u}))
     (Category.assoc _ _ _))
   refine Eq.trans ?_ (Functor.whiskerRight_comp _ _ _).symm
   refine Eq.trans ?_ (congrArg (fun k => k ≫ Functor.whiskerRight
-    ((abelianTransitionOfFiber (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom
+    ((abelianTransitionOfFiber (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom
     (forget Ab.{u})) (Eq.trans (Functor.whiskerRight_comp _ _ _) hK).symm)
   refine Eq.trans ?_ (congrArg (fun k => toSheafify
-    (topologyOfCoverings (C.coverage (op n))) _ ≫ k) hatof.symm)
-  exact (toSheafify_comp_fiberTransition_inr_app C φ
-    ((sheafCompose (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).totalTopology
+    (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (op n))) _ ≫ k) hatof.symm)
+  exact (Stacks.CategoryTheory.CocontinuousSimplicialSite.toSheafify_comp_fiberTransition_inr_app C φ
+    ((sheafCompose (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).totalTopology
       (forget Ab.{u})).obj A)).symm
 
 open Stacks.Sites.AbelianPullback in
@@ -201,48 +201,48 @@ open Stacks.Sites.AbelianPullback in
 summand transformation of the sum formula of Stacks 09WG is the transition of Stacks 07TF,
 transported along the comparison of the chosen inverse image of abelian sheaves with the inverse
 image of Stacks 04JC, stated with `restrictAb`. -/
-theorem fiberTransitionAb_eq' (C : CocontinuousSimplicialSite.{u}) {m n : SimplexCategory}
+theorem _root_.Stacks.CategoryTheory.CocontinuousSimplicialSite.fiberTransitionAb_eq' (C : Stacks.CategoryTheory.CocontinuousSimplicialSite.{u}) {m n : SimplexCategory}
     (φ : m ⟶ n) :
-    fiberTransitionAb' (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ =
-      Functor.whiskerLeft ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).restrictAb m)
-          (transitionInverseImageAbIso C φ).hom ≫
-        abelianTransitionOfFiber' (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ := by
+    fiberTransitionAb' (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ =
+      Functor.whiskerLeft ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).restrictAb m)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionInverseImageAbIso C φ).hom ≫
+        abelianTransitionOfFiber' (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ := by
   refine NatTrans.ext (funext fun A => ?_)
-  refine Sheaf.hom_ext_toSheafify _ _ ?_
-  refine whiskerRight_forget_injective ?_
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_toSheafify _ _ ?_
+  refine Stacks.CategoryTheory.whiskerRight_forget_injective ?_
   have hsplit : ((Functor.whiskerLeft
-        ((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).restrictAb m)
-          (transitionInverseImageAbIso C φ).hom ≫
-        abelianTransitionOfFiber' (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom =
-      ((transitionInverseImageAbIso C φ).hom.app
-          (((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).restrictAb m).obj A)).hom ≫
-        ((abelianTransitionOfFiber' (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom := rfl
+        ((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).restrictAb m)
+          (Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionInverseImageAbIso C φ).hom ≫
+        abelianTransitionOfFiber' (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom =
+      ((Stacks.CategoryTheory.CocontinuousSimplicialSite.transitionInverseImageAbIso C φ).hom.app
+          (((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).restrictAb m).obj A)).hom ≫
+        ((abelianTransitionOfFiber' (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom := rfl
   have hK := whiskerRight_toSheafify_comp_cocontinuousAbelianInverseImageIso_inv_app
-      ((C.underlying.map φ.op).toFunctor) (topologyOfCoverings (C.coverage (op n)))
-      (topologyOfCoverings (C.coverage (op m)))
-      (((⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).restrictAb m).obj A)
+      ((C.underlying.map φ.op).toFunctor) (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (op n)))
+      (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (op m)))
+      (((⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).restrictAb m).obj A)
   have hatof : Functor.whiskerRight
-        ((abelianTransitionOfFiber' (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom
+        ((abelianTransitionOfFiber' (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom
         (forget Ab.{u}) =
-      ((fiberTransition (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app
-        ((sheafCompose (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).totalTopology
+      ((fiberTransition (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app
+        ((sheafCompose (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).totalTopology
           (forget Ab.{u})).obj A)).hom :=
     congrArg InducedCategory.Hom.hom
-      (abelianTransitionOfFiber_forget' (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ A)
+      (abelianTransitionOfFiber_forget' (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ A)
   refine Eq.trans (congrArg (fun k => Functor.whiskerRight k (forget Ab.{u}))
-    (toSheafify_comp_fiberTransitionAb_inr_app' C φ A)) ?_
+    (Stacks.CategoryTheory.CocontinuousSimplicialSite.toSheafify_comp_fiberTransitionAb_inr_app' C φ A)) ?_
   refine Eq.trans ?_ (congrArg (fun k => Functor.whiskerRight (toSheafify _ _ ≫ k)
     (forget Ab.{u})) hsplit).symm
   refine Eq.trans ?_ (congrArg (fun k => Functor.whiskerRight k (forget Ab.{u}))
     (Category.assoc _ _ _))
   refine Eq.trans ?_ (Functor.whiskerRight_comp _ _ _).symm
   refine Eq.trans ?_ (congrArg (fun k => k ≫ Functor.whiskerRight
-    ((abelianTransitionOfFiber' (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}) φ).app A).hom
+    ((abelianTransitionOfFiber' (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) φ).app A).hom
     (forget Ab.{u})) (Eq.trans (Functor.whiskerRight_comp _ _ _) hK).symm)
   refine Eq.trans ?_ (congrArg (fun k => toSheafify
-    (topologyOfCoverings (C.coverage (op n))) _ ≫ k) hatof.symm)
-  exact (toSheafify_comp_fiberTransition_inr_app C φ
-    ((sheafCompose (⟨Sum.inr C⟩ : SimplicialSiteSituation.{u}).totalTopology
+    (Stacks.CategoryTheory.topologyOfCoverings (C.coverage (op n))) _ ≫ k) hatof.symm)
+  exact (Stacks.CategoryTheory.CocontinuousSimplicialSite.toSheafify_comp_fiberTransition_inr_app C φ
+    ((sheafCompose (⟨Sum.inr C⟩ : Stacks.CategoryTheory.SimplicialSiteSituation.{u}).totalTopology
       (forget Ab.{u})).obj A)).symm
 
 end CocontinuousSimplicialSite
@@ -253,29 +253,29 @@ namespace SimplicialSiteSituation
 transformation of the sum formula of Stacks 09WG is the transition of Stacks 07TF, transported
 along the comparison of the chosen inverse image of abelian sheaves with the inverse image of
 Stacks 04JC, in both cases of Stacks 09WE. -/
-theorem fiberTransitionAb_eq (S : SimplicialSiteSituation.{u}) {m n : SimplexCategory}
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.fiberTransitionAb_eq (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) {m n : SimplexCategory}
     (φ : m ⟶ n) :
     fiberTransitionAb S φ =
       Functor.whiskerLeft (S.abelianComponent m) (S.transitionInverseImageAbIso φ).hom ≫
         abelianTransitionOfFiber S φ := by
   obtain ⟨c⟩ := S
   cases c with
-  | inl C => exact SimplicialSite.fiberTransitionAb_eq C φ
-  | inr C => exact CocontinuousSimplicialSite.fiberTransitionAb_eq C φ
+  | inl C => exact Stacks.CategoryTheory.SimplicialSite.fiberTransitionAb_eq C φ
+  | inr C => exact Stacks.CategoryTheory.CocontinuousSimplicialSite.fiberTransitionAb_eq C φ
 
 /-- **The two descriptions of the transition along a simplex map agree.** The summand
 transformation of the sum formula of Stacks 09WG is the transition of Stacks 07TF, transported
 along the comparison of the chosen inverse image of abelian sheaves with the inverse image of
 Stacks 04JC, in both cases of Stacks 09WE, stated with `restrictAb`. -/
-theorem fiberTransitionAb_eq' (S : SimplicialSiteSituation.{u}) {m n : SimplexCategory}
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.fiberTransitionAb_eq' (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) {m n : SimplexCategory}
     (φ : m ⟶ n) :
     fiberTransitionAb' S φ =
       Functor.whiskerLeft (S.restrictAb m) (S.transitionInverseImageAbIso φ).hom ≫
         abelianTransitionOfFiber' S φ := by
   obtain ⟨c⟩ := S
   cases c with
-  | inl C => exact SimplicialSite.fiberTransitionAb_eq' C φ
-  | inr C => exact CocontinuousSimplicialSite.fiberTransitionAb_eq' C φ
+  | inl C => exact Stacks.CategoryTheory.SimplicialSite.fiberTransitionAb_eq' C φ
+  | inr C => exact Stacks.CategoryTheory.CocontinuousSimplicialSite.fiberTransitionAb_eq' C φ
 
 end SimplicialSiteSituation
 

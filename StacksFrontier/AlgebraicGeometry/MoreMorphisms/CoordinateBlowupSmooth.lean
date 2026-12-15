@@ -202,12 +202,12 @@ namespace AlgebraicGeometry
 variable {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
 
 /-- The structure map of the graded ring of local sections lands in degree zero. -/
-public theorem sectionRingBaseMap_mem_grading_zero (r : X.presheaf.obj (op U.val)) :
-    (reesSituation I).sectionRingBaseMap U.val r ∈
-      (reesSituation I).sectionRingGrading U.val 0 := by
-  change (reesSituation I).sectionRingBaseMap U.val r ∈
-    Set.range (DirectSum.of ((reesSituation I).sectionPieces U.val) 0)
-  rw [relativeProj_sectionRingBaseMap_apply (reesSituation I) U.val r]
+public theorem _root_.Stacks.AlgebraicGeometry.sectionRingBaseMap_mem_grading_zero (r : X.presheaf.obj (op U.val)) :
+    (Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val r ∈
+      (Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val 0 := by
+  change (Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val r ∈
+    Set.range (DirectSum.of ((Stacks.AlgebraicGeometry.reesSituation I).sectionPieces U.val) 0)
+  rw [Stacks.AlgebraicGeometry.relativeProj_sectionRingBaseMap_apply (Stacks.AlgebraicGeometry.reesSituation I) U.val r]
   exact ⟨_, rfl⟩
 
 /-- The map to the base is a retraction of the structure map.
@@ -217,67 +217,67 @@ This is the form that takes the section in the structure presheaf `Γ(X, U)`;
 the sheaf of rings `X.ringCatSheaf`. The two types are definitionally equal but not
 interchangeable for `rewrite`, which unifies at reducible transparency only, so both spellings
 are kept. -/
-public theorem reesToBase_sectionRingBaseMap' (r : X.presheaf.obj (op U.val)) :
-    reesToBase I U ((reesSituation I).sectionRingBaseMap U.val r) = r := by
+public theorem _root_.Stacks.AlgebraicGeometry.reesToBase_sectionRingBaseMap' (r : X.presheaf.obj (op U.val)) :
+    Stacks.AlgebraicGeometry.reesToBase I U ((Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val r) = r := by
   let r' : X.ringCatSheaf.obj.obj (op U.val) := r
-  change reesToBase I U ((reesSituation I).sectionRingBaseMap U.val r') = r
-  let P := (reesAlgebraData I).algebra.piece 0
+  change Stacks.AlgebraicGeometry.reesToBase I U ((Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val r') = r
+  let P := (Stacks.AlgebraicGeometry.reesAlgebraData I).algebra.piece 0
   let M := P.val.obj (op U.val)
   let _ : Module (X.ringCatSheaf.obj.obj (op U.val)) M := M.isModule
-  rw [relativeProj_sectionRingBaseMap_apply (reesSituation I) U.val r', reesToBase_of]
-  change ((reesAlgebraData I).pieceEquiv (0 : ℤ) (by omega) U
-    (r' • (reesAlgebraData I).algebra.one.eval (op U.val)) :
+  rw [Stacks.AlgebraicGeometry.relativeProj_sectionRingBaseMap_apply (Stacks.AlgebraicGeometry.reesSituation I) U.val r', Stacks.AlgebraicGeometry.reesToBase_of]
+  change ((Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv (0 : ℤ) (by omega) U
+    (r' • (Stacks.AlgebraicGeometry.reesAlgebraData I).algebra.one.eval (op U.val)) :
     X.presheaf.obj (.op U.val)) = r
-  rw [(reesAlgebraData I).pieceEquiv_smul, (reesAlgebraData I).pieceEquiv_one]
+  rw [(Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv_smul, (Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv_one]
   simp [r']
 
 /-- Two homogeneous elements of degree one with the same image in the base agree. -/
-public theorem eq_of_mem_grading_one {x y : (reesSituation I).sectionRing U.val}
-    (hx : x ∈ (reesSituation I).sectionRingGrading U.val 1)
-    (hy : y ∈ (reesSituation I).sectionRingGrading U.val 1)
-    (h : reesToBase I U x = reesToBase I U y) : x = y :=
-  sub_eq_zero.mp (reesToBase_injective_on_grade I U 1 (x - y)
-    (((reesSituation I).sectionRingGrading U.val 1).sub_mem hx hy)
+public theorem _root_.Stacks.AlgebraicGeometry.eq_of_mem_grading_one {x y : (Stacks.AlgebraicGeometry.reesSituation I).sectionRing U.val}
+    (hx : x ∈ (Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val 1)
+    (hy : y ∈ (Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val 1)
+    (h : Stacks.AlgebraicGeometry.reesToBase I U x = Stacks.AlgebraicGeometry.reesToBase I U y) : x = y :=
+  sub_eq_zero.mp (Stacks.AlgebraicGeometry.reesToBase_injective_on_grade I U 1 (x - y)
+    (((Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val 1).sub_mem hx hy)
     (by rw [map_sub, h, sub_self]))
 
 /-- The degree-one element attached to the zero section is zero. -/
-public theorem reesDegreeOne_zero (h : (0 : X.presheaf.obj (op U.val)) ∈ I.ideal U) :
-    (reesDegreeOne I U ⟨0, h⟩).val = 0 := by
-  refine eq_of_mem_grading_one I U (reesDegreeOne I U ⟨0, h⟩).property (zero_mem _) ?_
-  rw [reesToBase_degreeOne, map_zero]
+public theorem _root_.Stacks.AlgebraicGeometry.reesDegreeOne_zero (h : (0 : X.presheaf.obj (op U.val)) ∈ I.ideal U) :
+    (Stacks.AlgebraicGeometry.reesDegreeOne I U ⟨0, h⟩).val = 0 := by
+  refine Stacks.AlgebraicGeometry.eq_of_mem_grading_one I U (Stacks.AlgebraicGeometry.reesDegreeOne I U ⟨0, h⟩).property (zero_mem _) ?_
+  rw [Stacks.AlgebraicGeometry.reesToBase_degreeOne, map_zero]
 
 /-- The degree-one element attached to a section is additive in the section. -/
-public theorem reesDegreeOne_add (a b : I.ideal U) :
-    (reesDegreeOne I U (a + b)).val =
-      (reesDegreeOne I U a).val + (reesDegreeOne I U b).val := by
-  refine eq_of_mem_grading_one I U (reesDegreeOne I U (a + b)).property
-    (((reesSituation I).sectionRingGrading U.val 1).add_mem
-      (reesDegreeOne I U a).property (reesDegreeOne I U b).property) ?_
-  rw [reesToBase_degreeOne, map_add, reesToBase_degreeOne, reesToBase_degreeOne]
+public theorem _root_.Stacks.AlgebraicGeometry.reesDegreeOne_add (a b : I.ideal U) :
+    (Stacks.AlgebraicGeometry.reesDegreeOne I U (a + b)).val =
+      (Stacks.AlgebraicGeometry.reesDegreeOne I U a).val + (Stacks.AlgebraicGeometry.reesDegreeOne I U b).val := by
+  refine Stacks.AlgebraicGeometry.eq_of_mem_grading_one I U (Stacks.AlgebraicGeometry.reesDegreeOne I U (a + b)).property
+    (((Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val 1).add_mem
+      (Stacks.AlgebraicGeometry.reesDegreeOne I U a).property (Stacks.AlgebraicGeometry.reesDegreeOne I U b).property) ?_
+  rw [Stacks.AlgebraicGeometry.reesToBase_degreeOne, map_add, Stacks.AlgebraicGeometry.reesToBase_degreeOne, Stacks.AlgebraicGeometry.reesToBase_degreeOne]
   rfl
 
 /-- The degree-one element attached to a section is semilinear over the base. -/
-public theorem reesDegreeOne_smul (c : X.presheaf.obj (op U.val)) (a : I.ideal U) :
-    (reesDegreeOne I U (c • a)).val =
-      (reesSituation I).sectionRingBaseMap U.val c * (reesDegreeOne I U a).val := by
-  refine eq_of_mem_grading_one I U (reesDegreeOne I U (c • a)).property ?_ ?_
+public theorem _root_.Stacks.AlgebraicGeometry.reesDegreeOne_smul (c : X.presheaf.obj (op U.val)) (a : I.ideal U) :
+    (Stacks.AlgebraicGeometry.reesDegreeOne I U (c • a)).val =
+      (Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val c * (Stacks.AlgebraicGeometry.reesDegreeOne I U a).val := by
+  refine Stacks.AlgebraicGeometry.eq_of_mem_grading_one I U (Stacks.AlgebraicGeometry.reesDegreeOne I U (c • a)).property ?_ ?_
   · simpa using SetLike.mul_mem_graded
-      (sectionRingBaseMap_mem_grading_zero I U c) (reesDegreeOne I U a).property
-  · rw [reesToBase_degreeOne, map_mul, reesToBase_sectionRingBaseMap', reesToBase_degreeOne]
+      (Stacks.AlgebraicGeometry.sectionRingBaseMap_mem_grading_zero I U c) (Stacks.AlgebraicGeometry.reesDegreeOne I U a).property
+  · rw [Stacks.AlgebraicGeometry.reesToBase_degreeOne, map_mul, Stacks.AlgebraicGeometry.reesToBase_sectionRingBaseMap', Stacks.AlgebraicGeometry.reesToBase_degreeOne]
     rfl
 
 /-- An ideal of the graded ring of local sections that contains the degree-one elements of a
 generating family of `I` contains every degree-one element. -/
-public theorem reesDegreeOne_mem_of_span {ι : Type*} (g : ι → X.presheaf.obj (op U.val))
+public theorem _root_.Stacks.AlgebraicGeometry.reesDegreeOne_mem_of_span {ι : Type*} (g : ι → X.presheaf.obj (op U.val))
     (hg : ∀ j, g j ∈ I.ideal U)
     (hspan : (I.ideal U : Ideal (X.presheaf.obj (op U.val))) ≤ Ideal.span (Set.range g))
-    (J : Ideal ((reesSituation I).sectionRing U.val))
-    (hJ : ∀ j, (reesDegreeOne I U ⟨g j, hg j⟩).val ∈ J)
-    (a : I.ideal U) : (reesDegreeOne I U a).val ∈ J := by
+    (J : Ideal ((Stacks.AlgebraicGeometry.reesSituation I).sectionRing U.val))
+    (hJ : ∀ j, (Stacks.AlgebraicGeometry.reesDegreeOne I U ⟨g j, hg j⟩).val ∈ J)
+    (a : I.ideal U) : (Stacks.AlgebraicGeometry.reesDegreeOne I U a).val ∈ J := by
   have hle : Ideal.span (Set.range g) ≤ I.ideal U :=
     Ideal.span_le.mpr (Set.range_subset_iff.mpr hg)
   have key : ∀ x ∈ Ideal.span (Set.range g), ∀ h : x ∈ I.ideal U,
-      (reesDegreeOne I U ⟨x, h⟩).val ∈ J := by
+      (Stacks.AlgebraicGeometry.reesDegreeOne I U ⟨x, h⟩).val ∈ J := by
     intro x hx
     induction hx using Submodule.span_induction with
     | mem x hx =>
@@ -285,31 +285,31 @@ public theorem reesDegreeOne_mem_of_span {ι : Type*} (g : ι → X.presheaf.obj
       exact fun _ ↦ hJ j
     | zero =>
       intro h
-      rw [reesDegreeOne_zero I U h]
+      rw [Stacks.AlgebraicGeometry.reesDegreeOne_zero I U h]
       exact zero_mem _
     | add x y hx hy ihx ihy =>
       intro _
       rw [show (⟨x + y, _⟩ : I.ideal U) = (⟨x, hle hx⟩ : I.ideal U) + ⟨y, hle hy⟩ from rfl,
-        reesDegreeOne_add]
+        Stacks.AlgebraicGeometry.reesDegreeOne_add]
       exact add_mem (ihx (hle hx)) (ihy (hle hy))
     | smul c x hx ih =>
       intro _
       rw [show (⟨c • x, _⟩ : I.ideal U) = c • (⟨x, hle hx⟩ : I.ideal U) from rfl,
-        reesDegreeOne_smul]
+        Stacks.AlgebraicGeometry.reesDegreeOne_smul]
       exact J.mul_mem_left _ (ih (hle hx))
   exact key a.val (hspan a.property) a.property
 
 /-- Every point of the Rees projective spectrum lies off the vanishing locus of the degree-one
 element of some member of a generating family of the ideal. -/
-public theorem exists_reesDegreeOne_span_not_mem {ι : Type*} (g : ι → X.presheaf.obj (op U.val))
+public theorem _root_.Stacks.AlgebraicGeometry.exists_reesDegreeOne_span_not_mem {ι : Type*} (g : ι → X.presheaf.obj (op U.val))
     (hg : ∀ j, g j ∈ I.ideal U)
     (hspan : (I.ideal U : Ideal (X.presheaf.obj (op U.val))) ≤ Ideal.span (Set.range g))
-    (x : Proj ((reesSituation I).sectionRingGrading U.val)) :
-    ∃ j, (reesDegreeOne I U ⟨g j, hg j⟩).val ∉ x.asHomogeneousIdeal := by
+    (x : Proj ((Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)) :
+    ∃ j, (Stacks.AlgebraicGeometry.reesDegreeOne I U ⟨g j, hg j⟩).val ∉ x.asHomogeneousIdeal := by
   by_contra! h
   apply x.not_irrelevant_le
   rw [HomogeneousIdeal.irrelevant_le]
-  exact rees_homogeneous_mem_ideal I U _ (reesDegreeOne_mem_of_span I U g hg hspan _ h)
+  exact Stacks.AlgebraicGeometry.rees_homogeneous_mem_ideal I U _ (Stacks.AlgebraicGeometry.reesDegreeOne_mem_of_span I U g hg hspan _ h)
 
 end AlgebraicGeometry
 
@@ -321,9 +321,9 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens)
 
 /-- The chart of the blowup over an affine open `U` of the base is an open immersion: it is the
 base change of the inclusion of `U` along the structure morphism of the blowup. -/
-public instance isOpenImmersion_relativeProjChart :
-    IsOpenImmersion (relativeProjChart (reesSituation I) U) :=
-  MorphismProperty.of_isPullback (relativeProjChart_isPullback (reesSituation I) U).flip
+public instance _root_.Stacks.AlgebraicGeometry.isOpenImmersion_relativeProjChart :
+    IsOpenImmersion (relativeProjChart (Stacks.AlgebraicGeometry.reesSituation I) U) :=
+  MorphismProperty.of_isPullback (relativeProjChart_isPullback (Stacks.AlgebraicGeometry.reesSituation I) U).flip
     inferInstance
 
 variable (a : I.ideal U)
@@ -331,49 +331,49 @@ variable (a : I.ideal U)
 /-- The affine chart of the blowup attached to an affine open `U` of the base and a section
 `a ∈ I(U)`: the spectrum of the affine blowup algebra `Γ(X, U)[I(U)/a]`, as an open subscheme of
 the blowup. -/
-public noncomputable def blowupChartι :
-    Spec (.of (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
-      (Localization.Away (a : X.presheaf.obj (op U.val))))) ⟶ blowUp I :=
-  (affineBlowupStandardOpenIso I U a).hom ≫
-    (Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
-      (reesDegreeOne I U a).val).ι ≫ relativeProjChart (reesSituation I) U
+public noncomputable def _root_.Stacks.AlgebraicGeometry.blowupChartι :
+    Spec (.of (Stacks.affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
+      (Localization.Away (a : X.presheaf.obj (op U.val))))) ⟶ Stacks.AlgebraicGeometry.blowUp I :=
+  (Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U a).hom ≫
+    (Proj.basicOpen ((Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)
+      (Stacks.AlgebraicGeometry.reesDegreeOne I U a).val).ι ≫ relativeProjChart (Stacks.AlgebraicGeometry.reesSituation I) U
 
 /-- The affine chart of the blowup is an open immersion: it is an isomorphism onto a basic open
 of the chart over `U`, followed by the inclusion of that basic open and of the chart. -/
-public instance isOpenImmersion_blowupChartι : IsOpenImmersion (blowupChartι I U a) := by
-  rw [blowupChartι]
+public instance _root_.Stacks.AlgebraicGeometry.isOpenImmersion_blowupChartι : IsOpenImmersion (Stacks.AlgebraicGeometry.blowupChartι I U a) := by
+  rw [Stacks.AlgebraicGeometry.blowupChartι]
   infer_instance
 
 /-- The chart's structure morphism to the base is `Spec` of the canonical map of `Γ(X, U)` into
 its blowup algebra, followed by the inclusion of `U`. -/
-public theorem blowupChartι_comp_blowUpToBase :
-    blowupChartι I U a ≫ blowUpToBase I =
+public theorem _root_.Stacks.AlgebraicGeometry.blowupChartι_comp_blowUpToBase :
+    Stacks.AlgebraicGeometry.blowupChartι I U a ≫ Stacks.AlgebraicGeometry.blowUpToBase I =
       Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (op U.val))
-        (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
+        (Stacks.affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
           (Localization.Away (a : X.presheaf.obj (op U.val)))))) ≫ U.property.fromSpec := by
-  rw [blowupChartι]
+  rw [Stacks.AlgebraicGeometry.blowupChartι]
   simp only [Category.assoc]
-  rw [show relativeProjChart (reesSituation I) U ≫ blowUpToBase I =
-      projInclusionToOpen (reesSituation I) U.val U.property ≫ U.val.ι from
-      (relativeProjChart_isPullback (reesSituation I) U).w,
-    ← IsAffineOpen.isoSpec_inv_ι U.property, reassoc_of% (affineBlowupStandardOpenIso_over I U a)]
+  rw [show relativeProjChart (Stacks.AlgebraicGeometry.reesSituation I) U ≫ Stacks.AlgebraicGeometry.blowUpToBase I =
+      projInclusionToOpen (Stacks.AlgebraicGeometry.reesSituation I) U.val U.property ≫ U.val.ι from
+      (relativeProjChart_isPullback (Stacks.AlgebraicGeometry.reesSituation I) U).w,
+    ← IsAffineOpen.isoSpec_inv_ι U.property, reassoc_of% (Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso_over I U a)]
 
 /-- **The charts attached to a generating family of `I(U)` cover the part of the blowup lying
 over `U`.** -/
-public theorem exists_mem_range_blowupChartι {ι : Type*} (g : ι → X.presheaf.obj (op U.val))
+public theorem _root_.Stacks.AlgebraicGeometry.exists_mem_range_blowupChartι {ι : Type*} (g : ι → X.presheaf.obj (op U.val))
     (hg : ∀ j, g j ∈ I.ideal U)
     (hspan : (I.ideal U : Ideal (X.presheaf.obj (op U.val))) ≤ Ideal.span (Set.range g))
-    (x : blowUp I) (hx : blowUpToBase I x ∈ U.val) :
-    ∃ (j : ι) (y : _), blowupChartι I U ⟨g j, hg j⟩ y = x := by
+    (x : Stacks.AlgebraicGeometry.blowUp I) (hx : Stacks.AlgebraicGeometry.blowUpToBase I x ∈ U.val) :
+    ∃ (j : ι) (y : _), Stacks.AlgebraicGeometry.blowupChartι I U ⟨g j, hg j⟩ y = x := by
   obtain ⟨z, hz, -⟩ := Scheme.exists_preimage_of_isPullback
-    (relativeProjChart_isPullback (reesSituation I) U) x ⟨blowUpToBase I x, hx⟩ rfl
-  obtain ⟨j, hj⟩ := exists_reesDegreeOne_span_not_mem I U g hg hspan z
-  have hcomp : (affineBlowupStandardOpenIso I U ⟨g j, hg j⟩).inv ≫
-      blowupChartι I U ⟨g j, hg j⟩ =
-      (Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
-        (reesDegreeOne I U ⟨g j, hg j⟩).val).ι ≫ relativeProjChart (reesSituation I) U := by
-    rw [blowupChartι, Iso.inv_hom_id_assoc]
-  refine ⟨j, (affineBlowupStandardOpenIso I U ⟨g j, hg j⟩).inv
+    (relativeProjChart_isPullback (Stacks.AlgebraicGeometry.reesSituation I) U) x ⟨Stacks.AlgebraicGeometry.blowUpToBase I x, hx⟩ rfl
+  obtain ⟨j, hj⟩ := Stacks.AlgebraicGeometry.exists_reesDegreeOne_span_not_mem I U g hg hspan z
+  have hcomp : (Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U ⟨g j, hg j⟩).inv ≫
+      Stacks.AlgebraicGeometry.blowupChartι I U ⟨g j, hg j⟩ =
+      (Proj.basicOpen ((Stacks.AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)
+        (Stacks.AlgebraicGeometry.reesDegreeOne I U ⟨g j, hg j⟩).val).ι ≫ relativeProjChart (Stacks.AlgebraicGeometry.reesSituation I) U := by
+    rw [Stacks.AlgebraicGeometry.blowupChartι, Iso.inv_hom_id_assoc]
+  refine ⟨j, (Stacks.AlgebraicGeometry.affineBlowupStandardOpenIso I U ⟨g j, hg j⟩).inv
     ⟨z, (Proj.mem_basicOpen _ _ _).mpr hj⟩, ?_⟩
   refine Eq.trans (Scheme.Hom.comp_apply _ _ _).symm ?_
   rwa [hcomp]
@@ -501,11 +501,11 @@ variable (R : Type u) [CommRing R] (m n : ℕ)
 
 /-- **The `i`-th standard chart of the coordinate blowup is smooth over the base ring.** -/
 public theorem coordinateBlowupChart_smooth (i : Fin n) :
-    Smooth (blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
-        (coordinateIdealSection R m n i) ≫ blowUpToBase (coordinateIdeal R m n) ≫
+    Smooth (AlgebraicGeometry.blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
+        (coordinateIdealSection R m n i) ≫ AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
       Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R))) := by
   obtain ⟨F, hF⟩ := exists_coordinateChartEquiv R m n i
-  rw [← Category.assoc, blowupChartι_comp_blowUpToBase, Category.assoc,
+  rw [← Category.assoc, AlgebraicGeometry.blowupChartι_comp_blowUpToBase, Category.assoc,
     IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, ← Spec.map_comp, ← Spec.map_comp]
   exact smooth_specMap _ (smooth_of_mvPolynomial_ringEquiv _ _ F hF)
 
@@ -518,10 +518,10 @@ public theorem coordinateIdeal_ideal_top_le_span :
 
 /-- The standard charts of the coordinate blowup cover it. -/
 public theorem exists_mem_range_coordinateBlowupChart
-    (x : blowUp (coordinateIdeal R m n)) :
-    ∃ (i : Fin n) (y : _), blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
+    (x : AlgebraicGeometry.blowUp (coordinateIdeal R m n)) :
+    ∃ (i : Fin n) (y : _), AlgebraicGeometry.blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
       (coordinateIdealSection R m n i) y = x :=
-  exists_mem_range_blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
+  AlgebraicGeometry.exists_mem_range_blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
     (fun i : Fin n => coordinateSection R m n i) (coordinateSection_mem R m n)
     (coordinateIdeal_ideal_top_le_span R m n) x trivial
 
@@ -529,12 +529,12 @@ public theorem exists_mem_range_coordinateBlowupChart
 affine `m`-subspace is smooth over the base ring. No positivity hypothesis on `n` is needed: for
 `n = 0` the centre is all of affine space, the ideal sheaf is zero and the blowup is empty. -/
 public theorem blowUp_smooth_of_pos :
-    Smooth (blowUpToBase (coordinateIdeal R m n) ≫
+    Smooth (AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
       Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R))) := by
   have _ := HasRingHomProperty.instIsZariskiLocalAtSource (P := @Smooth) (Q := RingHom.Smooth)
   exact IsZariskiLocalAtSource.of_openCover (P := @Smooth)
     (𝒰 := Scheme.Cover.mkOfCovers (P := @IsOpenImmersion) (Fin n) _
-      (fun i => blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
+      (fun i => AlgebraicGeometry.blowupChartι (coordinateIdeal R m n) (topAffineOpen R m n)
         (coordinateIdealSection R m n i))
       (exists_mem_range_coordinateBlowupChart R m n))
     (fun i ↦ coordinateBlowupChart_smooth R m n i)
@@ -546,7 +546,7 @@ The hypothesis `0 < n` is the one the source carries and is not used; see
 `Stacks.MoreMorphisms.blowUp_smooth_of_pos` for the same statement without it. -/
 @[stacks 0H1H "smoothness of the blowup"]
 public theorem blowUp_smooth (_hn : 0 < n) :
-    Smooth (blowUpToBase (coordinateIdeal R m n) ≫
+    Smooth (AlgebraicGeometry.blowUpToBase (coordinateIdeal R m n) ≫
       Spec.map (CommRingCat.ofHom (C : R →+* MvPolynomial (Fin m ⊕ Fin n) R))) :=
   blowUp_smooth_of_pos R m n
 

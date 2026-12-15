@@ -126,7 +126,7 @@ cohomology of such a scheme is computed, as elsewhere in this chapter.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 

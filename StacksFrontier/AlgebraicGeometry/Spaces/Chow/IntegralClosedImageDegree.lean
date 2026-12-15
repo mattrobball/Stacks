@@ -58,19 +58,21 @@ equality: the δ-dimension drops by the transcendence degree of the residue fiel
 * [Stacks Project, Tag 0ENH](https://stacks.math.columbia.edu/tag/0ENH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section OverBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The image of the generic point of an integral closed subspace `W` is a generic point of the
@@ -173,3 +175,4 @@ end Situation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

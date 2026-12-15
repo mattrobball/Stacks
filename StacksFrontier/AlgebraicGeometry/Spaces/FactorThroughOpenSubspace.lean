@@ -38,19 +38,21 @@ them. Therefore `p` is epi as well as mono, hence an isomorphism, and the factor
 * [Stacks Project, Tag 03IE](https://stacks.math.columbia.edu/tag/03IE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of algebraic spaces factors through an open subspace if and only
 if its map on points has image in the point set of that subspace. -/
 @[stacks 03IE]
 theorem factorsThrough_openSubspace_iff_points
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -110,3 +112,4 @@ theorem factorsThrough_openSubspace_iff_points
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,9 +31,10 @@ proof of Stacks 0GI8.
 * [Stacks Project, Tag 0AQH](https://stacks.math.columbia.edu/tag/0AQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
@@ -74,10 +75,11 @@ theorem IsLocalRing.map_mk_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R]
       (mem_maximalIdeal _).1 hx (ha.map _)
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Objects
 
@@ -85,12 +87,12 @@ variable (hS) (A : FormalBase S) (hA : ∀ n, B.Contains (A.truncation n)) (L : 
 
 include hA in
 /-- `Spec(R/L)` lies in the site. -/
-theorem contains_spec_quotientBase : B.Contains (Spec (.of (A.R ⧸ L))) :=
+theorem contains_spec_quotientBase : B.Contains (AlgebraicGeometry.Spec (.of (A.R ⧸ L))) :=
   contains_spec_quotient B (A.contains_spec_of_contains_truncation hA) L
 
 /-- The structure morphism `Spec(R/L) ⟶ Spec R ⟶ S`. -/
-abbrev quotientBaseStr : Spec (.of (A.R ⧸ L)) ⟶ S :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) ≫ A.toS
+abbrev quotientBaseStr : AlgebraicGeometry.Spec (.of (A.R ⧸ L)) ⟶ S :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L)) ≫ A.toS
 
 /-- `Spec(R/L)`, as an object of the site. -/
 abbrev quotientBase : BigFppfOver B S hS :=
@@ -192,3 +194,4 @@ theorem existsUnique_reductionNeighbourhood_quotientTruncations
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

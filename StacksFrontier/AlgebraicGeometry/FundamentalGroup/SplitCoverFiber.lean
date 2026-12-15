@@ -50,15 +50,15 @@ universe u
 
 namespace Stacks.FundamentalGroup
 
-variable {X : Scheme.{u}} (x : GeometricPoint X) (ι : Type u) [Finite ι]
+variable {X : Scheme.{u}} (x : AlgebraicGeometry.GeometricPoint X) (ι : Type u) [Finite ι]
 
 /-- The point of the geometric fibre of the terminal finite étale cover. -/
-def topFiberPoint : (finiteEtaleFiberFunctor x).obj (fEtTop X) :=
+def topFiberPoint : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (fEtTop X) :=
   ⟨x.hom, Category.comp_id _⟩
 
 /-- The point of the geometric fibre of the split cover lying in the `i`-th copy of the base. -/
-def splitCoverFiberPoint (i : ι) : (finiteEtaleFiberFunctor x).obj (splitCover X ι) :=
-  (finiteEtaleFiberFunctor x).map (splitCoverInj X ι i) (topFiberPoint x)
+def splitCoverFiberPoint (i : ι) : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (splitCover X ι) :=
+  (AlgebraicGeometry.finiteEtaleFiberFunctor x).map (splitCoverInj X ι i) (topFiberPoint x)
 
 /-- The lift of `x` attached to a copy of the base is `x` followed by the inclusion of that
 copy. -/
@@ -70,7 +70,7 @@ theorem splitCoverFiberPoint_val (i : ι) :
 base.** The source of a geometric point has a single point, which lies in exactly one copy, and
 the copies are open subschemes of the coproduct, so the lift factors through that copy. -/
 theorem exists_splitCoverFiberPoint_eq
-    (y : (finiteEtaleFiberFunctor x).obj (splitCover X ι)) :
+    (y : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (splitCover X ι)) :
     ∃ i, splitCoverFiberPoint x ι i = y := by
   have hsub : Subsingleton (x.source) :=
     inferInstance
@@ -97,7 +97,7 @@ theorem exists_splitCoverFiberPoint_eq
 point of the fibre comes from the fibre of the terminal cover, on which the action is trivial
 because that fibre has a single point. -/
 theorem smul_eq_self_splitCover [ConnectedSpace X]
-    (σ : EtaleFundamentalGroup X x) (y : (finiteEtaleFiberFunctor x).obj (splitCover X ι)) :
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X x) (y : (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (splitCover X ι)) :
     σ • y = y := by
   obtain ⟨i, rfl⟩ := exists_splitCoverFiberPoint_eq x ι y
   have hnat := ConcreteCategory.congr_hom
@@ -106,12 +106,12 @@ theorem smul_eq_self_splitCover [ConnectedSpace X]
   have h1 : σ • splitCoverFiberPoint x ι i =
       (σ.asIso.hom.app (splitCover X ι)) (splitCoverFiberPoint x ι i) := rfl
   have h2 : (σ.asIso.hom.app (fEtTop X)) (topFiberPoint x) = topFiberPoint x :=
-    (subsingleton_finiteEtaleFiber_finiteEtaleOverTerminal x).allEq _ _
+    (AlgebraicGeometry.subsingleton_finiteEtaleFiber_finiteEtaleOverTerminal x).allEq _ _
   rw [h1, splitCoverFiberPoint, hnat, h2]
 
 /-- **The geometric fibre of the split cover is the index type.** -/
 def splitCoverFiberEquiv :
-    (finiteEtaleFiberFunctor x).obj (splitCover X ι) ≃ ι := by
+    (AlgebraicGeometry.finiteEtaleFiberFunctor x).obj (splitCover X ι) ≃ ι := by
   classical
   refine Equiv.symm (Equiv.ofBijective (splitCoverFiberPoint x ι) ⟨fun i j hij ↦ ?_, ?_⟩)
   · by_contra hne

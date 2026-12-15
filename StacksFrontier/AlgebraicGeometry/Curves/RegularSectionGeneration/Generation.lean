@@ -102,7 +102,7 @@ theorem exists_section_quot_notMem_maximalSmul [Mono σ] (hdim : topologicalKrul
   have hF := topologicalKrullDim_supp_quot_le_zero L hdim σ hfin (le_refl 1)
   choose q hq using fun x : SheafOfModules.supp (quot σ 1) =>
     exists_notMem_maximalSmul_of_epi (cokernel.π (mulMap σ 1)) x.property
-  obtain ⟨s, hs⟩ := (bijective_suppGermHom_of_supp_le_zero k f (quot σ 1) hF).2 q
+  obtain ⟨s, hs⟩ := (AlgebraicGeometry.bijective_suppGermHom_of_supp_le_zero k f (quot σ 1) hF).2 q
   refine ⟨(Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X _).symm s, fun x hx => ?_⟩
   have h1 : Stacks.SectionProduct.globalSection X _
       ((Stacks.SectionRingGeometric.schemeGlobalSectionsAddEquiv X _).symm s) = s :=
@@ -116,7 +116,7 @@ include f in
 lift of the section of `exists_section_quot_notMem_maximalSmul`, which exists since
 `H¹(X, ℒ) = 0`. -/
 theorem exists_section_two [Mono σ] (hdim : topologicalKrullDim X ≤ 1)
-    (hH1 : IsZero (cohomologyOverField k f L 1)) :
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k f L 1)) :
     ∃ t : powSections L (1 + 1), ∀ x, x ∈ Stacks.AmpleFiniteAvoidance.nvLocus L t ∨
       x ∉ SheafOfModules.supp (quot σ 1) := by
   obtain ⟨γ, hγ⟩ := exists_section_quot_notMem_maximalSmul L σ k f hdim
@@ -141,7 +141,7 @@ level of morphisms out of `𝒪_X`. This is the claim of the second paragraph of
 `H⁰(ℒ) ⊗ H⁰(ℒ^{⊗ n}) ⊕ H⁰(ℒ^{⊗ 2}) ⊗ H⁰(ℒ^{⊗ n-1}) ⟶ H⁰(ℒ^{⊗ n+1})` is surjective for `n ≥ 3`, with
 the first factors `σ` and `t`. -/
 theorem exists_eq_add [Mono σ] (hdim : topologicalKrullDim X ≤ 1)
-    (hH1 : IsZero (cohomologyOverField k f L 1)) {e : ℕ} (t : powSections L e)
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k f L 1)) {e : ℕ} (t : powSections L e)
     (ht : ∀ x, x ∈ Stacks.AmpleFiniteAvoidance.nvLocus L t ∨
       x ∉ SheafOfModules.supp (quot σ 1))
     {a : ℕ} (ha : 1 ≤ a) (τ : powSections L (1 + (e + a))) :
@@ -187,7 +187,7 @@ include f in
 /-- **The decomposition in the section ring.** Every element of `S_{1 + e + a}` is
 `σ · y₁ + t · y₂` with `y₁ ∈ S_{e + a}` and `y₂ ∈ S_{1 + a}`. -/
 theorem mem_grading_eq_add [Mono σ] (hdim : topologicalKrullDim X ≤ 1)
-    (hH1 : IsZero (cohomologyOverField k f L 1)) {e : ℕ} (t : powSections L e)
+    (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k f L 1)) {e : ℕ} (t : powSections L e)
     (ht : ∀ x, x ∈ Stacks.AmpleFiniteAvoidance.nvLocus L t ∨
       x ∉ SheafOfModules.supp (quot σ 1))
     {a : ℕ} (ha : 1 ≤ a) {z : Stacks.GradedSections.sectionRing L}
@@ -218,7 +218,7 @@ include f in
 most one over a field. This is the conclusion of the first two paragraphs of the proof of
 [Stacks, Tag 0E8V]. -/
 theorem adjoin_grading_le_three_eq_top (s : 𝟙_ X.Modules ⟶ L) [Mono s]
-    (hdim : topologicalKrullDim X ≤ 1) (hH1 : IsZero (cohomologyOverField k f L 1)) :
+    (hdim : topologicalKrullDim X ≤ 1) (hH1 : IsZero (AlgebraicGeometry.cohomologyOverField k f L 1)) :
     Algebra.adjoin (Stacks.Veronese.gradeZero (Stacks.AmpleFiniteAvoidance.grading L))
       ((Stacks.AmpleFiniteAvoidance.grading L 1 : Set (Stacks.GradedSections.sectionRing L)) ∪
         (Stacks.AmpleFiniteAvoidance.grading L 2 : Set _) ∪

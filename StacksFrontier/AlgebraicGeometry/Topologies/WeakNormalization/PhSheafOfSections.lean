@@ -71,56 +71,58 @@ The initial universal homeomorphism over an arbitrary scheme exists by the insta
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic images over the affine line -/
 
 /-- The scheme-theoretic image of a morphism to the affine line over `Y` is finite over `Y`
 when the composition to `Y` is universally closed. -/
-theorem isFinite_imageι_comp_of_universallyClosed {X Y : Scheme.{u}}
-    (f : X ⟶ AffineSpace.{u} (ULift.{u} (Fin 1)) Y)
-    [UniversallyClosed (f ≫ (AffineSpace.{u} (ULift.{u} (Fin 1)) Y ↘ Y))] :
-    IsFinite (f.imageι ≫ (AffineSpace.{u} (ULift.{u} (Fin 1)) Y ↘ Y)) :=
-  IsFinite.iff_isProper_and_isAffineHom.mpr
-    ⟨isProper_imageι_comp f (AffineSpace.{u} (ULift.{u} (Fin 1)) Y ↘ Y), inferInstance⟩
+theorem isFinite_imageι_comp_of_universallyClosed {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) Y)
+    [AlgebraicGeometry.UniversallyClosed (f ≫ (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) Y ↘ Y))] :
+    AlgebraicGeometry.IsFinite (f.imageι ≫ (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) Y ↘ Y)) :=
+  AlgebraicGeometry.IsFinite.iff_isProper_and_isAffineHom.mpr
+    ⟨isProper_imageι_comp f (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) Y ↘ Y), inferInstance⟩
 
 /-- A morphism whose composition with a separated morphism is universally closed and
 surjective has surjective scheme-theoretic image over the target. -/
-theorem surjective_imageι_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [Surjective (f ≫ g)] [UniversallyClosed (f ≫ g)] [IsSeparated g] :
-    Surjective (f.imageι ≫ g) := by
-  have _ : Surjective f.toImage := surjective_toImage f g
+theorem surjective_imageι_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.Surjective (f ≫ g)] [AlgebraicGeometry.UniversallyClosed (f ≫ g)] [AlgebraicGeometry.IsSeparated g] :
+    AlgebraicGeometry.Surjective (f.imageι ≫ g) := by
+  have _ : AlgebraicGeometry.Surjective f.toImage := surjective_toImage f g
   refine ⟨fun z => ?_⟩
   obtain ⟨x, hx⟩ := (f ≫ g).surjective z
   refine ⟨f.toImage x, ?_⟩
   calc
     (f.imageι ≫ g) (f.toImage x) = (f.toImage ≫ f.imageι ≫ g) x := rfl
-    _ = (f ≫ g) x := by rw [Scheme.Hom.toImage_imageι_assoc]
+    _ = (f ≫ g) x := by rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc]
     _ = z := hx
 
 /-! ### The absolute weak normalization functor -/
 
 /-- The unique lift of a morphism of schemes to the absolute weak normalizations. -/
-def absoluteWeakNormalizationMap {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    X.absoluteWeakNormalization ⟶ Y.absoluteWeakNormalization :=
+def absoluteWeakNormalizationMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) ⟶ (AlgebraicGeometry.Scheme.absoluteWeakNormalization Y) :=
   Classical.choose (existsUnique_absoluteWeakNormalization_lift f).exists
 
 /-- The lift of a morphism to the absolute weak normalizations commutes with the two structure
 morphisms. -/
-theorem absoluteWeakNormalizationMap_spec {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    absoluteWeakNormalizationMap f ≫ Y.absoluteWeakNormalizationHom =
-      X.absoluteWeakNormalizationHom ≫ f :=
+theorem absoluteWeakNormalizationMap_spec {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    absoluteWeakNormalizationMap f ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) =
+      (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ≫ f :=
   Classical.choose_spec (existsUnique_absoluteWeakNormalization_lift f).exists
 
 /-- Absolute weak normalization, functorially in the scheme. -/
-def absoluteWeakNormalizationFunctor : Scheme.{u} ⥤ Scheme.{u} where
-  obj X := X.absoluteWeakNormalization
+def absoluteWeakNormalizationFunctor : AlgebraicGeometry.Scheme.{u} ⥤ AlgebraicGeometry.Scheme.{u} where
+  obj X := (AlgebraicGeometry.Scheme.absoluteWeakNormalization X)
   map f := absoluteWeakNormalizationMap f
   map_id X := by
     apply (existsUnique_absoluteWeakNormalization_lift (𝟙 X)).unique
@@ -133,29 +135,29 @@ def absoluteWeakNormalizationFunctor : Scheme.{u} ⥤ Scheme.{u} where
         absoluteWeakNormalizationMap_spec f, Category.assoc]
 
 /-- The lifts to absolute weak normalizations are compatible with composition. -/
-theorem absoluteWeakNormalizationMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem absoluteWeakNormalizationMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     absoluteWeakNormalizationMap f ≫ absoluteWeakNormalizationMap g =
       absoluteWeakNormalizationMap (f ≫ g) :=
   (absoluteWeakNormalizationFunctor.map_comp f g).symm
 
 /-- The structure morphism of the absolute weak normalization is a universal homeomorphism. -/
-theorem universalHomeomorphism_absoluteWeakNormalizationHom (X : Scheme.{u}) :
-    UniversalHomeomorphism X.absoluteWeakNormalizationHom :=
+theorem universalHomeomorphism_absoluteWeakNormalizationHom (X : AlgebraicGeometry.Scheme.{u}) :
+    UniversalHomeomorphism (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
   (initial (UniversalHomeomorphismOver X)).property
 
 /-- The presheaf of rings assigning to an object of a big ph site the global functions on its
 absolute weak normalization. -/
-abbrev absoluteWeakNormalizationSections (B : BigPHSite.{u}) (S : Scheme.{u})
+abbrev absoluteWeakNormalizationSections (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : (BigPHOver B S hS)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (BigPHOver.toScheme B S hS ⋙ absoluteWeakNormalizationFunctor).op ⋙ Scheme.Γ
+  (BigPHOver.toScheme B S hS ⋙ absoluteWeakNormalizationFunctor).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-! ### Reducedness of the absolute weak normalization -/
 
 /-- The absolute weak normalization of a scheme is reduced. -/
-theorem isReduced_absoluteWeakNormalization (X : Scheme.{u}) :
-    IsReduced X.absoluteWeakNormalization := by
-  let Y := X.absoluteWeakNormalization
-  let π := X.absoluteWeakNormalizationHom
+theorem isReduced_absoluteWeakNormalization (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := by
+  let Y := (AlgebraicGeometry.Scheme.absoluteWeakNormalization X)
+  let π := (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)
   let ι := Y.nilradical.subschemeι
   have hπ : UniversalHomeomorphism π := universalHomeomorphism_absoluteWeakNormalizationHom X
   have hcomp : UniversalHomeomorphism (ι ≫ π) :=
@@ -174,76 +176,76 @@ theorem isReduced_absoluteWeakNormalization (X : Scheme.{u}) :
       initial (UniversalHomeomorphismOver X) => k.hom.left) (initial.hom_ext n (𝟙 _))
   have _ : IsSplitEpi ι := ⟨⟨m.hom.left, hsplit⟩⟩
   have _ : IsIso ι := isIso_of_mono_of_isSplitEpi ι
-  have _ : IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
-  exact isReduced_of_isOpenImmersion (inv ι)
+  have _ : AlgebraicGeometry.IsReduced Y.nilradical.subscheme := isReduced_nilradical_subscheme Y
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion (inv ι)
 
 /-! ### Absolute weak normalization over an open subscheme -/
 
 /-- Over an open subscheme the absolute weak normalization is the base change of the absolute
 weak normalization of the ambient scheme. -/
-def absoluteWeakNormalizationOpenIso {X U : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i] :
-    U.absoluteWeakNormalization ≅ pullback i X.absoluteWeakNormalizationHom :=
+def absoluteWeakNormalizationOpenIso {X U : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] :
+    (AlgebraicGeometry.Scheme.absoluteWeakNormalization U) ≅ pullback i (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
   (Over.forget U).mapIso ((ObjectProperty.ι _).mapIso
     (CategoryTheory.Limits.initialIsInitial.uniqueUpToIso (isInitial_pullback_initial i)))
 
 /-- The isomorphism `absoluteWeakNormalizationOpenIso` lies over the open subscheme. -/
-theorem absoluteWeakNormalizationOpenIso_fst {X U : Scheme.{u}} (i : U ⟶ X)
-    [IsOpenImmersion i] :
-    (absoluteWeakNormalizationOpenIso i).hom ≫ pullback.fst i X.absoluteWeakNormalizationHom =
-      U.absoluteWeakNormalizationHom :=
+theorem absoluteWeakNormalizationOpenIso_fst {X U : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion i] :
+    (absoluteWeakNormalizationOpenIso i).hom ≫ pullback.fst i (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) =
+      (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom U) :=
   (CategoryTheory.Limits.initialIsInitial.uniqueUpToIso
     (isInitial_pullback_initial i)).hom.hom.w
 
 /-- The lift of an open immersion is the base change of the structure morphism of the ambient
 absolute weak normalization, composed with `absoluteWeakNormalizationOpenIso`. -/
-theorem absoluteWeakNormalizationMap_open {X U : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i] :
+theorem absoluteWeakNormalizationMap_open {X U : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] :
     absoluteWeakNormalizationMap i = (absoluteWeakNormalizationOpenIso i).hom ≫
-      pullback.snd i X.absoluteWeakNormalizationHom := by
+      pullback.snd i (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) := by
   refine (existsUnique_absoluteWeakNormalization_lift i).unique
     (absoluteWeakNormalizationMap_spec i) ?_
   rw [Category.assoc, ← pullback.condition, ← Category.assoc,
     absoluteWeakNormalizationOpenIso_fst]
 
 /-- The lift of an open immersion to the absolute weak normalizations is an open immersion. -/
-theorem isOpenImmersion_absoluteWeakNormalizationMap {X U : Scheme.{u}} (i : U ⟶ X)
-    [IsOpenImmersion i] : IsOpenImmersion (absoluteWeakNormalizationMap i) := by
+theorem isOpenImmersion_absoluteWeakNormalizationMap {X U : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion i] : AlgebraicGeometry.IsOpenImmersion (absoluteWeakNormalizationMap i) := by
   rw [absoluteWeakNormalizationMap_open]
   infer_instance
 
 /-- The canonical morphism from the absolute weak normalization of `X` to any universal
 homeomorphism over `X`. -/
-def absoluteWeakNormalizationLift {X Z : Scheme.{u}} (q : Z ⟶ X)
-    (hq : UniversalHomeomorphism q) : X.absoluteWeakNormalization ⟶ Z :=
+def absoluteWeakNormalizationLift {X Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ X)
+    (hq : UniversalHomeomorphism q) : (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) ⟶ Z :=
   (CategoryTheory.Limits.initial.to
     (⟨Over.mk q, hq⟩ : UniversalHomeomorphismOver X)).hom.left
 
 /-- The morphism `absoluteWeakNormalizationLift q hq` lies over `X`. -/
-theorem absoluteWeakNormalizationLift_spec {X Z : Scheme.{u}} (q : Z ⟶ X)
+theorem absoluteWeakNormalizationLift_spec {X Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ X)
     (hq : UniversalHomeomorphism q) :
-    absoluteWeakNormalizationLift q hq ≫ q = X.absoluteWeakNormalizationHom :=
+    absoluteWeakNormalizationLift q hq ≫ q = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
   (CategoryTheory.Limits.initial.to
     (⟨Over.mk q, hq⟩ : UniversalHomeomorphismOver X)).hom.w
 
 /-- A morphism `g` from `Yᵃʷⁿ` to a universal homeomorphism `q : Z ⟶ X`, lying over
 `f : Y ⟶ X`, is the composition of the lift of `f` with `absoluteWeakNormalizationLift q hq`. -/
-theorem absoluteWeakNormalizationMap_comp_lift {X Y Z : Scheme.{u}} (f : Y ⟶ X) (q : Z ⟶ X)
-    (hq : UniversalHomeomorphism q) (g : Y.absoluteWeakNormalization ⟶ Z)
-    (hg : g ≫ q = Y.absoluteWeakNormalizationHom ≫ f) :
+theorem absoluteWeakNormalizationMap_comp_lift {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (q : Z ⟶ X)
+    (hq : UniversalHomeomorphism q) (g : (AlgebraicGeometry.Scheme.absoluteWeakNormalization Y) ⟶ Z)
+    (hg : g ≫ q = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f) :
     absoluteWeakNormalizationMap f ≫ absoluteWeakNormalizationLift q hq = g := by
   let target : UniversalHomeomorphismOver Y :=
     ⟨Over.mk (pullback.fst f q), ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback f q |>.flip) hq.universally_isHomeomorph⟩⟩
-  let lhs := pullback.lift Y.absoluteWeakNormalizationHom
+  let lhs := pullback.lift (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y)
     (absoluteWeakNormalizationMap f ≫ absoluteWeakNormalizationLift q hq) (by
       rw [Category.assoc, absoluteWeakNormalizationLift_spec, absoluteWeakNormalizationMap_spec])
-  let rhs := pullback.lift Y.absoluteWeakNormalizationHom g hg.symm
+  let rhs := pullback.lift (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) g hg.symm
   let hmaps : initial (UniversalHomeomorphismOver Y) ⟶ target :=
     ObjectProperty.homMk (Over.homMk lhs (by
-      change lhs ≫ pullback.fst f q = Y.absoluteWeakNormalizationHom
+      change lhs ≫ pullback.fst f q = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y)
       rw [pullback.lift_fst]))
   let hmaps' : initial (UniversalHomeomorphismOver Y) ⟶ target :=
     ObjectProperty.homMk (Over.homMk rhs (by
-      change rhs ≫ pullback.fst f q = Y.absoluteWeakNormalizationHom
+      change rhs ≫ pullback.fst f q = (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y)
       rw [pullback.lift_fst]))
   have h := congrArg (fun k : initial (UniversalHomeomorphismOver Y) ⟶ target =>
     k.hom.left ≫ pullback.snd f q) (initial.hom_ext hmaps hmaps')
@@ -256,92 +258,92 @@ theorem absoluteWeakNormalizationMap_comp_lift {X Y Z : Scheme.{u}} (f : Y ⟶ X
 /-! ### Topological properties of the structure morphisms -/
 
 /-- The structure morphism of the absolute weak normalization is universally closed. -/
-theorem universallyClosed_absoluteWeakNormalizationHom (X : Scheme.{u}) :
-    UniversallyClosed X.absoluteWeakNormalizationHom := by
-  have _ : IsIntegralHom X.absoluteWeakNormalizationHom :=
+theorem universallyClosed_absoluteWeakNormalizationHom (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) := by
+  have _ : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp
       (universalHomeomorphism_absoluteWeakNormalizationHom X) |>.1
   infer_instance
 
 /-- The structure morphism of the absolute weak normalization is surjective. -/
-theorem surjective_absoluteWeakNormalizationHom (X : Scheme.{u}) :
-    Surjective X.absoluteWeakNormalizationHom :=
+theorem surjective_absoluteWeakNormalizationHom (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
   (universalHomeomorphism_iff_integral_universallyInjective_surjective _).mp
     (universalHomeomorphism_absoluteWeakNormalizationHom X) |>.2.2
 
 /-- For a proper morphism `f : Y ⟶ X`, the composition `Yᵃʷⁿ ⟶ Y ⟶ X` is universally closed. -/
-theorem universallyClosed_absoluteWeakNormalizationHom_comp {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsProper f] : UniversallyClosed (Y.absoluteWeakNormalizationHom ≫ f) := by
-  have _ : UniversallyClosed Y.absoluteWeakNormalizationHom :=
+theorem universallyClosed_absoluteWeakNormalizationHom_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsProper f] : AlgebraicGeometry.UniversallyClosed ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f) := by
+  have _ : AlgebraicGeometry.UniversallyClosed (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) :=
     universallyClosed_absoluteWeakNormalizationHom Y
   infer_instance
 
 /-- For a surjective morphism `f : Y ⟶ X`, the composition `Yᵃʷⁿ ⟶ Y ⟶ X` is surjective. -/
-theorem surjective_absoluteWeakNormalizationHom_comp {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [Surjective f] : Surjective (Y.absoluteWeakNormalizationHom ≫ f) := by
-  have _ : Surjective Y.absoluteWeakNormalizationHom :=
+theorem surjective_absoluteWeakNormalizationHom_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.Surjective f] : AlgebraicGeometry.Surjective ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f) := by
+  have _ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) :=
     surjective_absoluteWeakNormalizationHom Y
   infer_instance
 
 /-- The structure morphism of the absolute weak normalization is a homeomorphism. -/
-private theorem isHomeomorph_absoluteWeakNormalizationHom (X : Scheme.{u}) :
-    IsHomeomorph X.absoluteWeakNormalizationHom :=
+private theorem isHomeomorph_absoluteWeakNormalizationHom (X : AlgebraicGeometry.Scheme.{u}) :
+    IsHomeomorph (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) :=
   (universalHomeomorphism_absoluteWeakNormalizationHom X).universally_isHomeomorph
     _ _ _ IsPullback.of_id_snd
 
 /-- The lift of a morphism to the absolute weak normalizations commutes with the structure
 morphisms pointwise. -/
-private theorem absoluteWeakNormalizationHom_map_apply {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (y : Y.absoluteWeakNormalization) :
-    X.absoluteWeakNormalizationHom (absoluteWeakNormalizationMap f y) =
-      f (Y.absoluteWeakNormalizationHom y) :=
+private theorem absoluteWeakNormalizationHom_map_apply {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (y : (AlgebraicGeometry.Scheme.absoluteWeakNormalization Y)) :
+    (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X (absoluteWeakNormalizationMap f y)) =
+      f ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y y)) :=
   congrArg (fun k => k y) (absoluteWeakNormalizationMap_spec f)
 
 /-- The lift of a surjective morphism to the absolute weak normalizations is surjective. -/
-theorem surjective_absoluteWeakNormalizationMap {X Y : Scheme.{u}} (f : Y ⟶ X) [Surjective f] :
-    Surjective (absoluteWeakNormalizationMap f) := by
-  have _ : Surjective (Y.absoluteWeakNormalizationHom ≫ f) :=
+theorem surjective_absoluteWeakNormalizationMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.Surjective f] :
+    AlgebraicGeometry.Surjective (absoluteWeakNormalizationMap f) := by
+  have _ : AlgebraicGeometry.Surjective ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f) :=
     surjective_absoluteWeakNormalizationHom_comp f
   refine ⟨fun x => ?_⟩
-  obtain ⟨y, hy⟩ := (Y.absoluteWeakNormalizationHom ≫ f).surjective
-    (X.absoluteWeakNormalizationHom x)
+  obtain ⟨y, hy⟩ := ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f).surjective
+    ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X x))
   exact ⟨y, (isHomeomorph_absoluteWeakNormalizationHom X).injective
     ((absoluteWeakNormalizationHom_map_apply f y).trans hy)⟩
 
 /-- The lifts of a jointly surjective family of morphisms to the absolute weak normalizations
 are jointly surjective. -/
-theorem jointlySurjective_absoluteWeakNormalizationMap {X : Scheme.{u}} {I : Type*}
-    {Y : I → Scheme.{u}} (f : (i : I) → Y i ⟶ X) (hcover : ∀ x : X, ∃ i y, f i y = x) :
-    ∀ x : X.absoluteWeakNormalization, ∃ i : I, ∃ y : (Y i).absoluteWeakNormalization,
+theorem jointlySurjective_absoluteWeakNormalizationMap {X : AlgebraicGeometry.Scheme.{u}} {I : Type*}
+    {Y : I → AlgebraicGeometry.Scheme.{u}} (f : (i : I) → Y i ⟶ X) (hcover : ∀ x : X, ∃ i y, f i y = x) :
+    ∀ x : (AlgebraicGeometry.Scheme.absoluteWeakNormalization X), ∃ i : I, ∃ y : (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i)),
       absoluteWeakNormalizationMap (f i) y = x := by
   intro x
-  obtain ⟨i, y, hy⟩ := hcover (X.absoluteWeakNormalizationHom x)
-  have _ : Surjective (Y i).absoluteWeakNormalizationHom :=
+  obtain ⟨i, y, hy⟩ := hcover ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X x))
+  have _ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (Y i)) :=
     surjective_absoluteWeakNormalizationHom (Y i)
-  obtain ⟨z, hz⟩ := (Y i).absoluteWeakNormalizationHom.surjective y
+  obtain ⟨z, hz⟩ := (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (Y i)).surjective y
   exact ⟨i, z, (isHomeomorph_absoluteWeakNormalizationHom X).injective
     ((absoluteWeakNormalizationHom_map_apply (f i) z).trans (by rw [hz, hy]))⟩
 
 /-- The image of the lift of an open immersion `i : U ⟶ X` is the preimage of the image of `i`
 under the structure morphism of `Xᵃʷⁿ`. -/
-theorem range_absoluteWeakNormalizationMap {U X : Scheme.{u}} (i : U ⟶ X) [IsOpenImmersion i] :
+theorem range_absoluteWeakNormalizationMap {U X : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] :
     Set.range (absoluteWeakNormalizationMap i) =
-      X.absoluteWeakNormalizationHom ⁻¹' Set.range i := by
+      (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ⁻¹' Set.range i := by
   ext x
   constructor
   · rintro ⟨y, hy⟩
-    exact ⟨U.absoluteWeakNormalizationHom y,
+    exact ⟨(AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom U y),
       (absoluteWeakNormalizationHom_map_apply i y).symm.trans (congrArg _ hy)⟩
   · rintro ⟨z, hz⟩
-    have _ : Surjective U.absoluteWeakNormalizationHom :=
+    have _ : AlgebraicGeometry.Surjective (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom U) :=
       surjective_absoluteWeakNormalizationHom U
-    obtain ⟨w, hw⟩ := U.absoluteWeakNormalizationHom.surjective z
+    obtain ⟨w, hw⟩ := (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom U).surjective z
     exact ⟨w, (isHomeomorph_absoluteWeakNormalizationHom X).injective
       ((absoluteWeakNormalizationHom_map_apply i w).trans ((congrArg i hw).trans hz))⟩
 
 /-- The square of absolute weak normalizations of two open subschemes and their intersection
 commutes. -/
-theorem absoluteWeakNormalizationMap_pullback_comm {X U V : Scheme.{u}} (i : U ⟶ X)
+theorem absoluteWeakNormalizationMap_pullback_comm {X U V : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X)
     (j : V ⟶ X) :
     absoluteWeakNormalizationMap (pullback.fst i j) ≫ absoluteWeakNormalizationMap i =
       absoluteWeakNormalizationMap (pullback.snd i j) ≫ absoluteWeakNormalizationMap j := by
@@ -356,8 +358,8 @@ theorem absoluteWeakNormalizationMap_pullback_comm {X U V : Scheme.{u}} (i : U �
 
 /-- Absolute weak normalization turns the intersection of two open subschemes into the
 intersection of their absolute weak normalizations. -/
-theorem isIso_absoluteWeakNormalizationMap_pullback_open {X U V : Scheme.{u}} (i : U ⟶ X)
-    (j : V ⟶ X) [IsOpenImmersion i] [IsOpenImmersion j] :
+theorem isIso_absoluteWeakNormalizationMap_pullback_open {X U V : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X)
+    (j : V ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j] :
     IsIso (pullback.lift (absoluteWeakNormalizationMap (pullback.fst i j))
       (absoluteWeakNormalizationMap (pullback.snd i j))
       (absoluteWeakNormalizationMap_pullback_comm i j)) := by
@@ -365,8 +367,8 @@ theorem isIso_absoluteWeakNormalizationMap_pullback_open {X U V : Scheme.{u}} (i
   let p₂ := pullback.snd i j
   let π₁ := absoluteWeakNormalizationMap i
   let π₂ := absoluteWeakNormalizationMap j
-  have _ : IsOpenImmersion π₁ := isOpenImmersion_absoluteWeakNormalizationMap i
-  have _ : IsOpenImmersion π₂ := isOpenImmersion_absoluteWeakNormalizationMap j
+  have _ : AlgebraicGeometry.IsOpenImmersion π₁ := isOpenImmersion_absoluteWeakNormalizationMap i
+  have _ : AlgebraicGeometry.IsOpenImmersion π₂ := isOpenImmersion_absoluteWeakNormalizationMap j
   let q₁ := pullback.fst π₁ π₂
   let t := p₁ ≫ i
   let r := q₁ ≫ π₁
@@ -383,16 +385,16 @@ theorem isIso_absoluteWeakNormalizationMap_pullback_open {X U V : Scheme.{u}} (i
       _ = absoluteWeakNormalizationMap t := rfl
   have hrange : Set.range r = Set.range (absoluteWeakNormalizationMap t) := by
     rw [show r = pullback.fst π₁ π₂ ≫ π₁ from rfl,
-      IsOpenImmersion.range_pullback_to_base_of_left,
+      AlgebraicGeometry.IsOpenImmersion.range_pullback_to_base_of_left,
       range_absoluteWeakNormalizationMap i, range_absoluteWeakNormalizationMap j,
       range_absoluteWeakNormalizationMap, show t = pullback.fst i j ≫ i from rfl,
-      IsOpenImmersion.range_pullback_to_base_of_left]
+      AlgebraicGeometry.IsOpenImmersion.range_pullback_to_base_of_left]
     simp only [Set.preimage_inter]
-  have _ : IsOpenImmersion (e ≫ q₁) := by
+  have _ : AlgebraicGeometry.IsOpenImmersion (e ≫ q₁) := by
     rw [hefst]
     exact isOpenImmersion_absoluteWeakNormalizationMap p₁
-  have heOpen : IsOpenImmersion e := IsOpenImmersion.of_comp e q₁
-  have hrOpen : IsOpenImmersion r := by
+  have heOpen : AlgebraicGeometry.IsOpenImmersion e := AlgebraicGeometry.IsOpenImmersion.of_comp e q₁
+  have hrOpen : AlgebraicGeometry.IsOpenImmersion r := by
     dsimp [r]
     infer_instance
   have heSurj : Function.Surjective e := by
@@ -409,13 +411,13 @@ theorem isIso_absoluteWeakNormalizationMap_pullback_open {X U V : Scheme.{u}} (i
     apply SetLike.coe_injective
     change Set.range e = Set.univ
     exact Set.range_eq_univ.mpr heSurj
-  exact isIso_of_isOpenImmersion_of_opensRange_eq_top e heRange
+  exact AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top e heRange
 
 /-- For open subschemes `U` and `V` of `X`, global functions on `Uᵃʷⁿ` and `Vᵃʷⁿ` which agree
 on the absolute weak normalization of `U ×_X V` agree on `Uᵃʷⁿ ×_{Xᵃʷⁿ} Vᵃʷⁿ`. -/
-theorem absoluteWeakNormalizationMap_pullback_open_appTop {X U V : Scheme.{u}} (i : U ⟶ X)
-    (j : V ⟶ X) [IsOpenImmersion i] [IsOpenImmersion j]
-    (s : Γ(U.absoluteWeakNormalization, ⊤)) (t : Γ(V.absoluteWeakNormalization, ⊤))
+theorem absoluteWeakNormalizationMap_pullback_open_appTop {X U V : AlgebraicGeometry.Scheme.{u}} (i : U ⟶ X)
+    (j : V ⟶ X) [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j]
+    (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization U), ⊤)) (t : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization V), ⊤))
     (h : (absoluteWeakNormalizationMap (pullback.fst i j)).appTop s =
       (absoluteWeakNormalizationMap (pullback.snd i j)).appTop t) :
     (pullback.fst (absoluteWeakNormalizationMap i)
@@ -430,16 +432,16 @@ theorem absoluteWeakNormalizationMap_pullback_open_appTop {X U V : Scheme.{u}} (
     (absoluteWeakNormalizationMap p₂) (absoluteWeakNormalizationMap_pullback_comm i j)
   have _ : IsIso e := isIso_absoluteWeakNormalizationMap_pullback_open i j
   have _ : IsIso e.appTop := by
-    rw [← Scheme.Γ_map_op]
-    exact (Scheme.Γ.mapIso (asIso e).op).isIso_hom
+    rw [← AlgebraicGeometry.Scheme.Γ_map_op]
+    exact (AlgebraicGeometry.Scheme.Γ.mapIso (asIso e).op).isIso_hom
   have he₁ : (pullback.fst π₁ π₂).appTop ≫ e.appTop =
       (absoluteWeakNormalizationMap p₁).appTop := by
-    rw [← Scheme.Hom.comp_appTop]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
     congr 1
     exact pullback.lift_fst _ _ _
   have he₂ : (pullback.snd π₁ π₂).appTop ≫ e.appTop =
       (absoluteWeakNormalizationMap p₂).appTop := by
-    rw [← Scheme.Hom.comp_appTop]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop]
     congr 1
     exact pullback.lift_snd _ _ _
   refine ((forget CommRingCat).mapIso (asIso e.appTop)).toEquiv.injective ?_
@@ -451,58 +453,58 @@ theorem absoluteWeakNormalizationMap_pullback_open_appTop {X U V : Scheme.{u}} (
 
 /-- A global function on the absolute weak normalization of `Y`, read as a morphism to the
 affine line over `X` along `Y ⟶ X`. -/
-def sectionToAffineLine {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (s : Γ(Y.absoluteWeakNormalization, ⊤)) :
-    Y.absoluteWeakNormalization ⟶ AffineSpace.{u} (ULift.{u} (Fin 1)) X :=
-  AffineSpace.homOfVector (Y.absoluteWeakNormalizationHom ≫ f) fun _ => s
+def sectionToAffineLine {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Y), ⊤)) :
+    (AlgebraicGeometry.Scheme.absoluteWeakNormalization Y) ⟶ AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X :=
+  AlgebraicGeometry.AffineSpace.homOfVector ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f) fun _ => s
 
 /-- The coordinate function pulls back along `sectionToAffineLine f s` to `s`. -/
-theorem sectionToAffineLine_appTop_coord {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (s : Γ(Y.absoluteWeakNormalization, ⊤)) (i : ULift.{u} (Fin 1)) :
-    (sectionToAffineLine f s).appTop (AffineSpace.coord X i) = s :=
-  AffineSpace.homOfVector_appTop_coord _ _ _
+theorem sectionToAffineLine_appTop_coord {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Y), ⊤)) (i : ULift.{u} (Fin 1)) :
+    (sectionToAffineLine f s).appTop (AlgebraicGeometry.AffineSpace.coord X i) = s :=
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- Precomposing `sectionToAffineLine f s` with `g` gives the morphism to the affine line
 defined by the pullback of `s` along `g`. -/
-theorem sectionToAffineLine_comp {X Y Z : Scheme.{u}} (f : Y ⟶ X)
-    (s : Γ(Y.absoluteWeakNormalization, ⊤)) (g : Z ⟶ Y.absoluteWeakNormalization) :
+theorem sectionToAffineLine_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Y), ⊤)) (g : Z ⟶ (AlgebraicGeometry.Scheme.absoluteWeakNormalization Y)) :
     g ≫ sectionToAffineLine f s =
-      AffineSpace.homOfVector (g ≫ Y.absoluteWeakNormalizationHom ≫ f)
+      AlgebraicGeometry.AffineSpace.homOfVector (g ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f)
         fun _ => g.appTop s := by
   simpa [sectionToAffineLine, Function.comp_def] using
-    AffineSpace.comp_homOfVector (fun _ : ULift.{u} (Fin 1) => s) g
-      (Y.absoluteWeakNormalizationHom ≫ f)
+    AlgebraicGeometry.AffineSpace.comp_homOfVector (fun _ : ULift.{u} (Fin 1) => s) g
+      ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f)
 
 /-! ### Zariski descent -/
 
 /-- A family of morphisms out of the absolute weak normalizations of the members of a Zariski
 covering, agreeing on overlaps, glues uniquely. -/
-theorem existsUnique_zariski_glue_morphism {X : Scheme.{u}} {I : Type*} {Y : I → Scheme.{u}}
-    (f : (i : I) → Y i ⟶ X) (hf : ∀ i, IsOpenImmersion (f i))
-    (hcover : ∀ x : X, ∃ i y, f i y = x) {Z : Scheme.{u}}
-    (g : (i : I) → (Y i).absoluteWeakNormalization ⟶ Z)
+theorem existsUnique_zariski_glue_morphism {X : AlgebraicGeometry.Scheme.{u}} {I : Type*} {Y : I → AlgebraicGeometry.Scheme.{u}}
+    (f : (i : I) → Y i ⟶ X) (hf : ∀ i, AlgebraicGeometry.IsOpenImmersion (f i))
+    (hcover : ∀ x : X, ∃ i y, f i y = x) {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : (i : I) → (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i)) ⟶ Z)
     (hcompat : ∀ i j, pullback.fst (absoluteWeakNormalizationMap (f i))
         (absoluteWeakNormalizationMap (f j)) ≫ g i =
       pullback.snd (absoluteWeakNormalizationMap (f i))
         (absoluteWeakNormalizationMap (f j)) ≫ g j) :
-    ∃! g₀ : X.absoluteWeakNormalization ⟶ Z, ∀ i, absoluteWeakNormalizationMap (f i) ≫ g₀ = g i
+    ∃! g₀ : (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) ⟶ Z, ∀ i, absoluteWeakNormalizationMap (f i) ≫ g₀ = g i
     := by
-  let π : (i : I) → (Y i).absoluteWeakNormalization ⟶ X.absoluteWeakNormalization :=
+  let π : (i : I) → (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i)) ⟶ (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) :=
     fun i => absoluteWeakNormalizationMap (f i)
   let P := yoneda.obj Z
-  have hcov : Presieve.ofArrows (fun i => (Y i).absoluteWeakNormalization) π ∈
-      Scheme.zariskiPrecoverage X.absoluteWeakNormalization := by
-    rw [Scheme.ofArrows_mem_precoverage_iff]
+  have hcov : Presieve.ofArrows (fun i => (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i))) π ∈
+      AlgebraicGeometry.Scheme.zariskiPrecoverage (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := by
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨jointlySurjective_absoluteWeakNormalizationMap f hcover, fun i => ?_⟩
-    have _ : IsOpenImmersion (f i) := hf i
+    have _ : AlgebraicGeometry.IsOpenImmersion (f i) := hf i
     exact isOpenImmersion_absoluteWeakNormalizationMap (f i)
-  have hP : Presieve.IsSheaf Scheme.zariskiTopology P :=
+  have hP : Presieve.IsSheaf AlgebraicGeometry.Scheme.zariskiTopology P :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable P
-  have hsf := hP.isSheafFor (Presieve.ofArrows (fun i => (Y i).absoluteWeakNormalization) π)
+  have hsf := hP.isSheafFor (Presieve.ofArrows (fun i => (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i))) π)
     (Precoverage.generate_mem_toGrothendieck hcov)
   rw [Presieve.isSheafFor_ofArrows_iff_bijective_toCompatible] at hsf
-  have hcompat' : (i : I) → (j : I) → ∀ {W : Scheme.{u}}
-      (a : W ⟶ (Y i).absoluteWeakNormalization) (b : W ⟶ (Y j).absoluteWeakNormalization),
+  have hcompat' : (i : I) → (j : I) → ∀ {W : AlgebraicGeometry.Scheme.{u}}
+      (a : W ⟶ (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i))) (b : W ⟶ (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y j))),
       a ≫ π i = b ≫ π j → a ≫ g i = b ≫ g j := by
     intro i j W a b hab
     let l := pullback.lift a b hab
@@ -521,99 +523,99 @@ theorem existsUnique_zariski_glue_morphism {X : Scheme.{u}} {I : Type*} {Y : I �
 
 /-- A family of global functions on the absolute weak normalizations of the members of a Zariski
 covering, agreeing on overlaps, glues uniquely. -/
-theorem existsUnique_zariski_glue_section {X : Scheme.{u}} {I : Type*} {Y : I → Scheme.{u}}
-    (f : (i : I) → Y i ⟶ X) (hf : ∀ i, IsOpenImmersion (f i))
+theorem existsUnique_zariski_glue_section {X : AlgebraicGeometry.Scheme.{u}} {I : Type*} {Y : I → AlgebraicGeometry.Scheme.{u}}
+    (f : (i : I) → Y i ⟶ X) (hf : ∀ i, AlgebraicGeometry.IsOpenImmersion (f i))
     (hcover : ∀ x : X, ∃ i y, f i y = x)
-    (s : (i : I) → Γ((Y i).absoluteWeakNormalization, ⊤))
+    (s : (i : I) → Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i)), ⊤))
     (hcompat : ∀ i j, (pullback.fst (absoluteWeakNormalizationMap (f i))
         (absoluteWeakNormalizationMap (f j))).appTop (s i) =
       (pullback.snd (absoluteWeakNormalizationMap (f i))
         (absoluteWeakNormalizationMap (f j))).appTop (s j)) :
-    ∃! s₀ : Γ(X.absoluteWeakNormalization, ⊤),
+    ∃! s₀ : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization X), ⊤),
       ∀ i, (absoluteWeakNormalizationMap (f i)).appTop s₀ = s i := by
-  let π : (i : I) → (Y i).absoluteWeakNormalization ⟶ X.absoluteWeakNormalization :=
+  let π : (i : I) → (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i)) ⟶ (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) :=
     fun i => absoluteWeakNormalizationMap (f i)
-  let g : (i : I) → (Y i).absoluteWeakNormalization ⟶ AffineSpace.{u} (ULift.{u} (Fin 1)) X :=
+  let g : (i : I) → (AlgebraicGeometry.Scheme.absoluteWeakNormalization (Y i)) ⟶ AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X :=
     fun i => sectionToAffineLine (f i) (s i)
   have hgcompat : ∀ i j, pullback.fst (π i) (π j) ≫ g i = pullback.snd (π i) (π j) ≫ g j := by
     intro i j
-    refine AffineSpace.hom_ext ?_ ?_
+    refine AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_
     · change (pullback.fst (π i) (π j) ≫ sectionToAffineLine (f i) (s i)) ≫
-        (AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X) =
+        (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X) =
         (pullback.snd (π i) (π j) ≫ sectionToAffineLine (f j) (s j)) ≫
-        (AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
-      rw [Category.assoc, sectionToAffineLine, AffineSpace.homOfVector_over,
-        Category.assoc, sectionToAffineLine, AffineSpace.homOfVector_over]
+        (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
+      rw [Category.assoc, sectionToAffineLine, AlgebraicGeometry.AffineSpace.homOfVector_over,
+        Category.assoc, sectionToAffineLine, AlgebraicGeometry.AffineSpace.homOfVector_over]
       calc
-        pullback.fst (π i) (π j) ≫ ((Y i).absoluteWeakNormalizationHom ≫ f i) =
-            pullback.fst (π i) (π j) ≫ (π i ≫ X.absoluteWeakNormalizationHom) := by
+        pullback.fst (π i) (π j) ≫ ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (Y i)) ≫ f i) =
+            pullback.fst (π i) (π j) ≫ (π i ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)) := by
           rw [← absoluteWeakNormalizationMap_spec]
-        _ = pullback.snd (π i) (π j) ≫ (π j ≫ X.absoluteWeakNormalizationHom) :=
-          congrArg (fun q => q ≫ X.absoluteWeakNormalizationHom)
+        _ = pullback.snd (π i) (π j) ≫ (π j ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)) :=
+          congrArg (fun q => q ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X))
             (pullback.condition : pullback.fst (π i) (π j) ≫ π i =
               pullback.snd (π i) (π j) ≫ π j)
-        _ = pullback.snd (π i) (π j) ≫ ((Y j).absoluteWeakNormalizationHom ≫ f j) := by
+        _ = pullback.snd (π i) (π j) ≫ ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom (Y j)) ≫ f j) := by
           rw [absoluteWeakNormalizationMap_spec]
     · intro k
-      rw [sectionToAffineLine_comp, AffineSpace.homOfVector_appTop_coord,
-        sectionToAffineLine_comp, AffineSpace.homOfVector_appTop_coord]
+      rw [sectionToAffineLine_comp, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord,
+        sectionToAffineLine_comp, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord]
       exact hcompat i j
   obtain ⟨g₀, hg₀, huniq⟩ := existsUnique_zariski_glue_morphism f hf hcover g hgcompat
   let k : ULift.{u} (Fin 1) := ULift.up 0
-  refine ⟨g₀.appTop (AffineSpace.coord X k), fun i => ?_, fun s₁ hs₁ => ?_⟩
-  · have h := congrArg (fun m => m.appTop (AffineSpace.coord X k)) (hg₀ i)
-    change (π i).appTop (g₀.appTop (AffineSpace.coord X k)) = s i
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp,
+  refine ⟨g₀.appTop (AlgebraicGeometry.AffineSpace.coord X k), fun i => ?_, fun s₁ hs₁ => ?_⟩
+  · have h := congrArg (fun m => m.appTop (AlgebraicGeometry.AffineSpace.coord X k)) (hg₀ i)
+    change (π i).appTop (g₀.appTop (AlgebraicGeometry.AffineSpace.coord X k)) = s i
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp,
       Function.comp_apply, g, sectionToAffineLine_appTop_coord] using h
   · let g₁ := sectionToAffineLine (𝟙 X) s₁
     have hg₁ (i : I) : π i ≫ g₁ = g i := by
-      refine AffineSpace.hom_ext ?_ ?_
+      refine AlgebraicGeometry.AffineSpace.hom_ext ?_ ?_
       · change (π i ≫ sectionToAffineLine (𝟙 X) s₁) ≫
-          (AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X) =
-          sectionToAffineLine (f i) (s i) ≫ (AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
-        rw [Category.assoc, sectionToAffineLine, AffineSpace.homOfVector_over,
-          sectionToAffineLine, AffineSpace.homOfVector_over]
+          (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X) =
+          sectionToAffineLine (f i) (s i) ≫ (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
+        rw [Category.assoc, sectionToAffineLine, AlgebraicGeometry.AffineSpace.homOfVector_over,
+          sectionToAffineLine, AlgebraicGeometry.AffineSpace.homOfVector_over]
         simpa using absoluteWeakNormalizationMap_spec (f i)
       · intro j
-        change (π i ≫ sectionToAffineLine (𝟙 X) s₁).appTop (AffineSpace.coord X j) =
-          (sectionToAffineLine (f i) (s i)).appTop (AffineSpace.coord X j)
-        rw [sectionToAffineLine_comp, AffineSpace.homOfVector_appTop_coord,
+        change (π i ≫ sectionToAffineLine (𝟙 X) s₁).appTop (AlgebraicGeometry.AffineSpace.coord X j) =
+          (sectionToAffineLine (f i) (s i)).appTop (AlgebraicGeometry.AffineSpace.coord X j)
+        rw [sectionToAffineLine_comp, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord,
           sectionToAffineLine_appTop_coord]
         exact hs₁ i
     calc
-      s₁ = g₁.appTop (AffineSpace.coord X k) :=
+      s₁ = g₁.appTop (AlgebraicGeometry.AffineSpace.coord X k) :=
         (sectionToAffineLine_appTop_coord (𝟙 X) s₁ k).symm
-      _ = g₀.appTop (AffineSpace.coord X k) := by
-        simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp,
+      _ = g₀.appTop (AlgebraicGeometry.AffineSpace.coord X k) := by
+        simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp,
           Function.comp_apply] using
-          congrArg (fun m => m.appTop (AffineSpace.coord X k)) (huniq g₁ hg₁)
+          congrArg (fun m => m.appTop (AlgebraicGeometry.AffineSpace.coord X k)) (huniq g₁ hg₁)
 
 /-- The underlying type-valued presheaf of global functions on absolute weak normalizations. -/
-abbrev absoluteWeakNormalizationSectionTypes : Scheme.{u}ᵒᵖ ⥤ Type u :=
-  (absoluteWeakNormalizationFunctor.op ⋙ Scheme.Γ) ⋙ forget CommRingCat
+abbrev absoluteWeakNormalizationSectionTypes : AlgebraicGeometry.Scheme.{u}ᵒᵖ ⥤ Type u :=
+  (absoluteWeakNormalizationFunctor.op ⋙ AlgebraicGeometry.Scheme.Γ) ⋙ forget CommRingCat
 
 /-- For open immersions `f` and `g` into `X`, the restrictions of a global function on `Xᵃʷⁿ`
 to `Yᵃʷⁿ` and `Zᵃʷⁿ` agree on `Yᵃʷⁿ ×_{Xᵃʷⁿ} Zᵃʷⁿ`. -/
-theorem absoluteWeakNormalizationMap_section_compatible {X Y Z : Scheme.{u}} (f : Y ⟶ X)
-    (g : Z ⟶ X) [IsOpenImmersion f] [IsOpenImmersion g]
-    (s : Γ(X.absoluteWeakNormalization, ⊤)) :
+theorem absoluteWeakNormalizationMap_section_compatible {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (g : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g]
+    (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization X), ⊤)) :
     (pullback.fst (absoluteWeakNormalizationMap f)
       (absoluteWeakNormalizationMap g)).appTop ((absoluteWeakNormalizationMap f).appTop s) =
     (pullback.snd (absoluteWeakNormalizationMap f)
       (absoluteWeakNormalizationMap g)).appTop ((absoluteWeakNormalizationMap g).appTop s) := by
   refine absoluteWeakNormalizationMap_pullback_open_appTop f g _ _ ?_
-  simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp,
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp,
     Function.comp_apply] using
     congrArg (fun k => k.appTop s) (absoluteWeakNormalizationMap_pullback_comm f g)
 
 /-- **Zariski descent.** Global functions on absolute weak normalizations satisfy descent for a
 Zariski covering. -/
-theorem isSheafFor_absoluteWeakNormalizationSections_of_zariskiCover {X : Scheme.{u}}
-    {I : Type*} {Y : I → Scheme.{u}} (f : (i : I) → Y i ⟶ X)
-    (hcover : Presieve.ofArrows Y f ∈ Scheme.zariskiPrecoverage X) :
+theorem isSheafFor_absoluteWeakNormalizationSections_of_zariskiCover {X : AlgebraicGeometry.Scheme.{u}}
+    {I : Type*} {Y : I → AlgebraicGeometry.Scheme.{u}} (f : (i : I) → Y i ⟶ X)
+    (hcover : Presieve.ofArrows Y f ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage X) :
     Presieve.IsSheafFor absoluteWeakNormalizationSectionTypes (Presieve.ofArrows Y f) := by
   classical
-  rw [Scheme.ofArrows_mem_precoverage_iff] at hcover
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hcover
   obtain ⟨hcover, hf⟩ := hcover
   rw [Presieve.isSheafFor_ofArrows_iff_bijective_toCompatible]
   constructor
@@ -627,8 +629,8 @@ theorem isSheafFor_absoluteWeakNormalizationSections_of_zariskiCover {X : Scheme
         (pullback.snd (absoluteWeakNormalizationMap (f i))
           (absoluteWeakNormalizationMap (f j))).appTop
             ((absoluteWeakNormalizationMap (f j)).appTop s) := by
-      have _ : IsOpenImmersion (f i) := hf i
-      have _ : IsOpenImmersion (f j) := hf j
+      have _ : AlgebraicGeometry.IsOpenImmersion (f i) := hf i
+      have _ : AlgebraicGeometry.IsOpenImmersion (f j) := hf j
       exact absoluteWeakNormalizationMap_section_compatible (f i) (f j) s
     obtain ⟨s₀, hs₀, hsuniq⟩ := existsUnique_zariski_glue_section f hf hcover
       (fun i => (absoluteWeakNormalizationMap (f i)).appTop s) hcompat
@@ -639,8 +641,8 @@ theorem isSheafFor_absoluteWeakNormalizationSections_of_zariskiCover {X : Scheme
           (absoluteWeakNormalizationMap (f j))).appTop (x.val i) =
         (pullback.snd (absoluteWeakNormalizationMap (f i))
           (absoluteWeakNormalizationMap (f j))).appTop (x.val j) := by
-      have _ : IsOpenImmersion (f i) := hf i
-      have _ : IsOpenImmersion (f j) := hf j
+      have _ : AlgebraicGeometry.IsOpenImmersion (f i) := hf i
+      have _ : AlgebraicGeometry.IsOpenImmersion (f j) := hf j
       refine absoluteWeakNormalizationMap_pullback_open_appTop (f i) (f j) _ _ ?_
       exact x.property i j (pullback (f i) (f j)) (pullback.fst (f i) (f j))
         (pullback.snd (f i) (f j)) pullback.condition
@@ -651,16 +653,16 @@ theorem isSheafFor_absoluteWeakNormalizationSections_of_zariskiCover {X : Scheme
 
 /-- The comparison map from the absolute weak normalization of a fibre product to the fibre
 product of the absolute weak normalizations over the base is surjective. -/
-theorem surjective_absoluteWeakNormalization_pullback_lift {X Y Z : Scheme.{u}} (f : X ⟶ Z)
+theorem surjective_absoluteWeakNormalization_pullback_lift {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Z)
     (g : Y ⟶ Z) :
-    Surjective (pullback.lift (f := X.absoluteWeakNormalizationHom ≫ f)
-      (g := Y.absoluteWeakNormalizationHom ≫ g)
+    AlgebraicGeometry.Surjective (pullback.lift (f := (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X) ≫ f)
+      (g := (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ g)
       (absoluteWeakNormalizationMap (pullback.fst f g))
       (absoluteWeakNormalizationMap (pullback.snd f g)) (by
         rw [← Category.assoc, absoluteWeakNormalizationMap_spec, ← Category.assoc,
           absoluteWeakNormalizationMap_spec, Category.assoc, Category.assoc,
           pullback.condition])) := by
-  let η := fun W : Scheme.{u} => W.absoluteWeakNormalizationHom
+  let η := fun W : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom W)
   let first := absoluteWeakNormalizationMap (pullback.fst f g)
   let second := absoluteWeakNormalizationMap (pullback.snd f g)
   let k := pullback.lift (f := η X ≫ f) (g := η Y ≫ g) first second (by
@@ -700,37 +702,37 @@ theorem surjective_absoluteWeakNormalization_pullback_lift {X Y Z : Scheme.{u}} 
 
 /-- The scheme-theoretic image of a compatible section, read as a morphism to the affine line,
 is a universal homeomorphism over the affine base. -/
-theorem universalHomeomorphism_sectionImage_of_compatible {X Y : Scheme.{u}} [IsAffine X]
-    (f : Y ⟶ X) [IsProper f] [Surjective f] (s : Γ(Y.absoluteWeakNormalization, ⊤))
+theorem universalHomeomorphism_sectionImage_of_compatible {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Y), ⊤))
     (hs : (absoluteWeakNormalizationMap (pullback.fst f f)).appTop s =
       (absoluteWeakNormalizationMap (pullback.snd f f)).appTop s) :
     UniversalHomeomorphism ((sectionToAffineLine f s).imageι ≫
-      (AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)) := by
+      (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)) := by
   let e := sectionToAffineLine f s
-  let projection := AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X
+  let projection := AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X
   let q := e.imageι ≫ projection
-  let η := Y.absoluteWeakNormalizationHom ≫ f
-  have he : e ≫ projection = η := AffineSpace.homOfVector_over _ _
-  have _ : UniversallyClosed (e ≫ projection) := by
+  let η := (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f
+  have he : e ≫ projection = η := AlgebraicGeometry.AffineSpace.homOfVector_over _ _
+  have _ : AlgebraicGeometry.UniversallyClosed (e ≫ projection) := by
     rw [he]
     exact universallyClosed_absoluteWeakNormalizationHom_comp f
-  have _ : Surjective (e ≫ projection) := by
+  have _ : AlgebraicGeometry.Surjective (e ≫ projection) := by
     rw [he]
     exact surjective_absoluteWeakNormalizationHom_comp f
-  have _ : IsFinite q := isFinite_imageι_comp_of_universallyClosed e
-  have _ : Surjective q := surjective_imageι_comp e projection
-  have _ : Surjective e.toImage := surjective_toImage e projection
+  have _ : AlgebraicGeometry.IsFinite q := isFinite_imageι_comp_of_universallyClosed e
+  have _ : AlgebraicGeometry.Surjective q := surjective_imageι_comp e projection
+  have _ : AlgebraicGeometry.Surjective e.toImage := surjective_toImage e projection
   have hfactor : η = e.toImage ≫ q := by
-    simp only [q, ← Category.assoc, Scheme.Hom.toImage_imageι, he]
+    simp only [q, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, he]
   let m := pullback.map η η q q e.toImage e.toImage (𝟙 X)
     ((Category.comp_id _).trans hfactor) ((Category.comp_id _).trans hfactor)
-  have _ : MorphismProperty.IsStableUnderComposition (@Surjective.{u}) := ⟨by
+  have _ : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.Surjective.{u}) := ⟨by
     intro A B C a b ha hb
     have _ := ha
     have _ := hb
     infer_instance⟩
-  have _ : Surjective m := MorphismProperty.pullbackMap (P := @Surjective)
-    (inferInstance : Surjective e.toImage) (inferInstance : Surjective e.toImage)
+  have _ : AlgebraicGeometry.Surjective m := MorphismProperty.pullbackMap (P := @AlgebraicGeometry.Surjective)
+    (inferInstance : AlgebraicGeometry.Surjective e.toImage) (inferInstance : AlgebraicGeometry.Surjective e.toImage)
     hfactor hfactor
   let first := absoluteWeakNormalizationMap (pullback.fst f f)
   let second := absoluteWeakNormalizationMap (pullback.snd f f)
@@ -739,20 +741,20 @@ theorem universalHomeomorphism_sectionImage_of_compatible {X Y : Scheme.{u}} [Is
     rw [← Category.assoc, absoluteWeakNormalizationMap_spec, ← Category.assoc,
       absoluteWeakNormalizationMap_spec, Category.assoc, Category.assoc, pullback.condition]
   let k := pullback.lift first second hbase
-  have _ : Surjective k := surjective_absoluteWeakNormalization_pullback_lift f f
+  have _ : AlgebraicGeometry.Surjective k := surjective_absoluteWeakNormalization_pullback_lift f f
   have hequal : first ≫ e = second ≫ e := by
     dsimp [e]
     rw [sectionToAffineLine_comp, sectionToAffineLine_comp,
-      show first ≫ Y.absoluteWeakNormalizationHom ≫ f =
-        second ≫ Y.absoluteWeakNormalizationHom ≫ f from hbase]
-    exact congrArg (AffineSpace.homOfVector (second ≫ Y.absoluteWeakNormalizationHom ≫ f))
+      show first ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f =
+        second ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f from hbase]
+    exact congrArg (AlgebraicGeometry.AffineSpace.homOfVector (second ≫ (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f))
       (congrArg (fun t => fun _ : ULift.{u} (Fin 1) => t) hs)
   have hpair : (k ≫ m) ≫ pullback.fst q q = (k ≫ m) ≫ pullback.snd q q := by
     refine (cancel_mono e.imageι).mp ?_
     simp only [Category.assoc]
     dsimp [m, pullback.map]
     rw [pullback.lift_fst_assoc, pullback.lift_snd_assoc]
-    simp only [Category.assoc, Scheme.Hom.toImage_imageι]
+    simp only [Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     rw [← Category.assoc, ← Category.assoc]
     dsimp [k]
     rw [pullback.lift_fst, pullback.lift_snd]
@@ -761,57 +763,57 @@ theorem universalHomeomorphism_sectionImage_of_compatible {X Y : Scheme.{u}} [Is
     refine pullback.hom_ext ?_ ?_
     · simp only [Category.assoc, pullback.diagonal_fst, Category.comp_id]
     · simpa only [Category.assoc, pullback.diagonal_snd, Category.comp_id] using hpair
-  have _ : Surjective (((k ≫ m) ≫ pullback.fst q q) ≫ pullback.diagonal q) := by
+  have _ : AlgebraicGeometry.Surjective (((k ≫ m) ≫ pullback.fst q q) ≫ pullback.diagonal q) := by
     rw [hdiag]
     infer_instance
-  have _ : UniversallyInjective q := (UniversallyInjective.iff_diagonal q).mpr
-    (Surjective.of_comp ((k ≫ m) ≫ pullback.fst q q) (pullback.diagonal q))
+  have _ : AlgebraicGeometry.UniversallyInjective q := (AlgebraicGeometry.UniversallyInjective.iff_diagonal q).mpr
+    (AlgebraicGeometry.Surjective.of_comp ((k ≫ m) ≫ pullback.fst q q) (pullback.diagonal q))
   exact (universalHomeomorphism_iff_integral_universallyInjective_surjective q).mpr
     ⟨inferInstance, inferInstance, inferInstance⟩
 
 /-- A global function on the absolute weak normalization of `Y` which is compatible on the
 fibre square of a proper surjection `Y ⟶ X` with affine `X` descends uniquely. -/
-theorem existsUnique_properSurjective_glue_section {X Y : Scheme.{u}} [IsAffine X] (f : Y ⟶ X)
-    [IsProper f] [Surjective f] (s : Γ(Y.absoluteWeakNormalization, ⊤))
+theorem existsUnique_properSurjective_glue_section {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (f : Y ⟶ X)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] (s : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization Y), ⊤))
     (hs : (absoluteWeakNormalizationMap (pullback.fst f f)).appTop s =
       (absoluteWeakNormalizationMap (pullback.snd f f)).appTop s) :
-    ∃! t : Γ(X.absoluteWeakNormalization, ⊤),
+    ∃! t : Γ((AlgebraicGeometry.Scheme.absoluteWeakNormalization X), ⊤),
       (absoluteWeakNormalizationMap f).appTop t = s := by
   let e := sectionToAffineLine f s
-  let q := e.imageι ≫ (AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
+  let q := e.imageι ≫ (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
   have hq := universalHomeomorphism_sectionImage_of_compatible f s hs
   let g := absoluteWeakNormalizationLift q hq
-  let t := (g ≫ e.imageι).appTop (AffineSpace.coord X (ULift.up 0))
+  let t := (g ≫ e.imageι).appTop (AlgebraicGeometry.AffineSpace.coord X (ULift.up 0))
   have hge : absoluteWeakNormalizationMap f ≫ g = e.toImage := by
     refine absoluteWeakNormalizationMap_comp_lift _ _ _ _ ?_
-    simpa only [q, e, sectionToAffineLine, Category.assoc, Scheme.Hom.toImage_imageι_assoc] using
-      AffineSpace.homOfVector_over (Y.absoluteWeakNormalizationHom ≫ f) (fun _ => s)
+    simpa only [q, e, sectionToAffineLine, Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc] using
+      AlgebraicGeometry.AffineSpace.homOfVector_over ((AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom Y) ≫ f) (fun _ => s)
   have ht : (absoluteWeakNormalizationMap f).appTop t = s := by
     change (absoluteWeakNormalizationMap f ≫ g ≫ e.imageι).appTop
-      (AffineSpace.coord X (ULift.up 0)) = s
-    rw [← Category.assoc, hge, Scheme.Hom.toImage_imageι]
+      (AlgebraicGeometry.AffineSpace.coord X (ULift.up 0)) = s
+    rw [← Category.assoc, hge, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact sectionToAffineLine_appTop_coord f s _
   refine ⟨t, ht, fun t' ht' => ?_⟩
-  have _ : IsReduced X.absoluteWeakNormalization := isReduced_absoluteWeakNormalization X
-  have _ : Surjective (absoluteWeakNormalizationMap f) :=
+  have _ : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.absoluteWeakNormalization X) := isReduced_absoluteWeakNormalization X
+  have _ : AlgebraicGeometry.Surjective (absoluteWeakNormalizationMap f) :=
     surjective_absoluteWeakNormalizationMap f
-  let a := AffineSpace.homOfVector X.absoluteWeakNormalizationHom
+  let a := AlgebraicGeometry.AffineSpace.homOfVector (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)
     (fun _ : ULift.{u} (Fin 1) => t')
-  let b := AffineSpace.homOfVector X.absoluteWeakNormalizationHom
+  let b := AlgebraicGeometry.AffineSpace.homOfVector (AlgebraicGeometry.Scheme.absoluteWeakNormalizationHom X)
     (fun _ : ULift.{u} (Fin 1) => t)
-  have hab : a = b := ext_of_isDominant_of_isSeparated
-    (AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
-    (by simp [a, b, AffineSpace.homOfVector_over]) (absoluteWeakNormalizationMap f) (by
-      rw [AffineSpace.comp_homOfVector, AffineSpace.comp_homOfVector]
+  have hab : a = b := AlgebraicGeometry.ext_of_isDominant_of_isSeparated
+    (AlgebraicGeometry.AffineSpace.{u} (ULift.{u} (Fin 1)) X ↘ X)
+    (by simp [a, b, AlgebraicGeometry.AffineSpace.homOfVector_over]) (absoluteWeakNormalizationMap f) (by
+      rw [AlgebraicGeometry.AffineSpace.comp_homOfVector, AlgebraicGeometry.AffineSpace.comp_homOfVector]
       dsimp [Function.comp_def]
       rw [ht', ht])
-  simpa only [a, b, AffineSpace.homOfVector_appTop_coord] using
-    congrArg (fun h => h.appTop (AffineSpace.coord X (ULift.up 0))) hab
+  simpa only [a, b, AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord] using
+    congrArg (fun h => h.appTop (AlgebraicGeometry.AffineSpace.coord X (ULift.up 0))) hab
 
 /-- **Descent along a proper surjection.** Global functions on absolute weak normalizations
 satisfy descent for a proper surjection onto an affine scheme. -/
-theorem isSheafFor_absoluteWeakNormalizationSections_of_properSurjective {X Y : Scheme.{u}}
-    [IsAffine X] (f : Y ⟶ X) [IsProper f] [Surjective f] :
+theorem isSheafFor_absoluteWeakNormalizationSections_of_properSurjective {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] (f : Y ⟶ X) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Surjective f] :
     Presieve.IsSheafFor absoluteWeakNormalizationSectionTypes
       (Presieve.ofArrows (fun _ : Unit => Y) fun _ => f) := by
   rw [Presieve.isSheafFor_arrows_iff_pullbacks]
@@ -863,7 +865,7 @@ def isLimit_of_isLimit_forget {J : Type*} [Category* J] {D : J ⥤ CommRingCat.{
 Together with `AlgebraicGeometry.existsUnique_hom_absoluteWeakNormalizationSections`, this shows
 that the canonical map from the structure sheaf exhibits this sheaf as its ph sheafification. -/
 @[stacks 0EVT, stacks 0EVU "ph topology, the sheaf property"]
-theorem isSheaf_absoluteWeakNormalizationSections (B : BigPHSite.{u}) (S : Scheme.{u})
+theorem isSheaf_absoluteWeakNormalizationSections (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     Presheaf.IsSheaf (BigPHOver.topology B S hS) (absoluteWeakNormalizationSections B S hS) := by
   let inc := B.inclusion
@@ -891,9 +893,9 @@ theorem isSheaf_absoluteWeakNormalizationSections (B : BigPHSite.{u}) (S : Schem
     exact isSheafFor_absoluteWeakNormalizationSections_of_zariskiCover (E.map F).f hE
   refine ⟨hz, (properSurjective_iff_affine B S hS P hz).mpr ?_⟩
   intro X Y f hX hf hsurj
-  have _ : IsAffine (F.obj X) := hX
-  have _ : IsProper (F.map f) := hf
-  have _ : Surjective (F.map f) := hsurj
+  have _ : AlgebraicGeometry.IsAffine (F.obj X) := hX
+  have _ : AlgebraicGeometry.IsProper (F.map f) := hf
+  have _ : AlgebraicGeometry.Surjective (F.map f) := hsurj
   rw [Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks F
     absoluteWeakNormalizationSectionTypes, Presieve.map_ofArrows]
   exact isSheafFor_absoluteWeakNormalizationSections_of_properSurjective (F.map f)
@@ -901,3 +903,4 @@ theorem isSheaf_absoluteWeakNormalizationSections (B : BigPHSite.{u}) (S : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

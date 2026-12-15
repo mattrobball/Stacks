@@ -53,35 +53,37 @@ about that 1-morphism.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms into the spectrum of a ring which induce the same map of global sections are
 equal. -/
-private theorem hom_ext_of_spec_target {W : Scheme.{u}} {C : CommRingCat.{u}} {f g : W ⟶ Spec C}
-    (h : (Scheme.ΓSpecIso C).inv ≫ f.appTop = (Scheme.ΓSpecIso C).inv ≫ g.appTop) :
+private theorem hom_ext_of_spec_target {W : AlgebraicGeometry.Scheme.{u}} {C : CommRingCat.{u}} {f g : W ⟶ AlgebraicGeometry.Spec C}
+    (h : (AlgebraicGeometry.Scheme.ΓSpecIso C).inv ≫ f.appTop = (AlgebraicGeometry.Scheme.ΓSpecIso C).inv ≫ g.appTop) :
     f = g :=
-  ext_of_isAffine ((cancel_epi (Scheme.ΓSpecIso C).inv).mp h)
+  AlgebraicGeometry.ext_of_isAffine ((cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso C).inv).mp h)
 
 /-- The map of global sections of a morphism into an affine scheme followed by `Spec` of a ring
 map. -/
-private theorem ΓSpecIso_inv_comp_appTop_specMap {W : Scheme.{u}} {C A : CommRingCat.{u}}
-    (h : W ⟶ Spec A) (φ : C ⟶ A) :
-    (Scheme.ΓSpecIso C).inv ≫ (h ≫ Spec.map φ).appTop =
-      φ ≫ (Scheme.ΓSpecIso A).inv ≫ h.appTop := by
-  rw [Scheme.Hom.comp_appTop, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality,
+private theorem ΓSpecIso_inv_comp_appTop_specMap {W : AlgebraicGeometry.Scheme.{u}} {C A : CommRingCat.{u}}
+    (h : W ⟶ AlgebraicGeometry.Spec A) (φ : C ⟶ A) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso C).inv ≫ (h ≫ AlgebraicGeometry.Spec.map φ).appTop =
+      φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).inv ≫ h.appTop := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality,
     Category.assoc]
 
 /-- The map of global sections of the canonical morphism of an affine scheme to the spectrum of
 its global sections is the identity. -/
-private theorem ΓSpecIso_inv_comp_isoSpec_hom_appTop (W : Scheme.{u}) [IsAffine W] :
-    (Scheme.ΓSpecIso Γ(W, ⊤)).inv ≫ W.isoSpec.hom.appTop = 𝟙 Γ(W, ⊤) := by
-  rw [Scheme.isoSpec_hom, Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
+private theorem ΓSpecIso_inv_comp_isoSpec_hom_appTop (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine W] :
+    (AlgebraicGeometry.Scheme.ΓSpecIso Γ(W, ⊤)).inv ≫ W.isoSpec.hom.appTop = 𝟙 Γ(W, ⊤) := by
+  rw [AlgebraicGeometry.Scheme.isoSpec_hom, AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
 
 /-- **Extending a point of the scheme of structure constants over a first-order thickening.** Let
 `ι : T ⟶ T'` be a first-order thickening with `T'` affine, let `p' : Z' ⟶ T'` be finite locally
@@ -91,26 +93,26 @@ structure constants. Then there is a point `q'` over `T'` restricting to `q` alo
 `p'` itself is the base change of the universal cover, compatibly with the given cartesian
 square. -/
 theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) [NeZero d]
-    {T T' Z' Zx : Scheme.{u}} [IsAffine T'] {ι : T ⟶ T'} {p' : Z' ⟶ T'}
+    {T T' Z' Zx : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T'] {ι : T ⟶ T'} {p' : Z' ⟶ T'}
     (hι : Stacks.Thickenings.IsFirstOrderThickening ι)
     (hp' : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p' d)
     {px : Zx ⟶ T} {α : Zx ⟶ Z'} (hα : IsPullback α px p' ι)
-    {q : T ⟶ Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤))}
+    {q : T ⟶ AlgebraicGeometry.Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤))}
     {gx : Zx ⟶ (specCover (universalStructure.{u} d)).left}
     (hx : IsPullback gx px (specCover (universalStructure.{u} d)).hom q) :
-    ∃ (q' : T' ⟶ Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤)))
+    ∃ (q' : T' ⟶ AlgebraicGeometry.Spec (.of Γ(FiniteFreeAlgebra.scheme.{u} d, ⊤)))
       (g' : Z' ⟶ (specCover (universalStructure.{u} d)).left),
       ι ≫ q' = q ∧
         IsPullback g' p' (specCover (universalStructure.{u} d)).hom q' ∧ α ≫ g' = gx := by
   classical
-  have : IsClosedImmersion ι := hι.1
-  have : IsAffine T := isAffine_of_isAffineHom ι
-  have : IsAffineHom p' := hp'.toIsAffineHom
-  have : IsAffine Z' := isAffine_of_isAffineHom p'
-  have : IsAffineHom px :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom) hα
+  have : AlgebraicGeometry.IsClosedImmersion ι := hι.1
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.isAffine_of_isAffineHom ι
+  have : AlgebraicGeometry.IsAffineHom p' := hp'.toIsAffineHom
+  have : AlgebraicGeometry.IsAffine Z' := AlgebraicGeometry.isAffine_of_isAffineHom p'
+  have : AlgebraicGeometry.IsAffineHom px :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsAffineHom) hα
       hp'.toIsAffineHom
-  have : IsAffine Zx := isAffine_of_isAffineHom px
+  have : AlgebraicGeometry.IsAffine Zx := AlgebraicGeometry.isAffine_of_isAffineHom px
   let : Algebra Γ(T, ⊤) Γ(Zx, ⊤) := px.appTop.hom.toAlgebra
   let : Algebra Γ(T', ⊤) Γ(T, ⊤) := ι.appTop.hom.toAlgebra
   let : Algebra Γ(T', ⊤) Γ(Z', ⊤) := p'.appTop.hom.toAlgebra
@@ -120,34 +122,34 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) 
     ⟨q ≫ (FiniteFreeAlgebra.scheme.{u} d).isoSpec.inv, by
       rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]⟩
   -- the cover of a structure is the base change of the universal cover along its point
-  have hup : ∀ {S : Scheme.{u}} [IsAffine S] (y : S ⟶ FiniteFreeAlgebra.scheme.{u} d),
+  have hup : ∀ {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] (y : S ⟶ FiniteFreeAlgebra.scheme.{u} d),
       IsPullback
-        (Spec.map (ofHom (Carrier.mapRingHom y.appTop.hom (universalStructure.{u} d))))
+        (AlgebraicGeometry.Spec.map (ofHom (Carrier.mapRingHom y.appTop.hom (universalStructure.{u} d))))
         ((specCover (map y.appTop.hom (universalStructure.{u} d))).hom ≫ S.isoSpec.inv)
         (specCover (universalStructure.{u} d)).hom
         (y ≫ (FiniteFreeAlgebra.scheme.{u} d).isoSpec.hom) := fun y => by
     have h := isPullback_universalFiniteCoverMap_point d _ y
-    rwa [Scheme.isoSpec_hom_naturality y] at h
+    rwa [AlgebraicGeometry.Scheme.isoSpec_hom_naturality y] at h
   -- compare the two cartesian squares over the same cospan
   let κ := hx.isoIsPullback _ _ (hup xpt)
   have hκ1 : κ.hom ≫
-      Spec.map (ofHom (Carrier.mapRingHom xpt.appTop.hom (universalStructure.{u} d))) = gx :=
+      AlgebraicGeometry.Spec.map (ofHom (Carrier.mapRingHom xpt.appTop.hom (universalStructure.{u} d))) = gx :=
     IsPullback.isoIsPullback_hom_fst _ _ hx (hup xpt)
   have hκ2 : κ.hom ≫ ((specCover (map xpt.appTop.hom (universalStructure.{u} d))).hom ≫
       T.isoSpec.inv) = px :=
     IsPullback.isoIsPullback_hom_snd _ _ hx (hup xpt)
-  have hκ2' : κ.hom ≫ Spec.map (ofHom (algebraMap Γ(T, ⊤)
+  have hκ2' : κ.hom ≫ AlgebraicGeometry.Spec.map (ofHom (algebraMap Γ(T, ⊤)
       (Carrier (map xpt.appTop.hom (universalStructure.{u} d))))) = px ≫ T.isoSpec.hom := by
     rw [← hκ2]
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rfl
   -- the identification of the global sections of `Zx` with the algebra of the structure
-  have : IsIso (Scheme.Hom.appTop κ.hom) := by
+  have : IsIso (AlgebraicGeometry.Scheme.Hom.appTop κ.hom) := by
     have : IsIso κ.hom := Iso.isIso_hom κ
-    change IsIso (Scheme.Γ.map κ.hom.op)
+    change IsIso (AlgebraicGeometry.Scheme.Γ.map κ.hom.op)
     infer_instance
   let σ : CommRingCat.of (Carrier (map xpt.appTop.hom (universalStructure.{u} d))) ⟶ Γ(Zx, ⊤) :=
-    (Scheme.ΓSpecIso _).inv ≫ κ.hom.appTop
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ κ.hom.appTop
   have : IsIso σ := by
     dsimp only [σ]
     infer_instance
@@ -157,7 +159,7 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) 
       (A := CommRingCat.of (Carrier (map xpt.appTop.hom (universalStructure.{u} d))))
       (C := Γ(T, ⊤)) κ.hom (ofHom (algebraMap Γ(T, ⊤)
         (Carrier (map xpt.appTop.hom (universalStructure.{u} d)))))
-    rw [hκ2', Scheme.Hom.comp_appTop, ← Category.assoc,
+    rw [hκ2', AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Category.assoc,
       ΓSpecIso_inv_comp_isoSpec_hom_appTop, Category.id_comp] at h1
     exact h1.symm
   let ρ : Carrier (map xpt.appTop.hom (universalStructure.{u} d)) ≃+* Γ(Zx, ⊤) :=
@@ -187,19 +189,19 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) 
   -- the identification of the global sections of `Z'` with the algebra of the lifted structure
   let ρ' : Carrier (map xpt'.appTop.hom (universalStructure.{u} d)) ≃+* Γ(Z', ⊤) :=
     eA'.symm.toRingEquiv
-  let ζ : Z' ≅ Spec (.of (Carrier (map xpt'.appTop.hom (universalStructure.{u} d)))) :=
+  let ζ : Z' ≅ AlgebraicGeometry.Spec (.of (Carrier (map xpt'.appTop.hom (universalStructure.{u} d)))) :=
     Z'.isoSpec ≪≫ specIsoOfRingEquiv ρ'
-  have hζsec : (Scheme.ΓSpecIso
+  have hζsec : (AlgebraicGeometry.Scheme.ΓSpecIso
         (.of (Carrier (map xpt'.appTop.hom (universalStructure.{u} d))))).inv ≫ ζ.hom.appTop =
       ofHom ρ'.toRingHom := by
-    have h1 : (Scheme.ΓSpecIso
+    have h1 : (AlgebraicGeometry.Scheme.ΓSpecIso
           (.of (Carrier (map xpt'.appTop.hom (universalStructure.{u} d))))).inv ≫
           ζ.hom.appTop =
-        ofHom ρ'.toRingHom ≫ (Scheme.ΓSpecIso Γ(Z', ⊤)).inv ≫ Z'.isoSpec.hom.appTop :=
+        ofHom ρ'.toRingHom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(Z', ⊤)).inv ≫ Z'.isoSpec.hom.appTop :=
       ΓSpecIso_inv_comp_appTop_specMap (A := Γ(Z', ⊤)) Z'.isoSpec.hom (ofHom ρ'.toRingHom)
     rw [h1, ΓSpecIso_inv_comp_isoSpec_hom_appTop]
     exact Category.comp_id _
-  have hζsecα : (Scheme.ΓSpecIso
+  have hζsecα : (AlgebraicGeometry.Scheme.ΓSpecIso
         (.of (Carrier (map xpt'.appTop.hom (universalStructure.{u} d))))).inv ≫
       ζ.hom.appTop ≫ α.appTop = ofHom ρ'.toRingHom ≫ α.appTop := by
     rw [← Category.assoc, hζsec]
@@ -211,10 +213,10 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) 
   have hζbase : ζ.hom ≫
       (specCover (map xpt'.appTop.hom (universalStructure.{u} d))).hom =
       p' ≫ T'.isoSpec.hom := by
-    change (Z'.isoSpec.hom ≫ Spec.map (ofHom ρ'.toRingHom)) ≫
-      Spec.map (ofHom (algebraMap Γ(T', ⊤)
+    change (Z'.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (ofHom ρ'.toRingHom)) ≫
+      AlgebraicGeometry.Spec.map (ofHom (algebraMap Γ(T', ⊤)
         (Carrier (map xpt'.appTop.hom (universalStructure.{u} d))))) = _
-    rw [Category.assoc, ← Spec.map_comp, hmul, Scheme.isoSpec_hom_naturality]
+    rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hmul, AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
   have hζover : ζ.hom ≫
       ((specCover (map xpt'.appTop.hom (universalStructure.{u} d))).hom ≫ T'.isoSpec.inv) =
       p' := by
@@ -230,7 +232,7 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) 
   · rw [← Category.assoc, hιxpt]
   · refine hom_ext_of_spec_target ?_
     rw [← hκ1, ← Category.assoc α ζ.hom _, ΓSpecIso_inv_comp_appTop_specMap,
-      ΓSpecIso_inv_comp_appTop_specMap, Scheme.Hom.comp_appTop, hζsecα]
+      ΓSpecIso_inv_comp_appTop_specMap, AlgebraicGeometry.Scheme.Hom.comp_appTop, hζsecα]
     ext v
     refine eA.injective ?_
     change eA (α.appTop.hom (ρ' (Carrier.mapRingHom xpt'.appTop.hom
@@ -242,9 +244,10 @@ theorem exists_point_isPullback_universalFiniteCoverMap_of_thickening (d : ℕ) 
     change ι.appTop.hom (eA' (eA'.symm (Carrier.mapRingHom xpt'.appTop.hom
       (universalStructure.{u} d) v)) k) = _
     rw [eA'.apply_symm_apply, Carrier.mapRingHom_apply, Carrier.mapRingHom_apply, ← hιxpt,
-      Scheme.Hom.comp_appTop]
+      AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
 
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

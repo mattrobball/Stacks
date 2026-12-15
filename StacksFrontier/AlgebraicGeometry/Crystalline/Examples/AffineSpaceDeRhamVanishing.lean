@@ -54,9 +54,10 @@ is where the argument naturally takes place, since `Ω¹_{D/A,δ}` is a `D`-modu
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace Crystalline
 
@@ -324,3 +325,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

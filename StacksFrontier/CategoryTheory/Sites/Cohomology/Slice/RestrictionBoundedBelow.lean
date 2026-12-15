@@ -29,13 +29,15 @@ derived categories of `O`-modules and of `O|_U`-modules, through
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -65,3 +67,4 @@ public theorem isGE_Q_obj_restrictComplex (U : X.C)
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

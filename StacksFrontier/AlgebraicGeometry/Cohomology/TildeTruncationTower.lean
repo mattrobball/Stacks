@@ -95,18 +95,20 @@ spelling, whose result has a definitionally equal type.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Triangulated DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Triangulated _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u}) (M : CochainComplex (ModuleCat.{u} R) ℤ)
 
@@ -120,18 +122,18 @@ This is the tower that
 `AlgebraicGeometry.isIso_globalSectionsComplexComparison_tilde_of_resolutionTower` asks for, with
 the resolutions taken to be identities: the terms of `(\tau_{\geq -n}M)^\sim` are quasi-coherent,
 hence already right acyclic for global sections over an affine base. -/
-def tildeTruncGETower : ℕᵒᵖ ⥤ CochainComplex (Spec R).Modules ℤ :=
+def tildeTruncGETower : ℕᵒᵖ ⥤ CochainComplex (AlgebraicGeometry.Spec R).Modules ℤ :=
   Functor.ofOpSequence
-    (X := fun n : ℕ ↦ ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+    (X := fun n : ℕ ↦ ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
       (M.truncGE (-(n : ℤ))))
-    fun n ↦ ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
-      (M.truncGEMapOfLE (show -((n + 1 : ℕ) : ℤ) ≤ -(n : ℤ) by omega))
+    fun n ↦ ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      ((CochainComplex.truncGEMapOfLE M (show -((n + 1 : ℕ) : ℤ) ≤ -(n : ℤ) by omega)))
 
 /-- The `n`-th term of the tower of sheafified truncations is `(\tau_{\geq -n}M^\bullet)^\sim`. -/
 @[simp]
 theorem tildeTruncGETower_obj (n : ℕ) :
     (tildeTruncGETower R M).obj ⟨n⟩ =
-      ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (M.truncGE (-(n : ℤ))) :=
   rfl
 
@@ -140,8 +142,8 @@ the comparison of truncations. -/
 @[simp]
 theorem tildeTruncGETower_map_succ (n : ℕ) :
     (tildeTruncGETower R M).map (homOfLE (Nat.le_succ n)).op =
-      ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (M.truncGEMapOfLE (show -((n + 1 : ℕ) : ℤ) ≤ -(n : ℤ) by omega)) :=
+      ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+        ((CochainComplex.truncGEMapOfLE M (show -((n + 1 : ℕ) : ℤ) ≤ -(n : ℤ) by omega))) :=
   Functor.ofOpSequence_map_homOfLE_succ _ n
 
 /-- **The canonical maps into the tower are compatible with its transitions.** Sheafified, the
@@ -153,15 +155,15 @@ mode: `rw` builds its motive at `implicit` transparency, where `(tildeTruncGETow
 is not interchangeable with the sheafified truncation it unfolds to, so the rewrite of the
 transition map fails on a goal that visibly contains it. -/
 theorem tildeTruncGETower_πTruncGE_comp_map_succ (n : ℕ) :
-    ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+    ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
           (M.πTruncGE (-((n + 1 : ℕ) : ℤ))) ≫
         (tildeTruncGETower R M).map (homOfLE (Nat.le_succ n)).op =
-      ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (M.πTruncGE (-(n : ℤ))) :=
-  (congrArg (fun z ↦ ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+  (congrArg (fun z ↦ ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
       (M.πTruncGE (-((n + 1 : ℕ) : ℤ))) ≫ z) (tildeTruncGETower_map_succ R M n)).trans
     ((CategoryTheory.Functor.map_comp _ _ _).symm.trans
-      (congrArg ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      (congrArg ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (CochainComplex.πTruncGE_comp_truncGEMapOfLE M _)))
 
 /-! ### Unbounded affine vanishing -/
@@ -181,18 +183,18 @@ are quasi-coherent, hence `Γ`-acyclic over an affine base, so the resolutions a
 compatibility with the transitions is `CochainComplex.πTruncGE_comp_truncGEMapOfLE` under
 `{}^\sim`. -/
 theorem isIso_globalSectionsComplexComparison_tilde :
-    IsIso (globalSectionsComplexComparison (𝟙 (Spec R))
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) := by
-  have hprod : HasProductsOfShape ℕ (DerivedCategory (Spec R).Modules) :=
+    IsIso (globalSectionsComplexComparison (𝟙 (AlgebraicGeometry.Spec R))
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) := by
+  have hprod : HasProductsOfShape ℕ (DerivedCategory (AlgebraicGeometry.Spec R).Modules) :=
     Stacks.KInjectiveProducts.hasProductsOfShape_derivedCategory_sheafOfModules
-      (Spec R).ringCatSheaf
+      (AlgebraicGeometry.Spec R).ringCatSheaf
   have hGEtower : ∀ n : ℕ, DerivedCategory.TStructure.t.IsGE
       ((tildeTruncGETower R M ⋙ DerivedCategory.Q).obj ⟨n⟩) (-(n : ℤ)) := fun n ↦
     inferInstanceAs (DerivedCategory.TStructure.t.IsGE (DerivedCategory.Q.obj
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (M.truncGE (-(n : ℤ))))) (-(n : ℤ)))
   have hdesc : ∀ n : ℕ, IsIso (DerivedCategory.TStructure.t.descTruncGE
-      (DerivedCategory.Q.map (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      (DerivedCategory.Q.map (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (M.πTruncGE (-(n : ℤ))))) (-(n : ℤ))) := by
     intro n
     refine DerivedCategory.isIso_descTruncGE_Q_map _ _ fun r hr ↦ ?_
@@ -201,18 +203,18 @@ theorem isIso_globalSectionsComplexComparison_tilde :
   refine isIso_globalSectionsComplexComparison_tilde_of_resolutionTower R M
     (tildeTruncGETower R M)
     (fun n ↦ inferInstanceAs (CochainComplex.IsStrictlyGE
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (M.truncGE (-(n : ℤ)))) (-(n : ℤ))))
-    (fun n i ↦ rightAcyclic_globalSectionsOver_of_isQuasicoherent (𝟙 (Spec R))
-      ((tilde.functor R).obj ((M.truncGE (-(n : ℤ))).X i)))
+    (fun n i ↦ rightAcyclic_globalSectionsOver_of_isQuasicoherent (𝟙 (AlgebraicGeometry.Spec R))
+      ((AlgebraicGeometry.tilde.functor R).obj ((M.truncGE (-(n : ℤ))).X i)))
     (fun n ↦ 𝟙 _) (fun n ↦ inferInstanceAs (QuasiIso (𝟙
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (M.truncGE (-(n : ℤ)))))))
     (fun n ↦ @asIso _ _ _ _ _ (hdesc n)) (fun n ↦ ?_) (fun n ↦ ?_)
   · exact (DerivedCategory.TStructure.t.π_descTruncGE _ _).trans
       (congrArg DerivedCategory.Q.map (Category.comp_id _).symm)
   · exact congrArg DerivedCategory.Q.map
-      (((congrArg (fun z ↦ ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
+      (((congrArg (fun z ↦ ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).map
             (M.πTruncGE (-((n + 1 : ℕ) : ℤ))) ≫ z)
           (Category.id_comp ((tildeTruncGETower R M).map
             (homOfLE (Nat.le_succ n)).op))).trans
@@ -245,3 +247,4 @@ def derivedTildeFullyFaithful : (derivedTilde R).FullyFaithful :=
 end AlgebraicGeometry
 
 end
+end Stacks

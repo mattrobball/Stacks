@@ -54,15 +54,17 @@ here.
 * [Stacks Project, Tag 04UR](https://stacks.math.columbia.edu/tag/04UR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u}
 
 /- The canonical functor `G-Torsors ⥤ G-Principal`, which an fppf covering being an fpqc
@@ -112,3 +114,4 @@ def fppfTorsorsEquivPrincipal (hB : IsAlgebraicSpace 𝒞 S hS B)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

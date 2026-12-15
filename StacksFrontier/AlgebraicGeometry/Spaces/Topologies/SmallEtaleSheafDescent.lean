@@ -70,15 +70,17 @@ surjectivity on points of the structure morphisms, which is exactly the hypothes
 descent statements above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Bicategory Opposite
 
 universe t u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
 
 /-- The pseudofunctor on the spaces-étale site of `X` whose fibre over `U` is the category of
@@ -87,7 +89,7 @@ sheaves of sets on the spaces-étale site of `U`. It is the transport of
 `AlgebraicGeometry.Space.SpacesEtale.sheafOverEquivSmall`. -/
 noncomputable def spacesEtaleSheafSystem :
     Pseudofunctor (LocallyDiscrete (SpacesEtale B S hS X)ᵒᵖ) Cat :=
-  Pseudofunctor.transport
+  CategoryTheory.Pseudofunctor.transport
     ((topology B S hS X).pseudofunctorOver (Type (u + 1)))
     (fun a => Cat.of (Sheaf (topology B S hS (unop a.as).obj.left) (Type (u + 1))))
     (fun a => sheafOverEquivSmall B S hS (unop a.as) (Type (u + 1)))
@@ -103,7 +105,7 @@ theorem isEquivalence_toDescentData_spacesEtaleSheafSystem {I : Type (u + 1)}
       = Set.univ) :
     ((spacesEtaleSheafSystem B S hS (X := X)).toDescentData
       (fun i => toFinal B S hS (U i))).IsEquivalence :=
-  (Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
+  (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
     (isEquivalence_toDescentData_spacesEtale B S hS U hsurj)
 
 /-- The pseudofunctor on the spaces-étale site of `X` whose fibre over `U` is the category of
@@ -115,7 +117,7 @@ noncomputable def smallEtaleSheafSystem
       HasLimitsOfShape
         (StructuredArrow Z (Space.comparisonFunctor B S hS U.obj.left).op) (Type (u + 1))] :
     Pseudofunctor (LocallyDiscrete (SpacesEtale B S hS X)ᵒᵖ) Cat :=
-  Pseudofunctor.transport (spacesEtaleSheafSystem B S hS (X := X))
+  CategoryTheory.Pseudofunctor.transport (spacesEtaleSheafSystem B S hS (X := X))
     (fun a => Cat.of (Sheaf (SmallEtale.topology B S hS ((unop a.as).obj.left).obj)
       (Type (u + 1))))
     (fun a => ((Space.comparisonFunctor B S hS (unop a.as).obj.left).sheafPushforwardContinuous
@@ -138,7 +140,7 @@ theorem isEquivalence_toDescentData_smallEtaleSheafSystem
       = Set.univ) :
     ((smallEtaleSheafSystem B S hS (X := X)).toDescentData
       (fun i => toFinal B S hS (U i))).IsEquivalence :=
-  (Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
+  (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
     (isEquivalence_toDescentData_spacesEtaleSheafSystem B S hS U hsurj)
 
 /-! ### Families indexed by an arbitrary type, and étale coverings -/
@@ -180,9 +182,9 @@ theorem isEquivalence_toDescentData_smallEtaleSheafSystem_of_jointlySurjective
       = Set.univ) :
     ((smallEtaleSheafSystem B S hS (X := X)).toDescentData
       (fun i => toFinal B S hS (U i))).IsEquivalence :=
-  (Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
-    ((Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
-      (GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
+  (CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
+    ((CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_transport_iff _ _ _ _).mp
+      (CategoryTheory.GrothendieckTopology.isEquivalence_toDescentData_pseudofunctorOver
         (topology B S hS X) (Type (u + 1)) _
         (ofArrows_toFinal_mem_topology_of_jointlySurjective B S hS U hsurj)))
 
@@ -207,3 +209,4 @@ theorem isEquivalence_toDescentData_smallEtaleSheafSystem_of_isEtaleCovering
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

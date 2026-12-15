@@ -127,17 +127,17 @@ are simultaneously images of a numerator and a denominator of the same degrees o
 multiplication by one common power of `φ g`. For a negative degree the graded piece is `⊥`, so the
 numerator is zero and is lifted to zero. -/
 public theorem exists_lift_integerGrading (h : Stacks.GradedLocalization.IsAwayDegreewise φ g)
-    (hg : g ∈ 𝒜 0) {j : ℤ} {k : ℕ} {m s : B} (hm : m ∈ integerGrading (S := B) ℬ j)
+    (hg : g ∈ 𝒜 0) {j : ℤ} {k : ℕ} {m s : B} (hm : m ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := B) ℬ j)
     (hs : s ∈ ℬ k) :
-    ∃ (m' s' : A) (i : ℕ), m' ∈ integerGrading (S := A) 𝒜 j ∧ s' ∈ 𝒜 k ∧
+    ∃ (m' s' : A) (i : ℕ), m' ∈ AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading (S := A) 𝒜 j ∧ s' ∈ 𝒜 k ∧
       φ m' = φ g ^ i * m ∧ φ s' = φ g ^ i * s := by
   rcases le_or_gt 0 j with hj | hj
-  · simp only [integerGrading, hj, reduceIte, mem_homogeneousSubmodule] at hm ⊢
+  · simp only [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading, hj, reduceIte, AlgebraicGeometry.ProjectiveSpectrum.Proj.mem_homogeneousSubmodule] at hm ⊢
     exact h.exists_common_pow_mul_eq_map hg hm hs
-  · rw [integerGrading_neg (S := B) ℬ j hj, Submodule.mem_bot] at hm
+  · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg (S := B) ℬ j hj, Submodule.mem_bot] at hm
     obtain ⟨i, s', hs', hseq⟩ := h.surj k s hs
     refine ⟨0, s', i, ?_, hs', ?_, hseq⟩
-    · rw [integerGrading_neg (S := A) 𝒜 j hj]
+    · rw [AlgebraicGeometry.ProjectiveSpectrum.Proj.integerGrading_neg (S := A) 𝒜 j hj]
       exact Submodule.zero_mem _
     · rw [map_zero, hm, mul_zero]
 
@@ -165,10 +165,10 @@ public theorem exists_fibre_localRingHom_eq
     (h : Stacks.GradedLocalization.IsAwayDegreewise φ g) (hg : g ∈ 𝒜 0)
     (hφ : ℬ₊ ≤ 𝒜₊.map φ) (n : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒜))
     (hW : ∀ x : W, g ∉ x.val.asHomogeneousIdeal)
-    (b : moduleSections ℬ (twistGrading (S := B) ℬ n)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n)
       (W.comap (ProjectiveSpectrum.comap φ hφ)))
     (x : W) :
-    ∃ z : ModuleFiber (M := A) 𝒜 x.val,
+    ∃ z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 x.val,
       ∀ (y : W.comap (ProjectiveSpectrum.comap φ hφ))
         (_ : ProjectiveSpectrum.comapFun φ hφ y.val = x.val)
         (hIJ : x.val.asHomogeneousIdeal.toIdeal
@@ -191,16 +191,16 @@ public theorem locallyModuleFraction_of_localRingHom_eq
     (h : Stacks.GradedLocalization.IsAwayDegreewise φ g) (hg : g ∈ 𝒜 0)
     (hφ : ℬ₊ ≤ 𝒜₊.map φ) (n : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒜))
     (hW : ∀ x : W, g ∉ x.val.asHomogeneousIdeal)
-    (b : moduleSections ℬ (twistGrading (S := B) ℬ n)
+    (b : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℬ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n)
       (W.comap (ProjectiveSpectrum.comap φ hφ)))
-    (a : ∀ x : W, ModuleFiber (M := A) 𝒜 x.val)
+    (a : ∀ x : W, AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 x.val)
     (ha : ∀ (x : W) (y : W.comap (ProjectiveSpectrum.comap φ hφ)),
       ProjectiveSpectrum.comapFun φ hφ y.val = x.val →
       ∀ hIJ : x.val.asHomogeneousIdeal.toIdeal
           = y.val.asHomogeneousIdeal.toIdeal.comap φ.toRingHom,
         Localization.localRingHom x.val.asHomogeneousIdeal.toIdeal
           y.val.asHomogeneousIdeal.toIdeal φ.toRingHom hIJ (a x) = b.val y) :
-    (locallyModuleFraction 𝒜 (twistGrading (S := A) 𝒜 n)).pred a := by
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n)).pred a := by
   intro x
   obtain ⟨y₀, hy₀⟩ := exists_comapFun_eq φ h hg hφ (hW x)
   have hy₀W : ProjectiveSpectrum.comapFun φ hφ y₀ ∈ W := hy₀ ▸ x.property

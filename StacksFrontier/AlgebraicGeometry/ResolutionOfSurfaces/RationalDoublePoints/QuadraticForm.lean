@@ -71,9 +71,10 @@ The chart relation is stated for an arbitrary ring map `f` and an arbitrary fami
 * [Stacks Project, Tag 052Q](https://stacks.math.columbia.edu/tag/052Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 open scoped Pointwise
 
@@ -132,6 +133,7 @@ public theorem finrank_gradedPiece_one :
 end IsLocalRing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 
@@ -183,7 +185,7 @@ public theorem sum_sum_dite_le_eq_sum {n : ℕ} (c : {p : Fin n × Fin n // p.1 
 `i ≤ j`, outnumber the dimension of `𝔪²/𝔪³` satisfy a relation modulo `𝔪³` whose coefficients,
 arranged as an upper triangular matrix, include one that is a unit. -/
 public theorem exists_quadraticRelation [IsNoetherianRing A]
-    (hrank : Module.finrank (ResidueField A) (gradedPiece A 2) < 6)
+    (hrank : Module.finrank (ResidueField A) (IsLocalRing.gradedPiece A 2) < 6)
     (x : Fin 3 → A) (hx : ∀ i, x i ∈ maximalIdeal A) :
     ∃ a : Fin 3 → Fin 3 → A, (∀ i j, j < i → a i j = 0) ∧
       (∃ i j, i ≤ j ∧ a i j ∉ maximalIdeal A) ∧
@@ -193,8 +195,8 @@ public theorem exists_quadraticRelation [IsNoetherianRing A]
     intro p
     rw [pow_two]
     exact Ideal.mul_mem_mul (hx p.1) (hx p.2)
-  set v : {p : Fin 3 × Fin 3 // p.1 ≤ p.2} → gradedPiece A 2 :=
-    fun p => gradedPieceMk A 2 ⟨x p.val.1 * x p.val.2, hmem p.val⟩ with hv
+  set v : {p : Fin 3 × Fin 3 // p.1 ≤ p.2} → IsLocalRing.gradedPiece A 2 :=
+    fun p => IsLocalRing.gradedPieceMk A 2 ⟨x p.val.1 * x p.val.2, hmem p.val⟩ with hv
   have hdep : ¬ LinearIndependent (ResidueField A) v := by
     intro hind
     have h6 := hind.fintype_card_le_finrank
@@ -210,12 +212,12 @@ public theorem exists_quadraticRelation [IsNoetherianRing A]
       dite_eq_left k.property
     simp only [hce]
     exact fun hm => hk (by rwa [← hc k, IsLocalRing.residue_eq_zero_iff])
-  · have hz : gradedPieceMk A 2
+  · have hz : IsLocalRing.gradedPieceMk A 2
         (∑ p, c p • (⟨x p.val.1 * x p.val.2, hmem p.val⟩ : ↥(maximalIdeal A ^ 2))) = 0 := by
       rw [map_sum, ← hsum]
       refine Finset.sum_congr rfl fun p _ => ?_
-      rw [← residue_smul_gradedPieceMk, hc p, hv]
-    rw [gradedPieceMk_eq_zero_iff, AddSubmonoidClass.coe_finsetSum] at hz
+      rw [← IsLocalRing.residue_smul_gradedPieceMk, hc p, hv]
+    rw [IsLocalRing.gradedPieceMk_eq_zero_iff, AddSubmonoidClass.coe_finsetSum] at hz
     simp only [SetLike.val_smul, smul_eq_mul] at hz
     rwa [sum_sum_dite_le_eq_sum]
 
@@ -256,7 +258,7 @@ public theorem exists_triple_expansion {n : ℕ} (x : Fin n → A) {z : A}
 side written out as a combination of the triple products, for a family generating the maximal
 ideal. This is the displayed relation of the source's discussion of rational double points. -/
 public theorem exists_quadraticRelation_cubicExpansion [IsNoetherianRing A]
-    (hrank : Module.finrank (ResidueField A) (gradedPiece A 2) < 6)
+    (hrank : Module.finrank (ResidueField A) (IsLocalRing.gradedPiece A 2) < 6)
     (x : Fin 3 → A) (hspan : Ideal.span (Set.range x) = maximalIdeal A) :
     ∃ (a : Fin 3 → Fin 3 → A) (b : Fin 3 → Fin 3 → Fin 3 → A),
       (∀ i j, j < i → a i j = 0) ∧ (∃ i j, i ≤ j ∧ a i j ∉ maximalIdeal A) ∧
@@ -340,3 +342,4 @@ public theorem affineBlowupAlgebra_chart_relation {x : Fin 3 → A} (S : Type u)
 end AlgebraicGeometry
 
 end
+end Stacks

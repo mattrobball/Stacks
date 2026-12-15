@@ -61,24 +61,26 @@ as an object of the site.  That is what
 * [Stacks Project, Tag 04N0](https://stacks.math.columbia.edu/tag/04N0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The restriction of an equivalence-relation groupoid to its Cohen–Macaulay open is again
 an equivalence relation.**  This is `AlgebraicGeometry.restriction_isEquivalenceRelation` for
 the open of [Stacks Project, Tag 0460]. -/
 theorem isEquivalenceRelation_cohenMacaulayRestriction (G : GroupoidScheme S)
     [IsEquivalenceRelation G.target G.source]
-    [Flat G.source.left] [Flat G.target.left]
-    [LocallyOfFinitePresentation G.source.left]
-    [LocallyOfFinitePresentation G.target.left] :
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left] :
     let W := cohenMacaulayOpen G
     let g : Over.mk (W.ι ≫ G.objects.hom) ⟶ G.objects := Over.homMk W.ι
     IsEquivalenceRelation (GroupoidScheme.restrict G g).groupoid.target
@@ -99,36 +101,36 @@ The two Cohen–Macaulay hypotheses of [Stacks Project, Tag 04N0] come from
 [Stacks Project, Tag 0489] is assumed. -/
 theorem exists_affine_slice_cohenMacaulayRestriction (G : GroupoidScheme S)
     [IsEquivalenceRelation G.target G.source]
-    [Flat G.source.left] [Flat G.target.left]
-    [LocallyOfFinitePresentation G.source.left]
-    [LocallyOfFinitePresentation G.target.left] :
+    [AlgebraicGeometry.Flat G.source.left] [AlgebraicGeometry.Flat G.target.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.source.left]
+    [AlgebraicGeometry.LocallyOfFinitePresentation G.target.left] :
     let W := cohenMacaulayOpen G
     let gW : Over.mk (W.ι ≫ G.objects.hom) ⟶ G.objects := Over.homMk W.ι
     let G₁ := (GroupoidScheme.restrict G gW).groupoid
     ∀ (u : G₁.objects.left), AlgebraicGeometry.IsFiniteTypePoint u →
-      ∃ (U' : Scheme.{u}) (g : U' ⟶ G₁.objects.left) (u' : U'),
-        g u' = u ∧ IsAffine U' ∧ IsImmersion g ∧ LocallyOfFinitePresentation g ∧
-        Flat (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
-        LocallyOfFinitePresentation (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
-        LocallyQuasiFinite (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
-        Flat (GroupoidScheme.restrict G₁
+      ∃ (U' : AlgebraicGeometry.Scheme.{u}) (g : U' ⟶ G₁.objects.left) (u' : U'),
+        g u' = u ∧ AlgebraicGeometry.IsAffine U' ∧ AlgebraicGeometry.IsImmersion g ∧ AlgebraicGeometry.LocallyOfFinitePresentation g ∧
+        AlgebraicGeometry.Flat (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
+        AlgebraicGeometry.LocallyQuasiFinite (pullback.snd g G₁.target.left ≫ G₁.source.left) ∧
+        AlgebraicGeometry.Flat (GroupoidScheme.restrict G₁
           (Over.homMk g : Over.mk (g ≫ G₁.objects.hom) ⟶ G₁.objects)).groupoid.source.left ∧
-        LocallyOfFinitePresentation (GroupoidScheme.restrict G₁
+        AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrict G₁
           (Over.homMk g : Over.mk (g ≫ G₁.objects.hom) ⟶ G₁.objects)).groupoid.source.left ∧
-        LocallyQuasiFinite (GroupoidScheme.restrict G₁
+        AlgebraicGeometry.LocallyQuasiFinite (GroupoidScheme.restrict G₁
           (Over.homMk g : Over.mk (g ≫ G₁.objects.hom) ⟶ G₁.objects)).groupoid.source.left ∧
-        Flat (GroupoidScheme.restrict G₁
+        AlgebraicGeometry.Flat (GroupoidScheme.restrict G₁
           (Over.homMk g : Over.mk (g ≫ G₁.objects.hom) ⟶ G₁.objects)).groupoid.target.left ∧
-        LocallyOfFinitePresentation (GroupoidScheme.restrict G₁
+        AlgebraicGeometry.LocallyOfFinitePresentation (GroupoidScheme.restrict G₁
           (Over.homMk g : Over.mk (g ≫ G₁.objects.hom) ⟶ G₁.objects)).groupoid.target.left ∧
-        LocallyQuasiFinite (GroupoidScheme.restrict G₁
+        AlgebraicGeometry.LocallyQuasiFinite (GroupoidScheme.restrict G₁
           (Over.homMk g : Over.mk (g ≫ G₁.objects.hom) ⟶ G₁.objects)).groupoid.target.left := by
   intro W gW G₁ u hu
   have _ : IsEquivalenceRelation G₁.target G₁.source :=
     isEquivalenceRelation_cohenMacaulayRestriction G
-  have _ : LocallyOfFinitePresentation G₁.source.left :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation G₁.source.left :=
     restricted_source_locallyOfFinitePresentation G
-  have _ : LocallyOfFinitePresentation G₁.target.left :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation G₁.target.left :=
     restricted_target_locallyOfFinitePresentation G
   exact exists_affine_slice_locallyQuasiFinite G₁ u hu
     (restricted_source_cohenMacaulay G) (restricted_target_cohenMacaulay G)
@@ -136,3 +138,4 @@ theorem exists_affine_slice_cohenMacaulayRestriction (G : GroupoidScheme S)
 end AlgebraicGeometry
 
 end
+end Stacks

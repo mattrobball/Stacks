@@ -215,7 +215,7 @@ namespace AlgebraicGeometry.Space
 inverse comparison of Stacks 03LU.  The form in which the inverse canonical identifications of
 `AlgebraicGeometry.Space.canHom_squareChain_coherence` are read as the factors that
 `Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism.squareChainIso` is built from. -/
-theorem inv_canHom_eq {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶ X) (pi : W ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.inv_canHom_eq {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶ X) (pi : W ⟶ X)
     (hpi : q ≫ g = pi) (F : X.Modules) :
     inv (Stacks.AlgebraicGeometry.ModuleLimits.canHom q g pi hpi F) =
       (Scheme.Modules.pullbackCongr hpi).inv.app F ≫
@@ -230,22 +230,22 @@ theorem inv_canHom_eq {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶ X) (pi : W �
 
 section PointLaurentPiecePullback
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
   (L : SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
-  [hL : Stacks.SheafOfModules.IsInvertible (smallEtaleRingedTopos B S hS X).O.obj
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).property L]
-  {T T' : BigFppfOver B S hS} (τ : T' ⟶ T) (x : yoneda.obj T ⟶ X.obj)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
+  [hL : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).property L]
+  {T T' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (τ : T' ⟶ T) (x : yoneda.obj T ⟶ X.obj)
 
 /-- **The underlying morphism of the comparison `τ^*((x^*ℒ)^{⊗ d}) ⟶ ((x ∘ τ)^*ℒ)^{⊗ d}`**: the
 comparison of the integral tensor powers of [Stacks, Tag 01CU] under pullback, followed by the
 comparison induced by `τ^*(x^*ℒ) ≅ (x ∘ τ)^*ℒ`.  This is
 `AlgebraicGeometry.Space.pointLaurentPiecePullbackHom` with the full subcategory of the
 quasi-coherent modules left behind. -/
-theorem pointLaurentPiecePullbackHom_hom (d : ℤ) :
-    (pointLaurentPiecePullbackHom L τ x d).hom =
-      (intPullIso ((BigFppfOver.toScheme B S hS).map τ) (pointLine B S hS L T x) d).hom ≫
-        (LaurentCongr.congrIso (pointLineIso L τ x) d).hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointLaurentPiecePullbackHom_hom (d : ℤ) :
+    (Stacks.AlgebraicGeometry.Space.pointLaurentPiecePullbackHom L τ x d).hom =
+      (intPullIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map τ) (Stacks.AlgebraicGeometry.Space.pointLine B S hS L T x) d).hom ≫
+        (LaurentCongr.congrIso (Stacks.AlgebraicGeometry.Space.pointLineIso L τ x) d).hom :=
   rfl
 
 end PointLaurentPiecePullback
@@ -254,27 +254,27 @@ end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
-attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafify
-  AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify
+  Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
-variable (s : RelativeProjSituation.{u, m})
-  {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
+variable (s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m})
+  {X : Stacks.AlgebraicGeometry.AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} (f : X ⟶ s.shrink.space)
   (L : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O))
   [hL : Stacks.SheafOfModules.IsInvertible
-    (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
-  (ψ : SheafOfModules.GradedAlgebra.UnitalHom
-    ((gradedPull (X := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
-      (Y := smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
-      (smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L]
+  (ψ : Stacks.SheafOfModules.GradedAlgebra.UnitalHom
+    ((gradedPull (X := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X)
+      (Y := Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase s.shrink.space)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom s.shrink.site s.shrink.base s.shrink.containsBase f)).obj
         s.shrink.algebra)
     (Stacks.SheafOfModules.TensorPower.laurentAlgebra
-      (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
-  {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
+  {T T' : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
   (x : yoneda.obj T ⟶ X.obj)
 
 /-- **The comparison `τ^*(x^*ℒ) ≅ (x ∘ τ)^*ℒ` of the restriction datum of a pair `(ℒ, ψ)` on the
@@ -282,8 +282,8 @@ small étale site of `X` is `AlgebraicGeometry.Space.pointLineIso`**: the two ar
 projection of the structure instance
 `…InvertibleTwistingRestriction.ofUnitalHom`, but see the implementation notes of this file for
 why the statement is proved through the underlying morphisms. -/
-theorem lineIso_eq_pointLineIso :
-    (ofUnitalHom s f L ψ).lineIso τ x = pointLineIso L τ x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.lineIso_eq_pointLineIso :
+    (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).lineIso τ x = Stacks.AlgebraicGeometry.Space.pointLineIso L τ x :=
   Iso.ext rfl
 
 /-- **The comparison `τ^*((x^*ℒ)^{⊗ d}) ⟶ ((x ∘ τ)^*ℒ)^{⊗ d}` of
@@ -294,19 +294,19 @@ integral tensor powers of [Stacks, Tag 01CU] under pullback, followed by the com
 
 This is the value of `ρ` that `AlgebraicGeometry.Space.chartScheme_target_coherence` asks for; see
 the implementation notes of this file for why the two sides are compared one factor at a time. -/
-theorem pointLaurentPiecePullbackHom_hom_eq (d : ℤ) :
-    (pointLaurentPiecePullbackHom L τ x d).hom =
-      (intPullIso ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
-          ((ofUnitalHom s f L ψ).line T x) d).hom ≫
-        (LaurentCongr.congrIso ((ofUnitalHom s f L ψ).lineIso τ x) d).hom := by
-  refine (pointLaurentPiecePullbackHom_hom L τ x d).trans (congrArg₂ (· ≫ ·) ?_ ?_)
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.pointLaurentPiecePullbackHom_hom_eq (d : ℤ) :
+    (Stacks.AlgebraicGeometry.Space.pointLaurentPiecePullbackHom L τ x d).hom =
+      (intPullIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ)
+          ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).line T x) d).hom ≫
+        (LaurentCongr.congrIso ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).lineIso τ x) d).hom := by
+  refine (Stacks.AlgebraicGeometry.Space.pointLaurentPiecePullbackHom_hom L τ x d).trans (congrArg₂ (· ≫ ·) ?_ ?_)
   · rfl
   · exact LaurentCongr.congrIso_hom_congr
       (L := (pullbackFunctor (ringedSpaceHom
-          ((BigFppfOver.toScheme s.site s.base s.containsBase).map τ))).obj
-        ((ofUnitalHom s f L ψ).line T x))
-      (L' := (ofUnitalHom s f L ψ).line T' (yoneda.map τ ≫ x))
-      (lineIso_eq_pointLineIso s f L ψ τ x).symm d
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map τ))).obj
+        ((Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).line T x))
+      (L' := (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.ofUnitalHom s f L ψ).line T' (yoneda.map τ ≫ x))
+      (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.lineIso_eq_pointLineIso s f L ψ τ x).symm d
 
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 

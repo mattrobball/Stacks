@@ -40,6 +40,7 @@ by `CategoryTheory.SimplicialSiteSituation.moduleSumFormulaLegEq`.
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -51,12 +52,13 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 variable {A B : Type*} [Category* A] [Category* B] [Preadditive A] [Preadditive B]
   {ι : Type*} {c : ComplexShape ι} {J : Type} [Finite J] {F : J → A ⥤ B}
@@ -95,7 +97,7 @@ theorem isIso_biproduct_desc_map_mapHomologicalComplex (hl : IsIso (biproduct.de
       rw [← HomologicalComplex.eval_map, Functor.map_sum]
       simp only [HomologicalComplex.eval_map, HomologicalComplex.comp_f,
         NatTrans.mapHomologicalComplex_app_f, HomologicalComplex.id_f]
-      have h := congr_app (show (∑ j, (inv (biproduct.desc l) ≫ biproduct.π F j) ≫ l j) = 𝟙 G by
+      have h := NatTrans.congr_app (show (∑ j, (inv (biproduct.desc l) ≫ biproduct.π F j) ≫ l j) = 𝟙 G by
         simp only [Category.assoc, ← Preadditive.comp_sum, ← biproduct.desc_eq,
           IsIso.inv_hom_id]) (P.X k)
       simp only [NatTrans.app_sum, NatTrans.comp_app, NatTrans.id_app, Category.assoc] at h
@@ -223,8 +225,8 @@ abbrev moduleSumFormulaLegComplex {n m : SimplexCategory} (φ : n ⟶ m)
         (((S.componentModulesLowerShriek O n).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
   ((S.transitionRingedToposHom O φ).toModulesHom.pullbackModules.mapHomologicalComplex
       (ComplexShape.up ℤ)).map
-    (((S.componentModulesLowerShriekAdjunction O n).mapHomologicalComplexAdjunction
-      (ComplexShape.up ℤ)).unit.app P) ≫
+    (((Adjunction.mapHomologicalComplexAdjunction (S.componentModulesLowerShriekAdjunction O n)
+      (ComplexShape.up ℤ))).unit.app P) ≫
     (NatTrans.mapHomologicalComplex (S.componentModulesTransition O φ) (ComplexShape.up ℤ)).app
       (((S.componentModulesLowerShriek O n).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)
 
@@ -299,11 +301,11 @@ theorem ι_derivedModuleSumComparison_comp {n m : SimplexCategory} (φ : n ⟶ m
   have hunit := S.componentModuleLowerShriekLeftDerivedAdjunction_unit_fac O n
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P)
   have hcmp := (S.derivedTransitionComparison O φ).naturality
-    (((S.componentModulesLowerShriekAdjunction O n).mapHomotopyCategoryAdjunction
-      (ComplexShape.up ℤ)).unit.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
+    (((Adjunction.mapHomotopyCategoryAdjunction (S.componentModulesLowerShriekAdjunction O n)
+      (ComplexShape.up ℤ))).unit.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
   have hK : ((pullbackMapHomotopy (S.transitionRingedToposHom O φ)).map
-      (((S.componentModulesLowerShriekAdjunction O n).mapHomotopyCategoryAdjunction
-        (ComplexShape.up ℤ)).unit.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P)) ≫
+      (((Adjunction.mapHomotopyCategoryAdjunction (S.componentModulesLowerShriekAdjunction O n)
+        (ComplexShape.up ℤ))).unit.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P)) ≫
       (mapHomotopyCategoryTransition (ComplexShape.up ℤ) (S.componentModulesRestriction O n)
         (S.transitionRingedToposHom O φ).toModulesHom.pullbackModules
         (S.componentModulesRestriction O m) (S.componentModulesTransition O φ)).app
@@ -316,14 +318,14 @@ theorem ι_derivedModuleSumComparison_comp {n m : SimplexCategory} (φ : n ⟶ m
     exact ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map_comp _ _).symm
   simp only [Functor.comp_obj, Functor.comp_map, Functor.id_obj] at hnat hcmp
   rw [← Category.assoc, ι_derivedModuleSumComparison, Category.assoc]
-  refine sumComparison_chase (Lbi := (S.derivedTransitionPullback O φ).map
+  refine Limits.sumComparison_chase (Lbi := (S.derivedTransitionPullback O φ).map
       ((S.componentModulesRestriction O n).mapDerivedCategoryFactorsh.inv.app
         (((S.componentModulesLowerShriek O n).mapHomotopyCategory (ComplexShape.up ℤ)).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))))
     hnat ?_ hτ ?_ (Iso.inv_hom_id_app _ _) hcmp ?_
   · exact ((S.derivedTransitionPullback O φ).map_comp _ _).symm.trans
       ((congrArg (S.derivedTransitionPullback O φ).map hunit).trans (Functor.map_comp _ _ _))
-  · rw [← Functor.map_comp, Iso.inv_hom_id_app, Functor.map_id]
+  · rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
   · rw [← DerivedCategory.Qh.map_comp]
     exact congrArg DerivedCategory.Qh.map hK
 
@@ -369,7 +371,7 @@ theorem isIso_derivedModuleSumComparison (n m : SimplexCategory)
               (S.moduleSumFormulaLegComplex O φ P) := by
       refine biproduct.hom_ext' _ _ fun φ => ?_
       rw [S.ι_derivedModuleSumComparison_comp O φ P, biproduct.mapIso_hom]
-      refine Eq.trans ?_ (biproduct_ι_map_desc
+      refine Eq.trans ?_ (Limits.biproduct_ι_map_desc
         (fun φ : n ⟶ m => (asIso ((S.derivedTransitionComparison O φ).app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))).hom)
         (fun φ : n ⟶ m => (HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙
@@ -398,3 +400,4 @@ theorem isIso_derivedModuleSumComparison (n m : SimplexCategory)
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

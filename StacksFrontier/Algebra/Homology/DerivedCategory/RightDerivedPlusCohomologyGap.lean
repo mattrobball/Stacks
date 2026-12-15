@@ -22,11 +22,13 @@ degrees `≤ c + N < a - 1`. The long exact cohomology sequence then kills `H^{a
 * `CategoryTheory.Functor.isZero_homology_rightDerivedFunctorPlus_of_gap`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance] commShiftRightDerivedFunctorPlus isTriangulated_rightDerivedFunctorPlus
 
@@ -66,7 +68,7 @@ theorem isZero_homology_rightDerivedFunctorPlus_of_gap (P : ObjectProperty A) [P
       exact (hgap i (by omega) hi).of_iso
         (asIso ((DerivedCategory.Plus.homologyFunctor A i).map ((t.truncGTπ c).app T))).symm
   have h₃' : (F.rightDerivedFunctorPlus.obj Tr.obj₃).IsGE a :=
-    F.isGE_rightDerivedFunctorPlus_obj Tr.obj₃ a
+    (isGE_rightDerivedFunctorPlus_obj F Tr.obj₃ a)
   -- the long exact sequence
   have hiso := DerivedCategory.Plus.isIso_homologyMap_mor₂_of_isLE₁
     (F.rightDerivedFunctorPlus.mapTriangle.obj Tr)
@@ -79,3 +81,4 @@ theorem isZero_homology_rightDerivedFunctorPlus_of_gap (P : ObjectProperty A) [P
 end CategoryTheory.Functor
 
 end
+end Stacks

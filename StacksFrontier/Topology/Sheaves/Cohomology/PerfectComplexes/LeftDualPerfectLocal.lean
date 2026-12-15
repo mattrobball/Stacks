@@ -6,7 +6,7 @@ public import StacksFrontier.Topology.Sheaves.Cohomology.PerfectComplexes.Retrac
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open ExtensionByZeroModules Stacks.SheafOfModules.DerivedMonoidal StrictlyPerfect
+open _root_.Stacks.ExtensionByZeroModules Stacks.SheafOfModules.DerivedMonoidal _root_.Stacks.StrictlyPerfect
 open CategoryTheory.MonoidalCategory
 
 universe u
@@ -24,7 +24,7 @@ theorem isZero_biproduct_of_isEmpty {C : Type*} [Category* C] [Preadditive C]
 
 /-- If `A ≅ B` in the derived category and `A` is concentrated in degrees `≤ n`, then so is
 `B`. -/
-theorem _root_.DerivedCategory.isLE_of_iso' {C : Type*} [Category* C] [Abelian C]
+theorem _root_.Stacks.DerivedCategory.isLE_of_iso' {C : Type*} [Category* C] [Abelian C]
     [HasDerivedCategory C] {A B : DerivedCategory C} (e : A ≅ B) (n : ℤ) (h : A.IsLE n) :
     B.IsLE n := by
   rw [DerivedCategory.isLE_iff] at h ⊢
@@ -69,8 +69,8 @@ universe d d' d''
 open Stacks.Cohomology.MonoidalDerived Stacks.Cohomology.MonoidalComplexes in
 /-- If `M` has a left dual in `D(O_X)` and is concentrated in degrees `≤ b`, then every point has
 an open neighbourhood over which `M` is perfect. -/
-theorem exists_isPerfect_restrict_of_isLE [HasDerivedCategory.{d} (Mod X.sheaf)]
-    [instR : ∀ W : Opens X, HasDerivedCategory.{d'} (Mod (X.restrict W.isOpenEmbedding).sheaf)]
+theorem exists_isPerfect_restrict_of_isLE [HasDerivedCategory.{d} (SheafOfModules.DerivedMonoidal.Mod X.sheaf)]
+    [instR : ∀ W : Opens X, HasDerivedCategory.{d'} (SheafOfModules.DerivedMonoidal.Mod (X.restrict W.isOpenEmbedding).sheaf)]
     [∀ (W : Opens X) (V : Opens (X.restrict W.isOpenEmbedding)),
       HasDerivedCategory.{d''} (OXMod ((X.restrict W.isOpenEmbedding).restrict V.isOpenEmbedding))]
     (M N : DerivedModules X.sheaf)
@@ -115,7 +115,7 @@ theorem exists_isPerfect_restrict_of_isLE [HasDerivedCategory.{d} (Mod X.sheaf)]
     Stacks.Cohomology.PerfectDirectSummands.isPerfect_Q_obj_of_isStrictlyPerfect _ hsp
   have hK : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, d'}
       ((restrictMod X Z).mapDerivedCategory.obj (DerivedCategory.Q.obj (subcomplex hS hd))) :=
-    ⟨E, hE, ⟨Iso.trans (C := DerivedCategory (Mod (X.restrict Z.isOpenEmbedding).sheaf)) e
+    ⟨E, hE, ⟨Iso.trans (C := DerivedCategory (SheafOfModules.DerivedMonoidal.Mod (X.restrict Z.isOpenEmbedding).sheaf)) e
       ((restrictMod X Z).mapDerivedCategoryFactors.app (subcomplex hS hd)).symm⟩⟩
   exact Stacks.Cohomology.PerfectDirectSummands.isPerfect_of_retract r.i r.r r.retract hK
 

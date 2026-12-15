@@ -51,9 +51,10 @@ passes along `e` because an isomorphism is étale
 * [Stacks Project, Tag 0E3L](https://stacks.math.columbia.edu/tag/0E3L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -92,7 +93,7 @@ private theorem isIso_unitToPushforwardObjUnit_and_isZero_rightDerived_of_iso {X
   refine ⟨isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W => ?_, fun i hi => ?_⟩
   · exact Functor.map_isIso (forget₂ CommRingCat RingCat) (e.hom.app W.unop)
   · have := isEquivalence_pushforward_hom e
-    exact Functor.isZero_rightDerived_of_exact _ _ i hi
+    exact CategoryTheory.Functor.isZero_rightDerived_of_exact _ _ i hi
 
 /-- The standing hypotheses of Tag 0E3H on a curve, together with its genus, pass along an
 isomorphism `e : X' ≅ Y` to `fY = e.inv ≫ g`. -/
@@ -190,8 +191,8 @@ private theorem standing {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y �
 /-! ### Contracting rational tails until none are left -/
 
 /-- The closure of the complement of `C` is the image of `complementaryCurveι C`. -/
-theorem _root_.AlgebraicGeometry.range_complementaryCurveι_base {X : Scheme.{u}}
-    [IsNoetherian X] (C : X.IdealSheafData) :
+theorem _root_.Stacks.AlgebraicGeometry.range_complementaryCurveι_base {X : Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian X] (C : X.IdealSheafData) :
     Set.range (complementaryCurveι C).base = closure (C.support : Set X)ᶜ := by
   change Set.range (complementaryCurveIdeal C).subschemeι.base = _
   rw [Scheme.IdealSheafData.range_subschemeι]
@@ -201,7 +202,7 @@ theorem _root_.AlgebraicGeometry.range_complementaryCurveι_base {X : Scheme.{u}
 
 /-- A scheme locally of finite type and quasi-compact over a Noetherian scheme is Noetherian. -/
 private theorem isNoetherian_of_locallyOfFiniteType {A B : Scheme.{u}} (f : A ⟶ B)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsNoetherian B] : IsNoetherian A := by
+    [LocallyOfFiniteType f] [QuasiCompact f] [AlgebraicGeometry.IsNoetherian B] : AlgebraicGeometry.IsNoetherian A := by
   have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
   exact ⟨⟩
@@ -211,8 +212,8 @@ Let `C` cut out a closed subset of a Noetherian scheme `X`, and let `X'` be the 
 Every irreducible component `W` of `X'` meets the dense open `X ∖ C`, so its generic point lies on
 an irreducible component `D ≠ C` of `X`; `D` meets `X ∖ C`, so lies in `X'`, and its preimage is
 irreducible and contains `W`, hence equals it. -/
-theorem _root_.AlgebraicGeometry.image_mem_irreducibleComponents_complementaryCurve
-    {X : Scheme.{u}} [IsNoetherian X] (C : X.IdealSheafData) {W : Set (complementaryCurve C)}
+theorem _root_.Stacks.AlgebraicGeometry.image_mem_irreducibleComponents_complementaryCurve
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (C : X.IdealSheafData) {W : Set (complementaryCurve C)}
     (hW : W ∈ irreducibleComponents (complementaryCurve C)) :
     (complementaryCurveι C).base '' W ∈ irreducibleComponents X ∧
       (complementaryCurveι C).base '' W ≠ (C.support : Set X) := by
@@ -220,7 +221,7 @@ theorem _root_.AlgebraicGeometry.image_mem_irreducibleComponents_complementaryCu
   let U : Set X := (C.support : Set X)ᶜ
   have hUo : IsOpen U := C.support.isClosed.isOpen_compl
   have hrange : Set.range ι.base = closure U := range_complementaryCurveι_base C
-  have : IsNoetherian (complementaryCurve C) := isNoetherian_of_locallyOfFiniteType ι
+  have : AlgebraicGeometry.IsNoetherian (complementaryCurve C) := isNoetherian_of_locallyOfFiniteType ι
   have hind := ι.isClosedEmbedding.isInducing
   have hdense : Dense (ι.base ⁻¹' U) := by
     rw [dense_iff_closure_eq, hind.closure_eq_preimage_closure_image,
@@ -262,8 +263,8 @@ theorem _root_.AlgebraicGeometry.image_mem_irreducibleComponents_complementaryCu
 components.** Let `C` cut out an irreducible component of a Noetherian scheme `X`, and let `X'` be
 the closure of `X ∖ C`. By `AlgebraicGeometry.image_mem_irreducibleComponents_complementaryCurve`,
 `W ↦ ι(W)` embeds the irreducible components of `X'` into those of `X` other than `C`. -/
-theorem _root_.AlgebraicGeometry.ncard_irreducibleComponents_complementaryCurve_lt
-    {X : Scheme.{u}} [IsNoetherian X]
+theorem _root_.Stacks.AlgebraicGeometry.ncard_irreducibleComponents_complementaryCurve_lt
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (C : X.IdealSheafData) (hC : (C.support : Set X) ∈ irreducibleComponents X) :
     (irreducibleComponents (complementaryCurve C)).ncard < (irreducibleComponents X).ncard := by
   have hfin : (irreducibleComponents X).Finite := finite_irreducibleComponents_of_isNoetherian
@@ -305,8 +306,8 @@ theorem exists_forall_not_isRationalTail (k : Type u) [Field k] {X : Scheme.{u}}
   · obtain ⟨C, hC⟩ := htail
     have : IsProper (X ↘ Spec (.of k)) := hproper
     have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) := hglobal
-    have : IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
-    have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType fX
+    have : AlgebraicGeometry.IsReduced X := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k X hnodal
+    have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType fX
     let cont := Stacks.Curves.canonicalContraction k X hdim hnodal C hC
     have hc := Stacks.Curves.isContractionOfRationalTail_canonicalContraction k X hdim hnodal C hC
     let g : complementaryCurve C ⟶ Spec (.of k) := complementaryCurveι C ≫ fX
@@ -380,3 +381,4 @@ theorem isZero_rightDerived (i : ℕ) (hi : 0 < i) :
 end AlgebraicGeometry.IsIteratedContractionOfRationalTails
 
 end
+end Stacks

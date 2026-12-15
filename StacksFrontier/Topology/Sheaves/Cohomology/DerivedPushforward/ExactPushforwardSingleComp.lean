@@ -43,7 +43,7 @@ ringed-space functors, a single rewrite exhausts the heartbeat budget on the `is
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -143,14 +143,14 @@ commutation of `k_*` with `(-)[0]`, followed by the composition isomorphism of t
 functors, is the commutation for `i` at `j_* F` followed by `i_*` of the commutation for `j`. -/
 private theorem mapHomotopyCategorySingleFunctorIso_modulePushforwardComp
     (F : SheafOfModules.{u} (structureSheafRing X'')) :
-    ((modulePushforward (j ≫ i)).mapHomotopyCategorySingleFunctorIso 0).inv.app F ≫
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward (j ≫ i)) 0)).inv.app F ≫
       (Functor.mapHomotopyCategoryCompIso (modulePushforwardComp j i) (ComplexShape.up ℤ)).inv.app
         ((HomotopyCategory.singleFunctor _ 0).obj F) =
     (HomotopyCategory.singleFunctor _ 0).map ((modulePushforwardComp j i).inv.app F) ≫
-      ((modulePushforward i).mapHomotopyCategorySingleFunctorIso 0).inv.app
+      ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward i) 0)).inv.app
         ((modulePushforward j).obj F) ≫
       ((modulePushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        (((modulePushforward j).mapHomotopyCategorySingleFunctorIso 0).inv.app F) := by
+        (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward j) 0)).inv.app F) := by
   have h1 : (Functor.mapHomotopyCategoryCompIso (modulePushforwardComp j i)
       (ComplexShape.up ℤ)).inv.app ((HomotopyCategory.singleFunctor _ 0).obj F) =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
@@ -161,15 +161,15 @@ private theorem mapHomotopyCategorySingleFunctorIso_modulePushforwardComp
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map
           ((modulePushforwardComp j i).inv.app F)) := rfl
   have h3 : ((modulePushforward i).mapHomotopyCategory (ComplexShape.up ℤ)).map
-      (((modulePushforward j).mapHomotopyCategorySingleFunctorIso 0).inv.app F) =
+      (((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward j) 0)).inv.app F) =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
         (((modulePushforward i).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((HomologicalComplex.singleMapHomologicalComplex (modulePushforward j)
             (ComplexShape.up ℤ) 0).inv.app F)) := by
-    rw [Functor.mapHomotopyCategorySingleFunctorIso_inv_app]
+    rw [CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso_inv_app]
     exact Functor.mapHomotopyCategory_map _ _
-  rw [h1, h2, h3, Functor.mapHomotopyCategorySingleFunctorIso_inv_app,
-    Functor.mapHomotopyCategorySingleFunctorIso_inv_app]
+  rw [h1, h2, h3, CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso_inv_app,
+    CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso_inv_app]
   refine ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map_comp _ _).symm.trans
     (((congrArg (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
       (singleMapHomologicalComplex_modulePushforwardComp j i F))).trans
@@ -214,9 +214,9 @@ theorem derivedPushforwardSingleIso_comp_hom_app
   simp only [derivedPushforwardSingleIso_hom_app]
   exact singleComparison_comp_of_unit_comp (DerivedCategory.singleFunctorIsoCompQh _ 0)
     (DerivedCategory.singleFunctorIsoCompQh _ 0) (DerivedCategory.singleFunctorIsoCompQh _ 0)
-    ((modulePushforward j).mapHomotopyCategorySingleFunctorIso 0)
-    ((modulePushforward i).mapHomotopyCategorySingleFunctorIso 0)
-    ((modulePushforward (j ≫ i)).mapHomotopyCategorySingleFunctorIso 0)
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward j) 0))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward i) 0))
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctorIso (modulePushforward (j ≫ i)) 0))
     (derivedPushforwardUnit j) (derivedPushforwardUnit i) (derivedPushforwardUnit (j ≫ i))
     (Functor.mapHomotopyCategoryCompIso (modulePushforwardComp j i) (ComplexShape.up ℤ))
     (derivedPushforwardCompIso j i) F ((modulePushforwardComp j i).inv.app F) hU hH

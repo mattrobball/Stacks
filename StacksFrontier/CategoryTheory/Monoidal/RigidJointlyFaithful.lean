@@ -53,6 +53,7 @@ Categories, Section 43 (Tag 0FFP), in the same place as
 `StacksFrontier.CategoryTheory.Monoidal.Rigid`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
@@ -210,3 +211,4 @@ end OneTriangle
 end CategoryTheory
 
 end
+end Stacks

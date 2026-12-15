@@ -66,11 +66,13 @@ its support argument.)
 * [Stacks Project, Tag 0E36](https://stacks.math.columbia.edu/tag/0E36)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace PowerSeries
+open scoped _root_.PowerSeries
 
 /-! ### Power series over a product ring -/
 
@@ -82,13 +84,13 @@ def piRingEquiv {ι : Type*} (R : ι → Type*) [∀ i, CommRing (R i)] :
   invFun g := PowerSeries.mk fun n i => PowerSeries.coeff n (g i)
   left_inv f := by
     refine PowerSeries.ext fun n => ?_
-    rw [coeff_mk]
+    rw [_root_.PowerSeries.coeff_mk]
     funext i
-    exact coeff_map (Pi.evalRingHom R i) n f
+    exact _root_.PowerSeries.coeff_map (Pi.evalRingHom R i) n f
   right_inv g := by
     funext i
     refine PowerSeries.ext fun n => ?_
-    rw [coeff_map, coeff_mk]
+    rw [_root_.PowerSeries.coeff_map, _root_.PowerSeries.coeff_mk]
     rfl
   map_mul' f g := funext fun i => map_mul (PowerSeries.map (Pi.evalRingHom R i)) f g
   map_add' f g := funext fun i => map_add (PowerSeries.map (Pi.evalRingHom R i)) f g
@@ -106,7 +108,7 @@ component of the constant coefficient of `f`. -/
 @[simp]
 theorem constantCoeff_piRingEquiv {ι : Type*} (R : ι → Type*) [∀ i, CommRing (R i)]
     (f : PowerSeries (∀ i, R i)) (i : ι) :
-    constantCoeff (piRingEquiv R f i) = constantCoeff f i :=
+    _root_.PowerSeries.constantCoeff (piRingEquiv R f i) = _root_.PowerSeries.constantCoeff f i :=
   rfl
 
 /-- **An isomorphism of coefficient rings induces an isomorphism of power series rings.** -/
@@ -116,11 +118,11 @@ def mapRingEquiv {R : Type*} {S : Type*} [CommRing R] [CommRing S] (e : R ≃+* 
   invFun := PowerSeries.map (e.symm : S →+* R)
   left_inv f := by
     refine PowerSeries.ext fun n => ?_
-    rw [coeff_map, coeff_map]
+    rw [_root_.PowerSeries.coeff_map, _root_.PowerSeries.coeff_map]
     exact e.symm_apply_apply _
   right_inv f := by
     refine PowerSeries.ext fun n => ?_
-    rw [coeff_map, coeff_map]
+    rw [_root_.PowerSeries.coeff_map, _root_.PowerSeries.coeff_map]
     exact e.apply_symm_apply _
   map_mul' := map_mul (PowerSeries.map (e : R →+* S))
   map_add' := map_add (PowerSeries.map (e : R →+* S))
@@ -130,7 +132,7 @@ coefficient of `f`. -/
 @[simp]
 theorem constantCoeff_mapRingEquiv {R : Type*} {S : Type*} [CommRing R] [CommRing S]
     (e : R ≃+* S) (f : PowerSeries R) :
-    constantCoeff (mapRingEquiv e f) = e (constantCoeff f) :=
+    _root_.PowerSeries.constantCoeff (mapRingEquiv e f) = e (_root_.PowerSeries.constantCoeff f) :=
   rfl
 
 /-! ### The power series with constant coefficient in the base -/
@@ -139,7 +141,7 @@ theorem constantCoeff_mapRingEquiv {R : Type*} {S : Type*} [CommRing R] [CommRin
 coefficient comes from `k`. -/
 def constantCoeffInBase (k : Type*) (K : Type*) [CommRing k] [CommRing K] [Algebra k K] :
     Subring (PowerSeries K) where
-  carrier := {f | constantCoeff f ∈ Set.range (algebraMap k K)}
+  carrier := {f | _root_.PowerSeries.constantCoeff f ∈ Set.range (algebraMap k K)}
   one_mem' := ⟨1, by rw [map_one, map_one]⟩
   mul_mem' := by
     rintro f g ⟨a, ha⟩ ⟨b, hb⟩
@@ -157,7 +159,7 @@ in the image of `algebraMap k K`. -/
 @[simp]
 theorem mem_constantCoeffInBase {k : Type*} {K : Type*} [CommRing k] [CommRing K] [Algebra k K]
     (f : PowerSeries K) :
-    f ∈ constantCoeffInBase k K ↔ constantCoeff f ∈ Set.range (algebraMap k K) :=
+    f ∈ constantCoeffInBase k K ↔ _root_.PowerSeries.constantCoeff f ∈ Set.range (algebraMap k K) :=
   Iff.rfl
 
 /-- **The power series with constant coefficient in the base are a fibre product.**  Let `k` be a
@@ -173,7 +175,7 @@ in the image of `k`, which through `Θ` is the asserted condition on the constan
 theorem nonempty_ringEquiv_constantCoeffInBase_of_isPullback_data
     (k : Type*) (K : Type*) (S : Type*) [Field k] [CommRing K] [Nontrivial K] [Algebra k K]
     [CommRing S] (g : S →+* K) (Θ : S ≃+* PowerSeries K)
-    (hΘ : ∀ a, constantCoeff (Θ a) = g a) :
+    (hΘ : ∀ a, _root_.PowerSeries.constantCoeff (Θ a) = g a) :
     Nonempty (↥(RingHom.pullback (algebraMap k K) g) ≃+* ↥(constantCoeffInBase k K)) := by
   have hinj : Function.Injective (algebraMap k K) := (algebraMap k K).injective
   have hpair : ∀ p : ↥(RingHom.pullback (algebraMap k K) g),
@@ -217,7 +219,7 @@ theorem nonempty_ringEquiv_constantCoeffInBase_congr {k : Type*} {K : Type*} {K'
   · exact e.injective ((e.commutes c).trans hc)
 
 /-- **A `Fin 2`-indexed product of algebras is the product of its two factors.** -/
-def _root_.AlgEquiv.piFinTwo (k : Type*) [CommSemiring k] (R : Fin 2 → Type*)
+def _root_.Stacks.AlgEquiv.piFinTwo (k : Type*) [CommSemiring k] (R : Fin 2 → Type*)
     [∀ i, Semiring (R i)] [∀ i, Algebra k (R i)] : (∀ i, R i) ≃ₐ[k] R 0 × R 1 :=
   AlgEquiv.ofCommutes (RingEquiv.piFinTwo R) fun _ => rfl
 
@@ -232,7 +234,7 @@ theorem nonempty_ringEquiv_multicross (k : Type*) [CommRing k] (n : ℕ) [NeZero
   refine ⟨fun ⟨c, hc⟩ i j => ?_, fun h => ?_⟩
   · rw [← hc, Pi.algebraMap_apply, Pi.algebraMap_apply]
   · obtain ⟨i₀⟩ := ‹Nonempty (Fin n)›
-    refine ⟨constantCoeff f i₀, funext fun i => ?_⟩
+    refine ⟨_root_.PowerSeries.constantCoeff f i₀, funext fun i => ?_⟩
     rw [Pi.algebraMap_apply, Algebra.algebraMap_self_apply]
     exact h i₀ i
 
@@ -246,7 +248,7 @@ def finOneRingEquiv (R : Type*) [CommRing R] : MvPowerSeries (Fin 1) R ≃+* Pow
 /-- **A surjection from a local ring onto a field identifies that field with the residue
 field.**  The kernel of such a surjection is a maximal ideal, hence *the* maximal ideal, so the
 surjection descends to the residue field and the descent is bijective. -/
-theorem _root_.IsLocalRing.exists_residueFieldRingEquiv_of_surjective
+theorem _root_.Stacks.IsLocalRing.exists_residueFieldRingEquiv_of_surjective
     {A : Type*} {K : Type*} [CommRing A] [IsLocalRing A] [Field K] (r : A →+* K)
     (hr : Function.Surjective r) :
     ∃ θ : IsLocalRing.ResidueField A ≃+* K, ∀ a, θ (IsLocalRing.residue A a) = r a := by
@@ -285,7 +287,7 @@ theorem exists_ringEquiv_powerSeries_of_isRegularLocalRing
     [IsNoetherianRing A] [Algebra k A] [IsRegularLocalRing A]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     (hdim : ringKrullDim A = 1) (r : A →+* K) (hr : Function.Surjective r) :
-    ∃ e : A ≃+* PowerSeries K, ∀ a, constantCoeff (e a) = r a := by
+    ∃ e : A ≃+* PowerSeries K, ∀ a, _root_.PowerSeries.constantCoeff (e a) = r a := by
   have hfin : Module.finrank (IsLocalRing.ResidueField A) (IsLocalRing.CotangentSpace A) = 1 := by
     have h := (IsRegularLocalRing.iff_finrank_cotangentSpace (R := A)).mp ‹_›
     rw [hdim] at h
@@ -295,20 +297,21 @@ theorem exists_ringEquiv_powerSeries_of_isRegularLocalRing
   let φ : A ≃+* PowerSeries (IsLocalRing.ResidueField A) :=
     φ₀.trans (finOneRingEquiv (IsLocalRing.ResidueField A))
   have hsurj : Function.Surjective
-      ((constantCoeff (R := IsLocalRing.ResidueField A)).comp φ.toRingHom) := by
+      ((_root_.PowerSeries.constantCoeff (R := IsLocalRing.ResidueField A)).comp φ.toRingHom) := by
     intro x
     obtain ⟨a, ha⟩ := φ.surjective (PowerSeries.C x)
     refine ⟨a, ?_⟩
-    change constantCoeff (φ a) = x
-    rw [ha, constantCoeff_C]
+    change _root_.PowerSeries.constantCoeff (φ a) = x
+    rw [ha, _root_.PowerSeries.constantCoeff_C]
   obtain ⟨θ', hθ'⟩ := IsLocalRing.exists_residueFieldRingEquiv_of_surjective
-    ((constantCoeff (R := IsLocalRing.ResidueField A)).comp φ.toRingHom) hsurj
+    ((_root_.PowerSeries.constantCoeff (R := IsLocalRing.ResidueField A)).comp φ.toRingHom) hsurj
   obtain ⟨θ, hθ⟩ := IsLocalRing.exists_residueFieldRingEquiv_of_surjective r hr
   refine ⟨φ.trans (mapRingEquiv (θ'.symm.trans θ)), fun a => ?_⟩
   rw [RingEquiv.trans_apply, constantCoeff_mapRingEquiv, RingEquiv.trans_apply]
-  have key : constantCoeff (φ a) = θ' (IsLocalRing.residue A a) := (hθ' a).symm
+  have key : _root_.PowerSeries.constantCoeff (φ a) = θ' (IsLocalRing.residue A a) := (hθ' a).symm
   rw [key, θ'.symm_apply_apply, hθ]
 
 end PowerSeries
 
 end
+end Stacks

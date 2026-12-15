@@ -58,9 +58,10 @@ two restrictions are identified by transporting that isomorphism
 * [Stacks Project, Tag 02WU](https://stacks.math.columbia.edu/tag/02WU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -448,3 +449,4 @@ theorem isOpenImmersion_restrictedQuotientMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

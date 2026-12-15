@@ -57,15 +57,17 @@ instantiated at `AlgebraicGeometry.Space.isLocalAtTarget_isAffineHom_fpqc`.
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Integrality as a morphism property -/
 
@@ -144,7 +146,7 @@ the weakest hypothesis under which this development reaches the tag. -/
 theorem integralMorphismProperty_isLocalAtTarget_fpqc_of_isSheaf_fpqc
     (hAPL : ∀ {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B S hS F →
       Presheaf.IsSheaf
-        (Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck F) :
+        (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS)).toGrothendieck F) :
     (integralMorphismProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fpqc B S hS) :=
   integralMorphismProperty_isLocalAtTarget_fpqc_of_affineDescent B S hS
@@ -168,3 +170,4 @@ instance integralMorphismProperty_isLocalAtTarget_fpqc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

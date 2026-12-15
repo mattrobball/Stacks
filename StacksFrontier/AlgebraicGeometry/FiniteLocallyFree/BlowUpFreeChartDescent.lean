@@ -63,19 +63,21 @@ explicit application against its expected type.
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A free module is finite locally free -/
 
 /-- **A free module on a finite index type is finite locally free**, with the whole scheme as the
 trivialising neighbourhood of every point. -/
-theorem Scheme.Modules.isFiniteLocallyFree_free {X : Scheme.{u}} (I : Type u) [Finite I] :
+theorem Scheme.Modules.isFiniteLocallyFree_free {X : AlgebraicGeometry.Scheme.{u}} (I : Type u) [Finite I] :
     Scheme.Modules.IsFiniteLocallyFree
       (_root_.SheafOfModules.free (R := X.ringCatSheaf) I) :=
   fun _ => ⟨⊤, trivial, I, ‹Finite I›, ⟨Stacks.Modules.restrictFreeIso (⊤ : X.Opens).ι I⟩⟩
@@ -87,34 +89,34 @@ along any morphism landing in `U`.** The morphism factors through `U` by the uni
 open immersions, restriction along the inclusion of `U` agrees with the inverse image by
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`, and the inverse image of a free
 module is free on the same index type. The morphism is not assumed to be an open immersion. -/
-theorem nonempty_pullback_iso_free_of_range_subset {X Z : Scheme.{u}} (z : Z ⟶ X) (U : X.Opens)
+theorem nonempty_pullback_iso_free_of_range_subset {X Z : AlgebraicGeometry.Scheme.{u}} (z : Z ⟶ X) (U : X.Opens)
     (hz : Set.range z.base ⊆ (U : Set X)) {N : X.Modules} {I : Type u}
-    (e : Scheme.Modules.restrict N U.ι ≅
+    (e : AlgebraicGeometry.Scheme.Modules.restrict N U.ι ≅
       _root_.SheafOfModules.free (R := U.toScheme.ringCatSheaf) I) :
-    Nonempty ((Scheme.Modules.pullback z).obj N ≅
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback z).obj N ≅
       _root_.SheafOfModules.free (R := Z.ringCatSheaf) I) := by
   have hrange : Set.range z.base ⊆ Set.range U.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hz
-  have hfac : IsOpenImmersion.lift U.ι z hrange ≫ U.ι = z :=
-    IsOpenImmersion.lift_fac _ _ _
-  exact ⟨(Scheme.Modules.pullbackCongr hfac).symm.app N ≪≫
-    (Scheme.Modules.pullbackComp (IsOpenImmersion.lift U.ι z hrange) U.ι).symm.app N ≪≫
-    (Scheme.Modules.pullback (IsOpenImmersion.lift U.ι z hrange)).mapIso
-      (((Scheme.Modules.restrictFunctorIsoPullback U.ι).app N).symm ≪≫ e) ≪≫
-    Scheme.Modules.pullbackFreeIso (IsOpenImmersion.lift U.ι z hrange) I⟩
+  have hfac : AlgebraicGeometry.IsOpenImmersion.lift U.ι z hrange ≫ U.ι = z :=
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullbackCongr hfac).symm.app N ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.IsOpenImmersion.lift U.ι z hrange) U.ι).symm.app N ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.IsOpenImmersion.lift U.ι z hrange)).mapIso
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app N).symm ≪≫ e) ≪≫
+    Scheme.Modules.pullbackFreeIso (AlgebraicGeometry.IsOpenImmersion.lift U.ι z hrange) I⟩
 
 /-! ### The point-set range inclusion -/
 
 /-- **A morphism to `X'` whose composite with `b` lands in `U` lands in `b ⁻¹ᵁ U`.** -/
-theorem range_subset_range_preimage_ι {X X' W : Scheme.{u}} (b : X' ⟶ X) (U : X.Opens)
+theorem range_subset_range_preimage_ι {X X' W : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (U : X.Opens)
     (p : W ⟶ X') {q : W ⟶ X} (hq : p ≫ b = q)
     (hqU : Set.range q.base ⊆ (U : Set X)) :
     Set.range p.base ⊆ Set.range (b ⁻¹ᵁ U).ι.base := by
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rintro _ ⟨x, rfl⟩
   have hb : b.base (p.base x) = q.base x :=
-    (Scheme.Hom.comp_apply p b x).symm.trans (by rw [hq])
+    (AlgebraicGeometry.Scheme.Hom.comp_apply p b x).symm.trans (by rw [hq])
   change b.base (p.base x) ∈ (U : Set X)
   rw [hb]
   exact hqU ⟨x, rfl⟩
@@ -123,7 +125,7 @@ theorem range_subset_range_preimage_ι {X X' W : Scheme.{u}} (b : X' ⟶ X) (U :
 
 section Section
 
-variable {X X' : Scheme.{u}} (b : X' ⟶ X) (V : X.Opens) [IsIso (b ∣_ V)]
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (V : X.Opens) [IsIso (b ∣_ V)]
 
 /-- **The section of `b` over an open on which it is invertible**: the inverse of the restricted
 morphism followed by the inclusion of the preimage. -/
@@ -131,12 +133,12 @@ def freeChartBaseSection : V.toScheme ⟶ X' :=
   inv (b ∣_ V) ≫ (b ⁻¹ᵁ V).ι
 
 /-- The section of `b` over `V` is an open immersion. -/
-instance isOpenImmersion_freeChartBaseSection : IsOpenImmersion (freeChartBaseSection b V) :=
-  inferInstanceAs (IsOpenImmersion (inv (b ∣_ V) ≫ (b ⁻¹ᵁ V).ι))
+instance isOpenImmersion_freeChartBaseSection : AlgebraicGeometry.IsOpenImmersion (freeChartBaseSection b V) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (inv (b ∣_ V) ≫ (b ⁻¹ᵁ V).ι))
 
 /-- **The section of `b` over `V` is a section**: composed with `b` it is the inclusion of `V`. -/
 @[simp] theorem freeChartBaseSection_comp : freeChartBaseSection b V ≫ b = V.ι := by
-  have h : (b ⁻¹ᵁ V).ι ≫ b = (b ∣_ V) ≫ V.ι := (morphismRestrict_ι b V).symm
+  have h : (b ⁻¹ᵁ V).ι ≫ b = (b ∣_ V) ≫ V.ι := (AlgebraicGeometry.morphismRestrict_ι b V).symm
   rw [freeChartBaseSection, Category.assoc, h, IsIso.inv_hom_id_assoc]
 
 end Section
@@ -145,7 +147,7 @@ end Section
 
 section SectionComp
 
-variable {X X' T : Scheme.{u}} (b : X' ⟶ X) {U V : X.Opens} [IsIso (b ∣_ V)]
+variable {X X' T : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) {U V : X.Opens} [IsIso (b ∣_ V)]
   (k : T ⟶ V.toScheme) (hkU : Set.range (k ≫ V.ι).base ⊆ (U : Set X))
 
 /-- The section of `b` over `V`, precomposed with an open immersion into `V`. -/
@@ -166,28 +168,28 @@ theorem range_sectionComp_subset :
 /-- The factorisation through `b ⁻¹ᵁ U` of the section of `b` over `V` precomposed with an open
 immersion landing in `U`. -/
 def sectionCompPreimageLift : T ⟶ (b ⁻¹ᵁ U).toScheme :=
-  IsOpenImmersion.lift (b ⁻¹ᵁ U).ι (sectionComp b k) (range_sectionComp_subset b k hkU)
+  AlgebraicGeometry.IsOpenImmersion.lift (b ⁻¹ᵁ U).ι (sectionComp b k) (range_sectionComp_subset b k hkU)
 
 /-- The factorisation through `b ⁻¹ᵁ U`, followed by the inclusion of `b ⁻¹ᵁ U`, is the section
 of `b` over `V` precomposed with `k`. -/
 @[simp] theorem sectionCompPreimageLift_comp :
     sectionCompPreimageLift b k hkU ≫ (b ⁻¹ᵁ U).ι = sectionComp b k :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
-variable [IsOpenImmersion k]
+variable [AlgebraicGeometry.IsOpenImmersion k]
 
 /-- The section of `b` over `V` precomposed with an open immersion into `V` is an open
 immersion. -/
-instance isOpenImmersion_sectionComp : IsOpenImmersion (sectionComp b k) :=
-  inferInstanceAs (IsOpenImmersion (k ≫ freeChartBaseSection b V))
+instance isOpenImmersion_sectionComp : AlgebraicGeometry.IsOpenImmersion (sectionComp b k) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (k ≫ freeChartBaseSection b V))
 
 /-- The factorisation through `b ⁻¹ᵁ U` of the section of `b` over `V` precomposed with an open
 immersion landing in `U` is an open immersion. -/
 instance isOpenImmersion_sectionCompPreimageLift :
-    IsOpenImmersion (sectionCompPreimageLift b k hkU) :=
-  haveI : IsOpenImmersion (sectionCompPreimageLift b k hkU ≫ (b ⁻¹ᵁ U).ι) := by
+    AlgebraicGeometry.IsOpenImmersion (sectionCompPreimageLift b k hkU) :=
+  haveI : AlgebraicGeometry.IsOpenImmersion (sectionCompPreimageLift b k hkU ≫ (b ⁻¹ᵁ U).ι) := by
     rw [sectionCompPreimageLift_comp]; infer_instance
-  IsOpenImmersion.of_comp (sectionCompPreimageLift b k hkU) (b ⁻¹ᵁ U).ι
+  AlgebraicGeometry.IsOpenImmersion.of_comp (sectionCompPreimageLift b k hkU) (b ⁻¹ᵁ U).ι
 
 variable {I : Type u} {G : X'.Modules} (α : _root_.SheafOfModules.free.{u} I ⟶ G)
 
@@ -196,19 +198,19 @@ include hkU in
 immersion landing in `U`**, because that composite factors through `b ⁻¹ᵁ U`, over which `α` is
 invertible. -/
 theorem isIso_restrictFunctor_map_sectionComp
-    (hα : IsIso ((Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
-    IsIso ((Scheme.Modules.restrictFunctor (sectionComp b k)).map α) :=
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (sectionComp b k)).map α) :=
   Scheme.Modules.isIso_restrictFunctor_map_of_fac α (b ⁻¹ᵁ U).ι (sectionCompPreimageLift b k hkU)
     (sectionCompPreimageLift_comp b k hkU) hα
 
 /-- **The comparison, through `α`, of the inverse image of `G` along the section of `b` over `V`
 with the free module**, over an open immersion into `V` landing in `U`. -/
-def sectionFreeIso (hα : IsIso ((Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
-    Scheme.Modules.restrict (Scheme.Modules.restrict G (freeChartBaseSection b V)) k ≅
+def sectionFreeIso (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
+    AlgebraicGeometry.Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) k ≅
       _root_.SheafOfModules.free (R := T.ringCatSheaf) I :=
   haveI := isIso_restrictFunctor_map_sectionComp b k hkU α hα
   (restrictCompIso k (freeChartBaseSection b V) rfl G).symm ≪≫
-    (asIso ((Scheme.Modules.restrictFunctor (sectionComp b k)).map α)).symm ≪≫
+    (asIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (sectionComp b k)).map α)).symm ≪≫
     Stacks.Modules.restrictFreeIso (sectionComp b k) I
 
 end SectionComp
@@ -217,12 +219,12 @@ end SectionComp
 
 section Descent
 
-variable {X X' : Scheme.{u}} (b : X' ⟶ X) {U V : X.Opens} [IsIso (b ∣_ V)]
+variable {X X' : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) {U V : X.Opens} [IsIso (b ∣_ V)]
   {I : Type u} {G : X'.Modules} (α : _root_.SheafOfModules.free.{u} I ⟶ G)
 
 /-- The overlap lies in the range of the inclusion of `V`. -/
 theorem inf_le_opensRange_ι_right : U ⊓ V ≤ V.ι.opensRange := by
-  rw [Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   exact inf_le_right
 
 /-- **The inclusion of the overlap into `V`**, in the spelling whose codomain is `V` itself.
@@ -233,9 +235,9 @@ def overlapToRight : (U ⊓ V).toScheme ⟶ V.toScheme :=
 
 /-- The inclusion of the overlap into `V` is an open immersion. -/
 instance isOpenImmersion_overlapToRight :
-    IsOpenImmersion (overlapToRight (U := U) (V := V)) :=
+    AlgebraicGeometry.IsOpenImmersion (overlapToRight (U := U) (V := V)) :=
   inferInstanceAs
-    (IsOpenImmersion (openLift V.ι (inf_le_opensRange_ι_right (U := U) (V := V))))
+    (AlgebraicGeometry.IsOpenImmersion (openLift V.ι (inf_le_opensRange_ι_right (U := U) (V := V))))
 
 /-- The inclusion of the overlap into `V`, composed with the inclusion of `V`, is the inclusion
 of the overlap. -/
@@ -246,15 +248,15 @@ of the overlap. -/
 /-- The inclusion of the overlap into `V`, composed with the inclusion of `V`, lands in `U`. -/
 theorem range_overlapToRight_comp_subset :
     Set.range (overlapToRight (U := U) (V := V) ≫ V.ι).base ⊆ (U : Set X) := by
-  rw [overlapToRight_comp, Scheme.Opens.range_ι]
+  rw [overlapToRight_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
   exact inf_le_left
 
 /-- The comparisons over the overlap of the restrictions of the two modules with the free module:
 over `U` the module is free, over `V` it is identified with the free module through `α`. -/
-def overlapIsoFamily (hα : IsIso ((Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
-    ∀ i, Scheme.Modules.restrict
+def overlapIsoFamily (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
+    ∀ i, AlgebraicGeometry.Scheme.Modules.restrict
         (TwoOpensGlue.mdl U V (_root_.SheafOfModules.free (R := U.toScheme.ringCatSheaf) I)
-          (Scheme.Modules.restrict G (freeChartBaseSection b V)) i)
+          (AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) i)
         (TwoOpensGlue.mid U V i) ≅
       _root_.SheafOfModules.free (R := (U ⊓ V).toScheme.ringCatSheaf) I
   | ⟨false⟩ => Stacks.Modules.restrictFreeIso (TwoOpensGlue.mid U V ⟨false⟩) I
@@ -272,15 +274,15 @@ the two opens of the cover by
 `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_iSup_eq_top`. -/
 theorem exists_isFiniteLocallyFree_restrict_iso_of_isIso_restrict_free
     (hUV : U ⊔ V = ⊤) [Finite I] (hG : Scheme.Modules.IsFiniteLocallyFree G)
-    (hα : IsIso ((Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
+    (hα : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
     ∃ N : X.Modules, Scheme.Modules.IsFiniteLocallyFree N ∧
-      Nonempty (Scheme.Modules.restrict N U.ι ≅
+      Nonempty (AlgebraicGeometry.Scheme.Modules.restrict N U.ι ≅
         _root_.SheafOfModules.free (R := U.toScheme.ringCatSheaf) I) ∧
-      Nonempty (Scheme.Modules.restrict N V.ι ≅
-        Scheme.Modules.restrict G (freeChartBaseSection b V)) := by
+      Nonempty (AlgebraicGeometry.Scheme.Modules.restrict N V.ι ≅
+        AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) := by
   obtain ⟨N, ⟨eU⟩, ⟨eV⟩⟩ := TwoOpensGlue.exists_restrict_iso_of_middle U V
     (_root_.SheafOfModules.free (R := U.toScheme.ringCatSheaf) I)
-    (Scheme.Modules.restrict G (freeChartBaseSection b V)) (overlapIsoFamily b α hα)
+    (AlgebraicGeometry.Scheme.Modules.restrict G (freeChartBaseSection b V)) (overlapIsoFamily b α hα)
   refine ⟨N, ?_, ⟨eU⟩, ⟨eV⟩⟩
   have hiSup : (⨆ i, TwoOpensGlue.opn U V i) = ⊤ := by
     refine le_antisymm le_top ?_
@@ -301,3 +303,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -55,6 +55,7 @@ universe of the sheaf category does not enlarge this bound.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 add_to_stacks 03DB "existence of limits" SheafOfModules.hasLimitsOfSize
@@ -249,3 +250,4 @@ theorem toSheaf_preservesColimits
 attribute [instance] toSheaf_preservesLimits toSheaf_preservesColimits
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

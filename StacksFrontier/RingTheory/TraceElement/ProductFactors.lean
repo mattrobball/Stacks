@@ -47,14 +47,14 @@ universe u v w x y z s t r
 open scoped TensorProduct
 
 /-- Commutativity of a product of two algebras over a common base. -/
-def AlgEquiv.prodComm (R A B : Type*) [CommSemiring R] [Semiring A] [Semiring B]
+def _root_.Stacks.AlgEquiv.prodComm (R A B : Type*) [CommSemiring R] [Semiring A] [Semiring B]
     [Algebra R A] [Algebra R B] : (A × B) ≃ₐ[R] B × A :=
   AlgEquiv.ofCommutes (RingEquiv.prodComm : A × B ≃+* B × A) (fun _ => rfl)
 
 /-- `AlgEquiv.prodComm R A B` sends `x` to `(x.2, x.1)`. -/
 @[simp]
-theorem AlgEquiv.prodComm_apply (R A B : Type*) [CommSemiring R] [Semiring A] [Semiring B]
-    [Algebra R A] [Algebra R B] (x : A × B) : AlgEquiv.prodComm R A B x = (x.2, x.1) := rfl
+theorem _root_.Stacks.AlgEquiv.prodComm_apply (R A B : Type*) [CommSemiring R] [Semiring A] [Semiring B]
+    [Algebra R A] [Algebra R B] (x : A × B) : Stacks.AlgEquiv.prodComm R A B x = (x.2, x.1) := rfl
 
 namespace Stacks.Discriminant
 

@@ -60,15 +60,15 @@ The result is an intermediate lemma for [Stacks, Tag 03UG]: the curve case is an
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 section QuasiIso
@@ -81,7 +81,7 @@ variable (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
 right hand side is an empty sum, and the left hand side is computed from `j_! K`, which `j_!`
 (an exact functor) carries to a quasi-isomorphic complex. -/
 theorem canonicalTraceFormula_iff_of_quasiIso_of_isEmpty {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsEmpty (rationalPoints f)] (j : CompactificationOf (Over.mk f))
+    (f : X ⟶ Spec (.of k)) [IsEmpty (rationalPoints f)] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {K₁ K₂ : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)} (φ : K₁ ⟶ K₂) [QuasiIso φ.hom] :
     CanonicalTraceFormula Λ kbar p q hcard f j K₁ ↔
       CanonicalTraceFormula Λ kbar p q hcard f j K₂ := by
@@ -104,13 +104,13 @@ theorem canonicalTraceFormula_iff_of_quasiIso_of_isEmpty {X : Scheme.{u}}
 /-- **Without rational points, the trace formula only depends on the class of `K` in the derived
 category.** Both complexes map by quasi-isomorphisms to a bounded below complex of injectives. -/
 theorem canonicalTraceFormula_iff_of_derivedIso_of_isEmpty {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsEmpty (rationalPoints f)] (j : CompactificationOf (Over.mk f))
+    (f : X ⟶ Spec (.of k)) [IsEmpty (rationalPoints f)] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     {K₁ K₂ : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)}
     (e : DerivedCategory.Q.obj K₁.obj ≅ DerivedCategory.Q.obj K₂.obj) :
     CanonicalTraceFormula Λ kbar p q hcard f j K₁ ↔
       CanonicalTraceFormula Λ kbar p q hcard f j K₂ := by
   have : EnoughInjectives (EtaleModules.{u, 0} Λ X) := etaleModules_enoughInjectives.{u, 0} Λ X
-  obtain ⟨T, ψ, hψ, hT, -, -⟩ := Functor.exists_twist_lift_of_injectiveResolution
+  obtain ⟨T, ψ, hψ, hT, -, -⟩ := CategoryTheory.Functor.exists_twist_lift_of_injectiveResolution
     (𝟭 (EtaleModules.{u, 0} Λ X)) K₂ (𝟙 _)
   obtain ⟨b, _⟩ := T.property
   have : ∀ m, Injective (T.obj.X m) := hT
@@ -127,7 +127,7 @@ end QuasiIso
 
 section LocallyConstant
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ]
 
 /-- **Local constancy with finite projective values is preserved by inverse image**, for sheaves
 on Mathlib's small étale sites of schemes of the big étale site, read on the small étale
@@ -135,21 +135,21 @@ sites of Stacks 021B. -/
 theorem isFiniteProjectiveLocallyConstant_etaleModulesToSmallEtale_inverseImage {Y Z : B.Scheme}
     (i : Z.obj ⟶ Y.obj) (F : EtaleModules.{u, 0} Λ Y.obj)
     (hF : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B Y.obj Y.property) ((etaleModulesToSmallEtale B Y Λ).obj F)) :
+      (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) ((etaleModulesToSmallEtale B Y Λ).obj F)) :
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B Z.obj Z.property)
+      (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
       ((etaleModulesToSmallEtale B Z Λ).obj ((etaleModuleInverseImage.{u, 0} Λ i).obj F)) :=
   Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr _ _
     (etaleModulesToSmallEtalePullbackIso B Λ (ObjectProperty.homMk i : Z ⟶ Y) F).symm
-    (isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ _ hF)
+    (AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ _ hF)
 
 /-- **Local constancy with finite projective values is preserved by restriction to an open.** -/
 theorem isFiniteProjectiveLocallyConstant_etaleModulesToSmallEtale_restriction {Y Z : B.Scheme}
     (i : Z.obj ⟶ Y.obj) [IsOpenImmersion i] (F : EtaleModules.{u, 0} Λ Y.obj)
     (hF : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B Y.obj Y.property) ((etaleModulesToSmallEtale B Y Λ).obj F)) :
+      (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) ((etaleModulesToSmallEtale B Y Λ).obj F)) :
     Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B Z.obj Z.property)
+      (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
       ((etaleModulesToSmallEtale B Z Λ).obj ((etaleModuleRestriction.{u, 0} Λ i).obj F)) :=
   Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_congr _ _
     ((etaleModulesToSmallEtale B Z Λ).mapIso
@@ -180,14 +180,14 @@ theorem topologicalKrullDim_compl_le_zero_of_dense {X : Type*} [TopologicalSpace
   have hnd : IsNowhereDense (Vᶜ : Set X) := by
     rw [hV.isClosed_compl.isNowhereDense_iff, interior_compl, Set.compl_empty_iff]
     exact hd.closure_eq
-  exact_mod_cast hnd.topologicalKrullDim_le_of_le_natCast_succ hV.isClosed_compl 0
+  exact_mod_cast (Stacks.IsNowhereDense.topologicalKrullDim_le_of_le_natCast_succ hnd) hV.isClosed_compl 0
     (by exact_mod_cast hX)
 
 end Dimension
 
 section Devissage
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
   [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
@@ -195,11 +195,11 @@ variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [
 from a reduced scheme of the site (its reduced closed subscheme). -/
 private theorem exists_isClosedImmersion_range_eq (X : B.Scheme)
     (C : TopologicalSpace.Closeds X.obj) :
-    ∃ (Z : B.Scheme) (i : Z.obj ⟶ X.obj), IsClosedImmersion i ∧ IsReduced Z.obj ∧
+    ∃ (Z : B.Scheme) (i : Z.obj ⟶ X.obj), IsClosedImmersion i ∧ AlgebraicGeometry.IsReduced Z.obj ∧
       Set.range i.base = C := by
   let i := (Scheme.IdealSheafData.vanishingIdeal C).subschemeι
-  exact ⟨⟨_, Scheme.size_lt_of_isClosedImmersion i X.property⟩, i, inferInstance, inferInstance,
-    Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C⟩
+  exact ⟨⟨_, AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion i X.property⟩, i, inferInstance, inferInstance,
+    AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal C⟩
 
 /-- **The trace formula from an open with a complement of dimension at most zero.** If the
 trace formula holds on an open `U` of `X` whose complement has dimension at most zero, it holds
@@ -208,7 +208,7 @@ on `X`: on the reduced closed complement it holds by Step 2 of Tag 03UG
 the two. -/
 theorem canonicalTraceFormula_of_isOpenImmersion_of_dimLEZero (X : B.Scheme)
     (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f] [IsSeparated f]
-    (j : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) {U : Scheme.{u}} (jU : U ⟶ X.obj)
     [IsOpenImmersion jU] (hdim : topologicalKrullDim ((Set.range jU.base)ᶜ : Set X.obj) ≤ 0)
     (hU : CanonicalTraceFormula Λ kbar p q hcard (jU ≫ f) (j.restrictOpen jU)
@@ -221,7 +221,7 @@ theorem canonicalTraceFormula_of_isOpenImmersion_of_dimLEZero (X : B.Scheme)
   have hij : Set.range jU.base = (Set.range i.base)ᶜ := by
     rw [show Set.range i.base = (Set.range jU.base)ᶜ from hrange, compl_compl]
   have hZdim : topologicalKrullDim Z.obj ≤ ((0 : ℕ) : WithBot ℕ∞) :=
-    (topologicalKrullDim_le_of_range_subset i _ hrange.le).trans (by exact_mod_cast hdim)
+    (AlgebraicGeometry.topologicalKrullDim_le_of_range_subset i _ hrange.le).trans (by exact_mod_cast hdim)
   exact canonicalTraceFormula_of_openClosed Λ kbar p q hcard j jU i hij K hU
     (traceFormulaUpToDim_zero B Λ kbar p q hcard Z (i ≫ f) hZdim (j.restrictClosed i) _
       (isCtf_inverseImage B Λ i Z.property _ _ hK))
@@ -230,10 +230,10 @@ end Devissage
 
 /-- A scheme smooth over a field is normal. -/
 theorem isNormal_of_smooth_of_field {k : Type u} [Field k] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [Smooth g] : IsNormal Y :=
-  have : IsNormal (Spec (.of k)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
-  isNormal_of_smooth g
+    (g : Y ⟶ Spec (.of k)) [Smooth g] : AlgebraicGeometry.IsNormal Y :=
+  have : AlgebraicGeometry.IsNormal (Spec (.of k)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
+  AlgebraicGeometry.isNormal_of_smooth g
 
 section Components
 
@@ -249,14 +249,14 @@ theorem exists_isClopen_isIrreducible_of_finset_cover {X : Type*} [TopologicalSp
         ∀ x ∉ W, ∃ V ∈ s', x ∈ V := by
   classical
   obtain ⟨x⟩ := ‹Nonempty X›
-  let W := irreducibleComponent x
+  let W := _root_.irreducibleComponent x
   have hW : W ∈ irreducibleComponents X := irreducibleComponent_mem_irreducibleComponents x
   have key : ∀ V ∈ s, (V ∩ W).Nonempty → V ⊆ W := by
     intro V hV hVW
     obtain ⟨C, hC, hVC⟩ :=
       exists_mem_irreducibleComponents_subset_of_isIrreducible V (hs V hV).2
     obtain ⟨y, hy⟩ := (hs V hV).2.nonempty
-    have hWC : W = C := component_eq_of_open_irreducible_nhd W C hW hC V (hs V hV).1 (hs V hV).2
+    have hWC : W = C := AlgebraicGeometry.component_eq_of_open_irreducible_nhd W C hW hC V (hs V hV).1 (hs V hV).2
       (by rwa [Set.inter_comm]) ⟨y, hVC hy, hy⟩
     exact hWC ▸ hVC
   have hWopen : IsOpen W := isOpen_iff_forall_mem_open.2 fun y hy => by
@@ -275,17 +275,17 @@ theorem exists_isClopen_isIrreducible_of_finset_cover {X : Type*} [TopologicalSp
 many irreducible open subsets: it is normal, hence a finite disjoint union of integral schemes
 (Tag 033M). -/
 theorem exists_finset_cover_isOpen_isIrreducible_of_smooth {k : Type u} [Field k]
-    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [Smooth g] [IsNoetherian Y] :
+    {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [Smooth g] [AlgebraicGeometry.IsNoetherian Y] :
     ∃ s : Finset (Set Y), (∀ V ∈ s, IsOpen V ∧ IsIrreducible V) ∧ ∀ x, ∃ V ∈ s, x ∈ V := by
   classical
-  have : IsNormal Y := isNormal_of_smooth_of_field g
+  have : AlgebraicGeometry.IsNormal Y := isNormal_of_smooth_of_field g
   obtain ⟨ι, _, Yi, -, hint, ⟨e⟩⟩ :=
-    (isNormal_iff_exists_iso_finite_coproduct_integral_normal Y).1 inferInstance
+    (AlgebraicGeometry.isNormal_iff_exists_iso_finite_coproduct_integral_normal Y).1 inferInstance
   let : Fintype ι := Fintype.ofFinite ι
   refine ⟨Finset.univ.image fun i => Set.range (Sigma.ι Yi i ≫ e.inv).base, ?_, fun x => ?_⟩
   · intro V hV
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hV
-    have : IsIntegral (Yi i) := hint i
+    have : AlgebraicGeometry.IsIntegral (Yi i) := hint i
     refine ⟨(Sigma.ι Yi i ≫ e.inv).isOpenEmbedding.isOpen_range, ?_⟩
     rw [← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ (Yi i)).image _
@@ -329,7 +329,7 @@ section RationalPoints
 /-- A scheme of finite type over a field is locally Noetherian and Noetherian. -/
 private theorem isLocallyNoetherian_and_isNoetherian_of_finiteType {k : Type u} [Field k]
     {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) [QuasiCompact g] [LocallyOfFiniteType g] :
-    IsLocallyNoetherian Y ∧ IsNoetherian Y :=
+    IsLocallyNoetherian Y ∧ AlgebraicGeometry.IsNoetherian Y :=
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace g
   ⟨inferInstance, ⟨⟩⟩
@@ -374,7 +374,7 @@ end Bounds
 
 section SmoothCurve
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [Ring Λ] [Finite Λ] {k : Type u} [Field k] [Fintype k]
   (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime]
   [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
@@ -383,8 +383,8 @@ in `B` without rational points, every compactification of `U` and every bounded 
 sheaves of `Λ`-modules on `U_étale` which are locally constant with finite projective values,
 the trace formula holds. This is the input of the reduction of this file. -/
 def SmoothCurveTraceFormula : Prop :=
-  ∀ (U : B.Scheme) (pU : U.obj ⟶ Spec (.of k)) [IsCurve k pU] [Smooth pU]
-    [IsEmpty (rationalPoints pU)] (J : CompactificationOf (Over.mk pU))
+  ∀ (U : B.Scheme) (pU : U.obj ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pU] [Smooth pU]
+    [IsEmpty (rationalPoints pU)] (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U.obj)) (a b : ℤ) [K.obj.IsStrictlyGE a]
     [K.obj.IsStrictlyLE b],
     (∀ n, Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ U.obj.smallEtaleTopology
@@ -399,11 +399,11 @@ theorem canonicalTraceFormula_of_irreducibleSpace_of_smooth
     (hcore : SmoothCurveTraceFormula B Λ kbar p q hcard) (Y : B.Scheme)
     (g : Y.obj ⟶ Spec (.of k)) [QuasiCompact g] [LocallyOfFiniteType g] [IsSeparated g]
     [Smooth g] [IsEmpty (rationalPoints g)] [IrreducibleSpace Y.obj]
-    (hY : topologicalKrullDim Y.obj ≤ 1) (j : CompactificationOf (Over.mk g))
+    (hY : topologicalKrullDim Y.obj ≤ 1) (j : AlgebraicGeometry.CompactificationOf (Over.mk g))
     (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj)) (a b : ℤ) [C.obj.IsStrictlyGE a]
     [C.obj.IsStrictlyLE b]
     (hC : ∀ n, Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-      (SmallEtale.topology B Y.obj Y.property) ((etaleModulesToSmallEtale B Y Λ).obj (C.obj.X n)))
+      (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) ((etaleModulesToSmallEtale B Y Λ).obj (C.obj.X n)))
     (hCtf : IsCtf B Y Λ (DerivedCategory.Q.obj C.obj)) :
     CanonicalTraceFormula Λ kbar p q hcard g j C := by
   by_cases h0 : topologicalKrullDim Y.obj ≤ 0
@@ -418,16 +418,16 @@ theorem canonicalTraceFormula_of_irreducibleSpace_of_smooth
         rintro rfl
         exact h0 le_rfl
       exact_mod_cast Order.one_le_iff_ne_zero.2 hd
-  have : IsNormal Y.obj := isNormal_of_smooth_of_field g
-  have : IsIntegral Y.obj := isIntegral_of_irreducibleSpace_of_isReduced Y.obj
-  have : IsCurve k g := { topologicalKrullDim_eq_one := h1 }
+  have : AlgebraicGeometry.IsNormal Y.obj := isNormal_of_smooth_of_field g
+  have : AlgebraicGeometry.IsIntegral Y.obj := isIntegral_of_irreducibleSpace_of_isReduced Y.obj
+  have : AlgebraicGeometry.IsCurve k g := { topologicalKrullDim_eq_one := h1 }
   exact hcore Y g j C a b fun n =>
     (isFiniteProjectiveLocallyConstant_etaleModulesToSmallEtale_iff B Y Λ _).1 (hC n)
 
 /-- **The trace formula on the empty scheme**, which has dimension at most zero. -/
 theorem canonicalTraceFormula_of_isEmpty (Y : B.Scheme) (g : Y.obj ⟶ Spec (.of k))
     [QuasiCompact g] [LocallyOfFiniteType g] [IsSeparated g] [IsEmpty Y.obj]
-    (j : CompactificationOf (Over.mk g)) (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g)) (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj))
     (hCtf : IsCtf B Y Λ (DerivedCategory.Q.obj C.obj)) :
     CanonicalTraceFormula Λ kbar p q hcard g j C := by
   have : IsEmpty (TopologicalSpace.IrreducibleCloseds Y.obj) :=
@@ -449,11 +449,11 @@ theorem canonicalTraceFormula_of_smooth_of_finset_cover
       [IsSeparated g] [Smooth g] [IsEmpty (rationalPoints g)],
       topologicalKrullDim Y.obj ≤ 1 → ∀ s : Finset (Set Y.obj), s.card ≤ n →
       (∀ V ∈ s, IsOpen V ∧ IsIrreducible V) → (∀ x, ∃ V ∈ s, x ∈ V) →
-      ∀ (j : CompactificationOf (Over.mk g))
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk g))
         (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj)) (a b : ℤ) [C.obj.IsStrictlyGE a]
         [C.obj.IsStrictlyLE b],
         (∀ n, Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
-          (SmallEtale.topology B Y.obj Y.property)
+          (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
             ((etaleModulesToSmallEtale B Y Λ).obj (C.obj.X n))) →
         IsCtf B Y Λ (DerivedCategory.Q.obj C.obj) →
         CanonicalTraceFormula Λ kbar p q hcard g j C := by
@@ -478,8 +478,8 @@ theorem canonicalTraceFormula_of_smooth_of_finset_cover
     have hij : Set.range VW.ι.base = (Set.range VZ.ι.base)ᶜ := by
       rw [Scheme.Opens.range_ι, Scheme.Opens.range_ι]
       exact (compl_compl W).symm
-    have hUB : B.Contains VW.toScheme := Scheme.size_lt_of_isOpenImmersion VW.ι Y.property
-    have hZB : B.Contains VZ.toScheme := Scheme.size_lt_of_isOpenImmersion VZ.ι Y.property
+    have hUB : B.Contains VW.toScheme := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion VW.ι Y.property
+    have hZB : B.Contains VZ.toScheme := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion VZ.ι Y.property
     have := isEmpty_rationalPoints_comp VW.ι g
     have := isEmpty_rationalPoints_comp VZ.ι g
     have := irreducibleSpace_toScheme_of_isIrreducible VW hWi
@@ -517,11 +517,11 @@ theorem canonicalTraceFormula_of_smooth_of_isEmpty
     (hcore : SmoothCurveTraceFormula B Λ kbar p q hcard) (Y : B.Scheme)
     (g : Y.obj ⟶ Spec (.of k)) [QuasiCompact g] [LocallyOfFiniteType g] [IsSeparated g]
     [Smooth g] [IsEmpty (rationalPoints g)] (hY : topologicalKrullDim Y.obj ≤ 1)
-    (j : CompactificationOf (Over.mk g)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj))
     (hK : IsCtf B Y Λ (DerivedCategory.Q.obj K.obj)) :
     CanonicalTraceFormula Λ kbar p q hcard g j K := by
   obtain ⟨_, _⟩ := isLocallyNoetherian_and_isNoetherian_of_finiteType g
-  have : IsNormal Y.obj := isNormal_of_smooth_of_field g
+  have : AlgebraicGeometry.IsNormal Y.obj := isNormal_of_smooth_of_field g
   obtain ⟨C, a, b, ha, hb, hCf, ⟨eC⟩⟩ := (isCtf_iff_of_qcqs B Λ _).1 hK
   obtain ⟨O, o, ho, hdO, hnice⟩ :=
     exists_dense_isOpenImmersion_isFiniteProjectiveLocallyConstant_of_complex B Λ Y C a b ha hb
@@ -558,7 +558,7 @@ theorem canonicalTraceFormula_of_smooth
     (hcore : SmoothCurveTraceFormula B Λ kbar p q hcard) (Y : B.Scheme)
     (g : Y.obj ⟶ Spec (.of k)) [QuasiCompact g] [LocallyOfFiniteType g] [IsSeparated g]
     [Smooth g] (hY : topologicalKrullDim Y.obj ≤ 1)
-    (j : CompactificationOf (Over.mk g)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk g)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ Y.obj))
     (hK : IsCtf B Y Λ (DerivedCategory.Q.obj K.obj)) :
     CanonicalTraceFormula Λ kbar p q hcard g j K := by
   classical
@@ -580,7 +580,7 @@ theorem canonicalTraceFormula_of_smooth
       rfl
   let V : Y.obj.Opens :=
     ⟨Rᶜ, (isClosed_iUnion_of_finite isClosed_range_of_rationalPoints).isOpen_compl⟩
-  have hVB : B.Contains V.toScheme := Scheme.size_lt_of_isOpenImmersion V.ι Y.property
+  have hVB : B.Contains V.toScheme := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion V.ι Y.property
   refine canonicalTraceFormula_of_isOpenImmersion_of_dimLEZero B Λ kbar p q hcard Y g j K hK V.ι
     ?_ ?_
   · rw [Scheme.Opens.range_ι]
@@ -603,14 +603,14 @@ hence perfect, so the reduced `X` is geometrically reduced and its smooth locus 
 theorem canonicalTraceFormula_of_isReduced
     (hcore : SmoothCurveTraceFormula B Λ kbar p q hcard) (X : B.Scheme)
     (f : X.obj ⟶ Spec (.of k)) [QuasiCompact f] [LocallyOfFiniteType f] [IsSeparated f]
-    [IsReduced X.obj] (hX : topologicalKrullDim X.obj ≤ 1)
-    (j : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
+    [AlgebraicGeometry.IsReduced X.obj] (hX : topologicalKrullDim X.obj ≤ 1)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X.obj))
     (hK : IsCtf B X Λ (DerivedCategory.Q.obj K.obj)) :
     CanonicalTraceFormula Λ kbar p q hcard f j K := by
   obtain ⟨_, _⟩ := isLocallyNoetherian_and_isNoetherian_of_finiteType f
   obtain ⟨V, hd, hsm⟩ :=
-    (geometricallyReduced_iff_exists_dense_open_smooth f).1 (geometricallyReduced_of_isReduced f)
-  have hVB : B.Contains V.toScheme := Scheme.size_lt_of_isOpenImmersion V.ι X.property
+    (AlgebraicGeometry.geometricallyReduced_iff_exists_dense_open_smooth f).1 (AlgebraicGeometry.geometricallyReduced_of_isReduced f)
+  have hVB : B.Contains V.toScheme := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion V.ι X.property
   refine canonicalTraceFormula_of_isOpenImmersion_of_dimLEZero B Λ kbar p q hcard X f j K hK V.ι
     ?_ (canonicalTraceFormula_of_smooth hcore ⟨V.toScheme, hVB⟩ (V.ι ≫ f)
       (V.ι.isOpenEmbedding.isInducing.topologicalKrullDim_le.trans hX) _ _
@@ -627,8 +627,8 @@ scheme `X` of finite type over `k` in `B` of dimension at most one, every compac
 empty open and the reduction `X_red` (with the same underlying space) reduces `X` to `X_red`,
 treated by `canonicalTraceFormula_of_isReduced`. -/
 theorem traceFormulaUpToDim_one_of_smoothCurve
-    (hcore : ∀ (U : B.Scheme) (pU : U.obj ⟶ Spec (.of k)) [IsCurve k pU] [Smooth pU]
-      [IsEmpty (rationalPoints pU)] (J : CompactificationOf (Over.mk pU))
+    (hcore : ∀ (U : B.Scheme) (pU : U.obj ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k pU] [Smooth pU]
+      [IsEmpty (rationalPoints pU)] (J : AlgebraicGeometry.CompactificationOf (Over.mk pU))
       (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ U.obj)) (a b : ℤ) [K.obj.IsStrictlyGE a]
       [K.obj.IsStrictlyLE b],
       (∀ n, Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ U.obj.smallEtaleTopology
@@ -652,7 +652,7 @@ theorem traceFormulaUpToDim_one_of_smoothCurve
       isEmptyElim (s.hom.base (Nonempty.some inferInstance))
   · -- the reduction
     exact canonicalTraceFormula_of_isReduced hcore Z (i ≫ f)
-      ((topologicalKrullDim_le_of_range_subset i _ hrange.le).trans
+      ((AlgebraicGeometry.topologicalKrullDim_le_of_range_subset i _ hrange.le).trans
         ((topologicalKrullDim_subspace_le _ _).trans (by exact_mod_cast hX))) _ _
       (isCtf_inverseImage B Λ i Z.property _ _ hK)
 

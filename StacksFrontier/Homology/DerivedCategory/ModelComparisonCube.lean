@@ -21,7 +21,8 @@ degreewise counterparts agree.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace StacksDraft.DerivedModel
 
@@ -268,3 +269,4 @@ theorem mapHomotopyCategory_square_comp'
 end Degreewise
 
 end StacksDraft.DerivedModel
+end Stacks

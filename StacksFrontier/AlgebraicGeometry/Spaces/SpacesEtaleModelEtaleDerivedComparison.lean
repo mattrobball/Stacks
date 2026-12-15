@@ -30,6 +30,7 @@ functor that the (exact) étale pullback `AlgebraicGeometry.Space.etaleModulePul
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -42,17 +43,18 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance high] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (j : X ⟶ Y) (hj : IsEtale B S hS j.hom)
 
 /-- The étale pullback `j^*` of `𝒪`-modules on the small étale sites, read on the spaces-étale
@@ -146,7 +148,7 @@ theorem spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_isoOfEtale
           ((spacesEtaleModelDerivedPullbackIsoOfEtale B S hS g hg).hom.app K) ≫
         (spacesEtaleModelDerivedPullbackIsoOfEtale B S hS f hf).hom.app
           ((spacesEtaleModelHom B S hS g).pullbackTopos.mapDerivedCategory.obj K) ≫
-        (Functor.mapDerivedCategoryCompIsoOfCompIso
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
           (spacesEtaleModelPullbackComp B S hS f g)).hom.app K := by
   have := preservesFiniteLimits_spacesEtaleModelHom_pullbackTopos B S hS f hf
   have := preservesFiniteLimits_spacesEtaleModelHom_pullbackTopos B S hS g hg
@@ -157,7 +159,7 @@ theorem spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_isoOfEtale
           (derivedPullback (spacesEtaleModelHom B S hS f)) ≫
         Functor.whiskerLeft (spacesEtaleModelHom B S hS g).pullbackTopos.mapDerivedCategory
           (spacesEtaleModelDerivedPullbackIsoOfEtale B S hS f hf).hom ≫
-        (Functor.mapDerivedCategoryCompIsoOfCompIso
+        (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
           (spacesEtaleModelPullbackComp B S hS f g)).hom := by
     refine Localization.natTrans_ext DerivedCategory.Qh
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) fun J => ?_
@@ -167,7 +169,7 @@ theorem spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_isoOfEtale
     simp only [spacesEtaleModelDerivedPullbackIsoOfEtale_hom_app_Qh B S hS (f ≫ g) hfg J,
       reassoc_of% (spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_derivedPullbackComparison_app
         B S hS f g J),
-      Functor.mapDerivedCategoryCompIso_hom_app_Qh,
+      CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh,
       spacesEtaleModelDerivedPullbackIsoOfEtale_hom_app_Qh B S hS g hg J, ← reassoc_of% n,
       spacesEtaleModelDerivedPullbackIsoOfEtale_hom_app_Qh B S hS f hf]
     have c : (derivedPullback (spacesEtaleModelHom B S hS f)).map
@@ -229,7 +231,7 @@ theorem spacesEtaleModelDerivedPullbackOfEtaleTransportIso_comp
   obtain ⟨_, _, _⟩ := hobt3
   have h := spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_isoOfEtale B S hS f g hf hg hfg
   rw [← Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso_inv_comp_isoOfNatIso_hom] at h
-  exact comp_coherence_isoWhiskerRight_trans
+  exact CategoryTheory.comp_coherence_isoWhiskerRight_trans
     (spacesEtaleModelDerivedPullbackIsoOfEtale B S hS f hf)
     (spacesEtaleModelDerivedPullbackIsoOfEtale B S hS g hg)
     (spacesEtaleModelDerivedPullbackIsoOfEtale B S hS (f ≫ g) hfg)
@@ -253,3 +255,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

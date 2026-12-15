@@ -59,7 +59,7 @@ derived base change `RΓ(W, 𝒪_W) ⊗^L_{A, φ} A'` is `RΓ(W', 𝒪_{W'})`. -
 theorem derivedGlobalSectionsBaseChange (A : Type u) [CommRing A] :
     DerivedGlobalSectionsBaseChange A := by
   intro A' _ φ W W' h h' q hsq hqc hqs hfl
-  exact nonempty_extendScalarsDerived_derivedGlobalSectionsOver_iso_of_flat φ h h' q hsq
+  exact AlgebraicGeometry.nonempty_extendScalarsDerived_derivedGlobalSectionsOver_iso_of_flat φ h h' q hsq
 
 variable {A : Type u} [CommRing A] (p : ℕ) [Fact p.Prime] (hp0 : (p : A) = 0)
   {V : Scheme.{u}} (f : V ⟶ Spec (.of A))
@@ -80,8 +80,8 @@ theorem nonempty_extendScalarsDerived_derivedGlobalSections_iso_of_etale
     [QuasiCompact f] [QuasiSeparated f] [Etale f] :
     Nonempty ((StacksDraft.PseudoCoherence.extendScalarsDerived
         (Stacks.LocalCohomology.frobeniusOfNatCastEqZero A p Fact.out hp0)).obj
-        ((derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) ≅
-      (derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) :=
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) ≅
+      (AlgebraicGeometry.derivedGlobalSectionsOver f).obj (derivedStructureSheaf V)) :=
   nonempty_extendScalarsDerived_derivedGlobalSections_iso p hp0 f
     (derivedGlobalSectionsBaseChange A)
 

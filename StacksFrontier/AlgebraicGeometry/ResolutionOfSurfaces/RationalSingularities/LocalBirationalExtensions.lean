@@ -71,13 +71,15 @@ vanishing is proved, for a spread-out morphism which is an isomorphism over `X �
 * [Stacks Project, Tag 0B4N](https://stacks.math.columbia.edu/tag/0B4N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open GlueingNearPoint
 
@@ -86,7 +88,7 @@ open GlueingNearPoint
 /-- The first cohomology of the structure sheaf of `X` vanishes, in the spelling in which
 `AlgebraicGeometry.DefinesRationalSingularity` asserts it: the degree-one `Sheaf.H` of the
 abelian sheaf underlying `𝒪_X` is a subsingleton. -/
-abbrev IsZeroFirstStructureSheafCohomology (X : Scheme.{u}) : Prop :=
+abbrev IsZeroFirstStructureSheafCohomology (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   letI : EnoughInjectives (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
     IsGrothendieckAbelian.enoughInjectives
   letI : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
@@ -99,7 +101,7 @@ abbrev IsZeroFirstStructureSheafCohomology (X : Scheme.{u}) : Prop :=
 structure sheaf of every normal modification of its spectrum vanishes. -/
 theorem definesRationalSingularity_iff (A : Type u) [CommRing A] [IsDomain A] :
     DefinesRationalSingularity A ↔
-      ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+      ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
         IsZeroFirstStructureSheafCohomology X :=
   Iff.rfl
 
@@ -107,8 +109,8 @@ theorem definesRationalSingularity_iff (A : Type u) [CommRing A] [IsDomain A] :
 
 /-- Properness of the structure morphism of an object of `Over T` depends only on its
 isomorphism class. -/
-private theorem isProper_hom_of_iso {T : Scheme.{u}} {V W : Over T} (e : V ≅ W)
-    (h : IsProper W.hom) : IsProper V.hom := by
+private theorem isProper_hom_of_iso {T : AlgebraicGeometry.Scheme.{u}} {V W : Over T} (e : V ≅ W)
+    (h : AlgebraicGeometry.IsProper W.hom) : AlgebraicGeometry.IsProper V.hom := by
   have : IsIso e.hom.left := (Over.forget T).map_isIso e.hom
   rw [← Over.w e.hom]
   infer_instance
@@ -122,13 +124,13 @@ isomorphism over `X ∖ {x}`.
 This is the essential surjectivity of the equivalence of [Stacks, Tag 0B3X], together with the
 properness criterion of [Stacks, Tag 0BFN]. -/
 @[ega "IV 8.1.2" "special case"]
-theorem exists_isPullback_fromSpecStalk_of_isProper (X : Scheme.{u}) (x : X)
-    (hx : IsClosed ({x} : Set X)) (hqc : QuasiCompact (puncturedOpen hx).ι)
-    {Y : Scheme.{u}} (p : Y ⟶ Spec (X.presheaf.stalk x))
+theorem exists_isPullback_fromSpecStalk_of_isProper (X : AlgebraicGeometry.Scheme.{u}) (x : X)
+    (hx : IsClosed ({x} : Set X)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hx).ι)
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x))
     (hp : IsFinitePresentationAway ((X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hx) (Over.mk p))
-    (hproper : IsProper p) :
-    ∃ (X' : Scheme.{u}) (g : X' ⟶ X) (q : Y ⟶ X'),
-      IsFinitePresentationAway (puncturedOpen hx) (Over.mk g) ∧ IsProper g ∧
+    (hproper : AlgebraicGeometry.IsProper p) :
+    ∃ (X' : AlgebraicGeometry.Scheme.{u}) (g : X' ⟶ X) (q : Y ⟶ X'),
+      IsFinitePresentationAway (puncturedOpen hx) (Over.mk g) ∧ AlgebraicGeometry.IsProper g ∧
         IsPullback q p g (X.fromSpecStalk x) := by
   have : (finitePresentationAwayBaseChange X x hx).IsEquivalence :=
     finitePresentationAwayBaseChange_isEquivalence X x hx hqc
@@ -146,12 +148,12 @@ theorem exists_isPullback_fromSpecStalk_of_isProper (X : Scheme.{u}) (x : X)
       ((X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hx)).ι.obj (F.obj Z)).hom =
       pullback.snd Z.obj.hom (X.fromSpecStalk x) := rfl
   -- Properness of the spread-out morphism, by Tag 0BFN.
-  have hZproper : IsProper Z.obj.hom := by
+  have hZproper : AlgebraicGeometry.IsProper Z.obj.hom := by
     refine (isProper_iff_isProper_baseChange X x hx hqc Z).mpr ?_
     exact isProper_hom_of_iso e hproper
   have hiso : IsIso e.inv.left := (Over.forget _).map_isIso e.inv
   -- The comparison isomorphism exhibits `Y` as the chosen pullback.
-  have key : ∃ α : Y ⟶ pullback Z.obj.hom (X.fromSpecStalk x), IsIso α ∧
+  have key : ∃ α : Y ⟶ Limits.pullback Z.obj.hom (X.fromSpecStalk x), IsIso α ∧
       α ≫ pullback.snd Z.obj.hom (X.fromSpecStalk x) = p := by
     refine ⟨e.inv.left, hiso, ?_⟩
     rw [← hsnd]
@@ -172,9 +174,9 @@ For a two-dimensional normal local Noetherian domain this holds: a modification 
 type over a Noetherian base, hence of finite presentation, and the punctured spectrum is a
 one-dimensional normal scheme, over which a proper birational morphism is an isomorphism; see
 `AlgebraicGeometry.modificationIsFinitePresentationAway_of_isLocallyNoetherian`. -/
-def ModificationIsFinitePresentationAway {X : Scheme.{u}} (x : X)
+def ModificationIsFinitePresentationAway {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (hx : IsClosed ({x} : Set X)) [IsDomain ↥(X.presheaf.stalk x)] : Prop :=
-  ∀ ⦃Y : Scheme.{u}⦄ (p : Y ⟶ Spec (.of ↥(X.presheaf.stalk x))), IsNormal Y →
+  ∀ ⦃Y : AlgebraicGeometry.Scheme.{u}⦄ (p : Y ⟶ AlgebraicGeometry.Spec (.of ↥(X.presheaf.stalk x))), IsNormal Y →
     IsModification p →
       IsFinitePresentationAway ((X.fromSpecStalk x) ⁻¹ᵁ puncturedOpen hx) (Over.mk p)
 
@@ -185,10 +187,10 @@ normal: if a proper morphism `g : X' ⟶ X` has a normal base change `Y` along
 As stated this is false in general: for `X' = X ⊔ Spec κ(x)` the base change is normal but `X'`
 is not integral.  Step 4 under the source's hypothesis that `Y ⟶ Spec 𝒪_{X, x}` is a
 modification is `AlgebraicGeometry.isNormal_and_isModification_of_isPullback_fromSpecStalk`. -/
-def SpreadOutIsNormalModification {A : Type u} [CommRing A] [IsDomain A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (x : X) : Prop :=
-  ∀ ⦃X' Y : Scheme.{u}⦄ (g : X' ⟶ X) (p : Y ⟶ Spec (X.presheaf.stalk x)) (q : Y ⟶ X'),
-    IsPullback q p g (X.fromSpecStalk x) → IsProper g → IsNormal Y →
+def SpreadOutIsNormalModification {A : Type u} [CommRing A] [IsDomain A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) : Prop :=
+  ∀ ⦃X' Y : AlgebraicGeometry.Scheme.{u}⦄ (g : X' ⟶ X) (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (q : Y ⟶ X'),
+    IsPullback q p g (X.fromSpecStalk x) → AlgebraicGeometry.IsProper g → IsNormal Y →
       IsNormal X' ∧ IsModification (g ≫ f)
 
 /-- The descent of the vanishing of [Stacks, Tag 0BG0]: if `g : X' ⟶ X` is proper with normal
@@ -199,10 +201,10 @@ source, `g ≫ f` is a modification of `Spec(A)`, and `Y` is the base change of 
 The source's reason is the first conclusion of [Stacks, Tag 0AXF] with flat base change.  For a
 spread-out morphism which is an isomorphism over `X ∖ {x}` the implication is
 `AlgebraicGeometry.isZeroFirstStructureSheafCohomology_of_isPullback_fromSpecStalk`. -/
-def SpreadOutVanishingDescends {A : Type u} [CommRing A] [IsDomain A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) (x : X) : Prop :=
-  ∀ ⦃X' Y : Scheme.{u}⦄ (g : X' ⟶ X) (p : Y ⟶ Spec (X.presheaf.stalk x)) (q : Y ⟶ X'),
-    IsPullback q p g (X.fromSpecStalk x) → IsProper g → IsNormal X' → IsNormal Y →
+def SpreadOutVanishingDescends {A : Type u} [CommRing A] [IsDomain A] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) : Prop :=
+  ∀ ⦃X' Y : AlgebraicGeometry.Scheme.{u}⦄ (g : X' ⟶ X) (p : Y ⟶ AlgebraicGeometry.Spec (X.presheaf.stalk x)) (q : Y ⟶ X'),
+    IsPullback q p g (X.fromSpecStalk x) → AlgebraicGeometry.IsProper g → IsNormal X' → IsNormal Y →
       IsModification (g ≫ f) →
         IsZeroFirstStructureSheafCohomology X' → IsZeroFirstStructureSheafCohomology Y
 
@@ -221,8 +223,8 @@ local-ring form of [Stacks, Tag 0BG0] for a normal modification of a two-dimensi
 domain, with none of these properties assumed, is
 `AlgebraicGeometry.definesRationalSingularity_stalk_of_isModification`. -/
 theorem definesRationalSingularity_stalk {A : Type u} [CommRing A] [IsDomain A]
-    {X : Scheme.{u}} [IsNormal X] (f : X ⟶ Spec (.of A)) (x : X)
-    (hx : IsClosed ({x} : Set X)) (hqc : QuasiCompact (puncturedOpen hx).ι)
+    {X : AlgebraicGeometry.Scheme.{u}} [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X)
+    (hx : IsClosed ({x} : Set X)) (hqc : AlgebraicGeometry.QuasiCompact (puncturedOpen hx).ι)
     (hA : DefinesRationalSingularity A)
     (hfp : ModificationIsFinitePresentationAway x hx)
     (hnormal : SpreadOutIsNormalModification f x)
@@ -239,3 +241,4 @@ theorem definesRationalSingularity_stalk {A : Type u} [CommRing A] [IsDomain A]
 end AlgebraicGeometry
 
 end
+end Stacks

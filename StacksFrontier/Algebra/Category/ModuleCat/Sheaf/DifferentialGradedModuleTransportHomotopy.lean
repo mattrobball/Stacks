@@ -40,13 +40,15 @@ differential graded module: the tensor product with a bimodule already carries h
 * [Stacks Project, Tag 0FRU](https://stacks.math.columbia.edu/tag/0FRU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MonoidalCategory CategoryTheory.Sheaf
+open _root_.CategoryTheory MonoidalCategory _root_.CategoryTheory.Sheaf
 
 universe v₁ v₂ u₁ u₂ w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section TransportHomotopy
 
@@ -61,8 +63,8 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (L : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
-  [L.LaxMonoidal] [L.Additive] {A : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable (L : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
+  [L.LaxMonoidal] [L.Additive] {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (hO : Presheaf.IsSheaf J
     (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj))
   (hP : Presheaf.IsSheaf K
@@ -109,3 +111,4 @@ end TransportHomotopy
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

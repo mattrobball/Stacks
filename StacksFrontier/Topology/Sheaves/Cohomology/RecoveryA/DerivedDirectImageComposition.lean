@@ -117,8 +117,8 @@ private lemma rightAcyclic_iff_rightDerivedNat
     (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F]
     [(F.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso C)] (A : C) :
-    F.rightAcyclic A ↔ ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj A) := by
-  rw [(Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A).2 inferInstance]
+    (CategoryTheory.Functor.rightAcyclic F A) ↔ ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj A) := by
+  rw [(CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A).2 inferInstance]
   refine ⟨fun h n hn => (h n (by omega)).of_iso (derivedPlusToStandardObj F A n).symm,
     fun h i hi => ?_⟩
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hi.le
@@ -252,7 +252,7 @@ private theorem pushforward_rightAcyclic_of_injective
     (I : Modules X) [Injective I] [PreservesFiniteLimits (pushforward g)]
     [((pushforward g).mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso (Modules Y))] :
-    (pushforward g).rightAcyclic ((pushforward f).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (pushforward g) ((pushforward f).obj I)) := by
   let : Abelian (Modules Y) := by unfold Modules; infer_instance
   let : Abelian (Modules Z) := by unfold Modules; infer_instance
   let : IsGrothendieckAbelian (Modules Y) := by unfold Modules; infer_instance
@@ -312,7 +312,7 @@ theorem higherDirectImagesComparison_isIso {X Y Z : RingedSpace.{u}}
       Functor.whiskerLeft DerivedCategory.Plus.Qh t₀ = β₀ :=
     Functor.rightDerived_fac _ _ _ _ _
   have ht₀iso : IsIso t₀ :=
-    (Functor.isIso_iff_rightAcyclic_obj_injective F G t₀ ht₀).2 fun I _ =>
+    (CategoryTheory.Functor.isIso_iff_rightAcyclic_obj_injective F G t₀ ht₀).2 fun I _ =>
       pushforward_rightAcyclic_of_injective f g I
   have hcomp : higherDirectImagesComparison f g = eR.hom ≫ t₀ := by
     apply Functor.rightDerived_ext P.rightDerivedFunctorPlus

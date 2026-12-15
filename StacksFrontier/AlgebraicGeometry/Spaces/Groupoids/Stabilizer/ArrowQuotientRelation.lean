@@ -119,16 +119,18 @@ exactly as in `AlgebraicGeometry.Space.PreRelation.testPoint_eq_of_mono`.
 * [Stacks Project, Tag 06QJ](https://stacks.math.columbia.edu/tag/06QJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 section Quotient
@@ -578,3 +580,4 @@ end Quotient
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

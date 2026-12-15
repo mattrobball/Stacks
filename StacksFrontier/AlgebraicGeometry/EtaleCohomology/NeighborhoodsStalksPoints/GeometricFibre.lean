@@ -47,17 +47,19 @@ not set up here.
 * [Stacks Project, Tag 04FM](https://stacks.math.columbia.edu/tag/04FM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Fibre
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [Etale f] (s : GeometricPoint S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Etale f] (s : GeometricPoint S)
 
 /-- A lift of a geometric point `s` along `f : X ⟶ S`, read as a section of the geometric fibre
 `X ×_S s̄` over the source `s̄` of the geometric point. -/
@@ -65,7 +67,7 @@ def geometricFibreSection (p : {p : s.source ⟶ X // p ≫ f = s.hom}) :
     s.source ⟶ pullback f s.hom :=
   pullback.lift p.val (𝟙 s.source) (by simpa using p.property)
 
-omit [Etale f] in
+omit [AlgebraicGeometry.Etale f] in
 /-- The section of the geometric fibre attached to a lift `p` composes with the first projection
 `X ×_S s̄ ⟶ X` to `p`. -/
 @[simp]
@@ -73,7 +75,7 @@ theorem geometricFibreSection_comp_fst (p : {p : s.source ⟶ X // p ≫ f = s.h
     geometricFibreSection f s p ≫ pullback.fst f s.hom = p.val :=
   pullback.lift_fst _ _ _
 
-omit [Etale f] in
+omit [AlgebraicGeometry.Etale f] in
 /-- The section of the geometric fibre attached to a lift `p` is a section of the second
 projection `X ×_S s̄ ⟶ s̄`. -/
 @[simp]
@@ -99,13 +101,13 @@ theorem geometricFibrePoint_bijective :
     Function.Bijective (geometricFibrePoint f s) := by
   refine ⟨fun a b hab ↦ Subtype.ext ?_, fun z ↦ ?_⟩
   · have hsec : geometricFibreSection f s a = geometricFibreSection f s b :=
-      ext_of_apply_closedPoint_eq (pullback.snd f s.hom)
+      AlgebraicGeometry.ext_of_apply_closedPoint_eq (pullback.snd f s.hom)
         (geometricFibreSection_comp_snd f s a) (geometricFibreSection_comp_snd f s b)
         (by
           rw [Subsingleton.elim (IsLocalRing.closedPoint s.residueField) (default : ↥s.source)]
           exact hab)
     rw [← geometricFibreSection_comp_fst f s a, ← geometricFibreSection_comp_fst f s b, hsec]
-  · obtain ⟨σ, hσ, hz⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
+  · obtain ⟨σ, hσ, hz⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed
       (pullback.snd f s.hom) (𝟙 s.source) z (Subsingleton.elim _ _)
     have hfac : (σ ≫ pullback.fst f s.hom) ≫ f = s.hom := by
       rw [Category.assoc, pullback.condition, ← Category.assoc, hσ, Category.id_comp]
@@ -117,7 +119,7 @@ end Fibre
 
 section Site
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- **Stacks Project, Tag 04FM**, the identification of the two descriptions of the value of the
 fibre functor. For an object `U` of the small étale site of `S`, the set
@@ -135,3 +137,4 @@ end Site
 end AlgebraicGeometry
 
 end
+end Stacks

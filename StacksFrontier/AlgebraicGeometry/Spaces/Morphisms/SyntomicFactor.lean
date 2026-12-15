@@ -48,15 +48,17 @@ which is available for syntomicity because being syntomic is étale local on the
 * [Stacks Project, Tag 0AHF](https://stacks.math.columbia.edu/tag/0AHF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Both conclusions of **Stacks 0AHF** at once: if `f : X ⟶ Y` is a flat morphism of algebraic
 spaces over `S` which is locally of finite presentation and `f ≫ q` is syntomic, then `f` is
@@ -79,20 +81,20 @@ private theorem isSyntomic_factors_of_isSyntomic_comp
   have : _root_.AlgebraicGeometry.Flat (T.map h) := hff U V a b h haE hbE hh
   have : _root_.AlgebraicGeometry.LocallyOfFinitePresentation (T.map h) :=
     hflfp U V a b h haE hbE hh
-  have hp' : _root_.AlgebraicGeometry.Syntomic (T.map h ≫ T.map k) := by
+  have hp' : Syntomic (T.map h ≫ T.map k) := by
     rw [← T.map_comp]
     apply hp U W a c (h ≫ k) haE hcE
     rw [Functor.map_comp, Category.assoc, hk, ← Category.assoc, hh, Category.assoc]
   refine ⟨?_, fun hfs ↦ ?_⟩
   · exact (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS _
-      _root_.AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget hX hY f).mpr
+      syntomic_isEtaleLocalOnSourceAndTarget hX hY f).mpr
       ⟨U, V, a, b, h, haE, hbE, haS, hh,
-        _root_.AlgebraicGeometry.syntomic_of_syntomic_comp_of_flat (T.map h) (T.map k) hp'⟩
+        syntomic_of_syntomic_comp_of_flat (T.map h) (T.map k) hp'⟩
   · have : _root_.AlgebraicGeometry.Surjective (T.map h) := hs hfs
     exact (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS _
-      _root_.AlgebraicGeometry.syntomic_isEtaleLocalOnSourceAndTarget hY hZ q).mpr
+      syntomic_isEtaleLocalOnSourceAndTarget hY hZ q).mpr
       ⟨V, W, b, c, k, hbE, hcE, hbS, hk,
-        Stacks.Syntomic.syntomic_of_comp_of_fppf (T.map h) (T.map k) hp'⟩
+        syntomic_of_comp_of_fppf (T.map h) (T.map k) hp'⟩
 
 /-- **Stacks 0AHF.** Syntomicity descends from a composite of morphisms of algebraic spaces over
 `S` along a surjective, flat morphism which is locally of finite presentation: if `f : X ⟶ Y` is
@@ -126,3 +128,4 @@ theorem isSyntomic_of_isSyntomic_comp_of_fppf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

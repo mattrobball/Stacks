@@ -95,16 +95,18 @@ fppf site of `S`.
 * [Stacks Project, Tag 0AJ7](https://stacks.math.columbia.edu/tag/0AJ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of formal algebraic spaces over `S` is *separated* when its relative diagonal
 is a closed immersion, stated for an arbitrary morphism of fppf sheaves on the big fppf site
@@ -186,8 +188,8 @@ private theorem diagonal_isPullback_diagonal {X Y Y' : D} (f : X ⟶ Y) (g : Y' 
     IsPullback (pullback.fst f g) (pullback.diagonal (pullback.snd f g)) (pullback.diagonal f)
       (pullback.map (pullback.snd f g) (pullback.snd f g) f f (pullback.fst f g)
         (pullback.fst f g) g pullback.condition.symm pullback.condition.symm) := by
-  let A := pullback f g
-  let e : pullback (𝟙 A) (𝟙 A) ≅ A := asIso (pullback.fst (𝟙 A) (𝟙 A))
+  let A := Limits.pullback f g
+  let e : Limits.pullback (𝟙 A) (𝟙 A) ≅ A := asIso (pullback.fst (𝟙 A) (𝟙 A))
   let e' := pullback.congrHom (Category.id_comp (pullback.snd f g))
     (Category.id_comp (pullback.snd f g))
   have h := pullback_fst_map_snd_isPullback (f := f) (i := g) (i₁ := 𝟙 A) (i₂ := 𝟙 A)
@@ -263,12 +265,12 @@ private theorem relative_diagonal_of_pullback_diagonal (F : C ⥤ D) [F.Full] [F
   apply MorphismProperty.relative.of_exists
   intro U a
   let g := a ≫ pullback.fst f f ≫ f
-  let s : F.obj U ⟶ pullback f g := pullback.lift (a ≫ pullback.fst f f) (𝟙 _) (by simp [g])
-  let t : F.obj U ⟶ pullback f g :=
+  let s : F.obj U ⟶ Limits.pullback f g := pullback.lift (a ≫ pullback.fst f f) (𝟙 _) (by simp [g])
+  let t : F.obj U ⟶ Limits.pullback f g :=
     pullback.lift (a ≫ pullback.snd f f) (𝟙 _) (by
       simp only [g, Category.id_comp, Category.assoc]
       rw [pullback.condition])
-  let b : F.obj U ⟶ pullback (pullback.snd f g) (pullback.snd f g) :=
+  let b : F.obj U ⟶ Limits.pullback (pullback.snd f g) (pullback.snd f g) :=
     pullback.lift s t (by simp only [s, t, pullback.lift_snd])
   let c := pullback.map (pullback.snd f g) (pullback.snd f g) f f (pullback.fst f g)
     (pullback.fst f g) g pullback.condition.symm pullback.condition.symm
@@ -287,16 +289,16 @@ private theorem relative_diagonal_of_pullback_diagonal (F : C ⥤ D) [F.Full] [F
 /-- A represented base change of the relative diagonal of `f` has a property `P` as soon as the
 relative diagonal of every base change of `f` to the test object has `P` relative to `F`. -/
 private theorem diagonal_property_of_baseChange (F : C ⥤ D) (P : MorphismProperty C)
-    {X Y : D} (f : X ⟶ Y) {U V : C} (a : F.obj U ⟶ pullback f f) (p : F.obj V ⟶ X) (q : V ⟶ U)
+    {X Y : D} (f : X ⟶ Y) {U V : C} (a : F.obj U ⟶ Limits.pullback f f) (p : F.obj V ⟶ X) (q : V ⟶ U)
     (sq : IsPullback p (F.map q) (pullback.diagonal f) a)
     (h : ∀ (g : F.obj U ⟶ Y), P.relative F (pullback.diagonal (pullback.snd f g))) : P q := by
   let g := a ≫ pullback.fst f f ≫ f
-  let s : F.obj U ⟶ pullback f g := pullback.lift (a ≫ pullback.fst f f) (𝟙 _) (by simp [g])
-  let t : F.obj U ⟶ pullback f g :=
+  let s : F.obj U ⟶ Limits.pullback f g := pullback.lift (a ≫ pullback.fst f f) (𝟙 _) (by simp [g])
+  let t : F.obj U ⟶ Limits.pullback f g :=
     pullback.lift (a ≫ pullback.snd f f) (𝟙 _) (by
       simp only [g, Category.id_comp, Category.assoc]
       rw [pullback.condition])
-  let b : F.obj U ⟶ pullback (pullback.snd f g) (pullback.snd f g) :=
+  let b : F.obj U ⟶ Limits.pullback (pullback.snd f g) (pullback.snd f g) :=
     pullback.lift s t (by simp only [s, t, pullback.lift_snd])
   let c := pullback.map (pullback.snd f g) (pullback.snd f g) f f (pullback.fst f g)
     (pullback.fst f g) g pullback.condition.symm pullback.condition.symm
@@ -304,7 +306,7 @@ private theorem diagonal_property_of_baseChange (F : C ⥤ D) (P : MorphismPrope
     apply pullback.hom_ext <;>
       simp only [b, c, s, t, Category.assoc, pullback.map, pullback.lift_snd,
         pullback.lift_fst_assoc, pullback.lift_snd_assoc, pullback.lift_fst]
-  let k : F.obj V ⟶ pullback f g :=
+  let k : F.obj V ⟶ Limits.pullback f g :=
     pullback.lift p (F.map q) (by
       have hh := congrArg (fun z ↦ z ≫ pullback.fst f f ≫ f) sq.w
       simpa [g, Category.assoc] using hh)
@@ -337,7 +339,7 @@ private lemma pair_diagonal_square (F : C ⥤ D) [F.Faithful]
     (a : F.obj U ⟶ X) (b : F.obj V ⟶ X) (a₀ : U ⟶ Z) (b₀ : V ⟶ Z) (ha : F.map a₀ = a ≫ f)
     (hb : F.map b₀ = b ≫ f) (p : W ⟶ U) (q : W ⟶ V)
     (sq : IsPullback (F.map p) (F.map q) a b) :
-    ∃ l : W ⟶ pullback a₀ b₀, l ≫ pullback.fst _ _ = p ∧ l ≫ pullback.snd _ _ = q ∧
+    ∃ l : W ⟶ Limits.pullback a₀ b₀, l ≫ pullback.fst _ _ = p ∧ l ≫ pullback.snd _ _ = q ∧
       IsPullback (F.map p ≫ a) (F.map l) (pullback.diagonal f)
         (pullback.lift (F.map (pullback.fst a₀ b₀) ≫ a) (F.map (pullback.snd a₀ b₀) ≫ b) (by
           rw [Category.assoc, Category.assoc, ← ha, ← hb, ← F.map_comp, ← F.map_comp,
@@ -379,7 +381,7 @@ lemma pair_diagonal_square' (F : C ⥤ D) [F.Faithful]
     (a : F.obj U ⟶ X) (b : F.obj V ⟶ X) (a₀ : U ⟶ Z) (b₀ : V ⟶ Z) (ha : F.map a₀ = a ≫ f)
     (hb : F.map b₀ = b ≫ f) (p : W ⟶ U) (q : W ⟶ V)
     (sq : IsPullback (F.map p) (F.map q) a b) :
-    ∃ l : W ⟶ pullback a₀ b₀, l ≫ pullback.fst _ _ = p ∧ l ≫ pullback.snd _ _ = q ∧
+    ∃ l : W ⟶ Limits.pullback a₀ b₀, l ≫ pullback.fst _ _ = p ∧ l ≫ pullback.snd _ _ = q ∧
       IsPullback (F.map p ≫ a) (F.map l) (pullback.diagonal f)
         (pullback.lift (F.map (pullback.fst a₀ b₀) ≫ a) (F.map (pullback.snd a₀ b₀) ≫ b) (by
           rw [Category.assoc, Category.assoc, ← ha, ← hb, ← F.map_comp, ← F.map_comp,
@@ -399,11 +401,11 @@ private lemma exists_pair_square (F : C ⥤ D) [F.Full] [F.Faithful]
     (Category.id_comp _).symm (Category.id_comp _).symm
   have hm : F.relativelyRepresentable m :=
     F.relativelyRepresentable.of_isPullback (pullback_map_diagonal_isPullback a b f) hr
-  let e : F.obj (pullback a₀ b₀) ≅ pullback (a ≫ f) (b ≫ f) :=
+  let e : F.obj (Limits.pullback a₀ b₀) ≅ Limits.pullback (a ≫ f) (b ≫ f) :=
     asIso (pullbackComparison F a₀ b₀) ≪≫
       pullback.congrHom (F.map_preimage _) (F.map_preimage _)
   have _ : IsIso (hm.fst e.hom) := (hm.isPullback e.hom).isIso_fst_of_isIso
-  let i : F.obj (hm.pullback e.hom) ≅ pullback a b := asIso (hm.fst e.hom)
+  let i : F.obj (hm.pullback e.hom) ≅ Limits.pullback a b := asIso (hm.fst e.hom)
   refine ⟨hm.pullback e.hom, F.preimage (i.hom ≫ pullback.fst a b),
     F.preimage (i.hom ≫ pullback.snd a b), IsPullback.of_iso_pullback ⟨?_⟩ i ?_ ?_⟩
   · simp only [F.map_preimage, Category.assoc, pullback.condition]
@@ -415,9 +417,9 @@ change, along a diagonal in `C`, of the comparison morphism into the fibre produ
 the two induced morphisms to `Z`. -/
 private lemma diagonal_test_pair_square (F : C ⥤ D) [F.Full] [F.Faithful]
     [PreservesLimitsOfShape WalkingCospan F] {X : D} {Z U V : C} (f : X ⟶ F.obj Z)
-    (hr : F.relativelyRepresentable (pullback.diagonal f)) (γ : F.obj U ⟶ pullback f f)
+    (hr : F.relativelyRepresentable (pullback.diagonal f)) (γ : F.obj U ⟶ Limits.pullback f f)
     (t : F.obj V ⟶ X) (q : V ⟶ U) (hs : IsPullback t (F.map q) (pullback.diagonal f) γ) :
-    ∃ (W : C) (p r : W ⟶ U) (a₀ : U ⟶ Z) (l : W ⟶ pullback a₀ a₀) (e : V ⟶ W),
+    ∃ (W : C) (p r : W ⟶ U) (a₀ : U ⟶ Z) (l : W ⟶ Limits.pullback a₀ a₀) (e : V ⟶ W),
       F.map a₀ = (γ ≫ pullback.fst f f) ≫ f ∧ F.map a₀ = (γ ≫ pullback.snd f f) ≫ f ∧
       l ≫ pullback.fst _ _ = p ∧ l ≫ pullback.snd _ _ = r ∧
       IsPullback (F.map p) (F.map r) (γ ≫ pullback.fst f f) (γ ≫ pullback.snd f f) ∧
@@ -432,7 +434,7 @@ private lemma diagonal_test_pair_square (F : C ⥤ D) [F.Full] [F.Faithful]
   obtain ⟨W, p, r, sq⟩ := exists_pair_square F f hr a b
   obtain ⟨l, hlp, hlr, sp⟩ := pair_diagonal_square F f a b a₀ a₀ ha hb p r sq
   let d := pullback.diagonal a₀
-  let δ : F.obj (pullback a₀ a₀) ⟶ pullback f f :=
+  let δ : F.obj (Limits.pullback a₀ a₀) ⟶ Limits.pullback f f :=
     pullback.lift (F.map (pullback.fst a₀ a₀) ≫ a) (F.map (pullback.snd a₀ a₀) ≫ b) (by
       simp only [Category.assoc, ← ha, ← hb, ← F.map_comp, pullback.condition])
   have hd : F.map d ≫ δ = γ := by
@@ -465,7 +467,7 @@ end Categorical
 /-- The sheafified Yoneda embedding of the big fppf site of `S` into fppf sheaves. Since the
 site is subcanonical this is the Yoneda embedding. -/
 noncomputable abbrev fppfYoneda : BigFppfOver B S hS ⥤ FppfSheaf B S hS :=
-  Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
 
 /-- The underlying presheaf of a sheafified representable is the universe-lifted Yoneda
 presheaf, because the big fppf site of `S` is subcanonical. -/
@@ -474,7 +476,7 @@ private noncomputable def fppfYonedaCompSheafToPresheaf :
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   Functor.isoWhiskerRight
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
     (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf
 
 /-- The underlying presheaf of a sheafified representable is the universe-lifted Yoneda
@@ -484,7 +486,7 @@ noncomputable def fppfYonedaCompSheafToPresheaf' :
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   Functor.isoWhiskerRight
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
     (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf
 
 /-- A property of morphisms of the big fppf site of `S` is satisfied relative to the sheafified
@@ -496,9 +498,9 @@ private theorem relative_fppfYoneda_iff_uliftYoneda
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let L := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
   let _ : (fppfYoneda B S hS).Full :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
   let _ : (fppfYoneda B S hS).Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
   constructor
   · intro h
     exact relative_of_embedding_iso (fppfYonedaCompSheafToPresheaf B S hS) P (L.map f)
@@ -527,12 +529,12 @@ alias fppfYoneda_preservesPullbacks' := fppfYoneda_preservesPullbacks
 /-- A relatively representable morphism of fppf sheaves has a Zariski-local property `P` of
 morphisms of schemes relative to the sheafified Yoneda embedding as soon as every base change
 of it to a sheaf represented by an *affine* object of the site has `P`. -/
-private theorem relative_of_affine_test (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
+private theorem relative_of_affine_test (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (fppfYoneda B S hS).relativelyRepresentable f)
     (h : ∀ (U V : BigFppfOver B S hS) (g : (fppfYoneda B S hS).obj U ⟶ Y)
       (p : (fppfYoneda B S hS).obj V ⟶ X) (q : V ⟶ U),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       IsPullback p ((fppfYoneda B S hS).map q) f g →
       P ((BigFppfOver.toScheme B S hS).map q)) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative
@@ -543,7 +545,7 @@ private theorem relative_of_affine_test (P : MorphismProperty Scheme.{u})
   refine ⟨hf, ?_⟩
   intro U V g p q sq
   change P (T.map q)
-  apply IsZariskiLocalAtTarget.of_openCover (T.obj U).affineCover
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_openCover (T.obj U).affineCover
   intro i
   let Ui : BigFppfOver B S hS :=
     Over.mk (X := B.obj hS)
@@ -554,9 +556,9 @@ private theorem relative_of_affine_test (P : MorphismProperty Scheme.{u})
   let ui : Ui ⟶ U := Over.homMk ⟨(T.obj U).affineCover.f i⟩
   have hs := ((IsPullback.of_hasPullback q ui).map (fppfYoneda B S hS)).paste_horiz sq
   have hq : P (T.map (pullback.snd q ui)) :=
-    h Ui (pullback q ui) ((fppfYoneda B S hS).map ui ≫ g)
+    h Ui (Limits.pullback q ui) ((fppfYoneda B S hS).map ui ≫ g)
       ((fppfYoneda B S hS).map (pullback.fst q ui) ≫ p) (pullback.snd q ui)
-      (by change IsAffine ((T.obj U).affineCover.X i); infer_instance) hs
+      (by change AlgebraicGeometry.IsAffine ((T.obj U).affineCover.X i); infer_instance) hs
   have st : IsPullback (T.map (pullback.fst q ui)) (T.map (pullback.snd q ui))
       (T.map q) ((T.obj U).affineCover.f i) :=
     (IsPullback.of_hasPullback q ui).map T
@@ -578,10 +580,10 @@ immersion of objects of the site. -/
 private theorem isClosedImmersion_iff_relative {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     IsClosedImmersion B S hS f ↔
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS) f := by
   let P := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   rw [relative_fppfYoneda_iff_uliftYoneda]
   constructor
@@ -598,7 +600,7 @@ private theorem isClosedImmersion_iff_relative {X Y : FppfSheaf B S hS} (f : X �
 a property of morphisms of schemes, when every base change of its relative diagonal along a
 morphism out of a sheaf represented by an object of the site is a morphism of the site with
 `P`. -/
-abbrev HasRelativeDiagonal (P : MorphismProperty Scheme.{u}) {X Y : FppfSheaf B S hS}
+abbrev HasRelativeDiagonal (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {X Y : FppfSheaf B S hS}
     (f : X ⟶ Y) : Prop :=
   (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative
     (fppfYoneda B S hS) (pullback.diagonal f)
@@ -608,12 +610,12 @@ immersion property of morphisms of schemes. -/
 theorem isSeparatedMorphism_iff_hasRelativeDiagonal {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     IsSeparatedMorphism B S hS f ↔
       HasRelativeDiagonal B S hS
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) f :=
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f :=
   isClosedImmersion_iff_relative B S hS (pullback.diagonal f)
 
 /-- A base change of a morphism of fppf sheaves whose relative diagonal has `P` again has
 relative diagonal `P`. -/
-private theorem hasRelativeDiagonal_of_isPullback (P : MorphismProperty Scheme.{u})
+private theorem hasRelativeDiagonal_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] {X Y Y' W : FppfSheaf B S hS} {fst : W ⟶ X} {snd : W ⟶ Y'} {f : X ⟶ Y}
     {g : Y' ⟶ Y} (sq : IsPullback fst snd f g) (hf : HasRelativeDiagonal B S hS P f) :
     HasRelativeDiagonal B S hS P snd := by
@@ -629,16 +631,16 @@ exactly when, for every object `Z` of the site and every morphism from the sheaf
 @[stacks 0ARS "clauses (1) and (2): a relative diagonal condition holds for a morphism of \
 formal algebraic spaces if and only if it holds for its base change to every scheme over the \
 target"]
-theorem hasRelativeDiagonal_iff_forall_baseChange (P : MorphismProperty Scheme.{u})
+theorem hasRelativeDiagonal_iff_forall_baseChange (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     HasRelativeDiagonal B S hS P f ↔
       ∀ (U : BigFppfOver B S hS) (g : (fppfYoneda B S hS).obj U ⟶ Y),
         HasRelativeDiagonal B S hS P (pullback.snd f g) := by
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   let _ : (fppfYoneda B S hS).Full :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
   let _ : (fppfYoneda B S hS).Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
   refine ⟨fun hf U g ↦ hasRelativeDiagonal_of_isPullback B S hS P
     (IsPullback.of_hasPullback f g) hf, fun h ↦ ?_⟩
   exact relative_diagonal_of_pullback_diagonal (fppfYoneda B S hS)
@@ -654,7 +656,7 @@ theorem isSeparatedMorphism_iff_forall_baseChange {X Y : FppfSheaf B S hS} (f : 
         IsSeparatedMorphism B S hS (pullback.snd f g) :=
   (isSeparatedMorphism_iff_hasRelativeDiagonal B S hS f).trans
     ((hasRelativeDiagonal_iff_forall_baseChange B S hS
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) f).trans
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f).trans
       (forall_congr' fun _ ↦ forall_congr' fun _ ↦
         (isSeparatedMorphism_iff_hasRelativeDiagonal B S hS _).symm))
 
@@ -667,11 +669,11 @@ the sheaf it represents to `Y`, the base change `Z ×_Y X ⟶ Z` of `f` has rela
 morphism of formal algebraic spaces if and only if its relative diagonal is relatively \
 representable and the condition holds for the base change to every affine scheme over the \
 target"]
-theorem hasRelativeDiagonal_iff_forall_affine_baseChange (P : MorphismProperty Scheme.{u})
-    [IsZariskiLocalAtTarget P] {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
+theorem hasRelativeDiagonal_iff_forall_affine_baseChange (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P] {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     HasRelativeDiagonal B S hS P f ↔
       (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f) ∧
-        ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
           ∀ (g : (fppfYoneda B S hS).obj U ⟶ Y),
             HasRelativeDiagonal B S hS P (pullback.snd f g) := by
   refine ⟨fun hf ↦ ⟨hf.rep, fun U _ g ↦ hasRelativeDiagonal_of_isPullback B S hS P
@@ -691,12 +693,12 @@ change to every affine scheme over the target is separated"]
 theorem isSeparatedMorphism_iff_forall_affine_baseChange {X Y : FppfSheaf B S hS} (f : X ⟶ Y) :
     IsSeparatedMorphism B S hS f ↔
       (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f) ∧
-        ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
           ∀ (g : (fppfYoneda B S hS).obj U ⟶ Y),
             IsSeparatedMorphism B S hS (pullback.snd f g) := by
   refine (isSeparatedMorphism_iff_hasRelativeDiagonal B S hS f).trans
     ((hasRelativeDiagonal_iff_forall_affine_baseChange B S hS
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) f).trans ?_)
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f).trans ?_)
   exact and_congr_right fun _ ↦ forall_congr' fun _ ↦ forall_congr' fun _ ↦
     forall_congr' fun _ ↦ (isSeparatedMorphism_iff_hasRelativeDiagonal B S hS _).symm
 
@@ -705,7 +707,7 @@ theorem isSeparatedMorphism_iff_forall_affine_baseChange {X Y : FppfSheaf B S hS
 /-- The map from the tensor product over `ℤ` of the coordinate rings of two schemes to that of
 a third induced by a pair of morphisms factors through the map induced by a pair of morphisms
 out of an intermediate scheme. -/
-private lemma tensor_lift_comp {U V P W : Scheme.{u}} (l : W ⟶ P) (p : P ⟶ U) (q : P ⟶ V) :
+private lemma tensor_lift_comp {U V P W : AlgebraicGeometry.Scheme.{u}} (l : W ⟶ P) (p : P ⟶ U) (q : P ⟶ V) :
     Algebra.TensorProduct.lift (l ≫ p).appTop.hom.toIntAlgHom
         (l ≫ q).appTop.hom.toIntAlgHom (fun _ _ ↦ Commute.all _ _) =
       l.appTop.hom.toIntAlgHom.comp
@@ -719,12 +721,12 @@ private lemma tensor_lift_comp {U V P W : Scheme.{u}} (l : W ⟶ P) (p : P ⟶ U
 /-- For a fibre product of affine schemes over an affine base the canonical map from the tensor
 product over `ℤ` of the coordinate rings of the two factors to the coordinate ring of the
 fibre product is surjective. -/
-private lemma tensor_lift_surjective_of_isPullback {U V Z P : Scheme.{u}} [IsAffine U]
-    [IsAffine V] [IsAffine Z] {p : P ⟶ U} {q : P ⟶ V} {a : U ⟶ Z} {b : V ⟶ Z}
+private lemma tensor_lift_surjective_of_isPullback {U V Z P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
+    [AlgebraicGeometry.IsAffine V] [AlgebraicGeometry.IsAffine Z] {p : P ⟶ U} {q : P ⟶ V} {a : U ⟶ Z} {b : V ⟶ Z}
     (sq : IsPullback p q a b) :
     Function.Surjective (Algebra.TensorProduct.lift p.appTop.hom.toIntAlgHom
       q.appTop.hom.toIntAlgHom (fun _ _ ↦ Commute.all _ _)) := by
-  have _ : IsAffine P := IsAffine.of_isPullback sq
+  have _ : AlgebraicGeometry.IsAffine P := AlgebraicGeometry.IsAffine.of_isPullback sq
   let base := Γ(Z, ⊤)
   let left := Γ(U, ⊤)
   let right := Γ(V, ⊤)
@@ -739,7 +741,7 @@ private lemma tensor_lift_surjective_of_isPullback {U V Z P : Scheme.{u}} [IsAff
     intro element
     exact congrArg (fun morphism ↦ morphism.appTop.hom element) sq.w)
   let _ : Algebra.IsPushout base left right result :=
-    CommRingCat.isPushout_iff_isPushout.mp (isPushout_appTop_of_isPullback sq)
+    CommRingCat.isPushout_iff_isPushout.mp (AlgebraicGeometry.isPushout_appTop_of_isPullback sq)
   have heq : Algebra.TensorProduct.lift p.appTop.hom.toIntAlgHom q.appTop.hom.toIntAlgHom
       (fun _ _ ↦ Commute.all _ _) =
       ((Algebra.IsPushout.equiv base left right result).toAlgHom.restrictScalars ℤ).comp
@@ -760,12 +762,12 @@ alias tensor_lift_surjective_of_isPullback' := tensor_lift_surjective_of_isPullb
 
 /-- A morphism of affine schemes is a closed immersion as soon as the map from the tensor
 product over `ℤ` of the coordinate rings of two schemes it maps to is surjective. -/
-private lemma isClosedImmersion_of_tensor_lift_surjective {U V P W : Scheme.{u}} [IsAffine P]
-    [IsAffine W] (l : W ⟶ P) (p : P ⟶ U) (q : P ⟶ V)
+private lemma isClosedImmersion_of_tensor_lift_surjective {U V P W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine P]
+    [AlgebraicGeometry.IsAffine W] (l : W ⟶ P) (p : P ⟶ U) (q : P ⟶ V)
     (h : Function.Surjective (Algebra.TensorProduct.lift (l ≫ p).appTop.hom.toIntAlgHom
       (l ≫ q).appTop.hom.toIntAlgHom (fun _ _ ↦ Commute.all _ _))) :
     AlgebraicGeometry.IsClosedImmersion l := by
-  apply IsClosedImmersion.of_surjective_of_isAffine
+  apply AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine
   rw [tensor_lift_comp] at h
   exact Function.Surjective.of_comp h
 
@@ -778,16 +780,16 @@ with surjective comparison from the tensor product of their coordinate rings. -/
 to an affine scheme is separated if and only if its relative diagonal is relatively \
 representable and its source is a separated formal algebraic space"]
 theorem isSeparatedMorphism_iff_isSeparated {X : FppfSheaf B S hS} {Z : BigFppfOver B S hS}
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (f : X ⟶ (fppfYoneda B S hS).obj Z) :
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (f : X ⟶ (fppfYoneda B S hS).obj Z) :
     IsSeparatedMorphism B S hS f ↔
       (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f) ∧
         IsSeparated B S hS X := by
   let T := BigFppfOver.toScheme B S hS
   let F := fppfYoneda B S hS
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).full
   let _ : F.Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda (BigFppfOver.topology B S hS)).faithful
   let _ : PreservesLimitsOfShape WalkingCospan F := fppfYoneda_preservesPullbacks B S hS
   let _ := hZ
   refine (isSeparatedMorphism_iff_hasRelativeDiagonal B S hS f).trans ⟨fun hf ↦ ⟨hf.rep, ?_⟩,
@@ -798,10 +800,10 @@ theorem isSeparatedMorphism_iff_isSeparated {X : FppfSheaf B S hS} {Z : BigFppfO
     have hsq := (IsPullback.of_hasPullback (F.preimage (a ≫ f)) (F.preimage (b ≫ f))).map T
     let _ := hU
     let _ := hV
-    have _ : IsAffine (T.obj (pullback (F.preimage (a ≫ f)) (F.preimage (b ≫ f)))) :=
-      IsAffine.of_isPullback hsq
+    have _ : AlgebraicGeometry.IsAffine (T.obj (Limits.pullback (F.preimage (a ≫ f)) (F.preimage (b ≫ f)))) :=
+      AlgebraicGeometry.IsAffine.of_isPullback hsq
     have _ : AlgebraicGeometry.IsClosedImmersion (T.map l) := hf.property _ _ _ sp
-    obtain ⟨hW, hsurj⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine (T.map l)
+    obtain ⟨hW, hsurj⟩ := AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (T.map l)
     refine ⟨hW, ?_⟩
     have hc : Function.Surjective (Algebra.TensorProduct.lift
         (T.map l ≫ T.map (pullback.fst (F.preimage (a ≫ f))
@@ -812,7 +814,7 @@ theorem isSeparatedMorphism_iff_isSeparated {X : FppfSheaf B S hS} {Z : BigFppfO
       exact hsurj.comp (tensor_lift_surjective_of_isPullback hsq)
     simpa only [← T.map_comp, hlp, hlq] using hc
   · apply relative_of_affine_test B S hS
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (pullback.diagonal f) hr
     intro U V γ t q hU hs
     obtain ⟨W, p, r, a₀, l, e, ha, hb, hlp, hlr, sq, sp⟩ :=
@@ -821,7 +823,7 @@ theorem isSeparatedMorphism_iff_isSeparated {X : FppfSheaf B S hS} {Z : BigFppfO
     let _ := hU
     let _ := hW
     have hsq := (IsPullback.of_hasPullback a₀ a₀).map T
-    have _ : IsAffine (T.obj (pullback a₀ a₀)) := IsAffine.of_isPullback hsq
+    have _ : AlgebraicGeometry.IsAffine (T.obj (Limits.pullback a₀ a₀)) := AlgebraicGeometry.IsAffine.of_isPullback hsq
     have hc : AlgebraicGeometry.IsClosedImmersion (T.map l) :=
       isClosedImmersion_of_tensor_lift_surjective (T.map l) (T.map (pullback.fst a₀ a₀))
         (T.map (pullback.snd a₀ a₀)) (by simpa only [← T.map_comp, hlp, hlr] using hsurj)
@@ -847,7 +849,7 @@ theorem isSeparatedMorphism_iff_forall_affine_baseChange_of_relativelyRepresenta
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : (fppfYoneda B S hS).relativelyRepresentable (diag X)) :
     IsSeparatedMorphism B S hS f ↔
-      ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         ∀ (g : (fppfYoneda B S hS).obj U ⟶ Y),
           IsSeparatedMorphism B S hS (pullback.snd f g) :=
   (isSeparatedMorphism_iff_forall_affine_baseChange B S hS f).trans
@@ -862,7 +864,7 @@ own case needs no such binder and is proved outright in \
 `…isSeparatedMorphism_iff_isSeparated_of_isFormalAlgebraicSpace`"]
 theorem isSeparatedMorphism_iff_isSeparated_of_relativelyRepresentable_diag
     {X : FppfSheaf B S hS} {Z : BigFppfOver B S hS}
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (f : X ⟶ (fppfYoneda B S hS).obj Z)
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (f : X ⟶ (fppfYoneda B S hS).obj Z)
     (hX : (fppfYoneda B S hS).relativelyRepresentable (diag X)) :
     IsSeparatedMorphism B S hS f ↔ IsSeparated B S hS X :=
   (isSeparatedMorphism_iff_isSeparated B S hS hZ f).trans
@@ -877,7 +879,7 @@ to every affine scheme over the target is separated"]
 theorem isSeparatedMorphism_iff_forall_affine_baseChange_of_isFormalAlgebraicSpace
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (hX : IsFormalAlgebraicSpace B S hS X) :
     IsSeparatedMorphism B S hS f ↔
-      ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         ∀ (g : (fppfYoneda B S hS).obj U ⟶ Y),
           IsSeparatedMorphism B S hS (pullback.snd f g) :=
   isSeparatedMorphism_iff_forall_affine_baseChange_of_relativelyRepresentable_diag B S hS f
@@ -891,7 +893,7 @@ conjunct: a morphism from a formal algebraic space to an affine scheme is separa
 only if its source is a separated formal algebraic space"]
 theorem isSeparatedMorphism_iff_isSeparated_of_isFormalAlgebraicSpace
     {X : FppfSheaf B S hS} {Z : BigFppfOver B S hS}
-    (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (f : X ⟶ (fppfYoneda B S hS).obj Z)
+    (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)) (f : X ⟶ (fppfYoneda B S hS).obj Z)
     (hX : IsFormalAlgebraicSpace B S hS X) :
     IsSeparatedMorphism B S hS f ↔ IsSeparated B S hS X :=
   isSeparatedMorphism_iff_isSeparated_of_relativelyRepresentable_diag B S hS hZ f
@@ -905,10 +907,10 @@ schemes, exactly when its base change to every affine scheme over the target has
 with no extra conjunct: the condition holds for a morphism of formal algebraic spaces if and \
 only if it holds for the base change to every affine scheme over the target"]
 theorem hasRelativeDiagonal_iff_forall_affine_baseChange_of_isFormalAlgebraicSpace
-    (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P] {X Y : FppfSheaf B S hS}
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsZariskiLocalAtTarget P] {X Y : FppfSheaf B S hS}
     (f : X ⟶ Y) (hX : IsFormalAlgebraicSpace B S hS X) :
     HasRelativeDiagonal B S hS P f ↔
-      ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         ∀ (g : (fppfYoneda B S hS).obj U ⟶ Y),
           HasRelativeDiagonal B S hS P (pullback.snd f g) :=
   (hasRelativeDiagonal_iff_forall_affine_baseChange B S hS P f).trans
@@ -955,8 +957,8 @@ target for the fppf topology descends, relative to the universe-lifted Yoneda em
 family `(b i)` of morphisms of presheaves which is jointly locally surjective, in the sense that
 every scheme-valued section of the common target lifts, over every arrow of some covering sieve,
 through a single member of the family. -/
-private theorem relative_of_locallySurjectiveFamily_pullback (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+private theorem relative_of_locallySurjectiveFamily_pullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} {I : Type (u + 1)}
     {H : I → (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (a : F ⟶ G) (b : ∀ i, H i ⟶ G)
     (ha : (uliftYoneda.{u + 1}).relativelyRepresentable a)
@@ -983,13 +985,13 @@ private theorem relative_of_locallySurjectiveFamily_pullback (P : MorphismProper
   refine ⟨ha.pullback g, ha.fst g, ha.snd g, ha.isPullback g, ?_⟩
   let v := ha.snd g
   have hfppf : (E.map B.inclusion).presieve₀ ∈
-      Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
-    have hF : E.presieve₀ ∈ Scheme.fppfPrecoverage.comap B.inclusion U.left :=
+      AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
+    have hF : E.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion U.left :=
       B.isFppfCovering_of_isCovering hE
     rw [Precoverage.mem_comap_iff] at hF
     simpa [PreZeroHypercover.presieve₀_map] using hF
   change P (T.map v)
-  apply (inferInstance : P.IsLocalAtTarget Scheme.fppfPrecoverage).of_forall_pullbackSnd hfppf
+  apply (inferInstance : P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage).of_forall_pullbackSnd hfppf
   intro Z k _ hk
   obtain ⟨i⟩ := hk
   let Ui : BigFppfOver B S hS := Over.mk (E.f i ≫ U.hom)
@@ -1003,7 +1005,7 @@ private theorem relative_of_locallySurjectiveFamily_pullback (P : MorphismProper
       hηsec.trans (uliftYonedaEquiv_naturality g ui.op)
   let wv := pullback.fst v ui
   let wu := pullback.snd v ui
-  let k' : (uliftYoneda.{u + 1}).obj (pullback v ui) ⟶ pullback a (b j) :=
+  let k' : (uliftYoneda.{u + 1}).obj (Limits.pullback v ui) ⟶ Limits.pullback a (b j) :=
     pullback.lift (uliftYoneda.map wv ≫ ha.fst g) (uliftYoneda.map wu ≫ ηmap) (by
       rw [Category.assoc, (ha.isPullback g).w, Category.assoc, hη, ← Category.assoc,
         ← Functor.map_comp, ← Category.assoc, ← Functor.map_comp]
@@ -1038,7 +1040,7 @@ private theorem relative_of_locallySurjectiveFamily_pullback (P : MorphismProper
 has it relative to the universe-lifted Yoneda embedding. -/
 private theorem relative_pullback_snd_diagonal_hom
     (Q : MorphismProperty (BigFppfOver B S hS)) {X Y W : FppfSheaf B S hS} (f : X ⟶ Y)
-    (b : W ⟶ pullback f f)
+    (b : W ⟶ Limits.pullback f f)
     (h : Q.relative (fppfYoneda B S hS) (pullback.snd (pullback.diagonal f) b)) :
     Q.relative (uliftYoneda.{u + 1}) (pullback.snd (pullback.diagonal f).hom b.hom) := by
   let L := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
@@ -1061,9 +1063,9 @@ relative diagonal is relatively representable, then `f` has relative diagonal `P
 single locally surjective morphism onto the relative self-product, which is the atlas clause \
 with the covering of Definition 0AIM replaced by one locally surjective morphism, and is not \
 the atlas form itself"]
-theorem hasRelativeDiagonal_of_locallySurjective (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
-    {X Y W : FppfSheaf B S hS} (f : X ⟶ Y) (b : W ⟶ pullback f f)
+theorem hasRelativeDiagonal_of_locallySurjective (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
+    {X Y W : FppfSheaf B S hS} (f : X ⟶ Y) (b : W ⟶ Limits.pullback f f)
     (hb : Sheaf.IsLocallySurjective b)
     (hrep : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f))
     (hbase : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative
@@ -1086,17 +1088,17 @@ a single locally surjective morphism onto the relative self-product, which is th
 with the covering of Definition 0AIM replaced by one locally surjective morphism, and is not \
 the atlas form itself"]
 theorem isSeparatedMorphism_of_locallySurjective {X Y W : FppfSheaf B S hS} (f : X ⟶ Y)
-    (b : W ⟶ pullback f f) (hb : Sheaf.IsLocallySurjective b)
+    (b : W ⟶ Limits.pullback f f) (hb : Sheaf.IsLocallySurjective b)
     (hrep : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f))
     (hbase : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.snd (pullback.diagonal f) b)) :
     IsSeparatedMorphism B S hS f := by
   have _ : MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
-      Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact (isSeparatedMorphism_iff_hasRelativeDiagonal B S hS f).mpr
     (hasRelativeDiagonal_of_locallySurjective B S hS _ f b hb hrep hbase)
 
@@ -1108,13 +1110,13 @@ is relatively representable, then `f` has relative diagonal `P`. -/
 @[stacks 0ARS "the descent step of clause (5) for a covering family: a relative diagonal \
 condition descends along a family of morphisms onto the relative self-product whose induced \
 morphism out of the coproduct is a surjection of sheaves"]
-theorem hasRelativeDiagonal_of_locallySurjectiveFamily (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+theorem hasRelativeDiagonal_of_locallySurjectiveFamily (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y) (I : Type (u + 1)) (W : I → FppfSheaf B S hS)
-    (b : ∀ i, W i ⟶ pullback f f)
+    (b : ∀ i, W i ⟶ Limits.pullback f f)
     (hb : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc b))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc b))
     (hrep : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f))
     (hbase : ∀ i, (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).relative
       (fppfYoneda B S hS) (pullback.snd (pullback.diagonal f) (b i))) :
@@ -1128,7 +1130,7 @@ theorem hasRelativeDiagonal_of_locallySurjectiveFamily (P : MorphismProperty Sch
   refine relative_of_locallySurjectiveFamily_pullback B S hS P (pullback.diagonal f).hom
     (fun i ↦ (b i).hom) hrep' (fun U ξ ↦ ?_)
     fun i ↦ relative_pullback_snd_diagonal_hom B S hS Q f (b i) (hbase i)
-  exact (Sheaf.isLocallySurjective_sigmaDesc_iff b).1 hb ξ
+  exact (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff b).1 hb ξ
 
 /-! ### Testing a separation axiom on a covering of the target -/
 
@@ -1138,7 +1140,7 @@ such that the base change `Y_j ×_Y X ⟶ Y_j` of `f` has relative diagonal `P` 
 @[stacks 0ARS "clause (5) in the covering form of Definition 0AIM, necessity: a relative \
 diagonal condition for a morphism of formal algebraic spaces holds for the base change to \
 every member of some covering of the target as in Definition 0AIM"]
-theorem exists_atlas_hasRelativeDiagonal_pullback_snd (P : MorphismProperty Scheme.{u})
+theorem exists_atlas_hasRelativeDiagonal_pullback_snd (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.RespectsIso] {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hY : IsFormalAlgebraicSpace B S hS Y) (hf : HasRelativeDiagonal B S hS P f) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
@@ -1147,7 +1149,7 @@ theorem exists_atlas_hasRelativeDiagonal_pullback_snd (P : MorphismProperty Sche
       (∀ j, ∃ hgj : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g j).hom,
         Space.HasPropertyULift.{u + 1} B S hS
           (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g j).hom hgj) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc g) ∧
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g) ∧
       ∀ j, HasRelativeDiagonal B S hS P (pullback.snd f (g j)) := by
   obtain ⟨-, I, Yj, g, haffine, hetale, hsurj⟩ := hY
   exact ⟨I, Yj, g, haffine, hetale, hsurj, fun j ↦ hasRelativeDiagonal_of_isPullback B S hS P
@@ -1166,7 +1168,7 @@ theorem exists_atlas_isSeparatedMorphism_pullback_snd {X Y : FppfSheaf B S hS} (
       (∀ j, ∃ hgj : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS (g j).hom,
         Space.HasPropertyULift.{u + 1} B S hS
           (fun _ _ k ↦ Space.IsEtaleULift.{u + 1} B S hS k.hom) (g j).hom hgj) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc g) ∧
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g) ∧
       ∀ j, IsSeparatedMorphism B S hS (pullback.snd f (g j)) := by
   obtain ⟨-, I, Yj, g, haffine, hetale, hsurj⟩ := hY
   exact ⟨I, Yj, g, haffine, hetale, hsurj, fun j ↦ isSeparatedMorphism_of_isPullback B S hS
@@ -1176,8 +1178,8 @@ theorem exists_atlas_isSeparatedMorphism_pullback_snd {X Y : FppfSheaf B S hS} (
 self-product `X ×_Y X` into the relative self-product of the base change `Y_j ×_Y X ⟶ Y_j`. -/
 private noncomputable def atlasSelfProductComparison {X Y Y' : FppfSheaf B S hS} (f : X ⟶ Y)
     (g : Y' ⟶ Y) :
-    pullback g (pullback.fst f f ≫ f) ⟶
-      pullback (pullback.snd f g) (pullback.snd f g) :=
+    Limits.pullback g (pullback.fst f f ≫ f) ⟶
+      Limits.pullback (pullback.snd f g) (pullback.snd f g) :=
   pullback.lift
     (pullback.lift (pullback.snd g (pullback.fst f f ≫ f) ≫ pullback.fst f f)
       (pullback.fst g (pullback.fst f f ≫ f))
@@ -1225,21 +1227,21 @@ relatively representable, then `f` has relative diagonal `P`. -/
 diagonal condition: the condition holds for a morphism of formal algebraic spaces with \
 relatively representable relative diagonal as soon as it holds for the base change to every \
 member of a covering of the target as in Definition 0AIM"]
-theorem hasRelativeDiagonal_of_atlas (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+theorem hasRelativeDiagonal_of_atlas (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y)
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc g))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g))
     (hrep : (fppfYoneda B S hS).relativelyRepresentable (pullback.diagonal f))
     (hP : ∀ j, HasRelativeDiagonal B S hS P (pullback.snd f (g j))) :
     HasRelativeDiagonal B S hS P f := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine hasRelativeDiagonal_of_locallySurjectiveFamily B S hS P f I
-    (fun j ↦ pullback (g j) (pullback.fst f f ≫ f))
+    (fun j ↦ Limits.pullback (g j) (pullback.fst f f ≫ f))
     (fun j ↦ pullback.snd (g j) (pullback.fst f f ≫ f))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f f ≫ f) g hsurj)
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f f ≫ f) g hsurj)
     hrep (fun j ↦ ?_)
   exact (MorphismProperty.relative_isStableUnderBaseChange
       (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS))).of_isPullback
@@ -1253,13 +1255,13 @@ covering of the target as in Definition 0AIM does. -/
 diagonal condition, in the source's form with no extra conjunct: the condition holds for a \
 morphism of formal algebraic spaces as soon as it holds for the base change to every member of \
 a covering of the target as in Definition 0AIM"]
-theorem hasRelativeDiagonal_of_atlas_of_isFormalAlgebraicSpace (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget Scheme.fppfPrecoverage]
+theorem hasRelativeDiagonal_of_atlas_of_isFormalAlgebraicSpace (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y)
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc g))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g))
     (hX : IsFormalAlgebraicSpace B S hS X)
     (hP : ∀ j, HasRelativeDiagonal B S hS P (pullback.snd f (g j))) :
     HasRelativeDiagonal B S hS P f :=
@@ -1278,14 +1280,14 @@ theorem isSeparatedMorphism_of_atlas {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (I : Type (u + 1)) (Yj : I → FppfSheaf B S hS) (g : ∀ j, Yj j ⟶ Y)
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc g))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc g))
     (hsep : ∀ j, IsSeparatedMorphism B S hS (pullback.snd f (g j))) :
     IsSeparatedMorphism B S hS f := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine isClosedImmersion_of_locallySurjectiveFamily B S hS I
-    (fun j ↦ pullback (g j) (pullback.fst f f ≫ f))
+    (fun j ↦ Limits.pullback (g j) (pullback.fst f f ≫ f))
     (fun j ↦ pullback.snd (g j) (pullback.fst f f ≫ f))
-    (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f f ≫ f) g hsurj)
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd (pullback.fst f f ≫ f) g hsurj)
     (fun j ↦ ?_)
   exact isClosedImmersion_of_isPullback B S hS
     (IsPullback.of_right' (isPullback_diagonal_atlasSelfProductComparison B S hS f (g j))
@@ -1310,7 +1312,7 @@ of morphisms of schemes relative to the universe-lifted Yoneda embedding. -/
 private theorem relative_isClosedImmersion_of_isIso
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (e : F ⟶ G) [IsIso e] :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) e := by
   refine ⟨Functor.relativelyRepresentable.of_isIso _ _, ?_⟩
   intro A C g fst snd hpb
@@ -1344,7 +1346,7 @@ site of `S` is separated in the sense of Stacks 0ARN. -/
 @[stacks 0ARQ "part (1): separated, separatedness read in the sense of Stacks 0ARN"]
 theorem isSeparatedMorphism_mapDesc (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T) :
     IsSeparatedMorphism B S hS (pullback.mapDesc f g h) := by
-  have _ : Mono (pullback.mapDesc f g h) := pullback.mono_mapDesc f g h
+  have _ : Mono (pullback.mapDesc f g h) := CategoryTheory.Limits.pullback.mono_mapDesc f g h
   have _ : IsIso (pullback.diagonal (pullback.mapDesc f g h)) := inferInstance
   exact isClosedImmersion_of_isIso B S hS _
 
@@ -1389,8 +1391,8 @@ algebraic space"]
 theorem relative_locallyQuasiFinite_mapDesc_of_isAffineFormal (f : X ⟶ Z) (g : Y ⟶ Z)
     (h : Z ⟶ T) (hZ : IsAffineFormalAlgebraicSpace B S hS Z) :
     (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.mapDesc f g h) :=
   relative_mapDesc B S hS _ f g h
@@ -1403,7 +1405,7 @@ algebraic space"]
 theorem relative_locallyOfFiniteType_mapDesc_of_isAffineFormal (f : X ⟶ Z) (g : Y ⟶ Z)
     (h : Z ⟶ T) (hZ : IsAffineFormalAlgebraicSpace B S hS Z) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.mapDesc f g h) :=
   relative_mapDesc B S hS _ f g h
@@ -1416,7 +1418,7 @@ unconditionally for Z an affine formal algebraic space"]
 theorem relative_isSeparated_mapDesc_of_isAffineFormal (f : X ⟶ Z) (g : Y ⟶ Z) (h : Z ⟶ T)
     (hZ : IsAffineFormalAlgebraicSpace B S hS Z) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.mapDesc f g h) :=
   relative_mapDesc B S hS _ f g h (relative_isSeparated_diag_of_isAffineFormal B S hS hZ)
@@ -1436,8 +1438,8 @@ theorem relativelyRepresentable_mapDesc_of_isFormalAlgebraicSpace (f : X ⟶ Z) 
 theorem relative_locallyQuasiFinite_mapDesc_of_isFormalAlgebraicSpace (f : X ⟶ Z) (g : Y ⟶ Z)
     (h : Z ⟶ T) (hZ : IsFormalAlgebraicSpace B S hS Z) :
     (MorphismProperty.inverseImage
-      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.mapDesc f g h) :=
   relative_mapDesc B S hS _ f g h
@@ -1449,7 +1451,7 @@ theorem relative_locallyQuasiFinite_mapDesc_of_isFormalAlgebraicSpace (f : X ⟶
 theorem relative_locallyOfFiniteType_mapDesc_of_isFormalAlgebraicSpace (f : X ⟶ Z) (g : Y ⟶ Z)
     (h : Z ⟶ T) (hZ : IsFormalAlgebraicSpace B S hS Z) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.mapDesc f g h) :=
   relative_mapDesc B S hS _ f g h
@@ -1462,7 +1464,7 @@ an arbitrary formal algebraic space"]
 theorem relative_isSeparated_mapDesc_of_isFormalAlgebraicSpace (f : X ⟶ Z) (g : Y ⟶ Z)
     (h : Z ⟶ T) (hZ : IsFormalAlgebraicSpace B S hS Z) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (fppfYoneda B S hS)
       (pullback.mapDesc f g h) :=
   relative_mapDesc B S hS _ f g h
@@ -1502,3 +1504,4 @@ end AlgebraicGeometry.FormalSpace
 add_to_stacks 0ARQ "part (1): monomorphism" CategoryTheory.Limits.pullback.mono_mapDesc
 
 end
+end Stacks

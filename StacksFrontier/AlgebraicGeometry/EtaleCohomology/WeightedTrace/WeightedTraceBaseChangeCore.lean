@@ -35,14 +35,16 @@ of the sheaf `p^{-1}f^{-1}F` rather than `f'^{-1}g^{-1}F`.
 * [Stacks Project, Tag 0F5F](https://stacks.math.columbia.edu/tag/0F5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.DirectSum
 
 universe u vA
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section PullbackNaturality
 
@@ -80,8 +82,8 @@ section Core
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyOfFiniteType (B.inclusion.map f')] [LocallyQuasiFinite (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f')]
 
 /-- The base change of a weighted trace map on a summand of a geometric stalk. Let `τ` be a
 morphism `f_! f^{-1}F ⟶ F` with the behaviour on geometric stalks which characterises the trace
@@ -148,3 +150,4 @@ end Core
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

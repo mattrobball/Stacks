@@ -50,7 +50,7 @@ derived cohomology over `U`, and also cohomology on the localized site `C/U` (Ta
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 open Stacks.Homology (mapHomotopyCategoryIso homotopyHomologyIso)
 
 namespace Stacks.Cohomology.SiteCohomologyPresheaf

@@ -54,16 +54,18 @@ smallness hypothesis: no limit is taken.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.LimitNoetherianSituation
+open scoped _root_.AlgebraicGeometry
 
 namespace GoodDiagram.ModelOver
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {D : LimitNoetherianSituation.{v, u} I} {X Y : Scheme.{u}} {g : Y ⟶ D.limitScheme}
+  {D : LimitNoetherianSituation.{v, u} I} {X Y : AlgebraicGeometry.Scheme.{u}} {g : Y ⟶ D.limitScheme}
   {G : GoodDiagram D g} {u : X ⟶ Y} {f : X ⟶ D.limitScheme} (M : G.ModelOver u f)
 
 /-- The morphism `S_j ×_{S_i} W_X ⟶ S_j ×_{S_i} W_Y` of base-changed models at a stage. -/
@@ -155,3 +157,4 @@ lemma morphismAt_app_imageι (hu : u ≫ g = f) (i₀ : I) (h : G.index ≤ i₀
 end GoodDiagram.ModelOver
 
 end AlgebraicGeometry.LimitNoetherianSituation
+end Stacks

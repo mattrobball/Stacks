@@ -38,7 +38,8 @@ caller's goal carries, and `rw` then misses the pattern.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 noncomputable section
 
@@ -94,3 +95,4 @@ theorem applyHomSectionOver_curryFun_tensorComplexSection_over
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

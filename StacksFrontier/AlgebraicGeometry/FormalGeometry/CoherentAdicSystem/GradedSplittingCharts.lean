@@ -70,7 +70,7 @@ of charts at the same time:
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open Stacks.Algebraization Stacks.Cohomology.FormalFunctions Stacks.ReesAlgebra
 open scoped AlgebraicGeometry
-open AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.Submodule (asModules ιModules)
 
 universe u
 
@@ -153,7 +153,7 @@ identification `Γ(W, 𝒪_W) ≅ Γ(X, W)` of `AlgebraicGeometry.Scheme.Opens.t
 the two actions of `A` correspond by `Stacks.Coherent.topIso_hom_baseSectionHom`. So
 `Stacks.Coherent.killsRelationsHom_of_semilinearEquiv` transports the statement. -/
 public theorem killsRelationsHom_sectionsLimit_of_restrictSystem (A : Type u) [CommRing A]
-    (J : Ideal A) [IsNoetherian X] (fX : X ⟶ Spec (.of A)) (I : X.IdealSheafData)
+    (J : Ideal A) [AlgebraicGeometry.IsNoetherian X] (fX : X ⟶ Spec (.of A)) (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) {r d : ℕ}
     (ψ : Fin r → (J ^ d : Ideal A) →ₗ[A] A)
     (h : KillsRelationsHom (baseSectionHom A (U.val.ι ≫ fX) ⊤)
@@ -173,7 +173,7 @@ public theorem exists_killsRelationsHom_sectionsLimit (A : Type u) [CommRing A] 
     {r : ℕ} (gen : Fin r → A) (hgen : J = Ideal.span (Set.range gen)) (c : ℕ) (hc : 1 ≤ c)
     (φ : Fin r → (J ^ c : Ideal A) →ₗ[A] A)
     (hφ : ∀ x : (J ^ c : Ideal A), (∑ j, gen j * φ j x) = (x : A))
-    [IsNoetherian X] (fX : X ⟶ Spec (.of A)) (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (fX : X ⟶ Spec (.of A)) (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (U : X.affineOpens) :
     ∃ d : ℕ, ∃ hcd : c ≤ d, ∃ ψ : Fin r → (J ^ d : Ideal A) →ₗ[A] A,
       RestrictsSplitting J hcd φ ψ ∧
@@ -198,7 +198,7 @@ public theorem exists_killsRelationsHom_sectionsLimit_finset (A : Type u) [CommR
     (J : Ideal A) {r : ℕ} (gen : Fin r → A) (hgen : J = Ideal.span (Set.range gen)) (c : ℕ)
     (hc : 1 ≤ c) (φ : Fin r → (J ^ c : Ideal A) →ₗ[A] A)
     (hφ : ∀ x : (J ^ c : Ideal A), (∑ j, gen j * φ j x) = (x : A))
-    [IsNoetherian X] (fX : X ⟶ Spec (.of A)) (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsNoetherian X] (fX : X ⟶ Spec (.of A)) (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (s : Finset X.affineOpens) :
     ∃ d : ℕ, ∃ hcd : c ≤ d, ∃ ψ : Fin r → (J ^ d : Ideal A) →ₗ[A] A,
       RestrictsSplitting J hcd φ ψ ∧
@@ -228,7 +228,7 @@ public theorem exists_gradedSplitting (A : Type u) [CommRing A] (J : Ideal A) {r
     (gen : Fin r → A) (hgen : J = Ideal.span (Set.range gen)) (c : ℕ) (hc : 1 ≤ c)
     (φ : Fin r → (J ^ c : Ideal A) →ₗ[A] A)
     (hφ : ∀ x : (J ^ c : Ideal A), (∑ j, gen j * φ j x) = (x : A))
-    [IsNoetherian X] (fX : X ⟶ Spec (.of A))
+    [AlgebraicGeometry.IsNoetherian X] (fX : X ⟶ Spec (.of A))
     (F : CoherentAdicSystems (baseIdealSheaf A J fX)) :
     ∃ d : ℕ, ∃ hcd : c ≤ d, ∃ ψ : Fin r → (J ^ d : Ideal A) →ₗ[A] A,
       RestrictsSplitting J hcd φ ψ ∧

@@ -314,7 +314,7 @@ private lemma exists_homogeneous_prime_inter
     PrimeSpectrum.zeroLocus (q'.toIdeal : Set (MvPolynomial (Fin (n + 1)) k))) :=
     ⟨⟨(HomogeneousIdeal.irrelevant (𝒜 (n + 1) k)).toIdeal, hmprime⟩, hmV⟩
   have h2q := AlgebraicGeometry.add_le_add_topologicalKrullDim_irreducibleComponent_inter
-    k (n + 1) d d' _ _ hVc hV'c hVi.2.equidimensional hV'i.2.equidimensional hd hd'
+    k (n + 1) d d' _ _ hVc hV'c (IsPreirreducible.equidimensional hVi.2) (IsPreirreducible.equidimensional hV'i.2) hd hd'
     (irreducibleComponent x₀) (irreducibleComponent_mem_irreducibleComponents x₀)
   have h2 : ((d + d' : ℕ) : WithBot ℕ∞) ≤ ((n + 1 : ℕ) : WithBot ℕ∞) +
       topologicalKrullDim ↥(irreducibleComponent x₀) := by
@@ -373,12 +373,12 @@ private lemma exists_subset_inter_projectiveSpaceOverRing
   obtain ⟨Q, hQsub, ⟨z, hz⟩, hQd⟩ := exists_homogeneous_prime_inter
     k n r s (e.symm ⁻¹' X) (e.symm ⁻¹' Y) (hXc.preimage e.symm.continuous)
     (hYc.preimage e.symm.continuous)
-    ((topologicalKrullDim_preimage_of_homeomorph e.symm X).trans hXd)
-    ((topologicalKrullDim_preimage_of_homeomorph e.symm Y).trans hYd) hrs
+    ((AlgebraicGeometry.topologicalKrullDim_preimage_of_homeomorph e.symm X).trans hXd)
+    ((AlgebraicGeometry.topologicalKrullDim_preimage_of_homeomorph e.symm Y).trans hYd) hrs
   exact ⟨e.symm '' _, fun _ ⟨_, hy, h⟩ => h ▸ hQsub hy, ⟨e.symm z, z, hz, rfl⟩,
     hQd.trans (by
       rw [e.image_symm]
-      exact (topologicalKrullDim_preimage_of_homeomorph e _).ge)⟩
+      exact (AlgebraicGeometry.topologicalKrullDim_preimage_of_homeomorph e _).ge)⟩
 
 end Main
 
@@ -391,8 +391,8 @@ variable (k : Type u) [Field k] (n r s : ℕ)
 /-- Let `k` be a field and let `X` and `Y` be nonempty closed subsets of `ℙⁿ_k` of dimensions `r`
 and `s`. If `n ≤ r + s` then `X` and `Y` meet. -/
 @[stacks 0B2R "nonemptiness"]
-theorem inter_nonempty_projectiveSpaceOverRing
-    (X Y : Set (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of k)))
+theorem _root_.Stacks.AlgebraicGeometry.inter_nonempty_projectiveSpaceOverRing
+    (X Y : Set (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of k)))
     (hXc : IsClosed X) (hYc : IsClosed Y) (hXne : X.Nonempty) (hYne : Y.Nonempty)
     (hXd : topologicalKrullDim ↥X = (r : WithBot ℕ∞))
     (hYd : topologicalKrullDim ↥Y = (s : WithBot ℕ∞))
@@ -407,8 +407,8 @@ theorem inter_nonempty_projectiveSpaceOverRing
 /-- Let `k` be a field and let `X` and `Y` be nonempty closed subsets of `ℙⁿ_k` of dimensions `r`
 and `s`. If `n ≤ r + s` then `X ∩ Y` has dimension at least `r + s - n`. -/
 @[stacks 0B2R "dimension bound"]
-theorem le_topologicalKrullDim_inter_projectiveSpaceOverRing
-    (X Y : Set (AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of k)))
+theorem _root_.Stacks.AlgebraicGeometry.le_topologicalKrullDim_inter_projectiveSpaceOverRing
+    (X Y : Set (Stacks.AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of k)))
     (hXc : IsClosed X) (hYc : IsClosed Y) (hXne : X.Nonempty) (hYne : Y.Nonempty)
     (hXd : topologicalKrullDim ↥X = (r : WithBot ℕ∞))
     (hYd : topologicalKrullDim ↥Y = (s : WithBot ℕ∞))
@@ -418,7 +418,7 @@ theorem le_topologicalKrullDim_inter_projectiveSpaceOverRing
   obtain ⟨V, hV, -, hVd⟩ :=
     Stacks.ProjectiveIntersection.exists_subset_inter_projectiveSpaceOverRing
       k n r s X Y hXc hYc hXd hYd hrs
-  exact hVd.trans (topologicalKrullDim_le_of_subset hV)
+  exact hVd.trans (Stacks.topologicalKrullDim_le_of_subset hV)
 
 end AlgebraicGeometry
 

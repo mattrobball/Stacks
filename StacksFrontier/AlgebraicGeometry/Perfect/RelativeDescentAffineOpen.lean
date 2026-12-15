@@ -60,9 +60,10 @@ that unification sees that the restricted situation has the same inverse system.
 * [Stacks Project, Tag 01YX](https://stacks.math.columbia.edu/tag/01YX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe v u
 
@@ -166,3 +167,4 @@ theorem isAffineHom_restrict_projection (i : D.LaterIndex) :
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

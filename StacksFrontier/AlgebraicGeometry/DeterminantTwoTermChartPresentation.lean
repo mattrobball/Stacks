@@ -55,17 +55,19 @@ ones `TwoTermComplex.determinantLine` needs, and they are written in the stateme
 * [Stacks Project, Lemma 15.124.4 (Tag 0FJM)](https://stacks.math.columbia.edu/tag/0FJM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
+open _root_.CategoryTheory TwoTermDeterminant
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The determinant of `L` on the spectrum of an affine open is the determinant line of a
 presentation of the chart complex.** For an affine open `V` of `X` and a two-term
@@ -82,7 +84,7 @@ def chartDetSpecPresentationIso (L : PerfectTwoTermAmplitude X) (V : X.affineOpe
     letI := P.finite 0
     letI := P.projective 0
     chartDetSpec L V ≅
-      tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
         (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)) :=
   specDetPresentationIso Γ(X, (V.val : X.Opens)) (chartObj L V) P
 
@@ -98,14 +100,14 @@ def chartDetPresentationIso (L : PerfectTwoTermAmplitude X) (V : X.affineOpens)
     letI := P.finite 0
     letI := P.projective 0
     chartDet L V ≅
-      (Scheme.Modules.pullback V.property.isoSpec.hom).obj
-        (tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
+      (AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).obj
+        (AlgebraicGeometry.tilde (ModuleCat.of Γ(X, (V.val : X.Opens))
           (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom))) :=
   letI := P.finite (-1)
   letI := P.projective (-1)
   letI := P.finite 0
   letI := P.projective 0
-  (Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPresentationIso L V P)
+  (AlgebraicGeometry.Scheme.Modules.pullback V.property.isoSpec.hom).mapIso (chartDetSpecPresentationIso L V P)
 
 /-- **The canonical element of the determinant of `L` on a chart is the canonical element of a
 presentation.** For a rank-zero `L` and a rank-zero two-term finite-projective presentation `P` of
@@ -123,8 +125,8 @@ theorem chartDetSpecPresentationIso_chartDelta {L : PerfectTwoTermAmplitude X}
     letI := P.projective (-1)
     letI := P.finite 0
     letI := P.projective 0
-    Scheme.Modules.Hom.app (chartDetSpecPresentationIso L V P).hom ⊤ (chartDelta hL V) =
-      (tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
+    AlgebraicGeometry.Scheme.Modules.Hom.app (chartDetSpecPresentationIso L V P).hom ⊤ (chartDelta hL V) =
+      (AlgebraicGeometry.tilde.toOpen (ModuleCat.of Γ(X, (V.val : X.Opens))
         (TwoTermComplex.determinantLine (P.complex.d (-1) 0).hom)) ⊤).hom
           (TwoTermComplex.delta (P.complex.d (-1) 0).hom hP) :=
   specDetPresentationIso_specDelta Γ(X, (V.val : X.Opens)) (chartObj L V) P hP
@@ -133,3 +135,4 @@ theorem chartDetSpecPresentationIso_chartDelta {L : PerfectTwoTermAmplitude X}
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

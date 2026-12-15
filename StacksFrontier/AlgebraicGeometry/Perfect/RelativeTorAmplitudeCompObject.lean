@@ -55,9 +55,10 @@ amplitude, not a clause of any tag.
 * [Stacks Project, Section 15.66 (066K)](https://stacks.math.columbia.edu/tag/066K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -125,3 +126,4 @@ public theorem hasTorAmplitudeCanonical_restrictScalars_comp_obj_iff
 end StacksDraft.TorAmplitude
 
 end
+end Stacks

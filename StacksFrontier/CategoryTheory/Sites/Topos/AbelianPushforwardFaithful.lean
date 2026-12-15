@@ -75,6 +75,7 @@ then `f_* : Ab(C) → Ab(D)` is faithful.
 In an abelian category, "surjective morphism" means "epimorphism".
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂
@@ -183,3 +184,4 @@ theorem main_statement_faithful (f : MorphismOfTopoiAb JC JD)
   rw [← f.adj.counit_naturality g, ← f.adj.counit_naturality g', hgg']
 
 end
+end Stacks

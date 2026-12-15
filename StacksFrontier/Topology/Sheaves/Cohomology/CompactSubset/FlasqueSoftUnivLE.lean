@@ -100,8 +100,8 @@ stale: it is about a different map, built from `spaceDirectImage` rather than
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -117,7 +117,7 @@ noncomputable section
 /-- **Softness is invariant under isomorphism of sheaves.** The extension of a section is
 transported through the isomorphism, and the two naturality squares of its two directions say
 that the transported extension still agrees with the original section. -/
-theorem IsSoft.of_iso {Y : TopCat.{s}} {G G' : Sheaf AddCommGrpCat.{t} Y} (e : G ≅ G')
+theorem IsSoft.of_iso {Y : TopCat.{s}} {G G' : _root_.TopCat.Sheaf AddCommGrpCat.{t} Y} (e : G ≅ G')
     (h : IsSoft G) : IsSoft G' := by
   intro K hK U hKU s
   have e' : G.obj ≅ G'.obj :=
@@ -283,13 +283,13 @@ section Acyclic
 
 variable [haveI := hasSheafify_opens.{t} (TopCat.of Z);
     HasDerivedCategory.{w}
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{t})]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{t})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{t}]
   [haveI := hasSheafify_opens.{t} (TopCat.of Z);
     ((sectionsFunctorUnivLE.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{t}))]
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{t}))]
 
 /-- **The restriction of a flasque abelian sheaf to a quasi-compact subset with separated points
 is right acyclic for global sections, at a coefficient universe independent of the space**, that
@@ -301,8 +301,8 @@ theorem rightAcyclic_sections_pullback_of_isFlasque_univLE [TopCat.Sheaf.IsFlasq
     (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
       ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B) :
     haveI := hasSheafify_opens.{t} (TopCat.of Z)
-    (sectionsFunctorUnivLE.{t} (TopCat.of Z)).rightAcyclic
-      ((restrictionFunctorUnivLE.{t} X Z).obj F) :=
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctorUnivLE.{t} (TopCat.of Z))
+      ((restrictionFunctorUnivLE.{t} X Z).obj F)) :=
   haveI := hasSheafify_opens.{t} (TopCat.of Z)
   have _hcpt : CompactSpace Z := isCompact_iff_compactSpace.mp hZ
   have _ht2 : T2Space Z := t2Space_coe_of_pairwiseSeparated hSep
@@ -328,20 +328,20 @@ hypothesis this file supplies at mixed universes: it is the mixed-universe form
 of `Stacks.Topology.isZero_cohomologyPresheaf_pullback_of_isFlasque`. -/
 theorem isZero_cohomologyPresheaf_restriction_of_isFlasque [TopCat.Sheaf.IsFlasque F]
     [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
-      HasExt.{max s t} (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+      HasExt.{max s t} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
         AddCommGrpCat.{max s t})]
     [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
-      HasInjectiveResolutions (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+      HasInjectiveResolutions (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
         AddCommGrpCat.{max s t})]
     [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
-      HasDerivedCategory.{w} (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+      HasDerivedCategory.{w} (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
         AddCommGrpCat.{max s t})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{max s t}]
     [haveI := hasSheafify_opens.{max s t} (TopCat.of Z);
       ((restrictionSectionsFunctor.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
         DerivedCategory.Plus.Qh).HasRightDerivedFunctor
         (HomotopyCategory.Plus.quasiIso
-          (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
+          (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t}))]
     (hZ : IsCompact Z)
     (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
       ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
@@ -349,17 +349,17 @@ theorem isZero_cohomologyPresheaf_restriction_of_isFlasque [TopCat.Sheaf.IsFlasq
     IsZero ((restrictionCohomologyPresheaf.{t} (TopCat.of Z)
       ((restrictionFunctorUnivLE.{max s t} X Z).obj F) p).obj (op ⊤)) :=
   haveI := hasSheafify_opens.{max s t} (TopCat.of Z)
-  have _hei : EnoughInjectives (Sheaf (Opens.grothendieckTopology (TopCat.of Z))
+  have _hei : EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z))
       AddCommGrpCat.{max s t}) :=
     enoughInjectives_sheafOpens.{max s t} (TopCat.of Z)
   have _hrd : ((sectionsFunctorUnivLE.{max s t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})) :=
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})) :=
     inferInstanceAs (((restrictionSectionsFunctor.{t} (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})))
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{max s t})))
   isZero_cohomologyPresheaf_restriction_of_rightAcyclic.{w, w', t, s} F
     (rightAcyclic_sections_pullback_of_isFlasque_univLE.{w, w', max s t} F Z hZ hSep) p hp
 
@@ -395,15 +395,15 @@ theorem rightAcyclic_sections_pullback_of_isFlasque_of_univLE [TopCat.Sheaf.IsFl
     (hSep : ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y →
       ∃ A B : Set X, IsOpen A ∧ IsOpen B ∧ x ∈ A ∧ y ∈ B ∧ Disjoint A B)
     [HasDerivedCategory.{w}
-      (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{s})]
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{s})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{s}]
     [EnoughInjectives (TopCat.Sheaf AddCommGrpCat.{s} (TopCat.of Z))]
     [((sectionsFunctor (TopCat.of Z)).mapHomotopyCategoryPlus ⋙
       DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso
-        (Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{s}))] :
-    (sectionsFunctor (TopCat.of Z)).rightAcyclic
-      ((TopCat.Sheaf.pullback AddCommGrpCat.{s} (Stacks.subsetInclusion X Z)).obj F) :=
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology (TopCat.of Z)) AddCommGrpCat.{s}))] :
+    (CategoryTheory.Functor.rightAcyclic (sectionsFunctor (TopCat.of Z))
+      ((TopCat.Sheaf.pullback AddCommGrpCat.{s} (Stacks.subsetInclusion X Z)).obj F)) :=
   rightAcyclic_sections_pullback_of_isFlasque_univLE.{w, w', s} F Z hZ hSep
 
 end

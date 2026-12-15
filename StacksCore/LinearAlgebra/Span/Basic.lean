@@ -19,7 +19,9 @@ cyclic quotients (see `Module.Finite.exists_relSeries_isQuotientEquivQuotientCyc
 
 @[expose] public section
 
+namespace Stacks
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
@@ -30,7 +32,7 @@ theorem exists_quotient_sup_span_singleton_equiv (N' : Submodule R M) (a : M) :
       (↥(N' ⊔ Submodule.span R {a}) ⧸
         (N'.submoduleOf (N' ⊔ Submodule.span R {a}))) ≃ₗ[R] R ⧸ I) := by
   set N : Submodule R M := N' ⊔ Submodule.span R {a} with hN
-  have haN : a ∈ N := mem_sup_right (mem_span_singleton_self a)
+  have haN : a ∈ N := _root_.Submodule.mem_sup_right (_root_.Submodule.mem_span_singleton_self a)
   set a' : N := ⟨a, haN⟩ with ha'
   -- `f r = [r • a]` in the subquotient; it is surjective since `N = N' + R ∙ a`.
   set f : R →ₗ[R] (N ⧸ N'.submoduleOf N) :=
@@ -39,8 +41,8 @@ theorem exists_quotient_sup_span_singleton_equiv (N' : Submodule R M) (a : M) :
     intro y
     obtain ⟨⟨v, hv⟩, rfl⟩ := (N'.submoduleOf N).mkQ_surjective y
     rw [hN] at hv
-    obtain ⟨n', hn', w, hw, rfl⟩ := mem_sup.1 hv
-    obtain ⟨r, rfl⟩ := mem_span_singleton.1 hw
+    obtain ⟨n', hn', w, hw, rfl⟩ := _root_.Submodule.mem_sup.1 hv
+    obtain ⟨r, rfl⟩ := _root_.Submodule.mem_span_singleton.1 hw
     refine ⟨r, ?_⟩
     simp only [hf, LinearMap.comp_apply, LinearMap.toSpanSingleton_apply]
     rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq]
@@ -105,6 +107,7 @@ finitely generated. -/
 theorem filtrationOfFinGeneratingFamily_finite {n : ℕ} (g : Fin n → M) (i : Fin (n + 1)) :
     Module.Finite R (filtrationOfFinGeneratingFamily R g i) := by
   rw [filtrationOfFinGeneratingFamily, Module.Finite.iff_fg]
-  exact fg_span ((Set.finite_range g).subset (by rintro x ⟨j, _, rfl⟩; exact ⟨j, rfl⟩))
+  exact _root_.Submodule.fg_span ((Set.finite_range g).subset (by rintro x ⟨j, _, rfl⟩; exact ⟨j, rfl⟩))
 
 end Submodule
+end Stacks

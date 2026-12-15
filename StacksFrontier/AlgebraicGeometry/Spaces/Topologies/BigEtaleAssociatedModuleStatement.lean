@@ -51,13 +51,15 @@ those equivalences are the rule `𝓕 ↦ 𝓕ᵃ`.
 * [Stacks Project, Tag 0DGN](https://stacks.math.columbia.edu/tag/0DGN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The rule `𝓕ᵃ` is a sheaf on `(Spaces/X)_étale`** (the étale case of Stacks 0DGN,
 clause (1)).  For a quasi-coherent `𝒪_X`-module `𝓕` on an algebraic space `X` of a big étale
@@ -67,9 +69,9 @@ sheaf of modules `π_X^*𝓕` (clause (2)). -/
 @[stacks 0DGN "(1), a fortiori for étale coverings: 𝓕ᵃ is a sheaf on (Spaces/X)_étale, for \
 𝓕 a quasi-coherent 𝒪_X-module; the fpqc sheaf condition is \
 Space.isSheafFor_associatedPresheaf_of_isFpqcCovering"]
-theorem BigEtaleSpaceSite.isSheaf_associatedPresheaf {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+theorem BigEtaleSpaceSite.isSheaf_associatedPresheaf {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
     (X : T.Spaces) (F : Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj X.property)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     Presheaf.IsSheaf (T.bigEtaleTopology X) (T.associatedPresheaf X F) :=
   (Presheaf.isSheaf_of_iso_iff (T.associatedPresheafIsoPullback X F)).2
     ((BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos
@@ -83,9 +85,9 @@ sheaf of modules `a_X^*𝓕` (clause (3)). -/
 @[stacks 0DGN "(1), a fortiori for fppf coverings: 𝓕ᵃ is a sheaf on (Spaces/X)_fppf, for \
 𝓕 a quasi-coherent 𝒪_X-module; the fpqc sheaf condition is \
 Space.isSheafFor_associatedPresheaf_of_isFpqcCovering"]
-theorem BigFppfSpaceSite.isSheaf_associatedPresheaf {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+theorem BigFppfSpaceSite.isSheaf_associatedPresheaf {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
     (X : T.Spaces) (F : Space.Modules.{u, u} T.schemeSite S T.scheme_mem X.obj X.property)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     Presheaf.IsSheaf (BigFppfSpaceOver.topology T X) (Space.associatedPresheaf F) :=
   (Presheaf.isSheaf_of_iso_iff (T.nonempty_associatedPresheaf_iso_pullback X F).some).2
     ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj
@@ -118,3 +120,4 @@ add_to_stacks 0DGN "(7): R^i ε_{X,*}(a_X^*𝓕) = 0 and R^i a_{X,*}(a_X^*𝓕) 
 end AlgebraicGeometry
 
 end
+end Stacks

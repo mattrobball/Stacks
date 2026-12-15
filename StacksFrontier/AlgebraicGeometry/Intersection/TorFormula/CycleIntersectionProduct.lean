@@ -103,9 +103,10 @@ therefore the `α · β` of the source rather than an artefact of the convention
 * [Stacks Project, Tag 0AZT](https://stacks.math.columbia.edu/tag/0AZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -451,7 +452,7 @@ def structureSheafAt (x : X) : X.Modules :=
 /-- On a locally Noetherian scheme, the pushed-forward structure sheaf `structureSheafAt x` of the
 reduced closure of a point is coherent. -/
 instance isCoherent_structureSheafAt [IsLocallyNoetherian X] (x : X) :
-    (structureSheafAt x).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (structureSheafAt x)) :=
   Stacks.Chow.isCoherent_pushforwardStructureSheaf _
 
 /-- The hypothesis under which the Tor-formula product of the reduced closures of two points is a
@@ -665,3 +666,4 @@ theorem torFormulaSubvarietyProductTotal_eq_of_intersectProperly (k : Type u) [F
 end AlgebraicGeometry.TorFormula
 
 end
+end Stacks

@@ -78,9 +78,10 @@ with whatever instances `AlgebraicGeometry.moduleShriekConstant` and
 * [Stacks Project, Tag 03SA](https://stacks.math.columbia.edu/tag/03SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe d a u
 
@@ -103,7 +104,7 @@ public theorem exists_finiteSubcoproduct_factorization {A : Type a} (Y : A → E
     [HasColimitsOfShape (Finset (Discrete A)) E] (W : E) [IsFinitelyPresentable.{a} W]
     (f : W ⟶ ∐ Y) :
     ∃ (s : Finset (Discrete A)) (g : W ⟶ ∐ fun b : s => Y b.val.as),
-      g ≫ Sigma.desc (fun b : s => Sigma.ι Y b.val.as) = f :=
+      g ≫ Limits.Sigma.desc (fun b : s => Sigma.ι Y b.val.as) = f :=
   IsFinitelyPresentable.exists_hom_of_isColimit (isColimitFiniteSubproductsCocone Y) f
 
 /-- **A morphism of coproducts restricts to the finite subcoproducts**, when the summands of the
@@ -114,27 +115,27 @@ public theorem exists_finiteSubcoproduct_restriction {A B : Type a} (X : A → E
     (hcompact : ∀ i, IsFinitelyPresentable.{a} (X i))
     (g : (∐ X) ⟶ (∐ Y)) (s : Finset (Discrete A)) :
     ∃ (t : Finset (Discrete B)) (f : (∐ fun i : s => X i.val.as) ⟶ (∐ fun j : t => Y j.val.as)),
-      Sigma.desc (fun i : s => Sigma.ι X i.val.as) ≫ g =
-        f ≫ Sigma.desc (fun j : t => Sigma.ι Y j.val.as) := by
+      Limits.Sigma.desc (fun i : s => Sigma.ι X i.val.as) ≫ g =
+        f ≫ Limits.Sigma.desc (fun j : t => Sigma.ι Y j.val.as) := by
   classical
   have hex (i : s) : ∃ (T : Finset (Discrete B)) (q : X i.val.as ⟶ ∐ fun j : T => Y j.val.as),
-      q ≫ Sigma.desc (fun j : T => Sigma.ι Y j.val.as) = Sigma.ι X i.val.as ≫ g := by
+      q ≫ Limits.Sigma.desc (fun j : T => Sigma.ι Y j.val.as) = Sigma.ι X i.val.as ≫ g := by
     let := hcompact i.val.as
     exact exists_finiteSubcoproduct_factorization Y (X i.val.as) (Sigma.ι X i.val.as ≫ g)
   let T (i : s) : Finset (Discrete B) := (hex i).choose
   let q (i : s) : X i.val.as ⟶ ∐ fun j : T i => Y j.val.as := (hex i).choose_spec.choose
-  have hq (i : s) : q i ≫ Sigma.desc (fun j : T i => Sigma.ι Y j.val.as) =
+  have hq (i : s) : q i ≫ Limits.Sigma.desc (fun j : T i => Sigma.ι Y j.val.as) =
       Sigma.ι X i.val.as ≫ g := (hex i).choose_spec.choose_spec
   let t : Finset (Discrete B) := Finset.univ.biUnion T
   let e (i : s) : (∐ fun j : T i => Y j.val.as) ⟶ (∐ fun j : t => Y j.val.as) :=
-    Sigma.desc fun j => Sigma.ι (fun j : t => Y j.val.as)
+    Limits.Sigma.desc fun j => Sigma.ι (fun j : t => Y j.val.as)
       ⟨j.val, Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, j.property⟩⟩
-  have he (i : s) : e i ≫ Sigma.desc (fun j : t => Sigma.ι Y j.val.as) =
-      Sigma.desc (fun j : T i => Sigma.ι Y j.val.as) := by
+  have he (i : s) : e i ≫ Limits.Sigma.desc (fun j : t => Sigma.ι Y j.val.as) =
+      Limits.Sigma.desc (fun j : T i => Sigma.ι Y j.val.as) := by
     apply Sigma.hom_ext
     intro j
     simp [e]
-  refine ⟨t, Sigma.desc fun i => q i ≫ e i, ?_⟩
+  refine ⟨t, Limits.Sigma.desc fun i => q i ≫ e i, ?_⟩
   apply Sigma.hom_ext
   intro i
   rw [← Category.assoc, Sigma.ι_comp_desc, ← Category.assoc, Sigma.ι_comp_desc, Category.assoc,
@@ -153,11 +154,11 @@ public theorem isSplitMono_finiteSubcoproductsCocone_ι {A : Type a} (Y : A → 
     IsSplitMono ((finiteSubcoproductsCocone Y).ι.app s) := by
   classical
   let r : (∐ Y) ⟶ (∐ fun i : s => Y i.val.as) :=
-    Sigma.desc fun i => if h : Discrete.mk i ∈ s then
+    Limits.Sigma.desc fun i => if h : Discrete.mk i ∈ s then
       Sigma.ι (fun i : s => Y i.val.as) ⟨Discrete.mk i, h⟩ else 0
   refine ⟨⟨r, Sigma.hom_ext _ _ fun i => ?_⟩⟩
   change Sigma.ι (fun j : s => Y j.val.as) i ≫
-      Sigma.desc (fun j : s => Sigma.ι Y j.val.as) ≫ r =
+      Limits.Sigma.desc (fun j : s => Sigma.ι Y j.val.as) ≫ r =
     Sigma.ι (fun j : s => Y j.val.as) i ≫ 𝟙 (∐ fun j : s => Y j.val.as)
   simp [r, i.property]
 
@@ -298,6 +299,7 @@ end FilteredCokernels
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type (u + 1)) [CommRing Λ]
 
@@ -382,10 +384,10 @@ public theorem moduleSheavesAreFilteredColimitsOfPresentations :
     isFinitelyPresentable_moduleShriekConstant B X Λ (V j)
       (SmallEtale.hasFiniteQuasiCompactCoverings B X (V j) (hV j).1 (hV j).2)
   obtain ⟨I, hcat, hfiltered, D, c, hpt, ⟨hc⟩, hD⟩ :=
-    exists_isFilteredColimit_cokernel_finiteSubcoproducts
+    CategoryTheory.Limits.exists_isFilteredColimit_cokernel_finiteSubcoproducts
       (fun j => moduleShriekConstant.{u, u + 1, u + 1} B X Λ (V j))
       (fun i => moduleShriekConstant.{u, u + 1, u + 1} B X Λ (U i)) (q ≫ kernel.ι p)
-      (exists_finiteSubcoproduct_restriction _ _ hcompact (q ≫ kernel.ι p))
+      (CategoryTheory.Limits.exists_finiteSubcoproduct_restriction _ _ hcompact (q ≫ kernel.ι p))
   let e' : c.pt ≅ F := eqToIso hpt ≪≫ eF
   refine ⟨I, hcat, hfiltered, D, c.ι ≫ (Functor.const I).map e'.hom,
     ⟨IsColimit.ofIsoColimit hc (Cocone.ext e' (fun i => by simp))⟩, ?_⟩
@@ -398,3 +400,4 @@ public theorem moduleSheavesAreFilteredColimitsOfPresentations :
 end AlgebraicGeometry
 
 end
+end Stacks

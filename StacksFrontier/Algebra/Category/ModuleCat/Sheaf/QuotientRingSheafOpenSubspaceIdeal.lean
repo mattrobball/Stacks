@@ -100,7 +100,7 @@ record the state.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -145,7 +145,7 @@ end Stacks.Sites
 namespace Stacks.SheafOfModules
 
 open Stacks.Sites
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
 
@@ -334,7 +334,7 @@ include hI' in
 isomorphism, a section of the structure sheaf of `X.restrict U` killed by the quotient formed
 there is killed by the open-subspace reading of the slice quotient, and conversely. -/
 theorem smul_eq_zero_of_mem_ker_openSubspaceRingPushforward
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} (openSubspaceRing U))
+    (A : GradedAlgebra.{u, u} (openSubspaceRing U))
     (hA : ∀ (n : ℤ) (V : (Opens ↥U)ᵒᵖ)
       (b : (openSubspaceRing U).obj.obj V),
       b ∈ RingHom.ker ((quotientRingHom I').hom.app V).hom →
@@ -362,13 +362,13 @@ instantiation the two spellings of the slice structure sheaf blocked. The second
 hypothesis is not asked for: the comparison is an isomorphism, so the two quotient maps have the
 same kernel. -/
 theorem isExteriorAlgebra_descend_openSubspaceRingQuotient
-    (A : _root_.SheafOfModules.GradedAlgebra.{u, u} (openSubspaceRing U))
+    (A : GradedAlgebra.{u, u} (openSubspaceRing U))
     (hA : ∀ (n : ℤ) (V : (Opens ↥U)ᵒᵖ)
       (b : (openSubspaceRing U).obj.obj V),
       b ∈ RingHom.ker ((quotientRingHom I').hom.app V).hom →
         ∀ m : (A.piece n).val.obj V, b • m = 0)
     {M : _root_.SheafOfModules.{u}
-      (openSubspaceRingSheaf U (R' := toRingCat ((Opens.grothendieckTopology X.carrier).over U)
+      (openSubspaceRingSheaf U (R' := CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology X.carrier).over U)
         (quotientRingSheaf.{u, u, u} I)))}
     {ι : M ⟶ (descend (openSubspaceQuotientHom U (quotientRingHom I)) A
       (smul_eq_zero_of_mem_ker_openSubspaceRingPushforward U I I' hI' A hA)).piece 1}

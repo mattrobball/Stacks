@@ -61,6 +61,7 @@ square is stated for `AssociatedGraded.piece`, the dimension counts of `Rational
 * [Stacks Project, Tag 01N0](https://stacks.math.columbia.edu/tag/01N0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Stacks.HilbertFunction.PolynomialQuotient
@@ -68,6 +69,7 @@ open Stacks.HilbertFunction.PolynomialQuotient
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k S : Type u} [Field k] [CommRing S] [Algebra k S]
   (𝒮 : ℕ → Submodule k S) [GradedAlgebra 𝒮]
@@ -189,7 +191,7 @@ evaluation map at `n + 1` degree-one elements is surjective in every degree. Thi
 @[ega "II 2.9.5" "special case", ega "II 3.6.2" "(i), special case"]
 public theorem isClosedImmersion_projToProjectiveSpace_of_surjective_gradedPieces
     (hsurj : ∀ d, Function.Surjective (gradedPieceAeval 𝒮 x hx d)) :
-    IsClosedImmersion (Stacks.AlgebraicGeometry.RelativeProjChain.projToProjectiveSpace 𝒮
+    AlgebraicGeometry.IsClosedImmersion (Stacks.AlgebraicGeometry.RelativeProjChain.projToProjectiveSpace 𝒮
       (algebraMap_mem_gradeZero 𝒮) x hx
       (adjoin_eq_top_of_surjective_gradedPieces 𝒮 x hx hsurj)) :=
   Stacks.AlgebraicGeometry.RelativeProjChain.isClosedImmersion_projToProjectiveSpace 𝒮
@@ -230,3 +232,4 @@ end Conic
 end AlgebraicGeometry
 
 end
+end Stacks

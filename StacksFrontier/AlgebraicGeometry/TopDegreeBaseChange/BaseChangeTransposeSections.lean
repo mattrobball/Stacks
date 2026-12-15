@@ -145,7 +145,7 @@ from it:
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -315,11 +315,11 @@ of the sections of `A` over `V`, by `AlgebraicGeometry.affinePullbackSectionsBas
 generators are exactly these pullbacks, so the right-hand side determines `Γ(W, γ⁺)`. -/
 theorem topDirectImageBaseChangeMapPlus_app_pullbackSection
     (V : S.Y'.Opens) (W : Y''.Opens) (hWV : W ≤ h ⁻¹ᵁ V)
-    (a : (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F').val.obj (op V)) :
+    (a : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F').val.obj (op V)) :
     (topDirectImageBaseChangeMapPlus S F' h' f'' h sq).val.app (op W)
         (Scheme.Modules.pullbackSection h
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F') V W hWV a) =
-      (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F') V W hWV a) =
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F')).val.map (homOfLE hWV).op
         (((homologyFunctorDerivedPushforwardIso S.f' F' (S.d : ℤ)).inv ≫
             (Scheme.Modules.pullbackPushforwardAdjunction h).unit.app

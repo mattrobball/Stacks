@@ -47,20 +47,22 @@ its class of Stacks 0GQ5
 * [Stacks Project, Tag 0GQ5](https://stacks.math.columbia.edu/tag/0GQ5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin Deformation.ToposThickening RingedToposExtensionProblem
 
-attribute [local instance 1] Sheaf.hasWeakSheafifyCommRingCat
+attribute [local instance 1] CategoryTheory.Sheaf.hasWeakSheafifyCommRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   {A' : Type u} [CommRing A'] (D : SquareZeroThickening A B S hS toS hA A')
@@ -85,7 +87,7 @@ abbrev tangentModelProblem :=
 /-- **Lift classes are solution classes on the model**: Stacks 0D17 followed by the transport of
 the problem to the model of the small étale site. -/
 def liftClassesEquivModelSolutionClasses :
-    Quotient (isIsomorphicSetoid (Lift D.arrow x hx)) ≃
+    _root_.Quotient (isIsomorphicSetoid (Lift D.arrow x hx)) ≃
       CompatibleFirstOrderThickening.IsomorphismClasses.{u, u, u, u, u + 1, u}
         (tangentModelProblem x hx D) :=
   (liftClassesEquivDeformationClasses D.arrow (isSquareZeroClosedImmersion_arrow D) x hx).trans
@@ -183,7 +185,7 @@ the isomorphism classes of lifts of `x` to `Spec A'` are in bijection with
 extension problem of [Stacks, Section 08V3], hence (through `ρ`) an extension of
 `f⁻¹𝒪_{Spec A}`-algebras, sent to minus its class of Stacks 0GQ5. -/
 def retractedLiftClassesEquivCotangentExtOne :
-    Quotient (isIsomorphicSetoid (Lift D.arrow x hx)) ≃
+    _root_.Quotient (isIsomorphicSetoid (Lift D.arrow x hx)) ≃
       (cotangentExtOne (chartStructureMap x hx) (chartBaseRingHom x hx)).obj D.kernel :=
   (liftClassesEquivModelSolutionClasses x hx D).trans
     ((modelSolutionClassesEquivCotangentExt x hx D ρ hρ).trans (tangentCotangentExtEquiv x hx D))
@@ -191,11 +193,12 @@ def retractedLiftClassesEquivCotangentExtOne :
 end AlgebraicGeometry.Space.ProperFlatLift
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin ProperFlatLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-! ### The trivial square-zero thickening `Spec A ⊂ Spec A[M]` -/
 
@@ -216,7 +219,7 @@ def squareZeroThickeningOfModule :
 
 /-- The constants `A ⟶ A[M]`, as the retraction `Spec A[M] ⟶ Spec A` over `S`. -/
 def squareZeroConstants : squareZeroOver A B S hS toS M ⟶ algebraOver A B S hS toS hA :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom A M.obj))) :
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom A M.obj))) :
     B.obj M.property ⟶ B.obj hA) rfl
 
 /-- The closed immersion `Spec A ⟶ Spec A[M]` followed by the constants `Spec A[M] ⟶ Spec A` is the
@@ -225,12 +228,12 @@ theorem squareZeroArrow_comp_squareZeroConstants :
     squareZeroArrow A B S hS toS hA M ≫ squareZeroConstants hS toS hA M = 𝟙 _ := by
   apply Over.OverMorphism.ext
   apply ObjectProperty.hom_ext
-  change Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom A A M.obj).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom A M.obj)) = 𝟙 _
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom A A M.obj).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.inlHom A M.obj)) = 𝟙 _
   have h : CommRingCat.ofHom (TrivSqZeroExt.inlHom A M.obj) ≫
       CommRingCat.ofHom (TrivSqZeroExt.fstHom A A M.obj).toRingHom = 𝟙 (CommRingCat.of A) :=
     CommRingCat.hom_ext (RingHom.ext fun _ => rfl)
-  rw [← Spec.map_comp, h, Spec.map_id]
+  rw [← AlgebraicGeometry.Spec.map_comp, h, AlgebraicGeometry.Spec.map_id]
 
 /-- The retraction of the closed subspace `Spec A ⊆ Spec A[M]` by the constants. -/
 def squareZeroRetraction :
@@ -323,3 +326,4 @@ def properFlatLiftClassExtEquiv (M : SiteModule A B) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

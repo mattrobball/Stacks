@@ -56,15 +56,17 @@ has no bound on the size of the index set, which matters here because the index 
 * [Stacks Project, Tag 081U](https://stacks.math.columbia.edu/tag/081U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 082K, Zariski's main theorem, the finite factorization.** Let
@@ -80,7 +82,7 @@ theorem exists_isOpenImmersion_isFinite_comp_eq_of_isQuasiFinite
     ∃ (T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (j : X ⟶ T) (π : T ⟶ Y),
       IsAlgebraicSpace B S hS T ∧ IsOpenImmersion B S hS j ∧ IsQuasiCompact B S hS j ∧
         IsFinite B S hS π ∧ j ≫ π = f := by
-  have hZ : B.Contains (⊤_ Scheme.{u}) := B.contains_terminal
+  have hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := B.contains_terminal
   -- Stacks 082J: the normalization `X ⟶ Y' ⟶ Y`.
   obtain ⟨-, N, hfac, hopen, -, hint⟩ := zariskiMainTheorem B S hS f hX hY hqf hsep
   -- Stacks 09YA: `Y' = lim T_i` with `T_i` finite and of finite presentation over `Y`.
@@ -134,3 +136,4 @@ theorem exists_isOpenImmersion_isFinite_comp_eq_of_isQuasiFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

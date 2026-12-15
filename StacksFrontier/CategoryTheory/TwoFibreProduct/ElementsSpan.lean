@@ -55,9 +55,10 @@ restriction along `j` is the restriction along `k` of the section named by `A`.
 * [Stacks Project, Tag 04SD](https://stacks.math.columbia.edu/tag/04SD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -97,7 +98,7 @@ theorem exists_mk_of_section (V : 𝒳) (s : P.obj (op V)) :
 /-- A span in `𝒴` over a commuting square in `𝒳`, compatible with a morphism of `𝒮` over the
 remaining edge, produces a section of `P` whose restriction along one edge of the square is the
 restriction along the other of the section named by `A`. -/
-theorem exists_section_of_span (hp𝒮 : p𝒮.IsFiberedInGroupoids) (hF : F ⋙ p𝒮 = p𝒳)
+theorem exists_section_of_span (hp𝒮 : (Functor.IsFiberedInGroupoids p𝒮)) (hF : F ⋙ p𝒮 = p𝒳)
     (hG : G ⋙ p𝒮 = p𝒴) (A : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G)
     {T V W : 𝒳} (t : A.x ⟶ T) (a : V ⟶ T) (k : W ⟶ A.x) (j : W ⟶ V)
     (hsq : j ≫ a = k ≫ t) {zW zV : 𝒴} (n : zW ⟶ A.y) (m : zW ⟶ zV)
@@ -190,3 +191,4 @@ end Sections
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

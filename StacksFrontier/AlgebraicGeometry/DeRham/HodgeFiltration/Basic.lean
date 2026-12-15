@@ -85,28 +85,30 @@ form a decreasing filtration of the de Rham complex by subcomplexes.
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedSectionsLeray (derivedSectionsOverOpen)
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The ringed space whose underlying space is that of `X` and whose structure sheaf is the base
 ring sheaf `A`. Sheaves of modules over its structure sheaf are the sheaves of `A`-modules in
 which the relative de Rham complex of a morphism `A ⟶ 𝒪_X` lives. -/
-def baseRingedSpace (A : TopCat.Sheaf CommRingCat.{u} X.carrier) : RingedSpace.{u, u} where
+def baseRingedSpace (A : TopCat.Sheaf CommRingCat.{u} X.carrier) : AlgebraicGeometry.RingedSpace.{u, u} where
   carrier := X.carrier
   presheaf := A.obj
   IsSheaf := A.property
@@ -121,7 +123,7 @@ abbrev derivedSectionsBase (A : TopCat.Sheaf CommRingCat.{u} X.carrier) :
   derivedSectionsOverOpen (baseRingedSpace A) ⊤
 
 variable {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
   (D : DeRhamDifferential B)
 
@@ -210,3 +212,4 @@ def hodgeFiltrationAbelian (p n : ℤ) : Subobject (deRhamCohomologyAbelian B D 
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -46,7 +46,7 @@ def twistInvTensorIso (i : ℤ) :
     (tensorRightModules (P R n) (O R n i)).obj (O R n (-i)) ≅
       SheafOfModules.unit (P R n).ringCatSheaf :=
   Stacks.AlgebraicGeometry.ProjTwistRank.tensorTwistingSheafIso R n (-i) i ≪≫
-    eqToIso (congrArg (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n))
+    eqToIso (congrArg (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n))
       (neg_add_cancel i)) ≪≫
     Stacks.AlgebraicGeometry.ProjEulerSequence.twistingSheafZeroIsoUnit (polyGrading R n)
 
@@ -123,7 +123,7 @@ instance (i : ℤ) : (tensorRightModules (P R n) (O R n i)).IsEquivalence :=
 /-- `Ext^j(𝒪, F)` vanishes as soon as `Hʲ(ℙⁿ_R, F)` does. -/
 theorem subsingleton_zExt_unit (F : (P R n).Modules) (j : ℕ)
     (h : IsZero ((H R n j).obj F)) :
-    Subsingleton (Abelian.zExt (C := (P R n).Modules) (SheafOfModules.unit (P R n).ringCatSheaf) F
+    Subsingleton (CategoryTheory.Abelian.zExt (C := (P R n).Modules) (SheafOfModules.unit (P R n).ringCatSheaf) F
       (j : ℤ)) :=
   (Equiv.subsingleton_congr (Abelian.Ext.homEquiv.{w, u + 1} (C := (P R n).Modules)
     (X := SheafOfModules.unit (P R n).ringCatSheaf) (Y := F) (n := j))).1
@@ -132,12 +132,12 @@ theorem subsingleton_zExt_unit (F : (P R n).Modules) (j : ℕ)
 /-- `Ext^j(𝒪(-i), F)` vanishes as soon as `Hʲ(ℙⁿ_R, F ⊗ 𝒪(i))` does. -/
 theorem subsingleton_zExt_twist (i : ℤ) (F : (P R n).Modules) (j : ℕ)
     (h : IsZero ((H R n j).obj ((tensorRightModules (P R n) (O R n i)).obj F))) :
-    Subsingleton (Abelian.zExt (O R n (-i)) F (j : ℤ)) := by
+    Subsingleton (CategoryTheory.Abelian.zExt (O R n (-i)) F (j : ℤ)) := by
   have : (tensorRightModules (P R n) (O R n i)).Additive :=
-    Functor.additive_of_isEquivalence _
+    CategoryTheory.Functor.additive_of_isEquivalence _
   have := subsingleton_zExt_unit R n _ j h
-  exact ((Abelian.zExt.mapAddEquiv (tensorRightModules (P R n) (O R n i)) (O R n (-i)) F j).trans
-    (Abelian.zExt.congrAddEquiv (twistInvTensorIso R n i)
+  exact ((CategoryTheory.Abelian.zExt.mapAddEquiv (tensorRightModules (P R n) (O R n i)) (O R n (-i)) F j).trans
+    (CategoryTheory.Abelian.zExt.congrAddEquiv (twistInvTensorIso R n i)
       (Iso.refl ((tensorRightModules (P R n) (O R n i)).obj F)) j)).injective.subsingleton
 
 /-- Morphisms into a negative shift of a module in degree zero from a module in degree zero

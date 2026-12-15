@@ -49,9 +49,9 @@ independence, clause (E), is `Dualizing.gorensteinProperty_groundFieldExtension`
 -- `StacksFrontier/RingTheory/LocalCompleteIntersection/FormalFibreAxioms.lean`, where all five are
 -- also conjoined.
 add_to_stacks 0BJP "localization"
-  LocalCompleteIntersection.isLocalCompleteIntersectionRing_iff
+  Stacks.LocalCompleteIntersection.isLocalCompleteIntersectionRing_iff
 add_to_stacks 0BJP "ground_field_change"
-  LocalCompleteIntersection.IsLocalCompleteIntersectionRing
+  Stacks.LocalCompleteIntersection.IsLocalCompleteIntersectionRing
 
 -- Tag 0BJN: likewise for Gorensteinness — the predicate is defined by the condition at every
 -- prime localization and has no ground-field parameter, which gives both the local
@@ -61,4 +61,4 @@ add_to_stacks 0BJP "ground_field_change"
 -- `Dualizing.gorensteinProperty_groundFieldExtension` (E).
 add_to_stacks 0BJN "gorenstein_local and gorenstein_ground_field: this predicate is defined by \
   the condition at every prime localization and takes no ground field as input"
-  Dualizing.IsGorensteinRing
+  Stacks.Dualizing.IsGorensteinRing

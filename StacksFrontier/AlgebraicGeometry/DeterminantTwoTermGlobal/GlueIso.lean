@@ -20,15 +20,17 @@ over affine opens.
 * `AlgebraicGeometry.AffineLineSystem.isoOfSectionsEquiv`: the isomorphism `D.toModules ≅ G`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.AffineLineSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} (D : AffineLineSystem X) (G : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : AffineLineSystem X) (G : X.Modules)
   (e : ∀ V : X.affineOpens, D.obj V ≃ₗ[Γ(X, V)] Γ(G, V))
   (he : ∀ {V W : X.affineOpens} (h : (W : X.Opens) ≤ V) (x : D.obj V),
     e W (D.map h x) = G.presheaf.map (homOfLE h).op (e V x))
@@ -69,7 +71,7 @@ def familyOfSectionsEquivₗ (U : X.Opens) : Γ(G, U) →ₗ[Γ(X, U)] D.Section
     change (e V.val).symm (G.presheaf.map (homOfLE V.property).op (r • b)) =
       X.presheaf.map (homOfLE V.property).op r • (e V.val).symm (G.presheaf.map
           (homOfLE V.property).op b)
-    rw [Scheme.Modules.map_smul, map_smul])
+    rw [AlgebraicGeometry.Scheme.Modules.map_smul, map_smul])
 
 /-- `familyOfSectionsEquiv` commutes with restriction. -/
 theorem familyOfSectionsEquiv_restrict {U U' : X.Opens} (h : U' ≤ U) (b : Γ(G, U)) :
@@ -123,7 +125,7 @@ variable [G.IsQuasicoherent]
 instance isIso_homOfSectionsEquiv : IsIso (D.homOfSectionsEquiv G e he) := by
   have := D.isQuasicoherent_toModules
   exact Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_bijective_app_of_isOpenCover _
-    (fun V : X.affineOpens => (V : X.Opens)) (iSup_affineOpens_eq_top X) (fun V => V.property)
+    (fun V : X.affineOpens => (V : X.Opens)) (AlgebraicGeometry.iSup_affineOpens_eq_top X) (fun V => V.property)
     (D.bijective_homOfSectionsEquiv_app G e he)
 
 /-- **Recognition of the glued sheaf.** A quasi-coherent `𝒪_X`-module `G` whose sections over
@@ -163,3 +165,4 @@ theorem sec_isoOfSectionsEquiv_inv_app (U : X.Opens) (b : Γ(G, U)) (V : AffBelo
 end AlgebraicGeometry.AffineLineSystem
 
 end
+end Stacks

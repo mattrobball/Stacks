@@ -143,7 +143,7 @@ composite.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
@@ -341,7 +341,7 @@ private theorem isZero_derivedPullback_closedSubsetInclusion_iff
   have e := fun n : ℤ => (exactFunctorDerivedHomologyIso
     (modulePullback (closedSubsetInclusion Y W)) n).app E
   exact ⟨fun h n => (e n).isZero_iff.1 (Functor.map_isZero (DerivedCategory.homologyFunctor _ n) h),
-    fun h => DerivedCategory.isZero_of_forall_isZero_homology fun n => (e n).isZero_iff.2 (h n)⟩
+    fun h => CategoryTheory.DerivedCategory.isZero_of_forall_isZero_homology fun n => (e n).isZero_iff.2 (h n)⟩
 
 /-- **A complex supported off `W` restricts to zero on `W`.** Pullback along the inclusion of a
 subset is exact, so `L(i_W)^*` is computed degreewise and commutes with the cohomology sheaves;

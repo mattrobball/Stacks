@@ -104,15 +104,17 @@ isomorphism at a quasi-coherent module.
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Inverse images of modules around a commuting square -/
 
@@ -486,3 +488,4 @@ def chartModuleRestrictionBaseChange :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -45,9 +45,11 @@ divided power compatibility, which the one-variable mapping properties do not su
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -805,3 +807,4 @@ end Lift
 end DividedPowers.TateResolution
 
 end
+end Stacks

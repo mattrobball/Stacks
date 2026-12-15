@@ -55,24 +55,24 @@ namespace AlgebraicGeometry
 /-! ### Relative dimension is local on the target -/
 
 /-- The inclusion of `f ⁻¹ V` intertwines `f ∣_ V` with `f`, on points. -/
-theorem Scheme.Hom.apply_ι_preimage {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.apply_ι_preimage {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
     (y : (f ⁻¹ᵁ V).toScheme) : f ((f ⁻¹ᵁ V).ι y) = V.ι ((f ∣_ V) y) := by
   rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
 
 /-- A point of `f ⁻¹ V` over a point of `V` lies, as a point of `X`, over the same point. -/
-theorem Scheme.Hom.ι_mem_preimage_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ι_mem_preimage_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S)
     (V : S.Opens) (s : V.toScheme) (y : (f ∣_ V) ⁻¹' {s}) :
     (f ⁻¹ᵁ V).ι y.val ∈ f ⁻¹' {V.ι s} := by
   have h : (f ∣_ V) y.val = s := y.property
   change f ((f ⁻¹ᵁ V).ι y.val) = V.ι s
-  rw [f.apply_ι_preimage, h]
+  rw [(Stacks.AlgebraicGeometry.Scheme.Hom.apply_ι_preimage f), h]
 
 /-- The set-theoretic fibre of the restriction `f ∣_ V` over a point of `V` is homeomorphic to
 the set-theoretic fibre of `f`, by the inclusion of `f ⁻¹ V`. -/
-def Scheme.Hom.preimageHomeoMorphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.preimageHomeoMorphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
     (s : V.toScheme) : (f ∣_ V) ⁻¹' {s} ≃ₜ f ⁻¹' {V.ι s} := by
   refine (Equiv.ofBijective
-    (Set.codRestrict ((f ⁻¹ᵁ V).ι ∘ Subtype.val) _ (f.ι_mem_preimage_morphismRestrict V s))
+    (Set.codRestrict ((f ⁻¹ᵁ V).ι ∘ Subtype.val) _ ((Stacks.AlgebraicGeometry.Scheme.Hom.ι_mem_preimage_morphismRestrict f V s)))
     ⟨?_, ?_⟩).toHomeomorphOfIsInducing ?_
   · intro a b hab
     have h := congrArg Subtype.val hab
@@ -90,32 +90,32 @@ def Scheme.Hom.preimageHomeoMorphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) (V
     obtain ⟨y, rfl⟩ := hxr
     refine ⟨⟨y, ?_⟩, rfl⟩
     change (f ∣_ V) y = s
-    rw [f.apply_ι_preimage] at hx'
+    rw [(Stacks.AlgebraicGeometry.Scheme.Hom.apply_ι_preimage f)] at hx'
     exact V.ι.isOpenEmbedding.injective hx'
   · exact ((f ⁻¹ᵁ V).ι.isOpenEmbedding.isInducing.comp
       Topology.IsInducing.subtypeVal).codRestrict _
 
 /-- **The fibre of the restriction of a morphism over an open of its target is homeomorphic to
 the fibre of the morphism** over the corresponding point. -/
-def Scheme.Hom.fiberHomeoMorphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.fiberHomeoMorphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
     (s : V.toScheme) : (f ∣_ V).fiber s ≃ₜ f.fiber (V.ι s) :=
   ((f ∣_ V).fiberHomeo s).trans
-    ((f.preimageHomeoMorphismRestrict V s).trans (f.fiberHomeo (V.ι s)).symm)
+    (((Stacks.AlgebraicGeometry.Scheme.Hom.preimageHomeoMorphismRestrict f V s)).trans (f.fiberHomeo (V.ι s)).symm)
 
 /-- **Relative dimension is local on the target.** If every point of the target has an open
 neighbourhood over which the restriction of `f` has relative dimension `d`, then so does `f`. -/
-theorem relativeDimension_of_forall_exists_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.relativeDimension_of_forall_exists_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] {d : ℕ}
     (H : ∀ s : S, ∃ (V : S.Opens) (_ : s ∈ V) (_ : LocallyOfFiniteType (f ∣_ V)),
-      RelativeDimension (f ∣_ V) d) :
-    RelativeDimension f d := by
+      Stacks.AlgebraicGeometry.RelativeDimension (f ∣_ V) d) :
+    Stacks.AlgebraicGeometry.RelativeDimension f d := by
   intro s hne
   obtain ⟨V, hs, _, hV⟩ := H s
   have hsr : s ∈ Set.range V.ι := by rwa [Scheme.Opens.range_ι]
   obtain ⟨t, rfl⟩ := hsr
-  have e := f.fiberHomeoMorphismRestrict V t
+  have e := (Stacks.AlgebraicGeometry.Scheme.Hom.fiberHomeoMorphismRestrict f V t)
   obtain ⟨heq, hdim⟩ := hV t ⟨e.symm hne.some⟩
-  refine ⟨Equidimensional.of_homeomorph e.symm heq, ?_⟩
+  refine ⟨Stacks.TopologicalSpace.Equidimensional.of_homeomorph e.symm heq, ?_⟩
   rw [← IsHomeomorph.topologicalKrullDim_eq _ e.isHomeomorph]
   exact hdim
 
@@ -124,10 +124,10 @@ end AlgebraicGeometry
 /-- Flatness is local on the target. Mathlib derives this from
 `AlgebraicGeometry.HasRingHomProperty`, through an instance that instance search does not find
 from here; it is named so that it can be supplied. -/
-alias isZariskiLocalAtTarget_flat := Stacks.Descent.flat_isZariskiLocalAtTarget
+alias _root_.Stacks.isZariskiLocalAtTarget_flat := Stacks.Descent.flat_isZariskiLocalAtTarget
 
 /-- Local finite type is local on the target; see `isZariskiLocalAtTarget_flat`. -/
-theorem isZariskiLocalAtTarget_locallyOfFiniteType :
+theorem _root_.Stacks.isZariskiLocalAtTarget_locallyOfFiniteType :
     IsZariskiLocalAtTarget (@LocallyOfFiniteType : MorphismProperty Scheme.{u}) :=
   HasRingHomProperty.instIsZariskiLocalAtTarget (P := @LocallyOfFiniteType)
     (Q := RingHom.FiniteType)
@@ -160,7 +160,7 @@ theorem exists_iso_morphismRestrict_of_restrict_free [E.IsQuasicoherent] (n : �
   let e' : (relativeProj (schemeSheafGradedAlgebra (freeModule (X := U.toScheme)
       (coordIndex.{u} n)) (isQuasicoherentPieces_free (X := U.toScheme)
         (coordIndex.{u} n)))).scheme ≅
-      pullback U.ι (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase := e
+      Limits.pullback U.ι (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase := e
   have he' : e'.hom ≫ pullback.fst U.ι (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase =
       (relativeProj (schemeSheafGradedAlgebra (freeModule (X := U.toScheme)
         (coordIndex.{u} n)) (isQuasicoherentPieces_free (X := U.toScheme)
@@ -247,9 +247,9 @@ projection is that of `𝐏(𝒪^{n+1})`, of relative dimension `n`. -/
 theorem relativeDimension_toBase (n : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E (n + 1)] :
     haveI := locallyOfFiniteType_toBase E hqc n
-    RelativeDimension (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase n := by
+    AlgebraicGeometry.RelativeDimension (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase n := by
   have := locallyOfFiniteType_toBase E hqc n
-  refine relativeDimension_of_forall_exists_morphismRestrict _ fun x => ?_
+  refine AlgebraicGeometry.relativeDimension_of_forall_exists_morphismRestrict _ fun x => ?_
   obtain ⟨U, hxU, Φ, hΦ⟩ := exists_iso_morphismRestrict_free E hqc n x
   have := isZariskiLocalAtTarget_locallyOfFiniteType.{u}
   have hloc : LocallyOfFiniteType
@@ -259,7 +259,7 @@ theorem relativeDimension_toBase (n : ℕ)
   have hΦ' : Φ.symm.hom ≫ (freeProjectiveBundle (X := U.toScheme) n).toBase =
       (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ∣_ U := by
     rw [Iso.symm_hom, (Iso.eq_inv_comp Φ).mpr hΦ]
-  exact relativeDimension_of_iso_over Φ.symm _ _ hΦ'
+  exact AlgebraicGeometry.relativeDimension_of_iso_over Φ.symm _ _ hΦ'
     (relativeDimension_freeProjectiveBundleToBase U.toScheme n)
 
 end Stacks.ProjectiveBundle

@@ -97,15 +97,17 @@ The analysis for the sibling tags 06AC and 09ZN is in
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall
 
 universe v uI u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace EventuallyAffine
 
-variable {I : Type uI} [Category.{v} I] {S : Scheme.{u}} {D : I ⥤ Scheme.{u}}
+variable {I : Type uI} [Category.{v} I] {S : AlgebraicGeometry.Scheme.{u}} {D : I ⥤ AlgebraicGeometry.Scheme.{u}}
 
 /-- The structure morphisms of an `S`-diagram are compatible with its transition morphisms. -/
 lemma map_comp_app (t : D ⟶ (Functor.const I).obj S) {i j : I} (g : i ⟶ j) :
@@ -114,8 +116,8 @@ lemma map_comp_app (t : D ⟶ (Functor.const I).obj S) {i j : I} (g : i ⟶ j) :
 
 /-- The structure morphism of a stage is affine as soon as it is affine at some earlier stage. -/
 lemma isAffineHom_app_of_hom (t : D ⟶ (Functor.const I).obj S)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] {i j : I}
-    (g : j ⟶ i) (hi : IsAffineHom (t.app i)) : IsAffineHom (t.app j) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] {i j : I}
+    (g : j ⟶ i) (hi : AlgebraicGeometry.IsAffineHom (t.app i)) : AlgebraicGeometry.IsAffineHom (t.app j) := by
   rw [← map_comp_app t g]
   infer_instance
 
@@ -123,7 +125,7 @@ end EventuallyAffine
 
 section Small
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] {S : Scheme.{u}}
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] {S : AlgebraicGeometry.Scheme.{u}}
   [CompactSpace S] [QuasiSeparatedSpace S]
 
 /-- **Stacks Tag 09ZM**, in the form "there is a stage at which the structure morphism is
@@ -131,12 +133,12 @@ affine". The index category lives in the universe of the schemes; see
 `AlgebraicGeometry.exists_isAffineHom_app_of_isLimit_of_initiallySmall` for the version with
 independent index universes, and the module documentation for why no condition at all on the
 index category will do. -/
-theorem exists_isAffineHom_app_of_isLimit (D : I ⥤ Scheme.{u})
+theorem exists_isAffineHom_app_of_isLimit (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [IsAffineHom f] :
-    ∃ i : I, IsAffineHom (t.app i) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [AlgebraicGeometry.IsAffineHom f] :
+    ∃ i : I, AlgebraicGeometry.IsAffineHom (t.app i) := by
   classical
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
   have hπt : ∀ i : I, c.π.app i ≫ t.app i = f := fun i ↦ by
@@ -149,33 +151,33 @@ theorem exists_isAffineHom_app_of_isLimit (D : I ⥤ Scheme.{u})
     (fun V : S.affineOpens ↦ (V : Set S)) (fun V ↦ V.val.is_open')
     fun x _ ↦ Set.mem_iUnion.2 (hmem x)
   have key : ∀ V : S.affineOpens, ∃ (j : I) (g : j ⟶ i₀),
-      IsAffineOpen (D.map g ⁻¹ᵁ t.app i₀ ⁻¹ᵁ (V : S.Opens)) := by
+      AlgebraicGeometry.IsAffineOpen (D.map g ⁻¹ᵁ t.app i₀ ⁻¹ᵁ (V : S.Opens)) := by
     intro V
     set U : (D.obj i₀).Opens := t.app i₀ ⁻¹ᵁ (V : S.Opens) with hU
     have : QuasiSeparatedSpace (((Functor.const I).obj S).obj i₀) := ‹_›
     have hUc : IsCompact (U : Set (D.obj i₀)) :=
-      QuasiCompact.isCompact_preimage (f := t.app i₀) _ V.val.is_open' V.property.isCompact
-    have hcomp (a : Over i₀) : CompactSpace ((opensDiagram D i₀ U).obj a) :=
+      AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := t.app i₀) _ V.val.is_open' V.property.isCompact
+    have hcomp (a : Over i₀) : CompactSpace ((AlgebraicGeometry.opensDiagram D i₀ U).obj a) :=
       isCompact_iff_compactSpace.mp
-        (QuasiCompact.isCompact_preimage (f := D.map a.hom) _ U.is_open' hUc)
-    have hqs (a : Over i₀) : QuasiSeparatedSpace ((opensDiagram D i₀ U).obj a) :=
+        (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := D.map a.hom) _ U.is_open' hUc)
+    have hqs (a : Over i₀) : QuasiSeparatedSpace ((AlgebraicGeometry.opensDiagram D i₀ U).obj a) :=
       (isQuasiSeparated_iff_quasiSeparatedSpace _ (D.map a.hom ⁻¹ᵁ U).is_open').mp
         (.of_quasiSeparatedSpace _)
-    have haff : IsAffine (opensCone D c i₀ U).pt := by
-      change IsAffine (c.π.app i₀ ⁻¹ᵁ U).toScheme
-      rw [hU, ← Scheme.Hom.comp_preimage, hπt i₀]
+    have haff : AlgebraicGeometry.IsAffine (AlgebraicGeometry.opensCone D c i₀ U).pt := by
+      change AlgebraicGeometry.IsAffine (c.π.app i₀ ⁻¹ᵁ U).toScheme
+      rw [hU, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, hπt i₀]
       exact V.property.preimage f
     obtain ⟨a, ha⟩ :=
-      Scheme.exists_isAffine_of_isLimit _ _ (isLimitOpensCone D c hc i₀ U)
+      AlgebraicGeometry.Scheme.exists_isAffine_of_isLimit _ _ (AlgebraicGeometry.isLimitOpensCone D c hc i₀ U)
     exact ⟨a.left, a.hom, ha⟩
   choose j g hj using key
   obtain ⟨i, hi⟩ := IsCofiltered.inf_objs_exists (σ.image j)
   replace hi : ∀ V ∈ σ, i ⟶ j V := fun V hV ↦ (hi (Finset.mem_image_of_mem j hV)).some
-  refine ⟨i, isAffineHom_of_forall_exists_isAffineOpen (t.app i) fun x ↦ ?_⟩
+  refine ⟨i, AlgebraicGeometry.isAffineHom_of_forall_exists_isAffineOpen (t.app i) fun x ↦ ?_⟩
   obtain ⟨V, hVσ, hxV⟩ := Set.mem_iUnion₂.mp (hσ (Set.mem_univ x))
   refine ⟨(V : S.Opens), hxV, V.property, ?_⟩
-  rw [← EventuallyAffine.map_comp_app t (hi V hVσ ≫ g V), Scheme.Hom.comp_preimage, D.map_comp,
-    Scheme.Hom.comp_preimage]
+  rw [← EventuallyAffine.map_comp_app t (hi V hVσ ≫ g V), AlgebraicGeometry.Scheme.Hom.comp_preimage, D.map_comp,
+    AlgebraicGeometry.Scheme.Hom.comp_preimage]
   exact (hj V).preimage (D.map (hi V hVσ))
 
 /-- **Stacks Tag 09ZM.** Let `lim D` be a cofiltered limit of quasi-compact and quasi-separated
@@ -188,12 +190,12 @@ The index category lives in the universe of the schemes; see
 independent index universes, and the module documentation for why no condition at all on the
 index category will do. -/
 @[sga "4 VII 5.4" "affine clause, partial"]
-theorem eventually_isAffineHom_of_isLimit (D : I ⥤ Scheme.{u})
+theorem eventually_isAffineHom_of_isLimit (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [IsAffineHom f] :
-    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), IsAffineHom (t.app j) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [AlgebraicGeometry.IsAffineHom f] :
+    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), AlgebraicGeometry.IsAffineHom (t.app j) := by
   obtain ⟨i, hi⟩ := exists_isAffineHom_app_of_isLimit D t c hc f hf
   exact ⟨i, fun g ↦ EventuallyAffine.isAffineHom_app_of_hom t g hi⟩
 
@@ -203,25 +205,25 @@ section InitiallySmall
 
 variable {I : Type uI} [Category.{v} I] [IsCofiltered I]
   [LocallySmall.{u} I] [InitiallySmall.{u} I]
-  {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+  {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
 
 /-- `AlgebraicGeometry.exists_isAffineHom_app_of_isLimit` with the index universes independent of
 the scheme universe, at the cost of `CategoryTheory.LocallySmall.{u}` and
 `CategoryTheory.InitiallySmall.{u}` on the index category. See the module documentation for why
 some such condition is necessary. -/
-theorem exists_isAffineHom_app_of_isLimit_of_initiallySmall (D : I ⥤ Scheme.{u})
+theorem exists_isAffineHom_app_of_isLimit_of_initiallySmall (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [IsAffineHom f] :
-    ∃ i : I, IsAffineHom (t.app i) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [AlgebraicGeometry.IsAffineHom f] :
+    ∃ i : I, AlgebraicGeometry.IsAffineHom (t.app i) := by
   set A := CofilteredInitialModel.{u} I
   set φ : A ⥤ I := fromCofilteredInitialModel.{u} I with hφ
-  let D' : A ⥤ Scheme.{u} := φ ⋙ D
+  let D' : A ⥤ AlgebraicGeometry.Scheme.{u} := φ ⋙ D
   let t' : D' ⟶ (Functor.const A).obj S :=
     { app a := t.app (φ.obj a)
       naturality a b h := by simp [D'] }
-  have h₁ : ∀ {a b : A} (h : a ⟶ b), IsAffineHom (D'.map h) := by
+  have h₁ : ∀ {a b : A} (h : a ⟶ b), AlgebraicGeometry.IsAffineHom (D'.map h) := by
     intros; dsimp [D']; infer_instance
   have h₂ : ∀ a : A, CompactSpace (D'.obj a) := by intro a; dsimp [D']; infer_instance
   have h₃ : ∀ a : A, QuasiSeparatedSpace (D'.obj a) := by intro a; dsimp [D']; infer_instance
@@ -237,12 +239,12 @@ of the scheme universe, at the cost of `CategoryTheory.LocallySmall.{u}` and
 `CategoryTheory.InitiallySmall.{u}` on the index category. See the module documentation for why
 some such condition is necessary. -/
 @[stacks 09ZM]
-theorem eventually_isAffineHom_of_isLimit_of_initiallySmall (D : I ⥤ Scheme.{u})
+theorem eventually_isAffineHom_of_isLimit_of_initiallySmall (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [IsAffineHom f] :
-    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), IsAffineHom (t.app j) := by
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [AlgebraicGeometry.IsAffineHom f] :
+    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), AlgebraicGeometry.IsAffineHom (t.app j) := by
   obtain ⟨i, hi⟩ := exists_isAffineHom_app_of_isLimit_of_initiallySmall D t c hc f hf
   exact ⟨i, fun g ↦ EventuallyAffine.isAffineHom_app_of_hom t g hi⟩
 
@@ -251,20 +253,21 @@ end InitiallySmall
 section EssentiallySmall
 
 variable {I : Type uI} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-  {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
+  {S : AlgebraicGeometry.Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
 
 /-- `AlgebraicGeometry.eventually_isAffineHom_of_isLimit_of_initiallySmall` under the single
 hypothesis `CategoryTheory.EssentiallySmall.{u} I`, which implies the pair of hypotheses of that
 version. -/
-theorem eventually_isAffineHom_of_isLimit_of_essentiallySmall (D : I ⥤ Scheme.{u})
+theorem eventually_isAffineHom_of_isLimit_of_essentiallySmall (D : I ⥤ AlgebraicGeometry.Scheme.{u})
     (t : D ⟶ (Functor.const I).obj S) (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const I).map f)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [IsAffineHom f] :
-    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), IsAffineHom (t.app j) :=
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [AlgebraicGeometry.IsAffineHom f] :
+    ∃ i : I, ∀ {j : I} (_ : j ⟶ i), AlgebraicGeometry.IsAffineHom (t.app j) :=
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
   eventually_isAffineHom_of_isLimit_of_initiallySmall D t c hc f hf
 
 end EssentiallySmall
 
 end AlgebraicGeometry
+end Stacks

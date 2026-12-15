@@ -44,16 +44,18 @@ complex and tensor products commute with the filtered colimits defining the stal
 * `AlgebraicGeometry.Space.chartTensorVanishingSieve_mem`: local injectivity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite Algebra
-  TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite _root_.Algebra _root_.CategoryTheory.Algebra
+  _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-- The algebra structure `R → A` of a diagram of charts. -/
@@ -211,7 +213,7 @@ theorem chartDiagramRestrictO_map {U₁ U₂ : Over d.U} (g : U₂ ⟶ U₁)
 
 /-- Restriction of `𝒪_X(U) ⊗_A H` along a morphism of charts over `V`. -/
 abbrev chartRestrictTensor {U₁ U₂ : Over d.U} (g : U₂ ⟶ U₁) :=
-  Point.restrictTensor (chartStructurePresheaf B S hS f d) (chartDiagramRestrictO B S hS f d)
+  CategoryTheory.GrothendieckTopology.Point.restrictTensor (chartStructurePresheaf B S hS f d) (chartDiagramRestrictO B S hS f d)
     (chartDiagramRestrictO_map B S hS f d) (chartH1 B S hS f d) g
 
 /-- **`τ` commutes with restriction.** -/
@@ -233,7 +235,7 @@ theorem chartH1Tensor_restrict {U₁ U₂ : Over d.U} (g : U₂ ⟶ U₁)
     (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op U₂.left)
   induction t using TensorProduct.inductionOn with
   | tmul s h =>
-    rw [Point.restrictTensor_tmul, chartH1Tensor_tmul, chartH1Tensor_tmul]
+    rw [CategoryTheory.GrothendieckTopology.Point.restrictTensor_tmul, chartH1Tensor_tmul, chartH1Tensor_tmul]
     refine (Stacks.NaiveCotangent.h1CotangentMapOfSquare_smul _ _ _ s _).trans ?_
     exact congrArg (_ • ·) (chartH1Map_restrict B S hS f d g h)
   | add a b ha hb =>
@@ -347,7 +349,7 @@ theorem chartGermH1_chartH1Map (U : Over d.U) (q : (chartStalkPoint B S hS f d p
 
 /-- The germ map on tensor products at a lift of the point into a chart over `V`. -/
 abbrev chartGermTensor (U : Over d.U) (q : (chartStalkPoint B S hS f d p).fiber.obj U) :=
-  Point.germTensor (chartStalkPoint B S hS f d p) (chartStructurePresheaf B S hS f d)
+  CategoryTheory.GrothendieckTopology.Point.germTensor (chartStalkPoint B S hS f d p) (chartStructurePresheaf B S hS f d)
     (chartDiagramRestrictO B S hS f d) (chartStalkGerm B S hS f d p)
     (toPresheafFiber_chartDiagramRestrictO B S hS f d p) (chartH1 B S hS f d) U q
 
@@ -401,7 +403,7 @@ theorem chartGermH1_chartH1Tensor (U : Over d.U) (q : (chartStalkPoint B S hS f 
     (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op U.left)
   induction t using TensorProduct.inductionOn with
   | tmul s h =>
-    rw [chartH1Tensor_tmul, Point.germTensor_tmul, chartStalkH1BaseChange_tmul]
+    rw [chartH1Tensor_tmul, CategoryTheory.GrothendieckTopology.Point.germTensor_tmul, chartStalkH1BaseChange_tmul]
     refine (Stacks.NaiveCotangent.h1CotangentMapOfSquare_smul _ _ _ s _).trans ?_
     exact congrArg (_ • ·) (chartGermH1_chartH1Map B S hS f d p U q h)
   | add a b ha hb =>
@@ -409,8 +411,8 @@ theorem chartGermH1_chartH1Tensor (U : Over d.U) (q : (chartStalkPoint B S hS f 
 
 /-- **Stacks 0D08 at the point: the base change map is bijective.** -/
 theorem chartStalkH1BaseChange_bijective
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     Function.Bijective (chartStalkH1BaseChange B S hS f d p) := by
   let := chartDiagramAlgebraInst B S hS f d
   let := (chartStalkGerm B S hS f d p).toAlgebra
@@ -513,8 +515,8 @@ def chartFiberLift (U : Over d.U) {x : GeometricPoint B S hS X.obj}
       ((etaleSitePoint B S hS X.obj x X.property).fiber.map U.hom p)).fiber.obj U :=
   ⟨p, (FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).2 rfl⟩
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-  (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+variable (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+  (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
 
 /-- The arrows along which an element of `𝒪_X(U) ⊗_A H` restricts to zero. -/
 def chartTensorVanishingSieve (U : Over d.U)
@@ -526,7 +528,7 @@ def chartTensorVanishingSieve (U : Over d.U)
   arrows _ g := chartRestrictTensor B S hS f d g t = 0
   downward_closed := by
     intro U₁ U₂ g hg k
-    rw [Point.restrictTensor_comp]
+    rw [CategoryTheory.GrothendieckTopology.Point.restrictTensor_comp]
     exact (congrArg _ hg).trans (map_zero _)
 
 include hU hW in
@@ -545,7 +547,7 @@ theorem chartTensorVanishingSieve_mem (U : Over d.U)
     rw [← chartGermH1_chartH1Tensor, ht, map_zero]
   have h1 : chartGermTensor B S hS f d p₀ U (chartFiberLift B S hS f d U p) t = 0 :=
     (chartStalkH1BaseChange_bijective B S hS f d p₀ hU hW).injective (h0.trans (map_zero _).symm)
-  obtain ⟨U', g, q, hq, hg⟩ := Point.exists_restrictTensor_eq_zero (chartStalkPoint B S hS f d p₀)
+  obtain ⟨U', g, q, hq, hg⟩ := CategoryTheory.GrothendieckTopology.Point.exists_restrictTensor_eq_zero (chartStalkPoint B S hS f d p₀)
     (chartStructurePresheaf B S hS f d) (chartDiagramRestrictO B S hS f d)
     (chartDiagramRestrictO_map B S hS f d) (chartStalkGerm B S hS f d p₀)
     (toPresheafFiber_chartDiagramRestrictO B S hS f d p₀) (chartH1 B S hS f d)
@@ -581,7 +583,7 @@ theorem chartTensorLiftSieve_mem (U : Over d.U)
   let q := chartFiberLift B S hS f d U p
   obtain ⟨ξ, hξ⟩ := (chartStalkH1BaseChange_bijective B S hS f d p₀ hU hW).surjective
     (chartGermH1 B S hS f d p₀ U q z)
-  obtain ⟨U₁, g₁, q₁, hq₁, t₁, ht₁⟩ := Point.exists_germTensor_eq (chartStalkPoint B S hS f d p₀)
+  obtain ⟨U₁, g₁, q₁, hq₁, t₁, ht₁⟩ := CategoryTheory.GrothendieckTopology.Point.exists_germTensor_eq (chartStalkPoint B S hS f d p₀)
     (chartStructurePresheaf B S hS f d) (chartDiagramRestrictO B S hS f d)
     (chartStalkGerm B S hS f d p₀) (toPresheafFiber_chartDiagramRestrictO B S hS f d p₀)
     (chartH1 B S hS f d) q ξ
@@ -603,3 +605,4 @@ theorem chartTensorLiftSieve_mem (U : Over d.U)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

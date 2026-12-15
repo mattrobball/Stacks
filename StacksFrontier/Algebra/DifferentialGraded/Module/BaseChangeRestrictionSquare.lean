@@ -103,9 +103,10 @@ the modules are taken in a single universe.
   orthogonality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u
@@ -249,13 +250,13 @@ instance isIso_baseChangeStructureTensorTrans_app
 
 /-- The differential graded modules with property (P), read as a property of objects of
 `K(A, d)`. -/
-def propertyPObjects : ObjectProperty (HomotopyCategory A) :=
+def propertyPObjects : ObjectProperty (Stacks.DifferentialGradedModule.HomotopyCategory A) :=
   fun X => Nonempty (PropertyPFiltration X.as)
 
 /-- **Stacks 09KP on the homotopy category.** Every object of `K(A, d)` receives a
 quasi-isomorphism from an object with property (P). -/
-theorem exists_propertyPObjects_resolution (X : HomotopyCategory A) :
-    ∃ (Y : HomotopyCategory A) (_ : propertyPObjects A Y) (f : Y ⟶ X),
+theorem exists_propertyPObjects_resolution (X : Stacks.DifferentialGradedModule.HomotopyCategory A) :
+    ∃ (Y : Stacks.DifferentialGradedModule.HomotopyCategory A) (_ : propertyPObjects A Y) (f : Y ⟶ X),
       quasiIsomorphisms' A f := by
   obtain ⟨P, f, hf, hFP⟩ := DifferentialGradedModule.exists_propertyP_resolution A X.as
   exact ⟨(toHomotopyCategory A).obj P, hFP, (toHomotopyCategory A).map f,
@@ -265,7 +266,7 @@ theorem exists_propertyPObjects_resolution (X : HomotopyCategory A) :
 being orthogonal on the left to the acyclic modules by Tag 09KM. -/
 theorem isIso_tensorFunctorToDerivedCategory_map_of_propertyPObjects
     {B : DifferentialGradedAlgebra.{u, u} R} (N : Bimodule A B)
-    {X Y : HomotopyCategory A} (f : X ⟶ Y) (hf : quasiIsomorphisms' A f)
+    {X Y : Stacks.DifferentialGradedModule.HomotopyCategory A} (f : X ⟶ Y) (hf : quasiIsomorphisms' A f)
     (hX : propertyPObjects A X) (hY : propertyPObjects A Y) :
     IsIso ((tensorFunctorToDerivedCategory N).map f) :=
   isIso_tensorFunctorToDerivedCategory_map_of_leftOrthogonal N f hf
@@ -332,7 +333,7 @@ theorem isIso_baseChangeStructureDerivedTrans
         (baseChangeBimodule (degreeZero R R) (degreeZero R R'))
         (baseChangeBimodule A (degreeZero R R'))
         (baseChangeStructureTensorTrans A R')) (quasiIsomorphisms' A) :=
-    LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+    CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
       (quasiIsomorphisms' A) (propertyPObjects A) (exists_propertyPObjects_resolution A)
       (tensorFunctorToDerivedCategory (baseChangeBimodule A (degreeZero R R')))
       (fun f hf hX hY => isIso_tensorFunctorToDerivedCategory_map_of_propertyPObjects A _ f hf
@@ -415,3 +416,4 @@ theorem derivedBaseChangeRestrictionSquare_bottom :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

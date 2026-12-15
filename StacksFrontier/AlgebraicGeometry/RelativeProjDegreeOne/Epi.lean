@@ -162,7 +162,7 @@ public theorem mapSection_degreeOneSection (D : TwistData A) (U : S.Opens) (hU :
       (homOfLE (Scheme.Hom.image_mono ((relativeProj A).chart U hU) (le_top : V ≤ ⊤))).op w)
     (D.ψ_chart U hU 1 a₁))
   exact (mapSection_res D.chartData U hU ((1 : ℕ) : ℤ) (le_top : V ≤ ⊤)
-    (degreeSection (A.grading U) 1
+    (ProjectiveSpectrum.Proj.degreeSection (A.grading U) 1
       ⟨DirectSum.of (A.sectionPieces U) 1 a₁, A.of_mem_grading U a₁⟩)).symm
 
 /-- A morphism of sheaves of modules on a scheme commutes with restriction followed by the

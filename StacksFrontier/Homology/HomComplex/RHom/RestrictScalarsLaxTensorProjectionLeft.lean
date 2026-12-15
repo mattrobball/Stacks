@@ -29,15 +29,17 @@ opposite order to `CochainComplex.KFlat.ScalarBaseChange.baseChange_tensor_iso`.
 * [Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Functor.OplaxMonoidal
 open scoped TensorProduct
 
 universe u
 
 namespace CochainComplex.ExtendScalars
+open scoped _root_.CochainComplex
 
 variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
 
@@ -299,3 +301,4 @@ end Complexes
 end CochainComplex.ExtendScalars
 
 end
+end Stacks

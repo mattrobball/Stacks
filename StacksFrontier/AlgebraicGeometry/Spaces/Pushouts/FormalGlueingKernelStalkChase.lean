@@ -146,9 +146,10 @@ finitely generated and `𝒪_{X,x̄} ⟶ 𝒪_{Y,ȳ}` is flat local with
 * [Stacks Project, Tag 0AEX](https://stacks.math.columbia.edu/tag/0AEX)
 * [Stacks Project, Tag 0414](https://stacks.math.columbia.edu/tag/0414)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -243,12 +244,13 @@ theorem isPullback_of_isIso_kernelMap_of_mono_cokernelMap {A A' C C' : 𝒜} {u 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section CartesianForm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 0AER as a cartesian square.**  Let `f : Y ⟶ X` be a morphism of algebraic spaces
@@ -284,13 +286,13 @@ theorem isPullback_directImageStalkMap (f : Y ⟶ X) (Z : ClosedSubspaces B S hS
       ((smallEtaleAbelianDirectImageStalkMap B S hS f y).app
         (smallEtaleAbelianRestrictionPushforward B S hS f Z G)) :=
   have h := isIso_kernelMap_and_mono_cokernelMap_directImageStalkMap B S hS f Z hint hinj y G
-  isPullback_of_isIso_kernelMap_of_mono_cokernelMap _ h.1 h.2
+  CategoryTheory.Limits.isPullback_of_isIso_kernelMap_of_mono_cokernelMap _ h.1 h.2
 
 end CartesianForm
 
 namespace FormalGlueingSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-- **In Situation 0AEV the projection `f^{-1}Z ⟶ Z` is integral.**  It is an isomorphism by
@@ -343,3 +345,4 @@ end FormalGlueingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

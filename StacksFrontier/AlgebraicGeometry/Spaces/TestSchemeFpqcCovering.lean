@@ -57,24 +57,26 @@ scheme of `T` obtained by choice.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A point of the target of a cartesian square of schemes and a point of its source with the
 same image in the common base are the images of a point of the fibre product. -/
-private theorem exists_preimage_snd_of_isPullback {P A A' X : Scheme.{u}} {p₁ : P ⟶ A}
+private theorem exists_preimage_snd_of_isPullback {P A A' X : AlgebraicGeometry.Scheme.{u}} {p₁ : P ⟶ A}
     {p₂ : P ⟶ A'} {f : A ⟶ X} {f' : A' ⟶ X} (sq : IsPullback p₁ p₂ f f')
     (a : A) (a' : A') (h : f a = f' a') : ∃ p : P, p₂ p = a' := by
-  obtain ⟨z, -, hz⟩ := Scheme.Pullback.exists_preimage_pullback a a' h
+  obtain ⟨z, -, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback a a' h
   refine ⟨sq.isoPullback.inv z, ?_⟩
-  rwa [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd]
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_snd]
 
 /-- Every point of the scheme underlying a test scheme over `Y` is the image of a point of the
 source of some arrow of a sieve saturated for the fpqc precoverage on the test schemes.
@@ -83,7 +85,7 @@ This is the inductive step-by-step form of
 `AlgebraicGeometry.Space.exists_mem_arrows_of_mem_fpqcTopology`. -/
 private theorem exists_mem_arrows_of_saturate {Y : AlgebraicSpaces B S hS}
     {T : SchemesOver Y} {R : Sieve T}
-    (hR : (Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)).Saturate T R) :
+    (hR : (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (testSchemeFunctor Y)).Saturate T R) :
     ∀ x : (testSchemeFunctor Y).obj T,
       ∃ (T' : SchemesOver Y) (g : T' ⟶ T), R.arrows g ∧
         ∃ t : (testSchemeFunctor Y).obj T', (testSchemeFunctor Y).map g t = x := by
@@ -92,8 +94,8 @@ private theorem exists_mem_arrows_of_saturate {Y : AlgebraicSpaces B S hS}
     intro x
     obtain ⟨ι, C, c, rfl⟩ := P.exists_eq_ofArrows
     rw [Precoverage.mem_comap_iff, Presieve.map_ofArrows] at hP
-    obtain ⟨i, t, ht⟩ := ((Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).mp
-      (Scheme.propQCPrecoverage_le_precoverage (P := @Flat) _ hP)).1 x
+    obtain ⟨i, t, ht⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).mp
+      (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) _ hP)).1 x
     exact ⟨C i, c i, Sieve.le_generate _ _ _ (Presieve.ofArrows.mk i), t, ht⟩
   | top X => exact fun x ↦ ⟨X, 𝟙 X, trivial, x, by simp⟩
   | pullback X V _ T' f ih =>
@@ -122,7 +124,7 @@ private theorem exists_mem_arrows_of_saturate {Y : AlgebraicSpaces B S hS}
     obtain ⟨A, g, hg, t, ht⟩ := ihV x
     obtain ⟨A', h, hh, s, hs⟩ := ihW hg t
     refine ⟨A', h ≫ g, hh, s, ?_⟩
-    rw [Functor.map_comp, Scheme.Hom.comp_apply, hs, ht]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hs, ht]
 
 /-- **Every point of a test scheme is covered by an arrow of a covering sieve.** If `R` is a
 covering sieve of a test scheme `T` over an algebraic space `Y` for the fpqc topology on the
@@ -157,3 +159,4 @@ theorem exists_jointlySurjective_family_of_mem_fpqcTopology {Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

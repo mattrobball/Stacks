@@ -105,20 +105,20 @@ variable {R : Type w} [CommRing R]
 
 /-- Tensoring modules on the right by `N` agrees with tensoring on the left by `N`, by the
 symmetry of the tensor product of modules. -/
-noncomputable def sectionTensorRightIsoLeft (N : ModuleCat.{a} R) :
-    sectionTensorRight R N ≅ moduleTensorLeft N :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRightIsoLeft (N : ModuleCat.{a} R) :
+    Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N ≅ moduleTensorLeft N :=
   NatIso.ofComponents (fun M => (TensorProduct.comm R M N).toModuleIso)
     fun _ => ModuleCat.hom_ext <| TensorProduct.ext' fun _ _ => rfl
 
 /-- **Tensoring modules on the right by a fixed module preserves every colimit.** It is the
 symmetry of tensoring on the left, which is a left adjoint, its right adjoint being the hom
 functor out of the fixed module. -/
-instance preservesColimit_sectionTensorRight {J : Type t} [Category.{t'} J]
+instance _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.preservesColimit_sectionTensorRight {J : Type t} [Category.{t'} J]
     (K : J ⥤ ModuleCat.{a} R) (N : ModuleCat.{a} R) :
-    PreservesColimit K (sectionTensorRight R N) :=
+    PreservesColimit K (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N) :=
   letI : PreservesColimitsOfSize.{t', t} (moduleTensorLeft N) :=
     (moduleTensorAdjunction N).leftAdjoint_preservesColimits
-  preservesColimit_of_natIso K (sectionTensorRightIsoLeft N).symm
+  preservesColimit_of_natIso K (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRightIsoLeft N).symm
 
 /-- **Tensoring modules on the right by `N` commutes with a coproduct**, since it preserves
 colimits.
@@ -126,35 +126,35 @@ colimits.
 The index type lies in its own universe `t`, bounded by the module universe — which is what
 makes both coproducts exist, and is the only hypothesis the coproduct model of extension from a
 slice carries either. -/
-noncomputable def sectionTensorRightSigmaIso {ι : Type t} [UnivLE.{t, a}]
+noncomputable def _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRightSigmaIso {ι : Type t} [UnivLE.{t, a}]
     (fam : ι → ModuleCat.{a} R) (N : ModuleCat.{a} R) :
-    (sectionTensorRight R N).obj (∐ fam) ≅ ∐ fun i => (sectionTensorRight R N).obj (fam i) :=
-  preservesColimitIso (sectionTensorRight R N) (Discrete.functor fam) ≪≫
+    (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N).obj (∐ fam) ≅ ∐ fun i => (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N).obj (fam i) :=
+  preservesColimitIso (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N) (Discrete.functor fam) ≪≫
     HasColimit.isoOfNatIso (Discrete.natIso fun _ => Iso.refl _)
 
 /-- The comparison of `sectionTensorRightSigmaIso` carries the image of a summand inclusion to
 the corresponding summand inclusion. -/
 @[reassoc]
-lemma map_ι_comp_sectionTensorRightSigmaIso_hom {ι : Type t} [UnivLE.{t, a}]
+lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.map_ι_comp_sectionTensorRightSigmaIso_hom {ι : Type t} [UnivLE.{t, a}]
     (fam : ι → ModuleCat.{a} R) (N : ModuleCat.{a} R) (i : ι) :
-    (sectionTensorRight R N).map (Sigma.ι fam i) ≫ (sectionTensorRightSigmaIso fam N).hom =
-      Sigma.ι (fun j => (sectionTensorRight R N).obj (fam j)) i := by
-  simp [sectionTensorRightSigmaIso]
+    (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N).map (Sigma.ι fam i) ≫ (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRightSigmaIso fam N).hom =
+      Sigma.ι (fun j => (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N).obj (fam j)) i := by
+  simp [Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRightSigmaIso]
 
 /-- The inverse form of `map_ι_comp_sectionTensorRightSigmaIso_hom`. -/
 @[reassoc]
-lemma ι_comp_sectionTensorRightSigmaIso_inv {ι : Type t} [UnivLE.{t, a}]
+lemma _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.ι_comp_sectionTensorRightSigmaIso_inv {ι : Type t} [UnivLE.{t, a}]
     (fam : ι → ModuleCat.{a} R) (N : ModuleCat.{a} R) (i : ι) :
-    Sigma.ι (fun j => (sectionTensorRight R N).obj (fam j)) i ≫
-        (sectionTensorRightSigmaIso fam N).inv =
-      (sectionTensorRight R N).map (Sigma.ι fam i) :=
-  (Iso.comp_inv_eq _).2 (map_ι_comp_sectionTensorRightSigmaIso_hom fam N i).symm
+    Sigma.ι (fun j => (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N).obj (fam j)) i ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRightSigmaIso fam N).inv =
+      (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.sectionTensorRight R N).map (Sigma.ι fam i) :=
+  (Iso.comp_inv_eq _).2 (Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules.map_ι_comp_sectionTensorRightSigmaIso_hom fam N i).symm
 
 end AlgebraicGeometry.SheafOfModules.PresheafOfModules
 
 namespace Stacks.Sites.OverModules
 
-open AlgebraicGeometry.SheafOfModules.PresheafOfModules (sectionTensorRight
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules.PresheafOfModules (sectionTensorRight
   sectionTensorRightSigmaIso map_ι_comp_sectionTensorRightSigmaIso_hom
   ι_comp_sectionTensorRightSigmaIso_inv tensorRight)
 

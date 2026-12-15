@@ -37,11 +37,13 @@ both sites, this file constructs the direct image with sections in `u`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe r u v₁ v₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type v₁} [Category.{u} C] [EssentiallySmall.{u} C] {D : Type v₂} [Category.{u} D]
   (f : C ⥤ D)
@@ -219,3 +221,4 @@ def directImageSmallCompComparisonIso :
 end Comparison
 
 end SheafOfModules
+end Stacks

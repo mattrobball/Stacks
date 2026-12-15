@@ -42,13 +42,15 @@ admissible blowups.
 * [Stacks Project, Tag 080D](https://stacks.math.columbia.edu/tag/080D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The standing situation for the strict-transform problem: a quasi-coherent module on a
 scheme over a quasi-compact and quasi-separated base, a quasi-compact open of the base, and a
@@ -56,11 +58,11 @@ property of pairs (morphism, module) that is invariant under isomorphism and sta
 admissible strict transform. -/
 structure StrictTransformProblem where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   [compactSpace : CompactSpace S]
   [quasiSeparatedSpace : QuasiSeparatedSpace S]
   /-- The scheme carrying the module. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism of the triple. -/
   f : X ⟶ S
   /-- The module to be transformed. -/
@@ -71,15 +73,15 @@ structure StrictTransformProblem where
   /-- The distinguished open is quasi-compact. -/
   compact_U : IsCompact (U : Set S)
   /-- The property sought for the transformed triple. -/
-  P : {Y T : Scheme.{u}} → (Y ⟶ T) → Y.Modules → Prop
+  P : {Y T : AlgebraicGeometry.Scheme.{u}} → (Y ⟶ T) → Y.Modules → Prop
   /-- The property depends only on the isomorphism class of the pair. -/
-  invariant_under_iso : ∀ {Y T Y₂ T₂ : Scheme.{u}}
+  invariant_under_iso : ∀ {Y T Y₂ T₂ : AlgebraicGeometry.Scheme.{u}}
     (g : Y ⟶ T) (g₂ : Y₂ ⟶ T₂) (G : Y.Modules) (G₂ : Y₂.Modules)
     (eY : Y ≅ Y₂) (eT : T ≅ T₂), g ≫ eT.hom = eY.hom ≫ g₂ →
-      (G ≅ (Scheme.Modules.pullback eY.hom).obj G₂) → (P g G ↔ P g₂ G₂)
+      (G ≅ (AlgebraicGeometry.Scheme.Modules.pullback eY.hom).obj G₂) → (P g G ↔ P g₂ G₂)
   /-- The property persists under the strict transform along a blowup whose centre is
   admissible relative to the inverse image of the distinguished open. -/
-  stable : ∀ {Y T : Scheme.{u}} [CompactSpace T] [QuasiSeparatedSpace T]
+  stable : ∀ {Y T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T] [QuasiSeparatedSpace T]
     (g : Y ⟶ T) (G : Y.Modules) [G.IsQuasicoherent] (p : T ⟶ S)
     (_hV : IsCompact ((p ⁻¹ᵁ U : T.Opens) : Set T)) (I : T.IdealSheafData),
     FinitePresentation I.subschemeι →
@@ -109,3 +111,4 @@ theorem StrictTransformProblem.isSolvable_of_property (D : StrictTransformProble
 end AlgebraicGeometry
 
 end
+end Stacks

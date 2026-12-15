@@ -33,23 +33,25 @@ This is the affine case of the descent of perfect objects along a limit of algeb
 * [Stacks Project, Tag 0BC7](https://stacks.math.columbia.edu/tag/0BC7)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] HasDerivedCategory.standard
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`𝒪_X ⊗_A C` descends along a filtered colimit `A = colim A_i` of base rings.** With
 `g_i : X ⟶ X_i` and `ψ_i : A_i ⟶ Γ(X_i, 𝒪)` compatible with `ψ : A ⟶ Γ(X, 𝒪)`, an object
@@ -107,3 +109,4 @@ theorem exists_isPerfect_derivedPullback_iso_of_pointTensor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

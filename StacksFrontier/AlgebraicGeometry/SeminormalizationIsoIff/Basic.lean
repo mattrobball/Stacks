@@ -75,6 +75,7 @@ so under a hypothesis the tag does not have.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -82,13 +83,14 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The chosen initial object of the seminormalization category is reduced: its reduction is
 again an object of the category, so initiality makes the canonical closed immersion from the
 reduction an isomorphism. -/
-instance isReduced_initial_seminormalizationCategory (X : Scheme.{u})
+instance isReduced_initial_seminormalizationCategory (X : AlgebraicGeometry.Scheme.{u})
     [HasInitial (SeminormalizationCategory X)] :
-    IsReduced (initial (SeminormalizationCategory X)).obj.left := by
+    AlgebraicGeometry.IsReduced (initial (SeminormalizationCategory X)).obj.left := by
   let I : SeminormalizationCategory X := initial (SeminormalizationCategory X)
   let P := I.obj.left
   let r : P.nilradical.subscheme ⟶ P := P.nilradical.subschemeι
@@ -98,7 +100,7 @@ instance isReduced_initial_seminormalizationCategory (X : Scheme.{u})
         r I.obj.hom (inferInstance) I.property.1, by
         intro z
         change IsIso ((r ≫ I.obj.hom).residueFieldMap z)
-        rw [Scheme.residueFieldMap_comp]
+        rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
         exact IsIso.comp_isIso' (I.property.2 (r z))
           (residueFieldMap_isIso_of_isClosedImmersion r z)⟩⟩
   let m := initial.to redObj
@@ -109,17 +111,17 @@ instance isReduced_initial_seminormalizationCategory (X : Scheme.{u})
   have hrg : r ≫ g = 𝟙 P.nilradical.subscheme := by
     exact (cancel_mono r).mp (by simp [Category.assoc, hgr])
   let : IsIso r := ⟨g, hrg, hgr⟩
-  let : IsReduced P.nilradical.subscheme := by
-    simpa only [← Scheme.IdealSheafData.vanishingIdeal_top] using
+  let : AlgebraicGeometry.IsReduced P.nilradical.subscheme := by
+    simpa only [← AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := P) ⊤
-  let : IsOpenImmersion (inv r) := inferInstance
+  let : AlgebraicGeometry.IsOpenImmersion (inv r) := inferInstance
   exact AlgebraicGeometry.isReduced_of_isOpenImmersion (inv r)
 
 /-- A ring map whose spectrum map is a universal homeomorphism is injective when the source
 is reduced: dominance forces its kernel into the nilradical, which is zero. -/
 theorem injective_of_universalHomeomorphism_of_isReduced
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) [_root_.IsReduced R]
-    (hU : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom f).op)) :
+    (hU : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op)) :
     Function.Injective f := by
   have hsurj : Function.Surjective (PrimeSpectrum.comap f) := by
     have h := MorphismProperty.universally_le _ _ hU.universally_isHomeomorph
@@ -132,10 +134,10 @@ theorem injective_of_universalHomeomorphism_of_isReduced
 
 /-- If a composite induces an isomorphism on a residue field and the second map does too at the
 image point, then so does the first map. -/
-private theorem isIso_residueFieldMap_of_isIso_comp_right {X Y Z : Scheme.{u}} (f : X ⟶ Y)
+private theorem isIso_residueFieldMap_of_isIso_comp_right {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) (x : X) [IsIso (g.residueFieldMap (f x))]
     (h : IsIso ((f ≫ g).residueFieldMap x)) : IsIso (f.residueFieldMap x) := by
-  rw [Scheme.residueFieldMap_comp] at h
+  rw [AlgebraicGeometry.Scheme.residueFieldMap_comp] at h
   let : IsIso (g.residueFieldMap (f x) ≫ f.residueFieldMap x) := h
   exact IsIso.of_isIso_comp_left (g.residueFieldMap (f x)) (f.residueFieldMap x)
 
@@ -145,9 +147,9 @@ is bijective. -/
 theorem bijective_of_universalHomeomorphism_of_residueFieldMap_isIso
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
     (hR : IsSeminormalRing R) [_root_.IsReduced S]
-    (hU : UniversalHomeomorphism (Scheme.Spec.map (CommRingCat.ofHom f).op))
-    (hres : ∀ x : Spec (CommRingCat.of S),
-      IsIso ((Scheme.Spec.map (CommRingCat.ofHom f).op).residueFieldMap x)) :
+    (hU : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op))
+    (hres : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of S),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op).residueFieldMap x)) :
     Function.Bijective f := by
   let : _root_.IsReduced R := seminormalRing_isReduced hR
   have hf : Function.Injective f :=
@@ -164,21 +166,21 @@ theorem bijective_of_universalHomeomorphism_of_residueFieldMap_isIso
   let e : R ≃+* A := RingEquiv.ofBijective g
     ⟨(fun x y h => hf (congrArg Subtype.val h)), RingHom.rangeRestrict_surjective f⟩
   have : IsIso (CommRingCat.ofHom g) := e.toCommRingCatIso.isIso_hom
-  let ug := Scheme.Spec.map (CommRingCat.ofHom g).op
-  let ui := Scheme.Spec.map (CommRingCat.ofHom i).op
-  have : IsIso ug := Functor.map_isIso Scheme.Spec _
+  let ug := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom g).op
+  let ui := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op
+  have : IsIso ug := Functor.map_isIso AlgebraicGeometry.Scheme.Spec _
   have hUg : UniversalHomeomorphism ug := universalHomeomorphism_of_isIso ug
-  have hcomp : ui ≫ ug = Scheme.Spec.map (CommRingCat.ofHom f).op := by
+  have hcomp : ui ≫ ug = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom f).op := by
     have hgi' := congrArg (fun q => q.op) hgi
-    simpa only [CategoryTheory.op_comp, Scheme.Spec.map_comp] using
-      congrArg (fun q => Scheme.Spec.map q) hgi'
+    simpa only [CategoryTheory.op_comp, AlgebraicGeometry.Scheme.Spec.map_comp] using
+      congrArg (fun q => AlgebraicGeometry.Scheme.Spec.map q) hgi'
   let : MorphismProperty.HasOfPostcompProperty
       (@UniversalHomeomorphism.{u}) (@UniversalHomeomorphism.{u}) :=
     universalHomeomorphism_hasTwoOutOfThreeProperty.toHasOfPostcompProperty
   have hUi : UniversalHomeomorphism ui := by
     apply MorphismProperty.of_postcomp _ ui ug hUg
     simpa [hcomp] using hU
-  have hresI : ∀ x : Spec (CommRingCat.of S), IsIso (ui.residueFieldMap x) := fun x =>
+  have hresI : ∀ x : AlgebraicGeometry.Spec (CommRingCat.of S), IsIso (ui.residueFieldMap x) := fun x =>
     isIso_residueFieldMap_of_isIso_comp_right ui ug x (by rw [hcomp]; exact hres x)
   let : UniversalHomeomorphism ui := hUi
   intro b
@@ -201,13 +203,13 @@ theorem bijective_of_universalHomeomorphism_of_residueFieldMap_isIso
 /-- The restriction of a subintegral map to an affine open of a seminormal target is an
 isomorphism, by the affine case. -/
 theorem isIso_morphismRestrict_of_isSeminormal_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hX : IsReduced X) (hY : IsSeminormal Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hX : AlgebraicGeometry.IsReduced X) (hY : IsSeminormal Y)
     (hU : UniversalHomeomorphism f) (hres : ∀ x : X, IsIso (f.residueFieldMap x))
     (V : Y.affineOpens) : IsIso (f ∣_ V) := by
-  have : IsIntegralHom f :=
+  have : AlgebraicGeometry.IsIntegralHom f :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hU |>.1
-  have : IsAffineHom f := inferInstance
-  let W : X.affineOpens := ⟨f ⁻¹ᵁ V.val, IsAffineOpen.preimage V.property f⟩
+  have : AlgebraicGeometry.IsAffineHom f := inferInstance
+  let W : X.affineOpens := ⟨f ⁻¹ᵁ V.val, AlgebraicGeometry.IsAffineOpen.preimage V.property f⟩
   let g : W.val.toScheme ⟶ V.val.toScheme := f ∣_ V.val
   have hgU : UniversalHomeomorphism g := by
     rw [universalHomeomorphism_iff] at hU ⊢
@@ -215,38 +217,38 @@ theorem isIso_morphismRestrict_of_isSeminormal_of_universalHomeomorphism
       (AlgebraicGeometry.isPullback_morphismRestrict f V.val).flip hU
   have hgres : ∀ z : W.val.toScheme, IsIso (g.residueFieldMap z) := fun z =>
     isIso_residueFieldMap_of_isIso_comp_right g V.val.ι z (by
-      rw [AlgebraicGeometry.morphismRestrict_ι, Scheme.residueFieldMap_comp]
+      rw [AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.residueFieldMap_comp]
       have : IsIso (W.val.ι.residueFieldMap z) := inferInstance
       exact IsIso.comp_isIso' (hres (W.val.ι z)) inferInstance)
   have hR' : IsSeminormalRing Γ(Y, V.val) := (isSeminormal_iff_forall_affineOpens Y).mp hY V
   have hR : IsSeminormalRing Γ(V.val.toScheme, ⊤) := by
     convert hR' using 1
-    rw [Scheme.Opens.toScheme_presheaf_obj, V.val.ι_image_top]
-  have : IsAffine V.val.toScheme := V.property
-  have : IsAffine W.val.toScheme := W.property
-  have : IsReduced W.val.toScheme := isReduced_of_isOpenImmersion W.val.ι
+    rw [AlgebraicGeometry.Scheme.Opens.toScheme_presheaf_obj, V.val.ι_image_top]
+  have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
+  have : AlgebraicGeometry.IsAffine W.val.toScheme := W.property
+  have : AlgebraicGeometry.IsReduced W.val.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion W.val.ι
   have : _root_.IsReduced Γ(W.val.toScheme, ⊤) := inferInstance
   let q := W.val.toScheme.isoSpec.inv
   let p := V.val.toScheme.isoSpec.hom
   let c := q ≫ g ≫ p
-  let φ := (Spec.fullyFaithful.preimage c).unop
-  have hSpecEq : Scheme.Spec.map φ.op = c := Spec.fullyFaithful.map_preimage c
-  have hSpec : UniversalHomeomorphism (Scheme.Spec.map φ.op) := by
+  let φ := (AlgebraicGeometry.Spec.fullyFaithful.preimage c).unop
+  have hSpecEq : AlgebraicGeometry.Scheme.Spec.map φ.op = c := AlgebraicGeometry.Spec.fullyFaithful.map_preimage c
+  have hSpec : UniversalHomeomorphism (AlgebraicGeometry.Scheme.Spec.map φ.op) := by
     rw [hSpecEq]
     let : UniversalHomeomorphism q := universalHomeomorphism_of_isIso _
     let : UniversalHomeomorphism p := universalHomeomorphism_of_isIso _
     exact (universalHomeomorphism_hasTwoOutOfThreeProperty).comp_mem (q ≫ g) p
       ((universalHomeomorphism_hasTwoOutOfThreeProperty).comp_mem q g inferInstance hgU)
       inferInstance
-  have hSpecRes : ∀ z : Spec (CommRingCat.of Γ(W.val.toScheme, ⊤)),
-      IsIso ((Scheme.Spec.map φ.op).residueFieldMap z) := by
+  have hSpecRes : ∀ z : AlgebraicGeometry.Spec (CommRingCat.of Γ(W.val.toScheme, ⊤)),
+      IsIso ((AlgebraicGeometry.Scheme.Spec.map φ.op).residueFieldMap z) := by
     intro z
     rw [hSpecEq]
     dsimp [c]
-    rw [Scheme.residueFieldMap_comp]
+    rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
     let : IsIso (q.residueFieldMap z) := inferInstance
     let : IsIso ((g ≫ p).residueFieldMap (q z)) := by
-      rw [Scheme.residueFieldMap_comp]
+      rw [AlgebraicGeometry.Scheme.residueFieldMap_comp]
       let : IsIso (g.residueFieldMap (q z)) := hgres (q z)
       let : IsIso (p.residueFieldMap (g (q z))) := inferInstance
       exact IsIso.comp_isIso' (inferInstance : IsIso (p.residueFieldMap (g (q z))))
@@ -257,7 +259,7 @@ theorem isIso_morphismRestrict_of_isSeminormal_of_universalHomeomorphism
     bijective_of_universalHomeomorphism_of_residueFieldMap_isIso φ.hom hR hSpec hSpecRes
   have : IsIso φ := (ConcreteCategory.isIso_iff_bijective φ).2 hb
   have : IsIso φ.op := (isIso_op_iff φ).2 inferInstance
-  have : IsIso (Scheme.Spec.map φ.op) := Functor.map_isIso Scheme.Spec φ.op
+  have : IsIso (AlgebraicGeometry.Scheme.Spec.map φ.op) := Functor.map_isIso AlgebraicGeometry.Scheme.Spec φ.op
   have : IsIso c := by rw [← hSpecEq]; infer_instance
   have : IsIso (g ≫ p) := IsIso.of_isIso_comp_left q _
   exact IsIso.of_isIso_comp_right g p
@@ -266,7 +268,7 @@ theorem isIso_morphismRestrict_of_isSeminormal_of_universalHomeomorphism
 which induces isomorphisms on all residue fields and whose target is seminormal is an
 isomorphism. -/
 theorem isIso_of_isSeminormal_target_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hX : IsReduced X) (hY : IsSeminormal Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hX : AlgebraicGeometry.IsReduced X) (hY : IsSeminormal Y)
     (hU : UniversalHomeomorphism f) (hres : ∀ x : X, IsIso (f.residueFieldMap x)) :
     IsIso f := by
   classical
@@ -274,7 +276,7 @@ theorem isIso_of_isSeminormal_target_of_universalHomeomorphism
     MorphismProperty.universally_le _ _ hU.universally_isHomeomorph
   have : IsIso f.base := (TopCat.isIso_iff_isHomeomorph _).mpr hbase
   let V : Y.affineCover.I₀ → Y.affineOpens := fun i =>
-    ⟨(Y.affineCover.f i).opensRange, isAffineOpen_opensRange (Y.affineCover.f i)⟩
+    ⟨(Y.affineCover.f i).opensRange, AlgebraicGeometry.isAffineOpen_opensRange (Y.affineCover.f i)⟩
   have hcover : ⨆ i, (V i : Y.Opens) = ⊤ := by
     apply TopologicalSpace.Opens.ext
     ext y
@@ -285,23 +287,23 @@ theorem isIso_of_isSeminormal_target_of_universalHomeomorphism
     · intro _
       obtain ⟨z, hz⟩ := Y.affineCover.covers y
       exact Set.mem_iUnion.mpr ⟨Y.affineCover.idx y, ⟨z, hz⟩⟩
-  let : HasAffineProperty @IsOpenImmersion
-      (AffineTargetMorphismProperty.of @IsOpenImmersion) :=
-    HasAffineProperty.of_isZariskiLocalAtTarget @IsOpenImmersion
-  have hOpen : IsOpenImmersion f := by
-    apply HasAffineProperty.of_iSup_eq_top (P := @IsOpenImmersion) V hcover
+  let : AlgebraicGeometry.HasAffineProperty @AlgebraicGeometry.IsOpenImmersion
+      (AlgebraicGeometry.AffineTargetMorphismProperty.of @AlgebraicGeometry.IsOpenImmersion) :=
+    AlgebraicGeometry.HasAffineProperty.of_isZariskiLocalAtTarget @AlgebraicGeometry.IsOpenImmersion
+  have hOpen : AlgebraicGeometry.IsOpenImmersion f := by
+    apply AlgebraicGeometry.HasAffineProperty.of_iSup_eq_top (P := @AlgebraicGeometry.IsOpenImmersion) V hcover
     intro i
-    change IsOpenImmersion (f ∣_ V i)
+    change AlgebraicGeometry.IsOpenImmersion (f ∣_ V i)
     let : IsIso (f ∣_ V i) :=
       isIso_morphismRestrict_of_isSeminormal_of_universalHomeomorphism f hX hY hU hres (V i)
     infer_instance
-  let : IsOpenImmersion f := hOpen
-  exact IsOpenImmersion.isIso f
+  let : AlgebraicGeometry.IsOpenImmersion f := hOpen
+  exact AlgebraicGeometry.IsOpenImmersion.isIso f
 
 /-- **One implication of Stacks 0EUS.** If a candidate `Y` for the seminormalization of `X`
 is seminormal, then the canonical map to it from the chosen initial object of the
 seminormalization category is an isomorphism. -/
-theorem isIso_initialTo_of_isSeminormal (X : Scheme.{u})
+theorem isIso_initialTo_of_isSeminormal (X : AlgebraicGeometry.Scheme.{u})
     [HasInitial (SeminormalizationCategory X)] (Y : SeminormalizationCategory X)
     (hY : IsSeminormal Y.obj.left) : IsIso (initial.to Y).hom.left := by
   let f := (initial.to Y).hom.left
@@ -327,7 +329,7 @@ an isomorphism exactly when `Y` is seminormal.
 
 The hypothesis `hP` is the remaining content of the tag and is *not* proved in this
 repository; see the implementation notes. -/
-theorem isIso_initialTo_iff_isSeminormal_of_isSeminormal_initial (X : Scheme.{u})
+theorem isIso_initialTo_iff_isSeminormal_of_isSeminormal_initial (X : AlgebraicGeometry.Scheme.{u})
     [HasInitial (SeminormalizationCategory X)]
     (hP : IsSeminormal (initial (SeminormalizationCategory X)).obj.left)
     (Y : SeminormalizationCategory X) :
@@ -339,3 +341,4 @@ theorem isIso_initialTo_iff_isSeminormal_of_isSeminormal_initial (X : Scheme.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

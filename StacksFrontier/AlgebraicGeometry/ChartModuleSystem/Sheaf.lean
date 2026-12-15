@@ -62,15 +62,17 @@ charts.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace AlgebraicGeometry.ChartModuleSystem
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
-variable {Y : Scheme.{u}} {I : Y.AffineChartIndex} (S : ChartModuleSystem I)
+variable {Y : AlgebraicGeometry.Scheme.{u}} {I : (AlgebraicGeometry.Scheme.AffineChartIndex Y)} (S : ChartModuleSystem I)
 
 /-! ### Compatible families -/
 
@@ -176,7 +178,7 @@ theorem presheafAb_map_smul ⦃W W' : Y.Opensᵒᵖ⦄ (f : W ⟶ W') (r : Y.rin
     (presheaf_map_map_apply f (homOfLE c.property).op r)).symm
 
 /-- The presheaf of `𝒪_Y`-modules of compatible families. -/
-noncomputable def presheafOfModules : PresheafOfModules.{u} Y.ringCatSheaf.obj :=
+noncomputable def presheafOfModules : _root_.PresheafOfModules.{u} Y.ringCatSheaf.obj :=
   PresheafOfModules.ofPresheaf S.presheafAb S.presheafAb_map_smul
 
 /-! ### Gluing compatible families -/
@@ -462,3 +464,4 @@ theorem hom_ext {H : Y.Modules} {f g : S.sheaf ⟶ H}
   S.hom_ext_of_isBasis (κ := id) I.isBasis h
 
 end AlgebraicGeometry.ChartModuleSystem
+end Stacks

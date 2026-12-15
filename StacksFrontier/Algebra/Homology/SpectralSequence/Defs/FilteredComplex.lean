@@ -105,11 +105,13 @@ to exist beforehand.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 namespace CategoryTheory.Filtration
+open scoped _root_.CategoryTheory.Filtration
 
 variable {C : Type*} [Category* C] {I : Type*} [Category* I] {X : C}
 
@@ -119,16 +121,16 @@ variable [HasZeroMorphisms C] [HasCokernels C]
 
 /-- A complete filtration is separated: a subobject contained in every `F^iX` dies in every
 quotient `X/F^iX`, hence is zero. -/
-theorem IsComplete.isSeparated [HasZeroObject C] {F : Filtration X I} (hF : F.IsComplete) :
-    F.IsSeparated := by
+theorem IsComplete.isSeparated [HasZeroObject C] {F : Filtration X I} (hF : (IsComplete F)) :
+    (IsSeparated F) := by
   obtain ⟨hl⟩ := hF
   refine ⟨fun _ _ => bot_le, fun S hS => ?_⟩
   have h0 : S.arrow = 0 := by
     refine hl.hom_ext fun i => ?_
-    have hf : (F.subobject i).Factors S.arrow :=
+    have hf : ((subobject F i)).Factors S.arrow :=
       Subobject.factors_of_le _ (hS ⟨i, rfl⟩) (by simpa using Subobject.factors_comp_arrow (𝟙 _))
     obtain ⟨t, ht⟩ := (Subobject.mk_factors_iff _ _).mp hf
-    have hc : F.ι.app i ≫ F.quotientCone.π.app i = 0 := cokernel.condition _
+    have hc : F.ι.app i ≫ (quotientCone F).π.app i = 0 := cokernel.condition _
     rw [← ht]
     exact (Category.assoc _ _ _).trans
       ((congrArg (t ≫ ·) hc).trans (comp_zero.trans zero_comp.symm))
@@ -140,6 +142,7 @@ end Quotients
 end CategoryTheory.Filtration
 
 namespace CochainComplex.Filtered
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (K : Filtered C)
 
@@ -148,7 +151,7 @@ section Pages
 /-- The steps `F^p K^n` of the filtration of `K^n` decrease as `p` increases. -/
 lemma step_antitone (n : ℤ) : Antitone fun p : ℤ => K.step p n :=
   fun p p' hp => Subobject.mk_le_mk_of_comm ((K.filtration.diagram.map (homOfLE hp).op).f n)
-    (by rw [← HomologicalComplex.comp_f, K.filtration.diagram_map_comp_ι_app])
+    (by rw [← HomologicalComplex.comp_f, (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration)])
 
 /-- The numerator `F^p K^n ∩ (d^n)⁻¹(F^{p + r} K^{n + 1}) + F^{p + 1} K^n` in `K^n` of the cycles
 `Z_r^{p, n - p}` of the spectral sequence of `K`. -/
@@ -230,14 +233,14 @@ separated, `⋂_p F^p H^n(K^•) = 0`, and exhaustive, `⋃_p F^p H^n(K^•) = H
 @[stacks 012U "(2)"]
 def Abuts : Prop :=
   K.WeaklyConverges ∧
-    ∀ n : ℤ, (K.inducedFiltration n).IsSeparated ∧ (K.inducedFiltration n).IsExhaustive
+    ∀ n : ℤ, (CategoryTheory.Filtration.IsSeparated (K.inducedFiltration n)) ∧ (CategoryTheory.Filtration.IsExhaustive (K.inducedFiltration n))
 
 /-- **Stacks 012U (3).** The spectral sequence of a filtered complex `K` *converges* to
 `H^*(K^•)` if it is regular, abuts to `H^*(K^•)`, and
 `H^n(K^•) = lim_p H^n(K^•)/F^p H^n(K^•)` for all `n`. -/
 @[stacks 012U "(3)"]
 def Converges : Prop :=
-  K.HasRegularSpectralSequence ∧ K.Abuts ∧ ∀ n : ℤ, (K.inducedFiltration n).IsComplete
+  K.HasRegularSpectralSequence ∧ K.Abuts ∧ ∀ n : ℤ, (CategoryTheory.Filtration.IsComplete (K.inducedFiltration n))
 
 variable {K}
 
@@ -285,7 +288,7 @@ theorem weaklyConverges_iff : K.WeaklyConverges ↔ ∀ p n : ℤ,
 /-- The steps of the induced filtration of `H^n(K^•)` are the images
 `Im(H^n(F^p K^•) → H^n(K^•))`, `p ∈ ℤ`. -/
 lemma range_inducedFiltration_subobject (n : ℤ) :
-    Set.range (K.inducedFiltration n).subobject = Set.range (K.inducedFiltrationStep n) := by
+    Set.range (CategoryTheory.Filtration.subobject (K.inducedFiltration n)) = Set.range (K.inducedFiltrationStep n) := by
   ext S
   constructor
   · rintro ⟨i, rfl⟩
@@ -314,7 +317,7 @@ theorem abuts_iff : K.Abuts ↔
     (fun p' => K.inducedFiltrationStep n p') (fun _ => rfl)).2
   rw [Abuts, weaklyConverges_iff]
   refine and_congr Iff.rfl (forall_congr' fun n => ?_)
-  rw [Filtration.IsSeparated, Filtration.IsExhaustive, range_inducedFiltration_subobject]
+  rw [CategoryTheory.Filtration.IsSeparated, CategoryTheory.Filtration.IsExhaustive, range_inducedFiltration_subobject]
   exact and_congr (key n).1 (key n).2
 
 /-- `WeaklyConverges` agrees with `WeaklyConvergesToHomology`. -/
@@ -333,6 +336,7 @@ theorem converges_iff_convergesToHomology : K.Converges ↔ K.ConvergesToHomolog
 end CochainComplex.Filtered
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
   (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
@@ -343,41 +347,42 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 `H^n(Tot(K^{•,•}))`. -/
 @[stacks 0131 "`('E_r, 'd_r)` weakly converges"]
 abbrev WeaklyConvergesToTotalHomology₁ : Prop :=
-  CochainComplex.Filtered.WeaklyConverges K.totalFiltration₁
+  CochainComplex.Filtered.WeaklyConverges (totalFiltration₁ K)
 
 /-- **Stacks 0131, the first spectral sequence, abutment.** The spectral sequence
 `('E_r, 'd_r)` of `Tot(K^{•,•})` filtered by the first coordinate abuts to
 `H^n(Tot(K^{•,•}))`. -/
 @[stacks 0131 "`('E_r, 'd_r)` abuts"]
 abbrev AbutsToTotalHomology₁ : Prop :=
-  CochainComplex.Filtered.Abuts K.totalFiltration₁
+  CochainComplex.Filtered.Abuts (totalFiltration₁ K)
 
 /-- **Stacks 0131, the first spectral sequence, convergence.** The spectral sequence
 `('E_r, 'd_r)` of `Tot(K^{•,•})` filtered by the first coordinate converges to
 `H^n(Tot(K^{•,•}))`. -/
 @[stacks 0131 "`('E_r, 'd_r)` converges"]
 abbrev ConvergesToTotalHomology₁ : Prop :=
-  CochainComplex.Filtered.Converges K.totalFiltration₁
+  CochainComplex.Filtered.Converges (totalFiltration₁ K)
 
 /-- **Stacks 0131, the second spectral sequence, weak convergence.** The spectral sequence
 `(''E_r, ''d_r)` of `Tot(K^{•,•})` filtered by the second coordinate weakly converges to
 `H^n(Tot(K^{•,•}))`. -/
 @[stacks 0131 "`(''E_r, ''d_r)` weakly converges"]
 abbrev WeaklyConvergesToTotalHomology₂ : Prop :=
-  CochainComplex.Filtered.WeaklyConverges K.totalFiltration₂
+  CochainComplex.Filtered.WeaklyConverges (totalFiltration₂ K)
 
 /-- **Stacks 0131, the second spectral sequence, abutment.** The spectral sequence
 `(''E_r, ''d_r)` of `Tot(K^{•,•})` filtered by the second coordinate abuts to
 `H^n(Tot(K^{•,•}))`. -/
 @[stacks 0131 "`(''E_r, ''d_r)` abuts"]
 abbrev AbutsToTotalHomology₂ : Prop :=
-  CochainComplex.Filtered.Abuts K.totalFiltration₂
+  CochainComplex.Filtered.Abuts (totalFiltration₂ K)
 
 /-- **Stacks 0131, the second spectral sequence, convergence.** The spectral sequence
 `(''E_r, ''d_r)` of `Tot(K^{•,•})` filtered by the second coordinate converges to
 `H^n(Tot(K^{•,•}))`. -/
 @[stacks 0131 "`(''E_r, ''d_r)` converges"]
 abbrev ConvergesToTotalHomology₂ : Prop :=
-  CochainComplex.Filtered.Converges K.totalFiltration₂
+  CochainComplex.Filtered.Converges (totalFiltration₂ K)
 
 end HomologicalComplex₂
+end Stacks

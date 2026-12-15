@@ -74,15 +74,17 @@ itself.
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S} {d : ℕ} [NeZero d]
   {B : AlgebraicSpaces 𝒞 S hS} (G : GroupoidInAlgebraicSpaces 𝒞 S hS B)
   (η : ffaSitePresheaf 𝒞 S hS d ≅
     AlgebraicGeometry.Stack.evaluationGroupoidFunctor G.toGroupoidInFunctors)
@@ -94,26 +96,26 @@ morphism universe: the morphism-universe lift of the functor induced by the inve
 isomorphism of presheaves of groupoids. -/
 noncomputable abbrev quotientPrestackToFfa :
     (AlgebraicGeometry.Stack.quotientPrestack G).obj ⥤
-      ULiftHom.{u + 1} (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj :=
-  Functor.uliftHomMap (presheafOfGroupoidsMap η.symm.hom)
+      ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj :=
+  CategoryTheory.Functor.uliftHomMap (CategoryTheory.presheafOfGroupoidsMap η.symm.hom)
 
 /-- The comparison of the two presentations is a 1-morphism of fibred categories over the site. -/
 theorem isFibredOneMorphism_quotientPrestackToFfa :
-    (AlgebraicGeometry.Stack.quotientPrestack G).p.IsFibredOneMorphism
-      (Functor.uliftHomProj (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
-        ULiftHom.{u + 1} (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
+    (CategoryTheory.Functor.IsFibredOneMorphism (AlgebraicGeometry.Stack.quotientPrestack G).p
+      (CategoryTheory.Functor.uliftHomProj (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
+        ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
           BigFppfOver 𝒞 S hS)
-      (quotientPrestackToFfa G η) :=
-  (isFibredOneMorphism_presheafOfGroupoidsMap η.symm.hom).uliftHom
+      (quotientPrestackToFfa G η)) :=
+  (CategoryTheory.isFibredOneMorphism_presheafOfGroupoidsMap η.symm.hom).uliftHom
 
 /-- The comparison of the two presentations is an equivalence over the site. -/
 noncomputable def isEquivalenceOver_quotientPrestackToFfa :
-    Functor.IsEquivalenceOver (AlgebraicGeometry.Stack.quotientPrestack G).p
-      (Functor.uliftHomProj (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
-        ULiftHom.{u + 1} (presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
+    CategoryTheory.Functor.IsEquivalenceOver (AlgebraicGeometry.Stack.quotientPrestack G).p
+      (CategoryTheory.Functor.uliftHomProj (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).p :
+        ULiftHom.{u + 1} (CategoryTheory.presheafOfGroupoids (ffaSitePresheaf 𝒞 S hS d)).obj ⥤
           BigFppfOver 𝒞 S hS)
       (quotientPrestackToFfa G η) :=
-  isEquivalenceOver_uliftHomMap_presheafOfGroupoidsMap η.symm
+  CategoryTheory.isEquivalenceOver_uliftHomMap_presheafOfGroupoidsMap η.symm
 
 /-! ### `Spec` out of the pointwise groupoid fibration of `G` -/
 
@@ -128,10 +130,10 @@ noncomputable abbrev specQuotientPrestack :
 /-- `AlgebraicGeometry.FiniteFreeAlgebra.specQuotientPrestack` is a 1-morphism of fibred categories
 over the big fppf site over `S`. -/
 theorem isFibredOneMorphism_specQuotientPrestack :
-    (AlgebraicGeometry.Stack.quotientPrestack G).p.IsFibredOneMorphism
-      (Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
+    (CategoryTheory.Functor.IsFibredOneMorphism (AlgebraicGeometry.Stack.quotientPrestack G).p
+      (CategoryTheory.Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
         (B := 𝒞) (S := S) (hS := hS) (d := d)))
-      (specQuotientPrestack G η) :=
+      (specQuotientPrestack G η)) :=
   (isFibredOneMorphism_quotientPrestackToFfa G η).comp
     (isFibredOneMorphism_specFiniteCoverLift 𝒞 S hS d)
 
@@ -145,16 +147,16 @@ theorem isLocallyBijective_and_essImage_specQuotientPrestack :
           CategoryTheory.Presheaf.IsLocallySurjective ((BigFppfOver.topology 𝒞 S hS).over U)
             ((isFibredOneMorphism_specQuotientPrestack G η).morPresheafMap a b)) ∧
       (∀ (U : BigFppfOver 𝒞 S hS)
-          (x : (Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
+          (x : (CategoryTheory.Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
             (B := 𝒞) (S := S) (hS := hS) (d := d))).Fiber U),
         ∃ R ∈ BigFppfOver.topology 𝒞 S hS U,
           ∀ ⦃V : BigFppfOver 𝒞 S hS⦄ ⦃f : V ⟶ U⦄, R.arrows f →
-            (Functor.fiberFunctorOfCompEq
+            (CategoryTheory.Functor.fiberFunctorOfCompEq
                 (isFibredOneMorphism_specQuotientPrestack G η).comp_eq V).essImage
-              (Functor.pullbackFiber (Functor.uliftHomProj
+              (CategoryTheory.Functor.pullbackFiber (CategoryTheory.Functor.uliftHomProj
                 (AlgebraicGeometry.Stack.finiteCoverProjection
                   (B := 𝒞) (S := S) (hS := hS) (d := d))) x f)) :=
-  Functor.Stackification.isLocallyBijective_morPresheafMap_comp_of_isEquivalenceOver
+  CategoryTheory.Functor.Stackification.isLocallyBijective_morPresheafMap_comp_of_isEquivalenceOver
     (isFibredOneMorphism_quotientPrestackToFfa G η)
     (isEquivalenceOver_quotientPrestackToFfa G η)
     (isFibredOneMorphism_specFiniteCoverLift 𝒞 S hS d) (BigFppfOver.topology 𝒞 S hS)
@@ -176,10 +178,10 @@ Stacks 02ZN and 02ZP in the form
 asks for are that `ℋ_d` is a stack, that `Spec` is a 1-morphism over the site, and the two clauses
 of Stacks 02ZN for it. -/
 theorem nonempty_isEquivalenceOver_finiteCover_quotientStack :
-    Nonempty (Functor.IsEquivalenceOver (AlgebraicGeometry.Stack.quotientStack G).p
-      (Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (AlgebraicGeometry.Stack.quotientStack G).p
+      (CategoryTheory.Functor.uliftHomProj (AlgebraicGeometry.Stack.finiteCoverProjection
         (B := 𝒞) (S := S) (hS := hS) (d := d)))
-      (Functor.Stackification.extend
+      (CategoryTheory.Functor.Stackification.extend
         (AlgebraicGeometry.Stack.isFibredOneMorphism_toQuotientStack G)
         (isFibredOneMorphism_specQuotientPrestack G η)
         (AlgebraicGeometry.Stack.isLocallyBijective_toQuotientStack G)
@@ -195,3 +197,4 @@ theorem nonempty_isEquivalenceOver_finiteCover_quotientStack :
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

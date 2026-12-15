@@ -47,7 +47,7 @@ on a component and a closed immersion does not change residue fields.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.StrictlyPerfect
 open TopologicalSpace
 
 universe u
@@ -61,13 +61,13 @@ scheme is Noetherian: it is locally Noetherian, being of finite type over the sc
 underlying space is the closed subset. -/
 theorem isNoetherian_subscheme_vanishingIdeal {X : Scheme.{u}} [IsLocallyNoetherian X]
     (Z : Closeds X) (hZ : IsCompact (Z : Set X)) :
-    IsNoetherian (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
+    AlgebraicGeometry.IsNoetherian (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
   let ι := (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι
   have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian ι
   have : CompactSpace (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
     rwa [← isCompact_univ_iff, ι.isClosedEmbedding.isInducing.isCompact_iff, Set.image_univ,
-      Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
   exact ⟨⟩
 
 /-- **The envelope of the proof of Stacks 0GUE (3).** A locally Noetherian scheme whose
@@ -78,51 +78,51 @@ their reduced induced structures, of the schemes with an ample family of inverti
 which Tag 0GTU provides over `Z`. -/
 theorem exists_isEnvelope_isClopenDecomposition_isNoetherian {X : Scheme.{u}}
     [IsLocallyNoetherian X] (hX : ∀ Z ∈ irreducibleComponents X, IsCompact Z) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsEnvelope f) (I : Type u) (U : I → Y.Opens),
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsEnvelope f) (I : Type u) (U : I → Y.Opens),
       IsClopenDecomposition U ∧
-        ∀ k, IsNoetherian (U k : Scheme.{u}) ∧ HasResolutionProperty (U k : Scheme.{u}) := by
+        ∀ k, AlgebraicGeometry.IsNoetherian (U k : Scheme.{u}) ∧ AlgebraicGeometry.HasResolutionProperty (U k : Scheme.{u}) := by
   classical
   let I := irreducibleComponents X
   let Zc : I → Closeds X := fun Z => ⟨Z.val, isClosed_of_mem_irreducibleComponents _ Z.property⟩
   let Zs : I → Scheme.{u} := fun Z => (Scheme.IdealSheafData.vanishingIdeal (Zc Z)).subscheme
   let ι : ∀ Z, Zs Z ⟶ X := fun Z => (Scheme.IdealSheafData.vanishingIdeal (Zc Z)).subschemeι
-  have hZs : ∀ Z, IsNoetherian (Zs Z) := fun Z =>
+  have hZs : ∀ Z, AlgebraicGeometry.IsNoetherian (Zs Z) := fun Z =>
     isNoetherian_subscheme_vanishingIdeal (Zc Z) (hX Z.val Z.property)
   choose T g hgfp hgp hgcd J N hN using fun Z =>
     have := hZs Z
     Stacks.BlowupAmpleFamily.exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily
       (Zs Z)
-  have hTn : ∀ Z, IsNoetherian (T Z) := fun Z => by
+  have hTn : ∀ Z, AlgebraicGeometry.IsNoetherian (T Z) := fun Z => by
     have := hZs Z
     have := hgp Z
-    exact isNoetherian_source_of_isProper (g Z)
-  let f : (∐ T) ⟶ X := Sigma.desc fun Z => g Z ≫ ι Z
+    exact AlgebraicGeometry.isNoetherian_source_of_isProper (g Z)
+  let f : (∐ T) ⟶ X := Limits.Sigma.desc fun Z => g Z ≫ ι Z
   have hrange : ∀ Z, Set.range (g Z ≫ ι Z) = (Z : Set X) := fun Z => by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
       (hgcd Z).surjective.range_eq, Set.image_univ,
-      Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
     rfl
   have hfp : IsProper f := by
     have : ∀ Z, IsProper (g Z ≫ ι Z) := fun Z => by
       have := hgp Z
       infer_instance
     refine Stacks.Chow.isProper_sigmaDesc_of_locallyFinite T _ ?_
-    convert locallyFinite_irreducibleComponents_image (𝟙 X) using 1
+    convert AlgebraicGeometry.locallyFinite_irreducibleComponents_image (𝟙 X) using 1
     funext Z
     rw [hrange Z]
     ext y
     simp
-  have hfcd : IsCompletelyDecomposed f := by
-    rw [← IsCompletelyDecomposedFamily, isCompletelyDecomposedFamily_iff]
+  have hfcd : AlgebraicGeometry.IsCompletelyDecomposed f := by
+    rw [← AlgebraicGeometry.IsCompletelyDecomposedFamily, AlgebraicGeometry.isCompletelyDecomposedFamily_iff]
     intro x
     let Z : I := ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
     obtain ⟨z, hz⟩ : x ∈ Set.range (ι Z) := by
-      rw [Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal]
       exact mem_irreducibleComponent
     obtain ⟨t, htz, ht⟩ := hgcd Z z
     refine ⟨Z, t, by rw [Scheme.Hom.comp_apply, htz, hz], ?_⟩
     rw [Scheme.residueFieldMap_comp]
-    exact IsIso.comp_isIso' (residueFieldMap_isIso_of_isClosedImmersion (ι Z) (g Z t)) ht
+    exact IsIso.comp_isIso' (AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion (ι Z) (g Z t)) ht
   refine ⟨∐ T, f, ⟨hfp, hfcd⟩, I, fun Z => (Sigma.ι T Z).opensRange,
     isClopenDecomposition_opensRange_sigmaι T, fun Z => ?_⟩
   let e := (Sigma.ι T Z).isoOpensRange
@@ -132,7 +132,7 @@ theorem exists_isEnvelope_isClopenDecomposition_isNoetherian {X : Scheme.{u}}
     LocallyOfFiniteType.isLocallyNoetherian e.inv
   have : CompactSpace ((Sigma.ι T Z).opensRange : Scheme.{u}) :=
     (Scheme.homeoOfIso e).compactSpace
-  exact ⟨⟨⟩, hasResolutionProperty_of_isAffineHom e.inv⟩
+  exact ⟨⟨⟩, AlgebraicGeometry.hasResolutionProperty_of_isAffineHom e.inv⟩
 
 end Stacks.Chow
 

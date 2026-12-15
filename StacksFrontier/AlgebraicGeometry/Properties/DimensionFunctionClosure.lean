@@ -46,17 +46,19 @@ the local ring is the coheight of the point, `AlgebraicGeometry.ringKrullDim_sta
 
 @[expose] public section
 
-open TopologicalSpace Order
+namespace Stacks
+open _root_.TopologicalSpace _root_.Order
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The specialization preorder of a scheme is a partial order: a scheme is `T0`. -/
 @[sga "4 IV 4.2.2" "special case"]
-abbrev Scheme.specializationPartialOrder (X : Scheme.{u}) : PartialOrder X :=
+abbrev Scheme.specializationPartialOrder (X : AlgebraicGeometry.Scheme.{u}) : PartialOrder X :=
   { (inferInstance : Preorder X) with
     le_antisymm := fun a b hab hba =>
       (Specializes.antisymm (show a ⤳ b from hba) (show b ⤳ a from hab)).eq }
@@ -66,23 +68,23 @@ theorem isMin_iff_isClosed_singleton (x : X) : IsMin x ↔ IsClosed ({x} : Set X
   refine ⟨fun h => closure_subset_iff_isClosed.mp fun y hy => ?_, fun h y hy => ?_⟩
   · have hxy : x ⤳ y := specializes_iff_mem_closure.mpr hy
     exact (hxy.antisymm
-      (Scheme.le_iff_specializes.mp (h (Scheme.le_iff_specializes.mpr hxy)))).eq.symm
+      (AlgebraicGeometry.Scheme.le_iff_specializes.mp (h (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hxy)))).eq.symm
   · obtain rfl : y = x :=
-      h.closure_subset (specializes_iff_mem_closure.mp (Scheme.le_iff_specializes.mp hy))
+      h.closure_subset (specializes_iff_mem_closure.mp (AlgebraicGeometry.Scheme.le_iff_specializes.mp hy))
     exact le_rfl
 
 /-- In a quasi-compact scheme every point specializes to a closed point. -/
 theorem exists_isMin_le [CompactSpace X] (x : X) : ∃ c ≤ x, IsMin c := by
   obtain ⟨c, hc, hcl⟩ := (isClosed_closure (s := ({x} : Set X))).exists_closed_singleton
     ⟨x, subset_closure rfl⟩
-  exact ⟨c, Scheme.le_iff_specializes.mpr (specializes_iff_mem_closure.mpr hc),
+  exact ⟨c, AlgebraicGeometry.Scheme.le_iff_specializes.mpr (specializes_iff_mem_closure.mpr hc),
     (isMin_iff_isClosed_singleton c).mpr hcl⟩
 
 /-- A point of an irreducible component specializes from the generic point of that component. -/
 private theorem exists_le_closure_singleton_eq {C : Set X} (hC : C ∈ irreducibleComponents X)
     {x : X} (hx : x ∈ C) : ∃ η : X, x ≤ η ∧ closure ({η} : Set X) = C := by
   obtain ⟨η, hη⟩ := QuasiSober.sober hC.1 (isClosed_of_mem_irreducibleComponents C hC)
-  exact ⟨η, Scheme.le_iff_specializes.mpr (hη.specializes hx), hη.def⟩
+  exact ⟨η, AlgebraicGeometry.Scheme.le_iff_specializes.mpr (hη.specializes hx), hη.def⟩
 
 /-- A point is maximal in the specialization order exactly when its closure is an irreducible
 component. -/
@@ -93,11 +95,11 @@ theorem isMax_iff_closure_mem_irreducibleComponents (η : X) :
       (closure ({η} : Set X)) isIrreducible_singleton.closure
     obtain ⟨ξ, hle, hξ⟩ := exists_le_closure_singleton_eq hC (hηC (subset_closure rfl))
     obtain rfl : η = ξ :=
-      (Scheme.le_iff_specializes.mp (h hle)).antisymm (Scheme.le_iff_specializes.mp hle) |>.eq
+      (AlgebraicGeometry.Scheme.le_iff_specializes.mp (h hle)).antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp hle) |>.eq
     rwa [hξ]
-  · rw [Scheme.le_iff_specializes, specializes_iff_closure_subset]
+  · rw [AlgebraicGeometry.Scheme.le_iff_specializes, specializes_iff_closure_subset]
     exact h.2 isIrreducible_singleton.closure
-      (specializes_iff_closure_subset.mp (Scheme.le_iff_specializes.mp hle))
+      (specializes_iff_closure_subset.mp (AlgebraicGeometry.Scheme.le_iff_specializes.mp hle))
 
 /-- Every point of a scheme lies below a maximal point, the generic point of an irreducible
 component containing it. -/
@@ -119,26 +121,26 @@ theorem topologicalKrullDim_closure_singleton_eq_height (x : X) :
 namespace DimensionFunctionGrade
 
 /-- A dimension function is strictly monotone for the specialization order. -/
-theorem strictMono (d : DimensionFunction X) :
+theorem strictMono (d : TopologicalSpace.DimensionFunction X) :
     letI := Scheme.specializationPartialOrder X
     StrictMono d.toFun := fun _ _ hab =>
-  d.strictAnti_specializes (Scheme.le_iff_specializes.mp hab.le) hab.ne'
+  d.strictAnti_specializes (AlgebraicGeometry.Scheme.le_iff_specializes.mp hab.le) hab.ne'
 
 /-- A dimension function increases by one along a covering relation of the specialization order:
 a covering relation is an immediate specialization. -/
-theorem covBy (d : DimensionFunction X) {a b : X}
+theorem covBy (d : TopologicalSpace.DimensionFunction X) {a b : X}
     (h : letI := Scheme.specializationPartialOrder X; a ⋖ b) : d.toFun b = d.toFun a + 1 :=
   let := Scheme.specializationPartialOrder X
-  d.step_immediate ⟨Scheme.le_iff_specializes.mp h.le, h.ne', fun z hbz hza => by
+  d.step_immediate ⟨AlgebraicGeometry.Scheme.le_iff_specializes.mp h.le, h.ne', fun z hbz hza => by
     by_contra hne
     push Not at hne
-    exact h.2 (lt_of_le_of_ne' (Scheme.le_iff_specializes.mpr hza) hne.2)
-      (lt_of_le_of_ne (Scheme.le_iff_specializes.mpr hbz) hne.1)⟩
+    exact h.2 (lt_of_le_of_ne' (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hza) hne.2)
+      (lt_of_le_of_ne (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hbz) hne.1)⟩
 
 end DimensionFunctionGrade
 
 /-- A dimension function vanishing at the closed points gives the height of a point. -/
-private theorem height_eq_toNat_of_dimensionFunction [CompactSpace X] (d : DimensionFunction X)
+private theorem height_eq_toNat_of_dimensionFunction [CompactSpace X] (d : TopologicalSpace.DimensionFunction X)
     (hd : ∀ x : X, IsClosed ({x} : Set X) → d x = 0) (x : X) :
     letI := Scheme.specializationPartialOrder X
     0 ≤ d.toFun x ∧ Order.height x = ((d.toFun x).toNat : ℕ∞) :=
@@ -151,7 +153,7 @@ private theorem height_eq_toNat_of_dimensionFunction [CompactSpace X] (d : Dimen
 quasi-compact scheme, a dimension function `δ` with `δ(x) = 0` at every closed point satisfies
 `δ(x) = dim(closure {x})` at every point; in particular it is nonnegative. -/
 theorem topologicalKrullDim_closure_eq_of_dimensionFunction [CompactSpace X]
-    (d : DimensionFunction X) (hd : ∀ x : X, IsClosed ({x} : Set X) → d x = 0) (x : X) :
+    (d : TopologicalSpace.DimensionFunction X) (hd : ∀ x : X, IsClosed ({x} : Set X) → d x = 0) (x : X) :
     0 ≤ d x ∧ topologicalKrullDim (closure ({x} : Set X)) = (((d x).toNat : ℕ) : WithBot ℕ∞) := by
   let := Scheme.specializationPartialOrder X
   obtain ⟨h0, hh⟩ := height_eq_toNat_of_dimensionFunction d hd x
@@ -163,7 +165,7 @@ On a quasi-compact scheme of dimension `n` carrying a dimension function vanishi
 points, `dim(closure {x}) + dim(𝒪_{X,x}) = n` holds exactly when `x` lies on an irreducible
 component of dimension `n`. -/
 theorem dim_closure_add_dim_stalk_eq_iff_of_dimensionFunction [CompactSpace X]
-    (d : DimensionFunction X) (hd : ∀ x : X, IsClosed ({x} : Set X) → d x = 0) (n : ℕ)
+    (d : TopologicalSpace.DimensionFunction X) (hd : ∀ x : X, IsClosed ({x} : Set X) → d x = 0) (n : ℕ)
     (hn : topologicalKrullDim X = (n : WithBot ℕ∞)) (x : X) :
     topologicalKrullDim (closure ({x} : Set X)) + ringKrullDim (X.presheaf.stalk x) =
         (n : WithBot ℕ∞) ↔
@@ -180,7 +182,7 @@ theorem dim_closure_add_dim_stalk_eq_iff_of_dimensionFunction [CompactSpace X]
     rw [← Stacks.ResolutionOfSurfaces.topologicalKrullDim_eq_krullDim, hn, (hgrade y).2] at this
     have : (d.toFun y).toNat ≤ n := by exact_mod_cast this
     omega
-  rw [topologicalKrullDim_closure_singleton_eq_height, ringKrullDim_stalk_eq_coheight,
+  rw [topologicalKrullDim_closure_singleton_eq_height, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight,
     ← WithBot.coe_add, show ((n : ℕ) : WithBot ℕ∞) = ((n : ℕ∞) : WithBot ℕ∞) from rfl,
     WithBot.coe_inj,
     Order.height_add_coheight_eq_iff_of_grade hgr hcov hmin exists_isMin_le exists_le_isMax x n
@@ -188,7 +190,7 @@ theorem dim_closure_add_dim_stalk_eq_iff_of_dimensionFunction [CompactSpace X]
   refine ⟨fun ⟨η, hxη, hη, hdη⟩ => ?_, fun ⟨C, ⟨hC, hCn⟩, hxC⟩ => ?_⟩
   · refine ⟨closure ({η} : Set X),
       ⟨(isMax_iff_closure_mem_irreducibleComponents η).mp hη, ?_⟩,
-      specializes_iff_mem_closure.mp (Scheme.le_iff_specializes.mp hxη)⟩
+      specializes_iff_mem_closure.mp (AlgebraicGeometry.Scheme.le_iff_specializes.mp hxη)⟩
     rw [topologicalKrullDim_closure_singleton_eq_height]
     rw [(hgrade η).2, hdη, Int.toNat_natCast]
   · obtain ⟨η, hxη, hη⟩ := exists_le_closure_singleton_eq hC hxC
@@ -204,7 +206,7 @@ dimension.** Every point lies below the generic point of one of the finitely man
 components, and the height of that generic point is the value of the dimension function there. -/
 theorem exists_topologicalKrullDim_eq_of_dimensionFunction [CompactSpace X]
     [NoetherianSpace X] [Nonempty X]
-    (d : DimensionFunction X) (hd : ∀ x : X, IsClosed ({x} : Set X) → d x = 0) :
+    (d : TopologicalSpace.DimensionFunction X) (hd : ∀ x : X, IsClosed ({x} : Set X) → d x = 0) :
     ∃ n : ℕ, topologicalKrullDim X = (n : WithBot ℕ∞) := by
   let := Scheme.specializationPartialOrder X
   have hfin : {η : X | IsMax η}.Finite :=
@@ -224,3 +226,4 @@ theorem exists_topologicalKrullDim_eq_of_dimensionFunction [CompactSpace X]
   rfl
 
 end AlgebraicGeometry
+end Stacks

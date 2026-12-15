@@ -64,11 +64,11 @@ as Stacks 0GF8 is, and the others in the first.
 * [Stacks Project, Tag 0D2V](https://stacks.math.columbia.edu/tag/0D2V)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
-attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -144,7 +144,7 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Cohomology on affine algebraic spaces and along affine morphisms -/
 
@@ -152,51 +152,51 @@ section Cohomology
 
 /-- Zero objects transfer along an isomorphism of their images under faithful zero-preserving
 functors to `AddCommGrpCat`. -/
-private theorem isZero_of_isZero_of_iso_forget₂ {C₁ C₂ : Type*} [Category* C₁] [Category* C₂]
+private theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_of_isZero_of_iso_forget₂ {C₁ C₂ : Type*} [Category* C₁] [Category* C₂]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] (G₁ : C₁ ⥤ AddCommGrpCat.{u + 1})
     (G₂ : C₂ ⥤ AddCommGrpCat.{u + 1}) [G₁.PreservesZeroMorphisms] [G₂.Faithful]
     [G₂.PreservesZeroMorphisms] {A : C₁} {B : C₂} (e : G₁.obj A ≅ G₂.obj B) (h : IsZero A) :
     IsZero B :=
-  isZero_of_faithful G₂ ((Functor.map_isZero G₁ h).of_iso e.symm)
+  Stacks.isZero_of_faithful G₂ ((Functor.map_isZero G₁ h).of_iso e.symm)
 
 /-- **The higher cohomology of a quasi-coherent module on an affine algebraic space vanishes.**
 The space is isomorphic to the algebraic space of an affine scheme of the site, the isomorphism
 is an affine morphism, so Stacks 0D2U moves the cohomology to that scheme, where it vanishes. -/
-theorem isZero_rightDerived_globalSectionsFunctor_of_isAffineSpace (X : AlgebraicSpaces B S hS)
-    (hX : IsAffineSpace B S hS X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) (hi : 0 < i) :
-    have := enoughInjectives_modules B S hS X.obj X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_globalSectionsFunctor_of_isAffineSpace (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (hX : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS X.obj) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) (hi : 0 < i) :
+    have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived i).obj F) := by
-  have := hasInjectiveResolutions_modules B S hS X.obj X.property
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived i).obj F) := by
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS X.obj X.property
   obtain ⟨V, hV, ⟨e⟩⟩ := hX
-  let f : X ⟶ _root_.AlgebraicGeometry.schemeSpace V := ObjectProperty.homMk e.hom
-  have hf : IsAffineHom B S hS f.hom := isAffineHom_of_isIso e.hom
-  have := hasInjectiveResolutions_modules B S hS (_root_.AlgebraicGeometry.schemeSpace V).obj
-    (_root_.AlgebraicGeometry.schemeSpace V).property
-  exact isZero_of_isZero_of_iso_forget₂ (forget₂ _ AddCommGrpCat.{u + 1})
-    (forget₂ _ AddCommGrpCat.{u + 1}) (cohomologyIsoOfIsAffineHom B S hS f hf F hF i).symm
-    (isZero_rightDerived_globalSectionsFunctor_of_isAffine B S hS V hV _
-      (isQuasicoherentOnSite_modulePushforward_of_isAffineHom' f hf hF) i hi)
+  let f : X ⟶ Stacks.AlgebraicGeometry.schemeSpace V := ObjectProperty.homMk e.hom
+  have hf : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom := Stacks.AlgebraicGeometry.Space.isAffineHom_of_isIso e.hom
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS (Stacks.AlgebraicGeometry.schemeSpace V).obj
+    (Stacks.AlgebraicGeometry.schemeSpace V).property
+  exact Stacks.AlgebraicGeometry.Space.isZero_of_isZero_of_iso_forget₂ (forget₂ _ AddCommGrpCat.{u + 1})
+    (forget₂ _ AddCommGrpCat.{u + 1}) (Stacks.AlgebraicGeometry.Space.cohomologyIsoOfIsAffineHom B S hS f hf F hF i).symm
+    (Stacks.AlgebraicGeometry.Space.isZero_rightDerived_globalSectionsFunctor_of_isAffine B S hS V hV _
+      (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isAffineHom' f hf hF) i hi)
 
 /-- **Cohomology vanishes on a quasi-coherent module exactly when it vanishes on its direct image
 along an affine morphism**, degree by degree: Stacks 0D2U. -/
-theorem isZero_rightDerived_iff_of_isAffineHom {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
-    have := enoughInjectives_modules B S hS X.obj X.property
-    have := enoughInjectives_modules B S hS Y.obj Y.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_iff_of_isAffineHom {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
+    have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS X.obj X.property
+    have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS Y.obj Y.property
     (IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived i).obj F) ↔
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived i).obj F) ↔
       IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS Y.obj Y.property).O)).rightDerived i).obj
-          ((modulePushforward B S hS f).obj F))) := by
-  have := hasInjectiveResolutions_modules B S hS X.obj X.property
-  have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
-  have e := cohomologyIsoOfIsAffineHom B S hS f hf F hF i
-  exact ⟨isZero_of_isZero_of_iso_forget₂ (forget₂ _ AddCommGrpCat.{u + 1})
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS Y.obj Y.property).O)).rightDerived i).obj
+          ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj F))) := by
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS X.obj X.property
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS Y.obj Y.property
+  have e := Stacks.AlgebraicGeometry.Space.cohomologyIsoOfIsAffineHom B S hS f hf F hF i
+  exact ⟨Stacks.AlgebraicGeometry.Space.isZero_of_isZero_of_iso_forget₂ (forget₂ _ AddCommGrpCat.{u + 1})
       (forget₂ _ AddCommGrpCat.{u + 1}) e,
-    isZero_of_isZero_of_iso_forget₂ (forget₂ _ AddCommGrpCat.{u + 1})
+    Stacks.AlgebraicGeometry.Space.isZero_of_isZero_of_iso_forget₂ (forget₂ _ AddCommGrpCat.{u + 1})
       (forget₂ _ AddCommGrpCat.{u + 1}) e.symm⟩
 
 /-- **The cohomology of a direct image from the inverse image of a closed subspace under a
@@ -207,47 +207,47 @@ finite morphism with affine source vanishes.**  Let `f : Y ⟶ X` be finite with
 
 The three morphisms `i`, `f'` and `i'` are affine, so by Stacks 0D2U this is
 `Hⁿ(Y, i'_* 𝓜)`, which vanishes because `Y` is affine. -/
-theorem isZero_rightDerived_modulePushforward_modulePushforward_of_isPullback
-    {X Y Z Z' : AlgebraicSpaces B S hS} {f : Y ⟶ X} {i : Z ⟶ X} {i' : Z' ⟶ Y} {f' : Z' ⟶ Z}
-    (sq : IsPullback i' f' f i) (hf : IsFinite B S hS f.hom)
-    (hi : IsClosedImmersion B S hS i.hom) (hY : IsAffineSpace B S hS Y.obj)
-    (M : Modules.{u, u} B S hS Z'.obj
-        Z'.property) (hM : M.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n) :
-    have := enoughInjectives_modules B S hS X.obj X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_modulePushforward_of_isPullback
+    {X Y Z Z' : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {f : Y ⟶ X} {i : Z ⟶ X} {i' : Z' ⟶ Y} {f' : Z' ⟶ Z}
+    (sq : IsPullback i' f' f i) (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom) (hY : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS Y.obj)
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z'.obj
+        Z'.property) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (n : ℕ) (hn : 0 < n) :
+    have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived n).obj
-        ((modulePushforward B S hS i).obj ((modulePushforward B S hS f').obj M))) := by
-  have hf' : IsFinite B S hS f'.hom :=
-    isFinite_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq) hf
-  have hi' : IsClosedImmersion B S hS i'.hom := isClosedImmersion_of_isPullback B S hS sq.flip hi
-  have hai := isAffineHom_of_isClosedImmersion B S hS i.hom hi
-  have hai' := isAffineHom_of_isClosedImmersion B S hS i'.hom hi'
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived n).obj
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS i).obj ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f').obj M))) := by
+  have hf' : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f'.hom :=
+    Stacks.AlgebraicGeometry.Space.isFinite_of_isPullback B S hS (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS sq) hf
+  have hi' : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i'.hom := Stacks.AlgebraicGeometry.Space.isClosedImmersion_of_isPullback B S hS sq.flip hi
+  have hai := Stacks.AlgebraicGeometry.Space.isAffineHom_of_isClosedImmersion B S hS i.hom hi
+  have hai' := Stacks.AlgebraicGeometry.Space.isAffineHom_of_isClosedImmersion B S hS i'.hom hi'
   have haf' := hf'.isAffineHom
-  have h0 := isZero_rightDerived_globalSectionsFunctor_of_isAffineSpace B S hS Y hY _
-    (isQuasicoherentOnSite_modulePushforward_of_isAffineHom' i' hai' hM) n hn
-  have h1 := (isZero_rightDerived_iff_of_isAffineHom B S hS i' hai' M hM n).2 h0
-  have h2 := (isZero_rightDerived_iff_of_isAffineHom B S hS f' haf' M hM n).1 h1
-  exact (isZero_rightDerived_iff_of_isAffineHom B S hS i hai _
-    (isQuasicoherentOnSite_modulePushforward_of_isAffineHom' f' haf' hM) n).1 h2
+  have h0 := Stacks.AlgebraicGeometry.Space.isZero_rightDerived_globalSectionsFunctor_of_isAffineSpace B S hS Y hY _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isAffineHom' i' hai' hM) n hn
+  have h1 := (Stacks.AlgebraicGeometry.Space.isZero_rightDerived_iff_of_isAffineHom B S hS i' hai' M hM n).2 h0
+  have h2 := (Stacks.AlgebraicGeometry.Space.isZero_rightDerived_iff_of_isAffineHom B S hS f' haf' M hM n).1 h1
+  exact (Stacks.AlgebraicGeometry.Space.isZero_rightDerived_iff_of_isAffineHom B S hS i hai _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePushforward_of_isAffineHom' f' haf' hM) n).1 h2
 
 end Cohomology
 
 /-! ### The unit locus of a meet of sheaves of ideals -/
 
-attribute [local instance] pointTopology in
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology in
 /-- **A point of the unit loci of two sheaves of ideals lies in the unit locus of their meet**:
 the chart witnessing the first can be refined to one over which the second is the whole
 structure sheaf too. -/
-theorem mem_idealUnitLocus_inf (W : AlgebraicSpaces B S hS)
-    (I J : (SheafOfModules.unit (structureRingSheaf B S hS W)).Submodule)
-    {x : points B S hS W.obj} (hI : x ∈ idealUnitLocus B S hS W I)
-    (hJ : x ∈ idealUnitLocus B S hS W J) : x ∈ idealUnitLocus B S hS W (I ⊓ J) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_idealUnitLocus_inf (W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (I J : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)).Submodule)
+    {x : Stacks.AlgebraicGeometry.Space.points B S hS W.obj} (hI : x ∈ Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS W I)
+    (hJ : x ∈ Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS W J) : x ∈ Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS W (I ⊓ J) := by
   obtain ⟨V, hV, y, rfl⟩ := hI
-  obtain ⟨V', g, hV', y', rfl⟩ := (mem_idealUnitLocus_iff_exists_over B S hS W J V y).1 hJ
+  obtain ⟨V', g, hV', y', rfl⟩ := (Stacks.AlgebraicGeometry.Space.mem_idealUnitLocus_iff_exists_over B S hS W J V y).1 hJ
   refine ⟨V', ?_, y', ?_⟩
   · change I.obj (op V') ⊓ J.obj (op V') = ⊤
-    rw [SheafOfModules.Submodule.unit_obj_eq_top_of_map I g.op hV, hV', inf_top_eq]
-  · rw [← pointsMap_comp_apply, yoneda_map_toOver_map_comp_hom g]
+    rw [Stacks.SheafOfModules.Submodule.unit_obj_eq_top_of_map I g.op hV, hV', inf_top_eq]
+  · rw [← Stacks.AlgebraicGeometry.Space.pointsMap_comp_apply, Stacks.AlgebraicGeometry.Space.yoneda_map_toOver_map_comp_hom g]
 
 /-! ### A generic trivialization by copies of a smaller sheaf of ideals -/
 
@@ -261,40 +261,40 @@ structure sheaf.
 The generic trivialization of `𝒢` gives such a `ψ₀ : 𝒥₀^{⊕ r} ⟶ 𝒢`; `𝒥 = ℐ ∩ 𝒥₀` has nonempty
 unit locus because the two unit loci are nonempty opens of an irreducible space, and `ψ` is `ψ₀`
 restricted to `𝒥^{⊕ r}`. -/
-theorem exists_generic_trivialization_le (hZtop : B.Contains (⊤_ Scheme.{u}))
-    (W : AlgebraicSpaces B S hS) (hN : IsNoetherian B S hS hZtop W.obj)
-    (hred : HasEtaleLocalProperty B S hS W.obj (fun V : Scheme.{u} => IsReduced V))
-    (hirr : @IrreducibleSpace (points B S hS W.obj) (pointTopology B S hS W.obj))
-    (I : (SheafOfModules.unit (structureRingSheaf B S hS W)).Submodule)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hI : I ≠ ⊥)
-    (G : Modules.{u, u} B S hS W.obj W.property) (hG : IsCoherent B S hS W.obj W.property G)
-    (hsupp : moduleSupportSet B S hS W G = Set.univ) :
-    ∃ J : (SheafOfModules.unit (structureRingSheaf B S hS W)).Submodule, J ≤ I ∧
-      J.toSheafOfModules.IsQuasicoherentOnSite ∧ (idealUnitLocus B S hS W J).Nonempty ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generic_trivialization_le (hZtop : B.Contains (⊤_ Scheme.{u}))
+    (W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (hN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZtop W.obj)
+    (hred : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS W.obj (fun V : Scheme.{u} => IsReduced V))
+    (hirr : @IrreducibleSpace (Stacks.AlgebraicGeometry.Space.points B S hS W.obj) (Stacks.AlgebraicGeometry.Space.pointTopology B S hS W.obj))
+    (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)).Submodule)
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hI : I ≠ ⊥)
+    (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property) (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property G)
+    (hsupp : Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS W G = Set.univ) :
+    ∃ J : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)).Submodule, J ≤ I ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) ∧ (Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS W J).Nonempty ∧
       ∃ (r : ℕ) (ψ : (∏ᶜ fun _ : Fin r =>
-          (J.toSheafOfModules : Modules.{u, u} B S hS W.obj W.property)) ⟶ G),
-        0 < r ∧ ∀ V : SmallEtale B S hS W.obj, J.obj (op V) = ⊤ →
+          (J.toSheafOfModules : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property)) ⟶ G),
+        0 < r ∧ ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj, J.obj (op V) = ⊤ →
           Function.Bijective (ψ.val.app (op V)).hom := by
-  let := pointTopology B S hS W.obj
+  let := Stacks.AlgebraicGeometry.Space.pointTopology B S hS W.obj
   obtain ⟨J₀, hJ₀q, hJ₀ne, r, ψ₀, hr, hψ₀⟩ :=
-    exists_generic_trivialization_pos B S hS hZtop W hN hred hirr.toNonempty G hG hsupp
-  have hJne : (idealUnitLocus B S hS W (I ⊓ J₀)).Nonempty := by
-    obtain ⟨x, hx⟩ := idealUnitLocus_nonempty_of_ne_bot B S hS W hred I hI
+    Stacks.AlgebraicGeometry.Space.exists_generic_trivialization_pos B S hS hZtop W hN hred hirr.toNonempty G hG hsupp
+  have hJne : (Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS W (I ⊓ J₀)).Nonempty := by
+    obtain ⟨x, hx⟩ := Stacks.AlgebraicGeometry.Space.idealUnitLocus_nonempty_of_ne_bot B S hS W hred I hI
     obtain ⟨y, hy⟩ := hJ₀ne
-    obtain ⟨z, -, hzI, hzJ⟩ := (IrreducibleSpace.isIrreducible_univ (points B S hS W.obj)).2
-      _ _ (isOpen_idealUnitLocus B S hS W I) (isOpen_idealUnitLocus B S hS W J₀)
+    obtain ⟨z, -, hzI, hzJ⟩ := (IrreducibleSpace.isIrreducible_univ (Stacks.AlgebraicGeometry.Space.points B S hS W.obj)).2
+      _ _ (Stacks.AlgebraicGeometry.Space.isOpen_idealUnitLocus B S hS W I) (Stacks.AlgebraicGeometry.Space.isOpen_idealUnitLocus B S hS W J₀)
       ⟨x, trivial, hx⟩ ⟨y, trivial, hy⟩
-    exact ⟨z, mem_idealUnitLocus_inf B S hS W I J₀ hzI hzJ⟩
-  let F₁ := fun _ : Fin r => ((I ⊓ J₀).toSheafOfModules : Modules.{u, u} B S hS W.obj W.property)
-  let F₀ := fun _ : Fin r => (J₀.toSheafOfModules : Modules.{u, u} B S hS W.obj W.property)
+    exact ⟨z, Stacks.AlgebraicGeometry.Space.mem_idealUnitLocus_inf B S hS W I J₀ hzI hzJ⟩
+  let F₁ := fun _ : Fin r => ((I ⊓ J₀).toSheafOfModules : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property)
+  let F₀ := fun _ : Fin r => (J₀.toSheafOfModules : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property)
   let ι : ∏ᶜ F₁ ⟶ ∏ᶜ F₀ := Limits.Pi.map fun _ => Stacks.SheafOfModules.submoduleInfSnd I J₀
-  refine ⟨I ⊓ J₀, inf_le_left, isQuasicoherentOnSite_idealInf B S hS W I J₀ hIq hJ₀q, hJne, r,
+  refine ⟨I ⊓ J₀, inf_le_left, Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealInf B S hS W I J₀ hIq hJ₀q, hJne, r,
     ι ≫ ψ₀, hr, fun V hV => ?_⟩
   have hJ₀V : J₀.obj (op V) = ⊤ := eq_top_iff.2 (hV ▸ inf_le_right)
   let e₁ := fun x : (∏ᶜ F₁).val.obj (op V) => fun k => ((Pi.π F₁ k).val.app (op V)).hom x
   let e₀ := fun x : (∏ᶜ F₀).val.obj (op V) => fun k => ((Pi.π F₀ k).val.app (op V)).hom x
-  have hbij₁ : Function.Bijective e₁ := bijective_pi_π_val_app_fin B S hS F₁ (op V)
-  have hbij₀ : Function.Bijective e₀ := bijective_pi_π_val_app_fin B S hS F₀ (op V)
+  have hbij₁ : Function.Bijective e₁ := Stacks.AlgebraicGeometry.Space.bijective_pi_π_val_app_fin B S hS F₁ (op V)
+  have hbij₀ : Function.Bijective e₀ := Stacks.AlgebraicGeometry.Space.bijective_pi_π_val_app_fin B S hS F₀ (op V)
   let c : (Fin r → (I ⊓ J₀).toSheafOfModules.val.obj (op V)) →
       (Fin r → J₀.toSheafOfModules.val.obj (op V)) := fun a k =>
     ((Stacks.SheafOfModules.submoduleInfSnd I J₀).val.app (op V)).hom (a k)
@@ -315,64 +315,64 @@ theorem exists_generic_trivialization_le (hZtop : B.Contains (⊤_ Scheme.{u}))
 
 section InverseImageIdeal
 
-variable {Z' W : AlgebraicSpaces B S hS} (f : Z' ⟶ W) (haff : IsAffineHom B S hS f.hom)
-  (K : (SheafOfModules.unit (smallEtaleRingSheaf B S hS W.obj W.property)).Submodule)
+variable {Z' W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Z' ⟶ W) (haff : Stacks.AlgebraicGeometry.Space.IsAffineHom B S hS f.hom)
+  (K : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS W.obj W.property)).Submodule)
 
 /-- **The direct image of `f⁻¹𝒦 · 𝒪_{Z'}` lands in `𝒦 · 𝒞` under every morphism
 `π : f_*𝒪_{Z'} ⟶ 𝒞`.**  For an affine `f : Z' ⟶ W` and a quasi-coherent sheaf of ideals
 `𝒦 ⊆ 𝒪_W`, the image of `f_*(f⁻¹𝒦 · 𝒪_{Z'}) ⟶ f_*𝒪_{Z'}` is `𝒦 · f_*𝒪_{Z'}` by Stacks 0GF8,
 which `π` carries into `𝒦 · 𝒞`.  The direct image is base change of charts,
 `AlgebraicGeometry.Space.smallBaseChangeModulePushforward`. -/
-theorem smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι_mem_idealSmul
-    (hK : K.toSheafOfModules.IsQuasicoherentOnSite)
-    {C : SheafOfModules.{u} (smallEtaleRingSheaf B S hS W.obj W.property)}
-    (π : (smallBaseChangeModulePushforward B S hS f
-      (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj
-        (SheafOfModules.unit (smallEtaleRingSheaf B S hS Z'.obj Z'.property)) ⟶ C)
-    (Q : (SmallEtale B S hS W.obj)ᵒᵖ) (x : ((smallBaseChangeModulePushforward B S hS f
-      (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj
-        (pullbackIdealSubsheaf B S hS f
-          (relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K).toSheafOfModules).val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι_mem_idealSmul
+    (hK : (Stacks.SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules))
+    {C : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS W.obj W.property)}
+    (π : (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS Z'.obj Z'.property)) ⟶ C)
+    (Q : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj)ᵒᵖ) (x : ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj
+        (Stacks.AlgebraicGeometry.Space.pullbackIdealSubsheaf B S hS f
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K).toSheafOfModules).val.obj
             Q) :
-    π.val.app Q (((smallBaseChangeModulePushforward B S hS f
-      (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map
-        (pullbackIdealSubsheaf B S hS f
-          (relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K).ι).val.app Q x) ∈
-      (Stacks.Sites.idealSmul (O := structureSheaf B S hS W.obj W.property) K
+    π.val.app Q (((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map
+        (Stacks.AlgebraicGeometry.Space.pullbackIdealSubsheaf B S hS f
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K).ι).val.app Q x) ∈
+      (Stacks.Sites.idealSmul (O := Stacks.AlgebraicGeometry.Space.structureSheaf B S hS W.obj W.property) K
           (⊤ : C.Submodule)).obj Q := by
-  have hmem : ((smallBaseChangeModulePushforward B S hS f
-      (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map
-        (pullbackIdealSubsheaf B S hS f
-          (relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K).ι).val.app Q x ∈
-      (Stacks.Sites.idealSmul (O := structureSheaf B S hS W.obj W.property) K
-        (⊤ : ((smallBaseChangeModulePushforward B S hS f
-          (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj
+  have hmem : ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map
+        (Stacks.AlgebraicGeometry.Space.pullbackIdealSubsheaf B S hS f
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K).ι).val.app Q x ∈
+      (Stacks.Sites.idealSmul (O := Stacks.AlgebraicGeometry.Space.structureSheaf B S hS W.obj W.property) K
+        (⊤ : ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+          (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj
           (SheafOfModules.unit
-              (smallEtaleRingSheaf B S hS Z'.obj Z'.property))).Submodule)).obj Q := by
-    rw [idealSmul_pushforward_eq_of_isQuasicoherentOnSite B S hS f haff K _ hK
-      (SheafOfModules.isQuasicoherentOnSite_unit _)]
-    exact Stacks.Sites.le_idealSmul_top (O := structureSheaf B S hS Z'.obj Z'.property)
-      (pullbackIdealSubsheaf B S hS f
-        (relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K) _ x.property
-  exact Stacks.Sites.map_mem_idealSmul_top (O := structureSheaf B S hS W.obj W.property) π K hmem
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS Z'.obj Z'.property))).Submodule)).obj Q := by
+    rw [Stacks.AlgebraicGeometry.Space.idealSmul_pushforward_eq_of_isQuasicoherentOnSite B S hS f haff K _ hK
+      (Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit _)]
+    exact Stacks.Sites.le_idealSmul_top (O := Stacks.AlgebraicGeometry.Space.structureSheaf B S hS Z'.obj Z'.property)
+      (Stacks.AlgebraicGeometry.Space.pullbackIdealSubsheaf B S hS f
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K) _ x.property
+  exact Stacks.Sites.map_mem_idealSmul_top (O := Stacks.AlgebraicGeometry.Space.structureSheaf B S hS W.obj W.property) π K hmem
 
 /-- **Over a chart on which `𝒦` is everything, `f_*(f⁻¹𝒦 · 𝒪_{Z'}) ⟶ f_*𝒪_{Z'}` is surjective on
 sections**: the inverse-image ideal contains `f♯(1) = 1` over the base-changed chart. -/
-theorem surjective_smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS W.obj)
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι
+    (hf : yoneda.relativelyRepresentable f.hom) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj)
     (hV : K.obj (op V) = ⊤) :
-    Function.Surjective (((smallBaseChangeModulePushforward B S hS f hf).map
-      (pullbackIdealSubsheaf B S hS f hf K).ι).val.app (op V)) := by
-  set N := pullbackIdealSubsheaf B S hS f hf K
-  have h1 : chartIdealPullbackHom B S hS f hf V 1 ∈
-      N.obj (op ((smallBaseChange B S hS f hf).obj V)) :=
-    chartIdealPullbackHom_mem_pullbackIdealSubsheaf B S hS f hf K V (by
+    Function.Surjective (((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f hf).map
+      (Stacks.AlgebraicGeometry.Space.pullbackIdealSubsheaf B S hS f hf K).ι).val.app (op V)) := by
+  set N := Stacks.AlgebraicGeometry.Space.pullbackIdealSubsheaf B S hS f hf K
+  have h1 : Stacks.AlgebraicGeometry.Space.chartIdealPullbackHom B S hS f hf V 1 ∈
+      N.obj (op ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V)) :=
+    Stacks.AlgebraicGeometry.Space.chartIdealPullbackHom_mem_pullbackIdealSubsheaf B S hS f hf K V (by
       change _ ∈ K.obj (op V)
       rw [hV]
       trivial)
   rw [map_one] at h1
   intro s
-  have h2 : (N.obj _ : Ideal (chartSectionsRing B S hS Z' ((smallBaseChange B S hS f hf).obj V))) =
+  have h2 : (N.obj _ : Ideal (Stacks.AlgebraicGeometry.Space.chartSectionsRing B S hS Z' ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf).obj V))) =
       ⊤ := (Ideal.eq_top_iff_one _).2 h1
   exact ⟨⟨s, h2 ▸ Submodule.mem_top⟩, rfl⟩
 
@@ -382,13 +382,13 @@ end InverseImageIdeal
 
 section Step
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 /-- If `m = m' ≫ ψ` with `ψ` injective and `m` surjective on the sections over `V`, then `m'` is
 surjective on the sections over `V`. -/
-theorem surjective_val_app_of_comp_eq {X : AlgebraicSpaces B S hS}
-    {A P G : Modules.{u, u} B S hS X.obj X.property} {m' : A ⟶ P} {ψ : P ⟶ G} {m : A ⟶ G}
-    (h : m' ≫ ψ = m) (V : (SmallEtale B S hS X.obj)ᵒᵖ) (hψ : Function.Injective (ψ.val.app V))
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_val_app_of_comp_eq {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {A P G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} {m' : A ⟶ P} {ψ : P ⟶ G} {m : A ⟶ G}
+    (h : m' ≫ ψ = m) (V : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)ᵒᵖ) (hψ : Function.Injective (ψ.val.app V))
     (hm : ∀ s : G.val.obj V, ∃ y : A.val.obj V, m.val.app V y = s) (s : P.val.obj V) :
     ∃ y : A.val.obj V, m'.val.app V y = s := by
   obtain ⟨y, hy⟩ := hm (ψ.val.app V s)
@@ -404,80 +404,80 @@ sections over those charts, and `f⁻¹𝒥ᵏ · 𝒪_{Z'}` is quasi-coherent a
 
 The image of `f_*(f⁻¹𝒥ᵏ · 𝒪_{Z'})` is `𝒥ᵏ · f_*𝒪_{Z'}` (Stacks 0GF8), which dies in the cokernel
 of `ψ`; over a chart on which `𝒥` is everything the inverse-image ideal contains `1`. -/
-theorem exists_mono_factor_of_idealPowSmul_cokernel_eq_bot {Z' W : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_mono_factor_of_idealPowSmul_cokernel_eq_bot {Z' W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : Z' ⟶ W)
-    (hf : IsFinite B S hS f.hom)
-    (hZ'N : HasEtaleLocalProperty B S hS Z'.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
-    (J : (SheafOfModules.unit (structureRingSheaf B S hS W)).Submodule)
-    (hJq : J.toSheafOfModules.IsQuasicoherentOnSite) (k : ℕ)
-    {P : Modules.{u, u} B S hS W.obj W.property} (ψ : P ⟶
-        ((smallBaseChangeModulePushforward B S hS f
-        (relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
-          (SheafOfModules.unit (smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
-            Modules.{u, u} B S hS W.obj W.property)) (hψm : Mono ψ)
-    (hψ : ∀ V : SmallEtale B S hS W.obj, J.obj (op V) = ⊤ → Function.Injective (ψ.val.app (op V)))
+    (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom)
+    (hZ'N : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Z'.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (J : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)).Submodule)
+    (hJq : (Stacks.SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules)) (k : ℕ)
+    {P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property} (ψ : P ⟶
+        ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
+            Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property)) (hψm : Mono ψ)
+    (hψ : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj, J.obj (op V) = ⊤ → Function.Injective (ψ.val.app (op V)))
     (hk : Stacks.Sites.idealSmul (M := cokernel ψ)
-      (Stacks.Sites.idealPow (O := (smallEtaleRingedSite B S hS W.obj W.property).O) J k) ⊤ = ⊥) :
-    ∃ (A : Modules.{u, u} B S hS W.obj W.property) (m' : A ⟶ P), Mono m' ∧
-      (∀ V : SmallEtale B S hS W.obj, J.obj (op V) = ⊤ →
+      (Stacks.Sites.idealPow (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS W.obj W.property).O) J k) ⊤ = ⊥) :
+    ∃ (A : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property) (m' : A ⟶ P), Mono m' ∧
+      (∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj, J.obj (op V) = ⊤ →
         ∀ s : P.val.obj (op V), ∃ y : A.val.obj (op V), m'.val.app (op V) y = s) ∧
-      ∃ M : Modules.{u, u} B S hS Z'.obj Z'.property, M.IsQuasicoherentOnSite ∧
-        IsCoherent B S hS Z'.obj Z'.property M ∧
-        Nonempty ((modulePushforward B S hS f).obj M ≅ A) := by
+      ∃ M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z'.obj Z'.property, (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ∧
+        Stacks.AlgebraicGeometry.Space.IsCoherent B S hS Z'.obj Z'.property M ∧
+        Nonempty ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M ≅ A) := by
   have haff := hf.isAffineHom
   have := hψm
-  let K : (SheafOfModules.unit (smallEtaleRingSheaf B S hS W.obj W.property)).Submodule :=
-    Stacks.Sites.idealPow (O := (smallEtaleRingedSite B S hS W.obj W.property).O) J k
-  have hKq : K.toSheafOfModules.IsQuasicoherentOnSite := by
-    have h := isQuasicoherentOnSite_idealPowSubmodule B S hS W.obj W.property J
-      (SheafOfModules.unit (structureRingSheaf B S hS W))
-      (SheafOfModules.isQuasicoherentOnSite_unit _) hJq k
-    have hKeq : idealPowSubmodule J k (SheafOfModules.unit (structureRingSheaf B S hS W)) = K :=
-      Stacks.Sites.idealSmul_top_eq (O := (smallEtaleRingedSite B S hS W.obj W.property).O) K
-    change (idealPowSubmodule J k
+  let K : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS W.obj W.property)).Submodule :=
+    Stacks.Sites.idealPow (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS W.obj W.property).O) J k
+  have hKq : (Stacks.SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) := by
+    have h := Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowSubmodule B S hS W.obj W.property J
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W))
+      (Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit _) hJq k
+    have hKeq : Stacks.AlgebraicGeometry.Space.idealPowSubmodule J k (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)) = K :=
+      Stacks.Sites.idealSmul_top_eq (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS W.obj W.property).O) K
+    change (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.idealPowSubmodule J k
       (SheafOfModules.unit
-        (structureRingSheaf B S hS W))).toSheafOfModules.IsQuasicoherentOnSite at h
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W))).toSheafOfModules) at h
     rwa [hKeq] at h
-  let N := pullbackIdealSubsheaf B S hS f
-    (relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K
-  let A : Modules.{u, u} B S hS W.obj W.property := (smallBaseChangeModulePushforward B S hS f
-    (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj N.toSheafOfModules
-  let m : A ⟶ ((smallBaseChangeModulePushforward B S hS f
-        (relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
-          (SheafOfModules.unit (smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
-            Modules.{u, u} B S hS W.obj W.property) := (smallBaseChangeModulePushforward B S hS f
-    (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map N.ι
+  let N := Stacks.AlgebraicGeometry.Space.pullbackIdealSubsheaf B S hS f
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff) K
+  let A : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).obj N.toSheafOfModules
+  let m : A ⟶ ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
+            Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property) := (Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map N.ι
   have hmm : Mono m := by
-    have : (SheafOfModules.pushforward.{u} (smallBaseChangeSharp B S hS f
-        (relativelyRepresentable_hom_of_isAffineHom B S hS f haff))).IsRightAdjoint :=
-      isRightAdjoint_pushforward_smallBaseChangeSharp B S hS f _
-    exact Functor.map_mono (SheafOfModules.pushforward.{u} (smallBaseChangeSharp B S hS f
-        (relativelyRepresentable_hom_of_isAffineHom B S hS f haff))) N.ι
+    have : (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff))).IsRightAdjoint :=
+      Stacks.AlgebraicGeometry.Space.isRightAdjoint_pushforward_smallBaseChangeSharp B S hS f _
+    exact Functor.map_mono (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.Space.smallBaseChangeSharp B S hS f
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff))) N.ι
   have hm0 : (m ≫ cokernel.π ψ : A ⟶ cokernel ψ) = (0 : A ⟶ cokernel ψ) := by
     ext Q x
-    have h' : (cokernel.π ψ).val.app Q (((smallBaseChangeModulePushforward B S hS f
-        (relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map N.ι).val.app Q x) ∈
+    have h' : (cokernel.π ψ).val.app Q (((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+        (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff)).map N.ι).val.app Q x) ∈
         (Stacks.Sites.idealSmul (M := cokernel ψ)
-          (Stacks.Sites.idealPow (O := (smallEtaleRingedSite B S hS W.obj W.property).O) J k)
+          (Stacks.Sites.idealPow (O := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS W.obj W.property).O) J k)
               ⊤).obj Q :=
-      smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι_mem_idealSmul B S hS f
+      Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι_mem_idealSmul B S hS f
         haff K hKq (cokernel.π ψ) Q x
     rw [hk] at h'
-    have h'' := (SheafOfModules.Submodule.bot_obj (cokernel ψ) Q).le h'
+    have h'' := (Stacks.SheafOfModules.Submodule.bot_obj (cokernel ψ) Q).le h'
     rwa [Submodule.mem_bot] at h''
   let m' := Abelian.monoLift ψ m hm0
   have hm'' : m' ≫ ψ = m := Abelian.monoLift_comp ψ m hm0
   have hm'm : Mono m' := by
     have h : Mono (m' ≫ ψ) := hm'' ▸ hmm
     exact mono_of_mono m' ψ
-  refine ⟨A, m', hm'm, fun V hV => surjective_val_app_of_comp_eq B S hS hm'' (op V) (hψ V hV)
-    fun s => surjective_smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι B S hS f K
-      (relativelyRepresentable_hom_of_isAffineHom B S hS f haff) V
+  refine ⟨A, m', hm'm, fun V hV => Stacks.AlgebraicGeometry.Space.surjective_val_app_of_comp_eq B S hS hm'' (op V) (hψ V hV)
+    fun s => Stacks.AlgebraicGeometry.Space.surjective_smallBaseChangeModulePushforward_map_pullbackIdealSubsheaf_ι B S hS f K
+      (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f haff) V
       (Stacks.Sites.idealPow_obj_eq_top J hV k) s, N.toSheafOfModules,
-    isQuasicoherentOnSite_pullbackIdealSubsheaf B S hS f _ K hKq,
-    isCoherent_quasicoherentIdeal B S hS Z' hZ'N
-      ⟨N, isQuasicoherentOnSite_pullbackIdealSubsheaf B S hS f _ K hKq⟩,
-    ⟨(modulePushforwardChartIso B S hS f _).app _⟩⟩
+    Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_pullbackIdealSubsheaf B S hS f _ K hKq,
+    Stacks.AlgebraicGeometry.Space.isCoherent_quasicoherentIdeal B S hS Z' hZ'N
+      ⟨N, Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_pullbackIdealSubsheaf B S hS f _ K hKq⟩,
+    ⟨(Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f _).app _⟩⟩
 
 /-- **Property (3)(b) of Stacks 07UT for `𝒢 = f_*𝒪_{Z'}`, in the form the proof of Stacks 07UT
 consumes.**  Let `W` be Noetherian, reduced, with irreducible space of points, `f : Z' ⟶ W` finite
@@ -491,78 +491,78 @@ in `V(𝒥)`.
 `V(𝒥)`, so a power `𝒥ᵏ` kills it (Stacks 07UK), and
 `AlgebraicGeometry.Space.exists_mono_factor_of_idealPowSmul_cokernel_eq_bot` gives the
 factorization, with `𝓜 = f⁻¹𝒥ᵏ · 𝒪_{Z'}`. -/
-theorem exists_mono_pi_modulePushforward (hZtop : B.Contains (⊤_ Scheme.{u}))
-    {Z' W : AlgebraicSpaces B S hS} (f : Z' ⟶ W) (hf : IsFinite B S hS f.hom)
-    (hN : IsNoetherian B S hS hZtop W.obj)
-    (hred : HasEtaleLocalProperty B S hS W.obj (fun V : Scheme.{u} => IsReduced V))
-    (hirr : @IrreducibleSpace (points B S hS W.obj) (pointTopology B S hS W.obj))
-    (I : (SheafOfModules.unit (structureRingSheaf B S hS W)).Submodule)
-    (hIq : I.toSheafOfModules.IsQuasicoherentOnSite) (hI : I ≠ ⊥)
-    (hG : IsCoherent B S hS W.obj W.property
-      ((modulePushforward B S hS f).obj (SheafOfModules.unit (structureRingSheaf B S hS Z'))))
-    (hGs : moduleSupportSet B S hS W
-      ((modulePushforward B S hS f).obj (SheafOfModules.unit (structureRingSheaf B S hS Z'))) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_mono_pi_modulePushforward (hZtop : B.Contains (⊤_ Scheme.{u}))
+    {Z' W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : Z' ⟶ W) (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom)
+    (hN : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZtop W.obj)
+    (hred : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS W.obj (fun V : Scheme.{u} => IsReduced V))
+    (hirr : @IrreducibleSpace (Stacks.AlgebraicGeometry.Space.points B S hS W.obj) (Stacks.AlgebraicGeometry.Space.pointTopology B S hS W.obj))
+    (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)).Submodule)
+    (hIq : (Stacks.SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (hI : I ≠ ⊥)
+    (hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z'))))
+    (hGs : Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS W
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS Z'))) =
         Set.univ) :
-    ∃ J : (SheafOfModules.unit (structureRingSheaf B S hS W)).Submodule, J ≤ I ∧
-      J.toSheafOfModules.IsQuasicoherentOnSite ∧ (idealUnitLocus B S hS W J).Nonempty ∧
-      ∃ (r : ℕ), 0 < r ∧ ∃ (M : Modules.{u, u} B S hS Z'.obj Z'.property), M.IsQuasicoherentOnSite ∧
-        IsCoherent B S hS Z'.obj Z'.property M ∧ ∃ m : (modulePushforward B S hS f).obj M ⟶
-            ∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Modules.{u, u} B S hS W.obj W.property),
-          Mono m ∧ IsCoherent B S hS W.obj W.property (cokernel m) ∧
-            moduleSupportSet B S hS W (cokernel m) ⊆ idealZeroLocus B S hS W J := by
-  let e := modulePushforwardChartIso B S hS f (relativelyRepresentable_hom_of_isAffineHom B S hS f
+    ∃ J : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS W)).Submodule, J ≤ I ∧
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules) ∧ (Stacks.AlgebraicGeometry.Space.idealUnitLocus B S hS W J).Nonempty ∧
+      ∃ (r : ℕ), 0 < r ∧ ∃ (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z'.obj Z'.property), (Stacks.SheafOfModules.IsQuasicoherentOnSite M) ∧
+        Stacks.AlgebraicGeometry.Space.IsCoherent B S hS Z'.obj Z'.property M ∧ ∃ m : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M ⟶
+            ∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property),
+          Mono m ∧ Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property (cokernel m) ∧
+            Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS W (cokernel m) ⊆ Stacks.AlgebraicGeometry.Space.idealZeroLocus B S hS W J := by
+  let e := Stacks.AlgebraicGeometry.Space.modulePushforwardChartIso B S hS f (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f
     hf.isAffineHom)
-  have hG' : IsCoherent B S hS W.obj W.property ((smallBaseChangeModulePushforward B S hS f
-    (relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
-      (SheafOfModules.unit (smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
-        Modules.{u, u} B S hS W.obj W.property) := isCoherent_of_iso B S hS W.property (e.app _) hG
-  have hGs' : moduleSupportSet B S hS W ((smallBaseChangeModulePushforward B S hS f
-    (relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
-      (SheafOfModules.unit (smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
-        Modules.{u, u} B S hS W.obj W.property) = Set.univ :=
-    (moduleSupportSet_congr B S hS W (e.app _)).symm.trans hGs
-  have hZ'N : HasEtaleLocalProperty B S hS Z'.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
-    isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z'.property W.property f.hom
-      (isLocallyOfFiniteType_of_isFinite B S hS Z'.property W.property hf) hN.2.2
-  obtain ⟨J, hJI, hJq, hJne, r, ψ, hr, hψ⟩ := exists_generic_trivialization_le B S hS hZtop W
+  have hG' : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
+        Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property) := Stacks.AlgebraicGeometry.Space.isCoherent_of_iso B S hS W.property (e.app _) hG
+  have hGs' : Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS W ((Stacks.AlgebraicGeometry.Space.smallBaseChangeModulePushforward B S hS f
+    (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_hom_of_isAffineHom B S hS f hf.isAffineHom)).obj
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.smallEtaleRingSheaf B S hS Z'.obj Z'.property)) :
+        Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property) = Set.univ :=
+    (Stacks.AlgebraicGeometry.Space.moduleSupportSet_congr B S hS W (e.app _)).symm.trans hGs
+  have hZ'N : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS Z'.obj (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) :=
+    Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS Z'.property W.property f.hom
+      (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isFinite B S hS Z'.property W.property hf) hN.2.2
+  obtain ⟨J, hJI, hJq, hJne, r, ψ, hr, hψ⟩ := Stacks.AlgebraicGeometry.Space.exists_generic_trivialization_le B S hS hZtop W
     hN hred hirr I hIq hI _ hG' hGs'
-  have hψm : Mono ψ := mono_of_injective_on_idealUnitCharts B S hS W hred hirr J hJne ψ
+  have hψm : Mono ψ := Stacks.AlgebraicGeometry.Space.mono_of_injective_on_idealUnitCharts B S hS W hred hirr J hJne ψ
     (fun V hV y hy => (hψ V hV).1 (hy.trans (map_zero _).symm))
-  have hJc := isCoherent_quasicoherentIdeal B S hS W hN.2.2 ⟨J, hJq⟩
-  have hPc : IsCoherent B S hS W.obj W.property
-      (∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Modules.{u, u} B S hS W.obj W.property)) :=
-    isCoherent_piConst B S hS W.obj W.property _ hJc r
-  have hC : IsCoherent B S hS W.obj W.property (cokernel
-      ψ) := isCoherent_cokernel B S hS W.obj W.property hPc hG' ψ
-  obtain ⟨k, hk⟩ := (exists_idealPowSmul_eq_bot_iff_supportOfSheaf_subset_idealZeroLocus B S hS
+  have hJc := Stacks.AlgebraicGeometry.Space.isCoherent_quasicoherentIdeal B S hS W hN.2.2 ⟨J, hJq⟩
+  have hPc : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property
+      (∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj W.property)) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_piConst B S hS W.obj W.property _ hJc r
+  have hC : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property (cokernel
+      ψ) := Stacks.AlgebraicGeometry.Space.isCoherent_cokernel B S hS W.obj W.property hPc hG' ψ
+  obtain ⟨k, hk⟩ := (Stacks.AlgebraicGeometry.Space.exists_idealPowSmul_eq_bot_iff_supportOfSheaf_subset_idealZeroLocus B S hS
     hZtop W hN (cokernel ψ) hC J hJq).2
-    (supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective B S hS W J ψ
+    (Stacks.AlgebraicGeometry.Space.supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective B S hS W J ψ
       (fun V hV s => (hψ V hV).2 s))
-  have hψi : ∀ V : SmallEtale B S hS W.obj, J.obj (op V) = ⊤ →
+  have hψi : ∀ V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj, J.obj (op V) = ⊤ →
       Function.Injective (ψ.val.app (op V)) := fun V hV => (hψ V hV).1
   have := hψm
-  have key := exists_mono_factor_of_idealPowSmul_cokernel_eq_bot B S hS
+  have key := Stacks.AlgebraicGeometry.Space.exists_mono_factor_of_idealPowSmul_cokernel_eq_bot B S hS
     f hf hZ'N J hJq k ψ hψm hψi hk
   obtain ⟨A, m', hm'm, hm's, M, hMq, hMc, hA⟩ := key
   obtain ⟨eA⟩ := hA
-  have hAc : IsCoherent B S hS W.obj W.property ((modulePushforward B S hS f).obj M) :=
-    isCoherent_modulePushforward_of_isFinite' B S hS f hf hN.2.2 M hMc
-  have hcm' : moduleSupportSet B S hS W (cokernel m') ⊆ idealZeroLocus B S hS W J :=
-    supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective B S hS W J m' hm's
-  let m₁ : (modulePushforward B S hS f).obj M ⟶
-      ∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Modules.{u, u} B S hS W.obj
+  have hAc : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_modulePushforward_of_isFinite' B S hS f hf hN.2.2 M hMc
+  have hcm' : Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS W (cokernel m') ⊆ Stacks.AlgebraicGeometry.Space.idealZeroLocus B S hS W J :=
+    Stacks.AlgebraicGeometry.Space.supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective B S hS W J m' hm's
+  let m₁ : (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj M ⟶
+      ∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS W.obj
           W.property) := eA.hom ≫ m'
   have hm₁ : Mono m₁ :=
     mono_comp eA.hom m'
-  have hc₁ : IsCoherent B S hS W.obj W.property (cokernel m₁) :=
-    isCoherent_cokernel B S hS W.obj W.property hAc hPc _
-  have hs₁ : moduleSupportSet B S hS W (cokernel m₁) ⊆ idealZeroLocus B S hS W J :=
-    (moduleSupportSet_congr B S hS W (cokernelEpiComp m' eA.hom)).le.trans hcm'
+  have hc₁ : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS W.obj W.property (cokernel m₁) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_cokernel B S hS W.obj W.property hAc hPc _
+  have hs₁ : Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS W (cokernel m₁) ⊆ Stacks.AlgebraicGeometry.Space.idealZeroLocus B S hS W J :=
+    (Stacks.AlgebraicGeometry.Space.moduleSupportSet_congr B S hS W (cokernelEpiComp m' eA.hom)).le.trans hcm'
   exact ⟨J, hJI, hJq, hJne, r, hr, M, hMq, hMc, m₁, hm₁, hc₁, hs₁⟩
 
 /-- A functor which kills a finite direct sum of `r ≥ 1` copies of an object kills the object:
 it is a retract of the sum, and functors preserve retracts. -/
-theorem isZero_obj_of_isZero_obj_biproduct {C D : Type*} [Category* C] [Category* D]
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_obj_of_isZero_obj_biproduct {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [HasZeroMorphisms D] (F : C ⥤ D) (M : C) {r : ℕ} (hr : 0 < r)
     [HasBiproduct fun _ : Fin r => M] (h : IsZero (F.obj (⨁ fun _ : Fin r => M))) :
     IsZero (F.obj M) := by
@@ -591,93 +591,93 @@ the image of `f'_*(f'⁻¹𝒥ᵏ · 𝒪_{Z'}) ⟶ 𝒢` (Stacks 0GF8); hence t
 `m'` a monomorphism whose cokernel is supported in `V(𝒥)`.  So `P(i_*𝒥^{⊕ r})` by extension of
 `P(i_*f'_*(f'⁻¹𝒥ᵏ · 𝒪_{Z'}))` and of the cokernel, `P(i_*𝒥)` because it is a summand, and
 `P(i_*ℐ)` by the extension `0 ⟶ 𝒥 ⟶ ℐ ⟶ ℐ/𝒥 ⟶ 0`, the quotient being supported in `V(𝒥)`. -/
-theorem property_idealPushforward_of_lt
-    (X Y : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
-    (f : Y ⟶ X) (hf : IsFinite B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
-    (P : Modules.{u, u} B S hS X.obj X.property → Prop)
-    (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
-    (hext : ClosedUnderCoherentExtensions B S hS X P)
-    (hsum : ∀ N : Modules.{u, u} B S hS X.obj X.property,
-        IsCoherent B S hS X.obj X.property N → ∀ r : ℕ, 0 < r →
+theorem _root_.Stacks.AlgebraicGeometry.Space.property_idealPushforward_of_lt
+    (X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (hX : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZtop X.obj)
+    (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom) (hfs : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS f.hom)
+    (P : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property → Prop)
+    (hzero : ∀ M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
+    (hext : Stacks.AlgebraicGeometry.Space.ClosedUnderCoherentExtensions B S hS X P)
+    (hsum : ∀ N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property,
+        Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property N → ∀ r : ℕ, 0 < r →
       P (⨁ fun _ : Fin r => N) → P N)
-    (Z : Subfunctor X.obj) (hZ : IsClosedSubspace B S hS Z)
-    (hbase : ∀ M : Modules.{u, u} B S hS (pullback f (closedSubfunctorι B S hS hZ)).obj
-        (pullback f (closedSubfunctorι B S hS hZ)).property,
-      M.IsQuasicoherentOnSite → IsCoherent B S hS _ _ M →
-        P ((modulePushforward B S hS (closedSubfunctorι B S hS hZ)).obj
-          ((modulePushforward B S hS (pullback.snd f (closedSubfunctorι B S hS hZ))).obj M)))
-    (hint : IsReducedIrreducible B S hS Z)
-    (I : QuasicoherentIdeals B S hS (closedSubfunctorSpace B S hS hZ))
-    (hsmall : ∀ N : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property N →
-      moduleSupportSet B S hS X N ⊂ moduleSupportSet B S hS X
-        ((modulePushforward B S hS (closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules) →
+    (Z : Subfunctor X.obj) (hZ : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS Z)
+    (hbase : ∀ M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (pullback f (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)).obj
+        (pullback f (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)).property,
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite M) → Stacks.AlgebraicGeometry.Space.IsCoherent B S hS _ _ M →
+        P ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)).obj
+          ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (pullback.snd f (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ))).obj M)))
+    (hint : Stacks.AlgebraicGeometry.Space.IsReducedIrreducible B S hS Z)
+    (I : Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS (Stacks.AlgebraicGeometry.Space.closedSubfunctorSpace B S hS hZ))
+    (hsmall : ∀ N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property, Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property N →
+      Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X N ⊂ Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules) →
       P N) :
-    P ((modulePushforward B S hS (closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules) := by
-  let Zs := closedSubfunctorSpace B S hS hZ
-  let iZ := closedSubfunctorι B S hS hZ
+    P ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules) := by
+  let Zs := Stacks.AlgebraicGeometry.Space.closedSubfunctorSpace B S hS hZ
+  let iZ := Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ
   by_cases hI : I.val = ⊥
-  · exact hzero _ (isZero_modulePushforward_of_eq_bot B S hS X hZ I hI)
-  have hNZ := isNoetherian_closedSubfunctor B S hS hZtop X hX hZ
-  have hIimg := moduleSupportSet_idealPushforward_eq_image B S hS X hX.2.2 hZ hint I hI
+  · exact hzero _ (Stacks.AlgebraicGeometry.Space.isZero_modulePushforward_of_eq_bot B S hS X hZ I hI)
+  have hNZ := Stacks.AlgebraicGeometry.Space.isNoetherian_closedSubfunctor B S hS hZtop X hX hZ
+  have hIimg := Stacks.AlgebraicGeometry.Space.moduleSupportSet_idealPushforward_eq_image B S hS X hX.2.2 hZ hint I hI
   have sq := IsPullback.of_hasPullback f iZ
   set f' := pullback.snd f iZ
-  have hf' : IsFinite B S hS f'.hom :=
-    isFinite_of_isPullback B S hS (AlgebraicSpaces.isPullback_hom B S hS sq) hf
-  have : Fact (HasEtaleLocalProperty B S hS (pullback f iZ).obj
+  have hf' : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f'.hom :=
+    Stacks.AlgebraicGeometry.Space.isFinite_of_isPullback B S hS (Stacks.AlgebraicGeometry.AlgebraicSpaces.isPullback_hom B S hS sq) hf
+  have : Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS (pullback f iZ).obj
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T)) :=
-    ⟨isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (pullback f iZ).property Zs.property f'.hom
-      (isLocallyOfFiniteType_of_isFinite B S hS (pullback f iZ).property Zs.property hf') hNZ.2.2⟩
-  have hG : IsCoherent B S hS Zs.obj Zs.property ((modulePushforward B S hS f').obj
-      (SheafOfModules.unit (structureRingSheaf B S hS (pullback f iZ)))) :=
-    isCoherent_modulePushforward_of_isFinite' B S hS f' hf' hNZ.2.2 _
-      (isCoherent_structureSheaf B S hS (pullback f iZ).obj (pullback f iZ).property)
-  have hGs := supportOfSheaf_modulePushforward_structureSheaf_preimage_eq_univ B S hS f iZ sq hfs
+    ⟨Stacks.AlgebraicGeometry.Space.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS (pullback f iZ).property Zs.property f'.hom
+      (Stacks.AlgebraicGeometry.Space.isLocallyOfFiniteType_of_isFinite B S hS (pullback f iZ).property Zs.property hf') hNZ.2.2⟩
+  have hG : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS Zs.obj Zs.property ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f').obj
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (pullback f iZ)))) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_modulePushforward_of_isFinite' B S hS f' hf' hNZ.2.2 _
+      (Stacks.AlgebraicGeometry.Space.isCoherent_structureSheaf B S hS (pullback f iZ).obj (pullback f iZ).property)
+  have hGs := Stacks.AlgebraicGeometry.Space.supportOfSheaf_modulePushforward_structureSheaf_preimage_eq_univ B S hS f iZ sq hfs
   obtain ⟨J, hJI, hJq, hJne, r, hr, M, hMq, hMc, m, hm, hcok, hcoksupp⟩ :=
-    exists_mono_pi_modulePushforward B S hS hZtop f' hf' hNZ hint.1 hint.2 I.val I.property hI
+    Stacks.AlgebraicGeometry.Space.exists_mono_pi_modulePushforward B S hS hZtop f' hf' hNZ hint.1 hint.2 I.val I.property hI
       hG hGs
-  have hJbot : J ≠ ⊥ := ne_bot_of_idealUnitLocus_nonempty B S hS Zs J hJne
-  have hJc := isCoherent_quasicoherentIdeal B S hS Zs hNZ.2.2 ⟨J, hJq⟩
-  have hPc : IsCoherent B S hS Zs.obj Zs.property
-      (∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Modules.{u, u} B S hS Zs.obj Zs.property)) :=
-    isCoherent_piConst B S hS Zs.obj Zs.property _ hJc r
-  have hiZf : IsFinite B S hS iZ.hom := isFinite_of_isClosedImmersion B S hS _ hZ.2
-  have hAc : IsCoherent B S hS Zs.obj Zs.property ((modulePushforward B S hS f').obj M) :=
-    isCoherent_modulePushforward_of_isFinite' B S hS f' hf' hNZ.2.2 M hMc
-  have hAX := isCoherent_modulePushforward_of_isFinite' B S hS iZ hiZf hX.2.2 _ hAc
-  have hPX := isCoherent_modulePushforward_of_isFinite' B S hS iZ hiZf hX.2.2 _ hPc
-  have hlt : moduleSupportSet B S hS X (cokernel ((modulePushforward B S hS iZ).map m)) ⊂
-      moduleSupportSet B S hS X ((modulePushforward B S hS iZ).obj I.val.toSheafOfModules) := by
-    rw [hIimg, moduleSupportSet_cokernel_modulePushforward B S hS X Zs iZ hZ.2 m hcok]
+  have hJbot : J ≠ ⊥ := Stacks.AlgebraicGeometry.Space.ne_bot_of_idealUnitLocus_nonempty B S hS Zs J hJne
+  have hJc := Stacks.AlgebraicGeometry.Space.isCoherent_quasicoherentIdeal B S hS Zs hNZ.2.2 ⟨J, hJq⟩
+  have hPc : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS Zs.obj Zs.property
+      (∏ᶜ fun _ : Fin r => (J.toSheafOfModules : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Zs.obj Zs.property)) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_piConst B S hS Zs.obj Zs.property _ hJc r
+  have hiZf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS iZ.hom := Stacks.AlgebraicGeometry.Space.isFinite_of_isClosedImmersion B S hS _ hZ.2
+  have hAc : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS Zs.obj Zs.property ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f').obj M) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_modulePushforward_of_isFinite' B S hS f' hf' hNZ.2.2 M hMc
+  have hAX := Stacks.AlgebraicGeometry.Space.isCoherent_modulePushforward_of_isFinite' B S hS iZ hiZf hX.2.2 _ hAc
+  have hPX := Stacks.AlgebraicGeometry.Space.isCoherent_modulePushforward_of_isFinite' B S hS iZ hiZf hX.2.2 _ hPc
+  have hlt : Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X (cokernel ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS iZ).map m)) ⊂
+      Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS iZ).obj I.val.toSheafOfModules) := by
+    rw [hIimg, Stacks.AlgebraicGeometry.Space.moduleSupportSet_cokernel_modulePushforward B S hS X Zs iZ hZ.2 m hcok]
     exact lt_of_le_of_lt (Set.image_mono hcoksupp)
-      (image_idealZeroLocus_ssubset B S hS hZ hint J hJbot)
-  have hPprod := hext _ (shortExact_cokernelSequence_modulePushforward B S hS X Zs iZ m hm)
-    hAX hPX (isCoherent_cokernel B S hS X.obj X.property hAX hPX _) (hbase M hMq hMc)
-    (hsmall _ (isCoherent_cokernel B S hS X.obj X.property hAX hPX _) hlt)
-  have hJX := isCoherent_modulePushforward_quasicoherentIdeal B S hS hX.2.2 iZ hZ.2 ⟨J, hJq⟩
-  have hPJ : P ((modulePushforward B S hS iZ).obj J.toSheafOfModules) :=
-    hsum _ hJX r hr (property_of_iso B S hS X P hzero hext hPX
-      (isCoherent_of_iso B S hS X.property
-        (modulePushforwardBiproductConstIso B S hS X iZ r J.toSheafOfModules).symm hPX)
-      (modulePushforwardBiproductConstIso B S hS X iZ r J.toSheafOfModules).symm hPprod)
-  let incl : J.toSheafOfModules ⟶ I.val.toSheafOfModules := I.val.factorThru J.ι
+      (Stacks.AlgebraicGeometry.Space.image_idealZeroLocus_ssubset B S hS hZ hint J hJbot)
+  have hPprod := hext _ (Stacks.AlgebraicGeometry.Space.shortExact_cokernelSequence_modulePushforward B S hS X Zs iZ m hm)
+    hAX hPX (Stacks.AlgebraicGeometry.Space.isCoherent_cokernel B S hS X.obj X.property hAX hPX _) (hbase M hMq hMc)
+    (hsmall _ (Stacks.AlgebraicGeometry.Space.isCoherent_cokernel B S hS X.obj X.property hAX hPX _) hlt)
+  have hJX := Stacks.AlgebraicGeometry.Space.isCoherent_modulePushforward_quasicoherentIdeal B S hS hX.2.2 iZ hZ.2 ⟨J, hJq⟩
+  have hPJ : P ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS iZ).obj J.toSheafOfModules) :=
+    hsum _ hJX r hr (Stacks.AlgebraicGeometry.Space.property_of_iso B S hS X P hzero hext hPX
+      (Stacks.AlgebraicGeometry.Space.isCoherent_of_iso B S hS X.property
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardBiproductConstIso B S hS X iZ r J.toSheafOfModules).symm hPX)
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardBiproductConstIso B S hS X iZ r J.toSheafOfModules).symm hPprod)
+  let incl : J.toSheafOfModules ⟶ I.val.toSheafOfModules := (Stacks.SheafOfModules.Submodule.factorThru I.val J.ι)
     fun W x => hJI W x.property
   have hincl : Mono incl := by
-    have h : incl ≫ I.val.ι = J.ι := SheafOfModules.Submodule.factorThru_ι _ _ _
-    have : Mono (incl ≫ I.val.ι) := h ▸ SheafOfModules.Submodule.mono_ι_via_forget J
+    have h : incl ≫ I.val.ι = J.ι := Stacks.SheafOfModules.Submodule.factorThru_ι _ _ _
+    have : Mono (incl ≫ I.val.ι) := h ▸ Stacks.SheafOfModules.Submodule.mono_ι_via_forget J
     exact mono_of_mono _ I.val.ι
-  have hIc := isCoherent_quasicoherentIdeal B S hS Zs hNZ.2.2 I
-  have hcokI : IsCoherent B S hS Zs.obj Zs.property (cokernel incl) :=
-    isCoherent_cokernel B S hS Zs.obj Zs.property hJc hIc incl
-  have hIX := isCoherent_modulePushforward_quasicoherentIdeal B S hS hX.2.2 iZ hZ.2 I
-  have hltI : moduleSupportSet B S hS X (cokernel ((modulePushforward B S hS iZ).map incl)) ⊂
-      moduleSupportSet B S hS X ((modulePushforward B S hS iZ).obj I.val.toSheafOfModules) := by
-    rw [hIimg, moduleSupportSet_cokernel_modulePushforward B S hS X Zs iZ hZ.2 incl hcokI]
-    refine lt_of_le_of_lt (Set.image_mono ?_) (image_idealZeroLocus_ssubset B S hS hZ hint J hJbot)
-    exact supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective B S hS Zs J incl
+  have hIc := Stacks.AlgebraicGeometry.Space.isCoherent_quasicoherentIdeal B S hS Zs hNZ.2.2 I
+  have hcokI : Stacks.AlgebraicGeometry.Space.IsCoherent B S hS Zs.obj Zs.property (cokernel incl) :=
+    Stacks.AlgebraicGeometry.Space.isCoherent_cokernel B S hS Zs.obj Zs.property hJc hIc incl
+  have hIX := Stacks.AlgebraicGeometry.Space.isCoherent_modulePushforward_quasicoherentIdeal B S hS hX.2.2 iZ hZ.2 I
+  have hltI : Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X (cokernel ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS iZ).map incl)) ⊂
+      Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS iZ).obj I.val.toSheafOfModules) := by
+    rw [hIimg, Stacks.AlgebraicGeometry.Space.moduleSupportSet_cokernel_modulePushforward B S hS X Zs iZ hZ.2 incl hcokI]
+    refine lt_of_le_of_lt (Set.image_mono ?_) (Stacks.AlgebraicGeometry.Space.image_idealZeroLocus_ssubset B S hS hZ hint J hJbot)
+    exact Stacks.AlgebraicGeometry.Space.supportOfSheaf_cokernel_subset_idealZeroLocus_of_surjective B S hS Zs J incl
       fun V hV s => ⟨⟨s.val, (Submodule.eq_top_iff'.1 hV) _⟩, rfl⟩
-  exact hext _ (shortExact_cokernelSequence_modulePushforward B S hS X Zs iZ incl hincl) hJX hIX
-    (isCoherent_cokernel B S hS X.obj X.property hJX hIX _) hPJ
-    (hsmall _ (isCoherent_cokernel B S hS X.obj X.property hJX hIX _) hltI)
+  exact hext _ (Stacks.AlgebraicGeometry.Space.shortExact_cokernelSequence_modulePushforward B S hS X Zs iZ incl hincl) hJX hIX
+    (Stacks.AlgebraicGeometry.Space.isCoherent_cokernel B S hS X.obj X.property hJX hIX _) hPJ
+    (hsmall _ (Stacks.AlgebraicGeometry.Space.isCoherent_cokernel B S hS X.obj X.property hJX hIX _) hltI)
 
 /-- **The step of Stacks 07VP.**  Let `f : Y ⟶ X` be finite and surjective with `Y` affine and
 `X` Noetherian, let `i : Z ⟶ X` be a reduced closed subspace with `|Z|` irreducible and let
@@ -688,33 +688,33 @@ This is `AlgebraicGeometry.Space.property_idealPushforward_of_lt` for `P 𝒩 :=
 that property is closed under extensions by the long exact cohomology sequence and under direct
 summands by additivity, and `H¹(X, i_*f'_*𝓜) = 0` for `𝓜` quasi-coherent on `Y ×_X Z` because
 `Y ×_X Z` is affine (Stacks 0D2U). -/
-theorem isZero_rightDerived_one_idealPushforward_of_lt
-    (X Y : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
-    (f : Y ⟶ X) (hf : IsFinite B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
-    (hY : IsAffineSpace B S hS Y.obj)
-    (Z : Subfunctor X.obj) (hZ : IsClosedSubspace B S hS Z) (hint : IsReducedIrreducible B S hS Z)
-    (I : QuasicoherentIdeals B S hS (closedSubfunctorSpace B S hS hZ))
-    (hsmall : ∀ N : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property N →
-      moduleSupportSet B S hS X N ⊂ moduleSupportSet B S hS X
-        ((modulePushforward B S hS (closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules) →
-      have := enoughInjectives_modules B S hS X.obj X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_rightDerived_one_idealPushforward_of_lt
+    (X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (hX : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZtop X.obj)
+    (f : Y ⟶ X) (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom) (hfs : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS f.hom)
+    (hY : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS Y.obj)
+    (Z : Subfunctor X.obj) (hZ : Stacks.AlgebraicGeometry.Space.IsClosedSubspace B S hS Z) (hint : Stacks.AlgebraicGeometry.Space.IsReducedIrreducible B S hS Z)
+    (I : Stacks.AlgebraicGeometry.Space.QuasicoherentIdeals B S hS (Stacks.AlgebraicGeometry.Space.closedSubfunctorSpace B S hS hZ))
+    (hsmall : ∀ N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property, Stacks.AlgebraicGeometry.Space.IsCoherent B S hS X.obj X.property N →
+      Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X N ⊂ Stacks.AlgebraicGeometry.Space.moduleSupportSet B S hS X
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules) →
+      have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS X.obj X.property
       IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj N)) :
-    have := enoughInjectives_modules B S hS X.obj X.property
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj N)) :
+    have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj
-        ((modulePushforward B S hS (closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules)) := by
-  have := enoughInjectives_modules B S hS X.obj X.property
-  have := hasInjectiveResolutions_modules B S hS X.obj X.property
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived 1).obj
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)).obj I.val.toSheafOfModules)) := by
+  have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS X.obj X.property
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS X.obj X.property
   let Γ := globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite B S hS X.obj X.property).O)
-  exact property_idealPushforward_of_lt B S hS hZtop X Y hX f hf hfs
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)
+  exact Stacks.AlgebraicGeometry.Space.property_idealPushforward_of_lt B S hS hZtop X Y hX f hf hfs
     (fun N => IsZero ((Γ.rightDerived 1).obj N)) (fun N hN => Functor.map_isZero _ hN)
     (fun E hE _ _ _ h1 h3 => Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂ hE Γ 1
       h1 h3)
-    (fun N _ r hr h => isZero_obj_of_isZero_obj_biproduct (Γ.rightDerived 1) N hr h) Z hZ
-    (fun M hMq _ => isZero_rightDerived_modulePushforward_modulePushforward_of_isPullback B S hS
-      (IsPullback.of_hasPullback f (closedSubfunctorι B S hS hZ)) hf hZ.2 hY M hMq 1 one_pos)
+    (fun N _ r hr h => Stacks.AlgebraicGeometry.Space.isZero_obj_of_isZero_obj_biproduct (Γ.rightDerived 1) N hr h) Z hZ
+    (fun M hMq _ => Stacks.AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_modulePushforward_of_isPullback B S hS
+      (IsPullback.of_hasPullback f (Stacks.AlgebraicGeometry.Space.closedSubfunctorι B S hS hZ)) hf hZ.2 hY M hMq 1 one_pos)
     hint I hsmall
 
 /-- **Stacks 07VP.**  Let `f : Y ⟶ X` be a morphism of algebraic spaces over `S` which is finite
@@ -728,24 +728,24 @@ Stacks 07US, with the filtration of Stacks 07UR, it suffices to prove it for the
 (`AlgebraicGeometry.Space.forall_property_idealPushforward_of_step`), the step being
 `AlgebraicGeometry.Space.isZero_rightDerived_one_idealPushforward_of_lt`: property (3) of
 Stacks 07UT for `𝒢 = f'_*𝒪_{Y ×_X Z}`. -/
-theorem isAffineSpace_of_isFinite_of_isSurjective (X Y : AlgebraicSpaces B S hS) (f : Y ⟶ X)
-    (hf : IsFinite B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
-    (hY : IsAffineSpace B S hS Y.obj) (hX : IsNoetherian B S hS hZtop X.obj) :
-    IsAffineSpace B S hS X.obj := by
-  have := enoughInjectives_modules B S hS X.obj X.property
-  have := hasInjectiveResolutions_modules B S hS X.obj X.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAffineSpace_of_isFinite_of_isSurjective (X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (f : Y ⟶ X)
+    (hf : Stacks.AlgebraicGeometry.Space.IsFinite B S hS f.hom) (hfs : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS f.hom)
+    (hY : Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS Y.obj) (hX : Stacks.AlgebraicGeometry.Space.IsNoetherian B S hS hZtop X.obj) :
+    Stacks.AlgebraicGeometry.Space.IsAffineSpace B S hS X.obj := by
+  have := Stacks.AlgebraicGeometry.Space.enoughInjectives_modules B S hS X.obj X.property
+  have := Stacks.AlgebraicGeometry.Space.hasInjectiveResolutions_modules B S hS X.obj X.property
   let Γ := globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
-    (smallEtaleRingedSite B S hS X.obj X.property).O)
-  have hzero : ∀ N : Modules.{u, u} B S hS X.obj X.property, IsZero N → IsZero ((Γ.rightDerived
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O)
+  have hzero : ∀ N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property, IsZero N → IsZero ((Γ.rightDerived
       1).obj N) :=
     fun N hN => Functor.map_isZero _ hN
-  have hext : ClosedUnderCoherentExtensions B S hS X (fun N => IsZero ((Γ.rightDerived 1).obj N)) :=
+  have hext : Stacks.AlgebraicGeometry.Space.ClosedUnderCoherentExtensions B S hS X (fun N => IsZero ((Γ.rightDerived 1).obj N)) :=
     fun E hE _ _ _ h1 h3 => Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂ hE Γ 1 h1 h3
-  exact isAffineSpace_of_forall_isCoherent_isZero_rightDerived_one B S hS hZtop X hX
-    fun F hF => property_of_ideal_pushforward_and_extensions B S hS X hX
+  exact Stacks.AlgebraicGeometry.Space.isAffineSpace_of_forall_isCoherent_isZero_rightDerived_one B S hS hZtop X hX
+    fun F hF => Stacks.AlgebraicGeometry.Space.property_of_ideal_pushforward_and_extensions B S hS X hX
       (fun N => IsZero ((Γ.rightDerived 1).obj N)) (Or.inr hzero) hext
-      (fun Z hZ hint I => forall_property_idealPushforward_of_step B S hS hZtop X hX _ hzero hext
-        (fun Z' hZ' hint' I' hsmall => isZero_rightDerived_one_idealPushforward_of_lt B S hS hZtop X
+      (fun Z hZ hint I => Stacks.AlgebraicGeometry.Space.forall_property_idealPushforward_of_step B S hS hZtop X hX _ hzero hext
+        (fun Z' hZ' hint' I' hsmall => Stacks.AlgebraicGeometry.Space.isZero_rightDerived_one_idealPushforward_of_lt B S hS hZtop X
           Y hX f hf hfs hY Z' hZ' hint' I' hsmall) Z hZ hint I) F hF
 
 end Step

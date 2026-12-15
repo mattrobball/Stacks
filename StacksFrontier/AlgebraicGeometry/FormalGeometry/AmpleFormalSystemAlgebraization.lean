@@ -83,26 +83,26 @@ space: H-projectivity in the sense of [Stacks, Tag 01W8], clause (2). -/
 public theorem exists_isProjectiveMorphism_of_tupleTower (A : Type u) [CommRing A]
     [IsNoetherianRing A]
     (I : Ideal A) (hcomplete : IsAdicComplete I A) (N : ℕ)
-    (halg : AdicFiniteSystemAlgebraization A I (ambientHom A N))
-    (hrig : AdicMorphismRigidity A I)
-    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+    (halg : AlgebraicGeometry.AdicFiniteSystemAlgebraization A I (ambientHom A N))
+    (hrig : AlgebraicGeometry.AdicMorphismRigidity A I)
+    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (t : ∀ n, GeneratingTuple (Xn n) N)
     (ht : ∀ n, Isomorphic (pullbackTuple (i n) (t (n + 1))) (t n))
     (hclosed : IsClosedImmersion
       (Stacks.AmpleProjectiveImmersion.liftOver (n := N) (q 0) (tupleHom (t 0))))
     (hproper : IsProper (q 0)) :
-    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProjectiveMorphism fX ∧
+    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjectiveMorphism fX ∧
       ∃ k : ∀ n, Xn n ⟶ X, (∀ n, i n ≫ k (n + 1) = k n) ∧
-        ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n) := by
+        ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n) := by
   have : IsProper (ambientHom A N) := isProper_ambientHom A N
   have hjproper : IsProper (adicLift (A := A) (I := I) (N := N) (q 0) (tupleHom (t 0)) ≫
-      pullback.snd (ambientHom A N) (adicThickeningι A I 0)) := by
+      pullback.snd (ambientHom A N) (AlgebraicGeometry.adicThickeningι A I 0)) := by
     rw [adicLift_snd]
     exact hproper
   obtain ⟨W, g, k, hgclosed, -, hkcart, -, hktrans⟩ :=
-    exists_closedImmersion_algebraization_of_isPullback A I (ambientHom A N) hcomplete halg hrig
+    AlgebraicGeometry.exists_closedImmersion_algebraization_of_isPullback A I (ambientHom A N) hcomplete halg hrig
       Xn (fun n => adicLift (q n) (tupleHom (t n))) i
       (isPullback_adicLift_tupleHom (A := A) (I := I) (N := N) q i hcart t ht)
       (isClosedImmersion_adicLift 0 (q 0) (tupleHom (t 0)) hclosed) hjproper
@@ -114,9 +114,9 @@ public theorem exists_isProjectiveMorphism_of_tupleTower (A : Type u) [CommRing 
 transition maps of the thickenings, which are surjective because the kernel of
 `A / Iⁿ⁺² ⟶ A / Iⁿ⁺¹` is nilpotent. -/
 public lemma surjective_base_of_isPullback (A : Type u) [CommRing A] (I : Ideal A)
-    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n)) (n : ℕ) :
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n)) (n : ℕ) :
     Function.Surjective (i n).base := by
   have : Surjective (i n) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (hcart n).flip inferInstance
@@ -141,11 +141,11 @@ maps of the tower on points is not a hypothesis: it is `surjective_base_of_isPul
 public theorem exists_isProjectiveMorphism_of_liftedSections (A : Type u) [CommRing A]
     [IsNoetherianRing A]
     (I : Ideal A) (hcomplete : IsAdicComplete I A) (N : ℕ)
-    (halg : AdicFiniteSystemAlgebraization A I (ambientHom A N))
-    (hrig : AdicMorphismRigidity A I)
-    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+    (halg : AlgebraicGeometry.AdicFiniteSystemAlgebraization A I (ambientHom A N))
+    (hrig : AlgebraicGeometry.AdicMorphismRigidity A I)
+    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (M : ∀ n, (Xn n).Modules) (hM : ∀ n, Stacks.Ample.IsInvertibleModule (Xn n) (M n))
     (θ : ∀ n, (Scheme.Modules.pullback (i n)).obj (M (n + 1)) ≅ M n)
     (hres : ∀ n, Function.Surjective
@@ -154,9 +154,9 @@ public theorem exists_isProjectiveMorphism_of_liftedSections (A : Type u) [CommR
     (hemb : IsClosedImmersion (Stacks.AmpleProjectiveImmersion.liftOver (n := N) (q 0)
       (tupleHom (⟨M 0, hM 0, s₀, hs₀⟩ : GeneratingTuple (Xn 0) N))))
     (hproper : IsProper (q 0)) :
-    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProjectiveMorphism fX ∧
+    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjectiveMorphism fX ∧
       ∃ k : ∀ n, Xn n ⟶ X, (∀ n, i n ≫ k (n + 1) = k n) ∧
-        ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n) := by
+        ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n) := by
   obtain ⟨t, ht, ht0⟩ := Stacks.AmpleFormalSystemLifting.exists_generatingTupleTower i M θ
     (surjective_base_of_isPullback A I q i hcart) hM hres N s₀ hs₀
   refine exists_isProjectiveMorphism_of_tupleTower A I hcomplete N halg hrig q i hcart t ht ?_
@@ -182,11 +182,11 @@ any degree above both the bound of the vanishing and the bound of the embedding.
 public theorem exists_isProjectiveMorphism_of_isAmple (A : Type u) [CommRing A]
     [IsNoetherianRing A]
     (I : Ideal A) (hcomplete : IsAdicComplete I A)
-    (halg : ∀ N : ℕ, AdicFiniteSystemAlgebraization A I (ambientHom A N))
-    (hrig : AdicMorphismRigidity A I)
-    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n)
+    (halg : ∀ N : ℕ, AlgebraicGeometry.AdicFiniteSystemAlgebraization A I (ambientHom A N))
+    (hrig : AlgebraicGeometry.AdicMorphismRigidity A I)
+    {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
-    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (adicThickeningSucc A I n))
+    (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1)) (AlgebraicGeometry.adicThickeningSucc A I n))
     (L : ∀ n, (Xn n).Modules) (hL : ∀ n, Stacks.Ample.IsInvertibleModule (Xn n) (L n))
     (hproper : IsProper (q 0))
     (hample : letI := hL 0; Stacks.Ample.IsAmple (Xn 0) (L 0))
@@ -196,9 +196,9 @@ public theorem exists_isProjectiveMorphism_of_isAmple (A : Type u) [CommRing A]
           (letI := hL n; Stacks.Ample.tensorPowModule (Xn n) (L n) (d : ℤ)),
         ∀ n, Function.Surjective (Stacks.AmpleFormalSystemLifting.transitionSections i
           (fun m => letI := hL m; Stacks.Ample.tensorPowModule (Xn m) (L m) (d : ℤ)) θ n)) :
-    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), IsProjectiveMorphism fX ∧
+    ∃ (X : Scheme.{u}) (fX : X ⟶ Spec (.of A)), AlgebraicGeometry.IsProjectiveMorphism fX ∧
       ∃ k : ∀ n, Xn n ⟶ X, (∀ n, i n ≫ k (n + 1) = k n) ∧
-        ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n) := by
+        ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n) := by
   let := hL 0
   obtain ⟨d₀, -, hemb⟩ :=
     Stacks.AmpleFormalSystemEmbeddedTuple.exists_generatingTuple_isClosedImmersion_of_isAmple

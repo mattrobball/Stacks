@@ -50,32 +50,34 @@ Mathlib's instance making a closed immersion locally of finite type.
 * [Stacks Project, Tag 0684](https://stacks.math.columbia.edu/tag/0684)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FTS
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- An object of `FTS S` is locally Noetherian as soon as the base `S` is, being of finite
 type over it. -/
-instance isLocallyNoetherian [IsLocallyNoetherian S] (X : FTS S) :
-    IsLocallyNoetherian X.left := by
-  have : IsLocallyNoetherian ((Functor.fromPUnit S).obj X.right) :=
-    (inferInstance : IsLocallyNoetherian S)
-  exact LocallyOfFiniteType.isLocallyNoetherian X.hom
+instance isLocallyNoetherian [AlgebraicGeometry.IsLocallyNoetherian S] (X : FTS S) :
+    AlgebraicGeometry.IsLocallyNoetherian X.left := by
+  have : AlgebraicGeometry.IsLocallyNoetherian ((Functor.fromPUnit S).obj X.right) :=
+    (inferInstance : AlgebraicGeometry.IsLocallyNoetherian S)
+  exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian X.hom
 
 /-- An object of `FTS S` has compact underlying space as soon as `S` does, its structure
 morphism being quasi-compact. -/
 instance compactSpace [CompactSpace S] (X : FTS S) : CompactSpace X.left := by
   have : CompactSpace ((Functor.fromPUnit S).obj X.right) :=
     (inferInstance : CompactSpace S)
-  exact QuasiCompact.compactSpace_of_compactSpace X.hom
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
 
 /-- An object of `FTS S` is quasi-separated as soon as `S` is, its structure morphism being
 separated. -/
@@ -83,20 +85,20 @@ instance quasiSeparatedSpace [QuasiSeparatedSpace S] (X : FTS S) :
     QuasiSeparatedSpace X.left := by
   have : QuasiSeparatedSpace ((Functor.fromPUnit S).obj X.right) :=
     (inferInstance : QuasiSeparatedSpace S)
-  exact quasiSeparatedSpace_of_quasiSeparated X.hom
+  exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X.hom
 
 /-- A closed immersion into an object of `FTS S` is pseudo-coherent when the base `S` is
 locally Noetherian. This is the hypothesis on a closed immersion in [Stacks, Tag 0A9X],
 discharged in the setting of [Stacks, Tag 0F42]. -/
-theorem pseudoCoherent_of_isClosedImmersion [IsLocallyNoetherian S] {Y : FTS S}
-    {X : Scheme.{u}} (i : X ⟶ Y.left) [IsClosedImmersion i] : PseudoCoherent i :=
+theorem pseudoCoherent_of_isClosedImmersion [AlgebraicGeometry.IsLocallyNoetherian S] {Y : FTS S}
+    {X : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y.left) [AlgebraicGeometry.IsClosedImmersion i] : PseudoCoherent i :=
   (pseudoCoherent_iff_locallyOfFiniteType i).2 inferInstance
 
 /-- A morphism of `FTS S` whose underlying morphism of schemes is a closed immersion is
 pseudo-coherent, when the base `S` is locally Noetherian. -/
 @[sga "6 III 1.3" "special case"]
-theorem pseudoCoherent_left_of_isClosedImmersion [IsLocallyNoetherian S] {X Y : FTS S}
-    (i : X ⟶ Y) [IsClosedImmersion i.left] : PseudoCoherent i.left :=
+theorem pseudoCoherent_left_of_isClosedImmersion [AlgebraicGeometry.IsLocallyNoetherian S] {X Y : FTS S}
+    (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i.left] : PseudoCoherent i.left :=
   pseudoCoherent_of_isClosedImmersion i.left
 
 end FTS
@@ -104,3 +106,4 @@ end FTS
 end AlgebraicGeometry
 
 end
+end Stacks

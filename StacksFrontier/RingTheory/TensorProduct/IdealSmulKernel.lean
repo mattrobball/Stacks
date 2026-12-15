@@ -84,31 +84,31 @@ variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
 
 /-- For elements `a b` of an ideal `J` of `A`, the scalar `(a : A)` acts on `b` as `(b : A)` acts
 on `a`. -/
-lemma smul_comm_subtype (J : Ideal A) (a b : J) : (J.subtype a) • b = (J.subtype b) • a :=
+lemma _root_.Stacks.Ideal.smul_comm_subtype (J : Ideal A) (a b : J) : (J.subtype a) • b = (J.subtype b) • a :=
   Subtype.ext (mul_comm (a : A) (b : A))
 
 /-- For an ideal `J` of a commutative ring `A` and any `A`-module `M`, the multiplication map
 `J ⊗[A] M →ₗ[A] M`, `a ⊗ m ↦ a • m`, has kernel annihilated by `J`. -/
-theorem smul_ker_smulMap_subtype_eq_bot (J : Ideal A) :
+theorem _root_.Stacks.Ideal.smul_ker_smulMap_subtype_eq_bot (J : Ideal A) :
     J • LinearMap.ker (Stacks.IdealTensor.smulMap (M := M) J.subtype) = ⊥ :=
   le_antisymm
     (Submodule.smul_le.2 fun a ha _z hz ↦
-      (Stacks.IdealTensor.smul_eq_zero_of_smulMap_eq_zero J.subtype (J.smul_comm_subtype)
+      (Stacks.IdealTensor.smul_eq_zero_of_smulMap_eq_zero J.subtype ((Stacks.Ideal.smul_comm_subtype J))
         ⟨a, ha⟩ hz) ▸ Submodule.zero_mem _)
     bot_le
 
 /-- For an ideal `J` of `A`, the map `Stacks.IdealTensor.smulMap` of its inclusion is the
 composite of `LinearMap.rTensor` with `TensorProduct.lid`. -/
-theorem smulMap_subtype_eq (J : Ideal A) :
+theorem _root_.Stacks.Ideal.smulMap_subtype_eq (J : Ideal A) :
     Stacks.IdealTensor.smulMap (M := M) J.subtype =
       (TensorProduct.lid A M).toLinearMap.comp (J.subtype.rTensor M) :=
   TensorProduct.ext' fun _ _ ↦ rfl
 
 /-- The multiplication map `J ⊗[A] M →ₗ[A] M` has range the submodule `J • M` of `M`. -/
-theorem range_smulMap_subtype (J : Ideal A) :
+theorem _root_.Stacks.Ideal.range_smulMap_subtype (J : Ideal A) :
     LinearMap.range (Stacks.IdealTensor.smulMap (M := M) J.subtype) =
       J • (⊤ : Submodule A M) := by
-  rw [smulMap_subtype_eq]
+  rw [Stacks.Ideal.smulMap_subtype_eq]
   exact J.subtype_rTensor_range M
 
 end Ideal

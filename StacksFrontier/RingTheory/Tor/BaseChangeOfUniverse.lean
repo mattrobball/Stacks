@@ -28,6 +28,7 @@ remaining a resolution.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 section OfUniverse
@@ -131,3 +132,4 @@ theorem flat_base_change_tor_of_universe [Module.Flat S S'] (i : ℕ) (M N : Mod
   inferInstance
 
 end OfUniverse
+end Stacks

@@ -127,19 +127,19 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- **The universal property of Stacks tag 0GTY restricts to opens.**  If `b : X' ⟶ X` has
 properties (1) and (2) of the tag, then for every open `U ⊆ X` the restriction
 `b⁻¹(U) ⟶ U` has the universal property of the tag relative to `U ⟶ X`. -/
-theorem IsGoodBlowup.isGoodBlowupAlong_morphismRestrict {S : ComplexAndDivisorSituation.{u, d}}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowup.isGoodBlowupAlong_morphismRestrict {S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d}}
     {X' : Scheme.{u}} {b : X' ⟶ S.X} (hb : S.IsGoodBlowup b) (U : S.X.Opens) :
     S.IsGoodBlowupAlong U.ι (b ∣_ U) := by
   simpa only [Category.comp_id] using
-    (isGoodBlowupAlong_id_iff.2 hb).of_isPullback U.ι (isPullback_morphismRestrict b U).flip
+    (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodBlowupAlong_id_iff.2 hb).of_isPullback U.ι (isPullback_morphismRestrict b U).flip
 
-variable (S : ComplexAndDivisorSituation.{u, d})
+variable (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d})
 
 /-- **Goodness for a pulled-back triple is goodness of the composite.**  Let `h : Y ⟶ X` be a
 morphism along which `E = h⁻¹D` is defined.  A morphism `g : T ⟶ Y` is good for `(Y, E, Lh^*M)`
 if and only if `h ∘ g` is good for `(X, D, M)`: the divisors `g⁻¹E` and `(h ∘ g)⁻¹D` are the same
 ideal sheaf, and `Lg^*Lh^*M ≅ L(h ∘ g)^*M`. -/
-theorem isGoodOver_pullback_iff {Y : Scheme.{u}} (h : Y ⟶ S.X)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodOver_pullback_iff {Y : Scheme.{u}} (h : Y ⟶ S.X)
     (hE : Stacks.Divisors.IsPullbackDefined h S.D) {T : Scheme.{u}} (g : T ⟶ Y) :
     (S.pullback h hE).IsGoodOver g ↔ S.IsGoodOver (g ≫ h) := by
   have hD : (S.pullback h hE).D.comap g = S.D.comap (g ≫ h) :=
@@ -150,19 +150,19 @@ theorem isGoodOver_pullback_iff {Y : Scheme.{u}} (h : Y ⟶ S.X)
     change Stacks.Divisors.IsEffectiveCartierDivisor _ ↔ Stacks.Divisors.IsEffectiveCartierDivisor _
     exact iff_of_eq (congrArg _ hD)
   refine ⟨fun H => ?_, fun H => ?_⟩
-  · exact ⟨hiff.1 H.pullbackDefined, isGoodTriple_pullback_of_comap_eq (S.pullback h hE) S g
+  · exact ⟨hiff.1 H.pullbackDefined, Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_of_comap_eq (S.pullback h hE) S g
       (g ≫ h) H.pullbackDefined (hiff.1 H.pullbackDefined) hD e H.isGoodTriple⟩
-  · exact ⟨hiff.2 H.pullbackDefined, isGoodTriple_pullback_of_comap_eq S (S.pullback h hE)
+  · exact ⟨hiff.2 H.pullbackDefined, Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.isGoodTriple_pullback_of_comap_eq S (S.pullback h hE)
       (g ≫ h) g H.pullbackDefined (hiff.2 H.pullbackDefined) hD.symm e.symm H.isGoodTriple⟩
 
 variable {S} in
 /-- A morphism to `W` that is good for the triple makes the centre `ℐ` of a blowing up structure
 `Bl_ℐ W ≅ b⁻¹(W)` an effective Cartier divisor, when `ℐ` is supported in `D`. -/
-theorem IsGoodBlowup.isEffectiveCartierDivisor_comap_of_isGoodOver {X' : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowup.isEffectiveCartierDivisor_comap_of_isGoodOver {X' : Scheme.{u}}
     {b : X' ⟶ S.X} (hb : S.IsGoodBlowup b) {W : S.X.Opens} {I : W.toScheme.IdealSheafData}
     (hI : Disjoint ((W.ι ⁻¹ᵁ S.D.support.compl : W.toScheme.Opens) : Set W.toScheme)
       (I.support : Set W.toScheme))
-    {e : blowUp I ≅ (b ⁻¹ᵁ W).toScheme} (he : e.hom ≫ (b ⁻¹ᵁ W).ι ≫ b = blowUpToBase I ≫ W.ι)
+    {e : Stacks.AlgebraicGeometry.blowUp I ≅ (b ⁻¹ᵁ W).toScheme} (he : e.hom ≫ (b ⁻¹ᵁ W).ι ≫ b = Stacks.AlgebraicGeometry.blowUpToBase I ≫ W.ι)
     {T : Scheme.{u}} (t : T ⟶ W.toScheme) (ht : S.IsGoodOver (t ≫ W.ι)) :
     Stacks.Divisors.IsEffectiveCartierDivisor (I.comap t) := by
   obtain ⟨κ, hκ, -⟩ := hb.existsUnique_lift (t ≫ W.ι) ht
@@ -172,13 +172,13 @@ theorem IsGoodBlowup.isEffectiveCartierDivisor_comap_of_isGoodOver {X' : Scheme.
     change b (κ x) ∈ W
     rw [← Scheme.Hom.comp_apply, hκ, Scheme.Hom.comp_apply]
     exact (t x).property
-  have hl : (IsOpenImmersion.lift (b ⁻¹ᵁ W).ι κ hrange ≫ e.inv) ≫ blowUpToBase I = t := by
+  have hl : (IsOpenImmersion.lift (b ⁻¹ᵁ W).ι κ hrange ≫ e.inv) ≫ Stacks.AlgebraicGeometry.blowUpToBase I = t := by
     rw [← cancel_mono W.ι, Category.assoc, Category.assoc, ← he, Iso.inv_hom_id_assoc,
       reassoc_of% (IsOpenImmersion.lift_fac (b ⁻¹ᵁ W).ι κ hrange), hκ]
   rw [← hl, Scheme.IdealSheafData.comap_comp]
   refine Stacks.Divisors.isEffectiveCartierDivisor_comap_of_support_le _
     (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I)
-    (F := S.D.comap (blowUpToBase I ≫ W.ι)) ?_ ?_
+    (F := S.D.comap (Stacks.AlgebraicGeometry.blowUpToBase I ≫ W.ι)) ?_ ?_
   · intro x hx
     simp only [Scheme.IdealSheafData.support_comap] at hx ⊢
     by_contra hxD
@@ -189,30 +189,30 @@ theorem IsGoodBlowup.isEffectiveCartierDivisor_comap_of_isGoodOver {X' : Scheme.
 variable {S} in
 /-- The blowing up of `h⁻¹(W)` in `ℐ𝒪_{h⁻¹(W)}` has the universal property of Stacks tag 0GTY
 for the pulled-back triple, when `Bl_ℐ W ≅ b⁻¹(W)` and `ℐ` is supported in `D`. -/
-theorem IsGoodBlowup.isGoodBlowupAlong_blowUpToBase_comap {X' Y : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.IsGoodBlowup.isGoodBlowupAlong_blowUpToBase_comap {X' Y : Scheme.{u}}
     {b : X' ⟶ S.X} (hb : S.IsGoodBlowup b) {h : Y ⟶ S.X}
     (hE : Stacks.Divisors.IsPullbackDefined h S.D) {W : S.X.Opens} {I : W.toScheme.IdealSheafData}
     (hI : Disjoint ((W.ι ⁻¹ᵁ S.D.support.compl : W.toScheme.Opens) : Set W.toScheme)
       (I.support : Set W.toScheme))
-    {e : blowUp I ≅ (b ⁻¹ᵁ W).toScheme} (he : e.hom ≫ (b ⁻¹ᵁ W).ι ≫ b = blowUpToBase I ≫ W.ι) :
-    (S.pullback h hE).IsGoodBlowupAlong (h ⁻¹ᵁ W).ι (blowUpToBase (I.comap (h ∣_ W))) := by
-  refine ⟨?_, fun g hg => existsUnique_lift_blowUpToBase _ g ?_⟩
+    {e : Stacks.AlgebraicGeometry.blowUp I ≅ (b ⁻¹ᵁ W).toScheme} (he : e.hom ≫ (b ⁻¹ᵁ W).ι ≫ b = Stacks.AlgebraicGeometry.blowUpToBase I ≫ W.ι) :
+    (S.pullback h hE).IsGoodBlowupAlong (h ⁻¹ᵁ W).ι (Stacks.AlgebraicGeometry.blowUpToBase (I.comap (h ∣_ W))) := by
+  refine ⟨?_, fun g hg => Stacks.AlgebraicGeometry.existsUnique_lift_blowUpToBase _ g ?_⟩
   · refine (S.isGoodOver_pullback_iff h hE
-      (blowUpToBase (I.comap (h ∣_ W)) ≫ (h ⁻¹ᵁ W).ι)).2 ?_
+      (Stacks.AlgebraicGeometry.blowUpToBase (I.comap (h ∣_ W)) ≫ (h ⁻¹ᵁ W).ι)).2 ?_
     have hcart : Stacks.Divisors.IsEffectiveCartierDivisor
-        (I.comap (blowUpToBase (I.comap (h ∣_ W)) ≫ h ∣_ W)) := by
+        (I.comap (Stacks.AlgebraicGeometry.blowUpToBase (I.comap (h ∣_ W)) ≫ h ∣_ W)) := by
       rw [Scheme.IdealSheafData.comap_comp]
       exact Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal _
-    obtain ⟨m, hm, -⟩ := existsUnique_lift_blowUpToBase I _ hcart
-    have heq : (blowUpToBase (I.comap (h ∣_ W)) ≫ (h ⁻¹ᵁ W).ι) ≫ h =
+    obtain ⟨m, hm, -⟩ := Stacks.AlgebraicGeometry.existsUnique_lift_blowUpToBase I _ hcart
+    have heq : (Stacks.AlgebraicGeometry.blowUpToBase (I.comap (h ∣_ W)) ≫ (h ⁻¹ᵁ W).ι) ≫ h =
         (m ≫ e.hom ≫ (b ⁻¹ᵁ W).ι) ≫ b := by
       rw [Category.assoc, Category.assoc, Category.assoc, he, reassoc_of% hm,
         morphismRestrict_ι]
     have hdef : Stacks.Divisors.IsPullbackDefined
-        ((blowUpToBase (I.comap (h ∣_ W)) ≫ (h ⁻¹ᵁ W).ι) ≫ h) S.D := by
+        ((Stacks.AlgebraicGeometry.blowUpToBase (I.comap (h ∣_ W)) ≫ (h ⁻¹ᵁ W).ι) ≫ h) S.D := by
       change Stacks.Divisors.IsEffectiveCartierDivisor (S.D.comap _)
       rw [Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.comap_comp]
-      exact isPullbackDefined_blowUpToBase _ _
+      exact Stacks.AlgebraicGeometry.isPullbackDefined_blowUpToBase _ _
         (Stacks.Divisors.isPullbackDefined_of_flat (h ⁻¹ᵁ W).ι _ hE)
     rw [heq] at hdef ⊢
     exact hb.isGoodOver.comp _ hdef
@@ -239,7 +239,7 @@ The last assertion of the tag, the case `c = 𝟙_Y`, is
 @[stacks 0F8V "the strict transform assertion, for every blowing up structure on b over an \
 open W whose centre is supported in D, and the identification Lη_J' L(h ∘ c)^* M ≅ L(h')^* Q; \
 the last assertion is `exists_lift_and_nonempty_etaDerivedPullbackObject_iso_of_isGoodOver`"]
-theorem exists_lift_isStrictTransform_and_etaDerivedPullbackObject_iso {X' Y Y' : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.exists_lift_isStrictTransform_and_etaDerivedPullbackObject_iso {X' Y Y' : Scheme.{u}}
     (b : X' ⟶ S.X) (hb : S.IsGoodBlowup b) (h : Y ⟶ S.X)
     (hE : Stacks.Divisors.IsPullbackDefined h S.D) (c : Y' ⟶ Y)
     (hc : (S.pullback h hE).IsGoodBlowup c) :
@@ -247,16 +247,16 @@ theorem exists_lift_isStrictTransform_and_etaDerivedPullbackObject_iso {X' Y Y' 
       (∀ (W : S.X.Opens) (I : W.toScheme.IdealSheafData),
         Disjoint ((W.ι ⁻¹ᵁ S.D.support.compl : W.toScheme.Opens) : Set W.toScheme)
           (I.support : Set W.toScheme) →
-        ∀ e : blowUp I ≅ (b ⁻¹ᵁ W).toScheme,
-          e.hom ≫ (b ⁻¹ᵁ W).ι ≫ b = blowUpToBase I ≫ W.ι →
+        ∀ e : Stacks.AlgebraicGeometry.blowUp I ≅ (b ⁻¹ᵁ W).toScheme,
+          e.hom ≫ (b ⁻¹ᵁ W).ι ≫ b = Stacks.AlgebraicGeometry.blowUpToBase I ≫ W.ι →
           ∃ φ : (c ⁻¹ᵁ (h ⁻¹ᵁ W)).toScheme ≅
-              (Stacks.StrictTransform.ideal (h ∣_ W) (blowUpToBase I)
-                (exceptionalIdeal I)).subscheme,
-            φ.hom ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (blowUpToBase I)
-                (exceptionalIdeal I)).subschemeι ≫ pullback.fst (h ∣_ W) (blowUpToBase I) ≫
+              (Stacks.StrictTransform.ideal (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I)
+                (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subscheme,
+            φ.hom ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I)
+                (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι ≫ pullback.fst (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I) ≫
                 (h ⁻¹ᵁ W).ι = (c ⁻¹ᵁ (h ⁻¹ᵁ W)).ι ≫ c ∧
-            φ.hom ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (blowUpToBase I)
-                (exceptionalIdeal I)).subschemeι ≫ pullback.snd (h ∣_ W) (blowUpToBase I) ≫
+            φ.hom ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I)
+                (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι ≫ pullback.snd (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I) ≫
                 e.hom ≫ (b ⁻¹ᵁ W).ι = (c ⁻¹ᵁ (h ⁻¹ᵁ W)).ι ≫ h') ∧
       ∃ hJ' : Stacks.Divisors.IsPullbackDefined (c ≫ h) S.D,
         Nonempty (S.etaDerivedPullbackObject (c ≫ h) hJ' ≅
@@ -271,11 +271,11 @@ theorem exists_lift_isStrictTransform_and_etaDerivedPullbackObject_iso {X' Y Y' 
   have hc' : (S.pullback h hE).IsGoodBlowupAlong (h ⁻¹ᵁ W).ι (c ∣_ (h ⁻¹ᵁ W)) :=
     hc.isGoodBlowupAlong_morphismRestrict (h ⁻¹ᵁ W)
   obtain ⟨ψ, hψ⟩ := (hb.isGoodBlowupAlong_blowUpToBase_comap hE hI he).exists_iso hc'
-  let σ := strictTransformBlowUpIso (h ∣_ W) I
+  let σ := Stacks.AlgebraicGeometry.strictTransformBlowUpIso (h ∣_ W) I
   have hσ := Over.w σ.inv
   simp only [Over.mk_hom] at hσ
-  have h₁ : (ψ.hom ≫ σ.inv.left) ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (blowUpToBase I)
-      (exceptionalIdeal I)).subschemeι ≫ pullback.fst (h ∣_ W) (blowUpToBase I) ≫
+  have h₁ : (ψ.hom ≫ σ.inv.left) ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I)
+      (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι ≫ pullback.fst (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I) ≫
       (h ⁻¹ᵁ W).ι = (c ⁻¹ᵁ (h ⁻¹ᵁ W)).ι ≫ c := by
     rw [Category.assoc, reassoc_of% hσ, reassoc_of% hψ, morphismRestrict_ι]
   refine ⟨ψ ≪≫ (Over.forget _).mapIso σ.symm, h₁, ?_⟩
@@ -284,8 +284,8 @@ theorem exists_lift_isStrictTransform_and_etaDerivedPullbackObject_iso {X' Y Y' 
     exact hgc.comp_of_flat _
   refine (hb.existsUnique_lift _ hgood).unique ?_ rfl
   change ((ψ.hom ≫ σ.inv.left) ≫ _ ≫ _ ≫ _ ≫ _) ≫ b = _
-  calc _ = ((ψ.hom ≫ σ.inv.left) ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (blowUpToBase I)
-          (exceptionalIdeal I)).subschemeι ≫ pullback.fst (h ∣_ W) (blowUpToBase I) ≫
+  calc _ = ((ψ.hom ≫ σ.inv.left) ≫ (Stacks.StrictTransform.ideal (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I)
+          (Stacks.AlgebraicGeometry.exceptionalIdeal I)).subschemeι ≫ pullback.fst (h ∣_ W) (Stacks.AlgebraicGeometry.blowUpToBase I) ≫
           (h ⁻¹ᵁ W).ι) ≫ h := by
         simp only [Category.assoc, he]
         rw [← pullback.condition_assoc, morphismRestrict_ι]

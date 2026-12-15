@@ -61,7 +61,7 @@ In the namespace `IsDiscreteValuationRing.IntegralClosureBaseChange`:
 
 namespace Stacks.DiscreteValuationRing.Ramification
 
-open IsDiscreteValuationRing
+open _root_.IsDiscreteValuationRing
 
 variable (A B : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [Algebra A B] [FaithfulSMul A B]
@@ -136,7 +136,7 @@ namespace Ideal
 /-- Let `q'` be a prime of `T'` lying over primes `q` of `T` and `p'` of `R'`, both lying over a
 prime `p` of `R`, where `R → R'` and `T → T'` are finite étale and `T → T'`, `R' → T'` are flat. If
 `q` has ramification index one over `R`, then `q'` has ramification index one over `R'`. -/
-theorem ramificationIdx_eq_one_of_finiteEtale_square
+theorem _root_.Stacks.Ideal.ramificationIdx_eq_one_of_finiteEtale_square
     {R T R' T' : Type*}
     [CommRing R] [CommRing T] [CommRing R'] [CommRing T']
     [Algebra R T] [Algebra R R'] [Algebra T T'] [Algebra R' T']
@@ -161,7 +161,7 @@ theorem ramificationIdx_eq_one_of_finiteEtale_square
 prime `p` of `R`, where `T → T'` and `R' → T'` are flat. If `q` has ramification index one over `R`
 and `p'` has positive ramification index over `R`, then `q'` has ramification index one over `R'`
 if and only if `q'.ramificationIdx T = p'.ramificationIdx R`. -/
-theorem ramificationIdx_eq_one_iff_ramificationIdx_vertical_eq
+theorem _root_.Stacks.Ideal.ramificationIdx_eq_one_iff_ramificationIdx_vertical_eq
     {R T R' T' : Type*}
     [CommRing R] [CommRing T] [CommRing R'] [CommRing T']
     [Algebra R T] [Algebra R R'] [Algebra T T'] [Algebra R' T']
@@ -185,7 +185,7 @@ theorem ramificationIdx_eq_one_iff_ramificationIdx_vertical_eq
 prime `p` of `R`, where `T → T'` and `R' → T'` are flat. If `q` has ramification index one over
 `R`, then `p'.ramificationIdx R` divides `q'.ramificationIdx T`, with cofactor
 `q'.ramificationIdx R'`. -/
-theorem ramificationIdx_vertical_dvd_of_ramificationIdx_eq_one
+theorem _root_.Stacks.Ideal.ramificationIdx_vertical_dvd_of_ramificationIdx_eq_one
     {R T R' T' : Type*}
     [CommRing R] [CommRing T] [CommRing R'] [CommRing T']
     [Algebra R T] [Algebra R R'] [Algebra T T'] [Algebra R' T']
@@ -205,7 +205,7 @@ theorem ramificationIdx_vertical_dvd_of_ramificationIdx_eq_one
 prime `p` of `R`, where `T → T'` and `R' → T'` are flat. If `q` has ramification index one over `R`
 and `p'.ramificationIdx R` and `q'.ramificationIdx T` are positive, then `q'` has ramification
 index one over `R'` if and only if `q'.ramificationIdx T ≤ p'.ramificationIdx R`. -/
-theorem ramificationIdx_eq_one_iff_ramificationIdx_vertical_le
+theorem _root_.Stacks.Ideal.ramificationIdx_eq_one_iff_ramificationIdx_vertical_le
     {R T R' T' : Type*}
     [CommRing R] [CommRing T] [CommRing R'] [CommRing T']
     [Algebra R T] [Algebra R R'] [Algebra T T'] [Algebra R' T']
@@ -230,25 +230,25 @@ end Ideal
 namespace IsDiscreteValuationRing.IntegralClosureBaseChange
 
 attribute [local instance]
-  IsDiscreteValuationRing.IntegralClosureBaseChange.commRingA₁
-  IsDiscreteValuationRing.IntegralClosureBaseChange.commRingB₁
-  IsDiscreteValuationRing.IntegralClosureBaseChange.algebraA₁B₁
+  Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.commRingA₁
+  Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.commRingB₁
+  Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.algebraA₁B₁
 
 /-- If `D₁` is a weak solution and `D₁.A₁ → D₂.A₁` and `D₁.B₁ → D₂.B₁` are finite étale maps
 compatible with the algebra structures, then `D₂` is a weak solution. -/
-theorem IsWeakSolution.of_finiteEtale_square
+theorem _root_.Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.IsWeakSolution.of_finiteEtale_square
     {A B K L K₁ K₂ : Type*}
     [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B]
     [Field K] [Field L] [Field K₁] [Field K₂]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K K₁] [IsScalarTower A K K₂]
     [Module.Finite K K₁] [Module.Finite K K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.B₁ D₂.B₁]
     [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₁.B₁ D₂.B₁]
@@ -270,26 +270,26 @@ theorem IsWeakSolution.of_finiteEtale_square
   let : q'.LiesOver p' := ⟨rfl⟩
   let : p'.LiesOver p := ⟨((Ideal.under_under q').trans (Ideal.under_under q').symm).symm⟩
   have hq : q.IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (hI := hq') q'
-  exact Ideal.ramificationIdx_eq_one_of_finiteEtale_square p q p' q'
+  exact Stacks.Ideal.ramificationIdx_eq_one_of_finiteEtale_square p q p' q'
     (hD₁ q hq)
 
 /-- Let `D₁` be a weak solution, with `D₁.B₁ → D₂.B₁` finite and flat and `D₂.A₁ → D₂.B₁` flat,
 compatibly with the algebra structures. If every maximal ideal `q'` of `D₂.B₁` has the same
 ramification index over `D₁.B₁` as `q'.under D₂.A₁` has over `D₁.A₁`, and the latter is positive,
 then `D₂` is a weak solution. -/
-theorem IsWeakSolution.of_ramificationIdx_vertical_eq
+theorem _root_.Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.IsWeakSolution.of_ramificationIdx_vertical_eq
     {A B K L K₁ K₂ : Type*}
     [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B]
     [Field K] [Field L] [Field K₁] [Field K₂]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K K₁] [IsScalarTower A K K₂]
     [Module.Finite K K₁] [Module.Finite K K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.B₁ D₂.B₁]
     [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₁.B₁ D₂.B₁]
@@ -314,26 +314,26 @@ theorem IsWeakSolution.of_ramificationIdx_vertical_eq
   let : q'.LiesOver p' := ⟨rfl⟩
   let : p'.LiesOver p := ⟨((Ideal.under_under q').trans (Ideal.under_under q').symm).symm⟩
   have hq : q.IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (hI := hq') q'
-  exact (Ideal.ramificationIdx_eq_one_iff_ramificationIdx_vertical_eq p q p' q'
+  exact (Stacks.Ideal.ramificationIdx_eq_one_iff_ramificationIdx_vertical_eq p q p' q'
     (hD₁ q hq) (hpos q' hq')).mpr (hbal q' hq')
 
 /-- Let `D₁` be a weak solution, with `D₁.B₁ → D₂.B₁` finite and flat and `D₂.A₁ → D₂.B₁` flat,
 compatibly with the algebra structures. If for every maximal ideal `q'` of `D₂.B₁` the ramification
 index of `q'` over `D₁.B₁` is positive and at most the ramification index of `q'.under D₂.A₁` over
 `D₁.A₁`, which is positive, then `D₂` is a weak solution. -/
-theorem IsWeakSolution.of_ramificationIdx_vertical_le
+theorem _root_.Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange.IsWeakSolution.of_ramificationIdx_vertical_le
     {A B K L K₁ K₂ : Type*}
     [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]
     [IsDiscreteValuationRing A] [IsDiscreteValuationRing B]
     [Field K] [Field L] [Field K₁] [Field K₂]
     [Algebra A B] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]
     [Algebra K K₁] [Algebra A K₁] [Algebra K K₂] [Algebra A K₂]
-    [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
+    [Stacks.IsDiscreteValuationRing.IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsScalarTower A K K₁] [IsScalarTower A K K₂]
     [Module.Finite K K₁] [Module.Finite K K₂]
-    (D₁ : IntegralClosureBaseChange A B K L K₁)
-    (D₂ : IntegralClosureBaseChange A B K L K₂)
+    (D₁ : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₁)
+    (D₂ : Stacks.IsDiscreteValuationRing.IntegralClosureBaseChange A B K L K₂)
     [Algebra D₁.A₁ D₂.A₁] [Algebra D₁.B₁ D₂.B₁]
     [Algebra D₁.A₁ D₂.B₁]
     [IsScalarTower D₁.A₁ D₁.B₁ D₂.B₁]
@@ -359,7 +359,7 @@ theorem IsWeakSolution.of_ramificationIdx_vertical_le
   let : q'.LiesOver p' := ⟨rfl⟩
   let : p'.LiesOver p := ⟨((Ideal.under_under q').trans (Ideal.under_under q').symm).symm⟩
   have hq : q.IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (hI := hq') q'
-  exact (Ideal.ramificationIdx_eq_one_iff_ramificationIdx_vertical_le p q p' q'
+  exact (Stacks.Ideal.ramificationIdx_eq_one_iff_ramificationIdx_vertical_le p q p' q'
     (hD₁ q hq) (hpos q' hq') (hposT q' hq')).mpr (hle q' hq')
 
 end IsDiscreteValuationRing.IntegralClosureBaseChange

@@ -55,13 +55,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **An étale algebra has a square presentation whose Jacobian determinant is invertible.**
 If `A` is an étale `R`-algebra then there are `n` polynomials `g₁, …, gₙ` in `n` variables over
@@ -76,12 +78,12 @@ commutative-algebra core of Stacks 07SQ consumes: it is the exact converse of
 theorem exists_square_presentation_isUnit_detJacobian_of_etale (R : Type u) [CommRing R]
     (A : Type v) [CommRing A] [Algebra R A] [Algebra.Etale R A] :
     ∃ (n : ℕ) (g : Fin n → MvPolynomial (Fin n) R),
-      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (MvPolynomial.detJacobian g)) ∧
         Nonempty (A ≃ₐ[R] MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range g)) := by
   classical
   obtain ⟨ι, σ, _, _, P, hP⟩ :=
-    (Etale.iff_isStandardSmoothOfRelativeDimension_zero.mp inferInstance :
-      IsStandardSmoothOfRelativeDimension 0 R A).out
+    (_root_.Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero.mp inferInstance :
+      _root_.Algebra.IsStandardSmoothOfRelativeDimension 0 R A).out
   have : Fintype σ := Fintype.ofFinite σ
   have : Fintype ι := Fintype.ofFinite ι
   -- The variables and the relations are equinumerous, so `map` is a bijection.
@@ -94,7 +96,7 @@ theorem exists_square_presentation_isUnit_detJacobian_of_etale (R : Type u) [Com
   set n : ℕ := Fintype.card σ with hn
   set fe : Fin n ≃ σ := (Fintype.equivFin σ).symm with hfe
   set me : σ ≃ ι := Equiv.ofBijective P.map hbij with hme
-  set Q : SubmersivePresentation R A (Fin n) (Fin n) := P.reindex (fe.trans me) fe with hQ
+  set Q : _root_.Algebra.SubmersivePresentation R A (Fin n) (Fin n) := P.reindex (fe.trans me) fe with hQ
   have hmap : ∀ k : Fin n, Q.map k = k := by
     intro k
     change (fe.trans me).symm (P.map (fe k)) = k
@@ -106,12 +108,12 @@ theorem exists_square_presentation_isUnit_detJacobian_of_etale (R : Type u) [Com
   -- partial derivatives, so its determinant is `detJacobian g`.
   have hjac : Q.jacobiMatrix = Matrix.of fun a b => pderiv a (g b) := by
     ext a b
-    rw [PreSubmersivePresentation.jacobiMatrix_apply, hmap]
+    rw [_root_.Algebra.PreSubmersivePresentation.jacobiMatrix_apply, hmap]
     rfl
-  have hdet : Q.jacobiMatrix.det = detJacobian g := by rw [hjac]; rfl
-  have hunit : IsUnit (algebraMap Q.Ring A (detJacobian g)) := by
+  have hdet : Q.jacobiMatrix.det = MvPolynomial.detJacobian g := by rw [hjac]; rfl
+  have hunit : IsUnit (algebraMap Q.Ring A (MvPolynomial.detJacobian g)) := by
     have h := Q.jacobian_isUnit
-    rwa [PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hdet] at h
+    rwa [_root_.Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hdet] at h
   -- The presentation identifies the quotient by `(g)` with `A`.
   set E : (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range g)) ≃ₐ[R] A :=
     (Ideal.quotientEquivAlgOfEq R hspan).trans (Q.quotientEquiv.restrictScalars R) with hEdef
@@ -126,3 +128,4 @@ theorem exists_square_presentation_isUnit_detJacobian_of_etale (R : Type u) [Com
 end Algebra
 
 end
+end Stacks

@@ -44,13 +44,14 @@ This is the formal content of **Stacks 07B7**: for an algebraic stack `𝒳`, `A
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v₁ u₁ w₁ v₂ u₂
 
 namespace DerivedCategoryB
 
-open DerivedCategory ObjectProperty
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory ObjectProperty
 
 variable {A : Type u₁} [Category.{v₁} A] [Abelian A] [HasDerivedCategory.{w₁} A]
   (𝒜 𝒮 : ObjectProperty A)
@@ -71,7 +72,7 @@ instance preservesZeroMorphisms_derivedCategoryBHomology (n : ℤ) :
     (derivedCategoryBHomology 𝒜 n).PreservesZeroMorphisms :=
   ⟨fun X Y => InducedCategory.hom_ext (Functor.map_zero (homologyFunctor A n) X.obj Y.obj)⟩
 
-variable [𝒜.IsWeakSerreClass] {B : Type u₂} [Category.{v₂} B] [Abelian B]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜)] {B : Type u₂} [Category.{v₂} B] [Abelian B]
   (Φ : 𝒜.FullSubcategory ⥤ B) [Φ.PreservesZeroMorphisms] [PreservesFiniteLimits Φ]
   [PreservesFiniteColimits Φ]
 
@@ -81,8 +82,8 @@ faithful, and `Φ` preserves exactness. -/
 instance isHomological_derivedCategoryBHomology_comp (n : ℤ) :
     (derivedCategoryBHomology 𝒜 n ⋙ Φ).IsHomological where
   exact T hT := by
-    have : PreservesFiniteLimits 𝒜.ι := 𝒜.preservesFiniteLimits_ι_of_isWeakSerreClass
-    have : PreservesFiniteColimits 𝒜.ι := 𝒜.preservesFiniteColimits_ι_of_isWeakSerreClass
+    have : PreservesFiniteLimits 𝒜.ι := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass 𝒜)
+    have : PreservesFiniteColimits 𝒜.ι := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass 𝒜)
     have h₁ : ((shortComplexOfDistTriangle T hT).map
         ((derivedCategoryB 𝒜).ι ⋙ homologyFunctor A n)).Exact :=
       ((derivedCategoryB 𝒜).ι ⋙ homologyFunctor A n).map_distinguished_exact T hT
@@ -97,12 +98,12 @@ omit [Abelian B] [Φ.PreservesZeroMorphisms] [PreservesFiniteLimits Φ] [Preserv
 include hΦ in
 /-- `Φ ∘ Hⁿ` kills `D_𝒮(A)`, read inside `D_𝒜(A)`: every shift of an object of `D_𝒮(A)` has its
 cohomology in `𝒮`. -/
-theorem serreQuotientKernel_le_homologicalKernel [𝒮.IsWeakSerreClass] (n : ℤ) :
+theorem serreQuotientKernel_le_homologicalKernel [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮)] (n : ℤ) :
     serreQuotientKernel 𝒜 𝒮 ≤ (derivedCategoryBHomology 𝒜 n ⋙ Φ).homologicalKernel := by
   intro X hX k
   exact hΦ _ (((serreQuotientKernel 𝒜 𝒮).le_shift k X hX) n)
 
-variable [𝒮.IsWeakSerreClass]
+variable [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮)]
 
 include hΦ in
 /-- **`Φ ∘ Hⁿ` inverts the morphisms the Verdier quotient inverts.** -/
@@ -137,7 +138,7 @@ theorem serreQuotientCohomology_uniq (n : ℤ) (G : (serreQuotientW 𝒜 𝒮).L
     ∃! e : G ≅ serreQuotientCohomology 𝒜 𝒮 Φ hΦ n,
       Functor.whiskerLeft (serreQuotientW 𝒜 𝒮).Q e.hom ≫
         (serreQuotientCohomologyFac 𝒜 𝒮 Φ hΦ n).hom = α.hom :=
-  Localization.existsUnique_isoLift _ _ _ _ G α
+  CategoryTheory.Localization.existsUnique_isoLift _ _ _ _ G α
 
 /-- The cohomology functor on the localization of `D_𝒜(A)` at the class attached to the
 triangulated subcategory `D_𝒮(A)`, the model of the Verdier quotient carrying its triangulated
@@ -165,3 +166,4 @@ instance isHomological_serreQuotientCohomologyOfTrW (n : ℤ) :
   exact Functor.IsHomological.of_iso e.symm
 
 end DerivedCategoryB
+end Stacks

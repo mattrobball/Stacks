@@ -31,13 +31,15 @@ is quasi-coherent: Stacks 0CKG (2).
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -60,8 +62,8 @@ theorem isEtale_zSection (ξ : EtaleSmoothLift B S hS ι hι W x hx) :
 after the cartesian identification `Ω_{I/U'} = Ω_{I/U}`). -/
 theorem isFinitePresentationOnSite_liftsDifferentials (ξ : EtaleSmoothLift B S hS ι hι W x hx)
     (hp : Space.IsSmooth B S hS ξ.selfIntersection.fst.hom) :
-    (liftsDifferentials hι₁ ξ).IsFinitePresentationOnSite := by
-  have hsq := Subfunctor.isPullback_preimage ξ.selfIntersection.fst.hom (baseSubspace hι₁ ξ).val
+    (SheafOfModules.IsFinitePresentationOnSite (liftsDifferentials hι₁ ξ)) := by
+  have hsq := CategoryTheory.Subfunctor.isPullback_preimage ξ.selfIntersection.fst.hom (baseSubspace hι₁ ξ).val
   have hsm : Space.IsSmooth B S hS
       (Space.preimageProjection B S hS ξ.selfIntersection.fst (baseSubspace hι₁ ξ)).hom :=
     Space.isSmooth_of_isPullback hsq
@@ -104,15 +106,15 @@ attribute [local irreducible] Space.modulePullback Space.smallEtaleRingedToposHo
   Space.modulePullbackCompIso
 
 variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
-  (hne : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyNonempty
-    (Space.SpacesEtale.topology B S hS W))
-  (hlc : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyConnected
-    (Space.SpacesEtale.topology B S hS W))
+  (hne : (CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
+  (hlc : (CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
   (𝒢 : Sheaf (Space.SpacesEtale.topology B S hS W) CommGrpCat.{u + 1})
   (θ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-      (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf ξ ξ ⋙
+      (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ ξ) ⋙
         uliftFunctor.{u + 1, u + 1})
   (h₁ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -125,17 +127,17 @@ variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
         isFiberedInGroupoids_proj.fiber_isGroupoid
       ((θ U ζ).hom.app (op g) a).down =
-        Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-          ((θ U ξ).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom)
+        CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+          ((θ U ξ).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom)
   (h₃ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
     (a : 𝒢.obj.obj (op g.left)),
       ((θ U ξ).hom.app (op g) a).down =
-        (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+        (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
           (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).inv ≫
-          ((θ g.left (Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
+          ((θ g.left (CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
             g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-          (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
             (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).hom)
 
 /-- **The band module, pulled back to the base `U` of an object `ξ`, is quasi-coherent**
@@ -144,8 +146,8 @@ variable (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
 (Stacks 03M1 (6)). -/
 theorem isQuasicoherentOnSite_etaleModulePullback_bandModule
     (ξ : EtaleSmoothLift B S hS ι hι W x hx) :
-    ((Space.etaleModulePullback B S hS ξ.base.obj.hom ξ.base.property).obj
-      (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃)).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((Space.etaleModulePullback B S hS ξ.base.obj.hom ξ.base.property).obj
+      (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃))) := by
   have : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
     isFiberedInGroupoids_proj.fiber_isGroupoid
   have hp : Space.IsSmooth B S hS ξ.selfIntersection.fst.hom :=
@@ -184,7 +186,7 @@ theorem isQuasicoherentOnSite_etaleModulePullback_bandModule
       (zSection_comp_liftsZRestriction hι₁ ξ f)
       (((Space.etaleModulePullback B S hS ξ.base.obj.hom ξ.base.property).obj
         (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃)).val.map f.op s) s
-      (Functor.fiberInclusion_bandFrame_comp_of_isHomLift θ h₂ h₃ (frameChartMap ξ f)
+      (CategoryTheory.Functor.fiberInclusion_bandFrame_comp_of_isHomLift θ h₂ h₃ (frameChartMap ξ f)
         (frameFiber ξ T) (frameFiber ξ T') (frameTransition ξ f) (Additive.toMul s))
   · refine (readEquiv_bandSmul hι₁ ξ hne hlc 𝒢 θ h₁ h₂ h₃ (frameFiber ξ T) (frameHom ξ T)
       (Y' := Space.chartSpace B S hS ξ.base.obj.left T) (zSection hι₁ (frameAt ξ T))
@@ -206,15 +208,15 @@ section Registration
 `AlgebraicGeometry.Stack.EtaleSmoothLift.isQuasicoherentOnSite_bandModule_of_frames`). -/
 theorem isQuasicoherentOnSite_bandModule_over
     (hι₁ : AlgebraicStacks.IsFirstOrderThickening B S hS ι)
-  (hne : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyNonempty
-    (Space.SpacesEtale.topology B S hS W))
-  (hlc : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).LocallyConnected
-    (Space.SpacesEtale.topology B S hS W))
+  (hne : (CategoryTheory.Functor.LocallyNonempty (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
+  (hlc : (CategoryTheory.Functor.LocallyConnected (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _)
+    (Space.SpacesEtale.topology B S hS W)))
   (𝒢 : Sheaf (Space.SpacesEtale.topology B S hS W) CommGrpCat.{u + 1})
   (θ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
     (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-      (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf ξ ξ ⋙
+      (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ ξ) ⋙
         uliftFunctor.{u + 1, u + 1})
   (h₁ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -227,31 +229,31 @@ theorem isQuasicoherentOnSite_bandModule_over
       haveI : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
         isFiberedInGroupoids_proj.fiber_isGroupoid
       ((θ U ζ).hom.app (op g) a).down =
-        Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-          ((θ U ξ).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom)
+        CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+          ((θ U ξ).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom)
   (h₃ : ∀ (U : Space.SpacesEtale B S hS W)
     (ξ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
     (a : 𝒢.obj.obj (op g.left)),
       ((θ U ξ).hom.app (op g) a).down =
-        (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+        (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
           (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).inv ≫
-          ((θ g.left (Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
+          ((θ g.left (CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ
             g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-          (Functor.pullbackFiberIdIso (Functor.pullbackFiber
+          (CategoryTheory.Functor.pullbackFiberIdIso (CategoryTheory.Functor.pullbackFiber
             (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) ξ g.hom)).hom)
     (V : Space.SmallEtale B S hS W.obj)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber
       ((Space.comparisonFunctor B S hS W).obj V)) :
-    ((bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃).over V).IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite ((bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃).over V)) := by
   obtain ⟨ξ, hξ⟩ := ζ
   refine Space.isQuasicoherentOnSite_over_of_etaleModulePullback_chartToSpace B S hS W
     (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃) V ?_
   have key : ∀ U₁ : Space.SpacesEtale B S hS W, U₁ = (Space.comparisonFunctor B S hS W).obj V →
-      ((Space.etaleModulePullback B S hS U₁.obj.hom U₁.property).obj
-        (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃)).IsQuasicoherentOnSite →
-      ((Space.etaleModulePullback B S hS (Space.chartToSpace B S hS W V)
+      (SheafOfModules.IsQuasicoherentOnSite ((Space.etaleModulePullback B S hS U₁.obj.hom U₁.property).obj
+        (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃))) →
+      (SheafOfModules.IsQuasicoherentOnSite ((Space.etaleModulePullback B S hS (Space.chartToSpace B S hS W V)
         (Space.isEtale_chartToSpace B S hS W V)).obj
-        (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃)).IsQuasicoherentOnSite := by
+        (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃))) := by
     rintro _ rfl h
     exact h
   exact key ξ.base hξ
@@ -274,7 +276,7 @@ theorem exists_band_isQuasicoherent (hι₁ : AlgebraicStacks.IsFirstOrderThicke
         (θ : ∀ (U : Space.SpacesEtale B S hS W)
           (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U),
           (Over.forget U).op ⋙ 𝒢.obj ⋙ forget CommGrpCat.{u + 1} ≅
-            (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).morPresheaf y y ⋙
+            (CategoryTheory.Functor.morPresheaf (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y y) ⋙
               uliftFunctor.{u + 1, u + 1}),
         (∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
@@ -285,28 +287,28 @@ theorem exists_band_isQuasicoherent (hι₁ : AlgebraicStacks.IsFirstOrderThicke
               (y z : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (φ : y ⟶ z)
               (g : Over U) (a : 𝒢.obj.obj (op g.left)),
             ((θ U z).hom.app (op g) a).down =
-              Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
-                ((θ U y).hom.app (op g) a).down ≫ Functor.pullbackFiberHom φ g.hom) ∧
+              CategoryTheory.Functor.pullbackFiberHom (CategoryTheory.inv φ) g.hom ≫
+                ((θ U y).hom.app (op g) a).down ≫ CategoryTheory.Functor.pullbackFiberHom φ g.hom) ∧
           (∀ (U : Space.SpacesEtale B S hS W)
             (y : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) (g : Over U)
             (a : 𝒢.obj.obj (op g.left)),
             ((θ U y).hom.app (op g) a).down =
-              (Functor.pullbackFiberIdIso
-                  ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y g.hom)).inv ≫
-                ((θ g.left ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                    g.hom)).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
-                  (Functor.pullbackFiberIdIso
-                    ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).pullbackFiber y
-                      g.hom)).hom) ∧
+              (CategoryTheory.Functor.pullbackFiberIdIso
+                  ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y g.hom))).inv ≫
+                ((θ g.left ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                    g.hom))).hom.app (op (Over.mk (𝟙 g.left))) a).down ≫
+                  (CategoryTheory.Functor.pullbackFiberIdIso
+                    ((CategoryTheory.Functor.pullbackFiber (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) y
+                      g.hom))).hom) ∧
           ∃ M : SheafOfModules.{u + 1} (Space.structureRingSheaf B S hS W),
-            M.IsQuasicoherentOnSite ∧
+            (SheafOfModules.IsQuasicoherentOnSite M) ∧
               Nonempty ((Space.spacesEtaleAbelianRestriction B S hS W).obj
                 ((sheafCompose _ commGroupAddCommGroupEquivalence.{u + 1}.functor).obj 𝒢) ≅
                 (SheafOfModules.toSheaf _).obj M)
  := by
   have : ∀ U, IsGroupoid ((proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :=
     isFiberedInGroupoids_proj.fiber_isGroupoid
-  obtain ⟨𝒢, θ, h₁, h₂, h₃⟩ := Gerbe.exists_sheaf_iso_morPresheaf_self_uliftFunctor_base
+  obtain ⟨𝒢, θ, h₁, h₂, h₃⟩ := CategoryTheory.Gerbe.exists_sheaf_iso_morPresheaf_self_uliftFunctor_base
     (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _) (Space.SpacesEtale.topology B S hS W)
     isFiberedInGroupoids_proj isStack_proj locallyNonempty_proj locallyConnected_proj
     (fiber_endomorphisms_comm hι₁)
@@ -319,3 +321,4 @@ theorem exists_band_isQuasicoherent (hι₁ : AlgebraicStacks.IsFirstOrderThicke
 end Registration
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

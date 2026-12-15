@@ -76,7 +76,7 @@ namespace Stacks.AlgebraicGeometry.RelativeProjIsProjectiveSpace
 
 universe u
 
-variable {S : Scheme.{u}} (𝒜 : GradedAlgebra S) (n : ℕ)
+variable {S : Scheme.{u}} (𝒜 : RelativeProj.GradedAlgebra S) (n : ℕ)
 
 /-- **The affine-local identification of the charts of a relative homogeneous spectrum with
 relative projective spaces.**
@@ -133,7 +133,7 @@ public def chartFamily :
 
 /-- **`Proj_S(𝒜) ≅ ℙⁿ_S`.** A relative homogeneous spectrum whose charts over the affine opens of
 the base are relative projective spaces, compatibly, is itself a relative projective space. -/
-public def schemeIso : relativeProj 𝒜 ≅ projectiveSpaceOver n S :=
+public def schemeIso : RelativeProjGlue.relativeProj 𝒜 ≅ projectiveSpaceOver n S :=
   hc.chartFamily.iso
 
 /-- The isomorphism is an isomorphism **over `S`**. -/

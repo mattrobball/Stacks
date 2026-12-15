@@ -148,14 +148,16 @@ bookkeeping identity alone is also satisfied by a chain of three components of d
 * [Stacks Project, Tag 04KP](https://stacks.math.columbia.edu/tag/04KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem nonempty_sigmaSpec_iso_pullback
     (k K A : Type u) [Field k] [Field K] [CommRing A]
@@ -163,23 +165,23 @@ private theorem nonempty_sigmaSpec_iso_pullback
     {ι : Type u} [Finite ι] (L : ι → Type u)
     [∀ i, CommRing (L i)] [∀ i, Algebra K (L i)]
     (e : K ⊗[k] A ≃ₐ[K] (∀ i, L i)) :
-    Nonempty ((∐ fun i ↦ Spec (.of (L i))) ≅
-      pullback (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-        (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
+    Nonempty ((∐ fun i ↦ AlgebraicGeometry.Spec (.of (L i))) ≅
+      Limits.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
   classical
   let := Fintype.ofFinite ι
-  exact ⟨asIso (sigmaSpec (fun i ↦ .of (L i))) ≪≫
-    (Scheme.Spec.mapIso e.toRingEquiv.toCommRingCatIso.symm.op).symm ≪≫
-    (pullbackSpecIso k K A).symm ≪≫ pullbackSymmetry _ _⟩
+  exact ⟨asIso (AlgebraicGeometry.sigmaSpec (fun i ↦ .of (L i))) ≪≫
+    (AlgebraicGeometry.Scheme.Spec.mapIso e.toRingEquiv.toCommRingCatIso.symm.op).symm ≪≫
+    (AlgebraicGeometry.pullbackSpecIso k K A).symm ≪≫ pullbackSymmetry _ _⟩
 
 private theorem exists_idealSheafData_of_coproduct_iso
-    {ι : Type u} {Y : Scheme.{u}} (C : Y.IdealSheafData) (Z : ι → Scheme.{u})
+    {ι : Type u} {Y : AlgebraicGeometry.Scheme.{u}} (C : Y.IdealSheafData) (Z : ι → AlgebraicGeometry.Scheme.{u})
     (e : (∐ Z) ≅ C.subscheme) :
     ∃ (D : ι → Y.IdealSheafData) (a : ∀ i, Z i ≅ (D i).subscheme)
       (b : (∐ fun i ↦ (D i).subscheme) ≅ C.subscheme),
       (∀ i, (a i).hom ≫ (D i).subschemeι = Sigma.ι Z i ≫ e.hom ≫ C.subschemeι) ∧
-      b.hom ≫ C.subschemeι = Sigma.desc (fun i ↦ (D i).subschemeι) := by
-  have (i : ι) : IsClosedImmersion (Sigma.ι Z i) := isClosedImmersion_sigma_ι Z i
+      b.hom ≫ C.subschemeι = Limits.Sigma.desc (fun i ↦ (D i).subschemeι) := by
+  have (i : ι) : AlgebraicGeometry.IsClosedImmersion (Sigma.ι Z i) := isClosedImmersion_sigma_ι Z i
   let d (i : ι) : Z i ⟶ Y := Sigma.ι Z i ≫ e.hom ≫ C.subschemeι
   let D (i : ι) := (d i).ker
   let a (i : ι) : Z i ≅ (D i).subscheme := asIso (d i).toImage
@@ -194,9 +196,9 @@ private theorem exists_idealSheafData_of_coproduct_iso
   exact (Iso.inv_comp_eq (a i)).mpr (ha i).symm
 
 private theorem isIso_sigmaDesc_pullback_fst
-    {ι : Type u} [Finite ι] {Z Y : Scheme.{u}} (S : ι → Scheme.{u})
-    (π : ∀ i, S i ⟶ Z) (f : Y ⟶ Z) [hπ : IsIso (Sigma.desc π)] :
-    IsIso (Sigma.desc (fun i ↦ pullback.fst f (π i))) := by
+    {ι : Type u} [Finite ι] {Z Y : AlgebraicGeometry.Scheme.{u}} (S : ι → AlgebraicGeometry.Scheme.{u})
+    (π : ∀ i, S i ⟶ Z) (f : Y ⟶ Z) [hπ : IsIso (Limits.Sigma.desc π)] :
+    IsIso (Limits.Sigma.desc (fun i ↦ pullback.fst f (π i))) := by
   let c := Cofan.mk Y (fun i ↦ pullback.fst f (π i))
   apply c.nonempty_isColimit_iff_isIso_sigmaDesc.mp
   have hau : IsUniversalColimit (Cofan.mk Z π) :=
@@ -212,8 +214,8 @@ private theorem isIso_sigmaDesc_pullback_fst
   exact pullback.isLimit _ _
 
 private theorem component_dim_one
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (hEq : TopologicalSpace.Equidimensional X)
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hEq : TopologicalSpace.Equidimensional X)
     {Z : Set X} (hZ : Z ∈ irreducibleComponents X) :
     topologicalKrullDim Z = topologicalKrullDim X := by
   let d := topologicalKrullDim Z
@@ -236,7 +238,7 @@ private theorem component_dim_one
   exact le_antisymm he hle
 
 private theorem support_mem_irreducibleComponents_of_dimension_one
-    {Y : Scheme.{u}} (D : Y.IdealSheafData) [IsIntegral D.subscheme]
+    {Y : AlgebraicGeometry.Scheme.{u}} (D : Y.IdealSheafData) [AlgebraicGeometry.IsIntegral D.subscheme]
     (hY : topologicalKrullDim Y ≤ 1)
     (hD : topologicalKrullDim D.subscheme = 1) :
     (D.support : Set Y) ∈ irreducibleComponents Y := by
@@ -270,48 +272,48 @@ pullback.** The complementary curve ideal is the kernel of the open immersion of
 of the support, and flatness is what makes the inverse image of that open immersion again the
 open immersion of the complement of the inverse image of the support. -/
 public theorem complementaryCurveIdeal_comap
-    {X Y : Scheme.{u}} (C : X.IdealSheafData) (f : Y ⟶ X)
-    [Flat f] [QuasiCompact (Scheme.Opens.ι C.support.compl)] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (C : X.IdealSheafData) (f : Y ⟶ X)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)] :
     complementaryCurveIdeal (C.comap f) =
       (complementaryCurveIdeal C).comap f := by
   have hU : (C.comap f).support.compl = f ⁻¹ᵁ C.support.compl := by
     ext x
-    simp [Scheme.IdealSheafData.support_comap]
-  change ((Scheme.Opens.ι (C.comap f).support.compl)).ker =
-    ((Scheme.Opens.ι C.support.compl)).ker.comap f
+    simp [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
+  change ((AlgebraicGeometry.Scheme.Opens.ι (C.comap f).support.compl)).ker =
+    ((AlgebraicGeometry.Scheme.Opens.ι C.support.compl)).ker.comap f
   rw [hU]
-  let e := (pullbackRestrictIsoRestrict f C.support.compl).symm ≪≫
-    pullbackSymmetry f (Scheme.Opens.ι C.support.compl)
-  have he : e.hom ≫ pullback.snd (Scheme.Opens.ι C.support.compl) f =
+  let e := (AlgebraicGeometry.pullbackRestrictIsoRestrict f C.support.compl).symm ≪≫
+    pullbackSymmetry f (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)
+  have he : e.hom ≫ pullback.snd (AlgebraicGeometry.Scheme.Opens.ι C.support.compl) f =
       (f ⁻¹ᵁ C.support.compl).ι := by simp [e]
-  rw [← he, Scheme.Hom.ker_comp_of_isIso]
-  exact ker_pullback_snd_eq_comap f (Scheme.Opens.ι C.support.compl)
+  rw [← he, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
+  exact ker_pullback_snd_eq_comap f (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)
 
 /-- **The intersection of a closed subscheme with the closure of its complement commutes with
 flat pullback.** -/
 public theorem intersectionWithComplementaryCurveIdeal_comap
-    {X Y : Scheme.{u}} (C : X.IdealSheafData) (f : Y ⟶ X)
-    [Flat f] [QuasiCompact (Scheme.Opens.ι C.support.compl)] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (C : X.IdealSheafData) (f : Y ⟶ X)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)] :
     intersectionWithComplementaryCurveIdeal (C.comap f) =
       (intersectionWithComplementaryCurveIdeal C).comap f := by
   change C.comap f ⊔ _ = (C ⊔ _).comap f
-  rw [Scheme.IdealSheafData.comap_sup, complementaryCurveIdeal_comap]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_sup, complementaryCurveIdeal_comap]
 
 private theorem complementaryCurveIdeal_eq_vanishingIdeal
-    {Y : Scheme.{u}} [IsReduced Y] (C : Y.IdealSheafData)
-    [QuasiCompact (Scheme.Opens.ι C.support.compl)] :
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (C : Y.IdealSheafData)
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)] :
     complementaryCurveIdeal C =
-      Scheme.IdealSheafData.vanishingIdeal
+      AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       ⟨closure ((C.support : Set Y)ᶜ), isClosed_closure⟩ := by
   rw [complementaryCurveIdeal,
     Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
   congr 1
   ext1
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   rfl
 
 private theorem sup_inf_eq_of_sup_eq_top
-    {Y : Scheme.{u}} (I J E : Y.IdealSheafData) (h : I ⊔ E = ⊤) :
+    {Y : AlgebraicGeometry.Scheme.{u}} (I J E : Y.IdealSheafData) (h : I ⊔ E = ⊤) :
     I ⊔ (J ⊓ E) = I ⊔ J := by
   apply le_antisymm (sup_le_sup_left inf_le_left _)
   intro U
@@ -327,9 +329,9 @@ intersection of `D` with the closure of the complement of `D` is its intersectio
 closure of the complement of `C`: the part of `C` outside `D` contributes nothing, being disjoint
 from `D`. -/
 public theorem intersectionWithComplementaryCurveIdeal_of_disjoint_union
-    {Y : Scheme.{u}} [IsReduced Y] (C D : Y.IdealSheafData)
-    [QuasiCompact (Scheme.Opens.ι C.support.compl)]
-    [QuasiCompact (Scheme.Opens.ι D.support.compl)]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (C D : Y.IdealSheafData)
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)]
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι D.support.compl)]
     (E : TopologicalSpace.Closeds Y)
     (hC : (C.support : Set Y) = (D.support : Set Y) ∪ E)
     (hDE : Disjoint (D.support : Set Y) (E : Set Y)) :
@@ -347,24 +349,24 @@ public theorem intersectionWithComplementaryCurveIdeal_of_disjoint_union
     ext1
     simp only [hsets, closure_union, E.isClosed.closure_eq,
       TopologicalSpace.Closeds.coe_sup, TopologicalSpace.Closeds.coe_mk]
-  have hcoprime : D ⊔ Scheme.IdealSheafData.vanishingIdeal E = ⊤ := by
-    apply (Scheme.IdealSheafData.support_eq_bot_iff _).mp
-    rw [Scheme.IdealSheafData.support_sup]
+  have hcoprime : D ⊔ AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal E = ⊤ := by
+    apply (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff _).mp
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_sup]
     apply SetLike.coe_injective
     simpa only [TopologicalSpace.Closeds.coe_inf,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal,
       TopologicalSpace.Closeds.coe_bot] using Set.disjoint_iff_inter_eq_empty.mp hDE
   change D ⊔ complementaryCurveIdeal D = _
   rw [complementaryCurveIdeal_eq_vanishingIdeal D, hclosure,
-    Scheme.IdealSheafData.vanishingIdeal_sup,
+    AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_sup,
     sup_inf_eq_of_sup_eq_top _ _ _ hcoprime,
     complementaryCurveIdeal_eq_vanishingIdeal C]
 
 private theorem intersectionWithComplementaryCurveIdeal_of_openImmersion
-    {Y : Scheme.{u}} [IsReduced Y] (C D : Y.IdealSheafData)
-    [QuasiCompact (Scheme.Opens.ι C.support.compl)]
-    [QuasiCompact (Scheme.Opens.ι D.support.compl)]
-    (j : D.subscheme ⟶ C.subscheme) [IsOpenImmersion j]
+    {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (C D : Y.IdealSheafData)
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)]
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι D.support.compl)]
+    (j : D.subscheme ⟶ C.subscheme) [AlgebraicGeometry.IsOpenImmersion j]
     (hj : j ≫ C.subschemeι = D.subschemeι) :
     intersectionWithComplementaryCurveIdeal D =
       D ⊔ complementaryCurveIdeal C := by
@@ -396,35 +398,35 @@ degree zero over an affine base, read through the identification of the pushout 
 `k → Γ(X, 𝒪_X)` along `k → K` with the tensor product. -/
 private noncomputable def globalSectionsTensorProductEquiv
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] [QuasiSeparated f]
-    (p : Y ⟶ X) (q : Y ⟶ Spec (.of K))
-    (h : IsPullback p q f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (p : Y ⟶ X) (q : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (h : IsPullback p q f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
     letI : Algebra k Γ(X, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     letI : Algebra K Γ(Y, ⊤) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
     letI : Algebra K (Γ(X, ⊤) ⊗[k] K) := Algebra.TensorProduct.rightAlgebra
     Γ(X, ⊤) ⊗[k] K ≃ₐ[K] Γ(Y, ⊤) := by
   classical
   letI : Algebra k Γ(X, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   letI : Algebra K Γ(Y, ⊤) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
   letI : Algebra K (Γ(X, ⊤) ⊗[k] K) := Algebra.TensorProduct.rightAlgebra
-  have : Flat (Spec.map (CommRingCat.ofHom (algebraMap k K))) := inferInstance
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) := inferInstance
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hs := isPushout_appTop_of_flat h
   let f₀ : CommRingCat.of k ⟶ Γ(X, ⊤) :=
-    (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
   let g₀ := CommRingCat.ofHom (algebraMap k K)
   let β : CommRingCat.of K ⟶ Γ(Y, ⊤) :=
-    (Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop
   have hs₀ : IsPushout f₀ g₀ p.appTop β := by
-    refine hs.of_iso (Scheme.ΓSpecIso (.of k)) (Iso.refl _)
-      (Scheme.ΓSpecIso (.of K)) (Iso.refl _) ?_ ?_ ?_ ?_
+    refine hs.of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)) (Iso.refl _)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)) (Iso.refl _) ?_ ?_ ?_ ?_
     · simp [f₀]
-    · exact Scheme.ΓSpecIso_naturality g₀
+    · exact AlgebraicGeometry.Scheme.ΓSpecIso_naturality g₀
     · simp
     · simp [β]
   let c := CommRingCat.pushoutCocone k Γ(X, ⊤) K
@@ -457,18 +459,18 @@ of `AlgebraicGeometry.IsRationalBridge` constrains to be two, compose it on both
 `AlgebraicGeometry.finrank_globalSections_eq_of_isIso_base`. -/
 public theorem finrank_globalSections_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) [QuasiCompact f] [QuasiSeparated f]
-    (p : Y ⟶ X) (q : Y ⟶ Spec (.of K))
-    (h : IsPullback p q f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
+    (p : Y ⟶ X) (q : Y ⟶ AlgebraicGeometry.Spec (.of K))
+    (h : IsPullback p q f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :
     letI : Algebra k Γ(X, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     letI : Algebra K Γ(Y, ⊤) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
     Module.finrank K Γ(Y, ⊤) = Module.finrank k Γ(X, ⊤) := by
   let : Algebra k Γ(X, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let : Algebra K Γ(Y, ⊤) :=
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ q.appTop).hom.toAlgebra
   let : Algebra K (Γ(X, ⊤) ⊗[k] K) := Algebra.TensorProduct.rightAlgebra
   let eSections := globalSectionsTensorProductEquiv k K f p q h
   have he : (algebraMap K Γ(Y, ⊤)).comp (RingEquiv.refl K).toRingHom =
@@ -497,21 +499,21 @@ This is what turns the absolute statement
 `Module.finrank Γ(X, ⊤) Γ(Z, ⊤)` that clause (4) of `AlgebraicGeometry.IsRationalBridge` speaks
 about. -/
 public theorem finrank_globalSections_eq_of_isIso_base
-    (R : Type u) [CommRing R] {X Z : Scheme.{u}}
-    (f : X ⟶ Spec (.of R))
-    [IsIso ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop)] (i : Z ⟶ X) :
+    (R : Type u) [CommRing R] {X Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop)] (i : Z ⟶ X) :
     letI : Algebra Γ(X, ⊤) Γ(Z, ⊤) := i.appTop.hom.toAlgebra
     letI : Algebra R Γ(Z, ⊤) :=
-      ((Scheme.ΓSpecIso (.of R)).inv ≫ (i ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (i ≫ f).appTop).hom.toAlgebra
     Module.finrank Γ(X, ⊤) Γ(Z, ⊤) = Module.finrank R Γ(Z, ⊤) := by
   let : Algebra Γ(X, ⊤) Γ(Z, ⊤) := i.appTop.hom.toAlgebra
   let : Algebra R Γ(Z, ⊤) :=
-    ((Scheme.ΓSpecIso (.of R)).inv ≫ (i ≫ f).appTop).hom.toAlgebra
-  let β := (Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (i ≫ f).appTop).hom.toAlgebra
+  let β := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop
   let eBase : Γ(X, ⊤) ≃+* R := (asIso β).commRingCatIsoToRingEquiv.symm
   have hβ : (asIso β).inv ≫
-      ((Scheme.ΓSpecIso (.of R)).inv ≫ (i ≫ f).appTop) = i.appTop := by
-    rw [Scheme.Hom.comp_appTop]
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ (i ≫ f).appTop) = i.appTop := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
     change (asIso β).inv ≫ β ≫ i.appTop = _
     simp
   apply Algebra.finrank_eq_of_equiv_equiv eBase (RingEquiv.refl Γ(Z, ⊤))
@@ -519,39 +521,39 @@ public theorem finrank_globalSections_eq_of_isIso_base
   exact congrArg (fun t : Γ(X, ⊤) ⟶ Γ(Z, ⊤) => t.hom x) hβ
 
 private theorem ker_inclusion_eq_comap
-    {X : Scheme.{u}} {I J : X.IdealSheafData} (h : I ≤ J) :
-    (Scheme.IdealSheafData.inclusion h).ker = J.comap I.subschemeι := by
-  let i := Scheme.IdealSheafData.inclusion h
+    {X : AlgebraicGeometry.Scheme.{u}} {I J : X.IdealSheafData} (h : I ≤ J) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h).ker = J.comap I.subschemeι := by
+  let i := AlgebraicGeometry.Scheme.IdealSheafData.inclusion h
   have hsq : IsPullback i (𝟙 J.subscheme) I.subschemeι J.subschemeι :=
     IsPullback.of_vert_isIso_mono ⟨by
-      simpa only [Category.id_comp] using Scheme.IdealSheafData.inclusion_subschemeι h⟩
+      simpa only [Category.id_comp] using AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι h⟩
   change i.ker = _
-  rw [← hsq.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso]
+  rw [← hsq.isoPullback_hom_fst, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
   rfl
 
 private theorem intersectionWithComplementaryCurve_isPullback
-    {X Y : Scheme.{u}} [IsReduced Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced Y]
     (C : X.IdealSheafData) (D : Y.IdealSheafData)
-    (p : Y ⟶ X) [Flat p]
-    [QuasiCompact (Scheme.Opens.ι C.support.compl)]
-    [QuasiCompact (Scheme.Opens.ι (C.comap p).support.compl)]
-    [QuasiCompact (Scheme.Opens.ι D.support.compl)]
-    (j : D.subscheme ⟶ (C.comap p).subscheme) [IsOpenImmersion j]
+    (p : Y ⟶ X) [AlgebraicGeometry.Flat p]
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι C.support.compl)]
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι (C.comap p).support.compl)]
+    [AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Opens.ι D.support.compl)]
+    (j : D.subscheme ⟶ (C.comap p).subscheme) [AlgebraicGeometry.IsOpenImmersion j]
     (hj : j ≫ (C.comap p).subschemeι = D.subschemeι)
     (c : D.subscheme ⟶ C.subscheme)
     (hc : c ≫ C.subschemeι = D.subschemeι ≫ p) :
     let I := intersectionWithComplementaryCurveIdeal D
     let J := intersectionWithComplementaryCurveIdeal C
     ∃ r : I.subscheme ⟶ J.subscheme,
-      IsPullback (Scheme.IdealSheafData.inclusion (le_sup_left : D ≤ I)) r c
-        (Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ J)) := by
+      IsPullback (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : D ≤ I)) r c
+        (AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ J)) := by
   let I := intersectionWithComplementaryCurveIdeal D
   let J := intersectionWithComplementaryCurveIdeal C
-  let iD := Scheme.IdealSheafData.inclusion (le_sup_left : D ≤ I)
-  let iC := Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ J)
+  let iD := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : D ≤ I)
+  let iC := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ J)
   have hle : C.comap p ≤ D := by
     rw [← (C.comap p).ker_subschemeι, ← D.ker_subschemeι, ← hj]
-    exact Scheme.Hom.le_ker_comp j (C.comap p).subschemeι
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp j (C.comap p).subschemeι
   have hJ : (C.comap p) ⊔
       complementaryCurveIdeal (C.comap p) = J.comap p :=
     intersectionWithComplementaryCurveIdeal_comap C p
@@ -560,32 +562,32 @@ private theorem intersectionWithComplementaryCurve_isPullback
     rw [intersectionWithComplementaryCurveIdeal_of_openImmersion (C.comap p) D j hj, ← hJ,
       ← sup_assoc, sup_eq_left.mpr hle]
   have hmap : J ≤ I.map p :=
-    Scheme.IdealSheafData.le_map_iff_comap_le.mpr (by rw [hI]; exact le_sup_right)
+    AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le.mpr (by rw [hI]; exact le_sup_right)
   let r := I.subschemeMap J p hmap
-  refine ⟨r, isPullback_of_isClosedImmersion iD iC r c ?_ ?_⟩
+  refine ⟨r, AlgebraicGeometry.isPullback_of_isClosedImmersion iD iC r c ?_ ?_⟩
   · apply (cancel_mono C.subschemeι).1
     calc
       (iD ≫ c) ≫ C.subschemeι = (iD ≫ D.subschemeι) ≫ p := by
         rw [Category.assoc, hc, Category.assoc]
-      _ = I.subschemeι ≫ p := by rw [Scheme.IdealSheafData.inclusion_subschemeι]
-      _ = r ≫ J.subschemeι := (Scheme.IdealSheafData.subschemeMap_subschemeι I J p hmap).symm
+      _ = I.subschemeι ≫ p := by rw [AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
+      _ = r ≫ J.subschemeι := (AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι I J p hmap).symm
       _ = (r ≫ iC) ≫ C.subschemeι := by
-        rw [Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
+        rw [Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
   · rw [ker_inclusion_eq_comap, ker_inclusion_eq_comap]
     have hzero : D.comap D.subschemeι = ⊥ := by
       change (pullback.fst D.subschemeι D.subschemeι).ker = ⊥
-      exact Scheme.Hom.ker_eq_bot_of_isIso _
+      exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso _
     change (J.comap C.subschemeι).comap c = I.comap D.subschemeι
     calc
       (J.comap C.subschemeι).comap c = J.comap (c ≫ C.subschemeι) :=
-        (Scheme.IdealSheafData.comap_comp J c C.subschemeι).symm
+        (AlgebraicGeometry.Scheme.IdealSheafData.comap_comp J c C.subschemeι).symm
       _ = J.comap (D.subschemeι ≫ p) := by rw [hc]
       _ = (J.comap p).comap D.subschemeι :=
-        Scheme.IdealSheafData.comap_comp J D.subschemeι p
+        AlgebraicGeometry.Scheme.IdealSheafData.comap_comp J D.subschemeι p
       _ = D.comap D.subschemeι ⊔ (J.comap p).comap D.subschemeι := by
         rw [hzero, bot_sup_eq]
       _ = (D ⊔ J.comap p).comap D.subschemeι :=
-        (Scheme.IdealSheafData.comap_sup D (J.comap p) D.subschemeι).symm
+        (AlgebraicGeometry.Scheme.IdealSheafData.comap_sup D (J.comap p) D.subschemeι).symm
       _ = I.comap D.subschemeι := congrArg (fun E => E.comap D.subschemeι) hI.symm
 
 /-- **The disjoint decomposition of a geometrically integral rational bridge.** Let `X` be a
@@ -605,77 +607,77 @@ hypotheses that the inverse image of `C` is a finite union, not necessarily disj
 bridges; this statement is not registered for the tag. -/
 public theorem exists_iso_sigma_isRationalBridge_baseChange
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))]
+    (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
     (C : X.IdealSheafData)
     (hC : IsRationalBridge k X C)
     (hgeom :
-      letI : IsIntegral C.subscheme := hC.isIntegral
+      letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
       letI : Field Γ(C.subscheme, ⊤) :=
-        (isField_of_universallyClosed k
-          (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-      GeometricallyIntegral C.subscheme.toSpecΓ) :
-    let g : Spec (.of K) ⟶ Spec (.of k) :=
-      Spec.map (CommRingCat.ofHom (algebraMap k K))
-    let Y := (pullback (X ↘ Spec (.of k)) g : Scheme.{u})
-    let p : Y ⟶ X := pullback.fst (X ↘ Spec (.of k)) g
-    letI : Y.Over (Spec (.of K)) := ⟨pullback.snd (X ↘ Spec (.of k)) g⟩
-    letI : IsProper (Y ↘ Spec (.of K)) :=
-      inferInstanceAs (IsProper (pullback.snd (X ↘ Spec (.of k)) g))
+        (AlgebraicGeometry.isField_of_universallyClosed k
+          (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))).toField
+      AlgebraicGeometry.GeometricallyIntegral C.subscheme.toSpecΓ) :
+    let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+    let Y := (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k)) g : AlgebraicGeometry.Scheme.{u})
+    let p : Y ⟶ X := pullback.fst (X ↘ AlgebraicGeometry.Spec (.of k)) g
+    letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g⟩
+    letI : AlgebraicGeometry.IsProper (Y ↘ AlgebraicGeometry.Spec (.of K)) :=
+      inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g))
     ∃ (ι : Type u) (_ : Finite ι) (D : ι → Y.IdealSheafData)
         (_ : ∀ i, IsRationalBridge K Y (D i))
         (e : (∐ fun i ↦ (D i).subscheme) ≅ (C.comap p).subscheme),
       e.hom ≫ (C.comap p).subschemeι =
-        Sigma.desc (fun i ↦ (D i).subschemeι) := by
+        Limits.Sigma.desc (fun i ↦ (D i).subschemeι) := by
   classical
-  let g : Spec (.of K) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := pullback (X ↘ Spec (.of k)) g
-  let p : Y ⟶ X := pullback.fst (X ↘ Spec (.of k)) g
-  let : Y.Over (Spec (.of K)) := ⟨pullback.snd (X ↘ Spec (.of k)) g⟩
-  have hpb := IsPullback.of_hasPullback (X ↘ Spec (.of k)) g
+  let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+  let Y := Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k)) g
+  let p : Y ⟶ X := pullback.fst (X ↘ AlgebraicGeometry.Spec (.of k)) g
+  let : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g⟩
+  have hpb := IsPullback.of_hasPullback (X ↘ AlgebraicGeometry.Spec (.of k)) g
   let A := Γ(C.subscheme, ⊤)
-  have : IsIntegral C.subscheme := hC.isIntegral
-  let : Field A := (isField_of_universallyClosed k
-    (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
+  let : Field A := (AlgebraicGeometry.isField_of_universallyClosed k
+    (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))).toField
   let : Algebra k A :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫
-      (C.subschemeι ≫ (X ↘ Spec (.of k))).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+      (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))).appTop).hom.toAlgebra
   have : Module.Finite k A :=
     RingHom.Finite.comp
-      (finite_appTop_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k))))
-      (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.finite
+      (AlgebraicGeometry.finite_appTop_of_universallyClosed k (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv.finite
   have hXeq : TopologicalSpace.Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
+    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ AlgebraicGeometry.Spec (.of k)) hdim
   have hCdim : topologicalKrullDim C.subscheme = 1 := by
-    have : LocallyOfFiniteType (X ↘ Spec (.of k)) := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k)) := inferInstance
     have hcompdim : topologicalKrullDim (C.support : Set X) = 1 :=
-      (component_dim_one k X (X ↘ Spec (.of k)) hXeq
+      (component_dim_one k X (X ↘ AlgebraicGeometry.Spec (.of k)) hXeq
         hC.support_mem_irreducibleComponents).trans hdim
     let eI : C.subscheme ≃ₜ C.support :=
-      (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso C.subschemeIso)).trans C.gluedHomeo
+      (TopCat.homeoOfIso (AlgebraicGeometry.Scheme.forgetToTop.mapIso C.subschemeIso)).trans C.gluedHomeo
     exact (IsHomeomorph.topologicalKrullDim_eq _ eI.isHomeomorph).trans hcompdim
   -- Separability of the field of global functions of the bridge: the bridge is a reduced closed
   -- subcurve of `X`, hence nodal (Tag 0E38 (1)) and so geometrically reduced (Tag 0E37), and the
   -- field of global functions of a connected geometrically reduced proper scheme over `k` is
   -- separable over `k` (Tag 0BUG).
   have : Algebra.IsSeparable k A := by
-    let : C.subscheme.Over (Spec (.of k)) := ⟨C.subschemeι ≫ (X ↘ Spec (.of k))⟩
-    have : IsProper (C.subschemeι ≫ (X ↘ Spec (.of k))) := inferInstance
-    have : LocallyOfFiniteType (C.subscheme ↘ Spec (.of k)) :=
-      inferInstanceAs (LocallyOfFiniteType (C.subschemeι ≫ (X ↘ Spec (.of k))))
+    let : C.subscheme.Over (AlgebraicGeometry.Spec (.of k)) := ⟨C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))⟩
+    have : AlgebraicGeometry.IsProper (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) := inferInstance
+    have : AlgebraicGeometry.LocallyOfFiniteType (C.subscheme ↘ AlgebraicGeometry.Spec (.of k)) :=
+      inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))))
     have hCeq : TopologicalSpace.Equidimensional C.subscheme :=
       TopologicalSpace.Equidimensional.of_preirreducibleSpace C.subscheme
     have hCnodal : Stacks.Curves.HasAtWorstNodalSingularities k C.subscheme :=
       Stacks.Curves.hasAtWorstNodalSingularities_subscheme hXeq hdim hnodal C hCeq hCdim
-    have : GeometricallyReduced (C.subschemeι ≫ (X ↘ Spec (.of k))) :=
+    have : AlgebraicGeometry.GeometricallyReduced (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))) :=
       Stacks.Curves.geometricallyReduced_of_hasAtWorstNodalSingularities k C.subscheme
         hCeq hCdim hCnodal
     open Stacks.AlgebraicGeometry.ProperSectionsGeom in
     exact isSeparable_globalSections_of_connectedSpace_of_geometricallyReduced k
-      (C.subschemeι ≫ (X ↘ Spec (.of k)))
+      (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))
   have : Algebra.FormallyEtale k A := Algebra.FormallyEtale.of_isSeparable k A
   have : Algebra.FiniteType k A := inferInstance
   have : Algebra.FinitePresentation k A :=
@@ -687,27 +689,27 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
   let : Fintype ι := Fintype.ofFinite ι
   let (i : ι) : Field (L i) := hL i
   let (i : ι) : Algebra K (L i) := hKL i
-  let f := C.subschemeι ≫ (X ↘ Spec (.of k))
-  let α := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
-  let a : Spec (.of A) ⟶ Spec (.of k) := Spec.map α
+  let f := C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k))
+  let α := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+  let a : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map α
   have hfa : C.subscheme.toSpecΓ ≫ a = f := by
     dsimp [a, α]
-    rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality]
+    rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality]
     simp
-  let T := pullback a g
-  let q : T ⟶ Spec (.of A) := pullback.fst a g
-  let r : T ⟶ Spec (.of K) := pullback.snd a g
+  let T := Limits.pullback a g
+  let q : T ⟶ AlgebraicGeometry.Spec (.of A) := pullback.fst a g
+  let r : T ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd a g
   obtain ⟨eT⟩ := nonempty_sigmaSpec_iso_pullback k K A L eA
-  let π (i : ι) : Spec (.of (L i)) ⟶ T :=
-    Sigma.ι (fun i ↦ Spec (.of (L i))) i ≫ eT.hom
-  have hπ : Sigma.desc π = eT.hom := Sigma.hom_ext _ _ fun i ↦ Sigma.ι_comp_desc π i
-  have : IsIso (Sigma.desc π) := hπ ▸ inferInstance
+  let π (i : ι) : AlgebraicGeometry.Spec (.of (L i)) ⟶ T :=
+    Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (L i))) i ≫ eT.hom
+  have hπ : Limits.Sigma.desc π = eT.hom := Sigma.hom_ext _ _ fun i ↦ Sigma.ι_comp_desc π i
+  have : IsIso (Limits.Sigma.desc π) := hπ ▸ inferInstance
   let φ (i : ι) : CommRingCat.of A ⟶ CommRingCat.of (L i) :=
-    Classical.choose (Spec.map_surjective (π i ≫ q))
-  have hφ (i : ι) : Spec.map (φ i) = π i ≫ q :=
-    Classical.choose_spec (Spec.map_surjective (π i ≫ q))
+    Classical.choose (AlgebraicGeometry.Spec.map_surjective (π i ≫ q))
+  have hφ (i : ι) : AlgebraicGeometry.Spec.map (φ i) = π i ≫ q :=
+    Classical.choose_spec (AlgebraicGeometry.Spec.map_surjective (π i ≫ q))
   let (i : ι) : Algebra A (L i) := (φ i).hom.toAlgebra
-  let Z := pullback C.subscheme.toSpecΓ q
+  let Z := Limits.pullback C.subscheme.toSpecΓ q
   let v : Z ⟶ C.subscheme := pullback.fst C.subscheme.toSpecΓ q
   let z : Z ⟶ T := pullback.snd C.subscheme.toSpecΓ q
   have htot : IsPullback (z ≫ r) v g f := by
@@ -720,60 +722,60 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
   have hj : IsPullback j v p C.subschemeι := htot.of_right' hY
   let eZ : Z ≅ (C.comap p).subscheme := hj.isoPullback ≪≫ (C.comapIso p).symm
   have heZ : eZ.hom ≫ (C.comap p).subschemeι = j := by simp [eZ]
-  have : IsClosedImmersion j := by
+  have : AlgebraicGeometry.IsClosedImmersion j := by
     rw [← hj.isoPullback_hom_fst]
     infer_instance
-  have : IsProper (Y ↘ Spec (.of K)) := by
-    change IsProper (pullback.snd (X ↘ Spec (.of k)) g)
+  have : AlgebraicGeometry.IsProper (Y ↘ AlgebraicGeometry.Spec (.of K)) := by
+    change AlgebraicGeometry.IsProper (pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g)
     infer_instance
-  let W (i : ι) := pullback z (π i)
+  let W (i : ι) := Limits.pullback z (π i)
   let w (i : ι) : W i ⟶ Z := pullback.fst z (π i)
-  let bL (i : ι) : W i ⟶ Spec (.of (L i)) := pullback.snd z (π i)
-  have (i : ι) : IsOpenImmersion (π i) := by dsimp [π]; infer_instance
-  have (i : ι) : IsOpenImmersion (w i) := by dsimp [w]; infer_instance
-  have : IsIso (Sigma.desc w) := isIso_sigmaDesc_pullback_fst _ π z
-  let e := asIso (Sigma.desc w) ≪≫ eZ
+  let bL (i : ι) : W i ⟶ AlgebraicGeometry.Spec (.of (L i)) := pullback.snd z (π i)
+  have (i : ι) : AlgebraicGeometry.IsOpenImmersion (π i) := by dsimp [π]; infer_instance
+  have (i : ι) : AlgebraicGeometry.IsOpenImmersion (w i) := by dsimp [w]; infer_instance
+  have : IsIso (Limits.Sigma.desc w) := isIso_sigmaDesc_pullback_fst _ π z
+  let e := asIso (Limits.Sigma.desc w) ≪≫ eZ
   obtain ⟨D, eD, b, heD, hb⟩ := exists_idealSheafData_of_coproduct_iso (C.comap p) W e
   have hd (i : ι) : (eD i).hom ≫ (D i).subschemeι = w i ≫ j := by
     rw [heD]
     simp [e, Category.assoc, heZ]
   have hYdim : topologicalKrullDim Y = 1 :=
     (topologicalKrullDim_baseChange k K p
-      (Y ↘ Spec (.of K)) (X ↘ Spec (.of k))
+      (Y ↘ AlgebraicGeometry.Spec (.of K)) (X ↘ AlgebraicGeometry.Spec (.of k))
       hpb).trans hdim
-  have : IsLocallyNoetherian Y :=
-    LocallyOfFiniteType.isLocallyNoetherian (Y ↘ Spec (.of K))
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace (Y ↘ Spec (.of K))
-  have : IsNoetherian Y := ⟨⟩
-  have : GeometricallyIntegral C.subscheme.toSpecΓ := hgeom
+  have : AlgebraicGeometry.IsLocallyNoetherian Y :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Y ↘ AlgebraicGeometry.Spec (.of K))
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (Y ↘ AlgebraicGeometry.Spec (.of K))
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
+  have : AlgebraicGeometry.GeometricallyIntegral C.subscheme.toSpecΓ := hgeom
   have hWi (i : ι) : IsPullback (w i ≫ v) (bL i) C.subscheme.toSpecΓ
-      (Spec.map (φ i)) := by
+      (AlgebraicGeometry.Spec.map (φ i)) := by
     rw [hφ i]
     exact (IsPullback.of_hasPullback z (π i)).paste_horiz
       (IsPullback.of_hasPullback C.subscheme.toSpecΓ q)
-  have hWi_integral (i : ι) : IsIntegral (W i) := by
-    have : IsIntegral (pullback C.subscheme.toSpecΓ (Spec.map (φ i))) :=
-      GeometricallyIntegral.isIntegral_of_subsingleton
-        (pullback.snd C.subscheme.toSpecΓ (Spec.map (φ i)))
-    exact IsIntegral.of_isIso (hWi i).isoPullback.inv
-  have : IsProper C.subscheme.toSpecΓ := by
-    have : IsProper (C.subscheme.toSpecΓ ≫ a) := hfa ▸ inferInstance
-    exact IsProper.of_comp (f := C.subscheme.toSpecΓ) (g := a)
-  have : IsIso ((Scheme.ΓSpecIso (.of A)).inv ≫ C.subscheme.toSpecΓ.appTop) := by
+  have hWi_integral (i : ι) : AlgebraicGeometry.IsIntegral (W i) := by
+    have : AlgebraicGeometry.IsIntegral (Limits.pullback C.subscheme.toSpecΓ (AlgebraicGeometry.Spec.map (φ i))) :=
+      AlgebraicGeometry.GeometricallyIntegral.isIntegral_of_subsingleton
+        (pullback.snd C.subscheme.toSpecΓ (AlgebraicGeometry.Spec.map (φ i)))
+    exact AlgebraicGeometry.IsIntegral.of_isIso (hWi i).isoPullback.inv
+  have : AlgebraicGeometry.IsProper C.subscheme.toSpecΓ := by
+    have : AlgebraicGeometry.IsProper (C.subscheme.toSpecΓ ≫ a) := hfa ▸ inferInstance
+    exact AlgebraicGeometry.IsProper.of_comp (f := C.subscheme.toSpecΓ) (g := a)
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ C.subscheme.toSpecΓ.appTop) := by
     dsimp [A]
-    rw [Scheme.toSpecΓ_appTop]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop]
     infer_instance
   have hWi_dim (i : ι) : topologicalKrullDim (W i) = 1 :=
     (topologicalKrullDim_baseChange A (L i) (w i ≫ v)
       (bL i) C.subscheme.toSpecΓ (hWi i)).trans hCdim
-  have hD_integral (i : ι) : IsIntegral (D i).subscheme :=
-    IsIntegral.of_isIso (eD i).hom
+  have hD_integral (i : ι) : AlgebraicGeometry.IsIntegral (D i).subscheme :=
+    AlgebraicGeometry.IsIntegral.of_isIso (eD i).hom
   have hD_dim (i : ι) : topologicalKrullDim (D i).subscheme = 1 := by
     rw [← IsHomeomorph.topologicalKrullDim_eq (eD i).hom
       (eD i).hom.homeomorph.isHomeomorph]
     exact hWi_dim i
   have hSupport (i : ι) : ((D i).support : Set Y) ∈ irreducibleComponents Y := by
-    have : IsIntegral (D i).subscheme := hD_integral i
+    have : AlgebraicGeometry.IsIntegral (D i).subscheme := hD_integral i
     exact support_mem_irreducibleComponents_of_dimension_one
       (D i) hYdim.le (hD_dim i)
   have hDmap (i : ι) : (D i).subschemeι = (eD i).inv ≫ w i ≫ j :=
@@ -785,8 +787,8 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
     refine ⟨eZ.hom (w i ((eD i).inv z)), ?_⟩
     rw [hDmap i]
     exact congrArg (fun f : Z ⟶ Y => f (w i ((eD i).inv z))) heZ
-  have hsurj : Surjective p := by
-    have hg : Surjective g := ⟨fun _ ↦ ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
+  have hsurj : AlgebraicGeometry.Surjective p := by
+    have hg : AlgebraicGeometry.Surjective g := ⟨fun _ ↦ ⟨IsLocalRing.closedPoint K, Subsingleton.elim _ _⟩⟩
     exact MorphismProperty.of_isPullback
       hpb.flip hg
   have hXcomp : ((C.support : Set X)ᶜ).Nonempty := by
@@ -795,7 +797,7 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
     by_contra hU
     have : IsEmpty U.toScheme := ⟨fun x => hU ⟨x.val, x.property⟩⟩
     have hdense : Dense (Set.range u.toImage.base) :=
-      (IsDominant.denseRange : DenseRange u.toImage.base)
+      (AlgebraicGeometry.IsDominant.denseRange : DenseRange u.toImage.base)
     have hrange : Set.range u.toImage.base = ∅ := by
       ext y
       simp only [Set.mem_range, Set.mem_empty_iff_false, iff_false]
@@ -812,7 +814,7 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
     obtain ⟨y, hy⟩ := hsurj.surj x
     refine ⟨y, ?_⟩
     change y ∉ (C.comap p).support
-    rw [Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     change p y ∉ (C.support : Set X)
     rw [hy]
     exact hx
@@ -822,19 +824,19 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
   have hD_complementaryCurve_nonempty (i : ι) :
       Nonempty (complementaryCurve (D i)) := by
     obtain ⟨y, hy⟩ := hDcomp i
-    exact ⟨(Scheme.Opens.ι (D i).support.compl).toImage ⟨y, hy⟩⟩
-  have : IsLocallyNoetherian X :=
-    LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
+    exact ⟨(AlgebraicGeometry.Scheme.Opens.ι (D i).support.compl).toImage ⟨y, hy⟩⟩
+  have : AlgebraicGeometry.IsLocallyNoetherian X :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (X ↘ AlgebraicGeometry.Spec (.of k))
   have : CompactSpace X :=
-    QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
-  have : IsNoetherian X := ⟨⟩
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (X ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   -- Geometric reducedness of `X` is Tag 0E37, from the nodality hypothesis.
-  have : GeometricallyReduced (X ↘ Spec (.of k)) :=
+  have : AlgebraicGeometry.GeometricallyReduced (X ↘ AlgebraicGeometry.Spec (.of k)) :=
     Stacks.Curves.geometricallyReduced_of_hasAtWorstNodalSingularities k X hXeq hdim hnodal
-  have : IsReduced Y :=
-    GeometricallyReduced.geometrically_isReduced g p
-      (Y ↘ Spec (.of K)) hpb
-  have : Flat p := MorphismProperty.of_isPullback hpb.flip (inferInstanceAs (Flat g))
+  have : AlgebraicGeometry.IsReduced Y :=
+    AlgebraicGeometry.GeometricallyReduced.geometrically_isReduced g p
+      (Y ↘ AlgebraicGeometry.Spec (.of K)) hpb
+  have : AlgebraicGeometry.Flat p := MorphismProperty.of_isPullback hpb.flip (inferInstanceAs (AlgebraicGeometry.Flat g))
   let cD (i : ι) : (D i).subscheme ⟶ C.subscheme :=
     (eD i).inv ≫ w i ≫ v
   have hcD (i : ι) : cD i ≫ C.subschemeι = (D i).subschemeι ≫ p := by
@@ -843,31 +845,31 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
         simp [cD, Category.assoc]
       _ = (eD i).inv ≫ w i ≫ (j ≫ p) := by rw [← hj.w]
       _ = (D i).subschemeι ≫ p := by simp [Category.assoc, hDmap i]
-  let fDbase (i : ι) : (D i).subscheme ⟶ Spec (.of (L i)) :=
+  let fDbase (i : ι) : (D i).subscheme ⟶ AlgebraicGeometry.Spec (.of (L i)) :=
     (eD i).inv ≫ bL i
   have hDbase (i : ι) : IsPullback (cD i) (fDbase i) C.subscheme.toSpecΓ
-      (Spec.map (φ i)) :=
+      (AlgebraicGeometry.Spec.map (φ i)) :=
     (hWi i).of_iso (eD i) (Iso.refl _) (Iso.refl _) (Iso.refl _)
       (by simp [cD]) (by simp [fDbase])
       (by simp) (by simp)
   have hDbase_iso (i : ι) :
-      IsIso ((Scheme.ΓSpecIso (.of (L i))).inv ≫ (fDbase i).appTop) :=
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (L i))).inv ≫ (fDbase i).appTop) :=
     isIso_globalSections_baseChange A (L i) (cD i)
       (fDbase i) C.subscheme.toSpecΓ (hDbase i)
   have hD_genus (i : ι) :
-      letI : IsIntegral (D i).subscheme := hD_integral i
+      letI : AlgebraicGeometry.IsIntegral (D i).subscheme := hD_integral i
       letI : Field Γ((D i).subscheme, ⊤) :=
-        (isField_of_universallyClosed K
-          ((D i).subschemeι ≫ (Y ↘ Spec (.of K)))).toField
+        (AlgebraicGeometry.isField_of_universallyClosed K
+          ((D i).subschemeι ≫ (Y ↘ AlgebraicGeometry.Spec (.of K)))).toField
       genus (D i).subscheme.toSpecΓ = 0 := by
-    let : IsIntegral (D i).subscheme := hD_integral i
+    let : AlgebraicGeometry.IsIntegral (D i).subscheme := hD_integral i
     let : Field Γ((D i).subscheme, ⊤) :=
-      (isField_of_universallyClosed K
-        ((D i).subschemeι ≫ (Y ↘ Spec (.of K)))).toField
-    have : IsProper (fDbase i) := by
+      (AlgebraicGeometry.isField_of_universallyClosed K
+        ((D i).subschemeι ≫ (Y ↘ AlgebraicGeometry.Spec (.of K)))).toField
+    have : AlgebraicGeometry.IsProper (fDbase i) := by
       dsimp [fDbase]
       infer_instance
-    have : IsIso ((Scheme.ΓSpecIso (.of (L i))).inv ≫
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (L i))).inv ≫
         (fDbase i).appTop) := hDbase_iso i
     calc
       genus (D i).subscheme.toSpecΓ =
@@ -880,37 +882,37 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
   have hD_rank (i : ι) :
       let ID := intersectionWithComplementaryCurveIdeal (D i)
       let iD : ID.subscheme ⟶ (D i).subscheme :=
-        Scheme.IdealSheafData.inclusion (le_sup_left : D i ≤ ID)
+        AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : D i ≤ ID)
       letI : Algebra Γ((D i).subscheme, ⊤) Γ(ID.subscheme, ⊤) :=
         iD.appTop.hom.toAlgebra
       Module.finrank Γ((D i).subscheme, ⊤) Γ(ID.subscheme, ⊤) = 2 := by
     let ID := intersectionWithComplementaryCurveIdeal (D i)
     let J := intersectionWithComplementaryCurveIdeal C
-    let iD := Scheme.IdealSheafData.inclusion (le_sup_left : D i ≤ ID)
-    let iC := Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ J)
+    let iD := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : D i ≤ ID)
+    let iC := AlgebraicGeometry.Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ J)
     let : Algebra Γ((D i).subscheme, ⊤) Γ(ID.subscheme, ⊤) :=
       iD.appTop.hom.toAlgebra
     let : Algebra (L i) Γ(ID.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of (L i))).inv ≫ (iD ≫ fDbase i).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (L i))).inv ≫ (iD ≫ fDbase i).appTop).hom.toAlgebra
     let fI := iC ≫ C.subscheme.toSpecΓ
     let : Algebra A Γ(J.subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ fI.appTop).hom.toAlgebra
-    have : IsProper fI := by dsimp [fI]; infer_instance
-    have : IsIso ((Scheme.ΓSpecIso (.of (L i))).inv ≫ (fDbase i).appTop) :=
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ fI.appTop).hom.toAlgebra
+    have : AlgebraicGeometry.IsProper fI := by dsimp [fI]; infer_instance
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (L i))).inv ≫ (fDbase i).appTop) :=
       hDbase_iso i
     let jd := (eD i).inv ≫ w i ≫ eZ.hom
     have hjd : jd ≫ (C.comap p).subschemeι = (D i).subschemeι := by
       simp [jd, Category.assoc, heZ, ← hd i]
     obtain ⟨r, hr⟩ := intersectionWithComplementaryCurve_isPullback
       C (D i) p jd hjd (cD i) (hcD i)
-    have hsq : IsPullback r (iD ≫ fDbase i) fI (Spec.map (φ i)) :=
+    have hsq : IsPullback r (iD ≫ fDbase i) fI (AlgebraicGeometry.Spec.map (φ i)) :=
       hr.flip.paste_vert (hDbase i)
-    have hfI : (Scheme.ΓSpecIso (.of A)).inv ≫ fI.appTop = iC.appTop := by
-      change (Scheme.ΓSpecIso (.of A)).inv ≫
+    have hfI : (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ fI.appTop = iC.appTop := by
+      change (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫
         (iC ≫ C.subscheme.toSpecΓ).appTop = iC.appTop
-      rw [Scheme.Hom.comp_appTop, Scheme.toSpecΓ_appTop]
-      change (Scheme.ΓSpecIso Γ(C.subscheme, ⊤)).inv ≫
-        (Scheme.ΓSpecIso Γ(C.subscheme, ⊤)).hom ≫ iC.appTop = iC.appTop
+      rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, AlgebraicGeometry.Scheme.toSpecΓ_appTop]
+      change (AlgebraicGeometry.Scheme.ΓSpecIso Γ(C.subscheme, ⊤)).inv ≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso Γ(C.subscheme, ⊤)).hom ≫ iC.appTop = iC.appTop
       simp
     calc
       Module.finrank Γ((D i).subscheme, ⊤) Γ(ID.subscheme, ⊤) =
@@ -920,7 +922,7 @@ public theorem exists_iso_sigma_isRationalBridge_baseChange
         finrank_globalSections_baseChange A (L i) fI r (iD ≫ fDbase i) hsq
       _ = 2 := by
         change @Module.finrank A Γ(J.subscheme, ⊤) _ _
-          (((Scheme.ΓSpecIso (.of A)).inv ≫ fI.appTop).hom.toAlgebra.toModule) = 2
+          (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ fI.appTop).hom.toAlgebra.toModule) = 2
         rw [hfI]
         exact hC.intersection_finrank_eq_two
   exact ⟨ι, hι, D, fun i ↦ ⟨hD_integral i, hSupport i, hD_complementaryCurve_nonempty i,
@@ -937,33 +939,34 @@ proof is an application. It is kept because it is the form in which the perfect-
 cited elsewhere. Like the general statement it is not registered for [Stacks, Tag 0E65]. -/
 public theorem exists_iso_sigma_isRationalBridge_baseChange_of_perfectField
     (k K : Type u) [Field k] [PerfectField k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) [X.Over (Spec (.of k))]
-    [IsProper (X ↘ Spec (.of k))]
+    (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.IsProper (X ↘ AlgebraicGeometry.Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ AlgebraicGeometry.Spec (.of k)).appTop)]
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X)
     (C : X.IdealSheafData)
     (hC : IsRationalBridge k X C)
     (hgeom :
-      letI : IsIntegral C.subscheme := hC.isIntegral
+      letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
       letI : Field Γ(C.subscheme, ⊤) :=
-        (isField_of_universallyClosed k
-          (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-      GeometricallyIntegral C.subscheme.toSpecΓ) :
-    let g : Spec (.of K) ⟶ Spec (.of k) :=
-      Spec.map (CommRingCat.ofHom (algebraMap k K))
-    let Y := (pullback (X ↘ Spec (.of k)) g : Scheme.{u})
-    let p : Y ⟶ X := pullback.fst (X ↘ Spec (.of k)) g
-    letI : Y.Over (Spec (.of K)) := ⟨pullback.snd (X ↘ Spec (.of k)) g⟩
-    letI : IsProper (Y ↘ Spec (.of K)) :=
-      inferInstanceAs (IsProper (pullback.snd (X ↘ Spec (.of k)) g))
+        (AlgebraicGeometry.isField_of_universallyClosed k
+          (C.subschemeι ≫ (X ↘ AlgebraicGeometry.Spec (.of k)))).toField
+      AlgebraicGeometry.GeometricallyIntegral C.subscheme.toSpecΓ) :
+    let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
+    let Y := (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k)) g : AlgebraicGeometry.Scheme.{u})
+    let p : Y ⟶ X := pullback.fst (X ↘ AlgebraicGeometry.Spec (.of k)) g
+    letI : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g⟩
+    letI : AlgebraicGeometry.IsProper (Y ↘ AlgebraicGeometry.Spec (.of K)) :=
+      inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g))
     ∃ (ι : Type u) (_ : Finite ι) (D : ι → Y.IdealSheafData)
         (_ : ∀ i, IsRationalBridge K Y (D i))
         (e : (∐ fun i ↦ (D i).subscheme) ≅ (C.comap p).subscheme),
       e.hom ≫ (C.comap p).subschemeι =
-        Sigma.desc (fun i ↦ (D i).subschemeι) :=
+        Limits.Sigma.desc (fun i ↦ (D i).subschemeι) :=
   exists_iso_sigma_isRationalBridge_baseChange k K X hdim hnodal C hC hgeom
 
 end AlgebraicGeometry
 
 end
+end Stacks

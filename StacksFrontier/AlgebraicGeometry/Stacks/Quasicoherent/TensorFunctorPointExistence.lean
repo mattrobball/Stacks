@@ -32,14 +32,16 @@ as the pullback of the chart point `g(U)` along `Spec C ⟶ Spec A`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For a `C`-linear isomorphism `e : M ≃ C ⊗_A N`, the elements `e⁻¹(1 ⊗ n)` span `M` over `C`
 (here indexed through a surjection onto `N`). -/
@@ -63,12 +65,12 @@ theorem span_range_symm_one_tmul {A C M N ι : Type*} [CommRing A] [CommRing C] 
 /-- **The functions on an object of an algebraic stack over an affine scheme form a ring whose
 spectrum lies in the site.** -/
 theorem contains_spec_fppfStructurePresheaf_obj {𝒴 : AlgebraicStacks.{u, w} B S hS}
-    (z : 𝒴.val.val.obj) [IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj z))] :
-    B.Contains (Spec (CommRingCat.of ((fppfStructurePresheaf B S hS 𝒴).obj (op z)))) := by
+    (z : 𝒴.val.val.obj) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj z))] :
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of ((fppfStructurePresheaf B S hS 𝒴).obj (op z)))) := by
   let X := (BigFppfOver.toScheme B S hS).obj (𝒴.val.val.p.obj z)
   let e := pointRingIso B S hS 𝒴 z X.isoSpec
-  calc (Spec (CommRingCat.of ((fppfStructurePresheaf B S hS 𝒴).obj (op z)))).size = X.size :=
-        (Scheme.size_congr (Scheme.Spec.mapIso e.op)).trans (Scheme.size_congr X.isoSpec).symm
+  calc (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of ((fppfStructurePresheaf B S hS 𝒴).obj (op z))))) = (AlgebraicGeometry.Scheme.size X) :=
+        (Scheme.size_congr (AlgebraicGeometry.Scheme.Spec.mapIso e.op)).trans (Scheme.size_congr X.isoSpec).symm
     _ < B.cutoff := (𝒴.val.val.p.obj z).left.property
 
 section Theta
@@ -86,21 +88,21 @@ variable {U : BigFppfOver B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS}
 include hU in
 /-- The object `r(g(U))` of `U`, the fibre product `U ×_𝒳 U`, lies over an affine scheme. -/
 theorem isAffine_toScheme_affineRightAdjoint_obj :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((schemeStack.{u, w} B S hS U).val.val.p.obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((schemeStack.{u, w} B S hS U).val.val.p.obj
       ((affineRightAdjoint g hg).obj (g.hom.hom.toFunctor.obj (siteTop.{u, w} U))))) := by
-  have hsrc := @isAffine_of_isAffineHom _ _ _
+  have hsrc := @AlgebraicGeometry.isAffine_of_isAffineHom _ _ _
     (isAffineHom_map_affineAdjunction_counit g hg (g.hom.hom.toFunctor.obj (siteTop.{u, w} U)))
     (isAffine_toScheme_p_obj_siteTop g hU)
-  exact (congrArg (fun T => IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+  exact (congrArg (fun T => AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (Functor.congr_obj g.hom.hom.w _)).mp hsrc
 
 include hU in
 /-- **`Spec C` is an object of the site** (Stacks 0GRQ, proof): `R ⟶ C` is faithfully flat and
 `C ⊗_R C ≅ C ⊗_A Γ(U ×_𝒳 U)` is spanned over `C` by a family indexed by `Γ(U ×_𝒳 U)`, whose
 spectrum lies in the site. -/
-theorem contains_spec_affineTensorAlgebra (hR : B.Contains (Spec (CommRingCat.of R)))
+theorem contains_spec_affineTensorAlgebra (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)))
     (hfl : (algebraMap R (affineTensorAlgebra g hg F)).FaithfullyFlat) :
-    B.Contains (Spec (CommRingCat.of (affineTensorAlgebra g hg F))) := by
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (affineTensorAlgebra g hg F))) := by
   have hff := RingHom.faithfullyFlat_algebraMap_iff.1 hfl
   let := (affineTensorRingHom g hg F).toAlgebra
   have := isAffine_toScheme_affineRightAdjoint_obj g hg hU
@@ -120,19 +122,19 @@ omit [PreservesFiniteColimits F] [∀ J : Type u, PreservesColimitsOfShape (Disc
 /-- **The point `x_C`** (Stacks 0GRQ, proof): a point `y` of `𝒳` over `Spec C`, with an arrow
 `y ⟶ g(U)` lying over `Spec C ⟶ Spec A`, the pullback of the chart point. -/
 theorem exists_point_over_affineTensorAlgebra
-    (hC : B.Contains (Spec (CommRingCat.of (affineTensorAlgebra g hg F)))) :
+    (hC : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (affineTensorAlgebra g hg F)))) :
     ∃ (qC : B.obj hC ⟶ B.obj hS) (y : 𝒳.val.val.obj) (hy : 𝒳.val.val.p.obj y = Over.mk qC)
       (ψ : y ⟶ g.hom.hom.toFunctor.obj (siteTop.{u, w} U)),
       (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map ψ) ≫ (chartPointIso g hU).hom =
         (overSpecIso B S hS 𝒳 hy).hom ≫
-          Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)) := by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)) := by
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   let X := 𝒳.val.val.p.obj (g.hom.hom.toFunctor.obj (siteTop.{u, w} U))
   let f : B.obj hC ⟶ X.left := B.inclusion.preimage
-    (Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)) ≫ (chartPointIso g hU).inv)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)) ≫ (chartPointIso g hU).inv)
   let k : Over.mk (f ≫ X.hom) ⟶ X := Over.homMk f rfl
   let x₀ : 𝒳.val.val.p.Fiber X := ⟨g.hom.hom.toFunctor.obj (siteTop.{u, w} U), rfl⟩
-  let y := Functor.pullbackFiber 𝒳.val.val.p x₀ k
+  let y := CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x₀ k
   let ψ : y.val ⟶ x₀.val := Functor.IsPreFibered.pullbackMap x₀.property k
   have : 𝒳.val.val.p.IsHomLift k ψ :=
     (Functor.IsPreFibered.pullbackMap.IsCartesian x₀.property k).toIsHomLift
@@ -141,7 +143,7 @@ theorem exists_point_over_affineTensorAlgebra
     map_map_comp_eqToHom_of_isHomLift 𝒳.val.val.p (BigFppfOver.toScheme B S
         hS) k ψ y.property x₀.property
   have hk : (BigFppfOver.toScheme B S hS).map k =
-      Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)) ≫ (chartPointIso g hU).inv :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (affineTensorRingHom g hg F)) ≫ (chartPointIso g hU).inv :=
     B.inclusion.map_preimage _
   rw [eqToHom_refl, Category.comp_id, hk] at h
   rw [h, Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -158,8 +160,8 @@ quasi-compact algebraic stack with affine (absolute) diagonal: Stacks 04YC gives
 surjective, and `g` is affine because the diagonal is. -/
 theorem exists_affine_smooth_surjective_chart
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val)) :
     ∃ (U : BigFppfOver B S hS) (_ : IsAffineOver B S hS U)
       (g : schemeStack.{u, w} B S hS U ⟶ 𝒳),
@@ -179,7 +181,7 @@ section Uniqueness
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {R : Type u} [CommRing R]
-  {hR : B.Contains (Spec (CommRingCat.of R))}
+  {hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))}
 
 /-- **Uniqueness in Stacks 0GRQ.** Let `𝒳` be a quasi-compact algebraic stack with affine
 (absolute) diagonal and `F : QCoh(𝒪_𝒳) ⥤ Mod_R` a tensor functor. If `F ≅ x₁^*` and `F ≅ x₂^*` as
@@ -188,8 +190,8 @@ tensor functors for points `x₁, x₂` over `Spec R` (with structure morphisms 
 isomorphism `x₁^* ≅ F ≅ x₂^*` (Stacks 0GRP and the rigidity of points along a smooth chart). -/
 theorem eq_and_existsUnique_iso_of_iso_pointPullback
     (hqc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
     (F : quasicoherentModules B S hS 𝒳 ⥤ ModuleCat.{u} R) [F.Monoidal]
     {q₁ q₂ : B.obj hR ⟶ B.obj hS} {x₁ x₂ : 𝒳.val.val.obj}
@@ -217,3 +219,4 @@ theorem eq_and_existsUnique_iso_of_iso_pointPullback
 end Uniqueness
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

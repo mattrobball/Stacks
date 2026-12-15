@@ -49,9 +49,10 @@ Only the case in which the ring and the modules live in the same universe is tre
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -353,3 +354,4 @@ public theorem finrank_homology_totalDerivedExtensionScalars_eq_zero_of_isZero
 end StacksDraft.Perfect
 
 end
+end Stacks

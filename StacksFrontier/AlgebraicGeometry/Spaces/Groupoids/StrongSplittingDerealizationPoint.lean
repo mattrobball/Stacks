@@ -66,7 +66,7 @@ Such a morphism is a point `x` of `X` together with an embedding `κ(x) ⟶ κ(y
 `AlgebraicGeometry.Scheme.SpecToEquivOfField`, and that point is the image of the closed point;
 lying over the canonical morphism makes the embedding a retraction of the residue field map of
 `f` at `x`, which forces it to be an isomorphism. -/
-theorem isIso_residueFieldMap_base_closedPoint {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_base_closedPoint {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (w : Spec (Y.residueField y) ⟶ X) (hw : w ≫ f = Y.fromSpecResidueField y) :
     f.base (w.base (IsLocalRing.closedPoint (Y.residueField y))) = y ∧
       IsIso (f.residueFieldMap (w.base (IsLocalRing.closedPoint (Y.residueField y)))) := by
@@ -81,7 +81,7 @@ theorem isIso_residueFieldMap_base_closedPoint {X Y : Scheme.{u}} (f : X ⟶ Y) 
   rw [hspec] at hcomp
   obtain ⟨e₀, hσ⟩ := Scheme.SpecToEquivOfField_eq_iff.1 hcomp
   have hdec := Scheme.descResidueField_stalkClosedPointTo_comp f w
-  refine ⟨e₀, isIso_residueFieldMap_of_retraction f _
+  refine ⟨e₀, Stacks.AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_retraction f _
       ((Scheme.SpecToEquivOfField (Y.residueField y) X w).2 ≫
         (Y.residueFieldCongr e₀).inv) ?_⟩
   refine (Category.assoc _ _ _).symm.trans ?_
@@ -93,11 +93,11 @@ theorem isIso_residueFieldMap_base_closedPoint {X Y : Scheme.{u}} (f : X ⟶ Y) 
 
 /-- A morphism of schemes which admits a section over the spectrum of the residue field at a
 point `y` has a point above `y` whose residue field is `κ(y)`. -/
-theorem exists_isIso_residueFieldMap_of_specResidueField {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_isIso_residueFieldMap_of_specResidueField {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (w : Spec (Y.residueField y) ⟶ X) (hw : w ≫ f = Y.fromSpecResidueField y) :
     ∃ x : X, f.base x = y ∧ IsIso (f.residueFieldMap x) :=
-  ⟨_, (isIso_residueFieldMap_base_closedPoint f y w hw).1,
-    (isIso_residueFieldMap_base_closedPoint f y w hw).2⟩
+  ⟨_, (Stacks.AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_base_closedPoint f y w hw).1,
+    (Stacks.AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_base_closedPoint f y w hw).2⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -105,8 +105,8 @@ namespace Stacks.Groupoids.GroupoidScheme
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
-  (hU : C.Contains G.objects.left) {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} {Y : Over S}
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
+  (hU : C.Contains G.objects.left) {F : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u} {Y : Over S}
   (hY : C.Contains Y.left) (q : Y ⟶ G.objects)
   (e : yoneda.obj (schemeSiteObject C hS hY) ≅ F)
   (φ : F ⟶ yoneda.obj (schemeSiteObject C hS hU))
@@ -202,10 +202,10 @@ include he in
 /-- **Separatedness of a de-realized morphism.**  A morphism of schemes over `S` whose Yoneda
 image is, up to an isomorphism of the source, a separated morphism of algebraic spaces is
 separated. -/
-theorem isSeparated_derealize (hφ : IsSeparated C S hS φ) :
+theorem isSeparated_derealize (hφ : AlgebraicGeometry.Space.IsSeparated C S hS φ) :
     AlgebraicGeometry.IsSeparated q.left := by
   refine (isSeparated_schemeSpaceMap_iff C hS hY hU q).1 ?_
-  change IsSeparated C S hS (yoneda.map (schemeSiteMap C hS hY hU q))
+  change AlgebraicGeometry.Space.IsSeparated C S hS (yoneda.map (schemeSiteMap C hS hY hU q))
   rw [← he]
   exact isSeparated_comp C S hS e.hom φ (isSeparated_of_isIso C S hS e.hom) hφ
 
@@ -213,92 +213,92 @@ end Stacks.Groupoids.GroupoidScheme
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} {G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
 
 /-! ### Comparing the two restrictions -/
 
 /-- A realization of the restriction along a morphism is a realization of the restriction along
 an equal morphism. -/
-def Restriction.ofEq {U' : AlgebraicSpaces C S hS} {g g' : U' ⟶ G.objects} (h : g = g')
-    (R : Restriction G g) : Restriction G g' := by
+def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.ofEq {U' : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} {g g' : U' ⟶ G.objects} (h : g = g')
+    (R : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G g) : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G g' := by
   cases h
   exact R
 
 /-- Transporting a realization of a restriction along an equality of restricting morphisms does
 not change the groupoid it realizes. -/
-theorem Restriction.ofEq_groupoid {U' : AlgebraicSpaces C S hS} {g g' : U' ⟶ G.objects}
-    (h : g = g') (R : Restriction G g) :
-    (Restriction.ofEq h R).groupoid = R.groupoid := by
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.ofEq_groupoid {U' : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} {g g' : U' ⟶ G.objects}
+    (h : g = g') (R : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G g) :
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.ofEq h R).groupoid = R.groupoid := by
   cases h
   rfl
 
-variable {U₁ U₂ : AlgebraicSpaces C S hS} (E : U₁ ≅ U₂) {g : U₂ ⟶ G.objects}
-  (R : Restriction G g) (R' : Restriction G (E.hom ≫ g))
+variable {U₁ U₂ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS} (E : U₁ ≅ U₂) {g : U₂ ⟶ G.objects}
+  (R : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G g) (R' : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction G (E.hom ≫ g))
 
 /-- **The arrow spaces of the two restrictions.**  The arrow space of a realization of the
 restriction along `E.hom ≫ g` is canonically isomorphic to that of a realization of the
 restriction along `g`. -/
-noncomputable def Restriction.arrowsCompIso : R'.groupoid.arrows ≅ R.groupoid.arrows :=
-  eqToIso R'.arrows_eq ≪≫ restrictionArrowsCompIso G E g ≪≫ eqToIso R.arrows_eq.symm
+noncomputable def _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso : R'.groupoid.arrows ≅ R.groupoid.arrows :=
+  eqToIso R'.arrows_eq ≪≫ Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso G E g ≪≫ eqToIso R.arrows_eq.symm
 
 /-- The identification is the transport of
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso` along the two equalities
 of arrow spaces. -/
-theorem Restriction.arrowsCompIso_hom :
-    (Restriction.arrowsCompIso E R R').hom =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom :
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom =
       eqToHom R'.arrows_eq ≫
-        (restrictionArrowsCompIso G E g).hom ≫ eqToHom R.arrows_eq.symm :=
+        (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso G E g).hom ≫ eqToHom R.arrows_eq.symm :=
   rfl
 
 /-- The identification carries the projection to the ambient arrow space of the restriction
 along `g` to that of the restriction along `E.hom ≫ g`. -/
-theorem Restriction.arrowsCompIso_hom_comp_arrowsToArrows :
-    (Restriction.arrowsCompIso E R R').hom ≫
-        eqToHom R.arrows_eq ≫ restrictionArrowsToArrows G g =
-      eqToHom R'.arrows_eq ≫ restrictionArrowsToArrows G (E.hom ≫ g) := by
-  rw [Restriction.arrowsCompIso_hom]
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_arrowsToArrows :
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom ≫
+        eqToHom R.arrows_eq ≫ Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows G g =
+      eqToHom R'.arrows_eq ≫ Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows G (E.hom ≫ g) := by
+  rw [Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom]
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   exact congrArg (fun k => eqToHom R'.arrows_eq ≫ k)
-    (restrictionArrowsCompIso_hom_comp_arrowsToArrows G E g)
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso_hom_comp_arrowsToArrows G E g)
 
 /-- The identification carries the morphism to the ambient arrow space across. -/
-theorem Restriction.arrowsCompIso_hom_comp_mapArrows :
-    (Restriction.arrowsCompIso E R R').hom.hom ≫ R.hom.toGroupoidHom.mapArrows =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_mapArrows :
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom.hom ≫ R.hom.toGroupoidHom.mapArrows =
       R'.hom.toGroupoidHom.mapArrows := by
   rw [R.mapArrows_eq, R'.mapArrows_eq]
   exact congrArg (fun m : R'.groupoid.arrows ⟶ G.arrows => m.hom)
-    (Restriction.arrowsCompIso_hom_comp_arrowsToArrows E R R')
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_arrowsToArrows E R R')
 
 /-- The identification carries a lift of an endpoint across, up to the isomorphism, once the
 corresponding lifts of the two restrictions are the transports of those of the ambient
 restrictions. -/
-private theorem Restriction.arrowsCompIso_hom_comp_lift
+private theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_lift
     {s : R.groupoid.arrows ⟶ R.groupoid.objects} {s' : R'.groupoid.arrows ⟶ R'.groupoid.objects}
-    {r : restrictionArrows G g ⟶ U₂} {r' : restrictionArrows G (E.hom ≫ g) ⟶ U₁}
+    {r : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows G g ⟶ U₂} {r' : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows G (E.hom ≫ g) ⟶ U₁}
     (hs : s = eqToHom R.arrows_eq ≫ r ≫ eqToHom R.objects_eq.symm)
     (hs' : s' = eqToHom R'.arrows_eq ≫ r' ≫ eqToHom R'.objects_eq.symm)
-    (h : (restrictionArrowsCompIso G E g).hom ≫ r = r' ≫ E.hom) :
-    (Restriction.arrowsCompIso E R R').hom ≫ s =
+    (h : (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso G E g).hom ≫ r = r' ≫ E.hom) :
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom ≫ s =
       s' ≫ eqToHom R'.objects_eq ≫ E.hom ≫ eqToHom R.objects_eq.symm := by
-  rw [Restriction.arrowsCompIso_hom, hs, hs']
+  rw [Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom, hs, hs']
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   rw [reassoc_of% h]
 
 /-- The identification carries the source across, up to the isomorphism: the two lifts live in
 the two different spaces. -/
-theorem Restriction.arrowsCompIso_hom_comp_source :
-    (Restriction.arrowsCompIso E R R').hom ≫ R.groupoid.source =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_source :
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom ≫ R.groupoid.source =
       R'.groupoid.source ≫ eqToHom R'.objects_eq ≫ E.hom ≫ eqToHom R.objects_eq.symm :=
-  Restriction.arrowsCompIso_hom_comp_lift E R R' R.source_eq R'.source_eq
-    (restrictionArrowsCompIso_hom_comp_source G E g)
+  Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_lift E R R' R.source_eq R'.source_eq
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso_hom_comp_source G E g)
 
 /-- The identification carries the target across, up to the isomorphism. -/
-theorem Restriction.arrowsCompIso_hom_comp_target :
-    (Restriction.arrowsCompIso E R R').hom ≫ R.groupoid.target =
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_target :
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso E R R').hom ≫ R.groupoid.target =
       R'.groupoid.target ≫ eqToHom R'.objects_eq ≫ E.hom ≫ eqToHom R.objects_eq.symm :=
-  Restriction.arrowsCompIso_hom_comp_lift E R R' R.target_eq R'.target_eq
-    (restrictionArrowsCompIso_hom_comp_target G E g)
+  Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.Restriction.arrowsCompIso_hom_comp_lift E R R' R.target_eq R'.target_eq
+    (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsCompIso_hom_comp_target G E g)
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
@@ -308,10 +308,10 @@ open AlgebraicGeometry.Space
 
 /-! ### The de-realized restricting morphism -/
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left) {Y : Over S} (hY : C.Contains Y.left)
-  (q : Y ⟶ G.objects) {U' : AlgebraicSpaces C S hS}
+  (hP : C.Contains (Limits.pullback G.source G.target).left) {Y : Over S} (hY : C.Contains Y.left)
+  (q : Y ⟶ G.objects) {U' : AlgebraicGeometry.AlgebraicSpaces C S hS}
   (e : yoneda.obj (schemeSiteObject C hS hY) ≅ U'.obj)
   (g : U' ⟶ (G.realization C hS hU hR hP).objects)
 

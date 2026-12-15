@@ -41,6 +41,7 @@ equivalences proved here.
 * [Stacks Project, Tag 0BXP](https://stacks.math.columbia.edu/tag/0BXP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -48,40 +49,41 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem rationalFunctions_residueField_algebraMap
-    (k : Type u) [Field k] {X : Scheme.{u}} (sX : X ⟶ Spec (.of k))
-    [IsIntegral X] (a : k) :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (sX : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral X] (a : k) :
     letI : Algebra k (Stacks.Chow.rationalFunctions X) :=
       ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
     (Stacks.Chow.rationalFunctionsEquivResidueField X).val
         (algebraMap k (Stacks.Chow.rationalFunctions X) a) =
       sX.residueFieldMap (genericPoint X)
-        ((Spec (.of k)).Γevaluation (sX (genericPoint X))
-          (((Scheme.ΓSpecIso (.of k)).inv).hom a)) := by
+        ((AlgebraicGeometry.Spec (.of k)).Γevaluation (sX (genericPoint X))
+          (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a)) := by
   let : Algebra k (Stacks.Chow.rationalFunctions X) :=
     ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
   change (Stacks.Chow.rationalFunctionsEquivResidueField X).val
       (((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom) a) = _
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom) a) = _
   rw [RingHom.comp_apply, Stacks.Chow.ofSectionRingHom_apply,
     (Stacks.Chow.rationalFunctionsEquivResidueField X).property
       ⟨⊤, dense_univ⟩ _ (by simp)]
   change (sX.appTop ≫ X.Γevaluation (genericPoint X))
-      (((Scheme.ΓSpecIso (.of k)).inv).hom a) =
-    (((Spec (.of k)).Γevaluation (sX (genericPoint X))) ≫
+      (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a) =
+    (((AlgebraicGeometry.Spec (.of k)).Γevaluation (sX (genericPoint X))) ≫
       sX.residueFieldMap (genericPoint X))
-        (((Scheme.ΓSpecIso (.of k)).inv).hom a)
-  rw [Scheme.Γevaluation_naturality]
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a)
+  rw [AlgebraicGeometry.Scheme.Γevaluation_naturality]
 
 private theorem spec_Gammaevaluation_cast
-    (k : Type u) [Field k] (p q : Spec (.of k)) (h : p = q) (a : k) :
-    h ▸ (Spec (.of k)).Γevaluation p (((Scheme.ΓSpecIso (.of k)).inv).hom a) =
-      (Spec (.of k)).Γevaluation q (((Scheme.ΓSpecIso (.of k)).inv).hom a) := by cases h; rfl
+    (k : Type u) [Field k] (p q : AlgebraicGeometry.Spec (.of k)) (h : p = q) (a : k) :
+    h ▸ (AlgebraicGeometry.Spec (.of k)).Γevaluation p (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a) =
+      (AlgebraicGeometry.Spec (.of k)).Γevaluation q (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a) := by cases h; rfl
 
-private theorem castResidueFieldHomComp_apply {S : Scheme.{u}} {p q : S} (h : p = q)
+private theorem castResidueFieldHomComp_apply {S : AlgebraicGeometry.Scheme.{u}} {p q : S} (h : p = q)
     {R T : CommRingCat.{u}} (f : S.residueField p ⟶ R) (g : R ⟶ T)
     (a : S.residueField p) :
     (h ▸ (f ≫ g)) (h ▸ a) = g (f a) := by cases h; rfl
@@ -90,56 +92,56 @@ private theorem cast_symm_apply {α : Sort u} {P : α → Sort u} {a b : α}
     (h : a = b) (x : P b) : h ▸ (h.symm ▸ x) = x := by cases h; rfl
 
 private theorem spec_Γevaluation_surjective
-    (k : Type u) [Field k] (p : Spec (.of k)) :
+    (k : Type u) [Field k] (p : AlgebraicGeometry.Spec (.of k)) :
     Function.Surjective (fun a : k =>
-      (Spec (.of k)).Γevaluation p (((Scheme.ΓSpecIso (.of k)).inv).hom a)) := by
+      (AlgebraicGeometry.Spec (.of k)).Γevaluation p (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a)) := by
   let q := p.asIdeal
-  let e := Scheme.Spec.residueFieldIso (.of k) p
+  let e := AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of k) p
   have : q.IsPrime := p.isPrime
   have hq : Function.Surjective (algebraMap k q.ResidueField) := by
     intro b
     obtain ⟨a, ha⟩ := q.algEquivResidueFieldOfField.toRingEquiv.surjective b
     exact ⟨a, (Ideal.algEquivResidueFieldOfField_apply q a).trans ha⟩
   have heq :
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation p).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation p).hom =
         e.inv.hom.comp (algebraMap k q.ResidueField) := by
-    simpa [e, q, Scheme.Γevaluation, Scheme.evaluation, RingHom.comp_assoc] using
+    simpa [e, q, AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, RingHom.comp_assoc] using
       (congrArg CommRingCat.Hom.hom
-        (Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) p)).symm
+        (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) p)).symm
   change Function.Surjective (fun a : k =>
-    (((Scheme.ΓSpecIso (.of k)).inv ≫ (Spec (.of k)).Γevaluation p).hom) a)
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (AlgebraicGeometry.Spec (.of k)).Γevaluation p).hom) a)
   rw [heq]
   exact e.commRingCatIsoToRingEquiv.symm.surjective.comp hq
 
 private theorem functionField_algEquiv_of_birationalOver
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsVariety k sX] [IsVariety k sY] :
     letI : Algebra k (Stacks.Chow.rationalFunctions X) :=
       ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
     letI : Algebra k (Stacks.Chow.rationalFunctions Y) :=
       ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
-    Scheme.BirationalOver sX sY →
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
+    AlgebraicGeometry.Scheme.BirationalOver sX sY →
       Nonempty (Stacks.Chow.rationalFunctions X ≃ₐ[k]
         Stacks.Chow.rationalFunctions Y) := by
   let : Algebra k (Stacks.Chow.rationalFunctions X) :=
     ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
   let : Algebra k (Stacks.Chow.rationalFunctions Y) :=
     ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
   intro hbir
   obtain ⟨h, e, he⟩ := residueFieldIso_of_birationalOver sX sY hbir
   let eX := (Stacks.Chow.rationalFunctionsEquivResidueField X).val
   let eY := (Stacks.Chow.rationalFunctionsEquivResidueField Y).val
   let eK := e.commRingCatIsoToRingEquiv
   let eR := eX.trans (eK.trans eY.symm)
-  let cX (a : k) := (Spec (.of k)).Γevaluation (sX (genericPoint X))
-    (((Scheme.ΓSpecIso (.of k)).inv).hom a)
-  let cY (a : k) := (Spec (.of k)).Γevaluation (sY (genericPoint Y))
-    (((Scheme.ΓSpecIso (.of k)).inv).hom a)
+  let cX (a : k) := (AlgebraicGeometry.Spec (.of k)).Γevaluation (sX (genericPoint X))
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a)
+  let cY (a : k) := (AlgebraicGeometry.Spec (.of k)).Γevaluation (sY (genericPoint Y))
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a)
   refine ⟨AlgEquiv.ofCommutes eR ?_⟩
   intro a
   change eY.symm (eK (eX (algebraMap k (Stacks.Chow.rationalFunctions X) a))) =
@@ -158,24 +160,24 @@ private theorem functionField_algEquiv_of_birationalOver
   simpa [eR, eK, eX, eY, cX, cY, RingEquiv.trans_apply] using hval'
 
 private theorem birationalOver_of_functionField_algEquiv
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsVariety k sX] [IsVariety k sY] :
     letI : Algebra k (Stacks.Chow.rationalFunctions X) :=
       ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
     letI : Algebra k (Stacks.Chow.rationalFunctions Y) :=
       ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
     Nonempty (Stacks.Chow.rationalFunctions X ≃ₐ[k]
         Stacks.Chow.rationalFunctions Y) →
-      Scheme.BirationalOver sX sY := by
+      AlgebraicGeometry.Scheme.BirationalOver sX sY := by
   let : Algebra k (Stacks.Chow.rationalFunctions X) :=
     ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
   let : Algebra k (Stacks.Chow.rationalFunctions Y) :=
     ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
   rintro ⟨e⟩
   let eX := (Stacks.Chow.rationalFunctionsEquivResidueField X).val
   let eY := (Stacks.Chow.rationalFunctionsEquivResidueField Y).val
@@ -186,16 +188,16 @@ private theorem birationalOver_of_functionField_algEquiv
   apply CommRingCat.hom_ext
   apply RingHom.ext
   intro c
-  let cX := fun a : k => (Spec (.of k)).Γevaluation (sX (genericPoint X))
-    (((Scheme.ΓSpecIso (.of k)).inv).hom a)
-  let cY := fun a : k => (Spec (.of k)).Γevaluation (sY (genericPoint Y))
-    (((Scheme.ΓSpecIso (.of k)).inv).hom a)
+  let cX := fun a : k => (AlgebraicGeometry.Spec (.of k)).Γevaluation (sX (genericPoint X))
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a)
+  let cY := fun a : k => (AlgebraicGeometry.Spec (.of k)).Γevaluation (sY (genericPoint Y))
+    (((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv).hom a)
   obtain ⟨a, ha⟩ := spec_Γevaluation_surjective k
     (sX (genericPoint X)) (h.symm ▸ c)
   have hc : h ▸ cX a = cY a :=
     spec_Gammaevaluation_cast k _ _ h a
   have hcast : h ▸ (h.symm ▸ c) = c :=
-    cast_symm_apply (P := fun p => (Spec (.of k)).residueField p) h c
+    cast_symm_apply (P := fun p => (AlgebraicGeometry.Spec (.of k)).residueField p) h c
   have hforA : eR (sX.residueFieldMap (genericPoint X) (cX a)) =
       sY.residueFieldMap (genericPoint Y) (cY a) := by
     rw [← rationalFunctions_residueField_algebraMap k sX a,
@@ -216,36 +218,36 @@ private theorem birationalOver_of_functionField_algEquiv
       exact (congrArg (fun z => h ▸ z) ha).trans hcast
 
 private theorem birationalOver_iff_functionField_algEquiv
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsVariety k sX] [IsVariety k sY] :
     letI : Algebra k (Stacks.Chow.rationalFunctions X) :=
       ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
     letI : Algebra k (Stacks.Chow.rationalFunctions Y) :=
       ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
-    Scheme.BirationalOver sX sY ↔
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
+    AlgebraicGeometry.Scheme.BirationalOver sX sY ↔
       Nonempty (Stacks.Chow.rationalFunctions X ≃ₐ[k]
         Stacks.Chow.rationalFunctions Y) :=
   ⟨functionField_algEquiv_of_birationalOver k sX sY,
     birationalOver_of_functionField_algEquiv k sX sY⟩
 
-private theorem birational_of_open_iso {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+private theorem birational_of_open_iso {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     {U : X.Opens} {V : Y.Opens} (hU : (U : Set X).Nonempty)
     (hV : (V : Set Y).Nonempty) (e : U.toScheme ≅ V.toScheme) :
     IsBirational (e.hom ≫ V.ι) := by
   have : Nonempty U.toScheme := ⟨⟨hU.choose, hU.choose_spec⟩⟩
   have : Nonempty V.toScheme := ⟨⟨hV.choose, hV.choose_spec⟩⟩
   have hη : (e.hom ≫ V.ι) (genericPoint U.toScheme) = genericPoint Y := by
-    rw [Scheme.Hom.comp_apply, genericPoint_eq_of_isOpenImmersion e.hom,
-      genericPoint_eq_of_isOpenImmersion V.ι]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion e.hom,
+      AlgebraicGeometry.genericPoint_eq_of_isOpenImmersion V.ι]
   apply isBirational_of_bijOn_of_isIso_stalkMap
   · rwa [genericPoints_eq_singleton, genericPoints_eq_singleton, Set.bijOn_singleton]
   · intro x hx
     obtain rfl : x = genericPoint U.toScheme := by
       simpa [genericPoints_eq_singleton] using hx
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     let f := V.ι.stalkMap (e.hom (genericPoint U.toScheme))
     let g := e.hom.stalkMap (genericPoint U.toScheme)
     have : IsIso f := inferInstance
@@ -262,17 +264,17 @@ a birational morphism from a nonempty open subvariety of `X` to `Y`.
 Stacks 0A20 (2). Stacks 0BXP itself, whose first entry is isomorphism in the category of
 varieties and dominant rational maps, is `AlgebraicGeometry.Variety.nonempty_iso_tfae`. -/
 public theorem birationalOver_tfae_functionField
-    (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k))
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsVariety k sX] [IsVariety k sY] :
     letI : Algebra k (Stacks.Chow.rationalFunctions X) :=
       ((Stacks.Chow.ofSectionRingHom X ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sX.appTop).hom).toAlgebra
     letI : Algebra k (Stacks.Chow.rationalFunctions Y) :=
       ((Stacks.Chow.ofSectionRingHom Y ⟨⊤, dense_univ⟩).comp
-        ((Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ sY.appTop).hom).toAlgebra
     List.TFAE [
-      Scheme.BirationalOver sX sY,
+      AlgebraicGeometry.Scheme.BirationalOver sX sY,
       Nonempty (Stacks.Chow.rationalFunctions X ≃ₐ[k]
         Stacks.Chow.rationalFunctions Y),
       ∃ (U : X.Opens) (V : Y.Opens),
@@ -296,10 +298,10 @@ public theorem birationalOver_tfae_functionField
     have : Subsingleton (irreducibleComponents Y) := by
       rw [irreducibleComponents_eq_singleton]
       infer_instance
-    have : LocallyOfFiniteType (f ≫ sY) := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (f ≫ sY) := by
       rw [hfS]
       infer_instance
-    have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f sY
+    have : AlgebraicGeometry.LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_comp f sY
     exact (U.birationalOver_of_dense sX (U.is_open'.dense hU)).symm.trans
       (birationalOver_of_isBirational (U.ι ≫ sX) sY f hf hfS
         (Or.inl ⟨inferInstance, inferInstance⟩))
@@ -310,3 +312,4 @@ public theorem birationalOver_tfae_functionField
 end AlgebraicGeometry
 
 end
+end Stacks

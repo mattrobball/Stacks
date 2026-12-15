@@ -30,7 +30,7 @@ adjoint transpose `...TwistData.psiTransposeNat : π^*𝒜_n ⟶ 𝒪(n)`.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.ProjTwistSections
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf

@@ -79,9 +79,9 @@ public theorem fullyFaithful_finiteEtaleBaseChange_zeroScheme_of_isProper
     (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) (s : Γ(L, ⊤))
-    (hdepth : DepthAddDimGtOneOutsideSupport X (zeroScheme X L s)) :
-    Nonempty (finiteEtaleBaseChange (zeroScheme X L s).subschemeι).FullyFaithful := by
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
+    (hdepth : DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange (AlgebraicGeometry.zeroScheme X L s).subschemeι).FullyFaithful := by
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
   exact fullyFaithful_finiteEtaleBaseChange_of_completionEquivalence _
     (Stacks.Algebraization.completionFullyFaithful_of_sectionsCompleteFiniteLocallyFree _
       (Stacks.Algebraization.sectionsCompleteFiniteLocallyFree_of_sectionsCompleteAmplePowers _
@@ -100,14 +100,14 @@ public theorem fullyFaithful_finiteEtaleBaseChange_neighborhood_of_isProper
     (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) (s : Γ(L, ⊤))
-    (hdepth : DepthAddDimGtOneOutsideSupport X (zeroScheme X L s))
-    (W : Neighborhood X (zeroScheme X L s)) :
-    Nonempty (finiteEtaleBaseChange
-      (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).FullyFaithful := by
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
-  have : IsNoetherian (Neighborhood.open X (zeroScheme X L s) W).toScheme :=
+    (hdepth : DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s))
+    (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s)) :
+    Nonempty (AlgebraicGeometry.finiteEtaleBaseChange
+      (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).FullyFaithful := by
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
+  have : AlgebraicGeometry.IsNoetherian (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme :=
     Stacks.Coherent.isNoetherian_of_isOpenImmersion
-      (Neighborhood.open X (zeroScheme X L s) W).ι
+      (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).ι
   exact fullyFaithful_finiteEtaleBaseChange_of_completionEquivalence _
     (Stacks.Algebraization.completionFullyFaithful_of_sectionsCompleteFiniteLocallyFree _
       (Stacks.Algebraization.sectionsCompleteFiniteLocallyFree_of_sectionsCompleteAmplePowers _

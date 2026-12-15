@@ -37,8 +37,9 @@ base, and singleton covering families are indexed by `Unit`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u v w z
 
@@ -641,3 +642,4 @@ public lemma isStandardVCovering_limit_iff'
     (isColimitOfPreserves (Scheme.Γ ⋙ forget CommRingCat) hc.op) f hf
 
 end AlgebraicGeometry.ProEtale
+end Stacks

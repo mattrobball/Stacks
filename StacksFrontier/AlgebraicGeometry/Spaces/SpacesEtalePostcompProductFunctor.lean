@@ -67,15 +67,17 @@ and is proved there without it.
 * [Stacks Project, Tag 03M8](https://stacks.math.columbia.edu/tag/03M8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X U Y : AlgebraicSpaces B S hS} (τ : U ⟶ X) (hτ : IsEtale B S hS τ.hom)
     (bc : SpacesBaseChange B S hS τ)
 
@@ -218,3 +220,4 @@ noncomputable def postcompBaseChangeCompSectionsIso (P : (SpacesEtale B S hS X)�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

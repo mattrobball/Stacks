@@ -143,7 +143,7 @@ degree-one piece of `Sym_{O(Y)}(F(Y))` is `F(Y)`, naturally in `Y`. -/
 def siteGenIso : F ≅ siteGradedPiece F 1 := by
   have hiso : ∀ Y : Cᵒᵖ, IsIso ((siteGen F).app Y) := fun Y =>
     (ConcreteCategory.isIso_iff_bijective _).mpr ⟨siteGen_injective F Y, siteGen_surjective F Y⟩
-  refine isoMk (fun Y => asIso ((siteGen F).app Y)) ?_
+  refine PresheafOfModules.isoMk (fun Y => asIso ((siteGen F).app Y)) ?_
   intro Y Z f
   exact (siteGen F).naturality f
 
@@ -168,23 +168,23 @@ variable {X : Scheme.{u}} (E : X.Modules)
 /-- **`E ≅ Sym(E)₁`**, the degree-one generator of the symmetric algebra of a module sheaf on a
 scheme: the identification of `E` with the sheafification of `E`, followed by the sheafification
 of the sectionwise degree-one inclusion. -/
-def symmetricAlgebraGenIso : E ≅ (Scheme.Modules.symmetricAlgebra X E).piece 1 :=
-  (Scheme.Modules.sheafificationIso X E).symm ≪≫
+def symmetricAlgebraGenIso : E ≅ (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece 1 :=
+  (AlgebraicGeometry.Scheme.Modules.sheafificationIso X E).symm ≪≫
     (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).mapIso (siteGenIso E.val)
 
 /-- The forward map of `Stacks.SymGraded.symmetricAlgebraGenIso` is the degree-one generator
 `AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen`. -/
 @[simp]
 theorem symmetricAlgebraGenIso_hom :
-    (symmetricAlgebraGenIso E).hom = Scheme.Modules.symmetricAlgebraGen X E := rfl
+    (symmetricAlgebraGenIso E).hom = AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E := rfl
 
 /-- **The degree-one generator `E ⟶ Sym(E)₁` is an isomorphism.** -/
-theorem isIso_symmetricAlgebraGen : IsIso (Scheme.Modules.symmetricAlgebraGen X E) :=
+theorem isIso_symmetricAlgebraGen : IsIso (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E) :=
   ⟨⟨(symmetricAlgebraGenIso E).inv, (symmetricAlgebraGenIso E).hom_inv_id,
     (symmetricAlgebraGenIso E).inv_hom_id⟩⟩
 
 /-- **Degree one of `Sym(E)` is `E`.** -/
-def symmetricAlgebraPieceOneIso : (Scheme.Modules.symmetricAlgebra X E).piece 1 ≅ E :=
+def symmetricAlgebraPieceOneIso : (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece 1 ≅ E :=
   (symmetricAlgebraGenIso E).symm
 
 end DegreeOne
@@ -209,7 +209,7 @@ twist datum in degree one, read out of `E` through the identification of `E` wit
 def projectiveBundleTwistGen :
     E ⟶ (Scheme.Modules.pushforward (schemeProjectiveBundle E hqc).toBase).obj
       (projectiveBundleTwist E hqc 1) :=
-  Scheme.Modules.symmetricAlgebraGen X E ≫ (projectiveBundleTwistData E hqc).ψ 1
+  AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X E ≫ (projectiveBundleTwistData E hqc).ψ 1
 
 /-- **The universal map `π^*E ⟶ 𝒪_{𝐏(E)}(1)`** of the projective bundle of a quasi-coherent
 module: the adjoint of `Stacks.SymGraded.projectiveBundleTwistGen`. -/

@@ -52,7 +52,7 @@ theorem natCard_residueEmbeddings_self [Finite k] (x : X) (hx : residueDegree f 
 /-- The residue field at a point of residue degree one has as many elements as `k`. -/
 theorem natCard_residueField_of_residueDegree_eq_one [Fintype k] (x : X)
     (hx : residueDegree f x = 1) : Nat.card (X.residueField x) = Fintype.card k := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have h : Module.finrank k (X.residueField x) = 1 := hx
   have : Module.Finite k (X.residueField x) := Module.finite_of_finrank_eq_succ h
   let e : X.residueField x ≃ₗ[k] k :=
@@ -67,7 +67,7 @@ variable (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
 hits.**  If `y = Spec σ ≫ (Spec κ(x) ⟶ X)` with `σ : κ(x) → k`, an embedding of the algebraic
 closure of `κ(x)` into `k̄` extending `κ(x) → k → k̄` is a morphism of geometric points. -/
 def rationalGeometricPointHom (y : Spec (.of k) ⟶ X) :
-    GeometricPoint.Hom (Stacks.Frobenius.rationalGeometricPoint kbar y)
+    AlgebraicGeometry.GeometricPoint.Hom (Stacks.Frobenius.rationalGeometricPoint kbar y)
       (Stacks.Frobenius.geometricPointAt X (Scheme.SpecToEquivOfField k X y).1) :=
   letI : Algebra (X.residueField (Scheme.SpecToEquivOfField k X y).1) kbar :=
     ((Scheme.SpecToEquivOfField k X y).2 ≫ CommRingCat.ofHom (algebraMap k kbar)).hom.toAlgebra

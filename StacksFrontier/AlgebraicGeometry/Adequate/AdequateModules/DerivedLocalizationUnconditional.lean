@@ -90,7 +90,7 @@ namespace Stacks.Adequate
 
 section Affine
 
-variable {A : CommRingCat.{u}} (B : BigFppfSite.{u}) (hS : B.Contains (Spec A))
+variable {A : CommRingCat.{u}} (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec A))
 
 /-! ### The abelian structure of `Adeq(𝒪)` over an affine base -/
 
@@ -191,7 +191,7 @@ public theorem BigSite.plus_subcategoryAcyclic_adequate_eq_inverseImage :
       (HomotopyCategory.Plus.subcategoryAcyclic
           (AdequateFunctor.ModuleValuedFunctorOn.{u}
             (AdequateFunctor.siteAlgebraInclusion A
-              (schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
+              (AlgebraicGeometry.schemeSizeBelow (BigSite.ofBigFppfSite B (Spec A) hS).cutoff)))).inverseImage
         ((adequate.{u, u} (BigSite.ofBigFppfSite B (Spec A) hS)).ι ⋙
           affineSectionsFunctor (BigSite.ofBigFppfSite B (Spec A) hS) A
             (𝟙 (Spec A))).mapHomotopyCategoryPlus :=
@@ -209,7 +209,7 @@ section MathlibModel
 -- assumed abelian structure, not the one induced from the ambient category.
 attribute [-instance] CategoryTheory.Preadditive.fullSubcategory
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- [Stacks, Tag 06ZR] for Mathlib's model `D⁺(Adeq(𝒪))` of the bounded below derived category:
 over an affine scheme `U = Spec A` the functor `K⁺(QCoh(𝒪_U)) ⥤ D⁺(Adeq(𝒪))` induced by the
@@ -238,7 +238,7 @@ public theorem BigSite.isLocalization_mapHomotopyCategoryPlus_associatedModuleAd
         DerivedCategory.Plus.Qh).IsLocalization (universalQuasiIso (Spec A)) := by
   have := B.full_associatedModuleAdeq
   have := B.faithful_associatedModuleAdeq
-  exact Functor.isLocalization_mapHomotopyCategoryPlus_comp'
+  exact CategoryTheory.Functor.isLocalization_mapHomotopyCategoryPlus_comp'
     B.associatedModuleAdeq hmono _ (universalQuasiIso (Spec A)) huniv
 
 end MathlibModel

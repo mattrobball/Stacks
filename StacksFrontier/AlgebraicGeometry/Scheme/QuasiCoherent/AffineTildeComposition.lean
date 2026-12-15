@@ -82,9 +82,11 @@ statements hold in every such universe.
 -/
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory
 open RingedSpaceModuleAdjunction
 open scoped ChangeOfRings
 
@@ -385,3 +387,4 @@ public theorem pullbackTildeIso_id (R : CommRingCat.{u}) :
   simp only [Category.assoc]
 
 end AlgebraicGeometry
+end Stacks

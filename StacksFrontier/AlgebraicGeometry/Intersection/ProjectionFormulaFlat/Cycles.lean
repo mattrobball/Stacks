@@ -75,14 +75,14 @@ open Stacks.Chow AlgebraicGeometry.TorFormula
 
 /-- A point in the support of a `k`-cycle has delta-dimension `k`. -/
 private theorem relativeDimension_eq_of_apply_ne_zero (K : Type u) [Field K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) [IsVariety K sX] {k : ℤ} (c : CycleGroup (fieldChowSituation K) sX k)
+    (sX : X ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] {k : ℤ} (c : CycleGroup (fieldChowSituation K) sX k)
     {x : X} (hx : c.val x ≠ 0) :
     relativeDimension (fieldChowSituation K).dimensionFunction sX x = k :=
   (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) sX k c.val).1 c.property x hx
 
 /-- The closure of a point of delta-dimension `r` has topological Krull dimension `r`. -/
 private theorem topologicalKrullDim_closure_singleton_eq_of_relativeDimension_eq (K : Type u)
-    [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [IsVariety K sX] {x : X} {r : ℕ}
+    [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] {x : X} {r : ℕ}
     (hx : relativeDimension (fieldChowSituation K).dimensionFunction sX x = (r : ℤ)) :
     topologicalKrullDim (closure ({x} : Set X)) = (r : WithBot ℕ∞) := by
   rw [topologicalKrullDim_closure_singleton_eq K sX x, hx, Int.toNat_natCast]
@@ -110,8 +110,8 @@ private theorem closure_inter_subset_image_closure_inter_preimage {X Y : Scheme.
 /-- A point `y` in the support of a proper pushforward has a preimage `x` in the support of the
 cycle, with the same delta-dimension. -/
 private theorem exists_apply_ne_zero_of_properPushforward_apply_ne_zero (K : Type u) [Field K]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX]
-    [IsVariety K sY] (f : X ⟶ Y) [IsProper f] (hbase : f ≫ sY = sX) {k : ℤ}
+    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX]
+    [AlgebraicGeometry.IsVariety K sY] (f : X ⟶ Y) [IsProper f] (hbase : f ≫ sY = sX) {k : ℤ}
     (α : CycleGroup (fieldChowSituation K) sX k) {y : Y}
     (hy : (properPushforward (fieldChowSituation K) sX sY f hbase k α).val y ≠ 0) :
     ∃ x : X, f.base x = y ∧ α.val x ≠ 0 ∧
@@ -196,9 +196,9 @@ theorem exists_specializes_toNat_residueTrdeg_eq_of_relativeDimension {X Y : Sch
     change LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField (f.base x)))
     infer_instance
   have hrelx := hrel (f.base x) ⟨f.asFiber x⟩
-  have hAt := @topologicalKrullDimAt_eq_of_equidimensional _ _ (f.fiber (f.base x))
+  have hAt := @AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional _ _ (f.fiber (f.base x))
     (f.fiberToSpecResidueField (f.base x)) hq r hrelx.1 hrelx.2 (f.asFiber x)
-  have hfor := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
+  have hfor := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg f x
   change topologicalKrullDimAt (f.fiber (f.base x)) (f.asFiber x) =
     ringKrullDim ((f.fiber (f.base x)).presheaf.stalk (f.asFiber x)) +
       (Cardinal.toENat (residueTrdeg f x) : WithBot ℕ∞) at hfor
@@ -212,17 +212,17 @@ dimension `s + e`"). Let `f : X ⟶ Y` be a flat morphism of varieties over a fi
 `δ(z) = δ(w) + e`: going down for the flat `f` (Stacks 00HS) lifts `w` to a generalization of `p`,
 and the fibre over `w` is equidimensional of dimension `e` (Stacks 02JS). -/
 theorem exists_specializes_relativeDimension_eq_add_of_flat (K : Type u) [Field K]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX]
-    [IsVariety K sY] (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
+    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX]
+    [AlgebraicGeometry.IsVariety K sY] (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞)) {p : X} {w : Y}
     (hw : w ⤳ f p) :
     ∃ z : X, z ⤳ p ∧ f z = w ∧
       relativeDimension (fieldChowSituation K).dimensionFunction sX z =
         relativeDimension (fieldChowSituation K).dimensionFunction sY w + e := by
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  have : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   obtain ⟨z₀, hz₀p, hz₀w⟩ := Flat.generalizingMap f hw
   obtain ⟨z, hzz₀, hzf, htr⟩ := exists_specializes_toNat_residueTrdeg_eq_of_relativeDimension f e
-    (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) z₀
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) z₀
   refine ⟨z, hzz₀.trans hz₀p, hzf.trans hz₀w, ?_⟩
   have hstep :=
     relativeDimension_comp_eq_add_trdeg (fieldChowSituation K).dimensionFunction sY f z
@@ -237,16 +237,16 @@ with `β(w) ≠ 0`. A point `z` over `w` with `δ(z) = s + e` carries a nonzero 
 `f^*β`: the coefficient is `β(w)` times the multiplicity of `f^*𝒪_W` at `z` (Stacks 0AZF), which
 is positive because `z` lies in the support `f⁻¹(W)` and has the top delta-dimension. -/
 theorem flatPullback_apply_ne_zero (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e s : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (β : CycleGroup (fieldChowSituation K) sY (s : ℤ)) {w : Y} (hw : β.val w ≠ 0) {z : X}
     (hzw : f z = w)
     (hz : relativeDimension (fieldChowSituation K).dimensionFunction sX z = ((s + e : ℕ) : ℤ)) :
-    haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     (flatPullback (fieldChowSituation K) sX sY f hbase e
-      (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val z ≠ 0 := by
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+      (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val z ≠ 0 := by
+  have : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have := isCoherent_structureSheafAt w
@@ -268,7 +268,7 @@ theorem flatPullback_apply_ne_zero (K : Type u) [Field K] {X Y : Scheme.{u}}
     rw [Stacks.Modules.supp_pullback, Set.mem_preimage, hzw, supp_structureSheafAt]
     exact subset_closure rfl
   have hbX := schemeDeltaDimension_support_pullback_le (fieldChowSituation K) sX sY f hbase e
-    (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (structureSheafAt w) s hb
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (structureSheafAt w) s hb
   have hz' : relativeDimension (fieldChowSituation K).dimensionFunction sX z = (s : ℤ) + e := by
     rw [hz]; push_cast; rfl
   have hlen := isFiniteLength_stalk_of_relativeDimension_eq (fieldChowSituation K) sX _ hbX hz'
@@ -290,7 +290,7 @@ component of `f^*β` properly, then `dim (closure {v} ∩ f⁻¹(closure {w})) �
 `δ(z) = s + e`, which is a component of `f^*β`; so `p` lies in `closure {v} ∩ closure {z}`, of
 dimension at most `n`. -/
 theorem topologicalKrullDim_closure_inter_preimage_le (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e dY r s n : ℕ)
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
@@ -298,9 +298,9 @@ theorem topologicalKrullDim_closure_inter_preimage_le (K : Type u) [Field K] {X 
     (hv : relativeDimension (fieldChowSituation K).dimensionFunction sX v = (r : ℤ))
     (hw : β.val w ≠ 0)
     (hvβ : ∀ z : X,
-      haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+      haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val z ≠ 0 →
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val z ≠ 0 →
       AlgebraicGeometry.IntersectProperly
         ⟨closure {v}, isIrreducible_singleton.closure, isClosed_closure⟩
         ⟨closure {z}, isIrreducible_singleton.closure, isClosed_closure⟩) :
@@ -338,9 +338,9 @@ theorem topologicalKrullDim_closure_inter_preimage_le (K : Type u) [Field K] {X 
 
 /-- The support of a proper direct image has dimension at most that of the support. -/
 theorem topologicalKrullDim_supp_pushforward_le_of_isProper (K : Type u) [Field K]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX]
-    [IsVariety K sY] (f : X ⟶ Y) [IsProper f] (hbase : f ≫ sY = sX) (F : X.Modules)
-    [F.IsCoherent] (r : ℕ)
+    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX]
+    [AlgebraicGeometry.IsVariety K sY] (f : X ⟶ Y) [IsProper f] (hbase : f ≫ sY = sX) (F : X.Modules)
+    [(Root.SheafOfModules.IsCoherent F)] (r : ℕ)
     (hFr : topologicalKrullDim (SheafOfModules.supp F : Set X) ≤ (r : WithBot ℕ∞)) :
     topologicalKrullDim (SheafOfModules.supp ((Scheme.Modules.pushforward f).obj F) : Set Y) ≤
       (r : WithBot ℕ∞) :=
@@ -363,10 +363,10 @@ the products being the intersection product of cycles of Tag 0B08. Tag 0B0W upst
 downstairs identifies both sides with alternating sums of Tor cycles, which
 `properPushforward_intersectionProductCycleGroup_unconditional` compares. -/
 theorem properPushforward_coherentSheafCycleProduct (K : Type u) [Field K] [IsAlgClosed K]
-    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX]
-    [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
+    {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX]
+    [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
     (f : X ⟶ Y) [Flat f] [IsProper f] (hbase : f ≫ sY = sX) (F : X.Modules) (G : Y.Modules)
-    (hFc : _root_.SheafOfModules.IsCoherent F) (hGc : _root_.SheafOfModules.IsCoherent G)
+    (hFc : Root.SheafOfModules.IsCoherent F) (hGc : Root.SheafOfModules.IsCoherent G)
     (r s n dY e : ℕ) (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (hrs : r + s = dY + n)
@@ -374,7 +374,7 @@ theorem properPushforward_coherentSheafCycleProduct (K : Type u) [Field K] [IsAl
     (hGs : topologicalKrullDim (SheafOfModules.supp G : Set Y) ≤ (s : WithBot ℕ∞))
     (hFG : topologicalKrullDim
       (SheafOfModules.supp F ∩ f.base ⁻¹' SheafOfModules.supp G : Set X) ≤ (n : WithBot ℕ∞)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     letI := hFc
@@ -390,7 +390,7 @@ theorem properPushforward_coherentSheafCycleProduct (K : Type u) [Field K] [IsAl
             (coherentSheafCycle (fieldChowSituation K) sX ((Scheme.Modules.pullback f).obj G)
               ((s : ℤ) + (e : ℤ))
               (schemeDeltaDimension_support_pullback_le (fieldChowSituation K) sX sY f hbase e
-                (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) G (s : ℤ)
+                (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) G (s : ℤ)
                 (schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le K sY G s hGs))),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).val =
       torFormulaCycleIntersectionProduct (fieldChowSituation K) sY hY (n : ℤ)
@@ -399,7 +399,7 @@ theorem properPushforward_coherentSheafCycleProduct (K : Type u) [Field K] [IsAl
             (topologicalKrullDim_supp_pushforward_le_of_isProper K sX sY f hbase F r hFr)))
         (coherentSheafCycle (fieldChowSituation K) sY G (s : ℤ)
           (schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le K sY G s hGs)) := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have := hFc
@@ -446,7 +446,7 @@ theorem properPushforward_coherentSheafCycleProduct (K : Type u) [Field K] [IsAl
           (coherentSheafCycle (fieldChowSituation K) sX ((Scheme.Modules.pullback f).obj G)
             ((s : ℤ) + (e : ℤ))
             (schemeDeltaDimension_support_pullback_le (fieldChowSituation K) sX sY f hbase e
-              (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) G (s : ℤ)
+              (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) G (s : ℤ)
               (schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le K sY G s hGs))),
         torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ :
           CycleGroup (fieldChowSituation K) sX (n : ℤ)) =
@@ -463,7 +463,7 @@ meeting every component of `f^*β` properly is disjoint from `f⁻¹(W)`: a poin
 lies in `V ∩ Z` for a component `Z` of `f^*β` (the purity of `f⁻¹(W)`), and `V` and `Z` meet
 properly in dimension `r + (s + e) - dim X < 0`. -/
 theorem closure_inter_preimage_eq_empty (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e dY r s : ℕ)
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
@@ -471,9 +471,9 @@ theorem closure_inter_preimage_eq_empty (K : Type u) [Field K] {X Y : Scheme.{u}
     (hv : relativeDimension (fieldChowSituation K).dimensionFunction sX v = (r : ℤ))
     (hw : β.val w ≠ 0)
     (hvβ : ∀ z : X,
-      haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+      haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val z ≠ 0 →
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val z ≠ 0 →
       AlgebraicGeometry.IntersectProperly
         ⟨closure {v}, isIrreducible_singleton.closure, isClosed_closure⟩
         ⟨closure {z}, isIrreducible_singleton.closure, isClosed_closure⟩) :
@@ -526,7 +526,7 @@ own convention, Tag 0AZ8 — with `dim X = dim Y + e`. The products are the Sect
 product of cycles of Tag 0B08 in dimension `n = r + s - dim Y`, an integer."]
 theorem properPushforward_torFormulaCycleIntersectionProduct_eq (K : Type u) [Field K]
     [IsAlgClosed K] {X Y : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
-    [IsVariety K sX] [IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
+    [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY] (hX : AlgebraicGeometry.IsRegular X)
     (hY : AlgebraicGeometry.IsRegular Y) (f : X ⟶ Y) [Flat f] [IsProper f]
     (hbase : f ≫ sY = sX) (e dY r s : ℕ) (n : ℤ)
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
@@ -534,24 +534,24 @@ theorem properPushforward_torFormulaCycleIntersectionProduct_eq (K : Type u) [Fi
     (hrs : (r : ℤ) + (s : ℤ) = (dY : ℤ) + n)
     (α : CycleGroup (fieldChowSituation K) sX (r : ℤ))
     (β : CycleGroup (fieldChowSituation K) sY (s : ℤ))
-    (hαβ : haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
-      AlgebraicCycle.IntersectProperly α.val
+    (hαβ : haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+      AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val
         (flatPullback (fieldChowSituation K) sX sY f hbase e
-          (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+          (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val) :
+    letI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-    AlgebraicCycle.IntersectProperly
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
         (properPushforward (fieldChowSituation K) sX sY f hbase (r : ℤ) α).val β.val ∧
       (properPushforward (fieldChowSituation K) sX sY f hbase n
           ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sX hX n α.val
               (flatPullback (fieldChowSituation K) sX sY f hbase e
-                (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val,
+                (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val,
             torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (fieldChowSituation K) sX hX
               n _ _⟩).val =
         torFormulaCycleIntersectionProduct (fieldChowSituation K) sY hY n
           (properPushforward (fieldChowSituation K) sX sY f hbase (r : ℤ) α).val β.val := by
-  let : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  let : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   rcases le_or_gt 0 n with hn | hn
@@ -560,7 +560,7 @@ theorem properPushforward_torFormulaCycleIntersectionProduct_eq (K : Type u) [Fi
     classical
     have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace sY
     have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace sX
-    set hrel := relativeDimension_of_flat_of_isVariety K sX sY f hbase e he with hrelDef
+    set hrel := AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he with hrelDef
     have hdX := topologicalKrullDim_eq_natCast_add hdY he
     -- the dimension bound for a pair of components
     have hbound : ∀ v, α.val v ≠ 0 → ∀ w, β.val w ≠ 0 →
@@ -727,7 +727,7 @@ theorem properPushforward_torFormulaCycleIntersectionProduct_eq (K : Type u) [Fi
             (cycleAssociatedToCoherentSheaf (fieldChowSituation K) sX
               ((Scheme.Modules.pullback f).obj (structureSheafAt w)) ((s : ℤ) + (e : ℤ))
               (schemeDeltaDimension_support_pullback_le (fieldChowSituation K) sX sY f hbase e
-                (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (structureSheafAt w)
+                (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (structureSheafAt w)
                 (s : ℤ) (schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le K sY _ s
                   (hsuppw w hw')))).val := congrArg Subtype.val hpQ
         have hC : (properPushforward (fieldChowSituation K) sX sY f hbase (r : ℤ) (P v)).val =

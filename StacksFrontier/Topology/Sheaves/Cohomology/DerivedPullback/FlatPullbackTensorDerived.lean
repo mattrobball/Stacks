@@ -49,7 +49,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 open Stacks.Cohomology.DerivedPullbackTensor (pullbackComplex derivedPullbackNatTrans)
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) (G : CochainComplex (Modules X) ℤ)

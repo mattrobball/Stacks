@@ -66,9 +66,12 @@ import StacksFrontier.AlgebraicGeometry.Topologies.Fppf
 public import StacksFrontier.AlgebraicGeometry.Spaces.Limits.FinitePresentationDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.Limits.SiteConventionAlgebraicLimit
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 namespace CategoryTheory.Limits.IsPullback.C1573
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 end CategoryTheory.Limits.IsPullback.C1573
 
 /-!
@@ -98,14 +101,14 @@ scheme-theoretic image of `X ⟶ X_i` (Stacks 082Z).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Space
 
-open _root_.C1573 _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.C1573 _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Generic points stay apart at a late stage of an inverse system.** For a cofiltered inverse
@@ -156,7 +159,7 @@ theorem C1573.exists_stage_pointsMap_incomparable {I : Type u} [Category.{u} I] 
     ((specializes_iff_mem_closure.2 h).map (continuous_pointsMap B S hS (D.map (g ≫ g'))))
 
 /-- **A cartesian square stays cartesian after cancelling a monomorphism on its top side.** -/
-theorem _root_.CategoryTheory.Limits.IsPullback.C1573.of_comp_mono {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Limits.IsPullback.C1573.of_comp_mono {C : Type*} [Category C]
     {P X' X Y Z : C} {p' : P ⟶ X'} {ι : X' ⟶ X} [Mono ι] {f : P ⟶ Y} {g : X ⟶ Z} {q : Y ⟶ Z}
     (h : IsPullback (p' ≫ ι) f g q) : IsPullback p' f (ι ≫ g) q := by
   refine ⟨⟨by simpa using h.w⟩, ⟨PullbackCone.IsLimit.mk _
@@ -423,3 +426,4 @@ end Integers
 end AlgebraicGeometry.Space
 
 end
+end Stacks

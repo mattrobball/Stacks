@@ -24,13 +24,15 @@ Kummer tower is an isomorphism of topological groups:
   `Ẑ^{(q)} ⋊ Ẑ ≃ₜ* π₁ᵗ(𝐆_{m,k}, η̄)`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial Stacks.TraceFormula Topology
+open _root_.CategoryTheory _root_.Polynomial Stacks.TraceFormula _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k] [Fintype k]
 
@@ -44,11 +46,11 @@ theorem fiberRingHom_basePoint_mem (m : ℕ) (c : Γ((towerCover k m).obj.left, 
 `Scheme.ΓSpecIso`, is `towerPoint k m`. -/
 theorem fiberRingHom_basePoint_inv (m : ℕ) (z : Ring (towerField k m)) :
     fiberRingHom (basePoint k m)
-        ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z) =
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z) =
       towerPoint k m z := by
-  have hinv : (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom
-      ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z) = z :=
-    ConcreteCategory.congr_hom (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv_hom_id
+  have hinv : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z) = z :=
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv_hom_id
       (show CommRingCat.of (Ring (towerField k m)) from z)
   exact (RingHom.congr_fun (fiberRingHom_basePoint m) _).trans (congrArg (towerPoint k m) hinv)
 
@@ -84,11 +86,11 @@ theorem tameAutHom_injective : Function.Injective (tameAutHom (k := k)) := by
   have hr := congrArg fiberRingHom h
   rw [fiberRingHom_fiberAct, towerAct_eq _ _ _ (fiberRingHom_basePoint_mem m)] at hr
   have h1 := RingHom.congr_fun hr
-    ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z)
   have h2 : tau k m γ ⟨_, fiberRingHom_basePoint_mem m
-      ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z)⟩ =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z)⟩ =
       fiberRingHom (basePoint k m)
-        ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z) := h1
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom z) := h1
   rw [tau_eq k γ _ (fiberRingHom_basePoint_inv m z).symm, fiberRingHom_basePoint_inv] at h2
   exact towerPoint_injective k m h2
 
@@ -111,9 +113,9 @@ theorem agreeSet_succ_subset (σ : tameFundamentalGroup k) (m : ℕ) :
 theorem agreeSet_nonempty (σ : tameFundamentalGroup k) (m : ℕ) : (agreeSet σ m).Nonempty := by
   set y' := autApply σ _ (basePoint k m)
   let χ : Ring (towerField k m) →+* Omega k :=
-    ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv ≫ pointRingHom y'.val).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv ≫ pointRingHom y'.val).hom
   have hs : ∀ z, (strHom (towerCover k m).obj).hom z =
-      (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom
         (kummerMap k (towerField k m) (towerN k m) z) :=
     fun z ↦ RingHom.congr_fun (congrArg CommRingCat.Hom.hom (strHom_towerCover m)) z
   have hχ : ∀ z, χ (kummerMap k (towerField k m) (towerN k m) z) = baseHom k z := fun z ↦
@@ -124,10 +126,10 @@ theorem agreeSet_nonempty (σ : tameFundamentalGroup k) (m : ℕ) : (agreeSet σ
   rw [fiberRingHom_fiberAct, towerAct_eq _ _ _ (fiberRingHom_basePoint_mem m), actAt_apply,
     tau_eq k γ _ (RingHom.congr_fun (fiberRingHom_basePoint m) c).symm]
   have h1 := RingHom.congr_fun hγ
-    ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom c)
-  have hinv : (Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom
-      ((Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom c) = c :=
-    ConcreteCategory.congr_hom (Scheme.ΓSpecIso _).hom_inv_id c
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom c)
+  have hinv : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).inv.hom
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ring (towerField k m)))).hom.hom c) = c :=
+    ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso _).hom_inv_id c
   exact h1.symm.trans (congrArg (fiberRingHom y') hinv)
 
 attribute [local instance] compactSpace_gamma
@@ -157,10 +159,10 @@ instance : T2Space (tameFundamentalGroup k) := by
     (⟨IsInducing.induced _, Equiv.coe_fn_injective⟩ :
       IsEmbedding (fun e : Equiv.Perm ((tameFiberFunctor k).obj Y) ↦
         (e : (tameFiberFunctor k).obj Y → (tameFiberFunctor k).obj Y))).t2Space
-  let : TopologicalSpace (Aut (tameFiberFunctor k)) := functorAutomorphismTopology _
+  let : TopologicalSpace (Aut (tameFiberFunctor k)) := CategoryTheory.functorAutomorphismTopology _
   let : TopologicalSpace (∀ Y, Equiv.Perm ((tameFiberFunctor k).obj Y)) :=
-    automorphismProductTopology _
-  exact (isClosedEmbedding_componentEmbedding (tameFiberFunctor k)).isEmbedding.t2Space
+    CategoryTheory.automorphismProductTopology _
+  exact (CategoryTheory.isClosedEmbedding_componentEmbedding (tameFiberFunctor k)).isEmbedding.t2Space
 
 variable (k) in
 /-- **The tame fundamental group of `𝐆_m` over a finite field.** For `k` finite with `q`
@@ -194,3 +196,4 @@ instance [Finite k] : TotallyDisconnectedSpace (tameFundamentalGroup k) :=
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

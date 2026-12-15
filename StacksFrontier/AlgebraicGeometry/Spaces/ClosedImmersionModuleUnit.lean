@@ -134,26 +134,26 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {Z X : AlgebraicSpaces B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {Z X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-! ### The fibre off the closed subspace -/
 
 /-- The colimit of a presheaf of sets over the elements of the geometric fibre is the set-valued
 stalk at the geometric point, for values in any universe. -/
-private def fiberColimitEquivStalkSet.{w} (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (x : GeometricPoint B S hS F) (P : (SmallEtale B S hS F)ᵒᵖ ⥤ Type w) :
-    ((Functor.Elements.π (geometricFiber B S hS F x)).op ⋙ P).ColimitType ≃ stalkSet x P where
+private def _root_.Stacks.AlgebraicGeometry.Space.fiberColimitEquivStalkSet.{w} (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS F) (P : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)ᵒᵖ ⥤ Type w) :
+    ((Functor.Elements.π (Stacks.AlgebraicGeometry.Space.geometricFiber B S hS F x)).op ⋙ P).ColimitType ≃ Stacks.AlgebraicGeometry.Space.stalkSet x P where
   toFun := Quot.map
-    (fun a => ⟨op ((fiberElementsToNeighborhood B S hS F x).obj a.1.unop), a.2⟩)
+    (fun a => ⟨op ((Stacks.AlgebraicGeometry.Space.fiberElementsToNeighborhood B S hS F x).obj a.1.unop), a.2⟩)
     (by
       rintro ⟨j, a⟩ ⟨k, b⟩ ⟨f, h⟩
-      exact ⟨((fiberElementsToNeighborhood B S hS F x).map f.unop).op, h⟩)
+      exact ⟨((Stacks.AlgebraicGeometry.Space.fiberElementsToNeighborhood B S hS F x).map f.unop).op, h⟩)
   invFun := Quot.map
-    (fun a => ⟨op ((neighborhoodToFiberElements B S hS F x).obj a.1.unop), a.2⟩)
+    (fun a => ⟨op ((Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS F x).obj a.1.unop), a.2⟩)
     (by
       rintro ⟨j, a⟩ ⟨k, b⟩ ⟨f, h⟩
-      exact ⟨((neighborhoodToFiberElements B S hS F x).map f.unop).op, h⟩)
+      exact ⟨((Stacks.AlgebraicGeometry.Space.neighborhoodToFiberElements B S hS F x).map f.unop).op, h⟩)
   left_inv a := by
     induction a using Quot.inductionOn
     rfl
@@ -167,17 +167,17 @@ of commutative rings is arbitrary: the argument compares two colimits of the sam
 never uses the ring. The private `moduleStalkLarge_subsingleton_of_stalkSet` of
 `StacksFrontier/AlgebraicGeometry/Spaces/WeaklyAssociatedSupport.lean` is the case of the
 structure sheaf. -/
-theorem subsingleton_moduleStalkLarge_of_subsingleton_stalkSet
-    (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
-    (O : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_moduleStalkLarge_of_subsingleton_stalkSet
+    (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (O : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u})
     (F : SheafOfModules.{m} (Stacks.commRingSheafToRingSheaf.{u, u + 1, u} O))
     (h : Subsingleton
-      (stalkSet x (((SheafOfModules.toSheaf _).obj F).obj ⋙ forget AddCommGrpCat.{m}))) :
-    Subsingleton (Stacks.moduleStalkLarge (etaleSitePoint B S hS X.obj x X.property) O F) := by
+      (Stacks.AlgebraicGeometry.Space.stalkSet x (((SheafOfModules.toSheaf _).obj F).obj ⋙ forget AddCommGrpCat.{m}))) :
+    Subsingleton (Stacks.moduleStalkLarge (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) O F) := by
   classical
-  let p := etaleSitePoint B S hS X.obj x X.property
-  have hp : p.fiber = geometricFiber B S hS X.obj x :=
-    etaleSitePoint_fiber B S hS X.obj x X.property
+  let p := Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property
+  have hp : p.fiber = Stacks.AlgebraicGeometry.Space.geometricFiber B S hS X.obj x :=
+    Stacks.AlgebraicGeometry.Space.etaleSitePoint_fiber B S hS X.obj x X.property
   let D := FinallySmall.FilteredFinalModel.{u} (p.fiber.Elementsᵒᵖ)
   let J : D ⥤ p.fiber.Elementsᵒᵖ := FinallySmall.fromFilteredFinalModel _
   let P0 := F.val.presheaf
@@ -185,9 +185,9 @@ theorem subsingleton_moduleStalkLarge_of_subsingleton_stalkSet
   let G := (Functor.Elements.π p.fiber).op ⋙ P0 ⋙ AddCommGrpCat.uliftFunctor.{u}
   let GType := (Functor.Elements.π p.fiber).op ⋙ P
   let _ : HasColimit G := Functor.Final.hasColimit_of_comp J
-  let up : stalkSet x (P0 ⋙ forget AddCommGrpCat.{m}) → stalkSet x P :=
+  let up : Stacks.AlgebraicGeometry.Space.stalkSet x (P0 ⋙ forget AddCommGrpCat.{m}) → Stacks.AlgebraicGeometry.Space.stalkSet x P :=
     Quot.map (fun a => by
-        dsimp [SmallEtaleNeighborhood.sections, AddCommGrpCat.uliftFunctor] at a ⊢
+        dsimp [Stacks.AlgebraicGeometry.Space.SmallEtaleNeighborhood.sections, AddCommGrpCat.uliftFunctor] at a ⊢
         exact ⟨a.1, ULift.up.{u, m} a.2⟩)
       (by
         rintro ⟨j, a⟩ ⟨k, b⟩ ⟨f, h⟩
@@ -196,12 +196,12 @@ theorem subsingleton_moduleStalkLarge_of_subsingleton_stalkSet
     intro a
     induction a using Quot.inductionOn with
     | h a => exact ⟨Quot.mk _ ⟨a.1, a.2.down⟩, rfl⟩
-  have : Subsingleton (stalkSet x (P0 ⋙ forget AddCommGrpCat.{m})) := h
-  have hStalk : Subsingleton (stalkSet x P) := hup.subsingleton
-  let e : GType.ColimitType ≃ stalkSet x P := by
+  have : Subsingleton (Stacks.AlgebraicGeometry.Space.stalkSet x (P0 ⋙ forget AddCommGrpCat.{m})) := h
+  have hStalk : Subsingleton (Stacks.AlgebraicGeometry.Space.stalkSet x P) := hup.subsingleton
+  let e : GType.ColimitType ≃ Stacks.AlgebraicGeometry.Space.stalkSet x P := by
     change ((Functor.Elements.π p.fiber).op ⋙ P).ColimitType ≃ _
     rw [hp]
-    exact fiberColimitEquivStalkSet B S hS X.obj x P
+    exact Stacks.AlgebraicGeometry.Space.fiberColimitEquivStalkSet B S hS X.obj x P
   let cG := colimit.cocone G
   have hι (j : p.fiber.Elementsᵒᵖ) (a : G.obj j) : cG.ι.app j a = 0 := by
     have hq : GType.ιColimitType j a = GType.ιColimitType j (0 : G.obj j) :=
@@ -227,40 +227,40 @@ The hypothesis bounds the support of the underlying abelian sheaf by the point s
 (Stacks 04KA), so the set-valued stalk at a geometric point outside that set is a subsingleton,
 and the two comparisons of that stalk with the fibre of `Stacks.sheafModuleFiber` carry the
 conclusion over. -/
-theorem subsingleton_sheafModuleFiber_of_subsingleton_sections (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom)
-    (𝒜 : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_sheafModuleFiber_of_subsingleton_sections (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom)
+    (𝒜 : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u})
     (M : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf.{u, u + 1, u} 𝒜))
-    (hM : ∀ W : SmallEtale B S hS X.obj, chartPreimage B S hS i W = ∅ →
+    (hM : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i W = ∅ →
       Subsingleton (M.val.obj (op W)))
-    (x : GeometricPoint B S hS X.obj)
-    (hx : x.image ∉ Set.range (pointsMap B S hS Z.obj i.hom)) :
-    Subsingleton ((Stacks.sheafModuleFiber (etaleSitePoint B S hS X.obj x X.property)
+    (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
+    (hx : x.image ∉ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.obj i.hom)) :
+    Subsingleton ((Stacks.sheafModuleFiber (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
       (Stacks.commRingSheafToRingSheaf.{u, u + 1, u} 𝒜)).obj M) := by
-  have hsupp := supportOfSheaf_subset_range_of_subsingleton_sections B S hS i hi
+  have hsupp := Stacks.AlgebraicGeometry.Space.supportOfSheaf_subset_range_of_subsingleton_sections B S hS i hi
     ((SheafOfModules.toSheaf _).obj M) hM
-  have hst : Subsingleton (stalkSet x
+  have hst : Subsingleton (Stacks.AlgebraicGeometry.Space.stalkSet x
       (((SheafOfModules.toSheaf _).obj M).obj ⋙ forget AddCommGrpCat.{u})) := by
     by_contra hns
     exact hx (hsupp ⟨x, rfl, hns⟩)
-  have := subsingleton_moduleStalkLarge_of_subsingleton_stalkSet B S hS X x 𝒜 M hst
-  exact ⟨fun _ _ ↦ (Stacks.moduleStalkLargeFiberAddEquiv (etaleSitePoint B S hS X.obj x X.property)
+  have := Stacks.AlgebraicGeometry.Space.subsingleton_moduleStalkLarge_of_subsingleton_stalkSet B S hS X x 𝒜 M hst
+  exact ⟨fun _ _ ↦ (Stacks.moduleStalkLargeFiberAddEquiv (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
     𝒜 M).symm.injective (Subsingleton.elim _ _)⟩
 
 /-- **A direct image along a closed immersion has one section over a chart whose points avoid the
 point set of the closed subspace.** Its sections there are the sections of the original module
 over the base-changed chart, which is covered by the empty sieve. -/
-theorem subsingleton_sections_directImageModules_of_chartPreimage_eq_empty (i : Z ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Space.subsingleton_sections_directImageModules_of_chartPreimage_eq_empty (i : Z ⟶ X)
     (hi : yoneda.relativelyRepresentable i.hom)
-    (𝒜 : Sheaf (SmallEtale.topology B S hS X.obj) RingCat.{u})
-    (P : SheafOfModules.{u} (inverseImageRingSheaf (smallToposMorphismTypeU B S hS i) 𝒜))
-    (W : SmallEtale B S hS X.obj) (hW : chartPreimage B S hS i W = ∅) :
+    (𝒜 : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) RingCat.{u})
+    (P : SheafOfModules.{u} (inverseImageRingSheaf (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜))
+    (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (hW : Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i W = ∅) :
     Subsingleton
-      (((directImageModules (smallToposMorphismTypeU B S hS i) 𝒜).obj P).val.obj (op W)) :=
-  subsingleton_smallEtaleDirectImage_sections_of_isEmpty B S hS i hi
-    ((Sheaf.moduleSheafFunctor
-      (inverseImageRingSheaf (smallToposMorphismTypeU B S hS i) 𝒜)).obj P) W
-    (isEmpty_smallBaseChange_of_disjoint_range B S hS i hi W hW)
+      (((directImageModules (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜).obj P).val.obj (op W)) :=
+  Stacks.AlgebraicGeometry.Space.subsingleton_smallEtaleDirectImage_sections_of_isEmpty B S hS i hi
+    ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor
+      (inverseImageRingSheaf (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜)).obj P) W
+    (Stacks.AlgebraicGeometry.Space.isEmpty_smallBaseChange_of_disjoint_range B S hS i hi W hW)
 
 /-! ### The fibre over the closed subspace -/
 
@@ -273,33 +273,33 @@ Part (4) of Stacks 04K2 for sheaves of modules
 with the fibre of the inverse image at the point itself; its naturality turns the fibre of the
 unit into the fibre of `i⁻¹(η)`, which the triangle identity makes a section of the fibre of the
 counit, and the counit is invertible for a closed immersion. -/
-theorem isIso_sheafModuleFiber_map_inverseImageUnit (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom)
-    (𝒜 : Sheaf (SmallEtale.topology B S hS X.obj) RingCat.{u})
-    (N : SheafOfModules.{u} 𝒜) (z : GeometricPoint B S hS Z.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_sheafModuleFiber_map_inverseImageUnit (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom)
+    (𝒜 : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) RingCat.{u})
+    (N : SheafOfModules.{u} 𝒜) (z : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS Z.obj) :
     IsIso ((Stacks.sheafModuleFiber
-        (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property) 𝒜).map
-      ((inverseImageAdjDirectImageModules (smallToposMorphismTypeU B S hS i) 𝒜).unit.app N)) := by
-  have hff := fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS i hi
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property) 𝒜).map
+      ((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜).unit.app N)) := by
+  have hff := Stacks.AlgebraicGeometry.Space.fullyFaithfulSmallEtalePushforwardOfIsClosedImmersion B S hS i hi
   have := hff.full
   have := hff.faithful
   have hcounit := isIso_inverseImageAdjDirectImageModules_counit
-    (smallToposMorphismTypeU B S hS i) 𝒜
-  have h1 : IsIso ((inverseImageModules (smallToposMorphismTypeU B S hS i) 𝒜).map
-      ((inverseImageAdjDirectImageModules (smallToposMorphismTypeU B S hS i) 𝒜).unit.app N)) :=
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜
+  have h1 : IsIso ((inverseImageModules (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜).map
+      ((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜).unit.app N)) :=
     Stacks.isIso_leftAdjoint_map_unit_app _ N (NatIso.isIso_app_of_isIso _ _)
   exact Stacks.isIso_map_of_natIso_of_isIso
-    (stalkNatIso (smallToposMorphismTypeU B S hS i) 𝒜 (etaleSitePoint B S hS Z.obj z Z.property)
-      (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property)
-      (smallEtaleInverseImageFiberIso B S hS i z)).symm _
+    (stalkNatIso (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜 (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Z.obj z Z.property)
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageFiberIso B S hS i z)).symm _
     (Stacks.isIso_functor_map
-      (Stacks.sheafModuleFiber (etaleSitePoint B S hS Z.obj z Z.property)
-            (inverseImageRingSheaf (smallToposMorphismTypeU B S hS i) 𝒜) ⋙
+      (Stacks.sheafModuleFiber (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Z.obj z Z.property)
+            (inverseImageRingSheaf (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜) ⋙
           ModuleCat.restrictScalars
-            (stalkRingEquiv (smallToposMorphismTypeU B S hS i) 𝒜
-              (etaleSitePoint B S hS Z.obj z Z.property)
-              (etaleSitePoint B S hS X.obj (geometricPointMap i.hom z) X.property)
-              (smallEtaleInverseImageFiberIso B S hS i z)).toRingHom) _ h1)
+            (stalkRingEquiv (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i) 𝒜
+              (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Z.obj z Z.property)
+              (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap i.hom z) X.property)
+              (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageFiberIso B S hS i z)).toRingHom) _ h1)
 
 /-! ### The unit -/
 
@@ -311,33 +311,33 @@ Geometric fibres detect isomorphisms; over the closed subspace the previous stat
 outside it both the module and its round trip through the direct image have one-element fibres —
 the module by hypothesis and the round trip because a direct image has one section over such a
 chart. -/
-theorem isIso_inverseImageAdjDirectImageModules_unit_of_subsingleton_sections (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom)
-    (𝒜 : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_inverseImageAdjDirectImageModules_unit_of_subsingleton_sections (i : Z ⟶ X)
+    (hi : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS i.hom)
+    (𝒜 : Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) CommRingCat.{u})
     (N : SheafOfModules.{u} (Stacks.commRingSheafToRingSheaf.{u, u + 1, u} 𝒜))
-    (hN : ∀ W : SmallEtale B S hS X.obj, chartPreimage B S hS i W = ∅ →
+    (hN : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj, Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i W = ∅ →
       Subsingleton (N.val.obj (op W))) :
-    IsIso ((inverseImageAdjDirectImageModules (smallToposMorphismTypeU B S hS i)
+    IsIso ((inverseImageAdjDirectImageModules (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS i)
       (Stacks.commRingSheafToRingSheaf.{u, u + 1, u} 𝒜)).unit.app N) := by
-  refine isIso_of_isIso_geometricModuleStalk B S hS X.obj X.property
+  refine Stacks.AlgebraicGeometry.Space.isIso_of_isIso_geometricModuleStalk B S hS X.obj X.property
     (Stacks.commRingSheafToRingSheaf.{u, u + 1, u} 𝒜) _ fun x ↦ ?_
-  by_cases hx : x.image ∈ Set.range (pointsMap B S hS Z.obj i.hom)
-  · obtain ⟨z, rfl⟩ := exists_geometricPoint_map_eq_of_mem_range B S hS i hi x hx
-    exact isIso_sheafModuleFiber_map_inverseImageUnit B S hS i hi _ N z
+  by_cases hx : x.image ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Z.obj i.hom)
+  · obtain ⟨z, rfl⟩ := Stacks.AlgebraicGeometry.Space.exists_geometricPoint_map_eq_of_mem_range B S hS i hi x hx
+    exact Stacks.AlgebraicGeometry.Space.isIso_sheafModuleFiber_map_inverseImageUnit B S hS i hi _ N z
   · exact Stacks.isIso_of_subsingleton
-      (subsingleton_sheafModuleFiber_of_subsingleton_sections B S hS i hi 𝒜 N hN x hx)
-      (subsingleton_sheafModuleFiber_of_subsingleton_sections B S hS i hi 𝒜 _
-        (fun W hW ↦ subsingleton_sections_directImageModules_of_chartPreimage_eq_empty
+      (Stacks.AlgebraicGeometry.Space.subsingleton_sheafModuleFiber_of_subsingleton_sections B S hS i hi 𝒜 N hN x hx)
+      (Stacks.AlgebraicGeometry.Space.subsingleton_sheafModuleFiber_of_subsingleton_sections B S hS i hi 𝒜 _
+        (fun W hW ↦ Stacks.AlgebraicGeometry.Space.subsingleton_sections_directImageModules_of_chartPreimage_eq_empty
           B S hS i hi.rep _ _ W hW) x hx) _
 
 /-! ### The tensor product with a direct image -/
 
 /-- **A chart below one whose points avoid the point set of the closed subspace avoids it too.**
 This is `AlgebraicGeometry.Space.chartPreimage_subset_preimage` read for an empty target. -/
-theorem chartPreimage_eq_empty_of_hom (i : Z ⟶ X) {V W : SmallEtale B S hS X.obj} (g : V ⟶ W)
-    (hW : chartPreimage B S hS i W = ∅) : chartPreimage B S hS i V = ∅ :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartPreimage_eq_empty_of_hom (i : Z ⟶ X) {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ W)
+    (hW : Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i W = ∅) : Stacks.AlgebraicGeometry.Space.chartPreimage B S hS i V = ∅ :=
   Set.eq_empty_iff_forall_notMem.2 fun _ ht ↦
-    Set.eq_empty_iff_forall_notMem.1 hW _ (chartPreimage_subset_preimage B S hS i g ht)
+    Set.eq_empty_iff_forall_notMem.1 hW _ (Stacks.AlgebraicGeometry.Space.chartPreimage_subset_preimage B S hS i g ht)
 
 end AlgebraicGeometry.Space
 

@@ -61,78 +61,81 @@ Stacks 042W, `CategoryTheory.BasedCategory.isStack_iff_of_equivalence`; neither 
 * [Stacks Project, Tag 042X](https://stacks.math.columbia.edu/tag/042X)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂ v₃
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳] (p : 𝒳 ⥤ 𝒞)
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳] (p : 𝒳 ⥤ 𝒞)
 
 /-- The morphism-universe lift of a category over `𝒞`: the same objects and the same structure
 functor, with the morphisms `ULift`ed. -/
-abbrev uliftHomProj : ULiftHom.{v₃} 𝒳 ⥤ 𝒞 := (ULiftHom.down : ULiftHom.{v₃} 𝒳 ⥤ 𝒳) ⋙ p
+abbrev uliftHomProj : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞 := (CategoryTheory.ULiftHom.down : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒳) ⋙ p
 
 /-- Forgetting the lift is a 1-morphism over `𝒞`. -/
 lemma uliftHomDown_comp :
-    (ULiftHom.down : ULiftHom.{v₃} 𝒳 ⥤ 𝒳) ⋙ p = (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞) := rfl
+    (CategoryTheory.ULiftHom.down : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒳) ⋙ p = (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞) := rfl
 
 /-- Taking the lift is a 1-morphism over `𝒞`. -/
 lemma uliftHomUp_comp :
-    (ULiftHom.up : 𝒳 ⥤ ULiftHom.{v₃} 𝒳) ⋙ (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞) = p := rfl
+    (CategoryTheory.ULiftHom.up : 𝒳 ⥤ CategoryTheory.ULiftHom.{v₃} 𝒳) ⋙ (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞) = p := rfl
 
 /-- **The morphism-universe lift is equivalent to the original category over `𝒞`**: the
 quasi-inverse is strictly over `𝒞` and both 2-cells are identities. -/
 def isEquivalenceOver_uliftHomUp :
-    IsEquivalenceOver p (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞)
-      (ULiftHom.up : 𝒳 ⥤ ULiftHom.{v₃} 𝒳) where
-  inv := ULiftHom.down
+    IsEquivalenceOver p (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞)
+      (CategoryTheory.ULiftHom.up : 𝒳 ⥤ CategoryTheory.ULiftHom.{v₃} 𝒳) where
+  inv := CategoryTheory.ULiftHom.down
   inv_over := uliftHomDown_comp p
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
-  unit_vertical _ := IsHomLift.id rfl
-  counit_vertical _ := IsHomLift.id rfl
+  unitIso := CategoryTheory.Iso.refl _
+  counitIso := CategoryTheory.Iso.refl _
+  unit_vertical _ := CategoryTheory.IsHomLift.id rfl
+  counit_vertical _ := CategoryTheory.IsHomLift.id rfl
 
 /-- The morphism-universe lift, read as an equivalence over `𝒞` in the bundled sense. -/
 def equivalenceOver_uliftHom :
-    StacksRepresentableCFG.EquivalenceOver p (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞) where
-  hom := ⟨(ULiftHom.up : 𝒳 ⥤ ULiftHom.{v₃} 𝒳), uliftHomUp_comp p⟩
-  inv := ⟨(ULiftHom.down : ULiftHom.{v₃} 𝒳 ⥤ 𝒳), uliftHomDown_comp p⟩
-  unitIso := Iso.refl _
-  counitIso := Iso.refl _
-  unit_over := StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ fun _ => IsHomLift.id rfl
-  counit_over := StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ fun _ => IsHomLift.id rfl
+    StacksRepresentableCFG.EquivalenceOver p (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞) where
+  hom := ⟨(CategoryTheory.ULiftHom.up : 𝒳 ⥤ CategoryTheory.ULiftHom.{v₃} 𝒳), uliftHomUp_comp p⟩
+  inv := ⟨(CategoryTheory.ULiftHom.down : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒳), uliftHomDown_comp p⟩
+  unitIso := CategoryTheory.Iso.refl _
+  counitIso := CategoryTheory.Iso.refl _
+  unit_over := StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ fun _ => CategoryTheory.IsHomLift.id rfl
+  counit_over := StacksRepresentableCFG.whiskerRight_eq_eqToHom _ _ _ fun _ => CategoryTheory.IsHomLift.id rfl
 
 /-- The morphism-universe lift, read as an equivalence of the two based categories over `𝒞`.
 This is the form Stacks 042W is stated with. -/
 def uliftHomBasedEquivalence :
-    BasedCategory.Equivalence (BasedCategory.ofFunctor p)
-      (BasedCategory.ofFunctor (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞)) :=
+    BasedCategory.Equivalence (CategoryTheory.BasedCategory.ofFunctor p)
+      (CategoryTheory.BasedCategory.ofFunctor (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞)) :=
   StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (equivalenceOver_uliftHom p)
 
 /-- **The morphism-universe lift of a category fibred in groupoids over `𝒞` is fibred in
 groupoids.** This is Stacks 042X for the lifting equivalence. -/
-theorem isFiberedInGroupoids_uliftHomProj (h : p.IsFiberedInGroupoids) :
-    (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞).IsFiberedInGroupoids :=
-  IsFiberedInGroupoids.of_isEquivalenceOver (a := (ULiftHom.up : 𝒳 ⥤ ULiftHom.{v₃} 𝒳))
+theorem isFiberedInGroupoids_uliftHomProj (h : (IsFiberedInGroupoids p)) :
+    (IsFiberedInGroupoids (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞)) :=
+  IsFiberedInGroupoids.of_isEquivalenceOver (a := (CategoryTheory.ULiftHom.up : 𝒳 ⥤ CategoryTheory.ULiftHom.{v₃} 𝒳))
     (uliftHomUp_comp p) (isEquivalenceOver_uliftHomUp p) h
 
 /-- The morphism-universe lift of a category fibred in groupoids is a fibred category. -/
-theorem isFibered_uliftHomProj (h : p.IsFiberedInGroupoids) :
-    (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞).IsFibered :=
+theorem isFibered_uliftHomProj (h : (IsFiberedInGroupoids p)) :
+    (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞).IsFibered :=
   (isFiberedInGroupoids_uliftHomProj p h).isFibered
 
 /-- **Stacks 026F for the morphism-universe lift**: the lift of a stack over the site `(𝒞, J)` is
 a stack over `(𝒞, J)`. -/
-theorem isStack_uliftHomProj (J : GrothendieckTopology 𝒞) (h : p.IsStack J) :
-    (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞).IsStack J :=
+theorem isStack_uliftHomProj (J : CategoryTheory.GrothendieckTopology 𝒞) (h : (IsStack p J)) :
+    (IsStack (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞) J) :=
   (uliftHomBasedEquivalence p).isStack J h
 
 /-- **Raising the morphism universe neither creates nor destroys the stack condition.** -/
-theorem isStack_uliftHomProj_iff (J : GrothendieckTopology 𝒞) :
-    p.IsStack J ↔ (uliftHomProj p : ULiftHom.{v₃} 𝒳 ⥤ 𝒞).IsStack J :=
+theorem isStack_uliftHomProj_iff (J : CategoryTheory.GrothendieckTopology 𝒞) :
+    (IsStack p J) ↔ (IsStack (uliftHomProj p : CategoryTheory.ULiftHom.{v₃} 𝒳 ⥤ 𝒞) J) :=
   BasedCategory.isStack_iff_of_equivalence (uliftHomBasedEquivalence p) J
 
 end CategoryTheory.Functor
 
 end
+end Stacks

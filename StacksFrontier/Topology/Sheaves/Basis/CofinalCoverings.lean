@@ -68,6 +68,7 @@ between a covering and a refinement.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 universe u
@@ -403,3 +404,4 @@ theorem main_theorem009K
   ⟨fun h U hU 𝒰 _ => h U hU 𝒰,
    sheafCondition_cofinal_implies_basis hB C all F⟩
 
+end Stacks

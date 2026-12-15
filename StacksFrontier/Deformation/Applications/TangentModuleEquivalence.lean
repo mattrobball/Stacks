@@ -33,12 +33,13 @@ faithfulness of the comparison; essential surjectivity does not.
   the tangent module transports.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -106,3 +107,4 @@ end
 end Deformation
 
 end
+end Stacks

@@ -45,15 +45,17 @@ The universes `v` and `w` of the index category are left free.
 * [Stacks Project, Tag 004A](https://stacks.math.columbia.edu/tag/004A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison functor of Stacks 07XL for the proper flat families is an equivalence, given
 stage descent.** For a cofiltered inverse system of affine schemes of the big fppf site, the
@@ -109,3 +111,4 @@ theorem isLimitPreserving_cartesianProperFlatFiberedCategory_of_stageDescent
 end AlgebraicGeometry
 
 end
+end Stacks

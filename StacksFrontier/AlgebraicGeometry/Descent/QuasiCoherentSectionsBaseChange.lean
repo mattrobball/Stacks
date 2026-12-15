@@ -84,7 +84,7 @@ end Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (U : Scheme.{u}) (hU : B.Contains U)
 
 /-- **The pullback-sections presheaf of modules is cartesian on affine objects.**  For a
 quasi-coherent `𝒪_U`-module `𝓕` and a morphism `k : T ⟶ T'` of the big fppf site of `U` between
@@ -96,35 +96,35 @@ of the restriction map of `AlgebraicGeometry.BigFppfOver.sectionsPresheafOfModul
 bijective.  The coefficient presheaf is read as
 `AlgebraicGeometry.BigFppfOver.commStructurePresheaf`, whose underlying presheaf of rings is the
 structure sheaf on the nose. -/
-theorem bijective_restrictionBaseChange_sectionsPresheafOfModules (𝓕 : U.Modules)
-    [𝓕.IsQuasicoherent] {T T' : BigFppfOver B U hU} (k : T ⟶ T')
-    (hT : IsAffine ((BigFppfOver.toScheme B U hU).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B U hU).obj T')) :
+theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.bijective_restrictionBaseChange_sectionsPresheafOfModules (𝓕 : U.Modules)
+    [𝓕.IsQuasicoherent] {T T' : Stacks.AlgebraicGeometry.BigFppfOver B U hU} (k : T ⟶ T')
+    (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B U hU).obj T))
+    (hT' : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B U hU).obj T')) :
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange
-      (R := commStructurePresheaf B U hU) (sectionsPresheafOfModules B U hU 𝓕) k.op) := by
+      (R := Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B U hU) (Stacks.AlgebraicGeometry.BigFppfOver.sectionsPresheafOfModules B U hU 𝓕) k.op) := by
   let X : Over U := (Over.post (X := B.obj hU) B.inclusion).obj T
   let Y : Over U := (Over.post (X := B.obj hU) B.inclusion).obj T'
   let g : X ⟶ Y := (Over.post (X := B.obj hU) B.inclusion).map k
   have : IsAffine X.left := hT
   have : IsAffine Y.left := hT'
   have h : (⊤ : X.left.Opens) ≤ g.left ⁻¹ᵁ (⊤ : Y.left.Opens) := le_of_eq (by simp)
-  let M : PresheafOfModules.{u} (commStructurePresheaf B U hU ⋙ forget₂ CommRingCat RingCat) :=
-    sectionsPresheafOfModules B U hU 𝓕
-  let φ : (commStructurePresheaf B U hU).obj (op T') ⟶
-      (commStructurePresheaf B U hU).obj (op T) :=
+  let M : PresheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B U hU ⋙ forget₂ CommRingCat RingCat) :=
+    Stacks.AlgebraicGeometry.BigFppfOver.sectionsPresheafOfModules B U hU 𝓕
+  let φ : (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B U hU).obj (op T') ⟶
+      (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B U hU).obj (op T) :=
     g.left.appLE ⊤ ⊤ h
-  have hφ : φ = (commStructurePresheaf B U hU).map k.op := Scheme.Hom.appLE_eq_app g.left
+  have hφ : φ = (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B U hU).map k.op := Scheme.Hom.appLE_eq_app g.left
   let e : (ModuleCat.extendScalars φ.hom).obj (M.obj (op T')) ≅ M.obj (op T) :=
     Stacks.Sites.affineAssociatedBaseChangeIso 𝓕 g h
   refine Stacks.PresheafOfModules.bijective_restrictionBaseChange_of_iso M k.op φ hφ e
     (fun x => ?_)
   let x' : Γ((Scheme.Modules.pullback Y.hom).obj 𝓕, ⊤) := x
-  have hx : ((1 : (commStructurePresheaf B U hU).obj (op T)) ⊗ₜ[_, φ.hom] x :
+  have hx : ((1 : (Stacks.AlgebraicGeometry.BigFppfOver.commStructurePresheaf B U hU).obj (op T)) ⊗ₜ[_, φ.hom] x :
       (ModuleCat.extendScalars φ.hom).obj (M.obj (op T'))) =
       ((1 : Γ(X.left, ⊤)) ⊗ₜ[Γ(Y.left, ⊤), (g.left.appLE ⊤ ⊤ h).hom] x' :
       (ModuleCat.extendScalars (g.left.appLE ⊤ ⊤ h).hom).obj
         (ModuleCat.of Γ(Y.left, ⊤) Γ((Scheme.Modules.pullback Y.hom).obj 𝓕, ⊤))) := rfl
-  have hmap : M.map k.op x = pullbackSectionsMap 𝓕 g x' :=
+  have hmap : M.map k.op x = Stacks.AlgebraicGeometry.pullbackSectionsMap 𝓕 g x' :=
     (PresheafOfModules.presheaf_map_apply_coe M k.op x).symm
   exact (congrArg (fun z => ConcreteCategory.hom e.hom z) hx).trans
     ((Stacks.Sites.affineAssociatedBaseChangeIso_hom_one_tmul 𝓕 g h x').trans hmap.symm)

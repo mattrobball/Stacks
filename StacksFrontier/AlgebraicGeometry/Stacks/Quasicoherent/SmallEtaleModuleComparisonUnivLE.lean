@@ -47,9 +47,10 @@ transports up to `Type m` by `CategoryTheory.essentiallySmall_trans_univLE`.
 * [Stacks Project, Tag 0762](https://stacks.math.columbia.edu/tag/0762)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -57,7 +58,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S) {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Comparison
 
@@ -77,10 +78,10 @@ instance isRightAdjoint_pushforward_smallEtaleStructureComparison_univLE [UnivLE
       (SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)) := inferInstance
   haveI : EssentiallySmall.{m}
       (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y)) :=
-    essentiallySmall_trans_univLE hES
+    CategoryTheory.essentiallySmall_trans_univLE hES
   haveI : LocallySmall.{m}
       (SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)) :=
-    locallySmall_trans_univLE hLS
+    CategoryTheory.locallySmall_trans_univLE hLS
   PresheafOfModules.isRightAdjoint_pushforward_of_essentiallySmall_univLE.{m}
     (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)
 
@@ -124,3 +125,4 @@ abbrev HasFlatBaseChangePropertyUnivLE [UnivLE.{u, m}]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -29,9 +29,9 @@ namespace Stacks.DerivedIndexing
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.natTransCommShiftRightDerivedFunctorPlusUnit
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] commShiftRightDerivedFunctorPlus
+  natTransCommShiftRightDerivedFunctorPlusUnit
+  isTriangulated_rightDerivedFunctorPlus
 
 variable {A A' B : Type*} [Category* A] [Category* A'] [Category* B] [Abelian A] [Abelian A']
   [Abelian B] [EnoughInjectives A] (G : A ⥤ A) (F : A ⥤ B) [G.Additive] [F.Additive]
@@ -41,7 +41,7 @@ variable {A A' B : Type*} [Category* A] [Category* A'] [Category* B] [Abelian A]
 /-- **The endomorphism of `R ⁿF(P X)` attached to the twist `τ`**: `R ⁿF(τ_X)`, the unit of `RG`
 and `Θ`. -/
 def twistDerivedEndo (n : ℤ) (X : A') :
-    (F.rightDerivedPlus n).obj (P.obj X) ⟶ (F.rightDerivedPlus n).obj (P.obj X) :=
+    ((CategoryTheory.Functor.rightDerivedPlus F n)).obj (P.obj X) ⟶ ((CategoryTheory.Functor.rightDerivedPlus F n)).obj (P.obj X) :=
   (DerivedCategory.Plus.homologyFunctor B n).map (derivedPairMap G F F Θ (τ.app X))
 
 omit [Abelian A'] [P.Additive] in
@@ -59,8 +59,8 @@ lemma twistDerivedEndo_eq (n : ℤ) (X : A') :
 omit [Abelian A'] [P.Additive] in
 /-- `Stacks.DerivedIndexing.twistDerivedEndo` is natural. -/
 lemma twistDerivedEndo_naturality (n : ℤ) {X Y : A'} (f : X ⟶ Y) :
-    (F.rightDerivedPlus n).map (P.map f) ≫ twistDerivedEndo G F Θ P τ n Y =
-      twistDerivedEndo G F Θ P τ n X ≫ (F.rightDerivedPlus n).map (P.map f) := by
+    ((CategoryTheory.Functor.rightDerivedPlus F n)).map (P.map f) ≫ twistDerivedEndo G F Θ P τ n Y =
+      twistDerivedEndo G F Θ P τ n X ≫ ((CategoryTheory.Functor.rightDerivedPlus F n)).map (P.map f) := by
   change (DerivedCategory.Plus.homologyFunctor B n).map (F.rightDerivedFunctorPlus.map
       ((DerivedCategory.Plus.singleFunctor A 0).map (P.map f))) ≫
       (DerivedCategory.Plus.homologyFunctor B n).map (derivedPairMap G F F Θ (τ.app Y)) =

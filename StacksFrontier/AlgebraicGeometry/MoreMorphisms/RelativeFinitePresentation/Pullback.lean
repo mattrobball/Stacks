@@ -48,11 +48,13 @@ the identification of the restriction of a pullback with the pullback of a restr
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Affine form of Stacks 09TB: for a finitely presented ring map `B → A`, relative finite
 presentation over `B` of a module presenting a quasi-coherent module `G` on `Spec B` gives
@@ -60,44 +62,44 @@ relative finite presentation over `A` of the global sections of the pullback of 
 private theorem finitePresentationRel_pullback_spec_of_iso
     {R B A : Type u} [CommRing R] [CommRing B] [CommRing A]
     [Algebra R B] [Algebra B A] [Algebra R A] [IsScalarTower R B A]
-    (G : (Spec (.of B)).Modules) [G.IsQuasicoherent]
-    (M : ModuleCat B) (eG : (tilde.functor (R := .of B)).obj M ≅ G)
+    (G : (AlgebraicGeometry.Spec (.of B)).Modules) [G.IsQuasicoherent]
+    (M : ModuleCat B) (eG : (AlgebraicGeometry.tilde.functor (R := .of B)).obj M ≅ G)
     (hM : Module.FinitePresentationRel R B M)
     [Algebra.FinitePresentation B A] :
     Module.FinitePresentationRel R A
-      ((moduleSpecΓFunctor (R := .of A)).obj
-        ((Scheme.Modules.pullback
-          (Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G)) :=
+      ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of A)).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B A)))).obj G)) :=
   finitePresentationRel_pullback_specMap_of_baseChange G M eG
     (finitelyPresentedRelative_baseChange R B A M hM)
 
 /-- If `W ≤ g⁻¹ V` and `U ≤ f⁻¹ W` then `U ≤ (f ≫ g)⁻¹ V`. -/
-private theorem le_comp_preimage {X Y S : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
+private theorem le_comp_preimage {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ S}
     {V : S.Opens} {W : Y.Opens} {U : X.Opens} (hWV : W ≤ g ⁻¹ᵁ V) (hUW : U ≤ f ⁻¹ᵁ W) :
     U ≤ (f ≫ g) ⁻¹ᵁ V := by
-  rw [Scheme.Hom.comp_preimage]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
   exact hUW.trans (f.preimage_mono hWV)
 
 /-- Stacks 09TB on one chart: over compatible affine opens `V` of `S`, `W` of `Y` and `U` of
 `X`, relative finite presentation of the sections of `G` over `W` gives relative finite
 presentation of the sections of `f^* G` over `U`. -/
 private theorem finitePresentationRel_pullback_chart
-    {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [LocallyOfFinitePresentation f]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (G : Y.Modules) [G.IsQuasicoherent]
-    (V : S.Opens) (_hV : IsAffineOpen V)
-    (W : Y.Opens) (hW : IsAffineOpen W) (hWV : W ≤ g ⁻¹ᵁ V)
-    (U : X.Opens) (hU : IsAffineOpen U) (hUW : U ≤ f ⁻¹ᵁ W)
+    (V : S.Opens) (_hV : AlgebraicGeometry.IsAffineOpen V)
+    (W : Y.Opens) (hW : AlgebraicGeometry.IsAffineOpen W) (hWV : W ≤ g ⁻¹ᵁ V)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (hUW : U ≤ f ⁻¹ᵁ W)
     (hG : letI : Algebra Γ(S, V) Γ(Y, W) :=
         (g.appLE V W hWV).hom.toAlgebra
       Module.FinitePresentationRel Γ(S, V) Γ(Y, W) Γ(G, W)) :
     letI : Algebra Γ(S, V) Γ(X, U) :=
       ((f ≫ g).appLE V U (le_comp_preimage hWV hUW)).hom.toAlgebra
     Module.FinitePresentationRel Γ(S, V) Γ(X, U)
-      Γ(((Scheme.Modules.pullback f).obj G), U) := by
+      Γ(((AlgebraicGeometry.Scheme.Modules.pullback f).obj G), U) := by
   classical
-  have : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
-  have : IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
+  have : AlgebraicGeometry.IsOpenImmersion hU.fromSpec := hU.isOpenImmersion_fromSpec
   let : Algebra Γ(S, V) Γ(Y, W) := (g.appLE V W hWV).hom.toAlgebra
   let : Algebra Γ(Y, W) Γ(X, U) := (f.appLE W U hUW).hom.toAlgebra
   let : Algebra Γ(S, V) Γ(X, U) :=
@@ -105,57 +107,57 @@ private theorem finitePresentationRel_pullback_chart
   have : IsScalarTower Γ(S, V) Γ(Y, W) Γ(X, U) :=
     .of_algebraMap_eq' (by
       simp only [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp,
-        Scheme.Hom.appLE_comp_appLE])
+        AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE])
   have : Algebra.FinitePresentation Γ(Y, W) Γ(X, U) :=
     RingHom.finitePresentation_algebraMap.mp
       (by simpa only [RingHom.algebraMap_toAlgebra] using f.finitePresentation_appLE hW hU hUW)
-  let k : Spec (.of Γ(X, U)) ⟶ Spec (.of Γ(Y, W)) :=
-    Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(X, U)))
-  let GS : (Spec (.of Γ(Y, W))).Modules := (Scheme.Modules.restrictFunctor hW.fromSpec).obj G
+  let k : AlgebraicGeometry.Spec (.of Γ(X, U)) ⟶ AlgebraicGeometry.Spec (.of Γ(Y, W)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(X, U)))
+  let GS : (AlgebraicGeometry.Spec (.of Γ(Y, W))).Modules := (AlgebraicGeometry.Scheme.Modules.restrictFunctor hW.fromSpec).obj G
   let N : ModuleCat Γ(Y, W) := ModuleCat.of Γ(Y, W) Γ(G, W)
-  let eGS : (moduleSpecΓFunctor (R := .of Γ(Y, W))).obj GS ≃ₗ[Γ(Y, W)] N := by
+  let eGS : (AlgebraicGeometry.moduleSpecΓFunctor (R := .of Γ(Y, W))).obj GS ≃ₗ[Γ(Y, W)] N := by
     change Γ(G.restrict hW.fromSpec, ⊤) ≃ₗ[Γ(Y, W)] Γ(G, W)
     exact affineSectionsLinearEquiv G hW
-  let eSheaf : (tilde.functor (R := .of Γ(Y, W))).obj N ≅ GS :=
-    (tilde.functor (R := .of Γ(Y, W))).mapIso eGS.symm.toModuleIso ≪≫
-      @asIso _ _ _ _ (Scheme.Modules.fromTildeΓ (R := .of Γ(Y, W)) GS)
-        (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent GS)
+  let eSheaf : (AlgebraicGeometry.tilde.functor (R := .of Γ(Y, W))).obj N ≅ GS :=
+    (AlgebraicGeometry.tilde.functor (R := .of Γ(Y, W))).mapIso eGS.symm.toModuleIso ≪≫
+      @asIso _ _ _ _ (AlgebraicGeometry.Scheme.Modules.fromTildeΓ (R := .of Γ(Y, W)) GS)
+        (AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent GS)
   have hbase : Module.FinitePresentationRel Γ(S, V) Γ(X, U)
-      ((moduleSpecΓFunctor (R := .of Γ(X, U))).obj
-        ((Scheme.Modules.pullback
-          (Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(X, U))))).obj GS)) :=
+      ((AlgebraicGeometry.moduleSpecΓFunctor (R := .of Γ(X, U))).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(Y, W) Γ(X, U))))).obj GS)) :=
     finitePresentationRel_pullback_spec_of_iso
       (R := Γ(S, V)) (B := Γ(Y, W)) (A := Γ(X, U)) GS N eSheaf hG
-  let H := (Scheme.Modules.pullback f).obj G
+  let H := (AlgebraicGeometry.Scheme.Modules.pullback f).obj G
   have : H.IsQuasicoherent := Stacks.Modules.isQuasicoherent_pullback f G ‹G.IsQuasicoherent›
-  let HS := (Scheme.Modules.restrictFunctor hU.fromSpec).obj H
-  let eSource : (Scheme.Modules.pullback k).obj GS ≅
-      (Scheme.Modules.pullback (k ≫ hW.fromSpec)).obj G :=
-    ((Scheme.Modules.pullback k).mapIso
-        ((Scheme.Modules.restrictFunctorIsoPullback hW.fromSpec).app G)) ≪≫
-      (Scheme.Modules.pullbackComp k hW.fromSpec).app G
-  let eTarget : HS ≅ (Scheme.Modules.pullback (hU.fromSpec ≫ f)).obj G :=
-    ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app H) ≪≫
-      (Scheme.Modules.pullbackComp hU.fromSpec f).app G
-  let ePullback : (Scheme.Modules.pullback k).obj GS ≅ HS := eSource ≪≫
-    (Scheme.Modules.pullbackCongr (IsAffineOpen.SpecMap_appLE_fromSpec f hW hU hUW)).app G ≪≫
+  let HS := (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.fromSpec).obj H
+  let eSource : (AlgebraicGeometry.Scheme.Modules.pullback k).obj GS ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (k ≫ hW.fromSpec)).obj G :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback k).mapIso
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hW.fromSpec).app G)) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp k hW.fromSpec).app G
+  let eTarget : HS ≅ (AlgebraicGeometry.Scheme.Modules.pullback (hU.fromSpec ≫ f)).obj G :=
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).app H) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp hU.fromSpec f).app G
+  let ePullback : (AlgebraicGeometry.Scheme.Modules.pullback k).obj GS ≅ HS := eSource ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hW hU hUW)).app G ≪≫
     eTarget.symm
   simpa [H] using Module.FinitePresentationRel.of_linearEquiv
-    (((moduleSpecΓFunctor (R := .of Γ(X, U))).mapIso ePullback).toLinearEquiv.trans
+    (((AlgebraicGeometry.moduleSpecΓFunctor (R := .of Γ(X, U))).mapIso ePullback).toLinearEquiv.trans
       (affineSectionsLinearEquiv H hU)) hbase
 
 /-- **Stacks Project, Tag 09TB.** Relative finite presentation of a quasi-coherent module is
 preserved by pullback along a morphism locally of finite presentation. -/
 @[stacks 09TB]
 theorem isFinitelyPresentedRelative_pullback
-    {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [LocallyOfFiniteType g]
-    [LocallyOfFinitePresentation f]
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType g]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (G : Y.Modules) [G.IsQuasicoherent]
     (hG : IsFinitelyPresentedRelative g G) :
-    IsFinitelyPresentedRelative (f ≫ g) ((Scheme.Modules.pullback f).obj G) := by
+    IsFinitelyPresentedRelative (f ≫ g) ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) := by
   classical
-  refine ⟨S.affineOpens, (·.val), iSup_affineOpens_eq_top S, (·.property), fun V => ?_⟩
+  refine ⟨S.affineOpens, (·.val), AlgebraicGeometry.iSup_affineOpens_eq_top S, (·.property), fun V => ?_⟩
   let I := {p : Y.affineOpens × X.affineOpens //
     p.1.val ≤ g ⁻¹ᵁ V.val ∧ p.2.val ≤ f ⁻¹ᵁ p.1.val}
   let U : I → X.Opens := fun i => i.val.2.val
@@ -171,3 +173,4 @@ theorem isFinitelyPresentedRelative_pullback
       ((isFinitelyPresentedRelative_iff_affine g G).mp hG W hW V.val V.property hWV)⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -86,9 +86,10 @@ derived hom.
 * [Stacks Project, Tag 0B6E](https://stacks.math.columbia.edu/tag/0B6E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule AlgebraicGeometry Opposite
+open _root_.CategoryTheory DifferentialGradedModule _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.SiteModules
 open scoped IsMulCommutative
 
@@ -189,3 +190,4 @@ def tensorWithComplexDerivedHomMapModules
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

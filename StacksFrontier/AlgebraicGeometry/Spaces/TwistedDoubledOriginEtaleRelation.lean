@@ -69,19 +69,21 @@ of two copies of the chart.
 * [Stacks Project, Tag 02WS](https://stacks.math.columbia.edu/tag/02WS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
 /-- The puncture of the chart is affine, being a principal open of an affine scheme. -/
-instance isAffine_puncturedCover : IsAffine (puncturedCover K).toScheme :=
-  IsAffineOpen.Spec_basicOpen (R := .of (Polynomial K)) _
+instance isAffine_puncturedCover : AlgebraicGeometry.IsAffine (puncturedCover K).toScheme :=
+  AlgebraicGeometry.IsAffineOpen.Spec_basicOpen (R := .of (Polynomial K)) _
 
 /-- The relation scheme inside the self-product of the chart over the base: the two
 projections of the relation agree over the base, so they factor through `U ×_S U`. -/
@@ -136,7 +138,7 @@ theorem relationToSelfProduct_eq [FiniteDimensional k K] [IsGalois k K]
 base. -/
 theorem isOpenImmersion_relationToSelfProduct [FiniteDimensional k K] [IsGalois k K]
     (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) :
-    IsOpenImmersion (relationToSelfProduct k K σ) := by
+    AlgebraicGeometry.IsOpenImmersion (relationToSelfProduct k K σ) := by
   rw [relationToSelfProduct_eq k K hdegree σ hσ]
   infer_instance
 
@@ -155,13 +157,13 @@ theorem jointlyMono₂_relationFirst_relationSecond [FiniteDimensional k K] [IsG
 
 /-- The first projection of the relation of the twisted doubled origin is étale: it is the
 identity on the diagonal summand and the inclusion of the puncture on the twisted summand. -/
-theorem etale_relationFirst : Etale (relationFirst k K).left :=
+theorem etale_relationFirst : AlgebraicGeometry.Etale (relationFirst k K).left :=
   etale_coprod _ _ inferInstance inferInstance
 
 /-- The second projection of the relation of the twisted doubled origin is étale: it is the
 identity on the diagonal summand and, on the twisted summand, the inclusion of the puncture
 followed by the automorphism of the chart induced by `σ`. -/
-theorem etale_relationSecond (σ : K ≃ₐ[k] K) : Etale (relationSecond k K σ).left :=
+theorem etale_relationSecond (σ : K ≃ₐ[k] K) : AlgebraicGeometry.Etale (relationSecond k K σ).left :=
   etale_coprod _ _ inferInstance inferInstance
 
 /-- The self-product of the chart in the slice category over the base, split as the disjoint
@@ -214,28 +216,28 @@ the splitting of that self-product it is the identity on one summand and the inc
 puncture on the other. -/
 theorem isOpenImmersion_twistedRelation_left [FiniteDimensional k K] [IsGalois k K]
     (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) :
-    IsOpenImmersion (twistedRelation k K σ).left := by
+    AlgebraicGeometry.IsOpenImmersion (twistedRelation k K σ).left := by
   rw [twistedRelation_left_eq k K hdegree σ hσ]
-  have : IsOpenImmersion (coprod.map (𝟙 (cover K)) (puncturedCover K).ι) :=
-    IsZariskiLocalAtTarget.coprodMap (P := @IsOpenImmersion.{u}) _ _ inferInstance inferInstance
+  have : AlgebraicGeometry.IsOpenImmersion (coprod.map (𝟙 (cover K)) (puncturedCover K).ι) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.coprodMap (P := @AlgebraicGeometry.IsOpenImmersion.{u}) _ _ inferInstance inferInstance
   infer_instance
 
 /-- **Stacks 03FN.** The self-product of the chart over the base is affine, being the disjoint
 union of two affine lines. -/
 theorem isAffine_coverOverBase_prod [FiniteDimensional k K] [IsGalois k K]
     (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) :
-    IsAffine (coverOverBase k K ⨯ coverOverBase k K).left :=
-  IsAffine.of_isIso (coverSelfProductIso k K hdegree σ hσ).hom
+    AlgebraicGeometry.IsAffine (coverOverBase k K ⨯ coverOverBase k K).left :=
+  AlgebraicGeometry.IsAffine.of_isIso (coverSelfProductIso k K hdegree σ hσ).hom
 
 /-- **Stacks 03FN.** The relation is an affine morphism into the self-product of the chart, the
 puncture being the affine principal open `D(x)`. -/
 theorem isAffineHom_twistedRelation_left [FiniteDimensional k K] [IsGalois k K]
     (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) :
-    IsAffineHom (twistedRelation k K σ).left :=
-  have : IsAffine (relationOverBase k K).left :=
-    show IsAffine (relationScheme K) from inferInstance
+    AlgebraicGeometry.IsAffineHom (twistedRelation k K σ).left :=
+  have : AlgebraicGeometry.IsAffine (relationOverBase k K).left :=
+    show AlgebraicGeometry.IsAffine (relationScheme K) from inferInstance
   have := isAffine_coverOverBase_prod k K hdegree σ hσ
-  isAffineHom_of_isAffine _
+  AlgebraicGeometry.isAffineHom_of_isAffine _
 
 /-- **Stacks 03FN.** The diagonal of the chart together with the twisted diagonal away from
 the origin is an étale equivalence relation on the chart over the base. -/
@@ -251,7 +253,7 @@ theorem twistedRelation_isEtaleEquivalenceRelation [FiniteDimensional k K] [IsGa
       (relationSecond_inl k K σ) (relationSecond_inr k K σ)
       (galoisActionPuncturedMap_ι k K σ) (galoisAction_involutive k K hdegree σ)
   have hover : IsEquivalenceRelation (relationFirst k K) (relationSecond k K σ) :=
-    isEquivalenceRelation_of_left _ _
+    CategoryTheory.isEquivalenceRelation_of_left _ _
   have : IsEquivalenceRelation (twistedRelation k K σ).target
       (twistedRelation k K σ).source := by
     rw [twistedRelation_target, twistedRelation_source]
@@ -265,3 +267,4 @@ theorem twistedRelation_isEtaleEquivalenceRelation [FiniteDimensional k K] [IsGa
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

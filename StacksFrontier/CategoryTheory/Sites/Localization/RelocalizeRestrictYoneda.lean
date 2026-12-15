@@ -39,9 +39,10 @@ the morphism attached to the restricted section
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.OverShriek
 
@@ -131,3 +132,4 @@ theorem restrictYonedaHom_comp_relocalizeRestrict_map (κ : (Over.map m).obj Z' 
 end CategoryTheory.OverShriek
 
 end
+end Stacks

@@ -39,15 +39,17 @@ are schemes.
 * [Stacks Project, Tag 0DPC](https://stacks.math.columbia.edu/tag/0DPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -97,7 +99,7 @@ theorem isProperAlgebraicSpaceOver_hilbertPolynomialQuot_of_isRepresentedProper
         (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
     (P : ℤ → ℤ)
     (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ D.Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) →
         (D.canonicalBaseChanged
           (ObjectProperty.homMk (Y := D.Y) (X := schemeSpace W) ξ)).IsRepresentedProper
           (@hilbertPolynomialQuot B S hS
@@ -146,3 +148,4 @@ end QuotPushforwardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

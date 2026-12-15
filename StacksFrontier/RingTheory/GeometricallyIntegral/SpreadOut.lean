@@ -123,11 +123,12 @@ is a statement about an arbitrary finite type morphism to an irreducible scheme,
 * [Stacks Project, Tag 051Z](https://stacks.math.columbia.edu/tag/051Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CommRingCat PrimeSpectrum Topology
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CommRingCat _root_.PrimeSpectrum _root_.AlgebraicGeometry.PrimeSpectrum _root_.Topology
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -158,6 +159,7 @@ theorem exists_ne_zero_basicOpen_subset_of_isConstructible {R : Type u} [CommRin
 end PrimeSpectrum
 
 namespace Algebra
+open scoped _root_.Algebra
 
 section Subalgebra
 
@@ -166,7 +168,7 @@ variable (D T K : Type u) [CommRing D] [CommRing T] [Algebra D T] [CommRing K] [
 /-- The map `↥E ⊗[D] T → K ⊗[D] T` induced by a `D`-subalgebra `E` of `K`. It exhibits the base
 change of `T` to `E` inside the base change of `T` to `K`. -/
 noncomputable def subalgebraTensorMap (E : Subalgebra D K) : ↥E ⊗[D] T →ₐ[D] K ⊗[D] T :=
-  TensorProduct.map E.val (AlgHom.id D T)
+  _root_.Algebra.TensorProduct.map E.val (AlgHom.id D T)
 
 /-- `subalgebraTensorMap` sends a pure tensor `e ⊗ₜ t` to `(e : K) ⊗ₜ t`. -/
 @[simp]
@@ -204,7 +206,7 @@ isomorphism. -/
 theorem subalgebraTensorMap_injective {K : Type u} [Field K] [Algebra D K] (E : Subalgebra D K)
     [Module.Free ↥E (↥E ⊗[D] T)] : Function.Injective (subalgebraTensorMap D T K E) := by
   have hkey : ∀ z : ↥E ⊗[D] T,
-      TensorProduct.cancelBaseChange D ↥E ↥E K T ((1 : K) ⊗ₜ[↥E] z) =
+      _root_.Algebra.TensorProduct.cancelBaseChange D ↥E ↥E K T ((1 : K) ⊗ₜ[↥E] z) =
         subalgebraTensorMap D T K E z := by
     intro z
     induction z with
@@ -251,7 +253,7 @@ theorem exists_subalgebra_finiteType_free [Algebra.FiniteType D T] (K : Type u) 
   have : IsScalarTower D (Localization.Away g) ↥E :=
     IsScalarTower.of_algebraMap_eq' (IsLocalization.lift_comp _).symm
   exact ⟨E, hft, Module.Free.of_equiv
-    (TensorProduct.cancelBaseChange D (Localization.Away g) ↥E ↥E T).toLinearEquiv,
+    (_root_.Algebra.TensorProduct.cancelBaseChange D (Localization.Away g) ↥E ↥E T).toLinearEquiv,
     fun _ hx => Algebra.subset_adjoin (Set.mem_union_left _ hx)⟩
 
 /-- **The Chevalley step.** Let `D` be a Noetherian domain and `E` a finite type `D`-algebra which
@@ -279,7 +281,7 @@ theorem exists_ne_zero_disjoint_of_forall_not_mem_comap (E : Type u) [CommRing E
     refine ⟨⟨⊥, Ideal.isPrime_bot⟩, by simpa using hh0, PrimeSpectrum.ext ?_⟩
     rw [comap_asIdeal, ← RingHom.ker_eq_comap_bot]
     exact (RingHom.injective_iff_ker_eq_bot _).mp hDE
-  obtain ⟨f, hf0, hfsub⟩ := exists_ne_zero_basicOpen_subset_of_isConstructible hcon hbot
+  obtain ⟨f, hf0, hfsub⟩ := Stacks.PrimeSpectrum.exists_ne_zero_basicOpen_subset_of_isConstructible hcon hbot
   refine ⟨f, hf0, Set.disjoint_left.mpr fun p hp hpl => ?_⟩
   obtain ⟨q, hq, rfl⟩ := hfsub hp
   exact hh q (by simpa using hq) hpl
@@ -323,7 +325,7 @@ theorem exists_ne_zero_disjoint_geometricallyIntegralFibreLocus_of_not_isDomain
       (geometricallyIntegralFibreLocus D T) := by
   classical
   have hK' : ¬ IsDomain (K ⊗[D] T) := fun hdom =>
-    hK ((TensorProduct.comm D T K).toRingEquiv.isDomain_iff.mpr hdom)
+    hK ((_root_.Algebra.TensorProduct.comm D T K).toRingEquiv.isDomain_iff.mpr hdom)
   -- the witnesses, and the finite set of elements of `K` they involve
   obtain ⟨c, hwit⟩ : ∃ c : Finset K, Subsingleton (K ⊗[D] T) ∨
       ∃ (x y : K ⊗[D] T) (s t : Finset (K × T)), x ≠ 0 ∧ y ≠ 0 ∧ x * y = 0 ∧
@@ -369,12 +371,12 @@ the spreading step
 `Algebra.exists_ne_zero_disjoint_of_forall_not_mem_comap` finishes. -/
 theorem exists_ne_zero_disjoint_geometricallyReducedFibreLocus_of_not_isReduced
     [Algebra.FiniteType D T] (K : Type u) [Field K] [Algebra D K]
-    (hDK : Function.Injective (algebraMap D K)) (hK : ¬ IsReduced (T ⊗[D] K)) :
+    (hDK : Function.Injective (algebraMap D K)) (hK : ¬ _root_.IsReduced (T ⊗[D] K)) :
     ∃ f : D, f ≠ 0 ∧ Disjoint (basicOpen f : Set (PrimeSpectrum D))
       (geometricallyReducedFibreLocus D T) := by
   classical
-  have hK' : ¬ IsReduced (K ⊗[D] T) := fun hred =>
-    hK ((isReduced_congr (TensorProduct.comm D T K).toRingEquiv).mpr hred)
+  have hK' : ¬ _root_.IsReduced (K ⊗[D] T) := fun hred =>
+    hK ((isReduced_congr (_root_.Algebra.TensorProduct.comm D T K).toRingEquiv).mpr hred)
   obtain ⟨x, hnil, hx⟩ : ∃ x : K ⊗[D] T, IsNilpotent x ∧ x ≠ 0 := by
     by_contra hc
     exact hK' ⟨fun x hxnil => by by_contra hx0; exact hc ⟨x, hxnil, hx0⟩⟩
@@ -509,6 +511,7 @@ theorem isConstructible_geometricallyReducedFibreLocus_of_goodGeneric
 end Algebra
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable {D T : Type u} [CommRing D] [IsDomain D] [CommRing T] [Algebra D T]
 
@@ -581,3 +584,4 @@ theorem projective_of_geometricallyIntegral_fibres_of_good_halves
 end Algebra
 
 end
+end Stacks

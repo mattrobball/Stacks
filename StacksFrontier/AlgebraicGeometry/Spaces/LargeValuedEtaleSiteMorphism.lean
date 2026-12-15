@@ -33,15 +33,17 @@ the morphism of schemes `(BigFppfOver.toScheme B S hS).map φ` underlying `φ` i
 * [Stacks Project, Tag 03FR](https://stacks.math.columbia.edu/tag/03FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The functor applying `CategoryTheory.uliftFunctor` to the values of a presheaf on the big
 fppf site of `S`, through which the universe-lifted Yoneda embedding factors. -/
@@ -75,7 +77,7 @@ public theorem relative_id_of_isomorphisms (Q : MorphismProperty (BigFppfOver B 
 change. -/
 public theorem relative_id_etale (T : BigFppfOver B S hS) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
         (𝟙 ((uliftYoneda.{w}).obj T)) := by
   refine relative_id_of_isomorphisms B S hS _ (fun _ _ φ _ => ?_) T
@@ -86,13 +88,13 @@ public theorem relative_id_etale (T : BigFppfOver B S hS) :
 private theorem relative_etale_comp {F G K : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     {m : F ⟶ G} {n : G ⟶ K}
     (hm : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) m)
     (hn : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) n) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) (m ≫ n) :=
   MorphismProperty.comp_mem _ _ _ hm hn
 
@@ -104,7 +106,7 @@ theorem isEtaleULift_iff_relative_etale {U : BigFppfOver B S hS}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)} (m : (uliftYoneda.{w}).obj U ⟶ F) :
     IsEtaleULift.{w} B S hS m ↔
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w}) m := by
   refine ⟨fun hm => ?_, fun hm _ φ hφ => relative_etale_comp B S hS hφ hm⟩
   simpa using hm U (𝟙 _) (relative_id_etale B S hS U)
@@ -113,7 +115,7 @@ theorem isEtaleULift_iff_relative_etale {U : BigFppfOver B S hS}
 every represented base change exactly when the underlying morphism of schemes is étale. -/
 theorem relative_etale_uliftYoneda_map_iff {U V : BigFppfOver B S hS} (φ : U ⟶ V) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{w})
         ((uliftYoneda.{w}).map φ) ↔
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map φ) :=
@@ -136,3 +138,4 @@ theorem isEtaleULift_uliftYoneda_map_iff {U V : BigFppfOver B S hS} (φ : U ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

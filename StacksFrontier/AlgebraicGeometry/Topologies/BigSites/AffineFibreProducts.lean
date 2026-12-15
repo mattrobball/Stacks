@@ -52,22 +52,24 @@ preservation of all finite limits is not available at this generality.
 * [Stacks Project, Tag 03F9](https://stacks.math.columbia.edu/tag/03F9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : Scheme.{u})
-  (hS : S.size < cutoff τ B)
+variable (τ : CoveringTopology) (B : BigSite.{u} τ) (S : AlgebraicGeometry.Scheme.{u})
+  (hS : (Scheme.size S) < cutoff τ B)
 
 /-- The functor from a localized big site to all schemes, taking an object to the total space of
 its structure morphism with its size bound forgotten.  Unlike
 `AlgebraicGeometry.overToSlice` it forgets the base `S` as well, which is what makes it
 preserve fibre products. -/
-public abbrev overToScheme : Over (base B S hS) ⥤ Scheme.{u} :=
+public abbrev overToScheme : Over (base B S hS) ⥤ AlgebraicGeometry.Scheme.{u} :=
   Over.forget (base B S hS) ⋙ schemeBelowInclusion (cutoff τ B)
 
 /-- **The third clause of `hCovObjects`.**  An iterated fibre product, in a localized big site,
@@ -80,25 +82,25 @@ underlying `U`, and that functor preserves it, so the total space of the product
 of the total spaces; the latter is affine because each of the structure morphisms
 `overScheme (E.X i) ⟶ overScheme U` is a morphism of affines, hence affine. -/
 public theorem isAffine_overScheme_piObj {U : Over (base B S hS)}
-    (hU : IsAffine (overScheme τ B S hS U)) (E : PreZeroHypercover.{u} U)
-    (hX : ∀ i, IsAffine (overScheme τ B S hS (E.X i))) (p : ℕ)
+    (hU : AlgebraicGeometry.IsAffine (overScheme τ B S hS U)) (E : PreZeroHypercover.{u} U)
+    (hX : ∀ i, AlgebraicGeometry.IsAffine (overScheme τ B S hS (E.X i))) (p : ℕ)
     (i : Fin (p + 1) → E.I₀) :
-    IsAffine (overScheme τ B S hS (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) := by
-  let u : Over (base B S hS) ⥤ Scheme.{u} := overToScheme τ B S hS
+    AlgebraicGeometry.IsAffine (overScheme τ B S hS (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left) := by
+  let u : Over (base B S hS) ⥤ AlgebraicGeometry.Scheme.{u} := overToScheme τ B S hS
   let A : Fin (p + 1) → Over U := fun a ↦ Over.mk (E.f (i a))
-  have : IsAffine (u.obj U) := hU
+  have : AlgebraicGeometry.IsAffine (u.obj U) := hU
   have : PreservesLimit (Discrete.functor A) (Over.post (X := U) u) :=
     Stacks.Sites.preservesLimit_fibreProducts_overPost u E
       (fun _ _ _ ↦ inferInstance) (fun _ _ _ ↦ inferInstance) p i
-  have hF : ∀ a, IsAffineHom ((Over.post (X := U) u).obj (A a)).hom := fun a ↦ by
-    have : IsAffine ((Over.post (X := U) u).obj (A a)).left := hX (i a)
-    exact isAffineHom_of_isAffine _
+  have hF : ∀ a, AlgebraicGeometry.IsAffineHom ((Over.post (X := U) u).obj (A a)).hom := fun a ↦ by
+    have : AlgebraicGeometry.IsAffine ((Over.post (X := U) u).obj (A a)).left := hX (i a)
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
   let P := ∏ᶜ (fun a ↦ (Over.post (X := U) u).obj (A a))
-  have : IsAffineHom P.hom := isAffineHom_over_finiteProduct _ hF
-  have : IsAffine P.left := isAffine_of_isAffineHom P.hom
+  have : AlgebraicGeometry.IsAffineHom P.hom := isAffineHom_over_finiteProduct _ hF
+  have : AlgebraicGeometry.IsAffine P.left := AlgebraicGeometry.isAffine_of_isAffineHom P.hom
   have e : overScheme τ B S hS (∏ᶜ (fun a ↦ Over.mk (E.f (i a)))).left ≅ P.left :=
     (Over.forget (u.obj U)).mapIso (PreservesProduct.iso (Over.post (X := U) u) A)
-  exact IsAffine.of_isIso e.hom
+  exact AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 /-- **`hCovObjects` for a localized big site.**  The target of an over-standard `τ`-covering,
 each of its members, and each of its iterated fibre products is an object with affine total
@@ -123,3 +125,4 @@ public theorem overStandardCoverings_covObjects :
 end AlgebraicGeometry
 
 end
+end Stacks

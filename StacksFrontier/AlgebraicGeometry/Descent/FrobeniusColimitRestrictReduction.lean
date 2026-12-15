@@ -58,43 +58,43 @@ namespace AlgebraicGeometry
 variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-- Restriction of scalars along Frobenius does not change the underlying abelian sheaf. -/
-lemma frobeniusRestrictScalars_comp_toSheaf :
-    frobeniusRestrictScalars X p hX ⋙ _root_.SheafOfModules.toSheaf X.ringSheafOnOpens =
-      _root_.SheafOfModules.toSheaf X.ringSheafOnOpens :=
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusRestrictScalars_comp_toSheaf :
+    Stacks.AlgebraicGeometry.frobeniusRestrictScalars X p hX ⋙ _root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X) =
+      _root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   rfl
 
 /-- Restriction of scalars along the stage-`n` coprojection does not change the underlying
 abelian sheaf. -/
-lemma frobeniusStageRestrictScalars_comp_toSheaf (n : ℕ) :
-    frobeniusStageRestrictScalars X p hX n ⋙
-        _root_.SheafOfModules.toSheaf X.ringSheafOnOpens =
-      _root_.SheafOfModules.toSheaf (frobeniusColimitRingSheaf X p hX) :=
+lemma _root_.Stacks.AlgebraicGeometry.frobeniusStageRestrictScalars_comp_toSheaf (n : ℕ) :
+    Stacks.AlgebraicGeometry.frobeniusStageRestrictScalars X p hX n ⋙
+        _root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X) =
+      _root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.frobeniusColimitRingSheaf X p hX) :=
   rfl
 
 /-- **The `j`-fold iterate of restriction of scalars along Frobenius does not change the
 underlying abelian sheaf.** -/
-lemma endoIter_frobeniusRestrictScalars_comp_toSheaf (j : ℕ) :
-    (frobeniusRestrictScalars X p hX).endoIter j ⋙
-        _root_.SheafOfModules.toSheaf X.ringSheafOnOpens =
-      _root_.SheafOfModules.toSheaf X.ringSheafOnOpens := by
+lemma _root_.Stacks.AlgebraicGeometry.endoIter_frobeniusRestrictScalars_comp_toSheaf (j : ℕ) :
+    (Stacks.CategoryTheory.Functor.endoIter (Stacks.AlgebraicGeometry.frobeniusRestrictScalars X p hX) j) ⋙
+        _root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X) =
+      _root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X) := by
   induction j with
   | zero => rfl
   | succ j ih =>
-    rw [Functor.endoIter_succ, Functor.assoc, frobeniusRestrictScalars_comp_toSheaf, ih]
+    rw [Stacks.CategoryTheory.Functor.endoIter_succ, Functor.assoc, Stacks.AlgebraicGeometry.frobeniusRestrictScalars_comp_toSheaf, ih]
 
 /-- **It suffices to prove the colimiting property of the cocone of Stacks Tag 0EXB on abelian
 sheaves.** -/
-noncomputable def isColimit_frobeniusStageRestrictCocone_of_toSheaf (n : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
-    (h : IsColimit ((_root_.SheafOfModules.toSheaf X.ringSheafOnOpens).mapCocone
-      (frobeniusStageRestrictCocone X p hX n G))) :
-    IsColimit (frobeniusStageRestrictCocone X p hX n G) :=
-  have : HasColimitsOfShape ℕ (PresheafOfModules.{u} X.ringSheafOnOpens.obj) :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.isColimit_frobeniusStageRestrictCocone_of_toSheaf (n : ℕ)
+    (G : _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X))
+    (h : IsColimit ((_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X)).mapCocone
+      (Stacks.AlgebraicGeometry.frobeniusStageRestrictCocone X p hX n G))) :
+    IsColimit (Stacks.AlgebraicGeometry.frobeniusStageRestrictCocone X p hX n G) :=
+  have : HasColimitsOfShape ℕ (PresheafOfModules.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X).obj) :=
     PresheafOfModules.hasColimitsOfShape _ _
-  have : HasColimitsOfShape ℕ (_root_.SheafOfModules.{u} X.ringSheafOnOpens) := inferInstance
+  have : HasColimitsOfShape ℕ (_root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X)) := inferInstance
   have := Stacks.SheafOfModules.reflectsColimitsOfShape_toSheaf.{0, 0}
-    X.ringSheafOnOpens ℕ
-  isColimitOfReflects (_root_.SheafOfModules.toSheaf X.ringSheafOnOpens) h
+    (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X) ℕ
+  isColimitOfReflects (_root_.SheafOfModules.toSheaf (Stacks.AlgebraicGeometry.Scheme.ringSheafOnOpens X)) h
 
 end AlgebraicGeometry
 

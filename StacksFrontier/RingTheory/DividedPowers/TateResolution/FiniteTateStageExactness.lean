@@ -29,9 +29,11 @@ which the colimit's is not in any single degree range that sees all of it.
 * [Stacks Project, Tag 0BZ9](https://stacks.math.columbia.edu/tag/0BZ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v
 
@@ -128,3 +130,4 @@ public theorem exists_finiteTateStage_boundary_of_cycle {N i : ℕ} (hi : i + 2 
 end DividedPowers.TateResolution
 
 end
+end Stacks

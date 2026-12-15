@@ -75,8 +75,8 @@ Stacks 0312 (`associatedPrimes.tensorProduct_of_flat`) is associated to `S ⊗_R
 
 namespace Stacks.Depth
 
-open IsLocalRing RingTheory.Sequence
-open scoped TensorProduct
+open _root_.IsLocalRing _root_.RingTheory.Sequence
+open scoped _root_.TensorProduct
 
 /-- **The dimension of a Cohen–Macaulay quotient is its depth.** If `I` is an ideal of a local
 ring `B` with `B ⧸ I` isomorphic to a Noetherian Cohen–Macaulay local ring `A`, then the Krull

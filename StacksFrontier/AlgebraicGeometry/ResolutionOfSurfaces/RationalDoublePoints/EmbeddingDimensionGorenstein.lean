@@ -86,16 +86,18 @@ the statement that `A[0]` is a dualizing complex over `A`.
 * [Stacks Project, Tag 0E32](https://stacks.math.columbia.edu/tag/0E32)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing (ResidueField)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing (ResidueField)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Embedding dimension at most three from the first cohomology of the inverse twist -/
 
@@ -112,7 +114,7 @@ public theorem finrank_cotangentSpace_le_three_of_finrank_cohomologyOverField_ne
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
       (curveTwistSheaf S.A (-1)) 1) ≤ 1) :
     Module.finrank (ResidueField S.A) (IsLocalRing.CotangentSpace S.A) ≤ 3 := by
-  have : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+  have : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
     isProper_exceptionalDivisorToCentre_residuePoint S.A
   have hvan : ∀ (F : (exceptionalCurve S.A).Modules) (m : ℕ), 2 ≤ m →
       IsZero (cohomologyOverField (ResidueField S.A)
@@ -192,7 +194,7 @@ private def dualTensorExceptionalDualizingIso (A : Type u) [CommRing A] [IsLocal
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf (exceptionalCurve A))
           (curveTwistSheaf A (-1)))
         (exceptionalDualizingModule A ωX) ≅
-      (Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion A)).obj ωX :=
   Stacks.RelativeVeryAmple.tensorModulesMapIso (exceptionalCurve A)
       (dualCurveTwistNegOneIso A) (Iso.refl _) ≪≫
     Stacks.SheafOfModules.tensorSheafBraiding (exceptionalCurve A).presheaf
@@ -212,7 +214,7 @@ normalization `N` of `ω_X` enters. -/
 public theorem finrank_cohomologyOverField_curveTwistSheaf_neg_one_one_eq_zero_pullback
     (S : RationalSingularitySituation.{u}) (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
     Module.finrank (ResidueField S.A) (cohomologyOverField (ResidueField S.A)
@@ -220,17 +222,17 @@ public theorem finrank_cohomologyOverField_curveTwistSheaf_neg_one_one_eq_zero_p
         (curveTwistSheaf S.A (-1)) 1) =
       Module.finrank (ResidueField S.A) (cohomologyOverField (ResidueField S.A)
         (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-        ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) 0) := by
-  have : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) 0) := by
+  have : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
     isProper_exceptionalDivisorToCentre_residuePoint S.A
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   obtain ⟨ecan⟩ :=
     nonempty_exceptionalDualizingModule_iso_dualizingSheafOverField S ωA hωA ωX N
   have hiso : dualTensorDualizingSheafOverField
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
       (curveTwistSheaf S.A (-1)) ≅
-        (Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX :=
+        (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX :=
     Stacks.RelativeVeryAmple.tensorModulesMapIso (exceptionalCurve S.A) (Iso.refl _)
         ecan.symm ≪≫
       dualTensorExceptionalDualizingIso S.A ωX
@@ -256,12 +258,12 @@ public theorem finrank_cotangentSpace_eq_three_of_finrank_cohomologyOverField_ze
     (S : RationalSingularitySituation.{u}) (hnot : ¬ IsRegularLocalRing S.A)
     (ωA : ModuleCat.{u} S.A) (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX)
     (h : Module.finrank (ResidueField S.A) (cohomologyOverField (ResidueField S.A)
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) 0) ≤ 1) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) 0) ≤ 1) :
     Module.finrank (ResidueField S.A) (IsLocalRing.CotangentSpace S.A) = 3 :=
   finrank_cotangentSpace_eq_three_of_finrank_cohomologyOverField_neg_one_le_one S hnot
     ((finrank_cohomologyOverField_curveTwistSheaf_neg_one_one_eq_zero_pullback S ωA hωA
@@ -312,15 +314,15 @@ public theorem finrank_cohomologyOverField_zero_pullback_le_one
     (S : RationalSingularitySituation.{u}) (ωA : ModuleCat.{u} S.A)
     (hωA : Stacks.Duality.IsDualizingRingModule S.A ωA)
     (e : ωA ≅ ModuleCat.of S.A S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization ωA ωX) :
     Module.finrank (ResidueField S.A) (cohomologyOverField (ResidueField S.A)
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) 0) ≤ 1 := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) 0) ≤ 1 := by
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
-  let : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+  let : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
   obtain ⟨fseq, wseq, hS⟩ := exists_shortExact_schemeTwist_dualizing_unit S.A ωX N.isDualizing
   have h2 := isZero_firstCohomology_dualizingTwist_of_isDualizingRingModule S ωA hωA ωX N 1
   rw [Nat.cast_one] at h2
@@ -340,24 +342,24 @@ public theorem finrank_cohomologyOverField_zero_pullback_le_one
   have := isIso_globalSections_exceptionalDivisorToCentre_residuePoint S
   have happ : (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appTop =
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤ (by simp) := by
-    simpa [Scheme.Hom.appTop] using
-      (Scheme.Hom.app_eq_appLE
+    simpa [AlgebraicGeometry.Scheme.Hom.appTop] using
+      (AlgebraicGeometry.Scheme.Hom.app_eq_appLE
         (f := exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-        (U := (⊤ : (Spec (.of (ResidueField S.A))).Opens)))
+        (U := (⊤ : (AlgebraicGeometry.Spec (.of (ResidueField S.A))).Opens)))
   have hsurjφ : Function.Surjective
-      ((Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
         (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤
           (by simp)).hom := by
     rw [← happ]
     exact (ConcreteCategory.bijective_of_isIso _).2
   set GS := (rationalSingularitySituationBlowUp S).globalSectionsMap
-    ((Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion S.A)).unit.app ωX)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (exceptionalImmersion S.A)).unit.app ωX)
     with hGS
   set t₀ := θ.toLinearEquiv.symm (1 : (rationalSingularitySituationBlowUp S).A) with ht₀
   set v₀ := GS.hom t₀ with hv₀
   refine Eq.trans_le ((cohomologyOverFieldZeroLinearIso (ResidueField S.A)
       (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)).toLinearEquiv.finrank_eq)
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX)).toLinearEquiv.finrank_eq)
     (finrank_le_one_of_forall_exists_smul v₀ ?_)
   intro w
   obtain ⟨t, ht⟩ := hsurj w
@@ -373,8 +375,8 @@ public theorem finrank_cohomologyOverField_zero_pullback_le_one
     exact map_smul GS.hom _ _
   refine ⟨c, Eq.trans ?_ (Eq.trans hgoal.symm ht)⟩
   let vE : (moduleGlobalSections (exceptionalCurve S.A)).obj
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) := v₀
-  change ((Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) := v₀
+  change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (ResidueField S.A))).inv ≫
         (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)).appLE ⊤ ⊤
           (by simp)).hom c • vE =
       ((exceptionalImmersion S.A).appTop).hom
@@ -397,12 +399,12 @@ through duality on `E` over `κ` and Riemann–Roch for `𝒪_E(-1)`. -/
 public theorem finrank_cotangentSpace_eq_three_of_dualizingNormalization
     (S : RationalSingularitySituation.{u}) (hnot : ¬ IsRegularLocalRing S.A)
     (hgor : Dualizing.IsGorensteinLocalRing S.A) (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp S).DualizingNormalization
         (ModuleCat.of S.A S.A) ωX) :
     Module.finrank (ResidueField S.A) (IsLocalRing.CotangentSpace S.A) = 3 := by
-  let : IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp S).X :=
     isLocallyNoetherian_blowUpScheme S.A
   have hωA : Stacks.Duality.IsDualizingRingModule S.A (ModuleCat.of S.A S.A) :=
     ⟨inferInstance, ⟨0, hgor⟩⟩
@@ -413,6 +415,7 @@ public theorem finrank_cotangentSpace_eq_three_of_dualizingNormalization
 end AlgebraicGeometry.BlowUpDualizing
 
 namespace AlgebraicGeometry.RationalDoublePointSituation
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.BlowUpDualizing
 
@@ -428,12 +431,12 @@ nothing below depends on which modification is chosen, every object of the compu
 built from the blowup of `Spec(A)` in the maximal ideal, on which `ω_X` is a normalized
 dualizing module. -/
 public theorem finrank_cotangentSpace_eq_three_of_dualizingNormalization
-    (S : RationalDoublePointSituation.{u}) (X : Scheme.{u}) [IsNormal X] (f : X ⟶ S.base)
+    (S : RationalDoublePointSituation.{u}) (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ S.base)
     (hf : IsModification f) (numberOfComponents : ℕ)
     (components : Fin numberOfComponents ≃ {Z : Set (f.fiber S.closedPoint) //
       Z ∈ irreducibleComponents (f.fiber S.closedPoint)})
     (ωX : (blowUpScheme S.A).Modules)
-    (N : letI : IsLocallyNoetherian (rationalSingularitySituationBlowUp
+    (N : letI : AlgebraicGeometry.IsLocallyNoetherian (rationalSingularitySituationBlowUp
           (S.toRationalSingularitySituation X f hf numberOfComponents components)).X :=
         isLocallyNoetherian_blowUpScheme S.A
       (rationalSingularitySituationBlowUp
@@ -448,3 +451,4 @@ end AlgebraicGeometry.RationalDoublePointSituation
 
 end
 
+end Stacks

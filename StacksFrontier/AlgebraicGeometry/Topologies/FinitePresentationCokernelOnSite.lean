@@ -58,9 +58,9 @@ section-level presentation data over `Z`: the images of the `s₂`, with the row
 theorem hasSectionsPresentation_cokernel_of_data {X₁ X₂ X₃ : SheafOfModules.{w} R}
     {φ : X₁ ⟶ X₂} {ψ : X₂ ⟶ X₃} (hz : φ ≫ ψ = 0) (hψ : IsColimit (CokernelCofork.ofπ ψ hz))
     {Z : C} {n₁ n₂ q₂ : ℕ}
-    (s₁ : Fin n₁ → X₁.val.obj (op Z)) (hs₁ : Generates J X₁.val s₁)
+    (s₁ : Fin n₁ → X₁.val.obj (op Z)) (hs₁ : PresheafOfModules.Generates J X₁.val s₁)
     (s₂ : Fin n₂ → X₂.val.obj (op Z)) (r₂ : Fin q₂ → Fin n₂ → R.obj.obj (op Z))
-    (hr₂ : ∀ k, ∑ i, r₂ k i • s₂ i = 0) (hs₂ : Generates J X₂.val s₂)
+    (hr₂ : ∀ k, ∑ i, r₂ k i • s₂ i = 0) (hs₂ : PresheafOfModules.Generates J X₂.val s₂)
     (hrel₂ : ∀ (V : C) (hV : V ⟶ Z) (τ : Fin n₂ → R.obj.obj (op V)),
       (∑ i, τ i • X₂.val.restrictₛₗ hV.op (s₂ i) = 0) →
       ∃ T : Sieve V, T ∈ J V ∧ ∀ ⦃B : C⦄ (g : B ⟶ V), T.arrows g →
@@ -76,7 +76,7 @@ theorem hasSectionsPresentation_cokernel_of_data {X₁ X₂ X₃ : SheafOfModule
     · simp only [Fin.append_left]
       rw [← hom_app_sum_smul ψ.val (op Z) (r₂ k) s₂, hr₂ k, map_zero]
     · simp only [Fin.append_right]
-      rw [← hom_app_sum_smul ψ.val (op Z) (c j) s₂, ← hc j, ← comp_val_app_apply, hz]
+      rw [← hom_app_sum_smul ψ.val (op Z) (c j) s₂, ← hc j, ← Root.SheafOfModules.comp_val_app_apply, hz]
       rfl
   · intro V hV τ hτ
     have hx : Hom.app ψ.val (op V) (∑ i, τ i • X₂.val.restrictₛₗ hV.op (s₂ i)) = 0 := by
@@ -134,8 +134,8 @@ presentation**, on an arbitrary site: if `ψ` is a cokernel of `φ : X₁ ⟶ X�
 of finite presentation in the sense of Stacks 03DL(7), so is `X₃`. -/
 theorem isFinitePresentationOnSite_cokernel_of_isColimit {X₁ X₂ X₃ : SheafOfModules.{w} R}
     {φ : X₁ ⟶ X₂} {ψ : X₂ ⟶ X₃} (hz : φ ≫ ψ = 0) (hψ : IsColimit (CokernelCofork.ofπ ψ hz))
-    (h₁ : X₁.IsFinitePresentationOnSite) (h₂ : X₂.IsFinitePresentationOnSite) :
-    X₃.IsFinitePresentationOnSite := by
+    (h₁ : (IsFinitePresentationOnSite X₁)) (h₂ : (IsFinitePresentationOnSite X₂)) :
+    (IsFinitePresentationOnSite X₃) := by
   constructor
   intro U
   refine ⟨{ V : Over U // HasSectionsPresentation J X₃ V.left }, fun i => i.val.left,
@@ -175,8 +175,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- A zero sheaf of modules is of finite presentation. -/
 theorem isFinitePresentationOnSite_of_isZero {Z : SheafOfModules.{w} R} (hZ : IsZero Z) :
-    Z.IsFinitePresentationOnSite :=
-  _root_.SheafOfModules.isFinitePresentationOnSite_of_isCoherentOnSite Z
+    (IsFinitePresentationOnSite Z) :=
+  isFinitePresentationOnSite_of_isCoherentOnSite Z
     (isCoherentOnSite_zero hZ)
 
 end Zero

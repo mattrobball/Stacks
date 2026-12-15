@@ -57,15 +57,17 @@ local computation of `g_*` is used.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space.DescentStratum
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -127,7 +129,7 @@ theorem isFiniteLocallyFree_of_iso {C : Type*} [Category C]
 
 end Generic
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The unit across an étale base change.**  For `g : W ⟶ V`, an étale `h : U ⟶ V` and the base
 change `g' : W ×_V U ⟶ U`, the pullback `h^*` of the unit of `g^* ⊣ g_*` at `N` is invertible
@@ -230,3 +232,4 @@ theorem isFiniteLocallyFree_modulePushforward_of_iso_modulePullback
 end AlgebraicGeometry.Space.DescentStratum
 
 end
+end Stacks

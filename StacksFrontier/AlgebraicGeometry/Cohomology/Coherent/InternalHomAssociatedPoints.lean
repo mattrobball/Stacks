@@ -27,13 +27,15 @@ point, `G_x` has depth at least one, hence so does `SheafHom(F, G)_x`, so the ma
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The associated points of an internal hom are associated points of the target.** For
 coherent modules `F`, `G` on a locally Noetherian scheme and any representative `H` of
@@ -41,9 +43,9 @@ coherent modules `F`, `G` on a locally Noetherian scheme and any representative 
 `Ass(G)` the stalk `G_x` has depth at least one, which [Stacks, Tag 0EBC] part (1) passes to the
 stalk of the internal hom, and depth at least one excludes the maximal ideal from its
 associated primes. -/
-public theorem associatedPoints_internalHomOf_subset [IsLocallyNoetherian X] (F G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [_root_.SheafOfModules.IsCoherent G]
-    (H : SheafHom X.sheaf F G) [_root_.SheafOfModules.IsCoherent (internalHomOf H)] :
+public theorem associatedPoints_internalHomOf_subset [AlgebraicGeometry.IsLocallyNoetherian X] (F G : X.Modules)
+    [Root.SheafOfModules.IsCoherent F] [Root.SheafOfModules.IsCoherent G]
+    (H : SheafHom X.sheaf F G) [Root.SheafOfModules.IsCoherent (internalHomOf H)] :
     Stacks.Divisors.associatedPoints (internalHomOf H) ⊆ Stacks.Divisors.associatedPoints G := by
   intro x hx
   by_contra hxG
@@ -63,3 +65,4 @@ public theorem associatedPoints_internalHomOf_subset [IsLocallyNoetherian X] (F 
   exact maximalIdeal_not_isAssociatedPrimeStacks_of_one_le_depth hH hx
 
 end AlgebraicGeometry
+end Stacks

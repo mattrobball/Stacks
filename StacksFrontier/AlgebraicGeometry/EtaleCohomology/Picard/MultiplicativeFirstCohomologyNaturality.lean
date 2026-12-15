@@ -33,12 +33,12 @@ pulling back invertible modules. The same holds for the maps `H¹(X_étale, μ_n
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
-attribute [local instance] AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
-attribute [local instance] AlgebraicGeometry.SmallEtale.addCommGroupPicardGroupSmallEtaleRingedSite
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasWeakSheafify_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.wEqualsLocallyBijective_denseRestrict
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.addCommGroupPicardGroupSmallEtaleRingedSite
 
 @[expose] public noncomputable section
 
@@ -65,13 +65,13 @@ def uliftMultiplicativeUnitsEquiv :
   equiv _ := AddEquiv.ulift.trans AddEquiv.ulift
   naturality _ _ := rfl
 
-variable (B : BigEtaleSite.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains S)
 
 /-- The sections of the restriction of `𝐆_m` to a size-bounded small étale site. -/
 def restrictedMultiplicativeUnitsEquiv :
-    GlobalUnitsEquiv (SmallEtale.topology B S hS) (SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
-      (((SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        (SmallEtale.topology B S hS) S.smallEtaleTopology).obj
+    GlobalUnitsEquiv (AlgebraicGeometry.SmallEtale.topology B S hS) (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
+      (((AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology).obj
           (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} S)) where
   equiv _ := AddEquiv.ulift
   naturality _ _ := rfl
@@ -79,17 +79,17 @@ def restrictedMultiplicativeUnitsEquiv :
 /-- The sections of the units of the small étale ringed site are the invertible global
 functions. -/
 def smallEtaleUnitsEquiv :
-    GlobalUnitsEquiv (SmallEtale.topology B S hS) (SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
-      (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS)) where
+    GlobalUnitsEquiv (AlgebraicGeometry.SmallEtale.topology B S hS) (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
+      (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS)) where
   equiv _ := AddEquiv.refl _
   naturality _ _ := rfl
 
 /-- The sections of the universe lift of the units of the small étale ringed site are the
 invertible global functions. -/
 def uliftSmallEtaleUnitsEquiv :
-    GlobalUnitsEquiv (SmallEtale.topology B S hS) (SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
-      ((Stacks.Sheaves.UniverseLift.uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B S hS)).obj
-        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))) where
+    GlobalUnitsEquiv (AlgebraicGeometry.SmallEtale.topology B S hS) (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
+      ((Stacks.Sheaves.UniverseLift.uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B S hS)).obj
+        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))) where
   equiv _ := AddEquiv.ulift
   naturality _ _ := rfl
 
@@ -102,17 +102,17 @@ isomorphism `𝐆_m ≅ ULift 𝐆_m` and the universe lift of `H¹` — carry t
 generators of `L` with coefficients in any universe to its class with coefficients at `u + 1`. -/
 theorem sheafHOneAddEquiv_symm_extPostcomp_generatorTorsorOn
     [HasExt.{w} (Sheaf S.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})] :
-    letI := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
+    letI := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
     letI := Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology S
     (Stacks.Sheaves.UniverseLift.sheafHOneAddEquiv.{u + 1, w, max (u + 1) v, u + 1, u, u + 1}
         S.smallEtaleTopology (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} S)).symm
-      ((SmallEtale.extPostcompIsoAddEquiv.{w}
+      ((AlgebraicGeometry.SmallEtale.extPostcompIsoAddEquiv.{w}
           (Stacks.Kummer.multiplicativeSheafUliftIso.{v, u} S) 1)
         (torsorIsoClassesEquivH1 _ (Quotient.mk _
           (generatorTorsorOn.{max (u + 1) v} L hL (multiplicativeUnitsEquiv.{v} S))))) =
       torsorIsoClassesEquivH1 _ (Quotient.mk _
         (generatorTorsorOn.{u + 1} L hL (multiplicativeUnitsEquiv.{u + 1} S))) := by
-  have := Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
+  have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
   let := Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology S
   rw [AddEquiv.symm_apply_eq]
   refine (sheafHMap_generatorTorsorOn.{w, max (u + 1) v, u, u + 1, u} L hL
@@ -125,13 +125,13 @@ theorem sheafHOneAddEquiv_symm_extPostcomp_generatorTorsorOn
 
 /-- The inclusion of the size-bounded small étale site is continuous. -/
 theorem isContinuous_toEtaleSite_comp_id :
-    (SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).IsContinuous (SmallEtale.topology B S hS)
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).IsContinuous (AlgebraicGeometry.SmallEtale.topology B S hS)
       S.smallEtaleTopology :=
   Functor.isContinuous_comp _ _ _ S.smallEtaleTopology _
 
 /-- The inclusion of the size-bounded small étale site is cocontinuous. -/
 theorem isCocontinuous_toEtaleSite_comp_id :
-    (SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).IsCocontinuous (SmallEtale.topology B S hS)
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).IsCocontinuous (AlgebraicGeometry.SmallEtale.topology B S hS)
       S.smallEtaleTopology :=
   isCocontinuous_comp _ _ _ S.smallEtaleTopology
 
@@ -142,45 +142,45 @@ Mathlib's small étale site to the class, on the size-bounded small étale ringe
 torsor of generators under its units. -/
 theorem h1MultiplicativeAddEquivOfContains_generatorTorsorOn :
     letI := Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology S
-    SmallEtale.h1MultiplicativeAddEquivOfContains B S hS
+    AlgebraicGeometry.SmallEtale.h1MultiplicativeAddEquivOfContains B S hS
         (torsorIsoClassesEquivH1 _ (Quotient.mk _
           (generatorTorsorOn.{u + 1} L hL (multiplicativeUnitsEquiv.{u + 1} S)))) =
-      SmallEtale.h1UnitsAddEquivOfScheme B S hS (torsorIsoClassesEquivH1 _ (Quotient.mk _
+      AlgebraicGeometry.SmallEtale.h1UnitsAddEquivOfScheme B S hS (torsorIsoClassesEquivH1 _ (Quotient.mk _
         (generatorTorsorOn.{0} L hL (smallEtaleUnitsEquiv S B hS)))) := by
   let := Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology S
   have : ∀ T : (S.Etale)ᵒᵖ, Limits.HasLimitsOfShape
-      (StructuredArrow T (SmallEtale.toEtaleSite B S hS).op) AddCommGrpCat.{u + 1} :=
+      (StructuredArrow T (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS).op) AddCommGrpCat.{u + 1} :=
     fun _ => Limits.hasLimitsOfShape_of_essentiallySmall.{u} _ _
-  have : HasSheafify (SmallEtale.topology B S hS) AddCommGrpCat.{u} :=
+  have : HasSheafify (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u} :=
     hasSheafifyEssentiallySmallSite.{u} _ _
-  have : HasSheafify (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1} :=
-    Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, u + 1} (SmallEtale.topology B S hS)
-  have : (SmallEtale.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, u + 1} (SmallEtale.topology B S hS)
-  have : IsGrothendieckAbelian.{u + 1} (Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :=
-    smallEtaleSheaf_isGrothendieckAbelian B ⟨S, hS⟩
-  have : HasExt.{u + 1} (Sheaf (SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :=
+  have : HasSheafify (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1} :=
+    Stacks.SheafOfModules.coefficientSheafification.{u + 1, u, u + 1} (AlgebraicGeometry.SmallEtale.topology B S hS)
+  have : (AlgebraicGeometry.SmallEtale.topology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, u + 1} (AlgebraicGeometry.SmallEtale.topology B S hS)
+  have : IsGrothendieckAbelian.{u + 1} (Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :=
+    AlgebraicGeometry.smallEtaleSheaf_isGrothendieckAbelian B ⟨S, hS⟩
+  have : HasExt.{u + 1} (Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) AddCommGrpCat.{u + 1}) :=
     IsGrothendieckAbelian.hasExt _
-  refine congrArg (SmallEtale.h1UnitsAddEquivOfScheme B S hS)
+  refine congrArg (AlgebraicGeometry.SmallEtale.h1UnitsAddEquivOfScheme B S hS)
     (?_ : (Stacks.Sheaves.UniverseLift.sheafHOneAddEquiv.{u + 1, u + 1, u + 1, u, u, u + 1}
-      (SmallEtale.topology B S hS)
-        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))).symm
-      ((SmallEtale.extPostcompIsoAddEquiv (SmallEtale.multiplicativeSheafRestrictionIso B S hS) 1)
-        (Stacks.Cohomology.DenseSubsite.hAddEquiv (SmallEtale.topology B S hS) S.smallEtaleTopology
-          (SmallEtale.toEtaleSite B S hS) (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} S) 1
+      (AlgebraicGeometry.SmallEtale.topology B S hS)
+        (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))).symm
+      ((AlgebraicGeometry.SmallEtale.extPostcompIsoAddEquiv (AlgebraicGeometry.SmallEtale.multiplicativeSheafRestrictionIso B S hS) 1)
+        (Stacks.Cohomology.DenseSubsite.hAddEquiv (AlgebraicGeometry.SmallEtale.topology B S hS) S.smallEtaleTopology
+          (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS) (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} S) 1
             (torsorIsoClassesEquivH1 _ (Quotient.mk _
               (generatorTorsorOn.{u + 1} L hL (multiplicativeUnitsEquiv.{u + 1} S)))))) = _)
   rw [AddEquiv.symm_apply_eq]
   have h1 := hAddEquiv_generatorTorsorOn.{u + 1, u + 1, u, u + 1, u, u + 1, u} L hL
-    (SmallEtale.topology B S hS) (SmallEtale.toEtaleSite B S hS)
+    (AlgebraicGeometry.SmallEtale.topology B S hS) (AlgebraicGeometry.SmallEtale.toEtaleSite B S hS)
     (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} S) (multiplicativeUnitsEquiv.{u + 1} S)
     (restrictedMultiplicativeUnitsEquiv S B hS) (fun _ _ => rfl)
   have h2 := sheafHMap_generatorTorsorOn.{u + 1, u + 1, u, u + 1, u} L hL
-    (SmallEtale.multiplicativeSheafRestrictionIso B S hS).hom
+    (AlgebraicGeometry.SmallEtale.multiplicativeSheafRestrictionIso B S hS).hom
     (restrictedMultiplicativeUnitsEquiv S B hS) (uliftSmallEtaleUnitsEquiv S B hS)
     (fun _ _ => rfl)
   have h3 := sheafHOneAddEquiv_generatorTorsorOn.{u + 1, u + 1, u + 1, 0, u, u + 1, u} L hL
-    (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))
+    (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))
     (smallEtaleUnitsEquiv S B hS) (uliftSmallEtaleUnitsEquiv S B hS) (fun _ _ => rfl)
   exact ((congrArg _ h1).trans h2).trans h3.symm
 
@@ -188,74 +188,74 @@ theorem h1MultiplicativeAddEquivOfContains_generatorTorsorOn :
 
 section SmallModel
 
-open RingedSite
+open _root_.Stacks.AlgebraicGeometry.RingedSite
 
 /-- The associated module `L^a` on the size-bounded small étale ringed site, restricted to a
 small model. -/
 abbrev smallModelModule :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-        (smallEtaleRingedSite B S hS)).O) :=
-  (denseRestrictModules (smallTopology (smallEtaleRingedSite B S hS)) (smallEtaleRingedSite B S hS)
-    (smallFunctor (smallEtaleRingedSite B S hS))).obj ((SmallEtale.associatedModule B S hS).obj L)
+        (AlgebraicGeometry.smallEtaleRingedSite B S hS)).O) :=
+  (denseRestrictModules (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS)) (AlgebraicGeometry.smallEtaleRingedSite B S hS)
+    (smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS))).obj ((AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj L)
 
 /-- The section of `L^a` attached to a section of the pullback of `L`. -/
-def smallModelSection (U : SmallModel.{u} (smallEtaleRingedSite B S hS).C)
+def smallModelSection (U : SmallModel.{u} (AlgebraicGeometry.smallEtaleRingedSite B S hS).C)
     (x : Γ((Scheme.Modules.pullback ((Scheme.Etale.forget S).obj
-      ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj
+      ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj
         U)).hom).obj L, ⊤)) :
     (smallModelModule B hS L).val.obj (op U) :=
   haveI : L.IsQuasicoherent := Stacks.Picard.isQuasicoherent_of_isInvertible L hL
-  (SmallEtale.associatedModuleIsoSectionsSheaf B S hS L).inv.val.app
-    (op ((smallFunctor (smallEtaleRingedSite B S hS)).obj U)) x
+  (AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheaf B S hS L).inv.val.app
+    (op ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS)).obj U)) x
 
 /-- `smallModelSection` commutes with restriction along a morphism of the small model. -/
-theorem smallModelSection_restrict {U V : SmallModel.{u} (smallEtaleRingedSite B S hS).C}
+theorem smallModelSection_restrict {U V : SmallModel.{u} (AlgebraicGeometry.smallEtaleRingedSite B S hS).C}
     (f : V ⟶ U) (x : Γ((Scheme.Modules.pullback ((Scheme.Etale.forget S).obj
-      ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj
+      ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj
         U)).hom).obj L, ⊤)) :
     (smallModelModule B hS L).val.map f.op (smallModelSection B hS L hL U x) =
-      smallModelSection B hS L hL V (pullbackSectionsMap L ((Scheme.Etale.forget S).map
-        ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙
+      smallModelSection B hS L hL V (AlgebraicGeometry.pullbackSectionsMap L ((Scheme.Etale.forget S).map
+        ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
           𝟭 S.Etale).map f)) x) := by
   have : L.IsQuasicoherent := Stacks.Picard.isQuasicoherent_of_isInvertible L hL
   exact (PresheafOfModules.naturality_apply
-    (SmallEtale.associatedModuleIsoSectionsSheaf B S hS L).inv.val
-    ((smallFunctor (smallEtaleRingedSite B S hS)).map f).op x).symm
+    (AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheaf B S hS L).inv.val
+    ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS)).map f).op x).symm
 
 /-- `smallModelSection` commutes with multiplication by a function. -/
-theorem smallModelSection_smul (U : SmallModel.{u} (smallEtaleRingedSite B S hS).C)
+theorem smallModelSection_smul (U : SmallModel.{u} (AlgebraicGeometry.smallEtaleRingedSite B S hS).C)
     (r : (Stacks.SheafOfModules.Tensor.ringSheaf
       (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-        (smallEtaleRingedSite B S hS)).O).obj.obj (op U))
+        (AlgebraicGeometry.smallEtaleRingedSite B S hS)).O).obj.obj (op U))
     (x : Γ((Scheme.Modules.pullback ((Scheme.Etale.forget S).obj
-      ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj
+      ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj
         U)).hom).obj L, ⊤)) :
     r • smallModelSection B hS L hL U x =
       smallModelSection B hS L hL U ((show Γ(((Scheme.Etale.forget S).obj
-        ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙
+        ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
           𝟭 S.Etale).obj U)).left, ⊤) from r) • x) := by
   have : L.IsQuasicoherent := Stacks.Picard.isQuasicoherent_of_isInvertible L hL
-  exact ((((SmallEtale.associatedModuleIsoSectionsSheaf B S hS L).inv.val.app
-    (op ((smallFunctor (smallEtaleRingedSite B S hS)).obj U))).hom.map_smul r x)).symm
+  exact ((((AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheaf B S hS L).inv.val.app
+    (op ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS)).obj U))).hom.map_smul r x)).symm
 
 /-- `smallModelSection` is bijective. -/
-theorem smallModelSection_bijective (U : SmallModel.{u} (smallEtaleRingedSite B S hS).C) :
+theorem smallModelSection_bijective (U : SmallModel.{u} (AlgebraicGeometry.smallEtaleRingedSite B S hS).C) :
     Function.Bijective (smallModelSection B hS L hL U) := by
   have : L.IsQuasicoherent := Stacks.Picard.isQuasicoherent_of_isInvertible L hL
   exact ConcreteCategory.bijective_of_isIso
     ((_root_.SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _
-      (op ((smallFunctor (smallEtaleRingedSite B S hS)).obj U))).mapIso
-        (SmallEtale.associatedModuleIsoSectionsSheaf B S hS L)).inv
+      (op ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS)).obj U))).mapIso
+        (AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheaf B S hS L)).inv
 
 /-- The units of the small model of the size-bounded small étale ringed site are the invertible
 global functions. -/
 def smallModelUnitsEquiv :
-    GlobalUnitsEquiv (smallTopology (smallEtaleRingedSite B S hS))
-      (smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
-      (((smallFunctor (smallEtaleRingedSite B S hS)).sheafPushforwardContinuous AddCommGrpCat.{u}
-        (smallTopology (smallEtaleRingedSite B S hS)) (smallEtaleRingedSite B S hS).J).obj
-          (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))) where
+    GlobalUnitsEquiv (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS))
+      (smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale)
+      (((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS)).sheafPushforwardContinuous AddCommGrpCat.{u}
+        (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS)) (AlgebraicGeometry.smallEtaleRingedSite B S hS).J).obj
+          (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))) where
   equiv _ := AddEquiv.refl _
   naturality _ _ := rfl
 
@@ -264,48 +264,48 @@ include hL in
 theorem isInvertible_smallModelModule :
     Stacks.SheafOfModules.IsInvertible
       (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-        (smallEtaleRingedSite B S hS)).O.obj
+        (AlgebraicGeometry.smallEtaleRingedSite B S hS)).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-          (smallEtaleRingedSite B S hS)).O).property
+          (AlgebraicGeometry.smallEtaleRingedSite B S hS)).O).property
       (smallModelModule B hS L) :=
   isInvertible_denseRestrictModules_obj _ _ _ _
-    (SmallEtale.isInvertible_ringSheaf_associatedModule B S hS L hL)
+    (AlgebraicGeometry.SmallEtale.isInvertible_ringSheaf_associatedModule B S hS L hL)
 
 /-- The generator torsor of Tag 040E for the restriction of `L^a` to the small model. -/
 abbrev smallModelGeneratorTorsor :=
   Stacks.Cohomology.Torsors.Generators.generatorTorsor
-    (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (smallEtaleRingedSite B S hS))
-    (isLocallyRinged_denseRestrict _ _ _ (smallEtaleRingedSite_isLocallyRinged B S hS))
+    (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (AlgebraicGeometry.smallEtaleRingedSite B S hS))
+    (isLocallyRinged_denseRestrict _ _ _ (AlgebraicGeometry.smallEtaleRingedSite_isLocallyRinged B S hS))
     (smallModelModule B hS L) (isInvertible_smallModelModule B hS L hL)
 
 /-- The inclusion of the small model into Mathlib's small étale site is continuous. -/
 theorem isContinuous_smallModel :
-    (smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙
+    (smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
       𝟭 S.Etale).IsContinuous
-      (smallTopology (smallEtaleRingedSite B S hS)) S.smallEtaleTopology :=
-  Functor.isContinuous_comp _ _ _ (SmallEtale.topology B S hS) _
+      (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS)) S.smallEtaleTopology :=
+  Functor.isContinuous_comp _ _ _ (AlgebraicGeometry.SmallEtale.topology B S hS) _
 
 /-- The inclusion of the small model into Mathlib's small étale site is cocontinuous. -/
 theorem isCocontinuous_smallModel :
-    (smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙
+    (smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
       𝟭 S.Etale).IsCocontinuous
-      (smallTopology (smallEtaleRingedSite B S hS)) S.smallEtaleTopology :=
-  isCocontinuous_comp _ _ _ (SmallEtale.topology B S hS)
+      (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS)) S.smallEtaleTopology :=
+  isCocontinuous_comp _ _ _ (AlgebraicGeometry.SmallEtale.topology B S hS)
 
 attribute [local instance] isContinuous_smallModel isCocontinuous_smallModel
 
 /-- A universal generator of the pullback of `L` gives a local generator of `L^a` on the small
 model. -/
-def smallModelGenerator (U : SmallModel.{u} (smallEtaleRingedSite B S hS).C)
-    (x : (generatorPresheaf L).obj (op ((smallFunctor (smallEtaleRingedSite B S hS) ⋙
-      SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj U))) :
+def smallModelGenerator (U : SmallModel.{u} (AlgebraicGeometry.smallEtaleRingedSite B S hS).C)
+    (x : (generatorPresheaf L).obj (op ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙
+      AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj U))) :
     Stacks.Cohomology.Torsors.Generators.GeneratorSections
-      (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (smallEtaleRingedSite B S hS))
+      (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (AlgebraicGeometry.smallEtaleRingedSite B S hS))
       (smallModelModule B hS L) U := by
   refine ⟨smallModelSection B hS L hL U (sec L x), fun V f => ?_⟩
   have h := (smallModelSection_bijective B hS L hL V).comp (x.property ((Scheme.Etale.forget S).map
-    ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙
+    ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
       𝟭 S.Etale).map f)))
   refine (congrArg Function.Bijective (funext fun r => ?_)).mp h
   change smallModelSection B hS L hL V _ =
@@ -316,11 +316,11 @@ def smallModelGenerator (U : SmallModel.{u} (smallEtaleRingedSite B S hS).C)
 
 /-- The section underlying `smallModelGenerator` commutes with restriction along a morphism of the
 small model. -/
-theorem smallModelGenerator_restrict {U V : SmallModel.{u} (smallEtaleRingedSite B S hS).C}
-    (f : V ⟶ U) (x : (generatorPresheaf L).obj (op ((smallFunctor (smallEtaleRingedSite B S hS) ⋙
-      SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj U))) :
+theorem smallModelGenerator_restrict {U V : SmallModel.{u} (AlgebraicGeometry.smallEtaleRingedSite B S hS).C}
+    (f : V ⟶ U) (x : (generatorPresheaf L).obj (op ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙
+      AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙ 𝟭 S.Etale).obj U))) :
     (smallModelGenerator B hS L hL V ((generatorPresheaf L).map
-      ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙
+      ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
         𝟭 S.Etale).map f).op x)).val =
       (smallModelModule B hS L).val.map f.op (smallModelGenerator B hS L hL U x).val :=
   (smallModelSection_restrict B hS L hL f (sec L x)).symm
@@ -340,7 +340,7 @@ def smallModelTorsorHom :
         change (((smallModelGeneratorTorsor B hS L hL).sectionsEquiv V)
             (((smallModelGeneratorTorsor B hS L hL).sectionsEquiv V).symm
               (smallModelGenerator B hS L hL V.unop ((generatorPresheaf L).map
-                ((smallFunctor (smallEtaleRingedSite B S hS) ⋙ SmallEtale.toEtaleSite B S hS ⋙
+                ((smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS) ⋙ AlgebraicGeometry.SmallEtale.toEtaleSite B S hS ⋙
                   𝟭 S.Etale).map f.unop).op x.down)))).val =
           (((smallModelGeneratorTorsor B hS L hL).sectionsEquiv V)
             ((smallModelGeneratorTorsor B hS L hL).torsor.val.presheaf.map f
@@ -349,25 +349,25 @@ def smallModelTorsorHom :
         rw [Equiv.apply_symm_apply, smallModelGenerator_restrict]
         exact (congrArg (fun z : Stacks.Cohomology.Torsors.Generators.GeneratorSections
             (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-              (smallEtaleRingedSite B S hS))
+              (AlgebraicGeometry.smallEtaleRingedSite B S hS))
             (smallModelModule B hS L) U.unop => (smallModelModule B hS L).val.restrictₛₗ f z.val)
           (Equiv.apply_symm_apply ((smallModelGeneratorTorsor B hS L hL).sectionsEquiv U)
             (smallModelGenerator B hS L hL U.unop x.down))).symm.trans
           ((smallModelGeneratorTorsor B hS L hL).sectionsEquiv_restrict f _).symm }
   map_act U g x := by
     let a : ((Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-      (smallEtaleRingedSite B S hS)).O.obj.obj U)ˣ := Additive.toMul (Multiplicative.toAdd g)
+      (AlgebraicGeometry.smallEtaleRingedSite B S hS)).O.obj.obj U)ˣ := Additive.toMul (Multiplicative.toAdd g)
     apply ((smallModelGeneratorTorsor B hS L hL).sectionsEquiv U).injective
     apply Subtype.ext
     refine (congrArg Subtype.val (Equiv.apply_symm_apply _ _)).trans ?_
     refine Eq.trans ?_ ((smallModelGeneratorTorsor B hS L hL).sectionsEquiv_smul U a _).symm
     refine (smallModelSection_smul B hS L hL U.unop a.val _).symm.trans ?_
     exact congrArg (fun z : Stacks.Cohomology.Torsors.Generators.GeneratorSections
-        (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (smallEtaleRingedSite B S hS))
+        (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (AlgebraicGeometry.smallEtaleRingedSite B S hS))
         (smallModelModule B hS L) U.unop =>
           @SMul.smul ((Stacks.SheafOfModules.Tensor.ringSheaf
             (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-              (smallEtaleRingedSite B S hS)).O).obj.obj (op U.unop)) _ _ a.val z.val)
+              (AlgebraicGeometry.smallEtaleRingedSite B S hS)).O).obj.obj (op U.unop)) _ _ a.val z.val)
       (Equiv.apply_symm_apply ((smallModelGeneratorTorsor B hS L hL).sectionsEquiv U)
         (smallModelGenerator B hS L hL U.unop x.down)).symm
 
@@ -383,55 +383,55 @@ theorem torsorClass_smallModel :
 /-- **The identification `H¹(S_étale, 𝒪^*) = Pic(S)` on the size-bounded small étale site
 sends the class of the torsor of local generators of `L` to the class of `L`.** -/
 theorem h1UnitsAddEquivOfScheme_generatorTorsorOn :
-    SmallEtale.h1UnitsAddEquivOfScheme B S hS (torsorIsoClassesEquivH1 _ (Quotient.mk _
+    AlgebraicGeometry.SmallEtale.h1UnitsAddEquivOfScheme B S hS (torsorIsoClassesEquivH1 _ (Quotient.mk _
         (generatorTorsorOn.{0} L hL (smallEtaleUnitsEquiv S B hS)))) =
       Stacks.SheafOfModules.picardClass S.presheaf
         (Stacks.RingedSpace.structureIsSheaf S.toRingedSpace) L hL := by
-  simp only [SmallEtale.h1UnitsAddEquivOfScheme, AddEquiv.trans_apply,
+  simp only [AlgebraicGeometry.SmallEtale.h1UnitsAddEquivOfScheme, AddEquiv.trans_apply,
     Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroupSkeleton,
     Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroupOfEssentiallySmall]
-  have := isEquivalence_sheafPushforward_smallFunctor (smallEtaleRingedSite B S hS)
-  have := smallEtaleRingedSite_essentiallySmall B S hS
-  have : HasExt.{u + 1} (Sheaf (smallTopology (smallEtaleRingedSite B S hS)) AddCommGrpCat.{u}) :=
+  have := isEquivalence_sheafPushforward_smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS)
+  have := AlgebraicGeometry.smallEtaleRingedSite_essentiallySmall B S hS
+  have : HasExt.{u + 1} (Sheaf (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS)) AddCommGrpCat.{u}) :=
     HasExt.standard _
   have : HasExt.{u + 1} (Sheaf (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite
-      (smallEtaleRingedSite B S hS)).J AddCommGrpCat.{u}) := HasExt.standard _
-  have hLa := SmallEtale.isInvertible_ringSheaf_associatedModule B S hS L hL
-  let := Stacks.Cohomology.Torsors.Generators.picardGroupAddCommGroup (smallEtaleRingedSite B S hS)
-  have s5 : (SmallEtale.picardGroupAssociatedModuleAddEquiv B S hS).symm
-      (Stacks.SheafOfModules.picardClass (smallEtaleRingedSite B S hS).O.obj
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property
-        ((SmallEtale.associatedModule B S hS).obj L) hLa) =
+      (AlgebraicGeometry.smallEtaleRingedSite B S hS)).J AddCommGrpCat.{u}) := HasExt.standard _
+  have hLa := AlgebraicGeometry.SmallEtale.isInvertible_ringSheaf_associatedModule B S hS L hL
+  let := Stacks.Cohomology.Torsors.Generators.picardGroupAddCommGroup (AlgebraicGeometry.smallEtaleRingedSite B S hS)
+  have s5 : (AlgebraicGeometry.SmallEtale.picardGroupAssociatedModuleAddEquiv B S hS).symm
+      (Stacks.SheafOfModules.picardClass (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property
+        ((AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj L) hLa) =
       Stacks.SheafOfModules.picardClass S.presheaf
         (Stacks.RingedSpace.structureIsSheaf S.toRingedSpace) L hL :=
     (AddEquiv.symm_apply_eq _).2
-      (SmallEtale.picardGroupAssociatedModuleEquiv_picardClass B S hS L hL).symm
-  have s4 : (Stacks.SheafOfModules.picardGroupShrinkAddEquiv (smallEtaleRingedSite B S hS).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property).symm
-      (Stacks.SheafOfModules.Picard.classOf _ _ ((SmallEtale.associatedModule B S hS).obj L) hLa) =
-      Stacks.SheafOfModules.picardClass (smallEtaleRingedSite B S hS).O.obj
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property
-        ((SmallEtale.associatedModule B S hS).obj L) hLa :=
+      (AlgebraicGeometry.SmallEtale.picardGroupAssociatedModuleEquiv_picardClass B S hS L hL).symm
+  have s4 : (Stacks.SheafOfModules.picardGroupShrinkAddEquiv (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property).symm
+      (Stacks.SheafOfModules.Picard.classOf _ _ ((AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj L) hLa) =
+      Stacks.SheafOfModules.picardClass (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property
+        ((AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj L) hLa :=
     (AddEquiv.symm_apply_eq _).2
       (Stacks.SheafOfModules.picardGroupShrinkAddEquiv_picardClass _ _ _ _).symm
-  have s3 : (picardGroupDenseRestrictAddEquiv (smallTopology (smallEtaleRingedSite B S hS))
-      (smallEtaleRingedSite B S hS) (smallFunctor (smallEtaleRingedSite B S hS))).symm
+  have s3 : (picardGroupDenseRestrictAddEquiv (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS))
+      (AlgebraicGeometry.smallEtaleRingedSite B S hS) (smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS))).symm
       (Stacks.SheafOfModules.Picard.classOf _ _ (smallModelModule B hS L)
         (isInvertible_smallModelModule B hS L hL)) =
-      Stacks.SheafOfModules.Picard.classOf (smallEtaleRingedSite B S hS).O.obj
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O).property
-        ((SmallEtale.associatedModule B S hS).obj L) hLa :=
+      Stacks.SheafOfModules.Picard.classOf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O.obj
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS).O).property
+        ((AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj L) hLa :=
     (AddEquiv.symm_apply_eq _).2 (picardGroupDenseRestrictAddEquiv_classOf _ _ _ _ _).symm
   have s1 := hAddEquiv_generatorTorsorOn.{u + 1, 0, u, u + 1, u, u, u} L hL
-    (smallTopology (smallEtaleRingedSite B S hS)) (smallFunctor (smallEtaleRingedSite B S hS))
-    (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (smallEtaleRingedSite B S hS))
+    (smallTopology (AlgebraicGeometry.smallEtaleRingedSite B S hS)) (smallFunctor (AlgebraicGeometry.smallEtaleRingedSite B S hS))
+    (Stacks.Cohomology.Torsors.Generators.unitsAddSheaf (AlgebraicGeometry.smallEtaleRingedSite B S hS))
     (smallEtaleUnitsEquiv S B hS) (smallModelUnitsEquiv B hS) (fun _ _ => rfl)
   rw [torsorClass_smallModel] at s1
   have s2 := Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroup_symm_classOf
-    (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (smallEtaleRingedSite B S hS))
-    (isLocallyRinged_denseRestrict _ _ _ (smallEtaleRingedSite_isLocallyRinged B S hS))
+    (Stacks.Cohomology.Torsors.Generators.smallModelRingedSite (AlgebraicGeometry.smallEtaleRingedSite B S hS))
+    (isLocallyRinged_denseRestrict _ _ _ (AlgebraicGeometry.smallEtaleRingedSite_isLocallyRinged B S hS))
     (smallModelModule B hS L) (isInvertible_smallModelModule B hS L hL)
-  refine (congrArg (SmallEtale.picardGroupAssociatedModuleAddEquiv B S hS).symm ?_).trans s5
+  refine (congrArg (AlgebraicGeometry.SmallEtale.picardGroupAssociatedModuleAddEquiv B S hS).symm ?_).trans s5
   refine (congrArg (Stacks.SheafOfModules.picardGroupShrinkAddEquiv _ _).symm ?_).trans s4
   refine (congrArg (picardGroupDenseRestrictAddEquiv _ _ _).symm ?_).trans s3
   refine (congrArg (Stacks.Cohomology.Torsors.Generators.h1UnitsAddEquivPicardGroup _ _)
@@ -454,11 +454,11 @@ theorem etaleH1MultiplicativeAddEquivPicard_generatorTorsorOn
           (generatorTorsorOn.{max (u + 1) v} L hL (multiplicativeUnitsEquiv.{v} S)))) =
       Stacks.SheafOfModules.picardClass S.presheaf
         (Stacks.RingedSpace.structureIsSheaf S.toRingedSpace) L hL := by
-  have hS : (BigEtaleSite.ofSet {S}).Contains S := BigEtaleSite.contains_ofSet _ (by simp)
-  exact ((congrArg (SmallEtale.h1MultiplicativeAddEquivOfContains (BigEtaleSite.ofSet {S}) S hS)
+  have hS : (AlgebraicGeometry.BigEtaleSite.ofSet {S}).Contains S := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
+  exact ((congrArg (AlgebraicGeometry.SmallEtale.h1MultiplicativeAddEquivOfContains (AlgebraicGeometry.BigEtaleSite.ofSet {S}) S hS)
     (sheafHOneAddEquiv_symm_extPostcomp_generatorTorsorOn.{w, v, u} L hL)).trans
-    (h1MultiplicativeAddEquivOfContains_generatorTorsorOn (BigEtaleSite.ofSet {S}) hS L hL)).trans
-    (h1UnitsAddEquivOfScheme_generatorTorsorOn (BigEtaleSite.ofSet {S}) hS L hL)
+    (h1MultiplicativeAddEquivOfContains_generatorTorsorOn (AlgebraicGeometry.BigEtaleSite.ofSet {S}) hS L hL)).trans
+    (h1UnitsAddEquivOfScheme_generatorTorsorOn (AlgebraicGeometry.BigEtaleSite.ofSet {S}) hS L hL)
 
 /-- A local generator is determined by its section. -/
 theorem sec_injective {U : S.Etale} : Function.Injective (sec L (U := U)) :=
@@ -477,13 +477,13 @@ morphism over `Y`, read in the sections of the pullback `π^*L`. -/
 def baseChangeSectionsMap {A : Over X} {T : Over Y} (p : (Over.map π).obj A ⟶ T)
     (s : Γ((Scheme.Modules.pullback T.hom).obj L, ⊤)) :
     Γ((Scheme.Modules.pullback A.hom).obj ((Scheme.Modules.pullback π).obj L), ⊤) :=
-  (Stacks.Sites.baseChangeSectionsIso L (Over.mk π) A).hom (pullbackSectionsMap L p s)
+  (Stacks.Sites.baseChangeSectionsIso L (Over.mk π) A).hom (AlgebraicGeometry.pullbackSectionsMap L p s)
 
 /-- `baseChangeSectionsMap` along `p` of the pullback of `s` along `q` is
 `baseChangeSectionsMap` of `s` along the composite `p ≫ q`. -/
 theorem baseChangeSectionsMap_comp {A : Over X} {T T' : Over Y} (p : (Over.map π).obj A ⟶ T)
     (q : T ⟶ T') (s : Γ((Scheme.Modules.pullback T'.hom).obj L, ⊤)) :
-    baseChangeSectionsMap π L p (pullbackSectionsMap L q s) =
+    baseChangeSectionsMap π L p (AlgebraicGeometry.pullbackSectionsMap L q s) =
       baseChangeSectionsMap π L (p ≫ q) s := by
   rw [baseChangeSectionsMap, baseChangeSectionsMap, pullbackSectionsMap_comp_apply]
 
@@ -491,12 +491,12 @@ theorem baseChangeSectionsMap_comp {A : Over X} {T T' : Over Y} (p : (Over.map �
 `baseChangeSectionsMap` of `s` along the composite `(Over.map π).map g ≫ p`. -/
 theorem pullbackSectionsMap_baseChangeSectionsMap {A B : Over X} {T : Over Y} (g : B ⟶ A)
     (p : (Over.map π).obj A ⟶ T) (s : Γ((Scheme.Modules.pullback T.hom).obj L, ⊤)) :
-    pullbackSectionsMap ((Scheme.Modules.pullback π).obj L) g (baseChangeSectionsMap π L p s) =
+    AlgebraicGeometry.pullbackSectionsMap ((Scheme.Modules.pullback π).obj L) g (baseChangeSectionsMap π L p s) =
       baseChangeSectionsMap π L ((Over.map π).map g ≫ p) s := by
-  refine (congrArg (fun φ => φ (pullbackSectionsMap L p s))
+  refine (congrArg (fun φ => φ (AlgebraicGeometry.pullbackSectionsMap L p s))
     (Stacks.Sites.pullbackSectionsMap_baseChange L (Over.mk π) g)).symm.trans ?_
   change (Stacks.Sites.baseChangeSectionsIso L (Over.mk π) B).hom
-    (pullbackSectionsMap L ((Over.map π).map g) (pullbackSectionsMap L p s)) = _
+    (AlgebraicGeometry.pullbackSectionsMap L ((Over.map π).map g) (AlgebraicGeometry.pullbackSectionsMap L p s)) = _
   rw [← pullbackSectionsMap_comp_apply]
   rfl
 
@@ -504,7 +504,7 @@ theorem pullbackSectionsMap_baseChangeSectionsMap {A B : Over X} {T : Over Y} (g
 theorem baseChangeSectionsMap_smul {A : Over X} {T : Over Y} (p : (Over.map π).obj A ⟶ T)
     (r : Γ(A.left, ⊤)) (s : Γ((Scheme.Modules.pullback T.hom).obj L, ⊤)) :
     r • baseChangeSectionsMap π L p s =
-      (Stacks.Sites.baseChangeSectionsIso L (Over.mk π) A).hom (r • pullbackSectionsMap L p s) :=
+      (Stacks.Sites.baseChangeSectionsIso L (Over.mk π) A).hom (r • AlgebraicGeometry.pullbackSectionsMap L p s) :=
   (Scheme.Modules.Hom.app_smul _ r _).symm
 
 /-- The base change isomorphism of sections is bijective. -/
@@ -578,7 +578,7 @@ theorem generatorPullback_unitSmul (U : Y.Etale) (a : (Γ(U.left, ⊤))ˣ)
         (Units.map (pullback.fst U.hom π).appTop.hom.toMonoidHom a) (generatorPullback π L U s))
   rw [sec_generatorPullback, sec_unitSmul]
   exact (congrArg (Stacks.Sites.baseChangeSectionsIso L (Over.mk π) _).hom
-    (pullbackSectionsMap_smul L (baseChangeProjection π U) (a : Γ(U.left, ⊤)) (sec L s))).trans
+    (AlgebraicGeometry.pullbackSectionsMap_smul L (baseChangeProjection π U) (a : Γ(U.left, ⊤)) (sec L s))).trans
     (baseChangeSectionsMap_smul π L (baseChangeProjection π U) _ (sec L s)).symm
 
 /-- Restriction in `liftedGeneratorPresheaf` is restriction in `generatorPresheaf`, read through

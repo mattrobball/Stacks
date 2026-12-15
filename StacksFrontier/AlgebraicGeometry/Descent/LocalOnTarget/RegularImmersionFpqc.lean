@@ -111,10 +111,11 @@ an isomorphism is flat, so it is a case of flat base change.
 * [Stacks Project, Lemma 15.8.10 (Tag 068N)](https://stacks.math.columbia.edu/tag/068N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MorphismProperty Opposite TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismProperty Opposite _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
 
@@ -176,7 +177,7 @@ theorem kerGeneratedBy_of_isLocallySpannedBy
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     {Z X : Scheme.{u}} (j : Z ⟶ X) [QuasiCompact j] [IsAffine X]
-    (h : (RingHom.ker (j.appTop).hom).IsLocallySpannedBy Seq) :
+    (h : (Ideal.IsLocallySpannedBy (I := (RingHom.ker (j.appTop).hom)) Seq)) :
     KerGeneratedBy Seq j := by
   have htop : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
   intro x hx
@@ -210,7 +211,7 @@ theorem isLocallySpannedBy_of_kerGeneratedBy
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     {Z X : Scheme.{u}} (j : Z ⟶ X) [QuasiCompact j] [IsAffine X]
     (h : KerGeneratedBy Seq j) :
-    (RingHom.ker (j.appTop).hom).IsLocallySpannedBy Seq := by
+    (Ideal.IsLocallySpannedBy (I := (RingHom.ker (j.appTop).hom)) Seq) := by
   have htop : IsAffineOpen (⊤ : X.Opens) := isAffineOpen_top X
   intro p hp
   obtain ⟨y, hy⟩ := exists_primeIdealOf_eq_of_isAffineOpen htop p
@@ -259,7 +260,7 @@ theorem kerGeneratedBy_iff_isLocallySpannedBy
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     {Z X : Scheme.{u}} (j : Z ⟶ X) [QuasiCompact j] [IsAffine X] :
-    KerGeneratedBy Seq j ↔ (RingHom.ker (j.appTop).hom).IsLocallySpannedBy Seq :=
+    KerGeneratedBy Seq j ↔ (Ideal.IsLocallySpannedBy (I := (RingHom.ker (j.appTop).hom)) Seq) :=
   ⟨isLocallySpannedBy_of_kerGeneratedBy hSeq j, kerGeneratedBy_of_isLocallySpannedBy hSeq j⟩
 
 /-! ### Descent of the affine-open condition along a faithfully flat covering -/
@@ -277,7 +278,7 @@ theorem kerGeneratedBy_of_faithfullyFlat_cover
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
     {Z X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (j : Z ⟶ X) (g : Y ⟶ X)
     [IsClosedImmersion j] [Flat g] [Surjective g]
     (h : KerGeneratedBy Seq (pullback.snd j g)) : KerGeneratedBy Seq j := by
@@ -578,7 +579,7 @@ theorem immersionProperty_inf_quasiCompact_of_pullbackSnd_of_isAffine
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
     (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
       (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
@@ -626,7 +627,7 @@ theorem immersionProperty_inf_quasiCompact_of_pullbackFst
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
     (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
       (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
@@ -666,7 +667,7 @@ theorem immersionProperty_inf_quasiCompact_descendsAlong
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
     (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
       (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
@@ -694,7 +695,7 @@ theorem isLocalAtTarget_immersionProperty_inf_quasiCompact_fpqc
     (hSeq : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.Flat →
       ∀ {r : ℕ} (f : Fin r → A), Seq f → Seq fun i => φ (f i))
     (hdesc : ∀ {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B), φ.FaithfullyFlat →
-      ∀ I : Ideal A, (I.map φ).IsLocallySpannedBy Seq → I.IsLocallySpannedBy Seq)
+      ∀ I : Ideal A, (Ideal.IsLocallySpannedBy (I := (I.map φ)) Seq) → (Ideal.IsLocallySpannedBy (I := I) Seq))
     (hPred : ∀ {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
       (jV : Z ⟶ V.toScheme) [IsClosedImmersion jV], jV ≫ V.ι = i →
         (Pred i ↔ KerGeneratedBy Seq jV))
@@ -775,3 +776,4 @@ theorem isLocalAtTarget_quasiRegularImmersion_inf_quasiCompact_fpqc :
 end AlgebraicGeometry
 
 end
+end Stacks

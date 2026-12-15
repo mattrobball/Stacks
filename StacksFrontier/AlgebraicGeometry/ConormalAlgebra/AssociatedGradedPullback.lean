@@ -187,7 +187,7 @@ def grPullbackMap (n : ℕ) (V : X.affineOpens) :
 /-- `Stacks.Conormal.grPullbackMap` is the pullback section of `Stacks.Conormal.grSection`. -/
 theorem grPullbackMap_apply (n : ℕ) (V : X.affineOpens) (a : ↥(I.ideal V ^ n)) :
     grPullbackMap I g n V a =
-      Scheme.Modules.pullbackSection g (grPiece I n) V.val (g ⁻¹ᵁ V.val) le_rfl
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (grPiece I n) V.val (g ⁻¹ᵁ V.val) le_rfl
         (grSection I n V a) := rfl
 
 /-- On a chart with affine preimage on which the functions surject with kernel `ℐ(V)`, pulling
@@ -226,7 +226,7 @@ theorem grPullbackMap_naturality (n : ℕ) (V W : X.affineOpens) (h : W.val ≤ 
         (grPullbackMap I g n V a) =
       grPullbackMap I g n W b :=
   (pullbackSection_restrict g (grPiece I n) h hZ (grSection I n V a)).trans
-    (congrArg (Scheme.Modules.pullbackSection g (grPiece I n) W.val (g ⁻¹ᵁ W.val) le_rfl)
+    (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection g (grPiece I n) W.val (g ⁻¹ᵁ W.val) le_rfl)
       (grSection_restrict I n V W h a b hb))
 
 /-- The local description is linear over the map on functions. -/
@@ -235,7 +235,7 @@ theorem grPullbackMap_smul (n : ℕ) (V : X.affineOpens) (r : Γ(X, V.val))
     grPullbackMap I g n V (r • a) =
       (show Z.ringCatSheaf.obj.obj (op (g ⁻¹ᵁ V.val)) from (g.app V.val).hom r) •
         grPullbackMap I g n V a :=
-  (congrArg (Scheme.Modules.pullbackSection g (grPiece I n) V.val (g ⁻¹ᵁ V.val) le_rfl)
+  (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection g (grPiece I n) V.val (g ⁻¹ᵁ V.val) le_rfl)
       (grSection_smul I n V r a)).trans
     (pullbackSection_smul g (grPiece I n) V.val r (grSection I n V a))
 
@@ -248,7 +248,7 @@ theorem grPullbackMap_mul (n m : ℕ) (V : X.affineOpens) (a : ↥(I.ideal V ^ n
       ((gradedPullback g (grGradedAlgebra I)).mul (n : ℤ) (m : ℤ)).app
           (op (g ⁻¹ᵁ V.val)) (grPullbackMap I g n V a) (grPullbackMap I g m V b) :=
   (congrArg
-      (Scheme.Modules.pullbackSection g ((grGradedAlgebra I).piece ((n : ℤ) + (m : ℤ)))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection g ((grGradedAlgebra I).piece ((n : ℤ) + (m : ℤ)))
         V.val (g ⁻¹ᵁ V.val) le_rfl)
       (grSection_mul I n m V a b c hc)).trans
     (gradedPullback_mul_pullbackSection g (grGradedAlgebra I) (n : ℤ) (m : ℤ) V.val
@@ -259,7 +259,7 @@ theorem grPullbackMap_one (V : X.affineOpens) (a : ↥(I.ideal V ^ 0))
     (ha : (a : Γ(X, V.val)) = 1) :
     grPullbackMap I g 0 V a =
       (gradedPullback g (grGradedAlgebra I)).one.eval (op (g ⁻¹ᵁ V.val)) :=
-  (congrArg (Scheme.Modules.pullbackSection g ((grGradedAlgebra I).piece (0 : ℤ)) V.val
+  (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection g ((grGradedAlgebra I).piece (0 : ℤ)) V.val
         (g ⁻¹ᵁ V.val) le_rfl)
       (grSection_one I V a ha)).trans
     (gradedPullback_one_eval g (grGradedAlgebra I) V.val).symm

@@ -107,20 +107,20 @@ canonical degree-zero restriction map of [Stacks, Tag 01M4]. -/
 theorem standardOpenEquivTwist_map_homOfLE
     (hf : f ∈ 𝒜 k) (hk : 0 < k) (hg : g ∈ 𝒜 l) (hl : 0 < l)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f) (d : ℤ)
-    (x : (twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hg hl
-        (((twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom x) =
-      (ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (twistGrading (S := A) 𝒜 d) f g
+    (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hg hl
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom x) =
+      (ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) f g
           ⟨k, hk, hf⟩ ⟨l, hl, hg⟩ hfg).degreeZeroMap
-        (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk x) := by
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk x) := by
   obtain ⟨a, rfl⟩ :=
-    (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk).symm.surjective x
-  have key : ((twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom
-        ((associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hf hk).symm a) =
-      (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 d) hg hl).symm
-        ((ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (twistGrading (S := A) 𝒜 d) f g
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk).symm.surjective x
+  have key : ((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom
+        ((AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hf hk).symm a) =
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) hg hl).symm
+        ((ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) f g
           ⟨k, hk, hf⟩ ⟨l, hl, hg⟩ hfg).degreeZeroMap a) :=
-    ProjectiveSpectrum.Proj.degreeZeroToSection_restriction 𝒜 (twistGrading (S := A) 𝒜 d) f g
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.degreeZeroToSection_restriction 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) f g
       ⟨k, hk, hf⟩ ⟨l, hl, hg⟩ hfg a
   rw [key, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
 
@@ -129,17 +129,17 @@ map of `𝒪(d)` becomes the map of ordinary localizations `A[1/f] → A[1/g]`. 
 theorem coe_sectionsTwistEquivAwayGrading_map_homOfLE
     (hf : f ∈ 𝒜 k) (hk : 0 < k) (hg : g ∈ 𝒜 l) (hl : 0 < l)
     (hfg : ProjectiveSpectrum.basicOpen 𝒜 g ≤ ProjectiveSpectrum.basicOpen 𝒜 f) (d : ℤ)
-    (x : (twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     ((sectionsTwistEquivAwayGrading 𝒜 hg hl d
-          (((twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom x) : LocalizedModule.Away g A)) =
-      (ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (twistGrading (S := A) 𝒜 d) f g
+          (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom x) : LocalizedModule.Away g A)) =
+      (ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) f g
           ⟨k, hk, hf⟩ ⟨l, hl, hg⟩ hfg).localizedMap
         ((sectionsTwistEquivAwayGrading 𝒜 hf hk d x : LocalizedModule.Away f A)) :=
   ((coe_sectionsTwistEquivAwayGrading 𝒜 hg hl d
-          (((twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom x)).trans
+          (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d).val.map (homOfLE hfg).op).hom x)).trans
       (congrArg Subtype.val
         (standardOpenEquivTwist_map_homOfLE 𝒜 hf hk hg hl hfg d x))).trans
-    (((ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (twistGrading (S := A) 𝒜 d) f g
+    (((ProjectiveSpectrum.moduleRestrictionMaps 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 d) f g
           ⟨k, hk, hf⟩ ⟨l, hl, hg⟩ hfg).degreeZeroMap_val _).trans
       (congrArg _ (coe_sectionsTwistEquivAwayGrading 𝒜 hf hk d x).symm))
 
@@ -207,7 +207,7 @@ theorem localizedMap_eq_chartTransition (hst : Set.range s ⊆ Set.range t) (d :
     (z : chartRing R s) :
     (ProjectiveSpectrum.moduleRestrictionMaps
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-        (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
+        (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
         (∏ j, MvPolynomial.X (s j)) (∏ j, MvPolynomial.X (t j))
         ⟨r + 1, Nat.succ_pos r, prod_X_mem_degree R s⟩
         ⟨q + 1, Nat.succ_pos q, prod_X_mem_degree R t⟩
@@ -217,7 +217,7 @@ theorem localizedMap_eq_chartTransition (hst : Set.range s ⊆ Set.range t) (d :
     (fun c y => LinearMap.CompatibleSMul.map_smul _ c y)
     (fun a => (ProjectiveSpectrum.moduleRestrictionMaps
       (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
-      (twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d)
       (∏ j, MvPolynomial.X (s j)) (∏ j, MvPolynomial.X (t j))
       ⟨r + 1, Nat.succ_pos r, prod_X_mem_degree R s⟩
       ⟨q + 1, Nat.succ_pos q, prod_X_mem_degree R t⟩
@@ -228,11 +228,11 @@ theorem localizedMap_eq_chartTransition (hst : Set.range s ⊆ Set.range t) (d :
 `Stacks.ProjectiveCohomology.sectionsTwistProdXEquiv` of the sections with the degree-`d` parts of
 the localizations. -/
 theorem coe_sectionsTwistProdXEquiv_map_homOfLE (hst : Set.range s ⊆ Set.range t) (d : ℤ)
-    (x : (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
+    (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
       (op (ProjectiveSpectrum.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
         (∏ j, MvPolynomial.X (s j))))) :
     ((sectionsTwistProdXEquiv R t d
-        (((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
           (homOfLE (basicOpen_prod_X_le R s t hst)).op).hom x) : chartRing R t)) =
       chartTransition R s t hst ((sectionsTwistProdXEquiv R s d x : chartRing R s)) :=
   (coe_sectionsTwistEquivAwayGrading_map_homOfLE
@@ -245,11 +245,11 @@ theorem coe_sectionsTwistProdXEquiv_map_homOfLE (hst : Set.range s ⊆ Set.range
 `chartTransition`, read through `Stacks.ProjectiveCohomology.sectionsTwistProdXEquivWeightSpan`. -/
 theorem coe_sectionsTwistProdXEquivWeightSpan_map_homOfLE
     (hst : Set.range s ⊆ Set.range t) (d : ℤ)
-    (x : (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
+    (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
       (op (ProjectiveSpectrum.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
         (∏ j, MvPolynomial.X (s j))))) :
     ((sectionsTwistProdXEquivWeightSpan R t d
-        (((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
           (homOfLE (basicOpen_prod_X_le R s t hst)).op).hom x) : chartRing R t)) =
       chartTransition R s t hst
         ((sectionsTwistProdXEquivWeightSpan R s d x : chartRing R s)) :=
@@ -259,12 +259,12 @@ theorem coe_sectionsTwistProdXEquivWeightSpan_map_homOfLE
 each Laurent weight piece into the weight piece of the same weight.** -/
 theorem mem_chartWeight_sectionsTwistProdXEquiv_map_homOfLE
     (hst : Set.range s ⊆ Set.range t) (d : ℤ) (e : Fin (n + 1) →₀ ℤ)
-    (x : (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
+    (x : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.obj
       (op (ProjectiveSpectrum.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
         (∏ j, MvPolynomial.X (s j)))))
     (hx : ((sectionsTwistProdXEquiv R s d x : chartRing R s)) ∈ chartWeight R s e) :
     ((sectionsTwistProdXEquiv R t d
-        (((twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
+        (((AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R) d).val.map
           (homOfLE (basicOpen_prod_X_le R s t hst)).op).hom x) : chartRing R t)) ∈
       chartWeight R t e := by
   rw [coe_sectionsTwistProdXEquiv_map_homOfLE]

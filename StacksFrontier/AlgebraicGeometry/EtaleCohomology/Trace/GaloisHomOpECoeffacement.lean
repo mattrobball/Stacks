@@ -27,10 +27,11 @@ This is the coeffacement input `hD` of the descending induction
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 open Stacks.AbelianInternalHom Stacks.ConstantSheaf
 
 universe u
@@ -168,16 +169,16 @@ theorem galoisHomOpE_coeffacement [ConnectedSpace X.obj] (hn : Nat.card Λ = n)
     rw [op_comp, Functor.map_comp, Functor.map_comp, hz, comp_zero]
   -- hence so is `Hᵐ(X_k̄, -)` of the restriction of `ℋom_ℤ(ℱ_{π' ≫ π}, ℱ_μ)`
   have hmid :
-      ((etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange (Over.mk f) kbar)).rightDerivedPlus
-      (m : ℤ)).map ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj (Over.mk f) kbar)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange (Over.mk f) kbar))
+      (m : ℤ))).map ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj (Over.mk f) kbar)).map
       ((representationSheaf B X
       (y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λᵐᵒᵖ).map
       ((cyclotomicDual B X f kbar y (Nat.card Λ) Λ).map (π' ≫ π).op))) = 0 :=
     map_eq_zero_of_iso_of_map_eq_zero (Stacks.DerivedIndexing.rightDerivedIso _ m) hZ
   have hK :
-      ((etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange (Over.mk f) kbar)).rightDerivedPlus
-      (m : ℤ)).map ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj (Over.mk f) kbar)).map
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ (fieldBaseChange (Over.mk f) kbar))
+      (m : ℤ))).map ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj (Over.mk f) kbar)).map
       ((etaleHomOpRepresentationFunctor B X
       (y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ (Nat.card Λ)
@@ -188,17 +189,17 @@ theorem galoisHomOpE_coeffacement [ConnectedSpace X.obj] (hn : Nat.card Λ = n)
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ (Nat.card Λ)
         (cyclotomicContinuousModule B X f kbar y (Nat.card Λ))).symm
         ((etaleModuleInverseImage.{u, 0} Λᵐᵒᵖ (fieldBaseChangeProj (Over.mk f) kbar)) ⋙
-        (etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ
-          (fieldBaseChange (Over.mk f) kbar)).rightDerivedPlus (m : ℤ))) hmid
+        (CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λᵐᵒᵖ
+          (fieldBaseChange (Over.mk f) kbar)) (m : ℤ)))) hmid
   -- hence so is `Hᵐ(X_k̄, -)` with its Galois action
   have hU : (Stacks.Injectives.continuousModuleUnderlying.{0, u, u + 1} Λᵐᵒᵖ (kbar ≃ₐ[k] kbar)).map
-      (((galoisGlobalSections Λᵐᵒᵖ (Over.mk f) kbar).rightDerivedPlus (m : ℤ)).map
+      (((CategoryTheory.Functor.rightDerivedPlus (galoisGlobalSections Λᵐᵒᵖ (Over.mk f) kbar) (m : ℤ))).map
       ((etaleHomOpRepresentationFunctor B X
       (y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ (Nat.card Λ)
       (cyclotomicContinuousModule B X f kbar y (Nat.card Λ))).map (π' ≫ π).op)) = 0 :=
     map_eq_zero_of_iso_of_map_eq_zero (galoisRightDerivedPlusForgetIso Λᵐᵒᵖ f kbar (m : ℤ)).symm hK
-  have hT : ((galoisGlobalSections Λᵐᵒᵖ (Over.mk f) kbar).rightDerivedPlus (m : ℤ)).map
+  have hT : ((CategoryTheory.Functor.rightDerivedPlus (galoisGlobalSections Λᵐᵒᵖ (Over.mk f) kbar) (m : ℤ))).map
       ((etaleHomOpRepresentationFunctor B X
       (y.map (fieldBaseChangeObjProj B X f kbar
       (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ (Nat.card Λ)
@@ -228,3 +229,4 @@ theorem galoisHomOpE_coeffacement [ConnectedSpace X.obj] (hn : Nat.card Λ = n)
 end AlgebraicGeometry
 
 end
+end Stacks

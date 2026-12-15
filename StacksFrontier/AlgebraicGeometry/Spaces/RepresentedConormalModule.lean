@@ -65,16 +65,18 @@ conormal sheaf is finite locally free on `Z₀`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of sheaves of modules on a scheme is determined by its sections over the affine
 opens.**  The affine opens form a basis of the topology, and a morphism into a sheaf is
 determined by its values on a basis. -/
-theorem Scheme.Modules.hom_ext_of_val_app_affineOpens {X : Scheme.{u}}
+theorem Scheme.Modules.hom_ext_of_val_app_affineOpens {X : AlgebraicGeometry.Scheme.{u}}
     {M N : SheafOfModules.{u} X.ringCatSheaf} (a b : M ⟶ N)
     (h : ∀ U : X.affineOpens, a.val.app (op U.val) = b.val.app (op U.val)) : a = b := by
   refine (SheafOfModules.toSheaf.{u} X.ringCatSheaf).map_injective ?_
@@ -89,7 +91,8 @@ theorem Scheme.Modules.hom_ext_of_val_app_affineOpens {X : Scheme.{u}}
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable (X : AlgebraicSpaces B S hS) (A : SmallEtale B S hS X.obj)
 
@@ -234,7 +237,7 @@ noncomputable def chartSchemePushforwardIdIsoRestrictModule
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U)) :
     (chartSchemePushforward B S hS (schemeSpace U) (idEtaleChart B S hS U)).obj N ≅
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((representedSmallEtaleModuleEquivalence B S hS U).inverse.obj N) :=
   (restrictToChartSchemeIsoPushforward B S hS
@@ -248,21 +251,21 @@ associated-module adjunction, an isomorphism at a quasi-coherent module by
 noncomputable def isoAssociatedModuleChartPushforward
     (N : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
     N ≅ (representedSmallEtaleModuleEquivalence B S hS U).functor.obj
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
         ((chartSchemePushforward B S hS (schemeSpace U) (idEtaleChart B S hS U)).obj N)) := by
   let E := representedSmallEtaleModuleEquivalence B S hS U
-  have hG : (E.inverse.obj N).IsQuasicoherentOnSite :=
+  have hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj N)) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U _).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (E.counitIso.app N).symm hN)
-  have hc := _root_.AlgebraicGeometry.SmallEtale.isIso_counit (associatedBigEtaleSite B)
+  have hc := SmallEtale.isIso_counit (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property (E.inverse.obj N) hG
-    (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule _ _ _ _ hG)
+    (SmallEtale.isQuasicoherent_restrictModule _ _ _ _ hG)
   exact (E.counitIso.app N).symm ≪≫ E.functor.mapIso
     ((@asIso _ _ _ _ _ hc).symm ≪≫
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
         (chartSchemePushforwardIdIsoRestrictModule B S hS U N).symm)
 
@@ -320,7 +323,7 @@ noncomputable def conormalModuleRepresentedIso :
         (conormalModule B S hS (schemeSpace U) Z) ≅
       (representedSmallEtaleModuleEquivalence B S hS
           (representedClosedObj B S hS U Z)).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj (representedClosedObj B S hS U Z))
           (representedClosedObj B S hS U Z).left.property).obj
           (Stacks.Thickenings.schemeConormalSheaf
@@ -334,7 +337,7 @@ noncomputable def conormalModuleRepresentedIso :
       (isoAssociatedModuleChartPushforward B S hS U _
           (isQuasicoherentOnSite_definingIdealSheaf B S hS (schemeSpace U) Z) ≪≫
         (representedSmallEtaleModuleEquivalence B S hS U).functor.mapIso
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
             (chartSchemePushforwardDefiningIdealIso B S hS (schemeSpace U)
               (idEtaleChart B S hS U) Z))) ≪≫
@@ -346,11 +349,11 @@ locally free when the conormal sheaf of the corresponding closed immersion of sc
 is `AlgebraicGeometry.Space.conormalModuleRepresentedIso` together with [Stacks, Tag 05VG] for
 the associated module. -/
 theorem isFiniteLocallyFreeOnSite_conormalModule_of_representable
-    (h : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (Stacks.Thickenings.schemeConormalSheaf
         (chartBaseChangeHom B S hS (schemeSpace U) Z (idEtaleChart B S hS U)))) :
     SheafOfModules.IsFiniteLocallyFreeOnSite (conormalModule B S hS (schemeSpace U) Z) := by
-  have hA := _root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
+  have hA := SmallEtale.isFiniteLocallyFreeOnSite_associatedModule
     (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj (representedClosedObj B S hS U Z))
     (representedClosedObj B S hS U Z).left.property _ h
@@ -364,3 +367,4 @@ theorem isFiniteLocallyFreeOnSite_conormalModule_of_representable
 end Represented
 
 end AlgebraicGeometry.Space
+end Stacks

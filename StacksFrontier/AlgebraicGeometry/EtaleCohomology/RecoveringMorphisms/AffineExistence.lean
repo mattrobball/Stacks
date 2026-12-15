@@ -72,14 +72,16 @@ are more general than the tag.
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.EtaleCohomology AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -89,7 +91,7 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (hf : (B.inclusion.map f).appTop =
     g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
       (SmallEtale.finalIsTerminal B Y.obj Y.property))
-  [IsAffine Y.obj]
+  [AlgebraicGeometry.IsAffine Y.obj]
 
 include hf in
 /-- **The two structure maps agree at one affine chart, on sections.**  Let `V` be an affine étale
@@ -107,7 +109,7 @@ morphism of `b` pulled back along the projection; the composite is
 `AlgebraicGeometry.comparisonSheafHom_comp_yoneda_elt`, and `comparisonElt` is by construction
 what the ring identification sends `g^♯(b)` to. -/
 theorem sectionsEquivOfIso_forgetFSharp (V : SmallEtale B Y.obj Y.property)
-    [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)]
     (e : g.toToposHom.inverseImage.obj
           ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V) ≅
         (SmallEtale.topology B X.obj X.property).yoneda.obj
@@ -126,7 +128,7 @@ theorem sectionsEquivOfIso_forgetFSharp (V : SmallEtale B Y.obj Y.property)
       (g.toToposHom.adj.homEquiv _ _
         (e.hom ≫
           ((SmallEtale.topology B X.obj X.property).yonedaEquiv
-            (F := Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
+            (F := CategoryTheory.Sheaf.ringSheaf (smallEtaleRingSheaf B X.property))).symm
             ((SmallEtale.baseChangeProj B f V).appTop.hom b)))
   rw [he, comparisonSheafHom_comp_yoneda_elt B g f hf V b]
   exact ((MorphismOfTopoi.inverseImageYonedaRingHom_apply g.toToposHom
@@ -173,7 +175,7 @@ theorem forgetFSharp_comp_pushforwardIsoOfAffineRepresentableComparison
     MorphismOfTopoi.map_pushforwardIsoSheafPushforwardContinuousOfDenseSubsite_hom_app
       g.toToposHom (SmallAffineEtale.topology B Y.obj Y.property) α _
   rw [Functor.map_comp, hmap]
-  refine Sheaf.hom_ext_sections fun V₀ b => ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V₀ b => ?_
   have := V₀.unop.property
   exact sectionsEquivOfIso_forgetFSharp B g f hf V₀.unop.obj (α.app V₀.unop)
     ((hα V₀.unop).trans (affineComparisonSheafHom_eq B g f hf V₀.unop)) b
@@ -245,3 +247,4 @@ theorem existsUnique_schemeHom_twoIso_of_isLocallyRinged (hg : g.IsLocallyRinged
 end AlgebraicGeometry
 
 end
+end Stacks

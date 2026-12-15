@@ -30,10 +30,11 @@ arrows, all arrows of a category fibred in groupoids being strongly cartesian.
 * [Stacks Project, Tag 0DNT](https://stacks.math.columbia.edu/tag/0DNT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits AlgebraicGeometry CategoryTheory.Functor
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits _root_.AlgebraicGeometry _root_.CategoryTheory.Functor
 open AlgebraicGeometry.Stack AlgebraicGeometry.Stack.GroupoidLift
 open AlgebraicGeometry.Stack.GroupoidLift.StackChart AlgebraicGeometry.Space.ChartDescent
 open Deformation.Artin.ChartLift
@@ -43,7 +44,7 @@ namespace Deformation.Artin
 universe w u
 
 /-- Two factorizations of one ring map give the same composite of morphisms of spectra. -/
-theorem algebraOverMapOfRingHom_comp_eq {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem algebraOverMapOfRingHom_comp_eq {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}}
     {hS : B.Contains S} {A₁ A₂ A₃ A₄ : Type u} [CommRing A₁] [CommRing A₂] [CommRing A₃]
     [CommRing A₄] {f₁ : A₁ →+* A₂} {f₂ : A₂ →+* A₄} {g₁ : A₁ →+* A₃} {g₂ : A₃ →+* A₄}
     (h : f₂.comp f₁ = g₂.comp g₁)
@@ -66,15 +67,15 @@ theorem algebraOverMapOfRingHom_comp_eq {B : BigFppfSite.{u}} {S : Scheme.{u}}
 
 section ChartCover
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
   {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
   {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
   {toSC : Spec (.of C) ⟶ S} {hC : B.Contains (Spec (.of C))}
-  {T' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {T' : AlgebraicGeometry.BigFppfOver B S hS} [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')]
   (e : ringOf B S hS T' →+* A) (he : Function.Bijective e)
 
-variable {U₀ : BigFppfOver B S hS} {a : Stack.schemeFibredCategory B S hS U₀ ⟶ 𝒳}
+variable {U₀ : AlgebraicGeometry.BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
   {Q : SmallAlg (ringOf B S hS T') B.cutoff} {b : Chart (stackArr a ι) Q.obj}
   {sV tV : P.obj →ₐ[(ringOf B S hS T')] Q.obj}
@@ -83,7 +84,7 @@ variable {U₀ : BigFppfOver B S hS} {a : Stack.schemeFibredCategory B S hS U₀
       (b.app D v).src = v.comp sV)
   (htV : ∀ (D : SmallAlg (ringOf B S hS T') B.cutoff) (v : Q.obj →ₐ[(ringOf B S hS T')] D.obj),
       (b.app D v).tgt = v.comp tV)
-  (ha : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS U₀) 𝒳 a)
+  (ha : IsFormallySmoothOnObjects B S hS (schemeFibredCategory B S hS U₀) 𝒳 a)
   (hι : ∀ {C' C : SmallAlg (ringOf B S hS T') B.cutoff} (e : SqZero C' C) (m' : specOver C' ⟶ U₀)
     (u : P.obj →ₐ[(ringOf B S hS T')] C.obj), specOverMap e.q ≫ m' = specOverMap (SmallAlg.homMk u)
         ≫ ι →
@@ -107,9 +108,9 @@ theorem isTangentBaseChangeIso_of_chartTensorCover [Module.Flat A C]
     [Module.FinitePresentation P.obj Ω[P.obj⁄(ringOf B S hS T')]]
     [Module.FinitePresentation Q.obj Ω[Q.obj⁄(ringOf B S hS T')]]
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hfS : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
     (hFl : Flat (Spec.map (CommRingCat.ofHom (algebraMap A X.obj))))
     (hSu : Surjective (Spec.map (CommRingCat.ofHom (algebraMap A X.obj))))
     (hLp : LocallyOfFinitePresentation (Spec.map (CommRingCat.ofHom (algebraMap A X.obj))))
@@ -167,10 +168,10 @@ theorem isTangentBaseChangeIso_of_chartTensorCover [Module.Flat A C]
             (contains_spec (tensorAlg X C hXC)) (contains_spec (tensorAlg (tensorAlg X X.obj hXX) C
             hXXC)) hfb') β')
     (hγ : α ≫ φ₀₁ = β ≫ φ₀₁) (hγ' : α' ≫ φ₀₁' = β' ≫ φ₀₁')
-    (hsq₀₁ : φ₀₁' ≫ φ = trans a ι (tensorAlgHom X C hXC) w ≫ φ₀₁)
-    (hsqa : α' ≫ trans a ι (tensorAlgHom X C hXC) w = trans a ι (tensorAlgHom (tensorAlg X X.obj
+    (hsq₀₁ : φ₀₁' ≫ φ = StackChart.trans a ι (tensorAlgHom X C hXC) w ≫ φ₀₁)
+    (hsqa : α' ≫ StackChart.trans a ι (tensorAlgHom X C hXC) w = StackChart.trans a ι (tensorAlgHom (tensorAlg X X.obj
         hXX) C hXXC) ((tensorAlgHom X X.obj hXX).hom.hom.comp w) ≫ α)
-    (hsqb : β' ≫ trans a ι (tensorAlgHom X C hXC) w = trans a ι (tensorAlgHom (tensorAlg X X.obj
+    (hsqb : β' ≫ StackChart.trans a ι (tensorAlgHom X C hXC) w = StackChart.trans a ι (tensorAlgHom (tensorAlg X X.obj
         hXX) C hXXC) ((tensorAlgHom X X.obj hXX).hom.hom.comp w) ≫ β)
     (M : SiteModule A B) (hN : IsSiteModule C B (ModuleCat.of C (C ⊗[A] M.obj)))
     (F : TangentFunctorData A B S hS toS hA 𝒳.val.p x hx)
@@ -205,18 +206,18 @@ theorem isTangentBaseChangeIso_of_chartTensorCover [Module.Flat A C]
     (hα' := hα') (hβ' := hβ') (F := F) (G := G) (F₁ := F₁) (F₂ := F₂) (G₁ := G₁) (G₂ := G₂)
     (hN := hN) h𝒳 f hfS hFl hSu hLp hγ hγ' hsq₀₁ hsqa hsqb h₁ h₂
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 include hAX in
 /-- `x ↦ 1 ⊗ x` is a map of `Γ(T')`-algebras `X → X ⊗_A X`. -/
 theorem includeRight_commutes (r : (ringOf B S hS T')) :
     (Algebra.TensorProduct.includeRight : X.obj →ₐ[A] X.obj ⊗[A] X.obj) (algebraMap (ringOf B S hS
         T') X.obj r) =
       algebraMap (ringOf B S hS T') (tensorAlg X X.obj hXX).obj r :=
-  (tensorRight e hAX X.obj (fun r ↦ (hAX r).symm) hXX).commutes r
+  (ChartLift.tensorRight e hAX X.obj (fun r ↦ (hAX r).symm) hXX).commutes r
 
 /-- `x ↦ 1 ⊗ x`, the second inclusion `X → X ⊗_A X` of small `Γ(T')`-algebras. -/
 noncomputable abbrev tensorAlgHomRight : X ⟶ (tensorAlg X X.obj hXX) :=
-  SmallAlg.homMk (tensorRight e hAX X.obj (fun r ↦ (hAX r).symm) hXX)
+  SmallAlg.homMk (ChartLift.tensorRight e hAX X.obj (fun r ↦ (hAX r).symm) hXX)
 
 /-- `x ⊗ c ↦ (x ⊗ 1) ⊗ c`, as a map of small `Γ(T')`-algebras `X ⊗_A C → (X ⊗_A X) ⊗_A C`. -/
 noncomputable abbrev tensorAlgMapLeft : (tensorAlg X C hXC) ⟶ (tensorAlg (tensorAlg X X.obj hXX) C
@@ -246,7 +247,7 @@ noncomputable abbrev tensorAlgMapRight : (tensorAlg X C hXC) ⟶ (tensorAlg (ten
           Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
         exact congrArg (· ⊗ₜ[A] (1 : C)) (includeRight_commutes e hAX hXX r) }
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- `tensorAlgMapLeft` sends `z ⊗ 1` to `(z ⊗ 1) ⊗ 1`. -/
 theorem tensorAlgMapLeft_tmul (z : X.obj) :
     (tensorAlgMapLeft hXX hXC hXXC).hom.hom (z ⊗ₜ[A] (1 : C)) =
@@ -257,7 +258,7 @@ theorem tensorAlgMapLeft_tmul (z : X.obj) :
   rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- `tensorAlgMapRight` sends `z ⊗ 1` to `(1 ⊗ z) ⊗ 1`. -/
 theorem tensorAlgMapRight_tmul (z : X.obj) :
     (tensorAlgMapRight e hAX hXX hXC hXXC).hom.hom (z ⊗ₜ[A] (1 : C)) =
@@ -268,7 +269,7 @@ theorem tensorAlgMapRight_tmul (z : X.obj) :
   rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
   rfl
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T')] in
 /-- The two maps `X ⊗_A C ⇉ (X ⊗_A X) ⊗_A C` agree on `C`. -/
 theorem tensorAlgMapLeft_comp_includeRight :
     ((tensorAlgMapLeft hXX hXC hXXC).hom.hom : (tensorAlg X C hXC).obj →+* (tensorAlg (tensorAlg X
@@ -297,14 +298,14 @@ theorem exists_isHomLift_includeRight {x : 𝒳.val.obj}
         B S hS (toSOf X) (toSOf (tensorAlg X X.obj hXX)) (contains_spec X) (contains_spec
             (tensorAlg X X.obj hXX))
         (toSOf_comp (tensorAlgHomRight e hAX hXX))) β ∧
-      trans a ι (tensorAlgHom X X.obj hXX) w ≫ φ₀₁ = β ≫ φ₀₁ := by
+      StackChart.trans a ι (tensorAlgHom X X.obj hXX) w ≫ φ₀₁ = β ≫ φ₀₁ := by
   have := 𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift (algebraOverMapOfRingHom
     (algebraMap A X.obj) B S hS toS (toSOf X) hA (contains_spec X) hf₀₁) φ₀₁
   have : 𝒳.val.p.IsHomLift (algebraOverMapOfRingHom
       (Algebra.TensorProduct.includeLeft : X.obj →ₐ[A] X.obj ⊗[A] X.obj).toRingHom
         B S hS (toSOf X) (toSOf (tensorAlg X X.obj hXX)) (contains_spec X) (contains_spec
             (tensorAlg X X.obj hXX))
-        (toSOf_comp (tensorAlgHom X X.obj hXX))) (trans a ι (tensorAlgHom X X.obj hXX) w) :=
+        (toSOf_comp (tensorAlgHom X X.obj hXX))) (StackChart.trans a ι (tensorAlgHom X X.obj hXX) w) :=
     trans_isHomLift a ι (tensorAlgHom X X.obj hXX) w
   have hbase := algebraOverMapOfRingHom_comp_eq (B := B) (S := S) (hS := hS)
     (h₁ := hA) (h₂ := contains_spec X) (h₃ := contains_spec X) (h₄ := contains_spec (tensorAlg X
@@ -317,7 +318,7 @@ theorem exists_isHomLift_includeRight {x : 𝒳.val.obj}
         ((Algebra.TensorProduct.includeRight : X.obj →ₐ[A] X.obj ⊗[A] X.obj).commutes r).symm)
     hf₀₁ (toSOf_comp (tensorAlgHom X X.obj hXX)) hf₀₁ (toSOf_comp (tensorAlgHomRight e hAX hXX))
   obtain ⟨β, hβ, hfac⟩ := (IsStronglyCartesian.universal_property 𝒳.val.p _ φ₀₁ _ _ hbase
-    (trans a ι (tensorAlgHom X X.obj hXX) w ≫ φ₀₁)).exists
+    (StackChart.trans a ι (tensorAlgHom X X.obj hXX) w ≫ φ₀₁)).exists
   exact ⟨β, hβ, hfac.symm⟩
 
 /-- **The arrow `y₁ ⟶ y` of the cover of `y`.** The composite `y₁ ⟶ x₁ ⟶ x` factors through
@@ -337,13 +338,13 @@ theorem exists_isHomLift_tensorIncludeRight {x y : 𝒳.val.obj}
         (Algebra.TensorProduct.includeRight : C →ₐ[A] X.obj ⊗[A] C).toRingHom
           B S hS toSC (toSOf (tensorAlg X C hXC)) hC (contains_spec (tensorAlg X C hXC)) hfc₀₁)
               φ₀₁' ∧
-      φ₀₁' ≫ φ = trans a ι (tensorAlgHom X C hXC) w ≫ φ₀₁ := by
+      φ₀₁' ≫ φ = StackChart.trans a ι (tensorAlgHom X C hXC) w ≫ φ₀₁ := by
   have := 𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift
     (algebraOverMapOfRingHom (algebraMap A C) B S hS toS toSC hA hC hf) φ
   have : 𝒳.val.p.IsHomLift (algebraOverMapOfRingHom (algebraMap X.obj (X.obj ⊗[A] C))
       B S hS (toSOf X) (toSOf (tensorAlg X C hXC)) (contains_spec X) (contains_spec (tensorAlg X C
           hXC))
-      (toSOf_comp (tensorAlgHom X C hXC))) (trans a ι (tensorAlgHom X C hXC) w) :=
+      (toSOf_comp (tensorAlgHom X C hXC))) (StackChart.trans a ι (tensorAlgHom X C hXC) w) :=
     trans_isHomLift a ι (tensorAlgHom X C hXC) w
   have hbase := algebraOverMapOfRingHom_comp_eq (B := B) (S := S) (hS := hS)
     (h₁ := hA) (h₂ := contains_spec X) (h₃ := hC) (h₄ := contains_spec (tensorAlg X C hXC))
@@ -368,10 +369,10 @@ theorem exists_isHomLift_tensorMap (g : X ⟶ (tensorAlg X X.obj hXX)) (g' : (te
         hXX).hom.hom.comp w)) ⟶
         ξ a ι ((tensorAlgHom X C hXC).hom.hom.comp w),
       𝒳.val.p.IsHomLift (specOverMap g') α' ∧
-      α' ≫ trans a ι (tensorAlgHom X C hXC) w = trans a ι (tensorAlgHom (tensorAlg X X.obj hXX) C
+      α' ≫ StackChart.trans a ι (tensorAlgHom X C hXC) w = StackChart.trans a ι (tensorAlgHom (tensorAlg X X.obj hXX) C
           hXXC) ((tensorAlgHom X X.obj hXX).hom.hom.comp w) ≫ α := by
   have := 𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift
-    (specOverMap (tensorAlgHom X C hXC)) (trans a ι (tensorAlgHom X C hXC) w)
+    (specOverMap (tensorAlgHom X C hXC)) (StackChart.trans a ι (tensorAlgHom X C hXC) w)
   have hbase : specOverMap (tensorAlgHom (tensorAlg X X.obj hXX) C hXXC) ≫ specOverMap g =
       specOverMap g' ≫ specOverMap (tensorAlgHom X C hXC) := by
     rw [← GroupoidLift.specOverMap_comp, ← GroupoidLift.specOverMap_comp]
@@ -393,7 +394,7 @@ theorem comp_tensorIncludeRight_eq_of_tensorAlgMap {x y : 𝒳.val.obj}
     (hφ₀₁' : 𝒳.val.p.IsHomLift (algebraOverMapOfRingHom
       (Algebra.TensorProduct.includeRight : C →ₐ[A] X.obj ⊗[A] C).toRingHom
         B S hS toSC (toSOf (tensorAlg X C hXC)) hC (contains_spec (tensorAlg X C hXC)) hfc₀₁) φ₀₁')
-    (hsq₀₁ : φ₀₁' ≫ φ = trans a ι (tensorAlgHom X C hXC) w ≫ φ₀₁)
+    (hsq₀₁ : φ₀₁' ≫ φ = StackChart.trans a ι (tensorAlgHom X C hXC) w ≫ φ₀₁)
     (g₁ g₂ : (tensorAlg X C hXC) ⟶ (tensorAlg (tensorAlg X X.obj hXX) C hXXC))
     (hg : (g₁.hom.hom : (tensorAlg X C hXC).obj →+* (tensorAlg (tensorAlg X X.obj hXX) C
         hXXC).obj).comp (Algebra.TensorProduct.includeRight : C →ₐ[A] X.obj ⊗[A] C).toRingHom =
@@ -403,9 +404,9 @@ theorem comp_tensorIncludeRight_eq_of_tensorAlgMap {x y : 𝒳.val.obj}
         X.obj hXX).hom.hom.comp w)) ⟶
       ξ a ι ((tensorAlgHom X C hXC).hom.hom.comp w)}
     (hα' : 𝒳.val.p.IsHomLift (specOverMap g₁) α') (hβ' : 𝒳.val.p.IsHomLift (specOverMap g₂) β')
-    (hsqa : α' ≫ trans a ι (tensorAlgHom X C hXC) w = trans a ι (tensorAlgHom (tensorAlg X X.obj
+    (hsqa : α' ≫ StackChart.trans a ι (tensorAlgHom X C hXC) w = StackChart.trans a ι (tensorAlgHom (tensorAlg X X.obj
         hXX) C hXXC) ((tensorAlgHom X X.obj hXX).hom.hom.comp w) ≫ α)
-    (hsqb : β' ≫ trans a ι (tensorAlgHom X C hXC) w = trans a ι (tensorAlgHom (tensorAlg X X.obj
+    (hsqb : β' ≫ StackChart.trans a ι (tensorAlgHom X C hXC) w = StackChart.trans a ι (tensorAlgHom (tensorAlg X X.obj
         hXX) C hXXC) ((tensorAlgHom X X.obj hXX).hom.hom.comp w) ≫ β) :
     α' ≫ φ₀₁' = β' ≫ φ₀₁' := by
   have := 𝒳.isFiberedInGroupoids.isStronglyCartesian_homLift
@@ -449,8 +450,8 @@ end ChartCover
 
 section Assembly
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS)}
 
 /-- A tensor product of two modules below the cutoff is below the cutoff. -/
 theorem card_tensorProduct_lt_cutoff {R M N : Type u} [CommSemiring R] [AddCommMonoid M]
@@ -467,9 +468,9 @@ the map of Stacks 07YA induces `C ⊗_A T_x(M) ≅ T_y(C ⊗_A M)`. -/
 theorem isTangentBaseChangeIso_of_isAlgebraicStack {A C : Type u} [CommRing A] [CommRing C]
     [Algebra A C] [Module.Flat A C]
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hfS : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
     {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
     {toSC : Spec (.of C) ⟶ S} {hC : B.Contains (Spec (.of C))}
     (hf : Spec.map (CommRingCat.ofHom (algebraMap A C)) ≫ toS = toSC)
@@ -491,8 +492,8 @@ theorem isTangentBaseChangeIso_of_isAlgebraicStack {A C : Type u} [CommRing A] [
       (congrArg (fun g ↦ g.hom r) (Scheme.ΓSpecIso (CommRingCat.of A)).hom_inv_id)
   obtain ⟨hFl, hSu, hLp⟩ := specMap_algebraMap_fppf hAX
   have hCκ : Cardinal.mk C < B.cutoff := by
-    have h : (Spec (.of C)).size < B.cutoff := hC
-    rw [Scheme.size_Spec] at h
+    have h : (AlgebraicGeometry.Scheme.size (Spec (.of C))) < B.cutoff := hC
+    rw [AlgebraicGeometry.Scheme.size_Spec] at h
     exact (le_max_right _ _).trans_lt h
   have hXX : Cardinal.mk (X.obj ⊗[A] X.obj) < B.cutoff :=
     card_tensorProduct_lt_cutoff X.property X.property
@@ -538,7 +539,7 @@ theorem exists_squareZeroRing_hom_tangentPullbackBase {A C : Type u} [CommRing A
     (hf : Spec.map (CommRingCat.ofHom f') ≫ toS = toSC) {M : SiteModule A B} {N : SiteModule C B}
     (ψ : M.obj ⟶ (ModuleCat.restrictScalars f').obj N.obj) :
     ∃ r : squareZeroRing A M.obj ⟶ squareZeroRing C N.obj,
-      (BigFppfOver.toScheme B S hS).map (tangentPullbackBase (hS := hS) f' hf ψ) = Spec.map r ∧
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (tangentPullbackBase (hS := hS) f' hf ψ) = Spec.map r ∧
       ∀ z : TrivSqZeroExt A M.obj,
         (r.hom z).fst = f' z.fst ∧ (r.hom z).snd = restrictScalarsAddHom f' ψ z.snd :=
   ⟨CommRingCat.ofHom (squareZeroRingBaseMap f' (restrictScalarsAddHom f' ψ)
@@ -585,16 +586,16 @@ tangent functors of Stacks 07Y9. -/
 @[stacks 0DNT]
 theorem exists_tangentFlatBaseChange
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
-    (f : 𝒳 ⟶ Stack.schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
+    (f : 𝒳 ⟶ schemeFibredCategory B S hS (Over.mk (𝟙 (B.obj hS))))
     (hf : HasPropertyOnEverySmoothDiagram B S hS
-      (fun _ _ g => Space.IsLocallyOfFinitePresentation B S hS g) f)
+      (fun _ _ g => AlgebraicGeometry.Space.IsLocallyOfFinitePresentation B S hS g) f)
     (A C : Type u) [CommRing A] [CommRing C] [Algebra A C] [Module.Flat A C]
     (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
     (toS' : Spec (.of C) ⟶ S) (hC : B.Contains (Spec (.of C)))
     (x y : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = algebraOver A B S hS toS hA)
     (hy : 𝒳.val.p.obj y = algebraOver C B S hS toS' hC)
     (b : algebraOver C B S hS toS' hC ⟶ algebraOver A B S hS toS hA)
-    (hb : (BigFppfOver.toScheme B S hS).map b = Spec.map (CommRingCat.ofHom (algebraMap A C)))
+    (hb : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b = Spec.map (CommRingCat.ofHom (algebraMap A C)))
     (β : y ⟶ x) (hβ : 𝒳.val.p.IsStronglyCartesian b β)
     (M : SiteModule A B) (hMC : IsSiteModule C B (ModuleCat.of C (C ⊗[A] M.obj)))
     (Tx : TangentFunctorData A B S hS toS hA 𝒳.val.p x hx)
@@ -603,7 +604,7 @@ theorem exists_tangentFlatBaseChange
     ∃ (r : squareZeroRing A M.obj ⟶ squareZeroRing C N.obj)
       (g : squareZeroOver C B S hS toS' N ⟶ squareZeroOver A B S hS toS M)
       (e : (C ⊗[A] (Tx.functor.obj M : Type _)) ≃ₗ[C] (Ty.functor.obj N : Type _)),
-      ((BigFppfOver.toScheme B S hS).map g = Spec.map r) ∧
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g = Spec.map r) ∧
       (∀ z : TrivSqZeroExt A M.obj,
         (r.hom z).fst = algebraMap A C z.fst ∧ (r.hom z).snd = (1 : C) ⊗ₜ[A] z.snd) ∧
       (∀ t : (Tx.functor.obj M : Type _),
@@ -620,7 +621,7 @@ theorem exists_tangentFlatBaseChange
     rw [← hb]
     exact (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map (Over.w b))
   have hb' : b = algebraOverMapOfRingHom (algebraMap A C) B S hS toS toS' hA hC hfC :=
-    (BigFppfOver.toScheme B S hS).map_injective hb
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective hb
   have hφ : 𝒳.val.p.IsHomLift (algebraOverMapOfRingHom (algebraMap A C) B S hS toS toS' hA hC hfC)
       β := by
     rw [← hb']
@@ -639,3 +640,4 @@ end Assembly
 end Deformation.Artin
 
 end
+end Stacks

@@ -69,7 +69,7 @@ attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
 
 /-- Natural transformations out of a derived category agree when they agree on the image of
 `DerivedCategory.Q`. -/
-private lemma natTrans_ext_Q {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
+private lemma _root_.Stacks.natTrans_ext_Q {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
     {D : Type*} [Category* D] {F G : DerivedCategory C ⥤ D} {α β : F ⟶ G}
     (h : ∀ P : CochainComplex C ℤ,
       α.app (DerivedCategory.Q.obj P) = β.app (DerivedCategory.Q.obj P)) :
@@ -83,7 +83,7 @@ namespace CategoryTheory.Functor
 
 /-- Cancelling a natural isomorphism against its inverse at the head of a composite, inside a
 functor, at abstract categories. -/
-private lemma map_inv_hom_app_cancel {X₀ Y₀ Z₀ : Type*} [Category* X₀] [Category* Y₀]
+private lemma _root_.Stacks.CategoryTheory.Functor.map_inv_hom_app_cancel {X₀ Y₀ Z₀ : Type*} [Category* X₀] [Category* Y₀]
     [Category* Z₀] {Φ Ψ : X₀ ⥤ Y₀} (α : Φ ≅ Ψ) (W : Y₀ ⥤ Z₀) (x : X₀) {m : Z₀}
     (f : W.obj (Ψ.obj x) ⟶ m) :
     W.map (α.inv.app x) ≫ W.map (α.hom.app x) ≫ f = f := by
@@ -91,7 +91,7 @@ private lemma map_inv_hom_app_cancel {X₀ Y₀ Z₀ : Type*} [Category* X₀] [
 
 /-- Cancelling an isomorphism against its inverse at the tail of a three-fold composite, at an
 abstract category. -/
-private lemma inv_hom_cancel_tail {X₀ : Type*} [Category* X₀] {a b c d : X₀}
+private lemma _root_.Stacks.CategoryTheory.Functor.inv_hom_cancel_tail {X₀ : Type*} [Category* X₀] {a b c d : X₀}
     (f : a ⟶ b) (g : b ⟶ c) (α : d ≅ c) :
     (f ≫ g ≫ α.inv) ≫ α.hom = f ≫ g := by
   rw [Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -107,21 +107,21 @@ variable (F : C₁ ⥤ C₂) [F.Additive] [PreservesFiniteLimits F] [PreservesFi
 `CategoryTheory.ShortComplex.mapHomologyIso` on the short complex computing the degree-`n`
 homology, read across the factorization of the degreewise action of `F` and the two
 factorizations of the cohomology functors through the category of complexes. -/
-theorem mapDerivedCategoryHomologyFunctorIso_hom_app_Q (n : ℤ) (P : CochainComplex C₁ ℤ) :
-    (F.mapDerivedCategoryHomologyFunctorIso n).hom.app (DerivedCategory.Q.obj P) =
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q (n : ℤ) (P : CochainComplex C₁ ℤ) :
+    ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).hom.app (DerivedCategory.Q.obj P) =
       (DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactors.hom.app P) ≫
         (DerivedCategory.homologyFunctorFactors C₂ n).hom.app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
         ((P.sc n).mapHomologyIso F).hom ≫
         F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app P) := by
-  have h : (F.mapDerivedCategoryHomologyFunctorIso n).hom.app (DerivedCategory.Q.obj P) =
+  have h : ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).hom.app (DerivedCategory.Q.obj P) =
       (DerivedCategory.homologyFunctor C₂ n).map (F.mapDerivedCategoryFactors.hom.app P) ≫
         ((DerivedCategory.homologyFunctorFactors C₂ n).hom.app
             ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-          (F.mapHomologicalComplexHomologyFunctorIso n).hom.app P) ≫
+          ((Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso F n)).hom.app P) ≫
         F.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app P) := by
-    simp [mapDerivedCategoryHomologyFunctorIso, lifting_iso_mapDerivedCategory,
-      DerivedCategory.liftingHomologyFunctor_iso]
+    simp [Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso, Stacks.CategoryTheory.Functor.lifting_iso_mapDerivedCategory,
+      Stacks.DerivedCategory.liftingHomologyFunctor_iso]
   exact h.trans (whisker_eq _ (Category.assoc _ _ _))
 
 /-- **The fourth copy of "an exact functor commutes with `Hⁿ`" is the second one.**
@@ -129,10 +129,10 @@ theorem mapDerivedCategoryHomologyFunctorIso_hom_app_Q (n : ℤ) (P : CochainCom
 `CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso` are both
 `CategoryTheory.Localization.liftNatIso` of the same comparison on complexes, through the same
 two `CategoryTheory.Localization.Lifting` data; they are not `rfl`-equal, and they are equal. -/
-theorem mapDerivedCategoryHomologyFunctorIso_eq_derivedHomologyIso (n : ℤ) :
-    F.mapDerivedCategoryHomologyFunctorIso n = Stacks.DerivedFunctor.derivedHomologyIso F n := by
-  refine Iso.ext (natTrans_ext_Q fun P => ?_)
-  rw [mapDerivedCategoryHomologyFunctorIso_hom_app_Q,
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_eq_derivedHomologyIso (n : ℤ) :
+    (Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n) = Stacks.DerivedFunctor.derivedHomologyIso F n := by
+  refine Iso.ext (Stacks.natTrans_ext_Q fun P => ?_)
+  rw [Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q,
     Stacks.DerivedFunctor.derivedHomologyIso_hom_app_Q,
     Stacks.DerivedFunctor.complexHomologyIso_hom_app]
 
@@ -172,22 +172,22 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Abelian C₁] [HasDerivedCat
 
 /-- **The comparison of an exact functor with `Hⁿ` is compatible with composition**, as an
 equality of natural transformations out of `(Fᴰ ⋙ Gᴰ) ⋙ Hⁿ`. -/
-theorem mapDerivedCategoryHomologyFunctorIso_comp (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃)
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_comp (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G] (n : ℤ) :
     Functor.whiskerRight
           (Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso F G).inv
           (DerivedCategory.homologyFunctor C₃ n) ≫
-        ((F ⋙ G).mapDerivedCategoryHomologyFunctorIso n).hom =
+        ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (F ⋙ G) n)).hom =
       (show F.mapDerivedCategory ⋙ G.mapDerivedCategory ⋙
             DerivedCategory.homologyFunctor C₃ n ⟶
           DerivedCategory.homologyFunctor C₁ n ⋙ F ⋙ G from
         Functor.whiskerLeft F.mapDerivedCategory
-            (G.mapDerivedCategoryHomologyFunctorIso n).hom ≫
-          Functor.whiskerRight (F.mapDerivedCategoryHomologyFunctorIso n).hom G) := by
-  simp only [mapDerivedCategoryHomologyFunctorIso_eq_derivedHomologyIso,
+            ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso G n)).hom ≫
+          Functor.whiskerRight ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).hom G) := by
+  simp only [Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_eq_derivedHomologyIso,
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso_inv_eq]
-  refine natTrans_ext_Q fun P => ?_
+  refine Stacks.natTrans_ext_Q fun P => ?_
   dsimp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
   exact (Stacks.DerivedFunctor.derivedHomologyIso_comp_hom_app F G n
     (DerivedCategory.Q.obj P)).symm
@@ -195,16 +195,16 @@ theorem mapDerivedCategoryHomologyFunctorIso_comp (F : C₁ ⥤ C₂) (G : C₂ 
 /-- **The composition law at an object.**  `Hⁿ` of the comparison of the two descents, followed
 by the comparison for the composite, is the comparison for the outer functor followed by the
 outer functor applied to the comparison for the inner one. -/
-theorem mapDerivedCategoryHomologyFunctorIso_comp_app (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃)
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_comp_app (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃)
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G] (n : ℤ)
     (A : DerivedCategory C₁) :
     (DerivedCategory.homologyFunctor C₃ n).map
           ((Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso F G).inv.app A) ≫
-        ((F ⋙ G).mapDerivedCategoryHomologyFunctorIso n).hom.app A =
-      (G.mapDerivedCategoryHomologyFunctorIso n).hom.app (F.mapDerivedCategory.obj A) ≫
-        G.map ((F.mapDerivedCategoryHomologyFunctorIso n).hom.app A) :=
-  NatTrans.congr_app (mapDerivedCategoryHomologyFunctorIso_comp F G n) A
+        ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (F ⋙ G) n)).hom.app A =
+      ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso G n)).hom.app (F.mapDerivedCategory.obj A) ≫
+        G.map (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).hom.app A) :=
+  NatTrans.congr_app (Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_comp F G n) A
 
 /-! ### The isomorphism law -/
 
@@ -218,7 +218,7 @@ omit [HasDerivedCategory C₁] [HasDerivedCategory C₂] in
 /-- The isomorphism law on cochain complexes: the degree-`n` homology of the degreewise
 isomorphism intertwines the two short-complex comparisons with the isomorphism itself.  This is
 Mathlib's `CategoryTheory.ShortComplex.homologyMap_mapNatTrans`. -/
-private theorem homologyMap_mapHomologicalComplex_hom_app (n : ℤ) (P : CochainComplex C₁ ℤ) :
+private theorem _root_.Stacks.CategoryTheory.Functor.homologyMap_mapHomologicalComplex_hom_app (n : ℤ) (P : CochainComplex C₁ ℤ) :
     HomologicalComplex.homologyMap
           ((NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).hom.app P) n ≫
         ((P.sc n).mapHomologyIso G).hom =
@@ -229,21 +229,21 @@ private theorem homologyMap_mapHomologicalComplex_hom_app (n : ℤ) (P : Cochain
         ((P.sc n).mapHomologyIso G).inv :=
     ShortComplex.homologyMap_mapNatTrans (P.sc n) e.hom
   exact (congrArg (fun t => t ≫ ((P.sc n).mapHomologyIso G).hom) h).trans
-    (inv_hom_cancel_tail _ _ _)
+    (Stacks.CategoryTheory.Functor.inv_hom_cancel_tail _ _ _)
 
 /-- **The comparison of an exact functor with `Hⁿ` is compatible with an isomorphism of exact
 functors**, as an equality of natural transformations out of `Fᴰ ⋙ Hⁿ`. -/
-theorem mapDerivedCategoryHomologyFunctorIso_isoOfNatIso (n : ℤ) :
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso (n : ℤ) :
     Functor.whiskerRight
           (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso F G e).hom
           (DerivedCategory.homologyFunctor C₂ n) ≫
-        (G.mapDerivedCategoryHomologyFunctorIso n).hom =
-      (F.mapDerivedCategoryHomologyFunctorIso n).hom ≫
+        ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso G n)).hom =
+      ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).hom ≫
         Functor.whiskerLeft (DerivedCategory.homologyFunctor C₁ n) e.hom := by
-  refine natTrans_ext_Q fun P => ?_
+  refine Stacks.natTrans_ext_Q fun P => ?_
   dsimp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
-  rw [isoOfNatIso_hom_app_Q, mapDerivedCategoryHomologyFunctorIso_hom_app_Q,
-    mapDerivedCategoryHomologyFunctorIso_hom_app_Q]
+  rw [Stacks.CategoryTheory.Functor.isoOfNatIso_hom_app_Q, Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q,
+    Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_hom_app_Q]
   have hnat : (DerivedCategory.homologyFunctor C₂ n).map
         (DerivedCategory.Q.map
           ((NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).hom.app P)) ≫
@@ -260,20 +260,20 @@ theorem mapDerivedCategoryHomologyFunctorIso_isoOfNatIso (n : ℤ) :
       e.hom.app (P.sc n).homology ≫
         G.map ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app P) :=
     e.hom.naturality ((DerivedCategory.homologyFunctorFactors C₁ n).inv.app P)
-  simp only [CategoryTheory.Functor.map_comp, Category.assoc, map_inv_hom_app_cancel]
-  rw [reassoc_of% hnat, reassoc_of% homologyMap_mapHomologicalComplex_hom_app F G e n P, he]
+  simp only [CategoryTheory.Functor.map_comp, Category.assoc, Stacks.CategoryTheory.Functor.map_inv_hom_app_cancel]
+  rw [reassoc_of% hnat, reassoc_of% Stacks.CategoryTheory.Functor.homologyMap_mapHomologicalComplex_hom_app F G e n P, he]
 
 /-- **The isomorphism law at an object.**  `Hⁿ` of the descent of an isomorphism of exact
 functors, followed by the comparison for the target functor, is the comparison for the source
 functor followed by the isomorphism at the degree-`n` cohomology. -/
-theorem mapDerivedCategoryHomologyFunctorIso_isoOfNatIso_app (n : ℤ)
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso_app (n : ℤ)
     (A : DerivedCategory C₁) :
     (DerivedCategory.homologyFunctor C₂ n).map
           ((Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso F G e).hom.app A) ≫
-        (G.mapDerivedCategoryHomologyFunctorIso n).hom.app A =
-      (F.mapDerivedCategoryHomologyFunctorIso n).hom.app A ≫
+        ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso G n)).hom.app A =
+      ((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso F n)).hom.app A ≫
         e.hom.app ((DerivedCategory.homologyFunctor C₁ n).obj A) :=
-  NatTrans.congr_app (mapDerivedCategoryHomologyFunctorIso_isoOfNatIso F G e n) A
+  NatTrans.congr_app (Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso_isoOfNatIso F G e n) A
 
 end NatIso
 

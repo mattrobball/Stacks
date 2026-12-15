@@ -82,8 +82,9 @@ need not be iterated, has no such constraint.
 
 @[expose] public section
 
-open DividedPowers
-open CategoryTheory
+namespace Stacks
+open _root_.DividedPowers
+open _root_.CategoryTheory
 open scoped TensorProduct
 open Stacks.DeRham.DifferentialDescent
 
@@ -99,7 +100,7 @@ the base of a further one-variable extension, and hence lets the one-variable Po
 iterated. -/
 public noncomputable abbrev oneVariableExtension (B : DividedPowerRing.{u}) :
     DividedPowerRing.{u} :=
-  .of (oneVariableDividedPowerPolynomial B) (dividedPowerPolynomialIdeal B.ideal Unit)
+  .of (oneVariableDividedPowerPolynomial B) (DividedPowers.dividedPowerPolynomialIdeal B.ideal Unit)
     (oneVariableDividedPowers B)
 
 /-- `B⟨z⟩` is an `A`-algebra whenever `B` is. -/
@@ -300,3 +301,4 @@ public theorem exists_quasiIso_iteratedOneVariableComparison {A : Type u} [CommR
   exact ⟨f, quasiIso_isIteratedOneVariableComparison hf⟩
 
 end Crystalline
+end Stacks

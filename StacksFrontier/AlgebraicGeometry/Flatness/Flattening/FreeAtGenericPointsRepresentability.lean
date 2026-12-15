@@ -47,11 +47,13 @@ is why `FactorizationCriterion` — an equivalence of propositions — already p
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FreeAtGenericPointsSituation
 
@@ -89,11 +91,11 @@ instance subsingleton_freeAtGenericPointsFunctor_obj (T : (Over D.S)ᵒᵖ) :
 /-- The elementary form of the representability assertion for the generic-rank functor: a
 morphism `i : Z ⟶ S` such that a scheme over `S` satisfies the generic-point freeness
 condition exactly when its structure morphism factors through `i`. -/
-abbrev FactorizationCriterion {Z : Scheme.{u}} (i : Z ⟶ D.S) : Prop :=
+abbrev FactorizationCriterion {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ D.S) : Prop :=
   ∀ T : Over D.S, D.Condition p T ↔ ∃ g : T.left ⟶ Z, g ≫ i = T.hom
 
 /-- A morphism satisfying the factorization criterion represents the generic-rank functor. -/
-noncomputable def representableByOfFactorizationCriterion {Z : Scheme.{u}} (i : Z ⟶ D.S)
+noncomputable def representableByOfFactorizationCriterion {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ D.S)
     (hmono : Mono i) (hi : D.FactorizationCriterion p i) :
     (D.freeAtGenericPointsFunctor p).RepresentableBy (Over.mk i) :=
   representableByOfSubsingleton _ (Over.mk i) hmono (fun T ↦ by
@@ -121,3 +123,4 @@ theorem factorizationCriterion_of_representableBy {W : Over D.S}
 end FreeAtGenericPointsSituation
 
 end AlgebraicGeometry
+end Stacks

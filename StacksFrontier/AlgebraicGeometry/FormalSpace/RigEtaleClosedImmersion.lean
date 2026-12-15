@@ -92,15 +92,17 @@ is representable étale follows from the base-change stability of Stacks 0AIM ch
 * [Stacks Project, Tag 0GD4](https://stacks.math.columbia.edu/tag/0GD4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Charts
 
@@ -169,20 +171,20 @@ section Geometry
 /-- A closed immersion of fppf sheaves is an affine morphism. -/
 private theorem isAffineHom_of_isClosedImmersion {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : IsClosedImmersion B S hS f) :
-    (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
   have hle : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
-      MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) := by
     intro U V g hg
     change AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map g) at hg
-    change IsAffineHom ((BigFppfOver.toScheme B S hS).map g)
-    exact (isClosedImmersion_iff_isAffineHom.mp hg).1
+    change AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map g)
+    exact (AlgebraicGeometry.isClosedImmersion_iff_isAffineHom.mp hg).1
   exact MorphismProperty.relative_monotone
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hle f
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) hle f
     (isClosedImmersionInto_of_isClosedImmersion B S hS f hf)
 
 /-- The source of a closed immersion whose target is an affine formal algebraic space is an
@@ -301,3 +303,4 @@ theorem isRigSmooth_tfae_of_isClosedImmersion {X Y : FppfSheaf B S hS} (f : X �
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -32,12 +32,14 @@ proved, so the statement holds unconditionally.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Perfect.BoundedLocallyFreeComplexes (PerfectDerivedCategory)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -53,15 +55,15 @@ set `I` and for each `i ∈ I` a system `(Sᵢ/K, Xᵢ ⟶ Sᵢ, Yᵢ ⟶ Sᵢ, 
 @[stacks 0G0Y]
 theorem exists_countable_relativeEquivalenceKernels (K : Type u) [Field K] [IsAlgClosed K] :
     ∃ (I : Type (u + 1)) (_ : Countable I)
-      (S : I → Over (Spec (.of K)))
+      (S : I → Over (AlgebraicGeometry.Spec (.of K)))
       (X Y : (i : I) → Over (S i).left)
-      (M : (i : I) → DerivedCategory (pullback (X i).hom (Y i).hom).Modules)
-      (_ : ∀ i, LocallyOfFiniteType (S i).hom ∧ QuasiCompact (S i).hom)
-      (_ : ∀ i, Smooth (X i).hom ∧ IsProper (X i).hom)
-      (_ : ∀ i, Smooth (Y i).hom ∧ IsProper (Y i).hom)
+      (M : (i : I) → DerivedCategory (Limits.pullback (X i).hom (Y i).hom).Modules)
+      (_ : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (S i).hom ∧ AlgebraicGeometry.QuasiCompact (S i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (X i).hom ∧ AlgebraicGeometry.IsProper (X i).hom)
+      (_ : ∀ i, AlgebraicGeometry.Smooth (Y i).hom ∧ AlgebraicGeometry.IsProper (Y i).hom)
       (_ : ∀ i, IsRelativeEquivalenceKernel (X i).hom (Y i).hom (M i)),
-      ∀ (A B : Over (Spec (.of K))),
-        Smooth A.hom → IsProper A.hom → Smooth B.hom → IsProper B.hom →
+      ∀ (A B : Over (AlgebraicGeometry.Spec (.of K))),
+        AlgebraicGeometry.Smooth A.hom → AlgebraicGeometry.IsProper A.hom → AlgebraicGeometry.Smooth B.hom → AlgebraicGeometry.IsProper B.hom →
           (letI : Linear K A.left.Modules := modulesLinear K A
            letI : Linear K B.left.Modules := modulesLinear K B
            ∃ e : PerfectDerivedCategory A.left ≌ PerfectDerivedCategory B.left,
@@ -69,10 +71,11 @@ theorem exists_countable_relativeEquivalenceKernels (K : Type u) [Field K] [IsAl
                ∃ h : e.functor.CommShift ℤ,
                  letI := h
                  e.functor.IsTriangulated) →
-            ∃ (i : I) (s : Over.mk (𝟙 (Spec (.of K))) ⟶ S i),
+            ∃ (i : I) (s : Over.mk (𝟙 (AlgebraicGeometry.Spec (.of K))) ⟶ S i),
               Nonempty (A ≅ (Over.pullback s.left).obj (X i)) ∧
                 Nonempty (B ≅ (Over.pullback s.left).obj (Y i)) :=
   exists_countable_relativeEquivalenceKernels_of_parts K (fourierMukaiAgreesOnZeroDimensional K)
     (Stacks.AlgebraicGeometry.DerivedVarieties.Orlov.twistOfFixingZeroDimensional K)
 
 end AlgebraicGeometry
+end Stacks

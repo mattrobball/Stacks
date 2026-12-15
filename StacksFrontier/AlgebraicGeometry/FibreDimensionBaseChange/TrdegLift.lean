@@ -31,15 +31,17 @@ transcendence degree.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reading the local dimension of the fibre of the morphism of fibres induced by a commutative
 square does not depend on the equality used to place a point of the source in a fibre. -/
-private lemma ringKrullDim_stalk_fiber_fiberMap_of_apply_eq {U' U V' V : Scheme.{u}}
+private lemma ringKrullDim_stalk_fiber_fiberMap_of_apply_eq {U' U V' V : AlgebraicGeometry.Scheme.{u}}
     (f' : U' ⟶ V') (g' : U' ⟶ U) (g : V' ⟶ V) (f : U ⟶ V) (h : g' ≫ f = f' ≫ g)
     (u : U') (v : V') (e : f' u = v) :
     ringKrullDim (((fiberMap f' g' g f h v).fiber
@@ -53,42 +55,42 @@ private lemma ringKrullDim_stalk_fiber_fiberMap_of_apply_eq {U' U V' V : Scheme.
 
 /-- The morphism of fibres induced by a commutative square sits over the left vertical arrow of
 that square, read on points. -/
-public lemma fiberMap_fiberι_apply {U' U V' V : Scheme.{u}} (f' : U' ⟶ V') (g' : U' ⟶ U)
+public lemma fiberMap_fiberι_apply {U' U V' V : AlgebraicGeometry.Scheme.{u}} (f' : U' ⟶ V') (g' : U' ⟶ U)
     (g : V' ⟶ V) (f : U ⟶ V) (h : g' ≫ f = f' ≫ g) (v' : V') (a : f'.fiber v') :
     f.fiberι (g v') (fiberMap f' g' g f h v' a) = g' (f'.fiberι v' a) := by
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, fiberMap_fiberι f' g' g f h v']
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, fiberMap_fiberι f' g' g f h v']
 
 /-- Every point of a scheme is a specialisation of a point whose local ring is zero-dimensional. -/
-public lemma exists_specializes_ringKrullDim_stalk_eq_zero (Y : Scheme.{u}) (y : Y) :
+public lemma exists_specializes_ringKrullDim_stalk_eq_zero (Y : AlgebraicGeometry.Scheme.{u}) (y : Y) :
     ∃ z : Y, z ⤳ y ∧ ringKrullDim (Y.presheaf.stalk z) = 0 := by
-  obtain ⟨R, j, hj, hjy⟩ := Scheme.exists_affine_mem_range_and_range_subset
+  obtain ⟨R, j, hj, hjy⟩ := AlgebraicGeometry.Scheme.exists_affine_mem_range_and_range_subset
     (X := Y) (x := y) (show y ∈ (⊤ : Y.Opens) from trivial)
   obtain ⟨q, hq⟩ := Set.mem_range.mp hjy.1
   have : q.asIdeal.IsPrime := q.isPrime
   obtain ⟨p, hp, hpq⟩ := Ideal.exists_minimalPrimes_le
     (I := (⊥ : Ideal R)) (J := q.asIdeal) bot_le
   have : p.IsPrime := hp.isPrime
-  let p' : Spec R := ⟨p, hp.isPrime⟩
+  let p' : AlgebraicGeometry.Spec R := ⟨p, hp.isPrime⟩
   have hspec : j p' ⤳ j q :=
     j.isOpenEmbedding.isInducing.specializes_iff.mpr
       ((PrimeSpectrum.le_iff_specializes _ _).mp hpq)
   refine ⟨j p', hq ▸ hspec, ?_⟩
-  rw [ringKrullDim_stalk_eq_coheight, coheight_eq_of_isOpenImmersion j,
-    ← idealHeight_eq_coheight R p']
+  rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, AlgebraicGeometry.coheight_eq_of_isOpenImmersion j,
+    ← AlgebraicGeometry.idealHeight_eq_coheight R p']
   simp [p', Ideal.height_eq_zero_iff.mpr hp]
 
 /-- A point whose local ring is zero-dimensional has no proper generalisations. -/
-public lemma eq_of_specializes_of_ringKrullDim_stalk_eq_zero {Y : Scheme.{u}} {a b : Y}
+public lemma eq_of_specializes_of_ringKrullDim_stalk_eq_zero {Y : AlgebraicGeometry.Scheme.{u}} {a b : Y}
     (hab : a ⤳ b) (hb : ringKrullDim (Y.presheaf.stalk b) = 0) : a = b := by
   have hcb : Order.coheight b = 0 := by
-    rw [ringKrullDim_stalk_eq_coheight] at hb
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hb
     exact WithBot.coe_eq_coe.mp hb
-  exact (hab.antisymm (Scheme.le_iff_specializes.mp
-    ((Order.coheight_eq_zero.mp hcb) (Scheme.le_iff_specializes.mpr hab)))).eq
+  exact (hab.antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp
+    ((Order.coheight_eq_zero.mp hcb) (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hab)))).eq
 
 section BaseChange
 
-variable {X'' X' X S'' S' S : Scheme.{u}}
+variable {X'' X' X S'' S' S : AlgebraicGeometry.Scheme.{u}}
 
 /-- Let `f : X ⟶ S` be locally of finite type, let
 `g : S' ⟶ S` be surjective and let `f' : X' ⟶ S'` be the base change of `f`. A point `x : X`
@@ -97,14 +99,14 @@ in `X'` whose residue field has transcendence degree `r` over the residue field 
 `S'`. -/
 @[stacks 0H4W "part (1)", sga "2 XIV 2.1.1" "special case"]
 public theorem exists_preimage_preserving_residueField_trdeg {p : X' ⟶ X} {f' : X' ⟶ S'}
-    {f : X ⟶ S} {g : S' ⟶ S} (hpb : IsPullback p f' f g) [LocallyOfFiniteType f] [Surjective g]
+    {f : X ⟶ S} {g : S' ⟶ S} (hpb : IsPullback p f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.Surjective g]
     (r : ℕ) (x : X)
     (hr : letI := (f.residueFieldMap x).hom.toAlgebra
       Algebra.trdeg ↥(S.residueField (f x)) ↥(X.residueField x) = r) :
     ∃ (x' : X') (_hx : p x' = x),
       letI := (f'.residueFieldMap x').hom.toAlgebra
       Algebra.trdeg ↥(S'.residueField (f' x')) ↥(X'.residueField x') = r := by
-  obtain ⟨s', hgs⟩ := Scheme.Hom.surjective g (f x)
+  obtain ⟨s', hgs⟩ := AlgebraicGeometry.Scheme.Hom.surjective g (f x)
   obtain ⟨x', hx, hsx, -, htr⟩ :=
     exists_pullback_point_preserving_fibre_dimension_and_trdeg hpb s' x hgs.symm
   refine ⟨x', hx, ?_⟩
@@ -131,7 +133,7 @@ public theorem exists_common_preimage_of_preserved_trdeg {p : X' ⟶ X} {f' : X'
     {f : X ⟶ S} {g : S' ⟶ S} {q₁ q₂ : S'' ⟶ S'} {p₁ p₂ : X'' ⟶ X'} {f'' : X'' ⟶ S''}
     (hX' : IsPullback p f' f g) (_hS'' : IsPullback q₁ q₂ g g)
     (hX''₁ : IsPullback p₁ f'' f' q₁) (hX''₂ : IsPullback p₂ f'' f' q₂)
-    (hXX : IsPullback p₁ p₂ p p) [LocallyOfFiniteType f] (r d : ℕ) (x : X) (x₁' x₂' : X')
+    (hXX : IsPullback p₁ p₂ p p) [AlgebraicGeometry.LocallyOfFiniteType f] (r d : ℕ) (x : X) (x₁' x₂' : X')
     (hr : letI := (f.residueFieldMap x).hom.toAlgebra
       Algebra.trdeg ↥(S.residueField (f x)) ↥(X.residueField x) = r)
     (hx₁ : p x₁' = x) (hx₂ : p x₂' = x)
@@ -142,10 +144,10 @@ public theorem exists_common_preimage_of_preserved_trdeg {p : X' ⟶ X} {f' : X'
     ∃ x'' : X'', p₁ x'' = x₁' ∧ p₂ x'' = x₂' ∧
       (letI := (f''.residueFieldMap x'').hom.toAlgebra
        Algebra.trdeg ↥(S''.residueField (f'' x'')) ↥(X''.residueField x'') = d) := by
-  have : LocallyOfFiniteType f' := MorphismProperty.of_isPullback hX' inferInstance
-  have : LocallyOfFiniteType f'' := MorphismProperty.of_isPullback hX''₂ inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback hX' inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType f'' := MorphismProperty.of_isPullback hX''₂ inferInstance
   obtain ⟨z₀, hz₁, hz₂⟩ :=
-    Scheme.exists_preimage_of_isPullback hXX x₁' x₂' (hx₁.trans hx₂.symm)
+    AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hXX x₁' x₂' (hx₁.trans hx₂.symm)
   let s'' := f'' z₀
   have hs₁ : q₁ s'' = f' x₁' := (congr($(hX''₁.w) z₀)).symm.trans (congrArg f' hz₁)
   let φ := fiberMap f'' p₂ q₂ f' hX''₂.w s''
@@ -226,7 +228,7 @@ public theorem exists_common_preimage_of_preserved_trdeg {p : X' ⟶ X} {f' : X'
   let yx := (f''.fiberHomeo s'').symm ⟨x'', hxbase⟩
   have hyfiber : yx = a := by
     apply (f''.fiberι s'').isEmbedding.injective
-    rw [Scheme.Hom.fiberι_fiberHomeo_symm]
+    rw [AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm]
   have hzeroAtS : ringKrullDim ((φ.fiber (φ yx)).presheaf.stalk (φ.asFiber yx)) = 0 := by
     rwa [hyfiber]
   let φ' := fiberMap f'' p₂ q₂ f' hX''₂.w (f'' x'')
@@ -238,10 +240,10 @@ public theorem exists_common_preimage_of_preserved_trdeg {p : X' ⟶ X} {f' : X'
   dsimp only at hdim
   rw [hzero'', zero_add] at hdim
   let : Algebra.EssFiniteType ↥(S''.residueField (f'' x'')) ↥(X''.residueField x'') :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f'' x'')
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f'' x'')
   let : Algebra.EssFiniteType ↥(S'.residueField (f' (p₂ x'')))
       ↥(X'.residueField (p₂ x'')) :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f' (p₂ x''))
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f' (p₂ x''))
   calc
     @Algebra.trdeg _ _ _ _ (f''.residueFieldMap x'').hom.toAlgebra =
         @Algebra.trdeg _ _ _ _ (f'.residueFieldMap (p₂ x'')).hom.toAlgebra :=
@@ -262,7 +264,7 @@ public theorem exists_common_preimage_preserving_residueField_trdeg {p : X' ⟶ 
     {f : X ⟶ S} {g : S' ⟶ S} {q₁ q₂ : S'' ⟶ S'} {p₁ p₂ : X'' ⟶ X'} {f'' : X'' ⟶ S''}
     (hX' : IsPullback p f' f g) (hS'' : IsPullback q₁ q₂ g g)
     (hX''₁ : IsPullback p₁ f'' f' q₁) (hX''₂ : IsPullback p₂ f'' f' q₂)
-    (hXX : IsPullback p₁ p₂ p p) [LocallyOfFiniteType f] (r : ℕ) (x : X) (x₁' x₂' : X')
+    (hXX : IsPullback p₁ p₂ p p) [AlgebraicGeometry.LocallyOfFiniteType f] (r : ℕ) (x : X) (x₁' x₂' : X')
     (hr : letI := (f.residueFieldMap x).hom.toAlgebra
       Algebra.trdeg ↥(S.residueField (f x)) ↥(X.residueField x) = r)
     (hx₁ : p x₁' = x) (hx₂ : p x₂' = x)
@@ -279,3 +281,4 @@ public theorem exists_common_preimage_preserving_residueField_trdeg {p : X' ⟶ 
 end BaseChange
 
 end AlgebraicGeometry
+end Stacks

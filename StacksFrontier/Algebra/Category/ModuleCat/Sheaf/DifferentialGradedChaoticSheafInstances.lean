@@ -35,11 +35,13 @@ spelling.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe m u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 
@@ -48,7 +50,7 @@ section Triangulated
 variable {C : Type u} [Category.{u} C]
   [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   {Osharp : Sheaf (⊥ : GrothendieckTopology C) CommRingCat.{u}}
-  (A : DifferentialGradedAlgebra.{u, m} (toRingCat (⊥ : GrothendieckTopology C) Osharp))
+  (A : DifferentialGradedAlgebra.{u, m} (CategoryTheory.Sheaf.toRingCat (⊥ : GrothendieckTopology C) Osharp))
 
 /-- The translation functors of `K(Mod(A, d))` (Tag 0FS7), for `A` over `toRingCat ⊥ O`. -/
 @[instance_reducible]
@@ -114,7 +116,7 @@ section Linear
 
 variable {C : Type u} [Category.{u} C] {R : Type u} [CommRing R]
   (A : DifferentialGradedAlgebra.{u, u}
-    (toRingCat (⊥ : GrothendieckTopology C) (Stacks.PresheafOfModules.constCommRingSheaf R)))
+    (CategoryTheory.Sheaf.toRingCat (⊥ : GrothendieckTopology C) (Stacks.PresheafOfModules.constCommRingSheaf R)))
 
 /-- The `R`-linear structure on `Mod(A, d)` (Remark 0H1E), for `A` over the sheaf of rings
 underlying the constant sheaf of commutative rings with value `R`. -/
@@ -131,7 +133,7 @@ def toRingCatScalarEnd (r : R) (M : DifferentialGradedModule.{u, u, u} A) : M �
 theorem toRingCatScalarEnd_apply (r : R) (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ)
     (U : Cᵒᵖ) (x : (M.complex.X n).val.obj U) :
     ((toRingCatScalarEnd A r M).toHomologicalComplex.f n).val.app U x =
-      (show (toRingCat (⊥ : GrothendieckTopology C)
+      (show (CategoryTheory.Sheaf.toRingCat (⊥ : GrothendieckTopology C)
         (Stacks.PresheafOfModules.constCommRingSheaf R)).obj.obj U from r) • x :=
   rfl
 
@@ -165,3 +167,4 @@ example : Linear R (Chaotic.QC A).FullSubcategory := inferInstance
 end Linear
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

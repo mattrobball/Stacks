@@ -28,6 +28,7 @@ filtered colimits is the third assertion of `weaklyEtale_of_isLocalization_etale
 * [Stacks Project, Tag 092N](https://stacks.math.columbia.edu/tag/092N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,3 +46,4 @@ theorem Algebra.WeaklyEtale.of_isIndZariski {A B : Type u} [CommRing A] [CommRin
       infer_instance
 
 end
+end Stacks

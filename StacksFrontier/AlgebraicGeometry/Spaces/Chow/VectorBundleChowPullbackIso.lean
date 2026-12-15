@@ -46,15 +46,17 @@ Chow groups of Stacks 0EQ6 at the canonical embeddings of Stacks 0ENK
 * [Stacks Project, Tag 0ERG](https://stacks.math.columbia.edu/tag/0ERG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_infinityLocusIso
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 
@@ -250,7 +252,7 @@ end Iso
 
 section RankZero
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
     (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F 0]
@@ -259,7 +261,7 @@ omit [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank F 0] in
 /-- On an affine chart `V` on which `ℰ` is free of rank `0`, the projection `E ×_W V ⟶ V` of the
 vector bundle is an isomorphism: it is `𝐀^0_V ⟶ V`. -/
 theorem isIso_vectorBundleChartHom_of_rank_zero (V : SmallEtale B S hS W.obj)
-    [IsAffine (chartScheme V)] {ι : Type u}
+    [AlgebraicGeometry.IsAffine (chartScheme V)] {ι : Type u}
     (e : F.over V ≅ SheafOfModules.free (R := (structureRingSheaf B S hS W).over V) ι)
     (ε : ι ≃ Fin 0) : IsIso (vectorBundleChartHom B S hS W F V) := by
   have : IsEmpty ι := ε.isEmpty
@@ -283,7 +285,7 @@ theorem isIso_vectorBundleProjection_of_rank_zero :
     exists_trivializing_affine_chart_of_rank B S hS W F 0
       (pointsMap B S hS (yoneda.obj P.U) P.toSpace (a k))
   have hiso : ∀ x, IsIso (vectorBundleChartHom B S hS W F (V x)) := fun x =>
-    have : IsAffine (chartScheme (V x)) := hV x
+    have : AlgebraicGeometry.IsAffine (chartScheme (V x)) := hV x
     isIso_vectorBundleChartHom_of_rank_zero B S hS W F (V x) (e x) (ε x)
   have hcov : ∀ p : points B S hS W.obj, ∃ k,
       p ∈ Set.range (pointsMap B S hS _ (V k).obj.hom) := fun p => by
@@ -293,7 +295,7 @@ theorem isIso_vectorBundleProjection_of_rank_zero :
     refine ((chartSchemeToPoints_eq_pointsMap_pointsEquivScheme_symm B S hS W.obj (V _)
       (z _)).symm.trans (hz _)).trans ?_
     exact congrArg _ ((Equiv.ofBijective _ _).symm_apply_apply a')
-  refine Presheaf.isIso_of_isPullback_family (BigFppfOver.topology B S hS)
+  refine CategoryTheory.Presheaf.isIso_of_isPullback_family (BigFppfOver.topology B S hS)
     (vectorBundle B S hS W F).obj.left.property.isSheaf W.property.isSheaf
     (vectorBundleProjection B S hS W F).hom (𝟙 W.obj) (vectorBundleProjection B S hS W F).hom
     (Category.comp_id _) (fun x => (V x).obj.hom)
@@ -431,3 +433,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

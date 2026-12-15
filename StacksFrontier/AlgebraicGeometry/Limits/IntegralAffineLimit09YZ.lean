@@ -54,13 +54,15 @@ appended to it is cancelled because both properties respect isomorphisms.
 * [Stacks Project, Tag 086N](https://stacks.math.columbia.edu/tag/086N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 09YZ] for an affine base.** An integral morphism of schemes whose target is
 affine exhibits its source as the limit of a directed inverse system of schemes finite and of
@@ -71,31 +73,31 @@ quasi-separatedness of [Stacks, Tag 09YZ], so this is not the tag and carries no
 tag's own statement is
 `Stacks.AlgebraicGeometry.Tag0817PartTwo.nonempty_integralLimitPresentation`, which carries
 `@[stacks 09YZ]`. -/
-theorem nonempty_integralLimitPresentation_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsIntegralHom f] [IsAffine S] : Nonempty (IntegralLimitPresentation f) := by
-  have : IsAffine X := isAffine_of_isAffineHom f
-  have hint : (f.appTop).hom.IsIntegral := IsIntegralHom.isIntegral_app f ⊤ (isAffineOpen_top S)
+theorem nonempty_integralLimitPresentation_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsIntegralHom f] [AlgebraicGeometry.IsAffine S] : Nonempty (IntegralLimitPresentation f) := by
+  have : AlgebraicGeometry.IsAffine X := AlgebraicGeometry.isAffine_of_isAffineHom f
+  have hint : (f.appTop).hom.IsIntegral := AlgebraicGeometry.IsIntegralHom.isIntegral_app f ⊤ (AlgebraicGeometry.isAffineOpen_top S)
   obtain ⟨Λ, hΛ, hΛne, hΛdir, D, t, c, hcolim, hfin, hfp, hcompat⟩ :=
     Stacks.RingTheory.IntegralFiniteColimit.exists_isColimit_finite_finitePresentation
       f.appTop hint
-  have hstage (i : Λᵒᵖ) : IsFinite (Spec.map (t.app i.unop) ≫ S.isoSpec.inv) :=
-    have := (IsFinite.SpecMap_iff (t.app i.unop)).mpr (hfin i.unop)
+  have hstage (i : Λᵒᵖ) : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map (t.app i.unop) ≫ S.isoSpec.inv) :=
+    have := (AlgebraicGeometry.IsFinite.SpecMap_iff (t.app i.unop)).mpr (hfin i.unop)
     inferInstance
   have hstagefp (i : Λᵒᵖ) :
-      LocallyOfFinitePresentation (Spec.map (t.app i.unop) ≫ S.isoSpec.inv) :=
-    have := (LocallyOfFinitePresentation.SpecMap_iff (t.app i.unop)).mpr (hfp i.unop)
+      AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map (t.app i.unop) ≫ S.isoSpec.inv) :=
+    have := (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff (t.app i.unop)).mpr (hfp i.unop)
     inferInstance
   refine ⟨{
     indexType := Λ
     indexPreorder := hΛ
     indexNonempty := hΛne
     indexDirected := hΛdir
-    diagram := D.op ⋙ Scheme.Spec
+    diagram := D.op ⋙ AlgebraicGeometry.Scheme.Spec
     structureMap :=
-      { app := fun i => Spec.map (t.app i.unop) ≫ S.isoSpec.inv
+      { app := fun i => AlgebraicGeometry.Spec.map (t.app i.unop) ≫ S.isoSpec.inv
         naturality := fun i j u => ?_ }
     limitCone :=
-      { app := fun i => X.isoSpec.hom ≫ Spec.map (c.app i.unop)
+      { app := fun i => X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (c.app i.unop)
         naturality := fun i j u => ?_ }
     compatible := ?_
     isLimit := ?_
@@ -105,24 +107,25 @@ theorem nonempty_integralLimitPresentation_of_isAffine {X S : Scheme.{u}} (f : X
       exact ⟨hstagefp i, inferInstance, inferInstance⟩ }⟩
   · have h := t.naturality u.unop
     simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp] at h
-    simp only [Functor.comp_map, Functor.op_map, Scheme.Spec_map, Quiver.Hom.unop_op,
-      Functor.const_obj_map, ← Category.assoc, ← Spec.map_comp, ← h]
+    simp only [Functor.comp_map, Functor.op_map, AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op,
+      Functor.const_obj_map, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← h]
     exact (Category.comp_id _).symm
   · have h := c.naturality u.unop
     simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id] at h
-    simp only [Functor.comp_map, Functor.op_map, Scheme.Spec_map, Quiver.Hom.unop_op,
-      Functor.const_obj_map, Category.assoc, ← Spec.map_comp, h]
+    simp only [Functor.comp_map, Functor.op_map, AlgebraicGeometry.Scheme.Spec_map, Quiver.Hom.unop_op,
+      Functor.const_obj_map, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, h]
     exact Category.id_comp _
   · intro i
-    have h : Spec.map (c.app i.unop) ≫ Spec.map (t.app i.unop) = Spec.map f.appTop := by
-      rw [← Spec.map_comp, hcompat i.unop]
-    rw [Category.assoc, ← Category.assoc (Spec.map (c.app i.unop)), h, Scheme.isoSpec_hom,
-      ← Category.assoc, ← Scheme.toSpecΓ_naturality f, Category.assoc]
-    simp [← Scheme.isoSpec_hom]
-  · refine IsLimit.ofIsoLimit (isLimitOfPreserves Scheme.Spec hcolim.op)
+    have h : AlgebraicGeometry.Spec.map (c.app i.unop) ≫ AlgebraicGeometry.Spec.map (t.app i.unop) = AlgebraicGeometry.Spec.map f.appTop := by
+      rw [← AlgebraicGeometry.Spec.map_comp, hcompat i.unop]
+    rw [Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map (c.app i.unop)), h, AlgebraicGeometry.Scheme.isoSpec_hom,
+      ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality f, Category.assoc]
+    simp [← AlgebraicGeometry.Scheme.isoSpec_hom]
+  · refine IsLimit.ofIsoLimit (isLimitOfPreserves AlgebraicGeometry.Scheme.Spec hcolim.op)
       (Cone.ext X.isoSpec.symm fun i => ?_)
     simp
 
 end AlgebraicGeometry
 
 end
+end Stacks

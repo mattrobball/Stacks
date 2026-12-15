@@ -28,9 +28,10 @@ This file discharges that input, leaving the affine-chart comparison as a hypoth
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 attribute [local instance] AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteLimits
 attribute [local instance] AlgebraicGeometry.RingedSpace.restrictModules_preservesFiniteColimits
@@ -63,3 +64,4 @@ theorem isPerfect_derivedEta_obj_of_isGoodTriple (S : ComplexAndDivisorSituation
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

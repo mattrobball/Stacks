@@ -38,15 +38,17 @@ as an algebraic stack, which it is by Quot, Theorem 0D4X.
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedAlgebraicity
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
 
 /-- **Square-zero towers of `𝒫olarized` are effective**, in the sense of hypothesis (4) of
 Stacks 0CXU. -/
@@ -78,8 +80,9 @@ theorem isAlgebraicStack_polarized :
 end AlgebraicGeometry.PolarizedAlgebraicity
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
 
 /-- **`𝒫olarized` as an algebraic stack.** The stack of polarized proper schemes over `Spec(ℤ)`
 as an object of the 2-category of algebraic stacks. -/
@@ -102,3 +105,4 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_polarizedAlgebraicSta
 end AlgebraicGeometry
 
 end
+end Stacks

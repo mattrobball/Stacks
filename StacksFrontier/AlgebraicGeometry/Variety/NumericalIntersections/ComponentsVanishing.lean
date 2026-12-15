@@ -63,13 +63,15 @@ number — is zero.
 * [Stacks Project, Tag 0BEM](https://stacks.math.columbia.edu/tag/0BEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] twistedSheaf_isCoherent isCoherent_pushforward_of_isClosedImmersion
   Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent
@@ -80,14 +82,14 @@ attribute [local instance] twistedSheaf_isCoherent isCoherent_pushforward_of_isC
 dimension exactly `d`, carrying their reduced induced closed-subscheme structures.  When
 `dim Supp ℱ ≤ d` these are the irreducible components of `Supp ℱ` of dimension `d`: no
 irreducible closed subset of `Supp ℱ` can strictly contain one of them. -/
-public abbrev DimIntegralSubscheme {X : Scheme.{u}} (F : X.Modules) (d : ℕ) : Type u :=
-  {Z : X.IdealSheafData // IsIntegral Z.subscheme ∧
-    (Z.support : Set X) ⊆ _root_.SheafOfModules.supp F ∧
+public abbrev DimIntegralSubscheme {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (d : ℕ) : Type u :=
+  {Z : X.IdealSheafData // AlgebraicGeometry.IsIntegral Z.subscheme ∧
+    (Z.support : Set X) ⊆ SheafOfModules.supp F ∧
     topologicalKrullDim Z.subscheme = (d : WithBot ℕ∞)}
 
 namespace DimIntegralSubscheme
 
-variable {X : Scheme.{u}} {F : X.Modules} {d : ℕ}
+variable {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules} {d : ℕ}
 
 /-- The generic point of a `d`-dimensional integral component of `Supp ℱ`, read as a point of
 the ambient scheme. -/
@@ -106,23 +108,23 @@ end DimIntegralSubscheme
 /-- **A support of dimension less than `d` has no integral closed subscheme of dimension `d`.**
 Such a subscheme has the dimension of its underlying closed subset of `X`, and that subset sits
 inside `Supp ℱ`, whose dimension is smaller. -/
-public theorem isEmpty_dimIntegralSubscheme_of_topologicalKrullDim_lt {X : Scheme.{u}}
+public theorem isEmpty_dimIntegralSubscheme_of_topologicalKrullDim_lt {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) {d : ℕ}
-    (h : topologicalKrullDim (_root_.SheafOfModules.supp F) < (d : WithBot ℕ∞)) :
+    (h : topologicalKrullDim (SheafOfModules.supp F) < (d : WithBot ℕ∞)) :
     IsEmpty (DimIntegralSubscheme F d) := by
   refine ⟨fun W => absurd W.property.2.2 (ne_of_lt ?_)⟩
   calc topologicalKrullDim W.val.subscheme
       = topologicalKrullDim (W.val.support : Set X) := (topologicalKrullDim_support_eq W.val).symm
-    _ ≤ topologicalKrullDim (_root_.SheafOfModules.supp F) :=
+    _ ≤ topologicalKrullDim (SheafOfModules.supp F) :=
         (Topology.IsEmbedding.inclusion W.property.2.1).isInducing.topologicalKrullDim_le
     _ < (d : WithBot ℕ∞) := h
 
 /-- The support of the pushforward of the structure sheaf along a closed immersion `i : Z ⟶ X` has
 the dimension of `Z`. -/
-private theorem topologicalKrullDim_supp_pushforward_unitModule {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] :
-    topologicalKrullDim (_root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) =
+private theorem topologicalKrullDim_supp_pushforward_unitModule {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] :
+    topologicalKrullDim (SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) =
         topologicalKrullDim Z := by
   rw [Stacks.Chow.supp_pushforwardStructureSheaf i, topologicalKrullDim_range_eq i]
 
@@ -135,20 +137,20 @@ private theorem topologicalKrullDim_supp_pushforward_unitModule {X Z : Scheme.{u
 This is the degenerate half of the tag: `Z` has no irreducible component of dimension `d`, so
 the weighted sum over those components is empty, and the intersection number has to vanish. -/
 public theorem intersectionNumber_eq_zero_of_topologicalKrullDim_lt (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞))
     (hlt : topologicalKrullDim Z < (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] :
     intersectionNumber k f i d hd L = 0 := by
-  have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hZcoh : (Stacks.Ample.unitModule Z).IsCoherent :=
+  have hln : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hZcoh : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule Z)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k (i ≫ f)
-  have hFcoh : ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsCoherent :=
+  have hFcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
     isCoherent_pushforward_of_isClosedImmersion i (Stacks.Ample.unitModule Z)
   have hdimF := topologicalKrullDim_supp_pushforward_unitModule i ▸ hlt
   obtain ⟨P, hPdeg, hPeval⟩ :=
     exists_eulerPolynomial_twistedSheaf_of_isProper k f L
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) hFcoh
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) hFcoh
   have hPlt : P = 0 ∨ P.totalDegree < d :=
     hPdeg.imp_right fun h => by exact_mod_cast lt_of_le_of_lt h hdimF
   have hdegle : P.totalDegree ≤ d := by
@@ -170,7 +172,7 @@ public theorem intersectionNumber_eq_zero_of_topologicalKrullDim_lt (k : Type u)
   have hP : ∀ n : Fin d → ℤ, MvPolynomial.eval (fun j => (n j : ℚ)) P =
       ((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun j => (Scheme.Modules.pullback i).obj (L j)) n)
+          (fun j => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L j)) n)
         (isCoherent_twistedSheafUnitPullback k f i L n) : ℤ) : ℚ) := by
     intro n
     rw [hPeval n]
@@ -197,19 +199,19 @@ being then the top-dimensional ones; for `dim Z < d` both sides are zero, the su
 empty. -/
 @[stacks 0BES]
 public theorem intersectionNumber_eq_sum_dimComponents (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z ≤ (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)] :
     intersectionNumber k f i d hd L =
       ∑ᶠ W : DimIntegralSubscheme
-          ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) d,
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) d,
         Stacks.Chow.sheafMultiplicity
-            ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) W.genericPt *
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) W.genericPt *
           intersectionNumber k f W.val.subschemeι d W.topologicalKrullDim_le L := by
   rcases lt_or_eq_of_le hd with hlt | heq
   · -- No component has dimension `d`: the sum is empty and the intersection number vanishes.
     have : IsEmpty (DimIntegralSubscheme
-        ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) d) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) d) :=
       isEmpty_dimIntegralSubscheme_of_topologicalKrullDim_lt _
         (topologicalKrullDim_supp_pushforward_unitModule i ▸ hlt)
     rw [intersectionNumber_eq_zero_of_topologicalKrullDim_lt k f i d hd hlt L,
@@ -217,9 +219,9 @@ public theorem intersectionNumber_eq_sum_dimComponents (k : Type u) [Field k]
   · -- The components of dimension `d` are the top-dimensional ones.
     have hdimF := (topologicalKrullDim_supp_pushforward_unitModule i).trans heq
     let e : DimIntegralSubscheme
-        ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) d ≃
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) d ≃
         TopDimIntegralSubscheme
-          ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) :=
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) :=
       { toFun := fun W => ⟨W.val, W.property.1, W.property.2.1, by rw [hdimF]; exact W.property.2.2⟩
         invFun := fun W => ⟨W.val, W.property.1, W.property.2.1,
             by rw [← hdimF]; exact W.property.2.2⟩
@@ -231,3 +233,4 @@ public theorem intersectionNumber_eq_sum_dimComponents (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

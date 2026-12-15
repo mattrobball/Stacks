@@ -26,6 +26,7 @@ identifies `∐ (B ×_S X i)` with `B ×_S c.pt`.
   projection.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -98,3 +99,4 @@ theorem coproductPullbackIso_ι_snd (X : I → C) (f : ∀ i, X i ⟶ S) (c : Co
 end CategoryTheory.Limits
 
 end
+end Stacks

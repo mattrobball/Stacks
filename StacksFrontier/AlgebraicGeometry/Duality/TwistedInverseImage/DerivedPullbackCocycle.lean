@@ -56,7 +56,7 @@ here without change.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
-open RingedSpaceModuleAdjunction (ModuleSheaves modulePushforward modulePullback
+open _root_.Stacks.RingedSpaceModuleAdjunction (ModuleSheaves modulePushforward modulePullback
   modulePushforwardComp modulePullbackPushforwardAdjunction)
 open Stacks.DerivedPullback.Composition
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPullbackComparison)

@@ -114,15 +114,17 @@ which is the shape Stacks 0CVY produces.
 * [Stacks Project, Tag 0CVY](https://stacks.math.columbia.edu/tag/0CVY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The ideal of a point of the base -/
 
@@ -181,7 +183,7 @@ theorem basePointIdeal_le_of_mem_closure {I : Ideal Γ(S, ⊤)} (T : Set S) {s :
 
 namespace ModuleMapFlatTargetSituation
 
-variable [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
+variable [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
 
 /-- The test scheme of the fibre over a point of the base is the test scheme of the object
 `\Spec κ(s)` of the big fppf category: both are the unique morphism to the final algebraic space
@@ -200,7 +202,7 @@ affine test object `\Spec κ(s)`; the fibre test scheme of `s` is the base test 
 object by `AlgebraicGeometry.Space.ModuleMapFlatTargetSituation.fibreTest_eq_baseTest`. -/
 theorem forall_mem_basePointIdeal_smul_top_of_fibreMapEqZero (s : S)
     (hzero : D.FibreMapEqZero B S hS s) (V : SmallEtale B S hS D.X.obj)
-    (hV : IsAffine (chartScheme V)) :
+    (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     letI : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
       Module.compHom _ (chartToBaseRingHom B S hS D.X V)
     ∀ m : D.F.val.obj (op V),
@@ -208,7 +210,7 @@ theorem forall_mem_basePointIdeal_smul_top_of_fibreMapEqZero (s : S)
         basePointIdeal B S hS s •
           (⊤ : Submodule Γ(S, ⊤) (D.G.val.obj (op V) : Type u)) :=
   D.val_app_mem_ker_smul_top_of_isZeroAt B S hS (specResidueFieldOver B S hS s) V hzero
-    (isAffine_Spec (S.residueField s)) hV
+    (AlgebraicGeometry.isAffine_Spec (S.residueField s)) hV
 
 /-! ### From the sections over the affine charts back to `u_s = 0` -/
 
@@ -222,7 +224,7 @@ factorisation of `\Spec κ(s) ⟶ S` through `Z` that `J ⊆ 𝔭_s` provides. -
 theorem fibreMapEqZero_of_forall_mem_smul_top (s : S) (J : Ideal Γ(S, ⊤))
     (hJ : J ≤ basePointIdeal B S hS s)
     (h : ∀ V : SmallEtale B S hS D.X.obj,
-      IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS D.X.obj ⋙ BigFppfOver.toScheme B S hS).obj V) →
       letI : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
         Module.compHom _ (chartToBaseRingHom B S hS D.X V)
       ∀ m : D.F.val.obj (op V), (D.u.val.app (op V)).hom m ∈
@@ -253,7 +255,7 @@ and the backward one from
 `AlgebraicGeometry.Space.ModuleMapFlatTargetSituation.fibreMapEqZero_of_forall_mem_smul_top`. -/
 theorem fibreMapEqZero_of_mem_closure_of_forall_chart
     (T : Set S) (s : S)
-    (hchart : ∀ V : SmallEtale B S hS D.X.obj, IsAffine (chartScheme V) →
+    (hchart : ∀ V : SmallEtale B S hS D.X.obj, AlgebraicGeometry.IsAffine (chartScheme V) →
       letI : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
         Module.compHom _ (chartToBaseRingHom B S hS D.X V)
       (∀ t ∈ T, ∀ m : D.F.val.obj (op V), (D.u.val.app (op V)).hom m ∈
@@ -287,7 +289,7 @@ The hypothesis `hproj` is **not** one of the hypotheses of Stacks 0CWB: the sour
 projectivity étale locally over the base from finite presentation, by Stacks 0CVY.  See the
 implementation notes of this file. -/
 theorem fibreMapEqZero_of_mem_closure_of_projective_sections
-    (hproj : ∀ V : SmallEtale B S hS D.X.obj, IsAffine (chartScheme V) →
+    (hproj : ∀ V : SmallEtale B S hS D.X.obj, AlgebraicGeometry.IsAffine (chartScheme V) →
       letI : Module Γ(S, ⊤) (D.G.val.obj (op V) : Type u) :=
         Module.compHom _ (chartToBaseRingHom B S hS D.X V)
       Module.Projective Γ(S, ⊤) (D.G.val.obj (op V) : Type u))
@@ -313,3 +315,4 @@ end ModuleMapFlatTargetSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

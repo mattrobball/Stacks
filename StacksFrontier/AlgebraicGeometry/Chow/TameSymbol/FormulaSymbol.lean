@@ -72,7 +72,7 @@ hypothesis of Stacks 0EAT.
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v w
 
@@ -98,13 +98,13 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [Ring.Kr
   [∀ q : MaximalSpectrum B, IsLocalHom (algebraMap A (Localization.AtPrime q.asIdeal))]
   [∀ q : MaximalSpectrum B, IsNoetherianRing (Localization.AtPrime q.asIdeal)]
   [∀ q : MaximalSpectrum B, Ring.KrullDimLE 1 (Localization.AtPrime q.asIdeal)]
-  {r : ℕ} {a : Fin r → A} (P : TameSymbolPreparation a B) (hunit : ¬ ∀ i, IsUnit (a i))
+  {r : ℕ} {a : Fin r → A} (P : Stacks.AlgebraicGeometry.TameSymbolPreparation a B) (hunit : ¬ ∀ i, IsUnit (a i))
 
 /-- **The tame symbol of Stacks 0EAH at a maximal ideal of the extension of a preparation.** The
 localization `B_𝔮` has Krull dimension exactly one, its maximal ideal containing the local
 parameter of the preparation, a nonzerodivisor; this is
 `Stacks.Chow.regularTameSymbolOfKrullDimOne` of `B_𝔮`. -/
-noncomputable def localSymbol (q : MaximalSpectrum B) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.localSymbol (q : MaximalSpectrum B) :
     RegularTameSymbol (Localization.AtPrime q.asIdeal) :=
   regularTameSymbolOfKrullDimOne (ringKrullDim_eq_one_of_mem_maximalIdeal
     (isRegular_iff_mem_nonZeroDivisors.mp (P.parameter_isRegular q.asIdeal))
@@ -115,14 +115,14 @@ variable (hass : ¬ IsAssociatedPrime (maximalIdeal A) B)
 /-- **The tame symbol on `A` that a preparation gives, on pairs of nonzerodivisors.** It is the
 norm pushforward of Stacks 0EAT of the tame symbols
 `AlgebraicGeometry.TameSymbolPreparation.localSymbol` of the localizations `B_𝔮`. -/
-noncomputable def baseSymbol : RegularTameSymbol A :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.baseSymbol : RegularTameSymbol A :=
   normPushforward hass (P.localSymbol hunit) P.algebraMap_injective
     P.quotient_annihilated_by_maximalIdeal_power
 
 /-- **On the prepared family the tame symbol of
 `AlgebraicGeometry.TameSymbolPreparation.baseSymbol` is the product formula of Stacks 0EAQ**, that
 is, `AlgebraicGeometry.TameSymbolPreparation.symbolValue`. -/
-theorem baseSymbol_apply (i j : Fin r) (x y : nonZeroDivisors A)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.baseSymbol_apply (i j : Fin r) (x y : nonZeroDivisors A)
     (hx : (x : A) = a i) (hy : (y : A) = a j) :
     P.baseSymbol hunit hass x y = P.symbolValue i j :=
   normPushforward_apply_eq_symbolValue hass (P.localSymbol hunit) P.algebraMap_injective
@@ -133,7 +133,7 @@ include hunit hass
 /-- **Stacks 0EAL for the product formula of Stacks 0EAQ, in the first argument.**
 `∂_A(a a', b) = ∂_A(a, b) ∂_A(a', b)` whenever the prepared family contains `a`, `a'`, their
 product and `b`. -/
-theorem symbolValue_mul_left (i i' k j : Fin r) (x x' y : nonZeroDivisors A)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_mul_left (i i' k j : Fin r) (x x' y : nonZeroDivisors A)
     (hx : (x : A) = a i) (hx' : (x' : A) = a i') (hy : (y : A) = a j)
     (hk : a k = a i * a i') :
     P.symbolValue k j = P.symbolValue i j * P.symbolValue i' j := by
@@ -146,7 +146,7 @@ theorem symbolValue_mul_left (i i' k j : Fin r) (x x' y : nonZeroDivisors A)
 /-- **Stacks 0EAL for the product formula of Stacks 0EAQ, in the second argument.**
 `∂_A(a, b b') = ∂_A(a, b) ∂_A(a, b')` whenever the prepared family contains `a`, `b`, `b'` and the
 product of the last two. -/
-theorem symbolValue_mul_right (i j j' k : Fin r) (x y y' : nonZeroDivisors A)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_mul_right (i j j' k : Fin r) (x y y' : nonZeroDivisors A)
     (hx : (x : A) = a i) (hy : (y : A) = a j) (hy' : (y' : A) = a j')
     (hk : a k = a j * a j') :
     P.symbolValue i k = P.symbolValue i j * P.symbolValue i j' := by
@@ -158,13 +158,13 @@ theorem symbolValue_mul_right (i j j' k : Fin r) (x y y' : nonZeroDivisors A)
 
 /-- **Stacks 0EAM for the product formula of Stacks 0EAQ.** `∂_A(b, b) = (-1)^m` with
 `m = length_A(A/bA)`. -/
-theorem symbolValue_self (i : Fin r) (x : nonZeroDivisors A) (hx : (x : A) = a i) :
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_self (i : Fin r) (x : nonZeroDivisors A) (hx : (x : A) = a i) :
     P.symbolValue i i = (-1) ^ (Ring.ord A (a i)).toNat := by
   rw [← P.baseSymbol_apply hunit hass i i x x hx hx, (P.baseSymbol hunit hass).self x, hx]
 
 /-- **Stacks 0EAN for the product formula of Stacks 0EAQ.** `∂_A(u, b) = ū^m` with
 `m = length_A(A/bA)`, for `u` a unit of `A`. -/
-theorem symbolValue_unit_left (i j : Fin r) (x y : nonZeroDivisors A)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_unit_left (i j : Fin r) (x y : nonZeroDivisors A)
     (hx : (x : A) = a i) (hy : (y : A) = a j) (u : Aˣ) (hu : a i = u) :
     P.symbolValue i j =
       Units.map (residue A).toMonoidHom u ^ (Ring.ord A (a j)).toNat := by
@@ -174,7 +174,7 @@ theorem symbolValue_unit_left (i j : Fin r) (x y : nonZeroDivisors A)
 /-- **Stacks 0EAP for the product formula of Stacks 0EAQ.**
 `∂_A(a, b - a) ∂_A(b, b) = ∂_A(b, b - a) ∂_A(a, b)` whenever the prepared family contains `a`, `b`
 and `b - a`. -/
-theorem symbolValue_steinberg (i j k : Fin r) (x y z : nonZeroDivisors A)
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_steinberg (i j k : Fin r) (x y z : nonZeroDivisors A)
     (hx : (x : A) = a i) (hy : (y : A) = a j) (hz : (z : A) = a k)
     (hk : a k = a j - a i) :
     P.symbolValue i k * P.symbolValue j j = P.symbolValue j k * P.symbolValue i j := by
@@ -188,14 +188,14 @@ theorem symbolValue_steinberg (i j k : Fin r) (x y z : nonZeroDivisors A)
 `∂_A : Q(A)^* × Q(A)^* → κ(𝔪)^*` of Stacks 0EAH, satisfying Stacks 0EAI, 0EAJ and 0EAK, obtained
 by extending `AlgebraicGeometry.TameSymbolPreparation.baseSymbol` to the units of the total ring of
 fractions. -/
-noncomputable def fractionTameSymbol (Q : Type*) [CommRing Q] [Algebra A Q]
+noncomputable def _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.fractionTameSymbol (Q : Type*) [CommRing Q] [Algebra A Q]
     [IsFractionRing A Q] : Stacks.Chow.TameSymbol A Q :=
   (P.baseSymbol hunit hass).extend Q
 
 /-- On the prepared family the map of
 `AlgebraicGeometry.TameSymbolPreparation.fractionTameSymbol` is the product formula of
 Stacks 0EAQ. -/
-theorem fractionTameSymbol_regularFractionUnit (Q : Type*) [CommRing Q] [Algebra A Q]
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.fractionTameSymbol_regularFractionUnit (Q : Type*) [CommRing Q] [Algebra A Q]
     [IsFractionRing A Q] (i j : Fin r) (x y : nonZeroDivisors A)
     (hx : (x : A) = a i) (hy : (y : A) = a j) :
     P.fractionTameSymbol hunit hass Q (regularFractionUnit x) (regularFractionUnit y) =
@@ -208,7 +208,7 @@ omit [Module.Finite A B] in
 preparations of the same family, one over `A ⊆ B` and one over a finite refinement `A ⊆ C` of it
 satisfying the hypotheses of Stacks 0EAT at the maximal ideals of `B`, give the same value of the
 product formula of Stacks 0EAQ. -/
-theorem symbolValue_eq_symbolValue_of_refinement
+theorem _root_.Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_symbolValue_of_refinement
     {C : Type w} [CommRing C] [Algebra A C] [Module.Finite A C] [Fintype (MaximalSpectrum C)]
     [∀ s : MaximalSpectrum C, IsLocalHom (algebraMap A (Localization.AtPrime s.asIdeal))]
     [∀ s : MaximalSpectrum C, IsNoetherianRing (Localization.AtPrime s.asIdeal)]
@@ -236,10 +236,10 @@ theorem symbolValue_eq_symbolValue_of_refinement
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))) ≤
         LinearMap.range (Algebra.linearMap (Localization.AtPrime q.asIdeal)
           (Localization (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl))))
-    (PC : TameSymbolPreparation a C) (i j : Fin r)
+    (PC : Stacks.AlgebraicGeometry.TameSymbolPreparation a C) (i j : Fin r)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     P.symbolValue i j = PC.symbolValue i j :=
-  (symbolValue_eq_normPushforward hass hC hfibre (PC.localSymbol hunit)
+  (Stacks.AlgebraicGeometry.TameSymbolPreparation.symbolValue_eq_normPushforward hass hC hfibre (PC.localSymbol hunit)
         PC.algebraMap_injective PC.quotient_annihilated_by_maximalIdeal_power
         hinjFibre hquotFibre P i j x y hx hy).trans
     (PC.baseSymbol_apply hunit hC i j x y hx hy)

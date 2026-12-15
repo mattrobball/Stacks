@@ -54,11 +54,12 @@ the first arrow of the conormal sequence of [Stacks Project, Tag 01UZ].
   whose first arrow the connecting morphism is being compared with.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃
 
-open Algebra MvPolynomial TensorProduct
+open _root_.Algebra MvPolynomial TensorProduct
 
 namespace NaiveCotangent
 
@@ -187,3 +188,4 @@ theorem toKaehler_baseChange_neg_basis (f : B) :
 end NaiveCotangent
 
 end
+end Stacks

@@ -32,6 +32,7 @@ extension of `K` of degree at most `d` embeds: the extension of degree `d!`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- **The residue field at a maximal ideal of a finitely generated `ℤ`-algebra is finite.**
@@ -95,3 +96,4 @@ theorem FiniteField.exists_algHom_of_finrank_le (K : Type u) [Field K] [Finite K
     exact Nat.dvd_factorial Module.finrank_pos hL
   obtain ⟨φ⟩ := FiniteField.nonempty_algHom_of_finrank_dvd hdvd
   exact ⟨ULift.algEquiv.symm.toAlgHom.comp φ⟩
+end Stacks

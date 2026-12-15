@@ -117,7 +117,7 @@ fill-in on the third leg, so the compatibility needs the separate argument made 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.ExtProjectionFormula
 open Stacks.Cohomology.PerfectInternalHomPushforward (derivedSheafHomObj)
 open Stacks.Cohomology.ProperSupportPerfection (derivedPushforwardOX)
@@ -220,8 +220,8 @@ identification [Stacks, Tag 08DE], and whose other two fields are the source's a
 `E^∨` and `𝒢`.  The compatibility with boundary maps is not part of this statement; the tag in full,
 unconditional and with boundary maps, is
 `Stacks.Cohomology.ExtPerfectProjection.extIso_qcoh_boundary`. -/
-def extCohomologyIsoSheafHom (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
-    (hdual : RingedSpace.IsPerfect (X := X.toRingedSpace) E → DualSheafHomData E)
+def extCohomologyIsoSheafHom (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (hdual : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E → DualSheafHomData E)
     (h : ExtProjectionInput f (hdual hE).dual G) (i : ℤ) :
     baseTensorSheafHomFunctor f E G ⋙ cohomologyOnBase S i ≅
       extFunctor f E G ⋙ cohomologyOnSource f i :=
@@ -249,8 +249,8 @@ abbrev quasicoherentInclusion (Z : Scheme.{u}) :
 restricted along the inclusion of the quasi-coherent `𝒪_S`-modules.  The restriction carries no
 information beyond `extCohomologyIsoSheafHom`, which holds for every `𝒪_S`-module; it is
 recorded because quasi-coherence is a hypothesis of the source. -/
-def extCohomologyIsoQuasicoherent (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E)
-    (hdual : RingedSpace.IsPerfect (X := X.toRingedSpace) E → DualSheafHomData E)
+def extCohomologyIsoQuasicoherent (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E)
+    (hdual : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) E → DualSheafHomData E)
     (h : ExtProjectionInput f (hdual hE).dual G) (i : ℤ) :
     quasicoherentInclusion S ⋙ baseTensorSheafHomFunctor f E G ⋙ cohomologyOnBase S i ≅
       quasicoherentInclusion S ⋙ extFunctor f E G ⋙ cohomologyOnSource f i :=

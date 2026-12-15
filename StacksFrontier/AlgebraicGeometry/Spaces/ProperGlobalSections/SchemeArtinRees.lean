@@ -10,22 +10,24 @@ public import StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionFunctor.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.FormalFunctions Stacks.Algebraization
 
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
-variable (A : Type u) [CommRing A] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of A))
+variable (A : Type u) [CommRing A] {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **Artin-Rees for the global functions of a proper scheme** ([Stacks, Tag 02OB], clause (1),
 for the structure sheaf): a global function which, on every affine open, lies in the `n`-th power
 of `I · 𝒪_Y`, lies in `I ⁿ⁻ᶜ Γ(Y, 𝒪_Y)` for a constant `c` independent of `n`. -/
-theorem exists_mem_pow_smul_top_of_forall_affineOpens [IsNoetherianRing A] [IsProper g]
+theorem exists_mem_pow_smul_top_of_forall_affineOpens [IsNoetherianRing A] [AlgebraicGeometry.IsProper g]
     (I : Ideal A) :
     letI := (baseRingHom A g).toAlgebra
     ∃ c : ℕ, ∀ n : ℕ, c ≤ n → ∀ y : Γ(Y, ⊤),
@@ -33,8 +35,8 @@ theorem exists_mem_pow_smul_top_of_forall_affineOpens [IsNoetherianRing A] [IsPr
         (baseIdealSheaf A I g).ideal U ^ n) →
       y ∈ I ^ (n - c) • (⊤ : Submodule A Γ(Y, ⊤)) := by
   let := (baseRingHom A g).toAlgebra
-  have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
-  have : (Scheme.unitModule Y).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
+  have : (Root.SheafOfModules.IsCoherent (Scheme.unitModule Y)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   obtain ⟨c, hc, -, -⟩ := exists_uniform_bound_cohomology_idealPowerQuotient_of_isProper A g I
     (Scheme.unitModule Y) inferInstance 0
@@ -79,3 +81,4 @@ theorem exists_mem_pow_smul_top_of_forall_affineOpens [IsNoetherianRing A] [IsPr
   exact Submodule.smul_mono le_rfl le_top this
 
 end AlgebraicGeometry
+end Stacks

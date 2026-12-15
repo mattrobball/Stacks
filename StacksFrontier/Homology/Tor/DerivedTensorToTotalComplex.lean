@@ -60,15 +60,17 @@ variable), `CategoryTheory.Localization.liftNatIso` extends the comparison to al
 * [Stacks Project, Tag 06Y4](https://stacks.math.columbia.edu/tag/06Y4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.KFlatBifunctor
 open scoped MonoidalCategory CategoryTheory.Prod
 
 universe u
 
 namespace CochainComplex.DerivedTensor.ToTotal
+open scoped _root_.CochainComplex
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -111,20 +113,20 @@ theorem totalTensorPair_map {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ}
   HomologicalComplex.mapBifunctorMap_eq_map₂_comp (modF R) _ a b
 
 /-- The canonical map of `toTensor` at a pair of K-flat complexes is invertible. -/
-theorem isIso_toTensor (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+theorem isIso_toTensor (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (KFlat L)) :
     IsIso (toTensor (modF R) (modRes R) K L) := by
   rw [toTensor_eq_comparisonRight (modF R) (modRes R) K (L := L) hL]
   exact (comparisonRight (modF R) K L hL).isIso_hom
 
 /-- **The right leg at a pair of K-flat complexes.** -/
-def rightIso (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+def rightIso (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (KFlat L)) :
     (tensorPairModel R).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       DerivedCategory.Q.obj (K ⊗ L) :=
   @asIso _ _ _ _ (toTensor (modF R) (modRes R) K L) (isIso_toTensor K L hL)
 
 /-- `rightIso` is natural in cochain maps between complexes whose right factors are K-flat. -/
 theorem rightIso_naturality {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (a : K ⟶ K') (b : L ⟶ L') (hL : L.KFlat) (hL' : L'.KFlat) :
+    (a : K ⟶ K') (b : L ⟶ L') (hL : (KFlat L)) (hL' : (KFlat L')) :
     (tensorPairModel R).map (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
         (rightIso K' L' hL').hom =
       (rightIso K L hL).hom ≫ DerivedCategory.Q.map (HomologicalComplex.tensorHom a b) :=
@@ -134,7 +136,7 @@ theorem rightIso_naturality {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ}
 between K-flat complexes. -/
 theorem leftIso_naturality (T : DerivedTensorProduct R)
     {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ}
-    (a : K ⟶ K') (b : L ⟶ L') (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (a : K ⟶ K') (b : L ⟶ L') (hK : (KFlat K)) (hK' : (KFlat K')) (hL : (KFlat L)) (hL' : (KFlat L')) :
     (tensorPairOf T).map (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
         (T.comparison K' L' hK' hL').hom =
       (T.comparison K L hK hL).hom ≫
@@ -146,7 +148,7 @@ theorem leftIso_naturality (T : DerivedTensorProduct R)
 /-- **The comparison at a pair of K-flat complexes**: both legs land in `Q(K ⊗_R L)`, so they
 compose to an isomorphism between the two derived tensor products there. -/
 def modelComparison (T : DerivedTensorProduct R) (K L : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) (hL : L.KFlat) :
+    (hK : (KFlat K)) (hL : (KFlat L)) :
     (tensorPairOf T).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) ≅
       (tensorPairModel R).obj (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) :=
   T.comparison K L hK hL ≪≫ (rightIso K L hL).symm
@@ -154,7 +156,7 @@ def modelComparison (T : DerivedTensorProduct R) (K L : CochainComplex (ModuleCa
 /-- The comparison at a pair of K-flat complexes is natural in cochain maps between them. -/
 theorem modelComparison_naturality (T : DerivedTensorProduct R)
     {K K' L L' : CochainComplex (ModuleCat.{u} R) ℤ} (a : K ⟶ K') (b : L ⟶ L')
-    (hK : K.KFlat) (hK' : K'.KFlat) (hL : L.KFlat) (hL' : L'.KFlat) :
+    (hK : (KFlat K)) (hK' : (KFlat K')) (hL : (KFlat L)) (hL' : (KFlat L')) :
     (tensorPairOf T).map (DerivedCategory.Q.map a ×ₘ DerivedCategory.Q.map b) ≫
         (modelComparison T K' L' hK' hL').hom =
       (modelComparison T K L hK hL).hom ≫
@@ -211,13 +213,13 @@ def tensorPairIso (T : DerivedTensorProduct R) : tensorPairOf T ≅ tensorPairMo
     _ _ _ _ (modelsComparison T)
 
 /-- The K-flat object of the homotopy category attached to a K-flat complex. -/
-abbrev kFlatObj {K : CochainComplex (ModuleCat.{u} R) ℤ} (hK : K.KFlat) :
+abbrev kFlatObj {K : CochainComplex (ModuleCat.{u} R) ℤ} (hK : (KFlat K)) :
     (kFlatObjects (modF R)).FullSubcategory :=
   ⟨(HomotopyCategory.quotient (ModuleCat.{u} R) (ComplexShape.up ℤ)).obj K, hK⟩
 
 /-- **The descended comparison, at a pair of K-flat complexes, is the model comparison.** -/
 theorem tensorPairIso_hom_app (T : DerivedTensorProduct R)
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (KFlat K)) (hL : (KFlat L)) :
     (tensorPairIso T).hom.app (DerivedCategory.Q.obj K, DerivedCategory.Q.obj L) =
       (modelComparison T K L hK hL).hom := by
   set M : (kFlatObjects (modF R)).FullSubcategory ×
@@ -281,7 +283,7 @@ theorem derivedToTensorNatTrans_app (T : DerivedTensorProduct R)
 
 /-- **At a pair of K-flat complexes the canonical map is the comparison of [Stacks, Tag 0BYI].** -/
 theorem derivedToTensorNatTrans_app_eq_comparison (T : DerivedTensorProduct R)
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (KFlat K)) (hL : (KFlat L)) :
     (derivedToTensorNatTrans T).app (K, L) = (T.comparison K L hK hL).hom := by
   rw [derivedToTensorNatTrans_app T K L, tensorPairIso_hom_app T K L hK hL]
   dsimp only [modelComparison, Iso.trans_hom, Iso.symm_hom]
@@ -291,7 +293,7 @@ theorem derivedToTensorNatTrans_app_eq_comparison (T : DerivedTensorProduct R)
 /-- **The canonical map at a K-flat right factor is invertible**, for an arbitrary left
 factor. -/
 theorem isIso_derivedToTensorNatTrans_app (T : DerivedTensorProduct R)
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) :
+    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (KFlat L)) :
     IsIso ((derivedToTensorNatTrans T).app (K, L)) := by
   have := isIso_toTensor K L hL
   rw [derivedToTensorNatTrans_app T K L]
@@ -311,7 +313,7 @@ def canonicalDerivedToTensorNatTrans (R : Type u) [CommRing R] :
 /-- At a pair of K-flat complexes the canonical map is the K-flat comparison of
 [Stacks, Tag 064M]. -/
 theorem canonicalDerivedToTensorNatTrans_app_eq_comparison (R : Type u) [CommRing R]
-    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat) (hL : L.KFlat) :
+    (K L : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (KFlat K)) (hL : (KFlat L)) :
     (canonicalDerivedToTensorNatTrans R).app (K, L) =
       ((canonicalDerivedTensorProduct R).comparison K L hK hL).hom :=
   derivedToTensorNatTrans_app_eq_comparison _ K L hK hL
@@ -319,3 +321,4 @@ theorem canonicalDerivedToTensorNatTrans_app_eq_comparison (R : Type u) [CommRin
 end CochainComplex.DerivedTensor.ToTotal
 
 end
+end Stacks

@@ -16,10 +16,11 @@ discharged, which holds as soon as `n` is invertible in `k̄`. The side conditio
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry Stacks.GroupCohomology Stacks.Frobenius Stacks.EtaleCohomology
 open Stacks.AbelianInternalHom Stacks.ConstantSheaf
 
 universe u
@@ -59,3 +60,4 @@ theorem isZero_homology_galoisHomOpE_cyclotomic_of_isUnit (hn : IsUnit ((n : ℕ
 end AlgebraicGeometry
 
 end
+end Stacks

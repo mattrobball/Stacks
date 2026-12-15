@@ -108,7 +108,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite Presheaf
 universe v u w a
 
 /-- **The canonical map `M → Sym_R(M)` is injective.** -/
-theorem SymmetricAlgebra.ι_injective (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M]
+theorem _root_.Stacks.SymmetricAlgebra.ι_injective (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M]
     [Module R M] : Function.Injective (SymmetricAlgebra.ι R M) := by
   let _ : Module Rᵐᵒᵖ M :=
     Module.compHom M ((RingHom.id R).fromOpposite fun a b => mul_comm a b)
@@ -131,35 +131,35 @@ variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
   (F : PresheafOfModules.{max w a} (O ⋙ forget₂ _ RingCat))
 
 /-- The degree-one generator of the sectionwise symmetric algebra is injective on sections. -/
-theorem symmetricAlgebraGen_injective (X : Cᵒᵖ) :
-    Function.Injective (PresheafOfModules.Hom.app (symPowIntGen F) X) := fun _ _ h =>
-  SymmetricAlgebra.ι_injective _ _ (congrArg Subtype.val h)
+theorem _root_.Stacks.PresheafOfModules.symmetricAlgebraGen_injective (X : Cᵒᵖ) :
+    Function.Injective (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.symPowIntGen F) X) := fun _ _ h =>
+  Stacks.SymmetricAlgebra.ι_injective _ _ (congrArg Subtype.val h)
 
 /-- The degree-one generator of the sectionwise symmetric algebra is surjective on sections:
 `Sym¹` is the range of `SymmetricAlgebra.ι`. -/
-theorem symmetricAlgebraGen_surjective (X : Cᵒᵖ) :
-    Function.Surjective (PresheafOfModules.Hom.app (symPowIntGen F) X) := by
+theorem _root_.Stacks.PresheafOfModules.symmetricAlgebraGen_surjective (X : Cᵒᵖ) :
+    Function.Surjective (PresheafOfModules.Hom.app (Stacks.PresheafOfModules.symPowIntGen F) X) := by
   rintro ⟨x, hx⟩
-  replace hx : x ∈ SymPow.symmetricPower 1 ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) := hx
-  rw [SymPow.symmetricPower, pow_one] at hx
+  replace hx : x ∈ Stacks.SymPow.symmetricPower 1 ((O ⋙ forget₂ _ RingCat).obj X) (F.obj X) := hx
+  rw [Stacks.SymPow.symmetricPower, pow_one] at hx
   obtain ⟨m, rfl⟩ := hx
   exact ⟨m, Subtype.ext rfl⟩
 
 /-- **The degree-one generator of the sectionwise symmetric algebra is an isomorphism**: the
 degree-one piece of `Sym_{O(U)}(F(U))` is `F(U)`, naturally in `U`. The two halves are
 `PresheafOfModules.symmetricAlgebraGen_injective` and `symmetricAlgebraGen_surjective`. -/
-noncomputable def symmetricAlgebraGenIso : F ≅ symPowInt 1 F := by
-  have hiso : ∀ X : Cᵒᵖ, IsIso ((symPowIntGen F).app X) := fun X =>
+noncomputable def _root_.Stacks.PresheafOfModules.symmetricAlgebraGenIso : F ≅ Stacks.PresheafOfModules.symPowInt 1 F := by
+  have hiso : ∀ X : Cᵒᵖ, IsIso ((Stacks.PresheafOfModules.symPowIntGen F).app X) := fun X =>
     (ConcreteCategory.isIso_iff_bijective _).mpr
-      ⟨symmetricAlgebraGen_injective F X, symmetricAlgebraGen_surjective F X⟩
-  refine isoMk (fun X => asIso ((symPowIntGen F).app X)) ?_
+      ⟨Stacks.PresheafOfModules.symmetricAlgebraGen_injective F X, Stacks.PresheafOfModules.symmetricAlgebraGen_surjective F X⟩
+  refine isoMk (fun X => asIso ((Stacks.PresheafOfModules.symPowIntGen F).app X)) ?_
   intro X Y f
-  exact (symPowIntGen F).naturality f
+  exact (Stacks.PresheafOfModules.symPowIntGen F).naturality f
 
 /-- `PresheafOfModules.symmetricAlgebraGenIso` is the degree-one generator. -/
 @[simp]
-theorem symmetricAlgebraGenIso_hom :
-    (symmetricAlgebraGenIso F).hom = symPowIntGen F := rfl
+theorem _root_.Stacks.PresheafOfModules.symmetricAlgebraGenIso_hom :
+    (Stacks.PresheafOfModules.symmetricAlgebraGenIso F).hom = Stacks.PresheafOfModules.symPowIntGen F := rfl
 
 end PresheafOfModules
 
@@ -169,15 +169,15 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **The degree-one identification** `Sym¹(F) ≅ F`: the sectionwise degree-one generator is an
 isomorphism, and the sheafification of `F.val` is `F`. -/
-noncomputable def sheafifiedSymmetricPieceOneIso :
-    (sheafifiedSymmetricAlgebra J F).piece 1 ≅ F :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).mapIso
-      (PresheafOfModules.symmetricAlgebraGenIso F.val).symm ≪≫
-    sheafifiedValIso J F
+noncomputable def _root_.Stacks.SheafOfModules.sheafifiedSymmetricPieceOneIso :
+    (Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece 1 ≅ F :=
+  (PresheafOfModules.sheafification (𝟙 (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mapIso
+      (Stacks.PresheafOfModules.symmetricAlgebraGenIso F.val).symm ≪≫
+    Stacks.SheafOfModules.sheafifiedValIso J F
 
 variable [∀ Y : C, HasSheafify (J.over Y) AddCommGrpCat.{w}]
   [∀ Y : C, (J.over Y).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -185,9 +185,9 @@ variable [∀ Y : C, HasSheafify (J.over Y) AddCommGrpCat.{w}]
 /-- **Quasi-coherence of the degree-one symmetric piece forces `F` to be quasi-coherent**, that
 piece being `F` itself. So quasi-coherence of all the symmetric pieces is not a property of an
 arbitrary sheaf of modules: it is clause (5) of Tag 01CK, which assumes `F` quasi-coherent. -/
-theorem isQuasicoherent_of_isQuasicoherent_sheafifiedSymmetricAlgebra_piece_one
-    (h : ((sheafifiedSymmetricAlgebra J F).piece 1).IsQuasicoherent) : F.IsQuasicoherent :=
-  (isQuasicoherent (toRingCat J Osharp)).prop_of_iso (sheafifiedSymmetricPieceOneIso J F) h
+theorem _root_.Stacks.SheafOfModules.isQuasicoherent_of_isQuasicoherent_sheafifiedSymmetricAlgebra_piece_one
+    (h : ((Stacks.SheafOfModules.sheafifiedSymmetricAlgebra J F).piece 1).IsQuasicoherent) : F.IsQuasicoherent :=
+  (isQuasicoherent (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)).prop_of_iso (Stacks.SheafOfModules.sheafifiedSymmetricPieceOneIso J F) h
 
 end SheafOfModules
 
@@ -215,11 +215,11 @@ to `X` is `Stacks.SliceAlgebra.isQuasicoherent_piece_of_presentations`. -/
 theorem SliceAlgebra.isQuasicoherent_piece_of_symmetricPowerPresentations (X : Scheme.{u})
     (F : X.Modules) [F.IsQuasicoherent] (n : ℤ)
     (hpres : ∀ (Y : Opens ↥X)
-      (G : SheafOfModules.{u} (toRingCat ((Opens.grothendieckTopology ↥X).over Y)
+      (G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology ↥X).over Y)
         (X.sheaf.over Y))), G.Presentation →
-        ((sheafifiedSymmetricAlgebra ((Opens.grothendieckTopology ↥X).over Y) G).piece
+        ((SheafOfModules.sheafifiedSymmetricAlgebra ((Opens.grothendieckTopology ↥X).over Y) G).piece
           n).Presentation) :
-    ((sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) F).piece n).IsQuasicoherent := by
+    ((SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) F).piece n).IsQuasicoherent := by
   obtain ⟨q⟩ := (inferInstance : F.IsQuasicoherent).nonempty_quasicoherentData
   exact SliceAlgebra.isQuasicoherent_piece_of_presentations _ F q.coversTop n
     fun i => hpres (q.X i) _ (q.presentation i)

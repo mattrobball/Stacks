@@ -78,11 +78,11 @@ theorem relativeCycleCap_gysin_component {T : Scheme.{u}} (g : T ⟶ Y)
             (cycleGroupCongr C _ (by rw [hd]; ring) (relativeCycleCap C sY p r α g (k + 1)
               (cycleAssociatedToClosedSubscheme C (g ≫ sY) (integralComponentAt w).subschemeι
                 (k + 1))))))
-      (((bivariantPullbackZeroScheme p g L s).support : Set ↥(pullback p g)) ∩
+      (((bivariantPullbackZeroScheme p g L s).support : Set ↥(Limits.pullback p g)) ∩
         (pullback.snd p g).base ⁻¹' closure {w}) := by
   classical
   set W := integralComponentAt w with hWdef
-  have : IsIntegral W.subscheme := isIntegral_integralComponentAt w
+  have : AlgebraicGeometry.IsIntegral W.subscheme := isIntegral_integralComponentAt w
   set ιW := W.subschemeι with hιW
   set D := Stacks.Divisors.zeroScheme T L s with hD
   set E := bivariantPullbackZeroScheme p g L s with hE
@@ -109,10 +109,10 @@ theorem relativeCycleCap_gysin_component {T : Scheme.{u}} (g : T ⟶ Y)
     (pullback.fst p g ≫ p ≫ sY) (pullback.fst p (ιW ≫ g) ≫ p ≫ sY) h' hh'base
     (bivariantPullbackModule p g L) (bivariantPullbackSection p g L s) d a
   -- the three pieces and their carriers
-  set K : Set ↥(pullback p g) := (E.support : Set ↥(pullback p g)) ∩ π.base ⁻¹' closure {w}
+  set K : Set ↥(Limits.pullback p g) := (E.support : Set ↥(Limits.pullback p g)) ∩ π.base ⁻¹' closure {w}
     with hK
   have hWsupp : (W.support : Set T) = closure {w} := coe_support_integralComponentAt w
-  have hEsupp : (E.support : Set ↥(pullback p g)) = π.base ⁻¹' (D.support : Set T) := by
+  have hEsupp : (E.support : Set ↥(Limits.pullback p g)) = π.base ⁻¹' (D.support : Set T) := by
     rw [hE, bivariantPullbackZeroScheme, Stacks.Divisors.zeroScheme_pullback,
       Scheme.IdealSheafData.support_comap]
     rfl
@@ -207,16 +207,16 @@ theorem relativeCycleCap_gysin_component {T : Scheme.{u}} (g : T ⟶ Y)
       exact congrFun (properPushforward_congr C _ _ _ _
         (Stacks.Divisors.zeroSchemePullbackMap_comp_subschemeι ιW L s) _ _ k) _
     -- the descended Gysin cycle of the base change, for the two spellings of the module
-    have hZ : Stacks.Divisors.zeroScheme (pullback p (ιW ≫ g))
+    have hZ : Stacks.Divisors.zeroScheme (Limits.pullback p (ιW ≫ g))
         ((Scheme.Modules.pullback h').obj (bivariantPullbackModule p g L))
         (AlgebraicGeometry.pullbackGlobalSections h' (bivariantPullbackModule p g L)
           (bivariantPullbackSection p g L s)) =
-        Stacks.Divisors.zeroScheme (pullback p (ιW ≫ g)) (bivariantPullbackModule p (ιW ≫ g) M)
+        Stacks.Divisors.zeroScheme (Limits.pullback p (ιW ≫ g)) (bivariantPullbackModule p (ιW ≫ g) M)
           (bivariantPullbackSection p (ιW ≫ g) M σ) := by
-      have hE2 : Stacks.Divisors.zeroScheme (pullback p g) (bivariantPullbackModule p g L)
+      have hE2 : Stacks.Divisors.zeroScheme (Limits.pullback p g) (bivariantPullbackModule p g L)
           (bivariantPullbackSection p g L s) = D.comap π :=
         Stacks.Divisors.zeroScheme_pullback π L s
-      have hEσ2 : Stacks.Divisors.zeroScheme (pullback p (ιW ≫ g))
+      have hEσ2 : Stacks.Divisors.zeroScheme (Limits.pullback p (ιW ≫ g))
           (bivariantPullbackModule p (ιW ≫ g) M) (bivariantPullbackSection p (ιW ≫ g) M σ) =
           (Stacks.Divisors.zeroScheme W.subscheme M σ).comap (pullback.snd p (ιW ≫ g)) :=
         Stacks.Divisors.zeroScheme_pullback _ M σ
@@ -316,7 +316,7 @@ theorem relativeCycleCap_gysin_rationallyEquivalent {T : Scheme.{u}} (g : T ⟶ 
               (firstChernComponentClass C (pullback.fst p g ≫ p ≫ sY) d
                 (bivariantPullbackModule p g L))).extendCycleGroup
             (cycleGroupCongr C _ (by rw [hd]; ring) (relativeCycleCap C sY p r α g (k + 1) β))))
-      ((bivariantPullbackZeroScheme p g L s).support : Set ↥(pullback p g)) := by
+      ((bivariantPullbackZeroScheme p g L s).support : Set ↥(Limits.pullback p g)) := by
   classical
   set D := Stacks.Divisors.zeroScheme T L s with hD
   set E := bivariantPullbackZeroScheme p g L s with hE
@@ -327,9 +327,9 @@ theorem relativeCycleCap_gysin_rationallyEquivalent {T : Scheme.{u}} (g : T ⟶ 
   set RE := gysinRule C (pullback.fst p g ≫ p ≫ sY) d (bivariantPullbackModule p g L)
     (bivariantPullbackSection p g L s) chE with hRE
   -- the weight of the base-changed family at a point of `X'`
-  set a : ↥(pullback p g) → ℤ := fun x ↦
+  set a : ↥(Limits.pullback p g) → ℤ := fun x ↦
     ((baseChangeFamily p g r α (π.base x)) : AlgebraicCycle _ ℤ) (π.asFiber x) with ha
-  have hcap : ∀ (j : ℤ) (c : CycleGroup C (g ≫ sY) j) (x : ↥(pullback p g)),
+  have hcap : ∀ (j : ℤ) (c : CycleGroup C (g ≫ sY) j) (x : ↥(Limits.pullback p g)),
       (relativeCycleCap C sY p r α g j c).val x = c.val (π.base x) * a x := fun _ _ _ ↦ rfl
   set J := ↥(Function.support (β.val : T → ℤ))
   have hdim : ∀ j : J, relativeDimension C.dimensionFunction (g ≫ sY) (j : T) = k + 1 :=
@@ -347,10 +347,10 @@ theorem relativeCycleCap_gysin_rationallyEquivalent {T : Scheme.{u}} (g : T ⟶ 
               (cycleAssociatedToClosedSubscheme C (g ≫ sY) (integralComponentAt (j : T)).subschemeι
                 (k + 1))))) with hΔ
   have hcomp : ∀ j : J, IsRationallyEquivalentToZeroWithin C (pullback.fst p g ≫ p ≫ sY) d (Δ j)
-      ((E.support : Set ↥(pullback p g)) ∩ π.base ⁻¹' closure {(j : T)}) := fun j ↦
+      ((E.support : Set ↥(Limits.pullback p g)) ∩ π.base ⁻¹' closure {(j : T)}) := fun j ↦
     relativeCycleCap_gysin_component C sY p r α hα g L s k d hd j (hdim j)
   have hlf : LocallyFinite fun j : J ↦
-      ((E.support : Set ↥(pullback p g)) ∩ π.base ⁻¹' closure {(j : T)}) :=
+      ((E.support : Set ↥(Limits.pullback p g)) ∩ π.base ⁻¹' closure {(j : T)}) :=
     ((locallyFinite_closure_support β.val.locallyFiniteSupport).preimage_continuous
       π.continuous).subset fun j ↦ Set.inter_subset_right
   refine (rationallyEquivalentToZeroWithin_finsum C (pullback.fst p g ≫ p ≫ sY) d
@@ -383,7 +383,7 @@ theorem relativeCycleCap_gysin_rationallyEquivalent {T : Scheme.{u}} (g : T ⟶ 
       rw [properPushforward_apply_eq_zero_of_notMem_range_of_isClosedImmersion C _ _ _ _ _ _ ht,
         mul_zero]
   -- the Gysin component cycles on `X'`
-  set ρ : ↥(pullback p g) → CycleGroup C (E.subschemeι ≫ pullback.fst p g ≫ p ≫ sY) d := fun x ↦
+  set ρ : ↥(Limits.pullback p g) → CycleGroup C (E.subschemeι ≫ pullback.fst p g ≫ p ≫ sY) d := fun x ↦
     gysinComponentCycleAt C (pullback.fst p g ≫ p ≫ sY) d (bivariantPullbackModule p g L)
       (bivariantPullbackSection p g L s) chE x with hρ
   have hρsupp : ∀ x, Function.support (ρ x).val ⊆ E.subschemeι.base ⁻¹' closure {x} := fun x ↦
@@ -534,8 +534,8 @@ theorem relativeCycleCapChow_gysin {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFini
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd p g)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd p g) L s
-    let E := Stacks.Divisors.zeroScheme (pullback p g) L' s'
-    ∀ (e : pullback p (D.subschemeι ≫ g) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback p g) L' s'
+    ∀ (e : Limits.pullback p (D.subschemeι ≫ g) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap p g D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst p g ≫ p ≫ sY) =
         pullback.fst p (D.subschemeι ≫ g) ≫ p ≫ sY)

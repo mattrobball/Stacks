@@ -40,11 +40,13 @@ truncations `τ_{< n} K`, which `L` preserves, so `H^k(L K)` is the colimit of t
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w w' v v' u u'
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 open WeakSerre DerivedCategoryB
 
@@ -57,21 +59,21 @@ category whose countable direct sums exist and are exact.  Direct sums in `D(�
 termwise direct sums of complexes (**Stacks 0A5L**), and cohomology of a termwise direct sum is
 the direct sum of the cohomologies. -/
 theorem homologyFunctor_preservesCountableCoproducts (hA : HasExactCountableDirectSums A)
-    (n : ℤ) : PreservesColimitsOfShape (Discrete ℕ) (homologyFunctor A n) where
+    (n : ℤ) : PreservesColimitsOfShape (Discrete ℕ) (_root_.DerivedCategory.homologyFunctor A n) where
   preservesColimit {F} := by
     have : HasCoproductsOfShape ℕ A := hA.hasCoproducts.out ℕ
     have hQ := derivedCategory_Q_preservesCoproductsOfShape A hA ℕ
     set C : Discrete ℕ ⥤ CochainComplex A ℤ :=
-      Discrete.functor fun j => Q.objPreimage (F.obj ⟨j⟩)
-    have hfac : PreservesColimit C (Q ⋙ homologyFunctor A n) :=
+      Discrete.functor fun j => _root_.DerivedCategory.Q.objPreimage (F.obj ⟨j⟩)
+    have hfac : PreservesColimit C (_root_.DerivedCategory.Q ⋙ _root_.DerivedCategory.homologyFunctor A n) :=
       have := homologicalComplex_homologyFunctor_preservesCoproducts A hA ℕ n
-      preservesColimit_of_natIso _ (homologyFunctorFactors A n).symm
-    have : PreservesColimit (C ⋙ Q) (homologyFunctor A n) :=
+      preservesColimit_of_natIso _ (_root_.DerivedCategory.homologyFunctorFactors A n).symm
+    have : PreservesColimit (C ⋙ _root_.DerivedCategory.Q) (_root_.DerivedCategory.homologyFunctor A n) :=
       preservesColimit_of_preserves_colimit_cocone
-        (isColimitOfPreserves Q (colimit.isColimit C))
-        (isColimitOfPreserves (Q ⋙ homologyFunctor A n) (colimit.isColimit C))
+        (isColimitOfPreserves _root_.DerivedCategory.Q (colimit.isColimit C))
+        (isColimitOfPreserves (_root_.DerivedCategory.Q ⋙ _root_.DerivedCategory.homologyFunctor A n) (colimit.isColimit C))
     exact preservesColimit_of_iso_diagram _
-      (Discrete.natIso (F := C ⋙ Q) (G := F) fun j => Q.objObjPreimageIso (F.obj j))
+      (Discrete.natIso (F := C ⋙ _root_.DerivedCategory.Q) (G := F) fun j => _root_.DerivedCategory.Q.objObjPreimageIso (F.obj j))
 
 end Homology
 
@@ -85,10 +87,10 @@ objects `≥ n`: its cohomology objects are the images of those of the source. -
 theorem isGE_mapDerivedCategory_obj (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits G]
     [PreservesFiniteColimits G] (X : DerivedCategory A) (n : ℤ) [X.IsGE n] :
     (G.mapDerivedCategory.obj X).IsGE n := by
-  rw [isGE_iff]
+  rw [_root_.DerivedCategory.isGE_iff]
   intro i hi
-  exact (G.map_isZero (isZero_of_isGE X n i hi)).of_iso
-    ((G.mapDerivedCategoryHomologyIso i).app X)
+  exact (G.map_isZero (_root_.DerivedCategory.isZero_of_isGE X n i hi)).of_iso
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G i)).app X)
 
 /-- **A left adjoint of the functor induced by an exact functor is right t-exact.**  If
 `L ⊣ G.mapDerivedCategory` with `G` exact, then `L` carries objects `≤ n` to objects `≤ n`.
@@ -100,19 +102,19 @@ theorem isLE_obj_of_adjunction (G : A ⥤ B) [G.Additive] [PreservesFiniteLimits
     [PreservesFiniteColimits G] {L : DerivedCategory B ⥤ DerivedCategory A}
     (adj : L ⊣ G.mapDerivedCategory) (X : DerivedCategory B) (n : ℤ) [X.IsLE n] :
     (L.obj X).IsLE n := by
-  change TStructure.t.IsLE (L.obj X) n
-  rw [TStructure.t.isLE_iff_isZero_truncGE_obj n (n + 1) rfl]
-  set Y := (TStructure.t.truncGE (n + 1)).obj (L.obj X)
-  have hπ : (TStructure.t.truncGEπ (n + 1)).app (L.obj X) = 0 := by
+  change _root_.DerivedCategory.TStructure.t.IsLE (L.obj X) n
+  rw [_root_.DerivedCategory.TStructure.t.isLE_iff_isZero_truncGE_obj n (n + 1) rfl]
+  set Y := (_root_.DerivedCategory.TStructure.t.truncGE (n + 1)).obj (L.obj X)
+  have hπ : (_root_.DerivedCategory.TStructure.t.truncGEπ (n + 1)).app (L.obj X) = 0 := by
     have : (G.mapDerivedCategory.obj Y).IsGE (n + 1) :=
       isGE_mapDerivedCategory_obj G Y (n + 1)
     have : L.IsLeftAdjoint := ⟨_, ⟨adj⟩⟩
     have : L.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_isLeftAdjoint L
-    rw [← (adj.homEquiv _ _).symm_apply_apply ((TStructure.t.truncGEπ (n + 1)).app (L.obj X)),
-      TStructure.t.zero (adj.homEquiv _ _ _) n (n + 1) (by omega), Adjunction.homEquiv_counit,
+    rw [← (adj.homEquiv _ _).symm_apply_apply ((_root_.DerivedCategory.TStructure.t.truncGEπ (n + 1)).app (L.obj X)),
+      _root_.DerivedCategory.TStructure.t.zero (adj.homEquiv _ _ _) n (n + 1) (by omega), Adjunction.homEquiv_counit,
       L.map_zero, zero_comp]
   rw [IsZero.iff_id_eq_zero]
-  exact TStructure.t.from_truncGE_obj_ext (by simp [hπ])
+  exact _root_.DerivedCategory.TStructure.t.from_truncGE_obj_ext (by simp [hπ])
 
 end Adjunction
 
@@ -123,17 +125,17 @@ variable {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w} A]
 /-- The system `n ↦ τ_{< n} K`, `n ∈ ℕ`, of truncations of an object `K` of `D(𝒜)`, with the
 canonical maps `τ_{< m} K ⟶ τ_{< n} K` for `m ≤ n`. -/
 def truncLTSystem (K : DerivedCategory A) : ℕ ⥤ DerivedCategory A where
-  obj n := (TStructure.t.truncLT (n : ℤ)).obj K
-  map {m n} h := (TStructure.t.natTransTruncLTOfLE (m : ℤ) (n : ℤ)
+  obj n := (_root_.DerivedCategory.TStructure.t.truncLT (n : ℤ)).obj K
+  map {m n} h := (_root_.DerivedCategory.TStructure.t.natTransTruncLTOfLE (m : ℤ) (n : ℤ)
     (by exact_mod_cast leOfHom h)).app K
-  map_id n := TStructure.t.natTransTruncLTOfLE_refl_app _ K
-  map_comp {l m n} f g := (TStructure.t.natTransTruncLTOfLE_trans_app _ _ _ _ _ K).symm
+  map_id n := _root_.DerivedCategory.TStructure.t.natTransTruncLTOfLE_refl_app _ K
+  map_comp {l m n} f g := (_root_.DerivedCategory.TStructure.t.natTransTruncLTOfLE_trans_app _ _ _ _ _ K).symm
 
 /-- The canonical maps `τ_{< n} K ⟶ K` form a cocone over the system of truncations. -/
 theorem truncLTSystem_map_ι (K : DerivedCategory A) {m n : ℕ} (h : m ⟶ n) :
-    (truncLTSystem K).map h ≫ (TStructure.t.truncLTι (n : ℤ)).app K =
-      (TStructure.t.truncLTι (m : ℤ)).app K :=
-  TStructure.t.natTransTruncLTOfLE_ι_app _ _ _ K
+    (truncLTSystem K).map h ≫ (_root_.DerivedCategory.TStructure.t.truncLTι (n : ℤ)).app K =
+      (_root_.DerivedCategory.TStructure.t.truncLTι (m : ℤ)).app K :=
+  _root_.DerivedCategory.TStructure.t.natTransTruncLTOfLE_ι_app _ _ _ K
 
 /-- **Every object of `D(𝒜)` is the derived colimit of its truncations** `τ_{< n} K`, `n ∈ ℕ`,
 for an abelian category with exact countable direct sums and exact colimits of sequences.
@@ -145,11 +147,11 @@ on `1 - f`; the truncation maps `τ_{< n} K ⟶ K` define a map `K' ⟶ K`.  On 
 theorem isHomotopyColimit_truncLT (hA : HasExactCountableDirectSums A)
     [HasColimitsOfShape ℕ A] [HasExactColimitsOfShape ℕ A] (K : DerivedCategory A)
     [HasCoproduct (truncLTSystem K).obj] :
-    Pretriangulated.IsHomotopyColimit (truncLTSystem K) K := by
+    CategoryTheory.Pretriangulated.IsHomotopyColimit (truncLTSystem K) K := by
   set F := truncLTSystem K
   obtain ⟨K', p, q, hT⟩ := distinguished_cocone_triangle
     (Stacks.CountableCoproducts.oneSubShift F)
-  set c : ∀ n, F.obj n ⟶ K := fun n => (TStructure.t.truncLTι (n : ℤ)).app K
+  set c : ∀ n, F.obj n ⟶ K := fun n => (_root_.DerivedCategory.TStructure.t.truncLTι (n : ℤ)).app K
   have hc : Stacks.CountableCoproducts.oneSubShift F ≫ Sigma.desc c = 0 := by
     refine Sigma.hom_ext _ _ fun n => ?_
     rw [reassoc_of% (Stacks.CountableCoproducts.ι_oneSubShift F n), comp_zero,
@@ -157,31 +159,31 @@ theorem isHomotopyColimit_truncLT (hA : HasExactCountableDirectSums A)
     exact sub_eq_zero.2 (truncLTSystem_map_ι K (homOfLE (Nat.le_succ n))).symm
   obtain ⟨b, hb⟩ := Triangle.yoneda_exact₂ _ hT (Sigma.desc c) hc
   have hiso : IsIso b := by
-    rw [isIso_iff]
+    rw [_root_.DerivedCategory.isIso_iff]
     intro i
     have := homologyFunctor_preservesCountableCoproducts hA i
-    obtain ⟨e, he⟩ := exists_iso_colimit_of_isHomotopyColimit F (homologyFunctor A i) p q hT
+    obtain ⟨e, he⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit F (_root_.DerivedCategory.homologyFunctor A i) p q hT
     -- the system `H^i(τ_{< n} K)` is constant from `n₀ = (i + 1).toNat` on, equal to `H^i K`
     set n₀ : ℕ := (i + 1).toNat
-    let cc : Cocone (F ⋙ homologyFunctor A i) :=
-      { pt := (homologyFunctor A i).obj K
-        ι := { app := fun n => (homologyFunctor A i).map (c n)
+    let cc : Cocone (F ⋙ _root_.DerivedCategory.homologyFunctor A i) :=
+      { pt := (_root_.DerivedCategory.homologyFunctor A i).obj K
+        ι := { app := fun n => (_root_.DerivedCategory.homologyFunctor A i).map (c n)
                naturality := fun m n h => by
                  simp only [Functor.comp_obj, Functor.const_obj_obj, Functor.comp_map,
                    Functor.const_obj_map, Category.comp_id, ← Functor.map_comp]
                  exact congrArg _ (truncLTSystem_map_ι K h) } }
     have hlt : ∀ n : ℕ, n₀ ≤ n → i < (n : ℤ) := fun n hn => by omega
     have : IsIso (cc.ι.app n₀) := isIso_homologyMap_truncLTι_app (n₀ : ℤ) i (hlt n₀ le_rfl) K
-    have hev : (F ⋙ homologyFunctor A i).IsEventuallyConstantFrom n₀ := by
+    have hev : (F ⋙ _root_.DerivedCategory.homologyFunctor A i).IsEventuallyConstantFrom n₀ := by
       intro n φ
       have : IsIso (cc.ι.app n) := isIso_homologyMap_truncLTι_app (n : ℤ) i (hlt n (leOfHom φ)) K
       exact IsIso.of_isIso_fac_right (cc.w φ)
     let hcc : IsColimit cc := hev.isColimitOfIsIso cc
-    have hfac : e.hom ≫ (homologyFunctor A i).map b = colimit.desc _ cc := by
+    have hfac : e.hom ≫ (_root_.DerivedCategory.homologyFunctor A i).map b = colimit.desc _ cc := by
       refine colimit.hom_ext fun n => ?_
       rw [colimit.ι_desc, reassoc_of% (he n), ← Functor.map_comp, Category.assoc,
         show p ≫ b = Sigma.desc c from hb.symm, Sigma.ι_comp_desc]
-    have h2 : IsIso (e.hom ≫ (homologyFunctor A i).map b) := by
+    have h2 : IsIso (e.hom ≫ (_root_.DerivedCategory.homologyFunctor A i).map b) := by
       rw [hfac]
       exact ⟨hcc.desc (colimit.cocone _), colimit.hom_ext fun n => by simp,
         hcc.hom_ext fun n => by
@@ -235,33 +237,33 @@ derived categories: `single q ⋙ L ⋙ H^r ≅ single 0 ⋙ L ⋙ H^p` when `p 
 `single q` is `single 0` shifted by `-q`, the shift passes through `L`, and the shift sequence
 of `H^0` turns `H^r` of an object shifted by `-q` into `H^p`. -/
 def singleFunctorCompHomologyFunctorShiftIsoOfEq (p q r : ℤ) (hr : p + q = r) :
-    singleFunctor B q ⋙ L ⋙ homologyFunctor A r ≅
-      singleFunctor B 0 ⋙ L ⋙ homologyFunctor A p :=
-  Functor.isoWhiskerRight ((singleFunctors B).shiftIso (-q) q 0 (by omega)).symm
-      (L ⋙ homologyFunctor A r) ≪≫
-    Functor.isoWhiskerLeft (singleFunctor B 0)
-      (Functor.isoWhiskerRight (L.commShiftIso (-q)) (homologyFunctor A r)) ≪≫
-      Functor.isoWhiskerLeft (singleFunctor B 0) (Functor.isoWhiskerLeft L
-        ((homologyFunctor A 0).shiftIso (-q) r p (by omega)))
+    _root_.DerivedCategory.singleFunctor B q ⋙ L ⋙ _root_.DerivedCategory.homologyFunctor A r ≅
+      _root_.DerivedCategory.singleFunctor B 0 ⋙ L ⋙ _root_.DerivedCategory.homologyFunctor A p :=
+  Functor.isoWhiskerRight ((_root_.DerivedCategory.singleFunctors B).shiftIso (-q) q 0 (by omega)).symm
+      (L ⋙ _root_.DerivedCategory.homologyFunctor A r) ≪≫
+    Functor.isoWhiskerLeft (_root_.DerivedCategory.singleFunctor B 0)
+      (Functor.isoWhiskerRight (L.commShiftIso (-q)) (_root_.DerivedCategory.homologyFunctor A r)) ≪≫
+      Functor.isoWhiskerLeft (_root_.DerivedCategory.singleFunctor B 0) (Functor.isoWhiskerLeft L
+        ((_root_.DerivedCategory.homologyFunctor A 0).shiftIso (-q) r p (by omega)))
 
 variable (P' : ObjectProperty B) [P'.IsClosedUnderIsomorphisms] (P : ObjectProperty A)
 
 omit [L.IsTriangulated] [P'.IsClosedUnderIsomorphisms] in
 /-- The hypothesis on single objects in every degree follows from the one in degree `0`. -/
 theorem derivedCategoryB_obj_singleFunctor (hP : P.IsClosedUnderIsomorphisms)
-    (h0 : ∀ M, P' M → derivedCategoryB P (L.obj ((singleFunctor B 0).obj M)))
-    (M : B) (hM : P' M) (q : ℤ) : derivedCategoryB P (L.obj ((singleFunctor B q).obj M)) :=
+    (h0 : ∀ M, P' M → derivedCategoryB P (L.obj ((_root_.DerivedCategory.singleFunctor B 0).obj M)))
+    (M : B) (hM : P' M) (q : ℤ) : derivedCategoryB P (L.obj ((_root_.DerivedCategory.singleFunctor B q).obj M)) :=
   fun r => hP.of_iso ((singleFunctorCompHomologyFunctorShiftIsoOfEq L (r - q) q r
     (by omega)).app M).symm (h0 M hM (r - q))
 
 /-- Truncating `X ≤ m` from below at any degree `k` gives an object `≤ m`. -/
 private theorem isLE_truncGE_obj (X : DerivedCategory B) (k m : ℤ) [X.IsLE m] :
-    ((TStructure.t.truncGE k).obj X).IsLE m := by
-  rw [isLE_iff]
+    ((_root_.DerivedCategory.TStructure.t.truncGE k).obj X).IsLE m := by
+  rw [_root_.DerivedCategory.isLE_iff]
   intro i hi
   by_cases hki : k ≤ i
-  · exact (isZero_of_isLE X m i hi).of_iso ((truncGECompHomologyFunctorIso k i hki).app X).symm
-  · exact isZero_of_isGE ((TStructure.t.truncGE k).obj X) k i (by omega)
+  · exact (_root_.DerivedCategory.isZero_of_isLE X m i hi).of_iso ((truncGECompHomologyFunctorIso k i hki).app X).symm
+  · exact _root_.DerivedCategory.isZero_of_isGE ((_root_.DerivedCategory.TStructure.t.truncGE k).obj X) k i (by omega)
 
 variable {P' P} in
 /-- **The bounded case of the dévissage.**  If `L` carries every `M[-q]`, `M ∈ 𝒫'`, into
@@ -270,39 +272,39 @@ variable {P' P} in
 `τ_{< m} X ⟶ X ⟶ τ_{≥ m} X`, whose third vertex is `H^m(X)[-m]`, and two-out-of-three in
 `D_𝒫(𝒜)`. -/
 theorem derivedCategoryB_obj_of_isGE_of_isLE (hP : IsWeakSerre P)
-    (h0 : ∀ M, P' M → ∀ q : ℤ, derivedCategoryB P (L.obj ((singleFunctor B q).obj M))) :
+    (h0 : ∀ M, P' M → ∀ q : ℤ, derivedCategoryB P (L.obj ((_root_.DerivedCategory.singleFunctor B q).obj M))) :
     ∀ (d : ℕ) (X : DerivedCategory B) (a m : ℤ), m < a + d → X.IsGE a → X.IsLE m →
-      (∀ i, a ≤ i → i ≤ m → P' ((homologyFunctor B i).obj X)) →
+      (∀ i, a ≤ i → i ≤ m → P' ((_root_.DerivedCategory.homologyFunctor B i).obj X)) →
         derivedCategoryB P (L.obj X) := by
   have hcl := derivedCategoryB_isClosedUnderIsomorphisms P hP
   intro d
   induction d with
   | zero =>
     intro X a m hma hXa hXm _ n
-    have hX : IsZero X := TStructure.t.isZero X m a (by omega)
-    exact zero_mem_of_isWeakSerre P hP _ ((homologyFunctor A n).map_isZero (L.map_isZero hX))
+    have hX : IsZero X := _root_.DerivedCategory.TStructure.t.isZero X m a (by omega)
+    exact zero_mem_of_isWeakSerre P hP _ ((_root_.DerivedCategory.homologyFunctor A n).map_isZero (L.map_isZero hX))
   | succ d ih =>
     intro X a m hma hXa hXm hX
     by_cases hlt : m < a + d
     · exact ih X a m hlt hXa hXm hX
-    set T := (TStructure.t.triangleLTGE m).obj X
-    have hT : T ∈ distTriang _ := TStructure.t.triangleLTGE_distinguished m X
+    set T := (_root_.DerivedCategory.TStructure.t.triangleLTGE m).obj X
+    have hT : T ∈ distTriang _ := _root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished m X
     have h₁ : derivedCategoryB P (L.obj T.obj₁) := by
       have : T.obj₁.IsGE a := by
-        rw [isGE_iff]
+        rw [_root_.DerivedCategory.isGE_iff]
         intro i hi
         by_cases him : i < m
-        · exact (isZero_of_isGE X a i hi).of_iso ((truncLTCompHomologyFunctorIso m i him).app X)
-        · exact isZero_of_isLE T.obj₁ (m - 1) i (by omega)
+        · exact (_root_.DerivedCategory.isZero_of_isGE X a i hi).of_iso ((truncLTCompHomologyFunctorIso m i him).app X)
+        · exact _root_.DerivedCategory.isZero_of_isLE T.obj₁ (m - 1) i (by omega)
       exact ih T.obj₁ a (m - 1) (by omega) this inferInstance fun i hai him =>
         P'.prop_of_iso ((truncLTCompHomologyFunctorIso m i (by omega)).app X).symm
           (hX i hai (by omega))
     have h₃ : derivedCategoryB P (L.obj T.obj₃) := by
       have : T.obj₃.IsLE m := isLE_truncGE_obj X m m
-      obtain ⟨Y, ⟨e⟩⟩ := exists_iso_singleFunctor_obj_of_isGE_of_isLE T.obj₃ m
+      obtain ⟨Y, ⟨e⟩⟩ := _root_.DerivedCategory.exists_iso_singleFunctor_obj_of_isGE_of_isLE T.obj₃ m
       have hY : P' Y := P'.prop_of_iso
         (((truncGECompHomologyFunctorIso m m le_rfl).app X) ≪≫
-          (homologyFunctor B m).mapIso e ≪≫ (singleFunctorCompHomologyFunctorIso B m).app Y)
+          (_root_.DerivedCategory.homologyFunctor B m).mapIso e ≪≫ (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso B m).app Y)
         (hX m (by omega) le_rfl)
       exact hcl.of_iso (L.mapIso e).symm (h0 Y hY m)
     exact derivedCategoryB_mem_obj₂_of_distinguished P hP (L.mapTriangle.obj T)
@@ -314,17 +316,17 @@ variable {P' P} in
 theorem isIso_homologyFunctor_map_truncGEπ_of_isLE_obj
     (hL : ∀ (X : DerivedCategory B) (n : ℤ), X.IsLE n → (L.obj X).IsLE n)
     (X : DerivedCategory B) (k : ℤ) :
-    IsIso ((homologyFunctor A k).map (L.map ((TStructure.t.truncGEπ k).app X))) := by
-  set T := (TStructure.t.triangleLTGE k).obj X
-  have hT := L.map_distinguished T (TStructure.t.triangleLTGE_distinguished k X)
+    IsIso ((_root_.DerivedCategory.homologyFunctor A k).map (L.map ((_root_.DerivedCategory.TStructure.t.truncGEπ k).app X))) := by
+  set T := (_root_.DerivedCategory.TStructure.t.triangleLTGE k).obj X
+  have hT := L.map_distinguished T (_root_.DerivedCategory.TStructure.t.triangleLTGE_distinguished k X)
   have h₁ : (L.obj T.obj₁).IsLE (k - 1) := hL _ _ inferInstance
-  have : Mono ((homologyFunctor A k).map (L.mapTriangle.obj T).mor₂) := by
-    rw [HomologySequence.mono_homologyMap_mor₂_iff _ hT k]
-    exact (isZero_of_isLE (L.obj T.obj₁) (k - 1) k (by omega)).eq_of_src _ _
-  have : Epi ((homologyFunctor A k).map (L.mapTriangle.obj T).mor₂) := by
-    rw [HomologySequence.epi_homologyMap_mor₂_iff _ hT k (k + 1) rfl]
-    exact (isZero_of_isLE (L.obj T.obj₁) (k - 1) (k + 1) (by omega)).eq_of_tgt _ _
-  exact isIso_of_mono_of_epi ((homologyFunctor A k).map (L.mapTriangle.obj T).mor₂)
+  have : Mono ((_root_.DerivedCategory.homologyFunctor A k).map (L.mapTriangle.obj T).mor₂) := by
+    rw [_root_.DerivedCategory.HomologySequence.mono_homologyMap_mor₂_iff _ hT k]
+    exact (_root_.DerivedCategory.isZero_of_isLE (L.obj T.obj₁) (k - 1) k (by omega)).eq_of_src _ _
+  have : Epi ((_root_.DerivedCategory.homologyFunctor A k).map (L.mapTriangle.obj T).mor₂) := by
+    rw [_root_.DerivedCategory.HomologySequence.epi_homologyMap_mor₂_iff _ hT k (k + 1) rfl]
+    exact (_root_.DerivedCategory.isZero_of_isLE (L.obj T.obj₁) (k - 1) (k + 1) (by omega)).eq_of_tgt _ _
+  exact isIso_of_mono_of_epi ((_root_.DerivedCategory.homologyFunctor A k).map (L.mapTriangle.obj T).mor₂)
 
 variable {P' P} in
 /-- **The bounded above case of the dévissage**: for a right t-exact `L`, if `X ≤ m` and
@@ -332,15 +334,15 @@ variable {P' P} in
 `τ_{≥ k} X` is bounded. -/
 theorem derivedCategoryB_obj_of_isLE (hP : IsWeakSerre P)
     (hL : ∀ (X : DerivedCategory B) (n : ℤ), X.IsLE n → (L.obj X).IsLE n)
-    (h0 : ∀ M, P' M → ∀ q : ℤ, derivedCategoryB P (L.obj ((singleFunctor B q).obj M)))
+    (h0 : ∀ M, P' M → ∀ q : ℤ, derivedCategoryB P (L.obj ((_root_.DerivedCategory.singleFunctor B q).obj M)))
     (X : DerivedCategory B) (m : ℤ) [X.IsLE m]
-    (hX : ∀ i, i ≤ m → P' ((homologyFunctor B i).obj X)) :
+    (hX : ∀ i, i ≤ m → P' ((_root_.DerivedCategory.homologyFunctor B i).obj X)) :
     derivedCategoryB P (L.obj X) := by
   intro k
   have := isIso_homologyFunctor_map_truncGEπ_of_isLE_obj L hL X k
   refine hP.isClosedUnderIsomorphisms.of_iso
-    (asIso ((homologyFunctor A k).map (L.map ((TStructure.t.truncGEπ k).app X)))).symm ?_
-  set Y := (TStructure.t.truncGE k).obj X
+    (asIso ((_root_.DerivedCategory.homologyFunctor A k).map (L.map ((_root_.DerivedCategory.TStructure.t.truncGEπ k).app X)))).symm ?_
+  set Y := (_root_.DerivedCategory.TStructure.t.truncGE k).obj X
   have hYm : Y.IsLE m := isLE_truncGE_obj X k m
   exact derivedCategoryB_obj_of_isGE_of_isLE L hP h0 (m - k + 1).toNat Y k m (by omega)
     inferInstance hYm (fun i hki him => P'.prop_of_iso
@@ -363,7 +365,7 @@ theorem derivedCategoryB_obj_of_isLE_obj (hP : IsWeakSerre P)
     [PreservesColimitsOfShape (Discrete ℕ) L]
     (hL : ∀ (X : DerivedCategory B) (n : ℤ), X.IsLE n → (L.obj X).IsLE n)
     (hcolim : ∀ F : ℕ ⥤ A, (∀ n, P (F.obj n)) → P (colimit F))
-    (h0 : ∀ M, P' M → ∀ q : ℤ, derivedCategoryB P (L.obj ((singleFunctor B q).obj M)))
+    (h0 : ∀ M, P' M → ∀ q : ℤ, derivedCategoryB P (L.obj ((_root_.DerivedCategory.singleFunctor B q).obj M)))
     (X : DerivedCategory B) (hX : derivedCategoryB P' X) :
     derivedCategoryB P (L.obj X) := by
   have := derivedCategory_hasCountableCoproducts A hA
@@ -371,11 +373,11 @@ theorem derivedCategoryB_obj_of_isLE_obj (hP : IsWeakSerre P)
   obtain ⟨p, q, hT⟩ := (isHomotopyColimit_truncLT hB X).map L
   intro k
   have := homologyFunctor_preservesCountableCoproducts hA k
-  obtain ⟨e, -⟩ := exists_iso_colimit_of_isHomotopyColimit (truncLTSystem X ⋙ L)
-    (homologyFunctor A k) p q hT
+  obtain ⟨e, -⟩ := CategoryTheory.Pretriangulated.exists_iso_colimit_of_isHomotopyColimit (truncLTSystem X ⋙ L)
+    (_root_.DerivedCategory.homologyFunctor A k) p q hT
   refine hP.isClosedUnderIsomorphisms.of_iso e (hcolim _ fun n => ?_)
   have : ((truncLTSystem X).obj n).IsLE ((n : ℤ) - 1) :=
-    inferInstanceAs (((TStructure.t.truncLT (n : ℤ)).obj X).IsLE ((n : ℤ) - 1))
+    inferInstanceAs (((_root_.DerivedCategory.TStructure.t.truncLT (n : ℤ)).obj X).IsLE ((n : ℤ) - 1))
   exact derivedCategoryB_obj_of_isLE L hP hL h0 ((truncLTSystem X).obj n) ((n : ℤ) - 1)
     (fun i hi => P'.prop_of_iso ((truncLTCompHomologyFunctorIso (n : ℤ) i (by omega)).app X).symm
       (hX i)) k
@@ -383,3 +385,4 @@ theorem derivedCategoryB_obj_of_isLE_obj (hP : IsWeakSerre P)
 end Devissage
 
 end DerivedCategory
+end Stacks

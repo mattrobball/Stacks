@@ -22,11 +22,12 @@ model with `X₁` of Tor amplitude in `[0, 0]` and `P` of Tor amplitude in `[1, 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open StacksDraft.DerivedModel Stacks.Cohomology.TorAmplitude
 
 universe w w' v u
@@ -59,7 +60,7 @@ theorem isZero_homology_of_hasTorAmplitude (X : RingedSpace.{u, u})
     (hi : i ∉ Set.Icc a b) :
     IsZero ((@DerivedCategory.homologyFunctor _ _ _ hd i).obj E) := by
   let := hd
-  let : HasDerivedCategory.{w} (RingedSpace.KFlatDerivedPullback.Modules X) := hd
+  let : HasDerivedCategory.{w} (AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules X) := hd
   obtain ⟨K, -, hK, ⟨eK⟩⟩ :=
     BoundedFlatRepresentative.exists_flat_representative_of_hasTorAmplitude
       E a b hab hE
@@ -80,14 +81,14 @@ theorem exists_splitting_pushforward_std {Z T : Scheme.{u}} (φ : Z ⟶ T) (b : 
     letI := HasDerivedCategory.standard Z.Modules
     letI := HasDerivedCategory.standard T.Modules
     (∃ X₁ P : DerivedCategory T.Modules,
-      Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
-        (Scheme.unitModule Z) ≅ X₁ ⊞ P) ∧
+      Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
+        (AlgebraicGeometry.Scheme.unitModule Z) ≅ X₁ ⊞ P) ∧
       HasTorAmplitudeStd T X₁ 0 0 ∧ Stacks.Duality.CompactBoundedness.IsPerfectStd P ∧
       HasTorAmplitudeStd T P 1 b) →
     ∃ P : DerivedCategory T.Modules,
-      Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
-        (Scheme.unitModule Z) ≅ (DerivedCategory.singleFunctor T.Modules 0).obj
-          ((Scheme.Modules.pushforward φ).obj (Scheme.unitModule Z)) ⊞ P) ∧
+      Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
+        (AlgebraicGeometry.Scheme.unitModule Z) ≅ (DerivedCategory.singleFunctor T.Modules 0).obj
+          ((Scheme.Modules.pushforward φ).obj (AlgebraicGeometry.Scheme.unitModule Z)) ⊞ P) ∧
       Stacks.Duality.CompactBoundedness.IsPerfectStd P ∧ HasTorAmplitudeStd T P 1 (max b 1) := by
   let := HasDerivedCategory.standard Z.Modules
   let := HasDerivedCategory.standard T.Modules
@@ -100,11 +101,11 @@ theorem exists_splitting_pushforward_std {Z T : Scheme.{u}} (φ : Z ⟶ T) (b : 
     (fun i hi => isZero_homology_of_hasTorAmplitude _ _ P 1 (max b 1) (le_max_right b 1) hPb' i
       (fun h => absurd h.1 (by omega)))
   have := Stacks.SchemeCohomology.pushforward_preservesFiniteLimits φ
-  let h₀ : (Scheme.Modules.pushforward φ).obj (Scheme.unitModule Z) ≅
+  let h₀ : (Scheme.Modules.pushforward φ).obj (AlgebraicGeometry.Scheme.unitModule Z) ≅
       (DerivedCategory.homologyFunctor T.Modules 0).obj
-        (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ (Scheme.unitModule Z)) :=
+        (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ (AlgebraicGeometry.Scheme.unitModule Z)) :=
     ((Scheme.Modules.pushforward φ).rightDerivedZeroIsoSelf.app _).symm ≪≫
-      ProperFlatFibreEulerCharacteristic.hdiIsoHomologyDerivedPushforwardModule φ _ 0
+      AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.hdiIsoHomologyDerivedPushforwardModule φ _ 0
   exact ⟨P, ⟨e' ≪≫ biprod.mapIso ((DerivedCategory.singleFunctor T.Modules 0).mapIso h₀.symm)
     (Iso.refl P)⟩, hP, hPb'⟩
 
@@ -125,8 +126,8 @@ theorem exists_splitting_any_model {Z T : Scheme.{u}} (φ : Z ⟶ T) (M : T.Modu
     (hstd : letI := HasDerivedCategory.standard Z.Modules
       letI := HasDerivedCategory.standard T.Modules
       ∃ P₀ : DerivedCategory T.Modules,
-        Nonempty (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
-            (Scheme.unitModule Z) ≅ (DerivedCategory.singleFunctor T.Modules 0).obj M ⊞ P₀) ∧
+        Nonempty (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
+            (AlgebraicGeometry.Scheme.unitModule Z) ≅ (DerivedCategory.singleFunctor T.Modules 0).obj M ⊞ P₀) ∧
         Stacks.Duality.CompactBoundedness.IsPerfectStd P₀ ∧ HasTorAmplitudeStd T P₀ 1 b)
     (hZ : HasDerivedCategory.{w} Z.Modules) (hT : HasDerivedCategory.{w} T.Modules) :
     letI := hZ
@@ -139,7 +140,7 @@ theorem exists_splitting_any_model {Z T : Scheme.{u}} (φ : Z ⟶ T) (M : T.Modu
       Nonempty ((DerivedCategory.singleFunctor T.Modules 0).obj M ⊞ P ≅
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           φ.toLRSHom.toShHom).obj
-          ((DerivedCategory.singleFunctor Z.Modules 0).obj (Scheme.unitModule Z))) := by
+          ((DerivedCategory.singleFunctor Z.Modules 0).obj (AlgebraicGeometry.Scheme.unitModule Z))) := by
   obtain ⟨P₀, ⟨e⟩, hP, hPb⟩ := hstd
   let := hZ
   let := hT
@@ -148,12 +149,12 @@ theorem exists_splitting_any_model {Z T : Scheme.{u}} (φ : Z ⟶ T) (M : T.Modu
   let eT := (modelEquiv (HasDerivedCategory.standard T.Modules) hT).functor
   have : eT.Additive := modelEquiv_functor_additive (HasDerivedCategory.standard T.Modules) hT
   have : PreservesBinaryBiproducts eT := preservesBinaryBiproducts_of_preservesBiproducts _
-  have ePush : eT.obj (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
-      (Scheme.unitModule Z)) ≅
+  have ePush : eT.obj (AlgebraicGeometry.ProperFlatFibreEulerCharacteristic.derivedPushforwardModule φ
+      (AlgebraicGeometry.Scheme.unitModule Z)) ≅
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward φ.toLRSHom.toShHom).obj
         ((modelEquiv (HasDerivedCategory.standard Z.Modules) hZ).functor.obj
           ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard Z.Modules) 0).obj
-            (Scheme.unitModule Z))) :=
+            (AlgebraicGeometry.Scheme.unitModule Z))) :=
     (derivedPushforwardModelEquivIso φ.toLRSHom.toShHom
       (HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing Z.toSheafedSpace)))
       (HasDerivedCategory.standard (SheafOfModules.{u} (structureSheafRing T.toSheafedSpace)))
@@ -174,8 +175,9 @@ theorem exists_splitting_any_model {Z T : Scheme.{u}} (φ : Z ⟶ T) (M : T.Modu
         (Iso.refl _) ≪≫ (eT.mapBiprod _ _).symm ≪≫ eT.mapIso e.symm ≪≫ ePush ≪≫
       (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
         φ.toLRSHom.toShHom).mapIso
-          (modelEquivSingleIso (HasDerivedCategory.standard Z.Modules) hZ (Scheme.unitModule Z))
+          (modelEquivSingleIso (HasDerivedCategory.standard Z.Modules) hZ (AlgebraicGeometry.Scheme.unitModule Z))
 
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

@@ -100,40 +100,42 @@ no `eqToHom` survives in the composite isomorphism.
 * [Stacks Project, Tag 02FV](https://stacks.math.columbia.edu/tag/02FV)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 namespace DerivedChow
 
 /-- The morphism of ringed spaces underlying a morphism of schemes. -/
-abbrev ofScheme {X Y : Scheme.{u}} (f : X ⟶ Y) : X.toRingedSpace ⟶ Y.toRingedSpace :=
+abbrev ofScheme {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : X.toRingedSpace ⟶ Y.toRingedSpace :=
   f.toLRSHom.toShHom
 
 /-- Passing to underlying ringed spaces is functorial. -/
-theorem ofScheme_comp {X Y W : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W) :
+theorem ofScheme_comp {X Y W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W) :
     ofScheme f ≫ ofScheme g = ofScheme (f ≫ g) := rfl
 
 /-- Passing to underlying ringed spaces preserves identities. -/
-theorem ofScheme_id (X : Scheme.{u}) : ofScheme (𝟙 X) = 𝟙 X.toRingedSpace := rfl
+theorem ofScheme_id (X : AlgebraicGeometry.Scheme.{u}) : ofScheme (𝟙 X) = 𝟙 X.toRingedSpace := rfl
 
 /-- The inclusion of an open subscheme, as a morphism of ringed spaces, is an open immersion of
 ringed spaces. -/
-instance {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] :
-    SheafedSpace.IsOpenImmersion (ofScheme f) :=
-  inferInstanceAs (SheafedSpace.IsOpenImmersion f.toLRSHom.toShHom)
+instance {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f] :
+    AlgebraicGeometry.SheafedSpace.IsOpenImmersion (ofScheme f) :=
+  inferInstanceAs (AlgebraicGeometry.SheafedSpace.IsOpenImmersion f.toLRSHom.toShHom)
 
 /-! ### [Stacks, Tag 08FE] for the standard derived functors
 
@@ -144,7 +146,7 @@ statement specializes to the standard four functors. -/
 
 section OpenImmersion
 
-variable {A B : RingedSpace.{u, u}} (i : A ⟶ B) [SheafedSpace.IsOpenImmersion i]
+variable {A B : AlgebraicGeometry.RingedSpace.{u, u}} (i : A ⟶ B) [AlgebraicGeometry.SheafedSpace.IsOpenImmersion i]
 
 /-- Along an open immersion of ringed spaces the comparison `Li^* ∘ Q ⟶ Q ∘ i^*` is invertible:
 degreewise pullback is exact, so it inverts the quasi-isomorphisms. -/
@@ -176,8 +178,8 @@ end OpenImmersion
 
 /-- **[Stacks, Tag 08FE] for the standard derived functors.**  For a cartesian square of ringed
 spaces whose two vertical edges `i` and `j` are open immersions, `Rf_* ⋙ Lj^* ≅ Li^* ⋙ Rg_*`. -/
-def derivedPushforwardRestrictIsoOfStandard {X Y A B : RingedSpace.{u, u}} (f : X ⟶ Y) (i : A ⟶ X)
-    (j : B ⟶ Y) (g : A ⟶ B) [SheafedSpace.IsOpenImmersion i] [SheafedSpace.IsOpenImmersion j]
+def derivedPushforwardRestrictIsoOfStandard {X Y A B : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y) (i : A ⟶ X)
+    (j : B ⟶ Y) (g : A ⟶ B) [AlgebraicGeometry.SheafedSpace.IsOpenImmersion i] [AlgebraicGeometry.SheafedSpace.IsOpenImmersion j]
     (h : IsPullback i g f j) :
     derivedPushforward f ⋙ derivedPullback j ≅ derivedPullback i ⋙ derivedPushforward g :=
   have := isRightDerivedFunctor_derivedPullback_of_isOpenImmersion i
@@ -189,11 +191,11 @@ def derivedPushforwardRestrictIsoOfStandard {X Y A B : RingedSpace.{u, u}} (f : 
 
 section Square
 
-variable {T P : Scheme.{u}} (q : T ⟶ P) (V : P.Opens)
+variable {T P : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ P) (V : P.Opens)
 
 /-- The square cutting a morphism of schemes down over an open of its target is cartesian. -/
 theorem isPullback_morphismRestrict : IsPullback (q ∣_ V) (q ⁻¹ᵁ V).ι V.ι q :=
-  IsOpenImmersion.isPullback (q ∣_ V) (q ⁻¹ᵁ V).ι V.ι q (morphismRestrict_ι q V).symm (by simp)
+  AlgebraicGeometry.IsOpenImmersion.isPullback (q ∣_ V) (q ⁻¹ᵁ V).ι V.ι q (AlgebraicGeometry.morphismRestrict_ι q V).symm (by simp)
 
 /-- **[Stacks, Tag 08FE] at an open of the target of a morphism of schemes.**  Restricting the
 derived direct image along `q` to an open `V` of the target is the derived direct image along
@@ -214,7 +216,7 @@ end Square
 
 section Factor
 
-variable {A B C : RingedSpace.{u, u}}
+variable {A B C : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The composition isomorphism of [Stacks, Tag 0D5S] read through a factorization `f ≫ g = k`.
 Matching on the equality keeps `eqToHom` out of the result. -/
@@ -253,7 +255,7 @@ end Factor
 
 /-- The structure sheaf of a scheme, placed in degree zero, as an object of the unbounded derived
 category of its sheaves of modules in the ringed-space spelling. -/
-abbrev structureSheafSingle (A : Scheme.{u}) :
+abbrev structureSheafSingle (A : AlgebraicGeometry.Scheme.{u}) :
     DerivedCategory (SheafOfModules.{u} (structureSheafRing A.toRingedSpace)) :=
   (DerivedCategory.singleFunctor A.Modules 0).obj (SheafOfModules.unit A.ringCatSheaf)
 
@@ -265,25 +267,25 @@ open DerivedChow
 
 section Morphism
 
-variable {X P T Z : Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
+variable {X P T Z : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
 
 /-- Transporting the inclusion of an open subscheme along an equality of opens. -/
-theorem eqToHom_toScheme_comp_ι {Y : Scheme.{u}} {W W' : Y.Opens} (h : W = W') :
-    eqToHom (congrArg Scheme.Opens.toScheme h) ≫ W'.ι = W.ι := by
+theorem eqToHom_toScheme_comp_ι {Y : AlgebraicGeometry.Scheme.{u}} {W W' : Y.Opens} (h : W = W') :
+    eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme h) ≫ W'.ι = W.ι := by
   subst h; simp
 
 /-- Transporting the restriction of a morphism to an open of its target along an equality of
 opens of the source. -/
-theorem eqToHom_toScheme_comp_morphismRestrict_comp_ι {Y Y' : Scheme.{u}} (k : Y ⟶ Y')
+theorem eqToHom_toScheme_comp_morphismRestrict_comp_ι {Y Y' : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ Y')
     (O : Y'.Opens) {W : Y.Opens} (h : W = k ⁻¹ᵁ O) :
-    eqToHom (congrArg Scheme.Opens.toScheme h) ≫ (k ∣_ O) ≫ O.ι = W.ι ≫ k := by
-  subst h; rw [eqToHom_refl, Category.id_comp, morphismRestrict_ι]
+    eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme h) ≫ (k ∣_ O) ≫ O.ι = W.ι ≫ k := by
+  subst h; rw [eqToHom_refl, Category.id_comp, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- Two transports along an equality of opens and its inverse cancel. -/
-theorem eqToHom_symm_trans_comp {Y A : Scheme.{u}} {W W' : Y.Opens} (h : W = W')
+theorem eqToHom_symm_trans_comp {Y A : AlgebraicGeometry.Scheme.{u}} {W W' : Y.Opens} (h : W = W')
     (m : W'.toScheme ⟶ A) :
-    eqToHom (congrArg Scheme.Opens.toScheme h.symm) ≫
-        eqToHom (congrArg Scheme.Opens.toScheme h) ≫ m = m := by
+    eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme h.symm) ≫
+        eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme h) ≫ m = m := by
   subst h; simp
 
 /-- **The morphism `c ∘ (b|_U)⁻¹ : U ⟶ V` of [Stacks, Tag 0CSK].**  Here `b = iZ ≫ p` is an
@@ -291,14 +293,14 @@ isomorphism over `U`, the open `b ⁻¹ᵁ U` is identified with `c ⁻¹ᵁ V` 
 `c = iZ ≫ q` is restricted to `V`. -/
 def chowDatumMorphism (hb : IsIso ((iZ ≫ p) ∣_ U))
     (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V) : U.toScheme ⟶ V.toScheme :=
-  @inv _ _ _ _ ((iZ ≫ p) ∣_ U) hb ≫ eqToHom (congrArg Scheme.Opens.toScheme hW) ≫
+  @inv _ _ _ _ ((iZ ≫ p) ∣_ U) hb ≫ eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme hW) ≫
     ((iZ ≫ q) ∣_ V)
 
 /-- The isomorphism `W ≅ U` given by `b|_U`, with `W = c ⁻¹ᵁ V` read as the part of `Z` lying
 over the open `q ⁻¹ᵁ V` of `T`. -/
 def chowDatumGraphIso (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V) :
     (iZ ⁻¹ᵁ (q ⁻¹ᵁ V)).toScheme ⟶ U.toScheme :=
-  eqToHom (congrArg Scheme.Opens.toScheme hW.symm) ≫ ((iZ ≫ p) ∣_ U)
+  eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme hW.symm) ≫ ((iZ ≫ p) ∣_ U)
 
 /-- `chowDatumGraphIso` is an isomorphism, `b|_U` being one. -/
 theorem isIso_chowDatumGraphIso (hb : IsIso ((iZ ≫ p) ∣_ U))
@@ -316,21 +318,21 @@ theorem chowDatumGraphIso_comp_chowDatumMorphism (hb : IsIso ((iZ ≫ p) ∣_ U)
       (iZ ∣_ (q ⁻¹ᵁ V)) ≫ (q ∣_ V) := by
   have key : chowDatumGraphIso p q iZ U V hW ≫ chowDatumMorphism p q iZ U V hb hW =
       (iZ ≫ q) ∣_ V := by
-    change (eqToHom (congrArg Scheme.Opens.toScheme hW.symm) ≫ ((iZ ≫ p) ∣_ U)) ≫
+    change (eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme hW.symm) ≫ ((iZ ≫ p) ∣_ U)) ≫
       (@inv _ _ _ _ ((iZ ≫ p) ∣_ U) hb ≫
-        eqToHom (congrArg Scheme.Opens.toScheme hW) ≫ ((iZ ≫ q) ∣_ V)) = (iZ ≫ q) ∣_ V
+        eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme hW) ≫ ((iZ ≫ q) ∣_ V)) = (iZ ≫ q) ∣_ V
     rw [Category.assoc, IsIso.hom_inv_id_assoc, eqToHom_symm_trans_comp hW]
-  exact key.trans (morphismRestrict_comp iZ q V)
+  exact key.trans (AlgebraicGeometry.morphismRestrict_comp iZ q V)
 
 /-- **The second factorization identity.**  Composing `W ≅ U` with the inclusion of `U` is the
 composite `W ⟶ q ⁻¹ᵁ V ⟶ T ⟶ X`. -/
 theorem chowDatumGraphIso_comp_ι (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V) :
     chowDatumGraphIso p q iZ U V hW ≫ U.ι = (iZ ∣_ (q ⁻¹ᵁ V)) ≫ (q ⁻¹ᵁ V).ι ≫ p := by
   have key : chowDatumGraphIso p q iZ U V hW ≫ U.ι = ((iZ ≫ q) ⁻¹ᵁ V).ι ≫ (iZ ≫ p) := by
-    change (eqToHom (congrArg Scheme.Opens.toScheme hW.symm) ≫ ((iZ ≫ p) ∣_ U)) ≫ U.ι =
+    change (eqToHom (congrArg AlgebraicGeometry.Scheme.Opens.toScheme hW.symm) ≫ ((iZ ≫ p) ∣_ U)) ≫ U.ι =
       ((iZ ≫ q) ⁻¹ᵁ V).ι ≫ (iZ ≫ p)
     rw [Category.assoc, eqToHom_toScheme_comp_morphismRestrict_comp_ι (iZ ≫ p) U hW.symm]
-  exact key.trans (morphismRestrict_ι_assoc iZ (q ⁻¹ᵁ V) p).symm
+  exact key.trans (AlgebraicGeometry.morphismRestrict_ι_assoc iZ (q ⁻¹ᵁ V) p).symm
 
 /-- **[Stacks, Tag 0CSK], first assertion: `U ⟶ V` is a closed immersion.**  It is the inverse of
 an isomorphism, a transport along an equality of opens, and the closed immersion `c|_V`. -/
@@ -339,9 +341,9 @@ of U ⟶ V is finitePresentation_chowDatumMorphism_of_locallyOfFinitePresentatio
 comparison for K in D_QCoh(O_X) is chowDatum_derivedPushforward_tensor_restrict_iso_of_isDQCoh, \
 and the whole statement is chowDatum_fourierMukai"]
 theorem isClosedImmersion_chowDatumMorphism (hb : IsIso ((iZ ≫ p) ∣_ U))
-    (hc : IsClosedImmersion ((iZ ≫ q) ∣_ V))
+    (hc : AlgebraicGeometry.IsClosedImmersion ((iZ ≫ q) ∣_ V))
     (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V) :
-    IsClosedImmersion (chowDatumMorphism p q iZ U V hb hW) := by
+    AlgebraicGeometry.IsClosedImmersion (chowDatumMorphism p q iZ U V hb hW) := by
   have := hb
   have := hc
   unfold chowDatumMorphism
@@ -353,7 +355,7 @@ deduces finite presentation of `U ⟶ V` from finite presentation of `U ⟶ S` a
 this is the argument of the source proof of [Stacks, Tag 0CSK].  The form at the hypotheses of
 that tag, asking only local finite presentation of `X` over the base, is
 `AlgebraicGeometry.finitePresentation_chowDatumMorphism_of_locallyOfFinitePresentation`. -/
-theorem finitePresentation_chowDatumMorphism {S : Scheme.{u}} (f : X ⟶ S) (g : P ⟶ S)
+theorem finitePresentation_chowDatumMorphism {S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : P ⟶ S)
     (hpq : p ≫ f = q ≫ g) (hb : IsIso ((iZ ≫ p) ∣_ U))
     (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V)
     (hU : AlgebraicGeometry.FinitePresentation (U.ι ≫ f))
@@ -369,7 +371,7 @@ theorem finitePresentation_chowDatumMorphism {S : Scheme.{u}} (f : X ⟶ S) (g :
       rw [← Category.assoc _ _ (V.ι ≫ g), chowDatumGraphIso_comp_chowDatumMorphism,
         ← Category.assoc _ _ f, chowDatumGraphIso_comp_ι]
       simp only [Category.assoc]
-      rw [morphismRestrict_ι_assoc, hpq]
+      rw [AlgebraicGeometry.morphismRestrict_ι_assoc, hpq]
     exact (cancel_epi (chowDatumGraphIso p q iZ U V hW)).mp h1
   rw [← key] at hU
   exact finitePresentation_of_comp _ (V.ι ≫ g) hU
@@ -380,7 +382,7 @@ end Morphism
 
 section Comparison
 
-variable {X P T Z : Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
+variable {X P T Z : AlgebraicGeometry.Scheme.{u}} (p : T ⟶ X) (q : T ⟶ P) (iZ : Z ⟶ T) (U : X.Opens) (V : P.Opens)
   (hb : IsIso ((iZ ≫ p) ∣_ U)) (hW : (iZ ≫ p) ⁻¹ᵁ U = (iZ ≫ q) ⁻¹ᵁ V)
   (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing T.toRingedSpace)))
   (K : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
@@ -474,3 +476,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

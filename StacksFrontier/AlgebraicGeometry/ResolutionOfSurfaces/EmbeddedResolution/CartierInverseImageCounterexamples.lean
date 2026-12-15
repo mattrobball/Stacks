@@ -61,12 +61,12 @@ public theorem exists_sigmaι_eq (x : ↥(∐ f)) : ∃ (i : σ) (z : f i), Sigm
 /-- A coproduct of regular schemes is regular. -/
 public theorem isRegular_sigma (h : ∀ i, AlgebraicGeometry.IsRegular (f i)) :
     AlgebraicGeometry.IsRegular (∐ f) := by
-  rw [isRegular_iff_regular_stalks]
+  rw [AlgebraicGeometry.isRegular_iff_regular_stalks]
   refine ⟨(isLocallyNoetherian_iff_openCover (sigmaOpenCover f)).mpr fun i =>
-    ((isRegular_iff_regular_stalks (f i)).mp (h i)).1, fun x => ?_⟩
+    ((AlgebraicGeometry.isRegular_iff_regular_stalks (f i)).mp (h i)).1, fun x => ?_⟩
   obtain ⟨i, z, rfl⟩ := exists_sigmaι_eq f x
-  exact (isRegularLocalRing_stalk_iff_of_isOpenImmersion (Sigma.ι f i) z).mp
-    (((isRegular_iff_regular_stalks (f i)).mp (h i)).2 z)
+  exact (AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion (Sigma.ι f i) z).mp
+    (((AlgebraicGeometry.isRegular_iff_regular_stalks (f i)).mp (h i)).2 z)
 
 /-- The local ring of a coproduct at a point of a component is the local ring of the component. -/
 public theorem ringKrullDim_stalk_sigmaι (i : σ) (z : f i) :
@@ -76,8 +76,8 @@ public theorem ringKrullDim_stalk_sigmaι (i : σ) (z : f i) :
 /-- A nonempty coproduct of copies of one scheme has the dimension of that scheme. -/
 public theorem topologicalKrullDim_sigma_const [Nonempty σ] (A : Scheme.{u}) :
     topologicalKrullDim ↥(∐ fun _ : σ => A) = topologicalKrullDim A := by
-  rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk,
-    topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
+  rw [AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk,
+    AlgebraicGeometry.topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
   refine le_antisymm (iSup_le fun x => ?_) (iSup_le fun z => ?_)
   · obtain ⟨i, z, rfl⟩ := exists_sigmaι_eq (fun _ : σ => A) x
     rw [ringKrullDim_stalk_sigmaι]
@@ -195,12 +195,12 @@ variable (k : Type u) [Field k]
 /-- The affine plane `𝔸²_k` is regular. -/
 public theorem isRegular_affinePlane :
     AlgebraicGeometry.IsRegular (Spec (.of (MvPolynomial (Fin 2) k))) :=
-  isRegular_Spec_mvPolynomial k 2
+  AlgebraicGeometry.isRegular_Spec_mvPolynomial k 2
 
 /-- The affine plane `𝔸²_k` has dimension two. -/
 public theorem topologicalKrullDim_affinePlane :
     topologicalKrullDim ↥(Spec (.of (MvPolynomial (Fin 2) k))) = 2 := by
-  rw [topologicalKrullDim_Spec_mvPolynomial]
+  rw [AlgebraicGeometry.topologicalKrullDim_Spec_mvPolynomial]
   rfl
 
 /-- The affine plane `𝔸²_k` has a closed point with a two-dimensional local ring. -/
@@ -294,7 +294,7 @@ public theorem not_forall_isEffectiveCartierDivisor_comap_of_isNowhereDense :
   refine not_isEffectiveCartierDivisor_comap_of_infinite hf Z (Set.range p)
     (Set.infinite_range_of_injective hpinj) ?_ ?_ ?_ hcart
   · rintro _ ⟨n, rfl⟩
-    exact ((isRegular_iff_regular_stalks X).mp hreg).2 _
+    exact ((AlgebraicGeometry.isRegular_iff_regular_stalks X).mp hreg).2 _
   · rintro _ ⟨n, rfl⟩
     rw [ringKrullDim_stalk_sigmaι]
     exact hodim
@@ -346,7 +346,7 @@ public theorem not_forall_isEffectiveCartierDivisor_comap_of_ne_bot :
     rfl
   obtain ⟨hreg, hdim⟩ :=
     isRegular_and_topologicalKrullDim_sigma_affinePlane (ULift.{u} (Fin 2)) (ULift.{u} ℚ)
-  have : IsLocallyNoetherian X := ((isRegular_iff_regular_stalks X).mp hreg).1
+  have : IsLocallyNoetherian X := ((AlgebraicGeometry.isRegular_iff_regular_stalks X).mp hreg).1
   have : CompactSpace X := (sigmaMk F).compactSpace
   have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨Y, f, hf, hcart⟩ := H X hreg hdim Z hbot hne

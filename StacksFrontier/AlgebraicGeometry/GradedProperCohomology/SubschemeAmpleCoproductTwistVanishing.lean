@@ -164,7 +164,7 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_coprodIso_of_isAmple_subscheme
     (f' : X' ⟶ Spec (CommRingCat.of R)) [IsProper f']
     (𝓘 : X.IdealSheafData) (L : X.Modules) [IsInvertibleModule X L]
     (hL : IsAmple 𝓘.subscheme (pullbackModule 𝓘.subschemeι L))
-    (F' : X'.Modules) [_root_.SheafOfModules.IsCoherent F']
+    (F' : X'.Modules) [Root.SheafOfModules.IsCoherent F']
     (M : ℕ → X.Modules) (ε : (∐ M) ≅ (Scheme.Modules.pushforward π).obj F')
     (hann : ∀ (U : X.affineOpens) (a : Γ(X, U.val)), a ∈ 𝓘.ideal U →
       ∀ m : Γ((Scheme.Modules.pushforward π).obj F', U.val), a • m = 0) :
@@ -172,15 +172,15 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_coprodIso_of_isAmple_subscheme
       IsZero (Hgroup X.ringCatSheaf ⊤ p
         (tensorModules X (M n) (tensorPowModule X L (d : ℤ)))) := by
   have _ : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian f'
-  have _ : F'.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent F'
-  have _ : F'.IsFiniteType := ‹_root_.SheafOfModules.IsCoherent F'›.isFiniteType
+  have _ : F'.IsQuasicoherent := isQuasicoherent_of_isCoherent F'
+  have _ : F'.IsFiniteType := ‹Root.SheafOfModules.IsCoherent F'›.isFiniteType
   -- The scheme-theoretic support of `F'` contains the inverse image of `V(ℐ)`.
-  have hmap : 𝓘 ≤ (annihilatorIdeal' F').map π := by
+  have hmap : 𝓘 ≤ (AlgebraicGeometry.annihilatorIdeal' F').map π := by
     intro U a ha
     rw [Scheme.IdealSheafData.ideal_map_of_isAffineHom, Ideal.mem_comap,
-      annihilatorIdeal_ideal, Module.mem_annihilator]
+      AlgebraicGeometry.annihilatorIdeal_ideal, Module.mem_annihilator]
     exact fun m => hann U a ha m
-  have hcomap : 𝓘.comap π ≤ annihilatorIdeal' F' :=
+  have hcomap : 𝓘.comap π ≤ AlgebraicGeometry.annihilatorIdeal' F' :=
     Scheme.IdealSheafData.le_map_iff_comap_le.mp hmap
   -- So `F'` is the direct image of a coherent module on `W = V(ℐ.comap π)`.
   have hAnn : ∀ (V : X'.Opens) (a : Γ(X', V)),
@@ -190,7 +190,7 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_coprodIso_of_isAmple_subscheme
     intro V a ha m
     rw [Scheme.IdealSheafData.ker_subschemeι] at ha
     have hV := hcomap V ha
-    rw [annihilatorIdeal_ideal, Module.mem_annihilator] at hV
+    rw [AlgebraicGeometry.annihilatorIdeal_ideal, Module.mem_annihilator] at hV
     exact hV m
   obtain ⟨G, hG, ⟨eG⟩⟩ := AlgebraicGeometry.exists_isCoherent_pushforward_iso_of_smul_eq_zero
     (𝓘.comap π).subschemeι F' hAnn

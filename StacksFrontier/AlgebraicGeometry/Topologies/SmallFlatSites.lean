@@ -54,13 +54,15 @@ The objects of `S_τ` are closed under the members of `τ`-coverings, so the inc
 * [Stacks Project, Tag 07AK](https://stacks.math.columbia.edu/tag/07AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The three topologies `τ ∈ {smooth, syntomic, fppf}` on schemes. -/
 inductive FlatSiteKind where
@@ -81,54 +83,54 @@ def toSiteKind : FlatSiteKind → SiteKind
 
 /-- The class of morphisms of schemes of which the coverings of the indicated topology consist:
 smooth, syntomic, respectively flat and locally of finite presentation morphisms. -/
-def morphismProperty : FlatSiteKind → MorphismProperty Scheme.{u}
-  | smooth => @Smooth
+def morphismProperty : FlatSiteKind → MorphismProperty AlgebraicGeometry.Scheme.{u}
+  | smooth => @AlgebraicGeometry.Smooth
   | syntomic => @Syntomic
-  | fppf => @Flat ⊓ @LocallyOfFinitePresentation
+  | fppf => @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation
 
 /-- Each of the three classes of morphisms is stable under base change. -/
 instance (κ : FlatSiteKind) : (morphismProperty.{u} κ).IsStableUnderBaseChange := by
   cases κ
-  · exact inferInstanceAs (MorphismProperty.IsStableUnderBaseChange @Smooth)
+  · exact inferInstanceAs (MorphismProperty.IsStableUnderBaseChange @AlgebraicGeometry.Smooth)
   · exact syntomic_isStableUnderBaseChange
   · exact (Stack.flat_and_locallyOfFinitePresentation_instances.{u}).2.2
 
 /-- Each of the three classes of morphisms is stable under composition. -/
 instance (κ : FlatSiteKind) : (morphismProperty.{u} κ).IsStableUnderComposition := by
   cases κ
-  · exact inferInstanceAs (MorphismProperty.IsStableUnderComposition @Smooth)
+  · exact inferInstanceAs (MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.Smooth)
   · exact syntomic_isStableUnderComposition
   · exact (Stack.flat_and_locallyOfFinitePresentation_instances.{u}).2.1
 
 /-- Each of the three classes of morphisms contains the identities. -/
 instance (κ : FlatSiteKind) : (morphismProperty.{u} κ).ContainsIdentities := by
   cases κ
-  · exact inferInstanceAs (MorphismProperty.ContainsIdentities @Smooth)
+  · exact inferInstanceAs (MorphismProperty.ContainsIdentities @AlgebraicGeometry.Smooth)
   · exact ⟨fun X ↦ syntomic_of_isOpenImmersion (𝟙 X)⟩
   · exact (Stack.flat_and_locallyOfFinitePresentation_instances.{u}).1
 
 /-- An open immersion is a morphism of each of the three classes. -/
-theorem morphismProperty_of_isOpenImmersion (κ : FlatSiteKind) {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsOpenImmersion f] : morphismProperty κ f := by
+theorem morphismProperty_of_isOpenImmersion (κ : FlatSiteKind) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion f] : morphismProperty κ f := by
   cases κ
-  · exact (inferInstance : Smooth f)
+  · exact (inferInstance : AlgebraicGeometry.Smooth f)
   · exact syntomic_of_isOpenImmersion f
   · exact ⟨inferInstance, inferInstance⟩
 
 /-- A morphism of each of the three classes is flat. -/
-theorem flat_of_morphismProperty (κ : FlatSiteKind) {X Y : Scheme.{u}} {f : X ⟶ Y}
-    (hf : morphismProperty κ f) : Flat f := by
+theorem flat_of_morphismProperty (κ : FlatSiteKind) {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
+    (hf : morphismProperty κ f) : AlgebraicGeometry.Flat f := by
   cases κ
-  · have : Smooth f := hf
+  · have : AlgebraicGeometry.Smooth f := hf
     infer_instance
   · exact AlgebraicGeometry.flat hf
   · exact hf.1
 
 /-- A morphism of each of the three classes is locally of finite presentation. -/
-theorem locallyOfFinitePresentation_of_morphismProperty (κ : FlatSiteKind) {X Y : Scheme.{u}}
-    {f : X ⟶ Y} (hf : morphismProperty κ f) : LocallyOfFinitePresentation f := by
+theorem locallyOfFinitePresentation_of_morphismProperty (κ : FlatSiteKind) {X Y : AlgebraicGeometry.Scheme.{u}}
+    {f : X ⟶ Y} (hf : morphismProperty κ f) : AlgebraicGeometry.LocallyOfFinitePresentation f := by
   cases κ
-  · have : Smooth f := hf
+  · have : AlgebraicGeometry.Smooth f := hf
     infer_instance
   · exact AlgebraicGeometry.locallyOfFinitePresentation hf
   · exact hf.2
@@ -156,8 +158,8 @@ theorem morphismProperty_of_mem_basePrecoverage (κ : FlatSiteKind) ⦃V : B.Sch
   cases κ
   · obtain ⟨E, rfl, -, hE⟩ := hR
     obtain ⟨i⟩ := hg
-    have hE' : (E.map B.inclusion).presieve₀ ∈ Scheme.precoverage @Smooth _ := hE
-    exact ((Scheme.presieve₀_mem_precoverage_iff _).1 hE').2 i
+    have hE' : (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth _ := hE
+    exact ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 hE').2 i
   · obtain ⟨E, rfl, -, hE⟩ := hR
     obtain ⟨i⟩ := hg
     exact hE.1 i
@@ -167,7 +169,7 @@ end FlatSiteKind
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- The objects of the big fppf category over `S` whose structure morphism belongs to the class
 of the indicated topology. -/
@@ -192,8 +194,8 @@ theorem isSmallFlatSiteObj_of_smallFlatSiteMorphisms ⦃X Y : BigFppfOver B S hS
 of the class of `τ`. -/
 theorem isRefinableBy_smallFlatSiteMorphisms ⦃X : BigFppfOver B S hS⦄ (T : Sieve X)
     (hT : T ∈ baseOverTopology B S hS κ.toSiteKind X) :
-    (baseOverTopology B S hS κ.toSiteKind).IsRefinableBy (smallFlatSiteMorphisms B S hS κ) T := by
-  refine GrothendieckTopology.isRefinableBy_over (B.baseTopology κ.toSiteKind)
+    (CategoryTheory.GrothendieckTopology.IsRefinableBy (baseOverTopology B S hS κ.toSiteKind) (smallFlatSiteMorphisms B S hS κ) T) := by
+  refine CategoryTheory.GrothendieckTopology.isRefinableBy_over (B.baseTopology κ.toSiteKind)
     (κ.morphismProperty.inverseImage B.inclusion) (B.obj hS) (fun Y T' hT' ↦ ?_) T hT
   rw [FlatSiteKind.baseTopology_toSiteKind] at hT' ⊢
   exact Stack.isRefinableBy_toGrothendieck_of_members B κ.morphismProperty
@@ -202,7 +204,7 @@ theorem isRefinableBy_smallFlatSiteMorphisms ⦃X : BigFppfOver B S hS⦄ (T : S
 
 end BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- **The small `τ`-site of `S`, for `τ ∈ {smooth, syntomic, fppf}`.**  The full subcategory of
 the big `τ`-site `(Sch/S)_τ` on the schemes `T → S` whose structure morphism is smooth, syntomic,
@@ -219,13 +221,13 @@ abbrev inclusion : SmallFlatSite B S hS κ ⥤ BigFppfOver B S hS :=
 covers in the big `τ`-site `(Sch/S)_τ`.  This is the topology the full subcategory inherits
 (Stacks 06NV). -/
 abbrev topology : GrothendieckTopology (SmallFlatSite B S hS κ) :=
-  (inclusion B S hS κ).inheritedTopology (BigFppfOver.baseOverTopology B S hS κ.toSiteKind)
+  (CategoryTheory.Functor.inheritedTopology (inclusion B S hS κ) (BigFppfOver.baseOverTopology B S hS κ.toSiteKind))
 
 /-- **The inclusion of the small `τ`-site into the big `τ`-site is continuous** (Stacks 07AK). -/
 instance isContinuous_inclusion :
     (inclusion B S hS κ).IsContinuous (topology B S hS κ)
       (BigFppfOver.baseOverTopology B S hS κ.toSiteKind) :=
-  ObjectProperty.isContinuous_ι_inheritedTopology
+  CategoryTheory.ObjectProperty.isContinuous_ι_inheritedTopology
     (Q := BigFppfOver.smallFlatSiteMorphisms B S hS κ) (fun _ _ _ _ _ _ ↦ inferInstance)
     (BigFppfOver.isSmallFlatSiteObj_of_smallFlatSiteMorphisms B S hS κ)
     (BigFppfOver.isRefinableBy_smallFlatSiteMorphisms B S hS κ)
@@ -236,7 +238,7 @@ the small site. -/
 instance isCocontinuous_inclusion :
     (inclusion B S hS κ).IsCocontinuous (topology B S hS κ)
       (BigFppfOver.baseOverTopology B S hS κ.toSiteKind) :=
-  ObjectProperty.isCocontinuous_ι_inheritedTopology
+  CategoryTheory.ObjectProperty.isCocontinuous_ι_inheritedTopology
     (BigFppfOver.isSmallFlatSiteObj_of_smallFlatSiteMorphisms B S hS κ)
     (BigFppfOver.isRefinableBy_smallFlatSiteMorphisms B S hS κ)
 
@@ -313,7 +315,7 @@ noncomputable abbrev ringStructureSheaf : Sheaf (topology B S hS κ) RingCat.{u}
 on `T`. -/
 @[simp] theorem structureSheaf_obj :
     (structureSheaf B S hS κ).obj =
-      (inclusion B S hS κ).op ⋙ (BigFppfOver.toScheme B S hS).op ⋙ Scheme.Γ :=
+      (inclusion B S hS κ).op ⋙ (BigFppfOver.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ :=
   rfl
 
 /-- The small `τ`-site of `S` with its structure sheaf, as a ringed site. -/
@@ -327,3 +329,4 @@ end SmallFlatSite
 end AlgebraicGeometry
 
 end
+end Stacks

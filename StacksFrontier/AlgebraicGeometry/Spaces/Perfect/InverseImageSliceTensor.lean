@@ -24,19 +24,21 @@ through an assignment of its two module universes that it cannot solve, so files
 make them local instances.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y)
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
@@ -70,3 +72,5 @@ theorem hasMapBifunctor_sheafTensor_inverseImageRingedSite_over
   Stacks.SheafOfModules.Tensor.hasMapBifunctor_sheafTensor.{u + 1, u, u, u, u} _ K L
 
 end AlgebraicGeometry.Space
+end
+end Stacks

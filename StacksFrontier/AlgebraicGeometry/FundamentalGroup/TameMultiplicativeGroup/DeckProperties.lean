@@ -19,13 +19,15 @@ transitive on the fibre, faithful on the tower and locally constant.
 * `isOpen_setOf_deck_eq`: the action on each layer is locally constant on `Γ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial Stacks.TraceFormula
+open _root_.CategoryTheory _root_.Polynomial Stacks.TraceFormula
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 section General
 
@@ -423,3 +425,4 @@ theorem towerN_dvd_of_le {m m' : ℕ} (h : m ≤ m') : towerN k m ∣ towerN k m
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

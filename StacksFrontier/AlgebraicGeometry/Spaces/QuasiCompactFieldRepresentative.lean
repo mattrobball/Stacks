@@ -25,22 +25,24 @@ finite over `Spec k`, then the morphism `Spec k ⟶ F` presented by `p` is quasi
 * [Stacks Project, Tag 03KG](https://stacks.math.columbia.edu/tag/03KG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A scheme which is étale and finite over the spectrum of a field has finitely many
 points. -/
-private theorem finite_of_isFinite_of_etale_over_subsingleton {T T' : Scheme.{u}}
+private theorem finite_of_isFinite_of_etale_over_subsingleton {T T' : AlgebraicGeometry.Scheme.{u}}
     (f : T ⟶ T') (hfin : _root_.AlgebraicGeometry.IsFinite f)
-    (hetale : Etale f) (hsub : Subsingleton T') : Finite T := by
+    (hetale : AlgebraicGeometry.Etale f) (hsub : Subsingleton T') : Finite T := by
   have := (AlgebraicGeometry.locallyQuasiFinite_of_etale f).2
   rcases isEmpty_or_nonempty T with hE | hT
   · infer_instance
@@ -54,9 +56,9 @@ soon as every cartesian square exhibiting the fibre product of the presenting mo
 étale chart by an affine scheme has its projection to the field spectrum a finite morphism. -/
 theorem isQuasiCompact_fieldMorphism_of_isFinite_pullback
     (hF : IsAlgebraicSpace B S hS F) (p : FieldValuedPoint B S hS F)
-    (hfin : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+    (hfin : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ (ψ : yoneda.obj V ⟶ F), (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf ψ →
         ∀ {W : BigFppfOver B S hS} (a : W ⟶ V) (g : W ⟶ p.siteObject),
           IsPullback (yoneda.map a) (yoneda.map g) ψ (fieldMorphism B S hS F p) →
@@ -70,17 +72,17 @@ theorem isQuasiCompact_fieldMorphism_of_isFinite_pullback
   let Vi : 𝒰.I₀ → BigFppfOver B S hS := fun j ↦ Stacks.SeparationLocal.openObj B S hS V (𝒰.f j)
   let ιi : ∀ j, Vi j ⟶ V := fun j ↦ Stacks.SeparationLocal.openObjHom B S hS V (𝒰.f j)
   let ψi : ∀ j, yoneda.obj (Vi j) ⟶ F := fun j ↦ yoneda.map (ιi j) ≫ φ
-  have hViaff (j : 𝒰.I₀) : IsAffine (Q.obj (Vi j)) := by
-    change IsAffine (𝒰.X j)
+  have hViaff (j : 𝒰.I₀) : AlgebraicGeometry.IsAffine (Q.obj (Vi j)) := by
+    change AlgebraicGeometry.IsAffine (𝒰.X j)
     infer_instance
-  have hιi (j : 𝒰.I₀) : Etale (Q.map (ιi j)) := by
-    change Etale (𝒰.f j)
+  have hιi (j : 𝒰.I₀) : AlgebraicGeometry.Etale (Q.map (ιi j)) := by
+    change AlgebraicGeometry.Etale (𝒰.f j)
     infer_instance
   have hψi (j : 𝒰.I₀) : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) Q).presheaf (ψi j) := by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Q).presheaf (ψi j) := by
     have := isMultiplicative_presheaf_etale B S hS
     exact MorphismProperty.comp_mem _ _ _
-      ((presheaf_yoneda_map_iff B S hS Etale.etale_isStableUnderBaseChange (ιi j)).2
+      ((presheaf_yoneda_map_iff B S hS AlgebraicGeometry.Etale.etale_isStableUnderBaseChange (ιi j)).2
         (hιi j)) hetaleφ
   have hιcov (z : Q.obj V) : ∃ j, ∃ w, Q.map (ιi j) w = z := by
     have hz : z ∈ ⋃ j, Set.range (𝒰.f j).base := by rw [𝒰.iUnion_range]; trivial
@@ -102,12 +104,12 @@ theorem isQuasiCompact_fieldMorphism_of_isFinite_pullback
   have sq : IsPullback (yoneda.map a) (yoneda.map g) (ψi j) fm := rep.isPullback' fm
   have hgfin : _root_.AlgebraicGeometry.IsFinite (Q.map g) :=
     hfin (Vi j) (hViaff j) (ψi j) (hψi j) a g sq
-  have hgetale : Etale (Q.map g) := (hψi j).property fm (yoneda.map a) g sq
+  have hgetale : AlgebraicGeometry.Etale (Q.map g) := (hψi j).property fm (yoneda.map a) g sq
   have _ : Finite (Q.obj (rep.pullback fm)) :=
     finite_of_isFinite_of_etale_over_subsingleton (Q.map g) hgfin hgetale
       (subsingleton_toScheme_siteObject B S hS F p)
-  have hqc : QuasiCompact (Q.map a) := by
-    rw [quasiCompact_iff_forall_isAffineOpen]
+  have hqc : AlgebraicGeometry.QuasiCompact (Q.map a) := by
+    rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
     exact fun _ _ ↦ (Set.toFinite _).isCompact
   have : HasPullback (ψi j) fm := sq.hasPullback
   refine isQuasiCompact_of_isIso_comp B S hS sq.isoPullback.hom ?_
@@ -117,3 +119,4 @@ theorem isQuasiCompact_fieldMorphism_of_isFinite_pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

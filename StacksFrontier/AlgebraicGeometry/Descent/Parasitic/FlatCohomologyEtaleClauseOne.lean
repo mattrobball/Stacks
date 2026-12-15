@@ -85,15 +85,17 @@ implication between the tag's two readings of clause (1), not the tag's conclusi
 * [Stacks Project, Tag 0DEW](https://stacks.math.columbia.edu/tag/0DEW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (G : SheafOfModules.{u} (structureSheaf B S hS))
 
 /-- **Clause (1) of [Stacks, Tag 0756] at `τ = étale` implies clause (1) at `τ = Zar`.**  If the
@@ -111,7 +113,7 @@ So the `τ = Zar` half of [Stacks, Tag 0756],
 `AlgebraicGeometry.BigFppfOver.flatSmallSiteCohomologyAddEquiv`, may be fed the tag's clause (1)
 in its étale reading.  Its clause (2) may not: see the module documentation. -/
 public theorem isQuasicoherent_restrictModule_of_isQuasicoherentOnSite
-    (h : ((smallEtaleToBasePushforward B S hS .fppf).obj G).IsQuasicoherentOnSite) :
+    (h : (SheafOfModules.IsQuasicoherentOnSite ((smallEtaleToBasePushforward B S hS .fppf).obj G))) :
     SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) ((restrictModule B S hS).obj G) :=
   ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent S.ringCatSheaf)
     ((smallEtaleToBasePushforwardCompIso B S hS .fppf).app G)
@@ -120,3 +122,4 @@ public theorem isQuasicoherent_restrictModule_of_isQuasicoherentOnSite
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

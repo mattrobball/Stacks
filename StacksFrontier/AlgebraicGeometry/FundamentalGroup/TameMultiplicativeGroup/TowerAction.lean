@@ -18,13 +18,15 @@ base point, by `ψ ↦ τ_γ ∘ ψ`, independently of the layer.
 * `AlgebraicGeometry.TameMultiplicativeGroup.towerAct`: the action `ψ ↦ τ_γ ∘ ψ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial Stacks.TraceFormula
+open _root_.Polynomial Stacks.TraceFormula
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] [Fintype k]
 
@@ -208,3 +210,4 @@ end Act
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

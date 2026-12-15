@@ -118,13 +118,15 @@ inherits the convention.
 * [Stacks Project, Tag 0CZD](https://stacks.math.columbia.edu/tag/0CZD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -132,7 +134,7 @@ attribute [local instance] pointTopology
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 0CZC, from a closed immersion to the closed set.** A closed subset of `X` is proper
@@ -188,7 +190,7 @@ end General
 
 section SchemeTheoreticSupport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CZI, (1) ⟺ (2).** For a quasi-coherent `𝒪_X`-module `F` of finite type and a
 morphism `f : X ⟶ Y` locally of finite type, the scheme-theoretic support of `F` is proper over
@@ -198,7 +200,7 @@ The scheme-theoretic support is a closed subspace whose set of points is the sup
 (Stacks 07U0, part (4)), so this is Stacks 0CZC in the form above. -/
 theorem isProper_schemeTheoreticSupport_iff_isProperOver (X Y : AlgebraicSpaces B S hS)
     (f : X.obj ⟶ Y.obj) (hf : IsLocallyOfFiniteType B S hS f)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFft : SheafOfModules.IsFiniteTypeOnSite F)
     (hcl : _root_.IsClosed (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F))) :
     IsProper B S hS ((schemeTheoreticSupport B S hS X F).ι ≫ f) ↔
@@ -216,7 +218,7 @@ end SchemeTheoreticSupport
 /-! ### The support of a module along a morphism descent system -/
 
 /-- The point set of a base change of a map `g` is the inverse image of the point set of `g`. -/
-private theorem range_pointsMap_eq_preimage_of_isPullback (B : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem range_pointsMap_eq_preimage_of_isPullback (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {P V A X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : P ⟶ A} {b : P ⟶ V}
     {f : A ⟶ X} {g : V ⟶ X} (sq : IsPullback a b f g) :
     Set.range (pointsMap B S hS P a) =
@@ -226,8 +228,8 @@ private theorem range_pointsMap_eq_preimage_of_isPullback (B : BigFppfSite.{u}) 
 
 namespace MorphismDescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentSituation B S hS hZ I)
   (F₀ : Modules.{u, u} B S hS D.source₀Space.obj D.source₀Space.property)
 
@@ -321,7 +323,7 @@ theorem restrictSupport_mapLimit (hft : SheafOfModules.IsFiniteTypeOnSite F₀) 
 The comparison morphism is a base change of `W ⟶ X₀`, so its point set is the inverse image of
 the point set of `W ⟶ X₀`, which is the support of `F₀`; and the inverse image of the support of
 `F₀` is the support of `F_i` by part (3) of Stacks 07TZ. -/
-theorem range_pointsMap_supportAtHom (hqc : F₀.IsQuasicoherentOnSite)
+theorem range_pointsMap_supportAtHom (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀) (i : I) (hi : D.initial ≤ i) :
     Set.range (pointsMap B S hS ((D.restrictSupport F₀ hft).sourceAt i hi)
         (D.supportAtHom F₀ hft i hi)) =
@@ -335,7 +337,7 @@ theorem range_pointsMap_supportAtHom (hqc : F₀.IsQuasicoherentOnSite)
       (D.isClosedImmersion_supportSubspace₀_ι F₀ hft) i hi)
 
 /-- **The point set of the comparison morphism at the limit is the support of `F`.** -/
-theorem range_pointsMap_supportLimitHom (hqc : F₀.IsQuasicoherentOnSite)
+theorem range_pointsMap_supportLimitHom (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀) :
     Set.range (pointsMap B S hS (D.restrictSupport F₀ hft).sourceLimit
         (D.supportLimitHom F₀ hft)) =
@@ -355,7 +357,7 @@ Stacks 08K2.** If the support of `F` is proper over `Y`, then the restricted lim
 This is Stacks 0CZC: that morphism is a closed immersion with point set the support of `F`,
 followed by `f`, and properness over `Y` of a closed subspace with a given point set depends only
 on that point set. -/
-theorem isProper_restrictSupport_mapLimit (hqc : F₀.IsQuasicoherentOnSite)
+theorem isProper_restrictSupport_mapLimit (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀)
     (hlft : IsLocallyOfFiniteType B S hS D.mapLimit)
     (hproper : IsProperOver B S hS D.sourceLimit_isAlgebraicSpace
@@ -374,7 +376,7 @@ theorem isProper_restrictSupport_mapLimit (hqc : F₀.IsQuasicoherentOnSite)
 /-- **The conclusion of Stacks 08K2 at a stage, from the conclusion of Stacks 08K1 there.** If
 the restricted morphism `W ×_{B₀} B_i ⟶ Y_i` is proper, then the support of `F_i` is proper over
 `Y_i`. -/
-theorem isProperOver_supportOfSheaf_moduleAt (hqc : F₀.IsQuasicoherentOnSite)
+theorem isProperOver_supportOfSheaf_moduleAt (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀) (i : I) (hi : D.initial ≤ i)
     (hlfti : IsLocallyOfFiniteType B S hS (D.mapAt i hi))
     (hproper : IsProper B S hS ((D.restrictSupport F₀ hft).mapAt i hi)) :
@@ -393,7 +395,7 @@ theorem isProperOver_supportOfSheaf_moduleAt (hqc : F₀.IsQuasicoherentOnSite)
 /-- A stage where the restricted morphism is proper is a stage where the support of `F_i` is proper
 over `Y_i`. -/
 private theorem exists_isProperOver_supportOfSheaf_moduleAt_of_exists_isProper
-    (hqc : F₀.IsQuasicoherentOnSite) (hf₀ : IsLocallyOfFiniteType B S hS D.map₀)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀)) (hf₀ : IsLocallyOfFiniteType B S hS D.map₀)
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀)
     (h : ∃ (i : I) (hi : D.initial ≤ i), IsProper B S hS ((D.restrictSupport F₀ hft).mapAt i hi)) :
     ∃ (i : I) (hi : D.initial ≤ i),
@@ -430,7 +432,7 @@ This form bounds the index by `hb : IsSiteSmall B S hS D.base`; the form
 `exists_isProperOver_supportOfSheaf_moduleAt_of_siteContainsBaseChangeLimits` below asks only
 the convention of Section 70.2 (tag 07SD) instead. -/
 theorem exists_isProperOver_supportOfSheaf_moduleAt (hb : IsSiteSmall B S hS D.base)
-    (hqc : F₀.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hf₀ : IsLocallyOfFiniteType B S hS D.map₀)
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀)
     (hproper : IsProperOver B S hS D.sourceLimit_isAlgebraicSpace
@@ -462,7 +464,7 @@ with Stacks 08K1 for the restricted situation taken under the convention of Sect
 (tag 07SD), which the restricted situation inherits since its system of bases is that of `D`. -/
 theorem exists_isProperOver_supportOfSheaf_moduleAt_of_siteContainsBaseChangeLimits
     (hconv : SiteContainsBaseChangeLimits B S hS D.base)
-    (hqc : F₀.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hf₀ : IsLocallyOfFiniteType B S hS D.map₀)
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀)
     (hproper : IsProperOver B S hS D.sourceLimit_isAlgebraicSpace
@@ -497,7 +499,7 @@ chapter is witnessed, for Stacks 07SQ, by
 `AlgebraicGeometry.Space.DescentSituation.not_forall_exists_isAffineSpace_system_obj`. -/
 theorem exists_isProper_schemeTheoreticSupport_moduleAt_of_siteContainsBaseChangeLimits
     (hconv : SiteContainsBaseChangeLimits B S hS D.base)
-    (hqc : F₀.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hf₀ : IsLocallyOfFiniteType B S hS D.map₀)
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀)
     (hproper : IsProper B S hS
@@ -525,3 +527,4 @@ end MorphismDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

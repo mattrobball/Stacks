@@ -20,6 +20,7 @@ rational points of any group scheme over `k` isomorphic, as a group, to the base
 * `AlgebraicGeometry.basePointsHom`: the injective homomorphism `𝒜(k) →* A(k)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
@@ -28,6 +29,7 @@ open scoped CategoryTheory.MonObj
 universe v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 attribute [local instance] Over.cartesianMonoidalCategory
 
@@ -48,22 +50,23 @@ noncomputable def mapPullbackAdjHomMulEquiv {U V : C} (b : U ⟶ V) (G : Grp (Ov
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {R k : Type u} [CommRing R] [Field k] (φ : R →+* k) (𝒜 : Grp (Over (Spec (.of R))))
-  {A : Over (Spec (.of k))} [GrpObj A]
-  (e : ((Over.pullback (Spec.map (CommRingCat.ofHom φ))).mapGrp.obj 𝒜).X ≅ A) [IsMonHom e.hom]
+variable {R k : Type u} [CommRing R] [Field k] (φ : R →+* k) (𝒜 : Grp (Over (AlgebraicGeometry.Spec (.of R))))
+  {A : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj A]
+  (e : ((Over.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).mapGrp.obj 𝒜).X ≅ A) [IsMonHom e.hom]
 
 /-- The scheme `Spec k` over `Spec R` along `φ` is the pushforward of the unit over `Spec k`. -/
 noncomputable def overMapTensorUnitIso :
-    Over.mk (Spec.map (CommRingCat.ofHom φ)) ≅
-      (Over.map (Spec.map (CommRingCat.ofHom φ))).obj (𝟙_ (Over (Spec (.of k)))) :=
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) ≅
+      (Over.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).obj (𝟙_ (Over (AlgebraicGeometry.Spec (.of k)))) :=
   Over.isoMk (Iso.refl _) (by simp)
 
 /-- **The `k`-points of `𝒜` along `φ` map injectively and homomorphically to `A(k)`**, for `A`
 isomorphic as a group to the base change `𝒜_k`. -/
 noncomputable def basePointsHom :
-    (Over.mk (Spec.map (CommRingCat.ofHom φ)) ⟶ 𝒜.X) →* (𝟙_ (Over (Spec (.of k))) ⟶ A) where
-  toFun x := Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _)
+    (Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) ⟶ 𝒜.X) →* (𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ A) where
+  toFun x := CategoryTheory.Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _)
     ((overMapTensorUnitIso φ).inv ≫ x) ≫ e.hom
   map_one' := by
     simp only [MonObj.comp_one, map_one, MonObj.one_comp]
@@ -74,15 +77,15 @@ noncomputable def basePointsHom :
 theorem basePointsHom_injective : Function.Injective (basePointsHom φ 𝒜 e) := by
   intro x y h
   have h1 := (cancel_mono e.hom).mp h
-  have h2 := (Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _)).injective h1
+  have h2 := (CategoryTheory.Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _)).injective h1
   exact (cancel_epi _).mp h2
 
 /-- `basePointsHom` is surjective: it is a composite of bijections. -/
 theorem basePointsHom_surjective : Function.Surjective (basePointsHom φ 𝒜 e) := by
   intro y
   refine ⟨(overMapTensorUnitIso φ).hom ≫
-    (Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _)).symm (y ≫ e.inv), ?_⟩
-  change Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _) ((overMapTensorUnitIso φ).inv ≫
+    (CategoryTheory.Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _)).symm (y ≫ e.inv), ?_⟩
+  change CategoryTheory.Over.mapPullbackAdjHomMulEquiv _ 𝒜 (𝟙_ _) ((overMapTensorUnitIso φ).inv ≫
     (overMapTensorUnitIso φ).hom ≫ _) ≫ e.hom = y
   rw [Iso.inv_hom_id_assoc, MulEquiv.apply_symm_apply, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
@@ -90,3 +93,4 @@ theorem basePointsHom_surjective : Function.Surjective (basePointsHom φ 𝒜 e)
 end AlgebraicGeometry
 
 end
+end Stacks

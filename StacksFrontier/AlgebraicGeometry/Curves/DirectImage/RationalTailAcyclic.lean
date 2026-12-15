@@ -92,15 +92,15 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 vanishing, [Stacks, Tag 02UZ]: the tail is a closed subscheme of `X`, hence proper over `k` and
 of dimension at most that of `X`, which is one. -/
 public theorem isZero_Hgroup_unit_rationalTail (hdim : topologicalKrullDim X = 1)
-    (hC : IsRationalTail k X C) (n : ℕ) (hn : 0 < n) :
+    (hC : AlgebraicGeometry.IsRationalTail k X C) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (Hgroup C.subscheme.ringCatSheaf ⊤ n
       (SheafOfModules.unit C.subscheme.ringCatSheaf)) := by
   match n, hn with
   | 1, _ => exact isZero_Hgroup_unit_one_rationalTail hC
   | (m + 2), _ =>
-    refine (isZero_cohomologyOverField_iff_isZero_hgroup k
+    refine (AlgebraicGeometry.isZero_cohomologyOverField_iff_isZero_hgroup k
       (C.subschemeι ≫ (X ↘ Spec (.of k))) _ (m + 2)).1 ?_
-    refine isZero_cohomologyOverField_of_topologicalKrullDim_le k
+    refine AlgebraicGeometry.isZero_cohomologyOverField_of_topologicalKrullDim_le k
       (C.subschemeι ≫ (X ↘ Spec (.of k))) _ (d := 1) ?_ (by omega)
     have hle := C.subschemeι.isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le
     rw [hdim] at hle
@@ -113,8 +113,8 @@ image is the cohomology of `C`, and that vanishes above degree zero by
 `Stacks.Curves.isZero_Hgroup_unit_rationalTail`. -/
 public theorem isZero_rightDerived_pushforward_structureSheaf_rationalTail
     (hdim : topologicalKrullDim X = 1)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
       ((Scheme.Modules.pushforward C.subschemeι).obj
         (SheafOfModules.unit C.subscheme.ringCatSheaf))) :=
@@ -131,15 +131,15 @@ closed subscheme of that closure, so the contraction carries it there by a close
 `Stacks.AlgebraicGeometry.RelativeCechAcyclic.isZero_rightDerived_pushforward_comp` applies with
 [Stacks, Tag 01XC] at each. No cohomological input is needed. -/
 public theorem isZero_rightDerived_pushforward_structureSheaf_intersection
-    {c : X ⟶ complementaryCurve C}
-    (hc : complementaryCurveι C ≫ c = 𝟙 (complementaryCurve C)) (n : ℕ) (hn : 0 < n) :
+    {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.complementaryCurveι C ≫ c = 𝟙 (AlgebraicGeometry.complementaryCurve C)) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf
-        (intersectionWithComplementaryCurveIdeal C))) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf
+        (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C))) := by
   have := isClosedImmersion_intersectionWithComplementaryCurveι_comp hc
   exact Stacks.AlgebraicGeometry.RelativeCechAcyclic.isZero_rightDerived_pushforward_comp
-    (intersectionWithComplementaryCurveIdeal C).subschemeι c
-    (SheafOfModules.unit (intersectionWithComplementaryCurveIdeal C).subscheme.ringCatSheaf) n hn
+    (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι c
+    (SheafOfModules.unit (AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subscheme.ringCatSheaf) n hn
 
 /-- **`R ⁿ c_* 𝒪_{X'} = 0` in every positive degree, for a contraction `c` of a rational
 tail.** This is
@@ -147,29 +147,29 @@ tail.** This is
 degree, by the same argument: the contraction restricts to the identity on `X'`, so both legs of
 `X' ⟶ X ⟶ X'` are affine. -/
 public theorem isZero_rightDerived_pushforward_structureSheaf_complementaryCurve
-    {c : X ⟶ complementaryCurve C}
-    (hc : complementaryCurveι C ≫ c = 𝟙 (complementaryCurve C)) (n : ℕ) (hn : 0 < n) :
+    {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.complementaryCurveι C ≫ c = 𝟙 (AlgebraicGeometry.complementaryCurve C)) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf (complementaryCurveIdeal C))) := by
-  have : IsAffineHom (complementaryCurveι C ≫ c) := by rw [hc]; infer_instance
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (AlgebraicGeometry.complementaryCurveIdeal C))) := by
+  have : IsAffineHom (AlgebraicGeometry.complementaryCurveι C ≫ c) := by rw [hc]; infer_instance
   exact Stacks.AlgebraicGeometry.RelativeCechAcyclic.isZero_rightDerived_pushforward_comp
-    (complementaryCurveι C) c (SheafOfModules.unit (complementaryCurve C).ringCatSheaf) n hn
+    (AlgebraicGeometry.complementaryCurveι C) c (SheafOfModules.unit (AlgebraicGeometry.complementaryCurve C).ringCatSheaf) n hn
 
 /-- **`R ⁿ c_*(𝒪_C ⊞ 𝒪_{X'}) = 0` in every positive degree, for a contraction `c` of a rational
 tail.** The biproduct is split, so the vanishing transfers from the two summands by
 `Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂`, exactly as in degree one. -/
 public theorem isZero_rightDerived_pushforward_biprod_structureSheaves
     (hdim : topologicalKrullDim X = 1)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf C ⊞
-        Scheme.IdealSheafData.closedSubschemeStructureSheaf (complementaryCurveIdeal C))) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf C ⊞
+        AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (AlgebraicGeometry.complementaryCurveIdeal C))) :=
   Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_X₂
     (ShortComplex.Splitting.ofHasBinaryBiproduct
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf C)
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf
-        (complementaryCurveIdeal C))).shortExact
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf C)
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf
+        (AlgebraicGeometry.complementaryCurveIdeal C))).shortExact
     (Scheme.Modules.pushforward c) n
     (isZero_rightDerived_pushforward_structureSheaf_rationalTail hdim hc n hn)
     (isZero_rightDerived_pushforward_structureSheaf_complementaryCurve hc.1 n hn)
@@ -188,13 +188,13 @@ leaves — `R ⁿ c_* 𝒪_{C ∩ X'}` with `n > 0` — is itself zero, so every
 epimorphism and no surjectivity has to be produced. -/
 public theorem isZero_rightDerived_pushforward_schemeTheoreticUnion
     (hdim : topologicalKrullDim X = 1)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (Scheme.IdealSheafData.closedSubschemeStructureSheaf
-        (C ⊓ complementaryCurveIdeal C))) := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf
+        (C ⊓ AlgebraicGeometry.complementaryCurveIdeal C))) := by
   obtain ⟨hz, hSE⟩ :=
-    Scheme.IdealSheafData.unionIntersection_shortExact C (complementaryCurveIdeal C)
+    AlgebraicGeometry.Scheme.IdealSheafData.unionIntersection_shortExact C (AlgebraicGeometry.complementaryCurveIdeal C)
   match n, hn with
   | (m + 1), _ =>
     refine Stacks.Cohomology.RightDerivedDelta.isZero_rightDerived_succ_X₁_of_epi hSE
@@ -220,14 +220,14 @@ public theorem isZero_rightDerived_pushforward_ambientStructureSheaf
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
-      (Scheme.IdealSheafData.ambientStructureSheaf X)) :=
+      (AlgebraicGeometry.Scheme.IdealSheafData.ambientStructureSheaf X)) :=
   (isZero_rightDerived_pushforward_schemeTheoreticUnion hdim hc n hn).of_iso
     (((Scheme.Modules.pushforward c).rightDerived n).mapIso
-      ((Scheme.IdealSheafData.closedSubschemeStructureSheafBotIso X).symm ≪≫
-        eqToIso (congrArg Scheme.IdealSheafData.closedSubschemeStructureSheaf
+      ((AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheafBotIso X).symm ≪≫
+        eqToIso (congrArg AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf
           (tail_inf_complementaryCurveIdeal_eq_bot k X hdim hnodal C hC).symm)))
 
 /-- **The structure sheaf of `X` is acyclic for the direct image along a contraction of a
@@ -238,8 +238,8 @@ public theorem rightAcyclic_pushforward_ambientStructureSheaf
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    {hC : IsRationalTail k X C} {c : X ⟶ complementaryCurve C}
-    (hc : IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
+    {hC : AlgebraicGeometry.IsRationalTail k X C} {c : X ⟶ AlgebraicGeometry.complementaryCurve C}
+    (hc : AlgebraicGeometry.IsContractionOfRationalTail hC c) (n : ℕ) (hn : 0 < n) :
     Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived n).obj
       (SheafOfModules.unit X.ringCatSheaf)) :=
   isZero_rightDerived_pushforward_ambientStructureSheaf hdim hnodal hc n hn

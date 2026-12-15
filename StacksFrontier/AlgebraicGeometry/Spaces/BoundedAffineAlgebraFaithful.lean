@@ -89,15 +89,17 @@ that `f ↦ f_*` be *bijective*, and it is its injectivity that is delivered her
 * [Stacks Project, Tag 073M](https://stacks.math.columbia.edu/tag/073M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Descent along the base changes of the affine charts -/
 
@@ -197,7 +199,7 @@ theorem smallBaseChangeOverMap_eq_of_pushforwardRingMap_eq {X : AlgebraicSpaces 
     (V : SmallEtale B S hS X.obj)
     (hV : IsAffineOver B S hS ((SmallEtale.toOver B S hS X.obj).obj V)) :
     smallBaseChangeOverMap B S hS f hY hZ V = smallBaseChangeOverMap B S hS g hY hZ V := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (hZ.pullback V.obj.hom)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hZ.pullback V.obj.hom)) :=
     isAffine_smallBaseChange_obj B S hS Z.obj.hom hZ Z.property V hV
   exact (BigFppfOver.toScheme B S hS).map_injective (AlgebraicGeometry.ext_of_isAffine
     (appTop_smallBaseChangeOverMap_eq_of_pushforwardRingMap_eq B S hS f g hY hZ e V))
@@ -235,3 +237,4 @@ theorem eq_of_pushforwardRingMap_eq {X : AlgebraicSpaces B S hS} (Y Z : AffineOv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

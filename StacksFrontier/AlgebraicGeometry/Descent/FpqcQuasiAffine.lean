@@ -131,19 +131,19 @@ theorem isQuasiAffine_of_isPullback_of_flat {Y' Y T S : Scheme.{u}} [IsAffine T]
 of `g` along a surjective flat quasi-compact morphism is quasi-affine, then so is `g`. -/
 @[stacks 02L7 "the descent step"]
 instance isQuasiAffineHom_descendsAlong_surjective_inf_flat_inf_quasiCompact :
-    MorphismProperty.DescendsAlong (@IsQuasiAffineHom : MorphismProperty Scheme.{u})
+    MorphismProperty.DescendsAlong (@AlgebraicGeometry.IsQuasiAffineHom : MorphismProperty Scheme.{u})
       (@Surjective ⊓ @Flat ⊓ @QuasiCompact) := by
-  have := isQuasiAffineHom_isZariskiLocalAtTarget.{u}
-  have := isQuasiAffineHom_isStableUnderBaseChange.{u}
+  have := AlgebraicGeometry.isQuasiAffineHom_isZariskiLocalAtTarget.{u}
+  have := AlgebraicGeometry.isQuasiAffineHom_isStableUnderBaseChange.{u}
   have := isStableUnderBaseChange_surjective_inf_flat.{u}
   have := isStableUnderComposition_surjective_inf_flat.{u}
-  refine IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact @IsQuasiAffineHom
+  refine IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact @AlgebraicGeometry.IsQuasiAffineHom
     (@Surjective ⊓ @Flat) isLocalIso_inf_surjective_le_surjective_inf_flat ?_
   intro R S Y φ g hφ hfst
   obtain ⟨hs, hfl⟩ := hφ
   have _ : Surjective (Spec.map φ) := hs
   have _ : Flat (Spec.map φ) := hfl
-  rw [isQuasiAffineHom_iff_isQuasiAffine] at hfst ⊢
+  rw [AlgebraicGeometry.isQuasiAffineHom_iff_isQuasiAffine] at hfst ⊢
   exact isQuasiAffine_of_isPullback_of_flat
     (IsPullback.of_hasPullback (Spec.map φ) g).flip hfst
 
@@ -151,12 +151,12 @@ instance isQuasiAffineHom_descendsAlong_surjective_inf_flat_inf_quasiCompact :
 base. -/
 @[stacks 02L7, sga "4 IV 8.5.5"]
 instance isQuasiAffineHom_isLocalAtTarget_fpqc :
-    MorphismProperty.IsLocalAtTarget (@IsQuasiAffineHom : MorphismProperty Scheme.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.IsQuasiAffineHom : MorphismProperty Scheme.{u})
       Scheme.fpqcPrecoverage :=
-  have := isQuasiAffineHom_isZariskiLocalAtTarget.{u}
-  have := isQuasiAffineHom_isStableUnderBaseChange.{u}
+  have := AlgebraicGeometry.isQuasiAffineHom_isZariskiLocalAtTarget.{u}
+  have := AlgebraicGeometry.isQuasiAffineHom_isStableUnderBaseChange.{u}
   have := isStableUnderFlatBaseChange_of_isStableUnderBaseChange
-    (@IsQuasiAffineHom : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsQuasiAffineHom : MorphismProperty Scheme.{u})
   isLocalAtTarget_fpqcPrecoverage _
 
 end Stacks.Descent

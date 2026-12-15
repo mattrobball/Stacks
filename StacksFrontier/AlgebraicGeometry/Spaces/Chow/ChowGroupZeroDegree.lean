@@ -50,13 +50,15 @@ supplying it is how nonemptiness of `Y` enters.
 * [Stacks Project, Tag 0ESH](https://stacks.math.columbia.edu/tag/0ESH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -140,3 +142,4 @@ theorem chowGroupZeroDegree_chowClass_eq_finsum (sX : X ⟶ D.space) (hX : D.IsG
 end AlgebraicGeometry.Space
 
 end
+end Stacks

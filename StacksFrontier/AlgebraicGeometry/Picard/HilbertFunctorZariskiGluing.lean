@@ -58,13 +58,13 @@ universe u
 
 /-- A property of morphisms which is local at the target holds for `f` as soon as it holds for
 some base change of `f` along each member of a jointly surjective family of open immersions. -/
-theorem AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_isPullback
+theorem _root_.Stacks.AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_isPullback
     {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P] {X Y : Scheme.{u}}
     (f : X ⟶ Y) {ι : Type*} {U X' : ι → Scheme.{u}} (g : ∀ i, U i ⟶ Y)
     [∀ i, IsOpenImmersion (g i)] (hg : ∀ y : Y, ∃ i, ∃ u : U i, g i u = y)
     (fst : ∀ i, X' i ⟶ X) (f' : ∀ i, X' i ⟶ U i) (h : ∀ i, IsPullback (fst i) (f' i) f (g i))
     (H : ∀ i, P (f' i)) : P f := by
-  refine of_forall_exists_morphismRestrict fun y ↦ ?_
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict fun y ↦ ?_
   obtain ⟨i, u, rfl⟩ := hg y
   refine ⟨(g i).opensRange, ⟨u, rfl⟩, ?_⟩
   refine (P.arrow_mk_iso_iff (morphismRestrictOpensRange f (g i))).mpr ?_
@@ -117,7 +117,7 @@ product `U i ×_T U j`. -/
 private theorem exists_fac_pullback {T : Over S} {U₁ U₂ : Over S} (g₁ : U₁ ⟶ T)
     (g₂ : U₂ ⟶ T) :
     ∃ (W : Over S) (a : W ⟶ U₁) (b : W ⟶ U₂)
-      (φ : pullback (familyBaseChangeMap X g₁) (familyBaseChangeMap X g₂) ⟶
+      (φ : Limits.pullback (familyBaseChangeMap X g₁) (familyBaseChangeMap X g₂) ⟶
         ((Over.pullback W.hom).obj X).left),
       a ≫ g₁ = b ≫ g₂ ∧ φ ≫ familyBaseChangeMap X a = pullback.fst _ _ ∧
         φ ≫ familyBaseChangeMap X b = pullback.snd _ _ := by
@@ -156,14 +156,14 @@ theorem HilbertFamily.exists_baseChange_eq_of_isOpenImmersion {T : Over S} {ι :
     (hZ : ∀ (W : Over S) (i j : ι) (a : W ⟶ U i) (b : W ⟶ U j), a ≫ g i = b ≫ g j →
       baseChange X a (Z i) = baseChange X b (Z j)) :
     ∃ Z' : HilbertFamily X T d, ∀ i, baseChange X (g i) Z' = Z i := by
-  obtain ⟨I, hI⟩ := Scheme.IdealSheafData.exists_comap_eq_of_isOpenImmersion
+  obtain ⟨I, hI⟩ := AlgebraicGeometry.Scheme.IdealSheafData.exists_comap_eq_of_isOpenImmersion
     (fun i ↦ familyBaseChangeMap X (g i)) (familyBaseChangeMap_jointlySurjective X g hg)
     (fun i ↦ (Z i).ideal) fun i j ↦ by
       obtain ⟨W, a, b, φ, hab, ha, hb⟩ := exists_fac_pullback X (g i) (g j)
       rw [← ha, ← hb, Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.comap_comp,
         ← baseChange_ideal, ← baseChange_ideal, hZ W i j a b hab]
   refine ⟨⟨I, ?_⟩, fun i ↦ HilbertFamily.ext (hI i)⟩
-  refine IsZariskiLocalAtTarget.of_forall_isPullback
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_isPullback
     (P := Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property d) _ (fun i ↦ (g i).left) hg _ _
     (fun i ↦ isPullback_familyBaseChangeMap_subschemeι X (g i) I) fun i ↦ ?_
   have := (Z i).isFiniteLocallyFreeOfRank

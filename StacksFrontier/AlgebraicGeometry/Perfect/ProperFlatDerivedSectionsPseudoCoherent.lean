@@ -42,15 +42,17 @@ pseudo-coherent `M` in `D(A)` ([Stacks, Tag 08E5], [Stacks, Tag 06Z0] and [Stack
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasDerivedCategory
@@ -59,25 +61,25 @@ attribute [-instance] SheafOfModules.hasDerivedCategory
 sections.** A pseudo-coherent `E` in `D(𝒪_{Spec R})` is `M̃` for a pseudo-coherent `M` in `D(R)`,
 and `RΓ(Spec R, M̃) ≅ M` is the unit of the derived Spec–Γ adjunction. -/
 theorem isPseudoCoherent_derivedGlobalSectionsOver_id_of_isPseudoCoherent (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E) :
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver (𝟙 (Spec R))).obj E) := by
+      ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj E) := by
   obtain ⟨M, hM, ⟨e⟩⟩ := RingedSpace.exists_isPseudoCoherent_iso_mapDerivedCategory_tilde R E hE
   have := StandardModel.isIso_derivedTildeGlobalSectionsAdjunction_unit R
-  let eu : M ≅ (derivedGlobalSectionsOver (𝟙 (Spec R))).obj
-      ((derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι).obj M) :=
+  let eu : M ≅ (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).obj
+      ((derivedTilde R ⋙ (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι).obj M) :=
     asIso ((derivedTildeGlobalSectionsAdjunction R).val.unit.app M)
   exact hM.ofIso (eu ≪≫
-    (derivedGlobalSectionsOver (𝟙 (Spec R))).mapIso ((derivedTildeCompι R).app M ≪≫ e))
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec R))).mapIso ((derivedTildeCompι R).app M ≪≫ e))
 
 /-- **The pseudo-coherence half of [Stacks, Tag 0CSD] over the ring of an affine base.** Let
 `f : X ⟶ Spec A` be flat, proper and locally of finite presentation and let `F` be a
 pseudo-coherent object of `D(𝒪_X)`. Then `RΓ(X, F)` is a pseudo-coherent object of `D(A)`. -/
 theorem isPseudoCoherent_derivedGlobalSectionsOver_of_flat_of_isProper {A : Type u} [CommRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A)) [Flat f] [IsProper f]
-    [LocallyOfFinitePresentation f] (F : DerivedCategory X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : DerivedCategory X.Modules)
     (hF : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) F) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent ((derivedGlobalSectionsOver f).obj F) :=
   (isPseudoCoherent_derivedGlobalSectionsOver_id_of_isPseudoCoherent (CommRingCat.of A)
@@ -88,3 +90,4 @@ theorem isPseudoCoherent_derivedGlobalSectionsOver_of_flat_of_isProper {A : Type
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,23 +53,25 @@ This allows any presentation of a blow up square in the site.
 * [Stacks Project, Tag 0EV5](https://stacks.math.columbia.edu/tag/0EV5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigPHOver
 
 /-- A coproduct of two objects of the cutoff category of a big ph site is again one: its size is
 the size of the coproduct of a two-element family of schemes, which is below the cutoff because
 the cutoff is uncountable with uncountable cofinality. -/
-private theorem contains_coprod (B : BigPHSite.{u}) {X Y : Scheme.{u}}
+private theorem contains_coprod (B : BigPHSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}}
     (hX : B.Contains X) (hY : B.Contains Y) : B.Contains (X ⨿ Y) := by
-  change (X ⨿ Y).size < B.cutoff
-  rw [Scheme.size_congr (coprodIsoSigma X Y)]
+  change (AlgebraicGeometry.Scheme.size (X ⨿ Y)) < B.cutoff
+  rw [Scheme.size_congr (AlgebraicGeometry.coprodIsoSigma X Y)]
   apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
   · simp
   · intro i
@@ -77,21 +79,21 @@ private theorem contains_coprod (B : BigPHSite.{u}) {X Y : Scheme.{u}}
 
 /-- The object of a big ph site over `S` on the source of a closed immersion into the underlying
 scheme of an object of the site. -/
-private def ofClosedImmersion (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {W : BigPHOver B S hS} {A : Scheme.{u}} (a : A ⟶ W.left.obj) [IsClosedImmersion a] :
+private def ofClosedImmersion (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {W : BigPHOver B S hS} {A : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ W.left.obj) [AlgebraicGeometry.IsClosedImmersion a] :
     BigPHOver B S hS :=
   Over.mk (ObjectProperty.homMk (a ≫ W.hom.hom) :
     B.obj A (Scheme.size_lt_of_isClosedImmersion a W.left.property) ⟶ B.obj S hS)
 
 /-- The structure morphism of `ofClosedImmersion` to the ambient object of the site. -/
-private def homOfClosedImmersion (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {W : BigPHOver B S hS} {A : Scheme.{u}} (a : A ⟶ W.left.obj) [IsClosedImmersion a] :
+private def homOfClosedImmersion (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {W : BigPHOver B S hS} {A : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ W.left.obj) [AlgebraicGeometry.IsClosedImmersion a] :
     ofClosedImmersion B S hS a ⟶ W :=
   Over.homMk (ObjectProperty.homMk a)
 
 /-- The object of a big ph site over `S` on the coproduct of the sources of two morphisms with a
 common target. -/
-private def coprodOver (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def coprodOver (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T : BigPHOver B S hS} (f : X ⟶ T) (g : Y ⟶ T) : BigPHOver B S hS :=
   Over.mk (ObjectProperty.homMk (coprod.desc ((BigPHOver.toScheme B S hS).map f)
         ((BigPHOver.toScheme B S hS).map g) ≫ T.hom.hom) :
@@ -99,14 +101,14 @@ private def coprodOver (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
       B.obj S hS)
 
 /-- The morphism to the common target out of `coprodOver`. -/
-private def coprodOverDesc (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private def coprodOverDesc (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T : BigPHOver B S hS} (f : X ⟶ T) (g : Y ⟶ T) : coprodOver B S hS f g ⟶ T :=
   Over.homMk (ObjectProperty.homMk (coprod.desc ((BigPHOver.toScheme B S hS).map f)
     ((BigPHOver.toScheme B S hS).map g)))
 
 /-- Being a ph covering transfers along an equality of the family of sources together with a
 pointwise heterogeneous equality of the structure morphisms. -/
-private theorem isPHCovering_congr {T : Scheme.{u}} {ι : Type v} {A A' : ι → Scheme.{u}}
+private theorem isPHCovering_congr {T : AlgebraicGeometry.Scheme.{u}} {ι : Type v} {A A' : ι → AlgebraicGeometry.Scheme.{u}}
     (hA : A = A') {a : ∀ i, A i ⟶ T} {a' : ∀ i, A' i ⟶ T} (ha : ∀ i, HEq (a i) (a' i))
     (h : IsPHCovering A a) : IsPHCovering A' a' := by
   subst hA
@@ -116,7 +118,7 @@ private theorem isPHCovering_congr {T : Scheme.{u}} {ι : Type v} {A A' : ι →
 /-- A family in a big ph site over `S` whose image in all schemes is a ph covering generates a
 covering sieve for the localized topology. -/
 private theorem ph_sieve_mem_topology
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : BigPHOver B S hS} (E : PreZeroHypercover.{u + 1} X)
     (hE : IsPHCovering (E.map (BigPHOver.toScheme B S hS)).X
       (E.map (BigPHOver.toScheme B S hS)).f) :
@@ -130,7 +132,7 @@ private theorem ph_sieve_mem_topology
   change Sieve.overEquiv X (Sieve.ofArrows E.X E.f) ∈ B.topology X.left
   rw [Sieve.overEquiv_ofArrows]
   exact (Precoverage.generate_mem_toGrothendieck
-    (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb ▸
+    (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb ▸
       (BigPHSite.mem_precoverage_iff B).2 ⟨family, rfl, hfamily⟩) :
     Sieve.generate D.presieve₀ ∈ B.topology X.left)
 
@@ -138,9 +140,9 @@ private theorem ph_sieve_mem_topology
 covering sieve: a proper surjection of schemes is a ph covering, and the localized topology on
 the slice over `S` is generated by the ph coverings of the underlying schemes. -/
 private theorem singleton_sieve_mem_topology
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : BigPHOver B S hS} (f : Y ⟶ X)
-    [Surjective (B.inclusion.map f.left)] [IsProper (B.inclusion.map f.left)] :
+    [AlgebraicGeometry.Surjective (B.inclusion.map f.left)] [AlgebraicGeometry.IsProper (B.inclusion.map f.left)] :
     Sieve.generate (Presieve.singleton f) ∈ BigPHOver.topology B S hS X := by
   have hphSmall := surjective_proper_isPHCovering (B.inclusion.map f.left)
   rw [isPHCovering_iff] at hphSmall
@@ -158,23 +160,23 @@ private theorem singleton_sieve_mem_topology
 /-- The morphism out of a coproduct determined by two proper morphisms to a common target is
 proper: it factors as the coproduct of the two morphisms followed by the codiagonal, and
 properness of a coproduct of morphisms is Zariski local on the target. -/
-private theorem isProper_coprod_desc {X Y T : Scheme.{u}} (f : X ⟶ T) (g : Y ⟶ T)
-    [IsProper f] [IsProper g] : IsProper (coprod.desc f g) := by
-  have : IsProper (coprod.map f g) :=
-    IsZariskiLocalAtTarget.coprodMap (P := @IsProper) f g inferInstance inferInstance
+private theorem isProper_coprod_desc {X Y T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ T) (g : Y ⟶ T)
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsProper g] : AlgebraicGeometry.IsProper (coprod.desc f g) := by
+  have : AlgebraicGeometry.IsProper (coprod.map f g) :=
+    AlgebraicGeometry.IsZariskiLocalAtTarget.coprodMap (P := @AlgebraicGeometry.IsProper) f g inferInstance inferInstance
   rw [show coprod.desc f g = coprod.map f g ≫ coprod.desc (𝟙 T) (𝟙 T) by
     apply coprod.hom_ext <;> simp]
   infer_instance
 
 /-- The morphism out of a coproduct determined by two morphisms whose ranges jointly cover the
 common target is surjective. -/
-private theorem surjective_coprod_desc {X Y T : Scheme.{u}} (f : X ⟶ T) (g : Y ⟶ T)
-    (hcover : Set.range f ∪ Set.range g = Set.univ) : Surjective (coprod.desc f g) := by
+private theorem surjective_coprod_desc {X Y T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ T) (g : Y ⟶ T)
+    (hcover : Set.range f ∪ Set.range g = Set.univ) : AlgebraicGeometry.Surjective (coprod.desc f g) := by
   constructor
   intro point
   rcases hcover.ge (Set.mem_univ point) with ⟨preimage, rfl⟩ | ⟨preimage, rfl⟩
-  · exact ⟨(coprod.inl : X ⟶ X ⨿ Y) preimage, by rw [← Scheme.Hom.comp_apply, coprod.inl_desc]⟩
-  · exact ⟨(coprod.inr : Y ⟶ X ⨿ Y) preimage, by rw [← Scheme.Hom.comp_apply, coprod.inr_desc]⟩
+  · exact ⟨(coprod.inl : X ⟶ X ⨿ Y) preimage, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc]⟩
+  · exact ⟨(coprod.inr : Y ⟶ X ⨿ Y) preimage, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]⟩
 
 /-- A sieve is covering as soon as it becomes covering after pullback along a morphism whose
 singleton presieve generates a covering sieve. -/
@@ -191,14 +193,14 @@ private theorem mem_of_pullback_mem_singleton {C : Type*} [Category C]
 pullback along the morphism out of the coproduct of their sources, because the two coprojections
 of the coproduct open cover refine it. -/
 private theorem pullback_mem_topology_of_mem_of_mem
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T : BigPHOver B S hS} (f : X ⟶ T) (g : Y ⟶ T) (R : Sieve T) (hf : R f) (hg : R g) :
     R.pullback (coprodOverDesc B S hS f g) ∈
       BigPHOver.topology B S hS (coprodOver B S hS f g) := by
   let d := coprod.desc ((BigPHOver.toScheme B S hS).map f) ((BigPHOver.toScheme B S hS).map g)
   let D := coprodOver B S hS f g
   let dd := coprodOverDesc B S hS f g
-  let C := coprodOpenCover.{u, u + 1} X.left.obj Y.left.obj
+  let C := AlgebraicGeometry.coprodOpenCover.{u, u + 1} X.left.obj Y.left.obj
   let family : PreZeroHypercover.{u + 1} D := {
     I₀ := C.I₀
     X := fun side => side.elim (fun _ => X) (fun _ => Y)
@@ -242,10 +244,10 @@ jointly surjective ranges generate a covering sieve: the induced morphism from t
 their sources is proper and surjective, hence covering, and it is refined by the two morphisms
 because the two coprojections cover the coproduct. -/
 private theorem two_arrows_sieve_mem_topology
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T : BigPHOver B S hS} (f : X ⟶ T) (g : Y ⟶ T)
-    [IsProper ((BigPHOver.toScheme B S hS).map f)]
-    [IsProper ((BigPHOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.IsProper ((BigPHOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsProper ((BigPHOver.toScheme B S hS).map g)]
     (hcover : Set.range ((BigPHOver.toScheme B S hS).map f) ∪
       Set.range ((BigPHOver.toScheme B S hS).map g) = Set.univ) :
     Sieve.generate (Presieve.ofArrows
@@ -255,10 +257,10 @@ private theorem two_arrows_sieve_mem_topology
   let f₀ := (BigPHOver.toScheme B S hS).map f
   let g₀ := (BigPHOver.toScheme B S hS).map g
   let dd := coprodOverDesc B S hS f g
-  have : IsProper (coprod.desc f₀ g₀) := isProper_coprod_desc f₀ g₀
-  have : Surjective (coprod.desc f₀ g₀) := surjective_coprod_desc f₀ g₀ hcover
-  have : Surjective (B.inclusion.map dd.left) := inferInstanceAs (Surjective (coprod.desc f₀ g₀))
-  have : IsProper (B.inclusion.map dd.left) := inferInstanceAs (IsProper (coprod.desc f₀ g₀))
+  have : AlgebraicGeometry.IsProper (coprod.desc f₀ g₀) := isProper_coprod_desc f₀ g₀
+  have : AlgebraicGeometry.Surjective (coprod.desc f₀ g₀) := surjective_coprod_desc f₀ g₀ hcover
+  have : AlgebraicGeometry.Surjective (B.inclusion.map dd.left) := inferInstanceAs (AlgebraicGeometry.Surjective (coprod.desc f₀ g₀))
+  have : AlgebraicGeometry.IsProper (B.inclusion.map dd.left) := inferInstanceAs (AlgebraicGeometry.IsProper (coprod.desc f₀ g₀))
   exact mem_of_pullback_mem_singleton (BigPHOver.topology B S hS) dd
     (singleton_sieve_mem_topology B S hS dd) _
     (pullback_mem_topology_of_mem_of_mem B S hS f g _
@@ -268,12 +270,12 @@ private theorem two_arrows_sieve_mem_topology
 /-- Two sections of a ph sheaf over an object of the site are equal as soon as they agree along
 two proper morphisms into that object whose ranges cover it. -/
 private theorem eq_of_two_proper_arrows
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigPHOver B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigPHOver.topology B S hS) F)
     {X Y T : BigPHOver B S hS} (f : X ⟶ T) (g : Y ⟶ T)
-    [IsProper ((BigPHOver.toScheme B S hS).map f)]
-    [IsProper ((BigPHOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.IsProper ((BigPHOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsProper ((BigPHOver.toScheme B S hS).map g)]
     (hcover : Set.range ((BigPHOver.toScheme B S hS).map f) ∪
       Set.range ((BigPHOver.toScheme B S hS).map g) = Set.univ)
     {first second : F.obj (.op T)}
@@ -289,8 +291,8 @@ along the centre together with the equalizer of the two maps: a point of `W` lyi
 centre lands in the open locus where the blowup is an isomorphism, and there the two maps agree
 because they agree after composing with the blowup. -/
 private theorem range_pullback_union_range_equalizer
-    {W Y X Z : Scheme.{u}} (b : Y ⟶ X) (z : Z ⟶ X)
-    [IsSeparated b] (U : X.Opens) [IsIso (b ∣_ U)]
+    {W Y X Z : AlgebraicGeometry.Scheme.{u}} (b : Y ⟶ X) (z : Z ⟶ X)
+    [AlgebraicGeometry.IsSeparated b] (U : X.Opens) [IsIso (b ∣_ U)]
     (hU : (U : Set X) = (Set.range z)ᶜ)
     (first second : W ⟶ Y) (hw : first ≫ b = second ≫ b) :
     Set.range (pullback.fst (first ≫ b) z) ∪
@@ -299,23 +301,23 @@ private theorem range_pullback_union_range_equalizer
   refine Set.eq_univ_of_forall fun point => ?_
   by_cases hpoint : (first ≫ b) point ∈ Set.range z
   · left
-    rwa [Scheme.Pullback.range_fst]
+    rwa [AlgebraicGeometry.Scheme.Pullback.range_fst]
   · right
     let V : W.Opens := (first ≫ b) ⁻¹ᵁ U
     have hV : point ∈ V := by
       change (first ≫ b) point ∈ (U : Set X)
       rwa [hU]
     have hfirst : V ≤ first ⁻¹ᵁ (b ⁻¹ᵁ U) := by
-      rw [← Scheme.Hom.comp_preimage]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage]
     have hsecond : V ≤ second ⁻¹ᵁ (b ⁻¹ᵁ U) := by
-      rw [← Scheme.Hom.comp_preimage, ← hw]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← hw]
     have heq : V.ι ≫ first = V.ι ≫ second := by
       have hrestr : first.resLE (b ⁻¹ᵁ U) V hfirst = second.resLE (b ⁻¹ᵁ U) V hsecond := by
         apply (cancel_mono (b ∣_ U)).mp
         apply (cancel_mono U.ι).mp
-        simp only [Category.assoc, morphismRestrict_ι, Scheme.Hom.resLE_comp_ι_assoc]
+        simp only [Category.assoc, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc]
         rw [hw]
-      simpa only [Scheme.Hom.resLE_comp_ι] using
+      simpa only [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι] using
         congrArg (fun arrow => arrow ≫ (b ⁻¹ᵁ U).ι) hrestr
     let p : Over.mk (first ≫ b) ⟶ Over.mk b := Over.homMk first
     let q : Over.mk (first ≫ b) ⟶ Over.mk b := Over.homMk second hw.symm
@@ -329,12 +331,12 @@ private theorem range_pullback_union_range_equalizer
     have hpt : point ∈ Set.range (⇑V.ι) := ⟨⟨point, hV⟩, rfl⟩
     rw [← hlift] at hpt
     obtain ⟨w, hw'⟩ := hpt
-    rw [Scheme.Hom.comp_apply] at hw'
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply] at hw'
     exact ⟨lift.left w, hw'⟩
 
 /-- A morphism that is an isomorphism over the open complement of the range of a second morphism
 has range covering the common target together with it. -/
-private theorem range_union_range_eq_univ {X Y Z : Scheme.{u}} (b : Y ⟶ X) (z : Z ⟶ X)
+private theorem range_union_range_eq_univ {X Y Z : AlgebraicGeometry.Scheme.{u}} (b : Y ⟶ X) (z : Z ⟶ X)
     (U : X.Opens) [IsIso (b ∣_ U)] (hU : (U : Set X) = (Set.range z)ᶜ) :
     Set.range z ∪ Set.range b = Set.univ := by
   refine Set.eq_univ_of_forall fun point => ?_
@@ -345,17 +347,17 @@ private theorem range_union_range_eq_univ {X Y Z : Scheme.{u}} (b : Y ⟶ X) (z 
       change point ∈ (U : Set X)
       rwa [hU]
     obtain ⟨preimage, hpreimage⟩ := (b ∣_ U).surjective ⟨point, hpU⟩
-    exact ⟨preimage.val, (morphismRestrict_base_coe b U preimage).symm.trans
+    exact ⟨preimage.val, (AlgebraicGeometry.morphismRestrict_base_coe b U preimage).symm.trans
       (congrArg Subtype.val hpreimage)⟩
 
 /-- A morphism isomorphic over the base to the blowup of a finitely presented centre is proper,
 the centre is a closed immersion, and the blowup is an isomorphism over the open complement of
 the centre. -/
-private theorem isProper_isClosedImmersion_exists_isIso_of_blowUpSquare {X Y Z : Scheme.{u}}
+private theorem isProper_isClosedImmersion_exists_isIso_of_blowUpSquare {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (b : Y ⟶ X) (z : Z ⟶ X) (I : X.IdealSheafData) (hI : FinitePresentation I.subschemeι)
     (hb : Nonempty (Over.mk b ≅ Over.mk (blowUpToBase I)))
     (hZ : Nonempty (Over.mk z ≅ Over.mk I.subschemeι)) :
-    IsProper b ∧ IsClosedImmersion z ∧
+    AlgebraicGeometry.IsProper b ∧ AlgebraicGeometry.IsClosedImmersion z ∧
       ∃ U : X.Opens, (U : Set X) = (Set.range z)ᶜ ∧ IsIso (b ∣_ U) := by
   let isoBlowUp := Classical.choice hb
   let isoCenter := Classical.choice hZ
@@ -365,23 +367,23 @@ private theorem isProper_isClosedImmersion_exists_isIso_of_blowUpSquare {X Y Z :
     simpa only [Over.mk_hom] using isoBlowUp.hom.w
   have hwCenter : isoCenter.hom.left ≫ I.subschemeι = z := by
     simpa only [Over.mk_hom] using isoCenter.hom.w
-  have hproperBlowUp : IsProper (blowUpToBase I) :=
+  have hproperBlowUp : AlgebraicGeometry.IsProper (blowUpToBase I) :=
     isProper_blowUpToBase_of_fg I ((Stacks.Flatness.finitePresentation_subschemeι_iff I).mp hI)
-  have hclosed : IsClosedImmersion z :=
-    hwCenter ▸ (inferInstance : IsClosedImmersion (isoCenter.hom.left ≫ I.subschemeι))
+  have hclosed : AlgebraicGeometry.IsClosedImmersion z :=
+    hwCenter ▸ (inferInstance : AlgebraicGeometry.IsClosedImmersion (isoCenter.hom.left ≫ I.subschemeι))
   have hcenterRange : Set.range z = I.support := by
     rw [← hwCenter]
     change Set.range (I.subschemeι ∘ isoCenter.hom.left) = (I.support : Set X)
-    rw [Set.range_comp, range_eq_univ, Set.image_univ, I.range_subschemeι]
+    rw [Set.range_comp, AlgebraicGeometry.range_eq_univ, Set.image_univ, I.range_subschemeι]
   let U : X.Opens := ⟨(I.support : Set X)ᶜ, I.support.isClosed.isOpen_compl⟩
   have hU : (U : Set X) = (Set.range z)ᶜ := by
     rw [hcenterRange]
     rfl
   have hisoBase : IsIso (blowUpToBase I ∣_ U) := isIso_blowUp_restrict_compl_support I
   have hisoRestrict : IsIso (isoBlowUp.hom.left ∣_ (blowUpToBase I ⁻¹ᵁ U)) := inferInstance
-  refine ⟨hwBlowUp ▸ (inferInstance : IsProper (isoBlowUp.hom.left ≫ blowUpToBase I)), hclosed,
+  refine ⟨hwBlowUp ▸ (inferInstance : AlgebraicGeometry.IsProper (isoBlowUp.hom.left ≫ blowUpToBase I)), hclosed,
     U, hU, ?_⟩
-  rw [← hwBlowUp, morphismRestrict_comp]
+  rw [← hwBlowUp, AlgebraicGeometry.morphismRestrict_comp]
   exact IsIso.comp_isIso' hisoRestrict hisoBase
 
 /-- Functoriality of a presheaf of types, in the form used for successive restrictions. -/
@@ -394,7 +396,7 @@ private theorem map_op_map_op {C : Type*} [Category C] {F : Cᵒᵖ ⥤ Type v}
 equal restrictions along any pair of morphisms into the centre and into the blowup that agree over
 the base, because such a pair factors through the exceptional divisor. -/
 private theorem map_eq_map_of_comp_eq
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigPHOver B S hS)ᵒᵖ ⥤ Type v)
     {X Y Z E : BigPHOver B S hS} {b : Y ⟶ X} {z : Z ⟶ X} {p : E ⟶ Y} {e : E ⟶ Z}
     (hSquare : IsPullback e p z b)
@@ -411,7 +413,7 @@ private theorem map_eq_map_of_comp_eq
 /-- Two restrictions of the section on the blowup along morphisms that agree over the base become
 equal after further restriction along a morphism factoring through the centre. -/
 private theorem map_eq_map_of_comp_center
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigPHOver B S hS)ᵒᵖ ⥤ Type v)
     {X Y Z E : BigPHOver B S hS} {b : Y ⟶ X} {z : Z ⟶ X} {p : E ⟶ Y} {e : E ⟶ Z}
     (hSquare : IsPullback e p z b)
@@ -432,12 +434,12 @@ the blowup that agree over the base: the two restrictions agree on the pullback 
 because there both are computed from the section on the centre, and on the equalizer of the two
 morphisms, and those two closed subschemes cover the source. -/
 private theorem map_eq_of_comp_blowUp_eq
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigPHOver B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigPHOver.topology B S hS) F)
     {X Y Z E : BigPHOver B S hS} (b : Y ⟶ X) (z : Z ⟶ X) (p : E ⟶ Y) (e : E ⟶ Z)
-    [IsProper ((BigPHOver.toScheme B S hS).map b)]
-    [IsClosedImmersion ((BigPHOver.toScheme B S hS).map z)]
+    [AlgebraicGeometry.IsProper ((BigPHOver.toScheme B S hS).map b)]
+    [AlgebraicGeometry.IsClosedImmersion ((BigPHOver.toScheme B S hS).map z)]
     (hSquare : IsPullback e p z b)
     (U : X.left.obj.Opens)
     [IsIso ((BigPHOver.toScheme B S hS).map b ∣_ U)]
@@ -451,14 +453,14 @@ private theorem map_eq_of_comp_blowUp_eq
   let z₀ := toScheme.map z
   let first₀ := toScheme.map first
   let second₀ := toScheme.map second
-  have : IsProper b₀ := inferInstance
-  have : IsSeparated (Over.mk b₀).hom := inferInstanceAs (IsSeparated b₀)
+  have : AlgebraicGeometry.IsProper b₀ := inferInstance
+  have : AlgebraicGeometry.IsSeparated (Over.mk b₀).hom := inferInstanceAs (AlgebraicGeometry.IsSeparated b₀)
   have hw₀ : first₀ ≫ b₀ = second₀ ≫ b₀ := by
     simpa only [Functor.map_comp] using congrArg toScheme.map hw
   let C₀ := pullback (first₀ ≫ b₀) z₀
   let c₀ : C₀ ⟶ W.left.obj := pullback.fst (first₀ ≫ b₀) z₀
   let k₀ : C₀ ⟶ Z.left.obj := pullback.snd (first₀ ≫ b₀) z₀
-  have : IsClosedImmersion c₀ := inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion c₀ := inferInstance
   let c : ofClosedImmersion B S hS c₀ ⟶ W := homOfClosedImmersion B S hS c₀
   let k : ofClosedImmersion B S hS c₀ ⟶ Z := Over.homMk (ObjectProperty.homMk k₀) (by
     ext
@@ -476,7 +478,7 @@ private theorem map_eq_of_comp_blowUp_eq
   let secondOver : Over.mk (first₀ ≫ b₀) ⟶ Over.mk b₀ := Over.homMk second₀ hw₀.symm
   let D₀ := (equalizer firstOver secondOver).left
   let d₀ : D₀ ⟶ W.left.obj := (equalizer.ι firstOver secondOver).left
-  have : IsClosedImmersion d₀ := inferInstance
+  have : AlgebraicGeometry.IsClosedImmersion d₀ := inferInstance
   let d : ofClosedImmersion B S hS d₀ ⟶ W := homOfClosedImmersion B S hS d₀
   have hd : d ≫ first = d ≫ second := by
     ext
@@ -484,8 +486,8 @@ private theorem map_eq_of_comp_blowUp_eq
   have hequalizer : F.map d.op (F.map first.op blowUpSection) =
       F.map d.op (F.map second.op blowUpSection) := by
     rw [map_op_map_op, map_op_map_op, hd]
-  have : IsProper (toScheme.map c) := inferInstanceAs (IsProper c₀)
-  have : IsProper (toScheme.map d) := inferInstanceAs (IsProper d₀)
+  have : AlgebraicGeometry.IsProper (toScheme.map c) := inferInstanceAs (AlgebraicGeometry.IsProper c₀)
+  have : AlgebraicGeometry.IsProper (toScheme.map d) := inferInstanceAs (AlgebraicGeometry.IsProper d₀)
   exact eq_of_two_proper_arrows B S hS F hF c d
     (range_pullback_union_range_equalizer b₀ z₀ U hU first₀ second₀ hw₀)
     hcenter hequalizer
@@ -496,7 +498,7 @@ blow up square in that site — a closed centre `Z ⊆ X` of finite presentation
 maps `F(X) → F(Z) → F(E)` and `F(X) → F(X') → F(E)` is cartesian in the category of sets. -/
 @[stacks 0EW1]
 public theorem isPullback_map_of_blowUpSquare
-    (B : BigPHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigPHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigPHOver B S hS)ᵒᵖ ⥤ Type v)
     (hF : Presheaf.IsSheaf (BigPHOver.topology B S hS) F)
     {X X' Z E : BigPHOver B S hS}
@@ -518,8 +520,8 @@ public theorem isPullback_map_of_blowUpSquare
   have : Mono z := toScheme.mono_of_mono_map (inferInstanceAs (Mono z₀))
   have hcover : Set.range z₀ ∪ Set.range b₀ = Set.univ :=
     range_union_range_eq_univ b₀ z₀ U hU
-  have : IsProper (toScheme.map z) := inferInstanceAs (IsProper z₀)
-  have : IsProper (toScheme.map b) := inferInstanceAs (IsProper b₀)
+  have : AlgebraicGeometry.IsProper (toScheme.map z) := inferInstanceAs (AlgebraicGeometry.IsProper z₀)
+  have : AlgebraicGeometry.IsProper (toScheme.map b) := inferInstanceAs (AlgebraicGeometry.IsProper b₀)
   refine (Types.isPullback_iff _ _ _ _).mpr ⟨?_, ?_, ?_⟩
   · simp only [← Functor.map_comp, ← op_comp, hSquareSite.w]
   · intro first second hsections
@@ -553,3 +555,4 @@ end BigPHOver
 end AlgebraicGeometry
 
 end
+end Stacks

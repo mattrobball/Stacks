@@ -29,7 +29,7 @@ transitions induced by those of `F`, form a tower of perfect complexes in the se
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius Stacks.InverseSystem
 
 universe u
@@ -40,29 +40,29 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 section Transport
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ')
 
 /-- Restriction of scalars commutes with reading sheaves on the small étale site of Stacks 021B
 from Mathlib's: pushing forward along the embedding of sites commutes with composing with a
 functor of coefficients. -/
 def sheafEquivInverseRestrictScalarsIso :
-    (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).inverse ⋙
-        sheafCompose (SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ) ≅
+    (sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).inverse ⋙
+        sheafCompose (topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ) ≅
       etaleModuleRestrictScalars ρ S ⋙
-        (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse :=
+        (sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).inverse :=
   Iso.refl _
 
 /-- **Restriction of scalars commutes with reading sheaves of Stacks 021B on Mathlib's small
 étale site.** -/
 def sheafEquivRestrictScalarsIso :
-    (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).functor ⋙ etaleModuleRestrictScalars ρ S ≅
-      sheafCompose (SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ) ⋙
-        (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).functor :=
-  (CatCommSq.hInv (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).symm
+    (sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).functor ⋙ etaleModuleRestrictScalars ρ S ≅
+      sheafCompose (topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ) ⋙
+        (sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).functor :=
+  (CatCommSq.hInv (sheafEquiv B S hS (ModuleCat.{u + 1} Λ')).symm
     (etaleModuleRestrictScalars ρ S)
-    (sheafCompose (SmallEtale.topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ))
-    (SmallEtale.sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).symm
+    (sheafCompose (topology B S hS) (ModuleCat.restrictScalars.{u + 1} ρ))
+    (sheafEquiv B S hS (ModuleCat.{u + 1} Λ)).symm
     ⟨sheafEquivInverseRestrictScalarsIso B S hS ρ⟩).iso
 
 end Transport
@@ -117,32 +117,32 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 section Levels
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.obj] [Fact ℓ.Prime]
+variable [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The level `Fₙ` of an ℓ-adic sheaf, read on Mathlib's small étale site. -/
 abbrev LAdicSheaf.etaleLevel (F : LAdicSheaf B X ℓ) (n : ℕ) :
     EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) X.obj :=
-  (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.obj
+  (sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor.obj
     (F.level n)
 
 /-- The transition `Fₙ₊₁ ⟶ Fₙ` of an ℓ-adic sheaf, read on Mathlib's small étale site. -/
 def LAdicSheaf.etaleTransition (F : LAdicSheaf B X ℓ) (n : ℕ) :
     LAdicSheaf.etaleLevel B X ℓ F (n + 1) ⟶
       (etaleModuleRestrictScalars (levelCast ℓ n) X.obj).obj (LAdicSheaf.etaleLevel B X ℓ F n) :=
-  (SmallEtale.sheafEquiv B X.obj X.property
+  (sheafEquiv B X.obj X.property
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))).functor.map
       (F.transition n) ≫
     (sheafEquivRestrictScalarsIso B X.obj X.property (levelCast ℓ n)).inv.app (F.level n)
@@ -157,7 +157,7 @@ private theorem map_nsmul_id_comp_map_eq_zero {C D : Type*} [Category* C] [Categ
 theorem LAdicSheaf.etaleTransition_condition (F : LAdicSheaf B X ℓ) (n : ℕ) :
     ((ℓ ^ (n + 1)) • 𝟙 (LAdicSheaf.etaleLevel B X ℓ F (n + 1))) ≫
       LAdicSheaf.etaleTransition B X ℓ F n = 0 := by
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
+  let e := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
   have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   rw [LAdicSheaf.etaleTransition, ← Category.assoc,
     map_nsmul_id_comp_map_eq_zero e.functor _ _ (transition_condition F n), zero_comp]
@@ -166,7 +166,7 @@ theorem LAdicSheaf.etaleTransition_condition (F : LAdicSheaf B X ℓ) (n : ℕ) 
 def LAdicSheaf.etaleTransitionIsCokernel (F : LAdicSheaf B X ℓ) (n : ℕ) :
     IsColimit (CokernelCofork.ofπ (LAdicSheaf.etaleTransition B X ℓ F n)
       (LAdicSheaf.etaleTransition_condition B X ℓ F n)) := by
-  let e := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
+  let e := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1 + 1))))
   have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   have h₁ := isColimitCoforkMapOfIsColimit' e.functor (transition_condition F n)
     (transition_isCokernel F n)
@@ -228,8 +228,8 @@ def LAdicSheaf.levelComplexTransitionIsCokernel (F : LAdicSheaf B X ℓ) (n : �
       infer_instance
     have hc := isColimitCokernelCoforkConj _ _ _ (LAdicSheaf.etaleTransitionIsCokernel B X ℓ F n)
       e₁ e₂ ((ℓ ^ (n + 1)) • 𝟙 (sg.obj (LAdicSheaf.etaleLevel B X ℓ F (n + 1))).X 0)
-      (nsmul_id_comp e₁.hom _) (conj_cokernel_condition ((ℓ ^ (n + 1)) • 𝟙 _) _
-        (LAdicSheaf.etaleTransition_condition B X ℓ F n) e₁ e₂ _ (nsmul_id_comp e₁.hom _))
+      (CategoryTheory.Abelian.nsmul_id_comp e₁.hom _) (conj_cokernel_condition ((ℓ ^ (n + 1)) • 𝟙 _) _
+        (LAdicSheaf.etaleTransition_condition B X ℓ F n) e₁ e₂ _ (CategoryTheory.Abelian.nsmul_id_comp e₁.hom _))
     have h₁ := isColimitCokernelCoforkOfEqπ
       (HomologicalComplex.single_map_f_self
           (V := EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) X.obj)
@@ -250,7 +250,7 @@ theorem tower_endo_aux {C : Type*} [Category* C] {A B B' : C} (fa : A ⟶ A) (t 
   rw [← Category.assoc, ← h₁, Category.assoc, h₃, Category.assoc]
 
 variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
 
 /-- **The tower `Kₙ = RΓ_c(X_k̄, Fₙ)` of an ℓ-adic sheaf with flat levels**, with the canonical
@@ -258,7 +258,7 @@ geometric Frobenius `π_X^*` and the transitions induced by those of `F`, given 
 perfect: a tower of perfect complexes in the sense of
 [Tag 03V4](https://stacks.math.columbia.edu/tag/03V4). -/
 def LAdicSheaf.geometricPerfectTower (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
+    (hF : ∀ n, CategoryTheory.Abelian.PowExact ℓ (n + 1) (LAdicSheaf.etaleLevel B X ℓ F n))
     (hP : ∀ n, StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} (ZMod (ℓ ^ (n + 1))) f j kbar
         (LAdicSheaf.levelComplex B X ℓ F n)))) :

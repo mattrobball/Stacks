@@ -51,6 +51,7 @@ transports the small-site statement [Stacks, Tag 07JJ]
 * [Stacks Project, Tag 03F7](https://stacks.math.columbia.edu/tag/03F7)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -63,7 +64,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -95,7 +96,7 @@ functor. -/
 def bigRightDerivedSectionsIso (A : CrystallineThickening S) (q : ℕ) :
     ((sheafSections (topology S) AddCommGrpCat.{u + 1}).obj (op A.obj)).rightDerived q ≅
       smallRestriction S ⋙ (sectionsFunctorOver S A).rightDerived q :=
-  Functor.rightDerivedIsoOfNatIso (bigSectionsIsoSmallRestriction A) q ≪≫
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso (bigSectionsIsoSmallRestriction A) q ≪≫
     Stacks.Cohomology.CompositeRightDerived.compRightDerivedNatIso
       (smallRestriction S) (sectionsFunctorOver S A) q
 
@@ -104,7 +105,7 @@ def bigRightDerivedSectionsIso (A : CrystallineThickening S) (q : ℕ) :
 on the abelian sheaf underlying the universe lift of the module.  This is [Stacks, Tag 07JJ] on the
 small site transported along `bigRightDerivedSectionsIso`. -/
 theorem isZero_bigRightDerivedSections_of_isAffine
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : N.IsQuasicoherentOnSite)
+    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
     (T : Thickening S) [IsOpenImmersion T.toX] [IsAffine T.thickening.target.scheme]
     (q : ℕ) (hq : 0 < q) :
     IsZero ((((sheafSections (topology S) AddCommGrpCat.{u + 1}).obj (op T)).rightDerived q).obj
@@ -118,3 +119,5 @@ theorem isZero_bigRightDerivedSections_of_isAffine
     A (inferInstanceAs (IsAffine T.thickening.target.scheme)) q hq
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end Stacks

@@ -52,9 +52,10 @@ functor itself, where the hypothesis already forces the scalar to vanish.
 * [Stacks Project, Tag 0BM5](https://stacks.math.columbia.edu/tag/0BM5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace Opposite
 
 universe u v w
 
@@ -154,14 +155,14 @@ private def scalarSheafNatTrans (X : Scheme.{u}) (r : Γ(X, ⊤)) : 𝟭 X.Modul
 private lemma rightDerived_map_scalarSheafMap (X : Scheme.{u}) (A : Type u) [CommRing A]
     (c : A →+* Γ(X, ⊤)) (a : A) (p : ℕ) (M : X.Modules) :
     (ModuleCat.restrictScalars c).map
-      (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived p).map
+      (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived p).map
         ((scalarSheafNatTrans X (c a)).app M)) =
       a • 𝟙 ((ModuleCat.restrictScalars c).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf
           (op (⊤ : X.Opens))).rightDerived p).obj M)) := by
   let _ : CommRing ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))) :=
     inferInstanceAs (CommRing ↑Γ(X, ⊤))
-  let G := SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))
+  let G := _root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))
   let r₀ : ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))) := c a
   have hcentral : ∀ N : X.Modules,
       G.map ((scalarSheafNatTrans X (c a)).app N) = r₀ • 𝟙 (G.obj N) := by
@@ -183,13 +184,13 @@ annihilates the global sections of every sheaf of modules. -/
 private lemma annihilates_sections_of_annihilates_unit (X : Scheme.{u}) (A : Type u) [CommRing A]
     (c : A →+* Γ(X, ⊤)) (a : A)
     (h : ∀ x : (ModuleCat.restrictScalars c).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived 0).obj
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived 0).obj
           (SheafOfModules.unit X.ringCatSheaf)), a • x = 0)
     (F : X.Modules)
     (x : (ModuleCat.restrictScalars c).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived 0).obj F)) :
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived 0).obj F)) :
     a • x = 0 := by
-  let G := SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))
+  let G := _root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))
   have : PreservesFiniteLimits G :=
     _root_.SheafOfModules.Finite.evaluationPreservesFiniteLimits _ _
   let e := G.rightDerivedZeroIsoSelf
@@ -201,7 +202,7 @@ private lemma annihilates_sections_of_annihilates_unit (X : Scheme.{u}) (A : Typ
     rw [map_smul, map_zero, he] at hh
     change c a * 1 = 0 at hh
     simpa using hh
-  have h0 : ∀ y : (((SheafOfModules.evaluation X.ringCatSheaf
+  have h0 : ∀ y : (((_root_.SheafOfModules.evaluation X.ringCatSheaf
       (op (⊤ : X.Opens))).rightDerived 0).obj F),
       (0 : ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens)))) • y = 0 :=
     fun y => zero_smul _ y
@@ -488,7 +489,7 @@ theorem exists_pow_smul_derivedGlobalSections_eq_zero_of_isFiniteLocallyFree
     (hn : ∃ n : ℕ, ∀ a ∈ J ^ n,
       ∀ x : (ModuleCat.restrictScalars
           ((Scheme.ΓSpecIso (.of A)).inv ≫ U.ι.appTop).hom).obj
-        (((SheafOfModules.evaluation (U : Scheme).ringCatSheaf
+        (((_root_.SheafOfModules.evaluation (U : Scheme).ringCatSheaf
             (op (⊤ : (U : Scheme).Opens))).rightDerived p).obj
           (SheafOfModules.unit (U : Scheme).ringCatSheaf)), a • x = 0)
     (F : SheafOfModules (U : Scheme).ringCatSheaf)
@@ -496,7 +497,7 @@ theorem exists_pow_smul_derivedGlobalSections_eq_zero_of_isFiniteLocallyFree
     ∃ m : ℕ, ∀ a ∈ J ^ m,
       ∀ x : (ModuleCat.restrictScalars
           ((Scheme.ΓSpecIso (.of A)).inv ≫ U.ι.appTop).hom).obj
-        (((SheafOfModules.evaluation (U : Scheme).ringCatSheaf
+        (((_root_.SheafOfModules.evaluation (U : Scheme).ringCatSheaf
             (op (⊤ : (U : Scheme).Opens))).rightDerived p).obj F), a • x = 0 := by
   obtain ⟨n, hn⟩ := hn
   by_cases hp : p = 0
@@ -508,7 +509,7 @@ theorem exists_pow_smul_derivedGlobalSections_eq_zero_of_isFiniteLocallyFree
     let c := ((Scheme.ΓSpecIso (.of A)).inv ≫ U.ι.appTop).hom
     let T : ModuleCat.{u} ↑(CommRingCat.of A) ⥤ SheafOfModules (U : Scheme).ringCatSheaf :=
       tilde.functor (.of A) ⋙ Scheme.Modules.restrictFunctor U.ι
-    let S := SheafOfModules.evaluation (U : Scheme).ringCatSheaf (op (⊤ : (U : Scheme).Opens))
+    let S := _root_.SheafOfModules.evaluation (U : Scheme).ringCatSheaf (op (⊤ : (U : Scheme).Opens))
     let RS : ModuleCat.{u} ↑((U : Scheme).ringCatSheaf.obj.obj
         (op (⊤ : (U : Scheme).Opens))) ⥤ ModuleCat.{u} ↑(CommRingCat.of A) :=
       ModuleCat.restrictScalars c
@@ -543,3 +544,4 @@ theorem exists_pow_smul_derivedGlobalSections_eq_zero_of_isFiniteLocallyFree
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -47,7 +47,8 @@ representing increasing maps by their maxima with the identity gives precisely s
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [-instance] CategoryTheory.Limits.instCategoryULiftHomULiftOfSmallCategory
@@ -59,8 +60,8 @@ namespace CategoryTheory.Pro
 /-- An inverse sequence with its indexing category lifted to the morphism
 universe of the ambient category. -/
 public abbrev liftedInverseSequence {C : Type u} [Category.{v} C]
-    (M : Functor ℕᵒᵖ C) :
-    Functor (ULiftHom.{v} (ULift.{v} ℕᵒᵖ)) C :=
+    (M : CategoryTheory.Functor ℕᵒᵖ C) :
+    CategoryTheory.Functor (ULiftHom.{v} (ULift.{v} ℕᵒᵖ)) C :=
   ULiftHom.down ⋙ ULift.downFunctor ⋙ M
 
 /-- Successively apply the first `i` reindexing functions to `n`.  In the
@@ -442,7 +443,7 @@ pro-morphisms.  The isomorphisms `objIso` record the stated diagonal formula;
 `comparison` is the natural form of the two displayed colimit equalities in
 Stacks 0G53. -/
 public structure DiagonalRepresentation {C : Type u} [Category.{v} C]
-    (P : Functor ℕ (Functor C (Type v))) (M : ℕ → Functor ℕᵒᵖ C)
+    (P : CategoryTheory.Functor ℕ (CategoryTheory.Functor C (Type v))) (M : ℕ → CategoryTheory.Functor ℕᵒᵖ C)
     (e : ∀ i, P.obj i ≅ Pro.coyonedaColim (liftedInverseSequence (M i))) where
   /-- The reindexing which represents the transition from row `i + 1` to row
   `i`. -/
@@ -468,7 +469,7 @@ public structure DiagonalRepresentation {C : Type u} [Category.{v} C]
         colimit.ι ((liftedInverseSequence (M (i + 1))).op ⋙ coyoneda)
           (op (ULiftHom.objUp (ULift.up (op (reindex i n)))))
   /-- The resulting inverse sequence. -/
-  system : Functor ℕᵒᵖ C
+  system : CategoryTheory.Functor ℕᵒᵖ C
   /-- Its `k`-th term is the term prescribed by the iterated reindexings. -/
   objIso : ∀ k, system.obj (op k) ≅
     (M k).obj (op (iteratedIndex reindex k k))
@@ -492,7 +493,7 @@ inverse-sequence representation.  Equivalently, naturally in `N`,
 `colim_i colim_n Hom(M_{i,n}, N)` is `colim_k Hom(D_k, N)`. -/
 @[stacks 0G53 "diagonal_representation"]
 public theorem exists_diagonalRepresentation {C : Type u} [Category.{v} C]
-    (P : Functor ℕ (Functor C (Type v))) (M : ℕ → Functor ℕᵒᵖ C)
+    (P : CategoryTheory.Functor ℕ (CategoryTheory.Functor C (Type v))) (M : ℕ → CategoryTheory.Functor ℕᵒᵖ C)
     (e : ∀ i, P.obj i ≅ Pro.coyonedaColim (liftedInverseSequence (M i))) :
     Nonempty (DiagonalRepresentation P M e) := by
   let φ (i : ℕ) : Pro.coyonedaColim (liftedInverseSequence (M i)) ⟶
@@ -546,3 +547,4 @@ public theorem exists_diagonalRepresentation {C : Type u} [Category.{v} C]
     HasColimit.isoOfNatIso diagNatIso ≪≫ coyonedaColimLiftIso (diagSystem R)
 
 end CategoryTheory.Pro
+end Stacks

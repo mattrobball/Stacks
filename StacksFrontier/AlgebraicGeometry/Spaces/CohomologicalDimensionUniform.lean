@@ -45,17 +45,19 @@ degree `max (d_p + p)`, for any choices (1)–(5), is
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.SiteModules
 
@@ -63,8 +65,8 @@ attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modu
   etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The uniform vanishing of Stacks 072C for the cohomology as abelian groups: on a
 quasi-compact and quasi-separated algebraic space there is a single degree beyond which the
@@ -72,15 +74,15 @@ cohomology of every quasi-coherent module vanishes. -/
 theorem exists_forall_isZero_rightDerived_globalSectionsAb_of_isQuasiCompactSpace
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
-    ∃ N : ℕ, ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite → ∀ q, N ≤ q →
+    ∃ N : ℕ, ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) → ∀ q, N ≤ q →
       IsZero (((globalSectionsAb B S hS X).rightDerived q).obj F) := by
   suffices key : ∃ N : ℕ, ∀ (hY : IsAlgebraicSpace B S hS X.obj)
-      (F : Modules.{u, u} B S hS X.obj hY), F.IsQuasicoherentOnSite → ∀ q : ℕ, N ≤ q →
+      (F : Modules.{u, u} B S hS X.obj hY), (SheafOfModules.IsQuasicoherentOnSite F) → ∀ q : ℕ, N ≤ q →
         IsZero (((globalSectionsAb B S hS ⟨X.obj, hY⟩).rightDerived q).obj F) from
     key.imp fun _ hN => hN X.property
   refine qcqs_induction_on_self B S hS hZ X hqc hqs
     (fun Y _ => ∃ N : ℕ, ∀ (hY : IsAlgebraicSpace B S hS Y)
-      (F : Modules.{u, u} B S hS Y hY), F.IsQuasicoherentOnSite → ∀ q : ℕ, N ≤ q →
+      (F : Modules.{u, u} B S hS Y hY), (SheafOfModules.IsQuasicoherentOnSite F) → ∀ q : ℕ, N ≤ q →
         IsZero (((globalSectionsAb B S hS ⟨Y, hY⟩).rightDerived q).obj F)) ?_ ?_
   · exact fun V hVaff => ⟨1, fun hY F hF q hq =>
       (isZero_rightDerived_globalSectionsAb_iff B S hS ⟨V.obj.left.obj, hY⟩ F q).2
@@ -116,7 +118,7 @@ and the choices exist by
 theorem exists_forall_isZero_rightDerived_globalSectionsFunctor_of_isQuasiCompactSpace
     (X : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
-    ∃ N : ℕ, ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite → ∀ q, N ≤ q →
+    ∃ N : ℕ, ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) → ∀ q, N ≤ q →
       IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived q).obj F) := by
@@ -141,3 +143,4 @@ theorem exists_forall_isZero_rightDerived_globalSectionsFunctor_of_isCoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

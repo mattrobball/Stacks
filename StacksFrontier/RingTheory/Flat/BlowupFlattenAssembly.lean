@@ -482,7 +482,7 @@ omit [IsDomain R] in
   `Stacks.AffineBlowup.blowupEquivAffineBlowupImage'` is
 an isomorphism of `R`-algebras and the first because it does not move the underlying element
 of `K`. -/
-theorem chartBlowupToVal_algebraMap (hdom : Dominates R A) (c : AdmissibleChart R A) (t : R) :
+theorem chartBlowupToVal_algebraMap (hdom : AffineBlowup.Dominates R A) (c : AdmissibleChart R A) (t : R) :
     letI := hdom.algebra
     chartBlowupToVal c (algebraMap R (Blowup c.I c.a) t) = algebraMap R (valRing A) t := by
   let _ := hdom.algebra
@@ -586,7 +586,7 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsLocalRing R] {K : Type v} [Fi
 omit [IsDomain R] in
 /-- The structure map of the valuation ring is injective, being the restriction of the injective
 `algebraMap R K`. -/
-theorem algebraMap_valRing_injective (hdom : Dominates R A) :
+theorem algebraMap_valRing_injective (hdom : AffineBlowup.Dominates R A) :
     letI := hdom.algebra
     Function.Injective (algebraMap R (valRing A)) := fun _ _ h =>
   IsFractionRing.injective R K (congrArg (fun z : valRing A => (z : K)) h)
@@ -607,7 +607,7 @@ This is the whole descent chain: `Stacks.Flatness.BlowupFlattening.exists_satura
 `Stacks.Flatness.BlowupFlattening.flat_quotient_of_ringEquiv` to pass to the quotient model, and
 `Stacks.Flatness.BlowupFlattening.le_span_and_exists_smul_mem_relSpanOf` to compare with the base
   change of `π`. -/
-theorem exists_chart_relations (hdom : Dominates R A) (hm : IsLocalRing.maximalIdeal R ≠ ⊥)
+theorem exists_chart_relations (hdom : AffineBlowup.Dominates R A) (hm : IsLocalRing.maximalIdeal R ≠ ⊥)
     (n : ℕ) (M : Type w) [AddCommGroup M] [Module (MvPolynomial (Fin n) R) M] {r : ℕ}
     (π : (Fin r → MvPolynomial (Fin n) R) →ₗ[MvPolynomial (Fin n) R] M) :
     ∃ (m : ℕ) (c : AdmissibleChart R A)
@@ -698,7 +698,7 @@ them, and `Stacks.Flatness.BlowupFlattening.strictTransformFlatFinitePresentatio
 concludes.
 
 The conclusion is flatness over the chart, not over `R`, a deviation from the source. -/
-theorem exists_admissiblePair_mvPolynomial (hdom : Dominates R A)
+theorem exists_admissiblePair_mvPolynomial (hdom : AffineBlowup.Dominates R A)
     (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (n : ℕ) (M : Type w) [AddCommGroup M]
     [Module (MvPolynomial (Fin n) R) M] [Module R M]
     [IsScalarTower R (MvPolynomial (Fin n) R) M] [Module.Finite (MvPolynomial (Fin n) R) M] :
@@ -1036,7 +1036,7 @@ The statement deviates from the source in two ways: the
 hypothesis `𝔪 ≠ 0`, without which the conclusion is unsatisfiable, and clause (4) being read over
 `R[I/a]` rather than over `R`. -/
 @[stacks 053I]
-theorem stacks053I (hdom : Dominates R A) (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (S : Type w)
+theorem stacks053I (hdom : AffineBlowup.Dominates R A) (hm : IsLocalRing.maximalIdeal R ≠ ⊥) (S : Type w)
     [CommRing S] [Algebra R S] [Algebra.FiniteType R S] (M : Type uM) [AddCommGroup M]
     [Module S M] [Module R M] [IsScalarTower R S M] [Module.Finite S M] :
     Stacks053IConclusion R A S M := by

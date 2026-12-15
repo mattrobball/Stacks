@@ -24,9 +24,11 @@ form a category.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
-variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜]
+variable {𝒜 : Type*} [Category* 𝒜] [CategoryTheory.Abelian 𝒜]
 
 /-- An *extension of `B` by `A`* in an abelian category `𝒜`: a short exact sequence
 `0 → A → X → B → 0`, given by its middle term `X` and its maps `f : A ⟶ X` and `g : X ⟶ B`. -/
@@ -41,7 +43,7 @@ structure Extension (B A : 𝒜) where
   /-- The composite `A ⟶ X ⟶ B` is zero. -/
   zero : f ≫ g = 0
   /-- The sequence `0 → A → X → B → 0` is short exact. -/
-  shortExact' : (ShortComplex.mk f g zero).ShortExact
+  shortExact' : (CategoryTheory.ShortComplex.mk f g zero).ShortExact
 
 attribute [reassoc (attr := simp)] Extension.zero
 
@@ -50,16 +52,16 @@ namespace Extension
 variable {B A : 𝒜}
 
 /-- The short complex `A ⟶ X ⟶ B` of an extension of `B` by `A`. -/
-abbrev toShortComplex (E : Extension B A) : ShortComplex 𝒜 :=
-  ShortComplex.mk E.f E.g E.zero
+abbrev toShortComplex (E : Extension B A) : CategoryTheory.ShortComplex 𝒜 :=
+  CategoryTheory.ShortComplex.mk E.f E.g E.zero
 
 lemma shortExact (E : Extension B A) : E.toShortComplex.ShortExact :=
   E.shortExact'
 
-instance (E : Extension B A) : Mono E.f :=
+instance (E : Extension B A) : CategoryTheory.Mono E.f :=
   E.shortExact.mono_f
 
-instance (E : Extension B A) : Epi E.g :=
+instance (E : Extension B A) : CategoryTheory.Epi E.g :=
   E.shortExact.epi_g
 
 /-- A *morphism of extensions* from `0 → A → E → B → 0` to `0 → A → F → B → 0`: a morphism
@@ -89,7 +91,7 @@ def Hom.comp {E F G : Extension B A} (φ : Hom E F) (ψ : Hom F G) : Hom E G whe
 /-- The extensions of `B` by `A` form a category, whose morphisms are the morphisms of
 extensions `CategoryTheory.Abelian.Extension.Hom`. -/
 @[stacks 010J "the category of extensions of `B` by `A`"]
-instance category : Category (Extension B A) where
+instance category : CategoryTheory.Category (Extension B A) where
   Hom := Hom
   id := Hom.id
   comp := Hom.comp
@@ -110,3 +112,4 @@ lemma comp_hom {E F G : Extension B A} (φ : E ⟶ F) (ψ : F ⟶ G) :
 end Extension
 
 end CategoryTheory.Abelian
+end Stacks

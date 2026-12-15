@@ -44,6 +44,7 @@ complexes exists for every level `e`; it is an isomorphism under the explicit hy
 `p^{N+e} = 0` in `E(0)`.  No tag attribute is placed.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -56,19 +57,20 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite DividedPowers Simplicial
-open scoped AlgebraicGeometry TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.DividedPowers Simplicial
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 open AffineConnection
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) (hA : IsNilpotent (S.p : Γ(S.S.scheme, ⊤)))
   (Fc : QuasiCoherentCrystal S) {e : ℕ}
-  (hpe : ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+  (hpe : ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
     wsEnvelope hp 0) = 0)
 
 attribute [local instance] crysTopAlgebra wsEnvelopeTopAlgebra
@@ -115,7 +117,7 @@ omit [IsAffine S.X] [IsAffine S.S.scheme] in
 include hpe in
 /-- `p^{N+e}` vanishes in `D` once it vanishes in `E(0)`. -/
 theorem natCast_pow_eq_zero_pairRing :
-    ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
+    ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
       0 := by
   have h := congrArg (pairOf hp) hpe
   rwa [map_natCast, map_zero] at h
@@ -128,7 +130,7 @@ theorem bijective_levelZeroComponent :
   refine ⟨(injective_iff_map_eq_zero _).2 fun m hm ↦ ?_, surjective_pairComponent hp Fc e⟩
   have hker : m ∈ LinearMap.ker (pairComponent hp Fc e) := hm
   have hbot : DividedPowers.pAdicIdeal (A := (pairRing hp : Type u)) S.p ^
-      (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) = ⊥ := by
+      (uniformLevel (affineSituation S hp) + e) = ⊥ := by
     rw [DividedPowers.pAdicIdeal, Ideal.span_singleton_pow, ← Nat.cast_pow,
       natCast_pow_eq_zero_pairRing hp hpe, Ideal.span_singleton_eq_bot]
   rw [ker_pairComponent, hbot, Submodule.bot_smul] at hker
@@ -224,7 +226,7 @@ theorem exists_pow_eq_zero_presTowerRing :
   obtain ⟨k, hk⟩ := exists_pow_eq_zero_wsEnvelope hp hA 0
   refine ⟨k, ?_⟩
   have h := congrArg (algebraMap (wsEnvelope hp 0 : Type u)
-    (AdicCompletion (pAdicIdeal (A := (wsEnvelope hp 0 : Type u)) S.p) (wsEnvelope hp 0))) hk
+    (AdicCompletion (DividedPowers.pAdicIdeal (A := (wsEnvelope hp 0 : Type u)) S.p) (wsEnvelope hp 0))) hk
   rw [map_pow, map_natCast, map_zero] at h
   exact h
 
@@ -358,3 +360,4 @@ def levelZeroDeRhamComplexIso :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

@@ -58,13 +58,15 @@ subcategory.
 * [Stacks Project, Tag 04FX](https://stacks.math.columbia.edu/tag/04FX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Derived categories of an adjunction of exact functors -/
 
@@ -85,7 +87,7 @@ public def exactAdjunctionDerived (adj : L ⊣ R) :
       DerivedCategory.Q L.mapDerivedCategory := ⟨L.mapDerivedCategoryFactors.symm⟩
   let _ : CatCommSq (R.mapHomologicalComplex (.up ℤ)) DerivedCategory.Q
       DerivedCategory.Q R.mapDerivedCategory := ⟨R.mapDerivedCategoryFactors.symm⟩
-  (adj.mapHomologicalComplex (.up ℤ)).localization DerivedCategory.Q
+  ((CategoryTheory.Adjunction.mapHomologicalComplex adj (.up ℤ))).localization DerivedCategory.Q
     (HomologicalComplex.quasiIso A (.up ℤ)) DerivedCategory.Q
     (HomologicalComplex.quasiIso C (.up ℤ)) L.mapDerivedCategory R.mapDerivedCategory
 
@@ -125,7 +127,7 @@ unit of the original adjunction already inverts. -/
 public lemma exactAdjunctionDerived_unit_isIso_of_homology (adj : L ⊣ R)
     (K : CochainComplex A ℤ) (h : ∀ n, IsIso (adj.unit.app (K.homology n))) :
     IsIso ((exactAdjunctionDerived adj).unit.app (DerivedCategory.Q.obj K)) := by
-  have : QuasiIso ((adj.mapHomologicalComplex (.up ℤ)).unit.app K) :=
+  have : QuasiIso (((CategoryTheory.Adjunction.mapHomologicalComplex adj (.up ℤ))).unit.app K) :=
     quasiIso_mapHomologicalComplex_of_homology adj.unit K h
   dsimp [exactAdjunctionDerived]
   rw [Adjunction.localization_unit_app]
@@ -152,7 +154,7 @@ public def equivalenceOfUnitIso {A C : Type*} [Category* A] [Category* C]
 /-! ### Stalks of a direct image along a closed immersion -/
 
 variable (B : BigEtaleSite.{u}) {Z X : B.Scheme} (i : Z ⟶ X)
-  [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 /-- The diagram computing the stalk of a direct image of abelian sheaves at the image of a
 geometric point is, after reindexing along base change, the diagram computing the stalk of the
@@ -266,7 +268,7 @@ surjectivity. -/
 @[stacks 03PU "surjectivity on stalks at geometric points, abelian sheaves",
   sga "4 VIII 3.6" "epi ⇒ surj on stalks"]
 public theorem surjective_etaleStalkMap_of_isLocallySurjective
-    (Y : Scheme.{u}) (hY : B.Contains Y)
+    (Y : AlgebraicGeometry.Scheme.{u}) (hY : B.Contains Y)
     {F G : Sheaf (SmallEtale.topology B Y hY) AddCommGrpCat.{u + 1}} (α : F ⟶ G)
     [Presheaf.IsLocallySurjective (SmallEtale.topology B Y hY) α.hom]
     (s : GeometricPoint Y) :
@@ -418,7 +420,7 @@ public def supportedDerivedProperty :
 supported on the closed subscheme `Z`. -/
 public abbrev SupportedDerivedCategory := (supportedDerivedProperty.{w₂} B i).FullSubcategory
 
-omit [IsClosedImmersion (B.inclusion.map i)]
+omit [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
   [HasDerivedCategory.{w₁} (SmallEtaleAbelianSheaf B Z)] in
 /-- Being supported on the closed subscheme is invariant under isomorphism in the derived
 category, the cohomology sheaves being functorial. -/
@@ -438,9 +440,9 @@ public lemma supportedDerivedProperty_mapDerivedCategory
         (SmallEtale.topology B Z.obj Z.property)).mapDerivedCategory.obj K) := by
   intro n
   exact Functor.essImage.ofIso
-    ((((smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso ((smallEtaleBaseChange B i).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       (SmallEtale.topology B X.obj X.property)
-      (SmallEtale.topology B Z.obj Z.property)).mapDerivedCategoryHomologyIso n).app K).symm
+      (SmallEtale.topology B Z.obj Z.property)) n)).app K).symm
     (Functor.obj_mem_essImage _ _)
 
 /-- On a complex supported on the closed subscheme the unit of the derived adjunction is
@@ -499,3 +501,4 @@ end Supported
 end AlgebraicGeometry
 
 end
+end Stacks

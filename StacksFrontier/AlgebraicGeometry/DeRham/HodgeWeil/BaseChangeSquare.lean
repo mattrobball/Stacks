@@ -62,13 +62,13 @@ cohomology through the Leray identifications `H^q(S, Rf_*Ω^p_{X/S}) = H^q(X, Ω
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open Stacks.Cohomology.GlobalKunneth (baseSections)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
 open Stacks.Cohomology.LerayCupPairing (lerayCohomologyIso)
@@ -76,7 +76,7 @@ open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwar
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.HomologyPullback
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
 
 universe u
 
@@ -104,14 +104,14 @@ theorem homEquiv_derivedPullbackComparison_comp_pushforwardComparisonQ
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullbackComparison h).app
               ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K) ≫
             DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-              ((((modulePullbackPushforwardAdjunction h).mapHomologicalComplex
-                (ComplexShape.up ℤ)).homEquiv _ _).symm φ))) ≫
+              ((((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction h)
+                (ComplexShape.up ℤ))).homEquiv _ _).symm φ))) ≫
         (derivedPushforward h).map ((DerivedCategory.quotientCompQhIso _).hom.app K') =
       DerivedCategory.Q.map φ ≫ pushforwardComparisonQ h K' := by
-  set r := (((modulePullbackPushforwardAdjunction h).mapHomologicalComplex
-    (ComplexShape.up ℤ)).homEquiv _ _).symm φ with hr
-  have hφ : ((modulePullbackPushforwardAdjunction h).mapHomologicalComplex
-      (ComplexShape.up ℤ)).unit.app K ≫
+  set r := (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction h)
+    (ComplexShape.up ℤ))).homEquiv _ _).symm φ with hr
+  have hφ : ((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction h)
+      (ComplexShape.up ℤ))).unit.app K ≫
         ((modulePushforward h).mapHomologicalComplex (ComplexShape.up ℤ)).map r = φ :=
     (Adjunction.homEquiv_unit _ _ _ _).symm.trans (Equiv.apply_symm_apply _ φ)
   have hq : (homotopyPullbackPushforwardAdjunction h).unit.app
@@ -197,14 +197,14 @@ def formsSinglePullback (p : ℕ) :
 `Ω^p_{X/S}[0] ⟶ g₀_*(Ω^p_{X'/S'}[0])`** under the degreewise adjunction `g₀^* ⊣ g₀_*`. -/
 theorem formsSinglePullback_eq (p : ℕ) :
     formsSinglePullback g' f' f g w p =
-      (((modulePullbackPushforwardAdjunction
-        (inverseImageBaseMap g' f' f g w)).mapHomologicalComplex
-          (ComplexShape.up ℤ)).homEquiv _ _).symm (formsSinglePushforward g' f' f g w p) := by
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (modulePullbackPushforwardAdjunction
+        (inverseImageBaseMap g' f' f g w))
+          (ComplexShape.up ℤ))).homEquiv _ _).symm (formsSinglePushforward g' f' f g w p) := by
   refine (Equiv.eq_symm_apply _).2 (HomologicalComplex.from_single_hom_ext ?_)
   refine Eq.trans ?_ (formsSinglePushforward_f_zero g' f' f g w p).symm
   have h₁ := HomologicalComplex.singleMapHomologicalComplex_hom_app_self
     (modulePullback (inverseImageBaseMap g' f' f g w)) (ComplexShape.up ℤ) 0
-    ((Scheme.Hom.deRhamComplex f).X p)
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)
   have h₂ := HomologicalComplex.single_map_f_self
     (V := SheafOfModules.{u} (structureSheafRing (inverseImageBase f'))) (c := ComplexShape.up ℤ) 0
     (((modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g w)).homEquiv _ _).symm
@@ -293,15 +293,15 @@ theorem allShifts_single_formsPushforward [IsProper f] [Smooth f] (p : ℕ) :
     AllShifts (deRhamBaseChangeTrans g' f' f g hsq.w)
       ((HomologicalComplex.singleMapHomologicalComplex
           (modulePullback (inverseImageBaseMap g' f' f g hsq.w)) (ComplexShape.up ℤ)
-            (p : ℤ)).hom.app ((Scheme.Hom.deRhamComplex f).X p) ≫
+            (p : ℤ)).hom.app ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p) ≫
         (HomologicalComplex.single (SheafOfModules.{u} (structureSheafRing (inverseImageBase f')))
           (ComplexShape.up ℤ) (p : ℤ)).map
           (((modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g hsq.w)).homEquiv
             _ _).symm (formsPushforward g' f' f g hsq.w p))) := by
   have hφ : (structuralBaseChange g' f' f g hsq.w).app
-        (Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ≫
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)) ≫
       (modulePushforward (toInverseImageBase f')).map
-        (Scheme.Hom.relativeDifferentialFormsMap g' f f' g hsq.w p) =
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g hsq.w p) =
       ((modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g hsq.w)).homEquiv
         _ _).symm (formsPushforward g' f' f g hsq.w p) :=
     (Equiv.eq_symm_apply _).2 (homEquiv_structuralBaseChange_comp g' f' f g hsq.w p)
@@ -309,12 +309,12 @@ theorem allShifts_single_formsPushforward [IsProper f] [Smooth f] (p : ℕ) :
     (modulePushforward (toInverseImageBase f)) (modulePushforward (toInverseImageBase f'))
     (modulePullback (inverseImageBaseMap g' f' f g hsq.w))
     (modulePullback g'.toLRSHom.toShHom) (structuralBaseChange g' f' f g hsq.w)
-    (N := (Scheme.Hom.deRhamComplex f).X p) (N' := (Scheme.Hom.deRhamComplex f').X p)
-    (M := Scheme.Hom.relativeDifferentialForms f (p : ℤ))
-    (M' := Scheme.Hom.relativeDifferentialForms f' (p : ℤ)) (Iso.refl _) (Iso.refl _)
+    (N := (AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p) (N' := (AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)
+    (M := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ))
+    (M' := AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f' (p : ℤ)) (Iso.refl _) (Iso.refl _)
     (((modulePullbackPushforwardAdjunction (inverseImageBaseMap g' f' f g hsq.w)).homEquiv
       _ _).symm (formsPushforward g' f' f g hsq.w p))
-    (Scheme.Hom.relativeDifferentialFormsMap g' f f' g hsq.w p)
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g' f f' g hsq.w p)
     ((congrArg (· ≫ _) (CategoryTheory.Functor.map_id _ _)).trans
       ((Category.id_comp _).trans (hφ.trans (Category.comp_id _).symm))) (p : ℤ)
   refine (allShifts_iff_of_hom (deRhamBaseChangeTrans g' f' f g hsq.w) _ _ _ _ key).2 ?_
@@ -330,10 +330,10 @@ theorem isIso_comparison_formsSinglePullback [IsProper f] [Smooth f] (p : ℕ) :
   (isIso_comparison_iff_of_hom (deRhamBaseChangeTrans g' f' f g hsq.w) _ _
     (((CochainComplex.singleFunctors (SheafOfModules.{u}
       (structureSheafRing (inverseImageBase f)))).shiftIso (p : ℤ) 0 (p : ℤ) (add_zero _)).app
-        ((Scheme.Hom.deRhamComplex f).X p)).hom
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X p)).hom
     (((CochainComplex.singleFunctors (SheafOfModules.{u}
       (structureSheafRing (inverseImageBase f')))).shiftIso (p : ℤ) 0 (p : ℤ) (add_zero _)).app
-        ((Scheme.Hom.deRhamComplex f').X p)).hom
+        ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f').X p)).hom
     (mapHomologicalComplex_map_shiftIso_comp_single_map _ _ _ _ _ (add_zero _))).1
     (allShifts_single_formsPushforward g' f' f g hsq p (p : ℤ))
 
@@ -382,7 +382,7 @@ theorem lerayCohomologyIso_formsDirectImageBaseChangeIso_homologyPullback [IsPro
           ((lerayCohomologyIso (inverseImageBaseProjection f)
             (DerivedCategory.Q.obj (formsSingle f p)) q).inv z))) =
       hodgePullback g' f' f g hsq.w p q z :=
-  (DeRhamLerayHirsch.lerayCohomologyIso_derivedBaseChangeMap_comp
+  (AlgebraicGeometry.DeRhamLerayHirsch.lerayCohomologyIso_derivedBaseChangeMap_comp
     (inverseImageBaseMap g' f' f g hsq.w) (inverseImageBaseProjection f')
     (inverseImageBaseProjection f) g.toLRSHom.toShHom
     (inverseImageBaseMap_comp_inverseImageBaseProjection _ _ f _ hsq.w)

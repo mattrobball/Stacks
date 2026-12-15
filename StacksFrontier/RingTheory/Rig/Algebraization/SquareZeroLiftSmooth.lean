@@ -38,6 +38,7 @@ coboundary, and correcting the choice by the primitive removes the defects
 * `Rig.exists_squareZeroLift_of_smoothAwayFrom`
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -183,3 +184,4 @@ public theorem exists_squareZeroLift_of_smoothAwayFrom
 end Rig
 
 end
+end Stacks

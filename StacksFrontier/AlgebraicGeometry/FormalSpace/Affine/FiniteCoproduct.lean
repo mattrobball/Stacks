@@ -86,8 +86,8 @@ target, and a property local at the target is stable under finite disjoint union
 theorem isThickening_sigmaMap {ι : Type v} [Finite ι] {X Y : ι → Scheme.{u}}
     (f : ∀ i, X i ⟶ Y i) (hf : ∀ i, IsThickening (f i)) :
     IsThickening (Limits.Sigma.map f) := by
-  refine ⟨IsZariskiLocalAtTarget.sigmaMap f fun i ↦ (hf i).1, ?_⟩
-  exact (IsZariskiLocalAtTarget.sigmaMap (P := @Surjective) f fun i ↦ ⟨(hf i).2⟩).surj
+  refine ⟨AlgebraicGeometry.IsZariskiLocalAtTarget.sigmaMap f fun i ↦ (hf i).1, ?_⟩
+  exact (AlgebraicGeometry.IsZariskiLocalAtTarget.sigmaMap (P := @Surjective) f fun i ↦ ⟨(hf i).2⟩).surj
 
 /-- A thickening stays a thickening after composing with isomorphisms on either side. -/
 theorem isThickening_isoComp {W X Y Z : Scheme.{u}} (a : W ≅ X) {f : X ⟶ Y} (b : Y ≅ Z)
@@ -100,7 +100,7 @@ end Stacks.Thickenings
 
 namespace AlgebraicGeometry.FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The sheafified Yoneda embedding preserves finite coproducts -/
 
@@ -108,44 +108,44 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 finite coproducts: a coproduct of a finite family of objects of the site is computed on
 underlying schemes, and `AlgebraicGeometry.BigFppfOver.isColimitUliftYonedaCofan` turns such a
 coproduct of schemes into a coproduct of representable sheaves. -/
-instance preservesColimitsOfShape_discrete_uliftYoneda (ι : Type v) [Finite ι] :
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.preservesColimitsOfShape_discrete_uliftYoneda (ι : Type v) [Finite ι] :
     PreservesColimitsOfShape (Discrete ι)
-      ((BigFppfOver.topology B S hS).uliftYoneda.{u + 1}) := by
+      ((Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS).uliftYoneda.{u + 1}) := by
   have : Small.{u} ι := inferInstance
   apply (config := { allowSynthFailures := true }) preservesColimitsOfShape_of_discrete
   refine fun X ↦ ⟨fun {c : Cofan X} hc ↦ ⟨(Cofan.isColimitMapCoconeEquiv _ _ _).symm ?_⟩⟩
-  exact BigFppfOver.isColimitUliftYonedaCofan B S hS X c.inj
-    (Cofan.isColimitMapCoconeEquiv (BigFppfOver.toScheme B S hS) X c
-      (isColimitOfPreserves (BigFppfOver.toScheme B S hS) hc))
+  exact Stacks.AlgebraicGeometry.BigFppfOver.isColimitUliftYonedaCofan B S hS X c.inj
+    (Cofan.isColimitMapCoconeEquiv (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) X c
+      (isColimitOfPreserves (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS) hc))
 
 /-- The sheafified Yoneda embedding of the big fppf site of `S` preserves finite coproducts: the
 topology is subcanonical, so it agrees with the Yoneda embedding into sheaves. -/
-instance preservesColimitsOfShape_discrete_sheafifiedYoneda (ι : Type v) [Finite ι] :
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.preservesColimitsOfShape_discrete_sheafifiedYoneda (ι : Type v) [Finite ι] :
     PreservesColimitsOfShape (Discrete ι)
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+      (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) :=
   preservesColimitsOfShape_of_natIso
-    (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm
+    (Stacks.CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).symm
 
 /-- The functor sending an affine object of the big fppf site of `S` to the fppf sheaf it
 represents: the sheafified Yoneda embedding restricted to the big affine fppf category. Its
 nonempty directed colimits along thickenings are the affine formal algebraic spaces of
 Stacks 0AI7. -/
-abbrev affineStageSheafFunctor : BigAffineFppf B S hS ⥤ FppfSheaf B S hS :=
-  BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+abbrev _root_.Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor : Stacks.AlgebraicGeometry.BigAffineFppf B S hS ⥤ Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS :=
+  Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙ Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
 
 /-- **The first half of the set-theoretic condition of Stacks 0AIS, as a surjection from a
 sheafified representable.** The condition records representability of the source of the
 surjection by an isomorphism of underlying presheaves with a universe-lifted Yoneda presheaf;
 sheafifying that isomorphism identifies the source with the sheafified representable of the same
 object of the site. -/
-theorem exists_epi_sheafifiedYoneda_of_satisfiesSetTheoreticCondition {X : FppfSheaf B S hS}
-    (hX : SatisfiesSetTheoreticCondition B S hS X) :
-    ∃ (U : BigFppfOver B S hS)
-      (f : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X), Epi f := by
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.exists_epi_sheafifiedYoneda_of_satisfiesSetTheoreticCondition {X : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS}
+    (hX : Stacks.AlgebraicGeometry.FormalSpace.SatisfiesSetTheoreticCondition B S hS X) :
+    ∃ (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+      (f : (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U ⟶ X), Epi f := by
   obtain ⟨U, R, hU, hR, ⟨eU⟩, -, f, hf, -⟩ := hX
-  have eiso : hU ≅ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U :=
+  have eiso : hU ≅ (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).obj U :=
     sheafificationIso hU ≪≫
-      (presheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso eU
+      (presheafToSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type (u + 1))).mapIso eU
   refine ⟨U, eiso.inv ≫ f, ?_⟩
   have : Epi (eiso.hom ≫ eiso.inv ≫ f) := by rw [Iso.hom_inv_id_assoc]; exact hf
   exact epi_of_epi eiso.hom _
@@ -159,46 +159,46 @@ variable {ι : Type v} [Finite ι]
 /-- The comparison isomorphism between the coproduct of the underlying schemes of a finite family
 of affine objects of the big fppf site of `S` and the underlying scheme of their coproduct in the
 big affine fppf category. -/
-def toSchemeSigmaIso (W : ι → BigAffineFppf B S hS) :
-    (∐ fun i ↦ (BigAffineFppf.toScheme B S hS).obj (W i)) ≅
-      (BigAffineFppf.toScheme B S hS).obj (∐ W) :=
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso (W : ι → Stacks.AlgebraicGeometry.BigAffineFppf B S hS) :
+    (∐ fun i ↦ (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj (W i)) ≅
+      (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj (∐ W) :=
   (coproductIsCoproduct _).coconePointUniqueUpToIso
-    (Cofan.isColimitMapCoconeEquiv (BigAffineFppf.toScheme B S hS) W _
-      (isColimitOfPreserves (BigAffineFppf.toScheme B S hS) (coproductIsCoproduct W)))
+    (Cofan.isColimitMapCoconeEquiv (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS) W _
+      (isColimitOfPreserves (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS) (coproductIsCoproduct W)))
 
 /-- The comparison isomorphism `toSchemeSigmaIso` carries the `i`-th coprojection of the coproduct
 of underlying schemes to the image under the functor to schemes of the `i`-th coprojection of the
 coproduct in the big affine fppf category. -/
-theorem sigmaι_toSchemeSigmaIso_hom (W : ι → BigAffineFppf B S hS) (i : ι) :
-    Sigma.ι (fun i ↦ (BigAffineFppf.toScheme B S hS).obj (W i)) i ≫
-        (toSchemeSigmaIso B S hS W).hom =
-      (BigAffineFppf.toScheme B S hS).map (Sigma.ι W i) :=
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.sigmaι_toSchemeSigmaIso_hom (W : ι → Stacks.AlgebraicGeometry.BigAffineFppf B S hS) (i : ι) :
+    Sigma.ι (fun i ↦ (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj (W i)) i ≫
+        (Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso B S hS W).hom =
+      (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (Sigma.ι W i) :=
   IsColimit.comp_coconePointUniqueUpToIso_hom _ _ (Discrete.mk i)
 
 /-- **A finite coproduct in the big affine fppf category over `S` of morphisms which are
 thickenings on underlying schemes is a thickening on underlying schemes.** The functor to schemes
 preserves finite coproducts, so the morphism of coproducts is, up to the comparison isomorphisms,
 the coproduct of the morphisms of underlying schemes. -/
-theorem isThickening_toScheme_map_sigmaMap {X Y : ι → BigAffineFppf B S hS} (p : ∀ i, X i ⟶ Y i)
-    (hp : ∀ i, Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (p i))) :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isThickening_toScheme_map_sigmaMap {X Y : ι → Stacks.AlgebraicGeometry.BigAffineFppf B S hS} (p : ∀ i, X i ⟶ Y i)
+    (hp : ∀ i, Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (p i))) :
     Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B S hS).map (Limits.Sigma.map p)) := by
-  have key : (toSchemeSigmaIso B S hS X).hom ≫
-      (BigAffineFppf.toScheme B S hS).map (Limits.Sigma.map p) =
-      Limits.Sigma.map (fun i ↦ (BigAffineFppf.toScheme B S hS).map (p i)) ≫
-        (toSchemeSigmaIso B S hS Y).hom := by
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (Limits.Sigma.map p)) := by
+  have key : (Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso B S hS X).hom ≫
+      (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (Limits.Sigma.map p) =
+      Limits.Sigma.map (fun i ↦ (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (p i)) ≫
+        (Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso B S hS Y).hom := by
     refine Limits.Sigma.hom_ext _ _ fun i ↦ ?_
-    rw [← Category.assoc, sigmaι_toSchemeSigmaIso_hom, ← Functor.map_comp, Limits.Sigma.ι_map,
+    rw [← Category.assoc, Stacks.AlgebraicGeometry.FormalSpace.sigmaι_toSchemeSigmaIso_hom, ← Functor.map_comp, Limits.Sigma.ι_map,
       Functor.map_comp, ← Category.assoc, Limits.Sigma.ι_map, Category.assoc,
-      sigmaι_toSchemeSigmaIso_hom]
-  have heq : (BigAffineFppf.toScheme B S hS).map (Limits.Sigma.map p) =
-      (toSchemeSigmaIso B S hS X).inv ≫
-        Limits.Sigma.map (fun i ↦ (BigAffineFppf.toScheme B S hS).map (p i)) ≫
-          (toSchemeSigmaIso B S hS Y).hom := by
+      Stacks.AlgebraicGeometry.FormalSpace.sigmaι_toSchemeSigmaIso_hom]
+  have heq : (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (Limits.Sigma.map p) =
+      (Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso B S hS X).inv ≫
+        Limits.Sigma.map (fun i ↦ (Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (p i)) ≫
+          (Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso B S hS Y).hom := by
     rw [← key, Iso.inv_hom_id_assoc]
   rw [heq]
-  exact Stacks.Thickenings.isThickening_isoComp (toSchemeSigmaIso B S hS X).symm
-    (toSchemeSigmaIso B S hS Y) (Stacks.Thickenings.isThickening_sigmaMap _ hp)
+  exact Stacks.Thickenings.isThickening_isoComp (Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso B S hS X).symm
+    (Stacks.AlgebraicGeometry.FormalSpace.toSchemeSigmaIso B S hS Y) (Stacks.Thickenings.isThickening_sigmaMap _ hp)
 
 end SigmaMap
 
@@ -210,42 +210,42 @@ variable {I : Type (u + 1)} (Idx : I → Type (u + 1)) [∀ i, Preorder (Idx i)]
 
 /-- The index preorder of the presentation of a finite coproduct: the product `∏ᵢ Idx i` of the
 index preorders of the presentations of the summands, ordered pointwise. -/
-structure StageIndex where
+structure _root_.Stacks.AlgebraicGeometry.FormalSpace.StageIndex where
   /-- The chosen stage in each factor. -/
   coord : ∀ i, Idx i
 
 /-- The pointwise preorder on the product of the index preorders. -/
-instance : Preorder (StageIndex Idx) where
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.instPreorderStageIndex : Preorder (Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx) where
   le lam mu := ∀ i, lam.coord i ≤ mu.coord i
   le_refl _ _ := le_refl _
   le_trans _ _ _ h₁ h₂ i := (h₁ i).trans (h₂ i)
 
 /-- The product of nonempty index preorders is nonempty. -/
-instance [∀ i, Nonempty (Idx i)] : Nonempty (StageIndex Idx) :=
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.instNonemptyStageIndex [∀ i, Nonempty (Idx i)] : Nonempty (Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx) :=
   ⟨⟨fun i ↦ Classical.arbitrary (Idx i)⟩⟩
 
 /-- Comparison in the product of the index preorders is comparison at every index. -/
-theorem StageIndex.le_def {lam mu : StageIndex Idx} :
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.StageIndex.le_def {lam mu : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx} :
     lam ≤ mu ↔ ∀ i, lam.coord i ≤ mu.coord i := Iff.rfl
 
 /-- The product of directed preorders is directed: an upper bound may be chosen at each index
 separately. -/
-instance isDirectedOrder_stageIndex [∀ i, IsDirectedOrder (Idx i)] :
-    IsDirectedOrder (StageIndex Idx) where
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.isDirectedOrder_stageIndex [∀ i, IsDirectedOrder (Idx i)] :
+    IsDirectedOrder (Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx) where
   directed lam mu := by
     choose nu h₁ h₂ using fun i ↦ exists_ge_ge (lam.coord i) (mu.coord i)
     exact ⟨⟨nu⟩, h₁, h₂⟩
 
 /-- The projection of the product of the index preorders onto its `i`-th factor. -/
-def stageProj (i : I) : StageIndex Idx ⥤ Idx i :=
-  Monotone.functor (f := fun lam : StageIndex Idx ↦ lam.coord i) fun _ _ h ↦ h i
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageProj (i : I) : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx ⥤ Idx i :=
+  Monotone.functor (f := fun lam : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx ↦ lam.coord i) fun _ _ h ↦ h i
 
 /-- **The projection of the product of the index preorders onto a factor is final.** Every object
 of `Idx i` is a coordinate of a point of the product, and the product is directed, so the fibres
 of the projection are filtered. Consequently a colimit over the product of a diagram pulled back
 along the projection is the colimit over `Idx i`. -/
-instance final_stageProj [∀ i, Nonempty (Idx i)] [∀ i, IsDirectedOrder (Idx i)] (i : I) :
-    (stageProj Idx i).Final := by
+instance _root_.Stacks.AlgebraicGeometry.FormalSpace.final_stageProj [∀ i, Nonempty (Idx i)] [∀ i, IsDirectedOrder (Idx i)] (i : I) :
+    (Stacks.AlgebraicGeometry.FormalSpace.stageProj Idx i).Final := by
   classical
   apply Functor.final_of_exists_of_isFiltered
   · intro d
@@ -261,12 +261,12 @@ end StageIndex
 section Diagram
 
 variable {I : Type (u + 1)} [Finite I] (Idx : I → Type (u + 1)) [∀ i, Preorder (Idx i)]
-  (D : ∀ i, Idx i ⥤ BigAffineFppf B S hS)
+  (D : ∀ i, Idx i ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS)
 
 /-- The diagram of families of stages: over a point `λ` of the product of the index preorders it
 is the family `i ↦ (D i)(λ i)` of affine objects of the site, read as a diagram on `Discrete I`
 so that its colimit is their coproduct. -/
-def stageFamily : StageIndex Idx ⥤ (Discrete I ⥤ BigAffineFppf B S hS) where
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageFamily : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx ⥤ (Discrete I ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS) where
   obj lam := Discrete.functor fun i ↦ (D i).obj (lam.coord i)
   map h := Discrete.natTrans fun i ↦ (D i.as).map (homOfLE (leOfHom h i.as))
   map_id lam := by
@@ -281,35 +281,35 @@ def stageFamily : StageIndex Idx ⥤ (Discrete I ⥤ BigAffineFppf B S hS) where
 /-- **The directed diagram of affine stages presenting a finite coproduct.** Over a point `λ` of
 the product of the index preorders it is the coproduct `∐ᵢ (D i)(λ i)`, formed in the big affine
 fppf category over `S`, which has finite coproducts by Stacks 021S. -/
-def sigmaStage : StageIndex Idx ⥤ BigAffineFppf B S hS :=
-  stageFamily B S hS Idx D ⋙ colim
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.sigmaStage : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS :=
+  Stacks.AlgebraicGeometry.FormalSpace.stageFamily B S hS Idx D ⋙ colim
 
 /-- The transition morphism of the diagram of coproducts of stages is the coproduct of the
 transition morphisms of the summands. -/
-theorem sigmaStage_map {lam mu : StageIndex Idx} (h : lam ⟶ mu) :
-    (sigmaStage B S hS Idx D).map h =
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.sigmaStage_map {lam mu : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx} (h : lam ⟶ mu) :
+    (Stacks.AlgebraicGeometry.FormalSpace.sigmaStage B S hS Idx D).map h =
       Limits.Sigma.map (fun i ↦ (D i).map (homOfLE (leOfHom h i))) :=
   rfl
 
 /-- **The transition morphisms of the diagram of coproducts of stages are thickenings**, being
 coproducts of the thickenings of the summands. -/
-theorem isThickening_sigmaStage_map
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isThickening_sigmaStage_map
     (hD : ∀ i, ∀ ⦃a b : Idx i⦄ (f : a ⟶ b),
-      Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map ((D i).map f)))
-    {lam mu : StageIndex Idx} (h : lam ⟶ mu) :
+      Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ((D i).map f)))
+    {lam mu : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx} (h : lam ⟶ mu) :
     Stacks.Thickenings.IsThickening
-      ((BigAffineFppf.toScheme B S hS).map ((sigmaStage B S hS Idx D).map h)) :=
-  isThickening_toScheme_map_sigmaMap B S hS
+      ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ((Stacks.AlgebraicGeometry.FormalSpace.sigmaStage B S hS Idx D).map h)) :=
+  Stacks.AlgebraicGeometry.FormalSpace.isThickening_toScheme_map_sigmaMap B S hS
     (fun i ↦ (D i).map (homOfLE (leOfHom h i))) fun i ↦ hD i _
 
 /-! ### The colimit of the diagram of coproducts of stages -/
 
 /-- The diagram of families of sheaves of stages: the diagram of families of stages followed by
 the sheaf of each member. -/
-def stageFamilySheaf : StageIndex Idx ⥤ (Discrete I ⥤ FppfSheaf B S hS) :=
-  stageFamily B S hS Idx D ⋙
-    (Functor.whiskeringRight (Discrete I) (BigAffineFppf B S hS) (FppfSheaf B S hS)).obj
-      (affineStageSheafFunctor B S hS)
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.stageFamilySheaf : Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx ⥤ (Discrete I ⥤ Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS) :=
+  Stacks.AlgebraicGeometry.FormalSpace.stageFamily B S hS Idx D ⋙
+    (Functor.whiskeringRight (Discrete I) (Stacks.AlgebraicGeometry.BigAffineFppf B S hS) (Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS)).obj
+      (Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS)
 
 /-- **Interchange of a finite coproduct with the directed colimits presenting its summands.** The
 colimit, over the product of the index preorders, of the coproducts of the sheaves of the stages
@@ -319,21 +319,21 @@ The colimit over the product and the finite coproduct are interchanged by Fubini
 (`CategoryTheory.Limits.colimitFlipCompColimIsoColimitCompColim`), and the colimit over the
 product of a diagram pulled back along the projection to the `i`-th factor is the colimit over
 that factor because the projection is final. -/
-def sigmaColimitIso [∀ i, Nonempty (Idx i)] [∀ i, IsDirectedOrder (Idx i)]
-    [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
-    (Z : I → FppfSheaf B S hS)
-    (e : ∀ i, Z i ≅ colimit (D i ⋙ affineStageSheafFunctor B S hS)) :
-    (∐ Z) ≅ colimit (sigmaStage B S hS Idx D ⋙ affineStageSheafFunctor B S hS) :=
-  let α : Discrete.functor Z ≅ (stageFamilySheaf B S hS Idx D).flip ⋙ colim :=
+def _root_.Stacks.AlgebraicGeometry.FormalSpace.sigmaColimitIso [∀ i, Nonempty (Idx i)] [∀ i, IsDirectedOrder (Idx i)]
+    [HasColimitsOfSize.{u + 1, u + 1} (Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS)]
+    (Z : I → Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS)
+    (e : ∀ i, Z i ≅ colimit (D i ⋙ Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS)) :
+    (∐ Z) ≅ colimit (Stacks.AlgebraicGeometry.FormalSpace.sigmaStage B S hS Idx D ⋙ Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS) :=
+  let α : Discrete.functor Z ≅ (Stacks.AlgebraicGeometry.FormalSpace.stageFamilySheaf B S hS Idx D).flip ⋙ colim :=
     Discrete.natIso fun i ↦ e i.as ≪≫
-      (Functor.Final.colimitIso (stageProj Idx i.as)
-        (D i.as ⋙ affineStageSheafFunctor B S hS)).symm
-  let β : stageFamilySheaf B S hS Idx D ⋙ colim ≅
-      sigmaStage B S hS Idx D ⋙ affineStageSheafFunctor B S hS :=
-    (Functor.isoWhiskerLeft (stageFamily B S hS Idx D)
-      (preservesColimitNatIso (J := Discrete I) (affineStageSheafFunctor B S hS))).symm
+      (Functor.Final.colimitIso (Stacks.AlgebraicGeometry.FormalSpace.stageProj Idx i.as)
+        (D i.as ⋙ Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS)).symm
+  let β : Stacks.AlgebraicGeometry.FormalSpace.stageFamilySheaf B S hS Idx D ⋙ colim ≅
+      Stacks.AlgebraicGeometry.FormalSpace.sigmaStage B S hS Idx D ⋙ Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS :=
+    (Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.FormalSpace.stageFamily B S hS Idx D)
+      (preservesColimitNatIso (J := Discrete I) (Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS))).symm
   HasColimit.isoOfNatIso α ≪≫
-    colimitFlipCompColimIsoColimitCompColim (stageFamilySheaf B S hS Idx D) ≪≫
+    colimitFlipCompColimIsoColimitCompColim (Stacks.AlgebraicGeometry.FormalSpace.stageFamilySheaf B S hS Idx D) ≪≫
       HasColimit.isoOfNatIso β
 
 end Diagram
@@ -344,7 +344,7 @@ section Main
 
 variable {I : Type (u + 1)} [Finite I] (Idx : I → Type (u + 1)) [∀ i, Preorder (Idx i)]
   [∀ i, Nonempty (Idx i)] [∀ i, IsDirectedOrder (Idx i)]
-  (D : ∀ i, Idx i ⥤ BigAffineFppf B S hS)
+  (D : ∀ i, Idx i ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS)
 
 /-- A coproduct of finitely many affine formal algebraic spaces over `S`, presentations of the
 summands being given, is an affine formal algebraic space over `S`.
@@ -353,34 +353,34 @@ The presentation is the diagram of coproducts of stages over the product of the 
 `AlgebraicGeometry.FormalSpace.satisfiesSetTheoreticCondition_of_colimit_of_representable_epi`
 supplies the set-theoretic condition of Stacks 0AIS from the surjection onto `∐ Z` out of the
 sheaf of the coproduct of objects of the site representing surjections onto the summands. -/
-theorem isAffineFormalAlgebraicSpace_sigma_of_presentations
-    [HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS)]
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isAffineFormalAlgebraicSpace_sigma_of_presentations
+    [HasColimitsOfSize.{u + 1, u + 1} (Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS)]
     (hD : ∀ i, ∀ ⦃a b : Idx i⦄ (f : a ⟶ b),
-      Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map ((D i).map f)))
-    (Z : I → FppfSheaf B S hS)
-    (hZset : ∀ i, SatisfiesSetTheoreticCondition B S hS (Z i))
-    (e : ∀ i, Z i ≅ colimit (D i ⋙ affineStageSheafFunctor B S hS)) :
-    IsAffineFormalAlgebraicSpace B S hS (∐ Z) := by
+      Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map ((D i).map f)))
+    (Z : I → Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS)
+    (hZset : ∀ i, Stacks.AlgebraicGeometry.FormalSpace.SatisfiesSetTheoreticCondition B S hS (Z i))
+    (e : ∀ i, Z i ≅ colimit (D i ⋙ Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS)) :
+    Stacks.AlgebraicGeometry.FormalSpace.IsAffineFormalAlgebraicSpace B S hS (∐ Z) := by
   classical
-  have pres : (∐ Z) ≅ colimit (sigmaStage B S hS Idx D ⋙ affineStageSheafFunctor B S hS) :=
-    sigmaColimitIso B S hS Idx D Z e
+  have pres : (∐ Z) ≅ colimit (Stacks.AlgebraicGeometry.FormalSpace.sigmaStage B S hS Idx D ⋙ Stacks.AlgebraicGeometry.FormalSpace.affineStageSheafFunctor B S hS) :=
+    Stacks.AlgebraicGeometry.FormalSpace.sigmaColimitIso B S hS Idx D Z e
   choose U fU hfU using fun i ↦
-    exists_epi_sheafifiedYoneda_of_satisfiesSetTheoreticCondition B S hS (hZset i)
+    Stacks.AlgebraicGeometry.FormalSpace.exists_epi_sheafifiedYoneda_of_satisfiesSetTheoreticCondition B S hS (hZset i)
   have hVcol : IsColimit (Cofan.mk
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (∐ U))
-      fun i ↦ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (Sigma.ι U i)) :=
-    Cofan.isColimitMapCoconeEquiv (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) U _
-      (isColimitOfPreserves (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      ((Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).obj (∐ U))
+      fun i ↦ (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).map (Sigma.ι U i)) :=
+    Cofan.isColimitMapCoconeEquiv (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) U _
+      (isColimitOfPreserves (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS))
         (coproductIsCoproduct U))
-  have eV : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (∐ U) ≅
-      ∐ fun i ↦ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (U i) :=
+  have eV : (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).obj (∐ U) ≅
+      ∐ fun i ↦ (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).obj (U i) :=
     hVcol.coconePointUniqueUpToIso (coproductIsCoproduct _)
-  exact ⟨satisfiesSetTheoreticCondition_of_colimit_of_representable_epi B S hS
-      (sigmaStage B S hS Idx D)
-      (fun _ _ f ↦ isThickening_sigmaStage_map B S hS Idx D hD f) (∐ Z) ⟨pres⟩ (∐ U)
+  exact ⟨Stacks.AlgebraicGeometry.FormalSpace.satisfiesSetTheoreticCondition_of_colimit_of_representable_epi B S hS
+      (Stacks.AlgebraicGeometry.FormalSpace.sigmaStage B S hS Idx D)
+      (fun _ _ f ↦ Stacks.AlgebraicGeometry.FormalSpace.isThickening_sigmaStage_map B S hS Idx D hD f) (∐ Z) ⟨pres⟩ (∐ U)
       (eV.hom ≫ Limits.Sigma.map fU) (epi_comp _ _),
-    StageIndex Idx, inferInstance, inferInstance, inferInstance, sigmaStage B S hS Idx D,
-    fun _ _ f ↦ isThickening_sigmaStage_map B S hS Idx D hD f, ⟨pres⟩⟩
+    Stacks.AlgebraicGeometry.FormalSpace.StageIndex Idx, inferInstance, inferInstance, inferInstance, Stacks.AlgebraicGeometry.FormalSpace.sigmaStage B S hS Idx D,
+    fun _ _ f ↦ Stacks.AlgebraicGeometry.FormalSpace.isThickening_sigmaStage_map B S hS Idx D hD f, ⟨pres⟩⟩
 
 end Main
 

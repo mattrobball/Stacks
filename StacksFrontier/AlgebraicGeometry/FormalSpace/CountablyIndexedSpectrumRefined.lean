@@ -31,15 +31,17 @@ A declaration of that module whose statement the round strengthened keeps its or
 statement there; its strengthened form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [instance] SpfPresentation.commRing SpfPresentation.topology
   SpfPresentation.topologicalRing SpfPresentation.linearTopology
@@ -74,7 +76,7 @@ theorem mk_lt_cutoff_of_isCountablyGenerated {A : Type u} [CommRing A]
   obtain ⟨I, hanti, hweak, hbasis⟩ := exists_antitone_weakIdeal_basis hA hc
   -- each quotient by a member of the chain is small, hence so is their supremum
   have hquot (n : ℕ) : Cardinal.mk (A ⧸ I n) < B.cutoff := by
-    have hsite : (Spec (.of (A ⧸ I n))).size < B.cutoff := D.inSite ⟨I n, hweak n⟩
+    have hsite : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (A ⧸ I n)))) < B.cutoff := D.inSite ⟨I n, hweak n⟩
     rw [Scheme.size_Spec] at hsite
     exact lt_of_le_of_lt (le_max_right _ _) hsite
   have hsup : (⨆ n : ULift.{u} ℕ, Cardinal.mk (A ⧸ I n.down)) < B.cutoff :=
@@ -104,3 +106,4 @@ theorem mk_lt_cutoff_of_isCountablyGenerated {A : Type u} [CommRing A]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

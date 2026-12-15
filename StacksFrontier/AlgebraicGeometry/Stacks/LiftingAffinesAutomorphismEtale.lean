@@ -32,7 +32,8 @@ The 2-cell identity behind it is proved once, in an arbitrary strict bicategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory Opposite
 
 namespace CategoryTheory
 
@@ -126,10 +127,11 @@ theorem whiskerLeft_eq_of_selfIntersectionMap {A B P Q C : 𝔅} {y : A ⟶ C} {
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The canonical map of conormal modules along an étale morphism is an isomorphism**, for any
 closed subspace equal to the inverse image (Stacks 04CQ). -/
@@ -151,10 +153,11 @@ theorem isIso_conormalMap_of_eq_preimageSubspace {X X' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.EtaleSmoothLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -260,11 +263,11 @@ theorem autLift_comp_selfIntersectionMap (τ : Hom η η) (σ : Hom ξ ξ)
       autLift_snd, hamb]
   refine hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     ξ.selfIntersection.isTwoFibreProduct.some hp hq
-    (F.map_comp_map_comp_eq_of_comp_eq hp ξ.ambientMap)
-    (F.map_comp_map_comp_eq_of_comp_eq hq ξ.ambientMap).symm ?_
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hp ξ.ambientMap))
+    ((CategoryTheory.Functor.map_comp_map_comp_eq_of_comp_eq F hq ξ.ambientMap)).symm ?_
   have hc : HEq (τ.comm ≫ (F.map τ.ambient ◁ m.comm)) (m.comm ≫ (F.map m.ambient ◁ σ.comm)) :=
     congr_arg_heq Hom.comm h
-  exact whiskerLeft_eq_of_selfIntersectionMap η.selfIntersection.iso.hom ξ.selfIntersection.iso.hom
+  exact CategoryTheory.Bicategory.whiskerLeft_eq_of_selfIntersectionMap η.selfIntersection.iso.hom ξ.selfIntersection.iso.hom
     m.comm (F.map_comp _ _) (F.map_comp _ _)
     (hF (selfIntersectionMap_fst m)) (hF (selfIntersectionMap_snd m))
     (fun e₀ e₃ e₁ e₂ =>
@@ -273,7 +276,7 @@ theorem autLift_comp_selfIntersectionMap (τ : Hom η η) (σ : Hom ξ ξ)
     (hF (autLift_fst η τ)) (hF (autLift_snd η τ)) τ.comm (autLift_spec η τ)
     (hF (autLift_fst ξ σ)) (hF (autLift_snd ξ σ)) σ.comm (autLift_spec ξ σ)
     ((F.map_comp _ _).symm.trans ((congrArg F.map hamb).trans (F.map_comp _ _)))
-    (fun e => (Category.assoc _ _ _).symm.trans (comp_eqToHom_eq_of_heq hc e)) (F.map_comp _ _)
+    (fun e => (Category.assoc _ _ _).symm.trans (CategoryTheory.comp_eqToHom_eq_of_heq hc e)) (F.map_comp _ _)
     (F.map_comp _ _) _ _
 
 end Map
@@ -522,3 +525,4 @@ theorem derivationMove_postcompParam_autParam (τ : Hom η η) (σ : Hom ξ ξ) 
 end Compatibility
 
 end AlgebraicGeometry.Stack.EtaleSmoothLift
+end Stacks

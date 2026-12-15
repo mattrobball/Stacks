@@ -79,19 +79,21 @@ square.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-! ### Covering families and their inverse images -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheafification of subfunctors is monotone. -/
 theorem sheafify_le_sheafify {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {G G' : Subfunctor F}
@@ -195,7 +197,7 @@ theorem isAlgebraicSpace_of_isZariskiCover_preimage
     (isAlgebraicSpace_finiteCoproduct B S hS (fun i ↦ ((Ui i).preimage pr).toFunctor) hC
       (∐ Fs) (Limits.Sigma.ι Fs) (coproductIsCoproduct Fs))
   · rw [hfac i]
-    exact presheaf_of_isPullback B S hS (Subfunctor.isPullback_preimage pr (Ui i)) (hUi.1 i).2
+    exact presheaf_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage pr (Ui i)) (hUi.1 i).2
   · rw [Presheaf.isLocallySurjective_iff_range_sheafify_eq_top']
     refine top_le_iff.1 ?_
     rw [← hcovX]
@@ -236,7 +238,7 @@ theorem isAlgebraicSpace_preimage_of_isPullback
   have hs : IsPullback (pullback.snd h a) (pullback.fst h a ≫ eu) (q ≫ Im.ι) pr := by
     rw [hq]
     exact ((IsPullback.of_hasPullback h a).paste_horiz hsq).flip
-  have hn := IsPullback.of_bot' hs (Subfunctor.isPullback_preimage pr Im)
+  have hn := IsPullback.of_bot' hs (CategoryTheory.Subfunctor.isPullback_preimage pr Im)
   exact isAlgebraicSpace_of_relativelyRepresentable_surjective_etale B S hS
     (isAlgebraicSpace_pullback B S hS h a hZ (isAlgebraicSpace_yoneda B S hS U) V.property)
     (isSheaf_preimage B S hS pr Im W.property.isSheaf hX hIm.1.isSheaf) _
@@ -325,3 +327,4 @@ theorem isAlgebraicSpace_excisionSpace (hTcl : IsClosedSubspace B S hS T) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -50,11 +50,13 @@ and faithfulness instances, which is what a consumer needs of the inclusion
 * [Stacks Project, Tag 0DZW](https://stacks.math.columbia.edu/tag/0DZW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -69,7 +71,7 @@ abbrev hasFiniteNonSmoothLocus : ObjectProperty (CurveFamily B hZ) := fun X ↦
       {x : Space.points B integerBase hZ X.total.obj |
         ¬ Space.IsSmoothAt B integerBase hZ X.toBase.hom x} ∧
     Space.HasEtaleLocalProperty B integerBase hZ Z.toFunctor
-      (fun Y : Scheme.{u} ↦ IsReduced Y) ∧
+      (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y) ∧
     Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom)
 
 /-- **Stacks 0DZW.** The strictly full subcategory `Curves⁺ ⊂ Curves` of the families of
@@ -88,3 +90,4 @@ abbrev curvesWithFiniteNonSmoothLocusProjection :
 end AlgebraicGeometry
 
 end
+end Stacks

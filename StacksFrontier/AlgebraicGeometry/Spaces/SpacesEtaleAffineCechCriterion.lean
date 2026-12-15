@@ -131,15 +131,17 @@ application on one site.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS)
 
 /-- The slice of the small étale site at a chart has finite limits: the chart is a terminal
@@ -167,7 +169,7 @@ space**: the objects isomorphic to the image, under the comparison of [Stacks, T
 Closure under isomorphism is not a convenience but what the criterion needs, and the module
 documentation explains why the images on the nose will not do. -/
 def affineChartImages : Set (SpacesEtale B S hS Y) :=
-  {U | ∃ W : SmallEtale B S hS Y.obj, IsAffine (chartScheme W) ∧
+  {U | ∃ W : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme W) ∧
     Nonempty (U ≅ (comparisonFunctor B S hS Y).obj W)}
 
 /-- The comparison of [Stacks, Tag 03G1] read on the slices: the slice of the small étale site
@@ -262,9 +264,9 @@ coefficients restricted along the comparison, by
 `Stacks.CechSite.sliceCechCohomologyIsoOfSliceFunctor`. -/
 theorem imageAffineCov_cofinal
     (F : Sheaf (SpacesEtale.topology B S hS Y) AddCommGrpCat.{u + 1})
-    (hCech : ∀ {W : SmallEtale B S hS Y.obj}, IsAffine (chartScheme W) →
+    (hCech : ∀ {W : SmallEtale B S hS Y.obj}, AlgebraicGeometry.IsAffine (chartScheme W) →
       ∀ E : PreZeroHypercover.{u + 1} W, Finite E.I₀ →
-        (∀ i, IsAffine (chartScheme (E.X i))) →
+        (∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i))) →
         E.sieve₀ ∈ SmallEtale.topology B S hS Y.obj W →
         ∀ p : ℕ, 0 < p →
           IsZero (Stacks.CechSite.cechCohomology E
@@ -293,14 +295,14 @@ theorem imageAffineCov_cofinal
     change Sieve.generate (Presieve.ofArrows _ _) = _
     rw [Sieve.ofArrows, hpre]
   have hDcov : D.sieve₀ ∈ SmallEtale.topology B S hS Y.obj W := hDsieve ▸ hcov
-  have hDaff : ∀ j, IsAffine (chartScheme (D.X j)) := fun j ↦ hVaff j.down
+  have hDaff : ∀ j, AlgebraicGeometry.IsAffine (chartScheme (D.X j)) := fun j ↦ hVaff j.down
   have hDfin : Finite D.I₀ := inferInstance
   -- The same family at the index universe of the schemes, where the affineness of the iterated
   -- fibre products is already available; the two families select the same objects of `Over W`.
   set D' : PreZeroHypercover.{u} W :=
     { I₀ := ULift.{u} ι, X := fun j ↦ V j.down, f := fun j ↦ g j.down }
   have hpi : ∀ (p : ℕ) (i : Fin (p + 1) → D.I₀),
-      IsAffine (chartScheme (∏ᶜ (fun a ↦ Over.mk (D.f (i a)))).left) := fun p i ↦
+      AlgebraicGeometry.IsAffine (chartScheme (∏ᶜ (fun a ↦ Over.mk (D.f (i a)))).left) := fun p i ↦
     SmallEtale.isAffine_chartScheme_piObj B S hS Y.obj hW D' (fun j ↦ hVaff j.down) p
       (fun a ↦ ULift.up (i a).down)
   set v := comparisonOver B S hS Y e.inv
@@ -365,9 +367,9 @@ Cohomology is Mathlib's `CategoryTheory.Sheaf.H'`, the `Ext`-group out of the fr
 on the object, at the morphism universe `u + 1` of the category of abelian sheaves. -/
 theorem isZero_sheafH'_of_isZero_cechCohomology
     (F : Sheaf (SpacesEtale.topology B S hS Y) AddCommGrpCat.{u + 1})
-    (hCech : ∀ {W : SmallEtale B S hS Y.obj}, IsAffine (chartScheme W) →
+    (hCech : ∀ {W : SmallEtale B S hS Y.obj}, AlgebraicGeometry.IsAffine (chartScheme W) →
       ∀ E : PreZeroHypercover.{u + 1} W, Finite E.I₀ →
-        (∀ i, IsAffine (chartScheme (E.X i))) →
+        (∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i))) →
         E.sieve₀ ∈ SmallEtale.topology B S hS Y.obj W →
         ∀ p : ℕ, 0 < p →
           IsZero (Stacks.CechSite.cechCohomology E
@@ -407,9 +409,9 @@ image of the chart presented by the representing isomorphism, which is affine an
 theorem subsingleton_sheafH_spacesEtale_of_isZero_cechCohomology
     (hY : IsAffineSpace B S hS Y.obj)
     (F : Sheaf (SpacesEtale.topology B S hS Y) AddCommGrpCat.{u + 1})
-    (hCech : ∀ {W : SmallEtale B S hS Y.obj}, IsAffine (chartScheme W) →
+    (hCech : ∀ {W : SmallEtale B S hS Y.obj}, AlgebraicGeometry.IsAffine (chartScheme W) →
       ∀ E : PreZeroHypercover.{u + 1} W, Finite E.I₀ →
-        (∀ i, IsAffine (chartScheme (E.X i))) →
+        (∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i))) →
         E.sieve₀ ∈ SmallEtale.topology B S hS Y.obj W →
         ∀ p : ℕ, 0 < p →
           IsZero (Stacks.CechSite.cechCohomology E
@@ -428,3 +430,4 @@ theorem subsingleton_sheafH_spacesEtale_of_isZero_cechCohomology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

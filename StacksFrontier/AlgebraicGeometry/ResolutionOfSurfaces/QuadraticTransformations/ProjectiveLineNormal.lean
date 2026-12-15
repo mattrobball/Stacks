@@ -53,44 +53,44 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- **The projective line over a field is normal**, in the `Proj` model
 `AlgebraicGeometry.projectiveLineProj k = Proj k[T₀, T₁]`. -/
 public theorem isNormal_projectiveLineProj (k : Type u) [Field k] :
-    IsNormal (projectiveLineProj k) := by
-  have hbase : IsNormal (Spec (CommRingCat.of k)) := isNormal_spec_of_isIntegrallyClosed k
-  have hproj : IsNormal (projectiveSpaceOverRing 1 (CommRingCat.of k)) :=
-    isNormal_of_smooth (projectiveSpaceOver 1 (Spec (CommRingCat.of k)) ↘
+    AlgebraicGeometry.IsNormal (AlgebraicGeometry.projectiveLineProj k) := by
+  have hbase : AlgebraicGeometry.IsNormal (Spec (CommRingCat.of k)) := AlgebraicGeometry.isNormal_spec_of_isIntegrallyClosed k
+  have hproj : AlgebraicGeometry.IsNormal (AlgebraicGeometry.projectiveSpaceOverRing 1 (CommRingCat.of k)) :=
+    AlgebraicGeometry.isNormal_of_smooth (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (CommRingCat.of k)) ↘
       Spec (CommRingCat.of k))
-  exact isNormal_of_iso
+  exact AlgebraicGeometry.isNormal_of_iso
     (Stacks.AlgebraicGeometry.ProjBaseChange.polynomialComparison k 1).iso.symm
 
 /-- **A scheme isomorphic to the projective line over a field is normal.** -/
 public theorem isNormal_of_iso_projectiveLineProj (k : Type u) [Field k] {E : Scheme.{u}}
-    (ε : projectiveLineProj k ≅ E) : IsNormal E :=
-  have : IsNormal (projectiveLineProj k) := isNormal_projectiveLineProj k
-  isNormal_of_iso ε.symm
+    (ε : AlgebraicGeometry.projectiveLineProj k ≅ E) : AlgebraicGeometry.IsNormal E :=
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.projectiveLineProj k) := isNormal_projectiveLineProj k
+  AlgebraicGeometry.isNormal_of_iso ε.symm
 
 /-! ### Finite birational morphisms onto the projective line -/
 
 /-- **An integral birational morphism from an integral scheme onto the projective line over a
 field is an isomorphism.** -/
 public theorem isIso_of_isIntegralHom_of_isBirational_to_projectiveLineProj (k : Type u)
-    [Field k] {E : Scheme.{u}} (g : E ⟶ projectiveLineProj k) [IsIntegral E] [IsIntegralHom g]
-    (hg : IsBirational g) : IsIso g :=
-  have : IsNormal (projectiveLineProj k) := isNormal_projectiveLineProj k
-  isIso_of_isIntegralHom_of_isBirational_of_isNormal g hg
+    [Field k] {E : Scheme.{u}} (g : E ⟶ AlgebraicGeometry.projectiveLineProj k) [AlgebraicGeometry.IsIntegral E] [IsIntegralHom g]
+    (hg : AlgebraicGeometry.IsBirational g) : IsIso g :=
+  have : AlgebraicGeometry.IsNormal (AlgebraicGeometry.projectiveLineProj k) := isNormal_projectiveLineProj k
+  AlgebraicGeometry.isIso_of_isIntegralHom_of_isBirational_of_isNormal g hg
 
 /-- **An integral birational morphism of integral schemes onto a scheme presented as the
 projective line is an isomorphism:** given `ε : 𝐏¹_k ≅ E'`, an integral birational morphism
 `g : E ⟶ E'` of integral schemes is an isomorphism. -/
 public theorem isIso_of_isIntegralHom_of_isBirational_of_iso_projectiveLineProj (k : Type u)
-    [Field k] {E E' : Scheme.{u}} (g : E ⟶ E') [IsIntegral E] [IsIntegral E'] [IsIntegralHom g]
-    (ε : projectiveLineProj k ≅ E') (hg : IsBirational g) : IsIso g :=
-  have : IsNormal E' := isNormal_of_iso_projectiveLineProj k ε
-  isIso_of_isIntegralHom_of_isBirational_of_isNormal g hg
+    [Field k] {E E' : Scheme.{u}} (g : E ⟶ E') [AlgebraicGeometry.IsIntegral E] [AlgebraicGeometry.IsIntegral E'] [IsIntegralHom g]
+    (ε : AlgebraicGeometry.projectiveLineProj k ≅ E') (hg : AlgebraicGeometry.IsBirational g) : IsIso g :=
+  have : AlgebraicGeometry.IsNormal E' := isNormal_of_iso_projectiveLineProj k ε
+  AlgebraicGeometry.isIso_of_isIntegralHom_of_isBirational_of_isNormal g hg
 
 /-- **A finite birational morphism of integral schemes onto a scheme presented as the projective
 line is an isomorphism.** -/
 public theorem isIso_of_isFinite_of_isBirational_of_iso_projectiveLineProj (k : Type u) [Field k]
-    {E E' : Scheme.{u}} (g : E ⟶ E') [IsIntegral E] [IsIntegral E'] [IsFinite g]
-    (ε : projectiveLineProj k ≅ E') (hg : IsBirational g) : IsIso g :=
+    {E E' : Scheme.{u}} (g : E ⟶ E') [AlgebraicGeometry.IsIntegral E] [AlgebraicGeometry.IsIntegral E'] [IsFinite g]
+    (ε : AlgebraicGeometry.projectiveLineProj k ≅ E') (hg : AlgebraicGeometry.IsBirational g) : IsIso g :=
   isIso_of_isIntegralHom_of_isBirational_of_iso_projectiveLineProj k g ε hg
 
 end Stacks.ResolutionOfSurfaces

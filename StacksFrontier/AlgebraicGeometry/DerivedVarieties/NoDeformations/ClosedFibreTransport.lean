@@ -49,18 +49,20 @@ is exact, so it commutes with placing a module in degree zero
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 
 universe u
 
 namespace RingTheory.Sequence
+open scoped _root_.RingTheory _root_.RingTheory.Sequence
 
 /-- **A sequence whose image under a ring isomorphism is regular is regular.** -/
 theorem isRegular_of_ringEquiv {C B : Type u} [CommRing C] [CommRing B] (E : C ≃+* B)
-    (rs : List C) (h : IsRegular B (rs.map E)) : IsRegular C rs :=
+    (rs : List C) (h : RingTheory.Sequence.IsRegular B (rs.map E)) : RingTheory.Sequence.IsRegular C rs :=
   (E.toAddEquiv.isRegular_congr
     (List.forall₂_map_right_iff.mpr (List.forall₂_same.mpr fun r _ => map_mul E r))).mpr h
 
@@ -128,3 +130,4 @@ theorem nonempty_iso_single_of_ringEquiv
 end StacksDraft.DerivedRingIso
 
 end
+end Stacks

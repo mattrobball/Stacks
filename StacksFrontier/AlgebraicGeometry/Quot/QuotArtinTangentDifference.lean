@@ -35,11 +35,12 @@ following two properties:
   natural in `V`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.ModuleDeformation
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
@@ -298,3 +299,4 @@ end CopowerQuotientLift
 end Deformation.ModuleDeformation
 
 end
+end Stacks

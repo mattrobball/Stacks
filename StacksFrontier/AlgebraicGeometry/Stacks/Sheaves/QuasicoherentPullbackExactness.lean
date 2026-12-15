@@ -44,9 +44,10 @@ inverse image of all sheaves of modules are stated at the universes of
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m v' w'
 
@@ -57,7 +58,7 @@ section ModulePullback
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
@@ -105,8 +106,8 @@ section Quasicoherent
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type u} [Category.{u} 𝒳] {𝒴 : Type u} [Category.{u} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (f : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (f : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
 
 /-- The inverse image of quasi-coherent modules along a 1-morphism of categories fibred in
 groupoids over the big fppf category of `S`, `f^* : QCoh(𝒪_𝒴) ⥤ QCoh(𝒪_𝒳)`, preserves all small
@@ -147,3 +148,4 @@ end Quasicoherent
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

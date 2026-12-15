@@ -55,35 +55,37 @@ unfolds to.
 * [Stacks Project, Tag 004B](https://stacks.math.columbia.edu/tag/004B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₂ u₂
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒯 : BasedCategory.{v₂, u₂} (BigFppfOver B S hS)}
 
 attribute [local implicit_reducible] objUniversalFamily CategoryTheory.Over.iteratedSliceBackward
 
 /-- The chosen strongly cartesian lift of the structure morphism of a test object out of which
 the 2-Yoneda point of an object of `𝒯` is assembled. -/
-noncomputable abbrev objUniversalLift (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj)
+noncomputable abbrev objUniversalLift (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj)
     (T : Over (𝒯.p.obj X).left) :=
-  Functor.TwoYoneda.chosenLift 𝒯.p h𝒯 (𝒯.p.obj X) (Functor.Fiber.mk (a := X) rfl)
+  CategoryTheory.Functor.TwoYoneda.chosenLift 𝒯.p h𝒯 (𝒯.p.obj X) (Functor.Fiber.mk (a := X) rfl)
     ((Over.iteratedSliceBackward (𝒯.p.obj X)).obj T)
 
 /-- The chosen strongly cartesian morphism from the member of the 2-Yoneda universal family of
 an object at a test object to that object. -/
-noncomputable def objUniversalArrow (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj)
+noncomputable def objUniversalArrow (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj)
     (T : Over (𝒯.p.obj X).left) : (objUniversalFamily h𝒯 X).obj T ⟶ X :=
   (objUniversalLift h𝒯 X T).φ
 
 /-- The chosen morphism out of a member of the 2-Yoneda universal family is strongly cartesian
 over the structure morphism of the test object. -/
-theorem objUniversalArrow_isStronglyCartesian (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj)
+theorem objUniversalArrow_isStronglyCartesian (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj)
     (T : Over (𝒯.p.obj X).left) :
     𝒯.p.IsStronglyCartesian ((Over.iteratedSliceBackward (𝒯.p.obj X)).obj T).hom
       (objUniversalArrow h𝒯 X T) :=
@@ -91,7 +93,7 @@ theorem objUniversalArrow_isStronglyCartesian (h𝒯 : 𝒯.p.IsFiberedInGroupoi
 
 /-- The chosen morphism out of a member of the 2-Yoneda universal family lies over the structure
 morphism of the test object. -/
-theorem objUniversalArrow_over (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj)
+theorem objUniversalArrow_over (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj)
     (T : Over (𝒯.p.obj X).left) :
     𝒯.p.IsHomLift ((Over.iteratedSliceBackward (𝒯.p.obj X)).obj T).hom
       (objUniversalArrow h𝒯 X T) :=
@@ -99,7 +101,7 @@ theorem objUniversalArrow_over (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.o
 
 /-- The chosen morphisms out of the 2-Yoneda universal family are compatible with its transition
 morphisms. -/
-theorem objUniversalArrow_naturality (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj)
+theorem objUniversalArrow_naturality (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj)
     {T T' : Over (𝒯.p.obj X).left} (f : T ⟶ T') :
     (objUniversalFamily h𝒯 X).map f ≫ objUniversalArrow h𝒯 X T' = objUniversalArrow h𝒯 X T :=
   have _h := objUniversalArrow_isStronglyCartesian h𝒯 X T'
@@ -110,14 +112,14 @@ theorem objUniversalArrow_naturality (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 
 
 /-- The base object of a member of the 2-Yoneda universal family is the image of the test
 object. -/
-theorem objUniversalFamily_base_obj (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj)
+theorem objUniversalFamily_base_obj (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj)
     (T : Over (𝒯.p.obj X).left) :
     𝒯.p.obj ((objUniversalFamily h𝒯 X).obj T) = (Over.map (𝒯.p.obj X).hom).obj T :=
   congrArg (fun K => K.obj T) (objUniversalFamily_comp h𝒯 X)
 
 /-- The morphism of the site underlying the chosen morphism out of a member of the 2-Yoneda
 universal family is the structure morphism of the test object. -/
-theorem objUniversalArrow_base (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.obj)
+theorem objUniversalArrow_base (h𝒯 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒯.p)) (X : 𝒯.obj)
     (T : Over (𝒯.p.obj X).left) :
     𝒯.p.map (objUniversalArrow h𝒯 X T) =
       eqToHom (objUniversalFamily_base_obj h𝒯 X T) ≫
@@ -131,3 +133,4 @@ theorem objUniversalArrow_base (h𝒯 : 𝒯.p.IsFiberedInGroupoids) (X : 𝒯.o
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

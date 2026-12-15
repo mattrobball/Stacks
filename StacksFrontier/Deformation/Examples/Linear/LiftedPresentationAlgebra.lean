@@ -109,15 +109,17 @@ statement which performs such a perturbation.
 * [Stacks Project, Tag 0DVZ](https://stacks.math.columbia.edu/tag/0DVZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 universe w u v t t₂ x y
 
 /-! ### Transferring a decomposition between families with the same carriers -/
 
 namespace DirectSum
+open scoped _root_.DirectSum
 
 variable {ι₀ : Type*} {M : Type*} {S₁ : Type*} {S₂ : Type*} [AddCommMonoid M]
   [SetLike S₁ M] [AddSubmonoidClass S₁ M] [SetLike S₂ M] [AddSubmonoidClass S₂ M]
@@ -142,20 +144,20 @@ decomposition. The two families may live in different `SetLike` types, which is 
 decomposition is transported along the additive isomorphisms of the pieces rather than obtained
 by substituting one family for the other. -/
 @[instance_reducible]
-def decompositionOfCoeEq [DecidableEq ι₀] (ℳ : ι₀ → S₁) [Decomposition ℳ] (𝒩 : ι₀ → S₂)
-    (h : ∀ i, (ℳ i : Set M) = (𝒩 i : Set M)) : Decomposition 𝒩 := by
+def decompositionOfCoeEq [DecidableEq ι₀] (ℳ : ι₀ → S₁) [DirectSum.Decomposition ℳ] (𝒩 : ι₀ → S₂)
+    (h : ∀ i, (ℳ i : Set M) = (𝒩 i : Set M)) : DirectSum.Decomposition 𝒩 := by
   have key : (DirectSum.coeAddMonoidHom 𝒩).comp
       (DirectSum.map fun i ↦ (addEquivOfCoeEq (h i)).toAddMonoidHom) =
       DirectSum.coeAddMonoidHom ℳ :=
-    addHom_ext fun i y ↦ by
-      simp only [AddMonoidHom.coe_comp, Function.comp_apply, map_of,
+    DirectSum.addHom_ext fun i y ↦ by
+      simp only [AddMonoidHom.coe_comp, Function.comp_apply, DirectSum.map_of,
         DirectSum.coeAddMonoidHom_of]
       rfl
-  refine Decomposition.ofAddHom 𝒩
+  refine DirectSum.Decomposition.ofAddHom 𝒩
     ((DirectSum.map fun i ↦ (addEquivOfCoeEq (h i)).toAddMonoidHom).comp
-      (decomposeAddEquiv ℳ).toAddMonoidHom) (AddMonoidHom.ext fun x ↦ ?_)
-    (addHom_ext fun i y ↦ ?_)
-  · have hx := DFunLike.congr_fun key (decomposeAddEquiv ℳ x)
+      (DirectSum.decomposeAddEquiv ℳ).toAddMonoidHom) (AddMonoidHom.ext fun x ↦ ?_)
+    (DirectSum.addHom_ext fun i y ↦ ?_)
+  · have hx := DFunLike.congr_fun key (DirectSum.decomposeAddEquiv ℳ x)
     simp only [AddMonoidHom.coe_comp, Function.comp_apply,
       AddEquiv.coe_toAddMonoidHom] at hx ⊢
     rw [hx]
@@ -166,9 +168,9 @@ def decompositionOfCoeEq [DecidableEq ι₀] (ℳ : ι₀ → S₁) [Decompositi
       exact h2
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, DirectSum.coeAddMonoidHom_of,
       AddMonoidHom.id_apply, AddEquiv.coe_toAddMonoidHom]
-    have hd : decomposeAddEquiv ℳ (y : M) = of (fun i ↦ ↥(ℳ i)) i ⟨(y : M), hy⟩ := by
+    have hd : DirectSum.decomposeAddEquiv ℳ (y : M) = DirectSum.of (fun i ↦ ↥(ℳ i)) i ⟨(y : M), hy⟩ := by
       simpa using DirectSum.decompose_of_mem ℳ hy
-    rw [hd, map_of]
+    rw [hd, DirectSum.map_of]
     congr 1
 
 end DirectSum
@@ -186,8 +188,8 @@ variable {A : Type u} [CommRing A] {k : Type w} [CommRing k]
 /-- Taking a weighted-homogeneous component commutes with mapping the coefficients. -/
 theorem map_weightedHomogeneousComponent (f : A →+* k) (w : ι → ℕ) (d : ℕ)
     (u : MvPolynomial ι A) :
-    map f (weightedHomogeneousComponent w d u) =
-      weightedHomogeneousComponent w d (map f u) := by
+    _root_.MvPolynomial.map f (weightedHomogeneousComponent w d u) =
+      weightedHomogeneousComponent w d (_root_.MvPolynomial.map f u) := by
   classical
   ext m
   rw [coeff_map, coeff_weightedHomogeneousComponent, coeff_weightedHomogeneousComponent,
@@ -201,8 +203,8 @@ weighted-homogeneous polynomial of the same degree: lift it arbitrarily and take
 weighted-homogeneous component of that degree. -/
 theorem exists_isWeightedHomogeneous_map_eq {f : A →+* k} (hf : Function.Surjective f)
     (w : ι → ℕ) {d : ℕ} {g : MvPolynomial ι k} (hg : g.IsWeightedHomogeneous w d) :
-    ∃ u : MvPolynomial ι A, u.IsWeightedHomogeneous w d ∧ map f u = g := by
-  obtain ⟨u₀, hu₀⟩ := map_surjective f hf g
+    ∃ u : MvPolynomial ι A, u.IsWeightedHomogeneous w d ∧ _root_.MvPolynomial.map f u = g := by
+  obtain ⟨u₀, hu₀⟩ := _root_.MvPolynomial.map_surjective f hf g
   refine ⟨weightedHomogeneousComponent w d u₀,
     weightedHomogeneousComponent_isWeightedHomogeneous d u₀, ?_⟩
   rw [map_weightedHomogeneousComponent, hu₀, weightedHomogeneousComponent_eq_self hg]
@@ -223,7 +225,7 @@ theorem mem_smul_top_of_coeff_mem (I : Ideal A) {u : MvPolynomial ι A}
 ideal with polynomials. -/
 theorem map_eq_zero_of_mem_smul {I : Ideal A} {f : A →+* k} (hf : ∀ a ∈ I, f a = 0)
     {N : Submodule A (MvPolynomial ι A)} {u : MvPolynomial ι A} (hu : u ∈ I • N) :
-    map f u = 0 := by
+    _root_.MvPolynomial.map f u = 0 := by
   refine Submodule.smul_induction_on hu ?_ ?_
   · intro a ha v _
     rw [smul_eq_C_mul, map_mul, map_C, hf a ha, map_zero, zero_mul]
@@ -250,7 +252,7 @@ under `map f`. -/
 private theorem isWeightedHomogeneous_sub_map_eq {f : A →+* k} {w : ι → ℕ} {d : ℕ}
     {G c : MvPolynomial ι A} (hG : G.IsWeightedHomogeneous w d)
     (hc : c ∈ RingHom.ker f • weightedHomogeneousSubmodule A w d) :
-    (G - c).IsWeightedHomogeneous w d ∧ map f (G - c) = map f G :=
+    (G - c).IsWeightedHomogeneous w d ∧ _root_.MvPolynomial.map f (G - c) = _root_.MvPolynomial.map f G :=
   ⟨hG.sub ((mem_weightedHomogeneousSubmodule A w d c).mp (Submodule.smul_le_right hc)),
     by rw [map_sub, map_eq_zero_of_mem_smul (fun a ha ↦ ha) hc, sub_zero]⟩
 
@@ -435,8 +437,8 @@ private theorem mem_ker_smul_top_of_reduction_eq_zero
     (hbc : ∀ d, IsBaseChange k (gradedPiece red hsmul hmem d)) {d : ℕ} {z : Q} (hzmem : z ∈ 𝒬 d)
     (hz : red z = 0) :
     (⟨z, hzmem⟩ : ↥(𝒬 d)) ∈ RingHom.ker (algebraMap A k) • (⊤ : Submodule A ↥(𝒬 d)) := by
-  rw [← (hbc d).ker_eq_ker_algebraMap_smul_top
-    (SquareZeroRetraction.surjective_algebraMap hret), LinearMap.mem_ker]
+  rw [← (Stacks.IsBaseChange.ker_eq_ker_algebraMap_smul_top (hbc d)
+    (SquareZeroRetraction.surjective_algebraMap hret)), LinearMap.mem_ker]
   exact gradedPiece_eq_zero hz
 
 /-! ### Homogeneous elements of the deformation as values of homogeneous polynomials -/
@@ -994,7 +996,7 @@ theorem exists_relationLift_common
     intro j
     have hGhom : (MvPolynomial.map (algebraMap k A) (pres.relation j)).IsWeightedHomogeneous
         pres.varDegree (pres.relDegree j) :=
-      (pres.relation_isWeightedHomogeneous j).map _
+      (Stacks.MvPolynomial.IsWeightedHomogeneous.map (pres.relation_isWeightedHomogeneous j) _)
     have hGmap : MvPolynomial.map (algebraMap A k)
         (MvPolynomial.map (algebraMap k A) (pres.relation j)) = pres.relation j := by
       rw [MvPolynomial.map_map, hcomp, MvPolynomial.map_id]
@@ -1016,3 +1018,4 @@ end Pair
 end GradedDeformation
 
 end
+end Stacks

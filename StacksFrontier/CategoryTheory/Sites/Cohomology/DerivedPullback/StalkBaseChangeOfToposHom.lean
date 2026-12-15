@@ -114,7 +114,7 @@ open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.StalkInverseImage
 open Stacks.Sheaves.KFlatStalkCriterion (structureStalk stalkComplex)
 
-attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
+attribute [local instance] Stacks.MorphismOfTopoi.preservesFiniteLimits
 
 noncomputable section
 
@@ -138,7 +138,7 @@ variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
 morphism of topoi underlying `g` is a point of the topos `Sh(C')`.  This is the point the source
 writes `q = f ∘ Φ`. -/
 def toposPoint : PointOfTopos.{u, u, u} Y.J :=
-  MorphismOfTopoi.comp g.toToposHom Φ.pointOfTopos
+  MorphismOfTopoi.comp g.toToposHom (CategoryTheory.GrothendieckTopology.Point.pointOfTopos Φ)
 
 /-- **The point `Ψ` of the target site.**  The point of the site `C'` underlying the composite
 point of the topos `Sh(C')`, by Stacks 00YA part (2). -/
@@ -369,7 +369,7 @@ Stacks 00YA; that is `stalkComplexIso`, which is Stacks 05V5 at the level of com
 stalk complexes of `K` are K-flat by part (1) of Stacks 0DEN on the target, and extension of
 scalars preserves K-flatness by Stacks 06Y1. -/
 @[stacks 0DEP]
-theorem kFlat_pullbackComplex (hX : X.J.HasConservativeFamily.{u})
+theorem kFlat_pullbackComplex (hX : (CategoryTheory.GrothendieckTopology.HasConservativeFamily.{u} X.J))
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : Stacks.SheafOfModules.IsKFlat Y.O K) :
     Stacks.SheafOfModules.IsKFlat X.O ((KFlatPullbackOfToposHom.pullbackComplex f).obj K) := by

@@ -61,12 +61,12 @@ theorem primeXSubC_injective {K : Type u} [Field K] :
 
 /-- **The projective line over an infinite field has infinitely many points.** -/
 theorem infinite_projectiveLineProj (K : Type u) [Field K] [Infinite K] :
-    Infinite (projectiveLineProj K) := by
-  let e := projectiveLineProjChartRingEquiv K 0
+    Infinite (AlgebraicGeometry.projectiveLineProj K) := by
+  let e := AlgebraicGeometry.projectiveLineProjChartRingEquiv K 0
   have hinj : Function.Injective fun a : K =>
       (Proj.awayι (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading K 1) (MvPolynomial.X 0)
         (Stacks.AlgebraicGeometry.ProjPolyChart.X_mem_one K 1 0) Nat.one_pos :
-          _ ⟶ projectiveLineProj K)
+          _ ⟶ AlgebraicGeometry.projectiveLineProj K)
         (PrimeSpectrum.comap e.symm.toRingHom (primeXSubC a)) :=
     (Proj.awayι _ _ _ _).isOpenEmbedding.injective.comp
       ((PrimeSpectrum.comap_injective_of_surjective _ e.symm.surjective).comp
@@ -101,14 +101,14 @@ theorem infinite_exceptionalSet_chosenPoint :
       (ringKrullDim_stalk_cubicSurface k h3 y hy)
   have := infinite_residueField_stalk_cubicSurface k y
   have := infinite_projectiveLineProj (ResidueField ((cubicSurface k).presheaf.stalk y))
-  set D := exceptionalIdeal (pointIdeal y hy)
+  set D := AlgebraicGeometry.exceptionalIdeal (pointIdeal y hy)
   have hinj : Function.Injective fun w => D.subschemeι (e.hom w) :=
     D.subschemeι.isClosedEmbedding.injective.comp e.hom.isOpenEmbedding.injective
   refine Set.infinite_of_injective_forall_mem hinj fun w => ?_
   have hmem : D.subschemeι (e.hom w) ∈ (D.support : Set (pointBlowup y hy)) := by
     rw [← D.range_subschemeι]
     exact ⟨_, rfl⟩
-  exact (mem_exceptionalIdeal_support_iff y hy _).mp hmem
+  exact (AlgebraicGeometry.mem_exceptionalIdeal_support_iff y hy _).mp hmem
 
 /-- The strict transform `C` meets the exceptional set in at most one point. -/
 theorem finite_exceptionalSet_inter_strictTransform :

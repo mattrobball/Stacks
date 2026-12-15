@@ -70,9 +70,10 @@ Hom-complex computation is.
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
@@ -180,3 +181,4 @@ public def IsDualizingComplex.autMulEquivUnits
 end Dualizing
 
 end
+end Stacks

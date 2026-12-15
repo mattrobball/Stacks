@@ -52,7 +52,8 @@ spots at the resulting data, which depends only on `f`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation
 
@@ -732,3 +733,4 @@ end CoordinateModule
 end Examples
 
 end Deformation
+end Stacks

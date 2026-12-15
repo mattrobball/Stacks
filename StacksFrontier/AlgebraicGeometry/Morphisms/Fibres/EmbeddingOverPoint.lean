@@ -30,19 +30,22 @@ a topological embedding. This replaces the reduction to the affine case in the S
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Topology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- Let `f : X ⟶ S` be a morphism of schemes and `s ∈ S`. Both the inclusion of the fibre
 `X_s = X ×_S Spec κ(s) ⟶ X` and the projection `Spec 𝒪_{S,s} ×_S X ⟶ X` are homeomorphisms onto
 their images. -/
 @[stacks 01K1]
-theorem isEmbedding_fiberι_and_pullbackSnd_fromSpecStalk {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isEmbedding_fiberι_and_pullbackSnd_fromSpecStalk {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (s : S) :
     IsEmbedding (f.fiberι s) ∧ IsEmbedding (pullback.snd (S.fromSpecStalk s) f) :=
   ⟨(f.fiberι s).isEmbedding, (pullback.snd (S.fromSpecStalk s) f).isEmbedding⟩
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

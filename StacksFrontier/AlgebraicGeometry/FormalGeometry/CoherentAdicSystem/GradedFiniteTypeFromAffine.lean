@@ -167,12 +167,12 @@ theorem mem_closure_smul_modulePieceZero {X : Scheme.{u}} {I : X.IdealSheafData}
 /-- **A coherent module is generated over every affine open by finitely many of its sections
 there**, in the sectionwise sense of `PresheafOfModules.Generates`. -/
 theorem exists_generates_of_isCoherent {X : Scheme.{u}} (N : X.Modules)
-    [_root_.SheafOfModules.IsCoherent N] (U : X.affineOpens) :
+    [Root.SheafOfModules.IsCoherent N] (U : X.affineOpens) :
     ∃ (n : ℕ) (s : Fin n → N.val.obj (op U.val)),
       PresheafOfModules.Generates (Opens.grothendieckTopology X) N.val s := by
-  have : N.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent N
+  have : N.IsQuasicoherent := isQuasicoherent_of_isCoherent N
   have : _root_.SheafOfModules.IsFiniteType.{u, u, u} N :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   obtain ⟨σ, hσ⟩ :=
     Stacks.AlgebraicGeometry.CoherentFinite.exists_finite_generatingSections_restrict N U.property
   refine Stacks.SheafOfModules.exists_generates_of_hasFiniteGlobalGenerators_over N U.val ?_
@@ -193,15 +193,15 @@ variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafDa
 omit [AlgebraicGeometry.IsNoetherian X] in
 /-- The degree-zero piece of the graded module of [Stacks, Tag 087Z] is coherent: it is the
 zeroth term of the coherent adic system. -/
-theorem isCoherent_modulePieceZero : (D.module.piece 0).IsCoherent :=
-  have : _root_.SheafOfModules.IsCoherent.{u} (F.obj.obj (op 0)) := F.property.1 0
+theorem isCoherent_modulePieceZero : (Root.SheafOfModules.IsCoherent (D.module.piece 0)) :=
+  have : Root.SheafOfModules.IsCoherent.{u} (F.obj.obj (op 0)) := F.property.1 0
   Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso D.modulePieceZero
 
 omit [AlgebraicGeometry.IsNoetherian X] in
 /-- Transport of sections along an equality of degrees agrees with the dependent rewrite. -/
 private theorem castHom_eq_eqRec {M : ℤ → SheafOfModules.{u} X.ringCatSheaf} {m k : ℤ}
     (h : m = k) (U : X.Opensᵒᵖ) (z : (M m).val.obj U) :
-    _root_.SheafOfModules.castHom M h U z = h ▸ z := by
+    Stacks.SheafOfModules.castHom M h U z = h ▸ z := by
   subst h; rfl
 
 

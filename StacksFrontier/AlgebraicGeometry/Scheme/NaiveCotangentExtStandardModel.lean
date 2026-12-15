@@ -56,28 +56,30 @@ identification is the artefact of the two chosen models explained in
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-- **`Ext¹_{𝒪_X}(NL_{X/Y}, 𝒢)` at the two models of the derived category.** The group
 `RingedSpaceThickening.extOneNaiveCotangent f 𝒢` of the standard model is identified with the
 group `RingedSpace.naiveCotangentExt f 𝒢 1` of the model of Tag 079Q by the comparison of the two
 models, which is the identity on objects. -/
-def extOneNaiveCotangentAddEquiv {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+def extOneNaiveCotangentAddEquiv {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : SheafOfModules.{u} (structureSheafRing X)) :
     RingedSpaceThickening.extOneNaiveCotangent f G ≃+ naiveCotangentExt f G 1 :=
   Stacks.Injectives.grothendieckModelShiftedHomAddEquiv
     (SheafOfModules.{u} (structureSheafRing X)) _ _ 1
 
 /-- The identification is the general comparison of shifted homomorphisms of the two models. -/
-theorem extOneNaiveCotangentAddEquiv_apply {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+theorem extOneNaiveCotangentAddEquiv_apply {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : SheafOfModules.{u} (structureSheafRing X))
     (x : RingedSpaceThickening.extOneNaiveCotangent f G) :
     extOneNaiveCotangentAddEquiv f G x =
@@ -86,7 +88,7 @@ theorem extOneNaiveCotangentAddEquiv_apply {X Y : RingedSpace.{u, u}} (f : X ⟶
 
 /-- **Compatibility with a map of coefficients**: pushing a class along `g : 𝒢 ⟶ 𝒢'` at the
 standard model corresponds to pushing it along `g` at the model of Tag 079Q. -/
-theorem extOneNaiveCotangentAddEquiv_comp_singleFunctor_map {X Y : RingedSpace.{u, u}}
+theorem extOneNaiveCotangentAddEquiv_comp_singleFunctor_map {X Y : AlgebraicGeometry.RingedSpace.{u, u}}
     (f : X ⟶ Y) {G G' : SheafOfModules.{u} (structureSheafRing X)} (g : G ⟶ G')
     (x : RingedSpaceThickening.extOneNaiveCotangent f G) :
     extOneNaiveCotangentAddEquiv f G'
@@ -101,7 +103,7 @@ theorem extOneNaiveCotangentAddEquiv_comp_singleFunctor_map {X Y : RingedSpace.{
 `f' : X ⟶ Y'` with the same source and a map of complexes `φ : NL_{X/Y'} ⟶ NL_{X/Y}`, pulling a
 class back along `Q.map φ` at the standard model corresponds to pulling it back along `Q.map φ` at
 the model of Tag 079Q. -/
-theorem extOneNaiveCotangentAddEquiv_Q_map_comp {X Y Y' : RingedSpace.{u, u}} (f : X ⟶ Y)
+theorem extOneNaiveCotangentAddEquiv_Q_map_comp {X Y Y' : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (f' : X ⟶ Y') (G : SheafOfModules.{u} (structureSheafRing X))
     (φ : (show CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ from
         AlgebraicGeometry.RingedSpace.naiveCotangentComplex f') ⟶
@@ -117,12 +119,13 @@ theorem extOneNaiveCotangentAddEquiv_Q_map_comp {X Y Y' : RingedSpace.{u, u}} (f
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **`Ext¹_{𝒪_X}(NL_{X/Y}, 𝒢)` at the two models of the derived category, for a morphism of
 schemes**: the instance of `AlgebraicGeometry.RingedSpace.extOneNaiveCotangentAddEquiv` along the
 underlying morphism of ringed spaces, which is how `AlgebraicGeometry.Scheme.naiveCotangentExt` is
 defined. -/
-def extOneNaiveCotangentAddEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) (G : X.Modules) :
+def extOneNaiveCotangentAddEquiv {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (G : X.Modules) :
     RingedSpaceThickening.extOneNaiveCotangent f.toLRSHom.toShHom G ≃+
       naiveCotangentExt f G 1 :=
   RingedSpace.extOneNaiveCotangentAddEquiv f.toLRSHom.toShHom G
@@ -130,3 +133,4 @@ def extOneNaiveCotangentAddEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) (G : X.Modules
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

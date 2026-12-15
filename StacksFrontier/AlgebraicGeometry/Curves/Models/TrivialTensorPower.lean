@@ -196,7 +196,7 @@ theorem nonempty_tensorPower_gcd_iso_unit
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
       S.X.presheaf (structureIsSheaf S.X.toRingedSpace)))
     (hL : IsInvertible S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L)
-    (hclass : picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
+    (hclass : SheafOfModules.picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
       componentPicardHom S C a)
     (q : ℚ) (ha : ∀ i, (a i : ℚ) = q * (m i : ℚ)) :
     Nonempty (tensorPower S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L
@@ -204,7 +204,7 @@ theorem nonempty_tensorPower_gcd_iso_unit
       _root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf
         S.X.presheaf (structureIsSheaf S.X.toRingedSpace))) := by
   have hzero : ((Finset.univ.gcd m : ℕ) : ℤ) •
-      picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL = 0 := by
+      SheafOfModules.picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL = 0 := by
     rw [hclass]
     exact gcd_zsmul_componentPicardHom_eq_zero S C m hdec a q ha
   have := hL
@@ -225,7 +225,7 @@ theorem nonempty_tensorPower_gcd_iso_unit_of_form
     (L : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf
       S.X.presheaf (structureIsSheaf S.X.toRingedSpace)))
     (hL : IsInvertible S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L)
-    (hclass : picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
+    (hclass : SheafOfModules.picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
       componentPicardHom S C a)
     (A : Matrix ι ι ℚ) (hA : A.IsSymm) (hoffDiag : ∀ i j, i ≠ j → 0 ≤ A i j)
     (hm : ∀ i, 0 < m i) (hAm : A.mulVec (fun i => (m i : ℚ)) = 0)
@@ -270,7 +270,7 @@ theorem exists_eq_mul_specialFiberMultiplicity_of_componentDegree_eq_zero
       S.X.presheaf (structureIsSheaf S.X.toRingedSpace)))
     (hL : IsInvertible S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L)
     (a : irreducibleComponents S.specialFiber → ℤ)
-    (hclass : picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
+    (hclass : SheafOfModules.picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
       componentPicardHom S S.specialFiberComponentIdeal a)
     (hdeg : ∀ Z, S.specialFiberComponentDegree Z L hL = 0) :
     ∃ q : ℚ, ∀ Z, (a Z : ℚ) = q * (S.specialFiberMultiplicity Z : ℚ) := by
@@ -299,7 +299,7 @@ theorem exists_eq_mul_specialFiberMultiplicity_of_componentDegree_eq_zero
     fun Z => (a Z + (t : ℤ) * (m Z : ℤ)).toNat with hbdef
   have hb : ∀ Z, (b Z : ℤ) = a Z + (t : ℤ) * (m Z : ℤ) := fun Z => Int.toNat_of_nonneg (hb0 Z)
   -- the class of L is the class of O_X(sum b_Z C_Z)
-  have hclassb : picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
+  have hclassb : SheafOfModules.picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL =
       Stacks.Divisors.picardClass (∏ Z, C Z ^ b Z) := by
     rw [hclass, picardClass_prod_pow]
     have hsum : (fun Z => (b Z : ℤ)) = a + multiplicityHom m (t : ℤ) := funext fun Z => by
@@ -361,7 +361,7 @@ theorem nonempty_tensorPower_gcd_iso_unit_of_componentDegree_eq_zero
       S.X.presheaf (structureIsSheaf S.X.toRingedSpace)))
     (hL : IsInvertible S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L)
     (hgen : genericFiberPicardRestriction S
-      (picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL) = 0)
+      (SheafOfModules.picardClass S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L hL) = 0)
     (hdeg : ∀ Z, S.specialFiberComponentDegree Z L hL = 0) :
     Nonempty (tensorPower S.X.presheaf (structureIsSheaf S.X.toRingedSpace) L
         ((Finset.univ.gcd S.specialFiberMultiplicity : ℕ) : ℤ) ≅

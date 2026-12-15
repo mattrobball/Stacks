@@ -44,13 +44,15 @@ comparison: any two choices give the same isomorphism up to the derived-functor 
 
 @[expose] public section
 
-open CategoryTheory
-open CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
 open Stacks.Cohomology.Localization
 
 universe u v wT wS wT' wS'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The topology of the big étale category over an object of the site, in the destructured form
 in which the base-change square presents its corners: for `U` an object of the site, the
@@ -192,3 +194,4 @@ public noncomputable def bigEtaleDerivedPushforwardBaseChangeIso
     Rf Rf' Rg' Rg αf αf' αg' αg
 
 end AlgebraicGeometry
+end Stacks

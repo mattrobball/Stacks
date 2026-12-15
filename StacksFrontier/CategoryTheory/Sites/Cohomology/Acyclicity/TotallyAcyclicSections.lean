@@ -127,28 +127,28 @@ abbrev morFromPresheaf (K : Cᵒᵖ ⥤ Type w) : Sheaf J (Type w) ⥤ Type (max
 def sectionsOverPresheaf (K : Cᵒᵖ ⥤ Type w) :
     SheafOfModules.{w} R ⥤ AddCommGrpCat.{max u w} :=
   letI : ∀ G : SheafOfModules.{w} R,
-      AddCommGroup ((morFromPresheaf J K).obj (Sheaf.moduleSheaf R G)) := fun G ↦
-    Sheaf.moduleObjAddCommGroup R G (morFromPresheaf J K)
-  { obj := fun G ↦ AddCommGrpCat.of ((morFromPresheaf J K).obj (Sheaf.moduleSheaf R G))
+      AddCommGroup ((morFromPresheaf J K).obj (CategoryTheory.Sheaf.moduleSheaf R G)) := fun G ↦
+    CategoryTheory.Sheaf.moduleObjAddCommGroup R G (morFromPresheaf J K)
+  { obj := fun G ↦ AddCommGrpCat.of ((morFromPresheaf J K).obj (CategoryTheory.Sheaf.moduleSheaf R G))
     map := fun {G G'} φ ↦ AddCommGrpCat.ofHom
-      { toFun := (morFromPresheaf J K).map ((Sheaf.moduleSheafFunctor R).map φ)
-        map_zero' := Sheaf.map_moduleSheafFunctor_map_zeroObj R
+      { toFun := (morFromPresheaf J K).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map φ)
+        map_zero' := CategoryTheory.Sheaf.map_moduleSheafFunctor_map_zeroObj R
           (P := morFromPresheaf J K) (φ := φ)
-        map_add' := Sheaf.map_moduleSheafFunctor_map_addObj R
+        map_add' := CategoryTheory.Sheaf.map_moduleSheafFunctor_map_addObj R
           (P := morFromPresheaf J K) (φ := φ) }
     map_id := fun G ↦ by
       refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun a ↦ ?_)
-      have h : (Sheaf.moduleSheafFunctor R).map (𝟙 G) = 𝟙 _ :=
+      have h : (CategoryTheory.Sheaf.moduleSheafFunctor R).map (𝟙 G) = 𝟙 _ :=
         CategoryTheory.Functor.map_id _ _
-      change (morFromPresheaf J K).map ((Sheaf.moduleSheafFunctor R).map (𝟙 G)) a = a
+      change (morFromPresheaf J K).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map (𝟙 G)) a = a
       rw [h]
       exact (morFromPresheaf J K).map_id_apply _ a
     map_comp := fun {G₁ G₂ G₃} φ ψ ↦ by
       refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun a ↦ ?_)
-      have h : (Sheaf.moduleSheafFunctor R).map (φ ≫ ψ) =
-          (Sheaf.moduleSheafFunctor R).map φ ≫ (Sheaf.moduleSheafFunctor R).map ψ :=
+      have h : (CategoryTheory.Sheaf.moduleSheafFunctor R).map (φ ≫ ψ) =
+          (CategoryTheory.Sheaf.moduleSheafFunctor R).map φ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map ψ :=
         CategoryTheory.Functor.map_comp _ _ _
-      change (morFromPresheaf J K).map ((Sheaf.moduleSheafFunctor R).map (φ ≫ ψ)) a = _
+      change (morFromPresheaf J K).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map (φ ≫ ψ)) a = _
       rw [h]
       exact (morFromPresheaf J K).map_comp_apply _ _ a }
 
@@ -156,18 +156,18 @@ omit [J.HasSheafCompose (forget RingCat)] in
 /-- A map of sheaves of modules acts on `F(K)` by composition with the induced map of the
 underlying sheaves of sets. -/
 lemma sectionsOverPresheaf_map_apply (K : Cᵒᵖ ⥤ Type w) {G G' : SheafOfModules.{w} R}
-    (φ : G ⟶ G') (a : (morFromPresheaf J K).obj (Sheaf.moduleSheaf R G)) :
+    (φ : G ⟶ G') (a : (morFromPresheaf J K).obj (CategoryTheory.Sheaf.moduleSheaf R G)) :
     ((sectionsOverPresheaf J R K).map φ).hom a =
-      (morFromPresheaf J K).map ((Sheaf.moduleSheafFunctor R).map φ) a := rfl
+      (morFromPresheaf J K).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map φ) a := rfl
 
 omit [J.HasSheafCompose (forget RingCat)] in
 /-- The underlying sheaf of sets of the zero map of sheaves of modules is the zero section
 composed with the map to the final sheaf of sets. -/
 private lemma moduleSheafFunctor_map_zero_hom (G G' : SheafOfModules.{w} R) :
-    (Sheaf.moduleSheafFunctor R).map (0 : G ⟶ G') =
-      terminal.from (Sheaf.moduleSheaf R G) ≫ Sheaf.moduleZeroHom R G' := by
-  refine Sheaf.hom_ext_sections (fun X s ↦ ?_)
-  rw [Functor.map_comp_apply, Sheaf.sectionsFunctor_map_moduleZeroHom]
+    (CategoryTheory.Sheaf.moduleSheafFunctor R).map (0 : G ⟶ G') =
+      terminal.from (CategoryTheory.Sheaf.moduleSheaf R G) ≫ CategoryTheory.Sheaf.moduleZeroHom R G' := by
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun X s ↦ ?_)
+  rw [Functor.map_comp_apply, CategoryTheory.Sheaf.sectionsFunctor_map_moduleZeroHom]
   rfl
 
 /-- The functor `F ↦ F(K)` carries zero maps of sheaves of modules to zero homomorphisms. -/
@@ -178,8 +178,8 @@ instance preservesZeroMorphisms_sectionsOverPresheaf (K : Cᵒᵖ ⥤ Type w) :
     exact (congrArg (fun m ↦ (morFromPresheaf J K).map m a)
         (moduleSheafFunctor_map_zero_hom J R G G')).trans
       (((morFromPresheaf J K).map_comp_apply _ _ a).trans
-        (congrArg ((morFromPresheaf J K).map (Sheaf.moduleZeroHom R G'))
-          ((morFromPresheaf J K).map_terminalFrom_apply a)))
+        (congrArg ((morFromPresheaf J K).map (CategoryTheory.Sheaf.moduleZeroHom R G'))
+          ((CategoryTheory.Functor.map_terminalFrom_apply (P := (morFromPresheaf J K)) a))))
 
 variable [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -187,7 +187,7 @@ variable [HasSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrp
 instance preservesFiniteLimits_sectionsOverPresheaf (K : Cᵒᵖ ⥤ Type w) :
     PreservesFiniteLimits (sectionsOverPresheaf J R K) := by
   have := Stacks.Sheaves.RingedPoint.preservesFiniteLimits_moduleSheafFunctor J R
-  have h : PreservesFiniteLimits (Sheaf.moduleSheafFunctor R ⋙ morFromPresheaf J K) :=
+  have h : PreservesFiniteLimits (CategoryTheory.Sheaf.moduleSheafFunctor R ⋙ morFromPresheaf J K) :=
     comp_preservesFiniteLimits _ _
   have h' : PreservesFiniteLimits
       (sectionsOverPresheaf J R K ⋙ forget AddCommGrpCat.{max u w}) := h
@@ -231,8 +231,8 @@ private lemma adapted_evaluation (X : Cᵒᵖ)
       (hS.map_of_exact (SheafOfModules.toSheaf R)) h₁ h₂,
     shortExact_map_of_epi _ hS ?_⟩
   have hsurj : Function.Surjective
-      ((Sheaf.sectionsFunctor J X).map ((Sheaf.moduleSheafFunctor R).map S.g)) :=
-    (CategoryTheory.epi_iff_surjective _).1 (hsplit.map (Sheaf.sectionsFunctor J X)).epi
+      ((CategoryTheory.Sheaf.sectionsFunctor J X).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map S.g)) :=
+    (CategoryTheory.epi_iff_surjective _).1 (hsplit.map (CategoryTheory.Sheaf.sectionsFunctor J X)).epi
   rw [ModuleCat.epi_iff_surjective]
   exact hsurj
 
@@ -243,8 +243,8 @@ theorem rightAcyclic_evaluation_of_isTotallyAcyclic (X : Cᵒᵖ)
     [HasDerivedCategory.{u} (ModuleCat.{u} (R.obj.obj X))]
     (N : SheafOfModules.{u} R)
     (hN : IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj N)) :
-    (SheafOfModules.evaluation R X).rightAcyclic N :=
-  Functor.le_rightAcyclic (SheafOfModules.evaluation R X)
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation R X) N) :=
+  CategoryTheory.Functor.le_rightAcyclic (SheafOfModules.evaluation R X)
     (fun M ↦ IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj M))
     (fun M ↦ ⟨Injective.under M, isTotallyAcyclic_of_injective J R (Injective.under M),
       Injective.ι M, inferInstance⟩)
@@ -266,7 +266,7 @@ private lemma adapted_sectionsOverPresheaf (K : Cᵒᵖ ⥤ Type u)
       (hS.map_of_exact (SheafOfModules.toSheaf R)) h₁ h₂,
     shortExact_map_of_epi _ hS ?_⟩
   have hsurj : Function.Surjective
-      ((morFromPresheaf J K).map ((Sheaf.moduleSheafFunctor R).map S.g)) :=
+      ((morFromPresheaf J K).map ((CategoryTheory.Sheaf.moduleSheafFunctor R).map S.g)) :=
     (CategoryTheory.epi_iff_surjective _).1 (hsplit.map (morFromPresheaf J K)).epi
   rw [AddCommGrpCat.epi_iff_surjective]
   exact hsurj
@@ -278,8 +278,8 @@ theorem rightAcyclic_sectionsOverPresheaf_of_isTotallyAcyclic (K : Cᵒᵖ ⥤ T
     [HasDerivedCategory.{u} AddCommGrpCat.{u}]
     (N : SheafOfModules.{u} R)
     (hN : IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj N)) :
-    (sectionsOverPresheaf J R K).rightAcyclic N :=
-  Functor.le_rightAcyclic (sectionsOverPresheaf J R K)
+    (CategoryTheory.Functor.rightAcyclic (sectionsOverPresheaf J R K) N) :=
+  CategoryTheory.Functor.le_rightAcyclic (sectionsOverPresheaf J R K)
     (fun M ↦ IsTotallyAcyclic J ((SheafOfModules.toSheaf R).obj M))
     (fun M ↦ ⟨Injective.under M, isTotallyAcyclic_of_injective J R (Injective.under M),
       Injective.ι M, inferInstance⟩)

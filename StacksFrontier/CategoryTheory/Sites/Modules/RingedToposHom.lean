@@ -65,7 +65,8 @@ commutes with precomposition by `u.op` on the nose, so no comparison isomorphism
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u v' u' v'' u'' w
 
@@ -216,7 +217,7 @@ def pullbackToposIso (f : RingedToposSiteHom X Y) :
 /-- The morphism of topoi underlying a site-level morphism of ringed topoi, under the
 additional hypothesis that the underlying continuous functor is a morphism of sites
 (Stacks 00XC); without it no morphism of topoi is produced. -/
-def toToposHom (f : RingedToposSiteHom X Y) (h : f.u.IsMorphismOfSites Y.J X.J) :
+def toToposHom (f : RingedToposSiteHom X Y) (h : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) :
     MorphismOfTopoi X.Topos Y.Topos :=
   h.morphismOfTopoi
 
@@ -225,3 +226,4 @@ end Pullback
 end RingedToposSiteHom
 
 end AlgebraicGeometry
+end Stacks

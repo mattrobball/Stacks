@@ -27,16 +27,18 @@ where invertibility of `ℒ` is used.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property)
   (t : MeromorphicSection.{u, u} B S hS X.obj X.property L)
 
@@ -264,3 +266,4 @@ theorem mono_meromorphicDenominatorMul
       injective_meromorphicDenominatorMul_app B S hS X L t hL ht V.unop)
 
 end AlgebraicGeometry.Space
+end Stacks

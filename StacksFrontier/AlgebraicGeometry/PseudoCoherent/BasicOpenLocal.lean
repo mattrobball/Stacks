@@ -59,13 +59,15 @@ Stacks 09VE is Stacks 09VD, which is blocked on the same lemma.
 * [The Stacks Project, Lemma 10.17.2 (01HT)](https://stacks.math.columbia.edu/tag/01HT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial TopologicalSpace
+open _root_.CategoryTheory MvPolynomial TopologicalSpace
 
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-- The elements of a standard open cover of a prime spectrum admit a dual family summing to one:
 covering `Spec R` means generating the unit ideal, so `1` is a combination of the covering
@@ -83,16 +85,17 @@ public theorem IsStandardOpenCoverOfSpectrum.exists_sum_mul_eq_one {R : Type u} 
 end PrimeSpectrum
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For an affine scheme `X`, a finite family of global sections is a standard open cover of
 `Spec Γ(X, ⊤)` exactly when the basic opens it defines cover `X`. Both sides say that the family
 generates the unit ideal of `Γ(X, ⊤)`. -/
 public theorem Scheme.isStandardOpenCoverOfSpectrum_iff_iSup_basicOpen_eq_top
-    {X : Scheme.{u}} [IsAffine X] {n : ℕ} (g : Fin n → Γ(X, ⊤)) :
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] {n : ℕ} (g : Fin n → Γ(X, ⊤)) :
     PrimeSpectrum.IsStandardOpenCoverOfSpectrum g ↔ (⨆ j, X.basicOpen (g j)) = ⊤ := by
   rw [PrimeSpectrum.IsStandardOpenCoverOfSpectrum, PrimeSpectrum.IsStandardOpenCover,
     PrimeSpectrum.basicOpen_one, PrimeSpectrum.iSup_basicOpen_eq_top_iff,
-    ← (isAffineOpen_top X).iSup_basicOpen_eq_self_iff (s := Set.range g), iSup_range']
+    ← (AlgebraicGeometry.isAffineOpen_top X).iSup_basicOpen_eq_self_iff (s := Set.range g), iSup_range']
 
 /-- **The shape of clause (1) of Stacks 09VE.** For a morphism `f : X ⟶ S` of affine schemes
 locally of finite type and a global section `a` of `X`, the basic open `X_a` admits a closed
@@ -100,12 +103,12 @@ immersion into an affine space over `S` factoring the composite `X_a ⟶ X ⟶ S
 
 The basic open of an affine scheme is an affine open, so this is
 `AlgebraicGeometry.exists_isClosedImmersion_affineSpace_ι_comp` applied to it. -/
-public theorem exists_isClosedImmersion_affineSpace_basicOpen_ι_comp {X S : Scheme.{u}}
-    [IsAffine X] [IsAffine S] (f : X ⟶ S) [LocallyOfFiniteType f] (a : Γ(X, ⊤)) :
-    ∃ (k : ℕ) (i : (X.basicOpen a).toScheme ⟶ AffineSpace (ULift.{u} (Fin k)) S),
-      IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over (ULift.{u} (Fin k)) S).hom = (X.basicOpen a).ι ≫ f :=
-  exists_isClosedImmersion_affineSpace_ι_comp f ⟨X.basicOpen a, (isAffineOpen_top X).basicOpen a⟩
+public theorem exists_isClosedImmersion_affineSpace_basicOpen_ι_comp {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (a : Γ(X, ⊤)) :
+    ∃ (k : ℕ) (i : (X.basicOpen a).toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k)) S),
+      AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over (ULift.{u} (Fin k)) S).hom = (X.basicOpen a).ι ≫ f :=
+  exists_isClosedImmersion_affineSpace_ι_comp f ⟨X.basicOpen a, (AlgebraicGeometry.isAffineOpen_top X).basicOpen a⟩
 
 /-- **The presentation the proof of Stacks 09VE begins with.** Given a standard affine open cover
 of an affine scheme `X` by the basic opens of `g : Fin n → Γ(X, ⊤)` and a morphism `f : X ⟶ S`
@@ -117,16 +120,16 @@ This is the surjection `R[xᵢ, yᵢ, zᵢ] → A` sending `yᵢ` to `fᵢ` and 
 the coordinates indexed by the left summand, the `yᵢ` and `zᵢ` those indexed by the two halves of
 the right summand. The relation `∑ yᵢzᵢ - 1` lies in the kernel precisely because `∑ gⱼhⱼ = 1`. -/
 public theorem exists_isClosedImmersion_affineSpace_of_isStandardOpenCoverOfSpectrum
-    {X S : Scheme.{u}} [IsAffine X] [IsAffine S] (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     {n : ℕ} (g : Fin n → Γ(X, ⊤)) (hg : PrimeSpectrum.IsStandardOpenCoverOfSpectrum g) :
     ∃ (k : ℕ) (h : Fin n → Γ(X, ⊤))
       (i : X ⟶
-        AffineSpace (ULift.{u} (Fin k) ⊕ (ULift.{u} (Fin n) ⊕ ULift.{u} (Fin n))) S),
-      (∑ j, g j * h j = 1) ∧ IsClosedImmersion i ∧
-        i ≫ (AffineSpace.over
+        AlgebraicGeometry.AffineSpace (ULift.{u} (Fin k) ⊕ (ULift.{u} (Fin n) ⊕ ULift.{u} (Fin n))) S),
+      (∑ j, g j * h j = 1) ∧ AlgebraicGeometry.IsClosedImmersion i ∧
+        i ≫ (AlgebraicGeometry.AffineSpace.over
             (ULift.{u} (Fin k) ⊕ (ULift.{u} (Fin n) ⊕ ULift.{u} (Fin n))) S).hom = f ∧
-          (∀ j, i.appTop (AffineSpace.coord S (Sum.inr (Sum.inl ⟨j⟩))) = g j) ∧
-          (∀ j, i.appTop (AffineSpace.coord S (Sum.inr (Sum.inr ⟨j⟩))) = h j) := by
+          (∀ j, i.appTop (AlgebraicGeometry.AffineSpace.coord S (Sum.inr (Sum.inl ⟨j⟩))) = g j) ∧
+          (∀ j, i.appTop (AlgebraicGeometry.AffineSpace.coord S (Sum.inr (Sum.inr ⟨j⟩))) = h j) := by
   obtain ⟨h, hh⟩ := hg.exists_sum_mul_eq_one
   obtain ⟨k, i, hi, hover, hcoord⟩ :=
     AffineSpace.exists_isClosedImmersion_containing f
@@ -136,3 +139,4 @@ public theorem exists_isClosedImmersion_affineSpace_of_isStandardOpenCoverOfSpec
 end AlgebraicGeometry
 
 end
+end Stacks

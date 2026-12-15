@@ -87,17 +87,20 @@ open subspaces they speak about.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₁
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite local freeness of an integer rank -/
 
 namespace SheafOfModules
+open scoped _root_.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u₁} [Category.{v} C] {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
@@ -138,7 +141,7 @@ namespace Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The algebraic space underlying an open subspace of an algebraic space: an open subspace is
 an algebraic space by the first half of `AlgebraicGeometry.Space.IsOpenSubspace`. -/
@@ -256,3 +259,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

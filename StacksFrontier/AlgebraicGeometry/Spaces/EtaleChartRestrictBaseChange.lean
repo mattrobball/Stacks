@@ -56,9 +56,10 @@ checked against the two projections of the canonical fibre product.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -81,8 +82,9 @@ theorem relocalizeRestrictCounit_naturality {X Y : (Over U)ᵒᵖ ⥤ Type v} (k
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W W' : Scheme.{u}) (hW : B.Contains W) (hW' : B.Contains W')
+variable (B : BigFppfSite.{u}) (W W' : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hW' : B.Contains W')
   (m : B.obj hW' ⟶ B.obj hW)
 
 /-- Pullbacks of presheaves on the big fppf site over `W` (instance search times out without
@@ -103,20 +105,20 @@ private theorem isoIsPullback_hom_comp_baseChangeOverBase
     {X Y T : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
     (hT : ∀ Z, Subsingleton (T.obj Z)) (p : X ⟶ T) (q : Y ⟶ T) (hkq : k ≫ q = p)
     (τ : yoneda.obj (Over.mk m) ⟶ T) :
-    ((OverShriek.isPullback_relocalizeRestrictCounit m X hT p τ).isoIsPullback _ _
+    ((CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit m X hT p τ).isoIsPullback _ _
           (IsPullback.of_hasPullback p τ)).hom ≫
         Space.baseChangeOverBase B W hW k p q hkq τ =
-      (OverShriek.relocalizePresheafFunctor m).map ((OverShriek.relocalizeRestrict m).map k) ≫
-        ((OverShriek.isPullback_relocalizeRestrictCounit m Y hT q τ).isoIsPullback _ _
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor m).map ((CategoryTheory.OverShriek.relocalizeRestrict m).map k) ≫
+        ((CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit m Y hT q τ).isoIsPullback _ _
           (IsPullback.of_hasPullback q τ)).hom := by
   refine pullback.hom_ext ?_ ?_
   · rw [Category.assoc, Space.baseChangeOverBase, pullback.lift_fst, Category.assoc,
       IsPullback.isoIsPullback_hom_fst, ← Category.assoc,
       IsPullback.isoIsPullback_hom_fst,
-      OverShriek.relocalizeRestrictCounit_naturality m k]
+      CategoryTheory.OverShriek.relocalizeRestrictCounit_naturality m k]
   · rw [Category.assoc, Space.baseChangeOverBase, pullback.lift_snd, Category.assoc,
       IsPullback.isoIsPullback_hom_snd, IsPullback.isoIsPullback_hom_snd,
-      relocalizeToYoneda_naturality B W' W hW' hW m ((OverShriek.relocalizeRestrict m).map k)]
+      relocalizeToYoneda_naturality B W' W hW' hW m ((CategoryTheory.OverShriek.relocalizeRestrict m).map k)]
 
 /-- **The every-étale-chart condition of Stacks 03MJ for a restriction to a smaller base is the
 condition for the base change over the base.** Let `k : X ⟶ Y` be a morphism of presheaves on the
@@ -130,24 +132,25 @@ The restriction, read over `W` through its lower-shriek extension, *is* that bas
 (`CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit`), and the extension is invisible
 to the condition (`AlgebraicGeometry.Space.holdsOnEveryEtaleChart_relocalizeMap_iff`). -/
 theorem Space.holdsOnEveryEtaleChart_relocalizeRestrict_iff_baseChangeOverBase
-    (P : MorphismProperty Scheme.{u}) {X Y T : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) {X Y T : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (k : X ⟶ Y)
     (hT : ∀ Z, Subsingleton (T.obj Z)) (p : X ⟶ T) (q : Y ⟶ T) (hkq : k ≫ q = p)
     (τ : yoneda.obj (Over.mk m) ⟶ T) :
-    Space.HoldsOnEveryEtaleChart B W' hW' P ((OverShriek.relocalizeRestrict m).map k) ↔
+    Space.HoldsOnEveryEtaleChart B W' hW' P ((CategoryTheory.OverShriek.relocalizeRestrict m).map k) ↔
       Space.HoldsOnEveryEtaleChart B W hW P
         (Space.baseChangeOverBase B W hW k p q hkq τ) := by
   have hbig := Space.holdsOnEveryEtaleChart_relocalizeMap_iff B W' W hW' hW m P
-    ((OverShriek.relocalizeRestrict m).map k)
+    ((CategoryTheory.OverShriek.relocalizeRestrict m).map k)
   refine hbig.symm.trans ?_
   refine Iff.trans ?_ (Space.holdsOnEveryEtaleChart_iso_comp_iff B W hW P
-    ((OverShriek.isPullback_relocalizeRestrictCounit m X hT p τ).isoIsPullback _ _
+    ((CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit m X hT p τ).isoIsPullback _ _
       (IsPullback.of_hasPullback p τ)).hom (Space.baseChangeOverBase B W hW k p q hkq τ))
   rw [isoIsPullback_hom_comp_baseChangeOverBase B W W' hW hW' m k hT p q hkq τ]
   exact (Space.holdsOnEveryEtaleChart_comp_iso_iff B W hW P
-    ((OverShriek.relocalizePresheafFunctor m).map ((OverShriek.relocalizeRestrict m).map k))
-    ((OverShriek.isPullback_relocalizeRestrictCounit m Y hT q τ).isoIsPullback _ _
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor m).map ((CategoryTheory.OverShriek.relocalizeRestrict m).map k))
+    ((CategoryTheory.OverShriek.isPullback_relocalizeRestrictCounit m Y hT q τ).isoIsPullback _ _
       (IsPullback.of_hasPullback q τ)).hom).symm
 
 end AlgebraicGeometry
 
 end
+end Stacks

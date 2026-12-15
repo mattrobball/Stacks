@@ -131,7 +131,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
-variable {W X Y S : RingedSite.{u, u, u}}
+variable {W X Y S : AlgebraicGeometry.RingedSite.{u, u, u}}
   [W.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -140,8 +140,8 @@ variable {W X Y S : RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify S.J AddCommGrpCat.{u}] [S.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (p : RingedToposSiteHom W X) (f : RingedToposSiteHom X S)
-  (c : RingedToposSiteHom W S)
+  (p : AlgebraicGeometry.RingedToposSiteHom W X) (f : AlgebraicGeometry.RingedToposSiteHom X S)
+  (c : AlgebraicGeometry.RingedToposSiteHom W S)
   [(pullbackOnHomotopy p).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
       (ComplexShape.up ℤ))]
@@ -151,8 +151,8 @@ variable {W X Y S : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy c).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O))
       (ComplexShape.up ℤ))]
-  (hmosp : p.u.IsMorphismOfSites X.J W.J) (hmosf : f.u.IsMorphismOfSites S.J X.J)
-  (hmosc : c.u.IsMorphismOfSites S.J W.J)
+  (hmosp : (CategoryTheory.Functor.IsMorphismOfSites p.u X.J W.J)) (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u S.J X.J))
+  (hmosc : (CategoryTheory.Functor.IsMorphismOfSites c.u S.J W.J))
 
 /-- The map `Lc^*Rf_*E ⟶ Lp^*E` for a factorization `c = f ∘ p`: the isomorphism
 `Lc^* ≅ Lf^* ⋙ Lp^*` of [Stacks, Tag 0D6D], followed by `Lp^*` of the counit of
@@ -161,7 +161,7 @@ def pullbackDirectImageCounit (hp : f.comp p = c)
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedPullback c).obj ((derivedPushforward f).obj E) ⟶ (derivedPullback p).obj E :=
   letI := Stacks.Cohomology.DerivedPullbackOnRingedTopoi.hasLeftDerivedFunctor_pullbackOnHomotopy
-    (f.comp p) (RingedToposSiteHom.isMorphismOfSites_comp_u p f hmosp hmosf)
+    (f.comp p) (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u p f hmosp hmosf)
   (DerivedBaseChangeOnTopoi.derivedPullbackCongr hp).inv.app ((derivedPushforward f).obj E) ≫
     (DerivedPullbackCompositionOnTopoi.derivedPullbackCompIso p f hmosp hmosf).inv.app
       ((derivedPushforward f).obj E) ≫
@@ -180,14 +180,14 @@ def directImageMap (hp : f.comp p = c)
 
 section Kunneth
 
-variable (q : RingedToposSiteHom W Y) (g : RingedToposSiteHom Y S)
+variable (q : AlgebraicGeometry.RingedToposSiteHom W Y) (g : AlgebraicGeometry.RingedToposSiteHom Y S)
   [(pullbackOnHomotopy q).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
       (ComplexShape.up ℤ))]
   [(pullbackOnHomotopy g).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O))
       (ComplexShape.up ℤ))]
-  (hmosq : q.u.IsMorphismOfSites Y.J W.J) (hmosg : g.u.IsMorphismOfSites S.J Y.J)
+  (hmosq : (CategoryTheory.Functor.IsMorphismOfSites q.u Y.J W.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u S.J Y.J))
   [(Stacks.SheafOfModules.Tensor.sheafTensor W.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor W.O).obj M).Additive]
   [(Stacks.SheafOfModules.Tensor.sheafTensor S.O).Additive]

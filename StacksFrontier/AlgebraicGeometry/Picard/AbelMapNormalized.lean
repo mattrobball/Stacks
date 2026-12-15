@@ -32,17 +32,17 @@ universe u
 
 namespace Stacks.AbelMap
 
-variable (B : BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
   (f : B.obj hX ⟶ B.obj hS) (σ : S ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 S)
-  (hOiso : ∀ U : BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
+  (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B S hS, IsIso (baseChangeProj B hX hS f U).toLRSHom.toHom.c)
 
 /-- The normalized representative `x - p^* σ_T^* x` of a Picard class of `X_T`. -/
-def normalize (T : BigFppfOver B S hS) (x : picardAt B hX hS f T) : picardAt B hX hS f T :=
+def normalize (T : AlgebraicGeometry.BigFppfOver B S hS) (x : picardAt B hX hS f T) : picardAt B hX hS f T :=
   x - Stacks.Picard.schemePullbackClass (baseChangeProj B hX hS f T)
     (Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ T) x)
 
 /-- The normalized representative is normalized. -/
-theorem schemePullbackClass_baseChangeSection_normalize (T : BigFppfOver B S hS)
+theorem schemePullbackClass_baseChangeSection_normalize (T : AlgebraicGeometry.BigFppfOver B S hS)
     (x : picardAt B hX hS f T) :
     Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ T)
       (normalize B hX hS f σ hσ T x) = 0 := by
@@ -55,7 +55,7 @@ theorem schemePullbackClass_baseChangeSection_normalize (T : BigFppfOver B S hS)
 
 include hOiso in
 /-- The normalized representative has the same image in the Picard functor. -/
-theorem toPicardFunctorHom_normalize (T : BigFppfOver B S hS) (x : picardAt B hX hS f T) :
+theorem toPicardFunctorHom_normalize (T : AlgebraicGeometry.BigFppfOver B S hS) (x : picardAt B hX hS f T) :
     toPicardFunctorHom B hX hS f T (normalize B hX hS f σ hσ T x) =
       toPicardFunctorHom B hX hS f T x := by
   rw [normalize, map_sub, sub_eq_self]
@@ -65,7 +65,7 @@ theorem toPicardFunctorHom_normalize (T : BigFppfOver B S hS) (x : picardAt B hX
 include hOiso in
 /-- **Two normalized Picard classes with the same image in the Picard functor are equal**
 ([Stacks, Tag 0B9N]). -/
-theorem eq_of_toPicardFunctorHom_eq_of_normalized (T : BigFppfOver B S hS)
+theorem eq_of_toPicardFunctorHom_eq_of_normalized (T : AlgebraicGeometry.BigFppfOver B S hS)
     {x x' : picardAt B hX hS f T}
     (h : toPicardFunctorHom B hX hS f T x = toPicardFunctorHom B hX hS f T x')
     (hx : Stacks.Picard.schemePullbackClass (baseChangeSection B hX hS f σ hσ T) x = 0)

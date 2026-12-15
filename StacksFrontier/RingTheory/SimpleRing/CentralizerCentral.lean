@@ -15,6 +15,7 @@ tensor factor) and simple (`Subalgebra.centralizer_isSimple`).
 
 @[expose] public section
 
+namespace Stacks
 variable {F A : Type*} [Field F] [Ring A] [Algebra F A]
   [Algebra.IsCentral F A] [IsSimpleRing A] [FiniteDimensional F A]
 
@@ -24,7 +25,7 @@ theorem Subalgebra.isCentral_centralizer_of_isCentral (B : Subalgebra F A) [IsSi
     [Algebra.IsCentral F B] :
     Algebra.IsCentral F (Subalgebra.centralizer F (B : Set A)) := by
   have : Nontrivial B := ⟨1, 0, fun h ↦ one_ne_zero (α := A) (congrArg Subtype.val h)⟩
-  have := Algebra.IsCentral.of_algEquiv F _ _ B.tensorCentralizerEquiv
+  have := Algebra.IsCentral.of_algEquiv F _ _ (tensorCentralizerEquiv B)
   exact Algebra.IsCentral.right_of_tensor_of_field F B _
 
 /-- **Stacks 074U**, parenthetical claim: the centralizer `C` of a central simple subalgebra `B`
@@ -35,4 +36,5 @@ theorem Subalgebra.isCentral_isSimpleRing_centralizer (B : Subalgebra F A) [IsSi
     [Algebra.IsCentral F B] :
     Algebra.IsCentral F (Subalgebra.centralizer F (B : Set A)) ∧
       IsSimpleRing (Subalgebra.centralizer F (B : Set A)) :=
-  ⟨B.isCentral_centralizer_of_isCentral, B.centralizer_isSimple⟩
+  ⟨(isCentral_centralizer_of_isCentral B), (centralizer_isSimple B)⟩
+end Stacks

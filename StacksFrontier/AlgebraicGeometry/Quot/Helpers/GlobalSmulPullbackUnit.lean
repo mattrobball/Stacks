@@ -21,15 +21,17 @@ morphism of thickenings.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The unit of `f^* ⊣ f_*` carries multiplication by `h^♯ x` to multiplication by
 `(f ≫ h)^♯ x`**: the direct image of multiplication by the pulled-back function on `f^*𝓜` is
@@ -56,3 +58,4 @@ theorem modulePullbackAdjunction_unit_comp_map_globalSmul {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,7 +58,7 @@ universe u v w x y z x' y' z'
 
 namespace Stacks.Discriminant
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- A pure tensor whose target factor vanishes is zero. This complements
 `Stacks.Discriminant.dualizingModule.zero_tmul` on the other factor, and lets a rewrite stay

@@ -109,7 +109,7 @@ theorem exists_chart_basicOpen (i : F ⟶ X) [IsImmersion i] (U : ConormalChart 
     (f : Γ(F, i ⁻¹ᵁ U.val.val)) :
     ∃ V : ConormalChart i, i ⁻¹ᵁ V.val.val = F.basicOpen f ∧ V.val.val ≤ U.val.val := by
   obtain ⟨a, ha⟩ := AlgebraicGeometry.app_surjective_of_closedRestriction i U.val
-    (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property) f
+    (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property) f
   refine ⟨⟨⟨X.basicOpen a, U.val.property.basicOpen a⟩, (X.basicOpen_le a).trans U.property⟩, ?_,
     X.basicOpen_le a⟩
   calc i ⁻¹ᵁ X.basicOpen a = F.basicOpen ((i.app U.val.val) a) := Scheme.preimage_basicOpen i a
@@ -119,7 +119,7 @@ theorem exists_chart_basicOpen (i : F ⟶ X) [IsImmersion i] (U : ConormalChart 
 private theorem isAffineOpen_preimage_chart (i : F ⟶ X) [IsImmersion i] (U : ConormalChart i) :
     IsAffineOpen (i ⁻¹ᵁ U.val.val) :=
   isAffineOpen_preimage_of_closedRestriction i U.val
-    (isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)
+    (AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i U.val.val U.property)
 
 /-- Two charts containing the image of a point have a chart around it inside both. -/
 private theorem exists_chart_le_inf (i : F ⟶ X) [IsImmersion i] (C D : ConormalChart i) (x : F)
@@ -165,13 +165,13 @@ theorem commonChartOpens_eq_right (C : CommonChart j j') :
 chart, that chart lying in the coborder of its range. -/
 theorem isClosedImmersion_commonChart_left (C : CommonChart j j') :
     IsClosedImmersion (j.resLE C.left.val.val (j ⁻¹ᵁ C.left.val.val) le_rfl) :=
-  isClosedImmersion_resLE_of_le_coborderRange j C.left.val.val C.left.property
+  AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange j C.left.val.val C.left.property
 
 /-- The second immersion restricts to a closed immersion over the chart on its side of a common
 chart. -/
 theorem isClosedImmersion_commonChart_right (C : CommonChart j j') :
     IsClosedImmersion (j'.resLE C.right.val.val (j' ⁻¹ᵁ C.right.val.val) le_rfl) :=
-  isClosedImmersion_resLE_of_le_coborderRange j' C.right.val.val C.right.property
+  AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange j' C.right.val.val C.right.property
 
 /-- The open of a common chart is affine, being the preimage of a chart. -/
 theorem isAffineOpen_commonChartOpens (C : CommonChart j j') :

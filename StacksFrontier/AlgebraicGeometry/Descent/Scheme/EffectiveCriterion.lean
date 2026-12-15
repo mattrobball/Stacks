@@ -77,6 +77,7 @@ consequences of the two base components of the gluing isomorphisms.
 * [Stacks Project, Tag 023Z](https://stacks.math.columbia.edu/tag/023Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -84,14 +85,15 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-! ### The gluing isomorphism on the literal fibre products -/
 
 section Base
 
-variable {ι : Type v} {S : Scheme.{u}} {Y : ι → Scheme.{u}} {g : ∀ i, Y i ⟶ S}
+variable {ι : Type v} {S : AlgebraicGeometry.Scheme.{u}} {Y : ι → AlgebraicGeometry.Scheme.{u}} {g : ∀ i, Y i ⟶ S}
 
 end Base
 
@@ -99,7 +101,7 @@ end Base
 
 section Single
 
-variable {S X : Scheme.{u}} {a : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
   {D E : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)}
 
 /-- The map induced on the sources of the gluing isomorphisms by a morphism of the underlying
@@ -254,7 +256,7 @@ end Single
 
 section Canonical
 
-variable {S X : Scheme.{u}} (f : X ⟶ S) (U : Over S)
+variable {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : Over S)
 
 /-- The pullback functor used to form the canonical descent datum. -/
 abbrev canonicalPullbackFunctor :
@@ -278,7 +280,7 @@ private lemma canonicalObjIso_inv_hom_left :
 
 /-- A morphism into the underlying scheme of a canonical descent datum is determined by its
 composites with the projection onto `U` and with the structure morphism to `X`. -/
-lemma canonical_hom_ext {W : Scheme.{u}}
+lemma canonical_hom_ext {W : AlgebraicGeometry.Scheme.{u}}
     {p q : W ⟶ (((canonicalFunctor f).obj U).obj ()).left}
     (h₁ : p ≫ canonicalProjection f U = q ≫ canonicalProjection f U)
     (h₂ : p ≫ (((canonicalFunctor f).obj U).obj ()).hom =
@@ -342,7 +344,7 @@ end Canonical
 
 section Criterion
 
-variable {S X : Scheme.{u}} {a : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S}
   {D : DescentData (S := S) (X := fun _ : Unit ↦ X) (fun _ ↦ a)}
 
 /-- **A descent datum of schemes relative to one morphism is effective as soon as its underlying
@@ -431,7 +433,7 @@ theorem isEffective_of_isPullback_prod (U : Over S) (φ : (D.obj ()).left ⟶ U.
 a canonical descent datum satisfies them, with `U` the scheme it is the canonical datum of and
 `φ` the projection onto `U`.  The conclusion is of course immediate for a canonical datum; what
 this records is that the criterion is not vacuous. -/
-theorem isEffective_canonicalFunctor_obj {S X : Scheme.{u}} (f : X ⟶ S) (U : Over S) :
+theorem isEffective_canonicalFunctor_obj {S X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : Over S) :
     ((canonicalFunctor f).obj U).IsEffective := by
   refine isEffective_of_isPullback U (canonicalProjection f U) ?_
     (canonicalFunctor_gluingPullbackIso_hom_snd_projection f U)
@@ -456,3 +458,4 @@ end AlgebraicGeometry.DescentData
 end
 
 end
+end Stacks

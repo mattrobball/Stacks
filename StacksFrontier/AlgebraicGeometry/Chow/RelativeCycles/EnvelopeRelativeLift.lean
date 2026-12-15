@@ -66,7 +66,7 @@ structure morphism of `A` rather than for the composite `q ≫ sB`. -/
 theorem exists_properPushforward_eq_of_isCompletelyDecomposed (C : ChowSituation.{u})
     {A B : Scheme.{u}} (sB : B ⟶ C.S) [LocallyOfFiniteType sB] (sA : A ⟶ C.S)
     [LocallyOfFiniteType sA] (q : A ⟶ B) [IsProper q] (hq : q ≫ sB = sA)
-    (hcd : IsCompletelyDecomposed q) (k : ℤ) (c : CycleGroup C sB k) :
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed q) (k : ℤ) (c : CycleGroup C sB k) :
     ∃ d : CycleGroup C sA k, properPushforward C sA sB q hq k d = c := by
   subst hq
   exact ⟨envelopeCycleLift C sB q hcd k c, envelopeCycleLift_pushforward C sB q hcd k c⟩
@@ -76,9 +76,9 @@ The morphism induced on the fibres over a point `s` of the base by a completely 
 morphism over the base is a base change of it, so Tag 0GTK applies. -/
 theorem isCompletelyDecomposed_inducedFiberMap {X Y S : Scheme.{u}} (sX : X ⟶ S)
     [LocallyOfFiniteType sX] (sY : Y ⟶ S) [LocallyOfFiniteType sY] (q : X ⟶ Y)
-    (hq : q ≫ sY = sX) (hcd : IsCompletelyDecomposed q) (s : S) :
-    IsCompletelyDecomposed (inducedFiberMap sX sY q hq s) :=
-  IsCompletelyDecomposed.of_isPullback (isPullback_inducedFiberMap sX sY q hq s) hcd
+    (hq : q ≫ sY = sX) (hcd : AlgebraicGeometry.IsCompletelyDecomposed q) (s : S) :
+    AlgebraicGeometry.IsCompletelyDecomposed (inducedFiberMap sX sY q hq s) :=
+  AlgebraicGeometry.IsCompletelyDecomposed.of_isPullback (isPullback_inducedFiberMap sX sY q hq s) hcd
 
 /-- **Lifting a relative cycle along an envelope over a discrete valuation ring.** Let `R` be a
 discrete valuation ring, let `g : Y ⟶ Spec R` be locally of finite type and quasi-compact and
@@ -87,7 +87,7 @@ let `p : Y' ⟶ Y` be proper and completely decomposed. Every relative `e`-cycle
 theorem exists_isRelativeCycle_properPushforwardFamily_eq {R : Type u} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {Y Y' : Scheme.{u}} (g : Y ⟶ Spec (.of R))
     [LocallyOfFiniteType g] [QuasiCompact g] (p : Y' ⟶ Y) [IsProper p]
-    (hcd : IsCompletelyDecomposed p) (e : ℕ) {β : FamilyOfCycles g e}
+    (hcd : AlgebraicGeometry.IsCompletelyDecomposed p) (e : ℕ) {β : FamilyOfCycles g e}
     (hβ : IsRelativeCycle g e β) :
     ∃ β' : FamilyOfCycles (p ≫ g) e, IsRelativeCycle (p ≫ g) e β' ∧
       properPushforwardFamily (p ≫ g) g p rfl e β' = β := by

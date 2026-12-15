@@ -114,9 +114,11 @@ unramifiedness of the integral closures, using that the localization of the inte
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- A ring with a nonunit `π`, no power of which is zero, in which every nonzero element is a unit
 times a power of `π`, is a discrete valuation ring with uniformizer `π`. -/
@@ -152,7 +154,7 @@ theorem of_forall_eq_unit_mul_pow {R : Type*} [CommRing R] {π : R} (hπ : ¬IsU
       calc π * (u * v * π ^ (n + m)) = u * v * π ^ (n + m + 1) := by ring
         _ = 1 := this.symm
     exact IsUnit.of_mul_eq_one _ h2
-  refine ⟨hdom, ofHasUnitMulPowIrreducibleFactorization ⟨π, hirr, fun {x} hx => ?_⟩, hirr⟩
+  refine ⟨hdom, IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization ⟨π, hirr, fun {x} hx => ?_⟩, hirr⟩
   obtain ⟨n, u, hu, rfl⟩ := hfac x hx
   exact ⟨n, hu.unit, by rw [mul_comm]; rfl⟩
 
@@ -204,6 +206,7 @@ theorem isDiscreteValuationRing_of_maximalIdeal_eq_span {π : S}
 end IsLocalRing
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 variable {A S : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   [CommRing S] [IsLocalRing S] [Algebra A S] [IsLocalHom (algebraMap A S)]
@@ -219,7 +222,7 @@ theorem of_formallyUnramified {ϖ : A} (hϖ : Irreducible ϖ) :
   have : IsNoetherianRing S := Algebra.EssFiniteType.isNoetherianRing A S
   have hπ : maximalIdeal S = Ideal.span {algebraMap A S ϖ} := by
     rw [← Algebra.FormallyUnramified.map_maximalIdeal (R := A),
-      (irreducible_iff_uniformizer ϖ).mp hϖ, Ideal.map_span, Set.image_singleton]
+      (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ, Ideal.map_span, Set.image_singleton]
   have hreg : IsSMulRegular S (algebraMap A S ϖ) :=
     IsSMulRegular.of_flat (IsSMulRegular.of_right_eq_zero_of_smul fun x hx =>
       (mul_eq_zero.mp hx).resolve_left hϖ.ne_zero)
@@ -259,6 +262,7 @@ theorem of_forall_mem_subalgebra {R : Type*} [CommRing R] [Algebra A R]
 end IsDiscreteValuationRing
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 open scoped TensorProduct
 
@@ -1068,3 +1072,4 @@ theorem isUnramifiedWithRespectTo_trans
   exact Algebra.IsUnramifiedAt.comp q P
 
 end IsDiscreteValuationRing
+end Stacks

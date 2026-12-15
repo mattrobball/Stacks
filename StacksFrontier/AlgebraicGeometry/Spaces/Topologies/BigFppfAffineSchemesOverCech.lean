@@ -30,39 +30,41 @@ schemes over `V` cover it, so the base change presheaf takes finite coproducts t
   the affine schemes over `V`).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inclusions of a finite coproduct of schemes form an fppf covering family.** -/
 lemma Scheme.ofArrows_mem_fppfPrecoverage_of_isColimit {I : Type*} [Finite I]
-    {X : I → Scheme.{u}} {c : Cofan X} (hc : IsColimit c) :
-    Presieve.ofArrows X c.inj ∈ Scheme.fppfPrecoverage c.pt := by
+    {X : I → AlgebraicGeometry.Scheme.{u}} {c : Cofan X} (hc : IsColimit c) :
+    Presieve.ofArrows X c.inj ∈ AlgebraicGeometry.Scheme.fppfPrecoverage c.pt := by
   have hI : Small.{u} I := Countable.toSmall I
-  have hι : ∀ i, IsOpenImmersion (c.inj i) := fun i => by
+  have hι : ∀ i, AlgebraicGeometry.IsOpenImmersion (c.inj i) := fun i => by
     have h := IsColimit.comp_coconePointUniqueUpToIso_hom (colimit.isColimit
       (Discrete.functor X)) hc ⟨i⟩
     change colimit.ι (Discrete.functor X) ⟨i⟩ ≫ _ = c.inj i at h
     rw [← h]
     infer_instance
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun x => ?_, fun i => ⟨inferInstance, inferInstance⟩⟩
   obtain ⟨i, y, hy⟩ := Concrete.isColimit_exists_rep _
-    (isColimitOfPreserves Scheme.forgetToTop hc) x
+    (isColimitOfPreserves AlgebraicGeometry.Scheme.forgetToTop hc) x
   exact ⟨i.as, y, hy⟩
 
 /-- **A family of schemes over `S` whose underlying schemes form an fppf covering family
 generates a covering sieve of the big fppf site over `S`.** -/
 lemma BigFppfOver.ofArrows_mem_topology_of_mem_fppfPrecoverage (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS} {I : Type*}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS} {I : Type*}
     {Y : I → BigFppfOver B S hS} (g : ∀ i, Y i ⟶ U)
     (h : Presieve.ofArrows (fun i => (BigFppfOver.toScheme B S hS).obj (Y i))
         (fun i => (BigFppfOver.toScheme B S hS).map (g i)) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme B S hS).obj U)) :
     Sieve.ofArrows Y g ∈ BigFppfOver.topology B S hS U := by
   rw [BigFppfOver.topology, GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   refine Precoverage.generate_mem_toGrothendieck ?_
@@ -70,7 +72,7 @@ lemma BigFppfOver.ofArrows_mem_topology_of_mem_fppfPrecoverage (B : BigFppfSite.
 
 namespace BigFppfSpaceSite.AffineSchemesOver
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces} {V : BigFppfSpaceOver T X}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces} {V : BigFppfSpaceOver T X}
 
 /-- **A family of affine schemes over `V` whose underlying schemes generate a covering sieve of
 the big fppf site of schemes generates a covering sieve of the induced topology.** -/
@@ -101,11 +103,11 @@ theorem ofArrows_mem_topology {W : AffineSchemesOver T V} {I : Type*}
   · exact Over.OverMorphism.ext (Over.OverMorphism.ext (Category.id_comp _).symm)
 
 variable (V₀ : T.Schemes)
-  (hV₀ : IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
+  (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj V₀))
   (e : (schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj V₀ ≅ V.left)
 
 /-- The functor taking an affine scheme over `V` to its underlying scheme. -/
-noncomputable abbrev toSchemeFunctor : AffineSchemesOver T V ⥤ Scheme.{u} :=
+noncomputable abbrev toSchemeFunctor : AffineSchemesOver T V ⥤ AlgebraicGeometry.Scheme.{u} :=
   toAffineOverScheme V₀ e ⋙ (isAffineOverScheme T V₀).ι ⋙ Over.forget V₀ ⋙
     BigFppfOver.toScheme T.schemeSite S T.scheme_mem
 
@@ -158,33 +160,33 @@ theorem faithfullyFlat_sigmaDesc {A : AffineSchemesOver T V} (E : PreZeroHyperco
     (hfppf : Presieve.ofArrows
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (E.X i).obj.left)
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map (E.f i).hom.left) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.obj.left)) :
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.obj.left)) :
     letI := finitaryExtensive V₀ e hV₀
-    letI := ((ringPresheaf (T := T) (V := V)).map (Sigma.desc E.f).op).hom.toAlgebra
+    letI := ((ringPresheaf (T := T) (V := V)).map (Limits.Sigma.desc E.f).op).hom.toAlgebra
     Module.FaithfullyFlat ((ringPresheaf (T := T) (V := V)).obj (op A))
       ((ringPresheaf (T := T) (V := V)).obj (op (∐ E.X))) := by
   let := finitaryExtensive V₀ e hV₀
-  let := ((ringPresheaf (T := T) (V := V)).map (Sigma.desc E.f).op).hom.toAlgebra
+  let := ((ringPresheaf (T := T) (V := V)).map (Limits.Sigma.desc E.f).op).hom.toAlgebra
   let G := toSchemeFunctor V₀ e
-  have : IsAffine (G.obj A) := A.property
-  have : IsAffine (G.obj (∐ E.X)) := (∐ E.X).property
-  rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff] at hfppf
+  have : AlgebraicGeometry.IsAffine (G.obj A) := A.property
+  have : AlgebraicGeometry.IsAffine (G.obj (∐ E.X)) := (∐ E.X).property
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hfppf
   have : Small.{u} E.I₀ := Countable.toSmall _
-  have : ∀ i, Flat (G.map (E.f i)) := fun i => (hfppf.2 i).1
-  have hmap : G.map (Sigma.desc E.f) =
-      inv (sigmaComparison G E.X) ≫ Sigma.desc (fun i => G.map (E.f i)) := by
+  have : ∀ i, AlgebraicGeometry.Flat (G.map (E.f i)) := fun i => (hfppf.2 i).1
+  have hmap : G.map (Limits.Sigma.desc E.f) =
+      inv (sigmaComparison G E.X) ≫ Limits.Sigma.desc (fun i => G.map (E.f i)) := by
     rw [IsIso.eq_inv_comp, sigmaComparison_map_desc]
-  have : Flat (G.map (Sigma.desc E.f)) := by rw [hmap]; infer_instance
-  have : Surjective (G.map (Sigma.desc E.f)) := ⟨fun x => by
+  have : AlgebraicGeometry.Flat (G.map (Limits.Sigma.desc E.f)) := by rw [hmap]; infer_instance
+  have : AlgebraicGeometry.Surjective (G.map (Limits.Sigma.desc E.f)) := ⟨fun x => by
     obtain ⟨i, y, rfl⟩ := hfppf.1 x
     refine ⟨G.map (Sigma.ι E.X i) y, ?_⟩
-    change (G.map (Sigma.ι E.X i) ≫ G.map (Sigma.desc E.f)) y = _
+    change (G.map (Sigma.ι E.X i) ≫ G.map (Limits.Sigma.desc E.f)) y = _
     rw [← G.map_comp, Sigma.ι_comp_desc]
     rfl⟩
-  have h0 : (G.map (Sigma.desc E.f)).appTop.hom.FaithfullyFlat :=
+  have h0 : (G.map (Limits.Sigma.desc E.f)).appTop.hom.FaithfullyFlat :=
     faithfullyFlat_appTop_of_flat_of_surjective _
   let : Algebra Γ(G.obj A, ⊤) Γ(G.obj (∐ E.X), ⊤) :=
-    (G.map (Sigma.desc E.f)).appTop.hom.toAlgebra
+    (G.map (Limits.Sigma.desc E.f)).appTop.hom.toAlgebra
   have h0' : Module.FaithfullyFlat Γ(G.obj A, ⊤) Γ(G.obj (∐ E.X), ⊤) :=
     (RingHom.faithfullyFlat_algebraMap_iff).2 h0
   let : Algebra (ULift.{u + 1} Γ(G.obj A, ⊤)) (ULift.{u + 1} Γ(G.obj (∐ E.X), ⊤)) :=
@@ -211,7 +213,7 @@ theorem faithfullyFlat_sigmaDesc {A : AffineSchemesOver T V} (E : PreZeroHyperco
   case e'_5 =>
     ext a
     refine (RingEquiv.eq_symm_apply (ringIso (∐ E.X)).commRingCatIsoToRingEquiv).2 ?_
-    exact congrArg (fun φ => φ.hom a) (ringIso_hom_naturality (Sigma.desc E.f))
+    exact congrArg (fun φ => φ.hom a) (ringIso_hom_naturality (Limits.Sigma.desc E.f))
 
 include hV₀ in
 /-- **Stacks 03FJ on the affine schemes over an affine object `V`**: the base change presheaf
@@ -224,7 +226,7 @@ theorem isZero_cechCohomology_baseChangePresheaf_succ {W₀ : AffineSchemesOver 
     (hfppf : Presieve.ofArrows
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj (E.X i).obj.left)
         (fun i => (BigFppfOver.toScheme T.schemeSite S T.scheme_mem).map (E.f i).hom.left) ∈
-      Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.obj.left))
+      AlgebraicGeometry.Scheme.fppfPrecoverage ((BigFppfOver.toScheme T.schemeSite S T.scheme_mem).obj A.obj.left))
     (p : ℕ) :
     letI := hasFiniteLimits V₀ e hV₀
     IsZero (Stacks.CechSite.cechCohomology E ((Stacks.TerminalBaseChange.baseChangePresheaf.{u + 1}
@@ -241,3 +243,4 @@ end BigFppfSpaceSite.AffineSchemesOver
 end AlgebraicGeometry
 
 end
+end Stacks

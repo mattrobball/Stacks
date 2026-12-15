@@ -54,6 +54,7 @@ The epimorphism criterion of step 1 is local surjectivity on sections
 * [Stacks Project, Tag 0H98](https://stacks.math.columbia.edu/tag/0H98)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -64,13 +65,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CategoryTheory.FilteredColimitCokernelPresentation (IsCompactDiagram
   exists_isColimit_cokernel)
 
 universe u v₁ u₁
 
 namespace AlgebraicGeometry.Space.FpAssembly
+open scoped _root_.AlgebraicGeometry
 
 section Site
 
@@ -127,11 +129,12 @@ end Site
 end AlgebraicGeometry.Space.FpAssembly
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open FpAssembly
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 section Generators
 
@@ -196,7 +199,7 @@ theorem exists_isColimit_epi_of_isLocallyFpGenerated (M : Modules.{u, u} B S hS 
       let _ := inst
       ∃ (_ : IsFiltered I) (H : I ⥤ Modules.{u, u} B S hS X hX) (c : Cocone H) (e : c.pt ⟶ M),
         (∀ i, (H.obj i).IsFinitePresentation) ∧ Nonempty (IsColimit c) ∧ Epi e ∧
-          c.pt.IsQuasicoherentOnSite := by
+          (Stacks.SheafOfModules.IsQuasicoherentOnSite c.pt) := by
   classical
   obtain ⟨A, G, hG, ψ, hlift⟩ := exists_family_isFinitePresentation B S hS hX M
   let F : Discrete A ⥤ Modules.{u, u} B S hS X hX := Discrete.functor G
@@ -251,9 +254,9 @@ Stacks 07U7 for the compactness and Stacks 0H98 for the cokernels, concludes. -/
 theorem exists_isFilteredColimit_isFinitePresentation_essentiallySmall
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (hgen : ∀ K : Modules.{u, u} B S hS X hX, K.IsQuasicoherentOnSite →
+    (hgen : ∀ K : Modules.{u, u} B S hS X hX, (Stacks.SheafOfModules.IsQuasicoherentOnSite K) →
       IsLocallyFpGenerated B S hS hX K)
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X hX) (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (K : Type (u + 1)) (inst : Category.{u} K),
       let _ := inst
       ∃ (_ : IsFiltered K) (_ : EssentiallySmall.{u} K) (D : K ⥤ Modules.{u, u} B S hS X hX)
@@ -267,7 +270,7 @@ theorem exists_isFilteredColimit_isFinitePresentation_essentiallySmall
   have : LocallySmall.{u} (Modules.{u, u} B S hS X hX) := hgr.locallySmall
   obtain ⟨I, instI, hfilI, H, cH, e, hHfp, ⟨hcolH⟩, hepie, hqcH⟩ :=
     exists_isColimit_epi_of_isLocallyFpGenerated B S hS hX F (hgen F hF)
-  have hkerqc : (kernel e).IsQuasicoherentOnSite :=
+  have hkerqc : (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel e)) :=
     isQuasicoherentOnSite_kernel_of_isCartesian B S hS X hX e
       (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS X hX)
   obtain ⟨J, instJ, hfilJ, G, cG, e', hGfp, ⟨hcolG⟩, hepie', -⟩ :=
@@ -299,3 +302,4 @@ theorem exists_isFilteredColimit_isFinitePresentation_essentiallySmall
 end AlgebraicGeometry.Space
 
 end
+end Stacks

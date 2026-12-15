@@ -56,9 +56,10 @@ instantiation used below.
   projections of any 2-fibre product of the cospan jointly detect 2-morphisms into its apex.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
@@ -195,6 +196,7 @@ noncomputable def isTwoFibreProduct_twoFibreProductSquare (f : X ⟶ Z) (g : Y �
 end CategoryTheory.CatFiberedInGroupoids
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe v₁' v₂' u₁' u₂'
 
@@ -219,7 +221,7 @@ end CategoryTheory.Bicategory
 
 namespace CategoryTheory.CatFiberedInGroupoids
 
-open CategoryTheory.Bicategory
+open CategoryTheory.Bicategory _root_.CategoryTheory.Bicategory
 
 universe v₁ v₂ u₁ u₂
 
@@ -305,3 +307,4 @@ noncomputable def isFinalTwoCommSq_twoFibreProductSquare (f : X ⟶ Z) (g : Y �
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

@@ -77,17 +77,19 @@ chart. `AlgebraicGeometry.Space.pointTopology` is made a local instance.
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points of an étale scheme chart -/
 
@@ -167,7 +169,7 @@ chart. -/
 noncomputable abbrev chartFlatLocus (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
     (F : Modules.{u, u} B S hS X hX) (d : ChartDiagram B S hS X Y f) :
     Set (etaleChartScheme B S hS d.U) :=
-  _root_.AlgebraicGeometry.flatLocus ((BigFppfOver.toScheme B S hS).map d.g)
+  AlgebraicGeometry.flatLocus ((BigFppfOver.toScheme B S hS).map d.g)
     (chartModule B S hS hX F d.U)
 
 /-- Flatness over the target on a commuting square of étale scheme charts is flatness at every
@@ -182,7 +184,7 @@ theorem isFlatOverOnChartDiagram_iff (hX : IsAlgebraicSpace B S hS X) {f : X ⟶
 finite presentation is locally of finite presentation. -/
 theorem locallyOfFinitePresentation_chartDiagram {f : X ⟶ Y}
     (hf : IsLocallyOfFinitePresentation B S hS f) (d : ChartDiagram B S hS X Y f) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d.g) :=
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map d.g) :=
   hf d.U.obj.left d.V.obj.left d.U.obj.hom d.V.obj.hom d.g d.U.property d.V.property
     d.comm.symm
 
@@ -198,7 +200,7 @@ theorem isOpen_chartFlatLocus (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
   have := locallyOfFinitePresentation_chartDiagram B S hS hf d
   have := hqc d.U
   have := hft d.U
-  exact _root_.AlgebraicGeometry.isOpen_flatLocus
+  exact AlgebraicGeometry.isOpen_flatLocus
     ((BigFppfOver.toScheme B S hS).map d.g) (chartModule B S hS hX F d.U) (hwa d.V)
 
 /-- The relative flat locus of a module on an algebraic space: the set of points `x` of the
@@ -282,7 +284,7 @@ theorem isFinitePresentation_restrict_chartFlatLocus (hX : IsAlgebraicSpace B S 
   have := locallyOfFinitePresentation_chartDiagram B S hS hf d
   have := hqc d.U
   have := hft d.U
-  exact _root_.AlgebraicGeometry.isFinitePresentation_restrict_of_subset_flatLocus
+  exact isFinitePresentation_restrict_of_subset_flatLocus
     ((BigFppfOver.toScheme B S hS).map d.g) (chartModule B S hS hX F d.U) (hwa d.V)
     _ Set.Subset.rfl
 
@@ -296,12 +298,13 @@ theorem isFlatOver_restrict_chartFlatLocus (hX : IsAlgebraicSpace B S hS X)
     (d : ChartDiagram B S hS X Y f) :
     letI Z : (etaleChartScheme B S hS d.U).Opens :=
       ⟨chartFlatLocus B S hS hX F d, isOpen_chartFlatLocus B S hS hX F hf hqc hft hwa d⟩
-    _root_.AlgebraicGeometry.IsFlatOver
+    AlgebraicGeometry.IsFlatOver
       (Z.ι ≫ (BigFppfOver.toScheme B S hS).map d.g).toLRSHom.toShHom
       ((chartModule B S hS hX F d.U).restrict Z.ι) :=
-  _root_.AlgebraicGeometry.isFlatOver_restrict_of_subset_flatLocus
+  isFlatOver_restrict_of_subset_flatLocus
     ((BigFppfOver.toScheme B S hS).map d.g) (chartModule B S hS hX F d.U) _ Set.Subset.rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

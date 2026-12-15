@@ -89,15 +89,17 @@ complex is `d_1 + (-1)^p d_2`.
 * [Stacks Project, Tag 09WI](https://stacks.math.columbia.edu/tag/09WI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 /-! ### The differential of a product total complex -/
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 /-- The component in `K^{0, q}` of the differential of the product total complex, for any
 degree `q'` with `q' + 1 = q`. -/
@@ -105,11 +107,11 @@ lemma productTotal_d_apply_zero
     (K : HomologicalComplex₂ AddCommGrpCat.{v} (ComplexShape.up ℕ) (ComplexShape.up ℤ))
     (n m q q' : ℤ) (hnm : n + 1 = m) (hq : q' + 1 = q)
     (h : ((0 : ℕ) : ℤ) + q = m) (h' : ((0 : ℕ) : ℤ) + q' = n)
-    (x : K.productTotalX n) :
-    K.productTotal.d n m x ⟨(0, q), h⟩ = (K.X 0).d q' q (x ⟨(0, q'), h'⟩) := by
+    (x : (productTotalX K n)) :
+    (productTotal K).d n m x ⟨(0, q), h⟩ = (K.X 0).d q' q (x ⟨(0, q'), h'⟩) := by
   subst m
   rw [HomologicalComplex₂.productTotal_d]
-  exact K.productTotalD_apply_zero_left n x q q' hq h h'
+  exact (productTotalD_apply_zero_left K n x q q' hq h h')
 
 /-- The component in `K^{p + 1, q}` of the differential of the product total complex, for any
 degree `q'` with `q' + 1 = q`. -/
@@ -117,19 +119,20 @@ lemma productTotal_d_apply_succ
     (K : HomologicalComplex₂ AddCommGrpCat.{v} (ComplexShape.up ℕ) (ComplexShape.up ℤ))
     (n m : ℤ) (p : ℕ) (q q' : ℤ) (hnm : n + 1 = m) (hq : q' + 1 = q)
     (h : ((p + 1 : ℕ) : ℤ) + q = m) (h' : ((p + 1 : ℕ) : ℤ) + q' = n)
-    (x : K.productTotalX n) :
-    K.productTotal.d n m x ⟨(p + 1, q), h⟩ =
+    (x : (productTotalX K n)) :
+    (productTotal K).d n m x ⟨(p + 1, q), h⟩ =
       (K.d p (p + 1)).f q (x ⟨(p, q), by push_cast at h h' ⊢; omega⟩) +
         (-1 : ℤ) ^ (p + 1) • (K.X (p + 1)).d q' q (x ⟨(p + 1, q'), h'⟩) := by
   subst m
   rw [HomologicalComplex₂.productTotal_d]
-  exact K.productTotalD_apply_succ n x p q q' hq h h'
+  exact (productTotalD_apply_succ K n x p q q' hq h h')
 
 end HomologicalComplex₂
 
 /-! ### The Hom complex out of a chain complex -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -226,7 +229,7 @@ lemma exactAt_coyonedaComplex_of_homComplex (X : C) (I : CochainComplex C ℤ) (
 
 /-! ### The Hom complex out of a chain complex is a product total complex -/
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 /-- Evaluation of a degree-`n` cochain out of a chain complex `P` extended into non-positive
 degrees: such a cochain is determined by its components `P_p ⟶ I^q` with `p + q = n`. -/
@@ -370,7 +373,7 @@ term of the product total complex of the double complex `Hom(P_p, I^q)`**, the c
 column `p` and row `q` being twisted by the sign `CochainComplex.HomBicomplex.sign p q`. -/
 def homProductTotalEquiv (P : ChainComplex C ℕ) (I : CochainComplex C ℤ) (n : ℤ) :
     Cochain (P.extend ComplexShape.embeddingDownNat) I n ≃+
-      (homProductDoubleComplex P I).productTotalX n :=
+      (HomologicalComplex₂.productTotalX (homProductDoubleComplex P I) n) :=
   (extendCochainEquiv P I n).trans
     (AddEquiv.piCongrRight fun i =>
       unitsZSmulAddEquiv (G := P.X i.val.1 ⟶ I.X i.val.2) (HomBicomplex.sign i.val.1 i.val.2))
@@ -381,7 +384,7 @@ lemma homProductTotalEquiv_d (P : ChainComplex C ℕ) (I : CochainComplex C ℤ)
     (n m : ℤ) (hnm : n + 1 = m)
     (z : Cochain (P.extend ComplexShape.embeddingDownNat) I n) :
     homProductTotalEquiv P I m (δ n m z) =
-      (homProductDoubleComplex P I).productTotal.d n m (homProductTotalEquiv P I n z) := by
+      (HomologicalComplex₂.productTotal (homProductDoubleComplex P I)).d n m (homProductTotalEquiv P I n z) := by
   apply funext
   rintro ⟨⟨p, q⟩, hpq⟩
   cases p with
@@ -400,7 +403,7 @@ lemma homProductTotalEquiv_d (P : ChainComplex C ℕ) (I : CochainComplex C ℤ)
 total complex of the double complex `Hom(P_p, I^q)`.** -/
 def homProductTotalIso (P : ChainComplex C ℕ) (I : CochainComplex C ℤ) :
     CochainComplex.HomComplex (P.extend ComplexShape.embeddingDownNat) I ≅
-      (homProductDoubleComplex P I).productTotal :=
+      (HomologicalComplex₂.productTotal (homProductDoubleComplex P I)) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n => (homProductTotalEquiv P I n).toAddCommGrpIso)
     fun n m h => by
@@ -412,6 +415,7 @@ end CochainComplex
 /-! ### Vanishing of `H^0` of a product total complex -/
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable (D : HomologicalComplex₂ AddCommGrpCat.{u} (ComplexShape.up ℕ) (ComplexShape.up ℤ))
 
@@ -454,7 +458,7 @@ lemma vertical_transport (p : ℕ) {q r : ℤ} (h : q + 1 = r) (x : (D.X p).X q)
 
 /-- The degree-`n` term of the product total complex of Stacks 0H0Q is the degree-`n` term of
 `Tot_π(D)`: the index `q` of a factor is determined by its index `p`. -/
-def cplxTotalEquiv (n : ℤ) : (toCplxCplx D).Tot n ≃+ D.productTotalX n where
+def cplxTotalEquiv (n : ℤ) : (toCplxCplx D).Tot n ≃+ (productTotalX D n) where
   toFun x i := CplxCplx.cast (toCplxCplx D) i.val.1 (by omega) (x i.val.1)
   invFun y p := y ⟨(p, n - p), by push_cast; ring⟩
   left_inv := by
@@ -486,7 +490,7 @@ lemma cplxTotalEquiv_apply (n : ℤ) (x : (toCplxCplx D).Tot n) (p : ℕ) (q : �
       CplxCplx.cast (toCplxCplx D) p (show n - (p : ℤ) = q by omega) (x p) := rfl
 
 /-- **The product total complex of Stacks 0H0Q is `Tot_π(D)`.** -/
-def cplxTotalComplexIso : cplxTotalComplex D ≅ D.productTotal := by
+def cplxTotalComplexIso : cplxTotalComplex D ≅ (productTotal D) := by
   refine HomologicalComplex.Hom.isoOfComponents
     (fun n => (cplxTotalEquiv D n).toAddCommGrpIso) ?_
   intro n n' hnn'
@@ -496,7 +500,7 @@ def cplxTotalComplexIso : cplxTotalComplex D ≅ D.productTotal := by
   change (toCplxCplx D).Tot n at x
   rintro ⟨⟨p, q⟩, h⟩
   obtain rfl : q = n - (p : ℤ) + 1 := by omega
-  change D.productTotal.d n (n + 1) (cplxTotalEquiv D n x) ⟨(p, n - (p : ℤ) + 1), h⟩ =
+  change (productTotal D).d n (n + 1) (cplxTotalEquiv D n x) ⟨(p, n - (p : ℤ) + 1), h⟩ =
     cplxTotalEquiv D (n + 1) ((toCplxCplx D).totalD n x) ⟨(p, n - (p : ℤ) + 1), h⟩
   rw [cplxTotalEquiv_apply]
   cases p with
@@ -517,7 +521,7 @@ def cplxTotalComplexIso : cplxTotalComplex D ≅ D.productTotal := by
 /-- **The total differential of Stacks 0H0Q is the differential of `Tot_π(D)`**, read through
 `cplxTotalEquiv`. -/
 lemma cplxTotalEquiv_totalD (n : ℤ) (x : (toCplxCplx D).Tot n) :
-    D.productTotal.d n (n + 1) (cplxTotalEquiv D n x) =
+    (productTotal D).d n (n + 1) (cplxTotalEquiv D n x) =
       cplxTotalEquiv D (n + 1) ((toCplxCplx D).totalD n x) := by
   have h := ConcreteCategory.congr_hom ((cplxTotalComplexIso D).hom.comm n (n + 1)) x
   rwa [cplxTotalComplex_d] at h
@@ -536,7 +540,7 @@ lemma internalCohomologyVanishes_of_exactAt (p : ℕ) (hD : (D.X p).ExactAt (-(p
 `p ≥ 0`. This is `CplxCplx.total_H0_eq_zero` (Stacks 0H0Q), transported along
 `cplxTotalComplexIso`. -/
 lemma productTotal_exactAt_zero (hD : ∀ p : ℕ, (D.X p).ExactAt (-(p : ℤ))) :
-    D.productTotal.ExactAt 0 := by
+    (productTotal D).ExactAt 0 := by
   refine HomologicalComplex.ExactAt.of_iso ?_ (cplxTotalComplexIso D)
   rw [HomologicalComplex.exactAt_iff' _ (-1) 0 1 (by simp) (by simp)]
   exact (ShortComplex.ab_exact_iff _).mpr fun x hx => (toCplxCplx D).total_H0_eq_zero
@@ -548,7 +552,7 @@ end HomologicalComplex₂
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-open CochainComplex CochainComplex.HomComplex
+open CochainComplex _root_.CochainComplex _root_.CochainComplex.HomComplex
 open scoped Simplicial
 
 attribute [local instance] HasDerivedCategory.standard
@@ -722,7 +726,7 @@ theorem subsingleton_hom_totalIntegerSheaf
         (componentRestrictionDerived S ⦋p⦌).obj K :=
       ((restrictAb S ⦋p⦌).mapDerivedCategoryFactors.app
         (totalKInjectiveModel S K)).symm ≪≫ (componentRestrictionDerived S ⦋p⦌).mapIso eI
-    exact (Iso.homCongr (Iso.refl _) ((shiftFunctor _ (-(p : ℤ))).mapIso α)).subsingleton
+    exact (Iso.homCongr (Iso.refl _) ((CategoryTheory.shiftFunctor _ (-(p : ℤ))).mapIso α)).subsingleton
   have hsub : Subsingleton ((CochainComplex.coyonedaComplex S.totalIntegerSheaf
       (totalKInjectiveModel S K)).homology 0) :=
     AddCommGrpCat.isZero_iff_subsingleton.1
@@ -754,12 +758,13 @@ theorem subsingleton_hom_totalIntegerSheaf_shift
   have := h p (i - p)
   have e : ((componentRestrictionDerived S ⦋p⦌).obj (K⟦i⟧))⟦-(p : ℤ)⟧ ≅
       ((componentRestrictionDerived S ⦋p⦌).obj K)⟦i - (p : ℤ)⟧ :=
-    (shiftFunctor _ (-(p : ℤ))).mapIso
+    (CategoryTheory.shiftFunctor _ (-(p : ℤ))).mapIso
         (((componentRestrictionDerived S ⦋p⦌).commShiftIso i).app K) ≪≫
-      (shiftFunctorAdd' _ i (-(p : ℤ)) (i - (p : ℤ)) (by omega)).symm.app
+      (CategoryTheory.shiftFunctorAdd' _ i (-(p : ℤ)) (i - (p : ℤ)) (by omega)).symm.app
         ((componentRestrictionDerived S ⦋p⦌).obj K)
   exact (Iso.homCongr (Iso.refl _) e).subsingleton
 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

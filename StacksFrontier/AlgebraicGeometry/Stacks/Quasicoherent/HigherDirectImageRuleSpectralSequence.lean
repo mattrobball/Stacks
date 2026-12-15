@@ -54,9 +54,10 @@ statement is no weaker than the source's.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u t s
 
@@ -116,3 +117,4 @@ alias smoothLocalHigherDirectImageCriterion := smoothLocalHigherDirectImageCrite
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

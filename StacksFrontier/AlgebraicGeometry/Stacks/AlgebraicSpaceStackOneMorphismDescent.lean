@@ -25,15 +25,17 @@ lift of each point, and its extension to `T` is `G`.
 * `AlgebraicGeometry.Stack.exists_hom_of_isEtaleCovering`: the gluing of 1-morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The fibres of the category of elements of a presheaf are discrete.** -/
 instance fibredCategory_fiber_hom_subsingleton (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -108,8 +110,8 @@ theorem imageInclusion_hmor :
     (isStack_fibredCategory B S hS T.obj T.property).isFibered
   intro U x y
   refine ⟨Presheaf.isLocallyInjective_of_injective _ _ fun g m₁ m₂ _ =>
-      (fibredCategory_fiber_hom_subsingleton _ (Functor.pullbackFiber _ x g.unop.hom)
-        (Functor.pullbackFiber _ y g.unop.hom)).elim m₁ m₂,
+      (fibredCategory_fiber_hom_subsingleton _ (CategoryTheory.Functor.pullbackFiber _ x g.unop.hom)
+        (CategoryTheory.Functor.pullbackFiber _ y g.unop.hom)).elim m₁ m₂,
     Presheaf.isLocallySurjective_of_surjective _ _ fun g n => ?_⟩
   let hF := (fibredCategory B S hS T.obj).property.isFibredOneMorphism (imageInclusion_comp_eq e)
   let n' := (hF.mapPullbackFiberIso x g.unop.hom).inv ≫ n ≫
@@ -131,8 +133,8 @@ theorem imageInclusion_hobj
       (isStack_fibredCategory B S hS T.obj T.property).isFibered
     ∀ (U : BigFppfOver B S hS) (x' : (fibredCategory B S hS T.obj).val.p.Fiber U),
       ∃ R ∈ (BigFppfOver.topology B S hS) U, ∀ ⦃V : BigFppfOver B S hS⦄ ⦃f : V ⟶ U⦄,
-        R.arrows f → (Functor.fiberFunctorOfCompEq (imageInclusion_comp_eq e) V).essImage
-          (Functor.pullbackFiber _ x' f) := by
+        R.arrows f → (CategoryTheory.Functor.fiberFunctorOfCompEq (imageInclusion_comp_eq e) V).essImage
+          (CategoryTheory.Functor.pullbackFiber _ x' f) := by
   have : (fibredCategory B S hS T.obj).val.p.IsFibered :=
     (isStack_fibredCategory B S hS T.obj T.property).isFibered
   rintro U ⟨⟨U₀, ⟨t⟩⟩, hU⟩
@@ -141,7 +143,7 @@ theorem imageInclusion_hobj
   obtain ⟨V, hV, y, hcov, hy⟩ := exists_cover_lift e he U₀ t
   refine ⟨Sieve.ofArrows V hV, hcov, ?_⟩
   rintro W f ⟨Y, h, _, ⟨k⟩, rfl⟩
-  set c := Functor.pullbackFiber (fibredCategory B S hS T.obj).val.p
+  set c := CategoryTheory.Functor.pullbackFiber (fibredCategory B S hS T.obj).val.p
     (⟨⟨U₀, ⟨t⟩⟩, rfl⟩ : (fibredCategory B S hS T.obj).val.p.Fiber U₀) (h ≫ hV k)
   have hpt : (e k).hom.app _ ((T' k).obj.map h.op (y k)) = T.obj.map (h ≫ hV k).op t :=
     (NatTrans.naturality_apply (e k).hom h.op (y k)).trans
@@ -159,7 +161,7 @@ theorem imageInclusion_hobj
   have hs : c.val.fiber.as = T.obj.map (eqToHom c.property).op (T.obj.map (h ≫ hV k).op t) := by
     rw [← Functor.map_comp_apply, ← op_comp, ← hπ]
     exact point_eq_of_hom.{u, 0} (T := T) π
-  let ψ : c ⟶ (Functor.fiberFunctorOfCompEq (imageInclusion_comp_eq e) W).obj a :=
+  let ψ : c ⟶ (CategoryTheory.Functor.fiberFunctorOfCompEq (imageInclusion_comp_eq e) W).obj a :=
     ⟨⟨eqToHom c.property, Discrete.eqToHom hs⟩,
         IsHomLift.of_fac' _ _ _ c.property rfl (by simp; rfl)⟩
   have hg := (fibredCategory B S hS T.obj).property.fiber_isGroupoid W
@@ -210,7 +212,7 @@ variable {𝒴 : AlgebraicStacks.{u, w} B S hS} {T : AlgebraicSpaces B S hS}
 /-- The identification of a point with itself is the identity. -/
 theorem φ_self (k : K) (V : BigFppfOver B S hS) (a : (T' k).obj.obj (Opposite.op V)) :
     D.φ k k V a a rfl = 𝟙 _ := by
-  have hp : 𝒴.val.val.p.IsFiberedInGroupoids := 𝒴.val.property
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.val.p) := 𝒴.val.property
   have := D.isHomLift k k V a a rfl
   have : IsIso (D.φ k k V a a rfl) := hp.isIso_of_isHomLift_isIso (𝟙 V) _
   rw [← cancel_mono (D.φ k k V a a rfl), Category.id_comp, D.cocycle]
@@ -382,14 +384,14 @@ theorem exists_hom_of_isEtaleCovering
           G.hom.hom.map (eltHom.{u, w} (T := T) (𝟙 V) (eq_map_id h)) ≫
             (ψ l).hom.hom.app (elt.{u, w} (T' l) V b) := by
   obtain ⟨h𝒴, ⟨hst, -⟩, -⟩ := 𝒴.property
-  let H := Functor.Stackification.extendGroupoid (fibredCategory B S hS _).property
+  let H := CategoryTheory.Functor.Stackification.extendGroupoid (fibredCategory B S hS _).property
     (fibredCategory B S hS T.obj).property (isStack_fibredCategory B S hS T.obj
         T.property) 𝒴.val.property hst
     (imageInclusion_comp_eq e) D.gluedFunctor_comp_eq (imageInclusion_hmor e)
     (imageInclusion_hobj e he)
   have hH : H ⋙ 𝒴.val.val.p = (fibredCategory B S hS T.obj).val.p :=
-    Functor.Stackification.extendGroupoid_comp_eq _ _ _ _ _ _ _ _ _
-  let un := Functor.Stackification.unitGroupoid (fibredCategory B S hS _).property
+    CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq _ _ _ _ _ _ _ _ _
+  let un := CategoryTheory.Functor.Stackification.unitGroupoid (fibredCategory B S hS _).property
     (fibredCategory B S hS T.obj).property (isStack_fibredCategory B S hS T.obj
         T.property) 𝒴.val.property hst
     (imageInclusion_comp_eq e) D.gluedFunctor_comp_eq (imageInclusion_hmor e)
@@ -435,7 +437,7 @@ theorem exists_hom_of_isEtaleCovering
     ⟨⟨{ app := ψapp k
         naturality := fun _ _ κ => hψnat k κ
         isHomLift' := fun o => by
-          have h₁ := Functor.Stackification.isHomLift_unitGroupoid_app
+          have h₁ := CategoryTheory.Functor.Stackification.isHomLift_unitGroupoid_app
             (fibredCategory B S hS _).property (fibredCategory B S hS T.obj).property
             (isStack_fibredCategory B S hS T.obj T.property) 𝒴.val.property hst
             (imageInclusion_comp_eq e) D.gluedFunctor_comp_eq (imageInclusion_hmor e)
@@ -465,3 +467,4 @@ end Main
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

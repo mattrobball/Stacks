@@ -36,7 +36,7 @@ on the degree.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (toProj)
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge

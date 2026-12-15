@@ -72,8 +72,8 @@ end Stacks
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj)
 
 /-- **Stacks 05VQ at the fibre of the point of the small étale site, functorially.** Taking the
 fibre at a geometric point `x̄` of `X` of the pullback of an `𝒪_Y`-module along `f` is the same
@@ -85,18 +85,18 @@ topoi of Stacks 03G8, with the matched pair of points of Stacks 04K0 identified 
 `AlgebraicGeometry.Space.smallEtaleInverseImageFiberIso`, Stacks 04K2, part (4) at the universe
 of the structure rings. Objectwise, after transport to the étale local rings, it is
 `AlgebraicGeometry.Space.geometricModuleStalkPullbackIso`. -/
-def modulePullbackFiberIso :
-    modulePullback B S hS f ⋙
-        Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X.obj x X.property)
-          (smallEtaleRingedTopos B S hS X).O ≅
+def _root_.Stacks.AlgebraicGeometry.Space.modulePullbackFiberIso :
+    Stacks.AlgebraicGeometry.Space.modulePullback B S hS f ⋙
+        Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O ≅
       Stacks.sheafModuleFiberOfCommRing
-          (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property)
-          (smallEtaleRingedTopos B S hS Y).O ⋙
-        ModuleCat.extendScalars (smallEtaleStalkPullbackRingMap B S hS f x) :=
-  stalkFunctorIso (smallEtaleRingedToposModulesHom B S hS f)
-    (etaleSitePoint B S hS X.obj x X.property)
-    (etaleSitePoint B S hS Y.obj (geometricPointMap f.hom x) Y.property)
-    (smallEtaleInverseImageFiberIso B S hS f x)
+          (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x) Y.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O ⋙
+        ModuleCat.extendScalars (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS f x) :=
+  stalkFunctorIso (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f)
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS Y.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x) Y.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleInverseImageFiberIso B S hS f x)
 
 /-- **The homomorphism of stalk rings of a closed immersion is surjective.** For a closed
 immersion `f : X ⟶ Y` of algebraic spaces and a geometric point `x̄` of `X`, the homomorphism
@@ -105,26 +105,26 @@ immersion `f : X ⟶ Y` of algebraic spaces and a geometric point `x̄` of `X`, 
 It is conjugate, by the comparisons of the stalks of the structure sheaves with the étale local
 rings, to the homomorphism `𝒪_{Y, f ∘ x̄} ⟶ 𝒪_{X, x̄}` of Stacks 04NG, which is surjective for a
 closed immersion. -/
-theorem surjective_smallEtaleStalkPullbackRingMap_of_isClosedImmersion
-    (hf : IsClosedImmersion B S hS f.hom) :
-    Function.Surjective (smallEtaleStalkPullbackRingMap B S hS f x) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.surjective_smallEtaleStalkPullbackRingMap_of_isClosedImmersion
+    (hf : Stacks.AlgebraicGeometry.Space.IsClosedImmersion B S hS f.hom) :
+    Function.Surjective (Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackRingMap B S hS f x) := by
   intro b
-  obtain ⟨a, ha⟩ := surjective_etaleLocalRingMap_of_isClosedImmersion B S hS f hf x
-    (pointStalkRingEquiv B S hS X x b)
-  refine ⟨(pointStalkRingEquiv B S hS Y (geometricPointMap f.hom x)).symm a, ?_⟩
-  refine (pointStalkRingEquiv B S hS X x).injective ?_
-  rw [← ha, ← smallEtaleStalkPullbackEtaleLocalRingMap_eq B S hS f x]
+  obtain ⟨a, ha⟩ := Stacks.AlgebraicGeometry.Space.surjective_etaleLocalRingMap_of_isClosedImmersion B S hS f hf x
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x b)
+  refine ⟨(Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS Y (Stacks.AlgebraicGeometry.Space.geometricPointMap f.hom x)).symm a, ?_⟩
+  refine (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).injective ?_
+  rw [← ha, ← Stacks.AlgebraicGeometry.Space.smallEtaleStalkPullbackEtaleLocalRingMap_eq B S hS f x]
   rfl
 
 /-- The fibre functor of `Stacks.sheafModuleFiberOfCommRing` detects exactly what the fibre
 functor of `Stacks.sheafModuleFiber` detects: the two differ by a restriction of scalars along
 a ring isomorphism, which changes no underlying function. -/
-theorem isIso_sheafModuleFiber_map_of_isIso_moduleStalkFunctor_map
-    {M N : Modules.{u, u} B S hS X.obj X.property} (g : M ⟶ N)
-    (hg : IsIso ((Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X.obj x X.property)
-      (smallEtaleRingedTopos B S hS X).O).map g)) :
-    IsIso ((Stacks.sheafModuleFiber (etaleSitePoint B S hS X.obj x X.property)
-      (structureRingSheaf B S hS X)).map g) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_sheafModuleFiber_map_of_isIso_moduleStalkFunctor_map
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (g : M ⟶ N)
+    (hg : IsIso ((Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).map g)) :
+    IsIso ((Stacks.sheafModuleFiber (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property)
+      (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).map g) :=
   Stacks.isIso_of_isIso_restrictScalars_map _ _ hg
 
 end AlgebraicGeometry.Space

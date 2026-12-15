@@ -191,28 +191,28 @@ namespace SheafOfModules
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
 /-- Transport along an equality of degrees is absorbed by the structure map of a direct sum. -/
-theorem of_gradedCast {T : ℤ → Type a} [∀ n, AddCommGroup (T n)] {i j : ℤ} (h : i = j)
-    (x : T i) : DirectSum.of T j (gradedCast T h x) = DirectSum.of T i x := by
+theorem _root_.Stacks.SheafOfModules.of_gradedCast {T : ℤ → Type a} [∀ n, AddCommGroup (T n)] {i j : ℤ} (h : i = j)
+    (x : T i) : DirectSum.of T j (Stacks.SheafOfModules.gradedCast T h x) = DirectSum.of T i x := by
   cases h
   rfl
 
 /-- Two heterogeneously equal elements of pieces of equal degrees have the same image in the
 direct sum. -/
-theorem of_heq {T : ℤ → Type a} [∀ n, AddCommGroup (T n)] {i j : ℤ} (h : i = j) {x : T i}
+theorem _root_.Stacks.SheafOfModules.of_heq {T : ℤ → Type a} [∀ n, AddCommGroup (T n)] {i j : ℤ} (h : i = j) {x : T i}
     {y : T j} (hxy : x ≍ y) : DirectSum.of T i x = DirectSum.of T j y := by
   subst h
   rw [eq_of_heq hxy]
 
 namespace GradedAlgebra
 
-attribute [local instance] sectionsGOne sectionsGMul sectionsGRing Stacks.uliftIntAlgebra
+attribute [local instance] Stacks.SheafOfModules.GradedAlgebra.sectionsGOne Stacks.SheafOfModules.GradedAlgebra.sectionsGMul Stacks.SheafOfModules.GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
 
-variable (A : GradedAlgebra.{t, a} R) (U : Cᵒᵖ)
+variable (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (U : Cᵒᵖ)
 
 /-- **The summands of the ring of sections are multiplicatively graded.** The unit is the
 degree-zero summand of the unit section and the product of the summands of degrees `i` and `j`
 is the summand of degree `i + j` of the product of the sections. -/
-instance sectionGradedMonoid :
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.sectionGradedMonoid :
     SetLike.GradedMonoid (Stacks.ExternalGrading.intSummand (A.sectionsPiece U)) where
   one_mem := ⟨GradedMonoid.GOne.one, DirectSum.of_zero_one _⟩
   mul_mem := by
@@ -221,7 +221,7 @@ instance sectionGradedMonoid :
 
 /-- The ring of sections over `U` is a graded algebra over the lifted integers, graded by its
 summands. -/
-instance sectionGradedAlgebra :
+instance _root_.Stacks.SheafOfModules.GradedAlgebra.sectionGradedAlgebra :
     _root_.GradedAlgebra (Stacks.ExternalGrading.intSummand (A.sectionsPiece U)) :=
   { (inferInstance :
       SetLike.GradedMonoid (Stacks.ExternalGrading.intSummand (A.sectionsPiece U))),
@@ -232,36 +232,36 @@ end GradedAlgebra
 
 namespace DifferentialGradedAlgebra
 
-attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
-  GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
+attribute [local instance] Stacks.SheafOfModules.GradedAlgebra.sectionsGOne Stacks.SheafOfModules.GradedAlgebra.sectionsGMul
+  Stacks.SheafOfModules.GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
 
-variable (A : DifferentialGradedAlgebra.{t, a} R) (U : Cᵒᵖ)
+variable (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{t, a} R) (U : Cᵒᵖ)
 
 /-- The differential of `A` on the sections over `U` of the degree-`n` piece, as an additive
 map into the next piece. -/
-def sectionDApp (n : ℤ) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionDApp (n : ℤ) :
     A.toGradedAlgebra.sectionsPiece U n →+ A.toGradedAlgebra.sectionsPiece U (n + 1) :=
   AddMonoidHom.mk' (fun x ↦ (A.complex.d n (n + 1)).val.app U x) fun x y ↦ map_add _ x y
 
 /-- `sectionDApp U n` is the differential `d^n` of `A` evaluated on sections over `U`. -/
-@[simp] theorem sectionDApp_apply (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece U n) :
+@[simp] theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionDApp_apply (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece U n) :
     A.sectionDApp U n x = (A.complex.d n (n + 1)).val.app U x := rfl
 
 /-- The differential of the ring of sections: on the degree-`n` summand it is the differential
 of `A`, landing in the degree-`n + 1` summand. -/
-def sectionD : A.toGradedAlgebra.totalSections U →+ A.toGradedAlgebra.totalSections U :=
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD : A.toGradedAlgebra.totalSections U →+ A.toGradedAlgebra.totalSections U :=
   DirectSum.toAddMonoid fun n ↦
     (DirectSum.of (A.toGradedAlgebra.sectionsPiece U) (n + 1)).comp (A.sectionDApp U n)
 
 /-- The differential of the ring of sections carries a degree-`n` section `x` to the degree-`n + 1`
 section `d^n x`. -/
-@[simp] theorem sectionD_of (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece U n) :
+@[simp] theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_of (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece U n) :
     A.sectionD U (DirectSum.of _ n x) =
       DirectSum.of _ (n + 1) ((A.complex.d n (n + 1)).val.app U x) :=
   DirectSum.toAddMonoid_of _ n x
 
 /-- The differential of the ring of sections, as a map linear over the lifted integers. -/
-def sectionDLinear :
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionDLinear :
     A.toGradedAlgebra.totalSections U →ₗ[ULift.{a, 0} ℤ] A.toGradedAlgebra.totalSections U where
   toFun := A.sectionD U
   map_add' := map_add _
@@ -270,21 +270,21 @@ def sectionDLinear :
     exact map_zsmul (A.sectionD U) c.down x
 
 /-- The linear differential `sectionDLinear` agrees with `sectionD` pointwise. -/
-@[simp] theorem sectionDLinear_apply (x : A.toGradedAlgebra.totalSections U) :
+@[simp] theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionDLinear_apply (x : A.toGradedAlgebra.totalSections U) :
     A.sectionDLinear U x = A.sectionD U x := rfl
 
 /-- The differential of the ring of sections squares to zero. -/
-theorem sectionD_sectionD (x : A.toGradedAlgebra.totalSections U) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_sectionD (x : A.toGradedAlgebra.totalSections U) :
     A.sectionD U (A.sectionD U x) = 0 := by
   induction x using DirectSum.induction_on with
   | zero => simp
   | of n y =>
-      rw [sectionD_of, sectionD_of]
+      rw [Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_of, Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_of]
       have h : (A.complex.d n (n + 1) ≫ A.complex.d (n + 1) (n + 1 + 1)) = 0 :=
         A.complex.d_comp_d _ _ _
       have h₂ : (A.complex.d (n + 1) (n + 1 + 1)).val.app U
           ((A.complex.d n (n + 1)).val.app U y) = 0 := by
-        rw [← comp_val_app_apply, h, zero_val_app_apply]
+        rw [← Stacks.Root.SheafOfModules.comp_val_app_apply, h, Stacks.Root.SheafOfModules.zero_val_app_apply]
       rw [h₂, map_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
 
@@ -292,24 +292,24 @@ theorem sectionD_sectionD (x : A.toGradedAlgebra.totalSections U) :
 over an object of the site.** Its underlying ring is the direct sum of the sections of the
 homogeneous pieces, its grading is by the summands of that direct sum, and its differential is
 the differential of `A` read on sections. -/
-def sectionAlgebra : _root_.DifferentialGradedAlgebra.{a, a} (ULift.{a, 0} ℤ) where
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionAlgebra : Stacks.DifferentialGradedAlgebra.{a, a} (ULift.{a, 0} ℤ) where
   A := A.toGradedAlgebra.totalSections U
   grading := Stacks.ExternalGrading.intSummand (A.toGradedAlgebra.sectionsPiece U)
   d := A.sectionDLinear U
   d_comp_d := LinearMap.ext fun x ↦ A.sectionD_sectionD U x
   d_mem := by
     rintro n x ⟨y, rfl⟩
-    rw [sectionDLinear_apply, sectionD_of]
+    rw [Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionDLinear_apply, Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_of]
     exact Stacks.ExternalGrading.of_mem_intSummand (A.toGradedAlgebra.sectionsPiece U) (n + 1) _
   leibniz := by
     rintro n m x y ⟨p, rfl⟩ ⟨q, rfl⟩
-    simp only [GradedAlgebra.of_mul_of_eq, sectionDLinear_apply, sectionD_of,
-      toGradedAlgebra_mul]
-    rw [A.leibniz n m U p q, map_add, of_gradedCast, map_zsmul, of_gradedCast]
+    simp only [Stacks.SheafOfModules.GradedAlgebra.of_mul_of_eq, Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionDLinear_apply, Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_of,
+      Stacks.SheafOfModules.DifferentialGradedAlgebra.toGradedAlgebra_mul]
+    rw [A.leibniz n m U p q, map_add, Stacks.SheafOfModules.of_gradedCast, map_zsmul, Stacks.SheafOfModules.of_gradedCast]
 
 /-- The differential of the section algebra `A(U)` carries a degree-`n` section `x` to the
 degree-`n + 1` section `d^n x`. -/
-theorem sectionAlgebra_d_of (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece U n) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionAlgebra_d_of (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece U n) :
     (A.sectionAlgebra U).d (DirectSum.of (A.toGradedAlgebra.sectionsPiece U) n x) =
       DirectSum.of (A.toGradedAlgebra.sectionsPiece U) (n + 1)
         ((A.complex.d n (n + 1)).val.app U x) :=
@@ -322,31 +322,31 @@ section Restriction
 variable {U V : Cᵒᵖ}
 
 /-- Restriction of sections of the degree-`n` piece along a morphism of `Cᵒᵖ`. -/
-def sectionRestrictApp (a : V ⟶ U) (n : ℤ) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictApp (a : V ⟶ U) (n : ℤ) :
     A.toGradedAlgebra.sectionsPiece V n →+ A.toGradedAlgebra.sectionsPiece U n :=
   AddMonoidHom.mk' (fun x ↦ (A.complex.X n).val.map a x) fun x y ↦ map_add _ x y
 
 /-- `sectionRestrictApp a n` is the restriction map of the degree-`n` piece of `A` along `a`. -/
-theorem sectionRestrictApp_apply (a : V ⟶ U) (n : ℤ)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictApp_apply (a : V ⟶ U) (n : ℤ)
     (x : A.toGradedAlgebra.sectionsPiece V n) :
     A.sectionRestrictApp a n x = (A.complex.X n).val.map a x := rfl
 
 /-- Restriction of sections carries the unit of `A` to the unit of `A`: the unit is a global
 section. -/
-theorem sectionRestrictApp_one (a : V ⟶ U) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictApp_one (a : V ⟶ U) :
     A.sectionRestrictApp a 0 (A.one.eval V) = A.one.eval U :=
   PresheafOfModules.sections_property A.one a
 
 /-- Restriction of sections is multiplicative: the graded multiplication of `A` is natural in
 the object of the site. -/
-theorem sectionRestrictApp_mul (a : V ⟶ U) (i j : ℤ)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictApp_mul (a : V ⟶ U) (i j : ℤ)
     (p : A.toGradedAlgebra.sectionsPiece V i) (q : A.toGradedAlgebra.sectionsPiece V j) :
     A.sectionRestrictApp a (i + j) ((A.mul i j).app V p q) =
       (A.mul i j).app U (A.sectionRestrictApp a i p) (A.sectionRestrictApp a j q) :=
   (A.mul i j).naturality a p q
 
 /-- Restriction of sections commutes with the differential of `A`. -/
-theorem sectionRestrictApp_sectionDApp (a : V ⟶ U) (n : ℤ)
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictApp_sectionDApp (a : V ⟶ U) (n : ℤ)
     (p : A.toGradedAlgebra.sectionsPiece V n) :
     A.sectionRestrictApp a (n + 1) (A.sectionDApp V n p) =
       A.sectionDApp U n (A.sectionRestrictApp a n p) :=
@@ -355,7 +355,7 @@ theorem sectionRestrictApp_sectionDApp (a : V ⟶ U) (n : ℤ)
 /-- **Restriction of sections as a ring homomorphism** `A(V) ⟶ A(U)`: on each summand it is the
 restriction map of `A`, and it is multiplicative because the graded multiplication of `A` is
 natural in the object of the site. -/
-def sectionRestrictRing (a : V ⟶ U) :
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing (a : V ⟶ U) :
     A.toGradedAlgebra.totalSections V →+* A.toGradedAlgebra.totalSections U :=
   DirectSum.toSemiring
     (fun n ↦ (DirectSum.of (A.toGradedAlgebra.sectionsPiece U) n).comp (A.sectionRestrictApp a n))
@@ -368,11 +368,11 @@ def sectionRestrictRing (a : V ⟶ U) :
       change DirectSum.of (A.toGradedAlgebra.sectionsPiece U) (i + j)
           (A.sectionRestrictApp a (i + j) ((A.mul i j).app V p q)) = _
       rw [A.sectionRestrictApp_mul a i j p q]
-      exact (GradedAlgebra.of_mul_of_eq A.toGradedAlgebra U i j _ _).symm)
+      exact (Stacks.SheafOfModules.GradedAlgebra.of_mul_of_eq A.toGradedAlgebra U i j _ _).symm)
 
 /-- On the degree-`n` summand, `sectionRestrictRing a` is the restriction map of the degree-`n`
 piece of `A` along `a`. -/
-@[simp] theorem sectionRestrictRing_of (a : V ⟶ U) (n : ℤ)
+@[simp] theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_of (a : V ⟶ U) (n : ℤ)
     (x : A.toGradedAlgebra.sectionsPiece V n) :
     A.sectionRestrictRing a (DirectSum.of (A.toGradedAlgebra.sectionsPiece V) n x) =
       DirectSum.of (A.toGradedAlgebra.sectionsPiece U) n (A.sectionRestrictApp a n x) :=
@@ -382,23 +382,23 @@ piece of `A` along `a`. -/
 
 /-- Restriction of sections commutes with the differential: the differential of `A` is a
 morphism of sheaves of modules, so it is natural in the object of the site. -/
-theorem sectionRestrictRing_comp_sectionD (a : V ⟶ U) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_comp_sectionD (a : V ⟶ U) :
     (A.sectionRestrictRing a).toAddMonoidHom.comp (A.sectionD V) =
       (A.sectionD U).comp (A.sectionRestrictRing a).toAddMonoidHom := by
   refine DirectSum.addHom_ext fun n p ↦ ?_
   change A.sectionRestrictRing a (A.sectionD V (DirectSum.of _ n p)) =
     A.sectionD U (A.sectionRestrictRing a (DirectSum.of _ n p))
-  rw [sectionD_of, sectionRestrictRing_of, sectionRestrictRing_of, sectionD_of]
+  rw [Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_of, Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_of, Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_of, Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionD_of]
   exact congrArg _ (A.sectionRestrictApp_sectionDApp a n p)
 
 /-- Restriction of sections along `a` commutes with the differential, pointwise. -/
-theorem sectionRestrictRing_sectionD (a : V ⟶ U) (x : A.toGradedAlgebra.totalSections V) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestrictRing_sectionD (a : V ⟶ U) (x : A.toGradedAlgebra.totalSections V) :
     A.sectionRestrictRing a (A.sectionD V x) = A.sectionD U (A.sectionRestrictRing a x) :=
   DFunLike.congr_fun (A.sectionRestrictRing_comp_sectionD a) x
 
 /-- **The homomorphism of differential graded algebras `A(V) ⟶ A(U)`** attached to a morphism
 `a : V ⟶ U` of `Cᵒᵖ`: restriction of sections. -/
-def sectionRestriction (a : V ⟶ U) : (A.sectionAlgebra V).Hom (A.sectionAlgebra U) where
+def _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestriction (a : V ⟶ U) : (A.sectionAlgebra V).Hom (A.sectionAlgebra U) where
   toAlgebraHom := Stacks.uliftIntAlgHom (A.sectionRestrictRing a)
   map_grading := by
     rintro n x ⟨p, rfl⟩
@@ -407,7 +407,7 @@ def sectionRestriction (a : V ⟶ U) : (A.sectionAlgebra V).Hom (A.sectionAlgebr
 
 /-- On the degree-`n` summand, the homomorphism `A(V) ⟶ A(U)` attached to `a` is the restriction
 map of the degree-`n` piece of `A` along `a`. -/
-theorem sectionRestriction_of (a : V ⟶ U) (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece V n) :
+theorem _root_.Stacks.SheafOfModules.DifferentialGradedAlgebra.sectionRestriction_of (a : V ⟶ U) (n : ℤ) (x : A.toGradedAlgebra.sectionsPiece V n) :
     (A.sectionRestriction a).toAlgebraHom
         (DirectSum.of (A.toGradedAlgebra.sectionsPiece V) n x) =
       DirectSum.of (A.toGradedAlgebra.sectionsPiece U) n (A.sectionRestrictApp a n x) :=

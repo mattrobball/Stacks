@@ -34,13 +34,15 @@ pullback of `E₀`; this is `NoetherianStage.isPullback_stageMap` and `Noetheria
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.DescentLocus
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (E : X.Modules) {V : S.Opens} (hV : IsAffineOpen V)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (E : X.Modules) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
 
 /-- A **Noetherian stage** of `f` and `E` over the affine open `V`: a Noetherian ring `A₀` with a
 map `φ : A₀ ⟶ Γ(S, V)`, a proper `f₀ : X₀ ⟶ Spec A₀` whose base change along `Spec φ` is the base
@@ -53,26 +55,26 @@ structure NoetherianStage where
   /-- The ring map to the sections over `V`. -/
   φ : A₀ →+* Γ(S, V)
   /-- The model of `X`. -/
-  X₀ : Scheme.{u}
+  X₀ : AlgebraicGeometry.Scheme.{u}
   /-- The model of `f`. -/
-  f₀ : X₀ ⟶ Spec (.of A₀)
+  f₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of A₀)
   /-- The comparison map. -/
-  g : pullback f hV.fromSpec ⟶ X₀
+  g : Limits.pullback f hV.fromSpec ⟶ X₀
   /-- The model of `E`. -/
   E₀ : X₀.Modules
-  isProper : IsProper f₀
-  isPullback : IsPullback g (pullback.snd f hV.fromSpec) f₀ (Spec.map (CommRingCat.ofHom φ))
-  isCoherent : E₀.IsCoherent
+  isProper : AlgebraicGeometry.IsProper f₀
+  isPullback : IsPullback g (pullback.snd f hV.fromSpec) f₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+  isCoherent : (Root.SheafOfModules.IsCoherent E₀)
   isFlatOver : IsFlatOver f₀.toLRSHom.toShHom E₀
   /-- The restriction of `E` is the pullback of the model. -/
-  iso : (Scheme.Modules.pullback (pullback.fst f hV.fromSpec)).obj E ≅
-    (Scheme.Modules.pullback g).obj E₀
+  iso : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f hV.fromSpec)).obj E ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback g).obj E₀
 
-variable {T : Scheme.{u}} (h : T ⟶ Spec Γ(S, V))
+variable {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ AlgebraicGeometry.Spec Γ(S, V))
 
 /-- The comparison from the base change along `h ≫ V.fromSpec` to the base change along
 `V.fromSpec`. -/
-def toChart : pullback f (h ≫ hV.fromSpec) ⟶ pullback f hV.fromSpec :=
+def toChart : Limits.pullback f (h ≫ hV.fromSpec) ⟶ Limits.pullback f hV.fromSpec :=
   pullback.lift (pullback.fst f (h ≫ hV.fromSpec)) (pullback.snd f (h ≫ hV.fromSpec) ≫ h)
     (by simp [pullback.condition])
 
@@ -102,21 +104,21 @@ attribute [instance] commRing isNoetherianRing isProper isCoherent
 variable {f E hV} (St : NoetherianStage f E hV)
 
 /-- The map from the base change along `h ≫ V.fromSpec` to the model `X₀`. -/
-def stageMap : pullback f (h ≫ hV.fromSpec) ⟶ St.X₀ := toChart f hV h ≫ St.g
+def stageMap : Limits.pullback f (h ≫ hV.fromSpec) ⟶ St.X₀ := toChart f hV h ≫ St.g
 
 /-- **The base change along `h ≫ V.fromSpec` is a base change of the stage.** -/
 theorem isPullback_stageMap :
     IsPullback (St.stageMap h) (pullback.snd f (h ≫ hV.fromSpec)) St.f₀
-      (h ≫ Spec.map (CommRingCat.ofHom St.φ)) :=
+      (h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom St.φ)) :=
   (isPullback_toChart f hV h).paste_horiz St.isPullback
 
 /-- **The pullback of `E` is the pullback of the model `E₀`.** -/
-def stageIso : (Scheme.Modules.pullback (pullback.fst f (h ≫ hV.fromSpec))).obj E ≅
-    (Scheme.Modules.pullback (St.stageMap h)).obj St.E₀ :=
-  (Scheme.Modules.pullbackCongr (toChart_fst f hV h)).symm.app E ≪≫
-    ((Scheme.Modules.pullbackComp (toChart f hV h) (pullback.fst f hV.fromSpec)).app E).symm ≪≫
-    (Scheme.Modules.pullback (toChart f hV h)).mapIso St.iso ≪≫
-    (Scheme.Modules.pullbackComp (toChart f hV h) St.g).app St.E₀
+def stageIso : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (h ≫ hV.fromSpec))).obj E ≅
+    (AlgebraicGeometry.Scheme.Modules.pullback (St.stageMap h)).obj St.E₀ :=
+  (AlgebraicGeometry.Scheme.Modules.pullbackCongr (toChart_fst f hV h)).symm.app E ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (toChart f hV h) (pullback.fst f hV.fromSpec)).app E).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (toChart f hV h)).mapIso St.iso ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (toChart f hV h) St.g).app St.E₀
 
 end NoetherianStage
 
@@ -124,10 +126,10 @@ end NoetherianStage
 finite presentation and a finite locally free module: this is absolute Noetherian approximation,
 `AlgebraicGeometry.exists_noetherian_model_of_isProper`, applied to the base change of `f` to
 `V` and the restriction of `E`, which is finitely presented and flat over `Γ(S, V)`. -/
-theorem nonempty_noetherianStage [Flat f] [IsProper f] [LocallyOfFinitePresentation f]
+theorem nonempty_noetherianStage [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E] :
     Nonempty (NoetherianStage f E hV) := by
-  let E' := (Scheme.Modules.pullback (pullback.fst f hV.fromSpec)).obj E
+  let E' := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f hV.fromSpec)).obj E
   have hE' : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E' :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.pullback_scheme _ E inferInstance
   have : E'.IsQuasicoherent :=
@@ -142,3 +144,4 @@ theorem nonempty_noetherianStage [Flat f] [IsProper f] [LocallyOfFinitePresentat
   exact ⟨⟨A₀, φ, X₀, f₀, g, E₀, hp, hpb, hc, hfl, e⟩⟩
 
 end AlgebraicGeometry.DescentLocus
+end Stacks

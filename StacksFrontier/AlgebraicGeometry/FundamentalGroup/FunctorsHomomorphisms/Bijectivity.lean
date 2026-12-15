@@ -21,9 +21,10 @@ along `h`, so `H` is an equivalence up to the two identifications.
   the functor essentially surjective.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 
 universe u v u' v' w
@@ -70,3 +71,4 @@ public theorem GaloisFunctorData.essSurj_of_bijective
 end CategoryTheory
 
 end
+end Stacks

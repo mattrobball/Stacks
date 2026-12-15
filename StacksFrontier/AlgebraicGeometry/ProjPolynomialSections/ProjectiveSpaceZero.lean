@@ -93,7 +93,7 @@ canonical morphism of the relative `Proj`. It is `Proj_S(𝒪_S[T]) ≅ ℙ⁰_S
 `ℙ⁰_S ≅ S`. -/
 @[ega "II 3.1.7"]
 public theorem exists_iso_base_relativeProj_polyAlgebra_zero :
-    ∃ e : relativeProj (polyAlgebra 0 S) ≅ S,
+    ∃ e : RelativeProjGlue.relativeProj (polyAlgebra 0 S) ≅ S,
       e.hom = relativeProjToBase (polyAlgebra 0 S) := by
   obtain ⟨e, he⟩ := exists_iso_relativeProj_polyAlgebra 0 S
   refine ⟨e ≪≫ projectiveSpaceOver.zeroIsoBase S, ?_⟩

@@ -18,11 +18,12 @@ the localized structure map `Λ_p → R`, which is local, and flatness transfers
 part also defines `Deformation.restrictedCoyonedaProjection`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -670,3 +671,4 @@ private theorem flat_iff_flat_localizedStructureMap
 end Deformation
 
 end
+end Stacks

@@ -41,13 +41,15 @@ substituting it back.
 * [Stacks Project, Tag 03EM](https://stacks.math.columbia.edu/tag/03EM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 variable {E F : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
@@ -129,3 +131,4 @@ theorem applyHomSectionOver_differential_sgl
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -40,15 +40,17 @@ is `AlgebraicGeometry.FormalSpace.WeakIdealColimitPresentation.quotientSystem` t
 * [Stacks Project, Tag 0AN1](https://stacks.math.columbia.edu/tag/0AN1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Filter
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] sheaf_hasColimits
 
@@ -100,3 +102,4 @@ theorem isCountablyIndexed_of_isPresentingRing (X : FppfSheaf B S hS) (A : Type 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

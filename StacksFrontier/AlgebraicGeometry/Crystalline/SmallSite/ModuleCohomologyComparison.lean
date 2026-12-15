@@ -61,6 +61,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -71,7 +72,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CategoryTheory.Abelian
 
 universe u
 
@@ -181,3 +182,4 @@ theorem toRightDerivedZero_comp_abelianComparisonIso :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

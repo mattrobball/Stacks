@@ -16,13 +16,14 @@ so `StacksDraft.TorAmplitude.hasTorAmplitude_iff_hasTorAmplitude0DJF` applies to
 resolution map is a quasi-isomorphism, which carries the conclusion to the module itself.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace StacksDraft.TorAmplitude
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -43,7 +44,7 @@ public theorem hasTorAmplitude0DJF_single_of_canonical
     change CochainComplex.IsStrictlyLE
       ((CategoryTheory.ProjectiveResolution.of M).complex.extend
         ComplexShape.embeddingDownNat) 0; infer_instance
-  have hPKF : P.KFlat := FaithfullyFlat.projResComplex_kFlat M
+  have hPKF : (CochainComplex.KFlat P) := FaithfullyFlat.projResComplex_kFlat M
   have hPflat : ∀ i : ℤ, Module.Flat R (P.X i) := FaithfullyFlat.projResComplex_flat_X M
   have hPbound : ∃ n : ℤ, ∀ i : ℤ, n < i → IsZero (P.X i) :=
     ⟨0, fun i hi => by rw [CochainComplex.isStrictlyLE_iff] at hPle; exact hPle i hi⟩
@@ -78,7 +79,7 @@ public theorem hasTorAmplitude0DJF_single_of_canonical
       P hPKF hPbound hPflat a b).mp hPcanonical
   intro N i hi
   have hN : IsZero (FaithfullyFlat.derivedTensorHomology P N i) := hPtor N i hi
-  have hNres : (FaithfullyFlat.projResComplex N).KFlat := FaithfullyFlat.projResComplex_kFlat N
+  have hNres : (CochainComplex.KFlat (FaithfullyFlat.projResComplex N)) := FaithfullyFlat.projResComplex_kFlat N
   have hqN := quasiIso_tensorRight_map hNres q
   have hisoN : IsIso (HomologicalComplex.homologyMap
       ((tensorRight (FaithfullyFlat.projResComplex N)).map q) i) :=
@@ -89,3 +90,4 @@ public theorem hasTorAmplitude0DJF_single_of_canonical
 end StacksDraft.TorAmplitude
 
 end
+end Stacks

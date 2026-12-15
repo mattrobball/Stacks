@@ -36,13 +36,15 @@ Stacks 0EQ6.
 * [Stacks Project, Tag 0EQV](https://stacks.math.columbia.edu/tag/0EQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -169,3 +171,4 @@ theorem canonicalFirstChernCap_divisor_comm
 end AlgebraicGeometry.Space
 
 end
+end Stacks

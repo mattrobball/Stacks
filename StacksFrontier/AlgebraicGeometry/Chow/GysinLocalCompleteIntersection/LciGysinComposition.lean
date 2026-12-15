@@ -61,13 +61,13 @@ the induced factorization `X ⟶ P ×_Z Y ⟶ Y` of `f` and of `G`, granted the 
 `hcomp` for regular immersions. -/
 theorem SmoothFactorization.gysinMap_composite_of_regularImmersionCompositionCase
     (hcomp : RegularImmersionCompositionCase C) (F : SmoothFactorization (f ≫ g))
-    (G : SmoothFactorization g) (hlf : IsLocalCompleteIntersectionMorphism f)
-    (hlg : IsLocalCompleteIntersectionMorphism g) :
+    (G : SmoothFactorization g) (hlf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
+    (hlg : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism g) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     (F.composite G).gysinMap C sX sZ (comp_comp_structureMorphism_eq hf hg)
-        (isLocalCompleteIntersectionMorphism_comp f g hlf hlg) =
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp f g hlf hlg) =
       completedBivariantCompositeOfInvertible C sX sY sZ f g hf hg
         (F.ofComp.gysinMap C sX sY hf hlf) (G.gysinMap C sY sZ hg hlg) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
@@ -79,7 +79,7 @@ theorem SmoothFactorization.gysinMap_composite_of_regularImmersionCompositionCas
   have he₁ : e.hom ≫ pullback.fst G.imm q = F.ofComp.proj := sq.isoPullback_hom_fst
   have he₂ : e.hom ≫ pullback.snd G.imm q = F.compositeImm G := sq.isoPullback_hom_snd
   let F₁ : SmoothFactorization f :=
-    { ambient := pullback G.imm q
+    { ambient := Limits.pullback G.imm q
       imm := F.ofComp.imm ≫ e.hom
       proj := pullback.fst G.imm q
       isImmersion := inferInstance
@@ -91,8 +91,8 @@ theorem SmoothFactorization.gysinMap_composite_of_regularImmersionCompositionCas
   set sW := pullback.fst G.imm q ≫ sY with hsW
   set sR := q ≫ sP' with hsR
   have : IsLocallyNoetherian G.ambient := LocallyOfFiniteType.isLocallyNoetherian sP'
-  have : IsLocallyNoetherian (pullback F.proj G.proj) := LocallyOfFiniteType.isLocallyNoetherian sR
-  have : IsLocallyNoetherian (pullback G.imm q) := LocallyOfFiniteType.isLocallyNoetherian sW
+  have : IsLocallyNoetherian (Limits.pullback F.proj G.proj) := LocallyOfFiniteType.isLocallyNoetherian sR
+  have : IsLocallyNoetherian (Limits.pullback G.imm q) := LocallyOfFiniteType.isLocallyNoetherian sW
   have hb := G.imm_comp_structureMorphism C sY sZ hg
   have hjW := pullbackSnd_comp_structureMorphism_eq C sY sP' G.imm hb q
   have hsWX : (F.ofComp.imm ≫ e.hom) ≫ sW = sX := F₁.imm_comp_structureMorphism C sX sY hf
@@ -109,9 +109,9 @@ theorem SmoothFactorization.gysinMap_composite_of_regularImmersionCompositionCas
   have : IsLocallyNoetherian (F.composite G).ambient :=
     LocallyOfFiniteType.isLocallyNoetherian ((F.composite G).proj ≫ sZ)
   have hrc : IsRegularImmersion (F.ofComp.imm ≫ F.compositeImm G) :=
-    (F.composite G).isRegularImmersion (isLocalCompleteIntersectionMorphism_comp f g hlf hlg)
+    (F.composite G).isRegularImmersion (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp f g hlf hlg)
   have hrsj : IsRegularImmersion ((F.ofComp.imm ≫ e.hom) ≫ pullback.snd G.imm q) := by
-    have key : ∀ {a b : X ⟶ pullback F.proj G.proj} [IsImmersion a] [IsImmersion b], a = b →
+    have key : ∀ {a b : X ⟶ Limits.pullback F.proj G.proj} [IsImmersion a] [IsImmersion b], a = b →
         IsRegularImmersion a → IsRegularImmersion b := by
       rintro a b _ _ rfl ha
       exact ha
@@ -176,15 +176,15 @@ finite type over the base, such that the Gysin map exists for `g ∘ f` and for 
 composition formula `hcomp` for regular immersions, the Gysin map exists for `f`, and
 `(g ∘ f)^! = f^! ∘ g^!` in `A^*(X ⟶ Z)^∧`. -/
 theorem lciGysinMap_comp_of_regularImmersionCompositionCase
-    (hcomp : RegularImmersionCompositionCase C) (hlf : IsLocalCompleteIntersectionMorphism f)
-    (hlg : IsLocalCompleteIntersectionMorphism g) (hgf : GysinMapExists (f ≫ g))
+    (hcomp : RegularImmersionCompositionCase C) (hlf : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism f)
+    (hlg : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism g) (hgf : GysinMapExists (f ≫ g))
     (hG : GysinMapExists g) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
     ∃ hF : GysinMapExists f,
       lciGysinMap C sX sZ (comp_comp_structureMorphism_eq hf hg)
-          (isLocalCompleteIntersectionMorphism_comp f g hlf hlg) hgf =
+          (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_comp f g hlf hlg) hgf =
         completedBivariantCompositeOfInvertible C sX sY sZ f g hf hg
           (lciGysinMap C sX sY hf hlf hF) (lciGysinMap C sY sZ hg hlg hG) := by
   refine ⟨GysinMapExists.left_of_comp f g hgf, ?_⟩

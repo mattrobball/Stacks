@@ -67,14 +67,15 @@ field `nu_base`. It is stated after the injection `𝒢₂ ⊂ 𝒪'₂`, on a l
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor pushforwardCommRingFunctor
   commRingImageAdjunction)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafCompIso)
-open Deformation.ToposThickening.InverseImageExtension (invImage restrictedIdeal
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage restrictedIdeal
   invIdealOf invKernelInclOf)
 
 universe u
@@ -184,7 +185,7 @@ commutative rings on `ℬ₁` along the two sides of the commutative square `f�
 comparison of iterated inverse images with the inverse image along the composite, on each side,
 and the equality of the two composites. It is the identity on underlying sheaves of sets. -/
 def baseComparison :
-    (invImage g).obj ((inverseImageCommRingFunctor f₁.toToposHom).obj R) ≅
+    (InverseImageExtension.invImage g).obj ((inverseImageCommRingFunctor f₁.toToposHom).obj R) ≅
       (inverseImageCommRingFunctor f₂.toToposHom).obj
         ((inverseImageCommRingFunctor h.toToposHom).obj R) :=
   compIso f₁ g R ≪≫ commIso comm R ≪≫ (compIso h f₂ R).symm
@@ -209,7 +210,7 @@ theorem commIso_hom_naturality {R R' : Sheaf B₁.J CommRingCat.{u}} (r : R ⟶ 
 omit [X₂.J.HasSheafCompose (forget CommRingCat)] in
 /-- The comparison `g⁻¹f₁⁻¹ ≅ f₂⁻¹h⁻¹` is natural. -/
 theorem baseComparison_hom_naturality {R R' : Sheaf B₁.J CommRingCat.{u}} (r : R ⟶ R') :
-    (invImage g).map ((inverseImageCommRingFunctor f₁.toToposHom).map r) ≫
+    (InverseImageExtension.invImage g).map ((inverseImageCommRingFunctor f₁.toToposHom).map r) ≫
         (baseComparison comm R').hom =
       (baseComparison comm R).hom ≫ (inverseImageCommRingFunctor f₂.toToposHom).map
         ((inverseImageCommRingFunctor h.toToposHom).map r) := by
@@ -294,13 +295,13 @@ structure RingedToposLiftDiagram where
   `g⁻¹f'₁(a)` in `g⁻¹𝒪'₁` is the image of the section `m = g⁻¹c₁(a)` of `g⁻¹𝒢₁`, the image
   `f'₂(h'(a))` of `a` in `𝒪'₂` is the image of `ν(m)`. -/
   nu_base : ∀ (U : X₂.Cᵒᵖ)
-    (a : ((invImage g).obj
+    (a : ((InverseImageExtension.invImage g).obj
       ((inverseImageCommRingFunctor S₁.f.toToposHom).obj S₁.baseExtension)).obj.obj U)
     (m : (invIdealOf g S₁.G).val.obj U),
-    ((invImage g).map ((inverseImageCommRingFunctor S₁.f.toToposHom).map
+    ((InverseImageExtension.invImage g).map ((inverseImageCommRingFunctor S₁.f.toToposHom).map
       S₁.baseReduction)).hom.app U a = 0 →
-    ((invImage g).map Q₁.baseMap).hom.app U a =
-      (show ((invImage g).obj Q₁.extension).obj.obj U from
+    ((InverseImageExtension.invImage g).map Q₁.baseMap).hom.app U a =
+      (show ((InverseImageExtension.invImage g).obj Q₁.extension).obj.obj U from
         (invKernelInclOf Q₁.reduction Q₁.kernelInclusion g).val.app U m) →
     Q₂.baseMap.hom.app U
         (((RingedToposLiftDiagram.baseComparison comm S₁.baseExtension).hom ≫
@@ -341,26 +342,26 @@ abbrev frontBaseIdealIncl :=
 `f₁⁻¹𝒪_{ℬ'₁} ⟶ f₁⁻¹𝒪_{ℬ₁}`, of the thickening `𝒪'₁ ⟶ 𝒪₁`, and of the structure maps. Its ideal
 is `g⁻¹𝒢₁`. -/
 def frontSquare : LiftSquare X₂.J where
-  OB := (invImage D.g).obj ((inverseImageCommRingFunctor D.S₁.f.toToposHom).obj B₁.O)
-  OB' := (invImage D.g).obj ((inverseImageCommRingFunctor D.S₁.f.toToposHom).obj
+  OB := (InverseImageExtension.invImage D.g).obj ((inverseImageCommRingFunctor D.S₁.f.toToposHom).obj B₁.O)
+  OB' := (InverseImageExtension.invImage D.g).obj ((inverseImageCommRingFunctor D.S₁.f.toToposHom).obj
     D.S₁.baseExtension)
-  O := (invImage D.g).obj X₁.O
-  O' := (invImage D.g).obj D.Q₁.extension
-  baseReduction := (invImage D.g).map
+  O := (InverseImageExtension.invImage D.g).obj X₁.O
+  O' := (InverseImageExtension.invImage D.g).obj D.Q₁.extension
+  baseReduction := (InverseImageExtension.invImage D.g).map
     ((inverseImageCommRingFunctor D.S₁.f.toToposHom).map D.S₁.baseReduction)
-  reduction := (invImage D.g).map D.Q₁.reduction
-  f := (invImage D.g).map D.S₁.f.fSharpInverseImage
-  f' := (invImage D.g).map D.Q₁.baseMap
+  reduction := (InverseImageExtension.invImage D.g).map D.Q₁.reduction
+  f := (InverseImageExtension.invImage D.g).map D.S₁.f.fSharpInverseImage
+  f' := (InverseImageExtension.invImage D.g).map D.Q₁.baseMap
   comm := by rw [← Functor.map_comp, ← Functor.map_comp, D.Q₁.baseMap_reduction]
   baseLocallySurjective := isLocallySurjective_invImage_map D.g _
     (isLocallySurjective_invImage_map D.S₁.f _ D.S₁.baseLocallySurjective)
-  baseSquareZero := sq_ker_eq_bot_of_kernelIncl ((invImage D.g).map
+  baseSquareZero := sq_ker_eq_bot_of_kernelIncl ((InverseImageExtension.invImage D.g).map
       ((inverseImageCommRingFunctor D.S₁.f.toToposHom).map D.S₁.baseReduction))
     (frontBaseIdealIncl D)
     (invKernelInclOf_mem D.S₁.idealZero D.S₁.idealUniversal D.g)
     (existsUnique_invKernelInclOf D.S₁.idealZero D.S₁.idealUniversal D.g)
   locallySurjective := isLocallySurjective_invImage_map D.g _ D.Q₁.locallySurjective
-  squareZero := sq_ker_eq_bot_of_kernelIncl ((invImage D.g).map D.Q₁.reduction)
+  squareZero := sq_ker_eq_bot_of_kernelIncl ((InverseImageExtension.invImage D.g).map D.Q₁.reduction)
     (frontKernelIncl D)
     (invKernelInclOf_mem D.Q₁.kernelZero D.Q₁.kernelUniversal D.g)
     (existsUnique_invKernelInclOf D.Q₁.kernelZero D.Q₁.kernelUniversal D.g)
@@ -431,7 +432,7 @@ theorem baseHom_comp :
   change (baseComparison D.comm B₁.O).hom ≫
       (inverseImageCommRingFunctor D.S₂.f.toToposHom).map D.h.fSharpInverseImage ≫
         D.S₂.f.fSharpInverseImage =
-    (invImage D.g).map D.S₁.f.fSharpInverseImage ≫ D.g.fSharpInverseImage
+    (InverseImageExtension.invImage D.g).map D.S₁.f.fSharpInverseImage ≫ D.g.fSharpInverseImage
   rw [map_fSharpInverseImage_comp_eq D.S₁.f D.g, map_fSharpInverseImage_comp_eq D.h D.S₂.f,
     fSharpInverseImage_comp_eq D.comm]
   simp only [baseComparison, Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc]
@@ -443,7 +444,7 @@ theorem thickBaseHom_comp :
   change ((baseComparison D.comm D.S₁.baseExtension).hom ≫
       (inverseImageCommRingFunctor D.S₂.f.toToposHom).map D.hB') ≫
         (inverseImageCommRingFunctor D.S₂.f.toToposHom).map D.S₂.baseReduction =
-    (invImage D.g).map ((inverseImageCommRingFunctor D.S₁.f.toToposHom).map
+    (InverseImageExtension.invImage D.g).map ((inverseImageCommRingFunctor D.S₁.f.toToposHom).map
       D.S₁.baseReduction) ≫ (baseComparison D.comm B₁.O).hom ≫
         (inverseImageCommRingFunctor D.S₂.f.toToposHom).map D.h.fSharpInverseImage
   rw [Category.assoc, ← Functor.map_comp, D.hB'_reduction, Functor.map_comp,
@@ -468,3 +469,4 @@ end RingedToposLiftDiagram
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -46,23 +46,23 @@ variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C
 
 /-- The counit-shaped derived transformation at the image of a cochain complex, with the
 factorizations of the derived functor of the composite and of the identity cancelled. -/
-public theorem NatTrans.mapDerivedCategoryCompToId_app_Q_eq (G : C₁ ⥤ C₂) (F : C₂ ⥤ C₁)
+public theorem _root_.Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Q_eq (G : C₁ ⥤ C₂) (F : C₂ ⥤ C₁)
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (η : G ⋙ F ⟶ 𝟭 C₁) (P : CochainComplex C₁ ℤ) :
-    (NatTrans.mapDerivedCategoryCompToId G F η).app (DerivedCategory.Q.obj P) =
+    (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId G F η).app (DerivedCategory.Q.obj P) =
       F.mapDerivedCategory.map (G.mapDerivedCategoryFactors.hom.app P) ≫
         F.mapDerivedCategoryFactors.hom.app ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
         DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex η (ComplexShape.up ℤ)).app P) := by
-  rw [NatTrans.mapDerivedCategoryCompToId_app_Q,
+  rw [Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Q,
     Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso_inv_app_Q]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc,
-    Functor.mapDerivedCategoryFactors_inv_comp_mapDerivedCategoryIdIso_hom]
+    Stacks.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_comp_mapDerivedCategoryIdIso_hom]
   exact congrArg (fun k => _ ≫ _ ≫ k) (Category.comp_id _)
 
 /-- The identification of the derived functor of `F₁₂` with the composite of the derived functors
 of `F₁` and `F₂`, given an isomorphism `F₁₂ ≅ F₁ ⋙ F₂` of exact functors. -/
-public def mapDerivedCategoryIsoComp (F₁ : C₀ ⥤ C₁) (F₂ : C₁ ⥤ C₂) (F₁₂ : C₀ ⥤ C₂)
+public def _root_.Stacks.CategoryTheory.mapDerivedCategoryIsoComp (F₁ : C₀ ⥤ C₁) (F₂ : C₁ ⥤ C₂) (F₁₂ : C₀ ⥤ C₂)
     [F₁.Additive] [PreservesFiniteLimits F₁] [PreservesFiniteColimits F₁]
     [F₂.Additive] [PreservesFiniteLimits F₂] [PreservesFiniteColimits F₂]
     [F₁₂.Additive] [PreservesFiniteLimits F₁₂] [PreservesFiniteColimits F₁₂]
@@ -73,19 +73,19 @@ public def mapDerivedCategoryIsoComp (F₁ : C₀ ⥤ C₁) (F₂ : C₁ ⥤ C�
     Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso F₁ F₂
 
 /-- The identification `mapDerivedCategoryIsoComp` at the image of a cochain complex. -/
-public theorem mapDerivedCategoryIsoComp_hom_app_Q (F₁ : C₀ ⥤ C₁) (F₂ : C₁ ⥤ C₂)
+public theorem _root_.Stacks.CategoryTheory.mapDerivedCategoryIsoComp_hom_app_Q (F₁ : C₀ ⥤ C₁) (F₂ : C₁ ⥤ C₂)
     (F₁₂ : C₀ ⥤ C₂)
     [F₁.Additive] [PreservesFiniteLimits F₁] [PreservesFiniteColimits F₁]
     [F₂.Additive] [PreservesFiniteLimits F₂] [PreservesFiniteColimits F₂]
     [F₁₂.Additive] [PreservesFiniteLimits F₁₂] [PreservesFiniteColimits F₁₂]
     (e : F₁₂ ≅ F₁ ⋙ F₂) (P : CochainComplex C₀ ℤ) :
-    (mapDerivedCategoryIsoComp F₁ F₂ F₁₂ e).hom.app (DerivedCategory.Q.obj P) =
+    (Stacks.CategoryTheory.mapDerivedCategoryIsoComp F₁ F₂ F₁₂ e).hom.app (DerivedCategory.Q.obj P) =
       F₁₂.mapDerivedCategoryFactors.hom.app P ≫
         DerivedCategory.Q.map ((NatIso.mapHomologicalComplex e (ComplexShape.up ℤ)).hom.app P) ≫
         F₂.mapDerivedCategoryFactors.inv.app
           ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
         F₂.mapDerivedCategory.map (F₁.mapDerivedCategoryFactors.inv.app P) := by
-  simp only [mapDerivedCategoryIsoComp, Iso.trans_hom, NatTrans.comp_app,
+  simp only [Stacks.CategoryTheory.mapDerivedCategoryIsoComp, Iso.trans_hom, NatTrans.comp_app,
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso_hom_app_Q,
     Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso_hom_app, Category.assoc,
     Iso.inv_hom_id_app_assoc]
@@ -103,24 +103,24 @@ variable (P₁ : C₀ ⥤ C₁) (P₂ : C₁ ⥤ C₂) (P₁₂ : C₀ ⥤ C₂)
 
 /-- The composite of two counit-shaped derived transformations, through the identifications of
 the derived functors of the composites. -/
-public def mapDerivedCategoryCompToIdComp :
+public def _root_.Stacks.CategoryTheory.mapDerivedCategoryCompToIdComp :
     P₁₂.mapDerivedCategory ⋙ S₁₂.mapDerivedCategory ⟶ 𝟭 (DerivedCategory C₀) :=
-  Functor.whiskerRight (mapDerivedCategoryIsoComp P₁ P₂ P₁₂ pc).hom S₁₂.mapDerivedCategory ≫
+  Functor.whiskerRight (Stacks.CategoryTheory.mapDerivedCategoryIsoComp P₁ P₂ P₁₂ pc).hom S₁₂.mapDerivedCategory ≫
     Functor.whiskerLeft (P₁.mapDerivedCategory ⋙ P₂.mapDerivedCategory)
-      (mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom ≫
+      (Stacks.CategoryTheory.mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom ≫
     (Functor.whiskerLeft P₁.mapDerivedCategory
-      (Functor.whiskerRight (NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁)
+      (Functor.whiskerRight (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁)
         S₂.mapDerivedCategory) : _ ⟶ P₁.mapDerivedCategory ⋙ S₂.mapDerivedCategory) ≫
-    NatTrans.mapDerivedCategoryCompToId P₁ S₂ T₂
+    Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId P₁ S₂ T₂
 
 /-- **A composition law for counit-shaped transformations of exact functors derives.** If the
 transformation `T₁₂ : P₁₂ ⋙ S₁₂ ⟶ 𝟭` is, through `P₁₂ ≅ P₁ ⋙ P₂` and `S₁₂ ≅ S₁ ⋙ S₂`, the
 composite of `S₂ T₁ P₁` and `T₂`, then the same holds for the derived transformations. -/
-public theorem mapDerivedCategoryCompToIdComp_eq
+public theorem _root_.Stacks.CategoryTheory.mapDerivedCategoryCompToIdComp_eq
     (h : ∀ M, T₁₂.app M = S₁₂.map (pc.hom.app M) ≫ c.hom.app (P₂.obj (P₁.obj M)) ≫
       S₂.map (T₁.app (P₁.obj M)) ≫ T₂.app M) :
-    mapDerivedCategoryCompToIdComp P₁ P₂ P₁₂ S₁ S₂ S₁₂ pc c T₁ T₂ =
-      NatTrans.mapDerivedCategoryCompToId P₁₂ S₁₂ T₁₂ := by
+    Stacks.CategoryTheory.mapDerivedCategoryCompToIdComp P₁ P₂ P₁₂ S₁ S₂ S₁₂ pc c T₁ T₂ =
+      Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId P₁₂ S₁₂ T₁₂ := by
   refine Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso C₀ (ComplexShape.up ℤ)) fun P => ?_
   have nat1 : S₁₂.mapDerivedCategory.map
@@ -128,9 +128,9 @@ public theorem mapDerivedCategoryCompToIdComp_eq
           ((P₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
       S₁₂.mapDerivedCategory.map
         (P₂.mapDerivedCategory.map (P₁.mapDerivedCategoryFactors.inv.app P)) ≫
-      (mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom.app
+      (Stacks.CategoryTheory.mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom.app
         ((P₁.mapDerivedCategory ⋙ P₂.mapDerivedCategory).obj (DerivedCategory.Q.obj P)) =
-      (mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom.app (DerivedCategory.Q.obj
+      (Stacks.CategoryTheory.mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom.app (DerivedCategory.Q.obj
           ((P₂.mapHomologicalComplex (ComplexShape.up ℤ)).obj
             ((P₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) ≫
         S₂.mapDerivedCategory.map (S₁.mapDerivedCategory.map
@@ -138,25 +138,25 @@ public theorem mapDerivedCategoryCompToIdComp_eq
             ((P₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj P))) ≫
         S₂.mapDerivedCategory.map (S₁.mapDerivedCategory.map
           (P₂.mapDerivedCategory.map (P₁.mapDerivedCategoryFactors.inv.app P))) := by
-    have h0 := (mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom.naturality
+    have h0 := (Stacks.CategoryTheory.mapDerivedCategoryIsoComp S₁ S₂ S₁₂ c).hom.naturality
       (P₂.mapDerivedCategoryFactors.inv.app ((P₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
         P₂.mapDerivedCategory.map (P₁.mapDerivedCategoryFactors.inv.app P))
     simp only [Functor.comp_map, CategoryTheory.Functor.map_comp, Category.assoc] at h0
     exact h0
   have nat2 : S₁.mapDerivedCategory.map
         (P₂.mapDerivedCategory.map (P₁.mapDerivedCategoryFactors.inv.app P)) ≫
-      (NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁).app
+      (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁).app
         (P₁.mapDerivedCategory.obj (DerivedCategory.Q.obj P)) =
-      (NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁).app (DerivedCategory.Q.obj
+      (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁).app (DerivedCategory.Q.obj
           ((P₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj P)) ≫
         P₁.mapDerivedCategoryFactors.inv.app P := by
-    have h0 := (NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁).naturality
+    have h0 := (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId P₂ S₁ T₁).naturality
       (P₁.mapDerivedCategoryFactors.inv.app P)
     simp only [Functor.comp_map, Functor.id_map] at h0
     exact h0
-  simp only [mapDerivedCategoryCompToIdComp, NatTrans.comp_app, Functor.whiskerRight_app,
-    Functor.whiskerLeft_app, mapDerivedCategoryIsoComp_hom_app_Q,
-    NatTrans.mapDerivedCategoryCompToId_app_Q_eq]
+  simp only [Stacks.CategoryTheory.mapDerivedCategoryCompToIdComp, NatTrans.comp_app, Functor.whiskerRight_app,
+    Functor.whiskerLeft_app, Stacks.CategoryTheory.mapDerivedCategoryIsoComp_hom_app_Q,
+    Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Q_eq]
   have nat2' := congrArg S₂.mapDerivedCategory.map nat2
   simp only [CategoryTheory.Functor.map_comp] at nat2'
   have c1 : S₂.mapDerivedCategory.map (P₁.mapDerivedCategoryFactors.inv.app P) ≫
@@ -167,9 +167,9 @@ public theorem mapDerivedCategoryCompToIdComp_eq
     S₁₂.mapDerivedCategory.map
       (DerivedCategory.Q.map ((NatIso.mapHomologicalComplex pc (ComplexShape.up ℤ)).hom.app P)) ≫ k)
     ((reassoc_of% nat1) _)).trans ?_
-  rw [mapDerivedCategoryIsoComp_hom_app_Q]
+  rw [Stacks.CategoryTheory.mapDerivedCategoryIsoComp_hom_app_Q]
   simp only [Category.assoc]
-  rw [reassoc_of% nat2', reassoc_of% c1, NatTrans.mapDerivedCategoryCompToId_app_Q_eq]
+  rw [reassoc_of% nat2', reassoc_of% c1, Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Q_eq]
   refine congrArg (S₁₂.mapDerivedCategory.map (P₁₂.mapDerivedCategoryFactors.hom.app P) ≫ ·) ?_
   simp only [CategoryTheory.Functor.map_comp, Category.assoc]
   simp only [← CategoryTheory.Functor.map_comp_assoc, Iso.inv_hom_id_app,
@@ -318,78 +318,78 @@ universe u v t r
 
 section ModuleTrace
 
-attribute [local instance] additive_abPullback
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.additive_abPullback
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
   [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-  {w_f : X.obj → ℤ} {w_g : Y.obj → ℤ} (hw_f : IsWeighting (B.inclusion.map f) w_f)
-  (hw_g : IsWeighting (B.inclusion.map g) w_g)
+  {w_f : X.obj → ℤ} {w_g : Y.obj → ℤ} (hw_f : Stacks.AlgebraicGeometry.IsWeighting (B.inclusion.map f) w_f)
+  (hw_g : Stacks.AlgebraicGeometry.IsWeighting (B.inclusion.map g) w_g)
 
 /-- **The composition law for inverse images of Stacks 021J** at `Λ`-coefficients,
 `(g ∘ f)^{-1} ≅ f^{-1} ∘ g^{-1}`: the lift of the abelian one. -/
-public abbrev pullbackModCompIso :
-    pullbackMod.{u, v, r} B Λ (f ≫ g) ≅ pullbackMod.{u, v, r} B Λ g ⋙ pullbackMod.{u, v, r} B Λ f :=
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.pullbackModCompIso :
+    Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ (f ≫ g) ≅ Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ g ⋙ Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ f :=
   (Stacks.ModuleCatLift.moduleLiftNatIso.{max (u + 1) v r, r} Λ
-    (SmallEtale.topology B Z.obj Z.property) (SmallEtale.topology B X.obj X.property)
-    (abPullback.{u, max v r} B g ⋙ abPullback.{u, max v r} B f)
-    (abPullback.{u, max v r} B (f ≫ g))
-    (compPullbackIso.{u, max v r} B f g)).symm
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.abPullback.{u, max v r} B g ⋙ Stacks.AlgebraicGeometry.SmallEtale.abPullback.{u, max v r} B f)
+    (Stacks.AlgebraicGeometry.SmallEtale.abPullback.{u, max v r} B (f ≫ g))
+    (Stacks.AlgebraicGeometry.SmallEtale.compPullbackIso.{u, max v r} B f g)).symm
 
 /-- **The composition isomorphism of Stacks 0F6T** at `Λ`-coefficients,
 `(g ∘ f)_! ≅ g_! ∘ f_!`: the lift of the abelian one. -/
-public abbrev fShriekModCompIso :
-    fShriekMod.{u, v, r} B Λ (f ≫ g) ≅ fShriekMod.{u, v, r} B Λ f ⋙ fShriekMod.{u, v, r} B Λ g :=
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.fShriekModCompIso :
+    Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ (f ≫ g) ≅ Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f ⋙ Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ g :=
   Stacks.ModuleCatLift.moduleLiftNatIso.{max (u + 1) v r, r} Λ
-    (SmallEtale.topology B X.obj X.property) (SmallEtale.topology B Z.obj Z.property)
-    (fShriekFunctor.{u, max v r} B (f ≫ g))
-    (fShriekFunctor.{u, max v r} B f ⋙ fShriekFunctor.{u, max v r} B g)
-    (fShriekCompIso.{u, max v r} B f g)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctor.{u, max v r} B (f ≫ g))
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctor.{u, max v r} B f ⋙ Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctor.{u, max v r} B g)
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekCompIso.{u, max v r} B f g)
 
 omit [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)] in
 /-- The abelian sheaf map underlying `f_!φ` at `Λ`-coefficients is `f_!` of the underlying map. -/
-public theorem forgetModuleSheaf_map_fShriekMod_map {M N : ModuleSheaf.{u, v, r} B X Λ}
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf_map_fShriekMod_map {M N : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ}
     (φ : M ⟶ N) :
-    (forgetModuleSheaf.{u, v, r} B Y Λ).map ((fShriekMod.{u, v, r} B Λ f).map φ) =
-      (fShriekFunctor.{u, max v r} B f).map ((forgetModuleSheaf.{u, v, r} B X Λ).map φ) :=
+    (Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B Y Λ).map ((Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f).map φ) =
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctor.{u, max v r} B f).map ((Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf.{u, v, r} B X Λ).map φ) :=
   rfl
 
 set_option maxHeartbeats 1600000 in
 -- elaborating the large `moduleLift_comp_counit` application and its universe-annotated arguments
 /-- **The weighted traces compose, at `Λ`-coefficients.** -/
-public theorem weightedTraceMod_comp (M : ModuleSheaf.{u, v, r} B Z Λ) :
-    weightedTraceMod.{u, v, r} B Λ (f ≫ g) (isWeighting_comp B f g hw_f hw_g) M =
-      (fShriekMod.{u, v, r} B Λ (f ≫ g)).map ((pullbackModCompIso B Λ f g).hom.app M) ≫
-        (fShriekModCompIso B Λ f g).hom.app
-          ((pullbackMod.{u, v, r} B Λ f).obj ((pullbackMod.{u, v, r} B Λ g).obj M)) ≫
-        (fShriekMod.{u, v, r} B Λ g).map
-          (weightedTraceMod.{u, v, r} B Λ f hw_f ((pullbackMod.{u, v, r} B Λ g).obj M)) ≫
-        weightedTraceMod.{u, v, r} B Λ g hw_g M := by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod_comp (M : Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B Z Λ) :
+    Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod.{u, v, r} B Λ (f ≫ g) (Stacks.AlgebraicGeometry.SmallEtale.isWeighting_comp B f g hw_f hw_g) M =
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ (f ≫ g)).map ((Stacks.AlgebraicGeometry.SmallEtale.pullbackModCompIso B Λ f g).hom.app M) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.fShriekModCompIso B Λ f g).hom.app
+          ((Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ f).obj ((Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ g).obj M)) ≫
+        (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ g).map
+          (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod.{u, v, r} B Λ f hw_f ((Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ g).obj M)) ≫
+        Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod.{u, v, r} B Λ g hw_g M := by
   refine Stacks.ModuleCatLift.moduleLift_comp_counit.{max (u + 1) v r, r} Λ
-    (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.topology B Z.obj Z.property)
-    (abPullback.{u, max v r} B g) (abPullback.{u, max v r} B f) (abPullback.{u, max v r} B (f ≫ g))
-    (fShriekFunctor.{u, max v r} B f) (fShriekFunctor.{u, max v r} B g)
-    (fShriekFunctor.{u, max v r} B (f ≫ g)) (compPullbackIso.{u, max v r} B f g)
-    (fShriekCompIso.{u, max v r} B f g) (pullbackModCompIso B Λ f g) (fShriekModCompIso B Λ f g)
-    ?_ ?_ (weightedTrace.{u, max v r} B f hw_f)
-    (weightedTrace.{u, max v r} B g hw_g)
-    (weightedTrace.{u, max v r} B (f ≫ g) (isWeighting_comp B f g hw_f hw_g))
-    (weightedTraceMod.{u, v, r} B Λ f hw_f) (weightedTraceMod.{u, v, r} B Λ g hw_g)
-    (weightedTraceMod.{u, v, r} B Λ (f ≫ g) (isWeighting_comp B f g hw_f hw_g))
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.abPullback.{u, max v r} B g) (Stacks.AlgebraicGeometry.SmallEtale.abPullback.{u, max v r} B f) (Stacks.AlgebraicGeometry.SmallEtale.abPullback.{u, max v r} B (f ≫ g))
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctor.{u, max v r} B f) (Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctor.{u, max v r} B g)
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekFunctor.{u, max v r} B (f ≫ g)) (Stacks.AlgebraicGeometry.SmallEtale.compPullbackIso.{u, max v r} B f g)
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekCompIso.{u, max v r} B f g) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModCompIso B Λ f g) (Stacks.AlgebraicGeometry.SmallEtale.fShriekModCompIso B Λ f g)
+    ?_ ?_ (Stacks.AlgebraicGeometry.SmallEtale.weightedTrace.{u, max v r} B f hw_f)
+    (Stacks.AlgebraicGeometry.SmallEtale.weightedTrace.{u, max v r} B g hw_g)
+    (Stacks.AlgebraicGeometry.SmallEtale.weightedTrace.{u, max v r} B (f ≫ g) (Stacks.AlgebraicGeometry.SmallEtale.isWeighting_comp B f g hw_f hw_g))
+    (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod.{u, v, r} B Λ f hw_f) (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod.{u, v, r} B Λ g hw_g)
+    (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod.{u, v, r} B Λ (f ≫ g) (Stacks.AlgebraicGeometry.SmallEtale.isWeighting_comp B f g hw_f hw_g))
     ?_ ?_ ?_ ?_ M
   · exact Stacks.ModuleCatLift.sheafCompose_map_moduleLiftNatIso_inv_app.{max (u + 1) v r, r}
       Λ _ _ _ _
-      (compPullbackIso.{u, max v r} B f g)
+      (Stacks.AlgebraicGeometry.SmallEtale.compPullbackIso.{u, max v r} B f g)
   · exact Stacks.ModuleCatLift.sheafCompose_map_moduleLiftNatIso_hom_app.{max (u + 1) v r, r}
       Λ _ _ _ _
-      (fShriekCompIso.{u, max v r} B f g)
-  · exact forgetModuleSheaf_map_weightedTraceMod.{u, v, r} B Λ f hw_f
-  · exact forgetModuleSheaf_map_weightedTraceMod.{u, v, r} B Λ g hw_g
-  · exact forgetModuleSheaf_map_weightedTraceMod.{u, v, r} B Λ (f ≫ g) _
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekCompIso.{u, max v r} B f g)
+  · exact Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf_map_weightedTraceMod.{u, v, r} B Λ f hw_f
+  · exact Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf_map_weightedTraceMod.{u, v, r} B Λ g hw_g
+  · exact Stacks.AlgebraicGeometry.SmallEtale.forgetModuleSheaf_map_weightedTraceMod.{u, v, r} B Λ (f ≫ g) _
   · intro F
-    refine (weightedTrace_comp.{u, max v r} B f g hw_f hw_g F).trans ?_
-    unfold compWeightedTrace
+    refine (Stacks.AlgebraicGeometry.SmallEtale.weightedTrace_comp.{u, max v r} B f g hw_f hw_g F).trans ?_
+    unfold Stacks.AlgebraicGeometry.SmallEtale.compWeightedTrace
     rfl
 
 end ModuleTrace
@@ -399,14 +399,14 @@ section Derived
 attribute [local instance] CategoryTheory.Limits.comp_preservesFiniteLimits
   CategoryTheory.Limits.comp_preservesFiniteColimits
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ] {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
   [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
   [LocallyOfFiniteType (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-  {w_f : X.obj → ℤ} {w_g : Y.obj → ℤ} (hw_f : IsWeighting (B.inclusion.map f) w_f)
-  (hw_g : IsWeighting (B.inclusion.map g) w_g)
-  [HasDerivedCategory.{t} (ModuleSheaf.{u, v, r} B X Λ)]
-  [HasDerivedCategory.{t} (ModuleSheaf.{u, v, r} B Y Λ)]
-  [HasDerivedCategory.{t} (ModuleSheaf.{u, v, r} B Z Λ)]
+  {w_f : X.obj → ℤ} {w_g : Y.obj → ℤ} (hw_f : Stacks.AlgebraicGeometry.IsWeighting (B.inclusion.map f) w_f)
+  (hw_g : Stacks.AlgebraicGeometry.IsWeighting (B.inclusion.map g) w_g)
+  [HasDerivedCategory.{t} (Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B X Λ)]
+  [HasDerivedCategory.{t} (Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B Y Λ)]
+  [HasDerivedCategory.{t} (Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B Z Λ)]
 
 set_option maxHeartbeats 1600000 in
 -- elaborating the long composite of derived functors and `mapDerivedCategoryCompToIdComp_eq`
@@ -424,30 +424,30 @@ composite with the composite of the derived functors. The trace maps are those o
 part (3). -/
 @[stacks 0GL3 "the derived trace maps compose: g_! Tr_{f,w_f,g^{-1}K} followed by \
 Tr_{g,w_g,K} is Tr_{g∘f,w_{g∘f},K} for every K in D(Z_étale, Λ)"]
-public theorem derivedWeightedTraceMod_comp (K : DerivedCategory (ModuleSheaf.{u, v, r} B Z Λ)) :
-    (fShriekMod.{u, v, r} B Λ (f ≫ g)).mapDerivedCategory.map
-        ((CategoryTheory.mapDerivedCategoryIsoComp (pullbackMod.{u, v, r} B Λ g)
-          (pullbackMod.{u, v, r} B Λ f) (pullbackMod.{u, v, r} B Λ (f ≫ g))
-          (pullbackModCompIso B Λ f g)).hom.app K) ≫
-      (CategoryTheory.mapDerivedCategoryIsoComp (fShriekMod.{u, v, r} B Λ f)
-          (fShriekMod.{u, v, r} B Λ g) (fShriekMod.{u, v, r} B Λ (f ≫ g))
-          (fShriekModCompIso B Λ f g)).hom.app
-        ((pullbackMod.{u, v, r} B Λ f).mapDerivedCategory.obj
-          ((pullbackMod.{u, v, r} B Λ g).mapDerivedCategory.obj K)) ≫
-      (fShriekMod.{u, v, r} B Λ g).mapDerivedCategory.map
-        ((derivedWeightedTraceMod.{u, v, t, r} B Λ f hw_f).app
-          ((pullbackMod.{u, v, r} B Λ g).mapDerivedCategory.obj K)) ≫
-      (derivedWeightedTraceMod.{u, v, t, r} B Λ g hw_g).app K =
-    (derivedWeightedTraceMod.{u, v, t, r} B Λ (f ≫ g) (isWeighting_comp B f g hw_f hw_g)).app K :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.derivedWeightedTraceMod_comp (K : DerivedCategory (Stacks.AlgebraicGeometry.SmallEtale.ModuleSheaf.{u, v, r} B Z Λ)) :
+    (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ (f ≫ g)).mapDerivedCategory.map
+        ((Stacks.CategoryTheory.mapDerivedCategoryIsoComp (Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ g)
+          (Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ f) (Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ (f ≫ g))
+          (Stacks.AlgebraicGeometry.SmallEtale.pullbackModCompIso B Λ f g)).hom.app K) ≫
+      (Stacks.CategoryTheory.mapDerivedCategoryIsoComp (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f)
+          (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ g) (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ (f ≫ g))
+          (Stacks.AlgebraicGeometry.SmallEtale.fShriekModCompIso B Λ f g)).hom.app
+        ((Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ f).mapDerivedCategory.obj
+          ((Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ g).mapDerivedCategory.obj K)) ≫
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ g).mapDerivedCategory.map
+        ((Stacks.AlgebraicGeometry.SmallEtale.derivedWeightedTraceMod.{u, v, t, r} B Λ f hw_f).app
+          ((Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ g).mapDerivedCategory.obj K)) ≫
+      (Stacks.AlgebraicGeometry.SmallEtale.derivedWeightedTraceMod.{u, v, t, r} B Λ g hw_g).app K =
+    (Stacks.AlgebraicGeometry.SmallEtale.derivedWeightedTraceMod.{u, v, t, r} B Λ (f ≫ g) (Stacks.AlgebraicGeometry.SmallEtale.isWeighting_comp B f g hw_f hw_g)).app K :=
   congrArg (fun α => NatTrans.app α K)
-    (CategoryTheory.mapDerivedCategoryCompToIdComp_eq (pullbackMod.{u, v, r} B Λ g)
-      (pullbackMod.{u, v, r} B Λ f) (pullbackMod.{u, v, r} B Λ (f ≫ g))
-      (fShriekMod.{u, v, r} B Λ f) (fShriekMod.{u, v, r} B Λ g)
-      (fShriekMod.{u, v, r} B Λ (f ≫ g)) (pullbackModCompIso B Λ f g)
-      (fShriekModCompIso B Λ f g) (weightedTraceModTrans.{u, v, r} B Λ f hw_f)
-      (weightedTraceModTrans.{u, v, r} B Λ g hw_g)
-      (weightedTraceModTrans.{u, v, r} B Λ (f ≫ g) (isWeighting_comp B f g hw_f hw_g))
-      (weightedTraceMod_comp B Λ f g hw_f hw_g))
+    (Stacks.CategoryTheory.mapDerivedCategoryCompToIdComp_eq (Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ g)
+      (Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ f) (Stacks.AlgebraicGeometry.SmallEtale.pullbackMod.{u, v, r} B Λ (f ≫ g))
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ f) (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ g)
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekMod.{u, v, r} B Λ (f ≫ g)) (Stacks.AlgebraicGeometry.SmallEtale.pullbackModCompIso B Λ f g)
+      (Stacks.AlgebraicGeometry.SmallEtale.fShriekModCompIso B Λ f g) (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceModTrans.{u, v, r} B Λ f hw_f)
+      (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceModTrans.{u, v, r} B Λ g hw_g)
+      (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceModTrans.{u, v, r} B Λ (f ≫ g) (Stacks.AlgebraicGeometry.SmallEtale.isWeighting_comp B f g hw_f hw_g))
+      (Stacks.AlgebraicGeometry.SmallEtale.weightedTraceMod_comp B Λ f g hw_f hw_g))
 
 end Derived
 

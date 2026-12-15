@@ -45,15 +45,17 @@ backward direction rests on the chart comparison
   differentials of a morphism of algebraic spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS}
 
 /-- **Condition (3) of Stacks 04GA implies condition (2).**  A morphism `f : X ⟶ Y` of algebraic
@@ -123,3 +125,4 @@ theorem isUnramified_tfae_sheafOfDifferentials (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

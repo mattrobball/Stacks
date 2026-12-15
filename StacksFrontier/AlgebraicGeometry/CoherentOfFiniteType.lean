@@ -117,7 +117,7 @@ theorem isFiniteType_kernel_free (Q : X.Modules) [Q.IsQuasicoherent] (U : X.Open
 /-- **Stacks 01XZ, (2) ⇒ (1).** On a locally Noetherian scheme a quasi-coherent module of finite
 type is coherent. -/
 theorem isCoherent_of_isQuasicoherent_of_isFiniteType (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsFiniteType] : _root_.SheafOfModules.IsCoherent F :=
+    [F.IsFiniteType] : Root.SheafOfModules.IsCoherent F :=
   isCoherent_of_basis F (fun V => IsAffineOpen V)
     (fun _W _x hx => Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens hx)
     fun V hV B hB ψ => @isFiniteType_kernel_free_isAffineOpen X _ F _ V hV B hB ψ
@@ -130,10 +130,10 @@ theorem stacksIsCoherent_of_isQuasicoherent_of_isFiniteType (F : X.Modules)
 
 /-- **Stacks 01XZ, (1) ⇔ (2).** -/
 theorem isCoherent_iff_isQuasicoherent_and_isFiniteType (F : X.Modules) :
-    _root_.SheafOfModules.IsCoherent F ↔ F.IsQuasicoherent ∧ F.IsFiniteType := by
+    Root.SheafOfModules.IsCoherent F ↔ F.IsQuasicoherent ∧ F.IsFiniteType := by
   refine ⟨fun h => ?_, fun ⟨h₁, h₂⟩ => ?_⟩
-  · exact ⟨@_root_.isQuasicoherent_of_isCoherent _ _ _ F h,
-      @_root_.SheafOfModules.IsCoherent.isFiniteType _ _ _ F h⟩
+  · exact ⟨@isQuasicoherent_of_isCoherent _ _ _ F h,
+      @Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ F h⟩
   · have := h₁
     have := h₂
     exact isCoherent_of_isQuasicoherent_of_isFiniteType F
@@ -141,7 +141,7 @@ theorem isCoherent_iff_isQuasicoherent_and_isFiniteType (F : X.Modules) :
 /-! ### The structure sheaf, and finite presentation -/
 
 /-- **The structure sheaf of a locally Noetherian scheme is coherent.** -/
-theorem isCoherent_unit : _root_.SheafOfModules.IsCoherent (unit.{u} X.ringCatSheaf) :=
+theorem isCoherent_unit : Root.SheafOfModules.IsCoherent (unit.{u} X.ringCatSheaf) :=
   @isCoherent_of_isQuasicoherent_of_isFiniteType X _ (unit.{u} X.ringCatSheaf)
     isQuasicoherent_unit isFiniteType_unit
 
@@ -149,7 +149,7 @@ theorem isCoherent_unit : _root_.SheafOfModules.IsCoherent (unit.{u} X.ringCatSh
 if it is of finite presentation; this is [Stacks, Tag 01BZ] together with coherence of the
 structure sheaf. -/
 theorem isCoherent_iff_isFinitePresentation (F : X.Modules) :
-    _root_.SheafOfModules.IsCoherent F ↔ F.IsFinitePresentation :=
+    Root.SheafOfModules.IsCoherent F ↔ F.IsFinitePresentation :=
   have : Stacks.SheafOfModules.IsCoherent (unit.{u} X.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.ProperMapping.stacksIsCoherent isCoherent_unit
   (Stacks.AlgebraicGeometry.ProperMapping.isCoherent_iff F).trans
@@ -193,8 +193,8 @@ is coherent. Any quasi-coherent quotient module of `F` is coherent." — and one
 tagged for each. Both are proved here, so the attribute is not an over-claim. -/
 @[stacks 01Y1 "quasi_coherent_submodule", ega "I 9.6.4" "submodule, B = O_X"]
 theorem isCoherent_of_mono_of_isQuasicoherent {G F : X.Modules} [G.IsQuasicoherent]
-    (hF : _root_.SheafOfModules.IsCoherent F) (ι : G ⟶ F) [Mono ι] :
-    _root_.SheafOfModules.IsCoherent G :=
+    (hF : Root.SheafOfModules.IsCoherent F) (ι : G ⟶ F) [Mono ι] :
+    Root.SheafOfModules.IsCoherent G :=
   have ⟨_, _⟩ := (isCoherent_iff_isQuasicoherent_and_isFiniteType F).1 hF
   have : G.IsFiniteType := isFiniteType_of_mono_of_isQuasicoherent ι
   isCoherent_of_isQuasicoherent_of_isFiniteType G
@@ -204,8 +204,8 @@ Noetherian scheme is coherent. This is the second of 01Y1's two assertions; see 
 statement above for why the tag is complete here. -/
 @[stacks 01Y1 "quasi_coherent_quotient", ega "I 9.6.4" "quotient, B = O_X"]
 theorem isCoherent_of_epi_of_isQuasicoherent {F Q : X.Modules} [Q.IsQuasicoherent]
-    (hF : _root_.SheafOfModules.IsCoherent F) (p : F ⟶ Q) [Epi p] :
-    _root_.SheafOfModules.IsCoherent Q :=
+    (hF : Root.SheafOfModules.IsCoherent F) (p : F ⟶ Q) [Epi p] :
+    Root.SheafOfModules.IsCoherent Q :=
   have ⟨_, hft⟩ := (isCoherent_iff_isQuasicoherent_and_isFiniteType F).1 hF
   have : Q.IsFiniteType :=
     @Stacks.SheafOfModules.isFiniteType_of_epi'.{u} _ _ _ _ _ _ _ _ _ p hft ‹Epi p›
@@ -219,11 +219,11 @@ remaining hypothesis of
 discharged: all that is needed of the direct image is that it is quasi-coherent and of finite
 type. -/
 theorem isCoherent_higherDirectImage_of_isAffineHom {Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsAffineHom f] (F : Y.Modules) (hF : _root_.SheafOfModules.IsCoherent F)
+    [IsAffineHom f] (F : Y.Modules) (hF : Root.SheafOfModules.IsCoherent F)
     [((Scheme.Modules.pushforward f).obj F).IsQuasicoherent]
     [((Scheme.Modules.pushforward f).obj F).IsFiniteType] (p : ℤ) :
-    _root_.SheafOfModules.IsCoherent
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F) :=
+    Root.SheafOfModules.IsCoherent
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F) :=
   ProperMapping.isCoherent_higherDirectImage_of_isAffineHom f F hF
     (isCoherent_of_isQuasicoherent_of_isFiniteType _) p
 

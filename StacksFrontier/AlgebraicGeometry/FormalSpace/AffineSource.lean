@@ -56,9 +56,10 @@ structure, so the first result is stated at that weaker hypothesis.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -116,16 +117,16 @@ theorem satisfiesSetTheoreticCondition_of_relative_isAffineHom
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY : SatisfiesSetTheoreticCondition B S hS Y) :
     SatisfiesSetTheoreticCondition B S hS X := by
   let J := BigFppfOver.topology B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   obtain ⟨U, R, hU, hR, hUrep, hRrep, p, hp, q, hq⟩ := hY
   let F := sheafToPresheaf J (Type (u + 1))
   let eU : hU ≅ G.obj U :=
@@ -166,7 +167,7 @@ theorem isAffineFormalAlgebraicSpace_of_relative_isAffineHom
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
@@ -183,3 +184,4 @@ theorem isAffineFormalAlgebraicSpace_of_relative_isAffineHom
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

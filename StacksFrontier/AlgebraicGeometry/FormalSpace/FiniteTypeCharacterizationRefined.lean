@@ -51,9 +51,10 @@ module whose statement was strengthened keeps its original statement there; its 
 form lives here under a primed name.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -62,8 +63,9 @@ namespace TopologicalRing
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The locality axioms of Situation 0CBA for tautness and topological finite type -/
 
@@ -249,3 +251,4 @@ theorem isLocallyOfFiniteType_tfae' {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

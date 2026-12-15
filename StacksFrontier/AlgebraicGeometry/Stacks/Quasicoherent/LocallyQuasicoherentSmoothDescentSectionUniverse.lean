@@ -32,9 +32,10 @@ produce and the one hypothesis (3) of **Stacks 076Z** asks for.
 * [Stacks Project, Tag 075D](https://stacks.math.columbia.edu/tag/075D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -61,7 +62,7 @@ theorem isLocallyQuasicoherent_of_isSmooth_jointlySurjective'
       𝒳.val.isFiberedInGroupoids (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B)) F.presheaf)
     (hlqc : ∀ j, IsLocallyQuasicoherent B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, m} B S hS (f j)).obj F)) :
     IsLocallyQuasicoherent B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F := by
@@ -73,16 +74,17 @@ theorem isLocallyQuasicoherent_of_isSmooth_jointlySurjective'
   choose zz αα hαα using hlift
   exact isQuasicoherentOnSite_restrictModuleToSmallEtale_of_etaleCover'
     B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids x F hF
-    (fun i => (CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i)) αα
+    (fun i => (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom).obj (zz i)) αα
     (fun i => etale_map_left_of_isHomLift B S hS 𝒳.val.val.p _ (hetale i) (αα i) (hαα i))
     (fun t => (hcov t).imp fun i hi =>
       range_map_left_of_isHomLift B S hS 𝒳.val.val.p (αα i) (hαα i) hi)
     (fun i => isQuasicoherentOnSite_restrictModuleToSmallEtale_image.{u, u + 1, u, u + 1, u, m}
       B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-      (CatFiberedInGroupoids.homFunctor (f (a i)).hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f (a i)).hom)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f (a i)).hom)
       (isFibredOneMorphism_homFunctor_comp B S hS (f (a i)).hom) F hF (hlqc (a i)) (zz i))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

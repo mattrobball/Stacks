@@ -38,24 +38,26 @@ quasi-coherent modules under kernels and cokernels (Stacks 03M1) is installed as
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] isClosedUnderKernels_quasicoherentSheaves_schemeUniverse
   isClosedUnderCokernels_quasicoherentSheaves
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (CF : Modules.{u, u} B S hS F hF ⥤ QuasicoherentSheaves.{u, u} B S hS F hF)
     (adjF : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -87,3 +89,4 @@ def derivedCoherator_isoInv_of_isAffineSpace (hAffine : IsAffineSpace B S hS F) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

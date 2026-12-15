@@ -51,21 +51,23 @@ Stacks 083F of which this one is a special case.
 * [Stacks Project, Tag 03G9](https://stacks.math.columbia.edu/tag/03G9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CWA.** The standing data of Stacks 0CWA: an affine base `S = Spec R`, an
 algebraic space `X` over `S`, and a map `u : F ⟶ G` of quasi-coherent `𝒪_X`-modules whose
 target is flat over `S`. -/
 @[stacks 0CWA]
-structure ModuleMapFlatTargetSituation [IsAffine S] where
+structure ModuleMapFlatTargetSituation [AlgebraicGeometry.IsAffine S] where
   /-- The algebraic space over the affine base, carrying the two modules. -/
   X : AlgebraicSpaces B S hS
   /-- The source module of the map. -/
@@ -73,9 +75,9 @@ structure ModuleMapFlatTargetSituation [IsAffine S] where
   /-- The target module of the map. -/
   G : Modules.{u, u} B S hS X.obj X.property
   /-- The source module is quasi-coherent. -/
-  quasicoherent_F : F.IsQuasicoherentOnSite
+  quasicoherent_F : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- The target module is quasi-coherent. -/
-  quasicoherent_G : G.IsQuasicoherentOnSite
+  quasicoherent_G : (SheafOfModules.IsQuasicoherentOnSite G)
   /-- The map of quasi-coherent modules whose vanishing after base change is studied. -/
   u : F ⟶ G
   /-- The target module is flat over the base, along the structure morphism of `X`. -/
@@ -85,24 +87,24 @@ namespace ModuleMapFlatTargetSituation
 
 /-- The structure morphism to the base of the algebraic space of the situation: the unique
 morphism to the final algebraic space over `S`. -/
-def structureMorphism [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS) :
+def structureMorphism [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS) :
     D.X ⟶ terminalSpace B S hS :=
   (terminalSpace_isTerminal B S hS).from D.X
 
 /-- The structure morphism to the base is the only morphism of algebraic spaces from `X` to
 the base. -/
-theorem structureMorphism_eq [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
+theorem structureMorphism_eq [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS)
     (f : D.X ⟶ terminalSpace B S hS) : f = D.structureMorphism B S hS :=
   (terminalSpace_isTerminal B S hS).hom_ext _ _
 
 /-- The target module is flat over the base along the structure morphism. -/
-theorem isFlatOver_G [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS) :
+theorem isFlatOver_G [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS) :
     IsFlatOver B S hS D.X.property (D.structureMorphism B S hS).hom D.G :=
   D.flat_G
 
 /-- The situation of Stacks 0CWA, read as an instance of the situation of Stacks 083F for the
 structure morphism of `X` to the base. -/
-def toModuleMapSituation [IsAffine S] (D : ModuleMapFlatTargetSituation B S hS) :
+def toModuleMapSituation [AlgebraicGeometry.IsAffine S] (D : ModuleMapFlatTargetSituation B S hS) :
     ModuleMapSituation.{u, u} B S hS where
   X := D.X
   Y := terminalSpace B S hS
@@ -119,3 +121,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

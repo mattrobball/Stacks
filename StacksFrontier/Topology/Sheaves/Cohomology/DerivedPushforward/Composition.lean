@@ -62,11 +62,11 @@ complexes of `𝒪_X`-modules to complexes that compute `Rg_*`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedPushforwardComposition
 
-export RingedSpaceModuleAdjunction (ModuleSheaves)
+export _root_.Stacks.RingedSpaceModuleAdjunction (ModuleSheaves)
 
 universe u wX wY wZ
 
@@ -177,7 +177,7 @@ theorem isIso_app_of_isKInjective
       (HomotopyCategory.quasiIso (ModuleSheaves X) (ComplexShape.up ℤ))]
     (I : CochainComplex (ModuleSheaves X) ℤ) (hI : I.IsKInjective) :
     IsIso (αf.app ((HomotopyCategory.quotient (ModuleSheaves X) (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, wY, wX, u + 1, u + 1, u + 1}
       (pushforwardToDerivedCategory f)
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective X)).2

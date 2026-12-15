@@ -84,6 +84,7 @@ refutes the conclusion itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace AdequateFunctor
 
 open CategoryTheory
@@ -461,3 +462,4 @@ theorem epi_tangentFunctorAt_map_coinducedDualNum (B : Type) [CommRing B] [Algeb
 end NotRightExact
 
 end AdequateFunctor
+end Stacks

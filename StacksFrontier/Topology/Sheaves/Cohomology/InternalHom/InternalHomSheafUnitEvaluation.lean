@@ -60,7 +60,7 @@ that `internalHomSheafIsoOfIsoUnit` attaches to `s` is the value of `s` on `e.in
 section, taken at the identity object of the slice site over `U`. -/
 theorem internalHomSheafIsoOfIsoUnit_hom_val_app
     (e : F ≅ SheafOfModules.unit (structureSheaf Rc)) (U : Opens ↥X)
-    (s : (RingedSite.internalHomSheaf (ringedSite Rc) F G).val.obj (op U)) :
+    (s : (AlgebraicGeometry.RingedSite.internalHomSheaf (ringedSite Rc) F G).val.obj (op U)) :
     (internalHomSheafIsoOfIsoUnit Rc G e).hom.val.app (op U) s =
       s.app (op (Over.mk (𝟙 U)))
         ((e.inv.over U).val.app (op (Over.mk (𝟙 U)))
@@ -106,7 +106,7 @@ with morphisms `A|_U ⟶ C|_U`, the map `AlgebraicGeometry.RingedSite.internalHo
 theorem isPrecomp_internalHomPre {A B : SheafOfModules.{u} (structureSheaf Rc)} (f : A ⟶ B)
     (C : SheafOfModules.{u} (structureSheaf Rc)) :
     SheafHom.IsPrecomp Rc f (internalHomSheafHom Rc B C) (internalHomSheafHom Rc A C)
-      (RingedSite.internalHomPre (ringedSite Rc) f) :=
+      (AlgebraicGeometry.RingedSite.internalHomPre (ringedSite Rc) f) :=
   fun _ _ => rfl
 
 /-- **At the identity object of the slice site, the restriction of a morphism acts as the

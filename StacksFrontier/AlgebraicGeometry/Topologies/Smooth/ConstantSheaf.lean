@@ -39,18 +39,20 @@ site, so the open cover is realised there directly.
 * [Stacks Project, Tag 03P5](https://stacks.math.columbia.edu/tag/03P5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every open cover of the scheme underlying an object of the big smooth site of `S` is
 refined by a covering family of that site. -/
-public theorem bigSmoothOver_openCoverData (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
+public theorem bigSmoothOver_openCoverData (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     ∀ {T : BigSmoothOver B S hS}
       (U : (BigSmoothOver.toScheme B S hS).obj T →
         ((BigSmoothOver.toScheme B S hS).obj T).Opens),
@@ -80,8 +82,8 @@ public theorem bigSmoothOver_openCoverData (B : BigSmoothSite.{u}) (S : Scheme.{
 
 /-- Every open cover of the scheme underlying an object of the big smooth site of `S` is
 refined by a family which covers for the Zariski topology restricted from schemes. -/
-public theorem bigSmoothOver_zariski_openCoverData (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) :
+public theorem bigSmoothOver_zariski_openCoverData (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) :
     ∀ {T : BigSmoothOver B S hS}
       (U : (BigSmoothOver.toScheme B S hS).obj T →
         ((BigSmoothOver.toScheme B S hS).obj T).Opens),
@@ -89,7 +91,7 @@ public theorem bigSmoothOver_zariski_openCoverData (B : BigSmoothSite.{u}) (S : 
       ∃ (I : Type (u + 1)) (W : I → BigSmoothOver B S hS) (a : ∀ i, W i ⟶ T)
         (r : I → (BigSmoothOver.toScheme B S hS).obj T),
         Sieve.ofArrows W a ∈
-          (BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology T ∧
+          (BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology T ∧
           ∀ i y, (BigSmoothOver.toScheme B S hS).map (a i) y ∈ U (r i) := by
   intro T U hU
   let F := BigSmoothOver.toScheme B S hS
@@ -116,8 +118,8 @@ public theorem bigSmoothOver_zariski_openCoverData (B : BigSmoothSite.{u}) (S : 
     simpa [U'] using y.property
 
 /-- Locally constant `G`-valued maps form a sheaf on the big smooth site of `S`. -/
-public theorem locallyConstantMaps_isSheaf_bigSmooth (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) (G : Type (max (u + 1) v)) [Group G] :
+public theorem locallyConstantMaps_isSheaf_bigSmooth (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf (BigSmoothOver.topology B S hS)
       ((BigSmoothOver.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
@@ -127,9 +129,9 @@ public theorem locallyConstantMaps_isSheaf_bigSmooth (B : BigSmoothSite.{u}) (S 
 /-- Locally constant `G`-valued maps form a sheaf on the big smooth site of `S` for the
 Zariski topology restricted from schemes. -/
 public theorem locallyConstantMaps_isSheaf_bigSmoothZariski (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) (G : Type (max (u + 1) v)) [Group G] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) (G : Type (max (u + 1) v)) [Group G] :
     Presheaf.IsSheaf
-      ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       ((BigSmoothOver.toScheme B S hS).op ⋙
         locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) := by
   let F := BigSmoothOver.toScheme B S hS
@@ -141,7 +143,7 @@ public theorem locallyConstantMaps_isSheaf_bigSmoothZariski (B : BigSmoothSite.{
 /-- Constant sheaves on the chosen big smooth site have locally constant sections. -/
 @[stacks 03P5 "big smooth site"]
 public def constantSheafIsoLocallyConstantMaps_bigSmooth (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G]
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G]
     [Group G] :
     ((constantSheaf (BigSmoothOver.topology B S hS) (Type (max (u + 1) v))).obj G).obj ≅
     ((BigSmoothOver.toScheme B S hS).op ⋙
@@ -155,18 +157,18 @@ public def constantSheafIsoLocallyConstantMaps_bigSmooth (B : BigSmoothSite.{u})
 /-- The Zariski sheafification on a chosen big smooth site has locally constant sections. -/
 @[stacks 03P5 "Zariski sheafification on the big smooth site"]
 public def zariskiConstantSheafIsoLocallyConstantMaps_bigSmooth (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G]
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G]
     [Group G] :
     ((constantSheaf
-      ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (Type (max (u + 1) v))).obj G).obj ≅
     ((BigSmoothOver.toScheme B S hS).op ⋙
       locallyConstantMaps.{u, max (u + 1) v} G ⋙ forget GrpCat) :=
   constantSheafIsoLocallyConstantMapsOn.{u, v} (BigSmoothOver.toScheme B S hS) G
-    ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigSmoothOver_zariski_openCoverData B S hS)
     (openCoverData_bottom (BigSmoothOver.toScheme B S hS)
-      ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigSmoothOver_zariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigSmoothZariski B S hS G)
 
@@ -174,7 +176,7 @@ public def zariskiConstantSheafIsoLocallyConstantMaps_bigSmooth (B : BigSmoothSi
 sections. -/
 @[stacks 03P5 "tau unit on the big smooth site"]
 public theorem constantSheafIsoLocallyConstantMaps_bigSmooth_unit (B : BigSmoothSite.{u})
-    (S : Scheme.{u}) (hS : S.size < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G]
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G]
     [Group G] :
     ConstantSheafIso.UnitCompatible (BigSmoothOver.toScheme B S hS)
       (BigSmoothOver.topology B S hS) G
@@ -188,23 +190,23 @@ public theorem constantSheafIsoLocallyConstantMaps_bigSmooth_unit (B : BigSmooth
 /-- The Zariski-topology identification on the big smooth site preserves constant sections. -/
 @[stacks 03P5 "Zariski unit on the big smooth site"]
 public theorem zariskiConstantSheafIsoLocallyConstantMaps_bigSmooth_unit
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     ConstantSheafIso.UnitCompatible (BigSmoothOver.toScheme B S hS)
-      ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G
+      ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G
       (zariskiConstantSheafIsoLocallyConstantMaps_bigSmooth B S hS G) :=
   constantSheafIsoLocallyConstantMapsOn_unit.{u, v} (BigSmoothOver.toScheme B S hS) G
-    ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+    ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
     (bigSmoothOver_zariski_openCoverData B S hS)
     (openCoverData_bottom (BigSmoothOver.toScheme B S hS)
-      ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology)
+      ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology)
       (bigSmoothOver_zariski_openCoverData B S hS))
     (locallyConstantMaps_isSheaf_bigSmoothZariski B S hS G)
 
 /-- Representation of the constant group sheaf on the chosen big smooth site. -/
 @[stacks 03P5 "group-valued representation on the big smooth site"]
 public def constantGroupSheafRepresentedByConstantGroupScheme_bigSmooth
-    (B : BigSmoothSite.{u}) (S : Scheme.{u}) (hS : S.size < B.cutoff)
+    (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff)
     (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S
       (Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _))
@@ -222,14 +224,14 @@ public def constantGroupSheafRepresentedByConstantGroupScheme_bigSmooth
 
 /-- The Zariski constant group sheaf on the chosen big smooth site is represented by `G_S`. -/
 @[stacks 03P5 "Zariski group sheaf on the big smooth site"]
-public def zariskiGroupSheafRepresented_bigSmooth (B : BigSmoothSite.{u}) (S : Scheme.{u})
-    (hS : S.size < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
+public def zariskiGroupSheafRepresented_bigSmooth (B : BigSmoothSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : (AlgebraicGeometry.Scheme.size S) < B.cutoff) (G : Type (max (u + 1) v)) [Small.{u} G] [Group G] :
     GroupSheafRepresentation S
       (Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _))
-      ((BigSmoothOver.toScheme B S hS).restrictedTopology Scheme.zariskiTopology) G := by
+      ((BigSmoothOver.toScheme B S hS).restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology) G := by
   let H := Over.post (X := (⟨S, hS⟩ : B.category)) (ObjectProperty.ι _)
   let F := BigSmoothOver.toScheme B S hS
-  let J := F.restrictedTopology Scheme.zariskiTopology
+  let J := F.restrictedTopology AlgebraicGeometry.Scheme.zariskiTopology
   have hSet : Presheaf.IsSheaf J (H.op ⋙ locallyConstantMapsOver G S ⋙ forget GrpCat) :=
     (Presheaf.isSheaf_of_iso_iff (relativeLocallyConstantMapsIsoOnScheme S H G)).mpr
       (locallyConstantMaps_isSheaf_bigSmoothZariski B S hS G)
@@ -242,3 +244,4 @@ public def zariskiGroupSheafRepresented_bigSmooth (B : BigSmoothSite.{u}) (S : S
 end AlgebraicGeometry
 
 end
+end Stacks

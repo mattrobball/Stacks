@@ -127,9 +127,9 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 /-- **The restriction of an injective `Γ`-module is right acyclic for the invariants of `G`.** -/
 theorem rightAcyclic_res_of_injective (hφ : Topology.IsInducing φ)
     (I : Stacks.Injectives.ContinuousModule.{u, v, max u v w} R Γ) [Injective I] :
-    (continuousModuleRingInvariants.{u, v, max u v w} R G).rightAcyclic
-      ((continuousModuleRes.{u, v, max u v w} R φ).obj I) := by
-  rw [rightAcyclic_iff_isZero_rightDerived]
+    (CategoryTheory.Functor.rightAcyclic (continuousModuleRingInvariants.{u, v, max u v w} R G)
+      ((continuousModuleRes.{u, v, max u v w} R φ).obj I)) := by
+  rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_lt hp
   simpa using isZero_rightDerived_res_of_injective.{u, v, w} R φ hφ n I
@@ -145,14 +145,14 @@ def rightDerivedFunctorPlusResCompIso (hφ : Topology.IsInducing φ) :
         continuousModuleRingInvariants.{u, v, max u v w} R G).rightDerivedFunctorPlus ≅
       (continuousModuleRes.{u, v, max u v w} R φ).rightDerivedFunctorPlus ⋙
         (continuousModuleRingInvariants.{u, v, max u v w} R G).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
     (fun I hI ↦ haveI := hI; rightAcyclic_res_of_injective.{u, v, w} R φ hφ I)
 
 /-- The `hom` of `rightDerivedFunctorPlusResCompIso` is the canonical transformation
 `Functor.rightDerivedFunctorPlusComp` from `R(inv_G ∘ res)` to `R(res) ⋙ R(inv_G)`. -/
 theorem rightDerivedFunctorPlusResCompIso_hom (hφ : Topology.IsInducing φ) :
     (rightDerivedFunctorPlusResCompIso.{u, v, w} R φ hφ).hom =
-      Functor.rightDerivedFunctorPlusComp (continuousModuleRes.{u, v, max u v w} R φ)
+      CategoryTheory.Functor.rightDerivedFunctorPlusComp (continuousModuleRes.{u, v, max u v w} R φ)
         (continuousModuleRingInvariants.{u, v, max u v w} R G) :=
   rfl
 

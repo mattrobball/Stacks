@@ -123,14 +123,16 @@ least `p` for which a section escapes `𝒪_{X̄}` is produced by a search.
 * [Stacks Project, Tag 09NZ](https://stacks.math.columbia.edu/tag/09NZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Divisors Stacks.ProjectiveSpaceSections
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inner claim -/
 
@@ -138,12 +140,12 @@ namespace AlgebraicGeometry
 `y` be a closed point of `Y` at which `𝒪_{Y,y}` is a discrete valuation ring. Then `Y ∖ {y}` is an
 affine open. -/
 theorem isAffineOpen_compl_singleton_of_isCurve (k : Type u) [Field k]
-    {Y : Scheme.{u}} (q : Y ⟶ Spec (.of k)) [IsLocallyNoetherian Y] [IsIntegral Y]
-    (hq : IsProper q) (hc : IsCurve k q) {y : Y} (hy : IsClosed ({y} : Set Y))
+    {Y : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsIntegral Y]
+    (hq : AlgebraicGeometry.IsProper q) (hc : IsCurve k q) {y : Y} (hy : IsClosed ({y} : Set Y))
     [IsDiscreteValuationRing (Y.presheaf.stalk y)] :
-    IsAffineOpen (⟨({y} : Set Y)ᶜ, hy.isOpen_compl⟩ : Y.Opens) := by
-  have _ : IsProper q := hq
-  have _ : _root_.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit Y.ringCatSheaf) :=
+    AlgebraicGeometry.IsAffineOpen (⟨({y} : Set Y)ᶜ, hy.isOpen_compl⟩ : Y.Opens) := by
+  have _ : AlgebraicGeometry.IsProper q := hq
+  have _ : Root.SheafOfModules.IsCoherent (_root_.SheafOfModules.unit Y.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have _ : FiniteDimensional k
       (cohomologyOverField k q (_root_.SheafOfModules.unit Y.ringCatSheaf) 1) :=
@@ -165,8 +167,8 @@ curve.** Let `X` be a curve over a field `k`. Then there is a curve `Y` over `k`
 over `k`, and an open immersion `j : X ⟶ Y` over `k` such that at every point of `Y` outside the
 image of `j` the singleton is closed and the local ring is a discrete valuation ring. -/
 theorem exists_isCurve_isProjectiveMorphism_completion
-    (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsCurve k p] :
-    ∃ (Y : Scheme.{u}) (q : Y ⟶ Spec (.of k)) (j : X ⟶ Y) (_ : IsOpenImmersion j),
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k p] :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (q : Y ⟶ AlgebraicGeometry.Spec (.of k)) (j : X ⟶ Y) (_ : AlgebraicGeometry.IsOpenImmersion j),
       j ≫ q = p ∧ IsCurve k q ∧ IsProjectiveMorphism q ∧
         ∀ y : Y, y ∉ Set.range j.base →
           IsClosed ({y} : Set Y) ∧
@@ -177,22 +179,22 @@ theorem exists_isCurve_isProjectiveMorphism_completion
   obtain ⟨Y, q, j, hj, hjq, hproj, hdom, -, -, hbdry⟩ :=
     Stacks.CurveProjectiveCompletion.exists_projective_completion_discreteValuation_of_isReduced
       k p hdimX.le
-  have _ : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  have _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
+  have _ : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hproj
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
   have hdvr : ∀ y : Y, y ∉ Set.range j.base → ∃ _ : IsDomain (Y.presheaf.stalk y),
       IsDiscreteValuationRing (Y.presheaf.stalk y) := fun y hy => (hbdry y hy).2
   have hstalkred : ∀ y : Y, _root_.IsReduced (Y.presheaf.stalk y) := by
     intro y
     by_cases hy : y ∈ Set.range (j.base : X → Y)
     · obtain ⟨x, rfl⟩ := hy
-      have : IsIso (j.stalkMap x) := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 x
+      have : IsIso (j.stalkMap x) := (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 x
       exact isReduced_of_injective (j.stalkMap x).hom
         (ConcreteCategory.bijective_of_isIso (j.stalkMap x)).1
     · obtain ⟨_, _⟩ := hdvr y hy
       infer_instance
-  have _ : AlgebraicGeometry.IsReduced Y := isReduced_of_isReduced_stalk Y
+  have _ : AlgebraicGeometry.IsReduced Y := AlgebraicGeometry.isReduced_of_isReduced_stalk Y
   have _ : IrreducibleSpace Y := irreducibleSpace_of_isDominant j
-  have _ : AlgebraicGeometry.IsIntegral Y := isIntegral_of_irreducibleSpace_of_isReduced Y
+  have _ : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced Y
   have hdimY : topologicalKrullDim (Y : Type u) = 1 :=
     le_antisymm
       (topologicalKrullDim_le_one_of_isOpenImmersion_of_isDVR_stalk_compl j hdimX.le hdvr)
@@ -207,14 +209,14 @@ theorem exists_isCurve_isProjectiveMorphism_completion
 H-projective over `k`. -/
 @[stacks 0A27]
 theorem isAffine_or_isProjectiveMorphism
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] :
-    IsAffine X ∨ IsProjectiveMorphism f := by
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] :
+    AlgebraicGeometry.IsAffine X ∨ IsProjectiveMorphism f := by
   obtain ⟨Y, q, j, hj, hjq, hcq, hproj, hbdry⟩ :=
     exists_isCurve_isProjectiveMorphism_completion k f
-  have hq : IsProper q := isProper_of_isProjectiveMorphism q hproj
-  have _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian q
+  have hq : AlgebraicGeometry.IsProper q := isProper_of_isProjectiveMorphism q hproj
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
   have hinner : ∀ z : Y, z ∉ Set.range j.base →
-      ∃ U : Y.Opens, (U : Set Y) = ({z} : Set Y)ᶜ ∧ IsAffineOpen U := by
+      ∃ U : Y.Opens, (U : Set Y) = ({z} : Set Y)ᶜ ∧ AlgebraicGeometry.IsAffineOpen U := by
     intro z hz
     obtain ⟨hzc, _, _⟩ := hbdry z hz
     exact ⟨⟨({z} : Set Y)ᶜ, hzc.isOpen_compl⟩, rfl,
@@ -225,3 +227,4 @@ theorem isAffine_or_isProjectiveMorphism
 end AlgebraicGeometry
 
 end
+end Stacks

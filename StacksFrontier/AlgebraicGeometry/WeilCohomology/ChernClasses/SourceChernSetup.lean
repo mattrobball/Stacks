@@ -51,7 +51,7 @@ theorem picardClassOf_eq_of_iso (X : Scheme.{u}) (L L' : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
     (hL' : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L')
     (e : L ≅ L') : picardClassOf X L hL = picardClassOf X L' hL' :=
-  (Scheme.picardClass_eq_iff X L L' _ _).mpr ⟨e⟩
+  (AlgebraicGeometry.Scheme.picardClass_eq_iff X L L' _ _).mpr ⟨e⟩
 
 /-! ### The tautological datum of a clause-(3)(a) object -/
 
@@ -61,7 +61,7 @@ variable {C : Type w} [Category.{v₁} C] {S : C ⥤ Scheme.{u}} {X : C}
   {E : (S.obj X).Modules} {r : ℕ}
 
 /-- **The class of `𝒪_{𝐏(ℰ)}(1)` in `Pic` of the object of `𝒞`.** -/
-def twistClass (B : BundleObject S X E r) : (S.obj B.bundle).picardGroup :=
+def twistClass (B : BundleObject S X E r) : (AlgebraicGeometry.Scheme.picardGroup (S.obj B.bundle)) :=
   picardClassOf (S.obj B.bundle) B.twist B.twist_isInvertible
 
 /-- **The whole tautological datum of `𝐏(ℰ)`, constructed from clause (3)(a).** Each piece is

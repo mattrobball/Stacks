@@ -140,7 +140,7 @@ for `Y`, then `f^!K` is a dualizing complex for `X`.
 It carries no `@[stacks]` attribute: clause (4)(a) of [Stacks, Section 0AU3] and
 [Stacks, Tag 0AA3] for the library's `f^!`, with nothing assumed, are
 `Stacks.Duality.isDualizingComplex_upperShriek_obj`. -/
-theorem isDualizingComplex_upperShriek_of_fts {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S}
+theorem isDualizingComplex_upperShriek_of_fts {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S}
     (f : X ⟶ Y)
     (fShriek : quasiCoherentDerivedCategoryPlus Y.left ⥤ quasiCoherentDerivedCategoryPlus X.left)
     (K : quasiCoherentDerivedCategoryPlus Y.left)

@@ -51,9 +51,10 @@ right-hand side is the `O`-linearity of the unit. Multiplication by a family of 
 the two places where that endomorphism meets a functor that is not the identity.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe v u w
 
@@ -126,3 +127,4 @@ end Smul
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

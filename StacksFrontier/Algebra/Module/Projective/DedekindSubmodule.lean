@@ -30,11 +30,13 @@ contracting homotopy.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] [Small.{v} R]
 
@@ -96,3 +98,4 @@ theorem exists_contraction_of_isDedekindDomain {L : ℕ → Type v} [∀ n, AddC
     abel
 
 end Module
+end Stacks

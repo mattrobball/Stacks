@@ -32,9 +32,10 @@ map induced by `a` on `H^j(RHom_B(−, ω))` is contained in the image of the ma
 * [Stacks Project, Tag 0AAK](https://stacks.math.columbia.edu/tag/0AAK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -259,3 +260,4 @@ theorem ker_le_ker_localCohomologyModuleFunctor_iff_range_le_range
 end Dualizing.LocalDuality
 
 end
+end Stacks

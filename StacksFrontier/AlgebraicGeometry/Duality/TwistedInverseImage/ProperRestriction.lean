@@ -20,8 +20,8 @@ image `U`. [Stacks, Tag 0A9P] (2) says that the canonical map `(j')^* ∘ a ⟶ 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -41,7 +41,7 @@ compact object of `D_QCoh(𝒪_X)` is killed by some `φ : M ⟶ c` invertible o
 theorem isZero_restrict_of_forall_exists_comp_eq_zero {X U : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] (j : U ⟶ X) [IsOpenImmersion j] [AlgebraicGeometry.QuasiCompact j]
     (E : quasiCoherentDerivedCategory X)
-    (h : ∀ c : quasiCoherentDerivedCategory X, IsCompactObject.{u} c → ∀ g : c ⟶ E,
+    (h : ∀ c : quasiCoherentDerivedCategory X, CategoryTheory.IsCompactObject.{u} c → ∀ g : c ⟶ E,
       ∃ (M : quasiCoherentDerivedCategory X) (φ : M ⟶ c),
         IsIso ((restrictedDerivedRestrict j).map φ) ∧ φ ≫ g = 0) :
     IsZero ((restrictedDerivedRestrict j).obj E) := by
@@ -58,7 +58,7 @@ and `g : M ⟶ a(Q)`. If the transpose `t : G M ⟶ Q` of `g` is killed by
 This is the formal half of the proof of [Stacks, Tag 0A9P]: with `Ψ = - ⊗ Rf_*M`,
 `Φ = M ⊗ Lf^*(-)` and `π` the projection formula, it moves the vanishing provided on the base by
 [Stacks, Tag 0A9C] up to the source. -/
-theorem _root_.CategoryTheory.Adjunction.comp_eq_zero_of_natTrans {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Adjunction.comp_eq_zero_of_natTrans {C D : Type*} [Category C]
     [Category D] [Preadditive C] [Preadditive D] {G : D ⥤ C} {a : C ⥤ D} (adj : G ⊣ a)
     {Ψ : C ⥤ C} {Φ : C ⥤ D} (π : Ψ ⟶ Φ ⋙ G) {J I : C} [IsIso (π.app J)] (u : J ⟶ I) {M : D}
     (θ : Φ.obj I ⟶ M) {Q : C} (g : M ⟶ a.obj Q)
@@ -77,15 +77,15 @@ section Noetherian
 /-- An open subscheme of a Noetherian scheme is Noetherian. -/
 @[ega "I 6.1.4" "special case"]
 theorem isNoetherian_of_isOpenImmersion {V Y : Scheme.{u}} (j : V ⟶ Y) [IsOpenImmersion j]
-    [IsNoetherian Y] : IsNoetherian V :=
+    [AlgebraicGeometry.IsNoetherian Y] : AlgebraicGeometry.IsNoetherian V :=
   have := isLocallyNoetherian_of_isOpenImmersion j
   have : TopologicalSpace.NoetherianSpace V := (TopologicalSpace.noetherianSpace_iff_of_homeomorph
     j.isOpenEmbedding.isEmbedding.toHomeomorph).2 inferInstance
   ⟨⟩
 
 /-- A scheme proper over a Noetherian scheme is Noetherian. -/
-theorem isNoetherian_of_isProper {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [IsNoetherian Y] :
-    IsNoetherian X :=
+theorem isNoetherian_of_isProper {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [AlgebraicGeometry.IsNoetherian Y] :
+    AlgebraicGeometry.IsNoetherian X :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   ⟨⟩
@@ -106,7 +106,7 @@ object of `D_QCoh(𝒪_X)` with `Rf_*c` pseudo-coherent, every `g : c ⟶ a(Q)` 
 theorem exists_comp_eq_zero_twistedInverseImage_of_isPseudoCoherent (sq : IsPullback j' f' f j)
     (Q : quasiCoherentDerivedCategory Y) (hQb : DerivedCategoryB.IsBoundedBelow Q.obj)
     (hQ : IsZero ((derivedRestrict j).obj Q.obj)) (c : quasiCoherentDerivedCategory X)
-    (hc : RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj)) :
+    (hc : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj)) :
     haveI : IsOpenImmersion j' := MorphismProperty.of_isPullback sq.flip inferInstance
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
@@ -155,7 +155,7 @@ theorem exists_comp_eq_zero_twistedInverseImage_of_isPseudoCoherent (sq : IsPull
     have : IsIso (ιY.map (π.app I)) := this
     exact isIso_of_reflects_iso _ ιY
   simp only [Iso.hom_inv_id_assoc] at hz
-  refine ⟨Φ.obj I, Φ.map u ≫ θ.hom, ?_, adj.comp_eq_zero_of_natTrans π u θ.hom g hz⟩
+  refine ⟨Φ.obj I, Φ.map u ≫ θ.hom, ?_, (CategoryTheory.Adjunction.comp_eq_zero_of_natTrans adj π u θ.hom g hz)⟩
   have h3 := ProjectionFormulaLocallySmall.isIso_derivedRestrict_tensor_pullback_map f sq c.obj
     (ιY.map u) hu
   have : IsIso ((derivedRestrict j').map (ιX.map (Φ.map u ≫ θ.hom))) := by
@@ -176,8 +176,8 @@ Following the source: a map `g : c ⟶ a(Q)` out of a compact `c` is adjoint to 
 killing `I ⊗ Rf_*c ⟶ Q`; the projection formula ([Stacks, Tag 08EU]) carries this to
 `c ⊗ Lf^*I ⟶ c ⟶ a(Q)` being zero, and `c ⊗ Lf^*I ⟶ c` is invertible on `U`. -/
 theorem isZero_restrict_twistedInverseImage_of_isPseudoCoherent (sq : IsPullback j' f' f j)
-    (hpc : ∀ c : quasiCoherentDerivedCategory X, IsCompactObject.{u} c →
-      RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj))
+    (hpc : ∀ c : quasiCoherentDerivedCategory X, CategoryTheory.IsCompactObject.{u} c →
+      AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj))
     (Q : quasiCoherentDerivedCategory Y) (hQb : DerivedCategoryB.IsBoundedBelow Q.obj)
     (hQ : IsZero ((derivedRestrict j).obj Q.obj)) :
     haveI : IsOpenImmersion j' := MorphismProperty.of_isPullback sq.flip inferInstance
@@ -200,8 +200,8 @@ quasi-compact open immersion with base change `j' : U ⟶ X`. The map `(j')^* �
 [Stacks, Tag 0A9L] is invertible on `D^+_QCoh(𝒪_Y)`. -/
 theorem isIso_twistedInverseImageRestrictionMap_app_of_isPseudoCoherent
     (sq : IsPullback j' f' f j)
-    (hpc : ∀ c : quasiCoherentDerivedCategory X, IsCompactObject.{u} c →
-      RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj))
+    (hpc : ∀ c : quasiCoherentDerivedCategory X, CategoryTheory.IsCompactObject.{u} c →
+      AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj))
     (K : quasiCoherentDerivedCategory Y) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
     haveI : IsOpenImmersion j' := MorphismProperty.of_isPullback sq.flip inferInstance
     haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -236,14 +236,14 @@ end PseudoCoherentPushforward
 section Proper
 
 variable {U X V Y : Scheme.{u}} (j' : U ⟶ X) (f' : U ⟶ V) (f : X ⟶ Y) (j : V ⟶ Y)
-  [IsOpenImmersion j] [IsNoetherian Y] [IsProper f]
+  [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian Y] [IsProper f]
 
 /-- For `f` proper over a Noetherian scheme, `Rf_*` carries compact objects to pseudo-coherent
 objects. -/
 private theorem isPseudoCoherent_derivedPushforward_of_isCompactObject {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsNoetherian Y] [IsProper f] (c : quasiCoherentDerivedCategory X)
-    (hc : IsCompactObject.{u} c) :
-    RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj) :=
+    (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian Y] [IsProper f] (c : quasiCoherentDerivedCategory X)
+    (hc : CategoryTheory.IsCompactObject.{u} c) :
+    AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace) ((derivedPushforward f).obj c.obj) :=
   have := isNoetherian_of_isProper f
   Stacks.AlgebraicGeometry.ProperSupportCoherent.isPseudoCoherent_derivedPushforward_of_isProper
     f c.obj (isPseudoCoherent_of_isCompactObject c hc)

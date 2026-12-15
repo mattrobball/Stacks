@@ -42,16 +42,18 @@ A short exact sequence is represented by a `CategoryTheory.ShortComplex` togethe
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05AD.** Every associated point of a sheaf of modules lies in its
 support. -/
 @[stacks 05AD]
-lemma associatedPoints_subset_support {X : Scheme.{u}} (F : X.Modules) :
+lemma associatedPoints_subset_support {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) :
     Stacks.Divisors.associatedPoints F ⊆ SheafOfModules.supp F := fun x hx =>
   (SheafOfModules.mem_supp_iff_nontrivial_stalk
     (show SheafOfModules X.ringCatSheaf from F) x).mpr hx.nontrivial
@@ -79,7 +81,7 @@ private theorem associatedPrimeStacks_subset_of_injective {R M N : Type*} [CommR
 /-- **Stacks Project, Tag 05AE.** The associated points of a subsheaf are associated points of
 the ambient sheaf. -/
 @[stacks 05AE "associated_points_subsheaf_subset"]
-theorem associatedPoints_subset_of_mono {X : Scheme.{u}} {F₁ F₂ : X.Modules} (f : F₁ ⟶ F₂)
+theorem associatedPoints_subset_of_mono {X : AlgebraicGeometry.Scheme.{u}} {F₁ F₂ : X.Modules} (f : F₁ ⟶ F₂)
     [Mono f] :
     Stacks.Divisors.associatedPoints F₁ ⊆ Stacks.Divisors.associatedPoints F₂ := by
   intro x hx
@@ -132,7 +134,7 @@ private lemma associatedPrimeStacks_maximal_subset_union_of_shortExact {R M₁ M
 /-- **Stacks Project, Tag 05AE.** The associated points of the middle term of a short exact
 sequence lie in the union of those of its outer terms. -/
 @[stacks 05AE "associated_points_middle_subset_union"]
-theorem associatedPoints_subset_union_of_shortExact {X : Scheme.{u}}
+theorem associatedPoints_subset_union_of_shortExact {X : AlgebraicGeometry.Scheme.{u}}
     (S : ShortComplex X.Modules) (hS : S.ShortExact) :
     Stacks.Divisors.associatedPoints S.X₂ ⊆
       Stacks.Divisors.associatedPoints S.X₁ ∪ Stacks.Divisors.associatedPoints S.X₃ := by
@@ -147,3 +149,4 @@ theorem associatedPoints_subset_union_of_shortExact {X : Scheme.{u}}
   exact associatedPrimeStacks_maximal_subset_union_of_shortExact f g hf hfg hx
 
 end AlgebraicGeometry
+end Stacks

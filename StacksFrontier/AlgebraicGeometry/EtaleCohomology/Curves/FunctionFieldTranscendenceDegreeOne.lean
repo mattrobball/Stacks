@@ -41,13 +41,15 @@ heartbeat limit.
   this reads off the function field.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The function field of a curve has transcendence degree one over the base field.** This is
 `AlgebraicGeometry.trdeg_residueField_genericPoint_eq_one` carried across
@@ -57,12 +59,12 @@ a point is the germ followed by the residue.
 
 The `k`-algebra structure is `AlgebraicGeometry.functionFieldAlgebra`, the one induced by the
 structure morphism. -/
-theorem trdeg_functionField_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] :
+theorem trdeg_functionField_eq_one (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] :
     letI := functionFieldAlgebra k f
     Algebra.trdeg k X.functionField = 1 := by
   let : Algebra k (X.residueField (genericPoint X)) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫
       X.Γevaluation (genericPoint X)).hom.toAlgebra
   let := functionFieldAlgebra k f
   exact (AlgEquiv.trdeg_eq (AlgEquiv.ofCommutes (genericResidueEquiv X)
@@ -71,3 +73,4 @@ theorem trdeg_functionField_eq_one (k : Type u) [Field k] {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

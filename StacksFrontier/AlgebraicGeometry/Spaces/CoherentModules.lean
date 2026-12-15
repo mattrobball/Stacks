@@ -148,8 +148,8 @@ search.
 * [Stacks Project, Tag 01BY](https://stacks.math.columbia.edu/tag/01BY)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -168,7 +168,7 @@ isomorphic to the biproduct of its values, which is also their coproduct.
 Closure under isomorphisms, which is what makes that transport possible, is not a hypothesis:
 closure under finite coproducts gives closure under binary coproducts and under the empty
 colimit, and those imply it. -/
-lemma IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts [Preadditive C]
+lemma _root_.Stacks.CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts [Preadditive C]
     [HasFiniteProducts C] (P : ObjectProperty C) [P.IsClosedUnderFiniteCoproducts] :
     P.IsClosedUnderFiniteProducts := by
   have : HasFiniteBiproducts C := HasFiniteBiproducts.of_hasFiniteProducts
@@ -193,7 +193,7 @@ closed under finite coproducts by Stacks 01BY (4) and under isomorphisms, and th
 conditions agree in an additive category. -/
 instance coherentModules_isClosedUnderFiniteProducts :
     (coherentModules R).IsClosedUnderFiniteProducts :=
-  ObjectProperty.IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts _
+  CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts _
 
 end Stacks.SheafOfModules
 
@@ -201,7 +201,7 @@ namespace CategoryTheory.GrothendieckTopology
 
 /-- Every object of a site covers the final object, taken as a family indexed by the objects
 themselves: the identity of an object lies in the sieve of that family. -/
-lemma coversTop_self {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) :
+lemma _root_.Stacks.CategoryTheory.GrothendieckTopology.coversTop_self {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) :
     J.CoversTop (fun Y : C => Y) := fun Y =>
   Sieve.id_mem_iff_eq_top.1
     ((Sieve.mem_ofObjects_iff (fun Y : C => Y) (𝟙 Y)).2 ⟨Y, ⟨𝟙 Y⟩⟩) ▸ J.top_mem Y
@@ -209,7 +209,7 @@ lemma coversTop_self {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) 
 /-- If every object of a site carries a covering sieve each of whose members factors through an
 object with the property `Good`, then the objects of a slice site whose underlying object is
 `Good` cover that slice. -/
-lemma coversTop_over_subtype {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
+lemma _root_.Stacks.CategoryTheory.GrothendieckTopology.coversTop_over_subtype {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
     (Good : C → Prop) (U : C)
     (hcov : ∀ W : C, ∃ Sv : Sieve W, Sv ∈ J W ∧
       ∀ ⦃Y : C⦄ (h : Y ⟶ W), Sv h →
@@ -235,31 +235,31 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 
 /-- A zero sheaf of modules is of finite type in the sectionwise sense: the empty family of
 sections generates it on every object, since all of its sections vanish. -/
-theorem _root_.PresheafOfModules.isFiniteType_of_isZero {M : SheafOfModules.{m} R}
-    (hM : IsZero M) : PresheafOfModules.IsFiniteType J M.val := by
-  refine ⟨C, fun Y => Y, J.coversTop_self, fun _ => ⟨0, fun j => j.elim0, ?_⟩⟩
+theorem _root_.Stacks.PresheafOfModules.isFiniteType_of_isZero {M : SheafOfModules.{m} R}
+    (hM : IsZero M) : Stacks.PresheafOfModules.IsFiniteType J M.val := by
+  refine ⟨C, fun Y => Y, (Stacks.CategoryTheory.GrothendieckTopology.coversTop_self J), fun _ => ⟨0, fun j => j.elim0, ?_⟩⟩
   intro V f t
   refine ⟨⊤, J.top_mem V, fun W g _ => ⟨fun j => j.elim0, ?_⟩⟩
-  rw [Fin.sum_univ_zero, eq_zero_of_isZero hM _ t, map_zero]
+  rw [Fin.sum_univ_zero, Stacks.Root.SheafOfModules.eq_zero_of_isZero hM _ t, map_zero]
 
 /-- **Stacks Project, Tag 03DL(8) for a zero module.**  A zero sheaf of modules on a site is
 coherent: it is of finite type because all of its sections vanish, and the relations among a
 family of `n` of its sections are all of `R ^ n`, which the `n` standard basis sections
 generate on every object of every slice site. -/
-theorem IsCoherentOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
-    IsCoherentOnSite M where
-  isFiniteType := PresheafOfModules.isFiniteType_of_isZero hM
+theorem _root_.Stacks.SheafOfModules.IsCoherentOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
+    Stacks.SheafOfModules.IsCoherentOnSite M where
+  isFiniteType := Stacks.PresheafOfModules.isFiniteType_of_isZero hM
   kernel_isFiniteType U n s := by
     have hsum : ∀ {A : Type w} [Ring A] {p : _root_.Submodule A (Fin n → A)} (c : Fin n → A)
         (y : Fin n → p) (j : Fin n), ((∑ i, c i • y i) : p).val j = ∑ i, c i * (y i).val j := by
       intro A _ p c y j
       simp
     have hres : ∀ {V' W' : Over U} (h : W' ⟶ V')
-        (y : (PresheafOfModules.relations M.val s).obj (op V')) (k : Fin n),
-        (((PresheafOfModules.relations M.val s).restrictₛₗ h.op) y).val k
+        (y : (Stacks.PresheafOfModules.relations M.val s).obj (op V')) (k : Fin n),
+        (((Stacks.PresheafOfModules.relations M.val s).restrictₛₗ h.op) y).val k
           = R.obj.map h.left.op (y.val k) := fun _ _ _ => rfl
-    refine ⟨Over U, fun Z => Z, (J.over U).coversTop_self, fun Z => ⟨n, fun j =>
-      ⟨Pi.single j 1, LinearMap.mem_ker.2 (eq_zero_of_isZero hM _ _)⟩, ?_⟩⟩
+    refine ⟨Over U, fun Z => Z, (Stacks.CategoryTheory.GrothendieckTopology.coversTop_self (J.over U)), fun Z => ⟨n, fun j =>
+      ⟨Pi.single j 1, LinearMap.mem_ker.2 (Stacks.Root.SheafOfModules.eq_zero_of_isZero hM _ _)⟩, ?_⟩⟩
     intro V f t
     refine ⟨⊤, (J.over U).top_mem V, fun W g _ =>
       ⟨fun j => R.obj.map g.left.op (t.val j), ?_⟩⟩
@@ -269,8 +269,8 @@ theorem IsCoherentOnSite.of_isZero {M : SheafOfModules.{m} R} (hM : IsZero M) :
       (fun i => R.obj.map g.left.op (t.val i)) _ j).trans ?_
     rw [hres g t j]
     have hδ : ∀ i : Fin n,
-        (((PresheafOfModules.relations M.val s).restrictₛₗ (g ≫ f).op)
-          ⟨Pi.single i 1, LinearMap.mem_ker.2 (eq_zero_of_isZero hM _ _)⟩).val j
+        (((Stacks.PresheafOfModules.relations M.val s).restrictₛₗ (g ≫ f).op)
+          ⟨Pi.single i 1, LinearMap.mem_ker.2 (Stacks.Root.SheafOfModules.eq_zero_of_isZero hM _ _)⟩).val j
           = if i = j then (1 : R.obj.obj (op W.left)) else 0 := by
       intro i
       refine Eq.trans (hres (g ≫ f) _ j) ?_
@@ -289,7 +289,7 @@ linear combinations.
 
 No finiteness hypothesis on the module is needed: it is the free module `A ^ n` of coefficient
 tuples which is Noetherian, and the relations are a submodule of it. -/
-theorem IsNoetherianRing.exists_fin_generating_relations {A : Type*} [CommRing A]
+theorem _root_.Stacks.IsNoetherianRing.exists_fin_generating_relations {A : Type*} [CommRing A]
     [IsNoetherianRing A] {M : Type*} [AddCommGroup M] [Module A M] {n : ℕ} (s : Fin n → M) :
     ∃ (k : ℕ) (g : Fin k → Fin n → A),
       (∀ j, ∑ i, g j i • s i = 0) ∧
@@ -321,7 +321,7 @@ a generating family of relations onto a generating family of relations.  The pro
 equational criterion for vanishing,
 `TensorProduct.vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective`, read after
 `TensorProduct.comm`; its injectivity hypothesis is what flatness of `A'` over `A` supplies. -/
-theorem exists_coeffs_of_sum_tmul_eq_zero {A A' : Type*} [CommRing A] [CommRing A']
+theorem _root_.Stacks.Module.Flat.exists_coeffs_of_sum_tmul_eq_zero {A A' : Type*} [CommRing A] [CommRing A']
     [Algebra A A'] [Module.Flat A A'] {M : Type*} [AddCommGroup M] [Module A M]
     {n k : ℕ} (s : Fin n → M) (g : Fin k → Fin n → A)
     (hspan : ∀ x : Fin n → A, ∑ i, x i • s i = 0 →
@@ -359,9 +359,9 @@ variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{w}} {M : Preshe
 
 /-- Restriction in the presheaf of relations among a finite family of sections is componentwise
 restriction of the coefficients. -/
-theorem relations_restrictₛₗ_val {V W : Over U} (h : W ⟶ V)
-    (y : (relations M s).obj (op V)) (i : Fin n) :
-    (((relations M s).restrictₛₗ h.op) y).val i = R.map h.left.op (y.val i) := rfl
+theorem _root_.Stacks.PresheafOfModules.relations_restrictₛₗ_val {V W : Over U} (h : W ⟶ V)
+    (y : (Stacks.PresheafOfModules.relations M s).obj (op V)) (i : Fin n) :
+    (((Stacks.PresheafOfModules.relations M s).restrictₛₗ h.op) y).val i = R.map h.left.op (y.val i) := rfl
 
 end PresheafOfModules
 
@@ -369,7 +369,7 @@ namespace LinearMap
 
 /-- A tuple of coefficients lies in the kernel of the linear-combination map of a finite family
 exactly when the corresponding linear combination vanishes. -/
-theorem mem_ker_fintypeLinearCombination {R : Type*} [Semiring R] {M : Type*}
+theorem _root_.Stacks.LinearMap.mem_ker_fintypeLinearCombination {R : Type*} [Semiring R] {M : Type*}
     [AddCommMonoid M] [Module R M] {α : Type*} [Fintype α] (v : α → M) (y : α → R) :
     y ∈ LinearMap.ker (Fintype.linearCombination R v) ↔ ∑ i, y i • v i = 0 := by
   rw [LinearMap.mem_ker, Fintype.linearCombination_apply]
@@ -378,8 +378,8 @@ end LinearMap
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-- A coherent module on an algebraic space is a quasi-coherent module which is coherent on its
 small étale ringed site.
@@ -389,45 +389,45 @@ applies directly to kernels, cokernels and extensions formed in the ambient cate
 modules.  It does not need the locally Noetherian assumption; that assumption enters the
 characterizations of Stacks 07UB and the closure results of Stacks 07UC. -/
 @[stacks 07UA]
-class IsCoherent (M : Modules.{u, m} B S hS F hF) : Prop
-    extends SheafOfModules.IsQuasicoherentOnSite M, SheafOfModules.IsCoherentOnSite M
+class _root_.Stacks.AlgebraicGeometry.Space.IsCoherent (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) : Prop
+    extends Stacks.SheafOfModules.IsQuasicoherentOnSite M, Stacks.SheafOfModules.IsCoherentOnSite M
 
 /-- Coherence as a property of objects of the category of modules on an algebraic space. -/
-abbrev isCoherent : ObjectProperty (Modules.{u, m} B S hS F hF) :=
-  fun M => IsCoherent B S hS F hF M
+abbrev _root_.Stacks.AlgebraicGeometry.Space.isCoherent : ObjectProperty (Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF) :=
+  fun M => Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M
 
 /-- The category of coherent modules on an algebraic space: the full subcategory of the
 modules on its small étale ringed site cut out by coherence.  This is the category `Coh(𝒪_X)`
 of Stacks 07UC. -/
-abbrev CoherentModules := (isCoherent.{u, m} B S hS F hF).FullSubcategory
+abbrev _root_.Stacks.AlgebraicGeometry.Space.CoherentModules := (Stacks.AlgebraicGeometry.Space.isCoherent.{u, m} B S hS F hF).FullSubcategory
 
 /-- An object of the category of coherent modules on an algebraic space is coherent. -/
-theorem instIsCoherentCoherentModulesObj (M : CoherentModules.{u, m} B S hS F hF) :
-    IsCoherent B S hS F hF M.obj := M.property
+theorem _root_.Stacks.AlgebraicGeometry.Space.instIsCoherentCoherentModulesObj (M : Stacks.AlgebraicGeometry.Space.CoherentModules.{u, m} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M.obj := M.property
 
-attribute [local instance] AlgebraicGeometry.Space.instIsCoherentCoherentModulesObj
+attribute [local instance] Stacks.AlgebraicGeometry.Space.instIsCoherentCoherentModulesObj
 
 /-- A zero module on an algebraic space is coherent: it is quasi-coherent by
 `SheafOfModules.IsQuasicoherentOnSite.of_isZero` and coherent on the site by
 `SheafOfModules.IsCoherentOnSite.of_isZero`. -/
-theorem IsCoherent.of_isZero {M : Modules.{u, m} B S hS F hF} (hM : IsZero M) :
-    IsCoherent B S hS F hF M :=
-  { __ := SheafOfModules.IsQuasicoherentOnSite.of_isZero hM
-    __ := SheafOfModules.IsCoherentOnSite.of_isZero hM }
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsCoherent.of_isZero {M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF} (hM : IsZero M) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M :=
+  { __ := Stacks.SheafOfModules.IsQuasicoherentOnSite.of_isZero hM
+    __ := Stacks.SheafOfModules.IsCoherentOnSite.of_isZero hM }
 
 /-- The coherent modules on an algebraic space contain a zero object. -/
-theorem isCoherent_containsZero : (isCoherent.{u, u} B S hS F hF).ContainsZero where
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_containsZero : (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS F hF).ContainsZero where
   exists_zero := by
-    obtain ⟨Z, hZ⟩ := HasZeroObject.zero (C := Modules.{u, u} B S hS F hF)
-    exact ⟨Z, hZ, IsCoherent.of_isZero B S hS F hF hZ⟩
+    obtain ⟨Z, hZ⟩ := HasZeroObject.zero (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    exact ⟨Z, hZ, Stacks.AlgebraicGeometry.Space.IsCoherent.of_isZero B S hS F hF hZ⟩
 
-attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isCoherent_containsZero
 
 section Closure
 
-variable [(isCoherent.{u, u} B S hS F hF).IsClosedUnderKernels]
-  [(isCoherent.{u, u} B S hS F hF).IsClosedUnderCokernels]
-  [(isCoherent.{u, u} B S hS F hF).IsClosedUnderFiniteCoproducts]
+variable [(Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS F hF).IsClosedUnderKernels]
+  [(Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS F hF).IsClosedUnderCokernels]
+  [(Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS F hF).IsClosedUnderFiniteCoproducts]
 
 /-- **Stacks 07UC, abelian structure, reduced to the closure properties.**  The coherent
 modules on an algebraic space form an abelian category as soon as coherence is closed under
@@ -440,10 +440,10 @@ of all modules on the small étale ringed site is abelian.  Each of the three hy
 the corresponding closure property of quasi-coherence, which is Stacks 03M1, together with the
 corresponding closure property of coherence on a ringed site, which is Stacks 01BY generalized
 from a ringed space to a ringed site. -/
-@[instance_reducible] noncomputable def coherentModules_abelian_of_closure :
-    Abelian (CoherentModules.{u, u} B S hS F hF) :=
-  have := ObjectProperty.IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts
-    (isCoherent.{u, u} B S hS F hF)
+@[instance_reducible] noncomputable def _root_.Stacks.AlgebraicGeometry.Space.coherentModules_abelian_of_closure :
+    Abelian (Stacks.AlgebraicGeometry.Space.CoherentModules.{u, u} B S hS F hF) :=
+  have := Stacks.CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts.of_isClosedUnderFiniteCoproducts
+    (Stacks.AlgebraicGeometry.Space.isCoherent.{u, u} B S hS F hF)
   inferInstance
 
 end Closure
@@ -466,39 +466,39 @@ to the `Good` chart `V`.  Between affine charts in general it is Stacks 03DX(2);
 charts over one chart trivializing `M` it needs no cohomological input.  Only *injectivity* of
 the comparison is used, so the weakest sufficient hypothesis is
 `Function.Injective (sectionsBaseChange M f)`. -/
-theorem exists_generators_relations_of_isCartesian (M : Modules.{u, m} B S hS F hF)
-    (Good : (smallEtaleRingedSite B S hS F hF).C → Prop)
-    (hcov : ∀ W : (smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
-      Sv ∈ (smallEtaleRingedSite B S hS F hF).J W ∧
-      ∀ ⦃Y : (smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
-        ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_generators_relations_of_isCartesian (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Good : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → Prop)
+    (hcov : ∀ W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
+      Sv ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J W ∧
+      ∀ ⦃Y : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
+        ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
           Good A ∧ h = l ≫ m)
-    (haff : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hnoeth : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsNoetherianRing (chartRing B S hS F hF A))
-    (hcart : ∀ A A' : (smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
-      ∀ f : A' ⟶ A, Function.Bijective (sectionsBaseChange M f))
-    {U : (smallEtaleRingedSite B S hS F hF).C} {n : ℕ} (s : Fin n → M.val.obj (op U))
+    (haff : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A))
+    (hnoeth : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsNoetherianRing (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF A))
+    (hcart : ∀ A A' : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
+      ∀ f : A' ⟶ A, Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f))
+    {U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C} {n : ℕ} (s : Fin n → M.val.obj (op U))
     (V : Over U) (hV : Good V.left) :
-    ∃ (k : ℕ) (σ : Fin k → (PresheafOfModules.relations M.val s).obj (op V)),
-      PresheafOfModules.Generates ((smallEtaleRingedSite B S hS F hF).J.over U)
-        (PresheafOfModules.relations M.val s) σ := by
+    ∃ (k : ℕ) (σ : Fin k → (Stacks.PresheafOfModules.relations M.val s).obj (op V)),
+      Stacks.PresheafOfModules.Generates ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over U)
+        (Stacks.PresheafOfModules.relations M.val s) σ := by
   classical
-  let _ := chartRing_commRing B S hS F hF V.left
+  let _ := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF V.left
   have hVaff := haff _ hV
-  have hVn : IsNoetherianRing (chartRing B S hS F hF V.left) := hnoeth _ hV
-  obtain ⟨k, g, hg0, hgspan⟩ := IsNoetherianRing.exists_fin_generating_relations
-    (A := chartRing B S hS F hF V.left) (M := M.val.obj (op V.left))
+  have hVn : IsNoetherianRing (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V.left) := hnoeth _ hV
+  obtain ⟨k, g, hg0, hgspan⟩ := Stacks.IsNoetherianRing.exists_fin_generating_relations
+    (A := Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V.left) (M := M.val.obj (op V.left))
     (fun i => M.val.restrictₛₗ V.hom.op (s i))
-  obtain ⟨σ, hσ⟩ : ∃ σ : Fin k → (PresheafOfModules.relations M.val s).obj (op V),
+  obtain ⟨σ, hσ⟩ : ∃ σ : Fin k → (Stacks.PresheafOfModules.relations M.val s).obj (op V),
       ∀ j i, (σ j).val i = g j i :=
-    ⟨fun j => ⟨g j, (LinearMap.mem_ker_fintypeLinearCombination _ (g j)).2 (hg0 j)⟩, fun _ _ => rfl⟩
+    ⟨fun j => ⟨g j, (Stacks.LinearMap.mem_ker_fintypeLinearCombination _ (g j)).2 (hg0 j)⟩, fun _ _ => rfl⟩
   refine ⟨k, σ, ?_⟩
   intro W f t
   obtain ⟨Sv, hSv, hfac⟩ := hcov W.left
   refine ⟨(Sieve.overEquiv W).symm Sv,
-    (smallEtaleRingedSite B S hS F hF).J.overEquiv_symm_mem_over W Sv hSv, ?_⟩
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.overEquiv_symm_mem_over W Sv hSv, ?_⟩
   intro Z q hq
   rw [Sieve.overEquiv_symm_iff] at hq
   obtain ⟨A, l, mm, hA, hleft⟩ := hfac q.left hq
@@ -508,54 +508,54 @@ theorem exists_generators_relations_of_isCartesian (M : Modules.{u, m} B S hS F 
     change l ≫ mm ≫ W.hom = Z.hom
     rw [← Category.assoc, ← hleft]
     exact Over.w q)
-  let _ := chartRing_commRing B S hS F hF A'.left
-  have hAaff : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A) :=
+  let _ := Stacks.AlgebraicGeometry.Space.chartRing_commRing B S hS F hF A'.left
+  have hAaff : IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A) :=
     haff _ hA
   have hq2 : q = lA ≫ mA := Over.OverMorphism.ext hleft
   have hleft' : q.left = lA.left ≫ mA.left := hleft
   set φ : A'.left ⟶ V.left := (mA ≫ f).left with hφ
-  let _ := chartAlgebra (hF := hF) φ
-  have hflat : Module.Flat (chartRing B S hS F hF V.left) (chartRing B S hS F hF A'.left) :=
-    flat_chartRestrict_of_isAffine (hF := hF) φ hVaff hAaff
-  have hbij : Function.Bijective (sectionsBaseChange M φ) := hcart _ _ hV hA φ
+  let _ := Stacks.AlgebraicGeometry.Space.chartAlgebra (hF := hF) φ
+  have hflat : Module.Flat (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V.left) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF A'.left) :=
+    Stacks.AlgebraicGeometry.Space.flat_chartRestrict_of_isAffine (hF := hF) φ hVaff hAaff
+  have hbij : Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M φ) := hcart _ _ hV hA φ
   have hres : ∀ i : Fin n, M.val.restrictₛₗ A'.hom.op (s i)
-      = chartRestrictLinear M φ (M.val.restrictₛₗ V.hom.op (s i)) := by
+      = Stacks.AlgebraicGeometry.Space.chartRestrictLinear M φ (M.val.restrictₛₗ V.hom.op (s i)) := by
     intro i
     refine Eq.trans ?_ (M.val.map_comp_apply V.hom.op φ.op (s i))
     exact (M.val.congr_map_apply (congrArg Quiver.Hom.op (Over.w (mA ≫ f))) (s i)).symm
-  have hrel : ∑ i, chartRestrict (hF := hF) mA.left (t.val i) •
-      chartRestrictLinear M φ (M.val.restrictₛₗ V.hom.op (s i)) = 0 := by
-    have ht := (LinearMap.mem_ker_fintypeLinearCombination _
-      (fun i => chartRestrict (hF := hF) mA.left (t.val i))).1
-        (((PresheafOfModules.relations M.val s).restrictₛₗ mA.op) t).property
+  have hrel : ∑ i, Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) mA.left (t.val i) •
+      Stacks.AlgebraicGeometry.Space.chartRestrictLinear M φ (M.val.restrictₛₗ V.hom.op (s i)) = 0 := by
+    have ht := (Stacks.LinearMap.mem_ker_fintypeLinearCombination _
+      (fun i => Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) mA.left (t.val i))).1
+        (((Stacks.PresheafOfModules.relations M.val s).restrictₛₗ mA.op) t).property
     simpa only [hres] using ht
-  have htens : (∑ i, (chartRestrict (hF := hF) mA.left (t.val i)) ⊗ₜ
+  have htens : (∑ i, (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) mA.left (t.val i)) ⊗ₜ
       (M.val.restrictₛₗ V.hom.op (s i)) :
-      TensorProduct (chartRing B S hS F hF V.left) (chartRing B S hS F hF A'.left)
+      TensorProduct (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V.left) (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF A'.left)
         (M.val.obj (op V.left))) = 0 := by
     refine hbij.1 ?_
     rw [map_sum, map_zero]
     refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) hrel
-    exact chartBaseChange_tmul M φ _ _
-  obtain ⟨c, hc⟩ := Module.Flat.exists_coeffs_of_sum_tmul_eq_zero
-    (A := chartRing B S hS F hF V.left) (A' := chartRing B S hS F hF A'.left)
+    exact Stacks.AlgebraicGeometry.Space.chartBaseChange_tmul M φ _ _
+  obtain ⟨c, hc⟩ := Stacks.Module.Flat.exists_coeffs_of_sum_tmul_eq_zero
+    (A := Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF V.left) (A' := Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF A'.left)
     (fun i => M.val.restrictₛₗ V.hom.op (s i)) g hgspan
-    (fun i => chartRestrict (hF := hF) mA.left (t.val i)) htens
-  refine ⟨fun j => chartRestrict (hF := hF) lA.left (c j), ?_⟩
+    (fun i => Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) mA.left (t.val i)) htens
+  refine ⟨fun j => Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) lA.left (c j), ?_⟩
   refine Subtype.ext (funext fun i => ?_)
-  refine Eq.trans (SheafOfModules.relations_sum_val Finset.univ _ _ i) ?_
-  simp only [PresheafOfModules.relations_restrictₛₗ_val, hσ]
+  refine Eq.trans (Stacks.SheafOfModules.relations_sum_val Finset.univ _ _ i) ?_
+  simp only [Stacks.PresheafOfModules.relations_restrictₛₗ_val, hσ]
   have hop : (q ≫ f).left = lA.left ≫ φ := by
     rw [hq2, hφ]
     exact Category.assoc _ _ _
-  have hc' : chartRestrict (hF := hF) mA.left (t.val i)
-      = ∑ j, c j * chartRestrict (hF := hF) φ (g j i) := hc i
-  change ∑ j, chartRestrict (hF := hF) lA.left (c j) *
-    chartRestrict (hF := hF) (q ≫ f).left (g j i) = chartRestrict (hF := hF) q.left (t.val i)
-  have hcomp : ∀ {X Y Z : (smallEtaleRingedSite B S hS F hF).C} {a : Y ⟶ X} {b : Z ⟶ Y}
-      {e : Z ⟶ X} (h : e = b ≫ a) (x : chartRing B S hS F hF X), chartRestrict (hF := hF) e x
-        = chartRestrict (hF := hF) b (chartRestrict (hF := hF) a x) := fun h x =>
-    h ▸ DFunLike.congr_fun (chartRestrict_comp (hF := hF) _ _) x
+  have hc' : Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) mA.left (t.val i)
+      = ∑ j, c j * Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) φ (g j i) := hc i
+  change ∑ j, Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) lA.left (c j) *
+    Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) (q ≫ f).left (g j i) = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) q.left (t.val i)
+  have hcomp : ∀ {X Y Z : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C} {a : Y ⟶ X} {b : Z ⟶ Y}
+      {e : Z ⟶ X} (h : e = b ≫ a) (x : Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF X), Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) e x
+        = Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) b (Stacks.AlgebraicGeometry.Space.chartRestrict (hF := hF) a x) := fun h x =>
+    h ▸ DFunLike.congr_fun (Stacks.AlgebraicGeometry.Space.chartRestrict_comp (hF := hF) _ _) x
   rw [hcomp hleft', hc', map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_mul, hcomp hop]
@@ -569,25 +569,25 @@ the slice site at `U`.
 The covering family of the slice is all of the objects of the slice whose underlying chart is
 `Good`; generation on such an object is
 `AlgebraicGeometry.Space.exists_generators_relations_of_isCartesian`. -/
-theorem isFiniteType_relations_of_isCartesian (M : Modules.{u, m} B S hS F hF)
-    (Good : (smallEtaleRingedSite B S hS F hF).C → Prop)
-    (hcov : ∀ W : (smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
-      Sv ∈ (smallEtaleRingedSite B S hS F hF).J W ∧
-      ∀ ⦃Y : (smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
-        ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFiniteType_relations_of_isCartesian (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Good : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → Prop)
+    (hcov : ∀ W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
+      Sv ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J W ∧
+      ∀ ⦃Y : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
+        ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
           Good A ∧ h = l ≫ m)
-    (haff : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hnoeth : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsNoetherianRing (chartRing B S hS F hF A))
-    (hcart : ∀ A A' : (smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
-      ∀ f : A' ⟶ A, Function.Bijective (sectionsBaseChange M f))
-    (U : (smallEtaleRingedSite B S hS F hF).C) (n : ℕ) (s : Fin n → M.val.obj (op U)) :
-    PresheafOfModules.IsFiniteType ((smallEtaleRingedSite B S hS F hF).J.over U)
-      (PresheafOfModules.relations M.val s) :=
+    (haff : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A))
+    (hnoeth : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsNoetherianRing (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF A))
+    (hcart : ∀ A A' : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
+      ∀ f : A' ⟶ A, Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f))
+    (U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (n : ℕ) (s : Fin n → M.val.obj (op U)) :
+    Stacks.PresheafOfModules.IsFiniteType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J.over U)
+      (Stacks.PresheafOfModules.relations M.val s) :=
   ⟨{V : Over U // Good V.left}, Subtype.val,
-    (smallEtaleRingedSite B S hS F hF).J.coversTop_over_subtype Good U hcov,
-    fun Vs => exists_generators_relations_of_isCartesian B S hS F hF M Good hcov haff hnoeth
+    (Stacks.CategoryTheory.GrothendieckTopology.coversTop_over_subtype (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J Good U hcov),
+    fun Vs => Stacks.AlgebraicGeometry.Space.exists_generators_relations_of_isCartesian B S hS F hF M Good hcov haff hnoeth
       hcart s Vs.val Vs.property⟩
 
 /-- A module of finite type on an algebraic space which is cartesian on affine charts is
@@ -598,24 +598,24 @@ This is the reverse implication of Stacks 07UB(1) ⇔ 07UB(2) with its two input
 hypotheses.  Quasi-coherence of `M` is not used: it is the base change criterion `hcart` which
 replaces it, and over an affine chart that criterion is what quasi-coherence gives by Stacks
 03DX(2). -/
-theorem isCoherentOnSite_of_isCartesian (M : Modules.{u, m} B S hS F hF)
-    (Good : (smallEtaleRingedSite B S hS F hF).C → Prop)
-    (hcov : ∀ W : (smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
-      Sv ∈ (smallEtaleRingedSite B S hS F hF).J W ∧
-      ∀ ⦃Y : (smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
-        ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isCartesian (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Good : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → Prop)
+    (hcov : ∀ W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
+      Sv ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J W ∧
+      ∀ ⦃Y : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
+        ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
           Good A ∧ h = l ≫ m)
-    (haff : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hnoeth : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsNoetherianRing (chartRing B S hS F hF A))
-    (hcart : ∀ A A' : (smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
-      ∀ f : A' ⟶ A, Function.Bijective (sectionsBaseChange M f))
-    (hft : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val) :
-    SheafOfModules.IsCoherentOnSite M where
+    (haff : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A))
+    (hnoeth : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsNoetherianRing (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF A))
+    (hcart : ∀ A A' : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
+      ∀ f : A' ⟶ A, Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f))
+    (hft : Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J M.val) :
+    Stacks.SheafOfModules.IsCoherentOnSite M where
   isFiniteType := hft
   kernel_isFiniteType U n s :=
-    isFiniteType_relations_of_isCartesian B S hS F hF M Good hcov haff hnoeth hcart U n s
+    Stacks.AlgebraicGeometry.Space.isFiniteType_relations_of_isCartesian B S hS F hF M Good hcov haff hnoeth hcart U n s
 
 /-- **Stacks 07UB(1) ⇔ 07UB(2), reduced to a covering by Noetherian affine charts and to
 Stacks 03DX(2).**  A module on an algebraic space whose charts are covered by affine charts with
@@ -632,28 +632,28 @@ Two hypotheses stand between this and Stacks 07UB(2) itself.  The covering is wh
 Noetherianity of the space gives, by
 `AlgebraicGeometry.Space.exists_covering_through_noetherianAffine`, and `hcart` is Stacks
 03DX(2). -/
-theorem isCoherent_iff_isQuasicoherent_and_isFiniteType_of_isCartesian
-    (M : Modules.{u, m} B S hS F hF)
-    (Good : (smallEtaleRingedSite B S hS F hF).C → Prop)
-    (hcov : ∀ W : (smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
-      Sv ∈ (smallEtaleRingedSite B S hS F hF).J W ∧
-      ∀ ⦃Y : (smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
-        ∃ (A : (smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_iff_isQuasicoherent_and_isFiniteType_of_isCartesian
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS F hF)
+    (Good : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C → Prop)
+    (hcov : ∀ W : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, ∃ Sv : Sieve W,
+      Sv ∈ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J W ∧
+      ∀ ⦃Y : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C⦄ (h : Y ⟶ W), Sv h →
+        ∃ (A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C) (l : Y ⟶ A) (m : A ⟶ W),
           Good A ∧ h = l ≫ m)
-    (haff : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hnoeth : ∀ A : (smallEtaleRingedSite B S hS F hF).C, Good A →
-      IsNoetherianRing (chartRing B S hS F hF A))
-    (hcart : ∀ A A' : (smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
-      ∀ f : A' ⟶ A, Function.Bijective (sectionsBaseChange M f)) :
-    IsCoherent B S hS F hF M ↔
-      (M.IsQuasicoherentOnSite ∧
-        PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val) :=
+    (haff : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj A))
+    (hnoeth : ∀ A : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A →
+      IsNoetherianRing (Stacks.AlgebraicGeometry.Space.chartRing B S hS F hF A))
+    (hcart : ∀ A A' : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C, Good A → Good A' →
+      ∀ f : A' ⟶ A, Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange M f)) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M ↔
+      ((Stacks.SheafOfModules.IsQuasicoherentOnSite M) ∧
+        Stacks.PresheafOfModules.IsFiniteType (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J M.val) :=
   ⟨fun h => ⟨h.toIsQuasicoherentOnSite,
-      SheafOfModules.IsCoherentOnSite.isFiniteType (F := M) (self := h.toIsCoherentOnSite)⟩,
+      Stacks.SheafOfModules.IsCoherentOnSite.isFiniteType (F := M) (self := h.toIsCoherentOnSite)⟩,
     fun h =>
       { __ := h.1
-        __ := isCoherentOnSite_of_isCartesian B S hS F hF M Good hcov haff hnoeth hcart h.2 }⟩
+        __ := Stacks.AlgebraicGeometry.Space.isCoherentOnSite_of_isCartesian B S hS F hF M Good hcov haff hnoeth hcart h.2 }⟩
 
 end AlgebraicGeometry.Space
 

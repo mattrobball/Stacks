@@ -46,16 +46,18 @@ ringed space, so the ambient category of the statement exists without it.
 * [Stacks Project, Tag 02MP](https://stacks.math.columbia.edu/tag/02MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
 
 /-- **Stacks Project, Tag 0CYU, part (2).** For `f : X ⟶ S` locally of finite type with `S`
 locally Noetherian, the coherent `𝒪_X`-modules whose support is proper over `S` form a Serre
@@ -65,26 +67,26 @@ The zero module has empty support, which is proper over `S`; and the support of 
 of an exact sequence of coherent modules is contained in the union of the supports of the outer
 two, a union of two closed subsets proper over `S` being proper over `S`. -/
 @[stacks 0CYU "part (2)"]
-theorem isSerreClass_hasProperSupport_coherentModules [IsLocallyNoetherian S] :
+theorem isSerreClass_hasProperSupport_coherentModules [AlgebraicGeometry.IsLocallyNoetherian S] :
     ObjectProperty.IsSerreClass
       (C := SheafOfModules.CoherentModules X.ringCatSheaf)
       (fun F => Stacks.Algebraization.HasProperSupport f F.obj) := by
-  refine (ObjectProperty.isSerreClass_iff_prop_X₂_of_exact _).2 ⟨⟨0, ?_⟩, ?_⟩
+  refine (CategoryTheory.ObjectProperty.isSerreClass_iff_prop_X₂_of_exact _).2 ⟨⟨0, ?_⟩, ?_⟩
   · have hzero : IsZero (0 : SheafOfModules.CoherentModules X.ringCatSheaf).obj :=
       Functor.map_isZero (ObjectProperty.ι _) (isZero_zero _)
-    exact ⟨⊥, by rw [_root_.SheafOfModules.supp_eq_empty_of_isZero hzero]; rfl,
+    exact ⟨⊥, by rw [SheafOfModules.supp_eq_empty_of_isZero hzero]; rfl,
       isProperOver_bot f⟩
   · intro T hT h₁ h₃
     obtain ⟨Z₁, hZ₁, hP₁⟩ := h₁
     obtain ⟨Z₃, hZ₃, hP₃⟩ := h₃
-    have hft : T.X₂.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
-    refine ⟨⟨_root_.SheafOfModules.supp T.X₂.obj,
-      _root_.SheafOfModules.isClosed_supp T.X₂.obj⟩, rfl,
+    have hft : T.X₂.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
+    refine ⟨⟨SheafOfModules.supp T.X₂.obj,
+      SheafOfModules.isClosed_supp T.X₂.obj⟩, rfl,
       isProperOver_of_le f ?_ (isProperOver_sup f Z₁ Z₃ hP₁ hP₃)⟩
-    have hsub := _root_.SheafOfModules.supp_subset_union_of_exact
+    have hsub := SheafOfModules.supp_subset_union_of_exact
       (T.map (ObjectProperty.ι
-        (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => M.IsCoherent))) (hT.map _)
-    have hle : _root_.SheafOfModules.supp T.X₂.obj ⊆ ((Z₁ ⊔ Z₃ : Closeds X) : Set X) := by
+        (fun M : _root_.SheafOfModules.{u} X.ringCatSheaf => (Root.SheafOfModules.IsCoherent M)))) (hT.map _)
+    have hle : SheafOfModules.supp T.X₂.obj ⊆ ((Z₁ ⊔ Z₃ : Closeds X) : Set X) := by
       rw [Closeds.coe_sup, hZ₁, hZ₃]
       exact hsub
     exact hle
@@ -92,3 +94,4 @@ theorem isSerreClass_hasProperSupport_coherentModules [IsLocallyNoetherian S] :
 end AlgebraicGeometry
 
 end
+end Stacks

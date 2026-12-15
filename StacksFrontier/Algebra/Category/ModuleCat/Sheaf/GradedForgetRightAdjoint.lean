@@ -99,10 +99,12 @@ site `RingedSite.{u, u, u}` is the special case `t = a = m = u`.
 * [Stacks Project, Tag 0FQ1](https://stacks.math.columbia.edu/tag/0FQ1)
 -/
 
+namespace Stacks
 @[expose] public section
 open CategoryTheory CategoryTheory.Limits
 universe t a m v u
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -124,15 +126,15 @@ instance isIso_degCastHom (X : ℤ → SheafOfModules.{m} R) {i j : ℤ} (h : i 
 
 /-- On sections, `degCastHom X h` is the transport `castHom X h`. -/
 theorem homSections_degCastHom (X : ℤ → SheafOfModules.{m} R) {i j : ℤ} (h : i = j) (U : Cᵒᵖ)
-    (x : (X i).val.obj U) : homSections (degCastHom X h) U x = castHom X h U x := by
+    (x : (X i).val.obj U) : Root.SheafOfModules.homSections (degCastHom X h) U x = castHom X h U x := by
   subst h
   rfl
 
 /-- The differential of a complex, in canonical degrees, applied to a transported section. -/
 theorem homSections_d_succ_castHom (K : CochainComplex (SheafOfModules.{m} R) ℤ) {i i' : ℤ}
     (h : i = i') (U : Cᵒᵖ) (x : (K.X i).val.obj U) :
-    homSections (K.d i' (i' + 1)) U (castHom K.X h U x)
-      = castHom K.X (by rw [h] : i + 1 = i' + 1) U (homSections (K.d i (i + 1)) U x) := by
+    Root.SheafOfModules.homSections (K.d i' (i' + 1)) U (castHom K.X h U x)
+      = castHom K.X (by rw [h] : i + 1 = i' + 1) U (Root.SheafOfModules.homSections (K.d i (i + 1)) U x) := by
   subst h
   rfl
 
@@ -161,8 +163,8 @@ theorem degCastHom_comp_degCastHom (X : ℤ → SheafOfModules.{m} R) {i j k : �
 second component. -/
 theorem homSections_desc {M N Z : SheafOfModules.{m} R} (f : M ⟶ Z) (g : N ⟶ Z) (U : Cᵒᵖ)
     (ξ : (M ⊞ N).val.obj U) :
-    homSections (biprod.desc f g) U ξ
-      = homSections f U (biprodFst M N U ξ) + homSections g U (biprodSnd M N U ξ) := by
+    Root.SheafOfModules.homSections (biprod.desc f g) U ξ
+      = Root.SheafOfModules.homSections f U (biprodFst M N U ξ) + Root.SheafOfModules.homSections g U (biprodSnd M N U ξ) := by
   conv_lhs => rw [← biprodSections_total M N U ξ]
   rw [map_add]
   exact congrArg₂ (· + ·)
@@ -245,11 +247,11 @@ theorem mul_castHom_left (M : DifferentialGradedModule.{t, a, m} A) {n n' i : �
 instead of `.val.app` and `gradedCast`. -/
 theorem leibniz' (M : DifferentialGradedModule.{t, a, m} A) (n i : ℤ) (U : Cᵒᵖ)
     (x : (M.complex.X n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    homSections (M.complex.d (n + i) (n + i + 1)) U ((M.mul n i).app U x y)
+    Root.SheafOfModules.homSections (M.complex.d (n + i) (n + i + 1)) U ((M.mul n i).app U x y)
       = castHom M.complex.X (add_right_comm n 1 i) U
-          ((M.mul (n + 1) i).app U (homSections (M.complex.d n (n + 1)) U x) y)
+          ((M.mul (n + 1) i).app U (Root.SheafOfModules.homSections (M.complex.d n (n + 1)) U x) y)
         + (Int.negOnePow n : ℤ) • castHom M.complex.X (add_assoc n i 1).symm U
-            ((M.mul n (i + 1)).app U x (homSections (A.complex.d i (i + 1)) U y)) := by
+            ((M.mul n (i + 1)).app U x (Root.SheafOfModules.homSections (A.complex.d i (i + 1)) U y)) := by
   rw [castHom_apply, castHom_apply]
   exact M.leibniz n i U x y
 
@@ -278,7 +280,7 @@ theorem castHom_coordInl (N : GradedModule.{t, a, m} A.toGradedAlgebra) {k k' : 
 /-- The differential of the cofree module on a section of the second coordinate. -/
 theorem homSections_d_coordInr (N : GradedModule.{t, a, m} A.toGradedAlgebra) (k : ℤ) (U : Cᵒᵖ)
     (z : (N.piece (k + 1)).val.obj U) :
-    homSections (d N k) U (coordInr N k U z) = coordInl N (k + 1) U z := by
+    Root.SheafOfModules.homSections (d N k) U (coordInr N k U z) = coordInl N (k + 1) U z := by
   refine sections_ext N U ?_ ?_
   · rw [coordFst_d, biprodSnd_inr, biprodFst_inl]
   · rw [coordSnd_d, biprodSnd_inl]
@@ -306,14 +308,14 @@ def appC (α : N ⟶ (forgetToGradedModule A).obj M) (k : ℤ) : N.piece k ⟶ M
 /-- The components `appC N α` carry the action on `N` to the action on `M`. -/
 theorem homSections_appC_smul (α : N ⟶ (forgetToGradedModule A).obj M) (n i : ℤ) (U : Cᵒᵖ)
     (x : (N.piece n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    homSections (appC N α (n + i)) U (N.smul n i U x y)
-      = (M.mul n i).app U (homSections (appC N α n) U x) y := α.map_smul n i U x y
+    Root.SheafOfModules.homSections (appC N α (n + i)) U (N.smul n i U x y)
+      = (M.mul n i).app U (Root.SheafOfModules.homSections (appC N α n) U x) y := α.map_smul n i U x y
 
 /-- The components `appC N α` commute with transport of degree. -/
 theorem homSections_appC_castHom (α : N ⟶ (forgetToGradedModule A).obj M) {k k' : ℤ}
     (h : k = k') (U : Cᵒᵖ) (x : (N.piece k).val.obj U) :
-    homSections (appC N α k') U (castHom N.piece h U x)
-      = castHom M.complex.X h U (homSections (appC N α k) U x) := by
+    Root.SheafOfModules.homSections (appC N α k') U (castHom N.piece h U x)
+      = castHom M.complex.X h U (Root.SheafOfModules.homSections (appC N α k) U x) := by
   subst h
   rfl
 
@@ -330,11 +332,11 @@ noncomputable def descHom (α : N ⟶ (forgetToGradedModule A).obj M) (n : ℤ) 
 degree. -/
 theorem homSections_descHom (α : N ⟶ (forgetToGradedModule A).obj M) (n : ℤ) (U : Cᵒᵖ)
     (ξ : (Cofree.piece (N.shift (-1)) n).val.obj U) :
-    homSections (descHom N α n) U ξ
+    Root.SheafOfModules.homSections (descHom N α n) U ξ
       = castHom M.complex.X (by omega : n + -1 + 1 = n) U
-          (homSections (M.complex.d (n + -1) (n + -1 + 1)) U
-            (homSections (appC N α (n + -1)) U (Cofree.coordFst (N.shift (-1)) n U ξ)))
-        + homSections (appC N α n) U (castHom N.piece (by omega : n + 1 + -1 = n) U
+          (Root.SheafOfModules.homSections (M.complex.d (n + -1) (n + -1 + 1)) U
+            (Root.SheafOfModules.homSections (appC N α (n + -1)) U (Cofree.coordFst (N.shift (-1)) n U ξ)))
+        + Root.SheafOfModules.homSections (appC N α n) U (castHom N.piece (by omega : n + 1 + -1 = n) U
             (Cofree.coordSnd (N.shift (-1)) n U ξ)) := by
   refine (homSections_desc _ _ U ξ).trans ?_
   refine congrArg₂ (· + ·) ?_ ?_
@@ -378,8 +380,8 @@ theorem descHom_comm (α : N ⟶ (forgetToGradedModule A).obj M) (i : ℤ) :
 /-- The components `descHom N α` carry the action on the hull to the action on `M`. -/
 theorem homSections_descHom_mulHom (α : N ⟶ (forgetToGradedModule A).obj M) (n i : ℤ) (U : Cᵒᵖ)
     (ξ : (Cofree.piece (N.shift (-1)) n).val.obj U) (a : (A.complex.X i).val.obj U) :
-    homSections (descHom N α (n + i)) U (Cofree.mulHom (N.shift (-1)) n i U a ξ)
-      = (M.mul n i).app U (homSections (descHom N α n) U ξ) a := by
+    Root.SheafOfModules.homSections (descHom N α (n + i)) U (Cofree.mulHom (N.shift (-1)) n i U a ξ)
+      = (M.mul n i).app U (Root.SheafOfModules.homSections (descHom N α n) U ξ) a := by
   rw [homSections_descHom, homSections_descHom]
   simp only [Cofree.coordFst_mulHom, Cofree.coordSnd_mulHom, GradedModule.shift_smul,
     GradedModule.castHom_shift_piece, Cofree.castHom_castHom, map_add,
@@ -416,7 +418,7 @@ noncomputable def unitHom (n : ℤ) : N.piece n ⟶ Cofree.piece (N.shift (-1)) 
 
 /-- On sections, `unitHom N n` sends `x` to `(0, x)`, up to transport of degree. -/
 theorem homSections_unitHom (n : ℤ) (U : Cᵒᵖ) (x : (N.piece n).val.obj U) :
-    homSections (unitHom N n) U x
+    Root.SheafOfModules.homSections (unitHom N n) U x
       = Cofree.coordInr (N.shift (-1)) n U
           (castHom N.piece (by omega : n = n + 1 + -1) U x) := by
   rw [unitHom, homSections_comp, homSections_degCastHom]
@@ -425,8 +427,8 @@ theorem homSections_unitHom (n : ℤ) (U : Cᵒᵖ) (x : (N.piece n).val.obj U) 
 /-- The inclusion of `N` into the hull is compatible with the two actions. -/
 theorem mulHom_homSections_unitHom (n i : ℤ) (U : Cᵒᵖ) (x : (N.piece n).val.obj U)
     (y : (A.complex.X i).val.obj U) :
-    Cofree.mulHom (N.shift (-1)) n i U y (homSections (unitHom N n) U x)
-      = homSections (unitHom N (n + i)) U (N.smul n i U x y) := by
+    Cofree.mulHom (N.shift (-1)) n i U y (Root.SheafOfModules.homSections (unitHom N n) U x)
+      = Root.SheafOfModules.homSections (unitHom N (n + i)) U (N.smul n i U x y) := by
   rw [homSections_unitHom, homSections_unitHom]
   refine Cofree.sections_ext _ U ?_ ?_
   · rw [Cofree.coordFst_mulHom, biprodFst_inr, biprodFst_inr, map_zero,
@@ -451,14 +453,14 @@ theorem fC_comm (ψ : obj N ⟶ M) (k : ℤ) :
 /-- The components `fC N ψ` carry the action on the hull to the action on `M`. -/
 theorem homSections_fC_mul (ψ : obj N ⟶ M) (n i : ℤ) (U : Cᵒᵖ)
     (ξ : (Cofree.piece (N.shift (-1)) n).val.obj U) (y : (A.complex.X i).val.obj U) :
-    homSections (fC N ψ (n + i)) U (Cofree.mulHom (N.shift (-1)) n i U y ξ)
-      = (M.mul n i).app U (homSections (fC N ψ n) U ξ) y := ψ.map_mul n i U ξ y
+    Root.SheafOfModules.homSections (fC N ψ (n + i)) U (Cofree.mulHom (N.shift (-1)) n i U y ξ)
+      = (M.mul n i).app U (Root.SheafOfModules.homSections (fC N ψ n) U ξ) y := ψ.map_mul n i U ξ y
 
 /-- The components `fC N ψ` commute with transport of degree. -/
 theorem homSections_fC_castHom (ψ : obj N ⟶ M) {k k' : ℤ} (h : k = k') (U : Cᵒᵖ)
     (z : (Cofree.piece (N.shift (-1)) k).val.obj U) :
-    homSections (fC N ψ k') U (castHom (Cofree.piece (N.shift (-1))) h U z)
-      = castHom M.complex.X h U (homSections (fC N ψ k) U z) := by
+    Root.SheafOfModules.homSections (fC N ψ k') U (castHom (Cofree.piece (N.shift (-1))) h U z)
+      = castHom M.complex.X h U (Root.SheafOfModules.homSections (fC N ψ k) U z) := by
   subst h
   rfl
 
@@ -467,9 +469,9 @@ out of the hull, by restricting along the inclusion of the top coordinate. -/
 noncomputable def lowerHom (ψ : obj N ⟶ M) : N ⟶ (forgetToGradedModule A).obj M where
   app n := unitHom N n ≫ fC N ψ n
   map_smul n i U x y :=
-    (congrArg (homSections (fC N ψ (n + i)) U)
+    (congrArg (Root.SheafOfModules.homSections (fC N ψ (n + i)) U)
         (mulHom_homSections_unitHom N n i U x y).symm).trans
-      (homSections_fC_mul N ψ n i U (homSections (unitHom N n) U x) y)
+      (homSections_fC_mul N ψ n i U (Root.SheafOfModules.homSections (unitHom N n) U x) y)
 
 /-- The degree-`k` component of `lowerHom N ψ` is `unitHom N k ≫ fC N ψ k`. -/
 theorem appC_lowerHom (ψ : obj N ⟶ M) (k : ℤ) :
@@ -490,14 +492,14 @@ theorem lowerHom_descDgHom (α : N ⟶ (forgetToGradedModule A).obj M) :
 `ψ`. -/
 theorem homSections_descHom_lowerHom (ψ : obj N ⟶ M) (n : ℤ) (U : Cᵒᵖ)
     (ζ : (Cofree.piece (N.shift (-1)) n).val.obj U) :
-    homSections (descHom N (lowerHom N ψ) n) U ζ = homSections (fC N ψ n) U ζ := by
-  have hsplit : homSections (fC N ψ n) U ζ
-      = homSections (fC N ψ n) U
+    Root.SheafOfModules.homSections (descHom N (lowerHom N ψ) n) U ζ = Root.SheafOfModules.homSections (fC N ψ n) U ζ := by
+  have hsplit : Root.SheafOfModules.homSections (fC N ψ n) U ζ
+      = Root.SheafOfModules.homSections (fC N ψ n) U
             (Cofree.coordInl (N.shift (-1)) n U (Cofree.coordFst (N.shift (-1)) n U ζ))
-          + homSections (fC N ψ n) U
+          + Root.SheafOfModules.homSections (fC N ψ n) U
             (Cofree.coordInr (N.shift (-1)) n U (Cofree.coordSnd (N.shift (-1)) n U ζ)) :=
-    (congrArg (homSections (fC N ψ n) U) (biprodSections_total _ _ U ζ).symm).trans
-      (map_add (homSections (fC N ψ n) U) _ _)
+    (congrArg (Root.SheafOfModules.homSections (fC N ψ n) U) (biprodSections_total _ _ U ζ).symm).trans
+      (map_add (Root.SheafOfModules.homSections (fC N ψ n) U) _ _)
   rw [homSections_descHom, hsplit]
   refine congrArg₂ (· + ·) ?_ ?_
   · rw [appC_lowerHom, homSections_comp, homSections_unitHom,
@@ -720,3 +722,5 @@ theorem dgHull_unit_mono (A : DifferentialGradedAlgebra.{t, a} R)
   exact mono_comp _ _
 
 end SheafOfModules
+end
+end Stacks

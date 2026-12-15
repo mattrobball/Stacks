@@ -52,24 +52,26 @@ would say nothing about these.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}}
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Matching the two sections functors -/
 
 /-- If the cohomology group `Hⁿ(X, M)` vanishes, then so does the `n`th right derived functor
 of `A`-linear global sections at `M`. -/
-theorem isZero_rightDerived_globalSectionsOver_obj_of_isZero_hgroup (f : X ⟶ Spec (.of A))
+theorem isZero_rightDerived_globalSectionsOver_obj_of_isZero_hgroup (f : X ⟶ AlgebraicGeometry.Spec (.of A))
     (M : X.Modules) (n : ℕ) (h : IsZero (Hgroup X.ringCatSheaf (⊤ : X.Opens) n M)) :
     IsZero (((globalSectionsOver f).rightDerived n).obj M) := by
   obtain ⟨e⟩ := Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology
@@ -87,7 +89,7 @@ theorem isZero_rightDerived_globalSectionsOver_obj_of_isZero_hgroup (f : X ⟶ S
 for every quasi-coherent `𝒪_X`-module `ℱ` and every `p ≥ N`, then `A`-linear derived global
 sections carries an object of `D(𝒪_X)` with quasi-coherent cohomology lying in degrees `≤ b` into
 degrees `≤ b + N - 1`. -/
-theorem isLE_derivedGlobalSectionsOver_obj_of_isZero_hgroup (f : X ⟶ Spec (.of A)) (N : ℕ)
+theorem isLE_derivedGlobalSectionsOver_obj_of_isZero_hgroup (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (N : ℕ)
     (hN : ∀ M : X.Modules, M.IsQuasicoherent → ∀ p : ℕ, N ≤ p →
       IsZero (Hgroup X.ringCatSheaf (⊤ : X.Opens) p M))
     (E : DerivedCategory X.Modules)
@@ -110,7 +112,7 @@ cohomological amplitude by at most `d`.** For `f : X ⟶ Spec k` proper with `X`
 Krull dimension at most `d` and `K` an object of `D(𝒪_X)` with quasi-coherent cohomology lying in
 degrees `≤ a`, the complex `RΓ(X, K)` lies in degrees `≤ a + d`. -/
 theorem isLE_derivedGlobalSectionsOver_obj_of_topologicalKrullDim_le (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {d : ℕ}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {d : ℕ}
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞))
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -128,7 +130,7 @@ theorem isLE_derivedGlobalSectionsOver_obj_of_topologicalKrullDim_le (k : Type u
 on a proper `X` of dimension at most `d` over a field: for `K` with quasi-coherent cohomology in
 degrees `≤ a`, `H^j(X, K) = 0` for `j > a + d`. -/
 theorem isZero_derivedCohomology_of_isLE_of_topologicalKrullDim_le (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {d : ℕ}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {d : ℕ}
     (hdim : topologicalKrullDim X ≤ (d : WithBot ℕ∞))
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -148,7 +150,7 @@ degrees `≤ a`, the complex `RΓ(X, K)` lies in degrees `≤ a + 1`.
 This is `AlgebraicGeometry.isLE_derivedGlobalSectionsOver_obj_of_topologicalKrullDim_le` at
 `d = 1`. -/
 theorem isLE_derivedGlobalSectionsOver_obj_of_topologicalKrullDim_le_one (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞))
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -162,7 +164,7 @@ theorem isLE_derivedGlobalSectionsOver_obj_of_topologicalKrullDim_le_one (k : Ty
 on a proper `X` of dimension at most one over a field: for `K` with quasi-coherent cohomology in
 degrees `≤ a`, `H^j(X, K) = 0` for `j > a + 1`. -/
 theorem isZero_derivedCohomology_of_isLE_of_topologicalKrullDim_le_one (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ (1 : WithBot ℕ∞))
     (E : DerivedCategory X.Modules)
     (hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
@@ -175,3 +177,4 @@ theorem isZero_derivedCohomology_of_isLE_of_topologicalKrullDim_le_one (k : Type
 end AlgebraicGeometry
 
 end
+end Stacks

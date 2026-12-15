@@ -140,7 +140,7 @@ abbrev transposedGraph : Scheme.{u} :=
 
 /-- The factor switch identifies the graph with the transposed graph as closed subschemes. -/
 theorem imageIsoOfIsIso_graphMorphism_hom_imageι :
-    (Scheme.Hom.imageIsoOfIsIso (graphMorphism sX sY f hf)
+    (AlgebraicGeometry.Scheme.Hom.imageIsoOfIsIso (graphMorphism sX sY f hf)
           (pullbackSymmetry sX sY).hom).hom ≫
         (graphMorphism sX sY f hf ≫ (pullbackSymmetry sX sY).hom).imageι =
       (graphMorphism sX sY f hf).imageι ≫ (pullbackSymmetry sX sY).hom := by
@@ -162,7 +162,7 @@ theorem cycleTranspose_graph (f : Y ⟶ X) (hf : f ≫ sX = sY) (k : ℤ) :
       (pullback.fst sY sX ≫ sY) (pullbackSymmetry sX sY) (pullbackSymmetry_hom_comp_base sX sY)
       (graphMorphism sX sY f hf).imageι k).trans
     (cycleAssociatedToClosedSubscheme_eq_of_iso C (pullback.fst sY sX ≫ sY) _ _
-      (Scheme.Hom.imageIsoOfIsIso (graphMorphism sX sY f hf) (pullbackSymmetry sX sY).hom)
+      (AlgebraicGeometry.Scheme.Hom.imageIsoOfIsIso (graphMorphism sX sY f hf) (pullbackSymmetry sX sY).hom)
       (imageIsoOfIsIso_graphMorphism_hom_imageι sX sY f hf) k)
 
 /-- **Stacks Project, Tag 0FG4.** The transpose of the rational correspondence of the graph of

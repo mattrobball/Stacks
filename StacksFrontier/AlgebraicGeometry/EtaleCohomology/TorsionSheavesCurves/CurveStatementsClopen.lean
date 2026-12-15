@@ -37,8 +37,8 @@ Lemmas 0A5C and 0A5D in this library.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -87,10 +87,10 @@ private theorem isIso_inverseImage_map_counit_of_le {Z W : X.Opens} (hle : Z ≤
   isIso_etaleAbelianInverseImage_map_counit_of_factors.{u, 0} Z.ι W.ι (X.homOfLE hle)
     (X.homOfLE_ι hle) F
 
-variable {π} [IsNoetherian X]
+variable {π} [AlgebraicGeometry.IsNoetherian X]
 
 /-- An open subscheme of a Noetherian scheme is Noetherian. -/
-private instance isNoetherian_opens (U : X.Opens) : IsNoetherian (U : Scheme.{u}) :=
+private instance isNoetherian_opens (U : X.Opens) : AlgebraicGeometry.IsNoetherian (U : Scheme.{u}) :=
   have : TopologicalSpace.NoetherianSpace (U : Scheme.{u}) :=
     TopologicalSpace.NoetherianSpace.set (U : Set X)
   ⟨⟩
@@ -128,7 +128,7 @@ site containing the scheme: the form in which statements (4) and (5) of
 `Stacks.EtaleCohomology.CurveStatements` quantify it. -/
 def IsConstructibleOnEveryBigSite {S : Scheme.{u}}
     (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}) : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (hS : B.Contains S)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains S)
     [∀ (T T' : B.Scheme) (f : T' ⟶ T),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         AddCommGrpCat.{u + 1}
@@ -142,13 +142,13 @@ def IsConstructibleOnEveryBigSite {S : Scheme.{u}}
 
 /-- Constructibility on every big étale site passes to subsheaves on a Noetherian scheme
 (Proposition 09BH (2)). -/
-theorem IsConstructibleOnEveryBigSite.of_mono {S : Scheme.{u}} [IsNoetherian S]
+theorem IsConstructibleOnEveryBigSite.of_mono {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     {F G : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}} (i : G ⟶ F) [Mono i]
     (hF : IsConstructibleOnEveryBigSite F) : IsConstructibleOnEveryBigSite G :=
   fun B hS _ _ ↦ isConstructibleEtaleAbelianSheaf_of_mono B hS i (hF B hS)
 
 /-- Constructibility on every big étale site is invariant under isomorphism. -/
-theorem IsConstructibleOnEveryBigSite.of_iso {S : Scheme.{u}} [IsNoetherian S]
+theorem IsConstructibleOnEveryBigSite.of_iso {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     {F G : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1}} (e : F ≅ G)
     (hF : IsConstructibleOnEveryBigSite F) : IsConstructibleOnEveryBigSite G :=
   hF.of_mono e.inv
@@ -270,7 +270,7 @@ end Clopen
 section FiniteCover
 
 variable {ℓ : ℕ} (hℓ : ℓ.Prime) {ι : Type u} [Finite ι] (Z W : ι → X.Opens)
-  (hZW : ∀ i, IsCompl (Z i) (W i)) (hdisj : Pairwise fun i j ↦ Disjoint (Z i) (Z j))
+  (hZW : ∀ i, IsCompl (Z i) (W i)) (hdisj : _root_.Pairwise fun i j ↦ Disjoint (Z i) (Z j))
   (hcov : ∀ x : X, ∃ i, x ∈ Z i)
 
 include hℓ hZW hdisj hcov in

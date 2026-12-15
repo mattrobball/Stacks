@@ -55,10 +55,11 @@ so constructed glue.
 * [Stacks Project, Tag 07IC](https://stacks.math.columbia.edu/tag/07IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -306,7 +307,7 @@ change of base. -/
 theorem hasBinaryProduct_extend (A B : Thickening (restrict S W V hVW))
     [HasBinaryProduct A B] :
     HasBinaryProduct ((extend S W V hVW).obj A) ((extend S W V hVW).obj B) := by
-  refine hasBinaryProduct_of_fullyFaithful_cones (extend S W V hVW)
+  refine CategoryTheory.Limits.hasBinaryProduct_of_fullyFaithful_cones (extend S W V hVW)
     (extendFullyFaithful S W V hVW) A B ?_
   intro T f g
   have hW : Set.range T.toBase.hom.base ⊆ W := by
@@ -376,3 +377,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

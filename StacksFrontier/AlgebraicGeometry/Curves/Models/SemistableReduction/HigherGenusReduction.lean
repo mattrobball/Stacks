@@ -73,44 +73,44 @@ separable extension `K'/K` of degree at most `semistableReductionDegreeBound g`
 integral closure of `R` in `K'` at every maximal ideal. -/
 theorem exists_hasSemistableReductionAtMaximalIdeals_of_local
     (h0C2W : ∀ (A L : Type u) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Field L]
-      [Algebra A L] [IsFractionRing A L] {C : Scheme.{u}} (c : C ⟶ Spec (.of L)) [IsCurve L c]
-      [Smooth c] (_ : IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of L)).inv ≫ c.appTop)],
+      [Algebra A L] [IsFractionRing A L] {C : Scheme.{u}} (c : C ⟶ Spec (.of L)) [AlgebraicGeometry.IsCurve L c]
+      [Smooth c] (_ : AlgebraicGeometry.IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of L)).inv ≫ c.appTop)],
       ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of A))
-        (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap A L)))),
+        (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap A L)))),
         IsMinimalModel c p e)
-    (h0CDU : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
+    (h0CDU : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f]
       [Smooth f] [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] (n : ℕ),
-      IsUnit (n : k) → 2 ≤ genus f →
+      IsUnit (n : k) → 2 ≤ AlgebraicGeometry.genus f →
       ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k'), FiniteDimensional k k' ∧
         Algebra.IsSeparable k k' ∧
-        Module.finrank k k' ≤ (2 * genus f - 2) * (n ^ (2 * genus f)).factorial ∧
-        (∃ x : Spec (.of k') ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
+        Module.finrank k k' ≤ (2 * AlgebraicGeometry.genus f - 2) * (n ^ (2 * AlgebraicGeometry.genus f)).factorial ∧
+        (∃ x : Spec (.of k') ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))),
           x ≫ pullback.snd _ _ = 𝟙 _) ∧
         Nonempty (AddSubgroup.torsionBy (Stacks.Picard.ofScheme
-          (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
-          (Fin (2 * genus f) → ZMod n)))
-    (hlocal : ∀ (S : RegularProperModelSituation.{u}), ¬ S.X.HasExceptionalCurveOfFirstKind →
-      ∀ (p : Spec (.of S.K) ⟶ S.C), p ≫ S.C_to_K = 𝟙 _ → 2 ≤ genus S.C_to_K →
-      ∀ (ℓ : ℕ) [Fact ℓ.Prime], 768 * genus S.C_to_K < ℓ → (ℓ : S.k) ≠ 0 →
+          (Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))) (n : ℤ) ≃+
+          (Fin (2 * AlgebraicGeometry.genus f) → ZMod n)))
+    (hlocal : ∀ (S : RegularProperModelSituation.{u}), ¬ (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind S.X) →
+      ∀ (p : Spec (.of S.K) ⟶ S.C), p ≫ S.C_to_K = 𝟙 _ → 2 ≤ AlgebraicGeometry.genus S.C_to_K →
+      ∀ (ℓ : ℕ) [Fact ℓ.Prime], 768 * AlgebraicGeometry.genus S.C_to_K < ℓ → (ℓ : S.k) ≠ 0 →
       Nonempty (AddSubgroup.torsionBy (Stacks.Picard.ofScheme S.C) (ℓ : ℤ) ≃+
-        (Fin (2 * genus S.C_to_K) → ZMod ℓ)) →
-      IsAtWorstNodalOfRelativeDimensionOne S.X_to_R)
+        (Fin (2 * AlgebraicGeometry.genus S.C_to_K) → ZMod ℓ)) →
+      AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne S.X_to_R)
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
-    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
-    (hproj : IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    (hg : 2 ≤ genus c) :
+    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
+    (hproj : AlgebraicGeometry.IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
+    (hg : 2 ≤ AlgebraicGeometry.genus c) :
     haveI : IsProper c := hproj.isProper
     ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
       Module.finrank K K' ≤ AlgebraicGeometry.SemistableReduction.semistableReductionDegreeBound
-        (genus c) ∧
+        (AlgebraicGeometry.genus c) ∧
       HasSemistableReductionAtMaximalIdeals R K'
         (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
         (hproj.pullback_snd _) := by
   have : IsProper c := hproj.isProper
   -- a prime `ℓ > 768 g` which is a unit in `R`, hence in `K`
   obtain ⟨ℓ, hℓ, hℓg, hℓle, hℓk⟩ :=
-    exists_prime_lt_le_nth_ne_zero (IsLocalRing.ResidueField R) (768 * genus c)
+    exists_prime_lt_le_nth_ne_zero (IsLocalRing.ResidueField R) (768 * AlgebraicGeometry.genus c)
   have : Fact ℓ.Prime := ⟨hℓ⟩
   have hℓR : IsUnit (ℓ : R) := by
     rwa [← IsLocalRing.residue_ne_zero_iff_isUnit, map_natCast]
@@ -130,12 +130,12 @@ theorem exists_hasSemistableReductionAtMaximalIdeals_of_local
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible A
   let S : RegularProperModelSituation.{u} :=
     { R := A, K := K', k := IsLocalRing.ResidueField A, residueEquiv := AlgEquiv.refl,
-      C := pullback c (Spec.map (CommRingCat.ofHom (algebraMap K K'))),
+      C := Limits.pullback c (Spec.map (CommRingCat.ofHom (algebraMap K K'))),
       C_to_K := pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))),
       X := X, X_to_R := p, regular := hmin.regular, genericFiberIso := e,
       genericFiberIso_over_K := hover, π := π, uniformizer := hπ,
       curveProjective := hmin.curveProjective }
-  have hgen : genus S.C_to_K = genus c := genus_pullback_snd_eq K K' (algebraMap K K') c
+  have hgen : AlgebraicGeometry.genus S.C_to_K = AlgebraicGeometry.genus c := AlgebraicGeometry.genus_pullback_snd_eq K K' (algebraMap K K') c
   have hk : (ℓ : S.k) ≠ 0 := by
     have hA : IsUnit (ℓ : A) := by
       simpa using (hℓR.map (algebraMap R (integralClosure R K'))).map
@@ -143,7 +143,7 @@ theorem exists_hasSemistableReductionAtMaximalIdeals_of_local
     change (ℓ : IsLocalRing.ResidueField A) ≠ 0
     rwa [← map_natCast (IsLocalRing.residue A), IsLocalRing.residue_ne_zero_iff_isUnit]
   have hτ : Nonempty (AddSubgroup.torsionBy (Stacks.Picard.ofScheme S.C) (ℓ : ℤ) ≃+
-      (Fin (2 * genus S.C_to_K) → ZMod ℓ)) := by
+      (Fin (2 * AlgebraicGeometry.genus S.C_to_K) → ZMod ℓ)) := by
     rw [hgen]
     exact ⟨τ⟩
   exact ⟨X, p, e, hmin.isModel, hmin.isProper, hlocal S hmin.not_hasExceptionalCurveOfFirstKind

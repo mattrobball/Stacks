@@ -56,17 +56,19 @@ stated under the source's hypothesis of quasi-coherence.
 * [Stacks, Tag 05VG](https://stacks.math.columbia.edu/tag/05VG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Cells05VG
+open scoped _root_.AlgebraicGeometry
 
 section Big
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, finite local freeness, big Zariski site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is finite locally free if and only if `𝓕^a` is finite locally free on
@@ -130,7 +132,7 @@ end Big
 `S_Zar`. -/
 @[stacks 05VG "finite locally free, small site S_Zar"]
 theorem isFiniteLocallyFreeOnSite_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsFiniteLocallyFreeOnSite (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.IsFiniteLocallyFreeOnSite
         ((SmallZariski.associatedModule B S hS).obj 𝓕) :=
@@ -141,7 +143,7 @@ theorem isFiniteLocallyFreeOnSite_iff_smallZariskiAssociatedModule (B : BigZaris
 `S_étale`. -/
 @[stacks 05VG "finite locally free, small site S_étale"]
 theorem isFiniteLocallyFreeOnSite_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsFiniteLocallyFreeOnSite (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.IsFiniteLocallyFreeOnSite
         ((SmallEtale.associatedModule B S hS).obj 𝓕) :=
@@ -150,7 +152,7 @@ theorem isFiniteLocallyFreeOnSite_iff_smallEtaleAssociatedModule (B : BigEtaleSi
 
 section SmallFlat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, finite local freeness, small smooth site.**  A quasi-coherent
 `𝒪_S`-module `𝓕` is finite locally free if and only if `𝓕^a` is finite locally free on
@@ -190,3 +192,4 @@ end SmallFlat
 end AlgebraicGeometry.Cells05VG
 
 end
+end Stacks

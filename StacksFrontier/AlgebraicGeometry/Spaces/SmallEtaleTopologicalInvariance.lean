@@ -118,13 +118,15 @@ surjectivity uses the two converses above.
 * [Stacks Project, Tag 0H01](https://stacks.math.columbia.edu/tag/0H01)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restricting an equivalence along two fully faithful functors -/
 
@@ -155,7 +157,7 @@ theorem isEquivalence_of_restriction {A C D E : Type*} [Category* A] [Category* 
       G.objObjPreimageIso (L.obj W))⟩⟩⟩
   exact ⟨inferInstance, inferInstance, inferInstance⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of the algebraic spaces over `S` into the presheaves on the big fppf site of
 `S`. -/
@@ -208,7 +210,7 @@ theorem essImage_affineEtaleInclusion_iff (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
     (AffineEtale.inclusion B S hS F).essImage U ↔ IsAffineChart B S hS F U := by
   constructor
   · rintro ⟨V, ⟨e⟩⟩
-    exact (IsAffine.iff_of_isIso
+    exact (AlgebraicGeometry.IsAffine.iff_of_isIso
       (((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS)).map e.hom)).mp V.property
   · exact fun hU ↦ ⟨⟨U, hU⟩, ⟨Iso.refl _⟩⟩
 
@@ -345,7 +347,7 @@ theorem isAffineSpace_comparisonFunctor_iff (X : AlgebraicSpaces B S hS)
   · intro hU
     obtain ⟨T, hT, ⟨e⟩⟩ := hU
     have e' : yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U) ≅ yoneda.obj T := e
-    exact (IsAffine.iff_of_isIso
+    exact (AlgebraicGeometry.IsAffine.iff_of_isIso
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimageIso e').hom)).mpr hT
   · intro hU
     exact isAffineSpace_yoneda B S hS ((SmallEtale.toOver B S hS X.obj).obj U) hU
@@ -433,3 +435,4 @@ theorem smallEtalePullback_isEquivalence (f : X ⟶ Y) (hf : IsIntegralHom B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

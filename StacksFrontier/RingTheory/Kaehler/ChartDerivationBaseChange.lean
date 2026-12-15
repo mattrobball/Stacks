@@ -41,6 +41,7 @@ universal property of Kähler differentials applies. In applications they are in
 from the ring maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -215,3 +216,4 @@ end BaseChange
 end StacksDraft.ChartDerivation
 
 end
+end Stacks

@@ -62,7 +62,7 @@ theorem isIso_higherBaseChangeMapAb_of_forall_annihilated (S : Scheme.{u})
         (∀ (V : T.Etale) (x : G.obj.obj (op V)), (n : ℤ) • x = 0) →
           IsIso ((higherBaseChangeMapAb f g h e w q).app G))
     (F : Sheaf (smallEtaleTopology T) Ab.{u + 1})
-    (hF : ∀ (t : GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj F),
+    (hF : ∀ (t : AlgebraicGeometry.GeometricPoint T) (a : (smallEtaleStalkAb t.hom).obj F),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : Γ(S, ⊤)) ∧ n • a = 0) :
     IsIso ((higherBaseChangeMapAb f g h e w q).app F) := by
   let D := SmoothBaseChange.torsionDiagram F S
@@ -111,7 +111,7 @@ theorem isIso_higherBaseChangeMapAb_of_forall_annihilated [QuasiCompact j] [Quas
           IsIso ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
             (h_comp_q sX sU sY j hj) i).app G))
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
-    (h𝓕 : ∀ (t : GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
+    (h𝓕 : ∀ (t : AlgebraicGeometry.GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : K) ∧ n • a = 0) :
     IsIso ((higherBaseChangeMapAb (q sX sY) j (h sX sU sY j hj) (p sU sY)
       (h_comp_q sX sU sY j hj) i).app 𝓕) := by

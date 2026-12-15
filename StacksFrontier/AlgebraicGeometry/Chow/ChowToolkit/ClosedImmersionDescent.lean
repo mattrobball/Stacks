@@ -58,18 +58,18 @@ omit [IsClosedImmersion j] in
 contains the kernel of `j`: it is the vanishing ideal of its support by the uniqueness half of
 Stacks 01J3, and the kernel of `j` is contained in that vanishing ideal because the image of `j`
 lies in the support of the kernel. -/
-theorem ker_le_of_support_subset_range (W : Y.IdealSheafData) [IsReduced W.subscheme]
+theorem ker_le_of_support_subset_range (W : Y.IdealSheafData) [AlgebraicGeometry.IsReduced W.subscheme]
     (hsub : (W.support : Set Y) ⊆ Set.range j.base) : j.ker ≤ W := by
   have hsupp : (W.support : Set Y) ⊆ (j.ker.support : Set Y) :=
     hsub.trans j.range_subset_ker_support
   have hle := Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal.mp
     (SetLike.coe_subset_coe.mp hsupp)
-  rwa [← Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl] at hle
+  rwa [← AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme W W.support rfl] at hle
 
 /-- A reduced closed subscheme of `Y` whose support lies in the image of the closed immersion `j`
 is the scheme-theoretic image of its inverse image: the ideal correspondence for `j` recovers it
 up to the kernel of `j`, which it already contains. -/
-theorem map_comap_eq_of_support_subset_range (W : Y.IdealSheafData) [IsReduced W.subscheme]
+theorem map_comap_eq_of_support_subset_range (W : Y.IdealSheafData) [AlgebraicGeometry.IsReduced W.subscheme]
     (hsub : (W.support : Set Y) ⊆ Set.range j.base) : (W.comap j).map j = W := by
   rw [Stacks.IdealSheaf.map_comap_of_isClosedImmersion,
     sup_eq_left.mpr (ker_le_of_support_subset_range j W hsub)]
@@ -93,11 +93,11 @@ carrying a nonzero rational function whose pushed-forward principal divisor has,
 `z` of `Z`, the coefficient that the pushed-forward principal divisor of `g` has at `j z`. -/
 theorem exists_descent_principalDivisorPushforward_comap (C : ChowSituation.{u})
     (sZ : Z ⟶ C.S) [LocallyOfFiniteType sZ] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
-    (hj : j ≫ sY = sZ) (k : ℤ) (W : Y.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (hj : j ≫ sY = sZ) (k : ℤ) (W : Y.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt))
     (hsub : (W.support : Set Y) ⊆ Set.range j.base)
     (g : (rationalFunctions W.subscheme)ˣ) :
-    ∃ hV : IsIntegral (W.comap j).subscheme,
+    ∃ hV : AlgebraicGeometry.IsIntegral (W.comap j).subscheme,
       schemeDeltaDimension C ((W.comap j).subschemeι ≫ sZ) = ((k + 1 : ℤ) : EInt) ∧
         ∃ g' : (rationalFunctions (W.comap j).subscheme)ˣ, ∀ z : Z,
           principalDivisorPushforward C sZ (W.comap j) hV g' z =
@@ -105,7 +105,7 @@ theorem exists_descent_principalDivisorPushforward_comap (C : ChowSituation.{u})
   have _ := hW
   obtain ⟨φ, hφ⟩ := exists_subschemeIso_of_map_eq j (W.comap j) W
     (map_comap_eq_of_support_subset_range j W hsub)
-  have hV : IsIntegral (W.comap j).subscheme := IsIntegral.of_isIso φ.inv
+  have hV : AlgebraicGeometry.IsIntegral (W.comap j).subscheme := IsIntegral.of_isIso φ.inv
   have _ := hV
   have _ : IsLocallyNoetherian W.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W.subschemeι ≫ sY)

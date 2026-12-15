@@ -25,24 +25,26 @@ it is what identifies the local ring of a reduced closed subscheme with `A ⧸ I
   the minimal primes of `𝒪_{T, y}` are the minimal primes of `I` pulled back.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {T U : Scheme.{u}} (π : T ⟶ U) (y : T)
+variable {T U : AlgebraicGeometry.Scheme.{u}} (π : T ⟶ U) (y : T)
 
 /-- The point of `U` of the pullback of a prime of `𝒪_{T, y}` along the stalk map of `π` is the
 image under `π` of the point of `T` of that prime. -/
 theorem fromSpecStalk_comap_stalkMap (q : PrimeSpectrum (T.presheaf.stalk y)) :
     U.fromSpecStalk (π y) (PrimeSpectrum.comap (π.stalkMap y).hom q) = π (T.fromSpecStalk y q) :=
-  congrArg (fun g : Spec (T.presheaf.stalk y) ⟶ U => g q)
-    (Scheme.SpecMap_stalkMap_fromSpecStalk π (x := y))
+  congrArg (fun g : AlgebraicGeometry.Spec (T.presheaf.stalk y) ⟶ U => g q)
+    (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk π (x := y))
 
-variable [IsClosedImmersion π]
+variable [AlgebraicGeometry.IsClosedImmersion π]
 
 /-- **The primes containing the kernel of the stalk map of a closed immersion.** A prime of
 `𝒪_{U, π y}` contains the kernel of the (surjective) stalk map at `y` if and only if its point
@@ -66,13 +68,13 @@ theorem ker_stalkMap_le_iff_of_isClosedImmersion (p : PrimeSpectrum (U.presheaf.
 
 /-- For a closed immersion from a reduced scheme, the kernel of the stalk map is radical: the
 quotient by it is the stalk of the reduced scheme. -/
-theorem isRadical_ker_stalkMap_of_isClosedImmersion [IsReduced T] :
+theorem isRadical_ker_stalkMap_of_isClosedImmersion [AlgebraicGeometry.IsReduced T] :
     (RingHom.ker (π.stalkMap y).hom).IsRadical :=
   (RingHom.ker_isRadical_iff_reduced_of_surjective (π.stalkMap_surjective y)).mpr inferInstance
 
 /-- **The kernel of the stalk map of a closed immersion from a reduced scheme is the
 intersection of the primes whose points lie in the image.** -/
-theorem ker_stalkMap_eq_sInf_of_isClosedImmersion [IsReduced T] :
+theorem ker_stalkMap_eq_sInf_of_isClosedImmersion [AlgebraicGeometry.IsReduced T] :
     RingHom.ker (π.stalkMap y).hom = sInf {P : Ideal (U.presheaf.stalk (π y)) |
       ∃ hP : P.IsPrime, U.fromSpecStalk (π y) ⟨P, hP⟩ ∈ Set.range π} := by
   rw [← (isRadical_ker_stalkMap_of_isClosedImmersion π y).radical, Ideal.radical_eq_sInf]
@@ -98,3 +100,4 @@ theorem mem_minimalPrimes_iff_comap_mem_minimalPrimes_ker_stalkMap
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

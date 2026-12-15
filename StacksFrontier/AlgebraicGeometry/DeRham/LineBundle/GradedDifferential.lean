@@ -156,7 +156,7 @@ forms over an open `U` of `X`: the arrow of the de Rham complex of `L^⋆ ⟶ S`
 evaluated on the inverse image of `U`. -/
 def Situation.gradedDiff (p : ℕ) (U : D.X.Opens) (ω : Γ(D.gradedAmbient p, U)) :
     Γ(D.gradedAmbient (p + 1), U) :=
-  ((Scheme.Hom.deRhamComplex D.laurentToBase).d p (p + 1)).val.app
+  ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).d p (p + 1)).val.app
     (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) ω
 
 /-- **In degree zero the differential of a multiple of the constant form `1` is the differential
@@ -166,7 +166,7 @@ theorem Situation.gradedDiff_smul_one (U : D.X.Opens)
     (b : D.laurentSpectrum.sheaf.obj.obj (op (D.laurentSpectrumToBase ⁻¹ᵁ U))) :
     D.gradedDiff 0 U (b • D.laurentFormsAlgebra.one.eval
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U))) = D.gradedD U b :=
-  eq_of_heq (Scheme.Hom.deRhamComplex_degreeZero D.laurentToBase
+  eq_of_heq (AlgebraicGeometry.Scheme.Hom.deRhamComplex_degreeZero D.laurentToBase
     (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) b)
 
 /-- **The differential of the differential of a function vanishes.** -/
@@ -175,10 +175,10 @@ theorem Situation.gradedDiff_gradedD (U : D.X.Opens)
     D.gradedDiff 1 U (D.gradedD U b) = 0 := by
   rw [← D.gradedDiff_smul_one U b]
   exact congrArg
-    (fun g : SheafOfModules.deRhamTerm (Scheme.Hom.deRhamAlgebras D.laurentToBase) 0 ⟶
-        SheafOfModules.deRhamTerm (Scheme.Hom.deRhamAlgebras D.laurentToBase) (1 + 1) =>
+    (fun g : AlgebraicGeometry.SheafOfModules.deRhamTerm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) 0 ⟶
+        AlgebraicGeometry.SheafOfModules.deRhamTerm (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) (1 + 1) =>
       g.val.app (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) _)
-    ((Scheme.Hom.deRhamComplex D.laurentToBase).d_comp_d 0 1 (1 + 1))
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).d_comp_d 0 1 (1 + 1))
 
 /-- **The Leibniz rule for a wedge with a closed one-form**: when the one-form factor is closed
 the signed second term of the graded Leibniz rule
@@ -189,16 +189,16 @@ theorem Situation.gradedDiff_gradedWedge_of_gradedDiff_eq_zero (p : ℕ) (U : D.
     (hξ : D.gradedDiff 1 U ξ = 0) :
     D.gradedDiff (p + 1) U (D.gradedWedge p U η ξ) =
       D.gradedWedge (p + 1) U (D.gradedDiff p U η) ξ := by
-  have hz : SheafOfModules.formProduct (Scheme.Hom.deRhamAlgebras D.laurentToBase) p 2
+  have hz : AlgebraicGeometry.SheafOfModules.formProduct (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) p 2
       (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) η
-      (((Scheme.Hom.deRhamComplex D.laurentToBase).d 1 (1 + 1)).val.app
+      (((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).d 1 (1 + 1)).val.app
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) ξ) = 0 := by
-    rw [show ((Scheme.Hom.deRhamComplex D.laurentToBase).d 1 (1 + 1)).val.app
+    rw [show ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).d 1 (1 + 1)).val.app
         (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) ξ = 0 from hξ]
     exact map_zero ((D.laurentFormsAlgebra.mul (p : ℤ) 2).app
       (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) η)
-  refine Eq.trans (SheafOfModules.d_formProduct_one
-    (Scheme.Hom.deRhamAlgebras D.laurentToBase) (SheafOfModules.deRhamDifferential _) p
+  refine Eq.trans (AlgebraicGeometry.SheafOfModules.d_formProduct_one
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) (AlgebraicGeometry.SheafOfModules.deRhamDifferential _) p
     (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) η ξ) ?_
   exact (congrArg₂ (· + ·) rfl
       ((congrArg ((-1 : ℤ) ^ p • ·) hz).trans (smul_zero _))).trans (add_zero _)
@@ -213,7 +213,7 @@ ascription in this definition pays that defeq check once, and the rules below ar
 proved against an honest `AddMonoidHom`. -/
 def Situation.gradedDiffHom (p : ℕ) (U : D.X.Opens) :
     Γ(D.gradedAmbient p, U) →+ Γ(D.gradedAmbient (p + 1), U) :=
-  (((Scheme.Hom.deRhamComplex D.laurentToBase).d p (p + 1)).val.app
+  (((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).d p (p + 1)).val.app
     (op (D.laurentSpectrumToBase ⁻¹ᵁ U))).hom.toAddMonoidHom
 
 /-- The pinned additive map is the differential. -/
@@ -241,7 +241,7 @@ degree-`n` parts live. -/
 theorem Situation.gradedAmbient_map_eq_deRhamComplex_map (p : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
     (ω : Γ(D.gradedAmbient p, U)) :
     (D.gradedAmbient p).presheaf.map (homOfLE hWU).op ω =
-      ((Scheme.Hom.deRhamComplex D.laurentToBase).X p).val.map
+      ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).X p).val.map
         (D.laurentPreimageHom hWU).op ω :=
   rfl
 
@@ -254,7 +254,7 @@ theorem Situation.gradedDiff_map (p : ℕ) {U W : D.X.Opens} (hWU : W ≤ U)
   rw [D.gradedAmbient_map_eq_deRhamComplex_map (p + 1) hWU (D.gradedDiff p U ω),
     D.gradedAmbient_map_eq_deRhamComplex_map p hWU ω]
   exact (PresheafOfModules.naturality_apply
-    ((Scheme.Hom.deRhamComplex D.laurentToBase).d p (p + 1)).val
+    ((AlgebraicGeometry.Scheme.Hom.deRhamComplex D.laurentToBase).d p (p + 1)).val
     (D.laurentPreimageHom hWU).op ω).symm
 
 /-! ### Wedging with a degree-zero form, and the Leibniz rule against a scalar -/
@@ -300,8 +300,8 @@ theorem Situation.gradedDiff_smul (p : ℕ) (U : D.X.Opens) (r : Γ(D.X, U))
     ((D.gradedSmul_pullback p U r ω).symm).trans
       (D.gradedWedgeZero_gradedSmul_gradedOne p U (D.laurentPullbackFunction U r) ω).symm
   rw [hsrc]
-  refine Eq.trans (SheafOfModules.d_formProduct_zero
-    (Scheme.Hom.deRhamAlgebras D.laurentToBase) (SheafOfModules.deRhamDifferential _) p
+  refine Eq.trans (AlgebraicGeometry.SheafOfModules.d_formProduct_zero
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.laurentToBase) (AlgebraicGeometry.SheafOfModules.deRhamDifferential _) p
     (op (D.laurentSpectrumToBase ⁻¹ᵁ U)) ω
     (D.gradedSmul 0 U (D.laurentPullbackFunction U r) (D.gradedOne U))) ?_
   refine congrArg₂ (· + ·)

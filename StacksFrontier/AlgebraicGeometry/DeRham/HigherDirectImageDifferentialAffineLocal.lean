@@ -24,32 +24,34 @@ open `V ⊆ S`, the de Rham differential of `f⁻¹(V) ⟶ Spec Γ(S, V)` vanish
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray (sectionsFunctor)
 open Stacks.Cohomology.SupportedComplexes (abelianRestrictOpen)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The morphism `f⁻¹(V) ⟶ Spec Γ(S, V)` attached to an affine open `V` of the base. -/
-abbrev restrictAffine {V : S.Opens} (hV : IsAffineOpen V) :
-    (f ⁻¹ᵁ V).toScheme ⟶ Spec Γ(S, V) :=
+abbrev restrictAffine {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
+    (f ⁻¹ᵁ V).toScheme ⟶ AlgebraicGeometry.Spec Γ(S, V) :=
   f ∣_ V ≫ hV.isoSpec.hom
 
 /-- The square formed by `f⁻¹(V) ⟶ X`, `f`, `f.restrictAffine hV` and `Spec Γ(S, V) ≅ V ⟶ S`
 commutes. -/
-theorem restrictAffine_comm {V : S.Opens} (hV : IsAffineOpen V) :
-    (f ⁻¹ᵁ V).ι ≫ f = f.restrictAffine hV ≫ (hV.isoSpec.inv ≫ V.ι) := by
-  simp [restrictAffine, morphismRestrict_ι]
+theorem restrictAffine_comm {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
+    (f ⁻¹ᵁ V).ι ≫ f = (Hom.restrictAffine f hV) ≫ (hV.isoSpec.inv ≫ V.ι) := by
+  simp [restrictAffine, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- The square formed by `f⁻¹(V) ⟶ X`, `f`, `f.restrictAffine hV` and `Spec Γ(S, V) ≅ V ⟶ S`
 is a pullback square. -/
-theorem isPullback_restrictAffine {V : S.Opens} (hV : IsAffineOpen V) :
-    IsPullback (f ⁻¹ᵁ V).ι (f.restrictAffine hV) f (hV.isoSpec.inv ≫ V.ι) :=
-  (isPullback_morphismRestrict f V).flip.of_iso (Iso.refl _) (Iso.refl _) hV.isoSpec
+theorem isPullback_restrictAffine {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
+    IsPullback (f ⁻¹ᵁ V).ι ((Hom.restrictAffine f hV)) f (hV.isoSpec.inv ≫ V.ι) :=
+  (AlgebraicGeometry.isPullback_morphismRestrict f V).flip.of_iso (Iso.refl _) (Iso.refl _) hV.isoSpec
     (Iso.refl _) (by simp) (by simp [restrictAffine]) (by simp) (by simp)
 
 /-- **The de Rham differential on higher direct images is affine-local on the base.** If for
@@ -57,21 +59,21 @@ every affine open `V ⊆ S` the de Rham differential `Ω^p ⟶ Ω^{p+1}` of `f�
 induces zero on `H^q(f⁻¹(V), -)`, then the induced morphism
 `R^q f_* Ω^p_{X/S} ⟶ R^q f_* Ω^{p+1}_{X/S}` of sheaves of abelian groups is zero. -/
 theorem higherDirectImage_map_deRham_d_eq_zero_of_affine (p q : ℕ)
-    (h : ∀ (V : S.Opens) (hV : IsAffineOpen V),
+    (h : ∀ (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V),
       ((sectionsFunctor (f ⁻¹ᵁ V).toScheme.carrier ⊤).rightDerived q).map
-        ((SheafOfModules.toSheaf _).map ((f.restrictAffine hV).deRhamComplex.d p (p + 1))) = 0) :
+        ((SheafOfModules.toSheaf _).map ((deRhamComplex ((Hom.restrictAffine f hV))).d p (p + 1))) = 0) :
     (Stacks.Cohomology.AbelianSheaf.higherDirectImage f.base q).map
-      ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d p (p + 1))) = 0 := by
-  have key : ∀ (V : S.Opens) (hV : IsAffineOpen V),
+      ((SheafOfModules.toSheaf _).map ((deRhamComplex f).d p (p + 1))) = 0 := by
+  have key : ∀ (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V),
       (Stacks.Cohomology.AbelianSheaf.cohomologyOver.{u, u} (f ⁻¹ᵁ V) q).map
-        ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d p (p + 1))) = 0 := by
+        ((SheafOfModules.toSheaf _).map ((deRhamComplex f).d p (p + 1))) = 0 := by
     intro V hV
-    have hiso : ∀ n : ℤ, IsIso (relativeDifferentialFormsMap (f ⁻¹ᵁ V).ι f (f.restrictAffine hV)
-        (hV.isoSpec.inv ≫ V.ι) (f.restrictAffine_comm hV) n) := fun n =>
-      isIso_relativeDifferentialFormsMap_of_isPullback _ _ _ _ (f.isPullback_restrictAffine hV) n
+    have hiso : ∀ n : ℤ, IsIso (relativeDifferentialFormsMap (f ⁻¹ᵁ V).ι f ((Hom.restrictAffine f hV))
+        (hV.isoSpec.inv ≫ V.ι) ((Hom.restrictAffine_comm f hV)) n) := fun n =>
+      isIso_relativeDifferentialFormsMap_of_isPullback _ _ _ _ ((Hom.isPullback_restrictAffine f hV)) n
     refine Stacks.Cohomology.AbelianSheaf.cohomologyOver_map_eq_zero_of_restrict (f ⁻¹ᵁ V) _ q ?_
-    exact (functor_map_restrict_deRham_d_eq_zero_iff (f ⁻¹ᵁ V) f (f.restrictAffine hV)
-      (hV.isoSpec.inv ≫ V.ι) (f.restrictAffine_comm hV) hiso
+    exact (functor_map_restrict_deRham_d_eq_zero_iff (f ⁻¹ᵁ V) f ((Hom.restrictAffine f hV))
+      (hV.isoSpec.inv ≫ V.ι) ((Hom.restrictAffine_comm f hV)) hiso
       (Stacks.Cohomology.AbelianSheaf.cohomologyOver.{u, u} ⊤ q) p).2 (h V hV)
   refine Stacks.Cohomology.AbelianSheaf.higherDirectImage_map_eq_zero_of_isBasis f.base _ q
     (Opens.isBasis_iff_nbhd.mpr fun {U x} hx => ?_)
@@ -79,3 +81,4 @@ theorem higherDirectImage_map_deRham_d_eq_zero_of_affine (p q : ℕ)
   exact ⟨V, key V hV, hxV, hVU⟩
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

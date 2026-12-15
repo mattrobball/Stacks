@@ -46,15 +46,15 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   etaleModules_ab5OfSize
 attribute [local instance high] smallEtale_hasSheafify_moduleCat_of_type
-  hasWeakSheafify_over_moduleCat_type isRightAdjoint_smallEtalePushforward_moduleCat_type
+  AlgebraicGeometry.hasWeakSheafify_over_moduleCat_type AlgebraicGeometry.isRightAdjoint_smallEtalePushforward_moduleCat_type
 
-variable (B : BigEtaleSite.{u}) {R Λ : Type} [CommRing R] [Ring Λ] (ρ : R →+* Λ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {R Λ : Type} [CommRing R] [Ring Λ] (ρ : R →+* Λ)
 
 /-- **The transport to the small étale site of Tag 021B commutes with restriction of scalars**:
 both send a sheaf to its restriction along the inclusion of sites, followed by restriction of
 scalars sectionwise. -/
 def etaleModulesToSmallEtaleRestrictScalarsIso (X : B.Scheme) :
-    etaleModulesToSmallEtale B X Λ ⋙ smallEtaleRestrictScalars B X ρ ≅
+    etaleModulesToSmallEtale B X Λ ⋙ AlgebraicGeometry.smallEtaleRestrictScalars B X ρ ≅
       etaleModuleRestrictScalars ρ X.obj ⋙ etaleModulesToSmallEtale B X R :=
   Iso.refl _
 
@@ -65,17 +65,17 @@ theorem isConstructibleModuleSheaf_of_isConstructibleEtaleModule_restrictScalars
     [Finite R] [Finite Λ] (X : B.Scheme) [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
     (G : EtaleModules.{u, 0} Λ X.obj)
     (hG : IsConstructibleEtaleModule R ((etaleModuleRestrictScalars ρ X.obj).obj G)) :
-    IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj G) := by
-  refine isConstructibleModuleSheaf_of_isConstructibleModuleSheaf_restrictScalars B X ρ _ ?_
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj G) := by
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleModuleSheaf_restrictScalars B X ρ _ ?_
   exact (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf R B X.property _).1 hG
 
 /-- **Restriction of scalars preserves constructibility**, read in the model `EtaleModules`. -/
 theorem isConstructibleEtaleModule_restrictScalars_of_isConstructibleModuleSheaf [Finite Λ]
     (X : B.Scheme) (G : EtaleModules.{u, 0} Λ X.obj)
-    (hG : IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj G)) :
+    (hG : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ ((etaleModulesToSmallEtale B X Λ).obj G)) :
     IsConstructibleEtaleModule R ((etaleModuleRestrictScalars ρ X.obj).obj G) :=
   (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf R B X.property _).2
-    (isConstructibleModuleSheaf_restrictScalars B ρ X _ hG)
+    (AlgebraicGeometry.isConstructibleModuleSheaf_restrictScalars B ρ X _ hG)
 
 /-- **A right derived functor at a bounded below complex of injectives is computed termwise**:
 `RF(I) ≅ F(I)` for a bounded below complex `I` of injective objects. -/
@@ -87,13 +87,13 @@ theorem nonempty_rightDerivedFunctorPlus_obj_iso_of_injective {A B : Type*} [Cat
         DerivedCategory.Q.obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj I.obj)) := by
   have : IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient _).obj I)) := inferInstance
-  have : IsIso (F.mapHomologicalComplexDerivedUnit I.property) :=
-    inferInstanceAs (IsIso ((F.mapHomologicalComplexQhIso I.property).inv ≫
+  have : IsIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit F I.property)) :=
+    inferInstanceAs (IsIso (((CategoryTheory.Functor.mapHomologicalComplexQhIso F I.property)).inv ≫
       DerivedCategory.Plus.ι.map (F.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.quotient _).obj I))))
   exact ⟨DerivedCategory.Plus.ι.mapIso (F.rightDerivedFunctorPlus.mapIso
       ((DerivedCategory.Plus.quotientCompQhIso _).app I).symm) ≪≫
-    (asIso (F.mapHomologicalComplexDerivedUnit I.property)).symm⟩
+    (asIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit F I.property))).symm⟩
 
 /-- **`res_ρ(h_* I) ≅ Rf_!(res_ρ C)`**: for `h` proper, `j_U` an open immersion, `C` a bounded
 below complex of sheaves of `Λ`-modules on `U` and `I` a resolution of `j_{U!} C` by injectives,
@@ -156,10 +156,10 @@ theorem nonempty_restrictScalars_directImage_iso_derivedLowerShriek {X Y U : Sch
       exact (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2 ‹QuasiIso φ'.hom›
     exact isIso_of_reflects_iso _ DerivedCategory.Plus.ι
   let ι := DerivedCategory.Plus.ι (C := EtaleModules.{u, 0} R Y)
-  exact ⟨ι.mapIso (((Functor.mapDerivedCategoryPlusQIso resY).app
-      (hΛ.mapCochainComplexPlus.obj I)).symm ≪≫ resY.mapDerivedCategoryPlus.mapIso uΛ.symm ≪≫
+  exact ⟨ι.mapIso (((CategoryTheory.Functor.mapDerivedCategoryPlusQIso resY).app
+      (hΛ.mapCochainComplexPlus.obj I)).symm ≪≫ (CategoryTheory.Functor.mapDerivedCategoryPlus resY).mapIso uΛ.symm ≪≫
       (etaleModuleDerivedDirectImageRestrictScalars ρ h).app (DerivedCategory.Plus.Q.obj I) ≪≫
-      hR.rightDerivedFunctorPlus.mapIso ((Functor.mapDerivedCategoryPlusQIso resX).app I ≪≫
+      hR.rightDerivedFunctorPlus.mapIso ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso resX).app I ≪≫
         eP.symm ≪≫ asIso (DerivedCategory.Plus.Q.map φ'))) ≪≫ u₁ ≪≫ e₁⟩
 
 /-- **Constructibility of the cohomology sheaves of `h_* I` from that of `Rf_!(res_ρ C)`.** For
@@ -178,7 +178,7 @@ theorem isConstructibleModuleSheaf_homology_directImage_of_isConstructibleEtaleC
       (compactificationOfOpenImmersionProper jU h) R).obj
         (DerivedCategory.Q.obj (((etaleModuleRestrictScalars ρ U.obj).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj C)))) (i : ℤ) :
-    IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj
+    AlgebraicGeometry.IsConstructibleModuleSheaf B Y Λ ((etaleModulesToSmallEtale B Y Λ).obj
       ((DerivedCategory.homologyFunctor (EtaleModules.{u, 0} Λ Y.obj) i).obj
         (DerivedCategory.Q.obj ((etaleModuleDirectImage.{u, 0} Λ h).mapCochainComplexPlus.obj
           I).obj))) := by
@@ -189,7 +189,7 @@ theorem isConstructibleModuleSheaf_homology_directImage_of_isConstructibleEtaleC
   exact (IsConstructibleEtaleModule R).prop_of_iso
     ((DerivedCategory.homologyFunctor _ i).mapIso
         (resY.mapDerivedCategoryFactors.app K ≪≫ e).symm ≪≫
-      (resY.mapDerivedCategoryHomologyIso i).app (DerivedCategory.Q.obj K)) (hR i)
+      ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso resY i)).app (DerivedCategory.Q.obj K)) (hR i)
 
 /-- **Restriction of scalars of a bounded below complex of constructible flat sheaves is torsion
 and constructible**: for a finite ring `Λ` and a homomorphism `ρ : R →+* Λ` from a finite ring,
@@ -209,13 +209,13 @@ theorem isTorsionConstructibleEtaleComplexPlus_restrictScalars [Finite R] [Finit
     exact resU.map_isZero (C.isZero_of_isStrictlyGE a i hi)
   have : (DerivedCategory.Q.obj C').IsGE a := (DerivedCategory.isGE_Q_obj_iff _ _).2 inferInstance
   have : HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ) := ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0}
-  let P₀ := isConstructibleModuleSheafProperty.{u, u + 1, 0} B U Λ
-  have : P₀.IsWeakSerreClass := isWeakSerreClass_isConstructibleModuleSheafProperty B U Λ
+  let P₀ := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, u + 1, 0} B U Λ
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P₀) := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty B U Λ
   let P : ObjectProperty (EtaleModules.{u, 0} Λ U.obj) :=
     P₀.inverseImage (etaleModulesToSmallEtale B U Λ)
-  have : P.IsWeakSerreClass := inferInstance
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := inferInstance
   have hX : ∀ i, P (C.X i) := fun i =>
-    isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B U Λ (hC i)
+    AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B U Λ (hC i)
   have hH : ∀ i, P ((DerivedCategory.homologyFunctor _ i).obj (DerivedCategory.Q.obj C)) := by
     intro i
     let S := C.sc i
@@ -227,7 +227,7 @@ theorem isTorsionConstructibleEtaleComplexPlus_restrictScalars [Finite R] [Finit
   refine ⟨⟨a, fun n hn => DerivedCategory.isZero_of_isGE _ a n hn⟩, fun n => ⟨?_, ?_⟩⟩
   · exact isTorsionEtaleModule_of_isAddTorsion R (fun g => isOfFinAddOrder_of_finite g) _
   · exact (IsConstructibleEtaleModule R).prop_of_iso
-      (((resU.mapDerivedCategoryHomologyIso n).app (DerivedCategory.Q.obj C)).symm ≪≫
+      ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso resU n)).app (DerivedCategory.Q.obj C)).symm ≪≫
         (DerivedCategory.homologyFunctor _ n).mapIso (resU.mapDerivedCategoryFactors.app C))
       (isConstructibleEtaleModule_restrictScalars_of_isConstructibleModuleSheaf B ρ U _ (hH n))
 

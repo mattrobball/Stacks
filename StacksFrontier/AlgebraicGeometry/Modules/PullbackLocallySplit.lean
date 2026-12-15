@@ -21,13 +21,15 @@ is short exact, with no flatness hypothesis on `g`.
   pullback along an arbitrary morphism of schemes.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **A short exact sequence of `𝒪_Y`-modules whose quotient is finite locally free stays short
 exact after pullback along an arbitrary morphism of schemes**, with no flatness hypothesis. -/
@@ -48,3 +50,4 @@ theorem shortExact_map_pullback_of_isFiniteLocallyFree {T Y : Scheme.{u}} (g : T
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

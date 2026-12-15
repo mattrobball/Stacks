@@ -15,9 +15,10 @@ not change the morphism of `C` underlying the fibre of a morphism of the total s
   morphism `f` under `augmentationFunctor U a` has underlying morphism that of the fibre of `f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -44,3 +45,4 @@ end SimplicialOver
 end CategoryTheory
 
 end
+end Stacks

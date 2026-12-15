@@ -35,7 +35,7 @@ namespace Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -45,7 +45,7 @@ variable {X Y : RingedSite.{u, u, u}}
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+variable (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]

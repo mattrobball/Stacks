@@ -145,9 +145,9 @@ This is not the descent of a morphism of rings along a colimit: `D` is only addi
 open, so the construction is by choice of a representative of the germ, well defined because two
 representatives agree on a smaller open and `D` commutes with restriction. -/
 public def ownStalkDerivation {hX : X ⟶ Spec (.of k)} (D : SheafDerivationOf hX) (x : X) :
-    letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+    letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
     Derivation k (X.presheaf.stalk x) (X.presheaf.stalk x) :=
-  letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+  letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
   { toFun := ownStalkFun D
     map_add' := ownStalkFun_add D
     map_smul' := fun c z => by
@@ -164,7 +164,7 @@ public def ownStalkDerivation {hX : X ⟶ Spec (.of k)} (D : SheafDerivationOf h
 the germ of `D s`. -/
 @[simp] public theorem ownStalkDerivation_germ {hX : X ⟶ Spec (.of k)}
     (D : SheafDerivationOf hX) {x : X} (U : X.Opens) (hx : x ∈ U) (s : Γ(X, U)) :
-    letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+    letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
     ownStalkDerivation D x (X.presheaf.germ U x hx s) =
       X.presheaf.germ U x hx (D.onSections s) :=
   ownStalkFun_germ D U hx s
@@ -215,7 +215,7 @@ public theorem eq_ownStalkDerivation_of_leibniz_of_germ {hX : X ⟶ Spec (.of k)
     (g : X.presheaf.stalk x →+ X.presheaf.stalk x)
     (hg : ∀ z w : X.presheaf.stalk x, g (z * w) = z * g w + w * g z)
     (h : ∀ s : Γ(X, U), g (X.presheaf.germ U x hx s) = X.presheaf.germ U x hx (D.onSections s)) :
-    letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk hX x).hom.toAlgebra
+    letI : Algebra k (X.presheaf.stalk x) := (AlgebraicGeometry.fieldToStalk hX x).hom.toAlgebra
     ∀ z, g z = ownStalkDerivation D x z :=
   eq_ownStalkFun_of_leibniz_of_germ D hU hx g hg h
 

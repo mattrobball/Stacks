@@ -45,15 +45,17 @@ birationality, is the decency of an integral space (Stacks 0AD4).
 * [Stacks Project, Tag 0BHY](https://stacks.math.columbia.edu/tag/0BHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0BHY.** For a two-dimensional integral Noetherian algebraic space `Y` over `S`, the
 following are equivalent: (1) there is an alteration `X ⟶ Y` with `X` regular; (2) `Y` has a
@@ -61,12 +63,12 @@ resolution of singularities; (3) `Y` has a resolution of singularities by normal
 (4) the normalization `Y^ν ⟶ Y` is finite, `Y^ν` has finitely many singular points, and the
 completion of the henselian local ring of `Y^ν` at each of them is normal. -/
 @[stacks 0BHY]
-theorem tfae_resolution_of_dimension_eq_two (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem tfae_resolution_of_dimension_eq_two (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (Y : AlgebraicSpaces B S hS) (hYdim : dimension B S hS Y.obj Y.property = 2)
     (hYnoeth : IsNoetherian B S hS hZ Y.obj) (hYint : IsIntegralSpace B S hS Y.obj) :
     List.TFAE
       [∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : X ⟶ Y.obj), IsAlteration B S hS f ∧
-          HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T),
+          HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T),
         ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
           (hdecentX : IsDecentSpace B S hS X) (f : X ⟶ Y.obj),
           IsResolutionOfSingularities B S hS hZ hX Y.property hYnoeth hYint hdecentX
@@ -91,3 +93,4 @@ theorem tfae_resolution_of_dimension_eq_two (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

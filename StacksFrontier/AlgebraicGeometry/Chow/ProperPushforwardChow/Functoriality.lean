@@ -78,7 +78,7 @@ theorem residueTrdeg_eq_zero {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteTy
 /-- The relative dimension over `S` of a composite grows by the transcendence degree of the
 residue-field extension: `relativeDimension (f ≫ s) x = relativeDimension s (f x) + trdeg f x`.
 -/
-theorem relativeDimension_comp_eq_add_trdeg {X Y S : Scheme.{u}} (δ : DimensionFunction S)
+theorem relativeDimension_comp_eq_add_trdeg {X Y S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S)
     (s : Y ⟶ S) [LocallyOfFiniteType s] (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X) :
     relativeDimension δ (f ≫ s) x =
       relativeDimension δ s (f.base x) + (Cardinal.toNat (residueTrdeg f x) : ℤ) := by
@@ -112,7 +112,7 @@ theorem relativeDimension_comp_eq_add_trdeg {X Y S : Scheme.{u}} (δ : Dimension
 /-- If the relative dimension over `S` is unchanged along `f`, the residue-field extension of
 `f` has transcendence degree zero. -/
 theorem residueTrdeg_eq_zero_of_relativeDimension_eq {X Y S : Scheme.{u}}
-    (δ : DimensionFunction S) {sX : X ⟶ S} (sY : Y ⟶ S) [LocallyOfFiniteType sY] {f : X ⟶ Y}
+    (δ : TopologicalSpace.DimensionFunction S) {sX : X ⟶ S} (sY : Y ⟶ S) [LocallyOfFiniteType sY] {f : X ⟶ Y}
     [LocallyOfFiniteType f] (hf : f ≫ sY = sX) {x : X}
     (hd : relativeDimension δ sX x = relativeDimension δ sY (f.base x)) :
     residueTrdeg f x = 0 := by

@@ -74,9 +74,10 @@ section argument lives.
 * [Stacks Project, Tag 0791](https://stacks.math.columbia.edu/tag/0791)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.ConstantSheaf
 
 universe wc w v u v' u'
 
@@ -166,7 +167,7 @@ restriction of `f⁻¹G` is constant by
 @[stacks 093R "locally constant sheaves of sets, for a morphism of topoi equipped with a \
   localization datum along a functor of sites"]
 public lemma isLocallyConstant_inverseImage (d : LocalizationDatum f) (G : Sheaf K (Type w))
-    [hG : IsLocallyConstant K G] : IsLocallyConstant J (f.inverseImage.obj G) := by
+    [hG : ConstantSheaf.IsLocallyConstant K G] : ConstantSheaf.IsLocallyConstant J (f.inverseImage.obj G) := by
   obtain ⟨I, Y, g, hg, hc⟩ := hG.exists_cover d.final
   refine isLocallyConstant_of_cover J (Type w) d.isTerminal_functor_final _
     (sieve_ofArrows_map_mem K J d.functor d.coverPreserving hg) fun i => ?_
@@ -220,7 +221,7 @@ public def LocalizationDatum.ofSheafPullback
   coverPreserving := hu
   final := ⊤_ D
   isTerminal_functor_final := IsTerminal.isTerminalObj u (⊤_ D) terminalIsTerminal
-  localized V := (Functor.isMorphismOfSites_overPost K J u V).morphismOfTopoi
+  localized V := (CategoryTheory.Functor.isMorphismOfSites_overPost K J u V).morphismOfTopoi
   square V := Functor.isoWhiskerRight e (J.overPullback (Type w) (u.obj V)) ≪≫
     overPullbackSheafPullbackIso K J (Type w) u V
 
@@ -235,9 +236,9 @@ inhabited. No object with a final image is assumed: left exactness of `u` alread
 final object of `D` to a final object of `C`. -/
 public lemma isLocallyConstant_sheafPullback_of_morphismOfSites (u : D ⥤ C) [u.IsContinuous K J]
     [PreservesFiniteLimits u] (hu : CoverPreserving K J u)
-    (G : Sheaf K (Type w)) [IsLocallyConstant K G] :
-    IsLocallyConstant J ((u.sheafPullback (Type w) K J).obj G) :=
-  (Functor.isMorphismOfSites_of_preservesFiniteLimits u K J).morphismOfTopoi
+    (G : Sheaf K (Type w)) [ConstantSheaf.IsLocallyConstant K G] :
+    ConstantSheaf.IsLocallyConstant J ((u.sheafPullback (Type w) K J).obj G) :=
+  (CategoryTheory.Functor.isMorphismOfSites_of_preservesFiniteLimits u K J).morphismOfTopoi
     |>.isLocallyConstant_inverseImage
       (LocalizationDatum.ofSheafPullback _ u (Iso.refl _) hu) G
 
@@ -246,3 +247,4 @@ end OfSites
 end MorphismOfTopoi
 
 end
+end Stacks

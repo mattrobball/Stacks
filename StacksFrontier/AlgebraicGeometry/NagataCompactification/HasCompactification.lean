@@ -44,21 +44,23 @@ quasi-compactness of the open immersion is recorded separately from
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism `f : X ⟶ S` factors as a quasi-compact open immersion of `X` into a scheme proper
 over `S`. -/
 @[sga "4 XVII 3.2.7" "special case"]
-def HasCompactification {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
-  ∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion
+def HasCompactification {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop :=
+  ∃ j : CompactificationOf (Over.mk f), AlgebraicGeometry.QuasiCompact j.immersion
 
 namespace HasCompactification
 
-variable {X Y S S' : Scheme.{u}}
+variable {X Y S S' : AlgebraicGeometry.Scheme.{u}}
 
 /-- Compactifiability transports along an equality of morphisms. -/
 theorem of_eq {f f' : X ⟶ S} (h : f = f') (hf : HasCompactification f) :
@@ -66,47 +68,47 @@ theorem of_eq {f f' : X ⟶ S} (h : f = f') (hf : HasCompactification f) :
 
 /-- The composite of a quasi-compact open immersion `i : X ⟶ P` and a proper morphism `p : P ⟶ S`
 has a compactification. -/
-theorem of_isOpenImmersion_isProper {P : Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S) [IsOpenImmersion i]
-    [QuasiCompact i] [IsProper p] : HasCompactification (i ≫ p) :=
+theorem of_isOpenImmersion_isProper {P : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P) (p : P ⟶ S) [AlgebraicGeometry.IsOpenImmersion i]
+    [AlgebraicGeometry.QuasiCompact i] [AlgebraicGeometry.IsProper p] : HasCompactification (i ≫ p) :=
   ⟨⟨StructuredArrow.mk (Y := Over.mk p)
       (Over.homMk (U := Over.mk (i ≫ p)) (V := Over.mk p) i rfl),
-    inferInstanceAs (IsOpenImmersion i), inferInstanceAs (IsProper p)⟩,
-    inferInstanceAs (QuasiCompact i)⟩
+    inferInstanceAs (AlgebraicGeometry.IsOpenImmersion i), inferInstanceAs (AlgebraicGeometry.IsProper p)⟩,
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact i)⟩
 
 /-- A quasi-compact open subscheme of a compactifiable scheme is compactifiable: if `f` has a
 compactification and `jU` is a quasi-compact open immersion, then `jU ≫ f` has one. -/
 @[sga "4 XVII 3.2.2" "(iii), special case"]
-theorem of_isOpenImmersion {f : X ⟶ S} {U : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
-    [QuasiCompact jU] (hf : HasCompactification f) : HasCompactification (jU ≫ f) := by
+theorem of_isOpenImmersion {f : X ⟶ S} {U : AlgebraicGeometry.Scheme.{u}} (jU : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion jU]
+    [AlgebraicGeometry.QuasiCompact jU] (hf : HasCompactification f) : HasCompactification (jU ≫ f) := by
   obtain ⟨j, hj⟩ := hf
   refine ⟨j.restrictOpen jU, ?_⟩
   rw [CompactificationOf.restrictOpen_immersion]
-  exact @quasiCompact_comp _ _ _ jU j.immersion inferInstance hj
+  exact @AlgebraicGeometry.quasiCompact_comp _ _ _ jU j.immersion inferInstance hj
 
 /-- A closed subscheme of a compactifiable scheme is compactifiable: if `g` is quasi-compact and
 has a compactification and `i` is a closed immersion, then `i ≫ g` has one. -/
 @[sga "4 XVII 3.2.2" "(iii), special case"]
-theorem of_isClosedImmersion {g : Y ⟶ S} (i : X ⟶ Y) [IsClosedImmersion i] [QuasiCompact g]
+theorem of_isClosedImmersion {g : Y ⟶ S} (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.QuasiCompact g]
     (hg : HasCompactification g) : HasCompactification (i ≫ g) := by
   obtain ⟨j, -⟩ := hg
-  have : QuasiCompact (i ≫ j.immersion) :=
-    @quasiCompact_comp _ _ _ i j.immersion inferInstance
+  have : AlgebraicGeometry.QuasiCompact (i ≫ j.immersion) :=
+    @AlgebraicGeometry.quasiCompact_comp _ _ _ i j.immersion inferInstance
       (CompactificationOf.quasiCompact_immersion j)
   refine ⟨j.restrictClosed i, ?_⟩
   rw [CompactificationOf.restrictClosed_immersion]
-  exact (inferInstance : QuasiCompact (Scheme.Hom.toImage (i ≫ j.immersion)))
+  exact (inferInstance : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Scheme.Hom.toImage (i ≫ j.immersion)))
 
 /-- If `g` is quasi-compact and has a compactification, `i` is a closed immersion and `i ≫ g = f`,
 then `f` has a compactification. -/
 @[sga "4 XVII 3.2.2" "(iii), special case"]
-theorem of_isClosedImmersion' {i : X ⟶ Y} {g : Y ⟶ S} {f : X ⟶ S} [IsClosedImmersion i]
-    [QuasiCompact g] (hf : i ≫ g = f) (hg : HasCompactification g) : HasCompactification f :=
+theorem of_isClosedImmersion' {i : X ⟶ Y} {g : Y ⟶ S} {f : X ⟶ S} [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.QuasiCompact g] (hf : i ≫ g = f) (hg : HasCompactification g) : HasCompactification f :=
   of_eq hf (of_isClosedImmersion i hg)
 
 /-- Compactifiability is stable under base change: if `f' : X' ⟶ S'` is the base change of
 `f : X ⟶ S` along `g : S' ⟶ S`, exhibited by a cartesian square, and `f` is compactifiable, then so
 is `f'`. -/
-theorem of_isPullback {X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {p : X' ⟶ X}
+theorem of_isPullback {X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {p : X' ⟶ X}
     (hsq : IsPullback p f' f g) (hf : HasCompactification f) : HasCompactification f' := by
   obtain ⟨j, hj⟩ := hf
   have hbot : IsPullback (pullback.fst j.toBase g) (pullback.snd j.toBase g) j.toBase g :=
@@ -119,20 +121,21 @@ theorem of_isPullback {X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' �
     refine IsPullback.of_bot ?_ (hbot.lift_fst (p ≫ j.immersion) f' hw).symm hbot
     rw [hsnd, CompactificationOf.immersion_toBase]
     exact hsq
-  have : QuasiCompact j.immersion := hj
-  have hopen : IsOpenImmersion ℓ :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion) htop inferInstance
-  have hqc : QuasiCompact ℓ :=
-    MorphismProperty.of_isPullback (P := @QuasiCompact) htop inferInstance
+  have : AlgebraicGeometry.QuasiCompact j.immersion := hj
+  have hopen : AlgebraicGeometry.IsOpenImmersion ℓ :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion) htop inferInstance
+  have hqc : AlgebraicGeometry.QuasiCompact ℓ :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact) htop inferInstance
   exact of_eq hsnd (of_isOpenImmersion_isProper ℓ (pullback.snd j.toBase g))
 
 /-- A separated morphism of finite type from a quasi-affine scheme to a quasi-compact
 quasi-separated scheme is compactifiable. -/
 @[sga "4 XVII 3.2.2" "(ii)", sga "7 XIII 2.1.6" "Clause c), special case"]
-theorem of_isQuasiAffine (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] [X.IsQuasiAffine] : HasCompactification f :=
+theorem of_isQuasiAffine (f : X ⟶ S) [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsSeparated f]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [X.IsQuasiAffine] : HasCompactification f :=
   exists_quasiCompact_compactificationOf_of_isQuasiAffine f
 
 end HasCompactification
 
 end AlgebraicGeometry
+end Stacks

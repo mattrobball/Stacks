@@ -60,9 +60,10 @@ isomorphism.
 * [Stacks Project, Tag 0D3K](https://stacks.math.columbia.edu/tag/0D3K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -392,3 +393,4 @@ public theorem faithful_restrictContinuousBasedFunctor (H : Subgroup Γ)
 end Deformation.Examples.FiniteProjectiveRepresentation
 
 end
+end Stacks

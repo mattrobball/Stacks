@@ -74,7 +74,7 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **Sections of an étale morphism are a topological invariant.** Let `p : W ⟶ U` be étale and
 let `j : U' ⟶ U` be a universal homeomorphism. Every morphism `U' ⟶ W` lying over `j` is the
@@ -83,7 +83,7 @@ restriction along `j` of a unique section of `p`.
 This is the geometric content of the fully faithful half of the topological invariance of the
 small étale site, Stacks Project, Tag 0BTY. -/
 theorem existsUnique_section_of_universalHomeomorphism
-    {U U' W : Scheme.{u}} (j : U' ⟶ U) [UniversalHomeomorphism j]
+    {U U' W : Scheme.{u}} (j : U' ⟶ U) [AlgebraicGeometry.UniversalHomeomorphism j]
     (p : W ⟶ U) [Etale p] (σ' : U' ⟶ W) (hσp : σ' ≫ p = j) :
     ∃! σ : U ⟶ W, σ ≫ p = 𝟙 U ∧ j ≫ σ = σ' := by
   -- The base change of `p` along `j`, and the section of it determined by `σ'`.
@@ -98,11 +98,11 @@ theorem existsUnique_section_of_universalHomeomorphism
   have : Etale s := Etale.of_comp s p'
   have : IsOpenImmersion s := IsOpenImmersion.of_flat_of_mono s
   -- The base change of `j` along `p` is a homeomorphism, so the image of the section is open.
-  have hkUH : UniversalHomeomorphism k := by
-    rw [universalHomeomorphism_iff]
+  have hkUH : AlgebraicGeometry.UniversalHomeomorphism k := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback p j).flip
-      ((universalHomeomorphism_iff j).mp inferInstance)
+      ((AlgebraicGeometry.universalHomeomorphism_iff j).mp inferInstance)
   have hkh : IsHomeomorph k.base := hkUH.universally_isHomeomorph _ _ _ .of_id_snd
   set Z : W.Opens := ⟨k.base '' Set.range s.base, hkh.isOpenMap _ s.isOpenEmbedding.isOpen_range⟩
   have hrange : Set.range s.base = Set.range ((k ⁻¹ᵁ Z).ι).base := by
@@ -118,26 +118,26 @@ theorem existsUnique_section_of_universalHomeomorphism
   have hτι : τ ≫ Z.ι = σ' := by
     rw [hτ_def, Category.assoc, morphismRestrict_ι, ← Category.assoc, hefac, hsk]
   have hτq : τ ≫ q = j := by rw [hq_def, ← Category.assoc, hτι, hσp]
-  have hkZ : UniversalHomeomorphism (k ∣_ Z) := by
-    rw [universalHomeomorphism_iff]
+  have hkZ : AlgebraicGeometry.UniversalHomeomorphism (k ∣_ Z) := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_morphismRestrict k Z).flip ((universalHomeomorphism_iff k).mp hkUH)
+      (isPullback_morphismRestrict k Z).flip ((AlgebraicGeometry.universalHomeomorphism_iff k).mp hkUH)
   have h3 : MorphismProperty.HasTwoOutOfThreeProperty
-      (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) := inferInstance
+      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) := inferInstance
   have : MorphismProperty.IsStableUnderComposition
-      (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) :=
     h3.toIsStableUnderComposition
   have : MorphismProperty.HasOfPrecompProperty
-      (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u})
-      (@UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.UniversalHomeomorphism.{u} : MorphismProperty Scheme.{u}) :=
     h3.toHasOfPrecompProperty
-  have hτUH : UniversalHomeomorphism τ :=
+  have hτUH : AlgebraicGeometry.UniversalHomeomorphism τ :=
     MorphismProperty.comp_mem _ _ _ (AlgebraicGeometry.universalHomeomorphism_of_isIso e.hom) hkZ
-  have : UniversalHomeomorphism q :=
-    MorphismProperty.of_precomp (W := @UniversalHomeomorphism)
-      (W' := @UniversalHomeomorphism) τ q hτUH (by rw [hτq]; infer_instance)
+  have : AlgebraicGeometry.UniversalHomeomorphism q :=
+    MorphismProperty.of_precomp (W := @AlgebraicGeometry.UniversalHomeomorphism)
+      (W' := @AlgebraicGeometry.UniversalHomeomorphism) τ q hτUH (by rw [hτq]; infer_instance)
   have : Etale q := by rw [hq_def]; infer_instance
-  have : IsIso q := isIso_of_weaklyEtale_of_universalHomeomorphism q
+  have : IsIso q := AlgebraicGeometry.isIso_of_weaklyEtale_of_universalHomeomorphism q
   have hjinv : j ≫ inv q ≫ Z.ι = σ' := by
     rw [← hτq, Category.assoc, Category.assoc, IsIso.hom_inv_id_assoc, ← Category.assoc]
     exact hτι
@@ -155,17 +155,17 @@ theorem existsUnique_section_of_universalHomeomorphism
 over `S`. -/
 @[sga "3 X 2.0" "fullness"]
 theorem surjective_baseChange_hom_of_universalHomeomorphism
-    {S S' : Scheme.{u}} (g : S' ⟶ S) [UniversalHomeomorphism g] (X Y : Over S) [Etale X.hom] :
+    {S S' : Scheme.{u}} (g : S' ⟶ S) [AlgebraicGeometry.UniversalHomeomorphism g] (X Y : Over S) [Etale X.hom] :
     Function.Surjective (fun f : Y ⟶ X => (Over.pullback g).map f) := by
   intro φ
   have hφw : φ.left ≫ pullback.snd X.hom g = pullback.snd Y.hom g := by
     simpa only [Over.pullback_obj_hom] using φ.w
   -- Base change along `g` of the structure morphism of `Y` is a universal homeomorphism.
-  have hjUH : UniversalHomeomorphism (pullback.fst Y.hom g) := by
-    rw [universalHomeomorphism_iff]
+  have hjUH : AlgebraicGeometry.UniversalHomeomorphism (pullback.fst Y.hom g) := by
+    rw [AlgebraicGeometry.universalHomeomorphism_iff]
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback Y.hom g).flip
-      ((universalHomeomorphism_iff g).mp inferInstance)
+      ((AlgebraicGeometry.universalHomeomorphism_iff g).mp inferInstance)
   have hcond : (φ.left ≫ pullback.fst X.hom g) ≫ X.hom =
       pullback.fst Y.hom g ≫ Y.hom := by
     calc (φ.left ≫ pullback.fst X.hom g) ≫ X.hom
@@ -207,7 +207,7 @@ a scheme étale over `S`. For every scheme `Y` over `S`, base change along `g` i
 from the `S`-morphisms `Y ⟶ X` to the `S'`-morphisms between the base changes of `Y` and `X`. -/
 @[stacks 0BTY, ega "IV 18.1.3" "more general", sga "3 X 2.0" "full faithfulness"]
 theorem bijective_baseChange_hom_of_universalHomeomorphism
-    {S S' : Scheme.{u}} (g : S' ⟶ S) [UniversalHomeomorphism g] (X Y : Over S) [Etale X.hom] :
+    {S S' : Scheme.{u}} (g : S' ⟶ S) [AlgebraicGeometry.UniversalHomeomorphism g] (X Y : Over S) [Etale X.hom] :
     Function.Bijective (fun f : Y ⟶ X => (Over.pullback g).map f) :=
   ⟨injective_baseChange_hom_of_universalHomeomorphism g X Y,
     surjective_baseChange_hom_of_universalHomeomorphism g X Y⟩
@@ -215,7 +215,7 @@ theorem bijective_baseChange_hom_of_universalHomeomorphism
 /-- Base change along a universal homeomorphism `f : X ⟶ Y` is a faithful functor from the
 small étale site of `Y` to the small étale site of `X`. -/
 theorem etalePullback_faithful_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
     letI : MorphismProperty.IsStableUnderBaseChangeAlong
@@ -246,7 +246,7 @@ theorem etalePullback_faithful_of_universalHomeomorphism
 /-- Base change along a universal homeomorphism `f : X ⟶ Y` is a full functor from the small
 étale site of `Y` to the small étale site of `X`. -/
 theorem etalePullback_full_of_universalHomeomorphism
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [UniversalHomeomorphism f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
     letI : MorphismProperty.IsStableUnderBaseChangeAlong

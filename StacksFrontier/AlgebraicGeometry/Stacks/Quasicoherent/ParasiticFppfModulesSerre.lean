@@ -37,9 +37,11 @@ weak Serre subcategory too (`CategoryTheory.ObjectProperty.isWeakSerreClass_inf`
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -51,7 +53,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat hasSheafCompose_forget
   wEqualsLocallyBijective_fppf_addCommGrpCat hasSheafify_associatedTopology_ab
   wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- A module on the fppf site of an algebraic stack is parasitic exactly when its restriction to
@@ -83,3 +85,4 @@ instance isSerreClass_parasiticFppfModules :
   infer_instance
 
 end AlgebraicGeometry.Stack
+end Stacks

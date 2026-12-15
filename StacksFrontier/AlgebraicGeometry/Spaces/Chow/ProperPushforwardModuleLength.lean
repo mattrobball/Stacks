@@ -52,19 +52,21 @@ over `η`. The lengths and residue degrees are unchanged along the closed immers
 * [Stacks Project, Tag 0EMX](https://stacks.math.columbia.edu/tag/0EMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Isomorphic modules have the same length at a geometric point.** -/
 theorem geometricLength_eq_of_iso (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
@@ -294,7 +296,7 @@ theorem geometricLength_directImageModule_toNat_eq_finsum {f : X ⟶ Y} (hfB : f
   let XA : AlgebraicSpaces D.site D.base D.base_mem := ⟨X, hX.1⟩
   let YA : AlgebraicSpaces D.site D.base D.base_mem := ⟨Y, hY.1⟩
   let fA : XA ⟶ YA := ObjectProperty.homMk f
-  have : F.IsQuasicoherentOnSite := inferInstance
+  have : (SheafOfModules.IsQuasicoherentOnSite F) := inferInstance
   have hftS : SheafOfModules.IsFiniteTypeOnSite F :=
     isFiniteTypeOnSite_of_isCoherentOnSite D.site D.base D.base_mem XA F
   obtain ⟨hZ, G, hGqc, ⟨e⟩⟩ := exists_module_on_schemeTheoreticSupport D.site D.base
@@ -327,3 +329,4 @@ end Chow
 end AlgebraicGeometry.Space
 
 end
+end Stacks

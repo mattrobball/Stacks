@@ -42,26 +42,28 @@ descent of these two properties is used.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The étale descent functor of the base change of a surjective integral morphism is fully
 faithful.** -/
 def fullyFaithful_etaleDescentFunctor_baseChange_of_isIntegralHom (f : X ⟶ S)
-    [Surjective f] [IsIntegralHom f] {T : Scheme.{u}} (g : T ⟶ S) :
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     (etaleDescentFunctor (pullback.snd f g)).FullyFaithful :=
   (etaleDescentFunctor_fullyFaithful_of_universallyClosed (pullback.snd f g)).some
 
 /-- **Effectivity of quasi-compact separated étale descent data is Zariski-local on the
 base.** -/
-theorem qcSepEtaleEffective_of_isOpenCover (f : X ⟶ S) [Surjective f] [IsIntegralHom f]
+theorem qcSepEtaleEffective_of_isOpenCover (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f]
     {ι : Type v} (U : ι → S.Opens) (hU : ⨆ i, U i = ⊤)
     (h : ∀ i, QcSepEtaleEffective (pullback.snd f (U i).ι)) :
     QcSepEtaleEffective f := by
@@ -77,21 +79,21 @@ theorem qcSepEtaleEffective_of_isOpenCover (f : X ⟶ S) [Surjective f] [IsInteg
 
 /-- **Effectivity gives essential surjectivity of the functor of Tag 0BTI restricted to
 quasi-compact separated objects.** -/
-theorem essSurj_quasiCompactSeparatedEtaleDescentFunctor (f : X ⟶ S) [Surjective f]
-    [IsIntegralHom f] (h : QcSepEtaleEffective f) :
+theorem essSurj_quasiCompactSeparatedEtaleDescentFunctor (f : X ⟶ S) [AlgebraicGeometry.Surjective f]
+    [AlgebraicGeometry.IsIntegralHom f] (h : QcSepEtaleEffective f) :
     (quasiCompactSeparatedEtaleDescentFunctor f).EssSurj := by
   refine ⟨fun Dq ↦ ?_⟩
-  have hD : Etale (Dq.obj.obj.obj ()).hom := Dq.obj.property
+  have hD : AlgebraicGeometry.Etale (Dq.obj.obj.obj ()).hom := Dq.obj.property
   obtain ⟨Q, hQ⟩ := h Dq.obj.obj hD Dq.property.1 Dq.property.2
   have := hQ
-  exact ⟨⟨Scheme.Etale.mk Q.base.hom,
+  exact ⟨⟨AlgebraicGeometry.Scheme.Etale.mk Q.base.hom,
     ⟨Q.quasiCompact_base_hom Dq.property.1, Q.isSeparated_base_hom Dq.property.2⟩⟩,
     ⟨ObjectProperty.isoMk _ (ObjectProperty.isoMk _ Q.canonicalIso)⟩⟩
 
 /-- **Effectivity makes the functor of Tag 0BTI, restricted to quasi-compact separated étale
 objects, an equivalence** along a surjective integral morphism. -/
 theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_qcSepEtaleEffective
-    (f : X ⟶ S) [Surjective f] [IsIntegralHom f] (h : QcSepEtaleEffective f) :
+    (f : X ⟶ S) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsIntegralHom f] (h : QcSepEtaleEffective f) :
     (quasiCompactSeparatedEtaleDescentFunctor f).IsEquivalence :=
   have := essSurj_quasiCompactSeparatedEtaleDescentFunctor f h
   isEquivalence_quasiCompactSeparatedEtaleDescentFunctor f
@@ -99,3 +101,4 @@ theorem isEquivalence_quasiCompactSeparatedEtaleDescentFunctor_of_qcSepEtaleEffe
 end AlgebraicGeometry
 
 end
+end Stacks

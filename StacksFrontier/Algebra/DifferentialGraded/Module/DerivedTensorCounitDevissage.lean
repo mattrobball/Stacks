@@ -56,10 +56,11 @@ of those resolutions is again orthogonal on the left
   quasi-isomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open scoped _root_.DirectSum
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -165,7 +166,7 @@ variable {R : Type u} [CommRing R] (A : DifferentialGradedAlgebra R)
 quasi-isomorphism.** -/
 theorem isIso_q_map_iff_quasiIsomorphisms {X Y : HomotopyCategory A} (s : X ⟶ Y) :
     IsIso ((quasiIsomorphisms' A).Q.map s) ↔ quasiIsomorphisms' A s := by
-  rw [← MorphismProperty.mem_invertedClosure_iff,
+  rw [← CategoryTheory.MorphismProperty.mem_invertedClosure_iff,
     (quasiIsomorphisms_isSaturated' A).invertedClosure_eq]
 
 /-- **A homomorphism of differential graded modules becomes invertible in `D(A, d)` exactly when
@@ -295,7 +296,7 @@ theorem isIso_derivedTensorFunctorCounit_app_directSumObj (N : Bimodule A B) {ι
       ((isIso_derivedTensorFunctorCounit_app_iff_quasiIso N (g i) (hg i) (hPorth i)).1 (h i)))
 
 /-- **Invertibility of the comparison passes to a translation.** -/
-theorem isIso_derivedTensorFunctorCounit_app_shift (N : Bimodule A B) (X : HomotopyCategory A)
+theorem isIso_derivedTensorFunctorCounit_app_shift (N : Bimodule A B) (X : Stacks.DifferentialGradedModule.HomotopyCategory A)
     (k : ℤ) (h : IsIso ((derivedTensorFunctorCounit N).app X)) :
     IsIso ((derivedTensorFunctorCounit N).app (X⟦k⟧)) :=
   isIso_app_shift (derivedTensorFunctorCounit N) h k
@@ -351,3 +352,4 @@ theorem isIso_derivedTensorFunctorCounit_app_of_iso (N : Bimodule A B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

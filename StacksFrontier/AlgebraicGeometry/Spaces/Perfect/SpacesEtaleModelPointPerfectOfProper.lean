@@ -26,6 +26,7 @@ are compared with those on the small étale sites by
   the point form of Stacks 0CTM, given the descent of perfect objects.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -35,12 +36,13 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -50,11 +52,11 @@ variable {B : BigFppfSite.{u}}
 `R₀`-module along `Γ(j)`: affine base change in degree zero (Stacks 07U8) at the quasi-coherent
 `𝒪_T ⊗_R M`, read on the models through a comparison `eP` of the direct images along `g` under
 the equivalences of Stacks 03G1. -/
-theorem nonempty_pushforwardPullbackToBaseRingIso_of_isPullback {S : Scheme.{u}}
+theorem nonempty_pushforwardPullbackToBaseRingIso_of_isPullback {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X X₀ : AlgebraicSpaces B S hS} {T T₀ : BigFppfOver B S hS}
     (f : X ⟶ schemeSpace T) (f₀ : X₀ ⟶ schemeSpace T₀) (g : X ⟶ X₀) (j : T ⟶ T₀)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (sq : IsPullback g.hom f.hom f₀.hom (yoneda.map j))
     (eP : (spacesEtaleModelHom B S hS g).pushforwardTopos ⋙
         (spacesEtaleModelModulesEquiv B S hS X₀).functor ≅
@@ -86,9 +88,9 @@ let `f : X ⟶ T` be proper, flat and of finite presentation with `T` affine. If
 descend along approximating systems over `Spec ℤ` (`hdescent`, the essential surjectivity half of
 Stacks 09RJ), then `Rf_*E` is perfect on the point `(pt, Γ(T, 𝒪_T))` for every perfect `E`. -/
 theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_isProper
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hdescent : ∀ (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)]
-      (D : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
+      (D : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I), ChartsBounded B _ hZ D.system →
       ∀ E : DerivedCategory (spacesEtaleModelRingedTopos B _ hZ
           ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩).Modules,
         (spacesEtaleModelRingedTopos B _ hZ
@@ -101,8 +103,8 @@ theorem isPerfect_derivedPushforward_spacesEtaleModelToBaseRing_of_isProper
             (ObjectProperty.homMk (D.limitCone.π.app (op i)) :
               (⟨D.limitCone.pt, D.limitAlgebraicSpace⟩ : AlgebraicSpaces B _ hZ) ⟶
                 ⟨D.system.obj (op i), D.algebraicSpace i⟩))).obj Eᵢ ≅ E))
-    {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS}
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (f : X ⟶ schemeSpace T) (hf : IsProper B S hS f.hom) (hfp : IsFinitePresentation B S hS f.hom)
     (hflat : IsFlat B S hS f.hom)
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
@@ -120,3 +122,4 @@ end Perfect
 end AlgebraicGeometry.Space
 
 end
+end Stacks

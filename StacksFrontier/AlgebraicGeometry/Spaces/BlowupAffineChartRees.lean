@@ -106,7 +106,7 @@ namespace AlgebraicGeometry.Space
 /-! ### The diagonal is an equivalence relation -/
 
 /-- The pair `(𝟙, 𝟙)` is an internal equivalence relation on any object: the diagonal. -/
-def equivalenceRelationId {C : Type*} [Category C] (U : C) :
+def _root_.Stacks.AlgebraicGeometry.Space.equivalenceRelationId {C : Type*} [Category C] (U : C) :
     CategoryTheory.EquivalenceRelation (𝟙 U) (𝟙 U) where
   right_cancellation _ _ _ _ := by simp
   r := 𝟙 U
@@ -118,16 +118,16 @@ def equivalenceRelationId {C : Type*} [Category C] (U : C) :
   transitivity₂ := by simp [IsPullback.cone]
 
 /-- The pair `(𝟙 U, 𝟙 U)` is an internal equivalence relation on `U`. -/
-instance isEquivalenceRelationId {C : Type*} [Category C] (U : C) :
+instance _root_.Stacks.AlgebraicGeometry.Space.isEquivalenceRelationId {C : Type*} [Category C] (U : C) :
     CategoryTheory.IsEquivalenceRelation (𝟙 U) (𝟙 U) :=
-  (equivalenceRelationId U).isEquivalenceRelation
+  (Stacks.AlgebraicGeometry.Space.equivalenceRelationId U).isEquivalenceRelation
 
 /-! ### A scheme of the site presents itself -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The identity pre-relation on a scheme of the site is an étale equivalence relation. -/
-theorem isEtaleEquivalenceRelation_id (V : BigFppfOver B S hS) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.isEtaleEquivalenceRelation_id (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
     Stacks.Groupoids.IsEtaleEquivalenceRelation
       (prod.lift ((Over.post B.inclusion).map (𝟙 V)) ((Over.post B.inclusion).map (𝟙 V))) := by
   have hs : Stacks.Groupoids.PreRelation.source
@@ -156,13 +156,13 @@ theorem isEtaleEquivalenceRelation_id (V : BigFppfOver B S hS) :
 
 /-- **A scheme of the site is presented by itself.**  The identity is a surjective étale atlas
 of the algebraic space of a scheme, and its kernel pair is the diagonal. -/
-abbrev selfPresentation (V : BigFppfOver B S hS) :
-    Presentation B S hS (schemeSpace V).obj (schemeSpace V).property where
+abbrev _root_.Stacks.AlgebraicGeometry.Space.selfPresentation (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) :
+    Stacks.AlgebraicGeometry.Space.Presentation B S hS (Stacks.AlgebraicGeometry.schemeSpace V).obj (Stacks.AlgebraicGeometry.schemeSpace V).property where
   U := V
   R := V
   target := 𝟙 V
   source := 𝟙 V
-  isEtaleEquivalenceRelation := isEtaleEquivalenceRelation_id B S hS V
+  isEtaleEquivalenceRelation := Stacks.AlgebraicGeometry.Space.isEtaleEquivalenceRelation_id B S hS V
   toSpace := 𝟙 (yoneda.obj V)
   surjective :=
     have _ : MorphismProperty.ContainsIdentities
@@ -170,26 +170,26 @@ abbrev selfPresentation (V : BigFppfOver B S hS) :
       MorphismProperty.IsMultiplicative.toContainsIdentities
     have _ : MorphismProperty.ContainsIdentities
         (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS)) :=
-      MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+      MorphismProperty.ContainsIdentities.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
     have _ : MorphismProperty.RespectsIso
         (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS)) :=
-      MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
-    MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj V))
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+      MorphismProperty.RespectsIso.inverseImage _ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+    Stacks.CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj V))
   etale :=
     have _ : MorphismProperty.ContainsIdentities
         (@Etale.{u} : MorphismProperty Scheme.{u}) :=
       MorphismProperty.IsMultiplicative.toContainsIdentities
     have _ : MorphismProperty.ContainsIdentities
         (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS)) :=
-      MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme B S hS)
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+      MorphismProperty.ContainsIdentities.inverseImage (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
     have _ : MorphismProperty.RespectsIso
         (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-          (BigFppfOver.toScheme B S hS)) :=
-      MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme B S hS)
-    MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj V))
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)) :=
+      MorphismProperty.RespectsIso.inverseImage _ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)
+    Stacks.CategoryTheory.MorphismProperty.presheaf_of_isIso _ (𝟙 (yoneda.obj V))
   isPullback := by
     rw [CategoryTheory.Functor.map_id]
     exact IsPullback.of_id_fst (f := 𝟙 (yoneda.obj V))
@@ -201,14 +201,14 @@ open Stacks.Groupoids in
 chart.**  The quotient sheaf of a pre-relation whose source and target maps are equal is the
 object itself: a map out of the chart identifying the two projections is any map at all, so the
 chart has the universal property of the quotient. -/
-theorem exists_iso_relativeProj_of_projSource_eq
-    {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : IsAlgebraicSpace B S hS X}
-    [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (d : ProjDescentData B S hS X hX) (h : d.projSource = d.projTarget) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_relativeProj_of_projSource_eq
+    {X : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS X}
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
+    (d : Stacks.AlgebraicGeometry.Space.ProjDescentData B S hS X hX) (h : d.projSource = d.projTarget) :
     ∃ e : yoneda.obj d.projChart ≅ d.relativeProj, e.hom = d.chart := by
-  obtain ⟨e, he⟩ := exists_iso_quotientSheaf_of_descent (BigFppfOver.topology B S hS)
+  obtain ⟨e, he⟩ := exists_iso_quotientSheaf_of_descent (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)
     (Over.post B.inclusion) d.projSource d.projTarget (prod.lift_snd _ _) (prod.lift_fst _ _)
-    (isAlgebraicSpace_yoneda B S hS d.projChart).isSheaf (𝟙 (yoneda.obj d.projChart))
+    (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS d.projChart).isSheaf (𝟙 (yoneda.obj d.projChart))
     (by rw [h]) (fun _ k _ =>
       ⟨k, Category.id_comp k, fun m hm => (Category.id_comp m).symm.trans hm⟩)
   exact ⟨e, ((Category.id_comp _).symm.trans he).trans d.chart_eq.symm⟩
@@ -218,70 +218,70 @@ theorem exists_iso_relativeProj_of_projSource_eq
 /-- For the self-presentation of a scheme the two projections `P_R ⇉ P_U` of the relation of
 relative Projs are the *same* morphism: both are the comparison morphism of relative Projs
 along the identity of the chart. -/
-theorem reesProjSource_eq_reesProjTarget_self (V : BigFppfOver B S hS)
-    (N : (SheafOfModules.unit (structureRingSheaf B S hS (schemeSpace V))).Submodule)
-    (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
-    (hcU : B.Contains (reesChartSituation N hN (selfPresentation B S hS V)).relativeProj)
-    (hcR : B.Contains (reesRelationSituation N hN (selfPresentation B S hS V)).relativeProj) :
-    reesProjSource N hN (selfPresentation B S hS V) hcU hcR =
-      reesProjTarget N hN (selfPresentation B S hS V) hcU hcR :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.reesProjSource_eq_reesProjTarget_self (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    (N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS (Stacks.AlgebraicGeometry.schemeSpace V))).Submodule)
+    (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N.toSheafOfModules)
+    (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation N hN (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation N hN (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj) :
+    Stacks.AlgebraicGeometry.Space.reesProjSource N hN (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR =
+      Stacks.AlgebraicGeometry.Space.reesProjTarget N hN (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR :=
   rfl
 
 /-! ### The blowup over an affine étale chart -/
 
 section AffineChart
 
-variable {B S hS} [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+variable {B S hS} [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
 
 /-- **The blowup of an algebraic space, pulled back to an étale scheme chart, is the relative
 `Proj` of the Rees algebra of the induced sheaf of ideals on that chart.** -/
-theorem exists_iso_schemeSpace_reesProjChart_of_isEtale
-    {X X' W : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS X.obj}
-    {b : X' ⟶ X} (hb : IsBlowupAlong B S hS Z b)
-    (V : BigFppfOver B S hS) {a : schemeSpace V ⟶ X} (ha : IsEtale B S hS a.hom)
-    (hcU : B.Contains (reesChartSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    (hcR : B.Contains (reesRelationSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    (hcRR : B.Contains (reesDoubleSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    {q : W ⟶ schemeSpace V} {r : W ⟶ X'} (sq : IsPullback q r a b) :
-    ∃ e : W ≅ schemeSpace (reesProjChart (centreIdeal (preimageClosedSubspace a Z))
-        (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU),
-      e.hom ≫ schemeSpaceMap (reesProjChartHom (centreIdeal (preimageClosedSubspace a Z))
-        (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU) = q := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_schemeSpace_reesProjChart_of_isEtale
+    {X X' W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj}
+    {b : X' ⟶ X} (hb : Stacks.AlgebraicGeometry.Space.IsBlowupAlong B S hS Z b)
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) {a : Stacks.AlgebraicGeometry.schemeSpace V ⟶ X} (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    (hcRR : B.Contains (Stacks.AlgebraicGeometry.Space.reesDoubleSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    {q : W ⟶ Stacks.AlgebraicGeometry.schemeSpace V} {r : W ⟶ X'} (sq : IsPullback q r a b) :
+    ∃ e : W ≅ Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.reesProjChart (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU),
+      e.hom ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.reesProjChartHom (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) = q := by
   -- The chart's presentation and centre are written out rather than named with `set`: `set`
   -- also rewrites the hypotheses `hcU`, `hcR` and `hcRR`, and checking their new types
   -- `B.Contains _` unfolds the centre ideal and the relative `Proj`s.
-  have hcart := isCartesianOnAffineCharts_centreIdeal (preimageClosedSubspace a Z)
-  have hbW : IsBlowupAlong B S hS (preimageClosedSubspace a Z) q :=
-    isBlowupAlong_preimage_of_isPullback_of_isFlat (isFlat_of_isEtale B S hS ha) hb sq
-  obtain ⟨e₀, he₀⟩ := hbW.exists_iso (isBlowupAlong_blowUpAlongHom' (preimageClosedSubspace a Z)
-    (selfPresentation B S hS V) hcU hcR hcRR)
-  obtain ⟨e₁, he₁⟩ := exists_iso_relativeProj_of_projSource_eq B S hS
-    (reesGlueingData (centreIdeal (preimageClosedSubspace a Z)) hcart (selfPresentation B S hS V)
-      hcU hcR (isEquivalenceRelation_post_reesProj (centreIdeal (preimageClosedSubspace a Z))
-        hcart (selfPresentation B S hS V) hcU hcR hcRR)).toProjDescentData
-    (reesProjSource_eq_reesProjTarget_self B S hS V (centreIdeal (preimageClosedSubspace a Z))
+  have hcart := Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z)
+  have hbW : Stacks.AlgebraicGeometry.Space.IsBlowupAlong B S hS (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z) q :=
+    Stacks.AlgebraicGeometry.Space.isBlowupAlong_preimage_of_isPullback_of_isFlat (Stacks.AlgebraicGeometry.Space.isFlat_of_isEtale B S hS ha) hb sq
+  obtain ⟨e₀, he₀⟩ := hbW.exists_iso (Stacks.AlgebraicGeometry.Space.isBlowupAlong_blowUpAlongHom' (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z)
+    (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR hcRR)
+  obtain ⟨e₁, he₁⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_relativeProj_of_projSource_eq B S hS
+    (Stacks.AlgebraicGeometry.Space.reesGlueingData (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z)) hcart (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)
+      hcU hcR (Stacks.AlgebraicGeometry.Space.isEquivalenceRelation_post_reesProj (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        hcart (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR hcRR)).toProjDescentData
+    (Stacks.AlgebraicGeometry.Space.reesProjSource_eq_reesProjTarget_self B S hS V (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
       hcart hcU hcR)
-  have hover : e₁.hom ≫ (reesGlueingData (centreIdeal (preimageClosedSubspace a Z)) hcart
-        (selfPresentation B S hS V) hcU hcR
-        (isEquivalenceRelation_post_reesProj (centreIdeal (preimageClosedSubspace a Z)) hcart
-          (selfPresentation B S hS V) hcU hcR hcRR)).toProjDescentData.toBase =
-      yoneda.map (reesProjChartHom (centreIdeal (preimageClosedSubspace a Z)) hcart
-        (selfPresentation B S hS V) hcU) := by
-    rw [he₁, ProjDescentData.chart_comp_toBase]
+  have hover : e₁.hom ≫ (Stacks.AlgebraicGeometry.Space.reesGlueingData (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z)) hcart
+        (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR
+        (Stacks.AlgebraicGeometry.Space.isEquivalenceRelation_post_reesProj (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z)) hcart
+          (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR hcRR)).toProjDescentData.toBase =
+      yoneda.map (Stacks.AlgebraicGeometry.Space.reesProjChartHom (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z)) hcart
+        (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) := by
+    rw [he₁, Stacks.AlgebraicGeometry.Space.ProjDescentData.chart_comp_toBase]
     exact Category.comp_id _
-  let E : schemeSpace (reesProjChart (centreIdeal (preimageClosedSubspace a Z)) hcart
-        (selfPresentation B S hS V) hcU) ≅
-      blowUpAlong' (preimageClosedSubspace a Z) (selfPresentation B S hS V) hcU hcR hcRR :=
+  let E : Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.reesProjChart (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z)) hcart
+        (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) ≅
+      Stacks.AlgebraicGeometry.Space.blowUpAlong' (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR hcRR :=
     { hom := ObjectProperty.homMk e₁.hom
       inv := ObjectProperty.homMk e₁.inv
       hom_inv_id := ObjectProperty.hom_ext _ e₁.hom_inv_id
       inv_hom_id := ObjectProperty.hom_ext _ e₁.inv_hom_id }
-  have hEinv : E.inv ≫ schemeSpaceMap (reesProjChartHom (centreIdeal (preimageClosedSubspace a Z))
-        hcart (selfPresentation B S hS V) hcU) =
-      blowUpAlongHom' (preimageClosedSubspace a Z) (selfPresentation B S hS V) hcU hcR hcRR :=
+  have hEinv : E.inv ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.reesProjChartHom (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        hcart (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) =
+      Stacks.AlgebraicGeometry.Space.blowUpAlongHom' (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU hcR hcRR :=
     E.inv_comp_eq.2 <| Eq.symm <| ObjectProperty.hom_ext _ hover
   refine ⟨e₀ ≪≫ E.symm, ?_⟩
   rw [Iso.trans_hom, Iso.symm_hom, Category.assoc, hEinv, he₀]
@@ -390,48 +390,48 @@ variable {B S hS}
 /-- **On an affine étale chart the sheaf of ideals whose Rees algebra the blowup is the relative
 `Proj` of is the ideal sheaf of a single ideal `I ⊆ A`.**  The ideal is the defining ideal of
 the centre on that chart. -/
-theorem reesChartIdeal_selfPresentation_eq_ofIdealTop (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    (Z : ClosedSubspaces B S hS (schemeSpace V).obj) :
-    reesChartIdeal (centreIdeal Z) (isCartesianOnAffineCharts_centreIdeal Z)
-        (selfPresentation B S hS V) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.reesChartIdeal_selfPresentation_eq_ofIdealTop (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS (Stacks.AlgebraicGeometry.schemeSpace V).obj) :
+    Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal Z) (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal Z)
+        (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) =
       Scheme.IdealSheafData.ofIdealTop
-        (definingIdealAt B S hS (schemeSpace V) Z
-          (op (presentationChart (selfPresentation B S hS V)))) :=
-  have : IsAffine (chartScheme (presentationChart (selfPresentation B S hS V))) :=
-    inferInstanceAs (IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-  idealSheafDataOfChart_eq_ofIdealTop B S hS (schemeSpace V) Z
-    (presentationChart (selfPresentation B S hS V))
+        (Stacks.AlgebraicGeometry.Space.definingIdealAt B S hS (Stacks.AlgebraicGeometry.schemeSpace V) Z
+          (op (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)))) :=
+  have : IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V))) :=
+    inferInstanceAs (IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
+  Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart_eq_ofIdealTop B S hS (Stacks.AlgebraicGeometry.schemeSpace V) Z
+    (Stacks.AlgebraicGeometry.Space.presentationChart (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V))
 
 /-- The scheme underlying `P_U` is the relative `Proj` of the Rees algebra of the sheaf of
 ideals induced on the chart. -/
-theorem toScheme_obj_reesProjChart {X : AlgebraicSpaces B S hS}
-    (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
-    (P : Presentation B S hS X.obj X.property)
-    (hcU : B.Contains (reesChartSituation N hN P).relativeProj) :
-    (BigFppfOver.toScheme B S hS).obj (reesProjChart N hN P hcU) =
-      (Stacks.Blowup.reesSituation (reesChartIdeal N hN P)).relativeProj :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_obj_reesProjChart {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+    (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N.toSheafOfModules)
+    (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property)
+    (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation N hN P).relativeProj) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (Stacks.AlgebraicGeometry.Space.reesProjChart N hN P hcU) =
+      (Stacks.Blowup.reesSituation (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P)).relativeProj :=
   rfl
 
 /-- The structure morphism of `P_U` over the chart is the structure morphism of that relative
 `Proj`. -/
-theorem toScheme_map_reesProjChartHom {X : AlgebraicSpaces B S hS}
-    (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (hN : IsCartesianOnAffineCharts N.toSheafOfModules)
-    (P : Presentation B S hS X.obj X.property)
-    (hcU : B.Contains (reesChartSituation N hN P).relativeProj) :
-    (BigFppfOver.toScheme B S hS).map (reesProjChartHom N hN P hcU) =
-      (Stacks.Blowup.reesSituation (reesChartIdeal N hN P)).relativeProjToBase :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.toScheme_map_reesProjChartHom {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    (N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+    (hN : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts N.toSheafOfModules)
+    (P : Stacks.AlgebraicGeometry.Space.Presentation B S hS X.obj X.property)
+    (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation N hN P).relativeProj) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.reesProjChartHom N hN P hcU) =
+      (Stacks.Blowup.reesSituation (Stacks.AlgebraicGeometry.Space.reesChartIdeal N hN P)).relativeProjToBase :=
   rfl
 
 /-! ### Stacks 085R: the blowup over an affine étale chart -/
 
-variable [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
+variable [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)]
 
 set_option synthInstance.maxHeartbeats 400000 in
 -- instance synthesis over the big fppf site's presheaf categories in this statement is slow
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- **Stacks 085R, the canonical isomorphism.**  Let `S` be a scheme, let `X` be an algebraic
 space over `S`, let `Z ⊆ X` be a closed subspace with quasi-coherent defining sheaf of ideals
 `ℐ ⊆ 𝒪_X` and let `b : X' ⟶ X` be the blowup of `X` in `Z`.  Let `U = Spec A` be an affine
@@ -452,44 +452,44 @@ isomorphism over U; the blowup b is named by the universal property of Stacks 08
 only side conditions are the three B.Contains conditions on the relative Projs of the chart's \
 own presentation that the construction of Stacks 085Q already takes; the tag's affine open \
 covering clause is a separate registration"]
-theorem exists_iso_proj_reesGrading_affineChart
-    {X X' W : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS X.obj}
-    {b : X' ⟶ X} (hb : IsBlowupAlong B S hS Z b)
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    {a : schemeSpace V ⟶ X} (ha : IsEtale B S hS a.hom)
-    (hcU : B.Contains (reesChartSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    (hcR : B.Contains (reesRelationSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    (hcRR : B.Contains (reesDoubleSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    {q : W ⟶ schemeSpace V} {r : W ⟶ X'} (sq : IsPullback q r a b)
-    (I : Ideal ↥Γ((BigFppfOver.toScheme B S hS).obj V,
-      (Stacks.Blowup.topAffineOpen ((BigFppfOver.toScheme B S hS).obj V)).val))
-    (hI : (reesChartIdeal (centreIdeal (preimageClosedSubspace a Z))
-        (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).ideal
-        (Stacks.Blowup.topAffineOpen ((BigFppfOver.toScheme B S hS).obj V)) = I) :
-    ∃ e : W ≅ schemeSpace (reesProjChart (centreIdeal (preimageClosedSubspace a Z))
-        (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU),
-      e.hom ≫ schemeSpaceMap (reesProjChartHom (centreIdeal (preimageClosedSubspace a Z))
-          (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU) = q ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iso_proj_reesGrading_affineChart
+    {X X' W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj}
+    {b : X' ⟶ X} (hb : Stacks.AlgebraicGeometry.Space.IsBlowupAlong B S hS Z b)
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    {a : Stacks.AlgebraicGeometry.schemeSpace V ⟶ X} (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    (hcRR : B.Contains (Stacks.AlgebraicGeometry.Space.reesDoubleSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    {q : W ⟶ Stacks.AlgebraicGeometry.schemeSpace V} {r : W ⟶ X'} (sq : IsPullback q r a b)
+    (I : Ideal ↥Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V,
+      (Stacks.Blowup.topAffineOpen ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).val))
+    (hI : (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).ideal
+        (Stacks.Blowup.topAffineOpen ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) = I) :
+    ∃ e : W ≅ Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.reesProjChart (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU),
+      e.hom ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.reesProjChartHom (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+          (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) = q ∧
       ∃ f : AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading I) ≅
-          (BigFppfOver.toScheme B S hS).obj
-            (reesProjChart (centreIdeal (preimageClosedSubspace a Z))
-              (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU),
-        f.hom ≫ (BigFppfOver.toScheme B S hS).map
-            (reesProjChartHom (centreIdeal (preimageClosedSubspace a Z))
-              (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU) =
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            (Stacks.AlgebraicGeometry.Space.reesProjChart (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+              (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU),
+        f.hom ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+            (Stacks.AlgebraicGeometry.Space.reesProjChartHom (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+              (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) =
           Stacks.Blowup.toSpec I ≫
             (Stacks.RelativeProj.isAffineOpen (Stacks.Blowup.topAffineOpen
-              ((BigFppfOver.toScheme B S hS).obj V))).isoSpec.inv ≫
-              (Stacks.Blowup.topAffineOpen ((BigFppfOver.toScheme B S hS).obj V)).val.ι := by
-  obtain ⟨e, he⟩ := exists_iso_schemeSpace_reesProjChart_of_isEtale hb V ha hcU hcR hcRR sq
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))).isoSpec.inv ≫
+              (Stacks.Blowup.topAffineOpen ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).val.ι := by
+  obtain ⟨e, he⟩ := Stacks.AlgebraicGeometry.Space.exists_iso_schemeSpace_reesProjChart_of_isEtale hb V ha hcU hcR hcRR sq
   exact ⟨e, he, Stacks.Blowup.exists_iso_proj_reesGrading_of_ideal_eq _ I hI⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
 -- instance synthesis over the big fppf site's presheaf categories in this statement is slow
-omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
+omit [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (Type u)] in
 /-- **Stacks 085R, the affine open covering.**  In the situation of
 `AlgebraicGeometry.Space.exists_iso_proj_reesGrading_affineChart`, the scheme representing
 `U ×_X X'` has an affine open covering by the spectra of the affine blowup algebras
@@ -503,44 +503,44 @@ The sources of the covering morphisms are the spectra of the affine blowup algeb
 @[stacks 085R "the affine open covering clause: the scheme U ×_X X' is covered by the images \
 of the open immersions Spec A[I/a] ⟶ U ×_X X', a ∈ I, out of the spectra of the affine blowup \
 algebras; same hypotheses and same side conditions as the canonical-isomorphism clause"]
-theorem exists_iSup_opensRange_specAffineBlowupι_affineChart
-    {X X' W : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS X.obj}
-    {b : X' ⟶ X} (hb : IsBlowupAlong B S hS Z b)
-    (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    {a : schemeSpace V ⟶ X} (ha : IsEtale B S hS a.hom)
-    (hcU : B.Contains (reesChartSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    (hcR : B.Contains (reesRelationSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    (hcRR : B.Contains (reesDoubleSituation (centreIdeal (preimageClosedSubspace a Z))
-      (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).relativeProj)
-    {q : W ⟶ schemeSpace V} {r : W ⟶ X'} (sq : IsPullback q r a b)
-    (I : Ideal ↥Γ((BigFppfOver.toScheme B S hS).obj V,
-      (Stacks.Blowup.topAffineOpen ((BigFppfOver.toScheme B S hS).obj V)).val))
-    (hI : (reesChartIdeal (centreIdeal (preimageClosedSubspace a Z))
-        (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V)).ideal
-        (Stacks.Blowup.topAffineOpen ((BigFppfOver.toScheme B S hS).obj V)) = I) :
-    ∃ e : W ≅ schemeSpace (reesProjChart (centreIdeal (preimageClosedSubspace a Z))
-        (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU),
-      e.hom ≫ schemeSpaceMap (reesProjChartHom (centreIdeal (preimageClosedSubspace a Z))
-          (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU) = q ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_iSup_opensRange_specAffineBlowupι_affineChart
+    {X X' W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj}
+    {b : X' ⟶ X} (hb : Stacks.AlgebraicGeometry.Space.IsBlowupAlong B S hS Z b)
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)]
+    {a : Stacks.AlgebraicGeometry.schemeSpace V ⟶ X} (ha : Stacks.AlgebraicGeometry.Space.IsEtale B S hS a.hom)
+    (hcU : B.Contains (Stacks.AlgebraicGeometry.Space.reesChartSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    (hcR : B.Contains (Stacks.AlgebraicGeometry.Space.reesRelationSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    (hcRR : B.Contains (Stacks.AlgebraicGeometry.Space.reesDoubleSituation (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+      (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).relativeProj)
+    {q : W ⟶ Stacks.AlgebraicGeometry.schemeSpace V} {r : W ⟶ X'} (sq : IsPullback q r a b)
+    (I : Ideal ↥Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V,
+      (Stacks.Blowup.topAffineOpen ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).val))
+    (hI : (Stacks.AlgebraicGeometry.Space.reesChartIdeal (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V)).ideal
+        (Stacks.Blowup.topAffineOpen ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) = I) :
+    ∃ e : W ≅ Stacks.AlgebraicGeometry.schemeSpace (Stacks.AlgebraicGeometry.Space.reesProjChart (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+        (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU),
+      e.hom ≫ Stacks.AlgebraicGeometry.schemeSpaceMap (Stacks.AlgebraicGeometry.Space.reesProjChartHom (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+          (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) = q ∧
       ∃ f : AlgebraicGeometry.Proj (Stacks.Blowup.reesGrading I) ≅
-          (BigFppfOver.toScheme B S hS).obj
-            (reesProjChart (centreIdeal (preimageClosedSubspace a Z))
-              (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU),
-        (f.hom ≫ (BigFppfOver.toScheme B S hS).map
-            (reesProjChartHom (centreIdeal (preimageClosedSubspace a Z))
-              (isCartesianOnAffineCharts_centreIdeal _) (selfPresentation B S hS V) hcU) =
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+            (Stacks.AlgebraicGeometry.Space.reesProjChart (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+              (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU),
+        (f.hom ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+            (Stacks.AlgebraicGeometry.Space.reesProjChartHom (Stacks.AlgebraicGeometry.Space.centreIdeal (Stacks.AlgebraicGeometry.Space.preimageClosedSubspace a Z))
+              (Stacks.AlgebraicGeometry.Space.isCartesianOnAffineCharts_centreIdeal _) (Stacks.AlgebraicGeometry.Space.selfPresentation B S hS V) hcU) =
           Stacks.Blowup.toSpec I ≫
             (Stacks.RelativeProj.isAffineOpen (Stacks.Blowup.topAffineOpen
-              ((BigFppfOver.toScheme B S hS).obj V))).isoSpec.inv ≫
-              (Stacks.Blowup.topAffineOpen ((BigFppfOver.toScheme B S hS).obj V)).val.ι) ∧
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))).isoSpec.inv ≫
+              (Stacks.Blowup.topAffineOpen ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).val.ι) ∧
         (∀ c : I, _root_.AlgebraicGeometry.IsOpenImmersion
             (Stacks.Blowup.specAffineBlowupι I (c : _) c.property ≫ f.hom)) ∧
           ⨆ c : I,
             (Stacks.Blowup.specAffineBlowupι I (c : _) c.property ≫ f.hom).opensRange = ⊤ := by
   obtain ⟨e, he, f, hf⟩ :=
-    exists_iso_proj_reesGrading_affineChart hb V ha hcU hcR hcRR sq I hI
+    Stacks.AlgebraicGeometry.Space.exists_iso_proj_reesGrading_affineChart hb V ha hcU hcR hcRR sq I hI
   exact ⟨e, he, f, hf, fun c => Stacks.Blowup.isOpenImmersion_specAffineBlowupι_comp I c.property f,
     Stacks.Blowup.iSup_opensRange_specAffineBlowupι_comp I f⟩
 

@@ -59,14 +59,14 @@ attribute [local instance] isIntegral_integralComponentAt
 /-- **`⨁_{δ(x) = j} K^M_n(κ(x))`**: the locally finite families of degree-`n` Milnor K-classes at
 the points of `X` where `δ` takes the value `j`. -/
 abbrev DimMilnorChainGroup (X : Scheme.{u}) (δ : X → ℤ) (j : ℤ) (n : ℕ) : Type u :=
-  ↥(locallyFiniteDirectSum X {x | δ x = j} fun x ↦ MilnorKTheory (X.residueField x.val) n)
+  ↥(AlgebraicGeometry.locallyFiniteDirectSum X {x | δ x = j} fun x ↦ MilnorKTheory (X.residueField x.val) n)
 
 /-- **On a quasi-compact scheme the locally finite families are the finitely supported ones**, so
 that for a Noetherian `X` the group `Stacks.Chow.DimMilnorChainGroup` is the direct sum
 `⨁_{δ(x) = j} K^M_n(κ(x))` of the source. -/
 theorem mem_dimMilnorChainGroup_iff_finite {X : Scheme.{u}} [CompactSpace X] (δ : X → ℤ) (j : ℤ)
     (n : ℕ) (a : ∀ x : {x : X | δ x = j}, MilnorKTheory (X.residueField x.val) n) :
-    a ∈ locallyFiniteDirectSum X {x | δ x = j} (fun x ↦ MilnorKTheory (X.residueField x.val) n) ↔
+    a ∈ AlgebraicGeometry.locallyFiniteDirectSum X {x | δ x = j} (fun x ↦ MilnorKTheory (X.residueField x.val) n) ↔
       {x | a x ≠ 0}.Finite := by
   constructor
   · intro ha
@@ -79,7 +79,7 @@ variable {X : Scheme.{u}}
 /-- The closures of the points at which a locally finite family is nonzero form a locally finite
 family of sets. -/
 theorem locallyFinite_closure_support_of_mem_locallyFiniteDirectSum (T : Set X)
-    (G : T → Type*) [∀ x, AddCommGroup (G x)] (ξ : ↥(locallyFiniteDirectSum X T G)) :
+    (G : T → Type*) [∀ x, AddCommGroup (G x)] (ξ : ↥(AlgebraicGeometry.locallyFiniteDirectSum X T G)) :
     LocallyFinite fun j : {x : T // ξ.val x ≠ 0} ↦ closure ({j.val.val} : Set X) := by
   intro z
   obtain ⟨_, ⟨U, hUaff, rfl⟩, hzU, -⟩ :=
@@ -96,7 +96,7 @@ theorem locallyFinite_closure_support_of_mem_locallyFiniteDirectSum (T : Set X)
 strictly decreasing along proper specializations. -/
 theorem isImmediateSpecialization_of_eq_add_one {δ : X → ℤ}
     (hδ : ∀ ⦃x y : X⦄, x ⤳ y → x ≠ y → δ y < δ x) {x x' : X} (hspec : x ⤳ x')
-    (hdrop : δ x = δ x' + 1) : IsImmediateSpecialization x x' := by
+    (hdrop : δ x = δ x' + 1) : TopologicalSpace.IsImmediateSpecialization x x' := by
   refine ⟨hspec, fun h ↦ by rw [h] at hdrop; omega, fun z hxz hzx' ↦ ?_⟩
   by_contra hne
   push Not at hne

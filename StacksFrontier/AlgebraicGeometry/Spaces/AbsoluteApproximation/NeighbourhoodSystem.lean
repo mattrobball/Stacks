@@ -42,15 +42,17 @@ Stacks 07RN.
 * [Stacks Project, Tag 07RN](https://stacks.math.columbia.edu/tag/07RN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Chart
 
@@ -85,7 +87,7 @@ private theorem presheaf_isAffineHom_quotient_map {J : Type u} [Category.{u} J]
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (E.obj.map g)))
     {i j : J} (g : i ⟶ j) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (E.quotient.map g) := by
   have h := ((isAffineHom_tfae_of_isAlgebraicSpace B S hS (E.quotient.map g)
     (E.isAlgebraicSpace_quotient_obj _) (E.isAlgebraicSpace_quotient_obj _)).out 2 1).mp
@@ -119,19 +121,19 @@ theorem compactSpace_stageChart [CompactSpace ((BigFppfOver.toScheme B S hS).obj
     CompactSpace ((BigFppfOver.toScheme B S hS).obj
       (quotientStageChart E.quotient (E.relativelyRepresentable_quotient_map hobj) i₀ q₀ j)) := by
   have := E.isAffineHom_stageChartToBase hobj i₀ q₀ j
-  exact QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map
     (stageChartToBase E.quotient (E.relativelyRepresentable_quotient_map hobj) i₀ q₀ j))
 
 omit [IsCofiltered J] in
 /-- The projections of the chart system of an étale morphism to the stages are étale. -/
 theorem presheaf_etale_stageChartToStage
-    (hq₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q₀)
     (hrep : ∀ {i j : J} (g : i ⟶ j), yoneda.relativelyRepresentable (E.quotient.map g))
     (j : Over i₀) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (stageChartToStage E.quotient hrep i₀ q₀ j) := by
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact MorphismProperty.of_isPullback (isPullback_stageChartToStage E.quotient hrep i₀ q₀ j).flip
@@ -141,13 +143,13 @@ omit [IsCofiltered J] in
 /-- The stages of the chart system of an étale morphism into a stage of a system of étale
 quotients of finite type are of finite type over `Spec ℤ`. -/
 theorem locallyOfFiniteType_stageChart
-    (hlft : ∀ j, LocallyOfFiniteType
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
       (terminal.from ((BigFppfOver.toScheme B S hS).obj (E.obj.obj j))))
-    (hq₀ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq₀ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q₀)
     (hrep : ∀ {i j : J} (g : i ⟶ j), yoneda.relativelyRepresentable (E.quotient.map g))
     (j : Over i₀) :
-    LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj
       (quotientStageChart E.quotient hrep i₀ q₀ j))) :=
   E.locallyOfFiniteType_of_presheaf_etale j.left (hlft j.left) _
     (E.presheaf_etale_stageChartToStage i₀ q₀ hq₀ hrep j)
@@ -186,50 +188,50 @@ def opToDual (P : Type u) [Preorder P] : Pᵒᵖ ⥤ Pᵒᵈ where
 
 section OverIntegers
 
-variable (B) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- A system of schemes lying in the site, as a system of objects of the site over `Spec ℤ`. -/
 @[simps!]
-noncomputable def overIntegersLift {K : Type*} [Category K] (D : K ⥤ Scheme.{u})
-    (hD : ∀ j, B.Contains (D.obj j)) : K ⥤ BigFppfOver B (⊤_ Scheme.{u}) hZ :=
+noncomputable def overIntegersLift {K : Type*} [Category K] (D : K ⥤ AlgebraicGeometry.Scheme.{u})
+    (hD : ∀ j, B.Contains (D.obj j)) : K ⥤ BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
   Functor.toOver (ObjectProperty.lift _ D hD) (B.obj hZ)
     (fun _j ↦ ObjectProperty.homMk (terminal.from _))
     (fun {_j _k} _u ↦ ObjectProperty.hom_ext _ (terminal.hom_ext _ _))
 
 /-- The underlying scheme of an object of `overIntegersLift B hZ D hD` is the corresponding object
 of `D`. -/
-lemma toScheme_obj_overIntegersLift {K : Type*} [Category K] (D : K ⥤ Scheme.{u})
+lemma toScheme_obj_overIntegersLift {K : Type*} [Category K] (D : K ⥤ AlgebraicGeometry.Scheme.{u})
     (hD : ∀ j, B.Contains (D.obj j)) (j : K) :
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (overIntegersLift B hZ D hD |>.obj j) =
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (overIntegersLift B hZ D hD |>.obj j) =
       D.obj j := rfl
 
 /-- The underlying morphism of schemes of a transition map of `overIntegersLift B hZ D hD` is the
 corresponding transition map of `D`. -/
-lemma toScheme_map_overIntegersLift {K : Type*} [Category K] (D : K ⥤ Scheme.{u})
+lemma toScheme_map_overIntegersLift {K : Type*} [Category K] (D : K ⥤ AlgebraicGeometry.Scheme.{u})
     (hD : ∀ j, B.Contains (D.obj j)) {j k : K} (u : j ⟶ k) :
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (overIntegersLift B hZ D hD |>.map u) =
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (overIntegersLift B hZ D hD |>.map u) =
       D.map u := rfl
 
 variable {B hZ} in
 /-- A morphism of schemes between objects of the site over `Spec ℤ` is a morphism of the site. -/
-noncomputable def overIntegersHom {X Y : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (φ : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj X ⟶
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Y) : X ⟶ Y :=
+noncomputable def overIntegersHom {X Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (φ : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj X ⟶
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Y) : X ⟶ Y :=
   Over.homMk (ObjectProperty.homMk φ) (ObjectProperty.hom_ext _ (terminal.hom_ext _ _))
 
 variable {B hZ} in
 /-- The underlying morphism of schemes of `overIntegersHom φ` is `φ`. -/
 @[simp]
-lemma toScheme_map_overIntegersHom {X Y : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (φ : (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj X ⟶
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Y) :
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (overIntegersHom φ) = φ := rfl
+lemma toScheme_map_overIntegersHom {X Y : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (φ : (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj X ⟶
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Y) :
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (overIntegersHom φ) = φ := rfl
 
 include hZ in
 /-- A scheme quasi-compact and locally of finite type over `Spec ℤ` lies in the site. -/
-lemma contains_of_locallyOfFiniteType_terminal (X : Scheme.{u})
-    [LocallyOfFiniteType (terminal.from X)] [QuasiCompact (terminal.from X)] : B.Contains X :=
-  contains_of_locallyOfFiniteType_of_quasiCompact B (⊤_ Scheme.{u}) hZ
+lemma contains_of_locallyOfFiniteType_terminal (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.LocallyOfFiniteType (terminal.from X)] [AlgebraicGeometry.QuasiCompact (terminal.from X)] : B.Contains X :=
+  contains_of_locallyOfFiniteType_of_quasiCompact B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
     (Y₀ := Over.mk (𝟙 (B.obj hZ))) (terminal.from X)
 
 end OverIntegers
@@ -240,19 +242,19 @@ namespace EtaleRelationSystem
 
 section Approximation
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
-  [HasSheafify (BigFppfOver.topology B (⊤_ Scheme.{u}) hZ) (Type u)]
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  [HasSheafify (BigFppfOver.topology B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (Type u)]
   {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  (E : EtaleRelationSystem B (⊤_ Scheme.{u}) hZ Iᵒᵖ)
+  (E : EtaleRelationSystem B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Iᵒᵖ)
   (hobj : ∀ {i j : Iᵒᵖ} (g : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (E.obj.map g)))
-  (k : I) {Wk : BigFppfOver B (⊤_ Scheme.{u}) hZ} (wk : yoneda.obj Wk ⟶ E.quotient.obj (op k))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (E.obj.map g)))
+  (k : I) {Wk : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (wk : yoneda.obj Wk ⟶ E.quotient.obj (op k))
 
 /-- **The chart system `W_i = W_k ×_{U_k} U_i` of `w_k : W_k ⟶ U_k`**, indexed by the tail of
 `k`, as an inverse system of schemes. -/
-noncomputable abbrev nbhdTailDiagram : (Tail k)ᵒᵈ ⥤ Scheme.{u} :=
+noncomputable abbrev nbhdTailDiagram : (Tail k)ᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u} :=
   tailToOver k ⋙ stageChartOverDiagram E.quotient (E.relativelyRepresentable_quotient_map hobj)
-    (op k) wk ⋙ Over.forget Wk ⋙ BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ
+    (op k) wk ⋙ Over.forget Wk ⋙ BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
 
 omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- The transition maps of the chart system `nbhdTailDiagram` are affine. -/
@@ -264,11 +266,11 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- If every scheme of the system `E` is locally of finite type over `Spec ℤ` and `w_k` is étale,
 then every scheme of the chart system `nbhdTailDiagram` is locally of finite type over `Spec ℤ`. -/
 lemma locallyOfFiniteType_nbhdTailDiagram_obj
-    (hlft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j))))
-    (hwk : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf wk) (i : (Tail k)ᵒᵈ) :
-    LocallyOfFiniteType (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) :=
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j))))
+    (hwk : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf wk) (i : (Tail k)ᵒᵈ) :
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) :=
   E.locallyOfFiniteType_stageChart (op k) wk hlft hwk
     (E.relativelyRepresentable_quotient_map hobj) _
 
@@ -276,43 +278,43 @@ omit [Nonempty I] [IsDirected I (· ≤ ·)] in
 /-- If `W_k` is quasi-compact, then every scheme of the chart system `nbhdTailDiagram` is
 quasi-compact over `Spec ℤ`. -/
 lemma quasiCompact_nbhdTailDiagram_obj
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Wk)] (i : (Tail k)ᵒᵈ) :
-    QuasiCompact (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) := by
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Wk)] (i : (Tail k)ᵒᵈ) :
+    AlgebraicGeometry.QuasiCompact (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) := by
   have : CompactSpace ((E.nbhdTailDiagram hZ hobj k wk).obj i) :=
     E.compactSpace_stageChart hobj (op k) wk ((tailToOver k).obj i)
-  exact quasiCompact_of_compactSpace _
+  exact AlgebraicGeometry.quasiCompact_of_compactSpace _
 
-variable {Ws : BigFppfOver B (⊤_ Scheme.{u}) hZ} (w : yoneda.obj Ws ⟶ limit E.quotient)
+variable {Ws : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ} (w : yoneda.obj Ws ⟶ limit E.quotient)
   (g : Ws ⟶ Wk) (hL : IsPullback w (yoneda.map g) (limit.π E.quotient (op k)) wk)
 
 /-- The cone from the base change `U ×_{U_k} W_k` to the chart system of `w_k`. -/
 noncomputable abbrev nbhdTailCone : Cone (E.nbhdTailDiagram hZ hobj k wk) :=
-  ((Over.forget Wk ⋙ BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone
+  ((Over.forget Wk ⋙ BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone
     (stageChartOverCone E.quotient (E.relativelyRepresentable_quotient_map hobj) (op k) wk w g
       hL)).whisker (tailToOver k)
 
 /-- The legs of `AlgebraicGeometry.Space.EtaleRelationSystem.nbhdTailCone`, when the base
 change `U ×_{U_k} W_k` is the object of the site given by an open `W` of a scheme. -/
-noncomputable def nbhdTailπ {Vs : BigFppfOver B (⊤_ Scheme.{u}) hZ}
-    (Wo : ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs).Opens)
-    (w : yoneda.obj (openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
-    (g : openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo ⟶ Wk)
+noncomputable def nbhdTailπ {Vs : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (Wo : ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs).Opens)
+    (w : yoneda.obj (openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
+    (g : openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo ⟶ Wk)
     (hL : IsPullback w (yoneda.map g) (limit.π E.quotient (op k)) wk) :
-    (Functor.const (Tail k)ᵒᵈ).obj (Wo : Scheme.{u}) ⟶ E.nbhdTailDiagram hZ hobj k wk :=
+    (Functor.const (Tail k)ᵒᵈ).obj (Wo : AlgebraicGeometry.Scheme.{u}) ⟶ E.nbhdTailDiagram hZ hobj k wk :=
   (E.nbhdTailCone hZ hobj k wk w g hL).π
 
 /-- **`W = lim_{i ≥ k} W_i` in schemes.** -/
 theorem isLimit_nbhdTailCone
-    (hlft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j))))
-    (hwk : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf wk)
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Wk)]
-    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cV)) :
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j))))
+    (hwk : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf wk)
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Wk)]
+    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cV)) :
     Nonempty (IsLimit (E.nbhdTailCone hZ hobj k wk w g hL)) := by
   have := E.locallyOfFiniteType_of_presheaf_etale (op k) (hlft _) wk hwk
   have := quasiSeparatedSpace_of_locallyOfFiniteType_terminal
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Wk)
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Wk)
   obtain ⟨h⟩ := E.isLimit_stageChartCone hobj cV hV (op k) wk w g hL
   exact ⟨(Functor.Initial.isLimitWhiskerEquiv (tailToOver k) _).symm h⟩
 
@@ -320,28 +322,28 @@ theorem isLimit_nbhdTailCone
 cofinal reindexing. Here `V` is a quasi-compact quasi-separated object of the site and `W` the
 object of the site given by a quasi-compact open of `V`. -/
 theorem exists_finiteTypeApproximation_nbhd
-    (hlft : ∀ j, LocallyOfFiniteType
-      (terminal.from ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj (E.obj.obj j))))
-    (hwk : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf wk)
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Wk)]
-    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).mapCone cV))
-    (Vs : BigFppfOver B (⊤_ Scheme.{u}) hZ)
-    [CompactSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs)]
-    [QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs)]
-    (Wo : ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs).Opens) [CompactSpace Wo]
-    (w : yoneda.obj (openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
-    (g : openSiteObject B (⊤_ Scheme.{u}) hZ Vs Wo ⟶ Wk)
+    (hlft : ∀ j, AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj (E.obj.obj j))))
+    (hwk : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf wk)
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Wk)]
+    (cV : Cone E.obj) (hV : IsLimit ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).mapCone cV))
+    (Vs : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    [CompactSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs)]
+    [QuasiSeparatedSpace ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs)]
+    (Wo : ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs).Opens) [CompactSpace Wo]
+    (w : yoneda.obj (openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo) ⟶ limit E.quotient)
+    (g : openSiteObject B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Vs Wo ⟶ Wk)
     (hL : IsPullback w (yoneda.map g) (limit.π E.quotient (op k)) wk) :
     ∃ Q : Scheme.FiniteTypeApproximation (E.nbhdTailDiagram hZ hobj k wk)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj Vs) Wo
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj Vs) Wo
       (E.nbhdTailπ hZ hobj k wk Wo w g hL), Scheme.FiniteTypeApproximation.IsCofinal Q := by
   have : ∀ {i j : (Tail k)ᵒᵈ} (v : i ⟶ j), _root_.AlgebraicGeometry.IsAffineHom
       ((E.nbhdTailDiagram hZ hobj k wk).map v) :=
     fun v => E.isAffineHom_nbhdTailDiagram_map hZ hobj k wk v
-  have : ∀ i, LocallyOfFiniteType (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) :=
+  have : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) :=
     E.locallyOfFiniteType_nbhdTailDiagram_obj hZ hobj k wk hlft hwk
-  have : ∀ i, QuasiCompact (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) :=
+  have : ∀ i, AlgebraicGeometry.QuasiCompact (terminal.from ((E.nbhdTailDiagram hZ hobj k wk).obj i)) :=
     E.quasiCompact_nbhdTailDiagram_obj hZ hobj k wk
   obtain ⟨h⟩ := E.isLimit_nbhdTailCone hZ hobj k wk w g hL hlft hwk cV hV
   exact Scheme.FiniteTypeApproximation.exists_isCofinal_of_isLimit _ _ Wo _ h
@@ -353,3 +355,4 @@ end EtaleRelationSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

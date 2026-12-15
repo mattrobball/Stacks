@@ -17,15 +17,17 @@ isomorphism of algebras induces an isomorphism of relative spectra.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Stacks.AffineAlgebraEquivalence
 open Stacks.RelativeSpec (AlgebraSheaf)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (A B : AlgebraSheaf S) [AlgebraSheaf.IsQuasicoherent A]
+variable {S : AlgebraicGeometry.Scheme.{u}} (A B : AlgebraSheaf S) [AlgebraSheaf.IsQuasicoherent A]
   [AlgebraSheaf.IsQuasicoherent B] (φ : A ⟶ B)
 
 /-- **The morphism of relative spectra induced by an isomorphism of quasi-coherent algebras is
@@ -51,3 +53,4 @@ instance isIso_relativeSpecMapOfAlgebraHom [IsIso φ] :
     simp
 
 end AlgebraicGeometry
+end Stacks

@@ -35,9 +35,11 @@ equalities in the source are interpreted as equivalences of algebras over the ba
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Over a field, an algebra whose only subalgebras are the bottom and top ones is integral. -/
 private lemma isIntegral_of_no_intermediateSubalgebra
@@ -289,3 +291,4 @@ theorem algEquiv_prod_or_dualNumber_of_no_intermediateSubalgebra
   classification_of_no_intermediateSubalgebra k A h_ne h
 
 end Algebra
+end Stacks

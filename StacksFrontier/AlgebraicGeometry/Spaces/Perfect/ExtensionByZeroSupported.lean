@@ -64,6 +64,7 @@ square to `V`; at the level of stalks it is immediate, and that is the proof giv
 * [Stacks Project, Tag 04KA](https://stacks.math.columbia.edu/tag/04KA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -71,12 +72,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D]
@@ -92,7 +94,7 @@ theorem isIso_homologyFunctor_map_mapHomologicalComplex_counit_app (adj : F ⊣ 
     (hi : IsIso (adj.counit.app
       ((HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) i).obj K))) :
     IsIso ((HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) i).map
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app K)) := by
+      (((mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app K)) := by
   have : PreservesFiniteLimits (G ⋙ F) := comp_preservesFiniteLimits G F
   have : PreservesFiniteColimits (G ⋙ F) := comp_preservesFiniteColimits G F
   change IsIso (ShortComplex.homologyMap ((K.sc i).mapNatTrans adj.counit))
@@ -108,7 +110,7 @@ theorem isIso_homologyFunctor_map_mapHomologicalComplex_unit_app (adj : F ⊣ G)
     (hi : IsIso (adj.unit.app
       ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).obj K))) :
     IsIso ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) i).map
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K)) := by
+      (((mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K)) := by
   have : PreservesFiniteLimits (F ⋙ G) := comp_preservesFiniteLimits F G
   have : PreservesFiniteColimits (F ⋙ G) := comp_preservesFiniteColimits F G
   change IsIso (ShortComplex.homologyMap ((K.sc i).mapNatTrans adj.unit))
@@ -123,7 +125,7 @@ isomorphism at `Hⁱ(X)`. -/
 theorem isIso_homologyFunctor_map_mapDerivedCategory_counit_app (adj : F ⊣ G)
     (X : DerivedCategory D) (i : ℤ)
     (hi : IsIso (adj.counit.app ((DerivedCategory.homologyFunctor D i).obj X))) :
-    IsIso ((DerivedCategory.homologyFunctor D i).map (adj.mapDerivedCategory.counit.app X)) := by
+    IsIso ((DerivedCategory.homologyFunctor D i).map ((mapDerivedCategory adj).counit.app X)) := by
   let K := DerivedCategory.Q.objPreimage X
   let e := DerivedCategory.Q.objObjPreimageIso X
   have hK : IsIso (adj.counit.app
@@ -132,20 +134,20 @@ theorem isIso_homologyFunctor_map_mapDerivedCategory_counit_app (adj : F ⊣ G)
       (((DerivedCategory.homologyFunctor D i).mapIso e).symm ≪≫
         (DerivedCategory.homologyFunctorFactors D i).app K)).1 hi
   have hQ : IsIso ((DerivedCategory.homologyFunctor D i).map
-      (DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app K))) :=
+      (DerivedCategory.Q.map (((mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app K))) :=
     (NatIso.isIso_map_iff (DerivedCategory.homologyFunctorFactors D i) _).2
       (isIso_homologyFunctor_map_mapHomologicalComplex_counit_app adj K i hK)
   have hc : IsIso ((DerivedCategory.homologyFunctor D i).map
-      (adj.mapDerivedCategory.counit.app (DerivedCategory.Q.obj K))) := by
+      ((mapDerivedCategory adj).counit.app (DerivedCategory.Q.obj K))) := by
     rw [Adjunction.mapDerivedCategory, Adjunction.localization_counit_app]
     simp only [Functor.map_comp]
     infer_instance
-  have hnat := adj.mapDerivedCategory.counit.naturality e.hom
-  have hX : adj.mapDerivedCategory.counit.app X =
+  have hnat := (mapDerivedCategory adj).counit.naturality e.hom
+  have hX : (mapDerivedCategory adj).counit.app X =
       (G.mapDerivedCategory ⋙ F.mapDerivedCategory).map e.inv ≫
-        adj.mapDerivedCategory.counit.app (DerivedCategory.Q.obj K) ≫ e.hom := by
+        (mapDerivedCategory adj).counit.app (DerivedCategory.Q.obj K) ≫ e.hom := by
     rw [Functor.id_map] at hnat
-    rw [← hnat, ← Category.assoc, ← Functor.map_comp, e.inv_hom_id, Functor.map_id,
+    rw [← hnat, ← Category.assoc, ← Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id,
       Category.id_comp]
   rw [hX]
   simp only [Functor.map_comp]
@@ -158,7 +160,7 @@ at `Hⁱ(X)`. -/
 theorem isIso_homologyFunctor_map_mapDerivedCategory_unit_app (adj : F ⊣ G)
     (X : DerivedCategory C) (i : ℤ)
     (hi : IsIso (adj.unit.app ((DerivedCategory.homologyFunctor C i).obj X))) :
-    IsIso ((DerivedCategory.homologyFunctor C i).map (adj.mapDerivedCategory.unit.app X)) := by
+    IsIso ((DerivedCategory.homologyFunctor C i).map ((mapDerivedCategory adj).unit.app X)) := by
   let K := DerivedCategory.Q.objPreimage X
   let e := DerivedCategory.Q.objObjPreimageIso X
   have hK : IsIso (adj.unit.app
@@ -167,17 +169,17 @@ theorem isIso_homologyFunctor_map_mapDerivedCategory_unit_app (adj : F ⊣ G)
       (((DerivedCategory.homologyFunctor C i).mapIso e).symm ≪≫
         (DerivedCategory.homologyFunctorFactors C i).app K)).1 hi
   have hQ : IsIso ((DerivedCategory.homologyFunctor C i).map
-      (DerivedCategory.Q.map ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app K))) :=
+      (DerivedCategory.Q.map (((mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app K))) :=
     (NatIso.isIso_map_iff (DerivedCategory.homologyFunctorFactors C i) _).2
       (isIso_homologyFunctor_map_mapHomologicalComplex_unit_app adj K i hK)
   have hc : IsIso ((DerivedCategory.homologyFunctor C i).map
-      (adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj K))) := by
+      ((mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj K))) := by
     rw [Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
     simp only [Functor.map_comp]
     infer_instance
-  have hnat := adj.mapDerivedCategory.unit.naturality e.hom
-  have hX : adj.mapDerivedCategory.unit.app X =
-      e.inv ≫ adj.mapDerivedCategory.unit.app (DerivedCategory.Q.obj K) ≫
+  have hnat := (mapDerivedCategory adj).unit.naturality e.hom
+  have hX : (mapDerivedCategory adj).unit.app X =
+      e.inv ≫ (mapDerivedCategory adj).unit.app (DerivedCategory.Q.obj K) ≫
         (F.mapDerivedCategory ⋙ G.mapDerivedCategory).map e.hom := by
     rw [Functor.id_map] at hnat
     rw [← hnat, ← Category.assoc, e.inv_hom_id, Category.id_comp]
@@ -189,15 +191,16 @@ theorem isIso_homologyFunctor_map_mapDerivedCategory_unit_app (adj : F ⊣ G)
 cohomology objects the unit of `F ⊣ G` is invertible. -/
 theorem isIso_mapDerivedCategory_unit_app_of_forall (adj : F ⊣ G) (X : DerivedCategory C)
     (h : ∀ i, IsIso (adj.unit.app ((DerivedCategory.homologyFunctor C i).obj X))) :
-    IsIso (adj.mapDerivedCategory.unit.app X) :=
+    IsIso ((mapDerivedCategory adj).unit.app X) :=
   (DerivedCategory.isIso_iff _ _).2 fun i =>
     isIso_homologyFunctor_map_mapDerivedCategory_unit_app adj X i (h i)
 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The set-valued geometric stalk and the fibre at the point of the site agree on
 vanishing.**  Both are filtered colimits of the same sections, over the small étale
@@ -446,7 +449,7 @@ theorem cohomologySupportedOn_etaleModuleLowerShriek_mapDerivedCategory
       ((etaleModuleLowerShriek B S hS f hf).mapDerivedCategory.obj F) := fun i =>
   (supportOfSheaf_subset_of_isIso B S hS Y.obj Y.property
     ((SheafOfModules.toSheaf (etaleRingSheaf B S hS Y)).mapIso
-      (((etaleModuleLowerShriek B S hS f hf).mapDerivedCategoryHomologyIso i).app F))).trans
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleLowerShriek B S hS f hf) i)).app F))).trans
     (supportOfSheaf_toSheaf_etaleModuleLowerShriek_subset B S hS f hf _ T (hF i))
 
 end Derived
@@ -465,7 +468,7 @@ variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 /-- The adjunction `j_! ⊣ (-)|_V` of extension by zero along the étale morphism `j : V ⟶ X` of an
 elementary distinguished square, on unbounded derived categories. -/
 abbrev edsEtaleDerivedAdjunction :=
-  Adjunction.mapDerivedCategory
+  CategoryTheory.Adjunction.mapDerivedCategory
     (etaleModuleLowerShriekAdjunction B S hS (edsEtaleHom B S hS hsq)
       (isEtale_edsEtaleHom B S hS hsq))
 
@@ -529,7 +532,7 @@ theorem isIso_edsEtaleDerivedAdjunction_unit_app_of_cohomologySupportedOn
     (hF : CohomologySupportedOn B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property
       (edsEtalePreimageComplementPoints B S hS hsq) F) :
     IsIso ((edsEtaleDerivedAdjunction B S hS hsq).unit.app F) :=
-  Adjunction.isIso_mapDerivedCategory_unit_app_of_forall _ F fun i =>
+  CategoryTheory.Adjunction.isIso_mapDerivedCategory_unit_app_of_forall _ F fun i =>
     isIso_edsEtale_unit_app_of_supportOfSheaf_subset B S hS hsq _ (hF i)
 
 /-- **The derived counit `j_!(E|_V) ⟶ E` is an isomorphism on `Hⁱ` as soon as `Hⁱ(E)` is
@@ -541,7 +544,7 @@ theorem isIso_homologyFunctor_map_edsEtaleDerivedAdjunction_counit_app
         edsComplementPoints B S hS Uo) :
     IsIso ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS W.obj W.property) i).map
       ((edsEtaleDerivedAdjunction B S hS hsq).counit.app E)) :=
-  Adjunction.isIso_homologyFunctor_map_mapDerivedCategory_counit_app _ E i
+  CategoryTheory.Adjunction.isIso_homologyFunctor_map_mapDerivedCategory_counit_app _ E i
     (isIso_edsEtale_counit_app_of_supportOfSheaf_subset B S hS hsq _ hE)
 
 /-- **The restriction to `U` of `j_!F` vanishes for `F` in `D(𝒪_V)` supported on `j^{-1}T`.** -/
@@ -552,15 +555,17 @@ theorem isZero_edsDerivedRestrictOpen_shriek_of_cohomologySupportedOn
       (edsEtalePreimageComplementPoints B S hS hsq) F) :
     IsZero ((edsDerivedRestrictOpen B S hS hsq).obj ((etaleModuleLowerShriek B S hS
       (edsEtaleHom B S hS hsq) (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory.obj F)) := by
-  refine DerivedCategory.isZero_of_forall_isZero_homology fun i => ?_
-  refine IsZero.of_iso ?_ (((etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
-      (isEtale_edsOpenHom B S hS hsq)).mapDerivedCategoryHomologyIso i).app _ ≪≫
+  refine CategoryTheory.DerivedCategory.isZero_of_forall_isZero_homology fun i => ?_
+  refine IsZero.of_iso ?_ (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
+      (isEtale_edsOpenHom B S hS hsq)) i)).app _ ≪≫
     (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
       (isEtale_edsOpenHom B S hS hsq)).mapIso
-      (((etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
-        (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategoryHomologyIso i).app F))
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleLowerShriek B S hS (edsEtaleHom B S hS hsq)
+        (isEtale_edsEtaleHom B S hS hsq)) i)).app F))
   exact isZero_edsOpen_restrict_shriek_of_supportOfSheaf_subset B S hS hsq _ (hF i)
 
 end Square
 
 end AlgebraicGeometry.Space
+end
+end Stacks

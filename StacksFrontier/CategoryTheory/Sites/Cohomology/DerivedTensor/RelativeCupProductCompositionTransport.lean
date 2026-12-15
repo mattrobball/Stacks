@@ -91,7 +91,7 @@ theorem adjunctionCupProduct_conjugate
   congr 1
   dsimp only [Functor.comp_obj, Functor.prod_obj, Functor.id_obj]
   slice_lhs 1 2 => rw [hκ]
-  slice_rhs 1 2 => rw [bifunctor_comparison_naturality A B α₂
+  slice_rhs 1 2 => rw [CategoryTheory.bifunctor_comparison_naturality A B α₂
     ((conjugateEquiv a b κ).app G) ((conjugateEquiv a b κ).app H)]
   simp only [Category.assoc]
   rw [← B.map_comp, ← B.map_comp, prod_comp, prod_comp,
@@ -105,7 +105,7 @@ section TwoMorphisms
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -127,7 +127,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [∀ (P Q : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ),
     HomologicalComplex.HasMapBifunctor P Q
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (f' : RingedToposSiteHom Y Z)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (f' : AlgebraicGeometry.RingedToposSiteHom Y Z)
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
@@ -137,7 +137,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [(pullbackOnHomotopy (f'.comp f)).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) (ComplexShape.up ℤ))]
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosf' : f'.u.IsMorphismOfSites Z.J Y.J)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosf' : (CategoryTheory.Functor.IsMorphismOfSites f'.u Z.J Y.J))
 
 /-- For
 `f : (Sh(C), 𝒪) ⟶ (Sh(C'), 𝒪')`, `f' : (Sh(C'), 𝒪') ⟶ (Sh(C''), 𝒪'')` and `K`, `L` in `D(𝒪)`
@@ -164,7 +164,7 @@ composition, `Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso_hom_app_co
   Tag 0D6D isomorphism"]
 theorem relativeCupProduct_comp_pushforwardCompIso (K L : DerivedModules X.O) :
     relativeCupProduct (f'.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf') K L ≫
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf') K L ≫
         (derivedPushforwardCompIso f f' hmosf hmosf').inv.app
           ((uncurriedDerivedTensor X).obj (K, L)) =
       (uncurriedDerivedTensor Z).map
@@ -175,12 +175,12 @@ theorem relativeCupProduct_comp_pushforwardCompIso (K L : DerivedModules X.O) :
           (derivedPushforward f').map (relativeCupProduct f hmosf K L) := by
   have key := adjunctionCupProduct_conjugate
     (DerivedPullbackOnRingedTopoi.derivedAdjunction (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf'))
     ((DerivedPullbackOnRingedTopoi.derivedAdjunction f' hmosf').comp
       (DerivedPullbackOnRingedTopoi.derivedAdjunction f hmosf))
     (uncurriedDerivedTensor Z) (uncurriedDerivedTensor X)
     (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso (f'.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f f' hmosf hmosf')).hom
     (compComparison (uncurriedDerivedTensor X) (uncurriedDerivedTensor Y)
       (uncurriedDerivedTensor Z)
       (Stacks.Sheaves.DerivedPullback.derivedPullbackTensorIso f hmosf).hom

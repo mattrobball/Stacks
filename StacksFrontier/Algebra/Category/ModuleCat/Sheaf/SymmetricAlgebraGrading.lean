@@ -58,7 +58,9 @@ The symmetric power used is `SymPow.symmetricPower`, i.e. the degree-`n` *submod
 
 @[expose] public section
 
+namespace Stacks
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 open scoped DirectSum
 
@@ -189,3 +191,4 @@ theorem symmetricPowerZeroEquiv_apply (r : R) :
   rfl
 
 end SymmetricAlgebra
+end Stacks

@@ -26,6 +26,7 @@ admissible monomorphisms, with a homotopy equivalence at each vertex.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DGCategory
@@ -526,3 +527,4 @@ public theorem exists_admissibleMono_sequence {R : Type w} [CommRing R]
       (∀ i : Fin n, g i ≫ p i.succ = p i.castSucc ≫ f i) :=
   ConeSituationIso.exists_admissibleMono_sequence A S.toConeSituationIso n x f
 end DGCategory
+end Stacks

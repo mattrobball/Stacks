@@ -64,15 +64,17 @@ about the properties of a representable morphism of Definition 65.5.1, and that 
 * [Stacks Project, Tag 02NG](https://stacks.math.columbia.edu/tag/02NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 02X3.** An algebraic space separated over `S` is quasi-separated over `S`: a
 diagonal which is a closed immersion is in particular quasi-compact. Together with the
@@ -101,7 +103,7 @@ theorem presheaf_isSeparated_inf_quasiFinite_diag_of_isQuasiSeparatedOver
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite.{u} ⊓
           @AlgebraicGeometry.LocallyOfFiniteType.{u} ⊓ @AlgebraicGeometry.QuasiCompact.{u} :
-        MorphismProperty Scheme.{u})
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (diag F) := by
   obtain ⟨hrep, hqc⟩ := hΔ
   obtain ⟨-, hsep⟩ := presheaf_isSeparated_diag B S hS F hF
@@ -121,7 +123,7 @@ theorem presheaf_isQuasiAffineHom_diag_of_isQuasiSeparatedOver
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hΔ : IsQuasiSeparatedOver B S hS F) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (diag F) :=
   MorphismProperty.relative_monotone (F := yoneda)
     (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS)
@@ -131,3 +133,4 @@ theorem presheaf_isQuasiAffineHom_diag_of_isQuasiSeparatedOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

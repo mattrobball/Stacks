@@ -83,9 +83,10 @@ these definitions.
 * [Stacks Project, Tag 02J2](https://stacks.math.columbia.edu/tag/02J2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -113,11 +114,11 @@ private theorem fromSpec_base_mem {T : Scheme.{u}} {W : T.Opens} (hW : IsAffineO
 `Λ` of `S`, has an affine open neighbourhood in `T` in which it is closed and which still maps
 into `Λ`. -/
 public theorem exists_affineOpen_isClosed_mapsTo {T S : Scheme.{u}} (f : T ⟶ S) {t₀ : T}
-    (ht₀ : IsFiniteTypePoint t₀) {Λ : S.Opens} (hΛ : f t₀ ∈ Λ) :
+    (ht₀ : AlgebraicGeometry.IsFiniteTypePoint t₀) {Λ : S.Opens} (hΛ : f t₀ ∈ Λ) :
     ∃ (V : T.Opens) (ht₀V : t₀ ∈ V),
       IsAffineOpen V ∧ IsClosed ({(⟨t₀, ht₀V⟩ : V)} : Set V) ∧ V ≤ f ⁻¹ᵁ Λ := by
-  have hmem : t₀ ∈ T.finiteTypePoints := ht₀
-  rw [T.finiteTypePoints_eq_iUnion_affineOpens] at hmem
+  have hmem : t₀ ∈ (AlgebraicGeometry.Scheme.finiteTypePoints T) := ht₀
+  rw [(AlgebraicGeometry.Scheme.finiteTypePoints_eq_iUnion_affineOpens T)] at hmem
   obtain ⟨W, x, hxc, rfl⟩ := Set.mem_iUnion.mp hmem
   have hxO : (x : T) ∈ (W.val ⊓ f ⁻¹ᵁ Λ : T.Opens) := ⟨x.property, hΛ⟩
   obtain ⟨-, ⟨V, hVaff, rfl⟩, hxV, hVsub⟩ :=
@@ -134,16 +135,16 @@ public theorem exists_affineOpen_isClosed_mapsTo {T S : Scheme.{u}} (f : T ⟶ S
 finite type point is a finite type point: the image is closed in some open of the target, and
 the preimage of that open is an open of the source in which the point is closed. -/
 public theorem isFiniteTypePoint_of_isOpenImmersion {T T' : Scheme.{u}} (f : T' ⟶ T)
-    [IsOpenImmersion f] (t : T') (ht : IsFiniteTypePoint (f.base t)) : IsFiniteTypePoint t := by
-  have hmem : f.base t ∈ T.finiteTypePoints := ht
-  rw [T.finiteTypePoints_eq_iUnion_opens] at hmem
+    [IsOpenImmersion f] (t : T') (ht : AlgebraicGeometry.IsFiniteTypePoint (f.base t)) : AlgebraicGeometry.IsFiniteTypePoint t := by
+  have hmem : f.base t ∈ (AlgebraicGeometry.Scheme.finiteTypePoints T) := ht
+  rw [(AlgebraicGeometry.Scheme.finiteTypePoints_eq_iUnion_opens T)] at hmem
   obtain ⟨V, y, hyc, hyeq⟩ := Set.mem_iUnion.mp hmem
   have htV : t ∈ f ⁻¹ᵁ V := by
     change f.base t ∈ V
     rw [← hyeq]
     exact y.property
-  change t ∈ T'.finiteTypePoints
-  rw [T'.finiteTypePoints_eq_iUnion_opens]
+  change t ∈ (AlgebraicGeometry.Scheme.finiteTypePoints T')
+  rw [(AlgebraicGeometry.Scheme.finiteTypePoints_eq_iUnion_opens T')]
   refine Set.mem_iUnion.mpr ⟨f ⁻¹ᵁ V, ⟨t, htV⟩, ?_, rfl⟩
   refine isClosed_singleton_of_isOpenEmbedding (g := fun s : (f ⁻¹ᵁ V : T'.Opens) => f.base s.val)
     (f.isOpenEmbedding.comp (f ⁻¹ᵁ V).isOpen.isOpenEmbedding_subtypeVal) (fun s => s.property)
@@ -178,7 +179,7 @@ public theorem mk_le_max_of_module_finite (A : Type u) [CommRing A] (M : Type u)
 /-- **The square-zero extension by the differentials lies in the site.** For `A` of finite type
 over `Λ` whose spectrum lies in a big fppf site, the spectrum of `A[Ω_{A/Λ}]` lies there too:
 the module of differentials is a finite `A`-module. -/
-public theorem contains_spec_squareZeroRing_differentials (B : BigFppfSite.{u}) {Λ A : Type u}
+public theorem contains_spec_squareZeroRing_differentials (B : AlgebraicGeometry.BigFppfSite.{u}) {Λ A : Type u}
     [CommRing Λ] [CommRing A] [Algebra Λ A] [Algebra.FiniteType Λ A]
     (hA : B.Contains (Spec (CommRingCat.of A))) :
     B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))) := by
@@ -202,7 +203,7 @@ public def chartOfAffineOpen {S : Scheme.{u}} {Λ : S.Opens} (hΛ : IsAffineOpen
 locally of finite type over `S` lies in an affine open `W` of `T` whose image is contained in
 an affine open `Λ` of `S`, and the point of `Spec Γ(T, W)` above `u₀` is closed. -/
 public theorem exists_affineOpen_chart_data {T S : Scheme.{u}} (f : T ⟶ S)
-    {u₀ : T} (hu₀ : IsFiniteTypePoint u₀) :
+    {u₀ : T} (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀) :
     ∃ (Λ : S.Opens) (_hΛ : IsAffineOpen Λ) (W : T.Opens) (hW : IsAffineOpen W),
       W ≤ f ⁻¹ᵁ Λ ∧ ∃ w₀ : Spec Γ(T, W),
         hW.fromSpec.base w₀ = u₀ ∧ IsClosed ({w₀} : Set (Spec Γ(T, W))) := by
@@ -219,8 +220,8 @@ public theorem exists_affineOpen_chart_data {T S : Scheme.{u}} (f : T ⟶ S)
 
 section Charted
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
   (jA : Spec (CommRingCat.of A) ⟶ B.inclusion.obj (p.obj x).left)
 
@@ -255,13 +256,13 @@ public def restrictedSiteHom : (restrictedSiteAlgebra B S hS p x hA jA).over ⟶
 
 /-- The morphism of schemes underlying `Deformation.Artin.restrictedSiteHom`. -/
 public theorem toScheme_map_restrictedSiteHom :
-    (BigFppfOver.toScheme B S hS).map (restrictedSiteHom B S hS p x hA jA) = jA :=
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (restrictedSiteHom B S hS p x hA jA) = jA :=
   B.inclusion.map_preimage (X := B.obj hA) (Y := (p.obj x).left) jA
 
 /-- **The cartesian lift to the affine open.** The object `x` restricts along the open
 immersion `Spec A ⟶ U`, and the restriction comes with an arrow to `x` whose underlying
 morphism of schemes is that open immersion. -/
-public theorem exists_restrictedLift (hp : p.IsFiberedInGroupoids) :
+public theorem exists_restrictedLift (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
     ∃ (obj : p.Fiber (restrictedSiteAlgebra B S hS p x hA jA).over) (ρ : obj.val ⟶ x),
       schemeMap (p ⋙ Over.post B.inclusion)
         (congrArg ((Over.post B.inclusion).obj) obj.property) rfl ρ = jA := by
@@ -294,8 +295,8 @@ end Charted
 
 section Data
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
 
 /-- **The output of the geometric reduction at the start of Stacks 07YU**: an affine chart
 `Spec Λ ⊆ S`, a `Λ`-algebra `A` of finite type whose spectrum lies in the site, an open
@@ -331,7 +332,7 @@ attribute [instance] ChartedData.commRing ChartedData.algebra ChartedData.finite
 public theorem exists_chartedData
     (hT : B.Contains (B.inclusion.obj (p.obj x).left))
     [LocallyOfFiniteType (B.inclusion.map (p.obj x).hom)]
-    (u₀ : B.inclusion.obj (p.obj x).left) (hu₀ : IsFiniteTypePoint u₀) :
+    (u₀ : B.inclusion.obj (p.obj x).left) (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀) :
     ∃ (D : ChartedData B S hS p x) (w₀ : Spec (CommRingCat.of D.ring)),
       D.immersion.base w₀ = u₀ ∧ IsClosed ({w₀} : Set (Spec (CommRingCat.of D.ring))) := by
   obtain ⟨Λ, hΛ, W, hW, hWΛ, w₀, hw₀, hw₀c⟩ :=
@@ -344,9 +345,9 @@ public theorem exists_chartedData
             immersion := hW.fromSpec
             mapsIntoAffineOpen := ?_
             factorization := ?_ }, w₀, hw₀, hw₀c⟩
-  · change (Spec Γ(B.inclusion.obj (p.obj x).left, W)).size < B.cutoff
-    rw [← Scheme.size_congr hW.isoSpec]
-    exact (Scheme.size_coe_opens_le _ W).trans_lt hT
+  · change (AlgebraicGeometry.Scheme.size (Spec Γ(B.inclusion.obj (p.obj x).left, W))) < B.cutoff
+    rw [← AlgebraicGeometry.Scheme.size_congr hW.isoSpec]
+    exact (AlgebraicGeometry.Scheme.size_coe_opens_le _ W).trans_lt hT
   · exact ⟨Λ, hΛ, fun y => hWΛ (fromSpec_base_mem hW y)⟩
   · exact IsAffineOpen.SpecMap_appLE_fromSpec (B.inclusion.map (p.obj x).hom) hΛ hW hWΛ
 
@@ -370,3 +371,4 @@ end Data
 end Deformation.Artin
 
 end
+end Stacks

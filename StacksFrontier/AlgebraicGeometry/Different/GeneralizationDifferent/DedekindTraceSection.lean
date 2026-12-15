@@ -583,7 +583,7 @@ theorem generalizedDifferent_eq_unitSubmodule_of_isAffine (ω : RelativeDualizin
     (τ : GeneralizedTraceSection ω) :
     letI : Algebra Γ(X, ⊤) Γ(Y, ⊤) := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
     generalizedDifferent ω τ =
-      (Scheme.IdealSheafData.ofIdealTop (dedekindDifferentIdeal setup)).unitSubmodule := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (Scheme.IdealSheafData.ofIdealTop (dedekindDifferentIdeal setup))) := by
   let : Algebra Γ(X, ⊤) Γ(Y, ⊤) := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
   let : Module.Finite Γ(X, ⊤) Γ(Y, ⊤) := setup.finite
   have hT := (forall_isTraceSectionOn_iff ω τ.sect setup).mp τ.isTraceElement_localEquiv

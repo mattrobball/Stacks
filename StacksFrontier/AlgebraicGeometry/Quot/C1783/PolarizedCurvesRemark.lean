@@ -67,13 +67,15 @@ along a scheme-valued point is an algebraic stack, smooth over that scheme.
 * [Stacks Project, Tag 0D58](https://stacks.math.columbia.edu/tag/0D58)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -91,7 +93,7 @@ private theorem isAlgebraicStack_polarizedFiberedCategory :
     rw [← polarizedSliceProjection_eq B]
     exact (isAlgebraicStack_polarizedStack.{u, w} B).1
   exact Stack.isAlgebraicStack_of_equivalenceOver B _ hZ
-    (Functor.equivalenceOver_uliftHom.{u, u + 1, u, u + 1, u + 1}
+    (CategoryTheory.Functor.equivalenceOver_uliftHom.{u, u + 1, u, u + 1, u + 1}
       (polarizedProjection B ⋙ schemeOverIntegers B)) h
 
 /-- PolarizedCurves is an algebraic stack: its projection to `𝒫olarized` is representable by
@@ -109,13 +111,13 @@ private theorem nonempty_equivalenceOver_baseChange_forgetPolarization
     (z : BigFppfOver B Z.left.obj Z.left.property ⥤ (curvesFiberedCategory B hZ).val.obj)
     (hz : z ⋙ (curvesFiberedCategory B hZ).val.p = Over.map Z.hom) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.structureFunctor (Over.map Z.hom)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom)
         (polarizedProjection B ⋙ schemeOverIntegers B)
         (cartesianProperFlatProjection B integerBase hZ)
         (z ⋙ curvesToCartesianProperFlat B hZ) (forgetPolarization B))
-      (TwoFibreProductOver.structureFunctor (Over.map Z.hom)
+      (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom)
         (polarizedCurvesUnconditional B hZ).val.p (curvesFiberedCategory B hZ).val.p z
-        (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
           (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).snd))) :=
   let ⟨e₁⟩ := nonempty_equivalenceOver_baseChange_polarizedUp B hZ
     (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B) Z
@@ -131,7 +133,7 @@ private theorem isAlgebraicStack_baseChange_polarizedCurvesSmallToCurvesSmall
     (z : BigFppfOver B Z.left.obj Z.left.property ⥤ (curvesSmall B hZ).val.obj)
     (hz : z ⋙ (curvesSmall B hZ).val.p = Over.map Z.hom) :
     Stack.IsAlgebraicStack.{u, w} B integerBase hZ
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (Stack.schemeSliceMap B integerBase hZ Z z hz)
         (polarizedCurvesSmallToCurvesSmall B hZ
           (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B))).pt.val :=
@@ -189,20 +191,20 @@ theorem polarizedCurvesToCurves_isAlgebraic_smooth_surjective :
       (z : BigFppfOver B Z.left.obj Z.left.property ⥤ (curvesFiberedCategory B hZ).val.obj),
       z ⋙ (curvesFiberedCategory B hZ).val.p = Over.map Z.hom →
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.structureFunctor (Over.map Z.hom)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom)
           (polarizedProjection B ⋙ schemeOverIntegers B)
           (cartesianProperFlatProjection B integerBase hZ)
           (z ⋙ curvesToCartesianProperFlat B hZ) (forgetPolarization B))
-        (TwoFibreProductOver.structureFunctor (Over.map Z.hom)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map Z.hom)
           (polarizedCurvesUnconditional B hZ).val.p (curvesFiberedCategory B hZ).val.p z
-          (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
             (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).snd)))) ∧
     -- (4) `PolarizedCurves ⟶ 𝒞urves` is algebraic
     (∀ (Z : BigFppfOver B integerBase hZ)
       (z : BigFppfOver B Z.left.obj Z.left.property ⥤ (curvesSmall B hZ).val.obj)
       (hz : z ⋙ (curvesSmall B hZ).val.p = Over.map Z.hom),
       Stack.IsAlgebraicStack.{u, w} B integerBase hZ
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (Stack.schemeSliceMap B integerBase hZ Z z hz)
           (polarizedCurvesSmallToCurvesSmall B hZ
             (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B))).pt.val) ∧
@@ -212,20 +214,20 @@ theorem polarizedCurvesToCurves_isAlgebraic_smooth_surjective :
       (hz : z ⋙ (curvesSmall B hZ).val.p = Over.map Z.hom),
       Stack.HasPropertyOnSomeSmoothDiagram B integerBase hZ
         (fun _ _ h => Space.IsSmooth B integerBase hZ h)
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (Stack.schemeSliceMap B integerBase hZ Z z hz)
           (polarizedCurvesSmallToCurvesSmall B hZ
             (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B))).fst) ∧
     -- (6) `PolarizedCurves ⟶ 𝒞urves` is surjective
     (Stack.IsSurjectiveOnObjects B integerBase hZ
         (polarizedCurvesUnconditional B hZ).val.p (curvesFiberedCategory B hZ).val.p
-        (CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSquare B hZ
           (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).snd) ∧
       Stack.IsSurjectiveOnObjects B integerBase hZ
         (polarizedCurvesSmall B hZ
           (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).val.p
         (curvesSmall B hZ).val.p
-        (CatFiberedInGroupoids.homFunctor (polarizedCurvesSmallToCurvesSmall B hZ
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (polarizedCurvesSmallToCurvesSmall B hZ
           (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B))) ∧
       ∃ (hX : Stack.IsAlgebraicStack.{u, w} B integerBase hZ
           (polarizedCurvesUnconditional B hZ).val)
@@ -245,9 +247,9 @@ theorem polarizedCurvesToCurves_isAlgebraic_smooth_surjective :
         (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)).val :=
       (isAlgebraicStack_polarizedCurvesSmall_iff B hZ _).2
         (isAlgebraicStack_polarizedCurvesUnconditional B hZ)
-    have h𝒴 : (curvesSmall B hZ).val.p.IsStack (BigFppfOver.topology B integerBase hZ) :=
-      (BasedCategory.isStack_iff_of_equivalence
-        (curvesSmallEquivalenceOver B hZ).toBasedEquivalence
+    have h𝒴 : (CategoryTheory.Functor.IsStack (curvesSmall B hZ).val.p (BigFppfOver.topology B integerBase hZ)) :=
+      (CategoryTheory.BasedCategory.isStack_iff_of_equivalence
+        (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (curvesSmallEquivalenceOver B hZ))
         (BigFppfOver.topology B integerBase hZ)).1 (curvesProjectionOver_isStack B hZ)
     exact (isAlgebraicStack_curvesSmall_iff B hZ).1
       (Stack.isAlgebraicStack_of_smooth_surjective_algebraicMorphism B integerBase hZ
@@ -273,3 +275,4 @@ theorem polarizedCurvesToCurves_isAlgebraic_smooth_surjective :
 end AlgebraicGeometry
 
 end
+end Stacks

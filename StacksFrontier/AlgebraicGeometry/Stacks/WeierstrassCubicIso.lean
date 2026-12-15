@@ -75,13 +75,15 @@ on total spaces: in `familyOfMapIso_changeIso`, the base change of `changeIso γ
 * [Stacks Project, Tag 01N2](https://stacks.math.columbia.edu/tag/01N2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MvPolynomial TensorProduct
+open _root_.CategoryTheory _root_.MvPolynomial _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -93,9 +95,9 @@ variable {R : Type u} [CommRing R]
 `x ↦ u²x + rz`, `y ↦ u³y + u²sx + tz`, `z ↦ z`. -/
 def substOf (γ : WeierstrassCurve.VariableChange R) :
     MvPolynomial (Fin 3) R →ₐ[R] MvPolynomial (Fin 3) R :=
-  aeval ![MvPolynomial.C ((γ.u : R) ^ 2) * X 0 + MvPolynomial.C γ.r * X 2,
-    MvPolynomial.C ((γ.u : R) ^ 3) * X 1 + MvPolynomial.C ((γ.u : R) ^ 2 * γ.s) * X 0 +
-      MvPolynomial.C γ.t * X 2, X 2]
+  aeval ![MvPolynomial.C ((γ.u : R) ^ 2) * _root_.MvPolynomial.X 0 + MvPolynomial.C γ.r * _root_.MvPolynomial.X 2,
+    MvPolynomial.C ((γ.u : R) ^ 3) * _root_.MvPolynomial.X 1 + MvPolynomial.C ((γ.u : R) ^ 2 * γ.s) * _root_.MvPolynomial.X 0 +
+      MvPolynomial.C γ.t * _root_.MvPolynomial.X 2, _root_.MvPolynomial.X 2]
 
 /-- The coordinate change `γ` carries the Weierstrass cubic of `C` to `u⁶` times the Weierstrass
 cubic of `γ • C`. -/
@@ -133,9 +135,9 @@ form. -/
 theorem isHomogeneous_substOf (γ : WeierstrassCurve.VariableChange R) {n : ℕ}
     {p : MvPolynomial (Fin 3) R} (hp : p.IsHomogeneous n) : (substOf γ p).IsHomogeneous n := by
   have h := hp.aeval (n := 1) (τ := Fin 3)
-    (![MvPolynomial.C ((γ.u : R) ^ 2) * X 0 + MvPolynomial.C γ.r * X 2,
-      MvPolynomial.C ((γ.u : R) ^ 3) * X 1 + MvPolynomial.C ((γ.u : R) ^ 2 * γ.s) * X 0 +
-        MvPolynomial.C γ.t * X 2, X 2]) fun i => by
+    (![MvPolynomial.C ((γ.u : R) ^ 2) * _root_.MvPolynomial.X 0 + MvPolynomial.C γ.r * _root_.MvPolynomial.X 2,
+      MvPolynomial.C ((γ.u : R) ^ 3) * _root_.MvPolynomial.X 1 + MvPolynomial.C ((γ.u : R) ^ 2 * γ.s) * _root_.MvPolynomial.X 0 +
+        MvPolynomial.C γ.t * _root_.MvPolynomial.X 2, _root_.MvPolynomial.X 2]) fun i => by
     fin_cases i
     · exact (isHomogeneous_C_mul_X _ _).add (isHomogeneous_C_mul_X _ _)
     · exact ((isHomogeneous_C_mul_X _ _).add (isHomogeneous_C_mul_X _ _)).add
@@ -153,11 +155,11 @@ theorem substOf_inv_comp (γ : WeierstrassCurve.VariableChange R) :
   refine MvPolynomial.algHom_ext fun i => ?_
   fin_cases i <;>
     simp [substOf, WeierstrassCurve.VariableChange.inv_def]
-  · linear_combination (X 0 - MvPolynomial.C γ.r * X 2) * pow_mul_pow_eq_one 2 hU
-  · linear_combination (X 1 + (MvPolynomial.C γ.r * MvPolynomial.C γ.s - MvPolynomial.C γ.t) *
-      X 2) * pow_mul_pow_eq_one 3 hU - MvPolynomial.C γ.s * X 0 *
+  · linear_combination (_root_.MvPolynomial.X 0 - MvPolynomial.C γ.r * _root_.MvPolynomial.X 2) * pow_mul_pow_eq_one 2 hU
+  · linear_combination (_root_.MvPolynomial.X 1 + (MvPolynomial.C γ.r * MvPolynomial.C γ.s - MvPolynomial.C γ.t) *
+      _root_.MvPolynomial.X 2) * pow_mul_pow_eq_one 3 hU - MvPolynomial.C γ.s * _root_.MvPolynomial.X 0 *
       (pow_mul_pow_eq_one 3 hU - pow_mul_pow_eq_one 2 hU) -
-      MvPolynomial.C γ.r * MvPolynomial.C γ.s * X 2 * pow_mul_pow_eq_one 2 hU
+      MvPolynomial.C γ.r * MvPolynomial.C γ.s * _root_.MvPolynomial.X 2 * pow_mul_pow_eq_one 2 hU
 
 /-- The substitution of `γ` undoes the substitution of `γ⁻¹`. -/
 theorem substOf_comp_inv (γ : WeierstrassCurve.VariableChange R) :
@@ -282,7 +284,7 @@ theorem irrelevant_le_map_changeInvHom (γ : WeierstrassCurve.VariableChange R)
 /-- The morphism `E_{γ • C} ⟶ E_C` of plane cubics induced by the coordinate change `γ`. -/
 def changeMap (γ : WeierstrassCurve.VariableChange R) (C : WeierstrassCurve R) :
     projOf (γ • C) ⟶ projOf C :=
-  Proj.map (changeHom γ C) (irrelevant_le_map_changeHom γ C)
+  AlgebraicGeometry.Proj.map (changeHom γ C) (irrelevant_le_map_changeHom γ C)
 
 /-- The morphism of plane cubics induced by a coordinate change is an isomorphism, with inverse
 induced by `changeInvHom γ C`. -/
@@ -294,10 +296,10 @@ instance isIso_changeMap (γ : WeierstrassCurve.VariableChange R) (C : Weierstra
 /-- The morphism of plane cubics induced by a coordinate change lies over `Spec R`. -/
 theorem changeMap_projectionOf (γ : WeierstrassCurve.VariableChange R) (C : WeierstrassCurve R) :
     changeMap γ C ≫ projectionOf C = projectionOf (γ • C) := by
-  change Proj.map (changeHom γ C) (irrelevant_le_map_changeHom γ C) ≫
-      Proj.toSpecZero (gradingOf C) ≫ Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) =
-    Proj.toSpecZero (gradingOf (γ • C)) ≫ Spec.map (CommRingCat.ofHom (toGradingZeroOf (γ • C)))
-  rw [Proj.map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, changeHom,
+  change AlgebraicGeometry.Proj.map (changeHom γ C) (irrelevant_le_map_changeHom γ C) ≫
+      AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) =
+    AlgebraicGeometry.Proj.toSpecZero (gradingOf (γ • C)) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf (γ • C)))
+  rw [Proj.map_toSpecZero_assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, changeHom,
     gradedZeroRingHom_coordHom_comp _ _ (RingHom.id R) (fun a => (substOf γ).commutes a),
     RingHom.comp_id]
 
@@ -331,16 +333,16 @@ theorem zeroOf_changeMap (γ : WeierstrassCurve.VariableChange R) (C : Weierstra
     rw [← Ideal.map_map]
     refine top_unique ((map_irrelevant_eq_top_of (γ • C)).symm.le.trans (Ideal.map_mono ?_))
     exact irrelevant_le_map_changeHom γ C
-  change Proj.fromOfGlobalSections (gradingOf (γ • C)) (evalZeroGlobalOf (γ • C))
+  change AlgebraicGeometry.Proj.fromOfGlobalSections (gradingOf (γ • C)) (evalZeroGlobalOf (γ • C))
       (map_irrelevant_eq_top_of (γ • C)) ≫
-      Proj.map (changeHom γ C) (irrelevant_le_map_changeHom γ C) =
-    Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C) (map_irrelevant_eq_top_of C)
+      AlgebraicGeometry.Proj.map (changeHom γ C) (irrelevant_le_map_changeHom γ C) =
+    AlgebraicGeometry.Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C) (map_irrelevant_eq_top_of C)
   rw [Proj.fromOfGlobalSections_comp_map _ _ _ _ hfφ]
   refine (Proj.fromOfGlobalSections_congr_unit _ _ _
-    (Units.map (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom.toMonoidHom (γ.u ^ 3)) ?_ _ _).symm
+    (Units.map (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom.toMonoidHom (γ.u ^ 3)) ?_ _ _).symm
   intro d a ha
   obtain ⟨p, hp, rfl⟩ := (Stacks.HomogeneousIdeal.mem_quotientGrading_iff _ a).mp ha
-  change (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
       (evalZeroOf (γ • C) (changeHom γ C (Ideal.Quotient.mk _ p))) = _
   rw [evalZeroOf_changeHom γ C hp]
   simp [evalZeroGlobalOf]
@@ -408,47 +410,47 @@ theorem irrelevant_le_map_mapHom (C : WeierstrassCurve R) (φ : R →+* S) :
 /-- The morphism `E_{C.map φ} ⟶ E_C` of plane cubics induced by the change of coefficients along
 `φ : R →+* S`. -/
 def mapMap (C : WeierstrassCurve R) (φ : R →+* S) : projOf (C.map φ) ⟶ projOf C :=
-  Proj.map (mapHom C φ) (irrelevant_le_map_mapHom C φ)
+  AlgebraicGeometry.Proj.map (mapHom C φ) (irrelevant_le_map_mapHom C φ)
 
 /-- `mapMap C φ` lies over `Spec S ⟶ Spec R`. -/
 theorem mapMap_projectionOf (C : WeierstrassCurve R) (φ : R →+* S) :
     mapMap C φ ≫ projectionOf C =
-      projectionOf (C.map φ) ≫ Spec.map (CommRingCat.ofHom φ) := by
-  change Proj.map (mapHom C φ) (irrelevant_le_map_mapHom C φ) ≫
-      Proj.toSpecZero (gradingOf C) ≫ Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) =
-    (Proj.toSpecZero (gradingOf (C.map φ)) ≫
-      Spec.map (CommRingCat.ofHom (toGradingZeroOf (C.map φ)))) ≫ Spec.map (CommRingCat.ofHom φ)
-  rw [Proj.map_toSpecZero_assoc, Category.assoc, ← Spec.map_comp, ← Spec.map_comp,
+      projectionOf (C.map φ) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) := by
+  change AlgebraicGeometry.Proj.map (mapHom C φ) (irrelevant_le_map_mapHom C φ) ≫
+      AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) =
+    (AlgebraicGeometry.Proj.toSpecZero (gradingOf (C.map φ)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf (C.map φ)))) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+  rw [Proj.map_toSpecZero_assoc, Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, mapHom,
     gradedZeroRingHom_coordHom_comp _ _ φ (fun a => MvPolynomial.map_C φ a)]
 
 /-- `mapMap C φ` carries the section `(0 : 1 : 0)` of `E_{C.map φ}` to the section `(0 : 1 : 0)` of
 `E_C` pulled back along `Spec S ⟶ Spec R`. -/
 theorem zeroOf_mapMap (C : WeierstrassCurve R) (φ : R →+* S) :
-    zeroOf (C.map φ) ≫ mapMap C φ = Spec.map (CommRingCat.ofHom φ) ≫ zeroOf C := by
+    zeroOf (C.map φ) ≫ mapMap C φ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ zeroOf C := by
   have hring : (evalZeroGlobalOf (C.map φ)).comp (mapHom C φ).toRingHom =
-      (Spec.map (CommRingCat.ofHom φ)).appTop.hom.comp (evalZeroGlobalOf C) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).appTop.hom.comp (evalZeroGlobalOf C) := by
     refine Ideal.Quotient.ringHom_ext (RingHom.ext fun p => ?_)
     have h := congrArg (fun g => g.hom (evalZeroOf C (Ideal.Quotient.mk _ p)))
-      (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
+      (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
     simp only [RingHom.comp_apply, evalZeroGlobalOf, ← h]
     congr 1
-    change eval ![0, 1, 0] (MvPolynomial.map φ p) = φ (eval ![0, 1, 0] p)
+    change _root_.MvPolynomial.eval ![0, 1, 0] (MvPolynomial.map φ p) = φ (_root_.MvPolynomial.eval ![0, 1, 0] p)
     have hpt : (φ ∘ ![0, 1, 0] : Fin 3 → S) = ![0, 1, 0] := by
       funext i
       fin_cases i <;> simp
-    rw [eval_map, eval, coe_eval₂Hom, eval₂_comp_left, hpt]
+    rw [_root_.MvPolynomial.eval_map, _root_.MvPolynomial.eval, coe_eval₂Hom, eval₂_comp_left, hpt]
     rfl
   have hfφ : (HomogeneousIdeal.irrelevant (gradingOf C)).toIdeal.map
       ((evalZeroGlobalOf (C.map φ)).comp (mapHom C φ).toRingHom) = ⊤ := by
     rw [hring]
     exact Proj.map_irrelevant_comp_appTop_eq_top (gradingOf C) _ _ (map_irrelevant_eq_top_of C)
-  change Proj.fromOfGlobalSections (gradingOf (C.map φ)) (evalZeroGlobalOf (C.map φ))
+  change AlgebraicGeometry.Proj.fromOfGlobalSections (gradingOf (C.map φ)) (evalZeroGlobalOf (C.map φ))
       (map_irrelevant_eq_top_of (C.map φ)) ≫
-      Proj.map (mapHom C φ) (irrelevant_le_map_mapHom C φ) =
-    Spec.map (CommRingCat.ofHom φ) ≫
-      Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C) (map_irrelevant_eq_top_of C)
+      AlgebraicGeometry.Proj.map (mapHom C φ) (irrelevant_le_map_mapHom C φ) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫
+      AlgebraicGeometry.Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C) (map_irrelevant_eq_top_of C)
   rw [Proj.fromOfGlobalSections_comp_map _ _ _ _ hfφ,
     Proj.comp_fromOfGlobalSections (gradingOf C) _ _ _ (hring ▸ hfφ)]
   exact Proj.fromOfGlobalSections_congr hring _ _
@@ -513,25 +515,25 @@ theorem fromModuleGrading_comp_toModuleGrading :
   GradedRingHom.ext fun _ => rfl
 
 /-- `Proj` of the two gradings of the homogeneous coordinate ring are the same scheme. -/
-def moduleGradingIso : Proj (moduleGradingOf C) ≅ projOf C where
-  hom := Proj.map (toModuleGrading C) (irrelevant_le_map_toModuleGrading C)
-  inv := Proj.map (fromModuleGrading C) (irrelevant_le_map_fromModuleGrading C)
+def moduleGradingIso : AlgebraicGeometry.Proj (moduleGradingOf C) ≅ projOf C where
+  hom := AlgebraicGeometry.Proj.map (toModuleGrading C) (irrelevant_le_map_toModuleGrading C)
+  inv := AlgebraicGeometry.Proj.map (fromModuleGrading C) (irrelevant_le_map_fromModuleGrading C)
   hom_inv_id :=
-    (Proj.map_comp (fromModuleGrading C) (toModuleGrading C) _ _).symm.trans
-      ((Proj.map_congr (toModuleGrading_comp_fromModuleGrading C) _ (by simp)).trans Proj.map_id)
+    (AlgebraicGeometry.Proj.map_comp (fromModuleGrading C) (toModuleGrading C) _ _).symm.trans
+      ((Proj.map_congr (toModuleGrading_comp_fromModuleGrading C) _ (by simp)).trans AlgebraicGeometry.Proj.map_id)
   inv_hom_id :=
-    (Proj.map_comp (toModuleGrading C) (fromModuleGrading C) _ _).symm.trans
-      ((Proj.map_congr (fromModuleGrading_comp_toModuleGrading C) _ (by simp)).trans Proj.map_id)
+    (AlgebraicGeometry.Proj.map_comp (toModuleGrading C) (fromModuleGrading C) _ _).symm.trans
+      ((Proj.map_congr (fromModuleGrading_comp_toModuleGrading C) _ (by simp)).trans AlgebraicGeometry.Proj.map_id)
 
 /-- Under `moduleGradingIso C`, the projection of the plane cubic to `Spec R` is the structure
 morphism of `Proj (moduleGradingOf C)` over `Spec R` through its degree-zero part. -/
 theorem moduleGradingIso_hom_projectionOf :
     (moduleGradingIso C).hom ≫ projectionOf C =
-      Proj.toSpecZero (moduleGradingOf C) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R ↥(moduleGradingOf C 0))) := by
-  change Proj.map (toModuleGrading C) (irrelevant_le_map_toModuleGrading C) ≫
-      Proj.toSpecZero (gradingOf C) ≫ Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) = _
-  rw [Proj.map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      AlgebraicGeometry.Proj.toSpecZero (moduleGradingOf C) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥(moduleGradingOf C 0))) := by
+  change AlgebraicGeometry.Proj.map (toModuleGrading C) (irrelevant_le_map_toModuleGrading C) ≫
+      AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) = _
+  rw [Proj.map_toSpecZero_assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
 
 end ModuleGrading
@@ -678,7 +680,7 @@ theorem irrelevant_le_map_baseChangeGradedInv :
 of an `R`-algebra `S`. -/
 theorem isPullback_mapMap_algebraMap :
     IsPullback (mapMap C (algebraMap R S)) (projectionOf (C.map (algebraMap R S)))
-      (projectionOf C) (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
+      (projectionOf C) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
   have he := irrelevant_le_map_baseChangeGradedHom C S
   have he' := irrelevant_le_map_baseChangeGradedInv C S
   have hf := HomogeneousIdeal.irrelevant_le_map_comp (irrelevant_le_map_fromModuleGrading C)
@@ -687,7 +689,7 @@ theorem isPullback_mapMap_algebraMap :
     (baseChangeGradedInv_comp_hom C S) (baseChangeGradedHom_comp_inv C S)
     (mapHom_comp_fromModuleGrading_eq C S)
   refine H.of_iso (Iso.refl _) (moduleGradingIso C) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
-  · rw [Proj.map_comp (fromModuleGrading C) (mapHom C (algebraMap R S))
+  · rw [AlgebraicGeometry.Proj.map_comp (fromModuleGrading C) (mapHom C (algebraMap R S))
       (irrelevant_le_map_fromModuleGrading C) (irrelevant_le_map_mapHom C (algebraMap R S)),
       Category.assoc]
     change mapMap C (algebraMap R S) ≫ (moduleGradingIso C).inv ≫ (moduleGradingIso C).hom = _
@@ -695,8 +697,8 @@ theorem isPullback_mapMap_algebraMap :
     exact (Category.id_comp _).symm
   · rw [Iso.refl_hom, Category.comp_id]
     refine Eq.trans ?_ (Category.id_comp (projectionOf (C.map (algebraMap R S)))).symm
-    change _ = Proj.toSpecZero (gradingOf (C.map (algebraMap R S))) ≫
-      Spec.map (CommRingCat.ofHom (toGradingZeroOf (C.map (algebraMap R S))))
+    change _ = AlgebraicGeometry.Proj.toSpecZero (gradingOf (C.map (algebraMap R S))) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf (C.map (algebraMap R S))))
     have hring : (baseChangeGradedHom C S).gradedZeroRingHom.comp
         (algebraMap S ↥(Stacks.ProjBaseChange.grading (moduleGradingOf C) S 0)) =
         toGradingZeroOf (C.map (algebraMap R S)) := by
@@ -704,7 +706,7 @@ theorem isPullback_mapMap_algebraMap :
       have h := baseChangeEquiv_tmul C S s 1
       rw [map_one, map_one, mul_one] at h
       exact h
-    rw [Proj.map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, hring]
+    rw [Proj.map_toSpecZero_assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hring]
   · rw [Iso.refl_hom, Category.comp_id, moduleGradingIso_hom_projectionOf]
   · simp
 
@@ -721,14 +723,14 @@ formed by `mapMap C φ : E_{C.map φ} ⟶ E_C`, the two projections and
 `Spec S ⟶ Spec R` is cartesian. -/
 theorem isPullback_mapMap (C : WeierstrassCurve R) (φ : R →+* S) :
     IsPullback (mapMap C φ) (projectionOf (C.map φ)) (projectionOf C)
-      (Spec.map (CommRingCat.ofHom φ)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
   let _ := φ.toAlgebra
   exact isPullback_mapMap_algebraMap C S
 
 /-- **The base change of the plane cubic of `C` along `Spec S ⟶ Spec R` is the plane cubic of
 `C.map φ`**, as pointed families over `Spec S`. -/
 def familyOfMapIso (C : WeierstrassCurve R) (φ : R →+* S) :
-    FamilyIso ((familyOf C).pullback (Spec.map (CommRingCat.ofHom φ))) (familyOf (C.map φ)) where
+    FamilyIso ((familyOf C).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) (familyOf (C.map φ)) where
   iso := (isPullback_mapMap C φ).isoPullback.symm
   iso_map := (isPullback_mapMap C φ).isoPullback_inv_snd
   zero_iso := by
@@ -746,7 +748,7 @@ def familyOfMapIso (C : WeierstrassCurve R) (φ : R →+* S) :
 @[reassoc]
 theorem familyOfMapIso_hom_mapMap (C : WeierstrassCurve R) (φ : R →+* S) :
     (familyOfMapIso C φ).iso.hom ≫ mapMap C φ =
-      Limits.pullback.fst (familyOf C).map (Spec.map (CommRingCat.ofHom φ)) :=
+      Limits.pullback.fst (familyOf C).map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :=
   (isPullback_mapMap C φ).isoPullback_inv_fst
 
 /-- `familyOfMapIso C φ` followed by the projection of `E_{C.map φ}` is the second projection of
@@ -754,7 +756,7 @@ the pullback. -/
 @[reassoc]
 theorem familyOfMapIso_hom_projectionOf (C : WeierstrassCurve R) (φ : R →+* S) :
     (familyOfMapIso C φ).iso.hom ≫ projectionOf (C.map φ) =
-      Limits.pullback.snd (familyOf C).map (Spec.map (CommRingCat.ofHom φ)) :=
+      Limits.pullback.snd (familyOf C).map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) :=
   (familyOfMapIso C φ).iso_map
 
 /-- The inverse of `familyOfMapIso C φ` followed by the first projection of the pullback is
@@ -762,7 +764,7 @@ theorem familyOfMapIso_hom_projectionOf (C : WeierstrassCurve R) (φ : R →+* S
 @[reassoc]
 theorem familyOfMapIso_inv_fst (C : WeierstrassCurve R) (φ : R →+* S) :
     (familyOfMapIso C φ).iso.inv ≫
-      Limits.pullback.fst (familyOf C).map (Spec.map (CommRingCat.ofHom φ)) = mapMap C φ :=
+      Limits.pullback.fst (familyOf C).map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) = mapMap C φ :=
   (isPullback_mapMap C φ).isoPullback_hom_fst
 
 /-- The inverse of `familyOfMapIso C φ` followed by the second projection of the pullback is the
@@ -770,7 +772,7 @@ projection of `E_{C.map φ}`. -/
 @[reassoc]
 theorem familyOfMapIso_inv_snd (C : WeierstrassCurve R) (φ : R →+* S) :
     (familyOfMapIso C φ).iso.inv ≫
-      Limits.pullback.snd (familyOf C).map (Spec.map (CommRingCat.ofHom φ)) =
+      Limits.pullback.snd (familyOf C).map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) =
         projectionOf (C.map φ) :=
   (isPullback_mapMap C φ).isoPullback_hom_snd
 
@@ -853,8 +855,8 @@ theorem map_eq_eqToHom_comp_map {C : WeierstrassCurve R} {D D' : WeierstrassCurv
       (HomogeneousIdeal.irrelevant (gradingOf C)).map f)
     (k' : HomogeneousIdeal.irrelevant (gradingOf D') ≤
       (HomogeneousIdeal.irrelevant (gradingOf C)).map f') :
-    (Proj.map f k : projOf D ⟶ projOf C) =
-      eqToHom (congrArg projOf h.symm) ≫ (Proj.map f' k' : projOf D' ⟶ projOf C) := by
+    (AlgebraicGeometry.Proj.map f k : projOf D ⟶ projOf C) =
+      eqToHom (congrArg projOf h.symm) ≫ (AlgebraicGeometry.Proj.map f' k' : projOf D' ⟶ projOf C) := by
   subst h hf hf'
   exact (Category.id_comp _).symm
 
@@ -868,15 +870,15 @@ theorem mapMap_changeMap (γ : WeierstrassCurve.VariableChange R) (C : Weierstra
       eqToHom (congrArg projOf (WeierstrassCurve.map_variableChange C γ ψ).symm) ≫
         changeMap (γ.map ψ) (C.map ψ) ≫ mapMap C ψ := by
   have e₁ : mapMap (γ • C) ψ ≫ changeMap γ C =
-      Proj.map ((mapHom (γ • C) ψ).comp (changeHom γ C))
+      AlgebraicGeometry.Proj.map ((mapHom (γ • C) ψ).comp (changeHom γ C))
         (HomogeneousIdeal.irrelevant_le_map_comp (irrelevant_le_map_changeHom γ C)
           (irrelevant_le_map_mapHom (γ • C) ψ)) :=
-    (Proj.map_comp _ _ _ _).symm
+    (AlgebraicGeometry.Proj.map_comp _ _ _ _).symm
   have e₂ : changeMap (γ.map ψ) (C.map ψ) ≫ mapMap C ψ =
-      Proj.map ((changeHom (γ.map ψ) (C.map ψ)).comp (mapHom C ψ))
+      AlgebraicGeometry.Proj.map ((changeHom (γ.map ψ) (C.map ψ)).comp (mapHom C ψ))
         (HomogeneousIdeal.irrelevant_le_map_comp (irrelevant_le_map_mapHom C ψ)
           (irrelevant_le_map_changeHom (γ.map ψ) (C.map ψ))) :=
-    (Proj.map_comp _ _ _ _).symm
+    (AlgebraicGeometry.Proj.map_comp _ _ _ _).symm
   rw [e₁, e₂]
   exact map_eq_eqToHom_comp_map (WeierstrassCurve.map_variableChange C γ ψ) _
     (map_substOf_cubicOf_mem γ C ψ) (map_substOf_cubicOf_mem_map_smul γ C ψ) _ _
@@ -889,7 +891,7 @@ sides, is `changeIso (γ.map ψ) (C.map ψ)` preceded by the identification of t
 theorem familyOfMapIso_changeIso (γ : WeierstrassCurve.VariableChange R)
     (C : WeierstrassCurve R) (ψ : R →+* S) :
     (familyOfMapIso (γ • C) ψ).iso.inv ≫
-        ((changeIso γ C).pullback (Spec.map (CommRingCat.ofHom ψ))).iso.hom ≫
+        ((changeIso γ C).pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ))).iso.hom ≫
           (familyOfMapIso C ψ).iso.hom =
       eqToHom (congrArg projOf (WeierstrassCurve.map_variableChange C γ ψ).symm) ≫
         (changeIso (γ.map ψ) (C.map ψ)).iso.hom := by
@@ -911,3 +913,4 @@ end Naturality
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 end
+end Stacks

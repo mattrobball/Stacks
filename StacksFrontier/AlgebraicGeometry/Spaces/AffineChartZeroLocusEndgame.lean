@@ -37,15 +37,17 @@ dies in `Γ(T, ⊤)`.
 * [Stacks Project, Tag 083L](https://stacks.math.columbia.edu/tag/083L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every object `U` of the big fppf category over `S` has an affine cover inside that category
 along which containment of an ideal in the kernel on global functions is detected: for a morphism
@@ -53,21 +55,21 @@ along which containment of an ideal in the kernel on global functions is detecte
 `I ≤ \ker(Γ(V, ⊤) ⟶ Γ(U, ⊤))` holds exactly when it holds for each member of the cover. -/
 theorem BigFppfOver.exists_affine_cover_le_ker_appTop_iff (U : BigFppfOver B S hS) :
     ∃ (ι : Type u) (A : ι → BigFppfOver B S hS) (g : ∀ i, A i ⟶ U),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (A i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (A i))) ∧
       ∀ (V : BigFppfOver B S hS) (k : U ⟶ V)
         (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)),
         (I ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map k).appTop.hom ↔
           ∀ i, I ≤ RingHom.ker
             ((BigFppfOver.toScheme B S hS).map (g i ≫ k)).appTop.hom) := by
   classical
-  let 𝒰 : Scheme.OpenCover.{u, u} ((BigFppfOver.toScheme B S hS).obj U) :=
+  let 𝒰 : AlgebraicGeometry.Scheme.OpenCover.{u, u} ((BigFppfOver.toScheme B S hS).obj U) :=
     ((BigFppfOver.toScheme B S hS).obj U).affineCover
   have hc : ∀ i, B.Contains (𝒰.X i) := fun i =>
     B.contains_of_isOpenImmersion (𝒰.f i) U.left.property
   refine ⟨𝒰.I₀, fun i => BigFppfOver.mk B S hS (hc i) (𝒰.f i ≫ B.inclusion.map U.hom),
     fun i => Over.homMk (ObjectProperty.homMk (X := B.obj (hc i)) (Y := U.left) (𝒰.f i))
       (by apply ObjectProperty.hom_ext; rfl),
-    fun i => show IsAffine (𝒰.X i) from inferInstance, fun V k I => ?_⟩
+    fun i => show AlgebraicGeometry.IsAffine (𝒰.X i) from inferInstance, fun V k I => ?_⟩
   have hcomp : ∀ i, ∀ a : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤),
       ((BigFppfOver.toScheme B S hS).map
           ((Over.homMk (ObjectProperty.homMk (X := B.obj (hc i)) (Y := U.left) (𝒰.f i))
@@ -76,12 +78,12 @@ theorem BigFppfOver.exists_affine_cover_le_ker_appTop_iff (U : BigFppfOver B S h
             k)).appTop.hom a =
         (𝒰.f i).appTop.hom (((BigFppfOver.toScheme B S hS).map k).appTop.hom a) := by
     intro i a
-    rw [Functor.map_comp, Scheme.Hom.comp_appTop]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   refine ⟨fun h i a ha => ?_, fun h a ha => ?_⟩
   · rw [RingHom.mem_ker, hcomp i a, RingHom.mem_ker.mp (h ha), map_zero]
     rfl
-  · refine RingHom.mem_ker.mpr (Scheme.zero_of_zero_cover _ 𝒰 fun i => ?_)
+  · refine RingHom.mem_ker.mpr (AlgebraicGeometry.Scheme.zero_of_zero_cover _ 𝒰 fun i => ?_)
     exact (hcomp i a).symm.trans (RingHom.mem_ker.mp (h i ha))
 
 namespace Space
@@ -116,10 +118,10 @@ scheme. -/
 theorem exists_ideal_isZeroAt_iff_le_ker_of_isAffine
     (D : ModuleMapSituation.{u, u} B S hS) {Y₀ : BigFppfOver B S hS}
     (hDY : D.Y = schemeSpace Y₀)
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (hV₀term : ∀ (c : BigFppfOver B S hS) (i : yoneda.obj c ⟶ D.X.obj),
       ∃ h : c ⟶ V₀.obj.left, i = yoneda.map h ≫ V₀.obj.hom)
     (hproj :
@@ -144,7 +146,7 @@ theorem exists_ideal_isZeroAt_iff_le_ker_of_isAffine
           (isEtale_chartToSpace B S hS D.X V₀)).obj D.G).val.obj
           (op (idEtaleChart B S hS ((SmallEtale.toOver B S hS D.X.obj).obj V₀)))) : Type u)) :
     ∃ I : Ideal (Γ((BigFppfOver.toScheme B S hS).obj Y₀, ⊤) : Type u),
-      ∀ T : D.SchemesOver, IsAffine (D.testScheme.obj T) →
+      ∀ T : D.SchemesOver, AlgebraicGeometry.IsAffine (D.testScheme.obj T) →
         (D.IsZeroAt (modulePullbackSystem B S hS) T ↔
           I ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map
             (testSiteHom B S hS D hDY T)).appTop.hom) := by
@@ -270,10 +272,10 @@ scheme. -/
 theorem exists_ideal_isZeroAt_iff_le_ker
     (D : ModuleMapSituation.{u, u} B S hS) {Y₀ : BigFppfOver B S hS}
     (hDY : D.Y = schemeSpace Y₀)
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (hV₀term : ∀ (c : BigFppfOver B S hS) (i : yoneda.obj c ⟶ D.X.obj),
       ∃ h : c ⟶ V₀.obj.left, i = yoneda.map h ≫ V₀.obj.hom)
     (hproj :
@@ -306,7 +308,7 @@ theorem exists_ideal_isZeroAt_iff_le_ker
   obtain ⟨I, hI⟩ := exists_ideal_isZeroAt_iff_le_ker_of_isAffine B S hS D hDY hY₀ V₀ α hα hV₀
     hV₀term hproj
   have hI' : ∀ {U : BigFppfOver B S hS} (k : U ⟶ Y₀),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       (D.IsZeroAt (modulePullbackSystem B S hS) (siteTest B S hS D hDY k) ↔
         I ≤ RingHom.ker ((BigFppfOver.toScheme B S hS).map k).appTop.hom) := fun k hk =>
     (hI (siteTest B S hS D hDY k) hk).trans (by rw [testSiteHom_siteTest]; exact Iff.rfl)
@@ -320,7 +322,7 @@ theorem exists_ideal_isZeroAt_iff_le_ker
       (testSiteHom B S hS D hDY T) hle
     have hzZ := (hI' (specQuotientSiteHom B S hS Y₀ I)
       (inferInstanceAs
-        (IsAffine (Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj Y₀, ⊤) ⧸ I)))))).mpr
+        (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (Γ((BigFppfOver.toScheme B S hS).obj Y₀, ⊤) ⧸ I)))))).mpr
       (ker_appTop_specQuotientSiteHom B S hS Y₀ I).ge
     exact D.isZeroAt_of_hom (modulePullbackSystem B S hS)
       (siteTestHomMkOfFactor B S hS D hDY T (specQuotientSiteHom B S hS Y₀ I) ψ hψ) hzZ
@@ -346,10 +348,10 @@ subspace. -/
 theorem isClosedSubspace_zeroSubfunctor_of_projective
     (D : ModuleMapSituation.{u, u} B S hS) {Y₀ : BigFppfOver B S hS}
     (hDY : D.Y = schemeSpace Y₀)
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
     (V₀ : SmallEtale B S hS D.X.obj) (α : V₀.obj.left ⟶ Y₀)
     (hα : (V₀.obj.hom ≫ D.f.hom) ≫ (eqToHom hDY).hom = yoneda.map α)
-    (hV₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
+    (hV₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀.obj.left))
     (hV₀term : ∀ (c : BigFppfOver B S hS) (i : yoneda.obj c ⟶ D.X.obj),
       ∃ h : c ⟶ V₀.obj.left, i = yoneda.map h ≫ V₀.obj.hom)
     (hproj :
@@ -437,3 +439,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

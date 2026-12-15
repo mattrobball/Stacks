@@ -34,15 +34,17 @@ chart system being exactly such a lift. On a cofiltered system it is read on cha
 * [Stacks Project, Tag 08KD](https://stacks.math.columbia.edu/tag/08KD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Chart systems of an affine system, read in the site -/
 
@@ -102,7 +104,7 @@ noncomputable def schemeDiagramIso :
   let H := BigFppfOver.toScheme B S hS
   let incl := BigAffineFppf.inclusion B S hS
   let u₀ : incl.obj U₀ ⟶ incl.obj (D.obj i₀) := yoneda.preimage f₀
-  let P : Over i₀ ⥤ Scheme.{u} :=
+  let P : Over i₀ ⥤ AlgebraicGeometry.Scheme.{u} :=
     (Over.post (X := i₀) (D ⋙ BigAffineFppf.toScheme B S hS) ⋙ Over.pullback (H.map u₀)) ⋙
       Over.forget _
   let Pfst : ∀ k : Over i₀, P.obj k ⟶ (D ⋙ BigAffineFppf.toScheme B S hS).obj k.left :=
@@ -164,7 +166,7 @@ theorem siteContainsBaseChangeLimits_affineYoneda (c : Cone D)
     SiteContainsBaseChangeLimits B S hS (D ⋙ affineYoneda B S hS) := by
   refine (siteContainsBaseChangeLimits_iff _).2 fun i₀ U₀ f₀ C => ?_
   classical
-  have _ : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  have _ : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   let H := BigFppfOver.toScheme B S hS
   let incl := BigAffineFppf.inclusion B S hS
   let u₀ : incl.obj U₀ ⟶ incl.obj (D.obj i₀) := yoneda.preimage f₀
@@ -174,7 +176,7 @@ theorem siteContainsBaseChangeLimits_affineYoneda (c : Cone D)
       (hc.overPost i₀))
   refine exists_isLimit_contains_of_iso CategoryTheory.Equivalence.refl
     (C.schemeDiagramIso ≪≫ (Functor.leftUnitor _).symm) ⟨_, ⟨hP⟩, ?_⟩
-  change (pullback (H.map (incl.map (c.π.app i₀))) (H.map u₀)).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (pullback (H.map (incl.map (c.π.app i₀))) (H.map u₀))) < B.cutoff
   rw [← Scheme.size_congr (PreservesPullback.iso H (incl.map (c.π.app i₀)) u₀)]
   exact (pullback (incl.map (c.π.app i₀)) u₀).left.property
 
@@ -249,7 +251,7 @@ shape, the slice forgetting its structure morphism and the size-bounded subcateg
 noncomputable def isLimit_inclusion_mapCone_of_isLimit_toScheme (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
     IsLimit ((BigAffineFppf.inclusion B S hS).mapCone c) := by
-  have _ : IsConnected I := IsCofiltered.isConnected I
+  have _ : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   have h : IsLimit ((BigFppfOver.toScheme B S hS).mapCone
       ((BigAffineFppf.inclusion B S hS).mapCone c)) := hc
   exact isLimitOfReflects (BigFppfOver.toScheme B S hS) h
@@ -374,3 +376,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

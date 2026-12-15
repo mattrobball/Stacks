@@ -23,9 +23,10 @@ the equivalence of base rings as an algebra structure, so that
 `Module.IsFiniteLocallyFreeOfRank.baseChange` applies, and then identifies `S ⊗[R] M` with `N`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u v w
 
@@ -81,3 +82,4 @@ theorem Module.IsFiniteLocallyFreeOfRank.of_ringEquiv {R S : Type u} [CommRing R
   exact Module.IsFiniteLocallyFreeOfRank.of_linearEquiv G (h.baseChange S)
 
 end
+end Stacks

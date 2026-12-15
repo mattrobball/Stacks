@@ -24,6 +24,7 @@ covers, separates (1) from (2).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace StacksProblem
@@ -740,3 +741,4 @@ theorem exists_quasiCompact_not_finiteRefinement :
     cSite_quasiCompact, cSite_not_finiteRefinement⟩
 
 end StacksProblem
+end Stacks

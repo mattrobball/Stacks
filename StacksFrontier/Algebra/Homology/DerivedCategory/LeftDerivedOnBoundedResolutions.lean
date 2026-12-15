@@ -52,9 +52,10 @@ K-projective complex. Neither statement implies the other: a bounded above compl
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 namespace StacksDraft.UnboundedLeftDerivedFunctor
 
@@ -259,3 +260,4 @@ end Derived
 end StacksDraft.UnboundedLeftDerivedFunctor
 
 end
+end Stacks

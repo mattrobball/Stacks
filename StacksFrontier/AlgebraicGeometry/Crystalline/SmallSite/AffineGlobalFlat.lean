@@ -34,6 +34,7 @@ All declarations are in the namespace `Crystalline.GlobalCrystallineSituation`.
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -43,8 +44,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -83,7 +84,7 @@ theorem SmallSite.exists_equalizing_wholeToAffineSubsite
         wholeHomToAffine hp ((wholeToBig S).map g) ≫ wholeHomToAffine hp b := by
       rw [← wholeHomToAffine_comp, ← wholeHomToAffine_comp, hb]
     have : HasCoequalizers (affineIsCrystalline hp).FullSubcategory :=
-      HasNonemptyFiniteColimits.out WalkingParallelPair
+      CategoryTheory.Limits.HasNonemptyFiniteColimits.out WalkingParallelPair
     obtain ⟨ψ, hψ⟩ := Cofork.IsColimit.desc'
       (isColimitOfHasCoequalizerOfPreservesColimit (affineIsCrystalline hp).ι
         ((wholeSiteToLittleAffine hp).map f.op) ((wholeSiteToLittleAffine hp).map g.op))
@@ -156,3 +157,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

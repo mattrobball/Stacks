@@ -54,7 +54,8 @@ of sections, so the identification is `A`-linear for the two structures through 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Ample (unitModule)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 open Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
@@ -62,6 +63,7 @@ open Stacks.AlgebraicGeometry.ProjectiveSpaceHigherDirectImage
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -76,23 +78,23 @@ variable (A : Type u) [CommRing A] (n : ℕ)
 morphism of the base-change model, the target through the structure morphism of
 `Proj A[T₀, …, Tₙ]`. -/
 def twistOverSectionsLinearMap (d : ℤ) :
-    (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ Spec (.of A))).obj
-        (twistOver n (Spec (.of A)) d) →ₗ[A]
+    (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ AlgebraicGeometry.Spec (.of A))).obj
+        (twistOver n (AlgebraicGeometry.Spec (.of A)) d) →ₗ[A]
       Stacks.ProjectiveSpace.Cohomology.twistSectionsModule A n d where
   toFun x := (Stacks.ProjectiveCohomology.canonicalTwistGammaTopIso A n d).hom x
   map_add' x y := map_add _ x y
   map_smul' a x := by
     refine (canonicalTwistGammaTopIso_hom_smul A n d
-      ((projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A)).appTop
-        ((Scheme.ΓSpecIso (CommRingCat.of A)).inv a)) x).trans ?_
+      ((projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A)).appTop
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv a)) x).trans ?_
     rw [projModelIso_hom_appTop_structureMorphism_appTop, projModelToSpec_appTop_ΓSpecIso_inv]
     rfl
 
 /-- **The global sections of `𝒪(d)` on the two models of `ℙⁿ_A` agree as `A`-modules**, by the
 canonical identification `Stacks.ProjectiveCohomology.canonicalTwistGammaTopIso`. -/
 def twistOverSectionsLinearEquiv (d : ℤ) :
-    (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ Spec (.of A))).obj
-        (twistOver n (Spec (.of A)) d) ≃ₗ[A]
+    (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ AlgebraicGeometry.Spec (.of A))).obj
+        (twistOver n (AlgebraicGeometry.Spec (.of A)) d) ≃ₗ[A]
       Stacks.ProjectiveSpace.Cohomology.twistSectionsModule A n d :=
   LinearEquiv.ofBijective (twistOverSectionsLinearMap A n d)
     (ConcreteCategory.bijective_of_isIso
@@ -104,8 +106,8 @@ it defines on `Proj A[T₀, …, Tₙ]`, read on the base-change model. -/
 @[ega "III 2.1.12" "Clause (ii)"]
 def formsLinearEquivTwistOverSections (m : ℕ) :
     MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A m ≃ₗ[A]
-      (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ Spec (.of A))).obj
-        (twistOver n (Spec (.of A)) m) :=
+      (globalSectionsOver (projectiveSpaceOverRing n (.of A) ↘ AlgebraicGeometry.Spec (.of A))).obj
+        (twistOver n (AlgebraicGeometry.Spec (.of A)) m) :=
   (LinearEquiv.ofBijective (Stacks.ProjectiveSpace.Cohomology.degreeSectionLinear A n m)
     (Stacks.ProjectiveSpace.Cohomology.bijective_degreeSectionLinear n m)).trans
     (twistOverSectionsLinearEquiv A n m).symm
@@ -141,8 +143,8 @@ variable (k : Type u) [Field k] (n : ℕ)
 /-- **`dim_k Γ(ℙⁿ_k, 𝒪(m)) = (m + n choose n)`** for `m ≥ 0`, on the base-change model: the
 degree-`m` forms in `n + 1` variables are free on the degree-`m` monomials. -/
 theorem finrank_globalSectionsOver_twistOver (m : ℕ) :
-    Module.finrank k ((globalSectionsOver (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))).obj
-      (twistOver n (Spec (.of k)) m)) = (m + n).choose n := by
+    Module.finrank k ((globalSectionsOver (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))).obj
+      (twistOver n (AlgebraicGeometry.Spec (.of k)) m)) = (m + n).choose n := by
   rw [← (formsLinearEquivTwistOverSections k n m).finrank_eq,
     MvPolynomial.finrank_homogeneousSubmodule, Fintype.card_fin,
     show n + 1 + m - 1 = m + n by omega, Nat.choose_symm_add]
@@ -151,14 +153,14 @@ theorem finrank_globalSectionsOver_twistOver (m : ℕ) :
 on the base-change model: a morphism is its value on the section `1`, a global section of `𝒪(m)`,
 and that is the section of a unique form. -/
 def unitHomLinearEquivForms (m : ℕ) :
-    letI := Scheme.linearOver (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+    letI := Scheme.linearOver (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
     (unitModule (projectiveSpaceOverRing n (.of k)) ⟶
         projectiveTwist n (unitModule (projectiveSpaceOverRing n (.of k))) m) ≃ₗ[k]
       MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k m :=
-  letI := Scheme.linearOver (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
-  haveI := globalSectionsOver_linearOver (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
-  (unitHomLinearEquivGlobalSections (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)) _).trans
-    ((((globalSectionsOver (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))).mapIso
+  letI := Scheme.linearOver (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
+  haveI := globalSectionsOver_linearOver (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
+  (unitHomLinearEquivGlobalSections (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)) _).trans
+    ((((globalSectionsOver (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))).mapIso
       (projectiveTwistUnitIso k n m)).toLinearEquiv).trans
       (formsLinearEquivTwistOverSections k n m).symm)
 
@@ -167,7 +169,7 @@ the twists of a free module have no higher cohomology, and its global sections a
 the degree-`m` forms. -/
 theorem hilbertPolynomial_freeModules (r m : ℕ) :
     hilbertPolynomial k n (freeModules k n r) m = r * (m + n).choose n := by
-  let f := projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)
+  let f := projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)
   rw [hilbertPolynomial_eq_finrank_cohomologyOverField_zero k n _ _ fun i hi =>
     (isZero_cohomologyOverField_iff_isZero_hgroup k f _ i).2
       (isZero_Hgroup_projectiveTwist_freeModules k n r m (Int.natCast_nonneg m) i hi)]
@@ -189,3 +191,4 @@ theorem hilbertPolynomial_freeModules (r m : ℕ) :
   exact_mod_cast h
 
 end AlgebraicGeometry
+end Stacks

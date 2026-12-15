@@ -52,9 +52,10 @@ source only to identify `R^0F` with `F`, which the statement does not involve.
 * [Stacks, Tag 012U]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits HomologicalComplex CochainComplex.Filtered
+open _root_.CategoryTheory Limits _root_.HomologicalComplex CochainComplex.Filtered
 
 namespace StacksDraft.CartanEilenbergResolutions
 
@@ -81,37 +82,37 @@ Then
   in the sense of 012U, with finite induced filtrations, together with an isomorphism
   `H^n(Tot(F(I))) ≅ H^n(RF(K^•))` and the abutment of both spectral sequences to `H^*(RF(K^•))`;
   `F` is only assumed additive"]
-public theorem _root_.CochainComplex.CartanEilenbergResolution.spectralSequences_rightDerivedPlus
+public theorem _root_.Stacks.CochainComplex.CartanEilenbergResolution.spectralSequences_rightDerivedPlus
     {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] [Abelian A] [Abelian B]
     [HasDerivedCategory.{w} A] [HasDerivedCategory.{w'} B] (F : A ⥤ B) [F.Additive]
     [EnoughInjectives A] {K : CochainComplex A ℤ} (hK : CochainComplex.plus A K)
-    (I : K.CartanEilenbergResolution)
+    (I : (Stacks.CochainComplex.CartanEilenbergResolution K))
     [HomologicalComplex₂.HasTotal
       (((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex) (ComplexShape.up ℤ)] :
     let L : HomologicalComplex₂ B (ComplexShape.up ℤ) (ComplexShape.up ℤ) :=
       ((F.mapHomologicalComplex (ComplexShape.up ℤ)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I.bicomplex
-    let E₁ := spectralSequenceFunctor.obj L.totalFiltration₁
-    let E₂ := spectralSequenceFunctor.obj L.totalFiltration₂
+    let E₁ := spectralSequenceFunctor.obj (HomologicalComplex₂.totalFiltration₁ L)
+    let E₂ := spectralSequenceFunctor.obj (HomologicalComplex₂.totalFiltration₂ L)
     let H : ℤ → B := fun n => (DerivedCategory.Plus.homologyFunctor B n).obj
       (F.rightDerivedFunctorPlus.obj (DerivedCategory.Plus.Q.obj ⟨K, hK⟩))
-    (∃ α : ∀ p q : ℤ, (E₁.page 1 zero_le_one).X (p, q) ≅ (F.rightDerivedPlus q).obj (K.X p),
+    (∃ α : ∀ p q : ℤ, (E₁.page 1 zero_le_one).X (p, q) ≅ ((CategoryTheory.Functor.rightDerivedPlus F q)).obj (K.X p),
       ∀ p q : ℤ, (E₁.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (α (p + 1) q).hom =
-        (α p q).hom ≫ (F.rightDerivedPlus q).map (K.d p (p + 1))) ∧
+        (α p q).hom ≫ ((CategoryTheory.Functor.rightDerivedPlus F q)).map (K.d p (p + 1))) ∧
     (∃ β : ∀ p q : ℤ, (E₂.page 1 zero_le_one).X (p, q) ≅ F.obj ((I.bicomplex.homology q).X p),
       ∀ p q : ℤ, (E₂.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (β (p + 1) q).hom =
         (β p q).hom ≫ (q.negOnePow • F.map ((I.bicomplex.homology q).d p (p + 1)))) ∧
     Nonempty (∀ p q : ℤ,
-      (E₂.page 2 zero_le_two).X (p, q) ≅ (F.rightDerivedPlus p).obj (K.homology q)) ∧
+      (E₂.page 2 zero_le_two).X (p, q) ≅ ((CategoryTheory.Functor.rightDerivedPlus F p)).obj (K.homology q)) ∧
     IsBounded E₁ ∧ IsBounded E₂ ∧
-    L.ConvergesToTotalHomology₁ ∧ L.ConvergesToTotalHomology₂ ∧
-    (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ inducedFiltrationStep L.totalFiltration₁ n a = ⊤ ∧
-      inducedFiltrationStep L.totalFiltration₁ n b = ⊥) ∧
-    (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ inducedFiltrationStep L.totalFiltration₂ n a = ⊤ ∧
-      inducedFiltrationStep L.totalFiltration₂ n b = ⊥) ∧
+    (HomologicalComplex₂.ConvergesToTotalHomology₁ L) ∧ (HomologicalComplex₂.ConvergesToTotalHomology₂ L) ∧
+    (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ inducedFiltrationStep (HomologicalComplex₂.totalFiltration₁ L) n a = ⊤ ∧
+      inducedFiltrationStep (HomologicalComplex₂.totalFiltration₁ L) n b = ⊥) ∧
+    (∀ n : ℤ, ∃ a b : ℤ, a ≤ b ∧ inducedFiltrationStep (HomologicalComplex₂.totalFiltration₂ L) n a = ⊤ ∧
+      inducedFiltrationStep (HomologicalComplex₂.totalFiltration₂ L) n b = ⊥) ∧
     Nonempty (∀ n : ℤ, (L.total (ComplexShape.up ℤ)).homology n ≅ H n) ∧
-    SpectralSequence.AbutsTo E₁ H ∧ SpectralSequence.AbutsTo E₂ H := by
+    CategoryTheory.SpectralSequence.AbutsTo E₁ H ∧ CategoryTheory.SpectralSequence.AbutsTo E₂ H := by
   intro L E₁ E₂ H
   obtain ⟨i₀, hq', hp'⟩ := exists_bounds_bicomplex I
   have hq : ∀ p q, q < 0 → IsZero ((L.X p).X q) := fun p q h => F.map_isZero (hq' p q h)
@@ -119,36 +120,36 @@ public theorem _root_.CochainComplex.CartanEilenbergResolution.spectralSequences
     (F.mapHomologicalComplex (ComplexShape.up ℤ)).map_isZero (hp' p h)
   have hfin : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((L.X pq.1).X pq.2)}.Finite :=
     StacksDraft.TotalComplexQuasiIso.finite_not_isZero_of_bounded L i₀ hq hp
-  have hT₁ := L.isDegreewiseFinite_totalFiltration₁ hfin
-  have hT₂ := L.isDegreewiseFinite_totalFiltration₂ hfin
-  obtain ⟨e₁, hδ₁⟩ := exists_pageIso_d L.totalFiltration₁
-  obtain ⟨e₂, hδ₂⟩ := exists_pageIso_d L.totalFiltration₂
-  obtain ⟨-, ⟨β₁, hβ₁⟩, -⟩ := L.exists_iso_pages_totalFiltration₁
-    (CochainComplex.filtrationSubobject L.totalFiltration₁) (fun _ _ => rfl)
-    (FilteredComplexSpectralSequence.cycles L.totalFiltration₁.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₁)) (fun _ _ _ => rfl)
-    (FilteredComplexSpectralSequence.boundaries L.totalFiltration₁.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₁)) (fun _ _ _ => rfl) E₁ e₁ hδ₁
-  obtain ⟨-, ⟨β₂, hβ₂⟩, hE₂⟩ := L.exists_iso_pages_totalFiltration₂
-    (CochainComplex.filtrationSubobject L.totalFiltration₂) (fun _ _ => rfl)
-    (FilteredComplexSpectralSequence.cycles L.totalFiltration₂.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₂)) (fun _ _ _ => rfl)
-    (FilteredComplexSpectralSequence.boundaries L.totalFiltration₂.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₂)) (fun _ _ _ => rfl) E₂ e₂ hδ₂
+  have hT₁ := (HomologicalComplex₂.isDegreewiseFinite_totalFiltration₁ L hfin)
+  have hT₂ := (HomologicalComplex₂.isDegreewiseFinite_totalFiltration₂ L hfin)
+  obtain ⟨e₁, hδ₁⟩ := exists_pageIso_d (HomologicalComplex₂.totalFiltration₁ L)
+  obtain ⟨e₂, hδ₂⟩ := exists_pageIso_d (HomologicalComplex₂.totalFiltration₂ L)
+  obtain ⟨-, ⟨β₁, hβ₁⟩, -⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₁ L
+    (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₁ L)) (fun _ _ => rfl)
+    (FilteredComplexSpectralSequence.cycles (HomologicalComplex₂.totalFiltration₁ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₁ L))) (fun _ _ _ => rfl)
+    (FilteredComplexSpectralSequence.boundaries (HomologicalComplex₂.totalFiltration₁ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₁ L))) (fun _ _ _ => rfl) E₁ e₁ hδ₁)
+  obtain ⟨-, ⟨β₂, hβ₂⟩, hE₂⟩ := (HomologicalComplex₂.exists_iso_pages_totalFiltration₂ L
+    (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₂ L)) (fun _ _ => rfl)
+    (FilteredComplexSpectralSequence.cycles (HomologicalComplex₂.totalFiltration₂ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₂ L))) (fun _ _ _ => rfl)
+    (FilteredComplexSpectralSequence.boundaries (HomologicalComplex₂.totalFiltration₂ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₂ L))) (fun _ _ _ => rfl) E₂ e₂ hδ₂)
   obtain ⟨c₁, c₁', -, -, -⟩ := CochainComplex.isBounded_and_converges_of_isDegreewiseFinite
-    L.totalFiltration₁ hT₁ (CochainComplex.filtrationSubobject L.totalFiltration₁) (fun _ _ => rfl)
-    (FilteredComplexSpectralSequence.cycles L.totalFiltration₁.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₁)) (fun _ _ _ => rfl)
-    (FilteredComplexSpectralSequence.boundaries L.totalFiltration₁.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₁)) (fun _ _ _ => rfl)
-    (fun n p => inducedFiltrationStep L.totalFiltration₁ n p) (fun _ _ => rfl) E₁ e₁
+    (HomologicalComplex₂.totalFiltration₁ L) hT₁ (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₁ L)) (fun _ _ => rfl)
+    (FilteredComplexSpectralSequence.cycles (HomologicalComplex₂.totalFiltration₁ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₁ L))) (fun _ _ _ => rfl)
+    (FilteredComplexSpectralSequence.boundaries (HomologicalComplex₂.totalFiltration₁ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₁ L))) (fun _ _ _ => rfl)
+    (fun n p => inducedFiltrationStep (HomologicalComplex₂.totalFiltration₁ L) n p) (fun _ _ => rfl) E₁ e₁
   obtain ⟨c₂, c₂', -, -, -⟩ := CochainComplex.isBounded_and_converges_of_isDegreewiseFinite
-    L.totalFiltration₂ hT₂ (CochainComplex.filtrationSubobject L.totalFiltration₂) (fun _ _ => rfl)
-    (FilteredComplexSpectralSequence.cycles L.totalFiltration₂.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₂)) (fun _ _ _ => rfl)
-    (FilteredComplexSpectralSequence.boundaries L.totalFiltration₂.X
-      (CochainComplex.filtrationSubobject L.totalFiltration₂)) (fun _ _ _ => rfl)
-    (fun n p => inducedFiltrationStep L.totalFiltration₂ n p) (fun _ _ => rfl) E₂ e₂
+    (HomologicalComplex₂.totalFiltration₂ L) hT₂ (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₂ L)) (fun _ _ => rfl)
+    (FilteredComplexSpectralSequence.cycles (HomologicalComplex₂.totalFiltration₂ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₂ L))) (fun _ _ _ => rfl)
+    (FilteredComplexSpectralSequence.boundaries (HomologicalComplex₂.totalFiltration₂ L).X
+      (CochainComplex.filtrationSubobject (HomologicalComplex₂.totalFiltration₂ L))) (fun _ _ _ => rfl)
+    (fun n p => inducedFiltrationStep (HomologicalComplex₂.totalFiltration₂ L) n p) (fun _ _ => rfl) E₂ e₂
   choose ec hec using fun q => exists_homologyIso_column F I q
   let eh : ∀ q : ℤ, L.homology q ≅
       (F.mapHomologicalComplex (ComplexShape.up ℤ)).obj (I.bicomplex.homology q) :=
@@ -159,10 +160,10 @@ public theorem _root_.CochainComplex.CartanEilenbergResolution.spectralSequences
     ⟨fun p q => β₂ p q ≪≫ (HomologicalComplex.eval B (ComplexShape.up ℤ) p).mapIso (eh q),
       fun p q => ?_⟩,
     ⟨fun p q => (hE₂ p q).some ≪≫ (nonempty_homologyIso_homology F I p q).some⟩,
-    c₁, c₂, L.convergesToTotalHomology₁_of_finite hfin, L.convergesToTotalHomology₂_of_finite hfin,
+    c₁, c₂, (HomologicalComplex₂.convergesToTotalHomology₁_of_finite L hfin), (HomologicalComplex₂.convergesToTotalHomology₂_of_finite L hfin),
     c₁', c₂', ⟨fun n => (eH n).some⟩,
-    (abutsTo_of_isDegreewiseFinite' L.totalFiltration₁ hT₁).of_nonempty_iso eH,
-    (abutsTo_of_isDegreewiseFinite' L.totalFiltration₂ hT₂).of_nonempty_iso eH⟩
+    (abutsTo_of_isDegreewiseFinite' (HomologicalComplex₂.totalFiltration₁ L) hT₁).of_nonempty_iso eH,
+    (abutsTo_of_isDegreewiseFinite' (HomologicalComplex₂.totalFiltration₂ L) hT₂).of_nonempty_iso eH⟩
   · rw [Iso.trans_hom, Iso.trans_hom, reassoc_of% (hβ₁ p q), hec q p (p + 1), Category.assoc]
   · have hc := (eh q).hom.comm p (p + 1)
     simp only [Iso.trans_hom, Functor.mapIso_hom, HomologicalComplex.eval_map,
@@ -173,3 +174,4 @@ public theorem _root_.CochainComplex.CartanEilenbergResolution.spectralSequences
 end StacksDraft.CartanEilenbergResolutions
 
 end
+end Stacks

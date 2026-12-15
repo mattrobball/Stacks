@@ -148,9 +148,10 @@ here is the algebra-level reading of the representable case, which is the assert
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
@@ -160,8 +161,9 @@ attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteProducts_smallBaseChange_sheafPushforwardContinuous
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The restriction of the structure sheaf along chart base change, as an algebra -/
@@ -334,3 +336,4 @@ theorem chartSchemeDirectImageAlgebraChartIso_sections (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

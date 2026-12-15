@@ -111,18 +111,20 @@ case alone.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-! ### `A`-linear global sections and abelian-group-valued sheaf cohomology -/
 
@@ -145,13 +147,13 @@ the affine open `⊤`, transported from `AddCommGrpCat` to `ModuleCat A`: forget
 `A`-module structure is exact, hence commutes with right derived functors
 (`Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology`), and an `A`-module with zero
 underlying abelian group is zero. -/
-theorem isZero_rightDerived_globalSectionsOver_of_isQuasicoherent [IsAffine X]
+theorem isZero_rightDerived_globalSectionsOver_of_isQuasicoherent [AlgebraicGeometry.IsAffine X]
     (F : X.Modules) [F.IsQuasicoherent] (p : ℕ) (hp : 0 < p) :
     IsZero (((globalSectionsOver f).rightDerived p).obj F) := by
   have h : IsZero (((globalSectionsOver f ⋙
       forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}).rightDerived p).obj F) :=
     Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen X F ⊤
-      (isAffineOpen_top X) p hp
+      (AlgebraicGeometry.isAffineOpen_top X) p hp
   obtain ⟨e⟩ := Stacks.Cohomology.rightDerived_comp_iso_of_preservesHomology
     (globalSectionsOver f) (forget₂ (ModuleCat.{u} A) AddCommGrpCat.{u}) p F
   exact ModuleCat.isZero_iff_subsingleton.mpr
@@ -166,9 +168,9 @@ sections** (Stacks 0157 for `Γ(X, -)`). Right acyclicity of an object for a lef
 vanishing of all its higher right derived functors there — Stacks 015C, read through the
 comparison of the `ℕ`- and `ℤ`-indexed right derived functors — and that vanishing is Serre
 vanishing. -/
-theorem rightAcyclic_globalSectionsOver_of_isQuasicoherent [IsAffine X]
+theorem rightAcyclic_globalSectionsOver_of_isQuasicoherent [AlgebraicGeometry.IsAffine X]
     (F : X.Modules) [F.IsQuasicoherent] :
-    (globalSectionsOver f).rightAcyclic F :=
+    (CategoryTheory.Functor.rightAcyclic (globalSectionsOver f) F) :=
   (Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived (globalSectionsOver f) F).2
     fun p hp => isZero_rightDerived_globalSectionsOver_of_isQuasicoherent f F p hp
 
@@ -183,7 +185,7 @@ This is the bounded below case of the affine vanishing of Stacks 08D4, and the b
 the `E = R\lim \tau_{\geq -n}E` argument for an unbounded complex. It is Leray's acyclicity
 lemma, `AlgebraicGeometry.isIso_globalSectionsComplexComparison_of_plus_of_rightAcyclic`, applied
 to the right acyclicity supplied by Serre vanishing. -/
-theorem isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent [IsAffine X]
+theorem isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent [AlgebraicGeometry.IsAffine X]
     (K : CochainComplex X.Modules ℤ) (hK : CochainComplex.plus X.Modules K)
     (hqc : ∀ n : ℤ, (K.X n).IsQuasicoherent) :
     IsIso (globalSectionsComplexComparison f K) :=
@@ -206,13 +208,14 @@ of Stacks 08D4 and the last input of the derived Spec–Γ equivalence of Stacks
 bounded below complex is bounded below. -/
 theorem isIso_globalSectionsComplexComparison_tilde_of_plus
     (M : CochainComplex (ModuleCat.{u} R) ℤ) (hM : CochainComplex.plus _ M) :
-    IsIso (globalSectionsComplexComparison (𝟙 (Spec R))
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) := by
+    IsIso (globalSectionsComplexComparison (𝟙 (AlgebraicGeometry.Spec R))
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) := by
   obtain ⟨n, hn⟩ := hM
-  refine isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent (𝟙 (Spec R)) _
-    ⟨n, ?_⟩ fun i => inferInstanceAs ((tilde.functor R).obj (M.X i)).IsQuasicoherent
-  exact (CochainComplex.isStrictlyGE_mapHomologicalComplex_obj_iff M (tilde.functor R) n).2 hn
+  refine isIso_globalSectionsComplexComparison_of_plus_of_isQuasicoherent (𝟙 (AlgebraicGeometry.Spec R)) _
+    ⟨n, ?_⟩ fun i => inferInstanceAs ((AlgebraicGeometry.tilde.functor R).obj (M.X i)).IsQuasicoherent
+  exact (CochainComplex.isStrictlyGE_mapHomologicalComplex_obj_iff M (AlgebraicGeometry.tilde.functor R) n).2 hn
 
 end AlgebraicGeometry
 
 end
+end Stacks

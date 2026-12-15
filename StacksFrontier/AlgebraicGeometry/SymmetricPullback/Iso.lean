@@ -91,21 +91,21 @@ degree-`n` symmetric power of `f^*F`:
 The two symmetric algebras are given by their universal property, so this is a statement about
 *the* symmetric algebras and not about one construction of them. -/
 @[stacks 01CI "symmetric algebra", ega "II 1.7.5" "partial"]
-noncomputable def pullbackSymmetricPieceIso (hA : IsSymmetricAlgebra A ι)
-    (hB : IsSymmetricAlgebra B κ) (n : ℤ) :
+noncomputable def pullbackSymmetricPieceIso (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
+    (hB : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B κ) (n : ℤ) :
     (pullbackFunctor f).obj (A.piece n) ≅ B.piece n :=
   (isSymmetricAlgebra_pullbackGradedAlgebra f hA).isUniversal.pieceIso hB.isUniversal n
 
 /-- The isomorphism of Stacks 01CI carries the pulled-back degree-one generator to the
 degree-one generator of the symmetric algebra of the pullback. -/
-theorem pullbackSymmetricPieceIso_generator (hA : IsSymmetricAlgebra A ι)
-    (hB : IsSymmetricAlgebra B κ) :
+theorem pullbackSymmetricPieceIso_generator (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
+    (hB : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B κ) :
     pullbackGen f A ι ≫ (pullbackSymmetricPieceIso f hA hB 1).hom = κ :=
   (isSymmetricAlgebra_pullbackGradedAlgebra f hA).isUniversal.pieceIso_generator hB.isUniversal
 
 /-- The isomorphism of Stacks 01CI is multiplicative on homogeneous local sections. -/
-theorem pullbackSymmetricPieceIso_mul (hA : IsSymmetricAlgebra A ι)
-    (hB : IsSymmetricAlgebra B κ) (i j : ℤ) (U : (Opens X.carrier)ᵒᵖ)
+theorem pullbackSymmetricPieceIso_mul (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
+    (hB : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B κ) (i j : ℤ) (U : (Opens X.carrier)ᵒᵖ)
     (x : ((pullbackFunctor f).obj (A.piece i)).val.obj U)
     (y : ((pullbackFunctor f).obj (A.piece j)).val.obj U) :
     (pullbackSymmetricPieceIso f hA hB (i + j)).hom.val.app U
@@ -116,8 +116,8 @@ theorem pullbackSymmetricPieceIso_mul (hA : IsSymmetricAlgebra A ι)
     i j U x y
 
 /-- The isomorphism of Stacks 01CI carries the unit of the pulled-back algebra to the unit. -/
-theorem pullbackSymmetricPieceIso_one (hA : IsSymmetricAlgebra A ι)
-    (hB : IsSymmetricAlgebra B κ) (U : (Opens X.carrier)ᵒᵖ) :
+theorem pullbackSymmetricPieceIso_one (hA : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra A ι)
+    (hB : Stacks.SheafOfModules.GradedAlgebra.IsSymmetricAlgebra B κ) (U : (Opens X.carrier)ᵒᵖ) :
     (pullbackSymmetricPieceIso f hA hB 0).hom.val.app U
         ((pullbackGradedAlgebra f A).one.eval U) = B.one.eval U :=
   (isSymmetricAlgebra_pullbackGradedAlgebra f hA).isUniversal.pieceIso_one hB.isUniversal U

@@ -102,18 +102,20 @@ the convention of
 * [Stacks Project, Tag 09VA](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Sheafification on the doubly iterated slices of the small étale site -/
 
@@ -245,3 +247,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -41,7 +41,8 @@ the weight-zero part is the image of `Ω^•_{S/R}`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory KaehlerDifferential
+namespace Stacks
+open _root_.CategoryTheory _root_.KaehlerDifferential
 
 universe u
 
@@ -50,7 +51,7 @@ namespace GradedDeRham
 section Euler
 
 variable {R T : Type u} [CommRing R] [CommRing T] [Algebra R T]
-  (gr : ℕ → Submodule R T) [GradedAlgebra gr]
+  (gr : ℕ → Submodule R T) [_root_.GradedAlgebra gr]
 
 /-- The Euler operator `∑ aₙ ↦ ∑ n aₙ` of an `ℕ`-graded algebra, as an `R`-linear map. -/
 def eulerLinearMap : T →ₗ[R] T :=
@@ -91,7 +92,7 @@ end Euler
 section Cartan
 
 variable {R T : Type u} [CommRing R] [CommRing T] [Algebra R T]
-  (gr : ℕ → Submodule R T) [GradedAlgebra gr]
+  (gr : ℕ → Submodule R T) [_root_.GradedAlgebra gr]
 
 /-- The `T`-linear form `Ω_{T/R} → T` lifting the Euler derivation, `d b ↦ E b`. -/
 def eulerForm : Ω[T⁄R] →ₗ[T] T :=
@@ -110,19 +111,19 @@ def eulerContraction (p : ℕ) : ⋀[T]^(p + 1) (Ω[T⁄R]) →ₗ[T] ⋀[T]^p (
 /-- **The Lie derivative along the Euler vector field**, by Cartan's formula:
 `L_E = ι_E ∘ d + d ∘ ι_E` on `Ω^p_{T/R}` (only the first term in degree `0`). -/
 def cartan : (p : ℕ) → ⋀[T]^p (Ω[T⁄R]) →ₗ[R] ⋀[T]^p (Ω[T⁄R])
-  | 0 => (eulerContraction gr 0).restrictScalars R ∘ₗ deRhamDifferential (A := R) 0
+  | 0 => (eulerContraction gr 0).restrictScalars R ∘ₗ KaehlerDifferential.deRhamDifferential (A := R) 0
   | p + 1 => (eulerContraction gr (p + 1)).restrictScalars R ∘ₗ
-        deRhamDifferential (A := R) (p + 1) +
-      deRhamDifferential (A := R) p ∘ₗ (eulerContraction gr p).restrictScalars R
+        KaehlerDifferential.deRhamDifferential (A := R) (p + 1) +
+      KaehlerDifferential.deRhamDifferential (A := R) p ∘ₗ (eulerContraction gr p).restrictScalars R
 
 /-- In degree `0`, `L_E ω = ι_E (d ω)`. -/
 theorem cartan_zero_apply (ω : ⋀[T]^0 (Ω[T⁄R])) :
-    cartan gr 0 ω = eulerContraction gr 0 (deRhamDifferential (A := R) 0 ω) := rfl
+    cartan gr 0 ω = eulerContraction gr 0 (KaehlerDifferential.deRhamDifferential (A := R) 0 ω) := rfl
 
 /-- In degree `p + 1`, `L_E ω = ι_E (d ω) + d (ι_E ω)`. -/
 theorem cartan_succ_apply (p : ℕ) (ω : ⋀[T]^(p + 1) (Ω[T⁄R])) :
-    cartan gr (p + 1) ω = eulerContraction gr (p + 1) (deRhamDifferential (A := R) (p + 1) ω) +
-      deRhamDifferential (A := R) p (eulerContraction gr p ω) := rfl
+    cartan gr (p + 1) ω = eulerContraction gr (p + 1) (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) ω) +
+      KaehlerDifferential.deRhamDifferential (A := R) p (eulerContraction gr p ω) := rfl
 
 /-- For a `0`-form `ω`, `ι_E (e ∧ ω) = E(e) ω`, where `E(e)` is `eulerForm gr e`. -/
 theorem eulerContraction_wedgeLeft_zero (e : Ω[T⁄R]) (ω : ⋀[T]^0 (Ω[T⁄R])) :
@@ -144,12 +145,12 @@ theorem cartan_smul (p : ℕ) (b : T) (ω : ⋀[T]^p (Ω[T⁄R])) :
     cartan gr p (b • ω) = eulerDerivation gr b • ω + b • cartan gr p ω := by
   cases p with
   | zero =>
-    rw [cartan_zero_apply, cartan_zero_apply, deRhamDifferential_smul, map_add,
+    rw [cartan_zero_apply, cartan_zero_apply, KaehlerDifferential.deRhamDifferential_smul, map_add,
       eulerContraction_wedgeLeft_zero, eulerForm_D, map_smul]
   | succ p =>
-    rw [cartan_succ_apply, cartan_succ_apply, deRhamDifferential_smul, map_add,
+    rw [cartan_succ_apply, cartan_succ_apply, KaehlerDifferential.deRhamDifferential_smul, map_add,
       eulerContraction_wedgeLeft_succ, eulerForm_D, map_smul, map_smul (eulerContraction gr p),
-      deRhamDifferential_smul, smul_add]
+      KaehlerDifferential.deRhamDifferential_smul, smul_add]
     abel
 
 /-- `L_E (d b ∧ ω) = d(E b) ∧ ω + d b ∧ L_E ω`. -/
@@ -157,16 +158,16 @@ theorem cartan_wedgeLeft (p : ℕ) (b : T) (ω : ⋀[T]^p (Ω[T⁄R])) :
     cartan gr (p + 1) (exteriorPower.wedgeLeft (D R T b) p ω) =
       exteriorPower.wedgeLeft (D R T (eulerDerivation gr b)) p ω +
         exteriorPower.wedgeLeft (D R T b) p (cartan gr p ω) := by
-  rw [cartan_succ_apply, deRhamDifferential_wedgeLeft_D, map_neg,
+  rw [cartan_succ_apply, KaehlerDifferential.deRhamDifferential_wedgeLeft_D, map_neg,
     eulerContraction_wedgeLeft_succ, eulerForm_D]
   cases p with
   | zero =>
-    rw [eulerContraction_wedgeLeft_zero, eulerForm_D, deRhamDifferential_smul,
+    rw [eulerContraction_wedgeLeft_zero, eulerForm_D, KaehlerDifferential.deRhamDifferential_smul,
       cartan_zero_apply]
     abel
   | succ q =>
-    rw [eulerContraction_wedgeLeft_succ, eulerForm_D, map_sub, deRhamDifferential_smul,
-      deRhamDifferential_wedgeLeft_D, cartan_succ_apply, map_add]
+    rw [eulerContraction_wedgeLeft_succ, eulerForm_D, map_sub, KaehlerDifferential.deRhamDifferential_smul,
+      KaehlerDifferential.deRhamDifferential_wedgeLeft_D, cartan_succ_apply, map_add]
     abel
 
 /-- On a wedge `d a₁ ∧ ⋯ ∧ d a_p` of homogeneous elements, `L_E` is multiplication by the
@@ -176,7 +177,7 @@ theorem cartan_ιMulti (p : ℕ) (degree : Fin p → ℕ) (a : ∀ i, gr (degree
       (∑ i, degree i) • exteriorPower.ιMulti T p fun i ↦ D R T (a i : T) := by
   induction p with
   | zero =>
-    have h := deRhamDifferential_smul_ιMulti_D (A := R) (B := T) 0 (fun _ ↦ (1 : T))
+    have h := KaehlerDifferential.deRhamDifferential_smul_ιMulti_D (A := R) (B := T) 0 (fun _ ↦ (1 : T))
     simp only [one_smul, Derivation.map_one_eq_zero] at h
     have h0 : (exteriorPower.ιMulti T (0 + 1) fun _ : Fin (0 + 1) ↦ (0 : Ω[T⁄R])) = 0 :=
       (exteriorPower.ιMulti T (0 + 1)).map_coord_zero 0 rfl
@@ -207,7 +208,7 @@ theorem cartan_smul_ιMulti (p : ℕ) (degree : Fin (p + 1) → ℕ) (a : ∀ i,
 /-- **Cartan's formula for the Euler vector field**: on the weight-`w` forms,
 `ι_E ∘ d + d ∘ ι_E = w`. -/
 theorem cartan_of_mem (p w : ℕ) {x : ⋀[T]^p (Ω[T⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent gr p w) : cartan gr p x = w • x := by
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p w) : cartan gr p x = w • x := by
   induction hx using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨degree, a, rfl, rfl⟩ := hx
@@ -221,30 +222,30 @@ end Cartan
 section Homotopy
 
 variable {R T : Type u} [CommRing R] [CommRing T] [Algebra R T]
-  (gr : ℕ → Submodule R T) [GradedAlgebra gr]
+  (gr : ℕ → Submodule R T) [_root_.GradedAlgebra gr]
 
 /-- `Ω^p_{T/R}` is the internal direct sum of its weight components. -/
 theorem isInternal_forms (p : ℕ) :
-    DirectSum.IsInternal (gradedDifferentialFormComponent gr p) :=
-  isInternal_gradedDifferentialFormComponent gr (DirectSum.Decomposition.isInternal gr) p
+    DirectSum.IsInternal (KaehlerDifferential.gradedDifferentialFormComponent gr p) :=
+  KaehlerDifferential.isInternal_gradedDifferentialFormComponent gr (DirectSum.Decomposition.isInternal gr) p
 
 /-- The decomposition of `Ω^p_{T/R}` into its weight components, as a linear equivalence. -/
 def formsDecomposition (p : ℕ) :
-    (DirectSum ℕ fun w ↦ gradedDifferentialFormComponent gr p w) ≃ₗ[R] ⋀[T]^p (Ω[T⁄R]) :=
+    (DirectSum ℕ fun w ↦ KaehlerDifferential.gradedDifferentialFormComponent gr p w) ≃ₗ[R] ⋀[T]^p (Ω[T⁄R]) :=
   LinearEquiv.ofBijective (DirectSum.coeLinearMap _) (isInternal_forms gr p)
 
 /-- The decomposition of a form of weight `w` is concentrated in the component `w`. -/
 theorem formsDecomposition_symm_of_mem (p w : ℕ) {x : ⋀[T]^p (Ω[T⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent gr p w) :
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p w) :
     (formsDecomposition gr p).symm x = DirectSum.of _ w ⟨x, hx⟩ :=
   (formsDecomposition gr p).symm_apply_eq.2 (DirectSum.coeLinearMap_of _ w ⟨x, hx⟩).symm
 
 /-- The de Rham differential preserves the weight of a form. -/
 theorem deRhamDifferential_mem (p w : ℕ) {x : ⋀[T]^p (Ω[T⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent gr p w) :
-    deRhamDifferential (A := R) p x ∈ gradedDifferentialFormComponent gr (p + 1) w :=
-  deRhamDifferential_maps_gradedDifferentialFormComponent gr SetLike.GradedOne.one_mem p w
-    (deRhamDifferential (A := R) p) (deRhamDifferential_smul_ιMulti_D p)
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p w) :
+    KaehlerDifferential.deRhamDifferential (A := R) p x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr (p + 1) w :=
+  KaehlerDifferential.deRhamDifferential_maps_gradedDifferentialFormComponent gr SetLike.GradedOne.one_mem p w
+    (KaehlerDifferential.deRhamDifferential (A := R) p) (KaehlerDifferential.deRhamDifferential_smul_ιMulti_D p)
     (Submodule.mem_map_of_mem hx)
 
 variable [Algebra ℚ T]
@@ -255,12 +256,12 @@ def homotopyMap (p : ℕ) : ⋀[T]^(p + 1) (Ω[T⁄R]) →ₗ[R] ⋀[T]^p (Ω[T�
   DirectSum.toModule R ℕ _ (fun w ↦
       DistribSMul.toLinearMap R _ (algebraMap ℚ T (w : ℚ)⁻¹) ∘ₗ
         (eulerContraction gr p).restrictScalars R ∘ₗ
-          (gradedDifferentialFormComponent gr (p + 1) w).subtype) ∘ₗ
+          (KaehlerDifferential.gradedDifferentialFormComponent gr (p + 1) w).subtype) ∘ₗ
     (formsDecomposition gr (p + 1)).symm.toLinearMap
 
 /-- On a form of weight `w`, `homotopyMap gr p` is `w⁻¹ ι_E`. -/
 theorem homotopyMap_of_mem (p w : ℕ) {x : ⋀[T]^(p + 1) (Ω[T⁄R])}
-    (hx : x ∈ gradedDifferentialFormComponent gr (p + 1) w) :
+    (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr (p + 1) w) :
     homotopyMap gr p x = algebraMap ℚ T (w : ℚ)⁻¹ • eulerContraction gr p x := by
   rw [homotopyMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     formsDecomposition_symm_of_mem gr (p + 1) w hx, ← DirectSum.lof_eq_of R,
@@ -269,9 +270,9 @@ theorem homotopyMap_of_mem (p w : ℕ) {x : ⋀[T]^(p + 1) (Ω[T⁄R])}
 
 /-- The de Rham differential commutes with multiplication by a rational number. -/
 theorem deRhamDifferential_algebraMap_rat_smul (p : ℕ) (q : ℚ) (x : ⋀[T]^p (Ω[T⁄R])) :
-    deRhamDifferential (A := R) p (algebraMap ℚ T q • x) =
-      algebraMap ℚ T q • deRhamDifferential (A := R) p x := by
-  rw [deRhamDifferential_smul, D_algebraMap_rat, exteriorPower.wedgeLeft_zero,
+    KaehlerDifferential.deRhamDifferential (A := R) p (algebraMap ℚ T q • x) =
+      algebraMap ℚ T q • KaehlerDifferential.deRhamDifferential (A := R) p x := by
+  rw [KaehlerDifferential.deRhamDifferential_smul, KaehlerDifferential.D_algebraMap_rat, exteriorPower.wedgeLeft_zero,
     LinearMap.zero_apply, zero_add]
 
 /-- For `w > 0` and a `T`-module `M`, `w⁻¹ • (w • x) = x`. -/
@@ -286,7 +287,7 @@ section Retraction
 
 variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]
   [Algebra S T] [IsScalarTower R S T] [Algebra T S] [IsScalarTower R T S]
-  (gr : ℕ → Submodule R T) [GradedAlgebra gr]
+  (gr : ℕ → Submodule R T) [_root_.GradedAlgebra gr]
 
 /-- The standing hypotheses of the graded Poincaré lemma: `S → T → S` is the identity, `T_0` is
 the image of `S`, and `T → S` kills the forms of positive weight. -/
@@ -300,15 +301,15 @@ structure Retraction : Prop where
 
 variable {gr}
 
-omit [IsScalarTower R S T] [GradedAlgebra gr] in
+omit [IsScalarTower R S T] [_root_.GradedAlgebra gr] in
 /-- `T → S` kills the forms of positive weight. -/
 theorem Retraction.mapExteriorPower_eq_zero (h : Retraction (S := S) gr) (p w : ℕ) (hw : 0 < w)
-    {x : ⋀[T]^p (Ω[T⁄R])} (hx : x ∈ gradedDifferentialFormComponent gr p w) :
-    mapExteriorPower R T S p x = 0 := by
+    {x : ⋀[T]^p (Ω[T⁄R])} (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p w) :
+    KaehlerDifferential.mapExteriorPower R T S p x = 0 := by
   induction hx using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨degree, a, rfl, rfl⟩ := hx
-    rw [mapExteriorPower_smul_ιMulti_D R T S p (fun i ↦ (a i : T))]
+    rw [KaehlerDifferential.mapExteriorPower_smul_ιMulti_D R T S p (fun i ↦ (a i : T))]
     obtain ⟨i, hi⟩ : ∃ i, 0 < degree i := by
       by_contra! hne
       exact hw.ne' (Finset.sum_eq_zero fun i _ ↦ Nat.le_zero.1 (hne i))
@@ -321,11 +322,11 @@ theorem Retraction.mapExteriorPower_eq_zero (h : Retraction (S := S) gr) (p w : 
   | add x y _ _ hx hy => rw [map_add, hx, hy, add_zero]
   | smul r x _ hx => rw [LinearMap.map_smul_of_tower, hx, smul_zero]
 
-omit [GradedAlgebra gr] in
+omit [_root_.GradedAlgebra gr] in
 /-- `S → T` followed by `T → S` is the identity on the weight-zero forms. -/
 theorem Retraction.mapExteriorPower_mapExteriorPower (h : Retraction (S := S) gr) (p : ℕ)
-    {x : ⋀[T]^p (Ω[T⁄R])} (hx : x ∈ gradedDifferentialFormComponent gr p 0) :
-    mapExteriorPower R S T p (mapExteriorPower R T S p x) = x := by
+    {x : ⋀[T]^p (Ω[T⁄R])} (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p 0) :
+    KaehlerDifferential.mapExteriorPower R S T p (KaehlerDifferential.mapExteriorPower R T S p x) = x := by
   induction hx using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨degree, a, hdeg, rfl⟩ := hx
@@ -338,8 +339,8 @@ theorem Retraction.mapExteriorPower_mapExteriorPower (h : Retraction (S := S) gr
         exact (hd i).symm
       obtain ⟨s, hs⟩ := h.degreeZero _ hai
       rw [← hs, h.retract]
-    rw [mapExteriorPower_smul_ιMulti_D R T S p (fun i ↦ (a i : T)),
-      mapExteriorPower_smul_ιMulti_D R S T p (fun i ↦ algebraMap T S (a i : T))]
+    rw [KaehlerDifferential.mapExteriorPower_smul_ιMulti_D R T S p (fun i ↦ (a i : T)),
+      KaehlerDifferential.mapExteriorPower_smul_ιMulti_D R S T p (fun i ↦ algebraMap T S (a i : T))]
     simp only [hb]
   | zero => simp
   | add x y _ _ hx hy => rw [map_add, map_add, hx, hy]
@@ -349,9 +350,9 @@ variable [Algebra ℚ T]
 
 /-- On a weight-`w` form, `w⁻¹ L_E` plus the retraction projection is the identity. -/
 private theorem Retraction.rat_inv_smul_cartan_add (h : Retraction (S := S) gr) (p w : ℕ)
-    {x : ⋀[T]^p (Ω[T⁄R])} (hx : x ∈ gradedDifferentialFormComponent gr p w) :
+    {x : ⋀[T]^p (Ω[T⁄R])} (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p w) :
     algebraMap ℚ T (w : ℚ)⁻¹ • cartan gr p x +
-        mapExteriorPower R S T p (mapExteriorPower R T S p x) = x := by
+        KaehlerDifferential.mapExteriorPower R S T p (KaehlerDifferential.mapExteriorPower R T S p x) = x := by
   rcases Nat.eq_zero_or_pos w with rfl | hw
   · simp [h.mapExteriorPower_mapExteriorPower p hx]
   · rw [h.mapExteriorPower_eq_zero p w hw hx, map_zero, add_zero, cartan_of_mem gr p w hx,
@@ -359,18 +360,18 @@ private theorem Retraction.rat_inv_smul_cartan_add (h : Retraction (S := S) gr) 
 
 /-- The homotopy identity in degree zero, on one weight component. -/
 theorem Retraction.comm_zero_of_mem (h : Retraction (S := S) gr) (w : ℕ)
-    {x : ⋀[T]^0 (Ω[T⁄R])} (hx : x ∈ gradedDifferentialFormComponent gr 0 w) :
-    homotopyMap gr 0 (deRhamDifferential (A := R) 0 x) +
-        mapExteriorPower R S T 0 (mapExteriorPower R T S 0 x) = x := by
+    {x : ⋀[T]^0 (Ω[T⁄R])} (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr 0 w) :
+    homotopyMap gr 0 (KaehlerDifferential.deRhamDifferential (A := R) 0 x) +
+        KaehlerDifferential.mapExteriorPower R S T 0 (KaehlerDifferential.mapExteriorPower R T S 0 x) = x := by
   rw [homotopyMap_of_mem gr 0 w (deRhamDifferential_mem gr 0 w hx), ← cartan_zero_apply]
   exact h.rat_inv_smul_cartan_add 0 w hx
 
 /-- The homotopy identity in positive degree, on one weight component. -/
 theorem Retraction.comm_succ_of_mem (h : Retraction (S := S) gr) (p w : ℕ)
-    {x : ⋀[T]^(p + 1) (Ω[T⁄R])} (hx : x ∈ gradedDifferentialFormComponent gr (p + 1) w) :
-    homotopyMap gr (p + 1) (deRhamDifferential (A := R) (p + 1) x) +
-        deRhamDifferential (A := R) p (homotopyMap gr p x) +
-        mapExteriorPower R S T (p + 1) (mapExteriorPower R T S (p + 1) x) = x := by
+    {x : ⋀[T]^(p + 1) (Ω[T⁄R])} (hx : x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr (p + 1) w) :
+    homotopyMap gr (p + 1) (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) x) +
+        KaehlerDifferential.deRhamDifferential (A := R) p (homotopyMap gr p x) +
+        KaehlerDifferential.mapExteriorPower R S T (p + 1) (KaehlerDifferential.mapExteriorPower R T S (p + 1) x) = x := by
   rw [homotopyMap_of_mem gr (p + 1) w (deRhamDifferential_mem gr (p + 1) w hx),
     homotopyMap_of_mem gr p w hx, deRhamDifferential_algebraMap_rat_smul, ← smul_add,
     ← cartan_succ_apply]
@@ -380,9 +381,9 @@ omit [Algebra ℚ T] in
 /-- An `R`-linear endomorphism of `Ω^p_{T/R}` which is the identity on every weight component is
 the identity. -/
 theorem eq_of_forall_mem (p : ℕ) (F : ⋀[T]^p (Ω[T⁄R]) →ₗ[R] ⋀[T]^p (Ω[T⁄R]))
-    (hF : ∀ w x, x ∈ gradedDifferentialFormComponent gr p w → F x = x)
+    (hF : ∀ w x, x ∈ KaehlerDifferential.gradedDifferentialFormComponent gr p w → F x = x)
     (x : ⋀[T]^p (Ω[T⁄R])) : F x = x := by
-  have hx : x ∈ ⨆ w, gradedDifferentialFormComponent gr p w := by
+  have hx : x ∈ ⨆ w, KaehlerDifferential.gradedDifferentialFormComponent gr p w := by
     rw [(isInternal_forms gr p).submodule_iSup_eq_top]; exact Submodule.mem_top
   induction hx using Submodule.iSup_induction' with
   | mem w x hx => exact hF w x hx
@@ -391,32 +392,32 @@ theorem eq_of_forall_mem (p : ℕ) (F : ⋀[T]^p (Ω[T⁄R]) →ₗ[R] ⋀[T]^p 
 
 /-- The homotopy identity in degree zero. -/
 theorem Retraction.comm_zero (h : Retraction (S := S) gr) (x : ⋀[T]^0 (Ω[T⁄R])) :
-    homotopyMap gr 0 (deRhamDifferential (A := R) 0 x) +
-        mapExteriorPower R S T 0 (mapExteriorPower R T S 0 x) = x :=
-  eq_of_forall_mem (gr := gr) 0 (homotopyMap gr 0 ∘ₗ deRhamDifferential (A := R) 0 +
-      (mapExteriorPower R S T 0).restrictScalars R ∘ₗ (mapExteriorPower R T S 0).restrictScalars R)
+    homotopyMap gr 0 (KaehlerDifferential.deRhamDifferential (A := R) 0 x) +
+        KaehlerDifferential.mapExteriorPower R S T 0 (KaehlerDifferential.mapExteriorPower R T S 0 x) = x :=
+  eq_of_forall_mem (gr := gr) 0 (homotopyMap gr 0 ∘ₗ KaehlerDifferential.deRhamDifferential (A := R) 0 +
+      (KaehlerDifferential.mapExteriorPower R S T 0).restrictScalars R ∘ₗ (KaehlerDifferential.mapExteriorPower R T S 0).restrictScalars R)
     (fun w _ hx ↦ h.comm_zero_of_mem w hx) x
 
 /-- The homotopy identity in positive degree. -/
 theorem Retraction.comm_succ (h : Retraction (S := S) gr) (p : ℕ)
     (x : ⋀[T]^(p + 1) (Ω[T⁄R])) :
-    homotopyMap gr (p + 1) (deRhamDifferential (A := R) (p + 1) x) +
-        deRhamDifferential (A := R) p (homotopyMap gr p x) +
-        mapExteriorPower R S T (p + 1) (mapExteriorPower R T S (p + 1) x) = x :=
+    homotopyMap gr (p + 1) (KaehlerDifferential.deRhamDifferential (A := R) (p + 1) x) +
+        KaehlerDifferential.deRhamDifferential (A := R) p (homotopyMap gr p x) +
+        KaehlerDifferential.mapExteriorPower R S T (p + 1) (KaehlerDifferential.mapExteriorPower R T S (p + 1) x) = x :=
   eq_of_forall_mem (gr := gr) (p + 1)
-    (homotopyMap gr (p + 1) ∘ₗ deRhamDifferential (A := R) (p + 1) +
-      deRhamDifferential (A := R) p ∘ₗ homotopyMap gr p +
-      (mapExteriorPower R S T (p + 1)).restrictScalars R ∘ₗ
-        (mapExteriorPower R T S (p + 1)).restrictScalars R)
+    (homotopyMap gr (p + 1) ∘ₗ KaehlerDifferential.deRhamDifferential (A := R) (p + 1) +
+      KaehlerDifferential.deRhamDifferential (A := R) p ∘ₗ homotopyMap gr p +
+      (KaehlerDifferential.mapExteriorPower R S T (p + 1)).restrictScalars R ∘ₗ
+        (KaehlerDifferential.mapExteriorPower R T S (p + 1)).restrictScalars R)
     (fun w _ hx ↦ h.comm_succ_of_mem p w hx) x
 
 /-- The homotopy of the graded Poincaré lemma, from the identity of `Ω^•_{T/R}` to the
 composite `Ω^•_{T/R} → Ω^•_{S/R} → Ω^•_{T/R}`. -/
 def Retraction.homotopy (h : Retraction (S := S) gr) :
-    Homotopy (𝟙 (deRhamComplex R T)) (deRhamComplexMap R T S ≫ deRhamComplexMap R S T) where
+    Homotopy (𝟙 (KaehlerDifferential.deRhamComplex R T)) (KaehlerDifferential.deRhamComplexMap R T S ≫ KaehlerDifferential.deRhamComplexMap R S T) where
   hom i j :=
     if hij : j + 1 = i then
-      (eqToHom (by rw [hij]) : (deRhamComplex R T).X i ⟶ (deRhamComplex R T).X (j + 1)) ≫
+      (eqToHom (by rw [hij]) : (KaehlerDifferential.deRhamComplex R T).X i ⟶ (KaehlerDifferential.deRhamComplex R T).X (j + 1)) ≫
         ModuleCat.ofHom (homotopyMap gr j)
     else 0
   zero _ _ w := by rw [dite_eq_right]; exact w
@@ -425,17 +426,17 @@ def Retraction.homotopy (h : Retraction (S := S) gr) :
     | 0 =>
         rw [Homotopy.dNext_cochainComplex, Homotopy.prevD_zero_cochainComplex, add_zero]
         ext x
-        simp only [deRhamComplex_X, HomologicalComplex.id_f, ModuleCat.hom_id, Nat.reduceAdd,
-          deRhamComplex_d, zero_add, ↓reduceDIte, HomologicalComplex.comp_f]
+        simp only [KaehlerDifferential.deRhamComplex_X, HomologicalComplex.id_f, ModuleCat.hom_id, Nat.reduceAdd,
+          KaehlerDifferential.deRhamComplex_d, zero_add, ↓reduceDIte, HomologicalComplex.comp_f]
         exact (h.comm_zero x).symm
     | (p + 1) =>
         rw [Homotopy.dNext_cochainComplex, Homotopy.prevD_succ_cochainComplex]
         ext x
-        simp only [deRhamComplex_X, HomologicalComplex.id_f, ModuleCat.hom_id, deRhamComplex_d,
+        simp only [KaehlerDifferential.deRhamComplex_X, HomologicalComplex.id_f, ModuleCat.hom_id, KaehlerDifferential.deRhamComplex_d,
           ↓reduceDIte, Category.assoc, HomologicalComplex.comp_f]
         exact (h.comm_succ p x).symm
 
-omit [Algebra R S] [IsScalarTower R S T] [IsScalarTower R T S] [GradedAlgebra gr] [Algebra ℚ T] in
+omit [Algebra R S] [IsScalarTower R S T] [IsScalarTower R T S] [_root_.GradedAlgebra gr] [Algebra ℚ T] in
 /-- For a retraction `S → T → S`, the algebras `S`, `T`, `S` form a scalar tower. -/
 theorem Retraction.isScalarTower (h : Retraction (S := S) gr) : IsScalarTower S T S :=
   IsScalarTower.of_algebraMap_eq fun s ↦ (h.retract s).symm
@@ -445,19 +446,20 @@ containing `ℚ`, and `S → T → S` maps of `R`-algebras composing to the iden
 maps onto `T_0` and `T → S` kills `T_n` for `n > 0`. Then `Ω^•_{S/R} → Ω^•_{T/R}` is a homotopy
 equivalence of complexes of `R`-modules, with homotopy inverse `Ω^•_{T/R} → Ω^•_{S/R}`. -/
 def Retraction.homotopyEquiv (h : Retraction (S := S) gr) :
-    HomotopyEquiv (deRhamComplex R S) (deRhamComplex R T) where
-  hom := deRhamComplexMap R S T
-  inv := deRhamComplexMap R T S
+    HomotopyEquiv (KaehlerDifferential.deRhamComplex R S) (KaehlerDifferential.deRhamComplex R T) where
+  hom := KaehlerDifferential.deRhamComplexMap R S T
+  inv := KaehlerDifferential.deRhamComplexMap R T S
   homotopyHomInvId := by
     haveI := h.isScalarTower
-    exact Homotopy.ofEq (by rw [deRhamComplexMap_comp, deRhamComplexMap_self])
+    exact Homotopy.ofEq (by rw [KaehlerDifferential.deRhamComplexMap_comp, KaehlerDifferential.deRhamComplexMap_self])
   homotopyInvHomId := h.homotopy.symm
 
 /-- **The graded Poincaré lemma**, as a quasi-isomorphism. -/
 theorem Retraction.quasiIso (h : Retraction (S := S) gr) :
-    QuasiIso (deRhamComplexMap R S T) :=
+    QuasiIso (KaehlerDifferential.deRhamComplexMap R S T) :=
   h.homotopyEquiv.quasiIso_hom
 
 end Retraction
 
 end GradedDeRham
+end Stacks

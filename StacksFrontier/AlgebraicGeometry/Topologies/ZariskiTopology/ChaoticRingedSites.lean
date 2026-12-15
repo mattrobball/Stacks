@@ -48,9 +48,10 @@ topologies exactly when it is for the other.
 * [Stacks Project, Tag 0F16](https://stacks.math.columbia.edu/tag/0F16)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -137,6 +138,7 @@ public noncomputable def Functor.mapHomotopyCategoryQhCompMapDerivedCategoryIso
 end CategoryTheory
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 /-- The image of an acyclic cochain complex under an exact additive functor is acyclic. -/
 public lemma Acyclic.mapHomologicalComplex {C D : Type*} [Category* C] [Category* D]
@@ -149,6 +151,7 @@ public lemma Acyclic.mapHomologicalComplex {C D : Type*} [Category* C] [Category
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- A cochain complex whose image under an exact additive fully faithful functor is K-injective
 is itself K-injective: a null homotopy of the image of a map from an acyclic complex is the
@@ -184,8 +187,9 @@ public lemma isKInjective_mapHomologicalComplex_of_equivalence {C D : Type*}
 end CochainComplex
 
 namespace AlgebraicGeometry.SmallAffineZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The trivial topology on the affine opens of `S` is coarser than the Zariski topology. -/
 public lemma trivial_le_topology :
@@ -252,7 +256,7 @@ public lemma isZero_derivedSections_of_isZero_sections
   have hF : IsZero (Stacks.Cohomology.MayerVietoris.sectionsComplex T U ⋙
       DerivedCategory.Q) :=
     Functor.isZero _ fun I => Functor.map_isZero DerivedCategory.Q (hcomplex I)
-  exact Functor.isZero_of_isRightDerivedFunctor
+  exact CategoryTheory.Functor.isZero_of_isRightDerivedFunctor
     (HomologicalComplex.quasiIso _ (ComplexShape.up ℤ)) _
     ((Stacks.MayerVietoris.CanonicalMapOfComplexes.derivedCSquareData.{u + 1, u + 1}
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf T.O)) sq).sectionsData.unit U) hF
@@ -475,3 +479,4 @@ end Transfer
 end AlgebraicGeometry.SmallAffineZariski
 
 end
+end Stacks

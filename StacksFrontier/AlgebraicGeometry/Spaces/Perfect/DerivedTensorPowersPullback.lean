@@ -30,6 +30,7 @@ and commutes with the derived dual of a perfect object (Stacks 08I3, 08JJ).
 * [Stacks Project, Tag 0DNE](https://stacks.math.columbia.edu/tag/0DNE)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -40,15 +41,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- `Lf^*` carries the structure sheaf in degree zero to the structure sheaf in degree zero, at
 the spelling of the unit of the integer tensor powers. -/
@@ -79,7 +81,7 @@ def smallEtaleDerivedModulePullbackDerivedTensorPowerProductIso (f : X ⟶ Y) {r
         Y.property E n) ≅
       derivedTensorPowerProduct B S hS X.obj X.property
         (fun j => (smallEtaleDerivedModulePullback B S hS f).obj (E j)) n :=
-  Functor.multiTensorPowMapIso (smallEtaleDerivedModulePullback B S hS f)
+  CategoryTheory.Functor.multiTensorPowMapIso (smallEtaleDerivedModulePullback B S hS f)
     (fun A A' => (smallEtaleDerivedPullbackTensorIso f).app (A, A'))
     (smallEtaleDerivedModulePullbackDerivedStructureSheafIso f) E
     (fun j => derivedDual B S hS Y.obj Y.property (E j))
@@ -96,7 +98,7 @@ def smallEtaleDerivedModulePullbackDerivedTensorPowerIso (f : X ⟶ Y)
         Y.property E n) ≅
       derivedTensorPower B S hS X.obj X.property ((smallEtaleDerivedModulePullback B S hS
           f).obj E) n :=
-  Functor.intTensorPowMapIso (smallEtaleDerivedModulePullback B S hS f)
+  CategoryTheory.Functor.intTensorPowMapIso (smallEtaleDerivedModulePullback B S hS f)
     (fun A A' => (smallEtaleDerivedPullbackTensorIso f).app (A, A'))
     (smallEtaleDerivedModulePullbackDerivedStructureSheafIso f) E (derivedDual B S hS Y.obj
         Y.property E)
@@ -106,3 +108,4 @@ def smallEtaleDerivedModulePullbackDerivedTensorPowerIso (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

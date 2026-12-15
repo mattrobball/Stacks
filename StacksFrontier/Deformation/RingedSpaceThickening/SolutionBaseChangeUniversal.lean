@@ -35,10 +35,11 @@ by its values on the fibre product from which it is descended.
 * [Stacks Project, Tag 08UA](https://stacks.math.columbia.edu/tag/08UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction PresheafOfModules
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open RingedSpaceModuleAdjunction _root_.PresheafOfModules
 open Stacks.Sites.SqZeroPushout
 open Stacks.Sheaves.Differentials (sqZeroExtSheaf sqZeroExtSheafInl sqZeroExtSheafProj)
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq
@@ -63,18 +64,18 @@ variable {X T T₂ : RingedSpace.{u, u}} {g : X ⟶ T} {g₂ : X ⟶ T₂}
 
 /-- The ring component `r` of a section `(r, n)` of `𝒪_{X'} ⋉ 𝒢₂`. -/
 abbrev fstR (U : (Opens X.carrier)ᵒᵖ)
-    (w : ↥((modules.{u} (restrictAlong.{u} P.reduction G₂)).sqZeroExtObj U)) :
+    (w : ↥((PresheafOfModules.sqZeroExtObj (modules.{u} (restrictAlong.{u} P.reduction G₂)) U))) :
     ↥(P.sheaf.obj.obj U) :=
-  sqZeroExtFst (M := modules.{u} (restrictAlong.{u} P.reduction G₂)) w
+  PresheafOfModules.sqZeroExtFst (M := modules.{u} (restrictAlong.{u} P.reduction G₂)) w
 
 /-- The module component `n` of a section `(r, n)` of `𝒪_{X'} ⋉ 𝒢₂`, as a section of `𝒢₂`. -/
 abbrev sndG (U : (Opens X.carrier)ᵒᵖ)
-    (w : ↥((modules.{u} (restrictAlong.{u} P.reduction G₂)).sqZeroExtObj U)) :
+    (w : ↥((PresheafOfModules.sqZeroExtObj (modules.{u} (restrictAlong.{u} P.reduction G₂)) U))) :
     ↥(G₂.val.obj U) :=
-  sqZeroExtSnd (M := modules.{u} (restrictAlong.{u} P.reduction G₂)) w
+  PresheafOfModules.sqZeroExtSnd (M := modules.{u} (restrictAlong.{u} P.reduction G₂)) w
 
 variable (U : (Opens X.carrier)ᵒᵖ)
-  (w w' : ↥((modules.{u} (restrictAlong.{u} P.reduction G₂)).sqZeroExtObj U))
+  (w w' : ↥((PresheafOfModules.sqZeroExtObj (modules.{u} (restrictAlong.{u} P.reduction G₂)) U)))
 
 /-- The ring component of a sum is the sum of the ring components. -/
 theorem fstR_add : fstR P U (w + w') = fstR P U w + fstR P U w' := rfl
@@ -142,7 +143,7 @@ def descSqZero :
     sqZeroExtSheaf.{u} (K := Opens.grothendieckTopology X.carrier) P.sheaf
       (restrictAlong.{u} P.reduction G₂) ⟶ P₂.sheaf :=
   ⟨{ app := fun U => CommRingCat.ofHom
-        (R := ↥((modules.{u} (restrictAlong.{u} P.reduction G₂)).sqZeroExtObj U))
+        (R := ↥((PresheafOfModules.sqZeroExtObj (modules.{u} (restrictAlong.{u} P.reduction G₂)) U)))
         (S := ↥(P₂.sheaf.obj.obj U))
         { toFun := descValue P hP₂ θ U
           map_one' := descValue_one P hP₂ θ U
@@ -157,7 +158,7 @@ def descSqZero :
 
 /-- The section map of `descSqZero` is `descValue`. -/
 theorem descSqZero_app (U : (Opens X.carrier)ᵒᵖ)
-    (w : ↥((modules.{u} (restrictAlong.{u} P.reduction G₂)).sqZeroExtObj U)) :
+    (w : ↥((PresheafOfModules.sqZeroExtObj (modules.{u} (restrictAlong.{u} P.reduction G₂)) U))) :
     (descSqZero P hP₂ θ hred).hom.app U w = descValue P hP₂ θ U w :=
   rfl
 
@@ -183,7 +184,7 @@ def pushCoeffDesc : (P.pushCoeff ν).sheaf ⟶ P₂.sheaf :=
 
 /-- `pushCoeffDesc` sends the class of `(r, n)` to `θ(r) + n`. -/
 theorem pushCoeffDesc_app_pushoutMk (U : (Opens X.carrier)ᵒᵖ)
-    (w : ↥((modules.{u} (restrictAlong.{u} P.reduction G₂)).sqZeroExtObj U)) :
+    (w : ↥((PresheafOfModules.sqZeroExtObj (modules.{u} (restrictAlong.{u} P.reduction G₂)) U))) :
     (pushCoeffDesc P ν hP₂ θ hred hideal).hom.app U
         ((pushoutMk.{u} P.reduction (restrictAlong.{u} P.reduction G₂)
           (coeffPushoutData P ν)).hom.app U w) = descValue P hP₂ θ U w :=
@@ -198,7 +199,7 @@ theorem pushCoeffInl_comp_pushCoeffDesc :
     (RingHom.ext fun r => ?_)))
   change (pushCoeffDesc P ν hP₂ θ hred hideal).hom.app U
       ((pushoutMk.{u} P.reduction (restrictAlong.{u} P.reduction G₂)
-        (coeffPushoutData P ν)).hom.app U (sqZeroExtMk r 0)) = θ.hom.app U r
+        (coeffPushoutData P ν)).hom.app U (PresheafOfModules.sqZeroExtMk r 0)) = θ.hom.app U r
   refine (pushCoeffDesc_app_pushoutMk P ν hP₂ θ hred hideal U _).trans ?_
   change θ.hom.app U r + P₂.idealIncl hP₂ U 0 = θ.hom.app U r
   rw [P₂.idealIncl_zero hP₂, add_zero]
@@ -411,3 +412,4 @@ end DeformationSolution
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

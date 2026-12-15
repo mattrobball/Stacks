@@ -58,15 +58,17 @@ applied to a single square, not an assertion of that tag.
 * [Stacks Project, Tag 082H](https://stacks.math.columbia.edu/tag/082H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A property holding on every étale chart holds for the chart-to-base morphism of
 schemes.** If `P` holds on every étale chart of `f : X ⟶ h_{Y₀}`, if `φ : h_T ⟶ X` is an
@@ -75,12 +77,12 @@ schemes.** If `P` holds on every étale chart of `f : X ⟶ h_{Y₀}`, if `φ : 
 
 The étale chart of the target is the identity of `Y₀`. -/
 theorem prop_toScheme_map_of_holdsOnEveryEtaleChart
-    {P : MorphismProperty Scheme.{u}}
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : BigFppfOver B S hS}
     {f : X ⟶ yoneda.obj Y₀} (hf : HoldsOnEveryEtaleChart B S hS P f)
     (φ : yoneda.obj T ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     {t : T ⟶ Y₀} (ht : yoneda.map t = φ ≫ f) :
     P ((BigFppfOver.toScheme B S hS).map t) := by
@@ -97,7 +99,7 @@ theorem locallyOfFiniteType_toScheme_map_of_chart
     {f : X ⟶ yoneda.obj Y₀} (hf : IsLocallyOfFiniteType B S hS f)
     (φ : yoneda.obj T ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     {t : T ⟶ Y₀} (ht : yoneda.map t = φ ≫ f) :
     AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) :=
@@ -112,7 +114,7 @@ theorem locallyQuasiFinite_toScheme_map_of_chart
     {f : X ⟶ yoneda.obj Y₀} (hf : IsLocallyQuasiFinite B S hS f)
     (φ : yoneda.obj T ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     {t : T ⟶ Y₀} (ht : yoneda.map t = φ ≫ f) :
     AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) ∧
@@ -122,3 +124,4 @@ theorem locallyQuasiFinite_toScheme_map_of_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

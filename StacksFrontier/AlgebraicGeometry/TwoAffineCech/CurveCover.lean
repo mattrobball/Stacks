@@ -27,7 +27,7 @@ universe u
 
 namespace Stacks.TwoAffineCech
 
-variable (X : Scheme.{u}) [X.IsSeparated] [IsNoetherian X]
+variable (X : Scheme.{u}) [X.IsSeparated] [AlgebraicGeometry.IsNoetherian X]
 
 /-- **Two affine opens cover a separated Noetherian scheme of dimension at most one.** -/
 theorem exists_isAffineOpen_sup_eq_top (hdim : topologicalKrullDim X ≤ 1) :
@@ -38,9 +38,9 @@ theorem exists_isAffineOpen_sup_eq_top (hdim : topologicalKrullDim X ≤ 1) :
       NoetherianSpace.finite_irreducibleComponents
   have hfinite : ∀ S : Set X, S.Finite → ∃ U : X.Opens, IsAffineOpen U ∧ S ⊆ U := fun S hS =>
     have := hS.to_subtype
-    exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components X hcomp
+    AlgebraicGeometry.exists_isAffineOpen_containing_of_stalk_krullDimLE_one_of_finite_components X hcomp
       (fun x : S => (x : X)) (fun _ => inferInstance)
-      (fun x => krullDimLE_one_stalk_of_topologicalKrullDim_le_one X hdim x) |>.imp
+      (fun x => AlgebraicGeometry.krullDimLE_one_stalk_of_topologicalKrullDim_le_one X hdim x) |>.imp
         fun _ h => ⟨h.1, fun x hx => h.2 ⟨x, hx⟩⟩
   obtain ⟨U, hU, hgU⟩ :=
     hfinite _ (genericPoints.finite NoetherianSpace.finite_irreducibleComponents)

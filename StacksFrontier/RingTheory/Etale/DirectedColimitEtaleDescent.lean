@@ -97,11 +97,12 @@ affine `Spec(G j)` into affineness of the stage.
 * [Stacks Project, Tag 07RR](https://stacks.math.columbia.edu/tag/07RR)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace MvPolynomial
 
@@ -121,22 +122,22 @@ theorem exists_ge_surjective_comap_quotient_of_algEquiv [IsDirectedOrder ι]
     (hzero : ∀ (i : ι) (x : G i), φ i x = 0 → ∃ (j : ι) (h : i ≤ j), f i j h x = 0)
     {κ : Type*} [Finite κ] {i : ι} (q : κ → MvPolynomial κ (G i))
     {D : Type*} [CommRing D] [Algebra A D]
-    (e : D ≃ₐ[A] MvPolynomial κ A ⧸ Ideal.span (Set.range fun k ↦ map (φ i) (q k)))
+    (e : D ≃ₐ[A] MvPolynomial κ A ⧸ Ideal.span (Set.range fun k ↦ MvPolynomial.map (φ i) (q k)))
     (hD : Function.Surjective (PrimeSpectrum.comap (algebraMap A D))) :
     ∃ (j : ι) (h : i ≤ j), Function.Surjective (PrimeSpectrum.comap
       (algebraMap (G j) (MvPolynomial κ (G j) ⧸
-        Ideal.span (Set.range fun k ↦ map (f i j h) (q k))))) := by
+        Ideal.span (Set.range fun k ↦ MvPolynomial.map (f i j h) (q k))))) := by
   have hle : Ideal.span (Set.range q) ≤
-      (Ideal.span (Set.range fun k ↦ map (φ i) (q k))).comap (MvPolynomial.map (φ i)) := by
+      (Ideal.span (Set.range fun k ↦ MvPolynomial.map (φ i) (q k))).comap (MvPolynomial.map (φ i)) := by
     rw [Ideal.span_le]
     rintro x ⟨k, rfl⟩
     exact Ideal.subset_span ⟨k, rfl⟩
   refine exists_ge_surjective_comap_quotient_of_directed hφ hsurj hzero q (algebraMap A D)
     (e.symm.toAlgHom.toRingHom.comp (Ideal.quotientMap
-      (Ideal.span (Set.range fun k ↦ map (φ i) (q k))) (MvPolynomial.map (φ i)) hle)) ?_ hD
+      (Ideal.span (Set.range fun k ↦ MvPolynomial.map (φ i) (q k))) (MvPolynomial.map (φ i)) hle)) ?_ hD
   refine RingHom.ext fun x ↦ ?_
   change algebraMap A D (φ i x) =
-    e.symm (Ideal.quotientMap (Ideal.span (Set.range fun k ↦ map (φ i) (q k)))
+    e.symm (Ideal.quotientMap (Ideal.span (Set.range fun k ↦ MvPolynomial.map (φ i) (q k)))
       (MvPolynomial.map (φ i)) hle (Ideal.Quotient.mk (Ideal.span (Set.range q)) (C x)))
   rw [Ideal.quotientMap_mk, map_C]
   exact (e.symm.commutes (φ i x)).symm
@@ -144,6 +145,7 @@ theorem exists_ge_surjective_comap_quotient_of_algEquiv [IsDirectedOrder ι]
 end MvPolynomial
 
 namespace Algebra.Etale
+open scoped _root_.Algebra _root_.Algebra.Etale
 
 variable {ι : Type u} [Preorder ι] {G : ι → Type v} [∀ i, CommRing (G i)]
   {f : ∀ i j, i ≤ j → G i →+* G j} {A : Type w} [CommRing A] {φ : ∀ i, G i →+* A}
@@ -177,26 +179,27 @@ theorem exists_ge_etale_surjective_tensor_quotient_of_directed [IsDirectedOrder 
   obtain ⟨n, g, hgu, ⟨eD⟩⟩ :=
     Algebra.Etale.exists_isUnit_detJacobian_algEquiv_quotient_span_range A D
   obtain ⟨j₁, hj₁, q, hq⟩ := MvPolynomial.exists_ge_forall_map_eq_of_directed hφ hsurj g i₀
-  have hq' : (fun k ↦ map (φ j₁) (q k)) = g := funext hq
+  have hq' : (fun k ↦ MvPolynomial.map (φ j₁) (q k)) = g := funext hq
   obtain ⟨j₂, hj₂, hu₂⟩ :=
     MvPolynomial.exists_ge_isUnit_detJacobian_of_directed hφ hsurj hzero q (hq' ▸ hgu)
-  set q₂ : Fin n → MvPolynomial (Fin n) (G j₂) := fun k ↦ map (f j₁ j₂ hj₂) (q k) with hq₂def
-  have hq₂ : (fun k ↦ map (φ j₂) (q₂ k)) = g := by
+  set q₂ : Fin n → MvPolynomial (Fin n) (G j₂) := fun k ↦ MvPolynomial.map (f j₁ j₂ hj₂) (q k) with hq₂def
+  have hq₂ : (fun k ↦ MvPolynomial.map (φ j₂) (q₂ k)) = g := by
     funext k
     rw [hq₂def, MvPolynomial.map_map_eq_of_comp hφ, hq]
   obtain ⟨j₃, hj₃, hsurj₃⟩ := MvPolynomial.exists_ge_surjective_comap_quotient_of_algEquiv
     hφ hsurj hzero q₂ (hq₂ ▸ eD) hD
-  refine ⟨j₃, hj₁.trans (hj₂.trans hj₃), n, fun k ↦ map (f j₂ j₃ hj₃) (q₂ k), ?_, hsurj₃, ?_⟩
+  refine ⟨j₃, hj₁.trans (hj₂.trans hj₃), n, fun k ↦ MvPolynomial.map (f j₂ j₃ hj₃) (q₂ k), ?_, hsurj₃, ?_⟩
   · exact Algebra.etale_mvPolynomialQuotient_of_isUnit_det _
       (MvPolynomial.isUnit_detJacobian_map (f j₂ j₃ hj₃) q₂ hu₂)
-  · have hq₃ : (fun k ↦ map (φ j₃) (map (f j₂ j₃ hj₃) (q₂ k))) = g := by
+  · have hq₃ : (fun k ↦ MvPolynomial.map (φ j₃) (MvPolynomial.map (f j₂ j₃ hj₃) (q₂ k))) = g := by
       funext k
       rw [MvPolynomial.map_map_eq_of_comp hφ]
       exact congrFun hq₂ k
     obtain ⟨t⟩ := MvPolynomial.nonempty_quotientSpanEquiv_tensor_of_directed
-      (φ := φ) (fun k ↦ map (f j₂ j₃ hj₃) (q₂ k))
+      (φ := φ) (fun k ↦ MvPolynomial.map (f j₂ j₃ hj₃) (q₂ k))
     exact ⟨t.trans ((hq₃ ▸ eD).symm)⟩
 
 end Algebra.Etale
 
 end
+end Stacks

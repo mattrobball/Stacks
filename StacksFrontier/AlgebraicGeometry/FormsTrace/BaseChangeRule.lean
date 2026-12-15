@@ -37,13 +37,15 @@ stated for any rule with that property (`AlgebraicGeometry.FormsTraceRule.IsLoca
 * [Stacks Project, Tag 0FLB](https://stacks.math.columbia.edu/tag/0FLB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FormsTraceRule
 
@@ -53,7 +55,7 @@ variable (Θ : FormsTraceRule.{u})
 the target, the sections of `Θ_{Y/X}` are, through the identifications of sections with forms,
 the local trace maps `Θ_{Γ(Y, f⁻¹U)/Γ(X, U)}` of `Stacks.FormsTrace.localTrace`. -/
 def IsLocalTrace : Prop :=
-  ∀ ⦃X Y : Scheme.{u}⦄ (f : Y ⟶ X) [IsFinite f] (hf : Syntomic f) (p : ℕ) (U : X.Opens)
+  ∀ ⦃X Y : AlgebraicGeometry.Scheme.{u}⦄ (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (hf : Syntomic f) (p : ℕ) (U : X.Opens)
     (hU : Stacks.FormsTrace.IsFramedOpen f U)
     (η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)),
     Scheme.absoluteFormsSectionsEquiv X hU.1 p ((Θ f hf p).app U η) =
@@ -61,7 +63,7 @@ def IsLocalTrace : Prop :=
         (Scheme.absoluteFormsSectionsEquiv Y (hU.1.preimage f) p η)
 
 /-- Restricting twice is restricting once. -/
-theorem modules_presheaf_map_map {Z : Scheme.{u}} (M : Z.Modules) {V₁ V₂ V₃ : Z.Opens}
+theorem modules_presheaf_map_map {Z : AlgebraicGeometry.Scheme.{u}} (M : Z.Modules) {V₁ V₂ V₃ : Z.Opens}
     (h₁ : V₂ ≤ V₁) (h₂ : V₃ ≤ V₂) (s : Γ(M, V₁)) :
     M.presheaf.map (homOfLE h₂).op (M.presheaf.map (homOfLE h₁).op s) =
       M.presheaf.map (homOfLE (h₂.trans h₁)).op s :=
@@ -71,13 +73,13 @@ variable {Θ}
 
 section Square
 
-variable ⦃X Y X' Y' : Scheme.{u}⦄ {f : Y ⟶ X} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
+variable ⦃X Y X' Y' : AlgebraicGeometry.Scheme.{u}⦄ {f : Y ⟶ X} {f' : Y' ⟶ X'} {a : X' ⟶ X} {b : Y' ⟶ Y}
   (sq : IsPullback b f' f a) (p : ℕ)
 
 /-- **The trace maps commute with the pushout square of rings over framed opens** `W ⊆ X`,
 `W' ⊆ a⁻¹W ⊆ X'`: `Θ_{B'/A'}(g^*x) = f^*Θ_{B/A}(x)` for `A = Γ(X, W)`, `B = Γ(Y, f⁻¹W)`,
 `A' = Γ(X', W')`, `B' = Γ(Y', f'⁻¹W')`. -/
-theorem localTrace_formsMap_of_isPullback [IsAffineHom f] {W : X.Opens} {W' : X'.Opens}
+theorem localTrace_formsMap_of_isPullback [AlgebraicGeometry.IsAffineHom f] {W : X.Opens} {W' : X'.Opens}
     (hW : Stacks.FormsTrace.IsFramedOpen f W) (hW' : Stacks.FormsTrace.IsFramedOpen f' W')
     (hW'W : W' ≤ a ⁻¹ᵁ W)
     (x : ⋀[Γ(Y, f ⁻¹ᵁ W)]^p Ω[Γ(Y, f ⁻¹ᵁ W)⁄ℤ]) :
@@ -109,47 +111,47 @@ theorem localTrace_formsMap_of_isPullback [IsAffineHom f] {W : X.Opens} {W' : X'
     (Stacks.FormsTrace.framed_or_subsingleton_of_isFramedOpen f' hW') p x
 
 /-- The left-hand side of the base change condition, restricted to `W' ⊆ U'`. -/
-theorem baseChange_lhs_restrict (Θf' : (Scheme.Modules.pushforward f').obj
+theorem baseChange_lhs_restrict (Θf' : (AlgebraicGeometry.Scheme.Modules.pushforward f').obj
       (Scheme.absoluteDifferentialForms Y' p) ⟶ Scheme.absoluteDifferentialForms X' p)
     {U W : X.Opens} {U' W' : X'.Opens} (hU : U' ≤ a ⁻¹ᵁ U) (hWU : W ≤ U) (hW'U' : W' ≤ U')
     (hW'W : W' ≤ a ⁻¹ᵁ W) (η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
     (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hW'U').op
       (Θf'.app U' ((Scheme.absoluteDifferentialForms Y' p).presheaf.map
         (homOfLE (AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hU)).op
-        (b.absoluteFormsPullback p (f ⁻¹ᵁ U) η))) =
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p (f ⁻¹ᵁ U) η)))) =
       Θf'.app W' ((Scheme.absoluteDifferentialForms Y' p).presheaf.map
         (homOfLE (AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hW'W)).op
-        (b.absoluteFormsPullback p (f ⁻¹ᵁ W)
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p (f ⁻¹ᵁ W)
           ((Scheme.absoluteDifferentialForms Y p).presheaf.map
-            (homOfLE (f.preimage_mono hWU)).op η))) := by
+            (homOfLE (f.preimage_mono hWU)).op η)))) := by
   refine (Scheme.Hom.pushforward_hom_app_restrict _ Θf' hW'U' _).symm.trans ?_
   refine congrArg (Θf'.app W') ((modules_presheaf_map_map _ _ _ _).trans ?_)
   exact Scheme.Hom.map_absoluteFormsPullback_eq b (p : ℤ) _
     (AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hW'W) (f.preimage_mono hWU) η
 
 /-- The right-hand side of the base change condition, restricted to `W' ⊆ U'`. -/
-theorem baseChange_rhs_restrict (Θf : (Scheme.Modules.pushforward f).obj
+theorem baseChange_rhs_restrict (Θf : (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
       (Scheme.absoluteDifferentialForms Y p) ⟶ Scheme.absoluteDifferentialForms X p)
     {U W : X.Opens} {U' W' : X'.Opens} (hU : U' ≤ a ⁻¹ᵁ U) (hWU : W ≤ U) (hW'U' : W' ≤ U')
     (hW'W : W' ≤ a ⁻¹ᵁ W) (η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) :
     (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hW'U').op
       ((Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hU).op
-        (a.absoluteFormsPullback p U (Θf.app U η))) =
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p U (Θf.app U η)))) =
       (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hW'W).op
-        (a.absoluteFormsPullback p W (Θf.app W ((Scheme.absoluteDifferentialForms Y p).presheaf.map
-            (homOfLE (f.preimage_mono hWU)).op η))) := by
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p W (Θf.app W ((Scheme.absoluteDifferentialForms Y p).presheaf.map
+            (homOfLE (f.preimage_mono hWU)).op η)))) := by
   refine (modules_presheaf_map_map _ _ _ _).trans ?_
   refine (Scheme.Hom.map_absoluteFormsPullback_eq a (p : ℤ) _ hW'W hWU _).trans ?_
   exact congrArg (fun z => (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hW'W).op
-    (a.absoluteFormsPullback p W z)) (Scheme.Hom.pushforward_hom_app_restrict _ Θf hWU η).symm
+    ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p W z))) (Scheme.Hom.pushforward_hom_app_restrict _ Θf hWU η).symm
 
 end Square
 
 /-- **Base change over a pair of framed opens.** For a cartesian square, framed opens `W ⊆ U` of
 `X` and `W' ⊆ U' ⊓ a⁻¹W` of `X'`, the two sides of the base change condition agree on `W'`. -/
-theorem IsLocalTrace.restrict_eq (hΘ : Θ.IsLocalTrace) ⦃X Y X' Y' : Scheme.{u}⦄ (f : Y ⟶ X)
-    (f' : Y' ⟶ X') (a : X' ⟶ X) (b : Y' ⟶ Y) (sq : IsPullback b f' f a) [IsFinite f]
-    [IsFinite f'] (hf : Syntomic f) (hf' : Syntomic f') (p : ℕ) (U : X.Opens) (U' : X'.Opens)
+theorem IsLocalTrace.restrict_eq (hΘ : Θ.IsLocalTrace) ⦃X Y X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (f : Y ⟶ X)
+    (f' : Y' ⟶ X') (a : X' ⟶ X) (b : Y' ⟶ Y) (sq : IsPullback b f' f a) [AlgebraicGeometry.IsFinite f]
+    [AlgebraicGeometry.IsFinite f'] (hf : Syntomic f) (hf' : Syntomic f') (p : ℕ) (U : X.Opens) (U' : X'.Opens)
     (hU : U' ≤ a ⁻¹ᵁ U) (η : Γ(Scheme.absoluteDifferentialForms Y p, f ⁻¹ᵁ U)) {W : X.Opens}
     {W' : X'.Opens} (hW : Stacks.FormsTrace.IsFramedOpen f W)
     (hW' : Stacks.FormsTrace.IsFramedOpen f' W') (hWU : W ≤ U) (hW'U' : W' ≤ U')
@@ -157,10 +159,10 @@ theorem IsLocalTrace.restrict_eq (hΘ : Θ.IsLocalTrace) ⦃X Y X' Y' : Scheme.{
     (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hW'U').op
       ((Θ f' hf' p).app U' ((Scheme.absoluteDifferentialForms Y' p).presheaf.map
         (homOfLE (AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hU)).op
-        (b.absoluteFormsPullback p (f ⁻¹ᵁ U) η))) =
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p (f ⁻¹ᵁ U) η)))) =
     (Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hW'U').op
       ((Scheme.absoluteDifferentialForms X' p).presheaf.map (homOfLE hU).op
-        (a.absoluteFormsPullback p U ((Θ f hf p).app U η))) := by
+        ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a p U ((Θ f hf p).app U η)))) := by
   refine (baseChange_lhs_restrict sq p (Θ f' hf' p) hU hWU hW'U' hW'W η).trans
     (Eq.trans ?_ (baseChange_rhs_restrict p (Θ f hf p) hU hWU hW'U' hW'W η).symm)
   have eW := AlgebraicGeometry.preimage_le_preimage_of_comm sq.w.symm hW'W
@@ -168,7 +170,7 @@ theorem IsLocalTrace.restrict_eq (hΘ : Θ.IsLocalTrace) ⦃X Y X' Y' : Scheme.{
       (homOfLE (f.preimage_mono hWU)).op η := ⟨_, rfl⟩
   rw [← hηW]
   have h1 := hΘ f' hf' p W' hW' ((Scheme.absoluteDifferentialForms Y' p).presheaf.map
-    (homOfLE eW).op (b.absoluteFormsPullback p (f ⁻¹ᵁ W) ηW))
+    (homOfLE eW).op ((AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p (f ⁻¹ᵁ W) ηW)))
   have h2 := Scheme.absoluteFormsSectionsEquiv_absoluteFormsPullback b (hW.1.preimage f)
     (hW'.1.preimage f') eW p ηW
   have h3 := localTrace_formsMap_of_isPullback sq p hW hW' hW'W
@@ -206,8 +208,8 @@ end FormsTraceRule
 /-- The rule of trace maps on forms is given by the local trace maps on framed opens. -/
 theorem formsTraceRule_isLocalTrace : formsTraceRule.{u}.IsLocalTrace := by
   intro X Y f _ hf p U hU η
-  have h := f.absoluteFormsSectionsEquiv_formsTrace_app hf p ⟨U, hU⟩ η
-  have hrule : formsTraceRule f hf p = f.formsTrace hf p := rfl
+  have h := (AlgebraicGeometry.Scheme.Hom.absoluteFormsSectionsEquiv_formsTrace_app f hf p ⟨U, hU⟩ η)
+  have hrule : formsTraceRule f hf p = (AlgebraicGeometry.Scheme.Hom.formsTrace f hf p) := rfl
   rw [hrule]
   convert h using 2
 
@@ -219,3 +221,4 @@ theorem formsTraceRule_isBaseChange : formsTraceRule.{u}.IsBaseChange :=
 end AlgebraicGeometry
 
 end
+end Stacks

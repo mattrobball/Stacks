@@ -71,7 +71,7 @@ not projectivity or finiteness of anything.
 inside `N'`. This is the injectivity counterpart of Nakayama's surjectivity criterion
 (`LinearMap.surjective_of_surjective_comp_mkQ_of_isNilpotent`, Stacks 00DV (11)), and needs
 no hypothesis on `N` and `N'`. -/
-public theorem LinearMap.ker_le_of_comp_mkQ_eq_of_injective {R : Type*} [Ring R] {P : Type*}
+public theorem _root_.Stacks.LinearMap.ker_le_of_comp_mkQ_eq_of_injective {R : Type*} [Ring R] {P : Type*}
     [AddCommGroup P] [Module R P] {M : Type*} [AddCommGroup M] [Module R M] {N' : Submodule R P}
     {N : Submodule R M} {f : P →ₗ[R] M} {g : (P ⧸ N') →ₗ[R] M ⧸ N}
     (hfg : N.mkQ ∘ₗ f = g ∘ₗ N'.mkQ) (hg : Function.Injective g) : LinearMap.ker f ≤ N' :=
@@ -92,15 +92,15 @@ form Mathlib states it), and nilpotence of `I` kills that
 that needs flatness: without it one knows `ker f ≤ I • P` but has no equation for the nilpotence
 induction to start from. -/
 @[sga "3 III 3.3" "more general", sga "3 VIB 6.2.2" "more general", sga "3 VIIB 0.3.7" "partial"]
-public theorem LinearMap.bijective_of_isNilpotent_of_ker_le_smul_top
+public theorem _root_.Stacks.LinearMap.bijective_of_isNilpotent_of_ker_le_smul_top
     {R : Type*} [CommRing R] {I : Ideal R}
     {P : Type*} [AddCommGroup P] [Module R P] {M : Type*} [AddCommGroup M] [Module R M]
     [Module.Flat R M] (hI : IsNilpotent I) (f : P →ₗ[R] M)
     (hsurj : Function.Surjective ((I • (⊤ : Submodule R M)).mkQ ∘ₗ f))
     (hker : LinearMap.ker f ≤ I • (⊤ : Submodule R P)) :
     Function.Bijective f := by
-  have hf := LinearMap.surjective_of_surjective_comp_mkQ_of_isNilpotent I f hI hsurj
-  refine ⟨LinearMap.ker_eq_bot.1 (Submodule.eq_bot_of_le_smul_of_isNilpotent I _ hI ?_), hf⟩
+  have hf := Stacks.LinearMap.surjective_of_surjective_comp_mkQ_of_isNilpotent I f hI hsurj
+  refine ⟨LinearMap.ker_eq_bot.1 (Stacks.Submodule.eq_bot_of_le_smul_of_isNilpotent I _ hI ?_), hf⟩
   rw [← LinearMap.ker_inf_smul_top_eq_smul_of_flat I f hf]
   exact le_inf le_rfl hker
 
@@ -190,7 +190,7 @@ projective module, flat module, nilpotent ideal
 `R`-module such that `M/IM` is a projective `R ⧸ I`-module. Then `M` is a projective
 `R`-module. -/
 @[stacks 05CG, sga "5 XV 3.Lemma3" "(ii) flat ⇒ projective"]
-public theorem Module.Flat.projective_of_isNilpotent_of_projective_quotient_smul_top
+public theorem _root_.Stacks.Module.Flat.projective_of_isNilpotent_of_projective_quotient_smul_top
     {R : Type u} [CommRing R] {I : Ideal R} {M : Type v} [AddCommGroup M] [Module R M]
     [Module.Flat R M] (hI : IsNilpotent I)
     (hM : Module.Projective (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))) :
@@ -382,7 +382,7 @@ nilpotence of the maximal ideal is `IsNilpotent (IsLocalRing.maximalIdeal R)`.",
   sga "3 VIIB 0.3.7" "local Artinian rings",
   sga "3 VIIB 1.2.1" "special case",
   sga "3 VIII 6.2" "more general"]
-public theorem tfae_flat_free_projective_of_isNilpotent_maximalIdeal {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.tfae_flat_free_projective_of_isNilpotent_maximalIdeal {R : Type*} [CommRing R]
     [IsLocalRing R] {M : Type*} [AddCommGroup M] [Module R M]
     (hR : IsNilpotent (IsLocalRing.maximalIdeal R)) :
     List.TFAE [Module.Flat R M, Module.Free R M, Module.Projective R M] :=

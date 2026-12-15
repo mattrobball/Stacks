@@ -68,15 +68,17 @@ representable by algebraic spaces.
 * [Stacks Project, Tag 0CL5](https://stacks.math.columbia.edu/tag/0CL5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   (hT : IsAlgebraicSpace B S hS T) (hG : IsAlgebraicSpace B S hS G) (g : T ⟶ G)
 
@@ -269,15 +271,15 @@ theorem isProper_iff_isProper_hom {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f
 section Represented
 
 variable {𝒜 𝒞 : AlgebraicStacks.{u, w} B S hS} (F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-  (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
-  (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.val.p (presheafOfCategories (H ⋙ typeToCat)).p)
+  (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+  (eH : StacksRepresentableCFG.EquivalenceOver 𝒞.val.val.p (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
   (c : 𝒜 ⟶ 𝒞)
 
 /-- A 1-morphism out of an algebraic stack represented by an algebraic space is representable by
 algebraic spaces. -/
 theorem isRepresentableByAlgebraicSpaces_of_representing (hF : IsAlgebraicSpace B S hS F)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒜.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     IsRepresentableByAlgebraicSpaces B S hS c.hom.hom :=
   isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒞.property ⟨F, hF, ⟨eF⟩⟩ c.hom
 
@@ -357,3 +359,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

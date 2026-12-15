@@ -94,7 +94,7 @@ private lemma isZero_of_isZero_map {A : Type*} [Category* A] {D : Type*} [Catego
   rw [IsZero.iff_id_eq_zero] at h ⊢
   exact G.zero_of_map_zero _ ((G.map_id X).trans h)
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
   [EnoughInjectives (SheafOfModules.{max u m} B.structureSheaf)]
 
 /-- **The derived abelian sections of an adequate `𝒪`-module over an affine object vanish in
@@ -114,7 +114,7 @@ public theorem isZero_rightDerived_toSheafSections_of_isAdequate (V : B.category
   set Fn := SheafOfModules.toSheaf.{max u m} B.structureSheaf
   set G := (sheafSections B.topology AddCommGrpCat.{max u m}).obj (op V)
   have hzero : ∀ (Y : Sheaf B.topology AddCommGrpCat.{max u m}) (q : ℕ),
-      Subsingleton (Ext.{max u m} ((freeYoneda.{m} B.topology).obj V) Y q) →
+      Subsingleton (Abelian.Ext.{max u m} ((freeYoneda.{m} B.topology).obj V) Y q) →
       IsZero ((G.rightDerived q).obj Y) := by
     intro Y q h
     obtain ⟨e⟩ :=
@@ -126,7 +126,7 @@ public theorem isZero_rightDerived_toSheafSections_of_isAdequate (V : B.category
     exact fun W ↦ (Module.Flat.isTorsionFree :
       Module.IsTorsionFree ℤ (FreeAddCommGroup (ULift.{m} (W.unop ⟶ V))))
   have hac : ∀ I : SheafOfModules.{max u m} B.structureSheaf, Injective I →
-      G.rightAcyclic (Fn.obj I) := by
+      (CategoryTheory.Functor.rightAcyclic G (Fn.obj I)) := by
     intro I hI
     rw [Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived]
     intro q hq

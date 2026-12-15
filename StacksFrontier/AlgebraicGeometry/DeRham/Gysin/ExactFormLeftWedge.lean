@@ -44,10 +44,11 @@ well.
 * [Stacks Project, Tag 0FM3](https://stacks.math.columbia.edu/tag/0FM3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open scoped DirectSum
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.DirectSum
 
 universe u
 
@@ -56,6 +57,7 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.gradedFormsGOne
   AlgebraicGeometry.SheafOfModules.gradedFormsGRing
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X S : Scheme.{u}}
 
@@ -132,3 +134,4 @@ theorem formLeftWedgeHom_exactOneFormSection_comp_eq_zero (π : X ⟶ S) (b : Γ
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

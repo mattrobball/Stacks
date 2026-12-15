@@ -85,7 +85,7 @@ generic point. -/
 theorem isNowhereDense_iff_forall_genericPoints_notMem {X : Scheme.{u}}
     [NoetherianSpace (X : Type u)] {S : Set X} (hS : IsClosed S) :
     IsNowhereDense S ↔ ∀ x ∈ genericPoints (X : Type u), x ∉ S := by
-  rw [hS.isNowhereDense_iff_forall_irreducibleComponents_not_subset]
+  rw [(Stacks.IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset hS)]
   refine ⟨fun h x hx hxS => h (closure {x}) hx ?_, fun h W hW hWS => ?_⟩
   · exact hS.closure_subset_iff.mpr (Set.singleton_subset_iff.mpr hxS)
   · set x := (genericPoints.ofComponent (α := (X : Type u)) ⟨W, hW⟩).val with hxdef
@@ -113,8 +113,8 @@ theorem topologicalKrullDim_add_one_le_of_forall_genericPoints_notMem {X Z : Sch
     (h : ∀ x ∈ genericPoints (X : Type u), x ∉ Set.range i.base) :
     topologicalKrullDim Z + 1 ≤ topologicalKrullDim X := by
   rw [topologicalKrullDim_eq_range_of_isClosedImmersion i]
-  exact (isNowhereDense_range_of_forall_genericPoints_notMem i h).topologicalKrullDim_add_one_le
-    (IsClosedImmersion.isClosedEmbedding i).isClosed_range
+  exact (Stacks.IsNowhereDense.topologicalKrullDim_add_one_le (isNowhereDense_range_of_forall_genericPoints_notMem i h)
+    (IsClosedImmersion.isClosedEmbedding i).isClosed_range)
 
 /-- **The bounded form of the drop.** If `dim X ≤ d + 1` then a closed subscheme through no
 generic point of `X` has `dim ≤ d`. This is the shape an induction on the dimension consumes. -/
@@ -124,8 +124,8 @@ theorem topologicalKrullDim_le_of_forall_genericPoints_notMem {X Z : Scheme.{u}}
     (hd : topologicalKrullDim X ≤ ((d + 1 : ℕ) : WithBot ℕ∞)) :
     topologicalKrullDim Z ≤ (d : WithBot ℕ∞) := by
   rw [topologicalKrullDim_eq_range_of_isClosedImmersion i]
-  exact (isNowhereDense_range_of_forall_genericPoints_notMem i
-    h).topologicalKrullDim_le_of_le_natCast_succ
+  exact (Stacks.IsNowhereDense.topologicalKrullDim_le_of_le_natCast_succ (isNowhereDense_range_of_forall_genericPoints_notMem i
+    h))
     (IsClosedImmersion.isClosedEmbedding i).isClosed_range d hd
 
 /-! ### The form the divisor API produces -/

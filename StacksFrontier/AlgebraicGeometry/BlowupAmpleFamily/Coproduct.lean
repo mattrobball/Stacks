@@ -57,7 +57,7 @@ The summands are indexed by `WalkingPair` through `CategoryTheory.Limits.pair`, 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u v w
 
@@ -65,7 +65,7 @@ namespace Stacks.BlowupAmpleFamily
 
 /-- The empty scheme carries an ample family of invertible modules, the empty one. -/
 theorem isAmpleFamily_of_isEmpty (Y : Scheme.{u}) [IsEmpty Y] :
-    Y.IsAmpleFamily (fun i : PEmpty.{u + 1} => i.elim) :=
+    (AlgebraicGeometry.Scheme.IsAmpleFamily Y (fun i : PEmpty.{u + 1} => i.elim)) :=
   ⟨fun i => i.elim, inferInstance, fun y => isEmptyElim y⟩
 
 section Coprod
@@ -104,7 +104,7 @@ theorem mem_range_inl_or_inr (y : (A ⨿ B : Scheme.{u})) :
 
 /-- The nonvanishing locus of the zero global section is empty. -/
 theorem nonvanishingSet_zero (X : Scheme.{u}) (M : X.Modules) :
-    X.nonvanishingSet M (Stacks.SheafOfModules.sectionsOfTop M 0) = ∅ :=
+    (AlgebraicGeometry.Scheme.nonvanishingSet X M (Stacks.SheafOfModules.sectionsOfTop M 0)) = ∅ :=
   (Stacks.AmpleFamilyRelativeAmple.nonvanishingSet_sectionsOfTop M 0).trans
     (Stacks.Ample.nonvanishingLocus_zero M)
 
@@ -112,15 +112,15 @@ theorem nonvanishingSet_zero (X : Scheme.{u}) (M : X.Modules) :
 union.** Invertible modules `L j` with global sections `s j` on the summands of a reduced
 `A ⨿ B` glue to an invertible module `M` on `A ⨿ B` with a global section `t` whose nonvanishing
 locus meets each summand in the nonvanishing locus of `s j`. -/
-theorem exists_glue [IsReduced (A ⨿ B : Scheme.{u})] (L : ∀ j, (summand A B j).Modules)
+theorem exists_glue [AlgebraicGeometry.IsReduced (A ⨿ B : Scheme.{u})] (L : ∀ j, (summand A B j).Modules)
     [hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (summand A B j).presheaf
       (summand A B j).ringCatSheaf.property (L j)]
     (s : ∀ j, (L j).sections) :
     ∃ (M : (A ⨿ B : Scheme.{u}).Modules)
       (_ : Stacks.SheafOfModules.IsInvertible (A ⨿ B : Scheme.{u}).presheaf
         (A ⨿ B : Scheme.{u}).ringCatSheaf.property M) (t : M.sections),
-      ∀ j, summandι A B j ⁻¹' (A ⨿ B : Scheme.{u}).nonvanishingSet M t =
-        (summand A B j).nonvanishingSet (L j) (s j) := by
+      ∀ j, summandι A B j ⁻¹' (AlgebraicGeometry.Scheme.nonvanishingSet (A ⨿ B : Scheme.{u})) M t =
+        (AlgebraicGeometry.Scheme.nonvanishingSet (summand A B j) (L j) (s j)) := by
   have hcover : ∀ y : (A ⨿ B : Scheme.{u}), ∃ j z, summandι A B j z = y := by
     intro y
     rcases mem_range_inl_or_inr A B y with ⟨a, rfl⟩ | ⟨b, rfl⟩
@@ -194,11 +194,11 @@ theorem compactSpace_coprod [CompactSpace A] [CompactSpace B] :
 /-- **An ample family on a disjoint union of reduced schemes.** If `A` and `B` carry ample
 families of invertible modules and `A ⨿ B` is reduced, then `A ⨿ B` carries an ample family of
 invertible modules. -/
-theorem exists_isAmpleFamily_coprod [IsReduced (A ⨿ B : Scheme.{u})] {I : Type v} {J : Type w}
-    {LA : I → A.Modules} {LB : J → B.Modules} (hA : A.IsAmpleFamily LA)
-    (hB : B.IsAmpleFamily LB) :
+theorem exists_isAmpleFamily_coprod [AlgebraicGeometry.IsReduced (A ⨿ B : Scheme.{u})] {I : Type v} {J : Type w}
+    {LA : I → A.Modules} {LB : J → B.Modules} (hA : (AlgebraicGeometry.Scheme.IsAmpleFamily A LA))
+    (hB : (AlgebraicGeometry.Scheme.IsAmpleFamily B LB)) :
     ∃ (K : Type u) (M : K → (A ⨿ B : Scheme.{u}).Modules),
-      (A ⨿ B : Scheme.{u}).IsAmpleFamily M := by
+      (AlgebraicGeometry.Scheme.IsAmpleFamily (A ⨿ B : Scheme.{u}) M) := by
   classical
   have := hA.compactSpace
   have := hB.compactSpace
@@ -210,7 +210,7 @@ theorem exists_isAmpleFamily_coprod [IsReduced (A ⨿ B : Scheme.{u})] {I : Type
     have hN := Stacks.AmpleFamilyRelativeAmple.isInvertible_tensorPow A (LA i)
       (hA.isInvertible i) n
     let L : ∀ k, (summand A B k).Modules := fun k => match k with
-      | .left => A.tensorPow (LA i) n
+      | .left => (AlgebraicGeometry.Scheme.tensorPow A (LA i) n)
       | .right => SheafOfModules.unit B.ringCatSheaf
     have hL : ∀ k, AlgebraicGeometry.SheafOfModules.IsInvertible (summand A B k).presheaf
         (summand A B k).ringCatSheaf.property (L k) := fun k => match k with
@@ -230,7 +230,7 @@ theorem exists_isAmpleFamily_coprod [IsReduced (A ⨿ B : Scheme.{u})] {I : Type
       (hB.isInvertible i) n
     let L : ∀ k, (summand A B k).Modules := fun k => match k with
       | .left => SheafOfModules.unit A.ringCatSheaf
-      | .right => B.tensorPow (LB i) n
+      | .right => (AlgebraicGeometry.Scheme.tensorPow B (LB i) n)
     have hL : ∀ k, AlgebraicGeometry.SheafOfModules.IsInvertible (summand A B k).presheaf
         (summand A B k).ringCatSheaf.property (L k) := fun k => match k with
       | .left => (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp

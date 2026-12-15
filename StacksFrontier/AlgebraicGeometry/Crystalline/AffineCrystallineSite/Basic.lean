@@ -60,9 +60,10 @@ divided power expressions.
 * [Stacks Project, Tag 07KI](https://stacks.math.columbia.edu/tag/07KI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w x
 
@@ -511,7 +512,7 @@ private theorem completedThickening_prime_nilpotent
     IsNilpotent (Ideal.Quotient.mk B.ring.ideal (s.p : B.ring)) := by
   simpa only [map_natCast] using s.prime_nilpotent.map B.toQuotient
 
-open DividedPowers
+open _root_.DividedPowers
 
 private theorem factor_eval {R : Type u} [CommRing R] (I : Ideal R)
     {m n : ℕ} (h : m ≤ n) (z : AdicCompletion I R) :
@@ -522,26 +523,26 @@ private theorem factor_eval {R : Type u} [CommRing R] (I : Ideal R)
   exact AdicCompletion.Ideal.mk_eq_mk I h a
 
 private theorem pAdic_map {R : Type u} {S : Type v} [CommRing R] [CommRing S]
-    (f : R →+* S) (p n : ℕ) : (pAdicIdeal (A := R) p ^ n).map f =
-      pAdicIdeal (A := S) p ^ n := by
-  simp [pAdicIdeal, Ideal.map_pow, Ideal.map_span, Set.image_singleton]
+    (f : R →+* S) (p n : ℕ) : (Stacks.DividedPowers.pAdicIdeal (A := R) p ^ n).map f =
+      Stacks.DividedPowers.pAdicIdeal (A := S) p ^ n := by
+  simp [Stacks.DividedPowers.pAdicIdeal, Ideal.map_pow, Ideal.map_span, Set.image_singleton]
 
 private def pAdicQuotientMap {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     (f : R →+* S) (p n : ℕ) :
-    (R ⧸ pAdicIdeal (A := R) p ^ n) →+* (S ⧸ pAdicIdeal (A := S) p ^ n) :=
+    (R ⧸ Stacks.DividedPowers.pAdicIdeal (A := R) p ^ n) →+* (S ⧸ Stacks.DividedPowers.pAdicIdeal (A := S) p ^ n) :=
   Ideal.quotientMap _ f (Ideal.map_le_iff_le_comap.mp (le_of_eq (pAdic_map f p n)))
 
 private theorem quotientDP {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     {I : Ideal R} {J : Ideal S} {γ : DividedPowers I} {δ : DividedPowers J}
     (f : DividedPowers.DPMorphism γ δ) (p n : ℕ)
-    (hI : pAdicIdeal p ^ n ≤ I) (hγ : γ.IsSubDPIdeal (pAdicIdeal p ^ n))
-    (hJ : pAdicIdeal p ^ n ≤ J) (hδ : δ.IsSubDPIdeal (pAdicIdeal p ^ n)) :
-    (quotientDividedPowers I γ p n hI hγ).IsDPMorphism
-      (quotientDividedPowers J δ p n hJ hδ) (pAdicQuotientMap f.toRingHom p n) := by
+    (hI : Stacks.DividedPowers.pAdicIdeal p ^ n ≤ I) (hγ : γ.IsSubDPIdeal (Stacks.DividedPowers.pAdicIdeal p ^ n))
+    (hJ : Stacks.DividedPowers.pAdicIdeal p ^ n ≤ J) (hδ : δ.IsSubDPIdeal (Stacks.DividedPowers.pAdicIdeal p ^ n)) :
+    (Stacks.DividedPowers.quotientDividedPowers I γ p n hI hγ).IsDPMorphism
+      (Stacks.DividedPowers.quotientDividedPowers J δ p n hJ hδ) (pAdicQuotientMap f.toRingHom p n) := by
   apply DividedPowers.IsDPMorphism.of_comp γ _ _ (Ideal.Quotient.mk _) _ rfl
   · exact DividedPowers.Quotient.isDPMorphism γ _
-  · have hq : δ.IsDPMorphism (quotientDividedPowers J δ p n hJ hδ)
-        (Ideal.Quotient.mk (pAdicIdeal p ^ n)) := DividedPowers.Quotient.isDPMorphism δ _
+  · have hq : δ.IsDPMorphism (Stacks.DividedPowers.quotientDividedPowers J δ p n hJ hδ)
+        (Ideal.Quotient.mk (Stacks.DividedPowers.pAdicIdeal p ^ n)) := DividedPowers.Quotient.isDPMorphism δ _
     convert hq.comp _ f.isDPMorphism using 1
     ext z
     rfl
@@ -554,13 +555,13 @@ private theorem completion_lift
     [Algebra (DividedPowers.IntegersAtPrime p) S]
     (hpR : IsNilpotent (Ideal.Quotient.mk I (p : R)))
     (hpS : IsNilpotent (Ideal.Quotient.mk J (p : S)))
-    [IsAdicComplete (pAdicIdeal (A := S) p) S]
+    [IsAdicComplete (Stacks.DividedPowers.pAdicIdeal (A := S) p) S]
     (f : DividedPowers.DPMorphism γ δ) :
-    ∃ g : DividedPowers.DPMorphism (completedDividedPowers I γ p hpR).val δ,
-      g.toRingHom.comp (algebraMap R (AdicCompletion (pAdicIdeal p) R)) = f.toRingHom := by
+    ∃ g : DividedPowers.DPMorphism (Stacks.DividedPowers.completedDividedPowers I γ p hpR).val δ,
+      g.toRingHom.comp (algebraMap R (AdicCompletion (Stacks.DividedPowers.pAdicIdeal p) R)) = f.toRingHom := by
   classical
-  let PR := pAdicIdeal (A := R) p
-  let PS := pAdicIdeal (A := S) p
+  let PR := Stacks.DividedPowers.pAdicIdeal (A := R) p
+  let PS := Stacks.DividedPowers.pAdicIdeal (A := S) p
   let F : ∀ n, AdicCompletion PR R →+* S ⧸ PS ^ n := fun n =>
     (pAdicQuotientMap f.toRingHom p n).comp (AdicCompletion.evalₐ PR n).toRingHom
   have hc : ∀ {m n : ℕ} (h : m ≤ n),
@@ -579,14 +580,14 @@ private theorem completion_lift
   have hg (n : ℕ) (z : AdicCompletion PR R) :
       Ideal.Quotient.mk (PS ^ n) (g z) = F n z :=
     IsAdicComplete.mk_liftRingHom PS F hc n z
-  obtain ⟨N, hN, hlim⟩ := eventually_isDividedPowerCompletionLimit.{u, 0} I γ p hpR
-  obtain ⟨M, hM, _⟩ := eventually_isDividedPowerCompletionLimit.{v, 0} J δ p hpS
+  obtain ⟨N, hN, hlim⟩ := Stacks.DividedPowers.eventually_isDividedPowerCompletionLimit.{u, 0} I γ p hpR
+  obtain ⟨M, hM, _⟩ := Stacks.DividedPowers.eventually_isDividedPowerCompletionLimit.{v, 0} J δ p hpS
   have hF (n : ℕ) (hn : N ≤ n) (hm : M ≤ n) :
-      (completedDividedPowers I γ p hpR).val.IsDPMorphism
-        (quotientDividedPowers J δ p n (hM n hm).1 (hM n hm).2) (F n) :=
+      (Stacks.DividedPowers.completedDividedPowers I γ p hpR).val.IsDPMorphism
+        (Stacks.DividedPowers.quotientDividedPowers J δ p n (hM n hm).1 (hM n hm).2) (F n) :=
     (quotientDP f p n (hN n hn).1 (hN n hn).2 (hM n hm).1 (hM n hm).2).comp _
       (hlim.1 n hn)
-  have hgi : (completionIdeal I p hpR).map g ≤ J := by
+  have hgi : (Stacks.DividedPowers.completionIdeal I p hpR).map g ≤ J := by
     rw [Ideal.map_le_iff_le_comap]
     intro z hz
     let n := max N M
@@ -597,7 +598,7 @@ private theorem completion_lift
         (J.map (Ideal.Quotient.mk (PS ^ n))) := hmem
     rwa [Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective,
       Ideal.mk_ker, sup_eq_left.mpr (hM n (le_max_right _ _)).1] at hmem'
-  have hdp : (completedDividedPowers I γ p hpR).val.IsDPMorphism δ g := by
+  have hdp : (Stacks.DividedPowers.completedDividedPowers I γ p hpR).val.IsDPMorphism δ g := by
     refine ⟨hgi, fun {k} z hz => ?_⟩
     apply (AdicCompletion.ofAlgEquiv PS).injective
     apply AdicCompletion.ext_evalₐ
@@ -607,12 +608,12 @@ private theorem completion_lift
     have hNe : N ≤ e := (le_max_left N M).trans (le_max_right n (max N M))
     have hMe : M ≤ e := (le_max_right N M).trans (le_max_right n (max N M))
     have hh := (hF e hNe hMe).dpow_comp (n := k) z hz
-    have hq : δ.IsDPMorphism (quotientDividedPowers J δ p e (hM e hMe).1 (hM e hMe).2)
+    have hq : δ.IsDPMorphism (Stacks.DividedPowers.quotientDividedPowers J δ p e (hM e hMe).1 (hM e hMe).2)
         (Ideal.Quotient.mk (PS ^ e)) := DividedPowers.Quotient.isDPMorphism δ _
     rw [← hg e z, hq.dpow_comp (g z) (hgi (Ideal.mem_map_of_mem g hz)), ← hg] at hh
     have hh' := congrArg (Ideal.Quotient.factor (Ideal.pow_le_pow_right hne)) hh
     change Ideal.Quotient.mk (PS ^ n) (δ.dpow k (g z)) =
-      Ideal.Quotient.mk (PS ^ n) (g ((completedDividedPowers I γ p hpR).val.dpow k z)) at hh'
+      Ideal.Quotient.mk (PS ^ n) (g ((Stacks.DividedPowers.completedDividedPowers I γ p hpR).val.dpow k z)) at hh'
     simpa only [AdicCompletion.ofAlgEquiv_apply, AdicCompletion.evalₐ_of] using hh'
   refine ⟨DividedPowers.DPMorphism.mk' hdp, ?_⟩
   ext z
@@ -704,7 +705,7 @@ public theorem exists_hom_from_completedPolynomialEnvelope
     (env.structureMap.toRingHom.comp (algebraMap (DividedPowers.IntegersAtPrime s.p) s.A)).toAlgebra
   let : Algebra (DividedPowers.IntegersAtPrime s.p) B.ring :=
     (B.fromBase.toRingHom.comp (algebraMap (DividedPowers.IntegersAtPrime s.p) s.A)).toAlgebra
-  let : IsAdicComplete (pAdicIdeal (A := B.ring) s.p) B.ring := B.isComplete
+  let : IsAdicComplete (Stacks.DividedPowers.pAdicIdeal (A := B.ring) s.p) B.ring := B.isComplete
   obtain ⟨g, hg⟩ := completion_lift E.ideal E.dividedPowers B.ring.ideal B.ring.dividedPowers
     s.p hp (completedThickening_prime_nilpotent s B) qEnv
   rcases D with ⟨r, b, hc, tq, hcomm, hbij⟩
@@ -720,7 +721,7 @@ public theorem exists_hom_from_completedPolynomialEnvelope
     exact ((RingHom.ext_iff.mp hg) (env.structureMap a)).trans (DFunLike.congr_fun hbase a)
   · refine RingHom.ext (hf.forall.mpr fun z => ?_)
     have hqz := (RingHom.ext_iff.mp (eq_of_heq hq)) z
-    change tq (f z) = Ideal.Quotient.mk (completionIdeal E.ideal s.p hp)
+    change tq (f z) = Ideal.Quotient.mk (Stacks.DividedPowers.completionIdeal E.ideal s.p hp)
       (algebraMap E _ (env.algebraMap.toRingHom z)) at hqz
     change Ideal.quotientMap B.ring.ideal g.toRingHom
       (Ideal.map_le_iff_le_comap.mp g.ideal_comp) (tq (f z)) = B.toQuotient (f z)
@@ -734,3 +735,4 @@ public theorem exists_hom_from_completedPolynomialEnvelope
 end Crystalline
 
 end
+end Stacks

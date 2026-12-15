@@ -41,6 +41,7 @@ between morphisms below is checked degreewise, where the transports are `eqToHom
 * [Stacks Project, Tag 0FRY](https://stacks.math.columbia.edu/tag/0FRY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -48,6 +49,7 @@ open CategoryTheory CategoryTheory.Limits
 universe t a m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A : DifferentialGradedAlgebra.{t, a} R}
@@ -502,3 +504,4 @@ theorem shiftByHomEquiv_comp (k : ℤ) {T Q Q' : DifferentialGradedModule.{t, a,
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

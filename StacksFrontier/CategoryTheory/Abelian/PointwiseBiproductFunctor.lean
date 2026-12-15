@@ -33,6 +33,7 @@ be invertible.
   Mayer--Vietoris short complex of the image square is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits
@@ -40,6 +41,7 @@ open CategoryTheory Category Limits
 universe v u
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -78,6 +80,7 @@ theorem shortExact_biprod_map {X₁ X₂ X₃ Y₁ Y₂ Y₃ : C}
 end CategoryTheory.ShortComplex
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (A B : C ⥤ C)
 
@@ -143,20 +146,21 @@ theorem shortExact_map_pointwiseBiprod (S : ShortComplex C) (hS : S.ShortExact) 
 /-- The pointwise biproduct of two exact functors preserves finite limits. -/
 instance pointwiseBiprod_preservesFiniteLimits :
     PreservesFiniteLimits (pointwiseBiprod A B) :=
-  (preservesFiniteLimits_iff_forall_exact_map_and_mono _).2 fun S hS ↦
+  (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono _).2 fun S hS ↦
     have h := shortExact_map_pointwiseBiprod A B S hS
     ⟨h.exact, h.mono_f⟩
 
 /-- The pointwise biproduct of two exact functors preserves finite colimits. -/
 instance pointwiseBiprod_preservesFiniteColimits :
     PreservesFiniteColimits (pointwiseBiprod A B) := by
-  refine ((preservesFiniteColimits_tfae (pointwiseBiprod A B)).out 4 1).2 fun S hS ↦ ?_
+  refine ((Functor.preservesFiniteColimits_tfae (pointwiseBiprod A B)).out 4 1).2 fun S hS ↦ ?_
   have h := shortExact_map_pointwiseBiprod A B S hS
   exact ⟨h.exact, h.epi_g⟩
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {L A B N : C}
   (a : L ⟶ A) (b : L ⟶ B) (c : A ⟶ N) (d : B ⟶ N) (h : a ≫ c = b ≫ d)
@@ -239,6 +243,7 @@ theorem shortExact_biprodMayerVietoris_of_isIso_snd [IsIso d] [IsIso a] :
 end CategoryTheory.ShortComplex
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {D : Type*} [Category* D] [Abelian D]
   (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
@@ -267,3 +272,4 @@ theorem shortExact_map_biprodMayerVietoris
 end CategoryTheory.ShortComplex
 
 end
+end Stacks

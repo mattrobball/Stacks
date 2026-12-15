@@ -71,15 +71,17 @@ and algebraicity of `F` is the standing hypothesis of the tag, used to produce t
 * [Stacks Project, Tag 03ZP](https://stacks.math.columbia.edu/tag/03ZP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Every point of an object of the big fppf site over `S` lies in the image of an open
@@ -93,17 +95,17 @@ private theorem exists_affine_open_bigFppfOver (V : BigFppfOver B S hS)
     (v : (BigFppfOver.toScheme B S hS).obj V) :
     ∃ (A : BigFppfOver B S hS) (jj : A ⟶ V),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map jj) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) ∧
       v ∈ Set.range ((BigFppfOver.toScheme B S hS).map jj) := by
   obtain ⟨O, hOaff, hvO, -⟩ := Opens.isBasis_iff_nbhd.1
     ((BigFppfOver.toScheme B S hS).obj V).isBasis_affineOpens
     (show v ∈ (⊤ : Opens ((BigFppfOver.toScheme B S hS).obj V)) from trivial)
   obtain ⟨A, jj, hjoi, hjrange, -⟩ := exists_restrict_bigFppfOver V O
   have hor : ((BigFppfOver.toScheme B S hS).map jj).opensRange = O := Opens.ext hjrange
-  have haff : IsAffine ((BigFppfOver.toScheme B S hS).map jj).opensRange := by
+  have haff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).map jj).opensRange := by
     rw [hor]; exact hOaff
   exact ⟨A, jj, hjoi,
-    IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map jj).isoOpensRange.hom,
+    AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map jj).isoOpensRange.hom,
     by rw [hjrange]; exact hvO⟩
 
 /-- **Stacks 03JV, condition (3) implies condition (4).** Let `F` be an algebraic space over
@@ -135,8 +137,8 @@ theorem hasQuasiCompactMonomorphicFieldRepresentative_of_finiteCharts
   obtain ⟨V, φ, hφS, hφE⟩ := hF.exists_atlas
   have hmulE := isMultiplicative_presheaf_etale B S hS
   choose W j hj hWaff hWcov using exists_affine_open_bigFppfOver B S hS V
-  have hpaff : IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
+  have hpaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   refine isQuasiCompact_of_surjectiveEtale_atlas B S hS (fieldMorphism B S hS F p)
     (isAlgebraicSpace_yoneda B S hS p.siteObject) hF V φ
     ((presheafSurjective_iff_isSurjective_yoneda B S hS F hF V φ).mp hφS)
@@ -146,7 +148,7 @@ theorem hasQuasiCompactMonomorphicFieldRepresentative_of_finiteCharts
     (fun v => ⟨v, hWcov v⟩) fun i => ?_
   -- The composite of an affine open of `V` with the chart is an affine étale chart of `F`.
   have hjE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (j i)) :=
     presheaf_yoneda_map_of_inverseImage B S hS inferInstance (j i)
       (have _ := hj i; inferInstance)
@@ -160,11 +162,11 @@ theorem hasQuasiCompactMonomorphicFieldRepresentative_of_finiteCharts
   obtain ⟨s, hs⟩ : ∃ s : A ⟶ W i, yoneda.map s =
       ii ≫ pullback.snd (fieldMorphism B S hS F p) (yoneda.map (j i) ≫ φ) :=
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (W i)) := hWaff i
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := hAaff
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (W i)) := hWaff i
   -- A morphism of affine schemes is quasi-compact, so Stacks 03HD applies.
   have hps : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map s) :=
     presheaf_yoneda_map_of_inverseImage B S hS inferInstance s inferInstance
   have heq : inv ii ≫ yoneda.map s =
@@ -177,3 +179,4 @@ theorem hasQuasiCompactMonomorphicFieldRepresentative_of_finiteCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

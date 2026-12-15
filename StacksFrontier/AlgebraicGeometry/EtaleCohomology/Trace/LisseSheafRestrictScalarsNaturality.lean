@@ -44,10 +44,10 @@ local instance hasLimitsOfSize_moduleCat_lisseRestrictScalarsNaturality (Λ : Ty
     HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ) :=
   ModuleCat.hasLimitsOfSize.{u, u, u + 1, 0}
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} [ConnectedSpace X.obj] {x : GeometricPoint X.obj}
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} [ConnectedSpace X.obj] {x : AlgebraicGeometry.GeometricPoint X.obj}
   {R S : Type} [CommRing R] [CommRing S] [Finite R] [Finite S] (ρ : R →+* S)
-  {P₁ P₂ : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (EtaleFundamentalGroup X.obj x)}
-  {P₁' P₂' : FiniteTypeContinuousModule.{0, u + 1, u + 1} R (EtaleFundamentalGroup X.obj x)}
+  {P₁ P₂ : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)}
+  {P₁' P₂' : FiniteTypeContinuousModule.{0, u + 1, u + 1} R (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)}
 
 /-- The forgetful functor from finite continuous modules to finite discrete modules. -/
 local notation "φ" => finiteTypeContinuousModuleForgetAbelian
@@ -56,16 +56,16 @@ local notation "φ" => finiteTypeContinuousModuleForgetAbelian
 correspond under `θ₁` and `θ₂` on the underlying discrete modules, then so do `res_ρ ℱ_f` and
 `ℱ_{f'}`. -/
 theorem lisseSheafRestrictScalarsHom_naturality (f : P₁ ⟶ P₂) (f' : P₁' ⟶ P₂')
-    (θ₁ : (φ S (EtaleFundamentalGroup X.obj x)).obj P₁ ⟶
-        (φ R (EtaleFundamentalGroup X.obj x)).obj P₁')
+    (θ₁ : (φ S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₁ ⟶
+        (φ R (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₁')
     (hθ₁ : ∀ c : R, (φ S _).map (finiteTypeContinuousModuleSMul S P₁ (ρ c)) ≫ θ₁ =
       θ₁ ≫ (φ R _).map (finiteTypeContinuousModuleSMul R P₁' c))
-    (θ₂ : (φ S (EtaleFundamentalGroup X.obj x)).obj P₂ ⟶
-        (φ R (EtaleFundamentalGroup X.obj x)).obj P₂')
+    (θ₂ : (φ S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₂ ⟶
+        (φ R (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₂')
     (hθ₂ : ∀ c : R, (φ S _).map (finiteTypeContinuousModuleSMul S P₂ (ρ c)) ≫ θ₂ =
       θ₂ ≫ (φ R _).map (finiteTypeContinuousModuleSMul R P₂' c))
     (hf : (φ S _).map f ≫ θ₂ = θ₁ ≫ (φ R _).map f') :
-    (sheafCompose (SmallEtale.topology B X.obj X.property)
+    (sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.restrictScalars.{u + 1} ρ)).map
         ((lisseSheaf B X x S).map f) ≫ lisseSheafRestrictScalarsHom B X x ρ θ₂ hθ₂ =
       lisseSheafRestrictScalarsHom B X x ρ θ₁ hθ₁ ≫ (lisseSheaf B X x R).map f' := by
@@ -78,16 +78,16 @@ theorem lisseSheafRestrictScalarsHom_naturality (f : P₁ ⟶ P₂) (f' : P₁' 
 /-- **Naturality of `Stacks.EtaleCohomology.lisseSheafRestrictScalarsIso`** in the modules and
 the identifications. -/
 theorem lisseSheafRestrictScalarsIso_hom_naturality (f : P₁ ⟶ P₂) (f' : P₁' ⟶ P₂')
-    (θ₁ : (φ S (EtaleFundamentalGroup X.obj x)).obj P₁ ≅
-        (φ R (EtaleFundamentalGroup X.obj x)).obj P₁')
+    (θ₁ : (φ S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₁ ≅
+        (φ R (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₁')
     (hθ₁ : ∀ c : R, (φ S _).map (finiteTypeContinuousModuleSMul S P₁ (ρ c)) ≫ θ₁.hom =
       θ₁.hom ≫ (φ R _).map (finiteTypeContinuousModuleSMul R P₁' c))
-    (θ₂ : (φ S (EtaleFundamentalGroup X.obj x)).obj P₂ ≅
-        (φ R (EtaleFundamentalGroup X.obj x)).obj P₂')
+    (θ₂ : (φ S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₂ ≅
+        (φ R (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₂')
     (hθ₂ : ∀ c : R, (φ S _).map (finiteTypeContinuousModuleSMul S P₂ (ρ c)) ≫ θ₂.hom =
       θ₂.hom ≫ (φ R _).map (finiteTypeContinuousModuleSMul R P₂' c))
     (hf : (φ S _).map f ≫ θ₂.hom = θ₁.hom ≫ (φ R _).map f') :
-    (sheafCompose (SmallEtale.topology B X.obj X.property)
+    (sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.restrictScalars.{u + 1} ρ)).map
         ((lisseSheaf B X x S).map f) ≫ (lisseSheafRestrictScalarsIso B X x ρ θ₂ hθ₂).hom =
       (lisseSheafRestrictScalarsIso B X x ρ θ₁ hθ₁).hom ≫ (lisseSheaf B X x R).map f' :=
@@ -95,7 +95,7 @@ theorem lisseSheafRestrictScalarsIso_hom_naturality (f : P₁ ⟶ P₂) (f' : P�
 
 /-- A diagram chase along an equivalence `Φ`: if `u₁, u₂ : Φ⁻¹ Aᵢ ⟶ Mᵢ` intertwine `Φ⁻¹ a` and
 `m`, then `Φ.counitInv ≫ Φ uᵢ` intertwine `a` and `Φ m`. -/
-theorem _root_.CategoryTheory.Equivalence.comp_counitInv_app_comp_functor_map {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Equivalence.comp_counitInv_app_comp_functor_map {C D : Type*}
     [Category* C] [Category* D] (Φ : C ≌ D) {A₁ A₂ : D} {M₁ M₂ : C} (a : A₁ ⟶ A₂) (m : M₁ ⟶ M₂)
     (u₁ : Φ.inverse.obj A₁ ⟶ M₁) (u₂ : Φ.inverse.obj A₂ ⟶ M₂)
     (h : Φ.inverse.map a ≫ u₂ = u₁ ≫ m) :
@@ -107,12 +107,12 @@ theorem _root_.CategoryTheory.Equivalence.comp_counitInv_app_comp_functor_map {C
 /-- **Naturality of `Stacks.EtaleCohomology.lisseEtaleSheafRestrictScalarsIso`** in the modules
 and the identifications, on Mathlib's small étale site. -/
 theorem lisseEtaleSheafRestrictScalarsIso_hom_naturality (f : P₁ ⟶ P₂) (f' : P₁' ⟶ P₂')
-    (θ₁ : (φ S (EtaleFundamentalGroup X.obj x)).obj P₁ ≅
-        (φ R (EtaleFundamentalGroup X.obj x)).obj P₁')
+    (θ₁ : (φ S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₁ ≅
+        (φ R (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₁')
     (hθ₁ : ∀ c : R, (φ S _).map (finiteTypeContinuousModuleSMul S P₁ (ρ c)) ≫ θ₁.hom =
       θ₁.hom ≫ (φ R _).map (finiteTypeContinuousModuleSMul R P₁' c))
-    (θ₂ : (φ S (EtaleFundamentalGroup X.obj x)).obj P₂ ≅
-        (φ R (EtaleFundamentalGroup X.obj x)).obj P₂')
+    (θ₂ : (φ S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₂ ≅
+        (φ R (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).obj P₂')
     (hθ₂ : ∀ c : R, (φ S _).map (finiteTypeContinuousModuleSMul S P₂ (ρ c)) ≫ θ₂.hom =
       θ₂.hom ≫ (φ R _).map (finiteTypeContinuousModuleSMul R P₂' c))
     (hf : (φ S _).map f ≫ θ₂.hom = θ₁.hom ≫ (φ R _).map f') :
@@ -120,8 +120,8 @@ theorem lisseEtaleSheafRestrictScalarsIso_hom_naturality (f : P₁ ⟶ P₂) (f'
         (lisseEtaleSheafRestrictScalarsIso B X x ρ θ₂ hθ₂).hom =
       (lisseEtaleSheafRestrictScalarsIso B X x ρ θ₁ hθ₁).hom ≫
         (lisseEtaleSheaf B X x R).map f' := by
-  let ΦS := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} S)
-  let resB := sheafCompose (SmallEtale.topology B X.obj X.property)
+  let ΦS := AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} S)
+  let resB := sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.restrictScalars.{u + 1} ρ)
   have h : resB.map (ΦS.inverse.map (ΦS.functor.map ((lisseSheaf B X x S).map f))) ≫
       (𝟙 _ ≫ resB.map (ΦS.unitInv.app _) ≫ (lisseSheafRestrictScalarsIso B X x ρ θ₂ hθ₂).hom) =
@@ -131,7 +131,7 @@ theorem lisseEtaleSheafRestrictScalarsIso_hom_naturality (f : P₁ ⟶ P₂) (f'
       ΦS.unitInv_naturality ((lisseSheaf B X x S).map f), CategoryTheory.Functor.map_comp_assoc,
       lisseSheafRestrictScalarsIso_hom_naturality ρ f f' θ₁ hθ₁ θ₂ hθ₂ hf, Category.assoc]
     rfl
-  exact Equivalence.comp_counitInv_app_comp_functor_map (SmallEtale.sheafEquiv B X.obj X.property
+  exact CategoryTheory.Equivalence.comp_counitInv_app_comp_functor_map (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property
     (ModuleCat.{u + 1} R))
     ((etaleModuleRestrictScalars ρ X.obj).map ((lisseEtaleSheaf B X x S).map f))
     ((lisseSheaf B X x R).map f') _ _ h
@@ -148,10 +148,10 @@ theorem etaleModuleSMul_app_eq_smul_id {A : Type} [CommRing A] (Z : Scheme.{u}) 
 multiplication by `c` on `ℱ_P`, on Mathlib's small étale site, is `ℱ` of multiplication by `c`
 on `P`. -/
 theorem etaleModuleSMul_app_lisseEtaleSheaf
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (EtaleFundamentalGroup X.obj x)) (c : S) :
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} S (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) (c : S) :
     (etaleModuleSMul X.obj c).app ((lisseEtaleSheaf B X x S).obj P) =
       (lisseEtaleSheaf B X x S).map (finiteTypeContinuousModuleSMul S P c) := by
-  let ΦS := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} S)
+  let ΦS := AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} S)
   apply ΦS.inverse.map_injective
   change _ = ΦS.inverse.map (ΦS.functor.map ((lisseSheaf B X x S).map
     (finiteTypeContinuousModuleSMul S P c)))

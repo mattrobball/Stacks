@@ -56,13 +56,15 @@ test modules of the universal injectivity produced by Stacks 0AT7 must live in t
 * [Stacks Project, Tag 05U9](https://stacks.math.columbia.edu/tag/05U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u₁ u₂ u₃ u₄
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- Injectivity on a fibre transfers along an isomorphism of the fibre rings: if
 `f ⊗ id_L` is injective and `K ≃ L` over `S`, then `(S ⊗ f) ⊗ id_K` is injective. -/
@@ -385,3 +387,4 @@ theorem exists_fg_ideal_rTensor_residueField_injective_of_le
 end AlgebraicGeometry
 
 end
+end Stacks

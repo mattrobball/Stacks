@@ -64,11 +64,13 @@ the one below and does not imply it.
 * [Stacks Project, Tag 0FCY](https://stacks.math.columbia.edu/tag/0FCY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -76,45 +78,45 @@ universe u
 
 section RationalPoint
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The map on residue fields that a section of a scheme over `Spec k` induces at its image
 point, together with the two identities making it inverse to the canonical map from `k`. -/
-private theorem exists_residueField_inverse_of_section {p : Spec (.of k) ⟶ X}
-    (hp : p ≫ f = 𝟙 _) (a : Spec (.of k)) :
+private theorem exists_residueField_inverse_of_section {p : AlgebraicGeometry.Spec (.of k) ⟶ X}
+    (hp : p ≫ f = 𝟙 _) (a : AlgebraicGeometry.Spec (.of k)) :
     ∃ g : X.residueField (p.base a) ⟶ .of k,
-      Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f) ≫ g = 𝟙 (CommRingCat.of k) ∧
-        g ≫ Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f) =
+      AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f) ≫ g = 𝟙 (CommRingCat.of k) ∧
+        g ≫ AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f) =
           𝟙 (X.residueField (p.base a)) ∧
-          Spec.map g ≫ X.fromSpecResidueField (p.base a) = p := by
+          AlgebraicGeometry.Spec.map g ≫ X.fromSpecResidueField (p.base a) = p := by
   obtain rfl : a = IsLocalRing.closedPoint k := Subsingleton.elim _ _
-  set g := X.descResidueField (Scheme.stalkClosedPointTo p) with hg
-  have h3 : Spec.map g ≫ X.fromSpecResidueField (p.base (IsLocalRing.closedPoint k)) = p :=
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k X p
-  have h1 : Spec.preimage (X.fromSpecResidueField
+  set g := X.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo p) with hg
+  have h3 : AlgebraicGeometry.Spec.map g ≫ X.fromSpecResidueField (p.base (IsLocalRing.closedPoint k)) = p :=
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k X p
+  have h1 : AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField
       (p.base (IsLocalRing.closedPoint k)) ≫ f) ≫ g = 𝟙 (CommRingCat.of k) := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, Spec.map_preimage, Spec.map_id, ← Category.assoc, h3, hp]
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.Spec.map_id, ← Category.assoc, h3, hp]
   have hmono : Mono g := ConcreteCategory.mono_of_injective _ (RingHom.injective _)
   refine ⟨g, h1, ?_, h3⟩
   rw [← cancel_mono g, Category.assoc, Category.id_comp, h1, Category.comp_id]
 
 /-- The image of a section of a scheme over `Spec k` is a `k`-rational point. -/
-theorem isRationalPoint_base_of_comp_eq_id {p : Spec (.of k) ⟶ X} (hp : p ≫ f = 𝟙 _)
-    (a : Spec (.of k)) : IsRationalPoint f (p.base a) := by
+theorem isRationalPoint_base_of_comp_eq_id {p : AlgebraicGeometry.Spec (.of k) ⟶ X} (hp : p ≫ f = 𝟙 _)
+    (a : AlgebraicGeometry.Spec (.of k)) : IsRationalPoint f (p.base a) := by
   obtain ⟨g, h1, h2, -⟩ := exists_residueField_inverse_of_section f hp a
   exact ⟨g, h1, h2⟩
 
 /-- A section of a scheme over `Spec k` is the `k`-point attached to its image: a section is
 determined by the point it hits. -/
-theorem ptOfIsRationalPoint_base_of_comp_eq_id {p : Spec (.of k) ⟶ X} (hp : p ≫ f = 𝟙 _)
-    (a : Spec (.of k)) :
+theorem ptOfIsRationalPoint_base_of_comp_eq_id {p : AlgebraicGeometry.Spec (.of k) ⟶ X} (hp : p ≫ f = 𝟙 _)
+    (a : AlgebraicGeometry.Spec (.of k)) :
     ptOfIsRationalPoint f (p.base a) (isRationalPoint_base_of_comp_eq_id f hp a) = p := by
   obtain ⟨g, h1, -, h3⟩ := exists_residueField_inverse_of_section f hp a
-  have hiso : IsIso (Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f)) :=
+  have hiso : IsIso (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f)) :=
     isRationalPoint_base_of_comp_eq_id f hp a
   rw [ptOfIsRationalPoint, residueFieldIsoOfIsRationalPoint,
-    show (asIso (Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f))).symm.hom = g from
+    show (asIso (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField (p.base a) ≫ f))).symm.hom = g from
       IsIso.inv_eq_of_hom_inv_id h1]
   exact h3
 
@@ -123,7 +125,7 @@ theorem ptOfIsRationalPoint_base_of_comp_eq_id {p : Spec (.of k) ⟶ X} (hp : p 
 field is `k`. -/
 @[ega "I 3.4.5", ega "II 7.3.2" "more general"]
 def sectionEquivIsRationalPoint :
-    { p : Spec (.of k) ⟶ X // p ≫ f = 𝟙 (Spec (.of k)) } ≃ { x : X // IsRationalPoint f x } where
+    { p : AlgebraicGeometry.Spec (.of k) ⟶ X // p ≫ f = 𝟙 (AlgebraicGeometry.Spec (.of k)) } ≃ { x : X // IsRationalPoint f x } where
   toFun p := ⟨p.val.base default, isRationalPoint_base_of_comp_eq_id f p.property default⟩
   invFun x := ⟨ptOfIsRationalPoint f x.val x.property, ptOfIsRationalPoint_comp f x.val x.property⟩
   left_inv p := Subtype.ext (ptOfIsRationalPoint_base_of_comp_eq_id f p.property default)
@@ -132,14 +134,14 @@ def sectionEquivIsRationalPoint :
 /-- The rational point attached to a section of a scheme over `Spec k` is the image of the
 closed point of `Spec k`. -/
 @[simp]
-lemma sectionEquivIsRationalPoint_apply_coe (p : { p : Spec (.of k) ⟶ X // p ≫ f = 𝟙 _ }) :
+lemma sectionEquivIsRationalPoint_apply_coe (p : { p : AlgebraicGeometry.Spec (.of k) ⟶ X // p ≫ f = 𝟙 _ }) :
     (sectionEquivIsRationalPoint f p).val = p.val.base default := rfl
 
 end RationalPoint
 
 namespace ProjectiveSpaceOfModule
 
-open HomogeneousLocalization
+open _root_.HomogeneousLocalization
 
 /-! ### One-dimensional quotients of a vector space -/
 
@@ -317,24 +319,24 @@ theorem awayEval_fromZeroRingHom {v₀ : V} (φ : Module.Dual k V) (hφv₀ : φ
 /-- The `k`-valued point of `P(V)` that a functional `φ` with `φ v₀ = 1` determines: the point of
 the chart `D₊(ι v₀)` at which evaluation along `φ` vanishes. -/
 def pointOfDual {v₀ : V} (φ : Module.Dual k V) (hφv₀ : φ v₀ = 1) :
-    Spec (.of k) ⟶ projectiveSpaceOfModule k V :=
-  Spec.map (CommRingCat.ofHom (awayEval k V φ hφv₀)) ≫
-    Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀)
+    AlgebraicGeometry.Spec (.of k) ⟶ projectiveSpaceOfModule k V :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (awayEval k V φ hφv₀)) ≫
+    AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀)
       (ι_mem_symmetricPower_one k V v₀) Nat.one_pos
 
 /-- The point attached to a functional is a point over `Spec k`. -/
 @[simp]
 theorem pointOfDual_comp {v₀ : V} (φ : Module.Dual k V) (hφv₀ : φ v₀ = 1) :
     pointOfDual k V φ hφv₀ ≫ projectiveSpaceOfModuleToSpec k V = 𝟙 _ := by
-  rw [pointOfDual, projectiveSpaceOfModuleToSpec, Category.assoc, Proj.awayι_toSpecZero_assoc,
-    ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_id]
-  exact congrArg Spec.map
+  rw [pointOfDual, projectiveSpaceOfModuleToSpec, Category.assoc, AlgebraicGeometry.Proj.awayι_toSpecZero_assoc,
+    ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id]
+  exact congrArg AlgebraicGeometry.Spec.map
     (CommRingCat.hom_ext (RingHom.ext (awayEval_fromZeroRingHom k V φ hφv₀)))
 
 /-- The degree-one forms vanishing at the point attached to `φ` are exactly the vectors `φ`
 kills. -/
 theorem ι_mem_pointOfDual_iff {v₀ : V} (φ : Module.Dual k V) (hφv₀ : φ v₀ = 1)
-    (a : Spec (.of k)) (v : V) :
+    (a : AlgebraicGeometry.Spec (.of k)) (v : V) :
     SymmetricAlgebra.ι k V v ∈ ((pointOfDual k V φ hφv₀).base a).asHomogeneousIdeal ↔
       φ v = 0 := by
   have hdeg : SymmetricAlgebra.ι k V v₀ ∈ SymPow.symmetricPower 1 k V :=
@@ -347,19 +349,19 @@ theorem ι_mem_pointOfDual_iff {v₀ : V} (φ : Module.Dual k V) (hφv₀ : φ v
     rw [awayFraction_val]
     change Localization.mk _ _ = Localization.mk _ _
     simp only [pow_one]
-  have hpre : Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀)
+  have hpre : AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀)
         hdeg Nat.one_pos ⁻¹ᵁ
-        Proj.basicOpen (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v) =
+        AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v) =
       PrimeSpectrum.basicOpen (awayFraction k hdeg v) := by
     rw [← hiso]
-    exact Proj.awayι_preimage_basicOpen (𝒜 := fun n => SymPow.symmetricPower n k V)
+    exact AlgebraicGeometry.Proj.awayι_preimage_basicOpen (𝒜 := fun n => SymPow.symmetricPower n k V)
       (f := SymmetricAlgebra.ι k V v₀) (g := SymmetricAlgebra.ι k V v)
       (f_deg := hdeg) (hm := Nat.one_pos) (g_deg := hdv) (hm' := Nat.one_pos)
   have hcomp : (pointOfDual k V φ hφv₀).base a =
-      (Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀) hdeg
+      (AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀) hdeg
         Nat.one_pos).base
-        ((Spec.map (CommRingCat.ofHom (awayEval k V φ hφv₀))).base a) := rfl
-  have hprime : awayFraction k hdeg v ∈ ((Spec.map (CommRingCat.ofHom
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (awayEval k V φ hφv₀))).base a) := rfl
+  have hprime : awayFraction k hdeg v ∈ ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (awayEval k V φ hφv₀))).base a).asIdeal ↔ φ v = 0 := by
     change awayFraction k hdeg v ∈
       Ideal.comap (CommRingCat.ofHom (awayEval k V φ hφv₀)).hom a.asIdeal ↔ _
@@ -368,18 +370,18 @@ theorem ι_mem_pointOfDual_iff {v₀ : V} (φ : Module.Dual k V) (hφv₀ : φ v
       (Ideal.eq_bot_or_top a.asIdeal).resolve_right a.isPrime.ne_top, Ideal.mem_bot]
   have hnot : SymmetricAlgebra.ι k V v ∉
       ((pointOfDual k V φ hφv₀).base a).asHomogeneousIdeal ↔ φ v ≠ 0 := by
-    rw [← Proj.mem_basicOpen, hcomp]
-    change (Spec.map (CommRingCat.ofHom (awayEval k V φ hφv₀))).base a ∈
-      Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀) hdeg
+    rw [← AlgebraicGeometry.Proj.mem_basicOpen, hcomp]
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (awayEval k V φ hφv₀))).base a ∈
+      AlgebraicGeometry.Proj.awayι (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v₀) hdeg
         Nat.one_pos ⁻¹ᵁ
-        Proj.basicOpen (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v) ↔ _
+        AlgebraicGeometry.Proj.basicOpen (fun n => SymPow.symmetricPower n k V) (SymmetricAlgebra.ι k V v) ↔ _
     rw [hpre]
     exact (PrimeSpectrum.mem_basicOpen _ _).trans (not_congr hprime)
   exact not_iff_not.mp hnot
 
 /-- The degree-one forms vanishing at the point attached to `φ` are the kernel of `φ`. -/
 theorem pointSubmodule_pointOfDual {v₀ : V} (φ : Module.Dual k V) (hφv₀ : φ v₀ = 1)
-    (a : Spec (.of k)) :
+    (a : AlgebraicGeometry.Spec (.of k)) :
     pointSubmodule k V ((pointOfDual k V φ hφv₀).base a) = LinearMap.ker φ := by
   ext v
   rw [mem_pointSubmodule_iff, LinearMap.mem_ker]
@@ -387,7 +389,7 @@ theorem pointSubmodule_pointOfDual {v₀ : V} (φ : Module.Dual k V) (hφv₀ : 
 
 /-- The point attached to `φ` is the point `φ` cuts out. -/
 theorem pointOfDual_base {v₀ : V} (φ : Module.Dual k V) (hφ : φ ≠ 0) (hφv₀ : φ v₀ = 1)
-    (a : Spec (.of k)) :
+    (a : AlgebraicGeometry.Spec (.of k)) :
     (pointOfDual k V φ hφv₀).base a = linearFunctionalPoint k V φ hφ := by
   have hmem : (pointOfDual k V φ hφv₀).base a ∈ linearSubspace k V (LinearMap.ker φ) :=
     (mem_linearSubspace_iff k V _ _).mpr (pointSubmodule_pointOfDual k V φ hφv₀ a).ge
@@ -454,8 +456,8 @@ The quotient is recorded by its kernel, which is the space of degree-one forms v
 `finrank_quotient_eq_one_iff` turns such a subspace back into a surjection onto a line, and
 `mem_kValuedPointEquivOneDimQuotient` identifies the correspondence. -/
 def kValuedPointEquivOneDimQuotient :
-    { p : Spec (.of k) ⟶ projectiveSpaceOfModule k V //
-        p ≫ projectiveSpaceOfModuleToSpec k V = 𝟙 (Spec (.of k)) } ≃
+    { p : AlgebraicGeometry.Spec (.of k) ⟶ projectiveSpaceOfModule k V //
+        p ≫ projectiveSpaceOfModuleToSpec k V = 𝟙 (AlgebraicGeometry.Spec (.of k)) } ≃
       { K : Submodule k V // Module.finrank k (V ⧸ K) = 1 } :=
   (sectionEquivIsRationalPoint (projectiveSpaceOfModuleToSpec k V)).trans
     (isRationalPointEquivOneDimQuotient k V)
@@ -464,8 +466,8 @@ def kValuedPointEquivOneDimQuotient :
 the one-dimensional quotients of `V` sends a point to the space of vectors whose degree-one forms
 vanish at it. -/
 theorem mem_kValuedPointEquivOneDimQuotient
-    (p : { p : Spec (.of k) ⟶ projectiveSpaceOfModule k V //
-        p ≫ projectiveSpaceOfModuleToSpec k V = 𝟙 (Spec (.of k)) }) (v : V) :
+    (p : { p : AlgebraicGeometry.Spec (.of k) ⟶ projectiveSpaceOfModule k V //
+        p ≫ projectiveSpaceOfModuleToSpec k V = 𝟙 (AlgebraicGeometry.Spec (.of k)) }) (v : V) :
     v ∈ (kValuedPointEquivOneDimQuotient k V p).val ↔
       SymmetricAlgebra.ι k V v ∈ (p.val.base default).asHomogeneousIdeal :=
   mem_pointSubmodule_iff k V _ v
@@ -477,3 +479,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

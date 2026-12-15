@@ -60,15 +60,17 @@ the equality as stated.
 * [Stacks Project, Tag 07TI](https://stacks.math.columbia.edu/tag/07TI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- **The pushforward along the morphism of the equi-universe models is the conjugate, by the
 two model equivalences of sheaves of modules, of the pushforward along `f`.** Both sides are
@@ -128,3 +130,4 @@ public def zariskiModelPullbackObjIso (f : V ⟶ U) (F : Modules U) :
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

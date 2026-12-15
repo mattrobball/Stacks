@@ -61,7 +61,8 @@ Rim–Schlessinger condition (RS*), the underlying sets of an `A`-linear functor
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
@@ -78,7 +79,7 @@ section FiberEnd
 open Functor
 
 variable {C : Type*} [Category C] {Y : Type*} [Category Y]
-  (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids)
+  (q : Y ⥤ C) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 include hq in
 /-- The endomorphism of the source of an arrow `φ` of a category fibred in groupoids
@@ -96,7 +97,7 @@ public def fiberEndRestrict {U V : C} {g : V ⟶ U} {a : q.Fiber U} {b : q.Fiber
   ⟨IsCartesian.map q g φ (φ ≫ Fiber.fiberInclusion.map θ), inferInstance⟩
 
 /-- An arrow lying over a base arrow is cartesian when the category is fibred in groupoids. -/
-private theorem isCartesian_of_isHomLift (hq : q.IsFiberedInGroupoids) {U V : C} {g : V ⟶ U}
+private theorem isCartesian_of_isHomLift (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {U V : C} {g : V ⟶ U}
     {a b : Y} (φ : b ⟶ a) (hφ : q.IsHomLift g φ) : q.IsCartesian g φ :=
   have := hφ
   (hq.isStronglyCartesian_homLift g φ).isCartesian_of_isStronglyCartesian
@@ -126,7 +127,7 @@ public theorem fiberEndRestrict_eq {U V : C} {g : V ⟶ U} {a : q.Fiber U} {b : 
     (φ : b.val ⟶ a.val) (hφ : q.IsHomLift g φ) (θ : a ⟶ a) (χ : b ⟶ b)
     (hχ : Fiber.fiberInclusion.map χ ≫ φ = φ ≫ Fiber.fiberInclusion.map θ) :
     χ = fiberEndRestrict q hq φ hφ θ :=
-  fiber_hom_ext_of_cartesian g φ (isCartesian_of_isHomLift q hq φ hφ) χ _
+  CategoryTheory.Functor.fiber_hom_ext_of_cartesian g φ (isCartesian_of_isHomLift q hq φ hφ) χ _
     (by rw [hχ, fiberEndRestrict_fac])
 
 include hq in
@@ -247,9 +248,9 @@ public theorem fiberEndRestrict_pair_bijective_of_iso {U V₁ V₂ : C}
     have hc := isHomLift_comp_fiberIso q φ hφ e
     have hc₁ := isCartesian_of_isHomLift q hq _ hc
     have hc₂ := isCartesian_of_isHomLift q hq _ hφ'
-    refine ⟨Functor.fiberIsoOfCartesian β _ φ' hc₁ hc₂, fun θ ↦ ?_⟩
+    refine ⟨CategoryTheory.Functor.fiberIsoOfCartesian β _ φ' hc₁ hc₂, fun θ ↦ ?_⟩
     exact (fiberEndRestrict_conj q hq _ hc φ' hφ' _
-        (Functor.fiberIsoOfCartesian_hom_fac β _ φ' hc₁ hc₂) θ).symm.trans
+        (CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac β _ φ' hc₁ hc₂) θ).symm.trans
       (fiberEndRestrict_comp_iso q hq φ hφ e hc θ)
   obtain ⟨e₁, hk₁⟩ := key φ₁ hφ₁ φ₁' hφ₁'
   obtain ⟨e₂, hk₂⟩ := key φ₂ hφ₂ φ₂' hφ₂'
@@ -270,19 +271,19 @@ include hq in
 slice is restriction of endomorphisms along the canonical comparison of chosen pullbacks. -/
 public theorem morRestrict_eq_fiberEndRestrict [q.IsFibered] {U : C} (x : q.Fiber U)
     {g₁ g₂ : Over U} (h : g₁ ⟶ g₂)
-    (m : Functor.pullbackFiber q x g₂.hom ⟶ Functor.pullbackFiber q x g₂.hom) :
-    Functor.morRestrict q x x h m =
-      fiberEndRestrict q hq (Functor.pullbackFiberMap q x h)
-        (Functor.pullbackFiberMap_isHomLift q x h) m := by
-  refine (Functor.morRestrict_uniq q x x h m _ ?_).symm
-  rw [← Functor.pullbackFiberMap_fac q x h, ← Category.assoc,
+    (m : CategoryTheory.Functor.pullbackFiber q x g₂.hom ⟶ CategoryTheory.Functor.pullbackFiber q x g₂.hom) :
+    CategoryTheory.Functor.morRestrict q x x h m =
+      fiberEndRestrict q hq (CategoryTheory.Functor.pullbackFiberMap q x h)
+        (CategoryTheory.Functor.pullbackFiberMap_isHomLift q x h) m := by
+  refine (CategoryTheory.Functor.morRestrict_uniq q x x h m _ ?_).symm
+  rw [← CategoryTheory.Functor.pullbackFiberMap_fac q x h, ← Category.assoc,
     fiberEndRestrict_fac q hq _ _ m, Category.assoc]
 
 /-- A choice of cartesian lifts for the fibred category of lifts under `x`. -/
-public def underPostPullbacks (p : Y ⥤ C) (x : Y) (hp : p.IsFiberedInGroupoids) :
-    (Under.post p : Under x ⥤ Under (p.obj x)).ChoiceOfPullbacks :=
+public def underPostPullbacks (p : Y ⥤ C) (x : Y) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    (CategoryTheory.Functor.ChoiceOfPullbacks (Under.post p : Under x ⥤ Under (p.obj x))) :=
   letI : (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := underPost_isFibered p hp x
-  Functor.chosenPullbacks _
+  CategoryTheory.Functor.chosenPullbacks _
 
 end FiberEnd
 
@@ -293,14 +294,14 @@ section IsoFiberRestriction
 open Functor
 
 variable {C : Type*} [Category C] {D : Type*} [Category D]
-  (p : D ⥤ C) (hp : p.IsFiberedInGroupoids) (c : p.ChoiceOfPullbacks)
+  (p : D ⥤ C) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
   {U V : C} (f : U ⟶ V) (x : p.Fiber U)
 
 omit hp in
 /-- The chosen pullback along `i` of the underlying morphism of a morphism of the iso-fibre
 over `k` is compatible with the identifications of the restricted objects. -/
 public theorem isoFiberRestrictMap_w {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k)
-    {s t : Functor.IsoFiber (c.pullbackFunctor k) x} (m : s ⟶ t) :
+    {s t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x} (m : s ⟶ t) :
     (c.pullbackFunctor f).map (c.homMap i m.hom.left) ≫
         (isoFiberRestrict p c f x i k h t).obj.hom =
       (isoFiberRestrict p c f x i k h s).obj.hom := by
@@ -321,7 +322,7 @@ omit hp f in
 /-- An endomorphism of an object of an iso-fibre is the identity after the pullback
 functor. -/
 public theorem isoFiber_pullbackFunctor_map_hom_left {V' : C} {f' : U ⟶ V'}
-    {s : Functor.IsoFiber (c.pullbackFunctor f') x} (u : s ⟶ s) :
+    {s : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f') x} (u : s ⟶ s) :
     (c.pullbackFunctor f').map u.hom.left = 𝟙 _ := by
   have : IsIso s.obj.hom := s.property
   exact (cancel_mono s.obj.hom).1 ((CostructuredArrow.w u.hom).trans (Category.id_comp _).symm)
@@ -330,7 +331,7 @@ omit hp in
 /-- Restriction along `i` of a morphism of the iso-fibre of the pullback functor along a
 factorization `f ≫ i = k`: the chosen pullback along `i` of the underlying morphism. -/
 public def isoFiberRestrictMap {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k)
-    {s t : Functor.IsoFiber (c.pullbackFunctor k) x} (m : s ⟶ t) :
+    {s t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x} (m : s ⟶ t) :
     isoFiberRestrict p c f x i k h s ⟶ isoFiberRestrict p c f x i k h t :=
   ObjectProperty.homMk (CostructuredArrow.homMk (c.homMap i m.hom.left)
     (isoFiberRestrictMap_w p c f x i k h m))
@@ -339,7 +340,7 @@ omit hp in
 /-- The cartesian arrow of lifts from the restriction along `i` of a lift to the lift
 itself. -/
 public def underRestrictArrow {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k)
-    (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
+    (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) :
     (isoFiberToUnderObj p c f x (isoFiberRestrict p c f x i k h t)).val ⟶
       (isoFiberToUnderObj p c k x t).val :=
   Under.homMk (c.map i t.obj.left) (isoFiberRestrict_fac p c f x i k h t)
@@ -348,7 +349,7 @@ omit hp in
 /-- The arrow of `Deformation.Artin.underRestrictArrow` lies over the base arrow given by
 `i`. -/
 public theorem underRestrictArrow_isHomLift {W : C} (i : V ⟶ W) (k : U ⟶ W) (h : f ≫ i = k)
-    (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
+    (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) :
     (Under.post p).IsHomLift (underBaseMap p f x i k h)
       (underRestrictArrow p c f x i k h t) := by
   have ha := (isoFiberToUnderObj p c f x (isoFiberRestrict p c f x i k h t)).property
@@ -364,7 +365,7 @@ include hp in
 /-- The comparison to the fibre of lifts turns restriction along `i` in the iso-fibre into
 restriction of endomorphisms along the cartesian arrow of the restricted lift. -/
 public theorem isoFiberToUnder_map_isoFiberRestrictMap {W : C} (i : V ⟶ W) (k : U ⟶ W)
-    (h : f ≫ i = k) (t : Functor.IsoFiber (c.pullbackFunctor k) x) (θ : t ⟶ t) :
+    (h : f ≫ i = k) (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) (θ : t ⟶ t) :
     (isoFiberToUnder p c f x).map (isoFiberRestrictMap p c f x i k h θ) =
       fiberEndRestrict (Under.post p) (underPost_isFiberedInGroupoids p hp x.val)
         (underRestrictArrow p c f x i k h t)
@@ -376,7 +377,7 @@ public theorem isoFiberToUnder_map_isoFiberRestrictMap {W : C} (i : V ⟶ W) (k 
 
 omit hp in
 /-- The comparison to the fibre of lifts is a bijection on endomorphism sets. -/
-public theorem isoFiberToUnder_map_bijective (t : Functor.IsoFiber (c.pullbackFunctor f) x) :
+public theorem isoFiberToUnder_map_bijective (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor f) x) :
     Function.Bijective (fun θ : t ⟶ t => (isoFiberToUnder p c f x).map θ) := by
   have := isoFiberToUnder_full p c f x
   have := isoFiberToUnder_faithful p c f x
@@ -398,7 +399,7 @@ corner to pairs of endomorphisms of its two restrictions. -/
 public theorem isoFiberRestrictMap_bijective {W Z : C} (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z)
     (h : f ≫ i = g ≫ j) (k : U ⟶ Z) (hk : f ≫ i = k)
     (hE : (fiberSquareComparison p c f g i j h).IsEquivalence)
-    (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
+    (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) :
     Function.Bijective (fun θ : t ⟶ t =>
       (isoFiberRestrictMap p c f x i k hk θ,
         isoFiberRestrictMap p c g x j k (h.symm.trans hk) θ)) := by
@@ -450,7 +451,7 @@ legs is a bijection onto pairs of endomorphisms of the two restricted lifts. -/
 public theorem fiberEndRestrict_underRestrictArrow_bijective {W Z : C} (g : U ⟶ W)
     (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j) (k : U ⟶ Z) (hk : f ≫ i = k)
     (hE : (fiberSquareComparison p c f g i j h).IsEquivalence)
-    (t : Functor.IsoFiber (c.pullbackFunctor k) x) :
+    (t : CategoryTheory.Functor.IsoFiber (c.pullbackFunctor k) x) :
     Function.Bijective
       (fun θ : isoFiberToUnderObj p c k x t ⟶ isoFiberToUnderObj p c k x t =>
         (fiberEndRestrict (Under.post p) (underPost_isFiberedInGroupoids p hp x.val)
@@ -499,7 +500,7 @@ section TrivialDeformation
 
 open Functor
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- The retraction `Spec A[M] ⟶ Spec A` induced by the inclusion `A → A[M]`. -/
@@ -546,7 +547,7 @@ public theorem squareZeroOverMap_comp_squareZeroRetraction {M N : SiteModule A B
       (TrivSqZeroExt.inl a).snd
     rw [TrivSqZeroExt.map_inl]
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- The trivial thickening of `Spec A`: the base of the lifts of `x` to `Spec A` itself. -/
@@ -584,7 +585,7 @@ public def liftId : (Under.post p).Fiber (liftBaseId A B S hS toS hA p x hx) := 
   change p.map (𝟙 x) ≫ eqToHom hx = eqToHom hx
   rw [p.map_id, Category.id_comp]
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- The trivial deformation of `x` to `Spec A[M]`: the pullback of `x` along the retraction
@@ -593,7 +594,7 @@ public def trivialDeformation (M : SiteModule A B) :
     (Under.post p).Fiber
       (Under.mk (eqToHom hx ≫ squareZeroArrow A B S hS toS hA M) : Under (p.obj x)) :=
   letI : (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := underPost_isFibered p hp x
-  Functor.pullbackFiber (Under.post p) (liftId A B S hS toS hA p x hx)
+  CategoryTheory.Functor.pullbackFiber (Under.post p) (liftId A B S hS toS hA p x hx)
     (liftBaseSection A B S hS toS hA p x hx M)
 
 /-- The chosen cartesian arrow exhibiting the trivial deformation as a pullback of `x`. -/
@@ -645,7 +646,7 @@ restrict to the identity of `x` — as a functor of `M`. -/
 public def infinitesimalAutomorphismSetFunctor : SiteModule A B ⥤ Type w :=
   letI : (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := underPost_isFibered p hp x
   liftBaseOverFunctor A B S hS toS hA p x hx ⋙
-    Functor.morPresheaf (Under.post p) (liftId A B S hS toS hA p x hx)
+    CategoryTheory.Functor.morPresheaf (Under.post p) (liftId A B S hS toS hA p x hx)
       (liftId A B S hS toS hA p x hx)
 
 /-- The value of `Inf_x` at `M` is the set of infinitesimal automorphisms of the trivial
@@ -727,9 +728,9 @@ public theorem infinitesimalAutomorphismSetFunctor_map {M N : SiteModule A B} (f
     ∀ θ : (infinitesimalAutomorphismSetFunctor A B S hS toS hA p x hx hp).obj M,
       (infinitesimalAutomorphismSetFunctor A B S hS toS hA p x hx hp).map f θ =
         fiberEndRestrict (Under.post p) (underPost_isFiberedInGroupoids p hp x)
-          (Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
+          (CategoryTheory.Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
             (liftBaseOverMap A B S hS toS hA p x hx f))
-          (Functor.pullbackFiberMap_isHomLift _ _ _) θ := by
+          (CategoryTheory.Functor.pullbackFiberMap_isHomLift _ _ _) θ := by
   let : (Under.post p : Under x ⥤ Under (p.obj x)).IsFibered := underPost_isFibered p hp x
   intro θ
   exact morRestrict_eq_fiberEndRestrict (Under.post p)
@@ -777,11 +778,11 @@ public theorem infinitesimalAutomorphismSetFunctor_product_bijective
         squareZeroOverMap A B S hS toS (siteModuleSnd A B hA M N) =
       squareZeroArrow A B S hS toS hA (siteModuleProd A B hA M N) :=
     hsq.symm.trans hk
-  obtain ⟨t, ht⟩ := isoFiberToUnder_surjective p hp (Functor.chosenPullbacks p)
+  obtain ⟨t, ht⟩ := isoFiberToUnder_surjective p hp (CategoryTheory.Functor.chosenPullbacks p)
     (squareZeroArrow A B S hS toS hA (siteModuleProd A B hA M N))
     (⟨x, hx⟩ : p.Fiber (algebraOver A B S hS toS hA))
     (trivialDeformation A B S hS toS hA p x hx hp (siteModuleProd A B hA M N))
-  have hbij := fiberEndRestrict_underRestrictArrow_bijective p hp (Functor.chosenPullbacks p)
+  have hbij := fiberEndRestrict_underRestrictArrow_bijective p hp (CategoryTheory.Functor.chosenPullbacks p)
     (squareZeroArrow A B S hS toS hA M) (⟨x, hx⟩ : p.Fiber (algebraOver A B S hS toS hA))
     (squareZeroArrow A B S hS toS hA N)
     (squareZeroOverMap A B S hS toS (siteModuleFst A B hA M N))
@@ -791,24 +792,24 @@ public theorem infinitesimalAutomorphismSetFunctor_product_bijective
   have hφ₁' := isHomLift_congr (Under.post p)
     (underBaseMap_eq_liftBaseOverMap_left A B S hS toS hA p x hx
       (siteModuleFst A B hA M N) hk).symm
-    (Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
+    (CategoryTheory.Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
       (liftBaseOverMap A B S hS toS hA p x hx (siteModuleFst A B hA M N)))
-    (Functor.pullbackFiberMap_isHomLift _ _ _)
+    (CategoryTheory.Functor.pullbackFiberMap_isHomLift _ _ _)
   have hφ₂' := isHomLift_congr (Under.post p)
     (underBaseMap_eq_liftBaseOverMap_left A B S hS toS hA p x hx
       (siteModuleSnd A B hA M N) hk').symm
-    (Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
+    (CategoryTheory.Functor.pullbackFiberMap (Under.post p) (liftId A B S hS toS hA p x hx)
       (liftBaseOverMap A B S hS toS hA p x hx (siteModuleSnd A B hA M N)))
-    (Functor.pullbackFiberMap_isHomLift _ _ _)
+    (CategoryTheory.Functor.pullbackFiberMap_isHomLift _ _ _)
   have hfinal := fiberEndRestrict_pair_bijective_of_iso (Under.post p)
     (underPost_isFiberedInGroupoids p hp x) _
-    (underRestrictArrow_isHomLift p (Functor.chosenPullbacks p)
+    (underRestrictArrow_isHomLift p (CategoryTheory.Functor.chosenPullbacks p)
       (squareZeroArrow A B S hS toS hA M)
       (⟨x, hx⟩ : p.Fiber (algebraOver A B S hS toS hA))
       (squareZeroOverMap A B S hS toS (siteModuleFst A B hA M N))
       (squareZeroArrow A B S hS toS hA (siteModuleProd A B hA M N)) hk t)
     _
-    (underRestrictArrow_isHomLift p (Functor.chosenPullbacks p)
+    (underRestrictArrow_isHomLift p (CategoryTheory.Functor.chosenPullbacks p)
       (squareZeroArrow A B S hS toS hA N)
       (⟨x, hx⟩ : p.Fiber (algebraOver A B S hS toS hA))
       (squareZeroOverMap A B S hS toS (siteModuleSnd A B hA M N))
@@ -914,3 +915,4 @@ public def infinitesimalAutomorphismFunctor (hRS : SatisfiesRSStar B S hS p hp) 
 end TrivialDeformation
 
 end Deformation.Artin
+end Stacks

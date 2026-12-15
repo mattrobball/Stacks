@@ -54,15 +54,17 @@ faithfulness of its structure functor is.
 * [Stacks Project, Tag 0DTG](https://stacks.math.columbia.edu/tag/0DTG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **In the enlarged fibred category of an algebraic space a morphism is determined by the
@@ -90,7 +92,7 @@ variable (G : GroupoidInAlgebraicSpaces C S hS B) {X X' : AlgebraicSpaces C S hS
 theorem baseChangeTwoFibreProduct_hom_ext
     {P Q : baseChangeTwoFibreProductObj G XtoB g φ hφB hφ} (F₁ F₂ : P ⟶ Q)
     (ha : F₁.a = F₂.a) : F₁ = F₂ := by
-  refine TwoFibreProductOver.Hom.ext' ha ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.ext' ha ?_
   have hbase : F₁.hbase = F₂.hbase := by
     rw [F₁.hbase_eq, F₂.hbase_eq, ha]
   refine hom_eq_of_isHomLift_lifted F₁.hbase F₁.b F₂.b F₁.hb ?_
@@ -105,16 +107,16 @@ noncomputable def baseChangeTwoFibreProductHom
       = eqToHom P.hx.symm ≫
         (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p.map a ≫ eqToHom Q.hx) :
     P ⟶ Q := by
-  refine TwoFibreProductOver.Hom.mk' a b base ?_
+  refine CategoryTheory.TwoFibreProductOver.Hom.mk' a b base ?_
   set K := eqToHom P.hx.symm ≫
     (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p.map a ≫ eqToHom Q.hx with hK
   have ha : (quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ)).p.IsHomLift K a :=
     IsHomLift.of_fac' _ _ a P.hx Q.hx (by rw [hK]; simp)
   have hb : (liftedFibredCategory X').p.IsHomLift K b :=
     IsHomLift.of_fac' _ _ b P.hy Q.hy (by rw [← base]; simp)
-  have hFa := Functor.isHomLift_map_of_comp_eq
+  have hFa := CategoryTheory.Functor.isHomLift_map_of_comp_eq
     (liftedQuotientStackToBase (invariantTargetGroupoid G XtoB φ hφB hφ)).w K a
-  have hGb := Functor.isHomLift_map_of_comp_eq (liftedAssociatedMap g).w K b
+  have hGb := CategoryTheory.Functor.isHomLift_map_of_comp_eq (liftedAssociatedMap g).w K b
   have hPv := P.vertical
   have hQv := Q.vertical
   have h1 : (liftedFibredCategory X).p.IsHomLift (K ≫ 𝟙 Q.base)
@@ -182,3 +184,4 @@ end Comparison
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

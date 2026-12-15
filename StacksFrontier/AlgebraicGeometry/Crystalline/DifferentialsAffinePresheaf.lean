@@ -57,10 +57,11 @@ separately.
 * [Stacks Project, Tag 07IW](https://stacks.math.columbia.edu/tag/07IW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Limits Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Limits Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -220,3 +221,4 @@ end Affine
 end Crystalline
 
 end
+end Stacks

@@ -79,15 +79,17 @@ No `@[stacks 02XD]` attribute: that tag stays on
 * [Stacks Project, Tag 04T2](https://stacks.math.columbia.edu/tag/04T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒜 ℬ 𝒳 𝒲 𝒰 : AlgebraicStacks.{u, w} B S hS} (p : 𝒜 ⟶ 𝒳) (q : ℬ ⟶ 𝒳)
 
 /-- **The strict comparison of a 2-commutative square of algebraic stacks with the canonical
@@ -95,20 +97,20 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 two legs of the given square on the nose, so both comparison 2-cells are identities; it is
 `CategoryTheory.CatFiberedInGroupoids.canonicalPreHom` read in the 2-category of algebraic
 stacks. -/
-def canonicalPreHomAlgebraicStacks (T : Bicategory.TwoCommSq p q) :
-    Bicategory.TwoCommSq.PreHom T (twoFibreProductSquareAlgebraicStacks B S hS p q) :=
-  Bicategory.TwoCommSq.PreHom.ofUnderlying
-    (CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} p.hom q.hom T.underlying)
+def canonicalPreHomAlgebraicStacks (T : CategoryTheory.Bicategory.TwoCommSq p q) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom T (twoFibreProductSquareAlgebraicStacks B S hS p q) :=
+  CategoryTheory.Bicategory.TwoCommSq.PreHom.ofUnderlying
+    (CategoryTheory.CatFiberedInGroupoids.canonicalPreHom.{u, u, u + 1, u + 1} p.hom q.hom T.underlying)
 
 /-- The strict comparison composed with the first projection of the canonical square is the first
 leg of the given square. -/
-theorem canonicalPreHomAlgebraicStacks_hom_comp_fst (T : Bicategory.TwoCommSq p q) :
+theorem canonicalPreHomAlgebraicStacks_hom_comp_fst (T : CategoryTheory.Bicategory.TwoCommSq p q) :
     (canonicalPreHomAlgebraicStacks B S hS p q T).hom ≫
       (twoFibreProductSquareAlgebraicStacks B S hS p q).fst = T.fst := rfl
 
 /-- The strict comparison composed with the second projection of the canonical square is the
 second leg of the given square. -/
-theorem canonicalPreHomAlgebraicStacks_hom_comp_snd (T : Bicategory.TwoCommSq p q) :
+theorem canonicalPreHomAlgebraicStacks_hom_comp_snd (T : CategoryTheory.Bicategory.TwoCommSq p q) :
     (canonicalPreHomAlgebraicStacks B S hS p q T).hom ≫
       (twoFibreProductSquareAlgebraicStacks B S hS p q).snd = T.snd := rfl
 
@@ -122,7 +124,7 @@ projection to `𝒰` is the outer one.
 
 The filler is that of `CategoryTheory.CatFiberedInGroupoids.cancelSndSquare` read upstairs, so
 the square underlying this one is that one on the nose. -/
-noncomputable def cancelSndSquareAlgebraicStacks : Bicategory.TwoCommSq p G where
+noncomputable def cancelSndSquareAlgebraicStacks : CategoryTheory.Bicategory.TwoCommSq p G where
   pt := twoFibreProductAlgebraicStack B S hS
     (twoFibreProductSquareAlgebraicStacks B S hS p q).snd c
   fst := (twoFibreProductSquareAlgebraicStacks B S hS
@@ -131,24 +133,24 @@ noncomputable def cancelSndSquareAlgebraicStacks : Bicategory.TwoCommSq p G wher
   snd := (twoFibreProductSquareAlgebraicStacks B S hS
     (twoFibreProductSquareAlgebraicStacks B S hS p q).snd c).snd
   iso := Bicategory.InducedBicategory.isoMk
-    (CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} p.hom q.hom c.hom G.hom
-      (Bicategory.InducedBicategory.isoHom θ)).iso
+    (CategoryTheory.CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} p.hom q.hom c.hom G.hom
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom θ)).iso
 
 /-- **Stacks 02XD in the 2-category of algebraic stacks.** The iterated 2-fibre product
 `(𝒜 ×_𝒳 ℬ) ×_ℬ 𝒰`, with the composite of its two projections to `𝒜` and its own projection to
 `𝒰`, is a 2-fibre product of the outer cospan `p : 𝒜 ⟶ 𝒳`, `G : 𝒰 ⟶ 𝒳` of algebraic stacks. -/
 noncomputable def isTwoFibreProduct_cancelSndSquareAlgebraicStacks :
-    Bicategory.IsTwoFibreProduct (cancelSndSquareAlgebraicStacks B S hS p q c G θ) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
-      p.hom q.hom c.hom G.hom (Bicategory.InducedBicategory.isoHom θ))
+    CategoryTheory.Bicategory.IsTwoFibreProduct (cancelSndSquareAlgebraicStacks B S hS p q c G θ) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1}
+      p.hom q.hom c.hom G.hom (CategoryTheory.Bicategory.InducedBicategory.isoHom θ))
 
 
 /-- The outer cospan `(p, G)` read on the outer product `𝒲 ×_ℬ 𝒰`, where `𝒲` is an algebraic
 stack comparable to the canonical inner apex `𝒜 ×_𝒳 ℬ` by `cmp`: the projection to `𝒜` is the
 composite of the outer projection with `cmp` followed by the first inner projection, and the
 projection to `𝒰` is the outer one. -/
-noncomputable def cancelSndEquivSquareAlgebraicStacks : Bicategory.TwoCommSq p G where
+noncomputable def cancelSndEquivSquareAlgebraicStacks : CategoryTheory.Bicategory.TwoCommSq p G where
   pt := twoFibreProductAlgebraicStack B S hS
     (cmp ≫ (twoFibreProductSquareAlgebraicStacks B S hS p q).snd) c
   fst := (twoFibreProductSquareAlgebraicStacks B S hS
@@ -157,8 +159,8 @@ noncomputable def cancelSndEquivSquareAlgebraicStacks : Bicategory.TwoCommSq p G
   snd := (twoFibreProductSquareAlgebraicStacks B S hS
     (cmp ≫ (twoFibreProductSquareAlgebraicStacks B S hS p q).snd) c).snd
   iso := Bicategory.InducedBicategory.isoMk
-    (CatFiberedInGroupoids.cancelSndEquivSquare.{u, u, u + 1, u + 1} p.hom q.hom cmp.hom
-      c.hom G.hom (Bicategory.InducedBicategory.isoHom θ)).iso
+    (CategoryTheory.CatFiberedInGroupoids.cancelSndEquivSquare.{u, u, u + 1, u + 1} p.hom q.hom cmp.hom
+      c.hom G.hom (CategoryTheory.Bicategory.InducedBicategory.isoHom θ)).iso
 
 /-- **Stacks 02XD at a recognised inner 2-fibre product, in the 2-category of algebraic stacks.**
 If the underlying functor of `cmp` is an equivalence of categories — which it is as soon as `𝒲`
@@ -167,11 +169,12 @@ carries a 2-fibre product square of the inner cospan, by
 product `𝒲 ×_ℬ 𝒰` is a 2-fibre product of the cospan `p : 𝒜 ⟶ 𝒳`, `G : 𝒰 ⟶ 𝒳`. -/
 noncomputable def isTwoFibreProduct_cancelSndEquivSquareAlgebraicStacks
     (hcmp : cmp.hom.hom.toFunctor.IsEquivalence) :
-    Bicategory.IsTwoFibreProduct (cancelSndEquivSquareAlgebraicStacks B S hS p q cmp c G θ) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (CatFiberedInGroupoids.isTwoFibreProduct_cancelSndEquivSquare.{u, u, u + 1, u + 1}
-      p.hom q.hom cmp.hom c.hom G.hom (Bicategory.InducedBicategory.isoHom θ) hcmp)
+    CategoryTheory.Bicategory.IsTwoFibreProduct (cancelSndEquivSquareAlgebraicStacks B S hS p q cmp c G θ) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndEquivSquare.{u, u, u + 1, u + 1}
+      p.hom q.hom cmp.hom c.hom G.hom (CategoryTheory.Bicategory.InducedBicategory.isoHom θ) hcmp)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

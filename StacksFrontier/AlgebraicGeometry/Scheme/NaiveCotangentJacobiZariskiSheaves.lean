@@ -133,56 +133,56 @@ is the complex `H^j(K_x) ⟶ H^j(L_x) ⟶ H^j(M_x)` of the three complexes of st
 
 The stalk functor is exact, so it commutes with cohomology; the identification is
 `CategoryTheory.ShortComplex.homologyFunctorIso` and the two squares are its naturality. -/
-def stalkHomologyShortComplexIso {K L M : CochainComplex (_root_.SheafOfModules.{u} 𝒪) ℤ}
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.stalkHomologyShortComplexIso {K L M : CochainComplex (_root_.SheafOfModules.{u} 𝒪) ℤ}
     (φ : K ⟶ L) (ψ : L ⟶ M) (j : ℤ) (x : X)
     (hzero : HomologicalComplex.homologyMap φ j ≫ HomologicalComplex.homologyMap ψ j = 0)
     (hstalk : HomologicalComplex.homologyMap
-          (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j ≫
+          (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j ≫
         HomologicalComplex.homologyMap
-          (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j = 0) :
+          (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j = 0) :
     ShortComplex.mk
         (HomologicalComplex.homologyMap
-          (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j)
+          (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j)
         (HomologicalComplex.homologyMap
-          (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j) hstalk ≅
+          (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j) hstalk ≅
       (ShortComplex.mk (HomologicalComplex.homologyMap φ j)
-        (HomologicalComplex.homologyMap ψ j) hzero).map (stalkFunctor 𝒪 x) :=
+        (HomologicalComplex.homologyMap ψ j) hzero).map (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x) :=
   ShortComplex.isoMk
-    ((ShortComplex.homologyFunctorIso (stalkFunctor 𝒪 x)).app (K.sc j))
-    ((ShortComplex.homologyFunctorIso (stalkFunctor 𝒪 x)).app (L.sc j))
-    ((ShortComplex.homologyFunctorIso (stalkFunctor 𝒪 x)).app (M.sc j))
-    ((ShortComplex.homologyFunctorIso (stalkFunctor 𝒪 x)).hom.naturality
+    ((ShortComplex.homologyFunctorIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x)).app (K.sc j))
+    ((ShortComplex.homologyFunctorIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x)).app (L.sc j))
+    ((ShortComplex.homologyFunctorIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x)).app (M.sc j))
+    ((ShortComplex.homologyFunctorIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x)).hom.naturality
       ((HomologicalComplex.shortComplexFunctor _ (ComplexShape.up ℤ) j).map φ)).symm
-    ((ShortComplex.homologyFunctorIso (stalkFunctor 𝒪 x)).hom.naturality
+    ((ShortComplex.homologyFunctorIso (Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x)).hom.naturality
       ((HomologicalComplex.shortComplexFunctor _ (ComplexShape.up ℤ) j).map ψ)).symm
 
 /-- **A sequence of cohomology sheaves which is exact at every stalk is exact.**  This is the
 stalk criterion for exactness, Stacks 01AG, read on the cohomology sheaves of complexes of
 sheaves of modules through `stalkHomologyShortComplexIso`. -/
-theorem exact_homologyShortComplex_of_forall_stalk
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.exact_homologyShortComplex_of_forall_stalk
     {K L M : CochainComplex (_root_.SheafOfModules.{u} 𝒪) ℤ} (φ : K ⟶ L) (ψ : L ⟶ M) (j : ℤ)
     (hzero : HomologicalComplex.homologyMap φ j ≫ HomologicalComplex.homologyMap ψ j = 0)
     (hstalk : ∀ x : X, HomologicalComplex.homologyMap
-          (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j ≫
+          (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j ≫
         HomologicalComplex.homologyMap
-          (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j = 0)
+          (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j = 0)
     (hexact : ∀ x : X, (ShortComplex.mk
       (HomologicalComplex.homologyMap
-        (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j)
+        (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map φ) j)
       (HomologicalComplex.homologyMap
-        (((stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j)
+        (((Stacks.AlgebraicGeometry.SheafOfModules.stalkFunctor 𝒪 x).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ) j)
       (hstalk x)).Exact) :
     (ShortComplex.mk (HomologicalComplex.homologyMap φ j)
       (HomologicalComplex.homologyMap ψ j) hzero).Exact :=
-  (exact_iff_stalkFunctor_map_exact _).2 fun x =>
-    ShortComplex.exact_of_iso (stalkHomologyShortComplexIso 𝒪 φ ψ j x hzero (hstalk x)) (hexact x)
+  (Stacks.AlgebraicGeometry.SheafOfModules.exact_iff_stalkFunctor_map_exact _).2 fun x =>
+    ShortComplex.exact_of_iso (Stacks.AlgebraicGeometry.SheafOfModules.stalkHomologyShortComplexIso 𝒪 φ ψ j x hzero (hstalk x)) (hexact x)
 
 end AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.SheafOfModules
 
 open Stacks.NaiveCotangentStalkJacobiZariski
-open AlgebraicGeometry.SheafOfModules (stalkFunctor)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (stalkFunctor)
 
 /-! ### Sheaves of rings on a topological space -/
 

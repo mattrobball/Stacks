@@ -98,7 +98,7 @@ theorem relativeDimension_fiberι {X S : Scheme.{u}}
       congrArg (fun m : CommRingCat.Hom _ _ => m.hom a) htower
   have : IsIso ((S.fromSpecResidueField s).residueFieldMap
       ((p.fiberToSpecResidueField s).base z)) :=
-    isIso_residueFieldMap_of_isPreimmersion _ _
+    AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion _ _
   have hzero : Algebra.trdeg (S.residueField (p.base ((p.fiberι s).base z)))
       ((Spec (S.residueField s)).residueField ((p.fiberToSpecResidueField s).base z)) = 0 :=
     trdeg_zero_of_surjective_algebraMap _ _

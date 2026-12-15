@@ -58,9 +58,10 @@ underlying morphism.
 * [Stacks Project, Tag 07IT](https://stacks.math.columbia.edu/tag/07IT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -554,3 +555,4 @@ end CrystallineThickening
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

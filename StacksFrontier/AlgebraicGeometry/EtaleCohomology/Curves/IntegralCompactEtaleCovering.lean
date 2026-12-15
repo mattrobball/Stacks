@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
 
 /-- **Every point of a scheme étale over an integral normal scheme has an integral quasi-compact
 open neighbourhood.** -/
@@ -98,7 +98,7 @@ a compact space.** -/
 def isIntegralCompactEtale (X : Scheme.{u}) : ObjectProperty X.Etale :=
   fun U => AlgebraicGeometry.IsIntegral U.left ∧ CompactSpace U.left
 
-omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] in
 /-- An object `U` of the small étale site satisfies `isIntegralCompactEtale X` if and only if
 its underlying scheme `U.left` is integral and has a compact space. -/
 theorem isIntegralCompactEtale_iff {U : X.Etale} :

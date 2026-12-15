@@ -33,7 +33,8 @@ pseudo-coherence over `A` with pseudo-coherence over `A`.
 * [The Stacks Project, Lemma 15.83.11 (0DHQ)](https://stacks.math.columbia.edu/tag/0DHQ)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -148,3 +149,4 @@ public theorem relativelyPseudoCoherent_iff_pseudoCoherent
         ((selfRelativePseudoCoherent_iff L).trans (isPseudoCoherent_iff_of_iso e)))⟩
 
 end PseudoCoherence
+end Stacks

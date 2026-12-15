@@ -58,12 +58,14 @@ hypothesis on `n`.
 * [Stacks Project, Tag 040Q](https://stacks.math.columbia.edu/tag/040Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.Torsors.Generators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,7 +77,7 @@ This is `AlgebraicGeometry.fppf_power_isLocallySurjective_base`, the surjectivit
 fppf Kummer sequence, read through the identification of the `n`-th power map on the sheaf of
 units of the ringed site with `AlgebraicGeometry.powerPresheaf`. -/
 @[sga "7 IX 7.2.1.3" "special case"]
-public theorem localRoots_baseRingedSite_fppf (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem localRoots_baseRingedSite_fppf (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (n : ℕ) (hn : 0 < n) :
     LocalRoots (BigFppfOver.baseRingedSite B S hS .fppf) n :=
   localRoots_of_isLocallySurjective (BigFppfOver.baseRingedSite B S hS .fppf) n
@@ -87,7 +89,7 @@ unit acquires an `n`-th root of its inverse on a syntomic covering, by adjoining
 
 This is `AlgebraicGeometry.syntomic_power_isLocallySurjective_base` read through the same
 identification. -/
-public theorem localRoots_baseRingedSite_syntomic (B : BigFppfSite.{u}) (S : Scheme.{u})
+public theorem localRoots_baseRingedSite_syntomic (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (n : ℕ) (hn : 0 < n) :
     LocalRoots (BigFppfOver.baseRingedSite B S hS .syntomic) n :=
   localRoots_of_isLocallySurjective (BigFppfOver.baseRingedSite B S hS .syntomic) n
@@ -98,8 +100,8 @@ on `S`: the same polynomial `X ^ n - a` is étale over the base once `n` is a un
 
 This is `AlgebraicGeometry.etale_power_isLocallySurjective_base` read through the same
 identification. -/
-public theorem localRoots_baseRingedSite_etale (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (n : ℕ) (hn : IsUnit (n : Scheme.Γ.obj (Opposite.op S))) :
+public theorem localRoots_baseRingedSite_etale (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (n : ℕ) (hn : IsUnit (n : AlgebraicGeometry.Scheme.Γ.obj (Opposite.op S))) :
     LocalRoots (BigFppfOver.baseRingedSite B S hS .etale) n :=
   localRoots_of_isLocallySurjective (BigFppfOver.baseRingedSite B S hS .etale) n
     (etale_power_isLocallySurjective_base B S hS n hn)
@@ -107,3 +109,4 @@ public theorem localRoots_baseRingedSite_etale (B : BigFppfSite.{u}) (S : Scheme
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -38,9 +38,10 @@ charts over which `E` and `L` have sections of the ranks `r + s` and `s` cover e
 * [Stacks Project, Tag 00NX](https://stacks.math.columbia.edu/tag/00NX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -68,8 +69,9 @@ theorem Module.IsFiniteLocallyFreeOfRank.ker_of_surjective {A M N : Type u} [Com
   omega
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The abelian structure of the `𝒪_F`-modules, in which the kernel is formed. -/
@@ -81,8 +83,8 @@ over which its sections have rank `d` have rank `d`, for a module cartesian on a
 they are the base change of the sections over `V`. -/
 theorem isFiniteLocallyFreeOfRank_sections_of_isCartesianOnAffineCharts
     {G : Modules.{u, u} B S hS F hF} (hG : IsCartesianOnAffineCharts G) {V W : SmallEtale B S hS F}
-    (k : W ⟶ V) (hV : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) {d : ℕ}
+    (k : W ⟶ V) (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) {d : ℕ}
     (h : Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF V) (G.val.obj (op V)) d) :
     Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF W) (G.val.obj (op W)) d := by
   let := chartAlgebra (hF := hF) k
@@ -95,7 +97,7 @@ theorem isFiniteLocallyFreeOfRank_sections_of_isCartesianOnAffineCharts
 epimorphism of quasi-coherent `𝒪_F`-modules with `E` of rank `r + s` and `L` of rank `s`. Then
 `ker p` has rank `r`. -/
 theorem isFiniteLocallyFreeOfRank_kernel {E L : Modules.{u, u} B S hS F hF} (p : E ⟶ L) [Epi p]
-    (hE : E.IsQuasicoherentOnSite) (hL : L.IsQuasicoherentOnSite) {r s : ℕ}
+    (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (hL : (SheafOfModules.IsQuasicoherentOnSite L)) {r s : ℕ}
     (hEr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) E (r + s))
     (hLs : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) L s) :
     RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS F hF) (kernel p) r := by
@@ -104,7 +106,7 @@ theorem isFiniteLocallyFreeOfRank_kernel {E L : Modules.{u, u} B S hS F hF} (p :
   have hKc : IsCartesianOnAffineCharts (kernel p) := isCartesianOnAffineCharts_kernel p hEc hLc
   -- the rank of the sections of the kernel over a good affine chart
   have hW : ∀ W : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) →
       Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF W) (E.val.obj (op W)) (r + s) →
       Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF W) (L.val.obj (op W)) s →
       Module.IsFiniteLocallyFreeOfRank (chartRing B S hS F hF W)
@@ -156,3 +158,4 @@ theorem isFiniteLocallyFreeOfRank_kernel_of_epi {E L : Modules.{u, u} B S hS F h
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

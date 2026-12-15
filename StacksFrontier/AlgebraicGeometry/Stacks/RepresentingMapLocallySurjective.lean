@@ -30,21 +30,23 @@ of isomorphism classes is.
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, w} (BigFppfOver B S hS))
   (F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eX : StacksRepresentableCFG.EquivalenceOver
-    𝒳.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+    𝒳.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (eY : StacksRepresentableCFG.EquivalenceOver
-    𝒴.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+    𝒴.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
   (J : GrothendieckTopology (BigFppfOver B S hS)) (f : 𝒳 ⟶ 𝒴)
 
 /-- The induced morphism of representing presheaves is locally surjective as soon as the
@@ -52,22 +54,23 @@ morphism of presheaves of isomorphism classes is. -/
 theorem isLocallySurjective_representingMap_of_isoClassMap
     (h : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
       letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
-      Presheaf.IsLocallySurjective J (Functor.isoClassMap
-        (Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.property
-          (CatFiberedInGroupoids.homFunctor_comp_p f)))) :
+      Presheaf.IsLocallySurjective J (CategoryTheory.Functor.isoClassMap
+        (CategoryTheory.Functor.isFibredOneMorphism_of_isFiberedInGroupoids 𝒴.property
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)))) :
     Presheaf.IsLocallySurjective J (representingMap B S hS 𝒳 𝒴 F G eX eY f) := by
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   refine ⟨fun {U} s => ?_⟩
-  obtain ⟨c, hc⟩ := PresheafOfCategories.isoClassSection_surjective eY U s
+  obtain ⟨c, hc⟩ := CategoryTheory.PresheafOfCategories.isoClassSection_surjective eY U s
   refine J.superset_covering ?_ (h.imageSieve_mem (U := U) c)
   rintro V g ⟨t, ht⟩
-  refine ⟨PresheafOfCategories.isoClassSection eX V t, ?_⟩
+  refine ⟨CategoryTheory.PresheafOfCategories.isoClassSection eX V t, ?_⟩
   rw [morphismSpaceEquiv_app_isoClassSection B S hS 𝒳 𝒴 F G eX eY
-    ⟨CatFiberedInGroupoids.homFunctor f, CatFiberedInGroupoids.homFunctor_comp_p f⟩ V t, ht,
+    ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor f, CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f⟩ V t, ht,
     ← hc]
-  exact PresheafOfCategories.isoClassSection_map eY g c
+  exact CategoryTheory.PresheafOfCategories.isoClassSection_map eY g c
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

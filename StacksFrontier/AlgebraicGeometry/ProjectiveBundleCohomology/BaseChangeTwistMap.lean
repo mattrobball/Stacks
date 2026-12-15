@@ -36,7 +36,7 @@ namespace Stacks.AlgebraicGeometry.ProjectiveBundleCohomology
 
 
 open Stacks.AlgebraicGeometry.RelativeProj Stacks.AlgebraicGeometry.RelativeProjTwists
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.TwistExistence
 
 variable {X X' : Scheme.{u}} (g : X' ⟶ X) (E : X.Modules) [E.IsQuasicoherent]
@@ -95,7 +95,7 @@ public theorem thetaGlue_smul (V : (relativeProj (schemeSheafGradedAlgebra E hqc
         ((bundleBaseChange g E hqc E' hqc' hE).app V).hom r) •
         thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x := by
   refine (eq_thetaGlue g E hqc E' hqc' hE D D' U hU n V hV _ _ fun i => ?_).symm
-  refine ((D'.algebra.piece n).val.resLE inf_le_left).map_smulₛₗ _ _ |>.trans ?_
+  refine ((PresheafOfModules.resLE (D'.algebra.piece n).val inf_le_left)).map_smulₛₗ _ _ |>.trans ?_
   refine Eq.trans ?_ (thetaLoc_smul g E hqc E' hqc' hE D D' U hU i.val.val i.val.property i.property
       n V r x).symm
   exact congrArg (_ • ·) (resLE_thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x i)
@@ -105,18 +105,18 @@ public theorem thetaGlue_resLE {V₁ V : (relativeProj (schemeSheafGradedAlgebra
     (hV₁ : V₁ ≤ V) (hV : V ≤ (relativeProj (schemeSheafGradedAlgebra E hqc)).toBase ⁻¹ᵁ U)
     (x : (D.algebra.piece n).val.obj (op V)) :
     thetaGlue g E hqc E' hqc' hE D D' U hU n V₁ (hV₁.trans hV)
-        ((D.algebra.piece n).val.resLE hV₁ x) =
-      (D'.algebra.piece n).val.resLE
+        ((PresheafOfModules.resLE (D.algebra.piece n).val hV₁ x)) =
+      (PresheafOfModules.resLE (D'.algebra.piece n).val
         (show bundleBaseChange g E hqc E' hqc' hE ⁻¹ᵁ V₁ ≤ bundleBaseChange g E hqc E' hqc' hE ⁻¹ᵁ V
           from fun _ hz => hV₁ hz)
-        (thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x) := by
+        (thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x)) := by
   refine (eq_thetaGlue g E hqc E' hqc' hE D D' U hU n V₁ (hV₁.trans hV) _ _ fun i => ?_).symm
-  refine ((D'.algebra.piece n).val.resLE_resLE _ _ _).trans ?_
+  refine ((PresheafOfModules.resLE_resLE (D'.algebra.piece n).val _ _ _)).trans ?_
   refine Eq.trans ?_ (thetaLoc_resLE g E hqc E' hqc' hE D D' U hU n V i.val.val i.val.property
       i.property hV₁ x).symm
-  refine Eq.trans ?_ (congrArg ((D'.algebra.piece n).val.resLE _)
+  refine Eq.trans ?_ (congrArg ((PresheafOfModules.resLE (D'.algebra.piece n).val _))
     (resLE_thetaGlue g E hqc E' hqc' hE D D' U hU n V hV x i))
-  exact ((D'.algebra.piece n).val.resLE_resLE _ _ _).symm
+  exact ((PresheafOfModules.resLE_resLE (D'.algebra.piece n).val _ _ _)).symm
 
 omit hU in
 /-- The glued comparison does not depend on the affine open below, for nested affine opens. -/

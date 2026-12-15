@@ -104,9 +104,9 @@ off those two results.
 Neither `Y'` nor `Y''` carries a hypothesis; only the two opens are affine. -/
 theorem baseChangeSectionsMap_one_tmul_eq_app_pullbackSection_of_tail
     {Tgt : S.Y'.Modules}
-    {ξ : ((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F' ⟶ Tgt}
+    {ξ : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F' ⟶ Tgt}
     {Θ : Tgt ⟶ (Scheme.Modules.pushforward h).obj
-      (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F'))}
     (hΘ : (Scheme.Modules.pullbackPushforwardAdjunction h).homEquiv _ _
         (topDirectImageBaseChangeMapPlus S F' h' f'' h
@@ -114,7 +114,7 @@ theorem baseChangeSectionsMap_one_tmul_eq_app_pullbackSection_of_tail
     {T : ModuleCat.of Γ(S.Y', V) Γ(Tgt, V) ⟶
       (ModuleCat.restrictScalars (h.appLE V W hWV).hom).obj
         (ModuleCat.of Γ(Y'', W)
-          Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+          Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F'), W))}
     (hT : ((affineOpenCohomologyIsoSectionsOf S.f' S.quasiCompact_f' S.quasiSeparated_f'
               (‹IsAffine (V : Scheme)› : IsAffineOpen V) F' inferInstance S.d).inv ≫
@@ -132,29 +132,29 @@ theorem baseChangeSectionsMap_one_tmul_eq_app_pullbackSection_of_tail
                 (topDegreeFunctorObjIsoTargetSections S F' h' f'' h hsq hWV).hom) ≫
           (ModuleCat.restrictScalarsCongr (appLE_eq_comp_topIso S h hWV).symm).hom.app
             (ModuleCat.of Γ(Y'', W)
-              Γ(((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+              Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
                 ((Scheme.Modules.pullback h').obj F'), W)) = ξ.val.app (op V) ≫ T)
     (htail : ∀ b : Γ(Tgt, V),
-      T b = (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+      T b = (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
             ((Scheme.Modules.pullback h').obj F')).val.map (homOfLE hWV).op
           (Θ.val.app (op V) b))
-    (a : Γ(((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F', V)) :
+    (a : Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F', V)) :
     baseChangeSectionsMap S F' h' f'' h hsq hWV
         ((1 : Γ(Y'', W)) ⊗ₜ[Γ(S.Y', V), (h.appLE V W hWV).hom] a) =
       (topDirectImageBaseChangeMapPlus S F' h' f'' h
           (toShHom_comm_of_isPullback h' f'' h hsq)).val.app (op W)
         (Scheme.Modules.pullbackSection h
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
           V W hWV a) :=
   ((baseChangeSectionsMap_one_tmul S F' h' f'' h hsq hWV a).trans
       (((apply_comp_of_eq hT a).trans (htail _)).trans
         (congrArg (ConcreteCategory.hom
-            ((((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+            ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
               ((Scheme.Modules.pullback h').obj F')).val.map (homOfLE hWV).op))
           (sheaf_apply_comp_of_eq hΘ a).symm))).trans
     (Scheme.Modules.pullbackSection_homEquiv h
-      (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F')
-      (((Scheme.Modules.pushforward f'').rightDerivedPlus (S.d : ℤ)).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F')
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f'') (S.d : ℤ))).obj
         ((Scheme.Modules.pullback h').obj F'))
       (topDirectImageBaseChangeMapPlus S F' h' f'' h
         (toShHom_comm_of_isPullback h' f'' h hsq)) V W hWV a).symm
@@ -167,21 +167,21 @@ one and the same, by `rightDerivedPlusRestrictObjIso_id_obj`, and the rest of th
 carried as the variable `r`, so that nothing of its shape enters here. -/
 theorem rightDerivedPlus_map_unit_resLE_of_id_obj
     {r : (Scheme.Modules.restrictFunctor V.ι).obj
-          (((Scheme.Modules.pushforward S.f').rightDerivedPlus (S.d : ℤ)).obj F') ⟶
-        ((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).obj
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward S.f') (S.d : ℤ))).obj F') ⟶
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).obj
           ((Scheme.Modules.pushforward (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                 (preimage_le_preimage_of_isPullback hsq hWV))).obj
             ((Scheme.Modules.pullback (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                   (preimage_le_preimage_of_isPullback hsq hWV))).obj
               ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')))}
-    (hr : ((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).map
+    (hr : ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).map
           ((Scheme.Modules.pullbackPushforwardAdjunction
               (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
                 (preimage_le_preimage_of_isPullback hsq hWV))).unit.app
             ((Scheme.Modules.restrictFunctor (S.f' ⁻¹ᵁ V).ι).obj F')) =
         (SchemeHigherDirectImage.rightDerivedPlusRestrictObjIso S.f' V S.d
             ((𝟭 (SheafOfModules.{u} (structureSheafRing S.X'.toSheafedSpace))).obj F')).hom ≫ r) :
-    ((Scheme.Modules.pushforward (S.f' ∣_ V)).rightDerivedPlus (S.d : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (S.f' ∣_ V)) (S.d : ℤ))).map
         ((Scheme.Modules.pullbackPushforwardAdjunction
             (h'.resLE (S.f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W)
               (preimage_le_preimage_of_isPullback hsq hWV))).unit.app

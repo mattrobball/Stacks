@@ -4,6 +4,7 @@ public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.Localized
 public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.SliceBeckChevalley
 public import StacksFrontier.CategoryTheory.Sites.Modules.Localization.LocalizedRepresentableKey.CompositeAdjuncts
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -15,7 +16,7 @@ for a morphism of ringed sites, Stacks 04IU and Stacks 04D3's identification of 
 localizations of the source read through Stacks 04IE's equivalence.
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedToposHom
 
 universe u
@@ -398,7 +399,7 @@ theorem Hom.localizedSourceEquivalenceWhiskerIso_inv_app' (W : (RingedSite.local
     (f.localizedSourceEquivalenceWhiskerIso V).inv.app W =
       ((RingedSite.relocalizationInverseImageSliceIso X.ringedTopos
               (f.inverseImageRepresentableSheafIso V).inv).hom.app W ≫
-          (Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V)).hom.app
+          (CategoryTheory.Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V)).hom.app
             ((RingedSite.localizationEquivalence X.ringedTopos
               (f.inverseImageRepresentableSheaf V)).functor.obj W)) ≫
         (((𝟙 _ ≫ (RingedSite.localizationEquivalence X.ringedTopos
@@ -428,7 +429,7 @@ theorem Hom.localizedSourceEquivalenceWhiskerIso_inv_app_comp_counit
                 (f.inverseImageRepresentableSheaf V)).functor.obj W)) =
       (RingedSite.relocalizationInverseImageSliceIso X.ringedTopos
             (f.inverseImageRepresentableSheafIso V).inv).hom.app W ≫
-        (Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V)).hom.app
+        (CategoryTheory.Over.pullbackIsoMap (f.inverseImageRepresentableSheafIso V)).hom.app
           ((RingedSite.localizationEquivalence X.ringedTopos
             (f.inverseImageRepresentableSheaf V)).functor.obj W) := by
   refine Eq.trans (CategoryTheory.comp_right_of_eq
@@ -478,3 +479,4 @@ theorem representableLocalizationEquivalence_counitInv_comp (Z : RingedSite.{u, 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

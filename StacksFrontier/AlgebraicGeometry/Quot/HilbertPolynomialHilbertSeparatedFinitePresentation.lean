@@ -40,13 +40,15 @@ quasi-compact as `W` is Noetherian.
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuotSituation
 
@@ -89,3 +91,4 @@ theorem exists_hilbertPolynomialHilbert_isSeparated_isFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

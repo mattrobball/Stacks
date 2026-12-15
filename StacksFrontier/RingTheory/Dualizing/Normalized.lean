@@ -44,9 +44,10 @@ the derived category, as `Dualizing.derivedHom` requires.
 * [Stacks Project, Tag 0AX1](https://stacks.math.columbia.edu/tag/0AX1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -139,3 +140,4 @@ theorem residueSingle_shift_hom_eq_zero (k : Type u) [Field k]
 end Dualizing
 
 end
+end Stacks

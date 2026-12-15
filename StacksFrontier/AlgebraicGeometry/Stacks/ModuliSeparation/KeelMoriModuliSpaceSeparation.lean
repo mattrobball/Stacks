@@ -55,15 +55,17 @@ of the source ("Add more here, for example relative versions of the above") asse
 * [Stacks Project, Tag 0DUG](https://stacks.math.columbia.edu/tag/0DUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DUY.** Let `𝒳` be an algebraic stack whose inertia `I_𝒳 ⟶ 𝒳` is finite, and let
 `f : 𝒳 ⟶ M` be a categorical moduli space — for instance the moduli space constructed in
@@ -75,7 +77,7 @@ Both properties are absolute, over the terminal scheme `Spec ℤ` (Stacks 050D p
 Stacks 03BS parts (3), (1)). Part (3) of the source ("Add more here") asserts nothing. -/
 @[stacks 0DUY]
 theorem isAbsolutelyQuasiSeparated_and_isAbsolutelySeparated_of_isFinite_inertia
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hI : AlgebraicStacks.IsFinite B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳))
     (M : AlgebraicSpaces B S hS) (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property)
@@ -99,3 +101,4 @@ theorem isAbsolutelyQuasiSeparated_and_isAbsolutelySeparated_of_isFinite_inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -24,6 +24,7 @@ object `M` of `D(O_X)`. This file records that `M`, with its summandwise identif
 * `AlgebraicGeometry.RingedSite.CoveringGlueing.exists_summandIdentification`: the object `M`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.RingedSite.CoveringGlueing.cechTotalRestriction_additive
 attribute [local instance]
@@ -36,7 +37,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -91,7 +92,7 @@ variable {P OC f E ρ}
 the restrictions of the `E_i` to all objects over the `U_i` do. -/
 theorem indexObj_shift_hom_eq_zero
     (hExt : ∀ (i : ι) {V : C} (a : V ⟶ U i) (n : ℤ), n < 0 →
-      Subsingleton (DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
+      Subsingleton (CategoryTheory.DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
         (E i)) ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj (E i)) n))
     (b : IndexCategory (X := pretopologyRingedSite P OC) f) (t : ℤ) (ht : 0 < t)
     (g : (shiftFunctor (LocalDerivedCategory.{0} ((pretopologyRingedSite P OC).over X) b.V) t).obj
@@ -99,10 +100,10 @@ theorem indexObj_shift_hom_eq_zero
     g = 0 :=
   have := RingedSite.iteratedSliceTransport_additive (pretopologyRingedSite P OC) X b.V
   have := RingedSite.derivedIteratedSliceTransport_isEquivalence (pretopologyRingedSite P OC) X b.V
-  shift_hom_eq_zero_of_fullyFaithful
+  CategoryTheory.shift_hom_eq_zero_of_fullyFaithful
     ((pretopologyRingedSite P OC).derivedIteratedSliceTransport X b.V)
     ((derivedOverMap.{0} (pretopologyRingedSite P OC) b.a).obj (E b.i)) t
-    (fun g' => shift_hom_eq_zero_of_subsingleton _ t (hExt b.i b.a (-t) (by omega)) g') g
+    (fun g' => CategoryTheory.shift_hom_eq_zero_of_subsingleton _ t (hExt b.i b.a (-t) (by omega)) g') g
 
 /-- **The cohomology of the locally given objects of the covering vanishes** where that of the
 `E_i` does. -/
@@ -117,9 +118,9 @@ theorem coveringLocallyGiven_isZero_homology (hρ : IsCocycle (X := pretopologyR
   have := RingedSite.iteratedSliceTransport_preservesFiniteColimits (pretopologyRingedSite P OC) X
     b.V
   have := RingedSite.overMapModules_preservesFiniteLimits (pretopologyRingedSite P OC) b.a
-  Functor.isZero_homologyFunctor_mapDerivedCategory_obj
+  CategoryTheory.Functor.isZero_homologyFunctor_mapDerivedCategory_obj
     ((pretopologyRingedSite P OC).iteratedSliceTransport X b.V) _ q
-    (Functor.isZero_homologyFunctor_mapDerivedCategory_obj
+    (CategoryTheory.Functor.isZero_homologyFunctor_mapDerivedCategory_obj
       ((pretopologyRingedSite P OC).overMapModules b.a) (E b.i) q h)
 
 /-- **A global object restricting to the locally given objects of the covering on the total
@@ -129,7 +130,7 @@ to the total site with the locally given objects. -/
 theorem exists_summandIdentification (hf : Presieve.ofArrows U f ∈ P X)
     (hρ : IsCocycle (X := pretopologyRingedSite P OC) f ρ)
     (hExt : ∀ (i : ι) {V : C} (a : V ⟶ U i) (n : ℤ), n < 0 →
-      Subsingleton (DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
+      Subsingleton (CategoryTheory.DerivedCategory.Ext ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj
         (E i)) ((derivedOverMap.{0} (pretopologyRingedSite P OC) a).obj (E i)) n))
     (hBound : ∃ t : ℤ, ∀ (i : ι) (n : ℤ), n < t →
       IsZero ((DerivedCategory.homologyFunctor _ n).obj (E i))) :
@@ -150,3 +151,4 @@ theorem exists_summandIdentification (hf : Presieve.ofArrows U f ∈ P X)
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

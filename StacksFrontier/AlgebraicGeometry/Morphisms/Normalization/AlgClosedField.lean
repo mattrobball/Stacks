@@ -38,6 +38,7 @@ in `K`. It has the properties [Stacks, Tag 0F08] asks of the base it replaces `S
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -72,6 +73,7 @@ theorem IsFractionRing.isAlgClosed_of_integrallyClosedIn (R K L : Type*) [CommRi
     Algebra.smul_def, mul_div_cancel_left₀ _ ((map_ne_zero_iff _ hinj).2 hr0)]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The normalization of an affine scheme in the spectrum of an algebraically closed field.**
 Let `S'` be affine and `g : Spec K ⟶ S'` with `K` algebraically closed. There are an affine,
@@ -79,40 +81,40 @@ integral scheme `S''` whose ring of global sections is a normal domain and whose
 is algebraically closed, an integral morphism `π : S'' ⟶ S'` and a dominant morphism
 `g' : Spec K ⟶ S''` with `g' ≫ π = g`. The scheme `S''` is the spectrum of the integral closure
 of `Γ(S', ⊤)` in `K`. -/
-theorem exists_normalization_of_isAlgClosed {S' : Scheme.{u}} [IsAffine S'] (K : Type u)
-    [Field K] [IsAlgClosed K] (g : Spec (.of K) ⟶ S') :
-    ∃ (S'' : Scheme.{u}) (_ : IsAffine S'') (_ : IsIntegral S'')
+theorem exists_normalization_of_isAlgClosed {S' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S'] (K : Type u)
+    [Field K] [IsAlgClosed K] (g : AlgebraicGeometry.Spec (.of K) ⟶ S') :
+    ∃ (S'' : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine S'') (_ : AlgebraicGeometry.IsIntegral S'')
       (_ : IsNormalDomain Γ(S'', ⊤)) (_ : IsAlgClosed S''.functionField)
-      (π : S'' ⟶ S') (_ : IsIntegralHom π) (g' : Spec (.of K) ⟶ S'') (_ : IsDominant g'),
+      (π : S'' ⟶ S') (_ : AlgebraicGeometry.IsIntegralHom π) (g' : AlgebraicGeometry.Spec (.of K) ⟶ S'') (_ : AlgebraicGeometry.IsDominant g'),
       g' ≫ π = g := by
-  let φ : Γ(S', ⊤) ⟶ CommRingCat.of K := g.appTop ≫ (Scheme.ΓSpecIso (.of K)).hom
+  let φ : Γ(S', ⊤) ⟶ CommRingCat.of K := g.appTop ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom
   let : Algebra Γ(S', ⊤) K := φ.hom.toAlgebra
   let B := integralClosure Γ(S', ⊤) K
   let ιB : CommRingCat.of B ⟶ CommRingCat.of K := CommRingCat.ofHom (algebraMap B K)
   let α : Γ(S', ⊤) ⟶ CommRingCat.of B := CommRingCat.ofHom (algebraMap Γ(S', ⊤) B)
   have hφ : α ≫ ιB = φ := rfl
-  have hg : g = Spec.map φ ≫ S'.isoSpec.inv := by
-    rw [Iso.eq_comp_inv, ← Scheme.isoSpec_hom_naturality, Scheme.isoSpec_Spec_hom,
-      ← Spec.map_comp]
+  have hg : g = AlgebraicGeometry.Spec.map φ ≫ S'.isoSpec.inv := by
+    rw [Iso.eq_comp_inv, ← AlgebraicGeometry.Scheme.isoSpec_hom_naturality, AlgebraicGeometry.Scheme.isoSpec_Spec_hom,
+      ← AlgebraicGeometry.Spec.map_comp]
   have : IsIntegrallyClosed B :=
     IsIntegrallyClosed.of_isIntegrallyClosed_of_isIntegrallyClosedIn (R := B) (S := K)
-  refine ⟨Spec (.of B), inferInstance, inferInstance, ?_, ?_, Spec.map α ≫ S'.isoSpec.inv, ?_,
-    Spec.map ιB, ?_, ?_⟩
-  · let e : B ≃+* Γ(Spec (.of B), ⊤) := (Scheme.ΓSpecIso (.of B)).commRingCatIsoToRingEquiv.symm
-    have : IsDomain Γ(Spec (.of B), ⊤) := e.symm.toMulEquiv.isDomain
+  refine ⟨AlgebraicGeometry.Spec (.of B), inferInstance, inferInstance, ?_, ?_, AlgebraicGeometry.Spec.map α ≫ S'.isoSpec.inv, ?_,
+    AlgebraicGeometry.Spec.map ιB, ?_, ?_⟩
+  · let e : B ≃+* Γ(AlgebraicGeometry.Spec (.of B), ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of B)).commRingCatIsoToRingEquiv.symm
+    have : IsDomain Γ(AlgebraicGeometry.Spec (.of B), ⊤) := e.symm.toMulEquiv.isDomain
     exact ⟨inferInstance, IsIntegrallyClosed.of_equiv e⟩
   · have hcl : ∀ x : K, _root_.IsIntegral (integralClosure Γ(S', ⊤) K) x →
         _root_.IsIntegral Γ(S', ⊤) x := fun x hx ↦ isIntegral_trans x hx
     have : IsDomain (CommRingCat.of B) := inferInstanceAs (IsDomain B)
-    let : Algebra (CommRingCat.of B) (Spec (CommRingCat.of B)).functionField :=
-      instAlgebraCarrierFunctionFieldSpec _
-    have := functionField_isFractionRing_of_affine (CommRingCat.of B)
+    let : Algebra (CommRingCat.of B) (AlgebraicGeometry.Spec (CommRingCat.of B)).functionField :=
+      AlgebraicGeometry.instAlgebraCarrierFunctionFieldSpec _
+    have := AlgebraicGeometry.functionField_isFractionRing_of_affine (CommRingCat.of B)
     let : Algebra (CommRingCat.of B) K := ιB.hom.toAlgebra
     exact IsFractionRing.isAlgClosed_of_integrallyClosedIn (CommRingCat.of B) K
-      (Spec (CommRingCat.of B)).functionField Subtype.val_injective
+      (AlgebraicGeometry.Spec (CommRingCat.of B)).functionField Subtype.val_injective
       fun x hx ↦ ⟨⟨x, hcl x hx⟩, rfl⟩
-  · have : IsIntegralHom (Spec.map α) := by
-      rw [IsIntegralHom.SpecMap_iff]
+  · have : AlgebraicGeometry.IsIntegralHom (AlgebraicGeometry.Spec.map α) := by
+      rw [AlgebraicGeometry.IsIntegralHom.SpecMap_iff]
       exact integralClosure.algebraIsIntegral.isIntegral
     infer_instance
   · constructor
@@ -120,6 +122,7 @@ theorem exists_normalization_of_isAlgClosed {S' : Scheme.{u}} [IsAffine S'] (K :
     rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical,
       (RingHom.injective_iff_ker_eq_bot _).mp (FaithfulSMul.algebraMap_injective B K)]
     exact bot_le
-  · rw [← Category.assoc, ← Spec.map_comp, hφ, hg]
+  · rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hφ, hg]
 
 end AlgebraicGeometry
+end Stacks

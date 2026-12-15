@@ -60,11 +60,13 @@ not divide". The reduction runs as follows.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open Polynomial
+open _root_.Polynomial
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **A nonzero polynomial has a non-root once the field is large.** Over a finite domain `R` with
 more elements than the total degree of `p ≠ 0`, some point of `R^σ` is not a root of `p`. This is
@@ -72,17 +74,17 @@ the Schwartz–Zippel lemma. -/
 @[sga "3 XXIV 3.9.1" "special case"]
 theorem exists_eval_ne_zero_of_totalDegree_lt_card {σ R : Type*} [Finite σ] [CommRing R]
     [IsDomain R] [Fintype R] {p : MvPolynomial σ R} (hp : p ≠ 0)
-    (hdeg : p.totalDegree < Fintype.card R) : ∃ x : σ → R, eval x p ≠ 0 := by
+    (hdeg : p.totalDegree < Fintype.card R) : ∃ x : σ → R, _root_.MvPolynomial.eval x p ≠ 0 := by
   classical
   obtain ⟨N, ⟨e⟩⟩ := Finite.exists_equiv_fin σ
-  set p' := renameEquiv R e p
-  have hp' : p' ≠ 0 := (map_ne_zero_iff _ (renameEquiv R e).injective).mpr hp
+  set p' := _root_.MvPolynomial.renameEquiv R e p
+  have hp' : p' ≠ 0 := (map_ne_zero_iff _ (_root_.MvPolynomial.renameEquiv R e).injective).mpr hp
   have hdeg' : p'.totalDegree < Fintype.card R := by
-    rwa [totalDegree_renameEquiv]
+    rwa [_root_.MvPolynomial.totalDegree_renameEquiv]
   by_contra! h
-  have hall : ∀ x : Fin N → R, eval x p' = 0 := fun x => by
-    simpa [p', eval_rename] using h (x ∘ e)
-  have hsz := schwartz_zippel_totalDegree hp' Finset.univ
+  have hall : ∀ x : Fin N → R, _root_.MvPolynomial.eval x p' = 0 := fun x => by
+    simpa [p', _root_.MvPolynomial.eval_rename] using h (x ∘ e)
+  have hsz := _root_.MvPolynomial.schwartz_zippel_totalDegree hp' Finset.univ
   rw [Finset.filter_true_of_mem (fun x _ => hall x), Fintype.piFinset_univ, Finset.card_univ,
     Fintype.card_fun, Fintype.card_fin, Finset.card_univ] at hsz
   have hq : (0 : ℚ≥0) < Fintype.card R := by exact_mod_cast Fintype.card_pos
@@ -106,6 +108,7 @@ private theorem AlgebraicIndependent.option_elim_zero_succ {k K : Type*} [CommRi
   rcases o with _ | _ | ⟨⟨⟩⟩ <;> rfl
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A geometrically irreducible algebra has an irreducible spectrum. -/
 theorem IsGeometricallyIrreducible.irreducibleSpace (k A : Type u) [Field k] [CommRing A]
@@ -145,9 +148,9 @@ theorem exists_transcendental_field_model (k A : Type u) [Field k] [CommRing A] 
   have hK : Algebra.IsGeometricallyIrreducible k K :=
     Algebra.IsGeometricallyIrreducible.trans k K₀ K
   have : Algebra.EssFiniteType k (Polynomial K₀) := Algebra.EssFiniteType.comp k K₀ (Polynomial K₀)
-  refine ⟨K, inferInstance, inferInstance, inferInstance, hK, ⟨algebraMap (Polynomial K₀) K X, ?_⟩,
+  refine ⟨K, inferInstance, inferInstance, inferInstance, hK, ⟨algebraMap (Polynomial K₀) K _root_.Polynomial.X, ?_⟩,
     (IsScalarTower.toAlgHom k A₀ K).range, ?_, ?_⟩
-  · have h1 : Transcendental K₀ (algebraMap (Polynomial K₀) K X) :=
+  · have h1 : Transcendental K₀ (algebraMap (Polynomial K₀) K _root_.Polynomial.X) :=
       (transcendental_algebraMap_iff (IsFractionRing.injective (Polynomial K₀) K)).mpr
         (Polynomial.transcendental_X K₀)
     exact h1.restrictScalars (algebraMap k K₀).injective
@@ -279,11 +282,11 @@ private theorem exists_forall_exists_algHom_of_hypersurface_model
   obtain ⟨E, L, _, _, _, _, _, _, _, _, p, hpind, hpgen, hLgi, hLgen, hsw, hrel⟩ :=
     exists_isGeometricallyIrreducible_genericLine k K
       (IntermediateField.fg_top_iff.mpr inferInstance) n (t 0) (t ∘ Fin.succ) PEmpty.elim
-      ht.option_elim_zero_succ
+      (Stacks.AlgebraicIndependent.option_elim_zero_succ ht)
   set τ := algebraMap K L (t 0)
   set η := algebraMap K L y
   let : Algebra E[X] L := (Polynomial.aeval τ).toRingHom.toAlgebra
-  have hτX : algebraMap E[X] L X = τ := by simp [RingHom.algebraMap_toAlgebra]
+  have hτX : algebraMap E[X] L _root_.Polynomial.X = τ := by simp [RingHom.algebraMap_toAlgebra]
   have : IsScalarTower E E[X] L := IsScalarTower.of_algebraMap_eq fun c => by
     simp [RingHom.algebraMap_toAlgebra]
   have hτ : Transcendental E τ :=
@@ -307,11 +310,11 @@ private theorem exists_forall_exists_algHom_of_hypersurface_model
     rw [derivative_map, hev]
     exact (map_ne_zero_iff _ (algebraMap K L).injective).mpr hder
   have hηint : IsIntegral E[X] η := ⟨Q, hPm.map _, hQ⟩
-  have hgenL : IntermediateField.adjoin E {algebraMap E[X] L X, η} = ⊤ := by
+  have hgenL : IntermediateField.adjoin E {algebraMap E[X] L _root_.Polynomial.X, η} = ⊤ := by
     rw [hτX]
     exact adjoin_pair_eq_top_of_forall_eq_aeval hgen hLgen fun i =>
       ⟨Λ i, by simpa using (hΛ (MvPolynomial.X i)).symm⟩
-  have hdom := isDomain_tensorProduct_algebraicClosure_of_separable_root (hτX ▸ hτ) hgenL hQ hQ'
+  have hdom := Stacks.Polynomial.isDomain_tensorProduct_algebraicClosure_of_separable_root (hτX ▸ hτ) hgenL hQ hQ'
   have : Module.IsTorsionFree E[X] L := by
     rw [Module.isTorsionFree_iff_algebraMap_injective]
     exact transcendental_iff_injective.mp hτ
@@ -366,3 +369,4 @@ theorem exists_forall_nonempty_algHom_of_isGeometricallyIrreducible (k A : Type 
     MvPolynomial.exists_eval_eq_zero_and_eval_ne_zero_of_irreducible_map_algebraicClosure k A hA
 
 end Algebra
+end Stacks

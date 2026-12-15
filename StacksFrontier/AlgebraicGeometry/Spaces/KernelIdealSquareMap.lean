@@ -105,9 +105,10 @@ With all of that, the file checks in half a second.
 * [Stacks Project, Tag 09RS](https://stacks.math.columbia.edu/tag/09RS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -144,6 +145,7 @@ private theorem map_comp_eq_map_of_comp_eq {C : Type*} [Category C] {D : Type*} 
 end CategoryTheory
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe t v' u'
 
@@ -158,7 +160,7 @@ smaller one.
 Stated generically, with the site and the ring sheaf as variables: the instantiation at the
 small étale site of an algebraic space is then free, whereas writing the same equation out there
 and proving it by `rfl` is a kernel deterministic timeout. -/
-theorem reesGradedAlgebraHomOfLe_app_comp_ι (I K : (unit R).Submodule)
+theorem reesGradedAlgebraHomOfLe_app_comp_ι (I K : (SheafOfModules.unit R).Submodule)
     (hcomm : ∀ (X : Cᵒᵖ) (a b : ToType (R.obj.obj X)), a * b = b * a) (h : I ≤ K) (n : ℤ) :
     (reesGradedAlgebraHomOfLe I K hcomm h).app n ≫ (idealSheafZPow K n).ι =
       (idealSheafZPow I n).ι :=
@@ -167,8 +169,9 @@ theorem reesGradedAlgebraHomOfLe_app_comp_ι (I K : (unit R).Submodule)
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X Z' X' : AlgebraicSpaces B S hS}
 
 /-- **The containment of the powers of the two kernel ideal sheaves of a commutative square**,
@@ -238,8 +241,8 @@ theorem kernelIdealSquareMap_comp_ι (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z
         structureModulePullbackMap B S hS g :=
   (eq_whisker (kernelIdealSquareMap_eq B S hS i i' f g hsq n)
       (kernelIdealSheafZPow B S hS i n).ι).trans
-    (comp_comp_eq_comp_of _ _ _ _ _ _ (kernelIdealSheafZPowPullbackMap_comp_ι B S hS i g n)
-      (map_comp_eq_map_of_comp_eq (modulePullback B S hS g)
+    (CategoryTheory.comp_comp_eq_comp_of _ _ _ _ _ _ (kernelIdealSheafZPowPullbackMap_comp_ι B S hS i g n)
+      (CategoryTheory.map_comp_eq_map_of_comp_eq (modulePullback B S hS g)
         (kernelIdealZPowCompHom_comp_ι B S hS i i' f g hsq n)))
 
 /-- `AlgebraicGeometry.Space.conormalAlgebraSquarePieceMap` with its first factor written over
@@ -270,7 +273,7 @@ theorem squarePullbackCompIso_hom_app_naturality_comp (i : Z ⟶ X) (i' : Z' ⟶
         (squarePullbackCompIso B S hS i i' f g hsq).hom.app N ≫ r =
       (squarePullbackCompIso B S hS i i' f g hsq).hom.app M ≫
         (modulePullback B S hS i).map ((modulePullback B S hS g).map c) ≫ r :=
-  map_comp_app_comp_of_naturality (squarePullbackCompIso B S hS i i' f g hsq).hom c r
+  CategoryTheory.map_comp_app_comp_of_naturality (squarePullbackCompIso B S hS i i' f g hsq).hom c r
 
 /-- The two factors of `AlgebraicGeometry.Space.kernelIdealSquareMap`, taken separately under
 the inverse image along `i`, compose to the inverse image of the map itself.  Its own
@@ -281,7 +284,7 @@ theorem map_kernelIdealSquareMap_eq (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z'
           ((modulePullback B S hS g).map (kernelIdealZPowCompHom B S hS i i' f g hsq n)) ≫
         (modulePullback B S hS i).map (kernelIdealSheafZPowPullbackMap B S hS i g n) =
       (modulePullback B S hS i).map (kernelIdealSquareMap B S hS i i' f g hsq n) :=
-  map_comp_eq_map_of_comp_eq (modulePullback B S hS i)
+  CategoryTheory.map_comp_eq_map_of_comp_eq (modulePullback B S hS i)
     (kernelIdealSquareMap_eq B S hS i i' f g hsq n).symm
 
 /-- **The canonical map of [Stacks Project, Tag 04CP] in degree `n` is the square comparison
@@ -328,8 +331,8 @@ theorem conormalAlgebraSquarePieceMap_comp_map_ι (i : Z ⟶ X) (i' : Z' ⟶ X')
             structureModulePullbackMap B S hS g) :=
   (eq_whisker (conormalAlgebraSquarePieceMap_eq_comp B S hS i i' f g hsq n)
       ((modulePullback B S hS i).map (kernelIdealSheafZPow B S hS i n).ι)).trans
-    (comp_comp_eq_comp_right _ _ _ _
-      (map_comp_eq_map_of_comp_eq (modulePullback B S hS i)
+    (CategoryTheory.comp_comp_eq_comp_right _ _ _ _
+      (CategoryTheory.map_comp_eq_map_of_comp_eq (modulePullback B S hS i)
         (kernelIdealSquareMap_comp_ι B S hS i i' f g hsq n)))
 
 /-- **The canonical map of [Stacks Project, Tag 04CP] read inside the structure sheaf, with the
@@ -360,3 +363,4 @@ theorem conormalAlgebraSquarePieceMap_comp_map_ι_unit (i : Z ⟶ X) (i' : Z' �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -79,15 +79,17 @@ nothing in this file carries a Stacks tag. The scheme case of 04HL is
 * [Stacks Project, Tag 0ADU](https://stacks.math.columbia.edu/tag/0ADU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance high] hasPullbacks_presheaf_flat hasPullback_presheaf_flat
 
@@ -110,17 +112,17 @@ theorem isOpenImmersion_pullbackLift_id_of_isEtale
     (hU : IsAlgebraicSpace B S hS U) (hcomm : 𝟙 U ≫ g = a ≫ f)
     (hg : IsEtale B S hS g) (ha : IsOpenImmersion B S hS a) :
     IsOpenImmersion B S hS (pullback.lift (𝟙 U) a hcomm) := by
-  have hP : IsAlgebraicSpace B S hS (pullback g f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS g f hU hX hY
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback g f) :=
+    isAlgebraicSpace_pullback B S hS g f hU hX hY
   have hsnd : IsEtale B S hS (pullback.snd g f) :=
     isEtale_pullback_snd B S hS hX hY hU g f hg
-  have hQ : IsAlgebraicSpace B S hS (pullback (pullback.snd g f) a) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS (pullback.snd g f) a hP hU hX
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback (pullback.snd g f) a) :=
+    isAlgebraicSpace_pullback B S hS (pullback.snd g f) a hP hU hX
   have hQsnd : IsEtale B S hS (pullback.snd (pullback.snd g f) a) :=
     isEtale_pullback_snd B S hS hU hX hP (pullback.snd g f) a hsnd
   have hfst : IsOpenImmersion B S hS (pullback.fst (pullback.snd g f) a) :=
     have _ : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
     MorphismProperty.of_isPullback
@@ -177,7 +179,7 @@ private theorem exists_etale_neighbourhood_graph
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (x : points B S hS X) (hf : IsEtaleAt B S hS f x) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS U) (g : U ⟶ Y)
-      (u : points B S hS U) (Γ : U ⟶ pullback g f),
+      (u : points B S hS U) (Γ : U ⟶ Limits.pullback g f),
       Γ ≫ pullback.fst g f = 𝟙 U ∧ IsEtale B S hS g ∧
       pointsMap B S hS U g u = pointsMap B S hS X f x ∧
       IsOpenSubspace B S hS (Subfunctor.range Γ) ∧
@@ -210,7 +212,7 @@ theorem exists_etale_neighbourhood_isIso_openSubspace_of_isEtaleAt
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (x : points B S hS X) (hf : IsEtaleAt B S hS f x) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS U) (g : U ⟶ Y)
-      (u : points B S hS U) (V : Subfunctor (pullback g f)),
+      (u : points B S hS U) (V : Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧
       pointsMap B S hS U g u = pointsMap B S hS X f x ∧
       IsOpenSubspace B S hS V ∧
@@ -241,7 +243,7 @@ theorem exists_etale_neighbourhood_isIso_clopenSubspace_of_isEtaleAt
     (f : X ⟶ Y) (x : points B S hS X) (hsep : IsSeparated B S hS f)
     (hf : IsEtaleAt B S hS f x) :
     ∃ (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS U) (g : U ⟶ Y)
-      (u : points B S hS U) (V : Subfunctor (pullback g f)),
+      (u : points B S hS U) (V : Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧
       pointsMap B S hS U g u = pointsMap B S hS X f x ∧
       IsOpenSubspace B S hS V ∧
@@ -261,3 +263,4 @@ theorem exists_etale_neighbourhood_isIso_clopenSubspace_of_isEtaleAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

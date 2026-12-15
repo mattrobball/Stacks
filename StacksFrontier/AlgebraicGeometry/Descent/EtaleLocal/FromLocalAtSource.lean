@@ -61,9 +61,11 @@ is how Mathlib states it for smoothness; the proof uses it only along étale mor
 * [Stacks Project, Tag 04R3](https://stacks.math.columbia.edu/tag/04R3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -71,32 +73,32 @@ universe u
 
 /-- A family of morphisms of schemes is an étale covering exactly when it is jointly
 surjective and each of its members is étale. -/
-theorem ofArrows_mem_etalePrecoverage_iff {S : Scheme.{u}} {ι : Type*} {X : ι → Scheme.{u}}
+theorem ofArrows_mem_etalePrecoverage_iff {S : AlgebraicGeometry.Scheme.{u}} {ι : Type*} {X : ι → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ S} :
-    Presieve.ofArrows X f ∈ Scheme.etalePrecoverage S ↔
-      (∀ x, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, Etale (f i) :=
-  Scheme.ofArrows_mem_precoverage_iff _
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.etalePrecoverage S ↔
+      (∀ x, ∃ i, x ∈ Set.range (f i)) ∧ ∀ i, AlgebraicGeometry.Etale (f i) :=
+  AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _
 
 namespace EtalePrecoverage
 
 /-- The two-member family consisting of a morphism `a : X' ⟶ X` and the identity of `X`,
 as a family of schemes over `X`. -/
-private def withId {X' X : Scheme.{u}} (_a : X' ⟶ X) : Bool → Scheme.{u}
+private def withId {X' X : AlgebraicGeometry.Scheme.{u}} (_a : X' ⟶ X) : Bool → AlgebraicGeometry.Scheme.{u}
   | true => X'
   | false => X
 
 /-- The two-member family consisting of a morphism `a : X' ⟶ X` and the identity of `X`. -/
-private def withIdMap {X' X : Scheme.{u}} (a : X' ⟶ X) : ∀ b, withId a b ⟶ X
+private def withIdMap {X' X : AlgebraicGeometry.Scheme.{u}} (a : X' ⟶ X) : ∀ b, withId a b ⟶ X
   | true => a
   | false => 𝟙 X
 
 /-- Adjoining the identity of `X` to a `Q`-morphism `a : X' ⟶ X` gives a covering of `X` for the
 precoverage of `Q`, of which `a` is a member. It is a covering because the identity is
 surjective. -/
-private theorem withIdMap_mem {Q : MorphismProperty Scheme.{u}}
-    (hid : ∀ X : Scheme.{u}, Q (𝟙 X)) {X' X : Scheme.{u}} (a : X' ⟶ X) (ha : Q a) :
-    Presieve.ofArrows (withId a) (withIdMap a) ∈ Scheme.precoverage Q X :=
-  (Scheme.ofArrows_mem_precoverage_iff Q).mpr
+private theorem withIdMap_mem {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hid : ∀ X : AlgebraicGeometry.Scheme.{u}, Q (𝟙 X)) {X' X : AlgebraicGeometry.Scheme.{u}} (a : X' ⟶ X) (ha : Q a) :
+    Presieve.ofArrows (withId a) (withIdMap a) ∈ AlgebraicGeometry.Scheme.precoverage Q X :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff Q).mpr
     ⟨fun x => ⟨false, show x ∈ Set.range (𝟙 X : X ⟶ X).base by simp⟩, by
       rintro (_ | _)
       · exact hid X
@@ -106,19 +108,19 @@ end EtalePrecoverage
 
 /-- A property of morphisms of schemes which is local on the source for the precoverage of a
 class `Q` containing the identities is preserved by precomposition with a `Q`-morphism. -/
-private theorem respectsLeft_of_isLocalAtSource (P Q : MorphismProperty Scheme.{u})
-    (hP : P.IsLocalAtSource (Scheme.precoverage Q)) (hid : ∀ X : Scheme.{u}, Q (𝟙 X))
-    {X' X Y : Scheme.{u}} (a : X' ⟶ X) (ha : Q a) (f : X ⟶ Y) (hf : P f) : P (a ≫ f) :=
+private theorem respectsLeft_of_isLocalAtSource (P Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage Q)) (hid : ∀ X : AlgebraicGeometry.Scheme.{u}, Q (𝟙 X))
+    {X' X Y : AlgebraicGeometry.Scheme.{u}} (a : X' ⟶ X) (ha : Q a) (f : X ⟶ Y) (hf : P f) : P (a ≫ f) :=
   have := hP
   MorphismProperty.IsLocalAtSource.comp (EtalePrecoverage.withIdMap_mem hid a ha) a ⟨true⟩ hf
 
 /-- A property of morphisms of schemes that is étale local on the source is preserved by
 precomposition with an étale morphism. -/
-theorem respectsLeft_etale_of_isLocalAtSource (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource Scheme.etalePrecoverage] :
-    P.RespectsLeft (@Etale : MorphismProperty Scheme.{u}) where
+theorem respectsLeft_etale_of_isLocalAtSource (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage] :
+    P.RespectsLeft (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   precomp a ha _f hf :=
-    respectsLeft_of_isLocalAtSource P @Etale ‹_› (fun _ => inferInstance) a ha _ hf
+    respectsLeft_of_isLocalAtSource P @AlgebraicGeometry.Etale ‹_› (fun _ => inferInstance) a ha _ hf
 
 namespace IsEtaleLocalOnSourceAndTarget
 
@@ -129,10 +131,10 @@ and target.
 This is the formal part of Tag 04R2. The geometric part of that lemma is the derivation of
 postcomposition stability along étale morphisms from postcomposition stability along open
 immersions, which is assumed here. -/
-theorem of_isLocalAtSource (P : MorphismProperty Scheme.{u})
-    [P.IsLocalAtSource Scheme.etalePrecoverage]
+theorem of_isLocalAtSource (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocalAtSource AlgebraicGeometry.Scheme.etalePrecoverage]
     [P.IsStableUnderBaseChange]
-    [P.RespectsRight (@Etale : MorphismProperty Scheme.{u})] :
+    [P.RespectsRight (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})] :
     IsEtaleLocalOnSourceAndTarget P where
   precomp := respectsLeft_etale_of_isLocalAtSource P
   pullbackSnd_of_etale f hf g _ := MorphismProperty.pullback_snd f g hf
@@ -145,18 +147,18 @@ theorem of_isLocalAtSource (P : MorphismProperty Scheme.{u})
       (ofArrows_mem_etalePrecoverage_iff.mpr ⟨fun x => ⟨x, u x, hu x⟩, ha⟩) ?_
     rintro W g ⟨x⟩
     rw [← hcomm x]
-    exact MorphismProperty.RespectsRight.postcomp (Q := @Etale) (b x) (hb x) (k x) (hP x)
+    exact MorphismProperty.RespectsRight.postcomp (Q := @AlgebraicGeometry.Etale) (b x) (hb x) (k x) (hP x)
 
 end IsEtaleLocalOnSourceAndTarget
 
 /-- Postcomposition with an étale morphism preserves smoothness: an étale morphism is smooth,
 and smooth morphisms compose. -/
 theorem Smooth.respectsRight_etale :
-    MorphismProperty.RespectsRight (@Smooth : MorphismProperty Scheme.{u})
-      (@Etale : MorphismProperty Scheme.{u}) where
+    MorphismProperty.RespectsRight (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) where
   postcomp i hi f hf := by
-    let : Etale i := hi
-    let : Smooth f := hf
+    let : AlgebraicGeometry.Etale i := hi
+    let : AlgebraicGeometry.Smooth f := hf
     exact inferInstance
 
 /-- Being a smooth morphism of schemes is étale local on the source and target, given that it
@@ -171,12 +173,13 @@ morphism preserves smoothness outright, by `AlgebraicGeometry.Smooth.respectsRig
 -- record a weaker statement as though the tag were proved. The tag belongs on whatever
 -- discharges that instance.
 theorem smooth_isEtaleLocalOnSourceAndTarget
-    [MorphismProperty.IsLocalAtSource (@Smooth : MorphismProperty Scheme.{u})
-      Scheme.etalePrecoverage] :
-    IsEtaleLocalOnSourceAndTarget (@Smooth : MorphismProperty Scheme.{u}) :=
+    [MorphismProperty.IsLocalAtSource (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      AlgebraicGeometry.Scheme.etalePrecoverage] :
+    IsEtaleLocalOnSourceAndTarget (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   let := Smooth.respectsRight_etale.{u}
   IsEtaleLocalOnSourceAndTarget.of_isLocalAtSource _
 
 end AlgebraicGeometry
 
 end
+end Stacks

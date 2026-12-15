@@ -45,6 +45,7 @@ quotient map through that edge.
 * [Stacks Project, Tag 0CNQ](https://stacks.math.columbia.edu/tag/0CNQ).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -151,3 +152,4 @@ theorem ker_eq_map_of_isPushout_of_surjective {A B C E : Type u} [CommRing A] [C
 end AlgebraicGeometry.GoodDiagramKer
 
 end
+end Stacks

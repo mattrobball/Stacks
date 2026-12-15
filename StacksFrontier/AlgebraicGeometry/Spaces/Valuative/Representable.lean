@@ -38,9 +38,10 @@ as in the definition of the valuative criterion for spaces.
 * [Stacks Project, Tag 03K8](https://stacks.math.columbia.edu/tag/03K8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -505,3 +506,4 @@ public theorem valuativeCriterion_existence_iff_lift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

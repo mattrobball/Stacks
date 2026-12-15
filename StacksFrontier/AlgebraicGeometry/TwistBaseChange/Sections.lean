@@ -84,7 +84,7 @@ public def indexMap (ψ : 𝒜 →+*ᵍ ℬ) (U : (AlgebraicGeometry.Proj 𝒜).
 
 /-- The comparison on sections, written with `indexMap`. -/
 public theorem twistSection_val' (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 n).val.obj (.op U))
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     (twistSection 𝒜 ℬ ψ n U a).val z =
       twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z) (a.val (indexMap 𝒜 ℬ ψ U z)) := rfl
@@ -129,9 +129,9 @@ denominator does not vanish at that point is the `ψ`-image of a homogeneous fra
 the same twisted degree `K` over `𝒜` whose denominator does not vanish there either. -/
 public def FractionLift (ψ : 𝒜 →+*ᵍ ℬ) : Prop :=
   ∀ (y : (mapDomain 𝒜 ℬ ψ).toScheme) (m : ℤ) (K : ℕ) (b s : B),
-    b ∈ twistGrading (S := B) ℬ m (K : ℤ) → s ∈ ℬ K →
+    b ∈ ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ m (K : ℤ) → s ∈ ℬ K →
     s ∉ (ambientPoint 𝒜 ℬ ψ y).asHomogeneousIdeal →
-    ∃ β c : A, β ∈ twistGrading (S := A) 𝒜 m (K : ℤ) ∧ c ∈ 𝒜 K ∧
+    ∃ β c : A, β ∈ ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 m (K : ℤ) ∧ c ∈ 𝒜 K ∧
       ψ c ∉ (ambientPoint 𝒜 ℬ ψ y).asHomogeneousIdeal ∧ s * ψ β = ψ c * b
 
 /-- A graded localization away from a degree-zero element lifts fractions. -/
@@ -150,11 +150,11 @@ comparison of a section of the `n`-th twist on `Proj 𝒜`. -/
 public theorem exists_fractionSection_eq (ψ : 𝒜 →+*ᵍ ℬ) (hlift : FractionLift 𝒜 ℬ ψ)
     (hind : Topology.IsInducing (mapHom 𝒜 ℬ ψ).base) (n : ℤ)
     (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (t : (twistingSheaf ℬ n).val.obj
+    (t : (ProjectiveSpectrum.Proj.twistingSheaf ℬ n).val.obj
       (.op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))))
     (y : (mapDomain 𝒜 ℬ ψ).toScheme) (hyU : y ∈ mapHom 𝒜 ℬ ψ ⁻¹ᵁ U) :
     ∃ V : Opens (ProjectiveSpectrum.top 𝒜), V ≤ U ∧ (mapHom 𝒜 ℬ ψ).base y ∈ V ∧
-      ∃ s : (twistingSheaf 𝒜 n).val.obj (.op V),
+      ∃ s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (.op V),
         ∀ (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V)))
           (hz : (z.val : AlgebraicGeometry.Proj ℬ) ∈
             (mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)),

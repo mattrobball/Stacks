@@ -124,7 +124,7 @@ section Codim
 /-- On `X` smooth over `k` and equidimensional of dimension `d`, the map `CH^d(X) ⟶ CH_0(X)`
 taking a class to its component in dimension `0` is injective. -/
 theorem chowCodimTotal_injective {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX]
-    {d : ℕ} (hX : RelativeDimension sX d) : Function.Injective (chowCodimTotal k sX d 0) := by
+    {d : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d) : Function.Injective (chowCodimTotal k sX d 0) := by
   intro a b h
   rw [← chowCodimPart_chowCodimTotal k sX d a, ← chowCodimPart_chowCodimTotal k sX d b]
   congr 1
@@ -137,15 +137,15 @@ theorem chowCodimTotal_injective {X : Scheme.{u}} (sX : X ⟶ (fieldChowSituatio
 /-- On `X` equidimensional of dimension `d`, the class in dimension `0` of the class
 `[x] ∈ CH^d(X)` of a rational point `x` is `x_*[Spec(k)] ∈ CH_0(X)`. -/
 theorem chowCodimTotal_pointChowClass (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ}
-    (hd : RelativeDimension X.obj.hom d) (x : Spec (.of k) ⟶ (toScheme k).obj X)
+    (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : Spec (.of k) ⟶ (toScheme k).obj X)
     (hx : x ≫ X.obj.hom = 𝟙 _) :
-    haveI : IsSeparated X.obj.hom := (isProjective X).isSeparated
+    haveI : IsSeparated X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isSeparated
     haveI : IsProper x := isProper_of_comp_eq_id hx
     chowCodimTotal k X.obj.hom d 0 (pointChowClass x hx d) =
       properChowPushforward (fieldChowSituation k) (𝟙 _) X.obj.hom x hx 0
         (properPushforwardDescends _ _ _ _ _ _)
         (fundamentalChowClass (fieldChowSituation k) (𝟙 _) 0) := by
-  have : IsSeparated X.obj.hom := (isProjective X).isSeparated
+  have : IsSeparated X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isSeparated
   have : IsProper x := isProper_of_comp_eq_id hx
   rw [pointChowClass, chowCodimTotal_chowCodimPushforward k (𝟙 _) X.obj.hom
       (relativeDimension_identity _) hd x hx 0 d (by simp) 0,
@@ -155,11 +155,11 @@ theorem chowCodimTotal_pointChowClass (X : (SmoothProjectiveScheme k).FullSubcat
 of dimension `d`, the classes `[x] ∈ CH^d(X)` of the rational points `x` of `X` generate
 `CH^d(X) = CH_0(X)`. -/
 theorem mem_closure_pointChowClass [IsAlgClosed k]
-    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hd : RelativeDimension X.obj.hom d)
+    (X : (SmoothProjectiveScheme k).FullSubcategory) {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension X.obj.hom d)
     (β : Stacks.Chow.codimensionChowGroup k X.obj.hom d) :
     β ∈ AddSubgroup.closure {β' | ∃ (x : Spec (.of k) ⟶ (toScheme k).obj X)
       (hx : x ≫ X.obj.hom = 𝟙 _), β' = pointChowClass x hx d} := by
-  have : IsSeparated X.obj.hom := (isProjective X).isSeparated
+  have : IsSeparated X.obj.hom := (WeilCohomology.SmoothProjectiveScheme.isProjective X).isSeparated
   have hT := mem_closure_properChowPushforward_fundamentalChowClass X.obj.hom
     (chowCodimTotal k X.obj.hom d 0 β)
   have hle : AddSubgroup.closure {α' | ∃ (x : Spec (.of k) ⟶ (toScheme k).obj X)

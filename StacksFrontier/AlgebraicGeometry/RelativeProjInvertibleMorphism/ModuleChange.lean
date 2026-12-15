@@ -33,7 +33,7 @@ open `U(ψ)` and the morphism `r_{ℒ,ψ} : U(ψ) ⟶ Proj_S(𝒜)` of [Stacks, 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf

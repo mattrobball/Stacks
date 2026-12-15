@@ -102,7 +102,7 @@ namespace Stacks.EtaleCohomology
 section Abelian
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ ζ' : K}
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] {n : ℕ} (hn : IsUnit (n : K)) {ζ ζ' : K}
   (hζ : IsPrimitiveRoot ζ n) (hζ' : IsPrimitiveRoot ζ' n) {b : ℕ} (hb : ζ ^ b = ζ')
 
 include hb in
@@ -142,14 +142,14 @@ section Module
 attribute [local instance] HasDerivedCategory.standard
 
 variable {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ ζ' : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   (hζ' : IsPrimitiveRoot ζ' (Fintype.card Λ)) {b : ℕ} (hb : ζ ^ b = ζ')
 
 include hb in
 /-- **`τ_E : H²(C, E_C) ≅ E` for `ζ^b` is `b` times `τ_E` for `ζ`.** -/
 theorem curveConstantModuleTrace_of_pow_eq (E : ModuleCat.{u + 1} Λ) [Finite E]
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E)) :
     curveConstantModuleTrace q Λ hn hζ' E x = b • curveConstantModuleTrace q Λ hn hζ E x := by
   let Θ := AddEquiv.ofBijective (curveConstantClass q hn hζ (Shrink.{0} E))
@@ -176,7 +176,7 @@ variable {U : Scheme.{u}} (jC : U ⟶ C) [IsOpenImmersion jC] (hfin : ((Set.rang
 include hb in
 /-- **`H²(C, j_!(E_U)) ≅ E` for `ζ^b` is `b` times the one for `ζ`.** -/
 theorem curveExtensionByZeroConstantTrace_of_pow_eq (E : ModuleCat.{u + 1} Λ) [Finite E]
-    (x : ((etaleModuleGlobalSections.{u, 0} Λ C).rightDerivedPlus ((2 : ℕ) : ℤ)).obj
+    (x : ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ C) ((2 : ℕ) : ℤ))).obj
         ((etaleModuleExtensionByZero.{u, 0} Λ jC).obj
           ((constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj E))) :
     curveExtensionByZeroConstantTrace q Λ hn hζ' jC hfin E x =
@@ -193,9 +193,9 @@ section Psi
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : GeometricPoint U.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : AlgebraicGeometry.GeometricPoint U.obj)
   {K : Type u} [Field K] [IsAlgClosed K] {C : Scheme.{u}} (q : C ⟶ Spec (.of K))
-  [IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
+  [AlgebraicGeometry.IsCurve K q] [Smooth q] [IsProper q] (Λ : Type) [Ring Λ] [Fintype Λ]
   (hn : IsUnit ((Fintype.card Λ : ℕ) : K)) {ζ ζ' : K} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   (hζ' : IsPrimitiveRoot ζ' (Fintype.card Λ)) {b : ℕ} (hb : ζ ^ b = ζ')
   (jC : U.obj ⟶ C) [IsOpenImmersion jC] (hfin : ((Set.range jC.base)ᶜ).Finite)
@@ -203,7 +203,7 @@ variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] (y : Geome
 include hb in
 /-- **`ψ_N` for `ζ^b` is `b` times `ψ_N` for `ζ`.** -/
 theorem curveRepresentationCoinvariantsMap_of_pow_eq
-    (N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup U.obj y)) :
+    (N : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup U.obj y)) :
     curveRepresentationCoinvariantsMap B U y q Λ hn hζ' jC hfin N =
       b • curveRepresentationCoinvariantsMap B U y q Λ hn hζ jC hfin N := by
   refine LinearMap.ext fun x => ?_
@@ -228,73 +228,73 @@ section Theta
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
+  [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
-  (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
-  (j : CompactificationOf (Over.mk f)) (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
+  (y : Stacks.AlgebraicGeometry.GeometricPoint (fieldBaseChange (Over.mk f) kbar))
+  (j : Stacks.AlgebraicGeometry.CompactificationOf (Over.mk f)) (hn : IsUnit ((Fintype.card Λ : ℕ) : kbar))
   {ζ ζ' : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
   (hζ' : IsPrimitiveRoot ζ' (Fintype.card Λ)) {b : ℕ} (hb : ζ ^ b = ζ')
 
 include hb in
 /-- **`θ_ρ` for `ζ^b` is `b` times `θ_ρ` for `ζ`.** -/
-theorem compactSupportGeometricCoinvariantsMap_of_pow_eq
-    (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
-    compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn hζ' ρ =
-      b • compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn hζ ρ := by
-  let := connectedSpace_of_isCurve B X f
-  let := connectedSpace_fieldBaseChange f kbar
-  rw [compactSupportGeometricCoinvariantsMap_eq, compactSupportGeometricCoinvariantsMap_eq,
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap_of_pow_eq
+    (ρ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
+    Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn hζ' ρ =
+      b • Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn hζ ρ := by
+  let := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+  let := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
+  rw [Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap_eq, Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap_eq,
     curveRepresentationCoinvariantsMap_of_pow_eq B
-      (fieldBaseChangeObj B X f kbar (contains_fieldBaseChange_of_isCurve B X f kbar)) y
+      (Stacks.AlgebraicGeometry.fieldBaseChangeObj B X f kbar (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)) y
       (geometricSmoothModel f j kbar).q Λ hn hζ hζ' hb (geometricSmoothModel f j kbar).j
       (geometricSmoothModel f j kbar).finite_compl, LinearMap.smul_comp]
 
 omit hζ hζ' hb in
 /-- **The choice-free map `H²_c(X_k̄, ℱ_ρ) ⟶ Hom(μ_n(k̄), M_π) = M_π(-1)`**,
 `x ↦ (ζ^a ↦ a θ_ζ(x))`, formed with a chosen primitive `n`-th root of unity `ζ₀`. -/
-def compactSupportGeometricTwistMap
-    (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
-    letI := connectedSpace_of_isCurve B X f
-    letI := connectedSpace_fieldBaseChange f kbar
+def _root_.Stacks.AlgebraicGeometry.compactSupportGeometricTwistMap
+    (ρ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
+    letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+    letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
     galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ) →ₗ[Λ]
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ) →ₗ[Λ]
       (Additive (_root_.rootsOfUnity (Fintype.card Λ) kbar) →+
-        Stacks.Trace.coinvariants (geometricRepresentation B X f kbar Λ y ρ)) :=
+        Stacks.Trace.coinvariants (Stacks.AlgebraicGeometry.geometricRepresentation B X f kbar Λ y ρ)) :=
   haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
   (rootsOfUnityHomEvalEquiv (exists_isPrimitiveRoot_of_isUnit hn).choose_spec Λ
       (card_nsmul_eq_zero_of_module Λ)).symm.toLinearMap ∘ₗ
-    compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn
+    Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn
       (exists_isPrimitiveRoot_of_isUnit hn).choose_spec ρ
 
 omit hζ' hb in
 /-- **The choice-free map does not depend on a root of unity**: at every primitive `n`-th root of
 unity `ζ` it is `θ_ρ` for `ζ`. -/
-theorem compactSupportGeometricTwistMap_apply_ofMul
-    (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
-        (y.map (fieldBaseChangeObjProj B X f kbar
-          (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
-    (x : letI := connectedSpace_of_isCurve B X f
-      letI := connectedSpace_fieldBaseChange f kbar
+theorem _root_.Stacks.AlgebraicGeometry.compactSupportGeometricTwistMap_apply_ofMul
+    (ρ : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (Stacks.AlgebraicGeometry.EtaleFundamentalGroup X.obj
+        (y.map (Stacks.AlgebraicGeometry.fieldBaseChangeObjProj B X f kbar
+          (Stacks.AlgebraicGeometry.contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
+    (x : letI := Stacks.AlgebraicGeometry.connectedSpace_of_isCurve B X f
+      letI := Stacks.AlgebraicGeometry.connectedSpace_fieldBaseChange f kbar
       galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
-          ((representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ)) :
+          ((Stacks.AlgebraicGeometry.representationSheaf B X _ Λ).obj ρ)) ((2 : ℕ) : ℤ)) :
     haveI : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
-    compactSupportGeometricTwistMap B X f kbar Λ y j hn ρ x (Additive.ofMul hζ.toRootsOfUnity) =
-      compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn hζ ρ x := by
+    Stacks.AlgebraicGeometry.compactSupportGeometricTwistMap B X f kbar Λ y j hn ρ x (Additive.ofMul hζ.toRootsOfUnity) =
+      Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap B X f kbar Λ y j hn hζ ρ x := by
   have : NeZero (Fintype.card Λ) := ⟨Fintype.card_ne_zero⟩
   have h₀ := (exists_isPrimitiveRoot_of_isUnit hn).choose_spec
   obtain ⟨b, -, hb⟩ := h₀.eq_pow_of_pow_eq_one hζ.pow_eq_one
-  rw [compactSupportGeometricCoinvariantsMap_of_pow_eq B X f kbar Λ y j hn h₀ hζ hb]
+  rw [Stacks.AlgebraicGeometry.compactSupportGeometricCoinvariantsMap_of_pow_eq B X f kbar Λ y j hn h₀ hζ hb]
   exact rootsOfUnityHomEvalEquiv_symm_apply_of_pow_eq h₀ Λ (card_nsmul_eq_zero_of_module Λ) _ b _
     (by simp [hb])
 

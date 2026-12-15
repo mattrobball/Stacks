@@ -73,6 +73,7 @@ of derived pullback with the derived tensor product (Stacks 07A4) is used.
 * [Stacks Project, Tag 0D74](https://stacks.math.columbia.edu/tag/0D74)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -82,7 +83,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 
 universe v u
 
@@ -98,7 +99,7 @@ theorem isIso_biproduct_map_iff {X Y : ι → C} [HasBiproduct X] [HasBiproduct 
   · intro h i
     have h1 : f i ≫ biproduct.ι Y i = biproduct.ι X i ≫ biproduct.map f := by simp
     have h2 : biproduct.π X i ≫ f i = biproduct.map f ≫ biproduct.π Y i := by simp
-    refine ⟨biproduct.ι Y i ≫ inv (biproduct.map f) ≫ biproduct.π X i, ?_, ?_⟩
+    refine ⟨biproduct.ι Y i ≫ CategoryTheory.inv (biproduct.map f) ≫ biproduct.π X i, ?_, ?_⟩
     · rw [← Category.assoc, h1, Category.assoc, IsIso.hom_inv_id_assoc, biproduct.ι_π_self]
     · rw [Category.assoc, Category.assoc, h2, IsIso.inv_hom_id_assoc, biproduct.ι_π_self]
   · intro h
@@ -177,7 +178,7 @@ theorem isIso_of_forall_isIso_derivedComponent_map
   rw [DerivedCategory.isIso_iff]
   intro i
   refine isIso_of_forall_isIso_restrictAb_map S _ fun m => ?_
-  exact ((S.restrictAb m).isIso_mapDerivedCategory_map_iff f).1 (h m) i
+  exact ((Functor.isIso_mapDerivedCategory_map_iff (S.restrictAb m) f)).1 (h m) i
 
 end SumFormula
 
@@ -286,7 +287,7 @@ end Modules
 
 section ModuleProjection
 
-open AlgebraicGeometry Stacks.Cohomology.DerivedPushforward Stacks.Sheaves.RingedToposModules
+open _root_.AlgebraicGeometry Stacks.Cohomology.DerivedPushforward Stacks.Sheaves.RingedToposModules
 
 attribute [local instance] HasDerivedCategory.standard
   CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent
@@ -356,7 +357,7 @@ theorem isIso_of_forall_isIso_derivedComponentModuleRestriction_map
   intro i
   refine (isIso_iff_forall_isIso_componentModuleRestriction S
     ((Stacks.SheafOfModules.Tensor.ringSheaf (J := S.totalTopology) O)) _).2 fun m => ?_
-  exact ((S.componentModulesRestriction O m).isIso_mapDerivedCategory_map_iff f).1 (h m) i
+  exact ((Functor.isIso_mapDerivedCategory_map_iff (S.componentModulesRestriction O m) f)).1 (h m) i
 
 variable [∀ (m n : SimplexCategory) (φ : m ⟶ n),
   (pullbackOnHomotopy (S.transitionRingedToposHom O φ)).HasLeftDerivedFunctor
@@ -423,3 +424,4 @@ end ModuleProjection
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

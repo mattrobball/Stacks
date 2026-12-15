@@ -42,13 +42,15 @@ generators indexed by `Type`, and at `v = max u v'` it is `CommAlgCat.{max u v'}
 indexed by `Type (max u v')`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Simplicial
+open _root_.CategoryTheory Opposite Simplicial
 
 universe u v w
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- A composite of maps of simplices is not surjective as soon as its last factor is not. -/
 theorem not_surjective_comp {Δ Δ' Δ'' : SimplexCategory}
@@ -59,6 +61,7 @@ theorem not_surjective_comp {Δ Δ' Δ'' : SimplexCategory}
 end SimplexCategory
 
 namespace SSet
+open scoped _root_.SSet
 
 /-- The counit of the `n`-skeleton adjunction is invertible at a simplicial set of dimension at
 most `n`. -/
@@ -108,6 +111,7 @@ theorem boundary_postcomp_bijective {X Y : SSet.{w}} (f : X ⟶ Y) (n : ℕ)
 end SSet
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- The new polynomial generators of an attachment of `I` cells in degree `d`, in the degree `Δ`:
 one for each index and each surjection `Δ ⟶ ⦋d⦌`. -/
@@ -348,3 +352,4 @@ lemma over_bijective_of_isIso {B : Type (max u v)} [CommRing B] [Algebra A B]
 end CommAlgCat
 
 end
+end Stacks

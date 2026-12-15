@@ -36,15 +36,17 @@ square to the invertibility of its module base change map `j_G^* f_* ⟶ f'_* j_
 * [Stacks Project, Tag 0944](https://stacks.math.columbia.edu/tag/0944)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.RingedSite.preservesFiniteLimits_localization_pullbackModules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackOfToposHom Stacks.Cohomology.DerivedPushforward
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -82,3 +84,4 @@ theorem isIso_derivedBaseChange_localizedRingedToposSquare_of_isIso_moduleBaseCh
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

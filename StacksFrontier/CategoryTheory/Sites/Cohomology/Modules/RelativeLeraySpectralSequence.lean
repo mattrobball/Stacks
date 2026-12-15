@@ -103,7 +103,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 section Relative
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -133,7 +133,7 @@ acyclicity hypothesis of the Grothendieck spectral sequence of the composition
 @[ega "0 12.2.4" "more general"]
 theorem rightAcyclic_pushforwardModules_pushforward_of_injective
     (I : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (hI : Injective I) :
-    (pushforwardModules g).rightAcyclic ((pushforwardModules f).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (pushforwardModules g) ((pushforwardModules f).obj I)) :=
   have := hI
   rightAcyclic_pushforwardModules_of_isTotallyAcyclic g _
     (isTotallyAcyclic_pushforwardModules_of_injective f I)
@@ -141,7 +141,7 @@ theorem rightAcyclic_pushforwardModules_pushforward_of_injective
 variable (gf : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
   (τ : f.toToposHom.pushforward ⋙ g.toToposHom.pushforward ≅ gf.toToposHom.pushforward)
   (hτ : fSharpSetComp f g ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) =
     fSharpSet gf)
 
 include τ hτ in
@@ -159,8 +159,8 @@ def derivedPushforwardCompIso :
     (pushforwardModules gf).rightDerivedFunctorPlus ≅
       (pushforwardModules f).rightDerivedFunctorPlus ⋙
         (pushforwardModules g).rightDerivedFunctorPlus :=
-  (Functor.rightDerivedFunctorPlusNatIso (pushforwardModulesCompIso f g gf τ hτ)).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (pushforwardModulesCompIso f g gf τ hτ)).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
       (rightAcyclic_pushforwardModules_pushforward_of_injective f g)
 
 include τ hτ in
@@ -190,11 +190,11 @@ theorem exists_relativeLeraySpectralSequence
     ∃ E : CohomologicalSpectralSequence (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((pushforwardModules g).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (pushforwardModules g) p)).obj
           ((DerivedCategory.Plus.homologyFunctor
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q).obj
               ((pushforwardModules f).rightDerivedFunctorPlus.obj K)))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) n).obj
             ((pushforwardModules gf).rightDerivedFunctorPlus.obj K)) :=

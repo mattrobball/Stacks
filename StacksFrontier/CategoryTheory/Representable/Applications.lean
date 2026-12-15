@@ -43,9 +43,11 @@ value of the functor.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -68,12 +70,13 @@ same thing as an element of `lim_𝓘 Mor_{Top}(X_i, Y)`, i.e. a family of morph
 because `Top` has limits and the criterion of Stacks 0AHN applies — is precisely a space
 representing the functor `Y ↦ lim_𝓘 Mor_{Top}(X_i, Y)` of the source. -/
 @[stacks 0AHP "colimits of topological spaces"]
-noncomputable def colimitHomEquiv {𝓘 : Type u} [SmallCategory 𝓘] (X : 𝓘 ⥤ TopCat.{u})
+noncomputable def colimitHomEquiv {𝓘 : Type u} [CategoryTheory.SmallCategory 𝓘] (X : 𝓘 ⥤ TopCat.{u})
     (Y : TopCat.{u}) :
-    (colimit X ⟶ Y) ≃ (X ⟶ (Functor.const 𝓘).obj Y) where
-  toFun f := (colimit.cocone X).ι ≫ (Functor.const 𝓘).map f
+    (colimit X ⟶ Y) ≃ (X ⟶ (CategoryTheory.Functor.const 𝓘).obj Y) where
+  toFun f := (colimit.cocone X).ι ≫ (CategoryTheory.Functor.const 𝓘).map f
   invFun t := colimit.desc X (Cocone.mk Y t)
   left_inv f := colimit.hom_ext fun j => by simp
   right_inv t := by ext j; simp
 
 end CategoryTheory
+end Stacks

@@ -117,8 +117,8 @@ def cokernelEvaluationIsoOfIsAffineOpen {X : Scheme.{u}} {M N : X.Modules}
 
 section Generators
 
-variable (X : RingedSite.{u, u, u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u}) {r : ℕ}
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (n : ℕ) (M : _root_.SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
 
 open scoped IsMulCommutative
@@ -130,9 +130,9 @@ def koszulSingle (i : Fin r) : M ⟶ (∏ᶜ fun _ : Fin r => M) :=
 /-- Composing the `i`-th inclusion with the generator map is multiplication by `f_i^{n+1}`: all
 other components of the inclusion vanish. -/
 theorem koszulSingle_comp_koszulGeneratorsMap (i : Fin r) :
-    koszulSingle X M i ≫ RingedSite.koszulGeneratorsMap X f n M =
-      RingedSite.koszulScalarOn X f (RingedSite.koszulGenExp n i) M := by
-  rw [RingedSite.koszulGeneratorsMap, Preadditive.comp_sum]
+    koszulSingle X M i ≫ AlgebraicGeometry.RingedSite.koszulGeneratorsMap X f n M =
+      AlgebraicGeometry.RingedSite.koszulScalarOn X f (AlgebraicGeometry.RingedSite.koszulGenExp n i) M := by
+  rw [AlgebraicGeometry.RingedSite.koszulGeneratorsMap, Preadditive.comp_sum]
   refine Eq.trans (Finset.sum_eq_single_of_mem i (Finset.mem_univ i) ?_) ?_
   · intro j _ hj
     rw [← Category.assoc, koszulSingle, Pi.lift_comp_π, ite_eq_right hj, zero_comp]
@@ -141,13 +141,13 @@ theorem koszulSingle_comp_koszulGeneratorsMap (i : Fin r) :
 /-- The monomial attached to the exponent vector of the `i`-th generator is `f_i^{n+1}`: every
 other factor carries the exponent zero. -/
 theorem koszulValue_koszulGenExp (U : X.Cᵒᵖ) (i : Fin r) :
-    RingedSite.koszulValue X f (RingedSite.koszulGenExp n i) U =
-      RingedSite.globalSectionVal (f i) U ^ (n + 1) := by
-  rw [RingedSite.koszulValue]
+    AlgebraicGeometry.RingedSite.koszulValue X f (AlgebraicGeometry.RingedSite.koszulGenExp n i) U =
+      AlgebraicGeometry.RingedSite.globalSectionVal (f i) U ^ (n + 1) := by
+  rw [AlgebraicGeometry.RingedSite.koszulValue]
   refine Finset.prod_eq_single_of_mem i (Finset.mem_univ i) ?_ |>.trans ?_
   · intro j _ hj
-    rw [show RingedSite.koszulGenExp n i j = 0 from ite_eq_right hj, pow_zero]
-  · rw [show RingedSite.koszulGenExp n i i = n + 1 from ite_eq_left rfl]
+    rw [show AlgebraicGeometry.RingedSite.koszulGenExp n i j = 0 from ite_eq_right hj, pow_zero]
+  · rw [show AlgebraicGeometry.RingedSite.koszulGenExp n i i = n + 1 from ite_eq_left rfl]
 
 end Generators
 
@@ -174,7 +174,7 @@ theorem isZero_map_obj {𝒜 ℬ : Type*} [Category 𝒜] [Category ℬ] [Preadd
 section Koszul
 
 variable (Y : Scheme.{u}) {r : ℕ}
-  (f : Fin r → Presheaf.globalSections
+  (f : Fin r → CategoryTheory.Presheaf.globalSections
     ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
   (n : ℕ) (F : Y.Modules)
 
@@ -186,18 +186,18 @@ instance additive_evaluation (U : Y.Opens) :
 /-- The value over an open set of a global section of `𝒪_X`, read in `Γ(X, U)`: this is
 `AlgebraicGeometry.RingedSite.globalSectionVal` with its type given in the scheme's own spelling,
 so that the ring structure of `Γ(X, U)` applies to it. -/
-def globalSectionOver (s : Presheaf.globalSections
+def globalSectionOver (s : CategoryTheory.Presheaf.globalSections
     ((Stacks.SheafOfModules.opensRingedSite Y.sheaf).O.obj ⋙ forget CommRingCat.{u}))
     (U : Y.Opens) : Γ(Y, U) :=
-  RingedSite.globalSectionVal s (op U)
+  AlgebraicGeometry.RingedSite.globalSectionVal s (op U)
 
 /-- The value over an open set of the monomial `∏_i f_i^{e_i}`, read in `Γ(X, U)`. -/
 def koszulValueOver (e : Fin r → ℕ) (U : Y.Opens) : Γ(Y, U) :=
-  RingedSite.koszulValue (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f e (op U)
+  AlgebraicGeometry.RingedSite.koszulValue (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f e (op U)
 
 /-- The monomial of the `i`-th generator is `f_i^{n+1}`. -/
 theorem koszulValueOver_koszulGenExp (U : Y.Opens) (i : Fin r) :
-    koszulValueOver Y f (RingedSite.koszulGenExp n i) U = globalSectionOver Y (f i) U ^ (n + 1) :=
+    koszulValueOver Y f (AlgebraicGeometry.RingedSite.koszulGenExp n i) U = globalSectionOver Y (f i) U ^ (n + 1) :=
   koszulValue_koszulGenExp (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f n (op U) i
 
 /-- **The system of sections over an open set is the module-level Koszul system**: it is the
@@ -205,10 +205,10 @@ constant system `S ↦ Γ(U, ℱ)` whose transition map along `S ⊆ T` is multi
 monomial `∏_{i ∈ T ∖ S} (f_i|_U)^{n+1}` in the restricted sections. -/
 theorem evaluation_koszulPowerFunctorOn_map_apply (U : Y.Opens) {S T : Finset (Fin r)}
     (g : S ⟶ T) (x : Γ(F, U)) :
-    ((RingedSite.koszulPowerFunctorOn
+    ((AlgebraicGeometry.RingedSite.koszulPowerFunctorOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n ⋙
         _root_.SheafOfModules.evaluation Y.ringCatSheaf (op U)).map g).hom x =
-      koszulValueOver Y f (RingedSite.koszulExp n S T) U • x :=
+      koszulValueOver Y f (AlgebraicGeometry.RingedSite.koszulExp n S T) U • x :=
   rfl
 
 /-- **The complex of sections over an open set is the Koszul complex of the sections**: the
@@ -217,23 +217,23 @@ alternating Čech complex of the system of sections, which by
 `(f_1|_U)^{n+1}, …, (f_r|_U)^{n+1}` with coefficients in the `Γ(X, U)`-module `Γ(U, ℱ)`. -/
 def evaluationKoszulPowerComplexIso (U : Y.Opens) :
     (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj (RingedSite.koszulPowerComplexOn
+        (ComplexShape.up ℤ)).obj (AlgebraicGeometry.RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n)) ≅
-      AlternatingCech.complex (RingedSite.koszulPowerFunctorOn
+      CategoryTheory.AlternatingCech.complex (AlgebraicGeometry.RingedSite.koszulPowerFunctorOn
         (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n ⋙
           _root_.SheafOfModules.evaluation Y.ringCatSheaf (op U)) :=
-  AlternatingCech.mapComplexIso _ _
+  CategoryTheory.AlternatingCech.mapComplexIso _ _
 
 /-- The terms of the Koszul complex with coefficients in a quasi-coherent module are
 quasi-coherent: each is a product, over a finite index set, of copies of that module. -/
 theorem isQuasicoherent_X_koszulPowerComplexOn [F.IsQuasicoherent] (p : ℤ) :
-    ((RingedSite.koszulPowerComplexOn
+    ((AlgebraicGeometry.RingedSite.koszulPowerComplexOn
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).X p).IsQuasicoherent := by
   classical
-  have : Finite (AlternatingCech.Idx r p) := Subtype.finite
-  have : Fintype (AlternatingCech.Idx r p) := Fintype.ofFinite _
+  have : Finite (CategoryTheory.AlternatingCech.Idx r p) := Subtype.finite
+  have : Fintype (CategoryTheory.AlternatingCech.Idx r p) := Fintype.ofFinite _
   have : HasFiniteBiproducts Y.Modules := HasFiniteBiproducts.of_hasFiniteProducts
-  let g : AlternatingCech.Idx r p → Y.Modules := fun _ => F
+  let g : CategoryTheory.AlternatingCech.Idx r p → Y.Modules := fun _ => F
   exact show (∏ᶜ g).IsQuasicoherent from
     (_root_.SheafOfModules.isQuasicoherent Y.ringCatSheaf).prop_of_iso
       ((biproduct.isoCoproduct g).symm ≪≫ biproduct.isoProduct g)
@@ -243,10 +243,10 @@ theorem isQuasicoherent_X_koszulPowerComplexOn [F.IsQuasicoherent] (p : ℤ) :
 /-- The term of the Koszul complex just above the top degree is a product over an empty index
 set, hence a zero object. -/
 theorem isZero_X_koszulPowerComplexOn_of_gt {p : ℤ} (hp : (r : ℤ) < p) :
-    IsZero ((RingedSite.koszulPowerComplexOn
+    IsZero ((AlgebraicGeometry.RingedSite.koszulPowerComplexOn
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).X p) := by
   rw [IsZero.iff_id_eq_zero]
-  exact Pi.hom_ext _ _ fun S => (AlternatingCech.isEmpty_idx_of_lt (r := r) hp).elim S
+  exact Pi.hom_ext _ _ fun S => (CategoryTheory.AlternatingCech.isEmpty_idx_of_lt (r := r) hp).elim S
 
 /-- **Taking sections over an affine open commutes with the top cohomology of the Koszul complex
 with coefficients in a quasi-coherent module.**
@@ -261,16 +261,16 @@ alternating Čech complex of the system of sections — the Koszul complex on th
 sheaves of the Koszul complex, on an affine open, with the module-level Koszul cohomology. -/
 def koszulTopCohomologySectionsIso [F.IsQuasicoherent] (U : Y.affineOpens) :
     (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).obj
-        ((RingedSite.koszulPowerComplexOn
+        ((AlgebraicGeometry.RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).homology ((r : ℤ) - 1 + 1)) ≅
       (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
-        (RingedSite.koszulPowerComplexOn
+        (AlgebraicGeometry.RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n)).homology ((r : ℤ) - 1 + 1) := by
-  haveI hq₁ : ((RingedSite.koszulPowerComplexOn
+  haveI hq₁ : ((AlgebraicGeometry.RingedSite.koszulPowerComplexOn
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).X ((r : ℤ) - 1)).IsQuasicoherent :=
     isQuasicoherent_X_koszulPowerComplexOn Y f n F ((r : ℤ) - 1)
-  haveI hq₂ : ((RingedSite.koszulPowerComplexOn
+  haveI hq₂ : ((AlgebraicGeometry.RingedSite.koszulPowerComplexOn
       (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).X
         ((r : ℤ) - 1 + 1)).IsQuasicoherent :=
     isQuasicoherent_X_koszulPowerComplexOn Y f n F ((r : ℤ) - 1 + 1)
@@ -278,15 +278,15 @@ def koszulTopCohomologySectionsIso [F.IsQuasicoherent] (U : Y.affineOpens) :
     (p := (r : ℤ) - 1 + 1 + 1) (by omega)
   exact
     (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).mapIso
-        (homologyTopIsoCokernel (RingedSite.koszulPowerComplexOn
+        (homologyTopIsoCokernel (AlgebraicGeometry.RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n) ((r : ℤ) - 1) hzero) ≪≫
       @cokernelEvaluationIsoOfIsAffineOpen _ _ _ hq₁ hq₂
-        ((RingedSite.koszulPowerComplexOn
+        ((AlgebraicGeometry.RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).d
             ((r : ℤ) - 1) ((r : ℤ) - 1 + 1)) U ≪≫
       (homologyTopIsoCokernel
         (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).mapHomologicalComplex
-            (ComplexShape.up ℤ)).obj (RingedSite.koszulPowerComplexOn
+            (ComplexShape.up ℤ)).obj (AlgebraicGeometry.RingedSite.koszulPowerComplexOn
               (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n))
         ((r : ℤ) - 1)
         (isZero_map_obj (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)) hzero)).symm

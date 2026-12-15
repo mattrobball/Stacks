@@ -43,19 +43,21 @@ transported presentations into quasi-coherent data for `f^* G`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules
 
 /-- **Stacks 01BG.** The pullback of a quasi-coherent sheaf of modules along a
 morphism of ringed spaces is quasi-coherent. -/
 @[stacks 01BG]
-lemma modulePullback_isQuasicoherent {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+lemma modulePullback_isQuasicoherent {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
     (G : _root_.SheafOfModules.{u} (structureSheafRing Y)) [G.IsQuasicoherent] :
     ((modulePullback f).obj G).IsQuasicoherent := by
   let q : _root_.SheafOfModules.QuasicoherentData.{u, u, u, u} G :=
@@ -70,3 +72,4 @@ lemma modulePullback_isQuasicoherent {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   exact q'.isQuasicoherent
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks
